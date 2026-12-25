@@ -47,6 +47,20 @@
         "AustrianLawLean/LandesAbg/NaturabgabenIndex.lean"
       ],
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40042328",
+      "hash": "sha256:0f5223ee5abb804fbc06c6e94f703612d103f38ff8a3ff19a0550a842d9e9ffd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgNatSchG/Baeume.lean"
+      ]
     }
   ]
 }

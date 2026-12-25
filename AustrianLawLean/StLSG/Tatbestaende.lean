@@ -217,7 +217,6 @@ für die Ungebührlichkeit ein objektiver Maßstab.
 @key 20000211/p1/abs1
 
 @nicht-modelliert 20000211/p1/abs2: Ermächtigung der Gemeinde zu einem Alkoholverbot durch Verordnung; Verordnungen sind nicht modelliert
-@nicht-modelliert 20000211/p1/abs3: Ermächtigung der Gemeinde zu einem Zeltverbot durch Verordnung; Verordnungen sind nicht modelliert
 @nicht-modelliert 20000211/p1/abs4: Entfernung von Zelten durch die Gemeinde (Vollstreckung), kein Tatbestand; nicht modelliert -/
 def laerm (tat : Datum) (stoerend ungebuehrlich : Wertung) : Option Wertung := seit giltAb2014 tat (und stoerend ungebuehrlich)
 

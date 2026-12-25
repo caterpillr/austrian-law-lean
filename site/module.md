@@ -733,7 +733,9 @@
 | [`BgldLBG/Fristen.lean`](AustrianLawLean/BgldLBG/Fristen.lean) | § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau`, `achter_tag_offen` |
 | [`BgldLBG/Grab.lean`](AustrianLawLean/BgldLBG/Grab.lean) | §§ 20 Abs 2, 27, 31 Abs 2, 35, 37, 38 BgldLBG (Burgenland) | `ruhefrist_grenze`, `freigabe_grenze`, `bedenken_schliessen_aus` |
 | [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar` |
+| [`BgldLSG/Draussen.lean`](AustrianLawLean/BgldLSG/Draussen.lean) | Lärm (§ 3), Betteln (§ 5) und Verordnungen (§ 6) im Bgld. LSG | `bgld_stilles_betteln` |
 | [`BgldLSG/Hundehaltung.lean`](AustrianLawLean/BgldLSG/Hundehaltung.lean) | §§ 16, 19, 26 Bgld. Landessicherheitsgesetz | `bgld_keine_allgemeine_leinenpflicht` |
+| [`BgldNG/Draussen.lean`](AustrianLawLean/BgldNG/Draussen.lean) | Campieren in der freien Landschaft (§ 12 Bgld. NG) | `bgld_zustimmung_egal` |
 | [`BgldSHG/Ansprueche.lean`](AustrianLawLean/BgldSHG/Ansprueche.lean) | §§ 8, 20, 23, 24, 26, 47 Bgld. SHG 2024 (Kostenbeitrag, Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) | `uebergang_hoechstens_sechs_monate` |
 | [`BgldSHG/Ersatz.lean`](AustrianLawLean/BgldSHG/Ersatz.lean) | §§ 22, 23 Bgld. SHG 2024 (Ersatz durch Hilfeempfangende, Erben und Dritte, Fristen) | `dreijahresfrist_grenze`, `erbenfrist_grenze`, `erbe_frist_laenger`, `kind_ausgenommen_nur_im_pflegebereich` |
 | [`BgldStrG/Bauabstand.lean`](AustrianLawLean/BgldStrG/Bauabstand.lean) | § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `bgld_pflicht_ja_gdw`, `bgld_pflicht_nein_gdw`, `bgld_zone_15m` |
@@ -903,6 +905,9 @@
 | [`DMSG/Strafen.lean`](AustrianLawLean/DMSG/Strafen.lean) | § 37 DMSG, § 22 Abs 2 VStG | `nur_zerstoerung_gerichtlich`, `rangfolge_hoechstbetraege`, `fahrlaessig_nicht_nach_37`, `abs9_spaeter_als_vstg` |
 | [`DMSG/Unterschutzstellung.lean`](AustrianLawLean/DMSG/Unterschutzstellung.lean) | §§ 1, 2, 2a, 3 DMSG, VwGH Ra 2023/09/0125 | `privat_ohne_bescheid_ungeschuetzt`, `bescheid_geht_vor`, `wirtschaftlichkeit_unbeachtlich` |
 | [`DMSG/Veraenderung.lean`](AustrianLawLean/DMSG/Veraenderung.lean) | §§ 4, 5 DMSG, VwGH Ra 2025/09/0024 | `baurecht_ersetzt_denkmal_nicht`, `denkmal_ersetzt_baurecht_nicht`, `zerstoerung_strenger`, `bewilligung_hoechstens_60_monate`, `bewilligbarW_wie_bisher`, `bewilligbarW_zerstoerung_monoton_exakt` (wirtschaftliche Unzumutbarkeit als Wertung) |
+| [`Draussen/Begriffe.lean`](AustrianLawLean/Draussen/Begriffe.lean) | Gemeinsame Eingaben für die Übersicht ‚Draußen‘ | `still_ohne_merkmale` |
+| [`Draussen/DiagrammBaum.lean`](AustrianLawLean/Draussen/DiagrammBaum.lean) | Entscheidungsbaum ‚Darf ich den Baum fällen?‘ | `unbekannt_nachfragen`, `baumFaellen_antwort_hat_pfeil` |
+| [`Draussen/Uebersicht.lean`](AustrianLawLean/Draussen/Uebersicht.lean) | Zelten, Bäume, Lärm, Betteln in allen neun Ländern (Übersichtsseite) | `zelt_tabelle`, `stilles_betteln_alle`, `laerm_alle` |
 | [`DSG/Beschraenkung.lean`](AustrianLawLean/DSG/Beschraenkung.lean) | § 1 Abs 2 und 4 DSG (Abs 5 aufgehoben): Beschränkung des Datenschutzgrundrechts, gelindestes Mittel, Zustimmung, Brücke zu `EMRK/Eingriff` | `abs4_wie_abs2`, `gesetz_nein_verletzt`, `gelindestes_nein_verletzt`, `zustimmung_keine_beschraenkung`, `offene_zustimmung_offen`, `beschraenkung_bestimmt_bleibt`, `beschraenkung_exakt`, `ohne_interesse_nicht_betroffen`, `beschraenkung_monoton`, `Lage.istBeschraenkung_exakt` |
 | [`DSG/Grundrecht.lean`](AustrianLawLean/DSG/Grundrecht.lean) | § 1, § 24 DSG, VwGH Ra 2021/04/0009 | `behoerde_braucht_gesetz`, `beschwerde_hoechstens_drei_jahre`, `bvwg_ab_vier_monaten_monoton` |
 | [`DSGVO/Betroffenenrechte.lean`](AustrianLawLean/DSGVO/Betroffenenrechte.lean) | Art 12, 15, 17 DSGVO (EUR-Lex, CELEX 32016R0679) | `frist_hoechstens_drei_monate`, `ohne_grund_keine_loeschpflicht`, `ausnahme_sperrt_loeschung` |
@@ -2472,9 +2477,11 @@
 | [`KtnHG/Strafen.lean`](AustrianLawLean/KtnHG/Strafen.lean) | § 20 K-HG (Landesrecht Kärnten) | `wiederholung_rahmen`, `khg_keine_ersatzfreiheitsstrafe`, `dauerdelikt_endet` |
 | [`KtnJG/Jagdkarte.lean`](AustrianLawLean/KtnJG/Jagdkarte.lean) | §§ 37 bis 40 K-JG 2000 | `unter_sechzehn_nein`, `verurteilung_allein_offen`, `weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`, `ausschluss_schlaegt_gastkarte` |
 | [`KtnJG/Wildschaden.lean`](AustrianLawLean/KtnJG/Wildschaden.lean) | §§ 74 bis 76, 79 Kärntner Jagdgesetz 2000 | `geschuetzte_arten_nie` |
+| [`KtnLSiG/Draussen.lean`](AustrianLawLean/KtnLSiG/Draussen.lean) | Lärm (§ 2) und Betteln (§ 27) im K-LSiG | `ktn_stilles_betteln` |
 | [`KtnLSiG/Hundehaltung.lean`](AustrianLawLean/KtnLSiG/Hundehaltung.lean) | § 8 Kärntner Landessicherheitsgesetz | `ktn_leine_maulkorb_pflicht` |
 | [`KtnLWO/Wahlrecht.lean`](AustrianLawLean/KtnLWO/Wahlrecht.lean) | §§ 1, 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit, Stichtag, Übergang | `ktn_zuzug_nach_stichtag`, `ktn_alte_tat`, `ktn_waehlbar_ja_wahlberechtigt` |
 | [`KtnMSchG/Schulgeld.lean`](AustrianLawLean/KtnMSchG/Schulgeld.lean) | § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung |
+| [`KtnNSG/Draussen.lean`](AustrianLawLean/KtnNSG/Draussen.lean) | Zelten in der freien Landschaft (§ 15 K-NSG), örtliche Naturdenkmale (§ 32a) | `ktn_garten`, `ktn_zustimmung_egal` |
 | [`KtnOBG/Bewilligung.lean`](AustrianLawLean/KtnOBG/Bewilligung.lean) | §§ 3, 4, 6, 7, 7a, 9 Kärntner Ortsbildpflegegesetz 1990 | `bewilligung_hoechstens_fuenf_jahre` |
 | [`KtnOBG/Strafen.lean`](AustrianLawLean/KtnOBG/Strafen.lean) | § 15 Kärntner Ortsbildpflegegesetz 1990 | `spaeteres_ende_ohne_wirkung`, `ohne_ende_nie_verjaehrt`, `KtnOBG.Strafen.fahrzeugAbfall` |
 | [`KtnOBG/Verfahren.lean`](AustrianLawLean/KtnOBG/Verfahren.lean) | §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall`, `fruehjahr_2020_verspaetet_erst_nach_spaetestem_ende` |
@@ -2781,7 +2788,9 @@
 | [`NOeKGG/Strafe.lean`](AustrianLawLean/NOeKGG/Strafe.lean) | §§ 37 Abs 2, 21 Abs 1 NÖ KG 2006 | `nur_fuenf_absaetze_erfasst`, `ohne_pflicht_nur_elternpflichten`, `verletzt_ist_erfasst` |
 | [`NOeLVBG/Kuendigung.lean`](AustrianLawLean/NOeLVBG/Kuendigung.lean) | §§ 61, 62, 40 Abs 10, 60 Abs 4, 63 NÖ LVBG (Kündigung, Frist, Entlassung, Austritt) | `noe_frist_grenzen`, `noe_frist_monoton`, `noe_beispiel_anrechnung`, `ohneSchriftform_anfechtbar` |
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
+| [`NOeNSchG/Draussen.lean`](AustrianLawLean/NOeNSchG/Draussen.lean) | NÖ NSchG: Wohnmobile im Grünland (§ 6 Z 3), Baumschutz durch Gemeinderatsverordnung (§ 15) | `noe_zelt_nicht_genannt`, `noe_baum_nur_verordnung` |
 | [`NOeOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean) | §§ 2, 3 und 5 NÖ Öffnungszeitenverordnung 2003 (Zeiten je Ort und Tag, Fläche am Flughafen) | `noe_verordnung_nie_nein` |
+| [`NOePolStG/Draussen.lean`](AustrianLawLean/NOePolStG/Draussen.lean) | NÖ PolStG: Lärm (§ 1), Betteln (§ 1a), Campieren (§ 10) | `noe_stilles_betteln`, `noe_campieren_nur_verordnung` |
 | [`NOeProstG/Querschnitt.lean`](AustrianLawLean/NOeProstG/Querschnitt.lean) | §§ 3, 4, 6, 10 Abs 3 NÖ ProstG | `verbot_grenze_18`, `umkreis_grenze`, `noe_verbote_einzeln`, `altlokal_grenze`, `ausnahme_nur_z4` |
 | [`NOeProstG/Verfahren.lean`](AustrianLawLean/NOeProstG/Verfahren.lean) | §§ 4, 6 Abs 2, 9 Abs 4 und 5 NÖ Prostitutionsgesetz | `anzeige_vorher`, `verdeckt_nur_mit_beidem` |
 | [`NoeRDG/Beitrag.lean`](AustrianLawLean/NoeRDG/Beitrag.lean) | §§ 10, 11, 14 NÖ RDG (Gemeindebeitrag, Kostenersatzpflicht, Übergang) | `beitrag_nie_unter_2021`, `raten_rest`, `noe_bescheid_grenze`, `vertragsorganisation_grenze` |
@@ -2855,6 +2864,7 @@
 | [`OoeLBG/Strafen.lean`](AustrianLawLean/OoeLBG/Strafen.lean) | § 39 Oö. Leichenbestattungsgesetz 1985, Verwaltungsstrafen | `strengere_verdraengt`, `nur_groeblich` |
 | [`OoeLVBG/Kuendigung.lean`](AustrianLawLean/OoeLVBG/Kuendigung.lean) | §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `ooe_frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate` |
 | [`OoeMSchG/Schulgeld.lean`](AustrianLawLean/OoeMSchG/Schulgeld.lean) | § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), VwGH 97/14/0056 | ausgewiesene Sätze zum Antrag |
+| [`OoeNSchG/Baeume.lean`](AustrianLawLean/OoeNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 16 Oö. NSchG) | `baumGeschuetzt_nein` |
 | [`OoePolStG/Strafrahmen.lean`](AustrianLawLean/OoePolStG/Strafrahmen.lean) | § 10 Abs 1 bis 3 Oö. PolStG (Oberösterreich) | `veranlassen_einzige_sechs_wochen`, `veranlassen_hoeher`, `veranlassen_14501` |
 | [`OoePolStG/Tatbestaende.lean`](AustrianLawLean/OoePolStG/Tatbestaende.lean) | §§ 1, 1a, 2 Abs 2, 3 Oö. PolStG: Anstand, Bettelei, Organisieren, Wegweisung, Lärm | `organisieren_hoeher`, `laerm_braucht_alle_drei` |
 | [`OoePolStG/Tierhaltung.lean`](AustrianLawLean/OoePolStG/Tierhaltung.lean) | §§ 5, 6, 8, 10 Abs 3 und 4 Oö. PolStG: Tierhaltung, gefährliche Tiere, Ausnahmen | `hund_nie_nach_paragraph5`, `ausnahme_auch_gefaehrlich` |
@@ -2867,6 +2877,7 @@
 | [`OoeStrG/Strafen.lean`](AustrianLawLean/OoeStrG/Strafen.lean) | § 39 Oö. Straßengesetz 1991 (Beschädigung der Straße, Straßennamens- und Hausnummerntafeln, Höchststrafen, Ausnahme bei gemeldeter Fahrlässigkeit) | `meldung_hilft_nur_bei_fahrlaessigkeit`, `tafel_hoechststrafe` |
 | [`OoeTanzG/Betrieb.lean`](AustrianLawLean/OoeTanzG/Betrieb.lean) | §§ 2, 3, 4, 6, 8, 9, 10, 11, 13, 14 Oö. Tanzschulgesetz 2010 | `standort_nur_mitteilung`, `ooe_fortsetzung_grenze`, `ooe_tanz_bescheinigung_grenze`, `ooe_strafrahmen_werte` |
 | [`OoeTanzG/Bewilligung.lean`](AustrianLawLean/OoeTanzG/Bewilligung.lean) | §§ 3, 4, 7 Oö. Tanzschulgesetz 2010 (§ 10 zitiert) | `ooe_berechtigung_grenze`, `ooe_berechtigt_gdw`, `ausschlussNachSatz1`, `nicht_in_auskunft_nie_ausschluss` |
+| [`OoeTourismusG/Campieren.lean`](AustrianLawLean/OoeTourismusG/Campieren.lean) | Campieren: Verordnung der Gemeinde, Duldung ohne Gewinnabsicht (§ 76 Oö. TourismusG) | `ooe_duldung` |
 | [`OoeWBFG/Beihilfe.lean`](AustrianLawLean/OoeWBFG/Beihilfe.lean) | §§ 23 bis 25, 27 Abs 1 und 2 Oö. WBFG 1993 | `aenderung_pflicht_seit_2021`, `ohne_einkommen_unzulaessig`, `hoehe_nie_ueber_anrechenbar` |
 | [`OoeWBFG/Foerderungswerber.lean`](AustrianLawLean/OoeWBFG/Foerderungswerber.lean) | § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze` |
 | [`OoeWBFG/Kuendigung.lean`](AustrianLawLean/OoeWBFG/Kuendigung.lean) | §§ 28, 29, 30, 34 Abs 2 und 3 Oö. WBFG 1993 | `verbot_nur_darlehen`, `mindestanteil_partner_ohne_gleichstellung`, `bauzuschuss_nur_bei_auflagen` |
@@ -3028,6 +3039,7 @@
 | [`SbgBauPolG/Querschnitt.lean`](AustrianLawLean/SbgBauPolG/Querschnitt.lean) | § 2 Sbg. BauPolG 1997 | `gartenhaus_frei_nur_wenn`, `pv_schutzgebiet_freistehend`, `einfriedung_randfaelle` |
 | [`SbgBSFG/Befugnis.lean`](AustrianLawLean/SbgBSFG/Befugnis.lean) | §§ 12, 14, 15, 30, 32 Salzburger Bergsportführergesetz | `fiktion_ohne_bescheid`, `entzug_fortbildung_grenze`, `sbg_strafe_hoechstens`, `altbewilligung_fortbildung_grenze` |
 | [`SbgBSFG/Bergfuehrer.lean`](AustrianLawLean/SbgBSFG/Bergfuehrer.lean) | § 13 Abs 1, 3 Salzburger Bergsportführergesetz | `sbg_fehlt_merkmal_allgemein`, `sbg_abs3_ausschluss_allgemein`, `bewilligung_ja_nur_wenn`, `verurteilt_ohne_tilgung_nicht_verlaesslich` |
+| [`SbgCampG/Ausserhalb.lean`](AustrianLawLean/SbgCampG/Ausserhalb.lean) | Campieren außerhalb von Campingplätzen: Untersagung und Verordnung (§ 13 S.CampG) | `sbg_nur_gemeinde`, `sbg_zustimmung_egal` |
 | [`SbgCampG/Begriff.lean`](AustrianLawLean/SbgCampG/Begriff.lean) | §§ 2 Z 2, 7 Abs 2, 12 S.CampG, VwGH Ro 2020/06/0006 | `woche_grenze`, `gaeste_grenze`, `sechs_grenze`, `mobilheim_ab_erstem`, `erlischt_grenze`, `leerstand_grenze`, `erlischt_verwirklicht_nie`, `beseitigung_hoechstens_fuenf` |
 | [`SbgCampG/Stellplatz.lean`](AustrianLawLean/SbgCampG/Stellplatz.lean) | §§ 5 Abs 2 Z 4, 7b Abs 3, 7c S.CampG | `mobil_grenze`, `mobil_zehn`, `zelt_flaeche_grenze`, `mobil_flaeche_grenze`, `bauart_genuegt`, `bauart_fehlt_eine` |
 | [`SbgCampG/Strafen.lean`](AustrianLawLean/SbgCampG/Strafen.lean) | § 15 Abs 1 und 2 S.CampG: Strafgruppe je Verstoß und Fassung | `rahmen_heute`, `andere_rechte_seit_2022`, `pruefung_entfallen`, `verantwortlicher_offen` |
@@ -3050,9 +3062,11 @@
 | [`SbgLBG/Fristen.lean`](AustrianLawLean/SbgLBG/Fristen.lean) | §§ 6 Abs 1, 19 Abs 3 und 4, 20 Abs 2 Sbg. LBG 1986: Totenbeschau, Erdbestattung in der Regel, Kühlraum | `inRegel_iff`, `erdbestattungW_ausserhalb`, `kuehlraum_verlaengert` |
 | [`SbgLBG/Grab.lean`](AustrianLawLean/SbgLBG/Grab.lean) | §§ 23, 29, 31, 32, 33, 39, 40 Salzburger Leichen- und Bestattungsgesetz 1986 | `ruhefrist_verlaengern`, `nachfolge`, `vertreter_aeltester` |
 | [`SbgLBG/Strafen.lean`](AustrianLawLean/SbgLBG/Strafen.lean) | § 46 Salzburger Leichen- und Bestattungsgesetz 1986, Verwaltungsstrafen | `versuch_nicht_strafbar_sbg` |
+| [`SbgLSG/Draussen.lean`](AustrianLawLean/SbgLSG/Draussen.lean) | Lärm (§ 28) und Betteln (§ 29) im S.LSG | `sbg_stilles_betteln`, `sbg_gewerbsmaessig_nicht_genannt` |
 | [`SbgLSG/Hundehaltung.lean`](AustrianLawLean/SbgLSG/Hundehaltung.lean) | §§ 16a, 19, 23 Salzburger Landessicherheitsgesetz | `sbg_keine_allgemeine_leinenpflicht` |
 | [`SbgLTWO/Wahlrecht.lean`](AustrianLawLean/SbgLTWO/Wahlrecht.lean) | §§ 20, 37 Salzburger Landtagswahlordnung 1998, Art 6 L-VG: Wahlrecht und Wählbarkeit | `sbg_ohne_wohnsitz_nicht_waehlbar`, `sbg_zuzug_nach_stichtag`, `sbg_waehlbar_ja_wahlberechtigt` |
 | [`SbgLVBG/Kuendigung.lean`](AustrianLawLean/SbgLVBG/Kuendigung.lean) | §§ 11 Abs 1a, 60 Abs 10, 64, 66, 67, 69 Abs 5 L-VBG 2000 (Probe, Kündigung, Frist, Austritt; Geltung bis 30. 6. 2027) | `nichtGeregelt_vor_schutzfrist`, `formfehler_unwirksam`, `arzt_erstes_jahr_ein_monat` |
+| [`SbgNSchG/Baeume.lean`](AustrianLawLean/SbgNSchG/Baeume.lean) | Baumschutz nur durch Verordnung der Stadt Salzburg (§ 11 Sbg. NSchG) | `sbg_nur_stadt` |
 | [`SbgOBG/Bewilligung.lean`](AustrianLawLean/SbgOBG/Bewilligung.lean) | §§ 4 bis 7, 9, 10, 11, 12, 15 Salzburger Ortsbildschutzgesetz 1999 | `berechtigung_hoechstens_fuenf_jahre`, `mehr_abstand_schadet_nie` |
 | [`SbgOBG/Ensembleschutz.lean`](AustrianLawLean/SbgOBG/Ensembleschutz.lean) | §§ 30, 31, 32, 33, 34 Salzburger Ortsbildschutzgesetz 1999 | `erhaltungsgebot_schlaegt_bezeichnung`, `bauteil_keine_einsturzausnahme` |
 | [`SbgOBG/Strafen.lean`](AustrianLawLean/SbgOBG/Strafen.lean) | § 37 Salzburger Ortsbildschutzgesetz 1999 | `solange_nicht_beseitigt_nie_verjaehrt` |
@@ -3320,11 +3334,13 @@
 | [`StLSG/Strafrahmen.lean`](AustrianLawLean/StLSG/Strafrahmen.lean) | § 4 Abs 1 bis 4, § 4a Abs 3 StLSG (Steiermark) | `stmk_ess_nur_vstg`, `stmk_jugend_keine_ersatzfreiheit`, `jugend_219` |
 | [`StLSG/Tatbestaende.lean`](AustrianLawLean/StLSG/Tatbestaende.lean) | §§ 2, 3, 3a, 4, 4a StLSG mit § 56 VStG: Anstand, Ehrenkränkung, Bettelei samt Verordnung der Gemeinde, Höchststrafe nach Tattag, Jugendliche | `tiermitnahme_erst_seit_2025`, `stmk_bettelei_verordnung`, `jugend_offen_bei_nichterfuellung` |
 | [`StLSG/Tierhaltung.lean`](AustrianLawLean/StLSG/Tierhaltung.lean) | §§ 3b, 3c, 3e, 4 Abs 6, 5a StLSG: Hunde, gefährliche Tiere, Schipisten | `park_braucht_leine`, `alte_meldung_gilt` |
+| [`StLSG/Zelten.lean`](AustrianLawLean/StLSG/Zelten.lean) | Zelte, Wohnwagen und Wohnmobile: Verordnung der Gemeinde (§ 1 Abs 3 StLSG) | `stmk_zustimmung` |
 | [`StmkAWG/Anschluss.lean`](AustrianLawLean/StmkAWG/Anschluss.lean) | §§ 6 Abs 3 und 5, 8 Abs 3 und 4 Steiermärkisches AWG 2004 | `anschlusspflichtBesteht`, `antragEnde`, `entbindung`, `missstandLetzterTag` |
 | [`StmkAWG/Gebuehr.lean`](AustrianLawLean/StmkAWG/Gebuehr.lean) | § 13 Abs 2, 5 und 6 Steiermärkisches AWG 2004 | `ertragZulaessig`, `gebuehrPflicht`, `einspruch` |
 | [`StmkAWG/Strafen.lean`](AustrianLawLean/StmkAWG/Strafen.lean) | § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `stmk_strafe_grenze` |
 | [`StmkAWG/Tatbestaende.lean`](AustrianLawLean/StmkAWG/Tatbestaende.lean) | §§ 12 Abs 1 bis 4, 18 Abs 1 Steiermärkisches AWG 2004 | `strafbar`, `eigentumsUebergang`, `vorbesitzerHaftet` |
 | [`StmkBauG/Querschnitt.lean`](AustrianLawLean/StmkBauG/Querschnitt.lean) | §§ 19, 20, 21 Stmk. BauG, VwGH Ra 2016/06/0149 | `pv_randfaelle`, `melden_nur_mit_abstaenden`, `gartenhaus_randfaelle` |
+| [`StmkBaumSchG/Schutz.lean`](AustrianLawLean/StmkBaumSchG/Schutz.lean) | Baumschutz in der Steiermark nur in einer Baumschutzzone der Gemeinde (§§ 1, 2 Stmk. BaumschutzG) | `stmk_ohne_verordnung`, `stmk_obstbaum` |
 | [`StmkBuG/Ausschank.lean`](AustrianLawLean/StmkBuG/Ausschank.lean) | §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen` |
 | [`StmkBuG/Betrieb.lean`](AustrianLawLean/StmkBuG/Betrieb.lean) | §§ 1, 3 bis 7 StBuG 1979 | `kastanien_und_warm`, `untersagung_stufen` |
 | [`StmkBZG/Bienenstand.lean`](AustrianLawLean/StmkBZG/Bienenstand.lean) | §§ 4, 12, 13, 16 Stmk. Bienenzuchtgesetz | `stmk_wander_mono` |
@@ -3667,6 +3683,7 @@
 | [`TirBWG/Strafen.lean`](AustrianLawLean/TirBWG/Strafen.lean) | § 12 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_strafrahmen` |
 | [`TirBWG/Wanderung.lean`](AustrianLawLean/TirBWG/Wanderung.lean) | §§ 5, 6, 7 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_pflichten_maengel`, `tirol_raubbienen` |
 | [`TirBWG/Zucht.lean`](AustrianLawLean/TirBWG/Zucht.lean) | §§ 8, 9a, 14 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_schutzgebiet_neun_km`, `tirol_bestand_nur_halten` |
+| [`TirCampG/Ausserhalb.lean`](AustrianLawLean/TirCampG/Ausserhalb.lean) | Kampieren außerhalb von Campingplätzen verboten (§ 3 TirCampG) | `tirol_zustimmung_egal`, `tirol_gemeindeflaeche` |
 | [`TirCampG/Begriff.lean`](AustrianLawLean/TirCampG/Begriff.lean) | § 2 lit f und lit g TirCampG, VwGH Ro 2022/06/0014 | `wechselnd_grenze`, `wechsel_unterbrechung_grenze`, `wechselnd_monoton`, `lesarten_unterbrechung` |
 | [`TirCampG/Bewilligung.lean`](AustrianLawLean/TirCampG/Bewilligung.lean) | § 6 Abs 1 lit a bis c, § 16 Abs 1, § 17 Abs 4 TirCampG, mit Stichtagen | `kurzzeit_grenze`, `mobilheim_grenze`, `mobilheim_altbestand`, `halb_grenze`, `groesse_stichtag`, `strafe_stichtag`, `lvwg_terrassen` |
 | [`TirCampG/Strafen.lean`](AustrianLawLean/TirCampG/Strafen.lean) | § 16 Abs 1 und 3 TirCampG: Tatbestand, Höchststrafe, Gemeindeanteil | `mobilheim_ohne_anzeige_straflos`, `strafrahmen_je_tat` |
@@ -3692,9 +3709,11 @@
 | [`TirKAG/Kostenbeitrag.lean`](AustrianLawLean/TirKAG/Kostenbeitrag.lean) | § 41a Tir KAG (Kostenbeitrag je Pflegetag) | `tirol_hoechstens_2026` |
 | [`TirLFG/Kosten.lean`](AustrianLawLean/TirLFG/Kosten.lean) | §§ 23, 26, 28 LFG 2001 | `pflicht_beispiele`, `verdienstentgang_beispiele` |
 | [`TirLFG/Mitglieder.lean`](AustrianLawLean/TirLFG/Mitglieder.lean) | §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `aktivdienst_erster_jaenner`, `amtsende_frueher`, `mindeststaerke_monoton` |
+| [`TirLPG/Draussen.lean`](AustrianLawLean/TirLPG/Draussen.lean) | Lärm (§§ 1, 2) und Betteln (§ 10) im Tir. LPolG | `tir_stilles_betteln` |
 | [`TirLPG/Hundehaltung.lean`](AustrianLawLean/TirLPG/Hundehaltung.lean) | § 6a Tiroler Landes-Polizeigesetz, Sachkunde-Verordnung | `tir_ortschaft_leine_oder_maulkorb` |
 | [`TirLTWO/Wahlrecht.lean`](AustrianLawLean/TirLTWO/Wahlrecht.lean) | §§ 2 bis 4 Tiroler Landtagswahlordnung 2017, Art 17 Landesordnung: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`, `tir_waehlbar_ja_wahlberechtigt` |
 | [`TirMSchG/Schulgeld.lean`](AustrianLawLean/TirMSchG/Schulgeld.lean) | § 9 TMG (Schulgeld, Aufteilung der Einnahmen), Rechtsprechung: keine Treffer | `anteil_le_einnahme` |
+| [`TirNSchG/Baeume.lean`](AustrianLawLean/TirNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 27 TNSchG) | `baumGeschuetzt_nein` |
 | [`TirOBG/Bewilligung.lean`](AustrianLawLean/TirOBG/Bewilligung.lean) | §§ 4, 5, 6, 17, 19, 23, 45 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `nie_neben_baubewilligung`, `zone_nimmt_nichts_weg` |
 | [`TirOBG/Strafen.lean`](AustrianLawLean/TirOBG/Strafen.lean) | § 43 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `bewilligung_heisst_strafbar`, `bauverfahren_nicht_strafbar` |
 | [`TirOBG/Verfahren.lean`](AustrianLawLean/TirOBG/Verfahren.lean) | §§ 5, 7, 19, 21, 22, 23a, 24, 25 Tiroler Stadt- und Ortsbildschutzgesetz 2021, §§ 52a, 52b Tiroler Bauordnung 2022 | `keine_fiktion_ueber_11kw`, `denkmal_ohne_bewilligung` |
@@ -4080,6 +4099,7 @@
 | [`VbgBZG/Bienenstand.lean`](AustrianLawLean/VbgBZG/Bienenstand.lean) | §§ 2, 3, 10 Vbg. Bienenzuchtgesetz | `vbg_sensibel_sieben`, `vbg_wander_vierhundert_und_beeintraechtigung` |
 | [`VbgBZG/Strafen.lean`](AustrianLawLean/VbgBZG/Strafen.lean) | §§ 8, 9 Vbg. Bienenzuchtgesetz | `vbg_strafrahmen` |
 | [`VbgBZG/Zucht.lean`](AustrianLawLean/VbgBZG/Zucht.lean) | §§ 4, 5, 6, 10 Vbg. Bienenzuchtgesetz | `vbg_schutzgebiet_vier_km`, `vbg_heimstand_bewilligung` |
+| [`VbgCampG/Ausserhalb.lean`](AustrianLawLean/VbgCampG/Ausserhalb.lean) | Kampieren außerhalb von Campingplätzen: Untersagung und Verordnung (§ 14 VbgCampG) | `vbg_nur_gemeinde` |
 | [`VbgCampG/Begriff.lean`](AustrianLawLean/VbgCampG/Begriff.lean) | § 1 Abs 2 lit a, lit c, lit g VbgCampG | `vbg_flaeche_grenze`, `tage_grenze`, `jugendlager_ausgenommen`, `dauerstandplatz_grenze`, `nachbar_grenze`, `campingplatz_beispiel` |
 | [`VbgCampG/Bewilligung.lean`](AustrianLawLean/VbgCampG/Bewilligung.lean) | § 2 Abs 6 und 7, § 5 Abs 1, § 20 Abs 2, § 19 Abs 2 VbgCampG, mit Stichtagen | `mobilheim_anteil_grenze`, `dauer_anteil_stichtag`, `verordnung_grenze`, `mobilheim_groesse_stichtag`, `gueltig_grenze`, `gueltig_alt`, `gueltig_rechtsmittel`, `gueltig_verschiebung_offen`, `widmung_bestand`, `strafe_kategorie`, `beispiel_platz_vbg` |
 | [`VbgCampG/Strafen.lean`](AustrianLawLean/VbgCampG/Strafen.lean) | § 19 Abs 1, 2 und 4 VbgCampG: Strafgruppe und Dauerdelikt je Buchstabe | `gruppen`, `dauerdelikt_liste` |
@@ -4098,7 +4118,9 @@
 | [`VbgKBBG/Besuchsausnahmen.lean`](AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean) | §§ 26 Abs 1 bis 6 und 27 Abs 1, 3 Vbg KBBG: Ausnahmegründe, Antrag bis Ende Mai, Bescheidverlangen binnen vierzehn Tagen, Widerruf, Fernbleiben, Zeiten der Besuchspflicht | `ausnahmegrund`, `antragRechtzeitig`, `ausnahmeWirkt`, `fernbleibenGerechtfertigt` |
 | [`VbgKBBG/Besuchspflicht.lean`](AustrianLawLean/VbgKBBG/Besuchspflicht.lean) | §§ 26, 27 Vbg. KBBG: Besuchspflicht auch mit vier Jahren und Sprachbedarf, vorzeitige Schule befreit, Entgeltfreiheit nach § 27 Abs 1 nur für Einrichtungen von Gebietskörperschaften und ab fünf Jahren | `besuchspflichtig`, `vorzeitig_befreit`, `entgeltfrei_grenze` |
 | [`VbgKJG/Uebertretung.lean`](AustrianLawLean/VbgKJG/Uebertretung.lean) | § 21 Abs 2 Vbg. KJG | `zu_hause_keine_uebertretung` |
+| [`VbgLSG/Draussen.lean`](AustrianLawLean/VbgLSG/Draussen.lean) | Lärm (§§ 1, 2), Betteln (§ 7) und Bewilligung (§ 8) im Vbg. LSG | `vbg_stilles_betteln`, `vbg_haus_zu_haus` |
 | [`VbgLSG/Hundehaltung.lean`](AustrianLawLean/VbgLSG/Hundehaltung.lean) | § 6 Vorarlberger Landes-Sicherheitsgesetz, Kampfhunde-Verordnung | `vbg_nur_spielplaetze` |
+| [`VbgNatSchG/Baeume.lean`](AustrianLawLean/VbgNatSchG/Baeume.lean) | Einzelne Bäume als örtliches Naturdenkmal (§ 29 Vbg. GNL) | `baumGeschuetzt_nein` |
 | [`VbgOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean) | §§ 2 bis 5 Vorarlberger Werktag-Öffnungszeitenverordnung (Zeiten an Werktagen) | `vbg_verordnung_nie_nein` |
 | [`VbgPFG/Foerderung.lean`](AustrianLawLean/VbgPFG/Foerderung.lean) | §§ 1, 1a, 2, 3, 4, 12 PFG Vorarlberg: Anspruch, Sockel ab drei Abgeordneten, Antragsfristen, Auszahlung, Wahlwerbungsgrenze und Rückzahlung | `rueckzahlung_null_gdw`, `vbgSofort_plus_rest` |
 | [`VbgPFG/Sanktionen.lean`](AustrianLawLean/VbgPFG/Sanktionen.lean) | §§ 1a bis 1c, 10 bis 12, 14 PFG Vorarlberg: Berichtsfrist, Plakate, Standorte, Spendenschwellen, Rückzahlung | `vbgLitE_lvwg`, `vbgStandorte_grenzen` |
@@ -4416,6 +4438,7 @@
 | [`WrLBG/Obduktion.lean`](AustrianLawLean/WrLBG/Obduktion.lean) | § 13 Wiener Leichen- und Bestattungsgesetz (Privatobduktion: Zustimmung, Todesbescheinigung, Arzt, Räume) | `privatobduktion_hindernis_schlaegt_offen`, `keine_angehoerigen_offen` |
 | [`WrLBG/Totenbeschau.lean`](AustrianLawLean/WrLBG/Totenbeschau.lean) | §§ 1, 2, 10, 36 Wiener Leichen- und Bestattungsgesetz (Tot- und Fehlgeburt, Anzeigepflicht in der Reihenfolge, vier Wochen Unterbringung) | `einordnung_gewichtsgrenze`, `einordnung_laengengrenze`, `unterbringung_grenze`, `einordnung_offen_gdw` |
 | [`WrLBG/Urne.lean`](AustrianLawLean/WrLBG/Urne.lean) | §§ 25, 25a, 30 Abs 5 bis 7 Wiener Leichen- und Bestattungsgesetz, VwGH Ra 2021/11/0167 (Urne in der Wohnung, Privatbegräbnisstätte für Asche, Verstreuen) | `urne_ohne_eigentuemerzustimmung`, `urne_hindernis_schlaegt_offen`, `areal_anlage_nie_bewilligungsfaehig`, `beendigungsanzeige_grenze` |
+| [`WrNSchG/Campieren.lean`](AustrianLawLean/WrNSchG/Campieren.lean) | Campieren im Wiener Grünland (§ 17 Abs 2 Z 2 Wr. NSchG) | `wien_zustimmung_egal`, `wien_garten` |
 | [`WrParkG/Parkometer.lean`](AustrianLawLean/WrParkG/Parkometer.lean) | §§ 1 Abs 1a, 2, 4, 5, 5a Parkometergesetz 2006 (Wien), W-ANOP § 1, VwGH Ra 2014/17/0032 | `organ_nicht_fuer_auskunft`, `organ_unter_hoechststrafe`, `rundeAuf5_wie_gesetz`, `sperre_nur_mit_beiden` |
 | [`WrProstG/Querschnitt.lean`](AustrianLawLean/WrProstG/Querschnitt.lean) | §§ 2, 4, 5, 7, 9, 17 WPG 2011 (Wien), § 21 Abs 2 ABGB (Lesart) | `wr_ausuebungVerboten_grenze`, `frist_eine_woche_grenze`, `frist_zwei_wochen_grenze`, `aenderung_grenze`, `wr_wiederholung_nie_niedriger`, `ausnahme_nur_fuer_genanntes_verbot`, `wr_strasse_grenze` |
 | [`WrProstG/Verfahren.lean`](AustrianLawLean/WrProstG/Verfahren.lean) | §§ 14, 17 Abs 7, 8 und 9a Wiener Prostitutionsgesetz 2011 | `jugendliche_grenze`, `schliessung_monat_grenze` |

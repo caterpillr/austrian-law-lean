@@ -1,0 +1,37 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000814",
+  "indizes": [
+    "55 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ NSchG 2000",
+      "gesetzesnummer": "20000814",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40007760",
+      "hash": "sha256:49a673f541ccc9e5fce24c2e0c5fce0c609c3e3cf15908fdf03b63ab4c33e368",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeNSchG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ NSchG 2000",
+      "gesetzesnummer": "20000814",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40007769",
+      "hash": "sha256:c6750fb180a632c8296301f170955a3693b8c3b84996d6b682e038a810c6a76c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeNSchG/Draussen.lean"
+      ]
+    }
+  ]
+}
