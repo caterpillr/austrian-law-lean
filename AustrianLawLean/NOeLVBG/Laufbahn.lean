@@ -115,7 +115,12 @@ def jubilaeum (stichtag : Datum) (s : Stand) : Option Ergebnis :=
   if Datum.lt stichtag fassungsbeginn54 then none else
   some <|
     match satzProzent s.dienstjahre with
-    | none => if 35 ≤ s.dienstjahre ∧ s.dienstjahre < 40 then .offen else .keinJubilaeum
+    | none =>
+      if 35 ≤ s.dienstjahre ∧ s.dienstjahre < 40 then
+        match Wertung.oder s.unbegruendeterAustritt s.verschuldeteEntlassung with
+        | .ja => .verloren
+        | _ => .offen
+      else .keinJubilaeum
     | some p =>
       match Wertung.oder s.unbegruendeterAustritt s.verschuldeteEntlassung with
       | .ja => .verloren
@@ -134,6 +139,7 @@ theorem jubilaeum_beispiele :
     jubilaeum ⟨2026, 11, 1⟩ { beispielStand with dienstjahre := 30 } = some (.betrag 300000) ∧
     jubilaeum ⟨2026, 11, 1⟩ { beispielStand with dienstjahre := 29 } = some .keinJubilaeum ∧
     jubilaeum ⟨2026, 11, 1⟩ { beispielStand with dienstjahre := 37 } = some .offen ∧
+    jubilaeum ⟨2026, 11, 1⟩ { beispielStand with dienstjahre := 37, verschuldeteEntlassung := .ja } = some .verloren ∧
     jubilaeum ⟨2023, 11, 1⟩ beispielStand = none := by decide
 
 /-- § 54 Abs 8: Austritt ohne wichtigen Grund oder verschuldete Entlassung kosten den Anspruch, ein offener Grund lässt ihn offen. -/

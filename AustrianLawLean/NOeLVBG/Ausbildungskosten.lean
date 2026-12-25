@@ -225,7 +225,8 @@ def verjaehrt (k : Fristkalender) (beginn tag : Datum) (gehemmt : Wertung) : Opt
   if beginn.jahr < 2015 ∨ tag.jahr < 2000 ∨ gehemmt ≠ .nein then none else
   let ohne := Datum.toTag (Datum.plusJahre beginn 3)
   let rechnerisch := ohne + Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht k false false (Datum.toTag beginn) ohne
-  let verschoben := (Regel.zivilrecht.ende k rechnerisch).spaet
+  let spaet := ohne + Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht k false true (Datum.toTag beginn) ohne
+  let verschoben := (Regel.zivilrecht.ende k spaet).spaet
   let t := Datum.toTag tag
   some (if t ≤ rechnerisch then .nein else if verschoben < t then .ja else .offen)
 
@@ -238,6 +239,7 @@ theorem verjaehrung_grenze_noelvbg :
     verjaehrt Grundlagen.Fristende.kalender2026 ⟨2023, 3, 15⟩ ⟨2026, 3, 17⟩ .ja = none ∧
     verjaehrt Grundlagen.Fristende.kalender2026 ⟨2014, 3, 15⟩ ⟨2017, 3, 17⟩ .nein = none ∧
     verjaehrt Grundlagen.Fristende.kalender2026 ⟨2019, 6, 1⟩ ⟨2022, 7, 11⟩ .nein = some .nein ∧
-    verjaehrt Grundlagen.Fristende.kalender2026 ⟨2019, 6, 1⟩ ⟨2022, 7, 12⟩ .nein = some .ja := by decide +kernel
+    verjaehrt Grundlagen.Fristende.kalender2026 ⟨2019, 6, 1⟩ ⟨2022, 7, 12⟩ .nein = some .ja ∧
+    verjaehrt Grundlagen.Fristende.kalender2026 ⟨2017, 3, 21⟩ ⟨2020, 4, 15⟩ .nein = some .offen := by decide +kernel
 
 end AustrianLawLean.NOeLVBG.Ausbildungskosten

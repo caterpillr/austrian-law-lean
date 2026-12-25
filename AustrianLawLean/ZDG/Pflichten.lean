@@ -190,7 +190,8 @@ def beschwerdeRechtzeitig (regel : Regel) (k : Fristkalender) (schlichtungErfolg
   else
     let beide (t : Nat) : Ende := Ende.aus t (regel.ende k t).spaet
     let grenze (start ende : Datum) : Wertung :=
-      GrundverkehrFrist.offenBis ((beide ende.toTag).rechtzeitig tag.toTag) (GrundverkehrFrist.beruehrt2020 start ende)
+      GrundverkehrFrist.offenBis ((beide ende.toTag).rechtzeitig tag.toTag)
+        (GrundverkehrFrist.beruehrt2020 start (GrundverkehrFrist.spaetestesEnde ende))
         (GrundverkehrFrist.endeAvgOderArt5 (GrundverkehrFrist.verlaengertAntrag start ende)) tag
     let jahr := grenze kenntnis (kenntnis.plusJahre 1)
     some <| match wegfall with
@@ -235,7 +236,8 @@ theorem beschwerde_zwei_jahre :
       beschwerdeRechtzeitig .art5 kalender2026 true ⟨2026, 6, 1⟩ none ⟨2027, 6, 2⟩ = some .nein ∧
       beschwerdeRechtzeitig .art5 kalender2026 false ⟨2026, 6, 1⟩ none ⟨2026, 7, 1⟩ = some .nein ∧
       beschwerdeRechtzeitig .art5 kalender2026 true ⟨2012, 6, 1⟩ none ⟨2013, 6, 1⟩ = none ∧
-      beschwerdeRechtzeitig .art5 kalender2026 true ⟨2019, 4, 1⟩ none ⟨2020, 4, 15⟩ = some .offen := by
+      beschwerdeRechtzeitig .art5 kalender2026 true ⟨2019, 4, 1⟩ none ⟨2020, 4, 15⟩ = some .offen ∧
+      beschwerdeRechtzeitig .art5 kalender2026 true ⟨2019, 3, 21⟩ none ⟨2020, 4, 15⟩ = some .offen := by
   decide +kernel
 
 /-- Endet die Frist an einem Samstag (20. Juni 2026), ist der folgende Montag offen. -/

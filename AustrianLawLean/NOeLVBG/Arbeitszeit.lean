@@ -149,7 +149,7 @@ theorem ruhezeit_mindestens (m : Nat) : 660 ≤ mindestRuheMinuten m ∧ (780 �
 für die Verlängerung nach Abs 2 an. Ohne sie ist unter elf Stunden `verletzt`, und bei einem Dienst über 13 Stunden ist zwischen elf
 Stunden und dem verlängerten Maß `offen`. `tagesgrenze` prüft nur den Dienst. -/
 def ruhezeit (stichtag : Datum) (r : Rahmen) (v : Verlaengerung) (minuten ruheMinuten : Nat) : Option Ergebnis :=
-  if v.abs2Taetigkeit then pruefe stichtag r (decide (mindestRuheMinuten minuten ≤ ruheMinuten))
+  if v.abs2Taetigkeit && v.aussergewoehnlich == .nein then pruefe stichtag r (decide (mindestRuheMinuten minuten ≤ ruheMinuten))
   else if ruheMinuten < 660 then pruefe stichtag r false
   else if mindestRuheMinuten minuten ≤ ruheMinuten then pruefe stichtag r true
   else (pruefe stichtag r true).map (fun e => if e = .eingehalten then .offen else e)
@@ -172,7 +172,8 @@ theorem ruhezeit_beispiele :
     ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨false, .nein⟩ 480 659 = some .verletzt ∧
     ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨true, .nein⟩ 840 719 = some .verletzt ∧
     ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨false, .ja⟩ 840 660 = some .offen ∧
-    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨false, .ja⟩ 840 659 = some .verletzt := by decide
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨false, .ja⟩ 840 659 = some .verletzt ∧
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨true, .ja⟩ 840 660 = some .offen := by decide
 
 /-- § 14g: Betriebe sind nicht geregelt, nicht erlaubt; beim Katastrophenschutz hängt das Ergebnis an der Wertung. -/
 theorem betrieb_nicht_geregelt :

@@ -73,3 +73,5 @@ Zivildienstgeld für einen vollen Monat ist über die Tagesfunktion falsch, und 
 | 4.1 | Fragen in `frage_zdg_guter_glaube` und `frage_zdg_wahl` umbenannt. |
 | 4.2, 4.3 | Befund als Beispiel gekennzeichnet, Frage zur Vertretung ergänzt. |
 | 4.4 | Docstring berichtigt, `auszahlungsBetrag` rundet nach § 54 Abs 3 HGG 2001. |
+
+Nachprüfung der Korrekturen (dritter Agent): Fristenden am 21. März 2020 bei `anspruchRechtzeitig` und `beschwerdeRechtzeitig` nachgebessert.

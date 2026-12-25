@@ -454,7 +454,7 @@ def anspruchRechtzeitig (regel : Regel) (k : Fristkalender) (dienstEnde geltend 
   else
     let t := (dienstEnde.plusMonate 6).toTag
     GrundverkehrFrist.offenBis ((Ende.aus t (regel.ende k t).spaet).rechtzeitig geltend.toTag)
-      (GrundverkehrFrist.beruehrt2020 dienstEnde (dienstEnde.plusMonate 6))
+      (GrundverkehrFrist.beruehrt2020 dienstEnde (GrundverkehrFrist.spaetestesEnde (dienstEnde.plusMonate 6)))
       (GrundverkehrFrist.endeAvgOderArt5 (GrundverkehrFrist.verlaengertAntrag dienstEnde (dienstEnde.plusMonate 6))) geltend
 
 /-! ## Sätze -/
@@ -629,7 +629,8 @@ theorem zdg_verjaehrung_grenze :
       anspruchRechtzeitig .art5 kalender2026 ⟨2026, 4, 4⟩ ⟨2026, 10, 5⟩ = .offen ∧
       anspruchRechtzeitig .art5 kalender2026 ⟨2010, 3, 31⟩ ⟨2010, 4, 1⟩ = .offen ∧
       anspruchRechtzeitig .art5 kalender2026 ⟨2019, 9, 30⟩ ⟨2020, 4, 15⟩ = .offen ∧
-      anspruchRechtzeitig .art5 kalender2026 ⟨2019, 9, 30⟩ ⟨2020, 6, 1⟩ = .nein := by
+      anspruchRechtzeitig .art5 kalender2026 ⟨2019, 9, 30⟩ ⟨2020, 6, 1⟩ = .nein ∧
+      anspruchRechtzeitig .art5 kalender2026 ⟨2019, 9, 21⟩ ⟨2020, 4, 15⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.ZDG.Bezuege

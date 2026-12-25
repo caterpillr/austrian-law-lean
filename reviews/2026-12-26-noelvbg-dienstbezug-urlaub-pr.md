@@ -112,3 +112,5 @@ gelesen). Vorschlag: beides in die Antwort (‚nicht im Eintrittsjahr, nicht im 
 | 3.1 | Sondervertrag nach § 3 im Fragenkopf und unter Nicht modelliert. |
 | 3.2, 3.3 | Voraussetzung der Nachtarbeit und § 71 Abs 18 in den Docstrings. |
 | 4.1, 4.2 | Köpfe berichtigt. |
+
+Nachprüfung der Korrekturen (dritter Agent): `ruhezeit` bei Abs 2 und Abs 5 zugleich, `jubilaeum` bei feststehendem Verlust ab 35 Jahren und `verjaehrt` bei Fristende am 21. März 2020 nachgebessert.
