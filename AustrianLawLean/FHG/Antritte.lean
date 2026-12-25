@@ -40,8 +40,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Zählung (`weitererAntritt`) und die Aufzählung der Termine gelten im Modell ab dem 1. März 2012 (BGBl. I Nr. 74/2011, § 26 Abs 6 FHG),
-davor `offen`. § 13 Abs 6 Satz 3 rechnet ab dem 1. Jänner 2021; die Ausnahme für strukturierte mündliche Prüfungen und für die elektronische
+Die Zählung (`weitererAntritt`) gilt im Modell ab dem 1. März 2012 (BGBl. I Nr. 74/2011, § 26 Abs 6 FHG), davor `offen`.
+`termineGenuegen`, `abweichendeMethode`, `immanent` und `neuaufnahme` haben keinen Stichtag (§ 13 Abs 2 und 3 lauten am 31. Dezember 2020
+gleich; § 18 Abs 2 nannte damals „automatisch“ eine kommissionelle Prüfung, mit denselben Stufen). `modalitaetenRechtzeitig` rechnet ab
+dem 1. Jänner 2021: davor hieß es „zu Beginn“ statt „spätestens zu Beginn“ (`NOR40201688`). § 13 Abs 6 Satz 3 rechnet ab dem 1. Jänner 2021; die Ausnahme für strukturierte mündliche Prüfungen und für die elektronische
 Einsicht gibt es seit 1. Juli 2024 (BGBl. I Nr. 50/2024, § 26 Abs 16 FHG). § 20 Satz 1 nannte vor dem 1. Juli 2024 als Beispiel die
 „Verwendung unerlaubter Hilfsmittel“; die Anrechnungsregel des Satzes 2 ist unverändert. § 13a gibt es seit 1. Oktober
 2021 (BGBl. I Nr. 177/2021, § 26 Abs 13 FHG); für Prüfungen davor antwortet das Modell zum Abbruch `offen`. Sonderregeln zur
@@ -49,8 +51,8 @@ COVID-19-Pandemie für Prüfungen an Fachhochschulen (Studienjahre ab 2019/20) s
 
 ## Rechtsprechung
 
-Abgefragt am 25. 12. 2026: `ris.py judikatur "FHG §13"`, `"FHG §20"` und `"FHStG §20"` bei VwGH, Justiz, VfGH und LVwG; `"FHStG §13"` bei
-VwGH und Justiz; `"FHStG §18"` bei VwGH und Justiz. `FHStG §13` trifft nur die alte Akkreditierungsnorm (VwGH 2009/10/0223), `FHStG §18`
+Abgefragt am 25. 12. 2026: `ris.py judikatur "FHG §13"`, `"FHG §20"` und `"FHStG §20"` bei VwGH, Justiz, VfGH und LVwG; `"FHStG §13"`,
+`"FHG §13a"`, `"FHG §18"` und `"FHG §21"` bei VwGH und Justiz (`FHG §18`: Justiz 0, sonst ohne Treffer); `"FHStG §18"` bei VwGH und Justiz. `FHStG §13` trifft nur die alte Akkreditierungsnorm (VwGH 2009/10/0223), `FHStG §18`
 nur 4 Ob 93/19h (Studienjahr, siehe `FHG.Pruefungen`).
 
 * **VwGH 27. 3. 2014, Ro 2014/10/0034** (`ECLI:AT:VWGH:2014:RO2014100034.J02`), Rechtssatz zu § 20 FHStG: »Ein "Recht auf Durchführung eines
@@ -104,13 +106,18 @@ theorem abweichende_methode_beispiele :
     abweichendeMethode true .ja .ja = .ja ∧ abweichendeMethode false .ja .ja = .nein ∧ abweichendeMethode true .nein .offen = .nein ∧
     abweichendeMethode true .ja .nein = .nein ∧ abweichendeMethode true .offen .ja = .offen := by decide
 
-/-- Werden die beiden Wertungen entschieden, verfeinert sich das Ergebnis. -/
-theorem abweichende_methode_monoton (n : Bool) (u : Wertung) :
-    Monoton (abweichendeMethode n u) := by
-  intro x y h
-  rcases h with rfl | rfl
-  · cases n <;> cases u <;> cases y <;> first | exact Or.inl rfl | exact Or.inr rfl
-  · exact Or.inr rfl
+/-- Wird eine der beiden Wertungen entschieden, verfeinert sich das Ergebnis. -/
+theorem abweichende_methode_monoton (n : Bool) (u b : Wertung) :
+    Monoton (abweichendeMethode n u) ∧ Monoton (fun x => abweichendeMethode n x b) := by
+  constructor
+  · intro x y h
+    rcases h with rfl | rfl
+    · cases n <;> cases u <;> cases y <;> first | exact Or.inl rfl | exact Or.inr rfl
+    · exact Or.inr rfl
+  · intro x y h
+    rcases h with rfl | rfl
+    · cases n <;> cases b <;> cases y <;> first | exact Or.inl rfl | exact Or.inr rfl
+    · exact Or.inr rfl
 
 /-- § 13 Abs 3 letzter Satz FHG: Genügen die angesetzten Termine für ein Semester? Ohne Termin für den Anfang oder für das Ende nein; mit beiden
     bleibt die „ausreichende Zahl“ offen. -/
@@ -120,19 +127,26 @@ def termineGenuegen (amAnfang amEnde : Bool) : Wertung := if amAnfang && amEnde 
 theorem termine_beispiele :
     termineGenuegen true false = .nein ∧ termineGenuegen false true = .nein ∧ termineGenuegen true true = .offen := by decide
 
-/-- § 13 Abs 4 FHG: Sind die Prüfungsmodalitäten „spätestens zu Beginn“ der Lehrveranstaltung bekannt gegeben? -/
-def modalitaetenRechtzeitig (bekanntgabe lvBeginn : Datum) : Bool := bekanntgabe.le lvBeginn
+/-- § 13 Abs 4 FHG: Sind die Prüfungsmodalitäten „spätestens zu Beginn“ der Lehrveranstaltung bekannt gegeben? `none` für
+    Lehrveranstaltungen, die vor dem 1. Jänner 2021 beginnen. -/
+def modalitaetenRechtzeitig (bekanntgabe lvBeginn : Datum) : Option Bool :=
+  if lvBeginn.lt ⟨2021, 1, 1⟩ then none else some (bekanntgabe.le lvBeginn)
 
-/-- Grenze beidseitig: am Beginntag rechtzeitig, am Tag danach nicht. -/
+/-- Grenze beidseitig: am Beginntag rechtzeitig, am Tag danach nicht; vor 2021 nicht modelliert. -/
 theorem modalitaeten_grenze :
-    modalitaetenRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = true ∧ modalitaetenRechtzeitig ⟨2026, 10, 2⟩ ⟨2026, 10, 1⟩ = false := by decide
+    modalitaetenRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = some true ∧
+    modalitaetenRechtzeitig ⟨2026, 10, 2⟩ ⟨2026, 10, 1⟩ = some false ∧
+    modalitaetenRechtzeitig ⟨2020, 9, 1⟩ ⟨2020, 10, 1⟩ = none := by decide
 
-/-- § 13a Z 1 FHG: Sind die Standards für die Geräte „vor dem Beginn des Semesters“ bekannt gegeben? -/
-def standardsRechtzeitig (bekanntgabe semesterBeginn : Datum) : Bool := bekanntgabe.lt semesterBeginn
+/-- § 13a Z 1 FHG: Sind die Standards für die Geräte „vor dem Beginn des Semesters“ bekannt gegeben? `none` für Semester, die vor dem
+    1. Oktober 2021 beginnen (§ 13a gab es noch nicht). -/
+def standardsRechtzeitig (bekanntgabe semesterBeginn : Datum) : Option Bool :=
+  if semesterBeginn.lt ⟨2021, 10, 1⟩ then none else some (bekanntgabe.lt semesterBeginn)
 
-/-- Grenze: am Tag davor rechtzeitig, am Beginntag nicht mehr. -/
+/-- Grenze: am Tag davor rechtzeitig, am Beginntag nicht mehr; vor dem 1. Oktober 2021 keine Regel. -/
 theorem standards_grenze :
-    standardsRechtzeitig ⟨2026, 9, 30⟩ ⟨2026, 10, 1⟩ = true ∧ standardsRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = false := by decide
+    standardsRechtzeitig ⟨2026, 9, 30⟩ ⟨2026, 10, 1⟩ = some true ∧ standardsRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = some false ∧
+    standardsRechtzeitig ⟨2021, 1, 1⟩ ⟨2021, 3, 1⟩ = none := by decide
 
 /-- Art einer Prüfungsfrage. -/
 inductive Frageart where
@@ -147,11 +161,13 @@ def abJaenner2021 : Datum := ⟨2021, 1, 1⟩
 /-- Beginn der Fassung BGBl. I Nr. 50/2024. -/
 def abJuli2024 : Datum := ⟨2024, 7, 1⟩
 
-/-- § 13 Abs 6 Satz 2 und 3 FHG: Darf von dieser Frage samt Antwortmöglichkeiten eine Kopie angefertigt werden? Geschlossene Fragen nie
-    (ab 2021), strukturierte mündliche Fragen seit 1. Juli 2024 nicht mehr; davor nennt der Text sie nicht, und ob sie „geschlossen“ sind, ist
-    offen. -/
-def kopieErlaubt (art : Frageart) (stichtag : Datum) : Wertung :=
+/-- § 13 Abs 6 FHG: Besteht ein **Recht** auf eine Kopie dieser Frage samt Antwortmöglichkeiten? Das Recht setzt die rechtzeitig (binnen sechs
+    Monaten, `FHG.Pruefungen.einsichtRechtzeitig`) verlangte Einsicht voraus und besteht bei geschlossenen Fragen nicht (ab 2021), bei
+    strukturierten mündlichen Fragen seit 1. Juli 2024 nicht mehr; davor nennt der Text diese nicht, und ob sie „geschlossen“ sind, ist offen.
+    `nein` heißt „kein Anspruch“, nicht „verboten“. -/
+def kopierRecht (art : Frageart) (einsichtRechtzeitigVerlangt : Bool) (stichtag : Datum) : Wertung :=
   if stichtag.lt abJaenner2021 then .offen
+  else if !einsichtRechtzeitigVerlangt then .nein
   else match art with
     | .geschlossen => .nein
     | .strukturiertMuendlich => if stichtag.lt abJuli2024 then .offen else .nein
@@ -163,9 +179,10 @@ def elektronischeEinsichtAusgenommenFestgestellt (art : Frageart) (stichtag : Da
 
 /-- Die Ausnahmen und der Fassungswechsel am 1. Juli 2024. -/
 theorem kopie_beispiele :
-    kopieErlaubt .geschlossen ⟨2026, 1, 1⟩ = .nein ∧ kopieErlaubt .sonstige ⟨2026, 1, 1⟩ = .ja ∧
-    kopieErlaubt .strukturiertMuendlich ⟨2024, 6, 30⟩ = .offen ∧ kopieErlaubt .strukturiertMuendlich ⟨2024, 7, 1⟩ = .nein ∧
-    kopieErlaubt .sonstige ⟨2020, 12, 31⟩ = .offen ∧
+    kopierRecht .geschlossen true ⟨2026, 1, 1⟩ = .nein ∧ kopierRecht .sonstige true ⟨2026, 1, 1⟩ = .ja ∧
+    kopierRecht .sonstige false ⟨2026, 1, 1⟩ = .nein ∧
+    kopierRecht .strukturiertMuendlich true ⟨2024, 6, 30⟩ = .offen ∧ kopierRecht .strukturiertMuendlich true ⟨2024, 7, 1⟩ = .nein ∧
+    kopierRecht .sonstige true ⟨2020, 12, 31⟩ = .offen ∧
     elektronischeEinsichtAusgenommenFestgestellt .geschlossen ⟨2024, 6, 30⟩ = false ∧
     elektronischeEinsichtAusgenommenFestgestellt .geschlossen ⟨2024, 7, 1⟩ = true ∧
     elektronischeEinsichtAusgenommenFestgestellt .sonstige ⟨2026, 1, 1⟩ = false := by decide
