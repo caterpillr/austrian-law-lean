@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Nationalratswahl: Wählbarkeit und Landeswahlvorschlag (§§ 41 bis 43 und 46 bis 50 NRWO 1992)
 
-Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Gesetzesnummer 10001199): § 41 (`NOR40254279`), § 42
+Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Gesetzesnummer `10001199`): § 41 (`NOR40254279`), § 42
 (`NOR40250836`), § 43 (`NOR40250837`), § 46 (`NOR40202836`), § 47 (`NOR40148869`), § 48 (`NOR40152575`), § 49
 (`NOR40250838`), § 50 (`NOR40148872`). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
