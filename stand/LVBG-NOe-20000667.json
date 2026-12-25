@@ -61,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
         "AustrianLawLean/NOeLVBG/Kuendigung.lean"
       ]
     },
@@ -75,6 +76,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
         "AustrianLawLean/NOeLVBG/Kuendigung.lean"
       ]
     },
@@ -89,9 +91,220 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean",
+        "AustrianLawLean/NOeLVBG/Laufbahn.lean"
       ],
       "notiz": "nur Abs 1 lit a als Eingabe zitiert"
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LNO40085439",
+      "hash": "sha256:f0d20297e92576409690b5f35bcb28986808811e5d3fdca74a018f78d2f46d53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
+        "AustrianLawLean/NOeLVBG/Urlaub.lean",
+        "AustrianLawLean/NOeLVBG/Laufbahn.lean",
+        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LNO40071284",
+      "hash": "sha256:ca7450a0bb0d5df1b81fcaa79b49bcd6eded025a69b42048bfcebf007f5d67ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LNO40074312",
+      "hash": "sha256:0ac00414c87fa8e448cfc133b3cc9277f04fdb25e699873af7ed57a31f094f1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40006105",
+      "hash": "sha256:68ae9b71deddc629529199bf4dc9fd1143f7f9e8de7ab0e877eea69fb5b5f6d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "LNO40071248",
+      "hash": "sha256:4f7aa644bf5fa6b5a688bc62fb714150085843f2a3d441a4e102b871d767fcd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "LNO40006107",
+      "hash": "sha256:d221e8b78f9a6d625def14e2ece02cee8fc69556f786849871ec8d546e5656f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "LNO40006108",
+      "hash": "sha256:a7ec0ab08e000a3029423d43599bcfa89e44bdde6881bbda2e55eea9f379b269",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "LNO40006109",
+      "hash": "sha256:bd1c55ede8985441d5ff930e28c3ef23df3a8ce7f886e2752469e16a9f17a253",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14e",
+      "dokumentnummer": "LNO40006110",
+      "hash": "sha256:c7e721fa1a34917e6c4ef7207f763a7b1ed92801648d69168b31729599027373",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14f",
+      "dokumentnummer": "LNO40006111",
+      "hash": "sha256:cb8c383ea7b511b076c83b6d333ef294ccf5f322afb40b654e147f5f92c4317a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14g",
+      "dokumentnummer": "LNO40006112",
+      "hash": "sha256:3f80a20522191b0970f38348421bb62315afcf4c112c4e6a4a6ecb11fb8a887f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LNO40071300",
+      "hash": "sha256:bb0c4f616f244a784b30e97797c68c1eb316e69ff8acab80ea30c88e7f273036",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Laufbahn.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "60a",
+      "dokumentnummer": "LNO40074335",
+      "hash": "sha256:0a2cdefc8dc51a36b9777497258625999f6e1147cfb0f6cf86c275f498fa1417",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LNO40006140",
+      "hash": "sha256:aeecc72d03c6726c8fc0131ac398fb8a8277b803193ae91084141d612513e564",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ LVBG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+      ]
     }
   ]
 }
