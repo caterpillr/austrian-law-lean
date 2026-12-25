@@ -101,6 +101,7 @@ Vorschlag: `Datum.le`, oder diesen einen Tag offen lassen.
 | 1.1 | Behoben: `novelle2006` (30. 5. 2006, am RIS-Fassungsstand bestimmt); `nachAufforderung` und `hoechststrafeAm` geben davor `none`; `nachAufforderungEintragung` für § 17 (schon seit 2003); Abschnitt „Geltungsbeginn“ neu. |
 | 1.2 | Behoben: `genehmigungWegenUnabwendbarkeit` wertet `zulassung` mit aus; Satz `preis_sperrt_unabwendbarkeit`. |
 | 1.3 | Behoben: `Ausnahme18.adoptionSeit` und `stichtag` als Daten; Grenzbeispiele am zehnten Jahrestag und danach. |
+| Nachtrag | Dieselbe Fehlerart im Burgenland (`bestandErfasst`, Dauer in vollen Monaten) behoben: jetzt erster und letzter Tag der Überlassung. |
 | 2.1 | Behoben: Docstring von `anbotPreisCent` und Frage auf Eigentümer oder Pächter, Lesart des „sofern“ genannt. |
 | 2.2 | Behoben: Eingabe `ersterAntragVersaeumt` gibt `none`; Verweis auf „Abs. 7“ als Lesart (gemeint Abs 8) genannt. |
 | 2.3 | Behoben: `unwirksamDurchVersaeumnis` gibt nach fünf Jahren für das schon unwirksame Geschäft `offen` (`nach_fuenf_jahren_offen`). |
