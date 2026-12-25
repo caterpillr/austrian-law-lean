@@ -1863,6 +1863,14 @@
         "AustrianLawLean/KtnSHG/Verfahren.lean",
         "AustrianLawLean/KtnSHG/Zuschlaege.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FlVfLG OÖ 1979 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Abfindung.lean"
+      ]
     }
   ]
 }
