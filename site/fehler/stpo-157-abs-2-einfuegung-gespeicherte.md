@@ -19,7 +19,7 @@ Die Anordnung nennt die Stelle, hinter der eingefügt werden soll, mit ‚gespei
 
 ## Folge
 
-Die geplanten Worte zu Datenträgern und Daten stehen nicht im konsolidierten Text. Wie ein Gericht damit umgeht, sagt diese Seite nicht. Eine spätere Berichtigung wurde nicht gesucht.
+Die geplanten Worte zu Datenträgern und Daten stehen nicht im konsolidierten Text. Wie ein Gericht damit umgeht, sagt diese Seite nicht. Am 25. Dezember 2026 stand die Anmerkung im RIS unverändert.
 
 ## Was das Modell tut
 
