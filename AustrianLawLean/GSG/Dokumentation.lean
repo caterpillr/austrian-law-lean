@@ -34,8 +34,8 @@ Berichtspflicht gilt, ist nicht entschieden).
 
 ## Befunde
 
-* Die Vereinbarungsfrist läuft ab dem Ende der Wirksamkeit, nicht ab dem Abschluss (`vereinbarung_grenze`).
-* Für den Bericht über 2016 ist jeder Abgabetag zwischen dem 2. Mai 2017 (ausschließlich) und dem 30. Juni 2017 offen
+* Die Vereinbarungsfrist der Entnahmeeinrichtung läuft ab dem Ende der Wirksamkeit, nicht ab dem Abschluss (`vereinbarung_grenze`).
+* Für den Bericht über 2016 ist jeder Abgabetag vom 1. Mai bis zum 30. Juni 2017 offen
   (`bericht_2016`).
 * Gegenüber dem BSG kennt § 18 Abs 2 GSG einen dritten Grund: die Meldepflicht bei übertragbaren Krankheiten (`meldung_hebt_auf`).
 
@@ -66,12 +66,13 @@ def aufzubewahren (beginn stichtag : Datum) (rueckverfolgbarkeit : Bool) : Optio
   if Datum.lt beginn inkrafttreten then none
   else some (Datum.le stichtag (beginn.plusJahre (jahre rueckverfolgbarkeit)))
 
-/-- § 6 Abs 4: Muss eine Vereinbarung am `stichtag` noch aufbewahrt werden? `ende` ist das Ende ihrer Wirksamkeit; `none`, solange
+/-- § 6 Abs 4 (nur Entnahmeeinrichtungen; für Gewebebanken nennt § 11 keine Frist): Muss eine Vereinbarung am `stichtag` noch aufbewahrt werden? `ende` ist das Ende ihrer Wirksamkeit; `none`, solange
 sie wirkt, ist die Aufbewahrung Pflicht (`some true`). -/
 def vereinbarungAufzubewahren (ende : Option Datum) (stichtag : Datum) : Option Bool :=
-  match ende with
-  | none => some true
-  | some e => if Datum.lt e inkrafttreten then none else some (Datum.le stichtag (e.plusJahre 10))
+  if Datum.lt stichtag inkrafttreten then none
+  else match ende with
+    | none => some true
+    | some e => if Datum.lt e inkrafttreten then none else some (Datum.le stichtag (e.plusJahre 10))
 
 /-- § 16 Abs 6: Ob der Bericht über das Kalenderjahr `berichtsjahr` bei Abgabe am `abgabe` rechtzeitig ist. Für 2008 bis 2015 der
 30. Juni des Folgejahres, ab 2017 der 30. April, für 2016 beide (dazwischen `offen`). `none` vor 2008. -/
@@ -111,9 +112,9 @@ theorem bericht_grenze :
     berichtRechtzeitig 2021 ⟨2022, 5, 2⟩ = some .offen ∧ berichtRechtzeitig 2021 ⟨2022, 5, 3⟩ = some .nein ∧
     berichtRechtzeitig 2015 ⟨2016, 6, 30⟩ = some .ja ∧ berichtRechtzeitig 2007 ⟨2008, 6, 30⟩ = none := by decide +kernel
 
-/-- Der Bericht über 2016: bis zum verschobenen Aprilende rechtzeitig, nach dem 30. Juni 2017 verspätet, dazwischen offen. -/
+/-- Der Bericht über 2016: bis zum 30. April 2017 rechtzeitig, nach dem 30. Juni 2017 verspätet, dazwischen offen. -/
 theorem bericht_2016 :
-    berichtRechtzeitig 2016 ⟨2017, 4, 30⟩ = some .ja ∧ berichtRechtzeitig 2016 ⟨2017, 6, 30⟩ = some .offen ∧
+    berichtRechtzeitig 2016 ⟨2017, 4, 30⟩ = some .ja ∧ berichtRechtzeitig 2016 ⟨2017, 5, 1⟩ = some .offen ∧ berichtRechtzeitig 2016 ⟨2017, 6, 30⟩ = some .offen ∧
     berichtRechtzeitig 2016 ⟨2017, 7, 1⟩ = some .nein ∧ berichtRechtzeitig 2017 ⟨2018, 6, 30⟩ = some .nein := by decide +kernel
 
 /-- Die Meldepflicht hebt die Verschwiegenheit auf, auch wenn die Erforderlichkeit verneint ist. -/
