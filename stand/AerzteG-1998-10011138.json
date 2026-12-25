@@ -139,6 +139,19 @@
         "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean"
       ],
       "notiz": "nur Abs 8 (Pensionssicherungsbeitrag, höchstens 20 vH) im Praxisfall 32 zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "50b",
+      "dokumentnummer": "NOR40254183",
+      "hash": "sha256:24265cb1b0b41b6762d69336d6d7aeabbcbe98b59d50c49f35df725e98a2b118",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Personenbetreuung159.lean"
+      ]
     }
   ],
   "judikatur": [
