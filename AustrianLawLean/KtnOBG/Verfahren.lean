@@ -91,7 +91,7 @@ und damit andere Module oder die Bauordnung, sie sind hier nicht eingeordnet).
 * **Ohne Hinweis auf den Verfall kein Verfall** (`ohne_hinweis_kein_verfall`).
 * **Der Antragsteller haftet für Abweichungen, auch wenn ein anderer sie gesetzt hat** (`abweichung_trifft_antragsteller`).
 * **Die Kommission kann mit einem Fehlenden nichts beschließen** (`nicht_alle_anwesend_kein_beschluss`).
-* **Ein Frühjahr 2020 macht Fristen nie zum sicheren ‚zu spät‘** (`fruehjahr_2020_nie_verspaetet`, Grenzfall).
+* **Fristen aus dem Frühjahr 2020 sind erst nach dem spätesten denkbaren Ende sicher versäumt** (`fruehjahr_2020_verspaetet_erst_nach_spaetestem_ende`, Grenzfall).
 
 ## Nicht modelliert
 
@@ -108,7 +108,7 @@ und damit andere Module oder die Bauordnung, sie sind hier nicht eingeordnet).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall`, `fruehjahr_2020_nie_verspaetet`
+-- Modultabelle: §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall`, `fruehjahr_2020_verspaetet_erst_nach_spaetestem_ende`
 
 namespace AustrianLawLean.KtnOBG.Verfahren
 
@@ -490,7 +490,7 @@ example : wiederherstellungspflichtig ⟨2027, 1, 4⟩ .abweichung .nein = some 
 
 /-- Frühjahr 2020: Ablauf am 1. April: ein Antrag am 20. April ist offen, am 30. Juni verspätet; Aufforderung zur Übernahme am
 20. März: am 2. Mai offen, am 3. Juni verfallen. -/
-theorem fruehjahr_2020_nie_verspaetet :
+theorem fruehjahr_2020_verspaetet_erst_nach_spaetestem_ende :
     erstrecken ⟨2020, 4, 20⟩ ⟨2020, 4, 1⟩ 36 .nein .nein .nein = some .offen ∧
     erstrecken ⟨2020, 6, 30⟩ ⟨2020, 4, 1⟩ 36 .nein .nein .nein = some .verspaetet ∧
     verfallen ⟨2020, 3, 20⟩ true none ⟨2020, 5, 2⟩ = some .offen ∧

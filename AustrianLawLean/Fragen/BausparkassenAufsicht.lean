@@ -14,7 +14,7 @@ namespace AustrianLawLean.Fragen.BausparkassenAufsicht
 open AustrianLawLean.Grundlagen.Wertung
 
 open BSpG.Strafe in
-/-- **Frage:** Eine österreichische Bausparkasse hat im Jänner 2012 bei der Zuteilung von ihren Bedingungen abgewichen, um andere
+/-- **Frage:** Eine österreichische Bausparkasse ist im Jänner 2012 bei der Zuteilung von ihren Bedingungen abgewichen, um andere
     Sparer zu bevorzugen. Galt für diese Tat eine Höchststrafe von 60 000 Euro?
     **Antwort:** Nein, am Tattag galten 30 000 Euro. -/
 theorem frage_bspg_alte_tat : hoechststrafe ⟨2012, 1, 15⟩ = some (.euro 30000) := by decide

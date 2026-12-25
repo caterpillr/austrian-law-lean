@@ -2407,7 +2407,7 @@
 | [`KtnMSchG/Schulgeld.lean`](AustrianLawLean/KtnMSchG/Schulgeld.lean) | § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung |
 | [`KtnOBG/Bewilligung.lean`](AustrianLawLean/KtnOBG/Bewilligung.lean) | §§ 3, 4, 6, 7, 7a, 9 Kärntner Ortsbildpflegegesetz 1990 | `bewilligung_hoechstens_fuenf_jahre` |
 | [`KtnOBG/Strafen.lean`](AustrianLawLean/KtnOBG/Strafen.lean) | § 15 Kärntner Ortsbildpflegegesetz 1990 | `spaeteres_ende_ohne_wirkung`, `ohne_ende_nie_verjaehrt`, `KtnOBG.Strafen.fahrzeugAbfall` |
-| [`KtnOBG/Verfahren.lean`](AustrianLawLean/KtnOBG/Verfahren.lean) | §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall`, `fruehjahr_2020_nie_verspaetet` |
+| [`KtnOBG/Verfahren.lean`](AustrianLawLean/KtnOBG/Verfahren.lean) | §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall`, `fruehjahr_2020_verspaetet_erst_nach_spaetestem_ende` |
 | [`KtnPFG/Foerderung.lean`](AustrianLawLean/KtnPFG/Foerderung.lean) | §§ 3, 4 K-PFG: Jahresbetrag vor Kürzung, Frist für den Rechenschaftsbericht | `ktnJahresbetrag_nie_sinkend`, `ktnBericht_grenze` |
 | [`KtnPFG/Raten.lean`](AustrianLawLean/KtnPFG/Raten.lean) | §§ 2, 3, 4 K-PFG: Antrag neu vertretener Parteien, Ruhen, Kürzung, Wahljahr, Prüfer | `ktnKuerzung_haelt_rahmen`, `ktnRate_am_wahltag` |
 | [`KtnPFG/Wahlwerbung.lean`](AustrianLawLean/KtnPFG/Wahlwerbung.lean) | § 5 K-PFG: Höchstsumme samt Valorisierung, Wahlwerbung einzelner Wahlwerber, Bericht, Verlust des Antragsrechts | `ktnPersonenwerbung_deckel`, `ktnUeberschreitung_nur_vfgh` |
