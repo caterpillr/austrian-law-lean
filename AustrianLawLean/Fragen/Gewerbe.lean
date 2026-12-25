@@ -9,6 +9,10 @@ import AustrianLawLean.EStG.Gewinnermittlung
 import AustrianLawLean.GewO.AusserHaus50
 import AustrianLawLean.GewO.Feilbieten53
 import AustrianLawLean.GewO.Bestellungen54
+import AustrianLawLean.GewO.Gastgewerbe111
+import AustrianLawLean.GewO.Sperrstunde113
+import AustrianLawLean.GewO.Rauchfangkehrer120
+import AustrianLawLean.GewO.Beratung118
 import AustrianLawLean.KSchG.Ruecktritt
 import AustrianLawLean.FAGG.Verbraucherkauf
 
@@ -181,6 +185,64 @@ theorem frage_tischler_malt_aus :
       ⟨.ja, 3000000, 10000000, true, 150001, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .nein ∧
     ergaenzungZulaessig ⟨2026, 12, 25⟩
       ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 12, 2⟩⟩ = some .nein := by
+  decide
+
+/-! ## Gastgewerbe, Sperrstunde, Rauchfangkehrer und Inkasso -/
+
+open GewO.Gastgewerbe111 in
+/-- **Frage:** Sie wollen ein kleines Café mit acht Sitzplätzen eröffnen. Brauchen Sie dafür eine
+    Befähigungsprüfung?
+    **Antwort:** Nein, wenn Sie nur einfache Speisen, alkoholfreie Getränke und Bier in verschlossenen
+    Flaschen oder Dosen anbieten. Eine Gewerbeberechtigung brauchen Sie trotzdem. Mit neun Plätzen oder mit
+    Wein brauchen Sie den Befähigungsnachweis. -/
+theorem frage_kleines_cafe :
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.kleinbetrieb .ja true true 8) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.kleinbetrieb .ja true true 9) .nein = some .gastgewerbeMitBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.kleinbetrieb .ja false true 8) .nein = some .gastgewerbeMitBefaehigungsnachweis := by
+  decide
+
+open GewO.Gastgewerbe111 in
+/-- **Frage:** Muss ein Lokal ein alkoholfreies Getränk anbieten, das nicht teurer ist als das Bier?
+    **Antwort:** Ja, sogar zwei Sorten, wenn Bier das billigste kalte alkoholische Getränk ist. Verglichen wird
+    der Preis für einen Liter. Obstwein zählt dabei nicht. Diese günstigen Getränke muss das Lokal besonders
+    kennzeichnen. -/
+theorem frage_alkoholfreie_preisgrenze :
+    preisbefund ⟨2026, 12, 25⟩ (karte 400) = some .erfuellt ∧
+    preisbefund ⟨2026, 12, 25⟩ (karte 401) = some .verletzt ∧
+    guenstigeGekennzeichnet ⟨2026, 12, 25⟩ (karte 400) = some true := by
+  decide +kernel
+
+open GewO.Sperrstunde113 in
+/-- **Frage:** Sie wohnen über einem Lokal, und die Gäste lärmen nachts auf der Straße. Kann die Gemeinde
+    die Sperrstunde vorverlegen?
+    **Antwort:** Ja, wenn die Nachbarschaft wiederholt unzumutbar belästigt wird. Vorher muss ein
+    Sachverständiger befragt werden. Sie können das bei der Gemeinde anregen. -/
+theorem frage_laerm_vor_dem_lokal :
+    vorschreibungZulaessig ⟨2026, 12, 25⟩ ⟨.ja, false, .nein⟩ true = some .ja ∧
+    vorschreibungZulaessig ⟨2026, 12, 25⟩ ⟨.ja, false, .nein⟩ false = some .nein ∧
+    nachbarBeteiligte ⟨2026, 12, 25⟩ true true = some true := by
+  decide
+
+open GewO.Rauchfangkehrer120 in
+/-- **Frage:** Dürfen Sie Ihren Rauchfangkehrer wechseln?
+    **Antwort:** Ja, aber nicht während der Heizperiode. Der Wechsel muss spätestens vier Wochen vor dem
+    nächsten Kehrtermin geschehen. In ein anderes Kehrgebiet dürfen Sie jedenfalls wechseln, wenn es in Ihrem
+    höchstens zwei Rauchfangkehrer gibt. -/
+theorem frage_rauchfangkehrer_wechseln :
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨true, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .nein ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 2⟩ ⟨2027, 3, 1⟩ = some .nein ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 2, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja := by
+  decide +kernel
+
+open GewO.Beratung118 in
+/-- **Frage:** Darf ein Inkassobüro Sie klagen?
+    **Antwort:** Nein. Es darf fremde Forderungen nicht vor Gericht eintreiben und sie sich auch nicht
+    abtreten lassen. Ihr Gläubiger selbst kann aber klagen. Außergerichtlich darf das Büro Sie mahnen. -/
+theorem frage_inkassobuero_klage :
+    inkassoDarf ⟨2026, 12, 25⟩ .gerichtlichEintreiben = some .verboten ∧
+    inkassoDarf ⟨2026, 12, 25⟩ .abtretenLassen = some .verboten ∧
+    inkassoDarf ⟨2026, 12, 25⟩ (.einziehen false .nein) = some .gestattet := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe

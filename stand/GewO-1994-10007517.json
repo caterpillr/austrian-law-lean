@@ -993,6 +993,428 @@
       "dateien": [
         "AustrianLawLean/GewO/Fortbetrieb41.lean"
       ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40263416",
+      "hash": "sha256:1859efc81f3002d2501cd0df7858f789b8ae6a6a152c71a2d154b1652c121daf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Handwerk100.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40096325",
+      "hash": "sha256:308331ccea5ecb6abd503f302f186937db559c0d6a88571cc25da69a78c8dcf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Handwerk100.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40032612",
+      "hash": "sha256:90b727e4aa2500fd2eead168ec8a6b078bd1be6bfecdb8613edfe0edd62057a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Handwerk100.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40138973",
+      "hash": "sha256:1b490376f0f65ba9eb61a7c9b9358dcc8c079bee34ff44cae60d07bfdba52c3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Handwerk100.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40247751",
+      "hash": "sha256:e132103959a2712ca0d2f3f59894cb67bc4472bd25e9d901c6c4103f72017c4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Handwerk100.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40032617",
+      "hash": "sha256:f13339398e9f412cca95e435b59a33eb50563089e495abb4d5ee92510110754b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Handwerk100.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40140953",
+      "hash": "sha256:1efbc121b7a628aa3fc4f4ebca4514f698e33060b4791d1c2069e7685195b372",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Handwerk100.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40058391",
+      "hash": "sha256:74738d2af503a856af66f737b0a42aeead2e83c89493525854209e14def766a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Bestattung101.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40247750",
+      "hash": "sha256:494887bf1486844b61ac4161cfc6049ae7ddd1180962defe504bc1e76784b7db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Bestattung101.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40032611",
+      "hash": "sha256:7db55f1f3daacd24a73c2ded3ff9f01c0f4f221d0449e1e68b009745ad2c82ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GesundheitGift104.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40138974",
+      "hash": "sha256:9a741006f5791ab6037b7b5107be35de8973c4849359a81d997045fb053321c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GesundheitGift104.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40096331",
+      "hash": "sha256:d2a939243dad193318e6a70a44e367e72fa389ebca4d7158f4d85789e6c4ad70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GesundheitGift104.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR40138976",
+      "hash": "sha256:a7c3b21e97d635827e12da9475709e8daaa55413097982654a8b1ba399420b2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GesundheitGift104.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40194284",
+      "hash": "sha256:adca046b52b9178630050e6b8e565ce70cc557dd59da1512b5433e97a42af19f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Gastgewerbe111.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40152942",
+      "hash": "sha256:d2e83fe18c4e0ab50ed0db8117842469296cdfce539161308e8794a5ba8f6002",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Gastgewerbe111.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40281312",
+      "hash": "sha256:8d2bc7e5ec673719dc7356d9fff34e46f8b2a5e49bea96b36b61937e7e451e12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Gastgewerbe111.lean"
+      ],
+      "historisch": [
+        "NOR40096330"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40194285",
+      "hash": "sha256:d53280cee5e4fce42484567ce6da44005dc0fb9cda779cf6734f87dd3dde8450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Sperrstunde113.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40194286",
+      "hash": "sha256:fffaee4cbfac7aa69ab71ee7ed8565ae1179663acd0dc21ca2cbba6f325a3726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Immobilien117.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40032625",
+      "hash": "sha256:db7951270a10247a67dad24e0ffa51fcd8c3e9ee1ce299425e642f92b14c4f93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Beratung118.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40058392",
+      "hash": "sha256:c7c16998a8bf8edf2f8aae3ad3e7b792be67eb295273c2f333b2172e3e43aa11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Beratung118.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40247752",
+      "hash": "sha256:12dec8e478ef861bd3d91dbf2ab84177d178586fe64eb063443255ece5aac97f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Beratung118.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40169900",
+      "hash": "sha256:cce0dc37e64df82cb325895abb4a0c8a018d6b4684b352c3935ffabf52345026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Rauchfangkehrer120.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40169901",
+      "hash": "sha256:fa22edf1c2bd0cd6e0936ddf764065807fe3de0104036b4116a975ec2b533108",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Rauchfangkehrer120.lean"
+      ],
+      "historisch": [
+        "NOR40120513"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40169902",
+      "hash": "sha256:ecff39ffeab5dc2daef542430fb563af1b18078213ae56f398ab6a3dd7dc2cd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Rauchfangkehrer120.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40169903",
+      "hash": "sha256:e46bede37b3bf4049f89b90b16573a6e6d73e17a11edd9c1f098a8ae3e0fcc09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Rauchfangkehrer120.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40032631",
+      "hash": "sha256:f708f080cf8d0cc358533079db417680998f9ea3f5c37a039be930e08561bf39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Rauchfangkehrer120.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40169904",
+      "hash": "sha256:4fd13f7488adca085f088d52bc86cf7520f7b24387d0180fd4b1256c42f4787e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Rauchfangkehrer120.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40204190",
+      "hash": "sha256:5374a9c18579fa0826a887b437718ef9f40fac51de059260bd37ca2ac527f4dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Reisebuero126.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40204191",
+      "hash": "sha256:bb6e73171f350e448e1e06d4e8e7e45974280288f5fee050f591b18758228eaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Reisebuero126.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "127a",
+      "dokumentnummer": "NOR40204197",
+      "hash": "sha256:934f2b9a83e65397caf3d366c462a30d05c70144e8a9d8127d9244669d0c4937",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Reisebuero126.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "127b",
+      "dokumentnummer": "NOR40204198",
+      "hash": "sha256:e47129d945ed0812a3820fda511a58da190c3d8aaabd090fe662679dd5fc293b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Reisebuero126.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "127c",
+      "dokumentnummer": "NOR40204199",
+      "hash": "sha256:a6c68242b1469ab69c6185aa31d3d136da572f2f0661907e9e47f75b9d3d7585",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Reisebuero126.lean"
+      ]
     }
   ],
   "judikatur": [
