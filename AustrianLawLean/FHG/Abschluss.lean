@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Fachhochschulgesetz: Abschluss, Noten, Bachelor- und Masterarbeit (§ 3 Abs 2 Z 6, §§ 17 und 19 FHG)
 
-Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer 10009895), gelesen am 25. Dezember 2026: § 3 (`NOR40278442`), § 17 (`NOR40225392`),
+Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer `10009895`), gelesen am 25. Dezember 2026: § 3 (`NOR40278442`), § 17 (`NOR40225392`),
 § 19 (`NOR40225394`). Frühere Fassungen am 31. Dezember 2020: § 17 (`NOR40129981`), § 19 (`NOR40129983`).
 
 * **§ 3 Abs 2 Z 6 FHG:** „Der Studienabschluss in einem Fachhochschul-Masterstudiengang setzt eine positiv beurteilte Masterarbeit und eine
