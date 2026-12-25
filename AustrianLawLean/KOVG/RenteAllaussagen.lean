@@ -17,6 +17,12 @@ Zitate:
   Schwerbeschädigten auf die Vollendung des 60., im Falle von weiblichen Schwerbeschädigten auf die Vollendung des 55.
   Lebensjahres folgt, um 16,93 € (Anm. 1) zu erhöhen.“
 
+## Geltungsbeginn
+
+§ 11 Abs 2 gilt seit 1. 1. 2008; seit 1. 2. 2017 erfolgen keine Erhöhungen mehr (§ 113j Abs 1 Z 4). Die Sätze dieses Moduls
+über `erhoeht` betreffen nur die Voraussetzungen des § 11 Abs 2; ob die Erhöhung gebührt, steht in
+`KOVG/Leistungsbetrag.lean`.
+
 ## Rechtsprechung
 
 Keine eigene. Die Abfrage `KOVG §11` (VwGH) findet keine Entscheidung zu den Hundertsätzen oder zur Erhöhung nach Abs 2
