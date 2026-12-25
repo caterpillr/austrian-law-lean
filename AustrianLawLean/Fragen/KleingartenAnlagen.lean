@@ -36,7 +36,7 @@ open WKlG.Altbestand in
 /-- **Frage:** Unser Häuschen stand schon am 1. März 1991 so da, hat 200 m³, ist aber näher als erlaubt an der Grenze zum
     Nachbarn. Darf es ohne dessen Zustimmung bleiben?
     **Antwort:** Nein. Fehlt der Abstand zur Nachbargrenze, braucht es nach § 23 Abs 4 die Zustimmung des Nachbarn, auch wenn
-    das Haus klein ist. Fehlt nur der Abstand zum Weg, braucht es sie nicht. Was nach 1991 dazugebaut wurde, ist nicht
+    das Haus klein ist. Fehlt nur der Abstand zum Weg, braucht es sie bis 250 m³ und 5,50 m Höhe nicht. Was nach 1991 dazugebaut wurde, ist nicht
     erfasst. -/
 theorem frage_altbau :
     bestandsschutz ⟨2027, 4, 1⟩ .kleingartengebiet
@@ -55,11 +55,11 @@ theorem frage_kanal :
     entsorgung ⟨2027, 4, 1⟩ .kleingartengebiet ⟨some 2500, true, true, false⟩ = some .senkgrube := by decide
 
 open WKlG.Fristen in
-/-- **Frage:** Die Behörde hat den Untersagungsbescheid am letzten Tag der Frist abgeschickt, er kam als unzustellbar zurück.
-    Habe ich damit gewonnen, weil er nicht rechtzeitig ankam?
-    **Antwort:** Nein. Er gilt trotzdem als rechtzeitig zugestellt (§ 8 Abs 7 Wiener Kleingartengesetz 1996). Im Beispiel:
-    Unterlagen am 15. März 2027, abgeschickt am 15. Juni 2027. Ist er erst nach Fristende abgeschickt worden, ist die Sache
-    offen. -/
+/-- **Frage:** Die Behörde wollte mir den Untersagungsbescheid am letzten Tag der Frist zustellen, er kam als unzustellbar
+    zurück. Habe ich damit gewonnen, weil er nicht rechtzeitig ankam?
+    **Antwort:** Nein. Er gilt trotzdem als rechtzeitig zugestellt (§ 8 Abs 7 Wiener Kleingartengesetz 1996). Angenommen ist
+    dabei, dass es auf den Tag des Zustellversuchs ankommt; das sagt der Text nicht ausdrücklich. Im Beispiel: Unterlagen am
+    15. März 2027, Zustellversuch am 15. Juni 2027. War der Versuch erst nach Fristende, ist die Sache offen. -/
 theorem frage_unzustellbar :
     bescheidRechtzeitig ⟨2027, 3, 15⟩ (.unzustellbar ⟨2027, 6, 15⟩) = some .ja ∧
     bescheidRechtzeitig ⟨2027, 3, 15⟩ (.unzustellbar ⟨2027, 6, 16⟩) = some .offen := by decide +kernel

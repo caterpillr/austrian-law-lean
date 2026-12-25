@@ -172,18 +172,16 @@ theorem abstandsfrei_beispiele :
 
 /-! ## Wärmedämmung an Bauten vom 1. 1. 1997 (§ 23 Abs 5) -/
 
-/-- § 23 Abs 5: Von der angebrachten Dämmung (Fläche oder Kubatur) wird angerechnet, was über das erforderliche Ausmaß
-    hinausgeht, wenn das Gebäude am 1. 1. 1997 bestand oder bewilligt war; sonst alles (**Lesart**: Umkehrschluss, dann gelten
-    die allgemeinen Regeln des § 12 und § 13). -/
+/-- § 23 Abs 5: Von der angebrachten Dämmung (Fläche oder Kubatur) wird nur angerechnet, was über das erforderliche Ausmaß
+    hinausgeht, wenn das Gebäude am 1. 1. 1997 bestand oder bewilligt war. `none`: Fassung noch nicht in Kraft, oder das
+    Gebäude ist nicht erfasst; dann sagt Abs 5 nichts, und das Modell rechnet nicht. -/
 def daemmungAnrechnung (stichtag : Datum) (bestandOderBewilligt1997 : Bool) (angebracht erforderlich : Nat) : Option Nat :=
-  if le abPar23 stichtag then
-    some (if bestandOderBewilligt1997 then angebracht - erforderlich else angebracht)
-  else none
+  if le abPar23 stichtag && bestandOderBewilligt1997 then some (angebracht - erforderlich) else none
 
 theorem daemmung_abs5_beispiele :
     daemmungAnrechnung ⟨2027, 3, 1⟩ true 20000 20000 = some 0 ∧
     daemmungAnrechnung ⟨2027, 3, 1⟩ true 25000 20000 = some 5000 ∧
-    daemmungAnrechnung ⟨2027, 3, 1⟩ false 20000 20000 = some 20000 ∧
+    daemmungAnrechnung ⟨2027, 3, 1⟩ false 20000 20000 = none ∧
     daemmungAnrechnung ⟨2018, 12, 21⟩ true 1 1 = none := by decide
 
 /-! ## Dämmung an Kleingartenwohnhäusern (§ 23 Abs 9) -/
