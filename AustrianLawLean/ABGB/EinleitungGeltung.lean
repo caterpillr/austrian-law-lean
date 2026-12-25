@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Einleitung des ABGB: Geltung der Gesetze (§§ 1, 2, 3, 5, 8 ABGB)
+# Einleitung des ABGB: Geltung der Gesetze (§§ 1, 2, 3, 5, 8, 9 ABGB)
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Allgemeines bürgerliches Gesetzbuch (ABGB, JGS Nr. 946/1811, Gesetzesnummer `10001622`), Einleitung „Von den bürgerlichen Gesetzen überhaupt“: § 1 (`NOR12017691`, „Begriff des bürgerlichen Rechtes“), § 2 (`NOR12017692`), § 3 (`NOR12017693`, „Anfang der Wirksamkeit der Gesetze“), § 5 (`NOR12017695`), § 8 (`NOR12017698`). Zur Gegenüberstellung bei § 3: Bundes-Verfassungsgesetz Art. 49 (`NOR40152501`), Modul `BVG.Gesetzgebung`. § 4, § 6 und § 7 gehören zu anderen Paketen (§ 6 und § 7: Modul `ABGB.Auslegung`).
 
@@ -11,6 +11,7 @@ Zitate:
 * **§ 2 ABGB:** „Sobald ein Gesetz gehörig kund gemacht worden ist, kann sich niemand damit entschuldigen, daß ihm dasselbe nicht bekannt geworden sey.“
 * **§ 3 ABGB:** „Die Wirksamkeit eines Gesetzes und die daraus entspringenden rechtlichen Folgen nehmen gleich nach der Kundmachung ihren Anfang; es wäre denn, daß in dem kund gemachten Gesetze selbst der Zeitpunct seiner Wirksamkeit weiter hinaus bestimmt würde.“
 * **§ 5 ABGB:** „Gesetze wirken nicht zurück; sie haben daher auf vorhergegangene Handlungen und auf vorher erworbene Rechte keinen Einfluß.“
+* **§ 9 ABGB** (`NOR12017699`): „Gesetze behalten so lange ihre Kraft, bis sie von dem Gesetzgeber abgeändert oder ausdrücklich aufgehoben werden.“
 * **§ 8 ABGB:** „Nur dem Gesetzgeber steht die Macht zu, ein Gesetz auf eine allgemein verbindliche Art zu erklären. Eine solche Erklärung muß auf alle noch zu entscheidende Rechtsfälle angewendet werden, dafern der Gesetzgeber nicht hinzufügt, daß seine Erklärung bey Entscheidung solcher Rechtsfälle, welche die vor der Erklärung unternommenen Handlungen und angesprochenen Rechte zum Gegenstande haben, nicht bezogen werden solle.“
 * **Art. 49 Abs. 1 B-VG (nur zur Gegenüberstellung bei § 3):** „Soweit nicht ausdrücklich anderes bestimmt ist, treten sie mit Ablauf des Tages ihrer Kundmachung in Kraft und gelten für das gesamte Bundesgebiet.“
 
@@ -54,6 +55,7 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 
 ## Befunde
 
+* **§ 9 (`gesetz_gilt_bis_aufhebung`):** Ein Gesetz gilt, bis der Gesetzgeber es abändert oder ausdrücklich aufhebt; Nichtanwendung beendet seine Kraft nicht, andere Gründe (stillschweigende Ablösung, Aufhebung durch den VfGH) regelt § 9 nicht.
 * **§ 2 (`gesetz_gilt_unabhaengig_von_kenntnis`, `wortlaut_nie_entschuldigend`, `rechtsprechung_vorwerfbar_gdw_erkennbar`, `lesarten_kenntnis_weichen_ab_gdw`):** Ob das Gesetz gilt, hängt nicht von der Kenntnis ab. Ob die Unkenntnis vorwerfbar ist, hängt nach der Rechtsprechung davon ab, ob die Gesetzeslage zumutbar erkennbar war; stand die Erkennbarkeit nicht fest, bleibt es `offen`.
 * **§ 3 (`beginn_bestimmter_zeitpunkt_geht_vor`, `beginn_lesarten_weichen_ab`, `beginn_beispiele`):** Ein im Gesetz bestimmter späterer Zeitpunkt geht in beiden Lesarten vor; ohne ihn beginnt die Wirksamkeit am Tag der Kundmachung oder am Folgetag.
 * **§ 5 (`rueckwirkung_ausdruecklich_neues`, `einmalig_altes_gdw`, `uebergangsregel_geht_vor`, `verfahrensrecht_neues`, `dauersachverhalt_ab_inkrafttreten`, `recht_beispiele`, `lesarten_zeit_weichen_ab_gdw`):** Ohne ausdrückliche Anordnung gilt für einen Sachverhalt, der ganz vor dem Inkrafttreten liegt, das alte Recht; liegt er ganz an oder nach dem Inkrafttretenstag, das neue; ein Dauersachverhalt, der über den Tag hinausreicht, wird ab dem Inkrafttreten nach neuem Recht beurteilt. Verfahrensrecht gilt nach der Rechtsprechung immer in der letzten Fassung. Eine ausdrückliche Rückwirkung geht vor, eine Übergangsregel führt aufs Übergangsrecht.
@@ -73,7 +75,7 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3, 5, 8 ABGB (Art. 49 B-VG zur Gegenüberstellung), OGH RS0008652, RS0118363, RS0008733, RS0008745, RS0008905 | `gesetz_gilt_unabhaengig_von_kenntnis`, `rechtsprechung_vorwerfbar_gdw_erkennbar`, `lesarten_kenntnis_weichen_ab_gdw`, `beginn_bestimmter_zeitpunkt_geht_vor`, `beginn_lesarten_weichen_ab`, `einmalig_altes_gdw`, `dauersachverhalt_ab_inkrafttreten`, `lesarten_zeit_weichen_ab_gdw`, `authentisch_ausschluss_nur_fuer_fruehere_handlungen`
+-- Modultabelle: §§ 1, 2, 3, 5, 8, 9 ABGB (Art. 49 B-VG zur Gegenüberstellung), OGH RS0008652, RS0118363, RS0008733, RS0008745, RS0008905 | `gesetz_gilt_bis_aufhebung`, `gesetz_gilt_unabhaengig_von_kenntnis`, `rechtsprechung_vorwerfbar_gdw_erkennbar`, `lesarten_kenntnis_weichen_ab_gdw`, `beginn_bestimmter_zeitpunkt_geht_vor`, `beginn_lesarten_weichen_ab`, `einmalig_altes_gdw`, `dauersachverhalt_ab_inkrafttreten`, `lesarten_zeit_weichen_ab_gdw`, `authentisch_ausschluss_nur_fuer_fruehere_handlungen`
 
 namespace AustrianLawLean.ABGB.EinleitungGeltung
 
@@ -329,5 +331,32 @@ theorem authentisch_entschiedene_nicht (g a f : Bool) : authentischAnzuwenden g 
 theorem authentisch_beispiele :
     authentischAnzuwenden true false true true = true ∧ authentischAnzuwenden true true true true = false ∧
     authentischAnzuwenden true false true false = false ∧ authentischAnzuwenden false false true true = false := by decide
+
+/-! ## Fortgeltung der Gesetze (§ 9) -/
+
+/-- Weshalb die Kraft eines Gesetzes in Frage steht. -/
+inductive Endegrund where
+  /-- Der Gesetzgeber hat es abgeändert. -/
+  | abgeaendert
+  /-- Der Gesetzgeber hat es ausdrücklich aufgehoben. -/
+  | ausdruecklichAufgehoben
+  /-- Es wurde lange nicht angewendet. -/
+  | nichtAngewendet
+  /-- Etwas anderes, etwa eine spätere Regelung ohne ausdrückliche Aufhebung oder ein Erkenntnis des VfGH. -/
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- § 9: Verliert das Gesetz dadurch seine Kraft? Nichtanwendung beendet sie nicht (bis Abänderung oder Aufhebung); zu
+    anderen Gründen sagt § 9 nichts (`offen`). -/
+def verliertKraft : Endegrund → Wertung
+  | .abgeaendert | .ausdruecklichAufgehoben => .ja
+  | .nichtAngewendet => .nein
+  | .sonstiges => .offen
+
+/-- **Befund (§ 9):** Nur Abänderung und ausdrückliche Aufhebung beenden die Kraft; die Nichtanwendung nicht; die stillschweigende
+    Ablösung durch spätere Regeln nennt der Satz nicht. -/
+theorem gesetz_gilt_bis_aufhebung :
+    verliertKraft .abgeaendert = .ja ∧ verliertKraft .ausdruecklichAufgehoben = .ja ∧ verliertKraft .nichtAngewendet = .nein ∧
+    verliertKraft .sonstiges = .offen := by decide
 
 end AustrianLawLean.ABGB.EinleitungGeltung

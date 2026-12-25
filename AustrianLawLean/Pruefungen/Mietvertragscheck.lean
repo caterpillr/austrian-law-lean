@@ -449,6 +449,15 @@ def ab2026 (d : Datum) : Bool := Datum.le stichtag2026 d
 def mindestMonate (abschluss : Datum) (unternehmer : Bool) : Nat :=
   if ab2026 abschluss then MRG.Mietvertrag.mindestbefristungMonate unternehmer else 36
 
+/-- Der Abschlusstag entscheidet wie § 49k Abs 4 MRG (`MRG.Uebergang5Milg.neueFassung29`). -/
+theorem abschluss_wie_uebergangsrecht49k (d : Datum) : MRG.Uebergang5Milg.neueFassung29 d none = ab2026 d := by
+  simp [MRG.Uebergang5Milg.neueFassung29, MRG.Uebergang5Milg.stichtag, ab2026, stichtag2026]
+
+/-- Dieselbe Mindestdauer wie in Prüfung 2. -/
+theorem mindestMonate_wie_pruefung2 (d : Datum) (u : Bool) :
+    mindestMonate d u = MRG.Mietvertrag.mindestbefristungAm d u := by
+  simp [mindestMonate, MRG.Mietvertrag.mindestbefristungAm, abschluss_wie_uebergangsrecht49k]
+
 /-- § 1 MRG: der Anwendungsbereich aus den Tatsachen. -/
 def bereich (v : Vertrag) : MRG.Anwendungsbereich.Bereich := MRG.Anwendungsbereich.bereich v.objekt
 
@@ -501,6 +510,7 @@ def Vertrag.wertsicherungP2 (v : Vertrag) : MRG.Mietvertrag.Wertsicherung :=
     `pauschaleAusmalpflicht` sind ‚festgestellt‘ (`true` nur bei `ja`). -/
 def p2Von (v : Vertrag) (b : MRG.Mietvertrag.Anwendungsbereich) : MRG.Mietvertrag.Wohnungsmietvertrag :=
   { bereich := b
+    abschluss := v.abschluss
     vermieterUnternehmer := v.vermieterUnternehmer
     mieterVerbraucher := v.mieterVerbraucher
     formblatt := v.formblatt
@@ -1279,8 +1289,8 @@ theorem befunde_mangel (v : Vertrag) : (befunde v).map (·.mangel) = maengel v :
 
 /-- **Abwärtsverträglichkeit mit Prüfung 2:** Jeder Mangel, den Prüfung 2 für die abgeleitete Eingabe
     (`zuP2 v = some w`) findet, kommt auch in der Gesamtprüfung vor (als der zugeordnete Mangel, `ausP2`; die
-    Mindestdauer der Befristung ausgenommen, siehe `abwaerts_p2_zu_kurz`, denn Prüfung 2 kennt den
-    Abschlusstag nicht und rechnet immer nach der Fassung ab 2026). -/
+    Mindestdauer der Befristung ausgenommen, siehe `abwaerts_p2_zu_kurz`, denn die Gesamtprüfung rechnet sie
+    selbst, `befristungZuKurzMangel`). -/
 theorem abwaerts_p2 (v : Vertrag) (w : MRG.Mietvertrag.Wohnungsmietvertrag) (h : zuP2 v = some w)
     (a : MRG.Mietvertrag.Mangel) (ha : a ∈ MRG.Mietvertrag.pruefe w) (hk : a ≠ .befristungZuKurz) :
     ausP2 a ∈ maengel v := by
@@ -1297,11 +1307,11 @@ theorem mrgSchutz_iff (v : Vertrag) (b : MRG.Mietvertrag.Anwendungsbereich)
     simp [MRG.Anwendungsbereich.fuerMietvertragPruefung] at hf <;>
     (subst hf; simp [MRG.Anwendungsbereich.gilt, MRG.Mietvertrag.Anwendungsbereich.hatMrgSchutz])
 
-/-- **Abwärtsverträglichkeit, Befristung:** Für Verträge ab dem 1. Jänner 2026 ist auch die Mindestdauer
-    dieselbe wie in Prüfung 2. -/
+/-- **Abwärtsverträglichkeit, Befristung:** Auch die Mindestdauer ist dieselbe wie in Prüfung 2
+    (`mindestMonate_wie_pruefung2`). -/
 theorem abwaerts_p2_zu_kurz (v : Vertrag) (w : MRG.Mietvertrag.Wohnungsmietvertrag) (h : zuP2 v = some w)
-    (ha : MRG.Mietvertrag.Mangel.befristungZuKurz ∈ MRG.Mietvertrag.pruefe w)
-    (h26 : ab2026 v.abschluss = true) : Mangel.befristungZuKurz ∈ maengel v := by
+    (ha : MRG.Mietvertrag.Mangel.befristungZuKurz ∈ MRG.Mietvertrag.pruefe w) :
+    Mangel.befristungZuKurz ∈ maengel v := by
   rw [mem_maengel]; right; right
   unfold zuP2 at h
   by_cases hw : v.objekt.wohnung = true
@@ -1322,8 +1332,8 @@ theorem abwaerts_p2_zu_kurz (v : Vertrag) (w : MRG.Mietvertrag.Wohnungsmietvertr
         | unbefristet => cases hk : v.kautionP2 <;> simp [hd, hk, mem_wenn'] at ha
         | befristet monate sch verz fr =>
           cases hk : v.kautionP2 <;> simp [hd, hk, mem_wenn'] at ha <;>
-            simp [mindestMonate, h26, hw, ← hs, ha] <;>
-            exact Or.inl (by simpa [MRG.Mietvertrag.mindestbefristungMonate] using of_decide_eq_true ha.2)
+            simp [mindestMonate_wie_pruefung2, hw, ← hs, ha] <;>
+            exact Or.inl (of_decide_eq_true ha.2)
   · simp [hw] at h
 
 /-- **Abwärtsverträglichkeit mit Prüfung 9:** Ist der Mietgegenstand eine Wohnung (`hw`; nur dann leitet

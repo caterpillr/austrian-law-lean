@@ -217,9 +217,14 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/EheG/NichtigkeitEhefaehigkeit.lean",
         "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
       ],
-      "notiz": "Nichtigkeit bei mangelnder Ehefähigkeit (Abs 1)"
+      "notiz": "Nichtigkeit bei mangelnder Ehefähigkeit (Abs 1)",
+      "historisch": [
+        "NOR12024737",
+        "NOR40192560"
+      ]
     },
     {
       "kurz": "EheG",

@@ -308,6 +308,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/BestandErhaltungZinsbefreiung.lean",
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
@@ -324,6 +325,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/BestandErhaltungZinsbefreiung.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean"
       ]
@@ -338,6 +340,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/Gewaehrleistung.lean",
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
       ]
@@ -352,6 +355,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/Gewaehrleistung.lean",
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
         "AustrianLawLean/VGG/Frist.lean"
@@ -413,6 +417,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/Naturalersatz.lean",
         "AustrianLawLean/Faelle/Prothese.lean"
       ]
     },
@@ -3458,6 +3463,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/VerwandtschaftGrade.lean",
         "AustrianLawLean/EPG/Begruendung.lean",
         "AustrianLawLean/EheG/Eheverbote.lean"
       ],
@@ -3533,9 +3539,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/VerwandtschaftGrade.lean",
         "AustrianLawLean/EMRK/Eheschliessung.lean"
       ],
-      "notiz": "Ehevertrag: „zwey Personen“ (Spannung zu Art 12 EMRK, Art Novelle)"
+      "notiz": "Ehevertrag: „zwey Personen“ (Spannung zu Art 12 EMRK, Art Novelle)",
+      "historisch": [
+        "NOR12017734"
+      ]
     },
     {
       "kurz": "ABGB",
@@ -3547,6 +3557,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/VerwandtschaftGrade.lean",
         "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
         "AustrianLawLean/Fragen/FamilieUndEhe.lean"
       ],
@@ -3576,6 +3587,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/ErbanfallSicherheiten.lean",
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
       ]
     },
@@ -3589,6 +3601,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/ErbanfallSicherheiten.lean",
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
       ]
     },
@@ -3602,6 +3615,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/ErbanfallSicherheiten.lean",
         "AustrianLawLean/BauRG/Erloeschen.lean"
       ]
     },

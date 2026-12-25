@@ -54,9 +54,8 @@ RIS, geltende Fassung am 3. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 
 `Pruefungen.Mietvertragscheck` (Prüfung 10) nimmt den Vertrag, wie er vorliegt (Tatsachen, Abschlusstag,
 Klauseln mit Zahlen), leitet die Eingaben dieser Prüfung daraus ab und beweist, dass jeder Mangel dieser
-Prüfung auch dort vorkommt (`abwaerts_p2`, `abwaerts_p2_zu_kurz`). Unterschied bei der Mindestdauer der Befristung: Diese Prüfung kennt den
-Abschlusstag nicht und rechnet immer nach § 29 MRG in der Fassung ab 1. Jänner 2026 (§ 49k Abs 4 MRG); die
-Prüfung 10 wählt die Fassung nach dem Abschlusstag.
+Prüfung auch dort vorkommt (`abwaerts_p2`, `abwaerts_p2_zu_kurz`). Die Mindestdauer der Befristung wählen beide nach dem Tag des Abschlusses
+(§ 49k Abs 4 MRG); der Mustervertrag ist am 1. März 2026 geschlossen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -70,6 +69,7 @@ open MRG.Mietvertrag
 /-- Der ausgefüllte Muster-Wohnungsmietvertrag im MRG-Vollanwendungsbereich (Unternehmer-Vermieter). -/
 def musterMietvertrag : Wohnungsmietvertrag :=
   { bereich := .voll
+    abschluss := ⟨2026, 3, 1⟩
     vermieterUnternehmer := true
     mieterVerbraucher := true
     formblatt := true
