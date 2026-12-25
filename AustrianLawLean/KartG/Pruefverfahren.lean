@@ -209,7 +209,7 @@ def antragRechtzeitig (a : Anmeldung) (einbringung : Tag) : Bool :=
 /-- § 14 Abs 1 KartG: Das Ende der Entscheidungsfrist des Kartellgerichts (der letzte Tag, an dem es untersagen darf): fünf Monate ab Einlangen des (ersten) Prüfungsantrags; sechs
     Monate, wenn der Anmelder es innerhalb der fünf Monate begehrt oder die Mitteilung über das Gremium innerhalb der fünf Monate einlangt. Langte der Prüfungsantrag bis 30. April 2020 ein und lief die Frist am
     22. März 2020 noch oder begann sie erst danach, zählt sie ab dem 1. Mai 2020 (§ 6 Satz 2 1. COVID-19-JuBG); ein Begehren seit dem Prüfungsantrag wirkt weiter.
-    * @key 20004174/p14/abs1/satz1, 20004174/p14/abs1/satz2, 20011087/p6/t1/satz2 -/
+    * @key 20004174/p14/abs1/satz1, 20004174/p14/abs1/satz2, 20011087/p6/t1 -/
 def entscheidungsfristEnde (antragEinlangen : Tag) (begehrenAm gremiumAm : Option Tag) : Tag :=
   let endeAb (ab : Tag) : Tag :=
     let ende5 := fristendeMonate (Datum.ofTag ab) 5

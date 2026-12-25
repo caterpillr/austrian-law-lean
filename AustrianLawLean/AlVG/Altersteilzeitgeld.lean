@@ -88,7 +88,7 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 
 ## Nicht modelliert
 
-* @nicht-modelliert art2p27/abs2/satz1/satz1: Anmerkung des RIS zum Außerkrafttreten eines Absatzes: keine Rechtsregel.
+* @nicht-modelliert art2p27/abs2/satz1: Anmerkung des RIS zum Außerkrafttreten eines Absatzes: keine Rechtsregel.
 * @nicht-modelliert art2p27/abs5/satz4: Auszahlung in monatlichen Teilbeträgen gleicher Höhe unter Berücksichtigung der Sonderzahlungen: Zahlungsmodalität.
 * @nicht-modelliert art2p27/abs5/satz5: Jährliche kollektivvertragliche Lohnerhöhungen nach dem Tariflohnindex: der Index ist nicht Teil des Gesetzestextes.
 * @nicht-modelliert art2p27/abs6: Anzeigepflicht des Arbeitgebers bei maßgeblichen Änderungen: Pflicht ohne Rechenfolge.

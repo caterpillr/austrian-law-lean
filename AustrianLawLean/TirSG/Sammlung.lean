@@ -85,6 +85,9 @@ Zu einer gleichlautenden Bestimmung eines anderen Landes:
 
 ## Nicht modelliert
 
+Ein Teil der folgenden Punkte (Ausnahmen im Einzelnen, Aufsicht, Strafen, Übergang) ist in `TirSG.Pflichten` ergänzt; was dort
+fehlt, steht in dessen Kopf.
+
 * § 3 lit a bis i im Einzelnen: als Tatsache `ausgenommen` zusammengefasst.
 * Aufruf im Internet mit Kontonummer: § 3 lit e nimmt Versand, Plakat, Presse, Film, Fernsehen und Rundfunk aus, nennt aber weder
   Internet noch E-Mail. Ob ein solcher Aufruf bewilligungspflichtig ist, ist offen (`Grundlagen.Sammlungsrecht.netzaufrufBewilligungsfrei`);

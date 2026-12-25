@@ -24,7 +24,7 @@ Ein Schlüssel deckt alle Stellen darunter ab (`p466b/abs1` deckt `p466b/abs1/sa
 Datei nennt (in einem Tag oder in der Zeile „Fassung:“ des Kopfs mit seiner NOR-Nummer), muss jeder Absatz (bei
 ungegliederten Paragraphen der Text `t1`, bei Ziffern ohne Absatz jede Ziffer) von einem Tag irgendeiner Datei berührt
 werden (Fehler), und jeder Satz soll abgedeckt sein (Warnung; mit `--streng` Fehler). Schlüssel, die es im Text nicht
-gibt, sind Fehler. Den Text liefert `tools/saetze.py` (offline aus dem Zwischenspeicher; fehlt er, ist das ein Fehler
+gibt, sind Fehler, auch zu tiefe (`p5/abs5/z1`, wo Abs 5 keine Ziffern hat). Den Text liefert `tools/saetze.py` (offline aus dem Zwischenspeicher; fehlt er, ist das ein Fehler
 mit dem Befehl zum Holen).
 
 Exit-Code 0, wenn es keine Fehler gibt.
@@ -155,6 +155,12 @@ def beruehrt(tag: str, stelle: saetze.Stelle) -> bool:
     return deckt(tag, stelle) or tag.startswith(stelle.schluessel + "/")
 
 
+def vorhandene(tag: str, st: list[saetze.Stelle]) -> list[str]:
+    """Was es statt eines falschen Schlüssels gibt: die Stelle darüber, sonst die Absätze des Paragraphen."""
+    darueber = {s.schluessel.split("/", 2)[-1] for s in st if tag.startswith(s.schluessel + "/")}
+    return sorted(darueber or {s.absatz.split("/", 2)[-1] for s in st})
+
+
 def lean_dateien() -> list[Path]:
     return sorted(LEAN.rglob("*.lean"))
 
@@ -225,9 +231,9 @@ def pruefen(ziele: list[Path], streng: bool = False, holen: bool = False) -> Erg
         except saetze.TextFehlt as e:
             erg.fehler.append(f"{t.datei}:{t.zeile}: {e}")
             continue
-        if not any(beruehrt(t.schluessel, s) for s in st):
+        if not any(deckt(t.schluessel, s) for s in st):   # auch zu tiefe Schlüssel (`abs5/z1`, wo Abs 5 keine Ziffern hat)
             erg.fehler.append(f"{t.datei}:{t.zeile}: Schlüssel {t.schluessel} gibt es im Text nicht "
-                              f"(vorhanden: {', '.join(sorted({s.absatz.split('/', 2)[-1] for s in st}))}; "
+                              f"(vorhanden: {', '.join(vorhandene(t.schluessel, st))}; "
                               f"python3 tools/saetze.py {g} {pid})")
     tags_je_paragraph: dict[str, list[str]] = {}   # „Gesetzesnummer/Kennung“ → Schlüssel, in der Reihenfolge der Tags
     for t in alle_tags:

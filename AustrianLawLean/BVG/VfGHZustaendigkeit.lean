@@ -101,7 +101,7 @@ Keine belegten Spannungen: Die gelesenen Rechtssätze füllen Wortlautmerkmale (
 
 ## Nicht modelliert
 
-* @nicht-modelliert art139a/t1/satz2: Verweis „Art. 139 ist sinngemäß anzuwenden“; der Inhalt steht in Art 139 (Verordnungsprüfung), der nicht Teil dieses Pakets ist; es gibt hier keine eigene Zahl, Frist oder Ausnahme
+* @nicht-modelliert art139a/t1: Verweis „Art. 139 ist sinngemäß anzuwenden“; der Inhalt steht in Art 139 (Verordnungsprüfung), der nicht Teil dieses Pakets ist; es gibt hier keine eigene Zahl, Frist oder Ausnahme
 * @nicht-modelliert art140a/t1/satz2: Verweis auf Art 140 und Art 139 „sinngemäß“ mit den Maßgaben der Z 1 und Z 2; die Unterscheidung, welcher Artikel für welche Staatsvertragsart gilt, ist in `anwendbareArt` modelliert, die Maßgaben in `fristHoechstdauer` und `nochAnzuwenden`; der Satz selbst ist nur Einleitung der beiden Ziffern
 
 Keine Rechtsauskunft. Siehe README.

@@ -93,8 +93,8 @@ das ist nicht modelliert. `frei` heißt deshalb nur: nach §§ 4 und 5 keine Gen
   (Agrarbehörde) ist als Tatsache erfasst; ob die Zuteilung oder Flurbereinigung vorliegt, prüft das Modell nicht.
 * § 6 Abs 1 Z 1 bis 2 „es sei denn“-Klauseln im Einzelnen (siehe Lesart) und die Bescheinigung der Wirtschaftskammer nach
   Z 2 Satz 2 (sie steckt im Parameter `gewerblich`), § 6 Abs 2 Satz 2 nur mit der Vorbedingung als Wertung `bauernstandInteresseBesteht`.
-* § 2 (Geltungsbereich), § 3 (Begriffsbestimmungen, darunter ausländische Personen und der Begriff des land- und forstwirtschaftlichen Grundstücks), das
-  Verfahren, die Fristen und die Rechtsmittel.
+* § 2 (Geltungsbereich), § 3 (Begriffsbestimmungen, darunter ausländische Personen und der Begriff des land- und forstwirtschaftlichen Grundstücks), die Behörden
+  und die Rechtsmittel. Fristen, ausländische Personen, Versteigerung und Strafen: siehe `NoeGVG.Verfahren`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
