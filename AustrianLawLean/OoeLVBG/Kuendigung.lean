@@ -169,7 +169,8 @@ def Frist.rang : Frist → Nat
   | .monate m => 100 + m
 
 /-- Ergebnis für eine Kündigung des Dienstgebers. `nichtGeregelt`: § 53 Abs 1 erfasst die Kündigung noch nicht (kein Jahr).
-`wirksamBisFeststellung`: rechtsunwirksam nach § 51 Abs 3, aber bis zur gerichtlichen Feststellung wirksam. -/
+`wirksamBisFeststellung`: rechtsunwirksam nach § 51 Abs 3, aber bis zur gerichtlichen Feststellung wirksam. Das ist nur die Folge nach diesem Gesetz;
+greift `besondererSchutz`, kann die Kündigung aus jenem Grund schon vorher unwirksam sein. -/
 inductive Ergebnis where
   /-- § 53 Abs 1 erfasst den Fall nicht (Dauer unter einem Jahr). -/
   | nichtGeregelt

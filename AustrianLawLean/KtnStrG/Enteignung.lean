@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.ABGB.VerjaehrungKlage
 
 /-!
 # Kärntner Straßengesetz 2017: Pauschalvergütung, Baubeginnfrist und Rückübereignung (§§ 38, 39)
@@ -43,8 +44,11 @@ jeweiligen Tag sagen die Funktionen `none`.
 * @nicht-modelliert 20000303/p38/abs3: Bestimmung der Entschädigung durch Sachverständige nach dem EisbEG, das nicht gelesen ist
 * @nicht-modelliert 20000303/p38/abs7: Vollzug nach Erlag, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000303/p38/abs8: Verweis auf das Verfahren nach dem EisbEG, das nicht gelesen ist
-* **COVID-19:** Lief die Frist über den 22. 3. bis 30. 4. 2020, antwortet das Modell in den 44 Tagen nach dem rechnerischen Ende `offen`
-  (`mitHemmung`); die Rechtsfrage ist nicht geprüft.
+* **COVID-19:** Lief die Frist des § 39 über den 22. 3. bis 30. 4. 2020, antwortet das Modell in den 44 Tagen nach dem rechnerischen Ende
+  `offen` (`mitHemmung`). § 2 1. COVID-19-JuBG (`NOR40221458`) erfasst nur Klagen, Anträge und Erklärungen bei Gericht; das Begehren auf
+  Rückübereignung richtet sich an den Enteigner. Ob die Frist eine Verjährungsfrist nach § 2 Abs 1 Z 3 COVID-19-VwBG (`NOR40222503`) ist
+  oder das Begehren ein verfahrenseinleitender Antrag nach Z 1, sagen weder das Gesetz noch die gelesene Rechtsprechung. Die Frist des § 38
+  Abs 6 ist erst ab 1. 7. 2023 modelliert, die Begleitgesetze betreffen sie nicht.
 * @nicht-modelliert 20000303/p38/abs5/satz1: Inhalt des Enteignungserkenntnisses; die darin bestimmte Frist ist Eingabe von `rueckuebereignung`
 * @nicht-modelliert 20000303/p39/abs1/satz5: Ratenzahlung bei unbilligen Härten; Härte und Raten sind Entscheidung im Einzelfall
 * § 36, § 37 (Enteignung und Entschädigung), § 38 Abs 1 bis 3, 7 und 8 (Verfahren, Vollzug), die Ratenzahlung des § 39 Abs 1 Satz 5.
@@ -56,6 +60,7 @@ jeweiligen Tag sagen die Funktionen `none`.
 namespace AustrianLawLean.KtnStrG.Enteignung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.ABGB.VerjaehrungKlage (endeMitCovid)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
@@ -97,9 +102,20 @@ def baubeginnFristRegelJahre (verlaengert : Bool) : Nat := if verlaengert then 5
 def gerichtlicheFestsetzungRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wertung :=
   if zustellung.lt giltAb38 then none else some (bisEnde k (zustellung.plusMonate 3) tag)
 
-/-- **COVID-Unterbrechung als offene Frage:** Lief die Frist (`beginn` bis `ende`) über den Zeitraum 22. 3. bis 30. 4. 2020, dann wird
-    ein ‚verspätet‘ für die 44 Tage nach `ende` (40 Tage und Verschiebung am Ende) zu `offen`: Ob das Verwaltungsrechtliche
-    COVID-19-Begleitgesetz diese Frist erfasst (Text hier nicht gelesen), entscheidet das Modell nicht. -/
+/-- **Liegt `tag` in einer Frist vom `beginn` bis `ende`, wenn der Zeitraum 22. 3. bis 30. 4. 2020 nicht eingerechnet wird?** Gemeinsame
+    Rechnung für beide Begleitgesetze, die denselben Zeitraum nennen: § 2 1. COVID-19-JuBG (`NOR40221458`, Gerichtsfristen) und § 2 Abs 1
+    COVID-19-VwBG (`NOR40222503`, verfahrenseinleitende Anträge, § 13 Abs 8 AVG). Die Tage werden wie in
+    `ABGB.VerjaehrungKlage.endeMitCovid` gezählt, das Ende an freien Tagen wie in `bisEnde`. Welches Gesetz die Frist trifft, sagt die
+    aufrufende Funktion. -/
+def bisEndeCovid (k : Fristkalender) (beginn ende tag : Datum) : Wertung :=
+  if tag.jahr < 2000 then .ja
+  else
+    let e := endeMitCovid k beginn.toTag ende.toTag
+    (Ende.aus e.frueh (Regel.avg33.ende k e.spaet).spaet).rechtzeitig tag.toTag
+
+/-- **COVID-Zeitraum als offene Frage:** Lief die Frist (`beginn` bis `ende`) über den Zeitraum 22. 3. bis 30. 4. 2020, dann wird
+    ein ‚verspätet‘ für die 44 Tage nach `ende` (40 Tage und Verschiebung am Ende) zu `offen`, weil nicht feststeht, ob eines der
+    Begleitgesetze diese Frist erfasst. -/
 def mitHemmung (beginn ende tag : Datum) (w : Wertung) : Wertung :=
   if w == .nein && beginn.le ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && decide (2000 ≤ tag.jahr ∧ tag.toTag ≤ ende.toTag + 44) then .offen else w
 
@@ -215,6 +231,23 @@ example : rueckuebereignung beispielKalender false false ⟨2020, 5, 1⟩ none �
     rueckuebereignung beispielKalender false false ⟨2016, 1, 1⟩ none ⟨2018, 1, 1⟩ = none := by decide +kernel
 example : rueckuebereignung beispielKalender false true ⟨2018, 5, 1⟩ (some ⟨2021, 6, 1⟩) ⟨2024, 6, 1⟩ = some .ja := by decide +kernel
 example : rueckuebereignung beispielKalender false false ⟨2018, 5, 1⟩ none ⟨2024, 6, 3⟩ = some .nein := by decide +kernel
+
+-- Frist bis Freitag, 20. 3. 2020: am 23. 3. abgelaufen. Frist bis 6. 4. 2020: 40 Tage länger (16. 5., Samstag), also bis 18. 5.
+example : bisEndeCovid beispielKalender ⟨2010, 4, 6⟩ ⟨2020, 3, 20⟩ ⟨2020, 3, 23⟩ = .nein ∧
+    bisEndeCovid beispielKalender ⟨2010, 4, 6⟩ ⟨2020, 4, 6⟩ ⟨2020, 5, 18⟩ = .ja ∧
+    bisEndeCovid beispielKalender ⟨2010, 4, 6⟩ ⟨2020, 4, 6⟩ ⟨2020, 5, 19⟩ = .nein := by decide +kernel
+
+-- Grenzen von `mitHemmung`: Fristbeginn bis 30. 4. 2020, Fristende ab 22. 3. 2020, 44 Tage danach, Tag ab 2000.
+example : mitHemmung ⟨2020, 4, 30⟩ ⟨2025, 4, 30⟩ ⟨2025, 5, 1⟩ .nein = .offen ∧ mitHemmung ⟨2020, 5, 1⟩ ⟨2025, 5, 1⟩ ⟨2025, 5, 2⟩ .nein = .nein ∧
+    mitHemmung ⟨2017, 3, 22⟩ ⟨2020, 3, 22⟩ ⟨2020, 4, 1⟩ .nein = .offen ∧ mitHemmung ⟨2017, 3, 21⟩ ⟨2020, 3, 21⟩ ⟨2020, 4, 1⟩ .nein = .nein ∧
+    mitHemmung ⟨2017, 3, 22⟩ ⟨2020, 3, 22⟩ ⟨2020, 5, 5⟩ .nein = .offen ∧ mitHemmung ⟨2017, 3, 22⟩ ⟨2020, 3, 22⟩ ⟨2020, 5, 6⟩ .nein = .nein ∧
+    mitHemmung ⟨2017, 3, 22⟩ ⟨2020, 3, 22⟩ ⟨2020, 4, 1⟩ .ja = .ja ∧ mitHemmung ⟨2017, 3, 22⟩ ⟨2020, 3, 22⟩ ⟨1999, 1, 1⟩ .nein = .nein ∧
+    mitHemmung ⟨2017, 3, 22⟩ ⟨2020, 3, 22⟩ ⟨2000, 1, 1⟩ .nein = .offen := by decide +kernel
+
+-- `bisEndeCovid`: Ein Tag vor 2000 liegt vor jedem Fristende, im Jahr 2000 zählt die Frist schon.
+example : bisEndeCovid beispielKalender ⟨1999, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨1999, 12, 31⟩ = .ja ∧
+    bisEndeCovid beispielKalender ⟨1990, 1, 1⟩ ⟨1999, 1, 10⟩ ⟨1999, 6, 1⟩ = .ja ∧
+    bisEndeCovid beispielKalender ⟨1999, 1, 1⟩ ⟨2000, 1, 10⟩ ⟨2000, 6, 1⟩ = .nein := by decide +kernel
 
 -- Ein Tag vor 2000 liegt vor jedem Fristende, das das Modul rechnet.
 example : bisEnde beispielKalender ⟨2025, 1, 1⟩ ⟨1999, 12, 31⟩ = .ja := by decide +kernel

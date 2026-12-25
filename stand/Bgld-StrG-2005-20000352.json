@@ -34,6 +34,48 @@
         "AustrianLawLean/BgldStrG/Bauabstand.lean",
         "AustrianLawLean/Fragen/StrassenRest.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LBG40005865",
+      "hash": "sha256:368cded502294f313349686b8836f036395538261bb860fd5d7677f84aa5e505",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Enteignung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LBG40015774",
+      "hash": "sha256:3af7daf92f7ec9447469c575d6f3ad1bb5c636e6fc97cd7171dc2f905fa52618",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Enteignung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40015775",
+      "hash": "sha256:79ca3d7bca3cd8bf66cdfdc796e2b99d5e9a13a212dc2ba3fadc57d5f9fdd51f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Enteignung.lean"
+      ],
+      "land": "Burgenland"
     }
   ]
 }

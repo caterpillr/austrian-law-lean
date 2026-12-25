@@ -2,12 +2,19 @@ import AustrianLawLean.KartG.Kartellverbot
 import AustrianLawLean.KartG.Anmeldeschwellen
 import AustrianLawLean.KartG.Pruefverfahren
 import AustrianLawLean.KartG.Geldbusse
+import AustrianLawLean.KartG.Geltung
+import AustrianLawLean.KartG.NachDemZusammenschluss
+import AustrianLawLean.KartG.Abstellung
+import AustrianLawLean.KartG.GeldbusseSchuldner
+import AustrianLawLean.KartG.Vollstreckung
+import AustrianLawLean.KartG.Amtshilfe
+import AustrianLawLean.KartG.AntragUndVeroeffentlichung
 import AustrianLawLean.WettbG.Kronzeuge
 
 /-!
 # Fragen: Kartellrecht
 
-Beispielfragen an die Module von AP 143 (Kartellverbot, Zusammenschlusskontrolle, Geldbußen, Kronzeugenregelung). Die Antworten gelten im Modell (siehe Dateikopf der Module). Alle Beträge, Daten und
+Beispielfragen an die Module von AP 143 (Kartellverbot, Zusammenschlusskontrolle, Geldbußen, Kronzeugenregelung) und zu §§ 3 bis 37 KartG (Geltung, Abstellung, Haftung, Vollstreckung, Anträge). Die Antworten gelten im Modell (siehe Dateikopf der Module). Alle Beträge, Daten und
 Unternehmen sind erfunden. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -64,6 +71,72 @@ theorem frage_geldbusse_rahmen :
     pruefe .kartellverbot .vorsatz 5000000000 500000000 = .imRahmen ∧
     pruefe .unrichtigeAnmeldung .vorsatz 5000000000 60000000 = .ueberHoechstbetrag ∧
     pruefe .unrichtigeAnmeldung .vorsatz 5000000000 50000000 = .imRahmen := by
+  decide
+
+/-! ## Geltung, Abstellung, Anträge -/
+
+open KartG.Geltung ZPO.Prozessfaehigkeit in
+/-- **Frage:** Zwei ausländische Hersteller, bei denen Sie einkaufen, sprechen sich im Ausland über ihre Preise in Österreich ab. Gilt das österreichische Kartellgesetz?
+    **Antwort:** Ja. Es zählt, ob sich die Absprache auf den österreichischen Markt auswirkt, nicht wo sie getroffen wurde. Wirkt sie sich nur im Ausland aus, gilt das Gesetz nicht. (§ 24 Abs 2 KartG) -/
+theorem frage_kartell_im_ausland :
+    anwendbar .ja .keine = .besteht ∧ anwendbar .nein .keine = .ausgeschlossen := by
+  decide
+
+open KartG.AntragUndVeroeffentlichung KartG.Abstellung ZPO.UebergangRegel ZPO.Prozessfaehigkeit in
+/-- **Frage:** Ein Preiskartell schadet Ihrem Betrieb. Können Sie selbst beim Kartellgericht beantragen, dass es abgestellt und bestraft wird?
+    **Antwort:** Zum Teil. Dass es abgestellt wird, können Sie beantragen, wenn Sie als Unternehmer ein rechtliches oder wirtschaftliches Interesse daran haben und das Kartell noch läuft. Eine Geldbuße können nur die Bundeswettbewerbsbehörde und der Bundeskartellanwalt beantragen. (§§ 26, 36 KartG) -/
+theorem frage_kartell_selbst_beantragen :
+    (Antragsteller.unternehmer .ja).antragsrecht .sonstiger (kt 2026 12 25) = some .besteht ∧ Stand.andauernd.abstellen .kartell = .besteht ∧ Stand.beendet.abstellen .kartell = .ausgeschlossen ∧
+    (Antragsteller.unternehmer .ja).antragsrecht .geldbusse (kt 2026 12 25) = some .ausgeschlossen ∧ Antragsteller.bundeswettbewerbsbehoerde.antragsrecht .geldbusse (kt 2026 12 25) = some .besteht ∧ (Antragsteller.bundeskartellanwalt false).antragsrecht .geldbusse (kt 2026 12 25) = some .besteht := by
+  decide
+
+open KartG.Abstellung KartG.AntragUndVeroeffentlichung ZPO.UebergangRegel in
+/-- **Frage:** Ein Kartell ist schon beendet, und Sie wollen Schadenersatz. Können Sie das Kartell vorher vom Kartellgericht feststellen lassen?
+    **Antwort:** Zum Teil. Als Unternehmer können Sie es beantragen; der Wunsch nach Schadenersatz genügt dafür als Interesse. Als Privatperson können Sie den Antrag nicht stellen. Hat das Kartellgericht das Kartell schon abgestellt, festgestellt oder mit einer Geldbuße belegt oder läuft ein solches Verfahren, brauchen Sie ein anderes berechtigtes Interesse. (§ 28 Abs 1 und 1a, § 36 Abs 4 KartG) -/
+theorem frage_kartell_feststellen_schadenersatz :
+    (Antragsteller.unternehmer .ja).antragsrecht .sonstiger (kt 2026 12 25) = some .besteht ∧ Antragsteller.anderer.antragsrecht .sonstiger (kt 2026 12 25) = some .nichtGeregelt ∧
+    feststellung .ja (.schadenersatz false) (kt 2026 12 25) = some .besteht ∧ feststellung .ja (.schadenersatz true) (kt 2026 12 25) = some .nichtGeregelt ∧ feststellung .ja (.anderes .ja) (kt 2026 12 25) = some .besteht := by
+  decide
+
+open KartG.Abstellung in
+/-- **Frage:** Sie haben sich bei der Wettbewerbsbehörde über den Missbrauch eines marktbeherrschenden Lieferanten beschwert, der Sie unmittelbar trifft. Darf er Sie deshalb nicht mehr beliefern?
+    **Antwort:** Nein, solange Sie zu angemessenen Bedingungen einkaufen wollen. Stellt er die Lieferung aus einem anderen Grund ein, schützt Sie diese Regel nicht. (§ 6 KartG) -/
+theorem frage_lieferstopp_nach_beschwerde :
+    vergeltung .ja .ja .ja = .ausgeschlossen ∧ vergeltung .nein .ja .ja = .nichtGeregelt := by
+  decide
+
+/-! ## Wer zahlt -/
+
+open KartG.GeldbusseSchuldner ZPO.UebergangRegel in
+/-- **Frage:** Sie haben 2025 ein Unternehmen übernommen und führen es als Rechtsnachfolger weiter. Es war 2023 an einem Kartell beteiligt. Kann die Geldbuße Sie treffen?
+    **Antwort:** Ja. Für Verstöße ab 10. September 2021 haftet auch der Rechtsnachfolger. Bei einem älteren Verstoß ist das offen. (§ 29 Abs 3 KartG) -/
+theorem frage_geldbusse_nachfolger :
+    Beziehung.rechtlicherNachfolger.haftet (kt 2023 5 15) = some .besteht ∧ Beziehung.rechtlicherNachfolger.haftet (kt 2021 9 10) = some .besteht ∧ Beziehung.rechtlicherNachfolger.haftet (kt 2021 9 9) = some .offen := by
+  decide
+
+open KartG.GeldbusseSchuldner ZPO.UebergangRegel in
+/-- **Frage:** Ihr Branchenverband kann eine Geldbuße wegen eines Verstoßes gegen das EU-Kartellrecht aus dem Jahr 2025 nicht zahlen, die nach den Umsätzen der Mitglieder bemessen ist. Ihr Betrieb mit 10 Millionen Euro Umsatz war beim Verstoß im Vorstand vertreten. Müssen Sie einspringen?
+    **Antwort:** Ja, wenn die Beiträge der Mitglieder nicht reichen und eine Amtspartei es beantragt. Sie zahlen höchstens 10 % Ihres Umsatzes, also 1 Million Euro. Ausgenommen sind Sie, wenn Sie den Beschluss des Verbands nicht umgesetzt haben und außerdem nichts davon wussten oder sich vor dem Verfahren aktiv distanziert haben. (§ 31 KartG) -/
+theorem frage_geldbusse_verband :
+    Stufe.beitraegeReichenNicht.folge ⟨1000000000, true, true, true⟩ (kt 2025 3 3) true true = .zahlungspflicht ∧ Stufe.beitraegeReichenNicht.folge ⟨1000000000, true, true, true⟩ (kt 2025 3 3) true false = .nichts ∧
+    (⟨1000000000, true, true, true⟩ : Mitglied).hoechstensCent 900000000 = 100000000 ∧ ausgenommen .ja .ja .nein = .ja ∧ ausgenommen .ja .nein .ja = .ja ∧ ausgenommen .nein .ja .ja = .nein := by
+  decide
+
+open KartG.Vollstreckung KartG.Geldbusse ZPO.UebergangRegel ZPO.Prozessfaehigkeit in
+/-- **Frage:** Das Kartellgericht hat Ihrem Unternehmen aufgetragen, einen Vertrag zu ändern. Sie tun das erst 30 Tage zu spät. Müssen Sie Zwangsgeld zahlen?
+    **Antwort:** Zum Teil: Hat das Gericht auf Antrag einer Amtspartei ein Zwangsgeld festgesetzt, während Sie noch säumig waren, müssen Sie damit rechnen. Bei 73 Millionen Euro Jahresumsatz sind es höchstens 10 000 Euro am Tag, zusammen 300 000 Euro. Weil Sie den Auftrag inzwischen erfüllt haben, kann das Gericht am Ende weniger festsetzen, sogar null. War noch kein Zwangsgeld festgesetzt, gibt es nach der Erfüllung nichts mehr zu erzwingen. (§ 35 KartG) -/
+theorem frage_zwangsgeld_verspaetet :
+    Pflicht.abstellung.zwangsgeld (kt 2026 12 25) true .nein = some .besteht ∧ Pflicht.abstellung.zwangsgeld (kt 2026 12 25) true .ja = some .nichtGeregelt ∧ Pflicht.abstellung.zwangsgeld (kt 2026 12 25) false .nein = some .nichtGeregelt ∧ zwangsgeldProTagCent 7300000000 365 = 1000000 ∧ zwangsgeldHoechstCent 7300000000 365 30 = 30000000 ∧ endgueltigMoeglich 30000000 true 0 = .besteht := by
+  decide
+
+open KartG.Amtshilfe Grundlagen.Fristende ZPO.UebergangRegel in
+/-- **Frage:** Eine ausländische Wettbewerbsbehörde lässt eine Geldbuße bei Ihnen in Österreich eintreiben. Sie halten die Geldbuße für falsch. Können Sie das hier einwenden?
+    **Antwort:** Nein, das müssen Sie in dem anderen Staat vorbringen. Tun Sie das, können Sie hier beantragen, dass die Eintreibung aufgeschoben wird. Hier können Sie außerdem einwenden, dass im Ersuchen etwas fehlt oder dass die Eintreibung offensichtlich der öffentlichen Ordnung widerspricht. Dafür haben Sie acht Wochen ab Zustellung der Exekutionsbewilligung: Kam sie am 2. März 2026, ist der 27. April 2026 der letzte Tag. Bei Gründen, die erst später entstanden sind, beginnt die Frist später. (§ 35d Abs 4, 6 und 7 KartG, § 418 EO) -/
+theorem frage_auslaendische_geldbusse :
+    Einwand.entscheidungNichtVollstreckbar.inOesterreich = false ∧ Einwand.titelRechtswidrig.inOesterreich = false ∧ Einwand.mangelDesErsuchens.inOesterreich = true ∧
+    EO.Versagung418.rechtzeitig418 kalender2026 (kt 2026 3 2) (kt 2026 4 27) .schonBekannt = some .nichtGeregelt ∧ EO.Versagung418.rechtzeitig418 kalender2026 (kt 2026 3 2) (kt 2026 4 28) .schonBekannt = some .ausgeschlossen ∧
+    EO.Versagung418.rechtzeitig418 kalender2026 (kt 2026 3 2) (kt 2026 4 28) (.entstanden (kt 2026 3 10) (kt 2026 3 10)) = some .nichtGeregelt ∧ Lage.einwendungErhoben.exekution true true = .aufschubMoeglich ∧
+    (Ersuchen.einbringung true).schritt true [] true .nein false = some .ablehnen ∧ (Ersuchen.einbringung true).schritt true (Ersuchen.einbringung true).erforderlich false .ja true = some .ablehnen := by
   decide
 
 /-! ## Kronzeuge -/

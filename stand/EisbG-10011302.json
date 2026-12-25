@@ -345,6 +345,22 @@
         "AustrianLawLean/EisbBFG/Entschaedigung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40176406",
+      "hash": "sha256:a780b6e3ae2770d5cd4a24f64674a32f2bbb2e8861a6666f9297a98698a3fe3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/VerkehrsunternehmenBauvereinigungen259.lean"
+      ],
+      "historisch": [
+        "NOR12146257"
+      ]
     }
   ],
   "judikatur": [

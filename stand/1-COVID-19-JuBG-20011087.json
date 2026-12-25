@@ -18,6 +18,9 @@
         "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/AHG/Haftung.lean",
         "AustrianLawLean/EPG/Pflichten.lean",
+        "AustrianLawLean/KtnStrG/Enteignung.lean",
+        "AustrianLawLean/NOeStrG/Enteignung.lean",
+        "AustrianLawLean/SbgStrG/Enteignung.lean",
         "AustrianLawLean/StEG/Verfahren.lean"
       ],
       "notiz": "Fortlaufhemmung 22. 3. bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft"
