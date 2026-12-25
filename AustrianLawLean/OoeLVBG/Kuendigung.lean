@@ -61,9 +61,10 @@ verglichen; für Fälle davor sagt das Modell nichts (`kuendigungsErgebnisAm` li
 
 ## Rechtsprechung
 
-Die Suche nach dem Landesgesetz (Vwgh, Vfgh, Justiz) ist für dieses Modul nicht eigens durchgeführt; die Abfrage des Vertragsbedienstetengesetzes
-in den Entscheidungstexten (siehe `NOeLVBG/Kuendigung.lean`, Abschnitt Rechtsprechung) betraf das Bundesgesetz von 1948. Offen:
-die Wirkung des § 51 Abs 3 Satz 3 vor einer gerichtlichen Feststellung und die Probe (`nicht abgefragt`).
+Abgefragt am 25. 12. 2026 in den Rechtssätzen (`ris.py judikatur`, Justiz und Vwgh) zu § 51, § 53 und § 55: ein Treffer. OGH 8 ObA 148/97s,
+12. 6. 1997, RS0107824 (ECLI:AT:OGH0002:1997:RS0107824), zu § 53 Abs 2 Z 6: wiederholte Straftaten im außerdienstlichen Bereich erfüllen diesen
+Kündigungsgrund. Die einzelnen Gründe sind hier nicht modelliert (`grundVorliegend` ist eine Eingabe). Zu § 51 und § 55 kein Treffer. Die
+Entscheidungstexte sind nicht durchsucht; offen bleibt die Wirkung des § 51 Abs 3 Satz 3 vor einer gerichtlichen Feststellung.
 
 ## Befunde
 

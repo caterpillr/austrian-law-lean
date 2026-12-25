@@ -74,8 +74,8 @@ von § 66 und § 64) sagt das Modell nichts; ab 1. 7. 2027 ebenfalls nichts (`ku
 
 ## Rechtsprechung
 
-Nicht abgefragt in diesem Modul (die Abfrage des Vertragsbedienstetengesetzes 1948 des Bundes in den Entscheidungstexten betrifft ein
-anderes Gesetz, siehe `NOeLVBG/Kuendigung.lean`). Offen: die Auslegung der Schutzfrist für Ausbildungen nach Z 4a.
+Abgefragt am 25. 12. 2026 in den Rechtssätzen (`ris.py judikatur ‚L-VBG § 66‘` und `§ 67`, Justiz und Vwgh): je kein Treffer. Die
+Entscheidungstexte sind nicht durchsucht. Offen: die Auslegung der Schutzfrist für Ausbildungen nach Z 4a.
 
 ## Befunde
 
