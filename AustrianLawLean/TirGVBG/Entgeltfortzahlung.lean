@@ -324,7 +324,7 @@ theorem tir_anderer_grund_grenzen :
 Ende mit Ablauf. Verständigung am 10. Jänner 2028: Ende am 10. April 2028. Ohne Verständigung kein Ende. -/
 theorem tir_jahr_ende :
     jahresablauf ⟨2027, 3, 1⟩ = ⟨2028, 2, 29⟩ ∧
-    endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein (some ⟨2027, 11, 29⟩) .nichtBeguenstigt = .mitAblauf ⟨2028, 2, 29⟩ ∧
+    endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein (some ⟨2027, 11, 30⟩) .nichtBeguenstigt = .mitAblauf ⟨2028, 2, 29⟩ ∧
     endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein (some ⟨2028, 1, 10⟩) .nichtBeguenstigt = .nachVerstaendigung ⟨2028, 4, 10⟩ ∧
     endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein none .nichtBeguenstigt = .keines := by
   decide +kernel
