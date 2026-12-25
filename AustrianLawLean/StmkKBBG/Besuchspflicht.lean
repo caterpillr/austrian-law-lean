@@ -45,7 +45,7 @@ tragen, dass ihr Kind die Einrichtung an fünf Tagen pro Woche für insgesamt 20
   (§ 68c betrifft Betriebe).
 * § 10 (Betriebsjahr) lautet in der Fassung vom 13. 9. 2026 (LST40025087) für den Ganzjahresbetrieb gleich; geändert hat die
   Novelle vor allem die Jahresbetriebe, die nach der Novelle nicht mehr genannt sind.
-* § 38 Abs 1 (LST40025115) stammt aus der Fassung vom 21. 1. 2020 und ist unverändert.
+* § 38 Abs 1 (LST40025115) gilt unverändert seit 14. 9. 2020.
 
 ## Rechtsprechung
 

@@ -33,8 +33,9 @@ der Landesregierung einzubringen […].“
 * LSB40026082 (LGBl. Nr. 51/2022, in Geltung 15. 7. 2022 bis 31. 12. 2025) hat in Abs 1, 3, 4 und 5 denselben Wortlaut wie
   die Fassung ab 1. 5. 2026 (LSB40030582, geltend am 25. 12. 2026). Abs 6 ist nicht verglichen; das Modell führt die
   Befreiung nur als Tatsache.
-* Die Fassung vom 1. 1. bis 30. 4. 2026 ist nicht gelesen. Für einen Stichtag in dieser Zeit, für einen Stichtag vor dem
-  15. 7. 2022 und für ein Beginnjahr vor 2022 gibt `pflichtZum` `nichtModelliert`.
+* Die Fassung dazwischen (LSB40030208, 1. 1. bis 30. 4. 2026) hat in Abs 1, Abs 3 Satz 1, Abs 4, 5 und 6 denselben Wortlaut; nur
+  Abs 3 Z 3 verweist auf eine andere Stelle des § 16. Für einen Stichtag vor dem 15. 7. 2022 und für ein Beginnjahr vor 2022
+  gibt `pflichtZum` `nichtModelliert`.
 * § 83 (LSB40032048, Fassung LGBl. Nr. 109/2026) ändert § 21 Abs 3 und 4 und § 26 Abs 5 (ab 1. 9. 2027). Beides betrifft nicht
   die Besuchspflicht (§ 21: Feststellung inklusiver Entwicklungsbegleitung; § 26: zusätzliches Betreuungspersonal).
 
@@ -50,8 +51,8 @@ gibt es keinen Rechtssatz im RIS. Vfgh: 0 Treffer (Norm-Suche).
 * **Beginn bei Vollendung des fünften Lebensjahres nach dem 31. August.** Abs 1 knüpft an die Vollendung „bis zum 31. August
   eines Kalenderjahres“ an. Ein Kind, das zwischen 1. September und 31. Dezember das fünfte Lebensjahr vollendet (geboren 2. 9. bis 31. 12.), erfüllt
   Abs 1 erst im folgenden Kalenderjahr. Abs 3 nennt aber „des Kalenderjahres, in dem das Kind das fünfte Lebensjahr vollendet
-  hat“. Beide Lesarten sind am Wortlaut vertretbar; das Modell entscheidet nicht und gibt `offen` mit beiden Jahren
-  (`Pflicht.offen`). Welches Jahr gilt, ist am Wortlaut nicht entschieden.
+  hat“. Näher liegt das Jahr nach Abs 1, denn sonst hätte der 31. August dort keine Wirkung; ausdrücklich gelöst ist der
+  Widerspruch im Text nicht. Das Modell gibt deshalb `offen` mit beiden Jahren (`Pflicht.offen`).
   Dasselbe gilt bei Geburt am 1. Januar: Die Vollendung fällt auf den 31. Dezember des Vorjahres (Abs 3: Beginn im Vorjahr),
   Abs 1 verlangt dagegen den 31. August des folgenden Jahres.
 * **Vollendung am Vortag des Geburtstags.** Das Lebensjahr ist mit Ablauf des Vortags des Geburtstags vollendet (Grundlage
@@ -81,12 +82,12 @@ gibt es keinen Rechtssatz im RIS. Vfgh: 0 Treffer (Norm-Suche).
 * § 22 Abs 1 Satz 2 (Information der Eltern durch die Gemeinden im Dezember), § 22 Abs 4 Satz 2 bis 4 (Nachmittag,
   wichtige Gründe für das Fernbleiben).
 * § 22 Abs 6 Satz 2 bis 3 (spätere Antragstellung in begründeten Fällen).
-* Kosten, Folgen eines Verstoßes (§ 23 ff, § 46 ff) und die Übergangsbestimmung § 82 f (nicht gelesen für diesen Paragraphen).
+* Kosten, Folgen eines Verstoßes (§ 23 ff, § 46 ff) und die Übergangsbestimmungen (außer § 82, der nur Höchstzahlen im Sommer 2026 betrifft, nicht gelesen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 22 SbgKBBG 2019 (Salzburg): Besuchspflicht ab dem zweiten Montag im September, Beginnjahr bei Geburt 2. 9. bis 31. 12. und am 1. 1. offen, Umfang, Antragsfrist (Ende Februar) | ``beginn_gleich`, `beginn_offen`, `sbg_grenze_1_september`
+-- Modultabelle: § 22 SbgKBBG 2019 (Salzburg): Besuchspflicht ab dem zweiten Montag im September, Beginnjahr bei Geburt 2. 9. bis 31. 12. und am 1. 1. offen, Umfang, Antragsfrist (Ende Februar) | `beginn_gleich`, `beginn_offen`, `sbg_grenze_1_september`
 
 namespace AustrianLawLean.SbgKBBG.Besuchspflicht
 
@@ -140,11 +141,10 @@ def pflicht (k : Kind) : Pflicht :=
 /-- Beginn der ältesten verglichenen Fassung von § 22 (LSB40026082, in Geltung seit 15. 7. 2022). -/
 def fassungAb : Datum := ⟨2022, 7, 15⟩
 
-/-- Die Pflicht am Stichtag `stichtag` (der Tag, an dem die Frage beantwortet wird). `nichtModelliert` vor `fassungAb`, für die
-nicht gelesene Fassung vom 1. 1. bis 30. 4. 2026 und für ein Beginnjahr vor 2022, sonst `pflicht`. -/
+/-- Die Pflicht am Stichtag `stichtag` (der Tag, an dem die Frage beantwortet wird). `nichtModelliert` vor `fassungAb` und für
+ein Beginnjahr vor 2022, sonst `pflicht`. -/
 def pflichtZum (stichtag : Datum) (k : Kind) : Pflicht :=
-  if Datum.lt stichtag fassungAb || (Datum.le ⟨2026, 1, 1⟩ stichtag && Datum.le stichtag ⟨2026, 4, 30⟩)
-      || beginnNachAbs3 k.geburt < 2022 then .nichtModelliert
+  if Datum.lt stichtag fassungAb || beginnNachAbs3 k.geburt < 2022 then .nichtModelliert
   else pflicht k
 
 /-- § 22 Abs 4 Satz 1: Umfang der Besuchspflicht, `tage` Werktage mit insgesamt `stunden` Stunden in der Woche. Vier oder mehr
@@ -255,11 +255,11 @@ theorem sbg_grenze_dezember :
     pflicht ⟨true, ⟨2020, 12, 15⟩, false, false⟩ = .offen 2025 2026 := by
   decide
 
-/-- Grenzen von `pflichtZum`: vor dem 15. 7. 2022, in der nicht gelesenen Zeit 2026 und für ein Beginnjahr vor 2022 keine
+/-- Grenzen von `pflichtZum`: vor dem 15. 7. 2022 und für ein Beginnjahr vor 2022 keine
 Aussage. -/
 theorem sbg_stichtag_vor_fassung :
     pflichtZum ⟨2022, 7, 14⟩ musterKind = .nichtModelliert ∧ pflichtZum ⟨2022, 7, 15⟩ musterKind = .beginntIn 2025 ∧
-    pflichtZum ⟨2026, 4, 30⟩ musterKind = .nichtModelliert ∧ pflichtZum ⟨2026, 5, 1⟩ musterKind = .beginntIn 2025 ∧
+    pflichtZum ⟨2026, 4, 30⟩ musterKind = .beginntIn 2025 ∧ pflichtZum ⟨2026, 5, 1⟩ musterKind = .beginntIn 2025 ∧
     pflichtZum ⟨2026, 12, 25⟩ ⟨true, ⟨2015, 3, 1⟩, false, false⟩ = .nichtModelliert := by
   decide
 

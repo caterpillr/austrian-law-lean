@@ -51,3 +51,8 @@ Umfang: Salzburg und Burgenland vier Tage/20 Stunden als Untergrenzen, Steiermar
 `bekanntgabeFrist` gibt vor 2021 `none`. 3, 4: Vorbehalte in den Antworten ergänzt. 5: Befund neu gefasst. 6: Satz 2 zitiert und
 unter „Nicht modelliert“ genannt. 7 bis 13: Texte berichtigt. Zusätzlich aus einer Prüfung nur der Sätze: je Modul ein Satz für
 alle Geburtstage (`beginn_gleich`, `beginn_offen`, `fensterJahr_alle`, `alter_erfuellt_gdw`), Satznamen mit Landeskürzel.
+
+Nachtrag aus der Schlussprüfung (25. 12. 2026): Die Salzburger Fassung vom 1. 1. bis 30. 4. 2026 (LSB40030208) ist jetzt gelesen. Die
+modellierten Stellen lauten gleich, `pflichtZum` antwortet daher auch für diese Zeit. Die Antwort `offen` für Geburten im Herbst
+nennt jetzt, dass das Jahr nach Abs 1 näher liegt. Steiermark: § 38 Abs 1 gilt seit 14. 9. 2020 (vorher stand dort das Datum der
+Dokumentation).

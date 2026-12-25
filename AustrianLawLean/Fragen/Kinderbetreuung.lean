@@ -27,7 +27,8 @@ open AustrianLawLean.SbgKBBG.Besuchspflicht in
 besuchen?
 **Antwort:** Offen. Nach Abs 1 vollendet es das fünfte Lebensjahr erst am 1. September 2025 und wäre ab 2026 pflichtig; nach
 dem Wortlaut von Abs 3 („im Kalenderjahr, in dem das Kind das fünfte Lebensjahr vollendet hat“) beginnt die Pflicht 2025.
-Welches Jahr gilt, sagt das Gesetz nicht eindeutig. -/
+Näher liegt 2026, weil der Stichtag 31. August in
+Abs 1 sonst keine Wirkung hätte; eindeutig sagt es das Gesetz nicht. -/
 theorem frage_sbg_2_september : pflicht musterKindZweiterSeptember = .offen 2025 2026 := by
   decide
 

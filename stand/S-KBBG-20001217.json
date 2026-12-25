@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "historisch": [
-        "LSB40026082"
+        "LSB40026082",
+        "LSB40030208"
       ],
       "dateien": [
         "AustrianLawLean/SbgKBBG/Besuchspflicht.lean",
