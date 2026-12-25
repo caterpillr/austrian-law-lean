@@ -1,3 +1,4 @@
+import AustrianLawLean.EKPG.Geltung
 import AustrianLawLean.EKPG.Untersuchungsprogramm
 import AustrianLawLean.EKPG.Datenhaltung
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
@@ -29,6 +30,10 @@ daran selbst wahrnehmen?
   nicht. Weil die Mutter sie tatsächlich vornehmen lässt, bleibt die Voraussetzung trotzdem erfüllt.
 * **Eine Wertung entscheidet** (`fall_ohne_entscheidung`): Ob die späte Feststellung die Voraussetzungen des § 9 Abs 2 erfüllt,
   ist eine Wertung (hier bejaht); bleibt sie offen, bleibt auch das Ergebnis offen.
+* **Die Laboruntersuchung** (`fall_ohne_labor`): Die erste Schwangerenuntersuchung muss die Mutter nicht nachholen, die erste
+  labormedizinische Untersuchung schon (§ 9 Abs 2 EKPUV; im Fall hat sie beide Laboruntersuchungen gemacht).
+* **Der Maßstab** (`fall_massstab`): Weil das Kind nach dem 1. März 2027 geboren ist, gilt für das Kinderbetreuungsgeld die
+  neue Verordnung (§ 50 Abs 38 KBGG).
 * **Die Folge für das Geld** (`fall_abzug`): Nur wenn das Ergebnis `ja` ist, entfällt der Abzug von 1 300 Euro (Modul
   `KBGG.Kinderbetreuungsgeld`, § 3 Abs 4 und § 24a Abs 4 KBGG); bei `offen` sagt das Modell nichts.
 * **Das Kind und sein eEKP** (`fall_ekp_kind`, `fall_rechte_kind`): Der eEKP des Kindes wird nach dem Ende des 62. Lebensmonats
@@ -37,7 +42,7 @@ daran selbst wahrnehmen?
 Der Fall ist erfunden. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fall: Schwangerschaft spät bemerkt, Frühgeburt, Kinderbetreuungsgeld | `fall_voraussetzung`, `fall_abzug`
+-- Modultabelle: Fall: Schwangerschaft spät bemerkt, Frühgeburt, Kinderbetreuungsgeld | `fall_voraussetzung`, `fall_ohne_labor`, `fall_abzug`
 
 namespace AustrianLawLean.Faelle.ElternKindPass
 
@@ -54,7 +59,8 @@ def verlauf : Verlauf := { festgestelltInWoche := 24, geburtInWoche := 34, keinA
 
 /-- Nachweis: dritte und vierte Schwangerenuntersuchung und alle fünf Kindesuntersuchungen rechtzeitig. -/
 def nachweis : Nachweis :=
-  { schwangereRechtzeitig := fun u => u == dritte || u == vierte, kindRechtzeitig := fun _ => true }
+  { schwangereRechtzeitig := fun u => u == dritte || u == vierte, kindRechtzeitig := fun _ => true,
+    laborErste := true, laborZweite := true }
 
 /-- Geburtsdatum des Kindes. -/
 def geburtKind : Datum := ⟨2027, 3, 15⟩
@@ -74,6 +80,20 @@ theorem fall_ohne_entscheidung :
     kbgErfuellt { verlauf with spaetFeststellbar := .nein, keinAnlassGlaubhaft := .nein }
       { nachweis with schwangereNichtZuVertreten := fun _ => .nein } = .nein := by
   decide
+
+/-- **Satz (die Laboruntersuchung):** Hätte die Mutter die erste labormedizinische Untersuchung nicht nachgeholt, wäre die
+    Voraussetzung nicht erfüllt, wenn das zu vertreten ist, und offen, solange das nicht entschieden ist, obwohl sie die erste
+    Schwangerenuntersuchung selbst nicht nachholen muss (§ 9 Abs 2 EKPUV). -/
+theorem fall_ohne_labor :
+    kbgErfuellt verlauf { nachweis with laborErste := false } = .offen ∧
+    kbgErfuellt verlauf { nachweis with laborErste := false, laborNichtZuVertreten := .nein } = .nein := by
+  decide
+
+/-- **Satz (der Maßstab, § 50 Abs 38 KBGG):** Das Kind ist am 15. März 2027 geboren, also nach dem 1. März 2027: Für das
+    Kinderbetreuungsgeld entscheidet die Prüfung nach der neuen Verordnung, gleich wann die Schwangerschaft bestätigt wurde. -/
+theorem fall_massstab (b : KBGG.InkrafttretenUebergangValorisierung.Bestaetigung) :
+    AustrianLawLean.EKPG.Geltung.untersuchungenFuerKbg b geburtKind verlauf nachweis = kbgErfuellt verlauf nachweis :=
+  AustrianLawLean.EKPG.Geltung.untersuchungenFuerKbg_ab_maerz b geburtKind verlauf nachweis (by decide)
 
 /-- Der Abzug nach § 3 Abs 4 KBGG (Cent) als Antwort auf die Wertung; `none` heißt: offen, das Modell entscheidet nicht. -/
 def abzug (w : Wertung) : Option Nat :=
