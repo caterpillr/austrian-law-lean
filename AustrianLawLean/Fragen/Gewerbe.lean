@@ -1,11 +1,15 @@
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Baumeister99
+import AustrianLawLean.GewO.Entziehung87
 import AustrianLawLean.GewO.Erloeschen80
+import AustrianLawLean.GewO.Nichtausuebung90a
+import AustrianLawLean.GewO.RuhenUndVersicherung93
+import AustrianLawLean.GewO.Voraussetzungen8
 import AustrianLawLean.GewO.Fortbetrieb41
 import AustrianLawLean.GewO.Gastgarten76a
 import AustrianLawLean.GewO.Genehmigungspflicht74
 import AustrianLawLean.GewO.Nachtraeglich79
 import AustrianLawLean.GewO.Nebenrechte32
-import AustrianLawLean.GewO.Voraussetzungen8
 import AustrianLawLean.UStG.Kleinunternehmer
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.Maengelruege
@@ -13,6 +17,10 @@ import AustrianLawLean.EStG.Gewinnermittlung
 import AustrianLawLean.GewO.AusserHaus50
 import AustrianLawLean.GewO.Feilbieten53
 import AustrianLawLean.GewO.Bestellungen54
+import AustrianLawLean.GewO.Gastgewerbe111
+import AustrianLawLean.GewO.Sperrstunde113
+import AustrianLawLean.GewO.Rauchfangkehrer120
+import AustrianLawLean.GewO.Beratung118
 import AustrianLawLean.KSchG.Ruecktritt
 import AustrianLawLean.FAGG.Verbraucherkauf
 
@@ -236,6 +244,121 @@ theorem frage_tischler_malt_aus :
       ⟨.ja, 3000000, 10000000, true, 150001, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .nein ∧
     ergaenzungZulaessig ⟨2026, 12, 25⟩
       ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 12, 2⟩⟩ = some .nein := by
+  decide
+
+open GewO.Entziehung87 in
+/-- **Frage:** Sie wurden wegen Betrugs verurteilt. Verlieren Sie Ihre Gewerbeberechtigung automatisch?
+    **Antwort:** Nein. Die Verurteilung allein genügt nicht: Sie muss Sie vom Gewerbe ausschließen, und es muss zu befürchten sein, dass Sie bei der Arbeit wieder so eine Tat begehen. Trifft beides zu,
+    hat die Behörde Ihnen die Berechtigung in der Regel zu entziehen. -/
+theorem frage_verurteilung_betrug :
+    grundZ1 ⟨2026, 12, 25⟩ .ja .nein = some .nein ∧ grundZ1 ⟨2026, 12, 25⟩ .nein .ja = some .nein ∧
+    grundZ1 ⟨2026, 12, 25⟩ .ja .ja = some .ja ∧
+    entziehungFolge ⟨2026, 12, 25⟩ .z1 .nein ⟨false, false, .nein⟩ none = some .nichtAusDieserZiffer ∧
+    entziehungFolge ⟨2026, 12, 25⟩ .z1 .ja ⟨false, false, .nein⟩ none = some .muss := by
+  decide
+
+open GewO.RuhenUndVersicherung93 in
+/-- **Frage:** Sie wollen mit Ihrem Betrieb ein Jahr pausieren. Müssen Sie das melden?
+    **Antwort:** Ja. Als Versicherungsvermittler, Immobilientreuhänder, Baumeister (auch mit Teilgewerbe daraus) oder Vermögensberater zeigen Sie es vorher der Behörde an, nachträglich ist das unwirksam.
+    Alle anderen melden es binnen drei Wochen der Wirtschaftskammer. Für den Wiederbeginn gilt dasselbe. -/
+theorem frage_pause_melden :
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .versicherungsvermittler = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .immobilientreuhaender = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .vermoegensberater = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .sonstige = some .landeskammer ∧
+    -- Ruhen ab 4. Jänner 2027
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ = some .nein ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 1, 4⟩ ⟨2027, 1, 25⟩ = some .ja ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 1, 4⟩ ⟨2027, 1, 26⟩ = some .nein ∧
+    -- Wiederaufnahme am 1. Juli 2027
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 7, 1⟩ ⟨2027, 6, 30⟩ = some .ja ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 7, 1⟩ ⟨2027, 7, 2⟩ = some .nein ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 7, 1⟩ ⟨2027, 7, 22⟩ = some .ja := by
+  decide +kernel
+
+open GewO.Nichtausuebung90a in
+/-- **Frage:** In dem Lokal, das Sie vermieten wollen, ist noch der frühere Mieter mit seinem Gewerbe eingetragen. Können Sie das ändern lassen?
+    **Antwort:** Ja, als Eigentümer können Sie bei der Behörde feststellen lassen, dass dort kein Gewerbe mehr ausgeübt wird. Sie sieht vor Ort nach, und Sie müssen sie hineinlassen. Läuft ein
+    Gerichtsverfahren über die gewerbliche Nutzung des Lokals, geht der Antrag nicht. -/
+theorem frage_alter_mieter_eingetragen :
+    antragZulaessig ⟨2026, 12, 25⟩ ⟨.dinglichVerfuegungsberechtigt, true, true, false⟩ = some .zulaessig ∧
+    antragZulaessig ⟨2026, 12, 25⟩ ⟨.dinglichVerfuegungsberechtigt, true, true, true⟩ = some .gesperrt ∧
+    antragZurueckweisen ⟨2026, 12, 25⟩ .verweigert = some true := by
+  decide
+
+open GewO.Baumeister99 GewO.Nebenrechte32 in
+/-- **Frage:** Sie sind Baumeister. Dürfen Sie auch die Elektroleitungen selbst verlegen?
+    **Antwort:** Nein. Sie dürfen diese Arbeiten bei Ihrem Bau übernehmen, planen und leiten, verlegen muss sie aber ein befugter Elektrobetrieb. Kleine Ergänzungen zu Ihrer eigenen Leistung können als
+    Nebenrecht erlaubt sein. -/
+theorem frage_baumeister_elektro :
+    uebernehmenPlanenLeiten ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
+    ausfuehrungsrecht ⟨2026, 12, 25⟩ .anderes true = some .ueberBefugte ∧
+    ergaenzungZulaessig ⟨2026, 12, 25⟩
+      ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .ja := by
+  decide
+
+/-! ## Gastgewerbe, Sperrstunde, Rauchfangkehrer und Inkasso -/
+
+open GewO.Gastgewerbe111 in
+/-- **Frage:** Sie wollen ein kleines Café mit acht Sitzplätzen eröffnen. Brauchen Sie dafür eine
+    Befähigungsprüfung?
+    **Antwort:** Nein, wenn Sie nur einfache Speisen, alkoholfreie Getränke und Bier in verschlossenen
+    Flaschen oder Dosen anbieten. Eine Gewerbeberechtigung brauchen Sie trotzdem. Mit neun Plätzen oder mit
+    Wein brauchen Sie den Befähigungsnachweis. -/
+theorem frage_kleines_cafe :
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.kleinbetrieb .ja true true 8) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.kleinbetrieb .ja true true 9) .nein = some .gastgewerbeMitBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.kleinbetrieb .ja false true 8) .nein = some .gastgewerbeMitBefaehigungsnachweis := by
+  decide
+
+open GewO.Gastgewerbe111 in
+/-- **Frage:** Muss Ihr Lokal ein alkoholfreies Getränk anbieten, das nicht teurer ist als das Bier?
+    **Antwort:** Ja. Ein Lokal mit Alkoholausschank muss sogar zwei Sorten kalter alkoholfreier Getränke so billig anbieten. Verglichen wird je Liter mit
+    dem billigsten kalten alkoholischen Getränk. Obstwein zählt dabei nicht. Diese zwei Sorten muss das Lokal besonders kennzeichnen. -/
+theorem frage_alkoholfreie_preisgrenze :
+    preisbefund ⟨2026, 12, 25⟩ (karte 400) = some .erfuellt ∧
+    preisbefund ⟨2026, 12, 25⟩ (karte 401) = some .verletzt ∧
+    preisbefund ⟨2026, 12, 25⟩ (karte 400 |>.filter (fun g => !g.alkoholisch)) = some .keinAlkohol ∧
+    preisbefund ⟨2026, 12, 25⟩ (karte 400 ++ [⟨4, 10, 1000, true, true, true, false⟩]) = some .erfuellt ∧
+    preisbefund ⟨2026, 12, 25⟩ (karte 400 |>.filter (fun g => g.sorte != 2)) = some .verletzt ∧
+    guenstigeGekennzeichnet ⟨2026, 12, 25⟩ (karte 400) = some true ∧
+    guenstigeGekennzeichnet ⟨2026, 12, 25⟩ (karte 400 |>.map (fun g => { g with gekennzeichnet := false })) = some false := by
+  decide +kernel
+
+open GewO.Sperrstunde113 in
+/-- **Frage:** Sie wohnen über einem Lokal, und die Gäste lärmen nachts auf der Straße. Kann die Gemeinde
+    die Sperrstunde vorverlegen?
+    **Antwort:** Ja, wenn die Nachbarschaft wiederholt unzumutbar belästigt wird. Vorher muss ein
+    Sachverständiger befragt werden. Sie können das bei der Gemeinde anregen. -/
+theorem frage_laerm_vor_dem_lokal :
+    vorschreibungZulaessig ⟨2026, 12, 25⟩ ⟨.ja, false, .nein⟩ true = some .ja ∧
+    vorschreibungZulaessig ⟨2026, 12, 25⟩ ⟨.ja, false, .nein⟩ false = some .nein ∧
+    nachbarBeteiligte ⟨2026, 12, 25⟩ true true = some true := by
+  decide
+
+open GewO.Rauchfangkehrer120 in
+/-- **Frage:** Dürfen Sie Ihren Rauchfangkehrer wechseln?
+    **Antwort:** Ja, aber nicht während der Heizperiode. Der Wechsel muss spätestens vier Wochen vor dem nächsten Kehrtermin geschehen. In ein anderes
+    Kehrgebiet dürfen Sie jedenfalls wechseln, wenn es in Ihrem höchstens zwei Rauchfangkehrer gibt. Gibt es mehr, ist das für sicherheitsrelevante
+    Arbeiten offen. -/
+theorem frage_rauchfangkehrer_wechseln :
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨true, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .nein ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 2⟩ ⟨2027, 3, 1⟩ = some .nein ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 2, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .offen := by
+  decide +kernel
+
+open GewO.Beratung118 in
+/-- **Frage:** Darf ein Inkassobüro Sie klagen?
+    **Antwort:** Nein. Es darf fremde Forderungen nicht vor Gericht eintreiben und sie sich nicht abtreten lassen. Außergerichtlich darf das Büro Sie
+    mahnen, außer bei bestrittenem Schadenersatz ohne Vertrag. -/
+theorem frage_inkassobuero_klage :
+    inkassoDarf ⟨2026, 12, 25⟩ .gerichtlichEintreiben = some .verboten ∧
+    inkassoDarf ⟨2026, 12, 25⟩ .abtretenLassen = some .verboten ∧
+    inkassoDarf ⟨2026, 12, 25⟩ (.einziehen false .nein) = some .gestattet ∧
+    inkassoDarf ⟨2026, 12, 25⟩ (.einziehen true .nein) = some .verboten := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe
