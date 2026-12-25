@@ -1969,6 +1969,7 @@ import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pflichtexemplare
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PraemienAllaussagen
+import AustrianLawLean.Fragen.Privatstiftung
 import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionLaender
 import AustrianLawLean.Fragen.ProstitutionVerfahren
@@ -3416,8 +3417,14 @@ import AustrianLawLean.Pruefungen.Umlaufbeschluss
 import AustrianLawLean.Pruefungen.Vereinsstatuten
 import AustrianLawLean.Pruefungen.Wohnungseigentumsvertrag
 import AustrianLawLean.Pruefungen.Wohnungskaufvertrag
+import AustrianLawLean.PSG.Aufsichtsrat
+import AustrianLawLean.PSG.Entstehung
 import AustrianLawLean.PSG.Grunderwerb
+import AustrianLawLean.PSG.Organe
 import AustrianLawLean.PSG.Privatstiftung
+import AustrianLawLean.PSG.Stiftungserklaerung
+import AustrianLawLean.PSG.Stiftungspruefer
+import AustrianLawLean.PSG.Stiftungsvorstand
 import AustrianLawLean.PStG.Anzeige
 import AustrianLawLean.PStG.Berichtigung
 import AustrianLawLean.PStG.Eheschliessung
