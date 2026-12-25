@@ -59,6 +59,13 @@ C-363/08); die Koordinierung nach Unionsrecht ist nicht modelliert.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008220/p4/abs4: Zeitpunkt und Antrag der Ausgleichszahlung, nicht modelliert.
+* @nicht-modelliert 10008220/p4/abs5: Umrechnung ausländischer Währungen; die Beträge sind Eingaben in Cent.
+* @nicht-modelliert 10008220/p4/abs6: Die Ausgleichszahlung gilt als Familienbeihilfe: Verweisung, nicht modelliert.
+* @nicht-modelliert 10008220/p5/abs1: Einkommensgrenze des Kindes: in `FLAG/Familienbeihilfe.lean` gerechnet.
+* @nicht-modelliert 10008220/p53/abs2: Gleichstellung in Amtssitz- und Privilegienabkommen, nicht modelliert.
+* @nicht-modelliert 10008220/p53/abs3: Betrifft den Dienstgeberbeitrag (§ 41), nicht diese Leistungen.
+* @nicht-modelliert 10008220/p53/abs5: Anwendung von § 26 Abs 3 BAO (Wohnsitzbegriff), nicht modelliert.
 * Unionsrecht (Verordnung (EG) 883/2004, EU- und EWR-Staaten), das § 4 und § 5 Abs 3 überlagert: Die Funktionen rechnen nur
   das FLAG.
 * Die Gleichstellung nach § 53 Abs 2 (Amtssitzabkommen), die Lage von Drittstaatsangehörigen mit Unionsrechten (§ 3).
