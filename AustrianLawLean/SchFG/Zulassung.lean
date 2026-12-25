@@ -4,8 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Zulassung von Fahrzeugen: Ausnahmen, Erlöschen, Rückstellung, Bescheinigung des Finanzamtes (Schifffahrtsgesetz 1997, §§ 101, 102 und 106 SchFG)
 
-Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer 10012703), Stand 25. Dezember 2026. § 101
-`NOR40208846`, § 102 `NOR40208847`, § 106 `NOR40208850` (alle gültig ab 1. Dezember 2018). CC BY 4.0, Quelle:
+Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer `10012703`), Stand 25. Dezember 2026. § 101 (`NOR40208846`), § 102 (`NOR40208847`), § 106 (`NOR40208850`) (alle gültig ab 1. Dezember 2018). CC BY 4.0, Quelle:
 Rechtsinformationssystem des Bundes (RIS).
 
 Zitate (Wortlaut RIS):

@@ -3,9 +3,9 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Strafrahmen der sechs Strafbestimmungen (Schifffahrtsgesetz 1997, §§ 42, 72, 88, 97, 114 und 155 SchFG)
 
-Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer 10012703), Stand 25. Dezember 2026. § 42 `NOR40272805`
-(gültig ab 1. Jänner 2026), § 72 `NOR40208843` (ab 1. Dezember 2018), § 88 `NOR40170220` (ab 28. Mai 2015), § 97 `NOR40026683`
-(ab 1. Jänner 2002), § 114 `NOR40064670` (ab 10. Juni 2005), § 155 `NOR40240240` (ab 17. Jänner 2022). CC BY 4.0, Quelle:
+Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer `10012703`), Stand 25. Dezember 2026. § 42 (`NOR40272805`)
+(gültig ab 1. Jänner 2026), § 72 (`NOR40208843`) (ab 1. Dezember 2018), § 88 (`NOR40170220`) (ab 28. Mai 2015), § 97 (`NOR40026683`)
+(ab 1. Jänner 2002), § 114 (`NOR40064670`) (ab 10. Juni 2005), § 155 (`NOR40240240`) (ab 17. Jänner 2022). CC BY 4.0, Quelle:
 Rechtsinformationssystem des Bundes (RIS).
 
 Zitate (Wortlaut RIS):

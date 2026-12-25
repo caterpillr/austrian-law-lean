@@ -4,9 +4,8 @@ import AustrianLawLean.Grundlagen.Lebensalter
 /-!
 # Konzessionen der gewerbsmäßigen Schifffahrt (Schifffahrtsgesetz 1997, §§ 75, 76, 78, 79, 81, 83 und 85 SchFG)
 
-Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer 10012703), Stand 25. Dezember 2026. § 75
-`NOR40104784` (gültig ab 26. März 2009), § 76 `NOR40270553` und § 78 `NOR40270555` (ab 24. Juli 2025), § 79 `NOR40240184`
-(ab 31. Dezember 2021), § 81 `NOR40215338` (ab 1. Jänner 2020), § 83 `NOR40240186` (ab 17. Jänner 2022), § 85 `NOR40170219`
+Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer `10012703`), Stand 25. Dezember 2026. § 75 (`NOR40104784`) (gültig ab 26. März 2009), § 76 (`NOR40270553`) und § 78 (`NOR40270555`) (ab 24. Juli 2025), § 79 (`NOR40240184`)
+(ab 31. Dezember 2021), § 81 (`NOR40215338`) (ab 1. Jänner 2020), § 83 (`NOR40240186`) (ab 17. Jänner 2022), § 85 (`NOR40170219`)
 (ab 28. Mai 2015). CC BY 4.0, Quelle: Rechtsinformationssystem des Bundes (RIS).
 
 Zitate (Wortlaut RIS):
