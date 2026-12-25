@@ -62,7 +62,7 @@ das Übergangsrecht sind nicht modelliert.
 
 * **Die erste Woche Pflegefreistellung ist kein Kinderrecht (`pflege_wochen`):** Sie steht für alle Gründe des Abs 1 zu;
   die zweite Woche nur für das erkrankte Kind unter zwölf (oder mit erhöhter Familienbeihilfe) und nur bei Pflege, nicht
-  bei Betreuung wegen Ausfalls der Betreuungsperson (Abs 1 lit c) oder Spitalsbegleitung (lit d).
+  bei Betreuung wegen Ausfalls der Betreuungsperson (Abs 1 lit c) oder Spitalsbegleitung (lit d; **Lesart**: beides ist keine Pflege im Sinn des Abs 4).
 * **Am zwölften Geburtstag endet die zweite Woche (`zweite_woche_grenze`):** **Lesart**: Das Lebensjahr ist mit Beginn des
   Geburtstags vollendet; am Vortag besteht der Anspruch noch, am Geburtstag nicht mehr.
 
@@ -71,7 +71,7 @@ das Übergangsrecht sind nicht modelliert.
 * § 88 Abs 4 (vorzeitiges Ende bei Aufhebung des Haushalts), Abs 5 (Mindestbetrag Familienzeitbonus) und Abs 6.
 * § 89 Abs 2 (nahe Angehörige: Eingabe `naheAngehoerige` als Tatsache in `Grund`), Abs 7 (Anrechnung der Urlaubsunterbrechung).
 * § 89a Abs 4, 5 und 7, § 90 Abs 2 (Unterbringung in der Krankenanstalt, gleiche Folge wie Abs 1).
-* § 92 Abs 2, 3, 5 und 7; die Glaubhaftmachung; die Fristen von fünf und zehn Arbeitstagen (Arbeitstage des Dienstplans).
+* § 92 Abs 2, 3, 5, 6 und 7; die Glaubhaftmachung; die Fristen von fünf und zehn Arbeitstagen (Arbeitstage des Dienstplans).
 -/
 
 -- Modultabelle: §§ 88, 89, 89a, 90, 92 G-VBG 2012 (Tirol) | `pflege_wochen`, `zweite_woche_grenze`, `rehab_vier_wochen`
@@ -155,13 +155,16 @@ def rehaAnspruch (stichtag geburt : Datum) (notwendig bewilligt : Bool) : Option
 Kind und Jahr, `andere`: Tage der anderen Betreuungsperson, `gleichzeitig`: beide zugleich; `therapeutisch`: gleichzeitig
 aus therapeutischen Gründen nötig; `beantragt`: Tage dieser Inanspruchnahme. Ist `andere` größer als null, liegt diese
 Inanspruchnahme davor oder danach und dauert mindestens eine Woche.
-**Lesart**: Eine Woche sind sieben Tage. Die vier Wochen gelten je Person und Kind und Kalenderjahr; bei Gleichzeitigkeit
-zählen die Tage beider zusammen. -/
-def rehaZulaessig (eigene andere beantragt : Nat) (gleichzeitig therapeutisch : Bool) : Bool :=
-  if gleichzeitig then therapeutisch && decide (eigene + andere + beantragt ≤ 28)
-  else decide (eigene + beantragt ≤ 28) && (decide (andere = 0) || decide (7 ≤ beantragt))
+**Lesart**: Eine Woche sind sieben Tage.
+Ob die vier Wochen „pro Kind und Kalenderjahr“ für jede Person oder für beide zusammen gelten, lässt der Text bei
+Inanspruchnahme nacheinander offen: Überschreiten erst beide zusammen 28 Tage, ist das Ergebnis `offen`. Bei
+Gleichzeitigkeit sagt Abs 3 „insgesamt höchstens vier Wochen“. -/
+def rehaZulaessig (eigene andere beantragt : Nat) (gleichzeitig therapeutisch : Bool) : Wertung :=
+  if gleichzeitig then Wertung.ofBool (therapeutisch && decide (eigene + andere + beantragt ≤ 28))
+  else if 28 < eigene + beantragt ∨ (andere ≠ 0 ∧ beantragt < 7) then .nein
+  else if eigene + andere + beantragt ≤ 28 then .ja else .offen
 
-/-- § 89a Abs 6 und § 92 Abs 6: je Kalendertag ein Dreißigstel des Monatsentgelts samt Kinderzulage; in Dreißigstel-Cent. -/
+/-- § 89a Abs 6 (nicht § 92 Abs 6, dort entfällt bei einem ganzen Kalendermonat das ganze Monatsentgelt): je Kalendertag ein Dreißigstel des Monatsentgelts samt Kinderzulage; in Dreißigstel-Cent. -/
 def abzugDreissigstel (monatsCent tage : Nat) : Nat := monatsCent * tage
 
 /-! ## § 90: Kuraufenthalt -/
@@ -179,8 +182,9 @@ inductive Hospiz where
   /-- Abs 1: Sterbebegleitung eines nahen Angehörigen. -/
   | sterbebegleitung
   /-- Abs 4: Betreuung eines schwerst erkrankten Kindes; `ausgeschoepft`: die neun Monate waren schon voll ausgeschöpft,
-  `weitere`: Zahl der schon gewährten weiteren Perioden. -/
-  | schwerstkrankesKind (ausgeschoepft : Bool) (weitere : Nat)
+  `weitere`: Zahl der schon gewährten weiteren Perioden, `neueTherapie`: Anlass ist eine weitere medizinisch notwendige
+  Therapie (Voraussetzung der weiteren Gewährung). -/
+  | schwerstkrankesKind (ausgeschoepft : Bool) (weitere : Nat) (neueTherapie : Bool)
   deriving DecidableEq, Repr
 
 /-- § 92 Abs 1 und 4: Höchstmonate der ersten Maßnahme (0: keine Gewährung mehr). `none` vor dem 1. September 2026. -/
@@ -188,16 +192,16 @@ def hospizErst (stichtag : Datum) (h : Hospiz) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 9, 1⟩ then none
   else some (match h with
     | .sterbebegleitung => 3
-    | .schwerstkrankesKind false _ => 5
-    | .schwerstkrankesKind true n => if n < 2 then 9 else 0)
+    | .schwerstkrankesKind false _ _ => 5
+    | .schwerstkrankesKind true n t => if n < 2 ∧ t then 9 else 0)
 
 /-- § 92 Abs 1 und 4: Gesamtdauer mit Verlängerung in Monaten (0: keine Gewährung mehr). -/
 def hospizGesamt (stichtag : Datum) (h : Hospiz) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 9, 1⟩ then none
   else some (match h with
     | .sterbebegleitung => 6
-    | .schwerstkrankesKind false _ => 9
-    | .schwerstkrankesKind true n => if n < 2 then 9 else 0)
+    | .schwerstkrankesKind false _ _ => 9
+    | .schwerstkrankesKind true n t => if n < 2 ∧ t then 9 else 0)
 
 /-! ## Sätze -/
 
@@ -227,12 +231,12 @@ example : urlaubOhneVereinbarung true true = true ∧ urlaubOhneVereinbarung tru
 
 /-- Vier Wochen je Person, gleichzeitig nur therapeutisch und zusammen; im Anschluss an die andere Person mindestens eine. -/
 theorem rehab_vier_wochen :
-    rehaZulaessig 0 0 28 false false = true ∧ rehaZulaessig 0 0 29 false false = false ∧
-      rehaZulaessig 14 0 14 false false = true ∧ rehaZulaessig 14 0 15 false false = false ∧
-      rehaZulaessig 0 28 28 false false = true ∧ rehaZulaessig 0 7 7 false false = true ∧
-      rehaZulaessig 0 7 6 false false = false ∧ rehaZulaessig 0 0 6 false false = true ∧
-      rehaZulaessig 0 14 14 true true = true ∧ rehaZulaessig 0 14 15 true true = false ∧
-      rehaZulaessig 0 0 14 true false = false := by decide
+    rehaZulaessig 0 0 28 false false = .ja ∧ rehaZulaessig 0 0 29 false false = .nein ∧
+      rehaZulaessig 14 0 14 false false = .ja ∧ rehaZulaessig 14 0 15 false false = .nein ∧
+      rehaZulaessig 0 28 28 false false = .offen ∧ rehaZulaessig 0 7 7 false false = .ja ∧
+      rehaZulaessig 0 7 6 false false = .nein ∧ rehaZulaessig 0 0 6 false false = .ja ∧
+      rehaZulaessig 0 14 14 true true = .ja ∧ rehaZulaessig 0 14 15 true true = .nein ∧
+      rehaZulaessig 0 0 14 true false = .nein := by decide
 
 example : rehaAnspruch ⟨2026, 6, 14⟩ ⟨2012, 6, 15⟩ true true = some true ∧
     rehaAnspruch ⟨2026, 6, 15⟩ ⟨2012, 6, 15⟩ true true = some false ∧
@@ -251,10 +255,11 @@ example : kinderFreistellungTage ⟨2026, 1, 1⟩ (.geburt true) = some 31 ∧ k
 zweimal neun. -/
 theorem hospiz_grenzen :
     hospizErst ⟨2026, 9, 1⟩ .sterbebegleitung = some 3 ∧ hospizGesamt ⟨2026, 9, 1⟩ .sterbebegleitung = some 6 ∧
-      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind false 0) = some 5 ∧
-      hospizGesamt ⟨2026, 9, 1⟩ (.schwerstkrankesKind false 0) = some 9 ∧
-      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind true 1) = some 9 ∧
-      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind true 2) = some 0 ∧
+      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind false 0 false) = some 5 ∧
+      hospizGesamt ⟨2026, 9, 1⟩ (.schwerstkrankesKind false 0 false) = some 9 ∧
+      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind true 1 true) = some 9 ∧
+      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind true 0 false) = some 0 ∧
+      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind true 2 true) = some 0 ∧
       hospizErst ⟨2026, 8, 31⟩ .sterbebegleitung = none := by decide
 
 end AustrianLawLean.TirGVBG.Freistellung

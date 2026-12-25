@@ -48,7 +48,9 @@ und Tirol) von Justiz, VwGH, VfGH und LVwG. Keine der gefundenen Entscheidungen 
 
 ## Persönlicher Geltungsbereich
 
-Vorausgesetzt ist, dass die §§ 23 bis 27 nicht nach § 28 Abs 2 zurücktreten (spezifische Tätigkeiten wie Feuerwehr- oder
+Die Funktionen zu §§ 23 bis 26 und 27 Abs 1 und 2 nehmen den Personenkreis und geben für die nach § 28 Abs 1 und 4
+Ausgenommenen `none`. Dienstzeit meint die Zeit ohne Ruhepausen (§ 21); Tageswerte beziehen sich auf den Zeitraum von
+24 Stunden. `tagesdienstzeit` prüft nur § 23, nicht die Grenze für Nachtarbeit (§ 27). Vorausgesetzt ist, dass die §§ 23 bis 27 nicht nach § 28 Abs 2 zurücktreten (spezifische Tätigkeiten wie Feuerwehr- oder
 Winterdienst, deren Besonderheiten „zwingend entgegenstehen“). Für pädagogische Fachkräfte beträgt die Wochendienstzeit
 ebenfalls 40 Stunden, mit eigener Aufteilung (§ 103, nicht modelliert).
 
@@ -126,8 +128,8 @@ def tagesdienstzeit (kreis : Personenkreis) (minuten : Nat) (a : Abweichung) (no
 /-- § 23 Abs 3 und 4: `summe` Dienstminuten in `wochen` anzurechnenden Wochen des 17-Wochen-Zeitraums; Zeiten der
 Dienstbefreiung oder gerechtfertigten Abwesenheit sind in beiden Zahlen schon herausgenommen (**Lesart**: außer Betracht
 bleiben Stunden und Zeitraum). Darüber nur mit Zustimmung. -/
-def wochendienstzeit (summe wochen : Nat) (zustimmung : Bool) : Bool :=
-  decide (summe ≤ 2880 * wochen) || zustimmung
+def wochendienstzeit (kreis : Personenkreis) (summe wochen : Nat) (zustimmung : Bool) : Option Bool :=
+  if !grenzenGelten kreis then none else some (decide (summe ≤ 2880 * wochen) || zustimmung)
 
 /-- § 22 Abs 2: Normaldienstplan, 17 Wochen mit ihren Dienstminuten; der Durchschnitt muss genau 40 Stunden sein.
 `none` vor dem 1. Jänner 2025 oder wenn die Liste nicht 17 Wochen hat. -/
@@ -137,18 +139,22 @@ def normaldienstplan (stichtag : Datum) (wochen : List Nat) : Option Bool :=
 
 /-- § 24: Genügen die Pausen (Liste der Pausen in Minuten)? `interesse`: im Interesse der Bediensteten gelegen oder
 dienstlich notwendig, nur für die geteilte Pause. Bis 360 Minuten ist keine Pause vorgeschrieben. -/
-def pausenGenuegen (dauer : Nat) (pausen : List Nat) (interesse : Wertung) : Wertung :=
-  if dauer ≤ 360 then .ja
-  else if pausen.any (fun p => decide (30 ≤ p)) then .ja
-  else if pausen = [15, 15] ∨ pausen = [10, 10, 10] then interesse
-  else .nein
+def pausenGenuegen (kreis : Personenkreis) (dauer : Nat) (pausen : List Nat) (interesse : Wertung) : Option Wertung :=
+  if !grenzenGelten kreis then none
+  else some (if dauer ≤ 360 then .ja
+    else if pausen.any (fun p => decide (30 ≤ p)) then .ja
+    else if decide (2 ≤ (pausen.filter (fun p => decide (15 ≤ p))).length)
+        || decide (3 ≤ (pausen.filter (fun p => decide (10 ≤ p))).length) then interesse
+    else .nein)
 
 /-- § 25: tägliche Ruhezeit von mindestens elf Stunden. -/
-def taeglicheRuheGenuegt (minuten : Nat) : Bool := decide (660 ≤ minuten)
+def taeglicheRuheGenuegt (kreis : Personenkreis) (minuten : Nat) : Option Bool :=
+  if !grenzenGelten kreis then none else some (decide (660 ≤ minuten))
 
 /-- § 26 Abs 2: Mindestruhezeit der folgenden Kalenderwoche, wenn die Wochenruhe dieser Woche `diese` Minuten betrug
 (35 Stunden sind 2100 Minuten). -/
-def ruheFolgewoche (diese : Nat) : Nat := 2100 + (2100 - diese)
+def ruheFolgewoche (kreis : Personenkreis) (diese : Nat) : Option Nat :=
+  if !grenzenGelten kreis then none else some (2100 + (2100 - diese))
 
 /-- § 27 Abs 1: Nachtarbeit, wenn regelmäßig mindestens drei Stunden zwischen 22 und 6 Uhr gearbeitet wird.
 `regelmaessig` ist eine Wertung. -/
@@ -156,11 +162,14 @@ def nachtarbeit (regelmaessig : Wertung) (minutenNachts : Nat) : Wertung :=
   if minutenNachts < 180 then .nein else regelmaessig
 
 /-- § 27 Abs 1 und 2: Höchstdauer für Nachtarbeiter. Ohne Nachtschwerarbeit zählt der Durchschnitt: `minuten14` sind die
-Dienstminuten in 14 Kalendertagen. Bei Nachtschwerarbeit zählt jeder 24-Stunden-Zeitraum mit Nachtarbeit (`hoechsterTag`). -/
-def nachtdienstzeit (schwer : Bool) (minuten14 hoechsterTag : Nat) : Bool :=
-  if schwer then decide (hoechsterTag ≤ 480) else decide (minuten14 ≤ 14 * 480)
+Dienstminuten in 14 Kalendertagen. Bei Nachtschwerarbeit gilt zusätzlich jeder 24-Stunden-Zeitraum mit Nachtarbeit
+(`hoechsterTag`). -/
+def nachtdienstzeit (kreis : Personenkreis) (schwer : Bool) (minuten14 hoechsterTag : Nat) : Option Bool :=
+  if !grenzenGelten kreis then none
+  else some (decide (minuten14 ≤ 14 * 480) && (!schwer || decide (hoechsterTag ≤ 480)))
 
-/-- § 27 Abs 3: Die nächste Untersuchung liegt höchstens drei Jahre nach der letzten. -/
+/-- § 27 Abs 3: Wenn die Vertragsbediensteten die Untersuchungen verlangen, liegt die nächste höchstens drei Jahre nach der
+letzten. -/
 def untersuchungRechtzeitig (letzte naechste : Datum) : Bool := Datum.le naechste (Datum.plusJahre letzte 3)
 
 /-! ## Sätze -/
@@ -191,35 +200,43 @@ theorem vorgesetzte_ohne_grenze (m : Nat) (a : Abweichung) (w : Wertung) :
 example : tagesdienstzeit .vorgesetztFix 900 .keine .nein = none := (vorgesetzte_ohne_grenze 900 .keine .nein).1
 
 /-- Kürzungen der Wochenruhe werden in der nächsten Woche nachgeholt: beide Wochen zusammen mindestens 70 Stunden. -/
-theorem ausgleich_haelt_zwei_wochen (diese : Nat) : 4200 ≤ diese + ruheFolgewoche diese := by
-  unfold ruheFolgewoche; omega
+theorem ausgleich_haelt_zwei_wochen (diese naechste : Nat) (h : ruheFolgewoche .allgemein diese = some naechste) :
+    4200 ≤ diese + naechste := by
+  simp [ruheFolgewoche, grenzenGelten] at h; omega
 
-example : 4200 ≤ 1800 + ruheFolgewoche 1800 := ausgleich_haelt_zwei_wochen 1800
+example : 4200 ≤ 1800 + 2400 := ausgleich_haelt_zwei_wochen 1800 2400 (by decide)
 
 /-- Ohne Kürzung bleibt es bei 35 Stunden; eine um fünf Stunden gekürzte Ruhe verlangt in der Folgewoche 40. -/
-theorem ruhe_folgewoche_grenze : ruheFolgewoche 2100 = 2100 ∧ ruheFolgewoche 2160 = 2100 ∧ ruheFolgewoche 1800 = 2400 := by
+theorem ruhe_folgewoche_grenze :
+    ruheFolgewoche .allgemein 2100 = some 2100 ∧ ruheFolgewoche .allgemein 2160 = some 2100 ∧
+      ruheFolgewoche .allgemein 1800 = some 2400 ∧ ruheFolgewoche .vorgesetztFix 1800 = none := by
   decide
 
 /-- Mit Zustimmung gibt es für die Durchschnittsgrenze keine Schranke; ohne sie gilt 48 Stunden je Woche. -/
 theorem wochendienstzeit_grenze :
-    wochendienstzeit 48960 17 false = true ∧ wochendienstzeit 48961 17 false = false ∧
-      wochendienstzeit 60000 17 true = true ∧ wochendienstzeit 2880 1 false = true := by
+    wochendienstzeit .allgemein 48960 17 false = some true ∧ wochendienstzeit .allgemein 48961 17 false = some false ∧
+      wochendienstzeit .allgemein 60000 17 true = some true ∧ wochendienstzeit .allgemein 2880 1 false = some true ∧
+      wochendienstzeit .kaAzg 60000 17 false = none := by
   decide
 
 example : normaldienstplan ⟨2025, 1, 1⟩ (List.replicate 17 2400) = some true ∧
     normaldienstplan ⟨2025, 1, 1⟩ (2401 :: List.replicate 16 2400) = some false ∧
     normaldienstplan ⟨2025, 1, 1⟩ [2400] = none ∧ normaldienstplan ⟨2024, 12, 31⟩ (List.replicate 17 2400) = none := by decide
 
-example : pausenGenuegen 360 [] .nein = .ja ∧ pausenGenuegen 361 [] .nein = .nein ∧ pausenGenuegen 480 [30] .nein = .ja ∧
-    pausenGenuegen 480 [15, 15] .offen = .offen ∧ pausenGenuegen 480 [10, 10, 10] .ja = .ja ∧
-    pausenGenuegen 480 [20, 10] .ja = .nein ∧ pausenGenuegen 480 [29] .ja = .nein := by decide
+example : pausenGenuegen .allgemein 360 [] .nein = some .ja ∧ pausenGenuegen .allgemein 361 [] .nein = some .nein ∧
+    pausenGenuegen .allgemein 480 [30] .nein = some .ja ∧ pausenGenuegen .allgemein 480 [15, 15] .offen = some .offen ∧
+    pausenGenuegen .allgemein 480 [15, 20] .ja = some .ja ∧ pausenGenuegen .allgemein 480 [10, 10, 10] .ja = some .ja ∧
+    pausenGenuegen .allgemein 480 [20, 10] .ja = some .nein ∧ pausenGenuegen .allgemein 480 [29] .ja = some .nein ∧
+    pausenGenuegen .vorgesetztFix 480 [] .ja = none := by decide
 
-example : taeglicheRuheGenuegt 660 = true ∧ taeglicheRuheGenuegt 659 = false := by decide
+example : taeglicheRuheGenuegt .allgemein 660 = some true ∧ taeglicheRuheGenuegt .allgemein 659 = some false ∧
+    taeglicheRuheGenuegt .kaAzg 0 = none := by decide
 
 example : nachtarbeit .ja 180 = .ja ∧ nachtarbeit .ja 179 = .nein ∧ nachtarbeit .offen 200 = .offen := by decide
 
-example : nachtdienstzeit false 6720 600 = true ∧ nachtdienstzeit false 6721 480 = false ∧
-    nachtdienstzeit true 0 480 = true ∧ nachtdienstzeit true 0 481 = false := by decide
+example : nachtdienstzeit .allgemein false 6720 600 = some true ∧ nachtdienstzeit .allgemein false 6721 480 = some false ∧
+    nachtdienstzeit .allgemein true 6720 480 = some true ∧ nachtdienstzeit .allgemein true 6720 481 = some false ∧
+    nachtdienstzeit .allgemein true 10920 480 = some false ∧ nachtdienstzeit .vorgesetztFix true 10920 780 = none := by decide
 
 example : untersuchungRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ = true ∧ untersuchungRechtzeitig ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ = false := by
   decide
