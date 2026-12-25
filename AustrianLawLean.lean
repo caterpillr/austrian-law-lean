@@ -1923,6 +1923,7 @@ import AustrianLawLean.Fragen.Mietvertragscheck
 import AustrianLawLean.Fragen.Minderheitenrechte
 import AustrianLawLean.Fragen.MindestsicherungTirol
 import AustrianLawLean.Fragen.Monatsfrist
+import AustrianLawLean.Fragen.MtdBerufsausuebung
 import AustrianLawLean.Fragen.Musikschulen
 import AustrianLawLean.Fragen.Mutterschutz
 import AustrianLawLean.Fragen.Nachbarn
@@ -3128,7 +3129,10 @@ import AustrianLawLean.MSchG.KarenzSchutz
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.MSchG.SchutzfristenAllgemein
+import AustrianLawLean.MTDG.Anerkennung
+import AustrianLawLean.MTDG.Ausuebung
 import AustrianLawLean.MTDG.Berechtigung
+import AustrianLawLean.MTDG.Dienstleistung
 import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
