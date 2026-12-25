@@ -15,10 +15,249 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/NOeFwG/Dienstpflicht.lean"
+        "AustrianLawLean/NOeFwG/Dienstpflicht.lean",
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
       ],
       "notiz": "Abs 3 (aktiver Dienst ab 15, aktive Mitgliedschaft endet mit 65)",
       "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LNO40015118",
+      "hash": "sha256:31b28fd12a1499d8e4ab0684b0dcda850be687e8943cb93143edf45bb97da82a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LNO40019584",
+      "hash": "sha256:d880e0efa69783a6d1e8b93e8543967dfaedb78af085e7166736eeb0b0b34e0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LNO40052887",
+      "hash": "sha256:37751d8103d28144205aa2c3112b7fd097456720e7d1f98dfe5eb97ee5c1e9bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LNO40019590",
+      "hash": "sha256:fccea81c7bfc8313c953321f9e1282799e6bd79e5daa65f5a064413dcfbea0a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LNO40019592",
+      "hash": "sha256:427840d0f25943afa268e0e7327f5eab28e2341a5b462520414ce33a2361c93f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LNO40052716",
+      "hash": "sha256:c0e188f6b9ecab14f7a12c29b890ccbff736ac364ac042038c71d98a5730e32d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LNO40019598",
+      "hash": "sha256:10d4b481b1d6d30f34d8a868b97921ea19b7213de2c6f4f074a88fd6643ff837",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LNO40052720",
+      "hash": "sha256:6df7e7e54f227a6d8d6903586ffc54e575307bfbe9a3dda55894cdd2781a8924",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LNO40052727",
+      "hash": "sha256:78c32f7831a72a183d1256d137a025513a6d9bbe97d13718a96b5b89e65ca49d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LNO40054123",
+      "hash": "sha256:279d81b5bc7df547783899a05db8594a42fbc5984716494ae59f701d1ac3f4fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LNO40015112",
+      "hash": "sha256:348ac280faf77091773dea365281966203a6cb00847fe6ff3b55640b4ec5fef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LNO40019588",
+      "hash": "sha256:a36a2ff9f03619daa47a546ec21b8bc4fbb2406391c4c689a3f4faca2d0a6117",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LNO40015174",
+      "hash": "sha256:af4f3423a2d5303a11b6e17e9f33426d240855d91bbb5c510e0f15727286456a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LNO40015175",
+      "hash": "sha256:a6c845f05f80133112cc57cdaa326579749199e454f9c55410ebf051fef5fa1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "LNO40015176",
+      "hash": "sha256:cba2a1a2c827f926a0a4e82490f463f67e32128f45ee85c0fd5e43390c7879bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LNO40024684",
+      "hash": "sha256:289a5c527d46d23a2fc5d72051a93702b3d117dc8ab3ea1b44e4703ec9a6edc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NOeFwG",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "LNO40080428",
+      "hash": "sha256:1600d98e65a751d7ced04988d5414e985cb9f87fc723dcde88aff07e5f9b82ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Pflichten.lean"
+      ]
     }
   ]
 }

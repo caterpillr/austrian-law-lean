@@ -10,8 +10,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Oö. Feuerwehrgesetz 2015 (LGBl. Nr. 104/2014; Gesetzesnummer 20000798), Gesamtfassung abgerufen am
 25. Dezember 2026, letzte Änderung LGBl. Nr. 44/2026. Dokumente: § 23 `LOO40025506`, § 24 `LOO40025507`,
-§ 26 `LOO40026874`, § 27 `LOO40026875`, § 53 `LOO40020468`, Art. II zu LGBl. Nr. 97/2019 `LOO40020469`,
-Art. II zu LGBl. Nr. 95/2024 `LOO40025491`.
+§ 26 `LOO40026874`, § 27 `LOO40026875`, § 53 `LOO40020468`, die Übergangsbestimmungen (Art. II zu LGBl. Nr. 97/2019 und
+Art. II zu LGBl. Nr. 95/2024) nach der Gesamtfassung.
 
 ## Geltungsbeginn
 
