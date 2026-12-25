@@ -37,7 +37,7 @@ Siehe ‚Stichtage‘.
 
 ## Nicht modelliert
 
-Die Anforderungen an Sicherheit, Festigkeit, Brandschutz und Hygiene (§ 24 Abs 4 Satz 1), Lagerung und Kennzeichnung von Flüssiggas (§ 24 Abs 5) und die Verordnung nach § 24 Abs 6, die Aufstellungs- und Gestaltungsrichtlinien (§ 24 Abs 7), der Aufstellplan (§ 22), die Erhaltung der Verkehrswege (§ 26 Abs 3), das Verbot von Bauteilen über die Pachtparzelle ist nur als Eingabe geprüft.
+§ 19 Abs 2 (keine Bewilligung nach dem Baugesetz und dem Naturschutz- und Landschaftspflegegesetz für das Aufstellen auf Mobilheimplätzen) und § 30 (eigener Wirkungsbereich der Gemeinde, für den Rechtsweg bedeutsam). Die Anforderungen an Sicherheit, Festigkeit, Brandschutz und Hygiene (§ 24 Abs 4 Satz 1), Lagerung und Kennzeichnung von Flüssiggas (§ 24 Abs 5) und die Verordnung nach § 24 Abs 6, die Aufstellungs- und Gestaltungsrichtlinien (§ 24 Abs 7), der Aufstellplan (§ 22), die Erhaltung der Verkehrswege (§ 26 Abs 3), das Verbot von Bauteilen über die Pachtparzelle ist nur als Eingabe geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -138,13 +138,14 @@ theorem energie_grenze :
       energiekennzahlEingehalten ⟨2026, 12, 23⟩ false 181 = none := by
   decide
 
-/-- § 24 Abs 6 Satz 2: Feuerstätten mit festen Brennstoffen sind jedenfalls unzulässig. -/
-def feuerstaetteUnzulaessig (stichtag : Datum) (festerBrennstoff : Bool) : Option Bool :=
-  if vor2018 stichtag then none else some festerBrennstoff
+/-- § 24 Abs 6 Satz 2: Feuerstätten mit festen Brennstoffen sind jedenfalls unzulässig. `aufgestellt`: Tag der Aufstellung des Mobilheims; für früher aufgestellte gilt § 24 nach § 31 Abs 3 nur, soweit Brandschutzgründe dagegensprechen: `none`. -/
+def feuerstaetteUnzulaessig (aufgestellt : Datum) (festerBrennstoff : Bool) : Option Bool :=
+  if vor2018 aufgestellt then none else some festerBrennstoff
 
 theorem feuerstaette_beispiel :
     feuerstaetteUnzulaessig ⟨2026, 12, 23⟩ true = some true ∧
-      feuerstaetteUnzulaessig ⟨2026, 12, 23⟩ false = some false := by
+      feuerstaetteUnzulaessig ⟨2026, 12, 23⟩ false = some false ∧
+      feuerstaetteUnzulaessig ⟨2018, 7, 16⟩ true = none := by
   decide
 
 /-! ## Einfriedungen (§ 25 Abs 2) -/

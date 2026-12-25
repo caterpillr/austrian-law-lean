@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Norm ‚Camping- und Mobilheimplatzgesetz‘): 0 Treffer. Volltextsuche ‚Mobilheimplatz‘: VwGH 92/06/0180 und 92/06/0188 (1994; Adressat eines Auftrags, siehe `BgldCampG.Begriff`), LVwG Burgenland E 217/14/2025.001/004 vom 20. März 2025 (Wasserleitungsgebühr, betrifft die hier gerechneten Regeln nicht). Keine Entscheidung zu §§ 2, 5 bis 12, 16 und 17 gefunden.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Norm ‚Camping- und Mobilheimplatzgesetz‘): 0 Treffer. Volltextsuche ‚Mobilheimplatz‘: VwGH 92/06/0180 (1994; Adressat eines Auftrags, siehe `BgldCampG.Begriff`) und 92/06/0188, Von den beiden ist 92/06/0188 eine Zurückweisung wegen Verspätung und sagt zum Adressaten eines Auftrags nichts. LVwG Burgenland E 217/14/2025.001/004 vom 20. März 2025 (Wasserleitungsgebühr, betrifft die hier gerechneten Regeln nicht). Keine Entscheidung zu §§ 2, 5 bis 12, 16 und 17 gefunden.
 
 ## Befunde
 
@@ -118,7 +118,7 @@ theorem nachbarkreis_2027 :
       istNachbar ⟨2013, 12, 31⟩ 5 = none := by
   decide
 
-/-- Kein Nachbar ab 2027 war bis 2026 sicher keiner: Die Novelle engt nur ein. -/
+/-- Wer ab 2027 Nachbar ist, wäre es auch nach der früheren Fassung gewesen: Die Novelle engt den Kreis nur ein. -/
 theorem nachbar_2027_enger (d e : Datum) (m : Nat)
     (hd : Datum.lt d ⟨2014, 1, 1⟩ = false) (hd2 : ab2027 d = false)
     (he : Datum.lt e ⟨2014, 1, 1⟩ = false) (he2 : ab2027 e = true)
@@ -153,18 +153,19 @@ theorem aufnahme_beispiel :
     aufnahmeGesperrt ⟨2026, 12, 23⟩ false = some true ∧ aufnahmeGesperrt ⟨2027, 6, 1⟩ true = some false := by
   decide
 
-/-- § 10: Sind die Interessen trotz Einhaltung der Auflagen nicht hinreichend geschützt, sind andere oder zusätzliche Auflagen vorzuschreiben; nicht zur Lebens- oder Gesundheitsgefahr notwendige Auflagen müssen wirtschaftlich zumutbar sein. `.ja`: die Auflage darf vorgeschrieben werden. -/
-def nachtraeglicheAuflage (stichtag : Datum) (interessenNichtGeschuetzt : Bool)
-    (fuerLebenOderGesundheitNotwendig : Bool) (wirtschaftlichZumutbar : Wertung) : Wertung :=
+/-- § 10: Sind die Interessen trotz Einhaltung der Auflagen nicht hinreichend geschützt, so hat die Behörde andere oder zusätzliche Auflagen vorzuschreiben; nicht zur Vermeidung einer Lebens- oder Gesundheitsgefahr notwendige Auflagen müssen wirtschaftlich zumutbar sein. `.ja`: eine solche Auflage ist vorzuschreiben. Werden die bisherigen Auflagen nicht eingehalten, sagt § 10 nichts: `offen`. -/
+def nachtraeglicheAuflage (stichtag : Datum) (bisherigeAuflagenEingehalten : Bool) (interessenNichtGeschuetzt : Wertung)
+    (fuerLebenOderGesundheitNotwendig wirtschaftlichZumutbar : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2014, 1, 1⟩ then .offen
-  else if !interessenNichtGeschuetzt then .nein
-  else if fuerLebenOderGesundheitNotwendig then .ja else wirtschaftlichZumutbar
+  else if !bisherigeAuflagenEingehalten then .offen
+  else Wertung.und interessenNichtGeschuetzt (Wertung.oder fuerLebenOderGesundheitNotwendig wirtschaftlichZumutbar)
 
 theorem auflage_leben_ohne_zumutbarkeit :
-    nachtraeglicheAuflage ⟨2026, 12, 23⟩ true true .nein = .ja ∧
-      nachtraeglicheAuflage ⟨2026, 12, 23⟩ true false .nein = .nein ∧
-      nachtraeglicheAuflage ⟨2026, 12, 23⟩ true false .offen = .offen ∧
-      nachtraeglicheAuflage ⟨2026, 12, 23⟩ false true .ja = .nein := by
+    nachtraeglicheAuflage ⟨2026, 12, 23⟩ true .ja .ja .nein = .ja ∧
+      nachtraeglicheAuflage ⟨2026, 12, 23⟩ true .ja .nein .nein = .nein ∧
+      nachtraeglicheAuflage ⟨2026, 12, 23⟩ true .ja .nein .offen = .offen ∧
+      nachtraeglicheAuflage ⟨2026, 12, 23⟩ true .nein .ja .ja = .nein ∧
+      nachtraeglicheAuflage ⟨2026, 12, 23⟩ false .ja .ja .ja = .offen := by
   decide
 
 /-! ## Zuverlässigkeit des Inhabers (§ 11) -/
@@ -250,13 +251,13 @@ theorem verurteilung_beispiel :
 
 /-! ## Wechsel und Einstellung (§§ 12, 17 Abs 2) -/
 
-/-- § 12: Ein Wechsel des Inhabers ist vom neuen Inhaber unverzüglich anzuzeigen; die Rechte und Pflichten aus der Bewilligung gehen über. Ab 2027 gilt für Mikrocampingplätze: Anzeige bei der Gemeinde statt bei der Bezirksverwaltungsbehörde. -/
+/-- Behörde, bei der etwas anzuzeigen ist. -/
 inductive Behoerde where
   | bezirksverwaltungsbehoerde
   | gemeinde
   deriving DecidableEq
 
-/-- § 12, letzter Satz: Behörde für die Wechselanzeige. Vor 29. Jänner 2004 `none`; ein Mikrocampingplatz bis 2026 hat keine Regel. -/
+/-- § 12: Ein Wechsel des Inhabers ist vom neuen Inhaber unverzüglich anzuzeigen; die Rechte und Pflichten aus der Bewilligung gehen über. Behörde für die Wechselanzeige (letzter Satz; ab 2027 für Mikrocampingplätze die Gemeinde). Vor 29. Jänner 2004 `none`; ein Mikrocampingplatz bis 2026 hat keine Regel. -/
 def wechselAnzeigeBei (stichtag : Datum) (mikrocampingplatz : Bool) : Option Behoerde :=
   if Datum.lt stichtag ⟨2004, 1, 29⟩ then none
   else if mikrocampingplatz then

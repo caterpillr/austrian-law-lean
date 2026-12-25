@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Burgenländisches Camping- und Mobilheimplatzgesetz: Betriebsvorschriften, Campingplatzordnung, Zeltlager und wiederkehrende Prüfung (§§ 13, 14, 18, § 27 Abs 4 bis 7)
@@ -46,6 +47,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.BgldCampG.Betrieb
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (fristendeAvg33)
 
 /-! ## Erreichbarkeit (§ 13 Abs 1) -/
 
@@ -124,13 +127,18 @@ theorem anmeldung_grenze :
       anmeldungNoetig ⟨1997, 6, 27⟩ 50 10 false = none := by
   decide
 
-/-- § 18 Abs 3: Ist eine Anmeldung am Tag `anmeldung` für eine Errichtung am Tag `errichtung` rechtzeitig (spätestens eine Woche davor)? -/
-def anmeldungRechtzeitig (anmeldung errichtung : Datum) : Bool :=
-  Datum.le (Datum.plusTage anmeldung 7) errichtung
+/-- § 18 Abs 3: Ist eine Anmeldung am Tag `anmeldung` für eine Errichtung am Tag `errichtung` rechtzeitig (spätestens eine Woche davor)? Fällt der letzte Tag auf einen freien Tag, ist offen, ob eine Anmeldung bis zum nächsten Werktag genügt (Rückwärtsfrist). -/
+def anmeldungRechtzeitig (anmeldung errichtung : Datum) : Wertung :=
+  let letzter := Datum.ofTag (errichtung.toTag - 7)
+  if Datum.le anmeldung letzter then .ja
+  else if Datum.lt (fristendeAvg33 letzter) anmeldung then .nein else .offen
 
+/-- Errichtung Donnerstag 8. Juli 2027: letzter Tag 1. Juli. Errichtung Samstag 10. Juli: letzter Tag Samstag 3. Juli, der Montag 5. Juli ist offen. -/
 theorem anmeldung_frist_grenze :
-    anmeldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 8⟩ = true ∧
-      anmeldungRechtzeitig ⟨2027, 7, 2⟩ ⟨2027, 7, 8⟩ = false := by
+    anmeldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 8⟩ = .ja ∧
+      anmeldungRechtzeitig ⟨2027, 7, 2⟩ ⟨2027, 7, 8⟩ = .nein ∧
+      anmeldungRechtzeitig ⟨2027, 7, 5⟩ ⟨2027, 7, 10⟩ = .offen ∧
+      anmeldungRechtzeitig ⟨2027, 7, 6⟩ ⟨2027, 7, 10⟩ = .nein := by
   decide +kernel
 
 /-- § 18 Abs 5: Bei Teilnehmern unter 18 Jahren (nur Z 1 und 2) muss eine Aufsichts- bzw. Begleitperson anwesend sein. -/
@@ -156,7 +164,7 @@ theorem pruefung_grenze :
       pruefungUeberfaellig ⟨2018, 7, 16⟩ ⟨2012, 1, 1⟩ = none := by
   decide +kernel
 
-/-- § 27 Abs 7: Angezeigte Mängel sind keine Verwaltungsübertretung, wenn die Prüfbescheinigung Behebungsvorschläge mit angemessenen Fristen enthält und die Behebung innerhalb der Frist der Behörde nachgewiesen wird. -/
+/-- § 27 Abs 7 (`false` sagt nur, dass diese Ausnahme nicht greift): Angezeigte Mängel sind keine Verwaltungsübertretung, wenn die Prüfbescheinigung Behebungsvorschläge mit angemessenen Fristen enthält und die Behebung innerhalb der Frist der Behörde nachgewiesen wird. -/
 def mangelBildetKeineUebertretung (angezeigtNachAbs6 vorschlaegeMitFristEnthalten behebungFristgerechtNachgewiesen : Bool) :
     Bool :=
   angezeigtNachAbs6 && vorschlaegeMitFristEnthalten && behebungFristgerechtNachgewiesen
