@@ -4,8 +4,8 @@ import AustrianLawLean.StmkTanzG.Bewilligung
 # Steiermärkisches Tanzschulgesetz 2014: Unterrichtsort, fachliche Eignung, Geschäftsführung, Umgründung, Fortbetrieb, Ruhen, Entziehung, Strafen
 
 Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001173, Fassung vom 25. Dezember 2026 (LGBl. Nr. 65/2014, zuletzt geändert durch
-LGBl. Nr. 68/2025). Die hier modellierten Paragraphen gelten in dieser Fassung seit 24. Juni 2014 (§ 27 Abs 1; § 12 seit 26. November 2016,
-§ 27a). § 26a (LGBl. Nr. 68/2025) enthält keine Regel.
+LGBl. Nr. 68/2025). Die hier modellierten Paragraphen gelten in dieser Fassung seit 24. Juni 2014 (§ 27 Abs 1; die RIS-Fassung des § 12 seit 26. November 2016;
+nach § 27a Abs 1 ist damals dessen Abs 2 geändert worden). § 26a (LGBl. Nr. 68/2025, Bezeichnungen) betrifft die modellierten Regeln nicht.
 
 Zitate (Dokumentnummern `LST…`):
 * **§ 1 Abs 2** (`LST40016822`, Auszug): „die Unterweisung in künstlerischen Tänzen sowie in Bühnen- und Ausdruckstänzen, die nicht zu den
@@ -39,7 +39,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Funktionen mit Stichtag antworten mit `none`, wenn der Stichtag vor dem 24. Juni 2014 liegt (Vorgängergesetz LGBl. Nr. 17/2000, § 28). Nach § 26 gilt eine nach
-den bisherigen Vorschriften erteilte Bewilligung als Berechtigung (`alteBewilligung`). § 12 gilt in der modellierten Fassung seit 26. November 2016.
+den bisherigen Vorschriften erteilte Bewilligung als Berechtigung (keine eigene Funktion). Für § 12 antwortet das Modell erst ab 26. November 2016 (RIS-Fassung); frühere Fassungen sind nicht gelesen.
 
 ## Rechtsprechung
 
@@ -50,8 +50,8 @@ Abgefragt am 25. Dezember 2026: `ris.py judikatur --suchworte "Tanzschulgesetz S
 
 * **Insolvenz nur ohne Vermögen (`insolvenz_eroeffnet_schliesst_nicht`):** § 5 Abs 1 Z 3 nennt nur die Nichteröffnung und Aufhebung mangels
   kostendeckenden Vermögens. Ein eröffnetes Insolvenzverfahren steht nicht darin; anders das Wiener Tanzschulgesetz, § 4 Abs 1 Z 2.
-* **Kein Verlust bei Nichtanzeige, aber Ende der Berechtigung (`umgruendung_grenze`):** Wird die Umgründung nicht binnen sechs Monaten angezeigt, endet die
-  Berechtigung der Rechtsnachfolgerin nach Ablauf dieser sechs Monate; sie entsteht vorher mit der Eintragung ins Firmenbuch.
+* **Ende bei unterbliebener Anzeige (`umgruendung_grenze`):** Erfüllt die Rechtsnachfolgerin die Voraussetzungen, entsteht ihre Berechtigung mit der
+  Eintragung ins Firmenbuch; wird der Übergang nicht binnen sechs Monaten angezeigt, endet sie nach Ablauf dieser Zeit.
 * **Geschäftsführer für mehrere Schulen (`gf_bestellbar_faelle`):** Wer schon von einer anderen Inhaberin bestellt ist, kann nicht bestellt werden.
 
 **Annahmen und Lesarten:**
@@ -62,7 +62,7 @@ Abgefragt am 25. Dezember 2026: `ris.py judikatur --suchworte "Tanzschulgesetz S
 
 ## Nicht modelliert
 
-§ 1 Abs 1 und 3, § 2 (Formen), § 3 Abs 1 und 3 Satz 2 (ausländische Rechtsträger), § 6 Abs 1 bis 3 im Einzelnen (Eignung als Wertung: nur der Auftrag
+§ 1 Abs 1 und 3, § 2 (Formen), § 3 Abs 1 und 3 (Aufenthaltsrecht, ausländische Rechtsträger: beides nicht), § 6 Abs 1 bis 3 im Einzelnen (Eignung als Wertung: nur der Auftrag
 zur Mängelbehebung), § 8 (Bezeichnung), § 9 Abs 4 und 6, § 11 (Ausbildung durch Verordnung), § 13 (Titel und Abzeichen), § 15 Abs 3 und 4 im
 Einzelnen, § 17 Abs 3, §§ 18 bis 23 (Anerkennung, Verband), § 24 Abs 1 Z 1 bis 8 im Wortlaut, §§ 25 bis 28.
 
@@ -85,13 +85,9 @@ def fassungAb : Datum := ⟨2014, 6, 24⟩
 def inFassung {α : Type} (stichtag : Datum) (x : α) : Option α :=
   if Datum.le fassungAb stichtag then some x else none
 
-/-- § 26: Eine nach den bisher geltenden Vorschriften erteilte Bewilligung gilt als Berechtigung. -/
-def alteBewilligung (stichtag : Datum) (erteiltNachAltemRecht : Bool) : Option Bool :=
-  inFassung stichtag erteiltNachAltemRecht
-
-/-- Vor dem 24. 6. 2014 keine Antwort; ab dann gilt die alte Bewilligung als Berechtigung. -/
-theorem uebergang_grenze :
-    alteBewilligung ⟨2014, 6, 23⟩ true = none ∧ alteBewilligung ⟨2014, 6, 24⟩ true = some true := by decide
+/-- Vor dem 24. 6. 2014 keine Antwort. (§ 26: eine nach den bisherigen Vorschriften erteilte Bewilligung gilt als Berechtigung; das ist keine
+Rechnung.) -/
+theorem stmk_tanz_fassung_grenze : inFassung ⟨2014, 6, 23⟩ true = none ∧ inFassung ⟨2014, 6, 24⟩ true = some true := by decide
 
 /-! ## Ausgenommene Tänze (§ 1 Abs 2) -/
 
@@ -100,8 +96,9 @@ inductive Tanz where
   | gesellschaftstanz | kuenstlerisch | volkstanz | turniersport
   deriving DecidableEq, Repr
 
-/-- § 1 Abs 2: Gilt das Gesetz für die Unterweisung? Künstlerische Tänze und Volkstänze nur, wenn sie nicht zu den Gesellschaftstänzen gehören
-(`auchGesellschaftstanz`); das Turniertraining (mit dem Ziel der Teilnahme an offiziellen Turnieren) ist ausgenommen. -/
+/-- § 1 Abs 2: Gilt das Gesetz für die Unterweisung? Künstlerische Tänze und Volkstänze sind nur ausgenommen, wenn sie nicht zu den
+Gesellschaftstänzen gehören (`auchGesellschaftstanz`; **Lesart**: der Relativsatz der Z 1 gilt auch für die künstlerischen Tänze, nicht nur für Bühnen-
+und Ausdruckstänze); das Turniertraining (mit dem Ziel der Teilnahme an offiziellen Turnieren) ist ausgenommen. -/
 def erfasst (stichtag : Datum) (t : Tanz) (auchGesellschaftstanz : Bool) : Option Bool :=
   inFassung stichtag <|
     match t with
@@ -161,16 +158,16 @@ theorem insolvenz_eroeffnet_schliesst_nicht :
     insolvenzGrund ⟨2027, 1, 1⟩ .eroeffnet false = some false ∧ insolvenzGrund ⟨2027, 1, 1⟩ .mangelsVermoegen false = some true ∧
     insolvenzGrund ⟨2027, 1, 1⟩ .mangelsVermoegen true = some false ∧ insolvenzGrund ⟨2027, 1, 1⟩ .keines false = some false := by decide
 
-/-- § 5 Abs 2 und 3: Bei juristischen Personen und Personengesellschaften darf kein Grund des Abs 1 auf Personen mit maßgebendem Einfluss zutreffen;
-außerdem liegt ein Grund vor, wenn die anzeigende Person maßgebenden Einfluss auf einen anderen Rechtsträger hat oder hatte, bei dem Z 3 sinngemäß
-eintritt. -/
-def ausschlussRechtstraeger (stichtag : Datum) (personenMitGrund : List Bool) (andererTraegerZ3 : Bool) : Option Bool :=
-  inFassung stichtag (personenMitGrund.any id || andererTraegerZ3)
+/-- § 5 Abs 1 bis 3: Liegt ein Ausschließungsgrund vor? `eigenerGrund`: ein Grund des Abs 1 bei der oder dem Anzeigenden selbst (auch bei einer
+Gesellschaft); `personenMitGrund`: bei juristischen Personen und Personengesellschaften je Person mit maßgebendem Einfluss (Abs 2, sonst leere
+Liste); `andererTraegerZ3`: Abs 3, maßgebender Einfluss auf einen anderen Rechtsträger, bei dem Z 3 eintritt oder eingetreten ist. -/
+def ausschluss (stichtag : Datum) (eigenerGrund : Bool) (personenMitGrund : List Bool) (andererTraegerZ3 : Bool) : Option Bool :=
+  inFassung stichtag (eigenerGrund || personenMitGrund.any id || andererTraegerZ3)
 
-/-- Eine Person mit Grund genügt, ebenso der andere Rechtsträger; sonst nicht. -/
-theorem rechtstraeger_faelle :
-    ausschlussRechtstraeger ⟨2027, 1, 1⟩ [false, false] false = some false ∧ ausschlussRechtstraeger ⟨2027, 1, 1⟩ [false, true] false = some true ∧
-    ausschlussRechtstraeger ⟨2027, 1, 1⟩ [] true = some true := by decide
+/-- Jeder der drei Wege genügt; sonst nicht. -/
+theorem ausschluss_faelle :
+    ausschluss ⟨2027, 1, 1⟩ false [false, false] false = some false ∧ ausschluss ⟨2027, 1, 1⟩ true [false] false = some true ∧
+    ausschluss ⟨2027, 1, 1⟩ false [false, true] false = some true ∧ ausschluss ⟨2027, 1, 1⟩ false [] true = some true := by decide
 
 /-! ## Geschäftsführung (§§ 9, 10) -/
 
@@ -190,25 +187,36 @@ inductive Stellung where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 3: Erfüllt die Stellung eine der drei Voraussetzungen? Die Z 3 verlangt „mindestens zur Hälfte“, also 50 von 100. -/
-def stellungGenuegt : Stellung → Bool
-  | .organ | .vollhaftend => true
+/-- Wer die Tanzschule innehat. -/
+inductive Traeger where
+  | juristisch | personengesellschaft | natuerlich
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 3: Erfüllt die Stellung eine der drei Voraussetzungen? Z 1 setzt eine juristische Person voraus, Z 2 eine Personengesellschaft; die Z 3
+verlangt „mindestens zur Hälfte“, also 50 von 100. -/
+def stellungGenuegt (t : Traeger) : Stellung → Bool
+  | .organ => t == .juristisch
+  | .vollhaftend => t == .personengesellschaft
   | .arbeitnehmer anteil voll => decide (50 ≤ anteil) && voll
   | .keine => false
 
 /-- § 9 Abs 1 bis 3: Bestellbar ist, wer die Anforderungen der §§ 4 und 5 erfüllt, nicht schon von einer anderen Inhaberin bestellt ist und eine
 Stellung des Abs 3 hat. -/
-def gfBestellbar (stichtag : Datum) (anforderungen4und5 schonAndersBestellt : Bool) (s : Stellung) : Option Bool :=
-  inFassung stichtag (anforderungen4und5 && !schonAndersBestellt && stellungGenuegt s)
+def gfBestellbar (stichtag : Datum) (anforderungen4und5 schonAndersBestellt : Bool) (t : Traeger) (s : Stellung) : Option Bool :=
+  inFassung stichtag (anforderungen4und5 && !schonAndersBestellt && stellungGenuegt t s)
 
 /-- Grenzen: 50 Hundertstel genügen, 49 nicht, ohne Vollversicherung nie; eine schon anderswo bestellte Person kann nicht bestellt werden. -/
 theorem gf_bestellbar_faelle :
-    gfBestellbar ⟨2027, 1, 1⟩ true false (.arbeitnehmer 50 true) = some true ∧
-    gfBestellbar ⟨2027, 1, 1⟩ true false (.arbeitnehmer 49 true) = some false ∧
-    gfBestellbar ⟨2027, 1, 1⟩ true false (.arbeitnehmer 100 false) = some false ∧
-    gfBestellbar ⟨2027, 1, 1⟩ true false .organ = some true ∧ gfBestellbar ⟨2027, 1, 1⟩ true false .vollhaftend = some true ∧
-    gfBestellbar ⟨2027, 1, 1⟩ true false .keine = some false ∧ gfBestellbar ⟨2027, 1, 1⟩ true true .organ = some false ∧
-    gfBestellbar ⟨2027, 1, 1⟩ false false .organ = some false ∧
+    gfBestellbar ⟨2027, 1, 1⟩ true false .natuerlich (.arbeitnehmer 50 true) = some true ∧
+    gfBestellbar ⟨2027, 1, 1⟩ true false .natuerlich (.arbeitnehmer 49 true) = some false ∧
+    gfBestellbar ⟨2027, 1, 1⟩ true false .juristisch (.arbeitnehmer 100 false) = some false ∧
+    gfBestellbar ⟨2027, 1, 1⟩ true false .juristisch .organ = some true ∧
+    gfBestellbar ⟨2027, 1, 1⟩ true false .natuerlich .organ = some false ∧
+    gfBestellbar ⟨2027, 1, 1⟩ true false .personengesellschaft .vollhaftend = some true ∧
+    gfBestellbar ⟨2027, 1, 1⟩ true false .juristisch .vollhaftend = some false ∧
+    gfBestellbar ⟨2027, 1, 1⟩ true false .juristisch .keine = some false ∧
+    gfBestellbar ⟨2027, 1, 1⟩ true true .juristisch .organ = some false ∧
+    gfBestellbar ⟨2027, 1, 1⟩ false false .juristisch .organ = some false ∧
     gfPflicht ⟨2027, 1, 1⟩ true true = some true ∧ gfPflicht ⟨2027, 1, 1⟩ false true = some false ∧
     gfPflicht ⟨2027, 1, 1⟩ false false = some true := by decide
 
@@ -255,7 +263,7 @@ def fortbildungEingehalten (stichtag letzter : Datum) : Option Wertung :=
   else none
 
 /-- Bis zum zweiten Jahrestag `ja`, danach `offen`; vor dem 26. 11. 2016 keine Antwort. -/
-theorem fortbildung_grenze :
+theorem stmk_tanz_fortbildung_grenze :
     fortbildungEingehalten ⟨2029, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     fortbildungEingehalten ⟨2029, 3, 2⟩ ⟨2027, 3, 1⟩ = some .offen ∧
     fortbildungEingehalten ⟨2016, 11, 25⟩ ⟨2016, 1, 1⟩ = none := by decide +kernel
@@ -295,28 +303,33 @@ inductive Berechtigte where
 
 /-- Ereignisse, an die § 15 Abs 2 und 5 das Entstehen und Enden knüpft. -/
 inductive Ereignis where
-  | ableben | einantwortungOderUebernahme | insolvenzEroeffnet | insolvenzAufgehoben | verwalterBestellt | verwaltungEingestellt
+  | ableben | einantwortung | uebernahme | keineAbhandlung | insolvenzEroeffnet | insolvenzAufgehoben | verwalterBestellt | verwaltungEingestellt
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2: Mit welchem Ereignis entsteht das Recht? Bei Ehegatten und Nachkommen mit dem Ende des Rechts der Verlassenschaft (Z 2). -/
-def entstehtMit : Berechtigte → Ereignis
-  | .verlassenschaft => .ableben
-  | .ehegatte | .nachkomme => .einantwortungOderUebernahme
-  | .insolvenzmasse => .insolvenzEroeffnet
-  | .zwangsverwaltung => .verwalterBestellt
+/-- § 15 Abs 5 Z 1: Einantwortung, Übernahme durch Vermächtnisnehmer oder auf den Todesfall Beschenkte, Verständigung, dass keine
+Verlassenschaftsabhandlung von Amts wegen eingeleitet wird. -/
+def endeVerlassenschaft : List Ereignis := [.einantwortung, .uebernahme, .keineAbhandlung]
 
-/-- § 15 Abs 5: Mit welchem Ereignis endet das Recht? Für Ehegatten und Nachkommen nennt Abs 5 kein Ende. -/
-def endetMit : Berechtigte → Option Ereignis
-  | .verlassenschaft => some .einantwortungOderUebernahme
-  | .insolvenzmasse => some .insolvenzAufgehoben
-  | .zwangsverwaltung => some .verwaltungEingestellt
-  | .ehegatte | .nachkomme => none
+/-- § 15 Abs 2: Mit welchen Ereignissen entsteht das Recht? Bei Ehegatten und Nachkommen mit dem Ende des Rechts der Verlassenschaft (Z 2). -/
+def entstehtMit : Berechtigte → List Ereignis
+  | .verlassenschaft => [.ableben]
+  | .ehegatte | .nachkomme => endeVerlassenschaft
+  | .insolvenzmasse => [.insolvenzEroeffnet]
+  | .zwangsverwaltung => [.verwalterBestellt]
+
+/-- § 15 Abs 5: Mit welchen Ereignissen endet das Recht? Für Ehegatten und Nachkommen nennt Abs 5 keines. -/
+def endetMit : Berechtigte → List Ereignis
+  | .verlassenschaft => endeVerlassenschaft
+  | .insolvenzmasse => [.insolvenzAufgehoben]
+  | .zwangsverwaltung => [.verwaltungEingestellt]
+  | .ehegatte | .nachkomme => []
 
 /-- Das Recht der Ehegattin beginnt, wo das der Verlassenschaft endet; Abs 5 nennt für sie kein Ende. -/
 theorem uebergang_auf_ehegatten :
-    endetMit .verlassenschaft = some (entstehtMit .ehegatte) ∧ endetMit .ehegatte = none ∧ endetMit .nachkomme = none ∧
-    entstehtMit .verlassenschaft = .ableben ∧ entstehtMit .insolvenzmasse = .insolvenzEroeffnet ∧
-    endetMit .insolvenzmasse = some .insolvenzAufgehoben ∧ endetMit .zwangsverwaltung = some .verwaltungEingestellt := by decide
+    entstehtMit .ehegatte = endetMit .verlassenschaft ∧ Ereignis.keineAbhandlung ∈ entstehtMit .ehegatte ∧
+    endetMit .ehegatte = [] ∧ endetMit .nachkomme = [] ∧ entstehtMit .verlassenschaft = [.ableben] ∧
+    entstehtMit .insolvenzmasse = [.insolvenzEroeffnet] ∧ endetMit .insolvenzmasse = [.insolvenzAufgehoben] ∧
+    endetMit .zwangsverwaltung = [.verwaltungEingestellt] := by decide
 
 /-! ## Ruhen (§ 16) -/
 
@@ -330,11 +343,6 @@ theorem ruhendmeldung_grenze :
     ruhendmeldungRechtzeitig ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = some .nein := by decide +kernel
 
 /-! ## Endigung und Entziehung (§ 17) -/
-
-/-- § 17 Abs 1: Endigungsgründe. -/
-inductive Endigung where
-  | zuruecklegung | entziehung | tod | untergang
-  deriving DecidableEq, Repr
 
 /-- § 17 Abs 2: Entziehung ist geboten, wenn die Voraussetzungen nicht mehr gegeben sind oder Mängel des Unterrichtsorts (§ 6 Abs 2) nicht in der
 gesetzten Frist behoben wurden. -/
