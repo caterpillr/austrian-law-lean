@@ -32,7 +32,9 @@ Zitate (wörtlich):
 1. **Fristen.** Ob die Monatsfrist des § 8 Abs 1, die Frist des Aufzugsprüfers nach § 9 Abs 2 und die Zehnjahresfrist des § 18
    Abs 2 an einem freien Tag weiterlaufen, ordnet das K-AG nicht an: Zwischen dem rechnerischen und dem verschobenen Ende ist
    das Ergebnis `offen`.
-2. **Stichtag.** Gerechnet wird ab dem 1. Jänner 2014; davor gibt das Modell kein Urteil. Die früheren Fassungen (2000 bis
+2. **Stichtag.** Gelesen ist die Rechtslage ab dem 1. Jänner 2014. Die Funktionen mit Tagesangabe (Anzeige, Verständigung,
+   Strafen) geben für frühere Vorfälle `offen` oder `none`; die übrigen haben keinen Stichtag und setzen einen Vorfall ab
+   diesem Tag voraus (die Frist des § 18 Abs 2 gehört zum Stammgesetz). Die früheren Fassungen (2000 bis
    2013) sind nur für § 10 und § 16 in der Fassung 2011 verglichen: § 10 Abs 2 sagte dort ‚mit Bescheid zu untersagen‘, § 16
    enthielt eine Subsidiaritätsklausel gegenüber dem gerichtlichen Strafrecht.
 3. **Zehnjahresfrist.** Das Stammgesetz trat mit dem 1. August 2000 in Kraft (§ 19 Abs 1); zehn Jahre danach ist der
@@ -40,6 +42,10 @@ Zitate (wörtlich):
 4. **Gefahr im Verzug und Sicherheit** sind Wertungen (Eingabe). Gleiches gilt für „keine Gefahr für das Leben“ in Abs 3.
 5. **Sperre und Untersagung.** § 10 Abs 3 erlaubt nur das Absehen von der „sofortigen Verhängung einer Sperre“; dass die
    Untersagung des Betriebs nach Abs 2 davon unberührt bleibt, ist Lesart (Wortlaut „zu untersagen“).
+
+6. **Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach § 1, keine Ausnahme des § 1 Abs 5. Für
+   Treppenschrägaufzüge in nicht allgemein zugänglichen Bereichen gelten die §§ 8, 9 Abs 2, 11b und 12 nach § 1 Abs 4 nicht.
+   Befreiung und Kommunikation (§ 11b) betreffen nur Aufzüge und Hebeeinrichtungen für Personen.
 
 ## Geltungsbeginn
 
@@ -230,14 +236,17 @@ example : befreiungRechtzeitig 30 .ja = .ja := by decide
 example : befreiungRechtzeitig 31 .ja = .nein := by decide
 example : befreiungRechtzeitig 10 .offen = .offen := by decide
 
-/-- § 11b Abs 3: muss die Zweiweg-Kommunikation gegeben sein? Bei bestehenden Anlagen ohne CE-Kennzeichnung, vor dem
-    Inkrafttreten der ASV 1996 in Verkehr gebracht, erst nach sicherheitstechnischer Prüfung und Nachrüstung. -/
-def kommunikationspflicht (ohneCEVorAsv1996 nachgeruestet : Bool) : Bool :=
-  !ohneCEVorAsv1996 || nachgeruestet
+/-- § 11b Abs 3: muss die Zweiweg-Kommunikation gegeben sein? Bei bestehenden Aufzügen ohne CE-Kennzeichnung, vor dem
+    Inkrafttreten der ASV 1996 in Verkehr gebracht, erst nach sicherheitstechnischer Prüfung und Nachrüstung, „unvorgreiflich
+    einer vorhergehenden Änderung gemäß § 15b“. Was ein Umbau nach § 15b daran ändert, sagt der Vorbehalt nicht (`offen`). -/
+def kommunikationspflicht (ohneCEVorAsv1996 nachgeruestet geaendertNach15b : Bool) : Wertung :=
+  if !ohneCEVorAsv1996 || nachgeruestet then .ja
+  else if geaendertNach15b then .offen else .nein
 
-example : kommunikationspflicht false false = true := by decide
-example : kommunikationspflicht true false = false := by decide
-example : kommunikationspflicht true true = true := by decide
+example : kommunikationspflicht false false false = .ja := by decide
+example : kommunikationspflicht true false false = .nein := by decide
+example : kommunikationspflicht true false true = .offen := by decide
+example : kommunikationspflicht true true false = .ja := by decide
 
 /-- § 12 Abs 1: darf die Person zum Hebeanlagenwärter bestellt werden? Mindestens 18 Jahre alt (§ 903 ABGB: mit Beginn des
     Geburtstags) und geeignet und verlässlich (Wertung). -/
@@ -294,14 +303,17 @@ example : versuchStrafbar ⟨2010, 1, 1⟩ = none := by decide
 
 /-! ## Fahrkorbtür (§ 18 Abs 2) -/
 
-/-- § 18 Abs 2: Aufzüge mit rechtskräftiger Bewilligung beim Inkrafttreten (1. August 2000), ohne Fahrkorbtür, waren binnen zehn
-    Jahren nachzurüsten. War die Tür am Tag `eingebaut` rechtzeitig eingebaut? -/
-def fahrkorbtuerRechtzeitig (eingebaut : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung ⟨2010, 8, 1⟩ eingebaut
+/-- § 18 Abs 2: Aufzüge im Sinn des § 2 lit. a Z 1 (Personenbeförderung) mit rechtskräftiger Bewilligung beim Inkrafttreten
+    (1. August 2000), ohne eingebaute oder vorgesehene Fahrkorbtür, waren binnen zehn Jahren nachzurüsten. War die Tür am Tag
+    `eingebaut` rechtzeitig eingebaut? `offen`, wenn der Aufzug nicht erfasst ist (`erfasst = false`: kein Urteil). -/
+def fahrkorbtuerRechtzeitig (erfasst : Bool) (eingebaut : Datum) : Wertung :=
+  if !erfasst then .offen else rechtzeitigMitOderOhneVerschiebung ⟨2010, 8, 1⟩ eingebaut
 
-example : fahrkorbtuerRechtzeitig ⟨2010, 7, 30⟩ = .ja := by decide +kernel
+example : fahrkorbtuerRechtzeitig true ⟨2010, 7, 30⟩ = .ja := by decide +kernel
 /-- Sonntag, 1. August 2010: am Montag offen, am Dienstag zu spät. -/
-example : fahrkorbtuerRechtzeitig ⟨2010, 8, 2⟩ = .offen := by decide +kernel
-example : fahrkorbtuerRechtzeitig ⟨2010, 8, 3⟩ = .nein := by decide +kernel
+example : fahrkorbtuerRechtzeitig true ⟨2010, 8, 2⟩ = .offen := by decide +kernel
+example : fahrkorbtuerRechtzeitig true ⟨2010, 8, 3⟩ = .nein := by decide +kernel
+
+example : fahrkorbtuerRechtzeitig false ⟨2020, 1, 1⟩ = .offen := by decide
 
 end AustrianLawLean.KtnAG.Betrieb

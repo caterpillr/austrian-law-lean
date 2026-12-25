@@ -60,8 +60,8 @@ Abfrage im RIS (Lvwg, Stichwort „Aufzugsgesetz“, Rechtssatz und Text): 24 Tr
 
 * Eine Fristenhemmung oder Fristverlängerung im Frühjahr 2020 (COVID-19): nicht geprüft; für Fristen in dieser Zeit ist „nein“ nur
   ohne sie gemeint.
-* § 8 Abs 2 und 4 (Überprüfung selbst, Befundeintrag, Anwesenheit). Abs 1, Abs 5, §§ 9 bis 12, 16 und 18 stehen in
-  `KtnAG/Betrieb.lean`, die sicherheitstechnische Prüfung in `KtnAG/Sicherheitspruefung.lean`.
+* § 8 Abs 2 und 4 (Überprüfung selbst, Befundeintrag, Anwesenheit). Teile von § 8 Abs 1 und 5, § 9 Abs 2,
+  §§ 10, 11b, 12 Abs 1, 16 und 18 Abs 2 stehen in `KtnAG/Betrieb.lean` (§§ 11, 11a nicht), die sicherheitstechnische Prüfung in `KtnAG/Sicherheitspruefung.lean`.
 * § 8 Abs 6 und 7, § 13 (Betreuungsunternehmen), § 14 (Aufzugsbuch), § 15 (Aufzugsprüfer).
 * § 17 Abs 2 (Verweisungsliste der Bundesverordnungen mit ihren Fassungen).
 

@@ -18,10 +18,10 @@ Zitate (wörtlich):
 
 ## Annahmen und Lesarten
 
-1. **Stichtag.** `fristBis` ist der 30. April 2013 (ein Dienstag). Vor dem Inkrafttreten der Verordnung (1. September 2012) gibt
-   das Modell kein Urteil.
+1. **Stichtag.** `fristBis` ist der 30. April 2013 (ein Dienstag). `pruefungRechtzeitig` und `behoerdeZuBefassen` geben vor dem
+   Inkrafttreten der Verordnung (1. September 2012) `offen`.
 2. **Erfasste Anlagen.** ‚Aufzüge‘ sind Aufzüge im Sinn des § 2 lit. a K-AG (§ 1 K-AV); Hebeeinrichtungen und andere
-   Hebeanlagen erfasst die Verordnung nicht (`nichtGeregelt`).
+   Hebeanlagen erfasst die Verordnung nicht (`pruefpflichtig` ergibt `.nein`).
 3. **Nachfristen.** Die Nachfrist von zwei Monaten (§ 5 Abs 2 und 3) läuft ab dem Tag, an dem sie gesetzt wird; ob ihr Ende an
    einem freien Tag weiterläuft, ist `offen`.
 
@@ -36,7 +36,8 @@ Abfrage im RIS (Lvwg, Entscheidungstexte, ‚sicherheitstechnische Prüfung UND 
 
 ## Nicht modelliert
 
-* § 4 (Prüfbereiche), § 5 Abs 1 lit. a bis e (Verfahrensschritte ohne eigene Frist), § 6 Abs 1 und 2 (Sicherheitsbauteile).
+* § 4 (Prüfbereiche), § 5 Abs 1 lit. a bis c und e (Verfahrensschritte), lit. d (Befassung der Behörde innerhalb von zwei
+  Monaten nach verweigerter Ergänzung des Prüfberichts), § 6 (Sicherheitsbauteile, keine Anzeigepflicht).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -96,18 +97,19 @@ example : pruefungRechtzeitig ⟨true, true, true⟩ ⟨2013, 5, 1⟩ = .offen :
 example : pruefungRechtzeitig ⟨true, false, false⟩ ⟨2012, 8, 31⟩ = .offen := by decide +kernel
 
 /-- § 5 Abs 2 und 3: nach Ablauf der Nachfrist von zwei Monaten hat der Aufzugsprüfer die Behörde zu befassen. `gesetzt` ist
-    der Tag, an dem die Nachfrist gesetzt wurde, `erfuellt` ob Betrauung oder Abhilfe inzwischen erfolgt ist. -/
-def behoerdeZuBefassen (gesetzt heute : Datum) (erfuellt : Bool) : Wertung :=
+    der Tag, an dem die Nachfrist gesetzt wurde, `erfuelltAm` der Tag der Betrauung oder Abhilfe (falls erfolgt). Nach
+    fruchtlosem Ablauf bleibt die Pflicht (Lesart). -/
+def behoerdeZuBefassen (gesetzt heute : Datum) (erfuelltAm : Option Datum) : Wertung :=
   if gesetzt.lt fassungAb then .offen
-  else if erfuellt then .nein
-  else (rechtzeitigMitOderOhneVerschiebung (gesetzt.plusMonate 2) heute).nicht
+  else (rechtzeitigMitOderOhneVerschiebung (gesetzt.plusMonate 2) (erfuelltAm.getD heute)).nicht
 
-example : behoerdeZuBefassen ⟨2013, 5, 2⟩ ⟨2013, 7, 2⟩ false = .nein := by decide +kernel
-example : behoerdeZuBefassen ⟨2013, 5, 2⟩ ⟨2013, 7, 3⟩ false = .ja := by decide +kernel
-example : behoerdeZuBefassen ⟨2013, 5, 2⟩ ⟨2013, 9, 3⟩ true = .nein := by decide +kernel
+example : behoerdeZuBefassen ⟨2013, 5, 2⟩ ⟨2013, 7, 2⟩ none = .nein := by decide +kernel
+example : behoerdeZuBefassen ⟨2013, 5, 2⟩ ⟨2013, 7, 3⟩ none = .ja := by decide +kernel
+example : behoerdeZuBefassen ⟨2013, 5, 2⟩ ⟨2013, 9, 3⟩ (some ⟨2013, 7, 1⟩) = .nein := by decide +kernel
+example : behoerdeZuBefassen ⟨2013, 5, 2⟩ ⟨2013, 9, 3⟩ (some ⟨2013, 8, 1⟩) = .ja := by decide +kernel
 /-- Nachfrist ab 13. Mai 2013 endet am Samstag, 13. Juli 2013: am Montag offen. -/
-example : behoerdeZuBefassen ⟨2013, 5, 13⟩ ⟨2013, 7, 15⟩ false = .offen := by decide +kernel
-example : behoerdeZuBefassen ⟨2012, 5, 13⟩ ⟨2012, 8, 15⟩ false = .offen := by decide +kernel
+example : behoerdeZuBefassen ⟨2013, 5, 13⟩ ⟨2013, 7, 15⟩ none = .offen := by decide +kernel
+example : behoerdeZuBefassen ⟨2012, 5, 13⟩ ⟨2012, 8, 15⟩ none = .offen := by decide +kernel
 
 /-- § 5 Abs 2 Satz 3 und Abs 3 Satz 3: die Behörde hat zu sperren, wenn ihrem Auftrag nicht innerhalb der gesetzten Frist
     nachgekommen wird. -/

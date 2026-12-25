@@ -27,11 +27,15 @@ Zitate (wörtlich):
 
 1. **Fristen.** Ob die Monatsfrist des § 10 Abs 1 und die Frist des Prüfers nach § 11 Abs 2 an einem freien Tag weiterlaufen,
    ordnet das Gesetz nicht an: dazwischen `offen`.
-2. **Stichtag.** Gerechnet wird ab dem 22. Dezember 2012 (§§ 9 bis 14), die Strafen ab demselben Tag; § 20 in der Fassung bis
+2. **Stichtag.** Gelesen ist die Rechtslage ab dem 22. Dezember 2012. Anzeige, Verständigung und Strafen geben für frühere
+   Vorfälle `offen` oder `none`, die übrigen Funktionen haben keinen Stichtag und setzen einen Vorfall ab diesem Tag voraus; § 20 in der Fassung bis
    30. April 2017 nannte dieselben Beträge mit einer Subsidiaritätsklausel gegenüber den Gerichtsdelikten (im Modell nicht
    unterschieden).
 3. **Gefahr im Verzug** ist eine Wertung.
 4. **Ersatzfreiheitsstrafe.** § 20 sagt darüber nichts; es gilt das VStG (nicht modelliert).
+
+5. **Anwendungsbereich** ist vorausgesetzt: Hebeanlage nach § 1 Abs 1, keine Ausnahme des § 1 Abs 2. Befreiung und
+   Kommunikation (§ 9) betreffen Aufzüge und Hebeeinrichtungen für Personen.
 
 ## Geltungsbeginn
 
@@ -49,8 +53,8 @@ keiner).
 
 ## Befunde
 
-* Anders als in Kärnten trägt der Betreiber die Kosten der außerordentlichen Überprüfung nur, wenn Mängel festgestellt werden
-  (`ausserordentlich_kosten`).
+* Kärnten legt die Kosten der außerordentlichen Überprüfung dem Betreiber auf; Tirol ordnet das nur für den Fall festgestellter
+  Mängel an und schweigt sonst (`ausserordentlich_kosten`).
 * Der Betrieb ohne Wärter oder Betreuungsunternehmen ist ein eigener Untersagungsgrund (lit e, `untersagungsgrund`).
 
 ## Nicht modelliert
@@ -221,6 +225,16 @@ def wiederbetriebNachUntersagung (bestaetigungVorgelegt aufgehoben : Bool) : Boo
 example : wiederbetriebNachUntersagung true true = true := by decide
 example : wiederbetriebNachUntersagung true false = false := by decide
 example : wiederbetriebNachUntersagung false true = false := by decide
+
+/-- § 12 Abs 2 Satz 2: nach dem Außerbetriebnehmen erst nach Behebung der Mängel wieder betreiben; hat der Prüfer die Maßnahmen
+    veranlasst, außerdem nur nach seiner vorherigen Prüfung. -/
+def wiederbetriebNachAusserBetrieb (maengelBehoben prueferVeranlasst prueferGeprueft : Bool) : Bool :=
+  maengelBehoben && (!prueferVeranlasst || prueferGeprueft)
+
+example : wiederbetriebNachAusserBetrieb true false false = true := by decide
+example : wiederbetriebNachAusserBetrieb true true false = false := by decide
+example : wiederbetriebNachAusserBetrieb true true true = true := by decide
+example : wiederbetriebNachAusserBetrieb false false true = false := by decide
 
 /-! ## Strafen (§ 20) -/
 

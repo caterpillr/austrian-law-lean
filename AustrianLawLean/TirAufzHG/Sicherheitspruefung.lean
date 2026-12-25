@@ -73,11 +73,14 @@ structure Aufzug where
   umgebautNachOenorm : Bool
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1 TAHV und § 17 Abs 1 TAHG am Tag `tag`: Personenaufzug über 0,15 m/s ohne CE-Kennzeichnung und ohne ASV; ab
-    7. Juli 2026 nicht bei Hinweis als krisenrelevante Ware. -/
-def pruefpflichtig (tag : Datum) (a : Aufzug) : Bool :=
-  a.personenbefoerderung && decide (15 < a.geschwindigkeitCmS) && !a.ceKennzeichen && !a.nachAsv
-    && !(a.krisenrelevanteWare && !tag.lt krisenwarenAb)
+/-- § 6 Abs 1 TAHV und § 17 Abs 1 TAHG am Tag `tag`: Personenaufzug über 0,15 m/s ohne CE-Kennzeichnung; ab 7. Juli 2026 nicht
+    bei Hinweis als krisenrelevante Ware. Die Verordnung nimmt auch nach der ASV in Verkehr gebrachte Aufzüge aus, das Gesetz
+    (seit 7. Juli 2026) nennt nur die CE-Kennzeichnung: ein ASV-Aufzug ohne CE ist davor nicht erfasst, seither `offen`. -/
+def pruefpflichtig (tag : Datum) (a : Aufzug) : Wertung :=
+  if !a.personenbefoerderung || decide (a.geschwindigkeitCmS ≤ 15) || a.ceKennzeichen
+      || (a.krisenrelevanteWare && !tag.lt krisenwarenAb) then .nein
+  else if a.nachAsv then (if tag.lt krisenwarenAb then .nein else .offen)
+  else .ja
 
 /-- § 6 Abs 2 TAHV, Baujahrzeile: letzter Tag der Frist ab 1. August 2015. -/
 def baujahrTermin (baujahr : Nat) : Option Datum :=
@@ -91,7 +94,7 @@ def umbauTermin : Datum := ⟨2018, 8, 1⟩
 
 /-- War die Prüfung am Tag `tag` rechtzeitig? `offen` vor der Verordnung, bei nicht erfassten Aufzügen und ohne Tabellenzeile. -/
 def pruefungRechtzeitig (a : Aufzug) (tag : Datum) : Wertung :=
-  if tag.lt fassungAb || !pruefpflichtig tag a then .offen
+  if tag.lt fassungAb || pruefpflichtig tag a != .ja then .offen
   else match baujahrTermin a.baujahr with
     | none =>
       if a.umgebautNachOenorm then rechtzeitigMitOderOhneVerschiebung umbauTermin tag else .offen
@@ -115,11 +118,13 @@ example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, false⟩ 
 example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, true⟩ ⟨2016, 8, 2⟩ = .offen := by decide +kernel
 example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, true⟩ ⟨2018, 8, 2⟩ = .nein := by decide +kernel
 /-- Die Grenze der Geschwindigkeit: genau 0,15 m/s ist nicht „mehr als“. -/
-example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, 15, false, false, false, 1990, false⟩ = false := by decide
-example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, 16, false, false, false, 1990, false⟩ = true := by decide
+example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, 15, false, false, false, 1990, false⟩ = .nein := by decide
+example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, 16, false, false, false, 1990, false⟩ = .ja := by decide
 /-- Die Ausnahme für krisenrelevante Waren wirkt erst ab dem 7. Juli 2026. -/
-example : pruefpflichtig ⟨2026, 7, 6⟩ ⟨true, 100, false, false, true, 1990, false⟩ = true := by decide
-example : pruefpflichtig ⟨2026, 7, 7⟩ ⟨true, 100, false, false, true, 1990, false⟩ = false := by decide
+example : pruefpflichtig ⟨2026, 7, 6⟩ ⟨true, 100, false, false, true, 1990, false⟩ = .ja := by decide
+example : pruefpflichtig ⟨2026, 7, 7⟩ ⟨true, 100, false, false, true, 1990, false⟩ = .nein := by decide
+example : pruefpflichtig ⟨2026, 7, 6⟩ ⟨true, 100, false, true, false, 1990, false⟩ = .nein := by decide
+example : pruefpflichtig ⟨2026, 7, 7⟩ ⟨true, 100, false, true, false, 1990, false⟩ = .offen := by decide
 example : pruefungRechtzeitig ⟨true, 100, false, false, false, 2005, false⟩ ⟨2020, 1, 1⟩ = .offen := by decide +kernel
 
 /-- § 8 Z 3 TAHV: die Abhilfemaßnahmen sind jedenfalls innerhalb von sechs Monaten nach Aushändigung des Prüfberichts zu
@@ -134,7 +139,7 @@ def planungRechtzeitig (aushaendigung geplant : Datum) (berichtsFrist : Option D
 
 example : planungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 7, 15⟩ none = .ja := by decide +kernel
 example : planungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 7, 16⟩ none = .nein := by decide +kernel
-/-- Der Bericht kann früher enden: bis 1. März 2027 ist die Planung dann nicht mehr offen. -/
+/-- Nennt der Bericht als Frist den 1. März 2027, ist eine Planung am 2. März zu spät, obwohl die sechs Monate noch laufen. -/
 example : planungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 3, 2⟩ (some ⟨2027, 3, 1⟩) = .nein := by decide +kernel
 /-- Aber eine Frist im Bericht kann die sechs Monate nicht verlängern. -/
 example : planungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 7, 16⟩ (some ⟨2027, 12, 1⟩) = .nein := by decide +kernel
