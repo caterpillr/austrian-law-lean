@@ -32,9 +32,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS).
 
 ## Rechtsprechung
 
-Abgefragt am 13. 12. 2026: `ris.py judikatur "Wiener Baumschutzgesetz" --gericht Vwgh` und `--gericht Lvwg`, dazu
-`judikatur "Baumschutzgesetz"` bei `Justiz`, `Vfgh` und `Bvwg`: jeweils 0 Treffer. Das Modul stützt sich allein auf
-den Wortlaut; was unten als „Lesart“ steht, ist durch keine Entscheidung gedeckt.
+Abgefragt am 25. 12. 2026 unter dem RIS-Normnamen: `ris.py judikatur "BaumschutzG Wr"` (`Vwgh` 76, `Vfgh` 4, `Lvwg` 43 nur
+gezählt, `Justiz` 0 Treffer).
+
+* VwGH 16. 6. 2026, Ra 2023/10/0421, ECLI:AT:VWGH:2026:RA2023100421.L01: Auch abgestorbene Bäume mit 40 cm Stammumfang sind
+  geschützt. `geschuetzt` fragt nicht, ob der Baum lebt.
+* VwGH 3. 9. 2001, 2000/10/0109, ECLI:AT:VWGH:2001:2000100109.X05: Auch exotische Bäume sind geschützt.
+* VwGH 26. 6. 1989, 88/10/0154, ECLI:AT:VWGH:1989:1988100154.X01: Ob Wald vorliegt, hängt nicht davon ab, ob die Bäume eine
+  besondere Funktion erfüllen oder gepflegt sind.
+
+Zu § 3 Abs 2 mit den Worten „ohne Gefährdung ihres Bestandes“ wurde unter den gelesenen Rechtssätzen keine Antwort gefunden
+(87/10/0113 erwähnt nur die Ergänzungsbedürftigkeit des Sachverhalts). § 1 Abs 2 lautete bis 14. 1. 2024 anders: siehe
+`Verfahren.obstbaumAm`.
 
 ## Befunde
 

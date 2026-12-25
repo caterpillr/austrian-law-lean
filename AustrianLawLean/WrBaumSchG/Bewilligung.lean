@@ -66,9 +66,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS).
 
 ## Rechtsprechung
 
-Abgefragt am 13. 12. 2026: `ris.py judikatur "Wiener Baumschutzgesetz"` bei `Vwgh` und `Lvwg`, `"Baumschutzgesetz"` bei
-`Justiz`, `Vfgh` und `Bvwg`: jeweils 0 Treffer. Alles Folgende stützt sich allein auf den Wortlaut; Lesarten sind
-gekennzeichnet.
+Abgefragt am 25. 12. 2026 unter dem RIS-Normnamen: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh` (76 Treffer, Rechtssätze
+gelesen), `Vfgh` (4), `Lvwg` (43, nur gezählt) und `Justiz` (0). Die frühere Abfrage mit dem Titel „Wiener Baumschutzgesetz“
+hatte nichts gefunden.
+
+* VwGH 25. 3. 1985, 85/10/0040, ECLI:AT:VWGH:1985:1985100040.X01: Bei Vorliegen der Voraussetzungen des § 4 Abs 1 besteht ein
+  Rechtsanspruch des Antragstellers auf die Bewilligung (trägt die Lesart zu `anspruch`).
+* VwGH 3. 9. 2001, 2000/10/0109, ECLI:AT:VWGH:2001:2000100109.X04: Ob eine Bewilligung erteilt hätte werden können, ist
+  unerheblich; es zählt, ob sie erteilt war.
+* VwGH 24. 2. 1986, 86/10/0017, ECLI:AT:VWGH:1986:1986100017.X01: Eine Auflage einer eisenbahnrechtlichen Baubewilligung ist
+  keine „behördliche Anordnung“ im Sinn des § 4 Abs 1 Z 6 (Frage der Wertung `z6`).
+
+Weitere Entscheidungen zu Ersatzpflanzung, Abgabe und Verfahren: `WrBaumSchG.Ersatz`, `.Abgabe`, `.Verfahren`.
 
 ## Befunde
 
@@ -115,14 +124,15 @@ gekennzeichnet.
 
 ## Nicht modelliert
 
-* § 4 Abs 2 (Beschränkung auf das unumgänglich notwendige Ausmaß), § 4 Abs 3 Satz 1 (keine Bewilligung für Bäume nach Pflanzenschutzrecht), § 5 Abs 6 Satz 3
-  (der Magistrat kann im Bescheid abweichende Fristen setzen; `lage` rechnet nur die zwei Jahre), § 6 Abs 2a als Ermessen (nur die
-  Rechnung; ob je Baum oder je Bescheid gezählt wird, ist offen: `nachAbs2a` rechnet je gegebener Zahl), § 7 Abs 1 und 2, § 9 Abs 1 und 2,
-  § 9 Abs 5 Satz 3 und 4, § 10, § 12, § 19 Abs 3 und 4 (Übergangsrecht).
-* Die Antragsberechtigung (§ 5 Abs 1), Inhalt von Antrag und Bescheid (§ 5 Abs 2 bis 4), die Beurteilung der Gründe des § 4 Abs 1
-  (nur als Wertung), Ort und Frist der Ersatzpflanzung (§ 6 Abs 3 bis 7), Umpflanzung (§ 8), das Verfahren der Bemessung
-  (§ 9 Abs 4, § 9a), Wiederherstellung (§ 13a), die nachträgliche Vorschreibung (§ 14), die Mitwirkung des Bezirksvorstehers
-  (§ 15), Zuständigkeit und Beschwerden (§§ 16, 17).
+* § 5 Abs 6 Satz 3 (der Magistrat kann im Bescheid abweichende Fristen setzen; `lage` rechnet nur die zwei Jahre), § 6 Abs 2a als
+  Ermessen (nur die Rechnung; ob je Baum oder je Bescheid gezählt wird, ist offen: `nachAbs2a` rechnet je gegebener Zahl), § 9
+  Abs 2, § 12, § 19 Abs 3 (Verfahren, die beim Inkrafttreten der Novelle LGBl. Nr. 48/1998 anhängig waren).
+* Inhalt von Antrag und Bescheid (§ 5 Abs 2 und 3), die Beurteilung der Gründe des § 4 Abs 1 (nur als Wertung), Zuständigkeit und
+  Beschwerden (§§ 16, 17).
+* Übrige Stellen in `WrBaumSchG.Ersatz`, `WrBaumSchG.Abgabe` und `WrBaumSchG.Verfahren`.
+* **Frühere Fassungen:** `ersatz`, `nachAbs2a` und `ersatzStand` rechnen nach der Fassung ab 15. 1. 2024 (Abs 2a und die zehn
+  Jahre gab es davor nicht: `Ersatz.standAm`, `Ersatz.ersatzbaumUmfang`). `einheitssatz` kennt keine Valorisierung nach 2027
+  (`Abgabe.satzAm` gibt ab 2028 `none`).
 * Die Kundmachung der Valorisierung und die Rückwirkung nach Abs 3c (bis zu vier Monate nach dem Inkrafttreten).
 * Die Fristverschiebung bei Samstag, Sonntag und Feiertag.
 
@@ -414,7 +424,7 @@ inductive Stand where
   | nochmaligVorzuschreiben
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 3. -/
+/-- § 7 Abs 3 nach der Fassung ab 15. 1. 2024 (zehn Jahre); für frühere Pflanzungen siehe `Ersatz.standAm`. -/
 def ersatzStand (pflanzung heute : Datum) (anzeichenVorAblauf : Bool) : Stand :=
   if anzeichenVorAblauf then .nochmaligVorzuschreiben
   else if Datum.lt (pflanzung.plusJahre 10) heute then .erfuellt
