@@ -92,16 +92,17 @@ Entscheidung zu §§ 6, 8, 12 oder 14 AStG 2015.
 
 ## Nicht modelliert
 
-* Die Information der Parteien über eine Verlängerung (§ 14 Abs 2 Satz 2), die Information über die Möglichkeit des Abbruchs
-  (§ 12 Abs 2 Satz 3) sowie Form und Begründung der Verständigung über die Ablehnung (§ 6 Abs 7): Das Modell rechnet nur die Fristen.
+* Die Information der Parteien über eine Verlängerung (§ 14 Abs 2 Satz 2) sowie Form und Begründung der Verständigung über die
+  Ablehnung (§ 6 Abs 7): Das Modell rechnet nur die Fristen.
 * Was als „vollständige Beschwerde“ gilt (§ 14 Abs 1) und wann Unterlagen „vollständig“ sind (§ 6 Abs 7); die Mitteilung gilt hier als
   Eingabe-Datum.
 * Der Fristablauf an freien Tagen bei der Einreichfrist (§ 6 Abs 6 Z 4) und beim Löschzeitraum (§ 8 Abs 2): Dort rechnet das Modell nur den
   Kalendertag.
-* § 6 Abs 6 letzter Satz (Zugang der Verbraucher nicht erheblich beeinträchtigen) bei der Ablehnung wegen der Einreichfrist.
-* §§ 6 Abs 1 bis 6 (übrige Ablehnungsgründe), 6 Abs 5 und 13 (Kostenbeitrag), 7 (Informationspflichten der AS-Stellen), 9 (Tätigkeitsbericht),
-  10 (Schlichter), 11 (Kollegialorgane), 12 Abs 1 und 3 bis 6, 15 (Vertraulichkeit), 16 (Lösungsvorschlag), 17 (Beendigung des Verfahrens
-  durch Schließung), 20 bis 28 (Zusammenarbeit, Behörden, Berichte).
+* § 6 Abs 6 letzter Satz (Zugang der Verbraucher nicht erheblich beeinträchtigen) wird hier bei der Einreichfrist nicht geprüft; die
+  Prüfung aller Ablehnungsgründe samt diesem Satz steht in `AStG.Ablehnung.ablehnbar`, das Verfahrensende (§ 17) ebenda, die Kosten
+  (§§ 6 Abs 5, 13) ebenda.
+* §§ 7, 9 bis 11 stehen in `AStG.Stellen`, die §§ 12 Abs 1 und 3 bis 6, 15 und 16 in `AStG.Parteien`.
+* §§ 6 Abs 1 bis 4 (Vorgaben für die Verfahrensregeln), 20 bis 28 (Zusammenarbeit, Behörden, Berichte).
 
 Keine Rechtsauskunft. Siehe README.
 -/
