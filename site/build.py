@@ -1892,6 +1892,8 @@ FRAGEN_GRUPPE = {
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean
+    "BestattungGrabStmkKtn": 1,  # AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean
+    "StudentenheimEntgelt": 3,  # AustrianLawLean/Fragen/StudentenheimEntgelt.lean
     "LandesParteienfoerderungAusbau": 7,  # AustrianLawLean/Fragen/LandesParteienfoerderungAusbau.lean
     "WildschadenWest": 4,  # AustrianLawLean/Fragen/WildschadenWest.lean
     "BausparkassenAufsicht": 4,  # AustrianLawLean/Fragen/BausparkassenAufsicht.lean

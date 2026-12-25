@@ -2479,6 +2479,9 @@
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_gdw`, `niemand_da_gemeinde` |
 | [`KtnBStG/Bestimmung.lean`](AustrianLawLean/KtnBStG/Bestimmung.lean) | §§ 13 Abs 5, 17 Kärntner Bestattungsgesetz (Bestimmungsrecht, Asche nur in Bestattungsanlagen) | `garten_ohne_anlage` |
 | [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
+| [`KtnBStG/Grab.lean`](AustrianLawLean/KtnBStG/Grab.lean) | §§ 8, 20, 24, 25, 26, 26a, 27a K-BStG (Kärnten) | `benuetzungsdauer_grenzen_ktn`, `sonderanlage_nie_versagen`, `gemeinschaftsgrab_grenze_ktn` |
+| [`KtnBStG/Strafen.lean`](AustrianLawLean/KtnBStG/Strafen.lean) | § 29 K-BStG (Kärnten) | `vermischen_nicht_im_katalog`, `subsidiaer_nie_uebertretung` |
+| [`KtnBStG/Totenbeschau.lean`](AustrianLawLean/KtnBStG/Totenbeschau.lean) | §§ 2, 3, 6, 8, 10, 14 Abs 6, 15, 16, 23a K-BStG (Kärnten) | `litD_in_litB`, `ein_nein_genuegt` |
 | [`KtnBuG/Ausschank.lean`](AustrianLawLean/KtnBuG/Ausschank.lean) | §§ 2, 3, 5 K-BuG | `tage_grenzen`, `ohne_bescheid_beginn_braucht_vier_wochen` |
 | [`KtnBuG/Betrieb.lean`](AustrianLawLean/KtnBuG/Betrieb.lean) | §§ 1 bis 6 K-BuG | `aenderung_nach_zwei_wochen`, `zukauf_grenze` |
 | [`KtnCPG/Betrieb.lean`](AustrianLawLean/KtnCPG/Betrieb.lean) | §§ 1 Abs 5 und 6, 5a, 12 bis 14 K-CPG, VwGH 93/06/0228 | `abstellplatz_grenze`, `pflichten_ktncpg`, `platzordnung_mindestinhalt_gdw`, `intervall_faelle`, `sperre_bei_gefahr` |
@@ -3401,7 +3404,9 @@
 | [`StmkKBBG/Besuchspflicht.lean`](AustrianLawLean/StmkKBBG/Besuchspflicht.lean) | §§ 10, 36 bis 38 StKBBG 2019 (Steiermark): Kinderbetreuungsjahr nach dem Fenster 1. 9. bis 31. 8. (Geburt am 1. 9. offen), Umfang fünf Tage mit 20 Stunden, Bekanntgabe 15. März (seit 14. 9. 2026), Antrag 31. Dezember (nach AVG verschoben) | `stmk_pflicht_alle`, `stmk_grenze_31_august`, `frist_wechsel` |
 | [`StmkLBG/Angehoerige.lean`](AustrianLawLean/StmkLBG/Angehoerige.lean) | § 17 Abs 1 StLBG (Steiermark) | `ehegatte_vor_kindern`, `eltern_nur_ohne_vorrang`, `keiner_da_erdbestattung` |
 | [`StmkLBG/Fristen.lean`](AustrianLawLean/StmkLBG/Fristen.lean) | § 23 StLBG (Steiermark), §§ 902, 903 ABGB | `rechtzeitig_plusTage`, `sonntag_offen`, `erlaubt_fruehere_bestattung`, `ohne_schein_nie` |
-| [`StmkLBG/Urne.lean`](AustrianLawLean/StmkLBG/Urne.lean) | § 24 Abs 3 und 5 Steiermärkisches Leichenbestattungsgesetz (Urne außerhalb, Verstreuen) | `verstreuen_nur_genehmigt` |
+| [`StmkLBG/Grab.lean`](AustrianLawLean/StmkLBG/Grab.lean) | §§ 16, 21, 24, 29, 30, 32, 33, 35, 38, 41 StLBG (Steiermark) | `pruefintervall_verlaengert`, `halle_seit_2026_keine_fiktion`, `erddeckung_grenzen`, `stmk_urne_voraussetzungen` |
+| [`StmkLBG/Strafen.lean`](AustrianLawLean/StmkLBG/Strafen.lean) | § 43 StLBG (Steiermark), § 22 VStG | `ausserhalb_ohne_bewilligung_offen` (ausgewiesen), `frist_nicht_im_katalog` (ausgewiesen), `subsidiaer` (ausgewiesen) |
+| [`StmkLBG/Totenbeschau.lean`](AustrianLawLean/StmkLBG/Totenbeschau.lean) | §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen) |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
 | [`StmkOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/StmkOeffnV/Offenhaltezeiten.lean) | §§ 1 bis 7 und 9 Steiermärkische Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `stmk_verordnung_nie_nein` |
@@ -3605,7 +3610,10 @@
 | [`StudFG/Beihilfe.lean`](AustrianLawLean/StudFG/Beihilfe.lean) | §§ 6, 7, 18, 20, 26, 30 bis 32 StudFG | `nach_zwei_semestern_dreissig`, `grenze_erhoeht_sich`, `mehr_abzug_nie_mehr`, `ohne_erfolg_keine_beihilfe` |
 | [`StudFG/Studienwechsel.lean`](AustrianLawLean/StudFG/Studienwechsel.lean) | §§ 17, 48, 50, 51 StudFG, VwGH Ra 2022/16/0036, Ro 2023/10/0024, Ra 2024/16/0076 | `wechsel_nach_drittem_schaedlich`, `wechsel_nach_zweitem_unschaedlich`, `eine_pruefung_verkuerzt`, `erloeschen_bei_schaedlichem_wechsel`, `gruende_wie_bisher`, `gruende_exakt` (offenes unabwendbares Ereignis: Ergebnis `none`), `beihilfeAntragNachWechsel_monoton_exakt`, `beihilfeAntragNachWechsel_ohne_erfolg_entschieden` |
 | [`StudHG/Ausnahmen.lean`](AustrianLawLean/StudHG/Ausnahmen.lean) | §§ 5a Abs 2, 5b Abs 1, 12 Abs 5 und 6 StudHG | `aufloesung_ohne_anhoerung_ohne_ausnahme`, `mitwirkung_grenze`, `sofortaufloesung_monoton`, `aufloesungAm_grenze` |
+| [`StudHG/Entgelt.lean`](AustrianLawLean/StudHG/Entgelt.lean) | §§ 10, 13, 14 Abs 2 und 3 StudHG, § 16b MRG | `rueckzahlung_erhaltung` (ausgewiesen), `zinsen_ohne_heimvertretung` (ausgewiesen), `erhoehung_anderer_grund` (ausgewiesen) |
 | [`StudHG/Heimbetrieb.lean`](AustrianLawLean/StudHG/Heimbetrieb.lean) | §§ 6, 7, 8, 14, 15, 17a StudHG | `sprecher_hoechstens_einer`, `kaution_monoton`, `zutritt_frueher_genuegt` |
+| [`StudHG/Schlichtung.lean`](AustrianLawLean/StudHG/Schlichtung.lean) | §§ 18, 20 StudHG | `hemmung_spanne`, `anrufung_mit_heimvertretung` (ausgewiesen) |
+| [`StudHG/Statut.lean`](AustrianLawLean/StudHG/Statut.lean) | §§ 5, 9, 11, 15 StudHG | `betriebspflicht_grenze`, `vorrang_ohne_sozialzweck` (ausgewiesen), `statut_ohne_schlichter_nicht_allein` |
 | [`StudHG/Verlaengerung.lean`](AustrianLawLean/StudHG/Verlaengerung.lean) | § 5a Abs 6 bis 8 StudHG | `anspruch_ueberschritten`, `anspruch_bund_nein`, `anspruch_monoton` |
 | [`StudHG/Vertrag.lean`](AustrianLawLean/StudHG/Vertrag.lean) | §§ 5a, 5b, 12 StudHG, OGH RS0133964 | `kuendigungsende_dauer`, `semesterfrist_frueher_auch`, `wirksamesEnde_le_vereinbart`, `betreiberkuendigung_monoton` |
 | [`StVfG/Errichtung.lean`](AustrianLawLean/StVfG/Errichtung.lean) | §§ 1, 6, 7, 8 Abs 1, 14 StVfG, VfGH G 229/2023 | `wartefrist_grenze_regel`, `zwei_alternativen_offen`, `fristende_frei` |
