@@ -75,9 +75,18 @@
       "dokumentnummer": "NOR40279754",
       "dateien": [
         "AustrianLawLean/Faelle/Sonnenbrot.lean",
-        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean",
+        "AustrianLawLean/UWG/SchwarzeListe.lean"
       ],
-      "notiz": "Anhang; nur Auszug zitiert (Z 2a, 7, 20, 29), alle 49 Ziffern der Aufzählung modelliert; die Bestimmungsart „Anl.“ kennt tools/ris.py stand evtl. nicht"
+      "notiz": "Anhang; alle 49 Ziffern gerechnet in UWG.SchwarzeListe",
+      "historisch": [
+        "NOR40091907",
+        "NOR40146382",
+        "NOR40152572",
+        "NOR40187731",
+        "NOR40245462",
+        "NOR40279752"
+      ]
     },
     {
       "kurz": "UWG",
@@ -575,6 +584,364 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40279750",
+      "hash": "sha256:b6a03e8ff6046664a271cf1f1a3ffdedf4c104527bb6a146312669b6da455bcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/SchwarzeListe.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12033611",
+      "hash": "sha256:fd6111c99f49c31706ef6b20f9d7859eefc5689e454c5c62519f32664ec4204a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12033613",
+      "hash": "sha256:1f897a032e79dbb8eece2977178bf1a6fb72fed46ab93e9d95e1617839dc7644",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12036001",
+      "hash": "sha256:9bb7cd5fff49dd981adff414a18a8f56e25fc19d3bf5001175bf425422bd55eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ],
+      "historisch": [
+        "NOR12033601"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40023666",
+      "hash": "sha256:410036f55433fc40ab49c346fa5980d2f667afd3a2d4875123acb07bceafe56a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40091901",
+      "hash": "sha256:e65ed0cbd99c414fa75041b7e6687b9e3f241f7541badbdbffda2ca8ab7a3d7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR40091902",
+      "hash": "sha256:091322f68d0dd195a7cabe85d5a5ed95a282f580ef2ba86a62b7012e0169e07d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40091903",
+      "hash": "sha256:35379166a7082368e24d7c2ce8843491869e46443751d24a415ba77f628f5cb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "33c",
+      "dokumentnummer": "NOR40152570",
+      "hash": "sha256:9348a127da5fdc64aa0b589d1ae47654993a5e5aa5d89c78f21a66718a97c412",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "33d",
+      "dokumentnummer": "NOR40212417",
+      "hash": "sha256:9f19838a8b758350fec2aff621d9544d01a7aa5651b2ffae6476607b68e17bf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40245459",
+      "hash": "sha256:2f5b07ee931af83d90531d4f4ddfc7e3ba4a24d9ecbda52c3419c2d241299c08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ],
+      "historisch": [
+        "NOR12036013",
+        "NOR40152571",
+        "NOR40169935"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40248263",
+      "hash": "sha256:7a39058c76f694cffec08611549dbb35e95812b6926aad8af402316a45b36bd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "33b",
+      "dokumentnummer": "NOR40152569",
+      "hash": "sha256:c422d4ec54e157f088aef4ff8a471341c89872c516ed40216ad670b648cbbc38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean"
+      ],
+      "historisch": [
+        "NOR12036008"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR40279749",
+      "hash": "sha256:6560ae57b001d766c7be4338a05121082af18a5691f9c15629f4b03ed89edf51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean"
+      ],
+      "historisch": [
+        "NOR12036007",
+        "NOR40091904",
+        "NOR40152568"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12033614",
+      "hash": "sha256:1088f4d8beef6a04a942f634f39fe7660744550348f362872c37c53dfd888ed8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12041223",
+      "hash": "sha256:a6bf195f51b2e9bc9ca2e2022927c3f2e34b06940c906cb6168424b598235945",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40009466",
+      "hash": "sha256:06c76785512b6d63e4d9ff79fa784332658fb1f0707ff2d32c609bd458c1ea75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40218110",
+      "hash": "sha256:2ffd3bbed6b6ad02dc9a0e08132b2fd5c2ea66565a622ed7c43ac60e84c0a289",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40218111",
+      "hash": "sha256:2aac9a714fa98d6973c0ea009bd8f3e37f2eb42624fa16a7ec353f65a9db5aee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40218112",
+      "hash": "sha256:3579511c1d09442ef65bdf8aa548b1e23b810db6324a3f97f8270af33b0289de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40245465",
+      "hash": "sha256:f0083ee495d5ce90bb0e526d3126193a1a6b1655d0ad51e8f928d90d9e555abf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40248264",
+      "hash": "sha256:a487c29cc07e9910ffbb2eca34225853e79cb61177ca9539c8e1f9dcc8433c21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40279751",
+      "hash": "sha256:8780aca510faa1a6d2996e834ed7fc665a8b1cd933392eff35bed05989c59ced",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26i",
+      "dokumentnummer": "NOR40212415",
+      "hash": "sha256:0b775a6a94d4e84dc8c8d878ed4ce2a1ccb87836b2879c2dc32d1aeb3566ebf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisVerfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26j",
+      "dokumentnummer": "NOR40212416",
+      "hash": "sha256:612c8e5a58534c35b55e7e5e96d6ad848a845ce16ff72cdb5799ede27c7d574b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisVerfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12161818",
+      "hash": "sha256:047adc96fb53edc6b916b495a01442c664fed940335e0df5714de78d61c05462",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
       ]
     }
   ],
@@ -1395,6 +1762,618 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/SchwarzeListe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/SchwarzeListe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §44",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/SchwarzeListe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §27",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §28",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §28a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §28a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §28a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §29",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §31",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33d",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33d",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean",
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §34",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §38",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §40",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §33b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Ausverkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §32",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §35",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §36",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §37",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §41",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §42",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §43",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §45",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §45",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §46",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26i",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisVerfuegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26i",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisVerfuegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26i",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisVerfuegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26j",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisVerfuegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26j",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisVerfuegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26j",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisVerfuegung.lean"
       ]
     }
   ]

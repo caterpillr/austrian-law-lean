@@ -212,6 +212,20 @@ def bestaetigungAlsNachweis (ausAuszugErsichtlich : Bool) : Option Bool :=
     @key p10/abs1/satz1 -/
 def alsBekanntGemacht (vollzugstag t : Tag) : Bool := decide (vollzugstag ≤ t)
 
+/-- **§ 10 Abs 1 UGB, beide Fassungen:** Der Tag, an dem eine Eintragung als bekanntgemacht gilt, für Fristen, die daran anknüpfen. Ab dem
+    1. Dezember 2022 der Vollzugstag (`NOR40248500`); davor der Tag der Bekanntmachung in der Ediktsdatei (`NOR40069782`: „Mit dem im § 89j Abs. 1
+    letzter Satz GOG genannten Zeitpunkt gilt die Bekanntmachung als vorgenommen“), den man angeben muss. Ohne diesen Tag oder mit einem Tag vor dem
+    Vollzug keine Antwort (`none`).
+    @key p10/abs1/satz1 -/
+def bekanntmachungstag10 (vollzug : Datum) (ediktsdatei : Option Datum) : Option Datum :=
+  if Datum.lt vollzug ⟨2022, 12, 1⟩ then ediktsdatei.bind (fun b => if Datum.lt b vollzug then none else some b) else some vollzug
+
+/-- Vor dem 1. Dezember 2022 zählt die Ediktsdatei, seither der Vollzug. -/
+theorem bekanntmachungstag10_grenzen :
+    bekanntmachungstag10 ⟨2012, 7, 5⟩ (some ⟨2012, 7, 20⟩) = some ⟨2012, 7, 20⟩ ∧ bekanntmachungstag10 ⟨2012, 7, 5⟩ (some ⟨2012, 7, 5⟩) = some ⟨2012, 7, 5⟩ ∧
+      bekanntmachungstag10 ⟨2012, 7, 5⟩ (some ⟨2012, 7, 4⟩) = none ∧ bekanntmachungstag10 ⟨2022, 11, 30⟩ none = none ∧
+      bekanntmachungstag10 ⟨2022, 12, 1⟩ none = some ⟨2022, 12, 1⟩ ∧ bekanntmachungstag10 ⟨2026, 8, 10⟩ (some ⟨2026, 9, 1⟩) = some ⟨2026, 8, 10⟩ := by decide
+
 /-- Art des Rechtsträgers für die Veröffentlichung (§ 10 Abs 1 Satz 2). -/
 inductive Traeger where
   /-- Einzelunternehmer. -/
