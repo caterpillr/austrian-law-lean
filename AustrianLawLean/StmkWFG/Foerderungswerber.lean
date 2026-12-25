@@ -68,7 +68,8 @@ Abgefragt (14. 12. 2026): `ris.py judikatur "Wohnbauförderungsgesetz"` bei `Vwg
 * Der Begriff „zur eigenen Wohnversorgung“ (§ 7 Abs 1 Z 3) ist eine Tatsache im Modell (`zurEigenenWohnversorgung`).
 * Ob ein Bauvorhaben mit Mietwohnungen oder Wohnheimen die Förderungsbedingungen der Richtlinien erfüllt, und die
   Gesamtbaukosten (§ 6) als Rechengröße: nicht modelliert.
-* Die Förderungshöhe und die Förderbedingungen der Verordnungen.
+* Die Förderungshöhe und die Förderbedingungen der Verordnungen. Kündigung, Zinsen und Rückzahlung
+  (§§ 13, 14, 47): `StmkWFG.Kuendigung`; Veräußerungsverbot (§ 53): `StmkWFG.Eigentum`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
