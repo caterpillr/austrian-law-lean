@@ -1,0 +1,303 @@
+import AustrianLawLean.FLAG.Kalender
+import AustrianLawLean.FLAG.Studienzeit
+
+/-!
+# Familienbeihilfe über 24 hinaus und bei Erwerbsunfähigkeit (§ 2 Abs 1 lit c, g, i, j und k FLAG 1967)
+
+Fassung: RIS, geltende Fassung am 25. Dezember 2026. FLAG 1967 § 2 (`NOR40280887`, Gesetzesnummer 10008220).
+
+Zitate:
+* **§ 2 Abs 1 lit c:** „für volljährige Kinder, die wegen einer vor Vollendung des 21. Lebensjahres oder während einer späteren
+  Berufsausbildung, jedoch spätestens vor Vollendung des 25. Lebensjahres, eingetretenen körperlichen oder geistigen Behinderung
+  voraussichtlich dauernd außerstande sind, sich selbst den Unterhalt zu verschaffen“
+* **§ 2 Abs 1 lit g:** „für volljährige Kinder, die in dem Monat, in dem sie das 24. Lebensjahr vollenden, den Präsenz- oder
+  Ausbildungsdienst oder Zivildienst leisten oder davor geleistet haben, bis längstens zur Vollendung des 25. Lebensjahres, sofern sie
+  nach Ableistung des Präsenz- oder Ausbildungsdienstes oder Zivildienstes für einen Beruf ausgebildet oder in einem erlernten Beruf in
+  einer Fachschule fortgebildet werden, wenn ihnen durch den Schulbesuch die Ausübung ihres Berufes nicht möglich ist“
+* **§ 2 Abs 1 lit g letzter Satz:** „Diese Regelung findet in Bezug auf jene Kinder keine Anwendung, für die vor Vollendung des
+  24. Lebensjahres Familienbeihilfe nach lit. l gewährt wurde und die nach § 12c des Zivildienstgesetzes nicht zum Antritt des
+  ordentlichen Zivildienstes herangezogen werden“
+* **§ 2 Abs 1 lit i:** „für volljährige Kinder, die sich in dem Monat, in dem sie das 24. Lebensjahr vollenden, in Berufsausbildung
+  befinden und die vor Vollendung des 24. Lebensjahres ein Kind geboren haben oder an dem Tag, an dem sie das 24. Lebensjahr
+  vollenden, schwanger sind, bis längstens zur Vollendung des 25. Lebensjahres“
+* **§ 2 Abs 1 lit j:** „für volljährige Kinder, die das 24. Lebensjahr vollendet haben bis zur Vollendung des 25. Lebensjahres, bis
+  längstens zum erstmöglichen Abschluss eines Studiums, wenn sie aa) bis zu dem Kalenderjahr, in dem sie das 19. Lebensjahr vollendet
+  haben, dieses Studium begonnen haben, und bb) die gesetzliche Studiendauer dieses Studiums bis zum erstmöglichen Studienabschluss
+  zehn oder mehr Semester beträgt, und cc) die gesetzliche Studiendauer dieses Studiums nicht überschritten wird“
+* **§ 2 Abs 1 lit k:** „für volljährige Kinder, die das 24. Lebensjahr vollendet haben bis zur Vollendung des 25. Lebensjahres, und
+  die sich in Berufsausbildung befinden, wenn sie vor Vollendung des 24. Lebensjahres einmalig in der Dauer von acht bis zwölf Monaten
+  eine freiwillige praktische Hilfstätigkeit bei einer von einem gemeinnützigen Träger der freien Wohlfahrtspflege zugewiesenen
+  Einsatzstelle im Inland ausgeübt haben“
+* **§ 2 Abs 1 lit g, i und k, Studierende:** „jedoch nur im Rahmen der in § 2 Abs. 1 lit. b vorgesehenen Studiendauer“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Alle Funktionen geben vor dem 1. Juni 2022 `none`. Die Buchstaben g, i, j und k galten in ihrer heutigen Altersstufe ab dem 1. Juli
+2011 (§ 55 Abs 17 lit g), lit g bekam den letzten Satz erst später (in der Fassung am 1. September 2012 fehlt er, `NOR40136851`);
+das Modell setzt für alle Module dieses Pakets einheitlich den 1. Juni 2022 (§ 55 Abs 52, Fassung der lit d), ab dem es die
+Buchstaben unverändert gelesen hat. Die Verlängerung wegen COVID-19 (§ 2 Abs 9) rechnet das Modell nicht: Kommt sie in Betracht und
+ist die Altersgrenze überschritten, ist das Ergebnis `offen`.
+
+## Rechtsprechung
+
+Abgefragt am 25. 12. 2026: `ris.py judikatur "FamLAG 1967 §2 Abs1 litg" --gericht Vwgh` (15 Treffer), `… liti` (4), `… litj` (6),
+`… litc` (25, je 10 gezeigt), `… litk` (4).
+* **VwGH Ra 2022/16/0044, 18. 10. 2022** (`ECLI:AT:VWGH:2022:RA2022160044.L01`): Nach dem Rechtssatz kann lit g »die Voraussetzung,
+  wonach sich das Kind bei Vollendung des 24. Lebensjahres in Berufsausbildung befinden müsse, nicht entnommen werden.«
+* **VwGH Ra 2021/16/0052, 18. 10. 2022** (`ECLI:AT:VWGH:2022:RA2021160052.L02`): Während des Dienstes besteht kein Anspruch.
+* **VwGH Ro 2023/16/0020, 1. 2. 2024** (`ECLI:AT:VWGH:2024:RO2023160020.J03`): Ein Masterstudium ist gegenüber dem Bachelorstudium
+  ein eigenständiges Studium; die zehn Semester der lit j zählen für dieses Studium.
+* **VwGH Ra 2023/16/0077, 28. 8. 2025** (`ECLI:AT:VWGH:2025:RA2023160077.L02`): Bei lit c ist der Zeitpunkt maßgeblich, zu dem die
+  Behinderung eintritt, die die Erwerbsunfähigkeit bewirkt, nicht der Beginn der Krankheit; an die Gutachten sind Behörde und
+  Bundesfinanzgericht nach dem Rechtssatz L01 gebunden.
+
+* **VwGH Ra 2018/16/0105, 30. 1. 2020** (`ECLI:AT:VWGH:2020:RA2018160105.L01`): Die »gesetzliche Studiendauer« der lit j meint nach
+  dem Rechtssatz »nicht die in § 2 Abs. 1 lit. b FLAG 1967 vorgesehene Studiendauer (einschließlich der dort normierten Toleranz- und
+  Verlängerungssemester)«. Bei lit k (wie bei g und i) zählt dagegen die Studiendauer der lit b.
+
+## Lesarten
+
+* „Vollendung“ eines Lebensjahres: Parameter `r` (`FLAG.Kalender.Vollendung`). „vor Vollendung“ heißt: vor dem Vollendungstag.
+* Die Verlängerungen wirken, wie die Altersgrenzen, bis zum Ablauf des Monats der Vollendung des 25. Lebensjahres (§ 10 Abs 2).
+* Ob die Buchstaben g, i und k auch den Leistungsnachweis der lit b verlangen, sagt ihr Wortlaut nicht; er steht in der Eingabe
+  `berufsausbildung`, die der Aufrufer entscheidet.
+
+## Befunde
+
+* **Kein Ausbildungserfordernis bei 24 nach Zivildienst (`litG_ohne_ausbildung_bei_24`):** lit i verlangt Berufsausbildung im Monat
+  der Vollendung des 24. Lebensjahres, lit g nicht.
+* **Ein Studium mit weniger als zehn Semestern verlängert nach lit j nie (`litJ_kurzes_studium`).**
+
+## Nicht modelliert
+
+* Die Verlängerung wegen COVID-19 (§ 2 Abs 9), Verfahren und Bescheinigung (§ 8 Abs 6, `FLAG/Ausschluss.lean` prüft die
+  erhebliche Behinderung), die Anspruchsberechtigung des Elternteils (§ 2 Abs 2, `FLAG/Familienbeihilfe.lean`).
+* Lit d und e (`FLAG/Ueberbrueckung.lean`), lit b und h (`FLAG/Familienbeihilfe.lean`, `FLAG/Studienzeit.lean`), lit l
+  (`FLAG/Freiwilligendienst.lean`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 2 Abs 1 lit c, g, i, j, k FLAG 1967: Verlängerung bis 25 (Dienst, Kind, langes Studium, Hilfstätigkeit), Erwerbsunfähigkeit | `litG_ohne_ausbildung_bei_24`, `toleranzsemester_hilft_nicht_bei_litJ`, `litJ_kurzes_studium`, `verlaengerung_nie_ueber_25`
+
+namespace AustrianLawLean.FLAG.Verlaengerung
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.FLAG.Kalender
+
+/-- Beginn der in diesem Paket modellierten Fassung (1. Juni 2022, siehe Geltungsbeginn). -/
+def abFassung : Datum := ⟨2022, 6, 1⟩
+
+/-- Gemeinsame Angaben: Lesart der Vollendung, Geburtsdatum, abgefragter Tag (sein Kalendermonat zählt) und ob eine
+    COVID-19-Verlängerung (§ 2 Abs 9) in Betracht kommt. -/
+structure Lage where
+  r : Vollendung
+  geb : Datum
+  stichtag : Datum
+  covidMoeglich : Bool
+
+/-- Der abgefragte Kalendermonat. -/
+def Lage.monat (l : Lage) : Nat := monatVon l.stichtag
+
+/-- § 10 Abs 2: Ist das Kind im abgefragten Monat noch nicht über die Vollendung des `n`-ten Lebensjahres hinaus? -/
+def Lage.bis (l : Lage) (n : Nat) : Bool := altersgrenzeImMonat l.r l.geb n l.monat
+
+/-- Hat das Kind das `n`-te Lebensjahr spätestens im abgefragten Monat vollendet? -/
+def Lage.ab (l : Lage) (n : Nat) : Bool := decide (vollendungsmonat l.r l.geb n ≤ l.monat)
+
+/-- Ergebnis eines Verlängerungstatbestands mit Deckel 25: `none` vor dem 1. Juni 2022; nach Vollendung des 25. Lebensjahres `nein`,
+    außer § 2 Abs 9 kommt in Betracht (`offen`); sonst die Wertung der übrigen Voraussetzungen. -/
+def mitGrenze25 (l : Lage) (w : Wertung) : Option Wertung :=
+  if l.stichtag.lt abFassung then none
+  else if l.bis 25 then some w
+  else some (if l.covidMoeglich && w != .nein then .offen else .nein)
+
+/-! ## lit g: Präsenz-, Ausbildungs- oder Zivildienst -/
+
+/-- Angaben zu lit g. `dienstBeginn = none`: nie ein solcher Dienst. -/
+structure Dienstfall where
+  dienstBeginn : Option Datum
+  imDienst : Bool
+  berufsausbildungNachDienst : Wertung
+  studium : Bool
+  inStudiendauer : Bool
+  litLBezogenVor24 : Bool
+  nichtZumZivildienstNach12c : Bool
+
+/-- § 2 Abs 1 lit g FLAG: Dienst im Monat der Vollendung des 24. Lebensjahres oder davor, im abgefragten Monat nicht im Dienst,
+    Berufsausbildung nach dem Dienst, bei Studierenden in der Studiendauer; nicht für Kinder mit lit-l-Bezug vor 24, die nach § 12c ZDG
+    nicht zum Zivildienst herangezogen werden. Vor Vollendung des 24. Lebensjahres sagt lit g nichts, dann gilt lit b. -/
+def litG (l : Lage) (f : Dienstfall) : Option Wertung :=
+  let vorher := match f.dienstBeginn with
+    | none => false
+    | some d => decide (monatVon d ≤ vollendungsmonat l.r l.geb 24)
+  if !vorher || f.imDienst || !l.ab 24 || (f.studium && !f.inStudiendauer) ||
+      (f.litLBezogenVor24 && f.nichtZumZivildienstNach12c) then
+    mitGrenze25 l .nein
+  else mitGrenze25 l f.berufsausbildungNachDienst
+
+/-! ## lit i: Kind oder Schwangerschaft -/
+
+structure Elternfall where
+  inBerufsausbildungIm24Monat : Wertung
+  geburtKind : Option Datum
+  schwangerAm24Geburtstag : Bool
+  studium : Bool
+  inStudiendauer : Bool
+
+/-- § 2 Abs 1 lit i FLAG: Berufsausbildung im Monat der Vollendung des 24. Lebensjahres, Kind vor dem Vollendungstag geboren oder an
+    diesem Tag schwanger; bei Studierenden in der Studiendauer. -/
+def litI (l : Lage) (f : Elternfall) : Option Wertung :=
+  let kind := f.schwangerAm24Geburtstag || (match f.geburtKind with
+    | none => false
+    | some d => d.lt (vollendungstag l.r l.geb 24))
+  if !kind || !l.ab 24 || (f.studium && !f.inStudiendauer) then mitGrenze25 l .nein
+  else mitGrenze25 l f.inBerufsausbildungIm24Monat
+
+/-! ## lit j: Studium mit zehn oder mehr Semestern -/
+
+structure Langstudium where
+  beginnJahr : Nat
+  gesetzlicheSemester : Nat
+  dauerUeberschritten : Bool
+  erstmoeglicherAbschluss : Datum
+
+/-- § 2 Abs 1 lit j sublit aa bis cc FLAG: nach Vollendung des 24. Lebensjahres bis zur Vollendung des 25., längstens bis zum Monat
+    des erstmöglichen Abschlusses; Studienbeginn spätestens in dem Kalenderjahr, in dem das 19. Lebensjahr vollendet wurde. -/
+def litJ (l : Lage) (f : Langstudium) : Option Wertung :=
+  mitGrenze25 l (Wertung.ofBool (l.ab 24 && decide (f.beginnJahr ≤ (vollendungstag l.r l.geb 19).jahr) &&
+    decide (10 ≤ f.gesetzlicheSemester) && !f.dauerUeberschritten && decide (l.monat ≤ monatVon f.erstmoeglicherAbschluss)))
+
+/-! ## lit k: freiwillige praktische Hilfstätigkeit -/
+
+structure Hilfsfall where
+  dauerMonate : Nat
+  ende : Datum
+  einmalig : Bool
+  gemeinnuetzigeEinsatzstelleImInland : Bool
+  inBerufsausbildung : Wertung
+  studium : Bool
+  inStudiendauer : Bool
+
+/-- § 2 Abs 1 lit k FLAG: einmalig acht bis zwölf Monate vor Vollendung des 24. Lebensjahres beendet, gemeinnützige Einsatzstelle im
+    Inland, danach in Berufsausbildung; bei Studierenden in der Studiendauer. -/
+def litK (l : Lage) (f : Hilfsfall) : Option Wertung :=
+  if !(f.einmalig && f.gemeinnuetzigeEinsatzstelleImInland && decide (8 ≤ f.dauerMonate) && decide (f.dauerMonate ≤ 12) &&
+      f.ende.lt (vollendungstag l.r l.geb 24) && l.ab 24) || (f.studium && !f.inStudiendauer) then mitGrenze25 l .nein
+  else mitGrenze25 l f.inBerufsausbildung
+
+/-! ## lit c: dauernd außerstande, sich selbst den Unterhalt zu verschaffen -/
+
+structure Erwerbsunfaehigkeit where
+  /-- Eintritt der Behinderung, die die Erwerbsunfähigkeit bewirkt (VwGH Ra 2023/16/0077). -/
+  eintritt : Datum
+  waehrendBerufsausbildung : Bool
+  dauerndAusserstande : Wertung
+
+/-- § 2 Abs 1 lit c FLAG: Behinderung vor Vollendung des 21. Lebensjahres oder während einer späteren Berufsausbildung vor
+    Vollendung des 25. eingetreten. -/
+def rechtzeitig (r : Vollendung) (geb : Datum) (f : Erwerbsunfaehigkeit) : Bool :=
+  f.eintritt.lt (vollendungstag r geb 21) ||
+    (f.waehrendBerufsausbildung && f.eintritt.lt (vollendungstag r geb 25))
+
+/-- § 2 Abs 1 lit c FLAG für volljährige Kinder (ab dem Monat nach der Vollendung des 18.; davor lit a). Keine obere Altersgrenze. -/
+def litC (l : Lage) (f : Erwerbsunfaehigkeit) : Option Wertung :=
+  if l.stichtag.lt abFassung then none
+  else if l.ab 18 && rechtzeitig l.r l.geb f then some f.dauerndAusserstande
+  else some .nein
+
+/-! ## Sätze -/
+
+/-- **Satz:** Keine Verlängerung nach lit g, i, j oder k besteht in einem Monat nach der Vollendung des 25. Lebensjahres fest (ohne
+    die offene COVID-19-Frage ist das Ergebnis `nein`). Für jede Wertung der übrigen Voraussetzungen. -/
+theorem verlaengerung_nie_ueber_25 (l : Lage) (w : Wertung) (h : l.bis 25 = false) : mitGrenze25 l w ≠ some .ja := by
+  unfold mitGrenze25
+  split
+  · simp
+  · rw [ite_eq_right (by simp [h])]
+    split <;> simp
+
+/-- **Befund:** Vor dem 24. Lebensjahr hat eine Dienstleistende bzw. ein Dienstleistender, die oder der bei Vollendung des 24. nicht in
+    Ausbildung war, nach lit g trotzdem die Verlängerung: lit g fragt nur nach der Ausbildung im abgefragten Monat. Beispiel:
+    geboren 15. März 2002, Zivildienst ab 1. Oktober 2024, Studium ab Oktober 2026 in der Studiendauer. -/
+theorem litG_ohne_ausbildung_bei_24 :
+    litG ⟨.amGeburtstag, ⟨2002, 3, 15⟩, ⟨2026, 11, 2⟩, false⟩
+      ⟨some ⟨2024, 10, 1⟩, false, .ja, true, true, false, false⟩ = some .ja ∧
+    litI ⟨.amGeburtstag, ⟨2002, 3, 15⟩, ⟨2026, 11, 2⟩, false⟩ ⟨.nein, some ⟨2024, 1, 1⟩, false, true, true⟩ = some .nein := by
+  decide
+
+/-- **Satz:** Ein Studium mit weniger als zehn gesetzlichen Semestern verlängert nach lit j in keinem Monat, für jede Angabe zum
+    Beginn und Abschluss (außer der offenen COVID-19-Frage ergibt sich nie `ja`). -/
+theorem litJ_kurzes_studium (l : Lage) (f : Langstudium) (h : f.gesetzlicheSemester < 10) : litJ l f ≠ some .ja := by
+  have h' : decide (10 ≤ f.gesetzlicheSemester) = false := by simp; omega
+  unfold litJ mitGrenze25
+  rw [h']
+  simp only [Bool.and_false, Bool.false_and, Wertung.ofBool]
+  split
+  · simp
+  · split
+    · simp
+    · split <;> simp
+
+open AustrianLawLean.FLAG.Studienzeit in
+/-- **Rechtsprechungssatz (VwGH Ra 2018/16/0105):** Ein Toleranzsemester reicht für die Studiendauer der lit b (lit k gibt `ja`), nicht
+    für die gesetzliche Studiendauer der lit j: Dort ist dieselbe Studentin über der Dauer. -/
+theorem toleranzsemester_hilft_nicht_bei_litJ :
+    let l : Lage := ⟨.amGeburtstag, ⟨2002, 3, 15⟩, ⟨2026, 12, 1⟩, false⟩
+    let inB : Bool := inDerStudienzeit ⟨2026, 12, 1⟩ ⟨1, false, [], [], false, 0, 0⟩ == some .ja
+    litK l ⟨10, ⟨2025, 6, 30⟩, true, true, .ja, true, inB⟩ = some .ja ∧
+    litJ l ⟨2021, 12, true, ⟨2027, 1, 31⟩⟩ = some .nein := by
+  decide
+
+/-- Beispiele zu lit g und i an den Grenzen: Geboren am 15. März 2002 (24 im März 2026). Verlängerung im März 2027 noch, im April 2027
+    nicht mehr; Dienstbeginn im April 2026 (nach dem Monat der Vollendung) zählt nicht; während des Dienstes nicht; lit l vor 24 und
+    § 12c ZDG schließt aus; Kind am Vollendungstag geboren zählt nicht, am Vortag schon; schwanger am 24. Geburtstag zählt. -/
+example :
+    let l (s : Datum) : Lage := ⟨.amGeburtstag, ⟨2002, 3, 15⟩, s, false⟩
+    let g : Dienstfall := ⟨some ⟨2025, 1, 1⟩, false, .ja, false, false, false, false⟩
+    litG (l ⟨2027, 3, 31⟩) g = some .ja ∧ litG (l ⟨2027, 4, 1⟩) g = some .nein ∧
+    litG (l ⟨2026, 12, 1⟩) { g with dienstBeginn := some ⟨2026, 4, 1⟩ } = some .nein ∧
+    litG (l ⟨2026, 12, 1⟩) { g with dienstBeginn := some ⟨2026, 3, 31⟩ } = some .ja ∧
+    litG (l ⟨2026, 12, 1⟩) { g with imDienst := true } = some .nein ∧
+    litG (l ⟨2026, 12, 1⟩) { g with litLBezogenVor24 := true, nichtZumZivildienstNach12c := true } = some .nein ∧
+    litG (l ⟨2026, 12, 1⟩) { g with litLBezogenVor24 := true } = some .ja ∧
+    litG (l ⟨2026, 12, 1⟩) { g with studium := true, inStudiendauer := false } = some .nein ∧
+    litI (l ⟨2026, 12, 1⟩) ⟨.ja, some ⟨2026, 3, 15⟩, false, false, false⟩ = some .nein ∧
+    litI (l ⟨2026, 12, 1⟩) ⟨.ja, some ⟨2026, 3, 14⟩, false, false, false⟩ = some .ja ∧
+    litI (l ⟨2026, 12, 1⟩) ⟨.ja, none, true, false, false⟩ = some .ja ∧
+    litI (l ⟨2027, 4, 1⟩) ⟨.ja, none, true, false, false⟩ = some .nein ∧
+    litG (l ⟨2022, 5, 31⟩) g = none ∧
+    litG { l ⟨2027, 4, 1⟩ with covidMoeglich := true } g = some .offen := by
+  decide
+
+/-- Beispiele zu lit j, k und c: Medizin (12 Semester) ab 2021, geboren 15. März 2002 (19 im Jahr 2021): Verlängerung; ab 2022 nicht;
+    neun Semester nicht; nach dem Abschlussmonat nicht. Hilfstätigkeit acht und zwölf Monate zählt, sieben und dreizehn nicht.
+    Behinderung mit 20 ohne Ausbildung zählt, mit 22 nur in einer Ausbildung, mit 25 nie. -/
+example :
+    let l : Lage := ⟨.amGeburtstag, ⟨2002, 3, 15⟩, ⟨2026, 12, 1⟩, false⟩
+    let j : Langstudium := ⟨2021, 12, false, ⟨2027, 1, 31⟩⟩
+    let k : Hilfsfall := ⟨8, ⟨2025, 6, 30⟩, true, true, .ja, false, false⟩
+    litJ l j = some .ja ∧ litJ l { j with beginnJahr := 2022 } = some .nein ∧
+    litJ l { j with gesetzlicheSemester := 10 } = some .ja ∧ litJ l { j with gesetzlicheSemester := 9 } = some .nein ∧
+    litJ l { j with erstmoeglicherAbschluss := ⟨2026, 11, 30⟩ } = some .nein ∧
+    litJ l { j with dauerUeberschritten := true } = some .nein ∧
+    litK l k = some .ja ∧ litK l { k with dauerMonate := 12 } = some .ja ∧ litK l { k with dauerMonate := 7 } = some .nein ∧
+    litK l { k with dauerMonate := 13 } = some .nein ∧ litK l { k with ende := ⟨2026, 3, 15⟩ } = some .nein ∧
+    litK l { k with einmalig := false } = some .nein ∧
+    litC l ⟨⟨2022, 3, 14⟩, false, .ja⟩ = some .ja ∧ litC l ⟨⟨2023, 3, 15⟩, false, .ja⟩ = some .nein ∧
+    litC l ⟨⟨2023, 3, 14⟩, false, .ja⟩ = some .ja ∧ litC l ⟨⟨2024, 1, 1⟩, false, .ja⟩ = some .nein ∧
+    litC l ⟨⟨2024, 1, 1⟩, true, .ja⟩ = some .ja ∧ litC l ⟨⟨2027, 3, 15⟩, true, .ja⟩ = some .nein ∧
+    litC l ⟨⟨2022, 3, 14⟩, false, .offen⟩ = some .offen := by
+  decide
+
+/-- Beispiel zur Geburt am Monatsersten und -zweiten (geboren 1. bzw. 2. März 2002, lit g im März 2027): Nach der Gegenlesart
+    `mitAblaufVortag` ist das 25. Lebensjahr beim Ersten schon im Februar vollendet, beim Zweiten nicht. -/
+example :
+    let g : Dienstfall := ⟨some ⟨2025, 1, 1⟩, false, .ja, false, false, false, false⟩
+    litG ⟨.amGeburtstag, ⟨2002, 3, 1⟩, ⟨2027, 3, 1⟩, false⟩ g = some .ja ∧
+    litG ⟨.mitAblaufVortag, ⟨2002, 3, 1⟩, ⟨2027, 3, 1⟩, false⟩ g = some .nein ∧
+    litG ⟨.mitAblaufVortag, ⟨2002, 3, 2⟩, ⟨2027, 3, 1⟩, false⟩ g = some .ja := by
+  decide
+
+end AustrianLawLean.FLAG.Verlaengerung
