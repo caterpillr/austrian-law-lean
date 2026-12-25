@@ -23,8 +23,8 @@ Vertrauensverlusts oder Wegfalls des Bedarfs). Die Funktionsperiode der beim Ink
 endete mit 31. März 2018 (§ 53 Abs 3); erstes Wahljahr ist 2023 (Art. II Abs 2 zu LGBl. Nr. 97/2019).
 
 Verglichen am 25. Dezember 2026 mit den Fassungen vor dem 1. Dezember 2024 (§§ 23, 24) und vor dem 1. Juli 2026 (§§ 26,
-27): Die geänderten Regeln haben Stichtage; die Funktionen ohne Stichtag (Austritt, Mehrheit, provisorische Bestellung
-u. a.) bilden unverändert gebliebene Regeln ab. Das Gesetz selbst gilt seit 1. Jänner 2015.
+27): Die geänderten Regeln haben Stichtage; die Funktionen ohne Stichtag (Austritt, Mehrheit, Beginn der
+provisorischen Bestellung u. a.) bilden unverändert gebliebene Regeln ab. Das Gesetz selbst gilt seit 1. Jänner 2015.
 
 **§ 23 Abs 7 Oö. FWG 2015:** „Der Austritt eines Feuerwehrmitglieds ist jederzeit möglich; er wird vier Wochen nach
 Einlangen einer schriftlichen Austrittserklärung bei der Feuerwehrkommandantin bzw. beim Feuerwehrkommandanten wirksam.“
@@ -138,7 +138,7 @@ def zuBeurlauben (antrag : Bool) (verhinderungMonate : Nat) : Bool := antrag && 
 /-! ## Feuerwehrkommando (§§ 24, 26, 27) -/
 
 /-- § 24 Abs 1 und Art. II Abs 2 zu LGBl. Nr. 97/2019: die Wahlen am Ende der Funktionsperiode finden alle fünf Jahre
-statt, erstmals 2023. -/
+statt, erstmals 2023. `false` für frühere Jahre sagt nichts über Wahlen vor 2023. -/
 def wahljahr (jahr : Nat) : Bool := decide (2023 ≤ jahr) && (jahr - 2023) % 5 == 0
 
 /-- § 24 Abs 1a: rechtzeitig, wenn im Wahljahr bis 30. April gewählt wird; ob ein freier 30. April das Ende
@@ -184,8 +184,8 @@ def waehlbarSchriftOderKasse (aktiv reserve : Bool) (alter : Nat) (geeignet : We
   if Datum.lt wahltag giltAbNovelle2024 then none else
   some (Wertung.und (Wertung.ofBool ((aktiv && decide (18 ≤ alter)) || reserve)) geeignet)
 
-/-- § 24 Abs 5: die Anfechtung durch Gemeinderatsbeschluss ist binnen sechs Wochen nach der Wahl möglich
-an freien Tagen offen, welche Regel verschiebt. -/
+/-- § 24 Abs 5: die Anfechtung durch Gemeinderatsbeschluss ist binnen sechs Wochen nach der Wahl möglich;
+an freien Tagen ist offen, welche Regel verschiebt. Geprüft wird nur das Fristende (kein Stichtag). -/
 def anfechtungRechtzeitig (wahltag anfechtung : Datum) : Wertung :=
   rechtzeitigAvgOderArt5 (Datum.plusTage wahltag 42) anfechtung
 
@@ -220,11 +220,14 @@ def suspendierungKommando (untersuchungshaft : Bool) (verdachtPflichtverletzung 
     | false, .nein => if strafverfahrenQualifiziert then .moeglich else .nichtVorgesehen
     | false, .offen => .offen)
 
-/-- § 27 Abs 1: provisorische Bestellung, wenn die Wahl binnen sechs Monaten nicht zustande kommt. -/
+/-- § 27 Abs 1: provisorische Bestellung, wenn die Wahl binnen sechs Monaten nicht zustande kommt; das Ergebnis ist das
+rechnerische Ende der sechs Monate. -/
 def provisorischAb (beginnDerFrist : Datum) : Datum := Datum.plusMonate beginnDerFrist 6
 
-/-- § 27 Abs 4: längstens ein Jahr, eine weitere provisorische Bestellung ist unzulässig. -/
-def provisorischHoechstens (bestellt : Datum) : Datum := Datum.plusJahre bestellt 1
+/-- § 27 Abs 4: längstens ein Jahr, eine weitere provisorische Bestellung ist unzulässig. Nach Art II Abs 5 zu
+LGBl. Nr. 95/2024 nur für Bestellungen seit dem 1. Dezember 2024; davor `none`. -/
+def provisorischHoechstens (bestellt : Datum) : Option Datum :=
+  if Datum.lt bestellt giltAbNovelle2024 then none else some (Datum.plusJahre bestellt 1)
 
 /-! ## Sätze -/
 
@@ -288,7 +291,7 @@ theorem fristen_beispiele :
     neugruendungsWahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     neugruendungsWahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = some .nein ∧
     neugruendungsWahlRechtzeitig ⟨2024, 11, 30⟩ ⟨2025, 1, 1⟩ = none ∧
-    provisorischAb ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧ provisorischHoechstens ⟨2028, 2, 29⟩ = ⟨2029, 2, 28⟩ := by
+    provisorischAb ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧ provisorischHoechstens ⟨2028, 2, 29⟩ = some ⟨2029, 2, 28⟩ := by
   decide +kernel
 
 example : gewaehlt 11 20 = true ∧ gewaehlt 10 20 = false ∧ gewaehlt 21 20 = false := by decide

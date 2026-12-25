@@ -36,12 +36,14 @@ wenn mindestens ein Drittel der wahlberechtigten Mitglieder anwesend ist.“
   dessen Ablauf.
 * **„das 65. Lebensjahr noch nicht überschritten“ (§ 59 Abs 2 Z 1):** wie bei der Altersgrenze der Aufnahme offen beim
   Alter 65.
-* **„zwischen 6 und 15“ (§ 11 Abs 3):** „bis zum vollendeten 15.“ schließt das Alter 14 ein und ab Vollendung des 15.
+* **Altersrahmen der Jugendgruppe (§ 11 Abs 3, „vom vollendeten sechsten bis zum vollendeten 15. Lebensjahr“):** „bis zum vollendeten 15.“ schließt das Alter 14 ein und ab Vollendung des 15.
   aus; § 10 Abs 3 lässt die Jugendmitgliedschaft mit Vollendung des 15. enden.
 
 ## Nicht modelliert
 
 * § 59 Abs 6 (Ausscheiden aus der Funktion beim Verlust der Wählbarkeit).
+* § 11 Abs 3 Eignung und Satz 2 (§ 8 Abs 2 bis 4 gelten in gleicher Weise; `jugendAlter` prüft nur das Alter).
+* § 59 Abs 1 zweiter Wahlgang, § 59 Abs 5 (Stellvertreter).
 * § 8 Abs 4 (Strafregisternachweis), § 9 Abs 2 bis 5, § 11 Abs 2, 4, 4a (außer dem Ausschluss) und 5,
   §§ 56, 58 (Wahlabschnitt, Funktionsperiode bis zur nächsten Wahl), 60 bis 64, 66.
 * Welche Gründe „sonstige schwerwiegende Gründe“ sind (§§ 10 Abs 2, 65 Abs 2), ob Lehrgänge „erforderlich“ sind.
@@ -149,7 +151,7 @@ Wer schon aktives Mitglied einer Betriebs-, Berufs- oder Freiwilligen Feuerwehr 
 aktives Mitglied. Vor dem 1. April 2021 `none`. -/
 def aktivAb (aufnahme stichtag : Datum) (ausbildungAbgeschlossen schonAktivGewesen : Bool) : Option Bool :=
   if Datum.lt stichtag giltAb then none else
-  some (schonAktivGewesen || (ausbildungAbgeschlossen && Datum.lt (Datum.plusJahre aufnahme 1) stichtag))
+  some ((schonAktivGewesen && Datum.le aufnahme stichtag) || (ausbildungAbgeschlossen && Datum.lt (Datum.plusJahre aufnahme 1) stichtag))
 
 /-! ## Feuerwehrjugendgruppe (§ 11) -/
 
@@ -162,7 +164,7 @@ def jugendAlter (alter : Nat) (stichtag : Datum) : Wertung :=
   else Wertung.ofBool (decide (6 ≤ alter) && decide (alter < 15))
 
 /-- § 11 Abs 4a: Zur Führung der Jugendgruppe ungeeignet ist, wer wegen einer nach § 2 Abs 1a erster Satz
-Strafregistergesetz 1968 gekennzeichneten Tat verurteilt ist. Vor der Novelle 2025 gab es den Ausschluss nicht. -/
+Strafregistergesetz 1968 gekennzeichneten Tat verurteilt ist. Vor der Novelle 2025 gab es den Ausschluss nicht. Gibt nach dem Stichtag die Eingabe zurück (ausgewiesen). -/
 def leiterUngeeignet (gekennzeichneteVerurteilung : Bool) (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag giltAbNovelle2025 then none else some gekennzeichneteVerurteilung
 
@@ -175,10 +177,11 @@ def widerrufMoeglich (mitglieder angefangeneMonateUnterVier : Nat) (voraussetzun
 
 /-! ## Ruhen und Ende (§ 10) -/
 
-/-- § 10 Abs 1: Die Mitgliedschaft ruht ab der Zustellung der Anklageschrift, wenn die Tat mit einer Mindeststrafe von
-einem Jahr (12 Monate) bedroht ist. -/
-def ruht (mindeststrafeMonate : Nat) (anklageZugestellt : Bool) : Bool :=
-  anklageZugestellt && decide (12 ≤ mindeststrafeMonate)
+/-- § 10 Abs 1: Die Mitgliedschaft ruht „während der Dauer eines strafgerichtlichen Verfahrens“, ab der Zustellung der
+Anklageschrift, wenn die Tat mit einer Mindeststrafe von einem Jahr (12 Monate) bedroht ist. `verfahrenAnhaengig`
+heißt: das Verfahren ist noch nicht beendet. -/
+def ruht (mindeststrafeMonate : Nat) (anklageZugestellt verfahrenAnhaengig : Bool) : Bool :=
+  anklageZugestellt && verfahrenAnhaengig && decide (12 ≤ mindeststrafeMonate)
 
 inductive Endgrund where
   | austritt
@@ -210,7 +213,7 @@ def endgruende (l : Mitgliedslage) : List Endgrund :=
   (if l.jugendgruppe && l.bewilligungWiderrufen then [.jugendWiderruf] else [])
 
 /-- § 10 Abs 2 Satz 2: Wurde ein Kommandant aus sonstigen schwerwiegenden Gründen nach § 65 Abs 2 abberufen, ist er
-auszuschließen (Pflicht). -/
+auszuschließen (Pflicht). Gibt die Eingabe zurück (ausgewiesen). -/
 def ausschlussPflicht (abberufenAusSchwerwiegendemGrund : Bool) : Bool := abberufenAusSchwerwiegendemGrund
 
 /-- § 10 Abs 2 Satz 1: Die notwendige Voraussetzung des Ausschlusses („nur … wenn“): ein hervorgekommenes
@@ -320,7 +323,7 @@ example : leiterUngeeignet true ⟨2026, 1, 1⟩ = some true ∧ leiterUngeeigne
 
 /-- Ruhen erst mit Zustellung und ab einem Jahr Mindeststrafe; die Verurteilung beendet nur nach einem Ruhen. -/
 theorem ruhen_ende :
-    ruht 12 true = true ∧ ruht 11 true = false ∧ ruht 24 false = false ∧
+    ruht 12 true true = true ∧ ruht 11 true true = false ∧ ruht 24 false true = false ∧ ruht 12 true false = false ∧
     endgruende ⟨false, 30, false, false, true, false, false⟩ = [] ∧
     endgruende ⟨false, 30, false, false, true, true, false⟩ = [.verurteilungNachRuhen] ∧
     endgruende ⟨false, 30, true, true, false, false, false⟩ = [.austritt, .ausschlussRechtskraeftig] ∧

@@ -103,7 +103,8 @@ def hoechststrafe (_ : Tatbestand) (_versuch : Bool) (tat : Datum) : Option Nat 
   if Datum.lt tat giltAb2023 then none else some 200000
 
 /-- § 22 Abs 1 und 2: Wer ein Schadenfeuer entdeckt, hat es sofort zu löschen; ist zweifelhaft, ob das ohne Hilfe
-gelingt, sind auch Eigentümer und Feuerwehr zu verständigen. -/
+gelingt, sind auch Eigentümer und Feuerwehr zu verständigen (oder für
+deren zuverlässige Verständigung zu sorgen). -/
 def verstaendigungspflicht (entdeckt : Bool) (loeschungZweifelhaft : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool entdeckt) loeschungZweifelhaft
 

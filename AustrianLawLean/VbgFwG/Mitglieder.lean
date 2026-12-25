@@ -36,6 +36,7 @@ drei Jahre gewählt.“
 
 ## Nicht modelliert
 
+* § 37 Abs 2 (Wählbarkeit zum Kommandanten).
 * §§ 17, 23 bis 29, 31, 33 bis 35 (außer der Nachbarhilfe in `VbgFwG.Pflichten`), 38, 39, 40, 42 bis 47a.
 * Die Reihenfolge der Heranziehung (jüngere vor älteren, je einer je Haushalt), die Mindeststärke (Bescheid der
   Bezirksverwaltungsbehörde), ob jemand „nicht mehr gerecht wird“ und was triftige Gründe sind (Wertungen).
@@ -48,11 +49,11 @@ Feuerwehr‘: VwGH 4, LVwG 4, ordentliche Gerichte 1, VfGH 0 Treffer). Die Treff
 
 ## Befunde
 
-* **Ergänzungsmannschaft nur bei Lücke (`ergaenzung_nur_bei_luecke`):** ohne Unterschreiten der Mindeststärke darf der
-  Bürgermeister niemanden heranziehen.
+* **Befreiung (`hilfspflicht_befreiung`):** Heeres-, Sicherheits-, Gesundheits- und Seelsorgedienst sowie gefährdeter
+  Besitz schließen die Hilfspflicht aus.
 -/
 
--- Modultabelle: §§ 14, 16, 36, 37 Feuerpolizeiordnung Vorarlberg (Hilfspflicht im Brandfall, Ergänzungsmannschaft, Kommandant) | `ergaenzung_nur_bei_luecke`, `hilfspflicht_befreiung`
+-- Modultabelle: §§ 14, 16, 36, 37 Feuerpolizeiordnung Vorarlberg (Hilfspflicht im Brandfall, Ergänzungsmannschaft, Kommandant) | `hilfspflicht_befreiung`
 
 namespace AustrianLawLean.VbgFwG.Mitglieder
 
@@ -79,7 +80,7 @@ def befreit (b : Befreiung) : Wertung := Wertung.oder b.nichtFaehig (Wertung.ofB
 def hilfspflicht (inGemeinde aufgefordert besitzGefaehrdet : Bool) (b : Befreiung) : Wertung :=
   Wertung.und (Wertung.ofBool (inGemeinde && aufgefordert && !besitzGefaehrdet)) (Wertung.nicht (befreit b))
 
-/-- § 16 Abs 2 (nur für Fahrzeuge und Zugtiere, das meint `sache`): Fahrzeuge und Zugtiere des Bundes oder Landes nur mit Zustimmung; die im Gesundheits- und
+/-- § 16 Abs 2 (nur für Fahrzeuge und Zugtiere): Fahrzeuge und Zugtiere des Bundes oder Landes nur mit Zustimmung; die im Gesundheits- und
 Rettungsdienst oder von (Tier-)Ärzten genutzten, Zuchthengste, trächtige und säugende Stuten gar nicht. -/
 def sacheAnforderbar (bundOderLand zustimmung gesundheitsdienstOderTier : Bool) : Bool :=
   !gesundheitsdienstOderTier && (!bundOderLand || zustimmung)
@@ -104,7 +105,7 @@ def heranziehbar (p : Person) (mindeststaerkeNichtErreicht : Bool) (stichtag : D
     (Wertung.und (Wertung.ofBool (p.maennlich && p.staendigWohnhaft && decide (18 ≤ p.alter) && decide (p.alter < 60)))
       (Wertung.nicht (befreit p.befreiung))))
 
-/-- § 30 Abs 1: Die Feuerwehr nimmt neben den Dienstpflichtigen freiwillig gemeldete männliche Jugendliche von 16 bis 18
+/-- § 30 Abs 1: Gehört die Person freiwillig zur Feuerwehr (`ja` nur mit Meldung)? Die Feuerwehr nimmt neben den Dienstpflichtigen freiwillig gemeldete männliche Jugendliche von 16 bis 18
 und Frauen von 16 bis 60 auf (beim Alter 60 offen). Männer ab 18 fallen unter § 15 Abs 1; dafür antwortet die Funktion
 nicht (`none`), ebenso vor dem 1. Jänner 2014 (damals bestand die Feuerwehr nur aus Männern). -/
 def freiwilligMeldbar (maennlich staendigWohnhaft gemeldet : Bool) (alter : Nat) (stichtag : Datum) : Option Wertung :=
@@ -143,7 +144,7 @@ theorem hilfspflicht_befreiung :
 example : sacheAnforderbar false false false = true ∧ sacheAnforderbar true false false = false ∧
     sacheAnforderbar true true false = true ∧ sacheAnforderbar false false true = false := by decide
 
-/-- **Ergänzungsmannschaft nur bei Lücke:** ohne Unterschreiten der Mindeststärke niemand. -/
+/-- Ausgewiesen: ohne Unterschreiten der Mindeststärke niemand. -/
 theorem ergaenzung_nur_bei_luecke (p : Person) (t : Datum) (h : Datum.lt t giltAb = false) :
     heranziehbar p false t = some .nein := by
   unfold heranziehbar

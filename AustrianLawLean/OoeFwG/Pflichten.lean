@@ -47,7 +47,8 @@ Bestimmungen oder die Unfallversicherung; keine legt die hier modellierten Regel
 ## Befunde
 
 * **Sondereinsatzmittel trotz Brand (`schaummittel_beim_brand`).**
-* **Wahlrecht als Dienststrafe erst seit Juli 2026 (`wahlrecht_neu_alt`).**
+* **Wahlrecht als Dienststrafe (`wahlrecht_neu_alt`):** in der modellierten Fassung seit 1. Juli 2026; für davor sagt
+  das Modell nichts.
 -/
 
 -- Modultabelle: §§ 6, 21, 22, 51 Oö. FWG 2015 (Kostenersatz, Verdienstentgang, Sachschaden, Dienststrafen, Strafrahmen) | `schaummittel_beim_brand`, `wahlrecht_neu_alt`, `sachschaden_frist`
@@ -95,7 +96,7 @@ Abs 1 oder 2 (`true` ist eine Befugnis der Standortgemeinde, kein Anspruch). -/
 def verdienstentgangMoeglich (antrag kostenVerrechnet : Bool) : Bool := antrag && !kostenVerrechnet
 
 /-- § 21 Abs 1 Satz 2: Antrag binnen eines Jahres ab `beginn` (Lesart: Beginn ist Eingabe); an freien Tagen offen,
-welche Regel verschiebt. -/
+welche Regel verschiebt. Kein Stichtag; ob die Unterbrechung nach dem COVID-19-VwBG 2020 diesen Antrag erfasst, ist nicht geprüft. -/
 def verdienstAntragRechtzeitig (beginn antrag : Datum) : Wertung :=
   rechtzeitigAvgOderArt5 (Datum.plusJahre beginn 1) antrag
 

@@ -12,7 +12,7 @@ import AustrianLawLean.VbgFwG.Pflichten
 /-!
 # Fragen: Feuerwehr in der Steiermark, in Kärnten, Niederösterreich, Oberösterreich und Vorarlberg
 
-Kosten eines Einsatzes, Mitgliedschaft, Wahlen und Strafen. Die Antworten gelten im Modell (siehe Dateikopf der Module)
+Kosten eines Einsatzes, Mitgliedschaft, Wahlen und Fristen. Die Antworten gelten im Modell (siehe Dateikopf der Module)
 und für die genannten Daten. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -24,18 +24,18 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- **Frage:** In Niederösterreich bin ich grob fahrlässig in eine Lage geraten, aus der mich die Feuerwehr 2027 retten
 musste. Muss ich den Einsatz bezahlen, obwohl Rettungseinsätze an sich frei sind?
 **Antwort:** Ja. § 79 Abs 4 NÖ FG 2015 verpflichtet den, der den Einsatz grob fahrlässig auslöst; das
-Landesverwaltungsgericht Niederösterreich (LVwG-AV-372/001-2020) versteht das auch für Rettungen. Ob die Fahrlässigkeit
+Landesverwaltungsgericht Niederösterreich (LVwG-AV-372/001-2020) versteht das auch für Rettungen (dort nicht tragend). Ob die Fahrlässigkeit
 grob war, ist hier vorausgesetzt. -/
 theorem frage_noe_rettung_leichtsinn :
     NOeFwG.Pflichten.ersatzVerschulden ⟨.nein, .ja, true, .ja, .nein, false⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
 
-/-- **Frage:** Ich habe in Niederösterreich meine zweijährige Kommandantenausbildung nach der ersten Wahl noch nicht. Durfte
-ich trotzdem zum Feuerwehrkommandanten gewählt werden?
+/-- **Frage:** Ich habe in Niederösterreich die vorgeschriebene Kommandantenausbildung noch nicht abgeschlossen. Kann ich
+2027 trotzdem erstmals zum Feuerwehrkommandanten gewählt werden?
 **Antwort:** Ja, wenn die übrigen Voraussetzungen vorliegen (aktiver Dienst, drei Jahre Dienstzeit, 18 Jahre, kein
 Ausschließungsgrund, Wahlvorschlag). Die Ausbildung muss binnen zwei Jahren nachgeholt werden, sonst erlischt die Funktion
 (§ 70 Abs 2 und 3 NÖ FG 2015). -/
 theorem frage_noe_waehlbar_ohne_ausbildung :
-    NOeFwG.Mitglieder.waehlbar ⟨true, 36, false, 25, false, true⟩ ⟨2027, 1, 1⟩ = some true := by decide
+    NOeFwG.Mitglieder.waehlbar ⟨true, 36, false, 25, false, true, false, none⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
 
 /-- **Frage:** Ich habe in der Steiermark 2027 durch grobe Fahrlässigkeit einen Brand verursacht. Muss ich den Einsatz
 bezahlen, obwohl Brandeinsätze an sich frei sind?

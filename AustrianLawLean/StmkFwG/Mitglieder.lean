@@ -52,6 +52,9 @@ Wahlergebnisses bei der Landesregierung einzubringen.“
 
 ## Nicht modelliert
 
+* § 31 Abs 2 und die sinngemäße Geltung der §§ 24 bis 29 für die Wahlen in der Betriebsfeuerwehr (`waehlbarKommandant`
+  ist nur für die Freiwillige Feuerwehr gerechnet).
+* § 41 Abs 2: die Einberufung zur Ersatzwahl binnen vier Wochen ab Rechtskraft der Entlassung.
 * § 26 Abs 1 Sätze 1 bis 3, Abs 2b (nur der Beleg), Abs 3 (Einbringungsstelle), Abs 6 Sätze 1 und 2 (neuer Wahlgang), §§ 29, 30 Abs 1
   (Vorsitz, Einladung), 31 Abs 3 Satz 3, 32 Abs 2 und 32a Abs 2 (Kreis der Wahlberechtigten), 33 Abs 1 und 2.
 * § 32a Abs 4 (Branddirektor in Graz), § 27 Abs 2 (Mitteilungen) außer dem Zeitpunkt, die Wahlordnung nach § 29.
@@ -176,11 +179,13 @@ def ausschreibungRechtzeitig (ausschreibung wahltag : Datum) : Option Wertung :=
 
 /-- § 26 Abs 2a: schriftliche Kandidatur einlangend spätestens zehn Tage vor dem Wahltag; außer bei Wahlen nach § 32
 (Abschnitt) von mindestens drei Wahlberechtigten unterstützt. § 26 Abs 2b: Ohne Wahlausschließungsgrund nach § 30 Abs 3
-Z 3 (ungetilgte Verurteilung wegen Vorsatzdelikts zu einer Freiheitsstrafe). -/
-def kandidaturGueltig (a : Amt) (schriftlich : Bool) (unterstuetzer : Nat) (ausschliessungsgrund : Bool)
+Z 3 (ungetilgte Verurteilung wegen Vorsatzdelikts zu einer Freiheitsstrafe). Wer in dieser Wahl vom passiven Wahlrecht
+ausgeschlossen ist (§ 26 Abs 6, § 30 Abs 3, § 41 Abs 2), kann nicht gültig kandidieren. -/
+def kandidaturGueltig (a : Amt) (schriftlich : Bool) (unterstuetzer : Nat)
+    (ausschliessungsgrund ausgeschlossenInDieserWahl : Bool)
     (einlangen wahltag : Datum) : Option Wertung :=
   if ab2026 einlangen then
-    some (Wertung.und (Wertung.ofBool (schriftlich && (a == .abschnitt || decide (3 ≤ unterstuetzer)) && !ausschliessungsgrund))
+    some (Wertung.und (Wertung.ofBool (schriftlich && (a == .abschnitt || decide (3 ≤ unterstuetzer)) && !ausschliessungsgrund && !ausgeschlossenInDieserWahl))
       (rueckwaerts 10 wahltag einlangen))
   else none
 
@@ -383,17 +388,18 @@ theorem ausschreibung_grenzen :
 /-- Zehn Tage vor einem Wahltag am Mittwoch, 10. März 2027, ist Sonntag, der 28. Februar: eine Kandidatur an diesem Tag
 oder am Samstag davor ist `offen` (der vorangehende Werktag ist Freitag, der 26. Februar); Montag, 1. März, ist zu spät. -/
 theorem kandidatur_freier_tag :
-    kandidaturGueltig .feuerwehr true 3 false ⟨2027, 2, 26⟩ ⟨2027, 3, 10⟩ = some .ja ∧
-    kandidaturGueltig .feuerwehr true 3 false ⟨2027, 2, 27⟩ ⟨2027, 3, 10⟩ = some .offen ∧
-    kandidaturGueltig .feuerwehr true 3 false ⟨2027, 2, 28⟩ ⟨2027, 3, 10⟩ = some .offen ∧
-    kandidaturGueltig .feuerwehr true 3 false ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
+    kandidaturGueltig .feuerwehr true 3 false false ⟨2027, 2, 26⟩ ⟨2027, 3, 10⟩ = some .ja ∧
+    kandidaturGueltig .feuerwehr true 3 false false ⟨2027, 2, 27⟩ ⟨2027, 3, 10⟩ = some .offen ∧
+    kandidaturGueltig .feuerwehr true 3 false false ⟨2027, 2, 28⟩ ⟨2027, 3, 10⟩ = some .offen ∧
+    kandidaturGueltig .feuerwehr true 3 false false ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
 
 /-- Ohne drei Unterstützer ist die Kandidatur nur beim Abschnittskommandanten gültig. -/
 theorem kandidatur_unterstuetzer :
-    kandidaturGueltig .feuerwehr true 2 false ⟨2027, 2, 1⟩ ⟨2027, 3, 10⟩ = some .nein ∧
-    kandidaturGueltig .abschnitt true 0 false ⟨2027, 9, 1⟩ ⟨2027, 10, 10⟩ = some .ja ∧
-    kandidaturGueltig .abschnitt false 3 false ⟨2027, 9, 1⟩ ⟨2027, 10, 10⟩ = some .nein ∧
-    kandidaturGueltig .feuerwehr true 3 true ⟨2027, 2, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
+    kandidaturGueltig .feuerwehr true 2 false false ⟨2027, 2, 1⟩ ⟨2027, 3, 10⟩ = some .nein ∧
+    kandidaturGueltig .abschnitt true 0 false false ⟨2027, 9, 1⟩ ⟨2027, 10, 10⟩ = some .ja ∧
+    kandidaturGueltig .abschnitt false 3 false false ⟨2027, 9, 1⟩ ⟨2027, 10, 10⟩ = some .nein ∧
+    kandidaturGueltig .feuerwehr true 3 true false ⟨2027, 2, 1⟩ ⟨2027, 3, 10⟩ = some .nein ∧
+    kandidaturGueltig .feuerwehr true 3 false true ⟨2027, 2, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
 
 /-- Wahltag Mittwoch, 10. März 2027, der rechnerische Tag ist Sonntag, der 7.: an ihm und am Samstag davor `offen`,
 am Freitag, dem 5., rechtzeitig, am 8. verspätet. -/

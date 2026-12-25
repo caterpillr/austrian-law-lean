@@ -160,7 +160,7 @@ Berührt die Frist die Zeit vom 22. März bis 30. April 2020 (Fristenunterbrechu
 modelliert), `none`. -/
 def anfechtungsfristEnde (bekanntgabe : Datum) : Option Datum :=
   if Datum.lt bekanntgabe giltAbAnfechtung then none
-  else if Datum.le bekanntgabe ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Datum.plusTage bekanntgabe 14) then none
+  else if Datum.le bekanntgabe ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (fristendeAvg33 (Datum.plusTage bekanntgabe 14)) then none
   else some (fristendeAvg33 (Datum.plusTage bekanntgabe 14))
 
 inductive Wahlorgan where

@@ -12,7 +12,7 @@ abgerufen am 25. Dezember 2026, letzte Änderung LGBl. Nr. 79/2026. Dokumente: �
 ## Geltungsbeginn
 
 §§ 37 und 39 gelten seit 18. Februar 2012 (§ 50); § 48 in der Fassung LGBl. Nr. 87/2013, für die § 50a Abs 1 den
-1. Jänner 2014 für § 48 Abs 1 Z 1 und 3 nennt. Für Einsätze und Taten davor geben die Funktionen `none`.
+1. Jänner 2014 für § 48 Abs 1 Z 1 und 3 nennt. Für Einsätze und Taten davor geben die Funktionen mit Stichtag `none`; die übrigen haben keinen Stichtag.
 
 **§ 37 Abs 1 StFWG (Auszug):** „… hat jeder, der die Feuerwehr in seinem Interesse in Anspruch nimmt oder in dessen
 Interessen die Feuerwehr tätig wird, die dadurch entstehenden Kosten zu ersetzen, es sei denn, die Inanspruchnahme
@@ -46,10 +46,9 @@ Wortlaut.
 ## Befunde
 
 * **Brand schützt nicht vor grober Fahrlässigkeit (`brand_grob_fahrlaessig`).**
-* **Entschädigungsfrist am freien Tag (`antragsfrist_beispiel`).**
 -/
 
--- Modultabelle: §§ 37, 39, 48 StFWG (Kostenersatz, Verdienstentgang, Strafrahmen) | `brand_grob_fahrlaessig`, `antragsfrist_beispiel`
+-- Modultabelle: §§ 37, 39, 48 StFWG (Kostenersatz, Verdienstentgang, Strafrahmen) | `brand_grob_fahrlaessig`
 
 namespace AustrianLawLean.StmkFwG.Pflichten
 
@@ -77,7 +76,7 @@ structure Einsatzlage where
   ohneHinreichendenGrund : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 37 Abs 1: Ersatzpflicht des Begünstigten; nie bei Brand, Elementarereignis oder Rettung. Legt ein anderes Gesetz
+/-- § 37 Abs 1: Ersatzpflicht des Begünstigten; nicht bei Brand, Elementarereignis oder Rettung. Legt ein anderes Gesetz
 etwas fest („soweit gesetzlich nichts anderes festgelegt ist“), sagt § 37 nichts darüber, ob zu zahlen ist: `offen`. -/
 def ersatzAbs1 (l : Einsatzlage) : Wertung :=
   if l.anderesGesetz then .offen else
@@ -115,7 +114,7 @@ Berührt die Frist die Zeit vom 22. März bis 30. April 2020 (Fristenunterbrechu
 modelliert), `none`; ebenso vor dem 18. Februar 2012. -/
 def antragsfristEnde (ende : Datum) : Option Datum :=
   if Datum.lt ende giltAb then none else
-  if Datum.le ende ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Datum.plusMonate ende 3) then none
+  if Datum.le ende ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (fristendeAvg33 (Datum.plusMonate ende 3)) then none
   else some (fristendeAvg33 (Datum.plusMonate ende 3))
 
 /-- § 48 Abs 1 Z 1 bis 3. -/
@@ -177,7 +176,7 @@ theorem schuldner_beispiele :
 Frist endet am Montag, 28. Dezember. -/
 theorem antragsfrist_beispiel :
     antragsfristEnde ⟨2026, 9, 25⟩ = some ⟨2026, 12, 28⟩ ∧ antragsfristEnde ⟨2027, 1, 15⟩ = some ⟨2027, 4, 15⟩ ∧
-    antragsfristEnde ⟨2020, 1, 15⟩ = none ∧ antragsfristEnde ⟨2011, 1, 3⟩ = none ∧ antragsfristEnde ⟨2020, 5, 4⟩ = some ⟨2020, 8, 4⟩ := by
+    antragsfristEnde ⟨2020, 1, 15⟩ = none ∧ antragsfristEnde ⟨2019, 12, 21⟩ = none ∧ antragsfristEnde ⟨2011, 1, 3⟩ = none ∧ antragsfristEnde ⟨2020, 5, 4⟩ = some ⟨2020, 8, 4⟩ := by
   decide +kernel
 
 example : hoechststrafe .mutwilligeAlarmierung ⟨2027, 1, 1⟩ = some 363400 ∧

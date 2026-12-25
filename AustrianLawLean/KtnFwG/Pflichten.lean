@@ -11,7 +11,8 @@ Quelle: RIS, Kärntner Feuerwehrgesetz 2021 (LGBl. Nr. 32/2021; Gesetzesnummer 2
 
 ## Geltungsbeginn
 
-§§ 28 und 31 gelten in der modellierten Fassung seit 1. August 2025 (LGBl. Nr. 53/2025); davor `none`. § 28 wurde
+§§ 28 und 31 gelten in der modellierten Fassung seit 1. August 2025 (LGBl. Nr. 53/2025); davor geben die Funktionen mit
+Stichtag `none`, die übrigen haben keinen Stichtag. § 28 wurde
 dabei wesentlich geändert: bis 31. Juli 2025 war die Hilfeleistung nach § 23 Abs 3 von der betroffenen Gemeinde zu
 ersetzen (außer durch Stützpunktfeuerwehren), und das Ausrücken ohne hinreichenden Grund stand nicht im Text. § 72 gilt
 seit 1. April 2021.
@@ -40,11 +41,10 @@ Wortlaut.
 
 ## Befunde
 
-* **Ausrücken ohne hinreichenden Grund (`fehlalarm_neu_alt`):** die ausdrückliche Ersatzpflicht steht seit 1. August
-  2025 im Gesetz; für frühere Einsätze sagt das Modell nichts.
+* **Rahmen des Auslagenersatzes (`auslagen_grenzen`):** ein Tagessatz unter 35 oder über 50 Euro ist nicht zulässig.
 -/
 
--- Modultabelle: §§ 28, 31, 72 K-FWG 2021 (Kosten der Hilfeleistung, Verdienstentgang, Auslagenersatz, Strafrahmen) | `fehlalarm_neu_alt`, `auslagen_grenzen`
+-- Modultabelle: §§ 28, 31, 72 K-FWG 2021 (Kosten der Hilfeleistung, Verdienstentgang, Auslagenersatz, Strafrahmen) | `auslagen_grenzen`
 
 namespace AustrianLawLean.KtnFwG.Pflichten
 
@@ -73,7 +73,7 @@ structure Verursachung where
 /-- § 28 Abs 5 Satz 1: Ersatzansprüche wegen Verschuldens bleiben neben der Unentgeltlichkeit bestehen. -/
 def schadenersatzBleibt (v : Verursachung) : Wertung := v.verschulden
 
-/-- § 28 Abs 5 Satz 2: Pflicht zum Kostenersatz ohne hinreichenden Grund; das Absehen ist eine Befugnis der Gemeinde.
+/-- § 28 Abs 5 Satz 2: Pflicht zum Kostenersatz ohne hinreichenden Grund (gibt nach dem Stichtag diese Wertung zurück, ausgewiesen); das Absehen ist eine Befugnis der Gemeinde.
 `nein` betrifft nur diesen Satz; Ansprüche wegen Verschuldens bestehen daneben (`schadenersatzBleibt`). -/
 def kostenersatzPflicht (v : Verursachung) (einsatz : Datum) : Option Wertung :=
   if Datum.lt einsatz giltAbNovelle2025 then none else some v.ohneHinreichendenGrund
@@ -111,7 +111,7 @@ theorem unentgeltlich_beispiele :
     unentgeltlich .sonstige ⟨2026, 1, 1⟩ = some true ∧ unentgeltlich .hubschrauberOderFlugzeug ⟨2026, 1, 1⟩ = some false ∧
     unentgeltlich .sonstige ⟨2025, 7, 31⟩ = none := by decide
 
-/-- **Grundloses Ausrücken** verpflichtet seit 1. August 2025 ausdrücklich zum Ersatz. -/
+/-- Ausgewiesen: seit 1. August 2025 gibt die Funktion die Wertung zum grundlosen Ausrücken weiter, davor `none`. -/
 theorem fehlalarm_neu_alt :
     kostenersatzPflicht ⟨.nein, .ja⟩ ⟨2025, 8, 1⟩ = some .ja ∧
     kostenersatzPflicht ⟨.nein, .ja⟩ ⟨2025, 7, 31⟩ = none ∧

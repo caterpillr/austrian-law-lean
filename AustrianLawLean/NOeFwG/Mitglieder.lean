@@ -54,6 +54,7 @@ restliche Laufzeit der Wahlperiode auszuschreiben und binnen weiterer zwei Woche
 
 * Bezirks- und Landesebene (§§ 73 bis 75), Organe des Landesfeuerwehrverbandes, die Wahlordnung nach § 75a, die
   Disziplinarkommission und das Disziplinarverfahren.
+* § 68 Abs 2 mit § 65 (Einberufung und Beschlussfähigkeit beim Misstrauensbeschluss).
 * § 68 Abs 3 (Mitteilung an wen), § 70 Abs 4 (zweiter Stellvertreter), § 72 Abs 7, § 76 Abs 6.
 * Was persönliche Eignung, wichtige Gründe oder gefährdete Kameradschaft sind, bleibt Wertung.
 
@@ -72,13 +73,13 @@ folgt dort dem Wortlaut.
 
 ## Befunde
 
-* **Ausbildung ist keine Wählbarkeitsvoraussetzung (`waehlbar_ohne_ausbildung`):** Wer sie nicht hat, ist wählbar und
-  verliert die Funktion erst, wenn er sie nicht fristgerecht nachholt.
+* **Erste Wahl auch ohne Ausbildung (`waehlbar_ohne_ausbildung`):** Vor der ersten Wahl ist die Ausbildung keine
+  Voraussetzung; wer sie nach Ablauf der Nachholfrist noch nicht
+  abgeschlossen hat, ist nicht mehr wählbar.
 * **Misstrauen verlangt zwei Drittel aller Stimmberechtigten (`misstrauen_alle`):** nicht zwei Drittel der Anwesenden.
-* **Fünfjahresregel trifft nicht das bloße Ablaufen (`ablauf_beendet_nicht`).**
 -/
 
--- Modultabelle: §§ 40, 41, 64, 65, 68, 70 bis 72, 76 NÖ FG 2015 (Wahl und Ende der Kommandanten, Ausschluss) | `waehlbar_ohne_ausbildung`, `ablauf_beendet_nicht`, `ausbildungsfrist_grenzen`
+-- Modultabelle: §§ 40, 41, 64, 65, 68, 70 bis 72, 76 NÖ FG 2015 (Wahl und Ende der Kommandanten, Ausschluss) | `waehlbar_ohne_ausbildung`, `ausbildungsfrist_grenzen`
 
 namespace AustrianLawLean.NOeFwG.Mitglieder
 
@@ -175,6 +176,10 @@ inductive Art where
 def wahlberechtigt (a : Art) (alter : Nat) : Bool :=
   (a == .aktiv || a == .jugend || a == .reserve) && decide (15 ≤ alter)
 
+/-- § 87 Abs 11: für erstmals zwischen 13. März 2018 und 30. Juni 2021 Gewählte um zwei Jahre verlängert. -/
+def ausbildungsfristJahre (erstwahl : Datum) : Nat :=
+  if Datum.le ⟨2018, 3, 13⟩ erstwahl && Datum.le erstwahl ⟨2021, 6, 30⟩ then 4 else 2
+
 structure Werber where
   aktiverDienst : Bool
   dienstMonate : Nat
@@ -182,17 +187,29 @@ structure Werber where
   alter : Nat
   wahlausschliessungsgrund : Bool
   wahlvorschlag : Bool
+  ausbildungAbgeschlossen : Bool
+  /-- Tag der ersten Wahl in eine solche Funktion; `none`, wenn es die erste Wahl ist. -/
+  ersteWahl : Option Datum
   deriving DecidableEq, Repr
 
-/-- § 70 Abs 2 Z 1 bis 5. Die Ausbildung nach Z 6 ist keine Voraussetzung der Wahl (sie kann binnen zwei Jahren
-nachgeholt werden). Vor dem 16. Oktober 2020 `none`. -/
-def waehlbar (w : Werber) (tag : Datum) : Option Bool :=
+/-- § 70 Abs 2 Z 6: Die Ausbildung ist abgeschlossen, oder sie kann noch binnen der Frist nach der ersten Wahl
+nachgeholt werden. Vor 2016 erstmals Gewählte: `offen`. -/
+def ausbildungErfuellt (w : Werber) (tag : Datum) : Wertung :=
+  if w.ausbildungAbgeschlossen then .ja else
+  match w.ersteWahl with
+  | none => .ja
+  | some e => if Datum.lt e ⟨2016, 1, 1⟩ then .offen
+      else (endeAvgOderArt5 (Datum.plusJahre e (ausbildungsfristJahre e))).rechtzeitig tag.toTag
+
+/-- § 70 Abs 2 Z 1 bis 6. Vor der ersten Wahl ist die Ausbildung keine Voraussetzung (sie kann nachgeholt werden); ist die
+Nachholfrist ohne Abschluss abgelaufen, ist die Person nicht wählbar. Vor dem 16. Oktober 2020 `none`. -/
+def waehlbar (w : Werber) (tag : Datum) : Option Wertung :=
   if Datum.lt tag giltAb2020 then none else
-  some (w.aktiverDienst && (w.neugruendung || decide (36 ≤ w.dienstMonate)) && decide (18 ≤ w.alter) &&
-    !w.wahlausschliessungsgrund && w.wahlvorschlag)
+  some (Wertung.und (Wertung.ofBool (w.aktiverDienst && (w.neugruendung || decide (36 ≤ w.dienstMonate)) &&
+    decide (18 ≤ w.alter) && !w.wahlausschliessungsgrund && w.wahlvorschlag)) (ausbildungErfuellt w tag))
 
 /-- § 71 Abs 2 Satz 2: für die Ernennung des Betriebsfeuerwehrkommandanten gelten die Z 4 und 5 nicht. -/
-def ernennbar (w : Werber) (tag : Datum) : Option Bool :=
+def ernennbar (w : Werber) (tag : Datum) : Option Wertung :=
   waehlbar { w with wahlausschliessungsgrund := false, wahlvorschlag := true } tag
 
 /-- § 71 Abs 3: Antwort des Betriebs, mit dem Tag der Erklärung. -/
@@ -205,7 +222,7 @@ inductive Antwort where
 /-- § 71 Abs 3: Ist die Wahl am `stichtag` bestätigt? Der Betrieb hat binnen zwei Wochen zuzustimmen oder selbst zu
 ernennen; verstreicht die Frist ungenützt, gilt die Wahl als bestätigt, auch wenn später ernannt wird. Ob das Ende an
 einem freien Tag rückt, ist offen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb); solange die Antwort aussteht und die Frist läuft,
-`offen`. -/
+`offen`. Dass die zwei Wochen am Wahltag beginnen, ist eine Lesart. -/
 def wahlBestaetigt (a : Antwort) (wahl stichtag : Datum) : Wertung :=
   if wahl.jahr < 2000 || stichtag.jahr < 2000 then .offen else
   let frist := endeAvgOderArt5 (Datum.plusTage wahl 14)
@@ -220,10 +237,6 @@ def waehlbarUeberoertlich (aktiv funktionNachAbs2 schonGewaehlt : Bool) : Bool :
   aktiv && funktionNachAbs2 && !schonGewaehlt
 
 /-! ## Ausbildungsfrist (§§ 70 Abs 3, 72 Abs 3, 87 Abs 11) -/
-
-/-- § 87 Abs 11: für erstmals zwischen 13. März 2018 und 30. Juni 2021 Gewählte um zwei Jahre verlängert. -/
-def ausbildungsfristJahre (erstwahl : Datum) : Nat :=
-  if Datum.le ⟨2018, 3, 13⟩ erstwahl && Datum.le erstwahl ⟨2021, 6, 30⟩ then 4 else 2
 
 /-- § 70 Abs 3: ist die Ausbildung am `abschluss` noch innerhalb der Frist? `nein` heißt: die Funktion ist erloschen.
 Vor dem 1. Jänner 2016 gewählte Personen erfasst das Modell nicht (`none`). -/
@@ -262,12 +275,13 @@ def ersatzwahlAusschreibungRechtzeitig (ende ausschreibung : Datum) : Option Wer
 § 87 Abs 12 (13. März bis 30. Juni 2020), beginnt sie mit 1. Juli 2020 neu; für Funktionen, die vor dem 14. Februar 2020
 endeten und deren Durchführungsfrist in die Unterbrechung reicht, rechnet das Modell nicht (`none`). -/
 def ersatzwahlRechtzeitig (ende ausschreibung wahl : Datum) : Option Wertung :=
-  if Datum.lt ende giltAbWahlen || wahl.jahr < 2000 then none else
+  if Datum.lt ende giltAbWahlen || wahl.jahr < 2000 || Datum.lt wahl ausschreibung then none else
   if Datum.lt ende ⟨2020, 2, 14⟩ && Datum.le ausschreibung ⟨2020, 6, 30⟩ &&
     (Datum.le ⟨2020, 3, 13⟩ (Datum.plusTage ausschreibung 14) || Datum.le ⟨2020, 3, 13⟩ (Datum.plusTage ende 42)) then none
   else
   let beginn := ersatzwahlBeginn ende
-  let ab := if Datum.lt ende ⟨2020, 2, 14⟩ || Datum.le beginn ausschreibung then ausschreibung else beginn
+  let ab := if Datum.lt ende ⟨2020, 2, 14⟩ || Datum.le beginn ausschreibung ||
+      Datum.lt (Datum.plusTage ausschreibung 14) ⟨2020, 3, 13⟩ then ausschreibung else beginn
   let a := (endeAvgOderArt5 (Datum.plusTage ab 14)).rechtzeitig wahl.toTag
   let b := (endeAvgOderArt5 (Datum.plusTage beginn 42)).rechtzeitig wahl.toTag
   some (if a = .ja ∧ b = .ja then .ja else if a = .nein ∧ b = .nein then .nein else .offen)
@@ -342,17 +356,20 @@ def anfechtungsfristEnde (zustellung : Datum) : Option Datum :=
 
 /-! ## Sätze -/
 
-private def w : Werber := ⟨true, 36, false, 18, false, true⟩
+private def w : Werber := ⟨true, 36, false, 18, false, true, false, none⟩
 
 theorem waehlbar_ohne_ausbildung :
-    waehlbar w ⟨2027, 1, 1⟩ = some true ∧ waehlbar { w with alter := 17 } ⟨2027, 1, 1⟩ = some false ∧
-    waehlbar { w with dienstMonate := 35 } ⟨2027, 1, 1⟩ = some false ∧
-    waehlbar { w with dienstMonate := 0, neugruendung := true } ⟨2027, 1, 1⟩ = some true ∧
-    waehlbar { w with aktiverDienst := false } ⟨2027, 1, 1⟩ = some false ∧
-    waehlbar { w with wahlvorschlag := false } ⟨2027, 1, 1⟩ = some false ∧
-    waehlbar { w with wahlausschliessungsgrund := true } ⟨2027, 1, 1⟩ = some false ∧
-    ernennbar { w with wahlvorschlag := false, wahlausschliessungsgrund := true } ⟨2027, 1, 1⟩ = some true ∧
-    waehlbar w ⟨2020, 10, 15⟩ = none := by decide
+    waehlbar w ⟨2027, 1, 1⟩ = some .ja ∧ waehlbar { w with alter := 17 } ⟨2027, 1, 1⟩ = some .nein ∧
+    waehlbar { w with dienstMonate := 35 } ⟨2027, 1, 1⟩ = some .nein ∧
+    waehlbar { w with dienstMonate := 0, neugruendung := true } ⟨2027, 1, 1⟩ = some .ja ∧
+    waehlbar { w with aktiverDienst := false } ⟨2027, 1, 1⟩ = some .nein ∧
+    waehlbar { w with wahlvorschlag := false } ⟨2027, 1, 1⟩ = some .nein ∧
+    waehlbar { w with wahlausschliessungsgrund := true } ⟨2027, 1, 1⟩ = some .nein ∧
+    ernennbar { w with wahlvorschlag := false, wahlausschliessungsgrund := true } ⟨2027, 1, 1⟩ = some .ja ∧
+    waehlbar { w with ersteWahl := some ⟨2021, 8, 2⟩ } ⟨2026, 1, 15⟩ = some .nein ∧
+    waehlbar { w with ersteWahl := some ⟨2026, 3, 2⟩ } ⟨2027, 1, 15⟩ = some .ja ∧
+    waehlbar { w with ersteWahl := some ⟨2021, 8, 2⟩, ausbildungAbgeschlossen := true } ⟨2026, 1, 15⟩ = some .ja ∧
+    waehlbar w ⟨2020, 10, 15⟩ = none := by decide +kernel
 
 example : wahlberechtigt .jugend 15 = true ∧ wahlberechtigt .jugend 14 = false ∧ wahlberechtigt .reserve 70 = true ∧
     wahlberechtigt .ehren 40 = false ∧ wahlberechtigt .unterstuetzend 40 = false ∧
@@ -426,6 +443,8 @@ theorem ersatzwahl_grenzen :
     ausschreibungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 24⟩ = some .nein ∧
     ersatzwahlRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 4, 3⟩ ⟨2027, 4, 19⟩ = some .ja ∧
     ersatzwahlRechtzeitig ⟨2020, 3, 1⟩ ⟨2020, 3, 5⟩ ⟨2020, 7, 10⟩ = some .ja ∧
+    ersatzwahlRechtzeitig ⟨2020, 2, 20⟩ ⟨2020, 2, 21⟩ ⟨2020, 7, 10⟩ = some .offen ∧
+    ersatzwahlRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 1⟩ = none ∧
     ersatzwahlRechtzeitig ⟨2020, 2, 1⟩ ⟨2020, 2, 29⟩ ⟨2020, 7, 10⟩ = none ∧
     ersatzwahlRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 14⟩ = some .offen ∧
     ersatzwahlRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 15⟩ = some .nein ∧
