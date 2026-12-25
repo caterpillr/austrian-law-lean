@@ -40,7 +40,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/SchFG/Befaehigung.lean"
+        "AustrianLawLean/SchFG/Befaehigung.lean",
+        "AustrianLawLean/SchFG/Verkehr.lean"
       ],
       "notiz": "Abs 2 (gültig ab 17. 1. 2022)"
     },
@@ -68,7 +69,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/SchFG/Befaehigung.lean"
+        "AustrianLawLean/SchFG/Befaehigung.lean",
+        "AustrianLawLean/SchFG/Schiffsfuehrer.lean"
       ],
       "notiz": "Abs 6, genannt"
     },
@@ -82,9 +84,296 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/SchFG/Befaehigung.lean"
+        "AustrianLawLean/SchFG/Befaehigung.lean",
+        "AustrianLawLean/SchFG/Schiffsfuehrer.lean"
       ],
       "notiz": "Übergang, genannt"
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40240172",
+      "hash": "sha256:191779ed93fe92c57dd3e3f1900e413d3af5b8b5753352d5845d30c5cd209a25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Verkehr.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40240173",
+      "hash": "sha256:d97957c908e72826722e83b964515812c60adcf8337d595b07fa97af04d5ba4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Verkehr.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40272805",
+      "hash": "sha256:27a876c8154619918abcc1dd5e54d26ebcc1feadd37b23f93ccb8bb654d10c10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40208843",
+      "hash": "sha256:b8f73e230843e698d87f4755447fe9399249e4183d29ef65915025dc94ef0a71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40170220",
+      "hash": "sha256:4f0e878418c9dcdbca35efc4ff1e34edb66ce99b945081bfb590d94a49bdc322",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40026683",
+      "hash": "sha256:622c59a447deddd8c3f8806a68771fead51d78f0f9ddaf9df8631039b46b07cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40064670",
+      "hash": "sha256:6ad402566bc17222ea3a9429aad0ec8dd9f8a0a4575373a6868673486f43230c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40240240",
+      "hash": "sha256:3e479d3a5ecc9617177850014abb830575718eee2df5c295f0dd6c0c806d8bbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40208846",
+      "hash": "sha256:b4b802ab882939e92e91c352c7d99f2c981030ad376b6256575d5878e9e8f1e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40208847",
+      "hash": "sha256:f1d5f79aa5b6124bf17d632a01b9924744247f8bc09f1c88ca275510df939f0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40208850",
+      "hash": "sha256:52318625d4c7d6fb272d5b517d84b88d2abddcc9e3fb413dbbe7fe670536f666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40104784",
+      "hash": "sha256:08ba15a3431265c8c1e0cbb57f91a9448aa4cf96d2f1338611706ed14523f461",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40270553",
+      "hash": "sha256:95d1a97b609b8b38608b0c9f06999ecc1960996e3f06b22b216b5663840a3542",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40270555",
+      "hash": "sha256:9606cc09a0d0b51a3d33fd59f96a7f5152c5cf5022ecc528d73cbd2ad638e161",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40240184",
+      "hash": "sha256:56b55afd67cf089cde3b8841dcbd88bb4bdba927959fa31fd659298c7bdecb85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40215338",
+      "hash": "sha256:42ce99f4e36aa4b0430fe659097f751232f51ac833077bc4905397fd3e709fa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40240186",
+      "hash": "sha256:bcadc07fc90da384b5b8d820f0877266ea3f52e92a7fdbeba8fbc068da94352c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40170219",
+      "hash": "sha256:893c6f52aad41dc0ff63700b76f05a4455c326fe4f29dbb9642f372a5074a806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40270561",
+      "hash": "sha256:c1acf903ac8913161849cadc43857e843d67c929afb40ffa2d59491f3ae9327d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Schiffsfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40240197",
+      "hash": "sha256:fb7d7fec54103c9b4ed9d1bfc14716716bf948cd0f8945f5f17bedf5871e5a21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Schiffsfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40240199",
+      "hash": "sha256:69b92e423087d1f08c770816443ad659819badafd35cb3a4505a53bbafcd6d16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Schiffsfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40240212",
+      "hash": "sha256:6d8fcb023835604c4f296afaa67a52ae479500400e311df2f7a2ce2ebea268c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchFG/Schiffsfuehrer.lean"
+      ]
     }
   ],
   "judikatur": [

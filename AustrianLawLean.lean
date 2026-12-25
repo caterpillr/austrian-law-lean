@@ -1982,6 +1982,7 @@ import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
+import AustrianLawLean.Fragen.Schifffahrt
 import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.SchischulenBetrieb
 import AustrianLawLean.Fragen.SchischulenLaender
@@ -3498,6 +3499,11 @@ import AustrianLawLean.SchBG.Rueckzahlung
 import AustrianLawLean.SchBG.Verfahren
 import AustrianLawLean.SchBG.Verminderung
 import AustrianLawLean.SchFG.Befaehigung
+import AustrianLawLean.SchFG.Konzession
+import AustrianLawLean.SchFG.Schiffsfuehrer
+import AustrianLawLean.SchFG.Strafen
+import AustrianLawLean.SchFG.Verkehr
+import AustrianLawLean.SchFG.Zulassung
 import AustrianLawLean.SchOG.Berufsschule
 import AustrianLawLean.SchOG.Erwachsene
 import AustrianLawLean.SchOG.Fassung2027
