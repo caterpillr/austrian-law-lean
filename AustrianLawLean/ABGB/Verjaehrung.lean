@@ -525,7 +525,7 @@ theorem ahg_ohne_hemmung_ist_1489 (v : AHG.Haftung.Verjaehrung) (d : Datum) (r :
   have h0 : ∀ t, AHG.Haftung.covidTage r k kf g d.toTag t = 0 := fun t => by
     have h : AHG.Haftung.covidBis - max d.toTag (AHG.Haftung.covidVon - 1) = 0 :=
       Nat.sub_eq_zero_of_le (Nat.le_trans h20 (Nat.le_max_left _ _))
-    unfold AHG.Haftung.covidTage
+    unfold AHG.Haftung.covidTage AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit
     repeat' split
     all_goals first | exact h | rfl
   have h3 : AHG.Haftung.mitHemmung v r k kf b g d.toTag ((plusJahre d 3).toTag + 0) = (plusJahre d 3).toTag := by
@@ -972,7 +972,7 @@ theorem anerkenntnis_rechtzeitig (v : Sachverhalt) (a : Datum)
       covidTage v.regel (argKalender .offen) false false s.toTag t = 0 := by
     intro s t hs
     have h1 : covidBis - max s.toTag (covidVon - 1) = 0 := Nat.sub_eq_zero_of_le (Nat.le_trans hs (Nat.le_max_left _ _))
-    unfold covidTage
+    unfold covidTage AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit
     rw [h1, ite_self]
   have hp : periode v false v.beginn = endeNach v.frist.jahre v.beginn := by
     simp [periode, Nat.not_lt.mpr hb, hc _ _ hcb, endeNach]
@@ -1122,8 +1122,8 @@ theorem covid_wie_klagefrist (v : Sachverhalt) (h0 : v.anerkenntnisse = []) (hw 
       exact fun e => hp (Nat.eq_zero_of_add_eq_zero_right e)
     simp only [endeRechnerisch, hw, lauf, h0, chronologisch, List.foldr_nil, List.foldl_nil, ab2000, hn, ↓reduceIte]
     simp [periode, Nat.not_lt.mpr hb, hr, endeNach]
-  simp only [letzterTag, he, Option.bind_some, Option.map_some, ABGB.VerjaehrungKlage.endeMitCovid,
-    Grundlagen.Fristende.Fristkalender.auswerten, argKalender, aus_frueh, aus_spaet, verschoben, hr]
+  simp only [letzterTag, he, Option.bind_some, Option.map_some, ABGB.VerjaehrungKlage.endeMitCovid, AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende,
+    covidTage, Grundlagen.Fristende.Fristkalender.auswerten, argKalender, aus_frueh, aus_spaet, verschoben, hr]
 
 /-- **Satz:** Vor 2000 gibt es keine Antwort: Ein Klagetag vor `eindeutigAb` wirkt nie sicher, und ohne `letzterTag` und ohne fortdauerndes
     Hindernis ist der Stand nie `verjaehrt`. -/

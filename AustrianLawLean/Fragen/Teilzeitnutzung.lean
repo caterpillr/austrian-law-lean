@@ -1,11 +1,13 @@
 import AustrianLawLean.TNG.Zahlung
 import AustrianLawLean.TNG.Abgrenzung
+import AustrianLawLean.TNG.Vertrag
+import AustrianLawLean.TNG.Drittstaat
 
 /-!
 # Fragen: Timesharing und langfristige Urlaubsprodukte
 
 Beispielfragen an die Module zum Teilzeitnutzungsgesetz 2011 (`TNG/Begriffe.lean`, `TNG/Ruecktritt.lean`,
-`TNG/Zahlung.lean`, `TNG/Abgrenzung.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+`TNG/Zahlung.lean`, `TNG/Abgrenzung.lean`, `TNG/Werbung.lean`, `TNG/Vertrag.lean`, `TNG/Drittstaat.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Teilzeitnutzung
@@ -111,5 +113,69 @@ theorem frage_frist_ohne_informationen :
         (TNG.Ruecktritt.fristende ohneInformationen.lage) (kschgEnde ohneInformationen none) = some .offen ∧
     TNG.Ruecktritt.endeKumulativ ohneInformationen.lage = (⟨2028, 9, 15⟩ : Grundlagen.Datum).toTag ∧
     kschgEnde ohneInformationen none = (⟨2029, 6, 15⟩ : Grundlagen.Datum).toTag := by decide
+
+/-! ## Werbung, Vertragsform und Sprache -/
+
+open TNG.Werbung TNG.Begriffe in
+/-- **Frage:** Ein Urlaubsclub preist Ihnen im März 2027 Teilzeitnutzungsrechte als gute Geldanlage an. Darf er das?
+    **Antwort:** Nein. Teilzeitnutzungs- und Nutzungsvergünstigungsverträge darf man nicht als Geldanlage bewerben oder anbieten. Wer sie so bewirbt oder verkauft, kann bis zu 1 450 Euro Strafe bekommen. Das gilt nicht, wenn eine gerichtliche oder strengere Strafe greift. -/
+theorem frage_geldanlage :
+    geldanlageVerbot ⟨2027, 3, 1⟩ .teilzeitnutzung ⟨true, true, false⟩ = .verboten ∧
+    tatbestandZ2 ⟨2027, 3, 1⟩ .teilzeitnutzung ⟨true, true, false⟩ = some .ja ∧
+    TNG.Zahlung.hoechststrafeEuro .informationspflicht = 1450 ∧
+    strafbarAbs1 .ja .ja .nein = .nein ∧ strafbarAbs1 .ja .nein .ja = .nein := by decide
+
+open TNG.Werbung TNG.Begriffe in
+/-- **Frage:** Ein Anbieter wirbt im März 2027 bei Ihnen für einen Tauschsystemvertrag als Geldanlage. Verbietet ihm das Teilzeitnutzungsgesetz das?
+    **Antwort:** Nein. Das Verbot, als Geldanlage zu werben, nennt nur Teilzeitnutzungs- und Nutzungsvergünstigungsverträge. Ob andere Vorschriften die Werbung verbieten, ist damit nicht gesagt. -/
+theorem frage_geldanlage_tausch :
+    geldanlageVerbot ⟨2027, 3, 1⟩ .tauschsystem ⟨true, true, false⟩ = .nichtAusAbs2 := by decide
+
+open TNG.Werbung in
+/-- **Frage:** Sie werden im Juni 2027 zu einem ‚Gratis-Abendessen‘ eingeladen, bei dem Timesharing angeboten werden soll, und die Einladung sagt nichts vom Verkauf. Ist das in Ordnung?
+    **Antwort:** Nein. Der Unternehmer muss in der Einladung den Geschäftszweck und die Art der Veranstaltung deutlich darlegen. Ohne Hinweis auf den Verkauf ist der Geschäftszweck nicht deutlich dargelegt. -/
+theorem frage_einladung_abendessen (artDargelegt : Grundlagen.Wertung.Wertung) :
+    einladungsPflicht ⟨2027, 6, 1⟩ true (some ⟨.nein, artDargelegt⟩) = .erfuellt .nein :=
+  (einladung_beide ⟨2027, 6, 1⟩ (by decide) artDargelegt).1
+
+open TNG.Vertrag in
+/-- **Frage:** Sie wohnen in Österreich, sind italienische Staatsbürgerin und sollen im Juli 2027 einen Timesharing-Vertrag unterschreiben. Können Sie den Vertrag auf Italienisch verlangen?
+    **Antwort:** Ja. Sie dürfen zwischen den Amtssprachen der Union wählen, die in Österreich oder in Italien gelten, hier angenommen Deutsch oder Italienisch. Wählen Sie Italienisch und gibt es den Vertrag nur auf Deutsch, ist Ihre Wahl nicht gewahrt. -/
+theorem frage_vertrag_italienisch :
+    waehlbar beispielAmtssprache musterVerbraucherin = ["de", "it"] ∧
+    spracheGewahrt beispielAmtssprache musterVerbraucherin "it" ["de"] = some false := by decide
+
+open TNG.Vertrag in
+/-- **Frage:** Sie wohnen in Österreich, und Ihr Vertrag über eine bestimmte Ferienwohnung in Italien ist nur auf Deutsch. Bekommen Sie eine Übersetzung?
+    **Antwort:** Ja. Der Unternehmer muss Ihnen zusätzlich eine beglaubigte Übersetzung in eine Amtssprache der Union des Staats geben, in dem die Wohnung liegt, hier angenommen Italienisch. -/
+theorem frage_uebersetzung :
+    uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["it"]) ["de"] = some (.pflicht ["it"]) := by decide
+
+open TNG.Vertrag in
+/-- **Frage:** Der Verkäufer hat Ihren Timesharing-Vertrag vom Juli 2027 unterschrieben, Sie aber nicht. Ist der Vertrag wirksam?
+    **Antwort:** Nein. Der Vertrag braucht zu seiner Wirksamkeit die Unterschrift oder qualifizierte elektronische Signatur beider Seiten. -/
+theorem frage_ohne_unterschrift :
+    unterschriftenFormGewahrt ⟨2027, 7, 10⟩ { musterDokument with unterschriftVerbraucher := false } = some false := by
+  decide
+
+open TNG.Vertrag in
+/-- **Frage:** Sie haben im Juli 2027 den Timesharing-Vertrag unterschrieben, aber die Hinweise zum Rücktritt und zum Anzahlungsverbot nicht eigens. Wird der Unternehmer dafür bestraft?
+    **Antwort:** Offen. Das Gesetz verlangt für diese Hinweise eine eigene Unterschrift. Die Strafbestimmung nennt aber nur, dass der Unternehmer nicht darauf aufmerksam macht. Ob die fehlende zweite Unterschrift trotzdem strafbar ist, sagt der Text nicht. -/
+theorem frage_gesonderte_unterschrift :
+    maengel ⟨2027, 7, 10⟩ { musterDokument with gesondertUnterzeichnet := false } = some [.gesonderteUnterschriftFehlt] ∧
+    tatbestandZ4 ⟨2027, 7, 10⟩ true true { musterDokument with gesondertUnterzeichnet := false } = some .offen ∧
+    strafziffer .gesonderteUnterschriftFehlt = none := by decide
+
+open TNG.Vertrag in
+/-- **Frage:** Der Verkäufer hat nach dem Formblatt die Wartungsgebühr geändert, ohne im Vertrag darauf hinzuweisen, und Sie haben zugestimmt. Gilt die Änderung?
+    **Antwort:** Nein. Eine Änderung ist nur wirksam, wenn der Vertrag ausdrücklich auf sie hinweist und sie Ihnen vor Abschluss gesondert mitgeteilt wurde. -/
+theorem frage_aenderung_ohne_hinweis (n : Notwendigkeit) (g : Bool) :
+    aenderungWirksam ⟨2027, 7, 10⟩ false .ja n g = some .nein := aenderung_ohne_hinweis _ (by decide) _ _ _
+
+open TNG.Drittstaat in
+/-- **Frage:** Sie leben in Österreich, und der Anbieter wirbt hier für Timesharing an einer Wohnung außerhalb der Europäischen Union. Im Vertrag vom Juli 2027 ist das Recht eines Staats außerhalb der Union gewählt. Bleiben Ihnen die Schutzrechte?
+    **Antwort:** Das kommt darauf an. Die Sonderregel im österreichischen Teilzeitnutzungsgesetz hilft Ihnen nicht, wenn sich der Vertrag unmittelbar auf diese Wohnung bezieht. Fällt Ihr Vertrag in die Werbetätigkeit in Österreich, kann Ihnen trotz Rechtswahl der zwingende österreichische Verbraucherschutz bleiben (Rom-I-Verordnung). Das ist im Einzelfall zu prüfen. -/
+theorem frage_drittstaat_wohnung :
+    schutz ⟨2027, 7, 1⟩ { musterClub with unmittelbarUnbeweglich := .ja } = .ausParagraph17 .nein := by decide
 
 end AustrianLawLean.Fragen.Teilzeitnutzung

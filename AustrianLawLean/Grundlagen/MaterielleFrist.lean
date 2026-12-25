@@ -26,6 +26,9 @@ am Montag ein und war rechtzeitig, weil § 903 Satz 3 ABGB »mangels abweichende
 anzuwenden ist«. Entschieden ist damit nur der Sonntag; zu Samstag, Feiertag, Karfreitag und Art 5 EuFrÜb sagt die Entscheidung nichts
 (dazu `Grundlagen.Fristende`).
 
+**Frühjahr 2020 (Vorbehalt):** Die Hemmung der Klage- und Antragsfristen nach § 2 1. COVID-19-JuBG (22. März bis 30. April 2020) rechnet dieser Baustein nicht ein.
+Module, die allgemeine Verjährungs- oder Ausschlussfristen darüber führen, rechnen sie damit nicht.
+
 **Annahme:** Auch vor 2000 gab es keine längere Folge freier Tage als nach dem heutigen Feiertagskalender.
 
 Keine Rechtsauskunft. Siehe README.

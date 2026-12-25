@@ -4,6 +4,7 @@ import AustrianLawLean.GmbHG.Organe
 import AustrianLawLean.GmbHG.Anmeldung9
 import AustrianLawLean.IO.InsolvenzGmbH
 import AustrianLawLean.ABGB.VerjaehrungSchadenersatz
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Haftung der Geschäftsführer, Anmeldung von Gesellschafteränderungen, Stellvertreter, Prokura und Berichte an den Aufsichtsrat (§§ 25 bis 28a GmbHG)
@@ -341,7 +342,7 @@ def unwirksamerTeilVerzicht25 (ersatzanspruchNach25 : Bool) (erlassen : Nat) (zu
 /-- **Fünf Jahre ab einem Tag, ein Rahmen:** Das rechnerische Ende ist der Tag, der der Zahl nach dem Beginn entspricht, fünf Jahre später (`Datum.plusJahre`, Klemmregel: vom 29. Februar auf den 28. Februar; Annahme); fällt er auf einen freien Tag, verschiebt ihn der Rahmen `r`.
     * Keine Stelle des Gesetzes; Baustein für § 25 Abs 6 und § 26 Abs 2 Satz 2. -/
 def fuenfJahreAbNach25 (r : Regel) (k : Fristkalender) (beginn : Datum) : Ende :=
-  r.ende k (Datum.plusJahre beginn 5).toTag
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate r k beginn (fun d => Datum.plusJahre d 5)
 
 /-- **Fünf Jahre, offener Rahmen:** Ein Ende am Sonntag oder Feiertag rückt auf den nächsten Werktag (§ 903 Satz 3 ABGB, nach OGH RS0017550 ausdehnend auch auf Verjährungsfristen: `Regel.abgb903`); ob auch ein Samstag (und der notifizierte Karfreitag) verschiebt (Art 5 EuFrÜb: `Regel.art5`), entscheidet weder der Text noch ein gelesener Rechtssatz zu diesen Fristen. `Ende.aus` des frühesten und des spätesten Endes beider Rahmen, `offen` dazwischen. Wie `Anmeldung9.verjaehrungsende10` (Satz `verjaehrung25_wie_10`).
     * Keine Stelle des Gesetzes; Baustein für § 25 Abs 6 und § 26 Abs 2 Satz 2. -/
@@ -852,5 +853,10 @@ theorem form28a_beispiele :
     erlaeuterungspflicht28a .jahresbericht true = .besteht ∧ erlaeuterungspflicht28a .jahresbericht false = .nichtGeregelt ∧
     erlaeuterungspflicht28a .sonderberichtAnAufsichtsrat true = .nichtGeregelt ∧
     auszuhaendigen28a .quartalsbericht 4 = some 4 ∧ auszuhaendigen28a .sonderberichtAnVorsitzenden 4 = none := by decide
+
+/-- Frühjahr 2020: Fünf Jahre ab dem 20. März 2015 enden am 20. März 2020; ab dem 23. März 2015 zählen die 40 Tage (ohne Verschiebung: 2. Mai 2020). -/
+example :
+    fuenfJahreAbNach25 .keine (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2015, 3, 20⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    fuenfJahreAbNach25 .keine (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2015, 3, 23⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 5 2) := by decide +kernel
 
 end AustrianLawLean.GmbHG.Haftung25

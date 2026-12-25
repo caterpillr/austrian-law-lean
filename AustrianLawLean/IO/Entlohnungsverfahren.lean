@@ -1,6 +1,7 @@
 import AustrianLawLean.IO.Entlohnung
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.FristenFestsetzung
+import AustrianLawLean.IO.FristenFruehjahr2020
 
 /-!
 # Entlohnung geltend machen: Verwalter, Gläubigerausschuss, Gläubigerschutzverbände (§§ 125, 125a, 126, 127 IO)
@@ -45,6 +46,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 125 2/23, § 125a 0/0
 
 * § 125a und die Pauschalentlohnung gibt es seit 1. Mai 1999, die Rekursbeantwortung für Beschlüsse nach dem 30. Juni 2002. Für die Beträge gilt § 278 (`NOR40194075`), gerechnet in `IO.Entlohnung`. Die Funktionen kennen diese Stichtage nicht.
 
+**Frühjahr 2020:** Die Beantwortung des Rekurses rechnen über `IO.FristenFruehjahr2020.tagesfristEnde`: In Insolvenzverfahren gilt die Unterbrechung des § 1 1. COVID-19-JuBG nicht; eine davon erfasste Frist läuft ab der Kundmachung des 2. COVID-19-JuBG am 4. April 2020 neu (§ 7 Abs 1 2. COVID-19-JuBG, `NOR40222511`).
+
 ## Nicht modelliert
 
 * Wie genau die Entlohnung begründet werden muss, Kosten des Verwalters als Rechtsanwalt.
@@ -59,7 +62,7 @@ namespace AustrianLawLean.IO.Entlohnungsverfahren
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.IO.FristenFruehjahr2020 (tagesfristEnde)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Rechtzeitig verlangen (§ 125 Abs 1) -/

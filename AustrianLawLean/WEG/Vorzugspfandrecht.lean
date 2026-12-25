@@ -1,6 +1,7 @@
 import AustrianLawLean.EO.Rang215
 import AustrianLawLean.WEG.Eigentuemergemeinschaft
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Gesetzliches Vorzugspfandrecht (§ 27 WEG 2002)
@@ -180,7 +181,7 @@ inductive LesartAnmerkung27 where
 
 /-- Das Ende der sechs Monate ab `beginn` (Frist für eine Handlung, Zivilrecht). -/
 def fristEnde27 (k : Fristkalender) (beginn : Datum) : Ende :=
-  Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate beginn 6))
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beginn (fun d => Datum.plusMonate d 6)
 
 /-- Sechs Monate ab 15. 5. 2026 enden am Sonntag, dem 15. 11.: verschoben auf den 16. -/
 theorem frist27_beispiele :
@@ -297,5 +298,8 @@ theorem tilgung27_summe (f d : Nat) : (tilgung27 f d).1 + (tilgung27 f d).2 = f 
 
 /-- Mit Deckung alles bar, ohne den Rest beim Ersteher. -/
 theorem tilgung27_beispiele : tilgung27 900 1000 = (900, 0) ∧ tilgung27 900 500 = (500, 400) ∧ tilgung27 900 0 = (0, 900) := by decide
+
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG): sechs Monate ab dem 1. Oktober 2019 enden rechnerisch am 1. April 2020, mit den 40 Tagen am 11. Mai. -/
+theorem frist27_fruehjahr2020 : fristEnde27 kalender2026 ⟨2019, 10, 1⟩ = .am (Datum.toTag ⟨2020, 5, 11⟩) := by decide +kernel
 
 end AustrianLawLean.WEG.Vorzugspfandrecht

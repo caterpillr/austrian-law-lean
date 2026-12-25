@@ -2,6 +2,7 @@ import AustrianLawLean.EheG.Geltung
 import AustrianLawLean.EheG.Nichtigkeitsklage
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.EPG.Aufloesung
+import AustrianLawLean.ABGB.VerjaehrungKlage
 
 /-!
 # Aufhebung der Ehe: Irrtum, Täuschung, Drohung, Klagefrist und Folgen (§§ 33, 34, 36 bis 42 EheG)
@@ -252,12 +253,12 @@ inductive OhneVertreter where
     * @key 10001871/p40/abs4 -/
 def klageRechtzeitig (k : Fristkalender) (schriftsatz beginn klage : Datum) (hemmungBehauptet : Bool)
     (lage : OhneVertreter) : Wertung :=
-  let regel := inFristMitHemmung k (jahresfristEnde beginn) klage hemmungBehauptet
+  let regel := neinWirdOffen (AustrianLawLean.ABGB.VerjaehrungKlage.inKlagefrist k beginn (jahresfristEnde beginn) klage) hemmungBehauptet
   match lage with
   | .nichtDerFall => regel
   | .dauertAn => .ja
   | .selbstAb s =>
-    neinWirdOffen (Wertung.oder regel (inFrist k (s.plusMonate 6) klage)) (!Geltung.verfahren2018 schriftsatz)
+    neinWirdOffen (Wertung.oder regel (AustrianLawLean.ABGB.VerjaehrungKlage.inKlagefrist k s (s.plusMonate 6) klage)) (!Geltung.verfahren2018 schriftsatz)
 
 /-- § 41: Hat der gesetzliche Vertreter die Frist versäumt, kann der Ehegatte selbst binnen sechs Monaten nach Wegfall der
     Entscheidungsunfähigkeit klagen; davor kann er es nicht (§ 39a). `versaeumt`: der Vertreter eines nicht
@@ -267,7 +268,7 @@ def klageRechtzeitig (k : Fristkalender) (schriftsatz beginn klage : Datum) (hem
 def klageNachVersaeumnis (k : Fristkalender) (versaeumt : Bool) (wegfall : Option Datum) (klage : Datum) : Wertung :=
   match wegfall with
   | none => .nein
-  | some w => Wertung.und (.ofBool (versaeumt && !Datum.lt klage w)) (inFrist k (w.plusMonate 6) klage)
+  | some w => Wertung.und (.ofBool (versaeumt && !Datum.lt klage w)) (AustrianLawLean.ABGB.VerjaehrungKlage.inKlagefrist k w (w.plusMonate 6) klage)
 
 /-! ## Folgen (§ 42) -/
 

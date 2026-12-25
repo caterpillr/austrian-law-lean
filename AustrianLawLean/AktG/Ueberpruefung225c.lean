@@ -1,6 +1,7 @@
 import AustrianLawLean.AktG.EinberufungFristen
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.UGB.FirmenbuchFuehrung
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aktiengesellschaft: Überprüfung des Umtauschverhältnisses (§§ 225c bis 225e AktG)
@@ -185,9 +186,11 @@ def monatsende225e (beginn : KalenderTag) : Tag := (Datum.plusMonate beginn.val 
 /-- **§ 225e Abs 2 Satz 1 und 3:** Wahrt ein Antrag mit Postaufgabe und Einlangen die Monatsfrist ab `beginn`? Lesart materiell-rechtlich: Er muss bis zum (nach § 903 ABGB verschobenen) Ende einlangen. Lesart verfahrensrechtlich: § 126 ZPO verschiebt, und die Tage des Postlaufs zählen bei richtiger Adresse nicht (`AussStrG.Fristen.rechtzeitigBeiPost`). Stimmen beide überein, gilt das; sonst `offen` (OGH 6Ob317/03s ließ die Einordnung offen). Vor dem Beginn der Frist `none`. -/
 def rechtzeitig225e (k : Fristkalender) (beginn : KalenderTag) (aufgabe einlangen : Tag) (anZustaendigesGericht : Bool) : Option Wertung :=
   if aufgabe < beginn.val.toTag then none else
-    let materiell := (Regel.zivilrecht.ende k (monatsende225e beginn)).rechtzeitig einlangen
-    let verfahren := AustrianLawLean.AussStrG.Fristen.rechtzeitigBeiPost (Regel.zpo126.verschiebe k false (monatsende225e beginn)) aufgabe einlangen
-      anZustaendigesGericht
+    let materiell := (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beginn.val (fun d => Datum.plusMonate d 1)).rechtzeitig einlangen
+    let ende := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zpo126 k beginn.val (fun d => Datum.plusMonate d 1)
+    let frueh := AustrianLawLean.AussStrG.Fristen.rechtzeitigBeiPost ende.frueh aufgabe einlangen anZustaendigesGericht
+    let spaet := AustrianLawLean.AussStrG.Fristen.rechtzeitigBeiPost ende.spaet aufgabe einlangen anZustaendigesGericht
+    let verfahren := if frueh = spaet then frueh else .offen
     some (if materiell = verfahren then materiell else .offen)
 
 /-- **§ 225e Abs 2 Satz 1 und 3:** Ist der Antrag nach der Zeit zulässig? Im ersten Monat ab der Bekanntmachung der Eintragung; danach nur, wenn das Gericht einen Antrag bekannt gemacht hat, für einen Aktionär, der die Z 1 des § 225c Abs 3 erfüllt, im weiteren Monat ab dieser Bekanntmachung; danach unzulässig. Lesart: Wer nach dem ersten Monat, aber schon vor der Bekanntmachung eines fremden Antrags einbringt, ist bei erfüllter Z 1 `offen` (der Text nennt nur die Frist ‚nach dieser Bekanntmachung‘). Für Eintragungen vor dem 1. Dezember 2022 läuft der erste Monat ab der Bekanntmachung in der Ediktsdatei (`bekanntmachung`, § 10 Abs 1 UGB `NOR40069782`); ohne ihren Tag, vor Beginn der Frist oder vor dem 1. August 2009 `none`.
@@ -403,5 +406,10 @@ theorem raender_225e :
     rekursRechtzeitig225e (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 30) (tagNr 2026 4 2) true = .offen ∧
     rekursRechtzeitig225e (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 30) (tagNr 2026 4 2) false = .nein := by
   decide +kernel
+
+/-- Frühjahr 2020: Beginn am 2. März, der Monat endet mit den 40 Tagen am 12. Mai. -/
+example :
+    rechtzeitig225e (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨⟨2020, 3, 2⟩, by decide⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 5 12) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 12) true = some .ja ∧
+    rechtzeitig225e (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨⟨2020, 3, 2⟩, by decide⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 5 13) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 13) true = some .nein := by decide +kernel
 
 end AustrianLawLean.AktG.Ueberpruefung225c

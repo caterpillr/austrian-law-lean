@@ -1,6 +1,8 @@
 import AustrianLawLean.LiegTeilG.Abschreibung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Liegenschaftsteilungsgesetz: Aufforderung der Buchberechtigten, Einspruch und Ersatzanspruch (§§ 4 bis 7, 9, 14 und 20 LiegTeilG)
@@ -175,10 +177,19 @@ def rechnerischesEnde (zustellung : Datum) : Datum := Datum.plusTage zustellung 
     (§ 7 Abs 2); `offen`: hängt davon ab, ob der Karfreitag nach Art 5 des Fristenübereinkommens noch ein freier Tag ist (Wertung `karfreitag`).
     Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Ergebnis `nein` steht dann fest.
     Für eine Zustellung oder Erhebung vor dem 1. Jänner 2000 bleibt die Antwort `offen`: Die Tageszählung des Modells beginnt erst dort.
-    @key 10001787/p7@NOR12023813/abs2 -/
+    Frühjahr 2020: Ob die Einspruchsfrist eine Verfahrensfrist ist, die neu zu laufen begann (§ 1 Abs 1 1. COVID-19-JuBG, ab 1. Mai), oder eine Frist für eine Erklärung bei Gericht, die nur gehemmt war
+    (§ 2), ist nicht entschieden: Bis zum Ende nach § 2 `ja`, nach dem Ende nach § 1 `nein`, dazwischen `offen`.
+    @key 10001787/p7@NOR12023813/abs2
+    @key 20011087/p2/t1 -/
 def einspruchRechtzeitig (karfreitag : Wertung) (zustellung erhoben : Datum) : Wertung :=
   if Datum.lt zustellung ⟨2000, 1, 1⟩ = true ∨ Datum.lt erhoben ⟨2000, 1, 1⟩ = true then .offen
-  else (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (rechnerischesEnde zustellung))).rechtzeitig (Datum.toTag erhoben)
+  else
+    let k := argKalender karfreitag
+    let t := Datum.toTag zustellung
+    let e := Datum.toTag (rechnerischesEnde zustellung)
+    let gehemmt := (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende .zivilrecht k t e).rechtzeitig (Datum.toTag erhoben)
+    let neu := (Regel.zivilrecht.ende k (AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.beginnNach t (Regel.zivilrecht.ende k e).spaet + einspruchsfristTage)).rechtzeitig (Datum.toTag erhoben)
+    if gehemmt = neu then gehemmt else .offen
 
 /-- **Grenze der Zählung:** Ab dem 1. Jänner 2000 wird gerechnet, davor bleibt die Antwort `offen`, auch wenn nur einer der beiden Tage
     davor liegt. -/
@@ -286,8 +297,16 @@ theorem einspruch_vor_ende_rechtzeitig (w : Wertung) (zustellung erhoben : Datum
     einspruchRechtzeitig w zustellung erhoben = .ja := by
   unfold einspruchRechtzeitig
   simp only [hz, he, Bool.false_eq_true, or_self, ↓reduceIte]
-  apply Fristende.rechtzeitig_ja_wenn_le_frueh
-  exact Nat.le_trans h (Fristende.ende_frueh_nie_frueher Regel.zivilrecht (argKalender w) _)
+  have a := Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+    (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.le_ende_frueh .zivilrecht (argKalender w) zustellung.toTag _ _ h)
+  have hn : Datum.toTag (rechnerischesEnde zustellung) ≤
+      AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.beginnNach zustellung.toTag
+        (Regel.zivilrecht.ende (argKalender w) (rechnerischesEnde zustellung).toTag).spaet + einspruchsfristTage := by
+    rw [rechnerischesEnde_tag]
+    exact Nat.add_le_add_right (AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.le_beginnNach _ _) 30
+  have b := Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+    (Nat.le_trans h (Nat.le_trans hn (Fristende.ende_frueh_nie_frueher Regel.zivilrecht (argKalender w) _)))
+  simp only [a, b, ↓reduceIte]
 
 /-! ## Gründe des Einspruchs (§ 14 Abs 1, § 20 Abs 1) -/
 
@@ -494,5 +513,10 @@ theorem verjaehrung_beispiel_zehn_jahre :
     verjaehrt .offen none ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ false ⟨2036, 5, 3⟩ = .ja ∧
     verjaehrt .offen (some ⟨2026, 12, 13⟩) ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ true ⟨2036, 5, 2⟩ = .nein ∧
     verjaehrt .offen (some ⟨2026, 12, 13⟩) ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ false ⟨2036, 5, 2⟩ = .ja := by decide +kernel
+
+/-- Frühjahr 2020: Zustellung am 6. März. Nach § 2 1. COVID-19-JuBG endet die Frist am 15. Mai, nach § 1 (neu ab 1. Mai) am 2. Juni (31. Mai ist Pfingstsonntag); dazwischen `offen`. -/
+example :
+    einspruchRechtzeitig .offen ⟨2020, 3, 6⟩ ⟨2020, 5, 15⟩ = .ja ∧ einspruchRechtzeitig .offen ⟨2020, 3, 6⟩ ⟨2020, 5, 18⟩ = .offen ∧
+    einspruchRechtzeitig .offen ⟨2020, 3, 6⟩ ⟨2020, 6, 2⟩ = .offen ∧ einspruchRechtzeitig .offen ⟨2020, 3, 6⟩ ⟨2020, 6, 3⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.LiegTeilG.Aufforderung

@@ -88,6 +88,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 210 4/14, § 210a 2/3
 
 ## Nicht modelliert
 
+* Die Hemmung der Antragsfristen nach § 2 1. COVID-19-JuBG (22. März bis 30. April 2020, `Grundlagen.HemmungFruehjahr2020`) rechnen die Fristen dieses Moduls nicht ein.
+
 * Welche Arbeit zumutbar ist, wie lange „unverzüglich“ dauert, Vernehmung des Treuhänders, Neuberechnung des vorläufigen Betrags, Verfahren über die Wiederaufnahme.
 
 Keine Rechtsauskunft. Siehe README.
