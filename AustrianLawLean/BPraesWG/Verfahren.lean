@@ -45,9 +45,8 @@ Abgefragt (25. 12. 2026) mit `ris.py judikatur "BundespräsidentenwahlG 1971 §1
 
 ## Befunde
 
-* Ein Einspruch gegen die Ermittlungen führt nie zu einer Richtigstellung, wenn er nicht gegen ziffernmäßige
-  Ermittlungen gerichtet, nicht schriftlich, nicht vom Vertreter oder verspätet ist
-  (`richtigstellung_nur_zulaessig`).
+* Die Überprüfung nach § 16 Abs 3 setzt einen zulässigen und begründeten Einspruch voraus
+  (`richtigstellung_auf_dem_weg`).
 
 ## Nicht modelliert
 
@@ -58,7 +57,7 @@ Abgefragt (25. 12. 2026) mit `ris.py judikatur "BundespräsidentenwahlG 1971 §1
   Ende am Sonntag verschiebt sich nicht (§ 24 Abs 1 BPräsWG mit § 123 Abs 1 NRWO).
 -/
 
--- Modultabelle: §§ 1, 16 und 22 BPräsWG (Wahltag und Stichtag, Einspruch gegen die Ermittlungen, Kundmachung) | `richtigstellung_nur_zulaessig`, `nach_anfechtungsfrist`
+-- Modultabelle: §§ 1, 16 und 22 BPräsWG (Wahltag und Stichtag, Einspruch gegen die Ermittlungen, Kundmachung) | `richtigstellung_auf_dem_weg`, `nach_anfechtungsfrist`
 
 namespace AustrianLawLean.BPraesWG.Verfahren
 
@@ -94,6 +93,8 @@ example : verordnungEntspricht ⟨2028, 2, 14⟩ ⟨2028, 4, 23⟩ ⟨2028, 2, 1
 
 example : verordnungEntspricht ⟨2028, 2, 14⟩ ⟨2028, 4, 23⟩ ⟨2028, 2, 13⟩ true ≠ some true :=
   stichtag_vor_ausschreibung _ _ _ _ (by decide)
+
+example : verordnungEntspricht ⟨2012, 4, 1⟩ ⟨2012, 4, 22⟩ ⟨2012, 4, 1⟩ true = some true := by decide
 
 /-! ## Einspruch gegen die Ermittlungen (§ 16) -/
 
@@ -138,9 +139,10 @@ def einspruchsweg (verlautbarung : Nat) (e : Einspruch) (unrichtig : Wertung) : 
       | .nein => .abweisen
       | .offen => .offen
 
-/-- **Satz (§ 16 Abs 1 bis 3):** Richtiggestellt wird nur auf einen zulässigen, begründeten Einspruch, wenn die
-    Unrichtigkeit feststeht. -/
-theorem richtigstellung_nur_zulaessig (v : Nat) (e : Einspruch) (u : Wertung)
+/-- **Satz (§ 16 Abs 1 bis 3):** Auf dem Weg des Abs 3 ergibt das Modell eine Richtigstellung nur bei zulässigem,
+    begründetem Einspruch und feststehender Unrichtigkeit. Ob die Bundeswahlbehörde einen unbegründeten Einspruch
+    trotzdem prüfen und richtigstellen darf, ist damit nicht verneint (Abs 2: „kann … abgewiesen werden“). -/
+theorem richtigstellung_auf_dem_weg (v : Nat) (e : Einspruch) (u : Wertung)
     (h : einspruchsweg v e u = .richtigstellen) :
     zulaessig v e = true ∧ e.begruendet = .ja ∧ u = .ja := by
   unfold einspruchsweg at h
@@ -173,6 +175,9 @@ example : einspruchsweg beispielVerlautbarung { beispielEinspruch with vomVertre
     einspruchsweg beispielVerlautbarung { beispielEinspruch with gegenZiffern := false } .ja = .unzulaessig := by
   decide
 
+example : zulaessig beispielVerlautbarung { beispielEinspruch with eingang := beispielVerlautbarung } = true := by
+  decide
+
 /-- **Satz:** Eine Entscheidung der offenen Wertung `unrichtig` ändert keinen entschiedenen Ausgang. -/
 theorem einspruchsweg_monoton (v : Nat) (e : Einspruch) : Monoton (einspruchsweg v e) := by
   intro u u' h
@@ -187,7 +192,7 @@ theorem einspruchsweg_monoton (v : Nat) (e : Einspruch) : Monoton (einspruchsweg
   · subst h'; exact Or.inr rfl
 
 example : beispielEinspruch.begruendet = .ja :=
-  (richtigstellung_nur_zulaessig beispielVerlautbarung beispielEinspruch .ja (by decide)).2.1
+  (richtigstellung_auf_dem_weg beispielVerlautbarung beispielEinspruch .ja (by decide)).2.1
 
 /-! ## Kundmachung durch den Bundeskanzler (§ 22) -/
 
@@ -200,24 +205,25 @@ inductive Anfechtung where
   | stattgegeben
   deriving DecidableEq, Repr
 
-/-- § 22: Ist das Ergebnis jetzt kundzumachen? `verlautbarung` und `heute` als Tageszahl. Dass keine Anfechtung
+/-- § 22: Ist das Ergebnis jetzt kundzumachen? `verlautbarung` (die nach § 21 Abs 1) und `heute` als Tageszahl.
+    Nach stattgegebener Anfechtung sagt § 22 nichts (`none`). Dass keine Anfechtung
     eingebracht wurde, steht erst nach Ablauf der Anfechtungsfrist fest (§ 21 Abs 2). -/
-def kundzumachen (verlautbarung heute : Nat) : Anfechtung → Bool
-  | .keine => decide (Ergebnis.anfechtungsfristEnde verlautbarung < heute)
-  | .anhaengig => false
-  | .nichtStattgegeben => true
-  | .stattgegeben => false
+def kundzumachen (verlautbarung heute : Nat) : Anfechtung → Option Bool
+  | .keine => some (decide (Ergebnis.anfechtungsfristEnde verlautbarung < heute))
+  | .anhaengig => some false
+  | .nichtStattgegeben => some true
+  | .stattgegeben => none
 
 /-- **Satz (§§ 21, 22):** Ohne Anfechtung ist ab dem achten Tag nach der Verlautbarung kundzumachen. -/
-theorem nach_anfechtungsfrist (v h : Nat) : kundzumachen v h .keine = true ↔ v + 8 ≤ h := by
+theorem nach_anfechtungsfrist (v h : Nat) : kundzumachen v h .keine = some true ↔ v + 8 ≤ h := by
   unfold kundzumachen Ergebnis.anfechtungsfristEnde
-  rw [decide_eq_true_iff]
+  rw [Option.some.injEq, decide_eq_true_iff]
   omega
 
-example : kundzumachen 100 107 .keine = false ∧ kundzumachen 100 108 .keine = true ∧
-    kundzumachen 100 200 .anhaengig = false ∧ kundzumachen 100 101 .nichtStattgegeben = true ∧
-    kundzumachen 100 200 .stattgegeben = false := by decide
+example : kundzumachen 100 107 .keine = some false ∧ kundzumachen 100 108 .keine = some true ∧
+    kundzumachen 100 200 .anhaengig = some false ∧ kundzumachen 100 101 .nichtStattgegeben = some true ∧
+    kundzumachen 100 200 .stattgegeben = none := by decide
 
-example : kundzumachen 100 108 .keine = true := (nach_anfechtungsfrist 100 108).2 (by decide)
+example : kundzumachen 100 108 .keine = some true := (nach_anfechtungsfrist 100 108).2 (by decide)
 
 end AustrianLawLean.BPraesWG.Verfahren

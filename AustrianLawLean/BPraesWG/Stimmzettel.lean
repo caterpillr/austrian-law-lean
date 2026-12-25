@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Bundespräsidentenwahl: Gültigkeit der Stimmzettel und Stimmenzählung (§§ 11 bis 14 BPräsWG)
 
-Fassung: RIS, § 11 (`NOR40250963`), § 12 (`NOR40250964`), § 13 (`NOR40256588`) und § 14 (`NOR40250966`) des
+Fassung: RIS, § 10 (`NOR40250961`), § 11 (`NOR40250963`), § 12 (`NOR40250964`), § 13 (`NOR40256588`) und § 14 (`NOR40250966`) des
 Bundespräsidentenwahlgesetzes 1971 (Gesetzesnummer 10000494), abgerufen am 25. Dezember 2026. Quelle aller
 Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
 
@@ -49,6 +49,9 @@ angeführten Ungültigkeitsgründe ergibt“.
 § 20 Abs 2 (`NOR40116322`): Für den zweiten Wahlgang gelten die §§ 2 bis 6 und 10 bis 17 sinngemäß; „doch sind
 auch Stimmen, die für einen nicht in die engere Wahl gezogenen Wahlwerber abgegeben wurden, ungültig.“
 
+§ 10 Abs 5 (`NOR40250961`): „Die Stimmabgabe im Weg der Briefwahl ist nichtig, wenn“ unter anderem „12. das
+Wahlkuvert abgesehen vom Aufdruck gemäß § 10b Abs. 1, beschriftet ist“.
+
 § 14 Abs 1: Bei Stimmzetteln nach § 11 Abs 2 oder 3 sind „die Summe der abgegebenen gültigen und ungültigen
 Stimmen“, die Summe der ungültigen, die Summe der gültigen und die Wahlwerbersummen festzustellen.
 
@@ -81,7 +84,8 @@ darunter ist eine gültige Stimme für diese Partei. Die Übertragung auf § 13 
 
 * § 13 Abs 2 Satz 2 nennt beschriftete Wahlkuverts ohne Einschränkung. Nach dem Wortlaut zählt ein solches Kuvert
   auch dann als ungültiger Stimmzettel, wenn ein gültig ausgefüllter Stimmzettel darin liegt; so rechnet das
-  Modell. Materialien nicht gelesen.
+  Modell außerhalb der Briefwahl. Für die Briefwahl ordnet § 10 Abs 5 Z 12 Nichtigkeit an. Materialien nicht
+  gelesen.
 * Mehrere Stimmzettel in einem Kuvert regeln § 12 Abs 5 und § 13 Abs 2 nur für zwei Lagen: alle gültig auf
   denselben Wahlwerber, oder auf verschiedene Wahlwerber. Ein gültiger neben einem ungültigen Stimmzettel und
   mehrere Stimmzettel zur Ja-Nein-Frage sind nicht geregelt; das Modell gibt `.offen`.
@@ -94,10 +98,14 @@ darunter ist eine gültige Stimme für diese Partei. Die Übertragung auf § 13 
   Z 7): eine Wertung (`Zettel.eindeutig`); ebenso der Abriss nach Z 2 (`Zettel.abrissUneindeutig`).
 * Wie viele ungültige Stimmen mehrere ungültige Stimmzettel eines Kuverts bilden: Das Modell zählt ein Kuvert als
   eine Stimme.
+* § 13 Abs 3 Satz 2 (Beilagen im Wahlkuvert schaden nicht).
+* Die übrigen Nichtigkeitsgründe der Briefwahl (§ 10 Abs 5 Z 1 bis 4 und 7 bis 11: Erklärung, Wahlkarte, kein,
+  falsches oder mehrere Kuverts); die zeitlichen (Z 5 und 6) stehen in `BPraesWG/Briefwahl.lean`. Ein
+  `Kuvert` setzt voraus, dass keiner von ihnen vorliegt.
 * § 14 Abs 3 (örtliche und überörtliche Feststellung nach der NRWO), § 14a (Bezirkswahlbehörde).
 -/
 
--- Modultabelle: §§ 11 bis 14 und 20 BPräsWG (gültige und ungültige Stimmzettel, Kuvert, Stimmenzählung) | `zwei_werber_ungueltig`, `gueltig_gdw`, `ausgeschieden_ungueltig`, `abgegeben_eq`, `ungueltige_aendern_wahl_nicht`
+-- Modultabelle: §§ 10 Abs 5 Z 12, 11 bis 14 und 20 BPräsWG (gültige und ungültige Stimmzettel, Kuvert, Stimmenzählung) | `zwei_werber_ungueltig`, `gueltig_gdw`, `ausgeschieden_ungueltig`, `beschriftet_briefwahl_nichtig`, `abgegeben_eq`
 
 namespace AustrianLawLean.BPraesWG.Stimmzettel
 
@@ -182,6 +190,8 @@ inductive Stimme where
 inductive Urteil where
   | gueltig (s : Stimme)
   | ungueltig
+  /-- Nichtige Stimmabgabe im Weg der Briefwahl (§ 10 Abs 5): zählt in keiner Summe. -/
+  | nichtig
   | offen
   deriving DecidableEq, Repr
 
@@ -361,6 +371,8 @@ example : urteilIm (.zweiter [0, 1]) .namen { musterZettel with werber := [2] } 
 
 /-- Ein Wahlkuvert mit seinem Inhalt. `beschriftet`: abgesehen vom Aufdruck beschriftet. -/
 structure Kuvert where
+  /-- Stimmabgabe im Weg der Briefwahl (§ 10 Abs 5). -/
+  briefwahl : Bool
   beschriftet : Bool
   zettel : List Zettel
   deriving DecidableEq, Repr
@@ -372,11 +384,13 @@ def verschiedene (us : List Urteil) : Bool :=
     | .gueltig (.werber i), .gueltig (.werber j) => i != j
     | _, _ => false
 
-/-- Die Regeln für das Kuvert. Leere und beschriftete Kuverts sind ungültig. Ein einzelner Stimmzettel zählt wie
+/-- Die Regeln für das Kuvert. Bei der Briefwahl macht ein beschriftetes Kuvert die Stimmabgabe nichtig (§ 10
+    Abs 5 Z 12, § 14a Abs 1: nicht einzubeziehen); sonst sind leere und beschriftete Kuverts ungültig. Ein einzelner Stimmzettel zählt wie
     geprüft. Mehrere: verschiedene Wahlwerber ungültig, alle gültig auf denselben eine gültige Stimme, alle
     ungültig ungültig, sonst offen (nicht geregelt oder von einer Wertung abhängig). -/
 def kuvertUrteil (g : Gang) (a : Art) (k : Kuvert) : Urteil :=
-  if k.beschriftet then .ungueltig
+  if k.briefwahl && k.beschriftet then .nichtig
+  else if k.beschriftet then .ungueltig
   else match k.zettel.map (urteilIm g a) with
     | [] => .ungueltig
     | [u] => u
@@ -391,13 +405,19 @@ def kuvertUrteil (g : Gang) (a : Art) (k : Kuvert) : Urteil :=
 def beurteileKuvert (wahltag : Nat) (g : Gang) (a : Art) (k : Kuvert) : Option Urteil :=
   if wahltag < inkrafttreten then none else some (kuvertUrteil g a k)
 
-/-- **Satz (§ 13 Abs 2 Satz 2):** Ein beschriftetes Kuvert ist ungültig, was immer darin liegt. -/
-theorem beschriftet_ungueltig (g : Gang) (a : Art) (z : List Zettel) : kuvertUrteil g a ⟨true, z⟩ = .ungueltig := rfl
+/-- **Satz (§ 13 Abs 2 Satz 2):** Außerhalb der Briefwahl ist ein beschriftetes Kuvert ein ungültiger
+    Stimmzettel, was immer darin liegt. -/
+theorem beschriftet_ungueltig (g : Gang) (a : Art) (z : List Zettel) :
+    kuvertUrteil g a ⟨false, true, z⟩ = .ungueltig := rfl
+
+/-- **Satz (§ 10 Abs 5 Z 12):** In der Briefwahl ist die Stimmabgabe mit beschriftetem Kuvert nichtig. -/
+theorem beschriftet_briefwahl_nichtig (g : Gang) (a : Art) (z : List Zettel) :
+    kuvertUrteil g a ⟨true, true, z⟩ = .nichtig := rfl
 
 /-- **Satz (§ 12 Abs 5):** Beliebig viele gleiche Stimmzettel für denselben Wahlwerber zählen wie einer. -/
 theorem gleiche_zaehlen_einmal (g : Gang) (a : Art) (ha : a ≠ .frage) (z : Zettel) (i : Nat)
-    (h : urteilIm g a z = .gueltig (.werber i)) (n : Nat) :
-    kuvertUrteil g a ⟨false, List.replicate (n + 1) z⟩ = .gueltig (.werber i) := by
+    (h : urteilIm g a z = .gueltig (.werber i)) (n : Nat)
+    (bw : Bool) : kuvertUrteil g a ⟨bw, false, List.replicate (n + 1) z⟩ = .gueltig (.werber i) := by
   cases n with
   | zero => simp [kuvertUrteil, h]
   | succ n =>
@@ -422,23 +442,26 @@ theorem gleiche_zaehlen_einmal (g : Gang) (a : Art) (ha : a ≠ .frage) (z : Zet
         intro u hu
         rw [List.eq_of_mem_replicate hu]
         exact beq_self_eq_true _
-      simp only [kuvertUrteil, Bool.false_eq_true, ite_false, hm]
+      simp only [kuvertUrteil, Bool.and_false, Bool.false_eq_true, ite_false, hm]
       rw [List.replicate_succ] at hv hall ⊢
       simp only [ha, ite_false, hv, Bool.false_eq_true, hall, ite_true]
       simp
 
-example : kuvertUrteil .erster .namen ⟨false, []⟩ = .ungueltig ∧
-    kuvertUrteil .erster .namen ⟨false, [musterZettel]⟩ = .gueltig (.werber 0) ∧
-    kuvertUrteil .erster .namen ⟨false, [musterZettel, musterZettel]⟩ = .gueltig (.werber 0) ∧
-    kuvertUrteil .erster .namen ⟨false, [musterZettel, { musterZettel with werber := [1] }]⟩ = .ungueltig ∧
-    kuvertUrteil .erster .namen ⟨false, [musterZettel, { musterZettel with werber := [] }]⟩ = .offen ∧
-    kuvertUrteil .erster .namen ⟨false, [{ musterZettel with werber := [] }, { musterZettel with amtlich := false }]⟩ =
+example : kuvertUrteil .erster .namen ⟨false, false, []⟩ = .ungueltig ∧
+    kuvertUrteil .erster .namen ⟨false, true, [musterZettel]⟩ = .ungueltig ∧
+    kuvertUrteil .erster .namen ⟨true, true, [musterZettel]⟩ = .nichtig ∧
+    kuvertUrteil .erster .namen ⟨true, false, [musterZettel]⟩ = .gueltig (.werber 0) ∧
+    kuvertUrteil .erster .namen ⟨false, false, [musterZettel]⟩ = .gueltig (.werber 0) ∧
+    kuvertUrteil .erster .namen ⟨false, false, [musterZettel, musterZettel]⟩ = .gueltig (.werber 0) ∧
+    kuvertUrteil .erster .namen ⟨false, false, [musterZettel, { musterZettel with werber := [1] }]⟩ = .ungueltig ∧
+    kuvertUrteil .erster .namen ⟨false, false, [musterZettel, { musterZettel with werber := [] }]⟩ = .offen ∧
+    kuvertUrteil .erster .namen ⟨false, false, [{ musterZettel with werber := [] }, { musterZettel with amtlich := false }]⟩ =
       .ungueltig ∧
-    kuvertUrteil .erster .namen ⟨false, [musterZettel, { musterZettel with werber := [1] },
+    kuvertUrteil .erster .namen ⟨false, false, [musterZettel, { musterZettel with werber := [1] },
       { musterZettel with eindeutig := .offen }]⟩ = .ungueltig ∧
-    kuvertUrteil .erster .frage ⟨false, [{ musterZettel with ja := true }, { musterZettel with ja := true }]⟩ = .offen ∧
-    beurteileKuvert (AVG.Fristen.tagNr 2023 12 31) .erster .namen ⟨false, []⟩ = none ∧
-    beurteileKuvert (AVG.Fristen.tagNr 2028 4 23) .erster .namen ⟨false, []⟩ = some .ungueltig := by decide
+    kuvertUrteil .erster .frage ⟨false, false, [{ musterZettel with ja := true }, { musterZettel with ja := true }]⟩ = .offen ∧
+    beurteileKuvert (AVG.Fristen.tagNr 2023 12 31) .erster .namen ⟨false, false, []⟩ = none ∧
+    beurteileKuvert (AVG.Fristen.tagNr 2028 4 23) .erster .namen ⟨false, false, []⟩ = some .ungueltig := by decide
 
 /-! ## Stimmenzählung (§ 14 Abs 1 und 2) -/
 
@@ -447,6 +470,9 @@ def gueltige (l : List Urteil) : Nat := l.countP fun u => match u with | .guelti
 
 /-- Zahl der ungültigen Stimmen (§ 14 Abs 1 lit b). -/
 def ungueltige (l : List Urteil) : Nat := l.countP (· == .ungueltig)
+
+/-- Abgegebene gültige und ungültige Stimmen (§ 14 Abs 1 lit a): nichtige Stimmabgaben zählen nicht. -/
+def abgegebene (l : List Urteil) : Nat := l.countP (· != .nichtig)
 
 /-- Stimmen für `s`. -/
 def stimmenFuer (s : Stimme) (l : List Urteil) : Nat := l.countP (· == .gueltig s)
@@ -457,15 +483,16 @@ def wahlwerberSummen (n : Nat) (l : List Urteil) : List Nat :=
 
 /-- **Satz (§ 14 Abs 1 lit a bis c):** Ist kein Urteil offen, sind die abgegebenen Stimmen die Summe der gültigen
     und der ungültigen. -/
-theorem abgegeben_eq (l : List Urteil) (h : ∀ u ∈ l, u ≠ .offen) : l.length = gueltige l + ungueltige l := by
+theorem abgegeben_eq (l : List Urteil) (h : ∀ u ∈ l, u ≠ .offen) : abgegebene l = gueltige l + ungueltige l := by
   induction l with
   | nil => rfl
   | cons u l ih =>
       have ih' := ih (fun v hv => h v (List.mem_cons_of_mem _ hv))
       have hu := h u (List.mem_cons_self ..)
       cases u with
-      | gueltig s => simp [gueltige, ungueltige] at ih' ⊢; omega
-      | ungueltig => simp [gueltige, ungueltige] at ih' ⊢; omega
+      | gueltig s => simp [abgegebene, gueltige, ungueltige] at ih' ⊢; omega
+      | ungueltig => simp [abgegebene, gueltige, ungueltige] at ih' ⊢; omega
+      | nichtig => simpa [abgegebene, gueltige, ungueltige] using ih'
       | offen => exact absurd rfl hu
 
 /-- **Satz (§ 14 Abs 1 lit d, § 17):** Eine zusätzliche ungültige Stimme ändert weder die Wahlwerbersummen noch,
@@ -486,7 +513,9 @@ example : gueltige beispielUrteile = 5 ∧ ungueltige beispielUrteile = 1 ∧
     wahlwerberSummen 2 beispielUrteile = [3, 2] ∧ Ergebnis.gewaehlt (wahlwerberSummen 2 beispielUrteile) = some 0 := by
   decide
 
-example : beispielUrteile.length = gueltige beispielUrteile + ungueltige beispielUrteile :=
+example : abgegebene (.nichtig :: beispielUrteile) = 6 ∧ ungueltige (.nichtig :: beispielUrteile) = 1 := by decide
+
+example : abgegebene beispielUrteile = gueltige beispielUrteile + ungueltige beispielUrteile :=
   abgegeben_eq _ (by decide)
 
 end AustrianLawLean.BPraesWG.Stimmzettel
