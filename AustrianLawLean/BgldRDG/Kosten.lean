@@ -22,6 +22,9 @@ Das Gesetz gilt seit dem 1. Juli 2024 (§ 21 Abs 1; gelesen am 25. Dezember 2026
 `nichtGeregelt` aus. Die Vorgängerregelung (Burgenländisches Rettungsgesetz 1995, § 21 Abs 2) ist nicht geprüft. Der Stichtag ist ein
 Datum des Einsatzes (Tatsache).
 
+Annahme: Es geht um einen Rettungseinsatz des öffentlichen Rettungsdienstes (§ 13 Satz 2). Ob die Regel auch einen bloßen
+Krankentransport oder den besonderen Rettungsdienst (§ 9) erfasst, ist eine Wortlautfrage, die das Modell nicht entscheidet.
+
 Lesart: ‚zu dessen Gunsten der Rettungseinsatz erfolgt ist‘ ist eine Wertung über den Begünstigten. Das Modell nimmt die Wertung als
 Eingabe; es entscheidet nicht, ob ein Einsatz einem Einzelnen oder der Allgemeinheit dient. Ist das offen, bleibt das Ergebnis offen.
 
@@ -33,9 +36,9 @@ und in den Entscheidungstexten. Keine Entscheidung zu § 13 Bgld. RettungsG 2024
 
 ## Befunde
 
-* **Schweigen ist nicht „nein“** (`kein_nutzen_nicht_nein`): Gibt es weder eine besondere Regelung noch einen Begünstigten, sagt § 13
-  niemandem die Kosten zu. Das Ergebnis ist „nicht geregelt“, nie „kostenfrei“.
-* **Eine besondere Regelung geht vor** (`besondere_regel_vorrang`): Besteht eine besondere gesetzliche Bestimmung oder eine
+* **Schweigen ist nicht ‚nein‘:** Ist die Person nicht begünstigt, legt § 13 ihr keine Kosten auf; das Modell sagt
+  ‚nicht geregelt‘, nie ‚kostenfrei‘.
+* **Eine besondere Regelung geht vor:** Besteht eine besondere gesetzliche Bestimmung oder eine
   Vereinbarung, greift § 13 nicht; die Ersatzpflicht richtet sich nach ihr.
 * **Keine Ausnahme vom Ersatz** (Befund, nicht als Satz): Anders als in Salzburg (§ 4a Abs 2) und Vorarlberg (§ 8 Abs 4) sieht § 13
   kein Absehen aus Billigkeit und keinen Ausschluss bei fehlendem Verschulden vor. Das Modell führt daher keine solche Wertung.
@@ -49,6 +52,8 @@ und in den Entscheidungstexten. Keine Entscheidung zu § 13 Bgld. RettungsG 2024
 * **Entschädigung und Frist nach § 16 Abs 3 bis 5**: Für beigestellte Sachen, das Betreten von Grund und Baulichkeiten verlangt das
   Gesetz eine angemessene Entschädigung; der Anspruch gegenüber der Gemeinde ist bei sonstigem Verlust binnen vier Wochen schriftlich
   geltend zu machen. Das ist keine Kostenregel im Sinn des § 13 und ist nicht modelliert.
+* Die Bereitstellung bei Veranstaltungen ‚auf Kosten des Veranstalters‘ (§ 3 Abs 1 Z 3); wo sie greift, ist sie als besondere
+  Regelung einzugeben (`besondereRegelung`).
 * Die Pflicht der Rettungsorganisationen selbst und die Hilfeleistungspflicht (§§ 15, 16 Abs 1 und 2).
 * Der Rettungsbeitrag nach § 12 (jährlicher Beitrag von Gemeinden und Land an die Rettungsorganisationen, Höhe durch Verordnung der
   Landesregierung). Er ist kein Einzelkostenersatz, sondern eine Finanzierung.
@@ -56,7 +61,7 @@ und in den Entscheidungstexten. Keine Entscheidung zu § 13 Bgld. RettungsG 2024
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 13 Bgld. RettungsG 2024 (Kostenersatz beim Begünstigten, besondere Regelungen gehen vor, Geltungsbeginn 1. 7. 2024) | `kein_nutzen_nicht_nein`, `besondere_regel_vorrang`, `ergebnisAm`
+-- Modultabelle: § 13 Bgld. RettungsG 2024 (Kostenersatz beim Begünstigten, besondere Regelungen gehen vor, Geltungsbeginn 1. 7. 2024) | `kein_nutzen_nicht_nein`, `besondere_regel_vorrang` (beide liest die Definition ab)
 
 namespace AustrianLawLean.BgldRDG.Kosten
 
@@ -93,13 +98,14 @@ def Lage.ergebnis (l : Lage) : Ergebnis :=
     | .nein => .nichtGeregelt
     | .offen => .offen
 
-/-- Gibt es eine besondere Regelung, greift § 13 nicht, unabhängig vom Begünstigten. -/
+/-- Gibt es eine besondere Regelung, greift § 13 nicht, unabhängig vom Begünstigten (ausgewiesen: liest die Definition ab). -/
 theorem besondere_regel_vorrang (l : Lage) (h : l.besondereRegelung = true) :
     l.ergebnis = .besondereRegelung := by
   unfold Lage.ergebnis
   simp [h]
 
-/-- Ohne besondere Regelung und ohne Begünstigten gibt es keine Kostenpflicht; das Modell sagt „nicht geregelt“, nie „nein“. -/
+/-- Ohne besondere Regelung legt § 13 einer nicht begünstigten Person keine Kosten auf; das Modell sagt ‚nicht geregelt‘
+(ausgewiesen: liest die Definition ab). -/
 theorem kein_nutzen_nicht_nein (l : Lage) (h1 : l.besondereRegelung = false) (h2 : l.zuGunsten = .nein) :
     l.ergebnis = .nichtGeregelt := by
   unfold Lage.ergebnis

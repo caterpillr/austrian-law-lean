@@ -59,6 +59,9 @@ Fall.
   nach dem VStG; die Zusammenrechnung mehrerer Übertretungen (§ 22 VStG).
 * Ob eine Pflicht im Einzelfall verletzt ist (`Eingabe` des Aufrufers).
 
+**Annahme zu allen Ergebnissen ‚strafbar‘:** Die Tat bildet nicht den Tatbestand einer gerichtlich strafbaren Handlung; sonst
+geht die gerichtliche Strafbarkeit vor (§ 22 Abs 1 VStG).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -145,18 +148,18 @@ def ahndung : Taeter → Pflicht → Ahndung
 def ahndungAm (t : Taeter) (p : Pflicht) (stichtag : Datum) : Option Ahndung :=
   if Datum.le fassungAb stichtag then some (ahndung t p) else none
 
-/-- **Satz (§ 57 Abs 1):** § 8 Abs 5, 8 und 9 und § 10 Abs 3 sind in keiner Rolle mit einer Litera bewehrt. -/
+/-- **Satz (§ 57 Abs 1):** § 8 Abs 5, 8 und 9 und § 10 Abs 3 sind in keiner Rolle mit einer Litera bewehrt. (Ausgewiesen: liest die Definition ab.) -/
 theorem rettung_und_betriebsordnung_nicht_im_katalog (t : Taeter) :
     ahndung t .p8a5 = .nichtImKatalog ∧ ahndung t .p8a8 = .nichtImKatalog ∧ ahndung t .p8a9 = .nichtImKatalog ∧
     ahndung t .p10a3 = .nichtImKatalog := by
   cases t <;> exact ⟨rfl, rfl, rfl, rfl⟩
 
-/-- **Satz (§ 2 Abs 2 iVm § 57 Abs 1 lit j):** Für die Vereinslehrkraft ist von den sinngemäß geltenden Pflichten nur § 9 Abs 5 bewehrt. -/
+/-- **Satz (§ 2 Abs 2 iVm § 57 Abs 1 lit j):** Für die Vereinslehrkraft ist von den sinngemäß geltenden Pflichten nur § 9 Abs 5 bewehrt. (Ausgewiesen: liest die Definition ab.) -/
 theorem verein_nur_sorgfalt :
     ahndung .vereinslehrkraft .p9a5 = .strafbar .j ∧ ahndung .vereinslehrkraft .p9a6 = .nichtImKatalog ∧
     ahndung .vereinslehrkraft .p8a4 = .nichtImKatalog := ⟨rfl, rfl, rfl⟩
 
-/-- **Satz (§ 9 Abs 6 iVm § 10 Abs 2, offen):** Bei der Lehrkraft nicht im Katalog, bei der Kinderbetreuung offen. -/
+/-- **Satz (§ 9 Abs 6 iVm § 10 Abs 2, offen):** Bei der Lehrkraft nicht im Katalog, bei der Kinderbetreuung offen. (Ausgewiesen: liest die Definition ab.) -/
 theorem kinderbetreuung_hilfe_offen :
     ahndung .lehrkraft .p9a6 = .nichtImKatalog ∧ ahndung .kinderbetreuung .p9a6 = .offen := ⟨rfl, rfl⟩
 
@@ -205,7 +208,10 @@ inductive Befugnis where
     Betrieb fortführen darf (§ 11 Abs 2) oder im Ausflugsverkehr das Wort führen muss (§ 4b Abs 3), erfüllt ihn nicht, obwohl lit b nur den
     Inhaber einer Bewilligung ausnimmt. Die Schreibweise ‚Skischule‘ nennt lit b nicht: offen (siehe Rechtsprechung). -/
 def bezeichnung (b : Bezeichnung) (imGeschaeftsverkehr : Bool) (befugnis : Befugnis) : Wertung :=
-  if befugnis != .keine || !imGeschaeftsverkehr then .nein
+  if !imGeschaeftsverkehr then .nein
+  -- § 4b Abs 3 gibt der auswärtigen Schischule im Ausflugsverkehr nur das Wort ‚Schischule‘, nicht ‚Tiroler Schischule‘.
+  else if befugnis == .ausflugMitSchischule && b == .tirolerSchischule then .ja
+  else if befugnis != .keine then .nein
   else match b with
     | .schischule | .tirolerSchischule => .ja
     | .skischule => .offen
@@ -216,14 +222,18 @@ def bezeichnungAm (b : Bezeichnung) (imGeschaeftsverkehr : Bool) (befugnis : Bef
   if Datum.le fassungAb stichtag then some (bezeichnung b imGeschaeftsverkehr befugnis) else none
 
 /-- **Satz (lit b):** Mit Befugnis oder außerhalb des Geschäftsverkehrs nie. -/
-theorem befugt_oder_privat_nie (b : Bezeichnung) (g : Bool) (x : Befugnis) (h : x ≠ .keine) :
+theorem befugt_oder_privat_nie (b : Bezeichnung) (g : Bool) (x : Befugnis) (h : x ≠ .keine) (h' : x ≠ .ausflugMitSchischule) :
     bezeichnung b g x = .nein ∧ bezeichnung b false .keine = .nein := by
   cases b <;> cases g <;> cases x <;> simp_all [bezeichnung]
 
-example : bezeichnung .schischule true .fortbetrieb = .nein := (befugt_oder_privat_nie _ _ _ (by decide)).1
+example : bezeichnung .schischule true .fortbetrieb = .nein := (befugt_oder_privat_nie _ _ _ (by decide) (by decide)).1
 
-/-- **Satz (lit b):** ‚Skischule‘ ohne Befugnis im Geschäftsverkehr bleibt offen, ‚Schischule‘ erfüllt den Tatbestand. -/
+/-- **Satz (lit b):** ‚Skischule‘ ohne Befugnis im Geschäftsverkehr bleibt offen, ‚Schischule‘ erfüllt den Tatbestand. (Ausgewiesen: liest die Definition ab.) -/
 theorem skischule_offen : bezeichnung .skischule true .keine = .offen ∧ bezeichnung .schischule true .keine = .ja := ⟨rfl, rfl⟩
+
+/-- Eine auswärtige Schischule im Ausflugsverkehr darf sich nicht ‚Tiroler Schischule‘ nennen (§ 4b Abs 3). -/
+theorem ausflug_nicht_tiroler : bezeichnung .tirolerSchischule true .ausflugMitSchischule = .ja ∧
+    bezeichnung .schischule true .ausflugMitSchischule = .nein := ⟨rfl, rfl⟩
 
 /-! ## Titel und Abzeichen (§ 57 Abs 1 lit h) -/
 
@@ -232,7 +242,8 @@ theorem skischule_offen : bezeichnung .skischule true .keine = .offen ∧ bezeic
 def titelfuehrungAm (liste : List Titel.Abschluss) (t : Titel.Titel) (stichtag : Datum) : Option Wertung :=
   (Titel.darfTitelAm liste t stichtag).map Wertung.nicht
 
-/-- **Satz (lit h):** Ohne jede Prüfung ist jedes Führen tatbestandsmäßig. -/
+/-- **Satz (lit h):** (Die nach § 4b Abs 3 im Ausflugsverkehr erlaubte Berufsbezeichnung des Herkunftslandes prüft die Funktion
+    nicht.) Ohne jede Prüfung ist jedes Führen tatbestandsmäßig. -/
 theorem titel_ohne_pruefung (t : Titel.Titel) : titelfuehrungAm [] t ⟨2026, 12, 1⟩ = some .ja := by
   cases t <;> decide
 

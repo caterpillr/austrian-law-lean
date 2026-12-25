@@ -125,7 +125,7 @@ def pruefungenVorhanden (u : Umfang) (n : Nachweise) : Bool :=
     | .snowboard => n.diplomschilehrer.isSome && n.diplomschilehrerImSnowboard && n.schifuehrer.isSome && n.schifuehrerImSnowboard
     | .langlauf => n.diplomlanglauflehrer.isSome
 
-/-- § 5 Abs 6a bis 6c: Ist die fachliche Befähigung bei Einbringung am `stichtag` nachgewiesen? Unter 25 Wochen nein (Abs 6c ändert nur Prüfungen
+/-- § 5 Abs 6a bis 6c: Ist die fachliche Befähigung bei Einbringung am `stichtag` nachgewiesen? Annahme: ohne anerkannte EU-Befähigung (nach Abs 6 Satz 3 entfiele sonst das Tätigkeitserfordernis). Unter 25 Wochen nein (Abs 6c ändert nur Prüfungen
     und Fortbildungen); sonst mit einer Verordnung nach Abs 6c offen; sonst Prüfungen und, wo nötig, die Fortbildung. -/
 def befaehigt (u : Umfang) (n : Nachweise) (stichtag : Datum) : Wertung :=
   if n.wochen < 25 then .nein
@@ -188,7 +188,7 @@ structure Name where
   hinweisUmfang : Bool
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 9 Satz 1 und 3: Entspricht der Name (`fall3a`: nur der Inhaber unterrichtet; `sparte`: Spartenschischule)? **Lesart:** Die
+/-- § 5 Abs 9 Satz 1 und 3: Entspricht der Name in seinen Bestandteilen (die Verwechslungsgefahr nach Abs 9 Satz 2 prüft die Funktion nicht; `fall3a`: nur der Inhaber unterrichtet; `sparte`: Spartenschischule)? **Lesart:** Die
     Ausnahme des § 5 Abs 3a betrifft die Ortsbezeichnung, nicht die Worte ‚Tiroler Schischule‘; für einen Namen im Fall des § 5 Abs 3a ohne
     diese Worte ist das Ergebnis `offen`, weil auch die Gegenlesart vertretbar ist. -/
 def nameEntspricht (n : Name) (fall3a sparte : Bool) : Wertung :=

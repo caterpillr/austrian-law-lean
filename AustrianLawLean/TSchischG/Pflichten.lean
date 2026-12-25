@@ -59,7 +59,7 @@ in einem anderen Gebiet zu beurteilen. Für eine persönliche Buchung im eigenen
 
 ## Befunde
 
-* **Online buchen geht von überall (`online_buchung_ueberall`):** Die elektronische Buchung durch den Gast selbst ist nach dem LVwG nicht
+* **Online buchen geht nach LVwG Tirol von überall (`online_buchung_ueberall`):** Die elektronische Buchung durch den Gast selbst ist nach dem LVwG nicht
   ortsgebunden; persönlich außerhalb des eigenen Schischulgebietes ist die Aufnahme unzulässig (`persoenlich_ausserhalb_gebiet`).
 * **Die Jahresmeldung läuft wegen des Wochenendes später ab (`jahresmeldung_2027_wochenende`):** Der 31. Jänner 2027 ist ein Sonntag; im
   Modell ist die Meldung noch am 1. Februar 2027 rechtzeitig (**Lesart**, Art 5 EuFrÜb).
@@ -117,12 +117,12 @@ def aufnahmeZulaessig : Buchung → Wertung
 def aufnahmeZulaessigAm (b : Buchung) (stichtag : Datum) : Option Wertung :=
   if Datum.le fassung8Ab stichtag then some (aufnahmeZulaessig b) else none
 
-/-- **Satz (§ 8 Abs 2, LVwG, Anwendung):** Die elektronische Buchung ist zulässig, ab der angewandten Fassung an jedem Tag. -/
+/-- **Satz (§ 8 Abs 2, LVwG, Anwendung):** Die elektronische Buchung ist zulässig, ab der angewandten Fassung an jedem Tag. (Ausgewiesen: liest die Definition ab.) -/
 theorem online_buchung_ueberall (d : Datum) (h : Datum.le fassung8Ab d = true) :
     aufnahmeZulaessigAm .elektronisch d = some .ja := by
   simp [aufnahmeZulaessigAm, h, aufnahmeZulaessig]
 
-/-- **Satz (§ 8 Abs 2 Satz 1, Wortlaut):** Persönlich außerhalb des Schischulgebietes: nein. -/
+/-- **Satz (§ 8 Abs 2 Satz 1, Wortlaut):** Persönlich außerhalb des Schischulgebietes: nein. (Ausgewiesen: liest die Definition ab.) -/
 theorem persoenlich_ausserhalb_gebiet : aufnahmeZulaessig .persoenlichAusserhalb = .nein := rfl
 
 /-- **Ausgewiesen (Spannung):** Persönlich im Gebiet, aber nicht im Büro: offen. -/

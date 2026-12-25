@@ -16,15 +16,16 @@ namespace AustrianLawLean.Fragen.Rettungsdienst4
 
 open AustrianLawLean.BgldRDG
 
-/-- Muss ich die Kosten eines Rettungseinsatzes zahlen, wenn ich selbst gestürzt bin und Hilfe gebraucht habe?
-    Ja: Ohne besondere Regelung trägt der Begünstigte die Kosten (§ 13 Bgld. RettungsG 2024). -/
+/-- Muss ich im Burgenland die Kosten eines Rettungseinsatzes zahlen, wenn ich selbst gestürzt bin und Hilfe gebraucht habe?
+    Ja, wenn kein anderes Gesetz und keine Vereinbarung den Ersatz regelt: Dann trägt die Person, zu deren Gunsten der Einsatz
+    erfolgt ist, die Kosten (§ 13 Bgld. RettungsG 2024). -/
 example : Kosten.ergebnisAm ⟨2025, 3, 1⟩ (Kosten.Lage.mk false .ja) = .kostenpflichtig := rfl
 
-/-- Muss ich zahlen, wenn der Einsatz nur der Allgemeinheit diente und niemand einzeln begünstigt war?
-    Offen: § 13 nennt dann keinen Zahlungspflichtigen; ob jemand begünstigt ist, ist hier offen. Das Modell sagt „offen“, nicht „nein“. -/
+/-- Muss ich im Burgenland zahlen, wenn unklar ist, ob der Rettungseinsatz zu meinen Gunsten erfolgt ist?
+    Offen: § 13 verpflichtet nur die Person, zu deren Gunsten der Einsatz erfolgt ist, und das steht hier nicht fest. -/
 example : Kosten.ergebnisAm ⟨2025, 3, 1⟩ (Kosten.Lage.mk false .offen) = .offen := rfl
 
-/-- Darf die Behörde für eine Behinderung des Rettungseinsatzes mit 3 000 Euro bestrafen?
+/-- Darf im Burgenland die Behörde für eine Behinderung des Rettungseinsatzes mit 3 000 Euro bestrafen?
     Nein: Der Höchstbetrag nach § 20 Abs 2 ist 2 200 Euro, wenn die Tat nicht gerichtlich strafbar ist. -/
 example : (Strafen.mkTat .einsatzBehindert .ja .nein ⟨2025, 3, 1⟩).ergebnis = .verwaltungsuebertretung 2200 := rfl
 

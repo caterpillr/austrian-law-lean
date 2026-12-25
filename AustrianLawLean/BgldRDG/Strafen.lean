@@ -71,9 +71,9 @@ def inkrafttreten : Datum := ⟨2024, 7, 1⟩
 
 /-- Der Tatbestand des § 20 Abs 1 Z 1 bis 5 Bgld. RettungsG 2024. -/
 inductive Tatbestand
-  /-- § 20 Abs 1 Z 1: den Einsatz behindert oder vereitelt (§ 16 Abs 2). -/
+  /-- § 20 Abs 1 Z 1: den Einsatz des örtlichen oder überörtlichen Rettungsdienstes behindert oder vereitelt (§ 16 Abs 2). -/
   | einsatzBehindert
-  /-- § 20 Abs 1 Z 2: die Hilfe missbräuchlich oder mutwillig in Anspruch genommen. -/
+  /-- § 20 Abs 1 Z 2: die Hilfe des örtlichen oder überörtlichen Rettungsdienstes missbräuchlich oder mutwillig in Anspruch genommen. -/
   | hilfeMissbraeuchlich
   /-- § 20 Abs 1 Z 3: die Hilfeleistungs- oder Verständigungspflicht des § 15 verletzt. -/
   | hilfeleistungspflicht
@@ -123,7 +123,7 @@ def Tat.ergebnis (t : Tat) : Ergebnis :=
     | .ja, .nein => .verwaltungsuebertretung hoechststrafe
     | _, _ => .offen
 
-/-- Gerichtlich strafbar geht vor: Ist die Tat nach dem Inkrafttreten gerichtlich strafbar, gibt es keine Verwaltungsübertretung
+/-- (Ausgewiesen: liest die Definition ab.) Gerichtlich strafbar geht vor: Ist die Tat nach dem Inkrafttreten gerichtlich strafbar, gibt es keine Verwaltungsübertretung
     dieses Gesetzes. -/
 theorem gericht_geht_vor_bgld_rettung (t : Tat) (h : t.gerichtlichStrafbar = .ja) (hd : Datum.lt t.tatdatum inkrafttreten = false) :
     ∀ h', t.ergebnis ≠ .verwaltungsuebertretung h' := by
@@ -133,7 +133,7 @@ theorem gericht_geht_vor_bgld_rettung (t : Tat) (h : t.gerichtlichStrafbar = .ja
   generalize t.erfuellt = e at hEq
   cases e <;> simp at hEq
 
-/-- Vor dem Inkrafttreten: „nicht geregelt“, unabhängig von den Merkmalen (§ 21 Abs 1). -/
+/-- (Ausgewiesen: liest die Definition ab.) Vor dem Inkrafttreten: ‚nicht geregelt‘, unabhängig von den Merkmalen (§ 21 Abs 1). -/
 theorem nichtGeregelt_vor_inkrafttreten (t : Tat) (hd : Datum.lt t.tatdatum inkrafttreten = true) :
     t.ergebnis = .nichtGeregelt := by
   unfold Tat.ergebnis
