@@ -1697,9 +1697,15 @@
 | [`GemVBG/Vergleich.lean`](AustrianLawLean/GemVBG/Vergleich.lean) | Vergleich der Kündigungsfristen, Probezeit und Begründungsschwelle der Gemeinde-Vertragsbedienstetengesetze Salzburg, Tirol und Steiermark | `probezeit_unterschied_beispiel`, `befristung_unterschied_beispiel`, `begruendung_schwelle_beispiel` |
 | [`GenG/Genossenschaft.lean`](AustrianLawLean/GenG/Genossenschaft.lean) | §§ 1 bis 4, 24, 27, 33, 76 GenG, § 1 GenRevG, OGH RS0134481 | `nie_mehr_als_hoechstbetrag`, `ausschluss_nur_einlage`, `zweidrittel_strenger_als_einfach`, `ab_vierzig_arbeitnehmern_jaehrliche_revision` |
 | [`GewO/Ausnahmen3.lean`](AustrianLawLean/GewO/Ausnahmen3.lean) | §§ 3, 4, 34 GewO, VwGH Ra 2017/04/0056, 2006/04/0131 | `garage_grenze`, `arbeitgeber_vor`, `erfinder_ausnahmen` |
+| [`GewO/AusserHaus50.lean`](AustrianLawLean/GewO/AusserHaus50.lean) | §§ 50 bis 52, § 62 Abs 8 GewO | `versand_verboten`, `versand_aus_dem_ausland`, `alkoholautomat`, `linsen_im_automaten` |
 | [`GewO/Befaehigung17.lean`](AustrianLawLean/GewO/Befaehigung17.lean) | §§ 6, 7, 17–19, 23, 30, 31 GewO, VwGH 2002/04/0085, Ra 2024/04/0393 | `ein_merkmal_genuegt`, `industrie_ausnahmen`, `drei_Jahre_zaehlen_nicht_zusammen`, `kern_geht_vor` |
+| [`GewO/Bestellungen54.lean`](AustrianLawLean/GewO/Bestellungen54.lean) | §§ 54, 57 bis 59, 61, 62, 62a GewO | `verbotene_warengruppen`, `werbeveranstaltung_verboten`, `verbotene_darf_nie`, `bestellung_werbeveranstaltung`, `werbeveranstaltung_vier_wochen`, `keine_untersagung` |
+| [`GewO/Betriebsstaetten46.lean`](AustrianLawLean/GewO/Betriebsstaetten46.lean) | §§ 46 bis 48 GewO | `anzeige_am_tag`, `abholstation_keine_anzeige`, `automat_keine_anzeige`, `erloschen_ab_einlangen`, `befreiung_mit_eignung` |
+| [`GewO/Bezeichnung63.lean`](AustrianLawLean/GewO/Bezeichnung63.lean) | §§ 63, 64, 66 bis 68 GewO | `website_name_und_standort`, `nur_kontakt`, `wappen_ohne_auszeichnung`, `recht_bleibt_beim_wechsel` |
 | [`GewO/Erloeschen80.lean`](AustrianLawLean/GewO/Erloeschen80.lean) | §§ 80, 83 GewO | `neue_siebenjahresfrist`, `alte_frist_abgelaufen`, `auflassung_erst_rechtskraft` |
+| [`GewO/Feilbieten53.lean`](AustrianLawLean/GewO/Feilbieten53.lean) | §§ 53, 53a GewO | `ohne_grundlage`, `landwirt_mehr_waren`, `bewilligung_faelle`, `grundlage_je_anbieter` |
 | [`GewO/Fortbetrieb41.lean`](AustrianLawLean/GewO/Fortbetrieb41.lean) | § 41 GewO, VwGH Ra 2020/04/0075 | `nur_die_genannten`, `nicht_zweimal_an_den_ehegatten`, `nachsicht_nur_ungefaehrlich` |
+| [`GewO/FortbetriebDauer42.lean`](AustrianLawLean/GewO/FortbetriebDauer42.lean) | §§ 42 bis 45, 65 GewO | `fruehester_entscheidet`, `kein_ueberlapp`, `verzicht_wochenende`, `verzicht_der_masse_nur_verwalter`, `kind_bis_24`, `zwangspaechter_nicht_genannt` |
 | [`GewO/Gastgarten76a.lean`](AustrianLawLean/GewO/Gastgarten76a.lean) | § 76a GewO, VwGH Ra 2014/04/0005 | `strassengarten_bis_23`, `plaetze_grenze`, `ohne_voraussetzungen_keine_erlaubnis` |
 | [`GewO/Genehmigung77.lean`](AustrianLawLean/GewO/Genehmigung77.lean) | §§ 77, 78 GewO | `drei_jahre_ab_zustellung`, `feinstaub_35_36`, `gefaehrdung_und_belaestigung` |
 | [`GewO/Genehmigungspflicht74.lean`](AustrianLawLean/GewO/Genehmigungspflicht74.lean) | §§ 74, 75, 76, 76b, 80a, 81 Abs 1 bis 4 GewO | `eignung_genuegt`, `gast_kein_nachbar`, `hotel_fuer_gaeste`, `wertminderung_keine_gefaehrdung`, `veranstaltung_laenger` |
@@ -1712,6 +1718,7 @@
 | [`GewO/Nachtraeglich79.lean`](AustrianLawLean/GewO/Nachtraeglich79.lean) | §§ 79, 79a, 79b, 79c, 79d GewO | `zugezogene_nur_gefahr`, `zugezogene_kein_antrag`, `uebernahme_fuenf_statt_drei`, `zusammen_hoechstens_fuenf` |
 | [`GewO/Nebenrechte32.lean`](AustrianLawLean/GewO/Nebenrechte32.lean) | §§ 29, 32, 33 GewO, VwGH Ra 2024/04/0418, Ra 2023/04/0257 | `grenzen_einschliesslich`, `beauftragung_bis_abnahme`, `vermittlung_erst_registriert`, `pruefen_nur` |
 | [`GewO/Pruefung82b.lean`](AustrianLawLean/GewO/Pruefung82b.lean) | §§ 82, 82b, 82c, 84 GewO | `sechs_oder_fuenf`, `register_befreit`, `uebermittelt_statt_vor_ort` |
+| [`GewO/Schutz69.lean`](AustrianLawLean/GewO/Schutz69.lean) | §§ 69 bis 71b GewO | `fachkraft_pflicht`, `maschine_ohne_erklaerung`, `behoerde_nur_ohne_verordnung` |
 | [`GewO/Uebergang11.lean`](AustrianLawLean/GewO/Uebergang11.lean) | § 11 GewO, VwGH 2003/04/0138, Ra 2020/03/0040 | `umgruendung_braucht_voraussetzungen`, `anzeige_nach_sechs_monaten`, `paragraf95_antrag_rettet`, `fortsetzung` |
 | [`GewO/Voraussetzungen8.lean`](AustrianLawLean/GewO/Voraussetzungen8.lean) | §§ 8, 9, 12, 14, 15 GewO, VwGH Ra 2021/04/0145 | `erbe_unter_24`, `sechs_monate_ohne_geschaeftsfuehrer`, `ketten_weg`, `auslaender_offen` |
 | [`GGG/Akteneinsicht.lean`](AustrianLawLean/GGG/Akteneinsicht.lean) | § 29a GGG | `ggg29a_akteneinsicht` |

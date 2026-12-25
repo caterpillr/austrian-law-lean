@@ -45,7 +45,7 @@ Abfrage (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §41‘ 19 Treffer, 
 
 ## Nicht modelliert
 
-* Entstehen und Enden des Fortbetriebs (§§ 42 ff) und die persönlichen Voraussetzungen selbst (Eingabe).
+* Die persönlichen Voraussetzungen selbst (Eingabe). Entstehen und Enden des Fortbetriebs (§§ 42 ff) stehen in `GewO.FortbetriebDauer42`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

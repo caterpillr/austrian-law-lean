@@ -2134,9 +2134,15 @@ import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.GewO.Ausnahmen3
+import AustrianLawLean.GewO.AusserHaus50
 import AustrianLawLean.GewO.Befaehigung17
+import AustrianLawLean.GewO.Bestellungen54
+import AustrianLawLean.GewO.Betriebsstaetten46
+import AustrianLawLean.GewO.Bezeichnung63
 import AustrianLawLean.GewO.Erloeschen80
+import AustrianLawLean.GewO.Feilbieten53
 import AustrianLawLean.GewO.Fortbetrieb41
+import AustrianLawLean.GewO.FortbetriebDauer42
 import AustrianLawLean.GewO.Gastgarten76a
 import AustrianLawLean.GewO.Genehmigung77
 import AustrianLawLean.GewO.Genehmigungspflicht74
@@ -2149,6 +2155,7 @@ import AustrianLawLean.GewO.Nachsicht26
 import AustrianLawLean.GewO.Nachtraeglich79
 import AustrianLawLean.GewO.Nebenrechte32
 import AustrianLawLean.GewO.Pruefung82b
+import AustrianLawLean.GewO.Schutz69
 import AustrianLawLean.GewO.Uebergang11
 import AustrianLawLean.GewO.Voraussetzungen8
 import AustrianLawLean.GGG.Akteneinsicht
