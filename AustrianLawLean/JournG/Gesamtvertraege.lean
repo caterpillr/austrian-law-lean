@@ -50,7 +50,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Funktionen ohne Tag** (`abschlussWirksam`, `gesetzlicheVertretungBefugt`, `sondervereinbarungZulaessigNach17`,
   `erloeschenstag`, `kostenanteil`) gelten für die Fassung seit 1. September 1999.
 * **§ 19 Abs 3 nach Betriebsübergang:** Der Dritte nach § 18 Abs 2 wird wie ein vertragsangehöriges Unternehmen behandelt
-  (**Lesart**: Der Gesamtvertrag „erstreckt sich auch auf diesen“).
+  (**Lesart**: Der Gesamtvertrag „erstreckt sich der Gesamtvertrag auch auf diesen“).
 * **Zeitraum:** Die Fassung gilt seit 1. September 1999. Die Funktionen mit Tagen beantworten erst Tage ab diesem Datum (vorher
   `none` oder `offen`); die Fristrechnung (§ 22 Abs 5) zählt Tage erst ab dem 1. Jänner 2000.
 * **§ 18 Abs 1:** Wer bei Abschluss Mitglied war oder später Mitglied wird, ist erfasst. Zum Austritt sagt der Text nichts, das
