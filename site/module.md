@@ -3338,7 +3338,7 @@
 | [`StiftEG/Eingangssteuer.lean`](AustrianLawLean/StiftEG/Eingangssteuer.lean) | §§ 1, 2, 3, 5 StiftEG (3,5 vH, 25 vH bei Mangel; Grundstücke frei), VwGH 2012/17/0055 | `grundstueck_keine_stiftungseingangssteuer`, `erhoeht_siebenfach`, `schulden_mindern`, `steuer_hoechstens_ein_viertel` |
 | [`StiftEG/Fassungen.lean`](AustrianLawLean/StiftEG/Fassungen.lean) | StiftEG §§ 1, 2, 5 in den Fassungen seit 1. 8. 2008 (2,5 vH, Grundstückszuschlag bis 2011, 3,5 vH ab 2026) | `erhoeht_zehnfach`, `satz_springt_2026`, `vor_august_2008_kein_stiftEG`, `grundstueck_bis_2011`, `grundstueck_ab_2012`, `satz_2026_wie_modell` |
 | [`StKAG/Betrieb.lean`](AustrianLawLean/StKAG/Betrieb.lean) | §§ 16, 67, 87 und 115 StKAG (Erlöschen der Errichtungsbewilligung, Aufnahme, Strafrahmen) | `antrag_alt_neu` |
-| [`StKAG/Gebuehren.lean`](AustrianLawLean/StKAG/Gebuehren.lean) | §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `dritte_nicht_gebunden` |
+| [`StKAG/Gebuehren.lean`](AustrianLawLean/StKAG/Gebuehren.lean) | §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `einspruch_grenze_stmk` |
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
 | [`StKAG/Patient.lean`](AustrianLawLean/StKAG/Patient.lean) | §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg` |
 | [`StKJHG/Auskunft.lean`](AustrianLawLean/StKJHG/Auskunft.lean) | §§ 10, 12, 36 Abs 6 StKJHG | `stkjhg_volljaehrig_ohne_zumutbarkeit` |

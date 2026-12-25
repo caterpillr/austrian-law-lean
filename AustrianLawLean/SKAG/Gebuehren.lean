@@ -41,10 +41,11 @@ kein Beweis, dass es keine gibt.
 
 ## Befunde
 
-* **Ein Zuschuss genügt (`teilweise_nicht_selbst`):** Schon wenn der SAGES, ein Sozialversicherungsträger oder eine Körperschaft
+* **Ein Zuschuss genügt** (aus dem Wortlaut, im Modell als Eingabe geführt): Schon wenn der SAGES, ein Sozialversicherungsträger oder eine Körperschaft
   öffentlichen Rechtes ‚teilweise‘ aufkommt, greift die Zahlungspflicht nach § 65 Abs 1 nicht; § 65 sagt dann nichts über den Rest.
 * **Verzugszinsen erst nach sechs Wochen, und nur als Befugnis (`verzugszinsen_grenze_sbg`):** Salzburg sagt ‚können‘, die Steiermark
-  in § 85 Abs 1 StKAG ‚sind zu verrechnen‘ (siehe `StKAG/Gebuehren.lean`).
+  in § 85 Abs 1 StKAG ‚sind zu verrechnen‘ (siehe `StKAG/Gebuehren.lean`). Den Unterschied zwischen
+  Befugnis und Pflicht tragen nur die Funktionsnamen und der Wortlaut; der Satz prüft den Grenztag.
 
 **Annahmen (Lesarten):** (1) Die zwei Wochen laufen ab dem Tag der Übermittlung; der Tag selbst zählt nicht (§ 902 Abs 1 ABGB).
 Ob das Ende auf einen Samstag, Sonntag oder Feiertag verschoben wird, sagt § 66 nicht; `rahmen` wählt die Regel, `none` lässt
@@ -63,7 +64,7 @@ Teilbeträge in berücksichtigungswürdigen Fällen (§ 66 Abs 2), die Geltendma
 
 @nicht-modelliert 20000045/p65/abs3: Kostentragung bei Hilfsbedürftigkeit nach Fürsorgerecht.
 @nicht-modelliert 20000045/p65/abs4: Verbot anderer Entgelte, Höhe der Entgelte nicht Gegenstand.
-@nicht-modelliert 20000045/p66/abs2: längere Zahlungsfrist in berücksichtigungswürdigen Fällen, Ermessen; `bezahltRechtzeitig` rechnet nur die zweiwöchige Frist.
+@nicht-modelliert 20000045/p66/abs2: längere Zahlungsfrist in berücksichtigungswürdigen Fällen, Ermessen; `bezahltInRegelfrist` rechnet nur die zweiwöchige Frist, wie der Name sagt.
 @nicht-modelliert 20000045/p67/abs2: Geltendmachung im Gerichtsweg als Grundregel, Zuständigkeit.
 @nicht-modelliert 20000045/p67/abs5: Stellung der Rechnung hinsichtlich des Arzthonorars.
 -/
@@ -89,21 +90,24 @@ inductive Zahler where
   deriving DecidableEq, Repr
 
 /-- § 65 Abs 1 und 2. `traegerKommtAuf`: SAGES, Sozialversicherungsträger oder Körperschaft öffentlichen Rechts, ganz oder teilweise;
-`andereVerpflichtet`: Unterhaltspflichtige, vertraglich Verpflichtete, Verlassenschaft oder Konkursmasse.
+`andereVerpflichtet`: Unterhaltspflichtige, vertraglich Verpflichtete, Verlassenschaft oder Konkursmasse; `hilfsbeduerftig`: bei
+Hilfsbedürftigkeit kann die Fürsorge die Gebühren tragen (§ 65 Abs 3, nicht modelliert), dann `offen`.
 @key 20000045/p65/abs1
 @key 20000045/p65/abs2 -/
-def zahler (stichtag : Datum) (traegerKommtAuf andereVerpflichtet : Bool) : Zahler :=
+def zahler (stichtag : Datum) (traegerKommtAuf andereVerpflichtet : Bool) (hilfsbeduerftig : Wertung) : Zahler :=
   if Datum.lt stichtag ⟨2005, 1, 1⟩ then .offen
   else if traegerKommtAuf then .nichtNachAbs1
+  else if hilfsbeduerftig != .nein then .offen
   else if andereVerpflichtet then .anderePerson else .patient
 
-theorem teilweise_nicht_selbst (s : Datum) (h : Datum.lt s ⟨2005, 1, 1⟩ = false) (a : Bool) :
-    zahler s true a = .nichtNachAbs1 := by
+/-- Ausgewiesen: folgt unmittelbar aus der Eingabe. -/
+theorem teilweise_nicht_selbst (s : Datum) (h : Datum.lt s ⟨2005, 1, 1⟩ = false) (a : Bool) (w : Wertung) :
+    zahler s true a w = .nichtNachAbs1 := by
   simp [zahler, h]
 
 theorem zahler_faelle :
-    zahler ⟨2026, 1, 7⟩ false false = .patient ∧ zahler ⟨2026, 1, 7⟩ false true = .anderePerson ∧
-      zahler ⟨2004, 12, 31⟩ false false = .offen := by
+    zahler ⟨2026, 1, 7⟩ false false .nein = .patient ∧ zahler ⟨2026, 1, 7⟩ false true .nein = .anderePerson ∧
+      zahler ⟨2026, 1, 7⟩ false false .offen = .offen ∧ zahler ⟨2004, 12, 31⟩ false false .nein = .offen := by
   decide +kernel
 
 /-! ## Fristen bis zu einer Handlung -/
@@ -129,25 +133,26 @@ theorem zwischenrechnung_grenze :
       zwischenrechnungZulaessig ⟨2004, 1, 7⟩ 30 = .offen := by
   decide +kernel
 
-/-- § 66 Abs 1 Satz 1: bezahlt am `tag`, noch innerhalb der zwei Wochen ab der Übermittlung?
+/-- § 66 Abs 1 Satz 1: bezahlt am `tag`, noch innerhalb der zwei Wochen ab der Übermittlung? Nur die Regelfrist: eine längere
+Frist oder Teilbeträge (§ 66 Abs 2) sind nicht berücksichtigt.
 @key 20000045/p66/abs1/satz1 -/
-def bezahltRechtzeitig (uebermittlung tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
+def bezahltInRegelfrist (uebermittlung tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
   if Datum.lt uebermittlung ⟨2005, 1, 1⟩ then .offen
   else handlungRechtzeitig (Datum.plusTage uebermittlung 14) tag rahmen k
 
 /-- Übermittelt am Montag, 4. Mai 2026: der 18. Mai ist rechtzeitig, der 19. nicht. -/
 theorem bezahlt_grenze :
-    bezahltRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ none argKalender = .ja ∧
-      bezahltRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ none argKalender = .nein := by
+    bezahltInRegelfrist ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ none argKalender = .ja ∧
+      bezahltInRegelfrist ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ none argKalender = .nein := by
   decide +kernel
 
 /-- Übermittelt am Samstag, 9. Mai 2026: das rechnerische Ende (23. Mai) ist ein Samstag, der 25. Mai der Pfingstmontag; der
 26. Mai ist ohne Rahmen `offen`, mit `keine` zu spät. -/
 theorem bezahlt_wochenende :
-    bezahltRechtzeitig ⟨2026, 5, 9⟩ ⟨2026, 5, 23⟩ none argKalender = .ja ∧
-      bezahltRechtzeitig ⟨2026, 5, 9⟩ ⟨2026, 5, 26⟩ none argKalender = .offen ∧
-      bezahltRechtzeitig ⟨2026, 5, 9⟩ ⟨2026, 5, 26⟩ (some .keine) argKalender = .nein ∧
-      bezahltRechtzeitig ⟨2026, 5, 9⟩ ⟨2026, 5, 27⟩ none argKalender = .nein := by
+    bezahltInRegelfrist ⟨2026, 5, 9⟩ ⟨2026, 5, 23⟩ none argKalender = .ja ∧
+      bezahltInRegelfrist ⟨2026, 5, 9⟩ ⟨2026, 5, 26⟩ none argKalender = .offen ∧
+      bezahltInRegelfrist ⟨2026, 5, 9⟩ ⟨2026, 5, 26⟩ (some .keine) argKalender = .nein ∧
+      bezahltInRegelfrist ⟨2026, 5, 9⟩ ⟨2026, 5, 27⟩ none argKalender = .nein := by
   decide +kernel
 
 /-! ## Verzugszinsen und Vollstreckung (§ 67) -/
@@ -191,7 +196,7 @@ theorem vollstreckung_faelle :
       vollstreckung ⟨2004, 1, 7⟩ true false = .offen := by
   decide +kernel
 
-example : zahler ⟨2026, 1, 7⟩ true true = .nichtNachAbs1 := teilweise_nicht_selbst ⟨2026, 1, 7⟩ (by decide +kernel) true
+example : zahler ⟨2026, 1, 7⟩ true true .nein = .nichtNachAbs1 := teilweise_nicht_selbst ⟨2026, 1, 7⟩ (by decide +kernel) true _
 example : vollstreckung ⟨2026, 1, 7⟩ true true = .einzustellen := bestritten_einstellen ⟨2026, 1, 7⟩ (by decide +kernel) true
 
 end AustrianLawLean.SKAG.Gebuehren

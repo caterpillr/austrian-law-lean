@@ -40,7 +40,8 @@ Treffer; die Aufnahme- und Strafnormen sind nicht eigens abgefragt).
 
 **Annahmen (Lesarten):** (1) ‚Unabweisbar‘ und ‚anstaltsbedürftig‘ sind Wertungen. (2) Wer auf Grund besonderer Vorschriften von einer Behörde eingewiesen wird, ist einem Unabweisbaren gleichzuhalten
 (§ 54 Abs 5); der Aufrufer gibt ihn als unabweisbar an. (3) Die Aufnahmepflicht für
-Sozialversicherte gilt nur für anstaltsbedürftige oder operationswillige Personen; die Beschränkung des § 54 Abs 2 Satz 1 geht vor.
+Sozialversicherte ist sicher nur für anstaltsbedürftige Personen; wer nur einen operativen Eingriff will, ‚kann‘ aufgenommen
+werden (§ 54 Abs 2 Satz 2), ob die Pflicht auch ihn erfasst, bleibt `offen`.
 
 ## Geltungsbeginn
 
@@ -57,7 +58,7 @@ das Nebeneinander von Geld- und Freiheitsstrafe (§ 93 Abs 3), die Anzeige bei W
 @nicht-modelliert 20000045/p54/abs4: Begriff der Unabweisbarkeit, geht als Wertung in `aufnahme` ein.
 @nicht-modelliert 20000045/p54/abs5: behördlich Eingewiesene: der Aufrufer gibt sie als unabweisbar an (Lesart im Kopf).
 @nicht-modelliert 20000045/p54/abs6: Sonderklasse bei Platzmangel.
-@nicht-modelliert 20000045/p54/abs7: Verordnung zur Beschränkung bei Personen ohne Wohnsitz, Verordnung nicht erhoben.
+@nicht-modelliert 20000045/p54/abs7: Verordnung zur Beschränkung bei Personen ohne Wohnsitz nicht erhoben; bei Unkenntnis ist `ablehnbarOhneWohnsitz` mit `offen` anzugeben.
 @nicht-modelliert 20000045/p54/abs8: Ablehnungsrecht bei Personen ohne Wohnsitz, die Voraussetzungen gehen als Wertung `ablehnbarOhneWohnsitz` ein.
 @nicht-modelliert 20000045/p54/abs9: Zurechnung bei dislozierten Betriebsformen.
 @nicht-modelliert 20000045/p93/abs3: Geld- und Freiheitsstrafe nebeneinander bei erschwerenden Umständen, Strafbemessung.
@@ -86,7 +87,8 @@ structure Person where
   unabweisbar : Wertung
   /-- Leistungsansprüche aus der sozialen Krankenversicherung. -/
   sozialversichert : Bool
-  /-- Die Person hat keinen Wohnsitz in Österreich, und ein Ablehnungsgrund liegt vor (§ 54 Abs 8 SKAG: Versorgungsauftrag; § 82
+  /-- Die Person hat keinen Wohnsitz in Österreich, und ein Ablehnungsgrund liegt vor (§ 54 Abs 8 SKAG: Versorgungsauftrag, oder
+  eine Verordnung nach § 54 Abs 7, die nicht erhoben ist: dann `offen`; § 82
   Abs 1 StKAG: Versorgungsauftrag oder fehlende Sicherstellung der Gebühren). `nein` bei Wohnsitz in Österreich. -/
   ablehnbarOhneWohnsitz : Wertung
 
@@ -100,7 +102,7 @@ def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
     | .ja =>
       if oeffentlich && p.sozialversichert then
         match p.ablehnbarOhneWohnsitz with
-        | .nein => .muss
+        | .nein => if p.anstaltsbeduerftig == .ja then .muss else .offen
         | .ja => if u == .nein then .darf else .offen
         | .offen => .offen
       else if u == .nein then .darf else .offen
@@ -123,6 +125,7 @@ theorem aufnahmepflicht_sozialversichert :
 theorem aufnahme_faelle_sbg :
     aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, false, .nein, true, .nein⟩ = .darfNicht ∧
       aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, false, .nein⟩ = .darf ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, true, .nein⟩ = .offen ∧
       aufnahme ⟨2026, 1, 7⟩ true ⟨.offen, false, .nein, true, .nein⟩ = .offen ∧
       aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .offen, true, .nein⟩ = .offen ∧
       aufnahme ⟨2019, 11, 30⟩ true ⟨.ja, false, .ja, true, .nein⟩ = .offen := by
@@ -144,13 +147,13 @@ inductive Strafbarkeit where
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- § 93. `ohneBewilligung`: Errichten oder Betreiben entgegen den Bestimmungen des Gesetzes (Abs 1); `strengerBedroht`: gerichtlich
+/-- § 93. `entgegenGesetz`: Errichten oder Betreiben entgegen den Bestimmungen des Gesetzes (Abs 1); `strengerBedroht`: gerichtlich
 strafbar oder nach anderer Vorschrift mit strengerer Strafe bedroht (nur für Abs 2).
 @key 20000045/p93/abs1
 @key 20000045/p93/abs2 -/
-def strafrahmen (tattag : Datum) (ohneBewilligung strengerBedroht : Bool) : Strafbarkeit :=
+def strafrahmen (tattag : Datum) (entgegenGesetz strengerBedroht : Bool) : Strafbarkeit :=
   if Datum.lt tattag ⟨2002, 1, 1⟩ then .nichtModelliert
-  else if ohneBewilligung then .rahmen ⟨7300, 6⟩
+  else if entgegenGesetz then .rahmen ⟨7300, 6⟩
   else if strengerBedroht then .verdraengt else .rahmen ⟨2200, 2⟩
 
 /-- Die Subsidiarität steht nur in Abs 2: beim Errichten oder Betreiben entgegen dem Gesetz bleibt der Rahmen des Abs 1. -/

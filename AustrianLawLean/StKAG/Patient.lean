@@ -43,7 +43,7 @@ Suche, kein Beweis, dass es keine gibt.
 * **Begleitperson: Steiermark muss, Salzburg darf nur ausnahmsweise (`begleitung_steiermark_salzburg`):** Ist Platz, ist in der
   Steiermark auch die sonstige Begleitperson aufzunehmen; in Salzburg braucht es besonders berücksichtigungswürdige Fälle und die
   Einwilligung der ärztlichen Leitung.
-* **Verstoß gegen die Hausordnung (`verstoss_kein_grund`):** § 70 nennt ihn nicht als Entlassungsgrund; § 56 Abs 1 SKAG schon. Das
+* **Verstoß gegen die Hausordnung** (Wortlaut): § 70 nennt ihn nicht als Entlassungsgrund; § 56 Abs 1 SKAG schon. Das
   Modell sagt für die Steiermark nur, dass § 70 keinen Grund gibt, nicht, dass eine Entlassung verboten ist.
 
 **Annahmen (Lesarten):** (1) Die Aufbewahrungsfrist endet am gleichen Tag 10 oder 30 Jahre nach dem Abschluss der Behandlung;
@@ -98,22 +98,27 @@ angeordneten längeren Aufbewahrung (`none`: keine Anordnung).
 def mindestfristAbgelaufen (b : Bestandteil) (abschluss : Datum) (angeordnetBis : Option Datum) (heute : Datum) : Wertung :=
   if Datum.lt heute inKraft then .offen
   else
-    let nachAnordnung := match angeordnetBis with
-      | none => true
-      | some a => Datum.lt a heute
-    if !nachAnordnung then .nein
-    else if Datum.lt (Datum.plusJahre abschluss (mindestjahre true b)) heute then .ja
-    else if Datum.lt (Datum.plusJahre abschluss (mindestjahre false b)) heute then .offen else .nein
+    let frist : Wertung :=
+      if Datum.lt (Datum.plusJahre abschluss (mindestjahre true b)) heute then .ja
+      else if Datum.lt (Datum.plusJahre abschluss (mindestjahre false b)) heute then .offen else .nein
+    match angeordnetBis with
+    | none => frist
+    | some a =>
+      if Datum.lt a heute then frist
+      else match b with
+        | .bildOderVideo _ => .nein
+        | _ => if frist == .nein then .nein else .offen
 
-/-- Solange die Anordnung läuft, ist die Frist nie abgelaufen. -/
-theorem anordnung_verlaengert (b : Bestandteil) (a anord heute : Datum) (h : Datum.lt heute inKraft = false)
-    (ho : Datum.lt anord heute = false) : mindestfristAbgelaufen b a (some anord) heute = .nein := by
+/-- Solange die Anordnung läuft, ist die Frist für Bilder und Videoaufnahmen nicht abgelaufen. Ob der Nachsatz ‚falls nicht die
+ärztliche Leitung …‘ auch die übrige Krankengeschichte meint, lässt der Satzbau offen. -/
+theorem anordnung_verlaengert (h' : Bool) (a anord heute : Datum) (h : Datum.lt heute inKraft = false)
+    (ho : Datum.lt anord heute = false) : mindestfristAbgelaufen (.bildOderVideo h') a (some anord) heute = .nein := by
   simp [mindestfristAbgelaufen, h, ho]
 
 theorem aufbewahrung_grenze_stmk :
     mindestfristAbgelaufen .krankengeschichte ⟨2013, 3, 15⟩ none ⟨2043, 3, 15⟩ = .nein ∧
       mindestfristAbgelaufen .krankengeschichte ⟨2013, 3, 15⟩ none ⟨2043, 3, 16⟩ = .ja ∧
-      mindestfristAbgelaufen .ambulant ⟨2013, 3, 15⟩ (some ⟨2025, 1, 7⟩) ⟨2025, 1, 7⟩ = .nein ∧
+      mindestfristAbgelaufen .ambulant ⟨2013, 3, 15⟩ (some ⟨2025, 1, 7⟩) ⟨2025, 1, 7⟩ = .offen ∧
       mindestfristAbgelaufen .ambulant ⟨2013, 3, 15⟩ (some ⟨2025, 1, 7⟩) ⟨2025, 1, 8⟩ = .ja ∧
       mindestfristAbgelaufen (.bildOderVideo true) ⟨2013, 3, 15⟩ none ⟨2030, 1, 7⟩ = .offen ∧
       mindestfristAbgelaufen .ambulant ⟨2000, 3, 15⟩ none ⟨2012, 12, 6⟩ = .offen := by
@@ -121,7 +126,8 @@ theorem aufbewahrung_grenze_stmk :
 
 /-! ## Begleitperson (§ 68) -/
 
-/-- § 68 Abs 1 und 2. -/
+/-- § 68 Abs 1 und 2.
+@key 20000106/p68 -/
 def begleitperson (stichtag : Datum) (gemeinsamNoetig raeumlichMoeglich : Bool) : Begleitung :=
   if Datum.lt stichtag inKraft then .offen
   else if gemeinsamNoetig || raeumlichMoeglich then .muss else .keinePflicht
@@ -147,27 +153,24 @@ inductive Entlassung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 70 Abs 1 und 3. `verstoss` (gegen die Anstaltsordnung) nennt § 70 nicht.
+/-- § 70 Abs 1 und 3. Einen Verstoß gegen die Anstaltsordnung nennt § 70 nicht.
 @key 20000106/p70/abs1
 @key 20000106/p70/abs3 -/
-def entlassung (stichtag : Datum) (beduerftigNichtMehr : Wertung) (ueberstellung : Bool) (_verstoss : Wertung) : Entlassung :=
+def entlassung (stichtag : Datum) (beduerftigNichtMehr : Wertung) (ueberstellung : Bool) : Entlassung :=
   if Datum.lt stichtag inKraft then .offen
   else match Wertung.oder beduerftigNichtMehr (Wertung.ofBool ueberstellung) with
     | .ja => .zuEntlassen
     | .nein => .keinGrundInP70
     | .offen => .offen
 
-/-- Der Verstoß gegen die Anstaltsordnung ändert nach § 70 nichts. -/
-theorem verstoss_unerheblich (s : Datum) (b v v' : Wertung) (u : Bool) : entlassung s b u v = entlassung s b u v' := rfl
-
 theorem verstoss_kein_grund :
-    entlassung ⟨2026, 1, 7⟩ .nein false .ja = .keinGrundInP70 ∧
+    entlassung ⟨2026, 1, 7⟩ .nein false = .keinGrundInP70 ∧
       SKAG.Patient.zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .nein, false⟩ = .ja := by
   decide +kernel
 
 theorem entlassung_faelle :
-    entlassung ⟨2026, 1, 7⟩ .ja false .nein = .zuEntlassen ∧ entlassung ⟨2026, 1, 7⟩ .nein true .nein = .zuEntlassen ∧
-      entlassung ⟨2026, 1, 7⟩ .offen false .nein = .offen ∧ entlassung ⟨2012, 1, 7⟩ .ja true .nein = .offen := by
+    entlassung ⟨2026, 1, 7⟩ .ja false = .zuEntlassen ∧ entlassung ⟨2026, 1, 7⟩ .nein true = .zuEntlassen ∧
+      entlassung ⟨2026, 1, 7⟩ .offen false = .offen ∧ entlassung ⟨2012, 1, 7⟩ .ja true = .offen := by
   decide +kernel
 
 /-- § 70 Abs 4: eine behördlich eingewiesene Person darf nicht vorzeitig entlassen werden.
@@ -197,9 +200,7 @@ theorem obduktion_faelle_stmk :
       obduktion ⟨2012, 1, 7⟩ true true .ja true true = .offen := by
   decide +kernel
 
-example : mindestfristAbgelaufen .ambulant ⟨2000, 1, 3⟩ (some ⟨2030, 1, 7⟩) ⟨2026, 1, 7⟩ = .nein :=
+example : mindestfristAbgelaufen (.bildOderVideo true) ⟨2000, 1, 3⟩ (some ⟨2030, 1, 7⟩) ⟨2026, 1, 7⟩ = .nein :=
   anordnung_verlaengert _ _ _ _ (by decide +kernel) (by decide +kernel)
-example : entlassung ⟨2026, 1, 7⟩ .nein false .ja = entlassung ⟨2026, 1, 7⟩ .nein false .nein :=
-  verstoss_unerheblich _ _ _ _ _
 
 end AustrianLawLean.StKAG.Patient

@@ -40,7 +40,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Aufbewahrung (`mindestfristAbgelaufen`):** der Tag, an dem vernichtet werden soll. Gerechnet wird die ab 1. Juni 2013 im RIS
   geführte Fassung; davor `offen`. Die Zahlen 30 und 10 Jahre stehen schon in der Fassung vom 26. Februar 2000 (ohne
   ‚Videoaufnahmen‘); Fassungen zwischen 2001 und Mai 2013 sind nicht gelesen.
-* **Entlassung (`zuEntlassen`):** ab 1. Juni 2011 (`LSB40012567`, in diesen Sätzen gleich wie heute), davor `offen`.
+* **Entlassung (`zuEntlassen`):** ab 1. Juni 2011 (`LSB40012567`, bis 30. November 2019, in diesen Sätzen gleich wie heute), davor `offen`. Die Fassung im Dezember 2019 ist nicht
+  zitiert; das Modell rechnet sie mit (**Lesart**).
 * **Obduktion (`obduktion`):** ab 1. Jänner 2011, davor `offen`.
 * **Begleitperson (`begleitperson`):** ab 26. Februar 2000, davor `offen`.
 

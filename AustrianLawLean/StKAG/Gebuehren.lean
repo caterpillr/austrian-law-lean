@@ -47,12 +47,9 @@ Abgefragt am 25. Dezember 2026: Norm ‚StKAG § 85‘ (Justiz, VwGH, LVwG) ohne
 
 ## Befunde
 
-* **Verzugszinsen sind Pflicht (`zinsen_steiermark_salzburg`):** In der Steiermark ‚sind‘ sie nach sechs Wochen zu verrechnen, in
-  Salzburg ‚können‘ sie verrechnet werden.
-* **Teilzahlung ist kein Einspruch (`teilzahlungsansuchen_kein_einspruch`):** Wer nur um Raten ansucht, lässt die Zahlungspflicht
-  endgültig werden.
-* **Endgültig nur gegenüber dem Schuldner (`dritte_nicht_gebunden`):** Gegenüber Unterhaltspflichtigen wirkt die Rechnung nach dem
-  Rechtssatz nicht.
+* **Verzugszinsen sind Pflicht** (Wortlaut): In der Steiermark ‚sind‘ sie nach sechs Wochen zu verrechnen, in
+  Salzburg ‚können‘ sie verrechnet werden. Die Sätze prüfen nur den Zeitpunkt, nicht Pflicht oder Befugnis.
+* **Teilzahlung ist kein Einspruch** (Wortlaut § 85 Abs 3): Wer nur um Raten ansucht, hat keinen Einspruch erhoben.
 
 **Annahmen (Lesarten):** (1) Die Einspruchsfrist von zwei Wochen läuft ab der Zustellung; ob sie sich am Wochenende oder Feiertag
 verschiebt, sagt § 85 nicht (`rahmen`, sonst `offen` zwischen beiden Tagen). (2) ‚Nach Ablauf‘ heißt ab dem folgenden Tag.
@@ -73,7 +70,7 @@ Vollstreckung im Verwaltungsweg (§ 85 Abs 5).
 @nicht-modelliert 20000106/p85/abs5: Vollstreckungsbestätigung und Verwaltungsvollstreckung.
 -/
 
--- Modultabelle: §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `dritte_nicht_gebunden`
+-- Modultabelle: §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `einspruch_grenze_stmk`
 
 namespace AustrianLawLean.StKAG.Gebuehren
 
@@ -123,9 +120,10 @@ theorem vorauszahlung_grenzen :
 
 /-! ## Zahlungsfrist und Verzugszinsen (§ 85 Abs 1) -/
 
-/-- § 85 Abs 1: bezahlt am `tag` innerhalb der zwei Wochen ab der Vorschreibung?
+/-- § 85 Abs 1: bezahlt am `tag` innerhalb der zwei Wochen ab der Vorschreibung? Nur die Regelfrist: eine Stundung oder
+Teilzahlung (§ 85 Abs 1) ist nicht berücksichtigt.
 @key 20000106/p85/abs1 -/
-def bezahltRechtzeitig (vorschreibung tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
+def bezahltInRegelfrist (vorschreibung tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
   if Datum.lt vorschreibung inKraft then .offen
   else handlungRechtzeitig (Datum.plusTage vorschreibung 14) tag rahmen k
 
@@ -135,8 +133,8 @@ def verzugszinsenPflicht (vorschreibung tag : Datum) : Wertung :=
   else .ofBool (Datum.lt (Datum.plusTage vorschreibung 42) tag)
 
 theorem zahlungsfrist_grenze :
-    bezahltRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ none argKalender = .ja ∧
-      bezahltRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ none argKalender = .nein ∧
+    bezahltInRegelfrist ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ none argKalender = .ja ∧
+      bezahltInRegelfrist ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ none argKalender = .nein ∧
       verzugszinsenPflicht ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = .nein ∧
       verzugszinsenPflicht ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja := by
   decide +kernel
@@ -164,9 +162,10 @@ structure Eingabe where
 def wirksamerEinspruch (zustellung : Datum) (e : Eingabe) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
   if Datum.lt zustellung inKraft then .offen
   else if !(e.schriftlich && e.begruendet && e.beiRechnungsstelle && !e.nurAufschubOderRaten) then .nein
+  else if Datum.lt e.tag zustellung then .offen
   else handlungRechtzeitig (Datum.plusTage zustellung 14) e.tag rahmen k
 
-/-- Ein Ansuchen um Raten ist nie ein Einspruch, auch wenn es am selben Tag kommt. -/
+/-- Ein Ansuchen um Raten ist nie ein Einspruch, auch wenn es am selben Tag kommt (ausgewiesen: folgt aus der Definition). -/
 theorem teilzahlungsansuchen_kein_einspruch (z : Datum) (h : Datum.lt z inKraft = false) (e : Eingabe)
     (hr : e.nurAufschubOderRaten = true) (r : Option Regel) (k : Fristkalender) : wirksamerEinspruch z e r k = .nein := by
   simp [wirksamerEinspruch, h, hr]
@@ -198,6 +197,7 @@ def wirkung (einspruch : Wertung) (gegenueberDritten : Bool) : Wirkung :=
     | .nein => .endgueltig
     | .offen => .offen
 
+/-- Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem dritte_nicht_gebunden (w : Wertung) : wirkung w true = .keineGegenueberDritten := rfl
 
 theorem wirkung_faelle_stmk :
@@ -239,19 +239,27 @@ def Ereignis.sperrtag : Ereignis → Datum
   | .entscheidung r => Datum.plusTage r 14
 
 /-- Vollstreckbar am `tag`? Erst nach Ablauf der zwei Wochen; ist offen, ob sich ihr Ende verschiebt (`rahmen`), ist es auch die
-Vollstreckbarkeit.
+Vollstreckbarkeit. `einspruch`: ist gegen die Rechnung ein Einspruch erhoben (oder noch möglich und unbekannt)? Außer nach
+rechtskräftiger Entscheidung (Z 4) ist das Ergebnis dann `offen`: wie Z 1 bis 3 bei einem Einspruch wirken, sagt § 85 nicht.
 @key 20000106/p85/abs4 -/
-def vollstreckbar (e : Ereignis) (tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
-  if Datum.lt e.sperrtag inKraft then .offen else (handlungRechtzeitig e.sperrtag tag rahmen k).nicht
+def vollstreckbar (e : Ereignis) (einspruch : Wertung) (tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
+  if Datum.lt e.sperrtag inKraft then .offen
+  else
+    let w := (handlungRechtzeitig e.sperrtag tag rahmen k).nicht
+    match e with
+    | .entscheidung _ => w
+    | _ => if w == .nein || einspruch == .nein then w else .offen
 
 theorem vollstreckbar_grenzen :
-    vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) ⟨2026, 3, 16⟩ none argKalender = .nein ∧
-      vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) ⟨2026, 3, 17⟩ none argKalender = .ja ∧
-      vollstreckbar (.erstreckt ⟨2026, 4, 1⟩) ⟨2026, 4, 15⟩ none argKalender = .nein ∧
-      vollstreckbar (.teilbetrag ⟨2026, 4, 1⟩) ⟨2026, 4, 16⟩ none argKalender = .ja ∧
-      vollstreckbar (.entscheidung ⟨2026, 4, 1⟩) ⟨2026, 4, 16⟩ none argKalender = .ja ∧
-      vollstreckbar (.entscheidung ⟨2011, 4, 1⟩) ⟨2026, 4, 16⟩ none argKalender = .offen ∧
-      vollstreckbar (.zahlungsfrist ⟨2026, 5, 9⟩) ⟨2026, 5, 25⟩ none argKalender = .offen := by
+    vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) .nein ⟨2026, 3, 16⟩ none argKalender = .nein ∧
+      vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) .nein ⟨2026, 3, 17⟩ none argKalender = .ja ∧
+      vollstreckbar (.erstreckt ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 15⟩ none argKalender = .nein ∧
+      vollstreckbar (.teilbetrag ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .ja ∧
+      vollstreckbar (.entscheidung ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .ja ∧
+      vollstreckbar (.entscheidung ⟨2011, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .offen ∧
+      vollstreckbar (.zahlungsfrist ⟨2026, 5, 9⟩) .nein ⟨2026, 5, 25⟩ none argKalender = .offen ∧
+      vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) .ja ⟨2026, 3, 17⟩ none argKalender = .offen ∧
+      vollstreckbar (.entscheidung ⟨2026, 4, 1⟩) .ja ⟨2026, 4, 16⟩ none argKalender = .ja := by
   decide +kernel
 
 example : wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 5⟩, true, true, true, true⟩ none argKalender = .nein :=

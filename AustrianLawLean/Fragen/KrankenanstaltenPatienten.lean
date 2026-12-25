@@ -28,14 +28,14 @@ theorem krankengeschichte_nach_zehn_jahren :
 
 /-- Frage: Gilt das auch für Aufzeichnungen über eine ambulante Behandlung, also dreißig Jahre?
 
-Nein. Für ambulante Untersuchungen und Behandlungen sind es mindestens zehn Jahre; im April 2024 ist die Frist zu Aufzeichnungen
+Nein. In Salzburg sind es für ambulante Untersuchungen und Behandlungen mindestens zehn Jahre (§ 35 Abs 8 SKAG); im April 2024 ist die Frist zu Aufzeichnungen
 aus März 2014 abgelaufen. -/
 theorem ambulant_nach_zehn_jahren :
     SKAG.Patient.mindestfristAbgelaufen .ambulant ⟨2014, 3, 10⟩ ⟨2024, 4, 10⟩ = .ja := by decide +kernel
 
-/-- Frage: Darf ein Röntgenbild, das sich dreißig Jahre lang verlässlich lesen lässt, nach elf Jahren vernichtet werden?
+/-- Frage: Darf ein Salzburger Spital ein Röntgenbild, das sich dreißig Jahre lang verlässlich lesen lässt, nach elf Jahren vernichtet werden?
 
-Offen. Der Satz lässt nicht eindeutig erkennen, ob die kürzere Frist für haltbare Bilder gilt. -/
+Offen. In Salzburg (§ 35 Abs 8 SKAG) lässt der Satz nicht eindeutig erkennen, ob die kürzere Frist für haltbare Bilder gilt. -/
 theorem roentgen_haltbar_offen :
     SKAG.Patient.mindestfristAbgelaufen (.bildOderVideo true) ⟨2014, 3, 10⟩ ⟨2025, 4, 10⟩ = .offen := by decide +kernel
 
@@ -50,7 +50,7 @@ Nein. § 55 SKAG lässt das nur in besonders berücksichtigungswürdigen Fällen
 theorem salzburger_begleitung :
     SKAG.Patient.begleitperson ⟨2026, 3, 9⟩ false .nein true true = .nichtZulaessig := by decide +kernel
 
-/-- Frage: Kann ein Salzburger Spital jemanden entlassen, der wiederholt gegen die Hausordnung verstößt, obwohl er noch
+/-- Frage: Kann ein Salzburger Spital jemanden entlassen, der wiederholt gegen die Anstaltsordnung (Hausordnung) verstößt, obwohl er noch
 Spitalspflege braucht, wenn er nicht unabweisbar ist?
 
 Ja. § 56 Abs 1 SKAG sagt, dass er dann zu entlassen ist. -/
@@ -64,10 +64,10 @@ theorem eingewiesen_nicht_frueher :
     SKAG.Patient.vorzeitig ⟨2026, 3, 9⟩ true = .unzulaessig ∧
       StKAG.Patient.vorzeitig ⟨2026, 3, 9⟩ true = .unzulaessig := by decide +kernel
 
-/-- Frage: Darf ein öffentliches Spital eine Leiche obduzieren, wenn es dafür keine Anordnung und kein öffentliches oder
+/-- Frage: Darf ein öffentliches Spital in Salzburg oder der Steiermark eine Leiche obduzieren, wenn es dafür keine Anordnung und kein öffentliches oder
 wissenschaftliches Interesse gibt und weder der Verstorbene noch die Angehörigen zugestimmt haben?
 
-Nein. -/
+Nein (§ 57 SKAG, § 71 StKAG). -/
 theorem obduktion_ohne_zustimmung :
     SKAG.Patient.obduktion ⟨2026, 3, 9⟩ true false .nein false false = .darfNicht ∧
       StKAG.Patient.obduktion ⟨2026, 3, 9⟩ true false .nein false false = .darfNicht := by decide +kernel
@@ -93,10 +93,10 @@ Nein. Das Vollstreckungsverfahren ist einzustellen; der Anspruch kann aber geric
 theorem bestritten_nicht_verwaltungsweg :
     SKAG.Gebuehren.vollstreckung ⟨2026, 3, 9⟩ true true = .einzustellen := by decide +kernel
 
-/-- Frage: Muss ein öffentliches Spital jemanden mit Krankenversicherung aufnehmen, der zwar Spitalspflege braucht, aber nicht
-unabweisbar ist und in Österreich wohnt?
+/-- Frage: Muss ein öffentliches Spital in Salzburg oder der Steiermark jemanden aufnehmen, der gesetzlich (sozial)
+krankenversichert ist, Spitalspflege braucht, nicht unabweisbar ist und in Österreich wohnt?
 
-Ja. -/
+Ja (§ 54 Abs 2 SKAG, § 87 StKAG). Eine private Versicherung allein genügt dafür nicht. -/
 theorem sozialversichert_aufnehmen :
     SKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss ∧
       StKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss := by decide +kernel
