@@ -771,7 +771,10 @@
 | [`BSG/Spende.lean`](AustrianLawLean/BSG/Spende.lean) | § 8 Abs 4 BSG 1999: Gewinnverbot und unentgeltliche Vollblutspende zur direkten Transfusion | `unbezahlt_verletzt_gdw` |
 | [`BSG/Strafen.lean`](AustrianLawLean/BSG/Strafen.lean) | §§ 20, 22, 29 BSG 1999: Strafrahmen, Entziehung der Betriebsbewilligung, Anwendungsbeginn | `bsg_weitere_strafe_hebt_z4_nicht_auf`, `entzug_lesarten_offen` |
 | [`BSpG/Begriffe.lean`](AustrianLawLean/BSpG/Begriffe.lean) | § 1 BSpG, OGH RS0119033 | `erfasst_nein_bei_fehlendem_bezug`, `erfasst_monoton`, `glaeubiger_unabhaengig` |
+| [`BSpG/Geschaeft.lean`](AustrianLawLean/BSpG/Geschaeft.lean) | §§ 2, 6, 8 Abs 3 und 9 BSpG | `fuenffach_grenze`, `anlage_bis_1997`, `fremdwaehrung_ohne_masse_nein` |
+| [`BSpG/Konzession.lean`](AustrianLawLean/BSpG/Konzession.lean) | §§ 3, 4, 5, 7 Abs 1 und 2, 13 BSpG | `monatsende_offen`, `mangel_bedingungen_hindert_konzession`, `zustimmung_unerheblich` |
 | [`BSpG/Sicherstellung.lean`](AustrianLawLean/BSpG/Sicherstellung.lean) | § 8 Abs 1, 2 und 4, § 10 BSpG | `vorlasten_grenze`, `beleihung_offen_gdw`, `zufuehrung_lesarten_unterscheiden_gdw` |
+| [`BSpG/Strafe.lean`](AustrianLawLean/BSpG/Strafe.lean) | § 15 BSpG samt früheren Fassungen | `hoechststrafe_grenzen`, `gerichtlich_strafbar_nie` |
 | [`BSpG/Zinsen.lean`](AustrianLawLean/BSpG/Zinsen.lean) | § 7 Abs 3, § 4 Abs 2 und 3 BSpG | `abs3_ja_gdw`, `ohne_erhoehung_nein`, `lesarten_unterscheiden_gdw` |
 | [`BStMG/Mautprellerei.lean`](AustrianLawLean/BStMG/Mautprellerei.lean) | §§ 19, 20, 21, 23, 32 BStMG 2002, VwGH Ra 2019/06/0174, Ra 2025/06/0122, Ra 2026/06/0105 | `zahlung_in_frist_straflos`, `verspaetete_zahlung_strafbar`, `unwirksame_aufforderung_zahlung_im_verfahren`, `ersatzmaut_unter_mindeststrafe`, `haftung_nur_abs2` |
 | [`BStMG/Mautschuldner.lean`](AustrianLawLean/BStMG/Mautschuldner.lean) | §§ 3, 4, 11, 14, 19, 20, 23, 33 BStMG | `gesamtschuld`, `zahler_gleichgueltig`, `ersatzmaut_zahler`, `haftung_nur_abs2_bei_miete`, `umregistrierung_hoechstens_20` |
@@ -2164,7 +2167,9 @@
 | [`JN/Zustaendigkeitsdauer.lean`](AustrianLawLean/JN/Zustaendigkeitsdauer.lean) | § 29 JN, OGH RS0046060, RS0119204, RS0007405 | `jn29_wohnsitzwechsel_bleibt`, `jn29_immunitaet_und_entzug_enden`, `jn29_gerichtsbarkeit_vor_und_nach_1998` |
 | [`JN/Zustaendigkeitspruefung.lean`](AustrianLawLean/JN/Zustaendigkeitspruefung.lean) | §§ 40a bis 43 JN, OGH RS0046265, RS0116390, RS0116776, RS0046200, RS0056159, RS0046234, RS0114196, RS0039948, RS0119313 | `jn42_nichtigkeit_in_jeder_lage`, `jn43_nach_ladung_nur_einrede` |
 | [`JN/Zustaendigkeitsstreit.lean`](AustrianLawLean/JN/Zustaendigkeitsstreit.lean) | § 47 JN, OGH RS0046343, RS0046354, RS0046374, RS0046391, RS0118458, RS0130467 | `jn47_gemeinsames_hoeheres`, `jn47_streit_braucht_rechtskraft` |
+| [`JournG/Arbeitsvertrag.lean`](AustrianLawLean/JournG/Arbeitsvertrag.lean) | §§ 2, 12 und 14 JournG | `ohne_schriftform`, `obmann_patt`, `beschraenkende_klausel_unwirksam` |
 | [`JournG/FreieMitarbeiter.lean`](AustrianLawLean/JournG/FreieMitarbeiter.lean) | §§ 16, 19, 20, 22 JournG, OGH RS0121566 | `orf_nie`, `ende_nicht_vor_fristende`, `hinterlegung_grenze` |
+| [`JournG/Gesamtvertraege.lean`](AustrianLawLean/JournG/Gesamtvertraege.lean) | §§ 17, 18, 19 Abs 3, 22 Abs 3 bis 5, 23 JournG | `gilt_faelle`, `abloesung_ohne_nachwirkung`, `nachwirkung_endet_mit_neuem` |
 | [`JournG/Kuendigung.lean`](AustrianLawLean/JournG/Kuendigung.lean) | §§ 1, 3, 4, 10, 14 JournG, § 25 Abs 1 IO, OGH RS0063083, RS0112496 | `kuendigungsfrist_grenzen`, `kuendigungsfrist_monoton`, `urlaub_grenze_zehn_jahre`, `konkurs_keine_auflassung`, `laengere_vereinbarung_bindet_verwalter_nicht` |
 | [`JournG/Veraeusserung.lean`](AustrianLawLean/JournG/Veraeusserung.lean) | §§ 8, 9, 11, 12 JournG, OGH RS0063062, RS0063036 | `halbe_5_bis_10`, `halbe_alle_fuenf`, `folge_anspruch_gdw`, `schiedsspruch_bindet` |
 | [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030`, `rauschmittel_erwerb_ungeregelt` |

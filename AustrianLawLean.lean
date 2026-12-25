@@ -766,7 +766,10 @@ import AustrianLawLean.BSchEG.Rueckerstattung
 import AustrianLawLean.BSG.Spende
 import AustrianLawLean.BSG.Strafen
 import AustrianLawLean.BSpG.Begriffe
+import AustrianLawLean.BSpG.Geschaeft
+import AustrianLawLean.BSpG.Konzession
 import AustrianLawLean.BSpG.Sicherstellung
+import AustrianLawLean.BSpG.Strafe
 import AustrianLawLean.BSpG.Zinsen
 import AustrianLawLean.BStMG.Mautprellerei
 import AustrianLawLean.BStMG.Mautschuldner
@@ -1621,6 +1624,7 @@ import AustrianLawLean.Fragen.Bauernbeitraege
 import AustrianLawLean.Fragen.Baumschutz
 import AustrianLawLean.Fragen.Baurecht
 import AustrianLawLean.Fragen.Bausparen
+import AustrianLawLean.Fragen.BausparkassenAufsicht
 import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenversicherung
@@ -1787,6 +1791,7 @@ import AustrianLawLean.Fragen.JahresausgleichAllaussagen
 import AustrianLawLean.Fragen.Jahresfrist
 import AustrianLawLean.Fragen.JahresfristObergrenze
 import AustrianLawLean.Fragen.Journalisten
+import AustrianLawLean.Fragen.JournalistenVertraege
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzGrenzminute
 import AustrianLawLean.Fragen.JugendschutzLaender
@@ -2635,7 +2640,9 @@ import AustrianLawLean.JN.ZustaendigkeitErgaenzung
 import AustrianLawLean.JN.Zustaendigkeitsdauer
 import AustrianLawLean.JN.Zustaendigkeitspruefung
 import AustrianLawLean.JN.Zustaendigkeitsstreit
+import AustrianLawLean.JournG.Arbeitsvertrag
 import AustrianLawLean.JournG.FreieMitarbeiter
+import AustrianLawLean.JournG.Gesamtvertraege
 import AustrianLawLean.JournG.Kuendigung
 import AustrianLawLean.JournG.Veraeusserung
 import AustrianLawLean.Jugendschutz
