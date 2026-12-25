@@ -3,7 +3,7 @@ import AustrianLawLean.AVG.Fristen
 /-!
 # Nationalratswahl: Wahlkarte und Briefwahl (§§ 38, 39 und 60 NRWO 1992)
 
-Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Gesetzesnummer 10001199): § 38 (`NOR40250833`), § 39
+Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Gesetzesnummer `10001199`): § 38 (`NOR40250833`), § 39
 (`NOR40250834`), § 60 (`NOR40250843`). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 38 Abs 1 NRWO 1992: „(1) Wahlberechtigte, die voraussichtlich am Wahltag verhindert sein werden, ihre Stimme vor der

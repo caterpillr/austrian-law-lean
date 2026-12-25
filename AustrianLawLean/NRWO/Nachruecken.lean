@@ -3,7 +3,7 @@ import AustrianLawLean.NRWO.Vorzugsstimmen
 /-!
 # Nationalratswahl: nicht gewählte Bewerber, Berufung und Nachrücken (§§ 111 und 112 NRWO 1992)
 
-Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Gesetzesnummer 10001199): § 111 (`NOR40250869`), § 112
+Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Gesetzesnummer `10001199`): § 111 (`NOR40250869`), § 112
 (`NOR12014009`). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 111 Abs 1 NRWO 1992: „Wahlwerber, die nicht gewählt wurden oder eine auf sie gefallene Wahl nicht angenommen haben,

@@ -4,7 +4,7 @@ import AustrianLawLean.EuWO.Mandatsverteilung
 /-!
 # Nationalratswahl: Vorzugsstimmen (§§ 79, 98, 102 und 108 NRWO 1992)
 
-Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Gesetzesnummer 10001199): § 79 (`NOR40191139`), § 98
+Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Gesetzesnummer `10001199`): § 79 (`NOR40191139`), § 98
 (`NOR40177086`), § 102 (`NOR40177089`), § 108 (`NOR40177092`). Quelle aller Zitate: Rechtsinformationssystem des
 Bundes (RIS), CC BY 4.0.
 
