@@ -80,6 +80,8 @@ Abweichung. Zu §§ 15, 20, 22, 26 Abs 5 und 6, 27b und 29 ist keine eigene Abfr
 
 ## Nicht modelliert
 
+* Fristen für Anträge, Begehren und Kündigungen, die vor dem Jahr 2000 beginnen (`Flurverfassung.Fristen.zaehlbar`): Die
+  Funktionen antworten dann `none` oder `offen`.
 * § 17 (gemeinsame Anlagen, Grundaufbringung, Befreiung bei geringem Vorteil; zur Umlage `AustrianLawLean/Flurverfassung/Umlage.lean`).
 * § 20 Abs 1, 3, 4, 6 und 8 (Anspruch auf gleiche Beschaffenheit, Verwendung des Grundes, Niederschrift, Gebäude und Bäume,
   Notariatsakt); § 21 Abs 4 und 5 (Wiederzuweisung, Grundstücke mit besonderem Wert); § 22 Abs 1 bis 3 (Gegenstände und Geldausgleich).
@@ -147,13 +149,13 @@ def verhaeltnisOk (stichtag : Datum) (flaecheAlt wertAlt flaecheNeu wertNeu : Na
 /-- § 15 Abs 2: Antrag auf Neubewertung wegen Elementarereignissen binnen zwei Monaten nach der Übernahme. -/
 def neubewertungRechtzeitig (uebernahme antrag : Datum) : Option Bool :=
   if gilt ⟨1970, 10, 22⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
-    some (antragRechtzeitig uebernahme antrag) else none
+    antragRechtzeitig uebernahme antrag else none
 
 /-- § 22 Abs 4: Parteianträge auf Geldausgleich (Gegenstände) binnen zwei Monaten nach dem angeordneten Zeitpunkt der
 Übernahme. -/
 def parteiantragRechtzeitig (uebernahme antrag : Datum) : Option Bool :=
   if gilt ⟨1996, 7, 9⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
-    some (antragRechtzeitig uebernahme antrag) else none
+    antragRechtzeitig uebernahme antrag else none
 
 /-! ## § 26: vorläufige Übernahme und Wertausgleich -/
 
@@ -272,7 +274,7 @@ def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option We
 `kuendigungsfrist`; die Funktion prüft das nicht) (Pacht: laufendes Pachtjahr, frühestens drei Monate; Miete:
 maßgebender Zeitraum nach § 1115 ABGB, mindestens ein Monat Restdauer). -/
 def vertragsende (miete : Bool) (kuendigung laufendEnde : Datum) (vereinbart : Option Datum) : Option Ende :=
-  if gilt ⟨1979, 9, 8⟩ kuendigung then some (vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart) else none
+  if gilt ⟨1979, 9, 8⟩ kuendigung then vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart else none
 
 /-- Pacht: Kündigung bis drei Monate nach Rechtskraft (2. März 2026, Ende am 2. Juni), Miete nur ein Monat. -/
 theorem kuendigung_frist_unterschied :

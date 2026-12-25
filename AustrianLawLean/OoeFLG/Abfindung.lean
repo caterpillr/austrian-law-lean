@@ -96,6 +96,8 @@ Abfrage gemacht.
 
 ## Nicht modelliert
 
+* Fristen für Anträge, Begehren und Kündigungen, die vor dem Jahr 2000 beginnen (`Flurverfassung.Fristen.zaehlbar`): Die
+  Funktionen antworten dann `none` oder `offen`.
 * § 16 (gemeinsame Anlagen; zur Umlage `AustrianLawLean/Flurverfassung/Umlage.lean`), § 17, § 18.
 * § 19 Abs 1, 3, 4, 6 und 7 Satz 1 und 3, Abs 12 (Bedachtnahme, Verwendung des Grundes, Niederschrift, Betriebserfolg, Form,
   Erschließung); Abs 10 Satz 1, 2 und 4 bis 6 (Wiederzuweisung, gesonderte Berechnung).
@@ -219,7 +221,7 @@ def musterUebernahme : Uebernahme :=
 /-- § 20 Abs 6: Antrag auf Geldausgleich oder Entschädigung spätestens zwei Monate nach der Übernahme, sonst Anspruchsverlust. -/
 def antragFrist (uebernahme antrag : Datum) : Option Bool :=
   if gilt ⟨2001, 9, 1⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
-    some (antragRechtzeitig uebernahme antrag) else none
+    antragRechtzeitig uebernahme antrag else none
 
 /-- § 14 Abs 2 (nachträglicher Wertausgleich): Begehren an den früheren Eigentümer binnen zwei Monaten nach der Übernahme. -/
 def begehrenFrist (uebernahme tag : Datum) : Option Wertung :=
@@ -253,7 +255,7 @@ def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option We
 /-- § 25 Abs 2 und 4: Ende des Vertrages nach der Kündigung (setzt eine fristgerechte Kündigung voraus, siehe
 `kuendigungsfrist`; die Funktion prüft das nicht). -/
 def vertragsende (miete : Bool) (kuendigung laufendEnde : Datum) (vereinbart : Option Datum) : Option Ende :=
-  if gilt ⟨1979, 9, 13⟩ kuendigung then some (vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart) else none
+  if gilt ⟨1979, 9, 13⟩ kuendigung then vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart else none
 
 /-! ## Sätze und Beispiele -/
 

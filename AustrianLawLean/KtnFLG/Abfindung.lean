@@ -72,6 +72,8 @@ Abfrage gemacht.
 
 ## Nicht modelliert
 
+* Fristen für Anträge, Begehren und Kündigungen, die vor dem Jahr 2000 beginnen (`Flurverfassung.Fristen.zaehlbar`): Die
+  Funktionen antworten dann `none` oder `offen`.
 * § 25 Abs 1, 4, 5 und 6 Satz 2 bis 5 außer der Vereinigung (Anspruch auf gleiche Beschaffenheit, Verwendung des Grundes,
   Niederschrift, Gebäude, Notariatsakt); § 25 Abs 2 Satz 1 bis 3 (Form, Erschließung, unzumutbare Flächen, Betriebserfolg): Wertungen.
 * § 26 bis § 28, § 29, § 30, § 33 und § 34 (besonderer Wert, Nachbewertung, Anpassung der Geldausgleiche, Zusammenlegungsplan,
@@ -161,7 +163,7 @@ def musterUebernahme : Uebernahme :=
 /-- § 19 Abs 3: Antrag auf Neubewertung binnen zwei Monaten nach der Übernahme (bei der Agrarbehörde). -/
 def neubewertungRechtzeitig (uebernahme antrag : Datum) : Option Bool :=
   if gilt ⟨2014, 1, 1⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
-    some (antragRechtzeitig uebernahme antrag) else none
+    antragRechtzeitig uebernahme antrag else none
 
 /-- § 32 Abs 1 und 2: Begehren an den früheren Eigentümer binnen zwei Monaten (Wertausgleichung wegen Wertverminderung oder
 Vergütung wegen Nichterfüllung der Übergangsverfügungen). -/
@@ -191,7 +193,7 @@ def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option We
 /-- § 35 Abs 2 und 4: Ende des Vertrages nach der Kündigung (setzt eine fristgerechte Kündigung voraus, siehe
 `kuendigungsfrist`; die Funktion prüft das nicht). -/
 def vertragsende (miete : Bool) (kuendigung laufendEnde : Datum) (vereinbart : Option Datum) : Option Ende :=
-  if gilt ⟨2014, 1, 1⟩ kuendigung then some (vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart) else none
+  if gilt ⟨2014, 1, 1⟩ kuendigung then vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart else none
 
 /-! ## Sätze und Beispiele -/
 
