@@ -4632,6 +4632,9 @@ import AustrianLawLean.UmgrStG.UebertragungUndGruendung
 import AustrianLawLean.UmgrStG.Umwandlung
 import AustrianLawLean.UmgrStG.Verschmelzung
 import AustrianLawLean.UmgrStG.Zusammenschluss
+import AustrianLawLean.UmwG.Ablauf
+import AustrianLawLean.UmwG.Errichtung
+import AustrianLawLean.UmwG.Uebergang
 import AustrianLawLean.UmwG.Umwandlung
 import AustrianLawLean.URG.Reorganisation
 import AustrianLawLean.UrhG.Bildnis
