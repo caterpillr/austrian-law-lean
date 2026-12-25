@@ -30,11 +30,24 @@
       "dateien": [
         "AustrianLawLean/BgldStrG/Enteignung.lean",
         "AustrianLawLean/KtnStrG/Enteignung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean",
         "AustrianLawLean/NOeStrG/Enteignung.lean",
         "AustrianLawLean/SbgStrG/Enteignung.lean",
         "AustrianLawLean/VbgStrG/Enteignung.lean"
       ],
-      "notiz": "Nichteinrechnung 22. 3. bis 30. 4. 2020; Fassung vom 15. 4. 2020"
+      "notiz": "Nichteinrechnung 22. 3. bis 30. 4. 2020; Fassung vom 15. 4. 2020",
+      "ausser_kraft": "2020-12-31"
+    },
+    {
+      "kurz": "COVID-19-VwBG",
+      "gesetzesnummer": "20011086",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40221452",
+      "ausser_kraft": "2020-12-31",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
     }
   ]
 }
