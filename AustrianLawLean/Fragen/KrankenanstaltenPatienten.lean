@@ -55,7 +55,7 @@ Spitalspflege braucht, wenn er nicht unabweisbar ist?
 
 Ja. § 56 Abs 1 SKAG sagt, dass er dann zu entlassen ist. -/
 theorem hausordnung_salzburg :
-    SKAG.Patient.zuEntlassen ⟨2026, 3, 9⟩ ⟨.nein, false, .ja, .nein⟩ = .ja := by decide +kernel
+    SKAG.Patient.zuEntlassen ⟨2026, 3, 9⟩ ⟨.nein, false, .ja, .nein, false⟩ = .ja := by decide +kernel
 
 /-- Frage: Darf ein behördlich eingewiesener Patient auf eigenen Wunsch früher gehen?
 
@@ -94,11 +94,11 @@ theorem bestritten_nicht_verwaltungsweg :
     SKAG.Gebuehren.vollstreckung ⟨2026, 3, 9⟩ true true = .einzustellen := by decide +kernel
 
 /-- Frage: Muss ein öffentliches Spital jemanden mit Krankenversicherung aufnehmen, der zwar Spitalspflege braucht, aber nicht
-unabweisbar ist?
+unabweisbar ist und in Österreich wohnt?
 
 Ja. -/
 theorem sozialversichert_aufnehmen :
-    SKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true⟩ = .muss ∧
-      StKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true⟩ = .muss := by decide +kernel
+    SKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss ∧
+      StKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss := by decide +kernel
 
 end AustrianLawLean.Fragen.KrankenanstaltenPatienten

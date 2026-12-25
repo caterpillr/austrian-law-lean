@@ -22,6 +22,9 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): �
   Leistungsansprüche aus der sozialen Krankenversicherung bestehen, als Patientinnen/Patienten in die allgemeine Gebührenklasse
   aufzunehmen.“
 
+Die Eingabe `ablehnbarOhneWohnsitz` steht für § 82 Abs 1: „kann die Aufnahme ausgenommen in Fällen der Unabweisbarkeit,
+abgelehnt werden“.
+
 ## Stichtage
 
 * **Erlöschen und Verlängerung:** ab 7. Dezember 2012; für Bewilligungen aus der Zeit davor `offen` (sie bleiben nach § 117 Abs 1
@@ -96,15 +99,18 @@ theorem erloeschen_grenze :
       erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 11 false = .offen := by
   decide +kernel
 
-/-- § 16 Abs 1 zweiter Fall: Unterbrechung des Betriebs um mehr als fünf Jahre (letzter Betriebstag `zuletzt`).
+/-- § 16 Abs 1 zweiter Fall: Unterbrechung des Betriebs um mehr als fünf Jahre (letzter Betriebstag `zuletzt`). `jahre`: 5 oder,
+nach Verlängerung (§ 16 Abs 2), höchstens 10.
 @key 20000106/p16/abs1 -/
-def erloschenUnterbrechung (zuletzt tag : Datum) (antragAnhaengig : Bool) : Wertung :=
-  if Datum.lt zuletzt inKraft then .offen else if antragAnhaengig then .nein else .ofBool (Datum.lt (Datum.plusJahre zuletzt 5) tag)
+def erloschenUnterbrechung (zuletzt tag : Datum) (jahre : Nat) (antragAnhaengig : Bool) : Wertung :=
+  if Datum.lt zuletzt inKraft || !(decide (5 ≤ jahre) && decide (jahre ≤ 10)) then .offen
+  else if antragAnhaengig then .nein else .ofBool (Datum.lt (Datum.plusJahre zuletzt jahre) tag)
 
 theorem unterbrechung_grenze :
-    erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ false = .nein ∧
-      erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ false = .ja ∧
-      erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ true = .nein := by
+    erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ 5 false = .nein ∧
+      erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ 5 false = .ja ∧
+      erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ 10 false = .nein ∧
+      erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ 5 true = .nein := by
   decide +kernel
 
 /-- Liegt `n` Tage vor `antrag` noch ein zulässiger Antragstag (plus drei Monate nicht nach `ablauf`), und sind alle Tage von ihm
@@ -148,9 +154,9 @@ def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
   if Datum.lt stichtag ⟨2014, 1, 1⟩ then .offen else aufnahmeRegel oeffentlich p
 
 theorem aufnahme_faelle :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true⟩ = .muss ∧
-      aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .nein, true⟩ = .darfNicht ∧
-      aufnahme ⟨2013, 1, 7⟩ true ⟨.ja, false, .ja, true⟩ = .offen := by
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .nein, true, .nein⟩ = .darfNicht ∧
+      aufnahme ⟨2013, 1, 7⟩ true ⟨.ja, false, .ja, true, .nein⟩ = .offen := by
   decide +kernel
 
 /-! ## Strafen (§ 115) -/

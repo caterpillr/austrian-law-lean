@@ -149,6 +149,8 @@ inductive Begleitung where
   | muss
   | zulaessig
   | nichtZulaessig
+  /-- keine Pflicht zur Aufnahme; ein Verbot sagt der Text nicht. -/
+  | keinePflicht
   | offen
   deriving DecidableEq, Repr
 
@@ -191,26 +193,31 @@ structure Lage where
   verstoss : Wertung
   /-- unabweisbar nach § 54 Abs 4. -/
   unabweisbar : Wertung
+  /-- auf Grund besonderer Vorschriften von einer Behörde eingewiesen (§ 54 Abs 5: Unabweisbaren gleichzuhalten; ob das auch für
+  § 56 Abs 1 gilt, der nur Abs 4 nennt, ist offen). -/
+  eingewiesen : Bool
 
 /-- Ist zu entlassen? § 56 Abs 1.
 @key 20000045/p56/abs1 -/
 def zuEntlassen (stichtag : Datum) (l : Lage) : Wertung :=
   if Datum.lt stichtag ⟨2011, 6, 1⟩ then .offen
   else Wertung.oder l.beduerftigNichtMehr
-    (Wertung.oder (Wertung.ofBool l.ueberstellung) (Wertung.und l.verstoss (Wertung.nicht l.unabweisbar)))
+    (Wertung.oder (Wertung.ofBool l.ueberstellung) (Wertung.und l.verstoss
+      (Wertung.und (Wertung.nicht l.unabweisbar) (if l.eingewiesen then .offen else .ja))))
 
 /-- Wer unabweisbar ist, wird wegen Verstößen gegen die Anstaltsordnung nicht entlassen (die anderen Gründe bleiben). -/
-theorem verstoss_unabweisbar_bleibt (s : Datum) (h : Datum.lt s ⟨2011, 6, 1⟩ = false) (v : Wertung) :
-    zuEntlassen s ⟨.nein, false, v, .ja⟩ = .nein := by
-  cases v <;> simp [zuEntlassen, h, Wertung.oder, Wertung.und, Wertung.nicht, Wertung.ofBool]
+theorem verstoss_unabweisbar_bleibt (s : Datum) (h : Datum.lt s ⟨2011, 6, 1⟩ = false) (v : Wertung) (e : Bool) :
+    zuEntlassen s ⟨.nein, false, v, .ja, e⟩ = .nein := by
+  cases v <;> cases e <;> simp [zuEntlassen, h, Wertung.oder, Wertung.und, Wertung.nicht, Wertung.ofBool]
 
 theorem entlassung_gruende :
-    zuEntlassen ⟨2026, 1, 7⟩ ⟨.ja, false, .nein, .ja⟩ = .ja ∧
-      zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, true, .nein, .ja⟩ = .ja ∧
-      zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .nein⟩ = .ja ∧
-      zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .nein, .nein⟩ = .nein ∧
-      zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .offen⟩ = .offen ∧
-      zuEntlassen ⟨2010, 1, 7⟩ ⟨.ja, false, .nein, .nein⟩ = .offen := by
+    zuEntlassen ⟨2026, 1, 7⟩ ⟨.ja, false, .nein, .ja, false⟩ = .ja ∧
+      zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, true, .nein, .ja, false⟩ = .ja ∧
+      zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .nein, false⟩ = .ja ∧
+      zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .nein, .nein, false⟩ = .nein ∧
+      zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .offen, false⟩ = .offen ∧
+      zuEntlassen ⟨2010, 1, 7⟩ ⟨.ja, false, .nein, .nein, false⟩ = .offen ∧
+      zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .nein, true⟩ = .offen := by
   decide +kernel
 
 /-- Vorzeitige Entlassung auf Wunsch. -/
@@ -249,8 +256,9 @@ def obduktionRegel (oeffentlich angeordnet : Bool) (interesse : Wertung)
     (lebzeitenZugestimmt angehoerigeStimmenZu : Bool) : Obduktion :=
   if !oeffentlich then .nichtGeregelt
   else if angeordnet || interesse == .ja then .muss
+  else if interesse == .offen then .offen
   else if lebzeitenZugestimmt || angehoerigeStimmenZu then .darf
-  else if interesse == .nein then .darfNicht else .offen
+  else .darfNicht
 
 /-- § 57 Abs 1 und 2. `angeordnet`: sanitätspolizeilich oder strafprozessual; `interesse`: andere öffentliche oder wissenschaftliche
 Interessen; `lebzeitenZugestimmt`; `angehoerigeStimmenZu`.
@@ -272,6 +280,7 @@ theorem obduktion_faelle :
       obduktion ⟨2026, 1, 7⟩ true false .nein true false = .darf ∧
       obduktion ⟨2026, 1, 7⟩ true false .nein false true = .darf ∧
       obduktion ⟨2026, 1, 7⟩ true false .offen false false = .offen ∧
+      obduktion ⟨2026, 1, 7⟩ true false .offen true true = .offen ∧
       obduktion ⟨2026, 1, 7⟩ false true .ja true true = .nichtGeregelt ∧
       obduktion ⟨2010, 12, 31⟩ true true .ja true true = .offen := by
   decide +kernel
@@ -279,8 +288,8 @@ theorem obduktion_faelle :
 /-- Anwendungen der allgemeinen Sätze. -/
 example : begleitperson ⟨2026, 1, 7⟩ true .nein false false = .muss :=
   saeugling_mit_mutter ⟨2026, 1, 7⟩ (by decide +kernel) .nein false false
-example : zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .ja⟩ = .nein :=
-  verstoss_unabweisbar_bleibt ⟨2026, 1, 7⟩ (by decide +kernel) .ja
+example : zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .ja, false⟩ = .nein :=
+  verstoss_unabweisbar_bleibt ⟨2026, 1, 7⟩ (by decide +kernel) .ja false
 example : obduktion ⟨2026, 1, 7⟩ true false .nein false false = .darfNicht :=
   ohne_zustimmung_nicht ⟨2026, 1, 7⟩ (by decide +kernel)
 

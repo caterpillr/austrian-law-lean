@@ -35,7 +35,8 @@ Treffer; die Aufnahme- und Strafnormen sind nicht eigens abgefragt).
 ## Befunde
 
 * **Pflicht zur Aufnahme (`aufnahmepflicht_sozialversichert`):** Öffentliche Anstalten müssen auch nicht unabweisbare Personen mit
-  Leistungsansprüchen aus der sozialen Krankenversicherung aufnehmen, private nach § 54 Abs 2 nicht.
+  Leistungsansprüchen aus der sozialen Krankenversicherung aufnehmen, private nach § 54 Abs 2 nicht. Ohne Wohnsitz in Österreich
+  kann bei einem Ablehnungsgrund abgelehnt werden, wer nicht unabweisbar ist (§ 54 Abs 8).
 
 **Annahmen (Lesarten):** (1) ‚Unabweisbar‘ und ‚anstaltsbedürftig‘ sind Wertungen. (2) Wer auf Grund besonderer Vorschriften von einer Behörde eingewiesen wird, ist einem Unabweisbaren gleichzuhalten
 (§ 54 Abs 5); der Aufrufer gibt ihn als unabweisbar an. (3) Die Aufnahmepflicht für
@@ -47,9 +48,9 @@ Siehe ‚Stichtage‘.
 
 ## Nicht modelliert
 
-Die Aufnahme über den Aufnahmevorgang, die tagesklinische Aufnahme (§ 54 Abs 1), die Definition der Unabweisbarkeit im Einzelnen
-(§ 54 Abs 4), die Sonderklasse bei Platzmangel (§ 54 Abs 6), die Beschränkungen für Personen ohne Wohnsitz (§ 54 Abs 7 und 7a),
-die Verjährung, Tilgung und die Anzeige bei Werbeverstößen (§ 93 Abs 3 und 4).
+Der Aufnahmevorgang und die tagesklinische Aufnahme (§ 54 Abs 1), die Definition der Unabweisbarkeit im Einzelnen
+(§ 54 Abs 4), die Sonderklasse bei Platzmangel (§ 54 Abs 6), die Beschränkungen für Personen ohne Wohnsitz (§ 54 Abs 7 und die Voraussetzungen des Abs 8 im Einzelnen (Eingabe `ablehnbarOhneWohnsitz`)),
+das Nebeneinander von Geld- und Freiheitsstrafe (§ 93 Abs 3), die Anzeige bei Werbeverstößen (§ 93 Abs 4), Verjährung und Tilgung.
 -/
 
 -- Modultabelle: §§ 54 und 93 SKAG (Aufnahme, Strafrahmen) | `aufnahmepflicht_sozialversichert`
@@ -74,6 +75,9 @@ structure Person where
   unabweisbar : Wertung
   /-- Leistungsansprüche aus der sozialen Krankenversicherung. -/
   sozialversichert : Bool
+  /-- Die Person hat keinen Wohnsitz in Österreich, und ein Ablehnungsgrund liegt vor (§ 54 Abs 8 SKAG: Versorgungsauftrag; § 82
+  Abs 1 StKAG: Versorgungsauftrag oder fehlende Sicherstellung der Gebühren). `nein` bei Wohnsitz in Österreich. -/
+  ablehnbarOhneWohnsitz : Wertung
 
 /-- Die Grundregel des § 54 Abs 2 ohne Stichtag (`StKAG` §§ 67 und 87 sagen in diesen Punkten dasselbe). -/
 def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
@@ -82,7 +86,13 @@ def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
   | u =>
     match Wertung.oder p.anstaltsbeduerftig (Wertung.ofBool p.operativerEingriff) with
     | .nein => if u == .nein then .darfNicht else .offen
-    | .ja => if oeffentlich && p.sozialversichert then .muss else if u == .nein then .darf else .offen
+    | .ja =>
+      if oeffentlich && p.sozialversichert then
+        match p.ablehnbarOhneWohnsitz with
+        | .nein => .muss
+        | .ja => if u == .nein then .darf else .offen
+        | .offen => .offen
+      else if u == .nein then .darf else .offen
     | .offen => .offen
 
 /-- § 54 Abs 2.
@@ -90,21 +100,21 @@ def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
 def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
   if Datum.lt stichtag ⟨2019, 12, 1⟩ then .offen else aufnahmeRegel oeffentlich p
 
-theorem unabweisbar_muss (s : Datum) (h : Datum.lt s ⟨2019, 12, 1⟩ = false) (o : Bool) (b : Wertung) (e v : Bool) :
-    aufnahme s o ⟨b, e, .ja, v⟩ = .muss := by
+theorem unabweisbar_muss (s : Datum) (h : Datum.lt s ⟨2019, 12, 1⟩ = false) (o : Bool) (b : Wertung) (e v : Bool) (w : Wertung) :
+    aufnahme s o ⟨b, e, .ja, v, w⟩ = .muss := by
   simp [aufnahme, aufnahmeRegel, h]
 
 theorem aufnahmepflicht_sozialversichert :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true⟩ = .muss ∧
-      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .nein, true⟩ = .darf := by
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .nein, true, .nein⟩ = .darf := by
   decide +kernel
 
 theorem aufnahme_faelle :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, false, .nein, true⟩ = .darfNicht ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, false⟩ = .darf ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.offen, false, .nein, true⟩ = .offen ∧
-      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .offen, true⟩ = .offen ∧
-      aufnahme ⟨2019, 11, 30⟩ true ⟨.ja, false, .ja, true⟩ = .offen := by
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, false, .nein, true, .nein⟩ = .darfNicht ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, false, .nein⟩ = .darf ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.offen, false, .nein, true, .nein⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .offen, true, .nein⟩ = .offen ∧
+      aufnahme ⟨2019, 11, 30⟩ true ⟨.ja, false, .ja, true, .nein⟩ = .offen := by
   decide +kernel
 
 /-! ## Strafrahmen (§ 93) -/
@@ -142,8 +152,8 @@ theorem strafrahmen_faelle :
       strafrahmen ⟨2001, 12, 31⟩ true false = .nichtModelliert := by
   decide +kernel
 
-example : aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .ja, false⟩ = .muss :=
-  unabweisbar_muss _ (by decide +kernel) _ _ _ _
+example : aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .ja, false, .nein⟩ = .muss :=
+  unabweisbar_muss _ (by decide +kernel) _ _ _ _ _
 example : strafrahmen ⟨2026, 1, 7⟩ true true = strafrahmen ⟨2026, 1, 7⟩ true false := abs1_ohne_subsidiaritaet _ _ _
 
 end AustrianLawLean.SKAG.Betrieb
