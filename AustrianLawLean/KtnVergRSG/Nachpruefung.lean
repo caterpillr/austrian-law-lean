@@ -125,8 +125,8 @@ begrenzt (`mitZuschlagsgrenze`). Kein Ergebnis (`none`) für ein Einlangen vor d
 gilt seit Ende 2018). -/
 def fristEnde (eingeleitet beginn : Datum) (direktvergabe : Bool) (w : Zustellweg) (vorverfahren : Option Vorverfahren)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  covidFrei beginn 30 <|
-    (frist eingeleitet direktvergabe w).bind fun t =>
+  (frist eingeleitet direktvergabe w).bind fun t =>
+    covidFreiAntrag beginn (if vorverfahren.isSome then 2 * t + 15 else t) <|
       let ohne := fristende beginn t
       let ergebnis : Fristende.Ende → Ausgang := fun e => mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis e)
       if beginn.jahr < inkraft.jahr then none else
@@ -145,7 +145,7 @@ def fristEnde (eingeleitet beginn : Datum) (direktvergabe : Bool) (w : Zustellwe
 
 /-- § 20 K-VergRG 2018: Liegt die Entscheidung über den Antrag auf Nichtigerklärung innerhalb von zwei Monaten nach Einlangen? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) : Option Wertung.Wertung :=
-  covidFrei einlangen 70 <|
+  covidFrei einlangen 62 <|
     abInkraft inkraft eingeleitet (innerhalbMonate einlangen entscheidung 2)
 
 /-- § 15 Abs 3 und 4 K-VergRG 2018 und § 33 AVG: die Anfechtung der Ausschreibung als Kalenderdatum (`ausschreibungsEnde` im
@@ -154,7 +154,7 @@ ist offen, ob der zurückgerechnete Tag gehemmt wird (siehe Kopf). `bekanntmachu
 Ergebnis für ein früher eingeleitetes Verfahren, eine Bekanntmachung vor 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (eigenesVorverfahren : Bool) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  covidFrei bekanntmachung (max 15 (angebotsfristEnde.toTag - bekanntmachung.toTag)) <|
+  covidFreiAntrag bekanntmachung (max (antragsfristTage w) (angebotsfristEnde.toTag - bekanntmachung.toTag - 7)) <|
     if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
     let ohne := ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w
     abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
@@ -202,6 +202,14 @@ example :
       ⟨2026, 3, 17⟩ = some (.bis (.am (⟨2026, 3, 26⟩ : Datum).toTag)) ∧
     fristEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ false .elektronischOderBekanntmachung (some ⟨⟨2026, 3, 9⟩, ⟨2026, 3, 23⟩, true, true⟩) none
       ⟨2026, 3, 24⟩ = some (.bis (.am (⟨2026, 3, 27⟩ : Datum).toTag)) := by
+  decide +kernel
+
+/-- COVID-19: Beginnt die Zehntagesfrist am 20. Februar 2020, ist sie vor dem 22. März vorbei und wird gerechnet; am 16. März fällt sie
+in die Sonderzeit und bleibt ohne Ergebnis; ab dem 6. April 2020 wird wieder gerechnet (§ 3 COVID-19 Begleitgesetz Vergabe). -/
+example :
+    (fristEnde ⟨2020, 2, 3⟩ ⟨2020, 2, 20⟩ false .elektronischOderBekanntmachung none none ⟨2020, 2, 25⟩).isSome = true ∧
+    fristEnde ⟨2020, 2, 3⟩ ⟨2020, 3, 16⟩ false .elektronischOderBekanntmachung none none ⟨2020, 3, 20⟩ = none ∧
+    (fristEnde ⟨2020, 2, 3⟩ ⟨2020, 4, 6⟩ false .elektronischOderBekanntmachung none none ⟨2020, 4, 8⟩).isSome = true := by
   decide +kernel
 
 /-- Kein Ergebnis für einen Antrag bei der Ombudsstelle vor dem Fristbeginn. -/
@@ -258,6 +266,20 @@ example :
       ⟨2026, 3, 10⟩).isSome = true ∧
     fristEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 5⟩ false .elektronischOderBekanntmachung (some ⟨⟨2026, 3, 16⟩, ⟨2026, 3, 23⟩, true, true⟩) none
       ⟨2026, 3, 24⟩ = some (.bis (.am (⟨2026, 3, 24⟩ : Datum).toTag)) := by
+  decide +kernel
+
+/-- COVID-19: Grenzen der Fenster, je ein Tag davor mit Ergebnis und am ersten Tag des Fensters ohne. -/
+example :
+    (fristEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 6⟩ false .elektronischOderBekanntmachung none none ⟨2020, 2, 3⟩).isSome = true ∧
+    fristEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 7⟩ false .elektronischOderBekanntmachung none none ⟨2020, 2, 3⟩ = none ∧
+    (fristEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 10⟩ false .elektronischOderBekanntmachung (some ⟨⟨2020, 2, 12⟩, ⟨2020, 2, 20⟩, true, true⟩) none ⟨2020, 2, 3⟩).isSome = true ∧
+    fristEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 11⟩ false .elektronischOderBekanntmachung (some ⟨⟨2020, 2, 13⟩, ⟨2020, 2, 21⟩, true, true⟩) none ⟨2020, 2, 3⟩ = none ∧
+    (entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 1, 14⟩ ⟨2020, 6, 30⟩).isSome = true ∧
+    entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 1, 15⟩ ⟨2020, 6, 30⟩ = none ∧
+    (ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 6⟩ ⟨2020, 3, 16⟩ false true .elektronischOderBekanntmachung false none ⟨2020, 1, 20⟩).isSome = true ∧
+    ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 7⟩ ⟨2020, 3, 17⟩ false true .elektronischOderBekanntmachung false none ⟨2020, 1, 20⟩ = none ∧
+    (ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 12⟩ ⟨2020, 3, 23⟩ false true .elektronischOderBekanntmachung false none ⟨2020, 1, 20⟩).isSome = true ∧
+    ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 13⟩ ⟨2020, 3, 24⟩ false true .elektronischOderBekanntmachung false none ⟨2020, 1, 20⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.KtnVergRSG.Nachpruefung

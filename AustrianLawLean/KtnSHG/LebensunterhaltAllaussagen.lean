@@ -19,7 +19,7 @@ Haushaltsgemeinschaft für die Geldleistungen der volljährigen Personen) steht 
 
 ## Rechtsprechung
 
-Keine; das Grundmodul nennt die Abfrage vom 17. 12. 2026 (0 Treffer beim Vwgh und beim Lvwg). Hier nicht erneut abgefragt.
+Siehe das Grundmodul (`KtnSHG.Lebensunterhalt`). Hier nicht erneut abgefragt.
 
 ## Befunde
 

@@ -112,7 +112,7 @@ def spanne (tag : Datum) (art : Mitteilungsart) : Fristende.Ende :=
 Zuschlag oder Widerruf (§ 12 Abs 1; `mitZuschlagsgrenze`). -/
 def ende (eingeleitet tag : Datum) (art : Mitteilungsart) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) :
     Option Ausgang :=
-  covidFrei tag 15 <|
+  covidFreiAntrag tag (fristTage art) <|
     if tag.jahr < inkraft.jahr then none else
     abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis (spanne tag art)))
 
@@ -123,7 +123,7 @@ def ohneBekanntmachungEnde (eingeleitet : Datum) (veroeffentlicht : Option Datum
   match veroeffentlicht with
   | none => abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag .bisZurZuschlagserteilung)
   | some d =>
-    covidFrei d 10 <|
+    covidFreiAntrag d 10 <|
       if d.jahr < inkraft.jahr then none else
       abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis (fristende d 10)))
 
@@ -134,7 +134,7 @@ Verfahren `ohneBekanntmachung` (lit c) ist darüber hinaus bis zur Zuschlagserte
 zwischen beiden Tagen. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (art : Mitteilungsart) (ohneBekanntmachung : Bool)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  covidFrei bekanntmachung (max 15 (angebotsfristEnde.toTag - bekanntmachung.toTag)) <|
+  covidFreiAntrag bekanntmachung (max (fristTage art) (angebotsfristEnde.toTag - bekanntmachung.toTag - 7)) <|
     if bekanntmachung.jahr < inkraft.jahr || angebotsfristEnde.toTag - bekanntmachung.toTag < 7 then none else
     let siebter := Fristende.Ende.aus
       (Fristende.vorangehenderTagAvg (Fristende.argKalender .offen) (angebotsfristEnde.toTag - 7))
@@ -146,7 +146,7 @@ def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (ar
 
 /-- § 21 Abs 2: Liegt die Entscheidung innerhalb von zwei Monaten, im Unterschwellenbereich innerhalb eines Monats? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) (unterschwelle : Bool) : Option Wertung.Wertung :=
-  covidFrei einlangen 70 <|
+  covidFrei einlangen (if unterschwelle then 31 else 62) <|
     abInkraft inkraft eingeleitet
       (innerhalbMonate einlangen entscheidung (if unterschwelle then 1 else 2))
 
@@ -213,6 +213,20 @@ example :
     (ohneBekanntmachungEnde ⟨2018, 8, 21⟩ (some ⟨2018, 9, 3⟩) none ⟨2018, 9, 4⟩).isSome = true ∧
     (ausschreibungEnde ⟨2018, 8, 21⟩ ⟨2018, 9, 3⟩ ⟨2018, 9, 28⟩ .veroeffentlichung false none ⟨2018, 9, 4⟩).isSome = true ∧
     (ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ .veroeffentlichung false none ⟨2026, 3, 3⟩).isSome = true := by
+  decide +kernel
+
+/-- COVID-19: Grenzen der Fenster, je ein Tag davor mit Ergebnis und am ersten Tag des Fensters ohne. -/
+example :
+    (ohneBekanntmachungEnde ⟨2019, 1, 7⟩ (some ⟨2020, 3, 6⟩) none ⟨2020, 2, 3⟩).isSome = true ∧
+    ohneBekanntmachungEnde ⟨2019, 1, 7⟩ (some ⟨2020, 3, 7⟩) none ⟨2020, 2, 3⟩ = none ∧
+    (entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 2, 14⟩ ⟨2020, 6, 30⟩ true).isSome = true ∧
+    entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 2, 15⟩ ⟨2020, 6, 30⟩ true = none ∧
+    (entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 1, 14⟩ ⟨2020, 6, 30⟩ false).isSome = true ∧
+    entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 1, 15⟩ ⟨2020, 6, 30⟩ false = none ∧
+    (ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 6⟩ ⟨2020, 3, 16⟩ .veroeffentlichung false none ⟨2020, 1, 20⟩).isSome = true ∧
+    ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 7⟩ ⟨2020, 3, 17⟩ .veroeffentlichung false none ⟨2020, 1, 20⟩ = none ∧
+    (ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 12⟩ ⟨2020, 3, 23⟩ .veroeffentlichung false none ⟨2020, 1, 20⟩).isSome = true ∧
+    ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 13⟩ ⟨2020, 3, 24⟩ .veroeffentlichung false none ⟨2020, 1, 20⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.VbgVergNG.Nachpruefung

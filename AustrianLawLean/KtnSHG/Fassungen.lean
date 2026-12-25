@@ -16,7 +16,23 @@ Fassungen davor wurden im RIS mit Stichtag 1. Juni 2021 und 1. Juni 2024 abgeruf
 keine der in diesem Verzeichnis modellierten Bestimmungen.
 
 ## Rechtsprechung
-Abgefragt (25. 12. 2026, RIS): `judikatur "K-SHG 2021"` bei `Vwgh`, `Lvwg` und `Vfgh`, in Rechtssätzen und Entscheidungstexten, je 0 Treffer.
+Das RIS führt das Gesetz als „SHG Krnt 2021“, nicht unter dem Kurztitel; Abfragen nach „K-SHG 2021“ liefern nichts. Abgefragt am
+25. 12. 2026: beim LVwG Kärnten neun Treffer, beim VwGH und VfGH keine, auch nicht in Entscheidungstexten.
+
+* KLVwG-1495/3/2024 (18. September 2024): § 6 Abs 1 und 2, Hauptwohnsitz und tatsächlicher Aufenthalt zusammen; wie `KtnSHG.Anspruch`.
+* KLVwG-367/4/2024 (13. März 2024): § 12 Abs 2 Z 6, Zuschlag ab Gültigkeit des Behindertenpasses, gestützt auf VwGH Ro 2022/10/0027 zum
+  niederösterreichischen Recht. Ab wann ein Zuschlag zusteht, ist nicht modelliert (`KtnSHG.Zuschlaege`).
+* KLVwG-118/2/2024 (22. Jänner 2024): § 6 Abs 1 und 2 und § 35 Abs 4; wie `KtnSHG.Anspruch`.
+* KLVwG-2448/12/2023 (8. Jänner 2024, gekürzte Ausfertigung): Kürzung um 25 vH nach § 11; der Wohnbedarf wurde mangels Nachweises
+  nicht berücksichtigt (siehe `KtnSHG.Zuschlaege`).
+* KLVwG-1961/8/2022 (7. März 2023): § 6 Abs 1, tatsächlicher Aufenthalt, Abwesenheit über zwei Wochen anzuzeigen; wie
+  `KtnSHG.Verfahren.abwesenheitAnzeigepflichtig`.
+* KLVwG-1157/4/2022 (8. September 2022, Stammfassung): freiwillige Leistungen über vier Monate sind anzurechnen (§ 8 Abs 4 Z 5, VwGH
+  Ra 2018/10/0104; wie `KtnSHG.Einsatz.anzurechnen`); voller Wohnbedarf, weil die Miete darüber lag; § 23 Abs 1 Z 3 (siehe
+  `KtnSHG.Ersatz`).
+* KLVwG-820/7/2022 (4. Juli 2022) und KLVwG-94/5/2022 (10. März 2022): Für Menschen mit Behinderung geht das Kärntner
+  Chancengleichheitsgesetz vor (§ 1 Abs 2 K-ChG); nicht modelliert.
+* KLVwG-1037/5/2021 (29. Juli 2021): § 44 Abs 7; wie `KtnSHG.Verfahren.anspruchAm`.
 
 ## Nicht modelliert
 * Die Fortgeltung des Kärntner Mindestsicherungsgesetzes für Fälle vor 2021 (§ 44 Abs 5).
@@ -44,7 +60,7 @@ def fassung (stichtag : Datum) : Option Fassung :=
   else some .novelle2025
 
 /-- Die Grenzen auf beiden Seiten. -/
-theorem fassung_grenzen :
+theorem ktn_fassung_grenzen :
     fassung ⟨2020, 12, 31⟩ = none ∧ fassung ⟨2021, 1, 1⟩ = some .stamm ∧ fassung ⟨2023, 4, 30⟩ = some .stamm ∧
     fassung ⟨2023, 5, 1⟩ = some .novelle2023 ∧ fassung ⟨2024, 12, 31⟩ = some .novelle2023 ∧
     fassung ⟨2025, 1, 1⟩ = some .novelle2025 := by decide

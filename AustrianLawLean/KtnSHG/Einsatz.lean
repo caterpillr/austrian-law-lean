@@ -31,7 +31,20 @@ Elterneinkommen. Für bei Inkrafttreten laufende Leistungen nach dem 1. Mai 2023
 `KtnSHG.Verfahren`).
 
 ## Rechtsprechung
-Siehe `KtnSHG.Fassungen` (keine Treffer). Zusätzlich `judikatur "K-SHG 2021 §8"` und `§9` bei `Vwgh` und `Lvwg`: je 0.
+Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“). KLVwG-1157/4/2022 (8. September 2022, Stammfassung) rechnet freiwillige
+Leistungen über vier Monate an; das entspricht `anzurechnen`.
+
+Zur Anrechnung des Angehörigeneinkommens (§ 8 Abs 3 Z 2 der Stammfassung) zwei Erkenntnisse des VfGH zu gleichartigen Regeln anderer
+Gesetze:
+* VfGH 20. September 2024, G147/2022 (ECLI:AT:VFGH:2024:G147.2022): Die Anrechnung des ganzen den eigenen Bedarf übersteigenden
+  Elterneinkommens ohne Rücksicht auf weitere Unterhaltspflichten im Kärntner Chancengleichheitsgesetz (§ 6 Abs 1 lit b idF LGBl.
+  Nr. 23/2021) war verfassungswidrig.
+* VfGH 5. März 2026, G134/2025 (ECLI:AT:VFGH:2026:G134.2025): § 7 Abs 1 des Sozialhilfe-Grundsatzgesetzes wurde nicht aufgehoben,
+  weil er verfassungskonform auszulegen ist: Was für weitere Unterhaltspflichten verwendet oder auf die Leistungen anderer
+  Bezugsberechtigter in der Haushaltsgemeinschaft angerechnet wird, »steht es jedenfalls nicht zur Verfügung«.
+
+§ 8 Abs 3 K-SHG selbst ist nicht aufgehoben; betroffen ist nur die Stammfassung (bis 30. April 2023). `partnerAnteilStamm` gibt deshalb
+nur dann einen Betrag, wenn es keine weiteren Unterhaltspflichten und keine weiteren Bezugsberechtigten gibt, sonst `offen`.
 
 ## Befunde
 * **Der Freibetrag ist ab rund 57 v. H. des Richtsatzes gedeckelt (`freibetrag_deckel_genau`):** 35 v. H. des Nettoeinkommens erreichen
@@ -152,32 +165,37 @@ inductive Angehoerig where
 /-- § 8 Abs 3 Z 2 der Stammfassung (bis 30. April 2023): Vom Einkommen der im gemeinsamen Haushalt lebenden unterhaltspflichtigen
     Ehegatten, eingetragenen Partner, Lebensgefährten oder Elternteile (Haushalt und Unterhaltspflicht vorausgesetzt) zählt der Teil, der
     den für diese Person nach § 12 vorgesehenen Betrag übersteigt; bei Elternteilen nur, wenn die Hilfe suchende Person nicht
-    selbsterhaltungsfähig ist. `none` ab 1. Mai 2023 (die Ziffer ‚entfällt‘) und vor 2021; `some none` = offen. -/
-def partnerAnteilStamm (stichtag : Datum) (wer : Angehoerig) (einkommenCent bedarfCent : Nat) : Option (Option Nat) :=
+    selbsterhaltungsfähig ist. `weitere` sagt, ob der Angehörige weitere Unterhaltspflichten gegenüber Dritten hat oder sein Einkommen
+    auf Leistungen anderer Bezugsberechtigter der Haushaltsgemeinschaft angerechnet wird; dann ist der Anteil offen (VfGH G134/2025,
+    Kopf). `none` ab 1. Mai 2023 (die Ziffer ‚entfällt‘) und vor 2021; `some none` = offen. -/
+def partnerAnteilStamm (stichtag : Datum) (wer : Angehoerig) (einkommenCent bedarfCent : Nat) (weitere : Wertung) :
+    Option (Option Nat) :=
   if fassung stichtag ≠ some .stamm then none else
   let anteil := einkommenCent - bedarfCent
-  match wer with
-  | .partner => some (some anteil)
-  | .elternteil .ja => some (some 0)
-  | .elternteil .nein => some (some anteil)
-  | .elternteil .offen => if anteil = 0 then some (some 0) else some none
+  if anteil = 0 ∨ wer = .elternteil .ja then some (some 0)
+  else if wer = .elternteil .offen then some none
+  else if weitere = .nein then some (some anteil) else some none
 
 /-- Bis zum eigenen Bedarf zählt nichts, darüber jeder Cent; beim Elternteil nur ohne Selbsterhaltungsfähigkeit; ab 1. Mai 2023
     keine Aussage. -/
 theorem partner_grenze :
-    partnerAnteilStamm ⟨2023, 4, 30⟩ .partner 100000 100000 = some (some 0) ∧
-    partnerAnteilStamm ⟨2023, 4, 30⟩ .partner 100001 100000 = some (some 1) ∧
-    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil nein) 100001 100000 = some (some 1) ∧
-    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil ja) 100001 100000 = some (some 0) ∧
-    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil offen) 100001 100000 = some none ∧
-    partnerAnteilStamm ⟨2023, 5, 1⟩ .partner 100001 100000 = none := by decide
+    partnerAnteilStamm ⟨2023, 4, 30⟩ .partner 100000 100000 nein = some (some 0) ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ .partner 100001 100000 nein = some (some 1) ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ .partner 100001 100000 ja = some none ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ .partner 100001 100000 offen = some none ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ .partner 100000 100000 ja = some (some 0) ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil nein) 100001 100000 nein = some (some 1) ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil nein) 100001 100000 ja = some none ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil ja) 100001 100000 ja = some (some 0) ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil offen) 100001 100000 nein = some none ∧
+    partnerAnteilStamm ⟨2023, 5, 1⟩ .partner 100001 100000 nein = none := by decide
 
 /-- § 8 Abs 5 Satz 1: 35 v. H. des Nettoeinkommens aus der aufgenommenen Erwerbstätigkeit, höchstens 20 v. H. des Richtsatzes (Cent,
     abgerundet). -/
 def freibetrag (nettoCent richtsatzCent : Nat) : Nat := min (nettoCent * 35 / 100) (richtsatzCent * 20 / 100)
 
 /-- Der Freibetrag übersteigt nie den Deckel und nie 35 v. H. des Einkommens. -/
-theorem freibetrag_grenzen (n r : Nat) : freibetrag n r ≤ r * 20 / 100 ∧ freibetrag n r ≤ n * 35 / 100 := by
+theorem ktn_freibetrag_grenzen (n r : Nat) : freibetrag n r ≤ r * 20 / 100 ∧ freibetrag n r ≤ n * 35 / 100 := by
   unfold freibetrag; omega
 
 /-- Mehr Einkommen mindert den Freibetrag nie. -/

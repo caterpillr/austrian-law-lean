@@ -79,9 +79,9 @@ def frist (eingeleitet : Datum) (direktvergabe : Bool) (w : Zustellweg) : Option
 /-- § 13 Abs 1 und 2 S.VKG 2018 als Datum: das Fristende ab `beginn` (Übermittlung, Bereitstellung oder Bekanntmachung), begrenzt durch Zuschlag oder
 Widerruf (siehe `LandesVergabe.Nachpruefung.mitZuschlagsgrenze`). -/
 def fristEnde (eingeleitet beginn : Datum) (direktvergabe : Bool) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  covidFrei beginn 15 <|
-    if beginn.jahr < inkraft.jahr then none else
-    (frist eingeleitet direktvergabe w).map fun t => antragsEnde beginn t zuschlagOderWiderruf antragstag
+  if beginn.jahr < inkraft.jahr then none else
+  (frist eingeleitet direktvergabe w).bind fun t =>
+    covidFreiAntrag beginn t (some (antragsEnde beginn t zuschlagOderWiderruf antragstag))
 
 /-- § 18 S.VKG 2018: Liegt die Entscheidung innerhalb von sechs Wochen (42 Tagen) nach Einlangen? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) : Option Wertung.Wertung :=
@@ -94,7 +94,7 @@ Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, frei
 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  covidFrei bekanntmachung (max 15 (angebotsfristEnde.toTag - bekanntmachung.toTag)) <|
+  covidFreiAntrag bekanntmachung (max (antragsfristTage w) (angebotsfristEnde.toTag - bekanntmachung.toTag - 7)) <|
     if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
     abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
       (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
@@ -139,6 +139,16 @@ example :
       some (.bis (.am (⟨2026, 3, 12⟩ : Datum).toTag)) ∧
     (ausschreibungEnde ⟨2018, 12, 18⟩ ⟨2018, 12, 19⟩ ⟨2019, 1, 31⟩ false true .elektronischOderBekanntmachung none
       ⟨2018, 12, 20⟩).isSome = true := by
+  decide +kernel
+
+/-- COVID-19: Grenzen der Fenster, je ein Tag davor mit Ergebnis und am ersten Tag des Fensters ohne. -/
+example :
+    (entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 2, 3⟩ ⟨2020, 6, 30⟩).isSome = true ∧
+    entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 2, 4⟩ ⟨2020, 6, 30⟩ = none ∧
+    (ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 6⟩ ⟨2020, 3, 16⟩ false true .elektronischOderBekanntmachung none ⟨2020, 1, 20⟩).isSome = true ∧
+    ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 7⟩ ⟨2020, 3, 17⟩ false true .elektronischOderBekanntmachung none ⟨2020, 1, 20⟩ = none ∧
+    (ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 12⟩ ⟨2020, 3, 23⟩ false true .elektronischOderBekanntmachung none ⟨2020, 1, 20⟩).isSome = true ∧
+    ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 13⟩ ⟨2020, 3, 24⟩ false true .elektronischOderBekanntmachung none ⟨2020, 1, 20⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.SbgVergKG.Nachpruefung

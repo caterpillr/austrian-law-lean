@@ -87,7 +87,7 @@ theorem frage_stmk_dringlich_nein :
 die Verständigung ist ihm am 2. März 2026 zugegangen. Ist ein Zuschlag am 4. März nichtig, bevor über den Antrag entschieden ist?
 **Antwort:** Ja. Der Antrag hat bis zur Entscheidung aufschiebende Wirkung; ein Zuschlag in dieser Zeit ist nichtig (§ 22 Abs 5). -/
 theorem frage_ktn_zuschlag_waehrend_antrag_ja :
-    AustrianLawLean.LandesVergabe.Verfuegung.verstossFolge .kaernten ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none
+    AustrianLawLean.LandesVergabe.Verfuegung.verstossFolge .kaernten ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none none
       .zuschlag ⟨2026, 3, 4⟩ .nein = some .nichtig := by
   decide +kernel
 
@@ -95,7 +95,7 @@ theorem frage_ktn_zuschlag_waehrend_antrag_ja :
 sie während der aufschiebenden Wirkung abschließt?
 **Antwort:** Offen. Er darf sie nicht abschließen; eine Folge nennt § 20 Abs 5 dafür aber nicht. -/
 theorem frage_sbg_rahmenvereinbarung_offen :
-    AustrianLawLean.LandesVergabe.Verfuegung.verstossFolge .salzburg ⟨2026, 1, 5⟩ [.rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none
+    AustrianLawLean.LandesVergabe.Verfuegung.verstossFolge .salzburg ⟨2026, 1, 5⟩ [.rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none none
       .rahmenvereinbarung ⟨2026, 3, 4⟩ .nein = some .verbotenOhneFolge := by
   decide +kernel
 
@@ -103,7 +103,7 @@ theorem frage_sbg_rahmenvereinbarung_offen :
 widerrufen, ohne gegen die aufschiebende Wirkung zu verstoßen?
 **Antwort:** Ja. Nach § 20 Abs 8 ist nur die Entscheidung gesperrt, deren Untersagung beantragt wurde. -/
 theorem frage_vbg_widerruf_ja :
-    AustrianLawLean.LandesVergabe.Verfuegung.verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none
+    AustrianLawLean.LandesVergabe.Verfuegung.verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none none
       .widerruf ⟨2026, 3, 4⟩ .nein = some .nichtErfasst := by
   decide +kernel
 
@@ -133,8 +133,8 @@ theorem frage_bgld_fortfuehrung_nein :
   decide +kernel
 
 /-- **Frage:** In Vorarlberg wurde im Unterschwellenbereich rechtswidrig vergeben. Ordnet das Gesetz dafür eine Geldbuße an?
-**Antwort:** Nein. § 16 ordnet eine Geldbuße nur für den Oberschwellenbereich an; für den Unterschwellenbereich nennt er nichts. -/
-theorem frage_vbg_geldbusse_nein :
+**Antwort:** Offen. § 16 ordnet eine Geldbuße nur für den Oberschwellenbereich an. Für den Unterschwellenbereich nennt er nichts. -/
+theorem frage_vbg_geldbusse_offen :
     AustrianLawLean.LandesVergabe.Rechtsfolgen.geldbusseVorarlberg ⟨2026, 1, 5⟩ false .nichtig false = none := by
   decide +kernel
 
@@ -165,8 +165,7 @@ theorem frage_stmk_spaet_geldbusse_offen :
 
 /-- **Frage:** Die Zuschlagsentscheidung kam in Kärnten am 16. März 2020 elektronisch. Welcher war der letzte Tag für den
 Nachprüfungsantrag?
-**Antwort:** Offen. Im März und April 2020 waren die Fristen durch die COVID-19-Gesetze unterbrochen oder nicht eingerechnet; ein
-genaues Datum lässt sich hier nicht angeben. -/
+**Antwort:** Das rechnen wir hier nicht. Im Frühjahr 2020 galten Sonderregeln für Fristen. -/
 theorem frage_covid_frist_offen :
     AustrianLawLean.KtnVergRSG.Nachpruefung.fristEnde ⟨2020, 3, 2⟩ ⟨2020, 3, 16⟩ false .elektronischOderBekanntmachung none none
       ⟨2020, 3, 20⟩ = none := by

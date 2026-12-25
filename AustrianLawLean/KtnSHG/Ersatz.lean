@@ -28,7 +28,11 @@ sichergestelltem Vermögen. Die neue lit b des § 24 Abs 2 Z 4 gilt für ab dem 
 LGBl. Nr. 29/2023). Zum Übergang der übrigen Änderungen der §§ 23 und 25 sagt das Gesetz nichts.
 
 ## Rechtsprechung
-Keine; `judikatur "K-SHG 2021 §23"`, `§24`, `§25` bei `Vwgh` und `Lvwg` (25. 12. 2026): je 0 Treffer.
+Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“). LVwG Kärnten KLVwG-1157/4/2022 (8. September 2022) betrifft § 23 Abs 1 Z 3
+der Stammfassung: Zum Wort „hinreichend“ sagt es,
+* KLVwG-1157/4/2022 (ECLI:AT:LVWGKA:2022:KLVwG.1157.4.2022): »Dabei ist die gleiche Grenze maßgebend wie für die Beurteilung der Hilfsbedürftigkeit«
+
+und stützt sich auf VwGH 2009/10/0128 und 2007/10/0262. Wir lesen das auch für die geltende Fassung so (`ersatzBezieher`).
 
 ## Befunde
 * **Der Verweis des § 25 Abs 1 passt seit 2023 nicht mehr zur Zählung des § 23 Abs 1 (`verjaehrung_vermoegenserwerb_nicht_genannt`):**
@@ -71,7 +75,9 @@ theorem zeitraum_grenze :
 def ersatzfaehigerBezug (dauerleistung : Bool) (aufeinanderfolgend : Nat) : Bool := dauerleistung || decide (3 ≤ aufeinanderfolgend)
 
 /-- § 23 Abs 1 und 3: Ersatzbetrag des Beziehers in Cent: die in den letzten 36 Monaten aufgewendeten Kosten, soweit das erlangte oder
-    nachträglich bekannte Vermögen oder Einkommen reicht; nichts bei Härte oder unverhältnismäßigem Aufwand. `stichtag` bestimmt die
+    nachträglich bekannte Vermögen oder Einkommen reicht; nichts bei Härte oder unverhältnismäßigem Aufwand. `vorhandenCent` ist nur
+    der anrechenbare Teil, ohne Schonvermögen und ausgenommene Einkünfte (§ 8 Abs 4 bis 6, `KtnSHG.Einsatz`). Die Rückerstattung zu
+    Unrecht bezogener Leistungen ist etwas anderes (§ 34 Abs 3, `KtnSHG.Verfahren.rueckerstattungPflicht`). `stichtag` bestimmt die
     Fassung; vor dem 1. Mai 2023 `none`. -/
 def ersatzBezieher (stichtag : Datum) (dauerleistung : Bool) (aufeinanderfolgend kosten36Cent vorhandenCent : Nat)
     (haerteOderUnverhaeltnis : Wertung) : Option (Option Nat) :=
@@ -108,38 +114,46 @@ example : (50000 : Nat) ≤ 100000 ∧ (50000 : Nat) ≤ 50000 :=
 /-- § 23 Abs 2 (Fassung seit 1. Mai 2023; `stichtag` wie bei `ersatzBezieher`, vorher `none`, denn die Stammfassung erfasste auch
     nicht sichergestelltes Vermögen): Haftung der Erben eines Beziehers von Dauerleistungen in Cent: höchstens der Nachlass und, „sofern für sie nicht § 24 zur
     Anwendung gelangt“ (`unter24`), höchstens der Wert des innerhalb der Frist erworbenen Vermögens; nichts bei sozialer Härte. Beruht der
-    Ersatz nur auf nachträglich bekanntem Einkommen (`erworbenCent = none`), gibt das Modell ohne § 24 `some none` (offen). -/
-def haftungErben (stichtag : Datum) (kostenCent nachlassCent : Nat) (erworbenCent : Option Nat) (unter24 : Bool) (haerte : Wertung) :
-    Option (Option Nat) :=
+    Ersatz nur auf nachträglich bekanntem Einkommen (`erworbenCent = none`), gibt das Modell ohne § 24 `some none` (offen). Ohne
+    Bezug einer Dauerleistung (`dauerleistung = false`) sagt § 23 Abs 2 nichts: `some none`. -/
+def haftungErben (stichtag : Datum) (dauerleistung : Bool) (kostenCent nachlassCent : Nat) (erworbenCent : Option Nat)
+    (unter24 : Bool) (haerte : Wertung) : Option (Option Nat) :=
   if !neueFassung stichtag then none else
+  if !dauerleistung then some none else
   let ohneHaerte := if unter24 then some (min kostenCent nachlassCent) else erworbenCent.map (fun e => min kostenCent (min e nachlassCent))
   some (match haerte with
   | .ja => some 0
   | .nein => ohneHaerte
   | .offen => if ohneHaerte = some 0 then some 0 else none)
 
-theorem erben_grenzen (t : Datum) (k n e b : Nat) (h : haftungErben t k n (some e) false nein = some (some b)) :
+theorem erben_grenzen (t : Datum) (d : Bool) (k n e b : Nat) (h : haftungErben t d k n (some e) false nein = some (some b)) :
     b ≤ k ∧ b ≤ e ∧ b ≤ n := by
   unfold haftungErben at h
   split at h
   · simp at h
-  · simp at h; omega
+  · split at h
+    · simp at h
+    · simp at h; omega
 
 theorem erben_nur_einkommen_offen :
-    haftungErben ⟨2026, 1, 1⟩ 100000 50000 none false nein = some none ∧
-    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 30000) false nein = some (some 30000) ∧
-    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 80000) false nein = some (some 50000) ∧
-    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 80000) false ja = some (some 0) ∧
-    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 80000) false offen = some none ∧
-    haftungErben ⟨2023, 4, 30⟩ 100000 50000 (some 80000) false nein = none := by decide
+    haftungErben ⟨2026, 1, 1⟩ true 100000 50000 none false nein = some none ∧
+    haftungErben ⟨2026, 1, 1⟩ true 100000 50000 (some 30000) false nein = some (some 30000) ∧
+    haftungErben ⟨2026, 1, 1⟩ true 100000 50000 (some 80000) false nein = some (some 50000) ∧
+    haftungErben ⟨2026, 1, 1⟩ true 100000 50000 (some 80000) false ja = some (some 0) ∧
+    haftungErben ⟨2026, 1, 1⟩ true 100000 50000 (some 80000) false offen = some none ∧
+    haftungErben ⟨2026, 1, 1⟩ true 100000 0 (some 80000) false offen = some (some 0) ∧
+    haftungErben ⟨2026, 1, 1⟩ true 100000 50000 none false offen = some none ∧
+    haftungErben ⟨2023, 4, 30⟩ true 100000 50000 (some 80000) false nein = none ∧
+    haftungErben ⟨2026, 1, 1⟩ false 100000 50000 (some 80000) false nein = some none ∧
+    haftungErben ⟨2026, 1, 1⟩ false 100000 50000 none true ja = some none := by decide
 
 /-- Gilt für die Erben § 24, begrenzt nur der Nachlass, nicht das erworbene Vermögen. -/
 theorem erben_unter_24 :
-    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 30000) true nein = some (some 50000) ∧
-    haftungErben ⟨2026, 1, 1⟩ 100000 50000 none true nein = some (some 50000) := by decide
+    haftungErben ⟨2026, 1, 1⟩ true 100000 50000 (some 30000) true nein = some (some 50000) ∧
+    haftungErben ⟨2026, 1, 1⟩ true 100000 50000 none true nein = some (some 50000) := by decide
 
 example : (30000 : Nat) ≤ 100000 ∧ (30000 : Nat) ≤ 30000 ∧ (30000 : Nat) ≤ 50000 :=
-  erben_grenzen ⟨2026, 1, 1⟩ 100000 50000 30000 30000 (by decide)
+  erben_grenzen ⟨2026, 1, 1⟩ true 100000 50000 30000 30000 (by decide)
 
 /-- Der Ersatzpflichtige nach § 24 Abs 1 im Verhältnis zum Bezieher. -/
 inductive Verwandtschaft where
@@ -214,7 +228,7 @@ theorem uebrige_ausschluesse :
 def vonAnzeigeErfasst (anzeige aufwand leistungsende : Datum) : Option Bool :=
   (fassung aufwand).map (fun _ => Datum.le (DatumZurueck.monateZurueck anzeige 6) aufwand && Datum.le aufwand leistungsende)
 
-theorem anzeige_grenze :
+theorem ktn_anzeige_grenze :
     vonAnzeigeErfasst ⟨2026, 9, 15⟩ ⟨2026, 3, 15⟩ ⟨2026, 12, 31⟩ = some true ∧
     vonAnzeigeErfasst ⟨2026, 9, 15⟩ ⟨2026, 3, 14⟩ ⟨2026, 12, 31⟩ = some false ∧
     vonAnzeigeErfasst ⟨2026, 9, 15⟩ ⟨2027, 1, 1⟩ ⟨2026, 12, 31⟩ = some false := by decide
@@ -262,7 +276,7 @@ def rechtzeitig (stichtag geltend : Datum) (a : Anspruchsart) : Option Wertung :
       if a = .vermoegenserwerb ∧ f ≠ .stamm then none
       else some (rechtzeitigMitOderOhneVerschiebung ⟨stichtag.jahr + 3, 12, 31⟩ geltend)
 
-theorem verjaehrung_grenze :
+theorem ktn_verjaehrung_grenze :
     rechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 12, 31⟩ .nachtraeglichBekannt = some ja ∧
     rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 1, 1⟩ .nachtraeglichBekannt = some nein ∧
     rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 1, 1⟩ .dritte = some nein := by decide +kernel
@@ -301,7 +315,7 @@ def ersatzHelfer (dringend : Wertung) (krankenanstalt : Bool) (kostentag geltend
     | .nein => some 0
     | .offen => if betrag = 0 then some 0 else none)
 
-theorem helfer_grenzen :
+theorem ktn_helfer_grenzen :
     ersatzHelfer ja false ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 100 ∧
     ersatzHelfer ja false ⟨2026, 2, 28⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 0 ∧
     ersatzHelfer ja true ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 100 ∧

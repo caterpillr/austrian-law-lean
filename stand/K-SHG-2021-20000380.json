@@ -311,15 +311,5 @@
         "AustrianLawLean/KtnSHG/Ersatz.lean"
       ]
     }
-  ],
-  "judikatur": [
-    {
-      "gesichtet": [],
-      "norm": "K-SHG 2021 §12",
-      "gericht": "Lvwg",
-      "dateien": [
-        "AustrianLawLean/KtnSHG/Zuschlaege.lean"
-      ]
-    }
   ]
 }

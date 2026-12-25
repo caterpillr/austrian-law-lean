@@ -106,8 +106,9 @@ Verfügungen nach diesen Gesetzen im Treffer. Die Regeln sind nach dem Wortlaut 
   Vollstreckung.
 * Ob die Antragsvoraussetzungen offensichtlich fehlen und ob die Nachteile überwiegen (Eingaben als `Wertung`) und welche Maßnahme
   „die gelindeste“ ist.
-* Die formlose Einstellung des Verfahrens, wenn kein Nachprüfungsantrag folgt oder er nach Fristablauf zurückgezogen wird; dass die
-  Verfügung dann außer Kraft tritt, ist eine Eingabe von `verfuegungWirkt`.
+* Ob die Voraussetzungen der formlosen Einstellung vorliegen (kein zulässiger Nachprüfungsantrag binnen der Frist oder Zurückziehung
+  nach der Antragsfrist): Der Tag der Einstellung ist eine Eingabe von `verstossFolge`, das Außerkrafttreten der Verfügung eine von
+  `verfuegungWirkt`.
 * Die Nichtigkeit oder Unwirksamkeit eines Zuschlags, Abschlusses oder Widerrufs, der gegen eine erlassene Verfügung verstößt
   (K § 23 Abs 2, S § 21 Abs 2, Bgld § 11 Abs 2, Stmk § 16 Abs 5).
 -/
@@ -197,6 +198,14 @@ def waehrendWirkung (zugang entscheidung : Option Datum) (tag : Datum) : Wertung
         else if tag = z || tag = e then .offen
         else .ja
 
+/-- Der Tag, an dem die aufschiebende Wirkung endet: die Entscheidung über den Antrag oder die formlose Einstellung des Verfahrens (K §
+22 Abs 4, S § 20 Abs 4, Bgld § 8 Abs 4, Stmk § 12, Vbg § 20 Abs 2), was früher kommt. -/
+def wirkungsEnde (entscheidung einstellung : Option Datum) : Option Datum :=
+  match entscheidung, einstellung with
+  | some a, some b => some (if Datum.le a b then a else b)
+  | some a, none => some a
+  | none, b => b
+
 /-- § 5 COVID-19 Begleitgesetz Vergabe (in Kraft 5. April 2020, außer Kraft mit Ablauf des 30. Juni 2023): Ob am Tag `tag` die
 Ausnahme für Notvergaben gilt. `notvergabe`: Aus dem Antrag erkennbar oder vom Auftraggeber glaubhaft eingewendet, dass die Vergabe
 nach §§ 35, 36, 37 jeweils Abs 1 Z 4 oder 206 Abs 1 Z 5 BVergG 2018 (oder § 25 Z 4 BVergGVS 2012) der COVID-19-Bekämpfung dient. -/
@@ -225,29 +234,35 @@ def folgeBeiNotvergabe (l : Land) (begehrt : List Handlung) (zugang entscheidung
   else folgeNachLandesgesetz l (begehrt.filter (· == .widerruf)) zugang entscheidung h tag
 
 /-- K § 22 Abs 5, S § 20 Abs 5, Vbg § 20 Abs 8, Bgld § 9, Stmk § 14 mit § 5 COVID-19 Begleitgesetz Vergabe: die Folge der Handlung `h`
-des Auftraggebers am Tag `tag`, während der Antrag (`begehrt`) anhängig ist. `notvergabe` siehe `covidNotvergabe` (außerhalb seiner
+des Auftraggebers am Tag `tag`, während der Antrag (`begehrt`) anhängig ist. `einstellung` ist der Tag der formlosen Einstellung
+(`none`: keine); wie am Tag der Entscheidung ist es an ihm offen (**Lesart**). `notvergabe` siehe `covidNotvergabe` (außerhalb seiner
 Zeit ohne Wirkung). Kein Ergebnis für ein früher eingeleitetes Verfahren. -/
-def verstossFolge (l : Land) (eingeleitet : Datum) (begehrt : List Handlung) (zugang entscheidung : Option Datum) (h : Handlung)
-    (tag : Datum) (notvergabe : Wertung) : Option Folge :=
+def verstossFolge (l : Land) (eingeleitet : Datum) (begehrt : List Handlung) (zugang entscheidung einstellung : Option Datum)
+    (h : Handlung) (tag : Datum) (notvergabe : Wertung) : Option Folge :=
   abInkraft l.inkraft eingeleitet
-    (let ohne := folgeNachLandesgesetz l begehrt zugang entscheidung h tag
-     let mit_ := folgeBeiNotvergabe l begehrt zugang entscheidung h tag
+    (let ohne := folgeNachLandesgesetz l begehrt zugang (wirkungsEnde entscheidung einstellung) h tag
+     let mit_ := folgeBeiNotvergabe l begehrt zugang (wirkungsEnde entscheidung einstellung) h tag
      match covidNotvergabe tag notvergabe with
      | .nein => ohne
      | .ja => mit_
      | .offen => if ohne = mit_ then ohne else .offen)
 
 /-- K § 22 Abs 3, S § 20 Abs 3, Bgld § 8 Abs 3, Stmk § 12 Abs 3, Vbg § 20 Abs 2: Darf der Antrag auf einstweilige Verfügung am Tag
-`antragstag` noch gestellt werden? Ist schon ein Nachprüfungsantrag gestellt (`npGestellt`), steht die Frist dem nicht entgegen;
-sonst nur bis zum Ende der Nachprüfungsfrist (`npFrist`, ein `Ende` aus dem jeweiligen Fristmodul). In Vorarlberg setzt der Antrag
+`antragstag` noch gestellt werden? Ist bis dahin ein rechtzeitiger Nachprüfungsantrag gestellt (`npAntrag`, sein Tag), steht die Frist
+dem nicht entgegen; sonst nur bis zum Ende der Nachprüfungsfrist (`npFrist`, ein `Ende` aus dem jeweiligen Fristmodul). Ein verspäteter
+Nachprüfungsantrag zählt nicht. In Vorarlberg setzt der Antrag
 außerdem voraus, dass die Rechtswidrigkeit durch einen Nichtigerklärungsantrag bekämpft werden könnte (`bekaempfbar`). Ob die übrigen
 Antragsvoraussetzungen offensichtlich fehlen, ist hier nicht geprüft. Angenommen ist, dass noch weder der Zuschlag erteilt noch
 widerrufen wurde (danach gibt es nur die Feststellung); das prüft die Funktion nicht. -/
-def antragNochMoeglich (l : Land) (eingeleitet : Datum) (npGestellt : Bool) (npFrist : Fristende.Ende) (antragstag : Datum)
+def antragNochMoeglich (l : Land) (eingeleitet : Datum) (npAntrag : Option Datum) (npFrist : Fristende.Ende) (antragstag : Datum)
     (bekaempfbar : Wertung) : Option Wertung :=
   if !ab2000 antragstag then none else
   abInkraft l.inkraft eingeleitet
-    (let inFrist := if npGestellt then Wertung.ja else npFrist.rechtzeitig antragstag.toTag
+    (let nachpruefung : Wertung :=
+       match npAntrag with
+       | none => .nein
+       | some d => if ab2000 d && Datum.le d antragstag then npFrist.rechtzeitig d.toTag else .nein
+     let inFrist := nachpruefung.oder (npFrist.rechtzeitig antragstag.toTag)
      match l with
      | .vorarlberg => inFrist.und bekaempfbar
      | _ => inFrist)
@@ -355,12 +370,12 @@ def mutwillenZulaessig (l : Land) (eingeleitet : Datum) (v : Verfahren) (konzess
 sonst nichtig; der Antrag auf Untersagung des Widerrufs behält seine Wirkung, der auf Untersagung des Zuschlages sperrt den Widerruf
 dann nicht. -/
 theorem vergaberecht_covid_notvergabe :
-    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .ja = some .nichtErfasst ∧
-    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .nein = some .nichtig ∧
-    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .offen = some .offen ∧
-    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.widerruf] (some ⟨2020, 5, 2⟩) none .widerruf ⟨2020, 5, 4⟩ .ja = some .unwirksam ∧
-    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .widerruf ⟨2020, 5, 4⟩ .ja = some .nichtErfasst ∧
-    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.widerruf] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .ja = some .offen ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none none .zuschlag ⟨2020, 5, 4⟩ .ja = some .nichtErfasst ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none none .zuschlag ⟨2020, 5, 4⟩ .nein = some .nichtig ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none none .zuschlag ⟨2020, 5, 4⟩ .offen = some .offen ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.widerruf] (some ⟨2020, 5, 2⟩) none none .widerruf ⟨2020, 5, 4⟩ .ja = some .unwirksam ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none none .widerruf ⟨2020, 5, 4⟩ .ja = some .nichtErfasst ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.widerruf] (some ⟨2020, 5, 2⟩) none none .zuschlag ⟨2020, 5, 4⟩ .ja = some .offen ∧
     covidNotvergabe ⟨2020, 4, 4⟩ .ja = .nein ∧ covidNotvergabe ⟨2020, 4, 5⟩ .ja = .ja ∧
     covidNotvergabe ⟨2023, 6, 30⟩ .ja = .ja ∧ covidNotvergabe ⟨2023, 7, 1⟩ .ja = .nein := by
   decide +kernel
@@ -368,9 +383,9 @@ theorem vergaberecht_covid_notvergabe :
 /-- Ein am 2. März 2026 zugegangener Antrag auf Untersagung von Zuschlag und Rahmenvereinbarung: Eine Rahmenvereinbarung am 4. März
 ist in Kärnten, der Steiermark, im Burgenland und in Vorarlberg nichtig, in Salzburg verboten ohne genannte Folge. -/
 theorem vergaberecht_rahmenvereinbarung_salzburg :
-    verstossFolge .salzburg ⟨2026, 1, 5⟩ [.zuschlag, .rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none .rahmenvereinbarung ⟨2026, 3, 4⟩ .nein =
+    verstossFolge .salzburg ⟨2026, 1, 5⟩ [.zuschlag, .rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none none .rahmenvereinbarung ⟨2026, 3, 4⟩ .nein =
       some .verbotenOhneFolge ∧
-    ∀ l, l ≠ .salzburg → verstossFolge l ⟨2026, 1, 5⟩ [.zuschlag, .rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none
+    ∀ l, l ≠ .salzburg → verstossFolge l ⟨2026, 1, 5⟩ [.zuschlag, .rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none none
       .rahmenvereinbarung ⟨2026, 3, 4⟩ .nein = some .nichtig := by
   refine ⟨by decide +kernel, ?_⟩
   intro l h
@@ -379,26 +394,26 @@ theorem vergaberecht_rahmenvereinbarung_salzburg :
 /-- Wird nur die Untersagung des Zuschlags begehrt, erfasst die Sperre in Vorarlberg den Widerruf nicht; in den anderen vier Ländern ist
 das offen (Lesart). -/
 theorem vergaberecht_sperre_nur_beantragtes :
-    verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ .nein = some .nichtErfasst ∧
+    verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none none .widerruf ⟨2026, 3, 4⟩ .nein = some .nichtErfasst ∧
     ∀ l, l ≠ .vorarlberg →
-      verstossFolge l ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ .nein = some .offen := by
+      verstossFolge l ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none none .widerruf ⟨2026, 3, 4⟩ .nein = some .offen := by
   refine ⟨by decide +kernel, ?_⟩
   intro l h
   cases l <;> first | exact absurd rfl h | decide +kernel
 
 /-- Ohne Zugang der Verständigung gibt es für keine Handlung eine Sperre. -/
-theorem vergaberecht_ohne_zugang_keine_sperre (l : Land) (begehrt : List Handlung) (e : Option Datum) (h : Handlung) (tag : Datum) (w : Wertung)
+theorem vergaberecht_ohne_zugang_keine_sperre (l : Land) (begehrt : List Handlung) (e e' : Option Datum) (h : Handlung) (tag : Datum) (w : Wertung)
     (hi : abInkraft l.inkraft ⟨2026, 1, 5⟩ () = some ()) :
-    verstossFolge l ⟨2026, 1, 5⟩ begehrt none e h tag w = some .nichtErfasst := by
+    verstossFolge l ⟨2026, 1, 5⟩ begehrt none e e' h tag w = some .nichtErfasst := by
   have hi' : Datum.le l.inkraft ⟨2026, 1, 5⟩ = true := by
     unfold abInkraft at hi
     split at hi
     · assumption
     · contradiction
-  have ho : ∀ b, folgeNachLandesgesetz l b none e h tag = .nichtErfasst := by
+  have ho : ∀ b, folgeNachLandesgesetz l b none (wirkungsEnde e e') h tag = .nichtErfasst := by
     intro b
     simp [folgeNachLandesgesetz, waehrendWirkung]
-  have hm : folgeBeiNotvergabe l begehrt none e h tag = .nichtErfasst := by
+  have hm : folgeBeiNotvergabe l begehrt none (wirkungsEnde e e') h tag = .nichtErfasst := by
     simp [folgeBeiNotvergabe, ho]
   simp only [verstossFolge, abInkraft, hi', ho, hm, ite_true]
   cases covidNotvergabe tag w <;> rfl
@@ -482,28 +497,47 @@ theorem vergaberecht_ende_verfuegung :
     verfuegungWirkt .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ none .offen ⟨2026, 3, 19⟩ = some .offen := by
   decide +kernel
 
-/-- Vor dem Nachprüfungsantrag nur innerhalb der Nachprüfungsfrist; in Vorarlberg nur bei bekämpfbarer Rechtswidrigkeit. -/
+/-- Formlose Einstellung am 10. März 2026: davor gesperrt, an dem Tag offen, danach nicht erfasst; kommt die Entscheidung früher, zählt sie.
+Ein Zuschlag nach der Einstellung ist nicht erfasst. -/
+theorem vergaberecht_formlose_einstellung :
+    verstossFolge .kaernten ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none (some ⟨2026, 3, 10⟩) .zuschlag ⟨2026, 3, 9⟩ .nein =
+      some .nichtig ∧
+    verstossFolge .kaernten ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none (some ⟨2026, 3, 10⟩) .zuschlag ⟨2026, 3, 10⟩ .nein =
+      some .offen ∧
+    verstossFolge .kaernten ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none (some ⟨2026, 3, 10⟩) .zuschlag ⟨2026, 3, 11⟩ .nein =
+      some .nichtErfasst ∧
+    verstossFolge .kaernten ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 5⟩) (some ⟨2026, 3, 10⟩) .zuschlag
+      ⟨2026, 3, 9⟩ .nein = some .nichtErfasst ∧
+    wirkungsEnde (some ⟨2026, 3, 10⟩) (some ⟨2026, 3, 5⟩) = some ⟨2026, 3, 5⟩ ∧ wirkungsEnde none none = none ∧
+    wirkungsEnde (some ⟨2026, 3, 10⟩) none = some ⟨2026, 3, 10⟩ := by
+  decide +kernel
+
+/-- Vor dem Nachprüfungsantrag nur innerhalb der Nachprüfungsfrist; ein verspäteter Nachprüfungsantrag hilft nicht; in Vorarlberg nur bei
+bekämpfbarer Rechtswidrigkeit. -/
 theorem vergaberecht_antrag_vor_nachpruefung :
-    antragNochMoeglich .kaernten ⟨2026, 1, 5⟩ false (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 12⟩ .nein = some .ja ∧
-    antragNochMoeglich .kaernten ⟨2026, 1, 5⟩ false (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 13⟩ .ja = some .nein ∧
-    antragNochMoeglich .kaernten ⟨2026, 1, 5⟩ true (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 13⟩ .ja = some .ja ∧
-    antragNochMoeglich .vorarlberg ⟨2026, 1, 5⟩ true (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 13⟩ .nein = some .nein := by
+    antragNochMoeglich .kaernten ⟨2026, 1, 5⟩ none (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 12⟩ .nein = some .ja ∧
+    antragNochMoeglich .kaernten ⟨2026, 1, 5⟩ none (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 13⟩ .ja = some .nein ∧
+    antragNochMoeglich .kaernten ⟨2026, 1, 5⟩ (some ⟨2026, 3, 12⟩) (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 13⟩ .ja = some .ja ∧
+    antragNochMoeglich .vorarlberg ⟨2026, 1, 5⟩ (some ⟨2026, 3, 12⟩) (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 13⟩ .nein = some .nein ∧
+    antragNochMoeglich .kaernten ⟨2026, 1, 5⟩ (some ⟨2026, 3, 13⟩) (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 16⟩ .ja = some .nein ∧
+    antragNochMoeglich .kaernten ⟨2026, 1, 5⟩ (some ⟨2026, 3, 16⟩) (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 3, 13⟩ .ja = some .nein ∧
+    antragNochMoeglich .kaernten ⟨2026, 1, 5⟩ (some ⟨2026, 3, 12⟩) (.am (⟨2026, 3, 12⟩ : Datum).toTag) ⟨2026, 4, 30⟩ .ja = some .ja := by
   decide +kernel
 
 /-- Übergang: Vor dem Inkrafttreten gibt es kein Ergebnis (Kärnten: 17. gegen 18. Dezember 2018). -/
 theorem vergaberecht_verfuegung_geltungsbeginn :
-    verstossFolge .kaernten ⟨2018, 12, 17⟩ [.zuschlag] (some ⟨2019, 1, 2⟩) none .zuschlag ⟨2019, 1, 3⟩ .nein = none ∧
-    verstossFolge .kaernten ⟨2018, 12, 18⟩ [.zuschlag] (some ⟨2019, 1, 2⟩) none .zuschlag ⟨2019, 1, 3⟩ .nein = some .nichtig ∧
+    verstossFolge .kaernten ⟨2018, 12, 17⟩ [.zuschlag] (some ⟨2019, 1, 2⟩) none none .zuschlag ⟨2019, 1, 3⟩ .nein = none ∧
+    verstossFolge .kaernten ⟨2018, 12, 18⟩ [.zuschlag] (some ⟨2019, 1, 2⟩) none none .zuschlag ⟨2019, 1, 3⟩ .nein = some .nichtig ∧
     mutwillenZulaessig .kaernten ⟨2018, 12, 17⟩ .verfuegung false 1000000 1 = none := by
   decide +kernel
 
 /-- Beispiele für die übrigen Folgen. -/
 example :
-    verstossFolge .steiermark ⟨2026, 1, 5⟩ [.widerruf] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ .nein = some .unwirksam ∧
-    verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.widerruf] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ .nein = some .nichtig ∧
-    verstossFolge .burgenland ⟨2026, 1, 5⟩ [.angebotsoeffnung] (some ⟨2026, 3, 2⟩) none .angebotsoeffnung ⟨2026, 3, 4⟩ .nein =
+    verstossFolge .steiermark ⟨2026, 1, 5⟩ [.widerruf] (some ⟨2026, 3, 2⟩) none none .widerruf ⟨2026, 3, 4⟩ .nein = some .unwirksam ∧
+    verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.widerruf] (some ⟨2026, 3, 2⟩) none none .widerruf ⟨2026, 3, 4⟩ .nein = some .nichtig ∧
+    verstossFolge .burgenland ⟨2026, 1, 5⟩ [.angebotsoeffnung] (some ⟨2026, 3, 2⟩) none none .angebotsoeffnung ⟨2026, 3, 4⟩ .nein =
       some .verbotenOhneFolge ∧
-    verstossFolge .kaernten ⟨2026, 1, 5⟩ [] (some ⟨2026, 3, 2⟩) none .zuschlag ⟨2026, 3, 4⟩ .nein = some .nichtErfasst := by
+    verstossFolge .kaernten ⟨2026, 1, 5⟩ [] (some ⟨2026, 3, 2⟩) none none .zuschlag ⟨2026, 3, 4⟩ .nein = some .nichtErfasst := by
   decide +kernel
 
 end AustrianLawLean.LandesVergabe.Verfuegung

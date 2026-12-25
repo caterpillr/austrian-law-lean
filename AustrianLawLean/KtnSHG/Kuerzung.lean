@@ -25,10 +25,16 @@ Vor dem 1. Jänner 2021 `none`. Abs 4 Satz 2 sagte in der Stammfassung „in Hö
 Höhe von maximal 50%“.
 
 ## Rechtsprechung
-Keine; `judikatur "K-SHG 2021 §11"` bei `Vwgh` und `Lvwg` (25. 12. 2026): je 0 Treffer.
+Siehe `KtnSHG.Fassungen`: Treffer zum Gesetz gibt es unter der RIS-Abkürzung „SHG Krnt 2021“. LVwG Kärnten KLVwG-2448/12/2023
+(8. Jänner 2024) betrifft eine Kürzung um 25 vH nach § 11; das entspricht der ersten Stufe (`ktn_rahmen_stufen`). Zum Härteausgleich des
+Abs 4 haben wir keine Entscheidung gefunden.
+
+## Lesarten
+* **Abs 4 Satz 2 der Stammfassung** („in Höhe von 50%“): Die Hälfte selbst ist zulässig, ebenso nichts. Ob auch weniger als die Hälfte
+  zulässig ist, lässt der Wortlaut offen (`ausgleichZulaessig` gibt dort `offen`). Mehr als die Hälfte ist nicht zulässig.
 
 ## Befunde
-* **Die erste Stufe ist fest, die zweite eine Grenze (`rahmen_stufen`):** ‚zunächst um 25 vH, in Folge um maximal 50 vH‘.
+* **Die erste Stufe ist fest, die zweite eine Grenze (`ktn_rahmen_stufen`):** ‚zunächst um 25 vH, in Folge um maximal 50 vH‘.
 * **Für die ‚weitergehende Kürzung‘ nennt der Text keine Obergrenze (`rahmen_ausnahme`):** Sie ist nur in Ausnahmefällen zulässig; das
   Modell gibt dort keinen Höchstsatz an, sondern `ueberFuenfzig`.
 * **Die Schenkungskürzung ist doppelt begrenzt (`schenkung_hoechstens`):** Sie erreicht nie mehr als den Wert abzüglich sechs
@@ -44,7 +50,7 @@ Keine; `judikatur "K-SHG 2021 §11"` bei `Vwgh` und `Lvwg` (25. 12. 2026): je 0 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 11 K-SHG 2021 (Kürzung: Stufen, Anspruchsverlust, Schenkung) | `rahmen_stufen`, `ausgleich_fassungen`, `schenkung_hoechstens`
+-- Modultabelle: § 11 K-SHG 2021 (Kürzung: Stufen, Anspruchsverlust, Schenkung) | `ktn_rahmen_stufen`, `ausgleich_fassungen`, `schenkung_hoechstens`
 namespace AustrianLawLean.KtnSHG.Kuerzung
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.KtnSHG.Fassungen
@@ -100,7 +106,7 @@ def rahmen (stichtag : Datum) (erstmals : Bool) (ausnahmefall : Wertung) : Optio
     | .nein => .bisFuenfzig
     | .offen => .ausnahmeOffen)
 
-theorem rahmen_stufen :
+theorem ktn_rahmen_stufen :
     rahmen ⟨2026, 1, 1⟩ true nein = some .erste ∧ rahmen ⟨2026, 1, 1⟩ false nein = some .bisFuenfzig := by decide
 
 /-- **Lesart:** Die ‚weitergehende Kürzung‘ ist eine über die Folgestufe hinaus; bei der ersten Stufe ändert ein Ausnahmefall nichts. -/
@@ -113,7 +119,7 @@ theorem rahmen_ausnahme :
 def dauerZulaessig (stichtag : Datum) (g : Grund) (monate : Nat) : Option Bool :=
   (fassung stichtag).map (fun _ => g != .integrationspflicht || decide (3 ≤ monate))
 
-theorem dauer_grenze :
+theorem ktn_dauer_grenze :
     dauerZulaessig ⟨2026, 1, 1⟩ .integrationspflicht 2 = some false ∧ dauerZulaessig ⟨2026, 1, 1⟩ .integrationspflicht 3 = some true ∧
     dauerZulaessig ⟨2026, 1, 1⟩ .massnahmeNichtErfuellt 1 = some true := by decide
 
@@ -121,19 +127,25 @@ theorem dauer_grenze :
     abzüglich der (gedacht weiter fließenden) Leistung. -/
 def leistungBeiVerlust (bedarfCent verwirktCent : Nat) : Nat := bedarfCent - verwirktCent
 
-/-- § 11 Abs 4 Satz 2: Ist ein Härteausgleich in dieser Höhe zulässig? Ohne Härte nur 0. Stammfassung: genau die Hälfte des
-    Differenzbetrags (oder nichts; **Lesart** von „in Höhe von 50%“, die Gegenlesart ließe auch weniger zu); seit 1. Mai 2023: höchstens die
+/-- § 11 Abs 4 Satz 2: Ist ein Härteausgleich in dieser Höhe zulässig? Ohne Härte nur 0. Stammfassung: Die Hälfte des
+    Differenzbetrags ist zulässig, weniger ist `offen` (**Lesart** von „in Höhe von 50%“), mehr nicht; seit 1. Mai 2023: höchstens die
     Hälfte. -/
 def ausgleichZulaessig (stichtag : Datum) (haerte : Wertung) (ausgleichCent differenzCent : Nat) : Option Wertung :=
   match fassung stichtag with
   | none => none
-  | some f => some (oder (ofBool (ausgleichCent == 0))
-      (und haerte (ofBool (if f = .stamm then ausgleichCent * 2 == differenzCent else decide (ausgleichCent * 2 ≤ differenzCent)))))
+  | some f =>
+      let hoehe : Wertung :=
+        if ausgleichCent * 2 = differenzCent then ja
+        else if ausgleichCent * 2 < differenzCent then (if f = .stamm then offen else ja)
+        else nein
+      some (oder (ofBool (ausgleichCent == 0)) (und haerte hoehe))
 
-/-- Seit 2023 ist jeder Betrag bis zur Hälfte zulässig, vorher nur die Hälfte selbst. -/
+/-- Seit 2023 ist jeder Betrag bis zur Hälfte zulässig; vorher ist ein Betrag unter der Hälfte offen. Beide Grenzen. -/
 theorem ausgleich_fassungen :
-    ausgleichZulaessig ⟨2023, 4, 30⟩ ja 10000 40000 = some nein ∧ ausgleichZulaessig ⟨2023, 5, 1⟩ ja 10000 40000 = some ja ∧
-    ausgleichZulaessig ⟨2023, 4, 30⟩ ja 20000 40000 = some ja ∧ ausgleichZulaessig ⟨2023, 5, 1⟩ ja 20001 40000 = some nein ∧
+    ausgleichZulaessig ⟨2023, 4, 30⟩ ja 10000 40000 = some offen ∧ ausgleichZulaessig ⟨2023, 5, 1⟩ ja 10000 40000 = some ja ∧
+    ausgleichZulaessig ⟨2023, 4, 30⟩ ja 0 40000 = some ja ∧ ausgleichZulaessig ⟨2023, 4, 30⟩ ja 19999 40000 = some offen ∧
+    ausgleichZulaessig ⟨2023, 4, 30⟩ ja 20000 40000 = some ja ∧ ausgleichZulaessig ⟨2023, 4, 30⟩ ja 20001 40000 = some nein ∧
+    ausgleichZulaessig ⟨2023, 4, 30⟩ nein 10000 40000 = some nein ∧ ausgleichZulaessig ⟨2023, 5, 1⟩ ja 20001 40000 = some nein ∧
     ausgleichZulaessig ⟨2026, 1, 1⟩ nein 1 40000 = some nein ∧
     ausgleichZulaessig ⟨2026, 1, 1⟩ offen 1 40000 = some offen := by decide
 
@@ -147,7 +159,7 @@ def imZeitraum (stichtag beginnBezug : Datum) (ende : Option Datum) (schenkung :
     || (Datum.le beginnBezug schenkung && ende.all (fun e => Datum.le schenkung e)))
 
 /-- Drei Jahre davor zählt, ein Tag früher nicht; nach dem Ende des Bezugs zählt sie nicht. -/
-theorem zeitraum_grenzen :
+theorem ktn_zeitraum_grenzen :
     imZeitraum ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ none ⟨2023, 3, 1⟩ = some true ∧ imZeitraum ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ none ⟨2023, 2, 28⟩ = some false ∧
     imZeitraum ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 9, 30⟩) ⟨2026, 9, 30⟩ = some true ∧
     imZeitraum ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 9, 30⟩) ⟨2026, 10, 1⟩ = some false := by decide

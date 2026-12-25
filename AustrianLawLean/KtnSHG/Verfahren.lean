@@ -3,7 +3,7 @@ import AustrianLawLean.KtnSHG.Fassungen
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.DatumZurueck
 /-!
-# K-SHG 2021: Erbringung, Fristen des Verfahrens, Anzeige, Strafen, Übergang (§§ 16a, 21, 31, 33, 34, 41, 44)
+# K-SHG 2021: Erbringung, Fristen des Verfahrens, Anzeige, Rückerstattung, Strafen, Übergang (§§ 16a, 21, 31, 33, 34, 41, 44)
 
 Fassung: RIS, Stand 25. Dezember 2026, CC BY 4.0. Kärntner Sozialhilfegesetz 2021 (Gesetzesnummer 20000380), § 16a
 (`LKT40018056`), § 21 (`LKT40019900`; davor `LKT40015160` und `LKT40018064`), § 31 (`LKT40015170`), § 33 (`LKT40015172`), § 34
@@ -19,6 +19,14 @@ Zitate (wörtlich, Auszüge):
   Anspruchsvoraussetzungen neuerlich zu prüfen.“
 * **§ 33 Abs 2:** „Die Frist für die Erhebung einer Beschwerde beträgt sechs Wochen.“
 * **§ 34 Abs 2 (Auszug):** „binnen vier Wochen der Behörde oder dem zuständigen Träger von Privatrechten anzuzeigen.“
+* **§ 34 Abs 3:** „Personen, die Leistungen nach diesem Gesetz wegen Verletzung der Anzeigepflicht nach Abs. 2 oder wegen bewusst
+  unwahrer Angaben oder bewusster Verschweigung wesentlicher Tatsachen zu Unrecht in Anspruch genommen haben, haben diese
+  rückzuerstatten oder dafür angemessenen Ersatz zu leisten.“
+* **§ 34 Abs 5:** „Die Rückerstattung darf in angemessenen Teilbeträgen bewilligt werden, wenn sie auf andere Weise nicht möglich oder
+  der rückerstattungspflichtigen Person nicht zumutbar ist. Die Rückerstattung darf gestundet oder ganz oder teilweise nachgesehen
+  werden, wenn durch sie der Erfolg der Sozialhilfe gefährdet wäre, wenn sie zu besonderen Härten für die rückerstattungspflichtige
+  Person führen würde oder wenn das Verfahren der Rückforderung mit einem Aufwand verbunden wäre, der in keinem Verhältnis zu der zu
+  Unrecht in Anspruch genommenen Leistung steht.“
 * **§ 41 Abs 3:** „Verwaltungsübertretungen nach Abs. 1 sind von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 800 Euro
   oder mit einer Ersatzfreiheitsstrafe bis zu einer Woche zu ahnden.“
 * **§ 44 Abs 7 Satz 1 (Auszug):** „gelten bis zum Ablauf des 31. Mai 2021 abweichend von § 6 Abs. 5 Z 5 als anspruchsberechtigte
@@ -33,7 +41,8 @@ in der Fassung des Stichtags an: Abs 5 Z 6 und 7 seit 1. Jänner 2025, Abs 7 sei
 erst ab 1. Juni 2021) und Art. IV Abs. 3 LGBl. Nr. 29/2023 (Minderung erst 16 Wochen nach Inkrafttreten).
 
 ## Rechtsprechung
-Keine; `judikatur "K-SHG 2021 §21"`, `§27`, `§34`, `§41` bei `Vwgh` und `Lvwg` (25. 12. 2026): je 0 Treffer.
+Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): KLVwG-1961/8/2022 zur Anzeige der Abwesenheit, KLVwG-1037/5/2021 zum
+Übergang. Zur Rückerstattung nach § 34 Abs 3 und 5 haben wir keine Entscheidung gefunden.
 
 ## Befunde
 * **Subsidiär Schutzberechtigte, die am 1. Jänner 2021 Mindestsicherung bezogen, blieben bis 31. Mai 2021 anspruchsberechtigt
@@ -42,6 +51,8 @@ Keine; `judikatur "K-SHG 2021 §21"`, `§27`, `§34`, `§41` bei `Vwgh` und `Lvw
   (`antragsmonat_nur_stamm`).**
 
 ## Nicht modelliert
+* Die Höhe der Rückerstattung und ihres Ersatzes, ihre Verjährung und andere Grundlagen einer Rückforderung; der Hinweis nach § 34
+  Abs 7 hat im Modell keine Folge.
 * § 21 Abs 6 bis 9 (Sachleistung, Anrechnung, Pfändung, Übertragung).
 * Der Lauf der Fristen bei Zustellmängeln; die Verfolgungsverjährung (§ 31 VStG) und das Verschulden (§ 5 VStG) bei § 41.
 * § 31 Abs 1, 3 und 4 (Mandatsbescheid, Auflagen, Schriftform).
@@ -50,7 +61,7 @@ Keine; `judikatur "K-SHG 2021 §21"`, `§27`, `§34`, `§41` bei `Vwgh` und `Lvw
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 16a, 21, 31, 33, 34, 41, 44 K-SHG 2021 (Erbringung, Fristen, Strafen, Übergang) | `subsidiaer_uebergang`, `beschwerde_wochenende`, `rueckwirkung_grenze`
+-- Modultabelle: §§ 16a, 21, 31, 33, 34, 41, 44 K-SHG 2021 (Erbringung, Fristen, Rückerstattung, Strafen, Übergang) | `subsidiaer_uebergang`, `rueckerstattung_grenzen`, `beschwerde_wochenende`, `rueckwirkung_grenze`
 namespace AustrianLawLean.KtnSHG.Verfahren
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende
@@ -170,7 +181,7 @@ def dauerleistung (stichtag : Datum) (bedarfMonate : Nat) : Option Bool :=
 def zuerkennungsdauer (stichtag : Datum) (monate : Nat) (person10Abs5 : Bool) : Option Bool :=
   (fassung stichtag).map (fun _ => person10Abs5 || decide (monate ≤ 12))
 
-theorem dauer_grenzen :
+theorem ktn_dauer_grenzen :
     dauerleistung ⟨2026, 1, 1⟩ 3 = some false ∧ dauerleistung ⟨2026, 1, 1⟩ 4 = some true ∧
     zuerkennungsdauer ⟨2026, 1, 1⟩ 12 false = some true ∧ zuerkennungsdauer ⟨2026, 1, 1⟩ 13 false = some false ∧
     zuerkennungsdauer ⟨2026, 1, 1⟩ 36 true = some true := by decide
@@ -198,7 +209,7 @@ def entscheidungRechtzeitig (einlangen entscheidung : Datum) : Option Wertung :=
   (fassung einlangen).map (fun _ => rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 3) entscheidung)
 
 /-- 14. März 2026 ist ein Samstag: am Montag offen, am Dienstag zu spät. -/
-theorem entscheidungsfrist :
+theorem ktn_entscheidungsfrist :
     entscheidungRechtzeitig ⟨2025, 12, 14⟩ ⟨2026, 3, 14⟩ = some ja ∧ entscheidungRechtzeitig ⟨2025, 12, 14⟩ ⟨2026, 3, 16⟩ = some offen ∧
     entscheidungRechtzeitig ⟨2025, 12, 14⟩ ⟨2026, 3, 17⟩ = some nein := by decide +kernel
 
@@ -216,7 +227,69 @@ theorem abwesenheit_grenze :
 def anzeigeBis (bekannt : Datum) : Option Datum :=
   (fassung bekannt).map (fun _ => fristendeAvg33 (bekannt.plusTage 28))
 
-theorem anzeige_frist : anzeigeBis ⟨2026, 3, 2⟩ = some ⟨2026, 3, 30⟩ := by decide +kernel
+theorem ktn_anzeige_frist : anzeigeBis ⟨2026, 3, 2⟩ = some ⟨2026, 3, 30⟩ := by decide +kernel
+
+/-- Tatsachen zur Rückerstattung nach § 34 Abs 3. -/
+structure Rueckforderung where
+  /-- Wurde eine Leistung zu Unrecht in Anspruch genommen? -/
+  zuUnrecht : Bool
+  /-- Geschah das wegen eines der folgenden Gründe („wegen“)? -/
+  ursaechlich : Bool
+  /-- Anzeigepflicht nach Abs 2 verletzt. -/
+  anzeigeVerletzt : Bool
+  /-- Bewusst unwahre Angaben. -/
+  bewusstUnwahr : Bool
+  /-- Eine Tatsache bewusst verschwiegen. -/
+  bewusstVerschwiegen : Bool
+  /-- Ist die verschwiegene Tatsache wesentlich? -/
+  wesentlich : Wertung
+
+/-- § 34 Abs 3: Muss rückerstattet (oder angemessener Ersatz geleistet) werden? `nein` heißt nur: nicht nach § 34 Abs 3. `none` vor
+    2021. -/
+def rueckerstattungPflicht (stichtag : Datum) (r : Rueckforderung) : Option Wertung :=
+  (fassung stichtag).map (fun _ =>
+    und (ofBool (r.zuUnrecht && r.ursaechlich))
+      (oder (ofBool (r.anzeigeVerletzt || r.bewusstUnwahr)) (und (ofBool r.bewusstVerschwiegen) r.wesentlich)))
+
+/-- § 34 Abs 5 Satz 1: Darf die Behörde die Rückerstattung in Teilbeträgen bewilligen? Nur bei bestehender Pflicht. -/
+def ratenZulaessig (stichtag : Datum) (r : Rueckforderung) (andersNichtMoeglich nichtZumutbar : Wertung) : Option Wertung :=
+  (rueckerstattungPflicht stichtag r).map (fun p => und p (oder andersNichtMoeglich nichtZumutbar))
+
+/-- § 34 Abs 5 Satz 2: Darf die Behörde stunden oder ganz oder teilweise nachsehen? Nur bei bestehender Pflicht; jeder der drei Gründe
+    reicht. -/
+def stundungNachsichtZulaessig (stichtag : Datum) (r : Rueckforderung)
+    (erfolgGefaehrdet besondereHaerte aufwandUnverhaeltnismaessig : Wertung) : Option Wertung :=
+  (rueckerstattungPflicht stichtag r).map (fun p =>
+    und p (oder erfolgGefaehrdet (oder besondereHaerte aufwandUnverhaeltnismaessig)))
+
+/-- Muster: zu viel bezogen, weil die Anzeige unterblieb. -/
+def musterAnzeige : Rueckforderung :=
+  { zuUnrecht := true, ursaechlich := true, anzeigeVerletzt := true, bewusstUnwahr := false, bewusstVerschwiegen := false,
+    wesentlich := nein }
+
+/-- Ohne Unrecht oder ohne den Zusammenhang keine Pflicht; jeder der drei Gründe genügt, das Verschweigen nur bei wesentlichen
+    Tatsachen; Raten und Nachsicht brauchen Pflicht und Grund. -/
+theorem rueckerstattung_grenzen :
+    rueckerstattungPflicht ⟨2026, 1, 1⟩ musterAnzeige = some ja ∧
+    rueckerstattungPflicht ⟨2026, 1, 1⟩ { musterAnzeige with zuUnrecht := false } = some nein ∧
+    rueckerstattungPflicht ⟨2026, 1, 1⟩ { musterAnzeige with ursaechlich := false } = some nein ∧
+    rueckerstattungPflicht ⟨2026, 1, 1⟩ { musterAnzeige with anzeigeVerletzt := false } = some nein ∧
+    rueckerstattungPflicht ⟨2026, 1, 1⟩ { musterAnzeige with anzeigeVerletzt := false, bewusstUnwahr := true } = some ja ∧
+    rueckerstattungPflicht ⟨2026, 1, 1⟩
+      { musterAnzeige with anzeigeVerletzt := false, bewusstVerschwiegen := true, wesentlich := ja } = some ja ∧
+    rueckerstattungPflicht ⟨2026, 1, 1⟩
+      { musterAnzeige with anzeigeVerletzt := false, bewusstVerschwiegen := true, wesentlich := offen } = some offen ∧
+    rueckerstattungPflicht ⟨2026, 1, 1⟩
+      { musterAnzeige with anzeigeVerletzt := false, bewusstVerschwiegen := true } = some nein ∧
+    ratenZulaessig ⟨2026, 1, 1⟩ musterAnzeige ja nein = some ja ∧ ratenZulaessig ⟨2026, 1, 1⟩ musterAnzeige nein ja = some ja ∧
+    ratenZulaessig ⟨2026, 1, 1⟩ musterAnzeige nein nein = some nein ∧
+    ratenZulaessig ⟨2026, 1, 1⟩ { musterAnzeige with zuUnrecht := false } ja ja = some nein ∧
+    stundungNachsichtZulaessig ⟨2026, 1, 1⟩ musterAnzeige ja nein nein = some ja ∧
+    stundungNachsichtZulaessig ⟨2026, 1, 1⟩ musterAnzeige nein ja nein = some ja ∧
+    stundungNachsichtZulaessig ⟨2026, 1, 1⟩ musterAnzeige nein nein ja = some ja ∧
+    stundungNachsichtZulaessig ⟨2026, 1, 1⟩ musterAnzeige nein nein nein = some nein ∧
+    stundungNachsichtZulaessig ⟨2026, 1, 1⟩ { musterAnzeige with anzeigeVerletzt := false } ja ja ja = some nein ∧
+    rueckerstattungPflicht ⟨2020, 12, 31⟩ musterAnzeige = none := by decide
 
 /-- § 41 Abs 1: die vollendeten Taten. -/
 inductive Tat where
@@ -235,7 +308,7 @@ def uebertretung (tatzeit : Datum) (t : Tat) : Option Bool :=
 /-- § 41 Abs 3: Höchstmaß der Geldstrafe in Cent und der Ersatzfreiheitsstrafe in Tagen. -/
 def strafrahmen (tatzeit : Datum) : Option (Nat × Nat) := (fassung tatzeit).map (fun _ => (80000, 7))
 
-theorem strafe :
+theorem ktn_strafe :
     uebertretung ⟨2026, 1, 1⟩ (.erschlichen false) = some false ∧ uebertretung ⟨2026, 1, 1⟩ (.erschlichen true) = some true ∧
     uebertretung ⟨2026, 1, 1⟩ .pflichtVerletzt = some true ∧ strafrahmen ⟨2026, 1, 1⟩ = some (80000, 7) ∧
     strafrahmen ⟨2020, 12, 31⟩ = none := by decide

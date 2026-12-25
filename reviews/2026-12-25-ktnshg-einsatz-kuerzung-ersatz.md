@@ -118,6 +118,8 @@ einem bzw. zwei Erwachsenen mit 100 und 140 v. H. greift sie ohne Zuschläge auc
 * Die wörtlichen Zitate der neuen Modulköpfe stehen im Gesetzestext.
 * Die übrigen Fragen stimmen mit der vorab gegebenen eigenen Antwort überein.
 * Rechtsprechung, eine Abfrage wiederholt: `judikatur "K-SHG 2021 §12"` beim `Lvwg`, 0 Treffer.
+  Berichtigung (Maintainer, 25. 12. 2026): Das RIS führt das Gesetz als „SHG Krnt 2021“; dort gibt es beim LVwG neun Treffer
+  (`reviews/2026-12-25-pr-1380-maintainer.md`).
 * Als „ohne Wirkung“ eingestufte Paragraphen nachgelesen: §§ 2 und 5 bestätigt; § 7 nicht ganz (Befund 9).
 
 ## Erledigung

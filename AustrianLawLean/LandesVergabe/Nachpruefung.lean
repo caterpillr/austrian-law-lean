@@ -72,8 +72,11 @@ Lesarten, die der Wortlaut offen lässt (im Kopf jeder Definition genannt):
 § 2 Abs 1 COVID-19-VwBG (`NOR40222503`, mit § 6 Abs 1 `NOR40221452` für die Verwaltungsgerichte) rechnet die Zeit vom
 22. März 2020 bis zum Ablauf des 30. April 2020 in Fristen für verfahrenseinleitende Anträge und in Entscheidungsfristen nicht ein. § 3
 COVID-19 Begleitgesetz Vergabe (`NOR40228748`, ursprünglich `NOR40222489`), Bundesverfassungsgesetz für alle Vergabesachen, beendet
-diese Verlängerung für die Nachprüfung mit seinem Inkrafttreten. Wie die beiden zusammen ein einzelnes Fristende verschieben, rechnet
-das Modell nicht: Jede Fristfunktion, deren Frist in diese Zeit fällt, gibt `none` (`covidBetroffen`).
+diese Verlängerung für die Nachprüfung mit seinem Inkrafttreten am 5. April 2020. Wie die beiden zusammen ein einzelnes Fristende
+verschieben, rechnen wir hier nicht: Ob die Tage vom 22. März bis 4. April ausgenommen bleiben oder die Verlängerung ganz wegfällt und
+wie das mit freien Tagen und rückwärts gerechneten Fristen zusammengeht, lässt der Wortlaut offen. Fristen, die in diese Zeit fallen,
+geben `none` = nicht gerechnet: Antragsfristen der Nachprüfung, die bis 5. April 2020 begonnen haben (`covidBetroffenAntrag`), andere
+Fristen bis 30. April (`covidBetroffen`).
 
 ## Rechtsprechung
 
@@ -167,6 +170,15 @@ def covidBetroffen (beginn : Datum) (tage : Nat) : Bool :=
 /-- Kein Ergebnis, wenn die Frist in die COVID-Zeit fällt (`covidBetroffen`). -/
 def covidFrei {α : Type} (beginn : Datum) (tage : Nat) (x : Option α) : Option α :=
   if covidBetroffen beginn tage then none else x
+
+/-- Wie `covidBetroffen`, für Antragsfristen der Nachprüfung: § 3 COVID-19 Begleitgesetz Vergabe beendete die Verlängerung am 5. April
+2020; eine Frist, die erst danach beginnt, ist nicht betroffen. -/
+def covidBetroffenAntrag (beginn : Datum) (tage : Nat) : Bool :=
+  Datum.le beginn ⟨2020, 4, 5⟩ && covidBetroffen beginn tage
+
+/-- Kein Ergebnis, wenn die Antragsfrist in die COVID-Zeit fällt (`covidBetroffenAntrag`). -/
+def covidFreiAntrag {α : Type} (beginn : Datum) (tage : Nat) (x : Option α) : Option α :=
+  if covidBetroffenAntrag beginn tage then none else x
 
 /-- Das Fristende einer Frist von `tage` Tagen ab dem Tag `beginn` (Lesart: der Tag des Beginns zählt nicht mit). Das
 rechnerische Datum wird nach § 33 Abs 2 AVG bzw. Art 5 EuFrÜb verschoben, mit dem Baustein `Fristende.endeAvgOderArt5`; die
@@ -336,6 +348,13 @@ März); ab dem 30. April betroffen, ab dem 1. Mai nicht. -/
 theorem landesvergabe_covid_fenster :
     covidBetroffen ⟨2020, 3, 6⟩ 10 = false ∧ covidBetroffen ⟨2020, 3, 7⟩ 10 = true ∧
     covidBetroffen ⟨2020, 4, 30⟩ 10 = true ∧ covidBetroffen ⟨2020, 5, 1⟩ 10 = false := by
+  decide +kernel
+
+/-- COVID-19, Antragsfristen der Nachprüfung: bis zum 5. April 2020 betroffen, ab dem 6. April nicht; vor dem Fenster wie sonst. -/
+theorem landesvergabe_covid_antrag_fenster :
+    covidBetroffenAntrag ⟨2020, 3, 6⟩ 10 = false ∧ covidBetroffenAntrag ⟨2020, 3, 7⟩ 10 = true ∧
+    covidBetroffenAntrag ⟨2020, 4, 5⟩ 10 = true ∧ covidBetroffenAntrag ⟨2020, 4, 6⟩ 10 = false ∧
+    covidFreiAntrag ⟨2020, 4, 5⟩ 10 (some 1) = none ∧ covidFreiAntrag ⟨2020, 4, 6⟩ 10 (some 1) = some 1 := by
   decide +kernel
 
 end AustrianLawLean.LandesVergabe.Nachpruefung

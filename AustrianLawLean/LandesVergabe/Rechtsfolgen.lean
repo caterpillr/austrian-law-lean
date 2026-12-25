@@ -63,13 +63,14 @@ Wie in `LandesVergabe.Verfuegung`: `none` für Vergabeverfahren, die vor dem Ink
 * **Salzburg, Abs 6 und § 27:** Der Wortlaut verlangt kein Überwiegen. Ohne feststehendes Überwiegen ist das Ergebnis `offen`, nicht
   `nein`.
 * **Widerruf in Konzessionsvergabeverfahren (K § 29, S § 27):** Dort genügt die Feststellung nach § 6 Abs 4 Z 1, eine Beschränkung auf
-  den Unterschwellenbereich nennt der Text dafür nicht. Die Feststellung nach Z 3 (Widerruf ohne Mitteilung) nennt er für Konzessionen
-  nicht eigens; ob sie auch dort genügt, ist `offen`.
+  den Unterschwellenbereich nennt der Text dafür nicht. Die Feststellung nach Z 3 (Widerruf ohne Mitteilung) nennen beide Bestimmungen
+  ohne Einschränkung, also auch für Konzessionen.
 * **Abs 7, Zeitschranke:** Ob sich die 30-Tage-Frist nur an Bieter mit Mitteilung bzw. Nicht-Bieter mit Bekanntgabe richtet, folgt aus
   dem Einschub; fehlt die Mitteilung oder Bekanntgabe, gilt die Sechsmonatsfrist. „Ab dem auf die Zuschlagserteilung folgenden Tag“
   lässt den ersten und den zweiten Tag als Anfang zu: Das Ende ist eine Spanne.
-* **Vorarlberg ohne Antrag auf Unwirksamerklärung:** § 4 Abs 4 lässt ihn im Feststellungsantrag zu, § 14 Abs 1 nennt ihn nicht. Ohne
-  Antrag (`unwirksamkeitBeantragt`) ist die Unwirksamkeit `offen`.
+* **Vorarlberg ohne Antrag auf Unwirksamerklärung:** § 4 Abs 4 lässt ihn im Feststellungsantrag zu, § 14 Abs 1 (Vertrag) und § 18
+  (Widerruf) nennen ihn nicht. Ohne Antrag ist die Unwirksamkeit `offen` (`antragVorarlberg`); beim Vertrag und beim Widerruf
+  antwortet das Modell dann gleich.
 * **Geldbuße ohne Offenkundigkeit:** Bleibt der Vertrag im Unterschwellenbereich, weil Abs 3 nicht greift, ist offen, ob das ein
   Absehen im Sinn der Geldbußen-Bestimmung ist (`nichtOffenkundig`).
 * **Steiermark, verspäteter Antrag:** Abs 2 bis 6 gelten dann nicht; anders als K § 28 Abs 9 Satz 2 (Sbg § 26 Abs 9, Bgld § 16 Abs 9)
@@ -210,7 +211,8 @@ def vertragsfolge (l : Land) (eingeleitet : Datum) (f : Vertragsfall) : Option V
 /-- Die Tatsachen und Wertungen für die Entscheidung in Vorarlberg (§§ 14, 15). -/
 structure VertragsfallVbg where
   oberschwelle : Bool
-  /-- Hätte der Antragsteller auch rechtmäßig keine echte Chance auf den Zuschlag gehabt (§ 13 Abs 2)? -/
+  /-- Ist auf Antrag des Auftraggebers festgestellt, dass der Antragsteller auch rechtmäßig keine echte Chance auf den Zuschlag gehabt
+  hätte (§ 13 Abs 2)? -/
   keineEchteChance : Wertung
   /-- Rechtfertigen zwingende Gründe das Fortbestehen, und ist das beantragt? (§ 14 Abs 2 lit b) -/
   zwingendeGruende : Wertung
@@ -225,6 +227,9 @@ structure VertragsfallVbg where
   nicht mehr möglich, § 8 Abs 3)? -/
   unwirksamkeitBeantragt : Bool
   deriving DecidableEq, Repr
+
+/-- Ob nach dem Antrag nach § 4 Abs 4 unwirksam zu erklären ist: Mit Antrag ja, ohne Antrag offen (Lesart im Kopf). -/
+def antragVorarlberg (beantragt : Bool) : Wertung := if beantragt then .ja else .offen
 
 /-- Vbg §§ 14 und 15: Unwirksamerklärung von Anfang an, sonst Aufhebung. § 14 Abs 2 lit a und b und Abs 3 hindern die Unwirksamkeit und
 nach § 15 Abs 3 auch die Aufhebung; § 15 Abs 2 geht Abs 1 vor. Ohne Antrag nach § 4 Abs 4 ist offen, ob unwirksam zu erklären ist
@@ -244,7 +249,7 @@ def vertragsfolgeVorarlberg (eingeleitet : Datum) (f : VertragsfallVbg) : Option
        | .nein =>
          match f.nichtRueckstellbar with
          | .ja => .teilweise
-         | .nein => if f.unwirksamkeitBeantragt then .nichtig else .offen
+         | .nein => if antragVorarlberg f.unwirksamkeitBeantragt = .ja then .nichtig else .offen
          | .offen => .offen)
 
 /-- K § 28 Abs 7, S § 26 Abs 7, Bgld § 16 Abs 7, Stmk § 19 Abs 2: Wurde der Antrag nach Abs 1 Z 2 bis 4 früh genug eingebracht, dass die
@@ -337,8 +342,8 @@ und in der Steiermark nennen keine. -/
 def eigeneKonzessionsregel (l : Land) (konzession : Bool) : Bool := konzession && (l == .kaernten || l == .salzburg)
 
 /-- K § 29, S § 27, Bgld § 16a, Stmk § 22 Abs 10: Ist der Widerruf für unwirksam zu erklären? Immer nur auf Antrag. Bei einer
-rechtswidrigen Erklärung nur im Unterschwellenbereich, in Konzessionsvergabeverfahren in Kärnten und Salzburg auch darüber; dort ist bei
-fehlender Mitteilung offen, ob die Bestimmung greift (Lesart im Kopf). Vorarlberg hat andere Voraussetzungen
+rechtswidrigen Erklärung nur im Unterschwellenbereich, in Konzessionsvergabeverfahren in Kärnten und Salzburg auch darüber; bei
+fehlender Mitteilung greift sie ohne diese Beschränkung. Vorarlberg hat andere Voraussetzungen
 (`widerrufUnwirksamVorarlberg`, dort `none`). -/
 def widerrufUnwirksam (l : Land) (eingeleitet : Datum) (oberschwelle konzession : Bool) (art : Widerrufsfall) (beantragt : Bool)
     (interesseBieterUeberwiegt : Wertung) : Option Wertung :=
@@ -347,7 +352,7 @@ def widerrufUnwirksam (l : Land) (eingeleitet : Datum) (oberschwelle konzession 
     (let erfasst : Wertung :=
        match art with
        | .widerrufRechtswidrig => Wertung.ofBool (!oberschwelle || eigeneKonzessionsregel l konzession)
-       | .ohneMitteilung => if eigeneKonzessionsregel l konzession then .offen else .ja
+       | .ohneMitteilung => .ja
      let abwaegung : Wertung :=
        match l, interesseBieterUeberwiegt with
        | .salzburg, .ja => .ja
@@ -362,8 +367,8 @@ des Auftraggebers festgestellt). -/
 def widerrufUnwirksamVorarlberg (eingeleitet : Datum) (beantragt ohneMitteilung : Bool)
     (ohneAnerkanntenGrund interesseAntragstellerUeberwiegt keineEchteChance : Wertung) : Option Wertung :=
   abInkraft Land.vorarlberg.inkraft eingeleitet
-    (if !beantragt || !ohneMitteilung then .nein
-     else (ohneAnerkanntenGrund.und interesseAntragstellerUeberwiegt).und keineEchteChance.nicht)
+    (if !ohneMitteilung then .nein
+     else (antragVorarlberg beantragt).und ((ohneAnerkanntenGrund.und interesseAntragstellerUeberwiegt).und keineEchteChance.nicht))
 
 /-! ## Sätze -/
 
@@ -507,8 +512,9 @@ theorem vergaberecht_widerruf_konzession :
     widerrufUnwirksam .salzburg ⟨2026, 1, 5⟩ true true .widerrufRechtswidrig true .ja = some .ja ∧
     widerrufUnwirksam .burgenland ⟨2026, 1, 5⟩ true true .widerrufRechtswidrig true .ja = some .nein ∧
     widerrufUnwirksam .steiermark ⟨2026, 1, 5⟩ true true .widerrufRechtswidrig true .ja = some .nein ∧
-    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true true .ohneMitteilung true .ja = some .offen ∧
-    widerrufUnwirksam .salzburg ⟨2026, 1, 5⟩ true true .ohneMitteilung true .ja = some .offen ∧
+    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true true .ohneMitteilung true .ja = some .ja ∧
+    widerrufUnwirksam .salzburg ⟨2026, 1, 5⟩ true true .ohneMitteilung true .ja = some .ja ∧
+    widerrufUnwirksam .burgenland ⟨2026, 1, 5⟩ true true .ohneMitteilung true .ja = some .ja ∧
     widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true true .ohneMitteilung true .nein = some .nein ∧
     widerrufUnwirksam .steiermark ⟨2026, 1, 5⟩ true true .ohneMitteilung true .ja = some .ja := by
   decide +kernel
@@ -517,7 +523,9 @@ theorem vergaberecht_widerruf_konzession :
 Antragstellers; nicht ohne echte Chance. -/
 theorem vergaberecht_vorarlberg_widerruf :
     widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .ja .nein = some .ja ∧
-    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ false true .ja .ja .nein = some .nein ∧
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ false true .ja .ja .nein = some .offen ∧
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ false true .nein .ja .nein = some .nein ∧
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ false false .ja .ja .nein = some .nein ∧
     widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true false .ja .ja .nein = some .nein ∧
     widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .nein .ja .nein = some .nein ∧
     widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .nein .nein = some .nein ∧

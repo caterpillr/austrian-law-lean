@@ -30,7 +30,8 @@ Vor dem 1. Jänner 2021 `none`. Z 7 gibt es seit 1. Jänner 2025; bis dahin verl
 gibt es seit 1. Mai 2023.
 
 ## Rechtsprechung
-Keine; `judikatur "K-SHG 2021 §12"` und `§13` bei `Vwgh` und `Lvwg` (25. 12. 2026): je 0 Treffer.
+Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): KLVwG-367/4/2024 zum Zuschlag nach Z 6 ab Gültigkeit des
+Behindertenpasses (nicht modelliert), KLVwG-2448/12/2023 und KLVwG-1157/4/2022 zum Wohnbedarf.
 
 ## Befunde
 * **Die 20-v.-H.-Untergrenze hängt daran, was als ‚Geldleistung für den allgemeinen Lebensunterhalt‘ zählt
@@ -44,6 +45,10 @@ Keine; `judikatur "K-SHG 2021 §12"` und `§13` bei `Vwgh` und `Lvwg` (25. 12. 2
   Summe um 25 v. H.; deckt sie ihn nicht, wird der Rest ausgezahlt.
 
 ## Nicht modelliert
+* Die tatsächlichen Wohnkosten: § 12 Abs 5 bemisst den Wohnbedarf mit 25 vH, § 12 und § 13 nennen keine Abhängigkeit von den
+  Kosten im Einzelfall (§ 12 Abs 1 spricht nur vom „Maß des Notwendigen“). Das LVwG Kärnten berücksichtigt den Wohnbedarf ohne
+  Nachweis aber nicht (KLVwG-2448/12/2023) und voll, wenn die Miete darüber liegt (KLVwG-1157/4/2022). Das Modell setzt Wohnkosten
+  mindestens in Höhe des Wohnbedarfs voraus.
 * Die jährliche Anpassung des Zuschlags nach Z 7 (§ 108f ASVG): Das Modell gibt das Vielfache des Grundbetrags an, nicht den Betrag
   eines bestimmten Jahres.
 * Die Reduktion bei teilweiser Bedarfsdeckung nach Abs 6 Satz 2 (ohne Rechenregel: `offen`).
