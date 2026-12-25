@@ -2482,6 +2482,7 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.DiagrammLinks
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
+import AustrianLawLean.Grundlagen.Geregelt
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.HemmungFruehjahr2020

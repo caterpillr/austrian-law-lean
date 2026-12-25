@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Geregelt
 /-!
 # Steiermark: Dauer des Hundekundenachweises (Stmk. Hundekundenachweis-Verordnung)
 
@@ -17,7 +19,7 @@ Nicht abgefragt: Die Zahl steht im Wortlaut.
 ## Befunde
 
 * Wer in den letzten fünf Jahren keinen Hund gehalten hat (`StLSG.Tierhaltung.nachweisPflicht`), braucht eine
-  vierstündige Ausbildung (`stmk_hundekunde_vier_stunden`).
+  vierstündige Ausbildung (`stmk_hundekunde_vier_stunden`); vor dem 1. Jänner 2013 sagt das Modell nichts.
 
 ## Nicht modelliert
 
@@ -30,15 +32,32 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.StLSG.Hundekunde
 
+open AustrianLawLean.Grundlagen
+
+/-- § 1 gilt seit 1. Jänner 2013 (RIS, `LST40003238`). -/
+def inkraft : Datum := ⟨2013, 1, 1⟩
+
 /-- § 1: Die Ausbildung dauert vier Stunden.
 
 @key 20000216/p1 -/
 def ausbildungStunden : Nat := 4
 
-/-- § 1: Genügt eine Ausbildung dieser Dauer? -/
-def genuegt (stunden : Nat) : Bool := ausbildungStunden ≤ stunden
+/-- § 1: Genügt an diesem Tag eine Ausbildung dieser Dauer? `none` vor dem 1. Jänner 2013. -/
+def genuegt (d : Datum) (stunden : Nat) : Option Bool :=
+  if Datum.lt d inkraft then none else some (ausbildungStunden ≤ stunden)
+
+/-- Die gelesenen Gesetze kennen keine Rassenliste. -/
+def rassenliste : Geregelt (List String) := .schweigt "keine Rassenliste im Sicherheitsgesetz und der Verordnung"
+
+/-- Höchstzahl: in den gelesenen Gesetzen keine. -/
+def hoechstzahl : Geregelt Nat := .schweigt "keine Höchstzahl in den gelesenen Bestimmungen"
+
+/-- Mindestalter: in den gelesenen Gesetzen keines. -/
+def mindestalter : Geregelt Nat := .schweigt "kein Mindestalter in den gelesenen Bestimmungen" 
 
 /-- Befund: Vier Stunden genügen, drei nicht. -/
-theorem stmk_hundekunde_vier_stunden : genuegt 4 = true ∧ genuegt 3 = false := by decide
+theorem stmk_hundekunde_vier_stunden :
+    genuegt ⟨2026, 12, 25⟩ 4 = some true ∧ genuegt ⟨2026, 12, 25⟩ 3 = some false ∧
+    genuegt ⟨2013, 1, 1⟩ 4 = some true ∧ genuegt ⟨2012, 12, 31⟩ 4 = none := by decide
 
 end AustrianLawLean.StLSG.Hundekunde

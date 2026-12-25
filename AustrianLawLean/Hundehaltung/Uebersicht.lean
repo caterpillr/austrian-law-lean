@@ -2,6 +2,7 @@ import AustrianLawLean.Hundehaltung
 import AustrianLawLean.WrTHG.Sachkunde
 import AustrianLawLean.StLSG.Hundekunde
 import AustrianLawLean.GemeindeAbg.Hundeabgabe
+import AustrianLawLean.Grundlagen.Geregelt
 /-!
 # Hunde: die Tabellen der Übersichtsseite, aus den Fachfunktionen berechnet
 
@@ -17,8 +18,10 @@ Siehe die eingebundenen Module.
 
 * **Neun Länder, fünf Antworten beim Führen (`leine_oder_maulkorb_sechs_laender`):** Für einen gewöhnlichen
   Hund an einem öffentlichen Ort im Ort genügt in Wien, Niederösterreich, Oberösterreich, der Steiermark,
-  Tirol und Kärnten eines von beiden; in Salzburg, im Burgenland und in Vorarlberg verlangt das Landesgesetz
-  dort nichts.
+  Tirol und Kärnten eines von beiden; in Salzburg, im Burgenland und in Vorarlberg gibt es dort keine
+  allgemeine Leinenpflicht (die Aufsichtspflicht gilt trotzdem, und die Gemeinde kann mehr anordnen).
+* **Wien, Maulkorb unter vielen Menschen (`wien_menschenansammlung_maulkorb`):** In Lokalen, Öffis, Geschäften
+  und bei Veranstaltungen braucht in Wien jeder Hund einen Maulkorb, die Leine allein genügt nicht.
 
 **Annahmen:** „Im Ort“ ist ein öffentlicher Ort ohne Park, Menschenansammlung oder Verkehrsmittel; in
 Kärnten ein Ort mit vielen Menschen, Tieren oder Verkehrsmitteln.
@@ -30,7 +33,7 @@ Die Verordnungen der Gemeinden und alles, was die eingebundenen Module nicht mod
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Übersichtsseite Hunde (neun Länder) | `leine_oder_maulkorb_sechs_laender`
+-- Modultabelle: Übersichtsseite Hunde (neun Länder) | `leine_oder_maulkorb_sechs_laender`, `wien_menschenansammlung_maulkorb`
 
 namespace AustrianLawLean.Hundehaltung.Uebersicht
 
@@ -100,8 +103,8 @@ inductive Frist where
   | wochen (n : Nat)
   /-- Monate. -/
   | monate (n : Nat)
-  /-- In den gelesenen Gesetzen keine Frist gefunden. -/
-  | nichtErfasst
+  /-- Tage. -/
+  | tage (n : Nat)
   /-- Im gelesenen Landesgesetz keine Meldepflicht. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
@@ -112,6 +115,8 @@ inductive Schwelle where
   | ueberWochen (n : Nat)
   /-- Hunde über so vielen Monaten. -/
   | ueberMonate (n : Nat)
+  /-- Ab Vollendung so vieler Monate. -/
+  | abMonate (n : Nat)
   /-- Im Wortlaut kein Alter. -/
   | ohne
   deriving DecidableEq, Repr
@@ -121,13 +126,27 @@ def rassenNoe : List NOeHHG.Gefaehrlichkeit.Rasse :=
   [.bullterrier, .americanStaffordshireTerrier, .staffordshireBullterrier, .dogoArgentino, .pitBull, .bandog,
    .rottweiler, .tosaInu]
 
+/-- Zahl der Rassen aus einem Eintrag des Landesmoduls; das Schweigen zählt als 0 (keine Liste). -/
+def laenge : Geregelt (List String) → Nat
+  | .wert l => l.length
+  | .schweigt _ => 0
+
 /-- Zahl der Rassen in der Liste des Landes (Gesetz oder Verordnung); 0: in den gelesenen Texten keine Liste. -/
 def rassen : Bundesland → Nat
   | .wien => WrTHG.Pflichthunde.liste.length
   | .niederoesterreich => (rassenNoe.filter NOeHHG.Gefaehrlichkeit.Rasse.gelistet).length
   | .oberoesterreich => OoeHHG.Hundehaltung.spezielleRassen.length
   | .vorarlberg => VbgLSG.Hundehaltung.kampfhunde.length
-  | .burgenland | .kaernten | .salzburg | .steiermark | .tirol => 0
+  | .burgenland => laenge BgldLSG.Hundehaltung.rassenliste
+  | .kaernten => laenge KtnLSiG.Hundehaltung.rassenliste
+  | .salzburg => laenge SbgLSG.Hundehaltung.rassenliste
+  | .steiermark => laenge StLSG.Hundekunde.rassenliste
+  | .tirol => laenge TirLPG.Hundehaltung.rassenliste
+
+/-- Sachkunde aus einem Eintrag des Landesmoduls. -/
+def stundenOderNichts : Geregelt Nat → Sachkunde
+  | .wert n => .stunden n
+  | .schweigt _ => .nichtGeregelt
 
 /-- Die Sachkunde je Land. -/
 def sachkunde : Bundesland → Sachkunde
@@ -138,10 +157,17 @@ def sachkunde : Bundesland → Sachkunde
   | .steiermark => .stunden StLSG.Hundekunde.ausbildungStunden
   | .tirol => .einheiten TirLPG.Hundehaltung.sachkundeEinheiten
   | .burgenland =>
-      if BgldLSG.Hundehaltung.erlaubt stichtag false false false false = some true ∧
-          BgldLSG.Hundehaltung.erlaubt stichtag true false true true = some false then .nurAuffaellig
+      if BgldLSG.Hundehaltung.auffaelligeHundePflichtErfuellt stichtag false false false false false = some true ∧
+          BgldLSG.Hundehaltung.auffaelligeHundePflichtErfuellt stichtag true false false true true = some false then
+        .nurAuffaellig
       else .nichtGeregelt
-  | .kaernten | .vorarlberg => .nichtGeregelt
+  | .kaernten => stundenOderNichts KtnLSiG.Hundehaltung.sachkunde
+  | .vorarlberg => stundenOderNichts VbgLSG.Hundehaltung.sachkunde
+
+/-- Haftpflicht aus einem Eintrag des Landesmoduls. -/
+def summeOderNichts : Geregelt Nat → Haftpflicht
+  | .wert c => .summe c
+  | .schweigt _ => .nichtGeregelt
 
 /-- Die Haftpflicht je Land. -/
 def haftpflicht (l : Bundesland) : Haftpflicht :=
@@ -149,13 +175,18 @@ def haftpflicht (l : Bundesland) : Haftpflicht :=
   | some c => .summe c
   | none =>
       match l with
-      | .tirol => if TirLPG.Hundehaltung.haftpflichtfristMonate = 1 then .ohneSumme else .nichtGeregelt
+      | .tirol =>
+          match TirLPG.Hundehaltung.haftpflichtMindestsumme with
+          | .wert c => .summe c
+          | .schweigt _ => if TirLPG.Hundehaltung.haftpflichtPflicht then .ohneSumme else .nichtGeregelt
       | .burgenland => .nurAuffaellig BgldLSG.Hundehaltung.mindestdeckungAuffaellig
+      | .kaernten => summeOderNichts KtnLSiG.Hundehaltung.haftpflicht
+      | .vorarlberg => summeOderNichts VbgLSG.Hundehaltung.haftpflicht
       | _ => .nichtGeregelt
 
-/-- Die Meldefrist je Land. -/
+/-- Die Meldefrist je Land (Wien: Anmeldung zur Abgabe nach der Verordnung des Gemeinderates). -/
 def meldung : Bundesland → Frist
-  | .wien => .nichtErfasst
+  | .wien => .tage HAG.Hundeabgabe.meldefristTage
   | .niederoesterreich =>
       match NOeHHG.Fuehren.meldefrist with
       | .unverzueglich => .unverzueglich
@@ -165,10 +196,14 @@ def meldung : Bundesland → Frist
   | .tirol => .wochen TirLPG.Hundehaltung.meldefristWochen
   | .steiermark => .wochen GemeindeAbg.Hundeabgabe.steiermarkMeldefristWochen
   | .kaernten => .monate GemeindeAbg.Hundeabgabe.kaerntenMeldefristMonate
-  | .vorarlberg => .nichtGeregelt
+  | .vorarlberg =>
+      match VbgLSG.Hundehaltung.meldefrist with
+      | .wert n => .wochen n
+      | .schweigt _ => .nichtGeregelt
 
 /-- Ab welchem Alter gemeldet werden muss. -/
 def schwelle : Bundesland → Schwelle
+  | .wien => .abMonate HAG.Hundeabgabe.meldealterMonate
   | .oberoesterreich => .ueberWochen OoeHHG.Hundehaltung.meldealterWochen
   | .salzburg => .ueberWochen SbgLSG.Hundehaltung.meldealterWochen
   | .burgenland => .ueberWochen BgldLSG.Hundehaltung.meldealterWochen
@@ -181,7 +216,7 @@ def schwelle : Bundesland → Schwelle
       match GemeindeAbg.Hundeabgabe.alterAbgabe .kaernten with
       | .ueberMonate n => .ueberMonate n
       | _ => .ohne
-  | .wien | .niederoesterreich | .vorarlberg => .ohne
+  | .niederoesterreich | .vorarlberg => .ohne
 
 /-- Die erste Tabelle: eine Zeile je Land. -/
 structure Zeile where
@@ -201,11 +236,11 @@ structure Zeile where
 
 /-- Die Zeile eines Landes. -/
 def zeile (l : Bundesland) : Zeile :=
-  ⟨sicherung (Hundehaltung.leineImOrtErlaubt stichtag l), rassen l, sachkunde l, haftpflicht l, meldung l, schwelle l⟩
+  ⟨sicherung (Hundehaltung.leineImOrtPflichtErfuellt stichtag l), rassen l, sachkunde l, haftpflicht l, meldung l, schwelle l⟩
 
 /-- Wien. -/
 theorem uebersicht_hunde_wien :
-    zeile .wien = ⟨some .leineOderMaulkorb, 12, .vorAnschaffung, .summe 72500000, .nichtErfasst, .ohne⟩ := by
+    zeile .wien = ⟨some .leineOderMaulkorb, 12, .vorAnschaffung, .summe 72500000, .tage 14, .abMonate 3⟩ := by
   decide
 
 /-- Niederösterreich. -/
@@ -252,9 +287,9 @@ theorem uebersicht_hunde_vorarlberg :
   decide
 
 /-- Befund: In sechs Ländern genügt für den gewöhnlichen Hund eines von beiden, in Salzburg, Burgenland und
-    Vorarlberg verlangt das Landesgesetz dort nichts. -/
+    Vorarlberg gibt es dort keine allgemeine Leinenpflicht. -/
 theorem leine_oder_maulkorb_sechs_laender :
-    ∀ l : Bundesland, sicherung (Hundehaltung.leineImOrtErlaubt stichtag l) =
+    ∀ l : Bundesland, sicherung (Hundehaltung.leineImOrtPflichtErfuellt stichtag l) =
       some (match l with
         | .wien | .niederoesterreich | .oberoesterreich | .steiermark | .tirol | .kaernten => .leineOderMaulkorb
         | .salzburg | .burgenland | .vorarlberg => .keine) := by
@@ -279,11 +314,13 @@ inductive Anzahl where
   | haushalt (gesamt liste : Nat)
   /-- Eine Person führt höchstens so viele große Hunde gleichzeitig. -/
   | grosseGleichzeitig (n : Nat)
-  /-- Im Landesgesetz keine Zahl. -/
+  /-- Höchstens so viele. -/
+  | hoechstens (n : Nat)
+  /-- Im Landesgesetz keine Höchstzahl. -/
   | keine
   deriving DecidableEq, Repr
 
-/-- Die Abgabe je Land (Wien: `HAG`, nur für Wach- und Berufshunde im Landesgesetz). -/
+/-- Die Abgabe je Land (Wien: Alter nach § 2 `HAG`, für alle Hunde nach § 2 der Verordnung des Gemeinderates). -/
 def abgabe : Bundesland → Abgabe
   | .wien =>
       if HAG.Hundeabgabe.hundAbgabepflichtig 3 = false ∧ HAG.Hundeabgabe.hundAbgabepflichtig 4 = true then
@@ -295,11 +332,18 @@ def abgabe : Bundesland → Abgabe
   | .steiermark => .ab (GemeindeAbg.Hundeabgabe.alterAbgabe .steiermark)
   | .tirol => .ab (GemeindeAbg.Hundeabgabe.alterAbgabe .tirol)
   | .oberoesterreich => .ab (GemeindeAbg.Hundeabgabe.alterAbgabe .oberoesterreich)
-  | .salzburg | .vorarlberg => .keinLandesgesetz
+  | .salzburg =>
+      match GemeindeAbg.Hundeabgabe.abgabe .salzburg GemeindeAbg.Hundeabgabe.familienhund 0 0 with
+      | .keinLandesgesetzGefunden => .keinLandesgesetz
+      | _ => .ab .nichtGenannt
+  | .vorarlberg =>
+      match GemeindeAbg.Hundeabgabe.abgabe .vorarlberg GemeindeAbg.Hundeabgabe.familienhund 0 0 with
+      | .keinLandesgesetzGefunden => .keinLandesgesetz
+      | _ => .ab .nichtGenannt
 
-/-- Die Befreiungsgründe des Landesgesetzes (Wien: nicht erfasst). -/
+/-- Die Befreiungsgründe (Wien: Verordnung des Gemeinderates). -/
 def befreit : Bundesland → List GemeindeAbg.Hundeabgabe.Grund
-  | .wien => []
+  | .wien => HAG.Hundeabgabe.befreiungenVerordnung
   | .niederoesterreich => GemeindeAbg.Hundeabgabe.befreiungen .niederoesterreich
   | .burgenland => GemeindeAbg.Hundeabgabe.befreiungen .burgenland
   | .kaernten => GemeindeAbg.Hundeabgabe.befreiungen .kaernten
@@ -308,6 +352,11 @@ def befreit : Bundesland → List GemeindeAbg.Hundeabgabe.Grund
   | .oberoesterreich => GemeindeAbg.Hundeabgabe.befreiungen .oberoesterreich
   | .salzburg => GemeindeAbg.Hundeabgabe.befreiungen .salzburg
   | .vorarlberg => GemeindeAbg.Hundeabgabe.befreiungen .vorarlberg
+
+/-- Höchstzahl aus einem Eintrag des Landesmoduls. -/
+def zahlOderNichts : Geregelt Nat → Anzahl
+  | .wert n => .hoechstens n
+  | .schweigt _ => .keine
 
 /-- Die Höchstzahl je Land. -/
 def anzahl : Bundesland → Anzahl
@@ -319,18 +368,46 @@ def anzahl : Bundesland → Anzahl
       else .keine
   | .burgenland => .bewilligungUeber BgldLSG.Hundehaltung.hoechstzahlOhneBewilligung
   | .oberoesterreich => .grosseGleichzeitig OoeHHG.Hundehaltung.grosseHundeGleichzeitig
-  | .wien | .kaernten | .salzburg | .steiermark | .tirol | .vorarlberg => .keine
+  | .wien => zahlOderNichts WrTHG.Leinenpflicht.hoechstzahl
+  | .kaernten => zahlOderNichts KtnLSiG.Hundehaltung.hoechstzahl
+  | .salzburg => zahlOderNichts SbgLSG.Hundehaltung.hoechstzahl
+  | .steiermark => zahlOderNichts StLSG.Hundekunde.hoechstzahl
+  | .tirol => zahlOderNichts TirLPG.Hundehaltung.hoechstzahl
+  | .vorarlberg => zahlOderNichts VbgLSG.Hundehaltung.hoechstzahl
 
-/-- Mindestalter in Jahren, das das Landesgesetz für das Führen oder die Prüfung gefährlicher Hunde nennt
-    (Wien: Zulassung zur Hundeführscheinprüfung; Oberösterreich: Führen auffälliger Hunde und spezieller
-    Rassen). -/
-def mindestalter : Bundesland → Option Nat
+/-- Für wen ein Mindestalter gilt. -/
+inductive Mindestalter where
+  /-- Für jedes Halten. -/
+  | halten (n : Nat)
+  /-- Zur Zulassung zur Hundeführscheinprüfung. -/
+  | fuehrschein (n : Nat)
+  /-- Zum Halten auffälliger Hunde. -/
+  | auffaellig (n : Nat)
+  /-- Gefährliche Hunde nur für Eigenberechtigte (volljährig). -/
+  | gefaehrlichEigenberechtigt
+  /-- In den gelesenen Bestimmungen keines. -/
+  | keines
+  deriving DecidableEq, Repr
+
+/-- Kein Mindestalter nach dem Landesmodul. -/
+def alterOderNichts : Geregelt Nat → Mindestalter
+  | .wert n => .halten n
+  | .schweigt _ => .keines
+
+/-- Das Mindestalter je Land. -/
+def mindestalter : Bundesland → Mindestalter
   | .wien =>
       if WrTHG.Hundefuehrschein.zulassung 15 true = false ∧ WrTHG.Hundefuehrschein.zulassung 16 true = true then
-        some 16
-      else none
-  | .oberoesterreich => some OoeHHG.Hundehaltung.mindestalterFuehrenGefaehrlich
-  | .niederoesterreich | .burgenland | .kaernten | .salzburg | .steiermark | .tirol | .vorarlberg => none
+        .fuehrschein 16
+      else .keines
+  | .oberoesterreich => .halten OoeHHG.Hundehaltung.mindestalterHalter
+  | .burgenland => .auffaellig BgldLSG.Hundehaltung.mindestalterAuffaellig
+  | .salzburg => if SbgLSG.Hundehaltung.gefaehrlichNurEigenberechtigt then .gefaehrlichEigenberechtigt else .keines
+  | .niederoesterreich => alterOderNichts NOeHHG.Fuehren.mindestalter
+  | .kaernten => alterOderNichts KtnLSiG.Hundehaltung.mindestalter
+  | .steiermark => alterOderNichts StLSG.Hundekunde.mindestalter
+  | .tirol => alterOderNichts TirLPG.Hundehaltung.mindestalter
+  | .vorarlberg => alterOderNichts VbgLSG.Hundehaltung.mindestalter
 
 /-- Die zweite Tabelle: eine Zeile je Land. -/
 structure Zeile2 where
@@ -341,7 +418,7 @@ structure Zeile2 where
   /-- Höchstzahl. -/
   anzahl : Anzahl
   /-- Mindestalter. -/
-  mindestalter : Option Nat
+  mindestalter : Mindestalter
   deriving DecidableEq, Repr
 
 /-- Die zweite Zeile eines Landes. -/
@@ -349,53 +426,61 @@ def zeile2 (l : Bundesland) : Zeile2 := ⟨abgabe l, befreit l, anzahl l, mindes
 
 /-- Wien. -/
 theorem uebersicht_abgabe_wien :
-    zeile2 .wien = ⟨.ab (.ueberMonate 3), [], .keine, some 16⟩ := by
+    zeile2 .wien = ⟨.ab (.ueberMonate 3),
+      [.blindenOderHilflose, .assistenz, .therapie, .rettungshund, .tierheimUebernahme, .tierschutzverein,
+       .tierhaendler, .verwaltung, .voelkerrecht], .keine, .fuehrschein 16⟩ := by
   decide
 
 /-- Niederösterreich. -/
 theorem uebersicht_abgabe_niederoesterreich :
     zeile2 .niederoesterreich = ⟨.ab (.ueberMonate 3),
       [.blindenOderHilflose, .diensthundBund, .diensthundOeffentlich, .sonstigerNutzhundNoe, .tierheim],
-      .haushalt 5 2, none⟩ := by
+      .haushalt 5 2, .keines⟩ := by
   decide
 
 /-- Oberösterreich. -/
 theorem uebersicht_abgabe_oberoesterreich :
     zeile2 .oberoesterreich = ⟨.ab .nichtGenannt,
-      [.diensthundOeffentlich, .assistenz, .bewachungsunternehmen, .tierheim], .grosseGleichzeitig 2, some 16⟩ := by
+      [.diensthundOeffentlich, .assistenz, .bewachungsunternehmen, .tierheim], .grosseGleichzeitig 2, .halten 16⟩ := by
   decide
 
 /-- Salzburg. -/
 theorem uebersicht_abgabe_salzburg :
-    zeile2 .salzburg = ⟨.keinLandesgesetz, [], .keine, none⟩ := by
+    zeile2 .salzburg = ⟨.keinLandesgesetz, [], .keine, .gefaehrlichEigenberechtigt⟩ := by
   decide
 
 /-- Steiermark. -/
 theorem uebersicht_abgabe_steiermark :
     zeile2 .steiermark = ⟨.ab (.ueberMonate 3),
       [.diensthundOeffentlich, .forstJagdschutz, .blindenOderHilflose, .assistenz, .therapie,
-       .bewachungsunternehmen, .tierheim], .keine, none⟩ := by
+       .bewachungsunternehmen, .tierheim], .keine, .keines⟩ := by
   decide
 
 /-- Tirol. -/
 theorem uebersicht_abgabe_tirol :
-    zeile2 .tirol = ⟨.ab (.ueberMonate 3), [.assistenz], .keine, none⟩ := by
+    zeile2 .tirol = ⟨.ab (.ueberMonate 3), [.assistenz], .keine, .keines⟩ := by
   decide
 
 /-- Kärnten. -/
 theorem uebersicht_abgabe_kaernten :
-    zeile2 .kaernten = ⟨.ab (.ueberMonate 3), [.assistenz, .diensthundBund], .keine, none⟩ := by
+    zeile2 .kaernten = ⟨.ab (.ueberMonate 3), [.assistenz, .diensthundBund], .keine, .keines⟩ := by
   decide
 
 /-- Burgenland. -/
 theorem uebersicht_abgabe_burgenland :
     zeile2 .burgenland = ⟨.ab (.abWochen 6), [.blindenOderHilflose, .diensthundBund, .therapie],
-      .bewilligungUeber 4, none⟩ := by
+      .bewilligungUeber 4, .auffaellig 18⟩ := by
   decide
 
 /-- Vorarlberg. -/
 theorem uebersicht_abgabe_vorarlberg :
-    zeile2 .vorarlberg = ⟨.keinLandesgesetz, [], .keine, none⟩ := by
+    zeile2 .vorarlberg = ⟨.keinLandesgesetz, [], .keine, .keines⟩ := by
+  decide
+
+/-- In Wien genügt an Orten mit Menschenansammlungen die Leine nicht (§ 5 Abs 4). -/
+theorem wien_menschenansammlung_maulkorb :
+    WrTHG.Leinenpflicht.verletzt {} { oeffentlicherOrt := true, menschenansammlung := true } ⟨false, true⟩ = [4] ∧
+    WrTHG.Leinenpflicht.verletzt {} { oeffentlicherOrt := true, menschenansammlung := true } ⟨true, false⟩ = [] := by
   decide
 
 /-! ## Bund und gefährliche Hunde -/

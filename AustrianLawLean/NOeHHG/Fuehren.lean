@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Geregelt
 /-!
 # NÖ Hundehaltegesetz: Sachkunde, Haftpflicht, Führen von Hunden und Strafen (§§ 4, 8, 10)
 
@@ -279,5 +280,8 @@ example :
     verletzt { attestAtemwege := true } { oeffentlichImOrtsbereich := true, abs5 := true } ⟨false, false⟩ = [3, 5] ∧
     verletzt { attestAtemwege := true } { oeffentlichImOrtsbereich := true, abs5 := true } ⟨false, true⟩ = [] := by
   decide
+
+/-- Mindestalter: in den gelesenen Bestimmungen keines. -/
+def mindestalter : Grundlagen.Geregelt Nat := .schweigt "kein Mindestalter in den gelesenen Bestimmungen"
 
 end AustrianLawLean.NOeHHG.Fuehren

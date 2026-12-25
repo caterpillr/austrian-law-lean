@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Geregelt
 /-!
 # Tirol: Hunde führen, melden, Sachkunde, Haftpflicht (Tiroler Landes-Polizeigesetz)
 
@@ -80,6 +81,21 @@ def haftpflichtfristMonate : Nat := 1
 /-- Die Meldepflicht gilt erst für Hunde über 3 Monate. -/
 def meldealterMonate : Nat := 3
 
+/-- § 6a Abs 8 lit b: Eine Haftpflichtversicherung ist nachzuweisen. -/
+def haftpflichtPflicht : Bool := true
+
+/-- Eine Mindestsumme nennt das Gesetz nicht. -/
+def haftpflichtMindestsumme : Geregelt Nat := .schweigt "§ 6a Abs 8 lit b nennt keine Mindestsumme"
+
+/-- Die gelesenen Gesetze kennen keine Rassenliste. -/
+def rassenliste : Geregelt (List String) := .schweigt "keine Rassenliste in § 6a und der Sachkunde-Verordnung"
+
+/-- Höchstzahl: in den gelesenen Gesetzen keine. -/
+def hoechstzahl : Geregelt Nat := .schweigt "keine Höchstzahl in den gelesenen Bestimmungen"
+
+/-- Mindestalter: in den gelesenen Gesetzen keines. -/
+def mindestalter : Geregelt Nat := .schweigt "kein Mindestalter in den gelesenen Bestimmungen"
+
 /-- § 6a Abs 8: Meldepflichtig ist, wer einen mehr als drei Monate alten Hund hält. -/
 def meldepflichtig (alterMonate : Nat) : Bool := meldealterMonate < alterMonate
 
@@ -106,5 +122,8 @@ example : meldepflichtig 3 = false ∧ meldepflichtig 4 = true := by decide
 example :
     meldefristWochen = 1 ∧ meldealterMonate = 3 ∧ haftpflichtfristMonate = 1 ∧ sachkundeEinheiten = 3 ∧
     erlaubt ⟨2025, 4, 4⟩ false true false = some true := by decide
+
+/-- Beispiel: Tirol verlangt eine Haftpflichtversicherung. -/
+example : haftpflichtPflicht = true := rfl
 
 end AustrianLawLean.TirLPG.Hundehaltung

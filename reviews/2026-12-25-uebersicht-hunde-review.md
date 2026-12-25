@@ -169,3 +169,55 @@ Gruppe eingetragen, höchstens fünf Sätze, keine Doppelung mit den elf Fragen 
 | B20 | K4 | Burgenland hilflose Personen |
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Alle 20 Befunde wurden am Normtext geprüft und halten. Eine Nuance zu B13: Die Präambel der Vorarlberger
+Kampfhunde-Verordnung nennt § 2 Abs 2 LGBl 1/1987; dass daraus das heutige Landes-Sicherheitsgesetz wurde, stammt
+aus diesem Review und wurde nicht eigens nachgelesen.
+
+| Nr. | Erledigt durch |
+|---|---|
+| B1 | `TSchG.Hundehaltung.kursBefreit`, `haltungGenuegt`, `landesnachweisErsetzt`; Abschnitt „Brauche ich einen Kurs?“; Frage angepasst |
+| B2 | Satz nennt die Hunde spezieller Rassen, nicht die Halterin oder den Halter |
+| B3 | Zelle: „geprüfte Nutzhunde“, sonstige zahlen weniger |
+| B4 | `mindestalter` für Salzburg und Burgenland aus den Landesmodulen; Zellen geändert |
+| B5 | `OoeHHG.Hundehaltung.grosserHund`, `ohnePruefung`; Zelle, Punkt darunter, Frage |
+| B6 | Zellen für Salzburg, Burgenland, Vorarlberg nennen die Aufsichtspflicht |
+| B7, B8 | Wien: Maulkorb bei Menschenansammlungen, Hundeführschein, Meldefrist und Befreiungen aus der Hundeabgabeverordnung (`HAG.Hundeabgabe`) |
+| B9, B16 | Jede Zelle der zweiten Tabelle verlinkt den tragenden Paragrafen und das rechnende Modul |
+| B10 | „Hunde von Bewachungsunternehmen“ |
+| B11 | „16 (Halten)“ |
+| B12 | Kärnten: Verwenden bei unerwarteter Begegnung, Spielplätze, Warnsymbol; Bewilligungen Salzburg und Burgenland |
+| B13 | Funktionen umbenannt, sodass der Name sagt, was geprüft ist; `Grundlagen.Geregelt` für „im Gesetz nicht geregelt“; Stichtag in `StLSG.Hundekunde`; Satz zur Vorarlberger Verordnung berichtigt |
+| B14 | Alle Werte aus den Fachmodulen |
+| B15 | Test vergleicht jede Zelle exakt, zählt die Tabellenzeilen und prüft den ganzen übrigen Text |
+| B17–B20 | Wie vorgeschlagen; „keine Höchstzahl“ |
+
+Fehlendes: Urlaub und Freilaufzonen je ein Satz. Wald und Mietwohnung nicht, dafür gibt es kein Modul.
+
+Umbenannt: `erlaubt` → `leineMaulkorbPflichtErfuellt` (Kärnten, Oberösterreich), `gefaehrlicheHundePflichtErfuellt`
+(Salzburg), `auffaelligeHundePflichtErfuellt` (Burgenland), `spielplatzPflichtErfuellt` (Vorarlberg);
+`leineImOrtErlaubt` → `leineImOrtPflichtErfuellt`. Tirol bleibt `erlaubt`.
+
+### Seitentest
+
+Die drei Änderungen aus B15 (angehängte Zeile, Wien 2 statt 12 Rassen, leere Befreiungen in Oberösterreich) wurden
+ausprobiert: Der Test ist jetzt jeweils rot.
+
+### Mutation
+
+`mutiere.py -j 1` über die geänderten Module: 490 Mutanten, 466 gültig, im ersten Lauf 390 getötet. Vier neue
+Konstanten und eine Zeile der Kärntner Funktion sind seither mit Beispielen gebunden und im zweiten Lauf getötet.
+Die übrigen Überlebenden: Merkmale des Beispielhunds in Oberösterreich, die am Ergebnis nichts ändern;
+Proben und unbenutzte Zweige im Übersichtsmodul (andere Probewerte mit demselben Ergebnis, Zweige für Werte, die
+heute kein Land liefert); unveränderte Definitionen in `TSchG.Hundehaltung` (`stichtag`, `praxiseinheit`) und
+`HAG.Hundeabgabe` (`summeHoechst`).
+
+### Offen
+
+* `stellen.py --streng` und `check_sources.sh` sind nicht grün: Für § 25 Bgld. LSG (`LBG40020816`), § 5 Oö. HHG
+  (`LOO40025294`) und § 2a der 2. Tierhaltungsverordnung (`NOR40278569`) fehlt der Text im Zwischenspeicher, für
+  `NOR40278569` auch der Eintrag in `stand/`. Das Abrufkontingent dieses Auftrags war verbraucht.
+* Stunden des Wiener Sachkundekurses nicht gefunden.
+* Ob der Bundeskurs einen Landeskurs ersetzt, ist offen.

@@ -21,7 +21,7 @@ import AustrianLawLean.VbgLSG.Hundehaltung
 Die Tierhaltung im Alltag ist zum großen Teil Landessache: Leinen- und Maulkorbpflicht, Listenhunde,
 Sachkunde, Haftpflicht, Hundeabgabe. Der Bund regelt im Tierschutzgesetz die Tierquälerei, die
 Sachkunde (seit 1. Juli 2026) und die Kennzeichnung (Modul `TSchG`). Leine oder Maulkorb im Ort
-(`leineImOrtErlaubt`) und die Mindestsumme der Haftpflicht (`haftpflichtMindestsumme`) sind für alle neun
+(`leineImOrtPflichtErfuellt`) und die Mindestsumme der Haftpflicht (`haftpflichtMindestsumme`) sind für alle neun
 Länder ausgeführt. Listenhunde sind nur für Wien, Niederösterreich und Oberösterreich ausgeführt, die
 Strafrahmen, die Hundeabgabe und die Nachweise nur für Wien und Niederösterreich (die Sachkunde der übrigen
 Länder steht in `Hundehaltung.Uebersicht`).
@@ -93,23 +93,23 @@ def haftpflichtMindestsumme (land : Bundesland) : Option Nat :=
 /-- Der Tag, auf den sich die Ländervergleiche beziehen (Stand des Abrufs). -/
 def heute : Datum := ⟨2026, 12, 25⟩
 
-/-- Darf ein gewöhnlicher (nicht bissiger, nicht auffälliger) Hund an einem öffentlichen Ort im Ort mit dieser
-    Ausstattung geführt werden? Kärnten: Ort mit vielen Menschen, Tieren oder Verkehrsmitteln. Salzburg,
-    Burgenland und Vorarlberg: das Landesgesetz verlangt dort nichts (die Gemeinde kann; Vorarlberg nicht auf
+/-- Sind für einen gewöhnlichen (nicht bissigen, nicht auffälligen, kleinen) Hund an einem öffentlichen Ort im Ort
+    die Leinen- und Maulkorbregeln des Landesgesetzes erfüllt (nicht: Aufsichtspflicht, Gemeindeverordnungen)? Kärnten: Ort mit vielen Menschen, Tieren oder Verkehrsmitteln. Salzburg,
+    Burgenland und Vorarlberg: keine allgemeine Leinenpflicht (die Gemeinde kann; Vorarlberg nicht auf
     Kinderspielplätzen). Parks, Menschenansammlungen und Verkehrsmittel sind eigene Orte und hier nicht
     gemeint. `none`, wenn das Landesmodul für den Tag nichts aussagt. -/
-def leineImOrtErlaubt (d : Datum) (land : Bundesland) (maulkorb leine : Bool) : Option Bool :=
+def leineImOrtPflichtErfuellt (d : Datum) (land : Bundesland) (maulkorb leine : Bool) : Option Bool :=
   match land with
   | .wien => some ((WrTHG.Leinenpflicht.verletzt {} { oeffentlicherOrt := true } ⟨maulkorb, leine⟩).isEmpty)
   | .niederoesterreich =>
       some ((NOeHHG.Fuehren.verletzt {} { oeffentlichImOrtsbereich := true } ⟨maulkorb, leine⟩).isEmpty)
-  | .oberoesterreich => OoeHHG.Hundehaltung.erlaubt d OoeHHG.Hundehaltung.gewoehnlich .ortsgebiet maulkorb leine
+  | .oberoesterreich => OoeHHG.Hundehaltung.leineMaulkorbPflichtErfuellt d OoeHHG.Hundehaltung.gewoehnlich .ortsgebiet maulkorb leine
   | .steiermark => StLSG.Tierhaltung.hundGesichert d .oeffentlich maulkorb leine false false
   | .tirol => TirLPG.Hundehaltung.erlaubt d false maulkorb leine
-  | .kaernten => KtnLSiG.Hundehaltung.erlaubt d false true maulkorb leine
-  | .salzburg => SbgLSG.Hundehaltung.erlaubt d false maulkorb leine
-  | .burgenland => BgldLSG.Hundehaltung.erlaubt d false false maulkorb leine
-  | .vorarlberg => VbgLSG.Hundehaltung.erlaubt d false maulkorb leine
+  | .kaernten => KtnLSiG.Hundehaltung.leineMaulkorbPflichtErfuellt d false true false false maulkorb leine
+  | .salzburg => SbgLSG.Hundehaltung.gefaehrlicheHundePflichtErfuellt d false maulkorb leine
+  | .burgenland => BgldLSG.Hundehaltung.auffaelligeHundePflichtErfuellt d false false false maulkorb leine
+  | .vorarlberg => VbgLSG.Hundehaltung.spielplatzPflichtErfuellt d false maulkorb leine
 
 /-- Verstößt ein Listenhund an einem öffentlichen Ort (Niederösterreich: im Ortsbereich) gegen die
     Pflicht, wenn er einen Maulkorb (`maulkorb`) und eine Leine (`leine`) trägt oder nicht? Wien: § 5a
@@ -120,7 +120,7 @@ def leineImOrtErlaubt (d : Datum) (land : Bundesland) (maulkorb leine : Bool) : 
 def listenhundVerstoss (land : Bundesland) (maulkorb leine : Bool) : Option Bool :=
   match land with
   | .oberoesterreich =>
-      (OoeHHG.Hundehaltung.erlaubt heute ⟨true, 24, false, false, false⟩ .ortsgebiet maulkorb leine).map (!·)
+      (OoeHHG.Hundehaltung.leineMaulkorbPflichtErfuellt heute ⟨true, 24, false, false, false, 30, 12, false, false, false⟩ .ortsgebiet maulkorb leine).map (!·)
   | .wien => some (let p := WrTHG.Hundefuehrschein.pflicht .oeffentlich 12 .keine
                    (p.1 && !maulkorb) || (p.2 && !leine))
   | .niederoesterreich =>

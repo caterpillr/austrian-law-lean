@@ -51,6 +51,20 @@
       "kurz": "Bgld. LSG",
       "gesetzesnummer": "20001216",
       "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40020816",
+      "hash": "sha256:ea5dec3bda42ce52ec8cdec8d8cd8d43665210662f62c817c3e637edebaadf8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLSG/Hundehaltung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LSG",
+      "gesetzesnummer": "20001216",
+      "art": "§",
       "nummer": "26",
       "dokumentnummer": "LBG40020817",
       "hash": "sha256:5d65d7d2d139bbb545961570de2482caecdd84b1d3db8888a94985d3c28597b1",

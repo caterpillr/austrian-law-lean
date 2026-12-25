@@ -136,6 +136,18 @@ inductive Grund where
   | tierheim
   /-- Niederösterreich: Melde-, Sanitäts-, Schutz- und Fährtenhund mit Prüfung, Hund an wissenschaftlichen Instituten. -/
   | sonstigerNutzhundNoe
+  /-- Wien: Rettungs-, Such- oder ähnlich eingesetzter Hund. -/
+  | rettungshund
+  /-- Wien: ab 2023 aus einem Wiener Tierheim übernommener Hund (drei Kalenderjahre). -/
+  | tierheimUebernahme
+  /-- Wien: Hund, den ein Tierschutzverein in Ausübung seines Zwecks übernommen hat. -/
+  | tierschutzverein
+  /-- Wien: zum Verkauf oder zur Zucht gehaltener Hund eines gewerblichen Tierhändlers. -/
+  | tierhaendler
+  /-- Wien: Hund der Stadt oder des Bundes für die öffentliche Verwaltung. -/
+  | verwaltung
+  /-- Wien: Befreiung aus Staatsverträgen oder Völkerrecht. -/
+  | voelkerrecht
   deriving DecidableEq, Repr
 
 /-- Der Rahmen für den Satz der Gemeinde: Mindestbetrag (0, wenn keiner genannt ist) und Höchstbetrag (`none`: nicht begrenzt), in Cent je Jahr. -/

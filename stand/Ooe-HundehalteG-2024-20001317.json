@@ -9,6 +9,20 @@
       "kurz": "Oö. HundehalteG 2024",
       "gesetzesnummer": "20001317",
       "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40025294",
+      "hash": "sha256:2db1a5685ecc1615a4b1b4431af9cd2d7ba33e780653ef6b5f3471709ff84e4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeHHG/Hundehaltung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. HundehalteG 2024",
+      "gesetzesnummer": "20001317",
+      "art": "§",
       "nummer": "15",
       "dokumentnummer": "LOO40025304",
       "hash": "sha256:4ea013ef30022fa7ac4a27686fdd25709c3b56eefa2653161d1073aaac84954c",

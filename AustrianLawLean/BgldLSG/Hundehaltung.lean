@@ -1,9 +1,10 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Geregelt
 /-!
 # Burgenland: Hunde führen, melden, mehr als vier Hunde (Bgld. Landessicherheitsgesetz)
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Landesrecht Burgenland, Gesetzesnummer `20001216`).
-§ 16 (`LBG40020807`), § 19 (`LBG40020810`), § 22 (`LBG40020813`), § 26 (`LBG40020817`); in Kraft seit
+§ 16 (`LBG40020807`), § 19 (`LBG40020810`), § 22 (`LBG40020813`), § 25 (`LBG40020816`), § 26 (`LBG40020817`); in Kraft seit
 1. Mai 2019.
 
 Zitate:
@@ -14,6 +15,11 @@ Zitate:
   der sie ihren Hauptwohnsitz hat, binnen zwei Wochen ab Beginn der Haltung zu melden.“
 * **§ 22 Abs 3 Satz 1** (Auszug): „der Nachweis einer aufrechten Haftpflichtversicherung zur Deckung von durch
   den Hund verursachten Schäden mit einer Mindestdeckungssumme von 750 000 Euro vorgelegt wird.“
+* **§ 16 Abs 1** (Auszug): „Tiere sind so zu halten oder zu verwahren, dass 1. Menschen und Tiere nicht
+  gefährdet, 2. Menschen, die nicht im selben Haushalt leben, nicht unzumutbar belästigt“ […] werden.
+* **§ 22 Abs 3 Satz 1** (Auszug): „wenn der Hundehalter volljährig und entscheidungsfähig ist“.
+* **§ 25 Abs 2 Satz 2:** „Entgegen § 26 dürfen auffällige Hunde in diesem Fall auch ohne Sachkundenachweis an
+  öffentlichen Orten geführt werden.“
 * **§ 26:** „Auffällige Hunde dürfen an öffentlichen Orten nur von Personen geführt werden, die über einen
   Sachkundenachweis verfügen, sind an einer Leine zu führen und müssen einen Maulkorb tragen.“
 
@@ -30,7 +36,8 @@ Rechtssätze zitiert.
   verlangt für nicht auffällige Hunde weder Sachkunde noch Leine oder Maulkorb; nach § 20 kann die Gemeinde
   Leine und Maulkorb anordnen.
 
-**Annahmen:** Die Gemeindeverordnungen nach § 20 und § 21 sind nicht eingerechnet. Vor dem 1. Mai 2019 gibt die
+**Annahmen:** Die allgemeine Aufsichtspflicht (§ 16 Abs 1) ist eine Wertung und nicht gerechnet. Die
+Gemeindeverordnungen nach § 20 und § 21 sind nicht eingerechnet. Vor dem 1. Mai 2019 gibt die
 Funktion nichts aus.
 
 ## Nicht modelliert
@@ -84,21 +91,35 @@ def meldepflichtig (alterWochen : Nat) : Bool := meldealterWochen < alterWochen
 @nicht-modelliert 20001216/p22/abs3/satz2-7: Fristen und Widerruf -/
 def mindestdeckungAuffaellig : Nat := 75000000
 
-/-- § 26: Darf diese Person den Hund so an einem öffentlichen Ort führen? Nur für auffällige Hunde verlangt das
-    Landesgesetz etwas. `none` vor dem 1. Mai 2019.
+/-- § 26 mit § 25 Abs 2: Ist die Sachkunde-, Leinen- und Maulkorbpflicht für auffällige Hunde erfüllt?
+    `antragLaeuft`: Antragsfrist oder Bewilligungsverfahren läuft, dann ist keine Sachkunde nötig. (`some true`
+    sagt nichts über die Aufsichtspflicht und die Gemeindeverordnungen.) `none` vor dem 1. Mai 2019.
 
-@key 20001216/p26 -/
-def erlaubt (d : Datum) (auffaellig sachkunde maulkorb leine : Bool) : Option Bool :=
-  if Datum.lt d inkraft then none else some (if auffaellig then sachkunde && maulkorb && leine else true)
+@key 20001216/p26
+@key 20001216/p25/abs2 -/
+def auffaelligeHundePflichtErfuellt (d : Datum) (auffaellig sachkunde antragLaeuft maulkorb leine : Bool) :
+    Option Bool :=
+  if Datum.lt d inkraft then none
+  else some (if auffaellig then (sachkunde || antragLaeuft) && maulkorb && leine else true)
+
+/-- § 22 Abs 3: Zum Halten eines auffälligen Hundes muss die Person volljährig sein.
+
+@key 20001216/p22/abs3/satz1 -/
+def mindestalterAuffaellig : Nat := 18
+
+/-- Die gelesenen Gesetze kennen keine Rassenliste. -/
+def rassenliste : Geregelt (List String) := .schweigt "keine Rassenliste in den §§ 16 bis 26"
+
 
 /-- Befund: Ohne Auffälligkeit verlangt das Gesetz weder Sachkunde noch Leine oder Maulkorb; auffällig braucht
     alle drei. -/
 theorem bgld_keine_allgemeine_leinenpflicht :
-    erlaubt ⟨2026, 12, 25⟩ false false false false = some true ∧
-    erlaubt ⟨2026, 12, 25⟩ true true true false = some false ∧
-    erlaubt ⟨2026, 12, 25⟩ true false true true = some false ∧
-    erlaubt ⟨2026, 12, 25⟩ true true true true = some true ∧
-    erlaubt ⟨2019, 4, 30⟩ false true true true = none := by decide
+    auffaelligeHundePflichtErfuellt ⟨2026, 12, 25⟩ false false false false false = some true ∧
+    auffaelligeHundePflichtErfuellt ⟨2026, 12, 25⟩ true true false true false = some false ∧
+    auffaelligeHundePflichtErfuellt ⟨2026, 12, 25⟩ true false false true true = some false ∧
+    auffaelligeHundePflichtErfuellt ⟨2026, 12, 25⟩ true false true true true = some true ∧
+    auffaelligeHundePflichtErfuellt ⟨2026, 12, 25⟩ true true false true true = some true ∧
+    auffaelligeHundePflichtErfuellt ⟨2019, 4, 30⟩ false true false true true = none := by decide
 
 /-- Beispiel: Meldung ab der 13. Lebenswoche. -/
 example : meldepflichtig 12 = false ∧ meldepflichtig 13 = true := by decide
@@ -106,6 +127,9 @@ example : meldepflichtig 12 = false ∧ meldepflichtig 13 = true := by decide
 /-- Beispiele: die Zahlen des Wortlauts und der erste Tag der gelesenen Fassung. -/
 example :
     hoechstzahlOhneBewilligung = 4 ∧ meldefristWochen = 2 ∧ meldealterWochen = 12 ∧
-    mindestdeckungAuffaellig = 75000000 ∧ erlaubt ⟨2019, 5, 1⟩ false false false false = some true := by decide
+    mindestdeckungAuffaellig = 75000000 ∧ auffaelligeHundePflichtErfuellt ⟨2019, 5, 1⟩ false false false false false = some true := by decide
+
+/-- Beispiel zu § 22 Abs 3: Auffällige Hunde erst ab 18. -/
+example : mindestalterAuffaellig = 18 := rfl
 
 end AustrianLawLean.BgldLSG.Hundehaltung

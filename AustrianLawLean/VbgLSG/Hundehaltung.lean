@@ -1,12 +1,15 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Geregelt
 /-!
 # Vorarlberg: Spielplätze und Kampfhunde (Landes-Sicherheitsgesetz und Kampfhunde-Verordnung)
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Landesrecht Vorarlberg, Gesetzesnummer `20000251` für das
-Landes-Sicherheitsgesetz, 20000252 für die Kampfhunde-Verordnung). § 6 (`LVB40003455`), Verordnung § 1
+Landes-Sicherheitsgesetz, 20000252 für die Kampfhunde-Verordnung). § 3 (`LVB40003452`), § 6 (`LVB40003455`), Verordnung § 1
 (`LVB40003466`) und § 2 (`LVB40003467`).
 
 Zitate:
+* **§ 3:** „Tiere sind so zu beaufsichtigen oder zu verwahren, dass durch sie Personen weder gefährdet noch
+  in unzumutbarer Weise belästigt werden.“
 * **§ 6:** „Hunde sind von öffentlichen Kinderspielplätzen fernzuhalten, außer sie sind mit einem geeigneten
   Maulkorb versehen und werden an der Leine geführt.“
 * **Verordnung § 1:** „Das Halten von Kampfhunden unterliegt der Bewilligungspflicht. Dies gilt nicht für das
@@ -27,9 +30,10 @@ Rechtssätze zitiert.
 
 * **Nur Kinderspielplätze (`vbg_nur_spielplaetze`):** Das Landesgesetz verlangt Leine und Maulkorb nur dort;
   an anderen Orten kann der Bürgermeister nach § 5 Maßnahmen anordnen.
-* Die Verordnung von 1992 wurde zu einem früheren Gesetz erlassen; das RIS führt sie als geltend.
+* Die Kampfhunde-Verordnung von 1992 stützt sich laut Präambel auf § 2 Abs 2 des Gesetzes LGBl. Nr. 1/1987, den
+  Vorläufer des Landes-Sicherheitsgesetzes; heute ermächtigt § 4 Abs 2 zu solchen Verordnungen.
 
-**Annahmen:** Vor dem 11. Dezember 2013 gibt die Funktion nichts aus.
+**Annahmen:** Die allgemeine Aufsichtspflicht (§ 3) ist eine Wertung und nicht gerechnet. Vor dem 11. Dezember 2013 gibt die Funktion nichts aus.
 
 ## Nicht modelliert
 
@@ -48,10 +52,11 @@ open AustrianLawLean.Grundlagen
 /-- Inkrafttreten der gelesenen Fassung des § 6 (11. Dezember 2013). -/
 def inkraft : Datum := ⟨2013, 12, 11⟩
 
-/-- § 6: Ist der Hund mit dieser Ausstattung erlaubt? Nur auf Kinderspielplätzen verlangt das Gesetz etwas.
+/-- § 6: Ist die Spielplatz-Pflicht erfüllt? (`some true` sagt nichts über Aufsichtspflicht, Anordnungen und
+    Bewilligungen.) Nur auf Kinderspielplätzen verlangt das Gesetz etwas.
 
 @key 20000251/p6 -/
-def erlaubt (d : Datum) (spielplatz maulkorb leine : Bool) : Option Bool :=
+def spielplatzPflichtErfuellt (d : Datum) (spielplatz maulkorb leine : Bool) : Option Bool :=
   if Datum.lt d inkraft then none else some (if spielplatz then maulkorb && leine else true)
 
 /-- Verordnung § 2 lit a: Rassen und Kreuzungen der Kampfhunde (lit b: auch Kreuzungen untereinander).
@@ -63,18 +68,33 @@ def kampfhunde : List String :=
    "Mastin Espanol", "Fila Brasileiro", "Argentinischer Mastiff", "Mastiff", "Bullmastiff", "Tosa Inu",
    "Bordeaux Dogge", "Dogo Argentino", "Ridgeback", "Bandog", "Pitbullterrier"]
 
+/-- Sachkunde: im Landesgesetz nicht geregelt. -/
+def sachkunde : Geregelt Nat := .schweigt "keine Sachkunde im Landes-Sicherheitsgesetz und der Verordnung"
+
+/-- Haftpflicht: im Landesgesetz nicht geregelt. -/
+def haftpflicht : Geregelt Nat := .schweigt "keine Haftpflichtversicherung im Landes-Sicherheitsgesetz"
+
+/-- Meldung: im Landesgesetz nicht geregelt. -/
+def meldefrist : Geregelt Nat := .schweigt "keine Meldepflicht im Landes-Sicherheitsgesetz"
+
+/-- Höchstzahl: in den gelesenen Gesetzen keine. -/
+def hoechstzahl : Geregelt Nat := .schweigt "keine Höchstzahl in den gelesenen Gesetzen"
+
+/-- Mindestalter: in den gelesenen Gesetzen keines. -/
+def mindestalter : Geregelt Nat := .schweigt "kein Mindestalter in den gelesenen Gesetzen"
+
 /-- Befund: Ohne Spielplatz verlangt das Gesetz weder Leine noch Maulkorb. -/
 theorem vbg_nur_spielplaetze :
-    erlaubt ⟨2026, 12, 25⟩ false false false = some true ∧
-    erlaubt ⟨2026, 12, 25⟩ true false true = some false ∧
-    erlaubt ⟨2026, 12, 25⟩ true true true = some true ∧
-    erlaubt ⟨2013, 12, 10⟩ false true true = none := by decide
+    spielplatzPflichtErfuellt ⟨2026, 12, 25⟩ false false false = some true ∧
+    spielplatzPflichtErfuellt ⟨2026, 12, 25⟩ true false true = some false ∧
+    spielplatzPflichtErfuellt ⟨2026, 12, 25⟩ true true true = some true ∧
+    spielplatzPflichtErfuellt ⟨2013, 12, 10⟩ false true true = none := by decide
 
 /-- Beispiel: 15 Rassen und Kreuzungen. -/
 example : kampfhunde.length = 15 := by decide
 
 /-- Beispiele: die Zahlen des Wortlauts und der erste Tag der gelesenen Fassung. -/
 example :
-    erlaubt ⟨2013, 12, 11⟩ false false false = some true := by decide
+    spielplatzPflichtErfuellt ⟨2013, 12, 11⟩ false false false = some true := by decide
 
 end AustrianLawLean.VbgLSG.Hundehaltung
