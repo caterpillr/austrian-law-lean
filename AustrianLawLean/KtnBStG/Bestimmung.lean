@@ -1,0 +1,70 @@
+/-!
+# Kärntner Bestattungsgesetz: Wer bestimmt Art und Ort, Asche nur in Bestattungsanlagen
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Kärntner Bestattungsgesetz (K-BStG), Gesetzesnummer 10000046, Fassung vom 25. Dezember 2026, CC BY 4.0:
+§ 13 (`LKT40013037`), § 14 (`LKT40017354`), § 17 (`LKT40009201`).
+
+**§ 13 Abs 5:** „Liegt eine ausdrückliche Willenserklärung des Verstorbenen nicht vor und ist sein Wille auch sonst nicht
+bestimmbar, steht den Angehörigen im Sinne des § 14 Abs. 3 das Recht zu, die Bestattungsart und den Bestattungsort zu
+bestimmen. Dieses Recht kommt den Angehörigen in der in § 14 Abs. 3 zweiter Satz bestimmten Reihenfolge zu“, den später
+Genannten nur, „wenn die vorher Genannten nicht geschäftsfähig sind oder wenn sie dieses Recht nicht ausüben“.
+
+**§ 17 Abs 1:** „Die Bestattung oder Beisetzung einer Leiche oder von Leichenasche darf nur in einer Bestattungsanlage
+erfolgen.“ Abs 2: „Bestattungsanlagen sind: Friedhöfe, Urnenstätten und Sonderbestattungsanlagen.“ Sonderbestattungsanlagen
+dienen „ausschließlich der Bestattung von Leichen oder der Beisetzung oder Verwahrung von Leichenasche von Angehörigen eines
+bestimmten, begrenzten Personenkreises“; ihre Errichtung braucht die Bewilligung des Bürgermeisters (§ 20).
+-/
+
+-- Modultabelle: §§ 13 Abs 5, 17 Kärntner Bestattungsgesetz (Bestimmungsrecht, Asche nur in Bestattungsanlagen) | `garten_ohne_anlage`
+
+namespace AustrianLawLean.KtnBStG.Bestimmung
+
+/-- Die Angehörigen in der Reihenfolge des § 14 Abs 3 zweiter Satz. -/
+inductive Stufe where
+  | ehegatteOderPartner
+  | volljaehrigeNachkommen
+  | vorfahren
+  | volljaehrigeGeschwister
+  deriving DecidableEq, Repr
+
+def reihenfolge : List Stufe :=
+  [.ehegatteOderPartner, .volljaehrigeNachkommen, .vorfahren, .volljaehrigeGeschwister]
+
+/-- § 13 Abs 5: die erste Stufe, die vorhanden, geschäftsfähig ist und ihr Recht ausübt. `none`: keine; wer dann
+    bestimmt, regelt § 13 nicht. -/
+def bestimmt (vorhanden : Stufe → Bool) : Option Stufe := reihenfolge.find? vorhanden
+
+/-- Ort, an dem eine Urne beigesetzt oder verwahrt werden soll. -/
+inductive Ort where
+  | friedhof
+  | urnenstaette
+  /-- Sonderbestattungsanlage mit Bewilligung des Bürgermeisters. -/
+  | sonderbestattungsanlage
+  /-- Sonst: Wohnung, Garten, Natur. -/
+  | sonst
+  deriving DecidableEq, Repr
+
+/-- § 17 Abs 1 und 2: Nur in einer Bestattungsanlage. -/
+def ortStehtNichtEntgegen : Ort → Bool
+  | .sonst => false
+  | _ => true
+
+/-- **§ 17 Abs 1:** Wohnung und Garten sind keine Bestattungsanlage. -/
+theorem garten_ohne_anlage : ortStehtNichtEntgegen .sonst = false := rfl
+
+/-- **§ 13 Abs 5:** Die Stufen kommen in der Reihenfolge des § 14 Abs 3 zum Zug. -/
+theorem ktn_reihenfolge :
+    bestimmt (fun _ => true) = some .ehegatteOderPartner ∧
+    bestimmt (fun s => s != .ehegatteOderPartner) = some .volljaehrigeNachkommen ∧
+    bestimmt (fun s => s == .vorfahren || s == .volljaehrigeGeschwister) = some .vorfahren ∧
+    bestimmt (fun s => s == .volljaehrigeGeschwister) = some .volljaehrigeGeschwister ∧
+    reihenfolge = [.ehegatteOderPartner, .volljaehrigeNachkommen, .vorfahren, .volljaehrigeGeschwister] := by decide
+
+/-- **§ 17 Abs 2:** Friedhof, Urnenstätte und Sonderbestattungsanlage sind Bestattungsanlagen. -/
+theorem ktn_bestattungsanlagen :
+    ortStehtNichtEntgegen .friedhof = true ∧ ortStehtNichtEntgegen .urnenstaette = true ∧
+    ortStehtNichtEntgegen .sonderbestattungsanlage = true := by decide
+
+end AustrianLawLean.KtnBStG.Bestimmung

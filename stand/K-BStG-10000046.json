@@ -18,8 +18,39 @@
       "dateien": [
         "AustrianLawLean/KtnBStG/Fristen.lean",
         "AustrianLawLean/KtnBStG/Angehoerige.lean",
-        "AustrianLawLean/Fragen/BestattungLaender.lean"
+        "AustrianLawLean/Fragen/BestattungLaender.lean",
+        "AustrianLawLean/KtnBStG/Bestimmung.lean"
       ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40013037",
+      "hash": "sha256:f4e5b97e761bb9135155c47ca7e96d775833dbb66e0302aaab2f742c8352e3e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Bestimmung.lean"
+      ],
+      "notiz": "Abs 5: Bestimmungsrecht"
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40009201",
+      "hash": "sha256:cd10d9b7c8f87d75162255f2b363f247e82605597db86de3e26994331634a204",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Bestimmung.lean"
+      ],
+      "notiz": "Beisetzung nur in Bestattungsanlagen"
     }
   ]
 }

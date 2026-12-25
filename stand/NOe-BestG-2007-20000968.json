@@ -166,6 +166,36 @@
         "AustrianLawLean/NOeBestG/Grab.lean"
       ],
       "notiz": "Abs 3: Verlängerung der Mindestruhefrist in der Friedhofsordnung"
+    },
+    {
+      "kurz": "NÖ BestG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40014725",
+      "hash": "sha256:b01053007d22b6baa367dc6ead087722d68482fda240c54bc4375164acfb660e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Bestimmung.lean"
+      ],
+      "notiz": "Bestimmungsrecht über die Bestattungsart"
+    },
+    {
+      "kurz": "NÖ BestG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40014730",
+      "hash": "sha256:a34de27db7a20a8edafe531499df3b0a6a38859513719ccf47c6a2c0d5ea6887",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Bestimmung.lean"
+      ],
+      "notiz": "Abs 2: Urne außerhalb eines Friedhofes"
     }
   ]
 }

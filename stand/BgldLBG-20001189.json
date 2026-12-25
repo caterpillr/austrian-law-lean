@@ -153,6 +153,21 @@
       "dateien": [
         "AustrianLawLean/BgldLBG/Grab.lean"
       ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40020406",
+      "hash": "sha256:a61488afe250e83976e0ee6d624af55f44885b18d857277d2f87d76c09fd2b3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Aussen.lean"
+      ],
+      "notiz": "Beisetzung außerhalb eines Friedhofes, nicht in Gewässern"
     }
   ]
 }

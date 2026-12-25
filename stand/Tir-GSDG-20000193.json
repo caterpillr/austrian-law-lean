@@ -1,0 +1,67 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000193",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "Tir. GSDG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000193",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40051850",
+      "hash": "sha256:770e69eb1fde1c31bbfd930b33498141913c6627fccdfb4588300d83da75e381",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGSDG/Bestattung.lean"
+      ],
+      "notiz": "Abs 2: keine Bestattung vor der Beschau"
+    },
+    {
+      "kurz": "Tir. GSDG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000193",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40051851",
+      "hash": "sha256:c1debffca8b04f79ba1d87ce999daa50c25e2a96c08c856161c726f19b925090",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGSDG/Bestattung.lean"
+      ],
+      "notiz": "Beisetzungsfrist sieben Tage, Urnen 14 Tage, höchstens drei Monate"
+    },
+    {
+      "kurz": "Tir. GSDG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000193",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40051852",
+      "hash": "sha256:38d01eb502aa7d9d16712dbfb9d178e415d3dbb134913070e6eed5b021b1398f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGSDG/Bestattung.lean"
+      ],
+      "notiz": "Abs 5: Ruhefrist im Erdgrab zehn Jahre"
+    },
+    {
+      "kurz": "Tir. GSDG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000193",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "LTI40051857",
+      "hash": "sha256:985e2d36392830313aaf67d205984808d7bef0d6bc5f8b84975594e3c2557277",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGSDG/Bestattung.lean"
+      ],
+      "notiz": "Urne außerhalb des Friedhofs: Bewilligung, Höchstzahl, kein Verstreuen"
+    }
+  ]
+}
