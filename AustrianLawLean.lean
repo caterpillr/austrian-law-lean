@@ -1865,6 +1865,7 @@ import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
+import AustrianLawLean.Fragen.KleingartenAnlagen
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.KleingartenRueckforderung
@@ -4765,7 +4766,11 @@ import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
 import AustrianLawLean.WKG.Neugruendung
 import AustrianLawLean.WKJHG.JungeErwachsene
+import AustrianLawLean.WKlG.Altbestand
+import AustrianLawLean.WKlG.Anlagen
 import AustrianLawLean.WKlG.Bebauung
+import AustrianLawLean.WKlG.Fristen
+import AustrianLawLean.WKlG.Gemeinschaft
 import AustrianLawLean.WKlG.Verfahren
 import AustrianLawLean.WLSG.Strafrahmen
 import AustrianLawLean.WMG.Anrechnung
