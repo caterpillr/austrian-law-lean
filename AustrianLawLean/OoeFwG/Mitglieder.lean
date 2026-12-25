@@ -21,6 +21,10 @@ geben für frühere Tage `none`. Die Suspendierung vom Amt und die Enthebungsgr�
 Vertrauensverlusts oder Wegfalls des Bedarfs). Die Funktionsperiode der beim Inkrafttreten 2015 bestehenden Organe
 endete mit 31. März 2018 (§ 53 Abs 3); erstes Wahljahr ist 2023 (Art. II Abs 2 zu LGBl. Nr. 97/2019).
 
+Verglichen am 25. Dezember 2026 mit den Fassungen vor dem 1. Dezember 2024 (§§ 23, 24) und vor dem 1. Juli 2026 (§§ 26,
+27): Die geänderten Regeln haben Stichtage; die Funktionen ohne Stichtag (Austritt, Mehrheit, provisorische Bestellung
+u. a.) bilden unverändert gebliebene Regeln ab. Das Gesetz selbst gilt seit 1. Jänner 2015.
+
 **§ 23 Abs 7 Oö. FWG 2015:** „Der Austritt eines Feuerwehrmitglieds ist jederzeit möglich; er wird vier Wochen nach
 Einlangen einer schriftlichen Austrittserklärung bei der Feuerwehrkommandantin bzw. beim Feuerwehrkommandanten wirksam.“
 **§ 24 Abs 1 Oö. FWG 2015 (Auszug):** „Als gewählt gilt, wer mehr als die Hälfte der abgegebenen gültigen Stimmen erhält.“
@@ -28,7 +32,7 @@ Einlangen einer schriftlichen Austrittserklärung bei der Feuerwehrkommandantin 
 
 ## Lesarten
 
-* **„Keine oder eine getilgte Verurteilung“ (§ 23 Abs 3 Z 4):** Eine nicht getilgte Verurteilung der genannten Art
+* **Getilgte Verurteilung (§ 23 Abs 3 Z 4):** Eine nicht getilgte Verurteilung der genannten Art
   schließt die Aufnahme aus. Für den Ausschluss (Abs 9 Z 1) nennt das Gesetz die Tilgung nicht.
 * **Enthebung wegen Vorsatztat (§ 26 Abs 3 Z 1):** Sie verlangt eine Freiheitsstrafe jeder Höhe, der Ausschluss aus der
   Feuerwehr (§ 23 Abs 9 Z 1) mehr als ein Jahr (oder eine Vorsatztat gegen fremdes Vermögen).
@@ -44,8 +48,9 @@ Einlangen einer schriftlichen Austrittserklärung bei der Feuerwehrkommandantin 
 
 ## Rechtsprechung
 
-Abfragen im RIS am 25. Dezember 2026 zu §§ 23, 24, 26 und 27 Oö. FWG 2015 ergaben keine Entscheidung, die eine der
-modellierten Regeln auslegt. Das Modell folgt dem Wortlaut.
+Abfragen im RIS am 25. Dezember 2026 in den Entscheidungstexten (Suchworte ‚Oö. Feuerwehrgesetz‘ oder ‚Oö.
+FWG‘: VwGH 2, LVwG 1, ordentliche Gerichte 8, VfGH 0 Treffer). Die Treffer betreffen die früheren Gesetze, andere
+Bestimmungen oder die Unfallversicherung; keine legt die hier modellierten Regeln aus. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
@@ -133,8 +138,9 @@ def wahlRechtzeitig (wahltag : Datum) : Option Bool :=
   else some (wahljahr wahltag.jahr && Datum.le wahltag ⟨wahltag.jahr, 4, 30⟩)
 
 /-- § 24 Abs 1b: bei Neugründung oder Fusionierung ist binnen drei Monaten nach der Eintragung zu wählen
-(rechnerischer letzter Tag). -/
-def neugruendungsWahlBis (eintragung : Datum) : Datum := Datum.plusMonate eintragung 3
+(rechnerischer letzter Tag). Vor dem 1. Dezember 2024 `none`. -/
+def neugruendungsWahlBis (eintragung : Datum) : Option Datum :=
+  if Datum.lt eintragung giltAbNovelle2024 then none else some (Datum.plusMonate eintragung 3)
 
 /-- § 24 Abs 1: mehr als die Hälfte der abgegebenen gültigen Stimmen. -/
 def gewaehlt (stimmen gueltige : Nat) : Bool := decide (gueltige < 2 * stimmen)
@@ -160,9 +166,11 @@ def waehlbarKommandant (k : Kandidat) (wahltag : Datum) : Option Wertung :=
     (!k.leitendInAndererOrganisation || k.erklaerungOrganisation))) k.vertrautUndGeeignet)
 
 /-- § 24 Abs 4: wählbar als Schrift- oder Kassenführer sind volljährige aktive Mitglieder und Reservemitglieder, die
-geeignet sind. -/
-def waehlbarSchriftOderKasse (aktiv reserve : Bool) (alter : Nat) (geeignet : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool ((aktiv && decide (18 ≤ alter)) || reserve)) geeignet
+geeignet sind. Vor dem 1. Dezember 2024 `none`. -/
+def waehlbarSchriftOderKasse (aktiv reserve : Bool) (alter : Nat) (geeignet : Wertung) (wahltag : Datum) :
+    Option Wertung :=
+  if Datum.lt wahltag giltAbNovelle2024 then none else
+  some (Wertung.und (Wertung.ofBool ((aktiv && decide (18 ≤ alter)) || reserve)) geeignet)
 
 /-- § 24 Abs 5: die Anfechtung durch Gemeinderatsbeschluss ist binnen sechs Wochen nach der Wahl möglich
 (rechnerischer letzter Tag). -/
@@ -258,7 +266,8 @@ theorem wahljahr_periode (jahr : Nat) (h : 2023 ≤ jahr) : wahljahr (jahr + 5) 
 example : wahljahr (2023 + 5) = wahljahr 2023 := by decide
 
 theorem fristen_beispiele :
-    neugruendungsWahlBis ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ ∧ anfechtungBis ⟨2028, 4, 1⟩ = ⟨2028, 5, 13⟩ ∧
+    neugruendungsWahlBis ⟨2026, 11, 30⟩ = some ⟨2027, 2, 28⟩ ∧
+    neugruendungsWahlBis ⟨2024, 11, 30⟩ = none ∧ anfechtungBis ⟨2028, 4, 1⟩ = ⟨2028, 5, 13⟩ ∧
     provisorischAb ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧ provisorischHoechstens ⟨2028, 2, 29⟩ = ⟨2029, 2, 28⟩ := by
   decide +kernel
 
@@ -275,8 +284,10 @@ theorem kommandant_grenzen :
     waehlbarKommandant ⟨5, 1, .offen, true, false, false, false⟩ ⟨2028, 3, 1⟩ = some .offen ∧
     waehlbarKommandant ⟨9, 9, .ja, true, false, false, false⟩ ⟨2024, 1, 1⟩ = none := by decide
 
-example : waehlbarSchriftOderKasse true false 18 .ja = .ja ∧ waehlbarSchriftOderKasse true false 17 .ja = .nein ∧
-    waehlbarSchriftOderKasse false true 70 .ja = .ja := by decide
+example : waehlbarSchriftOderKasse true false 18 .ja ⟨2027, 1, 1⟩ = some .ja ∧
+    waehlbarSchriftOderKasse true false 17 .ja ⟨2027, 1, 1⟩ = some .nein ∧
+    waehlbarSchriftOderKasse false true 70 .ja ⟨2027, 1, 1⟩ = some .ja ∧
+    waehlbarSchriftOderKasse true false 18 .ja ⟨2024, 11, 30⟩ = none := by decide
 
 theorem suspendierung_grenzen :
     suspendierungKommando true .nein false ⟨2026, 7, 1⟩ = some .pflicht ∧

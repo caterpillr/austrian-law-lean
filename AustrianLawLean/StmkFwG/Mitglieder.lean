@@ -18,6 +18,11 @@ Die modellierten Fassungen der §§ 24 bis 33 gelten seit 20. August 2026 (§ 50
 ordnet für laufende Funktionsperioden und bereits ausgeschriebene Wahlen nichts an; § 49 Abs 2 betrifft nur die Organe
 beim Inkrafttreten 2012. Die früheren Fassungen sind nicht modelliert.
 
+Verglichen am 25. Dezember 2026 mit der Fassung vom 19. August 2026 (§§ 25 bis 28, 30 bis 33): Die Novelle LGBl. Nr. 79/2026 hat das
+Wahlrecht neu gefasst (Wahlzeiträume, Kandidatur, Anfechtung, Ersatzwahl binnen zwölf statt acht Wochen). Funktionen ohne
+Stichtag bilden Regeln ab, die unverändert blieben (`wahljahr`, `absoluteMehrheit`, `stichwahl`,
+`wahlberechtigtFeuerwehr`, `inhaberFristRechnerisch`), oder sind Hilfsgrößen der geltenden Fassung (`wahlzeitraum`).
+
 **§ 26 Abs 2 und 2a StFWG (Wortlaut):** „Die Wahlen sind spätestens vier Wochen vor dem festgesetzten Wahltermin
 auszuschreiben.“ „Für alle Wahlen muss von den Wahlwerbenden eine schriftliche Kandidatur bis spätestens zehn Tage vor
 dem Wahltag einlangend eingebracht werden.“
@@ -48,8 +53,10 @@ Wahlergebnisses bei der Landesregierung einzubringen.“
 
 ## Rechtsprechung
 
-Keine Entscheidung des VwGH oder LVwG Steiermark zu den §§ 25 bis 33 StFWG wurde gefunden (Abfragen im RIS am
-25. Dezember 2026, siehe Befunde). Das Modell folgt dem Wortlaut.
+Abfragen im RIS am 25. Dezember 2026 in den Entscheidungstexten (Suchworte ‚Steiermärkisches Feuerwehrgesetz‘ oder
+‚StFWG‘: VwGH 1, LVwG 16, ordentliche Gerichte 1, VfGH 0 Treffer). Nach den Normangaben bzw. dem Gegenstand der Treffer
+(Parkgebühren, Informationsfreiheit, Unfallversicherung) legt keine die modellierten Regeln aus. Das Modell folgt dem
+Wortlaut.
 
 ## Befunde
 
@@ -104,9 +111,10 @@ def betriebsaufnahme (p : Betriebsperson) (stichtag : Datum) : Option Wertung :=
     Datum.vollendetAmAnfang p.geburt stichtag 15)) (Wertung.und p.geeignet (unter70 p.geburt stichtag)))
 
 /-- § 10a Abs 3: Ein ehemaliger Betriebsangehöriger kann im Bedarfsfall Mitglied bleiben, wenn er tauglich ist und
-der Betriebsinhaber zustimmt; der Bedarf ist eine Wertung. -/
-def verbleibMoeglich (tauglich bedarf : Wertung) (zustimmungInhaber : Bool) : Wertung :=
-  Wertung.und (Wertung.ofBool zustimmungInhaber) (Wertung.und tauglich bedarf)
+der Betriebsinhaber zustimmt; der Bedarf ist eine Wertung. Vor dem 20. April 2018 `none`. -/
+def verbleibMoeglich (tauglich bedarf : Wertung) (zustimmungInhaber : Bool) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag giltAbBetrieb then none else
+  some (Wertung.und (Wertung.ofBool zustimmungInhaber) (Wertung.und tauglich bedarf))
 
 /-! ## Wahlperiode und Wahljahr (§ 25) -/
 
@@ -175,9 +183,13 @@ def uebermittlungRechtzeitig (tag wahltag : Datum) : Option Wertung :=
 /-! ## Wahlversammlung und Mehrheit (§ 26 Abs 4 und 5) -/
 
 /-- § 26 Abs 4: beschlussfähig, wenn ordnungsgemäß einberufen und mindestens die Hälfte der Wahlberechtigten anwesend
-ist; die weitere Versammlung nach der halben Stunde Wartezeit ist jedenfalls beschlussfähig. -/
-def beschlussfaehig (einberufen : Bool) (wahlberechtigte anwesende : Nat) (weitereNachWartezeit : Bool) : Bool :=
-  weitereNachWartezeit || (einberufen && decide (wahlberechtigte ≤ 2 * anwesende))
+ist; die weitere Versammlung nach der halben Stunde Wartezeit ist jedenfalls beschlussfähig. Vor dem 20. August 2026
+`none`. -/
+def beschlussfaehig (einberufen : Bool) (wahlberechtigte anwesende : Nat) (weitereNachWartezeit : Bool)
+    (wahltag : Datum) : Option Bool :=
+  if ab2026 wahltag then
+    some (weitereNachWartezeit || (einberufen && decide (wahlberechtigte ≤ 2 * anwesende)))
+  else none
 
 /-- § 26 Abs 5 Satz 1: mehr als die Hälfte der abgegebenen gültigen Stimmen. -/
 def absoluteMehrheit (stimmen gueltige : Nat) : Bool := decide (gueltige < 2 * stimmen)
@@ -192,8 +204,9 @@ inductive Stichwahl where
 def stichwahl (a b : Nat) : Stichwahl := if b < a then .ersterGewaehlt else if a < b then .zweiterGewaehlt else .los
 
 /-- § 26 Abs 5 Sätze 7 bis 9: ein einziger Kandidat mit Stimmzettel „Ja“ und „Nein“ ist gewählt, wenn mehr als die
-Hälfte der gültigen Stimmen auf „Ja“ lauten. -/
-def einzelkandidat (ja nein : Nat) : Bool := absoluteMehrheit ja (ja + nein)
+Hälfte der gültigen Stimmen auf „Ja“ lauten. Vor dem 20. August 2026 `none`. -/
+def einzelkandidat (ja nein : Nat) (wahltag : Datum) : Option Bool :=
+  if ab2026 wahltag then some (absoluteMehrheit ja (ja + nein)) else none
 
 /-! ## Erlöschen, Abwahl, Ersatzwahl (§ 27) -/
 
@@ -207,32 +220,50 @@ def funktionErloschen (geburt tag : Datum) (ausgeschieden zurueckgelegt : Bool) 
   (funktionErloschenDurchAlter geburt tag).map (Wertung.oder (Wertung.ofBool (ausgeschieden || zurueckgelegt)))
 
 /-- § 27 Abs 3: Wahlversammlung zur Vertrauensfeststellung, wenn zumindest ein Drittel der aktiv Wahlberechtigten dies
-mit Antrag verlangt. -/
-def vertrauensversammlungZuBerufen (aktivWahlberechtigte antragsteller : Nat) : Bool :=
-  decide (aktivWahlberechtigte ≤ 3 * antragsteller)
+mit Antrag verlangt. Vor dem 20. August 2026 `none`. -/
+def vertrauensversammlungZuBerufen (aktivWahlberechtigte antragsteller : Nat) (antrag : Datum) : Option Bool :=
+  if ab2026 antrag then some (decide (aktivWahlberechtigte ≤ 3 * antragsteller)) else none
 
 /-- § 27 Abs 3: Enthebung mit einer Mehrheit von zwei Dritteln der abgegebenen Stimmen bei Anwesenheit von mindestens
-der Hälfte der Wahlberechtigten. -/
-def enthoben (wahlberechtigte anwesende fuerEnthebung abgegeben : Nat) : Bool :=
-  decide (wahlberechtigte ≤ 2 * anwesende) && decide (2 * abgegeben ≤ 3 * fuerEnthebung) && decide (0 < abgegeben)
+der Hälfte der Wahlberechtigten. Vor dem 20. August 2026 `none`. -/
+def enthoben (wahlberechtigte anwesende fuerEnthebung abgegeben : Nat) (versammlung : Datum) : Option Bool :=
+  if ab2026 versammlung then
+    some (decide (wahlberechtigte ≤ 2 * anwesende) && decide (2 * abgegeben ≤ 3 * fuerEnthebung) &&
+      decide (0 < abgegeben))
+  else none
+
+inductive Ersatzwahlfrist where
+  /-- Ersatzwahl rechnerisch bis zu diesem Tag. -/
+  | bis (letzterTag : Datum)
+  /-- Von der Ersatzwahl darf abgesehen werden (Befugnis). -/
+  | darfUnterbleiben
+  deriving DecidableEq, Repr
 
 /-- § 27 Abs 4: Ersatzwahl binnen zwölf Wochen für die restliche Laufzeit; davon darf abgesehen werden, wenn bis zum
-Beginn des regulären Wahlzeitraums weniger als sechs Monate bleiben. Ergebnis `none`, wenn abgesehen werden darf
-(Befugnis), sonst der rechnerisch letzte Tag der zwölf Wochen. Ab dem Ende der Funktion `ende`. -/
-def ersatzwahlSpaetestens (ende wahlzeitraumBeginn : Datum) : Option Datum :=
-  if Datum.lt wahlzeitraumBeginn (Datum.plusMonate ende 6) then none else some (Datum.plusTage ende 84)
+Beginn des regulären Wahlzeitraums weniger als sechs Monate bleiben. Ab dem Ende der Funktion `ende`. Vor dem
+20. August 2026 (damals acht Wochen) `none`. -/
+def ersatzwahlSpaetestens (ende wahlzeitraumBeginn : Datum) : Option Ersatzwahlfrist :=
+  if ab2026 ende then
+    some (if Datum.lt wahlzeitraumBeginn (Datum.plusMonate ende 6) then .darfUnterbleiben
+      else .bis (Datum.plusTage ende 84))
+  else none
 
 /-! ## Anfechtung (§ 28) -/
 
 /-- § 28 Abs 1: anfechten kann ein Wahlwerber, der eine Verletzung seines passiven Wahlrechts behauptet, und ein
 Wahlberechtigter, der eine Verletzung seines aktiven Wahlrechts behauptet, sofern die Rechtswidrigkeit den Wahlausgang
-beeinflusst haben könnte (Wertung). -/
-def anfechtungsbefugt (wahlwerberPassivBehauptet wahlberechtigterAktivBehauptet : Bool) (einflussMoeglich : Wertung) : Wertung :=
-  Wertung.oder (Wertung.ofBool wahlwerberPassivBehauptet)
-    (Wertung.und (Wertung.ofBool wahlberechtigterAktivBehauptet) einflussMoeglich)
+beeinflusst haben könnte (Wertung). Vor dem 20. August 2026 (keine Wahlanfechtung in dieser Form) `none`. -/
+def anfechtungsbefugt (wahlwerberPassivBehauptet wahlberechtigterAktivBehauptet : Bool) (einflussMoeglich : Wertung)
+    (wahltag : Datum) : Option Wertung :=
+  if ab2026 wahltag then
+    some (Wertung.oder (Wertung.ofBool wahlwerberPassivBehauptet)
+      (Wertung.und (Wertung.ofBool wahlberechtigterAktivBehauptet) einflussMoeglich))
+  else none
 
-/-- § 28 Abs 2 mit §§ 32 Abs 2, 33 Abs 2 AVG: letzter Tag der zwei Wochen ab der Bekanntgabe. -/
-def anfechtungsfristEnde (bekanntgabe : Datum) : Datum := fristendeAvg33 (Datum.plusTage bekanntgabe 14)
+/-- § 28 Abs 2 mit §§ 32 Abs 2, 33 Abs 2 AVG: letzter Tag der zwei Wochen ab der Bekanntgabe. Vor dem 20. August 2026
+`none`. -/
+def anfechtungsfristEnde (bekanntgabe : Datum) : Option Datum :=
+  if ab2026 bekanntgabe then some (fristendeAvg33 (Datum.plusTage bekanntgabe 14)) else none
 
 /-! ## Wählbarkeit (§§ 30 bis 33) -/
 
@@ -348,22 +379,28 @@ theorem uebermittlung_grenzen :
 
 /-- Bei Anwesenheit genau der Hälfte beschlussfähig, darunter nur die weitere Versammlung. -/
 theorem beschluss_grenze :
-    beschlussfaehig true 40 20 false = true ∧ beschlussfaehig true 40 19 false = false ∧
-    beschlussfaehig true 40 5 true = true ∧ beschlussfaehig false 40 40 false = false := by decide
+    beschlussfaehig true 40 20 false ⟨2027, 1, 1⟩ = some true ∧
+    beschlussfaehig true 40 19 false ⟨2027, 1, 1⟩ = some false ∧
+    beschlussfaehig true 40 5 true ⟨2027, 1, 1⟩ = some true ∧
+    beschlussfaehig false 40 40 false ⟨2027, 1, 1⟩ = some false ∧
+    beschlussfaehig true 40 20 false ⟨2026, 8, 19⟩ = none := by decide
 
 /-- Bei einem einzigen Kandidaten genügt Gleichstand nicht; in der Stichwahl entscheidet bei Gleichstand das Los. -/
-theorem einzelkandidat_gleichstand (n : Nat) : einzelkandidat n n = false ∧ stichwahl n n = .los := by
+theorem einzelkandidat_gleichstand (n : Nat) (d : Datum) (h : ab2026 d = true) :
+    einzelkandidat n n d = some false ∧ stichwahl n n = .los := by
   unfold einzelkandidat absoluteMehrheit stichwahl
   constructor
-  · simp; omega
+  · rw [h]; simp; omega
   · simp
 
 /-- Eine Ja-Stimme mehr als Nein genügt. -/
-theorem einzelkandidat_mehrheit (n : Nat) : einzelkandidat (n + 1) n = true := by
+theorem einzelkandidat_mehrheit (n : Nat) (d : Datum) (h : ab2026 d = true) :
+    einzelkandidat (n + 1) n d = some true := by
   unfold einzelkandidat absoluteMehrheit
-  simp; omega
+  rw [h]; simp; omega
 
-example : einzelkandidat 11 10 = true ∧ einzelkandidat 10 10 = false ∧ stichwahl 11 10 = .ersterGewaehlt ∧
+example : einzelkandidat 11 10 ⟨2027, 1, 1⟩ = some true ∧ einzelkandidat 10 10 ⟨2027, 1, 1⟩ = some false ∧
+    einzelkandidat 11 10 ⟨2026, 8, 19⟩ = none ∧ stichwahl 11 10 = .ersterGewaehlt ∧
     stichwahl 10 11 = .zweiterGewaehlt ∧ absoluteMehrheit 10 20 = false ∧ absoluteMehrheit 11 20 = true := by decide
 
 /-- Höchstalter: am Tag vor dem 65. Geburtstag noch nicht erloschen, am Geburtstag `offen`, danach erloschen. -/
@@ -384,27 +421,35 @@ example : funktionErloschen ⟨1990, 1, 1⟩ ⟨2027, 1, 1⟩ false true = some 
 /-- Vertrauensfrage: ein Drittel genügt für die Einberufung; die Enthebung braucht zwei Drittel der abgegebenen Stimmen
 und die Hälfte der Wahlberechtigten. -/
 theorem abwahl_grenzen :
-    vertrauensversammlungZuBerufen 30 10 = true ∧ vertrauensversammlungZuBerufen 30 9 = false ∧
-    enthoben 30 15 10 15 = true ∧ enthoben 30 15 9 15 = false ∧ enthoben 30 14 14 14 = false ∧
-    enthoben 30 30 0 0 = false := by decide
+    vertrauensversammlungZuBerufen 30 10 ⟨2027, 1, 1⟩ = some true ∧
+    vertrauensversammlungZuBerufen 30 9 ⟨2027, 1, 1⟩ = some false ∧
+    enthoben 30 15 10 15 ⟨2027, 1, 1⟩ = some true ∧ enthoben 30 15 9 15 ⟨2027, 1, 1⟩ = some false ∧
+    enthoben 30 14 14 14 ⟨2027, 1, 1⟩ = some false ∧ enthoben 30 30 0 0 ⟨2027, 1, 1⟩ = some false ∧
+    enthoben 30 15 10 15 ⟨2026, 8, 19⟩ = none ∧
+    vertrauensversammlungZuBerufen 30 10 ⟨2026, 8, 19⟩ = none := by decide
 
 /-- Endet die Funktion am 1. Juli 2029 und beginnt der reguläre Zeitraum erst 2032, ist binnen zwölf Wochen zu wählen;
 kurz vor dem Zeitraum darf abgesehen werden. -/
 theorem ersatzwahl_grenzen :
-    ersatzwahlSpaetestens ⟨2029, 7, 1⟩ ⟨2032, 1, 1⟩ = some ⟨2029, 9, 23⟩ ∧
-    ersatzwahlSpaetestens ⟨2031, 7, 1⟩ ⟨2032, 1, 1⟩ = some ⟨2031, 9, 23⟩ ∧
-    ersatzwahlSpaetestens ⟨2031, 7, 2⟩ ⟨2032, 1, 1⟩ = none := by decide +kernel
+    ersatzwahlSpaetestens ⟨2029, 7, 1⟩ ⟨2032, 1, 1⟩ = some (.bis ⟨2029, 9, 23⟩) ∧
+    ersatzwahlSpaetestens ⟨2031, 7, 1⟩ ⟨2032, 1, 1⟩ = some (.bis ⟨2031, 9, 23⟩) ∧
+    ersatzwahlSpaetestens ⟨2031, 7, 2⟩ ⟨2032, 1, 1⟩ = some .darfUnterbleiben ∧
+    ersatzwahlSpaetestens ⟨2026, 8, 19⟩ ⟨2032, 1, 1⟩ = none := by decide +kernel
 
 /-- Anfechtungsbefugnis: der Wahlberechtigte nur, wenn die Rechtswidrigkeit den Ausgang beeinflusst haben könnte. -/
 theorem anfechtung_befugnis :
-    anfechtungsbefugt true false .nein = .ja ∧ anfechtungsbefugt false true .nein = .nein ∧
-    anfechtungsbefugt false true .ja = .ja ∧ anfechtungsbefugt false false .ja = .nein := by decide
+    anfechtungsbefugt true false .nein ⟨2027, 1, 1⟩ = some .ja ∧
+    anfechtungsbefugt false true .nein ⟨2027, 1, 1⟩ = some .nein ∧
+    anfechtungsbefugt false true .ja ⟨2027, 1, 1⟩ = some .ja ∧
+    anfechtungsbefugt false false .ja ⟨2027, 1, 1⟩ = some .nein ∧
+    anfechtungsbefugt true false .nein ⟨2026, 8, 19⟩ = none := by decide
 
 /-- **Weihnachten:** Bekanntgabe am 11. Dezember 2026; zwei Wochen führen auf den 25. Dezember, die Frist endet am
 Montag, dem 28. Dezember. -/
-theorem anfechtung_weihnachten : anfechtungsfristEnde ⟨2026, 12, 11⟩ = ⟨2026, 12, 28⟩ := by decide +kernel
+theorem anfechtung_weihnachten : anfechtungsfristEnde ⟨2026, 12, 11⟩ = some ⟨2026, 12, 28⟩ := by decide +kernel
 
-example : anfechtungsfristEnde ⟨2027, 3, 1⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
+example : anfechtungsfristEnde ⟨2027, 3, 1⟩ = some ⟨2027, 3, 15⟩ ∧ anfechtungsfristEnde ⟨2026, 8, 19⟩ = none := by
+  decide +kernel
 
 /-- Die Voraussetzungen der Betriebsfeuerwehr: 20 Wochenstunden genügen, 19 nicht; ohne Eignungsentscheidung `offen`. -/
 theorem betrieb_grenzen :
@@ -416,8 +461,10 @@ theorem betrieb_grenzen :
     betriebsaufnahme ⟨⟨1957, 1, 1⟩, true, 40, .ja, false⟩ ⟨2027, 1, 2⟩ = some .nein ∧
     betriebsaufnahme ⟨⟨2000, 1, 1⟩, true, 40, .ja, false⟩ ⟨2018, 4, 19⟩ = none := by decide +kernel
 
-example : verbleibMoeglich .ja .ja true = .ja ∧ verbleibMoeglich .ja .ja false = .nein ∧
-    verbleibMoeglich .ja .offen true = .offen := by decide
+example : verbleibMoeglich .ja .ja true ⟨2027, 1, 1⟩ = some .ja ∧
+    verbleibMoeglich .ja .ja false ⟨2027, 1, 1⟩ = some .nein ∧
+    verbleibMoeglich .ja .offen true ⟨2027, 1, 1⟩ = some .offen ∧
+    verbleibMoeglich .ja .ja true ⟨2018, 4, 19⟩ = none := by decide
 
 /-- Wählbarkeit zum Feuerwehrkommandanten: 30 Monate genügen, 29 nicht; die Nachholverpflichtung lässt `offen`, eine
 Verurteilung schließt aus. -/

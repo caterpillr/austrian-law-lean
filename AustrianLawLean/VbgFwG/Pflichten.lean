@@ -33,8 +33,9 @@ Bezirkshauptmannschaft beantragen.“
 
 ## Rechtsprechung
 
-Abfragen im RIS am 25. Dezember 2026 zu §§ 32, 48 und 58 der Feuerpolizeiordnung ergaben keine Entscheidung, die eine der
-modellierten Regeln auslegt. Das Modell folgt dem Wortlaut.
+Abfragen im RIS am 25. Dezember 2026 in den Entscheidungstexten (Suchworte ‚Feuerpolizeiordnung Vorarlberg
+Feuerwehr‘: VwGH 4, LVwG 4, ordentliche Gerichte 1, VfGH 0 Treffer). Die Treffer betreffen Bau- und andere Fragen (etwa
+§§ 6, 7, 9 und 17); keine legt die hier modellierten Regeln aus. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 

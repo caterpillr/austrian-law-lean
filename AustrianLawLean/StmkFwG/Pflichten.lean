@@ -38,8 +38,10 @@ Notständen.“
 
 ## Rechtsprechung
 
-Keine Entscheidung des VwGH oder LVwG Steiermark zu den §§ 37, 39 und 48 StFWG wurde gefunden (Abfragen im RIS am
-25. Dezember 2026). Das Modell folgt dem Wortlaut.
+Abfragen im RIS am 25. Dezember 2026 in den Entscheidungstexten (Suchworte ‚Steiermärkisches Feuerwehrgesetz‘ oder
+‚StFWG‘: VwGH 1, LVwG 16, ordentliche Gerichte 1, VfGH 0 Treffer). Nach den Normangaben bzw. dem Gegenstand der Treffer
+(Parkgebühren, Informationsfreiheit, Unfallversicherung) legt keine die modellierten Regeln aus. Das Modell folgt dem
+Wortlaut.
 
 ## Befunde
 

@@ -16,10 +16,13 @@ dabei wesentlich geändert: bis 31. Juli 2025 war die Hilfeleistung nach § 23 A
 ersetzen (außer durch Stützpunktfeuerwehren), und das Ausrücken ohne hinreichenden Grund stand nicht im Text. § 72 gilt
 seit 1. April 2021.
 
+Verglichen am 25. Dezember 2026 mit den Fassungen vom 31. Juli 2025: Die Funktionen ohne Stichtag bilden Regeln ab, die
+seit dem 1. April 2021 unverändert sind. Das frühere Gesetz (1990) ist nicht modelliert.
+
 **§ 28 Abs 5 K-FWG 2021 (Auszug):** „Wer ohne hinreichenden Grund das Ausrücken der Feuerwehr veranlasst, hat die Kosten
 des Einsatzes und der dabei der Feuerwehr entstandenen Schäden unter Bedachtnahme auf § 1304 ABGB zu ersetzen. Die
 Gemeinde kann in berücksichtigungswürdigen Fällen von der Geltendmachung der Ersatzpflicht absehen.“
-**§ 31 Abs 2 K-FWG 2021 (Auszug):** „… einen Auslagenersatz zu leisten, der pro Tag zwischen mindestens 35 und höchstens
+**§ 31 Abs 2 K-FWG 2021 (Auszug):** „… ist ein Auslagenersatz zu leisten, der pro Tag zwischen mindestens 35 und höchstens
 50 Euro betragen darf.“
 
 ## Nicht modelliert
@@ -30,8 +33,10 @@ Gemeinde kann in berücksichtigungswürdigen Fällen von der Geltendmachung der 
 
 ## Rechtsprechung
 
-Abfragen im RIS am 25. Dezember 2026 zu §§ 28, 31 und 72 K-FWG 2021 ergaben keine Entscheidung, die eine der
-modellierten Regeln auslegt. Das Modell folgt dem Wortlaut.
+Abfragen im RIS am 25. Dezember 2026 in den Entscheidungstexten (Suchworte ‚Kärntner Feuerwehrgesetz‘
+oder ‚K-FWG‘: VwGH 4, LVwG 5, ordentliche Gerichte 1, VfGH 0 Treffer). Die Treffer betreffen den Ausschluss aus der
+Feuerwehr (`KtnFwG.Mitglieder`), die Bauordnung und andere Fragen; keine legt §§ 28, 31 oder 72 aus. Das Modell folgt dem
+Wortlaut.
 
 ## Befunde
 
@@ -72,8 +77,10 @@ def schadenersatzBleibt (v : Verursachung) : Wertung := v.verschulden
 def kostenersatzPflicht (v : Verursachung) (einsatz : Datum) : Option Wertung :=
   if Datum.lt einsatz giltAbNovelle2025 then none else some v.ohneHinreichendenGrund
 
-/-- § 28 Abs 5 Satz 3: die Gemeinde kann in berücksichtigungswürdigen Fällen absehen (Befugnis). -/
-def absehenMoeglich (beruecksichtigungswuerdig : Wertung) : Wertung := beruecksichtigungswuerdig
+/-- § 28 Abs 5 Satz 3: die Gemeinde kann in berücksichtigungswürdigen Fällen absehen (Befugnis). Vor dem 1. August 2025
+`none`. -/
+def absehenMoeglich (beruecksichtigungswuerdig : Wertung) (einsatz : Datum) : Option Wertung :=
+  if Datum.lt einsatz giltAbNovelle2025 then none else some beruecksichtigungswuerdig
 
 /-- § 28 Abs 6: Entgelt für technische und persönliche Leistungen außerhalb der Hilfeleistung; die Freiwillige
 Feuerwehr darf sie nur in ihrem Gemeindegebiet erbringen, außer die örtlich zuständige ist außerstande. -/
@@ -86,7 +93,8 @@ def verdienstentgangAnspruch (freiwilligeFeuerwehr betriebsfeuerwehrAusserhalb e
     anderweitigGetragen : Bool) : Bool :=
   (freiwilligeFeuerwehr || betriebsfeuerwehrAusserhalb) && einsatz && antrag && !anderweitigGetragen
 
-/-- § 31 Abs 2: Ein festgelegter Tagessatz (in Cent) liegt im Rahmen von 35 bis 50 Euro. -/
+/-- § 31 Abs 2: Ein festgelegter Tagessatz (in Cent) des Auslagenersatzes für die Teilnahme an Schulungsveranstaltungen
+liegt im Rahmen von 35 bis 50 Euro. -/
 def auslagensatzZulaessig (centProTag : Nat) : Bool := decide (3500 ≤ centProTag) && decide (centProTag ≤ 5000)
 
 /-- § 72 Abs 1: Geldstrafe bis 1500 Euro (in Cent), nur wenn die Tat nicht nach anderen Verwaltungsstrafbestimmungen
@@ -107,7 +115,7 @@ theorem fehlalarm_neu_alt :
     kostenersatzPflicht ⟨.nein, .ja⟩ ⟨2025, 7, 31⟩ = none ∧
     kostenersatzPflicht ⟨.ja, .nein⟩ ⟨2026, 1, 1⟩ = some .nein := by decide
 
-example : schadenersatzBleibt ⟨.ja, .nein⟩ = .ja ∧ absehenMoeglich .offen = .offen ∧
+example : schadenersatzBleibt ⟨.ja, .nein⟩ = .ja ∧ absehenMoeglich .offen ⟨2027, 1, 1⟩ = some .offen ∧ absehenMoeglich .ja ⟨2025, 7, 31⟩ = none ∧
     leistungErlaubt false false = false ∧ leistungErlaubt false true = true := by decide
 
 example : verdienstentgangAnspruch true false true true false = true ∧

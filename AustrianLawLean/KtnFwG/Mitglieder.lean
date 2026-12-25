@@ -19,6 +19,9 @@ der Wahlabschnitt (7. Abschnitt) seit 1. Jänner 2022 (§ 75 Abs 2). Die Funktio
 werden (die Landesregierung konnte das Alter durch Verordnung senken); § 10 Abs 2 unterschied sich nur im Verweis.
 Wer beim Inkrafttreten Kommandant war, gilt als gewählt (§ 74 Abs 1).
 
+Verglichen am 25. Dezember 2026 mit den Fassungen vom 31. Juli 2025: § 10 erhielt nur einen Klammerverweis; die Funktionen
+ohne Stichtag bilden Regeln ab, die seit dem 1. April 2021 unverändert sind. Das frühere Gesetz (1990) ist nicht modelliert.
+
 **§ 8 Abs 2 Z 3 K-FWG 2021 (Auszug):** „… zu einer mehr als einjährigen Freiheitsstrafe rechtskräftig verurteilt worden
 ist; dieser Ausschluss endet nach fünf Jahren; die Frist beginnt, sobald die Strafe vollstreckt ist …“
 **§ 11 Abs 3 K-FWG 2021 (Auszug):** „In die Feuerwehrjugendgruppe dürfen Jugendliche vom vollendeten sechsten bis zum
@@ -43,8 +46,16 @@ wenn mindestens ein Drittel der wahlberechtigten Mitglieder anwesend ist.“
 
 ## Rechtsprechung
 
-Abfragen im RIS am 25. Dezember 2026 zu §§ 8, 10, 11, 59 und 65 K-FWG 2021 ergaben keine Entscheidung, die eine der
-modellierten Regeln auslegt. Das Modell folgt dem Wortlaut.
+Abfragen im RIS am 25. Dezember 2026 (Entscheidungstexte, Suchworte ‚Kärntner Feuerwehrgesetz‘ oder ‚K-FWG‘: VwGH 4,
+LVwG 5, ordentliche Gerichte 1, VfGH 0 Treffer). Gelesen und einschlägig:
+
+* LVwG Kärnten KLVwG-76/16/2026, 24. Juli 2026: Heimliche Tonaufnahmen von Kameraden im Rüsthaus sind ein schwerwiegender
+  Grund nach § 10 Abs 2; der Ausschluss wurde bestätigt. Welche Gründe schwerwiegend sind, bleibt im Modell Wertung
+  (`ausschlussGrundVorliegt`).
+* Die weiteren Erkenntnisse zum Ausschluss (LVwG Kärnten 2017, VwGH Ra 2020/03/0170 und 94/01/0745) ergingen zu den
+  früheren Kärntner Feuerwehrgesetzen und werden nicht übertragen.
+
+Zu §§ 8, 11, 57, 59 und 65 ergaben die Abfragen keine auslegende Entscheidung; das Modell folgt dort dem Wortlaut.
 
 ## Befunde
 
@@ -194,6 +205,12 @@ def endgruende (l : Mitgliedslage) : List Endgrund :=
 auszuschließen (Pflicht). -/
 def ausschlussPflicht (abberufenAusSchwerwiegendemGrund : Bool) : Bool := abberufenAusSchwerwiegendemGrund
 
+/-- § 10 Abs 2 Satz 1: Die notwendige Voraussetzung des Ausschlusses („nur … wenn“): ein hervorgekommenes
+Aufnahmehindernis nach § 8 Abs 2, 3 oder 5 (Hauptwohnsitz und Abs 5 nur, soweit sie Aufnahmevoraussetzung waren) oder
+ein sonstiger schwerwiegender Grund. `ja` heißt nur, dass ausgeschlossen werden darf, nicht, dass es muss. -/
+def ausschlussGrundVorliegt (aufnahmehindernisHervorgekommen : Bool) (schwerwiegenderGrund : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool aufnahmehindernisHervorgekommen) schwerwiegenderGrund
+
 /-! ## Kommandantenwahl (§§ 57, 59, 65) -/
 
 /-- § 57 Abs 3: Die Wahl darf durchgeführt werden, wenn mehr als die Hälfte anwesend ist, nach einer halben Stunde auch
@@ -330,5 +347,10 @@ theorem misstrauen_grenzen :
 theorem nachwahl_grenzen :
     nachwahl ⟨2026, 5, 1⟩ ⟨2027, 5, 1⟩ = .vereinfachtBinnenWochen 4 ∧
     nachwahl ⟨2026, 5, 1⟩ ⟨2027, 5, 2⟩ = .ordentlichBinnenWochen 8 := by decide
+
+/-- Ohne Aufnahmehindernis und ohne schwerwiegenden Grund kein Ausschluss. -/
+theorem ausschluss_nur_mit_grund :
+    ausschlussGrundVorliegt false .nein = .nein ∧ ausschlussGrundVorliegt true .nein = .ja ∧
+    ausschlussGrundVorliegt false .ja = .ja ∧ ausschlussGrundVorliegt false .offen = .offen := by decide
 
 end AustrianLawLean.KtnFwG.Mitglieder
