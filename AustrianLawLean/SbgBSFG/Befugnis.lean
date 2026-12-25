@@ -59,13 +59,15 @@ Suche im RIS am 24. 12. 2026 (Suchwort ‚Bergsportführergesetz‘, Justiz, Vwg
   Ausbildung und Anerkennung.
 * §§ 16 bis 29 (Verzeichnis, Abzeichen, Bergsportführerverband, Aufsicht; § 27 Abs 3 Disziplinarstrafen).
 * § 32 Abs 3 ff außer dem Übergangsrecht für Canyoningführer (30 Tage, zwei Jahre), Abs 4 (Bundessportakademie) und Abs 5, 6.
+* § 30 Abs 3: ob das Verbot auszusprechen ist (Prognose); modelliert ist nur die Höchstdauer.
+* § 32 Abs 2 Satz 1 (eine am 1. April 2011 aufrechte Bergführerbewilligung gilt als Berg- und Schiführerbewilligung): nichts zu rechnen.
 * Die COVID-19-Sonderregeln für Fristen im Frühjahr 2020 (`antragsstand` antwortet dort `none`).
 * Verfolgungsverjährung (§ 31 VStG) und das Günstigkeitsprinzip (§ 1 Abs 2 VStG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 14, 15, 30, 32 Salzburger Bergsportführergesetz | `fiktion_ohne_bescheid`, `entzug_fortbildung_grenze`, `strafe_hoechstens`, `altbewilligung_fortbildung_grenze`
+-- Modultabelle: §§ 12, 14, 15, 30, 32 Salzburger Bergsportführergesetz | `fiktion_ohne_bescheid`, `entzug_fortbildung_grenze`, `sbg_strafe_hoechstens`, `altbewilligung_fortbildung_grenze`
 
 namespace AustrianLawLean.SbgBSFG.Befugnis
 
@@ -114,7 +116,7 @@ example : nachweisAktuell .pruefungszeugnis ⟨2001, 1, 1⟩ ⟨2026, 1, 1⟩ = 
   nachweisArt_pruefungszeugnis _ _ (by decide) (by decide)
 
 /-- Die drei Monate, beide Seiten. -/
-theorem nachweis_grenze :
+theorem sbg_nachweis_grenze :
     nachweisAktuell .strafregister ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ = some true ∧
     nachweisAktuell .versicherung ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some false ∧
     nachweisAktuell .aerztlichesZeugnis ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some false ∧
@@ -138,10 +140,12 @@ inductive Antragsstand where
     Betrachtung. Die Frist endet am selben Monatstag drei Monate später; ob sie an einem freien Tag auf den nächsten Werktag rückt, ist
     offen (`Grundlagen.rechtzeitigMitOderOhneVerschiebung`). Reicht die Frist in die Zeit vom
     22. März bis 30. April 2020 (Sonderrecht wegen COVID-19 für Fristen in Verwaltungsverfahren), antwortet das Modell mit `none`, auch
-    wenn das Ende auf den Samstag davor (21. März) fällt und durch Verschiebung in diese Zeit käme. -/
+    wenn das Ende auf den Samstag davor (21. März) fällt und durch Verschiebung in diese Zeit käme. Ein Bescheid vor dem Eingang ist
+    unmöglich (`none`). -/
 def antragsstand (eingang : Datum) (bescheid : Option Datum) (heute : Datum) : Option Antragsstand :=
   let ende := eingang.plusMonate 3
   if Datum.le eingang ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ ende then none else
+  if (bescheid.map (fun b => Datum.lt b eingang)).getD false then none else
   ab eingang <|
     let ergangen : Wertung :=
       match bescheid with
@@ -162,7 +166,11 @@ theorem fiktion_ohne_bescheid :
     antragsstand ⟨2026, 1, 12⟩ none ⟨2026, 4, 12⟩ = some .laeuft ∧
     antragsstand ⟨2026, 1, 12⟩ none ⟨2026, 4, 14⟩ = some .fingiert ∧
     antragsstand ⟨2026, 1, 12⟩ (some ⟨2026, 3, 30⟩) ⟨2026, 6, 1⟩ = some .bescheid ∧
-    antragsstand ⟨2026, 1, 12⟩ (some ⟨2026, 5, 4⟩) ⟨2026, 6, 1⟩ = some .fingiert := by decide +kernel
+    antragsstand ⟨2026, 1, 12⟩ (some ⟨2026, 5, 4⟩) ⟨2026, 6, 1⟩ = some .fingiert ∧
+    antragsstand ⟨2026, 1, 12⟩ (some ⟨2026, 1, 11⟩) ⟨2026, 6, 1⟩ = none ∧
+    antragsstand ⟨2026, 1, 12⟩ (some ⟨2026, 1, 12⟩) ⟨2026, 6, 1⟩ = some .bescheid ∧
+    antragsstand ⟨2026, 1, 12⟩ (some ⟨2026, 3, 30⟩) ⟨2026, 3, 30⟩ = some .bescheid ∧
+    antragsstand ⟨2026, 1, 12⟩ (some ⟨2026, 5, 4⟩) ⟨2026, 4, 14⟩ = some .fingiert := by decide +kernel
 
 /-- Fristen, die in die Zeit vom 22. März bis 30. April 2020 reichen, beurteilt das Modell nicht. -/
 theorem fiktion_covid_fenster :
@@ -204,7 +212,7 @@ def verzichtWirksam (einlangen : Datum) (angegeben : Option Datum) : Option Datu
     | none => einlangen
 
 /-- Ein früher angegebener Tag wirkt nicht zurück. -/
-theorem verzicht_beispiele :
+theorem sbg_verzicht_beispiele :
     verzichtWirksam ⟨2026, 4, 1⟩ none = some ⟨2026, 4, 1⟩ ∧
     verzichtWirksam ⟨2026, 4, 1⟩ (some ⟨2026, 3, 1⟩) = some ⟨2026, 4, 1⟩ ∧
     verzichtWirksam ⟨2026, 4, 1⟩ (some ⟨2026, 12, 31⟩) = some ⟨2026, 12, 31⟩ ∧
@@ -252,7 +260,7 @@ def strafrahmen (tattag : Datum) (_t : Tatbestand) (gerichtlich : Bool) : Option
 theorem strafrahmen_tatbestand_gleich (tag : Datum) (t t' : Tatbestand) (g : Bool) : strafrahmen tag t g = strafrahmen tag t' g := rfl
 
 /-- Kein Rahmen übersteigt 5 000 Euro und eine Woche. -/
-theorem strafe_hoechstens (tag : Datum) (t : Tatbestand) (g : Bool) (r : Strafrahmen) (h : strafrahmen tag t g = some r) :
+theorem sbg_strafe_hoechstens (tag : Datum) (t : Tatbestand) (g : Bool) (r : Strafrahmen) (h : strafrahmen tag t g = some r) :
     r.geldCent ≤ 500000 ∧ r.ersatzTage ≤ 7 := by
   unfold strafrahmen ab at h
   split at h
@@ -264,7 +272,7 @@ theorem strafe_hoechstens (tag : Datum) (t : Tatbestand) (g : Bool) (r : Strafra
     · cases h
 
 example : (⟨500000, 7⟩ : Strafrahmen).geldCent ≤ 500000 :=
-  (strafe_hoechstens ⟨2026, 1, 1⟩ .bezeichnung false _ (by decide)).1
+  (sbg_strafe_hoechstens ⟨2026, 1, 1⟩ .bezeichnung false _ (by decide)).1
 
 /-- Beispiele: Subsidiarität und Geltungsbeginn. -/
 theorem straf_beispiele :
@@ -272,22 +280,16 @@ theorem straf_beispiele :
     strafrahmen ⟨2026, 1, 1⟩ .taetigkeitOhneBefugnis true = none ∧
     strafrahmen ⟨2011, 3, 31⟩ .abzeichen false = none := by decide
 
-/-- § 30 Abs 3: Ist neben der Geldstrafe ein Tätigkeitsverbot auszusprechen? Nach der Prognose, ob die Tätigkeit Bergsportwesen oder
-    Tourismus schädigt. Höchstens 24 Monate. Die Funktion reicht die Wertung durch (ausgewiesen). Annahme: Es wird eine Geldstrafe
-    verhängt („Neben der Verhängung einer Geldstrafe“); für eine gerichtlich strafbare Tat gilt die Funktion nicht. -/
-def taetigkeitsverbot (tattag : Datum) (schaedlichZuErwarten : Wertung) : Option (Wertung × Nat) :=
-  ab tattag (schaedlichZuErwarten, 24)
+/-- § 30 Abs 3: Liegt die Dauer eines Tätigkeitsverbots (in Monaten) innerhalb der Höchstdauer von zwei Jahren? Ob es auszusprechen ist
+    (Prognose, ob die Tätigkeit Bergsportwesen oder Tourismus schädigt), ist nicht modelliert. -/
+def verbotsdauerZulaessig (tattag : Datum) (monate : Nat) : Option Bool :=
+  ab tattag (decide (monate ≤ 24))
 
-/-- Die Prognose bleibt erhalten; die Höchstdauer ist zwei Jahre. -/
-theorem verbot_beispiele :
-    taetigkeitsverbot ⟨2026, 1, 1⟩ .ja = some (.ja, 24) ∧
-    taetigkeitsverbot ⟨2026, 1, 1⟩ .offen = some (.offen, 24) := by decide
+/-- Die Höchstdauer, beide Seiten. -/
+theorem verbotsdauer_grenze :
+    verbotsdauerZulaessig ⟨2026, 1, 1⟩ 24 = some true ∧ verbotsdauerZulaessig ⟨2026, 1, 1⟩ 25 = some false := by decide
 
 /-! ## Altrechte (§ 32 Abs 2, 3) -/
-
-/-- § 32 Abs 2 Satz 1: Eine am 1. April 2011 aufrechte Bergführerbewilligung gilt als Berg- und Schiführerbewilligung. Die Funktion reicht die Tatsache durch (ausgewiesen). -/
-def altbewilligungGilt (tag : Datum) (aufrechtAm1April2011 : Bool) : Option Bool :=
-  ab tag aufrechtAm1April2011
 
 /-- § 32 Abs 2 Satz 2: Rechtzeitigkeit der nachzuholenden Fortbildung. Nachzuholen ist nur, wenn die letzte Fortbildung am 1. April 2011
     länger als zwei Jahre zurücklag (vor dem 1. April 2009). Die Jahresfrist endet am 1. April 2012, einem Sonntag; ob sie auf den
@@ -322,8 +324,6 @@ theorem canyoning_grenzen :
     canyoningUebergang ⟨2012, 1, 1⟩ 30 = some .ja ∧
     canyoningUebergang ⟨2013, 3, 31⟩ 30 = some .ja ∧
     canyoningUebergang ⟨2013, 4, 1⟩ 30 = some .offen ∧
-    canyoningUebergang ⟨2013, 4, 2⟩ 30 = some .nein ∧
-    altbewilligungGilt ⟨2026, 1, 1⟩ true = some true ∧
-    altbewilligungGilt ⟨2026, 1, 1⟩ false = some false := by decide
+    canyoningUebergang ⟨2013, 4, 2⟩ 30 = some .nein := by decide
 
 end AustrianLawLean.SbgBSFG.Befugnis

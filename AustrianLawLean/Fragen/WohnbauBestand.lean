@@ -22,7 +22,8 @@ open AustrianLawLean.TirWFG.Kuendigung in
 /-- **Frage:** Ich habe meine in Tirol geförderte Mietwohnung 2026 an jemanden vermietet, der nicht begünstigt ist. Wird mein Förderungskredit sofort
     gekündigt?
     **Antwort:** Nein. Nach § 23 Abs 2 lit h TWFG 1991 (seit 2021) wird erst gekündigt, wenn die Kündigung schriftlich angedroht wurde und innerhalb
-    von sechs Monaten das Mietverhältnis nicht gekündigt wurde. Annahmen: Förderung nach dem TWFG 1991, noch keine Androhung. -/
+    von sechs Monaten das Mietverhältnis nicht gekündigt wurde. Auflagen der Zusicherung (§ 23 Abs 1 lit b) und die Zuschüsse (§ 24) sind
+    gesondert zu prüfen. Annahmen: Förderung nach dem TWFG 1991, noch keine Androhung. -/
 theorem frage_tirol_nicht_beguenstigt :
     kuendigungsPflicht kalender2026 .twfg1991 ⟨2026, 11, 2⟩ .nein (.nichtBeguenstigt none none) = some .keinGrund := by
   decide
@@ -85,9 +86,9 @@ theorem frage_ktn_nachlass : nachlass antrag2018 musterAnsuchen = some 1000000 :
 open AustrianLawLean.KtnWBFG.Rueckzahlung in
 /-- **Frage:** Darf ich meine mit Kärntner Förderung gebaute Wohnung mit Veräußerungsverbot ohne Zustimmung des Landes verkaufen, wenn der Käufer
     begünstigt ist?
-    **Antwort:** (Annahme: Förderung nach dem K-WBFG 2017, § 50 Abs 6 und 7.) Nein, wenn das Verbot einverleibt ist und keine Ausnahme des § 31 Abs 2 (Anteil am Mindestanteil an Ehegatten oder Partner,
-    Aufteilung eines Eigenheims oder einer Eigentumswohnung nach einer Trennung) vorliegt: Dann ist die Zustimmung nötig; ist der Käufer begünstigt und hat er die Rückzahlung übernommen, ist sie zu erteilen
-    (Abs 3). -/
+    **Antwort:** Nein, wenn das Veräußerungsverbot im Grundbuch einverleibt ist. Ausgenommen sind ein Anteil am Mindestanteil an den Partner und die
+    Aufteilung von Eigenheim oder Eigentumswohnung nach einer Trennung (§ 31 Abs 2 K-WBFG 2017). Das Land muss zustimmen, wenn der Käufer
+    begünstigt ist und die Rückzahlung übernommen hat (Abs 3). Annahme: Förderung nach dem K-WBFG 2017. -/
 theorem frage_ktn_verkauf : zustimmung antrag2018 musterUebertragung = some .zuErteilen := by decide
 
 end AustrianLawLean.Fragen.WohnbauBestand

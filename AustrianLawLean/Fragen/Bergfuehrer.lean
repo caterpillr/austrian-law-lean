@@ -118,7 +118,8 @@ theorem frage_vbg_getilgt_kein_widerruf :
 
 /-- **Frage:** Ein außerhalb Vorarlbergs anerkannter Bergführer wirbt in Vorarlberg Gäste für Skitouren an, führt aber niemanden.
     Ist das eine Übertretung nach § 46 Abs 1 lit a?
-    **Antwort:** Nein: nach LVwG Vorarlberg, LVwG-1-1062/2024, ist bloßes Anwerben nicht mit Strafe bedroht (zweite Instanz). -/
+    **Antwort:** Nein: nach LVwG Vorarlberg, LVwG-1-1062/2024, ist bloßes Anwerben nicht mit Strafe bedroht (Entscheidung des
+    Landesverwaltungsgerichts). -/
 theorem frage_vbg_anwerben :
     VbgBergfG.Befugnis.tatbestandFuehren ⟨2024, 2, 5⟩ .angeworben false .offen = some .nein := by rfl
 

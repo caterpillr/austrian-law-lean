@@ -16,9 +16,10 @@ namespace AustrianLawLean.Fragen.Vertragsbedienstete
 open AustrianLawLean.NOeLVBG.Kuendigung in
 /-- **Frage:** Ich bin in Niederösterreich seit 14 Monaten in Vollzeit beim Land angestellt. Darf mich das Land schriftlich
 kündigen, ohne den Grund anzugeben?
-**Antwort:** Nein, die Kündigung ist nach § 60 Abs 4 mit § 61 Abs 1 rechtsunwirksam, weil die Angabe des Grundes fehlt; sie wirkt aber, wenn sie nicht binnen eines Monats bei Gericht angefochten wird (§ 61 Abs 3). -/
+**Antwort:** Nein, ohne Angabe des Grundes ist die Kündigung rechtsunwirksam (§ 60 Abs 4 mit § 61 Abs 1). Sie wirkt aber, wenn sie
+nicht binnen eines Monats bei Gericht angefochten wird (§ 61 Abs 3). Schwangere, Eltern in Karenz und begünstigte Behinderte sind zusätzlich geschützt. -/
 theorem frage_noe_grundangabe :
-    kuendigungsErgebnis { dauerMonate := 14, befristet := false, teilzeitUnterHaelfte := false, schriftlich := true, grundAngegeben := false, unkuendbar := false, grundVorliegend := .ja } = .anfechtbar := by
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, teilzeitUnterHaelfte := false, schriftlich := true, grundAngegeben := false, unkuendbar := false, grundVorliegend := .ja, besondererSchutz := .nein } = .anfechtbar := by
   decide
 
 open AustrianLawLean.NOeLVBG.Kuendigung in
@@ -35,7 +36,7 @@ open AustrianLawLean.NOeLVBG.Kuendigung in
 theorem frage_noe_vordienst :
     fristMitAnrechnung 10
       (some { monate := 24, luecke := 30, gebietskoerperschaft := true, kuendigungOderZeitablauf := true })
-      = some (.monate 2) := by
+      = .monate 2 := by
   decide
 
 /-! ## Oberösterreich: Probe, Kündigung, Lebensmonate -/
@@ -52,9 +53,9 @@ open AustrianLawLean.OoeLVBG.Kuendigung in
 /-- **Frage:** Mir wurde in Oberösterreich nach 13 Monaten in einem unbefristeten Dienstverhältnis mündlich gekündigt. Ist die
 Kündigung ohne jede Wirkung?
 **Antwort:** Nein, sie ist rechtsunwirksam, bleibt aber bis zur gerichtlichen Feststellung wirksam (§ 51 Abs 3). Die Unwirksamkeit ist
-binnen sechs Monaten gerichtlich geltend zu machen (§ 51 Abs 6, Frist nicht gerechnet). -/
+binnen sechs Monaten bei Gericht geltend zu machen (§ 51 Abs 6). Schwangere, Eltern in Karenz und begünstigte Behinderte sind zusätzlich geschützt. -/
 theorem frage_ooe_muendlich :
-    kuendigungsErgebnis { dauerMonate := 13, befristet := false, schriftlich := false, grundAngegeben := false, grundVorliegend := .ja } = .wirksamBisFeststellung := by
+    kuendigungsErgebnis { dauerMonate := 13, befristet := false, schriftlich := false, grundAngegeben := false, grundVorliegend := .ja, besondererSchutz := .nein } = .wirksamBisFeststellung := by
   decide
 
 open AustrianLawLean.OoeLVBG.Kuendigung in
@@ -70,18 +71,19 @@ theorem frage_ooe_lebensmonat :
 open AustrianLawLean.SbgLVBG.Kuendigung in
 /-- **Frage:** Ich bin in Salzburg seit sechs Jahren in einem Betrieb beim Land beschäftigt. Greift der Kündigungsschutz nach § 66 Abs 1
 schon, sodass das Land nur schriftlich und mit Grund kündigen darf?
-**Antwort:** Nein, die Schutzfrist für in Betrieben Beschäftigte beträgt sieben Jahre (§ 66 Abs 1 Z 1), sofern keine Ausbildung nach Abs 2 Z 4a läuft (dann zwei Jahre). -/
+**Antwort:** Nein, die Schutzfrist für in Betrieben Beschäftigte beträgt sieben Jahre (§ 66 Abs 1 Z 1). Läuft eine Ausbildung nach
+Abs 2 Z 4a, sind es zwei Jahre. Schwangere, Eltern in Karenz und begünstigte Behinderte sind zusätzlich geschützt. -/
 theorem frage_sbg_schutzfrist :
-    kuendigungsErgebnis { dauerMonate := 72, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .nein } = .nichtGeregelt := by
+    kuendigungsErgebnis { dauerMonate := 72, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .nein, besondererSchutz := .nein } = .nichtGeregelt := by
   decide
 
 open AustrianLawLean.SbgLVBG.Kuendigung in
 /-- **Frage:** Mir wurde in Salzburg nach 7 Jahren und 6 Monaten in einem Betrieb mündlich gekündigt. Ist die Kündigung
 rechtsunwirksam?
-**Antwort:** Ja (§ 64 Abs 3 mit § 66 Abs 1). Ist auf das Dienstverhältnis das Landes-Personalvertretungsgesetz anzuwenden, kann die
-Kündigung nur innerhalb von sechs Monaten ab Zugang vor Gericht angefochten werden (§ 66 Abs 4, Frist nicht gerechnet). -/
+**Antwort:** Ja (§ 64 Abs 3 mit § 66 Abs 1). Gilt das Landes-Personalvertretungsgesetz, ist die Kündigung nur innerhalb von sechs
+Monaten ab Zugang bei Gericht anfechtbar (§ 66 Abs 4). Schwangere, Eltern in Karenz und begünstigte Behinderte sind zusätzlich geschützt. -/
 theorem frage_sbg_muendlich :
-    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .unwirksam := by
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja, besondererSchutz := .nein } = .unwirksam := by
   decide
 
 open AustrianLawLean.SbgLVBG.Kuendigung in

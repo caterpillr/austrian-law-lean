@@ -259,6 +259,6 @@ theorem einstellung_vertrag_nur_mit_raeumung :
     einstellungsGrund heute2026 (.keineZuschuesse false false) = some true ∧
     einstellungsGrund ⟨2012, 6, 30⟩ .rueckstand = none := by decide
 
-theorem rueckzahlung : rueckzahlungCent 12000 9000 = 3000 ∧ rueckzahlungCent 9000 12000 = 0 := by decide
+theorem tir_rueckzahlung_beispiele : rueckzahlungCent 12000 9000 = 3000 ∧ rueckzahlungCent 9000 12000 = 0 := by decide
 
 end AustrianLawLean.TirWFG.Beihilfe

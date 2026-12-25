@@ -46,6 +46,9 @@ das Modell antwortet trotzdem erst ab der geltenden Fassung.
 * **§ 1 Abs 2 Tilgungsgesetz 1972 (`NOR40270719`):** „Mit der Tilgung einer Verurteilung erlöschen alle nachteiligen Folgen, die kraft
   Gesetzes mit der Verurteilung verbunden sind, soweit sie nicht in dem Verlust besonderer auf Wahl, Verleihung oder Ernennung beruhender
   Rechte bestehen.“
+* **§ 1 Abs 4 Tilgungsgesetz 1972 (`NOR40270719`):** „Ist eine Verurteilung getilgt, so gilt der Verurteilte fortan als gerichtlich
+  unbescholten, soweit dem nicht eine andere noch ungetilgte Verurteilung entgegensteht. Er ist nicht verpflichtet, die getilgte Verurteilung
+  anzugeben.“
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -60,7 +63,8 @@ Suche im RIS am 24. 12. 2026 (Suchwort ‚Schiführergesetz‘, Justiz, Vwgh, Lv
   Verstößen, ohne dass sie grob sein müssen. Gelesen ist dabei „wiederholt grob gegen Bestimmungen dieses Gesetzes verstößt“ (lit b)
   als Unterfall von „wiederholte Verstöße“ (lit f).
 * **Tilgung (`getilgt_kein_grund`):** § 10 Abs 2 lit e nennt keine Ausnahme, aber nach § 1 Abs 2 des Tilgungsgesetzes 1972 erlöschen mit
-  der Tilgung die nachteiligen Folgen, die kraft Gesetzes mit der Verurteilung verbunden sind. Die getilgte Verurteilung ist darum im
+  der Tilgung die nachteiligen Folgen, die kraft Gesetzes mit der Verurteilung verbunden sind, und nach Abs 4 gilt der Verurteilte dann als
+  gerichtlich unbescholten. Die getilgte Verurteilung ist darum im
   Modell kein Grund nach lit e (**Lesart**, dass die Entziehung eine solche Folge ist und die Ausnahme des § 1 Abs 2 für den Verlust
   besonderer auf Wahl, Verleihung oder Ernennung beruhender Rechte nicht greift; Gegenlesart: die Genehmigung ist eine Verleihung). Die beschränkte Auskunft ändert nichts: lit e nennt
   sie nicht.
@@ -86,7 +90,7 @@ Suche im RIS am 24. 12. 2026 (Suchwort ‚Schiführergesetz‘, Justiz, Vwgh, Lv
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6, 10, 11, 17, 35, 40, 41 Kärntner Berg- und Schiführergesetz | `grob_ohne_wirkung`, `strafrahmen_hoechstens`, `aussetzung_sperrt`, `nachweis_grenze`
+-- Modultabelle: §§ 5, 6, 10, 11, 17, 35, 40, 41 Kärntner Berg- und Schiführergesetz | `grob_ohne_wirkung`, `strafrahmen_hoechstens`, `aussetzung_sperrt`, `ktn_nachweis_grenze`
 
 namespace AustrianLawLean.KtnBSFG.Befugnis
 
@@ -115,7 +119,7 @@ def nachweisAktuell (ausgestellt vorlage : Datum) : Option Bool :=
   ab geltungsbeginn2022 vorlage (Datum.le vorlage (ausgestellt.plusMonate 3))
 
 /-- Die Grenze von drei Monaten, beide Seiten, auch mit fehlendem Monatstag (30. November plus drei Monate ist der 28. Februar). -/
-theorem nachweis_grenze :
+theorem ktn_nachweis_grenze :
     nachweisAktuell ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ = some true ∧
     nachweisAktuell ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some false ∧
     nachweisAktuell ⟨2025, 11, 30⟩ ⟨2026, 2, 28⟩ = some true ∧
@@ -134,7 +138,7 @@ def verzichtWirksam (einlangen : Datum) (bestimmt : Option Datum) : Option Datum
   else none
 
 /-- Ohne Bestimmung wirkt der Verzicht am Tag des Einlangens, mit einer späteren Bestimmung an diesem Tag. -/
-theorem verzicht_beispiele :
+theorem ktn_verzicht_beispiele :
     verzichtWirksam ⟨2026, 4, 1⟩ none = some ⟨2026, 4, 1⟩ ∧
     verzichtWirksam ⟨2026, 4, 1⟩ (some ⟨2026, 12, 31⟩) = some ⟨2026, 12, 31⟩ ∧
     verzichtWirksam ⟨2026, 4, 1⟩ (some ⟨2026, 3, 31⟩) = none ∧
@@ -150,8 +154,12 @@ structure Entzugslage where
   wiederholt : Bool
   /-- lit b: die wiederholten Verstöße sind grob. -/
   grob : Wertung
-  /-- lit c: Mängel, die die Sicherheit Geführter nicht mehr gewährleistet erscheinen lassen. -/
+  /-- lit c: Es zeigen sich Mängel in der fachlichen Befähigung oder der körperlichen Eignung, sodass „die körperliche Sicherheit geführter
+      Personen nicht mehr gewährleistet erscheint“. -/
   sicherheitsmangel : Wertung
+  /-- lit c verlangt, dass sie sich „im Rahmen der Fortbildungskurse“ zeigen. Ein anderswo gezeigter Mangel fällt nicht unter lit c, kann aber
+      eine Voraussetzung nach lit a betreffen (`voraussetzungFehlt`). -/
+  mangelImFortbildungskurs : Bool
   /-- lit d: die Versicherungspflicht (§ 16) wird nicht erfüllt. -/
   unversichert : Bool
   /-- lit e: verurteilt wegen einer mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung in unmittelbarem Zusammenhang mit der
@@ -179,7 +187,8 @@ def entzugFeststehend (l : Entzugslage) : Bool :=
 def entzug (l : Entzugslage) : Option Wertung :=
   ab geltungsbeginn2022 l.tag <|
     if entzugFeststehend l then .ja
-    else l.voraussetzungFehlt.oder <| (if l.wiederholt then l.grob else .nein).oder <| l.sicherheitsmangel.oder l.fortbildungLitH
+    else l.voraussetzungFehlt.oder <|
+      (if l.mangelImFortbildungskurs then l.sicherheitsmangel else .nein).oder l.fortbildungLitH
 
 /-- Eine Lage ohne jeden Grund. -/
 def beispielLage : Entzugslage :=
@@ -188,6 +197,7 @@ def beispielLage : Entzugslage :=
     wiederholt := false
     grob := .nein
     sicherheitsmangel := .nein
+    mangelImFortbildungskurs := true
     unversichert := false
     verurteiltImZusammenhang := false
     getilgt := false
@@ -195,25 +205,26 @@ def beispielLage : Entzugslage :=
     fortbildungLitH := .nein }
 
 /-- Ohne Grund keine Entziehung; ein offener Sicherheitsmangel bleibt offen; ein feststehender Grund schlägt ihn. -/
-theorem entzug_beispiele :
+theorem ktn_entzug_beispiele :
     entzug beispielLage = some .nein ∧
     entzug { beispielLage with sicherheitsmangel := .offen } = some .offen ∧
     entzug { beispielLage with sicherheitsmangel := .offen, unversichert := true } = some .ja ∧
     entzug { beispielLage with voraussetzungFehlt := .ja } = some .ja ∧
+    entzug { beispielLage with sicherheitsmangel := .ja } = some .ja ∧
+    entzug { beispielLage with sicherheitsmangel := .ja, mangelImFortbildungskurs := false } = some .nein ∧
     entzug { beispielLage with fortbildungLitH := .offen } = some .offen ∧
     entzug { beispielLage with verurteiltImZusammenhang := true } = some .ja ∧
     entzug { beispielLage with tag := ⟨2022, 8, 8⟩ } = none := by decide
 
 /-- lit g, beide Seiten: am fünften Jahrestag sind fünf Jahre noch nicht überschritten, am Tag danach schon. -/
-theorem fuenf_jahre_grenze :
+theorem ktn_fuenf_jahre_grenze :
     entzug { beispielLage with ausgesetztSeit := some ⟨2021, 12, 1⟩ } = some .nein ∧
     entzug { beispielLage with ausgesetztSeit := some ⟨2021, 11, 30⟩ } = some .ja := by decide
 
 /-- Befund: Ob die wiederholten Verstöße grob sind, ändert das Ergebnis nie (lit f genügt). -/
 theorem grob_ohne_wirkung (l : Entzugslage) (g g' : Wertung) :
     entzug { l with grob := g } = entzug { l with grob := g' } := by
-  unfold entzug entzugFeststehend fuenfJahreUeberschritten
-  cases h : l.wiederholt <;> simp
+  rfl
 
 example : entzug { beispielLage with wiederholt := true, grob := .nein } =
     entzug { beispielLage with wiederholt := true, grob := .ja } := grob_ohne_wirkung { beispielLage with wiederholt := true } .nein .ja
@@ -294,7 +305,7 @@ def kursRechtzeitig (letzter naechster : Datum) : Option Wertung :=
     else .offen
 
 /-- Beide Grenzen des Fortbildungsabstands. -/
-theorem kurs_grenzen :
+theorem ktn_kurs_grenzen :
     kursRechtzeitig ⟨2024, 5, 10⟩ ⟨2026, 5, 10⟩ = some .ja ∧
     kursRechtzeitig ⟨2024, 5, 10⟩ ⟨2026, 5, 11⟩ = some .offen ∧
     kursRechtzeitig ⟨2024, 5, 10⟩ ⟨2026, 12, 31⟩ = some .offen ∧
@@ -368,7 +379,7 @@ def ruecknahme (l : Schullage) : Option Ruecknahme :=
     else .keinGrund
 
 /-- Die vier Ausgänge. -/
-theorem ruecknahme_beispiele :
+theorem ktn_ruecknahme_beispiele :
     ruecknahme ⟨⟨2026, 1, 1⟩, false, false, false, false, false⟩ = some .keinGrund ∧
     ruecknahme ⟨⟨2026, 1, 1⟩, true, false, false, true, true⟩ = some .absehenMoeglich ∧
     ruecknahme ⟨⟨2026, 1, 1⟩, true, false, false, true, false⟩ = some .zurueckzunehmen ∧
@@ -407,7 +418,7 @@ def strafrahmen (tattag : Datum) (u : Uebertretung) (wiederholung andereStrenger
 def ersatzfreiheitsstrafeTage : Nat := 0
 
 /-- Die Beträge und beide Bedingungen der Erhöhung. -/
-theorem strafrahmen_beispiele :
+theorem ktn_strafrahmen_beispiele :
     strafrahmen ⟨2026, 1, 1⟩ .fuehrenBergtour false false = some 72000 ∧
     strafrahmen ⟨2026, 1, 1⟩ .fuehrenBergtour true false = some 220000 ∧
     strafrahmen ⟨2026, 1, 1⟩ .schuleOhneBewilligung true false = some 220000 ∧

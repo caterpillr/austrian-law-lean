@@ -59,7 +59,9 @@ Keine Entscheidung zu §§ 9, 25, 26 oder 33 gefunden.
 * **§ 25 Abs 3 lit a** nennt zwei Fälle: den Anteil am Mindestanteil an Ehegatten oder Partner „oder sonst insgesamt nicht mehr als die Hälfte der
   jeweiligen Einheit“; „insgesamt“ rechnet frühere Übertragungen mit. Das Modell verlangt für beide den österreichischen oder gleichgestellten Partner.
 * **§ 26 Abs 2 „Bei sonstigen Vorhaben“** kann alle anderen Vorhaben oder die des 3. Abschnitts (§ 15, ‚Förderung sonstiger Vorhaben‘) meinen; für
-  Vergrößerungen und Erwerbe von Wohnhäusern und Wohnheimen gibt das Modell daher `none`.
+  Wohnhäuser und Wohnheime (Errichtung wie Erwerb und Vergrößerung, die Abs 2 beide nicht nennt) gibt das Modell daher `none`.
+* **Juristische Personen bei Eigenheim und Wohnung:** Der Bezugsnachweis tritt nach Abs 2 Satz 1 bei natürlichen Personen an die Stelle der
+  Endabrechnung; bei juristischen Personen nimmt das Modell die Endabrechnung nach Abs 1 an.
 
 ## Befunde
 
@@ -76,6 +78,7 @@ Keine Entscheidung zu §§ 9, 25, 26 oder 33 gefunden.
   von Wohnungseigentum) und Abs 6 (Belastungsverbot bei Bauvereinigungen und juristischen Personen).
 * § 33 Abs 1: Staffelung je nach Alter der Zusicherung, gleichzeitige Rückzahlung aller Kredite, befristete Aktionen; die Höhe unter zehn Jahren.
 * § 9 Abs 1 bis 3 (Berechnung des Kredits).
+* § 26: Die Sanierung hat keinen eigenen Fall.
 * @nicht-modelliert 20000205/p9/abs1: Art der Berechnung des Kreditbetrags (Richtlinien).
 * @nicht-modelliert 20000205/p9/abs2: Kredite nach Errichtungsstufen; Berechnung der Höhe.
 * @nicht-modelliert 20000205/p9/abs3: Unterschiedliches Ausmaß des Kredits (Richtlinien).
@@ -141,7 +144,8 @@ structure Uebertragung where
 
 /-- Ergebnis zur Zustimmung. -/
 inductive Zustimmung where
-  /-- Die Übertragung braucht keine Zustimmung des Landes. -/
+  /-- Die Übertragung braucht keine Zustimmung nach § 25. Die Zuschüsse sind nach § 24 Abs 1 lit c trotzdem einzustellen und zurückzufordern, wenn
+      ohne Zustimmung des Landes durch Rechtsgeschäft unter Lebenden übertragen wird (`Kuendigung.zuschussEinzustellen`), auch ohne Verbot. -/
   | nichtNoetig
   /-- Die Zustimmung ist zu erteilen. -/
   | zuErteilen
@@ -157,11 +161,15 @@ def ausgenommen (u : Uebertragung) : Bool :=
   (u.anGleichgestelltenPartner && (u.anteilAmMindestanteil || decide (2 * u.insgesamtZaehler ≤ u.insgesamtNenner))) ||
     (u.aufteilungNachTrennung && u.eigentumswohnungOderEigenheim)
 
+/-- Ist der übertragene Teil der Einheit ein möglicher Bruch (Nenner über null, höchstens das Ganze)? -/
+def anteilMoeglich (u : Uebertragung) : Bool :=
+  decide (0 < u.insgesamtNenner) && decide (u.insgesamtZaehler ≤ u.insgesamtNenner)
+
 /-- § 25 Abs 2 und 3: Zustimmung zur Übertragung. Die Regeln gelten nach § 45 Abs 9 auch für frühere Förderungen. `none` für Tage vor dem
-    1. Jänner 2021.
+    1. Jänner 2021 und für einen unmöglichen Anteil. `nichtNoetig` betrifft nur § 25; für die Zuschüsse gilt § 24 Abs 1 lit c (siehe dort).
     @key 20000205/p25/abs2 -/
 def zustimmung (heute : Datum) (u : Uebertragung) : Option Zustimmung :=
-  if Datum.lt heute fassung23 then none
+  if Datum.lt heute fassung23 || !anteilMoeglich u then none
   else some <|
     if !(u.verbotEinverleibt && u.unterLebenden) || ausgenommen u then .nichtNoetig
     else
@@ -221,10 +229,8 @@ inductive Unterlage where
 inductive Vorhaben where
   /-- Errichtung, Erwerb oder Vergrößerung von Eigenheimen und Wohnungen. -/
   | eigenheimOderWohnung
-  /-- Errichtung von Wohnhäusern und Wohnheimen. -/
-  | wohnhausErrichtung
-  /-- Erwerb oder Vergrößerung von Wohnhäusern und Wohnheimen (auch 3. Abschnitt, § 15). -/
-  | wohnhausErwerbOderVergroesserung
+  /-- Errichtung, Erwerb oder Vergrößerung von Wohnhäusern und Wohnheimen. -/
+  | wohnhaus
   /-- Vorhaben ohne Bau und ohne Erwerb (etwa Forschung). -/
   | sonstiges
   deriving DecidableEq, Repr
@@ -234,8 +240,7 @@ inductive Vorhaben where
     @key 20000205/p26/abs2 -/
 def unterlage (natuerlichePerson : Bool) : Vorhaben → Option Unterlage
   | .eigenheimOderWohnung => some (if natuerlichePerson then .bezugsnachweis else .endabrechnung)
-  | .wohnhausErrichtung => some .endabrechnung
-  | .wohnhausErwerbOderVergroesserung => none
+  | .wohnhaus => none
   | .sonstiges => some .abschlussbericht
 
 /-- § 26 Abs 1: Ende der Höchstfrist von 18 Monaten ab der Vollendung. Ob sich ein Ende am Wochenende verschiebt, ist offen. `none` bei Vollendung vor 2000.
@@ -273,14 +278,16 @@ def musterVerkauf : Uebertragung :=
 
 def heute2026 : Datum := ⟨2026, 11, 2⟩
 
-theorem zustimmung_beispiele :
+theorem tir_zustimmung_beispiele :
     zustimmung heute2026 musterVerkauf = some .zuErteilen ∧
     zustimmung heute2026 { musterVerkauf with tilgungErwartet := .nein } = some .nichtGeregelt ∧
     zustimmung heute2026 { musterVerkauf with erwerberBeguenstigt := .offen } = some .offen ∧
     zustimmung heute2026 { musterVerkauf with unterLebenden := false } = some .nichtNoetig ∧
     zustimmung heute2026 { musterVerkauf with verbotEinverleibt := false } = some .nichtNoetig ∧
     zustimmung heute2026 { musterVerkauf with aufteilungNachTrennung := true } = some .nichtNoetig ∧
-    zustimmung ⟨2020, 12, 31⟩ musterVerkauf = none := by decide
+    zustimmung ⟨2020, 12, 31⟩ musterVerkauf = none ∧
+    zustimmung heute2026 { musterVerkauf with insgesamtZaehler := 0, insgesamtNenner := 0 } = none ∧
+    zustimmung heute2026 { musterVerkauf with insgesamtZaehler := 3, insgesamtNenner := 2 } = none := by decide
 
 /-- An den gleichgestellten Partner: insgesamt bis zur Hälfte oder der Anteil am Mindestanteil ohne Zustimmung, darüber nicht. -/
 theorem partner_haelfte :
@@ -291,18 +298,18 @@ theorem partner_haelfte :
     zustimmung heute2026 { musterVerkauf with aufteilungNachTrennung := true, eigentumswohnungOderEigenheim := false } = some .zuErteilen := by decide
 
 /-- Ausgenommene Übertragungen brauchen für jede Wertung keine Zustimmung. -/
-theorem ausgenommen_braucht_keine (u : Uebertragung) (heute : Datum) (h : Datum.lt heute fassung23 = false) (ha : ausgenommen u = true) :
-    zustimmung heute u = some .nichtNoetig := by
-  simp [zustimmung, h, ha]
+theorem ausgenommen_braucht_keine (u : Uebertragung) (heute : Datum) (h : Datum.lt heute fassung23 = false) (hm : anteilMoeglich u = true)
+    (ha : ausgenommen u = true) : zustimmung heute u = some .nichtNoetig := by
+  simp [zustimmung, h, hm, ha]
 
 example : zustimmung heute2026 { musterVerkauf with aufteilungNachTrennung := true, erwerberBeguenstigt := .nein } = some .nichtNoetig :=
-  ausgenommen_braucht_keine _ _ (by decide) (by decide)
+  ausgenommen_braucht_keine _ _ (by decide) (by decide) (by decide)
 
 /-- Muster: Verbot am 2. März 2018 einverleibt, zurückgezahlt, keine Zuschüsse, kein Eigenheim-Fall. -/
 def musterLoeschung : Loeschung :=
   { einverleibtAm := ⟨2018, 3, 2⟩, zurueckgezahlt := true, zuschuesseLaufen := false, wieEigenheim := false, beguenstigtZurueckgezahltAm := none }
 
-theorem acht_jahre :
+theorem tir_acht_jahre :
     loeschungsAnspruch .twfg1991 ⟨2026, 3, 2⟩ musterLoeschung = some .nein ∧
     loeschungsAnspruch .twfg1991 ⟨2026, 3, 3⟩ musterLoeschung = some .ja ∧
     loeschungsAnspruch .frueher heute2026 musterLoeschung = none ∧
@@ -333,7 +340,7 @@ example : loeschungsAnspruch .twfg1991 heute2026 { musterLoeschung with beguenst
 
 theorem unterlagen :
     unterlage true .eigenheimOderWohnung = some .bezugsnachweis ∧ unterlage false .eigenheimOderWohnung = some .endabrechnung ∧
-    unterlage true .wohnhausErrichtung = some .endabrechnung ∧ unterlage true .wohnhausErwerbOderVergroesserung = none ∧
+    unterlage true .wohnhaus = none ∧ unterlage false .wohnhaus = none ∧
     unterlage true .sonstiges = some .abschlussbericht := by decide
 
 /-- Vollendung am 15. Jänner 2025: 18 Monate enden am 15. Juli 2026; am 15. Juli noch rechtzeitig, am 16. nicht. -/
@@ -341,7 +348,7 @@ theorem endabrechnung_18_monate :
     (endabrechnungsEnde kalender2026 ⟨2025, 1, 15⟩).map (fun e => (e.rechtzeitig (Datum.toTag ⟨2026, 7, 15⟩),
       e.rechtzeitig (Datum.toTag ⟨2026, 7, 16⟩))) = some (.ja, .nein) ∧ endabrechnungsEnde kalender2026 ⟨1999, 12, 31⟩ = none := by decide
 
-theorem nachlass_beispiele :
+theorem tir_nachlass_beispiele :
     nachlassHoechstens ⟨2016, 5, 2⟩ ⟨2026, 5, 2⟩ 10000000 0 = some 3500000 ∧
     nachlassHoechstens ⟨2016, 5, 2⟩ ⟨2026, 5, 1⟩ 10000000 0 = none ∧
     nachlassHoechstens ⟨2016, 5, 2⟩ ⟨2026, 5, 2⟩ 10000000 500000 = some 3000000 := by decide

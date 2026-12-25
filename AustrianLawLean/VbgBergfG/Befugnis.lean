@@ -39,7 +39,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-LVwG Vorarlberg 27. 1. 2025, LVwG-1-1062/2024-R22, Entscheidung zweiter Instanz (zwei Rechtssätze):
+LVwG Vorarlberg 27. 1. 2025, LVwG-1-1062/2024-R22, Entscheidung des Landesverwaltungsgerichts (zwei Rechtssätze):
 
 * ECLI:AT:LVWGVO:2025:LVwG.1.1062.2024.R22 zu § 46 Abs 1 lit a: »Allein das Anwerben von Personen stellt nach dem Vorarlberger Bergführergesetz keine Verwaltungsübertretung dar.« Modelliert in `tatbestandFuehren`.
 * ECLI:AT:LVWGVO:2025:LVwG.1.1062.2024.R22 zu § 46 Abs 1 lit c und § 3 Abs 3: »Personen, die außerhalb des Landes als Bergführer anerkannt sind, ist es nicht verwehrt, auch in Vorarlberg auf die ihnen erteilte Berechtigung hinzuweisen.« Modelliert in `tatbestandAusgeben` (**Lesart**: der Hinweis auf die auswärtige Berechtigung ist der ganze Vorwurf; wer sich darüber hinaus als
@@ -51,7 +51,7 @@ Rechtssätze oben; zu §§ 17 bis 20, 44 und 47, 48 nichts.
 ## Befunde
 
 * **Ruhen und Erlöschen:** Die Konzession ruht schon beim versäumten Kurs (§ 19); sie erlischt erst, wenn seit Eintritt des Ruhens mehr
-  als zehn Jahre verstrichen sind (`erlischt_grenze`). Am zehnten Jahrestag besteht sie noch.
+  als zehn Jahre verstrichen sind (`vbg_erlischt_grenze`). Am zehnten Jahrestag besteht sie noch.
 * **Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt):** „alle drei Jahre“ kann taggenau oder nach Kalenderjahren
   gezählt werden; `kursRechtzeitig` sagt `ja` bis zum dritten (mit Aufschub vierten) Jahrestag, `nein` erst nach dem Ende des folgenden
   Kalenderjahres, dazwischen `offen`. Ob am letzten Tag der drei Jahre die Anerkennung als Anwärter noch gilt, sagt § 20 Abs 4 nicht:
@@ -69,7 +69,7 @@ Rechtssätze oben; zu §§ 17 bis 20, 44 und 47, 48 nichts.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 18, 19, 20, 44, 46, 47, 48 Vorarlberger Bergführergesetz | `erlischt_grenze`, `winterbergfuehrer_monate`, `strafe_hoechstens`
+-- Modultabelle: §§ 17, 18, 19, 20, 44, 46, 47, 48 Vorarlberger Bergführergesetz | `vbg_erlischt_grenze`, `winterbergfuehrer_monate`, `vbg_strafe_hoechstens`
 
 namespace AustrianLawLean.VbgBergfG.Befugnis
 
@@ -100,7 +100,7 @@ def kursRechtzeitig (letzter naechster : Datum) (aufgeschoben : Bool) : Option W
     else .offen
 
 /-- Die drei Jahre und der Aufschub, beide Seiten. -/
-theorem kurs_grenzen :
+theorem vbg_kurs_grenzen :
     kursRechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ false = some .ja ∧
     kursRechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 6, 2⟩ false = some .offen ∧
     kursRechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 1, 1⟩ false = some .nein ∧
@@ -113,7 +113,7 @@ def ruht (tag : Datum) (kursVersaeumt nachgeholt : Bool) : Option Bool :=
   ab geltungsbeginn2016 tag (kursVersaeumt && !nachgeholt)
 
 /-- Vier Fälle zum Ruhen. -/
-theorem ruht_beispiele :
+theorem vbg_ruht_beispiele :
     ruht ⟨2026, 1, 1⟩ true false = some true ∧
     ruht ⟨2026, 1, 1⟩ true true = some false ∧
     ruht ⟨2026, 1, 1⟩ false false = some false ∧
@@ -129,7 +129,7 @@ def erloschen (ruhtSeit tag : Datum) : Option Bool :=
   ab geltungsbeginn2020 tag (Datum.lt (ruhtSeit.plusJahre 10) tag)
 
 /-- Am zehnten Jahrestag sind nicht „mehr als zehn Jahre“ verstrichen. -/
-theorem erlischt_grenze :
+theorem vbg_erlischt_grenze :
     erloschen ⟨2015, 7, 1⟩ ⟨2025, 7, 1⟩ = some false ∧
     erloschen ⟨2015, 7, 1⟩ ⟨2025, 7, 2⟩ = some true ∧
     erloschen ⟨2015, 7, 1⟩ ⟨2020, 2, 29⟩ = none := by decide
@@ -160,7 +160,7 @@ def beispielLage : Widerrufslage :=
     wiederholtGrob := .nein }
 
 /-- Die Ausgänge des Widerrufs. -/
-theorem widerruf_beispiele :
+theorem vbg_widerruf_beispiele :
     widerruf beispielLage = some .nein ∧
     widerruf { beispielLage with verurteiltImZusammenhang := true } = some .ja ∧
     widerruf { beispielLage with verurteiltImZusammenhang := true, getilgtOderBeschraenkt := true } = some .nein ∧
@@ -205,37 +205,66 @@ theorem anwaerter_grenzen :
     anwaerter { beispielAnwaerter with staatsbuergerschaft := false } = some .nein ∧
     anwaerter { beispielAnwaerter with ausbildungsteile := false } = some .nein := by decide
 
-/-- § 20 Abs 4: Gilt die Anerkennung am Tag `tag` noch? Drei Jahre ab der Anerkennung; am dritten Jahrestag `offen`. -/
-def anerkennungGilt (anerkannt tag : Datum) : Option Wertung :=
+/-- § 20 Abs 4 und 5: Gilt die Anerkennung am Tag `tag` noch? Drei Jahre ab der Anerkennung; am dritten Jahrestag `offen`. `widerrufen`: der
+    Bergführerverband hat sie bis zum Tag `tag` widerrufen (Abs 5 mit § 18 sinngemäß; ob er das durfte, prüft das Modell nicht). -/
+def anerkennungGilt (anerkannt tag : Datum) (widerrufen : Bool) : Option Wertung :=
   ab geltungsbeginn2020 tag <|
-    if Datum.lt tag anerkannt then .nein
+    if widerrufen then .nein
+    else if Datum.lt tag anerkannt then .nein
     else if Datum.lt tag (anerkannt.plusJahre 3) then .ja
     else if tag = anerkannt.plusJahre 3 then .offen
     else .nein
 
 /-- Die Befristung, beide Seiten. -/
-theorem anerkennung_grenzen :
-    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2026, 9, 14⟩ = some .ja ∧
-    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2026, 9, 15⟩ = some .offen ∧
-    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2026, 9, 16⟩ = some .nein ∧
-    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2023, 9, 14⟩ = some .nein := by decide
+theorem vbg_anerkennung_grenzen :
+    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2026, 9, 14⟩ false = some .ja ∧
+    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2026, 9, 15⟩ false = some .offen ∧
+    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2026, 9, 16⟩ false = some .nein ∧
+    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2023, 9, 14⟩ false = some .nein ∧
+    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2024, 1, 1⟩ true = some .nein ∧
+    anerkennungGilt ⟨2023, 9, 15⟩ ⟨2023, 9, 15⟩ false = some .ja ∧
+    anerkennungGilt ⟨2020, 3, 1⟩ ⟨2021, 1, 1⟩ false = some .ja := by decide
 
 /-! ## Entscheidungsfrist (§ 44 Abs 2) -/
 
+/-- Die Verfahrensart. § 44 Abs 2 gilt nur für die dort genannten Verfahren. -/
+inductive Verfahren where
+  /-- § 4: Konzession. -/
+  | konzession
+  /-- § 10: Anerkennung von Prüfungen und Ausbildungen. -/
+  | pruefungsanerkennung
+  /-- § 11: Anerkennung von Ausbildungsnachweisen nach dem Unionsrecht. -/
+  | unionsnachweis
+  /-- § 20: Anwärter (Bescheinigung). -/
+  | anwaerterbescheinigung
+  /-- § 23: Wanderführer (Bescheinigung). -/
+  | wanderfuehrer
+  /-- § 24: Wanderführerausbildung. -/
+  | wanderfuehrerausbildung
+  /-- § 27: Bewilligung einer Schule. -/
+  | schulbewilligung
+  /-- Ein in § 44 Abs 2 nicht genanntes Verfahren. -/
+  | sonstiges
+  deriving DecidableEq, Repr
+
 /-- § 44 Abs 2: Ist der Bescheid oder die Bescheinigung in der Frist ergangen? Vier Monate „nach Antragstellung und Vorlage der
-    erforderlichen Unterlagen“: die Frist läuft ab dem späteren der beiden Tage. Ob das Ende an einem freien Tag rückt, ist offen. `ja` heißt nur, dass die Höchstfrist eingehalten ist, nicht dass „ohne unnötigen
-Aufschub“ entschieden wurde. -/
-def behoerdeRechtzeitig (antrag unterlagen erledigt : Datum) : Option Wertung :=
+    erforderlichen Unterlagen“: die Frist läuft ab dem späteren der beiden Tage. Ob das Ende an einem freien Tag rückt, ist offen. `ja` heißt nur,
+    dass die Höchstfrist eingehalten ist, nicht dass „ohne unnötigen Aufschub“ entschieden wurde. `none` für Verfahren, die Abs 2 nicht nennt. -/
+def behoerdeRechtzeitig (v : Verfahren) (antrag unterlagen erledigt : Datum) : Option Wertung :=
   let beginn := if Datum.le antrag unterlagen then unterlagen else antrag
-  if Datum.lt erledigt antrag then none else
+  if v = .sonstiges || Datum.lt erledigt antrag then none else
   ab geltungsbeginn2022 erledigt (rechtzeitigMitOderOhneVerschiebung (beginn.plusMonate 4) erledigt)
 
-/-- Die spätere Vorlage der Unterlagen verschiebt den Beginn; ein freies Fristende (Samstag, 9. 5. 2026) ergibt am Montag `offen`. -/
+/-- Die spätere Vorlage der Unterlagen verschiebt den Beginn; ein freies Fristende (Samstag, 9. 5. 2026) ergibt am Montag `offen`. Für ein nicht
+    genanntes Verfahren gibt es keine Antwort. -/
 theorem frist44_beispiele :
-    behoerdeRechtzeitig ⟨2026, 1, 9⟩ ⟨2026, 1, 9⟩ ⟨2026, 5, 9⟩ = some .ja ∧
-    behoerdeRechtzeitig ⟨2026, 1, 9⟩ ⟨2026, 1, 9⟩ ⟨2026, 5, 11⟩ = some .offen ∧
-    behoerdeRechtzeitig ⟨2026, 1, 9⟩ ⟨2026, 1, 9⟩ ⟨2026, 5, 12⟩ = some .nein ∧
-    behoerdeRechtzeitig ⟨2026, 1, 9⟩ ⟨2026, 2, 9⟩ ⟨2026, 6, 9⟩ = some .ja := by decide +kernel
+    behoerdeRechtzeitig .konzession ⟨2026, 1, 9⟩ ⟨2026, 1, 9⟩ ⟨2026, 5, 9⟩ = some .ja ∧
+    behoerdeRechtzeitig .konzession ⟨2026, 1, 9⟩ ⟨2026, 1, 9⟩ ⟨2026, 5, 11⟩ = some .offen ∧
+    behoerdeRechtzeitig .konzession ⟨2026, 1, 9⟩ ⟨2026, 1, 9⟩ ⟨2026, 5, 12⟩ = some .nein ∧
+    behoerdeRechtzeitig .anwaerterbescheinigung ⟨2026, 1, 9⟩ ⟨2026, 2, 9⟩ ⟨2026, 6, 9⟩ = some .ja ∧
+    behoerdeRechtzeitig .sonstiges ⟨2026, 1, 9⟩ ⟨2026, 1, 9⟩ ⟨2026, 5, 9⟩ = none ∧
+    behoerdeRechtzeitig .konzession ⟨2026, 1, 9⟩ ⟨2026, 1, 9⟩ ⟨2026, 1, 9⟩ = some .ja ∧
+    behoerdeRechtzeitig .konzession ⟨2022, 1, 10⟩ ⟨2022, 1, 10⟩ ⟨2022, 6, 30⟩ = none := by decide +kernel
 
 /-! ## Strafen (§ 46) -/
 
@@ -244,13 +273,13 @@ def strafrahmen (tattag : Datum) : Option Nat :=
   ab geltungsbeginn2020 tattag 500000
 
 /-- Kein Rahmen übersteigt 5 000 Euro. -/
-theorem strafe_hoechstens (t : Datum) (b : Nat) (h : strafrahmen t = some b) : b ≤ 500000 := by
+theorem vbg_strafe_hoechstens (t : Datum) (b : Nat) (h : strafrahmen t = some b) : b ≤ 500000 := by
   unfold strafrahmen ab at h
   split at h
   · injection h with h; omega
   · cases h
 
-example : (500000 : Nat) ≤ 500000 := strafe_hoechstens ⟨2026, 1, 1⟩ _ (by decide)
+example : (500000 : Nat) ≤ 500000 := vbg_strafe_hoechstens ⟨2026, 1, 1⟩ _ (by decide)
 
 /-- Handlung, die unter § 46 Abs 1 lit a fallen kann. -/
 inductive Handlung where
@@ -263,7 +292,7 @@ inductive Handlung where
   deriving DecidableEq, Repr
 
 /-- § 46 Abs 1 lit a mit Abs 3 und LVwG-1-1062/2024: `ja` heißt Übertretung (oder strafbarer Versuch). Bloßes Anwerben erfüllt lit a
-    nicht (LVwG, zweite Instanz); ob es einen Versuch bildet, sagt die Entscheidung nicht ausdrücklich, das Modell folgt ihr mit `nein`
+    nicht (Landesverwaltungsgericht); ob es einen Versuch bildet, sagt die Entscheidung nicht ausdrücklich, das Modell folgt ihr mit `nein`
     (**Lesart**). `ausgenommen`: ob die Tätigkeit nach § 1 Abs 2 nicht unter das Gesetz fällt. `berechtigt` umfasst jede Berechtigung nach
     diesem Gesetz, auch die im Ausflugsverkehr (§ 21) und die der Anwärter (§ 20). -/
 def tatbestandFuehren (tattag : Datum) (h : Handlung) (berechtigt : Bool) (ausgenommen : Wertung) : Option Wertung :=
@@ -278,7 +307,7 @@ def tatbestandFuehren (tattag : Datum) (h : Handlung) (berechtigt : Bool) (ausge
         | .offen => .offen
 
 /-- Die Fälle zu lit a. -/
-theorem fuehren_beispiele :
+theorem vbg_fuehren_beispiele :
     tatbestandFuehren ⟨2024, 2, 5⟩ .gefuehrt false .nein = some .ja ∧
     tatbestandFuehren ⟨2024, 2, 5⟩ .versucht false .nein = some .ja ∧
     tatbestandFuehren ⟨2024, 2, 5⟩ .gefuehrt false .ja = some .nein ∧

@@ -296,13 +296,13 @@ theorem bezugsfrist_wochenende :
     kreditklausel kalender2026 vertrag2020 ⟨2026, 9, 8⟩ (.bezug ⟨2026, 3, 5⟩ none none) = some .kuendigungMitFrist := by decide
 
 /-- Eigennutzungswohnung steht leer: Die Richtlinienausnahme (§ 18 Abs 3 lit c) oder ein genannter Abwesenheitsgrund nimmt den Grund weg. -/
-theorem leerstand_ausnahmen :
+theorem vbg_leerstand_ausnahmen :
     kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand .nein false) = some .kuendigungMitFrist ∧
     kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand .ja false) = some .keine ∧
     kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand .nein true) = some .keine ∧
     kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand .offen false) = some .offen := by decide
 
-theorem fassungsgrenze :
+theorem vbg_fassungsgrenze :
     kreditklausel kalender2026 ⟨2015, 4, 10⟩ heute2026 .zweckwidrig = none ∧
     kreditklausel kalender2026 ⟨2015, 4, 11⟩ heute2026 .zweckwidrig = some .kuendigungMitFrist ∧
     wohnbeihilfeklausel ⟨2015, 4, 10⟩ .wohnrecht = none ∧ zuschussklausel ⟨2015, 4, 10⟩ .einmalErrichtung .verpflichtungen = none := by

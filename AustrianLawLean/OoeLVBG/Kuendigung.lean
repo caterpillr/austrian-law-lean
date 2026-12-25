@@ -61,13 +61,28 @@ verglichen; für Fälle davor sagt das Modell nichts (`kuendigungsErgebnisAm` un
   Vortags des Monatstages vollendet (wie in `VBG.Beendigung`): Beginn am 15. Jänner, sechs Monate also ab dem 15. Juli; am
   14. Juli gilt noch die kürzere Frist. Gegenlesart: Der letzte Tag zählt schon mit.
 * **Stichtag.** `kuendigungsErgebnisAm` nimmt den Tag des Ausspruchs als maßgeblich (Lesart).
+* **Unverzüglichkeit der Kündigung.** `wirksam` setzt voraus, dass der Dienstgeber nicht unbegründet zugewartet hat; sonst kann das
+  Kündigungsrecht verwirkt sein. Zum Vertragsbedienstetengesetz 1948 sagt der OGH (RS0028543): »Eine Kündigung nach dem VBG ist vom
+  Arbeitgeber unverzüglich auszusprechen, nachdem ihm der Kündigungsgrund bekannt geworden ist.« Das OLG Linz wendet das auf eine Kündigung nach dem Oö. LVBG an (1. 7. 2026, 12 Ra 29/26k; tragend
+  zum Kündigungsverzicht, ordentliche Revision nicht zugelassen). Bei Dauertatbeständen gilt das nur
+  eingeschränkt. Das Modell prüft das nicht (kein Eingabefeld); ebenso wenig `VBG.Beendigung`.
+* **Besonderer Kündigungsschutz** (Eingabe `besondererSchutz`): `ja` heißt, dass ein zusätzlicher Schutz greift. Dann gibt das Modell eine
+  sonst wirksame Kündigung als `offen` aus, weil es dessen Voraussetzungen nicht prüft; ebenso bei `offen`. Die Gesetze stehen unter
+  ‚Nicht modelliert‘.
+* **Unter der Schutzfrist.** `VBG.Beendigung` antwortet vor einem Jahr `zulaessig` (kein Verbot, Form und Grund noch nicht erforderlich).
+  Dieses Modell antwortet bei gleichem Wortlaut der Regel `nichtGeregelt`: Es prüft nur die Bindung an Form und Grund und sagt über andere
+  Schranken nichts.
 
 ## Rechtsprechung
 
 Abgefragt am 25. 12. 2026 in den Rechtssätzen (`ris.py judikatur`, Justiz und Vwgh) zu § 51, § 53 und § 55: ein Treffer. OGH 8 ObA 148/97s,
 12. 6. 1997, RS0107824 (ECLI:AT:OGH0002:1997:RS0107824), zu § 53 Abs 2 Z 6: wiederholte Straftaten im außerdienstlichen Bereich erfüllen diesen
-Kündigungsgrund. Die einzelnen Gründe sind hier nicht modelliert (`grundVorliegend` ist eine Eingabe). Zu § 51 und § 55 kein Treffer. Die
-Entscheidungstexte sind nicht durchsucht; offen bleibt die Wirkung des § 51 Abs 3 Satz 3 vor einer gerichtlichen Feststellung.
+Kündigungsgrund. Die einzelnen Gründe sind hier nicht modelliert (`grundVorliegend` ist eine Eingabe). Zu § 51 und § 55 kein Treffer in den
+Rechtssätzen. Abgefragt am 25. 12. 2026 in den Entscheidungstexten (Justiz, Suchworte ‚Oö. LVBG UND Kündigung‘): neun Treffer, gelesen
+vor allem: OLG Linz 12 Ra 29/26k (befristetes Dienstverhältnis mit Kündigungsmöglichkeit; Kündigungsverzicht durch Zuwarten); OGH
+9 ObA 87/16h (zur Angabe des Grundes genügt nach ständiger Rechtsprechung der Hinweis auf den Tatbestand oder die Gesetzesstelle); OGH
+8 ObA 24/22w (Kündigungsgründe des § 53 Abs 2 Z 1 und 6) und OGH 9 ObA 99/13v (Rückversetzung in ein kündbares Dienstverhältnis). Die übrigen
+Treffer betreffen andere Ansprüche. Offen bleibt die Wirkung des § 51 Abs 3 Satz 3 vor einer gerichtlichen Feststellung.
 
 ## Befunde
 
@@ -77,7 +92,7 @@ Entscheidungstexte sind nicht durchsucht; offen bleibt die Wirkung des § 51 Abs
   Das unterscheidet das Oberösterreichische Gesetz vom NÖ LVBG, wo § 60 Abs 4 „rechtsunwirksam“ ohne diesen Zusatz sagt.
 * **Lebensmonate.** Das Dienstverhältnis endet mit dem 780. Lebensmonat: das Modell rechnet ihn aus dem Geburtsdatum (Monatsende nach
   `Datum.plusMonate`, Lesart), mit Grenzbeispielen am Tag vor und am Tag des Monats (`endet_780_lebensmonate`).
-* **Die Staffel der Kündigungsfrist ist wie in Niederösterreich** (`frist_grenzen`, `frist_monoton`).
+* **Die Staffel der Kündigungsfrist ist wie in Niederösterreich** (`ooe_frist_grenzen`, `ooe_frist_monoton`).
 
 ## Nicht modelliert
 
@@ -92,11 +107,14 @@ Entscheidungstexte sind nicht durchsucht; offen bleibt die Wirkung des § 51 Abs
 * § 54 Abs 1a (Karenzfall mit eigener Frist) und Abs 2 bis 4 (Freistellung zur Stellensuche).
 * § 25a Abs 9 (Kündigungsschutz bei Teilzeit für Eltern, Verweis auf das MSchG, acht Wochen bei weiterer Erwerbstätigkeit): ein eigenes Vorhaben.
 * § 59 (Ersatz der Ausbildungskosten), § 56 (Abfertigung bei Dienstverhältnissen vor dem 1. 9. 2003).
-* § 53 Abs 3 (Kündigungsbeschränkungen bei Mutterschaft gelten nach den allgemeinen gesetzlichen Vorschriften): nicht modelliert.
+* Besonderer Kündigungsschutz (zusätzlich zu § 53, § 53 Abs 3; Eingabe `besondererSchutz`): Mutterschutz nach dem MSchG (§ 73 Abs 2
+  Oö. LVBG; `MSchG.Mutterschutz`, `MSchG.KarenzSchutz`), Väterkarenz nach dem VKG (`VKG.Karenz`) und Präsenz- und Zivildienst nach dem
+  APSG 1991 (§ 73 Abs 3; `APSG.Kuendigungsschutz`), begünstigte Behinderte nach § 8 BEinstG (`BEinstG.Kuendigung`); Personalvertretung ist
+  nicht geprüft.
 
 -/
 
--- Modultabelle: §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate`
+-- Modultabelle: §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `ooe_frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate`
 
 namespace AustrianLawLean.OoeLVBG.Kuendigung
 
@@ -135,12 +153,12 @@ def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist
   kuendigungsfrist (vollendeteMonate beginn ende)
 
 /-- Grenzen der Monatszählung mit Datum: der Monat vom 15. Jänner endet mit Ablauf des 14. Juli; am 14. Juli sind es fünf, am 15. Juli sechs volle Monate. -/
-theorem monate_grenze_datum :
+theorem ooe_monate_grenze_datum :
     vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 15⟩ = 6 := by
   decide
 
 /-- Monatsende (Lesart, siehe `vollendeteMonate`): fehlt der Tag im Zielmonat, ist der Monat erst mit Ablauf des Monatsletzten voll. -/
-theorem monatsende_datum :
+theorem ooe_monatsende_datum :
     vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 3, 1⟩ = 1 ∧
     vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 28⟩ = 5 ∧ vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 3, 1⟩ = 6 := by
   decide
@@ -157,9 +175,10 @@ inductive Ergebnis where
   | nichtGeregelt
   /-- Rechtsunwirksam nach § 51 Abs 3, bis zur gerichtlichen Feststellung wirksam. -/
   | wirksamBisFeststellung
-  /-- Die Kündigung wirkt, weil Form, Angabe und Grund vorliegen. -/
+  /-- Die Kündigung wirkt, weil Form, Angabe und Grund vorliegen und kein besonderer Kündigungsschutz greift. Annahme: Der Dienstgeber hat
+  nicht unbegründet zugewartet (Verwirkung, siehe Kopf). -/
   | wirksam
-  /-- Der Grund oder die Befristung ist eine offene Frage. -/
+  /-- Der Grund, der besondere Kündigungsschutz oder die Befristung ist eine offene Frage. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -182,17 +201,18 @@ structure Kuendigung where
   grundAngegeben : Bool
   /-- Ob der Kündigungsgrund vorliegt (§ 53 Abs 2, nicht erschöpfend): eine Wertung. -/
   grundVorliegend : Wertung
+  /-- Ein zusätzlicher besonderer Kündigungsschutz greift (Mutterschaft, Karenz, Präsenzdienst, Behinderung und weitere, siehe Kopf). -/
+  besondererSchutz : Wertung
 
 /-- Kündigung des Dienstgebers. Reihenfolge: die Befristung (`offen`, § 53 Abs 1 gilt für unbestimmte Zeit), dann die Schutzfrist, dann Form und Angabe
-(feststehend, vor der Wertung), dann der Grund. -/
+(feststehend, vor der Wertung), dann Grund und besonderer Kündigungsschutz. -/
 def kuendigungsErgebnis (k : Kuendigung) : Ergebnis :=
   if k.befristet then .offen
   else if k.dauerMonate < schutzfristMonate then .nichtGeregelt
   else if !k.schriftlich || !k.grundAngegeben then .wirksamBisFeststellung
-  else match k.grundVorliegend with
-    | .ja => .wirksam
-    | .nein => .wirksamBisFeststellung
-    | .offen => .offen
+  else if k.grundVorliegend = .nein then .wirksamBisFeststellung
+  else if k.grundVorliegend = .ja ∧ k.besondererSchutz = .nein then .wirksam
+  else .offen
 
 /-- Probe (§ 4 Abs 2, § 51 Abs 2): Im Probemonat kann jeder Teil jederzeit auflösen; ohne Probe (`none`) gilt der übrige Wortlaut. -/
 def probeAufloesung (aufProbe : Bool) : Option Ergebnis :=
@@ -221,7 +241,7 @@ def kuendigungsErgebnisAm (stichtag : Nat) (k : Kuendigung) : Option Ergebnis :=
 /-! ## Sätze -/
 
 /-- Die Grenzen der Staffel beidseitig (§ 54 Abs 1). -/
-theorem frist_grenzen :
+theorem ooe_frist_grenzen :
     kuendigungsfrist 5 = .wochen 1 ∧ kuendigungsfrist 6 = .wochen 2 ∧
     kuendigungsfrist 11 = .wochen 2 ∧ kuendigungsfrist 12 = .monate 1 ∧
     kuendigungsfrist 23 = .monate 1 ∧ kuendigungsfrist 24 = .monate 2 ∧
@@ -231,7 +251,7 @@ theorem frist_grenzen :
   decide
 
 /-- Monotonie: eine längere Dauer verkürzt die Kündigungsfrist nie (Rangordnung `Frist.rang`). -/
-theorem frist_monoton (a b : Nat) (h : a ≤ b) :
+theorem ooe_frist_monoton (a b : Nat) (h : a ≤ b) :
     (kuendigungsfrist a).rang ≤ (kuendigungsfrist b).rang := by
   unfold kuendigungsfrist
   repeat' split
@@ -240,27 +260,39 @@ theorem frist_monoton (a b : Nat) (h : a ≤ b) :
 
 /-- Schutzfrist: vor einem Jahr schweigt § 53 Abs 1 (`nichtGeregelt`), nie `wirksam`. -/
 theorem schutzfrist_grenze :
-    kuendigungsErgebnis { dauerMonate := 11, befristet := false, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein } = .nichtGeregelt ∧
-    kuendigungsErgebnis { dauerMonate := 12, befristet := false, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein } = .wirksamBisFeststellung := by
+    kuendigungsErgebnis { dauerMonate := 11, befristet := false, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein, besondererSchutz := .nein } = .nichtGeregelt ∧
+    kuendigungsErgebnis { dauerMonate := 12, befristet := false, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein, besondererSchutz := .nein } = .wirksamBisFeststellung := by
   decide
 
 /-- Formfehler: die Kündigung ist rechtsunwirksam, aber bis zur Feststellung wirksam (§ 51 Abs 3), auch wenn der Grund feststeht. -/
 theorem formfehler_bis_feststellung :
-    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := false, grundAngegeben := true, grundVorliegend := .ja } = .wirksamBisFeststellung := by
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := false, grundAngegeben := true, grundVorliegend := .ja, besondererSchutz := .nein } = .wirksamBisFeststellung := by
   decide
 
 /-- Beispiel, das alle Annahmen erfüllt: 14 Monate, unbefristet, schriftlich mit Grund, Grund liegt vor: wirksam. -/
-theorem beispiel_wirksam :
-    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := true, grundAngegeben := true, grundVorliegend := .ja } = .wirksam := by
+theorem ooe_beispiel_wirksam :
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := true, grundAngegeben := true, grundVorliegend := .ja, besondererSchutz := .nein } = .wirksam := by
   decide
 
 /-- Der Grund ist eine offene Wertung: `offen`, nicht `nein`. -/
-theorem beispiel_offen :
-    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := true, grundAngegeben := true, grundVorliegend := .offen } = .offen := by
+theorem ooe_beispiel_offen :
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := true, grundAngegeben := true, grundVorliegend := .offen, besondererSchutz := .nein } = .offen := by
+  decide
+
+/-- Greift besonderer Kündigungsschutz oder ist das offen, gibt das Modell die Kündigung nicht als wirksam aus. -/
+theorem ooe_schutz_nie_wirksam (k : Kuendigung) (h : k.besondererSchutz ≠ .nein) : kuendigungsErgebnis k ≠ .wirksam := by
+  unfold kuendigungsErgebnis
+  repeat' split
+  all_goals simp_all
+
+/-- Mit feststehendem Schutz bleibt eine sonst wirksame Kündigung `offen`. -/
+theorem ooe_schutz_offen :
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := true, grundAngegeben := true, grundVorliegend := .ja, besondererSchutz := .ja } = .offen ∧
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := true, grundAngegeben := true, grundVorliegend := .ja, besondererSchutz := .offen } = .offen := by
   decide
 
 /-- Ausgewiesen (entfaltet die Definition). Probe: jederzeit auflösbar, ohne Schriftform und ohne Grund (§ 51 Abs 2). -/
-theorem probe_jederzeit : probeAufloesung true = some .wirksam ∧ probeAufloesung false = none := by
+theorem ooe_probe_jederzeit : probeAufloesung true = some .wirksam ∧ probeAufloesung false = none := by
   decide
 
 /-- Lebensmonate ohne Fortsetzung: am Tag vor dem 780. Monat nach der Geburt noch nicht, am Tag selbst schon (§ 51 Abs 5 Satz 1).
@@ -273,24 +305,24 @@ theorem endet_780_lebensmonate :
 
 
 /-- Ausgewiesen (entfaltet die Definition). Zweiter Fall des § 55 Abs 5: die Dienstleistung ohne Schaden für die Gesundheit nicht mehr fortsetzen: `ja`. -/
-theorem austritt_gesundheit : austrittBegruendet false true = .ja := by
+theorem ooe_austritt_gesundheit : austrittBegruendet false true = .ja := by
   decide
 
 /-- Ausgewiesen (entfaltet die Definition). Ohne einen der beiden genannten Fälle bleibt der Austritt `offen`, nicht `nein`. -/
-theorem austritt_ohne_beispiel_offen : austrittBegruendet false false = .offen := by
+theorem ooe_austritt_ohne_beispiel_offen : austrittBegruendet false false = .offen := by
   decide
 
 /-- Vor dem geprüften Zeitraum sagt das Modell nichts (`none`). -/
-theorem vor_pruefzeitraum_none (k : Kuendigung) : kuendigungsErgebnisAm 20200101 k = none := by
+theorem ooe_vor_pruefzeitraum_none (k : Kuendigung) : kuendigungsErgebnisAm 20200101 k = none := by
   simp [kuendigungsErgebnisAm, geprueftAb]
 
 /-- Am Stichtag: der 31. 7. 2021 liegt noch davor, der 1. 8. 2021 ist der erste geprüfte Tag. -/
-theorem stichtag_grenze :
-    kuendigungsErgebnisAm 20210731 { dauerMonate := 13, befristet := true, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein } = none ∧ kuendigungsErgebnisAm 20210801 { dauerMonate := 13, befristet := true, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein } = some .offen := by
+theorem ooe_stichtag_grenze :
+    kuendigungsErgebnisAm 20210731 { dauerMonate := 13, befristet := true, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein, besondererSchutz := .nein } = none ∧ kuendigungsErgebnisAm 20210801 { dauerMonate := 13, befristet := true, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein, besondererSchutz := .nein } = some .offen := by
   decide
 
 /-- Monotonie im Grund: eine entschiedene Wertung ändert ein schon entschiedenes Ergebnis nicht und macht kein entschiedenes offen. -/
-theorem grund_monoton (k : Kuendigung) :
+theorem ooe_grund_monoton (k : Kuendigung) :
     AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => kuendigungsErgebnis { k with grundVorliegend := w }) := by
   intro a b h
   rcases h with rfl | rfl

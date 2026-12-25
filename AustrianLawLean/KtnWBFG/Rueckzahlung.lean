@@ -51,7 +51,10 @@ Treffer) und ‚Kärntner Wohnbauförderungsgesetz Veräußerungsverbot‘ (Just
 
 * § 31 Abs 4 (Einkommensnachweis bei Übertragung an Ehegatten und Lebensgefährten), § 32 Satz 2 (frühere Löschung bei Förderungen nach § 14,
   ein Ermessen), § 33 (befristete Vermietung).
-* § 46 Abs 3 und 4 (Einreichung, Anrechnung fälliger Annuitäten) außer als Folge, Abs 6 (juristische Personen, Verordnung).
+* § 46 Abs 3 und 4 (Einreichung, Anrechnung fälliger Annuitäten) außer als Folge.
+* § 46 Abs 6 (juristische Personen): Die Landesregierung darf durch Verordnung Begünstigungen vorsehen, der Nachlass höchstens 25 %. Am
+  25. Dezember 2026 im RIS (Landesrecht Kärnten) nach Verordnungen mit ‚Rückzahlung‘ im Titel gesucht: nur die Verordnung LGBl 22/1987 zu
+  Darlehen aus dem Wohn- und Siedlungsfonds, keine zu § 46 Abs 6 gefunden. Für juristische Personen gibt `nachlass` daher `none`.
 * @nicht-modelliert 20000312/p31/abs1: Einverleibung des Verbots vor der Zuzählung; das Modell nimmt sie als Tatsache.
 * @nicht-modelliert 20000312/p31/abs4: Einkommensnachweis bei Übertragung an Ehegatten und Partner; Einkommensermittlung ist nicht modelliert.
 * @nicht-modelliert 20000312/p32/t1/satz2: Befugnis zur früheren Löschung bei Förderungen nach § 14 (Ermessen).
@@ -109,11 +112,11 @@ def zustimmung (v : Vorhaben) (u : Uebertragung) : Option Zustimmung :=
       | .nein => .nichtGeregelt
       | .offen => .offen
 
-/-- § 32 Satz 1: Muss das Land der Löschung zustimmen?
+/-- § 32 Satz 1: Muss das Land der Löschung zustimmen? Nur „über Antrag“ (`antragGestellt`).
     @key 20000312/p32/t1/satz1 -/
-def loeschung (v : Vorhaben) (heute einverleibtAm : Datum) (zurueckgezahlt weitereFoerderungen : Bool) : Option Bool :=
+def loeschung (v : Vorhaben) (heute einverleibtAm : Datum) (antragGestellt zurueckgezahlt weitereFoerderungen : Bool) : Option Bool :=
   if !anwendbar v then none
-  else some (Datum.lt (Datum.plusJahre einverleibtAm 8) heute && zurueckgezahlt && !weitereFoerderungen)
+  else some (antragGestellt && Datum.lt (Datum.plusJahre einverleibtAm 8) heute && zurueckgezahlt && !weitereFoerderungen)
 
 /-- Die Tatsachen für § 46. -/
 structure Ansuchen where
@@ -147,10 +150,11 @@ def zusicherungMoeglich : Vorhaben → Datum → Bool
   | .abschnitt3 _, zugesichert => Datum.le AustrianLawLean.KtnWBFG.Kuendigung.beginn zugesichert
 
 /-- § 46 Abs 1: Nachlass in Cent; `some 0`, wenn die Voraussetzungen fehlen (der Text gibt dann keinen Nachlass an). `none`, wenn das Gesetz für das
-    Vorhaben nicht gilt oder die Eingabe unmöglich ist (Zusicherung vor dem Antrag).
+    Vorhaben nicht gilt, die Eingabe unmöglich ist (Zusicherung vor dem Antrag) oder der Darlehensschuldner keine natürliche Person ist: für
+    juristische Personen verweist Abs 6 auf eine Verordnung, die nicht gefunden wurde (siehe Kopf).
     @key 20000312/p46/abs1 -/
 def nachlass (v : Vorhaben) (a : Ansuchen) : Option Nat :=
-  if !(anwendbar v && zusicherungMoeglich v a.zugesichertAm) then none
+  if !(anwendbar v && zusicherungMoeglich v a.zugesichertAm && a.natuerlichePerson) then none
   else if voraussetzungen a then some (a.restschuldCent * 25 / 100 - a.beihilfenSiebenJahreCent) else some 0
 
 /-- § 46 Abs 4 und 5: Wirksam wird die Begünstigung erst mit der vollständigen Zahlung in der Frist, sonst verfällt der Nachlass.
@@ -179,7 +183,11 @@ theorem vermietung_sperrt (a : Ansuchen) (h : a.vermietetNachAbs4 = true) : vora
 
 example : voraussetzungen { musterAnsuchen with vermietetNachAbs4 := true } = false := vermietung_sperrt _ rfl
 
-theorem beihilfe_frisst_nachlass (v : Vorhaben) (a : Ansuchen) (hv : (anwendbar v && zusicherungMoeglich v a.zugesichertAm) = true)
+/-- Juristische Personen: keine Antwort, auch wenn sonst alles erfüllt ist. -/
+theorem ktn_juristische_person_offen : nachlass antrag2018 { musterAnsuchen with natuerlichePerson := false } = none := by decide
+
+theorem beihilfe_frisst_nachlass (v : Vorhaben) (a : Ansuchen)
+    (hv : (anwendbar v && zusicherungMoeglich v a.zugesichertAm && a.natuerlichePerson) = true)
     (h : a.restschuldCent * 25 / 100 ≤ a.beihilfenSiebenJahreCent) : nachlass v a = some 0 := by
   unfold nachlass
   rw [hv]
@@ -201,18 +209,19 @@ theorem zusicherung_vor_antrag : nachlass antrag2018 { musterAnsuchen with zuges
 theorem fristverlust :
     nachlassNachZahlung 1000000 false = 0 ∧ nachlassNachZahlung 1000000 true = 1000000 := by decide
 
-theorem acht_jahre :
-    loeschung antrag2018 ⟨2026, 5, 2⟩ ⟨2018, 5, 2⟩ true false = some false ∧
-    loeschung antrag2018 ⟨2026, 5, 3⟩ ⟨2018, 5, 2⟩ true false = some true ∧
-    loeschung antrag2018 ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ true true = some false ∧
-    loeschung antrag2018 ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ false false = some false ∧
-    loeschung (.andere ⟨2017, 6, 1⟩) ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ true false = none := by decide
+theorem ktn_acht_jahre :
+    loeschung antrag2018 ⟨2026, 5, 2⟩ ⟨2018, 5, 2⟩ true true false = some false ∧
+    loeschung antrag2018 ⟨2026, 5, 3⟩ ⟨2018, 5, 2⟩ true true false = some true ∧
+    loeschung antrag2018 ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ true true true = some false ∧
+    loeschung antrag2018 ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ true false false = some false ∧
+    loeschung (.andere ⟨2017, 6, 1⟩) ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ true true false = none ∧
+    loeschung antrag2018 ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ false true false = some false := by decide
 
 def musterUebertragung : Uebertragung :=
   { verbotEinverleibt := true, unterLebenden := true, anteilAmMindestanteilAnPartner := false, aufteilungNachTrennung := false, eigentumswohnungOderEigenheim := true,
     erwerberBeguenstigt := .ja, rueckzahlungUebernommen := true }
 
-theorem zustimmung_beispiele :
+theorem ktn_zustimmung_beispiele :
     zustimmung antrag2018 musterUebertragung = some .zuErteilen ∧
     zustimmung antrag2018 { musterUebertragung with rueckzahlungUebernommen := false } = some .nichtGeregelt ∧
     zustimmung antrag2018 { musterUebertragung with erwerberBeguenstigt := .offen } = some .offen ∧

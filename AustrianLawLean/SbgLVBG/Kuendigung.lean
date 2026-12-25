@@ -73,16 +73,29 @@ von § 66 und § 64) sagt das Modell nichts; ab 1. 7. 2027 ebenfalls nichts (`ku
 * **Stichtag.** `kuendigungsErgebnisAm` nimmt den Tag des Ausspruchs als maßgeblich (Lesart).
 * **Bildungskarenz (§ 66 Abs 3a).** Stützt sich die Kündigung allein auf die Bildungskarenz, ist kein Grund gegeben (Eingabe
   `nurBildungskarenz`).
+* **Unverzüglichkeit der Kündigung.** `wirksam` setzt voraus, dass der Dienstgeber nicht unbegründet zugewartet hat; sonst kann das
+  Kündigungsrecht verwirkt sein. Zum Vertragsbedienstetengesetz 1948 sagt der OGH (RS0028543): »Eine Kündigung nach dem VBG ist vom
+  Arbeitgeber unverzüglich auszusprechen, nachdem ihm der Kündigungsgrund bekannt geworden ist.« Für das Salzburger Gesetz ist das eine Analogie. Bei Dauertatbeständen gilt das nur
+  eingeschränkt. Das Modell prüft das nicht (kein Eingabefeld); ebenso wenig `VBG.Beendigung`.
+* **Besonderer Kündigungsschutz** (Eingabe `besondererSchutz`): `ja` heißt, dass ein zusätzlicher Schutz greift. Dann gibt das Modell eine
+  sonst wirksame Kündigung als `offen` aus, weil es dessen Voraussetzungen nicht prüft; ebenso bei `offen`. Die Gesetze stehen unter
+  ‚Nicht modelliert‘.
+* **Unter der Schutzfrist.** `VBG.Beendigung` antwortet vor einem Jahr `zulaessig` (kein Verbot, Form und Grund noch nicht erforderlich).
+  Dieses Modell antwortet bei gleichem Wortlaut der Regel `nichtGeregelt`: Es prüft nur die Bindung an Form und Grund und sagt über andere
+  Schranken nichts.
 
 ## Rechtsprechung
 
-Abgefragt am 25. 12. 2026 in den Rechtssätzen (`ris.py judikatur ‚L-VBG § 66‘` und `§ 67`, Justiz und Vwgh): je kein Treffer. Die
-Entscheidungstexte sind nicht durchsucht. Offen: die Auslegung der Schutzfrist für Ausbildungen nach Z 4a.
+Abgefragt am 25. 12. 2026 in den Rechtssätzen (`ris.py judikatur ‚L-VBG § 66‘` und `§ 67`, Justiz und Vwgh): je kein Treffer. In den
+Entscheidungstexten (Justiz, Suchworte ‚Salzburger Landes-Vertragsbedienstetengesetz UND Kündigung‘): ein Treffer, OGH 9 ObA 86/18i,
+17. 12. 2018 (§ 60 Abs 9 L-VBG, Ende nach einem Jahr Krankheit, mit § 8a BEinstG; dass eine Kündigung ohne Zustimmung des
+Behindertenausschusses unwirksam ist, war unstrittig und nicht Gegenstand des Rekurses). Offen: die Auslegung der Schutzfrist für
+Ausbildungen nach Z 4a.
 
 ## Befunde
 
 * **Die Schutzfrist hängt an der Betriebszugehörigkeit** (`nichtGeregelt_vor_schutzfrist`): sieben Jahre in Betrieben, zwei Jahre sonst (und bei Z 4a).
-* **Ärzte im ersten Jahr** haben eine Frist von einem Monat, solange weniger als zwölf volle Monate gelaufen sind (`arzt_erstes_jahr_ein_monat`); danach gilt die Staffel (`frist_monoton`).
+* **Ärzte im ersten Jahr** haben eine Frist von einem Monat, solange weniger als zwölf volle Monate gelaufen sind (`arzt_erstes_jahr_ein_monat`); danach gilt die Staffel (`sbglvbg_frist_monoton`).
 * **Probe ist jederzeit lösbar** (§ 64 Abs 2), wie in Oberösterreich; die Probe ist höchstens einen Monat (§ 11 Abs 1a), was das Modell
   nicht rechnet (Eingabe).
 * **Formfehler sind rechtsunwirksam** (`formfehler_unwirksam`, § 64 Abs 3). Anders als § 51 Abs 3 des Oö. Gesetzes sagt der Text nichts
@@ -91,7 +104,10 @@ Entscheidungstexte sind nicht durchsucht. Offen: die Auslegung der Schutzfrist f
 ## Nicht modelliert
 
 * § 66 Abs 2 Ziffern 1 bis 9 (Gründe): nur der allgemeine Grund als Wertung; Z 4a und Abs 2a (ein Jahr ab Diplom).
-* § 66 Abs 3 (Kündigungsbeschränkungen bei Mutterschaft nach den gesetzlichen Vorschriften).
+* Besonderer Kündigungsschutz (zusätzlich zu § 66, § 66 Abs 3; Eingabe `besondererSchutz`): Mutterschutz nach dem MSchG (§ 72 L-VBG
+  sinngemäß, in Betrieben unmittelbar; `MSchG.Mutterschutz`, `MSchG.KarenzSchutz`), Väterkarenz nach dem VKG (§ 72 sinngemäß; `VKG.Karenz`),
+  begünstigte Behinderte nach § 8 BEinstG (`BEinstG.Kuendigung`); Präsenz- und Zivildienst: § 1 Abs 2 APSG nimmt Landesbedienstete aus, eine
+  Salzburger Regel ist nicht gefunden; Personalvertretung ist nicht geprüft.
 * Befristung (§ 11, § 64 Abs 1 Z 7): nur `offen`; keine Prüfung, ob eine Kündigungsmöglichkeit vereinbart ist.
 * Geltung ab 1. 7. 2027: das Modell sagt nichts (`kuendigungsErgebnisAm` liefert `none`).
 * § 66 Abs 2b (Kündigung weiblicher Vertragsbediensteter bei Pensionsanfall: wirksam erst mit dem Anfall).
@@ -142,12 +158,12 @@ def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist
   kuendigungsfrist (vollendeteMonate beginn ende)
 
 /-- Grenzen der Monatszählung mit Datum: der Monat vom 15. Jänner endet mit Ablauf des 14. Juli; am 14. Juli sind es fünf, am 15. Juli sechs volle Monate. -/
-theorem monate_grenze_datum :
+theorem sbg_monate_grenze_datum :
     vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 15⟩ = 6 := by
   decide
 
 /-- Monatsende (Lesart, siehe `vollendeteMonate`): fehlt der Tag im Zielmonat, ist der Monat erst mit Ablauf des Monatsletzten voll. -/
-theorem monatsende_datum :
+theorem sbg_monatsende_datum :
     vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 3, 1⟩ = 1 ∧
     vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 28⟩ = 5 ∧ vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 3, 1⟩ = 6 := by
   decide
@@ -177,11 +193,11 @@ structure Vordienst where
 def Vordienst.anrechenbar (v : Vordienst) : Bool :=
   v.gebietskoerperschaft && v.kuendigungOderZeitablauf && decide (v.luecke ≤ 42)
 
-/-- Kündigungsfrist mit Anrechnung. Ohne frühere Dienstzeit gilt die eigene Dauer. Ist die frühere Dienstzeit nicht anrechenbar,
-schweigt der Text über sie: `none` (nicht geregelt). -/
-def fristMitAnrechnung (eigene : Nat) : Option Vordienst → Option Frist
-  | none => some (kuendigungsfrist eigene)
-  | some v => if v.anrechenbar then some (kuendigungsfrist (eigene + v.monate)) else none
+/-- Kündigungsfrist mit Anrechnung (§ 60 Abs 10 über § 67 Abs 1). Die Staffel zählt das jetzige Dienstverhältnis; die frühere Dienstzeit
+kommt nur dazu, wenn sie anrechenbar ist. -/
+def fristMitAnrechnung (eigene : Nat) : Option Vordienst → Frist
+  | none => kuendigungsfrist eigene
+  | some v => if v.anrechenbar then kuendigungsfrist (eigene + v.monate) else kuendigungsfrist eigene
 
 /-- Schutzfrist des § 66 Abs 1: sieben Jahre bei in Betrieben Beschäftigten, zwei Jahre sonst und bei Ausbildung nach Z 4a. -/
 def schutzfristMonate (inBetrieb ausbildungZ4a : Bool) : Nat :=
@@ -206,6 +222,8 @@ structure Kuendigung where
   nurBildungskarenz : Bool
   /-- Ob der Grund vorliegt (§ 66 Abs 2, nicht erschöpfend): eine Wertung. -/
   grundVorliegend : Wertung
+  /-- Ein zusätzlicher besonderer Kündigungsschutz greift (Mutterschaft, Karenz, Behinderung und weitere, siehe Kopf). -/
+  besondererSchutz : Wertung
 
 /-- Ergebnis für eine Kündigung des Dienstgebers. `nichtGeregelt`: die Schutzfrist des § 66 Abs 1 ist noch nicht erreicht; es heißt
 nicht „erlaubt“. `unwirksam`: rechtsunwirksam nach § 64 Abs 3 (zur Geltendmachung siehe § 66 Abs 4, im Kopf). -/
@@ -214,7 +232,8 @@ inductive Ergebnis where
   | nichtGeregelt
   /-- Rechtsunwirksam nach § 64 Abs 3. -/
   | unwirksam
-  /-- Die Kündigung wirkt, weil Form, Angabe und Grund vorliegen. -/
+  /-- Die Kündigung wirkt, weil Form, Angabe und Grund vorliegen und kein besonderer Kündigungsschutz greift. Annahme: Der Dienstgeber hat
+  nicht unbegründet zugewartet (Verwirkung, siehe Kopf). -/
   | wirksam
   /-- Der Grund ist eine offene Wertung. -/
   | offen
@@ -225,17 +244,15 @@ instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis
   AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
 
 /-- Kündigung des Dienstgebers (§ 66 Abs 1 und 2, § 64 Abs 3). Reihenfolge: die Schutzfrist, dann die feststehenden Mängel (Form,
-Angabe, § 66 Abs 3a, fehlender Grund), dann die Befristung (`offen`, Lesart), dann der Grund. -/
+Angabe, § 66 Abs 3a, fehlender Grund), dann die Befristung (`offen`, Lesart), dann Grund und besonderer Kündigungsschutz. -/
 def kuendigungsErgebnis (k : Kuendigung) : Ergebnis :=
   if k.dauerMonate < schutzfristMonate k.inBetrieb k.ausbildungZ4a then .nichtGeregelt
   else if !k.schriftlich || !k.grundAngegeben then .unwirksam
   else if k.nurBildungskarenz then .unwirksam
   else if k.grundVorliegend = .nein then .unwirksam
   else if k.befristet then .offen
-  else match k.grundVorliegend with
-    | .ja => .wirksam
-    | .nein => .unwirksam
-    | .offen => .offen
+  else if k.grundVorliegend = .ja ∧ k.besondererSchutz = .nein then .wirksam
+  else .offen
 
 /-- Probe (§ 11 Abs 1a, § 64 Abs 2): Eine Probe ist höchstens einen Monat; im Probeverhältnis kann jeder Teil jederzeit lösen. -/
 def probeAufloesung (aufProbe : Bool) : Option Ergebnis :=
@@ -259,7 +276,7 @@ def kuendigungsErgebnisAm (stichtag : Nat) (k : Kuendigung) : Option Ergebnis :=
 /-! ## Sätze -/
 
 /-- Die Grenzen der Staffel beidseitig (§ 67 Abs 1). -/
-theorem frist_grenzen :
+theorem sbglvbg_frist_grenzen :
     kuendigungsfrist 5 = .wochen 1 ∧ kuendigungsfrist 6 = .wochen 2 ∧
     kuendigungsfrist 11 = .wochen 2 ∧ kuendigungsfrist 12 = .monate 1 ∧
     kuendigungsfrist 23 = .monate 1 ∧ kuendigungsfrist 24 = .monate 2 ∧
@@ -269,7 +286,7 @@ theorem frist_grenzen :
   decide
 
 /-- Monotonie der Staffel: eine längere Dauer verkürzt die Frist nie (Rangordnung `Frist.rang`). -/
-theorem frist_monoton (a b : Nat) (h : a ≤ b) :
+theorem sbglvbg_frist_monoton (a b : Nat) (h : a ≤ b) :
     (kuendigungsfrist a).rang ≤ (kuendigungsfrist b).rang := by
   unfold kuendigungsfrist
   repeat' split
@@ -288,52 +305,64 @@ theorem schutz_sieben_zwei :
 
 /-- Vor der Schutzfrist schweigt § 66 Abs 1 (`nichtGeregelt`), auch bei Formfehlern. -/
 theorem nichtGeregelt_vor_schutzfrist :
-    kuendigungsErgebnis { dauerMonate := 83, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .nein } = .nichtGeregelt := by
+    kuendigungsErgebnis { dauerMonate := 83, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .nein, besondererSchutz := .nein } = .nichtGeregelt := by
   decide
 
 /-- Formfehler: rechtsunwirksam, nicht bis zur Feststellung wirksam (§ 64 Abs 3), auch wenn der Grund feststeht. -/
 theorem formfehler_unwirksam :
-    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .unwirksam := by
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja, besondererSchutz := .nein } = .unwirksam := by
   decide
 
 /-- Bildungskarenz allein ist kein Grund (§ 66 Abs 3a): `unwirksam`, auch wenn die übrigen Angaben stimmen. -/
 theorem bildungskarenz_kein_grund :
-    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := true, grundVorliegend := .ja } = .unwirksam := by
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := true, grundVorliegend := .ja, besondererSchutz := .nein } = .unwirksam := by
   decide
 
 /-- Beispiel, das alle Annahmen erfüllt: 90 Monate in Betrieben, schriftlich mit Grund, Grund liegt vor: wirksam. -/
-theorem beispiel_wirksam :
-    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .wirksam := by
+theorem sbg_beispiel_wirksam :
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja, besondererSchutz := .nein } = .wirksam := by
   decide
 
 /-- Der Grund ist eine offene Wertung: `offen`, nicht `nein`. -/
-theorem beispiel_offen :
-    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .offen } = .offen := by
+theorem sbg_beispiel_offen :
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein } = .offen := by
   decide
 
 /-- Anrechnung: eine anrechenbare frühere Dienstzeit zählt zur eigenen (§ 60 Abs 10 über § 67 Abs 1). -/
-theorem anrechnung_beispiel :
+theorem sbg_anrechnung_beispiel :
     fristMitAnrechnung 10 (some { monate := 14, luecke := 30, gebietskoerperschaft := true, kuendigungOderZeitablauf := true })
-      = some (.monate 2) := by
+      = .monate 2 := by
   decide
 
-/-- Nicht anrechenbar bei einer Lücke von 43 Tagen: `none`, nie die eigene Dauer allein. -/
+/-- Nicht anrechenbar bei einer Lücke von 43 Tagen: Es zählt nur die eigene Dauer. -/
 theorem anrechnung_luecke_43 :
     fristMitAnrechnung 10 (some { monate := 14, luecke := 43, gebietskoerperschaft := true, kuendigungOderZeitablauf := true })
-      = none := by
+      = .wochen 2 := by
+  decide
+
+/-- Greift besonderer Kündigungsschutz oder ist das offen, gibt das Modell die Kündigung nicht als wirksam aus. -/
+theorem sbg_schutz_nie_wirksam (k : Kuendigung) (h : k.besondererSchutz ≠ .nein) : kuendigungsErgebnis k ≠ .wirksam := by
+  unfold kuendigungsErgebnis
+  repeat' split
+  all_goals simp_all
+
+/-- Mit feststehendem Schutz bleibt eine sonst wirksame Kündigung `offen`. -/
+theorem sbg_schutz_offen :
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja, besondererSchutz := .ja } = .offen ∧
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja, besondererSchutz := .offen } = .offen := by
   decide
 
 /-- Ausgewiesen (entfaltet die Definition). Probe: jederzeit lösbar, ohne Schriftform und ohne Grund (§ 64 Abs 2). -/
-theorem probe_jederzeit : probeAufloesung true = some .wirksam ∧ probeAufloesung false = none := by
+theorem sbg_probe_jederzeit : probeAufloesung true = some .wirksam ∧ probeAufloesung false = none := by
   decide
 
 
 /-- Ausgewiesen (entfaltet die Definition). Zweiter Fall des § 69 Abs 5: Dienstleistung ohne Schaden für die Gesundheit nicht mehr möglich: `ja`. -/
-theorem austritt_gesundheit : austrittBegruendet false true = .ja := by
+theorem sbg_austritt_gesundheit : austrittBegruendet false true = .ja := by
   decide
 
 /-- Ausgewiesen (entfaltet die Definition). -/
-theorem austritt_ohne_beispiel_offen : austrittBegruendet false false = .offen := by
+theorem sbg_austritt_ohne_beispiel_offen : austrittBegruendet false false = .offen := by
   decide
 
 /-- Nach dem Ende der Geltung (1. 7. 2027) sagt das Modell nichts: `none`. -/
@@ -341,21 +370,21 @@ theorem nach_geltungsende_none (k : Kuendigung) : kuendigungsErgebnisAm 20270701
   simp [kuendigungsErgebnisAm, geltungsende]
 
 /-- Die Schutzfristen beidseitig am Ergebnis: 83 und 84 Monate in Betrieben, 23 und 24 sonst und bei einer Ausbildung nach Z 4a. -/
-theorem schutzfrist_ergebnis_grenzen :
-    kuendigungsErgebnis { dauerMonate := 83, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen } = .nichtGeregelt ∧
-    kuendigungsErgebnis { dauerMonate := 84, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen } = .unwirksam ∧
-    kuendigungsErgebnis { dauerMonate := 23, befristet := false, inBetrieb := false, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen } = .nichtGeregelt ∧
-    kuendigungsErgebnis { dauerMonate := 24, befristet := false, inBetrieb := false, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen } = .unwirksam ∧
-    kuendigungsErgebnis { dauerMonate := 23, befristet := false, inBetrieb := true, ausbildungZ4a := true, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen } = .nichtGeregelt ∧
-    kuendigungsErgebnis { dauerMonate := 24, befristet := false, inBetrieb := true, ausbildungZ4a := true, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen } = .unwirksam := by
+theorem sbg_schutzfrist_ergebnis_grenzen :
+    kuendigungsErgebnis { dauerMonate := 83, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein } = .nichtGeregelt ∧
+    kuendigungsErgebnis { dauerMonate := 84, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein } = .unwirksam ∧
+    kuendigungsErgebnis { dauerMonate := 23, befristet := false, inBetrieb := false, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein } = .nichtGeregelt ∧
+    kuendigungsErgebnis { dauerMonate := 24, befristet := false, inBetrieb := false, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein } = .unwirksam ∧
+    kuendigungsErgebnis { dauerMonate := 23, befristet := false, inBetrieb := true, ausbildungZ4a := true, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein } = .nichtGeregelt ∧
+    kuendigungsErgebnis { dauerMonate := 24, befristet := false, inBetrieb := true, ausbildungZ4a := true, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein } = .unwirksam := by
   decide
 
 /-- Geltungszeitraum beidseitig: vom 1. 8. 2022 bis zum 30. 6. 2027. -/
-theorem geltung_grenzen :
-    kuendigungsErgebnisAm 20220731 { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen } = none ∧
-    (kuendigungsErgebnisAm 20220801 { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen }).isSome = true ∧
-    (kuendigungsErgebnisAm 20270630 { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen }).isSome = true ∧
-    kuendigungsErgebnisAm 20270701 { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen } = none := by
+theorem sbg_geltung_grenzen :
+    kuendigungsErgebnisAm 20220731 { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein } = none ∧
+    (kuendigungsErgebnisAm 20220801 { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein }).isSome = true ∧
+    (kuendigungsErgebnisAm 20270630 { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein }).isSome = true ∧
+    kuendigungsErgebnisAm 20270701 { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .offen, besondererSchutz := .nein } = none := by
   decide
 
 /-- Arztfrist am zwölften Monat: ab zwölf vollen Monaten gilt die Staffel. -/
@@ -363,7 +392,7 @@ theorem arzt_zwoelfter_monat : fristMitArzt 12 true = .monate 1 ∧ fristMitArzt
   decide
 
 /-- Monotonie im Grund: eine entschiedene Wertung ändert ein schon entschiedenes Ergebnis nicht und macht kein entschiedenes offen. -/
-theorem grund_monoton (k : Kuendigung) :
+theorem sbg_grund_monoton (k : Kuendigung) :
     AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => kuendigungsErgebnis { k with grundVorliegend := w }) := by
   intro a b h
   rcases h with rfl | rfl

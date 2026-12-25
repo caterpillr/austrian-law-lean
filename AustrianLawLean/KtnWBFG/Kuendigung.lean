@@ -47,7 +47,7 @@ Treffer). Keine Entscheidung zu §§ 12 und 13 gefunden.
 
 ## Befunde
 
-* **Die Abwendung ist ein Ermessen des Landes, keine Pflicht** (`absehen_ist_ermessen`): Auch bei rechtzeitiger Vermietung an einen von der Gemeinde
+* **Die Abwendung ist ein Ermessen des Landes, keine Pflicht** (`ktn_absehen_ist_ermessen`): Auch bei rechtzeitiger Vermietung an einen von der Gemeinde
   Vorgeschlagenen „kann“ nur abgesehen werden.
 * **Eine auf Dauer angelegte Abwesenheit ist auch bei Krankheit nicht entschuldigt; beruflich bedingte zählt höchstens drei Jahre** (`krankheit_nur_voruebergehend`, `beruf_drei_jahre`).
 
@@ -231,7 +231,7 @@ theorem zahlung :
 theorem frist_mindestens_sechs : fristZulaessig 6 = true ∧ fristZulaessig 5 = false := by decide
 
 /-- Vermietung an die Vorgeschlagene: drei Jahre und Preisgrenze sind nötig; Eigennutzung genügt allein. -/
-theorem absehen_ist_ermessen :
+theorem ktn_absehen_ist_ermessen :
     nachAbwendung antrag2020 .keiner ⟨true, true, 3, true, false⟩ = some .absehenMoeglich ∧
     nachAbwendung antrag2020 .keiner ⟨true, true, 2, true, false⟩ = some .kuendigung ∧
     nachAbwendung antrag2020 .keiner ⟨true, true, 3, false, false⟩ = some .kuendigung ∧
@@ -239,7 +239,7 @@ theorem absehen_ist_ermessen :
     nachAbwendung antrag2020 (.krankheitOderKur .ja) ⟨false, false, 0, false, false⟩ = some .keinGrund ∧
     nachAbwendung antrag2020 .keiner ⟨false, true, 3, true, false⟩ = some .kuendigung := by decide
 
-theorem fassungsgrenze :
+theorem ktn_fassungsgrenze :
     kuendigungsKlausel (.andere ⟨2017, 12, 31⟩) .erschlichen = none ∧
     kuendigungsKlausel (.andere ⟨2018, 1, 1⟩) .erschlichen = some .kuendigung ∧
     kuendigungsKlausel (.abschnitt3 2017) .erschlichen = none ∧ kuendigungsKlausel (.abschnitt3 2018) .erschlichen = some .kuendigung ∧

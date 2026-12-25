@@ -30,15 +30,17 @@ Zitate (wörtlich, Auszüge in „…“):
 Die Funktionen zur Kündigung (§ 23 Abs 1, 2, 5) nehmen den Tag der Beurteilung (`heute`) und antworten vor dem 1. Jänner 2021 mit `none`:
 § 23 Abs 2 lit h lautete damals nur „der Förderungswerber Wohnungen an nicht begünstigte Personen überläßt“, ohne Androhung und
 Sechsmonatsfrist. § 24 gilt in dieser Fassung seit 1. Juli 2012. Für Förderungen nach den früheren Gesetzen (`Recht.frueher`) sagt das Modell zu
-§ 23 Abs 1 und 2 und zu § 24 nichts (§ 45 Abs 9 nennt sie nicht), zu § 23 Abs 4 bis 6 gelten die neuen Regeln. `faelligstellungAbsehen` und
-`spaetestensEinzustellen` nehmen keinen Tag und geben nur die geltende Fassung wieder.
+§ 23 Abs 1 und 2 und zu § 24 nichts (§ 45 Abs 9 nennt sie nicht), zu § 23 Abs 4 bis 6 gelten die neuen Regeln. `faelligstellungAbsehen`
+nimmt keinen Tag und gibt nur die geltende Fassung wieder.
 
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026: `ris.py judikatur` mit ‚Wohnbauförderungsgesetz Tirol Kündigung Förderungskredit‘ und ‚Wohnbauförderung Tirol 1991
 Förderungsdarlehen Kündigung‘ (Justiz, Rechtssätze: kein Treffer) sowie ‚Tiroler Wohnbauförderungsgesetz Kündigung‘ (Justiz, Entscheidungstexte:
-zwei Treffer, OGH 27. 6. 2017, 5 Ob 183/16x, und 20. 7. 2017, 5 Ob 217/16x). Sie betreffen Klauseln zur Kündigung eines
-Nutzungsvertrags nach dem Mietrechtsgesetz, nicht die Kündigung des Förderungskredits. Keine Entscheidung zu § 23 oder § 24 gefunden.
+zwei Treffer, OGH 27. 6. 2017, 5 Ob 183/16x, und 20. 7. 2017, 5 Ob 217/16x). Beide im Volltext gelesen: 5 Ob 183/16x hält fest, dass § 23 nicht die
+Kündigung von Mietverträgen regelt, sondern die von Förderungskrediten; 5 Ob 217/16x betrifft eine Kündigungsklausel eines Mietvertrags
+(§ 30 Abs 2 Z 13 MRG), die an die Förderungswürdigkeit nach dem TWFG und den Richtlinien anknüpft, und sagt zur Kündigung des Kredits nichts.
+Keine Entscheidung zur Kreditkündigung nach § 23 oder zur Einstellung nach § 24 gefunden.
 
 ## Lesarten
 
@@ -52,6 +54,12 @@ Nutzungsvertrags nach dem Mietrechtsgesetz, nicht die Kündigung des Förderungs
 * **Abs 2 lit c:** Die Androhung und die Sechsmonatsfrist stehen nur beim Satzteil „bei Mietwohnungen“; bei Eigentum gilt die Kündigung
   ohne sie.
 * **Abs 6:** Ist die Gefährdung nicht entschieden, ist offen, ob das Land absehen darf.
+* **Abs 5 und 6:** „kann“ gibt dem Land bei jeder Lage des Abs 5 eine Befugnis; Abs 6 nimmt dem Land bei lit a und c das Ermessen nicht,
+  also darf es dort absehen (`faelligstellungAbsehen` ja). Bei lit b gibt das Modell die Voraussetzung des Abs 6 wieder (sonst wäre die
+  Nennung von lit b ohne Wirkung). Gegenlesart: Auch bei lit b darf das Land ohne Gefährdung schon wegen „kann“ zuwarten.
+* **Abs 2 lit c bei Eigentum, verspätetes Aufgeben:** Gibt der Eigentümer die Vorwohnung erst nach den sechs Monaten auf, sieht das Modell ab
+  dem Tag der Aufgabe keinen Grund mehr, weil lit c darauf abstellt, dass das Recht „nicht aufgibt“. Gegenlesart: Die Frist des § 18 Abs 3 ist
+  versäumt und die Verspätung schadet, wie beim Antrag auf Eigentumseinverleibung (lit d), wo das Modell sie zählt.
 
 ## Befunde
 
@@ -60,21 +68,22 @@ Nutzungsvertrags nach dem Mietrechtsgesetz, nicht die Kündigung des Förderungs
   samt Ausnahmen.
 * **Die Überlassung an nicht Begünstigte führt erst nach Androhung und sechs Monaten zur Kündigung** (`nichtBeguenstigt_ohne_androhung`), seit
   2021; vorher gibt das Modell keine Antwort (`nichtBeguenstigt_alt`).
-* **Die Insolvenz führt nicht zur Kündigung, sondern zur Befugnis der Fälligstellung** (`insolvenz_keine_pflicht`), von der das Land bei Gefährdung
-  schutzwürdiger Interessen absehen darf (`absehen_von_faelligstellung`).
+* **Die Insolvenz führt nicht zur Kündigung, sondern zur Befugnis der Fälligstellung** (`insolvenz_keine_pflicht`). Ein Absehen bei Gefährdung
+  schutzwürdiger Interessen nennt Abs 6 für sie; bei den anderen Lagen des Abs 5 folgt es schon aus „kann“ (`absehen_von_faelligstellung`).
 
 ## Nicht modelliert
 
 * § 23 Abs 3 (Teilbetrag je Wohnung oder Geschäftsraum) und Abs 4 (Verzinsung ab dem Kündigungsgrund mit dem höchstzulässigen Zinssatz nach § 6 Abs 5
   lit c Z 3): Berechnungsschlüssel und Zinssatz stehen in anderen Bestimmungen.
-* § 24 Abs 2 (Einstellung spätestens mit der Tilgung des bezuschussten Kredits) ist als `spaetestensEinzustellen` abgebildet, die Rückforderung der
-  Höhe nach nicht.
+* § 24 Abs 2 (Einstellung spätestens mit der Tilgung des bezuschussten Kredits): Der Satz nennt nur den spätesten Zeitpunkt, es gibt nichts zu
+  rechnen. Die Höhe der Rückforderung ist nicht modelliert.
 * Ob ein vor 2021 eingetretener Grund nach der damaligen Fassung zu beurteilen ist (Übergang nicht geregelt gefunden).
 * Wer „nahestehende Person“ ist (§ 2) und ob eine Person begünstigt ist (§ 18): Tatsachen des Aufrufers. Die Wohnung in Abs 2 lit a ist als
   nicht benützt vorausgesetzt.
 * Die Fassung des § 23 vor 2021 und die Regeln der früheren Förderungsgesetze (§ 45 Abs 1 bis 4).
 * @nicht-modelliert 20000205/p23/abs3: Teilbetrag des Kredits je Wohnung oder Geschäftsraum nach dem Schlüssel des § 2 Abs 14, der nicht modelliert ist.
 * @nicht-modelliert 20000205/p23/abs4: Befugnis zur Verzinsung zum Höchstzinssatz des § 6 Abs 5, der nicht modelliert ist.
+* @nicht-modelliert 20000205/p24/abs2: nennt nur den spätesten Zeitpunkt der Einstellung (mit der Tilgung), es gibt nichts zu rechnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -271,10 +280,11 @@ inductive Zuschussgrund where
   /-- lit e: Wohnungen ohne Zustimmung umgewandelt oder widmungswidrig verwendet. -/
   | umwandlung (zustimmung : Bool)
 
-/-- § 23 Abs 6: Darf von der Fälligstellung abgesehen werden? Nur bei Abs 5 lit b.
+/-- § 23 Abs 5 und 6: Darf von der Fälligstellung abgesehen werden? Bei lit a und c ja, weil Abs 5 nur eine Befugnis gibt („kann“); bei lit b
+    die Voraussetzung des Abs 6 (`nein`: der Grund des Abs 6 liegt nicht vor). Die Lesart steht im Kopf.
     @key 20000205/p23/abs6 -/
 def faelligstellungAbsehen (g : Sofortgrund) (schutzGefaehrdet : Wertung) : Wertung :=
-  if g = .insolvenz then schutzGefaehrdet else .nein
+  if g = .insolvenz then schutzGefaehrdet else .ja
 
 /-- § 24 Abs 1: Sind die Zuschüsse einzustellen (und ab Eintritt des Grundes zurückzufordern)? `none` vor dem 1. Juli 2012 und bei früherer
     Förderung (§ 45 Abs 9 nennt § 24 nicht).
@@ -288,12 +298,6 @@ def zuschussEinzustellen (recht : Recht) (heute : Datum) (g : Zuschussgrund) : O
     | .uebertragung zustimmung lebend => lebend && !zustimmung
     | .erhaltung => true
     | .umwandlung zustimmung => !zustimmung
-
-/-- § 24 Abs 2: Müssen die Zuschüsse jedenfalls eingestellt sein? Nach Tilgung des bezuschussten Kredits ja; davor sagt Abs 2 nichts (`none`).
-    @key 20000205/p24/abs2 -/
-def spaetestensEinzustellen : Bool → Option Bool
-  | true => some true
-  | false => none
 
 /-! ## Beispiele und Sätze -/
 
@@ -317,7 +321,7 @@ theorem abs6_nur_zahlung :
     kuendigungsPflicht k26 .twfg1991 heute2026 .ja .erhaltung = some .kuendigen := by decide
 
 /-- Vor 2021 und bei früherer Förderung antwortet das Modell nicht; am 1. Jänner 2021 beginnt die Fassung. -/
-theorem fassungsgrenze :
+theorem tir_fassungsgrenze :
     kuendigungsPflicht k26 .twfg1991 ⟨2020, 12, 31⟩ .nein .auflagen = none ∧
     kuendigungsPflicht k26 .twfg1991 ⟨2021, 1, 1⟩ .nein .auflagen = some .kuendigen ∧
     kuendigungsPflicht k26 .frueher heute2026 .nein .auflagen = none := by decide
@@ -365,7 +369,7 @@ theorem vorwohnung_eigentum :
 
 /-- Leerstand: vorübergehende Abwesenheit aus genannten Gründen schadet nicht, ein sonstiger Grund ist eine Wertung, ohne „vorübergehend“
     hilft kein Grund. -/
-theorem leerstand_ausnahmen :
+theorem tir_leerstand_ausnahmen :
     kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand .ja true false .nein .nein) = some .keinGrund ∧
     kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand .ja false false .ja .nein) = some .keinGrund ∧
     kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand .ja false false .nein .offen) = some .offen ∧
@@ -398,7 +402,8 @@ theorem insolvenz_keine_pflicht :
 
 theorem absehen_von_faelligstellung :
     faelligstellungAbsehen .insolvenz .ja = .ja ∧ faelligstellungAbsehen .insolvenz .offen = .offen ∧
-    faelligstellungAbsehen .zwangsverwertung .ja = .nein := by decide
+    faelligstellungAbsehen .insolvenz .nein = .nein ∧
+    faelligstellungAbsehen .zwangsverwertung .nein = .ja ∧ faelligstellungAbsehen .unrichtigeAngaben .nein = .ja := by decide
 
 theorem zuschuss_uebertragung :
     zuschussEinzustellen .twfg1991 heute2026 (.uebertragung false true) = some true ∧
@@ -406,7 +411,6 @@ theorem zuschuss_uebertragung :
     zuschussEinzustellen .twfg1991 heute2026 (.uebertragung false false) = some false ∧
     zuschussEinzustellen .twfg1991 ⟨2012, 6, 30⟩ .auflagen = none ∧
     zuschussEinzustellen .twfg1991 ⟨2012, 7, 1⟩ .auflagen = some true ∧
-    zuschussEinzustellen .frueher heute2026 .auflagen = none ∧
-    spaetestensEinzustellen true = some true ∧ spaetestensEinzustellen false = none := by decide
+    zuschussEinzustellen .frueher heute2026 .auflagen = none := by decide
 
 end AustrianLawLean.TirWFG.Kuendigung
