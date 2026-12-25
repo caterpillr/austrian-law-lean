@@ -30,7 +30,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/VbgFwG/Dienstpflicht.lean"
+        "AustrianLawLean/VbgFwG/Dienstpflicht.lean",
+        "AustrianLawLean/VbgFwG/Mitglieder.lean"
       ],
       "notiz": "Abs 1: Feuerwehr aus Dienstpflichtigen sowie Jugendlichen 16 bis 18 und Frauen 16 bis 60 (zitiert, nicht modelliert)",
       "land": "Vorarlberg"
@@ -45,10 +46,138 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/VbgFwG/Dienstpflicht.lean"
+        "AustrianLawLean/VbgFwG/Dienstpflicht.lean",
+        "AustrianLawLean/VbgFwG/Mitglieder.lean"
       ],
       "notiz": "Abs 3: Männer vom vollendeten 18. bis zum vollendeten 60. Lebensjahr (zitiert, nicht modelliert)",
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40003604",
+      "hash": "sha256:f464ca56d6e44e77e809a30eca3ac64a8f373aeaf56b610681af6c5caf9575e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40003605",
+      "hash": "sha256:71cbd5dd28a0f00603b97e87788680b84e7e8668e1230d2ec40219d5630d166b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LVB40003647",
+      "hash": "sha256:c0014c2576f5f5d294a599d101c423a1c589b0834e3cf7734f7fb347ff108f1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LVB40003621",
+      "hash": "sha256:6bb389828638a7aa22c6c8c757d275451fbfe3eb653922aac3ae4c02134d0ded",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LVB40042751",
+      "hash": "sha256:2bfd4d5f1a627055999034bd37eb684ec809e4d4b366cd409d038fd5bfb945ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Mitglieder.lean",
+        "AustrianLawLean/VbgFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LVB40003643",
+      "hash": "sha256:f256a823e13ee5470ecd25cd9301e5896c1cf82a79028bb96e9c55e42a4f052f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LVB40003645",
+      "hash": "sha256:11e41dae0a7faac7e3b9e59618a9c2273103e07a71b6252671e710e6e4c3ceb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LVB40042747",
+      "hash": "sha256:9463f636093f01d8fc70c74f35fcaa2644124b3b491a4a024ccef3e9e1db9ac5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LVB40042750",
+      "hash": "sha256:cbe3b2f9dcfbafab912dab534f16070ed2aaa60f7632b036d7039431619cb06a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Pflichten.lean"
+      ]
     }
   ]
 }

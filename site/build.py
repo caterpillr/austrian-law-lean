@@ -1801,7 +1801,7 @@ FRAGEN_GRUPPE = {
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
     "Musikschulen": 5,  # AustrianLawLean/Fragen/Musikschulen.lean
     "Feuerwehr": 6, "Jagdgesetze": 4, "Bienen": 4,
-    "FeuerwehrLaender": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
+    "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
