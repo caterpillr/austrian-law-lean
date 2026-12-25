@@ -2021,6 +2021,7 @@ import AustrianLawLean.Fragen.Schifffahrt
 import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.SchischulenBetrieb
 import AustrianLawLean.Fragen.SchischulenLaender
+import AustrianLawLean.Fragen.SchischulenPflichten
 import AustrianLawLean.Fragen.SchischulVerband
 import AustrianLawLean.Fragen.Schlechtwetter
 import AustrianLawLean.Fragen.SchlechtwetterVerfahren
@@ -4258,6 +4259,10 @@ import AustrianLawLean.TSchischG.Bewilligung
 import AustrianLawLean.TSchischG.Disziplin
 import AustrianLawLean.TSchischG.Fortbildung
 import AustrianLawLean.TSchischG.Lehrkraefte
+import AustrianLawLean.TSchischG.Pflichten
+import AustrianLawLean.TSchischG.Sparte
+import AustrianLawLean.TSchischG.Strafen
+import AustrianLawLean.TSchischG.Titel
 import AustrianLawLean.TSchischG.Verband
 import AustrianLawLean.TSchischG.Vorbehalt
 import AustrianLawLean.TTG.Transport
