@@ -89,3 +89,9 @@ Ersparnissen siehe Fund 6). Keine Übergangsbestimmung in Art II der LGBl. Nr. 3
 | 12 | Paragraphenaufzählung in `Anspruch.lean` berichtigt. |
 | 13 | Docstring von `helferErsatz` neu gefasst. |
 | 14 | Offene Frage zum früheren Abzug im Docstring genannt. |
+
+## Nachtrag aus der Schlussdurchsicht
+
+* **Klasse 2:** Die Spannung zu § 5c Abs 5 zitierte aus lit b nur „rechnerisch gleichmäßig“, nicht den Satz davor („ein aliquoter
+  Anteil“), der zur Rechnung des Landesverwaltungsgerichts passt. Beide Sätze stehen jetzt im Eintrag, und der Webseitentext sagt nicht
+  mehr, das Gericht teile anders als das Gesetz. Das Modell war davon nicht betroffen: Es rechnet beide Lesarten.

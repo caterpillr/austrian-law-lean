@@ -63,16 +63,18 @@ und 1 Treffer). Erkenntnisse des LVwG Tirol sind keine Rechtssätze und binden n
 
 ## Spannungen
 
-### Wohnbedarf in der Haushaltsgemeinschaft: ‚gleichmäßig‘ im Gesetz, im Verhältnis der Höchstansprüche beim Landesverwaltungsgericht
+### Wohnbedarf in der Haushaltsgemeinschaft: ‚aliquot‘ und ‚gleichmäßig‘ im Gesetz, im Verhältnis der Höchstansprüche beim Landesverwaltungsgericht
 **Art:** Ergänzung
 
-**Wortlaut:** § 5c Abs 5 lit b: „Der dabei zugeteilte Anteil darf den individuellen Höchstanspruch eines Hilfesuchenden nach
+**Wortlaut:** § 5c Abs 5 lit b: „so gebührt jedem Hilfesuchenden ein aliquoter Anteil des tatsächlichen Wohnaufwandes unter
+Berücksichtigung des Pauschales nach Abs. 6. Der dabei zugeteilte Anteil darf den individuellen Höchstanspruch eines Hilfesuchenden nach
 Abs. 2 und 3 nicht überschreiten und ist rechnerisch gleichmäßig auf die Hilfesuchenden aufzuteilen.“ (`LTI40054562`)
 
 **Rechtsprechung:** LVwG Tirol, 2. 11. 2026, LVwG-2026/47/2699-1: bei Höchstansprüchen von 777,41 und 233,23 Euro und einem
 Aufwand von 372,95 Euro entfallen 286,88 und 86,07 Euro.
 
-**Modell:** `wohnanteilGleich` rechnet nach dem Wortlaut, `wohnanteilVerhaeltnis` nach dem Erkenntnis; `wohnanteil` gibt nur
+**Modell:** Satz 1 („aliquoter Anteil“) passt zur Rechnung des Erkenntnisses, Satz 2 („rechnerisch gleichmäßig“) zu gleichen
+Teilen. `wohnanteilGleich` rechnet nach Satz 2, `wohnanteilVerhaeltnis` nach dem Erkenntnis; `wohnanteil` gibt nur
 bei Übereinstimmung einen Wert (`wohnanteil_lesarten_verschieden`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
@@ -173,7 +175,7 @@ def wohnHoechst (stichtag : Datum) (absatz : HoechstAbsatz) (bemessung verordnun
     some (min (bemessung * (match absatz with | .abs2 => 700 | .abs3 => 400) / 1000) (verordnung * 1000))
   else none
 
-/-- § 5c Abs 5, erste Lesart (Wortlaut ‚rechnerisch gleichmäßig auf die Hilfesuchenden‘): Anteil einer von `n` Hilfesuchenden, als
+/-- § 5c Abs 5, erste Lesart (Satz 2 der lit b, ‚rechnerisch gleichmäßig auf die Hilfesuchenden‘): Anteil einer von `n` Hilfesuchenden, als
     `n`-Faches (ohne Rundung). Reicht der Wohnaufwand samt Pauschale für die Summe der Höchstansprüche, so gebührt der eigene
     Höchstanspruch (lit a), sonst der gleiche Anteil am Aufwand, höchstens der eigene Höchstanspruch (lit b). `none`, wenn
     `eigen` nicht in der Liste `alle` steht. -/
