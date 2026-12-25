@@ -15,6 +15,7 @@ import AustrianLawLean.StPO.DiagrammZustaendigkeit
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.MedienG.DiagrammPflichtexemplare
+import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Hundehaltung.DiagrammAnschaffung
 
 /-!
@@ -58,7 +59,8 @@ def beispiele : List (String × Diagramm) :=
     ("pflichtexemplare", MedienG.DiagrammPflichtexemplare.diagramm),
     ("pflichtexemplare-stellen", MedienG.DiagrammPflichtexemplare.stellenDiagramm),
     ("hund-bundeskurs", Hundehaltung.DiagrammAnschaffung.kursDiagramm),
-    ("hund-land", Hundehaltung.DiagrammAnschaffung.landDiagramm) ]
+    ("hund-land", Hundehaltung.DiagrammAnschaffung.landDiagramm),
+    ("urne-zuhause", Bestattung.Diagramm.diagramm) ]
 
 def main (args : List String) : IO Unit := do
   let verz := args.headD "site/dot"
