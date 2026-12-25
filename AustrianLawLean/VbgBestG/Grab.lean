@@ -1,0 +1,237 @@
+import AustrianLawLean.BgldLBG.Grab
+
+/-!
+# Vorarlberger Bestattungsgesetz: Enterdigung, Benützungsrecht an Grabstätten, Auflassung und Altrechte
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Gesetz über das Leichen- und Bestattungswesen (Bestattungsgesetz), Vorarlberg, Gesetzesnummer 20000102, Fassung
+vom 25. Dezember 2026, CC BY 4.0. § 26 (`LVB40005468`), § 35 (`LVB40005472`), § 56 (`LVB40005481`), in dieser Fassung in Kraft
+seit 14. August 2009; § 38 (`LVB40005434`), § 39 (`LVB40005435`), § 40 (`LVB40005436`), § 45 (`LVB40005440`), § 67
+(`LVB40033030`: in Kraft am 31. Dezember 1969), § 66 (`LVB40005490`, in dieser Fassung in Kraft seit 1. Jänner 2014).
+
+**§ 26 Abs 2:** „Die Genehmigung ist zu erteilen, wenn die Zustimmung der Angehörigen nach § 3 Abs. 2 vorliegt, die
+Enterdigung zum Zwecke der Umbettung der Leiche in eine andere Grabstätte, zur Feststellung der Todesursache, zur Beisetzung
+der Aschenreste in einem Sondergrab nach Abs. 4 oder aus sonstigen wichtigen Gründen vorgenommen werden soll und durch die
+Enterdigung weder die Gesundheit noch die Pietät verletzt wird.“
+
+**§ 35 Abs 2:** „Liegt die letzte Bestattung weniger als 20 Jahre, im Falle einer Urnenbestattung in einem Erdgrab weniger als
+fünf Jahre zurück, so darf die Auflassung erst nach Umbettung der Leichen durchgeführt werden, die innerhalb dieser Frist
+bestattet wurden.“
+
+**§ 38 Abs 3:** „so hat der Bürgermeister einem Ansuchen um Verlängerung stattzugeben, wenn bei gewöhnlicher Sterblichkeit
+ausreichend Grabstätten zur Verfügung stehen.“ Abs 5: „Das Benützungsrecht muss vom Zeitpunkt der Vornahme einer Bestattung an
+jeweils mindestens bis zum Ablauf der in der Friedhofsordnung festgelegten Mindestruhezeit aufrecht bleiben.“
+
+**§ 40 Abs 2:** „mindestens sechs Monate vorher“ und Abs 4: „binnen drei Monaten nach Erlöschen des Benützungsrechtes zu
+entfernen“, nicht „innerhalb von einem Monat übernommen“: „gehen sie in das Eigentum der Gemeinde über.“
+
+**§ 45 Abs 1:** „Die Gebühr für die Verlängerung des Benützungsrechtes an einer Grabstätte darf nicht höher als die
+Grabstättengebühr sein.“
+
+**§ 66 Abs 3:** „Auf unbegrenzte Zeit eingeräumte Benützungsrechte erlöschen, soferne sie nicht nach § 38 Abs. 3 verlängert
+werden, binnen 30 Jahren nach dem Inkrafttreten dieses Gesetzes.“
+
+## Geltungsbeginn
+
+In Kraft seit 31. Dezember 1969. Die §§ 26, 35 und 56 gelten in dieser Fassung seit 14. August 2009 (davor etwa § 26 in
+`LVB40024487` ohne das Sondergrab); die übrigen modellierten Bestimmungen nach ihrem Inkrafttreten. Jede Funktion sagt für Tage
+davor nichts (`none`).
+
+## Rechnung (Lesarten)
+
+* § 35 Abs 2 Satz 1 nennt „wenn die letzte Bestattung mindestens 20 Jahre zurückliegt, für die Aufrechterhaltung der Anlage
+  kein Bedarf mehr besteht oder die Anlage den Anforderungen nach § 29 Abs. 2 nicht mehr entspricht“: Ein Grund genügt.
+* § 38 Abs 5: Die Dauer wird bis zum Ablauf der Mindestruhezeit verlängert, nie verkürzt.
+* § 66 Abs 3 betrifft Grabstätten in Friedhöfen von Gemeinden (bei Übernahme eines konfessionellen Friedhofs sinngemäß, Abs 4,
+  nicht modelliert). Unbegrenzte Altrechte erlöschen spätestens mit dem 31. Dezember 1999 (30 Jahre nach dem 31. Dezember 1969);
+  wann innerhalb dieser Zeit, sagt das Gesetz nicht. Ab 1. Jänner 2000 sind sie ohne Verlängerung erloschen.
+* § 40 Abs 4: drei Monate zur Entfernung, dann ein Monat zur Übernahme; am letzten Tag ist noch nichts verfallen.
+
+## Rechtsprechung
+
+Keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
+‚Enterdigung‘ und ‚Benützungsrecht AND Grabstelle‘; keine der Treffer betrifft dieses Gesetz.
+
+## Nicht modelliert
+
+* §§ 1 bis 25 (Verfügung über die Leiche, Totenbeschau, Obduktion, Aufbahrung, Feuerbestattung; Fristen in
+  `VbgBestG/Fristen.lean`), § 27 bis § 34 (Bestattungsanlagen, Friedhofsordnung), § 36, § 37 und § 37a.
+* § 38 Abs 1, 2 und 4, § 39 Abs 1, § 40 Abs 1 und 3, § 41 bis § 44, §§ 46 bis 55, § 56 Abs 1, §§ 57 bis 64, § 66 Abs 1, 2 und 4 bis 8.
+-/
+
+-- Modultabelle: §§ 26, 35, 38, 39, 40, 45, 66 Vorarlberger Bestattungsgesetz | `genehmigung_gebunden`, `altrecht_erloschen`, `auflassung_faelle`
+
+namespace AustrianLawLean.VbgBestG.Grab
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Inkrafttreten des Gesetzes. -/
+def inKraft : Datum := ⟨1969, 12, 31⟩
+
+/-- Inkrafttreten der heutigen Fassung der §§ 26, 35 und 56. -/
+def inKraft2009 : Datum := ⟨2009, 8, 14⟩
+
+/-- Ergebnis nur für Tage ab `beginn`. -/
+def ab {α : Type} (beginn stichtag : Datum) (f : α) : Option α :=
+  if Datum.le beginn stichtag then some f else none
+
+/-- Zweck der Enterdigung (§ 26 Abs 2). -/
+inductive Zweck where
+  | umbettung
+  | todesursache
+  | sondergrabAsche
+  /-- Sonstige Gründe: ob sie wichtig sind, ist eine Wertung. -/
+  | sonstige (wichtig : Wertung)
+
+/-- Trägt der Zweck? -/
+def Zweck.traegt : Zweck → Wertung
+  | .umbettung => .ja
+  | .todesursache => .ja
+  | .sondergrabAsche => .ja
+  | .sonstige w => w
+
+/-- Ergebnis (§ 26 Abs 1 bis 3). -/
+inductive Enterdigung where
+  /-- Behördlich angeordnet: keine Genehmigung nötig. -/
+  | behoerdlich
+  /-- Umbettung innerhalb des Friedhofs durch die Verwaltung (Abs 3): keine Genehmigung; `anzeigen`: vor Ablauf der
+  Mindestruhezeit ist sie dem Bürgermeister anzuzeigen. -/
+  | ohneGenehmigung (anzeigen : Bool)
+  | zuGenehmigen
+  /-- Die Genehmigungspflicht greift nicht: eine Voraussetzung fehlt. -/
+  | keinAnspruch
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 26. `zustimmung`: die Angehörigen nach § 3 Abs 2 stimmen zu; `verletzt`: Gesundheit oder Pietät würden verletzt;
+`verwaltungsUmbettung`: Umbettung durch die Friedhofsverwaltung innerhalb des Friedhofs; `vorRuhezeit`. -/
+def enterdigung (stichtag : Datum) (behoerdlich verwaltungsUmbettung vorRuhezeit zustimmung : Bool) (zweck : Zweck)
+    (verletzt : Wertung) : Option Enterdigung :=
+  ab inKraft2009 stichtag <|
+    if behoerdlich then .behoerdlich
+    else if verwaltungsUmbettung then .ohneGenehmigung vorRuhezeit
+    else if !zustimmung || zweck.traegt = .nein || verletzt = .ja then .keinAnspruch
+    else if zweck.traegt = .offen || verletzt = .offen then .offen
+    else .zuGenehmigen
+
+/-- § 26 Abs 4: Asche ohne Urne in ein Sondergrab nur nach Ablauf der festgelegten Mindestruhezeit. -/
+def ascheOhneUrneImSondergrab (stichtag : Datum) (mindestruhezeitAbgelaufen : Bool) : Option Bool :=
+  ab inKraft2009 stichtag mindestruhezeitAbgelaufen
+
+/-- § 38 Abs 3: Muss die Verlängerung bewilligt werden? Lässt die Friedhofsordnung sie zu, gibt es genug Grabstätten? Ein
+`false` sagt nur, dass keine Pflicht besteht. -/
+def verlaengerungPflicht (stichtag : Datum) (ordnungLaesstZu genugGrabstaetten : Bool) : Option Bool :=
+  ab inKraft stichtag (ordnungLaesstZu && genugGrabstaetten)
+
+/-- § 38 Abs 5: Das Recht muss mindestens bis zum Ablauf der Mindestruhezeit ab der Bestattung aufrecht bleiben. -/
+def aufrechtBis (bisherigesEnde bestattung : Datum) (ruhezeitJahre : Nat) : Option Datum :=
+  ab inKraft bestattung
+    (if Datum.lt bisherigesEnde (bestattung.plusJahre ruhezeitJahre) then bestattung.plusJahre ruhezeitJahre
+     else bisherigesEnde)
+
+/-- § 39 Abs 2: Nach dem Tod der berechtigten Person gilt ihre Anordnung, sonst die gesetzlichen Erben. -/
+inductive Uebergang where
+  | anordnung
+  | gesetzlicheErben
+  deriving DecidableEq, Repr
+
+/-- § 39 Abs 2. -/
+def uebergangNachTod (stichtag : Datum) (anordnung : Bool) : Option Uebergang :=
+  ab inKraft stichtag (if anordnung then .anordnung else .gesetzlicheErben)
+
+/-- § 40 Abs 2: Mitteilung mindestens sechs Monate vor dem Erlöschen durch Zeitablauf oder Auflassung. -/
+def mitteilungRechtzeitig (stichtag mitteilung ende : Datum) : Option Wertung :=
+  ab inKraft stichtag (BgldLBG.Grab.mindestensMonateVor 6 mitteilung ende)
+
+/-- § 40 Abs 4: Gehen die von der Gemeinde entfernten Gegenstände in ihr Eigentum über? Die Gemeinde durfte sie nach den drei
+Monaten entfernen; dann läuft ein Monat für die Übernahme. `entfernt`: Tag der Entfernung durch die Gemeinde. -/
+def eigentumDerGemeinde (stichtag entfernt : Datum) (uebernommen : Bool) : Option Bool :=
+  ab inKraft stichtag (!uebernommen && Datum.lt (entfernt.plusMonate 1) stichtag)
+
+/-- § 40 Abs 4 Satz 1 und 2: Darf die Gemeinde Grabgegenstände entfernen? Erst nach den drei Monaten ab dem Erlöschen und nicht
+bei Gegenständen, die sie selbst beigestellt hat (für diese greift die Vorschrift nicht). -/
+def gemeindeDarfEntfernen (stichtag erloschen : Datum) (vonGemeindeBeigestellt : Bool) : Option Bool :=
+  ab inKraft stichtag (!vonGemeindeBeigestellt && Datum.lt (erloschen.plusMonate 3) stichtag)
+
+/-- § 45 Abs 1 und 2: Verlängerungsgebühr nicht höher als die Grabstättengebühr (Cent). -/
+def verlaengerungsgebuehrZulaessig (stichtag : Datum) (grabstaette verlaengerung : Nat) : Option Bool :=
+  ab inKraft stichtag (decide (verlaengerung ≤ grabstaette))
+
+/-- § 35 Abs 2 Satz 1: Darf die Auflassung beschlossen werden? -/
+def auflassungBeschliessbar (stichtag letzteBestattung : Datum) (keinBedarf anforderungenNichtErfuellt : Bool) : Option Bool :=
+  ab inKraft2009 stichtag
+    (Datum.le (letzteBestattung.plusJahre 20) stichtag || keinBedarf || anforderungenNichtErfuellt)
+
+/-- § 35 Abs 2 Satz 2 und § 56 Abs 2: Ist vor der Durchführung umzubetten, was am Tag `bestattung` bestattet wurde?
+`urneImErdgrab`: Urnenbestattung in einem Erdgrab (fünf statt zwanzig Jahre). -/
+def umbettungNoetig (stichtag bestattung : Datum) (urneImErdgrab : Bool) : Option Bool :=
+  ab inKraft2009 stichtag (Datum.lt stichtag (bestattung.plusJahre (if urneImErdgrab then 5 else 20)))
+
+/-- § 66 Abs 3 (Grabstätten in Friedhöfen von Gemeinden): Ist ein vor dem 31. Dezember 1969 auf unbegrenzte Zeit eingeräumtes Recht ohne Verlängerung erloschen? `none`:
+bis zum 31. Dezember 1999 sagt das Gesetz nur, dass es „binnen 30 Jahren“ erlischt. -/
+def altrechtErloschen (stichtag : Datum) (verlaengert : Bool) : Option Bool :=
+  if verlaengert then some false
+  else if Datum.lt ⟨1999, 12, 31⟩ stichtag then some true else none
+
+/-! ## Sätze -/
+
+/-- Zustimmung, tragender Zweck und keine Verletzung: Dann ist zu genehmigen. Ohne Zustimmung nie, auch bei offenem Rest. -/
+theorem genehmigung_gebunden :
+    enterdigung ⟨2026, 1, 1⟩ false false false true .umbettung .nein = some .zuGenehmigen ∧
+    enterdigung ⟨2026, 1, 1⟩ false false false false (.sonstige .offen) .offen = some .keinAnspruch ∧
+    enterdigung ⟨2026, 1, 1⟩ false false false true (.sonstige .nein) .nein = some .keinAnspruch ∧
+    enterdigung ⟨2026, 1, 1⟩ false false false true .todesursache .ja = some .keinAnspruch ∧
+    enterdigung ⟨2026, 1, 1⟩ false false false true .sondergrabAsche .offen = some .offen ∧
+    enterdigung ⟨2026, 1, 1⟩ false false false true (.sonstige .offen) .nein = some .offen := by decide
+
+/-- Ohne Genehmigung: die behördliche Anordnung und die Umbettung durch die Verwaltung, die vor Ablauf der Mindestruhezeit
+anzuzeigen ist. Vor dem 14. August 2009 sagt das Modell nichts. -/
+theorem ohne_genehmigung :
+    enterdigung ⟨2026, 1, 1⟩ true false false false .umbettung .ja = some .behoerdlich ∧
+    enterdigung ⟨2026, 1, 1⟩ false true true false .umbettung .offen = some (.ohneGenehmigung true) ∧
+    enterdigung ⟨2026, 1, 1⟩ false true false false .umbettung .offen = some (.ohneGenehmigung false) ∧
+    enterdigung ⟨2009, 8, 13⟩ false false false true .umbettung .nein = none ∧
+    ascheOhneUrneImSondergrab ⟨2026, 1, 1⟩ false = some false := by decide
+
+/-- Bestattung am 2. März 2026, Mindestruhezeit zehn Jahre: Ein 2030 endendes Recht reicht bis 2. März 2036, ein bis 2040
+laufendes bleibt. -/
+theorem ruhezeit_haelt :
+    aufrechtBis ⟨2030, 1, 1⟩ ⟨2026, 3, 2⟩ 10 = some ⟨2036, 3, 2⟩ ∧
+    aufrechtBis ⟨2040, 1, 1⟩ ⟨2026, 3, 2⟩ 10 = some ⟨2040, 1, 1⟩ ∧
+    verlaengerungPflicht ⟨2026, 1, 1⟩ true true = some true ∧ verlaengerungPflicht ⟨2026, 1, 1⟩ true false = some false ∧
+    verlaengerungPflicht ⟨2026, 1, 1⟩ false true = some false := by decide
+
+/-- Nachfolge, Mitteilung, Entfernung, Eigentum der Gemeinde und Gebühr an den Grenzen. -/
+theorem erloeschen_und_gebuehr :
+    uebergangNachTod ⟨2026, 1, 1⟩ true = some .anordnung ∧ uebergangNachTod ⟨2026, 1, 1⟩ false = some .gesetzlicheErben ∧
+    mitteilungRechtzeitig ⟨2026, 6, 30⟩ ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = some .ja ∧
+    mitteilungRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = some .nein ∧
+    gemeindeDarfEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false = some true ∧
+    gemeindeDarfEntfernen ⟨2027, 3, 31⟩ ⟨2026, 12, 31⟩ false = some false ∧
+    gemeindeDarfEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ true = some false ∧
+    eigentumDerGemeinde ⟨2027, 5, 2⟩ ⟨2027, 4, 1⟩ false = some true ∧
+    eigentumDerGemeinde ⟨2027, 5, 1⟩ ⟨2027, 4, 1⟩ false = some false ∧
+    eigentumDerGemeinde ⟨2027, 5, 2⟩ ⟨2027, 4, 1⟩ true = some false ∧
+    verlaengerungsgebuehrZulaessig ⟨2026, 1, 1⟩ 30000 30000 = some true ∧
+    verlaengerungsgebuehrZulaessig ⟨2026, 1, 1⟩ 30000 30001 = some false := by decide
+
+/-- Auflassung: 20 Jahre nach der letzten Bestattung, sonst bei fehlendem Bedarf oder Mängeln; die kurz zurückliegenden
+Bestattungen sind umzubetten (Urne im Erdgrab: fünf Jahre). -/
+theorem auflassung_faelle :
+    auflassungBeschliessbar ⟨2040, 1, 1⟩ ⟨2020, 1, 1⟩ false false = some true ∧
+    auflassungBeschliessbar ⟨2039, 12, 31⟩ ⟨2020, 1, 1⟩ false false = some false ∧
+    auflassungBeschliessbar ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ true false = some true ∧
+    auflassungBeschliessbar ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ false true = some true ∧
+    umbettungNoetig ⟨2039, 12, 31⟩ ⟨2020, 1, 1⟩ false = some true ∧
+    umbettungNoetig ⟨2040, 1, 1⟩ ⟨2020, 1, 1⟩ false = some false ∧
+    umbettungNoetig ⟨2024, 12, 31⟩ ⟨2020, 1, 1⟩ true = some true ∧
+    umbettungNoetig ⟨2025, 1, 1⟩ ⟨2020, 1, 1⟩ true = some false := by decide
+
+/-- Unbegrenzte Altrechte: ab 1. Jänner 2000 ohne Verlängerung erloschen; vorher sagt das Modell nichts. -/
+theorem altrecht_erloschen :
+    altrechtErloschen ⟨2000, 1, 1⟩ false = some true ∧ altrechtErloschen ⟨1999, 12, 31⟩ false = none ∧
+    altrechtErloschen ⟨1985, 1, 1⟩ true = some false := by decide
+
+end AustrianLawLean.VbgBestG.Grab
