@@ -980,6 +980,7 @@ import AustrianLawLean.EKBSG.Beitrag
 import AustrianLawLean.EKEG.Eigenkapitalersatz
 import AustrianLawLean.EKHG.Haftung
 import AustrianLawLean.EKPG.Datenhaltung
+import AustrianLawLean.EKPG.Geltung
 import AustrianLawLean.EKPG.Untersuchungsprogramm
 import AustrianLawLean.ElAbgG.Abgabe
 import AustrianLawLean.ElAbgG.Jahresabrechnung
