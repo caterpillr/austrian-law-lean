@@ -54,30 +54,32 @@ def genehmigung (angemessen verhaeltnis : Wertung) : Wertung :=
   angemessen.und verhaeltnis
 
 /-- § 17 Abs 2 Satz 4: Höchstdauer in Monaten nach dem Tag des Genehmigungsbescheids. `none` vor 2009. -/
-def hoechstMonate (bescheid : Datum) : Option Nat :=
-  if Datum.le ⟨2021, 12, 1⟩ bescheid then some 120
-  else if Datum.le ⟨2009, 1, 1⟩ bescheid then some 60
+def hoechstMonate (stichtag : Datum) : Option Nat :=
+  if Datum.le ⟨2021, 12, 1⟩ stichtag then some 120
+  else if Datum.le ⟨2009, 1, 1⟩ stichtag then some 60
   else none
 
 /-- Ob eine Befristung auf `monate` zulässig ist; eine Genehmigung ohne Befristung ist es nicht. -/
-def befristungZulaessig (bescheid : Datum) (monate : Option Nat) : Option Bool :=
-  (hoechstMonate bescheid).map fun h => match monate with
+def befristungZulaessig (stichtag : Datum) (monate : Option Nat) : Option Bool :=
+  (hoechstMonate stichtag).map fun h => match monate with
     | some m => decide (0 < m && m ≤ h)
     | none => false
 
 /-- § 17 Abs 2 Satz 5: Ist nach `jahre` Jahren ein Bericht vorzulegen? Nur bei drei, sechs und acht Jahren und Genehmigung ab 1. Dezember 2021; endet
     die befristete Genehmigung vorher, ist es offen. -/
-def berichtFaellig (bescheid : Datum) (befristungMonate jahre : Nat) : Option Wertung :=
-  if !Datum.le ⟨2021, 12, 1⟩ bescheid then none
+def berichtFaellig (stichtag : Datum) (befristungMonate jahre : Nat) : Option Wertung :=
+  if !Datum.le ⟨2021, 12, 1⟩ stichtag then none
   else some (if jahre = 3 || jahre = 6 || jahre = 8 then (if 12 * jahre ≤ befristungMonate then .ja else .offen) else .nein)
 
-/-- § 17 Abs 6: Ende der Frist von acht Wochen nach der Aufforderung (§§ 32, 33 AVG). -/
-def aufforderungEnde (k : Fristkalender) (aufforderung : Datum) : Ende :=
-  Regel.avg33.ende k (aufforderung.toTag + 56)
+/-- § 17 Abs 6: Ende der Frist von acht Wochen nach der Aufforderung (§§ 32, 33 AVG); `stichtag`: Tag der Aufforderung. `none` vor 2009. -/
+def aufforderungEnde (k : Fristkalender) (stichtag : Datum) : Option Ende :=
+  if Datum.le ⟨2009, 1, 1⟩ stichtag then some (Regel.avg33.ende k (stichtag.toTag + 56)) else none
 
-/-- § 17 Abs 6 und § 20 Abs 2 lit f: Muss die Behörde den Tarif von Amts wegen festsetzen? Nach Fristablauf ohne Antrag. -/
-def amtswegigeFestsetzung (k : Fristkalender) (aufforderung tag : Datum) (antragEingebracht : Bool) : Wertung :=
-  if antragEingebracht then .nein else ((aufforderungEnde k aufforderung).rechtzeitig tag.toTag).nicht
+/-- § 17 Abs 6 und § 20 Abs 2 lit f: Muss die Behörde den Tarif von Amts wegen festsetzen? Nach Fristablauf ohne Antrag. `none` vor 2009 und für einen
+    Tag vor der Aufforderung. -/
+def amtswegigeFestsetzung (k : Fristkalender) (stichtag tag : Datum) (antragEingebracht : Bool) : Option Wertung :=
+  if Datum.lt tag stichtag then none
+  else (aufforderungEnde k stichtag).map fun e => if antragEingebracht then .nein else (e.rechtzeitig tag.toTag).nicht
 
 /-! ## Sätze -/
 
@@ -99,9 +101,11 @@ theorem bericht_kurze_befristung :
 
 /-- Aufforderung am 2. März 2026: acht Wochen später ist der 27. April. -/
 theorem aufforderung_ende :
-    amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ false = .nein ∧
-      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ false = .ja ∧
-      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ true = .nein := by
+    amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ false = some .nein ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ false = some .ja ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ true = some .nein ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ false = none ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2008, 3, 2⟩ ⟨2008, 6, 1⟩ false = none := by
   decide +kernel
 
 end AustrianLawLean.TirAWG.Tarif

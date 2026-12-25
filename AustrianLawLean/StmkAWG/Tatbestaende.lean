@@ -55,9 +55,9 @@ def erfasst : Tat → Bool
   | .bescheidNichtErfuellt g => !g
   | _ => true
 
-/-- § 18 Abs 1: Das Ergebnis für eine Tat am `tatTag` (Strafrahmen, Subsidiarität). -/
-def strafbar (tatTag : Datum) (t : Tat) (strengerAnders : Bool) : Strafen.Ergebnis :=
-  Strafen.ergebnisAm tatTag (erfasst t) strengerAnders
+/-- § 18 Abs 1: Das Ergebnis für eine Tat am `stichtag` (Strafrahmen, Subsidiarität). -/
+def strafbar (stichtag : Datum) (t : Tat) (strengerAnders : Bool) : Strafen.Ergebnis :=
+  Strafen.ergebnisAm stichtag (erfasst t) strengerAnders
 
 /-- Wer nach § 12 Abs 1 und 2 Eigentum erwirbt. -/
 inductive Erwerber where

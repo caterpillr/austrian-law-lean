@@ -64,9 +64,9 @@ def absatz : Tat → Strafen.Absatz
   | .abbruchNichtGemeldet | .keineAuskunft => .abs3
   | .mehrwegVerletzt | .konzeptFehlt => .abs3a
 
-/-- Die Obergrenze in Euro für die Tat am `tatTag`; `none` vor dem 1. Jänner 2022. -/
-def strafrahmen (tatTag : Datum) (t : Tat) : Option Nat :=
-  Strafen.hoechstbetragAm tatTag (absatz t)
+/-- Die Obergrenze in Euro für die Tat am `stichtag`; `none` vor dem 1. Jänner 2022. -/
+def strafrahmen (stichtag : Datum) (t : Tat) : Option Nat :=
+  Strafen.hoechstbetragAm stichtag (absatz t)
 
 /-- § 25 Abs 3 Z 6: Ist die Nichtmeldung strafbar? Nur bei bestehender Meldepflicht nach § 21 Abs 2 und unterbliebener unverzüglicher Meldung. -/
 def abbruchTat (beendet : Datum) (bauanzeigeOderBewilligung : Bool) (kg : Nat) (unverzueglichGemeldet : Bool) : Option Bool :=
@@ -74,9 +74,9 @@ def abbruchTat (beendet : Datum) (bauanzeigeOderBewilligung : Bool) (kg : Nat) (
   else (Gemeinde.abbruchMeldepflichtig beendet bauanzeigeOderBewilligung kg).map (· && !unverzueglichGemeldet)
 
 /-- § 25 Abs 3a Z 2: Fehlt trotz Pflicht das Abfallkonzept (oder wird es nicht rechtzeitig vorgelegt)? -/
-def konzeptTat (tatTag : Datum) (v : Veranstaltung.Veranstaltung) (rechtzeitigVorgelegt : Bool) : Option Wertung :=
-  if !Strafen.fassungGilt tatTag then none
-  else (Veranstaltung.konzeptPflicht tatTag v).map fun p => if rechtzeitigVorgelegt then .nein else p
+def konzeptTat (stichtag : Datum) (v : Veranstaltung.Veranstaltung) (rechtzeitigVorgelegt : Bool) : Option Wertung :=
+  if !Strafen.fassungGilt stichtag then none
+  else (Veranstaltung.konzeptPflicht stichtag v).map fun p => if rechtzeitigVorgelegt then .nein else p
 
 /-! ## Sätze -/
 

@@ -56,15 +56,15 @@ def fassungGilt (stichtag : Datum) : Bool :=
 
 /-! ## Jahresmeldung (§ 5 Abs 8) -/
 
-/-- § 5 Abs 8: Ende der Frist für die Meldung über das Jahr `jahr`: der 15. März des Folgejahres, mit offener Verschiebung nach § 33 Abs 2 AVG
+/-- Stichtag der Fassung ist der rechnerische 15. März. § 5 Abs 8: Ende der Frist für die Meldung über das Jahr `jahr`: der 15. März des Folgejahres, mit offener Verschiebung nach § 33 Abs 2 AVG
     (Ende zwischen dem 15. März und dem nächsten Werktag). `none` vor der Fassung. -/
 def meldungEnde (k : Fristkalender) (jahr : Nat) : Option Ende :=
   let roh := (⟨jahr + 1, 3, 15⟩ : Datum)
   if fassungGilt roh then some (Ende.aus roh.toTag (Regel.avg33.verschiebe k true roh.toTag)) else none
 
-/-- Ob die Meldung über `jahr`, eingegangen am `tag`, rechtzeitig ist. -/
+/-- Ob die Meldung über `jahr`, eingegangen am `tag`, rechtzeitig ist. `none` für einen Tag vor dem Ende des gemeldeten Jahres. -/
 def meldungRechtzeitig (k : Fristkalender) (jahr : Nat) (tag : Datum) : Option Wertung :=
-  (meldungEnde k jahr).map (·.rechtzeitig tag.toTag)
+  if Datum.lt tag ⟨jahr + 1, 1, 1⟩ then none else (meldungEnde k jahr).map (·.rechtzeitig tag.toTag)
 
 /-! ## Erweiterter Sonderbereich (§ 6 Abs 3 und 4) -/
 

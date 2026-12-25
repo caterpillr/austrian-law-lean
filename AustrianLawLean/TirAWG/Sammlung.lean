@@ -43,16 +43,16 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- §§ 11, 14, 15 gelten in der gerechneten Fassung ab dem 22. April 2023. -/
-def fassungGilt (tag : Datum) : Bool :=
-  Datum.le ⟨2023, 4, 22⟩ tag
+def fassungGilt (stichtag : Datum) : Bool :=
+  Datum.le ⟨2023, 4, 22⟩ stichtag
 
 /-- § 14 Abs 3 und 4: Besteht die Abholpflicht der Gemeinde für ein Grundstück und eine Abfallart? `unvertretbarerAufwand`: Wertung zur Lage und
     Erschließung; `zurSammelstelleNachOrdnung`: die Müllabfuhrordnung verpflichtet die Besitzer, getrennt zu sammelnde Abfälle oder Sperrmüll zu
     Sammelstellen zu bringen (nur für `getrenntOderSperr` von Bedeutung); `bioPerVerordnungAusgenommen`: die Landesregierung hat die Gemeinde für diese
     (biologisch verwertbare) Abfallart ausgenommen (§ 14 Abs 4). `none` vor 2023. -/
-def abholpflicht (tag : Datum) (unvertretbarerAufwand : Wertung) (getrenntOderSperr zurSammelstelleNachOrdnung bioPerVerordnungAusgenommen : Bool) :
+def abholpflicht (stichtag : Datum) (unvertretbarerAufwand : Wertung) (getrenntOderSperr zurSammelstelleNachOrdnung bioPerVerordnungAusgenommen : Bool) :
     Option Wertung :=
-  if !fassungGilt tag then none
+  if !fassungGilt stichtag then none
   else some (if (getrenntOderSperr && zurSammelstelleNachOrdnung) || bioPerVerordnungAusgenommen then .nein else unvertretbarerAufwand.nicht)
 
 /-- § 11 Abs 2 lit c, Abs 3 und 5: Handelt der Besitzer mit biologisch verwertbarem Siedlungsabfall richtig? Besteht die Abholung (`ausgenommen` = `false`):
@@ -66,8 +66,8 @@ def bioabfallRichtig (ausgenommen inBiotonne zurSammelstelle fachgerechtKomposti
 
 /-- § 15 Abs 2 lit d: Ist das Abholsystem für Sperrmüll ausreichend? Mindestens eine Abholung im Jahr, außer Sperrmüll ist von der Abholpflicht
     ausgenommen. `none` vor 2023. -/
-def sperrmuellSystem (tag : Datum) (abholungenImJahr : Nat) (ausgenommen : Bool) : Option Bool :=
-  if !fassungGilt tag then none else some (ausgenommen || decide (1 ≤ abholungenImJahr))
+def sperrmuellSystem (stichtag : Datum) (abholungenImJahr : Nat) (ausgenommen : Bool) : Option Bool :=
+  if !fassungGilt stichtag then none else some (ausgenommen || decide (1 ≤ abholungenImJahr))
 
 /-- Wann nach § 15a Abs 1 lit a das Eigentum übergeht. -/
 inductive Lage where
@@ -78,8 +78,8 @@ inductive Lage where
 
 /-- § 15a Abs 1 lit a: Ist das Eigentum (bei Abfällen der öffentlichen Müllabfuhr) übergegangen? Mit der Abholung beim Grundstück bzw. der
     Bereitstellung an der Sammelstelle; Wertgegenstände nie. `none` vor dem 13. April 2011. -/
-def eigentumGeht (tag : Datum) (l : Lage) (wertgegenstand : Bool) : Option Bool :=
-  if !Datum.le ⟨2011, 4, 13⟩ tag then none
+def eigentumGeht (stichtag : Datum) (l : Lage) (wertgegenstand : Bool) : Option Bool :=
+  if !Datum.le ⟨2011, 4, 13⟩ stichtag then none
   else some (!wertgegenstand && decide (l ≠ .amGrundstueck))
 
 /-- § 20 Abs 2 lit b: Die Nichtbeachtung von § 11 Abs 2 oder 3 ist eine Übertretung mit dem Rahmen bis 3 600 Euro (`Strafen.Absatz.abs2`). `none`,
