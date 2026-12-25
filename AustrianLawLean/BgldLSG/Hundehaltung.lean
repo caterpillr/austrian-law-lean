@@ -96,7 +96,8 @@ def mindestdeckungAuffaellig : Nat := 75000000
     sagt nichts über die Aufsichtspflicht und die Gemeindeverordnungen.) `none` vor dem 1. Mai 2019.
 
 @key 20001216/p26
-@key 20001216/p25/abs2 -/
+@key 20001216/p25/abs2
+@nicht-modelliert 20001216/p25/abs1: Befristung, Auflagen und Aufhebung der Bewilligung -/
 def auffaelligeHundePflichtErfuellt (d : Datum) (auffaellig sachkunde antragLaeuft maulkorb leine : Bool) :
     Option Bool :=
   if Datum.lt d inkraft then none
