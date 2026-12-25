@@ -61,9 +61,9 @@ antworten danach; die Strafrahmen nach der Ziffer stehen in `TTG.Transport` (`st
 * **Ein Verbot nach § 20a macht nur den Transportunternehmer nach Z 29 strafbar (`z29_nur_unternehmer`):** Wer nur Organisator oder
   Lenker ohne Unternehmereigenschaft ist, erfüllt Z 29 nach dem Wortlaut nicht. Andere Ziffern (etwa Z 3 bei nicht transportfähigen
   Tieren) können andere Personen treffen.
-* **Nach § 4 Abs 4 wirkt die Straßenaufsicht an neun Ziffern mit, und nur bei Straßentransporten (`polizei_nur_strasse`).** Die
+* **Nach § 4 Abs 4 wirkt der öffentliche Sicherheitsdienst an neun Ziffern mit (bei Z 8 und 14 nur am ersten Halbsatz), und nur bei Straßentransporten (`polizei_nur_strasse`).** Die
   Hilfeleistung auf Ersuchen der Behörde nach Abs 5 ist davon nicht erfasst.
-* **Wurde die Übertretung von Sicherheitsorganen wahrgenommen, geht ein Fünftel des Strafgelds an deren Kostenträger (`widmung_summe`).**
+* **Wurde die Übertretung von Sicherheitsorganen wahrgenommen, geht ein Fünftel des Strafgelds an deren Kostenträger (`widmung_fuenftel`).**
 
 ## Nicht modelliert
 
@@ -90,7 +90,7 @@ antworten danach; die Strafrahmen nach der Ziffer stehen in `TTG.Transport` (`st
 * @nicht-modelliert 20005398/p24/abs10: Inkrafttreten der Fassung 2022, als Stichtag der Funktionen verwendet.
 -/
 
--- Modultabelle: §§ 4 Abs 4, 21 Abs 1, 3, 4, 22 TTG 2007 | `z29_nur_unternehmer`, `widmung_summe`
+-- Modultabelle: §§ 4 Abs 4, 21 Abs 1, 3, 4, 22 TTG 2007 | `z29_nur_unternehmer`, `widmung_fuenftel`
 
 namespace AustrianLawLean.TTG.Tatbestaende
 
@@ -143,7 +143,8 @@ def z29Erfuellt (stichtag : Datum) (r : Rolle) (befoerdert verbot20 verbot20a : 
   if Datum.lt stichtag inKraft2007 then none
   else some ((r == .transportunternehmer) && befoerdert && (verbot20 || (Datum.le fassung2022 stichtag && verbot20a)))
 
-/-- § 21 Abs 1 Z 22: Verletzt ist die Duldungs- und Mitwirkungspflicht nach § 5 Abs 2 (`ja`). Z 22 nennt seit 1. September 2022 auch
+/-- § 21 Abs 1 Z 22: `verletztAbs2` meint eine der vier Handlungen (nicht dulden, nicht unterstützen, Einsicht verweigern, Auskunft
+    verweigern) zur Pflicht nach § 5 Abs 2 (`ja`); das bloße Nichtbefolgen einer Anordnung der Kontrollorgane ist damit nicht gemeint. Z 22 nennt seit 1. September 2022 auch
     § 5 Abs 6, zählt aber nur vier Handlungen auf (nicht dulden, nicht unterstützen, Einsicht oder Auskunft verweigern); ob die bloß versäumte
     Datenfrist des Abs 6 eine davon ist, ist `offen`. `none` vor dem 1. August 2007.
     @key 20005398/p5/abs2 -/
@@ -167,7 +168,8 @@ def organmandatGrenze (stichtag : Datum) : Option Nat :=
   else if Datum.lt stichtag fassung2022 then some 10000
   else some 50000
 
-/-- § 21 Abs 4: Kann eine Geldstrafe dieser Höhe sofort eingehoben werden (§ 50 VStG)?
+/-- § 21 Abs 4: Liegt eine Geldstrafe dieser Höhe innerhalb der Betragsgrenze für die sofortige Einhebung (§ 50 VStG)? Die
+    Ermächtigung der Organe und die übrigen Voraussetzungen des § 50 VStG sind nicht geprüft.
     @key 20005398/p21/abs4 -/
 def sofortEinhebbar (stichtag : Datum) (strafeCent : Nat) : Option Bool :=
   (organmandatGrenze stichtag).map fun g => decide (strafeCent ≤ g)
@@ -193,8 +195,9 @@ def widmung (strafeCent : Nat) (durchSicherheitsorgane : Bool) : Rat × Rat :=
   let anteil : Rat := if durchSicherheitsorgane then (strafeCent : Rat) / 5 else 0
   ((strafeCent : Rat) - anteil, anteil)
 
-/-- § 4 Abs 4: die Ziffern, an deren Vollziehung Straßenaufsichtsorgane des öffentlichen Sicherheitsdienstes mitzuwirken haben (bei Z 8 und
-    Z 14 nur an den ersten Halbsätzen: Mitführen).
+/-- § 4 Abs 4: die Ziffern, an deren Vollziehung Organe des öffentlichen Sicherheitsdienstes mitzuwirken haben (bei Z 8 und
+    Z 14 nur an den ersten Halbsätzen: Mitführen; `polizeiWirktMit` unterscheidet die Halbsätze nicht). Andere Straßenaufsicht
+    nach Abs 3 ist nicht erfasst.
     @key 20005398/p4/abs4 -/
 def polizeiZiffern : List Nat := [1, 2, 6, 7, 8, 10, 14, 15, 26]
 
@@ -235,6 +238,12 @@ theorem widmung_summe (s : Nat) (d : Bool) : (widmung s d).1 + (widmung s d).2 =
   simp [widmung, Rat.sub_add_cancel]
 
 example : (widmung 12345 true).1 + (widmung 12345 true).2 = ((12345 : Nat) : Rat) := widmung_summe _ _
+
+/-- § 22 Abs 3: Bei Wahrnehmung durch Sicherheitsorgane erhält deren Kostenträger genau ein Fünftel. -/
+theorem widmung_fuenftel (s : Nat) : (widmung s true).2 = (s : Rat) / 5 := by
+  simp [widmung]
+
+example : (widmung 10000 true).2 = ((10000 : Nat) : Rat) / 5 := widmung_fuenftel _
 
 /-- Wird eine Grenze eingehalten, so auch bei jeder kleineren Strafe. -/
 theorem sofort_monoton (t : Datum) (a b : Nat) (hab : a ≤ b) (h : sofortEinhebbar t b = some true) : sofortEinhebbar t a = some true := by

@@ -69,7 +69,7 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). §§ 10, 11, 12, 15, 16, 17 u
 ## Befunde
 
 * **Mehr als sechs Monate vor Ablauf ist zu früh, weniger als drei Monate zu spät (`fenster_beispiel`):** Die Meldung nach § 10 Abs 2
-  hat ein Fenster; außerhalb gibt es keinen Anspruch auf Verlängerung. Was dann gilt, sagt die Norm nicht (eine neue Zulassung bleibt
+  hat ein Fenster (die Grenztage hängen am Ablauf, zum Beispiel); außerhalb gibt es keinen Anspruch auf Verlängerung. Was dann gilt, sagt die Norm nicht (eine neue Zulassung bleibt
   möglich).
 * **Die Sperre nach § 5 Abs 6 endet mit der Vorlage (`sperre_endet_mit_vorlage`),** auch wenn sie nach Fristende erfolgt.
 * **Ein Weitertransport von genau sechs Stunden braucht keine neue Bestätigung (`sechs_stunden_grenze`).**
@@ -134,7 +134,8 @@ def empfaenger (innerOesterreich : Bool) : Empfaenger :=
 def datenFristende (abschluss : Datum) : Datum :=
   fristendeAvg33 (abschluss.plusMonate 1)
 
-/-- § 5 Abs 6 Satz 2: Sind weitere Transporte für diesen Auftraggeber derzeit nicht abzufertigen? `vorlage` ist der Tag, an dem die Daten
+/-- § 5 Abs 6 Satz 2: Sind weitere Transporte für diesen Auftraggeber derzeit nicht abzufertigen? Vorausgesetzt ist, dass er einen
+    Langstreckentransport in Drittstaaten von Österreich aus in Auftrag gegeben hat. `vorlage` ist der Tag, an dem die Daten
     beigebracht wurden (`none`: noch nicht). `none` für Abschlüsse vor dem 1. September 2022 (Abs 6 gab es nicht).
     @key 20005398/p5/abs6 -/
 def gesperrt (abschluss : Datum) (vorlage : Option Datum) (heute : Datum) : Option Wertung :=
@@ -267,7 +268,8 @@ def neueBestaetigung (minutenWeiter : Nat) (andereUntersuchungNoetig : Bool) : B
 
 /-! ## Vorübergehendes Beförderungsverbot (§ 20) -/
 
-/-- § 20: Kann der Bundesminister ein befristetes Beförderungsverbot aussprechen? Eine Befugnis, keine Pflicht: `ja` heißt „darf“. `nein`,
+/-- § 20: Kann der Bundesminister ein befristetes Beförderungsverbot aussprechen? Vorausgesetzt ist eine Feststellung auf Grund von
+    Kontrollen oder Meldungen gemäß § 5 Abs 5. Eine Befugnis, keine Pflicht: `ja` heißt „darf“. `nein`,
     wenn der Unternehmer in Österreich zugelassen ist oder die Mittel des Informationsaustausches nicht ausgeschöpft sind.
     @key 20005398/p20 -/
 def verbotZulaessig (inOesterreichZugelassen mittelAusgeschoepft : Bool) (wiederholt ernsthaft : Wertung) : Wertung :=

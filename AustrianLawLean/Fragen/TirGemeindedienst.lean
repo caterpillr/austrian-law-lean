@@ -27,7 +27,7 @@ theorem frage_vierzehn_stunden :
 
 /-- **Frage:** Meine Wochenruhe wurde diese Woche auf 30 Stunden gekürzt. Muss ich sie nächste Woche nachbekommen?
 **Antwort:** Ja. Die Ruhezeit der nächsten Kalenderwoche ist um die fehlenden fünf Stunden zu verlängern, also auf 40
-Stunden. -/
+Stunden (soweit die Ruhezeitregeln für die Tätigkeit gelten, § 28 G-VBG 2012). -/
 theorem frage_wochenruhe : Arbeitszeit.ruheFolgewoche .allgemein 1800 = some 2400 := by decide
 
 /-- **Frage:** Bekomme ich eine zweite Woche Pflegefreistellung für mein krankes Kind, das am Tag der Pflege genau zwölf
@@ -38,9 +38,9 @@ theorem frage_pflege_zwoelf :
     Freistellung.pflegeWochen ⟨2026, 6, 15⟩ (.kindPflege ⟨2014, 6, 15⟩ false) = some 1 := by decide
 
 /-- **Frage:** Kann ich als Vater für die Zeit nach der Geburt bis zu 31 Tage frei bekommen, wenn ich mit Kind und Mutter
-im gemeinsamen Haushalt lebe?
+im gemeinsamen Haushalt lebe und die Freistellung vor dem Ende des Beschäftigungsverbotes der Mutter liegt?
 **Antwort:** Ja, ungeteilt bis zu 31 Tage. (Lage und Kürzung der Bezüge sagt der Satz nicht.) -/
-theorem frage_babymonat : Freistellung.kinderFreistellungTage ⟨2026, 3, 1⟩ (.geburt true) = some 31 := by decide
+theorem frage_babymonat : Freistellung.kinderFreistellungTage ⟨2026, 3, 1⟩ (.geburt true true) = some 31 := by decide
 
 /-- **Frage:** Meine Mutter liegt im Sterben. Kann ich nach dem 1. September 2026 länger als sechs Monate
 Familienhospizfreistellung für diesen Anlass bekommen?
@@ -54,7 +54,7 @@ theorem frage_hospiz :
 **Antwort:** Ja, sofern gesetzlich nichts anderes bestimmt ist. Bis sechs Monate (auch zusammengezählt mit Karenzen der
 letzten zwölf Monate) nicht. -/
 theorem frage_karenz_arbeitsplatz :
-    Karenz.abberufung ⟨2026, 3, 1⟩ 7 0 false = some true ∧ Karenz.abberufung ⟨2026, 3, 1⟩ 6 0 false = some false := by decide
+    Karenz.abberufung ⟨2026, 3, 1⟩ 7 false = some true ∧ Karenz.abberufung ⟨2026, 3, 1⟩ 6 false = some false := by decide
 
 /-- **Frage:** Ich habe acht Monate Bildungskarenz verbraucht. Kann ich den Rest als Bildungsteilzeit nehmen?
 **Antwort:** Ja, wenn die Gemeinde zustimmt: einmalig, mindestens vier und höchstens acht Monate, sofern von der Frist von

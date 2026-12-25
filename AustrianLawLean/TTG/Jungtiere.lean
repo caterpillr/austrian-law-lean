@@ -124,7 +124,7 @@ def abs2 (stichtag : Datum) (art : Art) (alterTage : Nat) (weg : Weg) : Option E
       | .zwischenBetrieben inner direkt erstmals ergaenzung imLand km kmAus =>
         if km < kmAus then .eingabeWiderspruechlich
         else if !(inner && direkt && erstmals && ergaenzung) then .nichtInAbs2
-        else if imLand then .erlaubt
+        else if imLand then (if kmAus == 0 then .erlaubt else .offen)
         else if km ≤ 100 then (if kmAus ≤ 100 then .erlaubt else .offen)
         else if kmAus ≤ 100 then .offen
         else .nichtInAbs2)
@@ -155,15 +155,16 @@ theorem innerbetrieblich_und_alm (t : Datum) (art : Art) (a : Nat) (ht : Datum.l
 example : abs2 ⟨2026, 12, 25⟩ .kalb 10 .innerbetrieblich = some .erlaubt ∧ abs2 ⟨2026, 12, 25⟩ .kalb 10 .vonZurAlmOderWeide = some .erlaubt :=
   innerbetrieblich_und_alm _ _ _ (by decide) (by decide) (by decide)
 
-/-- Innerhalb des eigenen Bundeslandes gilt für den einmaligen direkten Transport zur Bestandsergänzung keine Entfernungsgrenze. -/
-theorem im_bundesland_ohne_grenze (t : Datum) (art : Art) (a km kmAus : Nat) (ht : Datum.lt t fassung2022 = false)
-    (hart : art ≠ .andere) (ha : a ≤ 21) (hk : kmAus ≤ km) : abs2 t art a (.zwischenBetrieben true true true true true km kmAus) = some .erlaubt := by
+/-- Bleibt der einmalige direkte Transport zur Bestandsergänzung ganz im eigenen Bundesland, gilt keine Entfernungsgrenze. (Liegt
+    bei Ziel im Bundesland ein Teil der Strecke außerhalb, ist das Ergebnis `offen`.) -/
+theorem im_bundesland_ohne_grenze (t : Datum) (art : Art) (a km : Nat) (ht : Datum.lt t fassung2022 = false)
+    (hart : art ≠ .andere) (ha : a ≤ 21) : abs2 t art a (.zwischenBetrieben true true true true true km 0) = some .erlaubt := by
   have h : ¬ 21 < a := by omega
-  have hk' : ¬ km < kmAus := by omega
-  simp [abs2, ht, hart, h, hk']
+  simp [abs2, ht, hart, h]
 
 example : abs2 ⟨2026, 12, 25⟩ .ferkel 14 (.zwischenBetrieben true true true true true 250 0) = some .erlaubt :=
-  im_bundesland_ohne_grenze _ _ _ _ _ (by decide) (by decide) (by decide) (by decide)
+  im_bundesland_ohne_grenze _ _ _ _ (by decide) (by decide) (by decide)
+example : abs2 ⟨2026, 12, 25⟩ .ferkel 14 (.zwischenBetrieben true true true true true 250 30) = some .offen := by decide
 
 /-- Ein zweiter Transport (nicht „einmalig“) fällt nie unter Satz 2. -/
 theorem zweimal_nie (t : Datum) (art : Art) (a km kmAus : Nat) (inner direkt erg imLand : Bool)

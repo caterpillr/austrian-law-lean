@@ -13,7 +13,7 @@ Fassungen (nur zum Vergleich gelesen): § 89 `LTI40053090` (bis 31. Dezember 202
 Pflegeanstalt“), § 92 `LTI40049690` (bis 31. August 2026; Abs 3 „entscheiden“ statt „zu gewähren“, Abs 4 nur für Kinder
 im gemeinsamen Haushalt).
 
-**§ 88 G-VBG:** Abs 1 „eine Dienstfreistellung im ungeteilten Ausmaß von bis zu 31 Tagen zu gewähren, wenn er mit dem
+**§ 88 G-VBG:** Abs 1 „für den Zeitraum von der Geburt seines Kindes“ (im Fall von Mehrlingsgeburten seiner Kinder) „bis längstens zum Ende des Beschäftigungsverbotes der Mutter“ „eine Dienstfreistellung im ungeteilten Ausmaß von bis zu 31 Tagen zu gewähren, wenn er mit dem
 Kind (den Kindern) und der Mutter im gemeinsamen Haushalt lebt.“ Abs 2 „ein Kind, das das zweite Lebensjahr noch nicht
 vollendet hat, adoptiert“. Abs 3 „spätestens eine Woche vor dem beabsichtigten Antritt bzw. spätestens am Tag der Annahme
 an Kindes Statt“. Abs 5 „seine bisherigen Bezüge in einem um 20 v. H. gekürzten Ausmaß“.
@@ -55,12 +55,12 @@ Kalenderjahres das Kinderbetreuungsjahr (§ 104 Abs 5, § 111) bzw. für Schulas
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt einen Stichtag und gibt vor dem Beginn der modellierten Fassung `none`. Die früheren Fassungen und
+Jede Funktion mit Stichtag gibt vor dem Beginn der modellierten Fassung `none`. Die früheren Fassungen und
 das Übergangsrecht sind nicht modelliert.
 
 ## Befunde
 
-* **Die erste Woche Pflegefreistellung ist kein Kinderrecht (`pflege_wochen`):** Sie steht für alle Gründe des Abs 1 zu;
+* **Die erste Woche Pflegefreistellung ist kein Kinderrecht (`pflege_wochen`):** Sie steht für alle Gründe des Abs 1 zu (bei der Spitalsbegleitung nur für ein Kind unter zwölf);
   die zweite Woche nur für das erkrankte Kind unter zwölf (oder mit erhöhter Familienbeihilfe) und nur bei Pflege, nicht
   bei Betreuung wegen Ausfalls der Betreuungsperson (Abs 1 lit c) oder Spitalsbegleitung (lit d; **Lesart**: beides ist keine Pflege im Sinn des Abs 4).
 * **Am zwölften Geburtstag endet die zweite Woche (`zweite_woche_grenze`):** **Lesart**: Das Lebensjahr ist mit Beginn des
@@ -85,8 +85,9 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-- § 88 Abs 1 und 2: Anlass. -/
 inductive Anlass88 where
-  /-- Geburt des eigenen Kindes; `haushaltMitMutter`: gemeinsamer Haushalt mit Kind und Mutter. -/
-  | geburt (haushaltMitMutter : Bool)
+  /-- Geburt des eigenen Kindes; `haushaltMitMutter`: gemeinsamer Haushalt mit Kind und Mutter;
+  `imSchutzzeitraum`: die Freistellung liegt zwischen der Geburt und dem Ende des Beschäftigungsverbotes der Mutter. -/
+  | geburt (haushaltMitMutter imSchutzzeitraum : Bool)
   /-- Annahme an Kindes Statt oder unentgeltliche Pflege; `geburtstag`: des Kindes, `uebernahme`: Tag der Übernahme. -/
   | annahme (geburtstag uebernahme : Datum) (haushalt : Bool)
   deriving DecidableEq, Repr
@@ -95,7 +96,7 @@ inductive Anlass88 where
 def kinderFreistellungTage (stichtag : Datum) (a : Anlass88) : Option Nat :=
   if Datum.lt stichtag ⟨2022, 8, 1⟩ then none
   else some (match a with
-    | .geburt h => if h then 31 else 0
+    | .geburt h z => if h && z then 31 else 0
     | .annahme g u h => if h && Datum.lt u (Datum.plusJahre g 2) then 31 else 0)
 
 /-- § 88 Abs 5: Bezüge während der Freistellung, um 20 vom Hundert gekürzt, in Cent mal 100 (ohne Rundung). -/
@@ -155,7 +156,8 @@ def rehaAnspruch (stichtag geburt : Datum) (notwendig bewilligt : Bool) : Option
 Kind und Jahr, `andere`: Tage der anderen Betreuungsperson, `gleichzeitig`: beide zugleich; `therapeutisch`: gleichzeitig
 aus therapeutischen Gründen nötig; `beantragt`: Tage dieser Inanspruchnahme. Ist `andere` größer als null, liegt diese
 Inanspruchnahme davor oder danach und dauert mindestens eine Woche.
-**Lesart**: Eine Woche sind sieben Tage.
+**Lesart**: Eine Woche sind sieben Tage. `ja` sagt nur etwas über die Dauer; ob der Anspruch nach Abs 1 besteht, prüft
+`rehaAnspruch`.
 Ob die vier Wochen „pro Kind und Kalenderjahr“ für jede Person oder für beide zusammen gelten, lässt der Text bei
 Inanspruchnahme nacheinander offen: Überschreiten erst beide zusammen 28 Tage, ist das Ergebnis `offen`. Bei
 Gleichzeitigkeit sagt Abs 3 „insgesamt höchstens vier Wochen“. -/
@@ -245,10 +247,11 @@ example : rehaAnspruch ⟨2026, 6, 14⟩ ⟨2012, 6, 15⟩ true true = some true
 example : kurFrei ⟨2026, 3, 1⟩ true true true .nein = some .ja ∧ kurFrei ⟨2026, 3, 1⟩ true true true .offen = some .offen ∧
     kurFrei ⟨2026, 3, 1⟩ false true true .nein = some .nein ∧ kurFrei ⟨2025, 12, 31⟩ true true true .nein = none := by decide
 
-example : kinderFreistellungTage ⟨2026, 1, 1⟩ (.geburt true) = some 31 ∧ kinderFreistellungTage ⟨2026, 1, 1⟩ (.geburt false) = some 0 ∧
+example : kinderFreistellungTage ⟨2026, 1, 1⟩ (.geburt true true) = some 31 ∧ kinderFreistellungTage ⟨2026, 1, 1⟩ (.geburt false true) = some 0 ∧
     kinderFreistellungTage ⟨2026, 6, 14⟩ (.annahme ⟨2024, 6, 15⟩ ⟨2026, 6, 14⟩ true) = some 31 ∧
     kinderFreistellungTage ⟨2026, 6, 15⟩ (.annahme ⟨2024, 6, 15⟩ ⟨2026, 6, 15⟩ true) = some 0 ∧
-    kinderFreistellungTage ⟨2022, 7, 31⟩ (.geburt true) = none ∧ bezuegeHundertstel 300000 = 24000000 ∧
+    kinderFreistellungTage ⟨2022, 7, 31⟩ (.geburt true true) = none ∧
+    kinderFreistellungTage ⟨2026, 1, 1⟩ (.geburt true false) = some 0 ∧ bezuegeHundertstel 300000 = 24000000 ∧
     abzugDreissigstel 300000 7 = 2100000 := by decide
 
 /-- Die Hospizfristen: drei und sechs Monate bei der Sterbebegleitung, fünf und neun beim kranken Kind, danach höchstens
@@ -261,5 +264,9 @@ theorem hospiz_grenzen :
       hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind true 0 false) = some 0 ∧
       hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind true 2 true) = some 0 ∧
       hospizErst ⟨2026, 8, 31⟩ .sterbebegleitung = none := by decide
+
+/-- § 89 Abs 1 lit d: Die erste Woche bei Spitalsbegleitung gibt es nur für ein Kind unter zwölf. -/
+example : pflegeWochen ⟨2026, 6, 14⟩ (.spitalsbegleitung ⟨2014, 6, 15⟩) = some 1 ∧
+    pflegeWochen ⟨2026, 6, 15⟩ (.spitalsbegleitung ⟨2014, 6, 15⟩) = some 0 := by decide
 
 end AustrianLawLean.TirGVBG.Freistellung

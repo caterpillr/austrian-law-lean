@@ -23,7 +23,8 @@ theorem frage_brief :
 
 /-- **Frage:** Ein Freund, der mich im Kleingarten besucht, streitet laut mit den Nachbarn. Zählt das gegen mich als grob
     ungehöriges Verhalten? **Antwort:** Ja, wenn ich die mir mögliche Abhilfe unterlasse (§ 12 Abs 3 KlGG); nicht, wenn ich sie
-    nicht unterlasse. Ob das Verhalten selbst schwer genug ist, entscheidet das Gericht. -/
+    nicht unterlasse. Liegt das Verhalten mehr als ein halbes Jahr zurück, kann es nicht mehr herangezogen werden (§ 12 Abs 4). Ob das
+    Verhalten selbst schwer genug ist, entscheidet das Gericht. -/
 theorem frage_besuch :
     verhaltenZurechenbar .b false true .ja = .ja ∧ verhaltenZurechenbar .b false true .nein = .nein := by
   decide

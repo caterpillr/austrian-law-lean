@@ -15,8 +15,9 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.TTG
 
-/-- **Frage:** Darf ein Bauer 2026 ein zehn Tage altes Kalb zur Alm bringen? **Antwort:** Ja. Bis zum Alter von drei Wochen dürfen Kälber,
-    Lämmer, Kitze, Fohlen und Ferkel innerhalb des Betriebs und von und zur Alm oder Weide transportiert werden (§ 20a Abs 2 TTG). Für
+/-- **Frage:** Darf ein Bauer 2026 ein zehn Tage altes Kalb zur Alm bringen? **Antwort:** Ja, nach dem TTG. Bis zum Alter von drei Wochen dürfen Kälber,
+    Lämmer, Kitze, Fohlen und Ferkel innerhalb des Betriebs und von und zur Alm oder Weide transportiert werden (§ 20a Abs 2 TTG). Das beantwortet
+    das TTG; das Unionsrecht verlangt zusätzlich, dass die Nabelwunde vollständig verheilt ist (Verordnung (EG) Nr. 1/2005, Anhang I). Für
     Transporte ins Ausland gilt das nicht: Ausgeführt werden dürfen die Tiere frühestens mit drei Wochen (Abs 1). -/
 theorem frage_kalb_alm :
     Jungtiere.abs2 ⟨2026, 6, 1⟩ .kalb 10 .vonZurAlmOderWeide = some .erlaubt ∧

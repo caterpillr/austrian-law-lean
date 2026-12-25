@@ -31,7 +31,7 @@ der §§ 11, 12, 13 und 14.“ und „Bei Beendigung des Pachtverhältnisses sin
 ## Geltungsbeginn
 
 §§ 6, 7 und 12 gelten in der genannten Fassung seit 22. März 1990, § 17 seit 10. Jänner 1959. Die am 25. Dezember 2026 gelesenen
-älteren Texte (Abfrage mit Stichtag 1. Jänner 1975) lauten bei § 6 Abs 4 bis 6, § 7 Abs 1, 3 und 4, § 12 Abs 5 und § 17 im
+älteren Texte (Abfrage mit Stichtag 1. Jänner 1975) lauten bei § 6 Abs 4 bis 6, § 7 Abs 1, 3 und 4, § 12 Abs 3 und 5 und § 17 im
 hier gerechneten Inhalt gleich; geändert hat sich die Stelle, die die Dringlichkeit bestätigt (§ 6 Abs 1), und das Verfahren beim
 Streit über den Pachtzins (§ 7 Abs 5, § 12 Abs 6). Nach § 20 Abs 1 bleiben bei Inkrafttreten bestehende
 Pachtverträge nur von den §§ 2 und 3 unberührt; die §§ 6, 7, 12 und 17 gelten auch für sie. Die Funktionen haben deshalb keinen
@@ -80,7 +80,7 @@ ist oder doch die beabsichtigte Bebauung nur einen Teil des aufgekündigten Grun
 1. **Ein Brief genügt nicht** (`brief_kuendigt_nicht`): Generalpachtverträge können nur gerichtlich gekündigt werden, Unterpacht-
    verträge durch den Generalpächter ebenso (§ 12 Abs 5 mit § 7 Abs 1), auch wenn Termin, Frist und Grund stimmen.
 2. **Ein nicht angeführter Grund ist im Verfahren verloren** (`nur_angefuehrte`): Nur Gründe aus der Kündigung zählen.
-3. **Besuch zählt nur bei lit b und c** (`besuch_nur_b_und_c`): Bei den anderen Gründen sagt § 12 nichts dazu (`offen`).
+3. **Zugerechnet wird Besuch nur bei lit b und c** (`besuch_nur_b_und_c`): Bei den anderen Gründen sagt § 12 nichts dazu (`offen`).
 4. **Die befristete Generalpacht verlängert sich auf unbestimmte Zeit** (`verlaengerung_ausgaenge`), wenn die Voraussetzungen des
    § 569 ZPO zutreffen; bei einem Vertrag, der einer Kündigung bedarf, stellt sich die Frage nicht (`none`). Ob die nach § 2 als
    auf zehn Jahre geschlossenen Verträge dazu gehören, ist umstritten (RS0075141; gegenteilig 8 Ob 240/01d, siehe `KlGG/Begriff.lean`).
@@ -99,7 +99,7 @@ ist oder doch die beabsichtigte Bebauung nur einen Teil des aufgekündigten Grun
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 12, 17 KlGG: gerichtliche Kündigung, nichtige Klauseln, Verlängerung, Dienstpacht, OGH RS0097141, RS0063736 | `brief_kuendigt_nicht`, `nur_angefuehrte`, `besuch_nur_b_und_c`, `zug_um_zug_lesarten`
+-- Modultabelle: §§ 6, 7, 12, 17 KlGG: gerichtliche Kündigung, nichtige Klauseln, Verlängerung, Dienstpacht, OGH RS0097141, RS0063736 | `teil_lesarten`, `zug_um_zug_lesarten`
 
 namespace AustrianLawLean.KlGG.Aufkuendigung
 
@@ -125,7 +125,9 @@ def rechtzeitig (terminZulaessig : Bool) (frist : Wertung) (verspaetungGeruegt :
 
 /-- Ist die gerichtliche Kündigung eines Generalpachtvertrags durch den Verpächter wirksam, wenn Einwendungen erhoben werden?
     Gerichtliche Form (§ 7 Abs 1), bei befristetem Vertrag ein zulässiger Grund (§ 6 Abs 3), Termin und Frist (§ 6 Abs 1,
-    `rechtzeitig`) und das Vorliegen des Grundes (Wertung des Gerichts).
+    `rechtzeitig`) und das Vorliegen des Grundes (Wertung des Gerichts). `grundVorliegt` meint einen angeführten (§ 7 Abs 1 Satz 2)
+    und nachgewiesenen Grund; die Aufhebung nach Zahlung (§ 7 Abs 5, `Kuendigung.aufhebungNachAbs5Abs6`) ist nicht geprüft. `nein`
+    wegen gerügter Verspätung heißt nur: nicht zum genannten Termin (§ 563 Abs 2 Satz 2 ZPO).
     @key 10011324/p7/abs1/satz1 -/
 def generalpachtKuendigungW (k : Fristende.Fristkalender) (gerichtlich dringlichkeitBestaetigt befristet : Bool)
     (g : GeneralpachtGrund) (zugang termin : Datum) (verspaetungGeruegt : Bool) (grundVorliegt : Wertung) : Wertung :=
@@ -136,13 +138,14 @@ def generalpachtKuendigungW (k : Fristende.Fristkalender) (gerichtlich dringlich
 /-- Dasselbe für die gerichtliche Kündigung eines Unterpachtvertrags durch den Generalpächter: Form (§ 12 Abs 5 mit § 7 Abs 1),
     Termin und Frist (§ 12 Abs 1) und ein wichtiger Grund (§ 12 Abs 2). Im Grund stecken auch § 12 Abs 4 (Verfristung) und die
     Aufhebung nach Zahlung (§ 12 Abs 6).
-    @key 10011324/p12/abs5 -/
+    @key 10011324/p12/abs5 Der wichtige Grund muss in der Kündigung angeführt sein (§ 7 Abs 1 Satz 2 mit § 12 Abs 5); `nein` wegen
+    gerügter Verspätung heißt nur: nicht zum genannten Termin (§ 563 Abs 2 Satz 2 ZPO). -/
 def unterpachtKuendigungW (k : Fristende.Fristkalender) (gerichtlich : Bool) (zugang termin : Datum) (verspaetungGeruegt : Bool)
     (wichtigerGrund : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool gerichtlich) (Wertung.und
     (rechtzeitig (istUnterpachtTermin termin) (unterpachtTerminW k zugang termin) verspaetungGeruegt) wichtigerGrund)
 
-/-- **Ohne Gericht nie wirksam**, mit jedem Termin, Grund und Kalender. -/
+/-- **Ohne Gericht nie wirksam**, mit jedem Termin, Grund und Kalender. (Ausgewiesen: entfaltet die Definition.) -/
 theorem brief_kuendigt_nicht (k : Fristende.Fristkalender) (d b r : Bool) (g : GeneralpachtGrund) (z t : Datum) (w : Wertung) :
     generalpachtKuendigungW k false d b g z t r w = .nein ∧ unterpachtKuendigungW k false z t r w = .nein := by
   constructor
@@ -176,7 +179,7 @@ theorem kuendigung_beispiele :
 def beachtlicheGruende {G : Type} [BEq G] (angefuehrt geltend : List G) : List G :=
   geltend.filter (fun g => angefuehrt.contains g)
 
-/-- Ein beachtlicher Grund steht in der Kündigung. -/
+/-- Ein beachtlicher Grund steht in der Kündigung. (Ausgewiesen: entfaltet die Definition.) -/
 theorem nur_angefuehrte {G : Type} [BEq G] [LawfulBEq G] (angefuehrt geltend : List G) (g : G)
     (h : g ∈ beachtlicheGruende angefuehrt geltend) : g ∈ angefuehrt := by
   have := (List.mem_filter.mp h).2
@@ -286,10 +289,12 @@ def verhaltenZurechenbar (g : UnterpachtGrund) (eigenes besucher : Bool) (abhilf
     | .b | .c => abhilfeUnterlassen
     | .a | .d | .e => .offen
 
-/-- Die Unterlassung der Abhilfe entscheidet nur bei lit b und c. -/
+/-- Die Unterlassung der Abhilfe entscheidet nur bei lit b und c. (Ausgewiesen: entfaltet die Definition.) -/
 theorem besuch_nur_b_und_c (g : UnterpachtGrund) (w : Wertung) :
     verhaltenZurechenbar g false true w = w ↔ (g = .b ∨ g = .c ∨ w = .offen) := by
   cases g <;> cases w <;> decide
+
+example : verhaltenZurechenbar .a true false .nein = .ja ∧ verhaltenZurechenbar .b false false .ja = .nein := by decide
 
 example : verhaltenZurechenbar .b false true .nein = .nein := (besuch_nur_b_und_c .b .nein).mpr (Or.inl rfl)
 
@@ -327,7 +332,7 @@ def beiDienstpachtAngeordnet (dienstverhaeltnisDauert pachtBeendet : Bool) (b : 
   | .aufwendungen16 => if pachtBeendet then .ja else .offen
   | _ => .offen
 
-/-- Angeordnet wird die Anwendung nie verneint: § 17 schließt nach seinem Wortlaut nichts ausdrücklich aus. -/
+/-- Angeordnet wird die Anwendung nie verneint: § 17 schließt nach seinem Wortlaut nichts ausdrücklich aus. (Ausgewiesen: entfaltet die Definition.) -/
 theorem dienstpacht_nie_nein (d p : Bool) (b : Bestimmung) : beiDienstpachtAngeordnet d p b ≠ .nein := by
   cases b <;> cases d <;> cases p <;> simp [beiDienstpachtAngeordnet]
 

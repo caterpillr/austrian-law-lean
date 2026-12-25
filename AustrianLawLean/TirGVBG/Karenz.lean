@@ -117,15 +117,18 @@ def beginnZulaessig (ansuchen beginn : Datum) (besondereGruende : Wertung) : Wer
 
 /-- § 85 Abs 1: Vereinbarung zulässig? `dienstMonate`: ununterbrochene Dauer; `dauerMonate`: vereinbarte Dauer;
 `letzterAntritt`: Antritt des letzten Bildungskarenzurlaubs; `zusammenhang`: lit b; `interessen`: es stehen wichtige dienstliche
-Interessen entgegen (lit c). `none` vor dem 1. September 2026. -/
+Interessen entgegen (lit c). `none` vor dem 1. September 2026. Am vierten Jahrestag des Antritts `offen`: Ob „nach dem
+Ablauf von vier Jahren“ diesen Tag noch ausschließt (§ 902 Abs 2 ABGB), entscheidet das Modell nicht. -/
 def bildungskarenz (beginn : Datum) (dienstMonate dauerMonate : Nat) (letzterAntritt : Option Datum)
     (zusammenhang interessen : Wertung) : Option Wertung :=
   if Datum.lt beginn ⟨2026, 9, 1⟩ then none
-  else some (Wertung.und (Wertung.ofBool (decide (12 ≤ dienstMonate) && decide (3 ≤ dauerMonate) && decide (dauerMonate ≤ 12)
-      && (match letzterAntritt with
-        | none => true
-        | some a => Datum.le (Datum.plusJahre a 4) beginn)))
-    (Wertung.und zusammenhang (Wertung.nicht interessen)))
+  else some (Wertung.und (Wertung.ofBool (decide (12 ≤ dienstMonate) && decide (3 ≤ dauerMonate) && decide (dauerMonate ≤ 12)))
+    (Wertung.und (match letzterAntritt with
+        | none => .ja
+        | some a =>
+          if Datum.lt beginn (Datum.plusJahre a 4) then .nein
+          else if Datum.lt (Datum.plusJahre a 4) beginn then .ja else .offen)
+      (Wertung.und zusammenhang (Wertung.nicht interessen))))
 
 /-- § 85 Abs 5: Mögliche Monate Bildungsteilzeit nach `verbraucht` Monaten Bildungskarenz als (mindestens, höchstens).
 `restMonate`: verbleibende Monate der vierjährigen Frist des Abs 1. Der Wechsel ist einmalig und braucht eine Vereinbarung.
@@ -153,8 +156,7 @@ inductive Anrechnungsart where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 86: Für die Vorrückung wirksame Tage, hier in halben Tagen (Abs 3: Hälfte). `schonAngerechnet`: bereits berücksichtigte
-Tage früherer Karenzen derselben Gruppe (Abs 5); Jahre mit 365 Tagen (**Annahme**, das Gesetz sagt Jahre). `schonAngerechnet` (Abs 5): alle berücksichtigten Zeiten
+/-- § 86: Für die Vorrückung wirksame Tage, hier in halben Tagen (Abs 3: Hälfte). Jahre mit 365 Tagen (**Annahme**, das Gesetz sagt Jahre). `schonAngerechnet` (Abs 5): alle berücksichtigten Zeiten
 früherer Karenzurlaube, außer solchen, die kraft Gesetzes eintraten oder auf die ein Rechtsanspruch bestand.
 `none` vor dem 1. Jänner 2021. -/
 def vorrueckungHalbeTage (stichtag : Datum) (art : Anrechnungsart) (tage schonAngerechnet : Nat) : Option Nat :=
@@ -169,11 +171,11 @@ def vorrueckungHalbeTage (stichtag : Datum) (art : Anrechnungsart) (tage schonAn
 
 /-! ## § 87: Arbeitsplatz -/
 
-/-- § 87 Abs 1: Abberufung vom Arbeitsplatz. `monate`: Dauer dieser Karenz, `vorherMonate`: Karenzzeiten der letzten zwölf
-Monate vor Antritt (zusammenzuzählen). Beide in angefangenen Monaten: sechs Monate und ein Tag sind 7. `anderes`: gesetzlich ist anderes bestimmt. `none` vor dem 1. Jänner 2021. -/
-def abberufung (stichtag : Datum) (monate vorherMonate : Nat) (anderes : Bool) : Option Bool :=
+/-- § 87 Abs 1: Abberufung vom Arbeitsplatz. `gesamtMonate`: Dauer dieser Karenz und der Karenzzeiten der letzten zwölf
+Monate vor Antritt, erst zusammengezählt und dann in angefangenen Monaten (sechs Monate und ein Tag sind 7). `anderes`: gesetzlich ist anderes bestimmt. `none` vor dem 1. Jänner 2021. -/
+def abberufung (stichtag : Datum) (gesamtMonate : Nat) (anderes : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2021, 1, 1⟩ then none
-  else some (decide (6 < monate + vorherMonate) && !anderes)
+  else some (decide (6 < gesamtMonate) && !anderes)
 
 /-! ## Sätze -/
 
@@ -202,7 +204,8 @@ example : beginnZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ .nein = .ja ∧ beg
 theorem bildungskarenz_grenzen :
     bildungskarenz ⟨2026, 9, 1⟩ 12 3 none .ja .nein = some .ja ∧ bildungskarenz ⟨2026, 9, 1⟩ 11 3 none .ja .nein = some .nein ∧
       bildungskarenz ⟨2026, 9, 1⟩ 12 2 none .ja .nein = some .nein ∧ bildungskarenz ⟨2026, 9, 1⟩ 12 13 none .ja .nein = some .nein ∧
-      bildungskarenz ⟨2026, 9, 1⟩ 60 6 (some ⟨2022, 9, 1⟩) .ja .nein = some .ja ∧
+      bildungskarenz ⟨2026, 9, 1⟩ 60 6 (some ⟨2022, 8, 31⟩) .ja .nein = some .ja ∧
+      bildungskarenz ⟨2026, 9, 1⟩ 60 6 (some ⟨2022, 9, 1⟩) .ja .nein = some .offen ∧
       bildungskarenz ⟨2026, 9, 1⟩ 60 6 (some ⟨2022, 9, 2⟩) .ja .nein = some .nein ∧
       bildungskarenz ⟨2026, 8, 31⟩ 60 6 none .ja .nein = none := by decide
 
@@ -232,7 +235,7 @@ example : vorrueckungHalbeTage ⟨2026, 1, 1⟩ .kindOderPflege 365 0 = some 365
     vorrueckungHalbeTage ⟨2026, 1, 1⟩ .zwischenstaatlich 100 3600 = some 100 ∧
     vorrueckungHalbeTage ⟨2026, 1, 1⟩ .sonst 100 0 = some 0 := by decide
 
-example : abberufung ⟨2026, 1, 1⟩ 6 0 false = some false ∧ abberufung ⟨2026, 1, 1⟩ 7 0 false = some true ∧
-    abberufung ⟨2026, 1, 1⟩ 4 3 false = some true ∧ abberufung ⟨2026, 1, 1⟩ 7 0 true = some false := by decide
+example : abberufung ⟨2026, 1, 1⟩ 6 false = some false ∧ abberufung ⟨2026, 1, 1⟩ 7 false = some true ∧
+    abberufung ⟨2026, 1, 1⟩ 7 true = some false := by decide
 
 end AustrianLawLean.TirGVBG.Karenz

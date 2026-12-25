@@ -44,13 +44,13 @@ modellierten Sätze der §§ 69, 96, 97 und 97a wurde nicht gefunden.
 
 ## Geltungsbeginn
 
-§§ 69 und 97 rechnen ab 1. Jänner 2012, § 96 ab 1. September 2026, § 97a ab 1. Jänner 2014. Bei § 69 ist die
+§§ 69 und 97 gelten im Modell ab 1. Jänner 2012 (die §-97-Funktionen nehmen kein Datum), § 96 ab 1. September 2026, § 97a ab 1. Jänner 2014. Bei § 69 ist die
 COVID-Fristenhemmung (Ansprüche, die vor dem 1. Mai 2020 entstanden sind) nicht modelliert; `rechtzeitigGeltend` gibt
-dort `offen`.
+dort nach drei Jahren `offen`.
 
 ## Befunde
 
-* **Der Ersatz sinkt linear und ist nach fünf Jahren null (`ersatz_faellt`):** Sechzig volle Monate tilgen die Kosten.
+* **Der Ersatz steigt mit der Dienstzeit nicht und ist nach fünf Jahren null (`ersatz_faellt`):** Sechzig volle Monate tilgen die Kosten.
 * **Das Verbot trifft nur über der Entgeltschwelle (`verbot_nur_ueber_schwelle`):** Bis zum Siebzehnfachen der täglichen
   Höchstbeitragsgrundlage gilt es nicht.
 
@@ -152,18 +152,19 @@ def konventionalstrafe (letztesMonatsentgeltCent : Nat) : Nat := 3 * letztesMona
 
 /-- § 69 Abs 1 und 2: Ist die Geltendmachung am Tag `tag` rechtzeitig, wenn der Anspruch am Tag `entstehung` entstand (bei
 der Rückforderung: Tag der Entrichtung)? Drei Jahre; ein Ende am freien Tag ist offen (`inFristVerschiebungOffen`).
-Vor dem 1. Mai 2020 entstandene Ansprüche: `offen` (COVID-Hemmung). `hemmung`: eine Hemmung oder Unterbrechung nach Abs 4
+Vor dem 1. Mai 2020 entstandene Ansprüche: innerhalb der drei Jahre `ja`, danach `offen` (COVID-Hemmung). `hemmung`: eine Hemmung oder Unterbrechung nach Abs 4
 kommt in Betracht; dann wird aus `nein` ein `offen`. `none` vor dem 1. Jänner 2012. -/
 def rechtzeitigGeltend (entstehung tag : Datum) (hemmung : Bool) : Option Wertung :=
   if Datum.lt entstehung ⟨2012, 1, 1⟩ then none
-  else if Datum.lt entstehung ⟨2020, 5, 1⟩ then some .offen
+  else if Datum.lt entstehung ⟨2020, 5, 1⟩ then
+    some (if Datum.le tag (Datum.plusJahre entstehung 3) then .ja else .offen)
   else
     let r := inFristVerschiebungOffen (argKalender .offen) (Datum.plusJahre entstehung 3) tag
     some (if hemmung ∧ r = .nein then .offen else r)
 
 /-! ## Sätze -/
 
-/-- § 97 Abs 2: Jeder volle Monat mehr senkt den Ersatz nie, und nach sechzig Monaten ist er null. -/
+/-- § 97 Abs 2: Jeder volle Monat mehr erhöht den Ersatz nie, und nach sechzig Monaten ist er null. -/
 theorem ersatz_faellt (e : Ende) (g : Bool) (k m n : Nat) (h : m ≤ n) :
     ersatzSechzigstel e g k n false ≤ ersatzSechzigstel e g k m false ∧ ersatzSechzigstel e g k (60 + m) false = 0 := by
   unfold ersatzSechzigstel
@@ -237,7 +238,8 @@ example : rechtzeitigGeltend ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ false = some .ja 
 
 example : rechtzeitigGeltend ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ false = some .nein ∧
     rechtzeitigGeltend ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ true = some .offen ∧
-    rechtzeitigGeltend ⟨2020, 4, 30⟩ ⟨2023, 1, 1⟩ false = some .offen ∧
+    rechtzeitigGeltend ⟨2020, 4, 30⟩ ⟨2023, 1, 1⟩ false = some .ja ∧
+    rechtzeitigGeltend ⟨2020, 4, 30⟩ ⟨2023, 5, 2⟩ false = some .offen ∧
     rechtzeitigGeltend ⟨2011, 12, 31⟩ ⟨2012, 1, 1⟩ false = none := by decide
 
 end AustrianLawLean.TirGVBG.Ausscheiden

@@ -262,7 +262,7 @@ theorem rueckforderung_fristen_vergleich :
 def abrechnungRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (abgerechnetAm : Datum) : Wertung :=
   (r.ende k (Datum.toTag ⟨jahr + 1, 6, 30⟩)).rechtzeitig abgerechnetAm.toTag
 
-/-- Art IX Z 10 BGBl. I Nr. 147/1999: „§ 11a Kleingartengesetz gilt nur für Abrechnungsperioden, die nach dem 31. Dezember 1999
+/-- Art IX Z 10 BGBl. I Nr. 147/1999 (`NOR12161797`): „§ 11a Kleingartengesetz gilt nur für Abrechnungsperioden, die nach dem 31. Dezember 1999
     beginnen.“ Die Periode ist das Kalenderjahr (§ 11a Abs 1 Satz 1, **Lesart**). Für frühere Jahre gibt es `none`: Nach § 11a ist
     dann nicht zu fragen, ob rechtzeitig abgerechnet wurde.
     @key 10011324/art9/z10 -/

@@ -70,6 +70,7 @@ nicht); `normaldienstplan` gibt davor `none`.
 
 ## Nicht modelliert
 
+* Teilzeit beim Normaldienstplan (§§ 32 ff).
 * § 22 Abs 1, 3, 4, 5 (Gleitzeit, Schichtdienst, Ersatzruhe), Abs 6 (verlängerter Dienstplan), Abs 7 (Ärzte: Monatsdienstzeit).
 * § 23 Abs 5 (außergewöhnliche Ereignisse; in `tagesdienstzeit` als Wertung `notfall`).
 * § 24 Satz 3 (Pflegeheime: Verlängerung einer Ruhezeit innerhalb von zehn Kalendertagen statt der Pause).
@@ -132,13 +133,16 @@ def wochendienstzeit (kreis : Personenkreis) (summe wochen : Nat) (zustimmung : 
   if !grenzenGelten kreis then none else some (decide (summe ≤ 2880 * wochen) || zustimmung)
 
 /-- § 22 Abs 2: Normaldienstplan, 17 Wochen mit ihren Dienstminuten; der Durchschnitt muss genau 40 Stunden sein.
+**Annahme**: vollbeschäftigt (Teilzeit nach §§ 32 ff ist nicht erfasst).
 `none` vor dem 1. Jänner 2025 oder wenn die Liste nicht 17 Wochen hat. -/
 def normaldienstplan (stichtag : Datum) (wochen : List Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2025, 1, 1⟩ then none
   else if wochen.length = 17 then some (wochen.sum == 17 * 2400) else none
 
 /-- § 24: Genügen die Pausen (Liste der Pausen in Minuten)? `interesse`: im Interesse der Bediensteten gelegen oder
-dienstlich notwendig, nur für die geteilte Pause. Bis 360 Minuten ist keine Pause vorgeschrieben. -/
+dienstlich notwendig, nur für die geteilte Pause. Bis 360 Minuten ist keine Pause vorgeschrieben.
+`nein` meint die Grundregel der Sätze 1 und 2; in Pflegeheimen kann statt der Pause eine Ruhezeit verlängert werden (Satz 3,
+nicht modelliert). -/
 def pausenGenuegen (kreis : Personenkreis) (dauer : Nat) (pausen : List Nat) (interesse : Wertung) : Option Wertung :=
   if !grenzenGelten kreis then none
   else some (if dauer ≤ 360 then .ja
