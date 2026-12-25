@@ -25,7 +25,7 @@ open TSchischG.Pflichten AustrianLawLean.Grundlagen.Fristende in
 /-- **Frage:** Ein Schischulinhaber hatte am 1. Jänner 2027 Schilehrer beschäftigt und meldet sie erst am Montag, 1. Februar 2027. Ist das zu
     spät? **Antwort:** Nein (Lesart). Die Frist endet am 31. Jänner, einem Sonntag; das Modell verschiebt auf den nächsten Werktag (Art 5
     EuFrÜb). Das Landesgesetz sagt zum Wochenende nichts. Am 2. Februar wäre es zu spät. -/
-theorem frage_jahresmeldung :
+theorem frage_jahresmeldung_tirol_pflichten :
     meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 1⟩ = some .ja ∧
     meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 2⟩ = some .nein := by decide +kernel
 
@@ -40,7 +40,7 @@ open TSchischG.Strafen in
     strafbar? **Antwort:** Nein, soweit es um § 9 Abs 6 geht: Der Katalog nennt für Lehrkräfte nur § 9 Abs 3 und 5. Bei einem Unfall im Rahmen
     der Schischule verlangt aber § 9 Abs 5 lit c selbst Erste Hilfe, und diese Verletzung ist bewehrt. Andere Gesetze (etwa das
     Strafgesetzbuch) prüft das Modell nicht. -/
-theorem frage_lawine :
+theorem frage_lawine_tirol_pflichten :
     ahndung .lehrkraft .p9a6 = .nichtImKatalog ∧ ahndung .lehrkraft .p9a5 = .strafbar .f := ⟨rfl, rfl⟩
 
 open TSchischG.Strafen in

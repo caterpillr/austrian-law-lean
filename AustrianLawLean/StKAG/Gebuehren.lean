@@ -171,7 +171,7 @@ theorem teilzahlungsansuchen_kein_einspruch (z : Datum) (h : Datum.lt z inKraft 
     (hr : e.nurAufschubOderRaten = true) (r : Option Regel) (k : Fristkalender) : wirksamerEinspruch z e r k = .nein := by
   simp [wirksamerEinspruch, h, hr]
 
-theorem einspruch_grenze :
+theorem einspruch_grenze_stmk :
     wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 18⟩, true, true, true, false⟩ none argKalender = .ja ∧
       wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 19⟩, true, true, true, false⟩ none argKalender = .nein ∧
       wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 11⟩, false, true, true, false⟩ none argKalender = .nein ∧
@@ -200,7 +200,7 @@ def wirkung (einspruch : Wertung) (gegenueberDritten : Bool) : Wirkung :=
 
 theorem dritte_nicht_gebunden (w : Wertung) : wirkung w true = .keineGegenueberDritten := rfl
 
-theorem wirkung_faelle :
+theorem wirkung_faelle_stmk :
     wirkung .nein false = .endgueltig ∧ wirkung .ja false = .einspruchErhoben ∧ wirkung .offen false = .offen := by decide
 
 /-! ## Zuständigkeit der Bezirksverwaltungsbehörde (VwGH Ra 2017/11/0151) -/
@@ -213,7 +213,7 @@ def behoerdeZustaendig (zugestellt : Bool) (einspruch : Wertung) (vollRechnungGe
 
 theorem ohne_zustellung_keine_behoerde (e : Wertung) (v w : Bool) : behoerdeZustaendig false e v w = .nein := rfl
 
-theorem behoerde_faelle :
+theorem behoerde_faelle_stmk :
     behoerdeZustaendig true .ja false true = .ja ∧ behoerdeZustaendig true .ja true true = .nein ∧
       behoerdeZustaendig true .ja false false = .nein ∧ behoerdeZustaendig true .nein false true = .nein := by decide
 

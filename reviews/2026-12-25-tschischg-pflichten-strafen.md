@@ -97,7 +97,7 @@ Vorschlag: am verschobenen Tag `offen`, oder den Rahmen als Parameter und den Un
 * `Sparte.lean`, Rechtsprechung: „keine Entscheidung zu § 5 Abs 6a, 6b, 9, 10 oder § 56d gefunden“. Die Suche nach
   ‚Spartenschischule‘ liefert LVwG Tirol LVwG-2014/18/0002-1 (20. 5. 2014, ältere Fassung): Versagung einer Langlauf-Bewilligung,
   unter anderem nach § 5 Abs 6b und 9. Sie widerspricht dem Modell nicht; den Satz berichtigen.
-* `frage_lawine`: Die Antwort beginnt mit „Nein“; ist der Lawinenunfall ein „Unfall im Rahmen der Schischule“, ist fehlende
+* `frage_lawine_tirol_pflichten`: Die Antwort beginnt mit „Nein“; ist der Lawinenunfall ein „Unfall im Rahmen der Schischule“, ist fehlende
   Erste Hilfe nach § 9 Abs 5 lit c und damit lit f strafbar. „eigene Gäste“ steht nicht im Text. Vorschlag: „Nicht wegen § 9
   Abs 6 allein“.
 * `frage_langlaufschule`: Bei Prüfungen, die mehr als fünf Jahre zurückliegen, ist auch die Fortbildungsbestätigung nötig.

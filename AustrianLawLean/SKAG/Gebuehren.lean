@@ -43,7 +43,7 @@ kein Beweis, dass es keine gibt.
 
 * **Ein Zuschuss genügt (`teilweise_nicht_selbst`):** Schon wenn der SAGES, ein Sozialversicherungsträger oder eine Körperschaft
   öffentlichen Rechtes ‚teilweise‘ aufkommt, greift die Zahlungspflicht nach § 65 Abs 1 nicht; § 65 sagt dann nichts über den Rest.
-* **Verzugszinsen erst nach sechs Wochen, und nur als Befugnis (`verzugszinsen_grenze`):** Salzburg sagt ‚können‘, die Steiermark
+* **Verzugszinsen erst nach sechs Wochen, und nur als Befugnis (`verzugszinsen_grenze_sbg`):** Salzburg sagt ‚können‘, die Steiermark
   in § 85 Abs 1 StKAG ‚sind zu verrechnen‘ (siehe `StKAG/Gebuehren.lean`).
 
 **Annahmen (Lesarten):** (1) Die zwei Wochen laufen ab dem Tag der Übermittlung; der Tag selbst zählt nicht (§ 902 Abs 1 ABGB).
@@ -68,7 +68,7 @@ Teilbeträge in berücksichtigungswürdigen Fällen (§ 66 Abs 2), die Geltendma
 @nicht-modelliert 20000045/p67/abs5: Stellung der Rechnung hinsichtlich des Arzthonorars.
 -/
 
--- Modultabelle: §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze`
+-- Modultabelle: §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze_sbg`
 
 namespace AustrianLawLean.SKAG.Gebuehren
 
@@ -158,7 +158,7 @@ theorem bezahlt_wochenende :
 def verzugszinsenZulaessig (faellig tag : Datum) : Wertung :=
   if Datum.lt faellig ⟨2005, 1, 1⟩ then .offen else .ofBool (Datum.lt (Datum.plusTage faellig 42) tag)
 
-theorem verzugszinsen_grenze :
+theorem verzugszinsen_grenze_sbg :
     verzugszinsenZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = .nein ∧
       verzugszinsenZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja ∧
       verzugszinsenZulaessig ⟨2004, 3, 2⟩ ⟨2026, 4, 14⟩ = .offen := by

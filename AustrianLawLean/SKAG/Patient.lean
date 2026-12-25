@@ -253,7 +253,7 @@ def vorzeitig (stichtag : Datum) (eingewiesen : Bool) : Vorzeitig :=
   if Datum.lt stichtag ⟨2011, 6, 1⟩ then .offen
   else if eingewiesen then .unzulaessig else .mitNiederschrift
 
-theorem vorzeitig_faelle :
+theorem vorzeitig_faelle_sbg :
     vorzeitig ⟨2026, 1, 7⟩ true = .unzulaessig ∧ vorzeitig ⟨2026, 1, 7⟩ false = .mitNiederschrift ∧
       vorzeitig ⟨2010, 1, 7⟩ false = .offen := by
   decide +kernel
@@ -293,7 +293,7 @@ theorem ohne_zustimmung_nicht (s : Datum) (h : Datum.lt s ⟨2011, 1, 1⟩ = fal
     obduktion s true false .nein false false = .darfNicht := by
   simp [obduktion, obduktionRegel, h]
 
-theorem obduktion_faelle :
+theorem obduktion_faelle_sbg :
     obduktion ⟨2026, 1, 7⟩ true true .nein false false = .muss ∧
       obduktion ⟨2026, 1, 7⟩ true false .ja false false = .muss ∧
       obduktion ⟨2026, 1, 7⟩ true false .nein true false = .darf ∧

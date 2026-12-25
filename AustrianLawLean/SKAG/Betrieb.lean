@@ -120,7 +120,7 @@ theorem aufnahmepflicht_sozialversichert :
       aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .nein, true, .nein⟩ = .darf := by
   decide +kernel
 
-theorem aufnahme_faelle :
+theorem aufnahme_faelle_sbg :
     aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, false, .nein, true, .nein⟩ = .darfNicht ∧
       aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, false, .nein⟩ = .darf ∧
       aufnahme ⟨2026, 1, 7⟩ true ⟨.offen, false, .nein, true, .nein⟩ = .offen ∧
@@ -156,7 +156,7 @@ def strafrahmen (tattag : Datum) (ohneBewilligung strengerBedroht : Bool) : Stra
 /-- Die Subsidiarität steht nur in Abs 2: beim Errichten oder Betreiben entgegen dem Gesetz bleibt der Rahmen des Abs 1. -/
 theorem abs1_ohne_subsidiaritaet (t : Datum) (s s' : Bool) : strafrahmen t true s = strafrahmen t true s' := rfl
 
-theorem strafrahmen_faelle :
+theorem strafrahmen_faelle_sbg :
     strafrahmen ⟨2026, 1, 7⟩ true false = .rahmen ⟨7300, 6⟩ ∧
       strafrahmen ⟨2026, 1, 7⟩ false false = .rahmen ⟨2200, 2⟩ ∧
       strafrahmen ⟨2026, 1, 7⟩ false true = .verdraengt ∧

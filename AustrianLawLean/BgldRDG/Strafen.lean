@@ -40,7 +40,7 @@ und in den Entscheidungstexten. Keine Entscheidung zu § 20 Bgld. RettungsG 2024
 
 ## Befunde
 
-* **Gerichtlich strafbar geht vor** (`gericht_geht_vor`): Ist die Tat nach dem Inkrafttreten gerichtlich strafbar, gibt es keine
+* **Gerichtlich strafbar geht vor** (`gericht_geht_vor_bgld_rettung`): Ist die Tat nach dem Inkrafttreten gerichtlich strafbar, gibt es keine
   Verwaltungsübertretung dieses Gesetzes; § 20 Abs 2 sagt „sofern …“.
 * **Die Strafobergrenze ist für alle fünf Tatbestände dieselbe**: 2 200 Euro, das Gesetz unterscheidet nicht (`hoechststrafe`).
 
@@ -59,7 +59,7 @@ und in den Entscheidungstexten. Keine Entscheidung zu § 20 Bgld. RettungsG 2024
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 20 Bgld. RettungsG 2024 (Verwaltungsübertretungen, Höchstbetrag 2 200 Euro, Vorrang gerichtlicher Strafbarkeit, Geltungsbeginn 1. 7. 2024) | `gericht_geht_vor`, `nichtGeregelt_vor_inkrafttreten`
+-- Modultabelle: § 20 Bgld. RettungsG 2024 (Verwaltungsübertretungen, Höchstbetrag 2 200 Euro, Vorrang gerichtlicher Strafbarkeit, Geltungsbeginn 1. 7. 2024) | `gericht_geht_vor_bgld_rettung`, `nichtGeregelt_vor_inkrafttreten`
 
 namespace AustrianLawLean.BgldRDG.Strafen
 
@@ -125,7 +125,7 @@ def Tat.ergebnis (t : Tat) : Ergebnis :=
 
 /-- Gerichtlich strafbar geht vor: Ist die Tat nach dem Inkrafttreten gerichtlich strafbar, gibt es keine Verwaltungsübertretung
     dieses Gesetzes. -/
-theorem gericht_geht_vor (t : Tat) (h : t.gerichtlichStrafbar = .ja) (hd : Datum.lt t.tatdatum inkrafttreten = false) :
+theorem gericht_geht_vor_bgld_rettung (t : Tat) (h : t.gerichtlichStrafbar = .ja) (hd : Datum.lt t.tatdatum inkrafttreten = false) :
     ∀ h', t.ergebnis ≠ .verwaltungsuebertretung h' := by
   intro h' hEq
   unfold Tat.ergebnis at hEq

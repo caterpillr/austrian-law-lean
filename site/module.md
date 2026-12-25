@@ -738,7 +738,7 @@
 | [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar` |
 | [`BgldLSG/Hundehaltung.lean`](AustrianLawLean/BgldLSG/Hundehaltung.lean) | §§ 16, 19, 26 Bgld. Landessicherheitsgesetz | `bgld_keine_allgemeine_leinenpflicht` |
 | [`BgldRDG/Kosten.lean`](AustrianLawLean/BgldRDG/Kosten.lean) | § 13 Bgld. RettungsG 2024 (Kostenersatz beim Begünstigten, besondere Regelungen gehen vor, Geltungsbeginn 1. 7. 2024) | `kein_nutzen_nicht_nein`, `besondere_regel_vorrang`, `ergebnisAm` |
-| [`BgldRDG/Strafen.lean`](AustrianLawLean/BgldRDG/Strafen.lean) | § 20 Bgld. RettungsG 2024 (Verwaltungsübertretungen, Höchstbetrag 2 200 Euro, Vorrang gerichtlicher Strafbarkeit, Geltungsbeginn 1. 7. 2024) | `gericht_geht_vor`, `nichtGeregelt_vor_inkrafttreten` |
+| [`BgldRDG/Strafen.lean`](AustrianLawLean/BgldRDG/Strafen.lean) | § 20 Bgld. RettungsG 2024 (Verwaltungsübertretungen, Höchstbetrag 2 200 Euro, Vorrang gerichtlicher Strafbarkeit, Geltungsbeginn 1. 7. 2024) | `gericht_geht_vor_bgld_rettung`, `nichtGeregelt_vor_inkrafttreten` |
 | [`BgldSHG/Ansprueche.lean`](AustrianLawLean/BgldSHG/Ansprueche.lean) | §§ 8, 20, 23, 24, 26, 47 Bgld. SHG 2024 (Kostenbeitrag, Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) | `uebergang_hoechstens_sechs_monate` |
 | [`BgldSHG/Ersatz.lean`](AustrianLawLean/BgldSHG/Ersatz.lean) | §§ 22, 23 Bgld. SHG 2024 (Ersatz durch Hilfeempfangende, Erben und Dritte, Fristen) | `dreijahresfrist_grenze`, `erbenfrist_grenze`, `erbe_frist_laenger`, `kind_ausgenommen_nur_im_pflegebereich` |
 | [`BgldStrG/Bauabstand.lean`](AustrianLawLean/BgldStrG/Bauabstand.lean) | § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `bgld_pflicht_ja_gdw`, `bgld_pflicht_nein_gdw`, `bgld_zone_15m` |
@@ -3152,7 +3152,7 @@
 | [`SHGG/Hoechstsaetze.lean`](AustrianLawLean/SHGG/Hoechstsaetze.lean) | § 5 SH-GG (Höchstsätze, Deckel 175 %) | `drei_erwachsene_ueber_deckel`, `gedeckelt_le_grenze`, `erwachsene_mono` |
 | [`SJG/Aufenthalt.lean`](AustrianLawLean/SJG/Aufenthalt.lean) | §§ 25, 26, 33, 40 S.JG (Gasthaus, Übernachten, Veranstaltungen, Strafbarkeit) | `tabak_ab_16_straffrei` |
 | [`SKAG/Betrieb.lean`](AustrianLawLean/SKAG/Betrieb.lean) | §§ 54 und 93 SKAG (Aufnahme, Strafrahmen) | `aufnahmepflicht_sozialversichert` |
-| [`SKAG/Gebuehren.lean`](AustrianLawLean/SKAG/Gebuehren.lean) | §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze` |
+| [`SKAG/Gebuehren.lean`](AustrianLawLean/SKAG/Gebuehren.lean) | §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze_sbg` |
 | [`SKAG/Kostenbeitrag.lean`](AustrianLawLean/SKAG/Kostenbeitrag.lean) | § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll` |
 | [`SKAG/Patient.lean`](AustrianLawLean/SKAG/Patient.lean) | §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt` |
 | [`SMG/Anzeigepflicht.lean`](AustrianLawLean/SMG/Anzeigepflicht.lean) | § 14 SMG (Anzeigepflicht der Gesundheitsbehörde) | `smgOhneVerweigerungKeineAnzeige`, `smgUntersuchungVerweigert`, `smgStellungnahmeStatt`, `smgSubstitutionsmeldungSchuetzt` |

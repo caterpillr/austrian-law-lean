@@ -98,7 +98,7 @@ def erloschen (errichtet stichtag : Datum) (betriebsbewilligt : Option Datum) (j
     | some t => .ofBool (Datum.lt ende t)
     | none => .ofBool (Datum.lt ende stichtag)
 
-theorem erloeschen_grenze :
+theorem erloeschen_grenze_stmk :
     erloschen ⟨2020, 3, 2⟩ ⟨2030, 1, 7⟩ (some ⟨2025, 3, 2⟩) 5 false = .nein ∧
       erloschen ⟨2020, 3, 2⟩ ⟨2030, 1, 7⟩ (some ⟨2025, 3, 3⟩) 5 false = .ja ∧
       erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ none 5 false = .nein ∧
@@ -116,7 +116,7 @@ def erloschenUnterbrechung (zuletzt tag : Datum) (jahre : Nat) (antragAnhaengig 
   if Datum.lt zuletzt inKraft || !(decide (5 ≤ jahre) && decide (jahre ≤ 10)) then .offen
   else if antragAnhaengig then .nein else .ofBool (Datum.lt (Datum.plusJahre zuletzt jahre) tag)
 
-theorem unterbrechung_grenze :
+theorem unterbrechung_grenze_stmk :
     erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ 5 false = .nein ∧
       erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ 5 false = .ja ∧
       erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ 10 false = .nein ∧
@@ -145,7 +145,7 @@ theorem antrag_alt_neu :
       antragRechtzeitig ⟨2025, 1, 8⟩ ⟨2025, 3, 10⟩ argKalender = .nein := by
   decide +kernel
 
-theorem antrag_grenzen :
+theorem antrag_grenzen_stmk :
     antragRechtzeitig ⟨2025, 1, 8⟩ ⟨2025, 4, 8⟩ argKalender = .ja ∧
       antragRechtzeitig ⟨2025, 1, 9⟩ ⟨2025, 4, 8⟩ argKalender = .nein ∧
       antragRechtzeitig ⟨2025, 4, 8⟩ ⟨2025, 4, 8⟩ argKalender = .nein ∧
@@ -163,7 +163,7 @@ theorem antrag_grenzen :
 def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
   if Datum.lt stichtag ⟨2018, 1, 9⟩ then .offen else aufnahmeRegel oeffentlich p
 
-theorem aufnahme_faelle :
+theorem aufnahme_faelle_stmk :
     aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss ∧
       aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .nein, true, .nein⟩ = .darfNicht ∧
       aufnahme ⟨2018, 1, 8⟩ true ⟨.ja, false, .ja, true, .nein⟩ = .offen := by
@@ -177,7 +177,7 @@ theorem aufnahme_faelle :
 def hoechststrafe (tattag : Datum) : Option Nat :=
   if Datum.lt tattag inKraft then none else some 4500
 
-theorem strafe_grenze : hoechststrafe ⟨2012, 12, 6⟩ = none ∧ hoechststrafe ⟨2012, 12, 7⟩ = some 4500 := by
+theorem strafe_grenze_stmk : hoechststrafe ⟨2012, 12, 6⟩ = none ∧ hoechststrafe ⟨2012, 12, 7⟩ = some 4500 := by
   decide +kernel
 
 /-- Vergleich der allgemeinen Rahmen: Salzburg § 93 Abs 2 (2 200 Euro), Steiermark § 115 Abs 2 (4 500 Euro). -/

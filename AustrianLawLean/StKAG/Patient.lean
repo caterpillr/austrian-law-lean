@@ -110,7 +110,7 @@ theorem anordnung_verlaengert (b : Bestandteil) (a anord heute : Datum) (h : Dat
     (ho : Datum.lt anord heute = false) : mindestfristAbgelaufen b a (some anord) heute = .nein := by
   simp [mindestfristAbgelaufen, h, ho]
 
-theorem aufbewahrung_grenze :
+theorem aufbewahrung_grenze_stmk :
     mindestfristAbgelaufen .krankengeschichte ⟨2013, 3, 15⟩ none ⟨2043, 3, 15⟩ = .nein ∧
       mindestfristAbgelaufen .krankengeschichte ⟨2013, 3, 15⟩ none ⟨2043, 3, 16⟩ = .ja ∧
       mindestfristAbgelaufen .ambulant ⟨2013, 3, 15⟩ (some ⟨2025, 1, 7⟩) ⟨2025, 1, 7⟩ = .nein ∧
@@ -175,7 +175,7 @@ theorem entlassung_faelle :
 def vorzeitig (stichtag : Datum) (eingewiesen : Bool) : Vorzeitig :=
   if Datum.lt stichtag inKraft then .offen else if eingewiesen then .unzulaessig else .mitNiederschrift
 
-theorem vorzeitig_faelle :
+theorem vorzeitig_faelle_stmk :
     vorzeitig ⟨2026, 1, 7⟩ true = .unzulaessig ∧ vorzeitig ⟨2026, 1, 7⟩ false = .mitNiederschrift ∧
       vorzeitig ⟨2012, 1, 7⟩ false = .offen := by
   decide +kernel
@@ -190,7 +190,7 @@ def obduktion (stichtag : Datum) (oeffentlich angeordnet : Bool) (interesse : We
   if Datum.lt stichtag inKraft then .offen
   else obduktionRegel oeffentlich angeordnet interesse lebzeitenZugestimmt angehoerigeStimmenZu
 
-theorem obduktion_faelle :
+theorem obduktion_faelle_stmk :
     obduktion ⟨2026, 1, 7⟩ true false .nein false false = .darfNicht ∧
       obduktion ⟨2026, 1, 7⟩ true true .nein false false = .muss ∧
       obduktion ⟨2026, 1, 7⟩ true false .nein false true = .darf ∧

@@ -156,13 +156,13 @@ theorem verordnung_offen (u : Umfang) (n : Nachweise) (stichtag : Datum) (h : n.
 example : befaehigt .alpin { musterLanglauf with verordnung := true } ⟨2026, 12, 1⟩ = .offen := verordnung_offen _ _ _ rfl (by decide)
 
 /-- **Satz (§ 5 Abs 6a, 6b, Grenze beidseitig):** 24 Wochen genügen nicht. -/
-theorem wochen_grenze :
+theorem wochen_grenze_tirol_pflichten :
     befaehigt .langlauf { musterLanglauf with wochen := 24 } ⟨2026, 12, 1⟩ = .nein ∧
     befaehigt .langlauf musterLanglauf ⟨2026, 12, 1⟩ = .ja := by decide
 
 /-- **Satz (§ 5 Abs 6 Satz 2 sinngemäß, Grenze beidseitig, Lesart):** Prüfung am 1. März 2025: Antrag am 1. März 2030 ohne, am 2. März 2030 nur
     mit Fortbildung. -/
-theorem fortbildung_grenze :
+theorem fortbildung_grenze_tirol_pflichten :
     befaehigt .langlauf musterLanglauf ⟨2030, 3, 1⟩ = .ja ∧ befaehigt .langlauf musterLanglauf ⟨2030, 3, 2⟩ = .nein ∧
     befaehigt .langlauf { musterLanglauf with fortbildungBestaetigt := true } ⟨2030, 3, 2⟩ = .ja := by decide
 
