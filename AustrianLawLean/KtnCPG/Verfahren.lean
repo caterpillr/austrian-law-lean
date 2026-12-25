@@ -248,7 +248,7 @@ def fehlendImBescheid (stichtag : Datum) (enthalten : List Bescheidpunkt) : Opti
   if Datum.lt stichtag ⟨2011, 10, 1⟩ then none
   else some (pflichtpunkte.filter (fun p => !enthalten.contains p))
 
-theorem bescheid_beispiele :
+theorem ktncpg_bescheid_beispiele :
     fehlendImBescheid ⟨2026, 3, 1⟩ pflichtpunkte = some [] ∧ fehlendImBescheid ⟨2011, 10, 1⟩ [] = some pflichtpunkte ∧
       fehlendImBescheid ⟨2026, 3, 1⟩ [.hoechstzahl, .wasserUndWaschanlagen, .abfallUndKlosette, .loeschgeraete] =
         some [.gesperrteFlaechen] := by
