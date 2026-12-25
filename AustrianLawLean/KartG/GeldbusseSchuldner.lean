@@ -19,6 +19,7 @@ Wie hoch die Geldbuße sein darf, rechnet `KartG.Geldbusse`.
 Abfrage am 25. Dezember 2026 nach Norm zu §§ 29, 31 und 32 (Justiz, VwGH, VfGH). Zu § 31 gibt es keinen Treffer.
 
 * **OGH RS0134667** (zu § 29 Abs 3): Bei Verstößen vor dem 10. September 2021 ist eine Geldbuße gegen die Muttergesellschaft »jedenfalls dann zulässig, wenn die Muttergesellschaft an der Zuwiderhandlung konkret mitwirkte«.
+* **OGH 16 Ok 4/23h** (dazu im Volltext gelesen, Rz 126 bis 143): § 29 Abs 3 Satz 2 bewirkte »nur eine Klarstellung, nicht eine Änderung der Rechtslage« (Rz 143). Schon aus dem Unternehmensbegriff des EuGH folge, dass die Mutter für ihre Tochter einsteht, »auch ohne ihre persönliche Beteiligung« (Rz 135 und 136). Das ist nebenbei gesagt: Über eine Mutter, die nicht mitgewirkt hat, war nicht zu entscheiden (Rz 138), und der Leitsatz bleibt beim »jedenfalls dann«.
 * **OLG Wien RW0000441** (zu § 143a KartG 1988, nun § 32): Für Ratenzahlungen gilt § 409a StPO. Gerechnet in `StPO.ZahlungsaufschubGeldstrafe`.
 
 **Materialien** (Auslegungshilfe): ErläutRV 951 BlgNR XXVII. GP zu §§ 29 und 31: Mehrere können haften, zu zahlen »ist die Geldbuße nur einmal«.
@@ -37,7 +38,10 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 29, 31 und 32 (Justiz, VwGH, VfGH
 * **§ 29 Abs 3:** Beim damaligen Betreiber und bei den Nachfolgern „ist“ die Geldbuße zu verhängen, bei der Mutter „kann“ sie verhängt werden. `besteht` heißt in beiden Fällen, dass eine Geldbuße gegen sie möglich ist. Die übrigen Voraussetzungen prüft `Geldbusse.pruefe`.
 * **§ 31 Abs 3 und 4** knüpfen an die Geldbuße des Abs 2 an und gelten daher wie dieser nur bei Art. 101 und 102 AEUV.
 * **§ 31 Abs 4:** Zuerst sind die Mitglieder der Gremien heranzuziehen, erst danach die übrigen.
-* **Verstoß über den 10. September 2021 hinweg:** Das Gesetz stellt auf den Tag ab, an dem er begangen wird. Ein Verstoß, der davor begann und danach andauerte, ist nicht gerechnet.
+* **Mutter ohne eigene Mitwirkung, Verstoß vor dem 10. September 2021:** 16 Ok 4/23h spricht stark dafür, dass sie haftet, besonders bei Art. 101 und 102 AEUV. Entschieden ist es nicht, und die Entscheidung gibt auch die Gegenansicht in der Literatur wieder (Rz 127). Das Modell antwortet deshalb `offen`.
+* **Nachfolger, Verstoß vor dem 10. September 2021:** Die Erläuterungen sehen auch darin eine Klarstellung. Eine Entscheidung dazu ist nicht gefunden, daher `offen`.
+* **Verstoß über den 10. September 2021 hinweg:** Das Gesetz stellt auf den Tag ab, an dem er begangen wird. Ein Verstoß, der davor begann und danach andauerte, ist nicht gerechnet. Für ihn darf man in die Funktionen dieses Moduls keinen Tag einsetzen, auch nicht den ersten oder den letzten.
+* **§ 31 Abs 1 und Abs 4 nennen den Markt verschieden:** Für die Höhe zählt der Markt, auf dem sich der Verstoß auswirkte, für die Haftung der übrigen Mitglieder der Markt, auf dem er stattgefunden hat. Das Modell führt beide getrennt.
 
 ## Zeitlicher Bereich
 
@@ -45,6 +49,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 29, 31 und 32 (Justiz, VwGH, VfGH
 
 ## Nicht modelliert
 
+* @nicht-modelliert p32/abs1: Die Geldbuße fällt dem Bund zu und wird wie eine gerichtliche Geldstrafe eingetrieben; das richtet sich nach anderen Gesetzen. Gerechnet ist nur, ob Raten möglich sind (`kartg_geldbusse_raten`).
 * @nicht-modelliert p32/abs2: 1,5 Millionen Euro jährlich für die Bundeswettbewerbsbehörde; das betrifft nur den Bundeshaushalt.
 * Wie sich eine Geldbuße auf mehrere Haftende aufteilt.
 
@@ -112,26 +117,30 @@ theorem kartg_wer_haftet_frueher :
 structure Mitglied where
   /-- Gesamtumsatz im vorausgegangenen Geschäftsjahr in Cent. -/
   umsatzCent : Nat
-  /-- War auf dem Markt tätig, auf dem sich der Verstoß auswirkte. -/
-  aufMarkt : Bool
+  /-- War auf dem Markt tätig, auf dem sich der Verstoß auswirkte (Abs 1). -/
+  aufWirkungsmarkt : Bool
+  /-- War auf dem Markt tätig, auf dem der Verstoß stattgefunden hat (Abs 4). -/
+  aufVerstossmarkt : Bool
   /-- Ein Vertreter gehörte beim Verstoß den Entscheidungsgremien des Verbands an. -/
   imGremium : Bool
   deriving DecidableEq, Repr
 
-/-- § 31 Abs 1 Satz 1: Der Umsatz, nach dem sich der Höchstbetrag für einen Verband richtet. `zusammenhang`: Der Verstoß hängt mit der Tätigkeit der Mitglieder zusammen. `gesetzlicheMitgliedschaft`: zum Beispiel eine Kammer; bei Verstößen bis 9. September 2021 zählte dann nur der eigene Umsatz.
+/-- § 31 Abs 1 Satz 1: Der Umsatz, nach dem sich der Höchstbetrag für einen Verband richtet. `zusammenhang`: Der Verstoß hängt mit der Tätigkeit der Mitglieder zusammen. `gesetzlicheMitgliedschaft`: zum Beispiel eine Kammer; bei Verstößen bis 9. September 2021 zählte dann nur der eigene Umsatz. `none`: Der Verstoß liegt vor dem Inkrafttreten des Gesetzes.
     * @key p31/abs1/satz1 -/
-def verbandUmsatz (z : Zuwiderhandlung) (verstoss : KalenderTag) (zusammenhang gesetzlicheMitgliedschaft : Bool) (eigenCent : Nat) (ms : List Mitglied) : Nat :=
+def verbandUmsatz (z : Zuwiderhandlung) (verstoss : KalenderTag) (zusammenhang gesetzlicheMitgliedschaft : Bool) (eigenCent : Nat) (ms : List Mitglied) : Option Nat :=
+  if verstoss.val.lt (kt 2006 1 1).val then none else
   let ausgenommen := gesetzlicheMitgliedschaft && verstoss.val.lt (kt 2021 9 10).val
-  if rahmen z = .zehnProzent && zusammenhang && !ausgenommen then ((ms.filter (·.aufMarkt)).map (·.umsatzCent)).sum else eigenCent
+  some (if rahmen z = .zehnProzent && zusammenhang && !ausgenommen then ((ms.filter (·.aufWirkungsmarkt)).map (·.umsatzCent)).sum else eigenCent)
 
 /-- Drei Mitglieder setzen 10, 20 und 70 Millionen Euro um; das dritte ist auf dem betroffenen Markt nicht tätig, das erste war im Vorstand des Verbands. -/
-def mitglieder : List Mitglied := [⟨1000000000, true, true⟩, ⟨2000000000, true, false⟩, ⟨7000000000, false, false⟩]
+def mitglieder : List Mitglied := [⟨1000000000, true, true, true⟩, ⟨2000000000, true, true, false⟩, ⟨7000000000, false, false, false⟩]
 
 /-- Der Verband selbst setzt nur 1 Million Euro um. Wegen einer Preisabsprache droht ihm trotzdem eine Geldbuße bis 3 Millionen, weil die Umsätze der zwei Mitglieder auf dem Markt zählen. Bei falschen Angaben in einer Anmeldung zählt nur der eigene Umsatz. Bei gesetzlicher Mitgliedschaft war das bis 9. September 2021 auch bei Kartellen so. -/
 theorem kartg_verband_umsatz :
-    hoechstbetragCent .kartellverbot (verbandUmsatz .kartellverbot (kt 2026 3 2) true false 100000000 mitglieder) = 300000000 ∧ hoechstbetragCent .kartellverbot (verbandUmsatz .kartellverbot (kt 2026 3 2) false false 100000000 mitglieder) = 10000000 ∧
-    hoechstbetragCent .unrichtigeAnmeldung (verbandUmsatz .unrichtigeAnmeldung (kt 2026 3 2) true false 100000000 mitglieder) = 1000000 ∧
-    verbandUmsatz .kartellverbot (kt 2021 9 9) true true 100000000 mitglieder = 100000000 ∧ verbandUmsatz .kartellverbot (kt 2021 9 10) true true 100000000 mitglieder = 3000000000 ∧ verbandUmsatz .kartellverbot (kt 2021 9 9) true false 100000000 mitglieder = 3000000000 := by
+    (verbandUmsatz .kartellverbot (kt 2026 3 2) true false 100000000 mitglieder).map (hoechstbetragCent .kartellverbot) = some 300000000 ∧ (verbandUmsatz .kartellverbot (kt 2026 3 2) false false 100000000 mitglieder).map (hoechstbetragCent .kartellverbot) = some 10000000 ∧
+    (verbandUmsatz .unrichtigeAnmeldung (kt 2026 3 2) true false 100000000 mitglieder).map (hoechstbetragCent .unrichtigeAnmeldung) = some 1000000 ∧
+    verbandUmsatz .kartellverbot (kt 2021 9 9) true true 100000000 mitglieder = some 100000000 ∧ verbandUmsatz .kartellverbot (kt 2021 9 10) true true 100000000 mitglieder = some 3000000000 ∧ verbandUmsatz .kartellverbot (kt 2021 9 9) true false 100000000 mitglieder = some 3000000000 ∧
+    verbandUmsatz .kartellverbot (kt 2006 1 1) true false 100000000 mitglieder = some 3000000000 ∧ verbandUmsatz .kartellverbot (kt 2005 12 31) true false 100000000 mitglieder = none ∧ verbandUmsatz .kartellverbot (kt 2026 3 2) true false 100000000 [⟨500000000, false, true, false⟩] = some 0 := by
   decide
 
 /-- Wie weit die Eintreibung der Geldbuße beim Verband ist (§ 31 Abs 2 bis 4). -/
@@ -160,15 +169,16 @@ def Stufe.folge (s : Stufe) (m : Mitglied) (verstoss : KalenderTag) (unionsrecht
   if !unionsrecht || verstoss.val.lt (kt 2021 9 10).val then .nichts else match s with
   | .beitraegeNoetig => .beitragVerlangen
   | .beitraegeReichenNicht => if antragAmtspartei && m.imGremium then .zahlungspflicht else .nichts
-  | .gremienReichenNicht => if antragAmtspartei && (m.imGremium || m.aufMarkt) then .zahlungspflicht else .nichts
+  | .gremienReichenNicht => if antragAmtspartei && (m.imGremium || m.aufVerstossmarkt) then .zahlungspflicht else .nichts
 
-/-- Zuerst verlangt der Verband von allen Beiträge. Reicht das nicht, zahlt das Mitglied, das im Vorstand vertreten war, dann auch die anderen Mitglieder auf dem Markt. Wer dort nicht tätig ist und in keinem Gremium saß, wird nicht verpflichtet. Ohne Antrag oder ohne Verstoß gegen EU-Recht gilt das alles nicht. -/
+/-- Zuerst verlangt der Verband von allen Beiträge. Reicht das nicht, zahlt das Mitglied, das im Vorstand vertreten war, dann auch die anderen Mitglieder auf dem Markt. Wer dort nicht tätig ist und in keinem Gremium saß, wird nicht verpflichtet. Es zählt der Markt, auf dem der Verstoß stattgefunden hat, nicht der, auf dem er sich ausgewirkt hat. Ohne Antrag oder ohne Verstoß gegen EU-Recht gilt das alles nicht. -/
 theorem kartg_verband_mitglieder :
     mitglieder.map (fun m => Stufe.beitraegeNoetig.folge m (kt 2026 3 2) true false) = [.beitragVerlangen, .beitragVerlangen, .beitragVerlangen] ∧
     mitglieder.map (fun m => Stufe.beitraegeReichenNicht.folge m (kt 2026 3 2) true true) = [.zahlungspflicht, .nichts, .nichts] ∧
     mitglieder.map (fun m => Stufe.gremienReichenNicht.folge m (kt 2026 3 2) true true) = [.zahlungspflicht, .zahlungspflicht, .nichts] ∧
     mitglieder.map (fun m => Stufe.gremienReichenNicht.folge m (kt 2026 3 2) true false) = [.nichts, .nichts, .nichts] ∧ mitglieder.map (fun m => Stufe.beitraegeReichenNicht.folge m (kt 2026 3 2) true false) = [.nichts, .nichts, .nichts] ∧
-    mitglieder.map (fun m => Stufe.gremienReichenNicht.folge m (kt 2026 3 2) false true) = [.nichts, .nichts, .nichts] ∧ Stufe.beitraegeNoetig.folge ⟨0, true, true⟩ (kt 2021 9 9) true true = .nichts ∧ Stufe.beitraegeNoetig.folge ⟨0, true, true⟩ (kt 2021 9 10) true true = .beitragVerlangen := by
+    mitglieder.map (fun m => Stufe.gremienReichenNicht.folge m (kt 2026 3 2) false true) = [.nichts, .nichts, .nichts] ∧ Stufe.beitraegeNoetig.folge ⟨0, true, true, true⟩ (kt 2021 9 9) true true = .nichts ∧ Stufe.beitraegeNoetig.folge ⟨0, true, true, true⟩ (kt 2021 9 10) true true = .beitragVerlangen ∧
+    Stufe.gremienReichenNicht.folge ⟨1000000000, true, false, false⟩ (kt 2026 3 2) true true = .nichts ∧ Stufe.gremienReichenNicht.folge ⟨1000000000, false, true, false⟩ (kt 2026 3 2) true true = .zahlungspflicht := by
   decide
 
 /-- § 31 Abs 5: Ist der Unternehmer von der Pflicht nach Abs 3 und 4 ausgenommen? Er muss darlegen, dass er den Beschluss nicht umgesetzt hat, und dazu, dass er vom Verstoß nichts wusste oder sich aktiv davon distanziert hat, bevor das Verfahren eingeleitet wurde.
@@ -187,15 +197,14 @@ def Mitglied.hoechstensCent (m : Mitglied) (ausstehendCent : Nat) : Nat := min a
 
 /-- Fehlen noch 2 Millionen Euro, zahlt das Mitglied mit 10 Millionen Umsatz höchstens 1 Million. Fehlt weniger, zahlt es höchstens den Rest. Das Zehnfache der Zahlung liegt nie über dem Umsatz. -/
 theorem kartg_verband_hoechstens_zehn_prozent :
-    (⟨1000000000, true, true⟩ : Mitglied).hoechstensCent 200000000 = 100000000 ∧ (⟨1000000000, true, true⟩ : Mitglied).hoechstensCent 50000000 = 50000000 ∧
+    (⟨1000000000, true, true, true⟩ : Mitglied).hoechstensCent 200000000 = 100000000 ∧ (⟨1000000000, true, true, true⟩ : Mitglied).hoechstensCent 50000000 = 50000000 ∧
     ∀ (m : Mitglied) (a : Nat), 10 * m.hoechstensCent a ≤ m.umsatzCent := by
   refine ⟨by decide, by decide, fun m a => ?_⟩
   simp only [Mitglied.hoechstensCent]; omega
 
 /-! ## Eintreibung (§ 32) -/
 
-/-- § 32 Abs 1: Die Geldbuße wird wie eine gerichtliche Geldstrafe eingetrieben. Nach dem OLG Wien kann das Gericht daher auch Ratenzahlung oder Aufschub bewilligen. Folgt man dieser Ansicht nicht, ist es nicht geregelt.
-    * @key p32/abs1 -/
+/-- § 32 Abs 1: Die Geldbuße wird wie eine gerichtliche Geldstrafe eingetrieben. Nach dem OLG Wien kann das Gericht daher auch Ratenzahlung oder Aufschub bewilligen. Folgt man dieser Ansicht nicht, ist es nicht geregelt. -/
 theorem kartg_geldbusse_raten :
     aufschubAnwendbar .analogieDerOberlandesgerichte .geldbusseNachKartellgesetz = .besteht ∧ aufschubAnwendbar .keine .geldbusseNachKartellgesetz = .nichtGeregelt ∧ aufschubAnwendbar .offen .geldbusseNachKartellgesetz = .offen := by
   decide
