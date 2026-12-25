@@ -8,9 +8,6 @@ Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 10000128, abgerufen am 25. De
 (`LKT12001609`), § 8 (`LKT12001610`), § 9 (`LKT12001611`), § 10 (`LKT40009803`), § 12 (`LKT12001614`),
 § 14 (`LKT12001616`).
 
-**Geltungsbeginn:** wie in `KtnOBG.Bewilligung` (`KtnOBG.Bewilligung.geltungsbeginn`, 1. April 2014). Vor diesem Tag geben alle
-Funktionen `none`; die früheren Fassungen der §§ 5 und 10 sind nicht modelliert.
-
 Zitate:
 * **§ 5 Abs 2 Satz 2:** „In den Fällen des Abs. 1 lit. h hat die Behörde die Ausführung auch dann zu untersagen, wenn dem
   Vorhaben der Flächenwidmungsplan entgegensteht.“
@@ -55,6 +52,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Annahme:** Die Fristen rechnen ohne die Fristunterbrechungen des Frühjahrs 2020 (COVID-19); für Zustellungen oder Anträge aus
 dieser Zeit ist das Ergebnis nicht verlässlich.
+
+## Geltungsbeginn
+
+Wie in `KtnOBG.Bewilligung` (`KtnOBG.Bewilligung.geltungsbeginn`, 1. April 2014, LGBl. Nr. 11/2014). Vor diesem Tag geben alle
+Funktionen mit Stichtag `none`; die früheren Fassungen der §§ 5 und 10 sind nicht modelliert. Gelesen: die
+Übergangsbestimmungen in Anlage 1 (abgelaufene Fiktionen) und Art II LGBl. Nr. 11/2014 (siehe `KtnOBG.Bewilligung`).
 
 ## Rechtsprechung
 
@@ -138,22 +141,22 @@ def erfasst : Massnahme → Bool
 
 /-- § 5 Abs 1: Anzeigepflichtig ist eine erfasste Maßnahme nur, wenn die Verordnung des Gemeinderats sie für diesen Teil des
 Ortsbereiches anzeigepflichtig macht (`verordnet`). `none`: vor `geltungsbeginn`. -/
-def anzeigepflichtig (tag : Datum) (m : Massnahme) (verordnet : Bool) : Option Bool :=
-  geltend tag (erfasst m && verordnet)
+def anzeigepflichtig (stichtag : Datum) (m : Massnahme) (verordnet : Bool) : Option Bool :=
+  geltend stichtag (erfasst m && verordnet)
 
 /-- § 5 Abs 2: Untersagungsgründe im Anzeigeverfahren: die des § 9 Abs 4, bei lit h auch der Widerspruch zum Flächenwidmungsplan.
 `none`: vor `geltungsbeginn`. -/
-def nachVerordnungZuUntersagen (tag : Datum) (m : Massnahme) (stoert verunstaltet abtraeglich widerspruchFlaewi : Wertung) :
+def nachVerordnungZuUntersagen (stichtag : Datum) (m : Massnahme) (stoert verunstaltet abtraeglich widerspruchFlaewi : Wertung) :
     Option Wertung :=
-  geltend tag <|
+  geltend stichtag <|
     let ortsbild := Wertung.oder stoert (Wertung.oder verunstaltet abtraeglich)
     match m with
     | .ablagerungsplatz => Wertung.oder ortsbild widerspruchFlaewi
     | _ => ortsbild
 
 /-- **§ 5 Abs 2 Satz 2 nur bei lit h:** Außer beim Lagerplatz ändert der Flächenwidmungsplan an der Untersagung nichts. -/
-theorem flaechenwidmung_nur_bei_lagerplatz (tag : Datum) (m : Massnahme) (s v a f g : Wertung) (h : m ≠ .ablagerungsplatz) :
-    nachVerordnungZuUntersagen tag m s v a f = nachVerordnungZuUntersagen tag m s v a g := by
+theorem flaechenwidmung_nur_bei_lagerplatz (stichtag : Datum) (m : Massnahme) (s v a f g : Wertung) (h : m ≠ .ablagerungsplatz) :
+    nachVerordnungZuUntersagen stichtag m s v a f = nachVerordnungZuUntersagen stichtag m s v a g := by
   unfold nachVerordnungZuUntersagen
   congr 1
   cases m <;> first | rfl | exact absurd rfl h
@@ -201,37 +204,37 @@ theorem erstreckt_hoechstens_fuenf_jahre (a b : Datum) (m n : Nat) (s v t : Wert
 
 /-- § 8 Abs 1: Die Bezeichnung entspricht, wenn sie weder stört oder verunstaltet noch die Schaffung erschwert oder verhindert.
 `none`: vor `geltungsbeginn`. -/
-def bezeichnungEntspricht (tag : Datum) (stoert verunstaltet erschwert verhindert : Wertung) : Option Wertung :=
-  geltend tag (Wertung.nicht (Wertung.oder stoert (Wertung.oder verunstaltet (Wertung.oder erschwert verhindert))))
+def bezeichnungEntspricht (stichtag : Datum) (stoert verunstaltet erschwert verhindert : Wertung) : Option Wertung :=
+  geltend stichtag (Wertung.nicht (Wertung.oder stoert (Wertung.oder verunstaltet (Wertung.oder erschwert verhindert))))
 
 /-- § 8 Abs 3: Darf die Behörde Änderungen binnen angemessener Frist auftragen? Nur wenn kein Bescheid nach Abs 2 erlassen
 wurde und die Änderungen im Interesse des Ortsbildschutzes erforderlich sind; mit Bescheid ist die Lage nicht geregelt
 (`offen`, Lesart). `none`: vor `geltungsbeginn`. -/
-def aenderungsauftragZulaessig (tag : Datum) (bescheidNachAbs2 : Bool) (erforderlich : Wertung) : Option Wertung :=
-  geltend tag (if bescheidNachAbs2 then .offen else erforderlich)
+def aenderungsauftragZulaessig (stichtag : Datum) (bescheidNachAbs2 : Bool) (erforderlich : Wertung) : Option Wertung :=
+  geltend stichtag (if bescheidNachAbs2 then .offen else erforderlich)
 
 /-! ## § 9 Abs 3, 6 und 7: Einfriedungen -/
 
 /-- § 9 Abs 2 und 3: Ist die Anzeige vollständig? Sonst Verbesserung nach § 13 Abs 3 AVG, und die Frist des Abs 5 läuft erst ab der
 vollständigen Anzeige. `none`: vor `geltungsbeginn`. -/
-def anzeigeVollstaendig (tag : Datum) (artLageBeschaffenheit hoehe darstellungen : Bool) : Option Bool :=
-  geltend tag (artLageBeschaffenheit && hoehe && darstellungen)
+def anzeigeVollstaendig (stichtag : Datum) (artLageBeschaffenheit hoehe darstellungen : Bool) : Option Bool :=
+  geltend stichtag (artLageBeschaffenheit && hoehe && darstellungen)
 
 /-- § 9 Abs 6: Darf die Feststellung unter der Bedingung einer Höchsthöhe ergehen? Bei lebenden Einfriedungen ja; bei anderen sagt
 die Bestimmung nichts (`offen`). `none`: vor `geltungsbeginn`. -/
-def hoehenbedingungZulaessig (tag : Datum) (lebend : Bool) : Option Wertung :=
-  geltend tag (if lebend then .ja else .offen)
+def hoehenbedingungZulaessig (stichtag : Datum) (lebend : Bool) : Option Wertung :=
+  geltend stichtag (if lebend then .ja else .offen)
 
 /-- § 9 Abs 7: Hat der Bürgermeister eine Höhe festzulegen? Eine nicht lebende Einfriedung grenzt bereits ab, im räumlichen
 Zusammenhang wird eine Hecke angelegt, und ihre Höhe verletzt in weiterer Folge Interessen des Ortsbildschutzes. `none`: vor
 `geltungsbeginn`. -/
-def heckenhoeheFestzulegen (tag : Datum) (nichtLebendeAbgrenzung heckeImZusammenhang : Bool) (hoeheVerletzt : Wertung) :
+def heckenhoeheFestzulegen (stichtag : Datum) (nichtLebendeAbgrenzung heckeImZusammenhang : Bool) (hoeheVerletzt : Wertung) :
     Option Wertung :=
-  geltend tag (if nichtLebendeAbgrenzung && heckeImZusammenhang then hoeheVerletzt else .nein)
+  geltend stichtag (if nichtLebendeAbgrenzung && heckeImZusammenhang then hoeheVerletzt else .nein)
 
 /-- § 9 Abs 6 und 7: Hält eine Hecke die festgelegte Höhe (in Zentimetern) ein? `none`: vor `geltungsbeginn`. -/
-def hoeheEingehalten (tag : Datum) (festgelegtCm hoeheCm : Nat) : Option Bool :=
-  geltend tag (decide (hoeheCm ≤ festgelegtCm))
+def hoeheEingehalten (stichtag : Datum) (festgelegtCm hoeheCm : Nat) : Option Bool :=
+  geltend stichtag (decide (hoeheCm ≤ festgelegtCm))
 
 /-! ## § 10: Beseitigung -/
 
@@ -252,8 +255,8 @@ inductive Fund where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 1 und 3: sofort zu entfernen. `none`: vor `geltungsbeginn`. -/
-def sofortZuEntfernen (tag : Datum) (f : Fund) : Option Bool :=
-  geltend tag (f != .sonstiges)
+def sofortZuEntfernen (stichtag : Datum) (f : Fund) : Option Bool :=
+  geltend stichtag (f != .sonstiges)
 
 /-- § 10 Abs 1 für **bewilligungspflichtige** Werbungen (nicht die nach § 6 Abs 1 Satz 2 ausgenommenen): Eine Bewilligung, die abgelaufen ist oder nie erteilt wurde, ist keine Bewilligung im Zeitpunkt des
 Einschreitens (92/05/0014). `ablauf`: letzter Tag der Bewilligung, `none`: nie bewilligt; `einschreiten`: Tag des behördlichen
@@ -261,11 +264,11 @@ Einschreitens. -/
 def fundWerbung (einschreiten : Datum) (ablauf : Option Datum) : Fund :=
   match ablauf with
   | none => .ohneBewilligung
-  | some a => if a.toTag < einschreiten.toTag then .ohneBewilligung else .sonstiges
+  | some a => if Datum.lt a einschreiten then .ohneBewilligung else .sonstiges
 
 /-- **Abgelaufen ist wie nie bewilligt** (VwGH 92/05/0014): Am Tag nach dem Ende findet die Gemeinde dasselbe vor wie bei einer nie
 bewilligten Werbung. -/
-theorem abgelaufen_ist_ohne_bewilligung (e a : Datum) (h : a.toTag < e.toTag) :
+theorem abgelaufen_ist_ohne_bewilligung (e a : Datum) (h : Datum.lt a e = true) :
     fundWerbung e (some a) = fundWerbung e none := by
   simp [fundWerbung, h]
 
@@ -281,8 +284,8 @@ inductive Gegenstand where
 
 /-- § 10 Abs 1 Sätze 2 und 3, Abs 3: Muss die Gemeinde mit Bescheid zur Übernahme auffordern? Bei Müll, Unrat, Plakaten und
 ähnlich Geringwertigem nicht, außer im Fall des Abs 3 (Anzeige), wo der letzte Satz nicht gilt. `none`: vor `geltungsbeginn`. -/
-def aufforderungNoetig (tag : Datum) (f : Fund) (g : Gegenstand) : Option Bool :=
-  geltend tag <|
+def aufforderungNoetig (stichtag : Datum) (f : Fund) (g : Gegenstand) : Option Bool :=
+  geltend stichtag <|
     match f with
     | .sonstiges => false
     | .gegenAnzeige => true
@@ -290,13 +293,13 @@ def aufforderungNoetig (tag : Datum) (f : Fund) (g : Gegenstand) : Option Bool :
 
 /-- § 10 Abs 2 Satz 1: Die Kosten der Entfernung und Aufbewahrung sind dann vom Eigentümer oder Verfügungsberechtigten zu
 ersetzen. `none`: vor `geltungsbeginn`. -/
-def kostenpflichtig (tag : Datum) (f : Fund) : Option Bool :=
-  geltend tag (f != .sonstiges)
+def kostenpflichtig (stichtag : Datum) (f : Fund) : Option Bool :=
+  geltend stichtag (f != .sonstiges)
 
 /-- § 10 Abs 2 Satz 3: Kein Anspruch auf Entschädigung für unvermeidbare Schäden; für vermeidbare sagt die Bestimmung nichts
 (`offen`). `none`: vor `geltungsbeginn`. -/
-def entschaedigung (tag : Datum) (unvermeidbar : Wertung) : Option Wertung :=
-  geltend tag (match unvermeidbar with | .ja => .nein | _ => .offen)
+def entschaedigung (stichtag : Datum) (unvermeidbar : Wertung) : Option Wertung :=
+  geltend stichtag (match unvermeidbar with | .ja => .nein | _ => .offen)
 
 /-- § 10 Abs 2 Satz 2: Ist der entfernte Gegenstand am Tag `heute` zugunsten der Gemeinde verfallen? Aufforderung zugestellt am
 `zugestellt`, `mitHinweis`: mit Hinweis auf die Folgen des Verfalls; `uebernommenAm`: Tag der Übernahme. `none`: Zustellung vor
@@ -328,8 +331,8 @@ inductive Pflichtiger where
 
 /-- § 10 Abs 4: Bei Abweichung der Antragsteller oder dessen Rechtsnachfolger; im Übrigen in erster Linie der Veranlasser, kann er
 nicht herangezogen werden, der Grundeigentümer oder Verfügungsberechtigte. `none`: vor `geltungsbeginn`. -/
-def wiederherstellungspflichtig (tag : Datum) (v : Verstoss) (veranlasserHeranziehbar : Wertung) : Option Pflichtiger :=
-  geltend tag <|
+def wiederherstellungspflichtig (stichtag : Datum) (v : Verstoss) (veranlasserHeranziehbar : Wertung) : Option Pflichtiger :=
+  geltend stichtag <|
     match v with
     | .abweichung => .antragstellerOderNachfolger
     | .sonstiger =>
@@ -340,8 +343,8 @@ def wiederherstellungspflichtig (tag : Datum) (v : Verstoss) (veranlasserHeranzi
 
 /-- **Bei Abweichung zählt nicht, wer gehandelt hat:** Der Antragsteller (oder Nachfolger) haftet, gleich ob der Veranlasser
 heranziehbar ist. -/
-theorem abweichung_trifft_antragsteller (tag : Datum) (w : Wertung) (h : ¬ tag.toTag < geltungsbeginn.toTag) :
-    wiederherstellungspflichtig tag .abweichung w = some .antragstellerOderNachfolger := by
+theorem abweichung_trifft_antragsteller (stichtag : Datum) (w : Wertung) (h : ¬ stichtag.toTag < geltungsbeginn.toTag) :
+    wiederherstellungspflichtig stichtag .abweichung w = some .antragstellerOderNachfolger := by
   simp [wiederherstellungspflichtig, geltend, h]
 
 /-! ## § 12 und § 14: Kommission und Zutritt -/
@@ -350,14 +353,14 @@ theorem abweichung_trifft_antragsteller (tag : Datum) (w : Wertung) (h : ¬ tag.
 nichtständige Mitglied der betroffenen Gemeinde sind anwesend, und von den `jaStimmen` und `neinStimmen` überwiegen die
 Ja-Stimmen. Die Kommission hat drei stimmberechtigte Mitglieder, eine Enthaltung sieht das Gesetz nicht vor: Ergeben die Stimmen
 nicht drei, antwortet das Modell nicht. `none`: vor `geltungsbeginn`, oder die Stimmenzahl passt nicht. -/
-def beschlossen (tag : Datum) (vorsitzender staendiges gemeindeMitglied : Bool) (jaStimmen neinStimmen : Nat) : Option Bool :=
-  (geltend tag (if vorsitzender && staendiges && gemeindeMitglied then
+def beschlossen (stichtag : Datum) (vorsitzender staendiges gemeindeMitglied : Bool) (jaStimmen neinStimmen : Nat) : Option Bool :=
+  (geltend stichtag (if vorsitzender && staendiges && gemeindeMitglied then
       (if jaStimmen + neinStimmen = 3 then some (decide (neinStimmen < jaStimmen)) else none)
     else some false)).join
 
 /-- **Ohne Vollzahl kein Beschluss** (§ 12 Abs 2): Fehlt ein Mitglied, hilft auch Einstimmigkeit nicht. -/
-theorem nicht_alle_anwesend_kein_beschluss (tag : Datum) (v s g : Bool) (j n : Nat) (h : (v && s && g) = false)
-    (ht : ¬ tag.toTag < geltungsbeginn.toTag) : beschlossen tag v s g j n = some false := by
+theorem nicht_alle_anwesend_kein_beschluss (stichtag : Datum) (v s g : Bool) (j n : Nat) (h : (v && s && g) = false)
+    (ht : ¬ stichtag.toTag < geltungsbeginn.toTag) : beschlossen stichtag v s g j n = some false := by
   unfold beschlossen geltend
   rw [ite_eq_right ht, h]
   rfl
@@ -365,8 +368,8 @@ theorem nicht_alle_anwesend_kein_beschluss (tag : Datum) (v s g : Bool) (j n : N
 /-- § 14 Abs 1: Müssen die Organe der Gemeinde und der Kommission eingelassen werden? Zu amtlichen Erhebungen oder zu Maßnahmen
 nach § 10 Abs 1 und 3, nicht in Wohnungen und Räume des Hauswesens, und nach Vereinbarung eines Zeitpunkts. `none`: vor
 `geltungsbeginn`. -/
-def zutrittZuGewaehren (tag : Datum) (erhebungOderEntfernung wohnraum zeitpunktVereinbart : Bool) : Option Bool :=
-  geltend tag (erhebungOderEntfernung && !wohnraum && zeitpunktVereinbart)
+def zutrittZuGewaehren (stichtag : Datum) (erhebungOderEntfernung wohnraum zeitpunktVereinbart : Bool) : Option Bool :=
+  geltend stichtag (erhebungOderEntfernung && !wohnraum && zeitpunktVereinbart)
 
 /-! ## Grenzfälle -/
 

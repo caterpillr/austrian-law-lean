@@ -7,9 +7,6 @@ import AustrianLawLean.Ortsbild.Fristablauf
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20000004, abgerufen am 25. Dezember 2026. § 3 (`LSB40000185`), § 7
 (`LSB40000189`), § 8 (`LSB40000190`), § 9 (`LSB40009891`), § 10 (`LSB40010705`), § 12 (`LSB40029692`), § 16 (`LSB40000198`).
 
-**Geltungsbeginn:** wie in `SbgOBG.Bewilligung` (`SbgOBG.Bewilligung.geltungsbeginn`, 1. August 2025). Vor diesem Tag geben alle
-Funktionen `none`; frühere Fassungen sind nicht modelliert.
-
 Zitate:
 * **§ 3 Abs 2:** „Für Bauten und sonstige bauliche Anlagen gilt Abs. 1 nur insoweit, als die Beeinträchtigung in einer
   Verwahrlosung besteht.“
@@ -37,6 +34,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 8 Satz 3 und § 10 Abs 2: Fristen ab Zustellung; das Ende wird nach § 33 Abs 2 AVG und Art 5 EuFrÜb gerechnet
   (`Grundlagen.Fristende.endeAvgOderArt5`), dazwischen `offen`.
 * § 16 Abs 1 ist eine Höchstfrist der Behörde: ob sie an einem freien Tag weiterläuft, ist `offen`.
+
+## Geltungsbeginn
+
+Wie in `SbgOBG.Bewilligung` (`SbgOBG.Bewilligung.geltungsbeginn`, 1. August 2025). Vor diesem Tag geben alle Funktionen mit
+Stichtag `none`; frühere Fassungen sind nicht modelliert. Gelesen: §§ 39 bis 41 (Inkrafttreten und Übergang).
 
 ## Rechtsprechung
 
@@ -89,20 +91,20 @@ inductive Ursache where
 
 /-- § 3 Abs 1 bis 3: Hat die Behörde die grobe Beeinträchtigung zu verhindern? Bei Bauten nur, soweit sie in Verwahrlosung
 besteht. `none`: vor `geltungsbeginn`. -/
-def zuVerhindern (tag : Datum) (u : Ursache) (grob verwahrlosung : Wertung) : Option Wertung :=
-  geltend tag <|
+def zuVerhindern (stichtag : Datum) (u : Ursache) (grob verwahrlosung : Wertung) : Option Wertung :=
+  geltend stichtag <|
     match u with
     | .ausgenommeneAnlage => .nein
     | .bau => Wertung.und grob verwahrlosung
     | .sonstiges => grob
 
 /-- § 3 Abs 1: Die Abstellung nur im Rahmen des wirtschaftlich Zumutbaren. `none`: vor `geltungsbeginn`. -/
-def zuBeseitigen (tag : Datum) (u : Ursache) (grob verwahrlosung zumutbar : Wertung) : Option Wertung :=
-  (zuVerhindern tag u grob verwahrlosung).map (fun w => Wertung.und w zumutbar)
+def zuBeseitigen (stichtag : Datum) (u : Ursache) (grob verwahrlosung zumutbar : Wertung) : Option Wertung :=
+  (zuVerhindern stichtag u grob verwahrlosung).map (fun w => Wertung.und w zumutbar)
 
 /-- **Beseitigen nie ohne Verhinderungspflicht** (§ 3 Abs 1): Was nicht zu verhindern ist, ist auch nicht zu beseitigen. -/
-theorem beseitigen_nur_wenn_verhindern (tag : Datum) (u : Ursache) (g v z : Wertung)
-    (h : zuVerhindern tag u g v = some .nein) : zuBeseitigen tag u g v z = some .nein := by
+theorem beseitigen_nur_wenn_verhindern (stichtag : Datum) (u : Ursache) (g v z : Wertung)
+    (h : zuVerhindern stichtag u g v = some .nein) : zuBeseitigen stichtag u g v z = some .nein := by
   simp [zuBeseitigen, h, Wertung.und]
 
 /-- Wen trifft die Behebung (§ 3 Abs 4)? -/
@@ -117,8 +119,8 @@ inductive Behebung where
 
 /-- § 3 Abs 4: `ermittelt`: ein Veranlasser ist ermittelt; `gewusstUndGeduldet`, `zustimmungVerweigert`: beim Eigentümer. `none`:
 vor `geltungsbeginn`. -/
-def behebung (tag : Datum) (ermittelt gewusstUndGeduldet zustimmungVerweigert : Bool) : Option Behebung :=
-  geltend tag <|
+def behebung (stichtag : Datum) (ermittelt gewusstUndGeduldet zustimmungVerweigert : Bool) : Option Behebung :=
+  geltend stichtag <|
     match ermittelt, gewusstUndGeduldet || zustimmungVerweigert with
     | true, true => .veranlasserUndEigentuemer
     | true, false => .veranlasser
@@ -127,8 +129,8 @@ def behebung (tag : Datum) (ermittelt gewusstUndGeduldet zustimmungVerweigert : 
 
 /-- **Wer duldet, haftet:** Ein Eigentümer, der um die Maßnahme wusste und sie duldete, ist Veranlasser; die Gemeinde übernimmt
 dann nicht an seiner Stelle. -/
-theorem duldender_eigentuemer_haftet (tag : Datum) (e v : Bool) (h : ¬ tag.toTag < geltungsbeginn.toTag) :
-    behebung tag e true v ≠ some .gemeinde ∧ behebung tag e true v ≠ some .veranlasser := by
+theorem duldender_eigentuemer_haftet (stichtag : Datum) (e v : Bool) (h : ¬ stichtag.toTag < geltungsbeginn.toTag) :
+    behebung stichtag e true v ≠ some .gemeinde ∧ behebung stichtag e true v ≠ some .veranlasser := by
   unfold behebung geltend
   rw [ite_eq_right h]
   cases e <;> cases v <;> exact ⟨by decide, by decide⟩
@@ -161,17 +163,17 @@ def verlaengern (ansuchenAm ablauf begehrtBis : Datum) (anlage besondererSchutz 
       match grund, frist with
       | .ja, .ja => .abzuweisen
       | .nein, .ja =>
-        if besondererSchutz then .offen else .verlaengert (min begehrtBis.toTag (Datum.plusJahre ablauf 5).toTag)
+        if besondererSchutz then .offen else if begehrtBis.jahr < 2000 then .offen else .verlaengert (min begehrtBis.toTag (Datum.plusJahre ablauf 5).toTag)
       | _, _ => .offen
 
 /-- **Anlage: Störung allein genügt nicht.** Ohne Erheblichkeit ist bei rechtzeitigem Ansuchen (außerhalb der besonderen
 Schutzgebiete) zu verlängern, gleich wie weit die begehrte Zeit reicht, höchstens aber fünf Jahre. -/
 theorem anlage_stoerung_allein_genuegt_nicht (a ab bis_ : Datum) (s v : Wertung)
-    (hg : ¬ a.toTag < geltungsbeginn.toTag) (hf : rechtzeitigMitOderOhneVerschiebung ab a = .ja) :
+    (hb : ¬ bis_.jahr < 2000) (hg : ¬ a.toTag < geltungsbeginn.toTag) (hf : rechtzeitigMitOderOhneVerschiebung ab a = .ja) :
     verlaengern a ab bis_ true false s v .nein = some (.verlaengert (min bis_.toTag (Datum.plusJahre ab 5).toTag)) := by
   unfold verlaengern geltend
   rw [ite_eq_right hg, hf]
-  cases s <;> cases v <;> rfl
+  cases s <;> cases v <;> exact congrArg some (ite_eq_right hb)
 
 /-! ## § 8 und § 9 Abs 3: Entfernung -/
 
@@ -190,8 +192,8 @@ inductive Zustand where
 
 /-- § 8 Satz 1 und § 9 Abs 3: Darf die Gemeinde sofort entfernen (Befugnis, keine Pflicht)? `ausgenommenZ2356`: Ankündigung nach
 § 9 Abs 1 Z 2, 3, 5 oder 6, auf die § 8 nicht anzuwenden ist. `none`: vor `geltungsbeginn`. -/
-def entfernenDarf (tag : Datum) (z : Zustand) (ausgenommenZ2356 : Bool) : Option Wertung :=
-  geltend tag <|
+def entfernenDarf (stichtag : Datum) (z : Zustand) (ausgenommenZ2356 : Bool) : Option Wertung :=
+  geltend stichtag <|
     if ausgenommenZ2356 then .nein
     else match z with
       | .ankuendigungOhneBerechtigung | .anlageOhneBewilligung | .abgelaufen => .ja
@@ -214,16 +216,16 @@ theorem ohne_zustellung_kein_erloeschen (u : Option Datum) (heute : Datum) (h : 
 
 /-- § 8 Satz 5: Kein Anspruch auf Entschädigung für Schäden trotz gehöriger Sorgfalt; sonst sagt die Bestimmung nichts
 (`offen`). `none`: vor `geltungsbeginn`. -/
-def entschaedigung (tag : Datum) (gehoerigeSorgfalt : Wertung) : Option Wertung :=
-  geltend tag (match gehoerigeSorgfalt with | .ja => .nein | _ => .offen)
+def entschaedigung (stichtag : Datum) (gehoerigeSorgfalt : Wertung) : Option Wertung :=
+  geltend stichtag (match gehoerigeSorgfalt with | .ja => .nein | _ => .offen)
 
 /-! ## § 10 Abs 2: Einzelbewilligung für Antennenmasten -/
 
 /-- § 10 Abs 2 Satz 1 und 3: Darf bewilligt werden („nur … wenn“: notwendige Bedingung, `nein` oder `offen`)? Nicht gestörtes Orts-, Straßen- oder Landschaftsbild, schriftliche Zustimmung
 des Verfügungsberechtigten (außer er selbst sucht an) und die Unterlagen. `none`: vor `geltungsbeginn`. -/
-def einzelbewilligungErteilbar (tag : Datum) (stoert : Wertung) (antragstellerVerfuegt zustimmung lageplan ansichten : Bool) :
+def einzelbewilligungErteilbar (stichtag : Datum) (stoert : Wertung) (antragstellerVerfuegt zustimmung lageplan ansichten : Bool) :
     Option Wertung :=
-  geltend tag <|
+  geltend stichtag <|
     match Wertung.und (Wertung.ofBool ((antragstellerVerfuegt || zustimmung) && lageplan && ansichten)) (Wertung.nicht stoert) with
     | .nein => .nein
     | _ => .offen
@@ -239,7 +241,7 @@ der Frist. `none`: Kundmachung vor `geltungsbeginn`. -/
 def aeusserungEinzubeziehen (kundgemachtAm : Datum) (wohnhaftInUmgebung schriftlich : Bool) (abgegebenAm : Datum) :
     Option Wertung :=
   geltend kundgemachtAm <|
-    Wertung.und (Wertung.ofBool (wohnhaftInUmgebung && schriftlich && decide (kundgemachtAm.toTag ≤ abgegebenAm.toTag)))
+    Wertung.und (Wertung.ofBool (wohnhaftInUmgebung && schriftlich && Datum.le kundgemachtAm abgegebenAm))
       (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage kundgemachtAm 28) abgegebenAm)
 
 /-- § 10 Abs 2 letzter Satz: Ist die Einzelbewilligung am `heute` unwirksam, weil die Anlage nicht binnen drei Jahren ab
@@ -252,23 +254,23 @@ def einzelbewilligungUnwirksam (zugestellt : Datum) (vollendetAm : Option Datum)
 /-- § 12 Abs 1: Trifft den Eigentümer im Ortsbildschutzgebiet die Erhaltungspflicht am Bauteil? Äußere Gestalt und Ansehen: soweit
 technisch möglich und wirtschaftlich zumutbar. Nicht in Erscheinung tretende Teile (`sichtbar = false`): nur, soweit für die äußere
 Gestalt erforderlich (`erforderlichFuerAeusseres`). `none`: vor `geltungsbeginn`. -/
-def erhaltungspflicht (tag : Datum) (imSchutzgebiet sichtbar : Bool) (erforderlichFuerAeusseres technischMoeglich zumutbar : Wertung) :
+def erhaltungspflicht (stichtag : Datum) (imSchutzgebiet sichtbar : Bool) (erforderlichFuerAeusseres technischMoeglich zumutbar : Wertung) :
     Option Wertung :=
-  geltend tag <|
+  geltend stichtag <|
     let erfasst : Wertung := if sichtbar then .ja else erforderlichFuerAeusseres
     Wertung.und (Wertung.ofBool imSchutzgebiet) (Wertung.und erfasst (Wertung.und technischMoeglich zumutbar))
 
 /-- § 12 Abs 3: Hat die Behörde dem Eigentümer die Maßnahme unter angemessener Frist aufzutragen? Wenn sie zur Wahrung des
 Ortsbildes notwendig ist und die Erhaltungspflicht nach Abs 1 trifft (`pflicht`, siehe `erhaltungspflicht`). `none`: vor
 `geltungsbeginn`. -/
-def erhaltungsauftrag (tag : Datum) (notwendig pflicht : Wertung) : Option Wertung :=
-  geltend tag (Wertung.und notwendig pflicht)
+def erhaltungsauftrag (stichtag : Datum) (notwendig pflicht : Wertung) : Option Wertung :=
+  geltend stichtag (Wertung.und notwendig pflicht)
 
 /-- § 12 Abs 1 Sätze 3 und 4: Ist eine bauliche Änderung im Gebäudeinneren zulässig? Nur, wenn sie weder das Zusammenwirken mit
 der äußeren Gestalt noch den Ausdruck der Salzburger Bautradition beeinträchtigt; das ist nur eine notwendige Bedingung, andere
 Vorschriften bleiben offen. `none`: vor `geltungsbeginn`. -/
-def innenaenderungZulaessig (tag : Datum) (beeintraechtigtZusammenwirken beeintraechtigtTradition : Wertung) : Option Wertung :=
-  geltend tag <|
+def innenaenderungZulaessig (stichtag : Datum) (beeintraechtigtZusammenwirken beeintraechtigtTradition : Wertung) : Option Wertung :=
+  geltend stichtag <|
     match Wertung.oder beeintraechtigtZusammenwirken beeintraechtigtTradition with
     | .ja => .nein
     | _ => .offen
@@ -308,7 +310,7 @@ example : let a : Datum := ⟨2027, 1, 9⟩
 
 example : verlaengern ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2029, 1, 9⟩ true false .ja .ja .nein
     = some (.verlaengert (min (Datum.toTag ⟨2029, 1, 9⟩) (Datum.plusJahre ⟨2027, 1, 9⟩ 5).toTag)) :=
-  anlage_stoerung_allein_genuegt_nicht _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+  anlage_stoerung_allein_genuegt_nicht _ _ _ _ _ (by decide) (by decide +kernel) (by decide +kernel)
 
 /-- § 8: Befugnis, Ausnahmen des § 9 Abs 3, Erlöschen der Rechte nach einem Monat (Zustellung Montag, 4. Jänner 2027). -/
 example : let t : Datum := ⟨2027, 1, 4⟩
