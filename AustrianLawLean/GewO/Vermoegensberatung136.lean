@@ -540,7 +540,9 @@ theorem fassungsgrenzen_136_136a :
 /-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
 theorem grenztage_unternehmensberatung :
     (fuehrungskraefteVermittlung ⟨2017, 7, 17⟩ true true).isNone = true ∧ (fuehrungskraefteVermittlung ⟨2017, 7, 18⟩ true true).isSome = true ∧
-    (istFuehrungskraft ⟨2017, 7, 17⟩ .ja .ja 100 100).isNone = true ∧ (istFuehrungskraft ⟨2017, 7, 18⟩ .ja .ja 100 100).isSome = true := by decide +kernel
+    (istFuehrungskraft ⟨2017, 7, 17⟩ .ja .ja 100 100).isNone = true ∧ (istFuehrungskraft ⟨2017, 7, 18⟩ .ja .ja 100 100).isSome = true ∧
+    (versicherung136a ⟨2019, 1, 27⟩ none true 0 0 false false).isNone = true ∧ (versicherung136a ⟨2019, 1, 28⟩ none true 0 0 false false).isSome = true ∧
+    (anmeldung136a ⟨2019, 1, 27⟩ true true false).isNone = true ∧ (anmeldung136a ⟨2019, 1, 28⟩ true true false).isSome = true := by decide +kernel
 
 /-- Der Lehrplan senkt die 20 Stunden nur für ausgenommene Bereiche; der letzte Bereithaltetag. -/
 theorem stundenraender :

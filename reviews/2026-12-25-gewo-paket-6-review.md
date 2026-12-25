@@ -138,3 +138,37 @@ Nicht gemacht.
 * Trefferlisten zu den übrigen Paragrafen nicht gelesen; OGH und VfGH nicht abgefragt.
 * §§ 142, 143 und 145 bis 148 nur gegen die Zitate im Modulkopf, nicht neu aus dem RIS; die Kundmachung oder Indexrechnung zu § 136a Abs 12; die Novelle und Übergangsbestimmungen zur Kategorie D.
 * Pakete 7 und 8 nicht gelesen.
+
+## Erledigung
+
+Jeder Befund wurde am Normtext geprüft. 24 treffen zu und sind behoben, Befund 17 trifft nicht zu.
+
+1. `ortErlaubt` rechnet jede Handlung einzeln; auf der genehmigten Schießstätte sind Vermieten und Instandsetzen von Schusswaffen (auch militärisch) und der Verkauf von Schießbedarf für Berechtigte `gestattet`.
+2. Bei der Volksbelustigung sind nur das Vermieten von Druckluftwaffen und der Verkauf ihrer Munition ausgenommen (neuer Gegenstand `munitionDruckluft`).
+3. Höchstdauer: Tage des Jahres, ein Zeitraum und ganze Kalendermonate nach Monaten, sonst `ja` bis 179 und `nein` erst über 186 Tagen. Die Beispiele des Berichts sind Sätze (`ganze_monate_135`).
+4. Gemeinsamer Baustein `GewO/EntzugNachWegfall`; mit unverzüglich neuem Nachweis `offen`. Benützt von §§ 99, 117, 136a, 136b, 137c (`entzug_ueberall_gleich`). Geändert ist damit auch § 99 Abs 10 (`CORRECTIONS.md`).
+5. Befunde im Kopf von `Sicherheitspersonal130` auf das Gesagte beschränkt, Berufsdetektive statt Sicherheitsgewerbe.
+6. Fachgebietsbindung für alle Leistungen (VwGH Ro 2017/04/0001 im Volltext gelesen): `ausDieserStelleNicht`; Kopf berichtigt.
+7. `beschwerderecht` hat den Parameter `bescheidAufAntrag`.
+8. `grabausmauerung` nur, soweit erforderlich.
+9. Neu `bezeichnungspflicht133`.
+10. Neu `anmeldung136a` (§ 136a Abs 12 Satz 4).
+11. Neu `aufzeichnungspflicht137b`.
+12. Neu `haelfteBeiUnabhaengigen136a` und `haelfteBeiUnabhaengigen137b`; die übrigen Sätze mit eigener Begründung.
+13. Eine Kundmachung wurde nicht gefunden. Die Zahlen stehen als ‚nach Angabe des Fachverbands‘ mit Quelle und Abrufdatum in einem eigenen Ergebniswert; nicht aus dem Verbraucherpreisindex nachgerechnet.
+14. Militärische Schusswaffe eigener Gegenstand: Gravieren und Ziselieren ist `keinReglementiertes`.
+15. `mindestsummen136a` hat keine Eingabe mehr; vor der Fassung (`none`), unbekannt und Angabe des Fachverbands sind verschieden.
+16. Ein Zeitraum ohne Tag im Jahr ändert nichts (Test); `gleiche_erledigung` gestrichen.
+17. **Trifft nicht zu.** Das zitierte ECLI ‚…RO2024040004.J01‘ gehört im RIS zum Dokument `JWR_2024040004_20250605J03`, das den zitierten Satz enthält; die Nummer des RIS-Dokuments und die des ECLI laufen dort verschieden. Nichts geändert.
+18. VwGH Ro 2025/04/0021 in der Rechtsprechung ergänzt.
+19. Echte Spannungen haben `**Art:**`, Wortlautfragen stehen als Stichpunkte darunter.
+20. ‚Arbeitskräfte‘ in Modul und Fehlerseite.
+21. Frage Elektrohändler nennt Nebentätigkeit und den Vorbehalt; Satz dazu.
+22. Frage Zahntechniker nennt Einzelfall und Handwerksberechtigung; Fälle im Beweis.
+23. Frage Sommerverleih nennt ‚vorübergehend‘.
+24. Satz heißt `detektiv_bewacht_beim_personenschutz`.
+25. Frage Steinmetz nennt Betrieb oder erlaubten Besuch.
+
+Außerdem: `anordnungZuBefolgen` und `legitimationspflicht` antworten mit `GewO.Aussage`; `istBeratung`, `anzeigepflichtGisa` und `zustaendig143` rechnen jetzt Bedingungen statt die Eingabe zurückzugeben; die Seite zur Kategorie D nennt BGBl. I Nr. 97/2018 (Übergangsrecht nicht gelesen, nicht erwähnt). Rechtsprechung zu §§ 131, 136 und 137b durchgesehen; sie ändert kein Ergebnis, Ro 2021/04/0021 und Ro 2024/04/0013 sind für die Zuordnung ‚Leitungsorgan‘ vermerkt.
+
+**Offen:** ob § 139 Abs 3 auch die Gegenstände des Abs 2 erfasst und ob das Feilbieten auf Schießstätte und Volksbelustigung mitgemeint ist (Wortlautfragen); Kundmachung zu § 136a Abs 12; Übergangsrecht zur Kategorie D; §§ 376 ff. Mutation siehe Paketbericht. Kein Gate und kein Vollbau.

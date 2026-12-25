@@ -10,6 +10,10 @@ Lage gleich antworten.
 
 Mit sofort neu nachgewiesener Absicherung verlangen diese Absätze keine Entziehung, § 87 Abs 1 Z 4a bis 4d und 5 verlangen sie aber beim Wegfall. Welche Regel vorgeht, ist offen.
 
+## Befunde
+
+* **Wer die Versicherung oder den Nachweis sofort neu bringt, hat keine sichere Antwort, ob die Berechtigung trotzdem zu entziehen ist (`neuer_nachweis_offen`).**
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

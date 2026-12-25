@@ -76,6 +76,7 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 139‘ 12
 **Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
 * § 139 Abs 4 Satz 1 nennt als Berechtigte auch Inhaber nur einer Berechtigung für nichtmilitärische Gegenstände (Z 1 lit a bis c). Ob sie auf der Schießstätte auch militärische Waffen vermieten dürfen, regelt der Satz nicht ausdrücklich; das Modell folgt dem Wortlaut.
+* § 139 Abs 3 spricht von ‚Waffen und Munition‘; das Modell wendet ihn auch auf die Gegenstände des Abs 2 (Hieb- und Stichwaffen, alte und Dekorationswaffen) an, obwohl ihr Vermieten und Handel kein reglementiertes Gewerbe ist.
 * § 139 Abs 4 nennt den ‚Verkauf‘, § 139 Abs 3 daneben das ‚Feilbieten‘; ob das Feilbieten auf der Schießstätte oder bei der Volksbelustigung mitgemeint ist, ist `offen`.
 
 ## Nicht modelliert
@@ -356,6 +357,13 @@ theorem ort_waffen :
     ortErlaubt tag0 .verkaufen .genehmigteSchiessstaette ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
     ortErlaubt tag0 .erzeugung .genehmigteSchiessstaette ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
     ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨false, false, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .alteOderDekoWaffe = some .offen ∧
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .hiebOderStichwaffe = some .verboten ∧
+    ortErlaubt tag0 .verkaufen .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .alteOderDekoWaffe = some .verboten ∧
+    ortErlaubt tag0 .feilbieten .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
+    ortErlaubt tag0 .feilbieten (.volksbelustigung false) ⟨true, true, true, false, false⟩ .munitionDruckluft = some .verboten ∧
+    ortErlaubt tag0 .erzeugung (.volksbelustigung true) ⟨true, true, true, false, false⟩ .munitionDruckluft = some .verboten ∧
+    ortErlaubt tag0 .feilbieten (.volksbelustigung true) ⟨true, true, true, false, false⟩ .druckluftCO2Zimmerstutzen = some .verboten ∧
     ortErlaubt tag0 .vermieten .betriebsstaette ⟨true, true, true, true, true⟩ .andereMilitaerischeWaffe = some .verboten ∧
     ortErlaubt tag0 .vermieten .betriebsstaette ⟨true, true, true, true, true⟩ .militaerischeMunition = some .nichtGeregelt ∧
     ortErlaubt tag0 .verkaufen .betriebsstaette ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch = some .nichtGeregelt ∧
