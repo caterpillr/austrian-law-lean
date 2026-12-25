@@ -157,7 +157,9 @@ structure Knoten where
 
 /-- Verlauf einer Kante: `.hauptweg` läuft möglichst gerade (`weight=20` in DOT), das hält lange Ketten schmal. -/
 inductive Verlauf where
+  /-- Graphviz führt die Kante, wie es passt (Voreinstellung). -/
   | frei
+  /-- Die Kante läuft möglichst gerade. -/
   | hauptweg
   deriving Repr, DecidableEq
 
