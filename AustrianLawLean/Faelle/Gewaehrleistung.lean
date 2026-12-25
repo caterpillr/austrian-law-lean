@@ -58,7 +58,7 @@ KSchG § 9a (`NOR40237226`), § 9b (`NOR40279534`); ABGB § 933b (`NOR40237221`)
 
 * Ob der Mangel an der Pumpe ein Mangel im Rechtssinn ist und ob er bei der Übergabe vorlag: Die Vermutung verschiebt nur die Beweislast.
 * Die Preisminderung ist eine Alternative, die im Fall nicht zum Zug kommt; Aufwand und Unverhältnismäßigkeit der Abhilfe sind angenommen.
-* Hemmung der Verjährung, Feiertagsregeln für das Fristende und die Frage, ob der Großhändler Unternehmer ist
+* Hemmung der Verjährung und die Frage, ob der Großhändler Unternehmer ist
   (angenommen; der Rückgriff besteht nur gegen einen Vormann, der Unternehmer ist).
 * Ob Martina das Gerät als Verbraucherin zu einem privaten Zweck kauft (angenommen).
 
@@ -89,9 +89,9 @@ theorem pumpe_vermutung :
 theorem frist_nach_reparatur :
     Frist.fristMonate (Frist.fassung vertrag) false 1 = 36 ∧
     Frist.fristEnde uebergabe 36 = ⟨2029, 11, 18⟩ ∧
-    Frist.verjaehrungEnde uebergabe 36 = ⟨2030, 2, 18⟩ ∧
+    Frist.verjaehrungEnde uebergabe 36 = .am (AVG.Fristen.tagNr 2030 2 18) ∧
     Frist.fristEnde uebergabe (Frist.fristMonate (Frist.fassung vertrag) false 0) = ⟨2028, 11, 18⟩ := by
-  decide
+  decide +kernel
 
 /-- Teil 3: Das Display fällt am 12. März 2029 aus: noch innerhalb der Frist (36 Monate), aber ohne Vermutung (nach mehr als zwölf
     Monaten). Ein Ausfall am 19. November 2029 liegt nicht mehr in der Frist. -/
@@ -112,17 +112,17 @@ theorem reparaturkosten :
 /-- Teil 5: Rückgriff gegen den Großhändler: Aufwand 340 Euro, keine anderen Nachteile: 340 Euro; ohne unverzügliche Aufforderung
     wäre es 0 Euro. -/
 theorem rueckgriff_betrag :
-    Rueckgriff.rueckgriffCent true true 0 34000 true true true = 34000 ∧
-    Rueckgriff.rueckgriffCent true true 0 34000 true false true = 0 := by
+    Rueckgriff.rueckgriffCent true (.letzter true) 0 34000 true true true = 34000 ∧
+    Rueckgriff.rueckgriffCent true (.letzter true) 0 34000 true false true = 0 := by
   decide
 
 /-- Teil 6: Die Verjährung des Rückgriffs: drei Monate nach der Erfüllung am 4. Oktober 2027: 4. Jänner 2028; die Fünfjahresgrenze
     (20. Oktober 2031, Lieferung des Großhändlers am 20. Oktober 2026) liegt später. -/
 theorem rueckgriff_verjaehrung :
-    Rueckgriff.verjaehrungEndeTag ⟨2027, 10, 4⟩ ⟨2026, 10, 20⟩ = (Grundlagen.Datum.mk 2028 1 4).toTag ∧
-    Rueckgriff.rechtzeitig ⟨2027, 10, 4⟩ ⟨2026, 10, 20⟩ ⟨2028, 1, 4⟩ = true ∧
-    Rueckgriff.rechtzeitig ⟨2027, 10, 4⟩ ⟨2026, 10, 20⟩ ⟨2028, 1, 5⟩ = false := by
-  decide
+    Rueckgriff.verjaehrungEnde ⟨2027, 10, 4⟩ ⟨2026, 10, 20⟩ = .am (AVG.Fristen.tagNr 2028 1 4) ∧
+    Rueckgriff.rechtzeitig ⟨2027, 10, 4⟩ ⟨2026, 10, 20⟩ ⟨2028, 1, 4⟩ = .ja ∧
+    Rueckgriff.rechtzeitig ⟨2027, 10, 4⟩ ⟨2026, 10, 20⟩ ⟨2028, 1, 5⟩ = .nein := by
+  decide +kernel
 
 /-- Teil 7: Preisminderung bei Weigerung der Händler GmbH: 799 Euro mal 680 durch 850 gleich 639,20 Euro, Minderung 159,80 Euro;
     Martina hätte außerdem Verbesserung oder Austausch verlangen können, solange sie nicht umgestiegen ist (Annahme: Der Aufwand

@@ -101,8 +101,7 @@ Rechtsprechung vor (Bestimmungen seit 1. Oktober 2026).
 ## Nicht modelliert
 
 * Der Inhalt der Garantiebestimmungen, der Umfang der Garantie, Garantien gegenüber Unternehmern.
-* § 9b Abs 2, 4 und 5 (Begriffe, angemessener Preis und Zeitraum, Ersatzware) und § 9c Abs 1 Satz 2, Abs 2 Satz 2, Abs 3 Satz 2
-  (Begriffsbestimmungen); § 9d (Informationspflichten, Richtpreise).
+* § 9b Abs 2, 4 und 5 und die Begriffsbestimmungen des § 9c stehen in `KSchG.Herstellerreparatur`; § 9d (Informationspflichten, Richtpreise).
 * Die Haftung für Schäden nach § 9a Abs 4 in der Höhe (Verschulden und Schaden sind Eingaben).
 
 Keine Rechtsauskunft. Siehe README.

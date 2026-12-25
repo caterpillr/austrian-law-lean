@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Zinserlass, Gefahrtragung und Anzeige beim Bestandvertrag (§§ 1104 bis 1108 ABGB)
 
-Fassung: RIS, geltende Fassung vom 14. Dezember 2026, CC BY 4.0, Allgemeines bürgerliches Gesetzbuch (ABGB, Gesetzesnummer `10001622`), im Fünf u. zwanzigsten Hauptstück: § 1104 (`NOR12018833`, Überschrift „Fälle und Bedingungen einer Erlassung des Zinses.“), § 1105 (`NOR12018834`), § 1106 (`NOR12018835`), § 1107 (`NOR12018836`), § 1108 (`NOR12018837`). Die Erhaltungspflicht und die Zinsbefreiung bei sonstiger Unbrauchbarkeit (§ 1096) stehen in `MRG.Mietvertrag`; zu Lasten, Zins und Vorauszahlung siehe `ABGB.BestandZins`.
+Fassung: RIS, geltende Fassung vom 14. Dezember 2026, CC BY 4.0, Allgemeines bürgerliches Gesetzbuch (ABGB, Gesetzesnummer `10001622`), im Fünf u. zwanzigsten Hauptstück: § 1104 (`NOR12018833`, Überschrift „Fälle und Bedingungen einer Erlassung des Zinses.“), § 1105 (`NOR12018834`), § 1106 (`NOR12018835`), § 1107 (`NOR12018836`), § 1108 (`NOR12018837`). Die Erhaltungspflicht und die Zinsbefreiung bei sonstiger Unbrauchbarkeit (§ 1096) stehen in `ABGB.BestandErhaltungZinsbefreiung`; zu Lasten, Zins und Vorauszahlung siehe `ABGB.BestandZins`.
 
 Zitate:
 * **§ 1104 ABGB:** „Wenn die in Bestand genommene Sache wegen außerordentlicher Zufälle, als Feuer, Krieg oder Seuche, großer Überschwemmungen, Wetterschläge, oder wegen gänzlichen Mißwachses gar nicht gebraucht oder benutzt werden kann, so ist der Bestandgeber zur Wiederherstellung nicht verpflichtet, doch ist auch kein Miet- oder Pachtzins zu entrichten.“

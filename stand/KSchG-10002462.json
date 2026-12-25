@@ -293,8 +293,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VGG/Garantie.lean",
-        "AustrianLawLean/Faelle/Gewaehrleistung.lean"
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/KSchG/Herstellerreparatur.lean",
+        "AustrianLawLean/VGG/Garantie.lean"
       ],
       "notiz": "Reparaturverpflichtung des Herstellers; ab 2026-10-01; im PLAN als „Garantie“ genannt, es ist die Reparaturpflicht"
     },
@@ -308,6 +309,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/KSchG/Herstellerreparatur.lean",
         "AustrianLawLean/VGG/Garantie.lean"
       ],
       "notiz": "Reparaturverpflichtung des Bevollmächtigten, Importeurs und Vertreibers; ab 2026-10-01"
@@ -323,6 +325,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/KSchG/Herstellerreparatur.lean",
         "AustrianLawLean/KSchG/RuecktrittFristende.lean",
         "AustrianLawLean/VGG/Garantie.lean"
       ],
