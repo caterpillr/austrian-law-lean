@@ -113,28 +113,17 @@ Abfragen: `ris.py judikatur "PSG §34" --gericht Justiz` (7 Treffer) und `"PSG �
 ## Nicht modelliert
 
 * @nicht-modelliert p1/abs1: Begriff der Privatstiftung; keine eigene Voraussetzung, die sich rechnen lässt.
-* @nicht-modelliert p5/t1/satz3: Mitteilung des Begünstigten ans Finanzamt; sie ändert nichts daran, wer begünstigt ist.
-* @nicht-modelliert p33/abs1/satz2: Änderung vor dem Entstehen durch den Vorstand; Änderungen kommen mit dem zweiten Paket zum PSG.
-* @nicht-modelliert p33/abs2: Änderung nach dem Entstehen, wie zu Abs 1 Satz 2.
-* @nicht-modelliert p33/abs3: Eintragung der Änderung, wie zu Abs 1 Satz 2.
-* @nicht-modelliert p35/abs1: Auflösung; kommt mit dem zweiten Paket zum PSG.
-* @nicht-modelliert p35/abs2: Auflösung; kommt mit dem zweiten Paket zum PSG.
-* @nicht-modelliert p35/abs3: Auflösung; kommt mit dem zweiten Paket zum PSG.
-* @nicht-modelliert p35/abs4: Auflösung; kommt mit dem zweiten Paket zum PSG.
-* @nicht-modelliert p35/abs5: Auflösung; kommt mit dem zweiten Paket zum PSG.
-* @nicht-modelliert p35/abs6: Auflösung; kommt mit dem zweiten Paket zum PSG.
 * § 15 Abs 3 und 3a PSG (Beteiligte an einem juristischen Begünstigten, Beauftragte): hier eine Eingabe über
   `Mitglied.begunstigterOderAngehoeriger`; `PSG.Stiftungsvorstand` rechnet sie aus, auch für frühere Fassungen.
-* Zuwendungen, Letztbegünstigte, Änderungsrechte (§ 33 Abs 2 Satz 1 nur
-  zitiert), Auflösung außerhalb des Widerrufs (§ 35), Gläubigerzugriff (OGH RS0120752). Die Entstehung, die Organe und den Inhalt
+* Der Zugriff von Gläubigern des Stifters (OGH RS0120752). Die Entstehung, die Organe und den Inhalt
   der Stiftungsurkunde behandeln `PSG.Entstehung`, `PSG.Stiftungsvorstand`, `PSG.Stiftungspruefer`, `PSG.Aufsichtsrat`, `PSG.Organe`
-  und `PSG.Stiftungserklaerung`.
+  und `PSG.Stiftungserklaerung`, Änderungen `PSG.Aenderung`, das Ende `PSG.Aufloesung`, die Meldung ans Finanzamt
+  `PSG.UmwandlungUebergang`.
 * Die Besteuerung der Privatstiftung (Zwischenbesteuerung nach § 13 Abs 3 KStG, 27,5 Prozent ab
   2026 nach § 22 Abs 2 KStG, Kapitalertragsteuer auf Zuwendungen) und das Stiftungseingangssteueräquivalent
   (siehe `PSG.Grunderwerb`).
 * Ob eine Tätigkeit „gewerbsmäßig“ ist und über eine „bloße Nebentätigkeit“ hinausgeht (Einzelfall,
-  `verstossGegenVerbote` nimmt das Ergebnis als Eingabe), Abs 3 Satz 2 des § 35 (Auflösung durch das
-  Gericht nach Unterlassungsanordnung).
+  `verstossGegenVerbote` nimmt das Ergebnis als Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
 -/

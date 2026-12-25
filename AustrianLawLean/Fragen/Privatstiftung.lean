@@ -1,12 +1,15 @@
+import AustrianLawLean.PSG.Aufloesung
+import AustrianLawLean.PSG.Auskunft
 import AustrianLawLean.PSG.Entstehung
 import AustrianLawLean.PSG.Organe
 import AustrianLawLean.PSG.Stiftungserklaerung
 import AustrianLawLean.PSG.Stiftungspruefer
+import AustrianLawLean.PSG.UmwandlungUebergang
 
 /-!
 # Fragen: Wer darf in der Privatstiftung mitreden, und wer kontrolliert sie?
 
-Beispielfragen zu §§ 1 bis 28 PSG (Errichtung, Vorstand, Prüfer, Aufsichtsrat, Beirat). Die Antworten gelten im Modell (siehe Dateikopf der Module). Alle Personen und Unternehmen sind erfunden. Keine Rechtsauskunft. Siehe README.
+Beispielfragen zum Privatstiftungsgesetz (Errichtung, Vorstand, Prüfer, Aufsichtsrat, Beirat, Auskunft, Änderung, Auflösung, Meldung ans Finanzamt). Die Antworten gelten im Modell (siehe Dateikopf der Module). Alle Personen und Unternehmen sind erfunden. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Privatstiftung
@@ -88,6 +91,89 @@ open PSG.Stiftungspruefer in
     **Antwort:** Nein. Ihn bestellt das Gericht oder, wenn es einen gibt, der Aufsichtsrat. (§ 20 Abs 1 PSG) -/
 theorem frage_privatstiftung_pruefer_aussuchen :
     Amt.stiftungspruefer.besteller false = .gericht ∧ Amt.stiftungspruefer.besteller true = .aufsichtsrat := by
+  decide
+
+/-! ## Bücher und Auskunft -/
+
+open PSG.Pruefung in
+/-- **Frage:** Finden Sie den Jahresabschluss einer Privatstiftung im Firmenbuch, so wie den einer GmbH?
+    **Antwort:** Nein. Die Privatstiftung muss Bücher führen und sie prüfen lassen, aber die Regeln über das Einreichen beim Firmenbuch gelten für sie nicht. Begünstigte dürfen den Jahresabschluss bei der Privatstiftung einsehen. (§ 18, § 30 PSG) -/
+theorem frage_privatstiftung_jahresabschluss_firmenbuch :
+    giltFuerPrivatstiftung ⟨193, false, 0⟩ = true ∧ giltFuerPrivatstiftung ⟨277, false, 0⟩ = false ∧ PSG.Auskunft.anspruch .ja .jahresabschluss .nein = .besteht := by
+  decide
+
+open PSG.Auskunft in
+/-- **Frage:** Ihre Großmutter hat Sie in der Zusatzurkunde als weitere Begünstigte eingesetzt. Dürfen Sie diese Urkunde sehen?
+    **Antwort:** Ja, sobald Sie begünstigt sind. Antwortet die Privatstiftung nicht in angemessener Zeit, können Sie zum Gericht gehen. Sind Sie erst ab Ihrem 30. Geburtstag begünstigt, müssen Sie bis dahin warten. (§ 30 PSG, OGH RS0119643) -/
+theorem frage_privatstiftung_zusatzurkunde_sehen :
+    anspruch (PSG.Privatstiftung.aktuellBegunstigt .inErklaerungBezeichnet false) .stiftungszusatzurkunde .nein = .besteht ∧
+    gerichtKannAnordnen true .ja .stiftungszusatzurkunde .nein .ja = .besteht ∧
+    anspruch (PSG.Privatstiftung.aktuellBegunstigt .inErklaerungBezeichnet true) .stiftungszusatzurkunde .nein = .nichtGeregelt := by
+  decide
+
+open PSG.Auskunft in
+/-- **Frage:** Sie sind begünstigt und glauben, dass der Vorstand Geld veruntreut. Können Sie eine Sonderprüfung beantragen?
+    **Antwort:** Nein. Das können nur die Organe der Privatstiftung und ihre Mitglieder, zum Beispiel ein einzelnes Mitglied des Vorstands oder der Stiftungsprüfer. (§ 31 Abs 1 PSG) -/
+theorem frage_privatstiftung_sonderpruefung :
+    anordnen .begunstigter .ja .unredlichkeit true .ja = .nichtGeregelt ∧ anordnen .mitgliedEinesOrgans .ja .unredlichkeit true .ja = .besteht ∧
+    anordnen .stiftungsorgan .ja .unredlichkeit true .ja = .besteht := by
+  decide
+
+/-! ## Ändern -/
+
+open PSG.Aenderung in
+/-- **Frage:** Sie haben mit Ihrem Mann eine Privatstiftung errichtet und sich beide Änderungen vorbehalten. Ihr Mann ist gestorben. Können Sie die Begünstigten jetzt allein ändern?
+    **Antwort:** Nein, außer die Stiftungsurkunde erlaubt es für diesen Fall. Sonst kann nur noch der Vorstand ändern, und zwar nur bei geänderten Verhältnissen, im Rahmen des Zwecks und mit Genehmigung des Gerichts. (§ 3 Abs 2, § 33 Abs 2 PSG) -/
+theorem frage_privatstiftung_witwe_aendert :
+    stifterAendertDanach .einerVonMehrerenWeggefallen false true .ja .gewoehnlich false = .ausgeschlossen ∧
+    stifterAendertDanach .einerVonMehrerenWeggefallen true true .ja .gewoehnlich false = .besteht ∧
+    vorstandAendertDanach .einerVonMehrerenWeggefallen false false .ja .ja .ja = .besteht ∧ gilt .besteht .stiftungsvorstand false true = .ausgeschlossen := by
+  decide
+
+open PSG.Aenderung in
+/-- **Frage:** Sie haben vergessen, sich den Widerruf Ihrer Privatstiftung vorzubehalten. Können Sie das später ergänzen, weil Sie sich Änderungen vorbehalten haben?
+    **Antwort:** Nein. Ist die Privatstiftung einmal eingetragen, geht das nicht mehr. (§ 33 Abs 2, § 34 PSG, OGH RS0127006) -/
+theorem frage_privatstiftung_widerruf_nachholen :
+    stifterAendertDanach .alleVorhanden false true .ja .widerrufsrechtEinfuehren false = .ausgeschlossen ∧
+    stifterAendertDanach .alleVorhanden false true .ja .gewoehnlich false = .besteht := by
+  decide
+
+/-! ## Das Ende -/
+
+open PSG.Aufloesung ZPO.UebergangRegel in
+/-- **Frage:** Eine Privatstiftung, die Ihre Familie versorgen soll, steht seit 2. März 1994 im Firmenbuch. Läuft sie ewig?
+    **Antwort:** Nein, nicht von selbst. Nach 100 Jahren, also im März 2094, muss der Vorstand sie auflösen, wenn nicht alle Letztbegünstigten sie verlängern. Verlängern können sie öfter, jedes Mal um höchstens 100 Jahre. (§ 35 Abs 2 Z 3 PSG) -/
+theorem frage_privatstiftung_hundert_jahre :
+    familienstiftung.vorstandMussAufloesen (kt 2094 3 1) = .nichtGeregelt ∧ familienstiftung.vorstandMussAufloesen (kt 2094 3 3) = .besteht ∧
+    { familienstiftung with verlaengerungen := [100] }.vorstandMussAufloesen (kt 2094 3 3) = .nichtGeregelt ∧
+    { familienstiftung with verlaengerungen := [100, 100] }.vorstandMussAufloesen (kt 2194 3 3) = .nichtGeregelt := by
+  decide +kernel
+
+open PSG.Aufloesung in
+/-- **Frage:** Sie widerrufen Ihre Privatstiftung, wie Sie es sich vorbehalten haben. Wer bekommt das Vermögen?
+    **Antwort:** Sie selbst, wenn die Stiftungserklärung nichts anderes sagt. Vorher löst der Vorstand die Privatstiftung auf, und die Schulden werden bezahlt. (§ 35 Abs 2 Z 1, § 36 Abs 4 PSG) -/
+theorem frage_privatstiftung_widerruf_vermoegen :
+    (Rest.mk true false true true false).empfaenger = .stifter ∧ (Rest.mk true true true true false).empfaenger = .letztbegunstigter ∧
+    Grund.widerrufDesStifters.aufgeloest true false = .nichtGeregelt := by
+  decide
+
+open PSG.Aufloesung ZPO.UebergangRegel in
+/-- **Frage:** Eine Privatstiftung wird aufgelöst, am 3. März 2025 erscheint der Aufruf an die Gläubiger. Wann bekommt der Letztbegünstigte das Vermögen frühestens?
+    **Antwort:** Am 4. März 2026. Vorher muss ein Jahr vergehen. Ist noch eine Schuld strittig, braucht der Gläubiger außerdem eine Sicherheit. (§ 36 Abs 2 PSG, § 213 AktG) -/
+theorem frage_privatstiftung_ein_jahr_warten :
+    uebertragungErlaubt (some (kt 2025 3 3)) (kt 2026 3 3) .nein .nein false = some .ausgeschlossen ∧
+    uebertragungErlaubt (some (kt 2025 3 3)) (kt 2026 3 4) .nein .nein false = some .nichtGeregelt ∧
+    uebertragungErlaubt (some (kt 2025 3 3)) (kt 2026 3 4) .nein .ja false = some .ausgeschlossen := by
+  decide +kernel
+
+/-! ## Finanzamt -/
+
+open PSG.UmwandlungUebergang ZPO.UebergangRegel in
+/-- **Frage:** Sie sitzen im Stiftungsvorstand und haben beschlossen, dass zwei Enkel des Stifters Geld bekommen. Müssen Sie das jemandem melden?
+    **Antwort:** Ja, sofort und elektronisch dem Finanzamt für Großbetriebe. Verschweigen Sie beide, drohen bis zu 40.000 Euro Strafe. (§ 5, § 42 PSG) -/
+theorem frage_privatstiftung_meldung_finanzamt :
+    meldepflicht (kt 2026 3 2) .durchVorstand = .besteht ∧ meldungAn (kt 2026 3 2) = some .fuerGrossbetriebe ∧
+    hoechsteGeldstrafe (kt 2026 3 2) 2 false false = some 40000 := by
   decide
 
 end AustrianLawLean.Fragen.Privatstiftung

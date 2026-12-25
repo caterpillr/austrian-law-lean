@@ -906,7 +906,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/AussStrG/Rechtskraft.lean"
+        "AustrianLawLean/AussStrG/Rechtskraft.lean",
+        "AustrianLawLean/PSG/Aufloesung.lean"
       ]
     },
     {
