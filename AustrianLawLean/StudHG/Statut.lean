@@ -5,7 +5,7 @@ import AustrianLawLean.StudHG.Ausnahmen
 # Studentenheim: Vertragsinhalt, Heimstatut, Betriebspflicht und Vergabe (§§ 5, 9, 11, 15 StudHG)
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Studentenheimgesetz (StudHG, BGBl. Nr. 291/1986,
-Gesetzesnummer 10009618, zuletzt geändert durch BGBl. I Nr. 15/2019): § 5 (`NOR40212075`), § 9 (`NOR40212080`), § 11
+Gesetzesnummer `10009618`, zuletzt geändert durch BGBl. I Nr. 15/2019): § 5 (`NOR40212075`), § 9 (`NOR40212080`), § 11
 (`NOR40212082`), § 15 (`NOR40212086`), alle ab 1. 9. 2019.
 
 Zitate:
