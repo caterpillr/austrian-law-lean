@@ -1257,8 +1257,11 @@ import AustrianLawLean.EStG.Zuschlaege
 import AustrianLawLean.EStG.Zuzugsbeguenstigung
 import AustrianLawLean.EuWO.Mandatsverteilung
 import AustrianLawLean.EuWO.Nachruecken
+import AustrianLawLean.EuWO.Stimmabgabe
 import AustrianLawLean.EuWO.Stimmzettel
 import AustrianLawLean.EuWO.Waehlerverzeichnis
+import AustrianLawLean.EuWO.Wahlbehoerden
+import AustrianLawLean.EuWO.Wahlhandlung
 import AustrianLawLean.EuWO.Wahlkarte
 import AustrianLawLean.EuWO.Wahlrecht
 import AustrianLawLean.EuWO.Wahlvorschlag
@@ -1714,6 +1717,7 @@ import AustrianLawLean.Fragen.ErstattungGesamt
 import AustrianLawLean.Fragen.Erwachsenenschutz
 import AustrianLawLean.Fragen.Europawahl
 import AustrianLawLean.Fragen.EuropawahlAblauf
+import AustrianLawLean.Fragen.EuropawahlWahltag
 import AustrianLawLean.Fragen.Fachhochschule
 import AustrianLawLean.Fragen.Fahrgastrechte
 import AustrianLawLean.Fragen.FahrlaessigeToetung
