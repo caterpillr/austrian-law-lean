@@ -12,7 +12,7 @@ der §§ 10, 12 bis 15 und 17.
 
 ## Geltungsbeginn
 
-Jede Funktion bekommt den Tag der Leistung (`stichtag`) und sagt `none` für Tage vor dem Wortlaut, den sie abbildet:
+Jede Funktion bekommt den Tag der Leistung (`stichtag`) und sagt für frühere Tage als den abgebildeten Wortlaut `none`:
 § 8a seit 1. 9. 2024 (§ 60 Abs 2x), § 10 seit 1. 1. 2004 (Abs 2b), § 17 Abs 4 seit 1. 1. 2008 (Abs 2i). Für §§ 12 Abs 1 bis
 3, 13 Abs 1 bis 3, 14, 15 Abs 2 und 3, 17 Abs 2 und 3 stand derselbe Regelungsinhalt in der Fassung zum 1. 1. 2010; frühere
 Tage sind nicht gelesen. § 12 Abs 5 gilt seit 1. 10. 2013 (Abs 2o), § 15 Abs 1 (eine Obergrenze für alle Dienstgrade) seit
