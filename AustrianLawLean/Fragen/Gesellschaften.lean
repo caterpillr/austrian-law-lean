@@ -20,6 +20,8 @@ import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.UGB.UebergangHandelsrechtsaenderung
+import AustrianLawLean.AktG.Ueberpruefung225c
+import AustrianLawLean.AktG.Glaeubiger226
 
 /-!
 # Fragen: Gesellschaften, Verein, AG, Genossenschaft
@@ -271,6 +273,39 @@ theorem frage_alte_depotbestaetigung :
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 14⟩ ⟨2026, 12, 24⟩ true (some 30) true = some .ausgeschlossen ∧
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 17⟩ ⟨2026, 12, 24⟩ true none false = some .nichtGeregelt := by
   decide +kernel
+
+open AktG.Ueberpruefung225c in
+open AVG.Fristen (tagNr) in
+open Grundlagen.Fristende (argKalender) in
+open ZPO.UebergangRegel (kt) in
+/-- **Frage:** Ihre AG wurde verschmolzen und Sie haben zu wenige neue Aktien bekommen. Können Sie das überprüfen lassen?
+    **Antwort:** Ja, wenn Sie seit dem Beschluss durchgehend Aktionär waren und nicht verzichtet haben (§ 225c Abs 3 AktG). Stellen Sie den
+    Antrag beim Gericht binnen eines Monats ab der Bekanntmachung der Eintragung (§ 225e Abs 2). Ist das Umtauschverhältnis nicht angemessen,
+    bekommen Sie einen Ausgleich in Geld (§ 225c Abs 1); die Gesellschaft kann beim Gericht beantragen, stattdessen Aktien zu geben
+    (§ 225e Abs 3). Eine Mindestbeteiligung brauchen Sie seit November 2011 nicht mehr. -/
+theorem frage_verschmelzung_zu_wenig_aktien :
+    antragsberechtigt225c ⟨2026, 12, 24⟩ false .ja false ⟨1, 100000000, false⟩ = some .besteht ∧
+    antragsberechtigt225c ⟨2026, 12, 24⟩ false .ja true ⟨1, 100000000, false⟩ = some .ausgeschlossen ∧
+    antragsberechtigt225c ⟨2026, 12, 24⟩ false .nein false ⟨1, 100000000, false⟩ = some .ausgeschlossen ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 10) (tagNr 2026 4 10) true = some .ja ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 11) (tagNr 2026 4 11) true = some .nein ∧
+    anspruch225c ⟨2026, 12, 24⟩ .ja false = some .besteht ∧
+    ermaechtigungsantrag225e ⟨2026, 12, 24⟩ true = some .besteht := by
+  decide +kernel
+
+open AktG.Glaeubiger226 in
+open Grundlagen.Fristende (argKalender) in
+open ZPO.UebergangRegel (kt) in
+/-- **Frage:** Die AG, die Ihnen Geld schuldet, wird mit einer anderen verschmolzen. Bekommen Sie eine Sicherheit?
+    **Antwort:** Nein, nicht von selbst. Sie müssen sich binnen sechs Monaten ab der Eintragung melden (§ 226 Abs 1 AktG). Außerdem müssen
+    Sie glaubhaft machen, dass die Verschmelzung die Zahlung Ihrer Forderung gefährdet. Soweit Sie schon Zahlung verlangen können, bekommen
+    Sie keine Sicherheit. -/
+theorem frage_verschmelzung_sicherheit :
+    sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 9 1) false .ja .nein = some .besteht ∧
+    sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 9 1) false .nein .nein = some .ausgeschlossen ∧
+    sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2027 1 4) false .ja .nein = some .ausgeschlossen ∧
+    sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 9 1) false .ja .ja = some .ausgeschlossen := by
+  decide
 
 open AktG.Anfechtung195 in
 /-- **Frage:** Sie waren nicht bei der Hauptversammlung Ihrer AG. Können Sie einen Beschluss allein deshalb anfechten, weil er Ihnen

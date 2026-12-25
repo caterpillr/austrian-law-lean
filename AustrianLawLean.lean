@@ -344,6 +344,7 @@ import AustrianLawLean.AktG.AufsichtsratAufgaben
 import AustrianLawLean.AktG.AufsichtsratSitzungen
 import AustrianLawLean.AktG.AufsichtsratVerantwortung
 import AustrianLawLean.AktG.AufsichtsratWahl
+import AustrianLawLean.AktG.Ausgleich225i
 import AustrianLawLean.AktG.BedingteKapitalerhoehung159
 import AustrianLawLean.AktG.Durchfuehrung155
 import AustrianLawLean.AktG.EigeneAktien65a
@@ -356,6 +357,8 @@ import AustrianLawLean.AktG.ErwerbEigenerAktien65
 import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.AktG.FormKonzern
 import AustrianLawLean.AktG.GenehmigtesKapital169
+import AustrianLawLean.AktG.Glaeubiger226
+import AustrianLawLean.AktG.Gremium225g
 import AustrianLawLean.AktG.GruenderFirma
 import AustrianLawLean.AktG.Gruendungshaftung39
 import AustrianLawLean.AktG.Grundzuege
@@ -366,6 +369,7 @@ import AustrianLawLean.AktG.Kapitalerhoehung149
 import AustrianLawLean.AktG.Kapitalherabsetzung175
 import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.NahestehendeGeschaefte
+import AustrianLawLean.AktG.Neugruendung233
 import AustrianLawLean.AktG.Nichtigkeit199
 import AustrianLawLean.AktG.PruefungAnmeldung
 import AustrianLawLean.AktG.Satzung
@@ -375,6 +379,8 @@ import AustrianLawLean.AktG.Schuldverschreibungen174
 import AustrianLawLean.AktG.Sonderpruefung130
 import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.AktG.TeilnahmeVertretung
+import AustrianLawLean.AktG.Ueberpruefung225c
+import AustrianLawLean.AktG.Vereinfacht231
 import AustrianLawLean.AktG.VereinfachteHerabsetzung182
 import AustrianLawLean.AktG.VorstandBezuege
 import AustrianLawLean.AktG.VorstandPflichten
