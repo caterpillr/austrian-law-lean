@@ -1,0 +1,108 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000034",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40027957",
+      "hash": "sha256:f3b8b7885b42246d064b5dd88a475e9439a4b4c0852c0a0f1b461ee6e32bd67d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LSB40000677",
+      "hash": "sha256:5a744277849e67c423dd07770ddcbf7e12644d119c6cf1367e62b868e42972a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LSB40026056",
+      "hash": "sha256:5858d6eff4004da6b40c21abaf14602678e0b487202a5fdc71be0e3c54d7f27f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LSB40026057",
+      "hash": "sha256:7f57a073def2d862cb7aba4b1b857eac0fd1a7cb3296dbee0ee03f0e57081425",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LSB40017477",
+      "hash": "sha256:ee9c9f824d48bda660c3e7d0b8623d03da16159f802fbd4e18b34e1f8d08a886",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LSB40017758",
+      "hash": "sha256:00c8139566d71492333efed0c2194f719ce204a4aa648ca0c3e3b44edf74b25f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "L-VBG 2000",
+      "gesetzesnummer": "20000034",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LSB40031547",
+      "hash": "sha256:94b345c8a1145e20947b64de4d414d9ded47b79ddebaf2c7338c56f08e9233e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgLVBG/Kuendigung.lean"
+      ],
+      "notiz": "Abs 34: Außerkrafttreten der §§ 1 bis 21, 28 bis 71 und 72 bis 75 mit 1. 7. 2027 (LGBl. Nr. 68/2026)"
+    }
+  ]
+}

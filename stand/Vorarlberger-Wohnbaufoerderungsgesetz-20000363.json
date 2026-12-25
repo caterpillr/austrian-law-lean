@@ -96,6 +96,121 @@
       ],
       "land": "Vorarlberg",
       "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40004995",
+      "hash": "sha256:fa9b8f8de8aa2cd22f176bd246c69241ef6218033614d048e5453b0c2854a8fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Rueckforderung.lean"
+      ],
+      "historisch": [
+        "LVB40024359"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40004996",
+      "hash": "sha256:2a97eddaee28377c82b54bae975749906bc64a05232695ce56a83d81caf03401",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "LVB40004997",
+      "hash": "sha256:0b1b51b26bab256575abddc04c31ed067165ca03f961ebf32a2f762677a8f882",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40005002",
+      "hash": "sha256:8ff7909732f3844d710412b6d9e1fa56dcec17c150de38defa60d1d15dd8fdc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40005003",
+      "hash": "sha256:d6d0dbf037947b4e4fb64d7386bf9039b4ac3aa137f1cceadfe6c9b55e128d02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "LVB40005004",
+      "hash": "sha256:3115222a46ef467775c7e13da60caeb3fcae14fb3af619198fb9f160a821bd7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40005008",
+      "hash": "sha256:c88fcaf2480f63da6aacf7343ef7fedf0f46215d78d1dcb41c6871585885ae0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LVB40033016",
+      "hash": "sha256:106cf8239e030fc17223686e086b2d36f787ca13380b88199c01153aa62ee843",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Rueckforderung.lean"
+      ]
     }
   ],
   "judikatur": [
