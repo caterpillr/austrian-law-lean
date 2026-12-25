@@ -52,6 +52,31 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none` (Daten oben); früh
   1 m); § 42 Abs 2 und 3; § 45 Abs 1 Sätze 1, 2 und 4, Abs 2 und 3 im Einzelnen (nur die Entbehrlichkeit und die Preisbedingung).
 * § 46 Abs 1 (Festsetzung der Vergütung) und Abs 2 Sätze 3 bis 5; die Höhe aller Entschädigungen.
 * § 51 Abs 1 Satz 3 (hochwüchsige Kulturpflanzen), Abs 2 Satz 5 (fachgerechter Schnitt), Abs 3 Sätze 2 und 3 (Forstrecht).
+
+Zuordnung der übrigen Stellen:
+* @nicht-modelliert 20000303/p23/abs1: Ermächtigung der Gemeinde zur Erhebung; die Verordnung selbst ist nicht modelliert
+* @nicht-modelliert 20000303/p23/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p23/abs4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p23/abs8/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p41/abs2/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p41/abs6: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p45/abs1/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p45/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p23/abs7/satz2: dingliche Wirkung, keine eigene Rechtsfolge im Modell
+* @nicht-modelliert 20000303/p41/abs2/satz1: Erlassungsvoraussetzungen der Verordnung (Wertungen); in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p41/abs3: Verfahrensablauf, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000303/p41/abs4: Verfahrensablauf, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000303/p42/abs1/satz2: Zuständigkeit für die Entscheidung über Gegenstand und Umfang, nicht modelliert
+* @nicht-modelliert 20000303/p42/abs2: Vereinbarung mehrerer Straßenerhalter bzw. Verweis auf Eisenbahn- und Luftfahrtrecht, nicht modelliert
+* @nicht-modelliert 20000303/p42/abs3: Vereinbarung mehrerer Straßenerhalter bzw. Verweis auf Eisenbahn- und Luftfahrtrecht, nicht modelliert
+* @nicht-modelliert 20000303/p45/abs1/satz1: Verpflichtung zu Hand- und Zugdiensten, Geräten und Liegenschaften; modelliert sind nur Entbehrlichkeit und Preisbedingung
+* @nicht-modelliert 20000303/p45/abs1/satz4: Verpflichtung zu Hand- und Zugdiensten, Geräten und Liegenschaften; modelliert sind nur Entbehrlichkeit und Preisbedingung
+* @nicht-modelliert 20000303/p45/abs2/satz2: Verpflichtung zu Hand- und Zugdiensten, Geräten und Liegenschaften; modelliert sind nur Entbehrlichkeit und Preisbedingung
+* @nicht-modelliert 20000303/p51/abs1/satz3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p51/abs2/satz5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p51/abs3/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p51/abs2/satz4: Verweis auf die Entschädigungsregeln der §§ 37 und 38, hier nicht gerechnet
+* @nicht-modelliert 20000303/p51/abs3/satz3: Verweis auf die Entschädigungsregeln der §§ 37 und 38, hier nicht gerechnet
 -/
 
 -- Modultabelle: §§ 23, 41, 42, 45, 51 Kärntner Straßengesetz 2017 (Pflanzabstand und Überhang, Straßenwasser, Straßenbeitrag, Bausperre, Leistungen bei Elementarereignissen) | `strassenbeitraege_hoechstens`, `ueberhang_ohne_entschaedigung`

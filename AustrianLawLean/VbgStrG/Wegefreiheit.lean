@@ -51,6 +51,22 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none`: §§ 33, 34, 37 ab
 * § 36 Abs 2 (Ausnahmebewilligung: nur als Tatsache `bewilligteAusnahme`); die Lage des Streifens nach dem Wasserstand.
 * § 37 Abs 2 und 3 (Kundmachung; Pfade); ob eine Verordnung nach § 37 wirksam erlassen ist, ist die Tatsache `beschraenkt`.
 * Jagd-, Forst- und Naturschutzrecht, die daneben gelten; insbesondere das Betretungsrecht des Waldes nach § 33 ForstG 1975.
+
+Zuordnung der übrigen Stellen:
+* @nicht-modelliert 20000752/p33/abs1/satz2: Verordnungsermächtigung zur Gestaltung der Zeichen
+* @nicht-modelliert 20000752/p34/abs2/satz2: Verordnungsermächtigung zur Gestaltung der Zeichen
+* @nicht-modelliert 20000752/p34/abs2/satz3: Verordnungsermächtigung zur Gestaltung der Zeichen
+* @nicht-modelliert 20000752/p33/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p33/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p33/abs6/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p33/abs6/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p33/abs7/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p33/abs7/satz3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p34/abs2/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p36/abs1/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p36/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p37/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p37/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 -/
 
 -- Modultabelle: §§ 33 bis 37 Vorarlberger Straßengesetz (Wanderwege, Wegefreiheit in unproduktivem und land- und forstwirtschaftlichem Gebiet und am Bodenseeufer) | `bodensee_ohne_gemeindebeschraenkung`, `radfahren_nicht_gedeckt`
@@ -192,7 +208,7 @@ def ersatzwegBelagZulaessig (tag : Datum) (hartbelag : Bool) : Option Bool := se
     Zurückberechnete Frist: Ist der letzte Tag ein freier Tag, ist offen, ob schon der Werktag davor nötig ist.
     @key 20000752/p33/abs6/satz3 -/
 def verlegungRechtzeitigAngekuendigt (k : Fristkalender) (verstaendigung verlegung : Datum) : Option Wertung :=
-  if verstaendigung.lt ab2021 then none
+  if verstaendigung.lt ab2021 ∨ verlegung.lt ⟨2000, 1, 1⟩ then none
   else some ((Fristfunktion.rueckwaerts.ende k (verlegung.toTag - 42)).rechtzeitig verstaendigung.toTag)
 
 /-- **§ 33 Abs 7**: Antrag auf Festsetzung der Entschädigung bei der Bezirkshauptmannschaft spätestens drei Jahre nach der Verlegung

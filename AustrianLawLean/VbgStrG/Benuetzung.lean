@@ -51,6 +51,34 @@ Zustimmungen nach dem Bundesstraßengesetz 1971 und die nach § 63 Abs 6 weiterg
 * Bedingungen, Befristung und Widerruf der Zustimmung (§ 5 Abs 2 Sätze 2 bis 4, § 6 Abs 1 Sätze 3 bis 5) und die Beseitigung nach § 6
   Abs 3; straßenpolizeiliche und kraftfahrrechtliche Bewilligungen.
 * § 39 Abs 1 und 2 (Erhaltungszustand, Verordnung); § 93 StVO selbst.
+
+Zuordnung der übrigen Stellen:
+* @nicht-modelliert 20000752/p4/abs3/satz2: Zuständigkeit und Parteistellung, Verfahrensablauf, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000752/p4/abs4: Zuständigkeit und Parteistellung, Verfahrensablauf, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000752/p4/abs5: Zuständigkeit und Parteistellung, Verfahrensablauf, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000752/p7/abs1: Zuständigkeit und Parteistellung, Verfahrensablauf, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000752/p4/abs6/satz2: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
+* @nicht-modelliert 20000752/p4/abs6/satz3: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
+* @nicht-modelliert 20000752/p5/abs4: Höhe von Entgelt und Kostenersatz sowie Rechtsweg, nicht modelliert
+* @nicht-modelliert 20000752/p5/abs2/satz2: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p5/abs2/satz3: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p6/abs1/satz3: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p6/abs1/satz4: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p6/abs1/satz5: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p6/abs3: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p6/abs4: Bedingungen, Widerruf, Wirkung, Beseitigung und Kosten der Zustimmung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p7/abs2: Pflichten des Straßenerhalters zu Eigentum, Grundbuch und Kosten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p7/abs3: Pflichten des Straßenerhalters zu Eigentum, Grundbuch und Kosten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p7/abs5: Pflichten des Straßenerhalters zu Eigentum, Grundbuch und Kosten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p39/abs1: Erhaltungsmaßstab und Verordnungsermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p39/abs2: Erhaltungsmaßstab und Verordnungsermächtigung; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p64/abs2: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p64/abs3: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p64/abs4: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p64/abs5: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p64/abs6: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p64/abs7: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p64/abs8: Übergangsbestimmungen zu übernommenen Bundesstraßen, Gehsteigeigentum und älteren Verfahren; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 -/
 
 -- Modultabelle: §§ 4 bis 7, 39, 64 Vorarlberger Straßengesetz (Gemeingebrauch und Beschränkung, Sondergebrauch, Zufahrten, Gefahren- und Räumpflicht) | `alte_zustimmung_genuegt`, `fussweg_keine_gefahrenpflicht`
