@@ -231,7 +231,7 @@ theorem frage_werbefahrt_bestellung :
     KSchG.Ruecktritt.hatRuecktrittsrecht { verbrauchergeschaeft := true, ort := .werbefahrt, gewOVerstoss := true } = true ∧
     FAGG.Verbraucherkauf.ruecktrittsfristTage
       { verbraucher := true, ort := .ausserhalbGeschaeftsraeume, erstabschluss := true, unerbetenerBesuchUnterDruck := false,
-        ausnahme := .keine, ueberRuecktrittsrechtBelehrt := true, ueberRuecksendekostenBelehrt := true } = 14 := by
+        ausnahme := .keine, ueberRuecktrittsrechtBelehrt := true, ueberRuecksendekostenBelehrt := true } ⟨2026, 11, 2⟩ = (14, 14) := by
   decide +kernel
 
 /-! ## Betrieb weiterführen, Geschäftsführer und Nebenrechte -/

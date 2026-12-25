@@ -38,7 +38,7 @@ oder § 7 des Oö. Tanzschulgesetzes 2010 in den gezeigten Treffern. Keine Abfra
 * **Berechtigung nach vollständiger Anzeige (`ooe_berechtigung_grenze`):** Eine vollständige Anzeige berechtigt
   (§ 7 Abs 1). Eine Untersagung nach § 7 Abs 2 setzt voraus, dass die Landesregierung nach Überprüfung
   die Nichterfüllung feststellt; bloße Zweifel genügen dafür nicht. Daneben kennt § 4 Abs 1 Satz 2 einen
-  eigenen Untersagungsgrund, der keine Feststellung nach § 7 Abs 2 verlangt (nicht modelliert). § 7 Abs 2
+  eigenen Untersagungsgrund, der keine Feststellung nach § 7 Abs 2 verlangt (`OoeTanzG.Betrieb.untersagungMissbrauch`). § 7 Abs 2
   nennt für die Untersagung keine Frist, anders als das Wiener Tanzschulgesetz (§ 2 Abs 1, ein Monat).
   Auch die übrigen Bestimmungen nennen für die Untersagung keine Frist (Gesamtfassung vom 20. Dezember 2026: die Wörter ‚Frist‘ und
   ‚binnen‘ kommen nicht vor). Das Modell hat deshalb keine Zeitachse. Was eine Untersagung für die Berechtigung bewirkt, sagt § 7 nicht ausdrücklich; das Modell
@@ -52,33 +52,24 @@ oder § 7 des Oö. Tanzschulgesetzes 2010 in den gezeigten Treffern. Keine Abfra
   der beiden Merkmale feststeht (`gewinnsucht_offen`). Dieselbe Tat ohne beide Merkmale schließt nach
   Satz 1 nicht aus (`andere_tat_kein_ausschluss`). Steht die Verurteilung nicht mehr in der beschränkten
   Auskunft, schließt auch die Gewinnsuchtstat nicht aus (`nicht_in_auskunft_kein_ausschluss`); Tilgung
-  und Auskunft sind nicht dasselbe (§ 6 Tilgungsgesetz 1972 ist nicht modelliert). Satz 2 ist nicht
-  modelliert; ein Ergebnis `nein` heißt deshalb nur ‚nicht nach Satz 1 ausgeschlossen‘.
+  und Auskunft sind nicht dasselbe (§ 6 Tilgungsgesetz 1972 ist nicht modelliert). Satz 2 steht in
+  `OoeTanzG.Betrieb`; ein Ergebnis `nein` heißt deshalb nur ‚nicht nach Satz 1 ausgeschlossen‘.
 * **Dreijährige Verwendung (`dreiJahreVerwendung`, `verwendung_drei_jahre`):** Mit drei Jahren ist nur
   der Teil „mindestens dreijährige berufsmäßige Verwendung“ des Nachweises nach § 3 Abs 1 Satz 1 erfüllt,
   mit zwei nicht. Der übrige Nachweis (Kenntnisse im Gesellschafts- und Volkstanz, Prüfung nach den
-  Sätzen 2 und 3) ist nicht modelliert, ebenso die Nachsicht nach § 3 Abs 2.
+  Sätzen 2 und 3) ist nicht modelliert; die Nachsicht nach § 3 Abs 2 steht in `OoeTanzG.Betrieb`.
 
 **Annahmen und Lesarten:**
 * *Tatsachen und Wertungen als Eingabe:* Der Eintrag in der beschränkten Auskunft ist eine Tatsache;
   Gewinnsucht und Sittlichkeitsverletzung sind Wertungen mit Voreinstellung `.offen`. Die Prüfung der
   Auskunft nach § 4 Abs 2 (Datenverarbeitung) ist nicht modelliert.
 * *Fristen:* § 10 Abs 1 nennt eine Anzeige „innerhalb von zwei Monaten“, ohne zu sagen, wann die Frist
-  beginnt (nach dem Tod?) und was bei Verspätung folgt. Das ist nicht modelliert und nicht von Hand
-  gerechnet.
+  beginnt (nach dem Tod?) und was bei Verspätung folgt. `OoeTanzG.Betrieb.anzeigeRechtzeitig` rechnet ab dem Tod (Lesart).
 
 ## Nicht modelliert
 
-Nur die Stellen sind genannt; der Text dieser Bestimmungen ist, soweit nicht oben zitiert oder unten als gelesen genannt, nicht ausgewertet und
-nichts über ihren Inhalt behauptet: § 1, § 2, § 3 Abs 1 Sätze 2 und 3 und Abs 2, § 4 Abs 1 Satz 2 („Ebenso
-ist die Erteilung von Unterricht zu untersagen, wenn gegen die bzw. den Anzeigenden Tatsachen vorliegen, welche
-die Annahme rechtfertigen, dass der Betrieb zur Förderung des verbotenen Spiels, der Hehlerei, der
-Unsittlichkeit oder der Trunksucht missbraucht werden würde.“, `LOO40025129`) und Abs 2, §§ 5, 6, § 7 Abs 3,
-§§ 8, 9, § 10 Abs 1 (im Übrigen) und Abs 2, §§ 11 bis 14.
-
-Gelesen (Gesamtfassung vom 20. Dezember 2026) und ohne Einfluss auf die modellierten Stellen: § 1 (Anzeigepflicht für die erwerbsmäßige
-Erteilung, Formen des Unterrichts), § 2 (was der Anzeige beizulegen ist; darauf verweist „gemäß § 2 vollständig“, im Modell eine Eingabe
-zur Vollständigkeit), § 14 (Übergang: frühere Bewilligungen gelten als Berechtigungen).
+Dieses Modul rechnet § 3 Abs 1 (Dreijahresfrist), § 4 Abs 1 Satz 1 und § 7 Abs 1 und 2. § 2 Z 2, § 3 Abs 2, § 4 Abs 1 Satz 2, § 6 Abs 3, §§ 8 bis 11,
+13 und 14 stehen in `OoeTanzG.Betrieb` (dort auch der Rest unter „Nicht modelliert“). § 10 Abs 1 ist oben nur zitiert und dort gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/

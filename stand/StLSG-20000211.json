@@ -17,7 +17,11 @@
       "land": "Steiermark",
       "notiz": "nur zitiert (Tatbestand in § 4 Abs 1)",
       "dateien": [
-        "AustrianLawLean/StLSG/Strafrahmen.lean"
+        "AustrianLawLean/StLSG/Strafrahmen.lean",
+        "AustrianLawLean/StLSG/Tatbestaende.lean"
+      ],
+      "historisch": [
+        "LST40003190"
       ]
     },
     {
@@ -32,7 +36,15 @@
       "land": "Steiermark",
       "notiz": "Strafbestimmungen Abs 1 bis 4",
       "dateien": [
-        "AustrianLawLean/StLSG/Strafrahmen.lean"
+        "AustrianLawLean/Landespolizeistrafrecht/Tatbestaende.lean",
+        "AustrianLawLean/StLSG/Strafrahmen.lean",
+        "AustrianLawLean/StLSG/Tatbestaende.lean",
+        "AustrianLawLean/StLSG/Tierhaltung.lean"
+      ],
+      "historisch": [
+        "LST40011224",
+        "LST40026863",
+        "LST40033361"
       ]
     },
     {
@@ -47,8 +59,111 @@
       "land": "Steiermark",
       "notiz": "Abs 3: Jugendliche ohne soziale Leistung, 218 Euro, keine Ersatzfreiheitsstrafe",
       "dateien": [
-        "AustrianLawLean/StLSG/Strafrahmen.lean"
+        "AustrianLawLean/StLSG/Strafrahmen.lean",
+        "AustrianLawLean/StLSG/Tatbestaende.lean"
       ]
+    },
+    {
+      "kurz": "StLSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40033359",
+      "hash": "sha256:65bcb2402fb508045af23d620b389436e659cd9878af2403033695b1bcb4767f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StLSG/Tatbestaende.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StLSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40011222",
+      "hash": "sha256:5dcafc2f92d5e5da004c7759537e90a0d9e0501bc9bc67996203ae51cea3523d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StLSG/Tatbestaende.lean",
+        "AustrianLawLean/Landespolizeistrafrecht/Tatbestaende.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StLSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40011223",
+      "hash": "sha256:af21a6ee2f050f40ba2967fd151e106c97f0fbdf2a68b0adc1c4c54499e5a64c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StLSG/Tatbestaende.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StLSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "LST40033360",
+      "hash": "sha256:5193cf65027825266e5e934a0c8ab426ab8e8418f2506c24c6ce200d3b28b0f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StLSG/Tierhaltung.lean"
+      ],
+      "land": "Steiermark",
+      "historisch": [
+        "LST40015656"
+      ]
+    },
+    {
+      "kurz": "StLSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "3c",
+      "dokumentnummer": "LST40003192",
+      "hash": "sha256:bc08e9affb547f526a185637bbb9c9430140c2269cd01f8cb4f728b7379b603f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StLSG/Tierhaltung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StLSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "3e",
+      "dokumentnummer": "LST40026865",
+      "hash": "sha256:20c7e31a3f732f12c32d350cf3908b1a7eb7b9f2473d42c1edfe038becc327f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StLSG/Tierhaltung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StLSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LST40003199",
+      "hash": "sha256:1fc5fd3e08637aebc483a313601a85b96a9b19f66e74ea118f65ac8f18d4c493",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StLSG/Tierhaltung.lean"
+      ],
+      "land": "Steiermark"
     }
   ]
 }

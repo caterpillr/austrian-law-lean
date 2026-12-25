@@ -55,6 +55,7 @@
         "AustrianLawLean/FinStrG/CovidFristen.lean",
         "AustrianLawLean/FinStrG/Untersuchungsverfahren.lean",
         "AustrianLawLean/FinStrG/Verhandlung.lean",
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean",
@@ -738,6 +739,19 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "323b",
+      "dokumentnummer": "NOR40224294",
+      "hash": "sha256:5dd708cbe44383b734fdd5eca32e4911419d599a0cb81e423e85f76b3d4946cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
       ]
     }
   ],
