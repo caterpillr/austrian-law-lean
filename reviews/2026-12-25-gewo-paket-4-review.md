@@ -159,3 +159,38 @@ Nicht gemacht.
 - Übergangsbestimmungen §§ 376 ff.
 - Justiz- und VfGH-Rechtsprechung; nur die tragenden VwGH-Entscheidungen wurden im Volltext gelesen, sonst die Rechtssätze.
 - Richtlinie 2012/18/EU nur stichprobenweise.
+
+## Erledigung
+
+Bearbeitet am 25. Dezember 2026 von Claude Sonnet 5.6. Pfade relativ zu `AustrianLawLean/GewO/`.
+
+1. Erledigt. Neuer Eingabetyp `Anlass84d` mit dem Fall `verzeichnisAenderung`; Frist vor der Inbetriebnahme (`verzeichnisaenderung_vor_inbetriebnahme`).
+2. Erledigt. Neues Feld `bescheid`; nach dem Bescheid zählt nur eine Zahlung spätestens zugleich mit einer rechtzeitigen Beschwerde (`zahlung_nur_mit_beschwerde`, Grenztage geprüft).
+3. Erledigt. ‚Baumeister (auch mit Teilgewerbe daraus)‘.
+4. Erledigt. Die sieben ECLI berichtigt; alle zitierten ECLI mit den RIS-Metadaten verglichen.
+5. Erledigt. Die Rechtsvermutung stützt sich auf L03 derselben Entscheidung.
+6. Erledigt. Ergebnis `nachZiffern` mit Verweis auf `Unfallbetrieb84b.bestandMeldung`; kein zweiter Rechenweg (`mitteilung_bestand_nach_ziffern`).
+7. Erledigt. `zustaendigeStelle93` (`stelle_je_gruppe`).
+8. Erledigt. `befugnis84k` rechnet Befragung und Bestandskontrolle.
+9. Erledigt. `bezeichnung` verlangt das Anmeldedatum; Stichtag 14. September 2012, an den Fassungen des § 99 im RIS geprüft.
+10. Erledigt. `neugruendungOderUmgruendung`.
+11. Erledigt. `standNachAusschluss`; `finanzgrundWirkung` hat Datum und Fassung.
+12. Erledigt. `aufforderungZurVervollstaendigung`.
+13. Erledigt. Der spätere der beiden Zeitpunkte (`spaeterer_zeitpunkt_zaehlt`).
+14. Erledigt. `standNachZuruecklegung` läuft ab der Fassung des § 85.
+15. Erledigt. `Betriebsart.offen`.
+16. Erledigt. Beide Antworten auf das Belegte gebracht und die Sätze ergänzt. Der Satz zur bedingten Nachsicht ist aus der Antwort gestrichen (er stützt sich nur auf Rechtsprechung).
+17. Erledigt. Die genannten Funktionen gestrichen und, wo nötig, als `@nicht-modelliert` mit Grund geführt; ‚nicht geregelt‘ ist in den neuen Modulen `Aussage.nichtGeregelt`. Offen: die aus `Uebergang11` übernommenen Funktionen.
+18. Erledigt. Eine Spannung im Format nach AGENTS.md in `Entziehung87`, beide Lesarten, Ergebnis offen; die Punkte zu § 85 Z 2, § 91 Abs 1 und der doppelte Eintrag in `Baumeister99` sind entfernt.
+19. Erledigt. Ra 2025/04/0182 L01 und 2008/04/0121 X02.
+20. Nicht umgesetzt. Der Rechtssatz 2006/04/0148 X01 trägt die Aussage (‚weiters‘, § 32 gilt daneben); er bleibt zitiert.
+21. Erledigt. Antwort in der ‚Sie‘-Form, jede Aussage belegt.
+22. Erledigt. Grund zu § 84p Satz 4 neu gefasst, Annahme zur Altanlage mit späterer Änderung ergänzt.
+23. Erledigt.
+24. Erledigt. Befund zum Änderungsfall ergänzt.
+25. Erledigt. Paketbericht berichtigt.
+
+Nachgetragen: VwGH 97/04/0120 (§ 98), Ra 2018/04/0135 und Ra 2018/03/0040 (§§ 87, 91). Ra 2017/04/0130 ist nicht zitiert.
+
+Prüfungen nach der Erledigung: die geänderten Module und ihre Aufrufer mit `--wfail` gebaut; `check_sources.sh --ohne-tests`, `zitate_gate.py`, `hinweise.py`, `stellen.py --streng`, `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py` ohne Fehler; doppelte Satznamen und Spannungsnamen ohne Treffer. Mutation siehe Paketbericht. Kein Gate, kein Vollbau.
+

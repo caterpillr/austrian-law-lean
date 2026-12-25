@@ -535,7 +535,10 @@ theorem zahlung_nur_mit_beschwerde :
     nichtausuebungEntziehung ⟨2026, 6, 29⟩ ⟨⟨2023, 6, 1⟩, some ⟨2023, 6, 1⟩, true, some ⟨2026, 6, 1⟩, some ⟨2026, 6, 2⟩, none⟩ = some .offen ∧
     nichtausuebungEntziehung ⟨2026, 6, 30⟩ ⟨⟨2023, 6, 1⟩, some ⟨2023, 6, 1⟩, true, some ⟨2026, 6, 1⟩, some ⟨2026, 6, 2⟩, none⟩ = some .mussEntziehen ∧
     nichtausuebungEntziehung ⟨2026, 7, 2⟩ ⟨⟨2023, 6, 1⟩, some ⟨2023, 6, 1⟩, true, some ⟨2026, 6, 1⟩, some ⟨2026, 6, 29⟩, some ⟨2026, 6, 29⟩⟩ = some .absehen ∧
-    nichtausuebungEntziehung ⟨2026, 7, 2⟩ ⟨⟨2023, 6, 1⟩, some ⟨2023, 6, 1⟩, true, some ⟨2026, 6, 1⟩, some ⟨2026, 6, 30⟩, some ⟨2026, 6, 30⟩⟩ = some .mussEntziehen := by decide +kernel
+    nichtausuebungEntziehung ⟨2026, 7, 2⟩ ⟨⟨2023, 6, 1⟩, some ⟨2023, 6, 1⟩, true, some ⟨2026, 6, 1⟩, some ⟨2026, 6, 30⟩, some ⟨2026, 6, 30⟩⟩ = some .mussEntziehen ∧
+    -- Zustellung am Dienstag, 2. Juni: die vier Wochen enden am Dienstag, 30. Juni
+    nichtausuebungEntziehung ⟨2026, 6, 30⟩ ⟨⟨2023, 6, 1⟩, some ⟨2023, 6, 1⟩, true, some ⟨2026, 6, 2⟩, none, none⟩ = some .offen ∧
+    nichtausuebungEntziehung ⟨2026, 7, 1⟩ ⟨⟨2023, 6, 1⟩, some ⟨2023, 6, 1⟩, true, some ⟨2026, 6, 2⟩, none, none⟩ = some .mussEntziehen := by decide +kernel
 
 /-- § 88 Abs 1, 4 und 5. -/
 theorem uebrige_gruende_88 :

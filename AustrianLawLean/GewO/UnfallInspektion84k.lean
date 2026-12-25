@@ -294,6 +294,11 @@ theorem hoechstabstand_inspektion :
     inspektionUeberfaellig heute ⟨2024, 1, 7⟩ .untere false = some (.gilt .nein) ∧ inspektionUeberfaellig heute ⟨2025, 1, 1⟩ .obere true = some .nichtGeregelt ∧
     inspektionUeberfaellig heute ⟨2025, 1, 1⟩ .keine false = some .nichtGeregelt ∧ inspektionUeberfaellig ⟨2015, 7, 9⟩ ⟨2014, 1, 1⟩ .obere false = none := by decide +kernel
 
+/-- § 84l Abs 7: ab dem ersten Tag der Fassung ist nach einem schweren Unfall zu inspizieren, am Tag davor gibt es keine Antwort. -/
+theorem schwerer_unfall_ab_erstem_tag :
+    nichtRoutinemaessigeNoetig fassung84l ⟨false, false, false, false, true⟩ .nein = some .ja ∧
+    nichtRoutinemaessigeNoetig ⟨2015, 7, 8⟩ ⟨false, false, false, false, true⟩ .nein = none := by decide +kernel
+
 /-- **§ 84k Abs 5:** Die zusätzliche Inspektion nach bedeutendem Verstoß binnen sechs Monaten; Anlass und Angemessenheit für die nicht routinemäßige. -/
 theorem zusatzinspektion_sechs_monate :
     zusatzinspektionBis heute ⟨2026, 3, 1⟩ true = some (.gilt ⟨2026, 9, 1⟩) ∧ zusatzinspektionBis heute ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧

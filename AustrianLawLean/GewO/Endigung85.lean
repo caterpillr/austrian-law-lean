@@ -340,6 +340,7 @@ theorem zuruecklegung_wirkt_nicht_auf_andere :
 /-- § 86 und § 85 Z 7: vor den gelesenen Fassungen keine Antwort; die Zurücklegung braucht die Fassung des § 85. -/
 theorem stichtage_endigung :
     widerrufbar ⟨2010, 7, 31⟩ ⟨2010, 1, 1⟩ = none ∧ wirksamAm ⟨2010, 7, 31⟩ ⟨⟨2010, 1, 1⟩, none, none⟩ = none ∧
+    widerrufbar ⟨2010, 8, 1⟩ ⟨2010, 1, 1⟩ = some (.gilt .nein) ∧ wirksamAm ⟨2010, 8, 1⟩ ⟨⟨2010, 1, 1⟩, none, none⟩ = some (.am ⟨2010, 1, 1⟩) ∧
     standNachZuruecklegung ⟨2012, 9, 13⟩ ⟨⟨2012, 1, 1⟩, none, none⟩ = none ∧
     standNachZuruecklegung ⟨2012, 9, 14⟩ ⟨⟨2012, 1, 1⟩, none, none⟩ = some .beendet := by decide
 
