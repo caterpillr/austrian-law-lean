@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Studentenheim: Benützungsentgelt, Kaution und Beherbergungsbetrieb (§§ 10, 13, 14 Abs 2 und 3 StudHG)
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Studentenheimgesetz (StudHG, BGBl. Nr. 291/1986,
-Gesetzesnummer 10009618, zuletzt geändert durch BGBl. I Nr. 15/2019): § 10 (`NOR40212081`), § 13 (`NOR40212084`),
+Gesetzesnummer `10009618`, zuletzt geändert durch BGBl. I Nr. 15/2019): § 10 (`NOR40212081`), § 13 (`NOR40212084`),
 § 14 (`NOR40212085`), alle ab 1. 9. 2019. § 16b Abs 1 bis 3 MRG (`NOR40118719`).
 
 Zitate:

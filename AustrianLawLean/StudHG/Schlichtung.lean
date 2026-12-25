@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Studentenheim: Schlichtungsverfahren und kirchliche Heime (§§ 18, 20 StudHG)
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Studentenheimgesetz (StudHG, BGBl. Nr. 291/1986,
-Gesetzesnummer 10009618, zuletzt geändert durch BGBl. I Nr. 15/2019): § 18 (`NOR40212090`), § 20 (`NOR40212091`), ab 1. 9. 2019.
+Gesetzesnummer `10009618`, zuletzt geändert durch BGBl. I Nr. 15/2019): § 18 (`NOR40212090`), § 20 (`NOR40212091`), ab 1. 9. 2019.
 
 Zitate:
 * **§ 18 Abs 1 StudHG:** „Schlichtungsverfahren in Studentenheimen dienen der außergerichtlichen Schlichtung von Streitigkeiten
