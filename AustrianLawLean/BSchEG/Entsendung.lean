@@ -160,6 +160,7 @@ example : abschnittGilt ⟨2027, 1, 1⟩ { musterFall with ende := ⟨2027, 6, 1
 /-- § 12a Abs 2 und die übrigen Voraussetzungen, und der Geltungsbeginn. -/
 theorem abs2_und_voraussetzungen :
     abschnittGilt ⟨2021, 3, 31⟩ musterFall = none ∧
+    abschnittGilt ⟨2021, 4, 1⟩ musterFall = some .nein ∧
     abschnittGilt ⟨2025, 12, 31⟩ musterFall = some .nein ∧
     abschnittGilt ⟨2027, 3, 2⟩ musterFall = some .nein ∧
     abschnittGilt ⟨2026, 6, 1⟩ { musterFall with arbeitsortOesterreich := true } = some .ja ∧

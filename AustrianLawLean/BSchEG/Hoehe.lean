@@ -265,7 +265,7 @@ theorem antragsfrist_grenze :
     antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 4, 1⟩ = some .nein ∧
     antragFristEnde ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ ∧
     antragRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = some .nein ∧
-    antragRechtzeitig ⟨2014, 10, 31⟩ ⟨2015, 1, 1⟩ = none := by decide +kernel
+    antragRechtzeitig ⟨2014, 10, 31⟩ ⟨2015, 1, 1⟩ = none ∧ antragRechtzeitig ⟨2014, 11, 1⟩ ⟨2014, 11, 1⟩ = some .ja := by decide +kernel
 
 /-- Fristende an freien Tagen: Samstag (31. 10. 2026) rückt auf Montag, den 2. November; ein Feiertag (6. 1. 2027) auf den 7.; fällt
     das Ende auf den Karfreitag (26. 3. 2027), sind die Tage danach bis nach Ostern offen; der 24. Dezember zählt nicht als frei. -/
