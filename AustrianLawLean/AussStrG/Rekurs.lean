@@ -4,6 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Geltung
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Rekurs (§§ 45 bis 50 AußStrG)
@@ -99,6 +100,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.AussStrG.Rekurs
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -137,9 +140,12 @@ def anfechtungsweg45 : Beschlussart45 → Anfechtungsweg
 
 /-- **§ 46 Abs 1:** Letzter Tag der Rekursfrist: vierzehn Tage ab Zustellung der schriftlichen Ausfertigung an diese Partei, nach § 23. **Nur für Verfahren ohne eigene Rekursfrist**
     (nicht etwa bei § 91b Abs 4, § 98 Abs 4).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p46/abs1/satz1
     * @key 20003047/p46/abs1/satz2 -/
-def rekursfristEnde46 (k : Fristkalender) (zustellung : Tag) : Tag := tagesfrist23 k zustellung 14
+def rekursfristEnde46 (k : Fristkalender) (zustellung : Tag) : Tag :=
+  letzterTag (fun a => tagesfrist23 k a 14) zustellung
 
 /-- Ob das Verfahren eine eigene Rekursfrist hat (etwa § 91b Abs 4, § 98 Abs 4 oder ein anderes Gesetz). -/
 inductive Eigenfrist46 where
@@ -152,7 +158,8 @@ inductive Eigenfrist46 where
   deriving DecidableEq, Repr
 
 /-- **§ 46 Abs 1 mit § 23:** Ist der Rekurs rechtzeitig (Postlauf nach OGH RS0006096)? Eine eigene Rekursfrist des Verfahrens geht den vierzehn Tagen vor; ist sie unbekannt, offen.
-    * @key 20003047/p46/abs1/satz1 -/
+    * @key 20003047/p46/abs1/satz1
+    * @key 20011087/p1/abs1 -/
 def rekursRechtzeitig46 (k : Fristkalender) (eigen : Eigenfrist46) (zustellung aufgabe einlangen : Tag) (anZustaendigesGerichtAdressiert : Bool) : Wertung :=
   match eigen with
   | .keine => rechtzeitigBeiPost (rekursfristEnde46 k zustellung) aufgabe einlangen anZustaendigesGerichtAdressiert
@@ -227,10 +234,12 @@ def zweiseitig48 : Gegenstand48 → Ausgang
 
 /-- **§ 48 Abs 2 Satz 1:** Letzter Tag der Rekursbeantwortung: vierzehn Tage ab Zustellung der Gleichschrift an die Partei. Hat das Verfahren eine eigene Frist (§ 91b Abs 4, § 98 Abs 4: ein oder zwei
     Monate), geht sie vor (`eigen`); ist sie unbekannt, ‚none‘.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p48/abs2/satz1 -/
 def beantwortungsfristEnde48 (k : Fristkalender) (eigen : Eigenfrist46) (zustellungDerGleichschrift : Tag) : Option Tag :=
   match eigen with
-  | .keine => some (tagesfrist23 k zustellungDerGleichschrift 14)
+  | .keine => some (letzterTag (fun a => tagesfrist23 k a 14) zustellungDerGleichschrift)
   | .endet letzterTag => some letzterTag
   | .unbekannt => none
 
@@ -381,5 +390,12 @@ theorem ausstr_selbststattgebung :
     selbststattgebung50 1 .verfahrensleitendSelbstaendig false = .besteht ∧ selbststattgebung50 1 .zurueckweisungRechtsmittel false = .besteht ∧
     selbststattgebung50 1 (.sachbeschluss .ja) false = .besteht ∧ selbststattgebung50 1 (.sachbeschluss .ja) true = .ausgeschlossen ∧
     selbststattgebung50 1 (.sachbeschluss .offen) false = .offen ∧ selbststattgebung50 1 (.sachbeschluss .nein) false = .ausgeschlossen ∧ selbststattgebung50 1 .sonstiges false = .ausgeschlossen := by decide
+
+/-- **Frühjahr 2020, Rekursfrist nach § 46:** Zustellung 6. 3.: 20. 3. (vor dem Inkrafttreten abgelaufen); 7. 3. (Ende wäre 23. 3.) und 30. 4.: 15. 5.; 1. 5.: gewöhnlich 15. 5. -/
+theorem rekursfrist46_fruehjahr2020 :
+    rekursfristEnde46 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 6) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    rekursfristEnde46 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 7) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    rekursfristEnde46 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    rekursfristEnde46 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 1) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) := by decide +kernel
 
 end AustrianLawLean.AussStrG.Rekurs

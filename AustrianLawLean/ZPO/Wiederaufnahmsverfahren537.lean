@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Wiederaufnahmsklage532
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Wiederaufnahmsverfahren: Richterausschluss, Vorprüfung, Strafverfahren und Verhandlung (§§ 537 bis 542 ZPO)
@@ -116,7 +117,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 537 (4 Tr
 
 **Rechtsprechung:** OGH RS0044636, Entscheidungen von 1953 bis 2015: »Erst mit der abschlägigen Erledigung eines gestellten Subsidiarantrages durch die Ratskammer ist die Voraussetzung für eine Zurückweisung der Wiederaufnahmsklage nach § 539 Abs 2 ZPO erfüllt.«
 
-**Modell:** Der Rechtssatz stammt aus 1953 und nennt die Ratskammer; ob er heute gilt, ist nicht geprüft. Das Modell führt die Geltung als Eingabe `rechtssatzGiltHeute` ohne Voreinstellung (`tagsatzungAnzuberaumen539`, `zurueckweisungAlsUnzulaessig539`); der Satz `subsidiarantrag539_lesarten` zeigt den Unterschied.
+**Modell:** Der Rechtssatz stammt aus 1953 und nennt die Ratskammer; ob er heute gilt, ist nicht geprüft. Das Modell führt die Geltung als Eingabe ‚gilt der Rechtssatz heute noch‘ ohne Voreinstellung (`tagsatzungAnzuberaumen539`, `zurueckweisungAlsUnzulaessig539`); der Satz `subsidiarantrag539_lesarten` zeigt den Unterschied.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -161,6 +162,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 537 bis 542 ZPO, OGH RS0044610, RS0044604, RS0044611, RS0122036, RS0111662, RS0125126, RS0044631, RS0044613, RS0127681, RS0103696, RS0044638, RS0044636, RS0044528, RS0044632, RS0044482, RS0044481, RS0044678, RS0035879, RS0044668, RS0041066, RS0044672, RS0044353, RS0044478, RS0044560, RS0042169, RS0001117, RS0044691, RS0044650 | `sinnlose_klage537_unerheblich`, `richter537_beispiele`, `vorpruefung538_beispiele`, `glaubhaftmachung538_lesarten`, `schluessigkeit538_beispiele`, `rekursfrist538_beispiele`, `strafverfahren539_abs1_beispiele`, `strafverfahren539_abs2_beispiele`, `subsidiarantrag539_lesarten`, `z7_539_lesarten`, `verbindung540_beispiele`, `neuverhandlung540_beispiele`, `gericht541_beispiele`, `bewilligung541_lesarten`, `bewilligung541_weitere`, `beschluss542_beispiele`, `nichtigkeit542_beispiele`
 
 namespace AustrianLawLean.ZPO.Wiederaufnahmsverfahren537
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -225,9 +228,10 @@ def zurueckweisungWegenUnschluessigkeit538 (aenderungBeiWahrunterstellungMoeglic
   folgeWenn (Wertung.nicht aenderungBeiWahrunterstellungMoeglich)
 
 /-- Gegen den Beschluss nach § 538 Abs 1 auf Zurückweisung im Vorprüfungsverfahren beträgt die Rechtsmittelfrist 14 Tage, mangels eines Ausnahmefalls nach § 521a (OGH RS0122036): das Ende der Frist ab Zustellung (`Bevollmaechtigte34.tagesfristEnde`).
-    * Keine Stelle des Gesetzes; Rechtsprechung zu § 538 Abs 1. -/
+    * Keine Stelle des Gesetzes; Rechtsprechung zu § 538 Abs 1. War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1 -/
 def rekursfristEnde538 (k : Fristkalender) (zustellung : Tag) : Tag :=
-  tagesfristEnde k zustellung 14
+  letzterTag (fun a => tagesfristEnde k a 14) zustellung
 
 /-- Wurde die Wiederaufnahmsklage vor dem Eintritt der Streitanhängigkeit zurückgewiesen, ist das Rechtsmittelverfahren einseitig; der Beschluss ist, weil der Ausnahmefall des § 528 Abs 2 Z 2 zweiter Halbsatz vorliegt, nicht jedenfalls unanfechtbar (OGH RS0125126): `besteht` (einseitiges Verfahren), wenn die Zurückweisung vor der Streitanhängigkeit erfolgte; sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 538. -/

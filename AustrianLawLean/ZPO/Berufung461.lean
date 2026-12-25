@@ -1,6 +1,7 @@
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Berufung: Statthaftigkeit, Umfang, Erhebung, Hemmung, Berufungsschrift (§§ 461 bis 467 ZPO)
@@ -123,7 +124,7 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze ohne Bezug zu §§ 4
 
 **Rechtsprechung:** OGH RS0041771: »Das Fehlen der Anfechtungserklärung in der Revision hat dann nicht die Verwerfung des Rechtsmittels zur Folge, wenn sich aus den Anträgen und der Begründung der Revision der Umfang der Anfechtung ergibt.« OGH RS0109220: »Ist aus der Anfechtungserklärung und den Ausführungen der Revision zweifelsfrei zu entnehmen, wie weit das Berufungsurteil angefochten wurde, schadet auch ein verfehlter Rechtsmittelantrag nicht.« Zur Berufung selbst: OGH RS0042142 (‚Vergreifen im Ausdruck‘ beim Berufungsantrag schadet nicht) und RS0042215 (offenbarer Fehler im Berufungsantrag, der richtige Antrag erhellt aus den Berufungsgründen).
 
-**Modell:** Die beiden Rechtssätze zur Revision sind für die Berufung nur eine **Analogie** (andere Verfahrensart: Revision statt Berufung); den Wortlaut des Rechtssatzes überdehnen sie nicht, solange das Modell sie so nennt. `berufungsschriftErfuellt` führt sie als Wertung der Eingabe `analogieZurRevision` ohne Standardwert: Trägt die Analogie nicht, bleibt eine fehlende Anfechtungserklärung ein Mangel (`anfechtungserklaerung_fehlt_nur_analogie`). Ein **verfehlter** Antrag (RS0042142, RS0042215 zur Berufung, RS0109220 zur Revision) schadet nicht, wenn der Umfang erkennbar ist; ein **fehlender** Antrag ist von den Rechtssätzen nicht gedeckt: Das Ergebnis bleibt `offen` (`antrag_verfehlt_oder_fehlend`, Eingabe `berufungsantragGestellt`).
+**Modell:** Die beiden Rechtssätze zur Revision sind für die Berufung nur eine **Analogie** (andere Verfahrensart: Revision statt Berufung); den Wortlaut des Rechtssatzes überdehnen sie nicht, solange das Modell sie so nennt. `berufungsschriftErfuellt` führt sie als Wertung der Eingabe ‚Analogie zur Revision‘ ohne Standardwert: Trägt die Analogie nicht, bleibt eine fehlende Anfechtungserklärung ein Mangel (`anfechtungserklaerung_fehlt_nur_analogie`). Ein **verfehlter** Antrag (RS0042142, RS0042215 zur Berufung, RS0109220 zur Revision) schadet nicht, wenn der Umfang erkennbar ist; ein **fehlender** Antrag ist von den Rechtssätzen nicht gedeckt: Das Ergebnis bleibt `offen` (`antrag_verfehlt_oder_fehlend`, Eingabe `berufungsantragGestellt`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -131,7 +132,7 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze ohne Bezug zu §§ 4
 * **Beginn der Anmeldefrist (§ 461 Abs 2):** Maßgeblich ist die Zustellung der Protokollsabschrift; ob eine Zustellung an Parteien in Verschiedenen Zeitpunkten den Beginn für jede Partei gesondert bestimmt, sagt der Text nicht, das Modell rechnet je Partei (`anmeldefristEnde`).
 * **„Sofort nach der Verkündung“ (§ 461 Abs 2):** Der Text sagt nicht, wie lange „sofort“ dauert; das Modell kennt die Anmeldung nur als Eingabe (`Anmeldung461.sofortMuendlich`).
 * **Zahl der Berufungsgründe (§ 467 Z 3):** Der Text verlangt die „ebenso bestimmte kurze Bezeichnung der Gründe“; ob die Gründe getrennt auszuführen sind, folgt erst aus der Rechtsprechung (RS0041911, RS0041761); die Frage wird als Wertung geführt (`gruendeAusreichendAbgegrenzt`).
-* **Berufungsantrag (§ 467 Z 3):** Ein **verfehlter** Antrag schadet nach der Rechtsprechung nicht, wenn der Umfang der Anfechtung erkennbar ist (RS0042142 und RS0042215 zur Berufung, RS0109220 zur Revision, dort Analogie); für einen **fehlenden** Antrag gibt es keinen Rechtssatz, das Modell lässt ihn `offen` (Eingabe `berufungsantragGestellt`, Satz `antrag_verfehlt_oder_fehlend`). Z 3 letzter Teil verlangt die Erklärung, ob Aufhebung oder Abänderung beantragt wird; ob eine fehlende Anfechtungserklärung bei vorhandenem Antrag schadet, hängt an der Analogie zur Revision (RS0041771, Eingabe `analogieZurRevision`, Satz `anfechtungserklaerung_fehlt_nur_analogie`).
+* **Berufungsantrag (§ 467 Z 3):** Ein **verfehlter** Antrag schadet nach der Rechtsprechung nicht, wenn der Umfang der Anfechtung erkennbar ist (RS0042142 und RS0042215 zur Berufung, RS0109220 zur Revision, dort Analogie); für einen **fehlenden** Antrag gibt es keinen Rechtssatz, das Modell lässt ihn `offen` (Eingabe `berufungsantragGestellt`, Satz `antrag_verfehlt_oder_fehlend`). Z 3 letzter Teil verlangt die Erklärung, ob Aufhebung oder Abänderung beantragt wird; ob eine fehlende Anfechtungserklärung bei vorhandenem Antrag schadet, hängt an der Analogie zur Revision (RS0041771, Eingabe ‚Analogie zur Revision‘, Satz `anfechtungserklaerung_fehlt_nur_analogie`).
 
 ## Befunde
 
@@ -181,6 +182,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 461 bis 463, 465 bis 467 ZPO, OGH RS0036258, RS0040285, RS0041746, RS0041770, RS0041859, RS0041880, RS0041347, RS0041333, RS0041569, RS0035749, RS0036570, RS0043461, RS0041666, RS0043274, RS0041841, RS0117289, RS0036385, RS0041503, RS0109220, RS0043603 | `statthaft461_beispiele`, `gewaehlte_form_aendert_nichts`, `rechtsweg_in_urteilsform`, `unrichtige_benennung_beispiele`, `beschwer_beispiele`, `anmeldefrist_beispiel`, `anmeldung461_beispiele`, `erklaerung_aendert_umfang_nicht`, `ueberpruefung462_beispiele`, `ueberpruefbar_monoton`, `verfahren463_beispiele`, `erhebung465_beispiele`, `hemmung466_beispiele`, `berufungsschrift467_beispiele`, `fehlen_schlaegt_offen`, `berufungsschrift_monoton`, `berufungsgruende467_beispiele`
 
 namespace AustrianLawLean.ZPO.Berufung461
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -251,8 +254,11 @@ inductive Anmeldung461 where
 
 /-- Das Ende der Frist von vierzehn Tagen ab der Zustellung der Protokollsabschrift über die Tagsatzung, in der das Urteil verkündet worden ist (Handlungsfrist des § 126 Abs 2 ZPO; der Zustellungstag zählt nicht mit,
     das Ende rückt von einem freien Tag auf den nächsten Werktag).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p461/abs2/satz1 -/
-def anmeldefristEnde (k : Fristkalender) (zustellungDerProtokollsabschrift : Tag) : Tag := tagesfristEnde k zustellungDerProtokollsabschrift 14
+def anmeldefristEnde (k : Fristkalender) (zustellungDerProtokollsabschrift : Tag) : Tag :=
+  letzterTag (fun a => tagesfristEnde k a 14) zustellungDerProtokollsabschrift
 
 /-- **§ 461 Abs 2 Satz 1 und 2:** Gegen ein in Anwesenheit beider Parteien mündlich verkündetes Urteil kann Berufung von einer Partei nur erhoben werden, die diese sofort nach der Verkündung mündlich oder binnen
     vierzehn Tagen ab der Zustellung der Protokollsabschrift in einem bei dem Prozessgericht erster Instanz überreichten Schriftsatz angemeldet hat (Satz 1). Wird in dieser Frist ein Antrag im Sinn des § 464 Abs 3
@@ -678,5 +684,12 @@ theorem berufungsgruende467_beispiele :
     rechtsruegeGesetzmaessigAusgefuehrt true = .besteht ∧ rechtsruegeGesetzmaessigAusgefuehrt false = .ausgeschlossen ∧
     unerledigterAnspruchsteilGeruegt true true = .besteht ∧ unerledigterAnspruchsteilGeruegt true false = .ausgeschlossen ∧
     unerledigterAnspruchsteilGeruegt false true = .nichtGeregelt ∧ unerledigterAnspruchsteilGeruegt false false = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020, Anmeldung der Berufung:** Zustellung 6. 3.: 20. 3. (vor dem Inkrafttreten abgelaufen); 7. 3. (Ende wäre 23. 3.) und 30. 4.: 15. 5.; 1. 5.: gewöhnlich 15. 5. -/
+theorem anmeldefrist461_fruehjahr2020 :
+    anmeldefristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 6) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    anmeldefristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 7) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    anmeldefristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    anmeldefristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 1) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) := by decide +kernel
 
 end AustrianLawLean.ZPO.Berufung461

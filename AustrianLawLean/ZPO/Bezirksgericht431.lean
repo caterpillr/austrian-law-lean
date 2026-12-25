@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Verfahren vor den Bezirksgerichten: Anleitung, Vergleichsversuch, Klage (§§ 431 bis 437 ZPO)
@@ -126,6 +127,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Bezirksgericht431
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -234,8 +237,11 @@ def verbesserungsauftragErteilen (unverstaendlich : Wertung) : Ausgang := Ausgan
 
 /-- Das Ende der Frist von `tage` Tagen, die das Gericht für die neuerliche Einbringung setzt (die Länge ist ‚angemessen‘ und Eingabe): Der Zustellungstag zählt nicht mit, das Ende rückt von einem
     Samstag, Sonntag, Feiertag oder Karfreitag auf den nächsten anderen Tag (richterliche Frist, `Bevollmaechtigte34.tagesfristEnde`).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p432/abs3/satz1 -/
-def neuerlicheEinbringungFristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) (tage : Nat) : Tag := tagesfristEnde k zustellungDesAuftrags tage
+def neuerlicheEinbringungFristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) (tage : Nat) : Tag :=
+  letzterTag (fun a => tagesfristEnde k a tage) zustellungDesAuftrags
 
 /-- **§ 432 Abs 3 Satz 1, zweiter Teil:** Wird der Schriftsatz nach dem Auftrag nicht rechtzeitig neu eingebracht, ist er als nicht eingebracht anzusehen (`besteht`); wird er rechtzeitig neu eingebracht, nicht
     (`ausgeschlossen`); ohne Auftrag regelt der Satz nichts (`nichtGeregelt`).

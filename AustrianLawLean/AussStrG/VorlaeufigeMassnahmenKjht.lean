@@ -5,6 +5,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Geltung
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Rekurs
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 /-!
 # Gerichtliche Kontrolle vorläufiger Maßnahmen des Kinder- und Jugendhilfeträgers, unbegleitete Minderjährige (§§ 107a, 107b AußStrG)
 
@@ -64,6 +65,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 107a, 107b AußStrG, §§ 23, 48, 207i, 207u, OGH RS0128953, RS0134014, RS0130499 (Kindesabnahme: Antrag, Fristen, Rechtsmittel) | `ausstr_kjht_fristen`, `ausstr_kjht_rekurs_einheitlich`, `ausstr_kjht_wirkung_und_nachtraeglich`
 
 namespace AustrianLawLean.AussStrG.VorlaeufigeMassnahmenKjht
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -126,8 +129,11 @@ def rechtsmittel107a (tag : Datum) (a : Ausspruch107a) : Option Ausgang :=
   nurAb fassungAb107a tag (match a with | .unzulaessig => .besteht | .vorlaeufigZulaessig => .ausgeschlossen)
 
 /-- **§ 107a Abs 1 Satz 4 mit § 23:** Letzter Tag der Rekursfrist gegen die Unzulässigerklärung: drei Tage ab Zustellung.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p107a/abs1/satz4 -/
-def rekursfristEnde107a (k : Fristkalender) (zustellung : Tag) : Tag := tagesfrist23 k zustellung 3
+def rekursfristEnde107a (k : Fristkalender) (zustellung : Tag) : Tag :=
+  letzterTag (fun a => tagesfrist23 k a 3) zustellung
 
 /-- Die Rekursfrist als eigene Frist des Verfahrens für das Rekursmodul (`rekursRechtzeitig46`). Für die Rekursbeantwortung nennt § 107a keine Frist; es gilt § 48 Abs 2 (`beantwortungsfrist107a`). -/
 def eigenfrist107a (k : Fristkalender) (zustellung : Tag) : Eigenfrist46 := .endet (rekursfristEnde107a k zustellung)

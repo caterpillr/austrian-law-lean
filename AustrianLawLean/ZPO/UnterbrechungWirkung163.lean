@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.UnterbrechungAnwalt160
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 /-!
 # Wirkung der Unterbrechung und Aufnahme des Verfahrens (§§ 163 bis 167 ZPO)
 
@@ -104,6 +105,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.UnterbrechungWirkung163
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
@@ -134,9 +137,11 @@ def fristLaeuftWeiter (unterbrochen : Bool) : Ausgang :=
 /-- Das Ende der Frist, die mit der Aufnahme von neuem beginnt: die volle Frist ab dem Tag der Aufnahme, der Aufnahmetag zählt nicht mit (§ 125 Abs 1), fällt das Ende auf einen
     Samstag, Sonntag oder Feiertag, rückt es auf den nächsten Werktag (§ 126 Abs 2, `tagesfristEnde`). Wie viele Tage vor der Unterbrechung schon verbraucht waren, ist unerheblich
     (`volle_frist_unabhaengig_vom_verbrauch`).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p163/abs1/satz2 -/
 def fristendeNachAufnahme (k : Fristkalender) (aufnahme : Tag) (tage : Nat) (_bereitsVerbrauchteTage : Nat) : Tag :=
-  tagesfristEnde k aufnahme tage
+  letzterTag (fun a => tagesfristEnde k a tage) aufnahme
 
 /-- Wie eine Prozesshandlung, die während der Unterbrechung vorgenommen wird, wirkt. -/
 inductive Wirkung where
@@ -364,7 +369,8 @@ theorem volle_frist_unabhaengig_vom_verbrauch (k : Fristkalender) (a : Tag) (t v
 
 /-- Das Ende liegt nie vor dem rechnerischen Ende: Die volle Frist wird nicht verkürzt. -/
 theorem fristende_nie_frueher (k : Fristkalender) (a : Tag) (t v : Nat) : a + t ≤ fristendeNachAufnahme k a t v :=
-  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde_nie_frueher k a t
+  AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.letzterTag_nie_frueher _ a t
+    (fun b => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde_nie_frueher k b t)
 
 /-- § 163 Abs 2: Wortlaut und Rechtsprechung weichen genau bei Handlungen ab, die nur die Unterbrechung betreffen. -/
 theorem handlung_beispiele :

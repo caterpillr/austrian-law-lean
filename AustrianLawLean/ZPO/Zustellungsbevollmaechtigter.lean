@@ -1,6 +1,7 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.ZPO.VerfahrenshilfeFristlauf
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Zustellungsbevollmächtigter, Ruhetage und Klagezustellung (§§ 97 bis 106 ZPO)
@@ -149,6 +150,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 97 (10 Tr
 
 ## Befunde
 
+* **Befund:** Ein im Frühjahr 2020 offener Auftrag, einen Zustellungsbevollmächtigten zu nennen, bekam seine volle Frist ab 1. Mai noch einmal (`befolgungsfrist_fruehjahr2020`).
 * **Gemeinschaftlicher Zustellungsbevollmächtigter (`auftrag_beispiele`, `anordnung_beispiele`, `anordnung_monoton_vereinfachung`, `anordnung_monoton_interesse`, `bestellung_beispiele`):** Das Gericht kann mehreren Personen ohne gemeinschaftlichen Vertreter auftragen, einen Zustellungsbevollmächtigten namhaft zu machen; befolgen sie das nicht, hat es einen zu bestellen, wenn dadurch Vereinfachung zu erwarten ist, und zu unterlassen, wenn ein rechtliches Interesse an getrennter Vertretung besteht; treffen beide Voraussetzungen zusammen, ist das Ergebnis `offen`.
 * **Gemeinsames Anbringen (`gemeinsames_anbringen_und_auftrag`):** Ein gemeinsames Anbringen macht niemanden zum gemeinsamen Zustellungsbevollmächtigten; der Auftrag nach Abs 1 bleibt möglich.
 * **Abgabestelle im Inland (`vollmacht_beispiele`, `zustellungsbevollmaechtigter_beispiele`):** Wer keine Abgabestelle im Inland hat, kann nicht wirksam bevollmächtigt werden; das gilt auch für den Zustellungsbevollmächtigten nach § 98.
@@ -163,6 +165,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 97 (10 Tr
 **Annahmen:** Alle Tatsachen sind Pflichtfelder, die Wertungen ohne Voreinstellung. Die Fristen werden wie bei den anderen Modulen dieses Titels mit `Bevollmaechtigte34.tagesfristEnde` (Paket 2) verschoben, auch die vom Gericht bestimmte Frist des Auftrags (§ 126 Abs 1 nennt richterliche Fristen ausdrücklich); die Rechtzeitigkeit prüft `Zustellungsbevollmaechtigter.fristgerechtBefolgt` mit `VerfahrenshilfeFristlauf.rechtzeitig`. Die Ruhetage (`Zustellungsbevollmaechtigter.ruhetag`) bestimmen mit der Nachtzeit, ob eine Erlaubnis erforderlich ist (`Zustellungsbevollmaechtigter.erlaubnisErforderlich`). Die gesetzlichen Feiertage des § 100 sind die Feiertage des ARG (`ARG.Feiertage`). Die Nachtzeit ist Eingabe.
 
 ## Mutationstest
+
+Nachlauf 25. Dezember 2026 (Fristen im Frühjahr 2020, nur die geänderten Definitionen, `-j 1`): `befolgungsfristEnde` hat keinen gültigen Werkzeug-Mutanten; der Handmutant ohne Neubeginn bricht `befolgungsfrist_fruehjahr2020`.
+
+Der folgende Lauf ist älter als die Umstellung; seine Aussagen zu den seither geänderten Fristfunktionen sind überholt.
 
 `tools/mutiere.py`: 86 Mutanten, 78 gültig, 77 getötet, 1 überlebt, 8 ungültig; `musterLage` ist ein Beispielwert und wird nicht mutiert. Sätze ohne brechenden Mutanten (9 von 33: `anordnung_beispiele`, `anordnung_monoton_vereinfachung`, `anordnung_monoton_interesse`, `frist_beispiele`, `zustellfiktion_monoton`, `uebersendung_beispiele`, `erlaubnisgrund_beispiele`, `erlaubnisgrund_monoton`, `auslandszustellung_monoton`); Definitionen ohne Killer: `befolgungsfristEnde` (nur der gleichwertige Mutant). Der Überlebende vertauscht in `befolgungsfristEnde` die Argumente von `Bevollmaechtigte34.tagesfristEnde` (gleichwertig: die Argumente von `Bevollmaechtigte34.tagesfristEnde` gehen nur als Summe `ereignis + tage` ein (Addition kommutativ)). Der Mutant `4 ≤ wtNr t` in `ruhetag` wird von `ruhetag_beispiele` (Freitag, 11. 12. 2026) getötet. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert) und von einem Satz des Moduls gebrochen: `anordnungNachAbs3` (bricht `anordnung_beispiele`), `uebersendungspflicht` (bricht `uebersendung_beispiele`), `erlaubnisZuErteilen` (bricht `erlaubnisgrund_beispiele`), `befolgungsfristEnde` (`fristTage + 1`, bricht `frist_beispiele`). Von Hand gebrochen sind auch: `gemeinsamesAnbringenBevollmaechtigt` (bricht `gemeinsames_anbringen_und_auftrag`), `vollmachtWirksam` (bricht `vollmacht_beispiele` und `zustellungsbevollmaechtigter_beispiele`), `auftragWortlaut` (Frist unter 14 Tagen `nichtGeregelt`, bricht `auftragswortlaut_beispiele`), `erlaubnisErforderlich` (ohne den Ruhetag oder ohne die Nachtzeit, bricht `erlaubnis_beispiele`). Die Monotoniesätze und `uebersendung_beispiele` sind von Hand gebrochen: `anordnungNachAbs3` (Auffangzweig `offen` auf `nichtGeregelt`) bricht `anordnung_monoton_vereinfachung` und `anordnung_monoton_interesse`, `zustellfiktionNachRechtsprechung` (Zweig `offen` auf `besteht`) bricht `zustellfiktion_monoton`, `erlaubnisZuErteilen` (Zweig `offen` auf `besteht`) bricht `erlaubnisgrund_monoton`, `auslandszustellungGenuegt` (Zweig `offen` auf `besteht`) bricht `auslandszustellung_monoton`.
 
@@ -179,6 +185,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Zustellungsbevollmaechtigter
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.Grundlagen.Fristende
@@ -311,9 +318,11 @@ def auftragNachRechtsprechung (abgabestelleImInland : Bool) (fristTage : Nat) (u
 
 /-- Das Ende der Frist zur Namhaftmachung: Zustellung des Auftrags plus die bestimmten Tage, bei Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag der
     nächste andere Tag (`Bevollmaechtigte34.tagesfristEnde`). § 126 Abs 1 nennt richterliche Fristen ausdrücklich; die vom Gericht bestimmte Frist fällt darunter.
-    @key p98/abs1/satz1 (Frist) -/
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    @key p98/abs1/satz1 (Frist)
+    @key 20011087/p1/abs1 -/
 abbrev befolgungsfristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) (fristTage : Nat) : Tag :=
-  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k zustellungDesAuftrags fristTage
+  letzterTag (fun a => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k a fristTage) zustellungDesAuftrags
 
 /-- Wurde dem Auftrag fristgerecht nachgekommen? Wenn der Zustellungsbevollmächtigte spätestens am Fristende namhaft gemacht wurde.
     @key p98/abs1/satz2 (fristgerecht) -/
@@ -592,5 +601,16 @@ theorem auslandszustellung_monoton (a b : Bool) : Monoton (fun w : Wertung => au
   intro x y h
   cases a <;> cases b <;> cases x <;> cases y <;>
     simp_all [auslandszustellungGenuegt, Verfeinerbar.Verfeinert, Wertung.Verfeinert]
+
+/-- **Frühjahr 2020:** Auftrag am 16. 3. zugestellt, 14 Tage: das Ende ist der 15. 5., nicht der 30. 3. -/
+theorem befolgungsfrist_fruehjahr2020 :
+    befolgungsfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) 14 = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    fristgerechtBefolgt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) = true ∧
+    fristgerechtBefolgt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 5 16) = false := by decide +kernel
+
+/-- Dem Auftrag ist genau dann fristgerecht nachgekommen, wenn der Zustellungsbevollmächtigte nicht nach dem Fristende namhaft gemacht wird. -/
+theorem fristgerechtBefolgt_iff_fristende (k : Fristkalender) (z t : Tag) (n : Nat) :
+    fristgerechtBefolgt k z n t = true ↔ t ≤ befolgungsfristEnde k z n := by
+  simp [fristgerechtBefolgt, AustrianLawLean.ZPO.VerfahrenshilfeFristlauf.rechtzeitig, befolgungsfristEnde]
 
 end AustrianLawLean.ZPO.Zustellungsbevollmaechtigter

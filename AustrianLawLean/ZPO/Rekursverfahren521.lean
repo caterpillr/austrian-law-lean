@@ -598,4 +598,19 @@ theorem grenzfaelle521_beispiele :
     rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 11) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .besteht ∧
     rekursRechtzeitig521 kalender2026 .ohneHemmung .anderer (tagNr 2026 11 27) (tagNr 2026 12 12) (.gestelltUnentschieden (tagNr 2026 12 1)) false = .offen := by decide
 
+/-- **Frühjahr 2020 mit Antrag auf Verfahrenshilfe:** Zustellung am 9. 3., 14 Tage (Ende 15. 5.). Antrag am 2. 4., abgewiesen und am 20. 5. rechtskräftig: neuer Lauf ab 20. 5. bis 3. 6.; schon am 10. 4. rechtskräftig: die Frist ab 10. 4. ist selbst unterbrochen, Ende 15. 5. Unentschieden: danach offen. -/
+theorem rechtzeitigNachFrist_fruehjahr2020 :
+    rechtzeitigNachFrist (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) (AustrianLawLean.AVG.Fristen.tagNr 2020 6 3) (.gestelltAbgewiesen (AustrianLawLean.AVG.Fristen.tagNr 2020 4 2) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 20)) = .besteht ∧
+    rechtzeitigNachFrist (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) (AustrianLawLean.AVG.Fristen.tagNr 2020 6 4) (.gestelltAbgewiesen (AustrianLawLean.AVG.Fristen.tagNr 2020 4 2) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 20)) = .ausgeschlossen ∧
+    rechtzeitigNachFrist (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) (.gestelltAbgewiesen (AustrianLawLean.AVG.Fristen.tagNr 2020 4 2) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 10)) = .besteht ∧
+    rechtzeitigNachFrist (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 16) (.gestelltAbgewiesen (AustrianLawLean.AVG.Fristen.tagNr 2020 4 2) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 10)) = .ausgeschlossen ∧
+    rechtzeitigNachFrist (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 16) (.gestelltUnentschieden (AustrianLawLean.AVG.Fristen.tagNr 2020 4 2)) = .offen := by decide +kernel
+
+/-- Ohne Antrag auf Verfahrenshilfe und ab der Zustellung ist die Einbringung genau dann rechtzeitig, wenn sie nicht nach dem Fristende liegt. -/
+theorem rechtzeitigNachFrist_keiner_iff (k : Fristkalender) (v : Rechtsmittelverfahren) (l : Notfristlage) (n : Nat) (z t : Tag) (h : z ≤ t) :
+    rechtzeitigNachFrist k v l n z t .keiner = .besteht ↔ t ≤ notfristEndeTag k v l z n := by
+  unfold rechtzeitigNachFrist
+  simp only [Nat.not_lt.mpr h, ↓reduceIte]
+  by_cases h' : t ≤ notfristEndeTag k v l z n <;> simp [fristBeginnNachAntrag, h']
+
 end AustrianLawLean.ZPO.Rekursverfahren521
