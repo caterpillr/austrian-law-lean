@@ -40,8 +40,8 @@ Ziffer dieses Gesetzes. VwGH 12. 9. 2017, Ra 2017/02/0173 betrifft § 3 Abs 3 (A
 
 ## Befunde
 
-* **Nur überwiegend Persönlich-Geladene sind nicht „allgemein zugänglich“**; wird allgemein beworben, ist die Veranstaltung
-  dennoch öffentlich (`beworben_oeffentlich`).
+* **Allgemeine Werbung macht öffentlich** (`beworben_oeffentlich`); ob lit a und lit b des § 2 Z 6 zusammen verlangt sind,
+  bleibt offen (`zugaenglich_beispiele`).
 * **Verbote sind absolut:** Kein Ausnahmetatbestand in § 13, jeder der vier Gründe genügt (`verboten_jeder_grund`).
 * **Die Zuverlässigkeit zählt nur für §§ 9 und 10:** Eine schwere Vorstrafe schadet bei gemeldeten und angezeigten
   Veranstaltungen nicht nach § 6 Abs 3 (`vorstrafe_nur_bewilligung`).
@@ -50,6 +50,8 @@ Ziffer dieses Gesetzes. VwGH 12. 9. 2017, Ra 2017/02/0173 betrifft § 3 Abs 3 (A
 
 ## Annahmen und Lesarten
 
+0. § 2 Z 6 lit a und b: ob beide verlangt sind oder jede genügt, bleibt offen (`zugaenglich_beispiele`). § 2 Z 9: die
+   „oder“-Frage zu den beiden Zahlen bleibt offen.
 1. § 1 Abs 2 Z 1 und Z 2 (ausschließliche Bundeszuständigkeit, andere Landesgesetze) sind als eine Tatsache „anderweitig
    geregelt“ zusammengefasst.
 2. Z 16 ist nur erfüllt, wenn die Veranstaltung Kleinveranstaltung ist (§ 2 Z 9, mit beiden Zeitalternativen der lit b) und nach
@@ -72,7 +74,7 @@ namespace AustrianLawLean.StmkVAG.Geltung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.StmkVAG.Anzeige (Veranstaltung kleinTatsachen)
+open AustrianLawLean.StmkVAG.Anzeige (Veranstaltung kleinTatsachen kleinTatsachenEineZahl)
 
 /-- Liegt `tag` am oder nach dem Inkrafttreten? -/
 def gilt (inKraft tag : Datum) : Bool := Datum.le inKraft tag
@@ -103,44 +105,54 @@ structure Zugang where
   /-- Z 5: allgemein beworben. -/
   allgemeinBeworben : Bool
 
-/-- § 2 Z 6: allgemein zugänglich. Lit c und d genügen auch für Geladene bzw. Mitglieder; lit a gilt, sofern nicht
-überwiegend Geladene (lit b). -/
-def allgemeinZugaenglich (z : Zugang) : Bool :=
-  (z.gleicheBedingungen && !z.ueberwiegendGeladene) || z.teilEinerOeffentlichen || z.mitgliedschaftNurZurTeilnahme
+/-- § 2 Z 6: allgemein zugänglich. Lit c und d genügen auch für Geladene bzw. Mitglieder. Ob lit a und lit b zusammen
+verlangt sind oder jede allein genügt, sagt die Aufzählung nicht: Sind beide erfüllt, ja; ist keine erfüllt, nein; sonst
+offen. -/
+def allgemeinZugaenglich (z : Zugang) : Wertung :=
+  Wertung.oder (Wertung.ofBool (z.teilEinerOeffentlichen || z.mitgliedschaftNurZurTeilnahme))
+    (if z.gleicheBedingungen && !z.ueberwiegendGeladene then .ja
+     else if !z.gleicheBedingungen && z.ueberwiegendGeladene then .nein
+     else .offen)
 
 /-- § 2 Z 5: öffentlich? `none` vor dem 13. Dezember 2013. -/
-def oeffentlich (z : Zugang) (tag : Datum) : Option Bool :=
-  if gilt inKraft2 tag then some (allgemeinZugaenglich z || z.allgemeinBeworben) else none
+def oeffentlich (z : Zugang) (tag : Datum) : Option Wertung :=
+  if gilt inKraft2 tag then some (Wertung.oder (allgemeinZugaenglich z) (Wertung.ofBool z.allgemeinBeworben)) else none
 
 /-- § 2 Z 5: Wer allgemein wirbt, veranstaltet öffentlich, auch wenn nur Geladene eingelassen werden. -/
 theorem beworben_oeffentlich (z : Zugang) (tag : Datum) (h : gilt inKraft2 tag = true) (hb : z.allgemeinBeworben = true) :
-    oeffentlich z tag = some true := by
-  simp [oeffentlich, h, hb]
+    oeffentlich z tag = some .ja := by
+  cases hz : allgemeinZugaenglich z <;> simp [oeffentlich, h, hb, hz, Wertung.oder, Wertung.ofBool]
 
-example : oeffentlich ⟨false, true, false, false, true⟩ ⟨2027, 1, 1⟩ = some true :=
+example : oeffentlich ⟨false, true, false, false, true⟩ ⟨2027, 1, 1⟩ = some .ja :=
   beworben_oeffentlich _ _ (by decide) rfl
 
-/-- § 2 Z 6: private Einladung nein; Gesamtveranstaltung und Scheinverein ja. -/
+/-- § 2 Z 6: weder gleiche Bedingungen noch überwiegend Nicht-Geladene: nein; nur eines von lit a und b: offen;
+Gesamtveranstaltung und Scheinverein: ja. -/
 theorem zugaenglich_beispiele :
-    oeffentlich ⟨true, true, false, false, false⟩ ⟨2027, 1, 1⟩ = some false ∧
-      oeffentlich ⟨true, true, true, false, false⟩ ⟨2027, 1, 1⟩ = some true ∧
-      oeffentlich ⟨false, false, false, true, false⟩ ⟨2027, 1, 1⟩ = some true ∧
-      oeffentlich ⟨true, false, false, false, false⟩ ⟨2027, 1, 1⟩ = some true ∧
+    oeffentlich ⟨false, true, false, false, false⟩ ⟨2027, 1, 1⟩ = some .nein ∧
+      oeffentlich ⟨true, true, false, false, false⟩ ⟨2027, 1, 1⟩ = some .offen ∧
+      oeffentlich ⟨false, false, false, false, false⟩ ⟨2027, 1, 1⟩ = some .offen ∧
+      oeffentlich ⟨true, true, true, false, false⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+      oeffentlich ⟨false, true, false, true, false⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+      oeffentlich ⟨true, false, false, false, false⟩ ⟨2027, 1, 1⟩ = some .ja ∧
       oeffentlich ⟨false, false, false, false, false⟩ ⟨2013, 12, 12⟩ = none := by
   decide
 
 /-! ## § 1 Abs 2: Ausnahmen -/
 
 /-- § 2 Z 9 mit beiden Zeitalternativen der lit b: Kleinveranstaltung? In einem Gastgewerbebetrieb innerhalb der
-gewerberechtlich zulässigen Betriebszeiten (`innerhalbGastgewerbeZeiten`) kommt es auf 8 bis 23 Uhr nicht an. -/
+gewerberechtlich zulässigen Betriebszeiten (`innerhalbGastgewerbeZeiten`) kommt es auf 8 bis 23 Uhr nicht an. Liegt nur eine der beiden Zahlen über 300, ist es nach der
+Lesart zum „oder“ offen (`StmkVAG.Anzeige.kleinTatsachenEineZahl`). -/
 def klein (v : Veranstaltung) (innerhalbGastgewerbeZeiten : Bool) : Wertung :=
   let zeitErsetzt := if innerhalbGastgewerbeZeiten then { v with beginnStunde := 8, endeStunde := 23 } else v
-  if kleinTatsachen zeitErsetzt then Wertung.nicht v.gefaehrdung else .nein
+  if kleinTatsachen zeitErsetzt then Wertung.nicht v.gefaehrdung
+  else if kleinTatsachenEineZahl zeitErsetzt then Wertung.und .offen (Wertung.nicht v.gefaehrdung)
+  else .nein
 
 /-- § 2 Z 9 lit b: In Gastgewerbezeiten ist eine Nachtveranstaltung klein, sonst nicht. -/
 theorem klein_gastgewerbezeit :
     klein ⟨100, 100, 22, 26, 1, .nein⟩ true = .ja ∧ klein ⟨100, 100, 22, 26, 1, .nein⟩ false = .nein ∧
-      klein ⟨100, 301, 10, 20, 1, .nein⟩ true = .nein ∧ klein ⟨100, 100, 10, 20, 1, .offen⟩ false = .offen := by
+      klein ⟨400, 301, 10, 20, 1, .nein⟩ true = .nein ∧ klein ⟨250, 350, 10, 20, 1, .nein⟩ false = .offen ∧ klein ⟨100, 100, 10, 20, 1, .offen⟩ false = .offen := by
   decide
 
 /-- Die Ausnahmen des § 1 Abs 2. -/
@@ -149,8 +161,9 @@ inductive Ausnahme where
   | anderweitigGeregelt
   /-- Z 3: überwiegend Wissenschaft, Studium, Unterricht, Bildung. -/
   | bildung (ueberwiegend : Wertung)
-  /-- Z 4: Schulen, Heime, Kindergärten: im Aufgabenbereich und auf dem Gelände, von Leitung oder mit Einverständnis. -/
-  | schule (imAufgabenbereich aufDemGelaende mitEinverstaendnis : Bool)
+  /-- Z 4: Schulen, Heime, Kindergärten: im Aufgabenbereich und auf dem Gelände, durchgeführt von der Leitung oder mit ihrem
+  Einverständnis von Schülerinnen, Schülern, Kindern oder deren Erziehungsberechtigten. -/
+  | schule (imAufgabenbereich aufDemGelaende leitungOderMitEinverstaendnisDerGenannten : Bool)
   /-- Z 5: Religionsausübung oder gewidmete Räume. -/
   | religion
   /-- Z 6: politische Versammlungen und Werbung; die Gesamtveranstaltung dient überwiegend der Werbung. -/
@@ -204,7 +217,7 @@ theorem aktivitaet_zeit :
   decide
 
 /-- § 1 Abs 2 Z 16: Ein Maibaumfest mit 200 Personen ist seit 27. Februar 2026 ausgenommen, davor sagt das Modell `none`;
-mit 301 gleichzeitigen Besuchern ist es keine Kleinveranstaltung mehr. -/
+mit 301 Personen insgesamt und gleichzeitig ist es keine Kleinveranstaltung mehr. -/
 theorem maibaum_grenze :
     ausnahme (.brauchtumKlein .ja ⟨200, 200, 10, 22, 1, .nein⟩ false) ⟨2027, 5, 1⟩ = some .ja ∧
       ausnahme (.brauchtumKlein .ja ⟨301, 301, 10, 22, 1, .nein⟩ false) ⟨2027, 5, 1⟩ = some .nein ∧
@@ -256,9 +269,9 @@ def zaehlt (karte : List Getraenk) (a : Getraenk) : Bool :=
 
 /-- § 3 Abs 2: Ist die Preisregel erfüllt? Die Karte nennt jede Sorte einmal. Ohne alkoholische Getränke gilt die Pflicht
 nicht (`ja`). Gibt es Alkohol, aber kein kaltes alkoholisches Getränk, fehlt der Vergleichspreis: Fehlen zwei gekennzeichnete
-kalte alkoholfreie Sorten, ist sie verletzt, sonst offen. `none` vor dem 1. Jänner 2014. -/
+kalte alkoholfreie Sorten, ist sie verletzt, sonst offen. `none` vor dem 1. Jänner 2014 oder bei einer Menge von 0. -/
 def preisregel (karte : List Getraenk) (tag : Datum) : Option Wertung :=
-  if gilt inKraft36 tag then
+  if gilt inKraft36 tag && karte.all (fun a => decide (0 < a.mengeMl)) then
     some (if !karte.any (·.alkoholisch) then .ja
       else if (karte.filter (zaehlt karte)).length < 2 then .nein
       else if karte.any (fun b => b.alkoholisch && b.kalt) then .ja

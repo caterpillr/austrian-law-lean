@@ -86,7 +86,8 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
   (Veranstalter, Verlässlichkeit, Tanzschulen, Betriebsstätte, Untersagung) in `NOeVAG.Verfahren`. Trifft eine Ausnahme nach § 1
   Abs 4 zu, ist nicht anzumelden, auch wenn dieses Modul eine Stelle nennt.
 * § 5 (Inhalt der Anmeldung), § 6 (Verfahren, Stellungnahmen, Auflagen), § 8b, § 8c, § 9, § 11, § 15 bis § 17a. § 14 Abs 2
-  (Verfall) nur dem Namen nach.
+  (Verfall) nur dem Namen nach. § 17 Abs 2: Die Zuständigkeit für Veranstaltungen über 500 Besucher kann
+  auf Antrag der Gemeinde durch Verordnung auf eine staatliche Behörde übertragen werden; das Modell kennt solche Verordnungen nicht.
 * Die Strafhöhe wird nur als Zahl festgehalten (`hoechstStrafeEuro`), nicht nach Tatbestand bemessen.
 
 Keine Rechtsauskunft. Siehe README.

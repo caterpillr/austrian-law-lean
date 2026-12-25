@@ -46,12 +46,12 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG NÖ"`, Vwgh u
 ## Befunde
 
 * **Nicht jedes „kann“ ist eine Pflicht:** Ein Untersagungsgrund nach § 12 gibt eine Befugnis; ohne Grund darf nicht untersagt
-  werden (`untersagung_ohne_grund`, `untersagung_nur_befugnis`).
+  werden (`untersagung_ohne_grund`, `untersagung_jeder_grund`).
 * **Die Nachreichung rettet nur die Anmeldung:** Sie beseitigt Z 1, keinen anderen Grund (`nachreichung_heilt_nur_z1`).
 * **Lärm- und Geruchspflicht entfällt für nachgewiesene Großstätten:** Die Gefährdungspflicht bleibt
   (`ausschluss_nur_z2`).
 * **Genau 10 000 Besucher genügen nicht,** auf privatem Grund braucht es mehr (`abs5_grenze`).
-* **Drei Monate Haft oder 180 Tagsätze sind noch erlaubt**, mehr nicht (`verlaesslich_grenzen`).
+* **Drei Monate Haft oder 180 Tagsätze nehmen die Verlässlichkeit noch nicht jedenfalls**, mehr schon (`verlaesslich_grenzen`).
 
 ## Annahmen und Lesarten
 
@@ -190,27 +190,33 @@ structure Vorstrafen where
   bestrafungenFuenfJahre : Nat
   /-- Missbrauch nach der Art der Handlungen zu befürchten. -/
   missbrauchZuBefuerchten : Wertung
+  /-- Verlässlichkeit im Übrigen: § 7 Abs 4 nennt nur, wann sie „jedenfalls“ fehlt. -/
+  sonstVerlaesslich : Wertung
 
-/-- § 7 Abs 4 und 5: verlässlich? Mit aufrechter Bewilligung eines anderen Bundeslandes entfällt die Prüfung (Ergebnis `ja`
-für die Verlässlichkeit). `none` vor dem 18. November 2020. -/
+/-- § 7 Abs 4 und 5: verlässlich? Die Gründe des Abs 4 schließen die Verlässlichkeit jedenfalls aus; liegt keiner vor,
+entscheidet die Wertung im Übrigen. Mit aufrechter Bewilligung eines anderen Bundeslandes entfällt die Prüfung (Ergebnis
+`ja`). `none` vor dem 18. November 2020. -/
 def verlaesslich7 (v : Vorstrafen) (bewilligungAnderesLand : Bool) (tag : Datum) : Option Wertung :=
   if gilt inKraft78 tag then
     some (if bewilligungAnderesLand then .ja
       else Wertung.und
         (Wertung.ofBool (decide (v.freiheitsstrafeMonate ≤ 3) && decide (v.geldstrafeTagsaetze ≤ 180)))
-        (Wertung.nicht (Wertung.und (Wertung.ofBool (decide (3 ≤ v.bestrafungenFuenfJahre))) v.missbrauchZuBefuerchten)))
+        (Wertung.und
+          (Wertung.nicht (Wertung.und (Wertung.ofBool (decide (3 ≤ v.bestrafungenFuenfJahre))) v.missbrauchZuBefuerchten))
+          v.sonstVerlaesslich))
   else none
 
 /-- § 7 Abs 4: drei Monate und 180 Tagsätze sind nicht „übersteigend“; vier Monate, 181 Tagsätze oder drei Bestrafungen mit
-Missbrauchsgefahr nehmen die Verlässlichkeit. -/
+Missbrauchsgefahr nehmen die Verlässlichkeit jedenfalls. Ohne diese Gründe folgt noch kein Ja. -/
 theorem verlaesslich_grenzen :
-    verlaesslich7 ⟨3, 180, 2, .ja⟩ false ⟨2027, 1, 1⟩ = some .ja ∧
-      verlaesslich7 ⟨4, 0, 0, .nein⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
-      verlaesslich7 ⟨0, 181, 0, .nein⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
-      verlaesslich7 ⟨0, 0, 3, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
-      verlaesslich7 ⟨0, 0, 3, .nein⟩ false ⟨2027, 1, 1⟩ = some .ja ∧
-      verlaesslich7 ⟨0, 0, 3, .offen⟩ false ⟨2027, 1, 1⟩ = some .offen ∧
-      verlaesslich7 ⟨0, 0, 0, .nein⟩ false ⟨2020, 11, 17⟩ = none := by
+    verlaesslich7 ⟨3, 180, 2, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .ja ∧
+      verlaesslich7 ⟨4, 0, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
+      verlaesslich7 ⟨0, 181, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
+      verlaesslich7 ⟨0, 0, 3, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
+      verlaesslich7 ⟨0, 0, 3, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .ja ∧
+      verlaesslich7 ⟨0, 0, 3, .offen, .ja⟩ false ⟨2027, 1, 1⟩ = some .offen ∧
+      verlaesslich7 ⟨0, 0, 0, .nein, .offen⟩ false ⟨2027, 1, 1⟩ = some .offen ∧
+      verlaesslich7 ⟨0, 0, 0, .nein, .ja⟩ false ⟨2020, 11, 17⟩ = none := by
   decide
 
 /-- § 7 Abs 5: Die Bewilligung eines anderen Landes erspart die Prüfung auch bei Vorstrafen. -/
@@ -218,7 +224,7 @@ theorem anderes_bundesland (v : Vorstrafen) (tag : Datum) (h : gilt inKraft78 ta
     verlaesslich7 v true tag = some .ja := by
   simp [verlaesslich7, h]
 
-example : verlaesslich7 ⟨12, 300, 5, .ja⟩ true ⟨2027, 1, 1⟩ = some .ja := anderes_bundesland _ _ (by decide)
+example : verlaesslich7 ⟨12, 300, 5, .ja, .nein⟩ true ⟨2027, 1, 1⟩ = some .ja := anderes_bundesland _ _ (by decide)
 
 /-! ## § 8 Abs 5: Tanzschulleitung -/
 
@@ -260,16 +266,18 @@ def entscheidungBis (antrag : Datum) : Option Datum :=
 def pruefungBis (auferlegung : Datum) : Option Datum :=
   if gilt inKraft8a auferlegung then some (Datum.plusMonate auferlegung 6) else none
 
-/-- § 8a Abs 7: Ein Anpassungslehrgang von höchstens sechs Monaten darf vorgeschrieben werden. -/
-def anpassungslehrgangZulaessig (monate : Nat) (tag : Datum) : Option Bool :=
-  if gilt inKraft8a tag then some (decide (monate ≤ 6)) else none
+/-- § 8a Abs 7: Ein Anpassungslehrgang von höchstens sechs Monaten darf vorgeschrieben werden, wenn die Ausbildung wesentlich
+abweicht (Z 1) oder die Tätigkeit im Herkunftsstaat wesentliche Teile nicht umfasst (Z 2). -/
+def anpassungslehrgangZulaessig (unterschiedZ1oderZ2 : Wertung) (monate : Nat) (tag : Datum) : Option Wertung :=
+  if gilt inKraft8a tag then some (Wertung.und unterschiedZ1oderZ2 (Wertung.ofBool (decide (monate ≤ 6)))) else none
 
 /-- § 8a: die Fristen am Monatsende (31. Jänner 2027): ein Monat endet am 28. Februar, vier am 31. Mai, sechs am 31. Juli;
 sieben Monate Lehrgang sind nicht zulässig. -/
 theorem anerkennung_fristen :
     empfangsbestaetigungBis ⟨2027, 1, 31⟩ = some ⟨2027, 2, 28⟩ ∧ entscheidungBis ⟨2027, 1, 31⟩ = some ⟨2027, 5, 31⟩ ∧
-      pruefungBis ⟨2027, 1, 31⟩ = some ⟨2027, 7, 31⟩ ∧ anpassungslehrgangZulaessig 6 ⟨2027, 1, 1⟩ = some true ∧
-      anpassungslehrgangZulaessig 7 ⟨2027, 1, 1⟩ = some false ∧ entscheidungBis ⟨2016, 6, 7⟩ = none := by
+      pruefungBis ⟨2027, 1, 31⟩ = some ⟨2027, 7, 31⟩ ∧ anpassungslehrgangZulaessig .ja 6 ⟨2027, 1, 1⟩ = some .ja ∧
+      anpassungslehrgangZulaessig .ja 7 ⟨2027, 1, 1⟩ = some .nein ∧
+      anpassungslehrgangZulaessig .nein 6 ⟨2027, 1, 1⟩ = some .nein ∧ entscheidungBis ⟨2016, 6, 7⟩ = none := by
   decide +kernel
 
 /-! ## § 10 Abs 2: bewilligungsfreie Betriebsstätten -/
@@ -280,8 +288,11 @@ structure Staette where
   baubewilligtMitZweck : Bool
   /-- Z 2: Tag der letzten Bewilligung der zuständigen Behörde für gleichartige Veranstaltungen. -/
   bewilligtAm : Option Datum
-  /-- Z 3: Zelt, mobile Einrichtung oder Gerät mit Zertifikat (oder Bestätigung eines Fachkundigen). -/
-  zertifiziertOderBestaetigt : Bool
+  /-- Z 3: Zelt, mobile Einrichtung oder technisches Gerät mit Zertifikat einer akkreditierten Stelle. -/
+  zertifiziert : Bool
+  /-- Z 3 letzter Satz: aktuelle Bestätigung eines Fachkundigen; sie ersetzt das Zertifikat nur bei Zelten und mobilen
+  Einrichtungen, nicht bei technischen Geräten. -/
+  bestaetigungFuerZeltOderMobil : Bool
   /-- Z 3: Bewilligung der Behörde eines anderen Bundeslandes für die Veranstaltungsart. -/
   andersLandBewilligt : Bool
 
@@ -291,26 +302,28 @@ def staetteBewilligungsfrei (s : Staette) (tag : Datum) : Option Bool :=
     let innerhalb : Bool := match s.bewilligtAm with
       | some d => Datum.le tag (Datum.plusJahre d 5)
       | none => false
-    some (s.baubewilligtMitZweck || innerhalb || s.zertifiziertOderBestaetigt || s.andersLandBewilligt)
+    some (s.baubewilligtMitZweck || innerhalb || s.zertifiziert || s.bestaetigungFuerZeltOderMobil || s.andersLandBewilligt)
   else none
 
 /-- § 10 Abs 2 Z 2: Die Bewilligung vom 10. Juni 2023 trägt bis zum 10. Juni 2028, nicht mehr am 11. -/
 theorem fuenf_jahre_grenze :
-    staetteBewilligungsfrei ⟨false, some ⟨2023, 6, 10⟩, false, false⟩ ⟨2028, 6, 10⟩ = some true ∧
-      staetteBewilligungsfrei ⟨false, some ⟨2023, 6, 10⟩, false, false⟩ ⟨2028, 6, 11⟩ = some false ∧
-      staetteBewilligungsfrei ⟨true, none, false, false⟩ ⟨2027, 1, 1⟩ = some true ∧
-      staetteBewilligungsfrei ⟨false, none, true, false⟩ ⟨2027, 1, 1⟩ = some true ∧
-      staetteBewilligungsfrei ⟨false, none, false, true⟩ ⟨2027, 1, 1⟩ = some true ∧
-      staetteBewilligungsfrei ⟨false, none, false, false⟩ ⟨2027, 1, 1⟩ = some false ∧
-      staetteBewilligungsfrei ⟨true, none, false, false⟩ ⟨2025, 12, 31⟩ = none := by
+    staetteBewilligungsfrei ⟨false, some ⟨2023, 6, 10⟩, false, false, false⟩ ⟨2028, 6, 10⟩ = some true ∧
+      staetteBewilligungsfrei ⟨false, some ⟨2023, 6, 10⟩, false, false, false⟩ ⟨2028, 6, 11⟩ = some false ∧
+      staetteBewilligungsfrei ⟨true, none, false, false, false⟩ ⟨2027, 1, 1⟩ = some true ∧
+      staetteBewilligungsfrei ⟨false, none, true, false, false⟩ ⟨2027, 1, 1⟩ = some true ∧
+      staetteBewilligungsfrei ⟨false, none, false, false, true⟩ ⟨2027, 1, 1⟩ = some true ∧
+      staetteBewilligungsfrei ⟨false, none, false, false, false⟩ ⟨2027, 1, 1⟩ = some false ∧
+      staetteBewilligungsfrei ⟨true, none, false, false, false⟩ ⟨2025, 12, 31⟩ = none := by
   decide +kernel
 
 /-! ## § 12 Abs 1: Untersagung und Abbruch -/
 
 /-- Gründe des § 12 Abs 1. -/
 structure Gruende where
-  /-- Z 1: keine Anmeldung, oder unrichtige bzw. unvollständige Angaben. -/
+  /-- Z 1: unrichtige oder unvollständige Angaben (oder gar keine Anmeldung). -/
   anmeldungMangelhaft : Bool
+  /-- Z 1: gar keine Anmeldung liegt vor. -/
+  keineAnmeldung : Bool
   /-- Z 1: vollständig und rechtzeitig nachgereicht (`NOeVAG.Anzeige.nachreichungRechtzeitigAm`). -/
   rechtzeitigNachgereicht : Wertung
   /-- Z 2: Vorstrafen mit Missbrauchsgefahr (Verurteilung oder drei Bestrafungen). -/
@@ -324,9 +337,12 @@ structure Gruende where
   /-- Z 6: Angaben, Auflagen oder Maßnahmen nicht eingehalten. -/
   angabenNichtEingehalten : Wertung
 
-/-- § 12 Abs 1 Z 1: Der Anmeldungsmangel besteht fort, wenn nicht rechtzeitig nachgereicht. -/
+/-- § 12 Abs 1 Z 1: Der Grund besteht, wenn nicht rechtzeitig nachgereicht. „Vollständig nachgereicht“ bezieht sich auf die
+Angaben; ob eine ganz fehlende Anmeldung nachgeholt werden kann, ist offen (Lesart). -/
 def z1 (g : Gruende) : Wertung :=
-  Wertung.und (Wertung.ofBool g.anmeldungMangelhaft) (Wertung.nicht g.rechtzeitigNachgereicht)
+  if g.keineAnmeldung then
+    Wertung.oder (Wertung.nicht g.rechtzeitigNachgereicht) .offen
+  else Wertung.und (Wertung.ofBool g.anmeldungMangelhaft) (Wertung.nicht g.rechtzeitigNachgereicht)
 
 /-- § 12 Abs 1: **darf** die Behörde untersagen oder abbrechen? `none` vor dem 1. Jänner 2015. -/
 def untersagungZulaessig (g : Gruende) (tag : Datum) : Option Wertung :=
@@ -337,30 +353,36 @@ def untersagungZulaessig (g : Gruende) (tag : Datum) : Option Wertung :=
 
 /-- § 12 Abs 1: Ohne einen der sechs Gründe darf nicht untersagt werden. -/
 theorem untersagung_ohne_grund (g : Gruende) (tag : Datum) (h : gilt inKraft12 tag = true)
-    (h1 : g.anmeldungMangelhaft = false) (h2 : g.vorstrafen = .nein) (h3 : g.staetteNichtInOrdnung = .nein)
+    (h1 : g.anmeldungMangelhaft = false) (h0 : g.keineAnmeldung = false) (h2 : g.vorstrafen = .nein) (h3 : g.staetteNichtInOrdnung = .nein)
     (h4 : g.verboten = .nein) (h5 : g.ansprechpersonAusfall = .nein) (h6 : g.angabenNichtEingehalten = .nein) :
     untersagungZulaessig g tag = some .nein := by
   cases hr : g.rechtzeitigNachgereicht <;>
-    simp [untersagungZulaessig, z1, h, h1, h2, h3, h4, h5, h6, hr, Wertung.oder, Wertung.und, Wertung.nicht, Wertung.ofBool]
+    simp [untersagungZulaessig, z1, h, h0, h1, h2, h3, h4, h5, h6, hr, Wertung.oder, Wertung.und, Wertung.nicht, Wertung.ofBool]
 
-example : untersagungZulaessig ⟨false, .nein, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .nein :=
-  untersagung_ohne_grund _ _ (by decide) rfl rfl rfl rfl rfl rfl
+example : untersagungZulaessig ⟨false, false, .nein, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .nein :=
+  untersagung_ohne_grund _ _ (by decide) rfl rfl rfl rfl rfl rfl rfl
 
 /-- § 12 Abs 1 Z 1: Die rechtzeitige Nachreichung beseitigt den Anmeldungsmangel, nicht aber ein Verbot nach § 2. -/
 theorem nachreichung_heilt_nur_z1 :
-    untersagungZulaessig ⟨true, .ja, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .nein ∧
-      untersagungZulaessig ⟨true, .nein, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-      untersagungZulaessig ⟨true, .offen, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .offen ∧
-      untersagungZulaessig ⟨true, .ja, .nein, .nein, .ja, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja := by
+    untersagungZulaessig ⟨true, false, .ja, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .nein ∧
+      untersagungZulaessig ⟨true, false, .nein, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+      untersagungZulaessig ⟨true, false, .offen, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .offen ∧
+      untersagungZulaessig ⟨true, false, .ja, .nein, .nein, .ja, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja := by
+  decide
+
+/-- § 12 Abs 1 Z 1: Liegt gar keine Anmeldung vor, ist die Nachholung nicht sicher eine Heilung. -/
+theorem fehlende_anmeldung :
+    untersagungZulaessig ⟨false, true, .ja, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .offen ∧
+      untersagungZulaessig ⟨false, true, .nein, .nein, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja := by
   decide
 
 /-- § 12 Abs 1: Jeder der übrigen Gründe genügt allein. -/
-theorem untersagung_nur_befugnis :
-    untersagungZulaessig ⟨false, .nein, .ja, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-      untersagungZulaessig ⟨false, .nein, .nein, .ja, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-      untersagungZulaessig ⟨false, .nein, .nein, .nein, .nein, .ja, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-      untersagungZulaessig ⟨false, .nein, .nein, .nein, .nein, .nein, .ja⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-      untersagungZulaessig ⟨false, .nein, .nein, .nein, .nein, .nein, .nein⟩ ⟨2014, 12, 31⟩ = none := by
+theorem untersagung_jeder_grund :
+    untersagungZulaessig ⟨false, false, .nein, .ja, .nein, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+      untersagungZulaessig ⟨false, false, .nein, .nein, .ja, .nein, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+      untersagungZulaessig ⟨false, false, .nein, .nein, .nein, .nein, .ja, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+      untersagungZulaessig ⟨false, false, .nein, .nein, .nein, .nein, .nein, .ja⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+      untersagungZulaessig ⟨false, false, .nein, .nein, .nein, .nein, .nein, .nein⟩ ⟨2014, 12, 31⟩ = none := by
   decide
 
 end AustrianLawLean.NOeVAG.Verfahren

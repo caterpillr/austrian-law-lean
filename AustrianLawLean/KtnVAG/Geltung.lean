@@ -30,9 +30,9 @@ Personen, die weder Besucher noch Teilnehmer noch mit der Durchführung der Vera
 
 ## Geltungsbeginn
 
-§ 8 gilt in dieser Fassung seit 11. März 2026 (LGBl. Nr. 14/2026). Davor lautete § 8 Abs 3 anders; VwGH 13. 2. 2024,
-Ra 2024/02/0025, gibt ihn für 2024 als ausnahmsloses Verbot am Karfreitag wieder. Der VfGH hat dieses Verbot mit Ablauf des
-31. Dezember 2025 aufgehoben (11. 12. 2024, G 110/2024). `verbot` sagt für jeden Tag vor dem 11. März 2026 `none`.
+§ 8 gilt in dieser Fassung seit 11. März 2026 (LGBl. Nr. 14/2026). Die ältere Fassung enthielt ein ausnahmsloses
+Karfreitagsverbot (VwGH 13. 2. 2024, Ra 2024/02/0025), das der VfGH mit Ablauf des 31. Dezember 2025 aufgehoben hat
+(11. 12. 2024, G 110/2024). `verbot` sagt für jeden Tag vor dem 11. März 2026 `none`.
 § 1 steht seit 1. Jänner 2022 in dieser Fassung; die Buchstaben a bis q des § 1 Abs 2 standen schon davor im Text (gelesen in
 `LKT40011778`). `ausnahme` sagt davor `none`. § 2 Abs 2 und § 7 gelten in dieser Fassung seit 1. November 2017, § 3 seit
 1. Dezember 2018; die Funktionen sagen vor diesen Tagen `none`. § 33 (Übergangsbestimmungen zum Gesetz von 1997) ist
@@ -42,14 +42,14 @@ gelesen und betrifft Spielapparate, alte Bewilligungen und Verfahren, nicht dies
 
 Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Krnt 2010"`, Vwgh und Lvwg): VwGH zwei Rechtssätze zu
 einem Beschluss (Ra 2024/02/0025, § 8 Abs 3 und § 33 Abs 7), LVwG keine. Zu §§ 1, 2, 3 und 7 wurde keine Entscheidung
-gefunden.
+gefunden. Zum VfGH: G 110/2024 und E 3608/2023 betreffen das aufgehobene Karfreitagsverbot.
 
 ## Befunde
 
-* **Eine Betriebsfeier ist nur öffentlich, wenn die Gäste nicht persönlich geladen sind:** `oeffentlich_private_feier_nein`.
-  Ein Verein, dem man nur für das Fest beitritt, veranstaltet öffentlich (`oeffentlich_scheinverein`).
-* **Am 24. Dezember ist jede Veranstaltung verboten**, gleich welcher Art (`heiligabend_verboten`). Der Karsamstag erlaubt
-  einen Beginn erst ab 14 Uhr (`karsamstag_grenze`).
+* **Private Feiern für persönlich Geladene sind nicht öffentlich** (Haushalt, Familien- oder Betriebsfeier,
+  `oeffentlich_private_feier_nein`), außer die Mitgliedschaft wird nur zur Teilnahme erworben (`oeffentlich_scheinverein`).
+* **Am 24. Dezember ist jede öffentliche Veranstaltung verboten**, die unter das Gesetz fällt (`heiligabend_verboten`). Der
+  Karsamstag erlaubt einen Beginn erst ab 14 Uhr (`karsamstag_grenze`).
 * **Der Karfreitag verbietet nicht alles:** Nur was geeignet ist, den Tag zu stören, **und** draußen wahrnehmbar ist
   (`karfreitag_braucht_beides`).
 * **Zwischen 2 und 6 Uhr (Saal) oder 24 und 6 Uhr (sonst) braucht es eine Bewilligung** (§ 6 Abs 1 lit j): `frei_zeit_grenzen`.
@@ -63,9 +63,13 @@ gefunden.
 3. **5 vH der Jahresstunden:** 5 von 100 Stunden des Kalenderjahres (8760, im Schaltjahr 8784); „an über“ heißt mehr als.
 4. **Persönlich geladen:** Die Ausnahme greift nur, wenn **ausschließlich** persönlich geladene Gäste kommen und der Anlass
    (Haushalt, Familienfeier, Betriebsfeier „und dergleichen“) zutrifft.
+5. **§ 1 Abs 2 lit b:** Der Vorbehalt „sofern … Bildungszwecken dienen“ wird auch auf Schulveranstaltungen angewandt (Lesart).
 
 ## Nicht modelliert
 
+* § 5 (Pflichten), § 17 (Berechtigungsdauer und Erlöschen).
+* Eine Veranstaltung über Mitternacht in den 24. Dezember oder Karfreitag: `verbot` beurteilt nur den angegebenen Tag; jeder
+  berührte Tag ist eigens zu prüfen.
 * § 1 Abs 2 lit a (Bundeskompetenz), lit g (Volksbrauchtum, unbestimmt), lit n: nur als Eingabe in `Ausnahme`.
 * § 2 (Begriffe außer Abs 2), § 3 Abs 2, Abs 3 und Abs 4 bis 10, § 7 Abs 3 bis 5, § 8 Abs 1, 2 und 2a (Experimente,
   Spielautomaten).
@@ -236,9 +240,9 @@ example : ausnahme .spielplatzOderMuseum ⟨2026, 1, 1⟩ = some .ja := by decid
 def jahresstunden (jahr : Nat) : Nat := 24 * (if Datum.schaltjahr jahr then 366 else 365)
 
 /-- § 3 Abs 1 lit c: Die Beeinträchtigung an `stunden` Stunden des Kalenderjahres überschreitet 5 vH der Gesamtjahresstunden
-(„an über 5 vH“); `none` vor dem 1. Dezember 2018. Ob die Beeinträchtigung unzumutbar ist, ist Eingabe (§ 2 Abs 11). -/
+(„an über 5 vH“); `none` für Kalenderjahre vor 2019 (§ 3 gilt in dieser Fassung erst ab 1. Dezember 2018). Ob die Beeinträchtigung unzumutbar ist, ist Eingabe (§ 2 Abs 11). -/
 def ueber5vH (stunden jahr : Nat) : Option Bool :=
-  if gilt inKraft3 ⟨jahr, 12, 31⟩ then some (decide (jahresstunden jahr * 5 < stunden * 100)) else none
+  if gilt inKraft3 ⟨jahr, 1, 1⟩ then some (decide (jahresstunden jahr * 5 < stunden * 100)) else none
 
 /-- § 3 Abs 1 lit c, Grenze: 2027 (8760 Stunden) sind 438 Stunden genau 5 vH (nicht darüber), 439 darüber; im Schaltjahr 2028
 (8784 Stunden) sind 439 Stunden noch nicht darüber, 440 schon. -/
@@ -257,8 +261,17 @@ freier Veranstaltungen? Saal: 6.00 bis 2.00 Uhr; sonst 6.00 bis 24.00 Uhr. `none
 braucht es eine Bewilligung (§ 6 Abs 1 lit j). -/
 def imFreiZeitraum (geschlossen : Bool) (beginnMin endeMin : Nat) (tag : Datum) : Option Bool :=
   if gilt inKraft2 tag then
-    some (decide (360 ≤ beginnMin ∧ beginnMin ≤ endeMin ∧ endeMin ≤ (if geschlossen then 1560 else 1440)))
+    -- Im Saal gehört eine Uhrzeit vor 6 Uhr zum Zeitraum, der am Vortag begonnen hat.
+    let v := if geschlossen && decide (beginnMin < 360) then 1440 else 0
+    some (decide (360 ≤ beginnMin + v ∧ beginnMin ≤ endeMin ∧ endeMin + v ≤ (if geschlossen then 1560 else 1440)))
   else none
+
+/-- § 7 Abs 2 lit c Z 1: 0.30 bis 1.30 Uhr liegt im Saal innerhalb von 6 bis 2 Uhr, im Freien nicht; 1.30 bis 2.30 Uhr auch im
+Saal nicht. -/
+theorem frei_nach_mitternacht :
+    imFreiZeitraum true 30 90 ⟨2026, 6, 1⟩ = some true ∧ imFreiZeitraum false 30 90 ⟨2026, 6, 1⟩ = some false ∧
+      imFreiZeitraum true 90 150 ⟨2026, 6, 1⟩ = some false ∧ imFreiZeitraum true 300 420 ⟨2026, 6, 1⟩ = some false := by
+  decide
 
 /-- § 7 Abs 2 lit c, beide Grenzen: im Saal von 6.00 (360) bis 2.00 Uhr (1560), sonst bis 24.00 Uhr (1440). -/
 theorem frei_zeit_grenzen :
@@ -273,7 +286,8 @@ theorem frei_saal_weiter (b e : Nat) (tag : Datum) :
   unfold imFreiZeitraum
   by_cases h : gilt inKraft2 tag = true
   · simp [h]
-    omega
+    intro h1 h2 h3
+    split <;> omega
   · simp [h]
 
 example : imFreiZeitraum true 600 1200 ⟨2026, 6, 1⟩ = some true := frei_saal_weiter _ _ _ (by decide)

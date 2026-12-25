@@ -97,7 +97,7 @@ theorem frage_ktn_versagung_sechs_wochen :
 /-! ## Geltung, Verbote, Verfahren -/
 
 /-- **Frage:** Darf ich in Kärnten am Heiligen Abend 2027 eine öffentliche Tanzveranstaltung durchführen?
-    **Antwort:** Nein: § 8 Abs 1 lit c Kärntner Veranstaltungsgesetz verbietet öffentliche Veranstaltungen am 24. Dezember
+    **Antwort:** Nein: § 8 Abs 3 Kärntner Veranstaltungsgesetz verbietet Veranstaltungen am 24. Dezember
     (`KtnVAG.Geltung.heiligabend_verboten`). Annahme: Es ist kein Fall, der vom Gesetz ausgenommen ist. -/
 theorem frage_ktn_heiligabend :
     KtnVAG.Geltung.verbot ⟨⟨2027, 12, 24⟩, 1200, .nein, .nein⟩ = some .verbotenHeiligabend := by
@@ -129,11 +129,11 @@ theorem frage_stmk_maibaum :
     StmkVAG.Geltung.ausnahme (.brauchtumKlein .ja ⟨200, 200, 10, 22, 1, .nein⟩ false) ⟨2027, 5, 1⟩ = some .ja := by
   decide
 
-/-- **Frage:** Ich habe meine Anzeige in der Steiermark verspätet eingereicht, die Behörde hat sie nicht zurückgewiesen. Habe
+/-- **Frage:** Ich habe meine Anzeige in der Steiermark verspätet eingereicht, die Behörde hat sie nicht zurückgewiesen; eingebracht habe ich sie noch vor Beginn. Habe
 ich die Veranstaltung damit „ohne vorherige Anzeige“ durchgeführt?
     **Antwort:** Nein: Erst die Zurückweisung beseitigt die Anzeige (VwGH 13. 8. 2024, Ra 2022/02/0217). -/
 theorem frage_stmk_verspaetet :
-    StmkVAG.Verfahren.ohneAnzeige .anhaengig ⟨2027, 1, 1⟩ = some false := by
+    StmkVAG.Verfahren.ohneAnzeige .anhaengig true ⟨2027, 1, 1⟩ = some false := by
   decide
 
 /-- **Frage:** Ich habe in der Steiermark die Bewilligung einer mobilen Veranstaltung am 1. März 2027 mängelfrei beantragt; bis
@@ -144,7 +144,7 @@ theorem frage_stmk_fiktion :
     StmkVAG.Verfahren.bewilligungsfiktion ⟨⟨2027, 3, 1⟩, none, false, none, true⟩ ⟨2027, 6, 2⟩ = some .ja := by
   decide +kernel
 
-/-- **Frage:** Ich schenke bei meinem Fest in der Steiermark nur Glühwein aus und biete zwei alkoholfreie Sorten an. Erfüllt das
+/-- **Frage:** Ich schenke bei meinem Fest in der Steiermark nur Glühwein aus und biete zwei kalte, besonders gekennzeichnete alkoholfreie Sorten an. Erfüllt das
 die Preisregel?
     **Antwort:** Offen: § 3 Abs 2 vergleicht mit dem billigsten **kalten** alkoholischen Getränk; gibt es keines, beantwortet
     der Text die Frage nicht (`StmkVAG.Geltung.preisregel_nur_warm`). -/
@@ -155,10 +155,10 @@ theorem frage_stmk_gluehwein :
 
 /-- **Frage:** Die Kärntner Behörde hat auf meinen Antrag (Gruppe lit. i oder j, am 1. März 2027 vollständig eingelangt) bis 12.
 März weder versagt noch eine Verlängerung mitgeteilt. Gilt die Bewilligung als erteilt?
-    **Antwort:** Ja (§ 15 Abs 7): Die zehn Tage des § 15 Abs 4 lit a sind am 11. März abgelaufen. Annahme: Die Zustellung wurde
-    nicht vereitelt. -/
+    **Antwort:** Ja (§ 15 Abs 7): Die zehn Tage des § 15 Abs 4 lit a sind am 11. März abgelaufen. Annahmen: Der Antrag war
+    rechtzeitig, keine weiteren Unterlagen wurden angeordnet, die Zustellung wurde nicht vereitelt. -/
 theorem frage_ktn_fiktion :
-    KtnVAG.Verfahren.genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none false ⟨2027, 3, 12⟩ = some .ja := by
+    KtnVAG.Verfahren.genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none none .ja false ⟨2027, 3, 12⟩ = some .ja := by
   decide +kernel
 
 end AustrianLawLean.Fragen.LandesVeranstaltungen

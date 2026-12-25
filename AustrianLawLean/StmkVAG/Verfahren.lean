@@ -43,7 +43,8 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
 * **VwGH 13. 8. 2024, Ra 2022/02/0217** (`ECLI:AT:VWGH:2024:RA2022020217.L02`): »Erst durch die Zurückweisung wird die Anzeige
   aus dem Rechtsbestand beseitigt und ist - im Sinne der Strafnorm des § 29 Abs. 1 Z 5 StVAG - davon auszugehen, dass die
   anzeigepflichtige Veranstaltung nach § 8 ohne vorherige Anzeige durchgeführt worden ist.«
-* **LVwG Stmk 10. 5. 2023, LVwG 43.19-6636/2022** betrifft § 15 Abs 7 Z 1 lit d (Untersagung mangels Rechtsgrundlage).
+* **LVwG Stmk 10. 5. 2023 und 2. 11. 2023, LVwG 43.19-6636/2022** betreffen § 15 Abs 7 Z 1 lit d und § 18 Abs 2 Z 2 (für
+  eine bewilligungspflichtige, nicht bewilligte Änderung gibt es keinen Untersagungstatbestand; nicht modelliert).
 
 ## Befunde
 
@@ -112,19 +113,21 @@ inductive Anzeigestand where
   deriving DecidableEq, Repr
 
 /-- § 29 Abs 1 Z 5 in der Lesart des VwGH: Wird die anzeigepflichtige Veranstaltung am `tag` „ohne vorherige Anzeige“
-durchgeführt? `none` vor dem 1. Jänner 2014. -/
-def ohneAnzeige (stand : Anzeigestand) (tag : Datum) : Option Bool :=
+durchgeführt? Eine Anzeige zählt nur, wenn sie vor der Veranstaltung eingebracht wurde. `none` vor dem 1. Jänner 2014. -/
+def ohneAnzeige (stand : Anzeigestand) (vorBeginnEingebracht : Bool) (tag : Datum) : Option Bool :=
   if gilt inKraft2014 tag then
     some (match stand with
       | .keine => true
-      | .anhaengig => false
+      | .anhaengig => !vorBeginnEingebracht
       | .zurueckgewiesen => true)
   else none
 
-/-- § 8 Abs 7 (VwGH Ra 2022/02/0217): Eine nicht zurückgewiesene Anzeige zählt, auch wenn sie verspätet war. -/
+/-- § 8 Abs 7 (VwGH Ra 2022/02/0217): Eine vor Beginn eingebrachte, nicht zurückgewiesene Anzeige zählt, auch wenn sie
+verspätet war; eine nach Beginn eingebrachte ist keine vorherige. -/
 theorem verspaetet_ist_anzeige :
-    ohneAnzeige .anhaengig ⟨2027, 1, 1⟩ = some false ∧ ohneAnzeige .zurueckgewiesen ⟨2027, 1, 1⟩ = some true ∧
-      ohneAnzeige .keine ⟨2027, 1, 1⟩ = some true ∧ ohneAnzeige .keine ⟨2013, 12, 31⟩ = none := by
+    ohneAnzeige .anhaengig true ⟨2027, 1, 1⟩ = some false ∧ ohneAnzeige .anhaengig false ⟨2027, 1, 1⟩ = some true ∧
+      ohneAnzeige .zurueckgewiesen true ⟨2027, 1, 1⟩ = some true ∧
+      ohneAnzeige .keine true ⟨2027, 1, 1⟩ = some true ∧ ohneAnzeige .keine true ⟨2013, 12, 31⟩ = none := by
   decide
 
 /-- § 8 Abs 8 und 9: Untersagung bzw. Bestätigung spätestens vier Tage vor Beginn zugestellt? `none` vor dem 1. Jänner 2014.
@@ -185,13 +188,20 @@ def grundEnde (antrag : Datum) : Ende :=
   Ende.aus (Datum.plusMonate antrag 3).toTag
     (Regel.avg33.verschiebe (argKalender .offen) true (Datum.plusMonate antrag 3).toTag)
 
-/-- § 11 Abs 3: Das Fristende, mit wirksamer Verlängerung (begründet und vor Ablauf der Grundfrist mitgeteilt, Annahme 2). -/
+/-- § 11 Abs 3: Das Fristende, mit Verlängerung. Sie wirkt, wenn sie begründet, vor Ablauf der Grundfrist mitgeteilt ist und
+die Frist verlängert (nicht verkürzt). Ist das Ende der Grundfrist selbst offen und die Mitteilung dazwischen zugegangen,
+reicht das Ende vom frühesten Ablauf der Grundfrist bis zum neuen Termin (offen). -/
 def fristende (v : Verfahren) : Ende :=
   match v.verlaengert with
   | some (neu, mitgeteilt) =>
-      if v.begruendet && decide (mitgeteilt.toTag ≤ (grundEnde v.antrag).frueh) then
-        Ende.aus neu.toTag (Regel.avg33.verschiebe (argKalender .offen) true neu.toTag)
-      else grundEnde v.antrag
+      let g := grundEnde v.antrag
+      let neuEnde := Ende.aus neu.toTag (Regel.avg33.verschiebe (argKalender .offen) true neu.toTag)
+      if v.begruendet && decide ((Datum.plusMonate v.antrag 3).toTag ≤ neu.toTag) then
+        match g.rechtzeitig mitgeteilt.toTag with
+        | .ja => neuEnde
+        | .offen => Ende.aus g.frueh neuEnde.spaet
+        | .nein => g
+      else g
   | none => grundEnde v.antrag
 
 /-- § 11 Abs 1: Gilt die Bewilligung am `tag` als erteilt? `none` vor dem 1. November 2012. -/
@@ -222,6 +232,13 @@ theorem fiktion_drei_monate :
       bewilligungsfiktion ⟨⟨2027, 3, 1⟩, none, false, some ⟨2027, 6, 1⟩, true⟩ ⟨2027, 7, 1⟩ = some .nein ∧
       bewilligungsfiktion ⟨⟨2027, 3, 1⟩, none, false, some ⟨2027, 6, 2⟩, true⟩ ⟨2027, 7, 1⟩ = some .ja ∧
       bewilligungsfiktion ⟨⟨2012, 10, 31⟩, none, false, none, true⟩ ⟨2027, 1, 1⟩ = none := by
+  decide +kernel
+
+/-- § 11 Abs 3: Ein früherer Termin verkürzt die Frist nicht. Antrag am 5. März 2027 (Grundfrist: Samstag, 5. Juni, oder
+Montag, 7. Juni), Verlängerung am 7. Juni mitgeteilt: am 1. Juli offen. -/
+theorem verlaengerung_grenzfaelle :
+    bewilligungsfiktion ⟨⟨2027, 3, 1⟩, some (⟨2027, 4, 1⟩, ⟨2027, 3, 15⟩), true, none, true⟩ ⟨2027, 4, 2⟩ = some .nein ∧
+      bewilligungsfiktion ⟨⟨2027, 3, 5⟩, some (⟨2027, 8, 2⟩, ⟨2027, 6, 7⟩), true, none, true⟩ ⟨2027, 7, 1⟩ = some .offen := by
   decide +kernel
 
 /-- § 11 Abs 3: Die bis zum 1. Juni mitgeteilte, begründete Verlängerung auf den 2. August verschiebt das Ende; zu spät
@@ -257,33 +274,40 @@ theorem befund_grenze :
     befundAktuell ⟨2025, 3, 10⟩ ⟨2027, 3, 10⟩ = some true ∧ befundAktuell ⟨2025, 3, 10⟩ ⟨2027, 3, 11⟩ = some false := by
   decide +kernel
 
-/-- § 15 Abs 1: Bewilligungsbedürftig? `tage` zählt die Veranstaltungstage im Kalenderjahr ohne die nach internationalen
-Vereinbarungen und ohne Veranstaltungen auf öffentlichem Gut. `ortsfesterBetrieb` ist Z 2. `none` vor dem 6. Juni 2018. -/
-def staetteBewilligungsbeduerftig (tage : Nat) (ortsfesterBetrieb : Bool) (tag : Datum) : Option Bool :=
-  if gilt inKraft15 tag then some (ortsfesterBetrieb || decide (10 < tage)) else none
+/-- § 15 Abs 1: Bewilligungsbedürftig? `dauerndBestimmt`: dauernd für Veranstaltungszwecke bestimmt (Z 1). `tage` zählt die
+Veranstaltungstage im Kalenderjahr ohne die nach internationalen Vereinbarungen und ohne Veranstaltungen auf öffentlichem
+Gut; mehr als zehn heißt „regelmäßig“. `ortsfesterBetrieb` ist Z 2. `none` vor dem 6. Juni 2018. -/
+def staetteBewilligungsbeduerftig (dauerndBestimmt : Bool) (tage : Nat) (ortsfesterBetrieb : Bool) (tag : Datum) :
+    Option Bool :=
+  if gilt inKraft15 tag then some (dauerndBestimmt || ortsfesterBetrieb || decide (10 < tage)) else none
 
 theorem zehn_tage_grenze :
-    staetteBewilligungsbeduerftig 10 false ⟨2027, 1, 1⟩ = some false ∧
-      staetteBewilligungsbeduerftig 11 false ⟨2027, 1, 1⟩ = some true ∧
-      staetteBewilligungsbeduerftig 0 true ⟨2027, 1, 1⟩ = some true ∧
-      staetteBewilligungsbeduerftig 11 false ⟨2018, 6, 5⟩ = none := by
+    staetteBewilligungsbeduerftig false 10 false ⟨2027, 1, 1⟩ = some false ∧
+      staetteBewilligungsbeduerftig false 11 false ⟨2027, 1, 1⟩ = some true ∧
+      staetteBewilligungsbeduerftig true 5 false ⟨2027, 1, 1⟩ = some true ∧
+      staetteBewilligungsbeduerftig false 0 true ⟨2027, 1, 1⟩ = some true ∧
+      staetteBewilligungsbeduerftig false 11 false ⟨2018, 6, 5⟩ = none := by
   decide
 
-/-- § 18 Abs 2 und 3: wesentliche Änderung? `fremdeTage` sind die nicht von der Bewilligung umfassten Veranstaltungstage im Jahr,
-`nachteilig` die Möglichkeit nachteiliger Auswirkungen; der Ersatz durch Gleichartiges ist nie wesentlich. `none` vor dem
-1. November 2012. -/
+/-- § 18 Abs 2 und 3: wesentliche Änderung? `fremdeTage` sind die nicht von der Bewilligung umfassten Veranstaltungstage im Jahr
+(Abs 2 Z 1, immer wesentlich ab vier), `nachteilig` die Möglichkeit nachteiliger Auswirkungen (Z 2), `gleichartigerErsatz`
+der bloße Ersatz von Anlagen durch gleichartige (Abs 3). Abs 2 ist mit „insbesondere“ gefasst: Ohne Z 1, Z 2 und Abs 3 ist
+das Ergebnis offen. `none` vor dem 1. November 2012. -/
 def wesentlicheAenderung (fremdeTage : Nat) (nachteilig : Wertung) (gleichartigerErsatz : Bool) (tag : Datum) :
     Option Wertung :=
   if gilt inKraft2012 tag then
-    some (if gleichartigerErsatz then .nein else Wertung.oder (Wertung.ofBool (decide (3 < fremdeTage))) nachteilig)
+    some (if 3 < fremdeTage then .ja
+      else if gleichartigerErsatz then .nein
+      else Wertung.oder nachteilig .offen)
   else none
 
-/-- § 18 Abs 2 Z 1: drei Tage sind nicht „mehr als drei“; § 18 Abs 3 geht vor. -/
+/-- § 18 Abs 2 Z 1: drei Tage sind nicht „mehr als drei“; der Ersatz (Abs 3) nimmt nur sich selbst aus. -/
 theorem drei_tage_grenze :
-    wesentlicheAenderung 3 .nein false ⟨2027, 1, 1⟩ = some .nein ∧
+    wesentlicheAenderung 3 .nein false ⟨2027, 1, 1⟩ = some .offen ∧
       wesentlicheAenderung 4 .nein false ⟨2027, 1, 1⟩ = some .ja ∧
-      wesentlicheAenderung 0 .offen false ⟨2027, 1, 1⟩ = some .offen ∧
-      wesentlicheAenderung 30 .ja true ⟨2027, 1, 1⟩ = some .nein := by
+      wesentlicheAenderung 0 .ja false ⟨2027, 1, 1⟩ = some .ja ∧
+      wesentlicheAenderung 0 .ja true ⟨2027, 1, 1⟩ = some .nein ∧
+      wesentlicheAenderung 30 .nein true ⟨2027, 1, 1⟩ = some .ja := by
   decide
 
 /-- § 20 Abs 1: Die Frist der wiederkehrenden Prüfung beträgt längstens zehn Jahre; eine längere Vorgabe ist unzulässig.
@@ -328,7 +352,7 @@ theorem laerm_grenzen :
 /-- § 16 Abs 4: Bericht innerhalb von vier Monaten nach Ablauf des Betriebsjahres; rechnerisches Ende, `none` für ein
 Betriebsjahr, das vor dem 1. November 2012 endet. -/
 def berichtBis (betriebsjahrEnde : Datum) : Option Datum :=
-  if gilt inKraft2012 betriebsjahrEnde then some (Datum.plusMonate betriebsjahrEnde 4) else none
+  if gilt inKraft2012 betriebsjahrEnde && gilt nachUnterbrechung betriebsjahrEnde then some (Datum.plusMonate betriebsjahrEnde 4) else none
 
 theorem bericht_frist :
     berichtBis ⟨2027, 10, 31⟩ = some ⟨2028, 2, 29⟩ ∧ berichtBis ⟨2012, 10, 31⟩ = none := by decide +kernel
@@ -343,8 +367,9 @@ inductive Gegenstand where
   | inGemeindeStaette
   /-- Sonstige Veranstaltung (lit c). -/
   | sonstige (gleichzeitig : Nat) (mehrereGemeinden imGastgewerbe : Bool)
-  /-- Mobile Veranstaltung oder mobiler Betrieb im Zusammenhang mit lit b oder c (lit d). -/
-  | mobil (inZusammenhangMitBOderC : Bool)
+  /-- Mobile Veranstaltung oder mobiler Betrieb, eigenständig oder im Zusammenhang mit lit b oder c (lit d); `false` heißt: im
+  Zusammenhang mit einer anderen Veranstaltung. -/
+  | mobil (eigenstaendigOderMitBOderC : Bool)
   /-- Bewilligung nach § 10 (Z 3). -/
   | bewilligungNach10
 
