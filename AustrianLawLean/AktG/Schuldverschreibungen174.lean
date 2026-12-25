@@ -42,12 +42,12 @@ Die übrigen zwei Treffer sind nicht zitiert.
 Eine Wandelschuldverschreibung ist ein Wertpapier über ein Darlehen an die Gesellschaft mit dem Recht, es in Aktien umzutauschen oder Aktien dazu zu beziehen. Ein Genussrecht ist ein vertragliches Recht auf Geld, etwa auf einen Anteil am Gewinn, ohne Stimmrecht und ohne Mitgliedschaft.
 
 * **Nur die Hauptversammlung (`ohne_beschluss_unzulaessig174`):** Die Ausgabe braucht einen Beschluss der Hauptversammlung, auch bei Genussrechten.
-* **Mehrheit änderbar (`mehrheit174_andere`):** Anders als beim genehmigten Kapital darf die Satzung hier auch eine kleinere Kapitalmehrheit vorsehen.
+* **Mehrheit änderbar (`mehrheit174_andere`):** Anders als beim genehmigten Kapital darf die Satzung hier auch eine kleinere Kapitalmehrheit vorsehen, auch die einfache (mehr als die Hälfte). Eine Quote von höchstens der Hälfte ist keine Kapitalmehrheit: bis zur Hälfte nein, zwischen Hälfte und drei Vierteln offen, gerechnet wie bei § 149 Abs 1. Ohne die Stimmenmehrheit gibt es keinen Beschluss.
 * **Fünf Jahre (`dauer174_nur_wandel`):** Die Ermächtigung des Vorstands für Wandelschuldverschreibungen ist auf fünf Jahre begrenzt.
 * **Erklärung binnen eines Monats:** Nach jedem Geschäftsjahr muss der Vorstand bei Gericht hinterlegen, in welchem Umfang er Wandelschuldverschreibungen ausgegeben hat; veröffentlicht werden ein Hinweis auf den Beschluss und die Erklärung (`erklaerung_und_veroeffentlichung174`).
 * **Bezugsrecht:** Die Aktionäre haben ein Vorrecht auf den Bezug; ausgeschlossen werden kann es nur wie bei neuen Aktien (§ 153).
 
-**Annahmen:** (1) Die Ermächtigung des Vorstands durch die Hauptversammlung genügt als Beschluss für die Ausgabe. (2) Die Monatsfrist rückt für eine Erklärung im Zivilrecht nach `Regel.zivilrecht` über ein freies Ende; der Rahmen ist Eingabe. (3) Gelesen ist nur die Fassung ab 1. August 2009.
+**Annahmen:** (1) Die Ermächtigung des Vorstands durch die Hauptversammlung genügt als Beschluss für die Ausgabe. (2) Die Monatsfrist rückt für eine Erklärung im Zivilrecht nach `Regel.zivilrecht` über ein freies Ende; der Rahmen ist Eingabe. (3) Gelesen ist nur die Fassung ab 1. August 2009. (4) Die nötige einfache Stimmenmehrheit (§ 121 Abs 2) neben der Kapitalmehrheit ist die Eingabe `stimmenmehrheit`; sie umfasst auch die gesonderten Abstimmungen der Gattungen. Eine Klausel mit Nenner oder Zähler null gibt keine Antwort, eine über eins `offen`.
 
 ## Nicht modelliert
 
@@ -65,6 +65,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.AktG.GenehmigtesKapital169 (kapitalMehrheit alleGattungen Sonderabstimmung)
+open AustrianLawLean.AktG.Kapitalerhoehung149 (Kapitalmehrheit)
 
 /-- Erster Tag der gelesenen Fassung des § 174. -/
 def ab174 : Datum := ⟨2009, 8, 1⟩
@@ -86,15 +87,17 @@ def ausgabeZulaessig174 (tag : Datum) (beschlussDerHauptversammlung : Bool) : Op
   gelesen tag (if beschlussDerHauptversammlung then .nichtGeregelt else .ausgeschlossen)
 
 /-- **§ 174 Abs 1 Satz 2 bis 4:** Ist der Beschluss gefasst? Drei Viertel des vertretenen Grundkapitals oder die Satzungsquote,
-    gesonderte Abstimmung jeder Gattung und die weiteren Erfordernisse der Satzung.
+    gesonderte Abstimmung jeder Gattung und die weiteren Erfordernisse der Satzung. Die Satzungsquote ist wie bei § 149 Abs 1 eine
+    `Kapitalmehrheit` (einfache Mehrheit oder Bruch): dieselbe Klausel gibt dieselbe Antwort. Daneben die einfache Mehrheit der abgegebenen Stimmen (§ 121 Abs 2): `stimmenmehrheit` ist sie
+    für den Beschluss und jede gesonderte Abstimmung zusammen.
     @key 10002070/p174/abs1/satz2
     @key 10002070/p174/abs1/satz3
     @key 10002070/p174/abs1/satz4 -/
-def beschlussAusgabe174 (tag : Datum) (satzung : Option (Nat × Nat)) (jaKapital vertreten : Nat) (gattungen : List Sonderabstimmung)
-    (weitereErfordernisse : Wertung) : Option Wertung :=
-  gelesen tag
-    (Wertung.und (Wertung.ofBool (kapitalMehrheit .andere satzung jaKapital vertreten && alleGattungen .andere satzung gattungen))
-      weitereErfordernisse)
+def beschlussAusgabe174 (tag : Datum) (satzung : Kapitalmehrheit) (jaKapital vertreten : Nat) (gattungen : List Sonderabstimmung)
+    (stimmenmehrheit weitereErfordernisse : Wertung) : Option Wertung :=
+  (kapitalMehrheit .andere satzung jaKapital vertreten).bind fun k =>
+    (alleGattungen .andere satzung gattungen).bind fun g =>
+      gelesen tag (Wertung.und (Wertung.und (Wertung.und k g) stimmenmehrheit) weitereErfordernisse)
 
 /-- **§ 174 Abs 2 Satz 1:** Ist eine Ermächtigung des Vorstands mit `monate` Dauer zulässig? Bei Wandelschuldverschreibungen höchstens
     fünf Jahre; für die anderen Titel regelt der Satz nichts.
@@ -143,10 +146,19 @@ theorem ohne_beschluss_unzulaessig174 :
     ausgabeZulaessig174 ⟨2026, 1, 2⟩ false = some .ausgeschlossen ∧ ausgabeZulaessig174 ⟨2026, 1, 2⟩ true = some .nichtGeregelt := by
   decide
 
-/-- Die Satzung kann eine kleinere Kapitalmehrheit vorsehen: einfache Mehrheit genügt dann, ohne Satzung nicht. -/
+/-- Die Satzung kann eine kleinere Kapitalmehrheit vorsehen: Zwei Drittel oder die einfache Mehrheit genügen dann, ohne Satzung nicht. Die Quote 1/2 selbst ist keine Mehrheit (60 von 100 offen, 50 nein); ohne Stimmenmehrheit ist der Beschluss nicht gefasst. -/
 theorem mehrheit174_andere :
-    beschlussAusgabe174 ⟨2026, 1, 2⟩ (some (1, 2)) 60 100 [] .ja = some .ja ∧
-      beschlussAusgabe174 ⟨2026, 1, 2⟩ none 60 100 [] .ja = some .nein := by decide
+    beschlussAusgabe174 ⟨2026, 1, 2⟩ (.bruch 2 3) 70 100 [] .ja .ja = some .ja ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ .einfach 60 100 [] .ja .ja = some .ja ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ .gesetzlich 70 100 [] .ja .ja = some .nein ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ (.bruch 1 2) 60 100 [] .ja .ja = some .offen ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ (.bruch 1 2) 50 100 [] .ja .ja = some .nein ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ .gesetzlich 80 100 [] .nein .ja = some .nein ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ .gesetzlich 80 100 [] .offen .ja = some .offen ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ (.bruch 5 4) 100 100 [] .ja .ja = some .offen ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ .gesetzlich 101 100 [] .ja .ja = none ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ (.bruch 0 1) 60 100 [] .ja .ja = none ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ (.bruch 1 0) 60 100 [] .ja .ja = none := by decide
 
 /-- Die Fünfjahresgrenze gilt für Wandelschuldverschreibungen, 60 Monate sind noch zulässig, 61 nicht; für Genussrechte keine. -/
 theorem dauer174_nur_wandel :
@@ -157,7 +169,7 @@ theorem dauer174_nur_wandel :
 /-- Beide Grenztage der gelesenen Fassung. -/
 theorem fassung_grenztage174 :
     (ausgabeZulaessig174 ⟨2009, 8, 1⟩ true).isSome ∧ (ausgabeZulaessig174 ⟨2009, 7, 31⟩ true).isNone ∧
-    (beschlussAusgabe174 ⟨2009, 8, 1⟩ none 3 4 [] .ja).isSome ∧ (beschlussAusgabe174 ⟨2009, 7, 31⟩ none 3 4 [] .ja).isNone ∧
+    (beschlussAusgabe174 ⟨2009, 8, 1⟩ .gesetzlich 3 4 [] .ja .ja).isSome ∧ (beschlussAusgabe174 ⟨2009, 7, 31⟩ .gesetzlich 3 4 [] .ja .ja).isNone ∧
     (ermaechtigungsdauer174 ⟨2009, 8, 1⟩ .genussrecht 1).isSome ∧ (ermaechtigungsdauer174 ⟨2009, 7, 31⟩ .genussrecht 1).isNone ∧
     (erklaerung174 Grundlagen.Fristende.kalender2026 .art5 .genussrecht ⟨2009, 8, 1⟩).isSome ∧
     (erklaerung174 Grundlagen.Fristende.kalender2026 .art5 .genussrecht ⟨2009, 7, 31⟩).isNone ∧

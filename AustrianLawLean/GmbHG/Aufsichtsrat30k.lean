@@ -135,7 +135,7 @@ Das Modul `Aufsichtsrat30k` bildet §§ 30k bis 33 in Definitionen und Sätzen a
 * **Anwendbarkeit und Bericht nach § 32 (`anwendbar3233_sichten`, `berichtspflicht32_beispiele`, `bericht32_naechste`):** Beim fakultativen Aufsichtsrat bleibt die Anwendbarkeit offen; der Bericht in der ersten Versammlung nach dem Geschäft ist rechtzeitig, in einer späteren nicht.
 * **Sorgfalt (`sorgfalt33_wie_sorgfalt25`, `sorgfalt33_abgleich_organe`, `sorgfalt33_ohne_wohl_wie_organe`, `sorgfalt33_hafen`):** Für alle Eingaben derselbe Maßstab wie `Haftung25.sorgfaltsgemaess25`. Abgleich mit `GmbHG.Organe`: Mit denselben drei Tatsachen stimmen `sorgfaltsgemaess33` und `Organe.sorgfalt` für alle Eingaben überein. Darf das Mitglied nicht annehmen, zum Wohle der Gesellschaft zu handeln, gibt keines den Hafen; `Organe.sorgfalt` kannte dieses Merkmal bis zum Review von Paket 2 nicht. Der sichere Hafen macht ein Ergebnis nie schlechter.
 * **Haftung (`verletzung33_wortlaut_und_rechtsprechung`, `ersatz33_beispiele`, `geschaeft33_beispiele`, `ungeteilteHand33_beispiele`, `restschuld33_beispiele`, `zahler_gleich33`):** Ersatzpflicht nur mit Anwendbarkeit, haftbarer Verletzung und Schaden; zur ungeteilten Hand ist es für den Rest gleich, wer zahlt.
-* **Verjährung (`verjaehrung33_werktag`, `verjaehrung33_freie_tage`, `verjaehrung33_karfreitag`):** Beginn 10. 3. 2021: Klage am 10. 3. 2026 rechtzeitig, am 11. 3. nicht. Ende am Christtag 2026 rückt auf Montag, 28. 12.; ein Ende am Samstag, 28. 11. 2026 auf Montag, 30. 11.; ein Ende am Karfreitag 2023 ist bis Dienstag nach Ostern offen.
+* **Verjährung (`verjaehrung33_werktag`, `verjaehrung33_freie_tage`, `verjaehrung33_karfreitag`):** Beginn 10. 3. 2021: Klage am 10. 3. 2026 rechtzeitig, am 11. 3. nicht, wenn eine Vorsatzstraftat nach § 1489 Satz 2 ABGB ausscheidet, sonst `offen`. Ende am Christtag 2026 rückt auf Montag, 28. 12.; ein Ende am Samstag, 28. 11. 2026 auf Montag, 30. 11.; ein Ende am Karfreitag 2023 ist bis Dienstag nach Ostern offen.
 
 **Annahmen:**
 
@@ -552,10 +552,11 @@ def haftungAusGeschaeft33 (sinngemaessAnwendbar : Wertung) (geschaeftMitDerGesel
 def verjaehrungsende33 (k : Fristkalender) (beginn : Datum) : Ende :=
   Haftung25.verjaehrungsende25 k beginn
 
-/-- **§ 33 Abs 1 mit § 25 Abs 6:** Ist die Klage am Tag `klage` vor der Verjährung erhoben? Gerechnet wie für die Geschäftsführer mit `Haftung25.klageRechtzeitig25`: eine Klage vor dem Beginn ist eine unmögliche Eingabe (`none`), dieselbe Linie wie in §§ 24 Abs 4, 26 und 30f.
+/-- **§ 33 Abs 1 mit § 25 Abs 6:** Ist die Klage am Tag `klage` vor der Verjährung erhoben? Gerechnet wie für die Geschäftsführer mit `Haftung25.klageRechtzeitig25`, also nach fünf Jahren `offen`, solange eine vorsätzliche
+    Straftat nach § 1489 Satz 2 ABGB nicht sicher ausscheidet: eine Klage vor dem Beginn ist eine unmögliche Eingabe (`none`), dieselbe Linie wie in §§ 24 Abs 4, 26 und 30f.
     * @key p33/abs1 -/
-def klageRechtzeitig33 (k : Fristkalender) (beginn klage : Datum) : Option Wertung :=
-  Haftung25.klageRechtzeitig25 k beginn klage
+def klageRechtzeitig33 (k : Fristkalender) (beginn klage : Datum) (straftat1489 : Wertung) : Option Wertung :=
+  Haftung25.klageRechtzeitig25 k beginn klage straftat1489
 
 /-- **§ 33 Abs 2:** Haften Aufsichtsratsmitglieder und Geschäftsführer zur ungeteilten Hand? ‚Sind die Mitglieder des Aufsichtsrates zugleich mit Geschäftsführern zum Ersatze eines Schadens verpflichtet‘: beide ersatzpflichtig (`besteht`) und für denselben Schaden (Wertung): `besteht`; ist eine Pflicht offen, `offen`; sonst sagt der Absatz nichts.
     * @key p33/abs2 -/
@@ -830,32 +831,34 @@ theorem geschaeft33_beispiele :
     haftungAusGeschaeft33 .ja true true .ja = .nichtGeregelt ∧ haftungAusGeschaeft33 .ja false false .ja = .nichtGeregelt ∧
     haftungAusGeschaeft33 .nein true false .ja = .nichtGeregelt := by decide
 
-/-- § 33 Abs 1 mit § 25 Abs 6, Werktag: Beginn 10. 3. 2021, Ende Dienstag 10. 3. 2026; Klage am 10. 3. `ja`, am 11. 3. `nein`; eine Klage am Tag des Beginns ist rechtzeitig, eine davor unmöglich. -/
+/-- § 33 Abs 1 mit § 25 Abs 6, Werktag: Beginn 10. 3. 2021, Ende Dienstag 10. 3. 2026; Klage am 10. 3. `ja`, am 11. 3. `nein` ohne, `offen` mit möglicher Vorsatzstraftat; eine Klage am Tag des Beginns ist rechtzeitig, eine davor unmöglich. -/
 theorem verjaehrung33_werktag :
     verjaehrungsende33 kalender2026 (tag30k 2021 3 10) = .am (tagNr 2026 3 10) ∧
-    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2026 3 10) = some .ja ∧
-    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2026 3 11) = some .nein ∧
-    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2021 3 9) = none ∧
-    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2021 3 10) = some .ja := by decide
+    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2026 3 10) .nein = some .ja ∧
+    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2026 3 11) .nein = some .nein ∧
+    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2026 3 11) .ja = some .offen ∧
+    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2021 3 9) .nein = none ∧
+    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2021 3 10) .nein = some .ja := by decide
 
 /-- § 33 Abs 1 mit § 25 Abs 6, freie Tage: Beginn 25. 12. 2021, rechnerisches Ende Christtag (Freitag) 25. 12. 2026, Stefanitag (Samstag), Sonntag: Ende in beiden Rahmen Montag 28. 12. Beginn 28. 11. 2021: rechnerisches Ende Samstag 28. 11. 2026; nach § 903 Satz 3 ABGB bleibt es der Samstag, nach Art 5 EuFrÜb Montag 30. 11.: Klage am 28. 11. rechtzeitig, am 30. 11. `offen`, am 1. 12. nicht mehr. -/
 theorem verjaehrung33_freie_tage :
     verjaehrungsende33 kalender2026 (tag30k 2021 12 25) = .am (tagNr 2026 12 28) ∧
-    klageRechtzeitig33 kalender2026 (tag30k 2021 12 25) (tag30k 2026 12 28) = some .ja ∧
-    klageRechtzeitig33 kalender2026 (tag30k 2021 12 25) (tag30k 2026 12 29) = some .nein ∧
+    klageRechtzeitig33 kalender2026 (tag30k 2021 12 25) (tag30k 2026 12 28) .nein = some .ja ∧
+    klageRechtzeitig33 kalender2026 (tag30k 2021 12 25) (tag30k 2026 12 29) .nein = some .nein ∧
     verjaehrungsende33 kalender2026 (tag30k 2021 11 28) = .offen (tagNr 2026 11 28) (tagNr 2026 11 30) ∧
     Haftung25.fuenfJahreAbNach25 .abgb903 kalender2026 (tag30k 2021 11 28) = .am (tagNr 2026 11 28) ∧
-    klageRechtzeitig33 kalender2026 (tag30k 2021 11 28) (tag30k 2026 11 28) = some .ja ∧
-    klageRechtzeitig33 kalender2026 (tag30k 2021 11 28) (tag30k 2026 11 30) = some .offen ∧
-    klageRechtzeitig33 kalender2026 (tag30k 2021 11 28) (tag30k 2026 12 1) = some .nein := by decide
+    klageRechtzeitig33 kalender2026 (tag30k 2021 11 28) (tag30k 2026 11 28) .nein = some .ja ∧
+    klageRechtzeitig33 kalender2026 (tag30k 2021 11 28) (tag30k 2026 11 30) .nein = some .offen ∧
+    klageRechtzeitig33 kalender2026 (tag30k 2021 11 28) (tag30k 2026 12 1) .nein = some .nein := by decide
 
 /-- § 33 Abs 1 mit § 25 Abs 6, Karfreitag (`argKalender`, Karfreitag offen): Beginn 6. 4. 2018, Ende Donnerstag 6. 4. 2023 (Ostern 2023 ist der 9. 4.); Beginn 7. 4. 2018, Ende Karfreitag 7. 4. 2023: ob er frei ist, ist offen, darum offen zwischen Freitag und Dienstag 11. 4. (Samstag, Sonntag, Ostermontag). -/
 theorem verjaehrung33_karfreitag :
     verjaehrungsende33 argKalender (tag30k 2018 4 6) = .am (tagNr 2023 4 6) ∧
     verjaehrungsende33 argKalender (tag30k 2018 4 7) = .offen (tagNr 2023 4 7) (tagNr 2023 4 11) ∧
-    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 7) = some .ja ∧
-    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 11) = some .offen ∧
-    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 12) = some .nein := by decide
+    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 7) .nein = some .ja ∧
+    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 11) .nein = some .offen ∧
+    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 12) .nein = some .nein ∧
+    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 12) .ja = some .offen := by decide
 
 /-- § 33 Abs 2: Beide ersatzpflichtig für denselben Schaden: `besteht`; eine Pflicht offen: `offen`; ein Teil nicht ersatzpflichtig: nicht geregelt. -/
 theorem ungeteilteHand33_beispiele :

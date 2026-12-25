@@ -578,8 +578,8 @@ theorem verjaehrung83_wortlaut_und_rechtsprechung :
 
 /-- **Abgleich mit `GmbHG.Haftung25` (§ 83 Abs 5 und § 25 Abs 6, für alle Tage):** Ohne bewiesene Kenntnis ist der Anspruch genau dann nicht verjährt, wenn eine Klage nach § 25 Abs 6 mit gleichem Beginn rechtzeitig wäre. -/
 theorem verjaehrung83_wie_25 (k : Fristkalender) (b kl : KalenderTag) :
-    verjaehrung83 k b kl .nein = some .ausgeschlossen ↔ Haftung25.klageRechtzeitig25 k b.val kl.val = some .ja := by
-  unfold verjaehrung83 Haftung25.klageRechtzeitig25 Haftung25.verjaehrungsende25
+    verjaehrung83 k b kl .nein = some .ausgeschlossen ↔ Haftung25.fuenfJahreRechtzeitig25 k b.val kl.val = some .ja := by
+  unfold verjaehrung83 Haftung25.fuenfJahreRechtzeitig25 Haftung25.verjaehrungsende25
   by_cases h : kl.val.toTag < b.val.toTag
   · simp [h]
   · simp only [h, ite_false]
