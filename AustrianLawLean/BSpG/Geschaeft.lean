@@ -41,7 +41,8 @@ wiedergegeben, nicht wörtlich zitiert.
 * Ab 1. September 2005 (`NOR40068128`, § 18 Abs 1e): Fünffaches, Bildung und Pflege, nur soweit aus der Zuteilungsmasse
   refinanziert; ab 1. Jänner 2014 (`NOR40155590`) Eigenmittel nach der CRR.
 * § 8 Abs 3 Z 1: bis 31. März 2012 nur Zwischendarlehen. § 9 Abs 1: bis 31. Dezember 1998 ‚in fremder Währung‘ mit Ausnahme
-  für österreichische Zollausschlussgebiete; Abs 2 (Absehen) seit 1. April 2002.
+  für österreichische Zollausschlussgebiete (`NOR12052577`). Abs 2: Absehen durch den Bundesminister für Finanzen
+  (`NOR12056743`), seit 1. April 2002 durch die FMA (`NOR40020805`).
 * Bis 7. Juli 2022: Das Emissionsgeschäft nach § 1 Abs 1 Z 9 BWG war nicht oder nur eingeschränkt genannt; die geltende
   Liste gilt ab 8. Juli 2022 (§ 18 Abs 1i).
 
@@ -61,7 +62,7 @@ wiedergegeben, nicht wörtlich zitiert.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Jänner 1994 (§ 18 Abs 1); § 2 Abs 1 Z 4 in der geltenden Fassung seit 8. Juli 2022 (§ 18 Abs 1i),
-§ 9 Abs 2 seit 1. April 2002 (Abs 1c), § 9 Abs 1 idF BGBl. I Nr. 126/1998 seit 1. Jänner 1999 (Abs 1b). § 16 Abs 4 ist die
+die FMA statt des Bundesministers in § 9 Abs 2 seit 1. April 2002 (Abs 1c), § 9 Abs 1 idF BGBl. I Nr. 126/1998 seit 1. Jänner 1999 (Abs 1b). § 16 Abs 4 ist die
 Übergangsregel zu § 8 Abs 3. Gelesen: §§ 16 und 18.
 
 ## Rechtsprechung
@@ -71,8 +72,8 @@ nicht abgefragt.
 
 ## Befunde
 
-* **Darlehen außerhalb der Zuteilungsmasse zählen nicht auf die Grenze** (`nur_refinanzierte_zaehlen`): Die Fünffach-Grenze
-  gilt nur, soweit die Forderungen aus der Zuteilungsmasse refinanziert werden.
+* **Vorsorgemittel durften in sonstigen Gelddarlehen erst seit April 2012 liegen** (`anlage_formen`): § 8 Abs 3 Z 1 nannte
+  vorher nur Zwischendarlehen.
 * **Ein Fremdwährungsvertrag braucht eine eigene Masse, außer die FMA sieht ab** (`fremdwaehrung_ohne_masse_nein`).
 
 ## Nicht modelliert
@@ -87,7 +88,7 @@ nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 6, 8 Abs 3 und 9 BSpG | `nur_refinanzierte_zaehlen`, `anlage_bis_1997`, `fremdwaehrung_ohne_masse_nein`
+-- Modultabelle: §§ 2, 6, 8 Abs 3 und 9 BSpG | `fuenffach_grenze`, `anlage_bis_1997`, `fremdwaehrung_ohne_masse_nein`
 
 set_option autoImplicit false
 
@@ -106,7 +107,7 @@ open AustrianLawLean.Grundlagen
 def sonstigeDarlehenImRahmen (stichtag : Datum) (refinanziert _nichtRefinanziert eigenmittel : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2005, 9, 1⟩ then none else some (refinanziert ≤ 5 * eigenmittel)
 
-/-- Nur die refinanzierten Forderungen zählen. -/
+/-- Nur die refinanzierten Forderungen zählen (ausgewiesen: folgt aus der Definition). -/
 theorem nur_refinanzierte_zaehlen (s : Datum) (r a b e : Nat) :
     sonstigeDarlehenImRahmen s r a e = sonstigeDarlehenImRahmen s r b e := rfl
 
@@ -149,7 +150,8 @@ inductive Geschaeft where
   | einlagengeschaeft
   /-- Z 4: das Wertpapieremissionsgeschäft (§ 1 Abs 1 Z 9 und 10 BWG). -/
   | wertpapieremission
-  /-- Z 5: Bürgschaft, Garantie oder Haftung für andere; `geldleistung`, `zusammenhang` mit einem Bauspardarlehen. -/
+  /-- Z 5: Bürgschaft, Garantie oder Haftung für andere; `geldleistung`, `zusammenhang` mit der Gewährung von Darlehen einer Bausparkasse für wohnungswirtschaftliche
+      Maßnahmen oder Maßnahmen der Bildung oder Pflege (nicht nur mit Bauspardarlehen). -/
   | garantie (geldleistung zusammenhang : Bool)
   /-- Z 6: Vertrieb prämienbegünstigter Zukunftsvorsorge. -/
   | zukunftsvorsorge
@@ -303,51 +305,60 @@ theorem anlage_formen :
 structure Gewaehrung where
   /-- Der Bausparvertrag lautet nicht auf Euro. -/
   fremdwaehrung : Bool
+  /-- Es ist ein Bauspardarlehen (Satz 3 nennt nur diese). -/
+  bauspardarlehen : Bool
+  /-- Es dient wohnungswirtschaftlichen Maßnahmen (nicht Bildung oder Pflege). -/
+  wohnungswirtschaftlich : Bool
   /-- Das Darlehen soll für Maßnahmen außerhalb des Bundesgebietes verwendet werden. -/
   ausland : Bool
   /-- Für die Währung besteht eine getrennte Zuteilungsmasse. -/
   eigeneWaehrungsmasse : Bool
   /-- Das Darlehen kommt aus einer gesondert für das Ausland gebildeten Zuteilungsmasse. -/
   ausGesonderterMasse : Bool
-  /-- Die FMA hat auf Antrag im Einzelfall von der getrennten Masse abgesehen (§ 9 Abs 2). -/
-  fmaAbgesehen : Bool
+  /-- Die Behörde (bis März 2002 der Bundesminister für Finanzen, seither die FMA) hat auf Antrag im Einzelfall von der
+      getrennten Masse abgesehen (§ 9 Abs 2). -/
+  abgesehen : Bool
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 1 Satz 2 und Abs 2: Ist die Währungsmasse in Ordnung? -/
 def waehrungsmasseOk (g : Gewaehrung) : Bool :=
-  !g.fremdwaehrung || g.eigeneWaehrungsmasse || g.fmaAbgesehen
+  !g.fremdwaehrung || g.eigeneWaehrungsmasse || g.abgesehen
 
-/-- § 9 Abs 1 Satz 3 und Abs 2: Die Masse für Auslandsdarlehen. Ob das Absehen der FMA auch sie erfasst, ist offen. -/
+/-- § 9 Abs 1 Satz 3 und Abs 2: Die Masse für Auslandsdarlehen. Ob das Absehen nach Abs 2 auch sie erfasst, ist offen. -/
 def auslandsmasseOk (g : Gewaehrung) : Wertung :=
-  if !g.ausland || g.ausGesonderterMasse then .ja else if g.fmaAbgesehen then .offen else .nein
+  if !(g.bauspardarlehen && g.wohnungswirtschaftlich && g.ausland) || g.ausGesonderterMasse then .ja
+  else if g.abgesehen then .offen else .nein
 
 /-- § 9 BSpG: Darf das Darlehen am Stichtag so gewährt werden (soweit es die Zuteilungsmassen betrifft)? `none`: vor dem
-    1. April 2002 (Abs 2 gab es noch nicht; bis 31. Dezember 1998 stellte Abs 1 auf „fremde Währung“ mit einer Ausnahme für
-    Zollausschlussgebiete ab, `NOR12052577`).
+    1. Jänner 1999 (damals stellte Abs 1 auf ‚fremde Währung‘ mit einer Ausnahme für Zollausschlussgebiete ab,
+    `NOR12052577`).
 
     @key 10004829/p9 -/
 def massenZulaessig (stichtag : Datum) (g : Gewaehrung) : Option Wertung :=
-  if Datum.lt stichtag ⟨2002, 4, 1⟩ then none
+  if Datum.lt stichtag ⟨1999, 1, 1⟩ then none
   else some (Wertung.und (Wertung.ofBool (waehrungsmasseOk g)) (auslandsmasseOk g))
 
 /-- Ein Fremdwährungsvertrag ohne getrennte Masse und ohne Absehen der FMA ist unzulässig, was immer beim Ausland gilt. -/
-theorem fremdwaehrung_ohne_masse_nein (s : Datum) (hs : Datum.lt s ⟨2002, 4, 1⟩ = false) (g : Gewaehrung)
-    (h1 : g.fremdwaehrung = true) (h2 : g.eigeneWaehrungsmasse = false) (h3 : g.fmaAbgesehen = false) :
+theorem fremdwaehrung_ohne_masse_nein (s : Datum) (hs : Datum.lt s ⟨1999, 1, 1⟩ = false) (g : Gewaehrung)
+    (h1 : g.fremdwaehrung = true) (h2 : g.eigeneWaehrungsmasse = false) (h3 : g.abgesehen = false) :
     massenZulaessig s g = some .nein := by
   unfold massenZulaessig waehrungsmasseOk auslandsmasseOk
   rw [hs, h1, h2, h3]
-  cases g.ausland <;> cases g.ausGesonderterMasse <;> decide
+  cases g.bauspardarlehen <;> cases g.wohnungswirtschaftlich <;> cases g.ausland <;> cases g.ausGesonderterMasse <;> decide
 
-example : massenZulaessig ⟨2026, 12, 25⟩ ⟨true, false, false, false, false⟩ = some .nein :=
+example : massenZulaessig ⟨2026, 12, 25⟩ ⟨true, true, true, false, false, false, false⟩ = some .nein :=
   fremdwaehrung_ohne_masse_nein _ (by decide) _ rfl rfl rfl
 
 theorem massen_faelle :
-    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, false, false, false, false⟩ = some .ja ∧
-    massenZulaessig ⟨2026, 12, 25⟩ ⟨true, false, true, false, false⟩ = some .ja ∧
-    massenZulaessig ⟨2026, 12, 25⟩ ⟨true, false, false, false, true⟩ = some .ja ∧
-    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, true, false, false, false⟩ = some .nein ∧
-    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, true, false, true, false⟩ = some .ja ∧
-    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, true, false, false, true⟩ = some .offen ∧
-    massenZulaessig ⟨2002, 3, 31⟩ ⟨false, false, false, false, false⟩ = none := by decide
+    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, true, true, false, false, false, false⟩ = some .ja ∧
+    massenZulaessig ⟨2026, 12, 25⟩ ⟨true, true, true, false, true, false, false⟩ = some .ja ∧
+    massenZulaessig ⟨2026, 12, 25⟩ ⟨true, true, true, false, false, false, true⟩ = some .ja ∧
+    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, true, true, true, false, false, false⟩ = some .nein ∧
+    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, true, true, true, false, true, false⟩ = some .ja ∧
+    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, true, true, true, false, false, true⟩ = some .offen ∧
+    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, false, true, true, false, false, false⟩ = some .ja ∧
+    massenZulaessig ⟨2026, 12, 25⟩ ⟨false, true, false, true, false, false, false⟩ = some .ja ∧
+    massenZulaessig ⟨1999, 1, 1⟩ ⟨true, true, true, false, false, false, false⟩ = some .nein ∧
+    massenZulaessig ⟨1998, 12, 31⟩ ⟨false, true, true, false, false, false, false⟩ = none := by decide
 
 end AustrianLawLean.BSpG.Geschaeft

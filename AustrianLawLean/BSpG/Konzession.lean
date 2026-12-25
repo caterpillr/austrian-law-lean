@@ -80,7 +80,8 @@ abgefragt.
 * § 7 Abs 1 Satz 3 (Bewilligung mit Wirkung für bestehende Verträge) und § 13 Abs 2 Satz 2 und 3, Abs 3 (Bewilligungsmaßstab
   im Einzelnen, Veröffentlichung, Übergang der Rechte).
 * § 16 Abs 1 und 3 (Fortgeltung bestehender Konzessionen, Einreichung binnen sechs Monaten ab 1. Jänner 1994).
-* §§ 11, 12 und 14 (Verordnungsermächtigung, Jahresabschluss, Staatskommissär).
+* §§ 11, 12 und 14 (Verordnungsermächtigung, Jahresabschluss, Staatskommissär). Verordnungen der FMA nach § 11 Abs 1 können
+  auch in bestehende Verträge eingreifen und damit Ergebnisse dieses Modells ändern.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -204,15 +205,17 @@ structure Antrag where
   versicherungspflicht : Bool
   enthaelt : Bedingung → Bool
 
-/-- § 5 Abs 1: Liegen die Voraussetzungen der Konzession vor (soweit §§ 5 Abs 1 BSpG und die Eingaben reichen)? Z 3 rechnet
-    das Modell selbst aus § 4 Abs 1.
-
-    @key 10004829/p5/abs1 -/
-def voraussetzungen (a : Antrag) : Wertung :=
-  Wertung.und a.bwg (Wertung.und (Wertung.ofBool (rechtsformOk a.rechtsform a.bestandsschutz a.treuhand))
+/-- § 5 Abs 1 Z 1 bis 5 (die „folgenden Voraussetzungen“ des BSpG). Z 3 rechnet das Modell selbst aus § 4 Abs 1. -/
+def voraussetzungenZiffern (a : Antrag) : Wertung :=
+  Wertung.und (Wertung.ofBool (rechtsformOk a.rechtsform a.bestandsschutz a.treuhand))
     (Wertung.und a.planSicher (Wertung.und
       (Wertung.ofBool (bedingungsMaengel a.versicherungspflicht a.enthaelt).isEmpty)
-      (Wertung.und a.belangeGewahrt a.zuteilungAngemessen))))
+      (Wertung.und a.belangeGewahrt a.zuteilungAngemessen)))
+
+/-- § 5 Abs 1: Liegen die Erfordernisse des § 5 Abs 1 BWG (Eingabe) und die Z 1 bis 5 vor?
+
+    @key 10004829/p5/abs1 -/
+def voraussetzungen (a : Antrag) : Wertung := Wertung.und a.bwg (voraussetzungenZiffern a)
 
 /-- Musterantrag einer Aktiengesellschaft mit vollständigen Bedingungen. -/
 def musterAntrag : Antrag := ⟨.ja, .aktiengesellschaft, false, false, .ja, .ja, .ja, true, fun _ => true⟩
@@ -222,7 +225,7 @@ theorem muster_voraussetzungen : voraussetzungen musterAntrag = .ja := by decide
 /-- Fehlt ein Punkt der Allgemeinen Bedingungen, liegen die Voraussetzungen nicht vor, was immer die Wertungen sagen. -/
 theorem mangel_bedingungen_hindert_konzession (a : Antrag)
     (h : (bedingungsMaengel a.versicherungspflicht a.enthaelt).isEmpty = false) : voraussetzungen a = .nein := by
-  unfold voraussetzungen
+  unfold voraussetzungen voraussetzungenZiffern
   rw [h]
   cases a.bwg <;> cases rechtsformOk a.rechtsform a.bestandsschutz a.treuhand <;> cases a.planSicher <;>
     cases a.belangeGewahrt <;> cases a.zuteilungAngemessen <;> decide
@@ -230,17 +233,23 @@ theorem mangel_bedingungen_hindert_konzession (a : Antrag)
 example : voraussetzungen { musterAntrag with enthaelt := fun b => b != .gebuehren, belangeGewahrt := .offen } = .nein :=
   mangel_bedingungen_hindert_konzession _ (by decide)
 
-/-- § 5 Abs 2: Muss die FMA die Konzession zurücknehmen, weil eine Voraussetzung des Abs 1 nicht mehr vorliegt? `nein` heißt
-    nur, dass § 5 Abs 2 nicht greift (andere Gründe nach § 6 Abs 2 BWG sind nicht modelliert).
+/-- § 5 Abs 2: Muss die FMA die Konzession zurücknehmen, weil eine Voraussetzung des Abs 1 nicht mehr vorliegt? Fehlt eine der
+    Z 1 bis 5, ja. Fehlen nur Erfordernisse des § 5 Abs 1 BWG, ist offen, ob sie „Voraussetzungen des Abs. 1“ sind oder nur
+    unter § 6 Abs 2 BWG fallen. `nein` heißt nur, dass § 5 Abs 2 BSpG nicht greift.
 
     @key 10004829/p5/abs2 -/
-def ruecknahmeNachBspg (a : Antrag) : Wertung := (voraussetzungen a).nicht
+def ruecknahmeNachBspg (a : Antrag) : Wertung :=
+  match voraussetzungenZiffern a, a.bwg with
+  | .nein, _ => .ja
+  | .ja, .ja => .nein
+  | _, _ => .offen
 
 theorem ruecknahme_faelle :
     ruecknahmeNachBspg musterAntrag = .nein ∧
     ruecknahmeNachBspg { musterAntrag with rechtsform := .gmbh } = .ja ∧
     ruecknahmeNachBspg { musterAntrag with rechtsform := .gmbh, bestandsschutz := true } = .nein ∧
-    ruecknahmeNachBspg { musterAntrag with planSicher := .offen } = .offen := by decide
+    ruecknahmeNachBspg { musterAntrag with planSicher := .offen } = .offen ∧
+    ruecknahmeNachBspg { musterAntrag with bwg := .nein } = .offen := by decide
 
 /-! ## § 7 Abs 1 und 2: Änderungen -/
 
@@ -305,20 +314,21 @@ theorem monatsende_offen :
 
 /-! ## § 13: Bestandsübertragung -/
 
-/-- § 13 Abs 1 und 2: Wird die Bestandsübertragung rechtswirksam? `_zustimmung` der Bausparer ist ohne Einfluss.
+/-- § 13 Abs 1 und 2: Wird die Bestandsübertragung auf eine andere Bausparkasse (`aufBausparkasse`) rechtswirksam? `_zustimmung` der Bausparer ist ohne Einfluss.
 
     @key 10004829/p13/abs1
     @key 10004829/p13/abs2/satz1 -/
-def uebertragungWirksam (schriftlicherVertrag bewilligtDurchFma _zustimmung : Bool) : Bool :=
-  schriftlicherVertrag && bewilligtDurchFma
+def uebertragungWirksam (aufBausparkasse schriftlicherVertrag bewilligtDurchFma _zustimmung : Bool) : Bool :=
+  aufBausparkasse && schriftlicherVertrag && bewilligtDurchFma
 
-theorem zustimmung_unerheblich (v b : Bool) : uebertragungWirksam v b true = uebertragungWirksam v b false := rfl
+theorem zustimmung_unerheblich (a v b : Bool) : uebertragungWirksam a v b true = uebertragungWirksam a v b false := rfl
 
-theorem ohne_bewilligung_unwirksam (v z : Bool) : uebertragungWirksam v false z = false := by
-  cases v <;> rfl
+theorem ohne_bewilligung_unwirksam (a v z : Bool) : uebertragungWirksam a v false z = false := by
+  cases a <;> cases v <;> rfl
 
-example : uebertragungWirksam true true false = true := by decide
-example : uebertragungWirksam false true true = false := by decide
-example : uebertragungWirksam true false true = false := ohne_bewilligung_unwirksam _ _
+example : uebertragungWirksam true true true false = true := by decide
+example : uebertragungWirksam true false true true = false := by decide
+example : uebertragungWirksam false true true true = false := by decide
+example : uebertragungWirksam true true false true = false := ohne_bewilligung_unwirksam _ _ _
 
 end AustrianLawLean.BSpG.Konzession

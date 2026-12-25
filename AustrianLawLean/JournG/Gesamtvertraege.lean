@@ -1,7 +1,7 @@
 import AustrianLawLean.JournG.FreieMitarbeiter
 
 /-!
-# Journalistengesetz: Abschluss, Geltung, Erlöschen und Nachwirkung der Gesamtverträge (§§ 17, 18, 19 Abs 1 und 3, 22 Abs 3 bis 5, 23 JournG)
+# Journalistengesetz: Abschluss, Geltung, Erlöschen und Nachwirkung der Gesamtverträge (§§ 17, 18, 19 Abs 3, 22 Abs 3 bis 5, 23 JournG)
 
 Journalistengesetz (JournG), StGBl. Nr. 88/1920, Gesetzesnummer 10008068. Fassung: RIS, geltende Fassung am
 25. Dezember 2026, CC BY 4.0. § 17 (`NOR12161619`), § 18 (`NOR12161620`), § 19 (`NOR12161621`), § 22 (`NOR12161624`), § 23
@@ -47,15 +47,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Wie das Modell liest
 
+* **Funktionen ohne Tag** (`abschlussWirksam`, `gesetzlicheVertretungBefugt`, `sondervereinbarungZulaessigNach17`,
+  `erloeschenstag`, `kostenanteil`) gelten für die Fassung seit 1. September 1999.
+* **§ 19 Abs 3 nach Betriebsübergang:** Der Dritte nach § 18 Abs 2 wird wie ein vertragsangehöriges Unternehmen behandelt
+  (**Lesart**: Der Gesamtvertrag „erstreckt sich auch auf diesen“).
 * **Zeitraum:** Die Fassung gilt seit 1. September 1999. Die Funktionen mit Tagen beantworten erst Tage ab diesem Datum (vorher
   `none` oder `offen`); die Fristrechnung (§ 22 Abs 5) zählt Tage erst ab dem 1. Jänner 2000.
 * **§ 18 Abs 1:** Wer bei Abschluss Mitglied war oder später Mitglied wird, ist erfasst. Zum Austritt sagt der Text nichts, das
   Modell fragt nicht danach (wer bei Abschluss Mitglied war, bleibt es im Sinn des Absatzes; **Lesart** des Wortes „waren“).
-  Bestimmt der Gesamtvertrag anderes, ist die Antwort `offen` (der Inhalt ist nicht Gegenstand des Modells).
+  Bestimmt der Gesamtvertrag anderes, ist die Antwort `offen` (der Inhalt ist nicht Gegenstand des Modells); der Vorbehalt
+  steht nur in Abs 1, nicht beim Betriebsübergang nach Abs 2.
 * **§ 19 Abs 3:** Für nichtvertragsangehörige Mitarbeiter endet die Wirkung mit dem *Abschluss* eines anderen Gesamtvertrags für
   diese (Wortlaut „abgeschlossen wird“), nicht erst mit dessen Wirksamkeit.
 * **§ 23:** Am Tag, an dem der neue Gesamtvertrag wirksam oder der neue Einzelvertrag abgeschlossen wird, wirkt der alte nicht
-  mehr nach (**Lesart**: Der neue gilt ab diesem Tag).
+  mehr nach (**Lesart**: Der neue gilt ab diesem Tag). Ob ein schon vor dem Erlöschen abgeschlossener Einzelvertrag ein
+  „neuer“ ist, bleibt `offen`.
 * **§ 22 Abs 5:** „binnen einer Woche nach“ wird wie die anderen Fristen des Gesetzes in `FreieMitarbeiter.fristGewahrt`
   gerechnet (sieben Tage, Art 5 EuFrÜb).
 
@@ -81,12 +87,12 @@ und 22 bei der Justiz: keine Treffer (Abfrage des Moduls `FreieMitarbeiter`, 13.
 * Inhalt eines Gesamtvertrags (§ 17 Abs 1 Satz 1: Honorarbedingungen, Aufwandsersätze, Rechtsbezeichnungen) und der
   Geltungsbereich nach Raum, Fach und Person (Eingabe `imGeltungsbereich`).
 * § 17 Abs 3 Satz 1 nur als Unwirksamkeit einer aufhebenden oder beschränkenden Einzelabrede; die Günstigkeit ist eine Wertung.
-* Die schuldrechtlichen Bestimmungen zwischen den Vertragsparteien (§ 19 Abs 1) und § 22 Abs 6 (Vormerkung im Kataster).
+* § 19 Abs 1 (die Bestimmungen werden Bestandteil der Einzelverträge) und § 22 Abs 6 (Vormerkung im Kataster).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 18, 19 Abs 1 und 3, 22 Abs 3 bis 5, 23 JournG | `aussenseiter_wie_mitglied`, `abloesung_ohne_nachwirkung`, `nachwirkung_endet_mit_neuem`
+-- Modultabelle: §§ 17, 18, 19 Abs 3, 22 Abs 3 bis 5, 23 JournG | `gilt_faelle`, `abloesung_ohne_nachwirkung`, `nachwirkung_endet_mit_neuem`
 
 set_option autoImplicit false
 
@@ -163,8 +169,9 @@ structure Unternehmen where
     @key 10008068/p18 -/
 def erstrecktSich (stichtag : Datum) (u : Unternehmen) : Option Wertung :=
   if Datum.lt stichtag ⟨1999, 9, 1⟩ then none
+  else if u.betriebUebergegangen then some .ja
   else if u.anderesBestimmt then some .offen
-  else some (.ofBool (u.betriebUebergegangen || (u.imGeltungsbereich && (u.mitgliedBeiAbschluss || u.spaeterMitglied))))
+  else some (.ofBool (u.imGeltungsbereich && (u.mitgliedBeiAbschluss || u.spaeterMitglied)))
 
 /-- Musterunternehmen: Mitglied bei Abschluss. -/
 def musterUnternehmen : Unternehmen := ⟨true, false, false, true, false⟩
@@ -176,31 +183,35 @@ theorem erstreckung_faelle :
     erstrecktSich ⟨2026, 12, 25⟩ { musterUnternehmen with mitgliedBeiAbschluss := false, betriebUebergegangen := true } = some .ja ∧
     erstrecktSich ⟨2026, 12, 25⟩ { musterUnternehmen with imGeltungsbereich := false } = some .nein ∧
     erstrecktSich ⟨2026, 12, 25⟩ { musterUnternehmen with anderesBestimmt := true } = some .offen ∧
+    erstrecktSich ⟨2026, 12, 25⟩ { musterUnternehmen with betriebUebergegangen := true, anderesBestimmt := true } = some .ja ∧
     erstrecktSich ⟨1999, 8, 31⟩ musterUnternehmen = none ∧
     erstrecktSich ⟨1999, 9, 1⟩ musterUnternehmen = some .ja := by decide
 
 /-- § 19 Abs 3: Gelten die Rechtswirkungen für den ständigen freien Mitarbeiter, den ein Unternehmen beschäftigt, auf das sich
     der Gesamtvertrag erstreckt? Ohne Erstreckung auf das Unternehmen nicht (`nein`). `vertragsangehoerig`: Mitarbeiter ist
-    selbst Mitglied; `andererGesamtvertrag`: für ihn ist ein anderer Gesamtvertrag abgeschlossen.
+    selbst Mitglied; `andererGesamtvertrag`: für ihn ist ein anderer Gesamtvertrag abgeschlossen;
+    `mitarbeiterImGeltungsbereich`: er fällt in den räumlichen, fachlichen und persönlichen Geltungsbereich.
 
     @key 10008068/p19/abs3 -/
-def giltFuerMitarbeiter (stichtag : Datum) (u : Unternehmen) (vertragsangehoerig andererGesamtvertrag : Bool) :
-    Option Wertung :=
-  (erstrecktSich stichtag u).map (fun e => Wertung.und e (.ofBool (vertragsangehoerig || !andererGesamtvertrag)))
+def giltFuerMitarbeiter (stichtag : Datum) (u : Unternehmen)
+    (mitarbeiterImGeltungsbereich vertragsangehoerig andererGesamtvertrag : Bool) : Option Wertung :=
+  (erstrecktSich stichtag u).map (fun e =>
+    Wertung.und e (.ofBool (mitarbeiterImGeltungsbereich && (vertragsangehoerig || !andererGesamtvertrag))))
 
-/-- Ohne anderen Gesamtvertrag steht der Außenseiter wie ein Mitglied. -/
-theorem aussenseiter_wie_mitglied (s : Datum) (u : Unternehmen) :
-    giltFuerMitarbeiter s u false false = giltFuerMitarbeiter s u true false := rfl
+/-- Ohne anderen Gesamtvertrag steht der Außenseiter wie ein Mitglied (ausgewiesen: folgt aus der Definition). -/
+theorem aussenseiter_wie_mitglied (s : Datum) (u : Unternehmen) (g : Bool) :
+    giltFuerMitarbeiter s u g false false = giltFuerMitarbeiter s u g true false := rfl
 
 theorem gilt_faelle :
-    giltFuerMitarbeiter ⟨2026, 12, 25⟩ musterUnternehmen false false = some .ja ∧
-    giltFuerMitarbeiter ⟨2026, 12, 25⟩ musterUnternehmen false true = some .nein ∧
-    giltFuerMitarbeiter ⟨2026, 12, 25⟩ musterUnternehmen true true = some .ja ∧
-    giltFuerMitarbeiter ⟨2026, 12, 25⟩ { musterUnternehmen with mitgliedBeiAbschluss := false } true false = some .nein ∧
-    giltFuerMitarbeiter ⟨1999, 8, 31⟩ musterUnternehmen true false = none := by decide
+    giltFuerMitarbeiter ⟨2026, 12, 25⟩ musterUnternehmen true false false = some .ja ∧
+    giltFuerMitarbeiter ⟨2026, 12, 25⟩ musterUnternehmen true false true = some .nein ∧
+    giltFuerMitarbeiter ⟨2026, 12, 25⟩ musterUnternehmen true true true = some .ja ∧
+    giltFuerMitarbeiter ⟨2026, 12, 25⟩ musterUnternehmen false true false = some .nein ∧
+    giltFuerMitarbeiter ⟨2026, 12, 25⟩ { musterUnternehmen with mitgliedBeiAbschluss := false } true true false = some .nein ∧
+    giltFuerMitarbeiter ⟨1999, 8, 31⟩ musterUnternehmen true true false = none := by decide
 
-example : giltFuerMitarbeiter ⟨2027, 1, 1⟩ musterUnternehmen false false =
-    giltFuerMitarbeiter ⟨2027, 1, 1⟩ musterUnternehmen true false := aussenseiter_wie_mitglied _ _
+example : giltFuerMitarbeiter ⟨2027, 1, 1⟩ musterUnternehmen true false false =
+    giltFuerMitarbeiter ⟨2027, 1, 1⟩ musterUnternehmen true true false := aussenseiter_wie_mitglied _ _ _
 
 /-! ## § 22 Abs 3 bis 5: Erlöschen und Kundmachung -/
 
@@ -208,8 +219,9 @@ example : giltFuerMitarbeiter ⟨2027, 1, 1⟩ musterUnternehmen false false =
 inductive Erloeschensgrund where
   /-- Abs 3: Kundmachung der Entscheidung über den Verlust der Kollektivvertragsfähigkeit. -/
   | faehigkeitVerloren (kundmachung : Datum)
-  /-- Abs 4: Wirksamwerden eines Gesamtvertrags der Berufsvereinigung (für deren Mitglieder). -/
-  | vertragDerVereinigung (wirksam : Datum)
+  /-- Abs 4: Wirksamwerden eines Gesamtvertrags der Berufsvereinigung (für deren Mitglieder); er lässt nur einen Vertrag
+      erlöschen, den eine gesetzliche Interessenvertretung abgeschlossen hat (`alterVonGesetzlicherVertretung`). -/
+  | vertragDerVereinigung (wirksam : Datum) (alterVonGesetzlicherVertretung : Bool)
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 3 und 4: Der Tag des Erlöschens. Abs 4 betrifft nur die Mitglieder der Berufsvereinigung.
@@ -219,12 +231,13 @@ inductive Erloeschensgrund where
 def erloeschenstag (g : Erloeschensgrund) (mitgliedDerVereinigung : Bool) : Option Datum :=
   match g with
   | .faehigkeitVerloren k => some k
-  | .vertragDerVereinigung w => if mitgliedDerVereinigung then some w else none
+  | .vertragDerVereinigung w g => if mitgliedDerVereinigung && g then some w else none
 
 theorem erloeschen_faelle :
     erloeschenstag (.faehigkeitVerloren ⟨2027, 3, 1⟩) false = some ⟨2027, 3, 1⟩ ∧
-    erloeschenstag (.vertragDerVereinigung ⟨2027, 3, 1⟩) true = some ⟨2027, 3, 1⟩ ∧
-    erloeschenstag (.vertragDerVereinigung ⟨2027, 3, 1⟩) false = none := by decide
+    erloeschenstag (.vertragDerVereinigung ⟨2027, 3, 1⟩ true) true = some ⟨2027, 3, 1⟩ ∧
+    erloeschenstag (.vertragDerVereinigung ⟨2027, 3, 1⟩ true) false = none ∧
+    erloeschenstag (.vertragDerVereinigung ⟨2027, 3, 1⟩ false) true = none := by decide
 
 /-- § 22 Abs 5: Wird das Erlöschen rechtzeitig kundgemacht? `ausgang` ist der Tag des Einlangens der Anzeige (Abs 2) bzw.
     der Tag nach Abs 3 oder 4. `none`: Kundmachung vor dem Ausgangstag. Die Zählung entspricht den Fristen des
@@ -273,47 +286,52 @@ def eingetreten (d : Option Datum) (t : Datum) : Bool :=
   | none => false
   | some x => Datum.le x t
 
-/-- § 23: Wirken die Rechtswirkungen des erloschenen Gesamtvertrags am Tag `t` nach? `false` vor dem Erlöschen (dann gilt der
-    Vertrag selbst). `none`: Erlöschen vor dem 1. September 1999 (frühere Fassung).
+/-- § 23: Wirken die Rechtswirkungen des erloschenen Gesamtvertrags am Tag `t` nach? `nein` vor dem Erlöschen (dann gilt der
+    Vertrag selbst). `offen`, wenn ein Einzelvertrag schon vor dem Erlöschen abgeschlossen wurde (ob er ein „neuer“ ist, sagt
+    der Text nicht). `none`: Erlöschen vor dem 1. September 1999 (frühere Fassung).
 
     @key 10008068/p23 -/
-def wirktNach (erloeschen t : Datum) (n : Nachfolge) : Option Bool :=
+def wirktNach (erloeschen t : Datum) (n : Nachfolge) : Option Wertung :=
   if Datum.lt erloeschen ⟨1999, 9, 1⟩ then none else
-  some (n.erfasstVorher && Datum.le erloeschen t && !eingetreten n.neuerGesamtvertrag t &&
-    !eingetreten n.neuerEinzelvertrag t)
+  if !(n.erfasstVorher && Datum.le erloeschen t) || eingetreten n.neuerGesamtvertrag t then some .nein else
+  match n.neuerEinzelvertrag with
+  | none => some .ja
+  | some x => if Datum.lt x erloeschen then some .offen else some (.ofBool (!Datum.le x t))
 
 /-- Muster: erfasst, nichts Neues. -/
 def musterNachfolge : Nachfolge := ⟨true, none, none⟩
 
 /-- Ohne neuen Vertrag wirkt der Gesamtvertrag ab dem Tag des Erlöschens nach, an jedem späteren Tag. -/
 theorem nachwirkung_unbefristet (e t : Datum) (he : Datum.lt e ⟨1999, 9, 1⟩ = false) (ht : Datum.le e t = true) :
-    wirktNach e t musterNachfolge = some true := by
+    wirktNach e t musterNachfolge = some .ja := by
   simp [wirktNach, he, ht, musterNachfolge, eingetreten]
 
-example : wirktNach ⟨2027, 3, 1⟩ ⟨2040, 1, 1⟩ musterNachfolge = some true :=
+example : wirktNach ⟨2027, 3, 1⟩ ⟨2040, 1, 1⟩ musterNachfolge = some .ja :=
   nachwirkung_unbefristet _ _ (by decide) (by decide)
 
 /-- Ein neuer Gesamtvertrag oder Einzelvertrag beendet die Nachwirkung ab seinem Tag. -/
 theorem nachwirkung_endet_mit_neuem :
-    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ { musterNachfolge with neuerGesamtvertrag := some ⟨2027, 4, 1⟩ } = some true ∧
-    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ { musterNachfolge with neuerGesamtvertrag := some ⟨2027, 4, 1⟩ } = some false ∧
-    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ { musterNachfolge with neuerEinzelvertrag := some ⟨2027, 4, 1⟩ } = some true ∧
-    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ { musterNachfolge with neuerEinzelvertrag := some ⟨2027, 4, 1⟩ } = some false ∧
-    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ musterNachfolge = some false ∧
-    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ musterNachfolge = some true ∧
-    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ { musterNachfolge with erfasstVorher := false } = some false ∧
+    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ { musterNachfolge with neuerGesamtvertrag := some ⟨2027, 4, 1⟩ } = some .ja ∧
+    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ { musterNachfolge with neuerGesamtvertrag := some ⟨2027, 4, 1⟩ } = some .nein ∧
+    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ { musterNachfolge with neuerEinzelvertrag := some ⟨2027, 4, 1⟩ } = some .ja ∧
+    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ { musterNachfolge with neuerEinzelvertrag := some ⟨2027, 4, 1⟩ } = some .nein ∧
+    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ { musterNachfolge with neuerEinzelvertrag := some ⟨2027, 3, 1⟩ } = some .nein ∧
+    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ { musterNachfolge with neuerEinzelvertrag := some ⟨2027, 2, 28⟩ } = some .offen ∧
+    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ musterNachfolge = some .nein ∧
+    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ musterNachfolge = some .ja ∧
+    wirktNach ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ { musterNachfolge with erfasstVorher := false } = some .nein ∧
     wirktNach ⟨1999, 8, 31⟩ ⟨2027, 1, 1⟩ musterNachfolge = none := by decide
 
 /-- § 22 Abs 4 mit § 23: Wird der Vertrag der gesetzlichen Interessenvertretung durch den der Berufsvereinigung abgelöst, gibt
     es am Tag des Erlöschens und danach keine Nachwirkung, wenn der neue Gesamtvertrag das Verhältnis erfasst. -/
 theorem abloesung_ohne_nachwirkung (w t : Datum) (ht : Datum.le w t = true) (hw : Datum.lt w ⟨1999, 9, 1⟩ = false)
     (ev : Option Datum) :
-    erloeschenstag (.vertragDerVereinigung w) true = some w ∧
-      wirktNach w t ⟨true, some w, ev⟩ = some false := by
+    erloeschenstag (.vertragDerVereinigung w true) true = some w ∧
+      wirktNach w t ⟨true, some w, ev⟩ = some .nein := by
   refine ⟨rfl, ?_⟩
   simp [wirktNach, hw, ht, eingetreten]
 
-example : wirktNach ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ ⟨true, some ⟨2027, 3, 1⟩, none⟩ = some false :=
+example : wirktNach ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ ⟨true, some ⟨2027, 3, 1⟩, none⟩ = some .nein :=
   (abloesung_ohne_nachwirkung _ _ (by decide) (by decide) none).2
 
 end AustrianLawLean.JournG.Gesamtvertraege

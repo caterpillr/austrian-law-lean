@@ -43,9 +43,9 @@ theorem frage_gebuehren : bewilligungspflichtig (.bedingung .gebuehren) = false 
 open BSpG.Konzession in
 /-- **Frage:** Ich zahle in einen Bausparvertrag ein, und die Bausparkasse überträgt ihren Bestand auf eine andere. Muss ich
     zustimmen, damit die Übertragung wirksam wird?
-    **Antwort:** Nein. Nötig sind ein schriftlicher Vertrag und die Bewilligung der FMA; die Zustimmung der Bausparer ist ohne
+    **Antwort:** Nein. Nötig sind die Übertragung auf eine andere Bausparkasse, ein schriftlicher Vertrag und die Bewilligung der FMA; die Zustimmung der Bausparer ist ohne
     Einfluss (§ 13 Abs 1 und 2). -/
-theorem frage_zustimmung : uebertragungWirksam true true false = true := by decide
+theorem frage_zustimmung : uebertragungWirksam true true true false = true := by decide
 
 open BSpG.Konzession in
 /-- **Frage:** Eine Bausparkasse, die am 31. Jänner eine Gebührenänderung anzeigt, will sie am 28. Februar in Kraft setzen. War
