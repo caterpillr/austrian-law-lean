@@ -131,55 +131,54 @@ theorem frage_bgld_drittes_darlehen :
 /-! ## Kündigung, Beihilfe und Veräußerung -/
 
 open AustrianLawLean.StmkWFG.Kuendigung AustrianLawLean.Grundlagen.Fristende in
-/-- **Frage:** Ich habe in der Steiermark ein Förderungsdarlehen nach dem Gesetz von 1993 für die Errichtung meines Eigenheims und das Haus seit Jahren nicht gegen Brand
-    versichert, ohne dass mich je jemand gemahnt hat. Muss das Land kündigen (Stand 2. März 2026)?
-    **Antwort:** Ja, der Darlehensvertrag hat die Kündigung mit mindestens sechs Monaten Frist vorzusehen (§ 13 Abs 1 Z 6 Stmk. WFG
-    1993); eine Mahnung verlangt nur Z 1 bei Zahlungsrückständen. -/
+/-- **Frage:** Sie haben in der Steiermark ein Förderungsdarlehen nach dem Gesetz von 1993 für Ihr Eigenheim. Das Haus ist seit Jahren
+    nicht gegen Brand versichert, gemahnt hat Sie niemand. Ist zu kündigen (Stand 2. März 2026)?
+    **Antwort:** Ja, in der Steiermark ist in diesem Fall zu kündigen. Eine Mahnung verlangt das Gesetz nur bei Zahlungsrückständen. Die
+    Kündigungsfrist beträgt mindestens sechs Monate. -/
 theorem frage_stmk_brandschutz :
     kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ .brandschutzversicherung .nein = some (.folge .kuendigen) := by
   decide
 
 open AustrianLawLean.StmkWFG.Eigentum in
-/-- **Frage:** Ich habe in der Steiermark ein gefördertes Eigenheim mit Veräußerungsverbot und will es meiner Tochter vererben. Braucht
-    das die Zustimmung des Landes (Stand 2. März 2026)?
-    **Antwort:** Nein, § 53 Abs 2 verlangt sie nur für die Übertragung durch Rechtsgeschäft unter Lebenden; der Erwerb von Todes wegen ist
-    nicht genannt. -/
+/-- **Frage:** Sie haben in der Steiermark ein gefördertes Eigenheim mit Veräußerungsverbot und wollen es Ihrer Tochter vererben.
+    Braucht das die Zustimmung des Landes (Stand 2. März 2026)?
+    **Antwort:** Nein, in der Steiermark braucht die Zustimmung nur die Übertragung unter Lebenden. Der Erwerb durch Erbschaft ist nicht
+    genannt. -/
 theorem frage_stmk_vererben :
     zustimmung ⟨2026, 3, 2⟩ true .vonTodesWegen = some .nichtErforderlich := by
   decide
 
 open AustrianLawLean.OoeWBFG.Beihilfe in
-/-- **Frage:** Ich miete in Oberösterreich eine nicht geförderte Wohnung von meiner Mutter, bin durch die Miete unzumutbar belastet und
-    habe ein Einkommen über der Geringfügigkeitsgrenze. Kann ich Wohnbeihilfe bekommen (Stand 2. März 2026)?
-    **Antwort:** Nein, § 23 Abs 2 schließt eine nicht geförderte Wohnung aus, wenn das Mietverhältnis mit einer nahestehenden Person
-    abgeschlossen wurde. Dass die Mutter eine nahestehende Person ist, ist hier angenommen. -/
+/-- **Frage:** Sie mieten in Oberösterreich eine nicht geförderte Wohnung von Ihrer Mutter. Die Miete belastet Sie unzumutbar, und Ihr
+    Einkommen liegt über der Geringfügigkeitsgrenze. Können Sie Wohnbeihilfe bekommen (Stand 2. März 2026)?
+    **Antwort:** Nein, in Oberösterreich gibt es für eine nicht geförderte Wohnung keine Beihilfe, wenn Sie sie von einer nahestehenden
+    Person mieten. Dabei ist angenommen, dass Ihre Mutter eine nahestehende Person ist. -/
 theorem frage_ooe_miete_von_mutter :
     gewaehrungMoeglich ⟨2026, 3, 2⟩ 55000 (.nichtGefoerdert true) ⟨.ja, .ja, true⟩ ⟨[200000], false, false, false⟩ = some .nein := by
   decide
 
 open AustrianLawLean.OoeWBFG.Kuendigung in
-/-- **Frage:** Ich habe in Oberösterreich ein Sanierungsdarlehen nach § 15 und kein Förderungsdarlehen nach § 9. Muss ein
-    Veräußerungsverbot zugunsten des Landes ins Grundbuch (Stand 2. März 2026)?
-    **Antwort:** Nein, § 28 Abs 2 ordnet das Verbot nur an, wenn ein Förderungsdarlehen im Sinne des § 9 zugesichert wurde. -/
+/-- **Frage:** Sie haben in Oberösterreich ein Sanierungsdarlehen und kein Förderungsdarlehen. Muss ein Veräußerungsverbot zugunsten
+    des Landes ins Grundbuch (Stand 2. März 2026)?
+    **Antwort:** Nein. In Oberösterreich ordnet das Gesetz das Verbot nur an, wenn ein Förderungsdarlehen zugesichert wurde. -/
 theorem frage_ooe_sanierung_kein_verbot :
     verbotEinzuverleiben ⟨2026, 3, 2⟩ false = some false := by
   decide
 
 open AustrianLawLean.BgldWFG.Rueckforderung AustrianLawLean.Grundlagen.Fristende in
-/-- **Frage:** Im Burgenland habe ich mein gefördertes Eigenheim vermietet. Schriftlich gemahnt wurde ich nicht. Ist das schon ein Grund,
-    das Darlehen zu kündigen (Stand 2. März 2026)?
-    **Antwort:** Nein. § 6 Abs 2 stellt alle dreizehn Gründe unter die Voraussetzung, dass schriftlich gemahnt und eine angemessene Frist
-    gewährt wurde. -/
+/-- **Frage:** Sie haben im Burgenland Ihr gefördertes Eigenheim vermietet. Schriftlich gemahnt wurden Sie nicht. Ist das schon ein
+    Grund, Ihr Darlehen zu kündigen (Stand 2. März 2026)?
+    **Antwort:** Nein, im Burgenland muss vor jedem Kündigungsgrund schriftlich gemahnt und eine angemessene Frist gewährt werden. -/
 theorem frage_bgld_vermietet_ohne_mahnung :
     kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true false .eigenheimVermietet = some .keinGrund := by
   decide
 
 open AustrianLawLean.BgldWFG.Rueckforderung in
-/-- **Frage:** Ich habe im Burgenland 1985 ein Darlehen nach dem Wohnbauförderungsgesetz 1984 bekommen, schulde noch 10 000 Euro und will
-    vorzeitig zurückzahlen. Ist ein Nachlass von 5 000 Euro möglich (Stand 2. März 2026)?
-    **Antwort:** Ja, nach § 17 Abs 5 kann er bewilligt werden, er darf 50 % des aushaftenden Betrags nicht übersteigen; ein Anspruch
-    besteht nicht. Vorausgesetzt ist, dass das Darlehen zur Gänze zugezählt ist,
-    nicht gekündigt wurde (§ 6 Abs 6) und kein Zinsenzuschuss im Sinne des Abs 6 gewährt wurde. -/
+/-- **Frage:** Sie haben im Burgenland 1985 ein Darlehen nach dem Wohnbauförderungsgesetz 1984 bekommen, schulden noch 10 000 Euro
+    und wollen vorzeitig zurückzahlen. Ist ein Nachlass von 5 000 Euro möglich (Stand 2. März 2026)?
+    **Antwort:** Ja, im Burgenland kann ein Nachlass bis zur Hälfte des offenen Betrags bewilligt werden. Ein Anspruch darauf besteht
+    nicht. Das Darlehen muss voll ausgezahlt und darf nicht gekündigt sein, und es darf keinen Zinsenzuschuss zu einem Fremddarlehen
+    geben. -/
 theorem frage_bgld_nachlass :
     nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true false false 1000000 500000 = some true := by
   decide

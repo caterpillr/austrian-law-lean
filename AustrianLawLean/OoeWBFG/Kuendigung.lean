@@ -77,7 +77,7 @@ Wohnbauförderungsgesetz Veräußerungsverbot‘ bei `Justiz` und `Vwgh`: keine 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 28, 29, 30, 34 Abs 2 und 3 Oö. WBFG 1993 | `zustimmung`, `kuendigungsgrund`, `loeschung`
+-- Modultabelle: §§ 28, 29, 30, 34 Abs 2 und 3 Oö. WBFG 1993 | `verbot_nur_darlehen`, `mindestanteil_partner_ohne_gleichstellung`, `bauzuschuss_nur_bei_auflagen`
 
 namespace AustrianLawLean.OoeWBFG.Kuendigung
 
@@ -100,12 +100,6 @@ inductive Recht where
   | wohnungsverbesserung
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 2: Gelten die Kündigungs- und Einstellungsgründe des § 29? `none`: § 34 sagt dazu nichts. -/
-def paragraph29Anwendbar : Recht → Option Bool
-  | .oowbfg1993 => some true
-  | .wfg1954bis1984 => some true
-  | .wohnungsverbesserung => some true
-
 /-- § 34 Abs 3: Gilt § 28 Abs 4 (sinngemäß) für das Darlehen? Für das Wohnungsverbesserungsgesetz nennt Abs 3 es nicht. -/
 def paragraph28Abs4Anwendbar : Recht → Option Bool
   | .oowbfg1993 => some true
@@ -119,15 +113,15 @@ def verbotEinzuverleiben (stichtag : Datum) (darlehenParagraph9 : Bool) : Option
 
 /-- § 28 Abs 3 und 4: Zustimmung zur Übertragung. `verbot`: das Verbot ist einverleibt. `anBeguenstigte b`: Erwerber ist Förderungswerber im Sinn
     des § 7 oder § 13 (`b`); beim Mindestanteil sagt `partnerOesterreichischOderGleichgestellt`, ob der Partner die Voraussetzung erfüllt.
-    `none` vor dem 8. September 2021, oder wenn § 34 Abs 3 für das Recht der Förderung § 28 Abs 4 nicht anordnet.
+    `none` vor dem 8. September 2021, ohne einverleibtes Verbot (Abs 3 regelt nur den Fall des einverleibten Verbots) oder wenn § 34 Abs 3 für
+    das Recht der Förderung § 28 Abs 4 nicht anordnet.
     @key p28/abs3
     @key p28/abs4
     @key p34/abs3 -/
 def zustimmung (recht : Recht) (stichtag : Datum) (verbot : Bool) (u : Uebertragung)
     (partnerOesterreichischOderGleichgestellt : Bool) : Option Zustimmung :=
-  if Datum.lt stichtag fassung2021 then none
+  if Datum.lt stichtag fassung2021 || !verbot then none
   else if (paragraph28Abs4Anwendbar recht).isNone then none
-  else if !verbot then some .nichtErforderlich
   else some (match u with
     | .anBeguenstigte true => .zuErteilen
     | .anBeguenstigte false => .erforderlich
@@ -161,13 +155,13 @@ inductive Grund where
   | nichtBewohnt (beruecksichtigungswuerdigVoruebergehend zustimmungZurVermietung : Wertung)
 
 /-- § 29 Abs 1 und 2: Ist zu kündigen (`kuendigen`), darf abgesehen werden (`absehenMoeglich`) oder liegt kein Grund vor? Die Kündigungsfrist
-    ist „angemessen“ und steht im Vertrag. `none` vor dem 8. September 2021 oder wenn § 34 das Recht nicht nennt.
+    ist „angemessen“ und steht im Vertrag. § 34 Abs 2 ordnet § 29 für alle modellierten früheren Gesetze an, deshalb braucht es das Recht der
+    Förderung nicht. `none` vor dem 8. September 2021.
     @key p29/abs1
     @key p29/abs2
     @key p34/abs2 -/
-def kuendigungsgrund (recht : Recht) (stichtag : Datum) (g : Grund) : Option Folge :=
+def kuendigungsgrund (stichtag : Datum) (g : Grund) : Option Folge :=
   if Datum.lt stichtag fassung2021 then none
-  else if (paragraph29Anwendbar recht).isNone then none
   else some (match g with
     | .zahlung gemahnt offen => if gemahnt && offen then .kuendigen else .keinGrund
     | .widmungswidrig => .kuendigen
@@ -189,18 +183,18 @@ structure Zuschusslage where
   auflagenVerletzt : Bool
 
 /-- § 29 Abs 3: Die Zuschüsse zu einem Darlehen sind einzustellen (und zu Unrecht erhaltene zurückzufordern), sobald einer der vier Gründe
-    vorliegt. `none` vor dem 8. September 2021 oder wenn § 34 Abs 2 das Recht nicht nennt.
+    vorliegt. `none` vor dem 8. September 2021.
     @key p29/abs3 -/
-def zuschussEinzustellen (recht : Recht) (stichtag : Datum) (l : Zuschusslage) : Option Bool :=
-  if Datum.lt stichtag fassung2021 || (paragraph29Anwendbar recht).isNone then none
+def zuschussEinzustellen (stichtag : Datum) (l : Zuschusslage) : Option Bool :=
+  if Datum.lt stichtag fassung2021 then none
   else some (l.gekuendigt || l.uebertragenOhneZustimmung || l.zurueckgezahlt || l.auflagenVerletzt)
 
 /-- § 29 Abs 4: Bauzuschüsse (§ 16a) sind nur wegen nicht eingehaltener Bedingungen und Auflagen zurückzufordern; die anderen Gründe des Abs 3
     nennt Abs 4 nicht. Für frühere Förderungen nennt § 34 Abs 2 nur die Kündigungs- und Einstellungsgründe des § 29; dass die
     Rückforderung nach Abs 4 auch für sie gilt, ist eine **Lesart**.
     @key p29/abs4 -/
-def bauzuschussZurueck (recht : Recht) (stichtag : Datum) (l : Zuschusslage) : Option Bool :=
-  if Datum.lt stichtag fassung2021 || (paragraph29Anwendbar recht).isNone then none else some l.auflagenVerletzt
+def bauzuschussZurueck (stichtag : Datum) (l : Zuschusslage) : Option Bool :=
+  if Datum.lt stichtag fassung2021 then none else some l.auflagenVerletzt
 
 /-- § 30: Fälligstellung ohne Kündigung bei Konkurs oder Ausgleich ist eine Befugnis, wenn schutzwürdige Interessen nicht gefährdet werden.
     § 34 nennt § 30 für frühere Förderungen nicht: dort `none`.
@@ -227,7 +221,7 @@ example : zustimmung .oowbfg1993 ⟨2026, 3, 2⟩ true (.anBeguenstigte true) fa
 example : zustimmung .oowbfg1993 ⟨2026, 3, 2⟩ true .anSonstige false = some .erforderlich := by decide
 example : zustimmung .oowbfg1993 ⟨2026, 3, 2⟩ true (.anBeguenstigte false) false = some .erforderlich := by decide
 example : zustimmung .oowbfg1993 ⟨2026, 3, 2⟩ true .aufteilungNachTrennung false = some .nichtErforderlich := by decide
-example : zustimmung .oowbfg1993 ⟨2026, 3, 2⟩ false .anSonstige false = some .nichtErforderlich := by decide
+example : zustimmung .oowbfg1993 ⟨2026, 3, 2⟩ false .anSonstige false = none := by decide
 example : zustimmung .oowbfg1993 ⟨2026, 3, 2⟩ true .vonTodesWegen false = some .nichtErforderlich := by decide
 example : zustimmung .wfg1954bis1984 ⟨2026, 3, 2⟩ true (.anBeguenstigte true) false = some .zuErteilen := by decide
 example : zustimmung .wohnungsverbesserung ⟨2026, 3, 2⟩ true .anSonstige false = none := by decide
@@ -243,36 +237,39 @@ example : loeschung .oowbfg1993 ⟨2026, 3, 2⟩ ⟨2010, 3, 2⟩ true ⟨none, 
 example : loeschung .oowbfg1993 ⟨2026, 3, 3⟩ ⟨2010, 3, 2⟩ false ⟨none, none, some true⟩ = some .keinAnspruch := by decide
 example : loeschung .wfg1954bis1984 ⟨2026, 3, 3⟩ ⟨2010, 3, 2⟩ false ⟨some true, none, none⟩ = none := by decide
 
-example : paragraph29Anwendbar .wfg1954bis1984 = some true ∧ paragraph29Anwendbar .wohnungsverbesserung = some true
-    ∧ paragraph28Abs4Anwendbar .wohnungsverbesserung = none := by decide
+example : paragraph28Abs4Anwendbar .wohnungsverbesserung = none := by decide
 
 /-- Die Kündigung wegen Nichtbewohnens: berücksichtigungswürdig und vorübergehend erlaubt das Absehen, sonst ist zu kündigen. -/
-example : kuendigungsgrund .oowbfg1993 ⟨2026, 3, 2⟩ (.nichtBewohnt .ja .nein) = some .absehenMoeglich := by decide
-example : kuendigungsgrund .oowbfg1993 ⟨2026, 3, 2⟩ (.nichtBewohnt .nein .nein) = some .kuendigen := by decide
-example : kuendigungsgrund .oowbfg1993 ⟨2026, 3, 2⟩ (.nichtBewohnt .offen .nein) = some .offen := by decide
-example : kuendigungsgrund .oowbfg1993 ⟨2026, 3, 2⟩ (.zahlung true true) = some .kuendigen := by decide
-example : kuendigungsgrund .oowbfg1993 ⟨2026, 3, 2⟩ (.zahlung false true) = some .keinGrund := by decide
-example : kuendigungsgrund .oowbfg1993 ⟨2026, 3, 2⟩ .widmungswidrig = some .kuendigen
-    ∧ kuendigungsgrund .oowbfg1993 ⟨2026, 3, 2⟩ .auflagen = some .kuendigen := by decide
-example : kuendigungsgrund .oowbfg1993 ⟨2021, 9, 7⟩ .auflagen = none := by decide
+example : kuendigungsgrund ⟨2026, 3, 2⟩ (.nichtBewohnt .ja .nein) = some .absehenMoeglich := by decide
+example : kuendigungsgrund ⟨2026, 3, 2⟩ (.nichtBewohnt .nein .nein) = some .kuendigen := by decide
+example : kuendigungsgrund ⟨2026, 3, 2⟩ (.nichtBewohnt .offen .nein) = some .offen := by decide
+example : kuendigungsgrund ⟨2026, 3, 2⟩ (.zahlung true true) = some .kuendigen := by decide
+example : kuendigungsgrund ⟨2026, 3, 2⟩ (.zahlung false true) = some .keinGrund := by decide
+example : kuendigungsgrund ⟨2026, 3, 2⟩ .widmungswidrig = some .kuendigen
+    ∧ kuendigungsgrund ⟨2026, 3, 2⟩ .auflagen = some .kuendigen := by decide
+example : kuendigungsgrund ⟨2021, 9, 7⟩ .auflagen = none := by decide
 
 /-- Die Rückzahlung des Darlehens beendet die Zuschüsse, fordert aber keinen Bauzuschuss zurück. -/
 theorem bauzuschuss_nur_bei_auflagen (s : Datum) (g u z : Bool) (h : Datum.lt s fassung2021 = false) :
-    bauzuschussZurueck .oowbfg1993 s ⟨g, u, z, false⟩ = some false ∧ bauzuschussZurueck .oowbfg1993 s ⟨g, u, z, true⟩ = some true
-    ∧ zuschussEinzustellen .oowbfg1993 s ⟨false, false, true, false⟩ = some true := by
-  simp [zuschussEinzustellen, bauzuschussZurueck, h, paragraph29Anwendbar]
+    bauzuschussZurueck s ⟨g, u, z, false⟩ = some false ∧ bauzuschussZurueck s ⟨g, u, z, true⟩ = some true
+    ∧ zuschussEinzustellen s ⟨false, false, true, false⟩ = some true := by
+  simp [zuschussEinzustellen, bauzuschussZurueck, h]
 
 /-- Jeder der vier Gründe allein genügt für die Einstellung, ohne Grund keine. -/
-example : zuschussEinzustellen .oowbfg1993 ⟨2026, 3, 2⟩ ⟨true, false, false, false⟩ = some true
-    ∧ zuschussEinzustellen .oowbfg1993 ⟨2026, 3, 2⟩ ⟨false, true, false, false⟩ = some true
-    ∧ zuschussEinzustellen .oowbfg1993 ⟨2026, 3, 2⟩ ⟨false, false, false, true⟩ = some true
-    ∧ zuschussEinzustellen .oowbfg1993 ⟨2026, 3, 2⟩ ⟨false, false, false, false⟩ = some false
-    ∧ zuschussEinzustellen .oowbfg1993 ⟨2021, 9, 7⟩ ⟨true, true, true, true⟩ = none := by decide
+example : zuschussEinzustellen ⟨2026, 3, 2⟩ ⟨true, false, false, false⟩ = some true
+    ∧ zuschussEinzustellen ⟨2026, 3, 2⟩ ⟨false, true, false, false⟩ = some true
+    ∧ zuschussEinzustellen ⟨2026, 3, 2⟩ ⟨false, false, false, true⟩ = some true
+    ∧ zuschussEinzustellen ⟨2026, 3, 2⟩ ⟨false, false, false, false⟩ = some false
+    ∧ zuschussEinzustellen ⟨2021, 9, 7⟩ ⟨true, true, true, true⟩ = none := by decide
 example : faelligstellungBeiKonkurs .oowbfg1993 ⟨2026, 3, 2⟩ true .nein = some .ja
     ∧ faelligstellungBeiKonkurs .oowbfg1993 ⟨2026, 3, 2⟩ true .ja = some .nein
     ∧ faelligstellungBeiKonkurs .oowbfg1993 ⟨1993, 2, 4⟩ true .nein = none := by decide
 
-example : zuschussEinzustellen .wohnungsverbesserung ⟨2026, 3, 2⟩ ⟨true, false, false, false⟩ = some true
-    ∧ faelligstellungBeiKonkurs .wfg1954bis1984 ⟨2026, 3, 2⟩ true .nein = none := by decide
+example : faelligstellungBeiKonkurs .wfg1954bis1984 ⟨2026, 3, 2⟩ true .nein = none := by decide
+
+/-! Grenztage der Fassungen. -/
+
+example : kuendigungsgrund fassung2021 .widmungswidrig = some .kuendigen ∧
+    bauzuschussZurueck ⟨2021, 9, 7⟩ ⟨false, false, false, true⟩ = none := by decide
 
 end AustrianLawLean.OoeWBFG.Kuendigung

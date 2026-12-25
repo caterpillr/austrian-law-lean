@@ -222,7 +222,7 @@ theorem eigener_wein_grenzen : alsEigenerWein ⟨2026, 9, 1⟩ .eigenSteiermark 
 
 /-- § 3 Abs 3: Anmeldung der Verlängerung am Montag, 1. Juni 2026: die Woche endet Montag, 8. Juni. Am 8. noch nicht
     nutzbar, am 9. nutzbar, mit Untersagung nie. -/
-theorem verlaengerung_grenze :
+theorem verlaengerung_grenze_stmk :
     verlaengerungNutzbar ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ false = some .nein ∧
     verlaengerungNutzbar ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ false = some .ja ∧
     verlaengerungNutzbar ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ true = some .nein ∧

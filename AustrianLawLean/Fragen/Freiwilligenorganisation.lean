@@ -17,99 +17,89 @@ namespace AustrianLawLean.Fragen.Freiwilligenorganisation
 open Grundlagen Grundlagen.Wertung Grundlagen.Fristende
 open FreiwG.Organisation
 
-/-- **Frage:** Unser Verein klärt die Freiwilligen über die Rahmenbedingungen auf, stellt aber keinen Freiwilligenpass
-    aus, obwohl er rechtzeitig verlangt wird. Können wir trotzdem gefördert werden?
-    **Antwort:** Offen nach der seit 1. September 2023 geltenden Fassung (§ 3 Abs 3 FreiwG), weil sie nicht sagt, ob
-    beide Ziffern zugleich nötig sind; bis 31. August 2023 lautete die Antwort Nein („nur dann“). Ein Anspruch auf
-    Förderung besteht in keinem Fall (§ 2 Abs 3). -/
+/-- **Frage:** Ihr Verein klärt die Freiwilligen über die Rahmenbedingungen auf. Den verlangten Freiwilligenpass stellt er
+    aber nicht aus. Kann er trotzdem gefördert werden?
+    **Antwort:** Nein, beides ist nötig. Die Erläuterungen zur Novelle 2023 sagen, dass der Text dabei nur neu formuliert wurde.
+    Ein Anspruch auf Förderung besteht ohnehin nicht. -/
 theorem frage_ohne_pass :
-    foerderbedingungenAm ⟨2026, 1, 1⟩ true false = some .offen ∧
+    foerderbedingungenAm ⟨2026, 1, 1⟩ true false = some .nein ∧
     foerderbedingungenAm ⟨2023, 8, 31⟩ true false = some .nein := by decide
 
-/-- **Frage:** Ich habe am 26. April 2026 als Freiwillige aufgehört und am 1. Juni den Freiwilligenpass verlangt. Ist er
-    am 27. Oktober 2026 noch rechtzeitig ausgestellt?
-    **Antwort:** Ja: Die sechs Monate enden rechnerisch am 26. Oktober, dem Nationalfeiertag, und verschieben sich auf
-    den 27. (Lesart: wird wie im Zivilrecht gerechnet). Ob der 28. Oktober noch genügt, ist offen, weil der Satz
-    die Frist auch nur auf das Verlangen beziehen lässt. -/
+/-- **Frage:** Sie haben am 26. April 2026 Ihre freiwillige Tätigkeit beendet und am 1. Juni den Freiwilligenpass verlangt. Ist er am
+    27. Oktober 2026 noch rechtzeitig ausgestellt?
+    **Antwort:** Ja. Die sechs Monate enden am Nationalfeiertag und verschieben sich auf den 27. Oktober, wenn man wie im Zivilrecht
+    rechnet. Ob der 28. Oktober noch genügt, ist offen, weil man die sechs Monate auch so lesen kann, dass nur das Verlangen in diese
+    Zeit fallen muss. -/
 theorem frage_pass_feiertag :
     passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 27⟩) = some .ja ∧
     passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 28⟩) = some .offen := by decide
 
-/-- **Frage:** Wird der Staatspreis für freiwilliges Engagement noch jedes Jahr verliehen?
-    **Antwort:** Offen: Seit 1. Oktober 2026 ordnet § 4 Abs 4 FreiwG die Verleihung ohne das Wort „jährlich“ an; bis
-    30. September 2026 war sie jährlich vorgeschrieben. Ob sie tatsächlich jedes Jahr stattfindet, sagt das Gesetz
-    nicht mehr. -/
+/-- **Frage:** Sie interessieren sich für den Staatspreis für freiwilliges Engagement. Wird er noch jedes Jahr verliehen?
+    **Antwort:** Offen. Das Gesetz sah bis 30. September 2026 eine jährliche Verleihung vor. Seither fehlt das Wort „jährlich“. Ob der
+    Preis trotzdem jedes Jahr vergeben wird, sagt das Gesetz nicht. -/
 theorem frage_staatspreis :
     staatspreisJaehrlich ⟨2026, 9, 30⟩ = some true ∧ staatspreisJaehrlich ⟨2026, 12, 25⟩ = some false := by decide
 
-/-- **Frage:** Bekommt der Auslandsfreiwilligendienst weniger als drei Millionen Euro Bundeszuwendung im Jahr 2022?
-    **Antwort:** Ja: Die damals geltende Fassung des § 27a Abs 1 nannte 1,2 Millionen Euro; drei Millionen stehen erst seit
-    1. September 2023 im Text. -/
+/-- **Frage:** Sie fragen nach dem Geld für den Freiwilligendienst im Ausland. Sah das Gesetz 2022 weniger als drei Millionen Euro im
+    Jahr vor?
+    **Antwort:** Ja. Damals standen 1,2 Millionen Euro im Gesetz. Drei Millionen stehen dort seit dem 1. September 2023. -/
 theorem frage_auslandsdienst_2022 :
     zuwendungCent .auslandsdienst ⟨2022, 6, 1⟩ = some 120000000 ∧
     zuwendungCent .auslandsdienst ⟨2026, 1, 1⟩ = some 300000000 := by decide
 
 open FreiwG.Rat in
-/-- **Frage:** Der Freiwilligenrat hat 20 Mitglieder, 10 sind anwesend. Reichen 5 Stimmen für einen Beschluss?
-    **Antwort:** Nein, nötig ist die Mehrheit der Anwesenden, also 6 (§ 34 Abs 1 und 2 FreiwG). Annahme: alle wurden
-    ordnungsgemäß eingeladen. -/
+/-- **Frage:** Der Freiwilligenrat hat 20 Mitglieder, 10 sind anwesend. Sie brauchen einen Beschluss: Reichen 5 Stimmen?
+    **Antwort:** Nein, nötig sind 6. Es zählt die Mehrheit der Anwesenden. Alle Mitglieder müssen ordnungsgemäß eingeladen worden
+    sein. -/
 theorem frage_fuenf_stimmen :
     beschlossen true 20 10 5 = false ∧ beschlossen true 20 10 6 = true := by decide
 
 open FreiwG.Rat in
-/-- **Frage:** Werden die Mitglieder des Freiwilligenrats für fünf Jahre bestellt?
-    **Antwort:** Nein, nicht mehr: Die Fassung bis 31. August 2023 sah fünf Jahre vor, die geltende nennt keine
-    Funktionsdauer (§ 32 FreiwG). -/
-theorem frage_fuenf_jahre :
+/-- **Frage:** Sie werden in den Freiwilligenrat bestellt. Gilt die Bestellung für fünf Jahre?
+    **Antwort:** Nein, seit dem 1. September 2023 nennt das Gesetz keine Dauer. Davor waren es fünf Jahre. -/
+theorem frage_fuenf_jahre_freiwilligenrat :
     funktionsdauerJahre ⟨2023, 8, 31⟩ = some 5 ∧ funktionsdauerJahre ⟨2026, 1, 1⟩ = none := by decide
 
 open FreiwG.Rat in
-/-- **Frage:** Ich habe meine Enthebung aus dem Freiwilligenrat beantragt. Muss mich die Ministerin oder der Minister
-    entheben?
-    **Antwort:** Ja: Auf Antrag des Mitglieds ist zu entheben, unabhängig davon, ob etwas vorgeworfen wird
-    (§ 32 Abs 5 Z 1 FreiwG). -/
+/-- **Frage:** Sie beantragen Ihre Enthebung aus dem Freiwilligenrat. Muss die zuständige Ministerin oder der Minister Sie entheben?
+    **Antwort:** Ja, auf Ihren eigenen Antrag sind Sie zu entheben. Ein Grund oder ein Vorwurf ist dafür nicht nötig. -/
 theorem frage_eigene_enthebung :
     ({ eigenerAntrag := true, antragDerStelle := false, vernachlaessigung := .nein,
        voraussetzungenWeg := .nein } : Enthebungsgruende).zuEntheben ⟨2026, 1, 1⟩ = some .ja := by decide
 
 open FreiwG.Fonds in
-/-- **Frage:** Darf der Anerkennungsfonds meinem Verein auf Antrag Geld geben, wenn das Projekt das Engagement
-    nachhaltig sichert?
-    **Antwort:** Ja, soweit es um die Schranken der §§ 36 und 38 FreiwG geht; einen Anspruch darauf gibt es nicht (§ 38
-    Abs 1), und die Richtlinien sind zusätzlich zu beachten. Annahmen: inländische juristische Person, gemeinnütziger
-    Zweck, Beitrag zum Engagement, Nachweisbindung. -/
+/-- **Frage:** Ihr Verein beantragt Geld aus dem Anerkennungsfonds für ein Projekt, das das freiwillige Engagement nachhaltig sichert.
+    Darf der Fonds es geben?
+    **Antwort:** Ja, wenn der Verein im Inland sitzt, gemeinnützige Zwecke verfolgt und die Verwendung nachweisen muss. Die
+    Richtlinien des Fonds gelten zusätzlich. Einen Anspruch auf das Geld haben Sie nicht. -/
 theorem frage_fonds_gewaehrung :
     ({ musterZuwendung with beitragZumEngagement := .ja }).gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .ja := by decide
 
 open FreiwG.Fonds in
-/-- **Frage:** Unser gefördertes Vorhaben verzögert sich ohne unser Verschulden. Fällt das unter den
-    Rückzahlungsvorbehalt des Fonds?
-    **Antwort:** Nein, eine unverschuldete Verspätung ist kein Grund nach § 39 Z 2 FreiwG; wird das Vorhaben gar nicht
-    durchgeführt, dagegen schon (Lesart, siehe Dateikopf). -/
+/-- **Frage:** Ihr Vorhaben wird vom Anerkennungsfonds gefördert und verzögert sich ohne Ihr Verschulden. Müssen Sie deshalb
+    zurückzahlen?
+    **Antwort:** Nein, eine unverschuldete Verspätung ist kein Grund dafür. Wird das Vorhaben gar nicht durchgeführt, ist es anders. -/
 theorem frage_verspaetet :
     { musterVorfall with verspaetet := true, verschuldenVerspaetung := .nein }.klauselGrund = .nein ∧
     { musterVorfall with nichtDurchgefuehrt := true }.klauselGrund = .ja := by decide
 
 open FreiwG.Fahrtkosten in
-/-- **Frage:** Ich habe als Teilnehmer des Sozialjahres das KlimaTicket bekommen und trotzdem eine Fahrkarte gekauft.
-    Muss der Bund sie mir ersetzen?
-    **Antwort:** Nein: Mit der bundesweiten Netzkarte gilt der Ersatz der Fahrtkosten als abgegolten (§ 13a Abs 3
-    FreiwG). -/
+/-- **Frage:** Sie machen ein Freiwilliges Sozialjahr, haben das KlimaTicket bekommen und trotzdem eine Fahrkarte gekauft. Muss der Bund
+    sie Ihnen ersetzen?
+    **Antwort:** Nein. Mit der bundesweiten Netzkarte gelten die Fahrtkosten als abgegolten. -/
 theorem frage_karte_und_fahrschein :
     bar ⟨2026, 3, 2⟩ true musterFahrt = some .nein := by decide
 
 open FreiwG.Fahrtkosten in
-/-- **Frage:** Ich war während des Sozialjahres krank. Verliere ich den Fahrtkostenersatz?
-    **Antwort:** Nein, die Krankheit berührt den Anspruch nicht (§ 13a Abs 5 FreiwG). Annahme: die übrigen
-    Voraussetzungen liegen vor. -/
+/-- **Frage:** Sie waren während Ihres Freiwilligen Sozialjahres krank. Verlieren Sie den Ersatz der Fahrtkosten?
+    **Antwort:** Nein, eine Krankheit ändert am Anspruch nichts. Die übrigen Voraussetzungen müssen vorliegen. -/
 theorem frage_krank :
     voraussetzungen ⟨2026, 3, 2⟩ { musterFahrt with krankOderFreigestellt := true } = some .ja := by decide
 
 open FreiwG.Geltung in
-/-- **Frage:** Galt die Regel, dass ein Friedensdienst bei einem Notstand im Inland fortgesetzt wird, auch im März
-    2023?
-    **Antwort:** Ja: Die Novelle 2023 setzte § 27 Z 2 rückwirkend ab 1. Jänner 2023 in Kraft (§ 46 Abs 15 FreiwG),
-    nachdem die Regel Ende 2022 ausgelaufen war. -/
+/-- **Frage:** Sie leisten einen Friedensdienst und im Inland tritt ein Notstand ein. Galt im März 2023 die Regel, dass Ihr Dienst
+    fortgesetzt wird?
+    **Antwort:** Ja. Die Regel war Ende 2022 ausgelaufen. Die Novelle 2023 setzte sie rückwirkend ab dem 1. Jänner 2023 in Kraft. -/
 theorem frage_notstand_2023 : notstandsregelGilt ⟨2023, 3, 15⟩ = true := by decide
 
 end AustrianLawLean.Fragen.Freiwilligenorganisation

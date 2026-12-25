@@ -76,6 +76,7 @@ Wohnbauförderungsgesetz Wohnbeihilfe‘ bei `Justiz` und `Vwgh`: keine Treffer.
 * @nicht-modelliert 10000366/p23/abs5: Einkommensbegriff (Unterhalt, Waisenrenten im angemessenen Ausmaß); die Einkommen sind Eingaben.
 * @nicht-modelliert 10000366/p24/abs2: Festlegung des zumutbaren Aufwands durch Verordnung; er ist eine Eingabe.
 * @nicht-modelliert 10000366/p24/abs3: Ober- und Untergrenze durch Verordnung.
+* **Annahme:** Der eingegebene Wohnungsaufwand ist schon auf das angemessene Ausmaß der Nutzfläche (§ 24 Abs 1) beschränkt.
 * @nicht-modelliert 10000366/p27/abs3: Überwachung der Mittelverwendung, ohne eigene Rechtsfolge.
 * Schüler, Personen in Berufsausbildung, Präsenz- und Zivildienstleistende: Die Sonderregelung steht in der Verordnung; das Modell gibt dafür
   `offen` (Lesart).
@@ -84,7 +85,7 @@ Wohnbauförderungsgesetz Wohnbeihilfe‘ bei `Justiz` und `Vwgh`: keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 23 bis 25, 27 Abs 1 und 2 Oö. WBFG 1993 | `gewaehrungMoeglich`, `wohnbeihilfe`, `aenderung_pflicht_seit_2021`
+-- Modultabelle: §§ 23 bis 25, 27 Abs 1 und 2 Oö. WBFG 1993 | `aenderung_pflicht_seit_2021`, `ohne_einkommen_unzulaessig`, `hoehe_nie_ueber_anrechenbar`
 
 namespace AustrianLawLean.OoeWBFG.Beihilfe
 
@@ -167,7 +168,8 @@ inductive Personenkreis where
   | ausgleichszulageOderPensionsbonus
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 1, 3a und 3b: die Wohnbeihilfe in Cent je Monat (Rat, weil die Halbierung ganze Cent verlassen kann; die Rundung regelt das Gesetz
+/-- § 24 Abs 1, 3a und 3b: die Wohnbeihilfe in Cent je Monat. `aufwandCent` ist der anrechenbare Wohnungsaufwand, schon auf das angemessene
+    Ausmaß der Nutzfläche (§ 24 Abs 1) beschränkt (Annahme, das Modell prüft die Nutzfläche nicht). (Rat, weil die Halbierung ganze Cent verlassen kann; die Rundung regelt das Gesetz
     nicht). `none` vor dem 8. September 2021.
     **Lesart:** Die Halbierung gilt nach dem Wortlaut des Abs 3a für alle Studierenden ohne Studienbeihilfe; § 23 Abs 4 nennt Abs 3a nur als
     Sonderregel für Studierende ohne ausreichendes Einkommen, was auch enger verstanden werden kann.
@@ -196,11 +198,13 @@ inductive Aenderungsfolge where
   deriving DecidableEq, Repr
 
 /-- § 25 Abs 1. `voraussetzungenFehlen`: die Voraussetzungen der §§ 23 und 24 liegen nicht vor; `erheblichGeaendert`: sie haben sich erheblich
-    geändert. Ab 8. September 2021 Pflicht bei jedem der beiden, davor (ab 2003) Befugnis nur bei erheblicher Änderung. `none` davor.
+    geändert. Ab 8. September 2021 Pflicht bei jedem der beiden, davor (ab 2003) Befugnis nur bei erheblicher Änderung. `none` vor 2003 und,
+    in der früheren Fassung, wenn die Voraussetzungen fehlen, ohne dass sich etwas erheblich geändert hat: Dazu sagt der Satz nichts.
     @key p25/abs1 -/
 def aenderung (stichtag : Datum) (voraussetzungenFehlen erheblichGeaendert : Bool) : Option Aenderungsfolge :=
   if Datum.lt stichtag fassung25Alt then none
-  else if Datum.lt stichtag fassung2021 then some (if erheblichGeaendert then .befugnis else .keine)
+  else if Datum.lt stichtag fassung2021 then
+    (if erheblichGeaendert then some .befugnis else if voraussetzungenFehlen then none else some .keine)
   else some (if voraussetzungenFehlen || erheblichGeaendert then .pflicht else .keine)
 
 /-- Ist eine Handlung am Tag `handlung` innerhalb von `monate` Monaten ab `beginn` gesetzt? Zwischen dem rechnerischen und dem nach der
@@ -317,7 +321,8 @@ example : dauerZulaessig 12 = true ∧ dauerZulaessig 13 = false := by decide
 
 /-- Seit 2021 reicht das Fehlen einer Voraussetzung für die Pflicht, davor war nur die erhebliche Änderung eine Befugnis. -/
 theorem aenderung_pflicht_seit_2021 :
-    aenderung ⟨2021, 9, 8⟩ true false = some .pflicht ∧ aenderung ⟨2021, 9, 7⟩ true false = some .keine
+    aenderung ⟨2021, 9, 8⟩ true false = some .pflicht ∧ aenderung ⟨2021, 9, 7⟩ true false = none
+    ∧ aenderung ⟨2021, 9, 7⟩ false false = some .keine
     ∧ aenderung ⟨2021, 9, 7⟩ false true = some .befugnis ∧ aenderung ⟨2026, 3, 2⟩ false true = some .pflicht
     ∧ aenderung ⟨2026, 3, 2⟩ false false = some .keine ∧ aenderung ⟨2002, 12, 31⟩ true true = none := by decide
 
@@ -349,5 +354,9 @@ example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sanierungUeberDrei true
 example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sonstiges false false .ja = some .nein := by decide
 example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sonstiges true false .ja = some .offen := by decide
 example : baubeginnVorAnnahmeZulaessig ⟨2017, 12, 31⟩ .sanierungBisDrei false false .nein = none := by decide
+
+/-! Grenztage der Fassungen. -/
+
+example : aenderung ⟨2002, 12, 31⟩ false true = none ∧ aenderung fassung25Alt false true = some .befugnis := by decide
 
 end AustrianLawLean.OoeWBFG.Beihilfe

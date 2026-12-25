@@ -54,7 +54,8 @@ das RIS den 1. 8. 1984 an, ihr Wortlaut wurde aber später geändert (Anl. 1, Ü
 * § 1 Abs 4 und 5 (Erzeugungsort, Hauptbetriebsstätte), § 2 Abs 3 (Betriebsflächen), Abs 4 (Bestätigung der Gemeinde).
 * § 3 Abs 1 (Ausschließungsgründe nach § 13 GewO 1994, Wertung), Abs 3 (Verständigungen).
 * § 5 Abs 4 (Namenstafel und Bezeichnung), § 6a (Verweisungen), § 7 (Inkrafttreten).
-* Die Strafen unbefugter Ausübung des Gastgewerbes nach der Gewerbeordnung.
+* Die Strafen unbefugter Ausübung des Gastgewerbes nach der Gewerbeordnung und das Verhältnis der Buschenschank zur Gewerbeordnung 1994
+  (§ 111 Abs 2 Z 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -152,13 +153,14 @@ def speiseZulaessig (stichtag : Datum) (s : SpeiseArt) : Option Bool :=
   | .warm => abFassung ⟨2020, 8, 1⟩ stichtag false
 
 /-- § 4 Abs 2: Muss der landwirtschaftliche Produzent gut sichtbar ausgewiesen werden? Bei zugekauften heimischen kalten
-    Speisen ja. -/
+    Speisen ja. Zu einer Süßspeise, die nicht regionsspezifisch bäuerlich ist, sagt § 4 nichts (`none`, wie
+    `speiseZulaessig`). -/
 def produzentAuszuweisen (stichtag : Datum) (s : SpeiseArt) : Option Bool :=
-  abFassung ⟨2020, 8, 1⟩ stichtag
-    (match s with
-     | .kalteSpeise .regionalerProduzent true => true
-     | .suessspeise .regionalerProduzent true true => true
-     | _ => false)
+  match s with
+  | .suessspeise _ _ false => none
+  | .kalteSpeise .regionalerProduzent true => abFassung ⟨2020, 8, 1⟩ stichtag true
+  | .suessspeise .regionalerProduzent true true => abFassung ⟨2020, 8, 1⟩ stichtag true
+  | _ => abFassung ⟨2020, 8, 1⟩ stichtag false
 
 /-! ## Arbeitskräfte und Unterhaltung (§ 5 Abs 2 und 3) -/
 
@@ -220,8 +222,9 @@ def geldstrafeZulaessig (tattag : Datum) (t : Tatbestand) (cent : Nat) : Option 
 /-- § 6 Abs 2: Die Untersagung ist geboten, wenn eine rechtskräftige Verwaltungsstrafe (nach Abs 1 oder wegen
     unbefugten Gastgewerbes) vorliegt und Umstände eine Wiederholungsgefahr erkennen lassen. Eine Höchstdauer nennt das
     Gesetz nicht. -/
-def untersagungNachStrafeGeboten (rechtskraeftig : Bool) (wiederholungsgefahr : Wertung := .offen) : Wertung :=
-  Wertung.und (Wertung.ofBool rechtskraeftig) wiederholungsgefahr
+def untersagungNachStrafeGeboten (stichtag : Datum) (rechtskraeftig : Bool) (wiederholungsgefahr : Wertung := .offen) :
+    Option Wertung :=
+  abFassung ⟨2020, 8, 1⟩ stichtag (Wertung.und (Wertung.ofBool rechtskraeftig) wiederholungsgefahr)
 
 /-! ## Sätze und Beispiele -/
 
@@ -237,7 +240,7 @@ theorem zukauf_grenze : zukaufEigeneFechsung ⟨2026, 9, 1⟩ .trauben 500 500 =
 
 /-- § 2 Abs 2: Vollständig ist die Anmeldung genau dann, wenn alle Angaben da sind und bei fremder Liegenschaft der
     Nachweis der Nutzungsberechtigung. Ausgewiesen: entfaltet die Definition. -/
-theorem anmeldung_vollstaendig_gdw (a : Anmeldung) :
+theorem anmeldung_vollstaendig_gdw_ktn (a : Anmeldung) :
     anmeldungVollstaendig ⟨2026, 1, 1⟩ a = some true ↔
       a.nameUndWohnort = true ∧ a.erzeugungsort = true ∧ (a.pacht = true → a.nutzungsnachweis = true) ∧
       a.fechsungUndZukauf = true ∧ a.ausschankmenge = true ∧ a.raeume = true ∧ a.ausschankzeit = true ∧
@@ -253,7 +256,7 @@ example : anmeldungVollstaendig ⟨2026, 1, 1⟩ ⟨true, true, false, false, tr
     anmeldungVollstaendig ⟨2020, 1, 1⟩ ⟨true, true, false, false, true, true, true, true, true⟩ = none := by decide
 
 /-- § 3 Abs 4 und 5: 200 Tage sind nicht untersagbar, 201 schon. -/
-theorem aenderung_grenze : aenderungUntersagbar ⟨2026, 5, 1⟩ 200 = some false ∧
+theorem aenderung_grenze_ktn : aenderungUntersagbar ⟨2026, 5, 1⟩ 200 = some false ∧
     aenderungUntersagbar ⟨2026, 5, 1⟩ 201 = some true := by decide
 
 /-- § 3 Abs 5: Meldung am Montag, 1. Juni 2026, zwei Wochen: Ende Montag, 15. Juni. Am 15. noch nicht abgelaufen, am 16.
@@ -265,7 +268,7 @@ theorem aenderung_nach_zwei_wochen :
     aenderungZurKenntnis ⟨2021, 8, 1⟩ ⟨2021, 8, 30⟩ false = none := by decide +kernel
 
 /-- § 4: Warme Speisen nie; Ware aus dem Handel nur als Beilage. -/
-theorem speise_grenzen : speiseZulaessig ⟨2026, 1, 1⟩ .warm = some false ∧
+theorem speise_grenzen_ktn : speiseZulaessig ⟨2026, 1, 1⟩ .warm = some false ∧
     speiseZulaessig ⟨2026, 1, 1⟩ .beilage = some true ∧
     speiseZulaessig ⟨2026, 1, 1⟩ (.kalteSpeise .selbstErzeugt true) = some true ∧
     speiseZulaessig ⟨2026, 1, 1⟩ (.kalteSpeise .regionalerProduzent true) = some true ∧
@@ -277,7 +280,9 @@ theorem speise_grenzen : speiseZulaessig ⟨2026, 1, 1⟩ .warm = some false ∧
     speiseZulaessig ⟨2026, 1, 1⟩ (.suessspeise .selbstErzeugt true false) = none ∧
     produzentAuszuweisen ⟨2026, 1, 1⟩ (.suessspeise .regionalerProduzent true true) = some true ∧
     produzentAuszuweisen ⟨2026, 1, 1⟩ (.kalteSpeise .regionalerProduzent true) = some true ∧
-    produzentAuszuweisen ⟨2026, 1, 1⟩ (.kalteSpeise .selbstErzeugt true) = some false := by decide
+    produzentAuszuweisen ⟨2026, 1, 1⟩ (.kalteSpeise .selbstErzeugt true) = some false ∧
+    produzentAuszuweisen ⟨2026, 1, 1⟩ (.suessspeise .regionalerProduzent true false) = none ∧
+    produzentAuszuweisen ⟨2020, 7, 31⟩ (.kalteSpeise .regionalerProduzent true) = none := by decide
 
 /-- § 5 Abs 2 und 3: Pflichtpraktikum ja, fremde Arbeitskraft nein; Spiele, Automaten und Tanz verboten. -/
 theorem arbeitskraefte : arbeitskraftZulaessig ⟨2026, 1, 1⟩ .pflichtpraktikum = some true ∧
@@ -288,10 +293,23 @@ theorem arbeitskraefte : arbeitskraftZulaessig ⟨2026, 1, 1⟩ .pflichtpraktiku
     angebotVerboten ⟨2026, 1, 1⟩ .anderes = none ∧ angebotVerboten ⟨2021, 8, 9⟩ .tanz = none := by decide
 
 /-- § 6: 2 180 Euro zulässig, 2 180,01 nicht; Untersagung nur bei Rechtskraft und Wiederholungsgefahr. -/
-theorem strafe_grenze : geldstrafeZulaessig ⟨2026, 1, 1⟩ .ohneAnmeldung 218000 = some true ∧
+theorem strafe_grenze_ktn : geldstrafeZulaessig ⟨2026, 1, 1⟩ .ohneAnmeldung 218000 = some true ∧
     geldstrafeZulaessig ⟨2026, 1, 1⟩ .paragraphFuenf 218001 = some false ∧ geldstrafeZulaessig ⟨2020, 7, 31⟩ .trotzUntersagung 100 = none ∧
     geldstrafeZulaessig ⟨2026, 1, 1⟩ .anderes 1 = none ∧
-    untersagungNachStrafeGeboten false .ja = .nein ∧ untersagungNachStrafeGeboten true .ja = .ja ∧
-    untersagungNachStrafeGeboten true .offen = .offen := by decide
+    untersagungNachStrafeGeboten ⟨2026, 1, 1⟩ false .ja = some .nein ∧
+    untersagungNachStrafeGeboten ⟨2026, 1, 1⟩ true .ja = some .ja ∧
+    untersagungNachStrafeGeboten ⟨2026, 1, 1⟩ true .offen = some .offen ∧
+    untersagungNachStrafeGeboten ⟨2020, 7, 31⟩ true .ja = none := by decide
+
+/-! Grenztage der Fassungen. -/
+
+example : produzentAuszuweisen ⟨2020, 7, 31⟩ (.kalteSpeise .regionalerProduzent true) = none ∧
+    produzentAuszuweisen ⟨2020, 8, 1⟩ (.kalteSpeise .regionalerProduzent true) = some true ∧
+    produzentAuszuweisen ⟨2020, 7, 31⟩ (.suessspeise .regionalerProduzent true true) = none ∧
+    produzentAuszuweisen ⟨2020, 8, 1⟩ (.suessspeise .regionalerProduzent true true) = some true ∧
+    produzentAuszuweisen ⟨2020, 7, 31⟩ .warm = none ∧
+    produzentAuszuweisen ⟨2020, 8, 1⟩ .warm = some false ∧
+    untersagungNachStrafeGeboten ⟨2020, 7, 31⟩ true .ja = none ∧
+    untersagungNachStrafeGeboten ⟨2020, 8, 1⟩ true .ja = some .ja := by decide
 
 end AustrianLawLean.KtnBuG

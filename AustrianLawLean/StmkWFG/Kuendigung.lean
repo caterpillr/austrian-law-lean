@@ -5,7 +5,8 @@ import AustrianLawLean.TirWFG.Kuendigung
 
 Fassung: RIS, Landesrecht Steiermark, Wohnbauförderungsgesetz 1993 (Gesetzesnummer `20000948`), abgefragt am 25. Dezember 2026. § 13 in der
 Fassung ab 1. Jänner 1999 (`LST40014114`), § 14 ab 1. Jänner 1999 (`LST40014115`), § 47 ab 1. September 2016 (`LST40020312`), § 55 ab
-1. September 2016 (`LST40020314`).
+1. September 2016 (`LST40020314`). § 2 Z 12 lit d, auf den § 13 Abs 3 Z 3 verweist: geltend `LST40034350` (ab 1. September 2025), frühere
+Fassungen `LST40014102` (ab 1. März 2011), `LST40018079`, `LST40023303` und `LST40032909`; die lit d lautet in allen fünf gleich.
 
 Zitate (wörtlich, RIS, CC BY 4.0):
 * **§ 13 Abs 1** (`LST40014114`): „Im Darlehensvertrag ist vorzusehen, daß das Förderungsdarlehen unter Einhaltung einer Kündigungsfrist von
@@ -22,6 +23,10 @@ Zitate (wörtlich, RIS, CC BY 4.0):
 * **§ 13 Abs 3 Z 3:** „bei Mietwohnungen kann die Kündigung des Förderungsdarlehens nur ausgesprochen werden, wenn sie dem Förderungswerber
   schriftlich angedroht wurde und innerhalb von sechs Monaten ab Androhung weder der Mieter das Recht an der bisherigen Wohnung aufgegeben hat,
   noch der Förderungswerber das Mietverhältnis über die geförderte Wohnung aufgekündigt hat;“
+* **§ 2 Z 12 lit d** (`LST40034350`): „die sich verpflichtet, ihre Rechte an einer bisher zur Befriedigung ihres dringenden Wohnbedürfnisses
+  regelmäßig verwendeten Wohnung binnen sechs Monaten nach Bezug der geförderten Wohnung aufzugeben. Ausnahmen sind mit Zustimmung des Landes
+  nur dann zulässig, wenn sie die bisherige Wohnung aus beruflichen Gründen für sich selbst dringend benötigt oder wenn Verwandte in gerader
+  Linie diese Wohnung zur Befriedigung ihres dringenden Wohnbedürfnisses regelmäßig verwenden“
 * **§ 13 Abs 3 Z 4:** „der Förderungswerber nicht innerhalb von sechs Monaten nach Vorliegen aller gesetzlichen und vertraglichen
   Voraussetzungen die zur Einverleibung des Eigentums erforderlichen Anträge stellt und die hiefür notwendigen Urkunden errichtet;“
 * **§ 13 Abs 3 Z 5:** „Wohnungen oder Geschäftsräume nicht innerhalb von sechs Monaten nach Erteilung der baubehördlichen Benützungsbewilligung
@@ -47,7 +52,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 §§ 13 und 14 gelten in der zitierten Fassung ab 1. Jänner 1999, § 47 ab 1. September 2016. Jede Funktion mit einem Bezugstag gibt davor keine
 Antwort; frühere Fassungen der §§ 13 und 14 sind nicht gelesen. § 47 Abs 5 und 8 lauteten in der Fassung davor (`LST40014149`, abgerufen mit
-Stand 31. August 2016) gleich; das Modell rechnet sie trotzdem erst ab dem 1. September 2016.
+Stand 31. August 2016) gleich; das Modell rechnet sie trotzdem erst ab dem 1. September 2016. § 2 Z 12 lit d ist im RIS erst ab dem
+1. März 2011 gespeichert: Für einen Bezug davor gibt das Modell bei der Vorwohnung keine Antwort.
 
 **Altförderungen** (§ 55 Abs 4): Für Förderungen nach den Wohnbauförderungsgesetzen 1954, 1968 und 1984, dem Gesetz von 1989 (1990 bis 1992),
 dem Wohnbauförderungsfonds, dem Landeswohnbauförderungsgesetz 1986 oder sonst aus Landesmitteln ordnet § 55 Abs 4 von den Bestimmungen dieses
@@ -105,7 +111,7 @@ Die genannten Sätze folgen unmittelbar aus den Definitionen (ausgewiesen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 14 Abs 4, 47 Abs 5 und 8, 55 Abs 4 Stmk WFG 1993 | `kuendigung`, `auflagen_ohne_mahnung`, `zinsen_nach_kuendigung_ohne_abstand`
+-- Modultabelle: §§ 13, 14 Abs 4, 47 Abs 5 und 8, 55 Abs 4 Stmk WFG 1993 | `auflagen_ohne_mahnung`, `zinsen_nach_kuendigung_ohne_abstand`, `widerruf_ist_befugnis`
 
 namespace AustrianLawLean.StmkWFG.Kuendigung
 
@@ -127,6 +133,9 @@ def fassung13 : Datum := ⟨1999, 1, 1⟩
 
 /-- Beginn der zitierten Fassung des § 47 (`LST40020312`). -/
 def fassung47 : Datum := ⟨2016, 9, 1⟩
+
+/-- Beginn der ältesten gelesenen Fassung des § 2 Z 12 lit d (`LST40014102`). -/
+def fassungZ12 : Datum := ⟨2011, 3, 1⟩
 
 /-- Die Gründe des § 13 Abs 1 und 3, je mit den Tatsachen des Wortlauts. -/
 inductive Grund where
@@ -193,8 +202,13 @@ inductive Ergebnis where
   | altesRecht
   deriving DecidableEq, Repr
 
+/-- Ist der Grund an die nicht gelesene Zeit vor `fassungZ12` geknüpft? Nur die Vorwohnung verweist auf § 2 Z 12 lit d. -/
+def vorZ12 : Grund → Bool
+  | .vorwohnung _ bezug .. => Datum.lt bezug fassungZ12
+  | _ => false
+
 /-- § 13 Abs 1 und 3 (Förderungsdarlehen zur Errichtung, nach § 27 Abs 2 auch Sanierung) samt dem Absehen nach Abs 2 (nur für Z 1; `interessenGefaehrdet`: schutzwürdige Interessen von Wohnungsinhabern würden
-    gefährdet). `none` vor dem 1. Jänner 1999.
+    gefährdet). `none` vor dem 1. Jänner 1999 und bei einer Vorwohnung mit Bezug vor dem 1. März 2011.
     @key p13/abs1
     @key p13/abs2
     @key p13/abs3
@@ -204,6 +218,7 @@ def kuendigung (k : Fristkalender) (recht : Recht) (stichtag : Datum) (g : Grund
   else match recht with
   | .frueher => some .altesRecht
   | .dieses =>
+      if vorZ12 g then none else
       match tatbestand k stichtag g with
       | .kuendigen =>
           match g with
@@ -260,7 +275,7 @@ def zuschussEinzustellen (k : Fristkalender) (recht : Recht) (stichtag : Datum) 
   if Datum.lt stichtag fassung13 then none
   else match recht with
   | .frueher => none
-  | .dieses => some (match tatbestand k stichtag g with
+  | .dieses => if vorZ12 g then none else some (match tatbestand k stichtag g with
       | .kuendigen =>
           match g with
           | .zahlung .. => (match interessenGefaehrdet with | .nein => .ja | _ => .offen)
@@ -268,29 +283,31 @@ def zuschussEinzustellen (k : Fristkalender) (recht : Recht) (stichtag : Datum) 
       | .offen => .offen
       | _ => .nein)
 
-/-- § 47 Abs 5: Widerruf der Zusicherung vor der Zuzählung: eine Befugnis („kann“), keine Pflicht. `ja`: das Land darf widerrufen.
+/-- § 47 Abs 5: Widerruf der Zusicherung vor der Zuzählung: eine Befugnis („kann“), keine Pflicht. `some true`: das Land darf nach Abs 5
+    widerrufen. Sonst `none`: Abs 5 sagt zum Widerruf nach der Zuzählung oder bei erfüllten Voraussetzungen nichts.
     @key p47/abs5 -/
 def widerrufMoeglich (stichtag : Datum) (vorZuzaehlung alleVoraussetzungenErfuellt : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung47 then none else some (vorZuzaehlung && !alleVoraussetzungenErfuellt)
+  if Datum.lt stichtag fassung47 || !vorZuzaehlung || alleVoraussetzungenErfuellt then none else some true
 
-/-- § 47 Abs 8: Bei widmungswidriger Verwendung sind Förderungen zurückzuzahlen (auch die früheren, § 55 Abs 4).
+/-- § 47 Abs 8: Bei widmungswidriger Verwendung sind Förderungen zurückzuzahlen (auch die früheren, § 55 Abs 4). Ohne widmungswidrige
+    Verwendung `none`: Andere Bestimmungen ordnen eine Rückzahlung an (etwa § 14 Abs 4).
     @key p47/abs8/satz1 -/
 def rueckzahlungPflicht (stichtag : Datum) (widmungswidrig : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung47 then none else some widmungswidrig
+  if Datum.lt stichtag fassung47 || !widmungswidrig then none else some true
 
 /-! ## Sätze -/
 
 /-- Z 2 bis 6 brauchen keine Mahnung: Die Auflagen allein führen zur Kündigungspflicht. -/
 theorem auflagen_ohne_mahnung (k : Fristkalender) (s : Datum) (i : Wertung) (h : Datum.lt s fassung13 = false) :
     kuendigung k .dieses s .auflagen i = some (.folge .kuendigen) := by
-  simp [kuendigung, h, tatbestand]
+  simp [kuendigung, h, tatbestand, vorZ12]
 
 example : kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ .auflagen .nein = some (.folge .kuendigen) := by decide
 
 /-- Z 1 braucht die schriftliche Mahnung: ohne sie kein Grund, auch bei offenen Beträgen. -/
 theorem zahlung_ohne_mahnung (k : Fristkalender) (s : Datum) (t i : Wertung) (fr o : Bool) (h : Datum.lt s fassung13 = false) :
     kuendigung k .dieses s (.zahlung false fr o t) i = some (.folge .keinGrund) := by
-  cases t <;> simp [kuendigung, h, tatbestand, ausWertung, Wertung.und, Wertung.nicht, Wertung.ofBool]
+  cases t <;> simp [kuendigung, h, vorZ12, tatbestand, ausWertung, Wertung.und, Wertung.nicht, Wertung.ofBool]
 
 /-- Die Zahlungsverweigerung führt bei nicht gefährdeten Interessen zur Kündigung, bei gefährdeten darf abgesehen werden. -/
 example : kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ (.zahlung true true true .nein) .nein = some (.folge .kuendigen) := by decide
@@ -322,9 +339,9 @@ example : zinsenNachKuendigungBp ⟨1998, 1, 1⟩ 153 .nein = none := by decide
 
 /-- Eine Mietwohnung: ohne schriftliche Androhung kein Grund, auch wenn die sechs Monate ab Bezug lange vorbei sind. -/
 theorem vorwohnung_miete_ohne_androhung (k : Fristkalender) (s bezug : Datum) (a : Wertung) (aufg gek : Option Datum) (i : Wertung)
-    (h : Datum.lt s fassung13 = false) :
+    (h : Datum.lt s fassung13 = false) (hb : Datum.lt bezug fassungZ12 = false) :
     kuendigung k .dieses s (.vorwohnung true bezug a none aufg gek) i = some (.folge .keinGrund) := by
-  simp [kuendigung, h, tatbestand]
+  simp [kuendigung, h, vorZ12, hb, tatbestand]
 
 /-- Eigentümer: sechs Monate nach Bezug am 1. März 2025 sind am 2. März 2026 vorbei; am 1. September 2025 (letzter Tag) noch nicht. -/
 example : kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ (.vorwohnung false ⟨2025, 3, 1⟩ .nein none none none) .nein
@@ -378,12 +395,23 @@ example : faelligstellungBeiKonkurs .frueher ⟨2026, 3, 2⟩ true .nein = none 
 
 /-- „Kann“: Die Funktion sagt nur, ob widerrufen werden darf. -/
 theorem widerruf_ist_befugnis (s : Datum) (h : Datum.lt s fassung47 = false) :
-    widerrufMoeglich s true false = some true ∧ widerrufMoeglich s false false = some false
-    ∧ widerrufMoeglich s true true = some false := by
+    widerrufMoeglich s true false = some true ∧ widerrufMoeglich s false false = none
+    ∧ widerrufMoeglich s true true = none := by
   simp [widerrufMoeglich, h]
 
 example : widerrufMoeglich ⟨2016, 8, 31⟩ true false = none := by decide
-example : rueckzahlungPflicht ⟨2026, 3, 2⟩ true = some true ∧ rueckzahlungPflicht ⟨2026, 3, 2⟩ false = some false
+example : kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ (.vorwohnung false ⟨2011, 2, 28⟩ .nein none none none) .nein = none
+    ∧ zuschussEinzustellen kalender2026 .dieses ⟨2026, 3, 2⟩ (.vorwohnung false ⟨2011, 2, 28⟩ .nein none none none) .nein = none
+    ∧ kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ (.vorwohnung false ⟨2011, 3, 1⟩ .nein none none none) .nein
+      = some (.folge .kuendigen) := by decide
+
+example : rueckzahlungPflicht ⟨2026, 3, 2⟩ true = some true ∧ rueckzahlungPflicht ⟨2026, 3, 2⟩ false = none
     ∧ rueckzahlungPflicht ⟨2016, 8, 31⟩ true = none := by decide
+
+/-! Grenztage der Fassungen. -/
+
+example : rueckzahlungPflicht fassung47 true = some true := by decide
+
+example (k : Fristkalender) : zuschussEinzustellen k .dieses fassung13 .auflagen .offen = some .ja := by rfl
 
 end AustrianLawLean.StmkWFG.Kuendigung

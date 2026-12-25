@@ -61,6 +61,7 @@ Fassung LGBl. Nr. 6/2019 „mit dem der Kundmachung folgenden Tag“ in Kraft tr
   Eingabe).
 * § 6 Abs 2 (Ausnahmen der Gemeinde) und § 9 (Untersagung, siehe `BgldBuG.Ausschank`).
 * § 11 (Schlussbestimmungen) außer dem Inkrafttreten.
+* Das Verhältnis der Buschenschank zur Gewerbeordnung 1994 (§ 111 Abs 2 Z 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -103,9 +104,10 @@ def zukaufHoechstmengeKg (stichtag : Datum) (elementarereignis : Bool) (ausfallK
 /-! ## Ort und gemietete Räume (§ 3 Abs 3, § 4 Abs 2) -/
 
 /-- § 3 Abs 3: Der Buschenschank darf in der Gemeinde der Erzeugungsstätte, der Haupt- oder der Nebenbetriebsstätte
-    ausgeübt werden. -/
-def gemeindeZulaessig (stichtag : Datum) (erzeugung haupt neben : Bool) : Option Bool :=
-  abFassung ⟨2019, 2, 1⟩ stichtag (erzeugung || haupt || neben)
+    ausgeübt werden. Zu anderen Gemeinden sagt der Satz nichts (‚darf … sowohl … als auch‘), und auch § 1 nennt keinen
+    Ort: dort `offen`. -/
+def gemeindeZulaessig (stichtag : Datum) (erzeugung haupt neben : Bool) : Option Wertung :=
+  abFassung ⟨2019, 2, 1⟩ stichtag (if erzeugung || haupt || neben then .ja else .offen)
 
 /-- Gründe des § 4 Abs 2 für gemietete Räume. -/
 structure MietraumLage where
@@ -224,12 +226,14 @@ def geldstrafeZulaessig (tattag : Datum) (paragraph cent : Nat) : Option Bool :=
 /-- § 10 Abs 2: Die Bezirksverwaltungsbehörde hat zu untersagen, wenn eine Bestrafung nach Abs 1 oder wegen unbefugten
     Gastgewerbes vorliegt und Wiederholungsgefahr zu erkennen ist. Ohne Bestrafung ist die Antwort `nein` (nach diesem
     Absatz; § 9 Abs 2 bleibt unberührt). -/
-def untersagungNachStrafeGeboten (bestraft : Bool) (wiederholungsgefahr : Wertung := .offen) : Wertung :=
-  Wertung.und (Wertung.ofBool bestraft) wiederholungsgefahr
+def untersagungNachStrafeGeboten (stichtag : Datum) (bestraft : Bool) (wiederholungsgefahr : Wertung := .offen) :
+    Option Wertung :=
+  abFassung ⟨2002, 1, 1⟩ stichtag (Wertung.und (Wertung.ofBool bestraft) wiederholungsgefahr)
 
 /-- § 10 Abs 2 dritter Satz: Ein kalendermäßig bemessener Untersagungszeitraum darf zwei Jahre (24 Monate) nicht
     übersteigen. -/
-def untersagungsdauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 24)
+def untersagungsdauerZulaessig (stichtag : Datum) (monate : Nat) : Option Bool :=
+  abFassung ⟨2002, 1, 1⟩ stichtag (decide (monate ≤ 24))
 
 /-! ## Sätze und Beispiele -/
 
@@ -249,7 +253,7 @@ example : zukaufHoechstmengeKg ⟨2026, 9, 1⟩ true 3000 100 = some 2000 ∧
     zukaufHoechstmengeKg ⟨2019, 1, 31⟩ true 1500 100 = none := by decide
 
 /-- § 2 Abs 3: 10 000 m reichen, 10 001 m nicht; Grundstücke außerhalb Österreichs zählen nicht. -/
-theorem herkunft_grenze : herkunftZulaessig ⟨2026, 6, 1⟩ ⟨false, true, true, 10000⟩ = some true ∧
+theorem herkunft_grenze_bgld : herkunftZulaessig ⟨2026, 6, 1⟩ ⟨false, true, true, 10000⟩ = some true ∧
     herkunftZulaessig ⟨2026, 6, 1⟩ ⟨false, true, true, 10001⟩ = some false ∧
     herkunftZulaessig ⟨2026, 6, 1⟩ ⟨false, false, true, 500⟩ = some false ∧
     herkunftZulaessig ⟨2026, 6, 1⟩ ⟨false, true, false, 500⟩ = some false ∧
@@ -263,8 +267,9 @@ theorem mietraum_grenze : mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, 
     mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨false, false, true, true, 200⟩ = some false ∧
     mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, false, true, false, 200⟩ = some false ∧
     mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, false, false, true, 200⟩ = some false ∧
-    gemeindeZulaessig ⟨2026, 6, 1⟩ false false true = some true ∧
-    gemeindeZulaessig ⟨2026, 6, 1⟩ false false false = some false := by decide
+    gemeindeZulaessig ⟨2026, 6, 1⟩ false false true = some .ja ∧
+    gemeindeZulaessig ⟨2026, 6, 1⟩ false false false = some .offen ∧
+    gemeindeZulaessig ⟨2019, 1, 31⟩ true true true = none := by decide
 
 /-- § 7 Abs 3: Eine warme Speise ist immer verboten, auch wenn sie herkömmlich wäre. -/
 theorem warm_verboten (a : Speiseart) (h w : Wertung) :
@@ -304,16 +309,28 @@ theorem aenderungsanzeige_feiertag :
     aenderungsanzeigeLetzterTag false ⟨2026, 6, 9⟩ = some ⟨2026, 6, 1⟩ := by decide +kernel
 
 /-- § 10: 360 Euro sind zulässig, 360,01 nicht; § 9 und § 11 sind keine Tatbestände des Abs 1; vor 2002 `none`. -/
-theorem strafe_grenze : geldstrafeZulaessig ⟨2026, 6, 1⟩ 7 36000 = some true ∧
+theorem strafe_grenze_bgld : geldstrafeZulaessig ⟨2026, 6, 1⟩ 7 36000 = some true ∧
     geldstrafeZulaessig ⟨2026, 6, 1⟩ 7 36001 = some false ∧
     geldstrafeZulaessig ⟨2026, 6, 1⟩ 2 1 = some true ∧ geldstrafeZulaessig ⟨2026, 6, 1⟩ 8 1 = some true ∧
     geldstrafeZulaessig ⟨2026, 6, 1⟩ 9 1 = none ∧ geldstrafeZulaessig ⟨2026, 6, 1⟩ 1 1 = none ∧
     geldstrafeZulaessig ⟨2001, 12, 31⟩ 7 100 = none := by decide
 
 /-- § 10 Abs 2: Ohne Bestrafung keine Untersagungspflicht, 24 Monate zulässig, 25 nicht. -/
-theorem untersagung_grenzen : untersagungNachStrafeGeboten false .ja = .nein ∧
-    untersagungNachStrafeGeboten true .ja = .ja ∧ untersagungNachStrafeGeboten true .offen = .offen ∧
-    untersagungNachStrafeGeboten true .nein = .nein ∧
-    untersagungsdauerZulaessig 24 = true ∧ untersagungsdauerZulaessig 25 = false := by decide
+theorem untersagung_grenzen_bgld : untersagungNachStrafeGeboten ⟨2026, 6, 1⟩ false .ja = some .nein ∧
+    untersagungNachStrafeGeboten ⟨2026, 6, 1⟩ true .ja = some .ja ∧
+    untersagungNachStrafeGeboten ⟨2026, 6, 1⟩ true .offen = some .offen ∧
+    untersagungNachStrafeGeboten ⟨2026, 6, 1⟩ true .nein = some .nein ∧
+    untersagungNachStrafeGeboten ⟨2001, 12, 31⟩ true .ja = none ∧
+    untersagungsdauerZulaessig ⟨2026, 6, 1⟩ 24 = some true ∧ untersagungsdauerZulaessig ⟨2026, 6, 1⟩ 25 = some false ∧
+    untersagungsdauerZulaessig ⟨2001, 12, 31⟩ 1 = none := by decide
+
+/-! Grenztage der Fassungen. -/
+
+example : gemeindeZulaessig ⟨2019, 1, 31⟩ true false false = none ∧
+    gemeindeZulaessig ⟨2019, 2, 1⟩ false true false = some .ja ∧
+    untersagungNachStrafeGeboten ⟨2001, 12, 31⟩ true .ja = none ∧
+    untersagungNachStrafeGeboten ⟨2002, 1, 1⟩ true .ja = some .ja ∧
+    untersagungsdauerZulaessig ⟨2001, 12, 31⟩ 24 = none ∧
+    untersagungsdauerZulaessig ⟨2002, 1, 1⟩ 24 = some true := by decide
 
 end AustrianLawLean.BgldBuG

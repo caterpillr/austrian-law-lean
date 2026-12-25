@@ -38,6 +38,26 @@
       "gesetzesnummer": "20000948",
       "land": "Steiermark",
       "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40034350",
+      "hash": "sha256:4b82f3d526abc71c19997ba7c86f3c96272f2dcea51d01fe4c29fc1cfcbddadb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LST40014102",
+        "LST40018079",
+        "LST40023303",
+        "LST40032909"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
       "nummer": "13",
       "dokumentnummer": "LST40014114",
       "hash": "sha256:c0d3ed87e6765f2d46df999e8b73ba7c63e61a1e417a38c5f5ab43a1754a4f64",

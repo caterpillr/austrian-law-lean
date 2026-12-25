@@ -20,94 +20,89 @@ namespace AustrianLawLean.Fragen.BuschenschankBetrieb
 /-! ## Burgenland -/
 
 open AustrianLawLean.BgldBuG in
-/-- **Frage:** Im Burgenland ist mir durch Hagel Wein im Umfang von 3 000 kg Trauben ausgefallen; ich bewirtschafte einen
-    Hektar Weingarten. Darf ich 3 000 kg Trauben zukaufen?
-    **Antwort:** Nein, höchstens 2 000 kg je Hektar (§ 3 Abs 2), auch wenn mehr ausgefallen ist. -/
+/-- **Frage:** Im Burgenland ist Ihnen durch Hagel Wein im Umfang von 3 000 kg Trauben ausgefallen. Sie bewirtschaften einen
+    Hektar Weingarten. Dürfen Sie 3 000 kg Trauben zukaufen?
+    **Antwort:** Nein, im Burgenland sind es höchstens 2 000 kg je Hektar, auch wenn mehr ausgefallen ist. -/
 theorem frage_bgld_zukauf : zukaufHoechstmengeKg ⟨2026, 9, 1⟩ true 3000 100 = some 2000 := by decide
 
 open AustrianLawLean.BgldBuG in
-/-- **Frage:** Ich will im Burgenland eine geänderte Ausschankzeit ab Montag, dem 15. Juni 2026, am Dienstag, dem
-    9. Juni, anzeigen. Reicht das?
-    **Antwort:** Offen. Die Frist sind fünf Werktage (§ 8 Abs 3), und ob der Samstag mitzählt, sagt das Gesetz nicht:
-    mit Samstag ja, ohne ihn nein. -/
+/-- **Frage:** Ab Montag, dem 15. Juni 2026, wollen Sie Ihre burgenländische Buschenschank zu anderen Zeiten öffnen. Sie
+    zeigen das am Dienstag, dem 9. Juni, an. Reicht das?
+    **Antwort:** Offen. Im Burgenland gilt eine Frist von fünf Werktagen. Ob der Samstag mitzählt, sagt das Gesetz nicht: Mit Samstag
+    reicht es, ohne ihn nicht. -/
 theorem frage_bgld_aenderung :
     aenderungsanzeigeRechtzeitig ⟨2026, 6, 15⟩ ⟨2026, 6, 9⟩ = some .offen := by decide +kernel
 
 /-! ## Kärnten -/
 
 open AustrianLawLean.KtnBuG in
-/-- **Frage:** Darf in einer Kärntner Buschenschank eine Schülerin einer landwirtschaftlichen Fachschule im
+/-- **Frage:** Sie führen eine Buschenschank in Kärnten. Darf eine Schülerin einer landwirtschaftlichen Fachschule im
     Pflichtpraktikum mitarbeiten?
-    **Antwort:** Ja, wenn das Praktikum im Lehrplan vorgesehen ist und im Betrieb des Berechtigten absolviert wird
-    (§ 5 Abs 2). -/
+    **Antwort:** Ja. In Kärnten ist das erlaubt, wenn das Praktikum im Lehrplan steht und in Ihrem Betrieb absolviert wird. -/
 theorem frage_ktn_praktikum : arbeitskraftZulaessig ⟨2026, 7, 1⟩ .pflichtpraktikum = some true := by decide
 
 open AustrianLawLean.KtnBuG in
-/-- **Frage:** Darf ich in Kärnten Würstel heiß servieren?
-    **Antwort:** Nein, warme Speisen sind ausgeschlossen (§ 4 Abs 1). -/
+/-- **Frage:** Dürfen Sie in einer Kärntner Buschenschank heiße Würstel servieren?
+    **Antwort:** Nein, in Kärnten sind alle warmen Speisen ausgeschlossen. -/
 theorem frage_ktn_warm : speiseZulaessig ⟨2026, 7, 1⟩ .warm = some false := by decide
 
 /-! ## Niederösterreich -/
 
 open AustrianLawLean.NOeBuG in
-/-- **Frage:** Darf ich in Niederösterreich im Buschenschank drei Sorten Limonade anbieten?
-    **Antwort:** Nein, höchstens zwei Sorten eines alkoholfreien kohlensäurehältigen Erfrischungsgetränks (§ 11). -/
+/-- **Frage:** Dürfen Sie in Ihrer niederösterreichischen Buschenschank drei Sorten Limonade anbieten?
+    **Antwort:** Nein, in Niederösterreich sind höchstens zwei Sorten eines alkoholfreien kohlensäurehältigen Getränks erlaubt. -/
 theorem frage_noe_limonade : erfrischungsSortenZulaessig ⟨2026, 7, 1⟩ 3 = some false := by decide
 
 open AustrianLawLean.NOeBuG in
-/-- **Frage:** Ein niederösterreichischer Betrieb bewirtschaftet seit 1966 einen Weingarten außerhalb
-    Niederösterreichs, 5 km Luftlinie von der Grenze der Gemeinde der Hauptbetriebsstätte. Darf dessen Wein ausgeschenkt werden?
-    **Antwort:** Nein, die Fläche muss spätestens seit 1965 von der Hauptbetriebsstätte aus bewirtschaftet werden
-    (§ 4 Abs 2). -/
+/-- **Frage:** Ihr Betrieb liegt in Niederösterreich und bewirtschaftet seit 1966 einen Weingarten außerhalb des Landes, 5 km
+    Luftlinie von der Gemeindegrenze Ihrer Betriebsstätte. Dürfen Sie den Wein von dort ausschenken?
+    **Antwort:** Nein. In Niederösterreich zählt eine Fläche außerhalb des Landes nur, wenn sie spätestens seit 1965 von der
+    Betriebsstätte aus bewirtschaftet wird. -/
 theorem frage_noe_weingarten_1966 :
     herkunftZulaessig ⟨2026, 9, 1⟩ ⟨false, true, 1966, 5000⟩ = some false := by decide
 
 /-! ## Steiermark -/
 
 open AustrianLawLean.StmkBuG in
-/-- **Frage:** Warme Speisen sind in der steirischen Buschenschank verboten. Darf ich im Herbst gebratene Kastanien
-    anbieten?
-    **Antwort:** Ja, § 5 Abs 1 lit c nennt Edelkastanien „gekocht oder gebraten“ ausdrücklich. -/
+/-- **Frage:** Sie haben eine steirische Buschenschank und wissen, dass warme Speisen verboten sind. Dürfen Sie im Herbst gebratene
+    Kastanien anbieten?
+    **Antwort:** Ja. In der Steiermark nennt das Gesetz Edelkastanien, „gekocht oder gebraten“, ausdrücklich. -/
 theorem frage_stmk_kastanien : speiseZulaessig ⟨2026, 10, 1⟩ .edelkastanien = some true := by decide
 
 open AustrianLawLean.StmkBuG in
-/-- **Frage:** Ich wurde in der Steiermark zum zweiten Mal rechtskräftig wegen eines schweren Verstoßes bestraft. Verliere
-    ich das Buschenschankrecht für ein Jahr?
-    **Antwort:** Nein, bei der zweiten Übertretung sind es sechs Monate; ein Jahr erst bei weiteren (§ 7 Abs 2). -/
+/-- **Frage:** Sie werden in der Steiermark zum zweiten Mal rechtskräftig wegen eines schweren Verstoßes bestraft. Verlieren Sie das
+    Buschenschankrecht für ein Jahr?
+    **Antwort:** Nein, in der Steiermark sind es beim zweiten Mal sechs Monate. Ein Jahr gilt erst bei weiteren Verstößen. -/
 theorem frage_stmk_zweite_uebertretung :
     folgeNachStrafe ⟨2026, 1, 1⟩ true 2 = some (.untersagung 6) := by decide
 
 /-! ## Wien -/
 
 open AustrianLawLean.WrBuG in
-/-- **Frage:** In meinem Wiener Buschenschank kostet das billigste Achtel Wein 3,00 Euro. Genügt ein Viertel Traubensaft
-    um 6,00 Euro als günstiges alkoholfreies Getränk?
-    **Antwort:** Ja, beim Preis, wenn außer Obstwein kein anderes kaltes alkoholisches Getränk je Liter billiger ist: Wein
-    und Saft kosten 24 Euro je Liter, und der Saft darf je Liter nicht teurer sein (§ 10 Abs 1).
-    Er ist außerdem besonders zu kennzeichnen. -/
+/-- **Frage:** In Ihrer Wiener Buschenschank kostet das billigste Achtel Wein 3,00 Euro. Genügt ein Viertel Traubensaft um
+    6,00 Euro als günstiges alkoholfreies Getränk?
+    **Antwort:** Ja, beim Preis genügt das in Wien. Saft und Wein kosten beide 24 Euro je Liter. Kein anderes kaltes alkoholisches Getränk
+    außer Obstwein darf je Liter billiger sein. Den Saft müssen Sie besonders kennzeichnen. -/
 theorem frage_wien_saft : preisregelErfuellt ⟨2026, 1, 1⟩ [⟨600, 250⟩] [⟨300, 125⟩] = some true := by decide
 
 open AustrianLawLean.WrBuG in
-/-- **Frage:** Ich habe in Wien am 1. Oktober 2026 fertigen Wein für meinen Buschenschank zugekauft. Darf ich im
-    Frühjahr 2028 wieder ausschenken?
-    **Antwort:** Nein, das Recht ist auf zwei Jahre erloschen (§ 5 Abs 2); im Modell zählen sie ab dem Zukauf. -/
+/-- **Frage:** Sie haben am 1. Oktober 2026 fertigen Wein für Ihre Wiener Buschenschank zugekauft. Dürfen Sie im Frühjahr 2028
+    wieder ausschenken?
+    **Antwort:** Nein, in Wien erlischt das Recht dann für zwei Jahre, gerechnet ab dem Zukauf. -/
 theorem frage_wien_zukauf : gesperrtWegenZukauf ⟨2026, 10, 1⟩ ⟨2028, 4, 1⟩ = some .ja := by decide
 
 open AustrianLawLean.WrBuG in
-/-- **Frage:** Ich will in der Woche ab dem 8. Juni 2026 in meinem Wiener Weingarten von Montag bis Freitag ausschenken. Geht
-    das?
-    **Antwort:** Nein, im Weingarten außerhalb des Betriebsstandortes und der sonstigen Betriebsflächen sind es vier Tage
-    je Kalenderwoche, zusätzlich Feiertage (§ 4 Abs 3e). -/
+/-- **Frage:** Sie wollen in der Woche ab dem 8. Juni 2026 in Ihrem Wiener Weingarten von Montag bis Freitag ausschenken. Geht das?
+    **Antwort:** Nein, in Wien sind im Weingarten außerhalb des Betriebs vier Tage je Kalenderwoche erlaubt, dazu Feiertage. -/
 theorem frage_wien_fuenf_tage :
     wochentageZulaessig ⟨2026, 6, 8⟩ [⟨2026, 6, 8⟩, ⟨2026, 6, 9⟩, ⟨2026, 6, 10⟩, ⟨2026, 6, 11⟩, ⟨2026, 6, 12⟩]
       = some false := by decide +kernel
 
 open AustrianLawLean.WrBuG in
-/-- **Frage:** Bei einem Buschenschank in Wien: Nur ein einziger Nachbar wird wiederholt unzumutbar belästigt. Kann der Magistrat die Ausschankzeit
-    verkürzen?
-    **Antwort:** Ja, die Belästigung eines Nachbarn genügt (VwGH 95/01/0233, zur damaligen Fassung des § 7 Abs 4).
-    Vorausgesetzt ist, dass sie unzumutbar ist und der Nachbar nicht erst nach Errichtung des Buschenschankes zugezogen ist
-    (sonst gilt § 7 Abs 4c). -/
+/-- **Frage:** Sie haben eine Buschenschank in Wien. Nur ein einziger Nachbar wird wiederholt unzumutbar belästigt. Kann der
+    Magistrat die Ausschankzeit verkürzen?
+    **Antwort:** Ja, in Wien genügt die Belästigung eines Nachbarn. So hat der Verwaltungsgerichtshof zur früheren Fassung entschieden.
+    Ist der Nachbar erst nach der Errichtung der Buschenschank zugezogen, gilt eine strengere Grenze. -/
 theorem frage_wien_ein_nachbar : vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true false .ja = some .ja := by decide
 
 end AustrianLawLean.Fragen.BuschenschankBetrieb

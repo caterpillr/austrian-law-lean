@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Freiwilligengesetz (FreiwG), BGBl. I Nr. 17/2012, Gesetzesnummer 20007753. Fassung: RIS, geltende Fassung am
 25. Dezember 2026, CC BY 4.0. § 2 (`NOR40254758`), § 3 (`NOR40254759`), § 4 (`NOR40280199`, ab 1. 10. 2026),
 § 4a (`NOR40254796`), § 4b (`NOR40254797`), § 21 (`NOR40254775`), § 27a (`NOR40254800`). Frühere Fassungen,
-ebenfalls im RIS gelesen: § 3 (`NOR40137434`, bis 31. 8. 2023), § 4 (`NOR40254760`, 1. 9. 2023 bis
+ebenfalls im RIS gelesen: § 3 (`NOR40137434`, bis 31. 8. 2023), § 4 (`NOR40137435`, bis 31. 8. 2023; `NOR40254760`, 1. 9. 2023 bis
 30. 9. 2026), § 21 (`NOR40137452`), § 27a (`NOR40176582`, 2016 und 2017; `NOR40198301`, ab 2018;
 `NOR40254780`).
 
@@ -37,9 +37,13 @@ Das Gesetz gilt seit 1. 6. 2012 (§ 46 Abs 1); §§ 2 bis 4b, 21 und 27a in der 
 
 ## Lesarten
 
-* **Beide Ziffern des § 3 Abs 3 (seit 1. 9. 2023):** Die alte Fassung sagte zweimal „nur dann“; die geltende
-  zählt „1. wenn …, 2. wenn …“ auf, ohne „und“, „oder“ oder „nur“. Erfüllt eine Organisation beide Ziffern, sind die
-  Bedingungen erfüllt, erfüllt sie keine, sind sie es nicht; erfüllt sie genau eine, ist das Ergebnis `offen`.
+* **Beide Ziffern des § 3 Abs 3 (seit 1. 9. 2023):** Die alte Fassung sagte zweimal „nur dann“ (Abs 3 und 4, beide
+  notwendig); die geltende zählt „1. wenn …, 2. wenn …“ auf, ohne „und“ oder „nur“. Das Modell verlangt weiterhin
+  beide, gestützt auf die Materialien (ErläutRV 2085 BlgNR XXVII. GP, zu Z 11): Der Text werde ‚legistisch
+  umformuliert, um klarzustellen, dass der bestehende österreichische Freiwilligenpass der Tätigkeitsnachweis über
+  Dauer und Art der Tätigkeit ist‘. Die Regierungsvorlage (Z 11) fasste die alten Abs 3 und 4 in Abs 3 mit zwei
+  Ziffern zusammen; eine Änderung der Voraussetzungen nennen die Erläuterungen nicht. Materialien sind ein
+  Auslegungsbehelf, keine Rechtsprechung.
 * **Sechs Monate für den Freiwilligenpass:** Das Modell bezieht „binnen sechs Monaten nach Beendigung ihrer
   Tätigkeit“ auf das Ausstellen (**Lesart**; möglich wäre auch, dass nur das Verlangen in die sechs Monate fallen
   muss). Beide Lesarten sind sich einig, wenn rechtzeitig oder nie ausgestellt wird; eine verspätete Ausstellung
@@ -59,9 +63,6 @@ Abfragen in `FreiwG/Dienste.lean`. Keine Rechtsprechung gefunden.
 
 ## Befunde
 
-* **Seit 1. 9. 2023 steht bei den Förderbedingungen kein „nur“ mehr (`eine_bedingung_lesarten`).** Wer die
-  Freiwilligen aufklärt, aber keinen Freiwilligenpass ausstellt, obwohl er rechtzeitig verlangt wird, war nach der alten Fassung nicht förderbar; nach
-  der geltenden hängt es im Modell an der offenen Lesart.
 * **Staatspreis ohne „jährlich“ (`staatspreis_nicht_mehr_jaehrlich`).** Bis 30. 9. 2026 ordnete § 4 Abs 4 eine
   jährliche Verleihung an; die Fassung ab 1. 10. 2026 nennt keinen Abstand.
 * **Auslandsdienste: 720 000, 1 200 000, 3 000 000 Euro (`auslandsdienst_betraege`).** 2016 und 2017 ging der
@@ -76,7 +77,7 @@ Abfragen in `FreiwG/Dienste.lean`. Keine Rechtsprechung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 bis 4b, 21, 27a FreiwG | `eine_bedingung_lesarten`, `auslandsdienst_betraege`, `pass_ende_am_nationalfeiertag`
+-- Modultabelle: §§ 2 bis 4b, 21, 27a FreiwG | `fassungen_einig`, `auslandsdienst_betraege`, `pass_ende_am_nationalfeiertag`
 
 namespace AustrianLawLean.FreiwG.Organisation
 
@@ -125,34 +126,29 @@ example : musterVerein.istFreiwilligenorganisation = .ja ∧
 
 /-- § 3 Abs 3 in der geltenden Fassung (seit 1. 9. 2023): die Bedingungen der Förderung nach § 2. `aufklaerung`:
     Z 1, nachweisliche Aufklärung über die Rahmenbedingungen; `pass`: Z 2, Ausstellung des Freiwilligenpasses auf
-    Verlangen. Genau eine der beiden: `offen` (Lesart, siehe Dateikopf). -/
+    Verlangen. Beide sind nötig (Lesart nach den Materialien, siehe Dateikopf). -/
 def foerderbedingungen (aufklaerung pass : Bool) : Wertung :=
-  if aufklaerung && pass then .ja else if aufklaerung || pass then .offen else .nein
+  if aufklaerung && pass then .ja else .nein
 
-/-- § 3 Abs 3 und 4 in der Fassung bis 31. August 2023: beide Bedingungen „nur dann … wenn“, also notwendig. -/
+/-- § 3 Abs 3 und 4 in der Fassung bis 31. August 2023: beide Bedingungen „nur dann … wenn“, also notwendig.
+    `nachweis`: der Tätigkeitsnachweis nach Abs 4 (den die geltende Fassung Freiwilligenpass nennt). -/
 def foerderbedingungenBis2023 (aufklaerung nachweis : Bool) : Wertung :=
   if aufklaerung && nachweis then .ja else .nein
 
 /-- § 3 Abs 3 nach dem Tag: vor dem 1. September 2023 die alte Fassung, danach die geltende; vor dem Inkrafttreten
-    (1. 6. 2012) `none`. -/
+    (1. 6. 2012) `none`. `pass` steht für die Zeit bis 31. August 2023 für den Tätigkeitsnachweis des alten Abs 4. -/
 def foerderbedingungenAm (stichtag : Datum) (aufklaerung pass : Bool) : Option Wertung :=
   if Datum.lt stichtag ⟨2012, 6, 1⟩ then none
   else if Datum.lt stichtag ⟨2023, 9, 1⟩ then some (foerderbedingungenBis2023 aufklaerung pass)
   else some (foerderbedingungen aufklaerung pass)
 
-/-- **Satz (eine Bedingung allein):** Wer nur aufklärt oder nur den Pass ausstellt, war bis 31. August 2023 nicht
-    förderbar; seither ist es offen. -/
-theorem eine_bedingung_lesarten (a p : Bool) (h : a ≠ p) :
-    foerderbedingungenBis2023 a p = .nein ∧ foerderbedingungen a p = .offen := by
-  cases a <;> cases p <;> simp_all [foerderbedingungenBis2023, foerderbedingungen]
-
-/-- **Satz (Einigkeit an den Rändern):** Beide Fassungen sind sich einig, wenn beide Bedingungen erfüllt sind oder
-    keine. -/
-theorem fassungen_einig (a : Bool) : foerderbedingungenBis2023 a a = foerderbedingungen a a := by
-  cases a <;> rfl
+/-- **Satz (beide Fassungen gleich):** Die geltende Fassung verlangt dasselbe wie die alte (im Modell, Lesart
+    nach den Materialien). -/
+theorem fassungen_einig (a p : Bool) : foerderbedingungenBis2023 a p = foerderbedingungen a p := rfl
 
 example : foerderbedingungenAm ⟨2023, 8, 31⟩ true false = some .nein ∧
-    foerderbedingungenAm ⟨2023, 9, 1⟩ true false = some .offen ∧
+    foerderbedingungenAm ⟨2023, 9, 1⟩ true false = some .nein ∧
+    foerderbedingungenAm ⟨2023, 9, 1⟩ false true = some .nein ∧
     foerderbedingungenAm ⟨2012, 5, 31⟩ true true = none ∧
     foerderbedingungenAm ⟨2012, 6, 1⟩ true true = some .ja ∧
     foerderbedingungen false false = .nein := by decide

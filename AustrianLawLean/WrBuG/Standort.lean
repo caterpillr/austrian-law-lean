@@ -9,6 +9,11 @@ Quelle: RIS, Landesrecht konsolidiert Wien, Fassung vom 25. Dezember 2026, Geset
 § 4 Abs 1: „Der Buschenschank darf nur in einem Heurigengebiet (Abs. 4) und -unbeschadet der Abs. 2, 3a und 3e - nur
 im Betriebsstandort oder auf anderen Betriebsflächen ausgeübt werden, wenn diese zum landwirtschaftlichen Betrieb des
 Buschenschenkers gehören.“
+§ 4 Abs 3c: „Die vorübergehende Ausübung des Buschenschankes im Sinne des Abs. 3a ohne Anmeldung, entgegen § 5 Abs. 3
+oder nach einer Untersagung des Ausschankes gemäß Abs. 3b und 3d oder § 12 Abs. 2 ist verboten.“
+§ 4 Abs 3g: „Eine Ausübung des Buschenschankes gemäß Abs. 3e darf nur dann erfolgen, wenn nicht andere einschlägige
+Rechtsvorschriften die beabsichtigte Ausübung des Buschenschankes am angegebenen Standort verbieten.“, „Weiters sind
+die Vorgaben der Abs. 3b bis 3d sinngemäß anzuwenden.“
 § 4 Abs 3a: „… haben die Buschenschenker spätestens drei Wochen vor Beginn dieser besonderen Gelegenheit beim
 Magistrat anzumelden.“
 § 4 Abs 3e: „… zwischen 1. Februar und 30. November an vier Tagen in der Kalenderwoche sowie zusätzlich an Feiertagen
@@ -38,6 +43,8 @@ Zu § 4 Abs 4: VwGH 10. 4. 1984, 83/04/0295 (ECLI:AT:VWGH:1984:1983040295.X05) b
   (Katastralgemeinden oder Gebiete westlich der Verbindungsbahn); ob eine Lage dazugehört, ist Eingabe.
 * **‚Vier Tage in der Kalenderwoche‘ (§ 4 Abs 3e).** Feiertage (nach dem ARG) zählen nicht zu den vier Tagen.
 * **Zeiten.** Beide Grenzen (8.00 und 23.00 Uhr) sind eingeschlossen; der Wortlaut sagt dazu nichts.
+* **Abs 3c im Weingarten (§ 4 Abs 3g Satz 3).** Das Modell liest die sinngemäße Anwendung so: Ohne rechtzeitige Anmeldung
+  und nach einer Untersagung ist der Ausschank verboten.
 * **Befugnis (§ 7 Abs 4).** „kann“ gibt keine Pflicht; das Ergebnis heißt nur, ob die Vorschreibung offensteht.
 
 ## Geltungsbeginn
@@ -53,7 +60,10 @@ Jede Funktion, deren Antwort von der Fassung abhängt, nimmt einen Stichtag oder
 
 * § 4 Abs 2 (Ersatzräume) außer der Voraussetzung des Mangels, Abs 3 (bau-, gesundheits- und feuerpolizeiliche
   Anforderungen), die weiteren Voraussetzungen des Abs 3a (besondere Gelegenheit in einem Heurigengebiet, nur für deren
-  Dauer, Inhalt der Anmeldung), Abs 3b bis 3d (Untersagung), Abs 3f (Inhalt der Anmeldung) und 3g (andere Rechtsvorschriften).
+  Dauer, Inhalt der Anmeldung), Abs 3b und 3d (wann der Magistrat untersagen muss; die Untersagung ist Eingabe), Abs 3f
+  (Inhalt der Anmeldung). Die Speisen im Weingarten (§ 4 Abs 3e Satz 2) und die allgemeinen Voraussetzungen des
+  Buschenschankrechts (§§ 2, 3) sind nicht Teil von `weingartenNachAbs3eZulaessig`.
+* Das Verhältnis der Buschenschank zur Gewerbeordnung 1994 (außer der Ausnahme des § 4 Abs 1 Satz 3).
 * § 7 Abs 1 und 2 (Verordnung, siehe `WrBuG.Ausschank`; Verlängerung im Einzelfall), Abs 3 (Schließen, Gäste),
   Abs 4a, 4b und 4d (wer Nachbar ist, Maßstab, Widerruf).
 
@@ -92,9 +102,9 @@ structure Raeume where
 
 /-- § 4 Abs 1 und 2: Regelstandort: im Heurigengebiet und im Betriebsstandort oder auf betriebseigenen Flächen (oder,
     bei nachgewiesenem Fehlen eigener Räume, in anderen Räumen eines Heurigengebiets), und nicht in Räumen, die anderen
-    als landwirtschaftlichen Erwerbszwecken dienen und gewerblich wirken, außer beim Heurigenbuffet nach Satz 3. Die
-    Anforderungen des Abs 3 sind nicht geprüft. -/
-def regelstandortZulaessig (stichtag : Datum) (imGebiet : Wertung) (r : Raeume) : Option Wertung :=
+    als landwirtschaftlichen Erwerbszwecken dienen und gewerblich wirken, außer beim Heurigenbuffet nach Satz 3. Geprüft ist
+    die Lage; die Anforderungen an die Räume nach Abs 3 und die §§ 2 und 3 sind nicht geprüft. -/
+def regelstandortLageZulaessig (stichtag : Datum) (imGebiet : Wertung) (r : Raeume) : Option Wertung :=
   abFassung ⟨2023, 4, 1⟩ stichtag
     (Wertung.und (Wertung.und imGebiet (Wertung.ofBool (r.betrieblich || r.eigeneRaeumeFehlen)))
       (Wertung.oder (Wertung.ofBool r.heurigenbuffetAusnahme)
@@ -117,22 +127,30 @@ def festAnmeldungRechtzeitig (beginn anmeldung : Datum) : Option Wertung :=
 /-- § 4 Abs 3e: Datum zwischen 1. Februar und 30. November (beide eingeschlossen)? -/
 def inSaison (tag : Datum) : Bool := decide (2 ≤ tag.monat) && decide (tag.monat ≤ 11)
 
-/-- § 4 Abs 3e: Ein Ausschank am `tag` zur Minute `t` (seit Mitternacht) auf `flaecheQm` Quadratmetern. -/
+/-- § 4 Abs 3e: Ausschank am `tag` zur Minute `t`
+    (seit Mitternacht) auf `flaecheQm` Quadratmetern. -/
 structure Weingartenausschank where
   tag : Datum
   t : Nat
   flaecheQm : Nat
   imFreien : Bool
   eigenerWeinOderObstgarten : Bool
+  /-- Beginn des Ausschankes (§ 4 Abs 3e Satz 3). -/
+  beginn : Datum
+  /-- Tag der Anmeldung beim Magistrat. -/
+  anmeldung : Datum
+  /-- Die übrigen Ausschanktage derselben Kalenderwoche. -/
+  weitereTage : List Datum
+  /-- Der Magistrat hat den Ausschank untersagt (§ 4 Abs 3g Satz 3 mit Abs 3c). -/
+  untersagt : Bool
   imHeurigengebiet : Wertung := .offen
+  /-- § 4 Abs 3g: Keine andere einschlägige Rechtsvorschrift verbietet den Ausschank an diesem Standort. -/
+  keinAnderesVerbot : Wertung := .offen
   deriving Repr, DecidableEq
 
-/-- § 4 Abs 3e erster Satz (ohne die Wochentage, siehe `wochentageZulaessig`, und ohne die Anmeldung). -/
-def weingartenAusschankZulaessig (a : Weingartenausschank) : Option Wertung :=
-  abFassung ⟨2023, 4, 1⟩ a.tag
-    (Wertung.und a.imHeurigengebiet (Wertung.ofBool
-      (inSaison a.tag && decide (uhr 8 0 ≤ a.t) && decide (a.t ≤ uhr 23 0) && decide (a.flaecheQm ≤ 1000) &&
-        a.imFreien && a.eigenerWeinOderObstgarten)))
+/-- § 4 Abs 3e letzter Satz: Anmeldung spätestens drei Wochen vor Beginn. -/
+def weingartenAnmeldungRechtzeitig (beginn anmeldung : Datum) : Option Wertung :=
+  abFassung ⟨2023, 4, 1⟩ beginn (rueckwaertsRechtzeitig beginn 21 anmeldung)
 
 /-- § 4 Abs 3e: Sind die Ausschanktage einer Kalenderwoche zulässig? Höchstens vier Tage, die keine Feiertage sind.
     Doppelt genannte Tage zählen einmal. Liegen die Tage nicht in derselben Kalenderwoche (Montag bis Sonntag) oder vor
@@ -143,9 +161,18 @@ def wochentageZulaessig (stichtag : Datum) (tage : List Datum) : Option Bool :=
   else abFassung ⟨2023, 4, 1⟩ stichtag
     (decide ((tage.eraseDups.filter fun d => !(ARG.Feiertage.istFeiertag d)).length ≤ 4))
 
-/-- § 4 Abs 3e letzter Satz: Anmeldung spätestens drei Wochen vor Beginn. -/
-def weingartenAnmeldungRechtzeitig (beginn anmeldung : Datum) : Option Wertung :=
-  abFassung ⟨2023, 4, 1⟩ beginn (rueckwaertsRechtzeitig beginn 21 anmeldung)
+/-- § 4 Abs 3e erster und dritter Satz und Abs 3g Satz 1 und 3: Standort, Saison, Uhrzeit, Fläche, Wochentage,
+    Anmeldung, Untersagung und kein Verbot anderer Vorschriften. Die Voraussetzungen der §§ 2 und 3 sind nicht geprüft.
+    `none` vor dem 1. April 2023 und wenn die Ausschanktage nicht in einer Kalenderwoche liegen. -/
+def weingartenNachAbs3eZulaessig (a : Weingartenausschank) : Option Wertung :=
+  match weingartenAnmeldungRechtzeitig a.beginn a.anmeldung, wochentageZulaessig a.tag (a.tag :: a.weitereTage) with
+  | some angemeldet, some tageOk =>
+    abFassung ⟨2023, 4, 1⟩ a.tag
+      (Wertung.und (Wertung.und a.imHeurigengebiet a.keinAnderesVerbot)
+        (Wertung.und angemeldet (Wertung.ofBool
+          (tageOk && !a.untersagt && inSaison a.tag && decide (uhr 8 0 ≤ a.t) && decide (a.t ≤ uhr 23 0) &&
+            decide (a.flaecheQm ≤ 1000) && a.imFreien && a.eigenerWeinOderObstgarten))))
+  | _, _ => none
 
 /-! ## Nachbarschutz (§ 7 Abs 4) -/
 
@@ -165,18 +192,18 @@ def vorschreibungOffensteht (stichtag : Datum) (betroffeneNachbarn : Nat) (wiede
 theorem standort_grenzen : heurigengebiet ⟨2026, 6, 1⟩ 19 .nein = some .ja ∧
     heurigengebiet ⟨2026, 6, 1⟩ 1 .ja = some .nein ∧ heurigengebiet ⟨2026, 6, 1⟩ 21 = some .offen ∧
     heurigengebiet ⟨2026, 6, 1⟩ 10 .ja = some .ja ∧ heurigengebiet ⟨2023, 3, 31⟩ 19 = none ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja { betrieblich := false, eigeneRaeumeFehlen := false, andereErwerbszwecke := .nein, heurigenbuffetAusnahme := false } = some .nein ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja
+    regelstandortLageZulaessig ⟨2026, 6, 1⟩ .ja { betrieblich := false, eigeneRaeumeFehlen := false, andereErwerbszwecke := .nein, heurigenbuffetAusnahme := false } = some .nein ∧
+    regelstandortLageZulaessig ⟨2026, 6, 1⟩ .ja
       { betrieblich := false, eigeneRaeumeFehlen := true, andereErwerbszwecke := .nein, heurigenbuffetAusnahme := false } = some .ja ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .nein { betrieblich := true, eigeneRaeumeFehlen := false, andereErwerbszwecke := .nein, heurigenbuffetAusnahme := false } = some .nein ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja
+    regelstandortLageZulaessig ⟨2026, 6, 1⟩ .nein { betrieblich := true, eigeneRaeumeFehlen := false, andereErwerbszwecke := .nein, heurigenbuffetAusnahme := false } = some .nein ∧
+    regelstandortLageZulaessig ⟨2026, 6, 1⟩ .ja
       { betrieblich := true, eigeneRaeumeFehlen := false, andereErwerbszwecke := .ja, gewerblichesBild := .ja, heurigenbuffetAusnahme := false } = some .nein ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja
+    regelstandortLageZulaessig ⟨2026, 6, 1⟩ .ja
       { betrieblich := true, eigeneRaeumeFehlen := false, andereErwerbszwecke := .ja, gewerblichesBild := .ja, heurigenbuffetAusnahme := true }
       = some .ja ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja
+    regelstandortLageZulaessig ⟨2026, 6, 1⟩ .ja
       { betrieblich := true, eigeneRaeumeFehlen := false, andereErwerbszwecke := .ja, gewerblichesBild := .nein, heurigenbuffetAusnahme := false } = some .ja ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja { betrieblich := true, eigeneRaeumeFehlen := false, heurigenbuffetAusnahme := false } = some .offen ∧
+    regelstandortLageZulaessig ⟨2026, 6, 1⟩ .ja { betrieblich := true, eigeneRaeumeFehlen := false, heurigenbuffetAusnahme := false } = some .offen ∧
     gleichzeitigerStandortAusgenommen ⟨2026, 6, 1⟩ false false = some false ∧
     gleichzeitigerStandortAusgenommen ⟨2026, 6, 1⟩ false true = some true := by decide
 
@@ -187,17 +214,34 @@ theorem fest_frist_grenzen : festAnmeldungRechtzeitig ⟨2026, 7, 4⟩ ⟨2026, 
     festAnmeldungRechtzeitig ⟨2026, 7, 4⟩ ⟨2026, 6, 14⟩ = some .nein ∧
     weingartenAnmeldungRechtzeitig ⟨2023, 3, 31⟩ ⟨2023, 3, 1⟩ = none := by decide +kernel
 
-/-- § 4 Abs 3e: Saison 1. Februar bis 30. November, 8 bis 23 Uhr, höchstens 1 000 m². -/
+/-- Ein Ausschank an einem Freitag in der Saison, rechtzeitig angemeldet. -/
+def musterWeingarten : Weingartenausschank :=
+  { tag := ⟨2026, 5, 8⟩, t := uhr 12 0, flaecheQm := 100, imFreien := true, eigenerWeinOderObstgarten := true,
+    beginn := ⟨2026, 5, 8⟩, anmeldung := ⟨2026, 4, 1⟩, weitereTage := [], untersagt := false, imHeurigengebiet := .ja,
+    keinAnderesVerbot := .ja }
+
+/-- § 4 Abs 3e und 3g: Saison 1. Februar bis 30. November, 8 bis 23 Uhr, höchstens 1 000 m², höchstens vier Tage,
+    drei Wochen vorher angemeldet, nicht untersagt. -/
 theorem weingarten_grenzen :
-    weingartenAusschankZulaessig ⟨⟨2026, 2, 1⟩, uhr 8 0, 1000, true, true, .ja⟩ = some .ja ∧
-    weingartenAusschankZulaessig ⟨⟨2026, 1, 31⟩, uhr 8 0, 1000, true, true, .ja⟩ = some .nein ∧
-    weingartenAusschankZulaessig ⟨⟨2026, 11, 30⟩, uhr 23 0, 1000, true, true, .ja⟩ = some .ja ∧
-    weingartenAusschankZulaessig ⟨⟨2026, 12, 1⟩, uhr 12 0, 1, true, true, .ja⟩ = some .nein ∧
-    weingartenAusschankZulaessig ⟨⟨2026, 5, 1⟩, uhr 7 59, 1000, true, true, .ja⟩ = some .nein ∧
-    weingartenAusschankZulaessig ⟨⟨2026, 5, 1⟩, uhr 23 1, 1000, true, true, .ja⟩ = some .nein ∧
-    weingartenAusschankZulaessig ⟨⟨2026, 5, 1⟩, uhr 12 0, 1001, true, true, .ja⟩ = some .nein ∧
-    weingartenAusschankZulaessig ⟨⟨2026, 5, 1⟩, uhr 12 0, 100, false, true, .ja⟩ = some .nein ∧
-    weingartenAusschankZulaessig ⟨⟨2026, 5, 1⟩, uhr 12 0, 100, true, true, .offen⟩ = some .offen := by decide
+    weingartenNachAbs3eZulaessig musterWeingarten = some .ja ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with tag := ⟨2026, 2, 1⟩, t := uhr 8 0, flaecheQm := 1000 } = some .ja ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with tag := ⟨2026, 1, 31⟩ } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with tag := ⟨2026, 11, 30⟩, t := uhr 23 0 } = some .ja ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with tag := ⟨2026, 12, 1⟩ } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with t := uhr 7 59 } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with t := uhr 23 1 } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with flaecheQm := 1001 } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with imFreien := false } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with eigenerWeinOderObstgarten := false } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with untersagt := true } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with anmeldung := ⟨2026, 4, 20⟩ } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with keinAnderesVerbot := .nein } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with keinAnderesVerbot := .offen } = some .offen ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with imHeurigengebiet := .offen } = some .offen ∧
+    weingartenNachAbs3eZulaessig
+      { musterWeingarten with weitereTage := [⟨2026, 5, 4⟩, ⟨2026, 5, 5⟩, ⟨2026, 5, 6⟩, ⟨2026, 5, 7⟩] } = some .nein ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with weitereTage := [⟨2026, 5, 15⟩] } = none ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with beginn := ⟨2023, 3, 31⟩ } = none := by decide +kernel
 
 /-- § 4 Abs 3e: In der Woche mit Fronleichnam (4. Juni 2026) sind Montag bis Freitag, also fünf Tage, zulässig; ohne
     Feiertag (Woche ab 8. Juni) sind fünf zu viel. -/
@@ -217,5 +261,18 @@ theorem nachbarschutz : vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true false .j
     vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true true .ja .ja = some .ja ∧
     vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true true .ja = some .offen ∧
     vorschreibungOffensteht ⟨2019, 2, 18⟩ 1 true false .ja = none := by decide
+
+/-! Grenztage der Fassungen. -/
+
+example : regelstandortLageZulaessig ⟨2023, 3, 31⟩ .ja ⟨true, false, .nein, .nein, false⟩ = none ∧
+    regelstandortLageZulaessig ⟨2023, 4, 1⟩ .ja ⟨true, false, .nein, .nein, false⟩ = some .ja := by decide
+
+example : weingartenNachAbs3eZulaessig { musterWeingarten with anmeldung := ⟨2026, 4, 17⟩ } = some .ja ∧
+    weingartenNachAbs3eZulaessig { musterWeingarten with anmeldung := ⟨2026, 4, 18⟩ } = some .nein ∧
+    weingartenNachAbs3eZulaessig
+      { musterWeingarten with tag := ⟨2023, 4, 1⟩, beginn := ⟨2023, 4, 1⟩, anmeldung := ⟨2023, 3, 1⟩ } = some .ja ∧
+    weingartenNachAbs3eZulaessig
+      { musterWeingarten with tag := ⟨2023, 3, 31⟩, beginn := ⟨2023, 4, 1⟩, anmeldung := ⟨2023, 3, 1⟩ } = none := by
+  decide +kernel
 
 end AustrianLawLean.WrBuG

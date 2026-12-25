@@ -84,15 +84,19 @@ Die genannten Sätze folgen unmittelbar aus den Definitionen (ausgewiesen).
 * @nicht-modelliert 20001187/p19/abs6: Verordnungsermächtigung.
 * @nicht-modelliert 20001187/p17/abs1: Darlehensbedingungen stehen in den Tilgungsplänen, Konditionen in den Richtlinien (Abs 2 bis 4: Aussetzung,
   Stundung, Änderungsklausel).
-* @nicht-modelliert 20001187/p19/abs2/z2: Zinsberechnung (halbjährlich, dekursiv, kalendermäßig, netto), Höchstzins durch Verordnung,
-  Gesamtbelastung nach § 33 BWG und die Vereinbarung jederzeitiger Rückzahlung (Z 2 bis 5); sie sind eine Tatsache `uebrigeBedingungenErfuellt`.
+* @nicht-modelliert 20001187/p19/abs2/z2: Zinsberechnung (halbjährlich, dekursiv, kalendermäßig, netto); Teil der Tatsache
+  `uebrigeBedingungenErfuellt`.
+* @nicht-modelliert 20001187/p19/abs2/z3: Höchstzins durch Verordnung der Landesregierung; Teil der Tatsache `uebrigeBedingungenErfuellt`.
+* @nicht-modelliert 20001187/p19/abs2/z4: Jahreszinssatz und Gesamtbelastung nach § 33 BWG; Teil der Tatsache `uebrigeBedingungenErfuellt`.
+* @nicht-modelliert 20001187/p19/abs2/z5: Vereinbarung der jederzeitigen Umschuldung oder Rückzahlung; Teil der Tatsache
+  `uebrigeBedingungenErfuellt`.
 * Was „wichtige Gründe“ und „schutzwürdige Interessen“ sind (Wertungen), und wer „förderungswürdig“ ist (§ 3 Z 10).
 * § 6 Abs 3 Z 2: Die Bedingung der nicht gefährdeten Interessen steht im Text hinter der Z 2; das Modell bezieht sie nur auf Z 2 (**Lesart**).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `kuendigung`, `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`
+-- Modultabelle: §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`, `tilgung_gesperrt_in_kuendigungsfrist`
 
 namespace AustrianLawLean.BgldWFG.Rueckforderung
 
@@ -213,8 +217,10 @@ def widerrufPflicht (recht : Recht) (stichtag : Datum) (vorZuzaehlung bedingunge
   if Datum.lt stichtag fassung || recht != .bgldWfg2018 then none else some (vorZuzaehlung && !bedingungenErfuellt)
 
 /-- § 6 Abs 3: Sofortige Fälligstellung ohne Kündigung ist eine Befugnis. `interessenGefaehrdet` zählt nur für die Insolvenzfälle (Lesart).
+    Die Fälligstellung nach Abs 4 (Erschleichen) ist eine eigene Pflicht (`sofortFaelligWegenErschleichens`), ein `nein` hier schließt sie
+    nicht aus.
     @key p6/abs3 -/
-def faelligstellungMoeglich (recht : Recht) (stichtag : Datum)
+def faelligstellungNachAbs3Moeglich (recht : Recht) (stichtag : Datum)
     (vollZugezaehlt zwangsmassnahmeBewilligt insolvenzOderZahlungseinstellung : Bool) (interessenGefaehrdet : Wertung) : Option Wertung :=
   if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none
   else some (Wertung.oder (Wertung.ofBool zwangsmassnahmeBewilligt)
@@ -231,26 +237,33 @@ def sofortFaelligWegenErschleichens (recht : Recht) (stichtag : Datum) (vollZuge
 def verfuegungMoeglich (stichtag : Datum) (unterLebenden : Bool) : Option Bool :=
   if Datum.lt stichtag fassung then none else if unterLebenden then some false else none
 
-/-- § 17 Abs 5 Satz 1 und § 6 Abs 6: Vorzeitige Tilgung ist jederzeit möglich, nur nicht innerhalb der Kündigungsfrist.
+/-- § 17 Abs 5 Satz 1 und § 6 Abs 6: Vorzeitige Tilgung ist jederzeit möglich, nur nicht innerhalb der Kündigungsfrist. Für das Gesetz 1954
+    nennt § 24 Abs 4 die Tilgung nicht, § 17 Abs 5 Satz 2 aber den Nachlass dabei: Außerhalb der Kündigungsfrist ist die Tilgung daher
+    möglich (**Lesart**), innerhalb gibt das Modell keine Antwort, weil § 6 Abs 6 für diese Darlehen nicht angeordnet ist.
     @key p6/abs6
     @key p17/abs5 -/
 def vorzeitigeTilgungMoeglich (recht : Recht) (stichtag : Datum) (vollZugezaehlt inKuendigungsfrist : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none else some (!inKuendigungsfrist)
+  if Datum.lt stichtag fassung then none
+  else if recht = .wfg1954 then (if vollZugezaehlt && !inKuendigungsfrist then some true else none)
+  else if !anwendbar recht vollZugezaehlt then none
+  else some (!inKuendigungsfrist)
 
 /-- § 17 Abs 5 Satz 2 und Abs 6: Ein Nachlass bei vorzeitiger Tilgung kann für die Förderungen der genannten früheren Gesetze bewilligt werden,
     höchstens 50 % des aushaftenden Betrags; ausgeschlossen bei Zinsenzuschüssen zu einem Fremddarlehen nach § 21 des Gesetzes 2005 oder § 22 des
     Gesetzes 1991. Während der Kündigungsfrist ist keine vorzeitige Tilgung und damit kein Nachlass möglich (§ 6 Abs 6). `none` vor dem
     1. September 2018, bei einem älteren, noch nicht zur Gänze zugezählten Darlehen und bei Förderungen nach diesem Gesetz: Für sie sagt der
-    Text zum Nachlass nichts.
+    Text zum Nachlass nichts. Für das Gesetz 1954 ist innerhalb der Kündigungsfrist ebenfalls `none` (wie bei
+    `vorzeitigeTilgungMoeglich`).
     @key p17/abs5
     @key p17/abs6 -/
 def nachlassZulaessig (recht : Recht) (stichtag : Datum) (vollZugezaehlt inKuendigungsfrist zinsenzuschussFremddarlehen : Bool)
     (aushaftendCent nachlassCent : Nat) : Option Bool :=
-  if Datum.lt stichtag fassung || recht = .bgldWfg2018 || !vollZugezaehlt then none
+  if Datum.lt stichtag fassung || recht = .bgldWfg2018 || !vollZugezaehlt || (recht = .wfg1954 && inKuendigungsfrist) then none
   else some (!inKuendigungsfrist && !zinsenzuschussFremddarlehen && decide (2 * nachlassCent ≤ aushaftendCent))
 
 /-- § 19 Abs 1 und 2: Fremddarlehen, zu dem Zinsenzuschüsse gewährt werden können. `laufzeitMonate`: höchstens 32,5 Jahre = 390 Monate.
     @key p19/abs1
+    @key p19/abs2/satz1
     @key p19/abs2/z1 -/
 def fremddarlehenFoerderbar (stichtag : Datum) (wohnungen : Nat) (euroHypothekarOderBauspar : Bool) (laufzeitMonate : Nat)
     (uebrigeBedingungenErfuellt : Bool) : Option Bool :=
@@ -359,11 +372,11 @@ example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true .widmu
 example : kuendigungsfristZulaessig 6 = true ∧ kuendigungsfristZulaessig 5 = false := by decide
 example : nutzflaecheIstGrund .wfg1984 ⟨2026, 3, 2⟩ true = some false ∧ nutzflaecheIstGrund .bgldWfg2018 ⟨2026, 3, 2⟩ true = none
     ∧ nutzflaecheIstGrund .wfg1954 ⟨2026, 3, 2⟩ true = none ∧ nutzflaecheIstGrund .wfg1984 ⟨2018, 8, 31⟩ true = none := by decide
-example : faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true true false .ja = some .ja
-    ∧ faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false true .ja = some .nein
-    ∧ faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false true .nein = some .ja
-    ∧ faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false true .offen = some .offen
-    ∧ faelligstellungMoeglich .wfg1954 ⟨2026, 3, 2⟩ true true true .nein = none := by decide
+example : faelligstellungNachAbs3Moeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true true false .ja = some .ja
+    ∧ faelligstellungNachAbs3Moeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false true .ja = some .nein
+    ∧ faelligstellungNachAbs3Moeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false true .nein = some .ja
+    ∧ faelligstellungNachAbs3Moeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false true .offen = some .offen
+    ∧ faelligstellungNachAbs3Moeglich .wfg1954 ⟨2026, 3, 2⟩ true true true .nein = none := by decide
 example : sofortFaelligWegenErschleichens .bgldWfg2018 ⟨2026, 3, 2⟩ true true = some true
     ∧ sofortFaelligWegenErschleichens .wfg1968 ⟨2026, 3, 2⟩ true false = some false
     ∧ sofortFaelligWegenErschleichens .wfg1954 ⟨2026, 3, 2⟩ true true = none := by decide
@@ -373,6 +386,11 @@ example : nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true false false 1000000 5
     ∧ nachlassZulaessig .wfg1954 ⟨2026, 3, 2⟩ true false false 1000000 1 = some true
     ∧ nachlassZulaessig .bgldWfg2005 ⟨2026, 3, 2⟩ true false true 1000000 1 = some false
     ∧ nachlassZulaessig .bgldWfg2018 ⟨2026, 3, 2⟩ true false false 1000000 1 = none := by decide
+example : vorzeitigeTilgungMoeglich .wfg1954 ⟨2026, 3, 2⟩ true false = some true
+    ∧ vorzeitigeTilgungMoeglich .wfg1954 ⟨2026, 3, 2⟩ true true = none
+    ∧ vorzeitigeTilgungMoeglich .wfg1954 ⟨2026, 3, 2⟩ false false = none
+    ∧ vorzeitigeTilgungMoeglich .wfg1984 ⟨2026, 3, 2⟩ false false = none
+    ∧ nachlassZulaessig .wfg1954 ⟨2026, 3, 2⟩ true true false 1000000 1 = none := by decide
 example : nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true true false 1000000 1 = some false
     ∧ nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ false false false 1000000 1 = none := by decide
 example : widerrufPflicht .wfg1984 ⟨2026, 3, 2⟩ true false = none
@@ -398,5 +416,13 @@ example : anteiligEinzustellen ⟨2026, 3, 2⟩ (some ⟨2025, 9, 2⟩) none non
     ∧ anteiligEinzustellen ⟨2026, 3, 3⟩ none none (some ⟨2025, 9, 2⟩) true = some true
     ∧ anteiligEinzustellen ⟨2026, 3, 2⟩ none none none true = some false
     ∧ anteiligEinzustellen ⟨2026, 3, 3⟩ none none (some ⟨2025, 9, 2⟩) false = some false := by decide
+
+/-! Grenztage der Fassungen. -/
+
+example : (faelligstellungNachAbs3Moeglich .bgldWfg2018 fassung true true false .nein).isSome = true ∧
+    (faelligstellungNachAbs3Moeglich .wfg1984 fassung true true false .nein).isSome = true ∧
+    faelligstellungNachAbs3Moeglich .wfg1984 fassung false true false .nein = none ∧
+    vorzeitigeTilgungMoeglich .bgldWfg2018 ⟨1990, 1, 1⟩ true false = none ∧
+    (nachlassZulaessig .wfg1984 fassung true false false 100 50).isSome = true := by decide
 
 end AustrianLawLean.BgldWFG.Rueckforderung

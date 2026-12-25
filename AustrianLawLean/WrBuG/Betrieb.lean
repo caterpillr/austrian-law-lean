@@ -41,7 +41,7 @@ frühere Fassung des § 5 Abs 2 mit 300 Ausschanktagen, die es nicht mehr gibt.
 ## Geltungsbeginn
 
 Jede Funktion, deren Antwort von der Fassung abhängt, nimmt einen Stichtag oder Ereignistag und gibt vor dem
-Inkrafttreten der angewendeten Fassung `none` (reine Vergleiche wie `untersagungsdauerZulaessig` tun das nicht).
+Inkrafttreten der angewendeten Fassung `none` (reine Vergleiche ohne Rechtsbezug wie `jeLiterNichtTeurer` tun das nicht).
 `strafbar` beginnt am 1. 4. 2023, weil erst seit dann die aufgezählten Absätze des § 4 in dieser Fassung stehen.
 
 ## Befunde
@@ -59,6 +59,7 @@ Inkrafttreten der angewendeten Fassung `none` (reine Vergleiche wie `untersagung
 * § 10 Abs 1: die besondere Kennzeichnung des günstigen alkoholfreien Getränkes; `preisregelErfuellt` prüft nur den Preis.
 * Die Aufzählung der kalten Speisen in § 10 Abs 2 im Einzelnen und das Verbot von Spielen und Tanzveranstaltungen
   (§ 10 Abs 3).
+* Das Verhältnis der Buschenschank zur Gewerbeordnung 1994 (§ 111 Abs 2 Z 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -179,12 +180,13 @@ def folgeNachStrafe (stichtag : Datum) (nr : Nat) : Option Folge :=
   else abFassung ⟨2013, 10, 25⟩ stichtag (if nr = 1 then .androhung else .untersagung)
 
 /-- § 12 Abs 2 letzter Halbsatz: höchstens zwei Jahre (24 Monate). -/
-def untersagungsdauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 24)
+def untersagungsdauerZulaessig (stichtag : Datum) (monate : Nat) : Option Bool :=
+  abFassung ⟨2023, 4, 1⟩ stichtag (decide (monate ≤ 24))
 
 /-! ## Sätze und Beispiele -/
 
 /-- § 2 Abs 3: 10 000 m ja, 10 001 m nein; ohne Betriebsstätte in Wien nein. -/
-theorem herkunft_grenze : herkunftZulaessig ⟨2026, 9, 1⟩ false true 10000 = some true ∧
+theorem herkunft_grenze_wien : herkunftZulaessig ⟨2026, 9, 1⟩ false true 10000 = some true ∧
     herkunftZulaessig ⟨2026, 9, 1⟩ false true 10001 = some false ∧
     herkunftZulaessig ⟨2026, 9, 1⟩ false false 0 = some false ∧
     herkunftZulaessig ⟨2026, 9, 1⟩ true false 99999 = some true ∧
@@ -212,7 +214,7 @@ theorem erloschen_grenzen : erloschen ⟨2026, 1, 1⟩ true .nein = some .ja ∧
     erloschen ⟨2026, 1, 1⟩ false .offen = some .offen := by decide
 
 /-- § 10 Abs 2: warm nie, kalt nach der Aufzählung. -/
-theorem speise_grenzen : speiseZulaessig ⟨2026, 1, 1⟩ true .ja = some .nein ∧
+theorem speise_grenzen_wien : speiseZulaessig ⟨2026, 1, 1⟩ true .ja = some .nein ∧
     speiseZulaessig ⟨2026, 1, 1⟩ false .ja = some .ja ∧ speiseZulaessig ⟨2026, 1, 1⟩ false = some .offen ∧
     speiseZulaessig ⟨2019, 2, 18⟩ false .ja = none := by decide
 
@@ -233,7 +235,7 @@ example : alkoholAusschankVerboten ⟨2026, 1, 1⟩ true = some true ∧
     alkoholAusschankVerboten ⟨2026, 1, 1⟩ false = none := by decide
 
 /-- § 12: § 4 Abs 3a selbst steht nicht in der Strafbestimmung, Abs 3c schon; § 11 Abs 4 ja, Abs 1 nein. -/
-theorem strafe_grenze : strafbar ⟨2026, 1, 1⟩ 4 "3c" = some true ∧ strafbar ⟨2026, 1, 1⟩ 4 "3a" = some false ∧
+theorem strafe_grenze_wien : strafbar ⟨2026, 1, 1⟩ 4 "3c" = some true ∧ strafbar ⟨2026, 1, 1⟩ 4 "3a" = some false ∧
     strafbar ⟨2026, 1, 1⟩ 11 "4" = some true ∧ strafbar ⟨2026, 1, 1⟩ 11 "1" = some false ∧
     strafbar ⟨2026, 1, 1⟩ 2 "3" = some false ∧ strafbar ⟨2026, 1, 1⟩ 7 "4" = none ∧
     strafbar ⟨2026, 1, 1⟩ 9 "2" = none ∧ strafbar ⟨2026, 1, 1⟩ 9 "3" = none ∧
@@ -243,7 +245,13 @@ theorem strafe_grenze : strafbar ⟨2026, 1, 1⟩ 4 "3c" = some true ∧ strafba
     strafbar ⟨2023, 3, 31⟩ 3 "2" = none ∧
     geldstrafeZulaessig ⟨2026, 1, 1⟩ 140000 = some true ∧ geldstrafeZulaessig ⟨2026, 1, 1⟩ 140001 = some false ∧
     folgeNachStrafe ⟨2026, 1, 1⟩ 1 = some .androhung ∧ folgeNachStrafe ⟨2026, 1, 1⟩ 2 = some .untersagung ∧
-    folgeNachStrafe ⟨2026, 1, 1⟩ 0 = none ∧ untersagungsdauerZulaessig 24 = true ∧
-    untersagungsdauerZulaessig 25 = false := by decide
+    folgeNachStrafe ⟨2026, 1, 1⟩ 0 = none ∧ untersagungsdauerZulaessig ⟨2026, 1, 1⟩ 24 = some true ∧
+    untersagungsdauerZulaessig ⟨2026, 1, 1⟩ 25 = some false ∧
+    untersagungsdauerZulaessig ⟨2023, 3, 31⟩ 1 = none := by decide
+
+/-! Grenztage der Fassungen. -/
+
+example : untersagungsdauerZulaessig ⟨2023, 3, 31⟩ 24 = none ∧
+    untersagungsdauerZulaessig ⟨2023, 4, 1⟩ 24 = some true := by decide
 
 end AustrianLawLean.WrBuG

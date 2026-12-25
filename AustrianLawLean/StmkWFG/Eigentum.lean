@@ -57,6 +57,8 @@ Abgefragt (25. 12. 2026): `ris.py judikatur "Stmk WFG 1993 §53"` bei `Justiz` (
 
 * @nicht-modelliert 20000948/p53/abs3: Befugnis, die Zustimmung an die (teilweise) Rückzahlung zu knüpfen, mit Absehen im Härtefall; das Gesetz
   nennt keine Voraussetzung, die sich rechnen ließe.
+* Abs 2a Schlussteil Satz 2: Bei einer sonstigen Übertragung an im selben Haushalt lebende nahestehende Personen entfällt die Prüfung des
+  Familieneinkommens; die Voraussetzungen einer begünstigten Person sind eine Eingabe.
 * Die Folgen eines Verstoßes gegen die Anbietpflicht (Abs 5) regelt § 53 nicht.
 * Die Verordnung nach § 53 Abs 3 letzter Satz (nähere Bestimmungen zur Rückzahlung) und die Höhe des zurückzuzahlenden Teils.
 * Der Vorbehalt „unbeschadet der Bestimmungen der §§ 27 Abs. 2 und 42 Abs. 2“; wer „begünstigte Person“ (§ 2 Z 12) und wer gleichgestellt
@@ -67,7 +69,7 @@ Abgefragt (25. 12. 2026): `ris.py judikatur "Stmk WFG 1993 §53"` bei `Justiz` (
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 53 Stmk WFG 1993 | `zustimmung`, `loeschung`, `verbot_bei_rueckzahlbar`
+-- Modultabelle: § 53 Stmk WFG 1993 | `verbot_bei_rueckzahlbar`, `kein_zustimmungsbedarf_von_todes_wegen`, `loeschung_nicht_am_jahrestag`
 
 namespace AustrianLawLean.StmkWFG.Eigentum
 
@@ -111,12 +113,11 @@ inductive Zustimmung where
   deriving DecidableEq, Repr
 
 /-- § 53 Abs 2 und 2a: Braucht die Übertragung die schriftliche Zustimmung des Landes, und muss das Land sie geben? `verbot`: Das Verbot ist
-    einverleibt. `none` vor dem 1. September 2016.
+    einverleibt. `none` vor dem 1. September 2016 und ohne einverleibtes Verbot: § 53 Abs 2 regelt nur den Fall des einverleibten Verbots.
     @key p53/abs2
     @key p53/abs2a -/
 def zustimmung (stichtag : Datum) (verbot : Bool) (u : Uebertragung) : Option Zustimmung :=
-  if Datum.lt stichtag fassung53 then none
-  else if !verbot then some .nichtErforderlich
+  if Datum.lt stichtag fassung53 || !verbot then none
   else some (match u with
     | .anBeguenstigte true => .zuErteilen
     | .anBeguenstigte false => .erforderlich
@@ -174,10 +175,10 @@ theorem verbot_bei_rueckzahlbar (s : Datum) (h : Datum.lt s fassung53 = false) :
 example : verbotEinzuverleiben ⟨2026, 3, 2⟩ true = some true ∧ verbotEinzuverleiben ⟨2026, 3, 2⟩ false = some false
     ∧ verbotEinzuverleiben ⟨2016, 8, 31⟩ true = none := by decide
 
-/-- Der Erwerb von Todes wegen braucht nie eine Zustimmung: § 53 Abs 2 nennt nur Rechtsgeschäfte unter Lebenden. -/
-theorem kein_zustimmungsbedarf_von_todes_wegen (s : Datum) (v : Bool) (h : Datum.lt s fassung53 = false) :
-    zustimmung s v .vonTodesWegen = some .nichtErforderlich := by
-  cases v <;> simp [zustimmung, h]
+/-- Bei einverleibtem Verbot braucht der Erwerb von Todes wegen keine Zustimmung: § 53 Abs 2 nennt nur Rechtsgeschäfte unter Lebenden. -/
+theorem kein_zustimmungsbedarf_von_todes_wegen (s : Datum) (h : Datum.lt s fassung53 = false) :
+    zustimmung s true .vonTodesWegen = some .nichtErforderlich := by
+  simp [zustimmung, h]
 
 example : zustimmung ⟨2026, 3, 2⟩ true .vonTodesWegen = some .nichtErforderlich := by decide
 example : zustimmung ⟨2026, 3, 2⟩ true (.anBeguenstigte true) = some .zuErteilen := by decide
@@ -185,7 +186,7 @@ example : zustimmung ⟨2026, 3, 2⟩ true (.anBeguenstigte false) = some .erfor
 example : zustimmung ⟨2026, 3, 2⟩ true .anSonstige = some .erforderlich := by decide
 example : zustimmung ⟨2026, 3, 2⟩ true .mindestanteilAnPartner = some .nichtErforderlich := by decide
 example : zustimmung ⟨2026, 3, 2⟩ true .aufteilungNachTrennung = some .nichtErforderlich := by decide
-example : zustimmung ⟨2026, 3, 2⟩ false .anSonstige = some .nichtErforderlich := by decide
+example : zustimmung ⟨2026, 3, 2⟩ false .anSonstige = none := by decide
 example : zustimmung ⟨2016, 8, 31⟩ true .anSonstige = none := by decide
 
 /-- Am achten Jahrestag der Einverleibung besteht noch kein Anspruch, am Tag danach schon. -/

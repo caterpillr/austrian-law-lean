@@ -58,7 +58,7 @@ ließ den zweiten Satz des § 7 Abs 2 mit Ablauf des 31. Dezember 2021 außer Kr
 * § 6 Abs 1 und 2 (Anforderungen an Räume, Zulassung anderer Räume durch die Gemeinde), § 12 (eigener Wirkungsbereich).
 * § 10 Abs 1 zweiter und dritter Satz (Führungsrecht, keine Täuschung), Abs 3 (Anschlag des Gesetzes) und die Verordnung nach § 7 Abs 3 samt ihrer Strafbarkeit.
 * § 14 (Inkrafttreten) außer dem Außerkrafttreten.
-* Die Zukaufregeln der Gewerbeordnung selbst.
+* Die Zukaufregeln der Gewerbeordnung selbst und das Verhältnis der Buschenschank zur Gewerbeordnung 1994 (§ 111 Abs 2 Z 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -86,9 +86,10 @@ def zukaufImGewRahmen (stichtag : Datum) (weinLiter traubenKg flaecheAr : Nat) :
 
 /-- § 3 Abs 3: Zukauf haltbar gemachten heimischen Traubensafts ist zulässig, soweit er die Menge an Trauben nicht
     übersteigt, die aus eigener Fechsung nicht für Wein, Alkoholhältiges, Most oder Sturm verwendet wird. Mengen in
-    Kilogramm Trauben. Über Saft, der nicht heimisch ist, sagt der Absatz nichts (`none`). -/
+    Kilogramm Trauben. Über Saft, der nicht heimisch ist, sagt der Absatz nichts (`none`). Mehr verwendet als gefechst (`verwendetKg >
+    fechsungKg`) ist keine mögliche Eingabe: ebenfalls `none`. -/
 def haltbarerSaftZulaessig (stichtag : Datum) (heimisch : Bool) (zukaufKg fechsungKg verwendetKg : Nat) : Option Bool :=
-  if heimisch then abFassung fassungAb stichtag (decide (zukaufKg ≤ fechsungKg - verwendetKg)) else none
+  if heimisch && decide (verwendetKg ≤ fechsungKg) then abFassung fassungAb stichtag (decide (zukaufKg ≤ fechsungKg - verwendetKg)) else none
 
 /-- Zugekaufte Waren des § 3 Abs 3 und 4. -/
 inductive Zukaufware where
@@ -101,7 +102,8 @@ inductive Zukaufware where
   deriving Repr, DecidableEq
 
 /-- § 3 Abs 4: Diese Waren dürfen nicht zugekauft werden. Den haltbar gemachten Traubensaft nennt der Absatz nicht
-    (`none`; siehe `haltbarerSaftZulaessig`). -/
+    (`none`; siehe `haltbarerSaftZulaessig`). **Lesart:** ‚nicht haltbar gemachtem‘ bezieht sich nur auf den Traubensaft;
+    Most, Preßobst, Obstsaft und Obstwein sind danach verboten, ob haltbar gemacht oder nicht. -/
 def zukaufVerboten (stichtag : Datum) (w : Zukaufware) : Option Bool :=
   if w = .haltbarerTraubensaft then none else abFassung fassungAb stichtag true
 
@@ -205,8 +207,9 @@ def geldstrafeZulaessig (tattag : Datum) (cent : Nat) : Option Bool :=
 
 /-- § 13 Abs 2: Die Untersagung ist geboten, wenn bestraft wurde (nach Abs 1 oder wegen unbefugten Gast- und
     Schankgewerbes) und Wiederholungsgefahr erkennbar ist. -/
-def untersagungNachStrafeGeboten (bestraft : Bool) (wiederholungsgefahr : Wertung := .offen) : Wertung :=
-  Wertung.und (Wertung.ofBool bestraft) wiederholungsgefahr
+def untersagungNachStrafeGeboten (stichtag : Datum) (bestraft : Bool) (wiederholungsgefahr : Wertung := .offen) :
+    Option Wertung :=
+  abFassung fassungAb stichtag (Wertung.und (Wertung.ofBool bestraft) wiederholungsgefahr)
 
 /-! ## Sätze und Beispiele -/
 
@@ -222,6 +225,7 @@ theorem zukauf_gew_grenze : zukaufImGewRahmen ⟨2026, 9, 1⟩ 1500 0 100 = some
 theorem zukauf_haltbar_grenze : haltbarerSaftZulaessig ⟨2026, 9, 1⟩ true 300 1000 700 = some true ∧
     haltbarerSaftZulaessig ⟨2026, 9, 1⟩ true 301 1000 700 = some false ∧
     haltbarerSaftZulaessig ⟨2026, 9, 1⟩ true 1 100 100 = some false ∧
+    haltbarerSaftZulaessig ⟨2026, 9, 1⟩ true 0 100 101 = none ∧
     zukaufVerboten ⟨2026, 9, 1⟩ .haltbarerTraubensaft = none ∧
     haltbarerSaftZulaessig ⟨2026, 9, 1⟩ false 1 100 0 = none ∧
     zukaufVerboten ⟨2026, 9, 1⟩ .nichtHaltbarerTraubensaft = some true ∧
@@ -229,7 +233,7 @@ theorem zukauf_haltbar_grenze : haltbarerSaftZulaessig ⟨2026, 9, 1⟩ true 300
     zukaufVerboten ⟨2026, 9, 1⟩ .obstsaft = some true ∧ zukaufVerboten ⟨2026, 9, 1⟩ .obstwein = some true := by decide
 
 /-- § 4 Abs 2: Fläche außerhalb des Landes: seit 1965 ja, seit 1966 nein; 10 000 m ja, 10 001 m nein. -/
-theorem herkunft_grenze : herkunftZulaessig ⟨2026, 9, 1⟩ ⟨false, true, 1965, 10000⟩ = some true ∧
+theorem herkunft_grenze_noe : herkunftZulaessig ⟨2026, 9, 1⟩ ⟨false, true, 1965, 10000⟩ = some true ∧
     herkunftZulaessig ⟨2026, 9, 1⟩ ⟨false, true, 1966, 10000⟩ = some false ∧
     herkunftZulaessig ⟨2026, 9, 1⟩ ⟨false, true, 1965, 10001⟩ = some false ∧
     herkunftZulaessig ⟨2026, 9, 1⟩ ⟨false, false, 1900, 0⟩ = some false ∧
@@ -263,11 +267,13 @@ theorem angebot_grenzen : erfrischungsSortenZulaessig ⟨2026, 9, 1⟩ 2 = some 
     spielUndTanzVerboten ⟨2026, 9, 1⟩ .tanz = some true ∧ spielUndTanzVerboten ⟨2026, 9, 1⟩ .anderes = none := by decide
 
 /-- § 13: § 5 Abs 3 und § 7 Abs 2 sind strafbar, § 9 nicht, § 7 Abs 3 nicht beantwortet; 730 Euro zulässig, 730,01 nicht. -/
-theorem strafe_grenze : strafbar ⟨2026, 9, 1⟩ 5 3 = some true ∧ strafbar ⟨2026, 9, 1⟩ 7 2 = some true ∧
+theorem strafe_grenze_noe : strafbar ⟨2026, 9, 1⟩ 5 3 = some true ∧ strafbar ⟨2026, 9, 1⟩ 7 2 = some true ∧
     strafbar ⟨2026, 9, 1⟩ 7 3 = none ∧ strafbar ⟨2026, 9, 1⟩ 9 1 = some false ∧
     strafbar ⟨2026, 9, 1⟩ 6 2 = some false ∧ strafbar ⟨2026, 9, 1⟩ 11 1 = some true ∧
     geldstrafeZulaessig ⟨2026, 9, 1⟩ 73000 = some true ∧ geldstrafeZulaessig ⟨2026, 9, 1⟩ 73001 = some false ∧
-    untersagungNachStrafeGeboten true .ja = .ja ∧ untersagungNachStrafeGeboten false .ja = .nein ∧
-    untersagungNachStrafeGeboten true .offen = .offen := by decide
+    untersagungNachStrafeGeboten ⟨2026, 9, 1⟩ true .ja = some .ja ∧
+    untersagungNachStrafeGeboten ⟨2026, 9, 1⟩ false .ja = some .nein ∧
+    untersagungNachStrafeGeboten ⟨2026, 9, 1⟩ true .offen = some .offen ∧
+    untersagungNachStrafeGeboten ⟨2014, 12, 31⟩ true .ja = none := by decide
 
 end AustrianLawLean.NOeBuG
