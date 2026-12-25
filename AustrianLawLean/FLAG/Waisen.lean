@@ -117,6 +117,8 @@ structure AnspruchLage where
   andererPersonZuGewaehren : Bool
   strafvollzug : Bool
   volljaehrig : Bool
+  /-- Anspruch auf eine gleichartige ausländische Beihilfe (§ 4 Abs 1). -/
+  auslandsbeihilfeAnspruch : Bool
 
 /-- § 6 Abs 5 Satz 1 mit Abs 6: Kind ohne überwiegenden Unterhalt der Eltern, nicht ganz öffentlich erhalten (VwGH
     Ro 2020/16/0048), nicht im Strafvollzug.
@@ -132,7 +134,7 @@ def sozialwaise (l : AnspruchLage) : Bool :=
 def anspruch (stichtag : Datum) (l : AnspruchLage) : Option Bool :=
   if Datum.lt stichtag abFassung || l.volljaehrig then none
   else some ((vollwaise l.vater l.mutter || sozialwaise l) && l.wohnsitzOderAufenthaltInland && l.staatsangehoerigkeitErfuellt &&
-    !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren)
+    !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren && !l.auslandsbeihilfeAnspruch)
 
 /-- § 6 Abs 3: Die Jahresbeihilfe der Waise nach Abzug des übersteigenden Einkommens (wie § 5 Abs 1).
 
@@ -148,7 +150,7 @@ def wortlautUnterhalt (ganzKjh ganzSonstigOeffentlich : Bool) : Bool := !ganzKjh
 theorem sozialwaise_wie_vollwaise (s : Datum) (l : AnspruchLage) (hs : Datum.lt s abFassung = false)
     (h : l.volljaehrig = false) (hz : sozialwaise l = true) :
     anspruch s l = some (l.wohnsitzOderAufenthaltInland && l.staatsangehoerigkeitErfuellt &&
-      !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren) := by
+      !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren && !l.auslandsbeihilfeAnspruch) := by
   simp [anspruch, hs, h, hz, Bool.and_assoc]
 
 /-- Die Ausnahme des Abs 6 trifft die Vollwaisen nicht. -/
@@ -160,21 +162,22 @@ theorem strafvollzug_nur_sozialwaise (s : Datum) (l : AnspruchLage) (hs : Datum.
 /-- Nach dem Wortlaut genügte, dass eine Quelle nicht alles trägt; nach der Rechtsprechung schließt die gänzliche Tragung aus. -/
 theorem wortlaut_und_rechtsprechung :
     wortlautUnterhalt true false = true ∧
-    anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .lebtBekannt, false, true, true, true, false, false, false, false⟩ = some false := by
+    anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .lebtBekannt, false, true, true, true, false, false, false, false, false⟩ = some false := by
   decide
 
 /-- Eine Vollwaise mit Wohnsitz im Inland. -/
-def musterVollwaise : AnspruchLage := ⟨.verstorben, .unbekannt, false, false, true, true, false, false, false, false⟩
+def musterVollwaise : AnspruchLage := ⟨.verstorben, .unbekannt, false, false, true, true, false, false, false, false, false⟩
 
 example : anspruch ⟨2026, 12, 25⟩ musterVollwaise = some true := by decide
 example : anspruch ⟨2025, 12, 31⟩ musterVollwaise = none := by decide
 example : anspruch ⟨2026, 1, 1⟩ musterVollwaise = some true := by decide
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with staatsangehoerigkeitErfuellt := false } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with auslandsbeihilfeAnspruch := true } = some false := by decide
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with volljaehrig := true } = none := by decide
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with wohnsitzOderAufenthaltInland := false } = some false := by decide
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with unterhaltVomEhegattenZuLeisten := true } = some false := by decide
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with andererPersonZuGewaehren := true } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .verstorben, true, false, true, true, false, false, false, false⟩ = some false := by
+example : anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .verstorben, true, false, true, true, false, false, false, false, false⟩ = some false := by
   decide
 example : vollwaise .nichtFestgestellt .verschollen = true ∧ vollwaise .verstorben .lebtBekannt = false ∧
     vollwaise .lebtBekannt .verstorben = false := by decide
@@ -182,7 +185,7 @@ example : sozialwaise { musterVollwaise with strafvollzug := true } = false := b
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with strafvollzug := true } =
     anspruch ⟨2026, 12, 25⟩ { musterVollwaise with strafvollzug := false } :=
   strafvollzug_nur_sozialwaise _ _ (by decide) rfl (by decide)
-example : anspruch ⟨2026, 12, 25⟩ musterVollwaise = some (true && true && !false && !false) :=
+example : anspruch ⟨2026, 12, 25⟩ musterVollwaise = some (true && true && !false && !false && !false) :=
   sozialwaise_wie_vollwaise _ _ (by decide) rfl (by decide)
 example : jahresbeihilfeCent 240480 17212 true = 240480 ∧ jahresbeihilfeCent 240480 17312 true = 230480 ∧
     jahresbeihilfeCent 240480 30000 false = 240480 := by decide
