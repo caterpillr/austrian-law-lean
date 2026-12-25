@@ -93,16 +93,16 @@ def rechtzeitigAb (beginn : Datum) (jahre : Nat) (tag : Datum) : Wertung :=
 def rechtzeitigZeile (jahre : Nat) (tag : Datum) : Wertung :=
   if rechtzeitigAb beginnAlt jahre tag = rechtzeitigAb beginnNeu jahre tag then rechtzeitigAb beginnNeu jahre tag else .offen
 
-/-- Ergebnis über alle Lesarten (Beginn und Umbauzeile): `ja` oder `nein` nur, wo sie übereinstimmen. `offen` vor dem 1. August 2025 (kein § 6a) und
+/-- Ergebnis über alle Lesarten (Beginn und Umbauzeile): `ja` oder `nein` nur, wo sie übereinstimmen. `stichtag`: Tag der Prüfung; `offen` vor dem 1. August 2025 (kein § 6a) und
     ohne Frist der Tabelle. -/
-def rechtzeitig (baujahr : Nat) (geaendert : Bool) (tag : Datum) : Wertung :=
-  if tag.lt beginnNeu then .offen
+def rechtzeitig (baujahr : Nat) (geaendert : Bool) (stichtag : Datum) : Wertung :=
+  if stichtag.lt beginnNeu then .offen
   else match fristJahre baujahr geaendert with
     | none => .offen
     | some j =>
-      let w := rechtzeitigZeile j tag
+      let w := rechtzeitigZeile j stichtag
       match fristJahre baujahr false with
-      | some b => if rechtzeitigZeile b tag = w then w else .offen
+      | some b => if rechtzeitigZeile b stichtag = w then w else .offen
       | none => w
 
 /-! ## Sätze -/
