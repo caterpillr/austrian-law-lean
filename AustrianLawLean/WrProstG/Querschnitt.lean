@@ -90,9 +90,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Änderungsanzeigen samt Pläne und Ziviltechnikerbestätigung), § 8 (Betreiberprüfung), § 10 Abs 1
   (zeitliche und örtliche Beschränkungen), § 11 bis § 14 (Aufträge, Untersagung, Schließung), § 15
   (Befugnisse), § 17 Abs 1, Abs 5 lit b und c, Abs 7 bis 12 außer den modellierten Höchstsätzen.
-* Die Schließungsfrist von einem Monat (§ 14 Abs 2) und die Wiederholungsregeln des VStG.
-* Der Verzicht auf Strafe bei Anbahnung im Fahrzeug (§ 17 Abs 9a) und der Strafverzicht für 14- bis 17-Jährige
-  nach § 17 Abs 8 (Beratungsgespräch; bei Nichtteilnahme Geldstrafe bis 200 Euro). Der Tatbestand ‚Ausübung trotz Verbot‘ gibt
+* Die Wiederholungsregeln des VStG. Sofortschließung und Bescheidfrist (§ 14 Abs 1, 2 und 4), § 17 Abs 7, 8 und 9a:
+  `WrProstG.Verfahren`.
+* Der Tatbestand ‚Ausübung trotz Verbot‘ gibt
   die Höchststrafe ohne diesen Strafverzicht an.
 * § 17 Abs 4 lit c (Gebäude mit verbotener Ausübung nach § 6 Abs 1 lit a oder c), Abs 4a (Werbung nach § 10 Abs 2) und Abs 6 lit b
   und Abs 6a. § 17 Abs 7 (keine Verwaltungsübertretung, wenn die Tat zugleich einen gerichtlich strafbaren Tatbestand bildet): die

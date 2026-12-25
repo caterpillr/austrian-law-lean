@@ -1,0 +1,193 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.LandesProstitution.Gemeinsam
+
+/-!
+# Kärntner Prostitutionsgesetz – K-PRG (Verfahren: Schließung, Änderung des Betriebes, Überprüfung, Übergang 1990)
+
+Fassung: RIS, Landesrecht konsolidiert Kärnten, „Fassung vom 25.12.2026“; Gesetzesnummer 10000126. Dokumentnummern:
+§ 10 LKT40009548, § 11 LKT40009549 (je in Kraft seit 1. Jänner 2014), § 17 LKT12001598. Abgefragt am 25. Dezember 2026.
+
+§ 10 Abs 1 K-PRG: „Der Bürgermeister hat die Schließung eines Bordells mit Bescheid zu verfügen, wenn a) ein Bordell ohne
+Bordellbewilligung betrieben wird, oder b) ein Bordell abweichend von der Bordellbewilligung betrieben wird, oder c) ein Bordell
+entgegen den Bestimmungen des § 8 einschließlich der Verordnung nach § 8 Abs. 5 betrieben wird, oder d) den Organen der Behörde iSd
+§ 13 der Zutritt nicht gewährt oder die erforderlichen Auskünfte nicht erteilt werden, oder e) die persönlichen Voraussetzungen des
+§ 6 nachträglich wegfallen.“
+
+§ 10 Abs 1 K-PRG: „Im Fall der Schließung nach lit. e ist mit demselben Bescheid die Bordellbewilligung zu widerrufen.“
+
+§ 10 Abs 1 K-PRG: „Das Vorliegen der persönlichen Voraussetzungen des § 6 ist von der Behörde in regelmäßigen Abständen von
+höchstens einem Jahr, beginnend mit dem Eintritt der Rechtskraft der Bordellbewilligung, zu überprüfen.“
+
+§ 11 K-PRG: „Jede Änderung des Betriebes eines Bordells bedarf vor ihrer Ausführung der Bewilligung, wenn sie sich auf von der
+Bewilligung erfasste Tatbestände erstreckt.“
+
+§ 11 K-PRG: „mit der Maßgabe, dass das Vorliegen der sachlichen Voraussetzungen des § 7 lit. b und h nicht zu prüfen ist, wenn die
+sachlichen Voraussetzungen des § 7 lit. b und h im Zeitpunkt der erstmaligen Erteilung der Bordellbewilligung vorgelegen sind, es
+sei denn, die Änderung des Betriebes bezweckt eine Anhebung der Höchstzahl der Personen, die im Bordell die Prostitution ausüben
+dürfen.“
+
+§ 17 Abs 1 K-PRG: „Dieses Gesetz tritt an dem seiner Kundmachung folgenden Monatsersten in Kraft. (1. November 1990)“
+
+§ 17 Abs 2 K-PRG: „Im Zeitpunkt des Inkrafttretens dieses Gesetzes bestehende Bordelle, für die die Behörde auf Grund einer
+ortspolizeilichen Verordnung einer Gemeinde eine Bewilligung erteilt hat, gelten für einen Zeitraum von drei Jahren als nach diesem
+Gesetz bewilligt.“
+
+§ 17 Abs 4 K-PRG: „Wird rechtzeitig um eine Bewilligung angesucht, dürfen diese Bordelle ohne Bewilligung bis zur Entscheidung der
+Behörde in erster Instanz, längstens aber für die Dauer eines Jahres ab dem Inkrafttreten dieses Gesetzes weiterbetrieben werden,
+wenn der Antragsteller und die verantwortliche Person die persönlichen Voraussetzungen erfüllen und die Bestimmungen des § 8 Abs. 1
+bis 4 eingehalten werden.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+* Rechtssätze des VwGH unter ‚ProstG Krnt 1990 §10‘ und ‚§11‘ gibt es im RIS nicht (Abfrage am 25. Dezember 2026, je 0 Treffer).
+  Die Volltextsuche nach ‚Kärntner Prostitutionsgesetz‘ ergab 14 Entscheidungen des VwGH; die Normzeilen der angezeigten
+  Treffer zum Gesetz nennen §§ 2, 4, 5 und 16, nicht §§ 10, 11 oder 17.
+
+## Geltungsbeginn
+
+* Das Gesetz gilt seit 1. November 1990. §§ 10 und 11 gelten in der heutigen Fassung seit 1. Jänner 2014; die früheren
+  Fassungen sind nicht gelesen, die Funktionen mit Stichtag geben davor `none`. § 17 Abs 1 bis 5 ist die Stammfassung.
+
+## Befunde
+
+* **Nur der Wegfall persönlicher Voraussetzungen führt zum Widerruf** (lit e); bei lit b bis d bleibt die Bewilligung, der Betrieb
+  darf trotzdem nicht laufen (`widerruf_nur_lit_e`).
+* **Ein Jahr ist die Obergrenze des Prüfabstands, nicht der Prüfabstand.**
+* **Die Frist für das Ansuchen der Altbordelle von 1990 fiel auf ein Wochenende** (`altbordell_grenze`).
+
+## Nicht modelliert
+
+* § 10 Abs 1 Satz 4 und 5 (Verständigung; Aufhebung, wenn der Grund weggefallen ist), § 10 Abs 2 Zustellfiktion, § 11 Satz 1
+  und 2 (ob eine Änderung bewilligungspflichtig ist: Tatfrage ohne eigene Rechnung), die
+  Art II der Novellen LGBl. Nr. 10/2005 und 105/2012 (letzterer für die Frage, welche Fassung des § 7 lit b gilt: nicht gelesen).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 10, 11, 17 K-PRG | `widerruf_nur_lit_e`, `altbordell_grenze`, `aenderung_ohne_pruefung`
+
+namespace AustrianLawLean.KtnProstG.Verfahren
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.LandesProstitution.Gemeinsam (zeitfolge)
+
+/-- §§ 10 und 11 gelten in der heutigen Fassung seit 1. Jänner 2014. -/
+def ab2014 (t : Datum) : Bool := zeitfolge ⟨2014, 1, 1⟩ t
+
+/-- Die Gründe des § 10 Abs 1. -/
+structure Schliessungslage where
+  /-- lit a: Betrieb ohne Bordellbewilligung. -/
+  ohneBewilligung : Bool
+  /-- lit b: abweichend von der Bewilligung. -/
+  abweichend : Bool
+  /-- lit c: entgegen § 8 oder der Verordnung nach § 8 Abs 5. -/
+  gegenParagraph8 : Bool
+  /-- lit d: Zutritt oder Auskunft verweigert. -/
+  zutrittVerweigert : Bool
+  /-- lit e: persönliche Voraussetzungen des § 6 nachträglich weggefallen. -/
+  persoenlichWeggefallen : Bool
+
+def Schliessungslage.grund (l : Schliessungslage) : Bool :=
+  l.ohneBewilligung || l.abweichend || l.gegenParagraph8 || l.zutrittVerweigert || l.persoenlichWeggefallen
+
+/-- Muster: kein Grund. -/
+def beispielLage : Schliessungslage :=
+  { ohneBewilligung := false, abweichend := false, gegenParagraph8 := false, zutrittVerweigert := false,
+    persoenlichWeggefallen := false }
+
+/-- § 10 Abs 1: Die Schließung ist bei jedem der fünf Gründe zu verfügen (gebunden). `none` vor dem 1. Jänner 2014. -/
+def schliessen (stichtag : Datum) (l : Schliessungslage) : Option Bool :=
+  if ab2014 stichtag then some l.grund else none
+
+example : schliessen ⟨2026, 1, 1⟩ { beispielLage with ohneBewilligung := true } = some true := by decide
+example : schliessen ⟨2026, 1, 1⟩ { beispielLage with abweichend := true } = some true := by decide
+example : schliessen ⟨2026, 1, 1⟩ { beispielLage with gegenParagraph8 := true } = some true := by decide
+example : schliessen ⟨2026, 1, 1⟩ { beispielLage with zutrittVerweigert := true } = some true := by decide
+example : schliessen ⟨2026, 1, 1⟩ { beispielLage with persoenlichWeggefallen := true } = some true := by decide
+example : schliessen ⟨2026, 1, 1⟩ beispielLage = some false := by decide
+example : schliessen ⟨2013, 12, 31⟩ { beispielLage with ohneBewilligung := true } = none := by decide
+
+/-- § 10 Abs 1 Satz 2: Widerruf der Bordellbewilligung mit demselben Bescheid nur im Fall der lit e. -/
+def widerrufen (stichtag : Datum) (l : Schliessungslage) : Option Bool :=
+  if ab2014 stichtag then some l.persoenlichWeggefallen else none
+
+def alleAusserLitE : Schliessungslage :=
+  { ohneBewilligung := true, abweichend := true, gegenParagraph8 := true, zutrittVerweigert := true,
+    persoenlichWeggefallen := false }
+
+theorem widerruf_nur_lit_e :
+    widerrufen ⟨2026, 1, 1⟩ { beispielLage with persoenlichWeggefallen := true } = some true ∧
+    widerrufen ⟨2026, 1, 1⟩ alleAusserLitE = some false := by decide
+
+/-- § 10 Abs 1 letzter Satz: Überprüfung der persönlichen Voraussetzungen in Abständen von höchstens einem Jahr, beginnend mit der
+Rechtskraft. `some true`: seit mehr als einem Jahr nicht geprüft. `none`: unmögliche Zeitfolge oder Stichtag vor dem 1. Jänner
+2014. -/
+def pruefungUeberfaellig (rechtskraft : Datum) (letzte : Option Datum) (heute : Datum) : Option Bool :=
+  let von := letzte.getD rechtskraft
+  if ab2014 heute && zeitfolge rechtskraft von && zeitfolge von heute then
+    some (Datum.lt (Datum.plusJahre von 1) heute)
+  else none
+
+example : pruefungUeberfaellig ⟨2025, 5, 6⟩ none ⟨2026, 5, 6⟩ = some false := by decide +kernel
+example : pruefungUeberfaellig ⟨2025, 5, 6⟩ none ⟨2026, 5, 7⟩ = some true := by decide +kernel
+example : pruefungUeberfaellig ⟨2020, 5, 6⟩ (some ⟨2026, 1, 5⟩) ⟨2026, 5, 7⟩ = some false := by decide +kernel
+
+/-- § 11 Satz 3: Sind die sachlichen Voraussetzungen des § 7 lit b und h bei der Änderungsbewilligung zu prüfen? Nicht, wenn sie
+bei der erstmaligen Erteilung vorlagen und die Änderung keine Anhebung der Höchstzahl der Personen bezweckt. -/
+def pruefungParagraph7litBundH (stichtag : Datum) (lagenBeiErsterteilungVor anhebungHoechstzahl : Bool) : Option Bool :=
+  if ab2014 stichtag then some (anhebungHoechstzahl || !lagenBeiErsterteilungVor) else none
+
+theorem aenderung_ohne_pruefung :
+    pruefungParagraph7litBundH ⟨2026, 1, 1⟩ true false = some false ∧
+    pruefungParagraph7litBundH ⟨2026, 1, 1⟩ true true = some true ∧
+    pruefungParagraph7litBundH ⟨2026, 1, 1⟩ false false = some true := by decide
+
+/-- § 17 Abs 2: Ein beim Inkrafttreten bewilligtes Bordell gilt drei Jahre als nach diesem Gesetz bewilligt. Je nach Zählweise
+endet der Zeitraum am 31. Oktober oder am 1. November 1993 (Lesart): dort bleibt das Ergebnis `offen`. `none`: Stichtag vor
+dem Inkrafttreten. -/
+def altbewilligungGilt (stichtag : Datum) (beimInkrafttretenBewilligt : Bool) : Option Wertung :=
+  if !zeitfolge ⟨1990, 11, 1⟩ stichtag then none
+  else if !beimInkrafttretenBewilligt then some .nein
+  else some (if Datum.le stichtag ⟨1993, 10, 31⟩ then .ja else if Datum.le stichtag ⟨1993, 11, 1⟩ then .offen else .nein)
+
+example : altbewilligungGilt ⟨1993, 10, 31⟩ true = some .ja ∧ altbewilligungGilt ⟨1993, 11, 1⟩ true = some .offen ∧
+    altbewilligungGilt ⟨1993, 11, 2⟩ true = some .nein ∧ altbewilligungGilt ⟨1990, 10, 31⟩ true = none ∧
+    altbewilligungGilt ⟨1991, 1, 1⟩ false = some .nein := by decide
+
+/-- Ist `tag` noch innerhalb der Monatsfrist des § 17 Abs 4? Sie endet am Samstag, 1. Dezember 1990; ob das Ende auf Montag,
+3. Dezember, rückt, ist offen. Von Hand verglichen, weil die Tageszählung der Fristbausteine erst ab 2000 trägt. -/
+def bisMonatsfrist (tag : Datum) : Wertung :=
+  if Datum.le tag ⟨1990, 12, 1⟩ then .ja else if Datum.le tag ⟨1990, 12, 3⟩ then .offen else .nein
+
+/-- § 17 Abs 4: Ein beim Inkrafttreten bestehendes Bordell in einer Gemeinde ohne Bewilligungspflicht darf nach dem
+Ansuchen binnen einem Monat (bis 1. Dezember 1990, ein Samstag, verschoben auf Montag, 3. Dezember; ob verschoben wird, ist
+offen) längstens ein Jahr ab dem 1. November 1990 weiterbetrieben werden, bis die Behörde in erster Instanz entscheidet.
+`voraussetzungen`: persönliche Voraussetzungen und § 8 Abs 1 bis 4 eingehalten. Ohne Ansuchen endet der Weiterbetrieb mit dem
+Ablauf der Monatsfrist. Das Jahresende liegt je nach Zählweise am 31. Oktober oder am 1. November 1991. `none`: Stichtag vor
+dem Inkrafttreten. -/
+def altbordellDarf (stichtag : Datum) (ansuchen : Option Datum) (entschieden voraussetzungen : Bool) : Option Wertung :=
+  if !zeitfolge ⟨1990, 11, 1⟩ stichtag then none
+  else
+    match ansuchen with
+    | none => some (bisMonatsfrist stichtag)
+    | some a =>
+      if entschieden || !voraussetzungen then some .nein
+      else
+        let jahr : Wertung :=
+          if Datum.le stichtag ⟨1991, 10, 31⟩ then .ja else if Datum.le stichtag ⟨1991, 11, 1⟩ then .offen else .nein
+        some (Wertung.und (bisMonatsfrist a) jahr)
+
+theorem altbordell_grenze :
+    altbordellDarf ⟨1991, 1, 1⟩ (some ⟨1990, 12, 1⟩) false true = some .ja ∧
+    altbordellDarf ⟨1991, 1, 1⟩ (some ⟨1990, 12, 3⟩) false true = some .offen ∧
+    altbordellDarf ⟨1991, 1, 1⟩ (some ⟨1990, 12, 4⟩) false true = some .nein := by decide
+
+example : altbordellDarf ⟨1991, 11, 1⟩ (some ⟨1990, 11, 5⟩) false true = some .offen := by decide
+example : altbordellDarf ⟨1991, 1, 1⟩ (some ⟨1990, 11, 5⟩) true true = some .nein := by decide
+example : altbordellDarf ⟨1990, 12, 4⟩ none false true = some .nein := by decide
+
+end AustrianLawLean.KtnProstG.Verfahren
