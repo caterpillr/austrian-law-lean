@@ -89,19 +89,21 @@ nicht geregelt. -/
 def beginnZulaessig (wahltag beginn : Datum) : Option Bool :=
   if Datum.lt wahltag geltungsbeginn then none else some (Datum.le wahltag (Datum.plusTage beginn 21))
 
-/-- § 1c Abs 1 Satz 1: höchstens 300 Standorte, davon höchstens 50 mit Großplakaten. -/
+/-- § 1c Abs 1 Satz 1: höchstens 300 Standorte, davon höchstens 50 mit Großplakaten. Die Zusammenrechnung mit Standorten von Einheiten und Personen (Abs 1 Satz 3) und die Ausnahme für mobile Plakate (Abs 4) sind vom Aufrufer vorzunehmen. -/
 def standorteZulaessig (wahltag : Datum) (standorte grossStandorte : Nat) : Option Bool :=
   if Datum.lt wahltag geltungsbeginn then none
   else some (decide (standorte ≤ 300) && decide (grossStandorte ≤ 50) && decide (grossStandorte ≤ standorte))
 
-/-- § 1c Abs 1 Satz 2: höchstens drei Plakate oder zwei Großplakate je Standort; beides gemischt ist offen. -/
+/-- § 1c Abs 1 Satz 2: höchstens drei Plakate oder zwei Großplakate je Standort; eine Überschreitung einer der beiden Zahlen ist auch gemischt
+unzulässig, die Mischung innerhalb beider Grenzen ist offen. -/
 def standortBestueckungZulaessig (wahltag : Datum) (plakate grossplakate : Nat) : Option Wertung :=
   if Datum.lt wahltag geltungsbeginn then none else some (
-  if plakate = 0 then if grossplakate ≤ 2 then .ja else .nein
+  if 3 < plakate ∨ 2 < grossplakate then .nein
+  else if plakate = 0 then if grossplakate ≤ 2 then .ja else .nein
   else if grossplakate = 0 then if plakate ≤ 3 then .ja else .nein
   else .offen)
 
-/-- § 1c Abs 2 Satz 3: letzter Tag der Bekanntgabe: Ende des ersten Tages nach dem Beginn der Verwendung. -/
+/-- § 1c Abs 2 Satz 3: letzter Tag der Bekanntgabe: Ende des ersten Tages nach dem Beginn der Verwendung. Ein Fristende an einem freien Tag ist hier nicht verschoben (nicht geregelt). -/
 def bekanntgabeBis (beginn : Datum) : Option Datum :=
   if Datum.lt beginn geltungsbeginn then none else some (Datum.plusTage beginn 1)
 
@@ -117,9 +119,9 @@ def spendeAusweisen (berichtsjahr cent : Nat) : Option Bool :=
 
 /-- § 10b Abs 2: Unternehmen mit mindestens 5 % direkten Anteilen oder 10 % indirekten Anteilen oder Stimmrechten
 (in Prozentpunkten). -/
-def unternehmenAnfuehren (berichtsjahr direktProzent indirektProzent : Nat) : Option Bool :=
+def unternehmenAnfuehren (berichtsjahr direktProzent indirektProzent stimmrechteProzent : Nat) : Option Bool :=
   if berichtsjahr < geltungsbeginn.jahr then none
-  else some (decide (5 ≤ direktProzent) || decide (10 ≤ indirektProzent))
+  else some (decide (5 ≤ direktProzent) || decide (10 ≤ indirektProzent) || decide (10 ≤ stimmrechteProzent))
 
 /-- § 10b Abs 5: Beratungsunternehmen und Werbeagenturen mit mehr als 1 000 Euro Jahresentgelt. -/
 def agenturAnfuehren (berichtsjahr cent : Nat) : Option Bool :=
@@ -168,7 +170,7 @@ def litBGrund (ereignis : Datum) (beginnVerletzt zahlVerletzt : Bool) (geringfue
 
 /-- § 12 Abs 1 lit c: Rückzahlung, wenn auch die Nachfrist (höchstens drei Monate) erfolglos abläuft. `nachfristMonate` wird
 behördlich gesetzt; `erfuelltMonate` sind die Monate bis zur Erfüllung nach Fristbeginn (`none`: nie). `none`: unzulässig
-lange Nachfrist. -/
+lange Nachfrist. `erfuelltMonate` zählt angefangene Monate. -/
 def litCGrund (ereignis : Datum) (nachfristMonate : Nat) (erfuelltMonate : Option Nat) : Option Bool :=
   if Datum.lt ereignis geltungsbeginn ∨ 3 < nachfristMonate then none else some <| match erfuelltMonate with
   | some e => decide (nachfristMonate < e)
@@ -200,15 +202,16 @@ theorem vbgStandorte_grenzen :
     standorteZulaessig ⟨2024, 10, 13⟩ 300 51 = some false ∧ standorteZulaessig ⟨2019, 10, 13⟩ 1 0 = none ∧
     standortBestueckungZulaessig ⟨2024, 10, 13⟩ 3 0 = some .ja ∧ standortBestueckungZulaessig ⟨2024, 10, 13⟩ 4 0 = some .nein ∧
     standortBestueckungZulaessig ⟨2024, 10, 13⟩ 0 2 = some .ja ∧ standortBestueckungZulaessig ⟨2024, 10, 13⟩ 0 3 = some .nein ∧
-    standortBestueckungZulaessig ⟨2024, 10, 13⟩ 1 1 = some .offen := by
+    standortBestueckungZulaessig ⟨2024, 10, 13⟩ 1 1 = some .offen ∧ standortBestueckungZulaessig ⟨2024, 10, 13⟩ 3 2 = some .offen ∧
+    standortBestueckungZulaessig ⟨2024, 10, 13⟩ 4 1 = some .nein ∧ standortBestueckungZulaessig ⟨2024, 10, 13⟩ 1 3 = some .nein := by
   decide +kernel
 
 /-- §§ 10b und 10c: die Schwellen. -/
 theorem vbgSchwellen :
     mitgliedsbeitragNennen 2024 29999 = some false ∧ mitgliedsbeitragNennen 2024 30000 = some true ∧
     spendeAusweisen 2024 14999 = some false ∧ spendeAusweisen 2024 15000 = some true ∧
-    unternehmenAnfuehren 2024 4 9 = some false ∧ unternehmenAnfuehren 2024 5 0 = some true ∧
-    unternehmenAnfuehren 2024 0 10 = some true ∧ agenturAnfuehren 2024 100000 = some false ∧
+    unternehmenAnfuehren 2024 4 9 9 = some false ∧ unternehmenAnfuehren 2024 5 0 0 = some true ∧
+    unternehmenAnfuehren 2024 0 10 0 = some true ∧ unternehmenAnfuehren 2024 0 0 10 = some true ∧ agenturAnfuehren 2024 100000 = some false ∧
     agenturAnfuehren 2024 100001 = some true ∧ prueferZulaessig 2024 4 false = some true ∧
     prueferZulaessig 2024 5 false = some false ∧ prueferZulaessig 2024 9 true = some true ∧
     rechenschaftsFrist 2025 = some ⟨2026, 9, 30⟩ ∧ rechenschaftsFrist 2022 = none ∧ spendeAusweisen 2022 20000 = none := by

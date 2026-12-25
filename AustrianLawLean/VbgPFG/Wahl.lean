@@ -45,7 +45,7 @@ dem 1. Jänner 2023; die Berechnungsgrundlage (‚Gehaltsklasse 17, Gehaltsstufe
 
 * **Eine Fraktion mit drei Mitgliedern bekommt mehr als das Sechsfache einer mit zweien (`vbgFraktion_sprung`):** 360 % statt 54 %.
 * **Mehr Mitglieder senken den Anspruch nie, wenn sonst alles gleich bleibt (`vbgFraktion_monoton`).**
-* **Wer keinen Antrag stellt, mindert die Anteile der anderen nicht und erhöht sie auch nicht (`vbgAnteil_ohne_antrag`).**
+* **Wer keinen Antrag stellt, mindert die Anteile der anderen nicht und erhöht sie auch nicht (`vbgAnteil_unabhaengig_vom_antrag`).**
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -127,7 +127,7 @@ def prozent (mitglieder : Nat) (inLandesregierung : Bool) : Option Nat :=
   else some ((if inLandesregierung then 360 else 370) + 27 * (mitglieder - 8))
 
 /-- § 7 Abs 2: Monatsbetrag in Hundertstel Cent: Prozentsatz abzüglich der zur Verfügung gestellten Bediensteten (Summe ihrer
-Beschäftigungsausmaße in Prozent), mal Grundlage in Cent. -/
+Beschäftigungsausmaße in Prozent), mal Grundlage in Cent. **Annahme:** Die Fraktion hat nicht nach § 9 Abs 3 auf ihre Ansprüche verzichtet. -/
 def fraktionBetragHundertstelCent (stichtag : AustrianLawLean.Grundlagen.Datum) (grundlageCent mitglieder : Nat)
     (inLandesregierung : Bool) (bedienstetenProzent : Nat) : Option Nat :=
   if AustrianLawLean.Grundlagen.Datum.lt stichtag geltungsbeginn then none else
@@ -147,6 +147,19 @@ theorem vbgNenner_unabhaengig_vom_antrag (l : List Antragslage) :
   induction l with
   | nil => rfl
   | cons a t ih => simp [stimmenNenner, ih]
+
+/-- § 3 Abs 3: der Anteil einer Partei hängt nicht davon ab, wer in der Liste beantragt hat, für jede Liste. -/
+theorem vbgAnteil_unabhaengig_vom_antrag (rest : Nat) (l : List Antragslage) (a : Antragslage) (f : Antragslage → Bool) :
+    anteilCent rest (l.map fun x => { x with beantragt := f x }) a = anteilCent rest l a := by
+  have h : stimmenNenner (l.map fun x => { x with beantragt := f x }) = stimmenNenner l := by
+    induction l with
+    | nil => rfl
+    | cons b t ih => simp [stimmenNenner, ih]
+  unfold anteilCent
+  rw [h]
+
+example : anteilCent 1000 (([⟨⟨true, 3, 60⟩, true⟩, ⟨⟨true, 3, 40⟩, false⟩] : List Antragslage).map fun x => { x with beantragt := true })
+    ⟨⟨true, 3, 60⟩, true⟩ = some 600 := by decide
 
 /-- § 3 Abs 3: ob die zweite Partei beantragt, ändert den Anteil der ersten nicht. -/
 theorem vbgAnteil_ohne_antrag :

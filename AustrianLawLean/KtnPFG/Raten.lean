@@ -49,7 +49,8 @@ Abfrage vom 25. Dezember 2026 (RIS, VfGH, VwGH, LVwG; ‚Parteienförderung Wahl
 ## Befunde
 
 * **Die aliquote Kürzung hält den Rahmen auch nach dem Abrunden ein (`ktnKuerzung_haelt_rahmen`).**
-* **Die am Wahltag fällige Rate zählt mit den neuen Mitgliedern (`ktnRate_am_wahltag`).**
+* **Bei einer vor und nach der Wahl vertretenen Partei zählt die am Wahltag fällige Rate mit den neuen Mitgliedern, im Beispiel
+  `ktnRate_am_wahltag`.**
 * **Die Prüferrotation erlaubt die fünfte Prüfung, die sechste nicht (`ktnPruefer_grenze`).**
 
 Keine Rechtsauskunft. Siehe README.
@@ -128,7 +129,7 @@ structure Wahljahr where
 
 /-- § 3 Abs 7 und 8: Zahl der Mitglieder, die der am `faellig` fälligen Vierteljahresrate zugrunde liegt; `some 0` heißt, die Rate
 wird nicht ausgezahlt. `none`: für diesen Wahltag (vor 2019) oder diese Rate nicht geregelt (die Partei ist weder vorher noch
-nachher vertreten, oder die Rate ist am Wahltag fällig und die Partei scheidet aus). -/
+nachher vertreten, oder die Rate ist am Wahltag fällig und die Partei scheidet aus). Ebenso `none`: eine neu einziehende Partei bei einer vor dem Wahltag fälligen Rate (kein Anspruch). -/
 def mitgliederFuerRate (w : Wahljahr) (faellig : Datum) : Option Nat :=
   if Datum.lt w.wahltag ⟨2019, 1, 1⟩ then none
   else if w.vorherVertreten then
@@ -140,13 +141,16 @@ def mitgliederFuerRate (w : Wahljahr) (faellig : Datum) : Option Nat :=
 
 /-! ## § 4 Rechenschaft -/
 
+/-- § 4 gilt in der gerechneten Fassung seit dem 1. September 2013. -/
+def beginnRechenschaft : Datum := ⟨2013, 9, 1⟩
+
 /-- § 4 Abs 3 Satz 2: darf derselbe Wirtschaftsprüfer prüfen, wenn er die Partei bisher `bisher` mal hintereinander geprüft hat? -/
 def prueferZulaessig (stichtag : Datum) (bisher : Nat) : Option Bool :=
-  if Datum.lt stichtag geltungsbeginn then none else some (decide (bisher < 5))
+  if Datum.lt stichtag beginnRechenschaft then none else some (decide (bisher < 5))
 
 /-- § 4 Abs 2 lit b Z 10: „sonstige Aufwandsarten, wobei solche über 10.000 Euro gesondert auszuweisen sind“ (Betrag in Cent). -/
 def sonstigeGesondert (stichtag : Datum) (betragCent : Nat) : Option Bool :=
-  if Datum.lt stichtag geltungsbeginn then none else some (decide (1000000 < betragCent))
+  if Datum.lt stichtag beginnRechenschaft then none else some (decide (1000000 < betragCent))
 
 /-- § 4 Abs 5: erlischt für das der Überprüfung folgende Kalenderjahr der Anspruch? `erfuellt`: Tag der Erfüllung der Pflichten
 nach Abs 4 (`none`: nicht erfüllt); `stand`: Tag der Beurteilung. Vor dem Ende des Folgejahres ist eine noch offene Pflicht kein

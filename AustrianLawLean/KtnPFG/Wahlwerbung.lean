@@ -100,7 +100,8 @@ def summe : List Nat → Nat
 
 /-- Ausgaben einer Wahlpartei (oder mehrerer Parteien mit demselben Wahlvorschlag). -/
 structure Ausgaben where
-  /-- § 5 Abs 1 Satz 2: Wahlwerbungsausgaben der unterstützenden Parteien, je Partei in Cent (ohne Personenwerbung der Wahlwerber). -/
+  /-- § 5 Abs 1 Satz 2: Wahlwerbungsausgaben der unterstützenden Parteien, je Partei in Cent (ohne Personenwerbung der Wahlwerber; sonstige
+      Ausgaben einzelner Wahlwerber sind hier mitzuzählen). -/
   parteien : List Nat
   /-- § 5 Abs 1 Satz 3: je Wahlwerber die Ausgaben für auf seine Person abgestimmte Wahlwerbung in Cent. -/
   personenwerbung : List Nat
@@ -131,11 +132,11 @@ def berichtRechtzeitig (wahltag einlangen : Datum) : Option Wertung :=
   else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate wahltag 3) einlangen)
 
 /-- § 5 Abs 4 in der Lesart des VfGH (B 1302/2013): Verlust des Antragsrechts, wenn die Höchstsumme überschritten oder der Bericht
-nicht (rechtzeitig) vorgelegt ist. -/
+nicht (rechtzeitig) vorgelegt ist. **Annahme:** Es geht um eine Landtagspartei, die an der Wahlwerbung teilgenommen hat (§ 5 Abs 3, siehe `berichtspflichtig`). -/
 def antragsrechtVerloren (ueberschritten : Bool) (berichtOk : Wertung) : Wertung :=
   if ueberschritten then .ja else berichtOk.nicht
 
-/-- Die reine Wortlautlesart des § 5 Abs 4: nur der Bericht. -/
+/-- Die reine Wortlautlesart des § 5 Abs 4: nur der Bericht. **Annahme** wie bei `antragsrechtVerloren`: berichtspflichtige Landtagspartei. -/
 def antragsrechtVerlorenWortlaut (berichtOk : Wertung) : Wertung :=
   berichtOk.nicht
 

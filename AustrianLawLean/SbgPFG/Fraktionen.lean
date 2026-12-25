@@ -42,11 +42,11 @@ Abfrage vom 25. Dezember 2026 (RIS, VfGH, VwGH, LVwG; ‚Fraktionsförderung Klu
 
 ## Befunde
 
-* **Der Jahresbetrag für Personal und Sachaufwand wächst mit der Stärke nur, wenn die Kosten der Gruppe c höchstens das Doppelte
-  der Gruppe a betragen (`sbgStaffel_monoton`):** Beim Übergang von acht auf neun Mitglieder kommt eine Stelle a hinzu, eine halbe
+* **Der Jahresbetrag für Personal und Sachaufwand sinkt mit wachsender Stärke nicht, wenn die Kosten der Gruppe c höchstens das
+  Doppelte der Gruppe a betragen (`sbgStaffel_monoton`); sonst kann er sinken:** Beim Übergang von acht auf neun Mitglieder kommt eine Stelle a hinzu, eine halbe
   Stelle c fällt weg.
-* **Ein nach dem Ende der Dreimonatsfrist (samt möglicher Verschiebung) gestellter Antrag verschiebt den Beginn
-  (`sbgBeginn_spaeter_antrag`).**
+* **Ein nach dem Ende der Dreimonatsfrist (samt möglicher Verschiebung) gestellter Antrag kann den Beginn
+  verschieben (Beispiel `sbgBeginn_spaeter_antrag`).**
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -139,7 +139,7 @@ def nachAbzugHalbeCent (k : Kosten) (stichtag : Datum) (n bereitgestellt : Nat) 
 
 /-! ## § 11 Rechenschaft -/
 
-/-- § 11 Abs 5: Spenden einer Person, deren Jahresgesamtbetrag 500 € übersteigt, sind auszuweisen (Betrag in Cent). -/
+/-- § 11 Abs 5: Spenden einer Person, deren Jahresgesamtbetrag 500 € übersteigt, sind auszuweisen (Betrag in Cent). Vor dem Geltungsbeginn des Moduls (13. Juni 2018) antwortet die Funktion nicht, auch wenn § 11 früher galt. -/
 def spendeAuszuweisen (berichtsjahr betragCent : Nat) : Option Bool :=
   if Datum.lt ⟨berichtsjahr, 12, 31⟩ geltungsbeginn then none else some (decide (50000 < betragCent))
 

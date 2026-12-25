@@ -184,7 +184,7 @@ structure Wahlwerberin where
   /-- § 12 Abs 1: abgegebene Wählerstimmen. -/
   abgegeben : Nat
 
-/-- § 12 Abs 1: Anspruch auf den Wahlwerbungskostenbeitrag (auf Antrag): nicht vertreten, kein Mandat, mindestens 1 %. -/
+/-- § 12 Abs 1: Anspruch auf den Wahlwerbungskostenbeitrag (auf Antrag): nicht vertreten, kein Mandat, mindestens 1 %. **Annahme:** Es handelt sich um eine politische Partei. -/
 def beitragsberechtigt (w : Wahlwerberin) : Bool :=
   !w.imLandtag && w.mandate == 0 && decide (w.abgegeben ≤ 100 * w.stimmen)
 

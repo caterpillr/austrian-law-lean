@@ -6,7 +6,8 @@ import AustrianLawLean.Grundlagen.Fristende
 Fassung: RIS, Landesrecht Salzburg, Salzburger Parteienförderungsgesetz (Gesetzesnummer `10000389`), konsolidierte Fassung vom
 21. Dezember 2026, StF LGBl Nr 79/1981, letzte Änderung LGBl Nr 133/2025. Dokumentnummern: § 3 (`LSB40000341`), § 4 (`LSB40030175`,
 in Kraft bis 31. Dezember 2026; ab 1. Jänner 2027 `LSB40030177`, Abs 1 bis 3 wortgleich), § 5 (`LSB40027340`), § 6 (`LSB40017480`),
-§ 16 (`LSB40032182`).
+§ 16 (`LSB40032182`, seit 23. Dezember 2026,
+abgerufen am 25. Dezember 2026).
 
 Zitate (wörtlich, RIS, CC BY 4.0):
 * **§ 3 Abs 2:** „Die Parteienförderung ist bis längstens 1. September des Jahres zu beantragen, das dem Jahr, für das die Förderung
@@ -66,7 +67,7 @@ Das Modell folgt dem geltenden Wortlaut; ein eigener Rechtsprechungssatz ist nic
 ## Befunde
 
 * **Der Sockelbetrag ist wertgesichert:** § 4 Abs 2 nennt 112 950 Euro, Abs 4 passt den Betrag an den Verbraucherpreisindex an (§ 16 Abs 7
-  und 10 setzen das für einzelne Jahre aus). Der Betrag eines Jahres lässt sich deshalb nicht einfach aus Abs 2 ablesen.
+  sowie Abs 10 und 11 setzen das für einzelne Jahre aus). Der Betrag eines Jahres lässt sich deshalb nicht einfach aus Abs 2 ablesen.
 * **Jedes weitere Mitglied bringt das 1,11-Fache des Sockels (`jahresbetrag_je_mitglied`):** Mit dem Betrag des Gesetzestexts sind das
   125 374,50 Euro, für zwei Mitglieder zusammen mit dem Sockel 363 699 Euro (Rechenbeispiel).
 * **Die Antragsfrist liegt vor dem Jahr, für das gefördert wird (`sbgAntragsfrist_grenze`):** Für das Förderjahr 2027 ist der Antrag am
