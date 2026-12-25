@@ -20,7 +20,8 @@ open AustrianLawLean.NOeLVBG
 
 /-- **Frage:** Bekomme ich als Vertragsbediensteter des Landes Niederösterreich nach drei Jahren Dienst bei Grippe länger als
 sechs Wochen das volle Entgelt? **Antwort:** Nein. Unter fünf Jahren sind es 42 Kalendertage voll (angerechnet werden auch frühere
-Krankenstände), danach für weitere 42 Kalendertage 40 v.H.; zur Höhe des Gesamtbezugs siehe die Anrechnung nach § 40 Abs 10. -/
+Krankenstände), danach für weitere 42 Kalendertage 40 v.H. Frühere Dienstzeiten bei Gebietskörperschaften können nach § 40 Abs 10 auf die
+fünf Jahre angerechnet werden; dann können es 91 Kalendertage sein. -/
 theorem frage_noelvbg_krankenstand :
     Dienstverhinderung.hoeheAmTag 36 0 6 42 = .voll ∧ Dienstverhinderung.hoeheAmTag 36 0 6 43 = .vierzig := by decide
 

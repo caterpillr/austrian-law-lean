@@ -114,3 +114,7 @@ gelesen). Vorschlag: beides in die Antwort (‚nicht im Eintrittsjahr, nicht im 
 | 4.1, 4.2 | Köpfe berichtigt. |
 
 Nachprüfung der Korrekturen (dritter Agent): `ruhezeit` bei Abs 2 und Abs 5 zugleich, `jubilaeum` bei feststehendem Verlust ab 35 Jahren und `verjaehrt` bei Fristende am 21. März 2020 nachgebessert.
+
+Schlussdurchsicht: `folge` gab bei kündbaren Bediensteten trotz verletzter Pflicht nach § 58 ein sicheres Ende; RS0125344 betrifft nur
+die Frist des § 60 Abs 2, daher jetzt `offen` (Analogie) mit Beispiel. Die Antwort zum Krankenstand beschrieb § 40 Abs 10 falsch: Er
+rechnet Dienstzeiten auf die Dauer an, nicht auf die Höhe.

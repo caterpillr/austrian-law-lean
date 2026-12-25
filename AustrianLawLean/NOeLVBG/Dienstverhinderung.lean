@@ -318,20 +318,23 @@ inductive Folge where
   deriving DecidableEq, Repr
 
 /-- § 60 Abs 1 lit d, Abs 2. Die Ausnahme „vereinbarte Fortsetzung“ steht in Abs 1 lit d; ob sie auch Abs 2 erfasst, folgt aus dem
-Verweis auf „Abs. 1 lit.d“ (**Lesart**). `none` vor dem Fassungsbeginn des § 40. -/
+Verweis auf „Abs. 1 lit.d“ (**Lesart**). RS0125344 betrifft nur die Frist des Abs 2; ob der Gedanke auch bei kündbaren Bediensteten
+(Abs 1 lit d) gilt, wäre eine **Analogie** und bleibt `offen`. `none` vor dem Fassungsbeginn des § 40. -/
 def folge (beurteilungstag : Datum) (l : Langzeit) : Option Folge :=
   if imZeitraum beurteilungstag = false then none else
   some <|
     if l.jahrErreicht = false || l.fortsetzungVereinbart then .endetNicht
-    else if l.abs2Gruppe = false then .endetMitAblauf
+    else if l.abs2Gruppe = false then (if l.berufungAufFristVerwehrt = .nein then .endetMitAblauf else .offen)
     else match l.berufungAufFristVerwehrt with
       | .ja => .endetNicht
       | .offen => .offen
       | .nein => if l.pensionsanspruch then .endetMitAblauf else .endetSpaeter
 
-/-- Ein Jahr Krankenstand: kündbar endet es, unkündbar ohne Pensionsanspruch erst später, mit verletzter § 58-Pflicht gar nicht. -/
+/-- Ein Jahr Krankenstand: kündbar endet es, unkündbar ohne Pensionsanspruch erst später, mit verletzter § 58-Pflicht gar nicht
+(kündbar: offen). -/
 theorem folge_beispiele_noelvbg :
     folge ⟨2026, 3, 2⟩ ⟨true, false, false, false, .nein⟩ = some .endetMitAblauf ∧
+    folge ⟨2026, 3, 2⟩ ⟨true, false, false, false, .ja⟩ = some .offen ∧
     folge ⟨2026, 3, 2⟩ ⟨true, true, false, false, .nein⟩ = some .endetNicht ∧
     folge ⟨2026, 3, 2⟩ ⟨false, false, false, false, .nein⟩ = some .endetNicht ∧
     folge ⟨2026, 3, 2⟩ ⟨true, false, true, true, .nein⟩ = some .endetMitAblauf ∧
