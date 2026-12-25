@@ -71,3 +71,7 @@ Zwei Bilder oben auf der Seite, Modul `Hundehaltung/DiagrammAnschaffung.lean`: K
 Bundesland mit Rasse (15 Knoten). Vereinfacht: ohne Fristen und Befreiungen der Landeskurse, ohne Mindestalter für
 auffällige Hunde, ohne Gemeindeverordnungen; Salzburg, Steiermark und Tirol sowie Kärnten und Burgenland in je einem
 Ende. Für die Ausgabe sind `tools/DotExport.lean` und `tools/dot_export.sh` um die zwei Bilder ergänzt.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `fd347ac26`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

@@ -71,3 +71,7 @@ Die Seite Fristen führte Arbeiten an Haus oder Wohnung bei 2 Jahren; nach RS001
   Stunden, 12/22 Jahre, Beispieldatum, Zeilentext, Berufsbezeichnung, gelöschte Zeile, `jahre`, `art`, `hoechstens`).
 * Lean-Mutation: `GlBG/Bewerbung` 2 von 2 gültigen getötet; `VerG/Aufbewahrung` zunächst 8 Grenzmutanten überlebt, nach Ergänzung der
   Grenzfälle 14 von 14 getötet.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `fd347ac26`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
