@@ -26,7 +26,7 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 62 Abs 5:** „Im Straferkenntnis kann auch auf den zeitlichen oder dauernden Verlust der Fähigkeit eine Tiroler Fischerkarte
   oder Gastfischerkarte zu erlangen, erkannt werden.“
 * **§ 17 Abs 5:** Zur Fischerprüfung sind Personen zuzulassen, die „im Jahr der Prüfung das 14. Lebensjahr
-  vollenden oder vollendet haben“ (nicht modelliert).
+  vollenden oder vollendet haben“ (`TirFischG.pruefungsZulassung`).
 * **§ 32 Abs 1 und 2:** Schonzeiten und Brittelmaße setzt die Landesregierung durch Verordnung fest; das Fangen
   während der Schonzeit oder unter dem Brittelmaß ist nach § 32 Abs 2 verboten. Die Schonzeiten selbst sind hier
   nicht modelliert.
@@ -54,21 +54,20 @@ Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. D
   Höchstdauer in der Wertung; `TirFischG/Versagung.lean` rechnet sie je Grund. Liegt kein Grund vor, kommt es auf diese Wertungen nicht an
   (`tirolKarteVoraussetzungen_ohne_grund`).
 * **Gastfischerkarte (§ 31 Abs 2 lit a):** Auch die Gastfischerkarte darf nur an Personen ausgegeben werden, die „das 14. Lebensjahr vollendet haben“;
-  das Modell bildet sie nicht ab.
+  das steht in `TirFischG.gastAusgabe`.
 * **Begleitfischen unter 14 (§ 28 Abs 2 lit a):** Personen unter 14 Jahren (und Personen mit physischer oder
   psychischer Einschränkung nach lit b) dürfen mit schriftlicher Zustimmung des Fischereiausübungsberechtigten ohne
   die Voraussetzungen nach § 28 Abs 1 fischen, wenn sie von einer Person begleitet werden, die rechtmäßig fischt.
-  Das Modell erfasst nur die Ausstellung der Karte, nicht diese Begleitregel.
+  Diese Begleitregel steht in `TirFischG.begleitfischen`.
 
 **Reichweite:** `ja` heißt nur: die in § 16 Abs 2 und § 18 Abs 1 geprüften Voraussetzungen liegen vor; Zuständigkeit
 (§ 16 Abs 1), Nachweis (§ 16 Abs 3) und Antrag sind nicht geprüft.
 
 ## Nicht modelliert
 
-* § 16 Abs 1, 3 und 4 (Zuständigkeit, Nachweis der Eignung, JAFAT); § 17 (Fischerprüfung, Zulassung ab 14 im Jahr der
-  Prüfung); § 18 Abs 1 lit a, c, d und e im Einzelnen (nur als Tatsache `grund`; die Gründe sind gebündelt) und die Bemessung der Dauer
+* § 16 Abs 1, 3 und 4 (Zuständigkeit, Nachweis der Eignung, JAFAT); § 18 Abs 1 lit a, c, d und e im Einzelnen (nur als Tatsache `grund`; die Gründe sind gebündelt) und die Bemessung der Dauer
   (die Rahmen von einem Jahr bis drei oder sechs Jahren rechnet `TirFischG/Versagung.lean`), § 18 Abs 2 und 3
-  (Einziehung, Verständigung; den Neubeginn der Dauer nach Abs 2 Satz 2 rechnet `TirFischG/Versagung.lean`); § 28 (Begleitfischen); § 31 (Gastfischerkarte, ab 14); § 32 (Schonzeiten und Brittelmaße, Verordnung);
+  (Einziehung, Verständigung; den Neubeginn der Dauer nach Abs 2 Satz 2 rechnet `TirFischG/Versagung.lean`); §§ 17, 28, 31 und 62 (Prüfung, Begleitfischen, Gastfischerkarte, Strafen) stehen in `TirFischG/Gastkarte.lean`; § 32 (Schonzeiten und Brittelmaße, Verordnung);
   § 62 Abs 5 nur als Grundlage der Tatsache `aberkannt` (Straferkenntnis, Verlust der Fähigkeit), nicht als eigene Prüfung (Beginn und Ende
   eines zeitlichen Verlusts: `TirFischG/Versagung.lean`).
 -/
