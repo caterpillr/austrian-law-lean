@@ -1,3 +1,4 @@
+import AustrianLawLean.KartG.Fruehjahr2020
 import AustrianLawLean.UbG.Fristen
 import AustrianLawLean.WettbG.Anmeldegebuehr
 import AustrianLawLean.Grundlagen.Wertung
@@ -9,6 +10,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Kartellgesetz 200
 § 12 (`NOR40236033`), § 13 (`NOR40277135`), § 14 (`NOR40277136`) und § 17 (`NOR40065802`). § 10, § 11, § 13 und § 14 gelten in dieser Fassung seit
 24. April 2026 (Verweise auf das Europäische Medienfreiheitsgesetz und das europäische Gremium für Mediendienste). Eine Abfrage mit
 `--datum 2028-01-01` liefert für § 11 und § 14 dieselben Dokumentnummern wie die geltende Fassung; eine kundgemachte künftige Fassung gibt es nicht.
+Im Frühjahr 2020 galten § 11 (`NOR40146404`) und § 14 (`NOR40146405`) mit denselben Fristen, aber ohne die Verlängerung bei Medienzusammenschlüssen (Abfrage mit `--datum 2020-04-15`). Dazu § 6 des 1. COVID-19-Justiz-Begleitgesetzes (`NOR40221462`), Fassung vom 1. Mai 2020.
 
 Zitate:
 * **§ 10 Abs 4 KartG (Satz 1):** „Jeder Unternehmer, dessen rechtliche oder wirtschaftliche Interessen durch den Zusammenschluss berührt werden,
@@ -52,6 +54,8 @@ Zitate:
   gegenüber einer Amtspartei (§ 40) zur Einhaltung von Beschränkungen oder Auflagen verpflichtet haben, um die Unterlassung oder Zurückziehung eines
   Prüfungsantrags zu erreichen.“
 * **§ 17 Abs 3 KartG:** „Verträge sind unwirksam, soweit sie dem Durchführungsverbot widersprechen.“
+* **§ 6 1. COVID-19-JuBG:** „Für Zusammenschlussanmeldungen (§ 9 KartG 2005), die vor dem 30. April 2020 bei der Bundeswettbewerbsbehörde einlangen, läuft die Frist für den Prüfungsantrag nach § 11 KartG 2005 ab dem 1. Mai 2020. Für
+  Prüfungsanträge, die im Zeitpunkt des Inkrafttretens dieses Gesetzes beim Kartellgericht anhängig sind oder bis zum Ablauf des 30. April 2020 anhängig gemacht werden, läuft die Entscheidungsfrist nach § 14 KartG 2005 ab dem 1. Mai 2020.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -82,6 +86,14 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
   Zum Zeitpunkt des Begehrens (mit der Anmeldung, vor der Vergebührung) sagen diese Materialien und der Ausschussbericht (2035 d.B. XXIV. GP) nichts; in der Rechtsprechung des OGH als Kartellobergericht (RIS Justiz, Abfragen nach Norm und Schlagworten) fand sich dazu keine Entscheidung. Materialien binden die Gerichte nicht; das Modell bleibt bei der Lesart oben.
 * § 14: Die Entscheidungsfrist läuft ab dem Einlangen des ersten Prüfungsantrags; fünf Monate werden kalendermäßig gerechnet (derselbe Tag im Zielmonat, sonst der letzte Tag
   des Monats); das Begehren und die Mitteilung wirken nur innerhalb der Fünfmonatsfrist. „Untersagen darf“ das Kartellgericht bis einschließlich zum Endtag.
+* **Frühjahr 2020 (§ 6 1. COVID-19-JuBG):** Die Antragsfrist und die Entscheidungsfrist zählen ab dem 1. Mai 2020, wenn die Anmeldung vor dem 30. April 2020 oder der Prüfungsantrag bis zum 30. April 2020 einlangte. Der 1. Mai zählt dabei wie ein Ereignistag nicht mit, wie bei § 1 des
+  Gesetzes in `KartG.Gerichtsverfahren`. Folgendes sagt § 6 nicht ausdrücklich, es ist eine Lesart:
+  - Eine Frist, die am 22. März 2020 schon abgelaufen war, lebt nicht wieder auf. Der Bericht des Budgetausschusses (112 der Beilagen XXVII. GP) sagt, die Behandlung von Zusammenschlüssen solle auf die Zeit nach der Pandemie verschoben werden; war die Frist schon vorbei, gibt es nichts mehr zu verschieben.
+  - Wurde die Pauschalgebühr erst nach dem 1. Mai 2020 entrichtet, zählt die Frist erst ab dann (§ 10a Abs 2 WettbG).
+  - Ein Begehren um Verlängerung, das der Anmelder schon vor dem 1. Mai gestellt hat, wirkt weiter.
+  - Eine Anmeldung, die am 30. April 2020 selbst einlangte, nennt § 6 nicht („vor dem“); ihre Frist rechnet sich wie sonst.
+* Die zwei Monate des Kartellobergerichts (§ 14 Abs 2, `rekursFristEnde`) nennt § 6 nicht, er spricht von Prüfungsanträgen beim Kartellgericht. Ob § 1 des Gesetzes sie erfasst, ist nicht entschieden; das Modell rechnet ohne Neubeginn. Die Äußerungsfrist nach § 10 Abs 4 läuft gegenüber Behörden, nicht
+  gegenüber einem Gericht, und bleibt gleich.
 * § 12: Die Voraussetzungen der Untersagung (marktbeherrschende Stellung, erhebliche Behinderung, bei Medienzusammenschlüssen Medienvielfalt) und die Rechtfertigungsgründe sind
   Eingaben. Für den Untersagungsgrund der Medienvielfalt gilt nur § 12 Abs 2 Z 2 (§ 13 Abs 1 Satz 2). Auflagen (Abs 3) beseitigen die Untersagung, wenn der Aufrufer sie
   als ausreichend ansieht (RS0130902; Lesart des Abs 3 Satz 1 „wenn die Voraussetzungen sonst nicht gegeben sind“).
@@ -95,6 +107,7 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 
 * Die vierwöchige Frist läuft nicht vor der Vergebührung (`pruefungsfrist_beispiele`); mit dem Begehren des Anmelders wird aus vier Wochen sechs, nur wenn das Begehren innerhalb
   der vier Wochen kommt (`verlaengerung_nur_in_frist`).
+* Lief die Frist im Frühjahr 2020, begann sie am 1. Mai 2020 neu (`kartg_pruefungsfrist_fruehjahr_2020`, `kartg_entscheidungsfrist_fruehjahr_2020`).
 * Die Frist wird nie kürzer, wenn ein Verlängerungsereignis dazukommt (`frist_nie_kuerzer`).
 * Der Zusammenschluss darf in der Zeit zwischen Anmeldung und Fristablauf nicht durchgeführt werden (`durchfuehrung_beispiele`); ein Verstoß ist als Geldbuße bis 10 % des Gesamtumsatzes bedroht
   (siehe `KartG.Geldbusse`; maßgeblich ist nach OGH RS0134925 das Geschäftsjahr vor der Entscheidung, nicht vor dem Verstoß).
@@ -120,7 +133,7 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10 Abs 4, 11, 12, 13, 14, 17 KartG, OGH RS0121876, RS0134923, RS0124420, RS0130902 | `pruefungsfrist_beispiele`, `verlaengerung_nur_in_frist`, `frist_nie_kuerzer`, `entscheidungsfrist_beispiele`, `entscheide_beispiele`, `medienvielfalt_nur_z2`, `zurueckweisung_genau_wenn`, `durchfuehrung_beispiele`, `untersagt_verboten`, `durchfuehrung_mit_auflagen`, `kartg_einstellung`, `kartg_verzicht`, `kartg_vertrag_unwirksam`
+-- Modultabelle: §§ 10 Abs 4, 11, 12, 13, 14, 17 KartG, § 6 1. COVID-19-JuBG, OGH RS0121876, RS0134923, RS0124420, RS0130902 | `pruefungsfrist_beispiele`, `verlaengerung_nur_in_frist`, `frist_nie_kuerzer`, `entscheidungsfrist_beispiele`, `kartg_pruefungsfrist_fruehjahr_2020`, `kartg_entscheidungsfrist_fruehjahr_2020`, `entscheide_beispiele`, `medienvielfalt_nur_z2`, `zurueckweisung_genau_wenn`, `durchfuehrung_beispiele`, `untersagt_verboten`, `durchfuehrung_mit_auflagen`, `kartg_einstellung`, `kartg_verzicht`, `kartg_vertrag_unwirksam`
 
 namespace AustrianLawLean.KartG.Pruefverfahren
 
@@ -128,6 +141,8 @@ open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.UbG.Fristen (fristendeTage fristendeWochen fristendeMonate)
 open AustrianLawLean.WettbG.Anmeldegebuehr (fristbeginn)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.KartG.Fruehjahr2020 (beginntNeu ersterMai2020)
+open AustrianLawLean.AHG.Haftung (covidBis)
 
 /-- § 10 Abs 4 KartG: Das Ende der Äußerungsfrist von 14 Tagen ab der Bekanntmachung (der Tag der Bekanntmachung zählt nicht mit).
     * @key 20004174/p10/abs4/satz1 -/def aeusserungsfristEnde (bekanntmachung : Tag) : Tag := fristendeTage bekanntmachung 14
@@ -148,27 +163,41 @@ structure Anmeldung where
   gremiumAm : Option Tag := none
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 1 KartG: Das Ende der Grundfrist von vier Wochen (ab Fristbeginn); `none`, wenn die Frist noch nicht läuft. -/
+/-- Ist das Ereignis `t` eingetreten, und zwar nicht vor dem Tag `von` und nicht nach dem Tag `bis`? -/
+def imZeitraum (von bis : Tag) (t : Option Tag) : Bool :=
+  t.any fun x => decide (von ≤ x) && decide (x ≤ bis)
+
+/-- § 11 Abs 1, 1a und 1b KartG: Die Länge der Antragsfrist in Wochen, wenn die Ereignisse zählen, für die `zaehlt` wahr ist. Vier; sechs bei einem Begehren des Anmelders oder einer Empfehlung der
+    KommAustria (nur bei Medienzusammenschlüssen); acht bei der Mitteilung über das Gremium (nur bei Medienzusammenschlüssen). Treffen mehrere zusammen, gilt die längste Frist.
+    * @key 20004174/p11/abs1a/satz1, 20004174/p11/abs1b/satz1, 20004174/p11/abs1b/satz2 -/
+def wochen (a : Anmeldung) (zaehlt : Option Tag → Bool) : Nat :=
+  max 4 (max (if zaehlt a.begehrenAm then 6 else 0)
+    (max (if a.medien && zaehlt a.empfehlungAm then 6 else 0)
+      (if a.medien && zaehlt a.gremiumAm then 8 else 0)))
+
+/-- § 11 Abs 1 KartG und § 6 Satz 1 1. COVID-19-JuBG: Der Tag, von dem an die Antragsfrist zählt: der Fristbeginn. Langte die Anmeldung vor dem 30. April 2020 ein und lief die Frist am 22. März 2020 noch oder begann sie erst danach, zählt sie
+    ab dem 1. Mai 2020. `none`, wenn die Frist noch nicht läuft. -/
+def zaehltAb (a : Anmeldung) : Option Tag :=
+  (fristbeginn a.einlangen a.vergebuehrtAm).map fun b =>
+    if decide (a.einlangen < covidBis) && beginntNeu b (fristendeWochen b (wochen a (imZeitraum b (fristendeWochen b 4)))) then ersterMai2020.val.toTag else b
+
+/-- § 11 Abs 1 KartG: Das Ende der Grundfrist von vier Wochen; `none`, wenn die Frist noch nicht läuft. -/
 def grundfristEnde (a : Anmeldung) : Option Tag :=
-  (fristbeginn a.einlangen a.vergebuehrtAm).map (fun b => fristendeWochen b 4)
+  (zaehltAb a).map (fun b => fristendeWochen b 4)
 
-/-- Das Ereignis `t` liegt innerhalb der vierwöchigen Frist: nicht vor dem Fristbeginn und nicht nach dem Endtag der Grundfrist. -/
+/-- Das Ereignis `t` liegt innerhalb der vierwöchigen Frist: nicht vor dem Fristbeginn und nicht nach dem Endtag der Grundfrist. Begann die Frist am 1. Mai 2020 neu, zählen auch Ereignisse seit dem ersten Fristbeginn. -/
 def inGrundfrist (a : Anmeldung) (t : Option Tag) : Bool :=
-  match fristbeginn a.einlangen a.vergebuehrtAm, grundfristEnde a, t with
-  | some b, some e, some x => decide (b ≤ x) && decide (x ≤ e)
-  | _, _, _ => false
+  match fristbeginn a.einlangen a.vergebuehrtAm, grundfristEnde a with
+  | some b, some e => imZeitraum b e t
+  | _, _ => false
 
-/-- § 11 Abs 1, 1a und 1b KartG: Die Länge der Antragsfrist in Wochen. Vier; sechs bei einem Begehren des Anmelders oder einer Empfehlung der KommAustria (nur bei
-    Medienzusammenschlüssen); acht bei der Mitteilung über das Gremium (nur bei Medienzusammenschlüssen). Die Ereignisse müssen innerhalb der ersten vier Wochen
-    liegen; treffen mehrere zusammen, gilt die längste Frist.
-    * @key 20004174/p11/abs1a/satz1, 20004174/p11/abs1b/satz1, 20004174/p11/abs1b/satz2 -/def pruefungsfristWochen (a : Anmeldung) : Nat :=
-  max 4 (max (if inGrundfrist a a.begehrenAm then 6 else 0)
-    (max (if a.medien && inGrundfrist a a.empfehlungAm then 6 else 0)
-      (if a.medien && inGrundfrist a a.gremiumAm then 8 else 0)))
+/-- § 11 Abs 1, 1a und 1b KartG: Die Länge der Antragsfrist in Wochen (`wochen`). Die Ereignisse müssen innerhalb der vierwöchigen Grundfrist liegen; läuft noch keine Frist, bleibt es bei vier. -/
+def pruefungsfristWochen (a : Anmeldung) : Nat := wochen a (inGrundfrist a)
 
 /-- § 11 Abs 1 KartG: Der letzte Tag, an dem die Amtsparteien die Prüfung beantragen können; `none`, solange die Pauschalgebühr nicht ordnungsgemäß entrichtet ist.
-    * @key 20004174/p11/abs1 -/def pruefungsfristEnde (a : Anmeldung) : Option Tag :=
-  (fristbeginn a.einlangen a.vergebuehrtAm).map (fun b => fristendeWochen b (pruefungsfristWochen a))
+    * @key 20004174/p11/abs1, 20011087/p6/t1/satz1 -/
+def pruefungsfristEnde (a : Anmeldung) : Option Tag :=
+  (zaehltAb a).map (fun b => fristendeWochen b (pruefungsfristWochen a))
 
 /-- OGH RS0121876: Für die Einhaltung der Frist des § 11 Abs 1 genügt die Postaufgabe am letzten Tag (prozessuale Frist). `einbringung` ist der Tag der Postaufgabe oder des
     Einlangens beim Kartellgericht. -/
@@ -178,14 +207,14 @@ def antragRechtzeitig (a : Anmeldung) (einbringung : Tag) : Bool :=
   | none => true
 
 /-- § 14 Abs 1 KartG: Das Ende der Entscheidungsfrist des Kartellgerichts (der letzte Tag, an dem es untersagen darf): fünf Monate ab Einlangen des (ersten) Prüfungsantrags; sechs
-    Monate, wenn der Anmelder es innerhalb der fünf Monate begehrt oder die Mitteilung über das Gremium innerhalb der fünf Monate einlangt.
-    * @key 20004174/p14/abs1/satz1, 20004174/p14/abs1/satz2 -/def entscheidungsfristEnde (antragEinlangen : Tag) (begehrenAm gremiumAm : Option Tag) : Tag :=
-  let ende5 := fristendeMonate (Datum.ofTag antragEinlangen) 5
-  let innen (t : Option Tag) : Bool :=
-    match t with
-    | some x => decide (antragEinlangen ≤ x) && decide (x ≤ ende5)
-    | none => false
-  if innen begehrenAm || innen gremiumAm then fristendeMonate (Datum.ofTag antragEinlangen) 6 else ende5
+    Monate, wenn der Anmelder es innerhalb der fünf Monate begehrt oder die Mitteilung über das Gremium innerhalb der fünf Monate einlangt. Langte der Prüfungsantrag bis 30. April 2020 ein und lief die Frist am
+    22. März 2020 noch oder begann sie erst danach, zählt sie ab dem 1. Mai 2020 (§ 6 Satz 2 1. COVID-19-JuBG); ein Begehren seit dem Prüfungsantrag wirkt weiter.
+    * @key 20004174/p14/abs1/satz1, 20004174/p14/abs1/satz2, 20011087/p6/t1/satz2 -/
+def entscheidungsfristEnde (antragEinlangen : Tag) (begehrenAm gremiumAm : Option Tag) : Tag :=
+  let endeAb (ab : Tag) : Tag :=
+    let ende5 := fristendeMonate (Datum.ofTag ab) 5
+    if imZeitraum antragEinlangen ende5 begehrenAm || imZeitraum antragEinlangen ende5 gremiumAm then fristendeMonate (Datum.ofTag ab) 6 else ende5
+  if beginntNeu antragEinlangen (endeAb antragEinlangen) then endeAb ersterMai2020.val.toTag else endeAb antragEinlangen
 
 /-- § 14 Abs 1 KartG: Das Kartellgericht darf am Tag `t` noch untersagen (spätestens am Endtag der Entscheidungsfrist). -/
 def untersagungMoeglich (antragEinlangen : Tag) (begehrenAm gremiumAm : Option Tag) (t : Tag) : Bool :=
@@ -323,24 +352,45 @@ theorem pruefungsfrist_beispiele :
     pruefungsfristEnde ⟨tagNr 2027 1 5, some (tagNr 2027 1 5), some (tagNr 2027 2 3), false, none, none⟩ = some (tagNr 2027 2 2) := by
   decide
 
+/-- Frühjahr 2020 (§ 6 Satz 1 1. COVID-19-JuBG): Langte die Anmeldung am 2. März oder am 29. April 2020 ein, zählte die Frist ab dem 1. Mai und endete am 29. Mai 2020, auf Wunsch des Anmelders am 12. Juni; das Begehren
+    wirkte vom 2. März bis zum 29. Mai. Eine Anmeldung vom 30. April fällt nicht unter § 6, ihre Frist endete am 28. Mai. Am 21. Februar eingelangt, war die Frist am 20. März abgelaufen und blieb es, außer der Anmelder
+    hatte rechtzeitig sechs Wochen begehrt. Am 22. Februar eingelangt, endete sie erst am Montag, 23. März, und begann neu. Wurde die Gebühr erst am 5. Mai entrichtet, zählt die Frist ab dann. -/
+theorem kartg_pruefungsfrist_fruehjahr_2020 :
+    pruefungsfristEnde ⟨tagNr 2020 3 2, some (tagNr 2020 3 2), none, false, none, none⟩ = some (tagNr 2020 5 29) ∧
+    pruefungsfristEnde ⟨tagNr 2020 4 29, some (tagNr 2020 4 29), none, false, none, none⟩ = some (tagNr 2020 5 29) ∧
+    pruefungsfristEnde ⟨tagNr 2020 4 29, some (tagNr 2020 4 30), none, false, none, none⟩ = some (tagNr 2020 5 29) ∧
+    pruefungsfristEnde ⟨tagNr 2020 4 30, some (tagNr 2020 4 30), none, false, none, none⟩ = some (tagNr 2020 5 28) ∧
+    pruefungsfristEnde ⟨tagNr 2020 3 2, some (tagNr 2020 3 2), some (tagNr 2020 3 2), false, none, none⟩ = some (tagNr 2020 6 12) ∧
+    pruefungsfristEnde ⟨tagNr 2020 3 2, some (tagNr 2020 3 2), some (tagNr 2020 3 1), false, none, none⟩ = some (tagNr 2020 5 29) ∧
+    pruefungsfristEnde ⟨tagNr 2020 3 2, some (tagNr 2020 3 2), some (tagNr 2020 5 29), false, none, none⟩ = some (tagNr 2020 6 12) ∧
+    pruefungsfristEnde ⟨tagNr 2020 3 2, some (tagNr 2020 3 2), some (tagNr 2020 5 30), false, none, none⟩ = some (tagNr 2020 5 29) ∧
+    pruefungsfristEnde ⟨tagNr 2020 2 21, some (tagNr 2020 2 21), none, false, none, none⟩ = some (tagNr 2020 3 20) ∧
+    pruefungsfristEnde ⟨tagNr 2020 2 21, some (tagNr 2020 2 21), some (tagNr 2020 3 20), false, none, none⟩ = some (tagNr 2020 6 12) ∧
+    pruefungsfristEnde ⟨tagNr 2020 2 21, some (tagNr 2020 2 21), some (tagNr 2020 3 21), false, none, none⟩ = some (tagNr 2020 3 20) ∧
+    pruefungsfristEnde ⟨tagNr 2020 2 22, some (tagNr 2020 2 22), none, false, none, none⟩ = some (tagNr 2020 5 29) ∧
+    pruefungsfristEnde ⟨tagNr 2020 4 20, some (tagNr 2020 5 5), none, false, none, none⟩ = some (tagNr 2020 6 2) ∧
+    pruefungsfristEnde ⟨tagNr 2020 4 20, none, none, false, none, none⟩ = none := by
+  decide
+
 /-- Medienzusammenschluss: Empfehlung der KommAustria in der Frist verlängert auf sechs Wochen, die Mitteilung über das Gremium auf acht; bei einem Zusammenschluss, der kein
-    Medienzusammenschluss ist, wirken beide nicht. Treffen Begehren (6 Wochen) und Gremium (8 Wochen) zusammen, gelten acht. -/
+    Medienzusammenschluss ist, wirken beide nicht. Treffen Begehren (6 Wochen) und Gremium (8 Wochen) zusammen, gelten acht. Ist die Gebühr nicht entrichtet, läuft keine Frist, und ein Begehren verlängert nichts. -/
 theorem verlaengerung_medien_beispiele :
     pruefungsfristWochen ⟨tagNr 2027 1 5, some (tagNr 2027 1 5), none, true, some (tagNr 2027 1 20), none⟩ = 6 ∧
     pruefungsfristWochen ⟨tagNr 2027 1 5, some (tagNr 2027 1 5), none, true, none, some (tagNr 2027 1 20)⟩ = 8 ∧
     pruefungsfristWochen ⟨tagNr 2027 1 5, some (tagNr 2027 1 5), none, false, some (tagNr 2027 1 20), some (tagNr 2027 1 20)⟩ = 4 ∧
-    pruefungsfristWochen ⟨tagNr 2027 1 5, some (tagNr 2027 1 5), some (tagNr 2027 1 12), true, none, some (tagNr 2027 1 20)⟩ = 8 := by
+    pruefungsfristWochen ⟨tagNr 2027 1 5, some (tagNr 2027 1 5), some (tagNr 2027 1 12), true, none, some (tagNr 2027 1 20)⟩ = 8 ∧
+    pruefungsfristWochen ⟨tagNr 2027 1 5, none, some (tagNr 2027 1 12), false, none, none⟩ = 4 := by
   decide
 
 /-- Ein Begehren oder eine Mitteilung außerhalb der Grundfrist verlängert nichts: Ist das Ereignis nicht in der Grundfrist, bleibt es bei vier Wochen (hier: Begehren
     ohne Vergebührung hat keine Wirkung, denn die Frist läuft noch nicht). -/
 theorem verlaengerung_nur_in_frist (a : Anmeldung) (h : inGrundfrist a a.begehrenAm = false) (h2 : a.medien = false) :
     pruefungsfristWochen a = 4 := by
-  simp [pruefungsfristWochen, h, h2]
+  simp [pruefungsfristWochen, wochen, h, h2]
 
 /-- Die Antragsfrist ist nie kürzer als vier Wochen: Jedes Verlängerungsereignis macht sie nur länger. -/
 theorem frist_nie_kuerzer (a : Anmeldung) : 4 ≤ pruefungsfristWochen a := by
-  unfold pruefungsfristWochen
+  unfold pruefungsfristWochen wochen
   exact Nat.le_max_left _ _
 
 /-- Beispiele zur Entscheidungsfrist (§ 14): Prüfungsantrag am 29. Jänner 2027: Fünf Monate enden am 29. Juni 2027 (Dienstag), mit Begehren am 1. Juni 2027 sechs Monate, Ende am
@@ -354,6 +404,24 @@ theorem entscheidungsfrist_beispiele :
     untersagungMoeglich (tagNr 2027 1 29) none none (tagNr 2027 6 30) = false ∧
     rekursFristEnde (tagNr 2026 12 31) = tagNr 2027 3 1 ∧
     aeusserungsfristEnde (tagNr 2027 1 4) = tagNr 2027 1 18 := by
+  decide
+
+/-- Frühjahr 2020 (§ 6 Satz 2 1. COVID-19-JuBG): Langte der Prüfungsantrag am 2. März oder am 30. April 2020 ein, zählten die fünf Monate ab dem 1. Mai und endeten am 1. Oktober 2020, auf Wunsch des Anmelders nach sechs Monaten am
+    Montag, 2. November. Das Begehren konnte vor dem 1. Mai liegen, aber nicht vor dem Prüfungsantrag. Ein Prüfungsantrag vom 1. Mai rechnet sich gleich. War die Frist am 20. März 2020 abgelaufen, blieb es dabei. -/
+theorem kartg_entscheidungsfrist_fruehjahr_2020 :
+    entscheidungsfristEnde (tagNr 2020 3 2) none none = tagNr 2020 10 1 ∧
+    entscheidungsfristEnde (tagNr 2020 4 30) none none = tagNr 2020 10 1 ∧
+    entscheidungsfristEnde (tagNr 2020 5 1) none none = tagNr 2020 10 1 ∧
+    entscheidungsfristEnde (tagNr 2020 5 4) none none = tagNr 2020 10 5 ∧
+    entscheidungsfristEnde (tagNr 2020 3 2) (some (tagNr 2020 3 2)) none = tagNr 2020 11 2 ∧
+    entscheidungsfristEnde (tagNr 2020 3 2) (some (tagNr 2020 3 1)) none = tagNr 2020 10 1 ∧
+    entscheidungsfristEnde (tagNr 2020 3 2) (some (tagNr 2020 10 1)) none = tagNr 2020 11 2 ∧
+    entscheidungsfristEnde (tagNr 2020 3 2) (some (tagNr 2020 10 2)) none = tagNr 2020 10 1 ∧
+    entscheidungsfristEnde (tagNr 2019 10 20) none none = tagNr 2020 3 20 ∧
+    entscheidungsfristEnde (tagNr 2019 10 20) (some (tagNr 2020 3 20)) none = tagNr 2020 11 2 ∧
+    untersagungMoeglich (tagNr 2020 3 2) none none (tagNr 2020 10 1) = true ∧
+    untersagungMoeglich (tagNr 2020 3 2) none none (tagNr 2020 10 2) = false ∧
+    einzustellen (tagNr 2020 3 2) none none false false (tagNr 2020 8 4) = false := by
   decide
 
 /-- Der Untersagungsausgang: Ein anmeldebedürftiger Zusammenschluss, der eine marktbeherrschende Stellung verstärkt, wird untersagt, wenn kein Rechtfertigungsgrund greift und keine Auflagen genügen;
