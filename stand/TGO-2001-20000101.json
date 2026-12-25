@@ -38,7 +38,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/TirGO/Gemeinderat.lean"
+        "AustrianLawLean/TirGO/Gemeinderat.lean",
+        "AustrianLawLean/TirGO/Sitzung.lean"
       ]
     },
     {
@@ -67,6 +68,65 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/TirGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40042517",
+      "hash": "sha256:04b6f924e14ce0b371f18e727856cc303a6a81187798eb5e4637f8c0b21374c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGO/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40017000",
+      "hash": "sha256:edd86e19a1ea25ac565ec1be0987e760259814026ada203a7dddfe4d02c41218",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGO/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40049771",
+      "hash": "sha256:6c0dd59726bef39a2dcb9e00dfaba556ce6464936cf9b5abc96bc738dd996cf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGO/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LTI40056174",
+      "hash": "sha256:53b45b73ab52e5fece4961f52caaa387c345169c0677641a20af7aeba90a2b9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LTI40052527"
       ]
     }
   ]
