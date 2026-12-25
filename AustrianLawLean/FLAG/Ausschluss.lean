@@ -67,7 +67,7 @@ gezeigt).
 * „gilt nicht als aufgehoben“ (§ 2 Abs 5) setzt eine vorher bestehende Haushaltszugehörigkeit voraus.
 
 * „Familienbeihilfe für ein Kind“ in Abs 5 lit c und Abs 6 ist der Betrag nach § 8 Abs 2 für das Alter dieses Kindes, ohne
-  Geschwisterzuschlag.
+  Geschwisterzuschlag und ohne den Zuschlag im August (§ 8 Abs 8).
 * Abs 10 Satz 3 nimmt „Personen“ aus; das Modell liest die Ausnahme für beide Ausschlüsse (Person und Kind).
 * „mehr als sechs Monaten“: Die Dauer ist in vollen Monaten anzugeben, ein angefangener siebenter zählt als sieben.
 

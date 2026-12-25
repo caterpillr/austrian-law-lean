@@ -128,7 +128,8 @@ def studiendauer (studium : Bool) (inStudiendauer : Wertung) : Wertung := if stu
 structure Dienstfall where
   dienstBeginn : Option Datum
   imDienst : Bool
-  berufsausbildungNachDienst : Wertung
+  /-- Die Person wird im abgefragten Monat nach dem Dienst für einen Beruf ausgebildet; eine abgebrochene Ausbildung zählt nicht. -/
+  inAusbildungImMonatNachDienst : Wertung
   studium : Bool
   inStudiendauer : Wertung
   litLBezogenVor24 : Bool
@@ -143,13 +144,14 @@ def litG (l : Lage) (f : Dienstfall) : Option Wertung :=
     | some d => decide (monatVon d ≤ vollendungsmonat l.r l.geb 24)
   if !vorher || f.imDienst || !l.ab 24 || (f.litLBezogenVor24 && f.nichtZumZivildienstNach12c) then
     mitAltersgrenze l 25 .nein
-  else mitAltersgrenze l 25 (f.berufsausbildungNachDienst.und (studiendauer f.studium f.inStudiendauer))
+  else mitAltersgrenze l 25 (f.inAusbildungImMonatNachDienst.und (studiendauer f.studium f.inStudiendauer))
 
 /-! ## lit i: Kind oder Schwangerschaft -/
 
 structure Elternfall where
   inBerufsausbildungIm24Monat : Wertung
-  geburtKind : Option Datum
+  /-- Geburt eines Kindes, das die Person selbst geboren hat („ein Kind geboren haben“); eine Vaterschaft zählt nicht. -/
+  selbstGeborenAm : Option Datum
   schwangerAm24Geburtstag : Bool
   /-- Ist die Berufsausbildung im abgefragten Monat noch im Gang? Sagt lit i nichts dazu: `false` gibt `offen`. -/
   inAusbildungImMonat : Bool
@@ -159,7 +161,7 @@ structure Elternfall where
 /-- § 2 Abs 1 lit i FLAG: Berufsausbildung im Monat der Vollendung des 24. Lebensjahres, Kind bis zum Vollendungstag geboren oder an
     diesem Tag schwanger; bei Studierenden in der Studiendauer. -/
 def litI (l : Lage) (f : Elternfall) : Option Wertung :=
-  let kind := f.schwangerAm24Geburtstag || (match f.geburtKind with
+  let kind := f.schwangerAm24Geburtstag || (match f.selbstGeborenAm with
     | none => false
     | some d => d.le (vollendungstag l.r l.geb 24))
   if !kind || !l.ab 24 then mitAltersgrenze l 25 .nein
@@ -191,6 +193,7 @@ structure Hilfsfall where
   ende : Datum
   einmalig : Bool
   gemeinnuetzigeEinsatzstelleImInland : Bool
+  /-- Die Person wird im abgefragten Monat nach der Hilfstätigkeit für einen Beruf ausgebildet. -/
   inBerufsausbildung : Wertung
   studium : Bool
   inStudiendauer : Wertung
@@ -237,7 +240,8 @@ theorem mitAltersgrenze_nie_ja (l : Lage) (n : Nat) (w : Wertung) (h : l.bis n =
 
 /-- **Befund:** lit g fragt nur nach der Ausbildung nach dem Dienst, nicht nach einer Ausbildung im Monat der Vollendung des
     24. Lebensjahres; lit i verlangt diese. Beispiel: geboren 15. März 2002, Zivildienst ab 1. Oktober 2024, Studium im November 2026;
-    dasselbe Kind hat ohne Ausbildung im März 2026 aus lit i nichts. -/
+    eine Tochter mit demselben Geburtstag, die im Jänner 2024 selbst ein Kind geboren hat, aber im Monat der
+    Vollendung ihres 24. Lebensjahres nicht in Ausbildung war, hat aus lit i nichts. -/
 theorem litG_ohne_ausbildung_bei_24 :
     litG ⟨.amGeburtstag, ⟨2002, 3, 15⟩, ⟨2026, 11, 2⟩, false⟩
       ⟨some ⟨2024, 10, 1⟩, false, .ja, true, .ja, false, false⟩ = some .ja ∧
@@ -245,7 +249,7 @@ theorem litG_ohne_ausbildung_bei_24 :
   decide
 
 /-- **Satz:** Ein Studium mit weniger als zehn gesetzlichen Semestern verlängert nach lit j in keinem Monat, für jede Angabe zum
-    Beginn und Abschluss (außer der offenen COVID-19-Frage ergibt sich nie `ja`). -/
+    Beginn und Abschluss (es ergibt sich nie `ja`). -/
 theorem litJ_kurzes_studium (l : Lage) (f : Langstudium) (h : f.gesetzlicheSemester < 10) : litJ l f ≠ some .ja := by
   have h' : decide (10 ≤ f.gesetzlicheSemester) = false := by simp; omega
   unfold litJ mitAltersgrenze
