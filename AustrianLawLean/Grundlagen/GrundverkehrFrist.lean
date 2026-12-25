@@ -8,11 +8,12 @@ oder eine Erklärung einzubringen ist, rechnet das Modell mit beiden Regeln für
 Art 5 EuFrÜb; `Grundlagen.Fristende.rechtzeitigAvgOderArt5`), weil die Landesgesetze dazu schweigen (**Lesart**).
 
 **Frühjahr 2020:** Das COVID-19-Verwaltungsrechtliche Begleitgesetz hat die Zeit vom 22. März bis 30. April 2020 aus
-bestimmten Fristen ausgenommen. Ob die Antragsfristen der Grundverkehrsgesetze darunter fallen, ist hier nicht geprüft:
-Überschneidet sich die Frist mit diesem Zeitraum und wäre die Handlung sonst verspätet oder zweifelhaft, sagt das Modell
-`offen` (nie `nein`).
+bestimmten Fristen ausgenommen, nach § 2 Abs 1 Z 1 aus der Zeit für verfahrenseinleitende Anträge (§ 13 Abs 8 AVG). Das
+verlängerte Ende rechnet das Modell nicht: Überschneidet sich die Frist mit diesem Zeitraum und wäre die Handlung sonst
+verspätet oder zweifelhaft, sagt es `offen` (nie `nein`).
 
-Entscheidungsfristen verlängert § 2 Abs 1 Z 2 desselben Gesetzes um sechs Wochen: Berührt eine Behördenfrist den
+Entscheidungsfristen verlängern sich nach § 2 Abs 1 (Z 2 und Schlusssatz) desselben Gesetzes um sechs Wochen, kürzere um
+ihre eigene Dauer: Berührt eine Behördenfrist den
 Zeitraum, sagt das Modell nach dem Ende nicht, dass sie abgelaufen ist (`behoerdenfrist`).
 
 Keine Rechtsauskunft. Siehe README.

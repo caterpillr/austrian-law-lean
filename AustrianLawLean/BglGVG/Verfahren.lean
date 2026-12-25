@@ -53,6 +53,8 @@ prüfen nur deren Datum und setzen voraus, dass das Rechtsgeschäft seit dem 6. 
 
 * § 13 (Auflagen), § 15 (Rechtsnachfolge), § 17 (Beilagen zum Grundbuchsgesuch), § 20 (Verständigungen), § 24 (Feilbietung),
   §§ 25 bis 27, 29 bis 31 (Behörden, Kommissionen, Abgaben), §§ 11 und 12 (ausländische Staatsangehörige).
+* § 22 Abs 3 und 5 bis 7 (geringstes Gebot, Ausfall des neuen Termins, Wiederversteigerung), § 32 Abs 4 und 5 (Tat außerhalb
+  des Landes, Versuch).
 * Die Verjährungsfrist selbst (§ 31 VStG) und die Tilgung.
 * Rechtsprechung: Die VwGH-Abfragen nach der Norm ergaben für die modellierten Fristen und Strafen keinen Rechtssatz;
   LVwG und OGH nicht abgefragt.

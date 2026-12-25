@@ -56,7 +56,8 @@ nur deren Datum und setzen einen Vertrag ab dem 7. Mai 2019 voraus.
   Rückabwicklung im Einzelnen, Feilbietung, Feststellungsklage, Auflagen, Abgaben).
 * § 11 Abs 7 Z 1; § 28 Abs 2 (eigene Verweigerungsregel bei der Rückabwicklung); § 33 (für Entscheidungen nach § 31 Abs 2
   gelten § 6 Abs 2 Z 1 und 4 nicht).
-* § 38 Abs 5 (Nutzungsverbot), Verschulden.
+* § 31 Abs 5 bis 7 (geringstes Gebot, Ausfall des neuen Termins), § 38 Abs 3 (Versuch) und Abs 5 (Nutzungsverbot),
+  Verschulden.
 * Rechtsprechung: VwGH-Rechtssätze zu §§ 11 und 38 abgefragt (erste Trefferseite); LVwG und OGH nicht.
 
 Keine Rechtsauskunft. Siehe README.

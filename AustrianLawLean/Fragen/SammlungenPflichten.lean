@@ -60,7 +60,7 @@ theorem frage_tir_schule_vor_dem_haus :
     AustrianLawLean.TirSG.Pflichten.ausnahme ⟨2027, 5, 3⟩ (.schule true false) = some false := by decide
 
 /-- **Frage:** Eine bewilligte Sammlung in Tirol läuft im Mai 2027 ohne erschwerende Umstände, aber gegen eine Auflage. Kann der
-    Erlös für verfallen erklärt werden?
+    Erlös für verfallen erklärt werden? (Angenommen: Es ist bekannt, wer dafür verantwortlich ist.)
     **Antwort:** Nein, ohne erschwerende Umstände ist der Verfall nur bei der Sammlung ohne Bewilligung möglich (§ 10 Abs 4). -/
 theorem frage_tir_verfall_auflage :
     AustrianLawLean.TirSG.Pflichten.strafe ⟨2027, 5, 3⟩ .auflagen false false = some ⟨73000, false⟩ := by decide

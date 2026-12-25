@@ -50,6 +50,7 @@ Gebot nach § 151 Abs 1 EO (`geringstesGebotCent` gibt dafür `none`).
 
 * §§ 11, 12 (Kommission, Verwaltungsgericht), §§ 13 bis 16 (Ausländergrundverkehr), §§ 18, 20,
   23, 27 bis 30, 32, 33, 35, 36.
+* § 25 Abs 6 und 7 (keine Bewerber oder Bieter im neuen Termin).
 * § 31 Abs 2 Satz 2 (sechs Monate für das Landesverwaltungsgericht).
 * Verschulden und die Verfolgungsverjährung (§ 31 VStG).
 * Rechtsprechung: VwGH-Rechtssätze unter „GVG Krnt 2002“ betreffen §§ 1, 3, 8 und 10 (Genehmigungsmaßstab), keine

@@ -44,7 +44,8 @@ für frühere Tage `none`. Die Aufforderung mit Frist des § 17 Abs 1 gab es sch
 
 * § 7 Abs 3 (Genehmigung nach den Verhältnissen im örtlichen Bereich), §§ 8, 9 (Ausländer), § 11, § 16 (Grundbuch),
   § 18 außer Abs 2, §§ 19, 22 bis 34.
-* § 12 Abs 4 (Verfall), Verschulden und Verjährung (§ 31 VStG).
+* § 12 Abs 4 bis 6 (Verfall, Veräußerung), § 21 Abs 4 bis 6 (geringstes Gebot, Ausfall des neuen Termins), § 35 Abs 3
+  (Versuch), Verschulden und Verjährung (§ 31 VStG).
 * Rechtsprechung: Die VwGH-Abfragen nach der Norm ergaben für die modellierten Fristen und Strafen keinen Rechtssatz;
   LVwG und OGH nicht abgefragt.
 
@@ -110,7 +111,7 @@ example : antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 29⟩ = some .ja
 
 /-! ## Sicherheitsleistung (§ 12) -/
 
-/-- § 12 Abs 2: Höchstbetrag der Sicherheitsleistung in Cent (ohne vereinbartes Entgelt: 72 000 Euro). -/
+/-- § 12 Abs 2: Höchstbetrag der Sicherheitsleistung (nach Abs 1 nur bei Rechtserwerben gemäß § 8) in Cent (ohne vereinbartes Entgelt: 72 000 Euro). -/
 def sicherheitHoechstCent (entgeltCent : Option Nat) : Nat :=
   match entgeltCent with
   | some e => e * 15 / 100
@@ -219,7 +220,8 @@ example : bescheidInDerFrist ⟨2026, 4, 1⟩ ⟨2026, 8, 3⟩ = some .offen
 /-- § 21 Abs 2: Antrag beim Versteigerungsverfahren binnen vier Wochen nach der Bekanntmachung. -/
 def antragNeuerTermin (bekanntmachung tag : Datum) : Option Wertung := antragRechtzeitig bekanntmachung tag
 
-/-- § 21 Abs 2: Entscheidet die Behörde nicht binnen acht Wochen (56 Tage), gilt die Genehmigung als erteilt. -/
+/-- § 21 Abs 2: Entscheidet die Behörde nicht binnen acht Wochen (56 Tage), gilt die Genehmigung als erteilt.
+    Vorausgesetzt ist ein Antrag binnen vier Wochen nach der Bekanntmachung (`antragNeuerTermin`). -/
 def giltAlsErteilt (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen inKraft then none
   else some (Wertung.nicht (behoerdenfrist einlangen (Datum.plusTage einlangen 56) tag))
