@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.WrBaumSchG.Bewilligung
+import AustrianLawLean.BAO.Fristen
 
 /-!
 # Wiener Baumschutzgesetz: Ausgleichsabgabe (§ 9 Abs 1 und 3 bis 5, § 14)
@@ -19,10 +20,17 @@ Zitate:
   zinsenfreie Erstattung des entrichteten Abgabebetrages zu. Der Anspruch auf Erstattung geht unter, wenn er nicht spätestens bis
   zum Ablauf des Kalenderjahres geltend gemacht wird, das auf den Verzicht folgt. Anspruchsberechtigt ist, wer die Abgabe
   entrichtet hat. Andere Personen, die die Erstattung beantragen, müssen den Übergang des Anspruches auf sich nachweisen.“
+* **§ 9 Abs 3b Satz 4** (`LWI40016883`, ebenso `LWI40018471`): „Erfolgt die Kundmachung erst nach dem 1. Jänner, so tritt die
+  Anpassung trotzdem mit 1. Jänner in Kraft.“
 * **§ 9 Abs 3c** (`LWI40016883`): „Die Kundmachung einer Valorisierung nach Abs. 3b kann bis zu vier Monate nach dem in Abs. 3b
   vorgesehenen Inkrafttretenszeitpunkt erfolgen. Die Kundmachung tritt in diesem Fall rückwirkend mit dem in Abs. 3b vorgesehenen
   Inkrafttretenszeitpunkt in Kraft.“
 * **§ 9 Abs 3 früher** (`LWI40005409`): „Der Einheitssatz beträgt 1 090 Euro.“
+* **§ 1 Abs 1 BAO** (`NOR40217471`): „Die Bestimmungen dieses Bundesgesetzes gelten in Angelegenheiten der öffentlichen Abgaben
+  (mit Ausnahme der Verwaltungsabgaben des Bundes, der Länder und der Gemeinden)“, „soweit diese Abgaben durch Abgabenbehörden
+  des Bundes, der Länder oder der Gemeinden zu erheben sind.“
+* **§ 108 Abs 3 BAO** (`NOR12043881`): „Fällt das Ende einer Frist auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag
+  oder 24. Dezember, so ist der nächste Tag, der nicht einer der vorgenannten Tage ist, als letzter Tag der Frist anzusehen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS).
 
@@ -47,6 +55,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
   Schlägerung.
 * VwGH 28. 1. 1977, 0561/76, ECLI:AT:VWGH:1977:1976000561.X03: Eine neue Abgabe trifft nur Vorgänge, die nach dem Inkrafttreten
   verwirklicht werden.
+* VwGH 22. 1. 1987, 86/16/0023, ECLI:AT:VWGH:1987:1986160023.X01, zu den Fristbestimmungen der BAO: »Die Fristbestimmungen der BAO gelten sowohl für die Fristen des Verfahrensrechtes wie auch für die des materiellen Rechtes« (Abfrage „BAO §108“, 89 Treffer).
 
 ## Befunde
 
@@ -55,14 +64,21 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
 * **Ohne Feststellung keine Abgabe nach § 9 Abs 1 (`ohne_feststellung_keine_abgabe`, ausgewiesen)**, im Fall des § 14 aber sehr wohl.
 * **Verzicht ist nicht Zeitablauf (`erstattung`):** Abs 5 gibt die Erstattung beim Erlöschen „durch ausdrücklichen
   Verzicht“; erlischt die Bewilligung nach zwei Jahren ohne Entfernung (§ 5 Abs 6), regelt Abs 5 nichts.
-* **Die Kundmachung darf verspätet sein (`kundmachung_grenze`):** bis zum 1. Mai ist sie rückwirkend; der 1. Mai ist ein Feiertag,
-  ob bis zum nächsten Werktag noch genügt, lässt das Modell offen.
+* **Die Kundmachung darf verspätet sein (`baum_kundmachung_grenze`):** bis zum 1. Mai wirkt die Anpassung rückwirkend ab 1. Jänner.
+  Danach ist es offen (zwei Lesarten, unten).
 
 **Annahmen und Lesarten:**
 * *Lesart (Entstehung und Satz):* Anzuwenden ist der Satz, der am Tag der Entstehung des Abgabenanspruchs gilt. Das Gesetz sagt das
   nicht; die Rechtsprechung (0561/76) sagt nur, dass eine neue Abgabe spätere Vorgänge trifft.
-* *Lesart (Abs 3c):* „bis zu vier Monate nach“ dem 1. Jänner endet am 1. Mai (§ 902 ABGB). Was bei noch späterer Kundmachung
-  gilt, steht nicht im Gesetz.
+* *Lesart (Abs 3c):* „bis zu vier Monate nach“ dem 1. Jänner endet am 1. Mai (§ 902 ABGB). Bis dahin ergeben Abs 3b Satz 4 und
+  Abs 3c dasselbe: Rückwirkung auf den 1. Jänner.
+* **Offen (spätere Kundmachung):** Nach einer Lesart wirkt die Anpassung trotzdem ab 1. Jänner (Abs 3b Satz 4 nennt jede
+  Kundmachung nach dem 1. Jänner). Nach der anderen begrenzt Abs 3c die verspätete Kundmachung auf vier Monate; was danach gilt,
+  sagt er nicht. Das Modell entscheidet nicht (`offen`), auch nicht für die Verschiebung des 1. Mai (Feiertag).
+* *Annahme (Erstattung):* Die Erstattung der Ausgleichsabgabe ist eine Angelegenheit einer öffentlichen Abgabe im Sinn des § 1
+  Abs 1 BAO (keine Verwaltungsabgabe, vom Magistrat als Abgabenbehörde erhoben); dann gilt § 108 Abs 3 BAO auch für die
+  Ausschlussfrist des § 9 Abs 5 (VwGH 86/16/0023). `geltend` ist der für die Frist maßgebende Tag; Tage des Postenlaufes (§ 108
+  Abs 4 BAO) rechnet das Modell nicht heraus.
 
 ## Nicht modelliert
 
@@ -72,7 +88,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `festsetzung_faelle`, `kundmachung_grenze`
+-- Modultabelle: § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `baum_festsetzung_faelle`, `baum_kundmachung_grenze`
 
 namespace AustrianLawLean.WrBaumSchG.Abgabe
 
@@ -140,7 +156,7 @@ theorem ohne_feststellung_keine_abgabe (d : Datum) : festsetzung (.bewilligung n
   cases satzAm d <;> rfl
 
 /-- Befund: Zwei fehlende Bäume kosten je nach Tag 2.180, 10.000 oder 10.460 Euro, ob festgestellt oder nach § 14 beurteilt. -/
-theorem festsetzung_faelle :
+theorem baum_festsetzung_faelle :
     festsetzung (.bewilligung (some 2)) ⟨2020, 6, 1⟩ = some 218000 ∧
     festsetzung (.bewilligung (some 2)) ⟨2026, 6, 1⟩ = some 1000000 ∧
     festsetzung (.paragraph14 2) ⟨2027, 6, 1⟩ = some 1046000 ∧
@@ -174,31 +190,33 @@ inductive Erstattung where
   | untergegangen
   /-- Der Antragsteller ist nicht anspruchsberechtigt. -/
   | nichtBerechtigt
-  /-- Übergang des Anspruchs nicht geklärt, oder das Jahresende fällt auf ein Wochenende und der Antrag kommt bis zum
-      nächsten Werktag. -/
+  /-- Übergang des Anspruchs nicht geklärt, Geltendmachung vor dem Verzicht oder Jahre vor 2000. -/
   | offen
   /-- Kein ausdrücklicher Verzicht: § 9 Abs 5 regelt den Fall nicht. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 5: `verzichtAm` ist der Tag des Verzichts, `geltend` der Tag der Geltendmachung (nicht vor dem Verzicht).
-    Fällt der 31. Dezember des Folgejahres auf einen freien Tag, ist der Antrag bis zum nächsten Werktag `offen` (*Lesart*:
-    ob § 108 Abs 3 BAO die Frist verschiebt, wurde nicht im RIS gelesen). -/
+/-- Die freien Tage des § 108 Abs 3 BAO ab dem Tag `t` (zwei Wochen) als Kalender für `BAO.Fristen`. -/
+def baoKalender (t : AVG.Fristen.Tag) : AVG.Fristen.Kalender :=
+  { freieTage := ((List.range 15).map (t + ·)).filter
+      (Grundlagen.Fristende.Regel.avg33.frei Grundlagen.Fristende.argKalender true) }
+
+/-- § 9 Abs 5 mit § 108 Abs 3 BAO (Annahme im Kopf): `verzichtAm` ist der Tag des Verzichts, `geltend` der maßgebende Tag der
+    Geltendmachung. Fällt der 31. Dezember des Folgejahres auf einen freien Tag, ist der nächste Werktag der letzte Tag. Eine
+    Geltendmachung vor dem Verzicht ist eine unmögliche Zeitfolge und, wie Jahre vor 2000, `offen`. -/
 def erstattung (e : Erloeschen) (wer : Antragsteller) (verzichtAm geltend : Datum) : Erstattung :=
   match e with
   | .zeitablauf => .nichtGeregelt
   | .verzicht =>
-    let ende := Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender
-      (Datum.toTag ⟨verzichtAm.jahr + 1, 12, 31⟩)
-    if Bewilligung.erstattungRechtzeitig verzichtAm geltend then
-      match wer with
+    if verzichtAm.jahr < 2000 ∨ Datum.lt geltend verzichtAm then .offen else
+    let jahresende : Datum := ⟨verzichtAm.jahr + 1, 12, 31⟩
+    let ende := BAO.Fristen.fristEnde (baoKalender jahresende.toTag) (.tage 0) jahresende
+    if ende < Datum.toTag geltend then .untergegangen
+    else match wer with
       | .zahler => .zinsenfrei
       | .andere .ja => .zinsenfrei
       | .andere .nein => .nichtBerechtigt
       | .andere .offen => .offen
-    else if ende.spaet < Datum.toTag geltend then .untergegangen
-    else if wer = .andere .nein then .nichtBerechtigt
-    else .offen
 
 /-- Ausgewiesen (entfaltet die Definition): Für den Zeitablauf trifft § 9 Abs 5 keine Anordnung. -/
 theorem erloschen_ohne_verzicht (wer : Antragsteller) (v g : Datum) : erstattung .zeitablauf wer v g = .nichtGeregelt := rfl
@@ -212,13 +230,23 @@ theorem erstattung_faelle :
     erstattung .verzicht (.andere .offen) ⟨2026, 3, 1⟩ ⟨2026, 5, 1⟩ = .offen := by
   decide
 
-/-- Befund: Verzicht 2027: Der 31. 12. 2028 ist ein Sonntag, der 1. 1. ein Feiertag; der 2. 1. 2029 ist `offen`, der 3. 1.
-    zu spät. -/
+/-- Befund: Verzicht 2027: Der 31. 12. 2028 ist ein Sonntag, der 1. 1. ein Feiertag; der 2. 1. 2029 ist noch rechtzeitig, der
+    3. 1. zu spät. -/
 theorem erstattung_wochenende :
     erstattung .verzicht .zahler ⟨2027, 3, 1⟩ ⟨2028, 12, 31⟩ = .zinsenfrei ∧
-    erstattung .verzicht .zahler ⟨2027, 3, 1⟩ ⟨2029, 1, 2⟩ = .offen ∧
+    erstattung .verzicht .zahler ⟨2027, 3, 1⟩ ⟨2029, 1, 2⟩ = .zinsenfrei ∧
     erstattung .verzicht .zahler ⟨2027, 3, 1⟩ ⟨2029, 1, 3⟩ = .untergegangen ∧
-    erstattung .verzicht (.andere .nein) ⟨2027, 3, 1⟩ ⟨2029, 1, 2⟩ = .nichtBerechtigt := by
+    erstattung .verzicht (.andere .nein) ⟨2027, 3, 1⟩ ⟨2029, 1, 2⟩ = .nichtBerechtigt ∧
+    erstattung .verzicht (.andere .nein) ⟨2027, 3, 1⟩ ⟨2029, 1, 3⟩ = .untergegangen := by
+  decide +kernel
+
+/-- Befund: Geltendmachung vor dem Verzicht und Jahre vor 2000 beurteilt das Modell nicht; am Tag des Verzichts schon. -/
+theorem erstattung_zeitfolge :
+    erstattung .verzicht .zahler ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ = .offen ∧
+    erstattung .verzicht .zahler ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .offen ∧
+    erstattung .verzicht .zahler ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .zinsenfrei ∧
+    erstattung .verzicht .zahler ⟨1999, 3, 1⟩ ⟨2000, 3, 1⟩ = .offen ∧
+    erstattung .verzicht .zahler ⟨2000, 3, 1⟩ ⟨2001, 3, 1⟩ = .zinsenfrei := by
   decide +kernel
 
 /-! ## § 9 Abs 3c: Verspätete Kundmachung -/
@@ -227,31 +255,27 @@ theorem erstattung_wochenende :
 inductive Kundmachung where
   /-- Rechtzeitig vor dem 1. Jänner oder verspätet, aber rückwirkend mit dem 1. Jänner. -/
   | wirktAbErstemJaenner
-  /-- Nach dem 1. Mai, aber noch bis zum nächsten Werktag: ob das Fristende verschoben wird, ist offen. -/
+  /-- Nach dem 1. Mai: Abs 3b Satz 4 (trotzdem ab 1. Jänner) und Abs 3c (höchstens vier Monate) lassen zwei Lesarten zu. -/
   | offen
-  /-- Später: das Gesetz sagt nichts. -/
-  | nichtGeregelt
   /-- Anpassung vor dem 1. 1. 2026: Nach Abs 3a ist der erste Stichtag der 30. 6. 2025, die erste mögliche Anpassung also
       der 1. 1. 2026. -/
   | nichtBelegt
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 3b und 3c: Kundmachung am Tag `am` für die Anpassung zum 1. 1. des Jahres `jahr` (ab 2026). -/
+/-- § 9 Abs 3b Satz 4 und Abs 3c: Kundmachung am Tag `am` für die Anpassung zum 1. 1. des Jahres `jahr` (ab 2026). -/
 def kundmachungWirkung (jahr : Nat) (am : Datum) : Kundmachung :=
-  if jahr < 2026 then .nichtBelegt else
-  let ende := Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender (Datum.toTag ⟨jahr, 5, 1⟩)
-  if Datum.le am ⟨jahr, 5, 1⟩ then .wirktAbErstemJaenner
-  else if Datum.toTag am ≤ ende.spaet then .offen
-  else .nichtGeregelt
+  if jahr < 2026 then .nichtBelegt
+  else if Datum.le am ⟨jahr, 5, 1⟩ then .wirktAbErstemJaenner
+  else .offen
 
 /-- Befund: Die Grenze der vier Monate. -/
-theorem kundmachung_grenze :
+theorem baum_kundmachung_grenze :
     kundmachungWirkung 2027 ⟨2026, 12, 1⟩ = .wirktAbErstemJaenner ∧
     kundmachungWirkung 2027 ⟨2027, 5, 1⟩ = .wirktAbErstemJaenner ∧
-    kundmachungWirkung 2027 ⟨2027, 5, 3⟩ = .offen ∧
-    kundmachungWirkung 2027 ⟨2027, 5, 4⟩ = .nichtGeregelt ∧
+    kundmachungWirkung 2027 ⟨2027, 5, 2⟩ = .offen ∧
+    kundmachungWirkung 2027 ⟨2027, 6, 1⟩ = .offen ∧
     kundmachungWirkung 2025 ⟨2025, 3, 1⟩ = .nichtBelegt ∧
     kundmachungWirkung 2026 ⟨2026, 3, 1⟩ = .wirktAbErstemJaenner := by
-  decide +kernel
+  decide
 
 end AustrianLawLean.WrBaumSchG.Abgabe

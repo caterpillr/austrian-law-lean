@@ -57,8 +57,8 @@ Gemeinderat bei der Vergabe der Gemeindejagd selbst entscheidungsbefugtes Organ 
   Gegenlesart: „Personen, die miteinander in Lebensgemeinschaft leben“ spricht in der Gegenwart, dann wäre die Antwort „nein“.
 * „binnen drei Wochen“: 21 Tage ab dem Einlangen; „binnen eines Monats“: ein Kalendermonat.
 * „24 Stunden vor Beginn“: Abstand in ganzen Stunden.
-* „spätestens eine Woche vor dem Tag des Sitzungstermins“: wie der Vorlauf in `StmkGO/Gemeinderat.lean` ohne Verschiebung bei
-  Samstag, Sonntag oder Feiertag, weil der Text keine anordnet. Gegenlesart: dann gälte der vorangehende Werktag.
+* „spätestens eine Woche vor dem Tag des Sitzungstermins“: sieben Tage vor dem Sitzungstag, wie in `StmkGO/Gemeinderat.lean`;
+  fällt dieser auf einen freien Tag, ist zwischen dem vorangehenden Werktag und ihm `offen`.
 * Die Ausnahme für Gruppeninteressen (§ 58 Abs 3) hebt die Befangenheit als Bevollmächtigte (Z 2) nicht auf.
 * Abs 5 nennt die Reihenfolge der Vizebürgermeister; das Modell führt die Befangenheit des Bürgermeisters und aller
   Vizebürgermeister als Eingaben.
@@ -109,12 +109,14 @@ inductive Ausschuss where
   deriving DecidableEq, Repr
 
 /-- § 51 Abs 5: Gemeindevorstand und Prüfungsausschuss zum Rechnungsabschluss 24 Stunden vor Beginn, die übrigen eine Woche vor
-dem Tag. `stunden` zählt bis zum Beginn, `tage` bis zum Sitzungstag. -/
-def einberufungAusschuss (a : Ausschuss) (stunden tage : Nat) (stichtag : Datum) : Option Bool :=
-  seit beginn51 stichtag <|
+dem Tag. `stunden` zählt bis zum Beginn (nur für die 24 Stunden), `zugekommen` ist der Tag, an dem die Einberufung zukommt.
+Fällt der Tag eine Woche vorher auf einen freien Tag, ist zwischen dem vorangehenden Werktag und ihm `offen`. Stichtag ist der
+Sitzungstag. -/
+def einberufungAusschuss (a : Ausschuss) (stunden : Nat) (zugekommen sitzung : Datum) : Option Wertung :=
+  seit beginn51 sitzung <|
     match a with
-    | .vorstand | .pruefungsausschussRechnungsabschluss => decide (24 ≤ stunden)
-    | .pruefungsausschussSonstig | .sonstiger => decide (7 ≤ tage)
+    | .vorstand | .pruefungsausschussRechnungsabschluss => Wertung.ofBool (decide (24 ≤ stunden))
+    | .pruefungsausschussSonstig | .sonstiger => vorDemTagRueckwaerts sitzung zugekommen 7
 
 /-! ## § 54: Tagesordnung, Dringlichkeit, Fragestunde -/
 
@@ -180,7 +182,10 @@ def befangen (l : Lage) (stichtag : Datum) : Option Wertung :=
 
 /-- Organe, an die die Zuständigkeit nach § 58 Abs 5 gehen kann. -/
 inductive Organ where
-  | ausschuss | gemeindevorstand | gemeinderat | buergermeister | vizebuergermeister | aeltestesMitglied
+  | ausschuss | gemeindevorstand | gemeinderat | buergermeister | vizebuergermeister
+  /-- Das an Jahren älteste, nicht befangene Gemeinderatsmitglied „aus der Fraktion des ersten Vizebürgermeisters“ (Abs 5
+  Satz 3). -/
+  | aeltestesMitglied
   deriving DecidableEq, Repr
 
 /-- § 58 Abs 5: Wohin die Zuständigkeit geht, wenn die Befangenheit das Organ beschlussunfähig macht. -/
@@ -223,11 +228,21 @@ example : verlangenGueltig true true false 7 21 ⟨2027, 3, 1⟩ = some .ja ∧
     sitzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = some .ja ∧
     sitzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = some .nein := by decide +kernel
 
-/-- Vorstand 24 Stunden, sonstiger Ausschuss eine Woche. -/
-example : einberufungAusschuss .vorstand 24 1 ⟨2027, 3, 1⟩ = some true ∧
-    einberufungAusschuss .vorstand 23 1 ⟨2027, 3, 1⟩ = some false ∧
-    einberufungAusschuss .sonstiger 150 6 ⟨2027, 3, 1⟩ = some false ∧
-    einberufungAusschuss .sonstiger 170 7 ⟨2027, 3, 1⟩ = some true := by decide
+/-- Vorstand 24 Stunden, sonstiger Ausschuss eine Woche vor Mittwoch, 17. März 2027. -/
+example : einberufungAusschuss .vorstand 24 ⟨2027, 3, 16⟩ ⟨2027, 3, 17⟩ = some .ja ∧
+    einberufungAusschuss .vorstand 23 ⟨2027, 3, 16⟩ ⟨2027, 3, 17⟩ = some .nein ∧
+    einberufungAusschuss .sonstiger 0 ⟨2027, 3, 10⟩ ⟨2027, 3, 17⟩ = some .ja ∧
+    einberufungAusschuss .sonstiger 0 ⟨2027, 3, 11⟩ ⟨2027, 3, 17⟩ = some .nein ∧
+    einberufungAusschuss .pruefungsausschussSonstig 170 ⟨2027, 3, 10⟩ ⟨2027, 3, 17⟩ = some .ja := by decide +kernel
+
+/-- Vor dem 18. April 2024 gibt die Funktion keine Antwort. -/
+example : einberufungAusschuss .vorstand 24 ⟨2024, 4, 16⟩ ⟨2024, 4, 17⟩ = none ∧
+    einberufungAusschuss .vorstand 24 ⟨2024, 4, 17⟩ ⟨2024, 4, 18⟩ = some .ja := by decide +kernel
+
+/-- Die Woche endet an einem Sonntag (14. März 2027, Sitzung am 21. März): offen. -/
+example : einberufungAusschuss .sonstiger 0 ⟨2027, 3, 12⟩ ⟨2027, 3, 21⟩ = some .ja ∧
+    einberufungAusschuss .sonstiger 0 ⟨2027, 3, 14⟩ ⟨2027, 3, 21⟩ = some .offen ∧
+    einberufungAusschuss .sonstiger 0 ⟨2027, 3, 15⟩ ⟨2027, 3, 21⟩ = some .nein := by decide +kernel
 
 example : aufzunehmen true true 7 21 ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ = some .ja ∧
     aufzunehmen true true 7 21 ⟨2027, 3, 3⟩ ⟨2027, 3, 16⟩ = some .nein ∧

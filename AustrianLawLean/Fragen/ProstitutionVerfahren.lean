@@ -44,9 +44,10 @@ theorem frage_stmk_alte_strafen :
 theorem frage_stmk_nie_bestanden :
     AustrianLawLean.StmkProstG.Verfahren.sachlicherWegfall false false = false := by decide
 
-/-- **Frage:** Wird eine 16-Jährige in Wien wegen verbotener Ausübung der Prostitution bestraft?
-    **Antwort:** Nein, wenn die Landespolizeidirektion Wien noch kein Verfahren wegen § 17 Abs 4, 4a oder 5 eingeleitet hat (§ 17 Abs 8);
-    ihr ist ein Beratungsgespräch aufzutragen. Versäumt sie es aus eigenem Verschulden, ist sie mit Geldstrafe bis 200 Euro zu bestrafen. -/
+/-- **Frage:** Sie sind 16 und üben in Wien verbotenerweise Prostitution aus. Werden Sie bestraft?
+    **Antwort:** Offen. Hat die Polizei deswegen noch nie ein Verfahren gegen Sie eingeleitet, werden Sie nicht bestraft (§ 17
+    Abs 8 WPG 2011). Stattdessen muss Ihnen ein Beratungsgespräch aufgetragen werden. Versäumen Sie es aus eigenem Verschulden,
+    droht eine Geldstrafe bis 200 Euro. -/
 theorem frage_wr_jugendliche :
     AustrianLawLean.WrProstG.Verfahren.keineStrafe ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ .anbahnungWerbungOderAusuebung false = some true ∧
     AustrianLawLean.WrProstG.Verfahren.strafeOhneGespraech true true false true = some (20000, 2) := by

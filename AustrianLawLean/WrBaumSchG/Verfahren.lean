@@ -150,7 +150,7 @@ def antragsberechtigt : Stellung → Bool
   | _ => false
 
 /-- Befund: Mieter und Pächter sind antragsberechtigt, wem nur das Planen gestattet ist oder wer Nachbar ist, nicht. -/
-theorem antrag_faelle :
+theorem baum_antrag_faelle :
     antragsberechtigt .bestandnehmer = true ∧ antragsberechtigt .sonstigNutzungsberechtigt = true ∧
     antragsberechtigt .grundeigentuemer = true ∧ antragsberechtigt .bauberechtigt = true ∧
     antragsberechtigt .planungsgestattet = false ∧ antragsberechtigt .nachbar = false := by
@@ -169,7 +169,7 @@ theorem blosser_nachbar_nie_partei (d : Datum) (a : Bool) : partei d .nachbar a 
   cases a <;> simp [partei, antragsberechtigt]
 
 /-- Befund: Wer antragsberechtigt ist und beantragt, ist Partei, ohne Antrag nicht; der zustimmende Eigentümer erst seit 2024. -/
-theorem partei_faelle :
+theorem baum_partei_faelle :
     partei ⟨2026, 1, 1⟩ .grundeigentuemer true = true ∧ partei ⟨2026, 1, 1⟩ .grundeigentuemer false = false ∧
     partei ⟨2024, 1, 15⟩ .zustimmenderEigentuemer false = true ∧ partei ⟨2024, 1, 14⟩ .zustimmenderEigentuemer false = false := by
   decide
@@ -237,7 +237,7 @@ def pflanzenschutzVerfahren (grund : Entfernungsgrund) (anzeigeAm entfernung : D
   else .anzeige (Bewilligung.anzeigeRechtzeitig anzeigeAm entfernung)
 
 /-- Befund: Seit dem 15. 1. 2024 ist anzuzeigen; davor war nur der Pflanzenschutz ausgenommen, und ohne Anzeige. -/
-theorem pflanzenschutz_faelle :
+theorem baum_bewilligung_pflanzenschutz_faelle :
     pflanzenschutzVerfahren .pflanzenschutz ⟨2026, 5, 1⟩ ⟨2026, 5, 15⟩ = .anzeige true ∧
     pflanzenschutzVerfahren .invasiveArt ⟨2026, 5, 2⟩ ⟨2026, 5, 15⟩ = .anzeige false ∧
     pflanzenschutzVerfahren .pflanzenschutz ⟨2023, 5, 2⟩ ⟨2023, 5, 3⟩ = .ohneAnzeige ∧

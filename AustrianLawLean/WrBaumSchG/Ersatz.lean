@@ -67,7 +67,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh` (76 Tr
   und zehn Jahre dasselbe ergeben, dieses Ergebnis, andernfalls `offen`.
 * **Kein Nachweis des Nichtwissens (`dritter_wissen_offen`, ausgewiesen):** Steht nicht fest, ob der Eigentümer vom Fällen durch einen Dritten
   wusste und es wollte, ist die Vorschreibung `offen`; das Modell vermutet weder das eine noch das andere.
-* **Der Kreis von 300 m ist eine Grenze (`umkreis_grenze`)**, und er ist erst die zweite Stufe (`vorrang_grundflaeche`).
+* **Der Kreis von 300 m ist eine Grenze (`baum_umkreis_grenze`)**, und er ist erst die zweite Stufe (`vorrang_grundflaeche`).
 
 **Annahmen und Lesarten:**
 * *Lesart (§ 6 Abs 3):* Die drei Stufen (selbe Grundfläche, 300 m, Bezirk) sind eine Rangfolge; solange offen ist, ob eine frühere
@@ -78,6 +78,9 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh` (76 Tr
 
 ## Nicht modelliert
 
+* `vorrang` und `nachtrag` gelten **je einzelnem Ersatzbaum**. Kann nur ein Teil der Bäume gepflanzt werden (§ 6 Abs 5: „in
+  welchem Ausmaß der Ersatzpflanzung nicht entsprochen werden kann“), rechnet man jeden Baum für sich: für die pflanzbaren die
+  Ersatzpflanzung, für die übrigen die Abgabe. Die Zahl je Stufe teilt das Modell nicht auf.
 * § 6 Abs 4 (Inhalt der Vorschreibung: Art, Standort, Pläne, begleitende Maßnahmen), § 7 Abs 1 (Anzeige und Nachweis der Pflanzung,
   Strafe in `WrBaumSchG.Verfahren`), § 8 Abs 1 (ob die Umpflanzung ohne nachteiligen Einfluss möglich ist).
 * Wie viele Ersatzbäume § 14 verlangt, wenn kein Bewilligungsgrund feststeht: Das Gesetz verweist auf §§ 6 und 7, sagt aber nicht,
@@ -142,8 +145,8 @@ inductive Ort where
 def imUmkreis (abstandMeter : Nat) : Bool := decide (abstandMeter ≤ 300)
 
 /-- § 6 Abs 3 Satz 1: Die Rangfolge „in erster Linie auf derselben Grundfläche, wenn dies nicht möglich ist, in einem Umkreis von
-    höchstens 300 m“, ab dem 15. 1. 2024 „ist auch dies nicht möglich, im selben Bezirk“. Die Eingaben sagen, ob auf der jeweiligen
-    Stufe (ausreichend) gepflanzt werden kann. -/
+    höchstens 300 m“, ab dem 15. 1. 2024 „ist auch dies nicht möglich, im selben Bezirk“. Gerechnet wird **ein einzelner
+    Ersatzbaum**: Die Eingaben sagen, ob er auf der jeweiligen Stufe gepflanzt werden kann. -/
 def vorrang (stichtag : Datum) (grundflaeche umkreis bezirk : Wertung) : Ort :=
   if Datum.lt stichtag belegtAb then .nichtBelegt
   else match grundflaeche with
@@ -174,7 +177,7 @@ theorem vorrang_bezirk_erst_neu :
   decide
 
 /-- Befund: 300 m liegen noch im Umkreis, 301 m nicht. -/
-theorem umkreis_grenze : imUmkreis 300 = true ∧ imUmkreis 301 = false := by decide
+theorem baum_umkreis_grenze : imUmkreis 300 = true ∧ imUmkreis 301 = false := by decide
 
 /-- Wer die Ersatzpflanzung auszuführen hat. -/
 inductive Pflichtiger where
@@ -356,7 +359,7 @@ inductive Nachtrag where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 1 mit § 6 Abs 3 und VwGH 0561/76: Die Behörde prüft selbst, ob eine Ersatzpflanzung möglich wäre; ist auf keiner
-    Stufe Platz, tritt die Ausgleichsabgabe an ihre Stelle. -/
+    Stufe Platz, tritt die Ausgleichsabgabe an ihre Stelle. Gerechnet je einzelnem Ersatzbaum wie `vorrang`. -/
 def nachtrag (stichtag : Datum) (grundflaeche umkreis bezirk : Wertung) : Nachtrag :=
   match vorrang stichtag grundflaeche umkreis bezirk with
   | .grundflaeche | .umkreis | .bezirk => .ersatzpflanzung
@@ -371,6 +374,11 @@ theorem nachtrag_faelle :
     nachtrag ⟨2012, 6, 1⟩ .ja .ja .ja = .nichtBelegt := by
   decide
 
+/-- Befund: Zwei Bäume, von denen nur einer gepflanzt werden kann: für ihn die Pflanzung, für den anderen die Abgabe. -/
+theorem nachtrag_je_baum :
+    [Wertung.ja, Wertung.nein].map (fun g => nachtrag ⟨2026, 6, 1⟩ g .nein .nein) = [.ersatzpflanzung, .abgabe] := by
+  decide
+
 /-- Vorschreibung nach dem Entfernen wegen Pflanzenschutzrechts oder invasiver Arten (§ 14 Abs 3). -/
 inductive Pflanzenschutzfolge where
   /-- 1:1 Ersatzpflanzung oder Ausgleichsabgabe; der Magistrat kann von der Ersatzpflanzung Abstand nehmen. -/
@@ -378,15 +386,19 @@ inductive Pflanzenschutzfolge where
   /-- Vor dem 15. 1. 2024 gab es § 14 Abs 3 nicht. Für invasive Arten war damals eine Bewilligung nötig; ohne sie galt
       § 14 Abs 1 (`nachtrag`). -/
   | nichtGeregelt
+  /-- Vor 2014: nicht belegt. -/
+  | nichtBelegt
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 3 für `entfernt` Bäume. -/
 def nachPflanzenschutz (stichtag : Datum) (entfernt : Nat) : Pflanzenschutzfolge :=
-  if Datum.lt stichtag neufassung then .nichtGeregelt else .einsZuEins entfernt
+  if Datum.lt stichtag belegtAb then .nichtBelegt
+  else if Datum.lt stichtag neufassung then .nichtGeregelt else .einsZuEins entfernt
 
 /-- Befund: Bei Pflanzenschutz-Entfernungen ist seit dem 15. 1. 2024 Baum für Baum Ersatz oder Abgabe vorzuschreiben. -/
-theorem pflanzenschutz_faelle :
-    nachPflanzenschutz ⟨2024, 1, 15⟩ 3 = .einsZuEins 3 ∧ nachPflanzenschutz ⟨2024, 1, 14⟩ 3 = .nichtGeregelt := by
+theorem baum_nachpflanzen_pflanzenschutz_faelle :
+    nachPflanzenschutz ⟨2024, 1, 15⟩ 3 = .einsZuEins 3 ∧ nachPflanzenschutz ⟨2024, 1, 14⟩ 3 = .nichtGeregelt ∧
+    nachPflanzenschutz ⟨2014, 1, 1⟩ 3 = .nichtGeregelt ∧ nachPflanzenschutz ⟨2013, 12, 31⟩ 3 = .nichtBelegt := by
   decide
 
 end AustrianLawLean.WrBaumSchG.Ersatz

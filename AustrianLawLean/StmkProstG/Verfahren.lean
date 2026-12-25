@@ -184,7 +184,8 @@ theorem entziehung_wegfall : entziehung ⟨2026, 1, 1⟩ true .nein = some .ja �
 
 /-- § 8 Abs 2 Satz 2 („Wegfall“ sachlicher Voraussetzungen) in der Auslegung des VwGH (2006/09/0050): Weggefallen ist nur,
 was bei der Erteilung vorlag und jetzt fehlt. Eingaben: Lag die Voraussetzung bei der Erteilung vor, liegt sie jetzt vor?
-`some true`: Es ist § 11 sinngemäß anzuwenden. -/
+`true`: Es ist § 11 sinngemäß anzuwenden (siehe `schliessung`). Ein reiner Vergleich zweier Tatsachen ohne eigenen Stichtag;
+den Stichtag prüft `schliessung`. -/
 def sachlicherWegfall (beiErteilung jetzt : Bool) : Bool := beiErteilung && !jetzt
 
 /-- Ausgewiesen (folgt aus der Definition): Eine Voraussetzung, die nie bestanden hat (etwa der Blickkontakt zur Schule schon bei der Bewilligung), trägt keine
@@ -200,22 +201,39 @@ inductive Schliessung where
   | muss
   | kann
   | keinGrund
+  /-- Nur ein Wegfall sachlicher Voraussetzungen (§ 8 Abs 2 Satz 2): ob „sinngemäß“ die Pflicht des Abs 1 oder das Ermessen
+  des Abs 2 gilt, sagt der Text nicht. -/
+  | offen
   deriving DecidableEq
 
 /-- § 11 Abs 1 und 2. `ohneOderAbweichend`: Betrieb ohne Bewilligung oder abweichend von ihr; `wiederholtParagraph10`: wiederholt
 unter Verletzung des § 10 Abs 1; `zutrittOderVerordnung`: Verpflichtungen nach § 10 Abs 3 und 4 nicht erfüllt oder gegen die
-Verordnung nach § 13 Abs 1. `none` vor dem 1. Jänner 2014. -/
-def schliessung (stichtag : Datum) (ohneOderAbweichend wiederholtParagraph10 zutrittOderVerordnung : Bool) :
+Verordnung nach § 13 Abs 1; `sachlicherWegfallVor`: `sachlicherWegfall` (§ 8 Abs 2 Satz 2, § 11 sinngemäß). Steht daneben ein
+Fall des Abs 1 fest, ist zu schließen; sonst ist bei einem sachlichen Wegfall offen, ob zu schließen ist oder geschlossen werden
+kann (Lesarten: Pflicht wie Abs 1 oder Ermessen wie Abs 2). `none` vor dem 1. Jänner 2014. -/
+def schliessung (stichtag : Datum) (ohneOderAbweichend wiederholtParagraph10 zutrittOderVerordnung sachlicherWegfallVor : Bool) :
     Option Schliessung :=
   if zeitfolge ⟨2014, 1, 1⟩ stichtag then
-    some (if ohneOderAbweichend || wiederholtParagraph10 then .muss else if zutrittOderVerordnung then .kann else .keinGrund)
+    some (if ohneOderAbweichend || wiederholtParagraph10 then .muss else if sachlicherWegfallVor then .offen
+      else if zutrittOderVerordnung then .kann else .keinGrund)
   else none
 
-example : schliessung ⟨2026, 1, 1⟩ true false false = some .muss := by decide
-example : schliessung ⟨2026, 1, 1⟩ false true false = some .muss := by decide
-example : schliessung ⟨2026, 1, 1⟩ false false true = some .kann := by decide
-example : schliessung ⟨2026, 1, 1⟩ false false false = some .keinGrund := by decide
-example : schliessung ⟨2013, 12, 31⟩ true false false = none := by decide
+example : schliessung ⟨2026, 1, 1⟩ true false false false = some .muss := by decide
+example : schliessung ⟨2026, 1, 1⟩ false true false false = some .muss := by decide
+example : schliessung ⟨2026, 1, 1⟩ false false true false = some .kann := by decide
+example : schliessung ⟨2026, 1, 1⟩ false false false false = some .keinGrund := by decide
+example : schliessung ⟨2013, 12, 31⟩ true false false false = none := by decide
+
+/-- Beginn: ab dem 1. Jänner 2014. -/
+theorem schliessung_beginn : schliessung ⟨2014, 1, 1⟩ true false false false = some .muss := by decide
+
+/-- Befund: Ein Wegfall sachlicher Voraussetzungen allein lässt Pflicht oder Ermessen offen; neben einem Fall des Abs 1 bleibt
+es bei der Pflicht. -/
+theorem schliessung_sachlicher_wegfall :
+    schliessung ⟨2026, 1, 1⟩ false false false (sachlicherWegfall true false) = some .offen ∧
+    schliessung ⟨2026, 1, 1⟩ false false true (sachlicherWegfall true false) = some .offen ∧
+    schliessung ⟨2026, 1, 1⟩ true false false (sachlicherWegfall true false) = some .muss ∧
+    schliessung ⟨2026, 1, 1⟩ false false false (sachlicherWegfall false false) = some .keinGrund := by decide
 
 /-- § 15 Abs 3: Der Versuch ist nur bei den Ziffern 1 bis 8 strafbar. `none` vor dem 21. September 2024 oder bei einer Ziffer,
 die es nicht gibt. -/

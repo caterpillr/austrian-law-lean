@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeOrdnung.Beschluss
+import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -31,6 +32,10 @@ Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚GdO Bgld 2003 §4
 
 * **Acht Tage, nicht sieben (`vorlauf_acht_tage`).** Die Einladung muss am achten Tag vor der Sitzung zugekommen sein. Eine
   Woche Vorlauf reicht im Burgenland nicht.
+* **Achter Tag an einem freien Tag (`vorlauf_freier_tag`).** Fällt er auf einen Samstag, Sonntag oder Feiertag, sagt § 36
+  Abs 3 nicht, ob der vorangehende Werktag maßgeblich ist. Zwischen diesem und dem freien Tag ist die Antwort `offen`
+  (Rahmen § 33 Abs 2 AVG, `GemeindeOrdnung.Sitzungsfristen.vorDemTagRueckwaerts`; anders § 45 Abs 3 NÖ GO, der die
+  Verschiebung anordnet).
 * **Ein Ladungsmangel wird durch rechtzeitiges Erscheinen behoben (`vorlauf_erschienen_heilt`).** Ob das Erscheinen als
   rechtzeitig gilt, ist eine Tatfrage; das Modell nimmt sie als Eingabe.
 * **Gleichstand bei Bescheiden entscheidet der Vorsitz (`beschluss_gleichstand_bescheid`).** Ob ein Gegenstand eine
@@ -68,16 +73,16 @@ Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚GdO Bgld 2003 §4
 
 namespace AustrianLawLean.BgldGO.Gemeinderat
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.GemeindeOrdnung.Beschluss
+open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- § 36 Abs 3: die Einberufung kommt spätestens am achten Tag vor der Sitzung zu. tage ist die Zahl der Kalendertage
-zwischen Zustellung und Sitzungstag (Kalendertage, nicht Stunden: der Text nennt Tage). Ein Mangel
-gilt bei rechtzeitigem Erscheinen als behoben (§ 41 Abs 1 Satz 2); das Erscheinen ist eine Eingabe. Annahme: ohne Verschiebung
-bei Samstag, Sonntag oder Feiertag gerechnet, weil der Text keine anordnet (anders § 45 Abs 3 NÖ GO, der sie ausdrücklich
-anordnet). -/
-def vorlauf (tage : Nat) (erschienenRechtzeitig : Bool) : Wertung :=
-  if 8 ≤ tage then .ja else if erschienenRechtzeitig then .ja else .nein
+/-- § 36 Abs 3: die Einberufung kommt spätestens am achten Tag vor der Sitzung zu (`zugekommen`). Ein Mangel gilt bei
+rechtzeitigem Erscheinen als behoben (§ 41 Abs 1 Satz 2); das Erscheinen ist eine Eingabe. Fällt der achte Tag auf einen
+freien Tag, ist zwischen dem vorangehenden Werktag und ihm `offen` (*Lesart*, Text ordnet keine Verschiebung an). -/
+def vorlauf (sitzung zugekommen : Datum) (erschienenRechtzeitig : Bool) : Wertung :=
+  if erschienenRechtzeitig then .ja else vorDemTagRueckwaerts sitzung zugekommen 8
 
 /-- § 41 Abs 1: beschlussfähig, wenn alle ordnungsgemäß eingeladen sind und mindestens zwei Drittel anwesend sind. -/
 def beschlussfaehig (anwesend mitglieder : Nat) (alleEingeladen : Bool) : Wertung :=
@@ -110,16 +115,25 @@ def beschluss (ja anwesend : Nat) (bescheid : Wertung) (vorsitzJa : Bool) : Erge
 
 /-! ## Einberufung -/
 
-/-- Beispiel: acht Tage reichen; sieben Tage ohne Erscheinen nicht. -/
-example : vorlauf 8 false = .ja ∧ vorlauf 7 false = .nein := by decide
+/-- Beispiel: Sitzung am Mittwoch, 17. März 2027; der achte Tag davor ist Dienstag, der 9. März. -/
+example : vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 9⟩ false = .ja ∧ vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 10⟩ false = .nein := by
+  decide +kernel
 
-/-- Grenze: sieben Tage reichen nicht, acht reichen. -/
-theorem vorlauf_acht_tage : vorlauf 8 false = .ja ∧ vorlauf 7 false = .nein := by decide
+/-- Grenze: am achten Tag vor der Sitzung reicht es, sieben Tage davor nicht. -/
+theorem vorlauf_acht_tage :
+    vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 9⟩ false = .ja ∧ vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 10⟩ false = .nein := by
+  decide +kernel
+
+/-- Sitzung am Montag, 15. März 2027: Der achte Tag davor ist Sonntag, der 7. März. Bis Freitag, 5. März, rechtzeitig, am
+Samstag und Sonntag offen, am Montag zu spät. -/
+theorem vorlauf_freier_tag :
+    vorlauf ⟨2027, 3, 15⟩ ⟨2027, 3, 5⟩ false = .ja ∧ vorlauf ⟨2027, 3, 15⟩ ⟨2027, 3, 6⟩ false = .offen ∧
+    vorlauf ⟨2027, 3, 15⟩ ⟨2027, 3, 7⟩ false = .offen ∧ vorlauf ⟨2027, 3, 15⟩ ⟨2027, 3, 8⟩ false = .nein := by
+  decide +kernel
 
 /-- Erscheinen heilt den Mangel: wer rechtzeitig erscheint, für den ist die Einberufung ausreichend. -/
-theorem vorlauf_erschienen_heilt (tage : Nat) : vorlauf tage true = .ja := by
-  unfold vorlauf
-  split <;> simp
+theorem vorlauf_erschienen_heilt (sitzung zugekommen : Datum) : vorlauf sitzung zugekommen true = .ja := by
+  simp [vorlauf]
 
 /-! ## Beschlussfähigkeit -/
 

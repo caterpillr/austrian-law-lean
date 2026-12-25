@@ -110,10 +110,14 @@ theorem frage_zeitablauf :
     erstattung .zeitablauf .zahler ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ = .nichtGeregelt := by decide
 
 open WrBaumSchG.Verfahren in
-/-- **Frage:** Ich habe 2023 ohne Bewilligung einen Baum gefällt. Gilt dafür der heutige Höchstbetrag von 70.000 Euro?
-    **Antwort:** Nein, für Taten vor dem 16. 4. 2024 gilt der alte Rahmen bis 42.000 Euro (Lesart nach § 1 Abs 2 VStG). -/
+/-- **Frage:** Sie haben 2023 ohne Bewilligung einen Baum gefällt. Gilt für Sie der heutige Höchstbetrag von 70.000 Euro?
+    **Antwort:** Nein, für Taten vor dem 16. 4. 2024 gilt der alte Rahmen bis 42.000 Euro (Lesart nach § 1 Abs 2 VStG). Ob Sie
+    noch bestraft werden dürfen, ist eine andere Frage: Die Fristen liefen ab der Tat. Ohne Verfolgungsschritt innerhalb eines
+    Jahres ist die Tat verjährt (§ 31 VStG). -/
 theorem frage_alte_tat :
-    rahmenAm ⟨2023, 6, 1⟩ .entfernungOhneBewilligung = some ⟨70000, 4200000, 6⟩ := by decide
+    rahmenAm ⟨2023, 6, 1⟩ .entfernungOhneBewilligung = some ⟨70000, 4200000, 6⟩ ∧
+    verjaehrungsTat .entfernungOhneBewilligung ⟨2023, 6, 1⟩ none true = .ab ⟨⟨2023, 6, 1⟩, none⟩ ∧
+    VStG.Verjaehrung.verfolgungsfristEnde none ⟨⟨2023, 6, 1⟩, none⟩ = Grundlagen.Datum.toTag ⟨2024, 6, 1⟩ := by decide +kernel
 
 open WrBaumSchG.Verfahren in
 /-- **Frage:** Mein Nachbar will einen Baum fällen, und auf meinem Grund soll nichts nachgepflanzt werden. Habe ich Parteistellung?

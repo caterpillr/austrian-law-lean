@@ -218,9 +218,12 @@ def aufhebungZulaessig (beschlusstag entscheidung : Datum) (vollzogen gutglaeubi
 def protokollRechtzeitig (sitzung erstellt : Datum) : Option Wertung :=
   seit beginn53 sitzung (binnenTagen sitzung erstellt 14)
 
-/-- § 53 Abs 5: Einwendungen schriftlich, spätestens in der nächsten Sitzung. -/
+/-- § 53 Abs 5: Einwendungen schriftlich, spätestens in der nächsten Sitzung. Sie richten sich gegen den Inhalt des Protokolls
+der Sitzung; eine Einwendung vor dieser Sitzung oder eine nächste Sitzung davor ist unmöglich (`none`). -/
 def einwendungZulaessig (schriftlich : Bool) (sitzung einwendung naechsteSitzung : Datum) : Option Bool :=
-  seit beginn53 sitzung (schriftlich && Datum.le einwendung naechsteSitzung)
+  if Datum.le sitzung einwendung && Datum.le sitzung naechsteSitzung then
+    seit beginn53 sitzung (schriftlich && Datum.le einwendung naechsteSitzung)
+  else none
 
 /-! ## Sätze und Beispiele -/
 
@@ -282,6 +285,11 @@ example : protokollRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 3, 30⟩ = some .ja �
     protokollRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 3, 31⟩ = some .nein ∧
     einwendungZulaessig true ⟨2027, 3, 16⟩ ⟨2027, 5, 4⟩ ⟨2027, 5, 4⟩ = some true ∧
     einwendungZulaessig false ⟨2027, 3, 16⟩ ⟨2027, 5, 4⟩ ⟨2027, 5, 4⟩ = some false ∧
+    einwendungZulaessig true ⟨2027, 3, 16⟩ ⟨2027, 3, 16⟩ ⟨2027, 5, 4⟩ = some true ∧
+    einwendungZulaessig true ⟨2027, 3, 16⟩ ⟨2027, 3, 15⟩ ⟨2027, 5, 4⟩ = none ∧
+    einwendungZulaessig true ⟨2027, 3, 16⟩ ⟨2027, 3, 16⟩ ⟨2027, 3, 15⟩ = none ∧
+    einwendungZulaessig true ⟨2027, 3, 16⟩ ⟨2027, 3, 16⟩ ⟨2027, 3, 16⟩ = some true ∧
+    einwendungZulaessig true ⟨2026, 1, 26⟩ ⟨2026, 1, 26⟩ ⟨2026, 3, 1⟩ = none ∧
     protokollRechtzeitig ⟨2026, 1, 26⟩ ⟨2026, 2, 1⟩ = none := by decide +kernel
 
 /-- Grenztage: der siebte Tag vor der Sitzung; drei Jahre enden am Samstag, dem 16. März 2030. -/

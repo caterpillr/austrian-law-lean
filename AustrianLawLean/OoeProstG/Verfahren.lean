@@ -120,7 +120,7 @@ theorem erloeschen_jahr_grenze :
     erloschen ⟨2026, 3, 2⟩ none none ⟨2027, 3, 3⟩ false false false = some .ja := by decide +kernel
 
 /-- Der Verzicht reicht, gleich wie die Daten liegen (ausgewiesen). -/
-theorem verzicht_erloescht (r h : Datum) (a u : Option Datum) (hh : abInkrafttreten h = true) :
+theorem ooe_verzicht_erloescht (r h : Datum) (a u : Option Datum) (hh : abInkrafttreten h = true) :
     erloschen r a u h false false true = some .ja := by
   simp [erloschen, hh]
 

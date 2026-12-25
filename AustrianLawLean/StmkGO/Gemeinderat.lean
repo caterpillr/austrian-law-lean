@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeOrdnung.Beschluss
+import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -45,7 +46,11 @@ Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚GdO Stmk 1967 §5
 * **Die Mitgliederzahl ist der Ist-Stand (`beschlussfaehig_istStand_beispiel`).** Im Modell ist der Ist-Stand eine Eingabe; das Beispiel zeigt nur die Zahlen. Nicht die volle Zahl des § 15 Abs 1, sondern
   die am Tag der Sitzung tatsächlich angehörenden Mitglieder zählen.
 * **Dringlichkeit in 48 Stunden braucht einen Beschluss des Vorstandes (`StmkGO.Gemeinderat.vorlauf`).** Ohne ihn gilt nach dem Text eine Woche. Das
-  Modell hat den Beschluss nicht als Eingabe; zwischen 48 Stunden und einer Woche sagt es daher ohne Heilung offen.
+  Modell hat den Beschluss nicht als Eingabe; wo die Woche nicht gewahrt ist, aber mindestens 48 Stunden Vorlauf bestehen,
+  sagt es daher ohne Heilung offen.
+* **Wochenfrist an einem freien Tag (`stmk_vorlauf_freier_tag`).** Fällt der Tag eine Woche vor der Sitzung auf einen
+  Samstag, Sonntag oder Feiertag, sagt § 51 Abs 3 nicht, ob der vorangehende Werktag maßgeblich ist. Zwischen diesem und dem
+  freien Tag ist die Antwort `offen`.
 * **Stimmengleichheit ist abgelehnt (`stmk_beschluss_gleichstand_abgelehnt`).** Enthaltung zählt als Nein.
 
 ## Nicht modelliert
@@ -64,10 +69,9 @@ Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚GdO Stmk 1967 §5
 ## Lesarten
 
 * Die Anwesenheit zum Zeitpunkt der Beschlussfassung (§ 56 Abs 1) ist hier die Anwesenheit bei der Abstimmung.
-* Die Grenze „eine Woche vor dem Tag des Sitzungstermins“ ist als 168 Stunden gezählt. Wer nach Kalendertagen zählt, kommt bei
-  168 Stunden und mehr zum selben Ergebnis ja; darunter sagt das Modell nie ja. Fällt der Tag, an dem die Verständigung spätestens
-  zukommen muss, auf einen Samstag, Sonntag oder Feiertag, so ist ohne Verschiebung gerechnet: Annahme, weil der Text keine
-  anordnet (§ 45 Abs 3 NÖ GO ordnet sie dagegen ausdrücklich an). Geklärt ist die Frage damit nicht.
+* Die Grenze „eine Woche vor dem Tag des Sitzungstermins“ rechnet nach Tagen: sieben Tage vor dem Sitzungstag. Fällt dieser
+  Tag auf einen Samstag, Sonntag oder Feiertag, ordnet der Text keine Verschiebung an; dazwischen ist die Antwort `offen`
+  (Rahmen § 33 Abs 2 AVG, `GemeindeOrdnung.Sitzungsfristen.vorDemTagRueckwaerts`; anders § 45 Abs 3 NÖ GO).
 
 -/
 
@@ -75,16 +79,22 @@ Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚GdO Stmk 1967 §5
 
 namespace AustrianLawLean.StmkGO.Gemeinderat
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.GemeindeOrdnung.Beschluss
+open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- § 51 Abs 2 und 3: eine Woche (168 Stunden) Vorlauf. Der Vorlauf in Stunden; 48 Stunden nur mit einem
-Beschluss des Gemeindevorstandes nach § 51 Abs 4 Satz 3, daher offen. Darunter nein. geheilt ist die Tatsache nach Abs 3
-letzter Satz (Erscheinen zu Beginn der Sitzung oder Mitteilung der Verhinderung mit Grund vor Beginn): dann ist der Mangel
-der Frist geheilt. Annahme: ohne Verschiebung bei Samstag, Sonntag oder Feiertag gerechnet, weil der Text keine anordnet (anders
-§ 45 Abs 3 NÖ GO, der sie ausdrücklich anordnet). -/
-def vorlauf (stunden : Nat) (geheilt : Bool) : Wertung :=
-  if geheilt then .ja else if 168 ≤ stunden then .ja else if 48 ≤ stunden then .offen else .nein
+/-- § 51 Abs 3: Die Verständigung kommt spätestens eine Woche vor dem Tag der Sitzung zu (`zugekommen`). `stundenVorher` ist
+der Abstand zum Sitzungsbeginn: 48 Stunden reichen nur mit einem Beschluss des Gemeindevorstandes nach § 51 Abs 4 Satz 3, daher
+offen; darunter nein. geheilt ist die Tatsache nach Abs 3 letzter Satz (Erscheinen zu Beginn der Sitzung oder Mitteilung der
+Verhinderung mit Grund vor Beginn): dann ist der Mangel der Frist geheilt. Fällt der Tag eine Woche vorher auf einen freien Tag,
+ist zwischen dem vorangehenden Werktag und ihm `offen` (*Lesart*). -/
+def vorlauf (sitzung zugekommen : Datum) (stundenVorher : Nat) (geheilt : Bool) : Wertung :=
+  if geheilt then .ja else
+  match vorDemTagRueckwaerts sitzung zugekommen 7 with
+  | .ja => .ja
+  | .offen => .offen
+  | .nein => if 48 ≤ stundenVorher then .offen else .nein
 
 /-- § 56 Abs 1: beschlussfähig, wenn mindestens zwei Drittel der Mitglieder (Ist-Stand) anwesend sind, aufgerundet
 (§ 56 Abs 3). istStand ist die Zahl der am Tag der Sitzung angehörenden Mitglieder. -/
@@ -107,16 +117,27 @@ def beschluss (ja anwesend : Nat) : Ergebnis := einfacheMehrheit ja anwesend
 
 /-! ## Vorlauf -/
 
-/-- Lesart: „eine Woche vor dem Tag des Sitzungstermins“ ist als 168 Stunden gezählt; der Text zählt nach Tagen, so dass eine Zustellung
-mit weniger als 168 Stunden Abstand am Tag davor nach dem Wortlaut noch rechtzeitig sein kann (das Modell sagt dann offen oder nein,
-entscheidet also die Tagesfrage nicht). Beispiel: eine Woche reicht; 48 Stunden allein nur mit Beschluss des Vorstandes. -/
-example : vorlauf 168 false = .ja ∧ vorlauf 48 false = .offen ∧ vorlauf 47 false = .nein := by decide
+/-- Beispiel: Sitzung am Mittwoch, 17. März 2027; eine Woche vorher ist Mittwoch, der 10. März. Einen Tag später nur mit
+Beschluss des Vorstandes. -/
+example : vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 10⟩ 168 false = .ja ∧ vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 11⟩ 144 false = .offen ∧
+    vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 16⟩ 47 false = .nein := by decide +kernel
 
-/-- Grenze der Woche: 167 Stunden sind nicht mehr die Regel; bei 168 ist der Vorlauf ausreichend. -/
-theorem stmk_vorlauf_woche : vorlauf 168 false = .ja ∧ vorlauf 167 false = .offen := by decide
+/-- Grenze der Woche und der 48 Stunden. -/
+theorem stmk_vorlauf_woche :
+    vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 10⟩ 168 false = .ja ∧ vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 11⟩ 144 false = .offen ∧
+    vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 15⟩ 48 false = .offen ∧ vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 15⟩ 47 false = .nein := by
+  decide +kernel
+
+/-- Sitzung am Sonntag, 21. März 2027: Eine Woche vorher ist Sonntag, der 14. März. Bis Freitag, 12. März, rechtzeitig, am
+Wochenende offen, ab Montag nur noch wegen der 48 Stunden offen. -/
+theorem stmk_vorlauf_freier_tag :
+    vorlauf ⟨2027, 3, 21⟩ ⟨2027, 3, 12⟩ 0 false = .ja ∧ vorlauf ⟨2027, 3, 21⟩ ⟨2027, 3, 13⟩ 0 false = .offen ∧
+    vorlauf ⟨2027, 3, 21⟩ ⟨2027, 3, 14⟩ 0 false = .offen ∧ vorlauf ⟨2027, 3, 21⟩ ⟨2027, 3, 15⟩ 47 false = .nein := by
+  decide +kernel
 
 /-- § 51 Abs 3 letzter Satz: Erscheinen oder Verhinderungsmitteilung heilt die Frist, für jeden Vorlauf. -/
-theorem stmk_vorlauf_geheilt (stunden : Nat) : vorlauf stunden true = .ja := by
+theorem stmk_vorlauf_geheilt (sitzung zugekommen : Datum) (stunden : Nat) :
+    vorlauf sitzung zugekommen stunden true = .ja := by
   simp [vorlauf]
 
 /-! ## Beschlussfähigkeit -/

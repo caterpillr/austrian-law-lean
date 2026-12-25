@@ -135,7 +135,7 @@ Weitere Entscheidungen zu Ersatzpflanzung, Abgabe und Verfahren: `WrBaumSchG.Ers
   (`Abgabe.satzAm` gibt ab 2028 `none`).
 * Kundmachung und Rückwirkung der Valorisierung nach Abs 3c stehen in `WrBaumSchG.Abgabe.kundmachungWirkung`.
 * Die Fristverschiebung bei Samstag, Sonntag und Feiertag in den Funktionen dieses Moduls (`erstattungRechtzeitig` vergleicht
-  nur Jahre, siehe `WrBaumSchG.Abgabe.erstattung`).
+  nur Jahre; die Verschiebung nach § 108 Abs 3 BAO rechnet `WrBaumSchG.Abgabe.erstattung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
