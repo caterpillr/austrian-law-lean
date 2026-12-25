@@ -23,6 +23,12 @@ Zitate:
   Schwerbeschädigten auf die Vollendung des 60., im Falle von weiblichen Schwerbeschädigten auf die Vollendung des 55.
   Lebensjahres folgt, um 16,93 € (Anm. 1) zu erhöhen.“
 
+## Geltungsbeginn
+
+§ 11 gilt in dieser Fassung seit 1. 1. 2008. Seit 1. 2. 2017 erfolgen keine Erhöhungen der Zulage zur Grundrente nach Abs 2
+und 3 mehr (§ 113j Abs 1 Z 4 KOVG). `voraussetzungenAbs2` und `erhoehungBeginn` beschreiben deshalb nur die Voraussetzungen des § 11
+Abs 2; ob die Erhöhung heute gebührt, sagt `Leistungsbetrag.erhoehtAbs2` in `KOVG/Leistungsbetrag.lean`.
+
 ## Rechtsprechung
 
 Zu den Hundertsätzen des § 11 Abs 1 gibt es in der Abfrage `KOVG §11` (VwGH, drei Treffer) keine Entscheidung; die
@@ -40,14 +46,13 @@ Einschätzung der Minderung, die § 11 voraussetzt, steht in `KOVG/Minderung.lea
 * **Grundrente ohne 15 vH (`grundrente_15_keine`):** Der Rohwert 15 vH ist nach § 9 Abs 1 die Stufe 20, aber für die
   Grundrente gilt die Mitumfassung nicht; deshalb gibt es für ihn keine Grundrente, auch wenn 25 vH die Stufe 30 ist und
   20 Prozent der Grundrente gibt.
-* **Erhöhung nach dem Geburtstag, erst im Folgemonat (`erhoehung_nach_monat`):** Die Erhöhung nach § 11 Abs 2 wirkt vom
+* **Erhöhung nach dem Geburtstag, erst im Folgemonat (`erhoehung_nach_monat`; nur § 11 Abs 2, ohne § 113j):** Die Voraussetzungen des § 11 Abs 2 sind vom
   Ersten des Monats, der auf die Vollendung des 60. Lebensjahres (Männer) bzw. 55. (Frauen) folgt. Wer am 14. 12. 2026
-  60 wird, bekommt sie erst ab 1. 1. 2027, nicht im Dezember 2026. Wer am 1. 12. 2026 60 wird, hat das Lebensjahr nach
-  der Lesart in Annahme 3 schon am 30. 11. vollendet und bekommt die Erhöhung ab 1. 12. 2026 (`erhoehung_erster_des_monats`).
+  60 wird, erfüllt die Voraussetzungen des Abs 2 erst ab 1. 1. 2027, nicht im Dezember 2026. Wer am 1. 12. 2026 60 wird, hat das Lebensjahr nach
+  der Lesart in Annahme 3 schon am 30. 11. vollendet und bekommt die Voraussetzungen ab 1. 12. 2026 (`erhoehung_erster_des_monats`).
 
 **Annahmen:** (1) Die Grundrente ist der Betrag für erwerbsunfähige Schwerbeschädigte mal dem Hundertsatz; die Beträge
-sind nicht modelliert. (2) Zusatzrente (§ 12), Schwerstbeschädigtenzulage (§ 14 bis 17), Familienzulagen und die
-Abs 3 des § 11 (Erhöhung mit 65, 70, 75, 80 Jahren, die den Betrag aus Abs 2 ersetzt) sind nicht modelliert.
+sind nicht modelliert. (2) Die übrigen Leistungen und § 11 Abs 3 stehen in anderen Modulen.
 (3) Lesart: Das Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet (Konvention des Repositoriums,
 `Grundlagen/Lebensalter.lean`, VwGH 95/08/0240). Nur der Monat der Vollendung zählt; er ist der Monat des Geburtstags, außer
 bei einer Geburt am Ersten eines Monats, dann der Vormonat (`erhoehung_erster_des_monats`). Eine Sonderregel für den
@@ -56,8 +61,9 @@ bei einer Geburt am Ersten eines Monats, dann der Vormonat (`erhoehung_erster_de
 ## Nicht modelliert
 
 * Die Beträge in € (§ 11 Abs 1 Satz 1 und Abs 2, „Anm. 1“ mit den Betragsanpassungen nach BGBl. II).
-* Zusatzrente (§ 12), Schwerstbeschädigtenzulage, Pflegezulage, Diätverpflegung (§ 14), Familienzulagen (§§ 16, 17).
-* Erhöhung nach § 11 Abs 3 (Lebensjahre 65 bis 80), die den Betrag des Abs 2 ersetzt.
+* Zusatzrente, Zulagen und Familienzulagen: `KOVG/Zusatzrente.lean`, `KOVG/Pflegezulage.lean`,
+  `KOVG/Schwerstbeschaedigt.lean`.
+* Die Beträge der Erhöhung nach § 11 Abs 3; die Altersstufe steht in `KOVG/Leistungsbetrag.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,11 +96,11 @@ def grundrentenProzent (m : Nat) : Option Nat :=
 /-- Die Stufen, für die § 11 Abs 1 einen Hundertsatz nennt (20 bis 100 vH). -/
 def stufen : List Nat := [20, 30, 40, 50, 60, 70, 80, 90, 100]
 
-/-- § 11 Abs 2 KOVG: Erhöhung vom Ersten des Monats nach der Vollendung des 60. Lebensjahres (Männer) bzw. des
-55. Lebensjahres (Frauen). Gibt den ersten Tag an, ab dem die Erhöhung gilt. Das Lebensjahr ist nach der Konvention des
+/-- § 11 Abs 2 KOVG: Voraussetzungen der Erhöhung vom Ersten des Monats nach der Vollendung des 60. Lebensjahres (Männer) bzw. des
+55. Lebensjahres (Frauen). Gibt den ersten Tag an, ab dem die Voraussetzungen erfüllt sind. Das Lebensjahr ist nach der Konvention des
 Repositoriums (`Grundlagen/Lebensalter.lean`, VwGH 95/08/0240) mit Ablauf des Tages vor dem Geburtstag vollendet (Lesart).
-Wer am Ersten eines Monats geboren ist, vollendet es daher am Letzten des Vormonats, und die Erhöhung beginnt am
-Geburtstag selbst; sonst am Ersten des Monats nach dem Geburtstag. Beispiel: Geburtstag am 14. 12. führt auf den 1. 1. des
+Wer am Ersten eines Monats geboren ist, vollendet es daher am Letzten des Vormonats, und die Voraussetzungen sind ab dem
+Geburtstag selbst erfüllt; sonst am Ersten des Monats nach dem Geburtstag. Beispiel: Geburtstag am 14. 12. führt auf den 1. 1. des
 Folgejahres, Geburtstag am 1. 12. auf den 1. 12. -/
 def erhoehungBeginn (geburt : Grundlagen.Datum) (maennlich : Bool) : Grundlagen.Datum :=
   let jahre := if maennlich then 60 else 55
@@ -102,9 +108,10 @@ def erhoehungBeginn (geburt : Grundlagen.Datum) (maennlich : Bool) : Grundlagen.
   else if geburt.monat == 12 then ⟨geburt.jahr + jahre + 1, 1, 1⟩
   else ⟨geburt.jahr + jahre, geburt.monat + 1, 1⟩
 
-/-- § 11 Abs 2 KOVG: Die Erhöhung gilt am Stichtag `stichtag` für Schwerbeschädigte (§ 9 Abs 2, Parameter `schwer`, Tatsache),
-wenn dieser nicht vor ihrem Beginn liegt. -/
-def erhoeht (geburt stichtag : Grundlagen.Datum) (maennlich schwer : Bool) : Bool :=
+/-- § 11 Abs 2 KOVG: Die Voraussetzungen der Erhöhung sind am Stichtag `stichtag` erfüllt: Schwerbeschädigte (§ 9 Abs 2,
+Parameter `schwer`, Tatsache) und `stichtag` nicht vor dem Beginn. **Ohne § 113j Abs 1 Z 4:** Ob die Erhöhung seit
+1. 2. 2017 noch gebührt, sagt `Leistungsbetrag.erhoehtAbs2`. -/
+def voraussetzungenAbs2 (geburt stichtag : Grundlagen.Datum) (maennlich schwer : Bool) : Bool :=
   schwer && Grundlagen.Datum.le (erhoehungBeginn geburt maennlich) stichtag
 
 /-! ## Beispiele und Grenzen -/
@@ -120,29 +127,29 @@ theorem prozent_tabelle_sprung : prozentVon 70 = some 60 ∧ prozentVon 80 = som
 /-- § 9 Abs 1 Satz 3 KOVG mit § 11 Abs 1: Der Rohwert 15 vH hat keine Grundrente, der Rohwert 25 vH (Stufe 30) hat 20. -/
 theorem grundrente_15_keine : grundrentenProzent 15 = none ∧ grundrentenProzent 25 = some 20 := by decide
 
-/-- Die Erhöhung nach § 11 Abs 2 (Männer): Vollendung des 60. Lebensjahres am 14. 12. 2026 (Geburt 14. 12. 1966), erst ab
-1. 1. 2027 wirksam; ein Nicht-Schwerbeschädigter bekommt sie nie. -/
+/-- Die Voraussetzungen des § 11 Abs 2 (Männer): Vollendung des 60. Lebensjahres am 14. 12. 2026 (Geburt 14. 12. 1966), erfüllt erst ab
+1. 1. 2027; ein Nicht-Schwerbeschädigter erfüllt sie nie. -/
 theorem erhoehung_nach_monat :
-    erhoeht ⟨1966, 12, 14⟩ ⟨2026, 12, 31⟩ true true = false ∧
-    erhoeht ⟨1966, 12, 14⟩ ⟨2027, 1, 1⟩ true true = true ∧
-    erhoeht ⟨1966, 12, 14⟩ ⟨2027, 1, 1⟩ true false = false := by decide
+    voraussetzungenAbs2 ⟨1966, 12, 14⟩ ⟨2026, 12, 31⟩ true true = false ∧
+    voraussetzungenAbs2 ⟨1966, 12, 14⟩ ⟨2027, 1, 1⟩ true true = true ∧
+    voraussetzungenAbs2 ⟨1966, 12, 14⟩ ⟨2027, 1, 1⟩ true false = false := by decide
 
 /-- § 11 Abs 2, Lesart der Vollendung mit Ablauf des Vortags: Wer am 1. 12. 1966 geboren ist, hat das 60. Lebensjahr am
-30. 11. 2026 vollendet; die Erhöhung gilt ab 1. 12. 2026, am 30. 11. 2026 noch nicht. Wer am 2. 12. 1966 geboren ist,
-bekommt sie erst ab 1. 1. 2027. -/
+30. 11. 2026 vollendet; die Voraussetzungen sind ab 1. 12. 2026 erfüllt, am 30. 11. 2026 noch nicht. Wer am 2. 12. 1966 geboren ist,
+erfüllt sie erst ab 1. 1. 2027. -/
 theorem erhoehung_erster_des_monats :
-    erhoeht ⟨1966, 12, 1⟩ ⟨2026, 11, 30⟩ true true = false ∧
-    erhoeht ⟨1966, 12, 1⟩ ⟨2026, 12, 1⟩ true true = true ∧
-    erhoeht ⟨1966, 12, 2⟩ ⟨2026, 12, 31⟩ true true = false ∧
-    erhoeht ⟨1966, 12, 2⟩ ⟨2027, 1, 1⟩ true true = true := by decide
+    voraussetzungenAbs2 ⟨1966, 12, 1⟩ ⟨2026, 11, 30⟩ true true = false ∧
+    voraussetzungenAbs2 ⟨1966, 12, 1⟩ ⟨2026, 12, 1⟩ true true = true ∧
+    voraussetzungenAbs2 ⟨1966, 12, 2⟩ ⟨2026, 12, 31⟩ true true = false ∧
+    voraussetzungenAbs2 ⟨1966, 12, 2⟩ ⟨2027, 1, 1⟩ true true = true := by decide
 
-/-- § 11 Abs 2, Geburtstag mitten im Jahr: Geburt am 15. 5. 1966 (Mann), Erhöhung ab 1. 6. 2026. -/
+/-- § 11 Abs 2, Geburtstag mitten im Jahr: Geburt am 15. 5. 1966 (Mann), Voraussetzungen ab 1. 6. 2026 erfüllt. -/
 theorem erhoehung_mitten_im_jahr : erhoehungBeginn ⟨1966, 5, 15⟩ true = ⟨2026, 6, 1⟩ := by decide
 
-/-- § 11 Abs 2 für Frauen ab dem 55. Lebensjahr: Geburt am 31. 12. 1971; erhöht ab 1. 1. 2027. -/
+/-- § 11 Abs 2 für Frauen ab dem 55. Lebensjahr: Geburt am 31. 12. 1971; Voraussetzungen ab 1. 1. 2027 erfüllt. -/
 theorem erhoehung_frau_beispiel :
-    erhoeht ⟨1971, 12, 31⟩ ⟨2026, 12, 31⟩ false true = false ∧
-    erhoeht ⟨1971, 12, 31⟩ ⟨2027, 1, 1⟩ false true = true := by decide
+    voraussetzungenAbs2 ⟨1971, 12, 31⟩ ⟨2026, 12, 31⟩ false true = false ∧
+    voraussetzungenAbs2 ⟨1971, 12, 31⟩ ⟨2027, 1, 1⟩ false true = true := by decide
 
 /-- § 11 Abs 1, Schritte bis 70 vH: 20 vH aus 10, 30 aus 20, 40 aus 30, 50 aus 40, 60 aus 50, 70 aus 60. -/
 theorem prozent_schritte_bis_70 :

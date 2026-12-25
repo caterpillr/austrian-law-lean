@@ -111,7 +111,7 @@ open KartG.GeldbusseSchuldner ZPO.UebergangRegel in
 /-- **Frage:** Sie haben 2025 ein Unternehmen übernommen und führen es als Rechtsnachfolger weiter. Es war 2023 an einem Kartell beteiligt. Kann die Geldbuße Sie treffen?
     **Antwort:** Ja. Für Verstöße ab 10. September 2021 haftet auch der Rechtsnachfolger. Bei einem älteren Verstoß ist das offen. (§ 29 Abs 3 KartG) -/
 theorem frage_geldbusse_nachfolger :
-    Beziehung.rechtlicherNachfolger.haftet (kt 2023 5 15) = some .besteht ∧ Beziehung.rechtlicherNachfolger.haftet (kt 2021 9 10) = some .besteht ∧ Beziehung.rechtlicherNachfolger.haftet (kt 2021 9 9) = some .offen := by
+    Beziehung.rechtlicherNachfolger.haftet .kartellverbot (kt 2023 5 15) = some .besteht ∧ Beziehung.rechtlicherNachfolger.haftet .kartellverbot (kt 2021 9 10) = some .besteht ∧ Beziehung.rechtlicherNachfolger.haftet .kartellverbot (kt 2021 9 9) = some .offen := by
   decide
 
 open KartG.GeldbusseSchuldner ZPO.UebergangRegel in

@@ -30,8 +30,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS).
 
 ## Rechtsprechung
 
-Abgefragt am 13. 12. 2026: `ris.py judikatur "Wiener Baumschutzgesetz"` bei `Vwgh` und `Lvwg`, `"Baumschutzgesetz"` bei
-`Justiz`, `Vfgh` und `Bvwg`: jeweils 0 Treffer. Das Modul stützt sich allein auf den Wortlaut.
+Abgefragt am 25. 12. 2026 unter dem RIS-Normnamen: `ris.py judikatur "BaumschutzG Wr"` (`Vwgh` 76, `Vfgh` 4, `Lvwg` 43 nur
+gezählt, `Justiz` 0 Treffer).
+
+* VwGH 12. 9. 2005, 2005/10/0059, ECLI:AT:VWGH:2005:2005100059.X01: »Bei der Übertretung der Bestimmung des § 13 Abs. 2 Z 4 Wr. Baumschutzgesetz handelt es sich um ein Dauerdelikt.«
+* VwGH 27. 4. 2000, 2000/10/0009, ECLI:AT:VWGH:2000:2000100009.X02: Zum Tatbestand des § 13 Abs 2 Z 4 gehören weder Schaden noch
+  Gefahr; es ist Sache der beschuldigten Person, mangelndes Verschulden glaubhaft zu machen.
+* VfGH 29. 11. 1995, G115/93 u.a., ECLI:AT:VFGH:1995:G115.1993: Aufhebung eines früheren Strafrahmens des § 13 Abs 2 (in Schilling).
 
 ## Befunde
 
@@ -51,9 +56,10 @@ damit nichts darüber, ob andere Vorschriften eine Untergrenze ziehen). „Geric
 
 ## Nicht modelliert
 
-* Abs 5 (der Versuch ist strafbar), § 19 Abs 4 (Abs 6 bis 6b gelten nicht rückwirkend ab 15. 1. 2024), Abs 4 (Bauführer und Betriebsleiter), Abs 6, 6a und 7 (Verjährung bei anhängigem Verfahren, Beginn der Verjährung bei
-  Erhaltungspflicht und Eingriffen, privatrechtliche Ansprüche), Abs 8 (§ 33a VStG nicht anwendbar); die Dauer der
-  Verjährung nach § 31 VStG; die Tagessatzhöhe des Gerichts; § 13a (Wiederherstellung), § 14 (nachträgliche Vorschreibung).
+* Abs 5 (der Versuch ist strafbar), Abs 6 (Verjährung bei anhängigem Gerichtsverfahren), Abs 7 (privatrechtliche Ansprüche),
+  Abs 8 (§ 33a VStG nicht anwendbar); die Tagessatzhöhe des Gerichts; § 13a (Inhalt der Maßnahmen).
+* `rahmen` und `zulaessig` rechnen nach der Fassung ab 16. 4. 2024; den Rahmen zur Tatzeit, die Bauleitung (Abs 4) und den
+  Beginn der Verjährung (Abs 6a, 6b) hat `WrBaumSchG.Verfahren`, die nachträgliche Vorschreibung (§ 14) `WrBaumSchG.Ersatz`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

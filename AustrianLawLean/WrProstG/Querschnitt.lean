@@ -53,9 +53,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * VwGH Ra 2024/03/0002, 25. Juni 2025, ECLI:AT:VWGH:2025:RA2024030002.L08 (zu § 14 Abs 1 WPG 2011): Voraussetzung der Schließung ist
   nach dem Rechtssatz »der bloße Verdacht einer bestimmten Verwaltungsübertretung«; auf die volle Rechtmäßigkeit der Strafverfügungen gegen
   die verdächtigen Personen kommt es nicht an. Der Rechtssatz spricht vom ‚bloßen‘ Verdacht, der Wortlaut („begründete Verdacht“, „auf Grund
-  konkreter Tatsachen“) nennt mehr; das ist eine Auslegung, kein Gesetzessatz. Das Modell bildet die Schließung nicht ab (siehe unten, ‚Nicht modelliert‘).
+  konkreter Tatsachen“) nennt mehr; das ist eine Auslegung, kein Gesetzessatz. Die Schließung bildet `WrProstG.Verfahren` ab.
 * Abgefragt: `ris.py judikatur` mit den Suchworten „Prostitution“ (VfGH, VwGH, LVwG) und
-  „Bordellbewilligung“ (VwGH, LVwG) sowie zur Norm „ProstG Wr 2011 §14“ (VwGH). Zu § 4, § 5, § 7 und § 17 WPG 2011 kein Rechtssatz im Ergebnis.
+  „Bordellbewilligung“ (VwGH, LVwG) sowie zur Norm „ProstG Wr 2011 §14“ (VwGH). Zu § 4, § 5 und § 7 WPG 2011 kein Rechtssatz im Ergebnis; zu § 17 siehe `WrProstG.Verfahren`.
 
 ## Befunde
 
@@ -88,15 +88,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (Inkrafttreten 2011 und Übergang; Abs 3: Anpassungsfrist für damals bestehende Lokale, abgelaufen).
 * § 5 (Meldeverfahren, Beratung, Löschung), § 6 und § 7 Abs 1 bis 3b (Lokalbewilligung, Kenntnisnahme,
   Änderungsanzeigen samt Pläne und Ziviltechnikerbestätigung), § 8 (Betreiberprüfung), § 10 Abs 1
-  (zeitliche und örtliche Beschränkungen), § 11 bis § 14 (Aufträge, Untersagung, Schließung), § 15
-  (Befugnisse), § 17 Abs 1, Abs 5 lit b und c, Abs 7 bis 12 außer den modellierten Höchstsätzen.
-* Die Schließungsfrist von einem Monat (§ 14 Abs 2) und die Wiederholungsregeln des VStG.
-* Der Verzicht auf Strafe bei Anbahnung im Fahrzeug (§ 17 Abs 9a) und der Strafverzicht für 14- bis 17-Jährige
-  nach § 17 Abs 8 (Beratungsgespräch; bei Nichtteilnahme Geldstrafe bis 200 Euro). Der Tatbestand ‚Ausübung trotz Verbot‘ gibt
-  die Höchststrafe ohne diesen Strafverzicht an.
+  (zeitliche und örtliche Beschränkungen), § 11 bis § 13 (Aufträge, Untersagung), § 15
+  (Befugnisse), § 17 Abs 1, Abs 5 lit b und c, Abs 9 und 10 bis 12 außer den modellierten Höchstsätzen.
+* Die Wiederholungsregeln des VStG. Sofortschließung und Bescheidfrist (§ 14 Abs 1, 2 und 4), § 17 Abs 7, 8 und 9a:
+  `WrProstG.Verfahren`.
+* Der Tatbestand ‚Ausübung trotz Verbot‘ gibt die Höchststrafe ohne den Strafverzicht des § 17 Abs 8 an
+  (`WrProstG.Verfahren.keineStrafe`).
 * § 17 Abs 4 lit c (Gebäude mit verbotener Ausübung nach § 6 Abs 1 lit a oder c), Abs 4a (Werbung nach § 10 Abs 2) und Abs 6 lit b
-  und Abs 6a. § 17 Abs 7 (keine Verwaltungsübertretung, wenn die Tat zugleich einen gerichtlich strafbaren Tatbestand bildet): die
-  Strafrahmen des Moduls gelten nur, wenn das nicht der Fall ist.
+  und Abs 6a. Die
+  Strafrahmen des Moduls gelten nur, wenn die Tat nicht zugleich gerichtlich strafbar ist (§ 17 Abs 7, `WrProstG.Verfahren`).
 * § 7 Abs 3a Satz 2 bis 6 (Bestätigung der Ziviltechnikerin oder des Ziviltechnikers, Kenntnisnahme; Betrieb der veränderten Teile erst
   ab der rechtskräftigen Kenntnisnahme). Die Funktion `aenderungDarfBegonnen` sagt nur, ob die Änderung nach Satz 1 vorgenommen werden darf, nicht,
   ob die veränderten Teile betrieben werden dürfen.

@@ -16,7 +16,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/OoeGO/Gemeinderat.lean"
+        "AustrianLawLean/OoeGO/Gemeinderat.lean",
+        "AustrianLawLean/OoeGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LOO40019337"
       ]
     },
     {
@@ -45,6 +49,71 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/OoeGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LOO40025956",
+      "hash": "sha256:65b89ed2f56d5a37ff5fd1557d9f49cf1263ae5b74a798cc59145da0fb59bc80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LOO40019328"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LOO40008238",
+      "hash": "sha256:84aaf73672ae7ac8ca584b2e37286e61d6cb8fc724c589a99bc84357e8e99bae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LOO40026263",
+      "hash": "sha256:bbe9376914382479473267fdb72a1285b01c218b83322fdc4c14b3eeabad318f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LOO40019340"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LOO40019343",
+      "hash": "sha256:01681419ee908fd137b2f787e8a417f77013350f27038eb3ce696bc84ae8e723",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LOO40012373"
       ]
     }
   ]

@@ -1,6 +1,7 @@
 import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.AussStrG.Beschluesse
 import AustrianLawLean.AussStrG.Verhandlung
+import AustrianLawLean.KartG.Fruehjahr2020
 import AustrianLawLean.KartG.Pruefverfahren
 import AustrianLawLean.ZPO.Akten218
 import AustrianLawLean.ZPO.UebergangRegel
@@ -98,15 +99,7 @@ open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.UbG.Fristen (fristendeMonate)
 open AustrianLawLean.KartG.Pruefverfahren (entscheidungsfristEnde)
-open AustrianLawLean.AHG.Haftung (covidVon covidBis)
-
-/-! ## Frühjahr 2020 -/
-
-/-- § 1 Abs 1 und § 6 1. COVID-19-JuBG: Beginnt eine Frist neu, die am Tag `ab` ausgelöst wurde und am Tag `ende` geendet hätte? Nur wenn sie am 22. März 2020 noch lief und spätestens am 30. April 2020 ausgelöst wurde. -/
-def beginntNeu (ab ende : Tag) : Bool := decide (ab ≤ covidBis) && decide (covidVon ≤ ende)
-
-/-- Der Tag, von dem an eine unterbrochene Frist neu zählt. -/
-def ersterMai2020 : KalenderTag := kt 2020 5 1
+open AustrianLawLean.KartG.Fruehjahr2020 (beginntNeu ersterMai2020)
 
 /-! ## Begründung (§ 38) -/
 
@@ -318,13 +311,10 @@ theorem kartg_verbesserung_auftrag :
     verbesserungsantragRechtzeitig (kt 2026 3 4) (kt 2026 3 4) = true ∧ verbesserungsantragRechtzeitig (kt 2026 3 4) (kt 2026 3 5) = false := by
   decide +kernel
 
-/-- § 43 Abs 2 Satz 2: Wann endet die Entscheidungsfrist nach einem Verbesserungsauftrag? Sie läuft ab dem Einlangen der verbesserten Anmeldung. `begehren`: Der Anmelder verlangt die Verlängerung auf sechs Monate. Lief die Frist im Frühjahr 2020, zählt sie ab dem 1. Mai 2020 (§ 6 1. COVID-19-JuBG). `none`: Die verbesserte Anmeldung ist noch nicht da.
+/-- § 43 Abs 2 Satz 2: Wann endet die Entscheidungsfrist nach einem Verbesserungsauftrag? Sie läuft ab dem Einlangen der verbesserten Anmeldung. `begehren`: Der Anmelder verlangt die Verlängerung auf sechs Monate. Lief die Frist im Frühjahr 2020, zählt sie ab dem 1. Mai 2020 (§ 6 1. COVID-19-JuBG, in `Pruefverfahren.entscheidungsfristEnde`). `none`: Die verbesserte Anmeldung ist noch nicht da.
     * @key p43/abs2/satz2 -/
-def fristNachVerbesserung (verbessert begehren : Option KalenderTag) : Option Tag := verbessert.map fun v =>
-  let ab := v.val.toTag
-  let mai := ersterMai2020.val.toTag
-  let ende := entscheidungsfristEnde ab (begehren.map (·.val.toTag)) none
-  if beginntNeu ab ende then entscheidungsfristEnde mai (begehren.map fun b => if ab ≤ b.val.toTag then max mai b.val.toTag else b.val.toTag) none else ende
+def fristNachVerbesserung (verbessert begehren : Option KalenderTag) : Option Tag :=
+  verbessert.map fun v => entscheidungsfristEnde v.val.toTag (begehren.map (·.val.toTag)) none
 
 /-- Ohne Verbesserung müsste das Kartellgericht bis 4. August 2026 entscheiden. Kommt die verbesserte Anmeldung am 21. April, hat es bis 21. September 2026 Zeit, auf Wunsch des Anmelders bis 21. Oktober. Kam sie am 2. März 2020, lief die Frist erst ab 1. Mai und endete am 1. Oktober 2020, auf Wunsch am 2. November. -/
 theorem kartg_verbesserung_frist :

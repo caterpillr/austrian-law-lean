@@ -110,6 +110,214 @@
         "AustrianLawLean/KOVG/Rente.lean",
         "AustrianLawLean/KOVG/RenteAllaussagen.lean"
       ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "113j",
+      "dokumentnummer": "NOR40170125",
+      "hash": "sha256:3b894317bad3bb002ceac8f488bbb62c8a6e6f07433649e2ba73bdeccaba203b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "113k",
+      "dokumentnummer": "NOR40170126",
+      "hash": "sha256:e11b852fd1d5385e59fc8b46cc237553bc6be96757794a8b5ae9645b26d43395",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40019695",
+      "hash": "sha256:de4d1b96671b3146ce79ea2f1e46aa9908764e51a1fe05fa56b816ba79da94c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Zusatzrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40019696",
+      "hash": "sha256:f60c81d5caf60f94852a0d9c7a13d63d164968f193b5bbd3e46a782471658b60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Zusatzrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12109876",
+      "hash": "sha256:6448b37441d56c296ea45e9b52b2b64a58f7cea8a3312ce3557207e304a5eb3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Zusatzrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12113138",
+      "hash": "sha256:239fe9fd04972126d59e255b71d9d512915c7993dcdb9fef3d4912b7abe515da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Zusatzrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40019698",
+      "hash": "sha256:7c8b92e8e1c34758fb830603af3c022e9db4ec4b04cac37fa7ecb512b111696e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Pflegezulage.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12094304",
+      "hash": "sha256:28e3519b3f8f62a9888af57b627343b23aae7e17f2cb506d5e87f409f5f0f231",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Pflegezulage.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40019699",
+      "hash": "sha256:762c80bb509f8b6565085350a0f9ca6bd5fde2ac370bf290f372c7d6897eccf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Pflegezulage.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40019700",
+      "hash": "sha256:882d354c8c29d9e0aa4f9f0d8df453ab70d5ecdf35320cccd93e710712ba41ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Pflegezulage.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40094970",
+      "hash": "sha256:ae04aa8dd652a2c9b313ede158ba02c558d55d3166ea3e0fa91d31e1f061fc1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Schwerstbeschaedigt.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40170121",
+      "hash": "sha256:d9ad05520071db94f5124e115e00b610303e8a7e31f329a181b9aa4ef2f7b3fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Zusatzrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40170122",
+      "hash": "sha256:13c766e275fa47d7b6fae70d0881249e520fdb3e5e3c9d786aab9a751307aba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Zusatzrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40065053",
+      "hash": "sha256:c90038f21f764b210183b306ded71cb54f335fe7897afe6e113ee5edd11b55e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Pflegezulage.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40278463",
+      "hash": "sha256:3f34659dac9f2ad0cfebb0adf9638fdf9901123e4754f7c03e2b43bdb3815a4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40170123",
+      "hash": "sha256:704aa625ff1717c200396378f62a021b0778116e3e8e027bd978d7af0802708f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KOVG/Zusatzrente.lean"
+      ]
     }
   ],
   "judikatur": [
