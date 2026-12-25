@@ -39,7 +39,10 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 Das Gesetz trat am 1. Jänner 2003 in Kraft (§ 55 Abs 1). §§ 18 bis 20 gelten in dieser Fassung seit damals, §§ 15 bis 17, 43
 und 51 seit 24. März 2020, § 50 seit 1. Jänner 2010. Die Vorfassungen zum 23. März 2020: § 16 Abs 1 Z 3 nannte für
 Angelteiche 24 Stunden ab Geltungsbeginn statt eines Kalendertages; § 17 Abs 1 kannte nur drei Zeugnisse (kein
-Hochschulstudium). Die Funktionen mit Datum geben davor `offen` bzw. `none`.
+Hochschulstudium). `teichkarteGueltig`, `wochenkarteGueltig`, `eignungSbg`, `hoechststrafeSbgCent` und
+`ersatzfreiheitsstrafeHoechstTage` geben davor `offen` bzw. `none`, `jahreskarteGueltig` vor 2003 `none`. Die übrigen
+Funktionen haben keinen Stichtag und rechnen den Text der gelesenen Fassung; für frühere Sachverhalte (§§ 15, 16 Abs 5, 43
+vor dem 24. März 2020, § 50 vor 2010, §§ 18 bis 20 vor 2003) sind sie nicht zu verwenden.
 
 ## Rechtsprechung
 
@@ -148,10 +151,11 @@ theorem teichkarte_gdw (k t : Datum) (h : sbgVorStand k = false) : teichkarteGue
     simp [ofBool, he, hf]
 
 /-- § 16 Abs 1 Z 2: Wochen- (`wochen = 1`) oder Zweiwochenkarte (`wochen = 2`), ab dem Tag `beginn`. Die Tage davor `ja`,
-der gleichnamige Wochentag danach `offen`, sonst `nein`; andere Zahlen kennt das Gesetz nicht. -/
+der gleichnamige Wochentag danach `offen`, sonst `nein` (Beginn vor dem 24. März 2020: `offen`); andere Zahlen kennt das Gesetz nicht. -/
 def wochenkarteGueltig (wochen : Nat) (beginn tag : Datum) : Option Wertung :=
   if wochen == 1 || wochen == 2 then
-    some (if Datum.lt tag beginn then nein
+    some (if sbgVorStand beginn then offen
+      else if Datum.lt tag beginn then nein
       else if Datum.lt tag (Datum.plusTage beginn (7 * wochen)) then ja
       else if tag == Datum.plusTage beginn (7 * wochen) then offen
       else nein)
@@ -177,6 +181,7 @@ example : pruefungBestanden 2 = some true := (pruefungBestanden_gdw _).2 (Or.inl
 example : teichkarteGueltig ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = nein := by decide
 example : teichkarteGueltig ⟨2020, 3, 23⟩ ⟨2020, 3, 23⟩ = offen := by decide
 example : wochenkarteGueltig 2 ⟨2026, 6, 1⟩ ⟨2026, 6, 14⟩ = some ja := by decide +kernel
+example : wochenkarteGueltig 1 ⟨2020, 3, 23⟩ ⟨2020, 3, 23⟩ = some offen := by decide
 example : wochenkarteGueltig 3 ⟨2026, 6, 1⟩ ⟨2026, 6, 14⟩ = none := wochenkarte_andere _ (by decide) (by decide) _ _
 
 /-! ## § 17: fischereifachliche Eignung -/
