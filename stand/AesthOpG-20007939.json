@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20007939",
+  "indizes": [
+    "82/02 Gesundheitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "ÄsthOpG",
+      "gesetzesnummer": "20007939",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40205124",
+      "hash": "sha256:f398e8e67fd998558a57137f3e61d42a110f5c991a2436816fe83b8eb255f53e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AesthOpG/Altersgrenze.lean"
+      ]
+    }
+  ]
+}

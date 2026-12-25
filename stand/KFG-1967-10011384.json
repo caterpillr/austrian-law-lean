@@ -160,6 +160,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/KFG/Kindersitz.lean",
         "AustrianLawLean/KFG/Strafen.lean"
       ],
       "notiz": "nur Abs 2 Satz 1 und Abs 7 (Stichworte, als Verweis in § 134 Abs 3d)"
