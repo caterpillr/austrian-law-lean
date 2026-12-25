@@ -54,6 +54,33 @@ begonnen haben; gefragt wird nur, wie heute zu entscheiden ist.
 * § 35 Abs 3 (Benachrichtigung, Hinweis); § 55 Abs 2 Weisungen über die Ausführung.
 * § 57 Abs 1 Sätze 2 und 3, Abs 2 und Abs 3 lit b bis d (Vertragsinhalt); § 58 (Abgaben, Gebrauchsabgabengesetz).
 * Die Strafe: § 72 Abs 1 lit a erfasst Zuwiderhandlungen gegen die §§ 47 bis 56 (`KtnStrG.Strafen`); § 57 ist dort nicht genannt.
+
+Zuordnung der übrigen Stellen:
+* @nicht-modelliert 20000303/p2/abs2: Begriff und Grundsatz zu Art der Benützung, Grundbuch und Privatrechten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p2/abs3: Begriff und Grundsatz zu Art der Benützung, Grundbuch und Privatrechten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p2/abs4/satz1: Begriff und Grundsatz zu Art der Benützung, Grundbuch und Privatrechten; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p2/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p6/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p57/abs1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p57/abs3/litb: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p57/abs3/litc: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p57/abs3/litd: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p35/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p2/abs7: Zuständigkeit und Verfahren, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000303/p6/abs1: Zuständigkeit und Verfahren, in diesem Paket nicht modelliert
+* @nicht-modelliert 20000303/p6/abs3: Rekultivierungspflicht; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p35/abs2/z1: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p35/abs2/z2: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p35/abs2/z3: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p35/abs2/z4: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p35/abs2/z5: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p35/abs2/z6: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p35/abs2/z7: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p35/abs2/z8: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p35/abs2/z9: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p35/abs2/z10: Liste der Ausnahmen; im Modell eine Tatsache der Eingabe, die einzelnen Ziffern nicht
+* @nicht-modelliert 20000303/p57/abs3/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p57/abs3/lite: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 -/
 
 -- Modultabelle: §§ 2, 6, 35, 55, 56, 57 Kärntner Straßengesetz 2017 (stillschweigende Widmung, Vorrang der Anrainer, Winter- und Tauwettersperre, Zufahrten, Ableitungsverbot, Sonderbenützung) | `ersitzung_ausgeschlossen`, `unter_dreissig_jahren_keine_widmung`
@@ -128,11 +155,12 @@ inductive Organ where
 
 /-- **§ 35 Abs 1 Satz 1 und 2**: Zuständigkeit für die Wintersperre; für Eisenbahnzufahrtsstraßen nennt Abs 1 keine (`none`).
     @key 20000303/p35/abs1/satz2 -/
-def wintersperreOrgan : Gruppe → Option Organ
-  | .landesstrasse => some .landesregierung
-  | .gemeindestrasse => some .buergermeister
-  | .verbindungsstrasse => some .buergermeister
-  | .eisenbahnzufahrtsstrasse => none
+def wintersperreOrgan (tag : Datum) (g : Gruppe) : Option (Option Organ) :=
+  seit ab2023 tag (match g with
+    | .landesstrasse => some .landesregierung
+    | .gemeindestrasse => some .buergermeister
+    | .verbindungsstrasse => some .buergermeister
+    | .eisenbahnzufahrtsstrasse => none)
 
 /-- **§ 35 Abs 1 Satz 1**: Darf die Straße im Winter gesperrt werden? Beides: kein erheblicher Verkehr (`verkehr` verneint) und
     unverhältnismäßig hohe Räumkosten.
@@ -295,8 +323,11 @@ example : ersitzbar ⟨2026, 1, 1⟩ .stillschweigend = some none ∧ nochOeffen
     nochOeffentlich ⟨2026, 1, 1⟩ .ausdruecklich true .ja = some .nein ∧ nochOeffentlich ⟨2026, 1, 1⟩ .stillschweigend false .nein = some .nein ∧
     anrainerVorrang ⟨2026, 1, 1⟩ true false .ja = some (some true) ∧ anrainerVorrang ⟨2026, 1, 1⟩ true true .ja = some none ∧
     anrainerVorrang ⟨2026, 1, 1⟩ true false .offen = some none ∧ anrainerVorrang ⟨2023, 6, 30⟩ true false .ja = none := by decide
-example : wintersperreOrgan .landesstrasse = some .landesregierung ∧ wintersperreOrgan .gemeindestrasse = some .buergermeister ∧
-    wintersperreOrgan .verbindungsstrasse = some .buergermeister ∧ wintersperreOrgan .eisenbahnzufahrtsstrasse = none ∧ wintersperreMoeglich ⟨2026, 12, 1⟩ .nein .ja = some .ja ∧
+example : wintersperreOrgan ⟨2026, 12, 1⟩ .landesstrasse = some (some .landesregierung) ∧
+    wintersperreOrgan ⟨2026, 12, 1⟩ .gemeindestrasse = some (some .buergermeister) ∧
+    wintersperreOrgan ⟨2026, 12, 1⟩ .verbindungsstrasse = some (some .buergermeister) ∧
+    wintersperreOrgan ⟨2026, 12, 1⟩ .eisenbahnzufahrtsstrasse = some none ∧ wintersperreOrgan ⟨2023, 6, 30⟩ .landesstrasse = none ∧
+    wintersperreMoeglich ⟨2026, 12, 1⟩ .nein .ja = some .ja ∧
     wintersperreMoeglich ⟨2026, 12, 1⟩ .ja .ja = some .nein ∧ wintersperreMoeglich ⟨2026, 12, 1⟩ .nein .nein = some .nein ∧
     tauwettersperreMoeglich ⟨2026, 3, 1⟩ .ja .nein = some .ja ∧ tauwettersperreMoeglich ⟨2026, 3, 1⟩ .ja .ja = some .nein ∧
     ausnahmeGenannt ⟨2026, 3, 1⟩ .frischmilch = some .ja ∧ ausnahmeGenannt ⟨2026, 3, 1⟩ .sonstiger = some .offen := by decide

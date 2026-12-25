@@ -51,6 +51,27 @@ als eigenes Dokument; sie ist nicht ausgewertet. Nach § 65 Abs 2 sind am 31. 12
 * § 62 Abs 1 lit b bis f und h bis o im Einzelnen: Die Funktion `strafbar` nimmt die Übertretung als Tatsache; nur das Verschulden bei
   der Beschädigung nach lit a ist gerechnet. Verjährung (§ 31 VStG), die Strafbemessung und die Subsidiarität gegenüber gerichtlichen
   Straftaten (§ 22 Abs 1 VStG).
+
+Zuordnung der übrigen Stellen:
+* @nicht-modelliert 20000752/p21/abs1: Verordnung, Umgrenzung und Erschließungsvorteil sind Eingaben; die Ermächtigung selbst wird nicht gerechnet
+* @nicht-modelliert 20000752/p21/abs4/satz2: dingliche Wirkung, keine eigene Rechtsfolge im Modell
+* @nicht-modelliert 20000752/p44/abs2: nicht hier: die Abstände modelliert `VbgStrG.Bauabstand`
+* @nicht-modelliert 20000752/p45/abs1: nicht hier: die Abstände modelliert `VbgStrG.Bauabstand`
+* @nicht-modelliert 20000752/p44/abs1/satz2: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p44/abs1/satz3: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p44/abs1/satz4: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p44/abs1/satz5: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p44/abs1/satz6: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p44/abs3/satz2: Beseitigung und Entschädigungsansprüche samt Fristen; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p44/abs3/satz4: Fassungsvermerk, kein Regelungssatz
+* @nicht-modelliert 20000752/p46/abs2/satz2: Fristen des Anspruchs, wie `VbgStrG.Enteignung.anspruchRechtzeitig`; hier nicht eigens gerechnet
+* @nicht-modelliert 20000752/p46/abs2/satz3: Fristen des Anspruchs, wie `VbgStrG.Enteignung.anspruchRechtzeitig`; hier nicht eigens gerechnet
+* @nicht-modelliert 20000752/p46/abs2/satz4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p46/abs2/satz5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p46/abs3/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p46/abs4/satz3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p46/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p62/abs3: Versuch; in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 -/
 
 -- Modultabelle: §§ 21, 38 Abs 7, 42, 44 bis 46, 62 Vorarlberger Straßengesetz (Gehsteigbeitrag, Duldungen und Verbote für Anrainer, Entschädigungsfristen, Strafen) | `gehsteigbeitraege_hoechstens`, `bebaut_im_ortsgebiet_kein_wasser`
