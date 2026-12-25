@@ -663,8 +663,15 @@ import AustrianLawLean.BauRG.Regime
 import AustrianLawLean.BauRG.Uebergang1990
 import AustrianLawLean.BauRG.Verfahren
 import AustrianLawLean.BauRG.Wert
+import AustrianLawLean.BBG.Assistenzhunde
+import AustrianLawLean.BBG.Behindertenanwalt
 import AustrianLawLean.BBG.Behindertenpass
+import AustrianLawLean.BBG.Behindertenrat
+import AustrianLawLean.BBG.Beirat
 import AustrianLawLean.BBG.Einschaetzung
+import AustrianLawLean.BBG.Monitoring
+import AustrianLawLean.BBG.Rehabilitation
+import AustrianLawLean.BBG.Unterstuetzungsfonds
 import AustrianLawLean.BBG.Verfahren
 import AustrianLawLean.BBG.Zusatzeintragungen
 import AustrianLawLean.BDG.Aufloesung
@@ -1663,6 +1670,7 @@ import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Fragen.Beglaubigung
+import AustrianLawLean.Fragen.Behindertengremien
 import AustrianLawLean.Fragen.Behindertenpass
 import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
@@ -1929,6 +1937,7 @@ import AustrianLawLean.Fragen.Nachbarn
 import AustrianLawLean.Fragen.Nachtschwerarbeit
 import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.Fragen.Nationalrat
+import AustrianLawLean.Fragen.NationalratAblauf
 import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NotarAmt
@@ -1988,6 +1997,7 @@ import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
+import AustrianLawLean.Fragen.Schifffahrt
 import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.SchischulenBetrieb
 import AustrianLawLean.Fragen.SchischulenLaender
@@ -3262,7 +3272,11 @@ import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
 import AustrianLawLean.NRWO.Mandatsverteilung
+import AustrianLawLean.NRWO.Nachruecken
+import AustrianLawLean.NRWO.Vorzugsstimmen
+import AustrianLawLean.NRWO.Wahlkarte
 import AustrianLawLean.NRWO.Wahlrecht
+import AustrianLawLean.NRWO.Wahlvorschlag
 import AustrianLawLean.NSchG.Begriffe
 import AustrianLawLean.NSchG.Monat
 import AustrianLawLean.NSchG.Sonderruhegeld
@@ -3529,6 +3543,11 @@ import AustrianLawLean.SchBG.Rueckzahlung
 import AustrianLawLean.SchBG.Verfahren
 import AustrianLawLean.SchBG.Verminderung
 import AustrianLawLean.SchFG.Befaehigung
+import AustrianLawLean.SchFG.Konzession
+import AustrianLawLean.SchFG.Schiffsfuehrer
+import AustrianLawLean.SchFG.Strafen
+import AustrianLawLean.SchFG.Verkehr
+import AustrianLawLean.SchFG.Zulassung
 import AustrianLawLean.SchOG.Berufsschule
 import AustrianLawLean.SchOG.Erwachsene
 import AustrianLawLean.SchOG.Fassung2027
