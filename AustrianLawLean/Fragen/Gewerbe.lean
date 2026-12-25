@@ -1,4 +1,8 @@
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Anmeldung339
+import AustrianLawLean.GewO.Kontrolle338
+import AustrianLawLean.GewO.Nachbarn356
+import AustrianLawLean.GewO.Pruefung350
 import AustrianLawLean.GewO.Baumeister99
 import AustrianLawLean.GewO.Entziehung87
 import AustrianLawLean.GewO.Erloeschen80
@@ -360,5 +364,53 @@ theorem frage_inkassobuero_klage :
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen false .nein) = some .gestattet ∧
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen true .nein) = some .verboten := by
   decide
+
+open GewO.Anmeldung339 in
+/-- **Frage:** Sie haben Ihr Gewerbe online angemeldet. Dürfen Sie gleich anfangen?
+    **Antwort:** Ja, wenn Sie alle Voraussetzungen erfüllen und alle Unterlagen bei der Behörde sind. Bei manchen Gewerben, etwa dem Baumeister, dürfen Sie erst anfangen, wenn der Bescheid rechtskräftig ist. Fehlt ein
+    Nachweis, gilt die Anmeldung noch nicht. -/
+theorem frage_gewerbeanmeldung_anfangen :
+    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja (some ⟨2027, 1, 15⟩) none = some (.gilt .ja) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 5 .ja (some ⟨2027, 1, 15⟩) none = some (.gilt .nein) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja none none = some (.gilt .nein) := by
+  decide
+
+open GewO.Kontrolle338 in
+/-- **Frage:** Darf die Gewerbebehörde ohne Ankündigung in Ihren Betrieb kommen?
+    **Antwort:** Ja, während Ihrer Betriebszeiten und soweit es zur Kontrolle der Gewerbevorschriften nötig ist. Spätestens beim Betreten muss man Sie oder Ihre Vertretung verständigen. Außerhalb der Betriebszeiten gibt
+    dieses Recht nichts her. -/
+theorem frage_gewerbekontrolle_ohne_ankuendigung :
+    betretenBefugt ⟨2027, 1, 15⟩ .behoerdenorgan .betrieb .ja true = some (.gilt .ja) ∧
+    verstaendigungGewahrt ⟨2027, 1, 15⟩ true .beimBetreten = some true ∧
+    betretenBefugt ⟨2027, 1, 15⟩ .behoerdenorgan .betrieb .ja false = some (.gilt .nein) := by
+  decide
+
+open GewO.Nachbarn356 in
+/-- **Frage:** Neben Ihrem Haus soll eine Werkstatt genehmigt werden. Müssen Sie zur Verhandlung kommen, um Ihre Rechte als Nachbar zu behalten?
+    **Antwort:** Nein. Schriftliche Einwendungen spätestens am Tag davor während der Amtsstunden genügen. Tun Sie gar nichts, verlieren Sie Ihre Parteistellung, wenn die Verhandlung richtig kundgemacht war. -/
+theorem frage_nachbar_werkstatt_verhandlung :
+    parteistellung356 ⟨2027, 1, 15⟩ ⟨true, true, true, true, false⟩ .ja
+      { bekannt := false, verstaendigtRechtzeitig := false, einwendung := .vorVerhandlung (AustrianLawLean.AVG.Fristen.tagNr 2027 2 10) true,
+        projektErheblichGeaendert := false, nachtrag := .nein } (AustrianLawLean.AVG.Fristen.tagNr 2027 2 11) = some .ja ∧
+    parteistellung356 ⟨2027, 1, 15⟩ ⟨true, true, true, true, false⟩ .ja
+      { bekannt := false, verstaendigtRechtzeitig := false, einwendung := .keine, projektErheblichGeaendert := false, nachtrag := .nein }
+      (AustrianLawLean.AVG.Fristen.tagNr 2027 2 11) = some .nein := by
+  decide +kernel
+
+open GewO.Pruefung350 in
+/-- **Frage:** Sie sind bei der Meisterprüfung durchgefallen. Dürfen Sie die Beurteilung Ihrer schriftlichen Arbeiten ansehen?
+    **Antwort:** Ja. Fragen Sie innerhalb eines Jahres nach der Prüfung bei der Meisterprüfungsstelle an. Später haben Sie darauf keinen Anspruch mehr. -/
+theorem frage_meisterpruefung_einsicht :
+    einsichtZuGewaehren ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2027, 12, 1⟩ = some .ja ∧
+    einsichtZuGewaehren ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 2, 1⟩ = some .nein := by
+  decide +kernel
+
+open GewO.Pruefung350 in
+/-- **Frage:** Reicht es, sich eine Woche vor der Meisterprüfung anzumelden?
+    **Antwort:** Nein. Die Anmeldung muss spätestens sechs Wochen vor dem festgesetzten Termin bei der Meisterprüfungsstelle sein. Die Stelle dürfen Sie sich aussuchen. -/
+theorem frage_meisterpruefung_anmeldefrist :
+    anmeldungZurPruefungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 6, 15⟩ ⟨2027, 6, 8⟩ = some .nein ∧
+    anmeldungZurPruefungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 6, 15⟩ ⟨2027, 4, 30⟩ = some .ja := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Gewerbe
