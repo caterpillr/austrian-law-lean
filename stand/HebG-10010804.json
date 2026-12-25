@@ -29,6 +29,110 @@
       "dateien": [
         "AustrianLawLean/HebG/Berechtigung.lean"
       ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40156284",
+      "hash": "sha256:4434d3289701df86a28835cd5d98cedbbdb2c0a6019753d46af267a96cb56b41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HebG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40217996",
+      "hash": "sha256:299e8cda7d46ae29f74bdc6e60a2ecbd1ba82ee32911d65ef69d0729b8d7c8d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HebG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40156285",
+      "hash": "sha256:c7e57082dacabe430f59a5df6b969bbb110abc7e55bc2393b103a12734aab5bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HebG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40156286",
+      "hash": "sha256:983d7a987c989f57f2e3d5bd0b40db36b88e85d4198f476652579b9c39f3cd30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HebG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40179713",
+      "hash": "sha256:7359f062c1a29a772b2ebaceabfbb877a628c231d9edd5d8228a0d1c1ebc038a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HebG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40204894",
+      "hash": "sha256:fdfbb132c249beb4ffe56ae9cd9a520080e2f8087bdf22a8c16f876b41fda6d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HebG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40156291",
+      "hash": "sha256:ae40becc6b846d65ee85e8a87a2e4f0cf0bee2da5d2cacf025ec481547614d8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HebG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "42d",
+      "dokumentnummer": "NOR40156294",
+      "hash": "sha256:78ed67bbfc87075b55eb4a01eb600bb1b0d60ee0ba6daf202baae45ba769a5cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HebG/Pflichten.lean"
+      ]
     }
   ],
   "judikatur": [
