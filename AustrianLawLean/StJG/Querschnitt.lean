@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Jugendschutz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Steiermärkisches Jugendgesetz (Querschnitt: Ausgehzeiten, Alkohol, Tabak)
@@ -70,8 +71,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* Nicht öffentliche Veranstaltungen, der von der Wohnung beaufsichtigte Bereich, die
-  Bäckerlehrlings-Ausnahme vor 5 Uhr, Gefährdung des Kindeswohls (§ 15 Abs 2 Z 2).
+* Nicht öffentliche Veranstaltungen, Gefährdung des Kindeswohls (§ 15 Abs 2 Z 2).
 * Beeinträchtigungsgrenze bei Bier und Wein für 16–17-Jährige (§ 18 Abs 2 Z 2 Satz 2),
   Berufsausbildung (§ 18 Abs 5–6), Glücksspiel, Medien und Strafen.
 
@@ -101,6 +101,20 @@ def aufenthaltErlaubt (a : Aufenthalt) : Bool :=
   else
     let beg := match a.begleitung with | some b => istAufsichtsperson b | none => false
     erlaubteZeit a.alter a.zeit || beg
+
+/-- § 15 Abs 2 Z 1 samt den zwei Ausnahmen: `beaufsichtigterBereich` (von der Wohnung der Aufsichtsperson aus beaufsichtigbar
+    und tatsächlich beaufsichtigt) gilt für alle; `wegZurArbeit` (Jugendliche, die vor 5 Uhr unterwegs sein müssen, um rechtzeitig
+    zum Betrieb oder zur Ausbildung zu kommen) nur ab 14. -/
+def aufenthaltErlaubtMitAusnahmen (a : Aufenthalt) (beaufsichtigterBereich wegZurArbeit : Bool) : Bool :=
+  aufenthaltErlaubt a || beaufsichtigterBereich || (decide (14 ≤ a.alter) && wegZurArbeit)
+
+/-- Der beaufsichtigte Bereich hilft auch Kindern; der Weg zur Arbeit erst ab 14. -/
+theorem ausnahmen_ausgehzeit :
+    aufenthaltErlaubtMitAusnahmen ⟨13, Ort.strasse, Uhrzeit.um 3 0, none, false, false⟩ true false = true ∧
+    aufenthaltErlaubtMitAusnahmen ⟨13, Ort.strasse, Uhrzeit.um 3 0, none, false, false⟩ false true = false ∧
+    aufenthaltErlaubtMitAusnahmen ⟨14, Ort.strasse, Uhrzeit.um 3 0, none, false, false⟩ false true = true ∧
+    aufenthaltErlaubtMitAusnahmen ⟨14, Ort.strasse, Uhrzeit.um 3 0, none, false, false⟩ false false = false := by
+  decide
 
 /-- § 18 Abs 1 bis 3: Ist die Handlung verboten (ohne Ortsbeschränkung)? -/
 def stoffVerboten (alter : Nat) (s : Stoff) (_h : Handlung) (_o : Ort) (medizinisch : Bool) : Bool :=
@@ -138,5 +152,9 @@ theorem beispiele :
     stoffVerboten 16 .bierWein .erwerben Ort.strasse false = false ∧
     stoffVerboten 16 .spirituose .erwerben Ort.strasse false = true := by
   decide
+
+/-- § 2 Z 12a und § 18 Abs 2 Z 1: „sonstige Nikotinerzeugnisse: Nikotinbeutel und …“. -/
+def nikotinbeutelVerboten (alter : Nat) : Grundlagen.Wertung.Wertung :=
+  if jung alter then .ja else .nein
 
 end AustrianLawLean.StJG

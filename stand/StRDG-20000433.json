@@ -44,7 +44,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/StmkRDG/Rettungsdienst.lean"
+        "AustrianLawLean/StmkRDG/Rettungsdienst.lean",
+        "AustrianLawLean/StmkRDG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LST40019700"
       ]
     },
     {
@@ -88,6 +92,48 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/StmkRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "StRDG",
+      "gesetzesnummer": "20000433",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40006991",
+      "hash": "sha256:54a524913f41bbd6940f4a5ac79f7093b4bacd13196972e8c67adc74559b320f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkRDG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StRDG",
+      "gesetzesnummer": "20000433",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40006994",
+      "hash": "sha256:ca062246c899ad52bba2ef87bfd495a9001d1b3b639dd556b4c558894a8cf95f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkRDG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StRDG",
+      "gesetzesnummer": "20000433",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LST40007002",
+      "hash": "sha256:86d79b2fadbd13e9b108734f8c1f75793c96a1659c3dae590c29233bed0a2f82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkRDG/Verfahren.lean"
       ]
     }
   ]

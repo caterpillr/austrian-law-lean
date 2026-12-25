@@ -77,11 +77,13 @@ Keine Befunde über den Wortlaut hinaus.
 
 ## Nicht modelliert
 
-* §§ 1 und 2 (Geltungsbereich, Begriffe): vorausgesetzt. § 4 bis § 12 (Bewilligungspflicht und Bewilligung): die Funktionen
-  setzen eine nicht bewilligungspflichtige Veranstaltung voraus.
-* § 13 Abs 1 (Behörde), Abs 3 (Ausnahme durch Verordnung der Gemeinde); § 14 Abs 2 bis 6; §§ 15 bis 22.
-* § 23 Abs 2 (Verbote aus Anlass einer Trauer); §§ 24 bis 29.
-* § 30 Abs 1 (einzelne Tatbestände), Freiheitsstrafe nach Abs 2 Satz 2, Abs 3 (Verfall); §§ 31 und 32; § 33 Abs 2 bis 4, 6 und 7.
+* §§ 1 und 2 (Geltungsbereich, Begriffe): vorausgesetzt. Die Bewilligungspflicht und Bewilligung (§§ 4 bis 12) steht in
+  `AustrianLawLean.SbgVAG.Bewilligung`; die Funktionen hier setzen eine nicht bewilligungspflichtige Veranstaltung voraus.
+* § 13 Abs 1 (Behörde), Abs 3 (Ausnahme durch Verordnung der Gemeinde); § 14 Abs 2 bis 6.
+* Untersagung, Überwachung und Strafen (§§ 15, 16, 25 bis 30): `AustrianLawLean.SbgVAG.Strafen`; Veranstaltungsstätten
+  (§§ 17 bis 19): `AustrianLawLean.SbgVAG.Staetten`; Verbote (§§ 22, 24): `AustrianLawLean.SbgVAG.Verbote`.
+* § 23 Abs 2 (Verbote aus Anlass einer Trauer); §§ 31 und 32; § 33 Abs 2, 6 und 7; § 33 Abs 3 steht in `AustrianLawLean.SbgVAG.Staetten`, Abs 4 ist nicht
+  modelliert, Abs 5 ist eine Annahme des Aufrufers.
 
 Keine Rechtsauskunft. Siehe README.
 -/

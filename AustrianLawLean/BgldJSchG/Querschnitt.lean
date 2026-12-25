@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Jugendschutz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Burgenländisches Jugendschutzgesetz 2002 (Querschnitt: Ausgehzeiten, Alkohol, Tabak)
@@ -124,5 +125,10 @@ theorem beispiele :
     erlaubteZeit 15 (Uhrzeit.um 0 30) = true ∧
     erlaubteZeit 15 (Uhrzeit.um 1 30) = false := by
   decide
+
+/-- § 11 Abs 1 Z 2 lit b verweist auf das TNRSG in der Fassung BGBl. I Nr. 37/2018, die keine tabakfreien Nikotinerzeugnisse
+    kennt; ob § 11 Abs 2 (Stoffe, die Süchtigkeit hervorrufen können) Nikotinbeutel erfasst, ist offen. -/
+def nikotinbeutelVerboten (alter : Nat) : Grundlagen.Wertung.Wertung :=
+  if jung alter then .offen else .nein
 
 end AustrianLawLean.BgldJSchG
