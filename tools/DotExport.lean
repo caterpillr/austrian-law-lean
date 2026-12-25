@@ -16,6 +16,7 @@ import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.MedienG.DiagrammPflichtexemplare
 import AustrianLawLean.Hundehaltung.DiagrammAnschaffung
+import AustrianLawLean.JagdFischerei.DiagrammFischen
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -39,6 +40,7 @@ def beispiele : List (String × Diagramm) :=
     ("kschg-ruecktritt", KSchG.RuecktrittAblauf.diagrammBeispiel),
     ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
     ("darf-das-weg", Aufbewahrung.DiagrammDarfDasWeg.diagramm),
+    ("fischen-darf-ich", JagdFischerei.DiagrammFischen.diagramm),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),
     ("stufenbau-konflikt", Grundlagen.StufenbauDiagramm.konfliktBeispiel),
     ("stufenbau-fehlerkalkuel", Grundlagen.StufenbauDiagramm.fehlerkalkuelBeispiel),

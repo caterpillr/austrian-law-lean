@@ -1,0 +1,23 @@
+digraph "Darf ich hier fischen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Darf ich hier fischen?"; labelloc=t; fontname="Helvetica";
+  "erlaubnis" [label="Haben Sie die Erlaubnis des\nFischereiberechtigten (Lizenz),\noder ist er selbst dabei?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Haben Sie die Erlaubnis des Fischereiberechtigten (Lizenz), oder ist er selbst dabei?", fillcolor="#dbe9f7"];
+  "keineErlaubnis" [label="Nicht fischen.\nErst die Erlaubnis holen.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Nicht fischen. Erst die Erlaubnis holen.", fillcolor="#d0d0d0", peripheries=2];
+  "vbg" [label="Fischen Sie in\nVorarlberg?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Fischen Sie in Vorarlberg?", fillcolor="#f2f2f2"];
+  "vbgEnde" [label="Keine Landeskarte nötig.\nÜber zwei Wochen:\nFischerausweis. Unter 7:\nkeine Erlaubnis.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Keine Landeskarte nötig. Über zwei Wochen: Fischerausweis. Unter 7: keine Erlaubnis.", fillcolor="#d0d0d0", peripheries=2];
+  "karte" [label="Haben Sie eine Fischerkarte\ndieses Landes?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Haben Sie eine Fischerkarte dieses Landes?", fillcolor="#f2f2f2"];
+  "darf" [label="Sie dürfen fischen.\nSchonzeiten beachten.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Sie dürfen fischen. Schonzeiten beachten.", fillcolor="#c7e9c0", peripheries=2];
+  "kind" [label="Geht es um ein Kind?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.kindOhneKarte", tooltip="Geht es um ein Kind?", fillcolor="#f2f2f2"];
+  "kindEnde" [label="Je nach Land und Alter\nmit Aufsicht, sonst\neigene Karte: Tabelle.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.kindOhneKarte", tooltip="Je nach Land und Alter mit Aufsicht, sonst eigene Karte: Tabelle.", fillcolor="#ffe9a8", peripheries=2];
+  "gast" [label="Gastkarte (für Gäste) oder\nJahreskarte holen:\nTabelle.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischGastTage", tooltip="Gastkarte (für Gäste) oder Jahreskarte holen: Tabelle.", fillcolor="#d0d0d0", peripheries=2];
+  "erlaubnis" -> "keineErlaubnis" [label="nein"];
+  "erlaubnis" -> "vbg" [label="ja"];
+  "vbg" -> "vbgEnde" [label="ja"];
+  "vbg" -> "karte" [label="nein"];
+  "karte" -> "darf" [label="ja"];
+  "karte" -> "kind" [label="nein"];
+  "kind" -> "kindEnde" [label="ja"];
+  "kind" -> "gast" [label="nein"];
+}

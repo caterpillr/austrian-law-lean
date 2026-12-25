@@ -443,6 +443,20 @@
       "dateien": [
         "AustrianLawLean/BgldJagdG/Pacht.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40018908",
+      "hash": "sha256:74aaafaf4af3ab46bd6e4eaeeee7819220c3edb5640867e72a1041c133da6afc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Grund.lean"
+      ],
+      "land": "Burgenland"
     }
   ]
 }

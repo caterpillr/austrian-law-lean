@@ -129,6 +129,48 @@
       "historisch": [
         "LNO40003922"
       ]
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40003862",
+      "hash": "sha256:51928dd6d4003799ad38617be1fcf0b5caf3dedcf87502bd0469e28a5bf7a7f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Grund.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40085722",
+      "hash": "sha256:b08b13bf99eaa4eb8edda36aaf208d1cbd5e69f932af86e90c1f06f868d9a0f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Grund.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "LNO40003975",
+      "hash": "sha256:1e736576d53d12cb490b287737f17e87071b219968409c31f22da0f129233bf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Grund.lean"
+      ],
+      "land": "Niederösterreich"
     }
   ],
   "judikatur": [
