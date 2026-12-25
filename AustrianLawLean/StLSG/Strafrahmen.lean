@@ -38,10 +38,11 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
 
 ## Nicht modelliert
 
-* Die Tatbestände selbst (§ 1 Abs 1, § 2, § 3, § 3a, § 3b, § 3c, § 3d, § 3e) stehen nur als Namen im
-  Modell; geprüft wird der Rahmen.
-* § 4 Abs 5 und 6 (Verfall von Geld und Tieren, Kostenersatz), die Folgen des § 4a Abs 1 und 2
-  (soziale Leistung, Einstellung), und die Zuständigkeit der Landespolizeidirektion (§ 4 Abs 1).
+* Die Rahmen dieses Moduls sind die seit dem 26. November 2024 geltenden; davor war der Höchstbetrag 2 000 Euro
+  (`StLSG.Tatbestaende.hoechststrafe`). Die Tatbestände stehen in `StLSG.Tatbestaende` und `StLSG.Tierhaltung`.
+* Hier wird nur der Rahmen geprüft; § 1 Abs 2 bis 4 und § 3d sind nirgends modelliert.
+* § 4 Abs 6 und die Folgen des § 4a stehen in `StLSG.Tierhaltung` bzw. `StLSG.Tatbestaende`; die Zuständigkeit der
+  Landespolizeidirektion (§ 4 Abs 1) ist nicht modelliert.
 * Die Strafbemessung innerhalb des Rahmens (§ 19 VStG).
 
 Keine Rechtsauskunft. Siehe README.

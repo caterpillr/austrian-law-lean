@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean",
         "AustrianLawLean/StmkTanzG/Bewilligung.lean"
       ]
     },
@@ -44,6 +45,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean",
         "AustrianLawLean/StmkTanzG/Bewilligung.lean"
       ]
     },
@@ -58,6 +60,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean",
         "AustrianLawLean/StmkTanzG/Bewilligung.lean"
       ]
     },
@@ -72,6 +75,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean",
         "AustrianLawLean/StmkTanzG/Bewilligung.lean"
       ]
     },
@@ -86,7 +90,106 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean",
         "AustrianLawLean/StmkTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40016822",
+      "hash": "sha256:2cbf00ff270fe3839fd22846a4239a5b2e3afb81360a87b5af8986bc187b4dd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40016824",
+      "hash": "sha256:c1b9009a7685faabf5175e249216fd8678e98770182349c3f7fd725fea77fb90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40016825",
+      "hash": "sha256:49462c70800980a7ce5272307cd26bb215cced1947e059b34f5314136a6f7956",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40016831",
+      "hash": "sha256:7addacb903dea03045b30ce51b03315ee303c262797d72ae54acee241f05cc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40020514",
+      "hash": "sha256:d6cd8c38c38d88d64d21712ebd5dfd8003450c074be17f7571f41671cd7339e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40016837",
+      "hash": "sha256:9ac8b27a11843a57ca1ad773f90b6396cc3ad6555e71ea6bcd2b0f0189b3367f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40016838",
+      "hash": "sha256:c40b9f6c9426042336ea2b45b2019a26a90deb4cc9826c2c54c9e59867b486c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Betrieb.lean"
       ]
     }
   ]

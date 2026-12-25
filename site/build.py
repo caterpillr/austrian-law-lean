@@ -1770,6 +1770,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "AbfallGemeinden": 4,
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Opferfuersorge": 2,  # AustrianLawLean/Fragen/Opferfuersorge.lean
     "AlterAbWann": 1,  # AustrianLawLean/Fragen/AlterAbWann.lean (Mitversicherung, Religion)
@@ -1783,6 +1784,7 @@ FRAGEN_GRUPPE = {
     "SchischulVerband": 2,  # AustrianLawLean/Fragen/SchischulVerband.lean
     "SchischulenBetrieb": 2,  # AustrianLawLean/Fragen/SchischulenBetrieb.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
+    "BlutEinrichtungen": 1,  # AustrianLawLean/Fragen/BlutEinrichtungen.lean (wie Koerpermaterial)
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
@@ -1824,6 +1826,7 @@ FRAGEN_GRUPPE = {
     "ProstitutionVerfahren": 7,  # AustrianLawLean/Fragen/ProstitutionVerfahren.lean
     "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
+    "TanzschulenAusbau": 5,  # AustrianLawLean/Fragen/TanzschulenAusbau.lean
     "Musikschulen": 5,  # AustrianLawLean/Fragen/Musikschulen.lean
     "Feuerwehr": 6, "Jagdgesetze": 4, "Bienen": 4,
     "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
@@ -1870,6 +1873,7 @@ FRAGEN_GRUPPE = {
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
     "BuschenschankBetrieb": 5,  # AustrianLawLean/Fragen/BuschenschankBetrieb.lean
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean
+    "PolizeistrafTatbestaende": 6,  # AustrianLawLean/Fragen/PolizeistrafTatbestaende.lean
     "Strassen": 3,  # AustrianLawLean/Fragen/Strassen.lean (Bauen neben Landesstraßen)
     "StrassenRest": 3,  # AustrianLawLean/Fragen/StrassenRest.lean (Bauen neben Landesstraßen, vier weitere Länder)
     "StrassenEnteignung": 3,  # AustrianLawLean/Fragen/StrassenEnteignung.lean (Enteignung für Landesstraßen)

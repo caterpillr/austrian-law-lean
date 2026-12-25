@@ -32,6 +32,132 @@
       "dateien": [
         "AustrianLawLean/TirAWG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40049194",
+      "hash": "sha256:87330b70d7cfba80457695c7bb77678b20814ae416c63adae91ebb4dea16f05f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Einloesung.lean"
+      ],
+      "notiz": "Bausperre."
+    },
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LTI40030849",
+      "hash": "sha256:f1d5f1a542c3bd4ae8c0f6a463bbc3ce7e55c320b7aa2bfa3792068396f6aa13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Einloesung.lean"
+      ],
+      "notiz": "Stellungnahmefrist bei Änderung."
+    },
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40034811",
+      "hash": "sha256:e1851227a0cdc147b2a7cc28b903f9c0b49c3d02c104f8fb242ba9f61cda1908",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Einloesung.lean"
+      ],
+      "notiz": "Einlösung; Vorfassung LTI40030850.",
+      "historisch": [
+        "LTI40030850"
+      ]
+    },
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40049195",
+      "hash": "sha256:3f65ba74306d309cb6f6d6ea109d3bc19a57f3786cc09fea767728090a0f67a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Sammlung.lean"
+      ],
+      "notiz": "Pflichten der Besitzer."
+    },
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40049196",
+      "hash": "sha256:1be1e2b99b9fa75fadf5c6f416cdbb48d9d10cd6d613d44869064f1ee5769346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Sammlung.lean"
+      ],
+      "notiz": "Abholpflicht."
+    },
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40049197",
+      "hash": "sha256:b203dfdf810e12e1b11dc896983faa81ce6d402cb502943aa1bf31703cb0ab74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Sammlung.lean"
+      ],
+      "notiz": "Müllabfuhrordnung, Sperrmüll."
+    },
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "LTI40030918",
+      "hash": "sha256:5f9d078b535a5ef697a25ac97333d0fcff4b5398cfae5078c6e247afb950064d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Sammlung.lean"
+      ],
+      "notiz": "Eigentumsübergang."
+    },
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40046725",
+      "hash": "sha256:b26ff374d660401eaaf7092c3deefe86d5371a8e57975b649b3e69519165a522",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Tarif.lean"
+      ],
+      "notiz": "Tarife; Vorfassung LTI40025362.",
+      "historisch": [
+        "LTI40025362"
+      ]
     }
   ]
 }

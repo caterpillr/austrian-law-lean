@@ -18,7 +18,9 @@
       "land": "Wien",
       "notiz": "Abs 1 Z 1 bis 3 (Strafbestimmung)",
       "dateien": [
-        "AustrianLawLean/WLSG/Strafrahmen.lean"
+        "AustrianLawLean/Landespolizeistrafrecht/Tatbestaende.lean",
+        "AustrianLawLean/WLSG/Strafrahmen.lean",
+        "AustrianLawLean/WLSG/Tatbestaende.lean"
       ]
     },
     {
@@ -33,7 +35,9 @@
       "land": "Wien",
       "notiz": "Abs 1 (Bettelei) und Abs 3 (Ausnahme)",
       "dateien": [
-        "AustrianLawLean/WLSG/Strafrahmen.lean"
+        "AustrianLawLean/Landespolizeistrafrecht/Tatbestaende.lean",
+        "AustrianLawLean/WLSG/Strafrahmen.lean",
+        "AustrianLawLean/WLSG/Tatbestaende.lean"
       ]
     },
     {
@@ -48,7 +52,8 @@
       "land": "Wien",
       "notiz": "Abs 4 (Widersetzen gegen Wegweisung)",
       "dateien": [
-        "AustrianLawLean/WLSG/Strafrahmen.lean"
+        "AustrianLawLean/WLSG/Strafrahmen.lean",
+        "AustrianLawLean/WLSG/Tatbestaende.lean"
       ]
     },
     {
