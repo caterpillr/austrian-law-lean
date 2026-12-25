@@ -1907,6 +1907,7 @@ import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
 import AustrianLawLean.Fragen.Kuenstler
 import AustrianLawLean.Fragen.Kundgebung
+import AustrianLawLean.Fragen.Kurabgabe
 import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.LandesAbfall
 import AustrianLawLean.Fragen.Landesabgaben1
@@ -3028,6 +3029,7 @@ import AustrianLawLean.LandesAbg.Dienstgeberabgabe
 import AustrianLawLean.LandesAbg.DienstgeberabgabeAllaussagen
 import AustrianLawLean.LandesAbg.JagdFischerei
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
+import AustrianLawLean.LandesAbg.KurabgabeBefreiung
 import AustrianLawLean.LandesAbg.Naturabgaben
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 import AustrianLawLean.LandesAbg.NaturabgabenIndex

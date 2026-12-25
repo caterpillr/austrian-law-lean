@@ -11,10 +11,15 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LST40022624",
+      "historisch": [
+        "LST40010271",
+        "LST40032658"
+      ],
       "hash": "sha256:881a5e97018b49d2de54daad5c6ccdc0b18c53c9757e66730dec02f5d0157f41",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/LandesAbg/KurabgabeBefreiung.lean",
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
       ],
@@ -30,6 +35,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/LandesAbg/KurabgabeBefreiung.lean",
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean",
         "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
@@ -64,6 +70,20 @@
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
       ],
       "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. KurabgabeG 1980",
+      "gesetzesnummer": "20000710",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40022625",
+      "hash": "sha256:05524c8cdf3e9bac7756d2fa65c7512a5561522ea2a70a0041933f1d3790c657",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/KurabgabeBefreiung.lean"
+      ]
     }
   ]
 }
