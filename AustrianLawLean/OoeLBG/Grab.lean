@@ -5,7 +5,7 @@ import AustrianLawLean.BgldLBG.Grab
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Oö. Leichenbestattungsgesetz 1985, Gesetzesnummer 10000319, Fassung vom 25. Dezember 2026, CC BY 4.0. § 17
+Quelle: RIS, Oö. Leichenbestattungsgesetz 1985, Gesetzesnummer 10000224, Fassung vom 25. Dezember 2026, CC BY 4.0. § 17
 (`LOO40024876`), § 20 (`LOO40024878`), § 21 (`LOO40024879`), § 21a (`LOO40024880`), alle in Kraft seit 19. April 2024;
 § 18 (`LOO40024877`), § 26 (`LOO12002821`, in Kraft seit 20. April 1985).
 

@@ -5,7 +5,7 @@ import AustrianLawLean.BgldLBG.Strafen
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Gesetz über das Leichen- und Bestattungswesen (Bestattungsgesetz), Vorarlberg, Gesetzesnummer 20000102, Fassung
+Quelle: RIS, Gesetz über das Leichen- und Bestattungswesen (Bestattungsgesetz), Vorarlberg, Gesetzesnummer 20000387, Fassung
 vom 25. Dezember 2026, CC BY 4.0. **§ 65** (`LVB40033029`, in Kraft seit 1. Jänner 2018).
 
 **§ 65 Abs 1:** „Mit einer Geldstrafe bis zu 2.000 Euro ist von der Bezirksverwaltungsbehörde zu bestrafen, wer a) den

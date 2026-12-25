@@ -5,7 +5,7 @@ import AustrianLawLean.BgldLBG.Strafen
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Oö. Leichenbestattungsgesetz 1985, Gesetzesnummer 10000319, Fassung vom 25. Dezember 2026, CC BY 4.0.
+Quelle: RIS, Oö. Leichenbestattungsgesetz 1985, Gesetzesnummer 10000224, Fassung vom 25. Dezember 2026, CC BY 4.0.
 **§ 39** (`LOO40024889`, in Kraft seit 19. April 2024).
 
 **§ 39 Abs 1:** „Wer einem Gebot oder Verbot dieses Gesetzes zuwiderhandelt, wer eine Handlung setzt, die nach diesem Gesetz

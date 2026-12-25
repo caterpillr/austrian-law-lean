@@ -5,7 +5,7 @@ import AustrianLawLean.BgldLBG.Grab
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Gesetz über das Leichen- und Bestattungswesen (Bestattungsgesetz), Vorarlberg, Gesetzesnummer 20000102, Fassung
+Quelle: RIS, Gesetz über das Leichen- und Bestattungswesen (Bestattungsgesetz), Vorarlberg, Gesetzesnummer 20000387, Fassung
 vom 25. Dezember 2026, CC BY 4.0. § 26 (`LVB40005468`), § 35 (`LVB40005472`), § 56 (`LVB40005481`), in dieser Fassung in Kraft
 seit 14. August 2009; § 38 (`LVB40005434`), § 39 (`LVB40005435`), § 40 (`LVB40005436`), § 45 (`LVB40005440`), § 67
 (`LVB40033030`: in Kraft am 31. Dezember 1969), § 66 (`LVB40005490`, in dieser Fassung in Kraft seit 1. Jänner 2014).

@@ -5,7 +5,7 @@ import AustrianLawLean.BgldLBG.Grab
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 10000963, Fassung vom 25. Dezember 2026,
+Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 10000519, Fassung vom 25. Dezember 2026,
 CC BY 4.0. § 23 (`LSB12005884`), § 29 (`LSB12005890`), § 33 (`LSB12005894`), §§ 38 bis 40 (`LSB12005899`,
 `LSB12005900`, `LSB12005901`), alle in Kraft seit 1. Oktober 1986; § 31 (`LSB40012691`, in Kraft seit 1. Juni 2011);
 § 32 (`LSB12005893`, in Kraft seit 1. April 1989).
