@@ -33,9 +33,8 @@ Abgefragt am 14. Dezember 2026: VwGH-Suche nach „Buschenschank“ (101 Treffer
 
 * Ob die „gesetzlichen Voraussetzungen“ vorliegen (§ 3 Abs 1, § 6: persönliche Voraussetzungen,
   Verurteilungen, Betriebsräume): Wertung, daher nicht im Modell.
-* Verlängerung der Dauer (§ 3 Abs 3, eine Woche): nicht modelliert.
-* Die Menge der Getränke und Speisen (§ 5), die Verbote des § 4 Abs 2 bis 3 und die Strafen des § 7.
-* Die Untersagung „auch nach Ablauf der Untersagungsfrist“ (§ 3 Abs 4) und die Regelung des § 6 zur Person.
+* Verlängerung der Dauer (§ 3 Abs 3), Speisen (§ 5), Verbote des § 4 Abs 2 und 3, Person und Strafen: `StmkBuG.Betrieb`.
+* Die Untersagung „auch nach Ablauf der Untersagungsfrist“ (§ 3 Abs 4) und § 6 Abs 1, 3 und 4 (§ 6 Abs 2: `StmkBuG.Betrieb`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

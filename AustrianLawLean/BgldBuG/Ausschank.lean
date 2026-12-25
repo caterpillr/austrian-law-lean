@@ -35,8 +35,7 @@ Ausnahmen nach § 6 Abs 2 (Ausstellungen, Silvester, Fasching, Fremdenverkehrssa
 
 * Die Ausnahmen des § 6 Abs 2 (Gemeinde, Einzelfall) gelten nach dem Wortlaut nur für die Ausschankzeit des
   Abs 1, nicht für die Höchstdauer des Abs 3; sie sind nicht modelliert.
-* Änderungen der Ausschankzeiten nach § 8 Abs 3 (fünf Werktage vorher): nicht modelliert.
-* Die Verbote des § 7 (warme Speisen, Tanz, Spiele) und der Zukauf nach § 3 Abs 2.
+* Änderungsanzeige (§ 8 Abs 3), Verbote des § 7, Zukauf (§ 3 Abs 2), Herkunft und Strafen: `BgldBuG.Betrieb`.
 * Die Untersagung „jederzeit“ nach § 9 Abs 2.
 
 Keine Rechtsauskunft. Siehe README.
