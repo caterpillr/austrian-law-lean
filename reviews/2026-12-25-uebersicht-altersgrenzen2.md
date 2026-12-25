@@ -128,3 +128,7 @@ Die erste Fassung des Seitentests erkannte geänderte Linkziele nicht. Jetzt dec
 Adressen, jede Adresse wird auf Form geprüft, und die Ländertabelle wird Zelle für Zelle gegen die Zahlen im Modul gelesen.
 Drei Änderungen (Anker, Ende der RIS-Adresse, Host eines EUR-Lex-Links, jeweils mit neu gesetzter Prüfsumme) machen den Test rot.
 Kein Gate und kein Vollbau; gebaut wurden die geänderten Module und ihre Aufrufer mit `--wfail`.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `275a2a951`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
