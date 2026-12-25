@@ -143,3 +143,7 @@ Nachlauf nach dem Review (nur die dort geänderten und neuen Definitionen in neu
 * Die Einordnung bei § 74 AußStrG und § 418 EO ist offen und als solche im Ergebnis ausgewiesen.
 * `AussStrG/Erbantrittsverfahren.fristEnde158` blieb unverändert.
 * Die Lesart, dass ‚noch nicht abgelaufen‘ den verschobenen letzten Tag meint, ist nicht durch Rechtsprechung belegt.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `9519e83c6`: alle Spalten 0, Negativkontrollen nicht gelaufen (kein Prüfcode geändert).
