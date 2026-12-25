@@ -2028,6 +2028,7 @@ import AustrianLawLean.Fragen.WohnbaufoerderungVier
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
+import AustrianLawLean.Fragen.WWFSGMietzins
 import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zeugengebuehr
@@ -4457,8 +4458,11 @@ import AustrianLawLean.WTBG.Berufsberechtigung
 import AustrianLawLean.WTBG.Disziplinar
 import AustrianLawLean.WWBG.Wohnbeihilfe
 import AustrianLawLean.WWFSG.Beguenstigte
+import AustrianLawLean.WWFSG.Darlehenskuendigung
 import AustrianLawLean.WWFSG.Eigenmittelersatz
 import AustrianLawLean.WWFSG.Finanzierungsbeitrag
+import AustrianLawLean.WWFSG.Mietzins
+import AustrianLawLean.WWFSG.Veraeusserung
 import AustrianLawLean.ZaDiG.NichtAutorisiert
 import AustrianLawLean.ZDG.Aufschub
 import AustrianLawLean.ZDG.Dauer
