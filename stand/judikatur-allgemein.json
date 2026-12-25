@@ -1748,6 +1748,30 @@
       "dateien": [
         "AustrianLawLean/TSchischG/Fortbildung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSG NÖ 2010 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG Slbg 1975 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG Slbg 1975 §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ansprueche.lean"
+      ]
     }
   ]
 }

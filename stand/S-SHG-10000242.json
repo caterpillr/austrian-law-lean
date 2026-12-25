@@ -31,7 +31,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/SbgSHG/Ansprueche.lean",
         "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ],
+      "historisch": [
+        "LSB40012694",
+        "LSB40024118"
       ]
     },
     {
@@ -45,6 +50,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/SbgSHG/Ansprueche.lean",
         "AustrianLawLean/SbgSHG/Ersatz.lean"
       ]
     },
@@ -59,7 +65,43 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/SbgSHG/Ansprueche.lean",
         "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ],
+      "historisch": [
+        "LSB40012695"
+      ]
+    },
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LSB40031124",
+      "hash": "sha256:6ea617ffd3f79b0a88bbd6587f74a58d2ba339dc140041a48ffc518095964e87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ansprueche.lean"
+      ],
+      "historisch": [
+        "LSB40023306",
+        "LSB40021788"
+      ]
+    },
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LSB40031126",
+      "hash": "sha256:3aa204b015848e23b7798044c5177bed2aeab55a544a593c142d6e8c13a52a5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ansprueche.lean"
       ]
     }
   ]
