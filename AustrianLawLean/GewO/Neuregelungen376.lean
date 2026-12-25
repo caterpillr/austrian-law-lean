@@ -148,18 +148,33 @@ inductive Altverordnung where
   | guetesiegelverordnung
   | unternehmerpruefungsordnung
 
-/-- **§ 376 Z 63 bis 66:** Die genannten Verordnungen gelten als Verordnungen nach der neuen Grundlage, bis eine Änderung oder Neuregelung kommt.
+/-- Was für die alte Verordnung heute gilt. -/
+inductive Verordnungsstand where
+  /-- Sie gilt als Verordnung nach der genannten neuen Grundlage weiter. -/
+  | giltWeiterAls (grundlage : String)
+  | giltNichtMehr
+  | ausDieserStelleNicht
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 376 Z 63 bis 66:** Die genannten Verordnungen gelten als Verordnungen nach der neuen Grundlage, bis eine Änderung oder Neuregelung kommt. Nach Z 63 ist die alte Ordnung mit Inkrafttreten der neuen Verordnung
+    weg; Z 64 bis 66 sagen darüber nichts.
     * @key 10007517/p376/z63
     * @key 10007517/p376/z64
     * @key 10007517/p376/z65
     * @key 10007517/p376/z66 -/
-def altverordnungGilt (tag : Datum) (v : Altverordnung) (neuGeregelt : Wertung) : Option (Aussage String) :=
+def altverordnungGilt (tag : Datum) (v : Altverordnung) (neuGeregelt : Wertung) : Option Verordnungsstand :=
   let grundlage := match v with
     | .meisterUndBefaehigungspruefungsordnung => "§ 24"
     | .allgemeinePruefungsordnung => "§ 352a Abs 1"
     | .guetesiegelverordnung => "§ 21 Abs 4"
     | .unternehmerpruefungsordnung => "§ 25 Abs 2"
-  seit fassung376 tag (match neuGeregelt with | .nein => .gilt grundlage | .ja | .offen => .nichtGeregelt)
+  seit fassung376 tag (match neuGeregelt with
+    | .nein => .giltWeiterAls grundlage
+    | .ja => (match v with
+      | .meisterUndBefaehigungspruefungsordnung => .giltNichtMehr
+      | .allgemeinePruefungsordnung | .guetesiegelverordnung | .unternehmerpruefungsordnung => .ausDieserStelleNicht)
+    | .offen => .offen)
 
 /-- **§ 376 Z 71:** Wer vor BGBl. I Nr. 65/2020 eine Meisterprüfung bestanden hat, darf die Rechte des § 21 Abs 5 nutzen; ebenso, wessen Meisterprüfung ein Gewerbe betrifft, das danach die Bezeichnung als Handwerk verloren hat.
     * @key 10007517/p376/z71/satz1
@@ -181,6 +196,8 @@ structure Altlegitimation where
 inductive Gueltigkeit where
   | gueltig
   | ungueltig
+  /-- Die Stelle sagt nur, dass vor 2022 ausgestellte Legitimationen weiter gelten; über andere sagt sie nichts. -/
+  | ausDieserStelleNicht
   | offen
   deriving DecidableEq, Repr
 
@@ -188,7 +205,7 @@ inductive Gueltigkeit where
     * @key 10007517/p376/z72/satz1
     * @key 10007517/p376/z72/satz2 -/
 def alteLegitimationGilt (tag : Datum) (l : Altlegitimation) (am : Datum) : Option Gueltigkeit :=
-  seit fassung376 tag (if !l.vorBgbl171_2022Ausgestellt then .ungueltig
+  seit fassung376 tag (if !l.vorBgbl171_2022Ausgestellt then .ausDieserStelleNicht
     else if (match l.neueZugestelltAm with | some d => Datum.le d am | none => false) then .ungueltig
     else if !l.fuerHandlungsreisende then .gueltig
     else match l.gueltigBis with
@@ -223,13 +240,20 @@ theorem alte_legitimation :
     alteLegitimationGilt ⟨2026, 12, 25⟩ ⟨true, false, none, some ⟨2026, 3, 1⟩⟩ ⟨2026, 3, 1⟩ = some .ungueltig ∧
     alteLegitimationGilt ⟨2026, 12, 25⟩ ⟨true, false, none, some ⟨2026, 3, 1⟩⟩ ⟨2026, 2, 28⟩ = some .gueltig ∧
     alteLegitimationGilt ⟨2026, 12, 25⟩ ⟨true, true, none, none⟩ ⟨2026, 1, 1⟩ = some .offen ∧
-    alteLegitimationGilt ⟨2026, 12, 25⟩ ⟨false, false, none, none⟩ ⟨2026, 1, 1⟩ = some .ungueltig := by decide
+    alteLegitimationGilt ⟨2026, 12, 25⟩ ⟨false, false, none, none⟩ ⟨2026, 1, 1⟩ = some .ausDieserStelleNicht := by decide
 
 /-- Die alten Ordnungen gelten bis zur Neuregelung; die Grundlage je Ordnung. -/
 theorem verordnungen_gelten_bis_neu :
-    altverordnungGilt ⟨2026, 12, 25⟩ .allgemeinePruefungsordnung .nein = some (.gilt "§ 352a Abs 1") ∧
-    altverordnungGilt ⟨2026, 12, 25⟩ .guetesiegelverordnung .nein = some (.gilt "§ 21 Abs 4") ∧
-    altverordnungGilt ⟨2026, 12, 25⟩ .unternehmerpruefungsordnung .ja = some .nichtGeregelt ∧
+    altverordnungGilt ⟨2026, 12, 25⟩ .allgemeinePruefungsordnung .nein = some (.giltWeiterAls "§ 352a Abs 1") ∧
+    altverordnungGilt ⟨2026, 12, 25⟩ .guetesiegelverordnung .nein = some (.giltWeiterAls "§ 21 Abs 4") ∧
+    altverordnungGilt ⟨2026, 12, 25⟩ .meisterUndBefaehigungspruefungsordnung .nein = some (.giltWeiterAls "§ 24") ∧
+    altverordnungGilt ⟨2026, 12, 25⟩ .unternehmerpruefungsordnung .nein = some (.giltWeiterAls "§ 25 Abs 2") ∧
+    altverordnungGilt ⟨2026, 12, 25⟩ .meisterUndBefaehigungspruefungsordnung .ja = some .giltNichtMehr ∧
+    altverordnungGilt ⟨2026, 12, 25⟩ .unternehmerpruefungsordnung .ja = some .ausDieserStelleNicht ∧
+    altverordnungGilt ⟨2026, 12, 25⟩ .guetesiegelverordnung .offen = some .offen ∧
+    qualifikationAusBeleg ⟨2026, 12, 25⟩ .paragraph8Abs3 = some (.gilt "Baugewerbetreibender, eingeschränkt auf Erdbau") ∧
+    qualifikationAusBeleg ⟨2026, 12, 25⟩ .paragraph5 = some (.gilt "Baugewerbetreibender, eingeschränkt auf Betonbohren und -schneiden") ∧
+    qualifikationAusBeleg ⟨2026, 12, 25⟩ .keiner = some .nichtGeregelt ∧
     neueAnmeldungsregeln ⟨2026, 12, 25⟩ true false false = some (.gilt true) ∧
     neueAnmeldungsregeln ⟨2026, 12, 25⟩ true true false = some (.gilt false) ∧
     neueAnmeldungsregeln ⟨2026, 12, 25⟩ true false true = some (.gilt false) := by decide

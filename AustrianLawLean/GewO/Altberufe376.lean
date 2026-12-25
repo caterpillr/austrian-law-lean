@@ -1,5 +1,6 @@
 import AustrianLawLean.GewO.Vorwarnung373j
 import AustrianLawLean.GewO.Holzbau149
+import AustrianLawLean.GewO.Weitergeltung375
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
@@ -126,17 +127,20 @@ Abfrage ‚GewO 1994 § 376‘ (12 Treffer, nur Rechtssätze). Zu den hier gerec
 
 * **Ein Wandergewerbe braucht die Urkunde bei der Ausübung; Verstöße gegen die Abs 3 bis 5 kosten bis 1 450 € (`wandergewerbe_strafe`).**
 * **Ausgleichsvermittler dürfen nicht werben und nur ausnahmsweise Schuldner unaufgefordert ansprechen (`ausgleichsvermittler_werbeverbot`).**
+* **Die alten Rauchfangkehrerberechtigungen juristischer Personen (vor 1989) sind erloschen, nicht zu entziehen (`rauchfang_erloschen_vor_entziehung`).**
 * **Die alte Befugnis, neue Berechtigungen zu begründen, gibt es für Viehschneider und Ausgleichsvermittler nicht mehr (`keine_neuen_berechtigungen`).**
 
 ## Annahmen
 
-* Was in alten Gesetzen (RGBl. Nr. 193/1893, GewO vor 1973) steht, ist nicht gelesen; das Modell sagt nur, ob es weiter anwendbar ist.
+* Was in alten Gesetzen (RGBl. Nr. 193/1893, GewO vor 1973) steht, ist nicht gelesen; das Modell sagt nur, ob es weiter anwendbar ist. Die §§ 3 und 4 RGBl. Nr. 193/1893 (§ 376 Z 23 Abs 1, Z 24) sind im RIS nicht abrufbar
+  (Suche ‚Baugewerbegesetz § 3‘: nichts gefunden).
+* Ob die alte Gesellschaft nach fünf Jahren nur natürliche Komplementäre hatte (§ 376 Z 28 Abs 3 Satz 3), ist eine Eingabe.
 * ‚Glaubhaft machen‘ und ‚Gründe in der Person‘ sind eine Wertung.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10007517/p376/z3: Überschrift.
-* @nicht-modelliert 10007517/p376/abs1/litb/satz2: Verweisung auf die folgenden Absätze.
+* @nicht-modelliert 10007517/p376/abs1/litb/satz2: § 376 Z 3: Verweisung auf die folgenden Absätze.
 * @nicht-modelliert 10007517/p376/z16: Überschrift.
 * @nicht-modelliert 10007517/p376/z19: Überschrift.
 * @nicht-modelliert 10007517/p376/z19a: Überschrift.
@@ -148,7 +152,7 @@ Abfrage ‚GewO 1994 § 376‘ (12 Treffer, nur Rechtssätze). Zu den hier gerec
 * @nicht-modelliert 10007517/p376/z25: Überschrift.
 * @nicht-modelliert 10007517/p376/z27a: entfällt.
 * @nicht-modelliert 10007517/p376/z28: Überschrift.
-* @nicht-modelliert 10007517/p376/abs2/satz2: Überschrift zu §§ 102 und 104.
+* @nicht-modelliert 10007517/p376/abs2/satz2: § 376 Z 28: Überschrift zu §§ 102 und 104.
 * @nicht-modelliert 10007517/p376/z28a: entfällt.
 * @nicht-modelliert 10007517/p376/z29: entfällt.
 * @nicht-modelliert 10007517/p376/z30: Überschrift.
@@ -169,14 +173,14 @@ Abfrage ‚GewO 1994 § 376‘ (12 Treffer, nur Rechtssätze). Zu den hier gerec
 * @nicht-modelliert 10007517/p376/z41: Überschrift.
 * @nicht-modelliert 10007517/p376/z43: entfällt.
 * @nicht-modelliert 10007517/p376/z45/satz1: entfällt.
-* @nicht-modelliert 10007517/p376/abs2/litd: entfällt.
+* @nicht-modelliert 10007517/p376/abs2/litd: § 376 Z 47: entfällt.
 * @nicht-modelliert 10007517/p376/z45/satz2: Anmerkung der RIS-Fassung.
-* @nicht-modelliert 10007517/p376/abs4/satz1: Berechtigungen juristischer Personen erloschen fünf Jahre nach Inkrafttreten der Novelle 1993 bzw. die alten Fristen sind abgelaufen.
+* @nicht-modelliert 10007517/p376/abs4/satz1: § 376 Z 28: Entziehung bei neuen Organmitgliedern; läuft leer, weil die Berechtigungen nach Abs 4 Satz 2 erloschen sind (`juristischePersonBerechtigung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 376 Z 3, 16, 19 bis 20a, 22 bis 28, 30 bis 32a, 34, 34c, 41, 44, 47 GewO | `wandergewerbe_strafe`, `ausgleichsvermittler_werbeverbot`, `keine_neuen_berechtigungen`, `rauchfang_kehrgebiet`
+-- Modultabelle: § 376 Z 3, 16, 19 bis 20a, 22 bis 28, 30 bis 32a, 34, 34c, 41, 44, 47 GewO | `wandergewerbe_strafe`, `ausgleichsvermittler_werbeverbot`, `keine_neuen_berechtigungen`, `rauchfang_kehrgebiet`, `rauchfang_erloschen_vor_entziehung`
 
 namespace AustrianLawLean.GewO.Altberufe376
 
@@ -209,10 +213,10 @@ def wandergewerbeWeiter (tag : Datum) (bewilligung1974Bestehend : Bool) (t : Wan
     | .einkaufUndSammeln | .gewerblicheArbeiten => true
     | .anderes => false)))
 
-/-- **§ 376 Z 3 Abs 2:** Befristet erteilte Bewilligungen gelten als unbefristet.
+/-- **§ 376 Z 3 Abs 2:** Die 1974 bestehenden Bewilligungen, die befristet erteilt wurden, gelten als unbefristet.
     * @key 10007517/p376/abs2/satz1 -/
-def befristungWeg (tag : Datum) (befristetErteilt : Bool) : Option (Aussage Bool) :=
-  seit fassung376 tag (if befristetErteilt then .gilt true else .nichtGeregelt)
+def befristungWeg (tag : Datum) (bewilligung1974Bestehend befristetErteilt : Bool) : Option (Aussage Bool) :=
+  seit fassung376 tag (if bewilligung1974Bestehend && befristetErteilt then .gilt true else .nichtGeregelt)
 
 /-- **§ 376 Z 3 Abs 3:** Die Bewilligungsurkunde ist bei der Ausübung stets mitzuführen und auf Verlangen vorzuweisen.
     * @key 10007517/p376/abs3/satz1 -/
@@ -241,10 +245,10 @@ def hilfsmittelBewilligung (tag : Datum) (h : Wanderhilfsmittel) (ohneNichtZumut
 def lichtbildAufUrkunde (tag : Datum) (h : Wanderhilfsmittel) (bewilligt : Bool) : Option Pflicht :=
   seit fassung376 tag (.aus (.ofBool (bewilligt && match h with | .hilfskraft => true | _ => false)))
 
-/-- **§ 376 Z 3 Abs 5:** Alt- und Abfallstoffe dürfen nur im Inland veräußert werden.
+/-- **§ 376 Z 3 Abs 5:** Wer eine alte Sammelbewilligung (Abs 1 lit a) hat, darf Alt- und Abfallstoffe nur im Inland veräußern. Über andere Personen sagt die Stelle nichts.
     * @key 10007517/p376/abs5 -/
-def altstoffVeraeussern (tag : Datum) (imInland : Bool) : Option Schranke :=
-  seit fassung376 tag (.nur (.ofBool imInland))
+def altstoffVeraeussern (tag : Datum) (inhaberEinerSammelbewilligung imInland : Bool) : Option (Aussage Schranke) :=
+  seit fassung376 tag (if inhaberEinerSammelbewilligung then .gilt (.nur (.ofBool imInland)) else .nichtGeregelt)
 
 /-- Die sinngemäß anzuwendenden Regeln für Verzicht, Entziehung und Verlust. -/
 inductive Wanderende where
@@ -274,10 +278,10 @@ def wanderbehoerde (tag : Datum) (e : Erteiler) : Option String :=
     | .bezirksverwaltungsbehoerde => "die Bezirksverwaltungsbehörde, die die Bewilligung erteilt hat"
     | .andere => "die Bezirksverwaltungsbehörde, die in erster Instanz zu erteilen gehabt hätte")
 
-/-- **§ 376 Z 3 Abs 9:** Wer gegen die Abs 3 bis 5 verstößt, ist bis 1 450 € zu bestrafen.
+/-- **§ 376 Z 3 Abs 9:** Wer eine alte Wandergewerbebewilligung hat und gegen die Abs 3 bis 5 verstößt, ist bis 1 450 € zu bestrafen.
     * @key 10007517/p376/abs9 -/
-def wanderHoechststrafe (tag : Datum) (verstossGegenAbs3bis5 : Bool) : Option (Aussage Nat) :=
-  seit fassung376 tag (if verstossGegenAbs3bis5 then .gilt 1450 else .nichtGeregelt)
+def wanderHoechststrafe (tag : Datum) (inhaberAlterWandergewerbebewilligung verstossGegenAbs3bis5 : Bool) : Option (Aussage Nat) :=
+  seit fassung376 tag (if inhaberAlterWandergewerbebewilligung && verstossGegenAbs3bis5 then .gilt 1450 else .nichtGeregelt)
 
 /-! ## Viehschneider (Z 16) -/
 
@@ -300,10 +304,10 @@ def viehschnittHygiene (tag : Datum) (geraeteTadellos desinfektionsvorrat gerein
 
 /-! ## Waffen (Z 19 bis 20a) -/
 
-/-- **§ 376 Z 19:** § 183 Abs 2 (soweit zu Abs 1 Z 1 bis 3) gilt nicht für Inhaber, die von Art. IV Z 7 der Novelle 1965 Gebrauch gemacht haben.
+/-- **§ 376 Z 19:** § 183 Abs 2 (soweit zu Abs 1 Z 1 bis 3) gilt nicht für Inhaber, die von Art. IV Z 7 der Novelle 1965 Gebrauch gemacht haben. Für alle anderen sagt die Stelle nichts.
     * @key 10007517/p376/abs14/z19/s1 -/
 def paragraph183Abs2Anwendbar (tag : Datum) (vonNovelle1965Gebrauch : Bool) (betrifftAbs1Z1bis3 : Bool) : Option (Aussage Bool) :=
-  seit fassung376 tag (if betrifftAbs1Z1bis3 then .gilt (!vonNovelle1965Gebrauch) else .nichtGeregelt)
+  seit fassung376 tag (if betrifftAbs1Z1bis3 && vonNovelle1965Gebrauch then .gilt false else .nichtGeregelt)
 
 /-- **§ 376 Z 19a:** Die für Faustfeuerwaffen geltenden alten Vorschriften gelten seit 1986 auch für andere nichtmilitärische Feuerwaffen, soweit § 138 Abs 1 GewO 1973 nichts Besonderes regelt.
     * @key 10007517/p376/abs14/z19a/s1 -/
@@ -364,16 +368,24 @@ def baumeisterZusatzarbeit (tag : Datum) (zeit : Konzessionszeit) (a : Zusatzarb
 def altplanerStrafeSchilling (tag : Datum) (uebtAlteAnmeldungAus nachweisOderVoraussetzungenErfuellt : Bool) : Option (Aussage Nat) :=
   seit fassung376 tag (if uebtAlteAnmeldungAus && !nachweisOderVoraussetzungenErfuellt then .gilt 30000 else .nichtGeregelt)
 
-/-- **§ 376 Z 23:** Für alte Maurermeister gilt § 3 des Gesetzes von 1893 weiter; die 1973 nachgewiesene Maurermeister-Befähigung gilt für das auf Maurermeisterarbeiten eingeschränkte Baumeistergewerbe.
-    * @key 10007517/p376/abs1/satz1
+/-- **§ 376 Z 23 Abs 2:** Die beim Inkrafttreten der GewO 1973 nachgewiesene Maurermeister-Befähigung gilt für das auf Maurermeistertätigkeiten eingeschränkte Baumeistergewerbe.
     * @key 10007517/p376/abs2/satz1 -/
 def maurermeisterBefaehigung (tag : Datum) (befaehigungFuerMaurermeister1973 : Bool) : Option (Aussage String) :=
   seit fassung376 tag (if befaehigungFuerMaurermeister1973 then .gilt "Baumeistergewerbe, eingeschränkt auf Maurermeistertätigkeiten" else .nichtGeregelt)
 
-/-- **§ 376 Z 24:** § 4 des Gesetzes von 1893 ist auf alte Zimmermeister weiter anzuwenden.
+/-- Die alten Meistergewerbe, für die das Gesetz RGBl. Nr. 193/1893 weiter anzuwenden ist. -/
+inductive Meistergewerbe1893 where
+  | maurermeister
+  | zimmermeister
+
+/-- **§ 376 Z 23 Abs 1 und Z 24:** Wer vor dem Inkrafttreten der GewO 1973 die Konzession erlangt hat, für den sind § 3 (Maurermeister) bzw. § 4 (Zimmermeister) des Gesetzes RGBl. Nr. 193/1893 weiter anzuwenden. Ihr Inhalt
+    steht nicht im RIS.
+    * @key 10007517/p376/abs1/satz1
     * @key 10007517/p376/abs2/z24/s1 -/
-def altesZimmermeisterGesetz (tag : Datum) (vor1973Konzessioniert : Bool) : Option (Aussage Bool) :=
-  seit fassung376 tag (if vor1973Konzessioniert then .gilt true else .nichtGeregelt)
+def altesMeistergesetz1893 (tag : Datum) (vor1973Konzessioniert : Bool) (g : Meistergewerbe1893) : Option (Aussage String) :=
+  seit fassung376 tag (if vor1973Konzessioniert then .gilt (match g with
+    | .maurermeister => "§ 3"
+    | .zimmermeister => "§ 4") else .nichtGeregelt)
 
 /-- Unter wessen Leitung ein Zimmermeister nach § 205 Abs 3 ausführen darf. -/
 inductive Leitung where
@@ -406,7 +418,7 @@ inductive Hilfstaetigkeit where
   | grundOderBauschlussreinigung
 
 /-- **§ 376 Z 27:** Wer die Gewerbe vor der Novelle 2017 mindestens sechs Monate ausgeübt hat, darf die Tätigkeiten nach bisheriger Rechtslage weiter ausüben; die Aufräumberechtigung umfasst nicht die
-    Grund- oder Bauschlussreinigung; die Demontage braucht vorherige Begutachtung durch einen Baumeister, die Trennung der Leitungen und schriftliche Bestätigungen.
+    Grund- oder Bauschlussreinigung; die Demontage braucht vorherige Begutachtung durch einen befugten Baumeister oder Baugewerbetreibenden (eingeschränkt auf Erdbau), die Trennung der Leitungen und schriftliche Bestätigungen.
     * @key 10007517/p376/z27
     * @key 10007517/p376/abs2/z27/lita
     * @key 10007517/p376/abs2/z27/litb
@@ -432,30 +444,51 @@ def bestaetigungenBereithaltenBis (tag : Datum) (beendigung : Datum) : Option Da
 def alteKehrkonzession (tag : Datum) (alteUnbeschraenkteKonzession kehrgebietMitStandort ausnahmeNach106Abs2 : Bool) : Option Schranke :=
   seit fassung376 tag (.nur (.ofBool (!alteUnbeschraenkteKonzession || kehrgebietMitStandort || ausnahmeNach106Abs2)))
 
-/-- **§ 376 Z 28 Abs 2 Satz 1:** Wer dagegen verstößt, ist bis 2 180 € zu bestrafen.
+/-- **§ 376 Z 28 Abs 2 Satz 1:** Die in Abs 1 Genannten sind bis 2 180 € zu bestrafen, wenn sie außerhalb ihres Kehrgebiets ohne Ausnahme nach § 106 Abs 2 kehren.
     * @key 10007517/p376/abs2/satz1 -/
-def kehrgebietHoechststrafe (tag : Datum) (kehrarbeitAusserhalbOhneAusnahme : Bool) : Option (Aussage Nat) :=
-  seit fassung376 tag (if kehrarbeitAusserhalbOhneAusnahme then .gilt 2180 else .nichtGeregelt)
+def kehrgebietHoechststrafe (tag : Datum) (alteUnbeschraenkteKonzession kehrarbeitAusserhalbOhneAusnahme : Bool) : Option (Aussage Nat) :=
+  seit fassung376 tag (if alteUnbeschraenkteKonzession && kehrarbeitAusserhalbOhneAusnahme then .gilt 2180 else .nichtGeregelt)
 
 /-- **§ 376 Z 28 Abs 2a:** 2015 auf ein Kehrgebiet Beschränkte dürfen die sicherheitsrelevanten Tätigkeiten des § 120 Abs 1 Satz 2 für ihr Kehrgebiet ausüben; die sonstigen Tätigkeiten auch außerhalb.
     * @key 10007517/p376/abs2a -/
 def kehrTaetigkeit (tag : Datum) (beim2015BeschraenktBerechtigt sicherheitsrelevant imEigenenKehrgebiet : Bool) : Option (Aussage Befugnis) :=
   seit fassung376 tag (if beim2015BeschraenktBerechtigt then .gilt (.aus (.ofBool (!sicherheitsrelevant || imEigenenKehrgebiet))) else .nichtGeregelt)
 
-/-- **§ 376 Z 28 Abs 3 Satz 1:** In alte Rauchfangkehrer-Personengesellschaften (Konzession vor 1989) dürfen keine juristischen Personen oder Personengesellschaften mehr persönlich haftend eintreten, sonst Entziehung.
-    * @key 10007517/p376/abs3/satz1 -/
-def eintrittInAltgesellschaft (tag : Datum) (konzessionVor1989 eintretenderNatuerlichePerson : Bool) : Option Schranke :=
-  seit fassung376 tag (.nur (.ofBool (!konzessionVor1989 || eintretenderNatuerlichePerson)))
+/-- Was die alte Berechtigung einer Gesellschaft oder juristischen Person nach § 376 Z 28 trifft. -/
+inductive Rauchfangfolge where
+  /-- Die Berechtigung ist schon kraft Gesetzes erloschen; zu entziehen ist nichts mehr. -/
+  | erloschen
+  /-- Die Behörde hat zu entziehen. -/
+  | entziehen
+  | ausDieserStelleNicht
+  deriving DecidableEq, Repr
 
-/-- **§ 376 Z 28 Abs 3 Satz 2:** Neu geschäftsführungs- und vertretungsbefugte natürliche Gesellschafter müssen § 102 Abs 1 Z 2 erfüllen, sonst Entziehung nach § 102 Abs 3.
-    * @key 10007517/p376/abs3/satz2 -/
-def neuerGesellschafterEntziehung (tag : Datum) (nach1989NeuGeschaeftsfuehrungsbefugt erfuellt102Abs1Z2 : Bool) : Option Pflicht :=
-  seit fassung376 tag (.aus (.ofBool (nach1989NeuGeschaeftsfuehrungsbefugt && !erfuellt102Abs1Z2)))
+/-- **§ 376 Z 28 Abs 3 Satz 3:** Die Berechtigung einer Personengesellschaft (Konzession vor 1989) erlosch, wenn fünf Jahre nach Inkrafttreten der Novelle BGBl. Nr. 29/1993 nicht alle persönlich haftenden Gesellschafter
+    natürliche Personen waren.
+    * @key 10007517/p376/abs3/satz3 -/
+def altgesellschaftErloschen (konzessionVor1989 nachFuenfJahrenNurNatuerlicheKomplementaere : Bool) : Bool :=
+  konzessionVor1989 && !nachFuenfJahrenNurNatuerlicheKomplementaere
 
-/-- **§ 376 Z 28 Abs 4 Satz 1:** Bei juristischen Personen (Konzession vor 1989) müssen später berufene Organmitglieder Wohnsitz im Inland haben und österreichische Staatsbürger sein, sonst Entziehung.
-    * @key 10007517/p376/abs4/satz1 -/
-def organmitgliedEntziehung (tag : Datum) (konzessionJuristischerPersonVor1989 inlandWohnsitz staatsbuerger : Bool) : Option Pflicht :=
-  seit fassung376 tag (.aus (.ofBool (konzessionJuristischerPersonVor1989 && !(inlandWohnsitz && staatsbuerger))))
+/-- **§ 376 Z 28 Abs 3 Satz 1:** In alte Rauchfangkehrer-Personengesellschaften (Konzession vor 1989) dürfen keine juristischen Personen oder Personengesellschaften mehr als persönlich haftende Gesellschafter neu eintreten,
+    sonst ist zu entziehen. Eine nach Abs 3 Satz 3 erloschene Berechtigung geht vor.
+    * @key 10007517/p376/abs3/satz1
+    * @key 10007517/p376/abs3/satz3 -/
+def eintrittInAltgesellschaft (tag : Datum) (konzessionVor1989 nachFuenfJahrenNurNatuerlicheKomplementaere eintretenderNatuerlichePerson persoenlichHaftend : Bool) : Option Rauchfangfolge :=
+  seit fassung376 tag (if altgesellschaftErloschen konzessionVor1989 nachFuenfJahrenNurNatuerlicheKomplementaere then .erloschen
+    else if konzessionVor1989 && !eintretenderNatuerlichePerson && persoenlichHaftend then .entziehen else .ausDieserStelleNicht)
+
+/-- **§ 376 Z 28 Abs 3 Satz 2:** Neu geschäftsführungs- und vertretungsbefugte natürliche Gesellschafter einer alten Personengesellschaft müssen § 102 Abs 1 Z 2 erfüllen, sonst ist nach § 102 Abs 3 zu entziehen. Eine nach Abs 3
+    Satz 3 erloschene Berechtigung geht vor.
+    * @key 10007517/p376/abs3/satz2
+    * @key 10007517/p376/abs3/satz3 -/
+def neuerGesellschafterEntziehung (tag : Datum) (konzessionVor1989 nachFuenfJahrenNurNatuerlicheKomplementaere nach1989NeuGeschaeftsfuehrungsbefugt erfuellt102Abs1Z2 : Bool) : Option Rauchfangfolge :=
+  seit fassung376 tag (if altgesellschaftErloschen konzessionVor1989 nachFuenfJahrenNurNatuerlicheKomplementaere then .erloschen
+    else if konzessionVor1989 && nach1989NeuGeschaeftsfuehrungsbefugt && !erfuellt102Abs1Z2 then .entziehen else .ausDieserStelleNicht)
+
+/-- **§ 376 Z 28 Abs 4 Satz 2:** Die vor 1989 erteilten Berechtigungen juristischer Personen sind fünf Jahre nach Inkrafttreten der Novelle BGBl. Nr. 29/1993 erloschen. Die Entziehung nach Abs 4 Satz 1 läuft damit leer.
+    * @key 10007517/p376/abs4/satz2 -/
+def juristischePersonBerechtigung (tag : Datum) (konzessionJuristischerPersonVor1989 : Bool) : Option Rauchfangfolge :=
+  seit fassung376 tag (if konzessionJuristischerPersonVor1989 then .erloschen else .ausDieserStelleNicht)
 
 /-- **§ 376 Z 28 Abs 5 und 7:** Ausübung im Sinne des § 102 Abs 1 Z 1 (und § 104) liegt auch vor, wenn der Anmelder maßgebenden Einfluss auf eine berechtigte juristische Person hat, bzw. persönlich haftender Gesellschafter oder
     maßgebend bei einer berechtigten Personengesellschaft ist.
@@ -471,11 +504,16 @@ def giltAlsRauchfangkehrerAusuebung (tag : Datum) (persoenlichHaftendOderMassgeb
 def inlandsVoraussetzungEntziehung (tag : Datum) (beim1997Berechtigt hauptniederlassungImInland gesellschafterStaatsbuergerUndWohnsitz : Bool) : Option Pflicht :=
   seit fassung376 tag (.aus (.ofBool (beim1997Berechtigt && !(hauptniederlassungImInland && gesellschafterStaatsbuergerUndWohnsitz))))
 
-/-- **§ 376 Z 28 Abs 8:** Geschäftsführer einer Personengesellschaft muss ein persönlich haftender Gesellschafter mit Geschäftsführungs- und Vertretungsrecht sein; § 104 liegt auch vor, wenn er die Voraussetzungen des Abs 7 erfüllt.
-    * @key 10007517/p376/abs8/satz1
-    * @key 10007517/p376/abs8/satz2 -/
+/-- **§ 376 Z 28 Abs 8 Satz 1:** Der Geschäftsführer einer Personengesellschaft muss ein persönlich haftender Gesellschafter mit Geschäftsführungs- und Vertretungsrecht sein.
+    * @key 10007517/p376/abs8/satz1 -/
 def gesellschaftsGeschaeftsfuehrer (tag : Datum) (persoenlichHaftend vertretungsUndGeschaeftsfuehrungsbefugtLautVertrag : Bool) : Option Schranke :=
   seit fassung376 tag (.nur (.ofBool (persoenlichHaftend && vertretungsUndGeschaeftsfuehrungsbefugtLautVertrag)))
+
+/-- **§ 376 Z 28 Abs 8 Satz 2:** Eine Ausübung im Sinne des § 104 liegt auch vor, wenn auf den Geschäftsführer oder Pächter die Voraussetzungen des Abs 7 zutreffen (persönlich haftend oder maßgebender Einfluss bei einer
+    berechtigten Personengesellschaft).
+    * @key 10007517/p376/abs8/satz2 -/
+def ausuebung104 (tag : Datum) (istGeschaeftsfuehrerOderPaechter persoenlichHaftendOderMassgebenderEinfluss gesellschaftBerechtigt : Bool) : Option (Aussage Bool) :=
+  seit fassung376 tag (if istGeschaeftsfuehrerOderPaechter && persoenlichHaftendOderMassgebenderEinfluss && gesellschaftBerechtigt then .gilt true else .nichtGeregelt)
 
 /-! ## Reisebüro (Z 30, 31) -/
 
@@ -538,8 +576,24 @@ def ausgleichsvermittlerWeiter (tag : Datum) (beim1993Berechtigt : Bool) : Optio
 def ausgleichsvermittlerNeu (tag : Datum) : Option Schranke :=
   seit fassung376 tag (.nur .nein)
 
-/-- **§ 376 Z 34c Abs 2 bis 4:** Buchführung über den Inhalt der Ausgleiche und die Entlohnung, sieben Jahre Aufbewahrung ab Schluss des Kalenderjahres der letzten Eintragung, Ablieferung bei Endigung an die Bezirksverwaltungsbehörde.
-    * @key 10007517/p376/abs2/satz1
+/-- Was aus den Büchern eines Ausgleichsvermittlers hervorgehen muss. -/
+structure Buchangaben where
+  schuldnerUndGlaeubigerNamen : Bool
+  gesamtsummeDerForderungen : Bool
+  quote : Bool
+  /-- Allenfalls eingeräumte besondere Vorteile sind vermerkt (ohne solche: erfüllt). -/
+  besondereVorteileVermerktFallsEingeraeumt : Bool
+  /-- Namen allfälliger Bürgen sind vermerkt (ohne Bürgen: erfüllt). -/
+  buergenNamenFallsVorhanden : Bool
+  hoeheDerEntlohnung : Bool
+
+/-- **§ 376 Z 34c Abs 2:** Wer 1993 berechtigt war, muss Bücher führen, aus denen der genaue Inhalt der vermittelten Ausgleiche und die Höhe der Entlohnung hervorgehen.
+    * @key 10007517/p376/abs2/satz1 -/
+def buchfuehrung (tag : Datum) (beim1993Berechtigt : Bool) (a : Buchangaben) : Option (Aussage Schranke) :=
+  seit fassung376 tag (if beim1993Berechtigt then .gilt (.nur (.ofBool (a.schuldnerUndGlaeubigerNamen && a.gesamtsummeDerForderungen && a.quote && a.besondereVorteileVermerktFallsEingeraeumt
+    && a.buergenNamenFallsVorhanden && a.hoeheDerEntlohnung))) else .nichtGeregelt)
+
+/-- **§ 376 Z 34c Abs 3 und 4:** Die Bücher sind sieben Jahre aufzubewahren; endet die Berechtigung, sind sie an die Bezirksverwaltungsbehörde abzuliefern.
     * @key 10007517/p376/abs3/satz1
     * @key 10007517/p376/abs4/satz1 -/
 def buchAblieferungBeiEndigung (tag : Datum) (berechtigungGeendet : Bool) : Option Pflicht :=
@@ -557,14 +611,15 @@ inductive Ansprache where
   | angebotOhneAufforderung
   | aufSchriftlicheAufforderung
 
-/-- **§ 376 Z 34c Abs 5 und 6:** Werbung ist untersagt; unaufgefordertes Ansprechen nur, wenn nachweislich bekannt ist, dass ein Insolvenzantrag gestellt ist oder der Schuldner mehr als drei Gläubigern einen Ausgleich angetragen hat.
+/-- **§ 376 Z 34c Abs 5 und 6:** Werbung ist untersagt; unaufgefordertes Ansprechen nur, wenn nachweislich bekannt ist, dass ein Insolvenzantrag gestellt ist oder dass der Schuldner mehr als drei Gläubigern einen Ausgleich
+    angetragen hat. Gezählt wird nur, was nachweislich bekannt ist.
     * @key 10007517/p376/abs5/satz1
     * @key 10007517/p376/abs5/satz2
     * @key 10007517/p376/abs6 -/
-def schuldnerAnsprache (tag : Datum) (a : Ansprache) (insolvenzAntragBekannt : Bool) (glaeubigerDenenAusgleichAngetragen : Nat) : Option Schranke :=
+def schuldnerAnsprache (tag : Datum) (a : Ansprache) (antragNachweislichBekannt : Bool) (glaeubigerzahlNachweislichBekannt : Nat) : Option Schranke :=
   seit fassung376 tag (.nur (.ofBool (match a with
     | .werbung => false
-    | .besuchOhneAufforderung | .angebotOhneAufforderung => insolvenzAntragBekannt || 3 < glaeubigerDenenAusgleichAngetragen
+    | .besuchOhneAufforderung | .angebotOhneAufforderung => antragNachweislichBekannt || 3 < glaeubigerzahlNachweislichBekannt
     | .aufSchriftlicheAufforderung => true)))
 
 /-- **§ 376 Z 34c Abs 7:** Befugnis zur Parteienvertretung in Insolvenzverfahren vor dem Gerichtshof erster Instanz und vor Behörden.
@@ -605,19 +660,26 @@ def alteZusatzbefugnis (tag : Datum) (mechanikerBeim1973Berechtigt getreidemuell
 
 /-- **§ 376 Z 47 Abs 1:** Bis zur Neuregelung bleiben die genannten Paragrafen der GewO vor 1973 aufrecht.
     * @key 10007517/p376/abs1/satz1 -/
-def alteParagraphenAufrecht (tag : Datum) (neuGeregelt : Wertung) : Option (Aussage Bool) :=
-  seit fassung376 tag (match neuGeregelt with
-    | .nein => .gilt true
-    | .ja => .gilt false
-    | .offen => .nichtGeregelt)
+def alteParagraphenAufrecht (tag : Datum) (neuGeregelt : Wertung) : Option Weitergeltung375.Geltung :=
+  seit fassung376 tag (.aus neuGeregelt.nicht)
 
-/-- **§ 376 Z 47 Abs 2 und 3:** Wer den §§ 78 bis 78b, 88 oder 90 der alten Gewerbeordnung zuwiderhandelt, ist bis 2 180 € zu bestrafen.
+/-- Die Strafdrohung für die Zuwiderhandlung gegen die alten Arbeitsvorschriften. -/
+inductive Strafstand where
+  | bisEuro (hoechstbetrag : Nat)
+  | ausDieserStelleNicht
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 376 Z 47 Abs 2 und 3:** Bis zur Neuregelung ist, wer den §§ 78 bis 78b, 88 oder 90 der alten Gewerbeordnung zuwiderhandelt, bis 2 180 € zu bestrafen.
     * @key 10007517/p376/abs2/satz1
     * @key 10007517/p376/abs2/lita
     * @key 10007517/p376/abs2/s1
     * @key 10007517/p376/abs3/satz1 -/
-def alteArbeitsvorschriftStrafe (tag : Datum) (zuwiderhandlung : Bool) : Option (Aussage Nat) :=
-  seit fassung376 tag (if zuwiderhandlung then .gilt 2180 else .nichtGeregelt)
+def alteArbeitsvorschriftStrafe (tag : Datum) (zuwiderhandlung : Bool) (neuGeregelt : Wertung) : Option Strafstand :=
+  seit fassung376 tag (if zuwiderhandlung then (match neuGeregelt with
+    | .nein => .bisEuro 2180
+    | .ja => .ausDieserStelleNicht
+    | .offen => .offen) else .ausDieserStelleNicht)
 
 /-- **§ 376 Z 47 Abs 4:** Auf diese Strafen ist § 372 Abs 1 nicht anzuwenden.
     * @key 10007517/p376/abs4/satz1 -/
@@ -628,11 +690,17 @@ def paragraph372Abs1Anwendbar (tag : Datum) (strafeNachAbs3 : Bool) : Option (Au
 
 /-- Verstoß gegen die Pflichten des Wandergewerbes. -/
 theorem wandergewerbe_strafe :
-    wanderHoechststrafe ⟨2026, 12, 25⟩ true = some (.gilt 1450) ∧ wanderHoechststrafe ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
+    wanderHoechststrafe ⟨2026, 12, 25⟩ true true = some (.gilt 1450) ∧ wanderHoechststrafe ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
+    wanderHoechststrafe ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
     wandergewerbeWeiter ⟨2026, 12, 25⟩ true .einkaufUndSammeln = some .ja ∧ wandergewerbeWeiter ⟨2026, 12, 25⟩ true .anderes = some .ausDieserStelleNicht ∧
     wandergewerbeWeiter ⟨2026, 12, 25⟩ false .gewerblicheArbeiten = some .ausDieserStelleNicht ∧
     lichtbildAufUrkunde ⟨2026, 12, 25⟩ .hilfskraft true = some .trifft ∧ lichtbildAufUrkunde ⟨2026, 12, 25⟩ .lasttier true = some .ausDieserStelleNicht ∧
-    altstoffVeraeussern ⟨2026, 12, 25⟩ false = some .verletzt := by decide
+    altstoffVeraeussern ⟨2026, 12, 25⟩ true false = some (.gilt .verletzt) ∧ altstoffVeraeussern ⟨2026, 12, 25⟩ true true = some (.gilt .stehtNichtEntgegen) ∧
+    altstoffVeraeussern ⟨2026, 12, 25⟩ false false = some .nichtGeregelt ∧
+    wanderbehoerde ⟨2026, 12, 25⟩ .bezirksverwaltungsbehoerde = some "die Bezirksverwaltungsbehörde, die die Bewilligung erteilt hat" ∧
+    wanderbehoerde ⟨2026, 12, 25⟩ .andere = some "die Bezirksverwaltungsbehörde, die in erster Instanz zu erteilen gehabt hätte" ∧
+    hilfsmittelBewilligung ⟨2026, 12, 25⟩ .lasttier .ja = some (.gilt .ja) ∧ hilfsmittelBewilligung ⟨2026, 12, 25⟩ .lasttier .nein = some (.gilt .ausDieserStelleNicht) ∧
+    hilfsmittelBewilligung ⟨2026, 12, 25⟩ .keines .ja = some .nichtGeregelt := by decide
 
 /-- Werbung nie, unaufgeforderter Besuch nur bei Antrag oder mehr als drei Gläubigern. -/
 theorem ausgleichsvermittler_werbeverbot :
@@ -640,6 +708,9 @@ theorem ausgleichsvermittler_werbeverbot :
     schuldnerAnsprache ⟨2026, 12, 25⟩ .besuchOhneAufforderung false 3 = some .verletzt ∧
     schuldnerAnsprache ⟨2026, 12, 25⟩ .besuchOhneAufforderung false 4 = some .stehtNichtEntgegen ∧
     schuldnerAnsprache ⟨2026, 12, 25⟩ .angebotOhneAufforderung true 0 = some .stehtNichtEntgegen ∧
+    buchfuehrung ⟨2026, 12, 25⟩ true ⟨true, true, true, true, true, true⟩ = some (.gilt .stehtNichtEntgegen) ∧
+    buchfuehrung ⟨2026, 12, 25⟩ true ⟨true, true, false, true, true, true⟩ = some (.gilt .verletzt) ∧
+    buchfuehrung ⟨2026, 12, 25⟩ false ⟨false, false, false, false, false, false⟩ = some .nichtGeregelt ∧
     buecherAufbewahrenBis ⟨2026, 12, 25⟩ 2020 = some ⟨2027, 12, 31⟩ := by decide
 
 /-- Keine neuen Berechtigungen. -/
@@ -658,14 +729,29 @@ theorem rauchfang_kehrgebiet :
     baumeisterZusatzarbeit ⟨2026, 12, 25⟩ .zwischen1957Und1973 .heizungUndLueftung false = some .ja ∧
     baumeisterZusatzarbeit ⟨2026, 12, 25⟩ .spaeter .heizungUndLueftung true = some .ausDieserStelleNicht := by decide
 
+/-- Die alte Rauchfangkehrerberechtigung einer juristischen Person ist erloschen; bei der Personengesellschaft geht das Erlöschen der Entziehung vor, und der Eintritt eines Kommanditisten schadet nicht. -/
+theorem rauchfang_erloschen_vor_entziehung :
+    juristischePersonBerechtigung ⟨2026, 12, 25⟩ true = some .erloschen ∧ juristischePersonBerechtigung ⟨2026, 12, 25⟩ false = some .ausDieserStelleNicht ∧
+    eintrittInAltgesellschaft ⟨2026, 12, 25⟩ true false false true = some .erloschen ∧
+    eintrittInAltgesellschaft ⟨2026, 12, 25⟩ true true false true = some .entziehen ∧
+    eintrittInAltgesellschaft ⟨2026, 12, 25⟩ true true false false = some .ausDieserStelleNicht ∧
+    eintrittInAltgesellschaft ⟨2026, 12, 25⟩ true true true true = some .ausDieserStelleNicht ∧
+    eintrittInAltgesellschaft ⟨2026, 12, 25⟩ false false false true = some .ausDieserStelleNicht ∧
+    neuerGesellschafterEntziehung ⟨2026, 12, 25⟩ true false true false = some .erloschen ∧
+    neuerGesellschafterEntziehung ⟨2026, 12, 25⟩ true true true false = some .entziehen ∧
+    neuerGesellschafterEntziehung ⟨2026, 12, 25⟩ true true true true = some .ausDieserStelleNicht ∧
+    neuerGesellschafterEntziehung ⟨2026, 12, 25⟩ true true false false = some .ausDieserStelleNicht ∧
+    neuerGesellschafterEntziehung ⟨2026, 12, 25⟩ false true true false = some .ausDieserStelleNicht := by decide
+
 /-! ## Grenzen und Einzelfälle -/
 
 /-- § 376 Z 3 bis 20a: jede Bedingung einzeln. -/
 theorem faelle_wandergewerbe_und_waffen :
-    (befristungWeg ⟨2026, 10, 30⟩ true).isSome = true ∧
-    (befristungWeg ⟨2026, 10, 29⟩ true).isSome = false ∧
-    befristungWeg ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
-    befristungWeg ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
+    (befristungWeg ⟨2026, 10, 30⟩ true true).isSome = true ∧
+    (befristungWeg ⟨2026, 10, 29⟩ true true).isSome = false ∧
+    befristungWeg ⟨2026, 12, 25⟩ true true = some (.gilt true) ∧
+    befristungWeg ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
+    befristungWeg ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
     urkundeMitfuehren ⟨2026, 12, 25⟩ true = some .trifft ∧
     urkundeMitfuehren ⟨2026, 12, 25⟩ false = some .ausDieserStelleNicht ∧
     sinngemaesseBestimmung ⟨2026, 12, 25⟩ .verzicht = some "§ 86" ∧
@@ -676,7 +762,8 @@ theorem faelle_wandergewerbe_und_waffen :
     viehschnittHygiene ⟨2026, 12, 25⟩ true false true true = some .verletzt ∧
     viehschnittHygiene ⟨2026, 12, 25⟩ true true false true = some .verletzt ∧
     viehschnittHygiene ⟨2026, 12, 25⟩ true true true false = some .verletzt ∧
-    paragraph183Abs2Anwendbar ⟨2026, 12, 25⟩ false true = some (.gilt true) ∧
+    paragraph183Abs2Anwendbar ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
+    paragraph183Abs2Anwendbar ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
     paragraph183Abs2Anwendbar ⟨2026, 12, 25⟩ true true = some (.gilt false) ∧
     paragraph183Abs2Anwendbar ⟨2026, 12, 25⟩ false false = some .nichtGeregelt ∧
     altvorschriftAufAndereFeuerwaffen ⟨2026, 12, 25⟩ true true false = some (.gilt true) ∧
@@ -709,8 +796,9 @@ theorem faelle_bau_altrechte :
     altplanerStrafeSchilling ⟨2026, 12, 25⟩ false false = some .nichtGeregelt ∧
     maurermeisterBefaehigung ⟨2026, 12, 25⟩ true = some (.gilt "Baumeistergewerbe, eingeschränkt auf Maurermeistertätigkeiten") ∧
     maurermeisterBefaehigung ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
-    altesZimmermeisterGesetz ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
-    altesZimmermeisterGesetz ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
+    altesMeistergesetz1893 ⟨2026, 12, 25⟩ true .maurermeister = some (.gilt "§ 3") ∧
+    altesMeistergesetz1893 ⟨2026, 12, 25⟩ true .zimmermeister = some (.gilt "§ 4") ∧
+    altesMeistergesetz1893 ⟨2026, 12, 25⟩ false .maurermeister = some .nichtGeregelt ∧
     zimmermeisterUnterLeitung ⟨2026, 12, 25⟩ .maurermeisterVor1973 = some .ja ∧
     zimmermeisterUnterLeitung ⟨2026, 12, 25⟩ .gewerbetreibenderNachZ23Abs2 = some .ja ∧
     zimmermeisterUnterLeitung ⟨2026, 12, 25⟩ .andere = some .ausDieserStelleNicht ∧
@@ -728,18 +816,13 @@ theorem faelle_bau_altrechte :
 
 /-- § 376 Z 28 bis 34c. -/
 theorem faelle_rauchfangkehrer_und_reisebuero :
-    kehrgebietHoechststrafe ⟨2026, 12, 25⟩ true = some (.gilt 2180) ∧
-    kehrgebietHoechststrafe ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
-    eintrittInAltgesellschaft ⟨2026, 12, 25⟩ true false = some .verletzt ∧
-    eintrittInAltgesellschaft ⟨2026, 12, 25⟩ true true = some .stehtNichtEntgegen ∧
-    eintrittInAltgesellschaft ⟨2026, 12, 25⟩ false false = some .stehtNichtEntgegen ∧
-    neuerGesellschafterEntziehung ⟨2026, 12, 25⟩ true false = some .trifft ∧
-    neuerGesellschafterEntziehung ⟨2026, 12, 25⟩ true true = some .ausDieserStelleNicht ∧
-    neuerGesellschafterEntziehung ⟨2026, 12, 25⟩ false false = some .ausDieserStelleNicht ∧
-    organmitgliedEntziehung ⟨2026, 12, 25⟩ true true true = some .ausDieserStelleNicht ∧
-    organmitgliedEntziehung ⟨2026, 12, 25⟩ true false true = some .trifft ∧
-    organmitgliedEntziehung ⟨2026, 12, 25⟩ true true false = some .trifft ∧
-    organmitgliedEntziehung ⟨2026, 12, 25⟩ false false false = some .ausDieserStelleNicht ∧
+    kehrgebietHoechststrafe ⟨2026, 12, 25⟩ true true = some (.gilt 2180) ∧
+    kehrgebietHoechststrafe ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
+    kehrgebietHoechststrafe ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
+    ausuebung104 ⟨2026, 12, 25⟩ true true true = some (.gilt true) ∧
+    ausuebung104 ⟨2026, 12, 25⟩ false true true = some .nichtGeregelt ∧
+    ausuebung104 ⟨2026, 12, 25⟩ true false true = some .nichtGeregelt ∧
+    ausuebung104 ⟨2026, 12, 25⟩ true true false = some .nichtGeregelt ∧
     giltAlsRauchfangkehrerAusuebung ⟨2026, 12, 25⟩ true true = some (.gilt true) ∧
     giltAlsRauchfangkehrerAusuebung ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
     giltAlsRauchfangkehrerAusuebung ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
@@ -779,11 +862,17 @@ theorem faelle_ausgleich_und_maerkte :
     alteZusatzbefugnis ⟨2026, 12, 25⟩ false false = some .ausDieserStelleNicht ∧
     alteZusatzbefugnis ⟨2026, 12, 25⟩ true false = some .ja ∧
     alteZusatzbefugnis ⟨2026, 12, 25⟩ false true = some .ja ∧
-    alteParagraphenAufrecht ⟨2026, 12, 25⟩ .nein = some (.gilt true) ∧
-    alteParagraphenAufrecht ⟨2026, 12, 25⟩ .ja = some (.gilt false) ∧
-    alteParagraphenAufrecht ⟨2026, 12, 25⟩ .offen = some .nichtGeregelt ∧
-    alteArbeitsvorschriftStrafe ⟨2026, 12, 25⟩ true = some (.gilt 2180) ∧
-    alteArbeitsvorschriftStrafe ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
+    alteParagraphenAufrecht ⟨2026, 12, 25⟩ .nein = some .giltWeiter ∧
+    alteParagraphenAufrecht ⟨2026, 12, 25⟩ .ja = some .giltNichtMehr ∧
+    alteParagraphenAufrecht ⟨2026, 12, 25⟩ .offen = some .offen ∧
+    alteArbeitsvorschriftStrafe ⟨2026, 12, 25⟩ true .nein = some (.bisEuro 2180) ∧
+    alteArbeitsvorschriftStrafe ⟨2026, 12, 25⟩ true .ja = some .ausDieserStelleNicht ∧
+    alteArbeitsvorschriftStrafe ⟨2026, 12, 25⟩ true .offen = some .offen ∧
+    alteArbeitsvorschriftStrafe ⟨2026, 12, 25⟩ false .nein = some .ausDieserStelleNicht ∧
+    aufMaerktenFeilhalten ⟨2026, 12, 25⟩ .bettfedern .nein = some .verletzt ∧ aufMaerktenFeilhalten ⟨2026, 12, 25⟩ .bettfedern .ja = some .stehtNichtEntgegen ∧
+    aufMaerktenFeilhalten ⟨2026, 12, 25⟩ .andere .nein = some .stehtNichtEntgegen ∧
+    raumdurchgasung ⟨2026, 12, 25⟩ .schwefelkohlenstoff .nein = some .verletzt ∧ raumdurchgasung ⟨2026, 12, 25⟩ .schwefelkohlenstoff .ja = some .stehtNichtEntgegen ∧
+    raumdurchgasung ⟨2026, 12, 25⟩ .anderer .nein = some .stehtNichtEntgegen ∧
     paragraph372Abs1Anwendbar ⟨2026, 12, 25⟩ true = some (.gilt false) ∧
     paragraph372Abs1Anwendbar ⟨2026, 12, 25⟩ false = some .nichtGeregelt := by decide
 

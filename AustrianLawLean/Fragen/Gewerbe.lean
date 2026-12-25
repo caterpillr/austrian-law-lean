@@ -43,6 +43,9 @@ import AustrianLawLean.GewO.Altanlagen376
 import AustrianLawLean.GewO.Altberechtigungen376
 import AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
 import AustrianLawLean.GewO.Neuregelungen376
+import AustrianLawLean.GewO.Meisterpruefung20
+import AustrianLawLean.GewO.Unfallbetrieb84b
+import AustrianLawLean.GewO.UnfallPflichten84d
 import AustrianLawLean.GewO.Versicherungsvermittlung137
 import AustrianLawLean.GewO.Zwangsmassnahmen360
 
@@ -510,36 +513,42 @@ theorem frage_inkassobuero_klage :
   decide
 
 open GewO.Altanlagen376 in
-/-- **Frage:** Braucht Ihre alte Werkstatt nachträglich eine Genehmigung als Betriebsanlage?
-    **Antwort:** Nein, wenn sie am 1. August 1974 schon stand, damals keine Genehmigung brauchte und erst die neue Gewerbeordnung eine verlangt hätte.
-    Die Behörde darf Ihnen trotzdem nachträglich Auflagen erteilen. Auch eine spätere Änderung kann eine Genehmigung brauchen. -/
+/-- **Frage:** Ihre Werkstatt stand am 1. August 1974 schon, brauchte damals keine Genehmigung, und erst die neue Gewerbeordnung würde eine verlangen: Brauchen Sie nachträglich eine?
+    **Antwort:** Nein. Die Behörde darf Ihnen trotzdem nachträglich Auflagen erteilen. Spätere Änderungen können eine Genehmigung brauchen. -/
 theorem frage_alte_werkstatt_genehmigung :
     altErrichteteAnlage ⟨2026, 12, 25⟩ true false true = some .ohneGenehmigungMit79und81 ∧
-    altErrichteteAnlage ⟨2026, 12, 25⟩ false false true = some .ausDieserStelleNicht ∧
-    altErrichteteAnlage ⟨2026, 12, 25⟩ true true true = some .ausDieserStelleNicht := by
+    GewO.Nachtraeglich79.auflagenVorzuschreiben ⟨2026, 12, 25⟩ .ja .nein true = some .ja ∧
+    GewO.Genehmigungspflicht74.aenderungNachAbs1 ⟨2026, 12, 25⟩ true .ja = some .ja := by
   decide
 
 open GewO.Neuregelungen376 in
-/-- **Frage:** Haben Sie Ihre Meisterprüfung vor 2020 bestanden: Dürfen Sie „Meister“ vor Ihren Namen setzen?
-    **Antwort:** Ja. Auch für Sie gilt das Recht, den Titel vor dem Namen zu führen und in amtliche Urkunden eintragen zu lassen. -/
+/-- **Frage:** Haben Sie eine Meisterprüfung in einem Gewerbe, das seither kein Handwerk mehr ist: Dürfen Sie „Meister“ vor Ihren Namen setzen?
+    **Antwort:** Ja. Das Gesetz nennt diesen Fall ausdrücklich. Sie dürfen den Titel vor dem Namen führen und in amtliche Urkunden eintragen lassen. -/
 theorem frage_meistertitel_alte_pruefung :
-    meisterRechte ⟨2026, 12, 25⟩ true false = some .ja := by
+    meisterRechte ⟨2026, 12, 25⟩ false true = some .ja ∧
+    GewO.Meisterpruefung20.meisterBezeichnung ⟨2026, 12, 25⟩ true = some .berechtigt := by
   decide
 
 open GewO.Altberechtigungen376 in
-/-- **Frage:** Dürfen Sie für Ihr Gewerbe einen neuen Pächter bestellen?
-    **Antwort:** Nein. Seit 1. August 2002 dürfen keine Pächter mehr neu bestellt werden. Eine damals schon laufende Pacht durfte weitergehen. -/
+/-- **Frage:** Dürfen Sie die Ausübung Ihrer Gewerbeberechtigung heute an einen neuen Pächter übertragen?
+    **Antwort:** Nein. Seit 1. August 2002 darf kein Pächter neu bestellt werden. Eine damals schon laufende Pacht läuft weiter. Gemeint ist nicht das Verpachten des Lokals: Wer dort selbst ein Gewerbe ausübt, braucht eine eigene
+    Anmeldung. -/
 theorem frage_neuer_paechter :
     neuerPaechter ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ = some .verletzt ∧
-    bestehendePacht ⟨2026, 12, 25⟩ true = some .bisherigeVorschriftenWeiter := by
+    bestehendePacht ⟨2026, 12, 25⟩ true = some .bisherigeVorschriftenWeiter ∧
+    GewO.Gewerbe.ausuebung .freiesGewerbe {} false false = .anmeldungFehlt := by
   decide
 
-open GewO.GefaehrlicheStoffeAnlage5 in
+open GewO.GefaehrlicheStoffeAnlage5 GewO.Unfallbetrieb84b GewO.UnfallPflichten84d in
 /-- **Frage:** Ab wie viel Flüssiggas gelten für Ihren Betrieb die Regeln gegen schwere Unfälle?
-    **Antwort:** Ab 50 Tonnen. Ab 200 Tonnen gelten zusätzlich die strengeren Pflichten. Lagern Sie auch andere gefährliche Stoffe, kann schon
-    weniger genügen, weil die Mengen zusammengerechnet werden. -/
+    **Antwort:** Ab 50 Tonnen. Ab 200 Tonnen brauchen Sie zusätzlich einen Sicherheitsbericht und einen internen Notfallplan. Lagern Sie auch andere gefährliche Stoffe, kann schon weniger Flüssiggas genügen. -/
 theorem frage_fluessiggas_schwelle :
-    schwellen ⟨2026, 12, 25⟩ (some .fluessiggasUndErdgas) [.p2] = some (some ⟨50000, 200000⟩) := by
+    schwellen ⟨2026, 12, 25⟩ (some .fluessiggasUndErdgas) [.p2] = some (some ⟨50000, 200000⟩) ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 49999 ⟨50000, 200000⟩ []).bind (klasse ⟨2026, 12, 25⟩)) = some .keine ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 50000 ⟨50000, 200000⟩ []).bind (klasse ⟨2026, 12, 25⟩)) = some .untere ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 200000 ⟨50000, 200000⟩ []).bind (klasse ⟨2026, 12, 25⟩)) = some .obere ∧
+    nurObere .bericht = true ∧ nurObere .notfallplan = true ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 40000 ⟨50000, 200000⟩ [⟨.physikalisch, 40000, ⟨50000, 200000⟩⟩, ⟨.physikalisch, 10000, ⟨50000, 200000⟩⟩]).bind (klasse ⟨2026, 12, 25⟩)) = some .untere := by
   decide
 
 open GewO.Anmeldung339 in

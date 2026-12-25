@@ -45,6 +45,7 @@ wirkt oder die Gewerbeordnung richtlinienkonform zu lesen ist, ist nicht gerechn
 ## Befunde
 
 * **Grenzwerte: ‚mindestens‘ erfasst den Schwellenwert selbst, ‚mehr als‘ erst darüber (`schwellen_grenzwerte`).**
+* **Anlagen nur für Forschung, Entwicklung oder Erprobung sind bei keiner Tätigkeit erfasst (`versuchsanlage_nie_erfasst`).**
 * **Mischanlagen: ab 10 Prozent tierischem Anteil 75 t/d, darunter 300 − 22,5·A t/d (`mischformel`).**
 
 ## Annahmen
@@ -59,14 +60,14 @@ wirkt oder die Gewerbeordnung richtlinienkonform zu lesen ist, ist nicht gerechn
 * Die Anlagen 4 (Schadstoffliste) und 6 (Kriterien) werden nur genannt.
 * @nicht-modelliert 10007517/anl3/z2/satz1: allgemeine Aussage, worauf sich die Schwellen beziehen.
 * @nicht-modelliert 10007517/anl3/t1: die Tabelle; ihre Zeilen stehen bei `schwelle` und den Funktionen für zusammengesetzte Schwellen.
-* @nicht-modelliert 10007517/anl3/t1/satz1: Beschreibung der chemischen Tätigkeiten (Eingabe `Chemie`).
+* @nicht-modelliert 10007517/anl3/t1/satz1: Beschreibung der chemischen Tätigkeiten; eingegeben wird nur, was `chemieErfasst` verlangt.
 * @nicht-modelliert 10007517/anl3/t1/satz2: Die Verpackung zählt nicht zum Endgewicht; die Menge ist Eingabe.
 * Die chemischen, physikalischen und technischen Beschreibungen der Tätigkeiten prüft das Modul nicht; die Tätigkeit ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlagen 3, 4, 6 GewO | `schwellen_grenzwerte`, `mischformel`, `forschung_zaehlt_nicht`, `chemie_nur_verfahrenstechnisch`
+-- Modultabelle: Anlagen 3, 4, 6 GewO | `schwellen_grenzwerte`, `mischformel`, `versuchsanlage_nie_erfasst`, `chemie_nur_verfahrenstechnisch`
 
 namespace AustrianLawLean.GewO.IndustrieanlagenAnlage3
 
@@ -197,55 +198,54 @@ def erreicht : Schwelle → Nat → Bool
   | .mindestens s, k => s ≤ k
   | .mehrAls s, k => s < k
 
-/-- Abfallbehandlungen außerhalb der Tätigkeiten 5.1, 5.3a und 5.3b: hier wird nach Z 2 nicht zusammengerechnet. -/
+/-- Abfallbehandlungen außerhalb der Tätigkeiten 5.1, 5.3a und 5.3b: hier wird nach Z 2 nicht zusammengerechnet. Die unterirdische Lagerung (5.6) stellt selbst auf die ‚Gesamtkapazität‘ ab und wird summiert. -/
 def keineZusammenrechnung : Taetigkeit → Bool
-  | .verbrennungNichtGefaehrlich52a | .verbrennungGefaehrlich52b | .unterirdischeLagerung56 => true
+  | .verbrennungNichtGefaehrlich52a | .verbrennungGefaehrlich52b => true
   | _ => false
 
 /-- Die maßgebliche Größe aus den Kapazitäten derselben Tätigkeit in einer Anlage. -/
 def massgeblich (t : Taetigkeit) (kapazitaeten : List Nat) : Nat :=
   if keineZusammenrechnung t then kapazitaeten.foldl max 0 else kapazitaeten.sum
 
+/-- **Anlage 3 Z 1:** Anlagen, die ausschließlich der Forschung, Entwicklung oder Erprobung dienen, zählen zu keiner der Tätigkeiten; alle Funktionen dieses Moduls laufen hierüber.
+    * @key 10007517/anl3/z1 -/
+def seitAnlage3 {α : Type} (tag : Datum) (ausschliesslichForschungEntwicklungErprobung : Bool) (versuchsanlage sonst : α) : Option α :=
+  seit fassungAnlage3 tag (if ausschliesslichForschungEntwicklungErprobung then versuchsanlage else sonst)
+
 /-- **Anlage 3 Z 1 und 2:** IPPC-Anlage, wenn die (zusammengerechneten) Kapazitäten die Schwelle erreichen; nicht, wenn die Anlage ausschließlich der Forschung, Entwicklung oder Erprobung dient.
-    * @key 10007517/anl3/z1
     * @key 10007517/anl3/z2/satz2
     * @key 10007517/anl3/z2/satz3 -/
 def ippcAnlage (tag : Datum) (t : Taetigkeit) (kapazitaeten : List Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
-  seit fassungAnlage3 tag (!ausschliesslichForschungEntwicklungErprobung && !kapazitaeten.isEmpty && erreicht (schwelle t) (massgeblich t kapazitaeten))
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (!kapazitaeten.isEmpty && erreicht (schwelle t) (massgeblich t kapazitaeten))
 
 /-- **Anlage 3 Z 2.3b:** Schmieden mit Hämmern über 50 kJ Schlagenergie je Hammer **und** Wärmeleistung über 20 MW.
     * @key 10007517/anl3/z2/satz4 -/
-def schmiedenErfasst (tag : Datum) (schlagenergieJeHammerKj waermeleistungKw : Nat) : Option Bool :=
-  seit fassungAnlage3 tag (50 < schlagenergieJeHammerKj && 20000 < waermeleistungKw)
+def schmiedenErfasst (tag : Datum) (schlagenergieJeHammerKj waermeleistungKw : Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (50 < schlagenergieJeHammerKj && 20000 < waermeleistungKw)
 
 /-- **Anlage 3 Z 2.5b1 und 2.5b2:** Nichteisenmetallgießereien und Schmelzanlagen: über 4 t/d Blei und Kadmium oder über 20 t/d sonstige Metalle. -/
-def nichteisenSchmelzeErfasst (tag : Datum) (bleiUndKadmiumKgProTag sonstigeKgProTag : Nat) : Option Bool :=
-  seit fassungAnlage3 tag (4000 < bleiUndKadmiumKgProTag || 20000 < sonstigeKgProTag)
+def nichteisenSchmelzeErfasst (tag : Datum) (bleiUndKadmiumKgProTag sonstigeKgProTag : Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (4000 < bleiUndKadmiumKgProTag || 20000 < sonstigeKgProTag)
 
 /-- **Anlage 3 Z 3.1a:** Zementklinker: über 500 t/d in Drehrohröfen oder über 50 t/d in anderen Öfen. -/
-def zementklinkerErfasst (tag : Datum) (drehrohrofen : Bool) (kgProTag : Nat) : Option Bool :=
-  seit fassungAnlage3 tag (if drehrohrofen then 500000 < kgProTag else 50000 < kgProTag)
+def zementklinkerErfasst (tag : Datum) (drehrohrofen : Bool) (kgProTag : Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (if drehrohrofen then 500000 < kgProTag else 50000 < kgProTag)
 
 /-- **Anlage 3 Z 3.5:** Keramik brennen: über 75 t/d **und** Ofenkapazität über 4 m³ **und** Besatzdichte über 300 kg/m³ je Ofen (Wortlaut der GewO). -/
-def keramikErfasst (tag : Datum) (kgProTag ofenLiter besatzdichteKgProM3 : Nat) : Option Bool :=
-  seit fassungAnlage3 tag (75000 < kgProTag && 4000 < ofenLiter && 300 < besatzdichteKgProM3)
+def keramikErfasst (tag : Datum) (kgProTag ofenLiter besatzdichteKgProM3 : Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (75000 < kgProTag && 4000 < ofenLiter && 300 < besatzdichteKgProM3)
 
-/-- Die Gruppe 4 (Chemie) kennt keine Schwelle. -/
-inductive Chemie where
-  | organisch41a | organischFein41b | polymere41c | biotreibstoffe41d
-  | anorganisch42a | anorganischFein42b | duengemittel43 | pflanzenschutzBiozide44 | arzneimittel45 | explosivstoffe46
-
-/-- **Anlage 3 Gruppe 4 mit Fußnote 1:** erfasst sind die Herstellungen in verfahrenstechnischen Anlagen, nicht Anlagen zur ausschließlichen Formulierung oder Mischung. -/
-def chemieErfasst (tag : Datum) (_art : Chemie) (verfahrenstechnischeAnlage nurFormulierungOderMischung ausschliesslichForschung : Bool) : Option Bool :=
-  seit fassungAnlage3 tag (verfahrenstechnischeAnlage && !nurFormulierungOderMischung && !ausschliesslichForschung)
+/-- **Anlage 3 Gruppe 4 mit Fußnote 1:** Die Gruppe 4 (Chemie) kennt keine Schwelle; erfasst sind die Herstellungen in verfahrenstechnischen Anlagen, nicht Anlagen zur ausschließlichen Formulierung oder Mischung. -/
+def chemieErfasst (tag : Datum) (verfahrenstechnischeAnlage nurFormulierungOderMischung ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (verfahrenstechnischeAnlage && !nurFormulierungOderMischung)
 
 /-- **Anlage 3 Z 5.4:** Deponien (ohne Bodenaushub- und Inertabfalldeponien): Aufnahme über 10 t/d oder Gesamtkapazität über 25 000 t. -/
-def deponieErfasst (tag : Datum) (bodenaushubOderInertabfall : Bool) (aufnahmeKgProTag gesamtTonnen : Nat) : Option Bool :=
-  seit fassungAnlage3 tag (!bodenaushubOderInertabfall && (10000 < aufnahmeKgProTag || 25000 < gesamtTonnen))
+def deponieErfasst (tag : Datum) (bodenaushubOderInertabfall : Bool) (aufnahmeKgProTag gesamtTonnen : Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (!bodenaushubOderInertabfall && (10000 < aufnahmeKgProTag || 25000 < gesamtTonnen))
 
 /-- **Anlage 3 Z 5.5:** Zwischenlagerung gefährlicher Abfälle, die nicht unter Z 5.4 fallen, mit mehr als 50 t; nicht die Lagerung bis zur Sammlung am Entstehungsort. -/
-def zwischenlagerErfasst (tag : Datum) (faelltUnterZ54 lagerungBisZurSammlungAmEntstehungsort : Bool) (gesamtKg : Nat) : Option Bool :=
-  seit fassungAnlage3 tag (!faelltUnterZ54 && !lagerungBisZurSammlungAmEntstehungsort && 50000 < gesamtKg)
+def zwischenlagerErfasst (tag : Datum) (faelltUnterZ54 lagerungBisZurSammlungAmEntstehungsort : Bool) (gesamtKg : Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (!faelltUnterZ54 && !lagerungBisZurSammlungAmEntstehungsort && 50000 < gesamtKg)
 
 /-- **Anlage 3 Z 6.6 mit Fußnote 4:** Organisches Lösungsmittel: flüchtige organische Verbindung mit Dampfdruck von mindestens 0,01 kPa bei 293,15 K (in Pascal ≥ 10).
     * @key 10007517/anl3/t1/satz4 -/
@@ -253,12 +253,12 @@ def organischesLoesungsmittel (fluechtigeOrganischeVerbindung : Bool) (dampfdruc
   fluechtigeOrganischeVerbindung && 10 ≤ dampfdruckPascal
 
 /-- **Anlage 3 Z 6.6:** Verbrauchskapazität an organischen Lösungsmitteln über 150 kg/h oder über 200 t/a. -/
-def loesungsmittelOberflaecheErfasst (tag : Datum) (kgProStunde tonnenProJahr : Nat) : Option Bool :=
-  seit fassungAnlage3 tag (150 < kgProStunde || 200 < tonnenProJahr)
+def loesungsmittelOberflaecheErfasst (tag : Datum) (kgProStunde tonnenProJahr : Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (150 < kgProStunde || 200 < tonnenProJahr)
 
 /-- **Anlage 3 Z 6.9:** Holzkonservierung mit Chemikalien über 75 m³/d, sofern nicht ausschließlich Bläueschutz. -/
-def holzschutzErfasst (tag : Datum) (ausschliesslichBlaeueschutz : Bool) (m3ProTag : Nat) : Option Bool :=
-  seit fassungAnlage3 tag (!ausschliesslichBlaeueschutz && 75 < m3ProTag)
+def holzschutzErfasst (tag : Datum) (ausschliesslichBlaeueschutz : Bool) (m3ProTag : Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (!ausschliesslichBlaeueschutz && 75 < m3ProTag)
 
 /-- Die pflanzlichen Anlagen der Z 6.4b2: die übrigen in t/d, Brauereien in Hektolitern. -/
 inductive Pflanzlich where
@@ -267,8 +267,8 @@ inductive Pflanzlich where
 
 /-- **Anlage 3 Z 6.4b2 mit Fußnote 3:** über 300 t/d bzw. 3 000 hl/d Bier; bei höchstens 90 aufeinander folgenden Betriebstagen im Jahr gilt 600 t/d (für Bier in Hektolitern offen).
     * @key 10007517/anl3/t1/satz3 -/
-def pflanzlicheAnlageErfasst (tag : Datum) (p : Pflanzlich) (hoechstensNeunzigTageInFolge : Bool) : Option Wertung :=
-  seit fassungAnlage3 tag (match p with
+def pflanzlicheAnlageErfasst (tag : Datum) (p : Pflanzlich) (hoechstensNeunzigTageInFolge ausschliesslichForschungEntwicklungErprobung : Bool) : Option Wertung :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung .nein (match p with
     | .sonstige k => .ofBool (decide (if hoechstensNeunzigTageInFolge then 600000 < k else 300000 < k))
     | .brauerei h => if hoechstensNeunzigTageInFolge then .offen else .ofBool (3000 < h))
 
@@ -277,8 +277,8 @@ def mischSchwelleKgProTag (anteilBasispunkte : Nat) : Nat :=
   if 1000 ≤ anteilBasispunkte then 75000 else 300000 - 225 * anteilBasispunkte
 
 /-- **Anlage 3 Z 6.4b3:** Die Mischanlage ist erfasst, wenn die Kapazität die Schwelle überschreitet. -/
-def mischAnlageErfasst (tag : Datum) (anteilBasispunkte kgProTag : Nat) : Option Bool :=
-  seit fassungAnlage3 tag (mischSchwelleKgProTag anteilBasispunkte < kgProTag)
+def mischAnlageErfasst (tag : Datum) (anteilBasispunkte kgProTag : Nat) (ausschliesslichForschungEntwicklungErprobung : Bool) : Option Bool :=
+  seitAnlage3 tag ausschliesslichForschungEntwicklungErprobung false (mischSchwelleKgProTag anteilBasispunkte < kgProTag)
 
 /-! ## Sätze -/
 
@@ -297,44 +297,54 @@ theorem schwellen_grenzwerte :
 
 /-- Die Tätigkeiten mit zwei Größen, Grenzwerte von beiden Seiten. -/
 theorem einzelne_taetigkeiten :
-    schmiedenErfasst ⟨2026, 12, 25⟩ 51 20001 = some true ∧ schmiedenErfasst ⟨2026, 12, 25⟩ 50 20001 = some false ∧
-    schmiedenErfasst ⟨2026, 12, 25⟩ 51 20000 = some false ∧
-    nichteisenSchmelzeErfasst ⟨2026, 12, 25⟩ 4000 20000 = some false ∧ nichteisenSchmelzeErfasst ⟨2026, 12, 25⟩ 4001 0 = some true ∧
-    nichteisenSchmelzeErfasst ⟨2026, 12, 25⟩ 0 20001 = some true ∧
-    zementklinkerErfasst ⟨2026, 12, 25⟩ true 500000 = some false ∧ zementklinkerErfasst ⟨2026, 12, 25⟩ false 50001 = some true ∧
-    keramikErfasst ⟨2026, 12, 25⟩ 75001 4001 301 = some true ∧ keramikErfasst ⟨2026, 12, 25⟩ 75001 4000 301 = some false ∧
-    keramikErfasst ⟨2026, 12, 25⟩ 75000 4001 301 = some false ∧ keramikErfasst ⟨2026, 12, 25⟩ 75001 4001 300 = some false := by decide
+    schmiedenErfasst ⟨2026, 12, 25⟩ 51 20001 false = some true ∧ schmiedenErfasst ⟨2026, 12, 25⟩ 50 20001 false = some false ∧
+    schmiedenErfasst ⟨2026, 12, 25⟩ 51 20000 false = some false ∧
+    nichteisenSchmelzeErfasst ⟨2026, 12, 25⟩ 4000 20000 false = some false ∧ nichteisenSchmelzeErfasst ⟨2026, 12, 25⟩ 4001 0 false = some true ∧
+    nichteisenSchmelzeErfasst ⟨2026, 12, 25⟩ 0 20001 false = some true ∧
+    zementklinkerErfasst ⟨2026, 12, 25⟩ true 500000 false = some false ∧ zementklinkerErfasst ⟨2026, 12, 25⟩ false 50001 false = some true ∧
+    keramikErfasst ⟨2026, 12, 25⟩ 75001 4001 301 false = some true ∧ keramikErfasst ⟨2026, 12, 25⟩ 75001 4000 301 false = some false ∧
+    keramikErfasst ⟨2026, 12, 25⟩ 75000 4001 301 false = some false ∧ keramikErfasst ⟨2026, 12, 25⟩ 75001 4001 300 false = some false := by decide
 
 /-- Abfall, Lösungsmittel, Holzschutz, pflanzliche Anlagen: Grenzwerte von beiden Seiten. -/
 theorem abfall_loesungsmittel_holz :
-    deponieErfasst ⟨2026, 12, 25⟩ false 10000 25000 = some false ∧ deponieErfasst ⟨2026, 12, 25⟩ false 10001 0 = some true ∧
-    deponieErfasst ⟨2026, 12, 25⟩ false 0 25001 = some true ∧ deponieErfasst ⟨2026, 12, 25⟩ true 20000 30000 = some false ∧
-    zwischenlagerErfasst ⟨2026, 12, 25⟩ false false 50001 = some true ∧ zwischenlagerErfasst ⟨2026, 12, 25⟩ false false 50000 = some false ∧
-    zwischenlagerErfasst ⟨2026, 12, 25⟩ true false 60000 = some false ∧ zwischenlagerErfasst ⟨2026, 12, 25⟩ false true 60000 = some false ∧
-    loesungsmittelOberflaecheErfasst ⟨2026, 12, 25⟩ 150 200 = some false ∧ loesungsmittelOberflaecheErfasst ⟨2026, 12, 25⟩ 151 0 = some true ∧
-    loesungsmittelOberflaecheErfasst ⟨2026, 12, 25⟩ 0 201 = some true ∧ organischesLoesungsmittel true 10 = true ∧ organischesLoesungsmittel true 9 = false ∧
-    holzschutzErfasst ⟨2026, 12, 25⟩ false 76 = some true ∧ holzschutzErfasst ⟨2026, 12, 25⟩ true 76 = some false ∧
-    holzschutzErfasst ⟨2026, 12, 25⟩ false 75 = some false ∧
-    pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.sonstige 300000) false = some .nein ∧ pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.sonstige 300001) false = some .ja ∧
-    pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.sonstige 600000) true = some .nein ∧ pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.sonstige 600001) true = some .ja ∧
-    pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.brauerei 3000) false = some .nein ∧ pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.brauerei 3001) false = some .ja ∧
-    pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.brauerei 9000) true = some .offen := by decide
+    deponieErfasst ⟨2026, 12, 25⟩ false 10000 25000 false = some false ∧ deponieErfasst ⟨2026, 12, 25⟩ false 10001 0 false = some true ∧
+    deponieErfasst ⟨2026, 12, 25⟩ false 0 25001 false = some true ∧ deponieErfasst ⟨2026, 12, 25⟩ true 20000 30000 false = some false ∧
+    zwischenlagerErfasst ⟨2026, 12, 25⟩ false false 50001 false = some true ∧ zwischenlagerErfasst ⟨2026, 12, 25⟩ false false 50000 false = some false ∧
+    zwischenlagerErfasst ⟨2026, 12, 25⟩ true false 60000 false = some false ∧ zwischenlagerErfasst ⟨2026, 12, 25⟩ false true 60000 false = some false ∧
+    loesungsmittelOberflaecheErfasst ⟨2026, 12, 25⟩ 150 200 false = some false ∧ loesungsmittelOberflaecheErfasst ⟨2026, 12, 25⟩ 151 0 false = some true ∧
+    loesungsmittelOberflaecheErfasst ⟨2026, 12, 25⟩ 0 201 false = some true ∧ organischesLoesungsmittel true 10 = true ∧ organischesLoesungsmittel true 9 = false ∧
+    holzschutzErfasst ⟨2026, 12, 25⟩ false 76 false = some true ∧ holzschutzErfasst ⟨2026, 12, 25⟩ true 76 false = some false ∧
+    holzschutzErfasst ⟨2026, 12, 25⟩ false 75 false = some false ∧
+    pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.sonstige 300000) false false = some .nein ∧ pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.sonstige 300001) false false = some .ja ∧
+    pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.sonstige 600000) true false = some .nein ∧ pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.sonstige 600001) true false = some .ja ∧
+    pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.brauerei 3000) false false = some .nein ∧ pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.brauerei 3001) false false = some .ja ∧
+    pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.brauerei 9000) true false = some .offen := by decide
 
 /-- Die Mischformel: ab 10 Prozent 75 t/d, darunter linear. -/
 theorem mischformel :
     mischSchwelleKgProTag 1000 = 75000 ∧ mischSchwelleKgProTag 999 = 75225 ∧ mischSchwelleKgProTag 0 = 300000 ∧ mischSchwelleKgProTag 10000 = 75000 ∧
-    mischAnlageErfasst ⟨2026, 12, 25⟩ 500 187500 = some false ∧ mischAnlageErfasst ⟨2026, 12, 25⟩ 500 187501 = some true := by decide
+    mischAnlageErfasst ⟨2026, 12, 25⟩ 500 187500 false = some false ∧ mischAnlageErfasst ⟨2026, 12, 25⟩ 500 187501 false = some true := by decide
 
 /-- Forschung zählt nicht, unabhängig von der Größe. -/
 theorem forschung_zaehlt_nicht (t : Taetigkeit) (k : List Nat) :
     ippcAnlage ⟨2026, 12, 25⟩ t k true = some false := by
-  simp [ippcAnlage, seit, fassungAnlage3, Datum.le]
+  simp [ippcAnlage, seitAnlage3, seit, fassungAnlage3, Datum.le]
+
+/-- Eine ausschließlich der Forschung, Entwicklung oder Erprobung dienende Anlage ist bei keiner Tätigkeit erfasst, auch wenn alle Größen reichen. -/
+theorem versuchsanlage_nie_erfasst :
+    ippcAnlage ⟨2026, 12, 25⟩ .verbrennung11 [999999] true = some false ∧
+    schmiedenErfasst ⟨2026, 12, 25⟩ 51 20001 true = some false ∧ nichteisenSchmelzeErfasst ⟨2026, 12, 25⟩ 4001 0 true = some false ∧
+    zementklinkerErfasst ⟨2026, 12, 25⟩ true 500001 true = some false ∧ keramikErfasst ⟨2026, 12, 25⟩ 75001 4001 301 true = some false ∧
+    chemieErfasst ⟨2026, 12, 25⟩ true false true = some false ∧ deponieErfasst ⟨2026, 12, 25⟩ false 10001 0 true = some false ∧
+    zwischenlagerErfasst ⟨2026, 12, 25⟩ false false 50001 true = some false ∧ loesungsmittelOberflaecheErfasst ⟨2026, 12, 25⟩ 151 0 true = some false ∧
+    holzschutzErfasst ⟨2026, 12, 25⟩ false 76 true = some false ∧ pflanzlicheAnlageErfasst ⟨2026, 12, 25⟩ (.sonstige 300001) false true = some .nein ∧
+    mischAnlageErfasst ⟨2026, 12, 25⟩ 500 187501 true = some false := by decide
 
 /-- Chemie nur in verfahrenstechnischen Anlagen und nicht bei bloßem Mischen. -/
-theorem chemie_nur_verfahrenstechnisch (a : Chemie) :
-    chemieErfasst ⟨2026, 12, 25⟩ a true false false = some true ∧ chemieErfasst ⟨2026, 12, 25⟩ a false false false = some false ∧
-    chemieErfasst ⟨2026, 12, 25⟩ a true true false = some false ∧ chemieErfasst ⟨2026, 12, 25⟩ a true false true = some false := by
-  cases a <;> decide
+theorem chemie_nur_verfahrenstechnisch :
+    chemieErfasst ⟨2026, 12, 25⟩ true false false = some true ∧ chemieErfasst ⟨2026, 12, 25⟩ false false false = some false ∧
+    chemieErfasst ⟨2026, 12, 25⟩ true true false = some false ∧ chemieErfasst ⟨2026, 12, 25⟩ true false true = some false := by
+  decide
 
 /-! ## Grenzen und Einzelfälle -/
 
@@ -382,14 +392,16 @@ theorem schwellentabelle_unten :
 
 /-- Ohne Zusammenrechnung zählt die größte Kapazität; Zementklinker je nach Ofen. -/
 theorem zusammenrechnung_und_zementklinker :
-    (zementklinkerErfasst ⟨2013, 7, 12⟩ true 500001).isSome = true ∧
-    (zementklinkerErfasst ⟨2013, 7, 11⟩ true 500001).isSome = false ∧
+    (zementklinkerErfasst ⟨2013, 7, 12⟩ true 500001 false).isSome = true ∧
+    (zementklinkerErfasst ⟨2013, 7, 11⟩ true 500001 false).isSome = false ∧
     massgeblich .verbrennungNichtGefaehrlich52a [1000, 2000] = 2000 ∧
     massgeblich .verbrennungNichtGefaehrlich52a [] = 0 ∧
+    massgeblich .unterirdischeLagerung56 [30000, 30000] = 60000 ∧
+    ippcAnlage ⟨2026, 12, 25⟩ .unterirdischeLagerung56 [30000, 30000] false = some true ∧
     massgeblich .papier61b [1000, 2000] = 3000 ∧
-    zementklinkerErfasst ⟨2026, 12, 25⟩ true 500000 = some false ∧
-    zementklinkerErfasst ⟨2026, 12, 25⟩ true 500001 = some true ∧
-    zementklinkerErfasst ⟨2026, 12, 25⟩ false 50000 = some false ∧
-    zementklinkerErfasst ⟨2026, 12, 25⟩ false 50001 = some true := by decide
+    zementklinkerErfasst ⟨2026, 12, 25⟩ true 500000 false = some false ∧
+    zementklinkerErfasst ⟨2026, 12, 25⟩ true 500001 false = some true ∧
+    zementklinkerErfasst ⟨2026, 12, 25⟩ false 50000 false = some false ∧
+    zementklinkerErfasst ⟨2026, 12, 25⟩ false 50001 false = some true := by decide
 
 end AustrianLawLean.GewO.IndustrieanlagenAnlage3

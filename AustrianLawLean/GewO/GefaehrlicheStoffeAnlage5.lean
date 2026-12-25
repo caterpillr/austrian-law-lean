@@ -32,6 +32,7 @@ Abfrage ‚GewO 1994 Anl5‘ (VwGH, nur Rechtssätze): 0 Treffer. Entscheidungst
 ## Befunde
 
 * **Ein namentlich genannter Stoff hat die Schwellen aus Teil 2, nicht die seiner Kategorie (`teil2_geht_vor`).**
+* **In der Additionsregel zählt ein Stoff je Gruppe mit der niedrigsten Schwelle dieser Gruppe (`schwellen_je_gruppe_der_addition`).**
 * **Die Additionsregel wird je Gruppe (Gesundheit, physikalisch, Umwelt) getrennt angewandt; Teilmengen unter den Einzelschwellen können zusammen reichen (`addition_je_gruppe`).**
 
 ## Annahmen
@@ -46,7 +47,7 @@ Abfrage ‚GewO 1994 Anl5‘ (VwGH, nur Rechtssätze): 0 Treffer. Entscheidungst
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Anlage 5 GewO | `teil2_geht_vor`, `addition_je_gruppe`, `niedrigste_schwelle`, `zwei_prozent`
+-- Modultabelle: Anlage 5 GewO | `teil2_geht_vor`, `addition_je_gruppe`, `schwellen_je_gruppe_der_addition`, `niedrigste_schwelle`, `zwei_prozent`
 
 namespace AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
 
@@ -207,6 +208,20 @@ def additionErreicht (posten : List Posten) (welcheSchwelle : Schwellen → Nat)
   [Gruppe.gesundheit, .physikalisch, .umwelt].any (fun g =>
     summeErreichtEins ((posten.filter (fun p => p.gruppe == g)).map (fun p => (p.mengeKg, welcheSchwelle p.schwellen))))
 
+/-- Die Schwellen eines Stoffs in einer Gruppe der Additionsregel; `none`, wenn keine seiner Einstufungen in die Gruppe fällt. -/
+def schwellenDerGruppe (stoff : Option Stoff) (kategorien : List Kategorie) (g : Gruppe) : Option Schwellen :=
+  let ks := kategorien.filter (fun k => gruppeDer k == some g)
+  if ks.isEmpty then none else match stoff with
+    | some s => some (if anmerkung21 s then (ks.filter (fun k => k == .p5a || k == .p5b)).foldl (fun acc k => niedriger acc (teil1 k)) (teil2 s) else teil2 s)
+    | none => niedrigsteDerKategorien ks
+
+/-- **Anlage 5 Anmerkung 6 Satz 2:** Für die Additionsregel zählt ein Stoff in jeder Gruppe, unter die eine seiner Einstufungen fällt, mit der niedrigsten Mengenschwelle dieser Gruppe (lit a, b, c), nicht mit der niedrigsten
+    über alle Einstufungen. Ein namentlich genannter Stoff behält die Schwellen aus Teil 2 (bei den Stoffen der Anmerkung 21 in der Gruppe der physikalischen Gefahren die niedrigere gegenüber P5a und P5b). Die
+    Einstufung ist Eingabe. -/
+def postenDesStoffs (tag : Datum) (mengeKg : Nat) (stoff : Option Stoff) (kategorien : List Kategorie) : Option (List Posten) :=
+  seit fassungAnlage5 tag ([Gruppe.gesundheit, .physikalisch, .umwelt].filterMap (fun g =>
+    (schwellenDerGruppe stoff kategorien g).map (fun s => ⟨g, mengeKg, s⟩)))
+
 /-- **§ 84b mit Anlage 5:** die Mengenlage eines Betriebs für einen maßgeblichen Stoff, mit den Ergebnissen der Additionsregel. -/
 def mengenlage (tag : Datum) (mengeKg : Nat) (s : Schwellen) (posten : List Posten) : Option Mengenlage :=
   seit fassungAnlage5 tag ⟨mengeKg, s.unten, s.oben, additionErreicht posten (·.unten), additionErreicht posten (·.oben)⟩
@@ -242,6 +257,17 @@ theorem addition_je_gruppe :
 /-- Die 2-Prozent-Regel greift nur bis genau 2 % und nur an ungefährlichem Ort. -/
 theorem zwei_prozent :
     zaehltMit heute 200 10000 true = some false ∧ zaehltMit heute 201 10000 true = some true ∧ zaehltMit heute 200 10000 false = some true := by decide
+
+/-- Die Additionsregel nimmt je Gruppe die niedrigste Schwelle der Gruppe, nicht die niedrigste insgesamt: H2 zählt bei der Gesundheit mit 50 t, P2 bei den physikalischen Gefahren mit 10 t, E1 bei der Umwelt mit 100 t. -/
+theorem schwellen_je_gruppe_der_addition :
+    (postenDesStoffs heute 40000 none [.h2, .p2, .e1]).map (·.map (fun p => (p.gruppe, p.schwellen))) =
+      some [(.gesundheit, ⟨50000, 200000⟩), (.physikalisch, ⟨10000, 50000⟩), (.umwelt, ⟨100000, 200000⟩)] ∧
+    (postenDesStoffs heute 40000 none [.h2, .p2]).map (additionErreicht · (·.unten)) = some true ∧
+    (postenDesStoffs heute 9000 none [.h2, .p2]).map (additionErreicht · (·.unten)) = some false ∧
+    (postenDesStoffs heute 1000 (some .propylamin) [.p5a]).map (·.map (·.schwellen)) = some [⟨10000, 50000⟩] ∧
+    (postenDesStoffs heute 1000 (some .propylamin) [.h2]).map (·.map (·.schwellen)) = some [⟨500000, 2000000⟩] ∧
+    (postenDesStoffs heute 1000 none [.o1]).map List.length = some 0 ∧
+    (postenDesStoffs ⟨2015, 12, 28⟩ 1000 none [.p2]).isSome = false := by decide
 
 /-! ## Grenzen und Einzelfälle -/
 

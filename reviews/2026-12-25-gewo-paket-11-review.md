@@ -195,3 +195,35 @@ Nicht gemacht.
 ## Ergebnis
 
 Klasse 1: 9 · Klasse 2: 10 · Klasse 3: 3 · Klasse 4: 4. Urteil: **nicht reif**. Die einzelnen Korrekturen sind klein, aber neun davon ändern Rechtsergebnisse.
+
+## Erledigung
+
+Alle 26 Befunde am Normtext geprüft; alle tragen. Zu jedem:
+
+1. `seitAnlage3` hält die Ausnahme für Forschung, Entwicklung und Erprobung an einer Stelle; alle Sonderfunktionen nehmen die Eingabe (Satz `versuchsanlage_nie_erfasst`).
+2. `schuldnerAnsprache`: ‚nachweislich bekannt‘ gilt für Antrag und Gläubigerzahl.
+3. `eintrittInAltgesellschaft` verlangt die persönliche Haftung; Ergebnis `Rauchfangfolge`.
+4. `altstoffVeraeussern`, `kehrgebietHoechststrafe`, `wanderHoechststrafe` nehmen die Altberechtigung; ohne sie ‚nicht geregelt‘.
+5. `formenNachErklaerung` nimmt die Ausgangslage; bei nur einer bestimmten Form ‚nicht geregelt‘.
+6. `tippgeberDarf` nimmt als Wertung, ob die Handlung dem Vermittler vorbehalten ist.
+7. `alteArbeitsvorschriftStrafe` nimmt die Neuregelung als Wertung (`Strafstand`).
+8. `altschaedlingsvorschrift` wendet den Vorbehalt an; ebenso `gewerbepolizeiVerordnung`.
+9. `alteLegitimationGilt`, `paragraph183Abs2Anwendbar`, `auflassungsRecht`, `altvertragsRecht` sagen für den Rest ‚aus dieser Stelle nicht‘ bzw. ‚nicht geregelt‘.
+10. Erlöschen wird gerechnet (`altgesellschaftErloschen`, `juristischePersonBerechtigung`) und geht der Entziehung vor; `organmitgliedEntziehung` ist gestrichen, Abs 4 Satz 1 ausgewiesen.
+11. `ausuebung104` rechnet Abs 8 Satz 2.
+12. `altesMeistergesetz1893` rechnet die Weiteranwendung der §§ 3 und 4; der Inhalt steht nicht im RIS und ist ausgewiesen. `altesZimmermeisterGesetz` ist darin aufgegangen.
+13. `buchfuehrung` mit den Angaben des Abs 2.
+14. `paragraph18Abs1Z7` ergibt ‚anwendbar‘ oder ‚nicht anwendbar‘.
+15. Eigene Ergebnistypen für `altverordnungGilt`, `alterFreierWortlaut` und `vermittlungsregelnFuerNebengewerbe`; `alteParagraphenAufrecht` mit ‚offen‘.
+16. `reiseleistungMitAlteintrag` und `alteintragInGisaUebernehmen` mit `Reisebuero126.beginnReiseleistung`.
+17. `altverfahren2000` (Abs 8) und `alteVerordnungGiltAls` (Abs 10, 80, 81).
+18. `schwellenDerGruppe` und `postenDesStoffs` liefern die niedrigste Schwelle je Gruppe.
+19. Die Gesamtkapazität der Z 5.6 wird summiert.
+20. Die toten Parameter `_art` sind weg, samt `Verfahrensart` und `Chemie`.
+21. Die Funktionen nehmen die Voraussetzung der Stelle als Eingabe. Unverändert bleiben `viehschneiderNeueBerechtigung` und `ausgleichsvermittlerNeu`: ‚Neue Berechtigungen dürfen nicht mehr begründet werden‘ hat keine Voraussetzung.
+22. bis 25. Die vier Fragen sind neu gefasst; die Sätze beweisen Zusammenrechnung, Auflagen, Änderung, die eigene Anmeldung und das Recht zur Bezeichnung.
+26. Der Kommentar zu `hilfstaetigkeitWeiter` nennt Baumeister und Baugewerbetreibende.
+
+Mutation der geänderten und neuen Definitionen: 279 gültig, 273 getötet, 6 überlebt (nur vertauschte Argumente), siehe Paketbericht.
+
+Offen: Kein Gate, kein Vollbau. Der Inhalt der §§ 3 und 4 RGBl. Nr. 193/1893 ist nicht gelesen. Ob eine alte Personengesellschaft nach fünf Jahren nur natürliche Komplementäre hatte, ist Eingabe.

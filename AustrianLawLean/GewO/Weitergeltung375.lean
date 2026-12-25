@@ -88,6 +88,7 @@ namespace AustrianLawLean.GewO.Weitergeltung375
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.GewO (Aussage)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.GewO.Holzbau149 (Befugnis)
 
@@ -114,16 +115,19 @@ def Geltung.aus : Wertung → Geltung
 def altvorschrift (tag : Datum) (durchNeueVerordnungGeregelt durchDiesesGesetzGeregelt : Wertung) : Option Geltung :=
   seit fassung375 tag (.aus (Wertung.und durchNeueVerordnungGeregelt.nicht durchDiesesGesetzGeregelt.nicht))
 
-/-- **§ 375 Abs 1 Z 69:** Von den weiter geltenden gewerbepolizeilichen Verordnungen sind jene über die gewerbsmäßige Personenbeförderung im Gelegenheitsverkehr ausgenommen.
+/-- **§ 375 Abs 1 Z 69:** Von den weiter geltenden gewerbepolizeilichen Verordnungen sind jene über die gewerbsmäßige Personenbeförderung im Gelegenheitsverkehr ausgenommen. Die Ziffer hält sie nicht weiter; ob sie aus
+    einer anderen Regel weiter gelten, sagt sie nicht.
     * @key 10007517/p375/abs1/z69 -/
-def gewerbepolizeiVerordnung (tag : Datum) (personenbefoerderungMitKraftfahrzeugenImGelegenheitsverkehr : Bool) (neuGeregelt vomGesetzGeregelt : Wertung) : Option Geltung :=
-  seit fassung375 tag (if personenbefoerderungMitKraftfahrzeugenImGelegenheitsverkehr then .giltNichtMehr
-    else .aus (Wertung.und neuGeregelt.nicht vomGesetzGeregelt.nicht))
+def gewerbepolizeiVerordnung (tag : Datum) (personenbefoerderungMitKraftfahrzeugenImGelegenheitsverkehr : Bool) (neuGeregelt vomGesetzGeregelt : Wertung) : Option (Aussage Geltung) :=
+  seit fassung375 tag (if personenbefoerderungMitKraftfahrzeugenImGelegenheitsverkehr then .nichtGeregelt
+    else .gilt (.aus (Wertung.und neuGeregelt.nicht vomGesetzGeregelt.nicht)))
 
-/-- **§ 375 Abs 1 Schlussteil (vor Z 40):** Die Vorschriften der Z 40 bis 44 gelten nur, soweit sie sich auf die gewerbsmäßige Schädlingsbekämpfung beziehen und keine Arbeitnehmerschutzvorschriften sind.
+/-- **§ 375 Abs 1 Satz 1 mit Schlussteil (vor Z 40):** Die Vorschriften der Z 40 bis 44 hält die Stelle nur, soweit sie sich auf die gewerbsmäßige Schädlingsbekämpfung beziehen und keine Arbeitnehmerschutzvorschriften sind, und auch
+    dann nur bis zur Neuregelung durch Verordnung und soweit dieses Gesetz die Sache nicht selbst regelt. Für andere Vorschriften ergibt die Stelle nichts.
     * @key 10007517/p375/abs1/s1 -/
-def altschaedlingsvorschrift (tag : Datum) (betrifftGewerbsmaessigeSchaedlingsbekaempfung arbeitnehmerschutz : Bool) (neuGeregelt : Wertung) : Option Geltung :=
-  seit fassung375 tag (.aus (Wertung.und (.ofBool (betrifftGewerbsmaessigeSchaedlingsbekaempfung && !arbeitnehmerschutz)) neuGeregelt.nicht))
+def altschaedlingsvorschrift (tag : Datum) (betrifftGewerbsmaessigeSchaedlingsbekaempfung arbeitnehmerschutz : Bool) (neuGeregelt vomGesetzGeregelt : Wertung) : Option (Aussage Geltung) :=
+  seit fassung375 tag (if betrifftGewerbsmaessigeSchaedlingsbekaempfung && !arbeitnehmerschutz then .gilt (.aus (Wertung.und neuGeregelt.nicht vomGesetzGeregelt.nicht))
+    else .nichtGeregelt)
 
 /-- Welche Bestimmung einer alten Befähigungsnachweisverordnung gemeint ist. -/
 inductive Bestimmung74 where
@@ -220,9 +224,10 @@ theorem zulassung_gilt_nie_weiter (neu : Bool) :
 
 /-- Arbeitnehmerschutz und nicht gewerbsmäßige Bekämpfung fallen nicht unter Z 40 bis 44; die Personenbeförderung nicht unter Z 69. -/
 theorem schaedlingsregel_nur_gewerbsmaessig :
-    altschaedlingsvorschrift ⟨2026, 12, 25⟩ true false .nein = some .giltWeiter ∧ altschaedlingsvorschrift ⟨2026, 12, 25⟩ true true .nein = some .giltNichtMehr ∧
-    altschaedlingsvorschrift ⟨2026, 12, 25⟩ false false .nein = some .giltNichtMehr ∧ gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ true .nein .nein = some .giltNichtMehr ∧
-    gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ false .nein .nein = some .giltWeiter := by decide
+    altschaedlingsvorschrift ⟨2026, 12, 25⟩ true false .nein .nein = some (.gilt .giltWeiter) ∧ altschaedlingsvorschrift ⟨2026, 12, 25⟩ true false .ja .nein = some (.gilt .giltNichtMehr) ∧
+    altschaedlingsvorschrift ⟨2026, 12, 25⟩ true false .nein .ja = some (.gilt .giltNichtMehr) ∧ altschaedlingsvorschrift ⟨2026, 12, 25⟩ true true .nein .nein = some .nichtGeregelt ∧
+    altschaedlingsvorschrift ⟨2026, 12, 25⟩ false false .nein .nein = some .nichtGeregelt ∧ gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ true .nein .nein = some .nichtGeregelt ∧
+    gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ false .nein .nein = some (.gilt .giltWeiter) := by decide
 
 /-- Der alte Verweis zeigt auf die entsprechende Bestimmung; die Anwendung nach Abs 2 ist nur ergänzend. -/
 theorem verweis_auf_1973 :
@@ -238,8 +243,8 @@ theorem fassungsbeginn_375_und_380 :
     (altvorschrift ⟨2002, 7, 31⟩ .nein .nein).isSome = false ∧
     (gewerbepolizeiVerordnung ⟨2002, 8, 1⟩ true .nein .nein).isSome = true ∧
     (gewerbepolizeiVerordnung ⟨2002, 7, 31⟩ true .nein .nein).isSome = false ∧
-    (altschaedlingsvorschrift ⟨2002, 8, 1⟩ true false .nein).isSome = true ∧
-    (altschaedlingsvorschrift ⟨2002, 7, 31⟩ true false .nein).isSome = false ∧
+    (altschaedlingsvorschrift ⟨2002, 8, 1⟩ true false .nein .nein).isSome = true ∧
+    (altschaedlingsvorschrift ⟨2002, 7, 31⟩ true false .nein .nein).isSome = false ∧
     (strafbestimmungenAnwendbar ⟨2002, 8, 1⟩ .giltWeiter true).isSome = true ∧
     (strafbestimmungenAnwendbar ⟨2002, 7, 31⟩ .giltWeiter true).isSome = false ∧
     (alteGewoWeiter ⟨2002, 8, 1⟩ .gueterbefoerderung1995 nurGueter).isSome = true ∧
@@ -251,9 +256,9 @@ theorem fassungsbeginn_375_und_380 :
 
 /-- Eine einzige Neuregelung beendet die Weitergeltung; offene Weitergeltung lässt die Strafbarkeit offen. -/
 theorem faelle_weitergeltung :
-    gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ false .ja .nein = some .giltNichtMehr ∧
-    gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ false .nein .ja = some .giltNichtMehr ∧
-    gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ false .nein .nein = some .giltWeiter ∧
+    gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ false .ja .nein = some (.gilt .giltNichtMehr) ∧
+    gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ false .nein .ja = some (.gilt .giltNichtMehr) ∧
+    gewerbepolizeiVerordnung ⟨2026, 12, 25⟩ false .nein .nein = some (.gilt .giltWeiter) ∧
     strafbestimmungenAnwendbar ⟨2026, 12, 25⟩ .offen true = some .offen := by decide
 
 end AustrianLawLean.GewO.Weitergeltung375

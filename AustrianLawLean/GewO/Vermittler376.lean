@@ -194,12 +194,20 @@ def sonstigesRechtFortsetzung (tag : Datum) (jahreAusgeuebt : Nat) (haftpflichtB
 def tippgeberGewerbe : String :=
   "Namhaftmachung von Personen, die an der Vermittlung von Versicherungsverträgen interessiert sind, an einen Versicherungsvermittler oder ein Versicherungsunternehmen unter Ausschluss jeder einem zur Versicherungsvermittlung berechtigten Gewerbetreibenden vorbehaltenen Tätigkeit"
 
-/-- **§ 376 Z 18 Abs 8 Satz 1:** Alle Wortlaute freier Gewerbe, die auf eine Versicherungsvermittlung hinführen, wurden mit 15. Jänner 2005 zum freien Gewerbe des Tippgebers.
+/-- Was aus einem alten freien Gewerbewortlaut wird, der auf eine Versicherungsvermittlung hinführt. -/
+inductive Wortlautfolge where
+  | wirdZu (gewerbe : String)
+  | ausDieserStelleNicht
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 376 Z 18 Abs 8 Satz 1:** Alle Wortlaute freier Gewerbe, die auf eine Versicherungsvermittlung hinführen, wurden mit 15. Jänner 2005 zum freien Gewerbe des Tippgebers. Ob ein Wortlaut darauf hinführt, ist eine Wertung.
     * @key 10007517/p376/abs8/satz1 -/
-def alterFreierWortlaut (tag : Datum) (weistAufSpaetereVermittlungHin : Wertung) : Option (Aussage String) :=
+def alterFreierWortlaut (tag : Datum) (weistAufSpaetereVermittlungHin : Wertung) : Option Wortlautfolge :=
   seit fassung376 tag (match weistAufSpaetereVermittlungHin with
-    | .ja => .gilt tippgeberGewerbe
-    | .nein | .offen => .nichtGeregelt)
+    | .ja => .wirdZu tippgeberGewerbe
+    | .nein => .ausDieserStelleNicht
+    | .offen => .offen)
 
 /-- Was ein Tippgeber nicht tun darf. -/
 inductive Tippgeberhandlung where
@@ -208,12 +216,13 @@ inductive Tippgeberhandlung where
   | unterschriftAufVersicherungsantrag
   | anderes
 
-/-- **§ 376 Z 18 Abs 8 Satz 2:** Dem Tippgeber sind die bedarfsbezogene Informationsaufnahme und das Einholen der Unterschrift auf einem Antrag untersagt.
+/-- **§ 376 Z 18 Abs 8 Satz 2:** Dem Tippgeber sind insbesondere die bedarfsbezogene Informationsaufnahme und das Einholen der Unterschrift auf einem Antrag untersagt. Die Aufzählung ist offen: Auch jede andere Tätigkeit,
+    die einem Versicherungsvermittler vorbehalten ist, ist untersagt (Abs 8 Satz 1, `tippgeberGewerbe`); ob eine Handlung dazu gehört, ist eine Eingabe.
     * @key 10007517/p376/abs8/satz2 -/
-def tippgeberDarf (tag : Datum) (h : Tippgeberhandlung) : Option Schranke :=
+def tippgeberDarf (tag : Datum) (h : Tippgeberhandlung) (vorbehaltenDemVermittler : Wertung) : Option Schranke :=
   seit fassung376 tag (.nur (match h with
     | .bedarfsBezogeneInformation | .unterschriftAufVersicherungsantrag => .nein
-    | .anderes => .ja))
+    | .anderes => vorbehaltenDemVermittler.nicht))
 
 /-- **§ 376 Z 18 Abs 11 Z 1 bis 3:** Ein Nebengewerbe ist nur zulässig, soweit ein enger Zweckzusammenhang mit dem Geschäftsfall und mit dem Haupttätigkeitsinhalt besteht und der Umsatzerlös aus der Vermittlung 20 Prozent
     des Erlöses aus dem verbundenen Hauptgeschäft nicht überschreitet.
@@ -231,10 +240,8 @@ def nebengewerbeNeuBegruendbar (tag begruendungsTag : Datum) : Option Schranke :
 
 /-- **§ 376 Z 18 Abs 11 Schlussteil Satz 2:** Soweit nichts Abweichendes bestimmt ist, gelten für Nebengewerbe die Regeln über die Versicherungsvermittlung.
     * @key 10007517/p376/abs11/s1/satz2 -/
-def vermittlungsregelnFuerNebengewerbe (tag : Datum) (abweichendesBestimmt : Wertung) : Option (Aussage Bool) :=
-  seit fassung376 tag (match abweichendesBestimmt with
-    | .nein => .gilt true
-    | .ja | .offen => .nichtGeregelt)
+def vermittlungsregelnFuerNebengewerbe (tag : Datum) (abweichendesBestimmt : Wertung) : Option Pflicht :=
+  seit fassung376 tag (.aus abweichendesBestimmt.nicht)
 
 /-- Wen die Wahlpflicht nach Abs 12 trifft. -/
 inductive Berechtigungslage where
@@ -271,10 +278,13 @@ structure Formenstand where
   uebrigeRuhen : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 376 Z 18 Abs 13:** Ohne rechtzeitige Mitteilung gelten die Berechtigungen, bis eine anderslautende Meldung kommt, als Versicherungsagent; die übrigen ruhen und werden im GISA eingetragen.
+/-- **§ 376 Z 18 Abs 13:** Wer nach Abs 12 erklären musste und nicht rechtzeitig mitteilt, dessen Berechtigungen gelten, bis eine anderslautende Meldung kommt, als Versicherungsagent; die übrigen ruhen und werden im GISA
+    eingetragen. Wer nur eine Berechtigung in einer bestimmten Form hat, musste nichts erklären.
     * @key 10007517/p376/abs13 -/
-def formenNachErklaerung (tag : Datum) (rechtzeitigeErklaerung spaetereMeldung : Option Vermittlerform) : Option Formenstand :=
-  seit fassung376 tag ⟨spaetereMeldung.getD (rechtzeitigeErklaerung.getD .agent), true⟩
+def formenNachErklaerung (tag : Datum) (lage : Berechtigungslage) (rechtzeitigeErklaerung spaetereMeldung : Option Vermittlerform) : Option (Aussage Formenstand) :=
+  seit fassung376 tag (match lage with
+    | .eineBestimmteForm => .nichtGeregelt
+    | .ohneFormbeschraenkung | .agentUndMakler | .mehrereVerschiedeneFormen => .gilt ⟨spaetereMeldung.getD (rechtzeitigeErklaerung.getD .agent), true⟩)
 
 /-- Ob der Nachweis nach Abs 14 erbracht ist. -/
 inductive Nachweisstand where
@@ -296,9 +306,10 @@ theorem schweigen_fuehrt_zur_form :
     kreditvermittlerForm ⟨2026, 12, 25⟩ true (some .ungebunden) none = some (.gilt .ungebunden) ∧
     kreditvermittlerForm ⟨2026, 12, 25⟩ true none (some .ungebunden) = some (.gilt .ungebunden) ∧
     kreditvermittlerForm ⟨2026, 12, 25⟩ false none none = some .nichtGeregelt ∧
-    formenNachErklaerung ⟨2026, 12, 25⟩ none none = some ⟨.agent, true⟩ ∧
-    formenNachErklaerung ⟨2026, 12, 25⟩ (some .maklerUndBeraterInVersicherungsangelegenheiten) none = some ⟨.maklerUndBeraterInVersicherungsangelegenheiten, true⟩ ∧
-    formenNachErklaerung ⟨2026, 12, 25⟩ none (some .maklerUndBeraterInVersicherungsangelegenheiten) = some ⟨.maklerUndBeraterInVersicherungsangelegenheiten, true⟩ ∧
+    formenNachErklaerung ⟨2026, 12, 25⟩ .agentUndMakler none none = some (.gilt ⟨.agent, true⟩) ∧
+    formenNachErklaerung ⟨2026, 12, 25⟩ .ohneFormbeschraenkung (some .maklerUndBeraterInVersicherungsangelegenheiten) none = some (.gilt ⟨.maklerUndBeraterInVersicherungsangelegenheiten, true⟩) ∧
+    formenNachErklaerung ⟨2026, 12, 25⟩ .mehrereVerschiedeneFormen none (some .maklerUndBeraterInVersicherungsangelegenheiten) = some (.gilt ⟨.maklerUndBeraterInVersicherungsangelegenheiten, true⟩) ∧
+    formenNachErklaerung ⟨2026, 12, 25⟩ .eineBestimmteForm none none = some .nichtGeregelt ∧
     wahlPflicht ⟨2026, 12, 25⟩ .agentUndMakler = some .trifft ∧ wahlPflicht ⟨2026, 12, 25⟩ .eineBestimmteForm = some .ausDieserStelleNicht ∧
     erklaerungEinheitlich ⟨2026, 12, 25⟩ [.agent, .agent] = some .stehtNichtEntgegen ∧
     erklaerungEinheitlich ⟨2026, 12, 25⟩ [.agent, .maklerUndBeraterInVersicherungsangelegenheiten] = some .verletzt := by decide
@@ -323,7 +334,8 @@ theorem nachweis_bei_schweigen :
     nachweisNachAbs14 ⟨2026, 12, 25⟩ false false = some .erbracht ∧ nachweisNachAbs14 ⟨2026, 12, 25⟩ false true = some .nichtErbracht ∧
     nachweisNachAbs14 ⟨2026, 12, 25⟩ true true = some .erbracht ∧ haftpflichtUndRegister ⟨2026, 12, 25⟩ false false = some .keineAufnahmeUndEntziehungsverfahren ∧
     haftpflichtUndRegister ⟨2026, 12, 25⟩ false true = some .aufnahme ∧ haftpflichtUndRegister ⟨2026, 12, 25⟩ true true = some .keineAufnahme ∧
-    tippgeberDarf ⟨2026, 12, 25⟩ .unterschriftAufVersicherungsantrag = some .verletzt ∧ tippgeberDarf ⟨2026, 12, 25⟩ .anderes = some .stehtNichtEntgegen ∧
+    tippgeberDarf ⟨2026, 12, 25⟩ .unterschriftAufVersicherungsantrag .nein = some .verletzt ∧ tippgeberDarf ⟨2026, 12, 25⟩ .bedarfsBezogeneInformation .nein = some .verletzt ∧
+    tippgeberDarf ⟨2026, 12, 25⟩ .anderes .nein = some .stehtNichtEntgegen ∧ tippgeberDarf ⟨2026, 12, 25⟩ .anderes .ja = some .verletzt ∧ tippgeberDarf ⟨2026, 12, 25⟩ .anderes .offen = some .offen ∧
     alterNachweisGilt ⟨2026, 12, 25⟩ true false = some .ja ∧ alterNachweisGilt ⟨2026, 12, 25⟩ true true = some .ausDieserStelleNicht := by decide
 
 /-! ## Grenzen und Einzelfälle -/
@@ -334,7 +346,17 @@ theorem faelle_uebergang_vermittler :
     (paragraph93Abs5ErsterSatzAusgenommen ⟨2026, 10, 29⟩ true).isSome = false ∧
     paragraph93Abs5ErsterSatzAusgenommen ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
     paragraph93Abs5ErsterSatzAusgenommen ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
-    vermittlungsregelnFuerNebengewerbe ⟨2026, 12, 25⟩ .nein = some (.gilt true) ∧
-    vermittlungsregelnFuerNebengewerbe ⟨2026, 12, 25⟩ .ja = some .nichtGeregelt := by decide
+    vermittlungsregelnFuerNebengewerbe ⟨2026, 12, 25⟩ .nein = some .trifft ∧
+    vermittlungsregelnFuerNebengewerbe ⟨2026, 12, 25⟩ .ja = some .ausDieserStelleNicht ∧
+    vermittlungsregelnFuerNebengewerbe ⟨2026, 12, 25⟩ .offen = some .offen := by decide
+
+/-- Der alte freie Wortlaut, die Umbenennung 2005 und die Wahlpflicht je Ausgangslage. -/
+theorem faelle_wortlaut_und_umbenennung :
+    alterFreierWortlaut ⟨2026, 12, 25⟩ .ja = some (.wirdZu tippgeberGewerbe) ∧ alterFreierWortlaut ⟨2026, 12, 25⟩ .nein = some .ausDieserStelleNicht ∧
+    alterFreierWortlaut ⟨2026, 12, 25⟩ .offen = some .offen ∧
+    umbenennung ⟨2026, 12, 25⟩ .vermoegensberatung = some .gewerblicheVermoegensberatung ∧
+    umbenennung ⟨2026, 12, 25⟩ .versicherungsagent = some (.versicherungsvermittlung .agent) ∧
+    umbenennung ⟨2026, 12, 25⟩ .versicherungsmaklerUndBerater = some (.versicherungsvermittlung .maklerUndBeraterInVersicherungsangelegenheiten) ∧
+    wahlPflicht ⟨2026, 12, 25⟩ .ohneFormbeschraenkung = some .trifft ∧ wahlPflicht ⟨2026, 12, 25⟩ .mehrereVerschiedeneFormen = some .trifft := by decide +kernel
 
 end AustrianLawLean.GewO.Vermittler376

@@ -152,16 +152,25 @@ def alteKonzessionAlsGenehmigung (tag : Datum) (k : Gastkonzession) (imUmfangDes
 def rechte111Abs4Z4 (tag : Datum) (sechsMonateUnunterbrochenZulaessigAmStandort gleicherStandort : Bool) : Option Befugnis :=
   seit fassung376 tag (.aus (.ofBool (sechsMonateUnunterbrochenZulaessigAmStandort && gleicherStandort)))
 
-/-- **§ 376 Z 48 Abs 1:** 2006 nach dem Schieß- und Sprengmittelgesetz genehmigte Anlagen (§ 2 Z 16) gelten als nach der GewO genehmigt.
-    * @key 10007517/p376/abs1/satz1 -/
-def sprengmittelAnlageGenehmigt (tag : Datum) (beim2006InkrafttretenNachSprengmittelgesetzGenehmigt : Bool) : Option (Aussage Bool) :=
-  seit fassung376 tag (if beim2006InkrafttretenNachSprengmittelgesetzGenehmigt then .gilt true else .nichtGeregelt)
+/-- Welche Anlage nach dem Schieß- und Sprengmittelgesetz genehmigt war (§ 2 Z 16). -/
+inductive Sprengmittelanlagenart where
+  | erzeugungOderVerarbeitung
+  | lagerung
+  | andere
 
-/-- **§ 376 Z 48 Abs 2 Satz 1 und 2:** Bedingungen, Beschränkungen und Anordnungen der alten Genehmigung bleiben aufrecht, auch der festgelegte Gefährdungsbereich.
+/-- **§ 376 Z 48 Abs 1:** Beim Inkrafttreten von BGBl. I Nr. 15/2006 nach dem Schieß- und Sprengmittelgesetz schon genehmigte Anlagen zur Erzeugung, Verarbeitung oder Lagerung (§ 2 Z 16) gelten als nach der GewO
+    genehmigt.
+    * @key 10007517/p376/abs1/satz1 -/
+def sprengmittelAnlageGenehmigt (tag : Datum) (beim2006InkrafttretenNachSprengmittelgesetzGenehmigt : Bool) (art : Sprengmittelanlagenart) : Option (Aussage Bool) :=
+  seit fassung376 tag (match art with
+    | .erzeugungOderVerarbeitung | .lagerung => if beim2006InkrafttretenNachSprengmittelgesetzGenehmigt then .gilt true else .nichtGeregelt
+    | .andere => .nichtGeregelt)
+
+/-- **§ 376 Z 48 Abs 2 Satz 1 und 2:** Bedingungen, Beschränkungen und Anordnungen der alten Genehmigung nach Abs 1 bleiben aufrecht, auch der festgelegte Gefährdungsbereich.
     * @key 10007517/p376/abs2/satz1
     * @key 10007517/p376/abs2/satz2 -/
-def alteAuflagenAufrecht (tag : Datum) (inAlterSprengmittelGenehmigungFestgelegt : Bool) : Option (Aussage Bool) :=
-  seit fassung376 tag (if inAlterSprengmittelGenehmigungFestgelegt then .gilt true else .nichtGeregelt)
+def alteAuflagenAufrecht (tag : Datum) (genehmigtNachAbs1 inDieserGenehmigungFestgelegt : Bool) : Option (Aussage Bool) :=
+  seit fassung376 tag (if genehmigtNachAbs1 && inDieserGenehmigungFestgelegt then .gilt true else .nichtGeregelt)
 
 /-- Wie nah ein Vorhaben an der Anlage liegt. -/
 inductive Gefaehrdungsbereich where
@@ -194,15 +203,15 @@ def bauenImGefaehrdungsbereich (tag : Datum) (b : Gefaehrdungsbereich) (v : Bauv
 def aenderungGenehmigungsfaehig (tag : Datum) (gefaehrdungGehtUeberBereichHinaus : Wertung) : Option Schranke :=
   seit fassung376 tag (.nur gefaehrdungGehtUeberBereichHinaus.nicht)
 
-/-- **§ 376 Z 48 Abs 3 Satz 3:** Stellt die Änderung sicher, dass die Gefahr nicht mehr für den ganzen Bereich besteht, ist er nach dem Stand der Technik einzuschränken.
+/-- **§ 376 Z 48 Abs 3 Satz 3:** Wird durch die Änderungsgenehmigung sichergestellt, dass die Gefahr nicht mehr für den ganzen Bereich besteht, ist er nach dem Stand der Technik einzuschränken.
     * @key 10007517/p376/abs3/satz3 -/
-def bereichEinschraenken (tag : Datum) (gefahrNichtMehrFuerGanzenBereich : Wertung) : Option Pflicht :=
-  seit fassung376 tag (.aus gefahrNichtMehrFuerGanzenBereich)
+def bereichEinschraenken (tag : Datum) (aenderungsgenehmigungErteilt : Bool) (gefahrNichtMehrFuerGanzenBereich : Wertung) : Option Pflicht :=
+  seit fassung376 tag (.aus (Wertung.und (.ofBool aenderungsgenehmigungErteilt) gefahrNichtMehrFuerGanzenBereich))
 
-/-- **§ 376 Z 48 Abs 4:** Entschädigungsbeträge sind zu zahlen, solange der im Bescheid genannte Grund weiter besteht.
+/-- **§ 376 Z 48 Abs 4:** In alten Genehmigungen festgelegte Entschädigungsbeträge sind zu zahlen, solange der im Bescheid genannte Grund weiter besteht.
     * @key 10007517/p376/abs4/satz1 -/
-def entschaedigungWeiterZahlen (tag : Datum) (grundBestehtWeiter : Wertung) : Option Pflicht :=
-  seit fassung376 tag (.aus grundBestehtWeiter)
+def entschaedigungWeiterZahlen (tag : Datum) (inAlterGenehmigungFestgelegt : Bool) (grundBestehtWeiter : Wertung) : Option Pflicht :=
+  seit fassung376 tag (.aus (Wertung.und (.ofBool inAlterGenehmigungFestgelegt) grundBestehtWeiter))
 
 /-- Anlass für die Löschung grundbücherlicher Ersichtlichmachungen. -/
 inductive Grundbuchanlass where
@@ -367,10 +376,6 @@ theorem faelle_altanlagen :
     (altGenehmigteAnlage ⟨2026, 10, 30⟩ true).isSome = true ∧
     (altGenehmigteAnlage ⟨2026, 10, 29⟩ true).isSome = false ∧
     altGenehmigteAnlage ⟨2026, 12, 25⟩ false = some .ausDieserStelleNicht ∧
-    sprengmittelAnlageGenehmigt ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
-    sprengmittelAnlageGenehmigt ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
-    alteAuflagenAufrecht ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
-    alteAuflagenAufrecht ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
     bauenImGefaehrdungsbereich ⟨2026, 12, 25⟩ .ausserhalb .sonstigeAnlageOderBaulichkeit false .nein false = some .stehtNichtEntgegen ∧
     alteGastgartenVerordnung ⟨2026, 12, 25⟩ true = some (.gilt "Verordnung nach § 76a Abs 9") ∧
     alteGastgartenVerordnung ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
@@ -385,5 +390,19 @@ theorem faelle_altanlagen :
     altverfahren356b ⟨2026, 12, 25⟩ true = some (.gilt .nichtAnzuwenden) ∧
     altverfahren356b ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
     alsParagraph359bVerordnung ⟨2026, 12, 25⟩ .negativliste = some "§ 359b Abs 6" := by decide
+
+/-- Die Voraussetzungen der Sprengmittel-Überleitung, jede für sich. -/
+theorem faelle_sprengmittel_uebergang :
+    sprengmittelAnlageGenehmigt ⟨2026, 12, 25⟩ true .lagerung = some (.gilt true) ∧
+    sprengmittelAnlageGenehmigt ⟨2026, 12, 25⟩ true .erzeugungOderVerarbeitung = some (.gilt true) ∧
+    sprengmittelAnlageGenehmigt ⟨2026, 12, 25⟩ true .andere = some .nichtGeregelt ∧
+    sprengmittelAnlageGenehmigt ⟨2026, 12, 25⟩ false .lagerung = some .nichtGeregelt ∧
+    alteAuflagenAufrecht ⟨2026, 12, 25⟩ true true = some (.gilt true) ∧
+    alteAuflagenAufrecht ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
+    alteAuflagenAufrecht ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
+    bereichEinschraenken ⟨2026, 12, 25⟩ true .ja = some .trifft ∧ bereichEinschraenken ⟨2026, 12, 25⟩ false .ja = some .ausDieserStelleNicht ∧
+    bereichEinschraenken ⟨2026, 12, 25⟩ true .offen = some .offen ∧
+    entschaedigungWeiterZahlen ⟨2026, 12, 25⟩ true .ja = some .trifft ∧ entschaedigungWeiterZahlen ⟨2026, 12, 25⟩ false .ja = some .ausDieserStelleNicht ∧
+    entschaedigungWeiterZahlen ⟨2026, 12, 25⟩ true .nein = some .ausDieserStelleNicht := by decide
 
 end AustrianLawLean.GewO.Altanlagen376

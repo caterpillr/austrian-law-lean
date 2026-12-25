@@ -179,15 +179,16 @@ def umfang (tag : Datum) (neuerUmfangGroesser beiInkrafttretenErlangt : Bool) (a
 def befaehigungNeuesGewerbe (tag : Datum) (nachAlterVerordnungErbracht entsprechendesGewerbe : Wertung) (umfangBegrenzt taetigkeitImBisherigenUmfang : Bool) : Option Befugnis :=
   seit fassung376 tag (.aus (Wertung.und (Wertung.und nachAlterVerordnungErbracht entsprechendesGewerbe) (.ofBool (!umfangBegrenzt || taetigkeitImBisherigenUmfang))))
 
-/-- **§ 376 Z 4 Abs 4:** Die 1993 bestehenden Berechtigungen zur uneingeschränkten Ausübung des Handelsgewerbes (§ 103 Abs 1 lit b Z 25 alt) gelten als solche für das Handelsgewerbe.
+/-- **§ 376 Z 4 Abs 4:** Die beim Inkrafttreten von BGBl. Nr. 29/1993 erlangten Berechtigungen zur uneingeschränkten Ausübung des Handelsgewerbes (§ 103 Abs 1 lit b Z 25 alt) gelten als solche für das Handelsgewerbe
+    gemäß § 124 Z 11.
     * @key 10007517/p376/abs4/satz1 -/
-def alteHandelsberechtigung (tag : Datum) (nach103Abs1litbZ25Uneingeschraenkt : Bool) : Option (Aussage Bool) :=
-  seit fassung376 tag (if nach103Abs1litbZ25Uneingeschraenkt then .gilt true else .nichtGeregelt)
+def alteHandelsberechtigung (tag : Datum) (beim1993erInkrafttretenErlangt uneingeschraenktNach103Abs1litbZ25 : Bool) : Option (Aussage String) :=
+  seit fassung376 tag (if beim1993erInkrafttretenErlangt && uneingeschraenktNach103Abs1litbZ25 then .gilt "§ 124 Z 11" else .nichtGeregelt)
 
-/-- **§ 376 Z 4a:** Wechselstubenkonzessionen nach dem Kreditwesengesetz, die beim Inkrafttreten des Bankwesengesetzes bestanden, gelten als Bewilligungen nach § 248.
+/-- **§ 376 Z 4a:** Wechselstubenkonzessionen, die beim Inkrafttreten des Bankwesengesetzes auf Grund des Kreditwesengesetzes erteilt waren, gelten als Bewilligungen nach § 248.
     * @key 10007517/p376/abs4/z4a/s1 -/
-def wechselstubeAlsBewilligung (tag : Datum) (konzessionNachKwgBeimBwg : Bool) : Option (Aussage Bool) :=
-  seit fassung376 tag (if konzessionNachKwgBeimBwg then .gilt true else .nichtGeregelt)
+def wechselstubeAlsBewilligung (tag : Datum) (konzessionNachKreditwesengesetz beimInkrafttretenBwgErteilt : Bool) : Option (Aussage String) :=
+  seit fassung376 tag (if konzessionNachKreditwesengesetz && beimInkrafttretenBwgErteilt then .gilt "§ 248" else .nichtGeregelt)
 
 /-- **§ 376 Z 5:** Bei alten Personengesellschaften, deren Geschäftsführer nicht auch der befähigte Gesellschafter ist, gilt § 9 Abs 3 nicht, bis der Geschäftsführer oder der befähigte Gesellschafter ausscheidet.
     * @key 10007517/p376/abs4/z5/s1 -/
@@ -199,10 +200,17 @@ def paragraph9Abs3Ausgesetzt (tag : Datum) (altePersonengesellschaftOhneEntsprec
 def alteParagraphen10und85Anwenden (tag : Datum) (personengesellschaftImFirmenbuchEingetragen anmeldungVorBgbl161_2006 : Bool) : Option (Aussage Bool) :=
   seit fassung376 tag (if !personengesellschaftImFirmenbuchEingetragen && anmeldungVorBgbl161_2006 then .gilt true else .nichtGeregelt)
 
+/-- Ob § 18 Abs 1 Z 7 auf den Absolventen anzuwenden ist. -/
+inductive Z7Anwendung where
+  /-- § 376 Z 6 nimmt die Regel nicht zurück; ob § 18 Abs 1 Z 7 erfüllt ist, sagt diese Stelle nicht. -/
+  | anwendbar
+  | nichtAnwendbar
+  deriving DecidableEq, Repr
+
 /-- **§ 376 Z 6:** § 18 Abs 1 Z 7 gilt nicht für Absolventen, die den Abschluss der Meisterschule oder -klasse nicht durch eine Abschlussprüfung nachgewiesen haben.
     * @key 10007517/p376/abs4/z6/s1 -/
-def paragraph18Abs1Z7 (tag : Datum) (meisterschuleAbsolviert abschlusspruefungAbgelegt : Bool) : Option Schranke :=
-  seit fassung376 tag (.nur (.ofBool (!meisterschuleAbsolviert || abschlusspruefungAbgelegt)))
+def paragraph18Abs1Z7 (tag : Datum) (meisterschuleAbsolviert abschlusspruefungAbgelegt : Bool) : Option Z7Anwendung :=
+  seit fassung376 tag (if meisterschuleAbsolviert && !abschlusspruefungAbgelegt then .nichtAnwendbar else .anwendbar)
 
 /-- **§ 376 Z 7:** Wer nach den Vorschriften vor 1973 die Befähigung für ein handwerksmäßiges Gewerbe hat, das nun Teil eines Handwerks ist, erbringt damit den Befähigungsnachweis für dieses Handwerk.
     * @key 10007517/p376/abs2/satz1 -/
@@ -246,10 +254,10 @@ def bestehendePacht (tag : Datum) (am1August2002Aufrecht : Bool) : Option Pachtf
 def neuerPaechter (tag : Datum) (bestellungsTag : Datum) : Option Schranke :=
   seit fassung376 tag (.nur (.ofBool (!Datum.le ⟨2002, 8, 1⟩ bestellungsTag)))
 
-/-- **§ 376 Z 10:** § 68 Abs 1 gilt sinngemäß auch für Unternehmen, denen das Bundeswappen vor Inkrafttreten der Gewerbeordnung 1973 verliehen wurde.
+/-- **§ 376 Z 10:** § 68 Abs 1 gilt sinngemäß auch für Unternehmen, denen das Bundeswappen vor dem Inkrafttreten der Gewerbeordnung 1973 (1. August 1974) verliehen wurde.
     * @key 10007517/p376/abs3/z10/s1 -/
-def wappenVor1973 (tag : Datum) (auszeichnungVorGewo1973Verliehen : Bool) : Option (Aussage Bool) :=
-  seit fassung376 tag (if auszeichnungVorGewo1973Verliehen then .gilt true else .nichtGeregelt)
+def wappenVor1973 (tag : Datum) (auszeichnungVerliehenAm : Datum) : Option (Aussage String) :=
+  seit fassung376 tag (if Datum.le auszeichnungVerliehenAm ⟨1974, 7, 31⟩ then .gilt "§ 68 Abs 1 sinngemäß" else .nichtGeregelt)
 
 /-- **§ 376 Z 12:** Wer beim Inkrafttreten der Gewerbeordnung 1973 ein handwerksmäßiges Gewerbe ausüben durfte, das nun Teil eines Handwerks ist, darf dieses Handwerk ausüben.
     * @key 10007517/p376/abs3/z12/s1 -/
@@ -285,10 +293,10 @@ def fahrradmechanikerDarf (tag : Datum) (berechtigungVorGewo1973 : Bool) (f : Fa
 def beraterArbeitsvermittlung (tag : Datum) (am1Jaenner1992Berechtigt nurFuehrungskraefte : Bool) : Option Befugnis :=
   seit fassung376 tag (.aus (.ofBool (am1Jaenner1992Berechtigt && nurFuehrungskraefte)))
 
-/-- **§ 376 Z 14d Satz 2:** Bisher bestehende Rechte einzelner reglementierter Gewerbe zum Handel mit Medizinprodukten stehen weiterhin zu; neue gibt die Stelle nicht.
+/-- **§ 376 Z 14d Satz 2:** Bisher bestehende Rechte einzelner reglementierter Gewerbe zum Handel mit Medizinprodukten stehen diesen Gewerben weiterhin zu; neue gibt die Stelle nicht.
     * @key 10007517/p376/abs2/z14d/s1/satz2 -/
-def medizinproduktehandelBisherig (tag : Datum) (rechtBestandSchon : Wertung) : Option Befugnis :=
-  seit fassung376 tag (.aus rechtBestandSchon)
+def medizinproduktehandelBisherig (tag : Datum) (reglementiertesGewerbe : Bool) (rechtBestandSchon : Wertung) : Option Befugnis :=
+  seit fassung376 tag (.aus (Wertung.und (.ofBool reglementiertesGewerbe) rechtBestandSchon))
 
 /-- **§ 376 Z 15 Abs 3:** Den Befähigungsnachweis für den Antiquitätenhandel erbringt auch, wer ihn 1973 nach altem Recht hatte und mindestens ein Jahr kaufmännische Tätigkeit in diesem Handel nachweist.
     * @key 10007517/p376/z15/abs3 -/
@@ -464,10 +472,12 @@ theorem faelle_alte_handelsrechte :
     befaehigungNeuesGewerbe ⟨2026, 12, 25⟩ .ja .ja true false = some .ausDieserStelleNicht ∧
     befaehigungNeuesGewerbe ⟨2026, 12, 25⟩ .ja .nein false false = some .ausDieserStelleNicht ∧
     befaehigungNeuesGewerbe ⟨2026, 12, 25⟩ .nein .ja false true = some .ausDieserStelleNicht ∧
-    alteHandelsberechtigung ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
-    alteHandelsberechtigung ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
-    wechselstubeAlsBewilligung ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
-    wechselstubeAlsBewilligung ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
+    alteHandelsberechtigung ⟨2026, 12, 25⟩ true true = some (.gilt "§ 124 Z 11") ∧
+    alteHandelsberechtigung ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
+    alteHandelsberechtigung ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
+    wechselstubeAlsBewilligung ⟨2026, 12, 25⟩ true true = some (.gilt "§ 248") ∧
+    wechselstubeAlsBewilligung ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
+    wechselstubeAlsBewilligung ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
     paragraph9Abs3Ausgesetzt ⟨2026, 12, 25⟩ true false false = some (.gilt true) ∧
     paragraph9Abs3Ausgesetzt ⟨2026, 12, 25⟩ true true false = some (.gilt false) ∧
     paragraph9Abs3Ausgesetzt ⟨2026, 12, 25⟩ true false true = some (.gilt false) ∧
@@ -475,9 +485,9 @@ theorem faelle_alte_handelsrechte :
     alteParagraphen10und85Anwenden ⟨2026, 12, 25⟩ false true = some (.gilt true) ∧
     alteParagraphen10und85Anwenden ⟨2026, 12, 25⟩ true true = some .nichtGeregelt ∧
     alteParagraphen10und85Anwenden ⟨2026, 12, 25⟩ false false = some .nichtGeregelt ∧
-    paragraph18Abs1Z7 ⟨2026, 12, 25⟩ true true = some .stehtNichtEntgegen ∧
-    paragraph18Abs1Z7 ⟨2026, 12, 25⟩ true false = some .verletzt ∧
-    paragraph18Abs1Z7 ⟨2026, 12, 25⟩ false false = some .stehtNichtEntgegen := by decide
+    paragraph18Abs1Z7 ⟨2026, 12, 25⟩ true true = some .anwendbar ∧
+    paragraph18Abs1Z7 ⟨2026, 12, 25⟩ true false = some .nichtAnwendbar ∧
+    paragraph18Abs1Z7 ⟨2026, 12, 25⟩ false false = some .anwendbar := by decide
 
 /-- Alte Befähigungen, Pacht, Wappen und Versicherungsnachtrag. -/
 theorem faelle_alte_befaehigungen :
@@ -497,8 +507,8 @@ theorem faelle_alte_befaehigungen :
     befaehigungOhneRegel ⟨2026, 12, 25⟩ false false .ja = some .nichtGeregelt ∧
     befaehigungOhneRegel ⟨2026, 12, 25⟩ true true .ja = some .nichtGeregelt ∧
     bestehendePacht ⟨2026, 12, 25⟩ false = some .ausDieserStelleNicht ∧
-    wappenVor1973 ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
-    wappenVor1973 ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
+    wappenVor1973 ⟨2026, 12, 25⟩ ⟨1974, 7, 31⟩ = some (.gilt "§ 68 Abs 1 sinngemäß") ∧
+    wappenVor1973 ⟨2026, 12, 25⟩ ⟨1974, 8, 1⟩ = some .nichtGeregelt ∧
     baumeisterversicherungNachtrag ⟨2026, 12, 25⟩ true none = some (.gilt true) ∧
     baumeisterversicherungNachtrag ⟨2026, 12, 25⟩ true (some ⟨2013, 12, 31⟩) = some (.gilt false) ∧
     baumeisterversicherungNachtrag ⟨2026, 12, 25⟩ true (some ⟨2014, 1, 1⟩) = some (.gilt true) ∧
@@ -514,8 +524,9 @@ theorem faelle_alte_taetigkeiten :
     beraterArbeitsvermittlung ⟨2026, 12, 25⟩ true true = some .ja ∧
     beraterArbeitsvermittlung ⟨2026, 12, 25⟩ true false = some .ausDieserStelleNicht ∧
     beraterArbeitsvermittlung ⟨2026, 12, 25⟩ false true = some .ausDieserStelleNicht ∧
-    medizinproduktehandelBisherig ⟨2026, 12, 25⟩ .ja = some .ja ∧
-    medizinproduktehandelBisherig ⟨2026, 12, 25⟩ .nein = some .ausDieserStelleNicht ∧
+    medizinproduktehandelBisherig ⟨2026, 12, 25⟩ true .ja = some .ja ∧
+    medizinproduktehandelBisherig ⟨2026, 12, 25⟩ true .nein = some .ausDieserStelleNicht ∧
+    medizinproduktehandelBisherig ⟨2026, 12, 25⟩ false .ja = some .ausDieserStelleNicht ∧
     antiquitaetenBefaehigung ⟨2026, 12, 25⟩ true 12 = some .ja ∧
     antiquitaetenBefaehigung ⟨2026, 12, 25⟩ true 11 = some .ausDieserStelleNicht ∧
     antiquitaetenBefaehigung ⟨2026, 12, 25⟩ false 12 = some .ausDieserStelleNicht ∧
@@ -545,8 +556,8 @@ theorem faelle_alte_taetigkeiten :
 theorem fassungsbeginn_je_funktion :
     (umfang ⟨2026, 10, 29⟩ true true .nein).isSome = false ∧
     (befaehigungNeuesGewerbe ⟨2026, 10, 29⟩ .ja .ja false false).isSome = false ∧
-    (alteHandelsberechtigung ⟨2026, 10, 29⟩ true).isSome = false ∧
-    (wechselstubeAlsBewilligung ⟨2026, 10, 29⟩ true).isSome = false ∧
+    (alteHandelsberechtigung ⟨2026, 10, 29⟩ true true).isSome = false ∧
+    (wechselstubeAlsBewilligung ⟨2026, 10, 29⟩ true true).isSome = false ∧
     (paragraph9Abs3Ausgesetzt ⟨2026, 10, 29⟩ true false false).isSome = false ∧
     (alteParagraphen10und85Anwenden ⟨2026, 10, 29⟩ false true).isSome = false ∧
     (paragraph18Abs1Z7 ⟨2026, 10, 29⟩ true true).isSome = false ∧
@@ -554,12 +565,12 @@ theorem fassungsbeginn_je_funktion :
     (verbundeneLeistungen ⟨2026, 10, 29⟩ true true .ja).isSome = false ∧
     (befaehigungOhneRegel ⟨2026, 10, 29⟩ true false .ja).isSome = false ∧
     (bestehendePacht ⟨2026, 10, 29⟩ true).isSome = false ∧
-    (wappenVor1973 ⟨2026, 10, 29⟩ true).isSome = false ∧
+    (wappenVor1973 ⟨2026, 10, 29⟩ ⟨1970, 1, 1⟩).isSome = false ∧
     (handwerkAusAltberechtigung ⟨2026, 10, 29⟩ .ja .ja).isSome = false ∧
     (baumeisterversicherungNachtrag ⟨2026, 10, 29⟩ true none).isSome = false ∧
     (fahrradmechanikerDarf ⟨2026, 10, 29⟩ true .motorfahrrad).isSome = false ∧
     (beraterArbeitsvermittlung ⟨2026, 10, 29⟩ true true).isSome = false ∧
-    (medizinproduktehandelBisherig ⟨2026, 10, 29⟩ .ja).isSome = false ∧
+    (medizinproduktehandelBisherig ⟨2026, 10, 29⟩ true .ja).isSome = false ∧
     (antiquitaetenBefaehigung ⟨2026, 10, 29⟩ true 12).isSome = false ∧
     (pressefotografie ⟨2026, 10, 29⟩ true true).isSome = false ∧
     (textilreinigerArbeiten ⟨2026, 10, 29⟩ true).isSome = false ∧
