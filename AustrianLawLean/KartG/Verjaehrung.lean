@@ -71,6 +71,7 @@ Abgefragt: `ris.py judikatur "KartG 2005 §33" --gericht Justiz --text` (ein Rec
 
 ## Nicht modelliert
 
+* Verstöße, die vor dem 1. Jänner 2006 endeten: Für sie gilt § 143c KartG 1988 mit drei Jahren (§ 87 Abs 2). In die Funktionen dieses Moduls darf man sie nicht einsetzen. Dauerte der Verstoß über diesen Tag hinaus, gilt § 33 (OGH 16 Ok 2/15b, `KartG.Uebergangsrecht.bussrecht`).
 * @nicht-modelliert 20004174/p33/abs2/satz2, 20004174/p33/abs2/satz3: Beginn und Ende der Hemmung und für wen sie gilt; die gehemmten Tage sind Eingabe.
 * Die Zurechnung der Unterbrechung auf alle Beteiligten (Abs 1: es genügt die Bekanntgabe an einen), die Verjährung von Zwangsgeldern und Strafen der Bundeswettbewerbsbehörde (WettbG § 11a),
   die Verjährung der Vollstreckung der Geldbuße, Beginn und Ende der Hemmung im Einzelnen, Verschiebung eines Fristendes auf einen Werktag.
