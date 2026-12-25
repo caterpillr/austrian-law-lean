@@ -43,7 +43,8 @@ nichts (`none`).
 ## Rechtsprechung
 
 Keine Entscheidung zu § 43 StLBG gefunden: Abfragen am 25. Dezember 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach
-‚Leichenbestattungsgesetz Steiermark‘ (Treffer nur zum Tiroler Gemeindesanitätsdienstgesetz).
+‚Leichenbestattungsgesetz Steiermark‘ und bei Vwgh nach der Norm ‚LeichenbestattungsG Stmk‘ (dort nur Entscheidungen zum
+Vorgängergesetz 1992, keine zu seinen Strafbestimmungen).
 
 ## Befunde
 
