@@ -18,6 +18,10 @@ gröblich verstößt“.
 § 8 Abs 1 VStG (`NOR12063090`): Der Versuch ist nur strafbar, wenn eine Verwaltungsvorschrift ihn ausdrücklich für strafbar
 erklärt; § 65 tut das nicht.
 
+§ 22 Abs 1 VStG (`NOR40147707`): „Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat als
+Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
+strafbaren Handlung bildet.“ § 65 bestimmt nichts anderes.
+
 ## Geltungsbeginn
 
 Diese Fassung gilt seit 1. Jänner 2018. `strafbarkeit` sagt für frühere Taten nichts (`none`); die Fassung davor
@@ -32,7 +36,7 @@ Diese Fassung gilt seit 1. Jänner 2018. `strafbarkeit` sagt für frühere Taten
 ## Nicht modelliert
 
 * Die Aufzählung der Paragraphen in lit a wird nicht geprüft: ob eine Bestimmung darunter fällt, ist Eingabe (`verstossLitA`).
-* § 65 Abs 2, Strafbemessung, Verjährung.
+* § 65 Abs 2, § 22 Abs 2 VStG, Strafbemessung, Verjährung.
 -/
 
 -- Modultabelle: § 65 Vorarlberger Bestattungsgesetz, Verwaltungsstrafen | `ordnung_nur_groeblich`
@@ -55,31 +59,33 @@ structure Tat where
   ordnungsverstoss : Bool
   groeblich : Bool
   versuch : Bool
+  gerichtlich : Bool
 
-/-- § 65 Abs 1: Höchststrafe 2 000 Euro. Eine Verdrängung nennt § 65 nicht (nicht modelliert: § 22 VStG). -/
+/-- § 65 Abs 1: Höchststrafe 2 000 Euro. Eine gerichtlich strafbare Tat ist nach § 22 Abs 1 VStG keine Verwaltungsübertretung. -/
 def strafbarkeit (tattag : Datum) (t : Tat) : Option Strafbarkeit :=
   if !Datum.le inKraft tattag then none else
   some <|
     if !((t.verstossLitA || t.entscheidungOderAuflage || (t.ordnungsverstoss && t.groeblich)) && !t.versuch) then .nichtErfasst
-    else if false then .verdraengt
+    else if t.gerichtlich then .verdraengt
     else .uebertretung 200000
 
 /-- Ein nicht gröblicher Verstoß gegen die Friedhofsordnung ist nicht strafbar. -/
 theorem ordnung_nur_groeblich (d : Datum) (h : Datum.le inKraft d = true) :
-    strafbarkeit d ⟨false, false, true, false, false⟩ = some .nichtErfasst := by
+    strafbarkeit d ⟨false, false, true, false, false, false⟩ = some .nichtErfasst := by
   simp [strafbarkeit, h]
 
 /-- Anwendung: 2026. -/
-example : strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, false, false⟩ = some .nichtErfasst :=
+example : strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, false, false, false⟩ = some .nichtErfasst :=
   ordnung_nur_groeblich _ (by decide)
 
 /-- Fälle: Grenze des Inkrafttretens, jede Variante, Versuch. -/
 theorem straf_faelle :
-    strafbarkeit ⟨2018, 1, 1⟩ ⟨true, false, false, false, false⟩ = some (.uebertretung 200000) ∧
-    strafbarkeit ⟨2017, 12, 31⟩ ⟨true, false, false, false, false⟩ = none ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, true, false, false, false⟩ = some (.uebertretung 200000) ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, true, false⟩ = some (.uebertretung 200000) ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, true⟩ = some .nichtErfasst ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, false, false, false⟩ = some .nichtErfasst := by decide
+    strafbarkeit ⟨2018, 1, 1⟩ ⟨true, false, false, false, false, false⟩ = some (.uebertretung 200000) ∧
+    strafbarkeit ⟨2017, 12, 31⟩ ⟨true, false, false, false, false, false⟩ = none ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, true, false, false, false, false⟩ = some (.uebertretung 200000) ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, true, false, false⟩ = some (.uebertretung 200000) ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, false⟩ = some .nichtErfasst ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, false, false, false, false⟩ = some .nichtErfasst ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, true⟩ = some .verdraengt := by decide
 
 end AustrianLawLean.VbgBestG.Strafen

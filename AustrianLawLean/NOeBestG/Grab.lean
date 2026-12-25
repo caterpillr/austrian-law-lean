@@ -22,6 +22,9 @@ Verlängerung des Benützungsrechts sind von dem dem maßgebenden Ereignis näch
 Eintritt in das Benützungsrecht binnen dreier Monate beantragen. Die Gemeinde hat entsprechend der in § 11 Abs. 3 genannten
 Reihenfolge das Benützungsrecht zuzuerkennen.“
 
+Die §§ 27 bis 30 regeln das Benützungsrecht an Grabstellen der Gemeinde (§ 27 Abs 1: ‚zwischen der Gemeinde und der
+benützungsberechtigten Person‘); für andere Friedhöfe gelten die Funktionen dazu nicht.
+
 **§ 30 Abs 1:** Ehrengräber „auf Friedhofsdauer oder für einen bestimmten, jedoch mindestens vierzigjährigen Zeitraum“, Abs 3
 „die Zustimmung von drei Viertel der anwesenden Mitglieder des Gemeinderates“.
 
@@ -57,7 +60,10 @@ nicht modelliert. § 30 gilt seit 1. Jänner 2015. § 44 Abs 2 führt die Rechte
   berechtigten Person lässt das Benützungsrecht nicht erlöschen (§ 29 Abs 1 zählt die Gründe auf). Der Antrag nach § 28 Abs 2 ist
   an eine Frist gebunden und daher nach § 13 Abs 1 AVG schriftlich einzubringen. Wird niemandem zuerkannt, geht das verlängerte
   Recht mangels abweichender Regelung auf die Verlassenschaft und im Regelfall auf die Erben über. Das Modell verlangt für den
-  Eintritt einen schriftlichen Antrag (`antragWirksam`) und nennt bei keinem Antrag und bezahlter Gebühr die Verlassenschaft.
+  Eintritt einen schriftlichen Antrag (`antragWirksam`) und nennt ohne wirksamen Antrag den, der die geschuldete Gebühr
+  entrichtet hat, ohne Gebührenschuld die Verlassenschaft, und bleibt bei offener Schuld `offen`.
+* Dieselbe Entscheidung gibt das Erkenntnis des VwGH vom 22. 8. 2017 in derselben Sache wieder (Geschäftszahl dort
+  anonymisiert); es ist hier nicht eigens gelesen.
 * LVwG Niederösterreich, 14. 8. 2023, LVwG-AV-1805/002-2023 (ECLI:AT:LVWGNI:2023:LVwG.AV.1805.002.2023): betrifft die
   Gebührenhöhe nach Übernahme eines Pfarrfriedhofs; nicht modelliert.
 * Abfragen am 25. 12. 2026 bei Vwgh, Vfgh, Lvwg und Justiz nach dem Gesetzesnamen (keine Rechtssätze) sowie nach
@@ -65,6 +71,10 @@ nicht modelliert. § 30 gilt seit 1. Jänner 2015. § 44 Abs 2 führt die Rechte
 
 ## Nicht modelliert
 
+* § 27 Abs 7 letzter Satz (bei Auflassung Verlängerung nur bis dahin) und § 29 Abs 2 Satz 2 (unbekannter Aufenthalt: Anschlag
+  statt Zustellung). `verlaengert` setzt eine bestehende Anlage und eine zustellbare Person voraus.
+* § 30 Abs 3 Satz 2 (Einvernehmen mit Angehörigen und Berechtigten vor der Erklärung zum Ehrengrab).
+* § 33 Abs 3 AVG (Tage des Postlaufs): `eingang` ist der Tag, der nach dem AVG zählt.
 * §§ 1 bis 10, §§ 12 bis 18 (Totenbeschau, Obduktion, Aufbahrung, Feuerbestattung, Urne, Überführung).
 * § 11 Abs 1, 2 und 4 (Bestattungsfristen in `NOeBestG/Fristen.lean`; Rangfolge hier nur für den Eintritt).
 * § 19 Abs 5 und 7 (Auflagen, Bestattungsunternehmen), § 20 bis § 26 (Bestattungsanlagen), § 27 Abs 2 bis 4 (Mitbenützung,
@@ -116,6 +126,9 @@ inductive Enterdigung where
   | ohneBewilligung
   /-- Nahe Angehörige ohne Zustimmung der berechtigten Person (§ 19 Abs 4). -/
   | keinAntragsrecht
+  /-- Friedhofsverwaltung vor Ablauf der Mindestruhefrist, ohne dass § 19 Abs 2 die Enterdigung schon ausschließt: Abs 4 und 6
+  regeln diesen Fall nicht. -/
+  | nichtGeregelt
   /-- Vor Ablauf der Mindestruhefrist ohne wichtige Gründe. -/
   | ruhefrist
   /-- Ob wichtige Gründe vorliegen, ist offen. -/
@@ -133,11 +146,7 @@ def enterdigung (stichtag beisetzung : Datum) (ordnungJahre : Nat) (g : Gegensta
     | .angeordnet => .ohneBewilligung
     | .friedhofsverwaltung =>
       if abgelaufen then .ohneBewilligung
-      else if g = .urne then .bewilligungMoeglich
-      else match wichtig with
-        | .ja => .bewilligungMoeglich
-        | .nein => .ruhefrist
-        | .offen => .offen
+      else if g ≠ .urne ∧ wichtig = .nein then .ruhefrist else .nichtGeregelt
     | .angehoerige false => .keinAntragsrecht
     | _ =>
       if abgelaufen || g = .urne then .bewilligungMoeglich
@@ -167,29 +176,35 @@ def dauerJahre : Grabart → Option Nat
 def endeJahr (begruendung : Datum) (g : Grabart) : Option Nat :=
   if Datum.le inKraft begruendung then (dauerJahre g).map (begruendung.jahr + ·) else none
 
-/-- § 27 Abs 6 und 8: Jede Belegung verlängert auf zehn Jahre, ohne ein längeres Recht zu kürzen (Lesart). -/
+/-- § 27 Abs 6 und 8: Jede Belegung verlängert auf zehn Jahre, ohne ein längeres Recht zu kürzen (Lesart). `none`: nach dem
+Endjahr gibt es kein Recht mehr, das verlängert werden könnte, oder die Belegung liegt vor dem Inkrafttreten. -/
 def nachBelegung (bisherEndeJahr : Nat) (belegung : Datum) : Option Nat :=
-  abInKraft belegung (max bisherEndeJahr (belegung.jahr + 10))
+  if belegung.jahr ≤ bisherEndeJahr then abInKraft belegung (max bisherEndeJahr (belegung.jahr + 10)) else none
 
 /-- § 29 Abs 2: Die Gemeinde verständigt mindestens sechs Monate vor dem Zeitablauf (31. Dezember des Endjahres). -/
 def verstaendigungRechtzeitig (stichtag zustellung : Datum) (ende : Nat) : Option Wertung :=
   abInKraft stichtag (BgldLBG.Grab.mindestensMonateVor 6 zustellung ⟨ende, 12, 31⟩)
 
 /-- § 27 Abs 7 und § 29 Abs 2: Ist das Recht verlängert? `zahlung`: Tag der Entrichtung der Verlängerungsgebühr; `mahnung`: Tag
-der nachweislichen Zustellung des Hinweises. Zahlung bis zum 31. Dezember des Endjahres verlängert. Danach zählt der Monat ab der
-Zustellung. Ohne Zustellung hat die Monatsfrist nicht begonnen: `offen`. -/
+der nachweislichen Zustellung des Hinweises. Zahlung bis zum 31. Dezember des Endjahres verlängert. Bis dahin ist ohne Zahlung
+nichts verloren (`offen`). Danach zählt der Monat ab der Zustellung; der Hinweis folgt erst auf die versäumte Jahresfrist,
+eine frühere Zustellung zählt nicht. Ohne Zustellung hat die Monatsfrist nicht begonnen: `offen`. -/
 def verlaengert (stichtag : Datum) (ende : Nat) (zahlung mahnung : Option Datum) : Option Wertung :=
   abInKraft stichtag <|
     match zahlung with
     | some z =>
       if Datum.le z ⟨ende, 12, 31⟩ then .ja
       else match mahnung with
-        | some m => (Regel.avg33.ende (argKalender .offen) (m.plusMonate 1).toTag).rechtzeitig z.toTag
+        | some m =>
+          if Datum.lt ⟨ende, 12, 31⟩ m then (Regel.avg33.ende (argKalender .offen) (m.plusMonate 1).toTag).rechtzeitig z.toTag
+          else .offen
         | none => .offen
     | none =>
       match mahnung with
       | some m =>
-        if ((Regel.avg33.ende (argKalender .offen) (m.plusMonate 1).toTag).spaet < stichtag.toTag : Bool) then .nein else .offen
+        if Datum.lt ⟨ende, 12, 31⟩ m &&
+            decide ((Regel.avg33.ende (argKalender .offen) (m.plusMonate 1).toTag).spaet < stichtag.toTag) then .nein
+        else .offen
       | none => .offen
 
 /-- Die nahen Angehörigen des § 11 Abs 3 in der Reihenfolge des Gesetzes. -/
@@ -221,27 +236,40 @@ def antragWirksam (tod : Datum) (a : Antrag) : Wertung :=
 /-- Wem das Benützungsrecht nach dem Tod zuzuerkennen ist. -/
 inductive Eintritt where
   | angehoeriger (wer : Angehoeriger)
-  /-- Kein wirksamer Antrag: wer die Gebühr entrichtet hat (§ 28 Abs 2 Satz 3). -/
+  /-- Kein wirksamer Antrag: wer die geschuldete Gebühr entrichtet hat (§ 28 Abs 2 Satz 3). -/
   | gebuehrenzahler
   /-- Kein wirksamer Antrag, die Gebühr hat niemand zu entrichten: Verlassenschaft, im Regelfall die Erben (LVwG). -/
   | verlassenschaft
-  /-- Die Rechtzeitigkeit eines Antrags ist offen. -/
+  /-- Die Rechtzeitigkeit eines Antrags ist offen, oder die geschuldete Gebühr ist noch nicht entrichtet. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- Fällt das Ende der Antragsfrist in oder nach den 22. März 2020 und beginnt sie bis zum 30. April 2020? -/
-def covidBetroffen (tod : Datum) : Bool :=
-  Datum.le ⟨2020, 3, 22⟩ (tod.plusMonate 3) && Datum.le tod ⟨2020, 4, 30⟩
+/-- Stand der Gebührenschuld (§ 28 Abs 2 Satz 3, LVwG-AV-1073/001-2018). -/
+inductive Gebuehr where
+  | entrichtet
+  | geschuldetOffen
+  /-- Es besteht keine Gebührenschuld. -/
+  | keineSchuld
+  deriving DecidableEq, Repr
 
-/-- § 28 Abs 2. `gebuehrGezahlt`: jemand hat die Grabstellen- oder Verlängerungsgebühr entrichtet. -/
-def eintritt (tod : Datum) (antraege : List Antrag) (gebuehrGezahlt : Bool) : Option Eintritt :=
+/-- Fällt das (verschobene) Ende der Antragsfrist in oder nach den 22. März 2020 und beginnt sie bis zum 30. April 2020? -/
+def covidBetroffen (tod : Datum) : Bool :=
+  decide ((⟨2020, 3, 22⟩ : Datum).toTag ≤ (Regel.avg33.ende (argKalender .offen) (tod.plusMonate 3).toTag).spaet) &&
+    Datum.le tod ⟨2020, 4, 30⟩
+
+/-- § 28 Abs 2. `gebuehr`: Stand der Grabstellen- oder Verlängerungsgebühr. -/
+def eintritt (tod : Datum) (antraege : List Antrag) (gebuehr : Gebuehr) : Option Eintritt :=
   if !Datum.le inKraft tod || covidBetroffen tod then none else
   some <|
     let wirksam := fun k => antraege.any fun a => a.wer == k && antragWirksam tod a == .ja
     let vielleicht := fun k => antraege.any fun a => a.wer == k && antragWirksam tod a != .nein
     match reihenfolge.find? vielleicht with
     | some k => if wirksam k then .angehoeriger k else .offen
-    | none => if gebuehrGezahlt then .gebuehrenzahler else .verlassenschaft
+    | none =>
+      match gebuehr with
+      | .entrichtet => .gebuehrenzahler
+      | .geschuldetOffen => .offen
+      | .keineSchuld => .verlassenschaft
 
 /-- § 30 Abs 1: Zulässige Dauer eines Ehrengrabs in Jahren (`none`: auf Friedhofsdauer). -/
 def ehrengrabDauer : Option Nat → Bool
@@ -252,7 +280,8 @@ def ehrengrabDauer : Option Nat → Bool
 def ehrengrabBeschluss (dafuer anwesend : Nat) : Bool :=
   decide (0 < anwesend) && decide (dafuer ≤ anwesend) && decide (3 * anwesend ≤ 4 * dafuer)
 
-/-- § 33 Abs 1: Länge der Instandsetzungsfrist in Monaten: höchstens vier, in begründeten Fällen um zwei länger. -/
+/-- § 33 Abs 1: Hält die Instandsetzungsfrist die Höchstdauer ein (vier Monate, in begründeten Fällen sechs)? Ob sie
+angemessen ist, prüft die Funktion nicht. -/
 def instandsetzungsfristZulaessig (monate : Nat) (begruendet : Bool) : Bool :=
   decide (monate ≤ 4) || (begruendet && decide (monate ≤ 6))
 
@@ -292,7 +321,8 @@ example : 2021 + 10 ≤ 2031 ∧ 2031 ≤ 2021 + 30 := ende_zwischen_zehn_und_dr
 
 /-- Eine Belegung im Jahr 2028 verlängert ein 2030 endendes Recht bis 2038; ein bis 2051 laufendes bleibt. -/
 theorem belegung_verlaengert :
-    nachBelegung 2030 ⟨2028, 4, 1⟩ = some 2038 ∧ nachBelegung 2051 ⟨2028, 4, 1⟩ = some 2051 := by decide
+    nachBelegung 2030 ⟨2028, 4, 1⟩ = some 2038 ∧ nachBelegung 2051 ⟨2028, 4, 1⟩ = some 2051 ∧
+    nachBelegung 2030 ⟨2035, 4, 1⟩ = none := by decide
 
 /-- Vor Ablauf der Mindestruhefrist braucht eine Leiche wichtige Gründe, eine Urne nicht; nach Ablauf braucht auch die Leiche
 keine. Eine verlängerte Frist der Friedhofsordnung gilt, eine kürzere nicht. -/
@@ -307,12 +337,14 @@ theorem enterdigung_faelle :
     enterdigung ⟨2030, 5, 4⟩ ⟨2020, 5, 3⟩ 5 .leiche .berechtigte .nein = some .bewilligungMoeglich := by decide
 
 /-- Nahe Angehörige brauchen die Zustimmung der berechtigten Person; die Friedhofsverwaltung darf nach Ablauf ohne Bewilligung
-umbetten, davor nicht; angeordnete Enterdigungen brauchen nie eine. -/
+umbetten, davor ist der Fall nicht geregelt, soweit nicht schon § 19 Abs 2 ausschließt; angeordnete Enterdigungen brauchen nie eine. -/
 theorem enterdigung_antrag :
     enterdigung ⟨2035, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche (.angehoerige false) .ja = some .keinAntragsrecht ∧
     enterdigung ⟨2035, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche (.angehoerige true) .nein = some .bewilligungMoeglich ∧
     enterdigung ⟨2035, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche .friedhofsverwaltung .nein = some .ohneBewilligung ∧
+    enterdigung ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche .friedhofsverwaltung .ja = some .nichtGeregelt ∧
     enterdigung ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche .friedhofsverwaltung .nein = some .ruhefrist ∧
+    enterdigung ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .urne .friedhofsverwaltung .nein = some .nichtGeregelt ∧
     enterdigung ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche .angeordnet .nein = some .ohneBewilligung ∧
     enterdigung ⟨2015, 7, 6⟩ ⟨2000, 5, 3⟩ 10 .urne .berechtigte .ja = none ∧
     nurBestattungsunternehmen ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche = some true ∧
@@ -324,7 +356,7 @@ theorem verstaendigung_grenze :
     verstaendigungRechtzeitig ⟨2030, 6, 30⟩ ⟨2030, 6, 30⟩ 2030 = some .ja ∧
     verstaendigungRechtzeitig ⟨2030, 7, 1⟩ ⟨2030, 7, 1⟩ 2030 = some .nein := by decide
 
-/-- Zahlung bis zum 31. Dezember verlängert; nach Zustellung am 10. Februar 2031 reicht sie bis zum 10. März 2031, am 11. März
+/-- Zahlung bis zum 31. Dezember verlängert, und vorher ist auch nach einer Zustellung nichts verloren; nach Zustellung am 10. Februar 2031 reicht sie bis zum 10. März 2031, am 11. März
 nicht mehr. Ohne Zustellung bleibt es offen. -/
 theorem verlaengerung_faelle :
     verlaengert ⟨2030, 12, 31⟩ 2030 (some ⟨2030, 12, 31⟩) none = some .ja ∧
@@ -332,18 +364,23 @@ theorem verlaengerung_faelle :
     verlaengert ⟨2031, 3, 11⟩ 2030 (some ⟨2031, 3, 11⟩) (some ⟨2031, 2, 10⟩) = some .nein ∧
     verlaengert ⟨2031, 3, 11⟩ 2030 none (some ⟨2031, 2, 10⟩) = some .nein ∧
     verlaengert ⟨2031, 3, 1⟩ 2030 none (some ⟨2031, 2, 10⟩) = some .offen ∧
-    verlaengert ⟨2031, 3, 1⟩ 2030 (some ⟨2031, 3, 1⟩) none = some .offen := by decide +kernel
+    verlaengert ⟨2031, 3, 1⟩ 2030 (some ⟨2031, 3, 1⟩) none = some .offen ∧
+    verlaengert ⟨2030, 7, 15⟩ 2030 none (some ⟨2030, 6, 1⟩) = some .offen ∧
+    verlaengert ⟨2030, 12, 31⟩ 2030 none none = some .offen := by decide +kernel
 
 /-- Tod am 10. Februar 2026: Die drei Monate enden am Sonntag, dem 10. Mai, also am Montag, dem 11. Mai. Ein schriftlicher Antrag
-der Kinder geht dem früheren der Geschwister vor; ein mündlicher zählt nicht. -/
+der Kinder geht dem früheren der Geschwister vor; ein mündlicher zählt nicht. Nach dem Tod am 21. Dezember 2019 endete die
+Frist erst am 23. März 2020 und ist darum nicht gerechnet. -/
 theorem eintritt_frist :
-    eintritt ⟨2026, 2, 10⟩ [⟨.geschwister, ⟨2026, 3, 1⟩, true⟩, ⟨.kind, ⟨2026, 5, 11⟩, true⟩] true =
+    eintritt ⟨2026, 2, 10⟩ [⟨.geschwister, ⟨2026, 3, 1⟩, true⟩, ⟨.kind, ⟨2026, 5, 11⟩, true⟩] .entrichtet =
       some (.angehoeriger .kind) ∧
-    eintritt ⟨2026, 2, 10⟩ [⟨.geschwister, ⟨2026, 3, 1⟩, true⟩, ⟨.kind, ⟨2026, 5, 12⟩, true⟩] true =
+    eintritt ⟨2026, 2, 10⟩ [⟨.geschwister, ⟨2026, 3, 1⟩, true⟩, ⟨.kind, ⟨2026, 5, 12⟩, true⟩] .entrichtet =
       some (.angehoeriger .geschwister) ∧
-    eintritt ⟨2026, 2, 10⟩ [⟨.ehegatte, ⟨2026, 3, 1⟩, false⟩] true = some .gebuehrenzahler ∧
-    eintritt ⟨2026, 2, 10⟩ [] false = some .verlassenschaft ∧
-    eintritt ⟨2020, 2, 10⟩ [] true = none ∧ eintritt ⟨2014, 2, 10⟩ [] true = none := by decide +kernel
+    eintritt ⟨2026, 2, 10⟩ [⟨.ehegatte, ⟨2026, 3, 1⟩, false⟩] .entrichtet = some .gebuehrenzahler ∧
+    eintritt ⟨2026, 2, 10⟩ [] .keineSchuld = some .verlassenschaft ∧
+    eintritt ⟨2026, 2, 10⟩ [] .geschuldetOffen = some .offen ∧
+    eintritt ⟨2020, 2, 10⟩ [] .entrichtet = none ∧ eintritt ⟨2019, 12, 21⟩ [] .entrichtet = none ∧
+    eintritt ⟨2014, 2, 10⟩ [] .entrichtet = none := by decide +kernel
 
 /-- Ein mündlicher Antrag ist nie wirksam. -/
 theorem muendlich_nie (tod : Datum) (a : Antrag) (h : a.schriftlich = false) : antragWirksam tod a = .nein := by

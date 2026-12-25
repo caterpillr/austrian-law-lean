@@ -23,8 +23,15 @@ bestattet wurden.“
 ausreichend Grabstätten zur Verfügung stehen.“ Abs 5: „Das Benützungsrecht muss vom Zeitpunkt der Vornahme einer Bestattung an
 jeweils mindestens bis zum Ablauf der in der Friedhofsordnung festgelegten Mindestruhezeit aufrecht bleiben.“
 
-**§ 40 Abs 2:** „mindestens sechs Monate vorher“ und Abs 4: „binnen drei Monaten nach Erlöschen des Benützungsrechtes zu
-entfernen“, nicht „innerhalb von einem Monat übernommen“: „gehen sie in das Eigentum der Gemeinde über.“
+§§ 38 bis 40 stehen im 2. Abschnitt ‚Benützungsrechte an gemeindlichen Bestattungsanlagen‘; § 35 (Auflassung durch
+Beschluss der Gemeindevertretung) und die Friedhofsgebühren der §§ 43 bis 45 betreffen ebenfalls gemeindliche Anlagen. Die
+Funktionen zu diesen Bestimmungen gelten nicht für kirchliche oder private Anlagen.
+
+**§ 40 Abs 4:** „Grabdenkmäler, Grabeinfassungen und sonstige Grabgegenstände sind, sofern sie nicht von der Gemeinde
+beigestellt wurden, vom bisherigen Benützungsberechtigten binnen drei Monaten nach Erlöschen des Benützungsrechtes zu
+entfernen. Andernfalls hat die Gemeinde diese Gegenstände auf Kosten des Benützungsberechtigten von der Grabstätte zu
+entfernen. Wenn die so entfernten Gegenstände vom Benützungsberechtigten nicht innerhalb von einem Monat übernommen werden,
+gehen sie in das Eigentum der Gemeinde über.“ Abs 2 verlangt die Mitteilung „mindestens sechs Monate vorher“.
 
 **§ 45 Abs 1:** „Die Gebühr für die Verlängerung des Benützungsrechtes an einer Grabstätte darf nicht höher als die
 Grabstättengebühr sein.“
@@ -50,14 +57,18 @@ davor nichts (`none`).
 
 ## Rechtsprechung
 
-Keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
-‚Enterdigung‘ und ‚Benützungsrecht AND Grabstelle‘; keine der Treffer betrifft dieses Gesetz.
+**VwGH 18. 3. 2003, 2001/11/0286** (ECLI:AT:VWGH:2003:2001110286.X00), zur Fassung LGBl. Nr. 41/1996: Die Genehmigung nach
+§ 26 Abs 2 hängt an der Zustimmung der Angehörigen nach § 3 Abs 2; das Antragsrecht ist nicht auf diese beschränkt. Rechte
+als Angehörige stehen nach § 3 Abs 6 nur denen zu, die rechtzeitig für die Bestattung sorgen. Das Modell nimmt die Zustimmung
+dieser Angehörigen als Eingabe (`zustimmung`) und prüft keine Antragsberechtigung. Abfragen am 25. 12. 2026 bei Vwgh, Lvwg,
+Vfgh und Justiz nach dem Gesetzesnamen (keine Rechtssätze) sowie nach ‚Enterdigung‘ und ‚Benützungsrecht AND Grabstelle‘.
 
 ## Nicht modelliert
 
 * §§ 1 bis 25 (Verfügung über die Leiche, Totenbeschau, Obduktion, Aufbahrung, Feuerbestattung; Fristen in
   `VbgBestG/Fristen.lean`), § 27 bis § 34 (Bestattungsanlagen, Friedhofsordnung), § 36, § 37 und § 37a.
-* § 38 Abs 1, 2 und 4, § 39 Abs 1, § 40 Abs 1 und 3, § 41 bis § 44, §§ 46 bis 55, § 56 Abs 1, §§ 57 bis 64, § 66 Abs 1, 2 und 4 bis 8.
+* § 41 (ab der Stilllegung nur noch Ausgestaltung und Instandhaltung).
+* § 38 Abs 1, 2 und 4, § 39 Abs 1, § 40 Abs 1 und 3, § 42 bis § 44, §§ 46 bis 55, § 56 Abs 1, §§ 57 bis 64, § 66 Abs 1, 2 und 4 bis 8.
 -/
 
 -- Modultabelle: §§ 26, 35, 38, 39, 40, 45, 66 Vorarlberger Bestattungsgesetz | `genehmigung_gebunden`, `altrecht_erloschen`, `auflassung_faelle`
@@ -155,7 +166,7 @@ bei Gegenständen, die sie selbst beigestellt hat (für diese greift die Vorschr
 def gemeindeDarfEntfernen (stichtag erloschen : Datum) (vonGemeindeBeigestellt : Bool) : Option Bool :=
   ab inKraft stichtag (!vonGemeindeBeigestellt && Datum.lt (erloschen.plusMonate 3) stichtag)
 
-/-- § 45 Abs 1 und 2: Verlängerungsgebühr nicht höher als die Grabstättengebühr (Cent). -/
+/-- § 45 Abs 1 (die anteilige Gebühr nach Abs 2 ist nicht modelliert): Verlängerungsgebühr nicht höher als die Grabstättengebühr (Cent). -/
 def verlaengerungsgebuehrZulaessig (stichtag : Datum) (grabstaette verlaengerung : Nat) : Option Bool :=
   ab inKraft stichtag (decide (verlaengerung ≤ grabstaette))
 
@@ -169,10 +180,12 @@ def auflassungBeschliessbar (stichtag letzteBestattung : Datum) (keinBedarf anfo
 def umbettungNoetig (stichtag bestattung : Datum) (urneImErdgrab : Bool) : Option Bool :=
   ab inKraft2009 stichtag (Datum.lt stichtag (bestattung.plusJahre (if urneImErdgrab then 5 else 20)))
 
-/-- § 66 Abs 3 (Grabstätten in Friedhöfen von Gemeinden): Ist ein vor dem 31. Dezember 1969 auf unbegrenzte Zeit eingeräumtes Recht ohne Verlängerung erloschen? `none`:
-bis zum 31. Dezember 1999 sagt das Gesetz nur, dass es „binnen 30 Jahren“ erlischt. -/
-def altrechtErloschen (stichtag : Datum) (verlaengert : Bool) : Option Bool :=
-  if verlaengert then some false
+/-- § 66 Abs 3 (Grabstätten in Friedhöfen von Gemeinden): Ist ein vor dem 31. Dezember 1969 auf unbegrenzte Zeit eingeräumtes
+Recht ohne Verlängerung erloschen? `none`: bis zum 31. Dezember 1999 sagt das Gesetz nur, dass es „binnen 30 Jahren“ erlischt;
+für ein verlängertes Recht (Dauer nach § 38) und für einen später von der Gemeinde übernommenen konfessionellen Friedhof
+(Abs 4: Frist ab der Übernahme) rechnet die Funktion nicht. -/
+def altrechtErloschen (stichtag : Datum) (verlaengert spaeterUebernommen : Bool) : Option Bool :=
+  if verlaengert || spaeterUebernommen then none
   else if Datum.lt ⟨1999, 12, 31⟩ stichtag then some true else none
 
 /-! ## Sätze -/
@@ -231,7 +244,7 @@ theorem auflassung_faelle :
 
 /-- Unbegrenzte Altrechte: ab 1. Jänner 2000 ohne Verlängerung erloschen; vorher sagt das Modell nichts. -/
 theorem altrecht_erloschen :
-    altrechtErloschen ⟨2000, 1, 1⟩ false = some true ∧ altrechtErloschen ⟨1999, 12, 31⟩ false = none ∧
-    altrechtErloschen ⟨1985, 1, 1⟩ true = some false := by decide
+    altrechtErloschen ⟨2000, 1, 1⟩ false false = some true ∧ altrechtErloschen ⟨1999, 12, 31⟩ false false = none ∧
+    altrechtErloschen ⟨2026, 1, 1⟩ true false = none ∧ altrechtErloschen ⟨2026, 1, 1⟩ false true = none := by decide
 
 end AustrianLawLean.VbgBestG.Grab

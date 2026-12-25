@@ -18,6 +18,10 @@ Geldstrafe bis zu 1 000 Euro oder mit Ersatzfreiheitsstrafe bis zu 14 Tagen best
 In Kraft seit 1. Jänner 2019. `strafbarkeit` nimmt den Tag der Tat und sagt für frühere Taten nichts (`none`): Für sie gilt
 nach § 1 Abs 2 VStG grundsätzlich das damalige Recht, das nicht modelliert ist.
 
+§ 8 Abs 1 VStG (`NOR12063090`): Wegen Versuches unterliegt der Strafe, wer vorsätzlich eine zur Ausführung führende Handlung
+unternimmt; nach Abs 2 nicht, wer freiwillig zurücktritt. Daher die Eingaben `vorsatz` und `ruecktritt`, die nur beim Versuch
+zählen.
+
 ## Lesarten
 
 * „Zuwiderhandelt“ und die Pietätsverletzung sind Eingaben; ob ein Verhalten den Tatbestand erfüllt, ist nicht modelliert.
@@ -52,13 +56,17 @@ structure Tat where
   pietaetVerletzt : Bool
   /-- Nur versucht. -/
   versuch : Bool
+  /-- Vorsätzlich (zählt nur beim Versuch). -/
+  vorsatz : Bool
+  /-- Freiwillig aufgegeben oder den Erfolg abgewendet (zählt nur beim Versuch). -/
+  ruecktritt : Bool
   /-- Der Sachverhalt ist auch von einem ordentlichen Gericht zu ahnden. -/
   gerichtlich : Bool
 
-/-- § 41 Abs 1 und 2 BgldLBG: Höchststrafe 1 000 Euro. Der Versuch ist strafbar und ändert daher nichts. -/
+/-- § 41 Abs 1 und 2 BgldLBG: Höchststrafe 1 000 Euro. Der Versuch ist strafbar, mit den Grenzen des § 8 VStG. -/
 def strafbarkeit (tattag : Datum) (t : Tat) : Option Strafbarkeit :=
   abInKraft tattag <|
-    if !(t.zuwiderhandlung || t.pietaetVerletzt) then .nichtErfasst
+    if !(t.zuwiderhandlung || t.pietaetVerletzt) || (t.versuch && (!t.vorsatz || t.ruecktritt)) then .nichtErfasst
     else if t.gerichtlich then .verdraengt
     else .uebertretung 100000
 
@@ -70,23 +78,32 @@ def ersatzfreiheitsstrafeZulaessig (tattag : Datum) (tage : Nat) : Option Bool :
 theorem gericht_geht_vor (d : Datum) (t : Tat) (h : t.gerichtlich = true) (n : Nat) :
     strafbarkeit d t ≠ some (.uebertretung n) := by
   unfold strafbarkeit abInKraft
-  cases t.zuwiderhandlung <;> cases t.pietaetVerletzt <;> simp [h] <;> split <;> simp
+  rw [h]
+  split <;> (try split) <;> simp
 
 /-- Anwendung: eine Störung der Totenruhe, die auch vor Gericht gehört. -/
-example : strafbarkeit ⟨2026, 1, 1⟩ ⟨true, true, false, true⟩ ≠ some (.uebertretung 100000) :=
+example : strafbarkeit ⟨2026, 1, 1⟩ ⟨true, true, false, true, false, true⟩ ≠ some (.uebertretung 100000) :=
   gericht_geht_vor _ _ rfl _
 
-/-- Der Versuch wird wie die Vollendung behandelt (§ 41 Abs 2). -/
-theorem versuch_strafbar (d : Datum) (t : Tat) :
-    strafbarkeit d { t with versuch := true } = strafbarkeit d { t with versuch := false } := rfl
+/-- Der vorsätzliche Versuch ohne Rücktritt wird wie die Vollendung behandelt (§ 41 Abs 2, § 8 VStG). -/
+theorem versuch_strafbar (d : Datum) (t : Tat) (hv : t.vorsatz = true) (hr : t.ruecktritt = false) :
+    strafbarkeit d { t with versuch := true } = strafbarkeit d { t with versuch := false } := by
+  simp [strafbarkeit, hv, hr]
+
+/-- Anwendung: vorsätzlicher Versuch. -/
+example : strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, true, true, false, false⟩ =
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, true, false, false⟩ :=
+  versuch_strafbar _ ⟨true, false, false, true, false, false⟩ rfl rfl
 
 /-- Anwendung: Pietätsverletzung allein reicht; ohne beides nicht; vor 2019 keine Antwort; 14 Tage ja, 15 nein. -/
 theorem straf_faelle :
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, true, false, false⟩ = some (.uebertretung 100000) ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, true, false⟩ = some (.uebertretung 100000) ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, false, false⟩ = some .nichtErfasst ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, true⟩ = some .verdraengt ∧
-    strafbarkeit ⟨2018, 12, 31⟩ ⟨true, false, false, false⟩ = none ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, true, false, false, false, false⟩ = some (.uebertretung 100000) ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, true, true, false, false⟩ = some (.uebertretung 100000) ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, true, false, false, false⟩ = some .nichtErfasst ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, true, true, true, false⟩ = some .nichtErfasst ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, false, true, false, false⟩ = some .nichtErfasst ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, true, false, true⟩ = some .verdraengt ∧
+    strafbarkeit ⟨2018, 12, 31⟩ ⟨true, false, false, false, false, false⟩ = none ∧
     ersatzfreiheitsstrafeZulaessig ⟨2026, 1, 1⟩ 14 = some true ∧
     ersatzfreiheitsstrafeZulaessig ⟨2026, 1, 1⟩ 15 = some false := by decide
 

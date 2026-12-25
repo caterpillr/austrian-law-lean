@@ -6,8 +6,8 @@ import AustrianLawLean.BgldLBG.Grab
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 10000519, Fassung vom 25. Dezember 2026,
-CC BY 4.0. § 23 (`LSB12005884`), § 29 (`LSB12005890`), § 33 (`LSB12005894`), §§ 38 bis 40 (`LSB12005899`,
-`LSB12005900`, `LSB12005901`), alle in Kraft seit 1. Oktober 1986; § 31 (`LSB40012691`, in Kraft seit 1. Juni 2011);
+CC BY 4.0. § 23 (`LSB12005884`), § 29 (`LSB12005890`), § 33 (`LSB12005894`), §§ 39 und 40 (`LSB12005900`,
+`LSB12005901`), alle in Kraft seit 1. Oktober 1986; § 31 (`LSB40012691`, in Kraft seit 1. Juni 2011);
 § 32 (`LSB12005893`, in Kraft seit 1. April 1989).
 
 **§ 29 Abs 3:** „Das Benutzungsrecht wird auf die Dauer von zehn Jahren oder ein Vielfaches von zehn Jahren verliehen und kann
@@ -20,6 +20,9 @@ gewährleistet und das Benutzungsrecht für eine im Gemeindegebiet wohnhafte Per
 des Todes des Benutzungsberechtigten bestimmt sich die Rechtsnachfolge im Benutzungsrecht zuerst nach der ausdrücklichen
 Verfügung des vorherigen Benutzungsberechtigten, sodann nach der Einigung der Erben und, wenn auch eine solche nicht zustande
 kommt, nach der tatsächlichen Erbfolge.“
+
+§§ 28 bis 40 stehen im IV. Abschnitt, ‚Sonderbestimmungen für Bestattungsanlagen der Gemeinden‘: Die Regeln zum
+Benutzungsrecht und zu den Gebühren gelten nur für gemeindliche Anlagen (§ 28 Abs 1).
 
 **§ 33 Abs 2:** „Werden die Gegenstände trotz schriftlicher Aufforderung der Gemeinde vom bisherigen Benutzungsberechtigten
 nicht an sich genommen, so verfallen sie nach dreijähriger Lagerung zugunsten der Gemeinde.“
@@ -41,6 +44,8 @@ Die §§ 23, 29, 33 und 38 bis 40 gelten seit 1. Oktober 1986, § 32 seit 1. Apr
 * §§ 39 und 40 sind Sollvorschriften: Die Funktionen heißen `…ImRahmen` und sagen nur, ob der Betrag die genannte Grenze
   einhält, nicht ob eine höhere Gebühr rechtswidrig wäre. Beträge in Cent.
 * § 33 Abs 1: „innerhalb einer Frist von 6 Monaten“, am letzten Tag noch nicht.
+* § 31 Abs 2: Wohnt unter gleich nahen Verwandten niemand in der Gemeinde, sagt der Text nicht ausdrücklich, wer vertritt; das
+  Modell nimmt auch dann den ältesten.
 
 ## Rechtsprechung
 
@@ -51,6 +56,8 @@ Keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und J
 
 * §§ 1 bis 18, §§ 19 bis 22 (Totenbeschau, Obduktion, Bestattungsarten; Fristen in `SbgLBG/Fristen.lean`), § 23 Abs 2 bis 4,
   §§ 24 bis 28 (Bestattungsanlagen), § 29 Abs 1, 2 und 5, § 30 (Arten der Grabstellen).
+* § 23 Abs 4 (Ausnahmen für die staatliche Kriegsgräberfürsorge), § 34 (ältere Benutzungsrechte: unbestimmte gelten bis zur
+  Schließung oder Auflassung).
 * § 32 Abs 3 und § 33 Abs 3 (Schließung und Auflassung), §§ 34 bis 37, 41 bis 45a (Gebühren), §§ 47 bis 49.
 -/
 
@@ -107,19 +114,22 @@ inductive Uebertragung where
   | unwirksam
   /-- Instandhaltung und Wohnsitz im Gemeindegebiet: die Zustimmung ist zu erteilen. -/
   | zustimmungPflicht
+  /-- Friedhof geschlossen oder aufgelassen: Ab dann dürfen Benutzungsrechte nicht mehr verliehen werden (§ 28 Abs 2), also
+  auch nicht neu an den Erwerber. -/
+  | ausgeschlossen
   /-- Die Voraussetzungen der Pflicht fehlen; ob die Gemeinde dennoch zustimmen darf, regelt das Gesetz nicht. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 31 Abs 1. `zustimmung`: die Gemeinde hat zugestimmt. -/
-def uebertragungUnterLebenden (stichtag : Datum) (instandhaltung gemeindewohnsitz zustimmung : Bool) :
-    Option (Uebertragung × Bool) :=
+/-- § 31 Abs 1 Satz 1 und 2 mit § 28 Abs 2: Muss die Gemeinde zustimmen? -/
+def uebertragungUnterLebenden (stichtag : Datum) (instandhaltung gemeindewohnsitz geschlossen : Bool) : Option Uebertragung :=
   ab inKraft31 stichtag
-    (if instandhaltung && gemeindewohnsitz then .zustimmungPflicht else .nichtGeregelt, zustimmung)
+    (if geschlossen then .ausgeschlossen
+     else if instandhaltung && gemeindewohnsitz then .zustimmungPflicht else .nichtGeregelt)
 
-/-- § 31 Abs 1 letzter Satz: Wirkt die Übertragung? -/
-def uebertragungWirksam (stichtag : Datum) (zustimmung : Bool) : Option Bool :=
-  ab inKraft31 stichtag zustimmung
+/-- § 31 Abs 1: Wirkt die Übertragung? Nur mit Zustimmung und gleichzeitiger Neuverleihung an den Erwerber. -/
+def uebertragungWirksam (stichtag : Datum) (zustimmung neuverleihung : Bool) : Option Bool :=
+  ab inKraft31 stichtag (zustimmung && neuverleihung)
 
 /-- § 31 Abs 2 Satz 1: Wonach sich die Nachfolge richtet. -/
 inductive Nachfolge where
@@ -166,17 +176,18 @@ def vertreter : List Verwandter → Option Verwandter
 def benachrichtigungRechtzeitig (stichtag zustellung ablauf : Datum) : Option Wertung :=
   ab inKraft32 stichtag (BgldLBG.Grab.mindestensMonateVor 6 zustellung ablauf)
 
-/-- § 32 Abs 2 Satz 1: Der Anschlag ist im Dezember des Jahres vor dem Erlöschen und währt das ganze Kalenderjahr. -/
-def anschlagRichtig (stichtag anschlag : Datum) (ablaufjahr : Nat) : Option Bool :=
-  ab inKraft32 stichtag (anschlag.jahr + 1 == ablaufjahr && anschlag.monat == 12)
+/-- § 32 Abs 2 Satz 1: Der Anschlag erfolgt im Dezember des Jahres vor dem Erlöschen und währt das ganze Kalenderjahr
+(`ganzjaehrig`). -/
+def anschlagRichtig (stichtag anschlag : Datum) (ablaufjahr : Nat) (ganzjaehrig : Bool) : Option Bool :=
+  ab inKraft32 stichtag (anschlag.jahr + 1 == ablaufjahr && anschlag.monat == 12 && ganzjaehrig)
 
 /-- § 33 Abs 1: Nach sechs Monaten können Leichenreste und Urnen in ein Gemeinschaftsgrab. -/
 def gemeinschaftsgrabZulaessig (stichtag ende : Datum) : Option Bool :=
   ab inKraft stichtag (Datum.lt (ende.plusMonate 6) stichtag)
 
 /-- § 33 Abs 2: Verfall nach dreijähriger Lagerung, wenn die Gegenstände trotz schriftlicher Aufforderung nicht abgeholt wurden. -/
-def verfallen (stichtag lagerbeginn : Datum) (aufgefordert : Bool) : Option Bool :=
-  ab inKraft stichtag (aufgefordert && Datum.lt (lagerbeginn.plusJahre 3) stichtag)
+def verfallen (stichtag lagerbeginn : Datum) (aufgefordert abgeholt : Bool) : Option Bool :=
+  ab inKraft stichtag (aufgefordert && !abgeholt && Datum.lt (lagerbeginn.plusJahre 3) stichtag)
 
 /-- § 39: Beisetzungsgebühr innerhalb der Grenze (halbe Grabstellengebühr für zehn Jahre). -/
 def beisetzungImRahmen (stichtag : Datum) (grabstellengebuehr beisetzung : Nat) : Option Bool :=
@@ -202,14 +213,17 @@ theorem ruhefrist_verlaengern :
     verlaengerungNoetig ⟨1986, 9, 30⟩ ⟨1987, 1, 1⟩ false = none ∧
     dauerZulaessig 10 = true ∧ dauerZulaessig 30 = true ∧ dauerZulaessig 0 = false ∧ dauerZulaessig 15 = false := by decide
 
-/-- Enterdigung und Übertragung: ohne Zustimmung unwirksam; die Pflicht zur Zustimmung braucht beides. -/
+/-- Enterdigung und Übertragung: ohne Zustimmung oder Neuverleihung unwirksam; die Pflicht zur Zustimmung braucht beides und
+einen offenen Friedhof. -/
 theorem uebertragung_faelle :
     enterdigung ⟨2026, 1, 1⟩ false .nein = some .bewilligungMoeglich ∧
     enterdigung ⟨2026, 1, 1⟩ false .ja = some .zuVersagen ∧ enterdigung ⟨2026, 1, 1⟩ false .offen = some .offen ∧
     enterdigung ⟨2026, 1, 1⟩ true .ja = some .behoerdlich ∧
-    uebertragungWirksam ⟨2026, 1, 1⟩ false = some false ∧ uebertragungWirksam ⟨2011, 5, 31⟩ true = none ∧
-    uebertragungUnterLebenden ⟨2026, 1, 1⟩ true true false = some (.zustimmungPflicht, false) ∧
-    uebertragungUnterLebenden ⟨2026, 1, 1⟩ true false true = some (.nichtGeregelt, true) := by decide
+    uebertragungWirksam ⟨2026, 1, 1⟩ false true = some false ∧ uebertragungWirksam ⟨2026, 1, 1⟩ true false = some false ∧
+    uebertragungWirksam ⟨2026, 1, 1⟩ true true = some true ∧ uebertragungWirksam ⟨2011, 5, 31⟩ true true = none ∧
+    uebertragungUnterLebenden ⟨2026, 1, 1⟩ true true false = some .zustimmungPflicht ∧
+    uebertragungUnterLebenden ⟨2026, 1, 1⟩ true false false = some .nichtGeregelt ∧
+    uebertragungUnterLebenden ⟨2026, 1, 1⟩ true true true = some .ausgeschlossen := by decide
 
 /-- Reihenfolge der Nachfolge: Verfügung vor Einigung vor Erbfolge. -/
 theorem nachfolge_reihenfolge :
@@ -226,13 +240,16 @@ theorem vertreter_aeltester :
 
 /-- Verfahren nach Ablauf: Anschlag im Dezember davor; sechs Monate für das Gemeinschaftsgrab; drei Jahre Lagerung. -/
 theorem fristen_nach_ablauf :
-    anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 = some true ∧
-    anschlagRichtig ⟨2026, 11, 30⟩ ⟨2026, 11, 30⟩ 2027 = some false ∧
-    anschlagRichtig ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ 2027 = some false ∧
+    anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 true = some true ∧
+    anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 false = some false ∧
+    anschlagRichtig ⟨2026, 11, 30⟩ ⟨2026, 11, 30⟩ 2027 true = some false ∧
+    anschlagRichtig ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ 2027 true = some false ∧
     gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 31⟩ = some true ∧
     gemeinschaftsgrabZulaessig ⟨2027, 6, 30⟩ ⟨2026, 12, 31⟩ = some false ∧
-    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ true = some true ∧ verfallen ⟨2030, 1, 1⟩ ⟨2027, 1, 1⟩ true = some false ∧
-    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ false = some false ∧
+    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ true false = some true ∧
+    verfallen ⟨2030, 1, 1⟩ ⟨2027, 1, 1⟩ true false = some false ∧
+    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ false false = some false ∧
+    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ true true = some false ∧
     benachrichtigungRechtzeitig ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ⟨2027, 12, 31⟩ = some .ja ∧
     benachrichtigungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩ = some .nein := by decide
 

@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Oö. Leichenbestattungsgesetz 1985, Gesetzesnummer 10000224, Fassung vom 25. Dezember 2026, CC BY 4.0. § 17
 (`LOO40024876`), § 20 (`LOO40024878`), § 21 (`LOO40024879`), § 21a (`LOO40024880`), alle in Kraft seit 19. April 2024;
-§ 18 (`LOO40024877`), § 26 (`LOO12002821`, in Kraft seit 20. April 1985).
+§ 26 (`LOO12002821`, in Kraft seit 20. April 1985).
 
 **§ 17 Abs 2:** „Bestattungsart und Bestattungsort richten sich nach dem Willen der bzw. des Verstorbenen. Liegt kein
 eindeutig erkennbarer Wille der bzw. des Verstorbenen vor oder ist er nicht durchführbar, steht der Person die Festlegung von
@@ -33,6 +33,10 @@ der jeweiligen Fassung nichts (`none`).
 
 ## Rechnung (Lesarten)
 
+* Teilasche: § 21a Abs 5 verbietet für die entnommene Teilmenge das Verstreuen außerhalb einer Anlage nur an allgemein
+  zugänglichen Orten, § 21 Abs 5 und § 21a Abs 4 verbieten das Verstreuen der Asche außerhalb ganz. Ob die Teilmenge an einem
+  nicht zugänglichen Ort verstreut werden darf, ist offen; `teilascheOrtVerboten` sagt darüber nichts.
+
 * § 21a Abs 1 verlangt für die Bewilligung, dass „die antragstellende Person und die Umstände der beabsichtigten Beisetzung
   oder Aufbewahrung erwarten lassen, dass die Urne pietät- und würdevoll behandelt wird“; das ist eine Wertung.
 * § 26 Abs 2 bindet den Bürgermeister („hat … zu bewilligen“): Stehen keine Bedenken entgegen, ist zu bewilligen. Eine
@@ -40,14 +44,16 @@ der jeweiligen Fassung nichts (`none`).
 
 ## Rechtsprechung
 
-Keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
-‚Enterdigung‘; keine der Treffer betrifft dieses Gesetz.
+OGH 27. 10. 1999, 7Ob225/99k (ECLI:AT:OGH0002:1999:0070OB00225.99K.1027.000): behandelt neben dem zivilrechtlichen
+Bestimmungsrecht der Angehörigen über den Leichnam § 17 in der damaligen Fassung. Die heutige Fassung nennt die besorgende
+Person; die Entscheidung ist nicht modelliert. Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem
+Gesetzesnamen (keine Rechtssätze) sowie nach ‚Enterdigung‘.
 
 ## Nicht modelliert
 
 * §§ 1 bis 14 (Totenbeschau, Obduktion; § 10 Abs 5 Rangfolge der Angehörigen), § 15 und § 16 (Fristen in
   `OoeLBG/Fristen.lean`, Aufbahrung), § 17 Abs 1.
-* § 18 Abs 2 bis 4 (Totenbeschauschein, Begräbnisstätte außerhalb eines Friedhofs), § 19, § 20 Abs 1 bis 4, § 21 Abs 1 bis 3,
+* § 18, § 26 Abs 3, das zivilrechtliche Totenfürsorgerecht; § 18 Abs 2 bis 4 (Totenbeschauschein, Begräbnisstätte außerhalb eines Friedhofs), § 19, § 20 Abs 1 bis 4, § 21 Abs 1 bis 3,
   § 21a Abs 2 und 3 (Ausfolgung der Urne).
 * §§ 22 bis 25, 27 bis 29 (Überführung), §§ 30 bis 38b (Bestattungsanlagen, Friedhofsordnung, Behörden), §§ 40 bis 42.
 -/
@@ -90,11 +96,23 @@ def festlegung (stichtag : Datum) (wille : Option Art) (durchfuehrbar : Bool) : 
     | some a => if durchfuehrbar then .wille a else .besorgende
     | none => .besorgende
 
-/-- § 17 Abs 3 und 4: Gemeinsame Bestattung. Tot- oder Fehlgeburten, Leichenteile und abgetrennte Körperteile dürfen in
-Sammelbestattung, aber nicht mit einer anderen Leiche bestattet werden; Ausnahme: Tot- oder Fehlgeburt mit der gemeinsam
-verstorbenen Mutter. -/
-def gemeinsamMitAndererLeiche (stichtag : Datum) (totOderFehlgeburt mitVerstorbenerMutter : Bool) : Option Bool :=
-  ab inKraft stichtag (totOderFehlgeburt && mitVerstorbenerMutter)
+/-- Was bestattet wird (§ 17 Abs 3). -/
+inductive Bestattetes where
+  | totOderFehlgeburt
+  /-- Leichenteile und abgetrennte menschliche Körperteile. -/
+  | koerperteil
+  /-- Eine andere Leiche: § 17 Abs 3 und 4 sagen dazu nichts. -/
+  | leiche
+  deriving DecidableEq, Repr
+
+/-- § 17 Abs 3 und 4: Darf es zusammen mit einer anderen Leiche bestattet werden? Tot- oder Fehlgeburten, Leichenteile und
+abgetrennte Körperteile dürfen in Sammelbestattung, aber nicht mit einer anderen Leiche; Ausnahme: Tot- oder Fehlgeburt mit
+der gemeinsam verstorbenen Mutter. `none` für eine andere Leiche (nicht geregelt). -/
+def gemeinsamMitAndererLeiche (stichtag : Datum) (was : Bestattetes) (mitVerstorbenerMutter : Bool) : Option Bool :=
+  match was with
+  | .totOderFehlgeburt => ab inKraft stichtag mitVerstorbenerMutter
+  | .koerperteil => ab inKraft stichtag false
+  | .leiche => none
 
 /-- § 21 Abs 1, 4 und 5: was auf einem Friedhof oder in einer Urnenstätte mit Urne oder Asche zulässig ist. -/
 structure Gewaesser where
@@ -134,7 +152,7 @@ def urneAussen (stichtag : Datum) (beantragt allgemeinZugaenglich : Bool) (pieta
       | .offen => .offen
 
 /-- § 21a Abs 4: Außerhalb einer Bestattungsanlage darf weder versenkt noch verstreut werden, auch nicht mit Bewilligung. -/
-def versenkenOderVerstreuenAussen (stichtag : Datum) : Option Bool :=
+def versenkenOderVerstreuenAussen (stichtag : Datum) (_bewilligt : Bool) : Option Bool :=
   ab inKraft stichtag false
 
 /-- Wer eine Teilmenge der Asche verlangen kann (§ 20 Abs 5). -/
@@ -230,12 +248,21 @@ theorem urne_aussen :
 Teilmenge für nahe Angehörige nur ohne gegenteilige Anordnung. -/
 theorem asche_faelle :
     verstreuen ⟨2026, 1, 1⟩ true = some true ∧ verstreuen ⟨2026, 1, 1⟩ false = some false ∧
-    versenkenOderVerstreuenAussen ⟨2026, 1, 1⟩ = some false ∧
+    versenkenOderVerstreuenAussen ⟨2026, 1, 1⟩ true = some false ∧
     teilascheZulaessig ⟨2026, 1, 1⟩ false .kind = some true ∧ teilascheZulaessig ⟨2026, 1, 1⟩ true .kind = some false ∧
     teilascheZulaessig ⟨2026, 1, 1⟩ false .andere = some false ∧
     teilascheOrtVerboten ⟨2026, 1, 1⟩ true = some true ∧ teilascheOrtVerboten ⟨2026, 1, 1⟩ false = some false ∧
-    gemeinsamMitAndererLeiche ⟨2026, 1, 1⟩ true true = some true ∧
-    gemeinsamMitAndererLeiche ⟨2026, 1, 1⟩ true false = some false ∧
-    gemeinsamMitAndererLeiche ⟨2026, 1, 1⟩ false true = some false := by decide
+    gemeinsamMitAndererLeiche ⟨2026, 1, 1⟩ .totOderFehlgeburt true = some true ∧
+    gemeinsamMitAndererLeiche ⟨2026, 1, 1⟩ .totOderFehlgeburt false = some false ∧
+    gemeinsamMitAndererLeiche ⟨2026, 1, 1⟩ .koerperteil true = some false ∧
+    gemeinsamMitAndererLeiche ⟨2026, 1, 1⟩ .leiche false = none := by decide
+
+/-- Eine Bewilligung der Urne ändert am Verbot außerhalb der Anlage nichts (§ 21a Abs 4). -/
+theorem bewilligung_unerheblich (d : Datum) :
+    versenkenOderVerstreuenAussen d true = versenkenOderVerstreuenAussen d false := rfl
+
+/-- Anwendung: 2026. -/
+example : versenkenOderVerstreuenAussen ⟨2026, 1, 1⟩ true = versenkenOderVerstreuenAussen ⟨2026, 1, 1⟩ false :=
+  bewilligung_unerheblich _
 
 end AustrianLawLean.OoeLBG.Grab
