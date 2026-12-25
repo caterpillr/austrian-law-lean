@@ -140,6 +140,7 @@ SEITEN = [
 UEBERSICHT_SEITEN = [
     ("site/altersgrenzen.md", "altersgrenzen.html", "Altersgrenzen", "Was ab welchem Geburtstag gilt, von der Geburt bis zur Pension."),
     ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
+    ("site/fristen.md", "fristen.html", "Fristen im Alltag", "Wie lange haben Sie Zeit? Beschwerde, Rücktritt, Gewährleistung, Verjährung und mehr."),
     ("site/pflichtexemplare.md", "pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
 ]
 SEITEN += [(quelle, ausgabe) for quelle, ausgabe, _, _ in UEBERSICHT_SEITEN]
@@ -1771,6 +1772,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
+    "Alltagsfristen": 6,  # AustrianLawLean/Fragen/Alltagsfristen.lean
     "Opferfuersorge": 2,  # AustrianLawLean/Fragen/Opferfuersorge.lean
     "AlterAbWann": 1,  # AustrianLawLean/Fragen/AlterAbWann.lean (Mitversicherung, Religion)
     "Zivildienst": 7,  # AustrianLawLean/Fragen/Zivildienst.lean (wie Wehrpflicht)
