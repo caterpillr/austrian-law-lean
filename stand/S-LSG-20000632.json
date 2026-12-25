@@ -1,0 +1,79 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000632",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "S.LSG",
+      "gesetzesnummer": "20000632",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LSB40014154",
+      "hash": "sha256:bc9937ddd94bf1707c523561f7d84ff37f339349663bbc73c16e531258395d8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLSG/Hundehaltung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "S.LSG",
+      "gesetzesnummer": "20000632",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40014148",
+      "hash": "sha256:275ff3c46193a509a2df0a706ac1c4631e2573c387a38c006c45d25548c1b32a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLSG/Hundehaltung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "S.LSG",
+      "gesetzesnummer": "20000632",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40022489",
+      "hash": "sha256:c68980ef8597dd83f8b88a1a40a31e3919b08a6d173252660c2b1359c2af79cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLSG/Hundehaltung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "S.LSG",
+      "gesetzesnummer": "20000632",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40014150",
+      "hash": "sha256:4176f22f33413324e813f5d46a90f5c2d4b55277ff2719eb30a5becec467a242",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLSG/Hundehaltung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "S.LSG",
+      "gesetzesnummer": "20000632",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40014151",
+      "hash": "sha256:fab4b80a4b0fa1f3c60ece806d47ea24dfb8dc82eba475995e0e2a66c0316b90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLSG/Hundehaltung.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

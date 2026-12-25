@@ -203,15 +203,16 @@ stellt die Rechnung mit dem ganzen Bauteil zum Vergleich daneben und ist nicht d
 
 ## Nicht modelliert
 
-* § 12 Abs 5 außer Vordächern, Dachvorsprüngen und Balkonen (Lichtschächte, Kellerabgänge und ihre Überdachungen, Erker),
-  § 15 Abs 6 (Keller unter der Terrasse), § 23 Abs 4, 5 und 9 (Altbestand vor dem 1. 3. 1991, Wärmedämmung).
+* Lichtschächte, Kellerabgänge und Erker (§ 12 Abs 5) sowie der Keller unter der Terrasse (§ 15 Abs 6) stehen je Bauteil in
+  `AustrianLawLean.WKlG.Anlagen`, ihre Zurechnung fließt nicht in `bebauteFlaeche` ein; Altbestand und Wärmedämmung
+  (§ 23) in `AustrianLawLean.WKlG.Altbestand`.
 * Die Berechnung der bebauten Fläche nach § 80 Abs 1 BO für Wien, der Gesamtkubatur und des verglichenen Geländes: Sie sind
   Eingaben (`Gebaeude.flaeche`, `Gebaeude.kubatur`, `Gebaeude.hoehe`).
-* § 14 Abs 1 und 2 (Abstände zu Verkehrsflächen und Aufschließungswegen), Baufluchtlinien des Bebauungsplans, § 15 außer
-  Abs 1, § 16 Abs 2 erster Satz, Abs 3 erster Halbsatz (Stadtbild): alle nur in der Wertung `uebrige` von `zulaessigkeit`;
-  § 17 (Öffnungszeiten der Anlagen).
-* Gemeinschaftsanlagen und Stellplätze (§ 7 Abs 2 bis 4, § 13 Abs 4), Aufschließung und Kanal (§§ 5, 6), die Abteilung von
-  Kleingärten; § 5 Abs 3 und 4 sind Sollvorschriften und gehen nur in Befunde ein.
+* Abstände zu Verkehrsflächen und Wegen (§ 14 Abs 1 und 2) und Teile des § 15 stehen in `AustrianLawLean.WKlG.Anlagen`,
+  Wege, Kanal, Stellplätze, Gebäude auf Gemeinschaftsflächen und Öffnungszeiten (§§ 6, 7, 13 Abs 4, 17) in
+  `AustrianLawLean.WKlG.Gemeinschaft`; keines davon geht in `zulaessigkeit` ein (dort nur in der Wertung `uebrige`).
+  § 16 Abs 2 erster Satz und Abs 3 erster Halbsatz (Stadtbild), § 5 und die Abteilung von Kleingärten sind nicht
+  modelliert; § 5 Abs 3 und 4 sind Sollvorschriften und gehen nur in Befunde ein.
 * Welches von mehreren Nebengebäuden nach § 12 Abs 4 nicht eingerechnet wird: Das Modell nimmt das ausdrücklich bezeichnete
   (`Vorhaben.huette`).
 

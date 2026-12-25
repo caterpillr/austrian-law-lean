@@ -59,6 +59,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/WKlG/Fristen.lean",
         "AustrianLawLean/WKlG/Verfahren.lean"
       ]
     },
@@ -88,6 +89,8 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/WKlG/Bebauung.lean",
+        "AustrianLawLean/WKlG/Fristen.lean",
+        "AustrianLawLean/WKlG/Gemeinschaft.lean",
         "AustrianLawLean/WKlG/Verfahren.lean"
       ]
     },
@@ -102,8 +105,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WKlG/Verfahren.lean",
-        "AustrianLawLean/Faelle/Kleingarten.lean"
+        "AustrianLawLean/Faelle/Kleingarten.lean",
+        "AustrianLawLean/WKlG/Fristen.lean",
+        "AustrianLawLean/WKlG/Verfahren.lean"
       ]
     },
     {
@@ -131,8 +135,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WKlG/Bebauung.lean",
-        "AustrianLawLean/Faelle/Kleingarten.lean"
+        "AustrianLawLean/Faelle/Kleingarten.lean",
+        "AustrianLawLean/WKlG/Anlagen.lean",
+        "AustrianLawLean/WKlG/Bebauung.lean"
       ],
       "historisch": [
         "LWI40001409",
@@ -150,8 +155,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/Faelle/Kleingarten.lean",
         "AustrianLawLean/WKlG/Bebauung.lean",
-        "AustrianLawLean/Faelle/Kleingarten.lean"
+        "AustrianLawLean/WKlG/Gemeinschaft.lean"
       ]
     },
     {
@@ -165,8 +171,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WKlG/Bebauung.lean",
-        "AustrianLawLean/Faelle/Kleingarten.lean"
+        "AustrianLawLean/Faelle/Kleingarten.lean",
+        "AustrianLawLean/WKlG/Anlagen.lean",
+        "AustrianLawLean/WKlG/Bebauung.lean"
       ]
     },
     {
@@ -180,8 +187,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WKlG/Bebauung.lean",
-        "AustrianLawLean/Faelle/Kleingarten.lean"
+        "AustrianLawLean/Faelle/Kleingarten.lean",
+        "AustrianLawLean/WKlG/Anlagen.lean",
+        "AustrianLawLean/WKlG/Bebauung.lean"
       ]
     },
     {
@@ -197,6 +205,66 @@
       "dateien": [
         "AustrianLawLean/WKlG/Bebauung.lean",
         "AustrianLawLean/Faelle/Kleingarten.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40001403",
+      "hash": "sha256:dd7f1d57497f43d3cc3ddf0dcdef4a54caa96e4288577afb7f84eebcd4b193ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WKlG/Gemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40001414",
+      "hash": "sha256:fe9c0185cf38124e5076d1b428dbccc7930e20db29fbc1b161f3947a5b0a3aec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WKlG/Gemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LWI40013215",
+      "hash": "sha256:030d51f9705d2675c9feaee320828f5fa5e2bd58b9ace037e6242a739a6424c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WKlG/Gemeinschaft.lean"
+      ]
+    },
+    {
+      "kurz": "WKlG 1996",
+      "gesetzesnummer": "20000061",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40013154",
+      "hash": "sha256:5db27bbf4a20220c26f801c3c97da42fd76a370a0d1aaafd23aca93c8a222316",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WKlG/Altbestand.lean"
+      ],
+      "historisch": [
+        "LWI40001420",
+        "LWI40010077"
       ]
     }
   ]

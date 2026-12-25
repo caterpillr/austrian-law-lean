@@ -34,6 +34,21 @@
         "AustrianLawLean/StmkLBG/Angehoerige.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
       ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40000225",
+      "hash": "sha256:7b1acbe8149f520846ebebef6d714d0c2b710c6b9eb07dc4fb86f4168349ea5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Urne.lean"
+      ],
+      "notiz": "Abs 3 und 5: Urne außerhalb, Vergraben und Verstreuen"
     }
   ]
 }

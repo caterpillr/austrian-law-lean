@@ -7,21 +7,29 @@ import AustrianLawLean.WrTHG.Pflichthunde
 import AustrianLawLean.HAG.Hundeabgabe
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
 import AustrianLawLean.NOeHHG.Fuehren
+import AustrianLawLean.StLSG.Tierhaltung
+import AustrianLawLean.OoeHHG.Hundehaltung
+import AustrianLawLean.BgldLSG.Hundehaltung
+import AustrianLawLean.KtnLSiG.Hundehaltung
+import AustrianLawLean.SbgLSG.Hundehaltung
+import AustrianLawLean.TirLPG.Hundehaltung
+import AustrianLawLean.VbgLSG.Hundehaltung
 
 /-!
-# Hundehaltung nach Bundesland (Wien und Niederösterreich im Vergleich)
+# Hundehaltung nach Bundesland
 
 Die Tierhaltung im Alltag ist zum großen Teil Landessache: Leinen- und Maulkorbpflicht, Listenhunde,
 Sachkunde, Haftpflicht, Hundeabgabe. Der Bund regelt im Tierschutzgesetz die Tierquälerei, die
-Sachkunde (seit 1. Juli 2026) und die Kennzeichnung (Modul `TSchG`). Von den neun Ländern sind zwei
-ausgeführt: **Wien** (Wiener Tierhaltegesetz, Modul `WrTHG`, dazu das Hundeabgabegesetz, Modul `HAG`) und
-**Niederösterreich** (NÖ Hundehaltegesetz, Modul `NOeHHG`). Für die übrigen sieben Länder antworten die
-Funktionen mit `none`.
+Sachkunde (seit 1. Juli 2026) und die Kennzeichnung (Modul `TSchG`). Leine oder Maulkorb im Ort
+(`leineImOrtPflichtErfuellt`) und die Mindestsumme der Haftpflicht (`haftpflichtMindestsumme`) sind für alle neun
+Länder ausgeführt. Listenhunde sind nur für Wien, Niederösterreich und Oberösterreich ausgeführt, die
+Strafrahmen, die Hundeabgabe und die Nachweise nur für Wien und Niederösterreich (die Sachkunde der übrigen
+Länder steht in `Hundehaltung.Uebersicht`).
 
-**Ehrlichkeit:** `none` heißt „das Modell weiß es nicht“, nicht „gibt es nicht“. `some` gilt nur im Rahmen
+**Ehrlichkeit:** `none` heißt „das Modell sagt dazu nichts“, nicht „gibt es nicht“. `some` gilt nur im Rahmen
 der Dateiköpfe der Module.
 
-## Befunde über die beiden Länder
+## Befunde
 
 * **Gleiche Mindestsumme der Haftpflicht (`haftpflicht_wien_noe_gleich`):** Beide Länder verlangen
   eine Haftpflichtversicherung mit mindestens 725 000 Euro (Wien § 5 Abs 11, Niederösterreich § 4 Abs 8).
@@ -54,14 +62,14 @@ der Dateiköpfe der Module.
 
 ## Nicht modelliert
 
-Burgenland, Kärnten, Oberösterreich, Salzburg, Steiermark, Tirol und Vorarlberg. Alles, was die
-Moduldateien als nicht modelliert nennen (Verordnungen, Verfahren, Ermessen der Behörden,
-Übergangsrecht). Die Haftung des Tierhalters nach § 1320 ABGB steht in `ABGB/HaftungDritte`.
+Alles, was die Moduldateien als nicht modelliert nennen (Verordnungen, Verfahren, Gemeindeverordnungen,
+Ermessen der Behörden, Übergangsrecht). Die Haftung des Tierhalters nach § 1320 ABGB steht in
+`ABGB/HaftungDritte`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Länderauswahl Wien und Niederösterreich (übrige sieben `none`) | `haftpflicht_wien_noe_gleich`, `beide_verlangen_beides`, `wien_leinenstrafe_hoeher`, `bundeskurs_laenger_als_noe_sachkunde`, `hundeabgabe_wien_2027`
+-- Modultabelle: Ländervergleich Hundehaltung (Leine und Haftpflicht für neun Länder) | `haftpflicht_fuenf_laender_725000`, `haftpflicht_wien_noe_gleich`, `beide_verlangen_beides`, `wien_leinenstrafe_hoeher`, `bundeskurs_laenger_als_noe_sachkunde`, `hundeabgabe_wien_2027`
 
 namespace AustrianLawLean.Hundehaltung
 
@@ -73,15 +81,46 @@ def haftpflichtMindestsumme (land : Bundesland) : Option Nat :=
   match land with
   | .wien => some WrTHG.Leinenpflicht.mindestsumme
   | .niederoesterreich => some NOeHHG.Fuehren.mindestsumme
+  | .oberoesterreich => some OoeHHG.Hundehaltung.mindestdeckung
+  | .salzburg => some SbgLSG.Hundehaltung.mindestdeckung
+  | .steiermark =>
+      match StLSG.Tierhaltung.versicherungGenuegt ⟨2026, 12, 25⟩ 725000,
+          StLSG.Tierhaltung.versicherungGenuegt ⟨2026, 12, 25⟩ 724999 with
+      | some true, some false => some 72500000
+      | _, _ => none
   | _ => none
+
+/-- Der Tag, auf den sich die Ländervergleiche beziehen (Stand des Abrufs). -/
+def heute : Datum := ⟨2026, 12, 25⟩
+
+/-- Sind für einen gewöhnlichen (nicht bissigen, nicht auffälligen, kleinen) Hund an einem öffentlichen Ort im Ort
+    die Leinen- und Maulkorbregeln des Landesgesetzes erfüllt (nicht: Aufsichtspflicht, Gemeindeverordnungen)? Kärnten: Ort mit vielen Menschen, Tieren oder Verkehrsmitteln. Salzburg,
+    Burgenland und Vorarlberg: keine allgemeine Leinenpflicht (die Gemeinde kann; Vorarlberg nicht auf
+    Kinderspielplätzen). Parks, Menschenansammlungen und Verkehrsmittel sind eigene Orte und hier nicht
+    gemeint. `none`, wenn das Landesmodul für den Tag nichts aussagt. -/
+def leineImOrtPflichtErfuellt (d : Datum) (land : Bundesland) (maulkorb leine : Bool) : Option Bool :=
+  match land with
+  | .wien => some ((WrTHG.Leinenpflicht.verletzt {} { oeffentlicherOrt := true } ⟨maulkorb, leine⟩).isEmpty)
+  | .niederoesterreich =>
+      some ((NOeHHG.Fuehren.verletzt {} { oeffentlichImOrtsbereich := true } ⟨maulkorb, leine⟩).isEmpty)
+  | .oberoesterreich => OoeHHG.Hundehaltung.leineMaulkorbPflichtErfuellt d OoeHHG.Hundehaltung.gewoehnlich .ortsgebiet maulkorb leine
+  | .steiermark => StLSG.Tierhaltung.hundGesichert d .oeffentlich maulkorb leine false false
+  | .tirol => TirLPG.Hundehaltung.erlaubt d false maulkorb leine
+  | .kaernten => KtnLSiG.Hundehaltung.leineMaulkorbPflichtErfuellt d false true false false maulkorb leine
+  | .salzburg => SbgLSG.Hundehaltung.gefaehrlicheHundePflichtErfuellt d false maulkorb leine
+  | .burgenland => BgldLSG.Hundehaltung.auffaelligeHundePflichtErfuellt d false false false maulkorb leine
+  | .vorarlberg => VbgLSG.Hundehaltung.spielplatzPflichtErfuellt d false maulkorb leine
 
 /-- Verstößt ein Listenhund an einem öffentlichen Ort (Niederösterreich: im Ortsbereich) gegen die
     Pflicht, wenn er einen Maulkorb (`maulkorb`) und eine Leine (`leine`) trägt oder nicht? Wien: § 5a
     Abs 12 (Hund nach Abs 2, öffentlicher Ort, im Modell zwölf Monate alt, also nach Vollendung des sechsten
     Lebensmonats, keine Befreiung), Niederösterreich:
-    § 8 Abs 4; sonst `none`. -/
+    § 8 Abs 4, Oberösterreich § 9 Abs 3 (spezielle Rasse, 24 Monate, keine Befreiung); sonst `none` (im
+    Landesgesetz keine Liste oder, in Vorarlberg, keine eigene Leinenregel für Kampfhunde). -/
 def listenhundVerstoss (land : Bundesland) (maulkorb leine : Bool) : Option Bool :=
   match land with
+  | .oberoesterreich =>
+      (OoeHHG.Hundehaltung.leineMaulkorbPflichtErfuellt heute ⟨true, 24, false, false, false, 30, 12, false, false, false⟩ .ortsgebiet maulkorb leine).map (!·)
   | .wien => some (let p := WrTHG.Hundefuehrschein.pflicht .oeffentlich 12 .keine
                    (p.1 && !maulkorb) || (p.2 && !leine))
   | .niederoesterreich =>
@@ -138,7 +177,7 @@ def hundeabgabeErsterHund (land : Bundesland) (f : HAG.Hundeabgabe.Fassung) : Op
   | .wien => some (HAG.Hundeabgabe.hoechstbetrag f 1 false)
   | _ => none
 
-/-- Beispiele: Beide Länder modelliert, alle anderen `none`. -/
+/-- Beispiele zu den Funktionen. -/
 example :
     haftpflichtMindestsumme .wien = some 72500000 ∧ haftpflichtMindestsumme .tirol = none ∧
     listenhundVerstoss .wien true true = some false ∧ listenhundVerstoss .wien false true = some true ∧
@@ -151,6 +190,17 @@ example :
     allgemeineSachkundeMinuten .niederoesterreich = some 180 ∧ allgemeineSachkundeMinuten .wien = none ∧
     hundeabgabeErsterHund .wien .bis2026 = some 7267 ∧ hundeabgabeErsterHund .wien .ab2027 = some 12000 ∧
     hundeabgabeErsterHund .niederoesterreich .ab2027 = none := by
+  decide
+
+/-- Befund: Wo das Landesgesetz eine Mindestsumme für jeden Hund nennt, sind es 725 000 Euro (Wien,
+    Niederösterreich, Oberösterreich, Salzburg, Steiermark); Burgenland, Kärnten, Tirol und Vorarlberg nennen
+    keine für jeden Hund. -/
+theorem haftpflicht_fuenf_laender_725000 :
+    haftpflichtMindestsumme .wien = some 72500000 ∧ haftpflichtMindestsumme .niederoesterreich = some 72500000 ∧
+    haftpflichtMindestsumme .oberoesterreich = some 72500000 ∧ haftpflichtMindestsumme .salzburg = some 72500000 ∧
+    haftpflichtMindestsumme .steiermark = some 72500000 ∧ haftpflichtMindestsumme .burgenland = none ∧
+    haftpflichtMindestsumme .kaernten = none ∧ haftpflichtMindestsumme .tirol = none ∧
+    haftpflichtMindestsumme .vorarlberg = none := by
   decide
 
 /-- Befund: Wien und Niederösterreich verlangen dieselbe Mindestsumme der Haftpflicht. -/

@@ -37,43 +37,47 @@ theorem frage_freiwillig_gezahlt :
   decide
 
 open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
-open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
+open AustrianLawLean.AVG.Fristen (Datum tagNr) in
+open AustrianLawLean.Grundlagen.Fristende (argKalender) in
 /-- **Frage:** Im April 2026 (der Schaden war am 1. April bekannt) habe ich meinem Chef leicht fahrlässig einen Schaden zugefügt. Heute, am 9. Dezember 2026, hat er noch nicht geklagt. Kann er noch Schadenersatz verlangen?
     **Antwort:** Nein, im Modell ist der Anspruch erloschen: Ein auf minderem Grad des Versehens beruhender Anspruch erlischt, wenn er nicht binnen sechs Monaten gerichtlich geltend gemacht wird (§ 6 DHG), hier mit Ablauf des 1. Oktober 2026.
     Bei grobem Versehen gilt diese Frist nicht, dann gelten die allgemeinen Fristen. -/
 theorem frage_frist_sechs_monate :
-    ausgang kalender2026 .mindererGrad ⟨2026, 4, 1⟩ none none (⟨2026, 12, 9⟩ : Datum).toTag = .erloschen ∧
-    ausgang kalender2026 .groberGrad ⟨2026, 4, 1⟩ none none (⟨2026, 12, 9⟩ : Datum).toTag = .keinParagraph6 := by
+    ausgang argKalender .mindererGrad ⟨2026, 4, 1⟩ none none (⟨2026, 12, 9⟩ : Datum).toTag = .erloschen ∧
+    ausgang argKalender .groberGrad ⟨2026, 4, 1⟩ none none (⟨2026, 12, 9⟩ : Datum).toTag = .keinParagraph6 := by
   decide
 
 open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
-open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
+open AustrianLawLean.AVG.Fristen (Datum tagNr) in
+open AustrianLawLean.Grundlagen.Fristende (argKalender) in
 /-- **Frage:** Ich habe mit Einverständnis meines Chefs einem Dritten einen Schaden aus einer entschuldbaren Fehlleistung bezahlt und kann die Vergütung seit 15. Jänner 2027 verlangen. Muss ich sie binnen sechs Monaten einklagen?
     **Antwort:** Ja, im Modell: ohne Klage ist der Anspruch am 16. Juli 2027 erloschen. § 6 DHG nennt in der Klammer „§ 3 Abs. 2 bis 4“; diese Klammer hat der Justizausschuss eingefügt (AB 653 BlgNR X. GP). Das ist eine Lesart, weil § 6 zugleich vom minderen Grad des Versehens spricht;
     eine Entscheidung genau dazu wurde nicht gefunden. -/
 theorem frage_verguetung_entschuldbar :
-    ausgang kalender2026 .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (⟨2027, 7, 16⟩ : Datum).toTag = .erloschen := by
+    ausgang argKalender .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (⟨2027, 7, 16⟩ : Datum).toTag = .erloschen := by
   decide
 
 open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
-open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
+open AustrianLawLean.AVG.Fristen (Datum tagNr) in
+open AustrianLawLean.Grundlagen.Fristende (argKalender) in
 /-- **Frage:** Die Frist läuft bis 15. Juli 2027, wir verhandeln noch. Kann mein Chef die Frist mit mir verlängern?
     **Antwort:** Ja, solange die Frist noch läuft, können Sie das vereinbaren (RS0055087). Dass Sie verhandeln, ist für sich noch keine Verlängerung. Eine am 1. Juli vereinbarte Verlängerung bis 30. September 2027 macht eine Klage am 30. September rechtzeitig; eine Vereinbarung erst am 16. Juli kommt zu spät.
     Das gilt auch, wenn es um eine Forderung Ihres Chefs gegen Sie geht: § 5 DHG steht dem nicht entgegen (OGH 4 Ob 2/75). -/
 theorem frage_frist_verlaengern :
-    ausgangVerlaengert kalender2026 .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 1⟩, ⟨2027, 9, 30⟩⟩ (some (⟨2027, 9, 30⟩ : Datum).toTag) (⟨2027, 12, 1⟩ : Datum).toTag = some .bestehtNachParagraph6 ∧
-    ausgangVerlaengert kalender2026 .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 16⟩, ⟨2027, 9, 30⟩⟩ (some (⟨2027, 9, 30⟩ : Datum).toTag) (⟨2027, 12, 1⟩ : Datum).toTag = some .erloschen := by
+    ausgangVerlaengert argKalender .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 1⟩, ⟨2027, 9, 30⟩⟩ (some (⟨2027, 9, 30⟩ : Datum).toTag) (⟨2027, 12, 1⟩ : Datum).toTag = some .bestehtNachParagraph6 ∧
+    ausgangVerlaengert argKalender .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 16⟩, ⟨2027, 9, 30⟩⟩ (some (⟨2027, 9, 30⟩ : Datum).toTag) (⟨2027, 12, 1⟩ : Datum).toTag = some .erloschen := by
   decide
 
 open AustrianLawLean.DHG.Fristen in
-open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
-/-- **Frage:** Mein Chef hat mir am 1. Dezember 2026 mitgeteilt, dass er einen Schaden mit meinem Lohn aufrechnet. Das Dienstverhältnis läuft weiter. Darf er das einfach tun?
-    **Antwort:** Nein, nicht sofort: Solange das Dienstverhältnis aufrecht ist, ist die Aufrechnung zulässig, wenn ich nicht binnen 14 Tagen widerspreche (§ 7 Abs 1 DHG). Am 9. Dezember läuft die Frist noch (bis 15. Dezember 2026);
-    widerspreche ich am 10. Dezember, ist die Aufrechnung unzulässig; ohne Widerspruch ist sie ab dem 16. Dezember zulässig. -/
+open AustrianLawLean.AVG.Fristen (Datum tagNr) in
+open AustrianLawLean.Grundlagen.Fristende (argKalender) in
+/-- **Frage:** Ihr Chef teilt Ihnen am 1. Dezember 2026 mit, dass er einen Schaden mit Ihrem Lohn aufrechnet. Ihr Dienstverhältnis läuft weiter. Darf er das einfach tun?
+    **Antwort:** Nein, nicht sofort. Sie können binnen 14 Tagen widersprechen, hier bis 15. Dezember 2026. Widersprechen Sie am 10. Dezember, ist die Aufrechnung unzulässig. Ohne Widerspruch steht die Widerspruchsregel ab dem 16. Dezember nicht mehr entgegen. Andere Grenzen, etwa das Existenzminimum, bleiben. -/
 theorem frage_aufrechnung_lohn :
-    aufrechnung kalender2026 false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 9⟩ : Datum).toTag = .frist14TageLaeuft ∧
-    aufrechnung kalender2026 false true false (⟨2026, 12, 1⟩ : Datum).toTag (some (⟨2026, 12, 10⟩ : Datum).toTag) (⟨2026, 12, 16⟩ : Datum).toTag = .unzulaessigWegenWiderspruch ∧
-    aufrechnung kalender2026 false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 16⟩ : Datum).toTag = .zulaessig := by
+    aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 9⟩ : Datum).toTag = .frist14TageLaeuft ∧
+    aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 15⟩ : Datum).toTag = .frist14TageLaeuft ∧
+    aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag (some (⟨2026, 12, 10⟩ : Datum).toTag) (⟨2026, 12, 16⟩ : Datum).toTag = .unzulaessigWegenWiderspruch ∧
+    aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 16⟩ : Datum).toTag = .zulaessig := by
   decide
 
 open AustrianLawLean.BUAG.Abfertigung in
@@ -83,6 +87,16 @@ open AustrianLawLean.BUAG.Abfertigung in
 theorem frage_bauarbeiter_abfertigung :
     pruefe { lageOhneAnlass with alterJahre := 65 } ⟨800, 800, 0, true, none⟩ ⟨.andere, false, false⟩ 800 = .anspruch 6 [.alter] ∧
     pruefe lageOhneAnlass ⟨800, 800, 0, true, none⟩ ⟨.andere, false, false⟩ 800 = .keinAnspruch .keinAnlass := by
+  decide
+
+open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
+open AustrianLawLean.AVG.Fristen (tagNr) in
+open AustrianLawLean.Grundlagen.Fristende (argKalender) in
+/-- **Frage:** Ihr Chef kann von Ihnen seit 3. Jänner 2027 Schadenersatz verlangen, weil Sie leicht fahrlässig waren. Die sechs Monate enden an einem Samstag, dem 3. Juli. Kommt seine Klage am Montag, dem 5. Juli, noch rechtzeitig?
+    **Antwort:** Ja. Endet diese Frist an einem Samstag, rückt das Ende auf den nächsten Werktag. Am 6. Juli wäre die Klage zu spät. -/
+theorem frage_frist_samstag :
+    ausgang argKalender .mindererGrad ⟨2027, 1, 3⟩ none (some (tagNr 2027 7 5)) (tagNr 2027 12 1) = .bestehtNachParagraph6 ∧
+    ausgang argKalender .mindererGrad ⟨2027, 1, 3⟩ none (some (tagNr 2027 7 6)) (tagNr 2027 12 1) = .erloschen := by
   decide
 
 end AustrianLawLean.Fragen.Dienstnehmerhaftung
