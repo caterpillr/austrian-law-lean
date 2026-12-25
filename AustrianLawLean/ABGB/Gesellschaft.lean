@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 /-!
 # Gesellschaft bürgerlichen Rechts (§§ 1175, 1176, 1189 bis 1191, 1197, 1199, 1202 ABGB)
 
@@ -114,6 +115,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 1175, 1176, 1189 bis 1191, 1197, 1199, 1202 ABGB, OGH RS0022210, RS0014571 | `ohne_vertrag_keine_gesbr`, `gesbr_nie_rechtsfaehig`, `ausserordentlich_braucht_einstimmigkeit`, `nachhaftung_monoton`
 
 namespace AustrianLawLean.ABGB.Gesellschaft
+
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- Einstufung eines Zusammenschlusses nach § 1175 ABGB. -/
 inductive Einstufung where
@@ -236,14 +239,13 @@ def verpflichtet (imEigenenNamen vertretungsbefugt unternehmerischOderUnternehme
     nur, soweit er den Rechtsverhältnissen beitritt, auf denen sie beruhen. -/
 def eintretenderHaftet (beigetreten : Bool) : Bool := beigetreten
 
-/-- Die Haftungsfrist des § 1202 Abs 2 in Monaten (fünf Jahre). -/
-def nachhaftungMonate : Nat := 60
-
 /-- § 1202 Abs 2: Der ausscheidende Gesellschafter haftet für vor dem Ausscheiden begründete Verbindlichkeiten
     weiter. Stimmt der Dritte einer Entlassung aus der Haftung nicht zu, haftet er nur für Schulden, die
-    innerhalb von fünf Jahren nach dem Ausscheiden fällig werden (`faelligNachMonaten`, ganze Monate). -/
-def ausscheidenderHaftet (dritterStimmtEntlassungZu : Bool) (faelligNachMonaten : Nat) : Bool :=
-  !dritterStimmtEntlassungZu && decide (faelligNachMonaten ≤ nachhaftungMonate)
+    „innerhalb von fünf Jahren nach seinem Ausscheiden fällig werden“: bis zum Tag, der dem Tag des Ausscheidens
+    nach Benennung entspricht (§ 902 Abs 2 ABGB; die Fälligkeit ist keine Handlung, ein freier Tag verschiebt
+    nichts). Eingaben sind der Tag des Ausscheidens und der Tag der Fälligkeit. -/
+def ausscheidenderHaftet (dritterStimmtEntlassungZu : Bool) (ausscheiden faellig : Datum) : Bool :=
+  !dritterStimmtEntlassungZu && Datum.le faellig (ausscheiden.plusJahre 5)
 
 /-- Eine Gesellschaft kann nur eine Gesellschaft bürgerlichen Rechts sein, wenn der Tatbestand erfüllt ist
     und keine andere Form gewählt wurde. -/
@@ -285,21 +287,19 @@ theorem widerspruch_stoppt_gewoehnliches (b : Beschlusslage) (h1 : b.ausserorden
     (h2 : b.gesamtgeschaeftsfuehrung = false) (h3 : b.widerspruch = true) : zulaessig b = false := by
   simp [zulaessig, h1, h2, h3]
 
-/-- § 1202 Abs 2: Nach Ablauf von fünf Jahren haftet der ausscheidende Gesellschafter für später fällig
-    werdende Schulden nicht mehr. -/
-theorem nachhaftung_endet (z : Bool) (m : Nat) (h : nachhaftungMonate < m) :
-    ausscheidenderHaftet z m = false := by
-  have : ¬ m ≤ nachhaftungMonate := by omega
-  simp [ausscheidenderHaftet, this]
+/-- § 1202 Abs 2: Wird die Schuld später als fünf Jahre nach dem Ausscheiden fällig, haftet der Ausscheidende
+    nicht mehr. -/
+theorem nachhaftung_endet (z : Bool) (a f : Datum) (h : Datum.lt (a.plusJahre 5) f = true) :
+    ausscheidenderHaftet z a f = false := by
+  simp [ausscheidenderHaftet, Datum.le_eq_false_of_lt _ _ h]
 
-/-- § 1202 Abs 2: Je später die Schuld fällig wird, desto weniger haftet der Ausscheidende, nie mehr: Haftet
-    er für eine Schuld mit Fälligkeit nach `n` Monaten, haftet er auch für jede früher fällige. -/
-theorem nachhaftung_monoton (z : Bool) (m n : Nat) (h : m ≤ n)
-    (hn : ausscheidenderHaftet z n = true) : ausscheidenderHaftet z m = true := by
-  cases z <;> simp only [ausscheidenderHaftet, nachhaftungMonate, Bool.not_true, Bool.not_false,
-    Bool.false_and, Bool.true_and] at hn ⊢
-  · exact decide_eq_true (Nat.le_trans h (of_decide_eq_true hn))
-  · exact absurd hn (by simp)
+/-- § 1202 Abs 2, Grenztage: Ausscheiden am 10. März 2027; eine am 10. März 2032 fällige Schuld haftet noch, eine am
+    11. März 2032 fällige nicht. Mit Zustimmung zur Entlassung haftet der Ausscheidende nie. -/
+theorem nachhaftung_grenztage :
+    ausscheidenderHaftet false ⟨2027, 3, 10⟩ ⟨2032, 3, 10⟩ = true ∧
+    ausscheidenderHaftet false ⟨2027, 3, 10⟩ ⟨2032, 3, 11⟩ = false ∧
+    ausscheidenderHaftet true ⟨2027, 3, 10⟩ ⟨2028, 3, 10⟩ = false := by
+  decide
 
 /-- Zwei Freunde bauen gemeinsam Websites, ohne je etwas vereinbart zu haben: keine Gesellschaft. Haben
     sie (auch stillschweigend, mit entsprechender Absicht) einen Vertrag geschlossen, bilden sie eine
@@ -350,8 +350,9 @@ theorem haftung_beispiele :
     verpflichtet false false true true = some .alleGesellschafter ∧
     verpflichtet false false false false = none ∧
     eintretenderHaftet false = false ∧ eintretenderHaftet true = true ∧
-    ausscheidenderHaftet false 60 = true ∧ ausscheidenderHaftet false 61 = false ∧
-    ausscheidenderHaftet true 12 = false := by
+    ausscheidenderHaftet false ⟨2027, 3, 10⟩ ⟨2032, 3, 10⟩ = true ∧
+    ausscheidenderHaftet false ⟨2027, 3, 10⟩ ⟨2032, 3, 11⟩ = false ∧
+    ausscheidenderHaftet true ⟨2027, 3, 10⟩ ⟨2028, 3, 10⟩ = false := by
   decide
 
 end AustrianLawLean.ABGB.Gesellschaft

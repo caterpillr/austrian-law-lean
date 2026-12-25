@@ -59,7 +59,7 @@ CC BY 4.0. Art. XI gilt in dieser Fassung seit 1. Jänner 2013 (`NOR40144608`), 
 ## Spannungen
 
 ### Die Sätze der Verordnungen gegen die Schwelle von fünf Prozentpunkten
-**Art:** Wortlaut gegen Verordnungspraxis
+**Art:** Verwaltungspraxis
 
 **Wortlaut:** Art. XI Abs. 5 Satz 2 NSchG: „Änderungen dieses Hundertsatzes um weniger als fünf Prozentpunkte bleiben hiebei außer Betracht.“ (wortgleich
 in der Fassung zum 1. 1. 2000).

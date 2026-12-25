@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.ElWG.Versorgung
 
 /-!
@@ -108,6 +109,11 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.TKG.Entgelt
 
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
+
 /-! ## Zahlungsverzug und Sperre (§ 143) -/
 
 /-- Die Mahnung des Anbieters vor einer Unterbrechung oder Abschaltung. -/
@@ -189,19 +195,21 @@ def inSperreUmfasst (hoechstpreisCentProMinuteOderEvent : Nat) : Bool :=
 
 /-! ## Überprüfung der Entgelte (§ 145) -/
 
-/-- § 145 Abs 1 Satz 2: Der Antrag auf Überprüfung kann innerhalb von drei Monaten ab Rechnungslegung
-    eingebracht werden (`monateSeitRechnung`: volle Monate). -/
-def antragRechtzeitig (monateSeitRechnung : Nat) : Bool := decide (monateSeitRechnung ≤ 3)
+/-- § 145 Abs 1 Satz 2: Der Antrag auf Überprüfung kann „innerhalb von drei Monaten ab Rechnungslegung eingebracht werden“: bis zum Tag, der der
+    Rechnungslegung drei Monate später entspricht. Ob ein Ende an einem freien Tag rückt, sagt das Gesetz nicht (`offen` bis zum spätesten Ende). -/
+def antragRechtzeitig (k : Fristkalender) (rechnungslegung antrag : Datum) : Wertung :=
+  inFristVerschiebungOffen k (rechnungslegung.plusMonate 3) antrag
 
-/-- § 145 Abs 2 Satz 2: Besteht der Aufschub der Fälligkeit noch? Er endet, wenn nicht binnen drei
-    Monaten ab Erhalt der Antwort des Anbieters ein Antrag nach § 205 Abs 1 gestellt wird.
-    `antragNachMonaten`: Monate nach Erhalt der Antwort, in denen der Schlichtungsantrag gestellt
-    wurde (`none`: nicht gestellt); `monateSeitAntwort`: heute. Wurde der Antrag rechtzeitig gestellt,
-    gilt der Aufschub bis zur Schlichtung (deren Ende ist nicht modelliert). -/
-def aufschubBesteht (antragNachMonaten : Option Nat) (monateSeitAntwort : Nat) : Bool :=
-  (match antragNachMonaten with
-   | some a => decide (a ≤ 3)
-   | none => false) || decide (monateSeitAntwort ≤ 3)
+/-- § 145 Abs 2 Satz 2: Besteht der Aufschub der Fälligkeit noch? Er endet, „wenn nicht binnen drei Monaten ab Erhalt der Antwort des Anbieters auf
+    den Einspruch … ein Antrag nach § 205 Abs. 1 gestellt wird“. `antwort`: Tag des Erhalts der Antwort, `antragAm`: Tag des Schlichtungsantrags
+    (`none`: nicht gestellt), `heute`: Tag der Prüfung. Wurde der Antrag rechtzeitig gestellt, gilt der Aufschub bis zur Schlichtung (deren Ende ist
+    nicht modelliert). Ein Ende an einem freien Tag ist `offen`. -/
+def aufschubBesteht (k : Fristkalender) (antwort heute : Datum) (antragAm : Option Datum) : Wertung :=
+  Wertung.oder
+    (match antragAm with
+     | some a => inFristVerschiebungOffen k (antwort.plusMonate 3) a
+     | none => .nein)
+    (inFristVerschiebungOffen k (antwort.plusMonate 3) heute)
 
 /-- § 145 Abs 2: Der Betrag, den der Anbieter trotz Einspruch bei der Regulierungsbehörde sofort fällig
     stellen kann. Besteht der Aufschub (`aufschub`), höchstens der Durchschnitt der letzten drei
@@ -298,20 +306,21 @@ theorem aufschub_nie_mehr_faellig (b d : Nat) :
   simp only [sofortFaelligCent, ite_true]
   exact Nat.min_le_left _ _
 
-/-- Ohne Schlichtungsantrag endet der Aufschub nach drei Monaten ab Antwort (§ 145 Abs 2 Satz 2). -/
-theorem aufschub_endet_ohne_antrag (t : Nat) (h : 3 < t) : aufschubBesteht none t = false := by
-  simp [aufschubBesteht]
-  omega
+/-- Grenztage (§ 145 Abs 2 Satz 2), Antwort am 10. März 2027: Ohne Antrag besteht der Aufschub am 10. Juni, am 12. Juni (Samstag) ist es offen, ab dem
+    15. Juni ist er beendet; ein Antrag am 10. Juni erhält ihn auch ein Jahr später, ein Antrag am 15. Juni nicht. -/
+theorem aufschub_grenztage :
+    aufschubBesteht argKalender ⟨2027, 3, 10⟩ ⟨2027, 6, 10⟩ none = .ja ∧
+    aufschubBesteht argKalender ⟨2027, 3, 12⟩ ⟨2027, 6, 14⟩ none = .offen ∧
+    aufschubBesteht argKalender ⟨2027, 3, 10⟩ ⟨2027, 6, 15⟩ none = .nein ∧
+    aufschubBesteht argKalender ⟨2027, 3, 10⟩ ⟨2028, 6, 10⟩ (some ⟨2027, 6, 10⟩) = .ja ∧
+    aufschubBesteht argKalender ⟨2027, 3, 10⟩ ⟨2028, 6, 10⟩ (some ⟨2027, 6, 15⟩) = .nein := by
+  decide +kernel
 
-/-- Ein rechtzeitiger Schlichtungsantrag erhält den Aufschub, auch lange danach (§ 145 Abs 2 Satz 2). -/
-theorem aufschub_mit_antrag (a t : Nat) (h : a ≤ 3) : aufschubBesteht (some a) t = true := by
-  simp [aufschubBesteht, h]
-
-/-- Ein verspäteter Antrag (nach mehr als drei Monaten) rettet den Aufschub nicht mehr. -/
-theorem aufschub_verspaeteter_antrag (a t : Nat) (ha : 3 < a) (ht : 3 < t) :
-    aufschubBesteht (some a) t = false := by
-  simp [aufschubBesteht]
-  omega
+/-- Grenztage (§ 145 Abs 1 Satz 2), Rechnung am 10. März 2027: Antrag am 10. Juni rechtzeitig, am 11. Juni verspätet. -/
+theorem antrag_grenztage :
+    antragRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 6, 10⟩ = .ja ∧
+    antragRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 6, 11⟩ = .nein := by
+  decide +kernel
 
 /-- Zwei bestrittene aufeinanderfolgende Rechnungsperioden genügen für die Drittanbietersperre, eine
     nicht (§ 142 Abs 2). -/
@@ -348,13 +357,7 @@ example : drittanbietersperreRecht 1 = false := by decide
 example : inSperreUmfasst 21 = true := by decide
 example : inSperreUmfasst 20 = false := by decide
 
-example : antragRechtzeitig 3 = true := by decide
-example : antragRechtzeitig 4 = false := by decide
 
-example : aufschubBesteht none 2 = true := by decide
-example : aufschubBesteht none 4 = false := by decide
-example : aufschubBesteht (some 2) 10 = true := by decide
-example : aufschubBesteht (some 5) 10 = false := by decide
 
 /-- Rechnung 120 Euro bestritten, Durchschnitt 80 Euro: mit Aufschub 80 Euro fällig, ohne 120 Euro. -/
 example : sofortFaelligCent true 12000 8000 = 8000 := by decide

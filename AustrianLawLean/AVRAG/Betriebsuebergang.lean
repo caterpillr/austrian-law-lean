@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
 /-!
 # Betriebsübergang (§§ 3 bis 6 AVRAG)
 
@@ -148,6 +149,11 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.AVRAG.Betriebsuebergang
 
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
+
 /-! ## Eintritt des Erwerbers (§ 3 Abs 1 und 2) -/
 
 /-- Insolvenzverfahren des Veräußerers, soweit § 3 Abs 2 AVRAG darauf abstellt. -/
@@ -191,31 +197,36 @@ theorem eintritt_ausser_konkurs (v : Verfahren) :
 
 /-! ## Widerspruch und Lösungsrecht (§ 3 Abs 4 und 5) -/
 
-/-- Widerspruchsrecht nach § 3 Abs 4: Der Erwerber übernimmt den kollektivvertraglichen Bestandschutz
-    (§ 4) oder die betrieblichen Pensionszusagen (§ 5) nicht, und der Widerspruch kommt höchstens
-    einen Monat nach der Ablehnung bzw. nach Ablauf der gesetzten Frist. -/
-def widerspruchMoeglich (uebernimmtBestandschutz uebernimmtPension : Bool)
-    (monateSeitAblehnung : Nat) : Bool :=
-  (!uebernimmtBestandschutz || !uebernimmtPension) && monateSeitAblehnung ≤ 1
+/-- Widerspruchsrecht nach § 3 Abs 4: Der Erwerber übernimmt den kollektivvertraglichen Bestandschutz (§ 4) oder die betrieblichen Pensionszusagen
+    (§ 5) nicht, und der Widerspruch erfolgt „innerhalb eines Monats“ ab der Ablehnung der Übernahme bzw. nach Ablauf der gesetzten Frist
+    (`fristbeginn`); das Ende rückt an freien Tagen (materielle Frist, `inFrist`). -/
+def widerspruchMoeglich (k : Fristkalender) (uebernimmtBestandschutz uebernimmtPension : Bool)
+    (fristbeginn widerspruch : Datum) : Wertung :=
+  Wertung.und (Wertung.ofBool (!uebernimmtBestandschutz || !uebernimmtPension))
+    (inFrist k (fristbeginn.plusMonate 1) widerspruch)
 
-/-- Übernimmt der Erwerber Bestandschutz und Pensionszusagen, gibt es im Modell keinen Widerspruch;
-    andernfalls nur binnen eines Monats. -/
-theorem widerspruch_nur_bei_nichtuebernahme (b p : Bool) (m : Nat) :
-    widerspruchMoeglich b p m = true → (b = false ∨ p = false) ∧ m ≤ 1 := by
-  unfold widerspruchMoeglich
-  cases b <;> cases p <;> simp
+/-- Übernimmt der Erwerber Bestandschutz und Pensionszusagen, gibt es keinen Widerspruch. -/
+theorem widerspruch_nur_bei_nichtuebernahme (k : Fristkalender) (s w : Datum) :
+    widerspruchMoeglich k true true s w = .nein := by
+  cases h : inFrist k (s.plusMonate 1) w <;> simp [widerspruchMoeglich, Wertung.und, Wertung.ofBool, h]
 
-/-- Lösungsrecht des Arbeitnehmers nach § 3 Abs 5 bei wesentlicher Verschlechterung durch den nach
-    dem Übergang anzuwendenden Kollektivvertrag oder die Betriebsvereinbarungen, binnen eines Monats
-    ab Erkennen oder Erkennenmüssen. -/
-def loesungsrecht (wesentlichVerschlechtert : Bool) (monateSeitErkennen : Nat) : Bool :=
-  wesentlichVerschlechtert && monateSeitErkennen ≤ 1
+/-- Lösungsrecht des Arbeitnehmers nach § 3 Abs 5 bei wesentlicher Verschlechterung durch den nach dem Übergang anzuwendenden Kollektivvertrag oder
+    die Betriebsvereinbarungen: „innerhalb eines Monats ab dem Zeitpunkt, ab dem er die Verschlechterung erkannte oder erkennen mußte“ (`erkannt`). -/
+def loesungsrecht (k : Fristkalender) (wesentlichVerschlechtert : Bool) (erkannt erklaerung : Datum) : Wertung :=
+  Wertung.und (Wertung.ofBool wesentlichVerschlechtert) (inFrist k (erkannt.plusMonate 1) erklaerung)
 
-/-- Ohne wesentliche Verschlechterung oder nach mehr als einem Monat gibt es das Lösungsrecht nicht. -/
-theorem loesung_nur_binnen_eines_monats (w : Bool) (m : Nat) (h : loesungsrecht w m = true) :
-    w = true ∧ m ≤ 1 := by
-  unfold loesungsrecht at h
-  cases w <;> simp_all
+/-- Ohne wesentliche Verschlechterung gibt es das Lösungsrecht nicht. -/
+theorem loesung_nur_bei_verschlechterung (k : Fristkalender) (e x : Datum) : loesungsrecht k false e x = .nein := by
+  cases h : inFrist k (e.plusMonate 1) x <;> simp [loesungsrecht, Wertung.und, Wertung.ofBool, h]
+
+/-- Grenztage (§ 3 Abs 4 und 5), Fristbeginn 10. März 2027: Der 10. April ist ein Samstag, rechtzeitig noch Montag, 12. April, am 13. April nicht mehr. -/
+theorem widerspruch_und_loesung_grenztage :
+    widerspruchMoeglich argKalender true false ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ = .ja ∧
+    widerspruchMoeglich argKalender true false ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ = .nein ∧
+    widerspruchMoeglich argKalender false true ⟨2027, 3, 10⟩ ⟨2027, 3, 11⟩ = .ja ∧
+    loesungsrecht argKalender true ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ = .ja ∧
+    loesungsrecht argKalender true ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ = .nein := by
+  decide +kernel
 
 /-! ## Kollektivvertrag (§ 4) -/
 
@@ -312,15 +323,7 @@ example : eintritt false .keines = .keinBetriebsuebergang := by decide
 example : eintritt true .sanierungMitEigenverwaltung = .erwerberTrittEin := by decide
 example : eintritt true .sanierungOhneEigenverwaltung = .abs1GiltNicht := by decide
 
-/-- Widerspruch: ja bei Nichtübernahme der Pensionszusage nach zwei Wochen (0 Monate), nein bei
-    Übernahme von allem, nein nach zwei Monaten. -/
-example : widerspruchMoeglich true false 0 = true := by decide
-example : widerspruchMoeglich true true 0 = false := by decide
-example : widerspruchMoeglich false true 2 = false := by decide
 
-example : loesungsrecht true 1 = true := by decide
-example : loesungsrecht true 2 = false := by decide
-example : loesungsrecht false 0 = false := by decide
 
 example : gesperrtNachAbs1Satz2 true 11 = true := by decide
 example : gesperrtNachAbs1Satz2 true 13 = false := by decide

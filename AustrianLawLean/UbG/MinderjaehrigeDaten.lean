@@ -20,17 +20,8 @@ Abgefragt: RIS (Justiz) nach Norm „UbG §40f“ und „UbG §40g“: keine Rec
 
 ## Spannungen
 
-### Schule: Zustimmt nur der Erziehungsberechtigte, obwohl das Kind entscheidungsfähig ist
-
-**Art:** Wortlaut
-
-§ 40g Abs 1 nennt die Zustimmung des Erziehungsberechtigten „oder, soweit der Minderjährige entscheidungsfähig ist, mit dessen Einwilligung“. Eine Lesart: Es sind zwei selbständige Wege, die
-Zustimmung der Eltern genügt immer. Die Gegenlesart: „soweit entscheidungsfähig“ heißt, dass es dann auf die eigene Einwilligung des Kindes ankommt; dafür spricht, dass die ErläutRV den
-Einklang mit § 39c Abs 3 betonen, wo bei Entscheidungsfähigen nur die eigene Einwilligung zählt. Die ErläutRV wiederholen sonst nur das ‚oder‘. `schuleErörtern` gibt bei Zustimmung
-der Erziehungsberechtigten ohne eigene Einwilligung des entscheidungsfähigen Minderjährigen `.offen`.
-
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-
+* **Schule: Zustimmt nur der Erziehungsberechtigte, obwohl das Kind entscheidungsfähig ist.** § 40g Abs 1 nennt die Zustimmung des Erziehungsberechtigten „oder, soweit der Minderjährige entscheidungsfähig ist, mit dessen Einwilligung“. Eine Lesart: Es sind zwei selbständige Wege, die Zustimmung der Eltern genügt immer. Die Gegenlesart: „soweit entscheidungsfähig“ heißt, dass es dann auf die eigene Einwilligung des Kindes ankommt; dafür spricht, dass die ErläutRV den Einklang mit § 39c Abs 3 betonen, wo bei Entscheidungsfähigen nur die eigene Einwilligung zählt. Die ErläutRV wiederholen sonst nur das ‚oder‘. `schuleErörtern` gibt bei Zustimmung der Erziehungsberechtigten ohne eigene Einwilligung des entscheidungsfähigen Minderjährigen `.offen`.
 * **§ 40f Abs 2 verweist auf § 32b Abs 1.** Die Betreuungsbemühung steht in § 32b Abs 3; Abs 1 regelt das Gespräch. BGBl. I Nr. 77/2023 hat denselben Verweis in § 39c Abs 3 berichtigt, in § 40f Abs 2 nicht.
   Die Funktion rechnet die Anhörung unabhängig vom Verweis (`site/fehler/ubg-40f-abs-2-verweis-32b.md`).
 

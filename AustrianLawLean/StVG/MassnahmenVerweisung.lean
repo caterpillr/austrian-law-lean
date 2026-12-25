@@ -28,11 +28,9 @@ Abgefragt am 23. Dezember 2026 (RIS, Justiz): § 167, § 170 und § 178 je 0 Tre
 
 ## Spannungen
 
-### Die Novelle 2026 hat § 170 nicht geändert
 
-**Art:** verweisfehler
-
-Art 1 Z 79 der Strafvollzugsnovelle 2026 wollte in den §§ 167 Abs 1 und 170 dieselbe Aufzählung ersetzen. Die alte Wendung steht in § 170 aber anders (§§ 144 bis 150 statt 146 bis 150), die Anordnung konnte laut Anmerkung des RIS nicht durchgeführt werden. § 170 nennt weiter die §§ 20 bis 129, 131 bis 135, 144 bis 150 und 152. `entwoehnungGiltUnveraendert` zeigt die Folge. Siehe die Fehlerseite zu § 170.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Die Novelle 2026 hat § 170 nicht geändert.** Art 1 Z 79 der Strafvollzugsnovelle 2026 wollte in den §§ 167 Abs 1 und 170 dieselbe Aufzählung ersetzen. Die alte Wendung steht in § 170 aber anders (§§ 144 bis 150 statt 146 bis 150), die Anordnung konnte laut Anmerkung des RIS nicht durchgeführt werden. § 170 nennt weiter die §§ 20 bis 129, 131 bis 135, 144 bis 150 und 152. `entwoehnungGiltUnveraendert` zeigt die Folge. Siehe die Fehlerseite zu § 170.
 
 ## Befunde
 

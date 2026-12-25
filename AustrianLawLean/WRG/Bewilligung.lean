@@ -154,10 +154,11 @@ def wiederverleihung (antrag ablauf : Datum) (oeffentlicheInteressenImWeg beacht
   if antragszeitpunkt antrag ablauf = .rechtzeitig && !oeffentlicheInteressenImWeg && beachtetStandDerTechnik then .anspruch
   else .keinAnspruchNachAbs3
 
-/-- § 27 Abs 1 lit g WRG: Das Wasserbenutzungsrecht erlischt, wenn die Unterbrechung der Wasserbenutzung wegen Wegfall oder Zerstörung der Vorrichtungen „über drei Jahre“ gedauert hat. `monate` zählt
-    die Monate, in denen die Vorrichtungen weggefallen, zerstört oder betriebsunfähig sind (VwGH Ra 2024/07/0106, Rechtssatz L03: maßgebend ist der betriebsunfähige Zustand); die Nichtbenutzung einer betriebsfähigen Anlage zählt nicht
+/-- § 27 Abs 1 lit g WRG: Das Wasserbenutzungsrecht erlischt, wenn die Unterbrechung der Wasserbenutzung wegen Wegfall oder Zerstörung der Vorrichtungen „über drei Jahre“ gedauert hat. `beginn` ist der Tag, seit dem die
+    Vorrichtungen weggefallen, zerstört oder betriebsunfähig sind, `stichtag` der Tag der Prüfung; über drei Jahre ist die Dauer erst nach dem Tag,
+    der `beginn` nach `fristMonate` Monaten entspricht (keine Handlung, kein Verschieben an freien Tagen) (VwGH Ra 2024/07/0106, Rechtssatz L03: maßgebend ist der betriebsunfähige Zustand); die Nichtbenutzung einer betriebsfähigen Anlage zählt nicht
     (dafür Abs 3). `fristMonate` ist die geltende Frist (36, bei einer Verlängerung nach Abs 2 höchstens 60, siehe `verlaengerteFrist`). Erlöschen mit Eintritt der Voraussetzungen, ohne Bescheid (VwGH Ra 2024/07/0106, Rechtssatz L06). -/
-def erloschenDurchUnterbrechung (monate fristMonate : Nat) : Bool := decide (fristMonate < monate)
+def erloschenDurchUnterbrechung (beginn stichtag : Datum) (fristMonate : Nat) : Bool := Datum.lt (beginn.plusMonate fristMonate) stichtag
 
 /-- § 27 Abs 2 WRG: Die Behörde kann die Frist „bis zu fünf Jahren verlängern“. „Bis zu fünf Jahren“ ist die Gesamtdauer der Frist (VwGH 87/07/0079, 12. 7. 1988: bei Betriebsunfähigkeit seit 1. 3. 1982 war eine Fristverlängerung
     „äußerstenfalls bis 1. März 1987“ zulässig): 60 Monate ab Beginn der Betriebsunfähigkeit. -/
@@ -241,39 +242,44 @@ theorem wiederverleihung_beispiele :
     wiederverleihung ⟨2035, 12, 31⟩ ⟨2040, 12, 31⟩ true true = .keinAnspruchNachAbs3 ∧
     wiederverleihung ⟨2040, 7, 1⟩ ⟨2040, 12, 31⟩ false true = .keinAnspruchNachAbs3 := by decide
 
-/-- Genau drei Jahre Unterbrechung (36 Monate) lassen das Recht noch bestehen („über drei Jahre“), 37 Monate nicht (§ 27 Abs 1 lit g). Beide Ausgänge kommen vor. -/
+/-- Unterbrechung seit 1. Jänner 2020: genau drei Jahre (Stichtag 1. Jänner 2023) lassen das Recht noch bestehen („über drei Jahre“), ab dem
+    2. Jänner 2023 ist es erloschen (§ 27 Abs 1 lit g). Beide Ausgänge kommen vor. -/
 theorem erloschen_ueber_drei_jahre :
-    erloschenDurchUnterbrechung 37 36 = true ∧ erloschenDurchUnterbrechung 36 36 = false := by decide
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2023, 1, 1⟩ 36 = false ∧
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2023, 1, 2⟩ 36 = true := by decide
 
 /-- Genau drei Jahre erlöschen das Recht nicht. -/
-theorem nicht_erloschen_genau_drei_jahre : erloschenDurchUnterbrechung 36 36 = false := by decide
-
-/-- Eine längere Frist verschiebt das Erlöschen: Was bei der längeren Frist erloschen ist, ist auch bei der kürzeren erloschen (§ 27 Abs 2). -/
-theorem verlaengerung_verschiebt (monate f1 f2 : Nat) (h : f1 ≤ f2) (e : erloschenDurchUnterbrechung monate f2 = true) :
-    erloschenDurchUnterbrechung monate f1 = true := by
-  unfold erloschenDurchUnterbrechung at *
-  simp only [decide_eq_true_eq] at *
-  omega
+theorem nicht_erloschen_genau_drei_jahre : erloschenDurchUnterbrechung ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ 36 = false := by decide
 
 /-- Die verlängerte Frist liegt immer zwischen 36 und 60 Monaten (§ 27 Abs 1 lit g, Abs 2; VwGH 87/07/0079). -/
 theorem verlaengerte_frist_grenzen (g : Nat) : 36 ≤ verlaengerteFrist g ∧ verlaengerteFrist g ≤ 60 := by
   unfold verlaengerteFrist hoechstfristMonate
   omega
 
-/-- Issue #137, Beispiel: Anlage seit 1. 1. 2020 betriebsunfähig. Mit der größten Verlängerung (gesamt fünf Jahre) ist das Recht mit Ablauf von 60 Monaten, also Ende 2024, noch nicht erloschen, im 61. Monat (ab 1. 1. 2025) erloschen; auch ein
-    Antrag auf mehr als fünf Jahre (hier 96 Monate, die Lesart 3 + 5) ändert daran nichts. Die frühere Lesart (Verlängerung um fünf Jahre auf 96 Monate) würde das Recht im 61. Monat noch bestehen lassen (Gegenprobe, ohne `verlaengerteFrist`). Beide Ausgänge kommen vor. -/
+/-- Issue #137, Beispiel: Anlage seit 1. Jänner 2020 betriebsunfähig. Mit der größten Verlängerung (gesamt fünf Jahre) ist das Recht am 1. Jänner
+    2025 noch nicht erloschen, ab dem 2. Jänner 2025 erloschen; auch ein Antrag auf mehr als fünf Jahre (hier 96 Monate, die Lesart 3 + 5) ändert daran
+    nichts. Die frühere Lesart (Verlängerung um fünf Jahre auf 96 Monate) würde das Recht am 2. Jänner 2025 noch bestehen lassen (Gegenprobe, ohne
+    `verlaengerteFrist`). Beide Ausgänge kommen vor. -/
 theorem frist_gesamtdauer_beispiel :
-    erloschenDurchUnterbrechung 60 (verlaengerteFrist 60) = false ∧
-    erloschenDurchUnterbrechung 61 (verlaengerteFrist 60) = true ∧
-    erloschenDurchUnterbrechung 61 (verlaengerteFrist 96) = true ∧
-    erloschenDurchUnterbrechung 61 96 = false := by decide
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ (verlaengerteFrist 60) = false ∧
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2025, 1, 2⟩ (verlaengerteFrist 60) = true ∧
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2025, 1, 2⟩ (verlaengerteFrist 96) = true ∧
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2025, 1, 2⟩ 96 = false := by decide
 
-/-- Ohne Verlängerung bleibt es bei 36 Monaten: im 37. Monat erloschen. -/
-theorem ohne_verlaengerung_36 : erloschenDurchUnterbrechung 37 (verlaengerteFrist 0) = true ∧ erloschenDurchUnterbrechung 36 (verlaengerteFrist 0) = false := by decide
+/-- Ohne Verlängerung bleibt es bei 36 Monaten. -/
+theorem ohne_verlaengerung_36 :
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2023, 1, 2⟩ (verlaengerteFrist 0) = true ∧
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2023, 1, 1⟩ (verlaengerteFrist 0) = false := by decide
 
-/-- Die Betriebsunfähigkeit zählt als Unterbrechung, eine Renovierung nicht als Nutzung (VwGH Ra 2024/07/0106, Rechtssätze L03 bis L05, Anwendung auf die Eingabe `monate`; Zahlenbeispiel, ausgewiesen): Ist die Anlage
-    38 Monate betriebsunfähig (auch wenn sie renoviert wird), ist das Recht erloschen. -/
-theorem betriebsunfaehigkeit_beispiel : erloschenDurchUnterbrechung 38 36 = true := by decide
+/-- Die Betriebsunfähigkeit zählt als Unterbrechung, eine Renovierung nicht als Nutzung (VwGH Ra 2024/07/0106, Rechtssätze L03 bis L05, Anwendung auf die
+    Eingaben; Zahlenbeispiel, ausgewiesen): Ist die Anlage seit 1. Jänner 2020 betriebsunfähig (auch wenn sie renoviert wird), ist das Recht am 1. März
+    2023 erloschen. -/
+theorem betriebsunfaehigkeit_beispiel : erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2023, 3, 1⟩ 36 = true := by decide
+
+/-- Eine längere Frist verschiebt das Erlöschen: Was bei 60 Monaten erloschen ist, ist es auch bei 36 (§ 27 Abs 2). Beispiel an zwei Stichtagen. -/
+theorem verlaengerung_verschiebt :
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2025, 1, 2⟩ 60 = true ∧ erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2025, 1, 2⟩ 36 = true ∧
+    erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2024, 1, 2⟩ 60 = false ∧ erloschenDurchUnterbrechung ⟨2020, 1, 1⟩ ⟨2024, 1, 2⟩ 36 = true := by decide
 
 /-- Die Frist zur Wiederaufnahme des Betriebs: zwölf Monate sind noch zulässig, elf nicht (§ 27 Abs 3 Satz 1). -/
 theorem wiederaufnahmefrist_grenze : wiederaufnahmefristZulaessig 12 = true ∧ wiederaufnahmefristZulaessig 11 = false := by decide

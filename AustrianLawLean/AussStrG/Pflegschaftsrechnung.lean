@@ -68,17 +68,13 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 134: 0
 
 ## Spannungen
 
-### § 134 Satz 1: ‚erstes volles Jahr der Überwachung‘ kann zwölf Monate oder ein volles Kalenderjahr meinen
-**Art:** Auslegung
-
-**Wortlaut:** § 134 „hat der gesetzliche Vertreter gegenüber dem Gericht zum Ablauf des ersten vollen Jahres der Überwachung (Antrittsrechnung), danach in angemessenen Zeitabständen von höchstens drei Jahren (laufende Rechnung)“
-
-**Rechtsprechung:** Zu dieser Frage wurde kein Rechtssatz gefunden (§ 134: 0 Treffer, RIS Justiz, 23. Dezember 2026).
-
-**Modell:** `antrittsrechnungBis` rechnet beide Lesarten (`Lesart134`); `antrittsrechnungLesartenWeichenAb` zeigt, dass sie sich unterscheiden.
-
 **Wortlautfragen.**
 * § 136 Abs 2 Satz 2 verweist für die aufzubewahrenden Belege auf ‚§ 135 Abs. 4‘; die Sammelpflicht steht in § 135 Abs 3 (Abs 4 ist der besondere Auftrag). Siehe Befunde.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **§ 134 Satz 1: ‚erstes volles Jahr der Überwachung‘ kann zwölf Monate oder ein volles Kalenderjahr meinen.** **Wortlaut:** § 134 „hat der gesetzliche Vertreter gegenüber dem Gericht zum Ablauf des ersten vollen Jahres der Überwachung (Antrittsrechnung), danach in angemessenen Zeitabständen von höchstens drei Jahren (laufende Rechnung)“
+  **Rechtsprechung:** Zu dieser Frage wurde kein Rechtssatz gefunden (§ 134: 0 Treffer, RIS Justiz, 23. Dezember 2026).
+  **Modell:** `antrittsrechnungBis` rechnet beide Lesarten (`Lesart134`); `antrittsrechnungLesartenWeichenAb` zeigt, dass sie sich unterscheiden.
 
 ## Befunde
 

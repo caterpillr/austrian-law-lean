@@ -68,9 +68,10 @@ open TKG.Entgelt in
     sofort fällig stellen (im Modell bei 80 Euro Durchschnitt 80 Euro). Der Aufschub endet, wenn ich nicht
     binnen drei Monaten nach der Antwort des Anbieters den Schlichtungsantrag stelle. -/
 theorem frage_rechnung_bestritten :
-    sofortFaelligCent true 12000 8000 = 8000 ∧ aufschubBesteht none 4 = false ∧
-    aufschubBesteht (some 3) 4 = true := by
-  decide
+    sofortFaelligCent true 12000 8000 = 8000 ∧
+    aufschubBesteht (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 7, 12⟩ none = .nein ∧
+    aufschubBesteht (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 7, 12⟩ (some ⟨2027, 6, 10⟩) = .ja := by
+  decide +kernel
 
 open TKG.Wechsel in
 /-- **Frage:** Ich habe meinen Vertrag gekündigt und will meine Handynummer zu einem anderen Anbieter
@@ -80,8 +81,9 @@ open TKG.Wechsel in
     Frist abgelaufen; die Nummer ist dann rückzuübertragen (Abs 5, Annahme des Modells: auch bei einem
     verspäteten Antrag). -/
 theorem frage_nummer_mitnehmen :
-    mitnahmeAnspruch 1 false = true ∧ mitnahmeAnspruch 2 false = false ∧
-    schicksal (some 2) 2 = .rueckuebertragung := by
-  decide
+    mitnahmeAnspruch (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 4, 9⟩ false = .ja ∧
+    mitnahmeAnspruch (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ false = .nein ∧
+    schicksal (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 10⟩) = .rueckuebertragung := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Telekom

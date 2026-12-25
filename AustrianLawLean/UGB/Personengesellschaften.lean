@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.UGB.Unternehmer
 
 /-!
@@ -132,6 +133,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UGB.Personengesellschaften
 
+open AustrianLawLean.Grundlagen (Datum)
+
 /-- Art der Beteiligung an einer OG oder KG. -/
 inductive Art where
   /-- Gesellschafter einer OG oder Komplementär einer KG: Haftung unbeschränkt (§ 105, § 161 Abs 1). -/
@@ -237,13 +240,12 @@ theorem zwischen_eintritt_und_eintragung_wie_nach_eintragung (g : Gesellschafter
   have : g.haftsumme - wirksamGeleistet g = 0 := by omega
   simp [haftungZwischenEintrittUndEintragung, haftung, h, inanspruchnahme, this]
 
-/-- Die Nachhaftungsfrist des § 160 Abs 1 in Monaten (fünf Jahre). -/
-def nachhaftungMonate : Nat := 60
-
-/-- § 160 Abs 1: Der ausgeschiedene Gesellschafter haftet nur für Schulden, die innerhalb von fünf Jahren
-    nach dem Ausscheiden fällig werden (`faelligNachMonaten`, ganze Monate; nicht modelliert: Fristbeginn
-    mit dem Ende des Tages der Firmenbucheintragung des Ausscheidens nach Abs 2, sowie Abs 3, 4). -/
-def ausgeschiedenerHaftet (faelligNachMonaten : Nat) : Bool := decide (faelligNachMonaten ≤ nachhaftungMonate)
+/-- § 160 Abs 1: Der ausgeschiedene Gesellschafter haftet nur für Schulden, die „vor Ablauf von fünf Jahren nach dem
+    Ausscheiden fällig sind“: bis zum Tag, der dem Tag des Ausscheidens nach Benennung entspricht, einschließlich
+    (§ 902 Abs 2 ABGB; die Fälligkeit ist keine Handlung, ein freier Tag verschiebt nichts). Eingaben sind der Tag des
+    Ausscheidens (§ 160 Abs 2: nicht modelliert, wann er sich aus der Firmenbucheintragung ergibt) und der Tag der
+    Fälligkeit; Abs 3 und 4 sind nicht modelliert. -/
+def ausgeschiedenerHaftet (ausscheiden faellig : Datum) : Bool := Datum.le faellig (ausscheiden.plusJahre 5)
 
 /-- § 125 Abs 1, § 170: Zur Vertretung ist jeder unbeschränkt haftende Gesellschafter befugt, wenn ihn der
     Gesellschaftsvertrag nicht ausschließt; der Kommanditist als solcher nie. -/
@@ -310,16 +312,14 @@ theorem kommanditist_nie_vertretungsbefugt (g : Gesellschafter) (h : g.art = .ko
     vertretungsbefugt g a = false := by
   simp [vertretungsbefugt, h]
 
-/-- § 160 Abs 1: Nach fünf Jahren haftet der Ausgeschiedene für später fällige Schulden nicht mehr. -/
-theorem nachhaftung_endet (m : Nat) (h : nachhaftungMonate < m) : ausgeschiedenerHaftet m = false := by
-  have : ¬ m ≤ nachhaftungMonate := by omega
-  simp [ausgeschiedenerHaftet, this]
+/-- § 160 Abs 1: Wird die Schuld nach Ablauf von fünf Jahren fällig, haftet der Ausgeschiedene nicht mehr. -/
+theorem nachhaftung_endet (a f : Datum) (h : Datum.lt (a.plusJahre 5) f = true) : ausgeschiedenerHaftet a f = false := by
+  simp [ausgeschiedenerHaftet, Datum.le_eq_false_of_lt _ _ h]
 
-/-- § 160 Abs 1: Je später die Schuld fällig wird, desto weniger haftet der Ausgeschiedene, nie mehr. -/
-theorem nachhaftung_monoton (m n : Nat) (h : m ≤ n) (hn : ausgeschiedenerHaftet n = true) :
-    ausgeschiedenerHaftet m = true := by
-  simp only [ausgeschiedenerHaftet, nachhaftungMonate] at hn ⊢
-  exact decide_eq_true (Nat.le_trans h (of_decide_eq_true hn))
+/-- § 160 Abs 1, Grenztage: Ausscheiden am 10. März 2027; fällig am 10. März 2032 haftet er noch, am 11. März nicht. -/
+theorem nachhaftung_grenztage :
+    ausgeschiedenerHaftet ⟨2027, 3, 10⟩ ⟨2032, 3, 10⟩ = true ∧ ausgeschiedenerHaftet ⟨2027, 3, 10⟩ ⟨2032, 3, 11⟩ = false := by
+  decide
 
 /-- Ein Gesellschafter mit Haftsumme 50 000 Euro, davon 20 000 Euro eingezahlt, 5 000 Euro zurückgezahlt. -/
 def beispielKommanditistin : Gesellschafter :=
@@ -359,7 +359,7 @@ theorem beispiel_rest :
     haftungZwischenEintrittUndEintragung beispielKommanditistin = .hoechstens 3500000 ∧
     haftungZwischenEintrittUndEintragung { beispielKommanditistin with eingezahlt := 0 } =
       .hoechstens 5000000 ∧
-    ausgeschiedenerHaftet 60 = true ∧ ausgeschiedenerHaftet 61 = false ∧
+    ausgeschiedenerHaftet ⟨2027, 3, 10⟩ ⟨2032, 3, 10⟩ = true ∧ ausgeschiedenerHaftet ⟨2027, 3, 10⟩ ⟨2032, 3, 11⟩ = false ∧
     vertretungsbefugt { art := .unbeschraenkt } false = true ∧
     vertretungsbefugt { art := .unbeschraenkt } true = false ∧
     vertretungsbefugt beispielKommanditistin false = false ∧
