@@ -69,6 +69,10 @@ Keine Rechtsauskunft. Siehe README.
 Abfragen (25. 12. 2026): `ris.py judikatur "StRegG §2"` und `"StRegG §6"` bei Vwgh, Justiz, Vfgh. Zu § 2 12 Treffer
 (Vwgh), 4 (Justiz), 0 (Vfgh); zu § 6 keine.
 
+## Ohne Stichtag
+
+`kennzeichnung1a`, `kennzeichnung1b` und `imAnhang` haben keinen Stichtag und beschreiben nur die gelesene Fassung.
+
 ## Nicht modelliert
 
 * § 2 Abs 1 Z 4 bis 7a (nachträgliche Entscheidungen, Vollzugsmitteilungen, Aufsicht und Weisungen als eigene Einträge);
@@ -167,19 +171,18 @@ def musterFall : Fall :=
 
 /-! ## Kennzeichnung (§ 2 Abs 1a und 1b) -/
 
-/-- Art der Tat für die Kennzeichnung. -/
-inductive Tat where
+/-- Art der Tat für die Kennzeichnung. Eine Verurteilung kann beides zugleich sein. -/
+structure Tat where
   /-- Strafbare Handlung gegen die sexuelle Integrität und Selbstbestimmung (Abs 1a). -/
-  | sexualdelikt
-  /-- Terroristische oder staatsfeindliche Strafsachen, Völkermord, Verbrechen gegen die Menschlichkeit,
-      Kriegsverbrechen (Abs 1b mit Abs 1 Z 7a). -/
-  | terrorOderVoelkerstrafrecht
-  | sonstige
+  sexualdelikt : Bool
+  /-- Terroristische oder staatsfeindliche Strafsachen, Völkermord, Verbrechen gegen die Menschlichkeit, Kriegsverbrechen
+      (Abs 1b mit Abs 1 Z 7a). -/
+  terrorOderVoelkerstrafrecht : Bool
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 1a Satz 1: Kennzeichnung für § 9a, nur für gewöhnliche Einträge; `none`, solange der Eintrag offen ist. -/
 def kennzeichnung1a (e : Eintrag) (t : Tat) : Option Bool :=
-  if t != .sexualdelikt then some false
+  if !t.sexualdelikt then some false
   else match e with
     | .ordentlich => some true
     | .offen => none
@@ -187,7 +190,7 @@ def kennzeichnung1a (e : Eintrag) (t : Tat) : Option Bool :=
 
 /-- § 2 Abs 1b: Kennzeichnung für § 9d, nur für gewöhnliche Einträge; `none`, solange der Eintrag offen ist. -/
 def kennzeichnung1b (e : Eintrag) (t : Tat) : Option Bool :=
-  if t != .terrorOderVoelkerstrafrecht then some false
+  if !t.terrorOderVoelkerstrafrecht then some false
   else match e with
     | .ordentlich => some true
     | .offen => none
@@ -204,11 +207,15 @@ inductive Verbotsstaat where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 1 Z 8: Ein rechtskräftiges Tätigkeitsverbot nach § 220b StGB oder ein vergleichbares eines EU-Staats oder des
-    Vereinigten Königreichs wird aufgenommen, ohne dass ein Bezug zu Österreich verlangt ist. Vor dem 1. November 2025
-    `none`. -/
-def verbotAufnahme (stichtag : Datum) (rechtskraeftig : Bool) (staat : Verbotsstaat) : Option Bool :=
+    Vereinigten Königreichs wird aufgenommen, ohne dass ein Bezug zu Österreich verlangt ist. Ob ein ausländisches Verbot
+    „vergleichbar“ ist, gibt der Aufrufer an (`vergleichbar`). Vor dem 1. November 2025 `none`. -/
+def verbotAufnahme (stichtag : Datum) (rechtskraeftig : Bool) (staat : Verbotsstaat) (vergleichbar : Wertung := .offen) :
+    Option Wertung :=
   if Datum.lt stichtag ⟨2025, 11, 1⟩ then none
-  else some (rechtskraeftig && staat != .drittstaat)
+  else some (if !rechtskraeftig then .nein else match staat with
+    | .oesterreich => .ja
+    | .euMitgliedstaat | .vereinigtesKoenigreich => vergleichbar
+    | .drittstaat => .nein)
 
 /-! ## Als getilgt geltende Altverurteilungen (§ 2 Abs 2) -/
 
@@ -339,22 +346,24 @@ example : aufnahmeNachWortlaut { musterFall with gericht := .euOderVk } = .orden
     Abs 1b, weil Abs 1a und 1b „nach Z 1 bis 3“ aufgenommene Verurteilungen nennen. -/
 theorem anhang_nie_gekennzeichnet (t : Tat) :
     kennzeichnung1a .nurAnhang t = some false ∧ kennzeichnung1b .nurAnhang t = some false := by
-  cases t <;> decide
+  rcases t with ⟨a, b⟩; cases a <;> cases b <;> decide
 
-example : kennzeichnung1a .ordentlich .sexualdelikt = some true ∧ kennzeichnung1a .ordentlich .sonstige = some false ∧
-    kennzeichnung1a .offen .sexualdelikt = none ∧ kennzeichnung1a .offen .sonstige = some false ∧
-    kennzeichnung1b .ordentlich .terrorOderVoelkerstrafrecht = some true ∧
-    kennzeichnung1b .offen .terrorOderVoelkerstrafrecht = none ∧
-    kennzeichnung1b .ordentlich .sexualdelikt = some false := by decide
+example : kennzeichnung1a .ordentlich ⟨true, false⟩ = some true ∧ kennzeichnung1a .ordentlich ⟨false, false⟩ = some false ∧
+    kennzeichnung1a .offen ⟨true, false⟩ = none ∧ kennzeichnung1a .offen ⟨false, false⟩ = some false ∧
+    kennzeichnung1b .ordentlich ⟨false, true⟩ = some true ∧ kennzeichnung1b .offen ⟨false, true⟩ = none ∧
+    kennzeichnung1b .ordentlich ⟨true, false⟩ = some false ∧ kennzeichnung1a .ordentlich ⟨true, true⟩ = some true ∧
+    kennzeichnung1b .ordentlich ⟨true, true⟩ = some true := by decide
 
-example : verbotAufnahme ⟨2026, 12, 25⟩ true .euMitgliedstaat = some true ∧
-    verbotAufnahme ⟨2026, 12, 25⟩ true .vereinigtesKoenigreich = some true ∧
-    verbotAufnahme ⟨2026, 12, 25⟩ true .drittstaat = some false ∧
-    verbotAufnahme ⟨2026, 12, 25⟩ false .oesterreich = some false ∧
+example : verbotAufnahme ⟨2026, 12, 25⟩ true .euMitgliedstaat .ja = some .ja ∧
+    verbotAufnahme ⟨2026, 12, 25⟩ true .euMitgliedstaat = some .offen ∧
+    verbotAufnahme ⟨2026, 12, 25⟩ true .vereinigtesKoenigreich .ja = some .ja ∧
+    verbotAufnahme ⟨2026, 12, 25⟩ true .oesterreich = some .ja ∧
+    verbotAufnahme ⟨2026, 12, 25⟩ true .drittstaat .ja = some .nein ∧
+    verbotAufnahme ⟨2026, 12, 25⟩ false .oesterreich = some .nein ∧
     verbotAufnahme ⟨2025, 10, 31⟩ true .oesterreich = none := by decide
 
 /-- Vor dem 27. April 1945 bleibt eine Verurteilung nur dann nicht getilgt, wenn sie auf Todesstrafe oder lebenslang
-    lautet und weder lit b noch lit c greift. Für eine zeitliche Strafe ist sie immer getilgt. -/
+    lautet und weder lit b noch lit c greift. Für eine zeitliche Strafe ist sie immer getilgt (bewiesen ist nur dieser zweite Satz). -/
 theorem vor_1945_nur_lebenslang_oder_tod (f : Altfall) (h : Datum.lt f.tag ⟨1945, 4, 27⟩ = true) (m : Nat)
     (hs : f.strafe = .zeitlich m) : giltAlsGetilgt f = true := by
   simp [giltAlsGetilgt, litA, h, hs]
@@ -400,7 +409,7 @@ theorem ab_1955_nie (f : Altfall) (h : Datum.lt f.tag ⟨1945, 4, 27⟩ = false)
 
 example : giltAlsGetilgt { musterAltfall with tag := ⟨2000, 1, 1⟩ } = false := ab_1955_nie _ (by decide) (by decide)
 
-/-- § 6: Beide Gerichte werden benachrichtigt, wenn beide Ziffern zutreffen; keine, wenn keine zutrifft. -/
+/-- § 6: Niemand wird benachrichtigt, genau dann wenn keine der beiden Ziffern zutrifft. -/
 theorem benachrichtigungen_leer_gdw (a b : Bool) : benachrichtigungen a b = [] ↔ a = false ∧ b = false := by
   cases a <;> cases b <;> decide
 

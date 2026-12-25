@@ -18,8 +18,8 @@ open AustrianLawLean.StRegG.Aufnahme in
 /-- **Frage:** Ich habe keine österreichische Staatsbürgerschaft, lebe nicht in Österreich und wurde im Ausland verurteilt
     (nicht wegen einer Tat aus den drei Abkommen des § 2 Abs 1 Z 3). Kommt das ins österreichische Strafregister?
     **Antwort:** Nein, die Verurteilung nicht. Ausländische Urteile werden nur bei Österreicherinnen und Österreichern, bei Personen mit Wohnsitz oder
-    gewöhnlichem Aufenthalt in Österreich oder bei Abkommenstaten aufgenommen (§ 2 Abs 1 Z 2 und 3). Ein Tätigkeitsverbot eines Gerichts der EU oder des
-    Vereinigten Königreichs wird davon unabhängig aufgenommen (Z 8). -/
+    gewöhnlichem Aufenthalt in Österreich aufgenommen (§ 2 Abs 1 Z 2), außerdem Verurteilungen, die nach den drei Abkommen mitzuteilen sind (Z 3). Ein vergleichbares
+    Tätigkeitsverbot eines Gerichts der EU oder des Vereinigten Königreichs wird davon unabhängig aufgenommen (Z 8). -/
 theorem frage_auslandsurteil_ohne_bezug :
     aufnahme ⟨2026, 12, 25⟩
       { rechtskraeftig := true,
@@ -56,7 +56,7 @@ open AustrianLawLean.StRegG.Auskunft in
 theorem frage_aufforderung_noetig : aufforderungNoetig ⟨2026, 12, 25⟩ .kinderJugend = some true := by decide
 
 open AustrianLawLean.StRegG.Auskunft in
-/-- **Frage:** Eine Person wäre am 10. März 2026 neunzig Jahre alt geworden und lebt. Darf am 25. Dezember 2026 noch eine
+/-- **Frage:** Eine lebende Person ist am 10. März 2026 neunzig Jahre alt geworden. Darf am 25. Dezember 2026 noch eine
     alte Verurteilung in der Auskunft stehen? **Antwort:** Nein. Ab dem vollendeten 90. Lebensjahr ist sie nicht mehr
     aufzunehmen (§ 11 Abs 1). -/
 theorem frage_neunzig_gesperrt : gesperrt ⟨2026, 12, 25⟩ ⟨1936, 3, 10⟩ none = .ja := by decide
@@ -71,7 +71,7 @@ open AustrianLawLean.StRegG.Loeschung in
 /-- **Frage:** Meine Verurteilung ist am 15. März 2025 getilgt worden. Muss sie am 15. März 2027 schon gelöscht sein?
     **Antwort:** Nein. Erst nach Ablauf von zwei Jahren; die Pflicht besteht ab dem 16. März 2027 (§ 12 Abs 1). -/
 theorem frage_loeschung_zweiter_jahrestag :
-    zuLoeschen ⟨2027, 3, 15⟩ ⟨2025, 3, 15⟩ = some false := by decide
+    zuLoeschen ⟨2027, 3, 15⟩ ⟨2025, 3, 15⟩ = some false ∧ zuLoeschen ⟨2027, 3, 16⟩ ⟨2025, 3, 15⟩ = some true := by decide
 
 open AustrianLawLean.StRegG.Loeschung in
 /-- **Frage:** Ich wurde 1987 rechtskräftig zu acht Monaten verurteilt, die Strafe wurde nie vollstreckt. Gilt sie als

@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Lebensalter
@@ -61,7 +62,7 @@ später in die Aufzählung.
 * § 10 Abs 1b, 1d, 1f: Ob ein Antrag ohne die Aufforderung abzuweisen ist, sagt der Text nicht ausdrücklich („hat …
   anzuschließen“). Das Modell sagt nur, ob die Pflicht zum Anschluss erfüllt ist, nicht was mit dem Antrag geschieht.
 * § 10a Abs 2: Die zwei Monate laufen ab dem Auskunftsersuchen (`Datum.plusMonate`); die Mitteilung ist am Tag danach
-  fällig. Keine Verschiebung, weil kein Beteiligter am Ende zu handeln hat (Lesart).
+  fällig. Ob ein Ende am freien Tag vorrückt, ist offen (Lesart).
 * Arbeitstage (§§ 9b, 10b) zählt das Modell nicht: Welche Tage Arbeitstage sind, ist Eingabe (`arbeitstageSeitEingang`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -78,13 +79,17 @@ Keine Rechtsauskunft. Siehe README.
   der Antragsteller Anspruch auf bescheidmäßige Erledigung.«
 
 Abfragen (25. 12. 2026): `ris.py judikatur "StRegG §9"`, `§9a`, `§9d`, `§10`, `§10a`, `§11` bei Vwgh, Justiz, Vfgh. Zu
-§ 9a, § 9d, § 10a keine Treffer; zu § 11 nur die oben und in `StRegG.Loeschung` zu § 12 genannten zwei Entscheidungen, keine
-zu Abs 1.
+§ 9a, § 9d, § 10a keine Treffer; zu § 11 keine Entscheidung zu Abs 1.
+
+## Ohne Stichtag
+
+`aufforderungGenuegt`, `inhalt` und `auslandTilgungZuBeruecksichtigen` haben keinen Stichtag und beschreiben nur die gelesene
+Fassung.
 
 ## Befunde
 
 * **Eine Bescheinigung nach § 10 Abs 1a, 1c oder 1e ist nicht schon dann leer, wenn keine gekennzeichnete Verurteilung
-  vorliegt** (`leer_erst_ohne_eintraege`, `tilgg_modell_uebersieht_verbot`): Auch Einträge nach § 2 Abs 1 Z 7 und 8 (bei
+  vorliegt** (`leer_erst_ohne_eintraege`, `tilgg_modell_zaehlt_nur_verurteilungen`): Auch Einträge nach § 2 Abs 1 Z 7 und 8 (bei
   1e Z 7a) gehören hinein. `TilgG.Auskunft.bescheinigung` zählt nur Verurteilungen; bei einem Tätigkeitsverbot ohne
   gekennzeichnete Verurteilung weicht es ab. Das ist eine Grenze jenes Modells.
 
@@ -103,6 +108,7 @@ namespace AustrianLawLean.StRegG.Auskunft
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## Wer welche Daten bekommt (§§ 9, 9a, 9d) -/
 
@@ -307,7 +313,8 @@ def leertext : Art → Leertext
   | .pflege => .sexualdelikte
   | .terror => .terror
 
-/-- Inhalt der Bescheinigung: `verurteilungen` sind die nach Tilgung, Beschränkung und § 11 noch aufzunehmenden. -/
+/-- Inhalt der Bescheinigung: `verurteilungen` und die Zahlen `z7`, `z7a`, `z8` der übrigen Einträge sind jeweils die nach
+    Tilgung, Beschränkung und § 11 noch aufzunehmenden. -/
 inductive Inhalt where
   | leer (text : Leertext)
   | nichtLeer (verurteilungen weitere : Nat)
@@ -322,9 +329,10 @@ def inhalt (a : Art) (verurteilungen z7 z7a z8 : Nat) : Inhalt :=
 /-- § 11 Abs 1: Dürfen die Verurteilungen der Person nicht mehr aufgenommen werden? `tod`: Todestag, `none` bei
     Lebenden. `ja` heißt gesperrt. Am 90. Geburtstag selbst ist `offen`: Nach VwGH 95/08/0240 ist das Jahr schon mit
     Ablauf des Vortags vollendet, nach VwGH 84/03/0354 tritt der Rechtsverlust erst mit Ende des Tages ein
-    (`Grundlagen/Lebensalter`). -/
+    (`Grundlagen/Lebensalter`). Liegt der Todestag nach dem Stichtag, lebt die Person am Stichtag noch.
+    Die nach § 11 gesperrten Verurteilungen und die darauf bezogenen Einträge (§ 2 Abs 1 Z 7, 7a, 8) sind nicht aufzunehmen. -/
 def gesperrt (stichtag geburt : Datum) (tod : Option Datum) : Wertung :=
-  match tod with
+  match tod.filter (fun t => !Datum.lt stichtag t) with
   | none =>
     if Datum.vollendetNachAblauf geburt stichtag 90 then .ja
     else if Datum.vollendetAmAnfang geburt stichtag 90 then .offen
@@ -377,20 +385,24 @@ def fahndungsAblehnungGilt : Ersuchen → Bool
 
 /-- § 10a Abs 2: Ist der Betroffene zu verständigen, dass keine Informationen kamen? `ersuchenAm`: Zeitpunkt des
     Auskunftsersuchens; `reaktionAm`: Tag der Reaktion, falls eine kam. Eine Reaktion nach Ablauf der zwei Monate ändert
-    nichts daran, dass innerhalb der Frist keine kam (Lesart). Vor dem 1. November 2025 `none`. -/
+    nichts daran, dass innerhalb der Frist keine kam (Lesart). Ob ein Fristende am freien Tag vorrückt, ist offen (§ 903 ABGB,
+    Art 5 EuFrÜb): Zwischen rechnerischem und verschobenem Ende `none`. Vor dem 1. November 2025 `none`. -/
 def keineAntwortMitzuteilen (stichtag ersuchenAm : Datum) (reaktionAm : Option Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2025, 11, 1⟩ then none
   else
     let ende := Datum.plusMonate ersuchenAm 2
-    let innerhalb := match reaktionAm with
-      | some r => Datum.le r ende
-      | none => false
-    some (!innerhalb && Datum.lt ende stichtag)
+    let laeuft := rechtzeitigMitOderOhneVerschiebung ende stichtag
+    let reaktion := match reaktionAm with
+      | some r => rechtzeitigMitOderOhneVerschiebung ende r
+      | none => Wertung.nein
+    if laeuft == .ja || reaktion == .ja then some false
+    else if laeuft == .offen || reaktion == .offen then none
+    else some true
 
 /-! ## Beispiele und Sätze -/
 
-/-- § 9 Abs 1 umfasst weder Aufsicht und Weisungen noch Tätigkeitsverbote noch die Kennzeichnung: Wer diese braucht, muss
-    nach § 9a oder § 9d berechtigt sein. -/
+/-- § 9 Abs 1 umfasst weder Aufsicht und Weisungen noch Tätigkeitsverbote: Wer diese braucht, muss nach § 9a oder § 9d
+    berechtigt sein. -/
 theorem auskunft9_ohne_sonderdaten : umfasst9 .z7 = false ∧ umfasst9 .z7a = false ∧ umfasst9 .z8 = false := by
   decide
 
@@ -472,21 +484,24 @@ example : inhalt .kinderJugend 0 0 0 1 = .nichtLeer 0 1 ∧ inhalt .normal 0 4 4
     inhalt .terror 0 3 0 3 = .leer .terror ∧ inhalt .pflege 0 0 0 0 = .leer .sexualdelikte ∧
     inhalt .terror 0 0 1 0 = .nichtLeer 0 1 := by decide
 
-/-- Grenze des Modells in `TilgG.Auskunft`: Ohne gekennzeichnete Verurteilung sagt es „keine Verurteilung“, obwohl ein
-    Tätigkeitsverbot (Z 8) nach § 10 Abs 1a in die Bescheinigung gehört. -/
-theorem tilgg_modell_uebersieht_verbot :
+/-- Grenze des Modells in `TilgG.Auskunft`: Es hat keine Eingabe für ein Tätigkeitsverbot (Z 8), das nach § 10 Abs 1a in die
+    Bescheinigung gehört; ohne Verurteilungen sagt es „keine Verurteilung“. -/
+theorem tilgg_modell_zaehlt_nur_verurteilungen :
     AustrianLawLean.TilgG.Auskunft.bescheinigung 100 .kinderJugend true false [] =
       .keineVerurteilung ∧ inhalt .kinderJugend 0 0 0 1 = .nichtLeer 0 1 := by
   decide
 
 /-- Nach Ablauf von fünf Jahren seit dem Tod sind die Verurteilungen immer gesperrt, gleich wie alt die Person war. -/
-theorem nach_fuenf_jahren_gesperrt (s geburt t : Datum) (h : Datum.lt (Datum.plusJahre t 5) s = true) :
-    gesperrt s geburt (some t) = .ja := by simp [gesperrt, h]
+theorem nach_fuenf_jahren_gesperrt (s geburt t : Datum) (h : Datum.lt (Datum.plusJahre t 5) s = true)
+    (hl : Datum.lt s t = false) :
+    gesperrt s geburt (some t) = .ja := by
+  simp [gesperrt, Option.filter, hl, h]
 
 example : gesperrt ⟨2026, 12, 25⟩ ⟨1970, 1, 1⟩ (some ⟨2021, 12, 24⟩) = .ja :=
-  nach_fuenf_jahren_gesperrt _ _ _ (by decide)
+  nach_fuenf_jahren_gesperrt _ _ _ (by decide) (by decide)
 
 -- Lebende: am Vortag des 90. Geburtstags nein, am Geburtstag offen, ab dem Tag danach ja.
+example : gesperrt ⟨2020, 1, 1⟩ ⟨1935, 1, 1⟩ (some ⟨2030, 1, 1⟩) = .nein := by decide
 example : gesperrt ⟨2026, 3, 9⟩ ⟨1936, 3, 10⟩ none = .nein := by decide
 example : gesperrt ⟨2026, 3, 10⟩ ⟨1936, 3, 10⟩ none = .offen := by decide
 example : gesperrt ⟨2026, 3, 11⟩ ⟨1936, 3, 10⟩ none = .ja := by decide
@@ -517,7 +532,8 @@ example : rechtzeitig ⟨2026, 12, 25⟩ .anhang9b 10 none = some true ∧
     fahndungsAblehnungGilt .fuerTaetigkeit = false ∧ fahndungsAblehnungGilt .fuerBetroffenen = true := by decide
 
 /-- Mit einer Reaktion innerhalb der zwei Monate ist nie mitzuteilen, dass keine Information kam. -/
-theorem reaktion_keine_mitteilung (s e r : Datum) (hr : Datum.le r (Datum.plusMonate e 2) = true) (b : Bool)
+theorem reaktion_keine_mitteilung (s e r : Datum)
+    (hr : rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate e 2) r = .ja) (b : Bool)
     (h : keineAntwortMitzuteilen s e (some r) = some b) : b = false := by
   unfold keineAntwortMitzuteilen at h
   split at h
@@ -525,11 +541,13 @@ theorem reaktion_keine_mitteilung (s e r : Datum) (hr : Datum.le r (Datum.plusMo
   · simp [hr] at h; exact h
 
 example : ∀ b, keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 5, 1⟩) = some b → b = false :=
-  fun b h => reaktion_keine_mitteilung _ _ _ (by decide) b h
+  fun b h => reaktion_keine_mitteilung _ _ _ (by decide +kernel) b h
 
 example : keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ none = some true ∧
     keineAntwortMitzuteilen ⟨2026, 5, 1⟩ ⟨2026, 3, 1⟩ none = some false ∧
-    keineAntwortMitzuteilen ⟨2026, 5, 2⟩ ⟨2026, 3, 1⟩ none = some true ∧
-    keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 5, 2⟩) = some true := by decide
+    keineAntwortMitzuteilen ⟨2026, 5, 2⟩ ⟨2026, 3, 1⟩ none = none ∧
+    keineAntwortMitzuteilen ⟨2026, 5, 5⟩ ⟨2026, 3, 1⟩ none = some true ∧
+    keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 5, 2⟩) = none ∧
+    keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 5, 5⟩) = some true := by decide +kernel
 
 end AustrianLawLean.StRegG.Auskunft
