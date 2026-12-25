@@ -34,9 +34,8 @@ Zitate (wörtlich):
 
 1. **Fristen.** Ob die Frist nach § 7 Abs 5 und die Fünfjahresfrist des § 19 Abs 2 ATV an einem freien Tag weiterlaufen, ordnet
    der Text nicht an: dazwischen `offen`.
-2. **Stichtag.** Gesetz und Verordnung gelten ab dem 1. März 2017 (§ 21 Abs 1). Mitteilungspflicht, Fernüberwachung und
-   Strafrahmen geben für frühere Vorfälle `offen` oder `none`; die übrigen Funktionen haben keinen Stichtag und setzen einen
-   Vorfall ab diesem Tag voraus.
+2. **Stichtag.** Gesetz und Verordnung gelten ab dem 1. März 2017 (§ 21 Abs 1). Für frühere Vorfälle geben die Funktionen
+   `offen` oder `none`.
 3. **Strafrahmen** gilt nur, wenn die Tat nicht gerichtlich strafbar ist (Eingabe `gerichtlichStrafbar`).
 4. **Versuch.** § 16 erwähnt ihn nicht; nach § 8 Abs 1 VStG ist der Versuch nur strafbar, wenn die Verwaltungsvorschrift das
    ausdrücklich anordnet (nicht modelliert).
@@ -217,18 +216,24 @@ example : waerterBestellbar ⟨2009, 7, 1⟩ ⟨2027, 6, 30⟩ .ja = .nein := by
 example : waerterBestellbar ⟨2009, 7, 1⟩ ⟨2027, 7, 1⟩ .offen = .offen := by decide +kernel
 
 /-- § 19 Abs 2 Satz 2 ATV: nach jeder Änderung und längstens nach fünf Jahren ist die Fernüberwachung neu zu prüfen. Bei einer
-    Änderung nennt der Text keine Frist (`offen`, solange die fünf Jahre laufen). -/
+    Änderung nennt der Text keine Frist (`offen`, solange die fünf Jahre laufen). Liegt die letzte Prüfung vor dem 1. März 2017,
+    ist das Ergebnis `nein` erst, wenn auch fünf Jahre seit diesem Tag vergangen sind, sonst `offen`. -/
 def fernueberwachungRechtzeitig (letzte tag : Datum) (geaendertSeither : Bool) : Wertung :=
-  if letzte.lt fassungAb then .offen
+  if tag.lt fassungAb then .offen
   else match rechtzeitigMitOderOhneVerschiebung (letzte.plusMonate 60) tag with
-    | .nein => .nein
-    | w => if geaendertSeither then .offen else w
+    | .nein =>
+      if letzte.lt fassungAb && !(fassungAb.plusMonate 60).lt tag then .offen else .nein
+    | w => if letzte.lt fassungAb || geaendertSeither then .offen else w
 
 example : fernueberwachungRechtzeitig ⟨2022, 3, 1⟩ ⟨2027, 3, 1⟩ false = .ja := by decide +kernel
 example : fernueberwachungRechtzeitig ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ false = .nein := by decide +kernel
 example : fernueberwachungRechtzeitig ⟨2022, 3, 1⟩ ⟨2025, 3, 1⟩ true = .offen := by decide +kernel
 /-- Fünf Jahre nach dem 14. März 2022 endet die Frist an einem Sonntag, 14. März 2027: am Montag offen. -/
 example : fernueberwachungRechtzeitig ⟨2022, 3, 14⟩ ⟨2027, 3, 15⟩ false = .offen := by decide +kernel
+
+/-- Letzte Prüfung vor dem 1. März 2017: nach Ablauf von fünf Jahren auch seit diesem Tag nicht mehr rechtzeitig. -/
+example : fernueberwachungRechtzeitig ⟨2017, 2, 1⟩ ⟨2027, 1, 1⟩ false = .nein := by decide +kernel
+example : fernueberwachungRechtzeitig ⟨2015, 1, 1⟩ ⟨2021, 1, 1⟩ false = .offen := by decide +kernel
 
 /-! ## Strafen (§ 16) -/
 

@@ -27,8 +27,8 @@ Zitate (wörtlich):
 
 1. **Fristen.** Ob die Monatsfrist des § 10 Abs 1 und die Frist des Prüfers nach § 11 Abs 2 an einem freien Tag weiterlaufen,
    ordnet das Gesetz nicht an: dazwischen `offen`.
-2. **Stichtag.** Gelesen ist die Rechtslage ab dem 22. Dezember 2012. Anzeige, Verständigung und Strafen geben für frühere
-   Vorfälle `offen` oder `none`, die übrigen Funktionen haben keinen Stichtag und setzen einen Vorfall ab diesem Tag voraus; § 20 in der Fassung bis
+2. **Stichtag.** Gelesen ist die Rechtslage ab dem 22. Dezember 2012. Für frühere
+   Vorfälle geben die Funktionen `offen` oder `none`; § 20 in der Fassung bis
    30. April 2017 nannte dieselben Beträge mit einer Subsidiaritätsklausel gegenüber den Gerichtsdelikten (im Modell nicht
    unterschieden).
 3. **Gefahr im Verzug** ist eine Wertung.
@@ -36,6 +36,9 @@ Zitate (wörtlich):
 
 5. **Anwendungsbereich** ist vorausgesetzt: Hebeanlage nach § 1 Abs 1, keine Ausnahme des § 1 Abs 2. Befreiung und
    Kommunikation (§ 9) betreffen Aufzüge und Hebeeinrichtungen für Personen.
+
+**Gerichtliche Strafbarkeit.** `hoechststrafeEuro` und `versuchStrafbar` setzen voraus, dass die Tat nicht gerichtlich strafbar ist
+(§ 22 Abs 1 VStG).
 
 ## Geltungsbeginn
 
@@ -208,7 +211,7 @@ structure Zustand where
   pruefungVersaeumt : Bool
   /-- lit d: Maßnahmen nicht fristgerecht. -/
   massnahmenVersaeumt : Bool
-  /-- lit e: ohne Wärter und ohne Betreuungsunternehmen. -/
+  /-- lit e: die Anlage wird betrieben, ohne dass ein Wärter oder ein Betreuungsunternehmen beauftragt ist. -/
   ohneBetreuung : Bool
   deriving DecidableEq, Repr
 

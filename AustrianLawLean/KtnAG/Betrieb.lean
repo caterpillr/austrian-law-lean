@@ -46,6 +46,9 @@ Zitate (wörtlich):
    Treppenschrägaufzüge in nicht allgemein zugänglichen Bereichen gelten die §§ 8, 9 Abs 2, 11b und 12 nach § 1 Abs 4 nicht.
    Befreiung und Kommunikation (§ 11b) betreffen nur Aufzüge und Hebeeinrichtungen für Personen.
 
+**Gerichtliche Strafbarkeit.** `hoechststrafeEuro` und `versuchStrafbar` setzen voraus, dass die Tat nicht gerichtlich strafbar ist
+(§ 22 Abs 1 VStG).
+
 ## Geltungsbeginn
 
 §§ 8, 10 und 16 in der gelesenen Fassung gelten ab 1. Jänner 2014, §§ 9, 11b und 12 ab 1. Juli 2011; das Modell rechnet ab dem

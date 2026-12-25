@@ -32,7 +32,8 @@ Zitate (wörtlich):
 ## Geltungsbeginn
 
 § 6 und § 8 TAHV gelten seit dem 1. August 2015. Die Pflicht stand bis 6. Juli 2026 nur in der Verordnung (§ 17 TAHG enthielt
-nur die Verordnungsermächtigung); seit 7. Juli 2026 steht sie auch im Gesetz. Nach § 11 TAHV gelten vorgezogene Prüfungen.
+nur die Verordnungsermächtigung); seit 7. Juli 2026 steht sie auch im Gesetz. Nach § 11 Abs 1 TAHV (`LTI40055237`) gelten vorgezogene Überprüfungen, die dem II. Abschnitt
+entsprechen, mit Inkrafttreten der Verordnung als durchgeführt (`pruefungRechtzeitig`, Eingabe `entsprichtAbschnittII`).
 
 Jede Entscheidungsfunktion kennt den Tag des beurteilten Vorgangs (`stichtag`, sonst ihre eigene Tagesangabe) und gibt vor dem
 ersten Tag der gelesenen Fassung `offen` oder `none`.
@@ -45,7 +46,7 @@ Risikostufe »hoch« aus einer sicherheitstechnischen Überprüfung (siehe `TirA
 ## Nicht modelliert
 
 * §§ 4, 5, 7, 9, 10 TAHV (Ziele, Prüfstellen, Prüfbereich, Abhilfemaßnahmen, Umbau), § 8 Z 1, 2, 4 und 5 (Schritte ohne eigene
-  Frist), § 11 (vorgezogene Prüfungen), § 18 TAHG.
+  Frist), § 11 Abs 2 (weiteres Verfahren nach einer vorgezogenen Prüfung), § 18 TAHG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -78,11 +79,14 @@ structure Aufzug where
 
 /-- § 6 Abs 1 TAHV und § 17 Abs 1 TAHG am Tag `stichtag`: Personenaufzug über 0,15 m/s ohne CE-Kennzeichnung; ab 7. Juli 2026 nicht
     bei Hinweis als krisenrelevante Ware. Die Verordnung nimmt auch nach der ASV in Verkehr gebrachte Aufzüge aus, das Gesetz
-    (seit 7. Juli 2026) nennt nur die CE-Kennzeichnung: ein ASV-Aufzug ohne CE ist davor nicht erfasst, seither `offen`. -/
+    (seit 7. Juli 2026) nennt nur die CE-Kennzeichnung: ein ASV-Aufzug ohne CE ist davor nicht erfasst, seither `offen`. Ein
+    Aufzug mit CE-Kennzeichen, der nicht nach der ASV in Verkehr gebracht wurde, ist vor dem 7. Juli 2026 `offen`, weil § 6 Abs 1
+    an das Inverkehrbringen anknüpft. -/
 def pruefpflichtig (stichtag : Datum) (a : Aufzug) : Wertung :=
   if stichtag.lt fassungAb then .offen
-  else (if !a.personenbefoerderung || decide (a.geschwindigkeitCmS ≤ 15) || a.ceKennzeichen
+  else (if !a.personenbefoerderung || decide (a.geschwindigkeitCmS ≤ 15)
       || (a.krisenrelevanteWare && !stichtag.lt krisenwarenAb) then .nein
+  else if a.ceKennzeichen then (if !a.nachAsv && stichtag.lt krisenwarenAb then .offen else .nein)
   else if a.nachAsv then (if stichtag.lt krisenwarenAb then .nein else .offen)
   else .ja)
 
@@ -96,9 +100,13 @@ def baujahrTermin (baujahr : Nat) : Option Datum :=
 /-- Umbauzeile: drei Jahre. -/
 def umbauTermin : Datum := ⟨2018, 8, 1⟩
 
-/-- War die Prüfung am Tag `tag` rechtzeitig? `offen` vor der Verordnung, bei nicht erfassten Aufzügen und ohne Tabellenzeile. -/
-def pruefungRechtzeitig (a : Aufzug) (tag : Datum) : Wertung :=
-  if tag.lt fassungAb || pruefpflichtig tag a != .ja then .offen
+/-- War die Prüfung am Tag `tag` rechtzeitig? Ob der Aufzug erfasst ist, wird nach der Rechtslage beim Inkrafttreten der
+    Verordnung beurteilt: alle Fristen der Tabelle endeten vor der Ausnahme für krisenrelevante Waren (Lesart). Vor dem
+    1. August 2015 gilt eine Prüfung als durchgeführt, wenn sie dem II. Abschnitt entspricht (§ 11 Abs 1 TAHV), sonst `offen`.
+    `offen` auch bei nicht erfassten Aufzügen und ohne Tabellenzeile. -/
+def pruefungRechtzeitig (a : Aufzug) (tag : Datum) (entsprichtAbschnittII : Wertung) : Wertung :=
+  if pruefpflichtig fassungAb a != .ja then .offen
+  else if tag.lt fassungAb then (if entsprichtAbschnittII = .ja then .ja else .offen)
   else match baujahrTermin a.baujahr with
     | none =>
       if a.umgebautNachOenorm then rechtzeitigMitOderOhneVerschiebung umbauTermin tag else .offen
@@ -117,10 +125,18 @@ example : baujahrTermin 1999 = some ⟨2018, 8, 1⟩ := by decide
 example : baujahrTermin 2000 = none := by decide
 
 /-- Aufzug von 1960: am 1. August 2016 rechtzeitig, am 2. August nicht. -/
-example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, false⟩ ⟨2016, 8, 1⟩ = .ja := by decide +kernel
-example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, false⟩ ⟨2016, 8, 2⟩ = .nein := by decide +kernel
-example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, true⟩ ⟨2016, 8, 2⟩ = .offen := by decide +kernel
-example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, true⟩ ⟨2018, 8, 2⟩ = .nein := by decide +kernel
+example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, false⟩ ⟨2016, 8, 1⟩ .offen = .ja := by decide +kernel
+example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, false⟩ ⟨2016, 8, 2⟩ .offen = .nein := by decide +kernel
+example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, true⟩ ⟨2016, 8, 2⟩ .offen = .offen := by decide +kernel
+example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, true⟩ ⟨2018, 8, 2⟩ .offen = .nein := by decide +kernel
+/-- Vorgezogene Prüfung vor dem Inkrafttreten (§ 11 Abs 1 TAHV). -/
+example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, false⟩ ⟨2014, 5, 1⟩ .ja = .ja := by decide +kernel
+example : pruefungRechtzeitig ⟨true, 100, false, false, false, 1960, false⟩ ⟨2014, 5, 1⟩ .offen = .offen := by decide +kernel
+/-- Die spätere Ausnahme für krisenrelevante Waren ändert an der 2016 abgelaufenen Frist nichts. -/
+example : pruefungRechtzeitig ⟨true, 100, false, false, true, 1960, false⟩ ⟨2026, 8, 1⟩ .offen = .nein := by decide +kernel
+/-- CE-Kennzeichen ohne Inverkehrbringen nach der ASV: vor dem 7. Juli 2026 offen. -/
+example : pruefpflichtig ⟨2026, 7, 6⟩ ⟨true, 100, true, false, false, 1990, false⟩ = .offen := by decide
+example : pruefpflichtig ⟨2026, 7, 7⟩ ⟨true, 100, true, false, false, 1990, false⟩ = .nein := by decide
 /-- Die Grenze der Geschwindigkeit: genau 0,15 m/s ist nicht „mehr als“. -/
 example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, 15, false, false, false, 1990, false⟩ = .nein := by decide
 example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, 16, false, false, false, 1990, false⟩ = .ja := by decide
@@ -129,7 +145,7 @@ example : pruefpflichtig ⟨2026, 7, 6⟩ ⟨true, 100, false, false, true, 1990
 example : pruefpflichtig ⟨2026, 7, 7⟩ ⟨true, 100, false, false, true, 1990, false⟩ = .nein := by decide
 example : pruefpflichtig ⟨2026, 7, 6⟩ ⟨true, 100, false, true, false, 1990, false⟩ = .nein := by decide
 example : pruefpflichtig ⟨2026, 7, 7⟩ ⟨true, 100, false, true, false, 1990, false⟩ = .offen := by decide
-example : pruefungRechtzeitig ⟨true, 100, false, false, false, 2005, false⟩ ⟨2020, 1, 1⟩ = .offen := by decide +kernel
+example : pruefungRechtzeitig ⟨true, 100, false, false, false, 2005, false⟩ ⟨2020, 1, 1⟩ .offen = .offen := by decide +kernel
 
 /-- § 8 Z 3 TAHV: die Abhilfemaßnahmen sind jedenfalls innerhalb von sechs Monaten nach Aushändigung des Prüfberichts zu
     planen (die kürzere Frist im Bericht ist eine weitere Eingabe `berichtsFrist`). -/
