@@ -102,3 +102,9 @@ Dessen Erledigung 4.8 ist nicht vollständig (siehe 4.1).
 | 4.2 | Docstring von `Art` nennt die richtige Eingabe. |
 | 4.3 | `entfernenDarf` für eine Anlage ohne Bewilligung mit Ausnahme: `offen`. |
 | 4.4 | „marktähnliche Veranstaltungen“ ergänzt. |
+
+## Nachtrag: Endkontrolle
+
+Die Korrekturen aus diesem Review und die Definitionen zu Salzburg und Tirol mit den Gesetzestexten verglichen: kein Fund der
+Klasse 1 oder 2. Fragen in die Form ‚Frage/Antwort‘ gebracht; die Frage zu 12 kW rechnet jetzt mit einer Anlage und einem
+Anschluss von 12 kW; ‚Nicht modelliert‘ in `TirOBG/Verfahren.lean` um § 21 Abs 1 und § 24 Abs 2 Satz 3 ergänzt.

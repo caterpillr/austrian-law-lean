@@ -60,6 +60,7 @@ Abgefragt am 25. 12. 2026: `StadtOrtsbildSchG Tir 2021 §24` bei `Lvwg` 0 Treffe
   Vollendung, Erlöschen); § 19 Abs 3 ist `TirOBG.Bewilligung.anlageBewilligen`.
 * § 24 wird nur für die Fälle gerechnet, in denen eine Bewilligung erforderlich ist; dass er nach § 7 Abs 2 schon ab der
   Mitteilung nach § 6 Abs 1 gilt, ist Teil der Eingabe `ohneBewilligung`.
+* § 21 Abs 1 (Befristung, Auflagen, Bedingungen) und § 24 Abs 2 Satz 3 (sinngemäße Anwendung des § 4 Abs 3).
 * § 22 Abs 1 bis 4 und 6 bis 8 (Form, Unterlagen, Gutachten), § 24 Abs 4 (Gutachten), § 26 bis § 42 (Beirat, Förderung).
 
 Keine Rechtsauskunft. Siehe README.

@@ -131,7 +131,7 @@ theorem gesamtvertrag_vertretung_faelle :
 
 /-- § 17 Abs 3: Darf die Einzelabrede neben dem Gesamtvertrag gelten? `ausgeschlossen`: Der Gesamtvertrag schließt
     Sondervereinbarungen aus. `hebtAuf`: Sie hebt eine Bestimmung des Gesamtvertrags auf oder beschränkt sie (Satz 1; dann
-    günstiger kann sie nicht sein). `ja` heißt nur, dass § 17 Abs 3 nicht entgegensteht.
+    kann sie nicht günstiger sein). `ja` heißt nur, dass § 17 Abs 3 nicht entgegensteht.
 
     @key 10008068/p17/abs3 -/
 def sondervereinbarungZulaessigNach17 (ausgeschlossen : Bool) (hebtAuf guenstiger nichtGeregelt : Wertung) : Wertung :=

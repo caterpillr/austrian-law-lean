@@ -14,7 +14,7 @@ namespace AustrianLawLean.Fragen.BausparkassenAufsicht
 open AustrianLawLean.Grundlagen.Wertung
 
 open BSpG.Strafe in
-/-- **Frage:** Eine Bausparkasse hat im Jänner 2012 bei der Zuteilung von den Allgemeinen Bedingungen abgewichen, um andere
+/-- **Frage:** Eine Bausparkasse ist im Jänner 2012 bei der Zuteilung von den Allgemeinen Bedingungen abgewichen, um andere
     Sparer zu bevorzugen. Galt für diese Tat eine Höchststrafe von 60 000 Euro?
     **Antwort:** Nein, 30 000 Euro; die 60 000 Euro gelten für Taten ab 1. Mai 2012 (Tatzeitrecht, § 1 Abs 2 VStG). Ob die
     Tat noch bestraft werden kann, prüft das Modell nicht; die Strafbarkeit ist in der Regel nach drei Jahren verjährt

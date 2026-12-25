@@ -79,3 +79,8 @@ Keine.
 | 8 | Der Satz ist als ausgewiesen gekennzeichnet und steht nicht mehr in der Modultabelle. |
 | 9 | Wortlaut der früheren Fassung zum Emissionsgeschäft übernommen. |
 | 10 | Befund um die Einschränkung des § 19 Abs 3 ergänzt. |
+
+## Nachtrag: Endkontrolle
+
+Zwei Formulierungen berichtigt (`frage_bspg_alte_tat`; Docstring von `sondervereinbarungZulaessigNach17`). Definitionen mit
+den Gesetzestexten verglichen: kein Fund der Klasse 1 oder 2.
