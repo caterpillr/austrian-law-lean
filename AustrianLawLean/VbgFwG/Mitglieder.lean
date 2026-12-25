@@ -37,6 +37,9 @@ drei Jahre gewählt.“
 ## Nicht modelliert
 
 * § 37 Abs 2 (Wählbarkeit zum Kommandanten).
+* § 41 Abs 1 bis 3 (Bestellung von Kommandant und Unterführern der Betriebsfeuerwehr, ihre Voraussetzungen, Einreihung
+  und Ausscheidung).
+* Wen die Feuerwehr aus dem Kreis des § 30 Abs 1 tatsächlich aufnimmt (Auslese).
 * §§ 17, 23 bis 29, 31, 33 bis 35 (außer der Nachbarhilfe in `VbgFwG.Pflichten`), 38, 39, 40, 42 bis 47a.
 * Die Reihenfolge der Heranziehung (jüngere vor älteren, je einer je Haushalt), die Mindeststärke (Bescheid der
   Bezirksverwaltungsbehörde), ob jemand „nicht mehr gerecht wird“ und was triftige Gründe sind (Wertungen).
@@ -76,9 +79,10 @@ def befreit (b : Befreiung) : Wertung := Wertung.oder b.nichtFaehig (Wertung.ofB
 
 /-- § 14 Abs 1: Pflicht, im Brandfall die Arbeitskraft unentgeltlich zur Verfügung zu stellen: wer sich in der Gemeinde
 (auch vorübergehend) aufhält, über Aufforderung, soweit der eigene Besitz nicht gefährdet wird und keine Befreiung nach
-§ 16 Abs 1 vorliegt. Ein Alter nennt § 14 nicht. -/
-def hilfspflicht (inGemeinde aufgefordert besitzGefaehrdet : Bool) (b : Befreiung) : Wertung :=
-  Wertung.und (Wertung.ofBool (inGemeinde && aufgefordert && !besitzGefaehrdet)) (Wertung.nicht (befreit b))
+§ 16 Abs 1 vorliegt. Ein Alter nennt § 14 nicht. `nein` heißt nur: keine Pflicht nach § 14 Abs 1 (der nur den Brandfall
+regelt). -/
+def hilfspflicht (brandfall inGemeinde aufgefordert besitzGefaehrdet : Bool) (b : Befreiung) : Wertung :=
+  Wertung.und (Wertung.ofBool (brandfall && inGemeinde && aufgefordert && !besitzGefaehrdet)) (Wertung.nicht (befreit b))
 
 /-- § 16 Abs 2 (nur für Fahrzeuge und Zugtiere): Fahrzeuge und Zugtiere des Bundes oder Landes nur mit Zustimmung; die im Gesundheits- und
 Rettungsdienst oder von (Tier-)Ärzten genutzten, Zuchthengste, trächtige und säugende Stuten gar nicht. -/
@@ -105,10 +109,12 @@ def heranziehbar (p : Person) (mindeststaerkeNichtErreicht : Bool) (stichtag : D
     (Wertung.und (Wertung.ofBool (p.maennlich && p.staendigWohnhaft && decide (18 ≤ p.alter) && decide (p.alter < 60)))
       (Wertung.nicht (befreit p.befreiung))))
 
-/-- § 30 Abs 1: Gehört die Person freiwillig zur Feuerwehr (`ja` nur mit Meldung)? Die Feuerwehr nimmt neben den Dienstpflichtigen freiwillig gemeldete männliche Jugendliche von 16 bis 18
-und Frauen von 16 bis 60 auf (beim Alter 60 offen). Männer ab 18 fallen unter § 15 Abs 1; dafür antwortet die Funktion
+/-- § 30 Abs 1: Gehört die Person als freiwillig Gemeldete zum Kreis, aus dem die Feuerwehr ausgelesen wird (`ja` nur mit
+Meldung)? Die Feuerwehr ist eine „Auslese“ aus den Dienstpflichtigen, männlichen Jugendlichen von 16 bis 18 und Frauen
+von 16 bis 60 (beim Alter 60 offen), die ständig wohnhaft sind und sich beim Bürgermeister gemeldet haben. `ja` heißt
+nur Zugehörigkeit zu diesem Kreis, nicht Aufnahme. Männer ab 18 fallen unter § 15 Abs 1; dafür antwortet die Funktion
 nicht (`none`), ebenso vor dem 1. Jänner 2014 (damals bestand die Feuerwehr nur aus Männern). -/
-def freiwilligMeldbar (maennlich staendigWohnhaft gemeldet : Bool) (alter : Nat) (stichtag : Datum) : Option Wertung :=
+def kreisZugehoerig (maennlich staendigWohnhaft gemeldet : Bool) (alter : Nat) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAb || (maennlich && decide (18 ≤ alter)) then none else
   some (Wertung.und (Wertung.ofBool (staendigWohnhaft && gemeldet))
     (if maennlich then Wertung.ofBool (decide (16 ≤ alter) && decide (alter < 18))
@@ -137,9 +143,10 @@ private def fit : Befreiung := ⟨.nein, false⟩
 /-- **Befreiung:** Heeres-, Sicherheits-, Gesundheits- und Seelsorgedienst schließen die Hilfspflicht aus, gefährdeter
 Besitz ebenso. -/
 theorem hilfspflicht_befreiung :
-    hilfspflicht true true false fit = .ja ∧ hilfspflicht true true false ⟨.nein, true⟩ = .nein ∧
-    hilfspflicht true true true fit = .nein ∧ hilfspflicht true false false fit = .nein ∧
-    hilfspflicht true true false ⟨.offen, false⟩ = .offen := by decide
+    hilfspflicht true true true false fit = .ja ∧ hilfspflicht true true true false ⟨.nein, true⟩ = .nein ∧
+    hilfspflicht true true true true fit = .nein ∧ hilfspflicht true true false false fit = .nein ∧
+    hilfspflicht true false true false fit = .nein ∧ hilfspflicht false true true false fit = .nein ∧
+    hilfspflicht true true true false ⟨.offen, false⟩ = .offen := by decide
 
 example : sacheAnforderbar false false false = true ∧ sacheAnforderbar true false false = false ∧
     sacheAnforderbar true true false = true ∧ sacheAnforderbar false false true = false := by decide
@@ -167,15 +174,15 @@ theorem heranziehen_grenzen :
     heranziehbar mann true ⟨2013, 12, 31⟩ = none := by decide
 
 theorem freiwillig_grenzen :
-    freiwilligMeldbar false true true 16 ⟨2027, 1, 1⟩ = some .ja ∧
-    freiwilligMeldbar false true true 15 ⟨2027, 1, 1⟩ = some .nein ∧
-    freiwilligMeldbar false true true 60 ⟨2027, 1, 1⟩ = some .offen ∧
-    freiwilligMeldbar false true true 61 ⟨2027, 1, 1⟩ = some .nein ∧
-    freiwilligMeldbar true true true 16 ⟨2027, 1, 1⟩ = some .ja ∧
-    freiwilligMeldbar true true true 17 ⟨2027, 1, 1⟩ = some .ja ∧
-    freiwilligMeldbar true true true 18 ⟨2027, 1, 1⟩ = none ∧
-    freiwilligMeldbar false true false 30 ⟨2027, 1, 1⟩ = some .nein ∧
-    freiwilligMeldbar false true true 30 ⟨2013, 12, 31⟩ = none := by decide
+    kreisZugehoerig false true true 16 ⟨2027, 1, 1⟩ = some .ja ∧
+    kreisZugehoerig false true true 15 ⟨2027, 1, 1⟩ = some .nein ∧
+    kreisZugehoerig false true true 60 ⟨2027, 1, 1⟩ = some .offen ∧
+    kreisZugehoerig false true true 61 ⟨2027, 1, 1⟩ = some .nein ∧
+    kreisZugehoerig true true true 16 ⟨2027, 1, 1⟩ = some .ja ∧
+    kreisZugehoerig true true true 17 ⟨2027, 1, 1⟩ = some .ja ∧
+    kreisZugehoerig true true true 18 ⟨2027, 1, 1⟩ = none ∧
+    kreisZugehoerig false true false 30 ⟨2027, 1, 1⟩ = some .nein ∧
+    kreisZugehoerig false true true 30 ⟨2013, 12, 31⟩ = none := by decide
 
 example : funktionBis ⟨2027, 3, 1⟩ = ⟨2030, 3, 1⟩ ∧ wahlGueltig true true true = true ∧
     wahlGueltig true true false = false ∧ wahlGueltig true false true = false ∧

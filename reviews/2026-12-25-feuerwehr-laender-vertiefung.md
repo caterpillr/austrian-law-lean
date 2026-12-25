@@ -199,7 +199,7 @@ ein Hinweis darauf im Kopf von `KtnFwG/Pflichten.lean` wäre nützlich.
 
 | Fund | Was geschehen ist |
 |---|---|
-| 1 | `Bewerber.wohnsitzGemeinde` ergänzt; ab 20 Mitgliedern genügt ein Wohnsitz in der Gemeinde oder angrenzend; Grenzfälle in `aufnahme_beispiele`. |
+| 1 | `Bewerber.wohnsitzGemeinde` ergänzt; ab 20 Mitgliedern genügt ein Wohnsitz in der Gemeinde oder angrenzend; Grenzfälle in `aufnahme_beispiele_ktn`. |
 | 2 | `waehlbarLandeskommandant` verlangt die derzeit innegehabte Bereichsfunktion (`bereichsfunktionJetzt`), mit Gegenbeispiel. |
 | 3 | `entschaedigungsSchuldner` hat die Eingabe `einsatzNachAbs1Oder3`; ohne sie kein Anspruch (`none`). |
 | 4 | `Werber.ausgeschlossenInDieserWahl` und ein Parameter beim Landeskommandanten (§ 26 Abs 6, § 30 Abs 3, § 41 Abs 2), mit Beispielen. |

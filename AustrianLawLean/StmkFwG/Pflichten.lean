@@ -32,6 +32,8 @@ Notständen.“
 ## Nicht modelliert
 
 * § 37 Abs 4 bis 6 (Rechnung, Zweckbindung), § 38 (Berechnung, Tarifordnung; die Beträge stehen in Verordnungen).
+* § 39 Abs 3 außer der Frist (Einbringung bei der Gemeinde, bei überörtlichen Einsätzen bei der
+  Bezirksverwaltungsbehörde; Entscheidung durch die Bezirksverwaltungsbehörde mit Bescheid).
 * §§ 35 und 36 (Kosten der Feuerwehren und Verbände), § 40 (Funktionsgebühren).
 * Ob jemand „vorsätzlich“ oder „grob fahrlässig“ handelt, ob der Grund hinreicht und was ein Elementarereignis ist
   (Wertungen).
@@ -91,9 +93,11 @@ def ersatzAbs2 (l : Einsatzlage) : Wertung :=
 def ersatzpflicht (l : Einsatzlage) (einsatz : Datum) : Option Wertung :=
   if Datum.lt einsatz giltAb then none else some (Wertung.oder (ersatzAbs1 l) (ersatzAbs2 l))
 
-/-- § 37 Abs 3: Die Gemeinde des Einsatzortes ersetzt dem Kostenträger einer anderen Feuerwehr die verbrauchten
-Sondereinsatzmittel, soweit kein Dritter nach Abs 1 oder 2 ersatzpflichtig ist. -/
-def gemeindeErsetztSondermittel (dritterPflichtig : Wertung) : Wertung := Wertung.nicht dritterPflichtig
+/-- § 37 Abs 3: Die Gemeinde des Einsatzortes ersetzt dem Kostenträger einer anderen Feuerwehr die beim Einsatz
+verbrauchten Sondereinsatzmittel, soweit kein Dritter nach Abs 1 oder 2 ersatzpflichtig ist. `nein` heißt nur: kein
+Ersatz nach Abs 3. -/
+def gemeindeErsetztSondermittel (andereFeuerwehr verbraucht : Bool) (dritterPflichtig : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (andereFeuerwehr && verbraucht)) (Wertung.nicht dritterPflichtig)
 
 inductive Ersatzschuldner where
   | gemeindeDesEinsatzes
@@ -110,8 +114,9 @@ def entschaedigungsSchuldner (freiwilligeFeuerwehr betriebsfeuerwehrAusserhalb e
   else none
 
 /-- § 39 Abs 3 mit §§ 32 Abs 2, 33 Abs 2 AVG: letzter Tag der drei Monate nach Beendigung der Hilfeleistung.
-Berührt die Frist die Zeit vom 22. März bis 30. April 2020 (Fristenunterbrechung nach dem COVID-19-VwBG, nicht
-modelliert), `none`; ebenso vor dem 18. Februar 2012. -/
+Berührt die Frist die Zeit vom 22. März bis 30. April 2020, in der das COVID-19-VwBG Fristen für verfahrenseinleitende
+Anträge hemmt („nicht eingerechnet“, § 2) und Fristen in anhängigen Verfahren unterbricht (§ 1), und ist nicht geklärt,
+was hier gilt: `none`; ebenso vor dem 18. Februar 2012. -/
 def antragsfristEnde (ende : Datum) : Option Datum :=
   if Datum.lt ende giltAb then none else
   if Datum.le ende ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (fristendeAvg33 (Datum.plusMonate ende 3)) then none
@@ -160,12 +165,13 @@ example : ersatzpflicht ⟨true, .ja, .nein, .nein, false, .ja, .nein⟩ ⟨2027
     ersatzpflicht ⟨true, .nein, .nein, .nein, true, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .offen ∧
     ersatzpflicht ⟨true, .nein, .nein, .nein, false, .nein, .nein⟩ ⟨2012, 2, 17⟩ = none := by decide
 
-example : gemeindeErsetztSondermittel .nein = .ja ∧ gemeindeErsetztSondermittel .ja = .nein ∧
-    gemeindeErsetztSondermittel .offen = .offen := by decide
+example : gemeindeErsetztSondermittel true true .nein = .ja ∧ gemeindeErsetztSondermittel true true .ja = .nein ∧
+    gemeindeErsetztSondermittel true true .offen = .offen ∧ gemeindeErsetztSondermittel false true .nein = .nein ∧
+    gemeindeErsetztSondermittel true false .nein = .nein := by decide
 
 /-- Beim überörtlichen Einsatz zahlt das Land, sonst die Gemeinde; ein Betriebsfeuerwehrmitglied im Betrieb hat keinen
 Anspruch nach § 39 Abs 2. -/
-theorem schuldner_beispiele :
+theorem schuldner_beispiele_stmk :
     entschaedigungsSchuldner true false true false = some .gemeindeDesEinsatzes ∧
     entschaedigungsSchuldner true false true true = some .land ∧
     entschaedigungsSchuldner false true true true = some .land ∧

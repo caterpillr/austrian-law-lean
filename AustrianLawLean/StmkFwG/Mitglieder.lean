@@ -55,7 +55,9 @@ Wahlergebnisses bei der Landesregierung einzubringen.“
 * § 31 Abs 2 und die sinngemäße Geltung der §§ 24 bis 29 für die Wahlen in der Betriebsfeuerwehr (`waehlbarKommandant`
   ist nur für die Freiwillige Feuerwehr gerechnet).
 * § 41 Abs 2: die Einberufung zur Ersatzwahl binnen vier Wochen ab Rechtskraft der Entlassung.
-* § 26 Abs 1 Sätze 1 bis 3, Abs 2b (nur der Beleg), Abs 3 (Einbringungsstelle), Abs 6 Sätze 1 und 2 (neuer Wahlgang), §§ 29, 30 Abs 1
+* § 26 Abs 1 (getrennte geheime schriftliche Wahlgänge, Wiederwahl, ein Stimmrecht, höchstens zwei gewählte
+  Funktionen samt der Erklärung vor der Wahl zu einer dritten, Behandlung des vom Betriebsinhaber bestimmten
+  Betriebsfeuerwehrkommandanten), Abs 2b (nur der Beleg), Abs 3 (Einbringungsstelle), Abs 6 Sätze 1 und 2 (neuer Wahlgang), §§ 29, 30 Abs 1
   (Vorsitz, Einladung), 31 Abs 3 Satz 3, 32 Abs 2 und 32a Abs 2 (Kreis der Wahlberechtigten), 33 Abs 1 und 2.
 * § 32a Abs 4 (Branddirektor in Graz), § 27 Abs 2 (Mitteilungen) außer dem Zeitpunkt, die Wahlordnung nach § 29.
 * § 8 Abs 8 (Altersgrenze 65 für Zugs- und Gruppenkommandanten), die Altersgrenze 70 beim Verbleib nach § 10a Abs 3
@@ -201,10 +203,10 @@ def uebermittlungRechtzeitig (tag wahltag : Datum) : Option Wertung :=
 
 /-- § 26 Abs 4: beschlussfähig, wenn ordnungsgemäß einberufen und mindestens die Hälfte der Wahlberechtigten anwesend
 ist; die weitere Versammlung nach der halben Stunde Wartezeit ist jedenfalls beschlussfähig. Vor dem 20. August 2026
-`none`. -/
+und bei mehr Anwesenden als Wahlberechtigten `none`. -/
 def beschlussfaehig (einberufen : Bool) (wahlberechtigte anwesende : Nat) (weitereNachWartezeit : Bool)
     (wahltag : Datum) : Option Bool :=
-  if ab2026 wahltag then
+  if ab2026 wahltag && decide (anwesende ≤ wahlberechtigte) then
     some (einberufen && (weitereNachWartezeit || decide (wahlberechtigte ≤ 2 * anwesende)))
   else none
 
@@ -243,9 +245,11 @@ def vertrauensversammlungZuBerufen (aktivWahlberechtigte antragsteller : Nat) (a
   if ab2026 antrag then some (decide (aktivWahlberechtigte ≤ 3 * antragsteller)) else none
 
 /-- § 27 Abs 3: Enthebung mit einer Mehrheit von zwei Dritteln der abgegebenen Stimmen bei Anwesenheit von mindestens
-der Hälfte der Wahlberechtigten. Vor dem 20. August 2026 `none`. -/
+der Hälfte der Wahlberechtigten. Vor dem 20. August 2026 und bei unmöglichen Zahlen (mehr Stimmen dafür als abgegeben,
+mehr abgegeben als Anwesende, mehr Anwesende als Wahlberechtigte) `none`. -/
 def enthoben (wahlberechtigte anwesende fuerEnthebung abgegeben : Nat) (versammlung : Datum) : Option Bool :=
-  if ab2026 versammlung then
+  if ab2026 versammlung && decide (fuerEnthebung ≤ abgegeben) && decide (abgegeben ≤ anwesende) &&
+      decide (anwesende ≤ wahlberechtigte) then
     some (decide (wahlberechtigte ≤ 2 * anwesende) && decide (2 * abgegeben ≤ 3 * fuerEnthebung) &&
       decide (0 < abgegeben))
   else none
@@ -363,7 +367,7 @@ theorem wahljahr_paare (jahr : Nat) :
     wahljahr .abschnitt jahr = wahljahr .feuerwehr jahr ∧ wahljahr .land jahr = wahljahr .bereich jahr := ⟨rfl, rfl⟩
 
 /-- Ab dem ersten Wahljahr kehrt das Wahljahr alle fünf Jahre wieder. -/
-theorem wahljahr_periode (a : Amt) (jahr : Nat) (h : ersteWahl a ≤ jahr) : wahljahr a (jahr + 5) = wahljahr a jahr := by
+theorem wahljahr_periode_stmk (a : Amt) (jahr : Nat) (h : ersteWahl a ≤ jahr) : wahljahr a (jahr + 5) = wahljahr a jahr := by
   unfold wahljahr
   have h5 : jahr + 5 - ersteWahl a = jahr - ersteWahl a + 5 := by omega
   rw [h5]
@@ -373,7 +377,7 @@ theorem wahljahr_periode (a : Amt) (jahr : Nat) (h : ersteWahl a ≤ jahr) : wah
 example : wahljahr .feuerwehr (2027 + 5) = wahljahr .feuerwehr 2027 := by decide
 
 /-- **Grenzen der Wahlzeiträume:** die Ränder gehören dazu, der Tag danach nicht. -/
-theorem wahltermin_grenzen :
+theorem wahltermin_grenzen_stmk :
     regulaererWahltermin .feuerwehr ⟨2027, 1, 1⟩ = some true ∧ regulaererWahltermin .feuerwehr ⟨2027, 3, 31⟩ = some true ∧
     regulaererWahltermin .feuerwehr ⟨2027, 4, 1⟩ = some false ∧ regulaererWahltermin .feuerwehr ⟨2028, 3, 1⟩ = some false ∧
     regulaererWahltermin .land ⟨2028, 6, 15⟩ = some true ∧ regulaererWahltermin .land ⟨2028, 7, 16⟩ = some false ∧
@@ -381,7 +385,7 @@ theorem wahltermin_grenzen :
     regulaererWahltermin .feuerwehr ⟨2022, 3, 1⟩ = none := by decide +kernel
 
 /-- Vier Wochen vor der Wahl am Montag, 1. März 2027: der 1. Februar 2027 ist rechtzeitig, der 2. nicht. -/
-theorem ausschreibung_grenzen :
+theorem ausschreibung_grenzen_stmk :
     ausschreibungRechtzeitig ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     ausschreibungRechtzeitig ⟨2027, 2, 2⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
 
@@ -416,7 +420,9 @@ theorem beschluss_grenze :
     beschlussfaehig true 40 5 true ⟨2027, 1, 1⟩ = some true ∧
     beschlussfaehig false 40 40 false ⟨2027, 1, 1⟩ = some false ∧
     beschlussfaehig false 40 0 true ⟨2027, 1, 1⟩ = some false ∧
-    beschlussfaehig true 40 20 false ⟨2026, 8, 19⟩ = none := by decide
+    beschlussfaehig true 40 20 false ⟨2026, 8, 19⟩ = none ∧
+    beschlussfaehig true 40 40 false ⟨2027, 1, 1⟩ = some true ∧
+    beschlussfaehig true 40 41 false ⟨2027, 1, 1⟩ = none := by decide
 
 /-- Bei einem einzigen Kandidaten genügt Gleichstand nicht; in der Stichwahl entscheidet bei Gleichstand das Los. -/
 theorem einzelkandidat_gleichstand (n : Nat) (d : Datum) (h : ab2026 d = true) :
@@ -459,11 +465,13 @@ theorem abwahl_grenzen :
     enthoben 30 15 10 15 ⟨2027, 1, 1⟩ = some true ∧ enthoben 30 15 9 15 ⟨2027, 1, 1⟩ = some false ∧
     enthoben 30 14 14 14 ⟨2027, 1, 1⟩ = some false ∧ enthoben 30 30 0 0 ⟨2027, 1, 1⟩ = some false ∧
     enthoben 30 15 10 15 ⟨2026, 8, 19⟩ = none ∧
+    enthoben 30 15 16 15 ⟨2027, 1, 1⟩ = none ∧ enthoben 30 15 10 16 ⟨2027, 1, 1⟩ = none ∧
+    enthoben 30 31 20 30 ⟨2027, 1, 1⟩ = none ∧
     vertrauensversammlungZuBerufen 30 10 ⟨2026, 8, 19⟩ = none := by decide
 
 /-- Endet die Funktion am 1. Juli 2029 und beginnt der reguläre Zeitraum erst 2032, ist binnen zwölf Wochen zu wählen;
 kurz vor dem Zeitraum darf abgesehen werden. -/
-theorem ersatzwahl_grenzen :
+theorem ersatzwahl_grenzen_stmk :
     ersatzwahlSpaetestens ⟨2029, 7, 1⟩ ⟨2032, 1, 1⟩ = some (.bis ⟨2029, 9, 23⟩) ∧
     ersatzwahlSpaetestens ⟨2031, 7, 1⟩ ⟨2032, 1, 1⟩ = some (.bis ⟨2031, 9, 23⟩) ∧
     ersatzwahlSpaetestens ⟨2031, 7, 2⟩ ⟨2032, 1, 1⟩ = some .darfUnterbleiben ∧
@@ -501,7 +509,7 @@ example : verbleibMoeglich .ja .ja true ⟨2027, 1, 1⟩ = some .ja ∧
 
 /-- Wählbarkeit zum Feuerwehrkommandanten: 30 Monate genügen, 29 nicht; die Nachholverpflichtung lässt `offen`, eine
 Verurteilung schließt aus. -/
-theorem kommandant_grenzen :
+theorem kommandant_grenzen_stmk :
     waehlbarKommandant ⟨true, 30, false, true, true, false, 0, false, false⟩ false ⟨2027, 3, 1⟩ = some .ja ∧
     waehlbarKommandant ⟨true, 29, false, true, true, false, 0, false, false⟩ false ⟨2027, 3, 1⟩ = some .nein ∧
     waehlbarKommandant ⟨true, 29, false, true, true, false, 0, false, false⟩ true ⟨2027, 3, 1⟩ = some .ja ∧

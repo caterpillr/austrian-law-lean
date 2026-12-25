@@ -127,6 +127,20 @@
       "kurz": "VbgFwG",
       "gesetzesnummer": "20000264",
       "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40003611",
+      "hash": "sha256:5a5e43d9336eef2b95ed3d3746aa4a5a2b511fb179697b9dc3e58f75e2dc8bd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "VbgFwG",
+      "gesetzesnummer": "20000264",
+      "art": "§",
       "nummer": "32",
       "dokumentnummer": "LVB40003643",
       "hash": "sha256:f256a823e13ee5470ecd25cd9301e5896c1cf82a79028bb96e9c55e42a4f052f",

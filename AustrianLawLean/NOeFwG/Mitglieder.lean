@@ -47,12 +47,18 @@ restliche Laufzeit der Wahlperiode auszuschreiben und binnen weiterer zwei Woche
   Unterabschnittskommandanten ist offen, ob die Folge nach einer Wiederwahl auch nach den fünf Jahren eintritt.
   Bei einer Erstwahl vor 2016 mit späterer Wiederwahl ist offen, ob § 87 Abs 5 noch gilt.
 * **Fünf Jahre ab der Erstwahl:** Der fünfte Jahrestag zählt noch zur Frist (§ 902 Abs 2 ABGB analog).
+* **Getilgte Verurteilung (§ 76 Abs 4 Z 3 und 4):** § 1 Abs 2 Tilgungsgesetz 1972 lässt nur nachteilige Folgen
+  erlöschen, die kraft Gesetzes eintreten, § 76 Abs 4 ist ein Ermessen. Nach § 1 Abs 4 gilt die verurteilte Person als
+  gerichtlich unbescholten; ob das auch den Ausschluss nach Ermessen hindert, der an die Verurteilung selbst anknüpft,
+  sagt keine der Bestimmungen. Das Modell lässt es `offen`.
 * **§ 65 Abs 2 und § 68 Abs 4:** Die Ersatzwahl ist „binnen weiterer zwei Wochen“ durchzuführen, Wahlen sind aber
   spätestens vier Wochen vor dem Wahltermin auszuschreiben. Wie beides zusammengeht, sagt der Text nicht;
   `ersatzwahlRechtzeitig` beantwortet nur § 68 Abs 4, `ausschreibungRechtzeitig` nur § 65 Abs 2.
 
 ## Nicht modelliert
 
+* § 40 Abs 3 als Aufnahmeprüfung (persönliche Eignung, Ausschließungsgrund nach der NÖ Landtagswahlordnung,
+  Zustimmung bei Minderjährigen).
 * Bezirks- und Landesebene (§§ 73 bis 75), Organe des Landesfeuerwehrverbandes, die Wahlordnung nach § 75a, die
   Disziplinarkommission und das Disziplinarverfahren.
 * § 68 Abs 2 mit § 65 (Einberufung und Beschlussfähigkeit beim Misstrauensbeschluss).
@@ -307,8 +313,8 @@ structure Ueberoertlich where
   wiedergewaehlt : Bool
   deriving DecidableEq, Repr
 
-/-- § 72 Abs 8 mit § 87 Abs 5: Erlischt die überörtliche Funktion, weil die Funktion als Feuerwehrkommandant oder erster
-Stellvertreter am `ende` aus dem Grund `g` endet? Vor dem 16. Oktober 2020 `none`. -/
+/-- § 72 Abs 8 mit § 87 Abs 5: Erlischt die überörtliche Funktion, weil die Funktion als Feuerwehrkommandant oder
+Feuerwehrkommandantstellvertreter am `ende` aus dem Grund `g` endet? Vor dem 16. Oktober 2020 `none`. -/
 def ueberoertlichErlischt (u : Ueberoertlich) (g : Endgrund) (ende : Datum) : Option Wertung :=
   if Datum.lt ende giltAb2020 then none else
   let innerhalb := Datum.le ende (Datum.plusJahre u.erstwahl 5)
@@ -340,20 +346,25 @@ structure Ausschlussgruende where
   brandstiftungGetilgt : Bool
   deriving DecidableEq, Repr
 
-/-- § 76 Abs 4: Kann das Mitglied ohne Disziplinarvergehen ausgeschlossen werden? (Befugnis, keine Pflicht.) Eine getilgte
-Verurteilung zählt nicht (§ 1 Abs 2 Tilgungsgesetz 1972: die nachteiligen Folgen erlöschen). Vor dem 16. Oktober 2020
-`none`. -/
+/-- Ein Grund des § 76 Abs 4, der an eine Verurteilung anknüpft; getilgt: `offen`. -/
+def verurteilungsGrund (verurteilt getilgt : Bool) : Wertung :=
+  if !verurteilt then .nein else if getilgt then .offen else .ja
+
+/-- § 76 Abs 4: Kann das Mitglied ohne Disziplinarvergehen ausgeschlossen werden? (Befugnis, keine Pflicht.) Beruht der
+Grund der Z 3 oder 4 auf einer getilgten Verurteilung, ist er `offen` (§ 1 Abs 2 und 4 Tilgungsgesetz 1972, Lesart im
+Dateikopf). Vor dem 16. Oktober 2020 `none`. -/
 def ausschlussMoeglich (a : Ausschlussgruende) (tag : Datum) : Option Wertung :=
   if Datum.lt tag giltAb2020 then none else
-  some <| Wertung.oder (Wertung.ofBool (a.wahlrechtAberkannt ||
-      (decide (36 < a.vorsatzstrafeMonate) && !a.vorsatzstrafeGetilgt) ||
-      (a.brandstiftungVerurteilt && !a.brandstiftungGetilgt)))
+  some <| Wertung.oder (Wertung.oder (Wertung.ofBool a.wahlrechtAberkannt)
+      (Wertung.oder
+        (verurteilungsGrund (decide (36 < a.vorsatzstrafeMonate)) a.vorsatzstrafeGetilgt)
+        (verurteilungsGrund a.brandstiftungVerurteilt a.brandstiftungGetilgt)))
     (Wertung.oder
       (Wertung.und (Wertung.ofBool (decide (12 ≤ a.monateOhneTeilnahme))) (Wertung.nicht a.wichtigeGruende))
       (Wertung.oder a.eignungFehlt a.zusammenhaltGefaehrdet))
 
-/-- § 76 Abs 7: Anfechtung des Bescheides binnen vier Wochen beim Landesverwaltungsgericht (§§ 32, 33 AVG). Vor dem 16. Oktober 2020 (dabei auch die Fristenunterbrechung des
-COVID-19-VwBG vom 22. März bis 30. April 2020) `none`. -/
+/-- § 76 Abs 7: Anfechtung des Bescheides binnen vier Wochen beim Landesverwaltungsgericht (§§ 32, 33 AVG). Vor dem 16. Oktober 2020 (damit auch die Hemmung und Unterbrechung nach
+dem COVID-19-VwBG vom 22. März bis 30. April 2020) `none`. -/
 def anfechtungsfristEnde (zustellung : Datum) : Option Datum :=
   if Datum.lt zustellung giltAb2020 then none else some (fristendeAvg33 (Datum.plusTage zustellung 28))
 
@@ -394,7 +405,7 @@ example : wahlBestaetigt .zustimmung ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ = .ja �
     waehlbarUeberoertlich true true false = true ∧ waehlbarUeberoertlich true true true = false := by decide +kernel
 
 /-- **Termine:** der 31. Jänner 2026 ist ein Samstag, der 15. Februar ein Sonntag; 2027 ist kein Wahljahr. -/
-theorem wahltermin_grenzen :
+theorem wahltermin_grenzen_noe :
     wahltagTermingerecht .feuerwehr ⟨2026, 1, 31⟩ = some .ja ∧
     wahltagTermingerecht .feuerwehr ⟨2026, 2, 1⟩ = some .offen ∧
     wahltagTermingerecht .feuerwehr ⟨2026, 2, 2⟩ = some .offen ∧
@@ -407,7 +418,7 @@ theorem wahltermin_grenzen :
     wahltagTermingerecht .feuerwehr ⟨2027, 1, 15⟩ = none ∧
     wahltagTermingerecht .feuerwehr ⟨2016, 1, 1⟩ = none := by decide +kernel
 
-theorem ausschreibung_grenzen :
+theorem ausschreibung_grenzen_noe :
     ausschreibungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = some .ja ∧
     ausschreibungRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 2, 1⟩ = some .nein ∧
     wahlvorschlagGueltig true ⟨2027, 1, 25⟩ ⟨2027, 2, 1⟩ = some .ja ∧
@@ -435,7 +446,7 @@ theorem misstrauen_alle :
     misstrauensantragGueltig false 30 30 = false := by decide +kernel
 
 /-- **Ersatzwahl:** vier plus zwei Wochen (der 29. März 2027 ist der Ostermontag); 2020 beginnt die Frist am 1. Juli. -/
-theorem ersatzwahl_grenzen :
+theorem ersatzwahl_grenzen_noe :
     ersatzwahlAusschreibungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = some .ja ∧
     ersatzwahlAusschreibungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = some .nein ∧
     ersatzwahlAusschreibungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ = some .ja ∧
@@ -473,7 +484,7 @@ theorem ablauf_beendet_nicht :
 
 private def a : Ausschlussgruende := ⟨false, 0, .nein, 0, false, .nein, .nein, false, false⟩
 
-theorem ausschluss_grenzen :
+theorem ausschluss_grenzen_noe :
     ausschlussMoeglich a ⟨2027, 1, 1⟩ = some .nein ∧
     ausschlussMoeglich { a with vorsatzstrafeMonate := 36 } ⟨2027, 1, 1⟩ = some .nein ∧
     ausschlussMoeglich { a with vorsatzstrafeMonate := 37 } ⟨2027, 1, 1⟩ = some .ja ∧
@@ -481,8 +492,9 @@ theorem ausschluss_grenzen :
     ausschlussMoeglich { a with monateOhneTeilnahme := 12 } ⟨2027, 1, 1⟩ = some .ja ∧
     ausschlussMoeglich { a with monateOhneTeilnahme := 12, wichtigeGruende := .ja } ⟨2027, 1, 1⟩ = some .nein ∧
     ausschlussMoeglich { a with brandstiftungVerurteilt := true } ⟨2027, 1, 1⟩ = some .ja ∧
-    ausschlussMoeglich { a with brandstiftungVerurteilt := true, brandstiftungGetilgt := true } ⟨2027, 1, 1⟩ = some .nein ∧
-    ausschlussMoeglich { a with vorsatzstrafeMonate := 48, vorsatzstrafeGetilgt := true } ⟨2027, 1, 1⟩ = some .nein ∧
+    ausschlussMoeglich { a with brandstiftungVerurteilt := true, brandstiftungGetilgt := true } ⟨2027, 1, 1⟩ = some .offen ∧
+    ausschlussMoeglich { a with vorsatzstrafeMonate := 48, vorsatzstrafeGetilgt := true } ⟨2027, 1, 1⟩ = some .offen ∧
+    ausschlussMoeglich { a with vorsatzstrafeMonate := 36, vorsatzstrafeGetilgt := true } ⟨2027, 1, 1⟩ = some .nein ∧
     ausschlussMoeglich { a with eignungFehlt := .offen } ⟨2027, 1, 1⟩ = some .offen ∧
     ausschlussMoeglich a ⟨2020, 10, 15⟩ = none := by decide
 

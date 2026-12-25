@@ -21,74 +21,76 @@ namespace AustrianLawLean.Fragen.FeuerwehrVertiefung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- **Frage:** In Niederösterreich bin ich grob fahrlässig in eine Lage geraten, aus der mich die Feuerwehr 2027 retten
-musste. Muss ich den Einsatz bezahlen, obwohl Rettungseinsätze an sich frei sind?
-**Antwort:** Ja. § 79 Abs 4 NÖ FG 2015 verpflichtet den, der den Einsatz grob fahrlässig auslöst; das
-Landesverwaltungsgericht Niederösterreich (LVwG-AV-372/001-2020) versteht das auch für Rettungen (dort nicht tragend). Ob die Fahrlässigkeit
-grob war, ist hier vorausgesetzt. -/
+/-- **Frage:** Sie sind in Niederösterreich grob fahrlässig in eine Notlage geraten, und die Feuerwehr hat Sie 2027
+gerettet. Müssen Sie den Einsatz bezahlen?
+**Antwort:** Ja, nach der bisherigen Auslegung. Rettungen sind in Niederösterreich grundsätzlich frei. Wer den Einsatz
+grob fahrlässig auslöst, zahlt aber trotzdem. Das Landesverwaltungsgericht hat das so verstanden, musste es aber nicht
+entscheiden. Dass Ihre Fahrlässigkeit grob war, ist hier angenommen. -/
 theorem frage_noe_rettung_leichtsinn :
     NOeFwG.Pflichten.ersatzVerschulden ⟨.nein, .ja, true, .ja, .nein, false⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
 
-/-- **Frage:** Ich habe in Niederösterreich die vorgeschriebene Kommandantenausbildung noch nicht abgeschlossen. Kann ich
-2027 trotzdem erstmals zum Feuerwehrkommandanten gewählt werden?
-**Antwort:** Ja, wenn die übrigen Voraussetzungen vorliegen (aktiver Dienst, drei Jahre Dienstzeit, 18 Jahre, kein
-Ausschließungsgrund, Wahlvorschlag). Die Ausbildung muss binnen zwei Jahren nachgeholt werden, sonst erlischt die Funktion
-(§ 70 Abs 2 und 3 NÖ FG 2015). -/
+/-- **Frage:** Sie haben in Niederösterreich die Kommandantenausbildung noch nicht abgeschlossen. Können Sie 2027
+trotzdem erstmals zum Feuerwehrkommandanten gewählt werden?
+**Antwort:** Ja, wenn alles Übrige passt. Sie brauchen aktiven Dienst, drei Jahre Dienstzeit, mindestens 18 Jahre, einen
+Wahlvorschlag und dürfen keinen Ausschließungsgrund haben. Die Ausbildung müssen Sie binnen zwei Jahren nachholen.
+Sonst erlischt Ihre Funktion. -/
 theorem frage_noe_waehlbar_ohne_ausbildung :
     NOeFwG.Mitglieder.waehlbar ⟨true, 36, false, 25, false, true, false, none⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
 
-/-- **Frage:** Ich habe in der Steiermark 2027 durch grobe Fahrlässigkeit einen Brand verursacht. Muss ich den Einsatz
-bezahlen, obwohl Brandeinsätze an sich frei sind?
-**Antwort:** Ja. Nach § 37 Abs 2 StFWG haftet, wer den Einsatz vorsätzlich oder grob fahrlässig herbeiführt, auch beim
-Brand. Die grobe Fahrlässigkeit ist hier vorausgesetzt. -/
+/-- **Frage:** Sie haben 2027 in der Steiermark durch grobe Fahrlässigkeit einen Brand verursacht. Müssen Sie den
+Einsatz bezahlen?
+**Antwort:** Ja. Brandeinsätze sind grundsätzlich frei. Wer den Brand vorsätzlich oder grob fahrlässig verursacht, muss
+die Kosten aber trotzdem ersetzen. Dass Ihre Fahrlässigkeit grob war, ist hier angenommen. -/
 theorem frage_stmk_brand_grob_fahrlaessig :
     StmkFwG.Pflichten.ersatzpflicht ⟨true, .ja, .nein, .nein, false, .ja, .nein⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
 
-/-- **Frage:** Ich habe das Amt des Kommandanten in der Steiermark und gebe 2027 meine aktive Mitgliedschaft auf. Behalte ich
-die Funktion?
-**Antwort:** Nein. Die Funktion erlischt mit dem Ausscheiden aus dem aktiven Dienst (§ 27 Abs 1 StFWG). -/
+/-- **Frage:** Sie sind Feuerwehrkommandant in der Steiermark und geben 2027 Ihre aktive Mitgliedschaft auf. Behalten
+Sie die Funktion?
+**Antwort:** Nein. Die Funktion erlischt, sobald Sie aus dem aktiven Dienst ausscheiden. -/
 theorem frage_stmk_funktion_ausscheiden :
     StmkFwG.Mitglieder.funktionErloschen ⟨1980, 5, 1⟩ ⟨2027, 1, 1⟩ true false = some .ja := by decide +kernel
 
-/-- **Frage:** Mein zehnjähriges Kind möchte in Kärnten 2027 zur Feuerwehrjugend. Ist das nach dem Alter möglich?
-**Antwort:** Ja. Seit 1. August 2025 nimmt die Jugendgruppe Kinder ab dem vollendeten sechsten Lebensjahr bis zum
-vollendeten 15. auf (§ 11 Abs 3 K-FWG 2021). -/
+/-- **Frage:** Ihr zehnjähriges Kind möchte 2027 in Kärnten zur Feuerwehrjugend. Ist es dafür alt genug?
+**Antwort:** Ja. Die Jugendgruppe nimmt Kinder vom sechsten bis zum fünfzehnten Geburtstag auf. Körperlich und geistig
+geeignet muss Ihr Kind auch sein. -/
 theorem frage_ktn_jugend : KtnFwG.Mitglieder.jugendAlter 10 ⟨2027, 1, 1⟩ = .ja := by decide
 
-/-- **Frage:** Ich habe 2027 in Kärnten die Feuerwehr ohne hinreichenden Grund ausrücken lassen. Muss ich die Kosten
-ersetzen?
-**Antwort:** Ja. § 28 Abs 5 K-FWG 2021 verpflichtet dazu; die Gemeinde kann in berücksichtigungswürdigen Fällen davon
-absehen. Dass kein hinreichender Grund vorlag, ist vorausgesetzt. -/
+/-- **Frage:** Sie haben 2027 in Kärnten die Feuerwehr ohne hinreichenden Grund ausrücken lassen. Müssen Sie die
+Kosten ersetzen?
+**Antwort:** Ja. Die Gemeinde kann in berücksichtigungswürdigen Fällen davon absehen. Dass es keinen hinreichenden Grund
+gab, ist hier angenommen. -/
 theorem frage_ktn_fehlalarm :
     KtnFwG.Pflichten.kostenersatzPflicht ⟨.nein, .ja⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
 
-/-- **Frage:** Ich bin 17, habe die ausdrückliche schriftliche Zustimmung meiner Eltern und möchte 2027 in Oberösterreich aktives Mitglied werden.
-Ich bin gesundheitlich geeignet, unbescholten und in keiner anderen Feuerwehr. Steht dem etwas entgegen?
-**Antwort:** Nein. Die im Modell geprüften Voraussetzungen des § 23 Abs 2 und 3 Oö. FWG 2015 sind erfüllt. -/
+/-- **Frage:** Sie sind 17 und möchten 2027 in Oberösterreich aktives Mitglied einer Freiwilligen Feuerwehr werden. Ihre
+Eltern haben ausdrücklich schriftlich zugestimmt, und Sie sind gesundheitlich geeignet, unbescholten und in keiner
+anderen Feuerwehr. Steht dem etwas entgegen?
+**Antwort:** Nein, diese Voraussetzungen erfüllen Sie. Den Beitritt muss aber noch das Feuerwehrkommando annehmen. -/
 theorem frage_ooe_aufnahme :
     OoeFwG.Mitglieder.aufnahme ⟨17, false, .ja, [], true⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
 
-/-- **Frage:** Ich habe am 1. März 2027 in Oberösterreich meinen Austritt schriftlich erklärt. Wirkt er sofort?
-**Antwort:** Nein. Er wird vier Wochen nach dem Einlangen wirksam, hier am 29. März 2027 (§ 23 Abs 7 Oö. FWG 2015). -/
+/-- **Frage:** Ihre schriftliche Austrittserklärung ist am 1. März 2027 bei Ihrem Feuerwehrkommandanten in
+Oberösterreich eingelangt. Sind Sie sofort ausgetreten?
+**Antwort:** Nein. Der Austritt wirkt erst vier Wochen nach dem Einlangen, hier am 29. März 2027. -/
 theorem frage_ooe_austritt :
     OoeFwG.Mitglieder.austrittWirksam ⟨2027, 3, 1⟩ = ⟨2027, 3, 29⟩ := by decide +kernel
 
-/-- **Frage:** Bin ich als 45-jährige Frau, ständig in einer Vorarlberger Gemeinde wohnhaft, ohne eigene Meldung beim
-Bürgermeister Mitglied der Feuerwehr?
-**Antwort:** Nein. Frauen nimmt die Feuerwehr nur auf, wenn sie sich freiwillig melden (§ 30 Abs 1 Feuerpolizeiordnung). -/
+/-- **Frage:** Sie sind eine 45-jährige Frau, wohnen ständig in einer Vorarlberger Gemeinde und haben sich nicht beim
+Bürgermeister gemeldet. Gehören Sie zu dem Kreis, aus dem die Feuerwehr ihre Mitglieder auswählt?
+**Antwort:** Nein. Bei Frauen setzt das eine freiwillige Meldung beim Bürgermeister voraus. -/
 theorem frage_vbg_frau_ohne_meldung :
-    VbgFwG.Mitglieder.freiwilligMeldbar false true false 45 ⟨2027, 1, 1⟩ = some .nein := by decide
+    VbgFwG.Mitglieder.kreisZugehoerig false true false 45 ⟨2027, 1, 1⟩ = some .nein := by decide
 
-/-- **Frage:** Ein Feuerwehrmitglied in Vorarlberg hat am 1. März 2025 Dienst geleistet und dadurch Lohn verloren. Ist die Geltendmachung am
-3. März 2027 noch rechtzeitig?
-**Antwort:** Nein. Die zwei Jahre des § 48 Abs 6 sind abgelaufen. -/
-theorem frage_vbg_frist :
+/-- **Frage:** Sie haben am 1. März 2025 in Vorarlberg Feuerwehrdienst geleistet und dadurch Lohn verloren. Können Sie
+den Lohnausfall am 3. März 2027 noch geltend machen?
+**Antwort:** Nein. Sie hatten dafür zwei Jahre Zeit, und diese sind abgelaufen. Danach ist der Anspruch verloren. -/
+theorem frage_vbg_feuerwehr_frist :
     VbgFwG.Pflichten.geltendmachungRechtzeitig ⟨2025, 3, 1⟩ ⟨2027, 3, 3⟩ = some .nein := by decide +kernel
 
-/-- **Frage:** In Niederösterreich löst ein grob fahrlässig verursachter Brand einen Einsatz aus. Muss die Person die
-Einsatzkosten nach § 79 ersetzen?
-**Antwort:** Offen. Abs 2 nimmt Brandeinsätze aus, Abs 4 verpflichtet bei grober Fahrlässigkeit; wie sich das beim Brand
-verhält, sagen Wortlaut und gefundene Rechtsprechung nicht. -/
+/-- **Frage:** Sie haben in Niederösterreich grob fahrlässig einen Brand verursacht, und die Feuerwehr ist ausgerückt.
+Müssen Sie die Einsatzkosten bezahlen?
+**Antwort:** Das ist offen. Brandeinsätze sind grundsätzlich frei, wer aber grob fahrlässig einen Einsatz auslöst,
+zahlt. Wie beides beim Brand zusammengeht, sagt das Gesetz nicht. Eine Entscheidung dazu wurde nicht gefunden. -/
 theorem frage_noe_brand_leichtsinn :
     NOeFwG.Pflichten.ersatzVerschulden ⟨.ja, .nein, true, .ja, .nein, false⟩ ⟨2027, 1, 1⟩ = some .offen := by decide
 

@@ -2,6 +2,7 @@ import AustrianLawLean.OoeFwG.Dienstpflicht
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Flurverfassung.Fristen
 
 /-!
 # Oö. Feuerwehrgesetz 2015: Aufnahme, Austritt, Ausschluss, Feuerwehrkommando
@@ -39,6 +40,12 @@ Einlangen einer schriftlichen Austrittserklärung bei der Feuerwehrkommandantin 
 * **Enthebung wegen Vorsatztat (§ 26 Abs 3 Z 1):** Sie verlangt eine Freiheitsstrafe jeder Höhe, der Ausschluss aus der
   Feuerwehr (§ 23 Abs 9 Z 1) mehr als ein Jahr (oder eine Vorsatztat gegen fremdes Vermögen).
 * **Vier Wochen:** 28 Kalendertage ab dem Einlangen, ohne Verschiebung (kein Handlungsende).
+* **Anfechtung und COVID-19 2020 (§ 24 Abs 5):** § 1 Abs 1 COVID-19-VwBG unterbricht Fristen in anhängigen
+  Verwaltungsverfahren, § 2 Abs 1 Z 1 nimmt den 22. März bis 30. April 2020 aus der Zeit aus, in der ein
+  verfahrenseinleitender Antrag zu stellen ist, § 6 Abs 1 erfasst Verwaltungsgerichte nur, soweit auch das AVG gilt. Ob die
+  Anfechtung durch Gemeinderatsbeschluss bei der Landes-Feuerwehrleitung ein solcher Antrag ist, sagt keine dieser
+  Bestimmungen; darum rechnet das Modell beide Enden (ungehemmt und ab dem 1. Mai 2020 neu, `mitCovid2020`), dazwischen
+  `offen`.
 
 **Verweis in Abs 9 Z 3:** § 23 Abs 9 Z 3 nennt die Dienststrafe „gemäß § 22 Abs. 2 Z 4“. Seit LGBl. Nr. 44/2026 ist
 § 22 Abs 2 Z 4 der Entzug von Berechtigungen und der Ausschluss Z 5; § 25 Abs 1 Z 4 nennt für das Kommando „Z 3 und 4“,
@@ -64,10 +71,10 @@ Bestimmungen oder die Unfallversicherung; keine legt die hier modellierten Regel
 
 * **Schwellen auseinander (`amt_frueher_als_mitgliedschaft`):** Eine Freiheitsstrafe von sechs Monaten wegen einer
   Vorsatztat (nicht gegen fremdes Vermögen) führt zur Enthebung vom Amt, aber nicht zum Ausschluss aus der Feuerwehr.
-* **Zweijahresfrist:** Wer die Ausbildung nachzuholen erklärt, ist wählbar (`kommandant_grenzen`).
+* **Zweijahresfrist:** Wer die Ausbildung nachzuholen erklärt, ist wählbar (`kommandant_grenzen_ooe`).
 -/
 
--- Modultabelle: §§ 23, 24, 26, 27 Oö. FWG 2015 (Aufnahme, Austritt, Ausschluss, Suspendierung, Kommandantenwahl, Enthebung) | `amt_frueher_als_mitgliedschaft`, `kommandant_grenzen`, `wahljahr_grenzen`
+-- Modultabelle: §§ 23, 24, 26, 27 Oö. FWG 2015 (Aufnahme, Austritt, Ausschluss, Suspendierung, Kommandantenwahl, Enthebung) | `amt_frueher_als_mitgliedschaft`, `kommandant_grenzen_ooe`, `wahljahr_grenzen`
 
 namespace AustrianLawLean.OoeFwG.Mitglieder
 
@@ -164,6 +171,9 @@ structure Kandidat where
   vertrautUndGeeignet : Wertung := .offen
   ausbildungAbgelegt : Bool
   leitendInAndererOrganisation : Bool
+  /-- § 24 Abs 2 Z 1: zum Zeitpunkt des Anlegens des Wählerverzeichnisses aktives Mitglied dieser Feuerwehr (nicht
+  Reserve). -/
+  aktivBeiAnlegenDesWaehlerverzeichnisses : Bool
   /-- § 24 Abs 3: Erklärung, die Ausbildung binnen zwei Jahren bzw. die Unvereinbarkeit binnen sechs Monaten zu
   beheben. -/
   erklaerungAusbildung : Bool
@@ -175,6 +185,7 @@ Erklärung. Vor dem 1. Dezember 2024 `none`. -/
 def waehlbarKommandant (k : Kandidat) (wahltag : Datum) : Option Wertung :=
   if Datum.lt wahltag giltAbNovelle2024 then none else
   some (Wertung.und (Wertung.ofBool (decide (5 ≤ k.aktivJahreGesamt) && decide (1 ≤ k.aktivJahreDieserFeuerwehr) &&
+    k.aktivBeiAnlegenDesWaehlerverzeichnisses &&
     (k.ausbildungAbgelegt || k.erklaerungAusbildung) &&
     (!k.leitendInAndererOrganisation || k.erklaerungOrganisation))) k.vertrautUndGeeignet)
 
@@ -186,10 +197,11 @@ def waehlbarSchriftOderKasse (aktiv reserve : Bool) (alter : Nat) (geeignet : We
   some (Wertung.und (Wertung.ofBool ((aktiv && decide (18 ≤ alter)) || reserve)) geeignet)
 
 /-- § 24 Abs 5: die Anfechtung durch Gemeinderatsbeschluss ist binnen sechs Wochen nach der Wahl möglich;
-an freien Tagen ist offen, welche Regel verschiebt. Geprüft wird nur das Fristende (kein Stichtag); ob die
-Unterbrechung nach dem COVID-19-VwBG 2020 diese Frist erfasst, ist nicht geprüft. -/
+an freien Tagen ist offen, welche Regel verschiebt. Kein Stichtag. Berührt die Frist die Zeit vom 22. März bis 30. April
+2020, liegt das Ende zwischen dem ungehemmten und dem der ab dem 1. Mai 2020 neu laufenden Frist (Lesart im Dateikopf). -/
 def anfechtungRechtzeitig (wahltag anfechtung : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (Datum.plusTage wahltag 42) anfechtung
+  (Flurverfassung.Fristen.mitCovid2020 wahltag fun b => endeAvgOderArt5 (Datum.plusTage b 42)).rechtzeitig
+    anfechtung.toTag
 
 /-- § 26 Abs 3: Gründe der Enthebung eines gewählten Mitglieds: jede rechtskräftige Freiheitsstrafe wegen einer
 Vorsatztat oder eine Vorsatztat gegen fremdes Vermögen (Z 1); grobe Pflichtverletzung (Z 2) oder schwerwiegende Gründe
@@ -235,7 +247,7 @@ def provisorischHoechstens (bestellt : Datum) : Option Datum :=
 
 private def muster : Bewerber := ⟨20, false, .ja, [], false⟩
 
-theorem aufnahme_beispiele :
+theorem aufnahme_beispiele_ooe :
     aufnahme muster ⟨2026, 1, 1⟩ = some .ja ∧
     aufnahme { muster with alter := 16 } ⟨2026, 1, 1⟩ = some .nein ∧
     aufnahme { muster with alter := 16, zustimmungVertreter := true } ⟨2026, 1, 1⟩ = some .ja ∧
@@ -277,7 +289,7 @@ theorem wahljahr_grenzen :
     wahlRechtzeitig ⟨2023, 3, 1⟩ = none := by decide +kernel
 
 /-- Ab 2023 kehrt das Wahljahr alle fünf Jahre wieder. -/
-theorem wahljahr_periode (jahr : Nat) (h : 2023 ≤ jahr) : wahljahr (jahr + 5) = wahljahr jahr := by
+theorem wahljahr_periode_ooe (jahr : Nat) (h : 2023 ≤ jahr) : wahljahr (jahr + 5) = wahljahr jahr := by
   unfold wahljahr
   have h5 : jahr + 5 - 2023 = jahr - 2023 + 5 := by omega
   have h' : 2023 ≤ jahr + 5 := by omega
@@ -287,27 +299,30 @@ theorem wahljahr_periode (jahr : Nat) (h : 2023 ≤ jahr) : wahljahr (jahr + 5) 
 example : wahljahr (2023 + 5) = wahljahr 2023 := by decide
 
 /-- Handlungsfristen: 13. Mai 2028 ist ein Samstag, der 28. Februar 2027 ein Sonntag. -/
-theorem fristen_beispiele :
+theorem fristen_beispiele_ooe :
     anfechtungRechtzeitig ⟨2028, 4, 1⟩ ⟨2028, 5, 12⟩ = .ja ∧ anfechtungRechtzeitig ⟨2028, 4, 1⟩ ⟨2028, 5, 15⟩ = .ja ∧
     anfechtungRechtzeitig ⟨2028, 4, 1⟩ ⟨2028, 5, 16⟩ = .nein ∧
     neugruendungsWahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     neugruendungsWahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = some .nein ∧
     neugruendungsWahlRechtzeitig ⟨2024, 11, 30⟩ ⟨2025, 1, 1⟩ = none ∧
-    provisorischAb ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧ provisorischHoechstens ⟨2028, 2, 29⟩ = some ⟨2029, 2, 28⟩ := by
+    provisorischAb ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧ provisorischHoechstens ⟨2028, 2, 29⟩ = some ⟨2029, 2, 28⟩ ∧
+    anfechtungRechtzeitig ⟨2020, 2, 20⟩ ⟨2020, 4, 2⟩ = .ja ∧ anfechtungRechtzeitig ⟨2020, 2, 20⟩ ⟨2020, 4, 10⟩ = .offen ∧
+    anfechtungRechtzeitig ⟨2020, 2, 20⟩ ⟨2020, 6, 16⟩ = .nein := by
   decide +kernel
 
 example : gewaehlt 11 20 = true ∧ gewaehlt 10 20 = false ∧ gewaehlt 21 20 = false := by decide
 
-theorem kommandant_grenzen :
-    waehlbarKommandant ⟨5, 1, .ja, true, false, false, false⟩ ⟨2028, 3, 1⟩ = some .ja ∧
-    waehlbarKommandant ⟨4, 1, .ja, true, false, false, false⟩ ⟨2028, 3, 1⟩ = some .nein ∧
-    waehlbarKommandant ⟨5, 0, .ja, true, false, false, false⟩ ⟨2028, 3, 1⟩ = some .nein ∧
-    waehlbarKommandant ⟨5, 1, .ja, false, false, false, false⟩ ⟨2028, 3, 1⟩ = some .nein ∧
-    waehlbarKommandant ⟨5, 1, .ja, false, false, true, false⟩ ⟨2028, 3, 1⟩ = some .ja ∧
-    waehlbarKommandant ⟨5, 1, .ja, true, true, false, false⟩ ⟨2028, 3, 1⟩ = some .nein ∧
-    waehlbarKommandant ⟨5, 1, .ja, true, true, false, true⟩ ⟨2028, 3, 1⟩ = some .ja ∧
-    waehlbarKommandant ⟨5, 1, .offen, true, false, false, false⟩ ⟨2028, 3, 1⟩ = some .offen ∧
-    waehlbarKommandant ⟨9, 9, .ja, true, false, false, false⟩ ⟨2024, 1, 1⟩ = none := by decide
+theorem kommandant_grenzen_ooe :
+    waehlbarKommandant ⟨5, 1, .ja, true, false, true, false, false⟩ ⟨2028, 3, 1⟩ = some .ja ∧
+    waehlbarKommandant ⟨4, 1, .ja, true, false, true, false, false⟩ ⟨2028, 3, 1⟩ = some .nein ∧
+    waehlbarKommandant ⟨5, 0, .ja, true, false, true, false, false⟩ ⟨2028, 3, 1⟩ = some .nein ∧
+    waehlbarKommandant ⟨5, 1, .ja, false, false, true, false, false⟩ ⟨2028, 3, 1⟩ = some .nein ∧
+    waehlbarKommandant ⟨5, 1, .ja, false, false, true, true, false⟩ ⟨2028, 3, 1⟩ = some .ja ∧
+    waehlbarKommandant ⟨5, 1, .ja, true, true, true, false, false⟩ ⟨2028, 3, 1⟩ = some .nein ∧
+    waehlbarKommandant ⟨5, 1, .ja, true, true, true, false, true⟩ ⟨2028, 3, 1⟩ = some .ja ∧
+    waehlbarKommandant ⟨5, 1, .offen, true, false, true, false, false⟩ ⟨2028, 3, 1⟩ = some .offen ∧
+    waehlbarKommandant ⟨9, 9, .ja, true, false, true, false, false⟩ ⟨2024, 1, 1⟩ = none ∧
+    waehlbarKommandant ⟨9, 9, .ja, true, false, false, false, false⟩ ⟨2028, 3, 1⟩ = some .nein := by decide
 
 example : waehlbarSchriftOderKasse true false 18 .ja ⟨2027, 1, 1⟩ = some .ja ∧
     waehlbarSchriftOderKasse true false 17 .ja ⟨2027, 1, 1⟩ = some .nein ∧

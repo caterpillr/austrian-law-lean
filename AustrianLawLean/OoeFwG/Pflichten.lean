@@ -1,5 +1,6 @@
 import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Flurverfassung.Fristen
 
 /-!
 # Oö. Feuerwehrgesetz 2015: Kostenersatz, Entschädigung, Dienststrafen und Verwaltungsstrafen
@@ -26,8 +27,11 @@ Ausbildungs- und Bildungsveranstaltung … zu beantragen.“
 ## Lesarten
 
 * **Sondereinsatzmittel bei Bränden:** Satz 2 des § 6 Abs 1 verlangt ihren Ersatz „jedenfalls“ auch dort, wo Z 1 und 2
-  die sonstigen Kosten freistellen. Wer ersatzpflichtig ist, sagt der Satz nicht ausdrücklich; das Modell nimmt die
-  Person, in deren Interesse die Feuerwehr tätig wird (Satz 1).
+  die sonstigen Kosten freistellen. Wer ersatzpflichtig ist, sagt der Satz nicht ausdrücklich. Wird die Feuerwehr im
+  Interesse einer Person tätig (Satz 1), nimmt das Modell diese als Schuldnerin; ohne solches Interesse ist `offen`.
+* **Verdienstentgang-Antrag und COVID-19 2020 (§ 21 Abs 1):** Ob der Antrag bei der Standortgemeinde ein
+  verfahrenseinleitender Antrag nach § 2 Abs 1 Z 1 COVID-19-VwBG oder eine Frist in einem anhängigen Verfahren nach § 1
+  Abs 1 ist (§ 6 Abs 1 betrifft nur Verwaltungsgerichte), ist offen; darum rechnet das Modell beide Enden (`mitCovid2020`).
 * **14 Tage:** Der Ersatz der Sachschäden ist im ordentlichen Rechtsweg zu entscheiden; fällt das Ende auf einen freien
   Tag, ist offen, welche Regel verschiebt (`rechtzeitigAvgOderArt5`).
 * **Ein Jahr (§ 21 Abs 1):** Wann das Jahr beginnt, sagt der Text nicht; der Beginn ist Eingabe.
@@ -80,9 +84,9 @@ def ersatzKosten (l : Einsatzlage) : Wertung :=
 
 /-- § 6 Abs 1 Satz 2: verbrauchte Sondereinsatzmittel und Verbrauchsgüter bei Z 1 und 2 sind jedenfalls zu ersetzen,
 wenn notwendig und zweckmäßig. `nein` heißt nur, dass es keinen gesonderten Ersatz nach Satz 2 gibt (sonst sind die Mittel
-Teil der Kosten nach Satz 1); dass ohne Interesse niemand zahlt, ist eine Lesart. -/
+Teil der Kosten nach Satz 1). Wird die Feuerwehr in niemandes Interesse tätig, nennt Satz 2 keinen Schuldner: `offen`. -/
 def ersatzSondermittel (l : Einsatzlage) (notwendigZweckmaessig : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool l.inInteresse) (Wertung.und l.brandOderBrandgefahr notwendigZweckmaessig)
+  Wertung.und (Wertung.und l.brandOderBrandgefahr notwendigZweckmaessig) (if l.inInteresse then .ja else .offen)
 
 /-- § 6 Abs 2: Ersatz von Kosten und Schäden durch den Verursacher. -/
 def ersatzVerursacher (l : Einsatzlage) : Wertung :=
@@ -93,17 +97,37 @@ der Einsatz auf Anordnung erfolgte und kein Dritter nach Abs 1 oder 2 ersatzpfli
 def gemeindeErsatz (pflichtbereichsfremd aufAnordnung : Bool) (dritterPflichtig : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (pflichtbereichsfremd && aufAnordnung)) (Wertung.nicht dritterPflichtig)
 
-/-- § 21 Abs 1: Verdienstentgang **kann** auf Antrag ersetzt werden, nur bei Einsätzen ohne Kostenverrechnung nach § 6
-Abs 1 oder 2 (`true` ist eine Befugnis der Standortgemeinde, kein Anspruch). -/
-def verdienstentgangMoeglich (antrag kostenVerrechnet : Bool) : Bool := antrag && !kostenVerrechnet
+inductive Feuerwehrart where
+  | freiwillige
+  | berufs
+  | betriebs
+  deriving DecidableEq, Repr
+
+/-- Wobei der Schaden oder der Verdienstentgang eingetreten ist (§ 21 Abs 1 und 2). -/
+inductive Anlass where
+  | einsatz
+  | angeordneteUebung
+  /-- Ausbildungs- oder Bildungsveranstaltung im Rahmen des Feuerwehrdienstes. -/
+  | bildung
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 1: Mitglieder der Freiwilligen Feuerwehren **kann** der Verdienstentgang auf Antrag ersetzt werden, nur bei
+Einsätzen ohne Kostenverrechnung nach § 6 Abs 1 oder 2 (`true` ist eine Befugnis der Standortgemeinde, kein Anspruch). -/
+def verdienstentgangMoeglich (art : Feuerwehrart) (anlass : Anlass) (antrag kostenVerrechnet : Bool) : Bool :=
+  art == .freiwillige && anlass == .einsatz && antrag && !kostenVerrechnet
 
 /-- § 21 Abs 1 Satz 2: Antrag binnen eines Jahres ab `beginn` (Lesart: Beginn ist Eingabe); an freien Tagen offen,
-welche Regel verschiebt. Kein Stichtag; ob die Unterbrechung nach dem COVID-19-VwBG 2020 diesen Antrag erfasst, ist nicht geprüft. -/
+welche Regel verschiebt. Kein Stichtag. Berührt die Frist die Zeit vom 22. März bis 30. April 2020, liegt das Ende
+zwischen dem ungehemmten und dem der ab dem 1. Mai 2020 neu laufenden Frist (Lesart im Dateikopf). -/
 def verdienstAntragRechtzeitig (beginn antrag : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (Datum.plusJahre beginn 1) antrag
+  (Flurverfassung.Fristen.mitCovid2020 beginn fun b => endeAvgOderArt5 (Datum.plusJahre b 1)).rechtzeitig antrag.toTag
 
-/-- § 21 Abs 2: Anspruch auf Ersatz persönlicher Sachschäden ohne eigenes Verschulden. -/
-def sachschadenAnspruch (ohneVerschulden imDienst : Bool) : Bool := ohneVerschulden && imDienst
+/-- § 21 Abs 2: Anspruch auf Ersatz persönlicher Sachschäden ohne eigenes Verschulden, für Mitglieder Freiwilliger
+Feuerwehren und Betriebsfeuerwehren bei Einsätzen, angeordneten Übungen und Ausbildungs- und
+Bildungsveranstaltungen. -/
+def sachschadenAnspruch (art : Feuerwehrart) (anlass : Anlass) (ohneVerschulden : Bool) : Bool :=
+  art != .berufs && anlass != .sonstiger && ohneVerschulden
 
 /-- § 21 Abs 2 Satz 2: Antrag längstens 14 Tage nach Beendigung; rechtzeitig nach der Lesart, ob das Ende an einem
 freien Tag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb rückt.
@@ -116,12 +140,6 @@ def sachschadenRechtzeitig (ende antrag : Datum) : Option Wertung :=
 /-- § 21 Abs 3: Mindestversicherungssumme der Haftpflichtversicherung in Cent. -/
 def mindestversicherungCent : Nat := 300000000
 
-inductive Feuerwehrart where
-  | freiwillige
-  | berufs
-  | betriebs
-  deriving DecidableEq, Repr
-
 inductive Dienststrafe where
   | verwarnung
   | verweis
@@ -131,23 +149,25 @@ inductive Dienststrafe where
   | ausschluss
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 2 bis 4: welche Strafen es für welche Art der Feuerwehr gibt. Vor dem 1. Juli 2026 `none`. -/
+/-- § 22 Abs 2 bis 4: welche Strafen es für welche Art der Feuerwehr gibt. -/
+def strafeFuerArt : Feuerwehrart → Dienststrafe → Bool
+  | _, .verwarnung | _, .verweis => true
+  | .freiwillige, _ => true
+  | .betriebs, .dienstgradEntzug => true
+  | _, _ => false
+
+/-- § 22 Abs 2 bis 4: gibt es die Strafe für diese Art der Feuerwehr? Vor dem 1. Juli 2026 `none`. -/
 def strafeVorgesehen (art : Feuerwehrart) (s : Dienststrafe) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag giltAbNovelle2026 then none else
-  some (match art, s with
-    | _, .verwarnung | _, .verweis => true
-    | .freiwillige, _ => true
-    | .betriebs, .dienstgradEntzug => true
-    | _, _ => false)
+  if Datum.lt stichtag giltAbNovelle2026 then none else some (strafeFuerArt art s)
 
 /-- § 22 Abs 4 Z 3: Die Aberkennung des Dienstgrades bei Betriebsfeuerwehren nur, wenn der Betrieb die Mitgliedschaft
 nicht aufhebt. -/
 def dienstgradEntzugBetrieb (mitgliedschaftAufgehoben : Bool) : Bool := !mitgliedschaftAufgehoben
 
 /-- § 22 Abs 5: Verhängt die Kommandantin bzw. der Kommandant (`true`) oder das Kommando (`false`)? Bei Berufs- und
-Betriebsfeuerwehren stets der Kommandant. -/
-def zustaendigKommandant (art : Feuerwehrart) (s : Dienststrafe) : Bool :=
-  art != .freiwillige || s == .verwarnung || s == .verweis
+Betriebsfeuerwehren stets der Kommandant. `none`, wenn § 22 Abs 2 bis 4 die Strafe für diese Art nicht kennt. -/
+def zustaendigKommandant (art : Feuerwehrart) (s : Dienststrafe) : Option Bool :=
+  if strafeFuerArt art s then some (art != .freiwillige || s == .verwarnung || s == .verweis) else none
 
 /-- § 51 Abs 2: Geldstrafe bis 360 Euro (in Cent). Vor dem 1. Dezember 2024 `none`. -/
 def hoechststrafe (tat : Datum) : Option Nat := if Datum.lt tat giltAbNovelle2024 then none else some 36000
@@ -167,6 +187,11 @@ theorem sonstiger_einsatz :
     ersatzKosten { brand with brandOderBrandgefahr := .nein, inInteresse := false } = .nein ∧
     ersatzKosten { brand with brandOderBrandgefahr := .nein, anderesGesetz := true } = .offen := by decide
 
+/-- Ohne Interessenten ist bei Bränden offen, wer die Sondereinsatzmittel zahlt. -/
+theorem sondermittel_ohne_interesse :
+    ersatzSondermittel { brand with inInteresse := false } .ja = .offen ∧
+    ersatzSondermittel { brand with inInteresse := false } .nein = .nein := by decide
+
 /-- Grob fahrlässig verursachte Einsätze werden auch bei Brand ersetzt. -/
 theorem fahrlaessig_ersetzt (l : Einsatzlage) (h : l.vorsatzOderGrobeFahrlaessigkeit = .ja) :
     ersatzVerursacher l = .ja := by
@@ -178,10 +203,17 @@ example : ersatzVerursacher ⟨true, false, .ja, .nein, .ja, .nein⟩ = .ja ∧
     gemeindeErsatz true true .nein = .ja ∧ gemeindeErsatz true true .ja = .nein ∧ gemeindeErsatz true false .nein = .nein ∧
     gemeindeErsatz false true .nein = .nein ∧ gemeindeErsatz true true .offen = .offen := by decide
 
-example : verdienstentgangMoeglich true false = true ∧ verdienstentgangMoeglich true true = false ∧
-    verdienstentgangMoeglich false false = false ∧ verdienstAntragRechtzeitig ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ = .ja ∧
+example : verdienstentgangMoeglich .freiwillige .einsatz true false = true ∧
+    verdienstentgangMoeglich .freiwillige .einsatz true true = false ∧
+    verdienstentgangMoeglich .freiwillige .einsatz false false = false ∧
+    verdienstentgangMoeglich .berufs .einsatz true false = false ∧
+    verdienstentgangMoeglich .betriebs .einsatz true false = false ∧
+    verdienstentgangMoeglich .freiwillige .angeordneteUebung true false = false ∧ verdienstAntragRechtzeitig ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ = .ja ∧
     verdienstAntragRechtzeitig ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ = .nein ∧
-    sachschadenAnspruch true true = true ∧ sachschadenAnspruch false true = false ∧
+    verdienstAntragRechtzeitig ⟨2019, 5, 1⟩ ⟨2020, 6, 1⟩ = .offen ∧
+    sachschadenAnspruch .freiwillige .einsatz true = true ∧ sachschadenAnspruch .betriebs .angeordneteUebung true = true ∧
+    sachschadenAnspruch .freiwillige .bildung true = true ∧ sachschadenAnspruch .berufs .einsatz true = false ∧
+    sachschadenAnspruch .freiwillige .sonstiger true = false ∧ sachschadenAnspruch .freiwillige .einsatz false = false ∧
     mindestversicherungCent = 300000000 := by decide +kernel
 
 /-- **14 Tage:** Einsatzende am 11. Dezember 2026, rechnerisches Ende 25. Dezember (Christtag, Freitag): bis zum 28.
@@ -203,8 +235,10 @@ theorem wahlrecht_neu_alt :
     strafeVorgesehen .betriebs .ausschluss ⟨2026, 7, 1⟩ = some false ∧
     strafeVorgesehen .berufs .verweis ⟨2026, 7, 1⟩ = some true := by decide
 
-example : zustaendigKommandant .freiwillige .verweis = true ∧ zustaendigKommandant .freiwillige .ausschluss = false ∧
-    zustaendigKommandant .betriebs .dienstgradEntzug = true ∧ dienstgradEntzugBetrieb false = true ∧
+example : zustaendigKommandant .freiwillige .verweis = some true ∧
+    zustaendigKommandant .freiwillige .ausschluss = some false ∧
+    zustaendigKommandant .betriebs .dienstgradEntzug = some true ∧ zustaendigKommandant .betriebs .ausschluss = none ∧
+    zustaendigKommandant .berufs .dienstgradEntzug = none ∧ dienstgradEntzugBetrieb false = true ∧
     dienstgradEntzugBetrieb true = false := by decide
 
 example : hoechststrafe ⟨2026, 1, 1⟩ = some 36000 ∧ hoechststrafe ⟨2024, 1, 1⟩ = none := by decide

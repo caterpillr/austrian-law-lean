@@ -57,7 +57,7 @@ LVwG 5, ordentliche Gerichte 1, VfGH 0 Treffer). Gelesen und einschlägig:
 * LVwG Kärnten KLVwG-76/16/2026, 24. Juli 2026: Heimliche Tonaufnahmen von Kameraden im Rüsthaus sind ein schwerwiegender
   Grund nach § 10 Abs 2; der Ausschluss wurde bestätigt. Welche Gründe schwerwiegend sind, bleibt im Modell Wertung
   (`ausschlussGrundVorliegt`).
-* Die weiteren Erkenntnisse zum Ausschluss (LVwG Kärnten 2017, VwGH Ra 2020/03/0170 und 94/01/0745) ergingen zu den
+* Die weiteren Entscheidungen zum Ausschluss (LVwG Kärnten 2017, VwGH Ra 2020/03/0170 und 94/01/0745) ergingen zu den
   früheren Kärntner Feuerwehrgesetzen und werden nicht übertragen.
 
 Zu §§ 8, 11, 57, 59 und 65 ergaben die Abfragen keine auslegende Entscheidung; das Modell folgt dort dem Wortlaut.
@@ -68,7 +68,7 @@ Zu §§ 8, 11, 57, 59 und 65 ergaben die Abfragen keine auslegende Entscheidung;
 * **Nach der halben Stunde genügt ein Drittel (`wahlversammlung_drittel`).**
 -/
 
--- Modultabelle: §§ 7, 8, 10, 11, 57, 59, 65 K-FWG 2021 (Aufnahme, Probejahr, Jugendgruppe, Ruhen und Ende, Kommandantenwahl) | `aufnahme_beispiele`, `jugend_neu_alt`, `wahlversammlung_drittel`
+-- Modultabelle: §§ 7, 8, 10, 11, 57, 59, 65 K-FWG 2021 (Aufnahme, Probejahr, Jugendgruppe, Ruhen und Ende, Kommandantenwahl) | `aufnahme_beispiele_ktn`, `jugend_neu_alt`, `wahlversammlung_drittel`
 
 namespace AustrianLawLean.KtnFwG.Mitglieder
 
@@ -165,7 +165,9 @@ def jugendAlter (alter : Nat) (stichtag : Datum) : Wertung :=
   else Wertung.ofBool (decide (6 ≤ alter) && decide (alter < 15))
 
 /-- § 11 Abs 4a: Zur Führung der Jugendgruppe ungeeignet ist, wer wegen einer nach § 2 Abs 1a erster Satz
-Strafregistergesetz 1968 gekennzeichneten Tat verurteilt ist. Vor der Novelle 2025 gab es den Ausschluss nicht. Gibt nach dem Stichtag die Eingabe zurück (ausgewiesen). -/
+Strafregistergesetz 1968 gekennzeichneten Tat verurteilt ist. Vor der Novelle 2025 gab es den Ausschluss nicht. Gibt nach
+dem Stichtag die Eingabe zurück (ausgewiesen). `some false` heißt nur, dass dieser Ausschluss nicht vorliegt, nicht
+dass die Person geeignet ist (§ 11 Abs 4 Z 3 verlangt mehr). -/
 def leiterUngeeignet (gekennzeichneteVerurteilung : Bool) (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag giltAbNovelle2025 then none else some gekennzeichneteVerurteilung
 
@@ -226,9 +228,10 @@ def ausschlussGrundVorliegt (aufnahmehindernisHervorgekommen : Bool) (schwerwieg
 /-! ## Kommandantenwahl (§§ 57, 59, 65) -/
 
 /-- § 57 Abs 3: Die Wahl darf durchgeführt werden, wenn mehr als die Hälfte anwesend ist, nach einer halben Stunde auch
-bei mindestens einem Drittel; sonst neu auszuschreiben. -/
-def wahlDurchfuehrbar (wahlberechtigte anwesende : Nat) (nachHalberStunde : Bool) : Bool :=
-  decide (wahlberechtigte < 2 * anwesende) || (nachHalberStunde && decide (wahlberechtigte ≤ 3 * anwesende))
+bei mindestens einem Drittel; sonst neu auszuschreiben. Mehr Anwesende als Wahlberechtigte: `none`. -/
+def wahlDurchfuehrbar (wahlberechtigte anwesende : Nat) (nachHalberStunde : Bool) : Option Bool :=
+  if wahlberechtigte < anwesende then none
+  else some (decide (wahlberechtigte < 2 * anwesende) || (nachHalberStunde && decide (wahlberechtigte ≤ 3 * anwesende)))
 
 /-- § 59 Abs 1 Satz 1: im ersten Wahlgang gewählt ist, wer mehr als die Hälfte der Stimmen der anwesenden
 Wahlberechtigten erhält. -/
@@ -247,9 +250,11 @@ def waehlbarKommandant (aktiv : Bool) (alter mitgliedsjahre : Nat) (lehrgaenge a
     !ausgeschlossen && !folgeausbildungFehlt)) (waehlbarAlter alter))
 
 /-- § 65 Abs 1: Misstrauensvotum mit zwei Dritteln der abgegebenen Stimmen bei mindestens der Hälfte der
-Stimmberechtigten. -/
-def misstrauenAusgesprochen (stimmberechtigte anwesende ja abgegeben : Nat) : Bool :=
-  decide (stimmberechtigte ≤ 2 * anwesende) && decide (2 * abgegeben ≤ 3 * ja) && decide (0 < abgegeben)
+Stimmberechtigten. Unmögliche Zahlen (mehr Ja als abgegeben, mehr abgegeben als Anwesende, mehr Anwesende als
+Stimmberechtigte): `none`. -/
+def misstrauenAusgesprochen (stimmberechtigte anwesende ja abgegeben : Nat) : Option Bool :=
+  if abgegeben < ja || anwesende < abgegeben || stimmberechtigte < anwesende then none
+  else some (decide (stimmberechtigte ≤ 2 * anwesende) && decide (2 * abgegeben ≤ 3 * ja) && decide (0 < abgegeben))
 
 /-- § 65 Abs 1 letzter Satz: Einberufung, wenn mindestens ein Drittel der Wahlberechtigten dies verlangt. -/
 def einberufungVerlangt (wahlberechtigte verlangende : Nat) : Bool := decide (wahlberechtigte ≤ 3 * verlangende)
@@ -262,10 +267,11 @@ inductive Nachwahl where
   deriving DecidableEq, Repr
 
 /-- § 65 Abs 3 und 4: Art und Frist der Nachwahl nach dem Ausscheiden am `ausscheiden`, wenn der Wahlabschnitt am
-`abschnittsende` endet. -/
-def nachwahl (ausscheiden abschnittsende : Datum) : Nachwahl :=
-  if Datum.le abschnittsende (Datum.plusJahre ausscheiden 1) then .vereinfachtBinnenWochen 4
-  else .ordentlichBinnenWochen 8
+`abschnittsende` endet. Vor dem 1. Jänner 2022 (§ 75 Abs 2) und bei einem Abschnittsende vor dem Ausscheiden `none`. -/
+def nachwahl (ausscheiden abschnittsende : Datum) : Option Nachwahl :=
+  if Datum.lt ausscheiden giltAbWahlen || Datum.lt abschnittsende ausscheiden then none
+  else if Datum.le abschnittsende (Datum.plusJahre ausscheiden 1) then some (.vereinfachtBinnenWochen 4)
+  else some (.ordentlichBinnenWochen 8)
 
 /-! ## Sätze -/
 
@@ -277,7 +283,7 @@ theorem ausschluss_fuenf_jahre :
     schliesstAus ⟨true, 18, 0, false, false, false, none⟩ ⟨2040, 1, 1⟩ = true := by decide
 
 /-- Grenze „mehr als einjährig“ und bedingte Nachsicht. -/
-theorem ausschluss_grenzen :
+theorem ausschluss_grenzen_ktn :
     schliesstAus ⟨true, 12, 0, false, false, false, none⟩ ⟨2026, 1, 1⟩ = false ∧
     schliesstAus ⟨true, 12, 1, false, false, false, none⟩ ⟨2026, 1, 1⟩ = true ∧
     schliesstAus ⟨false, 36, 0, false, false, false, none⟩ ⟨2026, 1, 1⟩ = false ∧
@@ -288,7 +294,7 @@ theorem ausschluss_grenzen :
 private def muster : Bewerber := ⟨30, .ja, true, true, false, true, .ja, [], false⟩
 
 /-- Die Voraussetzungen der Aufnahme: jede fehlende schließt aus, die offene Altersgrenze 60 bleibt `offen`. -/
-theorem aufnahme_beispiele :
+theorem aufnahme_beispiele_ktn :
     aufnahme muster 5 ⟨2026, 1, 1⟩ = some .ja ∧
     aufnahme { muster with alter := 17 } 5 ⟨2026, 1, 1⟩ = some .nein ∧
     aufnahme { muster with alter := 17, zustimmungVertreter := true } 5 ⟨2026, 1, 1⟩ = some .ja ∧
@@ -335,19 +341,21 @@ example : ausschlussPflicht true = true ∧ ausschlussPflicht false = false := b
 
 /-- **Ein Drittel genügt nach der halben Stunde:** bei 30 Wahlberechtigten 10, davor mindestens 16. -/
 theorem wahlversammlung_drittel :
-    wahlDurchfuehrbar 30 16 false = true ∧ wahlDurchfuehrbar 30 15 false = false ∧
-    wahlDurchfuehrbar 30 10 true = true ∧ wahlDurchfuehrbar 30 9 true = false := by decide
+    wahlDurchfuehrbar 30 16 false = some true ∧ wahlDurchfuehrbar 30 15 false = some false ∧
+    wahlDurchfuehrbar 30 10 true = some true ∧ wahlDurchfuehrbar 30 9 true = some false ∧
+    wahlDurchfuehrbar 30 30 false = some true ∧ wahlDurchfuehrbar 30 31 false = none := by decide
 
 /-- Ohne halbe Stunde genügt genau die Hälfte nicht (mehr als die Hälfte). -/
-theorem haelfte_genuegt_nicht (n : Nat) : wahlDurchfuehrbar (2 * n) n false = false := by
+theorem haelfte_genuegt_nicht_ktn (n : Nat) : wahlDurchfuehrbar (2 * n) n false = some false := by
   unfold wahlDurchfuehrbar
-  simp
+  have h : ¬ 2 * n < n := by omega
+  simp [h]
 
-example : wahlDurchfuehrbar (2 * 7) 7 false = false := by decide
+example : wahlDurchfuehrbar (2 * 7) 7 false = some false := by decide
 
 example : gewaehltErsterGang 11 20 = true ∧ gewaehltErsterGang 10 20 = false := by decide
 
-theorem kommandant_grenzen :
+theorem kommandant_grenzen_ktn :
     waehlbarKommandant true 40 3 true false false false ⟨2027, 1, 1⟩ = some .ja ∧
     waehlbarKommandant true 40 2 true false false false ⟨2027, 1, 1⟩ = some .nein ∧
     waehlbarKommandant true 40 0 true false true false ⟨2027, 1, 1⟩ = some .ja ∧
@@ -358,13 +366,16 @@ theorem kommandant_grenzen :
     waehlbarKommandant true 40 5 true false false false ⟨2021, 12, 31⟩ = none := by decide
 
 theorem misstrauen_grenzen :
-    misstrauenAusgesprochen 30 15 10 15 = true ∧ misstrauenAusgesprochen 30 14 14 14 = false ∧
-    misstrauenAusgesprochen 30 15 9 15 = false ∧ einberufungVerlangt 30 10 = true ∧ einberufungVerlangt 30 9 = false := by
+    misstrauenAusgesprochen 30 15 10 15 = some true ∧ misstrauenAusgesprochen 30 14 14 14 = some false ∧
+    misstrauenAusgesprochen 30 15 9 15 = some false ∧ misstrauenAusgesprochen 30 15 16 15 = none ∧
+    misstrauenAusgesprochen 30 15 10 16 = none ∧ misstrauenAusgesprochen 30 31 20 30 = none ∧ einberufungVerlangt 30 10 = true ∧ einberufungVerlangt 30 9 = false := by
   decide
 
 theorem nachwahl_grenzen :
-    nachwahl ⟨2026, 5, 1⟩ ⟨2027, 5, 1⟩ = .vereinfachtBinnenWochen 4 ∧
-    nachwahl ⟨2026, 5, 1⟩ ⟨2027, 5, 2⟩ = .ordentlichBinnenWochen 8 := by decide
+    nachwahl ⟨2026, 5, 1⟩ ⟨2027, 5, 1⟩ = some (.vereinfachtBinnenWochen 4) ∧
+    nachwahl ⟨2026, 5, 1⟩ ⟨2027, 5, 2⟩ = some (.ordentlichBinnenWochen 8) ∧
+    nachwahl ⟨2022, 1, 1⟩ ⟨2022, 1, 1⟩ = some (.vereinfachtBinnenWochen 4) ∧
+    nachwahl ⟨2021, 12, 31⟩ ⟨2027, 5, 2⟩ = none ∧ nachwahl ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩ = none := by decide
 
 /-- Ohne Aufnahmehindernis und ohne schwerwiegenden Grund kein Ausschluss. -/
 theorem ausschluss_nur_mit_grund :

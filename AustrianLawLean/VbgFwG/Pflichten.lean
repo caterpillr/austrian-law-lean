@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Feuerpolizeiordnung (LGBl. Nr. 16/1949; Gesetzesnummer 20000264), Gesamtfassung abgerufen am
-25. Dezember 2026. Dokumente: § 32 `LVB40003643`, § 35 `LVB40003645`, § 48 `LVB40042747`, § 58 `LVB40042750`,
+25. Dezember 2026. Dokumente: § 22 `LVB40003611`, § 32 `LVB40003643`, § 35 `LVB40003645`, § 48 `LVB40042747`, § 58 `LVB40042750`,
 § 59 `LVB40042751`.
 
 ## Geltungsbeginn

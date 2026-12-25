@@ -72,7 +72,7 @@ Vorschlag: beide Enden mit `Ende`/`rechtzeitig…`; die Unterbrechung auf die je
 
 `OoeFwG.Mitglieder.anfechtungBis`, `neugruendungsWahlBis`; `OoeFwG.Pflichten.verdienstAntragBis`. An allen drei Enden hängt
 eine Handlung (Anfechtung, Wahl, Antrag). Sie werden ohne Kalender gerechnet, was AGENTS.md („Fristen nie von Hand rechnen“)
-ausschließt. Die Beispiele in `fristen_beispiele` legen als letzten Tag fest: `anfechtungBis ⟨2028,4,1⟩` = 13. Mai 2028
+ausschließt. Die Beispiele in `fristen_beispiele_ooe` legen als letzten Tag fest: `anfechtungBis ⟨2028,4,1⟩` = 13. Mai 2028
 (Samstag), `neugruendungsWahlBis ⟨2026,11,30⟩` = 28. Februar 2027 (Sonntag). Eine Anfechtung am Montag, 15. Mai 2028, gilt
 danach als verspätet, obwohl das nach § 33 Abs 2 AVG nicht feststeht.
 
@@ -217,12 +217,12 @@ VfGH 0 Treffer (unter den vier LVwG-Treffern ist einer aus Niederösterreich).
 | 1.5 | `ersatzwahlRechtzeitig` rechnet beide Enden mit Verschiebung und lässt die Durchführungsfrist mit 1. Juli 2020 neu beginnen; Funktionsenden vor dem 14. Februar 2020 mit Frist in der Unterbrechung: `none`. Das Beispiel des Berichts (17. April 2027, Samstag) ergibt nach beiden Regeln `ja`, nicht `offen`. |
 | 1.6 | `anfechtungRechtzeitig`, `neugruendungsWahlRechtzeitig` und `verdienstAntragRechtzeitig` mit Kalender statt rechnerischer Endtage. |
 | 2.1 | Im RIS-Text bestätigt; die Lesart und die Unstimmigkeit stehen im Kopf von `OoeFwG.Mitglieder`. Eine Seite unter `site/fehler` und ein Issue sind nicht Teil dieses Pakets. |
-| 2.2 | Als Wortlautfrage im Kopf; `ersatzwahl_grenzen` zeigt beide Antworten für dieselbe Ausschreibung. |
+| 2.2 | Als Wortlautfrage im Kopf; `ersatzwahl_grenzen_noe` zeigt beide Antworten für dieselbe Ausschreibung. |
 | 2.3 | `wahljahr` ergänzt; außerhalb der Wahljahre `none`. |
 | 2.4 | Unterabschnittskommandant nach Wiederwahl außerhalb der fünf Jahre: `offen`; Lesart im Kopf. |
 | 2.5 | `Einsatzlage.waldbrand` und ein Parameter bei den Sonderlöschmitteln: `none`; Paragraphenbezeichnungen berichtigt. |
 | 2.6 | `heranziehbar` prüft die Altersgrenze selbst: mit 60 `nein`. |
-| 2.7 | Männer ab 18: `freiwilligMeldbar` ist `none`. |
+| 2.7 | Männer ab 18: `kreisZugehoerig` ist `none`. |
 | 2.8 | `gemeindeErsatz` hat die Eingabe `pflichtbereichsfremd`. |
 | 2.9 | `wahlRechtzeitig` gibt an freien Tagen `offen`. |
 | K3 1 | Doc-Kommentar von `ersatzSondermittel` erklärt das `nein` und die Lesart. |

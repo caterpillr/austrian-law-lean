@@ -156,8 +156,9 @@ def anfechtungsbefugt (wahlwerber behauptetPassivVerletzt : Bool) : Bool := wahl
 def beschwerdeForm (schriftlich begruendeterAntrag : Bool) : Bool := schriftlich && begruendeterAntrag
 
 /-- § 66 Abs 2 mit §§ 32, 33 AVG: letzter Tag der zwei Wochen. Vor dem 5. April 2016 `none`.
-Berührt die Frist die Zeit vom 22. März bis 30. April 2020 (Fristenunterbrechung nach dem COVID-19-VwBG, nicht
-modelliert), `none`. -/
+Berührt die Frist die Zeit vom 22. März bis 30. April 2020, in der das COVID-19-VwBG Fristen für verfahrenseinleitende
+Anträge hemmt („nicht eingerechnet“, § 2) und Fristen in anhängigen Verfahren unterbricht (§ 1), und ist nicht geklärt,
+was hier gilt: `none`. -/
 def anfechtungsfristEnde (bekanntgabe : Datum) : Option Datum :=
   if Datum.lt bekanntgabe giltAbAnfechtung then none
   else if Datum.le bekanntgabe ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (fristendeAvg33 (Datum.plusTage bekanntgabe 14)) then none
