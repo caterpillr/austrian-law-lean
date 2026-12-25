@@ -66,15 +66,21 @@ Rechtsprechungssatz in dieser Datei.
   Mahnung und Frist im Wortlaut der Z 1, die Z 2 bis 6 verlangen sie nicht.
 * **Die Vorwohnung eines Mieters führt erst nach schriftlicher Androhung und sechs Monaten zur Kündigung** (`vorwohnung_miete_ohne_androhung`),
   beim Eigentümer genügt das Versäumen der sechs Monate ab Bezug.
-* **Für alte Förderungen sind die Zinsen neu, die Gründe alt** (`altfoerderung_kein_grund_aus_diesem_gesetz`, `altfoerderung_zinsen`).
+* **Für alte Förderungen sind die Zinsen neu, die Gründe alt** (`altfoerderung_kein_grund_aus_diesem_gesetz`, `zinsen_nach_kuendigung_ohne_abstand`).
 * **Vor der Zuzählung darf, aber muss das Land nicht widerrufen** (`widerruf_ist_befugnis`).
+
+## Lesarten
+
+* **Zuschüsse und Absehen** (§ 13 Abs 7 gegen § 14 Abs 4): `zuschussEinzustellen` gibt bei gefährdeten Interessen `offen`.
+* **Verspätete Aufgabe der Vorwohnung beim Eigentümer:** Ob der Grund des § 13 Abs 3 Z 3 durch eine Aufgabe nach Fristablauf wegfällt, sagt
+  der Text nicht: `offen`.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20000948/p13/abs4: Teilbetrag je Wohnung nach dem „zur Anwendung gelangenden Aufteilschlüssel“, der nicht in dieser
   Bestimmung steht.
-* @nicht-modelliert 20000948/p13/abs7: Sinngemäße Anwendung auf Zuschüsse und Förderungsbeiträge (Zuschüsse: § 14 Abs 4 ist modelliert;
-  Förderungsbeiträge des § 15 nicht).
+* @nicht-modelliert 20000948/p13/abs7: Sinngemäße Anwendung auf Förderungsbeiträge (§ 15); für Zuschüsse ist nur das Zusammentreffen mit § 14
+  Abs 4 berücksichtigt.
 * @nicht-modelliert 20000948/p14/abs2: sinngemäße Anwendung des § 12 auf rückzahlbare Zuschüsse, Sicherstellung.
 * @nicht-modelliert 20000948/p14/abs3: Änderungsklausel in der Zusicherung.
 * Die Ausnahme zu § 13 Abs 3 Z 3 (Zustimmung des Landes, berufliches Benötigen, Verwandte in gerader Linie, § 2 Z 12 lit d) geht als eine
@@ -85,7 +91,7 @@ Rechtsprechungssatz in dieser Datei.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 14 Abs 4, 47 Abs 5 und 8, 55 Abs 4 Stmk WFG 1993 | `kuendigung`, `auflagen_ohne_mahnung`, `altfoerderung_zinsen`
+-- Modultabelle: §§ 13, 14 Abs 4, 47 Abs 5 und 8, 55 Abs 4 Stmk WFG 1993 | `kuendigung`, `auflagen_ohne_mahnung`, `zinsen_nach_kuendigung_ohne_abstand`
 
 namespace AustrianLawLean.StmkWFG.Kuendigung
 
@@ -153,7 +159,9 @@ def tatbestand (k : Fristkalender) (heute : Datum) : Grund → Folge
         | none => .keinGrund
         | some a => ausWertung (Wertung.und entgegen
             (Wertung.und (Wertung.nicht (Wertung.oder (innerhalb k a aufgegeben) (innerhalb k a gekuendigt))) (abgelaufen k a heute)))
-      else ausWertung (Wertung.und entgegen (Wertung.ofBool ((aufgegeben.map (fun d => Datum.lt heute d)).getD true)))
+      else match aufgegeben.filter (fun d => !Datum.lt heute d) with
+        | none => ausWertung entgegen
+        | some d => ausWertung (Wertung.und entgegen (Wertung.und (Wertung.nicht (innerhalb k bezug (some d))) .offen))
   | .eigentumsantrag vAm antrag =>
       ausWertung (Wertung.und (Wertung.nicht (innerhalb k vAm antrag)) (abgelaufen k vAm heute))
   | .nichtBezogen ab bezogen erstreckt =>
@@ -194,15 +202,26 @@ def kuendigung (k : Fristkalender) (recht : Recht) (stichtag : Datum) (g : Grund
 /-- § 13 Abs 1 und 3: Die Kündigungsfrist des Vertrags beträgt mindestens sechs Monate. -/
 def kuendigungsfristZulaessig (monate : Nat) : Bool := decide (6 ≤ monate)
 
+/-- Ergebnis zur Verzinsung nach einer Kündigung. -/
+inductive Zinsfolge where
+  /-- Der Satz des § 13 Abs 5 in Basispunkten je Jahr. -/
+  | satz (bp : Int)
+  /-- Das Land nimmt ganz oder teilweise Abstand; welcher Satz dann gilt, sagt das Gesetz nicht. -/
+  | abstandGenommen
+  /-- Ob Abstand genommen wird, steht nicht fest. -/
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 13 Abs 5: Verzinsung in Basispunkten je Jahr ab dem Eintritt des Kündigungsgrundes: Basiszinssatz plus 500, außer das Land nimmt im
     begründeten Ausnahmefall Abstand (dann nennt das Gesetz keinen Satz). § 55 Abs 4 ordnet dies auch für die früheren Förderungen an.
     `none` vor dem 1. Jänner 1999.
     @key p13/abs5 -/
-def zinsenNachKuendigungBp (stichtag : Datum) (basisBp : Int) (abstand : Wertung) : Option (Option Int) :=
+def zinsenNachKuendigungBp (stichtag : Datum) (basisBp : Int) (abstand : Wertung) : Option Zinsfolge :=
   if Datum.lt stichtag fassung13 then none
   else some (match abstand with
-    | .nein => some (basisBp + 500)
-    | _ => none)
+    | .nein => .satz (basisBp + 500)
+    | .ja => .abstandGenommen
+    | .offen => .offen)
 
 /-- § 13 Abs 6: Fälligstellung ohne Kündigung bei Konkurs oder Ausgleichsverfahren ist eine Befugnis, sofern schutzwürdige Interessen nicht
     gefährdet werden. `none`: nicht geregelt für frühere Förderungen oder vor 1999.
@@ -217,15 +236,20 @@ def faelligstellungBeiKonkurs (recht : Recht) (stichtag : Datum) (eroeffnet : Bo
     @key p14/abs1 -/
 def zuschussDauerZulaessig (jahre : Nat) : Bool := decide (5 ≤ jahre) && decide (jahre ≤ 25)
 
-/-- § 14 Abs 4: Liegt ein Kündigungsgrund nach § 13 Abs 1 oder 3 vor, sind die Zuschüsse einzustellen und zurückzuzahlen (auch wenn das Land
-    von der Kündigung nach Abs 2 absehen darf: der Grund liegt vor). `none` wie bei `kuendigung`.
+/-- § 14 Abs 4: Liegt ein Kündigungsgrund nach § 13 Abs 1 oder 3 vor, sind die Zuschüsse einzustellen und zurückzuzahlen. § 13 Abs 7 lässt
+    Abs 1 bis 6 für Zuschüsse sinngemäß gelten, also auch das Absehen nach Abs 2 (nur Z 1): Bei gefährdeten Interessen stehen die Lesarten
+    „einzustellen“ (§ 14 Abs 4) und „Absehen möglich“ nebeneinander, das Modell gibt `offen`. `none` wie bei `kuendigung`.
     @key p14/abs4 -/
-def zuschussEinzustellen (k : Fristkalender) (recht : Recht) (stichtag : Datum) (g : Grund) : Option Wertung :=
+def zuschussEinzustellen (k : Fristkalender) (recht : Recht) (stichtag : Datum) (g : Grund) (interessenGefaehrdet : Wertung) :
+    Option Wertung :=
   if Datum.lt stichtag fassung13 then none
   else match recht with
   | .frueher => none
   | .dieses => some (match tatbestand k stichtag g with
-      | .kuendigen => .ja
+      | .kuendigen =>
+          match g with
+          | .zahlung .. => (match interessenGefaehrdet with | .nein => .ja | _ => .offen)
+          | _ => .ja
       | .offen => .offen
       | _ => .nein)
 
@@ -268,13 +292,17 @@ theorem altfoerderung_kein_grund_aus_diesem_gesetz (k : Fristkalender) (s : Datu
 
 example : kuendigung kalender2026 .frueher ⟨2026, 3, 2⟩ .auflagen .nein = some .altesRecht := by decide
 
-/-- § 13 Abs 5 gilt auch für die früheren Förderungen: Die Funktion nimmt das Recht der Förderung gar nicht. Beispiel: Basiszinssatz 1,53 %
-    ergibt 6,53 %. -/
-theorem altfoerderung_zinsen : zinsenNachKuendigungBp ⟨2026, 3, 2⟩ 153 .nein = some (some 653) := by decide
+/-- Ohne Abstandnahme ist es der Basiszinssatz plus 500 Basispunkte. Die Funktion nimmt das Recht der Förderung nicht: § 55 Abs 4 ordnet § 13
+    Abs 5 auch für die früheren Förderungen an. -/
+theorem zinsen_nach_kuendigung_ohne_abstand (s : Datum) (b : Int) (h : Datum.lt s fassung13 = false) :
+    zinsenNachKuendigungBp s b .nein = some (.satz (b + 500)) := by
+  simp [zinsenNachKuendigungBp, h]
 
-/-- Ein negativer Basiszinssatz senkt den Zinssatz entsprechend. -/
-example : zinsenNachKuendigungBp ⟨2026, 3, 2⟩ (-62) .nein = some (some 438) := by decide
-example : zinsenNachKuendigungBp ⟨2026, 3, 2⟩ 153 .ja = some none := by decide
+/-- Basiszinssatz 1,53 % ergibt 6,53 %; ein negativer Basiszinssatz senkt den Satz entsprechend. -/
+example : zinsenNachKuendigungBp ⟨2026, 3, 2⟩ 153 .nein = some (.satz 653) := by decide
+example : zinsenNachKuendigungBp ⟨2026, 3, 2⟩ (-62) .nein = some (.satz 438) := by decide
+example : zinsenNachKuendigungBp ⟨2026, 3, 2⟩ 153 .ja = some .abstandGenommen := by decide
+example : zinsenNachKuendigungBp ⟨2026, 3, 2⟩ 153 .offen = some .offen := by decide
 example : zinsenNachKuendigungBp ⟨1998, 1, 1⟩ 153 .nein = none := by decide
 
 /-- Eine Mietwohnung: ohne schriftliche Androhung kein Grund, auch wenn die sechs Monate ab Bezug lange vorbei sind. -/
@@ -288,6 +316,11 @@ example : kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ (.vorwohnung false �
     = some (.folge .kuendigen) := by decide
 example : kuendigung kalender2026 .dieses ⟨2025, 9, 1⟩ (.vorwohnung false ⟨2025, 3, 1⟩ .nein none none none) .nein
     = some (.folge .keinGrund) := by decide
+/-- Aufgabe in der Frist: kein Grund. Aufgabe erst nach der Frist: ob der Grund damit wegfällt, sagt der Text nicht (`offen`). -/
+example : kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ (.vorwohnung false ⟨2025, 3, 1⟩ .nein none (some ⟨2025, 9, 1⟩) none) .nein
+    = some (.folge .keinGrund) := by decide
+example : kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ (.vorwohnung false ⟨2025, 3, 1⟩ .nein none (some ⟨2026, 3, 1⟩) none) .nein
+    = some (.folge .offen) := by decide
 
 /-- Leerstand: Krankheit und vorübergehende Abwesenheit entschuldigen, ohne „vorübergehend“ nicht. -/
 example : kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ (.leerstand true false .nein .ja .nein) .nein = some (.folge .keinGrund) := by decide
@@ -314,13 +347,15 @@ example : kuendigungsfristZulaessig 6 = true ∧ kuendigungsfristZulaessig 5 = f
 example : zuschussDauerZulaessig 5 = true ∧ zuschussDauerZulaessig 25 = true ∧ zuschussDauerZulaessig 4 = false
     ∧ zuschussDauerZulaessig 26 = false := by decide
 
-/-- Der Zuschuss wird auch dann eingestellt, wenn das Land von der Kündigung absehen dürfte: Der Grund liegt vor. -/
-theorem zuschuss_trotz_absehen :
+/-- Bei gefährdeten Interessen darf von der Kündigung abgesehen werden; ob die Zuschüsse trotzdem einzustellen sind, bleibt offen. -/
+theorem zuschuss_bei_gefaehrdeten_interessen_offen :
     kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ (.zahlung true true true .nein) .ja = some (.folge .absehenMoeglich)
-    ∧ zuschussEinzustellen kalender2026 .dieses ⟨2026, 3, 2⟩ (.zahlung true true true .nein) = some .ja := by decide
+    ∧ zuschussEinzustellen kalender2026 .dieses ⟨2026, 3, 2⟩ (.zahlung true true true .nein) .ja = some .offen
+    ∧ zuschussEinzustellen kalender2026 .dieses ⟨2026, 3, 2⟩ (.zahlung true true true .nein) .nein = some .ja := by decide
 
-example : zuschussEinzustellen kalender2026 .dieses ⟨2026, 3, 2⟩ (.umbau true) = some .nein := by decide
-example : zuschussEinzustellen kalender2026 .frueher ⟨2026, 3, 2⟩ .mietzins = none := by decide
+example : zuschussEinzustellen kalender2026 .dieses ⟨2026, 3, 2⟩ .auflagen .ja = some .ja := by decide
+example : zuschussEinzustellen kalender2026 .dieses ⟨2026, 3, 2⟩ (.umbau true) .nein = some .nein := by decide
+example : zuschussEinzustellen kalender2026 .frueher ⟨2026, 3, 2⟩ .mietzins .nein = none := by decide
 example : faelligstellungBeiKonkurs .dieses ⟨2026, 3, 2⟩ true .nein = some .ja := by decide
 example : faelligstellungBeiKonkurs .dieses ⟨2026, 3, 2⟩ true .ja = some .nein := by decide
 example : faelligstellungBeiKonkurs .dieses ⟨2026, 3, 2⟩ false .nein = some .nein := by decide

@@ -63,6 +63,11 @@ Wohnbauförderungsgesetz Kündigung‘ bei `Justiz` und `Vwgh`: keine Treffer. E
 * **Die jederzeitige vorzeitige Tilgung endet während der Kündigungsfrist** (`tilgung_gesperrt_in_kuendigungsfrist`): § 17 Abs 5 gegen § 6 Abs 6.
 * **Der Widerruf vor der Zuzählung ist hier eine Pflicht** (`widerruf_ist_pflicht`); in der Steiermark eine Befugnis.
 
+## Lesarten
+
+* **Noch nicht voll zugezählte ältere Darlehen** (§ 24 Abs 1 Satz 2 und Abs 5 gegen Abs 4): Das Modell gibt dafür keine Antwort (`anwendbar`);
+  sie bleiben bei den bisherigen Bestimmungen, die nicht modelliert sind.
+
 ## Nicht modelliert
 
 * @nicht-modelliert 20001187/p6/abs7: Verweis auf Richtlinien, Darlehensvertrag und Zusicherung.
@@ -109,6 +114,14 @@ def neuesRechtAnwendbar : Recht → Option Bool
   | .wohnhaussanierungsgesetz => some true
   | .bgldWfg2005 => some true
   | .wfg1954 => none
+
+/-- § 24 Abs 1 Satz 2, Abs 4 und 5: Gelten Kündigung, Fälligstellung und Tilgung dieses Gesetzes? Zusicherungen nach diesem Gesetz immer;
+    ältere nur, wenn das Darlehen zur Gänze zugezählt ist (`vollZugezaehlt`), denn noch nicht zur Gänze zugezählte Darlehen sind nach den
+    bisherigen Bestimmungen weiter zu bearbeiten (**Lesart** zum Verhältnis von Abs 4 und 5; die alten Gesetze sind nicht modelliert).
+    @key p24/abs1
+    @key p24/abs5 -/
+def anwendbar (recht : Recht) (vollZugezaehlt : Bool) : Bool :=
+  recht = .bgldWfg2018 || ((neuesRechtAnwendbar recht).isSome && vollZugezaehlt)
 
 /-- Die dreizehn Gründe des § 6 Abs 2, je mit den Tatsachen des Wortlauts. -/
 inductive Grund where
@@ -166,11 +179,11 @@ def tatbestand (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (heute :
           ausWertung (Wertung.und gesetzlich (Wertung.ofBool (Datum.lt bis heute && (bezogen.map (fun b => Datum.lt bis b)).getD true)))
 
 /-- § 6 Abs 2: Ist zu kündigen? `mahnungUndFristAbgelaufen`: schriftlich gemahnt, angemessene Frist gewährt und erfolglos verstrichen. `none` vor
-    dem 1. September 2018 oder wenn das Recht der Zusicherung nicht erfasst ist.
+    dem 1. September 2018 oder wenn das Recht dieses Gesetzes nicht anwendbar ist (`anwendbar`).
     @key p6/abs2 -/
 def kuendigung (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (recht : Recht) (stichtag : Datum)
-    (mahnungUndFristAbgelaufen : Bool) (g : Grund) : Option Folge :=
-  if Datum.lt stichtag fassung || (neuesRechtAnwendbar recht).isNone then none
+    (vollZugezaehlt mahnungUndFristAbgelaufen : Bool) (g : Grund) : Option Folge :=
+  if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none
   else if !mahnungUndFristAbgelaufen then some .keinGrund
   else some (tatbestand k stichtag g)
 
@@ -180,26 +193,27 @@ def kuendigungsfristZulaessig (monate : Nat) : Bool := decide (6 ≤ monate)
 /-- § 24 Abs 4 letzter Satz: Die Überschreitung der Wohnnutzfläche von 150 m² im Eigenheimbereich ist für die Zusicherungen des Abs 4 kein
     Kündigungsgrund. `some false`: kein Grund.
     @key p24/abs4 -/
-def nutzflaecheIstGrund (recht : Recht) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag fassung || recht = .bgldWfg2018 || (neuesRechtAnwendbar recht).isNone then none else some false
+def nutzflaecheIstGrund (recht : Recht) (stichtag : Datum) (vollZugezaehlt : Bool) : Option Bool :=
+  if Datum.lt stichtag fassung || recht = .bgldWfg2018 || !anwendbar recht vollZugezaehlt then none else some false
 
-/-- § 6 Abs 1: Vor der Zuzählung ist die Zusicherung zu widerrufen, wenn die Bedingungen nicht erfüllt sind.
+/-- § 6 Abs 1: Vor der Zuzählung ist die Zusicherung zu widerrufen, wenn die Bedingungen nicht erfüllt sind. Für ältere Zusicherungen nennt § 24
+    Abs 4 den Widerruf nicht: dort `none`.
     @key p6/abs1 -/
-def widerrufPflicht (stichtag : Datum) (vorZuzaehlung bedingungenErfuellt : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung then none else some (vorZuzaehlung && !bedingungenErfuellt)
+def widerrufPflicht (recht : Recht) (stichtag : Datum) (vorZuzaehlung bedingungenErfuellt : Bool) : Option Bool :=
+  if Datum.lt stichtag fassung || recht != .bgldWfg2018 then none else some (vorZuzaehlung && !bedingungenErfuellt)
 
 /-- § 6 Abs 3: Sofortige Fälligstellung ohne Kündigung ist eine Befugnis. `interessenGefaehrdet` zählt nur für die Insolvenzfälle (Lesart).
     @key p6/abs3 -/
-def faelligstellungMoeglich (recht : Recht) (stichtag : Datum) (zwangsmassnahmeBewilligt insolvenzOderZahlungseinstellung : Bool)
-    (interessenGefaehrdet : Wertung) : Option Wertung :=
-  if Datum.lt stichtag fassung || (neuesRechtAnwendbar recht).isNone then none
+def faelligstellungMoeglich (recht : Recht) (stichtag : Datum)
+    (vollZugezaehlt zwangsmassnahmeBewilligt insolvenzOderZahlungseinstellung : Bool) (interessenGefaehrdet : Wertung) : Option Wertung :=
+  if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none
   else some (Wertung.oder (Wertung.ofBool zwangsmassnahmeBewilligt)
     (Wertung.und (Wertung.ofBool insolvenzOderZahlungseinstellung) (Wertung.nicht interessenGefaehrdet)))
 
 /-- § 6 Abs 4: Bei unrichtigen Angaben oder Erschleichen ist sofort fällig zu stellen und zurückzufordern.
     @key p6/abs4 -/
-def sofortFaelligWegenErschleichens (recht : Recht) (stichtag : Datum) (erschlichen : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung || (neuesRechtAnwendbar recht).isNone then none else some erschlichen
+def sofortFaelligWegenErschleichens (recht : Recht) (stichtag : Datum) (vollZugezaehlt erschlichen : Bool) : Option Bool :=
+  if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none else some erschlichen
 
 /-- § 6 Abs 5: Eine Verfügung unter Lebenden über den Anspruch aus der Zusicherung oder auf Wohnbeihilfe ist nicht möglich. `vonTodesWegen`
     regelt der Text nicht (`none`).
@@ -210,20 +224,21 @@ def verfuegungMoeglich (stichtag : Datum) (unterLebenden : Bool) : Option Bool :
 /-- § 17 Abs 5 Satz 1 und § 6 Abs 6: Vorzeitige Tilgung ist jederzeit möglich, nur nicht innerhalb der Kündigungsfrist.
     @key p6/abs6
     @key p17/abs5 -/
-def vorzeitigeTilgungMoeglich (recht : Recht) (stichtag : Datum) (inKuendigungsfrist : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung || (neuesRechtAnwendbar recht).isNone then none else some (!inKuendigungsfrist)
+def vorzeitigeTilgungMoeglich (recht : Recht) (stichtag : Datum) (vollZugezaehlt inKuendigungsfrist : Bool) : Option Bool :=
+  if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none else some (!inKuendigungsfrist)
 
 /-- § 17 Abs 5 Satz 2 und Abs 6: Ein Nachlass bei vorzeitiger Tilgung kann nur für die Förderungen der genannten früheren Gesetze bewilligt werden,
     höchstens 50 % des aushaftenden Betrags; ausgeschlossen bei Zinsenzuschüssen zu einem Fremddarlehen nach § 21 des Gesetzes 2005 oder § 22 des
-    Gesetzes 1991. `none` vor dem 1. September 2018.
+    Gesetzes 1991. Während der Kündigungsfrist ist keine vorzeitige Tilgung und damit kein Nachlass möglich (§ 6 Abs 6). `none` vor dem
+    1. September 2018 oder bei einem älteren, noch nicht zur Gänze zugezählten Darlehen.
     @key p17/abs5
     @key p17/abs6 -/
-def nachlassZulaessig (recht : Recht) (stichtag : Datum) (zinsenzuschussFremddarlehen : Bool) (aushaftendCent nachlassCent : Nat) :
-    Option Bool :=
-  if Datum.lt stichtag fassung then none
+def nachlassZulaessig (recht : Recht) (stichtag : Datum) (vollZugezaehlt inKuendigungsfrist zinsenzuschussFremddarlehen : Bool)
+    (aushaftendCent nachlassCent : Nat) : Option Bool :=
+  if Datum.lt stichtag fassung || (recht != .bgldWfg2018 && !vollZugezaehlt) then none
   else some (match recht with
     | .bgldWfg2018 => false
-    | _ => !zinsenzuschussFremddarlehen && decide (2 * nachlassCent ≤ aushaftendCent))
+    | _ => !inKuendigungsfrist && !zinsenzuschussFremddarlehen && decide (2 * nachlassCent ≤ aushaftendCent))
 
 /-- § 19 Abs 1 und 2: Fremddarlehen, zu dem Zinsenzuschüsse gewährt werden können. `laufzeitMonate`: höchstens 32,5 Jahre = 390 Monate.
     @key p19/abs1
@@ -232,6 +247,10 @@ def fremddarlehenFoerderbar (stichtag : Datum) (wohnungen : Nat) (euroHypothekar
     (uebrigeBedingungenErfuellt : Bool) : Option Bool :=
   if Datum.lt stichtag fassung then none
   else some (decide (2 < wohnungen) && euroHypothekarOderBauspar && decide (laufzeitMonate ≤ 390) && uebrigeBedingungenErfuellt)
+
+/-- § 19 Abs 3 Satz 1: Das Fremddarlehen wird nur bis zur Höhe eines fiktiven Landesdarlehens durch Zinsenzuschüsse gefördert.
+    @key p19/abs3 -/
+def gefoerderterBetragCent (fremddarlehenCent fiktivesLandesdarlehenCent : Nat) : Nat := min fremddarlehenCent fiktivesLandesdarlehenCent
 
 /-- § 19 Abs 3 Satz 2: Höchstausmaß der Zinsenzuschüsse in Basispunkten: Zinssatz des Fremddarlehens weniger Zinssatz eines fiktiven
     Landesdarlehens (null, wenn er nicht höher ist).
@@ -273,71 +292,81 @@ def anteiligEinzustellen (stichtag : Datum) (leerSeitFreigabe nichtBeguenstigtSe
 
 /-- Ohne erfolglose schriftliche Mahnung mit Frist ist keiner der dreizehn Gründe ein Kündigungsgrund. -/
 theorem ohne_mahnung_kein_grund (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (s : Datum) (g : Grund)
-    (h : Datum.lt s fassung = false) : kuendigung k .bgldWfg2018 s false g = some .keinGrund := by
-  simp [kuendigung, h, neuesRechtAnwendbar]
+    (h : Datum.lt s fassung = false) (v : Bool) : kuendigung k .bgldWfg2018 s v false g = some .keinGrund := by
+  simp [kuendigung, h, anwendbar]
 
 /-- Für das WBFG 1954 ordnet § 24 Abs 4 nichts an. -/
-theorem altrecht_1954_ungeregelt (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (s : Datum) (m : Bool) (g : Grund) :
-    kuendigung k .wfg1954 s m g = none := by
-  simp [kuendigung, neuesRechtAnwendbar]
+theorem altrecht_1954_ungeregelt (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (s : Datum) (v m : Bool) (g : Grund) :
+    kuendigung k .wfg1954 s v m g = none := by
+  simp [kuendigung, anwendbar, neuesRechtAnwendbar]
+
+/-- Ein älteres, noch nicht zur Gänze zugezähltes Darlehen bleibt bei den bisherigen Bestimmungen: keine Antwort aus diesem Gesetz. -/
+theorem nicht_voll_zugezaehlt_altes_recht (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (r : Recht) (s : Datum) (m : Bool)
+    (g : Grund) (h : r ≠ .bgldWfg2018) : kuendigung k r s false m g = none := by
+  simp [kuendigung, anwendbar, h]
 
 /-- Die vorzeitige Tilgung geht sonst jederzeit, in der Kündigungsfrist nicht. -/
 theorem tilgung_gesperrt_in_kuendigungsfrist (s : Datum) (h : Datum.lt s fassung = false) :
-    vorzeitigeTilgungMoeglich .bgldWfg2018 s true = some false ∧ vorzeitigeTilgungMoeglich .bgldWfg2018 s false = some true := by
-  simp [vorzeitigeTilgungMoeglich, h, neuesRechtAnwendbar]
+    vorzeitigeTilgungMoeglich .bgldWfg2018 s true true = some false ∧ vorzeitigeTilgungMoeglich .bgldWfg2018 s true false = some true := by
+  simp [vorzeitigeTilgungMoeglich, h, anwendbar]
 
-theorem widerruf_ist_pflicht (s : Datum) (h : Datum.lt s fassung = false) : widerrufPflicht s true false = some true := by
+theorem widerruf_ist_pflicht (s : Datum) (h : Datum.lt s fassung = false) : widerrufPflicht .bgldWfg2018 s true false = some true := by
   simp [widerrufPflicht, h]
 
 open AustrianLawLean.Grundlagen.Fristende (kalender2026)
 
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true .auflagen = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2005 ⟨2026, 3, 2⟩ true .eigenheimVermietet = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2018, 8, 31⟩ true .auflagen = none := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2018, 9, 1⟩ true .auflagen = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ false .auflagen = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.zahlung true .nein .nein) = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.zahlung true .nein .ja) = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.zahlung true .ja .nein) = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.zahlung true .offen .nein) = some .offen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.leerstand true false .nein .ja) = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.leerstand true false .nein .nein) = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.weitergabe false false) = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.weitergabe false true) = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.weitergabe true false) = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.hauptwohnsitz true false) = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.hauptwohnsitz false false) = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.mehrereObjekte true 2) = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.mehrereObjekte true 1) = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.mehrereObjekte false 5) = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.umbau false) = some .kuendigen
-    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.umbau true) = some .keinGrund := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.eigentumsantrag ⟨2025, 3, 1⟩ (some ⟨2025, 9, 1⟩)) = some .keinGrund
-    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true (.eigentumsantrag ⟨2025, 3, 1⟩ none) = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 31⟩ true (.nichtBezogen ⟨2025, 3, 1⟩ none (some ⟨2026, 3, 31⟩))
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true .auflagen = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2005 ⟨2026, 3, 2⟩ true true .eigenheimVermietet = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2018, 8, 31⟩ true true .auflagen = none := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2018, 9, 1⟩ true true .auflagen = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true false .auflagen = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.zahlung true .nein .nein) = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.zahlung true .nein .ja) = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.zahlung true .ja .nein) = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.zahlung true .offen .nein) = some .offen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.leerstand true false .nein .ja) = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.leerstand true false .nein .nein) = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.weitergabe false false) = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.weitergabe false true) = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.weitergabe true false) = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.hauptwohnsitz true false) = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.hauptwohnsitz false false) = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.mehrereObjekte true 2) = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.mehrereObjekte true 1) = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.mehrereObjekte false 5) = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.umbau false) = some .kuendigen
+    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.umbau true) = some .keinGrund := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.eigentumsantrag ⟨2025, 3, 1⟩ (some ⟨2025, 9, 1⟩)) = some .keinGrund
+    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true (.eigentumsantrag ⟨2025, 3, 1⟩ none) = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 31⟩ true true (.nichtBezogen ⟨2025, 3, 1⟩ none (some ⟨2026, 3, 31⟩))
       = some .keinGrund
-    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 4, 1⟩ true (.nichtBezogen ⟨2025, 3, 1⟩ none (some ⟨2026, 3, 31⟩))
+    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 4, 1⟩ true true (.nichtBezogen ⟨2025, 3, 1⟩ none (some ⟨2026, 3, 31⟩))
       = some .kuendigen := by decide
-example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true .widmungDarlehen = some .kuendigen
-    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true .erhaltung = some .kuendigen
-    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true .unterlagen = some .kuendigen := by decide
+example : kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true .widmungDarlehen = some .kuendigen
+    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true .erhaltung = some .kuendigen
+    ∧ kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true true .unterlagen = some .kuendigen := by decide
 example : kuendigungsfristZulaessig 6 = true ∧ kuendigungsfristZulaessig 5 = false := by decide
-example : nutzflaecheIstGrund .wfg1984 ⟨2026, 3, 2⟩ = some false ∧ nutzflaecheIstGrund .bgldWfg2018 ⟨2026, 3, 2⟩ = none
-    ∧ nutzflaecheIstGrund .wfg1954 ⟨2026, 3, 2⟩ = none ∧ nutzflaecheIstGrund .wfg1984 ⟨2018, 8, 31⟩ = none := by decide
-example : faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false .ja = some .ja
-    ∧ faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ false true .ja = some .nein
-    ∧ faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ false true .nein = some .ja
-    ∧ faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ false true .offen = some .offen
-    ∧ faelligstellungMoeglich .wfg1954 ⟨2026, 3, 2⟩ true true .nein = none := by decide
-example : sofortFaelligWegenErschleichens .bgldWfg2018 ⟨2026, 3, 2⟩ true = some true
-    ∧ sofortFaelligWegenErschleichens .wfg1968 ⟨2026, 3, 2⟩ false = some false
-    ∧ sofortFaelligWegenErschleichens .wfg1954 ⟨2026, 3, 2⟩ true = none := by decide
+example : nutzflaecheIstGrund .wfg1984 ⟨2026, 3, 2⟩ true = some false ∧ nutzflaecheIstGrund .bgldWfg2018 ⟨2026, 3, 2⟩ true = none
+    ∧ nutzflaecheIstGrund .wfg1954 ⟨2026, 3, 2⟩ true = none ∧ nutzflaecheIstGrund .wfg1984 ⟨2018, 8, 31⟩ true = none := by decide
+example : faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true true false .ja = some .ja
+    ∧ faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false true .ja = some .nein
+    ∧ faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false true .nein = some .ja
+    ∧ faelligstellungMoeglich .bgldWfg2018 ⟨2026, 3, 2⟩ true false true .offen = some .offen
+    ∧ faelligstellungMoeglich .wfg1954 ⟨2026, 3, 2⟩ true true true .nein = none := by decide
+example : sofortFaelligWegenErschleichens .bgldWfg2018 ⟨2026, 3, 2⟩ true true = some true
+    ∧ sofortFaelligWegenErschleichens .wfg1968 ⟨2026, 3, 2⟩ true false = some false
+    ∧ sofortFaelligWegenErschleichens .wfg1954 ⟨2026, 3, 2⟩ true true = none := by decide
 example : verfuegungMoeglich ⟨2026, 3, 2⟩ true = some false ∧ verfuegungMoeglich ⟨2026, 3, 2⟩ false = none := by decide
-example : nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ false 1000000 500000 = some true
-    ∧ nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ false 1000000 500001 = some false
-    ∧ nachlassZulaessig .wfg1954 ⟨2026, 3, 2⟩ false 1000000 1 = some true
-    ∧ nachlassZulaessig .bgldWfg2005 ⟨2026, 3, 2⟩ true 1000000 1 = some false
-    ∧ nachlassZulaessig .bgldWfg2018 ⟨2026, 3, 2⟩ false 1000000 1 = some false := by decide
+example : nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true false false 1000000 500000 = some true
+    ∧ nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true false false 1000000 500001 = some false
+    ∧ nachlassZulaessig .wfg1954 ⟨2026, 3, 2⟩ true false false 1000000 1 = some true
+    ∧ nachlassZulaessig .bgldWfg2005 ⟨2026, 3, 2⟩ true false true 1000000 1 = some false
+    ∧ nachlassZulaessig .bgldWfg2018 ⟨2026, 3, 2⟩ true false false 1000000 1 = some false := by decide
+example : nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true true false 1000000 1 = some false
+    ∧ nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ false false false 1000000 1 = none := by decide
+example : widerrufPflicht .wfg1984 ⟨2026, 3, 2⟩ true false = none
+    ∧ kuendigung kalender2026 .bgldWfg2005 ⟨2026, 3, 2⟩ false true .auflagen = none := by decide
+example : gefoerderterBetragCent 200 150 = 150 ∧ gefoerderterBetragCent 100 150 = 100 := by decide
 example : fremddarlehenFoerderbar ⟨2026, 3, 2⟩ 3 true 390 true = some true
     ∧ fremddarlehenFoerderbar ⟨2026, 3, 2⟩ 2 true 390 true = some false
     ∧ fremddarlehenFoerderbar ⟨2026, 3, 2⟩ 3 true 391 true = some false

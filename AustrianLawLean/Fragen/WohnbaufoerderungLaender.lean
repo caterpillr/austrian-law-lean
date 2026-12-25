@@ -171,16 +171,17 @@ open AustrianLawLean.BgldWFG.Rueckforderung AustrianLawLean.Grundlagen.Fristende
     **Antwort:** Nein. § 6 Abs 2 stellt alle dreizehn Gründe unter die Voraussetzung, dass schriftlich gemahnt und eine angemessene Frist
     gewährt wurde. -/
 theorem frage_bgld_vermietet_ohne_mahnung :
-    kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ false .eigenheimVermietet = some .keinGrund := by
+    kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ true false .eigenheimVermietet = some .keinGrund := by
   decide
 
 open AustrianLawLean.BgldWFG.Rueckforderung in
 /-- **Frage:** Ich habe im Burgenland 1985 ein Darlehen nach dem Wohnbauförderungsgesetz 1984 bekommen, schulde noch 10 000 Euro und will
     vorzeitig zurückzahlen. Ist ein Nachlass von 5 000 Euro möglich (Stand 2. März 2026)?
     **Antwort:** Ja, nach § 17 Abs 5 kann er bewilligt werden, er darf 50 % des aushaftenden Betrags nicht übersteigen; ein Anspruch
-    besteht nicht. Vorausgesetzt ist, dass kein Zinsenzuschuss im Sinne des Abs 6 gewährt wurde. -/
+    besteht nicht. Vorausgesetzt ist, dass das Darlehen zur Gänze zugezählt ist,
+    nicht gekündigt wurde (§ 6 Abs 6) und kein Zinsenzuschuss im Sinne des Abs 6 gewährt wurde. -/
 theorem frage_bgld_nachlass :
-    nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ false 1000000 500000 = some true := by
+    nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true false false 1000000 500000 = some true := by
   decide
 
 end AustrianLawLean.Fragen.WohnbaufoerderungLaender
