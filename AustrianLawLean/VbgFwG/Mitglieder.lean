@@ -29,7 +29,8 @@ drei Jahre gewählt.“
 
 ## Lesarten
 
-* **„Vom vollendeten 18. bis zum vollendeten 60. Lebensjahr“ (§ 36 Abs 3):** wie bei § 15 Abs 1 offen beim Alter 60.
+* **„Vom vollendeten 18. bis zum vollendeten 60. Lebensjahr“ (§ 36 Abs 3):** mit 60 ist das 60. Lebensjahr vollendet, die
+  Heranziehung endet; `alter` ist das Alter in vollendeten Jahren.
 * **Reihenfolge der Heranziehung:** „die jüngeren vor den älteren und zunächst je einer aus jedem Haushalt der
   Hausbesitzer“ sind Vorrangregeln für die Auswahl, keine Befreiung; das Modell prüft nur, wer herangezogen werden darf.
 
@@ -78,7 +79,7 @@ def befreit (b : Befreiung) : Wertung := Wertung.oder b.nichtFaehig (Wertung.ofB
 def hilfspflicht (inGemeinde aufgefordert besitzGefaehrdet : Bool) (b : Befreiung) : Wertung :=
   Wertung.und (Wertung.ofBool (inGemeinde && aufgefordert && !besitzGefaehrdet)) (Wertung.nicht (befreit b))
 
-/-- § 16 Abs 2: Fahrzeuge und Zugtiere des Bundes oder Landes nur mit Zustimmung; die im Gesundheits- und
+/-- § 16 Abs 2 (nur für Fahrzeuge und Zugtiere, das meint `sache`): Fahrzeuge und Zugtiere des Bundes oder Landes nur mit Zustimmung; die im Gesundheits- und
 Rettungsdienst oder von (Tier-)Ärzten genutzten, Zuchthengste, trächtige und säugende Stuten gar nicht. -/
 def sacheAnforderbar (bundOderLand zustimmung gesundheitsdienstOderTier : Bool) : Bool :=
   !gesundheitsdienstOderTier && (!bundOderLand || zustimmung)
@@ -100,13 +101,14 @@ def heranziehbar (p : Person) (mindeststaerkeNichtErreicht : Bool) (stichtag : D
   if Datum.lt stichtag giltAb then none else
   some (Wertung.und (Wertung.ofBool (mindeststaerkeNichtErreicht && !p.betriebsfeuerwehr &&
     !p.staendigAusserhalbBeschaeftigt))
-    (Wertung.und (vbgPersonenkreis p.maennlich p.staendigWohnhaft p.alter) (Wertung.nicht (befreit p.befreiung))))
+    (Wertung.und (Wertung.ofBool (p.maennlich && p.staendigWohnhaft && decide (18 ≤ p.alter) && decide (p.alter < 60)))
+      (Wertung.nicht (befreit p.befreiung))))
 
 /-- § 30 Abs 1: Die Feuerwehr nimmt neben den Dienstpflichtigen freiwillig gemeldete männliche Jugendliche von 16 bis 18
-und Frauen von 16 bis 60 auf (beim Alter 60 offen; männlich 18 und älter fällt unter § 15 Abs 1). Vor dem
-1. Jänner 2014 (damals bestand die Feuerwehr nur aus Männern) `none`. -/
+und Frauen von 16 bis 60 auf (beim Alter 60 offen). Männer ab 18 fallen unter § 15 Abs 1; dafür antwortet die Funktion
+nicht (`none`), ebenso vor dem 1. Jänner 2014 (damals bestand die Feuerwehr nur aus Männern). -/
 def freiwilligMeldbar (maennlich staendigWohnhaft gemeldet : Bool) (alter : Nat) (stichtag : Datum) : Option Wertung :=
-  if Datum.lt stichtag giltAb then none else
+  if Datum.lt stichtag giltAb || (maennlich && decide (18 ≤ alter)) then none else
   some (Wertung.und (Wertung.ofBool (staendigWohnhaft && gemeldet))
     (if maennlich then Wertung.ofBool (decide (16 ≤ alter) && decide (alter < 18))
      else if alter < 16 then .nein else if alter < 60 then .ja else if alter = 60 then .offen else .nein))
@@ -147,14 +149,16 @@ theorem ergaenzung_nur_bei_luecke (p : Person) (t : Datum) (h : Datum.lt t giltA
   unfold heranziehbar
   rw [h]
   simp only [Bool.false_eq_true, ite_false, Option.some.injEq, Bool.false_and, Wertung.ofBool]
-  cases vbgPersonenkreis p.maennlich p.staendigWohnhaft p.alter <;> cases befreit p.befreiung <;> rfl
+  cases (p.maennlich && p.staendigWohnhaft && decide (18 ≤ p.alter) && decide (p.alter < 60)) <;>
+    cases befreit p.befreiung <;> rfl
 
 private def mann : Person := ⟨true, true, 30, fit, false, false⟩
 
 theorem heranziehen_grenzen :
     heranziehbar mann true ⟨2027, 1, 1⟩ = some .ja ∧
     heranziehbar { mann with alter := 17 } true ⟨2027, 1, 1⟩ = some .nein ∧
-    heranziehbar { mann with alter := 60 } true ⟨2027, 1, 1⟩ = some .offen ∧
+    heranziehbar { mann with alter := 59 } true ⟨2027, 1, 1⟩ = some .ja ∧
+    heranziehbar { mann with alter := 60 } true ⟨2027, 1, 1⟩ = some .nein ∧
     heranziehbar { mann with maennlich := false } true ⟨2027, 1, 1⟩ = some .nein ∧
     heranziehbar { mann with betriebsfeuerwehr := true } true ⟨2027, 1, 1⟩ = some .nein ∧
     heranziehbar { mann with staendigAusserhalbBeschaeftigt := true } true ⟨2027, 1, 1⟩ = some .nein ∧
@@ -167,7 +171,8 @@ theorem freiwillig_grenzen :
     freiwilligMeldbar false true true 60 ⟨2027, 1, 1⟩ = some .offen ∧
     freiwilligMeldbar false true true 61 ⟨2027, 1, 1⟩ = some .nein ∧
     freiwilligMeldbar true true true 16 ⟨2027, 1, 1⟩ = some .ja ∧
-    freiwilligMeldbar true true true 18 ⟨2027, 1, 1⟩ = some .nein ∧
+    freiwilligMeldbar true true true 17 ⟨2027, 1, 1⟩ = some .ja ∧
+    freiwilligMeldbar true true true 18 ⟨2027, 1, 1⟩ = none ∧
     freiwilligMeldbar false true false 30 ⟨2027, 1, 1⟩ = some .nein ∧
     freiwilligMeldbar false true true 30 ⟨2013, 12, 31⟩ = none := by decide
 
