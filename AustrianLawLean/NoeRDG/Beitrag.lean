@@ -1,0 +1,162 @@
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.NoeRDG.Rettungsdienst
+
+/-!
+# NÖ Rettungsdienstgesetz 2017: Gemeindebeitrag, Kostenersatzpflichtige, Vierwochenfrist, Übergang (§§ 10, 11, 14 NÖ RDG)
+
+Fassung: RIS, Landesrecht Niederösterreich, abgefragt am 25. Dezember 2026 (Gesetzesnummer `20001142`), CC BY 4.0. Dokumentnummern:
+§ 10 (`LNO40049799`, seit 1. Jänner 2021; davor `LNO40021531`), § 11 (`LNO40049800`, seit 1. Jänner 2021; davor `LNO40021532`),
+§ 14 (`LNO40049803`).
+
+## Geltungsbeginn
+
+§§ 10 und 11 gelten in den verwendeten Fassungen seit 1. Jänner 2021 (§ 14 Abs 9); davor war die Gemeinde
+Beitragsschuldnerin eines Vertrags und setzte den Kostenersatz selbst fest, das Modell antwortet `none`. § 14 Abs 3 und 4 betreffen die
+Übergangszeit ab dem Inkrafttreten am 1. Jänner 2017.
+
+Zitate:
+* **§ 10 Abs 1 NÖ RDG:** „Der NÖ Krankenanstaltensprengel hat für das Jahr 2021 einen Beitrag zum regionalen Rettungs- und
+  Krankentransportdienst im Ausmaß einer zusätzlichen Steigerung der Beiträge gemäß § 72 Abs. 1 und 4 NÖ KAG, LGBl. 9440, des Jahres
+  2020 in Höhe von 4,2 % zu leisten. Dieser Beitrag zum regionalen Rettungs- und Krankentransportdienst erhöht sich für die Folgejahre
+  jeweils um den Faktor, der gemäß § 70 Abs. 3 NÖ KAG, LGBl. 9440, festgelegt wurde.“
+* **§ 10 Abs 2 NÖ RDG (Auszug):** „monatlich je ein Zwölftel jenes Betrages dem NÖ Krankenanstaltensprengel zu leisten, der vom
+  Ausschuss des NÖ Krankenanstaltensprengels anhand des für die Beitragsleistung veranschlagten Erfordernisses“
+* **§ 11 Abs 3 NÖ RDG:** „Wird der Kostenersatz nach Aufforderung nicht innerhalb von vier Wochen entrichtet, ist der Kostenersatz mit
+  Bescheid vorzuschreiben. Kostenersatzpflichtig sind diejenigen, für die die Hilfeleistung durchgeführt wurde oder die nach dem
+  bürgerlichen Recht für diese zum Unterhalt verpflichtet sind.“
+* **§ 14 Abs 3 NÖ RDG (Auszug):** „Rettungsorganisationen, die am 31. Dezember 2016 über einen Vertrag mit dem Land zur Besorgung des
+  überregionalen Rettungsdienstes oder der Flugrettung verfügen, gelten als anerkannt im Sinne des § 7“
+* **§ 14 Abs 4 NÖ RDG (Satz 2):** „Sie dürfen diese Tätigkeiten bis 31. Dezember 2017 weiterhin ausüben.“
+
+Nicht gelesen und nicht zitiert: §§ 70 und 72 NÖ KAG, die Verordnungen nach § 11 Abs 2 und die Materialien.
+
+Keine Rechtsauskunft. Siehe README.
+
+## Rechtsprechung
+
+Abgefragt am 22. Dezember 2026 im RIS mit der Norm ‚RettungsdienstG NÖ‘ (Vwgh, Lvwg), siehe `NoeRDG.Rettungsdienst`: keine der
+angesehenen Rechtssätze betrifft Beitrag, Kostenersatzpflichtige oder Übergang.
+
+## Befunde
+
+* **Zwölftel lassen einen Rest offen (`raten_rest`):** Zwölf abgerundete Monatsraten bleiben
+  höchstens 11 Cent unter dem festgesetzten Betrag; wie der Rest geleistet wird, sagt § 10 Abs 2 nicht.
+* **Kein Bescheid vor Ablauf der vier Wochen (`bescheid_grenze`):** Fällt das Ende auf einen freien Tag, ist bis zum nächsten Werktag
+  offen, ob schon vorzuschreiben ist.
+
+## Nicht modelliert
+
+* § 10 Abs 1: der Faktor nach § 70 Abs 3 NÖ KAG (Eingabe in Hundertsteln eines Prozents, als Erhöhung gelesen) und die Beiträge nach
+  § 72 NÖ KAG (Eingabe). Abs 2: die Festsetzung durch den Ausschuss (Eingabe) und die Berücksichtigung der Überschüsse; Abs 3 und 4.
+* § 11 Abs 2 (Verordnung), Abs 3: die Unterhaltspflicht nach bürgerlichem Recht selbst (Eingabe).
+* § 14 Abs 5 bis 11 (Vertragsanpassung, Verordnungen, Vertragsübernahme).
+-/
+-- Modultabelle: §§ 10, 11, 14 NÖ RDG (Gemeindebeitrag, Kostenersatzpflicht, Übergang) | `beitrag2021Cent`, `raten_rest`, `bescheid_grenze`, `vertragsorganisation_grenze`
+
+namespace AustrianLawLean.NoeRDG.Beitrag
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.NoeRDG.Rettungsdienst
+
+/-! ## Beitrag (§ 10) -/
+
+/-- § 10 Abs 1 Satz 1: 4,2 v.H. der Beiträge nach § 72 Abs 1 und 4 NÖ KAG des Jahres 2020 (in Cent), abgerundet (Lesart). -/
+def beitrag2021Cent (basis2020Cent : Nat) : Nat := basis2020Cent * 42 / 1000
+
+/-- § 10 Abs 1 Satz 2: Für jedes Folgejahr erhöht sich der Beitrag um den Faktor des Jahres, hier als Erhöhung in Hundertsteln eines
+Prozents (`200` heißt 2 v.H.), je Jahr abgerundet (Lesart). Die Liste enthält die Faktoren der Jahre ab 2022. -/
+def beitragCent (basis2020Cent : Nat) (faktoren : List Nat) : Nat :=
+  faktoren.foldl (fun b f => b + b * f / 10000) (beitrag2021Cent basis2020Cent)
+
+/-- Kein Folgejahr senkt den Beitrag. -/
+theorem beitrag_nie_unter_2021 (basis : Nat) (fs : List Nat) : beitrag2021Cent basis ≤ beitragCent basis fs := by
+  unfold beitragCent
+  generalize beitrag2021Cent basis = s
+  induction fs generalizing s with
+  | nil => exact Nat.le_refl s
+  | cons f fs ih => exact Nat.le_trans (Nat.le_add_right _ _) (ih (s + s * f / 10000))
+
+/-- Beispiel: Basis 1 000 000,00 Euro ergibt 2021 42 000,00 Euro, 2022 bei 2 v.H. 42 840,00 Euro. -/
+theorem beitrag_beispiel : beitrag2021Cent 100000000 = 4200000 ∧ beitragCent 100000000 [200] = 4284000 := by decide
+
+example : beitrag2021Cent 100000000 ≤ beitragCent 100000000 [200, 300] := beitrag_nie_unter_2021 _ _
+
+/-- § 10 Abs 2: die monatliche Leistung ist je ein Zwölftel, abgerundet (Lesart). -/
+def monatsrateCent (jahrCent : Nat) : Nat := jahrCent / 12
+
+/-- Die zwölf Raten liegen höchstens 11 Cent unter dem festgesetzten Jahresbetrag und nie darüber. -/
+theorem raten_rest (j : Nat) : 12 * monatsrateCent j ≤ j ∧ j < 12 * monatsrateCent j + 12 := by
+  unfold monatsrateCent; omega
+
+example : 12 * monatsrateCent 1000000 ≤ 1000000 := (raten_rest 1000000).1
+
+/-! ## Kostenersatzpflicht und Vierwochenfrist (§ 11 Abs 3) -/
+
+/-- Wer nach § 11 Abs 3 Satz 2 Kostenersatz schuldet. -/
+inductive Rolle where
+  /-- Die Person, für die die Hilfeleistung durchgeführt wurde. -/
+  | empfaenger
+  /-- Die nach bürgerlichem Recht für diese unterhaltspflichtige Person. -/
+  | unterhaltspflichtig
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 3 Satz 2: Empfängerin oder Unterhaltspflichtige; der Ersatz nach § 11 Abs 4 (Drittzahlung, Tod) steht in
+`Rettungsdienst.ersatzBetrag`. -/
+def ersatzpflichtig (tag : Datum) (r : Rolle) : Option Bool :=
+  geltend tag (match r with
+    | .empfaenger => true
+    | .unterhaltspflichtig => true
+    | .andere => false)
+
+theorem ersatzpflichtig_grenze :
+    ersatzpflichtig ⟨2026, 6, 1⟩ .unterhaltspflichtig = some true ∧ ersatzpflichtig ⟨2026, 6, 1⟩ .andere = some false ∧
+      ersatzpflichtig ⟨2020, 12, 31⟩ .empfaenger = none ∧ ersatzpflichtig ⟨2021, 1, 1⟩ .empfaenger = some true := by decide
+
+/-- § 11 Abs 3 Satz 1: das Ende der vier Wochen (28 Tage) ab dem Tag der Aufforderung; der freie Tag am Ende rückt nach dem Text
+nicht ausdrücklich. -/
+def fristEnde (aufforderung : Datum) : Datum := aufforderung.plusTage 28
+
+/-- Ist am Tag `heute` bereits mit Bescheid vorzuschreiben, wenn bis dahin nicht gezahlt wurde? `nein` bis zum Ende der vier Wochen,
+`ja` nach dem nächsten Werktag, dazwischen `offen`. -/
+def bescheidFaellig (aufforderung heute : Datum) (gezahlt : Bool) : Option Wertung :=
+  geltend aufforderung <|
+    if gezahlt then .nein
+    else (rechtzeitigMitOderOhneVerschiebung (fristEnde aufforderung) heute).nicht
+
+/-- Aufforderung am 2. März 2026 (Montag), Ende Montag, 30. März 2026. -/
+theorem bescheid_grenze :
+    bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false = some .nein ∧
+      bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ false = some .ja ∧
+      bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true = some .nein := by decide +kernel
+
+/-- Aufforderung am 7. März 2026: Ende Samstag, 4. April 2026, vor Ostern; bis Dienstag, 7. April, offen. -/
+theorem bescheid_ende_samstag :
+    bescheidFaellig ⟨2026, 3, 7⟩ ⟨2026, 4, 4⟩ false = some .nein ∧
+      bescheidFaellig ⟨2026, 3, 7⟩ ⟨2026, 4, 7⟩ false = some .offen ∧
+      bescheidFaellig ⟨2026, 3, 7⟩ ⟨2026, 4, 8⟩ false = some .ja := by decide +kernel
+
+/-! ## Übergang (§ 14 Abs 3 und 4) -/
+
+/-- § 14 Abs 3: Organisationen mit Vertrag mit dem Land (überregionaler Dienst oder Flugrettung) am 31. Dezember 2016 gelten als
+anerkannt. Ab dem Inkrafttreten am 1. Jänner 2017. -/
+def giltAlsAnerkannt (tag : Datum) (vertragMitLand31122016 : Bool) : Option Bool :=
+  if Datum.le ⟨2017, 1, 1⟩ tag then some vertragMitLand31122016 else none
+
+/-- § 14 Abs 4: Organisationen mit Vertrag nur mit einer Gemeinde dürfen die Tätigkeit bis 31. Dezember 2017 weiter ausüben, danach
+nur mit Anerkennung (§ 7). -/
+def darfTaetigBleiben (tag : Datum) (vertragMitGemeinde31122016 anerkannt : Bool) : Option Bool :=
+  if Datum.le ⟨2017, 1, 1⟩ tag then
+    some (anerkannt || (vertragMitGemeinde31122016 && Datum.le tag ⟨2017, 12, 31⟩))
+  else none
+
+theorem vertragsorganisation_grenze :
+    darfTaetigBleiben ⟨2017, 12, 31⟩ true false = some true ∧ darfTaetigBleiben ⟨2018, 1, 1⟩ true false = some false ∧
+      darfTaetigBleiben ⟨2018, 1, 1⟩ false true = some true ∧ darfTaetigBleiben ⟨2016, 12, 31⟩ true true = none := by decide
+
+example : giltAlsAnerkannt ⟨2026, 1, 1⟩ true = some true ∧ giltAlsAnerkannt ⟨2026, 1, 1⟩ false = some false ∧
+    giltAlsAnerkannt ⟨2016, 12, 31⟩ true = none := by decide
+
+end AustrianLawLean.NoeRDG.Beitrag
