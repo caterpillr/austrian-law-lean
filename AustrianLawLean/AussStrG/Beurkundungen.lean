@@ -99,6 +99,7 @@ Abgefragt am 23. Dezember 2026 (RIS Justiz, Norm ‚AußStrG §186‘ bis ‚§1
 ## Spannungen
 
 ### Amtsbestätigung: Rechtliches Interesse (§ 186 Abs 1, sonstige)
+**Art:** Ergänzung
 
 § 186 Abs 1 verlangt nur einen Antrag einer Partei und eine aktenmäßig bekannte Tatsache. OGH 6 Ob 30/08t verlangt wie RS0008643 zum alten Recht ein bescheinigtes rechtliches Interesse. Wo das Interesse nicht feststeht, gibt das Modell darum ‚offen‘; steht es fest, stimmen beide überein.
 

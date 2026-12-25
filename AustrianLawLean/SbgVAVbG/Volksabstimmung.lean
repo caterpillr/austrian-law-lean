@@ -436,16 +436,9 @@ def fristBeginn (art : Art) (anschlag zustellung : Datum) : Datum :=
   | .gesetzesbeschluss => anschlag
   | .volksbegehren => zustellung
 
-/-- Tag, an dem § 33 Abs 2 AVG ein Fristende weiterrücken lässt: Samstag, Sonntag, Feiertag, Karfreitag und seit dem 1. März 2013 auch der
-    24. Dezember. -/
-def freiNachAvg (t : Nat) : Bool :=
-  let d := Datum.ofTag t
-  decide (5 ≤ Datum.wochentag d) || ARG.Feiertage.istFeiertag d || Fristende.istKarfreitag t
-    || (Fristende.istHeiligerAbend t && Datum.le ⟨2013, 3, 1⟩ d)
-
 /-- Fristende, zu dem § 20 Abs 1 schweigt, § 33 Abs 2 AVG aber eine Verschiebung anordnete: frei nach AVG, aber weder Sonntag noch Feiertag. -/
 def verschiebbar (ende : Datum) : Bool :=
-  freiNachAvg ende.toTag && Datum.wochentag ende != 6 && !ARG.Feiertage.istFeiertag ende
+  Fristende.Regel.avg33.frei (Fristende.argKalender .offen) true ende.toTag && Datum.wochentag ende != 6 && !ARG.Feiertage.istFeiertag ende
 
 /-- § 16 Abs 2 und § 20: ist der Einspruch, der am Tag `einlangen` bei der Behörde ist, rechtzeitig? § 20 Abs 2 rechnet den Postlauf ein, es
     zählt also das Einlangen. Ende an einem Samstag, Karfreitag oder 24. Dezember, der kein Sonntag oder Feiertag ist: bis zum nächsten nach
@@ -457,7 +450,7 @@ def einspruchRechtzeitig (art : Art) (anschlag zustellung einlangen : Datum) : O
   if !Datum.le geltungsbeginn beginn || Datum.lt einlangen beginn then none
   else if GrundverkehrFrist.beruehrt2020 beginn ende then some .offen
   else if verschiebbar ende then
-    some ((Fristende.Ende.aus ende.toTag (Fristende.verschiebeP freiNachAvg AVG.Fristen.maxVerschiebung ende.toTag)).rechtzeitig einlangen.toTag)
+    some ((Fristende.Ende.aus ende.toTag (Fristende.Regel.avg33.verschiebe (Fristende.argKalender .offen) true ende.toTag)).rechtzeitig einlangen.toTag)
   else some (if Datum.le einlangen ende then .ja else .nein)
 
 /-- Grenzen: Zustellung Mittwoch, 16. Juni 2027: letzter Tag 30. Juni. Beim Gesetzesbeschluss zählt der Anschlag, nicht die Zustellung.

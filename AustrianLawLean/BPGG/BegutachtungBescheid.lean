@@ -58,12 +58,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraf: 
 
 **Modell:** Der Wortlaut nennt Ablehnung, Minderung und Entziehung ohne Unterschied; das Modell folgt dem Rechtssatz und schließt die Entziehung in diesem Fall aus (`massnahmeZulaessig`); Ablehnung und Minderung bleiben möglich.
 
-### Übertragung der Rechtsprechung zu § 99 Abs 2 ASVG
-**Art:** Auslegung
-
-**Wortlaut:** § 26 Abs 2 Satz 1: „Voraussetzung für eine bescheidmäßige Verfügung nach Abs. 1 ist jedoch, daß der Anspruchsberechtigte oder Anspruchswerber auf die Folgen seines Verhaltens nachweislich aufmerksam gemacht worden ist.“ (`NOR40253093`)
-
-**Modell:** Der Wortlaut verlangt den nachweislichen Hinweis ausdrücklich; die Rechtsprechung zu § 99 Abs 2 ASVG (RS0083949) bestätigt dasselbe für die gleich gebaute Regel des ASVG. Das Modell braucht die Übertragung nicht, es folgt dem Wortlaut.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Übertragung der Rechtsprechung zu § 99 Abs 2 ASVG.** **Wortlaut:** § 26 Abs 2 Satz 1: „Voraussetzung für eine bescheidmäßige Verfügung nach Abs. 1 ist jedoch, daß der Anspruchsberechtigte oder Anspruchswerber auf die Folgen seines Verhaltens nachweislich aufmerksam gemacht worden ist.“ (`NOR40253093`)
+  **Modell:** Der Wortlaut verlangt den nachweislichen Hinweis ausdrücklich; die Rechtsprechung zu § 99 Abs 2 ASVG (RS0083949) bestätigt dasselbe für die gleich gebaute Regel des ASVG. Das Modell braucht die Übertragung nicht, es folgt dem Wortlaut.
 
 ## Befunde
 

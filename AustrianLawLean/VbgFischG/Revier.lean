@@ -59,7 +59,7 @@ mit `none`.
 * **Tod eines Mitpächters:** Sind weitere Mitpächter da, ist sein Tod als „Ausscheiden“ nach Abs 2 gelesen, sodass das Pachtverhältnis
   nicht erlischt; ebenso der Verlust der Pachtfähigkeit.
 * **Beitragstermin:** Fällt der 15. Juni auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, endet die Frist am
-  nächsten Werktag (§ 108 Abs 3 BAO; dieselben Tage wie `Regel.avg33`).
+  nächsten Werktag (§ 108 Abs 3 BAO, `Regel.bao108`).
 
 ## Rechtsprechung
 
@@ -417,7 +417,7 @@ example : ∀ b, beitragZehntelCent ⟨2026, 6, 1⟩ (some 30000) 30000 nein = s
 
 @key p26 -/
 def beitragFaellig (k : Fristkalender) (jahr : Nat) : Option Ende :=
-  if jahr < 2017 then none else some (Regel.avg33.ende k (Datum.toTag ⟨jahr, 6, 15⟩))
+  if jahr < 2017 then none else some (Regel.bao108.ende k (Datum.toTag ⟨jahr, 6, 15⟩))
 
 /-- 2026 ist der 15. Juni ein Montag; 2030 ein Samstag, die Frist endet am Montag, 17. Juni. -/
 example : beitragFaellig (argKalender) 2026 = some (.am (Datum.toTag ⟨2026, 6, 15⟩)) ∧

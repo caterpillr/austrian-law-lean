@@ -44,13 +44,8 @@ Gelesen und nicht übernommen: RS0117255 (zu § 302 StGB, nicht StPO: Exekutivor
 
 ## Spannungen
 
-### § 301 Abs 1 Satz 2: ‚mindestens fünf Jahre als Richter … oder als Staatsanwälte‘ (Wortlaut, zwei Lesarten)
-**Art:** Wortlautfrage
-
-Der Text zählt zwei Tätigkeiten auf (Richter bei einem Landesgericht in Strafsachen, Staatsanwalt); er sagt nicht, ob die fünf Jahre in einer der beiden Tätigkeiten erreicht sein müssen oder ob beide zusammenzurechnen sind. Das Modell führt beide Lesarten als Eingabe (`Lesart301`); ohne Rechtssatz zur Frage.
-
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-
+* **§ 301 Abs 1 Satz 2: ‚mindestens fünf Jahre als Richter … oder als Staatsanwälte‘ (Wortlaut, zwei Lesarten).** Der Text zählt zwei Tätigkeiten auf (Richter bei einem Landesgericht in Strafsachen, Staatsanwalt); er sagt nicht, ob die fünf Jahre in einer der beiden Tätigkeiten erreicht sein müssen oder ob beide zusammenzurechnen sind. Das Modell führt beide Lesarten als Eingabe (`Lesart301`); ohne Rechtssatz zur Frage.
 * **‚Sollen nur … bestimmt werden‘ (§ 301 Abs 1 Satz 2):** ‚Nur‘ nennt eine notwendige Bedingung; eine Sollvorschrift ohne Rechtsfolge. Das Modell rechnet bei weniger als fünf Jahren ‚ausgeschlossen‘ im Sinn von ‚nach der Sollvorschrift nicht vorgesehen‘; die Rechtsprechung (RS0100334) nimmt dem Verstoß die Nichtigkeit. Sind die fünf Jahre erreicht, sagt der Satz nichts mehr (‚nicht geregelt‘).
 * **‚Sinngemäß‘ (§ 301 Abs 3):** Für das Geschworenengericht treten Ersatzgeschworene an die Stelle der Ersatzschöffen (`ersatzpersonZuLaden`); für Ersatzschöffen sagt der Text im Geschworenenverfahren nichts. Die Geschlechterregel des § 32 Abs 2 wirkt über § 221 Abs 4 Satz 2 mit (Beispiel `bruecke_301_abs3`).
 * **‚Soweit … gemeinsam mit den Geschworenen zu entscheiden hat‘ (§ 303):** Das Modell rechnet die Stimmenzahl (Richter und Geschworene, `entscheidungGemeinsam`) und die Mehrheit nach § 41 Abs 1 und Abs 2 Satz 2. Ob das Vetorecht des Vorsitzenden nach § 41 Abs 1 Satz 3 (nur des nach § 32 Abs 1 zuständigen Schöffengerichts) über den Verweis auch für den Schwurgerichtshof gilt, sagt der Text nicht; das Modell führt es als Wertung (`schuldfrageBejahtGemeinsam`, Eingabe ‚das Vetorecht des Vorsitzenden gilt nach dem Verweis‘), bei offener Wertung nur dann ein Ergebnis, wenn beide Lesarten übereinstimmen. Die Stimmen sind selbst Eingabe (eine Liste von elf Ja/Nein-Stimmen, der Vorsitzende zuerst): Das Modell zählt sie und ruft die Mehrheitsregel des Schöffengerichts (`StPO.SenatAbstimmung.schuldfrageBejaht`) auf, es setzt kein Ergebnis voraus; bei anderer Stimmenzahl als elf oder ohne Mehrheit für die Schuld sagt es nichts (‚nicht geregelt‘). Welche Fragen die Geschworenen allein beantworten, steht nicht in diesem Paket (§§ 330 ff).

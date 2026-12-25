@@ -85,10 +85,6 @@ ergingen zu früheren Fassungen.
 
 ## Spannungen
 
-### Frist und freier Tag
-§§ 4 bis 6 regeln nicht, was gilt, wenn das Höchstmaß eines Aufschubs oder die sechs Monate des § 4 Abs 2 auf einen Samstag, Sonntag oder Feiertag fallen. Das Modell
-gibt an solchen Tagen „offen“ zwischen dem gerechneten und dem verschobenen Tag aus (`aufschubHoechstBis`, `zeitraumEingehalten`; Lesart). Abgefragt: ‚Strafaufschub Samstag Sonntag StVG‘, keine Treffer.
-
 ### Ermessen oder Pflicht in § 6
 **Art:** Höchstgericht
 
@@ -104,6 +100,9 @@ gibt an solchen Tagen „offen“ zwischen dem gerechneten und dem verschobenen 
 **Rechtsprechung:** RS0134296 (OGH 14 Os 4/23d, 28. Februar 2023): Stichtage wie Hälfte oder zwei Drittel sieht § 4 nicht vor. RL0000166 (OLG Linz, 2016) zieht bei zwei Dritteln, RG0000098 (OLG Graz, 2013) bei schwerer Kriminalität bei der Hälfte eine Grenze. Die Sätze stehen in Spannung.
 
 **Modell:** Ob besondere Gründe den unverzüglichen Vollzug verlangen, bleibt Eingabe von `beiAuslieferung`; das Modell rechnet keine Bruchteile.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Frist und freier Tag.** §§ 4 bis 6 regeln nicht, was gilt, wenn das Höchstmaß eines Aufschubs oder die sechs Monate des § 4 Abs 2 auf einen Samstag, Sonntag oder Feiertag fallen. Das Modell gibt an solchen Tagen „offen“ zwischen dem gerechneten und dem verschobenen Tag aus (`aufschubHoechstBis`, `zeitraumEingehalten`; Lesart). Abgefragt: ‚Strafaufschub Samstag Sonntag StVG‘, keine Treffer.
 
 ## Befunde
 

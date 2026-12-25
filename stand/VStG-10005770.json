@@ -376,6 +376,19 @@
       "dateien": [
         "AustrianLawLean/NOeCPG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40147741",
+      "hash": "sha256:9fe4cfe180b2ca9fdeb47342a554652e45233f1ac740ab9d82d328012ae714f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StLSG/Tatbestaende.lean"
+      ]
     }
   ],
   "judikatur": [

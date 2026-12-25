@@ -59,8 +59,9 @@ vor der Einrichtung der Verwaltungsgerichte (bis 2013); seither entscheidet übe
 
 ## Spannungen
 
-### Recht auf Entscheidung, nicht auf eine Anstalt
-Aus § 10 Abs 1 Z 2 folgt ein Anspruch auf Entscheidung, aber kein Anspruch auf eine bestimmte Anstalt. `andereAnstaltAnzuordnen` rechnet nur die Voraussetzungen.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Recht auf Entscheidung, nicht auf eine Anstalt.** Aus § 10 Abs 1 Z 2 folgt ein Anspruch auf Entscheidung, aber kein Anspruch auf eine bestimmte Anstalt. `andereAnstaltAnzuordnen` rechnet nur die Voraussetzungen.
 
 ## Befunde
 

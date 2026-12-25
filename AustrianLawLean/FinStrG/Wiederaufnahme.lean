@@ -73,7 +73,7 @@ namespace AustrianLawLean.FinStrG.Wiederaufnahme
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebungBao)
 open Geltung (seit)
 
 /-! ## Wiederaufnahme (§ 165) -/
@@ -156,7 +156,7 @@ inductive Ergebnis where
 
 /-- § 165 Abs 6 mit § 31 Abs 2: Ist die Frist seit der Rechtskraft am Tag `tag` noch offen? `ja`: noch nicht verstrichen. War die Frist früher kürzer (`Verjaehrung.fruehereFrist`), gilt bis zur Änderung die kürzere; danach ist zwischen beiden Enden `offen`, ebenso zwischen einem freien Tag am Ende und dem nächsten Werktag. -/
 def fristOffen (art : Verjaehrung.Tatart) (rechtskraft tag : Datum) : Wertung :=
-  let bis := fun n => rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre rechtskraft n) tag
+  let bis := fun n => rechtzeitigMitOderOhneVerschiebungBao (Datum.plusJahre rechtskraft n) tag
   let heutige := bis (Verjaehrung.fristJahre art)
   match Verjaehrung.fruehereFrist art with
   | none => heutige
@@ -333,7 +333,7 @@ def wiedereinsetzung (k : AVG.Fristen.Kalender) (a : Antrag) : Bewilligung :=
   let (seitTag, nachgeholt, verfahrensrechtlich, laeuftNoch) := match a.versaeumt with
     | .frist ende n v => (ende, n, v, !Datum.lt ende a.gestellt)
     | .verhandlung tag => (tag, true, .ja, Datum.lt a.gestellt tag)
-  let imJahr := rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre seitTag 1) a.gestellt
+  let imJahr := rechtzeitigMitOderOhneVerschiebungBao (Datum.plusJahre seitTag 1) a.gestellt
   let gehindert : Wertung := if Datum.lt a.hindernisEnde seitTag then .offen else .ja
   if !a.berechtigt then .nichtGeregelt
   else if !seit .bundesfinanzgericht2014 a.gestellt then .offen

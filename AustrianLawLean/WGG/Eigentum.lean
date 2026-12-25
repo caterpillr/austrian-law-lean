@@ -126,12 +126,15 @@ Abgefragt: `ris.py judikatur "WGG §15c"` (Justiz). Nur was im Wortlaut steht:
 * **Lit b ersetzt Voraussetzung c (`bauberechtigte_litB`):** Wer nur Bauberechtigte ist, kann nach § 15b Abs 1 lit c nicht
   übertragen, außer im Fall des § 15c lit b (Abs 3). Die Erleichterung gilt nur für den Anspruch aus dem Angebot, nicht für den aus
   lit a (`bauberechtigte_nur_litB`).
+* **Fünf, zehn, fünfzehn und dreißig Jahre ab Erstbezug zählen auf den Tag (`altes_fenster_grenzen`, `litA_nach_30_jahren_nie`):** Wer am zehnten Jahrestag beantragt, ist einen Tag zu früh.
 * **60 vH der nicht verbrauchten Beiträge (`evb_anrechnung_le`):** Beim nachträglichen Erwerb wird der Kaufpreis um 60 vH der nicht
   verbrauchten Erhaltungs- und Verbesserungsbeiträge gemindert, also nie um mehr als sie selbst.
 
 **Annahmen:** (1) „Vertragsjahr“ n bedeutet das n-te Jahr der Dauer des Nutzungsvertrags (n = 1 im ersten Jahr). (2) Zeiten seit
-Erstbezug sind ganze Monate; „vor mehr als fünf Jahren“ heißt mehr als 60 Monate, „längstens bis zum Ablauf des 30. Jahres“ heißt
-höchstens 360 Monate, „nach Ablauf von zehn, höchstens aber fünfzehn Jahren“ 120 bis 180 Monate. (3) Der Betrag von 50 Euro ist
+Erstbezug werden aus Daten gerechnet (§ 902 Abs 2 ABGB, Jahrestag nach Benennung): „vor mehr als fünf Jahren“ heißt, der fünfte
+Jahrestag ist vorbei; „längstens bis zum Ablauf des 30. Jahres“ heißt bis einschließlich des dreißigsten Jahrestags; „nach Ablauf
+von zehn, höchstens aber fünfzehn Jahren“ heißt nach dem zehnten und bis einschließlich des fünfzehnten Jahrestags. Das sind
+Zeiträume ohne Handlungsfrist; ein freier Tag verschiebt nichts. (3) Der Betrag von 50 Euro ist
 Parameter (`schwelleEinmalbetragCent`, Vorgabe 50 Euro nach dem Gesetzestext **ohne** die jährliche Valorisierung nach dem VPI 1996,
 die das Gesetz anordnet). Für 1. April 2026 bis 31. März 2027 nennt der Revisionsverband in seiner Veröffentlichung nach § 19a ERVO
 95,17 Euro je m² (`schwelleEinmalbetragCent2026`, Quelle und Einschränkung siehe `WGG.Entgelt`); die Beispiele verwenden 200 Euro je
@@ -250,12 +253,20 @@ def schwelleEinmalbetragCent : Nat := 5000
     `WGG.Entgelt`; keine Rechtsnorm). -/
 def schwelleEinmalbetragCent2026 : Nat := 9517
 
+/-- Tag des ersten Beziehens in den Beispielen. -/
+def beispielErstbezug : Datum := ⟨2000, 1, 15⟩
+
+/-- Der Tag `m` Monate nach `beispielErstbezug` (für Beispiele). -/
+def nachErstbezug (m : Nat) : Datum := beispielErstbezug.plusMonate m
+
 /-- § 15b Abs 1: die Voraussetzungen der Übertragung. -/
 structure Uebertragung where
   /-- lit a: erste Überlassung in Miete oder sonstiger Nutzung. -/
   erstUeberlassungMiete : Bool
-  /-- lit b: Monate seit dem ersten Beziehen der Baulichkeit. -/
-  monateSeitErstbezug : Nat
+  /-- lit b: Tag des ersten Beziehens der Baulichkeit. -/
+  erstbezug : Datum
+  /-- Tag, zu dem geprüft wird (Übertragung, Antrag). -/
+  stichtag : Datum
   /-- lit c: Die Bauvereinigung ist bloß Bauberechtigte. -/
   nurBauberechtigt : Bool := false
   /-- lit d: Der Erwerber übernimmt alle Verpflichtungen der Bauvereinigung (anteilig). -/
@@ -272,16 +283,16 @@ structure Uebertragung where
     @key p15b/abs1/satz1 p15b/abs1/lita p15b/abs1/litb p15b/abs1/litc p15b/abs1/litd p15b/abs1/lite p15b/abs2 p15b/abs3 -/
 def voraussetzungen15b (u : Uebertragung) (anGemeinnuetzige fall15cLitB : Bool) : Bool :=
   u.erstUeberlassungMiete
-    && (anGemeinnuetzige || 60 < u.monateSeitErstbezug)
+    && (anGemeinnuetzige || Datum.lt (u.erstbezug.plusJahre 5) u.stichtag)
     && (anGemeinnuetzige || fall15cLitB || !u.nurBauberechtigt)
     && u.erwerberUebernimmt && u.preisAngemessen
 
 /-- § 15c lit a in heutiger Fassung (Verträge ab 1. August 2019): Anspruch aus Förderung und Einmalbetrag, längstens bis zum Ablauf
-    des 30. Jahres nach Erstbezug (360 Monate); ohne Personenkreis (`anspruch`).
+    des 30. Jahres nach Erstbezug (bis einschließlich des 30. Jahrestags); ohne Personenkreis (`anspruch`).
 
     @key p15c/t1/satz1 p15c/lita/satz1 p15c/lita/z1 p15c/lita/z2 -/
-def litA (schwelleCent : Nat) (o : Objekt) (monateSeitErstbezug : Nat) : Bool :=
-  monateSeitErstbezug ≤ 360
+def litA (schwelleCent : Nat) (o : Objekt) (erstbezug stichtag : Datum) : Bool :=
+  Datum.le stichtag (erstbezug.plusJahre 30)
     && o.oeffentlichGefoerdert && (o.geschaeftsraum || 40 < o.nutzflaecheM2)
     && o.foerderungBeiAbschluss && schwelleCent < o.einmalbetragCentJeM2
     && o.anlass != .sonstiger
@@ -332,18 +343,18 @@ def stand21a (o : Objekt) (gefoerdertAm : Option Datum) (grundkosten : Option (N
 
 /-- § 15c lit a nach dem Vertragszeitpunkt, mit § 15f Abs 1 für neue Verträge. Vor dem 1. Jänner 2002 (Beginn der gelesenen
     Vorfassung) ist offen. -/
-def litAStand15c (vertragsabschluss : Datum) (schwelleCent : Nat) (o : Objekt) (monateSeitErstbezug : Nat) (imKreis : Wertung) : Wertung :=
+def litAStand15c (vertragsabschluss : Datum) (schwelleCent : Nat) (o : Objekt) (erstbezug stichtag : Datum) (imKreis : Wertung) : Wertung :=
   if nachInkrafttreten2019 vertragsabschluss then
-    if litA schwelleCent o monateSeitErstbezug then imKreis else .nein
+    if litA schwelleCent o erstbezug stichtag then imKreis else .nein
   else if Datum.lt vertragsabschluss ⟨2002, 1, 1⟩ then .offen
   else Wertung.ofBool (litAVorfassung schwelleCent o)
 
 /-- Was lit a ergibt, wenn § 39 Abs 21a greift: Einmalbetrag und Anlass des § 15c lit a sind dann nicht zu prüfen. Fehlt eine andere
     Voraussetzung des lit a (Förderung, 40 m², 30 Jahre; bei der Vorfassung aufrechte Förderung), sagt kein Text, ob sie auch hier gilt
     (offen); der Personenkreis des § 15f gilt für jeden Anspruch nach lit a. -/
-def litAMit21a (vertragsabschluss : Datum) (o : Objekt) (monateSeitErstbezug : Nat) (imKreis : Wertung) : Wertung :=
+def litAMit21a (vertragsabschluss : Datum) (o : Objekt) (erstbezug stichtag : Datum) (imKreis : Wertung) : Wertung :=
   if nachInkrafttreten2019 vertragsabschluss then
-    if decide (monateSeitErstbezug ≤ 360) && o.oeffentlichGefoerdert && (o.geschaeftsraum || decide (40 < o.nutzflaecheM2)) &&
+    if Datum.le stichtag (erstbezug.plusJahre 30) && o.oeffentlichGefoerdert && (o.geschaeftsraum || decide (40 < o.nutzflaecheM2)) &&
         o.foerderungBeiAbschluss then imKreis
     else if imKreis = .nein then .nein else .offen
   else if Datum.lt vertragsabschluss ⟨2002, 1, 1⟩ then .offen
@@ -353,10 +364,10 @@ def litAMit21a (vertragsabschluss : Datum) (o : Objekt) (monateSeitErstbezug : N
     Ergebnis des § 15c, wo Abs 21a daran nichts ändern kann (Lesart: Abs 21a gibt einen Anspruch und nimmt keinen).
 
     @key p39/abs37/satz3 -/
-def litAStand (vertragsabschluss : Datum) (schwelleCent : Nat) (o : Objekt) (monateSeitErstbezug : Nat) (imKreis : Wertung)
+def litAStand (vertragsabschluss : Datum) (schwelleCent : Nat) (o : Objekt) (erstbezug stichtag : Datum) (imKreis : Wertung)
     (gefoerdertAm : Option Datum) (grundkosten : Option (Nat × Nat)) : Wertung :=
-  let r := litAStand15c vertragsabschluss schwelleCent o monateSeitErstbezug imKreis
-  let r21 := Wertung.oder r (litAMit21a vertragsabschluss o monateSeitErstbezug imKreis)
+  let r := litAStand15c vertragsabschluss schwelleCent o erstbezug stichtag imKreis
+  let r21 := Wertung.oder r (litAMit21a vertragsabschluss o erstbezug stichtag imKreis)
   match stand21a o gefoerdertAm grundkosten with
   | .nein => r
   | .ja => r21
@@ -379,7 +390,7 @@ structure Anspruch where
 def anspruch (vertragsabschluss : Datum) (u : Uebertragung) (o : Objekt) (angebot : Bool) (imKreis : Wertung)
     (gefoerdertAm : Option Datum) (grundkosten : Option (Nat × Nat)) : Anspruch :=
   { litA := if voraussetzungen15b u false false
-            then litAStand vertragsabschluss schwelleEinmalbetragCent o u.monateSeitErstbezug imKreis gefoerdertAm grundkosten else .nein
+            then litAStand vertragsabschluss schwelleEinmalbetragCent o u.erstbezug u.stichtag imKreis gefoerdertAm grundkosten else .nein
     litB := if angebot && voraussetzungen15b u false true then
               if nachInkrafttreten2019 vertragsabschluss && o.oeffentlichGefoerdert && o.foerderungAufrechtHeute && imKreis != .ja
               then .offen else .ja
@@ -399,10 +410,11 @@ inductive Fenster where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 15e Abs 1 idF vor 2019 (`NOR40080557`): Z 1 120 bis 180 Monate nach Erstbezug, Z 2 im 11. bis 15. Vertragsjahr. -/
-def imAltenFenster (anlass : Anlass) (vertragsjahr monateSeitErstbezug : Nat) : Bool :=
+/-- § 15e Abs 1 idF vor 2019 (`NOR40080557`): Z 1 nach Ablauf von zehn, höchstens aber fünfzehn Jahren nach Erstbezug (nach dem 10.
+    bis einschließlich des 15. Jahrestags), Z 2 im 11. bis 15. Vertragsjahr. -/
+def imAltenFenster (anlass : Anlass) (vertragsjahr : Nat) (erstbezug stichtag : Datum) : Bool :=
   match anlass with
-  | .erstueberlassungZusicherungNach2000 => 120 ≤ monateSeitErstbezug && monateSeitErstbezug ≤ 180
+  | .erstueberlassungZusicherungNach2000 => Datum.lt (erstbezug.plusJahre 10) stichtag && Datum.le stichtag (erstbezug.plusJahre 15)
   | .spaetereUeberlassungGrundkosten => 11 ≤ vertragsjahr && vertragsjahr ≤ 15
   | .sonstiger => false
 
@@ -411,14 +423,15 @@ def imAltenFenster (anlass : Anlass) (vertragsjahr monateSeitErstbezug : Nat) : 
     die Verlängerung bestimmt. `vertragsjahr`: 1 = erstes Jahr.
 
     @key p39/abs37/satz1 -/
-def fenster (vertragsabschluss : Datum) (anlass : Anlass) (foerderungAufrecht : Bool) (vertragsjahr monateSeitErstbezug : Nat) :
+def fenster (vertragsabschluss : Datum) (anlass : Anlass) (foerderungAufrecht : Bool) (vertragsjahr : Nat)
+    (erstbezug stichtag : Datum) :
     Fenster :=
   if nachInkrafttreten2019 vertragsabschluss then
     if 6 ≤ vertragsjahr && vertragsjahr ≤ 20 then .nummer ((vertragsjahr - 1) / 5) else .keines
   else if anlass == .sonstiger then .keines
   else if 16 ≤ vertragsjahr && vertragsjahr ≤ 20 && foerderungAufrecht then .uebergang
   else if Datum.lt vertragsabschluss ⟨2006, 10, 1⟩ then .offen
-  else if imAltenFenster anlass vertragsjahr monateSeitErstbezug && foerderungAufrecht then .vorfassung
+  else if imAltenFenster anlass vertragsjahr erstbezug stichtag && foerderungAufrecht then .vorfassung
   else .keines
 
 /-- § 15e Abs 1: Ist ein Antrag (mit der Pflicht der Bauvereinigung, einen Fixpreis anzubieten) zulässig? Heute je Fenster einer
@@ -428,8 +441,8 @@ def fenster (vertragsabschluss : Datum) (anlass : Anlass) (foerderungAufrecht : 
 
     @key p15e/abs1/satz3 -/
 def antragZulaessig (vertragsabschluss : Datum) (anlass : Anlass) (foerderungAufrecht : Bool)
-    (vertragsjahr monateSeitErstbezug antraegeImFenster : Nat) : Wertung :=
-  match fenster vertragsabschluss anlass foerderungAufrecht vertragsjahr monateSeitErstbezug with
+    (vertragsjahr : Nat) (erstbezug stichtag : Datum) (antraegeImFenster : Nat) : Wertung :=
+  match fenster vertragsabschluss anlass foerderungAufrecht vertragsjahr erstbezug stichtag with
   | .nummer _ | .uebergang => Wertung.ofBool (antraegeImFenster == 0)
   | .vorfassung => if antraegeImFenster == 0 then .ja else .offen
   | .keines => .nein
@@ -471,20 +484,20 @@ theorem evb_anrechnung_grenzen :
     evbAnrechnung ⟨2026, 1, 1⟩ 101 = some 60 := by decide
 
 /-- Bei neuen Verträgen kein Antrag vor dem sechsten Vertragsjahr. -/
-theorem kein_antrag_vor_jahr_6 (d : Datum) (hd : nachInkrafttreten2019 d = true) (x : Anlass) (f : Bool) (n m a : Nat) (h : n ≤ 5) :
-    antragZulaessig d x f n m a = .nein := by
+theorem kein_antrag_vor_jahr_6 (d : Datum) (hd : nachInkrafttreten2019 d = true) (x : Anlass) (f : Bool) (n : Nat) (e t : Datum) (a : Nat) (h : n ≤ 5) :
+    antragZulaessig d x f n e t a = .nein := by
   unfold antragZulaessig fenster
   rw [ite_eq_left hd, ite_eq_right (by simp; omega)]
 
 /-- Bei neuen Verträgen kein Antrag nach dem zwanzigsten Vertragsjahr. -/
-theorem kein_antrag_nach_jahr_20 (d : Datum) (hd : nachInkrafttreten2019 d = true) (x : Anlass) (f : Bool) (n m a : Nat)
-    (h : 20 < n) : antragZulaessig d x f n m a = .nein := by
+theorem kein_antrag_nach_jahr_20 (d : Datum) (hd : nachInkrafttreten2019 d = true) (x : Anlass) (f : Bool) (n : Nat) (e t : Datum) (a : Nat)
+    (h : 20 < n) : antragZulaessig d x f n e t a = .nein := by
   unfold antragZulaessig fenster
   rw [ite_eq_left hd, ite_eq_right (by simp; omega)]
 
 /-- Bei neuen Verträgen ist im 6. bis 20. Vertragsjahr genau dann ein Antrag zulässig, wenn im Fenster noch keiner gestellt wurde. -/
-theorem fenster_genau_6_bis_20 (d : Datum) (hd : nachInkrafttreten2019 d = true) (x : Anlass) (f : Bool) (n m a : Nat)
-    (h6 : 6 ≤ n) (h20 : n ≤ 20) : antragZulaessig d x f n m a = .ja ↔ a = 0 := by
+theorem fenster_genau_6_bis_20 (d : Datum) (hd : nachInkrafttreten2019 d = true) (x : Anlass) (f : Bool) (n : Nat) (e t : Datum) (a : Nat)
+    (h6 : 6 ≤ n) (h20 : n ≤ 20) : antragZulaessig d x f n e t a = .ja ↔ a = 0 := by
   have hn : (decide (6 ≤ n) && decide (n ≤ 20)) = true := by simp [h6, h20]
   unfold antragZulaessig fenster
   rw [ite_eq_left hd, ite_eq_left hn]
@@ -492,39 +505,40 @@ theorem fenster_genau_6_bis_20 (d : Datum) (hd : nachInkrafttreten2019 d = true)
 
 /-- Jedes der drei heutigen Fenster umfasst fünf Vertragsjahre: 6 bis 10, 11 bis 15, 16 bis 20. -/
 theorem fenster_grenzen :
-    let f := fun n => fenster ⟨2019, 8, 1⟩ .sonstiger false n 0
+    let f := fun n => fenster ⟨2019, 8, 1⟩ .sonstiger false n beispielErstbezug beispielErstbezug
     f 5 = .keines ∧ f 6 = .nummer 1 ∧ f 10 = .nummer 1 ∧ f 11 = .nummer 2 ∧ f 15 = .nummer 2 ∧ f 16 = .nummer 3 ∧
     f 20 = .nummer 3 ∧ f 21 = .keines := by decide +kernel
 
 /-- Grenztage: ein Vertrag vom 31. Juli 2019 läuft noch nach der Vorfassung, vom 1. August 2019 nach der neuen; vor 2006 ist im
     11. Jahr offen, die Verlängerung im 16. Jahr gilt trotzdem. -/
 theorem altvertrag_grenztage :
-    fenster ⟨2019, 7, 31⟩ .spaetereUeberlassungGrundkosten true 8 90 = .keines ∧
-    fenster ⟨2019, 8, 1⟩ .spaetereUeberlassungGrundkosten true 8 90 = .nummer 1 ∧
-    fenster ⟨2006, 9, 30⟩ .spaetereUeberlassungGrundkosten true 11 150 = .offen ∧
-    fenster ⟨2006, 10, 1⟩ .spaetereUeberlassungGrundkosten true 11 150 = .vorfassung ∧
-    fenster ⟨2006, 9, 30⟩ .spaetereUeberlassungGrundkosten true 16 200 = .uebergang ∧
-    fenster ⟨2006, 9, 30⟩ .spaetereUeberlassungGrundkosten false 16 200 = .offen ∧
-    fenster ⟨2006, 9, 30⟩ .sonstiger true 16 200 = .keines := by decide +kernel
+    fenster ⟨2019, 7, 31⟩ .spaetereUeberlassungGrundkosten true 8 beispielErstbezug (nachErstbezug 90) = .keines ∧
+    fenster ⟨2019, 8, 1⟩ .spaetereUeberlassungGrundkosten true 8 beispielErstbezug (nachErstbezug 90) = .nummer 1 ∧
+    fenster ⟨2006, 9, 30⟩ .spaetereUeberlassungGrundkosten true 11 beispielErstbezug (nachErstbezug 150) = .offen ∧
+    fenster ⟨2006, 10, 1⟩ .spaetereUeberlassungGrundkosten true 11 beispielErstbezug (nachErstbezug 150) = .vorfassung ∧
+    fenster ⟨2006, 9, 30⟩ .spaetereUeberlassungGrundkosten true 16 beispielErstbezug (nachErstbezug 200) = .uebergang ∧
+    fenster ⟨2006, 9, 30⟩ .spaetereUeberlassungGrundkosten false 16 beispielErstbezug (nachErstbezug 200) = .offen ∧
+    fenster ⟨2006, 9, 30⟩ .sonstiger true 16 beispielErstbezug (nachErstbezug 200) = .keines ∧
+    antragZulaessig ⟨2006, 10, 1⟩ .erstueberlassungZusicherungNach2000 true 11 beispielErstbezug (nachErstbezug 150) 0 = .ja := by decide +kernel
 
 /-- Die Fenster der Vorfassung und die Verlängerung, beidseitig. -/
 theorem altes_fenster_grenzen :
-    let z1 := fun n m => fenster ⟨2010, 1, 1⟩ .erstueberlassungZusicherungNach2000 true n m
-    let z2 := fun n => fenster ⟨2010, 1, 1⟩ .spaetereUeberlassungGrundkosten true n 0
-    z1 10 119 = .keines ∧ z1 10 120 = .vorfassung ∧ z1 14 180 = .vorfassung ∧ z1 14 181 = .keines ∧
+    let z1 := fun n t => fenster ⟨2010, 1, 1⟩ .erstueberlassungZusicherungNach2000 true n beispielErstbezug t
+    let z2 := fun n => fenster ⟨2010, 1, 1⟩ .spaetereUeberlassungGrundkosten true n beispielErstbezug beispielErstbezug
+    z1 10 ⟨2010, 1, 15⟩ = .keines ∧ z1 10 ⟨2010, 1, 16⟩ = .vorfassung ∧ z1 14 ⟨2015, 1, 15⟩ = .vorfassung ∧ z1 14 ⟨2015, 1, 16⟩ = .keines ∧
     z2 10 = .keines ∧ z2 11 = .vorfassung ∧ z2 15 = .vorfassung ∧ z2 16 = .uebergang ∧ z2 20 = .uebergang ∧ z2 21 = .keines ∧
-    fenster ⟨2010, 1, 1⟩ .spaetereUeberlassungGrundkosten false 11 0 = .keines ∧
-    fenster ⟨2010, 1, 1⟩ .spaetereUeberlassungGrundkosten false 16 0 = .keines := by decide +kernel
+    fenster ⟨2010, 1, 1⟩ .spaetereUeberlassungGrundkosten false 11 beispielErstbezug beispielErstbezug = .keines ∧
+    fenster ⟨2010, 1, 1⟩ .spaetereUeberlassungGrundkosten false 16 beispielErstbezug beispielErstbezug = .keines := by decide +kernel
 
-/-- Nach Ablauf des 30. Jahres (mehr als 360 Monate) gibt es keinen Anspruch nach lit a. -/
-theorem litA_nach_30_jahren_nie (s : Nat) (o : Objekt) (m : Nat) (h : 360 < m) :
-    litA s o m = false := by
-  simp [litA]; omega
+/-- Nach Ablauf des 30. Jahres (nach dem 30. Jahrestag des Erstbezugs) gibt es keinen Anspruch nach lit a. -/
+theorem litA_nach_30_jahren_nie (s : Nat) (o : Objekt) (e t : Datum) (h : Datum.lt (e.plusJahre 30) t = true) :
+    litA s o e t = false := by
+  simp [litA, Datum.le_eq_false_of_lt _ _ h]
 
 /-- Lit a (heutige Fassung) verlangt alles zugleich: Fehlt eine Voraussetzung, gibt es keinen Anspruch nach lit a. -/
-theorem litA_verlangt_alles (s : Nat) (o : Objekt) (m : Nat) (h : litA s o m = true) :
+theorem litA_verlangt_alles (s : Nat) (o : Objekt) (e t : Datum) (h : litA s o e t = true) :
     o.oeffentlichGefoerdert = true ∧ o.foerderungBeiAbschluss = true ∧ s < o.einmalbetragCentJeM2 ∧
-    (o.geschaeftsraum = true ∨ 40 < o.nutzflaecheM2) ∧ o.anlass ≠ .sonstiger ∧ m ≤ 360 := by
+    (o.geschaeftsraum = true ∨ 40 < o.nutzflaecheM2) ∧ o.anlass ≠ .sonstiger ∧ Datum.le t (e.plusJahre 30) = true := by
   simp [litA] at h
   grind
 
@@ -546,9 +560,9 @@ theorem bauberechtigte_nur_litB (d : Datum) (u : Uebertragung) (o : Objekt) (a :
 /-- Außerhalb des Kreises gibt es bei neuen Verträgen nie einen Anspruch nach lit a. -/
 theorem ausser_kreis_kein_litA (d : Datum) (hd : nachInkrafttreten2019 d = true) (u : Uebertragung) (o : Objekt) (a : Bool)
     (g : Option Datum) (k : Option (Nat × Nat)) : (anspruch d u o a .nein g k).litA = .nein := by
-  have h15 : litAStand15c d schwelleEinmalbetragCent o u.monateSeitErstbezug .nein = .nein := by
+  have h15 : litAStand15c d schwelleEinmalbetragCent o u.erstbezug u.stichtag .nein = .nein := by
     simp only [litAStand15c, ite_eq_left hd]; split <;> rfl
-  have h21 : litAMit21a d o u.monateSeitErstbezug .nein = .nein := by
+  have h21 : litAMit21a d o u.erstbezug u.stichtag .nein = .nein := by
     simp only [litAMit21a, ite_eq_left hd]; split <;> simp
   simp only [anspruch]
   split
@@ -577,7 +591,8 @@ def beispielObjekt : Objekt where
 /-- Voraussetzungen des § 15b: seit 17 Jahren (204 Monate) in Miete, Übernahme und Preis in Ordnung. -/
 def beispielUebertragung : Uebertragung where
   erstUeberlassungMiete := true
-  monateSeitErstbezug := 204
+  erstbezug := beispielErstbezug
+  stichtag := nachErstbezug 204
   erwerberUebernimmt := true
   preisAngemessen := true
 
@@ -587,8 +602,8 @@ theorem anspruch_beispiele :
     let d : Datum := ⟨2019, 8, 1⟩
     anspruch d beispielUebertragung beispielObjekt false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .nein⟩ ∧
     anspruch d beispielUebertragung beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .ja⟩ ∧
-    anspruch d { beispielUebertragung with monateSeitErstbezug := 420 } beispielObjekt false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ ∧
-    anspruch d { beispielUebertragung with monateSeitErstbezug := 420 } beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .ja⟩ ∧
+    anspruch d { beispielUebertragung with stichtag := nachErstbezug 420 } beispielObjekt false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ ∧
+    anspruch d { beispielUebertragung with stichtag := nachErstbezug 420 } beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .ja⟩ ∧
     anspruch d { beispielUebertragung with preisAngemessen := false } beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ ∧
     anspruch d beispielUebertragung beispielObjekt true .nein (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .offen⟩ ∧
     anspruch d beispielUebertragung beispielObjekt true .offen (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.offen, .offen⟩ ∧
@@ -598,7 +613,7 @@ theorem anspruch_beispiele :
 
 /-- Ältere Verträge: keine Grenze von 30 Jahren und keine von 40 m², aber Förderung heute aufrecht; Grenztage 2002 und 2019. -/
 theorem anspruch_altvertrag_beispiele :
-    let spaet := { beispielUebertragung with monateSeitErstbezug := 420 }
+    let spaet := { beispielUebertragung with stichtag := nachErstbezug 420 }
     let klein := { beispielObjekt with nutzflaecheM2 := 38 }
     anspruch ⟨2019, 7, 31⟩ spaet klein false .nein (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.ja, .nein⟩ ∧
     anspruch ⟨2019, 8, 1⟩ spaet klein false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0)) = ⟨.nein, .nein⟩ ∧
@@ -635,7 +650,7 @@ theorem abs21a_anspruch :
 /-- § 39 Abs 21a mit den Grenzen des lit a: bis zum 360. Monat (danach offen); vor dem 1. Jänner 2002 offen. -/
 theorem abs21a_grenzen :
     let o := { beispielObjekt with einmalbetragCentJeM2 := 100 }
-    let lit := fun v m => (anspruch v { beispielUebertragung with monateSeitErstbezug := m } o false .ja (some ⟨1995, 1, 1⟩)
+    let lit := fun v m => (anspruch v { beispielUebertragung with stichtag := nachErstbezug m } o false .ja (some ⟨1995, 1, 1⟩)
       (some (1000, 501))).litA
     lit ⟨2019, 8, 1⟩ 360 = .ja ∧ lit ⟨2019, 8, 1⟩ 361 = .offen ∧ lit ⟨2002, 1, 1⟩ 204 = .ja ∧
     lit ⟨2001, 12, 31⟩ 204 = .offen ∧
@@ -646,15 +661,15 @@ theorem abs21a_grenzen :
 /-- Grenzen: 41 m² genügen, ein Cent über 50 Euro genügt (in der Vorfassung nicht genau 50 Euro); `anspruch` rechnet mit der
     Nominalschwelle; das Angebot braucht die Voraussetzungen des § 15b; die Fenster der Vorfassung für sich. -/
 theorem grenzen_beispiele :
-    litA schwelleEinmalbetragCent { beispielObjekt with nutzflaecheM2 := 41 } 204 = true ∧
-    litA schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 5001 } 204 = true ∧
+    litA schwelleEinmalbetragCent { beispielObjekt with nutzflaecheM2 := 41 } beispielErstbezug (nachErstbezug 204) = true ∧
+    litA schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 5001 } beispielErstbezug (nachErstbezug 204) = true ∧
     litAVorfassung schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 5000 } = false ∧
     litAVorfassung schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 5001 } = true ∧
     (anspruch ⟨2019, 8, 1⟩ beispielUebertragung { beispielObjekt with einmalbetragCentJeM2 := 6000 } false .ja (some ⟨2008, 1, 1⟩) (some (1000, 0))).litA = .ja ∧
-    (anspruch ⟨2019, 8, 1⟩ { beispielUebertragung with monateSeitErstbezug := 60 } beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0))).litB = .nein ∧
-    imAltenFenster .spaetereUeberlassungGrundkosten 15 0 = true ∧ imAltenFenster .spaetereUeberlassungGrundkosten 16 0 = false ∧
-    imAltenFenster .sonstiger 12 150 = false ∧
-    antragZulaessig ⟨2006, 9, 30⟩ .spaetereUeberlassungGrundkosten true 11 150 0 = .offen := by decide +kernel
+    (anspruch ⟨2019, 8, 1⟩ { beispielUebertragung with stichtag := nachErstbezug 60 } beispielObjekt true .ja (some ⟨2008, 1, 1⟩) (some (1000, 0))).litB = .nein ∧
+    imAltenFenster .spaetereUeberlassungGrundkosten 15 beispielErstbezug beispielErstbezug = true ∧ imAltenFenster .spaetereUeberlassungGrundkosten 16 beispielErstbezug beispielErstbezug = false ∧
+    imAltenFenster .sonstiger 12 beispielErstbezug (nachErstbezug 150) = false ∧
+    antragZulaessig ⟨2006, 9, 30⟩ .spaetereUeberlassungGrundkosten true 11 beispielErstbezug (nachErstbezug 150) 0 = .offen := by decide +kernel
 
 /-- Beispielperson mit Aufenthalt und Zeugnis. -/
 def beispielPerson : Person := ⟨false, none, some ⟨2020, 5, 1⟩, true, false⟩
@@ -675,28 +690,30 @@ example : anspruch ⟨2019, 8, 1⟩ { beispielUebertragung with nurBauberechtigt
 
 /-- Fehlende Voraussetzungen der lit a: 40 m² (nicht mehr als 40), Einmalbetrag genau 50 Euro (nicht
     mehr als 50), nicht gefördert; als Geschäftsraum entfällt die Flächengrenze. -/
-example : litA schwelleEinmalbetragCent { beispielObjekt with nutzflaecheM2 := 40 } 204 = false ∧
-    litA schwelleEinmalbetragCent { beispielObjekt with geschaeftsraum := true, nutzflaecheM2 := 30 } 204 = true ∧
-    litA schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 5000 } 204 = false ∧
-    litA schwelleEinmalbetragCent { beispielObjekt with oeffentlichGefoerdert := false } 204 = false ∧
-    litA schwelleEinmalbetragCent { beispielObjekt with anlass := .sonstiger } 204 = false ∧
-    litA schwelleEinmalbetragCent { beispielObjekt with anlass := .spaetereUeberlassungGrundkosten } 204 = true ∧
-    litA schwelleEinmalbetragCent beispielObjekt 360 = true ∧ litA schwelleEinmalbetragCent beispielObjekt 361 = false := by
+example : litA schwelleEinmalbetragCent { beispielObjekt with nutzflaecheM2 := 40 } beispielErstbezug (nachErstbezug 204) = false ∧
+    litA schwelleEinmalbetragCent { beispielObjekt with geschaeftsraum := true, nutzflaecheM2 := 30 } beispielErstbezug (nachErstbezug 204) = true ∧
+    litA schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 5000 } beispielErstbezug (nachErstbezug 204) = false ∧
+    litA schwelleEinmalbetragCent { beispielObjekt with oeffentlichGefoerdert := false } beispielErstbezug (nachErstbezug 204) = false ∧
+    litA schwelleEinmalbetragCent { beispielObjekt with anlass := .sonstiger } beispielErstbezug (nachErstbezug 204) = false ∧
+    litA schwelleEinmalbetragCent { beispielObjekt with anlass := .spaetereUeberlassungGrundkosten } beispielErstbezug (nachErstbezug 204) = true ∧
+    litA schwelleEinmalbetragCent beispielObjekt beispielErstbezug (nachErstbezug 360) = true ∧ litA schwelleEinmalbetragCent beispielObjekt beispielErstbezug (nachErstbezug 361) = false := by
   decide
 
 /-- Mit der Schwelle ab 1. April 2026 (95,17 Euro): 95,17 Euro genau reichen nicht (nicht mehr als), 95,18 Euro
     schon; 60 Euro, die über der alten Nominalschwelle von 50 Euro liegen, reichen nicht mehr. -/
-example : litA schwelleEinmalbetragCent2026 { beispielObjekt with einmalbetragCentJeM2 := 9517 } 204 = false ∧
-    litA schwelleEinmalbetragCent2026 { beispielObjekt with einmalbetragCentJeM2 := 9518 } 204 = true ∧
-    litA schwelleEinmalbetragCent2026 { beispielObjekt with einmalbetragCentJeM2 := 6000 } 204 = false ∧
-    litA schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 6000 } 204 = true := by decide
+example : litA schwelleEinmalbetragCent2026 { beispielObjekt with einmalbetragCentJeM2 := 9517 } beispielErstbezug (nachErstbezug 204) = false ∧
+    litA schwelleEinmalbetragCent2026 { beispielObjekt with einmalbetragCentJeM2 := 9518 } beispielErstbezug (nachErstbezug 204) = true ∧
+    litA schwelleEinmalbetragCent2026 { beispielObjekt with einmalbetragCentJeM2 := 6000 } beispielErstbezug (nachErstbezug 204) = false ∧
+    litA schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 6000 } beispielErstbezug (nachErstbezug 204) = true := by decide
 
 /-- Abs 2 und 3: Übertragung innerhalb von fünf Jahren geht nur an eine gemeinnützige Bauvereinigung;
     bloß Bauberechtigte nur bei lit b oder an eine Bauvereinigung. -/
 example :
-    voraussetzungen15b { beispielUebertragung with monateSeitErstbezug := 60 } false false = false ∧
-    voraussetzungen15b { beispielUebertragung with monateSeitErstbezug := 60 } true false = true ∧
-    voraussetzungen15b { beispielUebertragung with monateSeitErstbezug := 61 } false false = true ∧
+    voraussetzungen15b { beispielUebertragung with stichtag := nachErstbezug 60 } false false = false ∧
+    voraussetzungen15b { beispielUebertragung with stichtag := nachErstbezug 60 } true false = true ∧
+    voraussetzungen15b { beispielUebertragung with stichtag := nachErstbezug 61 } false false = true ∧
+    voraussetzungen15b { beispielUebertragung with stichtag := ⟨2005, 1, 15⟩ } false false = false ∧
+    voraussetzungen15b { beispielUebertragung with stichtag := ⟨2005, 1, 16⟩ } false false = true ∧
     voraussetzungen15b { beispielUebertragung with nurBauberechtigt := true } false false = false ∧
     voraussetzungen15b { beispielUebertragung with nurBauberechtigt := true } false true = true ∧
     voraussetzungen15b { beispielUebertragung with nurBauberechtigt := true } true false = true := by decide
@@ -704,8 +721,8 @@ example :
 /-- Antragsfenster bei neuen Verträgen: im 8. Vertragsjahr zulässig, ein zweiter Antrag im selben Fenster nicht; im 5. und 21. Jahr gar
     nicht; bei der Vorfassung ist ein zweiter offen. -/
 example :
-    let n := fun j a => antragZulaessig ⟨2019, 9, 1⟩ .sonstiger false j 90 a
-    let alt := fun j a => antragZulaessig ⟨2010, 1, 1⟩ .spaetereUeberlassungGrundkosten true j 90 a
+    let n := fun j a => antragZulaessig ⟨2019, 9, 1⟩ .sonstiger false j beispielErstbezug (nachErstbezug 90) a
+    let alt := fun j a => antragZulaessig ⟨2010, 1, 1⟩ .spaetereUeberlassungGrundkosten true j beispielErstbezug (nachErstbezug 90) a
     n 8 0 = .ja ∧ n 9 1 = .nein ∧ n 5 0 = .nein ∧ n 21 0 = .nein ∧ n 11 0 = .ja ∧
     alt 11 0 = .ja ∧ alt 11 1 = .offen ∧ alt 16 0 = .ja ∧ alt 16 1 = .nein ∧ alt 8 0 = .nein := by decide +kernel
 

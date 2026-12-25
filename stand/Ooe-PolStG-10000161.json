@@ -17,7 +17,11 @@
       "land": "Oberösterreich",
       "notiz": "nur zitiert (Tatbestand in § 10 Abs 1 lit a)",
       "dateien": [
-        "AustrianLawLean/OoePolStG/Strafrahmen.lean"
+        "AustrianLawLean/OoePolStG/Strafrahmen.lean",
+        "AustrianLawLean/OoePolStG/Tatbestaende.lean"
+      ],
+      "historisch": [
+        "LOO40014519"
       ]
     },
     {
@@ -32,7 +36,8 @@
       "land": "Oberösterreich",
       "notiz": "Abs 2 (Veranlassen der Bettelei) in § 10 Abs 1 lit c",
       "dateien": [
-        "AustrianLawLean/OoePolStG/Strafrahmen.lean"
+        "AustrianLawLean/OoePolStG/Strafrahmen.lean",
+        "AustrianLawLean/OoePolStG/Tatbestaende.lean"
       ]
     },
     {
@@ -47,7 +52,9 @@
       "land": "Oberösterreich",
       "notiz": "Strafbestimmungen Abs 1 bis 3",
       "dateien": [
-        "AustrianLawLean/OoePolStG/Strafrahmen.lean"
+        "AustrianLawLean/Landespolizeistrafrecht/Tatbestaende.lean",
+        "AustrianLawLean/OoePolStG/Strafrahmen.lean",
+        "AustrianLawLean/OoePolStG/Tierhaltung.lean"
       ]
     },
     {
@@ -64,6 +71,76 @@
         "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
       ],
       "notiz": "nur Abs 3 Z 3 (Verweis auf § 35 VStG) zitiert"
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40015454",
+      "hash": "sha256:eac888c01b3394bcbc79f2accd5ad25c8b13b7ad09e514d61746d495d4db30e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Tatbestaende.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40014521",
+      "hash": "sha256:f277f25926ccfe3ecad0df232f3bdacfe0c43bae8f2cc7cc17af07d00f6ee9b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Tatbestaende.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40017864",
+      "hash": "sha256:02e293495b773db82164edb78c7c64e8e6c65829cdef886b2b56acd35fd99f03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Tierhaltung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO12001931",
+      "hash": "sha256:9258223ccd216d297033f2d8b1d34f2c0898f43ba79f50a2067809acb1bbfc74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Tierhaltung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40017865",
+      "hash": "sha256:2206da76fdfb04c4c7f6561fa1f1690243dfdd53a5cbe4be3fb915ee0237b2c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Tierhaltung.lean"
+      ],
+      "land": "Oberösterreich"
     }
   ]
 }

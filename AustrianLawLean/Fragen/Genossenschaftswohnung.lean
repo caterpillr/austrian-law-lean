@@ -74,9 +74,9 @@ open WGG.Eigentum in
     **Antwort:** Ja: Bei Verträgen ab dem 1. August 2019 liegt das achte Jahr im Fenster vom sechsten bis zehnten Jahr; je Fenster ist nur
     ein Antrag möglich, der nächste erst ab dem elften Jahr (§ 15e Abs 1 WGG). Voraussetzung ist ein Anspruch nach § 15c lit a. -/
 theorem frage_antrag_im_achten_jahr :
-    antragZulaessig ⟨2019, 9, 1⟩ .spaetereUeberlassungGrundkosten true 8 90 0 = .ja ∧
-    antragZulaessig ⟨2019, 9, 1⟩ .spaetereUeberlassungGrundkosten true 9 100 1 = .nein ∧
-    antragZulaessig ⟨2019, 9, 1⟩ .spaetereUeberlassungGrundkosten true 11 130 0 = .ja := by
+    antragZulaessig ⟨2019, 9, 1⟩ .spaetereUeberlassungGrundkosten true 8 beispielErstbezug (nachErstbezug 90) 0 = .ja ∧
+    antragZulaessig ⟨2019, 9, 1⟩ .spaetereUeberlassungGrundkosten true 9 beispielErstbezug (nachErstbezug 100) 1 = .nein ∧
+    antragZulaessig ⟨2019, 9, 1⟩ .spaetereUeberlassungGrundkosten true 11 beispielErstbezug (nachErstbezug 130) 0 = .ja := by
   decide +kernel
 
 open WGG.Eigentum in
@@ -84,10 +84,10 @@ open WGG.Eigentum in
     jetzt schon einen Antrag stellen? **Antwort:** Nein. Für Verträge vor dem 1. August 2019 gilt das alte Fenster: im 11. bis 15.
     Vertragsjahr (§ 15e Abs 1 idF vor 2019, § 39 Abs 37 Satz 1 WGG), und wenn die Förderung dann noch läuft, auch im 16. bis 20. Jahr. -/
 theorem frage_antrag_altvertrag :
-    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten true 8 96 0 = .nein ∧
-    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten true 11 130 0 = .ja ∧
-    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten true 16 190 0 = .ja ∧
-    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten false 16 190 0 = .nein := by
+    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten true 8 beispielErstbezug (nachErstbezug 96) 0 = .nein ∧
+    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten true 11 beispielErstbezug (nachErstbezug 130) 0 = .ja ∧
+    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten true 16 beispielErstbezug (nachErstbezug 190) 0 = .ja ∧
+    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten false 16 beispielErstbezug (nachErstbezug 190) 0 = .nein := by
   decide +kernel
 
 open WGG.Eigentum in
@@ -100,7 +100,7 @@ open WGG.Eigentum in
     den ersten Jahren neben dem Entgelt eingehoben wurden (§ 39 Abs 21a WGG). -/
 theorem frage_nach_30_jahren :
     let o := { beispielObjekt with anlass := .spaetereUeberlassungGrundkosten }
-    let u := { beispielUebertragung with monateSeitErstbezug := 420 }
+    let u := { beispielUebertragung with stichtag := nachErstbezug 420 }
     let g : Option Grundlagen.Datum := some ⟨2008, 1, 1⟩
     let k : Option (Nat × Nat) := some (1000, 0)
     anspruch ⟨2021, 1, 1⟩ u o false .ja g k = ⟨.nein, .nein⟩ ∧ anspruch ⟨2021, 1, 1⟩ u o true .ja g k = ⟨.nein, .ja⟩ ∧
