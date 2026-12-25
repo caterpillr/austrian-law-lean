@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.NO.PolitischExponiert
+import AustrianLawLean.WiEReG.Eigentuemer
 
 /-!
 # Gewerbeordnung: Welche Betriebe auf Geldwäsche achten müssen und was diese Begriffe bedeuten (§§ 365m, 365m1, 365n, 365n1 GewO 1994)
@@ -136,6 +137,7 @@ in der Fassung der Richtlinie (EU) 2018/843) gilt die Schwelle nur für die Verm
 * **Ein Händler ist ab 10 000 Euro in bar erfasst, auch wenn er den Betrag in verbundenen Teilzahlungen bekommt (`haendler_zehntausend_bar`).**
 * **Ein Versicherungsagent ohne Prämienempfang fällt nur heraus, wenn zusätzlich keine konkurrierenden Produkte oder nur Nebentätigkeit vorliegen (`versicherungsvermittler_ausnahme`).**
 * **Beim Makler sagt das Gesetz eine Schwelle nur zur Miete (`makler_kauf_offen`).**
+* **Wer nach dem Registergesetz (WiEReG) wirtschaftlicher Eigentümer ist, ist es auch hier; wer es danach nicht ist, kann es aus einem anderen Grund sein (`wiereg_eigentuemer_zaehlt`).**
 * **Unternehmensberater sind bei allen fünf Diensten erfasst, andere Gewerbetreibende nur bei der Bereitstellung eines Sitzes (`berater_und_buero`).**
 
 ## Annahmen
@@ -189,7 +191,7 @@ Die Verordnungsermächtigungen, die Aufsicht der Behörde (§ 365m1 Abs 3 Satz 3
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 365m, 365m1, 365n, 365n1 GewO 1994 | `haendler_zehntausend_bar`, `makler_kauf_offen`, `berater_und_buero`, `versicherungsvermittler_ausnahme`, `geldwaesche_begriffe`, `risiko_und_verfahren`
+-- Modultabelle: §§ 365m, 365m1, 365n, 365n1 GewO 1994 | `haendler_zehntausend_bar`, `makler_kauf_offen`, `berater_und_buero`, `versicherungsvermittler_ausnahme`, `geldwaesche_begriffe`, `wiereg_eigentuemer_zaehlt`, `risiko_und_verfahren`
 
 namespace AustrianLawLean.GewO.Geldwaesche365m
 
@@ -577,13 +579,21 @@ theorem geldwaesche_begriffe :
     gezielteSanktion t .andere true true = some (false, false) ∧ gezielteSanktion t .einfrieren false true = some (false, false) ∧
     wichtigesAmt ⟨2024, 12, 13⟩ false .regierung = none := by decide
 
+/-- **§ 365n Z 3:** Das Ergebnis des WiEReG-Moduls (`AustrianLawLean.WiEReG.Eigentuemer.istWirtschaftlicherEigentuemer`, Anteile bei Gesellschaften) genügt; fehlt es, entscheiden die übrigen Wege. -/
+theorem wiereg_eigentuemer_zaehlt :
+    let t := fassung365m
+    let w := fun p => Wertung.ofBool (AustrianLawLean.WiEReG.Eigentuemer.istWirtschaftlicherEigentuemer 10000 [.person 1 3000, .person 2 7000, .person 3 0] [] p)
+    wirtschaftlicherEigentuemer t true .nein .nein (w 1) = some .ja ∧ wirtschaftlicherEigentuemer t true .nein .nein (w 3) = some .nein ∧
+    wirtschaftlicherEigentuemer t true .ja .nein (w 3) = some .ja := by decide
+
 /-- Risiko, Überwacher, Bestandteile. -/
 theorem risiko_und_verfahren :
     let t := fassung365m
     pflichtenN1 t false = some [] ∧
     pflichtenN1 t true = some [.risikenBewerten, .bewertungAufzeichnen, .strategienUndKontrollen, .sanktionsumgehungMindern, .verhaeltnismaessig, .genehmigungDurchFuehrungsebene, .ueberwachenUndVerbessern] ∧
     ueberwacher t true = some .beauftragter ∧ ueberwacher t false = some .gewerbetreibender ∧
-    (bestandteileAbs4 t .nein .nein).map (fun u => (u.jedenfalls.length, u.offen)) = some (9, []) ∧
+    bestandteileAbs4 t .nein .nein = some ⟨[.grundsaetzeKontrollenVerfahren, .risikomanagementpraxis, .sorgfaltspflichtenAuchBeiNeuenProdukten, .verdachtsmeldungen, .aufbewahrungVonUnterlagen,
+      .interneKontrolle, .einhaltungDerVorschriften, .regelmaessigeUeberpruefungDerArbeit, .zuverlaessigkeitspruefungDerBeschaeftigten], []⟩ ∧
     (bestandteileAbs4 t .ja .nein).map (fun u => (u.jedenfalls.length, u.jedenfalls.getLast?)) = some (10, some .beauftragterAufFuehrungsebene) ∧
     (bestandteileAbs4 t .nein .ja).map (fun u => (u.jedenfalls.length, u.jedenfalls.getLast?)) = some (10, some .unabhaengigePruefung) ∧
     (bestandteileAbs4 t .offen .ja).map (fun u => (u.jedenfalls.length, u.offen)) = some (10, [.beauftragterAufFuehrungsebene]) ∧

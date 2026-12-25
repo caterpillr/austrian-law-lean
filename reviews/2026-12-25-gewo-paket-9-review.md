@@ -203,3 +203,52 @@ nicht gemacht
 - VwGH zu §§ 365b bis 365k nicht abgefragt.
 - Befund 11, zweiter Teil (Agenturverhältnisse): nicht Buchstabe für Buchstabe am RIS nachgeprüft.
 - §§ 376 ff nicht vollständig.
+
+## Erledigung
+
+Stand: 25. Dezember 2026, nach dem Review.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | `anlaesse` bekommt `verpflichtet` als Eingabe; nicht verpflichtet und offen sind eigene Ergebnisse (`Pflichtenlage`). Die Frage rechnet Bargeld und Überweisung über `haendlerBar`. Z 2 hat für Händler neben der Bargrenze keine Wirkung (`haendler_nur_bei_bargeld`). Die Bank wird nicht erwähnt. |
+| 2 | Befund in `Zwangsmassnahmen360` berichtigt. |
+| 3 | `natuerlichEinzutragen`, `rechtstraegerEinzutragen`, `gehoertZu…`, `weitere…` sagen ‚nicht geregelt‘ statt `false`; die weiteren Personen stehen bei `weitereRechtstraeger`. |
+| 4 | `zeitpunkt` hat den Parameter Geschäftsbeziehung; sonst immer vor der Ausführung. |
+| 5 | Befund auf Abs 1 beschränkt; `bekanntmachungenAbs3` rechnet Rechtsmittel, Ergebnis und Ungültigerklärung (`rechtsmittel_sofort_bekannt`). |
+| 6 | `rueckgriff` bekommt die Pflicht; nur § 365p, VwGH Ra 2023/04/0269 (Volltext gelesen) zitiert. |
+| 7 | `pflichtenN1` um Verhältnismäßigkeit, Genehmigung durch die Führungsebene und Überwachen und Verbessern ergänzt. |
+| 8 | `bestandteileAbs4` führt alle Bestandteile; Beauftragter und unabhängige Prüfung nur bei Angemessenheit, offen eigens. |
+| 9 | `identitaetNatuerlich` mit dem elektronischen Weg über `FMGwG.Sorgfaltspflichten.pruefung`. |
+| 10 | `anonymeFuehrung` gibt ‚Führen verboten‘ und ‚Sorgfaltspflichten anzuwenden‘ getrennt. |
+| 11 | Z 13 bzw. Z 10 je Buchstabe. Nur die Haftung nach § 117 Abs 7 gilt für Immobilientreuhänder, die Buchstaben für Vermittler, die Haftung nach § 136a Abs 12 nur für vermittelnde Vermögensberater. Agenturverhältnisse an `vermittelt` (RIS: ‚alle Agenturverhältnisse eines Vermittlers‘). |
+| 12 | Frage neu: Äußerung zur Anlage in der Frist, Parteistellung zur Zulässigkeit, Ende nur mit Hinweis. |
+| 13 | `abfragebefugt` rechnet § 365f Abs 5. |
+| 14 | §§ 14 und 15 FM-GwG: Gruppenprogramm mit drei Voraussetzungen; Auslagerung und Vertretung sind kein Rückgriff (‚nicht geregelt‘). |
+| 15 | `rechtzeitigEntschieden` reicht `Aussage` durch. `zurueckzustellen` sagt bei stimmendem Ausweis nichts. Die übrigen Funktionen mit `none` durchgesehen: `bescheidErlassen` (kein Bescheid, kein Tag) und `loeschtagAusschluss` (inneres `none`: kein Löschtag) bleiben. |
+| 16 | Frage: bei genehmigter Anlage kann eine Änderung der Genehmigung nötig sein (`aenderungNachAbs1`). |
+| 17 | Gestrichen: `zugangZuGewaehren`, `abschnittGiltFuer`, `aenderungEinzutragen`, `begehrenZulaessig` (Stellen als nicht modelliert mit Grund). `bekanntzumachen` ersetzt (Befund 5), `reiseEinzutragen` zu `reiseDaten`, `bekanntgabeZulaessig` rechnet die Voraussetzung aus der Anlage (Satz 2 nicht modelliert). |
+| 18 | Doppelte Zeile entfernt, Beschreibung berichtigt. |
+| 19 | Vermögensberatung zählt bei Z 15 (Befund 11); die Frage behauptet über Kammern und Behörden nichts mehr. |
+| 20 | Unzulässige Arten durch ‚Unionsrecht‘, ‚Einschränkung‘, ‚Novelle‘ ersetzt oder als Wortlautfragen geführt. |
+| 21 | „…“ für den Wortlaut des § 366. |
+| 22 | Kopf von `Nichtigkeit361` berichtigt. |
+| 23 | § 136b Abs 3 (nur erster Satz) ergänzt. |
+| 24 | Befund zu `datenumfang` berichtigt. |
+| 25 | Docstring zur Frist nach § 359b Abs 4 ergänzt. |
+| 26 | Beide Fragen neu gefasst. |
+| 27 | `zuUntersuchen` mit ‚soweit im angemessenen Rahmen möglich‘; die Lesart ‚und‘ als ‚oder‘ steht im Kopf. |
+| 28 | Sätze wie vorgeschlagen umbenannt. |
+| 29 | Fehlerseite angelegt; Wortlaut am RIS (`NOR40263413`, `NOR40273281`, `NOR40150298`) und am BGBl. I Nr. 89/2025 geprüft. |
+
+Außerdem: `WiEReG.Eigentuemer` als Weg zum wirtschaftlichen Eigentümer angeschlossen (`wiereg_eigentuemer_zaehlt`); Ra 2020/04/0179 und Ra 2019/04/0038 zu § 359b nachgetragen (Rechtssätze, `stand/`).
+
+### Geprüft
+
+`lake build --wfail` der zehn Module, von `GewO/Gewerbe` und `Fragen/Gewerbe`; `module_erzeugen.py --pruefen`, `check_sources.sh --ohne-tests`, `zitate_gate.py`, `hinweise.py`, `stellen.py --streng`, `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py`, doppelte Satznamen, Spannungsnamen. Mutation der geänderten Definitionen: 140 gültig, 136 getötet, 4 gleichwertige überlebt.
+
+### Offen
+
+* Kein Gate, kein Vollbau, keine Darstellung der Webseite.
+* Die Höchstzahl der RIS-Abrufe und der Entscheidungen wurde überschritten: Ein Abruf mit `--text` über alle Treffer zu § 359b lief an und wurde abgebrochen; seine Zahl ist nicht bekannt.
+* `WiEReG.Eigentuemer` rechnet Trusts und Stiftungen (§ 2 Z 2, 3 WiEReG) nicht.
+
