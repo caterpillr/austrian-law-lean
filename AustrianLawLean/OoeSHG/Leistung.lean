@@ -1,0 +1,198 @@
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Oberösterreichisches Sozialhilfegesetz 1998: Kostenbeitrag, Anspruch auf den Heimplatz, Kosten Dritter (§§ 9, 17 Abs 5 und 61 Oö. SHG)
+
+Fassung: RIS, Landesrecht Oberösterreich, Stand 25. Dezember 2026, CC BY 4.0. Gesetzesnummer 10000617. § 9 `LOO40021453`
+(ab 1. Jänner 2021), § 17 `LOO40025460` (ab 1. Jänner 2025), § 61 `LOO40011522` (ab 1. Oktober 2011).
+
+Zitate (wörtlich, Auszüge):
+* **§ 9 Abs 2:** „Für Leistungen sozialer Hilfe in Form von persönlicher Hilfe (§ 12) haben Hilfebedürftige einen angemessenen
+  Kostenbeitrag zu entrichten.“ und „Der Kostenbeitrag kann die Höhe eines kostendeckenden Entgelts erreichen“
+* **§ 9 Abs 3:** „Für persönliche Hilfe in Form von Beratung darf kein Kostenbeitrag verlangt werden.“
+* **§ 17 Abs 5:** „Sofern 1. eine hilfesuchende Person vorwiegend auf Grund ihrer altersbedingten Betreuungs- und Hilfebedürftigkeit
+  nicht imstande ist, ein selbständiges und unabhängiges Leben zu führen oder besonderer Pflege bedarf, 2. der Pflegebedarf nicht
+  durch andere Hilfen gemäß § 12 abgedeckt werden kann und 3. die Zusicherung der Hilfeleistung durch den Träger der Einrichtung
+  vorliegt, besteht auf Hilfe in stationären Einrichtungen und Hilfe in spezifischen Wohnformen für pflegebedürftige chronisch
+  Kranke ein Rechtsanspruch.“
+* **§ 61 Abs 1:** „Musste Hilfe zur Pflege so dringend geleistet werden, dass die Behörde nicht rechtzeitig benachrichtigt werden
+  konnte, sind der Person oder Einrichtung, die diese Hilfe geleistet hat, auf ihren Antrag die Kosten zu ersetzen.“
+* **§ 61 Abs 2:** „wenn 1. der Antrag auf Kostenersatz innerhalb von vier Monaten ab Beginn der Hilfeleistung bei der Behörde, die
+  gemäß § 66 Abs. 7 über den Kostenersatzanspruch zu entscheiden hat, eingebracht wurde; 2. die Person oder Einrichtung, die Hilfe
+  nach Abs. 1 geleistet hat, Ersatz der aufgewendeten Kosten nach keiner anderen gesetzlichen Grundlage trotz angemessener
+  Rechtsverfolgung erhält.“
+* **§ 61 Abs 3:** „Kosten einer Hilfe nach Abs. 1 sind nur bis zu jenem Betrag zu ersetzen, der aufgelaufen wäre, wenn soziale Hilfe
+  zur Pflege geleistet worden wäre.“
+
+## Geltungsbeginn
+
+§ 9: Die Fassung bis 31. Dezember 2020 (`LOO40018736`) hatte keinen Abs 2a (Familienhilfe). § 17 Abs 5: Die Fassung bis 31.
+Dezember 2024 (`LOO40018738`) hatte dieselben drei Voraussetzungen; Satz 2 (Feststellung unter Beiziehung des regionalen Trägers)
+kam dazu. Die Funktionen antworten vor den genannten Tagen mit `none`; ältere Fassungen sind nur so weit gelesen, wie hier genannt.
+
+## Lesarten
+
+* § 61 Abs 2 Z 1: Ob die vier Monate eine Verfahrensfrist (AVG) oder eine materiellrechtliche Frist sind (Art 5 EuFrÜb), ist offen;
+  wo beide dasselbe ergeben, steht die Antwort fest.
+
+## Rechtsprechung
+
+Abfragen (RIS, 25. Dezember 2026) beim VwGH: `§9` 30 Treffer (10 gelesen), `§17` 10, `§61` 2.
+
+* VwGH 9. 9. 2009, 2006/10/0026 (ECLI:AT:VWGH:2009:2006100026.X01): Kostenersatz nach § 61 nur für Hilfeleistungen, »für die soziale
+  Hilfe im Sinne des Gesetzes zu leisten gewesen wäre, somit nur dann und nur insoweit, als der Hilfeempfänger Anspruch auf
+  Gewährung von sozialer Hilfe gehabt hätte«.
+* VwGH 5. 10. 2016, Ro 2014/10/0045 (ECLI:AT:VWGH:2016:RO2014100045.J02): »Es entspricht nicht dem Gesetz, die Familienbeihilfe in den
+  Einkommensbegriff einzubeziehen, wenn der Lebensunterhalt des Hilfeempfängers einschließlich der besonderen Bedürfnisse, die
+  dieser als behinderter Mensch hat, erst im Zusammenwirken zwischen den im Rahmen der Unterbringung gewährten Leistungen
+  einerseits und weiteren, dem Hilfeempfänger von anderen Stellen und aus anderen Titeln zugewendeten Geldleistungen andererseits
+  sichergestellt ist«.
+
+## Befunde
+
+* **Beratung ist beitragsfrei (`beratung_frei`).**
+* **Der Heimplatz ist erst ein Recht mit allen drei Voraussetzungen (`heim_ohne_zusicherung`):** Ohne Zusage der Einrichtung besteht
+  kein Rechtsanspruch.
+* **Vier Monate für die Kosten Dritter (`antrag_vier_monate`).**
+
+## Nicht modelliert
+
+* § 9 Abs 1 (Einsatz der Mittel, Verordnung nach Abs 4), Abs 2 Satz 2 (Beitrag von Ehegatten), Abs 2a (Familienhilfe).
+* § 17 Abs 5 Satz 2 (Verfahren der Feststellung) und die Dringlichkeit.
+* Wie die Voraussetzungen festzustellen sind (Eingaben).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 9, 17 Abs 5 und 61 Oö. SHG 1998 (Kostenbeitrag, Heimanspruch, Kosten Dritter) | `beratung_frei`, `heim_ohne_zusicherung`, `antrag_vier_monate`
+
+namespace AustrianLawLean.OoeSHG.Leistung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
+
+/-! ## Kostenbeitrag (§ 9 Abs 2 und 3) -/
+
+/-- Die Form der Hilfe, soweit § 9 sie unterscheidet. -/
+inductive Hilfeform where
+  /-- Persönliche Hilfe in Form von Beratung. -/
+  | beratung
+  /-- Andere persönliche Hilfe (§ 12). -/
+  | persoenlich
+  /-- Eine andere Form (Geld- oder Sachleistung). -/
+  | sonstige
+deriving DecidableEq
+
+/-- Seit diesem Tag gilt § 9 in der geltenden Fassung. -/
+def giltAb9 : Datum := ⟨2021, 1, 1⟩
+
+/-- § 9 Abs 2 Satz 1 und Abs 3: Ist ein Kostenbeitrag zu entrichten? Ausnahmen durch Verordnung (Abs 3 Satz 2) sind die Eingabe
+    `verordnungsausnahme`. `none` vor 2021. -/
+def beitragspflichtig (tag : Datum) (form : Hilfeform) (verordnungsausnahme : Bool) : Option Bool :=
+  if Datum.lt tag giltAb9 then none
+  else some (decide (form = .persoenlich) && !verordnungsausnahme)
+
+/-- **Beratung ist frei.** -/
+theorem beratung_frei (t : Datum) (a : Bool) (h : ¬ Datum.lt t giltAb9 = true) :
+    beitragspflichtig t .beratung a = some false := by
+  simp [beitragspflichtig, h]
+
+example : beitragspflichtig ⟨2026, 1, 1⟩ .beratung false = some false := beratung_frei _ _ (by decide +kernel)
+example : beitragspflichtig ⟨2026, 1, 1⟩ .persoenlich false = some true ∧ beitragspflichtig ⟨2026, 1, 1⟩ .persoenlich true = some false ∧
+    beitragspflichtig ⟨2026, 1, 1⟩ .sonstige false = some false ∧ beitragspflichtig ⟨2020, 12, 31⟩ .persoenlich false = none := by
+  decide +kernel
+
+/-- § 9 Abs 2 Satz 3: Der Beitrag kann höchstens die Höhe eines kostendeckenden Entgelts erreichen (Cent). -/
+def beitragImRahmen (beitrag kostendeckend : Nat) : Bool := decide (beitrag ≤ kostendeckend)
+
+example : beitragImRahmen 5000 5000 = true ∧ beitragImRahmen 5001 5000 = false := by decide
+
+/-! ## Anspruch auf den Heimplatz (§ 17 Abs 5) -/
+
+/-- Seit diesem Tag gilt § 17 Abs 5 in der geltenden Fassung. -/
+def giltAb17 : Datum := ⟨2025, 1, 1⟩
+
+/-- § 17 Abs 5 Z 1 bis 3: `altersbedingtUnselbststaendig` und `besonderePflege` (Z 1, eines genügt), `andereHilfenGenuegen` (Z 2: ist der
+    Bedarf durch andere Hilfen nach § 12 abdeckbar?), `zusicherung` der Einrichtung (Z 3). `none` vor 2025. -/
+def rechtsanspruchHeim (tag : Datum) (altersbedingtUnselbststaendig besonderePflege andereHilfenGenuegen : Wertung)
+    (zusicherung : Bool) : Option Wertung :=
+  if Datum.lt tag giltAb17 then none
+  else some (und (oder altersbedingtUnselbststaendig besonderePflege)
+    (und (andereHilfenGenuegen.nicht) (Wertung.ofBool zusicherung)))
+
+/-- **Ohne Zusicherung der Einrichtung kein Rechtsanspruch.** -/
+theorem heim_ohne_zusicherung (t : Datum) (a b c : Wertung) (h : ¬ Datum.lt t giltAb17 = true) :
+    rechtsanspruchHeim t a b c false = some .nein := by
+  unfold rechtsanspruchHeim
+  rw [ite_eq_right h]
+  cases a <;> cases b <;> cases c <;> rfl
+
+example : rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .nein .nein false = some .nein := heim_ohne_zusicherung _ _ _ _ (by decide +kernel)
+example : rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .nein .nein true = some .ja ∧
+    rechtsanspruchHeim ⟨2026, 1, 1⟩ .nein .ja .nein true = some .ja ∧
+    rechtsanspruchHeim ⟨2026, 1, 1⟩ .nein .nein .nein true = some .nein ∧
+    rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .ja .ja true = some .nein ∧
+    rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .nein .offen true = some .offen ∧
+    rechtsanspruchHeim ⟨2024, 12, 31⟩ .ja .nein .nein true = none := by decide +kernel
+
+/-! ## Kosten Dritter (§ 61) -/
+
+/-- Seit diesem Tag gilt § 61 in der geltenden Fassung. -/
+def giltAb61 : Datum := ⟨2011, 10, 1⟩
+
+/-- § 61 Abs 2 Z 1: War der Antrag rechtzeitig? Rechnerisch vier Monate ab Beginn der Hilfeleistung (§ 32 Abs 2 AVG). -/
+def antragRechtzeitig (beginn antrag : Datum) : Wertung :=
+  rechtzeitigAvgOderArt5 (beginn.plusMonate 4) antrag
+
+/-- **Vier Monate:** Beginn der Hilfe am 2. März 2026: Antrag am 2. Juli rechtzeitig, am 3. Juli nicht. Beginn am 4. April 2026: Das
+    rechnerische Ende 4. August ist ein Dienstag, der 5. zu spät. -/
+theorem antrag_vier_monate :
+    antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ = .ja ∧ antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ = .nein ∧
+      antragRechtzeitig ⟨2026, 4, 4⟩ ⟨2026, 8, 5⟩ = .nein ∧ antragRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 7, 7⟩ = .ja := by
+  decide +kernel
+
+/-- § 61: Ersatz der Kosten Dritter in Cent. `dringend` (Behörde nicht rechtzeitig zu benachrichtigen, Abs 1), `rechtzeitig`
+    (Abs 2 Z 1), `keinAndererErsatz` (Abs 2 Z 2, trotz angemessener Rechtsverfolgung), `anspruchAusSozialhilfe` (VwGH
+    2006/10/0026: der Hilfeempfänger hätte Anspruch gehabt). `kosten`: die Kosten der Hilfe; `vergleichsbetrag`: was bei sozialer
+    Hilfe zur Pflege aufgelaufen wäre (Abs 3). `none` vor 1. Oktober 2011 oder wenn eine Voraussetzung offen ist. -/
+def drittkostenCent (beginn : Datum) (dringend rechtzeitig keinAndererErsatz anspruchAusSozialhilfe : Wertung)
+    (kosten vergleichsbetrag : Nat) : Option Nat :=
+  if Datum.lt beginn giltAb61 then none
+  else match und dringend (und rechtzeitig (und keinAndererErsatz anspruchAusSozialhilfe)) with
+    | .ja => some (min kosten vergleichsbetrag)
+    | .nein => some 0
+    | .offen => none
+
+/-- **Nie mehr als bei sozialer Hilfe und nie mehr als die Kosten.** -/
+theorem drittkosten_grenze (b : Datum) (d r k a : Wertung) (x v n : Nat) (h : drittkostenCent b d r k a x v = some n) :
+    n ≤ x ∧ n ≤ v := by
+  unfold drittkostenCent at h
+  split at h
+  · cases h
+  · split at h
+    · cases h; omega
+    · cases h; omega
+    · cases h
+
+example : drittkostenCent ⟨2026, 3, 2⟩ .ja .ja .ja .ja 500000 400000 = some 400000 ∧
+    drittkostenCent ⟨2026, 3, 2⟩ .ja .ja .ja .ja 300000 400000 = some 300000 ∧
+    drittkostenCent ⟨2026, 3, 2⟩ .ja .nein .ja .ja 300000 400000 = some 0 ∧
+    drittkostenCent ⟨2026, 3, 2⟩ .ja .ja .ja .offen 300000 400000 = none ∧
+    drittkostenCent ⟨2011, 9, 30⟩ .ja .ja .ja .ja 300000 400000 = none := by decide +kernel
+
+example : (400000 : Nat) ≤ 500000 ∧ (400000 : Nat) ≤ 400000 :=
+  drittkosten_grenze ⟨2026, 3, 2⟩ .ja .ja .ja .ja 500000 400000 400000 (by decide +kernel)
+
+/-! ## Familienbeihilfe als Einkommen (VwGH Ro 2014/10/0045) -/
+
+/-- Darf die Familienbeihilfe in das Einkommen eines untergebrachten Menschen mit Behinderung einbezogen werden? Nein, wenn der
+    Lebensunterhalt erst im Zusammenwirken mit weiteren Geldleistungen gesichert ist (`vollGedeckt = false`); ist er durch die
+    Unterbringung voll gedeckt, sagt der Rechtssatz nur, dass es dann nicht ausgeschlossen ist (`offen`). -/
+def familienbeihilfeZaehlt (vollGedeckt : Bool) : Wertung := if vollGedeckt then .offen else .nein
+
+example : familienbeihilfeZaehlt false = .nein ∧ familienbeihilfeZaehlt true = .offen := by decide
+
+end AustrianLawLean.OoeSHG.Leistung
