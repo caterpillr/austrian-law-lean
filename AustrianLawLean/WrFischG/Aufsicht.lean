@@ -56,6 +56,8 @@ Abfragen am 25. Dezember 2026 (VwGH und Justiz, Suchwort ‚Fischereiaufseher‘
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000446/p29/abs1: Berechtigung zur Ausstellung der Gastkarten.
+* @nicht-modelliert 20000446/p29/abs3: Angaben auf der Gastkarte und Ausweispflicht; ohne Zahl oder Frist.
 * @nicht-modelliert 20000446/p56/abs3: Verordnungsermächtigung zu den Fangstatistiken.
 * @nicht-modelliert 20000446/p57/abs1: Aufgabe der Beaufsichtigung, ohne Schwelle.
 * @nicht-modelliert 20000446/p57/abs2: Pflicht zur Bestellung in entsprechender Anzahl, ohne Zahl.
@@ -138,7 +140,7 @@ offen (Lesart).
 @key p56/abs1
 @key p56/abs2 -/
 def statistikRechtzeitig (k : Fristkalender) (s : Statistik) (fangjahr : Nat) (tag : Datum) : Option Wertung :=
-  if fangjahr < 2014 then none else
+  if fangjahr < 2014 || tag.jahr < fangjahr then none else
     let t := Datum.toTag (stichtagStatistik s fangjahr)
     some ((Ende.aus t (Regel.avg33.ende k t).spaet).rechtzeitig (Datum.toTag tag))
 
