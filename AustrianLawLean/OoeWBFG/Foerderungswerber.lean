@@ -131,8 +131,8 @@ def einkommensgrenzeAnwendbar (f : Fall) : Bool :=
   | _, _ => true
 
 /-- § 7 Abs 1 Z 2 `wobei`-Satz (Lesart): Wohnungen, Wohnhäuser, Eigenheime und Reihenhäuser werden nur an förderbare
-    Personen überlassen. Abweichend davon erlauben Abs 1b und 1c die Überlassung an einen Träger nur für „geförderte
-    Wohnungen oder Wohnhäuser“, nicht für Eigenheime und Reihenhäuser. Für Wohnheime gilt die Regel nicht. -/
+    Personen überlassen. Abweichend davon erlauben Abs 1b und 1c die Überlassung an einen Träger nur für ‚geförderte
+    Wohnungen oder Wohnhäuser‘, nicht für Eigenheime und Reihenhäuser. Für Wohnheime gilt die Regel nicht. -/
 def ueberlassungOk (f : Fall) : Bool :=
   match f.vorhaben with
   | .wohnheime => true

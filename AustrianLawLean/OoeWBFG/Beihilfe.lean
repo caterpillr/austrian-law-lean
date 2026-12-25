@@ -137,7 +137,8 @@ structure Grundlage where
   sonstigeZuschuesseBeantragt : Bool
 
 /-- § 23: Darf eine Wohnbeihilfe gewährt werden („kann“)? `ja`: die Voraussetzungen des Gesetzes sind erfüllt, die Gewährung ist möglich, kein
-    Anspruch. `none` vor dem 8. September 2021.
+    Anspruch. `none` vor dem 8. September 2021. Bei Untermiete (Abs 2a) sagt der Text nicht, welche Voraussetzungen des Abs 1 gelten, und
+    verlangt die Weiterverrechnung des Wohnungsaufwands in gleicher Höhe (hier nicht abgefragt): Das Modell gibt dort höchstens `offen`.
     @key p23/abs1
     @key p23/abs2
     @key p23/abs2a -/
@@ -167,6 +168,8 @@ inductive Personenkreis where
 
 /-- § 24 Abs 1, 3a und 3b: die Wohnbeihilfe in Cent je Monat (Rat, weil die Halbierung ganze Cent verlassen kann; die Rundung regelt das Gesetz
     nicht). `none` vor dem 8. September 2021.
+    **Lesart:** Die Halbierung gilt nach dem Wortlaut des Abs 3a für alle Studierenden ohne Studienbeihilfe; § 23 Abs 4 nennt Abs 3a nur als
+    Sonderregel für Studierende ohne ausreichendes Einkommen, was auch enger verstanden werden kann.
     @key p24/abs1
     @key p24/abs3a
     @key p24/abs3b -/
@@ -210,15 +213,16 @@ def meldungRechtzeitig (k : Fristkalender) (bekannt gemeldet : Datum) : Option W
   if Datum.lt bekannt fassung25Alt then none else some ((fristende k bekannt 1).rechtzeitig (Datum.toTag gemeldet))
 
 /-- § 27 Abs 1: Endabrechnung „längstens“ zwölf Monate nach dem Bezug (die Vorlage „ohne Verzug“ nach Bauende kann früher fällig sein).
-    Natürliche Personen bei Eigenheimen erbringen stattdessen den Nachweis des Bezugs.
+    Natürliche Personen bei Eigenheimen erbringen stattdessen den Nachweis des Bezugs: dort `none` (keine Endabrechnung).
     @key p27/abs1 -/
-def endabrechnungLaengstensGewahrt (k : Fristkalender) (bezug vorgelegt : Datum) : Option Wertung :=
-  if Datum.lt bezug fassung27 then none else some ((fristende k bezug 12).rechtzeitig (Datum.toTag vorgelegt))
+def endabrechnungLaengstensGewahrt (k : Fristkalender) (eigenheimNatuerlich : Bool) (bezug vorgelegt : Datum) : Option Wertung :=
+  if Datum.lt bezug fassung27 || eigenheimNatuerlich then none else some ((fristende k bezug 12).rechtzeitig (Datum.toTag vorgelegt))
 
-/-- § 27 Abs 1: Aufgabe der Rechte an der bisherigen Wohnung binnen sechs Monaten nach dem Bezug (natürliche Person).
+/-- § 27 Abs 1: Aufgabe der Rechte an der bisherigen Wohnung binnen sechs Monaten nach dem Bezug. Die Pflicht trifft nur natürliche Personen,
+    sonst `none`.
     @key p27/abs1 -/
-def altwohnungRechtzeitigAufgegeben (k : Fristkalender) (bezug aufgegeben : Datum) : Option Wertung :=
-  if Datum.lt bezug fassung27 then none else some ((fristende k bezug 6).rechtzeitig (Datum.toTag aufgegeben))
+def altwohnungRechtzeitigAufgegeben (k : Fristkalender) (natuerlichePerson : Bool) (bezug aufgegeben : Datum) : Option Wertung :=
+  if Datum.lt bezug fassung27 || !natuerlichePerson then none else some ((fristende k bezug 6).rechtzeitig (Datum.toTag aufgegeben))
 
 /-- Art des Bauvorhabens für den vorzeitigen Baubeginn (§ 27 Abs 2). -/
 inductive Vorhaben where
@@ -232,7 +236,9 @@ inductive Vorhaben where
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 2: Darf vor der Annahme der Zusicherung begonnen werden? `zustimmung`: dem vorzeitigen Baubeginn wurde zugestimmt;
-    `nachtraeglich`: erst nachträglich, `beruecksichtigungswuerdig`: die Umstände. `offen` bleibt bei den Fällen der Verordnung.
+    `nachtraeglich`: erst nachträglich, `beruecksichtigungswuerdig`: die Umstände. Ohne Zustimmung bleibt es beim Verbot; Satz 4 erlaubt der
+    Verordnung nur weitere Möglichkeiten für eine **Zustimmung**, deren Inhalt das Modell nicht kennt (`offen`). **Lesart:** Für das nachträgliche
+    Zustimmen beim Eigenheim nimmt das Modell die Regel des Satzes 3 als abschließend.
     @key p27/abs2 -/
 def baubeginnVorAnnahmeZulaessig (stichtag : Datum) (v : Vorhaben) (zustimmung nachtraeglich : Bool)
     (beruecksichtigungswuerdig : Wertung) : Option Wertung :=
@@ -241,10 +247,15 @@ def baubeginnVorAnnahmeZulaessig (stichtag : Datum) (v : Vorhaben) (zustimmung n
     | .sanierungBisDrei => .ja
     | .eigenheimNatuerlich =>
         if zustimmung then (if nachtraeglich then beruecksichtigungswuerdig else .ja) else .nein
-    | .sanierungUeberDrei => Wertung.ofBool (zustimmung && !nachtraeglich)
-    | .sonstiges => .offen)
+    | .sanierungUeberDrei => if zustimmung then (if nachtraeglich then .offen else .ja) else .nein
+    | .sonstiges => if zustimmung then .offen else .nein)
 
 /-! ## Sätze -/
+
+/-- Ohne Zustimmung darf außer bei der Sanierung bis zu drei Wohnungen nicht begonnen werden. -/
+theorem ohne_zustimmung_kein_baubeginn (s : Datum) (v : Vorhaben) (n : Bool) (b : Wertung) (h : Datum.lt s fassung27 = false)
+    (hv : v ≠ .sanierungBisDrei) : baubeginnVorAnnahmeZulaessig s v false n b = some .nein := by
+  cases v <;> simp_all [baubeginnVorAnnahmeZulaessig]
 
 /-- Ohne ein Einkommen über der Grenze, ohne Ausnahme und ohne Sonderfall ist die Gewährung unzulässig. Gleich der Grenze genügt nicht. -/
 theorem ohne_einkommen_unzulaessig (grenze : Nat) (es : List Nat) (h : ∀ e ∈ es, e ≤ grenze) :
@@ -310,18 +321,23 @@ example : meldungRechtzeitig kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = so
 /-- Ein Monatsende an einem Samstag (4. April 2026, Karsamstag): dazwischen ist es offen. -/
 example : meldungRechtzeitig kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 4, 7⟩ = some .offen := by decide
 
-example : endabrechnungLaengstensGewahrt kalender2026 ⟨2025, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja
-    ∧ endabrechnungLaengstensGewahrt kalender2026 ⟨2025, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein
-    ∧ endabrechnungLaengstensGewahrt kalender2026 ⟨2017, 3, 2⟩ ⟨2018, 1, 1⟩ = none := by decide
-example : altwohnungRechtzeitigAufgegeben kalender2026 ⟨2025, 9, 2⟩ ⟨2026, 3, 2⟩ = some .ja
-    ∧ altwohnungRechtzeitigAufgegeben kalender2026 ⟨2025, 9, 2⟩ ⟨2026, 3, 3⟩ = some .nein := by decide
+example : endabrechnungLaengstensGewahrt kalender2026 false ⟨2025, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja
+    ∧ endabrechnungLaengstensGewahrt kalender2026 false ⟨2025, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein
+    ∧ endabrechnungLaengstensGewahrt kalender2026 false ⟨2017, 3, 2⟩ ⟨2018, 1, 1⟩ = none := by decide
+example : altwohnungRechtzeitigAufgegeben kalender2026 true ⟨2025, 9, 2⟩ ⟨2026, 3, 2⟩ = some .ja
+    ∧ altwohnungRechtzeitigAufgegeben kalender2026 true ⟨2025, 9, 2⟩ ⟨2026, 3, 3⟩ = some .nein := by decide
+
+example : endabrechnungLaengstensGewahrt kalender2026 true ⟨2025, 3, 2⟩ ⟨2026, 3, 3⟩ = none
+    ∧ altwohnungRechtzeitigAufgegeben kalender2026 false ⟨2025, 9, 2⟩ ⟨2026, 3, 3⟩ = none := by decide
 
 /-- Vorzeitiger Baubeginn. -/
 example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sanierungBisDrei false false .nein = some .ja := by decide
 example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .eigenheimNatuerlich true false .nein = some .ja := by decide
 example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .eigenheimNatuerlich true true .offen = some .offen := by decide
 example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .eigenheimNatuerlich false false .ja = some .nein := by decide
-example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sanierungUeberDrei true true .ja = some .nein := by decide
+example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sanierungUeberDrei true true .ja = some .offen := by decide
+example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sanierungUeberDrei true false .nein = some .ja := by decide
+example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sonstiges false false .ja = some .nein := by decide
 example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sonstiges true false .ja = some .offen := by decide
 example : baubeginnVorAnnahmeZulaessig ⟨2017, 12, 31⟩ .sanierungBisDrei false false .nein = none := by decide
 

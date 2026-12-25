@@ -38,6 +38,11 @@ Zitate (wörtlich, RIS, CC BY 4.0):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Wiederverlautbarung
+
+Das Gesetz ist die Wiederverlautbarung (LGBl. Nr. 6/1993) des Oö. Wohnbauförderungsgesetzes 1990 (LGBl. Nr. 49/1990, § 0 und § 35 Abs 1).
+Eine Zusicherung nach dem Gesetz von 1990 ist deshalb `Recht.oowbfg1993`; § 34 hat dafür keine Übergangsregel.
+
 ## Geltungsbeginn
 
 §§ 28 und 29 gelten in der zitierten Fassung ab 8. September 2021 (LGBl. Nr. 91/2021). Die Fassungen davor (`LOO40018294`, `LOO40018295`,
@@ -56,9 +61,6 @@ Wohnbauförderungsgesetz Veräußerungsverbot‘ bei `Justiz` und `Vwgh`: keine 
   Zuschuss allein ordnet § 28 Abs 2 kein Verbot an. Die Steiermark knüpft an jede rückzahlbare Förderung (`StmkWFG.Eigentum`).
 * **Partner ohne Staatsbürgerschaft brauchen für den Mindestanteil die Zustimmung** (`mindestanteil_partner_ohne_gleichstellung`): Anders als
   die Steiermark verlangt Oberösterreich die österreichische Staatsbürgerschaft oder die Gleichstellung.
-* **§ 34 nennt das Oö. Gesetz von 1990 nicht** (`altrecht_1990_ungeregelt`): § 34 Abs 2 zählt die Gesetze 1954, 1968 und 1984, das
-  Wohnhaussanierungsgesetz und das Wohnungsverbesserungsgesetz auf, § 31 Abs 1 nennt daneben das Oö. Wohnbauförderungsgesetz 1990. Das Modell
-  antwortet dafür „nicht geregelt“; § 34 Abs 1 und § 35 sagen dazu nichts.
 
 ## Nicht modelliert
 
@@ -94,8 +96,6 @@ inductive Recht where
   /-- Die in § 34 Abs 2 genannten Gesetze: 1954, 1968, 1984, Wohnhaussanierungsgesetz. -/
   | wfg1954bis1984
   | wohnungsverbesserung
-  /-- Oö. Wohnbauförderungsgesetz 1990: in § 34 nicht genannt. -/
-  | oowbfg1990
   deriving DecidableEq, Repr
 
 /-- § 34 Abs 2: Gelten die Kündigungs- und Einstellungsgründe des § 29? `none`: § 34 sagt dazu nichts. -/
@@ -103,14 +103,12 @@ def paragraph29Anwendbar : Recht → Option Bool
   | .oowbfg1993 => some true
   | .wfg1954bis1984 => some true
   | .wohnungsverbesserung => some true
-  | .oowbfg1990 => none
 
 /-- § 34 Abs 3: Gilt § 28 Abs 4 (sinngemäß) für das Darlehen? Für das Wohnungsverbesserungsgesetz nennt Abs 3 es nicht. -/
 def paragraph28Abs4Anwendbar : Recht → Option Bool
   | .oowbfg1993 => some true
   | .wfg1954bis1984 => some true
   | .wohnungsverbesserung => none
-  | .oowbfg1990 => none
 
 /-- § 28 Abs 2: Einverleibung des Veräußerungsverbots bei zugesichertem Förderungsdarlehen nach § 9. `none` vor dem 8. September 2021.
     @key p28/abs2 -/
@@ -137,12 +135,13 @@ def zustimmung (recht : Recht) (stichtag : Datum) (verbot : Bool) (u : Uebertrag
     | .vonTodesWegen => .nichtErforderlich)
 
 /-- § 28 Abs 5: Einwilligung zur Löschung des Verbots. `none` vor dem 8. September 2021.
-    § 34 ordnet Abs 5 für frühere Förderungen nicht an: dort `none`.
+    § 34 ordnet Abs 5 für frühere Förderungen nicht an: dort `none`. Abs 5 nennt keine Bürgschaft: Das Feld `buergschaftErloschen` des mit der
+    Steiermark geteilten Typs wird nicht gelesen.
     @key p28/abs5 -/
 def loeschung (recht : Recht) (stichtag einverleibt : Datum) (eigenheim : Bool) (s : AustrianLawLean.StmkWFG.Eigentum.Stand) :
     Option AustrianLawLean.StmkWFG.Eigentum.Loeschung :=
   if Datum.lt stichtag fassung2021 || recht != .oowbfg1993 then none
-  else if !s.erfuellt then some .keinAnspruch
+  else if !({ s with buergschaftErloschen := none } : AustrianLawLean.StmkWFG.Eigentum.Stand).erfuellt then some .keinAnspruch
   else if Datum.lt (Datum.plusJahre einverleibt 8) stichtag then some .zuErteilen
   else if eigenheim then some .moeglich
   else some .keinAnspruch
@@ -237,15 +236,9 @@ example : loeschung .oowbfg1993 ⟨2026, 3, 3⟩ ⟨2018, 3, 2⟩ false ⟨some 
 example : loeschung .oowbfg1993 ⟨2026, 3, 2⟩ ⟨2024, 3, 2⟩ true ⟨some true, none, none⟩ = some .moeglich := by decide
 example : loeschung .oowbfg1993 ⟨2026, 3, 2⟩ ⟨2010, 3, 2⟩ true ⟨none, some false, none⟩ = some .keinAnspruch := by decide
 
+/-- Eine Bürgschaft allein trägt keinen Anspruch: § 28 Abs 5 nennt sie nicht. -/
+example : loeschung .oowbfg1993 ⟨2026, 3, 3⟩ ⟨2010, 3, 2⟩ false ⟨none, none, some true⟩ = some .keinAnspruch := by decide
 example : loeschung .wfg1954bis1984 ⟨2026, 3, 3⟩ ⟨2010, 3, 2⟩ false ⟨some true, none, none⟩ = none := by decide
-
-/-- Das Gesetz von 1990 fehlt in § 34: keine Antwort, weder für die Kündigungsgründe noch für die Zustimmung. -/
-theorem altrecht_1990_ungeregelt (s : Datum) (g : Grund) (u : Uebertragung) (v p : Bool) :
-    paragraph29Anwendbar .oowbfg1990 = none ∧ kuendigungsgrund .oowbfg1990 s g = none
-    ∧ zustimmung .oowbfg1990 s v u p = none := by
-  refine ⟨rfl, ?_, ?_⟩
-  · simp [kuendigungsgrund, paragraph29Anwendbar]
-  · simp [zustimmung, paragraph28Abs4Anwendbar]
 
 example : paragraph29Anwendbar .wfg1954bis1984 = some true ∧ paragraph29Anwendbar .wohnungsverbesserung = some true
     ∧ paragraph28Abs4Anwendbar .wohnungsverbesserung = none := by decide
@@ -277,8 +270,6 @@ example : faelligstellungBeiKonkurs .oowbfg1993 ⟨2026, 3, 2⟩ true .nein = so
     ∧ faelligstellungBeiKonkurs .oowbfg1993 ⟨1993, 2, 4⟩ true .nein = none := by decide
 
 example : zuschussEinzustellen .wohnungsverbesserung ⟨2026, 3, 2⟩ ⟨true, false, false, false⟩ = some true
-    ∧ zuschussEinzustellen .oowbfg1990 ⟨2026, 3, 2⟩ ⟨true, false, false, false⟩ = none
-    ∧ bauzuschussZurueck .oowbfg1990 ⟨2026, 3, 2⟩ ⟨false, false, false, true⟩ = none
     ∧ faelligstellungBeiKonkurs .wfg1954bis1984 ⟨2026, 3, 2⟩ true .nein = none := by decide
 
 end AustrianLawLean.OoeWBFG.Kuendigung
