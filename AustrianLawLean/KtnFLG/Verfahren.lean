@@ -89,14 +89,14 @@ einschlägigen Rechtssätze gefunden. Das Modell folgt dem Wortlaut.
 * § 11 Abs 4 Satz 3 und 4 (Mitteilung an die Agrarbehörde, Genehmigung als erteilt, wenn nicht binnen einem Monat versagt):
   nicht modelliert. Der Monat ist ein Kalendermonat und braucht das Fristende aus `Grundlagen/Fristende.lean`, das hier nicht
   verdrahtet ist; die Versagungsgründe (lit a bis c) sind nicht modelliert.
-* § 17 Abs 5 und § 19 Abs 3 (Antragsfristen von zwei Monaten nach der Übernahme): nicht modelliert, gleicher Grund.
+* § 17 Abs 5 (Antragsfrist von zwei Monaten nach der Übernahme): nicht modelliert. § 19 Abs 3 steht in
+  `AustrianLawLean/KtnFLG/Abfindung.lean`.
 * § 20a Abs 2 lit c und lit d (Schutzgebiete und naturnahe Strukturelemente): nur als Wertungsparameter, keine Auswertung der
   Schutzgebiete.
 * § 20a Abs 4 (Antrag des Umweltanwalts auf Feststellung binnen sechs Wochen ab Zustellung, Entscheidung binnen drei Monaten): nicht modelliert.
 * § 20b Abs 3 und Abs 4 Satz 3 (Stellungnahmefristen) und § 20b Abs 7 (Auflage des fertigen Plans, zwei Wochen): nicht modelliert.
 * § 22 Abs 1 (Kosten je nach Wert der Grundabfindungen und anderen Vorteilen, neben § 115 Abs 2) und § 115 Abs 2 soweit „nicht anderes vereinbart“ ist: nicht modelliert; die Vereinbarung hat hier keine Eingabe.
-* § 31 Abs 1 Z 5 (vorläufige Übernahme: zwei Drittel der übernehmenden Parteien, Schweigen gilt als Zustimmung): nicht modelliert;
-  der Baustein `Flurverfassung/Zustimmung.lean` ist für Kärnten nicht verdrahtet.
+* § 31 Abs 1 (vorläufige Übernahme) steht in `AustrianLawLean/KtnFLG/Abfindung.lean`.
 * § 115 Abs 3 (Befreiung von der Kostentragung zur Vermeidung unbilliger Härten) und § 22 Abs 2 (Beitrag nicht einbezogener
   Grundstücke): nicht modelliert; beide sind Wertungen, die das Modell nicht trifft.
 * § 20 Abs 2 (Grundaufbringung für gemeinsame Anlagen, Befreiung bei geringem Vorteil): nicht modelliert.

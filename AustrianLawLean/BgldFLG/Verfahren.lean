@@ -90,7 +90,8 @@ Wortsuche beim Verwaltungsgerichtshof ist nicht durchgesehen. Das Modell folgt d
   nicht modelliert; `verwaltungsausschussAm` nennt dort die Größe für den Fall, dass ein Ausschuss gewählt wird.
 * § 50 Abs 2 (Wahl, Neuwahl) im Übrigen, § 50 Abs 3 (Beschlussfassung, Umlaufweg) und § 51 (Obmann der Agrargemeinschaft): nicht modelliert.
 * § 62 Abs 2 (Sonderteilung: Zweidrittelmehrheit der übrigen Mitglieder) und § 81 Abs 3 (Regelung von Amts wegen): nicht modelliert.
-* § 26 Abs 1 lit a bis d, § 26 Abs 3 (Geldabfindungen) und § 26 Abs 5 und 6 (Wertausgleich bei Umwidmung): nicht modelliert.
+* § 26 Abs 3 (vorläufige Geldabfindungen): nicht modelliert. § 26 Abs 1, 5 und 6 und die Abfindungsregeln stehen in
+  `AustrianLawLean/BgldFLG/Abfindung.lean`.
 * Frühere Fassungen: außer den unter Geltungsbeginn genannten nicht untersucht; das Modell gilt für die Fassung vom 24. Dezember 2026.
 * § 10 Abs 3 und 4 (Genehmigung von Ausschussbeschlüssen durch die Agrarbehörde): nicht modelliert; `ausschussBeschlossen` sagt
   nichts über die Wirksamkeit.
