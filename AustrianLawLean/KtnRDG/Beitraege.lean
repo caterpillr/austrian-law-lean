@@ -38,6 +38,8 @@ Zitate:
 * **§ 10 Abs 3 Kärntner Rettungsdienstgesetz (Satz 1, Auszug):** „Zum Nachweis der widmungsgemäßen Verwendung der Mittel nach § 9 Abs. 5
   haben die anerkannten Rettungsorganisationen jeweils bis zum 30. Juni des Folgejahres ordnungsgemäß geprüfte Einnahmen- und
   Ausgabenrechnungen“
+* **Art. II Abs 2 LGBl. Nr. 58/2022 (Anlage 1):** „Die zum Nachweis der widmungsgemäßen Verwendung der Mittel gemäß § 9 Abs. 5 K-RFG zu
+  übermittelnden Unterlagen sind erstmals zum 30. Juni 2023 für das Jahr 2022 vorzulegen.“
 
 Nicht gelesen und nicht zitiert: die Materialien, die Verordnungen nach § 9 Abs 4 und die Verträge.
 
@@ -64,7 +66,7 @@ Abgefragt am 25. Dezember 2026 im RIS mit der Norm ‚RettungsdienstG Krnt‘ (J
 * § 9a Abs 3 und § 9b Abs 3: die Berechnung der Finanzkraft nach dem FAG 2024 (Eingabe); Abs 4 die Höhe der Vorschüsse.
 * § 10 Abs 1 und 2 (Aufsichtsrechte), § 11, § 8 (Verständigungspflicht, siehe § 12 Abs 1 lit b, nicht modelliert).
 -/
--- Modultabelle: §§ 7, 9, 9a, 9b, 10 K-RDG (Entschädigung, Endabrechnung, Valorisierung, gewichtete Volkszahl) | `entschaedigung`, `endabrechnung_ausgleich`, `valorisiert_ohne_erhoehung`, `gewichtet_durchschnitt`
+-- Modultabelle: §§ 7, 9, 9a, 9b, 10 K-RDG (Entschädigung, Endabrechnung, Valorisierung, gewichtete Volkszahl) | `entschaedigung_ausschluesse`, `endabrechnung_ausgleich`, `valorisiert_ohne_erhoehung`, `gewichtet_durchschnitt`
 
 namespace AustrianLawLean.KtnRDG.Beitraege
 
@@ -226,7 +228,7 @@ def sachAnteil : Nat := 3297
 theorem anteile_nicht_vollstaendig : personalAnteil + sachAnteil = 9063 := by decide
 
 /-- Der neue Beitrag in Cent: Der Personalanteil steigt um den Abschluss und 0,5 Prozentpunkte, der Sachanteil um die Inflation, der
-Rest bleibt (Lesart). Erhöhungen in Hundertsteln eines Prozents (`kvErhoehung = 300` heißt 3 v.H.); Ergebnis abgerundet (Lesart). -/
+Rest bleibt (Lesart). Eine negative Inflation lässt sich mit `Nat` nicht eingeben (Grenze des Modells). Erhöhungen in Hundertsteln eines Prozents (`kvErhoehung = 300` heißt 3 v.H.); Ergebnis abgerundet (Lesart). -/
 def valorisiertCent (tag : Datum) (altCent kvErhoehung inflation : Nat) : Option Nat :=
   geltend tag
     (altCent + altCent * (personalAnteil * (kvErhoehung + 50) + sachAnteil * inflation) / 100000000)
@@ -264,35 +266,73 @@ def gewichtet (tag : Datum) (durchschnitt eigene volkszahl : Nat) : Option (Nat 
   if durchschnitt = 0 then none
   else geltend tag ((durchschnitt + eigene) * volkszahl, 2 * durchschnitt)
 
-/-- Eine Gemeinde mit durchschnittlicher Finanzkraft zählt genau ihre Volkszahl. -/
-theorem gewichtet_durchschnitt (d v : Nat) : (d + d) * v = 2 * d * v := by
-  rw [Nat.two_mul]
+/-- Eine Gemeinde mit durchschnittlicher Finanzkraft zählt genau ihre Volkszahl: Zähler gleich Volkszahl mal Nenner. -/
+theorem gewichtet_durchschnitt (tag : Datum) (d v z n : Nat) (h : gewichtet tag d d v = some (z, n)) : z = v * n := by
+  unfold gewichtet geltend at h
+  split at h
+  · cases h
+  · split at h
+    · injection h with h
+      injection h with h1 h2
+      subst h1 h2
+      rw [Nat.two_mul, Nat.mul_comm]
+    · cases h
 
-/-- Das gewichtete Ergebnis ist nie kleiner als die halbe Volkszahl (Zähler mindestens `d * v`, Nenner `2 * d`). -/
-theorem gewichtet_mindestens_halb (d e v : Nat) : d * v ≤ (d + e) * v := Nat.mul_le_mul_right v (Nat.le_add_right d e)
+/-- Die gewichtete Volkszahl ist nie kleiner als die halbe Volkszahl (`z / n ≥ v / 2`). -/
+theorem gewichtet_mindestens_halb (tag : Datum) (d e v z n : Nat) (h : gewichtet tag d e v = some (z, n)) : v * n ≤ 2 * z := by
+  unfold gewichtet geltend at h
+  split at h
+  · cases h
+  · split at h
+    · injection h with h
+      injection h with h1 h2
+      subst h1 h2
+      have h3 : v * (2 * d) = 2 * (d * v) := by rw [Nat.mul_left_comm, Nat.mul_comm v d]
+      rw [h3]
+      exact Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right v (Nat.le_add_right d e))
+    · cases h
 
-/-- Mehr Finanzkraft je Einwohner erhöht die gewichtete Volkszahl nie zurück. -/
-theorem gewichtet_monoton (d e e' v : Nat) (h : e ≤ e') : (d + e) * v ≤ (d + e') * v :=
-  Nat.mul_le_mul_right v (Nat.add_le_add_left h d)
+/-- Mehr Finanzkraft je Einwohner senkt die gewichtete Volkszahl nie (gleicher Nenner). -/
+theorem gewichtet_monoton (tag : Datum) (d e e' v z n z' n' : Nat) (he : e ≤ e') (h : gewichtet tag d e v = some (z, n))
+    (h' : gewichtet tag d e' v = some (z', n')) : z ≤ z' ∧ n = n' := by
+  unfold gewichtet geltend at h h'
+  split at h
+  · cases h
+  · rename_i hd
+    simp only [hd, ↓reduceIte] at h'
+    split at h
+    · rename_i hg
+      simp only [hg, ↓reduceIte] at h'
+      injection h with h
+      injection h with h1 h2
+      injection h' with h'
+      injection h' with h3 h4
+      subst h1 h2 h3 h4
+      exact ⟨Nat.mul_le_mul_right v (Nat.add_le_add_left he d), rfl⟩
+    · cases h
 
 example : gewichtet ⟨2026, 1, 1⟩ 1000 1000 500 = some (1000000, 2000) := by decide
 /-- Halbe Finanzkraft: drei Viertel der Volkszahl (375 von 500). -/
 example : gewichtet ⟨2026, 1, 1⟩ 1000 500 500 = some (750000, 2000) := by decide
 example : gewichtet ⟨2026, 1, 1⟩ 0 500 500 = none := by decide
-example : (1000 + 500) * 500 ≤ (1000 + 1500) * 500 := gewichtet_monoton 1000 500 1500 500 (by decide)
-example : 1000 * 500 ≤ (1000 + 0) * 500 := gewichtet_mindestens_halb 1000 0 500
-example : (1000 + 1000) * 500 = 2 * 1000 * 500 := gewichtet_durchschnitt 1000 500
+example : (500000 : Nat) * 2 = 500 * 2000 := by decide
+example : (1000000 : Nat) = 500 * 2000 := gewichtet_durchschnitt ⟨2026, 1, 1⟩ 1000 500 1000000 2000 (by decide)
+example : 500 * 2000 ≤ 2 * 750000 := gewichtet_mindestens_halb ⟨2026, 1, 1⟩ 1000 500 500 750000 2000 (by decide)
+example : (750000 : Nat) ≤ 1250000 ∧ (2000 : Nat) = 2000 :=
+  gewichtet_monoton ⟨2026, 1, 1⟩ 1000 500 1500 500 750000 2000 1250000 2000 (by decide) (by decide) (by decide)
 
 /-! ## Nachweis der Mittelverwendung (§ 10 Abs 3) -/
 
-/-- § 10 Abs 3: bis zum 30. Juni des Folgejahres. Fällt der Tag auf einen freien Tag, ist bis zum nächsten Werktag offen. -/
+/-- § 10 Abs 3: bis zum 30. Juni des Folgejahres, erstmals für das Jahr 2022 (Art. II Abs 2 LGBl. Nr. 58/2022); für frühere Jahre
+`none`. Fällt der Tag auf einen freien Tag, ist bis zum nächsten Werktag offen. -/
 def nachweisRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
-  if Datum.le beginnEntschaedigung tag then
+  if 2022 ≤ jahr then
     some (rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 6, 30⟩ tag)
   else none
 
 theorem nachweis_grenze :
     nachweisRechtzeitig 2028 ⟨2029, 7, 2⟩ = some .offen ∧ nachweisRechtzeitig 2025 ⟨2026, 6, 30⟩ = some .ja ∧
-      nachweisRechtzeitig 2025 ⟨2026, 7, 1⟩ = some .nein ∧ nachweisRechtzeitig 2021 ⟨2022, 6, 27⟩ = none := by decide +kernel
+      nachweisRechtzeitig 2025 ⟨2026, 7, 1⟩ = some .nein ∧ nachweisRechtzeitig 2022 ⟨2023, 6, 30⟩ = some .ja ∧
+      nachweisRechtzeitig 2021 ⟨2022, 7, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.KtnRDG.Beitraege

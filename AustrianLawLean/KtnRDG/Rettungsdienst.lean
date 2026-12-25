@@ -81,7 +81,7 @@ keine Entdeckung.
 * **§ 9 Abs 5 Z 1 (Vorhaltungsbeitrag für den 24-Stunden-Dienst) und Abs 7 (Aufteilung nach gefahrenen Kilometern, Personen und Einsätzen):**
   Die Aufteilung innerhalb des allgemeinen Dienstes ist eine Wertung nach drei Parametern; nicht modelliert.
 * **§ 9a Abs 3 und 4, § 9b Abs 3 und 4 (Finanzkraft, Vorschüsse):** Die gewichtete Volkszahl und die Endabrechnung stehen in `KtnRDG.Beitraege`.
-* **§ 10 (Aufsicht, Rechnungslegung bis 30. Juni):** Nur Organisationspflichten; keine Rechtsfolge im Modell.
+* **§ 10 (Aufsicht):** Abs 1 und 2 sind Aufsichtsrechte; der Nachweis bis 30. Juni (Abs 3) steht in `KtnRDG.Beitraege`.
 * **§ 11 (Zurechnung als Hilfsorgan der Gemeinde) und § 8 (Verständigungspflicht):** Keine Zahl oder Frist.
 * **§ 12 Abs 1 (Tatbestände) und Abs 3 (Zufluss an die Gemeinde):** Die Tatbestände sind nicht als Rechenregel modelliert; ob ein
   Verhalten „mutwillig“ oder „mißbräuchlich“ ist, ist eine Wertung.

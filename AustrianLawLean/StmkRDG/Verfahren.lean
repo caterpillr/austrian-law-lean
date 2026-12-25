@@ -54,7 +54,7 @@ angesehenen Rechtssätze betrifft § 6, § 9, § 11 Abs 4 oder § 16a.
   ab 2026 und Abs 5.
 * § 16a: die Rechtsfolge eines unterbliebenen Nachweises nennt der Text nicht.
 -/
--- Modultabelle: §§ 6, 9, 11 Abs 1 und 4, 16a StRDG (Beitragsstreit, Beitrag je Einwohner, Anerkennung der Rettungsdienste) | `antragsfristEnde`, `organisationsantrag_nach_frist`, `beitragJeEinwohner_grenze`, `anerkennung_offen`
+-- Modultabelle: §§ 6, 9, 11 Abs 1 und 4, 16a StRDG (Beitragsstreit, Beitrag je Einwohner, Anerkennung der Rettungsdienste) | `gemeindeantrag_grenze`, `organisationsantrag_nach_frist`, `beitragJeEinwohner_grenze`, `anerkennung_offen`
 
 namespace AustrianLawLean.StmkRDG.Verfahren
 
@@ -88,11 +88,12 @@ def geltend {α : Type} (tag : Datum) (antwort : α) : Option α :=
   if Datum.le ⟨2016, 1, 1⟩ tag then some antwort else none
 
 /-- Ob die sechs Wochen in die Unterbrechung der Verfahrensfristen vom 22. März bis 30. April 2020 (Verwaltungsrechtliches
-COVID-19-Begleitgesetz) fallen; dann rechnet das Modell nicht. -/
+COVID-19-Begleitgesetz) fallen (maßgeblich ist das nach § 33 Abs 2 AVG verschobene Ende); dann rechnet das Modell nicht. -/
 def covidBeruehrt (zustellung : Datum) : Bool :=
-  Datum.le ⟨2020, 3, 22⟩ (zustellung.plusTage 42) && Datum.le zustellung ⟨2020, 4, 30⟩
+  Datum.le ⟨2020, 3, 22⟩ (fristendeAvg33 (zustellung.plusTage 42)) && Datum.le zustellung ⟨2020, 4, 30⟩
 
-/-- Ob der Antrag der Gemeinde am Tag `antrag` rechtzeitig ist. -/
+/-- Ob der Antrag der Gemeinde rechtzeitig ist. `antrag` ist der Tag, der für die Frist zählt (bei Versand durch einen Zustelldienst der
+Tag der Übergabe, § 33 Abs 3 AVG; Eingabe, das Modell prüft die Art der Einbringung nicht). -/
 def gemeindeantragRechtzeitig (zustellung antrag : Datum) : Option Wertung :=
   if covidBeruehrt zustellung then none
   else geltend zustellung ((antragsfristEnde zustellung).rechtzeitig antrag.toTag)
@@ -120,6 +121,10 @@ theorem covid_grenze :
     gemeindeantragRechtzeitig ⟨2020, 3, 1⟩ ⟨2020, 3, 2⟩ = none ∧ gemeindeantragRechtzeitig ⟨2020, 2, 7⟩ ⟨2020, 2, 10⟩ = some .ja ∧
       gemeindeantragRechtzeitig ⟨2020, 5, 1⟩ ⟨2020, 5, 4⟩ = some .ja ∧
       organisationsantrag ⟨2020, 3, 1⟩ ⟨2020, 6, 1⟩ true none = none := by decide +kernel
+
+/-- Zustellung am 8. Februar 2020: rechnerisches Ende Samstag, 21. März, verschoben auf Montag, 23. März, also in der Unterbrechung. Am
+7. Februar endet die Frist am Freitag, 20. März, davor. -/
+example : covidBeruehrt ⟨2020, 2, 8⟩ = true ∧ covidBeruehrt ⟨2020, 2, 7⟩ = false := by decide +kernel
 
 /-- Vor Ablauf der Frist kein Antragsrecht der Organisation; danach nur bei Verweigerung und ohne rechtzeitigen Antrag der
 Gemeinde. -/

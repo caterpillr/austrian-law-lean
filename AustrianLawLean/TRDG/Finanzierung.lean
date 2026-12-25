@@ -51,8 +51,8 @@ Rechtssätze aus Ro 2021/08/0011 zu § 3 (Sozialversicherung der Helfer), die di
   ‚nicht geregelt‘, nicht ‚kein Anspruch‘; Ansprüche nach anderem Recht prüft es nicht.
 * **Mutwilligkeit verdrängt den Kostenträger nach Abs 1 nicht ausdrücklich (`mutwillig_neben_beguenstigtem`):** Abs 2 begründet
   einen Ersatz an das Land; ob daneben die begünstigte Person nach Abs 1 haftet, sagt der Text nicht.
-* **Der Finanzkraftbeitrag aller Gemeinden bleibt ein Rest übrig (`anteil_summe_hoechstens`, `anteil_monoton`):** Rundet man jeden
-  Anteil ab, ist die Summe nie größer als der Gesamtbetrag (die Rundung ordnet der Text nicht an, Lesart).
+* **Abgerundete Anteile überschreiten den Gesamtbetrag nicht (`anteil_summe_hoechstens`):** Für zwei Gemeinden mit zusammen der ganzen
+  Finanzkraft bewiesen; die Rundung ordnet der Text nicht an (Lesart).
 
 ## Nicht modelliert
 
@@ -151,7 +151,7 @@ theorem vorrang_verdraengt_abs1 (tag : Datum) (hg : Datum.le geltungsbeginn tag 
       (kostentraeger tag false true w).map Kostenfolge.beguenstigteNachAbs1 = some true := by
   simp [kostentraeger, geltend, hg]
 
-/-- Der Ersatz an das Land hängt allein an der Mutwilligkeit, auch wenn eine Vereinbarung über die Kosten besteht. -/
+/-- Ausgewiesen (entfaltet die Definition): Der Ersatz an das Land hängt allein an der Mutwilligkeit, auch wenn eine Vereinbarung über die Kosten besteht. -/
 theorem mutwillig_neben_vorrang (tag : Datum) (hg : Datum.le geltungsbeginn tag = true) (v b : Bool) (w : Wertung) :
     (kostentraeger tag v b w).map Kostenfolge.veranlasserAnsLand = some w := by
   simp [kostentraeger, geltend, hg]
@@ -175,8 +175,8 @@ def anteilCent (tag : Datum) (gesamtCent eigene uebrige : Nat) : Option Nat :=
   if eigene + uebrige = 0 then none
   else geltend tag (gesamtCent * eigene / (eigene + uebrige))
 
-/-- Mehr eigene Finanzkraft (bei gleicher Finanzkraft der übrigen) bedeutet nie einen kleineren Anteil. -/
-theorem anteil_monoton (G a b r : Nat) (hab : a ≤ b) (hr : 0 < a + r) :
+/-- Rechenschritt: Mehr eigene Finanzkraft (bei gleicher Finanzkraft der übrigen) bedeutet nie einen kleineren Anteil. -/
+theorem anteil_monoton_nat (G a b r : Nat) (hab : a ≤ b) (hr : 0 < a + r) :
     G * a / (a + r) ≤ G * b / (b + r) := by
   have hbr : 0 < b + r := by omega
   rw [Nat.le_div_iff_mul_le hbr]
@@ -196,10 +196,8 @@ theorem anteil_monoton (G a b r : Nat) (hab : a ≤ b) (hr : 0 < a + r) :
     omega
   exact Nat.le_of_mul_le_mul_right h4 hr
 
-example : (100000 * 1 / (1 + 3) : Nat) ≤ 100000 * 2 / (2 + 3) := anteil_monoton 100000 1 2 3 (by decide) (by decide)
-
-/-- Zwei Gemeinden, die zusammen die ganze Finanzkraft haben: Die abgerundeten Anteile übersteigen den Gesamtbetrag nie. -/
-theorem anteil_summe_hoechstens (G a b : Nat) : G * a / (a + b) + G * b / (a + b) ≤ G := by
+/-- Rechenschritt zu `anteil_summe_hoechstens`. -/
+theorem anteil_summe_nat (G a b : Nat) : G * a / (a + b) + G * b / (a + b) ≤ G := by
   cases hn : a + b with
   | zero => simp
   | succ k =>
@@ -211,6 +209,41 @@ theorem anteil_summe_hoechstens (G a b : Nat) : G * a / (a + b) + G * b / (a + b
       have e2 : G * a + G * b = G * (k + 1) := by rw [← Nat.mul_add, hn]
       omega
     exact Nat.le_of_mul_le_mul_right h3 (by omega)
+
+/-- Mehr eigene Finanzkraft (bei gleicher Finanzkraft der übrigen) bedeutet nie einen kleineren Anteil. -/
+theorem anteil_monoton (tag : Datum) (G a b r x y : Nat) (hab : a ≤ b) (ha : 0 < a + r) (hx : anteilCent tag G a r = some x)
+    (hy : anteilCent tag G b r = some y) : x ≤ y := by
+  unfold anteilCent geltend at hx hy
+  rw [ite_eq_right (by omega : ¬ a + r = 0)] at hx
+  rw [ite_eq_right (by omega : ¬ b + r = 0)] at hy
+  split at hx
+  · rename_i h
+    simp only [h, ↓reduceIte] at hy
+    injection hx with hx
+    injection hy with hy
+    subst hx hy
+    exact anteil_monoton_nat G a b r hab ha
+  · cases hx
+
+/-- Zwei Gemeinden, die zusammen die ganze Finanzkraft haben: Die abgerundeten Anteile übersteigen den Gesamtbetrag nie. -/
+theorem anteil_summe_hoechstens (tag : Datum) (G a b x y : Nat) (hx : anteilCent tag G a b = some x)
+    (hy : anteilCent tag G b a = some y) : x + y ≤ G := by
+  unfold anteilCent geltend at hx hy
+  split at hx
+  · cases hx
+  · rename_i h0
+    rw [ite_eq_right (by omega : ¬ b + a = 0), Nat.add_comm b a] at hy
+    split at hx
+    · rename_i h
+      simp only [h, ↓reduceIte] at hy
+      injection hx with hx
+      injection hy with hy
+      subst hx hy
+      exact anteil_summe_nat G a b
+    · cases hx
+
+example : (25000 : Nat) ≤ 40000 := anteil_monoton ⟨2026, 6, 1⟩ 100000 1 2 3 25000 40000 (by decide) (by decide) (by decide) (by decide)
+example : (33333 : Nat) + 66666 ≤ 100000 := anteil_summe_hoechstens ⟨2026, 6, 1⟩ 100000 1 2 33333 66666 (by decide) (by decide)
 
 /-- Beispiel: 100 000 Cent, Finanzkraft 1 zu 2: 33 333 und 66 666 Cent. -/
 example : anteilCent ⟨2026, 6, 1⟩ 100000 1 2 = some 33333 ∧ anteilCent ⟨2026, 6, 1⟩ 100000 2 1 = some 66666 := by decide

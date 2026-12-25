@@ -10,8 +10,9 @@ Fassung: RIS, Landesrecht Niederösterreich, abgefragt am 25. Dezember 2026 (Ges
 
 ## Geltungsbeginn
 
-§§ 10 und 11 gelten in den verwendeten Fassungen seit 1. Jänner 2021 (§ 14 Abs 9); davor war die Gemeinde
-Beitragsschuldnerin eines Vertrags und setzte den Kostenersatz selbst fest, das Modell antwortet `none`. § 14 Abs 3 und 4 betreffen die
+§§ 10 und 11 gelten in den verwendeten Fassungen seit 1. Jänner 2021 (§ 14 Abs 9); davor zahlte die Gemeinde
+den Rettungsdienstbeitrag an ihre Vertragsorganisation und schrieb den Kostenersatz selbst mit Bescheid vor; für diese Zeit antwortet
+das Modell `none`. § 14 Abs 3 und 4 betreffen die
 Übergangszeit ab dem Inkrafttreten am 1. Jänner 2017.
 
 Zitate:
@@ -51,7 +52,7 @@ angesehenen Rechtssätze betrifft Beitrag, Kostenersatzpflichtige oder Übergang
 * § 11 Abs 2 (Verordnung), Abs 3: die Unterhaltspflicht nach bürgerlichem Recht selbst (Eingabe).
 * § 14 Abs 5 bis 11 (Vertragsanpassung, Verordnungen, Vertragsübernahme).
 -/
--- Modultabelle: §§ 10, 11, 14 NÖ RDG (Gemeindebeitrag, Kostenersatzpflicht, Übergang) | `beitrag2021Cent`, `raten_rest`, `bescheid_grenze`, `vertragsorganisation_grenze`
+-- Modultabelle: §§ 10, 11, 14 NÖ RDG (Gemeindebeitrag, Kostenersatzpflicht, Übergang) | `beitrag_nie_unter_2021`, `raten_rest`, `bescheid_grenze`, `vertragsorganisation_grenze`
 
 namespace AustrianLawLean.NoeRDG.Beitrag
 
@@ -70,7 +71,7 @@ Prozents (`200` heißt 2 v.H.), je Jahr abgerundet (Lesart). Die Liste enthält 
 def beitragCent (basis2020Cent : Nat) (faktoren : List Nat) : Nat :=
   faktoren.foldl (fun b f => b + b * f / 10000) (beitrag2021Cent basis2020Cent)
 
-/-- Kein Folgejahr senkt den Beitrag. -/
+/-- Kein Folgejahr senkt den Beitrag, wenn man den „Faktor“ als nicht negative Erhöhung liest (Lesart; `faktoren : List Nat`). -/
 theorem beitrag_nie_unter_2021 (basis : Nat) (fs : List Nat) : beitrag2021Cent basis ≤ beitragCent basis fs := by
   unfold beitragCent
   generalize beitrag2021Cent basis = s
@@ -111,6 +112,7 @@ def ersatzpflichtig (tag : Datum) (r : Rolle) : Option Bool :=
     | .unterhaltspflichtig => true
     | .andere => false)
 
+/-- Ausgewiesen (entfaltet die Definition). -/
 theorem ersatzpflichtig_grenze :
     ersatzpflichtig ⟨2026, 6, 1⟩ .unterhaltspflichtig = some true ∧ ersatzpflichtig ⟨2026, 6, 1⟩ .andere = some false ∧
       ersatzpflichtig ⟨2020, 12, 31⟩ .empfaenger = none ∧ ersatzpflichtig ⟨2021, 1, 1⟩ .empfaenger = some true := by decide
@@ -119,24 +121,35 @@ theorem ersatzpflichtig_grenze :
 nicht ausdrücklich. -/
 def fristEnde (aufforderung : Datum) : Datum := aufforderung.plusTage 28
 
-/-- Ist am Tag `heute` bereits mit Bescheid vorzuschreiben, wenn bis dahin nicht gezahlt wurde? `nein` bis zum Ende der vier Wochen,
-`ja` nach dem nächsten Werktag, dazwischen `offen`. -/
-def bescheidFaellig (aufforderung heute : Datum) (gezahlt : Bool) : Option Wertung :=
+/-- § 11 Abs 3 Satz 1: Ist mit Bescheid vorzuschreiben? `aufforderung` ist der Tag, an dem die Frist beginnt (Eingabe), `zahltag` der Tag
+der Zahlung (`none`: nicht gezahlt). Geprüft wird die Zahlung innerhalb der vier Wochen: `ja`, wenn bis zum späteren Ende nicht oder
+erst danach gezahlt wurde; `offen`, wenn die Zahlung zwischen den beiden Enden liegt. Wer nach Ablauf zahlt, hat die Frist versäumt; ob
+dann noch ein Bescheid ergeht, sagt der Text nicht (`offen`). § 11 Abs 4 (Drittzahlung, Tod) prüft die Funktion nicht. -/
+def bescheidFaellig (aufforderung heute : Datum) (zahltag : Option Datum) : Option Wertung :=
   geltend aufforderung <|
-    if gezahlt then .nein
-    else (rechtzeitigMitOderOhneVerschiebung (fristEnde aufforderung) heute).nicht
+    let ende := fristEnde aufforderung
+    let abgelaufen := (rechtzeitigMitOderOhneVerschiebung ende heute).nicht
+    match zahltag with
+    | none => abgelaufen
+    | some z =>
+      match rechtzeitigMitOderOhneVerschiebung ende z with
+      | .ja => .nein
+      | .offen => abgelaufen.und .offen
+      | .nein => if Datum.lt heute z then abgelaufen else abgelaufen.und .offen
 
-/-- Aufforderung am 2. März 2026 (Montag), Ende Montag, 30. März 2026. -/
+/-- Aufforderung am 2. März 2026 (Montag), Ende Montag, 30. März 2026; Zahlung am Ende ist rechtzeitig, Zahlung danach nicht. -/
 theorem bescheid_grenze :
-    bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false = some .nein ∧
-      bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ false = some .ja ∧
-      bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true = some .nein := by decide +kernel
+    bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ none = some .nein ∧
+      bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none = some .ja ∧
+      bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 4, 7⟩ (some ⟨2026, 3, 30⟩) = some .nein ∧
+      bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 4, 7⟩ (some ⟨2026, 4, 6⟩) = some .offen ∧
+      bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ (some ⟨2026, 4, 6⟩) = some .ja := by decide +kernel
 
 /-- Aufforderung am 7. März 2026: Ende Samstag, 4. April 2026, vor Ostern; bis Dienstag, 7. April, offen. -/
 theorem bescheid_ende_samstag :
-    bescheidFaellig ⟨2026, 3, 7⟩ ⟨2026, 4, 4⟩ false = some .nein ∧
-      bescheidFaellig ⟨2026, 3, 7⟩ ⟨2026, 4, 7⟩ false = some .offen ∧
-      bescheidFaellig ⟨2026, 3, 7⟩ ⟨2026, 4, 8⟩ false = some .ja := by decide +kernel
+    bescheidFaellig ⟨2026, 3, 7⟩ ⟨2026, 4, 4⟩ none = some .nein ∧
+      bescheidFaellig ⟨2026, 3, 7⟩ ⟨2026, 4, 7⟩ none = some .offen ∧
+      bescheidFaellig ⟨2026, 3, 7⟩ ⟨2026, 4, 8⟩ none = some .ja := by decide +kernel
 
 /-! ## Übergang (§ 14 Abs 3 und 4) -/
 
