@@ -1,5 +1,6 @@
 import AustrianLawLean.SbgWFG.Personen
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Salzburger Wohnbauförderungsgesetz 2025: Wohnbeihilfe und erweiterte Wohnbeihilfe (§§ 31 bis 34 SWFG 2025)
@@ -64,6 +65,7 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen 
 namespace AustrianLawLean.SbgWFG.Wohnbeihilfe
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Ende endeAvgOderArt5)
 open AustrianLawLean.SbgWFG.Personen (gilt)
@@ -120,12 +122,14 @@ def fruehesterBeginn (ansuchen meldung : Datum) : Datum :=
   ⟨spaeter.jahr, spaeter.monat, 1⟩
 
 /-- § 34 Abs 1 Satz 2: Rückwirkung bis zu sechs Monate vor der Antragstellung, wenn glaubhaft gemacht wird, dass ein
-    unvorhergesehenes oder unabwendbares Ereignis ohne Verschulden hinderte. `monate` sind die begehrten Monate vor dem Antrag. -/
-def rueckwirkendZulaessig (monate : Nat) (glaubhaft : Wertung) : Wertung :=
-  if monate = 0 then .ja else if 6 < monate then .nein else glaubhaft
+    unvorhergesehenes oder unabwendbares Ereignis ohne Verschulden hinderte. `beginn` ist der begehrte Beginn, `antrag` der
+    Tag der Antragstellung; die sechs Monate werden vom Antrag zurückgerechnet und nicht auf einen Werktag verschoben. -/
+def rueckwirkendZulaessig (beginn antrag : Datum) (glaubhaft : Wertung) : Wertung :=
+  if Datum.le antrag beginn then .ja
+  else if Datum.lt beginn (monateZurueck antrag 6) then .nein else glaubhaft
 
-/-- § 34 Abs 1: Höchstdauer je Gewährung: drei Jahre. -/
-def dauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 36)
+/-- § 34 Abs 1: Höchstdauer je Gewährung: drei Jahre, vom ersten Tag `beginn` bis zum letzten Tag `letzterTag`. -/
+def dauerZulaessig (beginn letzterTag : Datum) : Bool := Datum.lt letzterTag (beginn.plusJahre 3)
 
 /-- § 34 Abs 3: Einstellung mit Beginn des auf die Änderung folgenden Kalendermonats. -/
 def einstellungAb (aenderung : Datum) : Datum :=
@@ -139,9 +143,9 @@ def meldefristEnde (bekannt : Datum) : Ende := endeAvgOderArt5 (bekannt.plusMona
 def rueckzahlungsEnde (beginn : Option Datum) : Option Ende :=
   beginn.map fun d => endeAvgOderArt5 (d.plusTage 28)
 
-/-- § 34 Abs 6: Raten höchstens auf drei Jahre, wenn die Unmöglichkeit glaubhaft gemacht wird. -/
-def ratenZulaessig (monate : Nat) (glaubhaft : Wertung) : Wertung :=
-  if 36 < monate then .nein else glaubhaft
+/-- § 34 Abs 6: Raten höchstens auf drei Jahre ab `beginn`, wenn die Unmöglichkeit glaubhaft gemacht wird. -/
+def ratenZulaessig (beginn letzteRate : Datum) (glaubhaft : Wertung) : Wertung :=
+  if Datum.lt (beginn.plusJahre 3) letzteRate then .nein else glaubhaft
 
 /-! ## Sätze -/
 
@@ -196,8 +200,11 @@ theorem erweiterte_je_voraussetzung :
 theorem rueckwirkend_sechs_monate :
     fruehesterBeginn ⟨2026, 3, 20⟩ ⟨2026, 3, 5⟩ = ⟨2026, 3, 1⟩ ∧
     fruehesterBeginn ⟨2026, 3, 20⟩ ⟨2026, 4, 5⟩ = ⟨2026, 4, 1⟩ ∧
-    rueckwirkendZulaessig 0 .nein = .ja ∧ rueckwirkendZulaessig 6 .ja = .ja ∧ rueckwirkendZulaessig 6 .offen = .offen ∧
-    rueckwirkendZulaessig 7 .ja = .nein ∧ dauerZulaessig 36 = true ∧ dauerZulaessig 37 = false := by decide
+    rueckwirkendZulaessig ⟨2026, 8, 31⟩ ⟨2026, 8, 31⟩ .nein = .ja ∧
+    rueckwirkendZulaessig ⟨2026, 2, 28⟩ ⟨2026, 8, 31⟩ .ja = .ja ∧
+    rueckwirkendZulaessig ⟨2026, 2, 28⟩ ⟨2026, 8, 31⟩ .offen = .offen ∧
+    rueckwirkendZulaessig ⟨2026, 2, 27⟩ ⟨2026, 8, 31⟩ .ja = .nein ∧
+    dauerZulaessig ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = true ∧ dauerZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = false := by decide
 
 /-- § 34 Abs 3: Auch eine Änderung am Monatsersten wirkt erst ab dem nächsten Monat. -/
 theorem einstellung_folgemonat :
@@ -211,7 +218,7 @@ theorem meldefrist_samstag : meldefristEnde ⟨2026, 5, 6⟩ = .am (Datum.toTag 
 
 /-- § 34 Abs 6: Ohne Beginn keine Aussage; Raten auf höchstens 36 Monate, wenn die Unmöglichkeit glaubhaft gemacht wird, darüber nie. -/
 theorem rueckzahlung_frist_raten :
-    rueckzahlungsEnde none = none ∧ ratenZulaessig 36 .ja = .ja ∧ ratenZulaessig 37 .ja = .nein ∧
-    ratenZulaessig 12 .offen = .offen := by decide
+    rueckzahlungsEnde none = none ∧ ratenZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ .ja = .ja ∧ ratenZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 2⟩ .ja = .nein ∧
+    ratenZulaessig ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ .offen = .offen := by decide
 
 end AustrianLawLean.SbgWFG.Wohnbeihilfe
