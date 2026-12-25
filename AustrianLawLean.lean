@@ -1804,6 +1804,7 @@ import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
+import AustrianLawLean.Fragen.HeimarbeitTarife
 import AustrianLawLean.Fragen.Heime
 import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
@@ -2557,8 +2558,12 @@ import AustrianLawLean.HbG.Raeumung
 import AustrianLawLean.HebG.Berechtigung
 import AustrianLawLean.HebG.Pflichten
 import AustrianLawLean.HeimarbG.Aufloesung
+import AustrianLawLean.HeimarbG.Ausgabe
 import AustrianLawLean.HeimarbG.Entgelt
+import AustrianLawLean.HeimarbG.Gesamtvertrag
+import AustrianLawLean.HeimarbG.Nachweise
 import AustrianLawLean.HeimarbG.Pflichten
+import AustrianLawLean.HeimarbG.Tarif
 import AustrianLawLean.HeimarbG.Urlaub
 import AustrianLawLean.HeimarbG.UrlaubEnde
 import AustrianLawLean.HeimAufG.Aufhebung
