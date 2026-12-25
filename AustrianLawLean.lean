@@ -357,6 +357,7 @@ import AustrianLawLean.AktG.Einziehung192
 import AustrianLawLean.AktG.Ersatzansprueche134
 import AustrianLawLean.AktG.ErwerbEigenerAktien65
 import AustrianLawLean.AktG.ErwerbFinanzierung
+import AustrianLawLean.AktG.EuroUmstellung
 import AustrianLawLean.AktG.FormKonzern
 import AustrianLawLean.AktG.Fortsetzung215
 import AustrianLawLean.AktG.GenehmigtesKapital169
@@ -386,7 +387,9 @@ import AustrianLawLean.AktG.Schuldverschreibungen174
 import AustrianLawLean.AktG.Sonderpruefung130
 import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.AktG.TeilnahmeVertretung
+import AustrianLawLean.AktG.UebergangNovellen
 import AustrianLawLean.AktG.Ueberpruefung225c
+import AustrianLawLean.AktG.Umsetzungshinweise
 import AustrianLawLean.AktG.UmwandlungAG245
 import AustrianLawLean.AktG.UmwandlungGmbH239
 import AustrianLawLean.AktG.Vereinfacht231
