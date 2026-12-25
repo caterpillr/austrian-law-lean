@@ -82,19 +82,21 @@ Gelesen an den gescannten Originalen auf parlament.gv.at (abgerufen am 23. Dezem
 * **Fristende:** § 6 spricht von „sechs Monaten nach Ablauf des Tages, an dem sie erhoben werden können“. Das Modell setzt den Tag, an dem der Anspruch erhoben werden kann (`erhebbarAb`), als Ereignis im Sinn des § 902 Abs 2 ABGB: Das Ende fällt auf den Tag
   des sechsten Monats, der dem Tag des Ereignisses entspricht, fehlt er, auf den letzten Tag des Monats (`fristende`). § 902 ABGB gilt nach seinem Wortlaut für jede „durch Vertrag oder Gesetz bestimmte Frist“. Ob das Ereignis der Tag selbst oder der folgende Tag ist
   („nach Ablauf des Tages“), ist nicht entschieden; das Modell nimmt den Tag selbst, der Unterschied beträgt höchstens einen Tag.
-* **Verschiebung:** Für Verjährungsfristen verschiebt die Rechtsprechung ein auf einen Sonntag oder Feiertag fallendes Ende nach § 903 Satz 3 ABGB (siehe `ABGB.VerjaehrungHemmung.endeMitFeiertag`, RS0017550 dort). Für die Fallfrist des § 6 ist das Analogie; `rechtzeitigMitFeiertag` rechnet so,
-  `rechtzeitigWortlaut` ohne; die Klage wird für die Verschiebung als Handlung am Fristende behandelt. Der Samstag gilt nach dem bloßen Wortlaut des § 903 Satz 3 nicht als freier Tag; nach Art 5 des Fristenübereinkommens (Voreinstellung des Zivilrechts, `Grundlagen/Fristende.lean`, `ABGB.VerjaehrungHemmung.endeZivil`) verschiebt auch ein Ende am Samstag auf den Montag, das rechnet dieses Modul (noch) nicht. Der Kalender (Beispiel `AVG.Fristen.kalender2026`, nur 2026 und 2027) ist Parameter.
+* **Verschiebung:** Fällt das Ende auf einen Samstag, Sonntag oder gesetzlichen Feiertag, rückt es auf den nächsten Werktag (Art 5 des Fristenübereinkommens, `NOR12010626`, neben § 903 Satz 3 ABGB, `Regel.zivilrecht`). Nach OGH 1 Ob 55/13i gilt das »für alle materiell-rechtlichen Fristen des
+  Privatrechts«; die Entscheidung betraf eine Verjährungsfrist, die Anwendung auf die Fallfrist des § 6 ist **Anwendung** dieses Satzes, eine Entscheidung zu § 6 DHG selbst ist nicht gelesen. Die Klage wird als Handlung am Fristende behandelt. Der 24. Dezember ist kein Feiertag und verschiebt nichts (anders als im Verwaltungsverfahren, § 33 Abs 2 AVG).
+  Ob der Karfreitag noch als freier Tag zählt, ist eine offene Wertung (Issue #832, `Grundlagen/Fristende.lean`); hängt das Ergebnis daran, ist es `offen`. `rechtzeitigWortlaut` rechnet ohne jede Verschiebung. Der Kalender ist Parameter (`Grundlagen.Fristende.argKalender`: die Feiertage des § 7 Abs 2 ARG für jedes Jahr).
+  Eine vertraglich vereinbarte abweichende Verschiebungsregel (§ 903 Satz 3: „vorbehaltlich gegenteiliger Vereinbarung“) ist nicht modelliert.
 * **Beginn:** Für den Schadenersatzanspruch nach § 2: der spätere Tag aus Schadenseintritt und objektiver Kenntnis von Schaden und Schädiger (RS0055081, RS0055119, RS0055011); für Vergütung und Rückgriff nach §§ 3 und 4: nicht vor der Ersatzleistung an den Dritten (RS0038121), und nicht
   vor der Kenntnis (RS0055011, Analogie). `erhebbarAb` bildet das ab.
 * **Entschuldbare Fehlleistung:** § 6 spricht von Ansprüchen, die auf einem minderen Grad des Versehens beruhen, nennt in der Klammer aber ausdrücklich „§ 3 Abs. 2 bis 4“, also auch Abs 3 (Vergütung des Dienstnehmers bei entschuldbarer Fehlleistung). Das Modell lässt die Frist darum auch für diesen Fall laufen (`unterliegtFrist`). Dafür sprechen die Klammer, die der Ausschuss selbst eingefügt hat, als § 3 Abs 3 schon die Vergütung bei entschuldbarer Fehlleistung war, und der Zweck, den er nennt (Ansprüche aus den §§ 2 bis 4; AB 653, siehe oben; Issue #135). Dagegen spricht, dass dieselbe Fassung mit den Worten vom minderen Grad des Versehens beginnt. Eine Entscheidung, die ausdrücklich die Vergütung nach Abs 3 betrifft, wurde nicht gefunden (RIS-Judikatur zu DHG § 3 und § 6, Volltext ‚entschuldbare Fehlleistung‘; RS0054892, OGH 4 Ob 2/80, nennt nur den »Vergütungsanspruches gemäß § 3 DHG«; 4 Ob 3/73 und 4 Ob 156/80 betreffen den Rückgriff des Dienstgebers). Schadenersatz und Rückgriff des Dienstgebers gibt es bei entschuldbarer Fehlleistung ohnehin nicht (§ 2 Abs 3, § 4 Abs 3).
-* **Verlängerung:** Die Parteien können die Frist während ihres Laufes verlängern (RS0055087; AB 653 Zu § 6 lit c). `ausgangVerlaengert` nimmt den Lauf vom Tag nach der Erhebbarkeit (§ 6: „nach Ablauf des Tages“) bis zum Fristende an; ein vereinbartes Ende an einem freien Tag verschiebt sich wie das gesetzliche (Analogie, § 903 Satz 3 ABGB). Eine Vereinbarung vor Beginn des Laufes und ein „neues Ende“ vor dem gesetzlichen regeln die Quellen nicht: Hängt das Ergebnis davon ab, ob sie wirkt, ist es `none`, sonst steht es fest. Eine Vereinbarung nach Ablauf ändert nichts, weil der Anspruch dann erloschen ist (RS0055092). Modelliert ist nur **eine** Vereinbarung: „Ablauf“ heißt Ablauf des gesetzlichen Endes, eine zweite Verlängerung der schon verlängerten Frist kann das Modell nicht abbilden. § 5 DHG steht einer Verlängerung nicht entgegen, auch nicht einer zu Lasten des Dienstnehmers (4 Ob 2/75: § 5 betrifft nur die Rechte aus den §§ 2 bis 4, nicht die Frist des § 6); Art II Abs 2 spricht wortgleich von den Rechten aus den §§ 2 bis 4 (Schluss des Modells, die Entscheidung nennt ihn nicht). Die Richtung des Anspruchs ist darum keine Eingabe. Wie im ganzen Modul gelten Daten ab 2000 (`Datum.toTag`).
+* **Verlängerung:** Die Parteien können die Frist während ihres Laufes verlängern (RS0055087; AB 653 Zu § 6 lit c). `ausgangVerlaengert` nimmt den Lauf vom Tag nach der Erhebbarkeit (§ 6: „nach Ablauf des Tages“) bis zum Fristende an; ein vereinbartes Ende an einem freien Tag verschiebt sich wie das gesetzliche: Art 1 Abs 1 lit c EuFrÜb (`NOR12010622`) erfasst auch Fristen, die „von den Parteien“ festgesetzt sind, wenn keine andere Berechnungsart vereinbart ist oder sich aus Bräuchen oder Gepflogenheiten ergibt (diese Ausnahme ist nicht modelliert). Eine Vereinbarung vor Beginn des Laufes und ein „neues Ende“ vor dem gesetzlichen regeln die Quellen nicht: Hängt das Ergebnis davon ab, ob sie wirkt, ist es `none`, sonst steht es fest. Eine Vereinbarung nach Ablauf ändert nichts, weil der Anspruch dann erloschen ist (RS0055092). Modelliert ist nur **eine** Vereinbarung: „Ablauf“ heißt Ablauf des gesetzlichen Endes, eine zweite Verlängerung der schon verlängerten Frist kann das Modell nicht abbilden. § 5 DHG steht einer Verlängerung nicht entgegen, auch nicht einer zu Lasten des Dienstnehmers (4 Ob 2/75: § 5 betrifft nur die Rechte aus den §§ 2 bis 4, nicht die Frist des § 6); Art II Abs 2 spricht wortgleich von den Rechten aus den §§ 2 bis 4 (Schluss des Modells, die Entscheidung nennt ihn nicht). Die Richtung des Anspruchs ist darum keine Eingabe. Wie im ganzen Modul gelten Daten ab 2000 (`Datum.toTag`).
 * **Anerkenntnis:** Ein Anerkenntnis unterbricht den Lauf der Frist (RS0034575 im Sinn des § 1497 ABGB): Ein Anerkenntnis binnen der Frist lässt eine neue sechsmonatige Frist ab dem Anerkenntnis beginnen; ein Anerkenntnis nach Fristablauf ändert nichts. Ein Anerkenntnis vor der Erhebbarkeit verkürzt die Frist nicht (es ist noch keine Frist zu unterbrechen).
 
 ## Befunde
 
 * Die Frist gilt für den minderen Grad des Versehens und (Lesart, durch AB 653 gestützt, siehe oben) für die Vergütung nach § 3 Abs 3 bei entschuldbarer Fehlleistung; bei grobem Versehen und Vorsatz gilt sie nicht, dort sind die allgemeinen Verjährungsfristen maßgebend (`ausgang_grob_und_vorsatz_ohne_paragraph6`, `beispiel_entschuldbar_frist`).
-* Eine Klage am letzten Tag ist rechtzeitig, eine Klage einen Tag später nicht (`beispiel_frist`); ein Fristende an einem Sonntag verschiebt sich auf den Montag, wenn man § 903 Satz 3 ABGB analog anwendet (`beispiel_sonntag`), nach dem bloßen Wortlaut nicht.
-* Wer wortlautgetreu rechtzeitig klagt, ist auch bei Verschiebung rechtzeitig, nie umgekehrt (`wortlaut_rechtzeitig_dann_mitFeiertag`, `mitFeiertag_nicht_umgekehrt`).
+* Eine Klage am letzten Tag ist rechtzeitig, eine Klage einen Tag später nicht (`beispiel_frist`); ein Fristende an einem Sonntag verschiebt sich auf den Montag (`beispiel_sonntag`), ebenso eines am Samstag, nicht aber eines am 24. Dezember (`beispiel_samstag_heiligabend`); am Karfreitag bleibt der Ausgang offen (`beispiel_karfreitag`).
+* Wer wortlautgetreu rechtzeitig klagt, ist auch bei Verschiebung rechtzeitig, nie umgekehrt (`wortlaut_rechtzeitig_dann_zivil`, `zivil_nicht_umgekehrt`).
 * Eine während des Laufes vereinbarte Verlängerung schadet dem Anspruchsteller nie (`verlaengerung_schadet_nie`), eine Vereinbarung nach Fristablauf rettet nichts (`verlaengerung_nach_ablauf_wirkungslos`).
 * Auch eine Abrede ohne Enddatum (bis zum Vergleich) verlängert (4 Ob 2/75, `ausgangBisVergleich`, `bisVergleich_schadet_nie`); nach dem Scheitern entscheidet, ob die Klage in angemessener Frist kommt.
 * Ist der Anspruch erloschen, kann der Dienstgeber auch nicht mehr aufrechnen (`erloschen_keine_aufrechnung`, RS0055092).
@@ -110,14 +112,41 @@ Gelesen an den gescannten Originalen auf parlament.gv.at (abgerufen am 23. Dezem
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7 DHG (Sechsmonatsfrist, Aufrechnung und Widerspruch), mit § 902 und § 903 ABGB, OGH RS0034575, RS0055187, RS0055092 | `ausgang_grob_und_vorsatz_ohne_paragraph6`, `wortlaut_rechtzeitig_dann_mitFeiertag`, `erloschen_keine_aufrechnung`, `widerspruch_rechtzeitig_unzulaessig`, `verlaengerung_nach_ablauf_wirkungslos`, `bisVergleich_schadet_nie`, `erloschen_nie_zulaessig`, `urteil_oder_ende_nicht_beschraenkt`
+-- Modultabelle: §§ 6, 7 DHG (Sechsmonatsfrist, Aufrechnung und Widerspruch), mit § 902 und § 903 ABGB, Art 5 EuFrÜb, OGH RS0034575, RS0055187, RS0055092 | `ausgang_grob_und_vorsatz_ohne_paragraph6`, `wortlaut_rechtzeitig_dann_zivil`, `erloschen_keine_aufrechnung`, `widerspruch_rechtzeitig_unzulaessig`, `verlaengerung_nach_ablauf_wirkungslos`, `bisVergleich_schadet_nie`, `erloschen_nie_zulaessig`, `urteil_oder_ende_nicht_beschraenkt`
 
 namespace AustrianLawLean.DHG.Fristen
 
-open AustrianLawLean.AVG.Fristen (Tag Datum Kalender plusMonate tagNr kalender2026)
+open AustrianLawLean.AVG.Fristen (Tag Datum Kalender plusMonate tagNr)
 open AustrianLawLean.DHG.Haftung (Grad)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.ABGB.VerjaehrungHemmung (endeMitFeiertag)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
+
+/-! ## Freie Tage: Art 5 EuFrÜb und die Karfreitagsfrage -/
+
+/-- Art 5 EuFrÜb (`Regel.zivilrecht`): der nächste Werktag ab `t` (einschließlich). Samstag, Sonntag und gesetzliche Feiertage zählen nie als Werktag, der 24. Dezember schon;
+    `karfreitagFrei` ist die Annahme zur offenen Wertung `Fristkalender.karfreitagNotifiziert` (Issue #832). -/
+def verschoben (k : Fristkalender) (karfreitagFrei : Bool) (t : Tag) : Tag := Regel.zivilrecht.verschiebe k karfreitagFrei t
+
+/-- Ergebnis nach der Wertung zum Karfreitag: Steht sie fest, zählt die entsprechende Annahme; ist sie offen, gilt das Ergebnis nur, wenn beide Annahmen dasselbe liefern, sonst `unentschieden`. -/
+def nachKarfreitag {α : Type} [DecidableEq α] (k : Fristkalender) (unentschieden : α) (f : Bool → α) : α :=
+  match k.karfreitagNotifiziert with
+  | .ja => f true
+  | .nein => f false
+  | .offen => if f false = f true then f true else unentschieden
+
+/-- Hilfssatz: Steht ein Ergebnis `x` fest (nicht `unentschieden`), so überträgt sich jede Folgerung, die für beide Karfreitagsannahmen gilt, auf das zweite Ergebnis. -/
+theorem nachKarfreitag_uebertragen {α β : Type} [DecidableEq α] [DecidableEq β] (k : Fristkalender) (u x : α) (v y : β) (f : Bool → α) (g : Bool → β)
+    (h : nachKarfreitag k u f = x) (hx : x ≠ u) (hfg : ∀ b, f b = x → g b = y) : nachKarfreitag k v g = y := by
+  unfold nachKarfreitag at *
+  cases hk : k.karfreitagNotifiziert <;> simp only [hk] at h ⊢
+  · exact hfg _ h
+  · exact hfg _ h
+  · split at h
+    · rename_i he
+      have h1 := hfg true h
+      have h0 := hfg false (he.trans h)
+      simp [h0, h1]
+    · exact absurd h.symm hx
 
 /-- Welcher Anspruch nach dem DHG gemeint ist (für den Beginn der Frist). -/
 inductive Anspruchsart where
@@ -143,9 +172,10 @@ def fristende (erhebbar : Datum) : Tag := (plusMonate erhebbar 6).toTag
 /-- § 6 DHG: Eine Klage am Tag `klage` ist rechtzeitig nach dem bloßen Wortlaut (ohne Verschiebung). -/
 def rechtzeitigWortlaut (erhebbar : Datum) (klage : Tag) : Bool := decide (klage ≤ fristende erhebbar)
 
-/-- § 6 DHG, § 903 Satz 3 ABGB analog: Eine Klage ist rechtzeitig, wenn sie bis zum Fristende eingebracht wurde, das bei einem Sonntag oder Feiertag auf den nächsten Werktag verschoben wird (Kalender `k`). -/
-def rechtzeitigMitFeiertag (k : Kalender) (erhebbar : Datum) (klage : Tag) : Bool :=
-  decide (klage ≤ endeMitFeiertag k (fristende erhebbar))
+/-- § 6 DHG mit Art 5 EuFrÜb: Eine Klage ist rechtzeitig, wenn sie bis zum Fristende eingebracht wurde, das bei einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt (Kalender `k`).
+    `offen`, wenn das Ergebnis am Karfreitag hängt. -/
+def rechtzeitigZivil (k : Fristkalender) (erhebbar : Datum) (klage : Tag) : Wertung :=
+  (Regel.zivilrecht.ende k (fristende erhebbar)).rechtzeitig klage
 
 /-- Ob die Frist des § 6 überhaupt gilt: für einen Anspruch, der auf einem minderen Grad des Versehens beruht, und (Lesart) für die Vergütung bei entschuldbarer Fehlleistung, die § 6 mit „§ 3 Abs. 2 bis 4“ ausdrücklich nennt;
     nicht bei grobem Versehen und Vorsatz. -/
@@ -159,40 +189,44 @@ inductive Ausgang where
   | bestehtNachParagraph6
   /-- § 6 gilt nicht (grobes Versehen, Vorsatz); es gelten andere Fristen. -/
   | keinParagraph6
+  /-- Das Ergebnis hängt daran, ob der Karfreitag nach Art 5 EuFrÜb noch als freier Tag zählt (Issue #832). -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 6 DHG: Ob der Anspruch am Tag `heute` erloschen ist, wenn nach Kalender `k` und dem Tag der Erhebbarkeit erhebbar nicht gerichtlich geltend gemacht wurde (`klage := none`) oder am Tag `klage` geklagt wurde. Ein Anerkenntnis
+/-- § 6 DHG unter einer Karfreitagsannahme `kf`: Ob der Anspruch am Tag `heute` erloschen ist, wenn nach Kalender `k` und dem Tag der Erhebbarkeit erhebbar nicht gerichtlich geltend gemacht wurde (`klage := none`) oder am Tag `klage` geklagt wurde. Ein Anerkenntnis
     am Tag anerkenntnis binnen der Frist (RS0034575) lässt eine neue sechsmonatige Frist ab dem Anerkenntnis beginnen; verkürzt wird die Frist dadurch nie. -/
-def ausgang (k : Kalender) (g : Grad) (erhebbar : Datum) (anerkenntnis : Option Datum) (klage : Option Tag) (heute : Tag) : Ausgang :=
+def ausgangMit (k : Fristkalender) (kf : Bool) (g : Grad) (erhebbar : Datum) (anerkenntnis : Option Datum) (klage : Option Tag) (heute : Tag) : Ausgang :=
   if !unterliegtFrist g then .keinParagraph6
   else
-    let ende0 := endeMitFeiertag k (fristende erhebbar)
+    let ende0 := verschoben k kf (fristende erhebbar)
     let ende :=
       match anerkenntnis with
-      | some a => if a.toTag ≤ ende0 then max ende0 (endeMitFeiertag k (fristende a)) else ende0
+      | some a => if a.toTag ≤ ende0 then max ende0 (verschoben k kf (fristende a)) else ende0
       | none => ende0
     match klage with
     | some t => if t ≤ ende then .bestehtNachParagraph6 else .erloschen
     | none => if heute ≤ ende then .bestehtNachParagraph6 else .erloschen
 
+/-- § 6 DHG: `ausgangMit`, ausgewertet nach der Wertung zum Karfreitag (`nachKarfreitag`). -/
+def ausgang (k : Fristkalender) (g : Grad) (erhebbar : Datum) (anerkenntnis : Option Datum) (klage : Option Tag) (heute : Tag) : Ausgang :=
+  nachKarfreitag k .offen (fun kf => ausgangMit k kf g erhebbar anerkenntnis klage heute)
+
 /-! ### Sätze zu § 6 -/
 
 /-- Befund (§ 6): Bei grobem Versehen und bei Vorsatz ist der Ausgang immer `keinParagraph6`: die Frist des § 6 gilt dort nicht. (Definitionssatz, ausgewiesen: wertet `unterliegtFrist` aus, die Aussage steckt im Wortlaut „minderen Grad des Versehens“.) -/
-theorem ausgang_grob_und_vorsatz_ohne_paragraph6 (k : Kalender) (g : Grad) (e : Datum) (a : Option Datum) (kl : Option Tag) (h : Tag)
+theorem ausgang_grob_und_vorsatz_ohne_paragraph6 (k : Fristkalender) (g : Grad) (e : Datum) (a : Option Datum) (kl : Option Tag) (h : Tag)
     (hg : g = .groberGrad ∨ g = .vorsatz) : ausgang k g e a kl h = .keinParagraph6 := by
-  rcases hg with rfl | rfl <;> simp [ausgang, unterliegtFrist]
+  rcases hg with rfl | rfl <;> cases hk : k.karfreitagNotifiziert <;> simp [ausgang, nachKarfreitag, ausgangMit, unterliegtFrist, hk]
 
-/-- Befund (§ 6, § 903 Satz 3 ABGB): Wer nach dem bloßen Wortlaut rechtzeitig klagt, ist auch mit der Verschiebung rechtzeitig. -/
-theorem wortlaut_rechtzeitig_dann_mitFeiertag (k : Kalender) (e : Datum) (klage : Tag) (h : rechtzeitigWortlaut e klage = true) :
-    rechtzeitigMitFeiertag k e klage = true := by
-  have h1 : klage ≤ fristende e := of_decide_eq_true h
-  have h2 : fristende e ≤ endeMitFeiertag k (fristende e) :=
-    AustrianLawLean.ABGB.VerjaehrungHemmung.endeMitFeiertag_nie_frueher k (fristende e)
-  exact decide_eq_true (Nat.le_trans h1 h2)
+/-- Befund (§ 6, Art 5 EuFrÜb): Wer nach dem bloßen Wortlaut rechtzeitig klagt, ist auch mit der Verschiebung rechtzeitig. -/
+theorem wortlaut_rechtzeitig_dann_zivil (k : Fristkalender) (e : Datum) (klage : Tag) (h : rechtzeitigWortlaut e klage = true) :
+    rechtzeitigZivil k e klage = .ja :=
+  Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+    (Nat.le_trans (of_decide_eq_true h) (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
 
-/-- Befund: Die Verschiebung kann eine Klage retten, die nach dem Wortlaut verspätet wäre: Die Umkehrung des vorigen Satzes gilt nicht (Gegenbeispiel in `beispiel_sonntag`). -/
-theorem mitFeiertag_nicht_umgekehrt :
-    ∃ (e : Datum) (klage : Tag), rechtzeitigMitFeiertag kalender2026 e klage = true ∧ rechtzeitigWortlaut e klage = false :=
+/-- Befund: Die Verschiebung kann eine Klage retten, die nach dem Wortlaut verspätet wäre: Die Umkehrung des vorigen Satzes gilt nicht (Gegenbeispiel: Ende am Sonntag, `beispiel_sonntag`). -/
+theorem zivil_nicht_umgekehrt :
+    ∃ (e : Datum) (klage : Tag), rechtzeitigZivil argKalender e klage = .ja ∧ rechtzeitigWortlaut e klage = false :=
   ⟨⟨2026, 12, 6⟩, tagNr 2027 6 7, by decide, by decide⟩
 
 /-- Eine Vereinbarung der Parteien, die Frist des § 6 zu verlängern (RS0055087; AB 653 BlgNR X. GP, Zu § 6 lit c). -/
@@ -204,24 +238,28 @@ structure Verlaengerung where
 
 /-- § 6 DHG, RS0055087: Ausgang, wenn die Parteien die Verlängerung `v` vereinbart haben (eine Vereinbarung, ohne Anerkenntnis). Die Richtung des Anspruchs ist keine Eingabe, weil § 5 DHG eine Verlängerung nicht hindert (4 Ob 2/75, siehe Kopf). Eine Vereinbarung nach dem gesetzlichen Ende ändert nichts (RS0055092). Vor Beginn des Laufes vereinbart oder mit
     einem Ende vor dem gesetzlichen regeln die Quellen ihre Wirkung nicht: bis zum früheren der beiden Enden `bestehtNachParagraph6`, nach dem späteren `erloschen`, dazwischen `none`. -/
-def ausgangVerlaengert (k : Kalender) (g : Grad) (erhebbar : Datum) (v : Verlaengerung) (klage : Option Tag) (heute : Tag) : Option Ausgang :=
+def ausgangVerlaengertMit (k : Fristkalender) (kf : Bool) (g : Grad) (erhebbar : Datum) (v : Verlaengerung) (klage : Option Tag) (heute : Tag) : Option Ausgang :=
   if !unterliegtFrist g then some .keinParagraph6
   else
-    let ende0 := endeMitFeiertag k (fristende erhebbar)
-    let neu := endeMitFeiertag k v.bis.toTag
-    if ende0 < v.vereinbartAm.toTag then some (ausgang k g erhebbar none klage heute)
+    let ende0 := verschoben k kf (fristende erhebbar)
+    let neu := verschoben k kf v.bis.toTag
+    if ende0 < v.vereinbartAm.toTag then some (ausgangMit k kf g erhebbar none klage heute)
     else if v.vereinbartAm.toTag ≤ erhebbar.toTag ∨ neu < ende0 then
       (if klage.getD heute ≤ min ende0 neu then some .bestehtNachParagraph6
        else if max ende0 neu < klage.getD heute then some .erloschen else none)
     else some (if klage.getD heute ≤ neu then .bestehtNachParagraph6 else .erloschen)
 
+/-- § 6 DHG, RS0055087: `ausgangVerlaengertMit`, ausgewertet nach der Wertung zum Karfreitag; hängt das Ergebnis an ihr, `some .offen`. -/
+def ausgangVerlaengert (k : Fristkalender) (g : Grad) (erhebbar : Datum) (v : Verlaengerung) (klage : Option Tag) (heute : Tag) : Option Ausgang :=
+  nachKarfreitag k (some .offen) (fun kf => ausgangVerlaengertMit k kf g erhebbar v klage heute)
+
 /-- § 6 DHG, OGH 4 Ob 2/75: Ausgang, wenn die Parteien am Tag `vereinbartAm` vereinbart haben, bis zum Abschluss eines Vergleichs nicht zu klagen (Verlängerung ohne Enddatum). `gescheitertAm`: Tag, an dem die Vergleichsverhandlungen gescheitert sind, `none`, solange sie laufen. `klageInAngemessenerFrist`: ob die Klage (ohne Klage: die Zeit bis `heute`) noch innerhalb angemessener Frist nach dem Scheitern liegt; das ist eine Wertung des Gerichts. Bis zum gesetzlichen Ende bleibt der Anspruch jedenfalls bestehen, eine Vereinbarung nach diesem Ende ändert nichts. Vor Beginn des Laufes vereinbart ist die Wirkung darüber hinaus nicht geregelt. -/
-def ausgangBisVergleich (k : Kalender) (g : Grad) (erhebbar vereinbartAm : Datum) (gescheitertAm : Option Datum) (klage : Option Tag) (heute : Tag)
+def ausgangBisVergleichMit (k : Fristkalender) (kf : Bool) (g : Grad) (erhebbar vereinbartAm : Datum) (gescheitertAm : Option Datum) (klage : Option Tag) (heute : Tag)
     (klageInAngemessenerFrist : Wertung := .offen) : Option Ausgang :=
   if !unterliegtFrist g then some .keinParagraph6
   else
-    let ende0 := endeMitFeiertag k (fristende erhebbar)
-    if ende0 < vereinbartAm.toTag then some (ausgang k g erhebbar none klage heute)
+    let ende0 := verschoben k kf (fristende erhebbar)
+    if ende0 < vereinbartAm.toTag then some (ausgangMit k kf g erhebbar none klage heute)
     else if klage.getD heute ≤ ende0 then some .bestehtNachParagraph6
     else if vereinbartAm.toTag ≤ erhebbar.toTag then none
     else match gescheitertAm with
@@ -233,25 +271,32 @@ def ausgangBisVergleich (k : Kalender) (g : Grad) (erhebbar vereinbartAm : Datum
           | .nein => some .erloschen
           | .offen => none
 
+/-- § 6 DHG, OGH 4 Ob 2/75: `ausgangBisVergleichMit`, ausgewertet nach der Wertung zum Karfreitag; hängt das Ergebnis an ihr, `some .offen`. -/
+def ausgangBisVergleich (k : Fristkalender) (g : Grad) (erhebbar vereinbartAm : Datum) (gescheitertAm : Option Datum) (klage : Option Tag) (heute : Tag)
+    (klageInAngemessenerFrist : Wertung := .offen) : Option Ausgang :=
+  nachKarfreitag k (some .offen) (fun kf => ausgangBisVergleichMit k kf g erhebbar vereinbartAm gescheitertAm klage heute klageInAngemessenerFrist)
+
 /-- Befund (RS0055087): Was ohne Vereinbarung nach § 6 noch besteht, besteht auch mit der Abrede bis zum Vergleich. -/
-theorem bisVergleich_schadet_nie (k : Kalender) (g : Grad) (e am : Datum) (s : Option Datum) (kl : Option Tag) (h : Tag) (w : Wertung)
+theorem bisVergleich_schadet_nie (k : Fristkalender) (g : Grad) (e am : Datum) (s : Option Datum) (kl : Option Tag) (h : Tag) (w : Wertung)
     (h0 : ausgang k g e none kl h = .bestehtNachParagraph6) :
     ausgangBisVergleich k g e am s kl h w = some .bestehtNachParagraph6 := by
+  refine nachKarfreitag_uebertragen k Ausgang.offen Ausgang.bestehtNachParagraph6 (some Ausgang.offen) (some Ausgang.bestehtNachParagraph6) _ _ h0 (by decide) ?_
+  intro kf h1
   by_cases hg : unterliegtFrist g = true
-  · have hle : kl.getD h ≤ endeMitFeiertag k (fristende e) := by
-      cases kl <;> simp [ausgang, hg] at h0 <;> exact h0
-    simp only [ausgangBisVergleich, hg, Bool.not_true, Bool.false_eq_true, ite_false]
+  · have hle : kl.getD h ≤ verschoben k kf (fristende e) := by
+      cases kl <;> simp [ausgangMit, hg] at h1 <;> exact h1
+    simp only [ausgangBisVergleichMit, hg, Bool.not_true, Bool.false_eq_true, ite_false]
     split
-    · rw [h0]
+    · rw [h1]
     · rfl
-  · simp [ausgang, hg] at h0
+  · simp [ausgangMit, hg] at h1
 
 /-- Beispiele (4 Ob 2/75): Erhebbar am 15. Jänner 2027, gesetzliches Ende 15. Juli 2027, Abrede am 1. Juli. Laufen die Verhandlungen, ist eine Klage am 1. Oktober rechtzeitig. Scheitern sie am 1. September, ist eine Klage an diesem Tag
     rechtzeitig; am 15. September hängt es an der angemessenen Frist (ohne Antwort dazu nicht entschieden). Eine Abrede erst am 16. Juli kommt zu spät, eine am 15. Jänner (vor Beginn des Laufes) ist über den 15. Juli hinaus nicht geregelt. -/
 theorem beispiel_bis_vergleich :
     let e : Datum := ⟨2027, 1, 15⟩
     let aus := fun (am : Datum) (s : Option Datum) (k : Datum) (w : Wertung) =>
-      ausgangBisVergleich kalender2026 .mindererGrad e am s (some k.toTag) (tagNr 2027 12 1) w
+      ausgangBisVergleich argKalender .mindererGrad e am s (some k.toTag) (tagNr 2027 12 1) w
     aus ⟨2027, 7, 1⟩ none ⟨2027, 10, 1⟩ .offen = some .bestehtNachParagraph6 ∧
     aus ⟨2027, 7, 1⟩ (some ⟨2027, 9, 1⟩) ⟨2027, 9, 1⟩ .nein = some .bestehtNachParagraph6 ∧
     aus ⟨2027, 7, 1⟩ (some ⟨2027, 9, 1⟩) ⟨2027, 9, 15⟩ .offen = none ∧
@@ -262,44 +307,65 @@ theorem beispiel_bis_vergleich :
     aus ⟨2027, 7, 16⟩ none ⟨2027, 7, 16⟩ .ja = some .erloschen ∧
     aus ⟨2027, 1, 15⟩ none ⟨2027, 7, 15⟩ .offen = some .bestehtNachParagraph6 ∧
     aus ⟨2027, 1, 15⟩ none ⟨2027, 7, 16⟩ .ja = none ∧
-    ausgangBisVergleich kalender2026 .mindererGrad e ⟨2027, 7, 1⟩ (some ⟨2027, 9, 1⟩) (some (tagNr 2027 9 15)) (tagNr 2027 12 1) = none ∧
-    ausgangBisVergleich kalender2026 .groberGrad e ⟨2027, 7, 1⟩ none none (tagNr 2027 12 1) = some .keinParagraph6 := by
+    ausgangBisVergleich argKalender .mindererGrad e ⟨2027, 7, 1⟩ (some ⟨2027, 9, 1⟩) (some (tagNr 2027 9 15)) (tagNr 2027 12 1) = none ∧
+    ausgangBisVergleich argKalender .groberGrad e ⟨2027, 7, 1⟩ none none (tagNr 2027 12 1) = some .keinParagraph6 := by
   decide
 
-example : ausgangBisVergleich kalender2026 .mindererGrad ⟨2027, 1, 15⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 9, 1⟩) (some (tagNr 2027 7 15)) (tagNr 2027 12 1) .nein
+example : ausgangBisVergleich argKalender .mindererGrad ⟨2027, 1, 15⟩ ⟨2027, 7, 1⟩ (some ⟨2027, 9, 1⟩) (some (tagNr 2027 7 15)) (tagNr 2027 12 1) .nein
     = some .bestehtNachParagraph6 :=
   bisVergleich_schadet_nie _ _ _ _ _ _ _ _ (by decide)
 
-/-- Befund (§ 6, RS0055092): Eine erst nach Fristablauf getroffene Vereinbarung ändert das Ergebnis nicht. -/
-theorem verlaengerung_nach_ablauf_wirkungslos (k : Kalender) (g : Grad) (e : Datum) (v : Verlaengerung) (kl : Option Tag) (h : Tag)
-    (hv : endeMitFeiertag k (fristende e) < v.vereinbartAm.toTag) : ausgangVerlaengert k g e v kl h = some (ausgang k g e none kl h) := by
-  cases g <;> simp [ausgangVerlaengert, unterliegtFrist, ausgang, hv]
+/-- Befund (§ 6, RS0055092): Eine erst nach Fristablauf getroffene Vereinbarung ändert das Ergebnis nicht (nach Fristablauf unter beiden Karfreitagsannahmen). -/
+theorem verlaengerung_nach_ablauf_wirkungslos (k : Fristkalender) (g : Grad) (e : Datum) (v : Verlaengerung) (kl : Option Tag) (h : Tag)
+    (hv : ∀ kf, verschoben k kf (fristende e) < v.vereinbartAm.toTag) : ausgangVerlaengert k g e v kl h = some (ausgang k g e none kl h) := by
+  have hc : ∀ kf, ausgangVerlaengertMit k kf g e v kl h = some (ausgangMit k kf g e none kl h) := by
+    intro kf
+    cases g <;> simp [ausgangVerlaengertMit, unterliegtFrist, ausgangMit, hv kf]
+  unfold ausgangVerlaengert ausgang nachKarfreitag
+  cases k.karfreitagNotifiziert <;> simp only [hc]
+  by_cases he : ausgangMit k false g e none kl h = ausgangMit k true g e none kl h
+  · simp [he]
+  · simp [he]
 
-/-- Befund (RS0055087): Was ohne Vereinbarung nach § 6 noch besteht, besteht auch mit einer Verlängerung weiter, soweit die Quellen den Fall regeln (`r` ist das Ergebnis mit Vereinbarung). -/
-theorem verlaengerung_schadet_nie (k : Kalender) (g : Grad) (e : Datum) (v : Verlaengerung) (kl : Option Tag) (h : Tag) (r : Ausgang)
-    (h0 : ausgang k g e none kl h = .bestehtNachParagraph6) (hr : ausgangVerlaengert k g e v kl h = some r) : r = .bestehtNachParagraph6 := by
-  by_cases hg : unterliegtFrist g = true
-  · have hle : kl.getD h ≤ endeMitFeiertag k (fristende e) := by
-      cases kl <;> simp [ausgang, hg] at h0 <;> exact h0
-    simp only [ausgangVerlaengert, hg, Bool.not_true, Bool.false_eq_true, ite_false] at hr
-    split at hr
-    · rw [h0] at hr; exact (Option.some.inj hr).symm
+/-- Befund (RS0055087): Was ohne Vereinbarung nach § 6 noch besteht, besteht auch mit einer Verlängerung weiter, soweit die Quellen den Fall regeln (`r` ist das Ergebnis mit Vereinbarung) und es nicht am Karfreitag hängt. -/
+theorem verlaengerung_schadet_nie (k : Fristkalender) (g : Grad) (e : Datum) (v : Verlaengerung) (kl : Option Tag) (h : Tag) (r : Ausgang)
+    (h0 : ausgang k g e none kl h = .bestehtNachParagraph6) (hr : ausgangVerlaengert k g e v kl h = some r) (hne : r ≠ .offen) :
+    r = .bestehtNachParagraph6 := by
+  have kern : ∀ kf, ausgangMit k kf g e none kl h = .bestehtNachParagraph6 → ∀ x, ausgangVerlaengertMit k kf g e v kl h = some x → x = .bestehtNachParagraph6 := by
+    intro kf h1 x hx
+    by_cases hg : unterliegtFrist g = true
+    · have hle : kl.getD h ≤ verschoben k kf (fristende e) := by
+        cases kl <;> simp [ausgangMit, hg] at h1 <;> exact h1
+      simp only [ausgangVerlaengertMit, hg, Bool.not_true, Bool.false_eq_true, ite_false] at hx
+      split at hx
+      · rw [h1] at hx; exact (Option.some.inj hx).symm
+      · split at hx
+        · split at hx
+          · exact (Option.some.inj hx).symm
+          · split at hx
+            · rename_i _ h2; exact absurd h2 (Nat.not_lt.mpr (Nat.le_trans hle (Nat.le_max_left _ _)))
+            · cases hx
+        · rename_i _ hn
+          have : kl.getD h ≤ verschoben k kf v.bis.toTag := Nat.le_trans hle (Nat.le_of_not_lt (fun hlt => hn (Or.inr hlt)))
+          rw [ite_eq_left this] at hx; exact (Option.some.inj hx).symm
+    · simp [ausgangMit, hg] at h1
+  unfold ausgang at h0
+  unfold ausgangVerlaengert at hr
+  unfold nachKarfreitag at h0 hr
+  cases hk : k.karfreitagNotifiziert <;> simp only [hk] at h0 hr
+  · exact kern _ h0 _ hr
+  · exact kern _ h0 _ hr
+  · split at h0
     · split at hr
-      · split at hr
-        · exact (Option.some.inj hr).symm
-        · split at hr
-          · rename_i _ h2; exact absurd h2 (Nat.not_lt.mpr (Nat.le_trans hle (Nat.le_max_left _ _)))
-          · cases hr
-      · rename_i _ hn
-        have : kl.getD h ≤ endeMitFeiertag k v.bis.toTag := Nat.le_trans hle (Nat.le_of_not_lt (fun hlt => hn (Or.inr hlt)))
-        rw [ite_eq_left this] at hr; exact (Option.some.inj hr).symm
-  · simp [ausgang, hg] at h0
+      · exact kern _ h0 _ hr
+      · exact absurd (Option.some.inj hr).symm hne
+    · cases h0
 
 /-- Beispiele: Erhebbar am 15. Jänner 2027, gesetzliches Ende 15. Juli 2027. Vereinbarung bis 30. September: am 1. Juli, am 16. Jänner (erster Tag des Laufes) oder am 15. Juli (letzter Tag) getroffen, ist die Klage am 30. September rechtzeitig; am 1. Oktober nicht.
     Am 16. Juli vereinbart: erloschen. Vor Beginn vereinbart oder „bis 30. Juni“: Klage am 1. März rechtzeitig, am 1. Oktober zu spät, dazwischen (1. September bzw. 1. Juli) nicht geregelt. -/
 theorem beispiel_verlaengerung :
     let e : Datum := ⟨2027, 1, 15⟩
-    let aus := fun (am bis k : Datum) => ausgangVerlaengert kalender2026 .mindererGrad e ⟨am, bis⟩ (some k.toTag) (tagNr 2027 12 1)
+    let aus := fun (am bis k : Datum) => ausgangVerlaengert argKalender .mindererGrad e ⟨am, bis⟩ (some k.toTag) (tagNr 2027 12 1)
     aus ⟨2027, 7, 1⟩ ⟨2027, 9, 30⟩ ⟨2027, 9, 30⟩ = some .bestehtNachParagraph6 ∧
     aus ⟨2027, 1, 16⟩ ⟨2027, 9, 30⟩ ⟨2027, 9, 30⟩ = some .bestehtNachParagraph6 ∧
     aus ⟨2027, 1, 15⟩ ⟨2027, 9, 30⟩ ⟨2027, 9, 30⟩ = none ∧
@@ -312,40 +378,43 @@ theorem beispiel_verlaengerung :
     aus ⟨2027, 7, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ = some .bestehtNachParagraph6 ∧
     aus ⟨2027, 7, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 7, 1⟩ = none ∧
     aus ⟨2027, 7, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 7, 16⟩ = some .erloschen ∧
-    ausgangVerlaengert kalender2026 .groberGrad e ⟨⟨2027, 7, 1⟩, ⟨2027, 9, 30⟩⟩ none (tagNr 2027 12 1) = some .keinParagraph6 := by
+    ausgangVerlaengert argKalender .groberGrad e ⟨⟨2027, 7, 1⟩, ⟨2027, 9, 30⟩⟩ none (tagNr 2027 12 1) = some .keinParagraph6 := by
   decide
 
 /-- Beispiel (§ 1497 ABGB): Ein Anerkenntnis am 1. Jänner 2027, vor der Erhebbarkeit am 15. Jänner, verkürzt die Frist nicht: Am 10. Juli besteht der Anspruch noch. -/
 theorem beispiel_anerkenntnis_vor_erhebbarkeit :
-    ausgang kalender2026 .mindererGrad ⟨2027, 1, 15⟩ (some ⟨2027, 1, 1⟩) none (tagNr 2027 7 10) = .bestehtNachParagraph6 := by
+    ausgang argKalender .mindererGrad ⟨2027, 1, 15⟩ (some ⟨2027, 1, 1⟩) none (tagNr 2027 7 10) = .bestehtNachParagraph6 := by
   decide
 
 /-- Beispiel zu den beiden Sätzen: die Vereinbarung nach Ablauf (16. Juli) lässt das gesetzliche Ergebnis stehen; die rechtzeitige Klage am 15. Juli bleibt es auch mit Verlängerung. -/
 example :
-    ausgangVerlaengert kalender2026 .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 16⟩, ⟨2027, 9, 30⟩⟩ none (tagNr 2027 9 1)
-      = some (ausgang kalender2026 .mindererGrad ⟨2027, 1, 15⟩ none none (tagNr 2027 9 1)) :=
+    ausgangVerlaengert argKalender .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 16⟩, ⟨2027, 9, 30⟩⟩ none (tagNr 2027 9 1)
+      = some (ausgang argKalender .mindererGrad ⟨2027, 1, 15⟩ none none (tagNr 2027 9 1)) :=
   verlaengerung_nach_ablauf_wirkungslos _ _ _ _ _ _ (by decide)
 
 example : Ausgang.bestehtNachParagraph6 = .bestehtNachParagraph6 :=
-  verlaengerung_schadet_nie kalender2026 .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 1⟩, ⟨2027, 9, 30⟩⟩ (some (tagNr 2027 7 15)) (tagNr 2027 12 1) _
-    (by decide) (by decide)
+  verlaengerung_schadet_nie argKalender .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 1⟩, ⟨2027, 9, 30⟩⟩ (some (tagNr 2027 7 15)) (tagNr 2027 12 1) .bestehtNachParagraph6
+    (by decide) (by decide) (by decide)
 
 /-- Lesart des OGH (RS0034575) am Beispiel: Nach einem Anerkenntnis am 1. Juni 2027 läuft die neue Frist bis 1. Dezember 2027; am 2. Dezember ist der Anspruch im Modell erloschen. Nach AB 653 Zu § 6 lit d erfasst die Frist eine
     konstitutiv anerkannte Forderung nicht mehr (siehe „Spannungen“). -/
 theorem beispiel_anerkenntnis_neue_frist_endet :
-    ausgang kalender2026 .mindererGrad ⟨2027, 1, 15⟩ (some ⟨2027, 6, 1⟩) none (tagNr 2027 12 2) = .erloschen := by
+    ausgang argKalender .mindererGrad ⟨2027, 1, 15⟩ (some ⟨2027, 6, 1⟩) none (tagNr 2027 12 2) = .erloschen := by
   decide
 
 /-- Befund (RS0055092): Ist der Anspruch nach § 6 erloschen, ist er nicht mehr aufrechenbar. -/
 inductive Aufrechenbar where
   | ja
   | nein
+  /-- Ob der Anspruch erloschen ist, ist selbst offen (Karfreitag, Issue #832). -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- RS0055092: Ein erloschener Anspruch ist nach Fristablauf nicht mehr im Wege der Aufrechnung geltend zu machen. -/
 def aufrechenbarNachParagraph6 (a : Ausgang) : Aufrechenbar :=
   match a with
   | .erloschen => .nein
+  | .offen => .offen
   | _ => .ja
 
 /-- Befund (RS0055092): Erloschen heißt nicht aufrechenbar. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
@@ -356,27 +425,27 @@ theorem erloschen_keine_aufrechnung : aufrechenbarNachParagraph6 .erloschen = .n
 theorem beispiel_frist :
     let e : Datum := ⟨2027, 1, 15⟩
     fristende e = tagNr 2027 7 15 ∧
-    ausgang kalender2026 .mindererGrad e none (some (tagNr 2027 7 15)) (tagNr 2027 7 20) = .bestehtNachParagraph6 ∧
-    ausgang kalender2026 .mindererGrad e none (some (tagNr 2027 7 16)) (tagNr 2027 7 20) = .erloschen ∧
-    ausgang kalender2026 .mindererGrad e none none (tagNr 2027 7 20) = .erloschen ∧
-    ausgang kalender2026 .mindererGrad e none none (tagNr 2027 7 15) = .bestehtNachParagraph6 ∧
-    ausgang kalender2026 .groberGrad e none none (tagNr 2027 7 20) = .keinParagraph6 ∧
-    ausgang kalender2026 .mindererGrad e (some ⟨2027, 6, 1⟩) none (tagNr 2027 12 1) = .bestehtNachParagraph6 ∧
-    ausgang kalender2026 .mindererGrad e (some ⟨2027, 7, 16⟩) none (tagNr 2027 12 1) = .erloschen := by
+    ausgang argKalender .mindererGrad e none (some (tagNr 2027 7 15)) (tagNr 2027 7 20) = .bestehtNachParagraph6 ∧
+    ausgang argKalender .mindererGrad e none (some (tagNr 2027 7 16)) (tagNr 2027 7 20) = .erloschen ∧
+    ausgang argKalender .mindererGrad e none none (tagNr 2027 7 20) = .erloschen ∧
+    ausgang argKalender .mindererGrad e none none (tagNr 2027 7 15) = .bestehtNachParagraph6 ∧
+    ausgang argKalender .groberGrad e none none (tagNr 2027 7 20) = .keinParagraph6 ∧
+    ausgang argKalender .mindererGrad e (some ⟨2027, 6, 1⟩) none (tagNr 2027 12 1) = .bestehtNachParagraph6 ∧
+    ausgang argKalender .mindererGrad e (some ⟨2027, 7, 16⟩) none (tagNr 2027 12 1) = .erloschen := by
   decide
 
 /-- Beispiel (Lesart zu § 3 Abs 3): Die Vergütung des Dienstnehmers bei entschuldbarer Fehlleistung ist am 15. Jänner 2027 erhebbar; die Frist läuft bis 15. Juli 2027: ohne Klage am 15. Juli besteht der Anspruch, am 16. Juli ist er erloschen. -/
 theorem beispiel_entschuldbar_frist :
-    ausgang kalender2026 .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (tagNr 2027 7 15) = .bestehtNachParagraph6 ∧
-    ausgang kalender2026 .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (tagNr 2027 7 16) = .erloschen := by
+    ausgang argKalender .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (tagNr 2027 7 15) = .bestehtNachParagraph6 ∧
+    ausgang argKalender .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (tagNr 2027 7 16) = .erloschen := by
   decide
 
 /-- Beispiel (Klemmregel und Verschiebung): Der Anspruch ist am 31. August 2026 erhebbar; sechs Monate später gibt es den 31. Februar nicht, das Ende ist der 28. Februar 2027 (Sonntag). Wortlaut: Klage am 1. März 2027 (Montag) verspätet;
-    mit Verschiebung nach § 903 Satz 3 ABGB analog: Fristende Montag 1. März 2027, die Klage ist rechtzeitig. -/
+    mit Verschiebung nach Art 5 EuFrÜb: Fristende Montag 1. März 2027, die Klage ist rechtzeitig. -/
 theorem beispiel_sonntag :
     let e : Datum := ⟨2026, 8, 31⟩
-    fristende e = tagNr 2027 2 28 ∧ rechtzeitigWortlaut e (tagNr 2027 3 1) = false ∧ rechtzeitigMitFeiertag kalender2026 e (tagNr 2027 3 1) = true ∧
-    rechtzeitigMitFeiertag kalender2026 e (tagNr 2027 3 2) = false := by
+    fristende e = tagNr 2027 2 28 ∧ rechtzeitigWortlaut e (tagNr 2027 3 1) = false ∧ rechtzeitigZivil argKalender e (tagNr 2027 3 1) = .ja ∧
+    rechtzeitigZivil argKalender e (tagNr 2027 3 2) = .nein := by
   decide
 
 /-- Beispiel (Beginn): Schadenersatz: Schaden am 1. Juni, Kenntnis am 10. Juni: Beginn am 10. Juni. Rückgriff: Der Dritte wurde am 20. Juni bezahlt, Kenntnis am 5. Juni: Beginn am 20. Juni. -/
@@ -400,51 +469,85 @@ inductive Aufrechnung where
   | frist14TageLaeuft
   /-- Der Anspruch ist nach § 6 erloschen (RS0055092). -/
   | anspruchErloschen
+  /-- Das Ergebnis hängt daran, ob der Karfreitag noch als freier Tag zählt (Issue #832). -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 1 und 2 DHG in Verbindung mit § 902 Abs 1 und § 903 Satz 3 ABGB: Das Ende der 14 Tage ist der Zugangstag plus 14 (der Tag des Zugehens zählt nicht mit), verschoben nach § 903 Satz 3 ABGB, weil der Widerspruch
-    eine Erklärung ist. -/
-def widerspruchsende (k : Kalender) (zugang : Tag) : Tag := endeMitFeiertag k (zugang + 14)
+/-- § 7 Abs 1 und 2 DHG in Verbindung mit § 902 Abs 1 ABGB und Art 5 EuFrÜb: Das Ende der 14 Tage ist der Zugangstag plus 14 (der Tag des Zugehens zählt nicht mit), auf den nächsten Werktag verschoben, weil der Widerspruch
+    eine Erklärung ist (`kf`: Annahme zum Karfreitag). -/
+def widerspruchsende (k : Fristkalender) (kf : Bool) (zugang : Tag) : Tag := verschoben k kf (zugang + 14)
 
-/-- § 7 DHG: Die Zulässigkeit der Aufrechnung, wenn die Aufrechnungserklärung am Tag `zugang` zugegangen ist, der Dienstnehmer am Tag `widerspruch` widersprochen hat (oder nicht) und heute `heute` ist. -/
-def aufrechnung (k : Kalender) (anspruchErloschen dienstverhaeltnisAufrecht rechtskraeftigesUrteil : Bool) (zugang : Tag) (widerspruch : Option Tag) (heute : Tag) : Aufrechnung :=
+/-- § 7 DHG unter einer Karfreitagsannahme `kf`: Die Zulässigkeit der Aufrechnung, wenn die Aufrechnungserklärung am Tag `zugang` zugegangen ist, der Dienstnehmer am Tag `widerspruch` widersprochen hat (oder nicht) und heute `heute` ist. -/
+def aufrechnungMit (k : Fristkalender) (kf : Bool) (anspruchErloschen dienstverhaeltnisAufrecht rechtskraeftigesUrteil : Bool) (zugang : Tag) (widerspruch : Option Tag) (heute : Tag) : Aufrechnung :=
   if anspruchErloschen then .anspruchErloschen
   else if !dienstverhaeltnisAufrecht || rechtskraeftigesUrteil then .nichtDurchParagraph7Beschraenkt
   else
     match widerspruch with
-    | some w => if w ≤ widerspruchsende k zugang then .unzulaessigWegenWiderspruch else
-        (if widerspruchsende k zugang < heute then .zulaessig else .frist14TageLaeuft)
-    | none => if widerspruchsende k zugang < heute then .zulaessig else .frist14TageLaeuft
+    | some w => if w ≤ widerspruchsende k kf zugang then .unzulaessigWegenWiderspruch else
+        (if widerspruchsende k kf zugang < heute then .zulaessig else .frist14TageLaeuft)
+    | none => if widerspruchsende k kf zugang < heute then .zulaessig else .frist14TageLaeuft
+
+/-- § 7 DHG: `aufrechnungMit`, ausgewertet nach der Wertung zum Karfreitag (`nachKarfreitag`). -/
+def aufrechnung (k : Fristkalender) (anspruchErloschen dienstverhaeltnisAufrecht rechtskraeftigesUrteil : Bool) (zugang : Tag) (widerspruch : Option Tag) (heute : Tag) : Aufrechnung :=
+  nachKarfreitag k .offen (fun kf => aufrechnungMit k kf anspruchErloschen dienstverhaeltnisAufrecht rechtskraeftigesUrteil zugang widerspruch heute)
+
+/-- Hilfssatz: Liefern beide Karfreitagsannahmen dasselbe, liefert es auch die Auswertung. -/
+theorem nachKarfreitag_gleich {α : Type} [DecidableEq α] (k : Fristkalender) (u x : α) (f : Bool → α) (h : ∀ b, f b = x) : nachKarfreitag k u f = x := by
+  unfold nachKarfreitag
+  cases k.karfreitagNotifiziert <;> simp [h]
 
 /-- Befund (§ 7 Abs 1): Ein rechtzeitiger Widerspruch macht die Aufrechnung während des Dienstverhältnisses (ohne rechtskräftiges Urteil) unzulässig, unabhängig vom Heute. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
-theorem widerspruch_rechtzeitig_unzulaessig (k : Kalender) (z w h : Tag) (hw : w ≤ widerspruchsende k z) :
-    aufrechnung k false true false z (some w) h = .unzulaessigWegenWiderspruch := by
-  simp [aufrechnung, hw]
+theorem widerspruch_rechtzeitig_unzulaessig (k : Fristkalender) (z w h : Tag) (hw : ∀ kf, w ≤ widerspruchsende k kf z) :
+    aufrechnung k false true false z (some w) h = .unzulaessigWegenWiderspruch :=
+  nachKarfreitag_gleich _ _ _ _ (fun kf => by simp [aufrechnungMit, hw kf])
 
 /-- Befund (RS0055092): Ist der Anspruch erloschen, ist die Aufrechnung nie zulässig, was immer der Dienstnehmer tut. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
-theorem erloschen_nie_zulaessig (k : Kalender) (d u : Bool) (z : Tag) (w : Option Tag) (h : Tag) :
-    aufrechnung k true d u z w h = .anspruchErloschen := by
-  simp [aufrechnung]
+theorem erloschen_nie_zulaessig (k : Fristkalender) (d u : Bool) (z : Tag) (w : Option Tag) (h : Tag) :
+    aufrechnung k true d u z w h = .anspruchErloschen :=
+  nachKarfreitag_gleich _ _ _ _ (fun _ => by simp [aufrechnungMit])
 
 /-- Befund (§ 7 Abs 2, RS0055187): Bei rechtskräftigem Urteil oder nach Beendigung des Dienstverhältnisses beschränkt § 7 nicht (wenn der Anspruch nicht erloschen ist). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
-theorem urteil_oder_ende_nicht_beschraenkt (k : Kalender) (d u : Bool) (z : Tag) (w : Option Tag) (h : Tag) (hd : d = false ∨ u = true) :
-    aufrechnung k false d u z w h = .nichtDurchParagraph7Beschraenkt := by
-  rcases hd with hd | hu
-  · simp [aufrechnung, hd]
-  · simp [aufrechnung, hu]
+theorem urteil_oder_ende_nicht_beschraenkt (k : Fristkalender) (d u : Bool) (z : Tag) (w : Option Tag) (h : Tag) (hd : d = false ∨ u = true) :
+    aufrechnung k false d u z w h = .nichtDurchParagraph7Beschraenkt :=
+  nachKarfreitag_gleich _ _ _ _ (fun _ => by
+    rcases hd with hd | hu
+    · simp [aufrechnungMit, hd]
+    · simp [aufrechnungMit, hu])
 
 /-- Beispiele: Zugang der Aufrechnungserklärung am Montag, 4. Jänner 2027 (Feiertag 6. Jänner dazwischen); die 14 Tage enden am Montag, 18. Jänner 2027. Ohne Widerspruch ist die Aufrechnung ab 19. Jänner zulässig, am 18. Jänner läuft die Frist noch;
-    ein Widerspruch am 18. Jänner (Frist) macht sie unzulässig, einer am 19. nicht (dann ist sie zulässig, wenn heute der 20. ist); ein Zugang am Samstag, 2. Jänner 2027 hat das Ende am 16. Jänner (Samstag): der Samstag gilt nach dem Wortlaut des § 903 Satz 3 nicht als Feiertag, die Frist endet am Samstag (nach Art 5 des Fristenübereinkommens rückte sie auf Montag, 18. Jänner). -/
+    ein Widerspruch am 18. Jänner (Frist) macht sie unzulässig, einer am 19. nicht (dann ist sie zulässig, wenn heute der 20. ist); ein Zugang am Samstag, 2. Jänner 2027: die 14 Tage enden rechnerisch am Samstag, 16. Jänner, und rücken nach Art 5 des Fristenübereinkommens auf Montag, 18. Jänner. -/
 theorem aufrechnung_beispiele :
-    widerspruchsende kalender2026 (tagNr 2027 1 4) = tagNr 2027 1 18 ∧
-    aufrechnung kalender2026 false true false (tagNr 2027 1 4) none (tagNr 2027 1 19) = .zulaessig ∧
-    aufrechnung kalender2026 false true false (tagNr 2027 1 4) none (tagNr 2027 1 18) = .frist14TageLaeuft ∧
-    aufrechnung kalender2026 false true false (tagNr 2027 1 4) (some (tagNr 2027 1 18)) (tagNr 2027 1 20) = .unzulaessigWegenWiderspruch ∧
-    aufrechnung kalender2026 false true false (tagNr 2027 1 4) (some (tagNr 2027 1 19)) (tagNr 2027 1 20) = .zulaessig ∧
-    aufrechnung kalender2026 false false false (tagNr 2027 1 4) none (tagNr 2027 1 5) = .nichtDurchParagraph7Beschraenkt ∧
-    aufrechnung kalender2026 false true true (tagNr 2027 1 4) none (tagNr 2027 1 5) = .nichtDurchParagraph7Beschraenkt ∧
-    aufrechnung kalender2026 true true false (tagNr 2027 1 4) none (tagNr 2027 1 19) = .anspruchErloschen ∧
-    widerspruchsende kalender2026 (tagNr 2027 1 2) = tagNr 2027 1 16 := by
+    widerspruchsende argKalender false (tagNr 2027 1 4) = tagNr 2027 1 18 ∧
+    aufrechnung argKalender false true false (tagNr 2027 1 4) none (tagNr 2027 1 19) = .zulaessig ∧
+    aufrechnung argKalender false true false (tagNr 2027 1 4) none (tagNr 2027 1 18) = .frist14TageLaeuft ∧
+    aufrechnung argKalender false true false (tagNr 2027 1 4) (some (tagNr 2027 1 18)) (tagNr 2027 1 20) = .unzulaessigWegenWiderspruch ∧
+    aufrechnung argKalender false true false (tagNr 2027 1 4) (some (tagNr 2027 1 19)) (tagNr 2027 1 20) = .zulaessig ∧
+    aufrechnung argKalender false false false (tagNr 2027 1 4) none (tagNr 2027 1 5) = .nichtDurchParagraph7Beschraenkt ∧
+    aufrechnung argKalender false true true (tagNr 2027 1 4) none (tagNr 2027 1 5) = .nichtDurchParagraph7Beschraenkt ∧
+    aufrechnung argKalender true true false (tagNr 2027 1 4) none (tagNr 2027 1 19) = .anspruchErloschen ∧
+    widerspruchsende argKalender false (tagNr 2027 1 2) = tagNr 2027 1 18 := by
+  decide
+
+/-- Samstag und 24. Dezember (§ 6, Art 5 EuFrÜb): Erhebbar am 3. Jänner 2027: das rechnerische Ende, der 3. Juli, ist ein Samstag, eine Klage am Montag, 5. Juli, wahrt die Frist, am 6. Juli nicht.
+    Erhebbar am 24. Juni 2026: das Ende ist Donnerstag, der 24. Dezember; er ist kein Feiertag, eine Klage erst am 28. Dezember ist zu spät. -/
+theorem beispiel_samstag_heiligabend :
+    fristende ⟨2027, 1, 3⟩ = tagNr 2027 7 3 ∧
+    ausgang argKalender .mindererGrad ⟨2027, 1, 3⟩ none (some (tagNr 2027 7 5)) (tagNr 2027 12 1) = .bestehtNachParagraph6 ∧
+    ausgang argKalender .mindererGrad ⟨2027, 1, 3⟩ none (some (tagNr 2027 7 6)) (tagNr 2027 12 1) = .erloschen ∧
+    ausgang argKalender .mindererGrad ⟨2026, 6, 24⟩ none (some (tagNr 2026 12 24)) (tagNr 2027 1 1) = .bestehtNachParagraph6 ∧
+    ausgang argKalender .mindererGrad ⟨2026, 6, 24⟩ none (some (tagNr 2026 12 28)) (tagNr 2027 1 1) = .erloschen := by
+  decide
+
+/-- Karfreitag (Issue #832): Erhebbar am 26. September 2026, rechnerisches Ende am Karfreitag, 26. März 2027. Bis zum 26. ist die Klage jedenfalls rechtzeitig, nach Dienstag, 30. März, jedenfalls verspätet;
+    dazwischen offen, und mit entschiedener Wertung fällt die Antwort je nach Richtung. -/
+theorem beispiel_karfreitag :
+    fristende ⟨2026, 9, 26⟩ = tagNr 2027 3 26 ∧
+    ausgang argKalender .mindererGrad ⟨2026, 9, 26⟩ none (some (tagNr 2027 3 26)) (tagNr 2027 12 1) = .bestehtNachParagraph6 ∧
+    ausgang argKalender .mindererGrad ⟨2026, 9, 26⟩ none (some (tagNr 2027 3 30)) (tagNr 2027 12 1) = .offen ∧
+    ausgang (argKalender .ja) .mindererGrad ⟨2026, 9, 26⟩ none (some (tagNr 2027 3 30)) (tagNr 2027 12 1) = .bestehtNachParagraph6 ∧
+    ausgang (argKalender .nein) .mindererGrad ⟨2026, 9, 26⟩ none (some (tagNr 2027 3 30)) (tagNr 2027 12 1) = .erloschen ∧
+    ausgang argKalender .mindererGrad ⟨2026, 9, 26⟩ none (some (tagNr 2027 3 31)) (tagNr 2027 12 1) = .erloschen ∧
+    aufrechenbarNachParagraph6 .offen = .offen := by
   decide
 
 end AustrianLawLean.DHG.Fristen

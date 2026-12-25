@@ -84,31 +84,27 @@ denen eine Schule geschlossen ist, werden nicht geprüft.
 
 ## Nicht modelliert
 
+* Die Wahl (§§ 8 bis 20), § 7 Abs 4 Satz 1 und § 9 Abs 3 stehen in `SchVG.Wahl`; die Bundes- und
+  Zentrallehranstaltenschülervertretung (§§ 21 bis 28) in `SchVG.Bund`; Antwortfrist, Sitzungen, Schülerparlament und
+  Beschlüsse (§§ 4, 30, 30a, 33) in `SchVG.Sitzungen`.
 * § 6 Abs 2 (die Zahl der Mitglieder bestimmt die Bildungsdirektion durch Verordnung; das Modell prüft nur den Rahmen des Abs 1),
   § 2 (Aufgaben; nach Abs 5 ist die Beratung in Angelegenheiten, die Schüler der Schulen für Berufstätige betreffen, ausgenommen),
-  § 4 (Antwortfrist der Bildungsdirektion, vier Wochen; Informationspflichten), § 5 (Bezeichnung), § 8 (Wahlrecht und Wählbarkeit;
-  Vertretung im Verhinderungsfall, Tagessprecher an ganzjährigen Berufsschulen), § 9 Abs 3 (Einwendungen gegen das Wahlverzeichnis,
-  drei Tage), § 10 (Wahlkommission, Ersatzmitglieder), § 11 bis § 19 (Wählerversammlung, Stimmzettel, Auszählung, Wahlpunkte,
-  Anfechtung, Rücktritt).
+  § 3, § 5 (Bezeichnung).
 * § 7 Abs 1 (Wahltag an einem Schultag „von Donnerstag der vorletzten Woche bis Donnerstag der letzten Woche des Unterrichtsjahres“):
   „Woche“ ist im Gesetz nicht bestimmt (Kalenderwoche oder Schulwoche); deshalb keine Berechnung. Ob ein Tag ein Schultag ist, ist
   nicht geprüft.
 * § 7 Abs 2 (Funktionsdauer grundsätzlich ein Schuljahr, Beginn mit dem ersten Tag des der Wahl folgenden Schuljahres);
-  § 7 Abs 3 letzter Satz (Antritt zur Reifeprüfung beendet die Funktion nicht); § 7 Abs 4 (Nachrücken und Vertretung).
+  § 7 Abs 3 letzter Satz (Antritt zur Reifeprüfung beendet die Funktion nicht); § 7 Abs 4 Sätze 2 und 3 (Vertretung bei
+  vorübergehender Verhinderung).
 * § 9 Abs 1: die Bekanntgabe von Wahltag, Wahlzeit und Wahlort als Pflichtangaben der Ausschreibung. § 9 Abs 2 Satz 1 (Anfertigung
   des Wahlverzeichnisses) und in Satz 3 die gleichzeitige Übermittlung an die Schulen.
-* Die Bundesschülervertretung (§§ 21 bis 24), die Zentrallehranstaltenschülervertretung (§§ 25 bis 28), das Verfahren der
-  Schülervertretungen (§§ 29 bis 33, darunter Sitzungen und Beschlussfassung), das Schülerparlament (§ 30a), Sachverständige,
-  Ehrenamt und Sachaufwand (§§ 34 bis 36).
 * Übergangsbestimmungen und Fassungen vor den genannten Tagen (§ 38 Abs 5 und 6).
 
 @nicht-modelliert p6/abs2: die Zahl bestimmt die Bildungsdirektion durch Verordnung
 @nicht-modelliert p7/abs1: „Woche“ und Schultag nicht bestimmt
 @nicht-modelliert p7/abs2: Funktionsdauer und Beginn
 @nicht-modelliert p7/abs3/satz3: Antreten zur Reifeprüfung beendet die Funktion nicht (kein Grund im Typ)
-@nicht-modelliert p7/abs4: Nachrücken und Vertretung
 @nicht-modelliert p9/abs2/satz1: Anfertigung des Wahlverzeichnisses
-@nicht-modelliert p9/abs3: Einwendungen gegen das Wahlverzeichnis
 @nicht-modelliert p38: Übergangsbestimmungen; nur als Fassungsgrenze verwendet
 
 ## Geltungsbeginn

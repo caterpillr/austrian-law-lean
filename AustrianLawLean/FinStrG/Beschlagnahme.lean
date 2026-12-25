@@ -48,7 +48,17 @@ Abfragen am 23. Dezember 2026 nach Norm: § 89 (VwGH 217, die jüngsten 25 Dokum
 
 ## Spannungen
 
-* **Wie viel Gefahr verlangt „Gefahr im Verzug“?** VwGH 96/16/0227 (ECLI:AT:VWGH:1996:1996160227.X04): »schon die geringste Gefahr reicht zur Beschlagnahme ohne schriftlichen Auftrag aus«. So auch VwGH 89/13/0161 (ECLI:AT:VWGH:1990:1989130161.X01). VwGH 90/16/0008 (ECLI:AT:VWGH:1990:1990160008.X05): Der Bescheid müsste »mit hoher Wahrscheinlichkeit« zu spät kommen. VwGH 96/16/0227 verwendet beide Formeln im selben Absatz, ohne sie abzugrenzen; die Entscheidungen stehen einander also nicht als zwei Linien gegenüber. Beispiel: Der Inhaber könnte die Ware theoretisch wegschaffen, macht aber keine Anstalten. Das Modell entscheidet das nicht; `Grundlage.ohneAnordnung` nimmt das Ergebnis als Wertung.
+### Wie viel Gefahr verlangt „Gefahr im Verzug“?
+
+**Art:** Gerichte
+
+**Wortlaut:** Ohne Anordnung darf nur „Bei Gefahr im Verzug“ beschlagnahmt werden (§ 89 Abs 2 FinStrG). Wie groß die Gefahr sein muss, steht dort nicht.
+
+**Rechtsprechung:** VwGH 96/16/0227 (ECLI:AT:VWGH:1996:1996160227.X04): »schon die geringste Gefahr reicht zur Beschlagnahme ohne schriftlichen Auftrag aus«. So auch VwGH 89/13/0161 (ECLI:AT:VWGH:1990:1989130161.X01). VwGH 90/16/0008 (ECLI:AT:VWGH:1990:1990160008.X05): Der Bescheid müsste »mit hoher Wahrscheinlichkeit« zu spät kommen. VwGH 96/16/0227 verwendet beide Formeln im selben Absatz, ohne sie abzugrenzen; die Entscheidungen stehen einander also nicht als zwei Linien gegenüber.
+
+**Beispiel:** Der Inhaber könnte die Ware theoretisch wegschaffen, macht aber keine Anstalten.
+
+**Modell:** Das Modell entscheidet das nicht; `Grundlage.ohneAnordnung` nimmt das Ergebnis als Wertung.
 
 ## Auslegung
 
