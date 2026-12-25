@@ -28,6 +28,7 @@ import AustrianLawLean.ABGB.BesitzTitel
 import AustrianLawLean.ABGB.BessererKaeufer
 import AustrianLawLean.ABGB.BestandAufhebung
 import AustrianLawLean.ABGB.BestandEnde
+import AustrianLawLean.ABGB.BestandErhaltungZinsbefreiung
 import AustrianLawLean.ABGB.BestandErneuerung
 import AustrianLawLean.ABGB.BestandGebrauch
 import AustrianLawLean.ABGB.Bestandvertrag
@@ -74,6 +75,7 @@ import AustrianLawLean.ABGB.EinschraenkungBefristung
 import AustrianLawLean.ABGB.EinschraenkungMehrereVerfuegungen
 import AustrianLawLean.ABGB.EinverleibungUrkunde
 import AustrianLawLean.ABGB.Entgelt
+import AustrianLawLean.ABGB.ErbanfallSicherheiten
 import AustrianLawLean.ABGB.Erbantritt
 import AustrianLawLean.ABGB.ErbantrittBindungInventar
 import AustrianLawLean.ABGB.ErbeinsetzungAnteile
@@ -126,6 +128,7 @@ import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.ABGB.GeschaeftsfuehrungOhneAuftrag
 import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.ABGB.Gesetzeskopf
+import AustrianLawLean.ABGB.Gewaehrleistung
 import AustrianLawLean.ABGB.GewaehrleistungFaelle
 import AustrianLawLean.ABGB.GewaltgeberPflichten
 import AustrianLawLean.ABGB.GewalthaberPflichten
@@ -167,6 +170,7 @@ import AustrianLawLean.ABGB.Nachbarrecht
 import AustrianLawLean.ABGB.NacherbschaftAuslegungErloeschen
 import AustrianLawLean.ABGB.NacherbschaftVorerbe
 import AustrianLawLean.ABGB.Name
+import AustrianLawLean.ABGB.Naturalersatz
 import AustrianLawLean.ABGB.Nebengebuehren
 import AustrianLawLean.ABGB.Nichtschuld
 import AustrianLawLean.ABGB.NichtschuldFolgen
@@ -279,6 +283,7 @@ import AustrianLawLean.ABGB.VerunstaltungTodFreiheit
 import AustrianLawLean.ABGB.Verwahrung
 import AustrianLawLean.ABGB.VerwahrungHaftung
 import AustrianLawLean.ABGB.Verwandtschaft
+import AustrianLawLean.ABGB.VerwandtschaftGrade
 import AustrianLawLean.ABGB.Verweisnormen
 import AustrianLawLean.ABGB.VerwendungAufopferung
 import AustrianLawLean.ABGB.Verzug
@@ -905,6 +910,7 @@ import AustrianLawLean.EheG.Gesetzeskopf
 import AustrianLawLean.EheG.Klagevertretung
 import AustrianLawLean.EheG.Kredithaftung
 import AustrianLawLean.EheG.Namensfolge
+import AustrianLawLean.EheG.NichtigkeitEhefaehigkeit
 import AustrianLawLean.EheG.Nichtigkeitsklage
 import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.EheG.ScheidungAndereGruende
@@ -2856,6 +2862,7 @@ import AustrianLawLean.KSchG.Gerichtsstand
 import AustrianLawLean.KSchG.Gesetzeskopf
 import AustrianLawLean.KSchG.Gewinnzusagen
 import AustrianLawLean.KSchG.Heimvertrag
+import AustrianLawLean.KSchG.Herstellerreparatur
 import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.KSchG.Informationspflichten
 import AustrianLawLean.KSchG.Interzession
@@ -3058,6 +3065,7 @@ import AustrianLawLean.MRG.BestimmungenBestehendeMietvertraegeAllaussagen
 import AustrianLawLean.MRG.BetriebskostenUmstellungVerteilungsschluessel
 import AustrianLawLean.MRG.Eintritt
 import AustrianLawLean.MRG.ExekutionPfandrecht
+import AustrianLawLean.MRG.Gemeinschaftsanlagen
 import AustrianLawLean.MRG.Gesetzeskopf
 import AustrianLawLean.MRG.Hauptmietzinserhoehung
 import AustrianLawLean.MRG.HauptUntermiete
@@ -3075,6 +3083,7 @@ import AustrianLawLean.MRG.Uebergang1999Nr19
 import AustrianLawLean.MRG.Uebergang2003
 import AustrianLawLean.MRG.Uebergang2013
 import AustrianLawLean.MRG.Uebergang2021
+import AustrianLawLean.MRG.Uebergang5Milg
 import AustrianLawLean.MRG.UebergangsregelungMietrechtlichenInflationslinderungsgesetz
 import AustrianLawLean.MRG.UebergangsregelungMietrechtsnovelle
 import AustrianLawLean.MRG.VeraenderungErsatz

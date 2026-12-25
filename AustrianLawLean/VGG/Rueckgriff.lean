@@ -30,8 +30,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `python3 tools/ris.py judikatur "ABGB §933b" --gericht Justiz --text`: kein Rechtssatz mit dieser Norm. Keine
-Rechtsprechungssätze im Modell.
+Abfrage am 25. 12. 2026, Justiz: `ris.py judikatur "ABGB § 933b"`, 2 Treffer, beide gelesen. Beide betreffen die Fassung vor
+2022 (BGBl I 48/2001) und werden nicht in das Modell übernommen. Nicht abgefragt: VwGH und VfGH.
+* **OGH RS0132537:** »§ 933b ABGB räumt dem Unternehmer, der einem Verbraucher Gewähr geleistet hat, keinen alle seine insofern getätigten Aufwendungen umfassenden Regressanspruch ein, sondern wahrt nur seinen eigenen Gewährleistungsanspruch gegenüber seinem Vormann trotz Fristablaufs.« Die geltende Fassung gibt in Abs 2 unter Voraussetzungen auch den Aufwand.
+* **OGH RS0131099:** Zur absoluten Frist von fünf Jahren des früheren Abs 2 Satz 2: Sie beginne auch bei versteckten Mängeln mit der Übergabe der mangelhaften Sache an den Regressberechtigten.
 
 ## Befunde
 
@@ -46,7 +48,11 @@ Rechtsprechungssätze im Modell.
   wenn sie im Einzelnen ausgehandelt ist und den Übergeber nicht gröblich benachteiligt.
 * **Ausgewiesen:** `aufwand_nur_nach_aufforderung`, `aufwand_erhoeht_anspruch` und `agb_nie_verbindlich` entfalten nur
   `rueckgriffCent` und `ausschlussVerbindlich`; `verjaehrung_hoechstens_fuenf_jahre` und `verjaehrung_hoechstens_drei_monate`
-  sind die beiden Schranken aus `min`. Rückgriff über mehrere Glieder der Kette (§ 933b Abs 1 Satz 2) ist nicht modelliert.
+  sind die beiden Schranken aus `min`.
+* **Auch frühere Übergeber der Kette haben den Anspruch, wenn sie wegen der Rechte des letzten Übernehmers selbst Gewähr geleistet haben
+  (Abs 1 Satz 2, `fruehere_uebergeber_nur_nach_eigener_gewaehr`).**
+* **Eine Streitverkündigung vor Ablauf hemmt die Verjährung für die Dauer des Rechtsstreits (Abs 3 Satz 2,
+  `streitverkuendung_verlaengert`, `streitverkuendung_nach_ablauf_wirkungslos`).**
 
 ## Modellannahmen
 
@@ -54,13 +60,21 @@ Rechtsprechungssätze im Modell.
   Verbesserung oder des Austauschs (Abs 2); der Aufwand tritt hinzu, wenn Abs 2 erfüllt ist (Lesart des Wortlauts „umfasst …
   auch“).
 * **Verjährung:** Beide Fristen laufen nebeneinander, die frühere gilt; die Monatsrechnung folgt § 902 Abs 2 ABGB
-  (`Grundlagen.Datum.plusMonate`). Die Hemmung durch Streitverkündigung (Abs 3 Satz 2) ist nicht modelliert.
+  (`Grundlagen.Datum.plusMonate`). Die Verschiebung eines auf einen freien Tag fallenden Endes ist nicht modelliert; die
+  Tage sind rechnerisch.
+* **Streitverkündigung:** Fortlaufshemmung: Das Ende rückt um die Dauer des Rechtsstreits ab der Streitverkündigung hinaus,
+  wenn diese nicht nach dem Ende liegt (Lesart von ‚für die Dauer des Rechtsstreits gehemmt‘). Auch die Grenze von fünf Jahren
+  wird gehemmt (der Satz steht nach beiden Fristen).
+* **Zeitlich:** §§ 933 und 933b in dieser Fassung gelten für Verträge, die nach dem 31. Dezember 2021 geschlossen wurden
+  (§ 1503 Abs 20 ABGB); ob das der Verbraucher- oder der Liefervertrag ist, sagt die Übergangsvorschrift nicht. Ältere Fälle
+  sind nicht modelliert.
 
 ## Nicht modelliert
 
 * Die Vorfrage, ob der Vormann Unternehmer ist und ob die Gewährleistung berechtigt war; die Höhe der Nachteile im Einzelnen.
 * Ob die gesetzte Frist „angemessen“ und die Aufforderung „unverzüglich“ war (Eingaben).
-* Hemmung durch Streitverkündigung, Rückgriff über mehrere Glieder der Kette (nur ein Vormann), Zinsen.
+* Die Nachteile je Glied der Kette, Zinsen; die Höchstgrenze des Abs 1 Satz 3 ist nur durch die Eingabe `nachteilCent`
+  berücksichtigt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,8 +90,7 @@ open AustrianLawLean.Grundlagen
     unverzüglich nach Bekanntgabe des Mangels seinen Vormann zur Herstellung aufgefordert hat und der Vormann der Aufforderung
     nicht innerhalb einer angemessenen Frist nachgekommen ist. Ist der Vormann kein Unternehmer oder hat der Übergeber nicht
     als Unternehmer gegenüber einem Verbraucher geleistet, gibt es den Anspruch im Modell nicht (0). Das ist für den
-    letzten Übergeber der Kette richtig (Abs 1 Satz 1); frühere Übergeber, die ihrem Nachmann Gewähr geleistet haben
-    (Abs 1 Satz 2), sind nicht modelliert (Modell: ein Vormann). -/
+    letzten Übergeber der Kette richtig (Abs 1 Satz 1); für frühere Übergeber siehe `kettenanspruch`. -/
 def rueckgriffCent (vormannUnternehmer gewaehrAnVerbraucherGeleistet : Bool) (nachteilCent aufwandCent : Nat)
     (gewaehrDurchVerbesserungOderAustausch unverzueglichAufgefordert vormannNichtInFrist : Bool) : Nat :=
   if vormannUnternehmer && gewaehrAnVerbraucherGeleistet then
@@ -100,7 +113,34 @@ def rechtzeitig (erfuellung leistung klage : Datum) : Bool :=
 def ausschlussVerbindlich (imEinzelnenAusgehandelt groeblichBenachteiligend : Bool) : Bool :=
   imEinzelnenAusgehandelt && !groeblichBenachteiligend
 
+/-- § 933b Abs 1 Satz 2: Ein früherer Übergeber kann von seinem Vormann, wenn dieser Unternehmer ist, die Gewährleistung auch
+    nach Ablauf der Fristen fordern, wenn er selbst wegen der Gewährleistungsrechte des letzten Übernehmers seinem Nachmann Gewähr
+    geleistet hat. -/
+def kettenanspruch (vormannUnternehmer selbstGewaehrAnNachmannWegenLetztemUebernehmer : Bool) : Bool :=
+  vormannUnternehmer && selbstGewaehrAnNachmannWegenLetztemUebernehmer
+
+/-- Ende der Verjährung mit Streitverkündigung (§ 933b Abs 3 Satz 2): Liegt die Streitverkündigung nicht nach dem Ende, rückt
+    dieses um die Dauer des Rechtsstreits ab der Streitverkündigung hinaus. -/
+def verjaehrungEndeMitStreit (erfuellung leistung streitverkuendung streitende : Datum) : Nat :=
+  let ende := verjaehrungEndeTag erfuellung leistung
+  if streitverkuendung.toTag ≤ ende then ende + (streitende.toTag - streitverkuendung.toTag) else ende
+
 /-! ## Sätze -/
+
+/-- Befund (§ 933b Abs 1 Satz 2): Ein früherer Übergeber hat den Anspruch nicht, ohne selbst Gewähr geleistet zu haben. -/
+theorem fruehere_uebergeber_nur_nach_eigener_gewaehr :
+    kettenanspruch true false = false ∧ kettenanspruch true true = true ∧ kettenanspruch false true = false := by decide
+
+/-- Befund (§ 933b Abs 3 Satz 2): Erfüllung am 20. Oktober 2027, Vormann geliefert am 30. Oktober 2026 (Ende 20. Jänner 2028);
+    Streitverkündigung am 10. Jänner 2028, Rechtsstreit bis 10. März 2028: Ende 60 Tage später. -/
+theorem streitverkuendung_verlaengert :
+    verjaehrungEndeMitStreit ⟨2027, 10, 20⟩ ⟨2026, 10, 30⟩ ⟨2028, 1, 10⟩ ⟨2028, 3, 10⟩ =
+      verjaehrungEndeTag ⟨2027, 10, 20⟩ ⟨2026, 10, 30⟩ + 60 := by decide
+
+/-- Befund (§ 933b Abs 3 Satz 2): Eine Streitverkündigung nach Ablauf ändert nichts. -/
+theorem streitverkuendung_nach_ablauf_wirkungslos :
+    verjaehrungEndeMitStreit ⟨2027, 10, 20⟩ ⟨2026, 10, 30⟩ ⟨2028, 1, 21⟩ ⟨2028, 6, 1⟩ =
+      verjaehrungEndeTag ⟨2027, 10, 20⟩ ⟨2026, 10, 30⟩ := by decide
 
 /-- Befund (§ 933b Abs 2): Ohne unverzügliche Aufforderung oder wenn der Vormann rechtzeitig nachkommt, besteht der
     Aufwandsersatz nicht; der Anspruch umfasst dann nur die Nachteile. -/

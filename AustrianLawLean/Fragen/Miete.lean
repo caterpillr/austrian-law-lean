@@ -5,6 +5,8 @@ import AustrianLawLean.MRG.Kuendigung
 import AustrianLawLean.MRG.Abloese
 import AustrianLawLean.MRG.Wertsicherung
 
+import AustrianLawLean.ABGB.BestandErhaltungZinsbefreiung
+import AustrianLawLean.MRG.Gemeinschaftsanlagen
 /-!
 # Fragen: Miete
 
@@ -128,6 +130,24 @@ open MRG.Wertsicherung in
 theorem wertsicherung_2026_hoechstens_ein_prozent :
     wirksameVeraenderung 2025 360 true = 100 ∧ valorisiere 47500 100 = 47975 ∧
     wirksameVeraenderung 2025 360 false = 330 := by
+  decide
+
+/-! ## Heizung und Aufzug -/
+
+/-- **Frage:** Die Heizung in Ihrer Mietwohnung fällt im Winter aus. Dürfen Sie weniger Miete zahlen?
+    **Antwort:** Ja, wenn Sie den Ausfall nicht verschuldet und nicht hingenommen haben. Die Miete sinkt für die Dauer und im
+    Ausmaß der Einschränkung (§ 1096 ABGB). Auf dieses Recht können Sie bei einer Wohnung nicht im Voraus verzichten. Wie hoch
+    der Abzug ist, hängt vom Einzelfall ab. -/
+theorem frage_heizung_ausgefallen :
+    ABGB.BestandErhaltungZinsbefreiung.befreitDemGrunde false .ja .ja .nein = .ja ∧
+    ABGB.BestandErhaltungZinsbefreiung.verzichtWirksam true true true = .nein := by
+  decide
+
+/-- **Frage:** Sie dürfen den Aufzug in Ihrem Haus benützen, tun es aber nie. Müssen Sie trotzdem Aufzugkosten zahlen?
+    **Antwort:** Ja. Es kommt auf Ihr Recht zur Benützung an, nicht auf den Gebrauch (§ 24 MRG). Ihr Anteil richtet sich
+    grundsätzlich nach der Nutzfläche. -/
+theorem frage_aufzug_nie_benuetzt :
+    MRG.Gemeinschaftsanlagen.anteil false true false false 60 600 300000 = some 30000 := by
   decide
 
 end AustrianLawLean.Fragen.Miete
