@@ -261,4 +261,21 @@ theorem rueckstellung_ende :
     rueckstellungBis ⟨2026, 7, 4⟩ .zeitablauf .keine {} = some none ∧
     rueckstellungBis ⟨2018, 11, 30⟩ .widerruf .keine {} = none := by decide
 
+/-! ### Bewusst offen gelassene Stellen
+
+* @nicht-modelliert p101/abs2: Offene Lücke: Zusatzvoraussetzungen für im Ausland zugelassene Fahrzeuge nach Abs 1 Z 1
+* @nicht-modelliert p101/abs3: Offene Lücke: Zusatzvoraussetzungen für ausländische Sportfahrzeuge nach Abs 1 Z 2, mit der Frist von drei Monaten
+* @nicht-modelliert p101/abs5: Offene Lücke: Zulassung auf Antrag trotz Ausnahme, Waterbikes
+* @nicht-modelliert p101/abs6: Offene Lücke: Verwendung zur Erprobung oder Überstellung mit Probekennzeichen
+* @nicht-modelliert p102/abs1: Antrag und Bindung an Person und Fahrzeug, Verfahren
+* @nicht-modelliert p102/abs2: Offene Lücke: Nachweis der Fahrtauglichkeit als Voraussetzung
+* @nicht-modelliert p102/abs3: Offene Lücke: Befristung und Verlängerung
+* @nicht-modelliert p102/abs4: Ermessen der Behörde zu Auflagen und Einschränkungen
+* @nicht-modelliert p102/abs5: Verordnungsermächtigung
+* @nicht-modelliert p102/abs7: Offene Lücke: bevollmächtigter Vertreter im Inland, Ausnahme für Sportfahrzeuge unter 20 m
+* @nicht-modelliert p102/abs8: Offene Lücke: Verbot der Doppelzulassung
+* @nicht-modelliert p102/abs9: Offene Lücke: Nachweis der Antragsberechtigung
+* @nicht-modelliert p106/abs1: Offene Lücke: Erlöschensgründe; das Modell nimmt den Grund als Eingabe nur für die Rückstellung nach Abs 3
+-/
+
 end AustrianLawLean.SchFG.Zulassung

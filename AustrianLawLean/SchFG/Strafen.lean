@@ -179,4 +179,20 @@ theorem versuch_nur_z2_z2a (z : Ziffer42) : versuchStrafbar z = true ↔ z = .z2
 /-- Beispiel zum Satz. -/
 example : versuchStrafbar .z2 = true ∧ versuchStrafbar .andere = false := by decide
 
+/-! ### Bewusst offen gelassene Stellen
+
+* @nicht-modelliert p42/abs4: Organstrafverfügung, Verfahren
+* @nicht-modelliert p42/abs5: Verordnungsermächtigung für Höchst- und Einheitsbeträge
+* @nicht-modelliert p42/abs6: Widmung der Strafgelder
+* @nicht-modelliert p72/abs2: Offene Lücke: einzelne Tatbestände zu den Schifffahrtsanlagen; der Strafrahmen steht in Abs 1
+* @nicht-modelliert p72/abs3: Offene Lücke: Beseitigungsauftrag neben dem Strafverfahren
+* @nicht-modelliert p72/abs4: Verweis auf die Verfahrensregeln des § 43
+* @nicht-modelliert p88/abs2: Offene Lücke: einzelne Tatbestände; der Strafrahmen steht in Abs 1
+* @nicht-modelliert p97/abs2: Offene Lücke: Tatbestand des Einsatzes ohne Eichschein; der Strafrahmen steht in Abs 1
+* @nicht-modelliert p114/abs2: Offene Lücke: einzelne Tatbestände zur Zulassung; der Strafrahmen steht in Abs 1
+* @nicht-modelliert p114/abs3: Verweis auf die Verfahrensregeln des § 43
+* @nicht-modelliert p155/abs2: Offene Lücke: einzelne Tatbestände zur Befähigung; der Strafrahmen steht in Abs 1
+* @nicht-modelliert p155/abs3: Verweis auf die Verfahrensregeln des § 43
+-/
+
 end AustrianLawLean.SchFG.Strafen

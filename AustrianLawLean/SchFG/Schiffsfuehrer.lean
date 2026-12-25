@@ -229,4 +229,29 @@ theorem pruefung_beispiele :
     pruefungBestanden ⟨2026, 7, 1⟩ [true, true] false = some false ∧ pruefungBestanden ⟨2026, 7, 1⟩ [] true = none ∧
     pruefungBestanden ⟨2022, 1, 16⟩ [true] true = none := by decide
 
+/-! ### Bewusst offen gelassene Stellen
+
+* @nicht-modelliert p117/abs1: Offene Lücke: Grundsatz der Befähigungspflicht
+* @nicht-modelliert p117/abs2a: Offene Lücke: Umfang der Berechtigung des Unionszeugnisses für Schiffsführer
+* @nicht-modelliert p117/abs4: Offene Lücke: Anerkennung der Zeugnisse anderer Staaten
+* @nicht-modelliert p117/abs5: Verordnungsermächtigung
+* @nicht-modelliert p117/abs6: Offene Lücke: Nachweis nach dem 3. Hauptstück auf anderen Gewässern
+* @nicht-modelliert p119/abs2: Offene Lücke: Befähigungsausweise des Bundesheeres bis 30 m Länge
+* @nicht-modelliert p119/abs3: Offene Lücke: sinngemäße Anwendung auf Schwimmkörper
+* @nicht-modelliert p126/abs2: Offene Lücke: Rückstellung des entzogenen Zeugnisses
+* @nicht-modelliert p126/abs3: Weiterleitung an die ausländische Behörde, Verfahren
+* @nicht-modelliert p126/abs4: Offene Lücke: Aberkennung bei ausländischen Zeugnissen
+* @nicht-modelliert p126/abs5: Offene Lücke: Wiederausfolgung ohne Entziehungsgrund
+* @nicht-modelliert p126/abs6: Offene Lücke: Aberkennung für die Dauer des § 125 Abs 2 bei ausländischen Zeugnissen
+* @nicht-modelliert p126/abs7: Offene Lücke: Neuausstellung auf Antrag nach Wegfall des Entziehungsgrundes
+* @nicht-modelliert p134/abs1: Verfahren der Prüfungsladung
+* @nicht-modelliert p134/abs3: Verordnungsermächtigung zum Prüfungsstoff
+* @nicht-modelliert p134/abs4: Offene Lücke: Simulatoren
+* @nicht-modelliert p134/abs5: Offene Lücke: Zeugnis über die Simulatorprüfung
+* @nicht-modelliert p134/abs6: Offene Lücke: Ersatz der praktischen Prüfung
+* @nicht-modelliert p156/abs2: Offene Lücke: Ersetzung alter Ausweise auf Antrag
+* @nicht-modelliert p156/abs4: Offene Lücke: sinngemäße Geltung der §§ 125, 126 und 149
+* @nicht-modelliert p156/abs5: Offene Lücke: alter Ausweis als Nachweis zu § 5 Abs 2d
+-/
+
 end AustrianLawLean.SchFG.Schiffsfuehrer
