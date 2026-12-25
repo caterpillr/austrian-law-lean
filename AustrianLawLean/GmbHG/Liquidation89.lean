@@ -612,7 +612,7 @@ inductive VorschriftUgb91 where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 91 Abs 1 Satz 2 mit § 211 Abs 2 Satz 2 bis Abs 5 AktG:** Gilt die Vorschrift des UGB für den Jahresabschluss oder die Eröffnungsbilanz? Wertansätze und Gliederung `ausgeschlossen` (‚gelten nicht‘); die Prüfung `ausgeschlossen`, außer das Gericht hat sie angeordnet (`besteht`); die Vorschriften des Abs 2 Satz 2 und über die Bücher `besteht`; andere ‚nicht geregelt‘. Die Eröffnungsbilanz wie der Jahresabschluss (Abs 5); für den Lagebericht und den Corporate-Governance-Bericht ‚nicht geregelt‘.
+/-- **§ 91 Abs 1 Satz 2 mit § 211 Abs 2 Satz 2 bis Abs 5 AktG:** Gilt die Vorschrift des UGB für den Jahresabschluss oder die Eröffnungsbilanz? Wertansätze und Gliederung `ausgeschlossen` (‚gelten nicht‘); die Prüfung `ausgeschlossen`, außer das Gericht hat sie angeordnet (`besteht`); die Vorschriften des Abs 2 Satz 2 und über die Bücher `besteht`; andere ‚nicht geregelt‘. Die Eröffnungsbilanz wie der Jahresabschluss (Abs 5). Für den Lagebericht gelten die Vorschriften des Abs 2 Satz 2 (‚Für den Jahresabschluß und den Lagebericht gelten sinngemäß‘), die übrigen nennt der Text für ihn nicht; für den Corporate-Governance-Bericht ‚nicht geregelt‘.
     * @key 10001720/p91/abs1/satz2
     * @key 10002070/p211/abs2/satz2
     * @key 10002070/p211/abs3/satz1
@@ -627,7 +627,8 @@ def ugbVorschrift91 (u : Unterlage91) (v : VorschriftUgb91) (pruefungAngeordnet 
   match u with
   | .jahresabschluss => Nachschuesse72.anwenden73 (verweis91 .abs3) fuerJahresabschluss
   | .eroeffnungsbilanz => Nachschuesse72.anwenden73 (verweis91 .abs5) fuerJahresabschluss
-  | _ => .nichtGeregelt
+  | .lagebericht => if v = .jahresabschlussVorschriften then Nachschuesse72.anwenden73 (verweis91 .abs2) .besteht else .nichtGeregelt
+  | .corporateGovernanceBericht => .nichtGeregelt
 
 /-- Der anteilige Betrag von 350 000 Euro in Cent (§ 211 Abs 3 Satz 2 AktG). -/
 def betrag211_91 : Nat := 35000000
@@ -1054,7 +1055,7 @@ theorem ersterSchluss91_beispiele :
     ersterSchluss91 (kt 2026 7 1) none = ⟨2027, 6, 30⟩ ∧
     ersterSchluss91 (kt 2026 7 1) (some (kt 2026 12 31)) = ⟨2026, 12, 31⟩ := by decide +kernel
 
-/-- **§ 211 Abs 2 bis 5 AktG über § 91:** Die Gesellschafter beschließen über Bilanzen und Entlastung; Wertansätze und Gliederung des UGB gelten nicht, die Prüfung auf Anordnung; die Bücher gelten; Lagebericht ‚nicht geregelt‘. -/
+/-- **§ 211 Abs 2 bis 5 AktG über § 91:** Die Gesellschafter beschließen über Bilanzen und Entlastung; Wertansätze und Gliederung des UGB gelten nicht, die Prüfung auf Anordnung; die Bücher gelten; für den Lagebericht gelten die Vorschriften des Abs 2 Satz 2, die Wertansätze nennt der Text für ihn nicht. -/
 theorem ugbVorschrift91_beispiele :
     beschlussGegenstand91 .entlastungDerLiquidatoren = .besteht ∧ beschlussGegenstand91 .anderer = .nichtGeregelt ∧
     ugbVorschrift91 .jahresabschluss .wertansaetze false = .ausgeschlossen ∧
@@ -1064,7 +1065,9 @@ theorem ugbVorschrift91_beispiele :
     ugbVorschrift91 .jahresabschluss .buecher false = .besteht ∧
     ugbVorschrift91 .jahresabschluss .jahresabschlussVorschriften false = .besteht ∧
     ugbVorschrift91 .jahresabschluss .andere false = .nichtGeregelt ∧
-    ugbVorschrift91 .lagebericht .wertansaetze false = .nichtGeregelt := by decide
+    ugbVorschrift91 .lagebericht .wertansaetze false = .nichtGeregelt ∧
+    ugbVorschrift91 .lagebericht .jahresabschlussVorschriften false = .besteht ∧
+    ugbVorschrift91 .corporateGovernanceBericht .jahresabschlussVorschriften false = .nichtGeregelt := by decide
 
 /-- **§ 211 Abs 5 AktG über § 91 (für alle Vorschriften):** Für die Eröffnungsbilanz gilt dasselbe wie für den Jahresabschluss. -/
 theorem eroeffnungsbilanz91_wie_jahresabschluss (v : VorschriftUgb91) (p : Bool) :
