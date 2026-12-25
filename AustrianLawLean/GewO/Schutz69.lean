@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
 # Gewerbeordnung: Schutzbestimmungen (§§ 69 bis 71b GewO 1994)
@@ -48,11 +49,16 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Rechtsprechung
+
+RIS-Abfrage vom 25. Dezember 2026 (nur Rechtssätze des VwGH): ‚GewO 1994 § 69‘ 10 Treffer, ‚§ 70‘ und ‚§ 71‘ keine. Die Volltexte sind nicht gelesen; Aussagen daraus verwendet das Modul nicht.
+
 ## Befunde
 
 * **In bestimmten Betriebsstätten muss eine fachkundige Person angestellt sein, wenn der Gewerbetreibende nicht selbst überwiegend dort arbeitet (`fachkraft_pflicht`).**
 * **Maschinen mit Gefahren darf man nur mit Übereinstimmungserklärung auf den Markt bringen oder ausstellen (`maschine_ohne_erklaerung`).** Die Ausnahmen für Lagerung, Reparatur und Zusammenbau betreffen
   nach ihrem Wortlaut nur das Inverkehrbringen, nicht das Ausstellen.
+* **Ein Lehrling darf eine gefährliche Arbeit in der Lehrausbildung auch ohne den Befähigungsnachweis machen, soweit es um § 70 Abs 1 geht (`gefaehrliche_arbeiten`).**
 
 ## Annahmen
 
@@ -64,6 +70,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * @nicht-modelliert 10007517/p69/abs1/satz1: Verordnungsermächtigung.
 * @nicht-modelliert 10007517/p69/abs1/satz2: Verordnungsermächtigung (Nachweis).
 * @nicht-modelliert 10007517/p69/abs1/satz5: Verordnungsermächtigung.
+* @nicht-modelliert 10007517/p69/abs1/satz6: Beginn der Pflicht am 1. Jänner 1996; durch Zeitablauf erledigt, das Modul antwortet erst ab 2015.
 * @nicht-modelliert 10007517/p69/abs2/satz1: Verordnungsauftrag (Ausübungsregeln).
 * @nicht-modelliert 10007517/p69/abs2/satz2: Ermessensleitlinie für die Verordnung.
 * @nicht-modelliert 10007517/p69/abs2/satz3: Verordnungsermächtigung (Standesregeln).
@@ -84,6 +91,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * @nicht-modelliert 10007517/p71/abs4/satz3: Verordnungsermächtigung (Marktüberwachung).
 * @nicht-modelliert 10007517/p71/abs5/satz1: Akkreditierungsstellen für Prüfungen.
 * @nicht-modelliert 10007517/p71/abs5/satz2: Notifizierungsbehörde und Verordnungsinhalte.
+* @nicht-modelliert 10007517/p71/abs6/satz1: Nachweis durch Zeichen oder Plakette; ob eine Erklärung oder Genehmigung nötig ist, beantworten `darfMaschine` und die Verordnung. An das fehlende Zeichen knüpft die Stelle keine Folge.
 * @nicht-modelliert 10007517/p71/abs6/satz2: Verordnungsermächtigung.
 * @nicht-modelliert 10007517/p71/abs7/satz2: Anmerkung der Redaktion, kein Gesetzestext.
 * @nicht-modelliert 10007517/p71a/abs1/satz1: Begriffsbestimmung Stand der Technik; Paket 3 (Betriebsanlagen).
@@ -105,11 +113,9 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.GewO.Schutz69
 
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- Die Antwort einer Regel, die erst seit `beginn` gelesen ist: vorher keine Antwort. -/
-def seit {α : Type} (beginn tag : Datum) (x : α) : Option α := if Datum.le beginn tag then some x else none
 
 def fassung69 : Datum := ⟨2015, 7, 10⟩
 def fassung69a : Datum := ⟨1994, 3, 19⟩
@@ -130,8 +136,7 @@ inductive Fachgewerbe where
 
 /-- **§ 69 Abs 1 Satz 3:** Muss hier eine fachkundige Person hauptberuflich und voll versicherungspflichtig beschäftigt sein?
 
-    @key 10007517/p69/abs1/satz3
-    @key 10007517/p69/abs1/satz6 -/
+    @key 10007517/p69/abs1/satz3 -/
 def fachkraftPflicht (tag : Datum) (g : Fachgewerbe) (selbstUeberwiegendTaetig : Bool) : Option Bool :=
   seit fassung69 tag (decide (g ≠ .anderes) && !selbstUeberwiegendTaetig)
 
@@ -204,25 +209,46 @@ def jedenfallsUmweltbelastung (tag : Datum) (nachteilig geeignetBleibendZuSchaed
 
 /-! ## § 70: gefährliche Arbeiten -/
 
-/-- **§ 70 Abs 1 Satz 3 und 4:** Darf diese Person die bezeichnete Arbeit ausführen? Nur fachlich befähigt und mit Belegen im Sinne des § 18 Abs 2
-    (bei bezeichneter Arbeit).
+/-- Ob ein Verbot greift; `nichtNachDiesemAbsatzVerboten` sagt nichts über andere Vorschriften. -/
+inductive Verbotsstand where
+  | verboten
+  | nichtNachDiesemAbsatzVerboten
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Ob § 70 Abs 1 der Ausführung der Arbeit durch diese Person entgegensteht. -/
+inductive Arbeit70 where
+  | abs1StehtNichtEntgegen
+  | abs1Entgegen
+  | offen
+  /-- Die Arbeit ist in keiner Verordnung bezeichnet. -/
+  | nichtBezeichnet
+  deriving DecidableEq, Repr
+
+/-- **§ 70 Abs 1 Satz 3 und 4 und Abs 2:** Bezeichnete Arbeiten nur durch fachlich Befähigte mit Belegen im Sinne des § 18 Abs 2; der
+    Lehrlingsausbildung im Rahmen des Berufsausbildungsgesetzes steht das nicht entgegen.
 
     @key 10007517/p70/abs1/satz3
-    @key 10007517/p70/abs1/satz4 -/
-def darfArbeitAusfuehren (tag : Datum) (durchVerordnungBezeichnet : Bool) (fachlichBefaehigt : Wertung) (befaehigungBelegt : Bool) : Option Wertung :=
-  seit fassung70 tag (if durchVerordnungBezeichnet then Wertung.und fachlichBefaehigt (Wertung.ofBool befaehigungBelegt) else .ja)
-
-/-- **§ 70 Abs 2:** Darf ein Lehrling im Rahmen der Ausbildung die Arbeit ausführen? Abs 1 steht dem nicht entgegen.
-
+    @key 10007517/p70/abs1/satz4
     @key 10007517/p70/abs2 -/
-def lehrlingAusbildungSteht (tag : Datum) (imRahmenDesBerufsausbildungsgesetzes : Bool) : Option Bool :=
-  seit fassung70 tag imRahmenDesBerufsausbildungsgesetzes
+def darfArbeitAusfuehren (tag : Datum) (durchVerordnungBezeichnet : Bool) (fachlichBefaehigt : Wertung) (befaehigungBelegt
+    lehrlingImRahmenDesBerufsausbildungsgesetzes : Bool) : Option Arbeit70 :=
+  seit fassung70 tag (
+    if durchVerordnungBezeichnet = false then .nichtBezeichnet
+    else if lehrlingImRahmenDesBerufsausbildungsgesetzes then .abs1StehtNichtEntgegen
+    else match Wertung.und fachlichBefaehigt (Wertung.ofBool befaehigungBelegt) with
+      | .ja => .abs1StehtNichtEntgegen
+      | .nein => .abs1Entgegen
+      | .offen => .offen)
 
-/-- **§ 70 Abs 3:** Darf die Verordnung erlassen werden? Nicht, wenn der Zweck durch eine Befähigungsregel des Arbeitnehmerschutzes erreicht wird.
+/-- **§ 70 Abs 3:** Ist die Verordnung verboten? Wenn der Zweck durch eine Befähigungsregel des Arbeitnehmerschutzes erreicht wird.
 
     @key 10007517/p70/abs3 -/
-def verordnungZulaessig (tag : Datum) (zweckDurchArbeitnehmerschutzErreicht : Wertung) : Option Wertung :=
-  seit fassung70 tag (Wertung.nicht zweckDurchArbeitnehmerschutzErreicht)
+def verordnungZulaessig (tag : Datum) (zweckDurchArbeitnehmerschutzErreicht : Wertung) : Option Verbotsstand :=
+  seit fassung70 tag (match zweckDurchArbeitnehmerschutzErreicht with
+    | .ja => .verboten
+    | .nein => .nichtNachDiesemAbsatzVerboten
+    | .offen => .offen)
 
 /-! ## § 71: Maschinen und Geräte -/
 
@@ -252,10 +278,10 @@ def giltAlsInverkehrbringen (tag : Datum) (v : Vorgang) : Option Wertung :=
     | .rueckliefern => .nein
     | .zusammenbau w => Wertung.nicht w)
 
-/-- **§ 71 Abs 1:** Darf man die Maschine (mit Gefahr) in Verkehr bringen oder ausstellen? Nur mit Übereinstimmungserklärung.
+/-- **§ 71 Abs 1:** Ist es verboten, die Maschine in Verkehr zu bringen oder auszustellen? Bei Gefahr, ohne Übereinstimmungserklärung.
 
     @key 10007517/p71/abs1 -/
-def darfMaschine (tag : Datum) (gefahrDurchBauartOderWirkung : Wertung) (v : Vorgang) (erklaerungLiegtVor : Bool) : Option Wertung :=
+def darfMaschine (tag : Datum) (gefahrDurchBauartOderWirkung : Wertung) (v : Vorgang) (erklaerungLiegtVor : Bool) : Option Verbotsstand :=
   seit fassung71 tag (
     -- Die Ausnahmen des Abs 2 betreffen nur das Inverkehrbringen, nicht das Ausstellen.
     let erfasst : Wertung := match v with
@@ -263,16 +289,9 @@ def darfMaschine (tag : Datum) (gefahrDurchBauartOderWirkung : Wertung) (v : Vor
       | .ueberlassenZurBehandlung | .rueckliefern => .nein
       | .zusammenbau w => Wertung.nicht w
     match Wertung.und gefahrDurchBauartOderWirkung erfasst with
-    | .nein => .ja
-    | .ja => Wertung.ofBool erklaerungLiegtVor
-    | .offen => if erklaerungLiegtVor then .ja else .offen)
-
-/-- **§ 71 Abs 6 Satz 1:** Ist vor dem Inverkehrbringen oder Ausstellen ein Zeichen oder eine Plakette anzubringen? Als Nachweis der
-    Übereinstimmungserklärung oder Genehmigung.
-
-    @key 10007517/p71/abs6/satz1 -/
-def zeichenErforderlich (tag : Datum) (erklaerungOderGenehmigungNoetig : Wertung) : Option Wertung :=
-  seit fassung71 tag erklaerungOderGenehmigungNoetig
+    | .nein => .nichtNachDiesemAbsatzVerboten
+    | .ja => if erklaerungLiegtVor then .nichtNachDiesemAbsatzVerboten else .verboten
+    | .offen => if erklaerungLiegtVor then .nichtNachDiesemAbsatzVerboten else .offen)
 
 /-- **§ 71 Abs 7 Satz 1:** Muss man Erwerber oder Auftraggeber nachweislich aufmerksam machen?
 
@@ -383,22 +402,29 @@ theorem behoerde_nur_ohne_verordnung :
     jedenfallsUmweltbelastung tag0 .nein .ja = some .offen := by decide +kernel
 
 theorem gefaehrliche_arbeiten :
-    darfArbeitAusfuehren tag0 true .ja true = some .ja ∧ darfArbeitAusfuehren tag0 true .nein true = some .nein ∧
-    darfArbeitAusfuehren tag0 true .ja false = some .nein ∧ darfArbeitAusfuehren tag0 true .offen true = some .offen ∧
-    darfArbeitAusfuehren tag0 false .nein false = some .ja ∧ lehrlingAusbildungSteht tag0 true = some true ∧
-    lehrlingAusbildungSteht tag0 false = some false ∧ verordnungZulaessig tag0 .ja = some .nein ∧ verordnungZulaessig tag0 .nein = some .ja := by
-  decide +kernel
+    darfArbeitAusfuehren tag0 true .ja true false = some .abs1StehtNichtEntgegen ∧
+    darfArbeitAusfuehren tag0 true .nein true false = some .abs1Entgegen ∧
+    darfArbeitAusfuehren tag0 true .ja false false = some .abs1Entgegen ∧
+    darfArbeitAusfuehren tag0 true .offen true false = some .offen ∧
+    darfArbeitAusfuehren tag0 true .nein false true = some .abs1StehtNichtEntgegen ∧
+    darfArbeitAusfuehren tag0 false .nein false false = some .nichtBezeichnet ∧
+    darfArbeitAusfuehren tag0 false .nein false true = some .nichtBezeichnet ∧
+    verordnungZulaessig tag0 .ja = some .verboten ∧ verordnungZulaessig tag0 .nein = some .nichtNachDiesemAbsatzVerboten ∧
+    verordnungZulaessig tag0 .offen = some .offen := by decide +kernel
 
 theorem maschine_ohne_erklaerung :
-    darfMaschine tag0 .ja .inverkehrbringen false = some .nein ∧ darfMaschine tag0 .ja .ausstellen false = some .nein ∧
-    darfMaschine tag0 .ja .inverkehrbringen true = some .ja ∧ darfMaschine tag0 .nein .inverkehrbringen false = some .ja ∧
-    darfMaschine tag0 .ja .ueberlassenZurBehandlung false = some .ja ∧ darfMaschine tag0 .ja .rueckliefern false = some .ja ∧
-    darfMaschine tag0 .ja (.zusammenbau .ja) false = some .ja ∧ darfMaschine tag0 .ja (.zusammenbau .nein) false = some .nein ∧
-    darfMaschine tag0 .offen .ausstellen false = some .offen ∧ darfMaschine tag0 .offen .ausstellen true = some .ja ∧
+    darfMaschine tag0 .ja .inverkehrbringen false = some .verboten ∧ darfMaschine tag0 .ja .ausstellen false = some .verboten ∧
+    darfMaschine tag0 .ja .inverkehrbringen true = some .nichtNachDiesemAbsatzVerboten ∧
+    darfMaschine tag0 .nein .inverkehrbringen false = some .nichtNachDiesemAbsatzVerboten ∧
+    darfMaschine tag0 .ja .ueberlassenZurBehandlung false = some .nichtNachDiesemAbsatzVerboten ∧
+    darfMaschine tag0 .ja .rueckliefern false = some .nichtNachDiesemAbsatzVerboten ∧
+    darfMaschine tag0 .ja (.zusammenbau .ja) false = some .nichtNachDiesemAbsatzVerboten ∧
+    darfMaschine tag0 .ja (.zusammenbau .nein) false = some .verboten ∧
+    darfMaschine tag0 .offen .ausstellen false = some .offen ∧
+    darfMaschine tag0 .offen .ausstellen true = some .nichtNachDiesemAbsatzVerboten ∧
     giltAlsInverkehrbringen tag0 .ueberlassenZurBehandlung = some .nein ∧ giltAlsInverkehrbringen tag0 .rueckliefern = some .nein ∧
     giltAlsInverkehrbringen tag0 (.zusammenbau .ja) = some .nein ∧ giltAlsInverkehrbringen tag0 (.zusammenbau .nein) = some .ja ∧
     giltAlsInverkehrbringen tag0 .inverkehrbringen = some .ja ∧ giltAlsInverkehrbringen tag0 .ausstellen = some .nein ∧
-    zeichenErforderlich tag0 .ja = some .ja ∧ zeichenErforderlich tag0 .nein = some .nein ∧
     hinweispflichtGebraucht tag0 true .ja = some .ja ∧ hinweispflichtGebraucht tag0 false .ja = some .nein ∧
     hinweispflichtGebraucht tag0 true .nein = some .nein ∧ darfMaschine ⟨2023, 4, 27⟩ .ja .ausstellen false = none := by decide +kernel
 
@@ -425,7 +451,7 @@ theorem begriffe :
     standDerTechnik tag0 false true = some .awg ∧ standDerTechnik tag0 false false = some .gewo := by decide +kernel
 
 /-- Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und nicht davor. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen69 :
     (fachkraftPflicht ⟨2015, 7, 10⟩ .friseure false).isSome = true ∧
     (fachkraftPflicht ⟨2015, 7, 9⟩ .friseure false).isSome = false ∧
     (fachkundig ⟨2015, 7, 10⟩ beispielKraft).isSome = true ∧
@@ -442,18 +468,14 @@ theorem fassungsgrenzen :
     (zustaendig ⟨2015, 7, 9⟩ true).isSome = false ∧
     (jedenfallsUmweltbelastung ⟨1994, 3, 19⟩ .ja .ja).isSome = true ∧
     (jedenfallsUmweltbelastung ⟨1994, 3, 18⟩ .ja .ja).isSome = false ∧
-    (darfArbeitAusfuehren ⟨2002, 8, 1⟩ true .ja true).isSome = true ∧
-    (darfArbeitAusfuehren ⟨2002, 7, 31⟩ true .ja true).isSome = false ∧
-    (lehrlingAusbildungSteht ⟨2002, 8, 1⟩ true).isSome = true ∧
-    (lehrlingAusbildungSteht ⟨2002, 7, 31⟩ true).isSome = false ∧
+    (darfArbeitAusfuehren ⟨2002, 8, 1⟩ true .ja true false).isSome = true ∧
+    (darfArbeitAusfuehren ⟨2002, 7, 31⟩ true .ja true false).isSome = false ∧
     (verordnungZulaessig ⟨2002, 8, 1⟩ .ja).isSome = true ∧
     (verordnungZulaessig ⟨2002, 7, 31⟩ .ja).isSome = false ∧
     (giltAlsInverkehrbringen ⟨2023, 4, 28⟩ .ausstellen).isSome = true ∧
     (giltAlsInverkehrbringen ⟨2023, 4, 27⟩ .ausstellen).isSome = false ∧
     (darfMaschine ⟨2023, 4, 28⟩ .ja .ausstellen true).isSome = true ∧
     (darfMaschine ⟨2023, 4, 27⟩ .ja .ausstellen true).isSome = false ∧
-    (zeichenErforderlich ⟨2023, 4, 28⟩ .ja).isSome = true ∧
-    (zeichenErforderlich ⟨2023, 4, 27⟩ .ja).isSome = false ∧
     (hinweispflichtGebraucht ⟨2023, 4, 28⟩ true .ja).isSome = true ∧
     (hinweispflichtGebraucht ⟨2023, 4, 27⟩ true .ja).isSome = false ∧
     (standDerTechnik ⟨2013, 7, 12⟩ true true).isSome = true ∧

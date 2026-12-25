@@ -9,6 +9,8 @@ import AustrianLawLean.EStG.Gewinnermittlung
 import AustrianLawLean.GewO.AusserHaus50
 import AustrianLawLean.GewO.Feilbieten53
 import AustrianLawLean.GewO.Bestellungen54
+import AustrianLawLean.KSchG.Ruecktritt
+import AustrianLawLean.FAGG.Verbraucherkauf
 
 /-!
 # Fragen: Unternehmer, Gewerbe und Kleinunternehmer
@@ -116,19 +118,27 @@ theorem frage_bierautomat :
 
 open GewO.Feilbieten53 in
 /-- **Frage:** Sie führen eine Bäckerei und verkaufen Brot von Haus zu Haus. Brauchen Sie dafür eine Bewilligung der Gemeinde?
-    **Antwort:** Nein. Bäckereien dürfen die Waren, die sie nach ihrer Gewerbeberechtigung verkaufen, von Haus zu Haus anbieten (§ 53a GewO). Andere brauchen dafür eine Anmeldung oder eine Bewilligung der Gemeinde (§ 53 GewO). -/
+    **Antwort:** Nein. Bäckereien dürfen die Waren, die sie nach ihrer Gewerbeberechtigung verkaufen, von Haus zu Haus anbieten (§ 53a GewO). Andere dürfen Brot so nur mit einer Bewilligung der Gemeinde anbieten (§ 53 GewO). Die gibt es nur für kleine Betriebe mit eigenen Erzeugnissen. -/
 theorem frage_brot_von_haus_zu_haus :
     darfAnbieten ⟨2026, 11, 2⟩ (.baeckerFleischerLebensmittel true) .andere = some true ∧
-    darfAnbieten ⟨2026, 11, 2⟩ .keiner .andere = some false := by
+    darfAnbieten ⟨2026, 11, 2⟩ .anmeldungZ1 .andere = some false ∧
+    darfAnbieten ⟨2026, 11, 2⟩ .keiner .andere = some false ∧
+    darfAnbieten ⟨2026, 11, 2⟩ (.bewilligungZ2 true true) .andere = some true ∧
+    bewilligungZuErteilen ⟨2026, 11, 2⟩ { beispielKleiner with kleinererUmfang := .nein } = some .nein ∧
+    bewilligungZuErteilen ⟨2026, 11, 2⟩ { beispielKleiner with eigeneErzeugnisse := false } = some .nein := by
   decide +kernel
 
 open GewO.Bestellungen54 in
-/-- **Frage:** Bei einer Werbefahrt in Österreich sollen Sie gleich eine Bestellung unterschreiben. Darf der Händler das verlangen?
-    **Antwort:** Nein, dort darf er die Bestellung nicht annehmen (§ 59 GewO). Erlaubt wäre das etwa in seinem Geschäft oder auf einem Markt. Auch eine andere Person darf die ausgefüllten Bestellscheine nicht für ihn einsammeln. -/
+/-- **Frage:** Bei einer Werbefahrt in Österreich sollen Sie gleich eine Bestellung für Waren unterschreiben. Darf der Händler sie dort annehmen?
+    **Antwort:** Nein, bei Waren darf er das nicht (§ 59 GewO). Erlaubt wäre es etwa in seinem Geschäft oder auf einem Markt. Haben Sie schon unterschrieben, können Sie oft zurücktreten (§ 3 KSchG, oder binnen 14 Tagen nach § 11 FAGG, wenn dieses Gesetz für den Vertrag gilt). -/
 theorem frage_werbefahrt_bestellung :
     entgegennahme ⟨2026, 11, 2⟩ .ware true .werbeveranstaltung = some .verboten ∧
     entgegennahme ⟨2026, 11, 2⟩ .ware true .messeOderMarkt = some .gestattet ∧
-    bestellscheineDurchDritte ⟨2026, 11, 2⟩ true true = some .verboten := by
+    bestellscheineDurchDritte ⟨2026, 11, 2⟩ true true = some .verboten ∧
+    KSchG.Ruecktritt.hatRuecktrittsrecht { verbrauchergeschaeft := true, ort := .werbefahrt, gewOVerstoss := true } = true ∧
+    FAGG.Verbraucherkauf.ruecktrittsfristTage
+      { verbraucher := true, ort := .ausserhalbGeschaeftsraeume, erstabschluss := true, unerbetenerBesuchUnterDruck := false,
+        ausnahme := .keine, ueberRuecktrittsrechtBelehrt := true, ueberRuecksendekostenBelehrt := true } = 14 := by
   decide +kernel
 
 /-! ## Betrieb weiterführen, Geschäftsführer und Nebenrechte -/

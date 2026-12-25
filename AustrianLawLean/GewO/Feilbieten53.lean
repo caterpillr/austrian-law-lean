@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
 # Gewerbeordnung: Feilbieten im Umherziehen (§§ 53 und 53a GewO 1994)
@@ -26,36 +27,52 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Spannungen
+
+### Der Verweis auf § 189 Abs 1 Z 2 UGB zeigt heute auf einen anderen Fall
+**Art:** Novelle
+
+**Wortlaut:** § 53 Abs 1 Z 2 (`NOR40168087`) lässt die Bewilligung nur Gewerbetreibenden zu, „auf die nicht die Buchführungspflichten des § 189 Abs. 1 Z 2 UGB zutreffen“. Z 2 war bis 19. Juli 2015 die Umsatzschwelle von
+700 000 Euro (`NOR40114059`). Heute nennt Z 2 eingetragene Personengesellschaften ohne natürliche Person als unbeschränkt haftenden Gesellschafter; die Schwelle steht in Z 3 (`NOR40275554`).
+
+**Modell:** `ausschlussBuchfuehrung` rechnet beide Lesarten und gibt nur dort ja oder nein, wo sie gleich antworten, sonst `offen`.
+
 ## Rechtsprechung
 
-RIS-Abfrage vom 25. Dezember 2026 nach der Norm ‚GewO 1994 § 53‘ und ‚§ 53a‘ (VwGH, VfGH, Justiz, nur Rechtssätze): keine Treffer.
+RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze VwGH, VfGH, Justiz): ‚GewO 1994 § 53‘ keine Treffer; ‚§ 53a‘ ein Treffer.
+
+* **VwGH 2011/04/0049** (Rechtssatz, 8. Mai 2013, § 53a):
+  § 53a regelt die Ausübung, nicht die Berechtigung: ECLI:AT:VWGH:2013:2011040049.X01 »um eine Vorschrift über die Ausübung des Gewerbes auf Grund einer Gewerbeberechtigung«.
+  Ob eine GmbH mit uneingeschränktem Handelsgewerbe so feilbieten durfte, ist danach keine Frage der unbefugten Gewerbeausübung.
 
 ## Befunde
 
 * **Land- und Forstwirte dürfen auch Rahm, Topfen und Käse anbieten (`landwirt_mehr_waren`).** Die Liste der freien Anmeldung nach Abs 1 Z 1 nennt sie nicht.
-* **Für das Feilbieten von Bäckern, Fleischern und Lebensmittelhändlern nennt § 53 keine Verordnungsbefugnis der Gemeinde (`gemeindeGrundlage`).** Abs 2 spricht vom Feilbieten ‚gemäß Abs. 1‘, Abs 5 erstreckt ihn nur auf Land- und Forstwirte.
+* **Ob eine größere Firma die Gemeindebewilligung bekommt, ist teils offen (`bewilligung_faelle`).** Das Gesetz verweist auf eine Stelle im Unternehmensrecht, die seit 2015 etwas anderes regelt.
+* **Für das Feilbieten von Bäckern, Fleischern und Lebensmittelhändlern nennt § 53 keine Verordnungsbefugnis der Gemeinde (`grundlage_je_anbieter`).** Abs 2 spricht vom Feilbieten ‚gemäß Abs. 1‘, Abs 5 erstreckt ihn nur auf Land- und Forstwirte.
 * **Ohne Anmeldung oder Bewilligung darf im Umherziehen nicht angeboten werden (`ohne_grundlage`).**
 
 ## Annahmen
 
-* Ob die Buchführungspflicht des § 189 Abs 1 Z 2 UGB zutrifft (`UGB.Rechnungslegung`), ob die Tätigkeit in kleinerem Umfang ausgeübt wird und ob die Erzeugnisse eigene sind, ist Eingabe.
+* `gemeindeGrundlage` und `ausschlussBuchfuehrung` haben kein Datum und rechnen die Regel der gelesenen Fassung.
+* Ob die Umsatzschwelle für die Rechnungslegung überschritten ist (`UGB.Rechnungslegung`), ob der Gewerbetreibende eine Personengesellschaft ohne natürlichen Vollhafter ist, ob die Tätigkeit in kleinerem Umfang ausgeübt wird und ob die Erzeugnisse eigene sind, ist Eingabe.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10007517/p53/abs4/satz1: Die Gemeinde hat eigene amtliche Legitimationen auszufertigen; Organisationspflicht ohne weitere Rechtsfolge. Mitzuführen ist sie nach `mitzufuehren`.
+* @nicht-modelliert 10007517/p53/abs4/satz2: je Gewerbetreibendem nur eine Legitimation, auch auf einen Stellvertreter; an die Zahl knüpft die Stelle keine Folge.
 * Die Verordnungen der Gemeinden nach Abs 2.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 53, 53a GewO | `ohne_grundlage`, `landwirt_mehr_waren`, `gemeindeGrundlage`
+-- Modultabelle: §§ 53, 53a GewO | `ohne_grundlage`, `landwirt_mehr_waren`, `bewilligung_faelle`, `grundlage_je_anbieter`
 
 namespace AustrianLawLean.GewO.Feilbieten53
 
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- Die Antwort einer Regel, die erst seit `beginn` gelesen ist: vorher keine Antwort. -/
-def seit {α : Type} (beginn tag : Datum) (x : α) : Option α := if Datum.le beginn tag then some x else none
 
 def fassung53 : Datum := ⟨2015, 3, 27⟩
 def fassung53a : Datum := ⟨2000, 8, 11⟩
@@ -80,12 +97,20 @@ def landwirtWare : Ware → Bool
 structure Bewilligungsvoraussetzungen where
   gewerbetreibender : Bool
   kleinererUmfang : Wertung
-  buchfuehrungspflichtNachUgb : Wertung
+  /-- Umsatzerlöse über der Schwelle für die Rechnungslegung (Z 2 in der alten, Z 3 in der geltenden Fassung des § 189 Abs 1 UGB). -/
+  umsatzUeberSchwelle : Wertung
+  /-- Eingetragene Personengesellschaft ohne natürliche Person als unbeschränkt haftenden Gesellschafter (Z 2 der geltenden Fassung). -/
+  personengesellschaftOhneNatuerlicheVollhafter : Bool
   eigeneErzeugnisse : Bool
   gemeindegebiet : Bool
   antrag : Bool
   kammerGehoert : Bool
   deriving Repr
+
+/-- **§ 53 Abs 1 Z 2:** Treffen ‚die Buchführungspflichten des § 189 Abs. 1 Z 2 UGB‘ zu? Die eine Lesart nimmt die geltende Z 2 (Personengesellschaft ohne
+    natürlichen Vollhafter), die andere die Z 2, auf die verwiesen wurde (Umsatzschwelle). Wo beide gleich antworten, gilt die Antwort, sonst `offen`. -/
+def ausschlussBuchfuehrung (umsatz : Wertung) (personengesellschaft : Bool) : Wertung :=
+  if umsatz = Wertung.ofBool personengesellschaft then umsatz else .offen
 
 /-- **§ 53 Abs 1 Z 2:** Ist die Bewilligung zu erteilen? Sie ist auf Widerruf zu erteilen (`widerruflich`).
 
@@ -93,7 +118,7 @@ structure Bewilligungsvoraussetzungen where
 def bewilligungZuErteilen (tag : Datum) (v : Bewilligungsvoraussetzungen) : Option Wertung :=
   seit fassung53 tag (Wertung.und
     (Wertung.ofBool (v.gewerbetreibender && v.eigeneErzeugnisse && v.gemeindegebiet && v.antrag && v.kammerGehoert))
-    (Wertung.und v.kleinererUmfang (Wertung.nicht v.buchfuehrungspflichtNachUgb)))
+    (Wertung.und v.kleinererUmfang (Wertung.nicht (ausschlussBuchfuehrung v.umsatzUeberSchwelle v.personengesellschaftOhneNatuerlicheVollhafter))))
 
 /-- Wer anbietet und auf welcher Grundlage. -/
 inductive Anbieter where
@@ -176,21 +201,6 @@ def mitzufuehren (tag : Datum) (a : Anbieter) : Option Mitzufuehren :=
     | .bewilligungZ2 _ _ => .gemeindeLegitimation
     | _ => .nichtsNachP53)
 
-/-- Die Gemeinde-Legitimation für einen Gewerbetreibenden. -/
-structure Legitimationen where
-  /-- Die Gemeinde hat eine eigene amtliche Legitimation auszufertigen. -/
-  gemeindeFertigtAus : Bool
-  anzahl : Nat
-  aufStellvertreterMoeglich : Bool
-  deriving DecidableEq, Repr
-
-/-- **§ 53 Abs 4 Satz 1 und 2:** je Gewerbetreibendem eine; sie kann auch auf einen vorher zu nennenden Stellvertreter lauten.
-
-    @key 10007517/p53/abs4/satz1
-    @key 10007517/p53/abs4/satz2 -/
-def legitimation53 (tag : Datum) (stellvertreterImVorhineinGenannt : Bool) : Option Legitimationen :=
-  seit fassung53 tag ⟨true, 1, stellvertreterImVorhineinGenannt⟩
-
 /-! ## Sätze und Beispiele -/
 
 def tag0 : Datum := ⟨2026, 3, 1⟩
@@ -226,16 +236,19 @@ theorem gemeinde_faelle :
 
 theorem nachweise :
     mitzufuehren tag0 .anmeldungZ1 = some .gisaVerstaendigung ∧ mitzufuehren tag0 (.bewilligungZ2 true true) = some .gemeindeLegitimation ∧
-    mitzufuehren tag0 (.landwirt true) = some .nichtsNachP53 ∧
-    legitimation53 tag0 true = some ⟨true, 1, true⟩ ∧ legitimation53 tag0 false = some ⟨true, 1, false⟩ := by decide +kernel
+    mitzufuehren tag0 (.landwirt true) = some .nichtsNachP53 := by decide +kernel
 
 def beispielKleiner : Bewilligungsvoraussetzungen :=
-  { gewerbetreibender := true, kleinererUmfang := .ja, buchfuehrungspflichtNachUgb := .nein, eigeneErzeugnisse := true,
+  { gewerbetreibender := true, kleinererUmfang := .ja, umsatzUeberSchwelle := .nein,
+    personengesellschaftOhneNatuerlicheVollhafter := false, eigeneErzeugnisse := true,
     gemeindegebiet := true, antrag := true, kammerGehoert := true }
 
 theorem bewilligung_faelle :
     bewilligungZuErteilen tag0 beispielKleiner = some .ja ∧
-    bewilligungZuErteilen tag0 { beispielKleiner with buchfuehrungspflichtNachUgb := .ja } = some .nein ∧
+    bewilligungZuErteilen tag0 { beispielKleiner with umsatzUeberSchwelle := .ja, personengesellschaftOhneNatuerlicheVollhafter := true } = some .nein ∧
+    bewilligungZuErteilen tag0 { beispielKleiner with umsatzUeberSchwelle := .ja } = some .offen ∧
+    bewilligungZuErteilen tag0 { beispielKleiner with personengesellschaftOhneNatuerlicheVollhafter := true } = some .offen ∧
+    bewilligungZuErteilen tag0 { beispielKleiner with umsatzUeberSchwelle := .offen } = some .offen ∧
     bewilligungZuErteilen tag0 { beispielKleiner with kleinererUmfang := .nein } = some .nein ∧
     bewilligungZuErteilen tag0 { beispielKleiner with kleinererUmfang := .offen } = some .offen ∧
     bewilligungZuErteilen tag0 { beispielKleiner with gewerbetreibender := false } = some .nein ∧
@@ -246,7 +259,7 @@ theorem bewilligung_faelle :
     bewilligungZuErteilen ⟨2015, 3, 26⟩ beispielKleiner = none := by decide +kernel
 
 /-- Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und nicht davor. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen53 :
     (darfAnbieten ⟨2015, 3, 27⟩ .anmeldungZ1 .obst).isSome = true ∧
     (darfAnbieten ⟨2015, 3, 26⟩ .anmeldungZ1 .obst).isSome = false ∧
     (darfAnbieten ⟨2000, 8, 11⟩ (.baeckerFleischerLebensmittel true) .andere).isSome = true ∧
@@ -256,9 +269,7 @@ theorem fassungsgrenzen :
     (gemeindeDarfBeschraenken ⟨2015, 3, 27⟩ .anmeldungZ1 ⟨.ja, .ja, .ja, .ja⟩).isSome = true ∧
     (gemeindeDarfBeschraenken ⟨2015, 3, 26⟩ .anmeldungZ1 ⟨.ja, .ja, .ja, .ja⟩).isSome = false ∧
     (mitzufuehren ⟨2015, 3, 27⟩ .anmeldungZ1).isSome = true ∧
-    (mitzufuehren ⟨2015, 3, 26⟩ .anmeldungZ1).isSome = false ∧
-    (legitimation53 ⟨2015, 3, 27⟩ true).isSome = true ∧
-    (legitimation53 ⟨2015, 3, 26⟩ true).isSome = false := by decide +kernel
+    (mitzufuehren ⟨2015, 3, 26⟩ .anmeldungZ1).isSome = false := by decide +kernel
 
 theorem grundlage_je_anbieter :
     gemeindeGrundlage .anmeldungZ1 = .abs2 ∧ gemeindeGrundlage (.bewilligungZ2 true true) = .abs2 ∧

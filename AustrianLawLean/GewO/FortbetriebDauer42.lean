@@ -1,10 +1,12 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GewO.Fortbetrieb41
+import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
 # Gewerbeordnung: Wann ein Fortbetrieb beginnt, endet und wie man ihn führt (§§ 42 bis 45 und 65 GewO 1994)
 
 Stirbt der Inhaber eines Gewerbes oder geht der Betrieb in Insolvenz, darf er unter Umständen auf Grund der alten Berechtigung weiterlaufen (‚Fortbetriebsrecht‘). Wer das darf, regelt § 41
-(anderes Paket); hier steht, ab wann und bis wann, wer ihn anzeigen muss, wie man auf ihn verzichtet und unter welchem Namen der Betrieb läuft.
+(`GewO.Fortbetrieb41`); hier steht, ab wann und bis wann, wer ihn anzeigen muss, wie man auf ihn verzichtet und unter welchem Namen der Betrieb läuft.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 42 (`NOR40119999`) seit 1. August 2010, § 43 (`NOR40113058`) seit
 1. Jänner 2010, § 44 (`NOR40120000`) seit 1. August 2010, § 45 (`NOR12082298`) seit 19. März 1994, § 65 (`NOR40120001`) seit 1. August 2010. Vor dem Beginn der jeweiligen
@@ -57,6 +59,8 @@ RIS-Abfrage vom 25. Dezember 2026 nach der Norm ‚GewO 1994 § 42‘ und ‚§ 
 * **Kein Tag ohne Berechtigten und kein Tag mit beiden (`kein_ueberlapp`):** Ehegatte und Kinder folgen genau an dem Tag, an dem das Recht der Verlassenschaft endet.
 * **Der Verzicht wirkt zurück (`verzicht_wirkt_zurueck`).** Wer rechtzeitig verzichtet, war nie fortbetriebsberechtigt. Eine Frist, die an einem Wochenende endet, rückt auf den nächsten
   Werktag (`verzicht_wochenende`); am 24. Dezember und am Karfreitag bleibt ein Zwischentag offen.
+* **Bei der Insolvenzmasse zählt nur der Verzicht des Insolvenzverwalters (`verzicht_der_masse_nur_verwalter`).** Verzichtet ein Dritter, bleibt das Recht der Masse.
+* **Das Recht eines Kindes endet mit 24 Jahren (`kind_bis_24`).** Ab dem 24. Geburtstag ist es beendet (§ 41 Abs 1).
 * **Der Zwangspächter fehlt in § 65 (`zwangspaechter_nicht_genannt`).** Die Namensregel nennt nur den Zwangsverwalter.
 
 ## Annahmen
@@ -64,7 +68,10 @@ RIS-Abfrage vom 25. Dezember 2026 nach der Norm ‚GewO 1994 § 42‘ und ‚§ 
 * Gerechnet wird tageweise: Am Tag des Endereignisses endet das eine Recht und beginnt das andere (‚Wechseltag‘); Uhrzeiten sind nicht modelliert.
 * Der Monat für den Verzicht läuft ab dem Tag der Entstehung (`Datum.plusMonate`); ein Ende an einem freien Tag rückt, § 33 Abs 2 AVG oder Art 5 des Europäischen Fristenübereinkommens
   (`Grundlagen.Fristende.endeAvgOderArt5`). Ein Verzicht, der erst nach Fristende einlangt, aber davor zur Post gegeben wurde, ist offen (ob § 33 Abs 3 AVG gilt, sagt die Stelle nicht).
-* Ob die Voraussetzungen des § 41 (Person, Alter bis 24, Besitzübergang) vorliegen, ist Eingabe.
+* Für Kinder rechnet `kind43` Besitzübergang und Alter mit `GewO.Fortbetrieb41`; für den Ehegatten oder Partner ist die Berechtigung nach § 41 Eingabe.
+* § 44 Satz 3 nennt nur den Insolvenzverwalter. Erklärt der Schuldner selbst den Verzicht, ist die Wirkung offen; die Erklärung eines Dritten wirkt nicht.
+* Hilfsbausteine ohne Datum (`rechtzeitigVerzicht`, `befugt43`, `verzicht43`, `widerrufWirksam`, `zustehen43`, `anzeigender`, `anzeigeInOrdnung`) rechnen die Regel der gelesenen
+  Fassung; ob sie an einem Tag gilt, beantworten die datierten Funktionen.
 
 ## Nicht modelliert
 
@@ -74,16 +81,14 @@ RIS-Abfrage vom 25. Dezember 2026 nach der Norm ‚GewO 1994 § 42‘ und ‚§ 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 42 bis 45, 65 GewO | `fruehester_entscheidet`, `kein_ueberlapp`, `verzicht_wochenende`, `zwangspaechter_nicht_genannt`
+-- Modultabelle: §§ 42 bis 45, 65 GewO | `fruehester_entscheidet`, `kein_ueberlapp`, `verzicht_wochenende`, `verzicht_der_masse_nur_verwalter`, `kind_bis_24`, `zwangspaechter_nicht_genannt`
 
 namespace AustrianLawLean.GewO.FortbetriebDauer42
 
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
-
-/-- Die Antwort einer Regel, die erst seit `beginn` gelesen ist: vorher keine Antwort. -/
-def seit {α : Type} (beginn tag : Datum) (x : α) : Option α := if Datum.le beginn tag then some x else none
 
 def fassung42 : Datum := ⟨2010, 8, 1⟩
 def fassung43 : Datum := ⟨2010, 1, 1⟩
@@ -172,7 +177,7 @@ inductive Erklaerender where
   | anderer
   deriving DecidableEq, Repr
 
-/-- Die Verzichtserklärung. -/
+/-- Die Verzichtserklärung eines Ehegatten, Partners oder Kindes. -/
 structure Verzicht where
   /-- Tag des Einlangens oder der Abgabe bei der Bezirksverwaltungsbehörde. -/
   einlangen : Datum
@@ -186,15 +191,18 @@ structure Verzicht where
   zustimmungGericht : Bool
   deriving Repr
 
+/-- Rechtzeitigkeit mit Postweg: Langt die Erklärung zu spät ein, wurde aber in der Frist aufgegeben, sagt die Stelle nicht, ob § 33 Abs 3 AVG
+    gilt (`offen`). `pruefe` sagt, ob ein Tag in der Frist liegt. -/
+def mitPostaufgabe (pruefe : Datum → Wertung) (einlangen : Datum) (postaufgabe : Option Datum) : Wertung :=
+  match pruefe einlangen, postaufgabe with
+  | .nein, some p => if pruefe p = .nein then .nein else .offen
+  | w, _ => w
+
 /-- **§ 43 Abs 3 Satz 1:** Ist die Erklärung rechtzeitig? Spätestens einen Monat nach der Entstehung; ein Ende an einem freien Tag rückt.
     Vor der Entstehung eingelangt: nicht geregelt (`offen`). Zu spät eingelangt, aber davor zur Post gegeben: `offen`. -/
 def rechtzeitigVerzicht (entstehung : Datum) (einlangen : Datum) (postaufgabe : Option Datum) : Wertung :=
   if Datum.lt einlangen entstehung then .offen
-  else
-    let r := Datum.plusMonate entstehung 1
-    match (rechtzeitigAvgOderArt5 r einlangen), postaufgabe with
-    | .nein, some p => if rechtzeitigAvgOderArt5 r p = .nein then .nein else .offen
-    | w, _ => w
+  else mitPostaufgabe (rechtzeitigAvgOderArt5 (Datum.plusMonate entstehung 1)) einlangen postaufgabe
 
 /-- **§ 43 Abs 3 Satz 3:** Wer wirksam verzichten kann. Ohne Eigenberechtigung nur der gesetzliche Vertreter mit Zustimmung des Gerichtes;
     mit Eigenberechtigung der Berechtigte selbst (ob ein anderer für ihn, ist nicht geregelt).
@@ -246,6 +254,8 @@ inductive Stand43 where
   | nochNichtEntstanden
   | wechseltag
   | besteht
+  /-- Das Recht ist beendet (Aufhebung des Insolvenzverfahrens, Vollendung des 24. Lebensjahres). -/
+  | beendet
   /-- Der Verzicht wirkt: gilt als überhaupt nicht entstanden. -/
   | nieEntstanden
   /-- Ob der Verzicht wirkt, ist offen. -/
@@ -270,6 +280,19 @@ def angehoerige43 (tag : Datum) (ende : Option Datum) (berechtigtNach41 : Bool) 
           | .ja => .nieEntstanden
           | .nein => s
           | .offen => if Datum.lt tag e then .nochNichtEntstanden else .offen)
+
+/-- **§ 43 Abs 1 und 3 mit § 41 Abs 1:** Das Recht eines Kindes (auch Wahlkindes oder Kindes eines Wahlkindes). Ob es entsteht, hängt am
+    Besitzübergang und am Alter am Tag, an dem das Recht der Verlassenschaft endet; mit der Vollendung des 24. Lebensjahres ist es beendet. -/
+def kind43 (tag geburt : Datum) (l : Fortbetrieb41.Lage41) (ende : Option Datum) (verzicht : Option Verzicht) : Option Stand43 :=
+  match ende with
+  | none => angehoerige43 tag none (Fortbetrieb41.uebergegangen l) verzicht
+  | some e =>
+    match Fortbetrieb41.fortbetriebsrecht e l (.kindWahlkindEnkelDesWahlkindes geburt) with
+    | none => none
+    | some .stehtNicht => seit fassung43 tag .nichtBerechtigt
+    | some .steht =>
+      (angehoerige43 tag ende true verzicht).map fun s =>
+        if (s = .besteht ∨ s = .wechseltag) ∧ Datum.vollendetAmAnfang geburt tag 24 = true then .beendet else s
 
 /-! ## Anzeigen (§§ 42 bis 45) -/
 
@@ -315,24 +338,45 @@ def anzeigeInOrdnung (f : Fortbetrieb) (eigenberechtigt : Bool) (vonWem : Anzeig
 
 /-! ## § 44: Insolvenzmasse -/
 
+/-- Wer für die Insolvenzmasse den Verzicht erklärt. -/
+inductive MasseErklaerender where
+  | insolvenzverwalter
+  | schuldner
+  | dritter
+  deriving DecidableEq, Repr
+
+/-- Die Verzichtserklärung für die Masse. -/
+structure VerzichtMasse where
+  einlangen : Datum
+  postaufgabe : Option Datum
+  beiBehoerde : Bool
+  wer : MasseErklaerender
+  deriving Repr
+
+/-- **§ 44 Satz 3:** Wer für die Masse verzichten kann: der Insolvenzverwalter (‚Er kann auch …‘). Zum Schuldner selbst sagt der Satz nichts. -/
+def befugt44 : MasseErklaerender → Wertung
+  | .insolvenzverwalter => .ja
+  | .schuldner => .offen
+  | .dritter => .nein
+
 /-- **§ 44 Satz 1, 3, 4:** Das Recht der Insolvenzmasse: ab der Eröffnung bis zur Aufhebung, außer der Verwalter verzichtet wirksam
     (nach Maßgabe des § 43 Abs 3: spätestens einen Monat nach der Entstehung, bei der Behörde).
 
     @key 10007517/p44/t1/satz1
     @key 10007517/p44/t1/satz3
     @key 10007517/p44/t1/satz4 -/
-def masse44 (tag eroeffnung : Datum) (aufhebung : Option Datum) (verzicht : Option Verzicht) : Option Stand43 :=
+def masse44 (tag eroeffnung : Datum) (aufhebung : Option Datum) (verzicht : Option VerzichtMasse) : Option Stand43 :=
   seit fassung44 tag (
     let s : Stand43 := match standZwischen tag eroeffnung aufhebung with
       | .nochNichtEntstanden => .nochNichtEntstanden
       | .wechseltag => .wechseltag
       | .besteht => .besteht
-      | .beendet => .nichtBerechtigt
+      | .beendet => .beendet
       | .unmoeglich => .offen
     match verzicht with
     | none => s
     | some v =>
-      let w := if v.beiBehoerde then rechtzeitigVerzicht eroeffnung v.einlangen v.postaufgabe else .nein
+      let w := if v.beiBehoerde then Wertung.und (rechtzeitigVerzicht eroeffnung v.einlangen v.postaufgabe) (befugt44 v.wer) else .nein
       match w with
       | .ja => .nieEntstanden
       | .nein => s
@@ -485,16 +529,44 @@ theorem anzeige_vom_richtigen :
     anzeigeInOrdnung .verlassenschaft true .vertreterDerVerlassenschaft true .offen = some .offen ∧
     anzeigeInOrdnung .zwangsverwalterOderPaechter true .gericht true .ja = none := by decide
 
+/-- Verzicht des Insolvenzverwalters für die Masse. -/
+def beispielVerzichtMasse (tag : Datum) : VerzichtMasse :=
+  { einlangen := tag, postaufgabe := none, beiBehoerde := true, wer := .insolvenzverwalter }
+
 theorem masse_von_eroeffnung_bis_aufhebung :
     masse44 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 9, 1⟩) none = some .nochNichtEntstanden ∧
     masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 9, 1⟩) none = some .besteht ∧
-    masse44 ⟨2026, 9, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 9, 1⟩) none = some .nichtBerechtigt ∧
+    masse44 ⟨2026, 9, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 9, 1⟩) none = some .beendet ∧
     masse44 ⟨2026, 9, 2⟩ ⟨2026, 3, 2⟩ none none = some .besteht ∧
     masse44 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none none = some .wechseltag ∧
-    masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ none (some (beispielVerzicht ⟨2026, 4, 2⟩)) = some .nieEntstanden ∧
-    masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ none (some (beispielVerzicht ⟨2026, 4, 3⟩)) = some .besteht ∧
-    masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ none (some { beispielVerzicht ⟨2026, 4, 2⟩ with beiBehoerde := false }) = some .besteht ∧
+    masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ none (some (beispielVerzichtMasse ⟨2026, 4, 2⟩)) = some .nieEntstanden ∧
+    masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ none (some (beispielVerzichtMasse ⟨2026, 4, 3⟩)) = some .besteht ∧
+    masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ none (some { beispielVerzichtMasse ⟨2026, 4, 2⟩ with beiBehoerde := false }) = some .besteht ∧
     masse44 ⟨2010, 7, 31⟩ ⟨2010, 3, 2⟩ none none = none := by decide +kernel
+
+/-- Ein Dritter kann für die Masse nicht verzichten; beim Schuldner ist es offen. -/
+theorem verzicht_der_masse_nur_verwalter :
+    masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ none (some (beispielVerzichtMasse ⟨2026, 4, 2⟩)) = some .nieEntstanden ∧
+    masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ none (some { beispielVerzichtMasse ⟨2026, 4, 2⟩ with wer := .dritter }) = some .besteht ∧
+    masse44 ⟨2026, 5, 1⟩ ⟨2026, 3, 2⟩ none (some { beispielVerzichtMasse ⟨2026, 4, 2⟩ with wer := .schuldner }) = some .offen ∧
+    masse44 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ none (some { beispielVerzichtMasse ⟨2026, 4, 2⟩ with wer := .schuldner }) = some .nochNichtEntstanden := by
+  decide +kernel
+
+/-- Kind, geboren am 1. September 2002: 24 am 1. September 2026. Das Recht der Verlassenschaft endet am 1. Juli 2026. -/
+theorem kind_bis_24 :
+    let l : Fortbetrieb41.Lage41 := ⟨.vonTodesWegen, true, false, false⟩
+    let e : Option Datum := some ⟨2026, 7, 1⟩
+    kind43 ⟨2026, 8, 31⟩ ⟨2002, 9, 1⟩ l e none = some .besteht ∧
+    kind43 ⟨2026, 9, 1⟩ ⟨2002, 9, 1⟩ l e none = some .beendet ∧
+    kind43 ⟨2026, 7, 1⟩ ⟨2002, 9, 1⟩ l e none = some .wechseltag ∧
+    kind43 ⟨2026, 6, 30⟩ ⟨2002, 9, 1⟩ l e none = some .nochNichtEntstanden ∧
+    kind43 ⟨2026, 9, 1⟩ ⟨2002, 7, 1⟩ l e none = some .nichtBerechtigt ∧
+    kind43 ⟨2026, 9, 1⟩ ⟨2002, 9, 1⟩ { l with inRechtlichenBesitz := false } e none = some .nichtBerechtigt ∧
+    kind43 ⟨2026, 9, 1⟩ ⟨2010, 1, 1⟩ l none none = some .nochNichtEntstanden ∧
+    kind43 ⟨2026, 9, 1⟩ ⟨2002, 9, 1⟩ l e (some (beispielVerzicht ⟨2026, 7, 31⟩)) = some .nieEntstanden ∧
+    kind43 ⟨2010, 3, 1⟩ ⟨1990, 1, 1⟩ l e none = some .nichtBerechtigt ∧
+    kind43 ⟨2009, 12, 31⟩ ⟨1990, 1, 1⟩ l e none = none ∧
+    kind43 ⟨2026, 8, 31⟩ ⟨2002, 9, 1⟩ l (some ⟨2010, 7, 31⟩) none = none := by decide +kernel
 
 theorem zwang_eigene_daten :
     let d : Zwangsdaten := { bestellungDurchGericht := some ⟨2026, 3, 1⟩, einstellungDerZwangsverwaltung := some ⟨2026, 6, 1⟩,
@@ -517,7 +589,7 @@ theorem fortfuehrer_brauchen_beides :
     erfuellt65 ⟨2010, 7, 31⟩ .ehegatteOderPartner true true = none := by decide +kernel
 
 /-- Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und nicht davor. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen42 :
     (verlassenschaft42 ⟨2010, 8, 1⟩ ⟨2010, 8, 1⟩ keineEndgruende).isSome = true ∧
     (verlassenschaft42 ⟨2010, 7, 31⟩ ⟨2010, 7, 31⟩ keineEndgruende).isSome = false ∧
     (angehoerige43 ⟨2010, 1, 1⟩ none true none).isSome = true ∧
@@ -539,8 +611,9 @@ theorem offener_verzicht :
     angehoerige43 ⟨2026, 6, 30⟩ (some ⟨2026, 7, 1⟩) true (some v) = some .nochNichtEntstanden ∧
     angehoerige43 ⟨2026, 7, 1⟩ (some ⟨2026, 7, 1⟩) true (some v) = some .offen ∧
     angehoerige43 ⟨2026, 9, 1⟩ (some ⟨2026, 7, 1⟩) true (some v) = some .offen ∧
-    masse44 ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ none (some v) = some .nochNichtEntstanden ∧
-    masse44 ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ none (some v) = some .offen ∧
-    masse44 ⟨2026, 9, 1⟩ ⟨2026, 7, 1⟩ none (some v) = some .offen := by decide +kernel
+    let m : VerzichtMasse := { beispielVerzichtMasse ⟨2026, 8, 4⟩ with postaufgabe := some ⟨2026, 8, 3⟩ }
+    masse44 ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ none (some m) = some .nochNichtEntstanden ∧
+    masse44 ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ none (some m) = some .offen ∧
+    masse44 ⟨2026, 9, 1⟩ ⟨2026, 7, 1⟩ none (some m) = some .offen := by decide +kernel
 
 end AustrianLawLean.GewO.FortbetriebDauer42

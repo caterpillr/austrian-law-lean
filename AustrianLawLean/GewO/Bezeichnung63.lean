@@ -1,4 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GewO.FortbetriebDauer42
+import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
 # Gewerbeordnung: Name, Bezeichnung der Betriebsstätte und Staatswappen (§§ 63, 64 und 66 bis 68 GewO 1994)
@@ -37,6 +39,7 @@ Zitate:
   * § 68 Abs 2 Z 1: „im Firmenbuch eingetragen ist,“
   * § 68 Abs 2 Z 2: „sich durch außergewöhnliche Leistungen um die österreichische Wirtschaft Verdienste erworben hat und“
   * § 68 Abs 2 Z 3: „in dem betreffenden Wirtschaftszweig eine führende und allgemein geachtete Stellung einnimmt.“
+  * § 68 Abs 3: „Vor der Verleihung der Auszeichnung gemäß Abs. 1 hat der Bundesminister für wirtschaftliche Angelegenheiten die Bundeskammer der gewerblichen Wirtschaft und die Bundeskammer für Arbeiter und Angestellte aufzufordern, innerhalb einer Frist von zwei Monaten ein Gutachten abzugeben.“
   * § 68 Abs 4: „Der Bundesminister für wirtschaftliche Angelegenheiten hat die Auszeichnung zu widerrufen, wenn das Bundeswappen trotz Abmahnung nicht der Vorschrift des Abs. 1 entsprechend geführt wird oder wenn die Voraussetzungen für die Verleihung der Auszeichnung nach Abs. 2 nicht mehr gegeben sind.“
   * § 68 Abs 5: „Gewerbliche Unternehmen, denen die Auszeichnung gemäß Abs. 1 nicht verliehen worden ist, dürfen das Bundeswappen im geschäftlichen Verkehr nicht führen.“
 * **§ 376 Z 10 GewO** (`NOR40281316`):
@@ -58,33 +61,34 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 63‘ 1, 
 * **Ein Einzelunternehmer ohne Firmenbucheintrag muss auf der Website Namen und Standort angeben (`website_name_und_standort`).**
 * **Nur eine Telefonnummer, ein Postfach oder eine E-Mail-Adresse ohne Namensteil kennzeichnet ein Unternehmen nicht (`nur_kontakt`).**
 * **Das Bundeswappen darf ohne Auszeichnung nicht im Geschäft verwendet werden (`wappen_ohne_auszeichnung`).** Eine vor 1973 verliehene Auszeichnung zählt.
+* **Wer die Auszeichnung hat, verliert sie durch eine neue Rechtsform oder einen neuen Inhaber nicht (`recht_bleibt_beim_wechsel`).**
 
 ## Annahmen
 
 * ‚Nach Maßgabe des § 63 Abs. 1 zweiter und dritter Satz‘ (§ 64): Satz 4 (Irreführung) ist nicht genannt; bei einem irreführenden Zusatz antwortet das Modell `offen`.
 * § 376 Z 9b (Übergang zu § 63 Abs 1 bis 1. Jänner 2010) ist durch Zeitablauf erledigt und nicht gerechnet.
-* Die Frist des § 63 Abs 4 rechnet das Modell mit `Grundlagen.Fristende` (Karfreitag und Verschiebung nach AVG oder Fristenübereinkommen offen, wo sie auseinanderfallen).
+* Die Frist des § 63 Abs 4 rechnet das Modell mit `Grundlagen.Fristende` (Karfreitag und Verschiebung nach AVG oder Fristenübereinkommen offen, wo sie auseinanderfallen). Wird die Anzeige in der Frist
+  zur Post gegeben und langt sie später ein, ist es `offen`.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10007517/p67/t1: Verordnungsermächtigung.
 * @nicht-modelliert 10007517/p68/abs1/satz1: Ermessen des Bundesministers (‚kann‘); die Voraussetzungen der Verleihung stehen in Abs 2.
-* @nicht-modelliert 10007517/p68/abs3: Gutachtenverfahren vor der Verleihung.
+* @nicht-modelliert 10007517/p63/abs1/satz5: Die §§ 5 und 6 ECG gelten daneben; eigene Pflichten nach `ECG.Informationspflichten`, hier knüpft keine Folge daran.
 * Die Firmenregeln der §§ 14 und 17 bis 37 UGB und § 907 Abs 3 UGB (`UGB.Firma`, `UGB.Geschaeftsbriefe`); Informationspflichten nach §§ 5 und 6 ECG (`ECG.Informationspflichten`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 63, 64, 66 bis 68 GewO | `website_name_und_standort`, `nur_kontakt`, `wappen_ohne_auszeichnung`
+-- Modultabelle: §§ 63, 64, 66 bis 68 GewO | `website_name_und_standort`, `nur_kontakt`, `wappen_ohne_auszeichnung`, `recht_bleibt_beim_wechsel`
 
 namespace AustrianLawLean.GewO.Bezeichnung63
 
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
+open AustrianLawLean.GewO.FortbetriebDauer42 (mitPostaufgabe)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
-
-/-- Die Antwort einer Regel, die erst seit `beginn` gelesen ist: vorher keine Antwort. -/
-def seit {α : Type} (beginn tag : Datum) (x : α) : Option α := if Datum.le beginn tag then some x else none
 
 def fassung63 : Datum := ⟨2015, 3, 27⟩
 def fassung64 : Datum := ⟨2007, 1, 1⟩
@@ -172,12 +176,6 @@ def ausdruckZulaessig (tag : Datum) (p : Person) (a : Ausdruck) : Option Wertung
     | .imFirmenbuch => if a.nurKontaktangabe then .nein else .offen
     | _ => Wertung.und geeignet (Wertung.und a.unterscheidungskraft (Wertung.nicht a.irrefuehrungsgeeignet)))
 
-/-- **§ 63 Abs 1 Satz 5:** Die §§ 5 und 6 ECG gelten daneben.
-
-    @key 10007517/p63/abs1/satz5 -/
-def ecgPflichtenDaneben (tag : Datum) (diensteDerInformationsgesellschaft : Bool) : Option Bool :=
-  seit fassung63 tag diensteDerInformationsgesellschaft
-
 /-- **§ 64:** Darf dem Namen ein Zusatz beigefügt werden? Nach den Maßstäben des § 63 Abs 1 Satz 2 und 3 (geeignet, unterscheidungskräftig);
     bei Irreführungsgefahr offen.
 
@@ -198,8 +196,8 @@ def namensaenderungAnzeigepflichtig (tag : Datum) (p : Person) (imZprOderZmrVerz
 /-- **§ 63 Abs 4:** Ist eine Anzeige an diesem Tag noch rechtzeitig?
 
     @key 10007517/p63/abs4 -/
-def namensaenderungRechtzeitig (aenderung einlangen : Datum) : Option Wertung :=
-  seit fassung63 aenderung (rechtzeitigMitOderOhneVerschiebung (aenderung.plusTage 28) einlangen)
+def namensaenderungRechtzeitig (aenderung einlangen : Datum) (postaufgabe : Option Datum) : Option Wertung :=
+  seit fassung63 aenderung (mitPostaufgabe (rechtzeitigMitOderOhneVerschiebung (aenderung.plusTage 28)) einlangen postaufgabe)
 
 /-! ## § 66: Bezeichnung der Betriebsstätten -/
 
@@ -271,11 +269,37 @@ inductive Verleihung where
 def darfWappenFuehren (tag : Datum) (v : Verleihung) : Option Bool :=
   seit fassung68 tag (decide (v ≠ .keine))
 
-/-- **§ 68 Abs 1 Satz 2:** Bleibt das Recht bei Änderung der Rechtsform oder Wechsel des Inhabers?
+/-- Was sich am ausgezeichneten Unternehmen ändert. -/
+inductive Aenderung68 where
+  | rechtsform
+  | inhaber
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- Ob das Recht durch die Änderung berührt wird. -/
+inductive Recht68 where
+  | unberuehrt
+  /-- Ohne Auszeichnung gibt es kein Recht, das berührt werden könnte. -/
+  | nichtVerliehen
+  /-- § 68 Abs 1 Satz 2 nennt diese Änderung nicht. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- **§ 68 Abs 1 Satz 2 und § 376 Z 10:** Berührt die Änderung das Recht?
 
     @key 10007517/p68/abs1/satz2 -/
-def rechtBleibt (tag : Datum) (v : Verleihung) (rechtsformGeaendert inhaberGewechselt : Bool) : Option Bool :=
-  seit fassung68 tag (decide (v ≠ .keine) && (rechtsformGeaendert || inhaberGewechselt))
+def rechtBleibt (tag : Datum) (v : Verleihung) (a : Aenderung68) : Option Recht68 :=
+  seit fassung68 tag (
+    if v = .keine then .nichtVerliehen
+    else match a with
+    | .rechtsform | .inhaber => .unberuehrt
+    | .anderes => .nichtGeregelt)
+
+/-- **§ 68 Abs 3:** Langt das Gutachten der Kammer innerhalb der zwei Monate ab der Aufforderung ein?
+
+    @key 10007517/p68/abs3 -/
+def gutachtenFristgerecht68 (aufforderung einlangen : Datum) : Option Wertung :=
+  seit fassung68 aufforderung (rechtzeitigMitOderOhneVerschiebung (aufforderung.plusMonate 2) einlangen)
 
 /-- **§ 68 Abs 4:** Ist die Auszeichnung zu widerrufen? Bei vorschriftswidriger Führung trotz Abmahnung oder wenn die Voraussetzungen wegfallen.
 
@@ -308,8 +332,7 @@ theorem nur_kontakt :
     ausdruckZulaessig tag0 .natuerlicheOhneFirmenbuch { beispielAusdruck with nurKontaktangabe := true } = some .nein ∧
     ausdruckZulaessig tag0 .imFirmenbuch { beispielAusdruck with nurKontaktangabe := true } = some .nein ∧
     ausdruckZulaessig tag0 .imFirmenbuch beispielAusdruck = some .offen ∧
-    zusatzZulaessig tag0 { beispielAusdruck with nurKontaktangabe := true } = some .nein ∧
-    ecgPflichtenDaneben tag0 true = some true ∧ ecgPflichtenDaneben tag0 false = some false := by decide +kernel
+    zusatzZulaessig tag0 { beispielAusdruck with nurKontaktangabe := true } = some .nein := by decide +kernel
 
 theorem ausdruecke :
     kennzeichnet tag0 beispielAusdruck = some .ja ∧
@@ -326,8 +349,10 @@ theorem namensaenderung :
     namensaenderungAnzeigepflichtig tag0 .natuerlicheOhneFirmenbuch false = some true ∧
     namensaenderungAnzeigepflichtig tag0 .natuerlicheOhneFirmenbuch true = some false ∧
     namensaenderungAnzeigepflichtig tag0 .juristischeOhneFirmenbuch false = some false ∧
-    namensaenderungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .ja ∧
-    namensaenderungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some .nein := by decide +kernel
+    namensaenderungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ none = some .ja ∧
+    namensaenderungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none = some .nein ∧
+    namensaenderungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 3, 30⟩) = some .offen ∧
+    namensaenderungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ (some ⟨2026, 3, 31⟩) = some .nein := by decide +kernel
 
 def beispielAufschrift : Aufschrift :=
   { nameDesGewerbetreibenden := true, hinweisAufGegenstand := true, gutSichtbar := true, standortAngegeben := false, beugtIrrefuehrungVor := .ja }
@@ -346,15 +371,24 @@ theorem aufschrift :
 theorem wappen_ohne_auszeichnung :
     darfWappenFuehren tag0 .keine = some false ∧ darfWappenFuehren tag0 .nachDiesemGesetz = some true ∧
     darfWappenFuehren tag0 .vorGewO1973 = some true ∧ darfWappenFuehren ⟨1996, 6, 30⟩ .keine = none ∧
-    rechtBleibt tag0 .nachDiesemGesetz true false = some true ∧ rechtBleibt tag0 .nachDiesemGesetz false true = some true ∧
-    rechtBleibt tag0 .nachDiesemGesetz false false = some false ∧ rechtBleibt tag0 .keine true true = some false ∧
     darfVerliehenWerden tag0 ⟨true, .ja, .ja⟩ = some .ja ∧ darfVerliehenWerden tag0 ⟨false, .ja, .ja⟩ = some .nein ∧
     darfVerliehenWerden tag0 ⟨true, .nein, .ja⟩ = some .nein ∧ darfVerliehenWerden tag0 ⟨true, .ja, .offen⟩ = some .offen ∧
     zuWiderrufen tag0 .ja .nein = some .ja ∧ zuWiderrufen tag0 .nein .ja = some .ja ∧ zuWiderrufen tag0 .nein .nein = some .nein := by
   decide +kernel
 
+theorem recht_bleibt_beim_wechsel :
+    rechtBleibt tag0 .nachDiesemGesetz .rechtsform = some .unberuehrt ∧ rechtBleibt tag0 .vorGewO1973 .inhaber = some .unberuehrt ∧
+    rechtBleibt tag0 .nachDiesemGesetz .anderes = some .nichtGeregelt ∧ rechtBleibt tag0 .keine .inhaber = some .nichtVerliehen := by
+  decide +kernel
+
+/-- Aufforderung Mo, 2. März 2026: zwei Monate bis Sa, 2. Mai, also bis Mo, 4. Mai. -/
+theorem gutachten_zwei_monate :
+    gutachtenFristgerecht68 ⟨2026, 3, 2⟩ ⟨2026, 4, 30⟩ = some .ja ∧
+    gutachtenFristgerecht68 ⟨2026, 3, 2⟩ ⟨2026, 5, 6⟩ = some .nein ∧
+    gutachtenFristgerecht68 ⟨1996, 6, 30⟩ ⟨1996, 7, 1⟩ = none := by decide +kernel
+
 /-- Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und nicht davor. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen63 :
     (namensregel ⟨2015, 3, 27⟩ .imFirmenbuch).isSome = true ∧
     (namensregel ⟨2015, 3, 26⟩ .imFirmenbuch).isSome = false ∧
     (angaben ⟨2015, 3, 27⟩ .imFirmenbuch .website).isSome = true ∧
@@ -363,22 +397,22 @@ theorem fassungsgrenzen :
     (kennzeichnet ⟨2015, 3, 26⟩ beispielAusdruck).isSome = false ∧
     (ausdruckZulaessig ⟨2015, 3, 27⟩ .imFirmenbuch beispielAusdruck).isSome = true ∧
     (ausdruckZulaessig ⟨2015, 3, 26⟩ .imFirmenbuch beispielAusdruck).isSome = false ∧
-    (ecgPflichtenDaneben ⟨2015, 3, 27⟩ true).isSome = true ∧
-    (ecgPflichtenDaneben ⟨2015, 3, 26⟩ true).isSome = false ∧
     (zusatzZulaessig ⟨2007, 1, 1⟩ beispielAusdruck).isSome = true ∧
     (zusatzZulaessig ⟨2006, 12, 31⟩ beispielAusdruck).isSome = false ∧
     (namensaenderungAnzeigepflichtig ⟨2015, 3, 27⟩ .natuerlicheOhneFirmenbuch false).isSome = true ∧
     (namensaenderungAnzeigepflichtig ⟨2015, 3, 26⟩ .natuerlicheOhneFirmenbuch false).isSome = false ∧
-    (namensaenderungRechtzeitig ⟨2015, 3, 27⟩ ⟨2015, 3, 27⟩).isSome = true ∧
-    (namensaenderungRechtzeitig ⟨2015, 3, 26⟩ ⟨2015, 3, 26⟩).isSome = false ∧
+    (namensaenderungRechtzeitig ⟨2015, 3, 27⟩ ⟨2015, 3, 27⟩ none).isSome = true ∧
+    (namensaenderungRechtzeitig ⟨2015, 3, 26⟩ ⟨2015, 3, 26⟩ none).isSome = false ∧
     (bezeichnungErfuellt ⟨1994, 3, 19⟩ .betriebsstaette beispielAufschrift).isSome = true ∧
     (bezeichnungErfuellt ⟨1994, 3, 18⟩ .betriebsstaette beispielAufschrift).isSome = false ∧
     (darfVerliehenWerden ⟨1996, 7, 1⟩ ⟨true, .ja, .ja⟩).isSome = true ∧
     (darfVerliehenWerden ⟨1996, 6, 30⟩ ⟨true, .ja, .ja⟩).isSome = false ∧
     (darfWappenFuehren ⟨1996, 7, 1⟩ .keine).isSome = true ∧
     (darfWappenFuehren ⟨1996, 6, 30⟩ .keine).isSome = false ∧
-    (rechtBleibt ⟨1996, 7, 1⟩ .keine true true).isSome = true ∧
-    (rechtBleibt ⟨1996, 6, 30⟩ .keine true true).isSome = false ∧
+    (rechtBleibt ⟨1996, 7, 1⟩ .keine .inhaber).isSome = true ∧
+    (rechtBleibt ⟨1996, 6, 30⟩ .keine .inhaber).isSome = false ∧
+    (gutachtenFristgerecht68 ⟨1996, 7, 1⟩ ⟨1996, 7, 2⟩).isSome = true ∧
+    (gutachtenFristgerecht68 ⟨1996, 6, 30⟩ ⟨1996, 7, 2⟩).isSome = false ∧
     (zuWiderrufen ⟨1996, 7, 1⟩ .ja .ja).isSome = true ∧
     (zuWiderrufen ⟨1996, 6, 30⟩ .ja .ja).isSome = false := by decide +kernel
 

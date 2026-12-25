@@ -167,3 +167,43 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Kompilieren und Beweise; Mutation; Verordnungen; Volltexte der Entscheidungen; Materialien; die CLP-Einstufung zu § 50 Abs 4; die EuGH-Urteile selbst (nur wie vom VwGH wiedergegeben); Rechtsprechung zu §§ 66, 68, 69–71b über das Zitierte hinaus.
+
+## Erledigung
+
+Alle 23 Befunde am Normtext nachgeprüft; alle tragen. Nummern wie oben.
+
+1. `masse44` hat eine eigene Erklärung (`VerzichtMasse`); `befugt44`: Insolvenzverwalter ja, Schuldner offen, Dritter nein (`verzicht_der_masse_nur_verwalter`). Die übrigen Stellen (`befugt43`, `verzicht43`) lesen `wer`; `zwang45` kennt keinen Verzicht.
+2. `anzeigeRechtzeitig`: Veranstaltungen vor dem 30. Oktober 2026 nach sechs Wochen (`anzeige_alte_veranstaltung`).
+3. Alle Funktionen zu § 57 Abs 5 bis 7a nehmen die `Veranstaltung`; im Privathaushalt `nichtAnwendbar`.
+4. `rechtBleibt` fragt die Art der Änderung; Rechtsform- und Inhaberwechsel lassen das Recht unberührt.
+5. Brot: Antwort und Satz neu (Anmeldung genügt nicht, Bewilligung nur für kleine Betriebe mit eigenen Erzeugnissen).
+6. Spannung (Unionsrecht) und eigener Ausgang `unionsrecht`; Hinweis bei G74/01. C-322/01 selbst gelesen; C-497/03 bei CELLAR nicht abrufbar (HTTP 404), dafür die Wiedergabe in VwGH 2001/04/0213 X02. Nahrungsergänzungsmittel stehen nicht mehr in § 50 Abs 2 und waren schon vorher nicht verboten.
+7. Spannung (Novelle), `ausschlussBuchfuehrung` rechnet beide Lesarten, Fehlerseite.
+8. Gemeinsame Funktion `mitPostaufgabe` für § 43 Abs 3 und § 63 Abs 4.
+9. `darfArbeitAusfuehren` rechnet Abs 2 ein; ohne Verordnung `nichtBezeichnet`.
+10. Ergebnistyp `Verbotsstand` für `darfMaschine` und `verordnungZulaessig`.
+11. `Ort46.selbstbedienungsautomat`: keine Anzeige nach § 46.
+12. Nicht an Privatpersonen: `offen`, begründet in Kopf und Docstring.
+13. `darfDennochStattfinden` gibt bei verbotener Ware `verbotenNachAbs4` (`verbotene_darf_nie`).
+14. Gerechnet: `ausstehendeAnzeigen47` (auch Ausscheiden; `befreiung47` endet damit), Identitätsnachweis und Daten in `anspruchAufLegitimation`, `gutachtenFristgerecht68`.
+15. Gestrichen: `zeichenErforderlich`, `lehrlingAusbildungSteht`, `ecgPflichtenDaneben`, `legitimationMitzufuehren`, `legitimation53`, `p57Anwendbar`, `daten` (jeweils `@nicht-modelliert` mit Grund); `p69/abs1/satz6` ebenso.
+16. Freiheitsstrafe in Monaten und Tagen (`ueberDreiMonate`).
+17. Grenztests ergänzt.
+18. VwGH 2011/04/0049 zu § 53a zitiert.
+19. ‚Nur‘ gestrichen; Satz jetzt `befreiung_mit_eignung`.
+20. Werbefahrt: nur Waren; Rücktritt nach § 3 KSchG oder § 11 FAGG, mit Beweis. Die Vertreterfrage nennt Vitaminpillen (eine Ware) und bleibt.
+21. `Ausnahmen3.seit`, `wohnsitzGenuegt`, `fortbetriebsrecht` (neu `kind43`, Ende mit 24) benutzt; der Typ heißt `Befreiung47`, weil er anders als `Geschaeftsfuehrer39.Befreiung` ein ‚befreit, wenn‘ abbildet. Kopf von `Fortbetrieb41` nachgezogen.
+22. Die Köpfe nennen die Funktionen ohne Datum; `ruecktritt54alt` beginnt am 19. März 1994 (`NOR12082309`).
+23. Tippfehler, Modultabelle, Zustelltag (`offen`), Rechtsprechung in `Schutz69`, `Stand43.beendet`.
+
+Außerdem: die Sätze `fassungsgrenzen` tragen jetzt die Paragraphennummer, `anzeige_vier_wochen` heißt `werbeveranstaltung_vier_wochen`, `anzeige_wochenende` heißt `anzeige_betriebsstaette_wochenende`.
+
+Dazu kam beim Nachprüfen: § 57 Abs 6 spricht von ‚die Veranstaltung‘; in Betriebsstätte oder Wohnung des Gewerbetreibenden geben `zusendungVollstaendig` und (bei Verstoß) `mussUntersagen` jetzt `offen`.
+
+Mutation der geänderten und neuen Definitionen (`tools/mutiere.py`, `-j 1`): 354 Mutanten, 293 gültig, 269 getötet, 24 überlebt. Nach zusätzlichen Grenztests bleiben 17, alle gleichwertig: 7 Fassungskonstanten
+mit demselben Datum, 5 vertauschte Glieder einer kommutativen Verknüpfung, 2 `argKalender` bei zurückberechneten Fristen, 3 Zweige, die bei keiner Eingabe verschieden ausgehen.
+
+Kein Gate und kein Vollbau; gebaut mit `--wfail` sind die geänderten Module und ihre Aufrufer. Der Linkcheck der Webseite ist nicht gelaufen.
+
+Offen: C-497/03 im Volltext; Versand rezeptfreier Arzneimittel aus Drittstaaten; die Volltexte der VwGH-Rechtssätze zu § 69.
+

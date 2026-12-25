@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
 # Gewerbeordnung: Tätigkeiten außerhalb der Betriebsstätte, Versandhandel, Automaten und ausländische Anbieter (§§ 50 bis 52 und 62 Abs 8 GewO 1994)
@@ -67,8 +68,12 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 50‘ 19,
 
 * **VwGH Ra 2016/04/0128** (Rechtssatz, 21. Dezember 2016, § 50 Abs 1 Z 11):
   Nur Gastgewerbetreibende, nur vorübergehend: ECLI:AT:VWGH:2016:RA2016040128.L01 »bezieht sich ausschließlich auf Gastgewerbetreibende«.
+* **VwGH 2001/04/0213** (Rechtssätze, 14. September 2005, § 50 Abs 2; unter Berufung auf EuGH C-322/01 und C-497/03):
+  Rezeptfreie Arzneimittel: ECLI:AT:VWGH:2005:2001040213.X01 »Artikel 30 EG dagegen nicht geltend gemacht werden kann, um ein absolutes Verbot des Versandhandels mit Arzneimitteln, die in dem betreffenden Mitgliedsstaat nicht verschreibungspflichtig sind, zu rechtfertigen«.
+  Nahrungsergänzungsmittel: ECLI:AT:VWGH:2005:2001040213.X02 »dass die Republik Österreich dadurch gegen ihre Verpflichtung aus Artikel 28 EG verstoßen hat, dass sie im § 50 Abs. 2 der GewO (1994) ein Versandhandelsverbot für Nahrungsergänzungsmittel normiert hat«.
 * **VfGH G74/01** (21. Juni 2001, Versandhandelsverbot für Verzehrprodukte in einer Vorfassung des § 50 Abs 2):
   Verfassungsrechtlich nicht beanstandet: ECLI:AT:VFGH:2001:G74.2001 »Abweisung des Antrags auf Aufhebung des Wortes "Verzehrprodukten," in §50 Abs2 GewO 1994 idF BGBl. I 63/1997«.
+  Unionsrechtlich hat der EuGH später (2004, C-497/03) zum Verbot für Nahrungsergänzungsmittel anders entschieden; sie stehen heute nicht mehr in § 50 Abs 2.
 * **VwGH Ra 2026/04/0008** (Rechtssatz, 15. April 2026, § 52 Abs 2):
   Ein Betriebsraum ist keine weitere Betriebsstätte: ECLI:AT:VWGH:2026:RA2026040008.L09 »kann nicht mit dem Begriff einer "weiteren Betriebsstätte" im Sinne des § 46 GewO 1994 gleichgesetzt werden«.
   Daran ändert auch die Anzeige als Betriebsstätte nichts: ECLI:AT:VWGH:2026:RA2026040008.L11 »nichts an der von § 52 Abs. 2 GewO 1994 fokussierten Gefahrengeneigtheit«.
@@ -80,6 +85,16 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 50‘ 19,
   Das Erfordernis muss bei jeder erfassten Haltestelle erfüllt sein: ECLI:AT:VFGH:2011:V34.2011 »Für die Gesetzwidrigkeit der Verordnungsstelle genügt es bereits«.
 
 ## Spannungen
+
+### Das Versandverbot für Arzneimittel unterscheidet nicht nach Rezeptpflicht und Herkunft
+**Art:** Unionsrecht
+
+**Wortlaut:** § 50 Abs 2 (`NOR40140944`): „Der Versandhandel mit Giften, Arzneimitteln, Heilbehelfen (ausgenommen Kontaktlinsen), Waffen und Munition sowie pyrotechnischen Artikeln an Letztverbraucher ist unzulässig.“
+
+**Rechtsprechung:** EuGH, 11. Dezember 2003, C-322/01 (CELEX 62001CJ0322), Tenor 1 b: Ein absolutes Verbot des Versandhandels mit nicht verschreibungspflichtigen Arzneimitteln ist nicht nach Art 30 EG (heute Art 36 AEUV) zu rechtfertigen.
+Der VwGH wendet das auf § 50 Abs 2 an: ECLI:AT:VWGH:2005:2001040213.X01 »Artikel 30 EG dagegen nicht geltend gemacht werden kann, um ein absolutes Verbot des Versandhandels mit Arzneimitteln, die in dem betreffenden Mitgliedsstaat nicht verschreibungspflichtig sind, zu rechtfertigen«.
+
+**Modell:** `versand50` gibt für rezeptfreie Arzneimittel aus einem anderen EU- oder EWR-Staat `unionsrecht` (ob die Abgabe zulässig ist, richtet sich nach § 59 Abs 9 AMG, `AMG.Abgabe`), aus sonstigen Staaten `offen`, im reinen Inlandsfall bleibt es beim Wortlaut.
 
 ### Ein Verweis auf einen aufgehobenen Paragraphen
 **Art:** Novelle
@@ -98,7 +113,7 @@ seither ist § 46 Abs 3 die Liste der Ausnahmen von der Anzeige, und die angezei
 
 ## Befunde
 
-* **Versandhandel mit Arzneimitteln, Waffen und Feuerwerk ist Gewerbetreibenden verboten (`versand_verboten`).** Kontaktlinsen sind ausgenommen; aus Automaten dürfen sie nach § 52 Abs 2 trotzdem nicht verkauft werden
+* **Versandhandel mit Arzneimitteln, Waffen und Feuerwerk an Endkunden ist Gewerbetreibenden verboten (`versand_verboten`).** Bei rezeptfreien Arzneimitteln aus dem EU-Ausland geht das Unionsrecht vor (`versand_aus_dem_ausland`). Kontaktlinsen sind ausgenommen; aus Automaten dürfen sie nach § 52 Abs 2 trotzdem nicht verkauft werden
   (`linsen_im_automaten`).
 * **Alkohol aus dem Automaten vor dem Geschäft ist verboten, im Betriebsraum nicht nach dieser Regel (`alkoholautomat`).**
 * **Die Gemeinde kann nur bestimmte Orte sperren (`gemeinde_nur_genannte_orte`).** Bei Haltestellen nur an ihnen, nicht im Umkreis.
@@ -107,7 +122,9 @@ seither ist § 46 Abs 3 die Liste der Ausnahmen von der Anzeige, und die angezei
 ## Annahmen
 
 * Für EU-, EWR- und Schweizer Anbieter gelten die §§ 373a ff (Paket 10); das Modell gibt für sie keine Antwort nach § 51.
+* `einvernehmen50` und die Waren- und Ortsangaben ohne Datum rechnen die Regel der gelesenen Fassung.
 * Ob Voraussetzungen wie ‚im Rahmen der Marktbestimmungen‘ erfüllt sind, ist Eingabe.
+* Das EuGH-Urteil betraf den Versand durch eine Apotheke aus einem anderen Mitgliedstaat. Für die Schweiz und andere Staaten außerhalb von EU und EWR gibt das Modell `offen`.
 
 ## Nicht modelliert
 
@@ -118,15 +135,13 @@ seither ist § 46 Abs 3 die Liste der Ausnahmen von der Anzeige, und die angezei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 50 bis 52, § 62 Abs 8 GewO | `versand_verboten`, `alkoholautomat`, `linsen_im_automaten`
+-- Modultabelle: §§ 50 bis 52, § 62 Abs 8 GewO | `versand_verboten`, `versand_aus_dem_ausland`, `alkoholautomat`, `linsen_im_automaten`
 
 namespace AustrianLawLean.GewO.AusserHaus50
 
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- Die Antwort einer Regel, die erst seit `beginn` gelesen ist: vorher keine Antwort. -/
-def seit {α : Type} (beginn tag : Datum) (x : α) : Option α := if Datum.le beginn tag then some x else none
 
 def fassung50 : Datum := ⟨2012, 9, 14⟩
 def fassung51 : Datum := ⟨2012, 9, 14⟩
@@ -208,10 +223,17 @@ def erlaubt50 (tag : Datum) (imRahmenDesGewerbes andereGesetzlicheRegel : Bool) 
 
 /-! ## § 50 Abs 2 bis 4: Versandhandel -/
 
+/-- Woher die Sendung kommt. -/
+inductive Sendung where
+  | inland
+  | ausAnderemEuEwrStaat
+  | sonstGrenzueberschreitend
+  deriving DecidableEq, Repr
+
 /-- Die Waren des § 50 Abs 2; bei Giften die Einstufung nach dem ChemG 1996 als sehr giftig oder giftig (Abs 4). -/
 inductive Versandware where
   | gift (sehrGiftigOderGiftig : Wertung)
-  | arzneimittel
+  | arzneimittel (rezeptpflichtig : Bool) (sendung : Sendung)
   | heilbehelf (kontaktlinsen : Bool)
   | waffenOderMunition
   | pyrotechnik
@@ -231,6 +253,8 @@ inductive Versandverbot where
   | unzulaessig
   /-- § 50 Abs 2 und 3 verbieten das nicht. -/
   | nichtVerboten
+  /-- Der Wortlaut verbietet es, das Unionsrecht lässt ein absolutes Verbot nicht zu (EuGH C-322/01). -/
+  | unionsrecht
   | offen
   deriving DecidableEq, Repr
 
@@ -248,7 +272,10 @@ def versand50 (tag : Datum) (w : Versandware) (art : Absatzart) (anLetztverbrauc
     if art = .anders ∨ anLetztverbraucher = false then .nichtVerboten
     else match w with
     | .gift g => ausWv g
-    | .arzneimittel => .unzulaessig
+    | .arzneimittel rp s => if rp then .unzulaessig else match s with
+      | .inland => .unzulaessig
+      | .ausAnderemEuEwrStaat => .unionsrecht
+      | .sonstGrenzueberschreitend => .offen
     | .heilbehelf k => if k then .nichtVerboten else .unzulaessig
     | .waffenOderMunition => .unzulaessig
     | .pyrotechnik => .unzulaessig
@@ -508,20 +535,27 @@ def bestellungenAusland (tag : Datum) (staatsvertragSiehtAnderesVor : Wertung) (
 def tag0 : Datum := ⟨2026, 3, 1⟩
 
 theorem versand_verboten :
-    versand50 tag0 .arzneimittel .versandhandel true = some .unzulaessig ∧
-    versand50 tag0 .arzneimittel .inDerArtDesVersandhandels true = some .unzulaessig ∧
+    versand50 tag0 (.arzneimittel false .inland) .versandhandel true = some .unzulaessig ∧
+    versand50 tag0 (.arzneimittel false .inland) .inDerArtDesVersandhandels true = some .unzulaessig ∧
     versand50 tag0 .waffenOderMunition .versandhandel true = some .unzulaessig ∧
     versand50 tag0 .pyrotechnik .versandhandel true = some .unzulaessig ∧
     versand50 tag0 (.heilbehelf false) .versandhandel true = some .unzulaessig ∧
     versand50 tag0 (.heilbehelf true) .versandhandel true = some .nichtVerboten ∧
-    versand50 tag0 .arzneimittel .versandhandel false = some .nichtVerboten ∧
-    versand50 tag0 .arzneimittel .anders true = some .nichtVerboten ∧
+    versand50 tag0 (.arzneimittel true .inland) .versandhandel false = some .nichtVerboten ∧
+    versand50 tag0 (.arzneimittel true .inland) .anders true = some .nichtVerboten ∧
     versand50 tag0 (.gift .ja) .versandhandel true = some .unzulaessig ∧
     versand50 tag0 (.gift .nein) .versandhandel true = some .nichtVerboten ∧
     versand50 tag0 (.gift .offen) .versandhandel true = some .offen ∧
     versand50 tag0 (.andere .ja) .versandhandel true = some .unzulaessig ∧
     versand50 tag0 (.andere .offen) .versandhandel true = some .offen ∧
-    versand50 ⟨2012, 9, 13⟩ .arzneimittel .versandhandel true = none := by decide +kernel
+    versand50 ⟨2012, 9, 13⟩ (.arzneimittel true .inland) .versandhandel true = none := by decide +kernel
+
+/-- Rezeptfreie Arzneimittel aus dem Ausland; rezeptpflichtige bleiben verboten. -/
+theorem versand_aus_dem_ausland :
+    versand50 tag0 (.arzneimittel false .ausAnderemEuEwrStaat) .versandhandel true = some .unionsrecht ∧
+    versand50 tag0 (.arzneimittel false .sonstGrenzueberschreitend) .versandhandel true = some .offen ∧
+    versand50 tag0 (.arzneimittel true .ausAnderemEuEwrStaat) .versandhandel true = some .unzulaessig ∧
+    versand50 tag0 (.arzneimittel true .sonstGrenzueberschreitend) .versandhandel true = some .unzulaessig := by decide +kernel
 
 theorem einvernehmen_je_grund :
     einvernehmen50 .oeffentlicheSicherheit = .inneres ∧ einvernehmen50 .volksgesundheit = .gesundheitSportKonsumentenschutz ∧
@@ -642,11 +676,11 @@ theorem auslaendische_bestellungen :
     bestellungenAusland tag0 .offen false = some ⟨.offen, .offen⟩ ∧ bestellungenAusland ⟨2024, 12, 31⟩ .nein false = none := by decide +kernel
 
 /-- Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und nicht davor. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen50 :
     (erlaubt50 ⟨2012, 9, 14⟩ true false .einkaufen).isSome = true ∧
     (erlaubt50 ⟨2012, 9, 13⟩ true false .einkaufen).isSome = false ∧
-    (versand50 ⟨2012, 9, 14⟩ .arzneimittel .versandhandel true).isSome = true ∧
-    (versand50 ⟨2012, 9, 13⟩ .arzneimittel .versandhandel true).isSome = false ∧
+    (versand50 ⟨2012, 9, 14⟩ .waffenOderMunition .versandhandel true).isSome = true ∧
+    (versand50 ⟨2012, 9, 13⟩ .waffenOderMunition .versandhandel true).isSome = false ∧
     (automatAnzeigePflichtig ⟨2017, 7, 18⟩ .standort).isSome = true ∧
     (automatAnzeigePflichtig ⟨2017, 7, 17⟩ .standort).isSome = false ∧
     (zapfstelleIstBetriebsstaette ⟨2017, 7, 18⟩ false).isSome = true ∧

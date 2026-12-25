@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Geschaeftsfuehrer39
+import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
 # Gewerbeordnung: Weitere Betriebsstätten, Verlegung und Filialgeschäftsführer (§§ 46 bis 48 GewO 1994)
@@ -36,6 +38,9 @@ Zitate:
 * **§ 48 GewO** (`NOR40032583`):
   * § 48: „Das Recht zur Ausübung eines der im § 94 Z 18, 55, 65 und 80 genannten Gewerbe in einer weiteren Betriebsstätte erlischt mit dem Einlangen der Anzeige des Gewerbeinhabers über die Einstellung der Gewerbeausübung in der weiteren Betriebsstätte bei der Behörde.“
 
+* **§ 52 GewO** (`NOR40194275`):
+  * § 52 Abs 1 Satz 1: „Die Ausübung gewerblicher Tätigkeiten mittels Automaten, die für die Selbstbedienung durch Kunden bestimmt sind, unterliegt nicht dem § 46 Abs. 1 bis 3, jedoch haben die Gewerbetreibenden die Aufstellung derartiger Automaten außerhalb des Standortes und außerhalb einer gemäß § 46 Abs. 3 geführten Betriebsstätte der Bezirksverwaltungsbehörde vorher anzuzeigen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -59,33 +64,32 @@ RIS-Abfrage vom 25. Dezember 2026 nach den Normen ‚GewO 1994 § 46‘ (28 Tref
 * **Bei vier Gewerben endet das Recht mit dem Einlangen der Einstellungsanzeige (`erloschen_ab_einlangen`):** Pyrotechnik, Rauchfangkehrer, Sprengungen und Waffen. Wer die Anzeige vor dem
   Ende schickt, verliert das Recht schon mit dem Einlangen.
 * **Die Ziffern des § 48 stehen alle noch in § 94 (`ziffern_p48_in_p94`).**
-* **Nur wer einen geeigneten Filialgeschäftsführer angezeigt hat, ist befreit (`befreiung_nur_mit_eignung`).**
+* **Wer einen geeigneten Filialgeschäftsführer angezeigt hat, ist im Rahmen des § 370 befreit (`befreiung_mit_eignung`).** Scheidet die Person aus, endet diese Befreiung.
+* **Für Selbstbedienungsautomaten braucht es keine Anzeige nach § 46 (`automat_keine_anzeige`).** Eine eigene Anzeige kann § 52 verlangen (`GewO.AusserHaus50.automatAnzeigePflichtig`).
 
 ## Annahmen
 
 * Ob eine Einrichtung eine weitere Betriebsstätte ist, ist Eingabe (vorausgesetzt).
-* Die Ausnahme vom Inlandswohnsitz (§ 39 Abs 2a zweiter Satz) ist Eingabe; sie rechnet das Modul zum Geschäftsführer.
+* Die Ausnahme vom Inlandswohnsitz (§ 39 Abs 2a zweiter Satz, sinngemäß) rechnet `GewO.Geschaeftsfuehrer39.wohnsitzGenuegt`.
+* `verstaendigen` hat kein Datum und rechnet die Regel der gelesenen Fassung.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10007517/p47/abs1: Begriff und Befugnis (‚kann‘): keine Pflicht zur Bestellung; die Rechtsfolge steht in Abs 4.
-* @nicht-modelliert 10007517/p47/abs3/satz1: Pflicht ohne Frist; ihre Wirkung für die Verantwortung steht in Abs 4.
 * @nicht-modelliert 10007517/p47/abs3/satz2: Verständigungspflicht der Behörde ohne Frist.
 * Bei den Gewerben des § 95 ist die Bestellung eines Filialgeschäftsführers genehmigungspflichtig (§ 95 Abs 2; Paket 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 46 bis 48 GewO | `anzeige_am_tag`, `abholstation_keine_anzeige`, `erloschen_ab_einlangen`
+-- Modultabelle: §§ 46 bis 48 GewO | `anzeige_am_tag`, `abholstation_keine_anzeige`, `automat_keine_anzeige`, `erloschen_ab_einlangen`, `befreiung_mit_eignung`
 
 namespace AustrianLawLean.GewO.Betriebsstaetten46
 
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
-
-/-- Die Antwort einer Regel, die erst seit `beginn` gelesen ist: vorher keine Antwort. -/
-def seit {α : Type} (beginn tag : Datum) (x : α) : Option α := if Datum.le beginn tag then some x else none
 
 def fassung46 : Datum := ⟨2008, 2, 27⟩
 def fassung47 : Datum := ⟨2008, 2, 27⟩
@@ -173,11 +177,13 @@ inductive Ort46 where
   /-- Messe oder messeähnliche Veranstaltung; `imRahmen`: im Rahmen ihrer Bestimmungen. -/
   | messe (imRahmen : Wertung)
   | raum (n : Nutzung)
+  /-- Automat, der für die Selbstbedienung durch Kunden bestimmt ist (§ 52 Abs 1 Satz 1). -/
+  | selbstbedienungsautomat
   | sonstiger
   deriving Repr
 
 /-- **§ 46 Abs 3:** Ist die Ausübung an diesem Ort anzuzeigen (`ja`) oder ausgenommen (`nein`)? Lagerung und Ausfolgung zusammen sind nach dem
-    Wortlaut („nur … oder … nur“) offen.
+    Wortlaut („nur … oder … nur“) offen. Selbstbedienungsautomaten unterliegen nach § 52 Abs 1 Satz 1 nicht dem § 46 Abs 1 bis 3.
 
     @key 10007517/p46/abs3/satz1
     @key 10007517/p46/abs3/z1
@@ -189,6 +195,7 @@ def anzeigepflichtig (tag : Datum) (o : Ort46) : Option Wertung :=
     | .raum .nurAusfolgung => .nein
     | .raum .aufbewahrungUndAusfolgung => .offen
     | .raum .auchAnderes => .ja
+    | .selbstbedienungsautomat => .nein
     | .sonstiger => .ja)
 
 /-! ## § 46 Abs 4: Verständigung -/
@@ -221,9 +228,10 @@ structure Filialleiter where
   betaetigungMoeglich : Wertung
   /-- Selbstverantwortliche Anordnungsbefugnis. -/
   anordnungsbefugnis : Wertung
-  wohnsitzImInland : Bool
-  /-- § 39 Abs 2a zweiter Satz (sinngemäß): Die Ausnahme vom Inlandswohnsitz greift. -/
-  wohnsitzAusnahme : Wertung
+  /-- Staatsverträge (Übereinkommen), Staatsangehörigkeit und Wohnsitz nach § 39 Abs 2a zweiter Satz. -/
+  uebereinkommen : Bool
+  buergerschaft : Geschaeftsfuehrer39.Buergerschaft
+  wohnsitz : Geschaeftsfuehrer39.Wohnsitz
   /-- Der Befugnis und der Bestellung nachweislich zugestimmt. -/
   nachweislichZugestimmt : Bool
   deriving Repr
@@ -240,10 +248,10 @@ def entspricht47 (tag : Datum) (p : Filialleiter) : Option Wertung :=
       Wertung.und p.persoenlicheVoraussetzungen
         (Wertung.und p.betaetigungMoeglich
           (Wertung.und p.anordnungsbefugnis
-            (Wertung.oder (Wertung.ofBool p.wohnsitzImInland) p.wohnsitzAusnahme))))
+            (Wertung.ofBool (Geschaeftsfuehrer39.wohnsitzGenuegt p.uebereinkommen p.buergerschaft p.wohnsitz)))))
 
 /-- Die Folge für die Verantwortung des Gewerbetreibenden. -/
-inductive Befreiung where
+inductive Befreiung47 where
   /-- Befreit im Rahmen des § 370. -/
   | befreitImRahmenDes370
   /-- § 47 Abs 4 befreit nicht. -/
@@ -251,12 +259,26 @@ inductive Befreiung where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 47 Abs 4:** Befreit nur, wenn die Bestellung eines dem Abs 2 entsprechenden Filialgeschäftsführers angezeigt ist.
+/-- Ein Vorgang, den der Gewerbetreibende anzuzeigen hat. -/
+inductive Ereignis47 where
+  | bestellung
+  | ausscheiden
+  deriving DecidableEq, Repr
+
+/-- **§ 47 Abs 3 Satz 1:** Welche Anzeigen stehen aus? Bestellung und Ausscheiden sind anzuzeigen; eine Frist nennt der Satz nicht.
+
+    @key 10007517/p47/abs3/satz1 -/
+def ausstehendeAnzeigen47 (tag : Datum) (bestellt bestellungAngezeigt ausgeschieden ausscheidenAngezeigt : Bool) : Option (List Ereignis47) :=
+  seit fassung47 tag (
+    (if bestellt && !bestellungAngezeigt then [.bestellung] else []) ++ (if ausgeschieden && !ausscheidenAngezeigt then [.ausscheiden] else []))
+
+/-- **§ 47 Abs 4:** Befreit, wenn die Bestellung eines dem Abs 2 entsprechenden Filialgeschäftsführers angezeigt ist, für die Betriebsstätte, für die
+    er bestellt ist; nach seinem Ausscheiden nicht mehr.
 
     @key 10007517/p47/abs4 -/
-def befreiung47 (tag : Datum) (angezeigt : Bool) (p : Filialleiter) : Option Befreiung :=
+def befreiung47 (tag : Datum) (angezeigt ausgeschieden : Bool) (p : Filialleiter) : Option Befreiung47 :=
   (entspricht47 tag p).map fun w =>
-    if angezeigt = false then .nichtNachAbs4
+    if angezeigt = false ∨ ausgeschieden = true then .nichtNachAbs4
     else match w with | .ja => .befreitImRahmenDes370 | .nein => .nichtNachAbs4 | .offen => .offen
 
 /-! ## § 48: Vier Gewerbe -/
@@ -303,7 +325,7 @@ theorem anzeige_am_tag :
     anzeigeRechtzeitig ⟨2008, 2, 26⟩ .beginnWeitere beispielTage ⟨2008, 2, 26⟩ = none := by decide +kernel
 
 /-- Aufnahme am Samstag, 3. Oktober 2026: Am Montag, 5. Oktober, ist offen, am Dienstag verspätet. -/
-theorem anzeige_wochenende :
+theorem anzeige_betriebsstaette_wochenende :
     let t : Tage := { aufnahme := ⟨2026, 10, 3⟩, einstellung := ⟨2026, 10, 30⟩ }
     anzeigeRechtzeitig ⟨2026, 10, 1⟩ .beginnWeitere t ⟨2026, 10, 3⟩ = some .ja ∧
     anzeigeRechtzeitig ⟨2026, 10, 1⟩ .beginnWeitere t ⟨2026, 10, 5⟩ = some .offen ∧
@@ -329,6 +351,8 @@ theorem abholstation_keine_anzeige :
     anzeigepflichtig ⟨2026, 1, 1⟩ .sonstiger = some .ja ∧
     anzeigepflichtig ⟨2008, 2, 26⟩ .sonstiger = none := by decide +kernel
 
+theorem automat_keine_anzeige : anzeigepflichtig ⟨2026, 1, 1⟩ .selbstbedienungsautomat = some .nein := by decide +kernel
+
 theorem verstaendigung_je_fall :
     verstaendigen .beginnWeitere = [.standortDerGewerbeberechtigung] ∧
     verstaendigen .einstellungWeitere = [.standortDerGewerbeberechtigung] ∧
@@ -336,8 +360,8 @@ theorem verstaendigung_je_fall :
     verstaendigen .verlegungWeitere = [.letzterStandortDerWeiterenBetriebsstaette, .standortDerGewerbeberechtigung] := by decide
 
 def beispielLeiter : Filialleiter :=
-  { persoenlicheVoraussetzungen := .ja, betaetigungMoeglich := .ja, anordnungsbefugnis := .ja, wohnsitzImInland := true,
-    wohnsitzAusnahme := .nein, nachweislichZugestimmt := true }
+  { persoenlicheVoraussetzungen := .ja, betaetigungMoeglich := .ja, anordnungsbefugnis := .ja, uebereinkommen := false,
+    buergerschaft := .drittstaat false, wohnsitz := .inland, nachweislichZugestimmt := true }
 
 theorem eignung_alle_merkmale :
     entspricht47 ⟨2026, 1, 1⟩ beispielLeiter = some .ja ∧
@@ -345,15 +369,25 @@ theorem eignung_alle_merkmale :
     entspricht47 ⟨2026, 1, 1⟩ { beispielLeiter with betaetigungMoeglich := .offen } = some .offen ∧
     entspricht47 ⟨2026, 1, 1⟩ { beispielLeiter with anordnungsbefugnis := .nein } = some .nein ∧
     entspricht47 ⟨2026, 1, 1⟩ { beispielLeiter with nachweislichZugestimmt := false } = some .nein ∧
-    entspricht47 ⟨2026, 1, 1⟩ { beispielLeiter with wohnsitzImInland := false } = some .nein ∧
-    entspricht47 ⟨2026, 1, 1⟩ { beispielLeiter with wohnsitzImInland := false, wohnsitzAusnahme := .ja } = some .ja ∧
+    entspricht47 ⟨2026, 1, 1⟩ { beispielLeiter with wohnsitz := .ewr } = some .nein ∧
+    entspricht47 ⟨2026, 1, 1⟩ { beispielLeiter with wohnsitz := .ewr, buergerschaft := .ewr } = some .ja ∧
+    entspricht47 ⟨2026, 1, 1⟩ { beispielLeiter with wohnsitz := .anderswo, uebereinkommen := true } = some .ja ∧
     entspricht47 ⟨2008, 2, 26⟩ beispielLeiter = none := by decide +kernel
 
-theorem befreiung_nur_mit_eignung :
-    befreiung47 ⟨2026, 1, 1⟩ true beispielLeiter = some .befreitImRahmenDes370 ∧
-    befreiung47 ⟨2026, 1, 1⟩ false beispielLeiter = some .nichtNachAbs4 ∧
-    befreiung47 ⟨2026, 1, 1⟩ true { beispielLeiter with persoenlicheVoraussetzungen := .nein } = some .nichtNachAbs4 ∧
-    befreiung47 ⟨2026, 1, 1⟩ true { beispielLeiter with persoenlicheVoraussetzungen := .offen } = some .offen := by decide +kernel
+theorem befreiung_mit_eignung :
+    befreiung47 ⟨2026, 1, 1⟩ true false beispielLeiter = some .befreitImRahmenDes370 ∧
+    befreiung47 ⟨2026, 1, 1⟩ false false beispielLeiter = some .nichtNachAbs4 ∧
+    befreiung47 ⟨2026, 1, 1⟩ true true beispielLeiter = some .nichtNachAbs4 ∧
+    befreiung47 ⟨2026, 1, 1⟩ true false { beispielLeiter with persoenlicheVoraussetzungen := .nein } = some .nichtNachAbs4 ∧
+    befreiung47 ⟨2026, 1, 1⟩ true false { beispielLeiter with persoenlicheVoraussetzungen := .offen } = some .offen := by decide +kernel
+
+theorem anzeigen_ausstehend :
+    ausstehendeAnzeigen47 ⟨2026, 1, 1⟩ true false false false = some [.bestellung] ∧
+    ausstehendeAnzeigen47 ⟨2026, 1, 1⟩ true true true false = some [.ausscheiden] ∧
+    ausstehendeAnzeigen47 ⟨2026, 1, 1⟩ true false true false = some [.bestellung, .ausscheiden] ∧
+    ausstehendeAnzeigen47 ⟨2026, 1, 1⟩ true true true true = some [] ∧
+    ausstehendeAnzeigen47 ⟨2026, 1, 1⟩ false false false false = some [] ∧
+    ausstehendeAnzeigen47 ⟨2008, 2, 26⟩ true false false false = none := by decide +kernel
 
 theorem erloschen_ab_einlangen :
     recht48 ⟨2026, 3, 2⟩ 80 (some ⟨2026, 3, 2⟩) = some .erloschen ∧
@@ -367,7 +401,7 @@ theorem erloschen_ab_einlangen :
 theorem ziffern_p48_in_p94 : ziffern48.all (fun z => AustrianLawLean.GewO.Gewerbe.reglementiertZiffern.contains z) = true := by decide
 
 /-- Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und nicht davor. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen46 :
     (berechtigt46 ⟨2008, 2, 27⟩ true false).isSome = true ∧
     (berechtigt46 ⟨2008, 2, 26⟩ true false).isSome = false ∧
     (anzeigeRechtzeitig ⟨2008, 2, 27⟩ .beginnWeitere beispielTage beispielTage.aufnahme).isSome = true ∧
@@ -378,8 +412,8 @@ theorem fassungsgrenzen :
     (berechtigt46 ⟨2008, 2, 26⟩ false true).isSome = false ∧
     (entspricht47 ⟨2008, 2, 27⟩ beispielLeiter).isSome = true ∧
     (entspricht47 ⟨2008, 2, 26⟩ beispielLeiter).isSome = false ∧
-    (befreiung47 ⟨2008, 2, 27⟩ true beispielLeiter).isSome = true ∧
-    (befreiung47 ⟨2008, 2, 26⟩ true beispielLeiter).isSome = false ∧
+    (befreiung47 ⟨2008, 2, 27⟩ true false beispielLeiter).isSome = true ∧
+    (befreiung47 ⟨2008, 2, 26⟩ true false beispielLeiter).isSome = false ∧
     (recht48 ⟨2002, 8, 1⟩ 18 none).isSome = true ∧
     (recht48 ⟨2002, 7, 31⟩ 18 none).isSome = false := by decide +kernel
 
