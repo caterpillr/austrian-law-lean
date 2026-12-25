@@ -422,7 +422,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+        "AustrianLawLean/RAO/Verschwiegenheit.lean",
+        "AustrianLawLean/StPO/RollenAussageverweigerung.lean"
       ],
       "notiz": "Entschlagungsrecht der Berufsgeheimnisträger im Strafverfahren"
     },
@@ -676,7 +677,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GSchG/Berufung.lean"
+        "AustrianLawLean/GSchG/Berufung.lean",
+        "AustrianLawLean/StPO/RollenAussageverweigerung.lean"
       ],
       "notiz": "nur Abs 1 Z 1 bis 3 zitiert"
     },

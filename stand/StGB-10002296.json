@@ -346,7 +346,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Faelle/Prothese.lean"
+        "AustrianLawLean/Faelle/Prothese.lean",
+        "AustrianLawLean/StGB/ZusammentreffenVorhaft.lean"
       ]
     },
     {
@@ -375,7 +376,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
-        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean",
+        "AustrianLawLean/StGB/AntragsdelikteFamilie.lean"
       ]
     },
     {
@@ -388,7 +390,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GSpG/Strafen.lean"
+        "AustrianLawLean/GSpG/Strafen.lean",
+        "AustrianLawLean/StGB/Gluecksspiel168.lean"
       ]
     },
     {
@@ -505,7 +508,8 @@
       "dateien": [
         "AustrianLawLean/AerzteG/Heilbehandlung.lean",
         "AustrianLawLean/Faelle/Behandlung.lean",
-        "AustrianLawLean/Fragen/Patientenrechte.lean"
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/StGB/AntragsdelikteFamilie.lean"
       ],
       "notiz": "Eigenmächtige Heilbehandlung"
     },
@@ -519,6 +523,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/StGB/ZusammentreffenVorhaft.lean",
         "AustrianLawLean/StVG/Strafzeit.lean"
       ],
       "notiz": "Anrechnung der Vorhaft"
@@ -553,9 +558,13 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BewHG/Anordnung.lean",
-        "AustrianLawLean/Faelle/Strafvollzug.lean"
+        "AustrianLawLean/Faelle/Strafvollzug.lean",
+        "AustrianLawLean/StGB/Probezeit48.lean"
       ],
-      "notiz": "Probezeit bei bedingter Entlassung, nur Abs 1"
+      "notiz": "Probezeit bei bedingter Entlassung, nur Abs 1",
+      "historisch": [
+        "NOR40110118"
+      ]
     },
     {
       "kurz": "StGB",
@@ -6034,6 +6043,17 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11002319",
+      "ohne_normtext": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StGB/Schlussbestimmungen.lean"
       ]
     }
   ],

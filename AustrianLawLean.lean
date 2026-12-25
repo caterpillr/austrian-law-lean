@@ -2293,6 +2293,7 @@ import AustrianLawLean.GewO.Pruefung82b
 import AustrianLawLean.GewO.Rauchfangkehrer120
 import AustrianLawLean.GewO.Reisebuero126
 import AustrianLawLean.GewO.RuhenUndVersicherung93
+import AustrianLawLean.GewO.SchlussUndAnlagen
 import AustrianLawLean.GewO.Schutz69
 import AustrianLawLean.GewO.Sicherheitspersonal130
 import AustrianLawLean.GewO.Sorgfalt365o
@@ -2310,6 +2311,7 @@ import AustrianLawLean.GewO.Vermittler151a
 import AustrianLawLean.GewO.Vermittler376
 import AustrianLawLean.GewO.Vermoegensberatung136
 import AustrianLawLean.GewO.Veroeffentlichung360a
+import AustrianLawLean.GewO.Verschwiegenheit160
 import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
 import AustrianLawLean.GewO.Versicherungsvermittlung137
 import AustrianLawLean.GewO.Voraussetzungen8
@@ -2325,6 +2327,7 @@ import AustrianLawLean.GGG.Eintragungsgebuehr
 import AustrianLawLean.GGG.Entrichtung
 import AustrianLawLean.GGG.ErwerbVonTodesWegen
 import AustrianLawLean.GGG.Exekution
+import AustrianLawLean.GGG.ExekutionVerlassenschaft
 import AustrianLawLean.GGG.Gebuehrenfreiheit
 import AustrianLawLean.GGG.Gebuehrenpflicht
 import AustrianLawLean.GGG.Grundbuch
@@ -3196,6 +3199,7 @@ import AustrianLawLean.NO.Uebergangsrecht
 import AustrianLawLean.NO.Uebernahme
 import AustrianLawLean.NO.Verdachtsmeldung
 import AustrianLawLean.NO.VersammlungProtokoll
+import AustrianLawLean.NO.Verschwiegenheit37
 import AustrianLawLean.NO.Vertretungsverzeichnis
 import AustrianLawLean.NO.VerwahrungUndPflichten
 import AustrianLawLean.NO.VollstreckbarerNotariatsakt
@@ -3575,6 +3579,7 @@ import AustrianLawLean.StGB.Analogieverbot
 import AustrianLawLean.StGB.AngriffeStaatsorgane
 import AustrianLawLean.StGB.AnmerkungsartikelUebergang
 import AustrianLawLean.StGB.AnmerkungsartikelUmsetzung
+import AustrianLawLean.StGB.AntragsdelikteFamilie
 import AustrianLawLean.StGB.Aufnahmen
 import AustrianLawLean.StGB.Autoritaetsverhaeltnis
 import AustrianLawLean.StGB.Bausteine
@@ -3612,6 +3617,7 @@ import AustrianLawLean.StGB.Gefangenenmisshandlung
 import AustrianLawLean.StGB.Geldfaelschung
 import AustrianLawLean.StGB.Geltungsbereich
 import AustrianLawLean.StGB.Gemeingefaehrdung
+import AustrianLawLean.StGB.Gluecksspiel168
 import AustrianLawLean.StGB.Hausfriedensbruch
 import AustrianLawLean.StGB.Hehlerei
 import AustrianLawLean.StGB.Hochverrat
@@ -3635,6 +3641,7 @@ import AustrianLawLean.StGB.Nachstellung
 import AustrianLawLean.StGB.NachtraeglicheVerurteilung
 import AustrianLawLean.StGB.Organhandel
 import AustrianLawLean.StGB.Partnerschaftstaeuschung
+import AustrianLawLean.StGB.Probezeit48
 import AustrianLawLean.StGB.Prostitution
 import AustrianLawLean.StGB.PyramidenspielVergabe
 import AustrianLawLean.StGB.Quaelen
@@ -3691,6 +3698,7 @@ import AustrianLawLean.StGB.Wertzeichenfaelschung
 import AustrianLawLean.StGB.Widerruf
 import AustrianLawLean.StGB.Wilderei
 import AustrianLawLean.StGB.Wucher
+import AustrianLawLean.StGB.ZusammentreffenVorhaft
 import AustrianLawLean.StGG.Aemter
 import AustrianLawLean.StGG.Art12
 import AustrianLawLean.StGG.Eigentum
@@ -3865,6 +3873,7 @@ import AustrianLawLean.StPO.Rechtsmittelgerichte
 import AustrianLawLean.StPO.RechtsmittelGeschworenengericht
 import AustrianLawLean.StPO.Rechtsmittelschranken
 import AustrianLawLean.StPO.Rechtsschutzbeauftragter
+import AustrianLawLean.StPO.RollenAussageverweigerung
 import AustrianLawLean.StPO.RueckstellungOpfer
 import AustrianLawLean.StPO.SachlicheZustaendigkeit
 import AustrianLawLean.StPO.SachverstaendigeDolmetscherLeichenbeschau
@@ -4211,6 +4220,7 @@ import AustrianLawLean.UGB.Frachtgeschaeft
 import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
 import AustrianLawLean.UGB.FrachtvertragZufall
 import AustrianLawLean.UGB.FreizeichnungsverbotVerfrachter
+import AustrianLawLean.UGB.GeschaefteAufbewahrung
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.UGB.Gesetzeskopf
