@@ -1751,6 +1751,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
+    "Zivildienst": 7,  # AustrianLawLean/Fragen/Zivildienst.lean (wie Wehrpflicht)
     "RuecktrittFreieTage": 4,  # AustrianLawLean/Fragen/RuecktrittFreieTage.lean (wie Konsumentenschutz)
     "KarenzSchutz": 1,  # AustrianLawLean/Fragen/KarenzSchutz.lean (wie Mutterschutz)
     "SchischulenLaender": 2,  # AustrianLawLean/Fragen/SchischulenLaender.lean
@@ -1825,6 +1826,7 @@ FRAGEN_GRUPPE = {
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean
     "Strassen": 3,  # AustrianLawLean/Fragen/Strassen.lean (Bauen neben Landesstraßen)
     "StrassenRest": 3,  # AustrianLawLean/Fragen/StrassenRest.lean (Bauen neben Landesstraßen, vier weitere Länder)
+    "StrassenEnteignung": 3,  # AustrianLawLean/Fragen/StrassenEnteignung.lean (Enteignung für Landesstraßen)
     "Heime": 2,  # AustrianLawLean/Fragen/Heime.lean (Landes-Heimrecht: Anzeigen, Fristen, Anwendungsbereich)
     # Wiener Garagengesetz (Stellplätze, Ladepunkte, Aufstiegshilfe): wie Parken
     "Garagen": 6,

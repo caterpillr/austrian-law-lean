@@ -1,4 +1,5 @@
 import AustrianLawLean.WG.Stellung
+import AustrianLawLean.Grundlagen.Aufschubgrenze
 
 /-!
 # Befreiung und Aufschub des Grundwehrdienstes (§ 26 WG 2001)
@@ -65,6 +66,9 @@ und 3 Treffer).
 * Abschluss der Berufsvorbereitung ist ein vom Aufrufer genanntes Datum. Befreiung von anderen
   Präsenzdiensten als dem Grundwehrdienst im Einzelnen.
 
+**Geburt am 1. Jänner.** Ob das 28. Lebensjahr dann schon am 31. Dezember des Vorjahres oder erst im Jahr des Geburtstags vollendet ist, ist
+offen (`Grundlagen.Aufschubgrenze`); Grenze und Ende sind dort `none`, wenn die Lesarten auseinanderfallen.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -130,13 +134,13 @@ def aufschub (eignung : Eignung) (militaerischeInteressenEntgegen antrag : Bool)
   else .nichtGewaehrt
 
 /-- § 26 Abs 3 Satz 3: Der Aufschub reicht längstens bis zum Ablauf des 15. September des
-    Kalenderjahres, in dem der Wehrpflichtige das 28. Lebensjahr vollendet. -/
-def aufschubGrenze (geburt : Datum) : Datum := ⟨geburt.jahr + 28, 9, 15⟩
+    Kalenderjahres, in dem der Wehrpflichtige das 28. Lebensjahr vollendet. `none` bei Geburt am 1. Jänner
+    (`Grundlagen.Aufschubgrenze`). -/
+def aufschubGrenze (geburt : Datum) : Option Datum := Aufschubgrenze.grenze geburt
 
 /-- § 26 Abs 3 Satz 3: Ende des Aufschubs: der Abschluss der Berufsvorbereitung, höchstens aber die
-    Grenze. -/
-def aufschubEnde (geburt abschluss : Datum) : Datum :=
-  if le abschluss (aufschubGrenze geburt) then abschluss else aufschubGrenze geburt
+    Grenze; `none`, wenn die Lesarten zum 1. Jänner auseinanderfallen. -/
+def aufschubEnde (geburt abschluss : Datum) : Option Datum := Aufschubgrenze.bis geburt abschluss
 
 /-- § 26 Abs 4 und VwGH 2003/11/0013: Eine Einberufung bleibt möglich und wirksam, solange nicht ein
     rechtskräftiger Bescheid über Befreiung oder Aufschub vorliegt. Ob ein Antrag gestellt wurde, ist
@@ -164,19 +168,19 @@ example :
     befreiungAufAntrag .tauglich true true false true = .nichtGewaehrt := by
   decide
 
-/-- Befund: Der Aufschub endet nie nach dem 15. September des Jahres, in dem man 28 wird. -/
-theorem aufschubEnde_hoechstens (geburt abschluss : Datum) :
-    le (aufschubEnde geburt abschluss) (aufschubGrenze geburt) = true := by
-  unfold aufschubEnde
-  split
-  · assumption
-  · simp [le, aufschubGrenze]
+/-- Befund: Ein festgestelltes Ende liegt nie nach dem 15. September des Jahres des 28. Geburtstags. -/
+theorem aufschubEnde_hoechstens (geburt abschluss ende : Datum) (h : aufschubEnde geburt abschluss = some ende) :
+    le ende (Aufschubgrenze.spaete geburt) = true :=
+  Aufschubgrenze.bis_hoechstens_spaet geburt abschluss ende h
 
 /-- Befund: Wer 2005 geboren ist und eine Berufsvorbereitung erst 2035 abschließt, hat Aufschub nur bis
-    15. 9. 2033; schließt er sie schon 2029 ab, bis zum Abschluss. -/
+    15. 9. 2033; schließt er sie schon 2029 ab, bis zum Abschluss. Geboren am 1. Jänner 2005 ist das Ende
+    nach 2032 nicht festgestellt. -/
 theorem studium_bis_dreissig :
-    aufschubEnde ⟨2005, 3, 10⟩ ⟨2035, 6, 30⟩ = ⟨2033, 9, 15⟩ ∧
-    aufschubEnde ⟨2005, 3, 10⟩ ⟨2029, 6, 30⟩ = ⟨2029, 6, 30⟩ := by
+    aufschubEnde ⟨2005, 3, 10⟩ ⟨2035, 6, 30⟩ = some ⟨2033, 9, 15⟩ ∧
+    aufschubEnde ⟨2005, 3, 10⟩ ⟨2029, 6, 30⟩ = some ⟨2029, 6, 30⟩ ∧
+    aufschubGrenze ⟨2005, 1, 1⟩ = none ∧ aufschubEnde ⟨2005, 1, 1⟩ ⟨2035, 6, 30⟩ = none ∧
+    aufschubEnde ⟨2005, 1, 1⟩ ⟨2029, 6, 30⟩ = some ⟨2029, 6, 30⟩ := by
   decide
 
 /-- Befund (VwGH 2008/11/0087): Binnen eines Jahres einberufen und kein Weg über Z 2: kein Aufschub. -/

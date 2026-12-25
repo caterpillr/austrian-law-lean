@@ -699,6 +699,7 @@ import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
 import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldStrG.Bauabstand
+import AustrianLawLean.BgldStrG.Enteignung
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BglGVG.Genehmigung
@@ -1931,6 +1932,7 @@ import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
+import AustrianLawLean.Fragen.StrassenEnteignung
 import AustrianLawLean.Fragen.StrassenRest
 import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Fragen.StreitbeilegungFristen
@@ -2016,6 +2018,7 @@ import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zeugengebuehr
+import AustrianLawLean.Fragen.Zivildienst
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.FreiwG.Dienste
@@ -2237,6 +2240,7 @@ import AustrianLawLean.GrStG.Steuer
 import AustrianLawLean.Grundlagen.Abgabenarten
 import AustrianLawLean.Grundlagen.Abwaegung
 import AustrianLawLean.Grundlagen.AbwaegungAusgleich
+import AustrianLawLean.Grundlagen.Aufschubgrenze
 import AustrianLawLean.Grundlagen.Auslegungsquellen
 import AustrianLawLean.Grundlagen.Bauen
 import AustrianLawLean.Grundlagen.Befund
@@ -2965,6 +2969,7 @@ import AustrianLawLean.NOeProstG.Querschnitt
 import AustrianLawLean.NoeRDG.Rettungsdienst
 import AustrianLawLean.NOeSHAG.Ersatz
 import AustrianLawLean.NOeStrG.Bauabstand
+import AustrianLawLean.NOeStrG.Enteignung
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
@@ -3171,6 +3176,7 @@ import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgSSchG.Schischulbewilligung
 import AustrianLawLean.SbgStrG.Bauabstand
+import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
@@ -4090,6 +4096,7 @@ import AustrianLawLean.VbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgStrG.Bauabstand
+import AustrianLawLean.VbgStrG.Enteignung
 import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
@@ -4413,9 +4420,13 @@ import AustrianLawLean.WWFSG.Beguenstigte
 import AustrianLawLean.WWFSG.Eigenmittelersatz
 import AustrianLawLean.WWFSG.Finanzierungsbeitrag
 import AustrianLawLean.ZaDiG.NichtAutorisiert
+import AustrianLawLean.ZDG.Aufschub
 import AustrianLawLean.ZDG.Dauer
+import AustrianLawLean.ZDG.Dienstfreistellung
 import AustrianLawLean.ZDG.Freiwilligendienst
+import AustrianLawLean.ZDG.Strafen
 import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.ZDG.Zuweisung
 import AustrianLawLean.ZivMediatG.Eintragung
 import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten

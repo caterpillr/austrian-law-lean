@@ -204,7 +204,9 @@
       "dateien": [
         "AustrianLawLean/BVG/Gesetzgebung.lean",
         "AustrianLawLean/Gruppen/Rechnungsabschluesse.lean",
-        "AustrianLawLean/Gruppen/Scheidemuenzen.lean"
+        "AustrianLawLean/Gruppen/Scheidemuenzen.lean",
+        "AustrianLawLean/ZDG/Aufschub.lean",
+        "AustrianLawLean/ZDG/Dienstfreistellung.lean"
       ],
       "notiz": "nur Abs 1 zitiert. Altfassungen NOR12002723 (19. 12. 1945 bis 6. 4. 1964), NOR12006362 (7. 4. 1964 bis 13. 4. 1972) und NOR12007528 (14. 4. 1972 bis 31. 12. 1996) in Gruppen/Scheidemuenzen.lean zitiert, nur Abs 1 erster Satz (in allen drei Fassungen gleich): Grundlage der Annahme, dass ein Bundesgesetz am Tag nach der Ausgabe des Stücks gilt (Gruppe Scheidemünzen, Review K2-3).",
       "historisch": [
