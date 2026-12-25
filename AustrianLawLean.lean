@@ -1684,6 +1684,7 @@ import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.BuschenschankBetrieb
 import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.Fragen.CampingplatzKtnNoe
 import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.Fragen.Denkmalschutz
@@ -2915,7 +2916,10 @@ import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnBuG.Betrieb
+import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
+import AustrianLawLean.KtnCPG.Strafen
+import AustrianLawLean.KtnCPG.Verfahren
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Verfahren
@@ -3209,6 +3213,8 @@ import AustrianLawLean.NOeBuG.Ausschank
 import AustrianLawLean.NOeBuG.Betrieb
 import AustrianLawLean.NOeCPG.Ausstattung
 import AustrianLawLean.NOeCPG.Errichtung
+import AustrianLawLean.NOeCPG.Strafen
+import AustrianLawLean.NOeCPG.Verfahren
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.NOeFwG.Dienstpflicht
