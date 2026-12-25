@@ -50,7 +50,8 @@ aufweisen, dass eine arbeitsleistungsspezifische Tätigkeit oder Aufgabenerfüll
 
 ## Befunde
 
-* **Die tägliche Höchstgrenze ist 13 Stunden**, mit Verlängerung nur bei zwei Tätigkeitsarten und mit längerer Ruhezeit
+* **Die tägliche Höchstgrenze ist 13 Stunden**, mit Verlängerung bei zwei Tätigkeitsarten (mit längerer Ruhezeit), bei außergewöhnlichen
+  Ereignissen (§ 14b Abs 5) und ohne Grenze, wo § 14g die Vorschriften ausschließt
   (`tagesgrenze_beispiele`, `ruhezeit_mindestens`).
 * **Der 48-Stunden-Schnitt rechnet Abwesenheiten heraus**: Wer in den 17 Wochen fehlt, darf in der übrigen Zeit nicht entsprechend mehr arbeiten
   (`wochenschnitt_beispiel`).
@@ -144,9 +145,14 @@ theorem ruhezeit_mindestens (m : Nat) : 660 ≤ mindestRuheMinuten m ∧ (780 �
   unfold mindestRuheMinuten
   omega
 
-/-- § 14d mit § 14b Abs 2 Satz 2: Reicht die Ruhezeit nach einem Dienst von `minuten`? `tagesgrenze` prüft nur den Dienst. -/
-def ruhezeit (stichtag : Datum) (r : Rahmen) (minuten ruheMinuten : Nat) : Option Ergebnis :=
-  pruefe stichtag r (decide (mindestRuheMinuten minuten ≤ ruheMinuten))
+/-- § 14d mit § 14b Abs 2 Satz 2: Reicht die Ruhezeit nach einem Dienst von `minuten`? Die Verlängerung der Ruhezeit ordnet der Text nur
+für die Verlängerung nach Abs 2 an. Ohne sie ist unter elf Stunden `verletzt`, und bei einem Dienst über 13 Stunden ist zwischen elf
+Stunden und dem verlängerten Maß `offen`. `tagesgrenze` prüft nur den Dienst. -/
+def ruhezeit (stichtag : Datum) (r : Rahmen) (v : Verlaengerung) (minuten ruheMinuten : Nat) : Option Ergebnis :=
+  if v.abs2Taetigkeit then pruefe stichtag r (decide (mindestRuheMinuten minuten ≤ ruheMinuten))
+  else if ruheMinuten < 660 then pruefe stichtag r false
+  else if mindestRuheMinuten minuten ≤ ruheMinuten then pruefe stichtag r true
+  else (pruefe stichtag r true).map (fun e => if e = .eingehalten then .offen else e)
 
 /-- Ein Regelfall ohne Betrieb und ohne Besonderheit. -/
 def beispielRahmen : Rahmen := ⟨false, .nein⟩
@@ -162,9 +168,11 @@ theorem tagesgrenze_beispiele :
 
 /-- Elf Stunden Ruhe nach jedem Dienst; nach 14 Stunden Dienst zwölf. -/
 theorem ruhezeit_beispiele :
-    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen 780 660 = some .eingehalten ∧
-    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen 480 659 = some .verletzt ∧
-    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen 840 719 = some .verletzt := by decide
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨false, .nein⟩ 780 660 = some .eingehalten ∧
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨false, .nein⟩ 480 659 = some .verletzt ∧
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨true, .nein⟩ 840 719 = some .verletzt ∧
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨false, .ja⟩ 840 660 = some .offen ∧
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen ⟨false, .ja⟩ 840 659 = some .verletzt := by decide
 
 /-- § 14g: Betriebe sind nicht geregelt, nicht erlaubt; beim Katastrophenschutz hängt das Ergebnis an der Wertung. -/
 theorem betrieb_nicht_geregelt :
@@ -197,19 +205,23 @@ theorem pause_grenze :
 /-- § 14e: die nötige Wochenruhe in Minuten, `fehlbetrag` die Unterschreitung der Vorwoche. -/
 def mindestWochenruhe (fehlbetrag : Nat) : Nat := 2100 + fehlbetrag
 
-/-- § 14e: Prüfung der Wochenruhe von `ruhe` Minuten. -/
+/-- § 14e: Prüfung der Wochenruhe von `ruhe` Minuten. Eine Unterschreitung ohne Fehlbetrag aus der Vorwoche ist `offen`: Abs 2 lässt
+sie in der nächsten Kalenderwoche nachholen (**Lesart**). Wird ein Fehlbetrag der Vorwoche nicht nachgeholt, ist Abs 2 verletzt. -/
 def wochenruhe (stichtag : Datum) (r : Rahmen) (ruhe fehlbetrag : Nat) : Option Ergebnis :=
-  pruefe stichtag r (decide (mindestWochenruhe fehlbetrag ≤ ruhe))
+  if fehlbetrag = 0 ∧ ruhe < 2100 then
+    (pruefe stichtag r true).map (fun e => if e = .eingehalten then .offen else e)
+  else pruefe stichtag r (decide (mindestWochenruhe fehlbetrag ≤ ruhe))
 
 /-- 35 Stunden sind 2 100 Minuten; eine Unterschreitung um zwei Stunden verlängert die nächste Woche auf 37. -/
 theorem wochenruhe_beispiele :
     wochenruhe ⟨2026, 3, 2⟩ beispielRahmen 2100 0 = some .eingehalten ∧
-    wochenruhe ⟨2026, 3, 2⟩ beispielRahmen 2099 0 = some .verletzt ∧
+    wochenruhe ⟨2026, 3, 2⟩ beispielRahmen 2099 0 = some .offen ∧
     wochenruhe ⟨2026, 3, 2⟩ beispielRahmen 2100 120 = some .verletzt ∧
     wochenruhe ⟨2026, 3, 2⟩ beispielRahmen 2220 120 = some .eingehalten := by decide
 
 /-- § 14f Abs 1 und 2: `minuten14` Dienstzeit der Nachtarbeit in 14 Kalendertagen (Durchschnitt), `maxTag` der längste
-24-Stunden-Zeitraum mit Nachtarbeit, `schwer` Nachtschwerarbeit (Abs 2 tritt zu Abs 1 hinzu). -/
+24-Stunden-Zeitraum mit Nachtarbeit (beides setzt voraus, dass Nachtarbeit nach § 14f Abs 1 vorliegt: regelmäßig mindestens drei Stunden
+zwischen 22 und 6 Uhr), `schwer` Nachtschwerarbeit (Abs 2 tritt zu Abs 1 hinzu). -/
 def nachtarbeit (stichtag : Datum) (r : Rahmen) (schwer : Bool) (minuten14 maxTag : Nat) : Option Ergebnis :=
   pruefe stichtag r (decide (minuten14 ≤ 14 * 480) && (!schwer || decide (maxTag ≤ 480)))
 

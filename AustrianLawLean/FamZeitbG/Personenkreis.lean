@@ -64,7 +64,7 @@ ErläutRV 1110 BlgNR 25. GP (Stammfassung), Zu Art. 1, gelesen am 25. 12. 2026:
   Gleichstellung vor, eine durch Analogie zu schließende Lücke besteht nicht → `Tagesstatus.praesenzdienst`.
 
 Zum frühesten Beginn bei angenommenen Kindern wurde keine Entscheidung gefunden (Justiz, Volltextsuche
-„Familienzeitbonus Adoptivkind“, 5 Treffer, und „Familienzeitbonus Pflegekind“, 1 Treffer, 25. 12. 2026: die
+‚Familienzeitbonus Adoptivkind‘, 5 Treffer, und ‚Familienzeitbonus Pflegekind‘, 1 Treffer, 25. 12. 2026: die
 Treffer zitieren den Satz nur).
 
 ## Befunde
@@ -99,7 +99,8 @@ vorliegt), für eine andere Adoptiv- oder Pflegemutter `nein`.
 
 **Wortlaut:** § 2 Abs 1 Z 5 „in den letzten 182 Tagen unmittelbar vor Bezugsbeginn“ (`NOR40255878`).
 
-**Materialien:** ErläutRV 1110 BlgNR 25. GP: Bei Bezugsbeginn am 5. Jänner 2018 ende der Zeitraum ‚am 6. Juli 2017‘.
+**Materialien:** ErläutRV 1110 BlgNR 25. GP: Bei Bezugsbeginn am 5. Jänner 2018 ende der Zeitraum ‚am 6. Juli 2017‘. Im KBGG-Teil
+rechnen dieselben Erläuterungen die 182 Tage vor dem 5. Jänner 2018 selbst bis zum 7. Juli 2017.
 
 **Modell:** 182 Tage, erster Tag 7. Juli 2017 (`fensterAnfang`); ein Tag ohne Erwerbstätigkeit am 6. Juli 2017
 zählt nicht.
@@ -119,7 +120,8 @@ zählt nicht.
 * Wer beim Vorrang „überwiegend betreut“, ist eine Wertung je Elternteil.
 * „zuerst gestellt“ (§ 2 Abs 5) wird nach Tagen verglichen; zwei Anträge am selben Tag gelten als gleichzeitig.
 * Ob eine Pflege „auf Dauer angelegt“ ist, ist eine Wertung; ihre geplante Länge ist eine Tatsache in Tagen.
-* Ob die Karenz eine nach dem VKG ist und wie lange man davor erwerbstätig war, sind Tatsachen.
+* Ob die Karenz eine nach dem VKG ist und wie lange man davor erwerbstätig war, sind Tatsachen. `Tagesstatus.karenzVKG` setzt voraus,
+  dass die Karenz die Erwerbstätigkeit nur vorübergehend unterbricht (§ 2 Abs 7; aufrechtes Dienstverhältnis, Rückkehr).
 
 ## Nicht modelliert
 
@@ -231,8 +233,8 @@ def beginnZulaessig (uebernahme : Option Nat) (beginn : Nat) : Bool :=
   | none => true
   | some u => u ≤ beginn
 
-/-- § 3 Abs 2 und 3: Es gibt für diese Übernahme überhaupt einen Beginn mit der Dauer `dauer`, der ganz in den
-    91 Tagen liegt. -/
+/-- § 3 Abs 2 und 3: Ein Bezug ab Tag `beginn` über `dauer` Tage liegt nicht vor der Übernahme, hat eine zulässige Dauer und liegt in
+    den 91 Tagen. -/
 def beginnMoeglich (uebernahme : Option Nat) (beginn dauer : Nat) : Bool :=
   beginnZulaessig uebernahme beginn && dauerZulaessig dauer && imRahmen beginn dauer
 
@@ -251,7 +253,7 @@ theorem spaete_uebernahme_kein_bonus (u beginn dauer : Nat) (h : 63 < u) :
 theorem uebernahme_grenze :
     beginnMoeglich (some 63) 63 28 = true ∧ beginnMoeglich (some 64) 64 28 = false := by decide
 
-/-- § 3 Abs 2 und 3: Bis zur Übernahme an Tag 63 gibt es immer einen Bezug, nämlich 28 Tage ab der
+/-- § 3 Abs 2 und 3: Bis zur Übernahme an Tag 63 passt nach diesen Absätzen immer ein Bezug, nämlich 28 Tage ab der
     Übernahme. -/
 theorem fruehe_uebernahme_bonus (u : Nat) (h : u ≤ 63) : beginnMoeglich (some u) u 28 = true := by
   have h1 : u + 28 ≤ 91 := by omega
@@ -294,7 +296,7 @@ def zugang (stichtag : Datum) (r : Rolle) (p : Pflege) (uebernahme : Option Nat)
   else none
 
 /-- § 12 Abs 1: Die Grenze ist der 28. Februar 2017. -/
-theorem anwendbar_grenze :
+theorem anwendbar_grenze_famzeit :
     anwendbar ⟨2017, 2, 28⟩ = false ∧ anwendbar ⟨2017, 3, 1⟩ = true := by decide
 
 /-- Feststehend schlägt offen: Liegt der Beginn vor der Übernahme, ist der Zugang `nein`, welche Rolle auch
@@ -307,7 +309,7 @@ theorem vor_uebernahme_nein (geburt : Datum) (r : Rolle) (p : Pflege) (u beginn 
   simp [zugang, beginnWert, hg, hb, Wertung.ofBool, hn]
 
 /-- Beispiele: die Adoption eines Neugeborenen mit Übernahme am Tag 10, ein Bezug ab Tag 10. -/
-theorem zugang_beispiele :
+theorem zugang_beispiele_famzeit :
     zugang ⟨2026, 5, 4⟩ .adoptivvater ⟨0, .offen, false⟩ (some 10) 10 = some .ja ∧
     zugang ⟨2026, 5, 4⟩ .adoptivvater ⟨0, .offen, false⟩ (some 10) 9 = some .nein ∧
     zugang ⟨2026, 5, 4⟩ .adoptivvater ⟨0, .offen, false⟩ none 0 = some .offen ∧
@@ -400,7 +402,7 @@ inductive Tagesstatus where
   /-- Kranken- und pensionsversicherungspflichtige Erwerbstätigkeit tatsächlich ausgeübt. -/
   | erwerbstaetig
   /-- Karenz nach dem VKG: Geburtstag des Kindes, für das sie genommen wird, und die Länge der Erwerbstätigkeit
-      davor in Kalendertagen. -/
+      davor in Kalendertagen. Vorausgesetzt ist, dass die Karenz die Erwerbstätigkeit nur vorübergehend unterbricht. -/
   | karenzVKG (kind : Datum) (vorherTage : Nat)
   /-- Präsenzdienst (OGH 10 ObS 38/19i: nicht gleichgestellt). -/
   | praesenzdienst

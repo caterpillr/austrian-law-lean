@@ -21,7 +21,7 @@ theorem frage_spaete_adoption (beginn dauer : Nat) : beginnMoeglich (some 70) be
 
 /-- **Frage:** Wir nehmen ein neugeborenes Pflegekind am 20. Tag nach der Geburt zu uns. Ab wann kann ich den
     Bonus nehmen? **Antwort:** Offen, ob Sie überhaupt anspruchsberechtigt sind, solange nicht feststeht, dass die
-    Pflege auf Dauer angelegt ist; ab Tag 20 wäre der früheste Beginn, und für 31 Tage reicht der Zeitraum. -/
+    Pflege auf Dauer und auf mehr als 182 Tage angelegt ist; ab Tag 20 wäre der früheste Beginn, und für 31 Tage reicht der Zeitraum. -/
 theorem frage_pflegekind :
     giltAlsVater .pflegevater ⟨365, .offen, false⟩ = .offen ∧
     beginnMoeglich (some 20) 20 31 = true ∧ beginnMoeglich (some 20) 19 31 = false := by decide
@@ -50,7 +50,7 @@ theorem frage_wer_zuerst : vorrecht ⟨some 10, .ja⟩ ⟨some 31, .nein⟩ = .e
 /-- **Frage:** Ich war das letzte halbe Jahr vor meinem geplanten Bezug in Väterkarenz für unser erstes Kind, das
     noch nicht zwei Jahre alt ist, davor zwei Jahre angestellt. Schadet die Karenz? **Antwort:** Nein, die Karenz
     nach dem VKG gilt als Erwerbstätigkeit (§ 2 Abs 7); die übrigen Voraussetzungen müssen erfüllt sein. -/
-theorem frage_karenz :
+theorem frage_famzeit_karenz :
     erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2025, 3, 1⟩ 730)) .keine = some .ja := by
   decide +kernel
 

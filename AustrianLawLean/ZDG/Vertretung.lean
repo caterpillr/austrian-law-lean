@@ -47,6 +47,8 @@ Abgefragt am 25. Dezember 2026 (Rechtssätze im RIS): VwGH und OGH zu ZDG §§ 3
 
 * **§ 37b Abs 2 und 3** (Vertretungsbereich, Mitwirkung und Vertretung durch den Stellvertreter).
 * **§ 37c Abs 1, 3, 5 und 6** (Katalog der Mitwirkung, Informationen und Sachmittel, Vertretung im Verfahren).
+* **§ 37d Abs 1, Fortbestand:** Die amtierende Person bleibt bis zum Erlöschen; `rangfolge` rechnet nur die erstmalige Bestellung. Ob sie
+  bleibt, wenn die Zahl unter fünf sinkt, ist offen.
 * **§ 37d Abs 4** (Mitwirkung des Rechtsträgers); die Reihenfolge bei gleichem Geburtstag und, ob bei zwei Stellvertretern der
   drittälteste der zweite ist, sagt der Text nur für den Stellvertreter im Singular (siehe `rangfolge`, **Lesart**).
 
@@ -83,7 +85,8 @@ structure Person where
   nimmtAn : Bool
   deriving DecidableEq, Repr
 
-/-- § 37d Abs 1 mit § 37b Abs 1: `leute` sind die Zivildienstleistenden im ordentlichen Dienst, nach Alter geordnet (älteste zuerst,
+/-- § 37d Abs 1 mit § 37b Abs 1, **erstmalige Bestellung** (wer bereits amtiert, „bleibt dies bis zum Erlöschen nach Abs. 3“, auch wenn
+    später eine ältere Person zugewiesen wird; das bildet die Funktion nicht ab): `leute` sind die Zivildienstleistenden im ordentlichen Dienst, nach Alter geordnet (älteste zuerst,
     keine gleichen Geburtstage). Vertrauensperson ist die erste, die annimmt, die Stellvertreter die nächsten, so viele § 37b Abs 1
     vorsieht; bei zwei Stellvertretern ist der zweite der nächstälteste nach dem ersten (**Lesart**: der Text nennt nur „den
     Stellvertreter“ und den jeweils nächstältesten). `none`, wenn § 37b nichts regelt (unter fünf, vor dem 19. 7. 2024).
@@ -126,21 +129,29 @@ def erlischt (am : Datum) (e : Ereignis) : Option Bool :=
 
 /-! ## § 37c: Zuteilung und Reise -/
 
+/-- § 37c Abs 2 und 4 in dieser Fassung: seit 1. September 2025. -/
+def seitZuteilung2025 : Datum := ⟨2025, 9, 1⟩
+
 /-- § 37c Abs 2 Satz 2: Eine Vertrauensperson bei einer Einrichtung mit Einsatzstellen darf nur mit Zustimmung der Zivildienstserviceagentur
     zu einer anderen Stelle zugeteilt werden. Ohne Zustimmung `nein`, mit Zustimmung `offen` (notwendig, nicht hinreichend); ohne
     Einsatzstellen sagt Abs 2 nichts, ebenfalls `offen`.
     @key 10005603/p37c/abs2/satz2
+    @nicht-modelliert 10005603/p37c/abs2/satz1: Anhörungs- und Vorschlagsrecht ohne Rechtsfolge.
     @nicht-modelliert 10005603/p37c/abs1: Aufzählung der Angelegenheiten der Mitwirkung.
     @nicht-modelliert 10005603/p37c/abs3: Pflichten des Rechtsträgers gegenüber der Vertrauensperson ohne Rechenregel.
     @nicht-modelliert 10005603/p37c/abs5: Recht, Wünsche auch ohne Vertrauensperson vorzubringen.
     @nicht-modelliert 10005603/p37c/abs6: Vertretung in Behördenverfahren mit Verweis auf § 10 AVG und § 72; nicht modelliert. -/
-def zuteilungZulaessig (hatEinsatzstellen zustimmung : Bool) : Wertung :=
-  if hatEinsatzstellen && !zustimmung then .nein else .offen
+def zuteilungZulaessig (am : Datum) (hatEinsatzstellen zustimmung : Bool) : Wertung :=
+  if Datum.lt am seitZuteilung2025 then .offen
+  else if hatEinsatzstellen && !zustimmung then .nein else .offen
 
-/-- § 37c Abs 4: Die Vertrauensperson darf reisen, wenn es anders nicht möglich ist und die Angelegenheit wegen Gefährdung wesentlicher
-    Interessen unaufschiebbar ist; dann gebührt Ersatz nach § 31 Abs 8.
+/-- § 37c Abs 4: Die Vertrauensperson darf reisen, wenn es anders nicht möglich ist, die Angelegenheit wegen Gefährdung wesentlicher
+    Interessen unaufschiebbar ist und das Einschreiten an dem Ort funktionsbedingt notwendig ist; dann gebührt Ersatz nach § 31 Abs 8.
+    `offen` vor dem 1. September 2025.
     @key 10005603/p37c/abs4 -/
-def reiseZulaessig (andersNichtMoeglich unaufschiebbar : Wertung) : Wertung := Wertung.und andersNichtMoeglich unaufschiebbar
+def reiseZulaessig (am : Datum) (andersNichtMoeglich unaufschiebbar funktionsbedingtNotwendig : Wertung) : Wertung :=
+  if Datum.lt am seitZuteilung2025 then .offen
+  else Wertung.und andersNichtMoeglich (Wertung.und unaufschiebbar funktionsbedingtNotwendig)
 
 /-! ## Sätze -/
 
@@ -210,9 +221,11 @@ theorem erlischt_nur_genannt :
       erlischt ⟨2026, 1, 1⟩ .verzichtSchriftlich = some true ∧ erlischt ⟨2026, 1, 1⟩ .zuteilungEinsatzstelle = some true ∧
       erlischt ⟨2024, 1, 1⟩ .ausscheiden = none := by decide
 
-example : zuteilungZulaessig true false = .nein ∧ zuteilungZulaessig true true = .offen ∧
-    zuteilungZulaessig false true = .offen := by decide
+example : zuteilungZulaessig ⟨2026, 1, 1⟩ true false = .nein ∧ zuteilungZulaessig ⟨2026, 1, 1⟩ true true = .offen ∧
+    zuteilungZulaessig ⟨2026, 1, 1⟩ false true = .offen ∧ zuteilungZulaessig ⟨2025, 8, 31⟩ true false = .offen := by decide
 
-example : reiseZulaessig .ja .ja = .ja ∧ reiseZulaessig .ja .nein = .nein ∧ reiseZulaessig .offen .ja = .offen := by decide
+example : reiseZulaessig ⟨2026, 1, 1⟩ .ja .ja .ja = .ja ∧ reiseZulaessig ⟨2026, 1, 1⟩ .ja .nein .ja = .nein ∧
+    reiseZulaessig ⟨2026, 1, 1⟩ .ja .ja .nein = .nein ∧ reiseZulaessig ⟨2026, 1, 1⟩ .offen .ja .ja = .offen ∧
+    reiseZulaessig ⟨2025, 8, 31⟩ .ja .ja .ja = .offen := by decide
 
 end AustrianLawLean.ZDG.Vertretung

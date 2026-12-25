@@ -46,7 +46,7 @@ open ZDG.Bezuege in
 /-- **Frage:** Sie haben zu viel Geld bekommen und das gutgläubig für richtig gehalten. Müssen Sie es zurückzahlen? **Antwort:** Nein,
     wenn das Gutgläubigsein feststeht: § 32 Abs 5 verweist auf § 55 HGG 2001, und dessen Abs 1 nimmt in gutem Glauben empfangene Beträge
     aus. -/
-theorem frage_guter_glaube : uebergenussErsatz true .ja = .nein := by
+theorem frage_zdg_guter_glaube : uebergenussErsatz true .ja = .nein := by
   decide
 
 /-! ## Pflichten, Haftung, Beschwerde -/
@@ -74,9 +74,10 @@ theorem frage_beschwerde_jahr :
 /-! ## Vertrauensperson -/
 
 open ZDG.Vertretung in
-/-- **Frage:** Werden die Vertrauenspersonen heute gewählt? **Antwort:** Nein, sie ergeben sich aus dem Alter: Bei fünf oder mehr Zivildienern
-    ist die älteste Person, die annimmt, Vertrauensperson, die nächstälteste vertritt sie. (§§ 37b, 37d Abs 1 ZDG) -/
-theorem frage_wahl :
+/-- **Frage:** Werden die Vertrauenspersonen heute gewählt? **Antwort:** Nein, sie ergeben sich aus dem Alter: Bei fünf oder mehr Personen im
+    ordentlichen Zivildienst ist bei der erstmaligen Bestellung die älteste, die annimmt, Vertrauensperson, die nächstälteste vertritt sie
+    (ab 20 gibt es zwei Stellvertreter); wer amtiert, bleibt bis zum Erlöschen. (§§ 37b, 37d Abs 1 ZDG) -/
+theorem frage_zdg_wahl :
     rangfolge ⟨2026, 1, 1⟩ [⟨⟨2003, 1, 1⟩, true⟩, ⟨⟨2004, 1, 1⟩, true⟩, ⟨⟨2005, 1, 1⟩, true⟩, ⟨⟨2006, 1, 1⟩, true⟩,
       ⟨⟨2007, 1, 1⟩, true⟩] = some [⟨⟨2003, 1, 1⟩, true⟩, ⟨⟨2004, 1, 1⟩, true⟩] := by
   decide

@@ -46,7 +46,8 @@ Zitate:
 Die Funktionen nehmen den Tag, an dem die Verhinderung beginnt (bei § 60 den Tag, an dem sie beurteilt wird), und geben vor dem
 30. Jänner 2024 `none`: Die früheren Fassungen des § 40 lauten anders (Abs 6 vor 2024: keine Fortzahlung beim Dienstunfall von
 Rechts wegen; 2015: höhere Sätze im Abs 9). § 71 Abs 19 lässt für Verhinderungen, die bei Inkrafttreten von LGBl. Nr. 11/2024
-liefen, den alten Abs 6 weiter gelten; auch diese gibt das Modell als `none`.
+liefen, den alten Abs 6 weiter gelten; auch diese gibt das Modell als `none`. Die reinen Rechenschritte `hoeheAmTag`,
+`ergaenzungCent` und `zuschussCent` haben keinen Stichtag.
 
 ## Rechtsprechung
 
@@ -82,6 +83,7 @@ nicht auf das Auslaufen der Frist nach § 60 Abs 2 NÖ LVBG berufen.« Zu § 40 
 * Die Zulagen, aus denen sich die Leistungen zusammensetzen (Eingabe als Betrag); § 40 Abs 4 (Ende mit dem Dienstverhältnis) als
   eigene Prüfung; § 40 Abs 10 (Anrechnung von Dienstzeiten, siehe `NOeLVBG.Kuendigung`; die Monate sind Eingabe).
 * § 16 Abs 3 (Verlust der Geldleistungen bei versäumter Meldung), § 41 (Legalzession).
+* Sonderverträge nach § 3 (sie können abweichen).
 * Ob die Voraussetzungen des § 1 und des § 70a (Option zum NÖ Landes-Bedienstetengesetz) das Gesetz überhaupt anwenden lassen.
 -/
 
@@ -242,7 +244,7 @@ def anspruch (beginn : Datum) (l : Lage) (tag : Nat) : Option Ergebnis :=
 def beispielKrank : Lage := ⟨.krankheit, 14, 12, 0, 6, .nein⟩
 
 /-- Beide Seiten der 14-Tage-Grenze, das Verschulden und der Geltungsbeginn. -/
-theorem anspruch_beispiele :
+theorem anspruch_beispiele_noelvbg :
     anspruch ⟨2026, 3, 2⟩ beispielKrank 42 = some (.hoehe .voll) ∧
     anspruch ⟨2026, 3, 2⟩ { beispielKrank with tageSeitAntritt := 13 } 1 = some .nichtErfasst ∧
     anspruch ⟨2026, 3, 2⟩ { beispielKrank with verschuldet := .ja } 1 = some .nichtErfasst ∧
@@ -276,7 +278,8 @@ theorem ergaenzung_gedeckelt (b l : Nat) : ergaenzungCent b l * 100 ≤ b * 49 �
 theorem ergaenzung_beispiel : ergaenzungCent 300000 200000 = 100000 ∧ ergaenzungCent 300000 100000 = 147000 := by decide
 
 /-- § 40 Abs 9: Zuschuss in Cent für unkündbare Vertragsbedienstete (und gesundheitlich nicht übernommene) nach Ablauf der Frist des
-§ 60 Abs 1 lit d: Unterschied zwischen Krankengeld und 80 v.H., höchstens 20 v.H. der Leistungen (abgerundet). -/
+§ 60 Abs 1 lit d: Unterschied zwischen Krankengeld und 80 v.H., höchstens 20 v.H. der Leistungen (abgerundet). Für am Stichtag des
+§ 71 Abs 18 laufende Zuschüsse gilt der frühere § 40 Abs 9; das ist nicht gerechnet. -/
 def zuschussCent (bezugCent krankengeldCent : Nat) : Nat :=
   min (bezugCent * 80 / 100 - krankengeldCent) (bezugCent * 20 / 100)
 
@@ -327,7 +330,7 @@ def folge (beurteilungstag : Datum) (l : Langzeit) : Option Folge :=
       | .nein => if l.pensionsanspruch then .endetMitAblauf else .endetSpaeter
 
 /-- Ein Jahr Krankenstand: kündbar endet es, unkündbar ohne Pensionsanspruch erst später, mit verletzter § 58-Pflicht gar nicht. -/
-theorem folge_beispiele :
+theorem folge_beispiele_noelvbg :
     folge ⟨2026, 3, 2⟩ ⟨true, false, false, false, .nein⟩ = some .endetMitAblauf ∧
     folge ⟨2026, 3, 2⟩ ⟨true, true, false, false, .nein⟩ = some .endetNicht ∧
     folge ⟨2026, 3, 2⟩ ⟨false, false, false, false, .nein⟩ = some .endetNicht ∧

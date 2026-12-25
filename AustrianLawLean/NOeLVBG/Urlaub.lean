@@ -32,7 +32,8 @@ Zitate:
 Die Funktionen nehmen das Urlaubsjahr und geben vor 2025 `none`: Die Fassung mit der Kürzung wegen Begleitung bei
 Rehabilitation gilt seit 10. Dezember 2024; frühere Fassungen kürzen aus weniger Gründen. Für Bedienstete des § 71 Abs 11 (Eintritt
 vor dem Monatsersten nach Kundmachung von LGBl. 2300-47, ohne Antrag nach Abs 14) gelten ältere, im RIS nicht konsolidierte
-Regeln: Die Funktionen geben `none`. Ob jemand darunter fällt, ist eine Eingabe.
+Regeln: Die Funktionen geben `none`. Ob jemand darunter fällt, ist eine Eingabe. Die reinen Rechenschritte `kuerzendeTage` und
+`nachKuerzung` haben keinen Stichtag.
 
 ## Rechtsprechung
 
@@ -43,7 +44,7 @@ Abgefragt am 25. 12. 2026 mit ‚NÖ LVBG‘ (Justiz sieben, Vwgh zwei Rechtssä
 * **Der höhere Urlaub gilt schon im Jahr des 43. Geburtstags** (`hoehe_grenze_43`), auch wenn dieser am 31. Dezember liegt.
 * **Im Eintrittsjahr wird aufgerundet**: ein begonnener Monat gibt bei 200 Stunden 17 Stunden (`eintrittsjahr_beispiel`).
 * **Was schon genommen ist, bleibt** (`kuerzung_nie_unter_verbraucht`); wie der Rest gekürzt wird, ist bei teilweise verbrauchtem
-  Urlaub offen (`kuerzung_beispiele`).
+  Urlaub offen (`kuerzung_beispiele_noelvbg`).
 
 ## Lesarten
 
@@ -176,7 +177,7 @@ theorem kuerzung_nie_unter_verbraucht (a v t j : Nat) : v ≤ kuerzungGesamt a v
 
 /-- 200 Stunden, 73 von 365 Tagen Freistellung, nichts verbraucht: 160 Stunden. Mit 100 verbrauchten gehen die Lesarten auseinander
 (160 oder 180). Ein Tag Freistellung kostet 200 Stunden nichts (Aufrundung). -/
-theorem kuerzung_beispiele :
+theorem kuerzung_beispiele_noelvbg :
     nachKuerzung 200 0 73 365 = some 160 ∧ nachKuerzung 200 100 73 365 = none ∧ kuerzungGesamt 200 100 73 365 = 160 ∧
     kuerzungRest 200 100 73 365 = 180 ∧ nachKuerzung 200 0 1 365 = some 200 ∧ nachKuerzung 240 0 365 365 = some 0 := by decide
 

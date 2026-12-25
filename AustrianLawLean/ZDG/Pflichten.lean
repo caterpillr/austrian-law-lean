@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Zivildienst: Geheimhaltung, Haftung und außerordentliche Beschwerde (§§ 23, 24, 36, 37 ZDG)
@@ -45,7 +46,7 @@ Abgefragt am 25. Dezember 2026 (Rechtssätze im RIS): VwGH und OGH zu ZDG §§ 2
 * **Wer beim Bund zugewiesen ist, haftet dem Bund nach Abs 1 (`haftung_bund`):** Gegenüber dem Bund gilt außerhalb von Einrichtungen des
   Bundes immer das Organhaftpflichtgesetz, auch wenn nicht in Vollziehung der Gesetze gehandelt wurde; in Einrichtungen des Bundes ist der
   Bund der Rechtsträger, und es hängt an der Vollziehung.
-* **Nach zwei Jahren hilft auch späte Kenntnis nicht (`beschwerde_zwei_jahre`):** Nach dem Wegfall des Beschwerdegrundes endet das Recht
+* **Nach zwei Jahren hilft auch späte Kenntnis nicht (`beschwerde_zwei_jahre`):** Zum Beispiel: Nach dem Wegfall des Beschwerdegrundes endet das Recht
   spätestens nach zwei Jahren, auch wenn die Jahresfrist ab Kenntnis noch liefe.
 
 ## Nicht modelliert
@@ -71,7 +72,15 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 def seitDienstpflichten2025 : Datum := ⟨2025, 9, 1⟩
 
 /-- § 23 Abs 1 Satz 2: Die Dienstzeit unterschreitet nicht die der gleichartig Beschäftigten (Minuten je Woche).
-    @key 10005603/p23/abs1/satz2 -/
+    @key 10005603/p23/abs1/satz2
+    @nicht-modelliert 10005603/p23/abs1/satz1: Verweis auf die Einrichtungsordnung für die Dienstzeit; keine Zahl.
+    @nicht-modelliert 10005603/p23/abs1/satz3: Mindestmaß an Schlaf ohne Zahl.
+    @nicht-modelliert 10005603/p23/abs1/satz4: Verordnungsermächtigung.
+    @nicht-modelliert 10005603/p23/abs4/satz1: Ausfolgung des Abzeichens durch die Zivildienstserviceagentur.
+    @nicht-modelliert 10005603/p23/abs4/satz2: Tragepflicht während des Einsatzes.
+    @nicht-modelliert 10005603/p23/abs4/satz4: Verbot der missbräuchlichen Verwendung und Veräußerung.
+    @nicht-modelliert 10005603/p23/abs4/satz5: Anspruch auf neuerliche Ausfolgung; die Voraussetzung steht in Satz 6.
+    @nicht-modelliert 10005603/p23/abs4/satz7: Verordnungsermächtigung zur Gestaltung. -/
 def dienstzeitMindestensErfuellt (am : Datum) (dienstMinuten vergleichMinuten : Nat) : Option Bool :=
   if Datum.lt am seitDienstpflichten2025 then none else some (decide (vergleichMinuten ≤ dienstMinuten))
 
@@ -168,7 +177,8 @@ def seitBeschwerde2014 : Datum := ⟨2014, 1, 1⟩
 
 /-- § 37 Abs 1 und 1a: Kann die außerordentliche Beschwerde am Tag `tag` noch eingebracht werden? Ohne erfolglose Schlichtung nie.
     Erloschen ein Jahr nach Kenntnis, jedenfalls zwei Jahre nach Wegfall (`wegfall`, `none`: noch nicht weggefallen). Ob sich das Ende an
-    einem freien Tag verschiebt, ordnet der Text nicht an: Beide Enden werden gerechnet (rechnerisch und nach `regel`), dazwischen `offen`. `none` vor dem 1. Jänner 2014.
+    einem freien Tag verschiebt, ordnet der Text nicht an: Beide Enden werden gerechnet (rechnerisch und nach `regel`), dazwischen `offen`.
+    Berührt eine Frist das Frühjahr 2020, bleibt sie bis zum verlängerten Ende `offen`. `none` vor dem 1. Jänner 2014.
     @key 10005603/p37/abs1
     @key 10005603/p37/abs1a
     @nicht-modelliert 10005603/p37/abs2: Aufgaben des Beirats bei der Prüfung; Verfahren. -/
@@ -179,10 +189,13 @@ def beschwerdeRechtzeitig (regel : Regel) (k : Fristkalender) (schlichtungErfolg
   else if kenntnis.jahr < 2000 ∨ (wegfall.map (·.jahr)).getD 2000 < 2000 then some .offen
   else
     let beide (t : Nat) : Ende := Ende.aus t (regel.ende k t).spaet
-    let jahr := (beide (kenntnis.plusJahre 1).toTag).rechtzeitig tag.toTag
+    let grenze (start ende : Datum) : Wertung :=
+      GrundverkehrFrist.offenBis ((beide ende.toTag).rechtzeitig tag.toTag) (GrundverkehrFrist.beruehrt2020 start ende)
+        (GrundverkehrFrist.endeAvgOderArt5 (GrundverkehrFrist.verlaengertAntrag start ende)) tag
+    let jahr := grenze kenntnis (kenntnis.plusJahre 1)
     some <| match wegfall with
       | none => jahr
-      | some w => Wertung.und jahr ((beide (w.plusJahre 2).toTag).rechtzeitig tag.toTag)
+      | some w => Wertung.und jahr (grenze w (w.plusJahre 2))
 
 /-! ## Sätze -/
 
@@ -221,7 +234,8 @@ theorem beschwerde_zwei_jahre :
       beschwerdeRechtzeitig .art5 kalender2026 true ⟨2026, 6, 1⟩ none ⟨2027, 6, 1⟩ = some .ja ∧
       beschwerdeRechtzeitig .art5 kalender2026 true ⟨2026, 6, 1⟩ none ⟨2027, 6, 2⟩ = some .nein ∧
       beschwerdeRechtzeitig .art5 kalender2026 false ⟨2026, 6, 1⟩ none ⟨2026, 7, 1⟩ = some .nein ∧
-      beschwerdeRechtzeitig .art5 kalender2026 true ⟨2012, 6, 1⟩ none ⟨2013, 6, 1⟩ = none := by
+      beschwerdeRechtzeitig .art5 kalender2026 true ⟨2012, 6, 1⟩ none ⟨2013, 6, 1⟩ = none ∧
+      beschwerdeRechtzeitig .art5 kalender2026 true ⟨2019, 4, 1⟩ none ⟨2020, 4, 15⟩ = some .offen := by
   decide +kernel
 
 /-- Endet die Frist an einem Samstag (20. Juni 2026), ist der folgende Montag offen. -/

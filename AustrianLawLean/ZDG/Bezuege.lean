@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.HGG.Verjaehrung
 
 /-!
@@ -169,8 +170,11 @@ def dreissigstelAntritt (antrittsTag monatsLaenge : Nat) : Nat :=
 def dreissigstelEnde (endTag monatsLaenge : Nat) : Nat :=
   if monatsLaenge ≤ endTag then 30 else endTag
 
-/-- § 25a Abs 3: Betrag zu `dreissigstel` Dreißigsteln (ungerundet; das Gesetz nennt hier keine Rundung). -/
+/-- § 25a Abs 3: Betrag zu `dreissigstel` Dreißigsteln, ungerundet. -/
 def anteilsBetrag (monatsCent dreissigstel : Nat) : Rat := (monatsCent * dreissigstel : Nat) / 30
+
+/-- § 54 Abs 3 HGG 2001 (über § 32 Abs 2 ZDG): der ausgezahlte Betrag, kaufmännisch auf ganze Cent gerundet. -/
+def auszahlungsBetrag (monatsCent dreissigstel : Nat) : Nat := (2 * monatsCent * dreissigstel + 30) / 60
 
 /-- § 25 Abs 4: Tage, die in den Zivildienst nicht eingerechnet werden (§ 15), bringen keinen Anspruch.
     @key 10005603/p25/abs4 -/
@@ -239,20 +243,32 @@ def zivildienstgeld (am : Datum) (g : Gebiet) (gebietskoerperschaft : Bool) (beh
       | .nein => some satz
       | .offen => none
 
-/-- § 28 Abs 5: Bei Bruchteilen eines Monats für jeden Kalendertag ein Dreißigstel; für nicht eingerechnete Zeiten nichts.
+/-- § 28 Abs 5: Der volle Monat bringt den Monatsbetrag; bei Bruchteilen eines Monats für jeden Kalendertag ein Dreißigstel, höchstens
+    der Monatsbetrag; für nicht eingerechnete Zeiten nichts.
     @key 10005603/p28/abs5 -/
-def zivildienstgeldAnteil (monatsCent tage nichtEingerechnet : Nat) : Rat :=
-  anteilsBetrag monatsCent (anspruchTage tage nichtEingerechnet)
+def zivildienstgeldAnteil (monatsCent monatsLaenge tage nichtEingerechnet : Nat) : Rat :=
+  if monatsLaenge ≤ anspruchTage tage nichtEingerechnet then monatsCent
+  else anteilsBetrag monatsCent (min 30 (anspruchTage tage nichtEingerechnet))
 
 /-- § 28a Abs 2: Bei festgestelltem Verstoß (§ 55 Abs 5) darf der Bund eine Aushilfe bis zur Höhe der monatlichen Leistungen gewähren.
-    Eine Ermächtigung, kein Anspruch: `offen` statt `ja`, wenn die Höhe passt.
+    Eine Ermächtigung, kein Anspruch: `offen` statt `ja`, wenn die Höhe passt. `offen` auch vor 2023.
     @key 10005603/p28a/abs2 -/
-def aushilfeMoeglich (verstossFestgestellt : Bool) (aushilfeCent monatsCent : Nat) : Wertung :=
-  if !verstossFestgestellt ∨ monatsCent < aushilfeCent then .nein else .offen
+def aushilfeMoeglich (am : Datum) (verstossFestgestellt : Bool) (aushilfeCent monatsCent : Nat) : Wertung :=
+  if Datum.lt am seitFahrten2023 then .offen
+  else if !verstossFestgestellt ∨ monatsCent < aushilfeCent then .nein else .offen
 
 /-! ## § 31: Fahrtkosten -/
 
-/-- Die Reisen des § 31 Abs 1. -/
+/-- Die Reisen des § 31 Abs 1.
+    @key 10005603/p31/abs1/satz1
+    @key 10005603/p31/abs1/z1
+    @key 10005603/p31/abs1/z2
+    @key 10005603/p31/abs1/z3
+    @key 10005603/p31/abs1/z5
+    @key 10005603/p31/abs1/z6
+    @key 10005603/p31/abs1/z6a
+    @key 10005603/p31/abs1/z7
+    @key 10005603/p31/abs1/z8 -/
 inductive Reise where
   | antritt | rueckkehrEnde | freistellung | monatsfahrt | versetzung | taeglichImDienstort | ueberwachung
   | taeglichAusWohnung | auftrag
@@ -285,10 +301,11 @@ def monatsfahrten (am : Datum) (ordentlich endeOderFreistellungImMonat : Bool) (
     | .offen => none
 
 /-- § 31 Abs 1 letzter Satz: Mit einer bundesweit gültigen Netzkarte gilt der Ersatz als abgegolten, außer in schlecht angebundenen
-    Gebieten für die Reisen nach Z 1 bis 4 (Abs 7 bleibt unberührt; letzter Satz des Abs 1).
+    Gebieten für die Reisen nach Z 1 bis 4 (Abs 7 bleibt unberührt; letzter Satz des Abs 1). Für die Reise der Vertrauensperson (Abs 8)
+    sagt Abs 1 nichts: `none`.
     @key 10005603/p31/abs1/s1 -/
 def ersatzAbgegolten (am : Datum) (netzkarte unterversorgt : Bool) (r : Reise) : Option Bool :=
-  if Datum.lt am seitFahrten2023 then none
+  if Datum.lt am seitFahrten2023 ∨ r = .vertrauensperson then none
   else some (netzkarte && !(unterversorgt && (r == .antritt || r == .rueckkehrEnde || r == .freistellung || r == .monatsfahrt)))
 
 /-- § 31 Abs 5 Satz 2: Nachweis binnen drei Tagen nur für die Fahrten nach Z 1, 3, 4 und 5.
@@ -302,6 +319,7 @@ def nachweisPflicht : Reise → Bool
     Offen ist es für die Rückreise in schlecht angebundenen Gebieten (Abs 7 verweist auf Abs 5) und für die Vertrauensperson (Abs 8,
     „sinngemäß“). Mit Fahrschein oder ohne Nachweispflicht `nein`; die Netzkarte steht in `ersatzAbgegolten`.
     @key 10005603/p31/abs5/satz3
+    @nicht-modelliert 10005603/p31/abs5/satz1: Ersatz in bestimmten Fällen auf Verlangen der Einfachheit und Zweckmäßigkeit wegen; Verwaltungsentscheidung.
     @nicht-modelliert 10005603/p31/abs2: Höhe nach dem günstigsten Massenbeförderungsmittel und der Reisegebührenvorschrift; Tarife sind nicht Teil des Gesetzes.
     @nicht-modelliert 10005603/p31/abs3: Ermächtigung zu Pauschalsätzen durch Verordnung.
     @nicht-modelliert 10005603/p31/abs7: Höhe des Ersatzes in schlecht angebundenen Gebieten; die Folge für die Nachweisfrist steht in `erloschen` als `offen`.
@@ -315,7 +333,8 @@ def erloschen (r : Reise) (fahrschein unterversorgt : Bool) (regel : Regel) (k :
 
 /-- § 31 Abs 6: Auszahlung binnen zwei Monaten nach Beendigung der Reise (Z 1 bis 5, ohne Fahrschein), rechnerisches Ende.
     @key 10005603/p31/abs6 -/
-def auszahlungBis (reiseEnde : Datum) : Datum := reiseEnde.plusMonate 2
+def auszahlungBis (reiseEnde : Datum) : Option Datum :=
+  if Datum.lt reiseEnde seitFahrten2023 then none else some (reiseEnde.plusMonate 2)
 
 /-- Zeitraum, in dem die Vergütung nach Z 6 und 7 eingestellt ist. -/
 structure Einstellung where
@@ -343,6 +362,7 @@ def einstellungNach (ablauf rueckkehr : Datum) : Einstellungsfolge :=
     der Text nicht: Der Monat endet am gleichbezeichneten Tag oder am Tag davor; weichen die Ergebnisse ab, `offen`. Am Wochenende wird
     nicht verschoben (**Lesart**: am Ablauf hängt keine Handlung). Fällt die Abwesenheit auf Krankheit oder Dienstfreistellung
     (`krankOderFrei`), steht Satz 1 (Anspruch unberührt) neben Satz 2: eine Einstellung ist dann `offen`.
+    @key 10005603/p31/abs4/satz1
     @key 10005603/p31/abs4/satz2 -/
 def einstellung (beginn rueckkehr : Datum) (krankOderFrei : Bool) : Einstellungsfolge :=
   if Datum.lt beginn seitFahrten2023 then .offen else
@@ -352,21 +372,30 @@ def einstellung (beginn rueckkehr : Datum) (krankOderFrei : Bool) : Einstellungs
   else if krankOderFrei && a ≠ .keine then .offen
   else a
 
+/-- Beginn am Monatsende: Der Monat ab 31. Jänner endet Ende Februar; ein Beginn am 1. März lässt den April frei. -/
+example : einstellung ⟨2026, 1, 31⟩ ⟨2026, 2, 27⟩ false = .keine ∧ einstellung ⟨2026, 1, 31⟩ ⟨2026, 4, 2⟩ false = .ein ⟨⟨2026, 3, 1⟩, ⟨2026, 4, 30⟩⟩ ∧
+    einstellung ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ false = .keine ∧ einstellung ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ false = .offen := by decide +kernel
+
 /-! ## § 32: Auszahlung und Übergenuss -/
 
 /-- § 32 Abs 2 und 8: Die Pauschalvergütung für den Monat ist bis zum Ersten des folgenden Monats auszuzahlen (**Lesart**: »jeden
-    Folgenmonats« ist der Monat nach dem Bezugsmonat); für Bezugsmonate bis Juli 2024 `none` (damals bis zum 15.), ebenso im Einsatz
-    nach § 21 Abs 1 (Abs 8 erlaubt dort Abweichungen).
+    Folgenmonats« ist der Monat nach dem Bezugsmonat). Nach § 54 Abs 1 HGG 2001 (über § 32 Abs 2 Satz 2) wird ein Auszahlungstag, der auf
+    Samstag, Sonntag oder gesetzlichen Feiertag fällt, auf den vorangehenden Werktag vorgezogen. Ob der Satz „Dies gilt nicht für Beträge,
+    die unbar ausgezahlt werden“ auch diese Regel oder nur die für Dienstfreistellungen ausnimmt, ist offen: Das Ergebnis nennt den
+    vorgezogenen und den unverschobenen Tag. Für Bezugsmonate bis Juli 2024 `none` (damals bis zum 15.), ebenso im Einsatz nach § 21 Abs 1
+    (Abs 8 erlaubt dort Abweichungen).
     @key 10005603/p32/abs2
     @nicht-modelliert 10005603/p32/abs4: Bescheid auf Antrag; Verfahren.
     @nicht-modelliert 10005603/p32/abs7: Zuständigkeit des Bundesverwaltungsgerichts.
     @nicht-modelliert 10005603/p32/abs8: Abweichende Auszahlung im Einsatz; `auszahlungSpaetestens` gibt dort `none`.
     @key 10005603/p32a/abs2
     @nicht-modelliert 10005603/p32a/abs1: Befugnis zur Überweisung auf ein Bezugskonto. -/
-def auszahlungSpaetestens (d : Dienst) (jahr monat : Nat) : Option Datum :=
+def auszahlungSpaetestens (d : Dienst) (k : Fristkalender) (jahr monat : Nat) : Option (Datum × Datum) :=
   if d = .einsatz21 then none
   else if Datum.lt ⟨jahr, monat, 1⟩ ⟨2024, 8, 1⟩ then none
-  else some (if monat = 12 then ⟨jahr + 1, 1, 1⟩ else ⟨jahr, monat + 1, 1⟩)
+  else
+    let erster : Datum := if monat = 12 then ⟨jahr + 1, 1, 1⟩ else ⟨jahr, monat + 1, 1⟩
+    some (Datum.ofTag (rueckVerschiebeP (Regel.art5.frei k false) AustrianLawLean.AVG.Fristen.maxVerschiebung erster.toTag), erster)
 
 /-- § 32 Abs 5 und Abs 6 (Widerruf der Zivildiensterklärung) mit § 55 Abs 1 HGG 2001: zu Unrecht empfangene Bezüge sind zu ersetzen, soweit sie nicht in gutem Glauben empfangen
     wurden.
@@ -378,31 +407,34 @@ def uebergenussErsatz (zuUnrecht : Bool) (guterGlaube : Wertung) : Wertung :=
 /-! ## § 34 und § 34b: Familienunterhalt und Entschädigung -/
 
 /-- § 34 Abs 1: Familienunterhalt, Partnerunterhalt und Wohnkostenbeihilfe im ordentlichen Zivildienst und im Einsatz nach § 8a Abs 6,
-    der an ihn anschließt.
+    der an ihn anschließt, „wie er einem Wehrpflichtigen nach § 23 HGG 2001 zusteht“: Die Dienstart ist notwendig (`nein` sonst), die
+    Voraussetzungen des HGG 2001 sind nicht geprüft (`offen`).
     @key 10005603/p34/abs1
     @nicht-modelliert 10005603/p34/abs2: Gleichstellungen für die sinngemäße Anwendung des HGG 2001.
     @nicht-modelliert 10005603/p34/abs3: Zuständigkeit, Antragstellung und Auszahlung im Verfahren.
     @nicht-modelliert 10005603/p34/abs4: Zuständigkeit des Bundesverwaltungsgerichts.
     @nicht-modelliert 10005603/p34/abs5: Ausgleich in Härtefällen ohne Rechtsanspruch; Ermessen.
     @nicht-modelliert 10005603/p34b/abs2: Zuständigkeit und Verweise auf das HGG 2001 für die Bemessung. -/
-def familienunterhaltAnspruch (am : Datum) (d : Dienst) (anschliessend : Bool) : Option Bool :=
+def familienunterhaltAnspruch (am : Datum) (d : Dienst) (anschliessend : Bool) : Option Wertung :=
   if Datum.lt am seitFamilienunterhalt2024 then none
   else some <| match d with
-    | .ordentlich => true
-    | .einsatz8a => anschliessend
-    | .einsatz21 => false
+    | .ordentlich => .offen
+    | .einsatz8a => if anschliessend then .offen else .nein
+    | .einsatz21 => .nein
 
-/-- § 34b Abs 1: Entschädigung oder Fortzahlung der Dienstbezüge nur im außerordentlichen Zivildienst nach § 21 Abs 1.
+/-- § 34b Abs 1: Entschädigung oder Fortzahlung der Dienstbezüge nur im außerordentlichen Zivildienst nach § 21 Abs 1, „wie er einem
+    Wehrpflichtigen zusteht“: Die Dienstart ist notwendig (`nein` sonst), die Voraussetzungen des HGG 2001 sind nicht geprüft (`offen`).
     @key 10005603/p34b/abs1 -/
-def entschaedigungAnspruch (am : Datum) (d : Dienst) : Option Bool :=
-  if Datum.lt am seitFahrten2023 then none else some (decide (d = .einsatz21))
+def entschaedigungAnspruch (am : Datum) (d : Dienst) : Option Wertung :=
+  if Datum.lt am seitFahrten2023 then none else some (if d = .einsatz21 then .offen else .nein)
 
 /-! ## § 76b Abs 8: Verjährung -/
 
 /-- § 76b Abs 8: Vermögensrechtliche Ansprüche auf Grund des § 28 Abs 1 (Verpflegung, Ausbildung, Bekleidung, Versicherungsbeiträge,
     Pauschalvergütung) sind rechtzeitig geltend gemacht bis sechs Monate nach dem Ende des ordentlichen Zivildienstes. Ob sich das Ende
-    an einem freien Tag verschiebt, ordnet der Text nicht an: rechnerisches und nach `regel` verschobenes Ende, dazwischen `offen`. `offen`
-    auch vor 2011.
+    an einem freien Tag verschiebt, ordnet der Text nicht an: rechnerisches und nach `regel` verschobenes Ende, dazwischen `offen`. Berührt
+    die Frist das Frühjahr 2020 (welches COVID-19-Gesetz den Anspruch erfasst, ist offen), bleibt sie bis zum verlängerten Ende `offen`.
+    `offen` auch vor 2011.
     @key 10005603/p76b/abs8
     @nicht-modelliert 10005603/p76b/abs1: Übergang für vor dem 1. März 1997 angetretene Dienste.
     @nicht-modelliert 10005603/p76b/abs2: Übergang für Zivildiensterklärungen vor 1997.
@@ -421,7 +453,9 @@ def anspruchRechtzeitig (regel : Regel) (k : Fristkalender) (dienstEnde geltend 
   if Datum.lt dienstEnde ⟨2011, 1, 1⟩ ∨ geltend.jahr < 2000 then .offen
   else
     let t := (dienstEnde.plusMonate 6).toTag
-    (Ende.aus t (regel.ende k t).spaet).rechtzeitig geltend.toTag
+    GrundverkehrFrist.offenBis ((Ende.aus t (regel.ende k t).spaet).rechtzeitig geltend.toTag)
+      (GrundverkehrFrist.beruehrt2020 dienstEnde (dienstEnde.plusMonate 6))
+      (GrundverkehrFrist.endeAvgOderArt5 (GrundverkehrFrist.verlaengertAntrag dienstEnde (dienstEnde.plusMonate 6))) geltend
 
 /-! ## Sätze -/
 
@@ -477,7 +511,8 @@ theorem verguetung_antritt_monoton (t l : Nat) (h : 1 ≤ t) (hl : l ≤ 31) : d
   unfold dreissigstelAntritt
   split <;> split <;> omega
 
-example : anteilsBetrag 62560 (dreissigstelAntritt 6 31) = 162656 / 3 := by decide +kernel
+example : anteilsBetrag 62560 (dreissigstelAntritt 6 31) = 162656 / 3 ∧ auszahlungsBetrag 62560 (dreissigstelAntritt 6 31) = 54219 := by
+  decide +kernel
 
 /-- Genau zwei Stunden: eigene Wohnung und Fahrtkosten; eine Minute mehr: Unterbringung. -/
 theorem zwei_stunden :
@@ -517,10 +552,11 @@ theorem zivildienstgeld_faelle :
   decide
 
 /-- Wer 15 von 30 Tagen leistet, bringt dem Rechtsträger die halbe Rettungsgeld-Höhe. -/
-example : zivildienstgeldAnteil 74000 15 0 = 37000 ∧ zivildienstgeldAnteil 74000 30 15 = 37000 := by decide +kernel
+example : zivildienstgeldAnteil 74000 30 15 0 = 37000 ∧ zivildienstgeldAnteil 74000 30 30 15 = 37000 ∧
+    zivildienstgeldAnteil 74000 28 28 0 = 74000 ∧ zivildienstgeldAnteil 74000 31 31 0 = 74000 := by decide +kernel
 
-example : aushilfeMoeglich true 60000 62560 = .offen ∧ aushilfeMoeglich true 70000 62560 = .nein ∧
-    aushilfeMoeglich false 1 62560 = .nein := by decide
+example : aushilfeMoeglich ⟨2026, 1, 1⟩ true 60000 62560 = .offen ∧ aushilfeMoeglich ⟨2026, 1, 1⟩ true 70000 62560 = .nein ∧
+    aushilfeMoeglich ⟨2026, 1, 1⟩ false 1 62560 = .nein ∧ aushilfeMoeglich ⟨2022, 12, 31⟩ false 1 62560 = .offen := by decide
 
 /-- Vier Monatsfahrten nur im ordentlichen Dienst ohne Ende oder Freistellung im Monat. -/
 theorem monatsfahrten_faelle :
@@ -556,9 +592,10 @@ theorem fahrtnachweis_grenze :
   decide +kernel
 
 example : ersatzAbgegolten ⟨2026, 1, 1⟩ true false .antritt = some true ∧ ersatzAbgegolten ⟨2026, 1, 1⟩ true true .antritt = some false ∧
-    ersatzAbgegolten ⟨2026, 1, 1⟩ true true .taeglichAusWohnung = some true ∧ ersatzAbgegolten ⟨2026, 1, 1⟩ false false .antritt = some false := by decide
+    ersatzAbgegolten ⟨2026, 1, 1⟩ true true .taeglichAusWohnung = some true ∧ ersatzAbgegolten ⟨2026, 1, 1⟩ false false .antritt = some false ∧
+    ersatzAbgegolten ⟨2026, 1, 1⟩ true false .vertrauensperson = none := by decide
 
-example : auszahlungBis ⟨2026, 12, 31⟩ = ⟨2027, 2, 28⟩ := by decide
+example : auszahlungBis ⟨2026, 12, 31⟩ = some ⟨2027, 2, 28⟩ ∧ auszahlungBis ⟨2022, 12, 31⟩ = none := by decide
 
 /-- Abwesenheit ab 10. Jänner 2026: bis 10. Februar ist es ein Monat, bei Rückkehr im Februar ist nichts einzustellen, bei Rückkehr am
     2. März der März; bei Krankheit `offen`. Beginn am 1. Jänner und Rückkehr am 15. Februar: offen, ob der Februar einzustellen ist. -/
@@ -568,17 +605,21 @@ theorem verguetung_einstellung_grenzen :
       einstellung ⟨2026, 1, 10⟩ ⟨2026, 3, 2⟩ true = .offen ∧ einstellung ⟨2026, 1, 1⟩ ⟨2026, 2, 15⟩ false = .offen := by
   decide +kernel
 
-example : auszahlungSpaetestens .ordentlich 2026 12 = some ⟨2027, 1, 1⟩ ∧ auszahlungSpaetestens .ordentlich 2024 7 = none ∧
-    auszahlungSpaetestens .ordentlich 2024 8 = some ⟨2024, 9, 1⟩ ∧ auszahlungSpaetestens .einsatz21 2026 1 = none := by decide
+/-- Fällt der Monatserste auf Neujahr oder ein Wochenende, liegt der vorgezogene Tag davor. -/
+example : auszahlungSpaetestens .ordentlich kalender2026 2026 12 = some (⟨2026, 12, 31⟩, ⟨2027, 1, 1⟩) ∧
+    auszahlungSpaetestens .ordentlich kalender2026 2024 7 = none ∧
+    auszahlungSpaetestens .ordentlich kalender2026 2024 8 = some (⟨2024, 8, 30⟩, ⟨2024, 9, 1⟩) ∧
+    auszahlungSpaetestens .ordentlich kalender2026 2026 10 = some (⟨2026, 10, 30⟩, ⟨2026, 11, 1⟩) ∧
+    auszahlungSpaetestens .einsatz21 kalender2026 2026 1 = none := by decide +kernel
 
 example : uebergenussErsatz true .nein = .ja ∧ uebergenussErsatz true .ja = .nein ∧ uebergenussErsatz true .offen = .offen ∧
     uebergenussErsatz false .nein = .nein := by decide
 
-/-- Im Einsatz nach § 21 Abs 1 gibt es Entschädigung, aber keinen Familienunterhalt; im ordentlichen Dienst umgekehrt. -/
+/-- Die Entschädigung ist nur im Einsatz nach § 21 Abs 1 möglich, der Familienunterhalt dort ausgeschlossen; im ordentlichen Dienst umgekehrt. -/
 theorem entschaedigung_statt_familienunterhalt :
-    entschaedigungAnspruch ⟨2026, 1, 1⟩ .einsatz21 = some true ∧ familienunterhaltAnspruch ⟨2026, 1, 1⟩ .einsatz21 true = some false ∧
-      entschaedigungAnspruch ⟨2026, 1, 1⟩ .ordentlich = some false ∧ familienunterhaltAnspruch ⟨2026, 1, 1⟩ .ordentlich false = some true ∧
-      familienunterhaltAnspruch ⟨2026, 1, 1⟩ .einsatz8a false = some false := by
+    entschaedigungAnspruch ⟨2026, 1, 1⟩ .einsatz21 = some .offen ∧ familienunterhaltAnspruch ⟨2026, 1, 1⟩ .einsatz21 true = some .nein ∧
+      entschaedigungAnspruch ⟨2026, 1, 1⟩ .ordentlich = some .nein ∧ familienunterhaltAnspruch ⟨2026, 1, 1⟩ .ordentlich false = some .offen ∧
+      familienunterhaltAnspruch ⟨2026, 1, 1⟩ .einsatz8a false = some .nein := by
   decide
 
 /-- Sechs Monate nach Dienstende am 31. März 2026 ist der 30. September 2026 (Mittwoch). -/
@@ -586,7 +627,9 @@ theorem zdg_verjaehrung_grenze :
     anspruchRechtzeitig .art5 kalender2026 ⟨2026, 3, 31⟩ ⟨2026, 9, 30⟩ = .ja ∧
       anspruchRechtzeitig .art5 kalender2026 ⟨2026, 3, 31⟩ ⟨2026, 10, 1⟩ = .nein ∧
       anspruchRechtzeitig .art5 kalender2026 ⟨2026, 4, 4⟩ ⟨2026, 10, 5⟩ = .offen ∧
-      anspruchRechtzeitig .art5 kalender2026 ⟨2010, 3, 31⟩ ⟨2010, 4, 1⟩ = .offen := by
+      anspruchRechtzeitig .art5 kalender2026 ⟨2010, 3, 31⟩ ⟨2010, 4, 1⟩ = .offen ∧
+      anspruchRechtzeitig .art5 kalender2026 ⟨2019, 9, 30⟩ ⟨2020, 4, 15⟩ = .offen ∧
+      anspruchRechtzeitig .art5 kalender2026 ⟨2019, 9, 30⟩ ⟨2020, 6, 1⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.ZDG.Bezuege

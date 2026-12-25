@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # NÖ LVBG: Ersatz der Aus- und Weiterbildungskosten und Verjährung (§§ 60a, 42)
@@ -52,7 +53,7 @@ aufgewendeten Ausbildungskosten zu berücksichtigen ist.« Ob das Gleiche für d
 
 * **Seit dem 10. Dezember 2024 ist es eine Freigrenze** (`freigrenze_grenze`): 2 500 Euro sind frei, 2 500,01 Euro sind ganz zu ersetzen.
 * **Nach 60 vollendeten Monaten ist nichts mehr zu ersetzen** (`ersatz_null_nach_60`), auch ohne die Fünfjahresregel des Abs 3 Z 1.
-* **Der Ersatz sinkt mit jedem vollendeten Monat nie wieder** (`rest_monoton`).
+* **Der Ersatz sinkt mit jedem vollendeten Monat nie wieder** (`rest_monoton_noelvbg`).
 * **Die unbillige Härte lässt die Höhe offen**: Das Modell gibt eine Obergrenze, nicht null (`haerte_offen`).
 
 ## Lesarten
@@ -74,11 +75,11 @@ aufgewendeten Ausbildungskosten zu berücksichtigen ist.« Ob das Gleiche für d
 * Mehrere Ausbildungen mit verschiedenen Enden: Die Funktion nimmt eine abgeschlossene Ausbildung (mehrere sachlich
   zusammenhängende Teile zählen als eine); die Freigrenze gilt für die Kosten insgesamt.
 * Ob die Voraussetzungen des § 61 Abs 2 lit d und f oder des § 63 Abs 5 vorliegen (Eingaben).
-* Hemmung und Unterbrechung der Verjährung (§ 42 Satz 2): Steht eine fest, gibt `verjaehrt` `none`. Ob die
-  COVID-19-Fristenunterbrechung 2020 auf § 42 wirkt, ist nicht geprüft; wer das bejaht, gibt sie als Hemmung ein.
+* Sonstige Hemmung und Unterbrechung der Verjährung (§ 42 Satz 2): Steht eine fest, gibt `verjaehrt` `none`. Die Nichteinrechnung des
+  Frühjahrs 2020 (§ 2 1. COVID-19-JuBG) ist gerechnet.
 -/
 
--- Modultabelle: §§ 42, 60a NÖ LVBG (Ersatz der Ausbildungskosten, Verjährung) | `freigrenze_grenze`, `ersatz_null_nach_60`, `rest_monoton`, `haerte_offen`
+-- Modultabelle: §§ 42, 60a NÖ LVBG (Ersatz der Ausbildungskosten, Verjährung) | `freigrenze_grenze`, `ersatz_null_nach_60`, `rest_monoton_noelvbg`, `haerte_offen`
 
 namespace AustrianLawLean.NOeLVBG.Ausbildungskosten
 
@@ -99,7 +100,7 @@ def vollendeteMonate (ausbildungsende ende : Datum) : Nat :=
   (12 * ende.jahr + ende.monat) + (if letzter then 1 else 0) - (12 * ausbildungsende.jahr + ausbildungsende.monat) - 1
 
 /-- Ausbildung endet im Jänner 2026: Ende am 15. Februar: kein Monat; am 28. Februar: einer; am 31. Jänner 2031: 60. -/
-theorem monate_beispiele :
+theorem monate_beispiele_noelvbg :
     vollendeteMonate ⟨2026, 1, 20⟩ ⟨2026, 2, 15⟩ = 0 ∧ vollendeteMonate ⟨2026, 1, 20⟩ ⟨2026, 2, 28⟩ = 1 ∧
     vollendeteMonate ⟨2026, 1, 20⟩ ⟨2026, 1, 31⟩ = 0 ∧ vollendeteMonate ⟨2026, 1, 20⟩ ⟨2031, 1, 31⟩ = 60 := by decide
 
@@ -122,13 +123,13 @@ theorem ersatz_null_nach_60 (k m : Nat) (h : 60 ≤ m) : restZaehler k m = 0 := 
 example : restZaehler 1000000 61 = 0 := ersatz_null_nach_60 1000000 61 (by omega)
 
 /-- Mehr vollendete Monate ergeben nie einen höheren Ersatz. -/
-theorem rest_monoton (k a b : Nat) (h : a ≤ b) : restZaehler k b ≤ restZaehler k a := by
+theorem rest_monoton_noelvbg (k a b : Nat) (h : a ≤ b) : restZaehler k b ≤ restZaehler k a := by
   unfold restZaehler
   split
   · exact Nat.le_refl _
   · exact Nat.mul_le_mul_left _ (by omega)
 
-example : restZaehler 500000 12 ≤ restZaehler 500000 3 := rest_monoton 500000 3 12 (by omega)
+example : restZaehler 500000 12 ≤ restZaehler 500000 3 := rest_monoton_noelvbg 500000 3 12 (by omega)
 
 /-- Wie das Dienstverhältnis endete. -/
 inductive Endart where
@@ -193,7 +194,7 @@ def beispielLage : Lage := ⟨.kuendigung, false, false, none, .nein⟩
 
 /-- 6 000 Euro, Ausbildung im Jänner 2025, Ende am 31. Jänner 2026 (12 Monate): 48/60 = 4 800 Euro. Pensionslösung, Zeitablauf und
 Z 2: nichts; vor dem 10. Dezember 2024 `none`. -/
-theorem ersatz_beispiele :
+theorem ersatz_beispiele_noelvbg :
     ersatz ⟨2025, 1, 20⟩ ⟨2026, 1, 31⟩ 600000 beispielLage = some (.ersatz (600000 * 48)) ∧
     ersatz ⟨2025, 1, 20⟩ ⟨2026, 1, 31⟩ 600000 { beispielLage with art := .einvernehmlichPension } = some .keiner ∧
     ersatz ⟨2025, 1, 20⟩ ⟨2026, 1, 31⟩ 600000 { beispielLage with art := .sonstiges } = some .keiner ∧
@@ -218,21 +219,25 @@ theorem haerte_offen :
   decide
 
 /-- §§ 42, 60a Abs 6: Ist am `tag` drei Jahre nach `beginn` verjährt? `ja` nach dem spätesten Ende, `nein` bis zum rechnerischen
-Tag, dazwischen offen. `gehemmt`: Hemmung oder Unterbrechung nach bürgerlichem Recht (nicht gerechnet). -/
+Tag, dazwischen offen. Die Zeit vom 22. März bis 30. April 2020 wird nicht eingerechnet (§ 2 1. COVID-19-JuBG, `NOR40221458`; **Lesart**,
+dass § 42 eine Klagefrist in diesem Sinn ist). `gehemmt`: sonstige Hemmung oder Unterbrechung nach bürgerlichem Recht (nicht gerechnet). -/
 def verjaehrt (k : Fristkalender) (beginn tag : Datum) (gehemmt : Wertung) : Option Wertung :=
   if beginn.jahr < 2015 ∨ tag.jahr < 2000 ∨ gehemmt ≠ .nein then none else
-  let rechnerisch := Datum.toTag (Datum.plusJahre beginn 3)
+  let ohne := Datum.toTag (Datum.plusJahre beginn 3)
+  let rechnerisch := ohne + Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht k false false (Datum.toTag beginn) ohne
   let verschoben := (Regel.zivilrecht.ende k rechnerisch).spaet
   let t := Datum.toTag tag
   some (if t ≤ rechnerisch then .nein else if verschoben < t then .ja else .offen)
 
 /-- Drei Jahre ab dem 15. März 2023 enden rechnerisch am Sonntag, dem 15. März 2026: bis dahin nicht verjährt, am Montag offen (§ 903
 ABGB), ab Dienstag verjährt. Bei Hemmung rechnet das Modell nicht. -/
-theorem verjaehrung_grenze :
+theorem verjaehrung_grenze_noelvbg :
     verjaehrt Grundlagen.Fristende.kalender2026 ⟨2023, 3, 15⟩ ⟨2026, 3, 15⟩ .nein = some .nein ∧
     verjaehrt Grundlagen.Fristende.kalender2026 ⟨2023, 3, 15⟩ ⟨2026, 3, 16⟩ .nein = some .offen ∧
     verjaehrt Grundlagen.Fristende.kalender2026 ⟨2023, 3, 15⟩ ⟨2026, 3, 17⟩ .nein = some .ja ∧
     verjaehrt Grundlagen.Fristende.kalender2026 ⟨2023, 3, 15⟩ ⟨2026, 3, 17⟩ .ja = none ∧
-    verjaehrt Grundlagen.Fristende.kalender2026 ⟨2014, 3, 15⟩ ⟨2017, 3, 17⟩ .nein = none := by decide +kernel
+    verjaehrt Grundlagen.Fristende.kalender2026 ⟨2014, 3, 15⟩ ⟨2017, 3, 17⟩ .nein = none ∧
+    verjaehrt Grundlagen.Fristende.kalender2026 ⟨2019, 6, 1⟩ ⟨2022, 7, 11⟩ .nein = some .nein ∧
+    verjaehrt Grundlagen.Fristende.kalender2026 ⟨2019, 6, 1⟩ ⟨2022, 7, 12⟩ .nein = some .ja := by decide +kernel
 
 end AustrianLawLean.NOeLVBG.Ausbildungskosten
