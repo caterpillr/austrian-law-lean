@@ -84,9 +84,8 @@ Vorgängergesetz `OrtsbildschutzG Slbg 1975` bei `Vwgh` 49 Treffer.
 ## Nicht modelliert
 
 * §§ 1 und 2 (Ziele und Begriffsbestimmungen): die Einordnung als Ankündigung oder Anlage ist eine Eingabe.
-* § 3 (grobe Beeinträchtigungen), § 7 Abs 2 (Verlängerung), § 8 (Entfernung), § 10 Abs 2 und 3 (Einzelbewilligung,
-  Kundmachung, drei Jahre Bauzeit), § 12 Abs 1 und 3 (Erhaltungspflicht), § 13, § 14, § 16 bis § 28 (Besichtigung, Kommission,
-  Förderung), § 29 bis § 35 (Ensembleschutz in der Stadt Salzburg).
+* § 10 Abs 3, § 13, § 14, § 17 bis § 28 (Evidenz, Kommission, Förderung), § 29 und § 35. Die §§ 3, 7 Abs 2, 8, 10 Abs 2, 12
+  Abs 1 und 16 Abs 1 stehen in `SbgOBG.Verfahren`, die §§ 30 bis 34 in `SbgOBG.Ensembleschutz`.
 * § 9 Abs 2: Welche Ziffer der Befreiungsverordnung erfüllt ist, ist eine Eingabe (`befreiungsverordnung`); ihre Merkmale
   (Ortsüblichkeit, Maße, Zahl) prüft der Aufrufer. § 39 Abs 8: § 9 alter Fassung galt nur bis zum Inkrafttreten einer
   solchen Verordnung.

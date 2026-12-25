@@ -62,15 +62,14 @@ Abgefragt am 22. 12. 2026 (`OrtsbildpflegeG Krnt` bei `Vwgh`, 71 Treffer; `Ortsb
 
 ## Nicht modelliert
 
-* § 1, § 2 (Begriff Ortsbild), § 5 Abs 1 und 2 (anzeigepflichtige Maßnahmen durch Verordnung; Abs 3 nur als Eingabe), § 8 (Geschäftsbezeichnungen), § 9
-  Abs 1 bis 4, 6 und 7, § 10 (Beseitigung), § 11 bis § 14.
+* § 1, § 2 (Begriff Ortsbild), § 9 Abs 1, 2 und 4, § 11 und § 13. Die §§ 5, 7 Abs 2 und 3, 8, 9 Abs 3, 6 und 7, 10, 12 und 14
+  stehen in `KtnOBG.Verfahren` (§ 5 Abs 3 nur als Eingabe).
 * § 4 Abs 1 lit a und b (Abfälle, Verwahrlosung) sind nur als Verstoß in `KtnOBG.Strafen` genannt; § 4 Abs 2 (Bauordnung).
 * Übergangsbestimmungen (Anlage, Art IV der Kundmachung LGBl. Nr. 32/1990 und Art II LGBl. Nr. 15/1990): abgelaufene
   Fiktionen für damals bestehende Anlagen.
 * Art II Abs 2 und 3 LGBl. Nr. 11/2014: Beim Inkrafttreten bestehende rechtskräftige Bewilligungen für nicht ortsfeste
   Plakatständer bleiben unberührt (das Ergebnis `anzeige` gilt für sie nicht), anhängige Bewilligungsverfahren laufen als
   Anzeigeverfahren weiter.
-* § 7 Abs 2 und 3 (Erstreckung der Bewilligung).
 
 Keine Rechtsauskunft. Siehe README.
 -/

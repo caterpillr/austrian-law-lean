@@ -1,0 +1,453 @@
+import AustrianLawLean.KtnOBG.Bewilligung
+import AustrianLawLean.Ortsbild.Fristablauf
+
+/-!
+# Kärntner Ortsbildpflegegesetz 1990 (K-OBG): Verordnung, Erstreckung, Beseitigung und Kommission
+
+Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 10000128, abgerufen am 25. Dezember 2026. § 5 (`LKT40009800`), § 7
+(`LKT12001609`), § 8 (`LKT12001610`), § 9 (`LKT12001611`), § 10 (`LKT40009803`), § 11 (`LKT40009804`), § 12 (`LKT12001614`),
+§ 14 (`LKT12001616`).
+
+**Geltungsbeginn:** wie in `KtnOBG.Bewilligung` (`KtnOBG.Bewilligung.geltungsbeginn`, 1. April 2014). Vor diesem Tag geben alle
+Funktionen `none`; die früheren Fassungen der §§ 5 und 10 sind nicht modelliert.
+
+Zitate:
+* **§ 5 Abs 2 Satz 2:** „In den Fällen des Abs. 1 lit. h hat die Behörde die Ausführung auch dann zu untersagen, wenn dem
+  Vorhaben der Flächenwidmungsplan entgegensteht.“
+* **§ 7 Abs 2:** „Der Inhaber der Bewilligung kann vor Ablauf der bewilligten Zeitdauer die Erstreckung der Bewilligung
+  beantragen. Liegen die Voraussetzungen für die Erteilung der Bewilligung vor, so ist sie für die begehrte Zeitdauer, höchstens
+  aber für fünf Jahre zu erstrecken.“
+* **§ 7 Abs 3 Satz 1:** „Die Bewilligung für die Erstreckung darf nur versagt werden, wenn ein Vorhaben nach § 6 Abs 1 eine
+  Störung oder eine Verunstaltung des erhaltenswerten Ortsbildes bewirkt oder der Schaffung eines erhaltenswerten Ortsbildes
+  abträglich ist.“
+* **§ 8 Abs 1:** „Die Gestaltung, das Anbringen und die Änderung einer am Standort der Geschäfts- und Betriebsstätte
+  anzubringenden Bezeichnung derselben hat so zu erfolgen, daß das erhaltenswerte Ortsbild weder gestört oder verunstaltet noch
+  die Schaffung eines erhaltenswerten Ortsbildes erschwert oder verhindert wird.“
+* **§ 8 Abs 3:** „Wurde ein Bescheid nach Abs 2 nicht erlassen, so hat die Behörde das Recht, demjenigen, der zur Anbringung der
+  Bezeichnung der Geschäfts- und Betriebsstätte verpflichtet ist, die im Interesse des Schutzes des Ortsbildes erforderlichen
+  Änderungen binnen angemessen festzusetzender Frist aufzutragen.“
+* **§ 9 Abs 6:** „Die Feststellung, daß keine Untersagungsgründe entgegenstehen (Abs 5), darf die Behörde bei lebenden
+  Einfriedungen auch unter der Bedingung aussprechen“.
+* **§ 10 Abs 1 Sätze 2 und 3:** „Die Gemeinde hat den Eigentümer des entfernten Gegenstandes oder den sonst Verfügungsberechtigten
+  unverzüglich mit Bescheid aufzufordern, diesen zu übernehmen. Dies gilt nicht für Müll, Unrat, Plakate und ähnliche Gegenstände
+  mit geringem Sachwert.“
+* **§ 10 Abs 2 Satz 2:** „Eine Nichtübernahme eines entfernten Gegenstandes binnen einem Monat nach einer Aufforderung, in der auf
+  die Folgen des Verfalls hingewiesen wurde, bewirkt dessen Verfall zugunsten der Gemeinde.“
+* **§ 10 Abs 4:** „Die Wiederherstellung obliegt in den Fällen, in denen Maßnahmen abweichend von einer Bewilligung, einer
+  Anzeige oder vor Wirksamkeit einer Anzeige durchgeführt wurden, dem Antragsteller oder dessen Rechtsnachfolger, im übrigen in
+  erster Linie demjenigen, der die Maßnahme veranlaßt oder gesetzt hat“.
+* **§ 12 Abs 2:** „ist beschlußfähig, wenn alle Mitglieder der Kommission (Abs 1 ) anwesend sind. Für die Beschlußfassung
+  entscheidet die Stimmenmehrheit; der Vorsitzende stimmt zuletzt ab.“
+* **§ 14 Abs 1:** „ungehinderter Zutritt zu den in Betracht kommenden Grundstücken, ausgenommen Wohnungen sowie sonstige zum
+  Hauswesen gehörende Räumlichkeiten, nach Vereinbarung eines Zeitpunktes zu gewähren.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+**Lesarten:**
+* § 10 Abs 1 Satz 3 („Dies gilt nicht für …“) wird auf die Aufforderung zur Übernahme des Satzes 2 bezogen, nicht auf die
+  Entfernung; der Ausschluss ‚ausgenommen letzter Satz‘ in Abs 3 passt dazu.
+* § 10 Abs 2 Satz 2: Der Monat läuft ab der Zustellung der Aufforderung; das Ende wird nach § 33 Abs 2 AVG und Art 5 EuFrÜb
+  gerechnet (`Grundlagen.Fristende.endeAvgOderArt5`), dazwischen ist die Antwort `offen`.
+* § 7 Abs 2: Der Antrag am letzten Tag der Dauer ist ‚vor Ablauf‘; fällt das Ende auf einen freien Tag, ist der nächste Werktag
+  `offen`.
+* § 8 Abs 3: Aus einem Feststellungsbescheid nach Abs 2 folgt nach dem Wortlaut nicht, dass kein Auftrag ergehen kann; das Modell
+  antwortet dann `offen`.
+
+**Annahme:** Die Fristen rechnen ohne die Fristunterbrechungen des Frühjahrs 2020 (COVID-19); für Zustellungen oder Anträge aus
+dieser Zeit ist das Ergebnis nicht verlässlich.
+
+## Rechtsprechung
+
+Abgefragt am 25. 12. 2026 (`OrtsbildpflegeG Krnt 1990 §10` bei `Vwgh`, 10 Treffer; `§7`, 1; `§9`, 0).
+
+* VwGH 23. 2. 1993, 92/05/0014, ECLI:AT:VWGH:1993:1992050014.X01: Für § 10 Abs 1 kommt es auf die Bewilligung bestehender
+  Werbungen im Zeitpunkt des behördlichen Einschreitens an, nicht auf eine früher einmal bestandene (ebenso VwGH 7. 12. 1993,
+  91/05/0237). Das Modell führt darum eine abgelaufene Bewilligung als `Fund.ohneBewilligung`
+  (`abgelaufen_ist_ohne_bewilligung`).
+* VwGH 6. 7. 2010, 2009/05/0231, ECLI:AT:VWGH:2010:2009050231.X02: Die Entfernung nach § 10 ist ein Akt unmittelbarer
+  verwaltungsbehördlicher Befehls- und Zwangsgewalt (kein Modellinhalt: Rechtsschutz).
+
+## Befunde
+
+* **Eine abgelaufene Werbung ist eine Werbung ohne Bewilligung** (`abgelaufen_ist_ohne_bewilligung`).
+* **Erstreckt wird nie länger als fünf Jahre** (`erstreckt_hoechstens_fuenf_jahre`).
+* **Ohne Hinweis auf den Verfall kein Verfall** (`ohne_hinweis_kein_verfall`).
+* **Der Antragsteller haftet für Abweichungen, auch wenn ein anderer sie gesetzt hat** (`abweichung_trifft_antragsteller`).
+* **Die Kommission kann mit einem Fehlenden nichts beschließen** (`nicht_alle_anwesend_kein_beschluss`).
+
+## Nicht modelliert
+
+* § 5 Abs 1: welche Maßnahmen die Verordnung des Gemeinderats für anzeigepflichtig erklärt und in welchen Teilen des
+  Ortsbereiches (Eingabe `verordnet`); § 5 Abs 3 nur als Eingabe in `KtnOBG.Bewilligung.darfAufstellen`.
+* § 8 Abs 2 (Form und Verfahren des Feststellungsbescheids) und Abs 4 (Verordnung über Gestaltung der Bezeichnungen).
+* § 10 Abs 2 Satz 1 und 3 nur als Kosten- und Haftungsaussage (`kostenpflichtig`, `entschaedigung`); die Höhe der Kosten.
+* § 11 (Bestellung der Kommissionsmitglieder, Sitzungsgeld), § 13 (Behörden), § 14 Abs 2 und 3 (Ausweis, Auskunftspflicht;
+  letztere nur als Verstoß in `KtnOBG.Strafen`).
+* Die Übergangsbestimmungen wie in `KtnOBG.Bewilligung`.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall`
+
+namespace AustrianLawLean.KtnOBG.Verfahren
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.KtnOBG.Bewilligung (geltend geltungsbeginn)
+open AustrianLawLean.Ortsbild.Fristablauf
+
+/-! ## § 5: Anzeigepflicht kraft Verordnung -/
+
+/-- Die Maßnahmen, die der Gemeinderat nach § 5 Abs 1 für anzeigepflichtig erklären kann. -/
+inductive Massnahme where
+  /-- lit a: Waren vor Geschäftslokalen. -/
+  | waren
+  /-- lit b: Leergebinde, Kisten, Verpackungsmaterial. -/
+  | leergebinde
+  /-- lit c: Anstrich von Außenwänden. -/
+  | anstrich
+  /-- lit d: Transparente. -/
+  | transparent
+  /-- lit e: Leuchtschriften; die Geschäfts- oder Betriebsstättenbezeichnung ist ausgenommen. -/
+  | leuchtschrift (bezeichnung : Bool)
+  /-- lit f: Verkaufsautomaten. -/
+  | automat
+  /-- lit g: Verkleiden von Einfriedungen mit Schilf. -/
+  | schilf
+  /-- lit h: Ablagerungs- und Lagerplätze. -/
+  | ablagerungsplatz
+  /-- lit i: Verkaufsstände; ausgenommen im Rahmen von Märkten. -/
+  | verkaufsstand (imMarkt : Bool)
+  /-- lit j: Wohnwägen in Vorgärten. -/
+  | wohnwagenImVorgarten
+  /-- lit k: Ankündigungen und Bemalungen auf Dach- oder Brandwandflächen; ausgenommen die künstlerische Gestaltung bei
+  Bemalungen. -/
+  | dachOderBrandwand (bemalung kuenstlerisch : Bool)
+  /-- lit l: Abdecken von Schaufensterglas; ausgenommen während Auslagengestaltung oder baulicher Veränderungen. -/
+  | schaufensterAbdecken (waehrendUmbau : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 1: Fällt die Maßnahme unter eine der lit a bis l? -/
+def erfasst : Massnahme → Bool
+  | .leuchtschrift bezeichnung => !bezeichnung
+  | .verkaufsstand imMarkt => !imMarkt
+  | .dachOderBrandwand bemalung kuenstlerisch => !(bemalung && kuenstlerisch)
+  | .schaufensterAbdecken waehrendUmbau => !waehrendUmbau
+  | _ => true
+
+/-- § 5 Abs 1: Anzeigepflichtig ist eine erfasste Maßnahme nur, wenn die Verordnung des Gemeinderats sie für diesen Teil des
+Ortsbereiches anzeigepflichtig macht (`verordnet`). `none`: vor `geltungsbeginn`. -/
+def anzeigepflichtig (tag : Datum) (m : Massnahme) (verordnet : Bool) : Option Bool :=
+  geltend tag (erfasst m && verordnet)
+
+/-- § 5 Abs 2: Untersagungsgründe im Anzeigeverfahren: die des § 9 Abs 4, bei lit h auch der Widerspruch zum Flächenwidmungsplan.
+`none`: vor `geltungsbeginn`. -/
+def nachVerordnungZuUntersagen (tag : Datum) (m : Massnahme) (stoert verunstaltet abtraeglich widerspruchFlaewi : Wertung) :
+    Option Wertung :=
+  geltend tag <|
+    let ortsbild := Wertung.oder stoert (Wertung.oder verunstaltet abtraeglich)
+    match m with
+    | .ablagerungsplatz => Wertung.oder ortsbild widerspruchFlaewi
+    | _ => ortsbild
+
+/-- **§ 5 Abs 2 Satz 2 nur bei lit h:** Außer beim Lagerplatz ändert der Flächenwidmungsplan an der Untersagung nichts. -/
+theorem flaechenwidmung_nur_bei_lagerplatz (tag : Datum) (m : Massnahme) (s v a f g : Wertung) (h : m ≠ .ablagerungsplatz) :
+    nachVerordnungZuUntersagen tag m s v a f = nachVerordnungZuUntersagen tag m s v a g := by
+  unfold nachVerordnungZuUntersagen
+  congr 1
+  cases m <;> first | rfl | exact absurd rfl h
+
+/-! ## § 7 Abs 2 und 3: Erstreckung -/
+
+/-- Ergebnis eines Erstreckungsantrags. -/
+inductive Erstreckung where
+  | erstreckt (monate : Nat)
+  | versagt
+  /-- Antrag erst nach Ablauf: keine Erstreckung. -/
+  | verspaetet
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 2 und 3: Antrag am Tag `antragAm`, die bewilligte Dauer endet am `ablauf`. Die Erstreckung darf nur versagt werden,
+wenn gestört oder verunstaltet oder abträglich; sonst ist für die begehrte Zeit, höchstens fünf Jahre, zu erstrecken. `none`: Antrag
+vor `geltungsbeginn`. -/
+def erstrecken (antragAm ablauf : Datum) (begehrtMonate : Nat) (stoert verunstaltet abtraeglich : Wertung) :
+    Option Erstreckung :=
+  geltend antragAm <|
+    match rechtzeitigMitOderOhneVerschiebung ablauf antragAm with
+    | .nein => .verspaetet
+    | frist =>
+      match Wertung.oder stoert (Wertung.oder verunstaltet abtraeglich), frist with
+      | .ja, .ja => .versagt
+      | .nein, .ja => .erstreckt (min begehrtMonate 60)
+      | _, _ => .offen
+
+/-- **Höchstens fünf Jahre:** Jede Erstreckung dauert höchstens 60 Monate und höchstens so lang wie begehrt. -/
+theorem erstreckt_hoechstens_fuenf_jahre (a b : Datum) (m n : Nat) (s v t : Wertung)
+    (h : erstrecken a b m s v t = some (.erstreckt n)) : n ≤ 60 ∧ n ≤ m := by
+  simp only [erstrecken, geltend] at h
+  split at h
+  · simp at h
+  · have h := Option.some.inj h
+    split at h
+    · simp at h
+    · split at h
+      · simp at h
+      · injection h with h; omega
+      · simp at h
+
+/-! ## § 8: Bezeichnungen der Geschäfts- und Betriebsstätten -/
+
+/-- § 8 Abs 1: Die Bezeichnung entspricht, wenn sie weder stört oder verunstaltet noch die Schaffung erschwert oder verhindert.
+`none`: vor `geltungsbeginn`. -/
+def bezeichnungEntspricht (tag : Datum) (stoert verunstaltet erschwert verhindert : Wertung) : Option Wertung :=
+  geltend tag (Wertung.nicht (Wertung.oder stoert (Wertung.oder verunstaltet (Wertung.oder erschwert verhindert))))
+
+/-- § 8 Abs 3: Darf die Behörde Änderungen binnen angemessener Frist auftragen? Nur wenn kein Bescheid nach Abs 2 erlassen
+wurde und die Änderungen im Interesse des Ortsbildschutzes erforderlich sind; mit Bescheid ist die Lage nicht geregelt
+(`offen`, Lesart). `none`: vor `geltungsbeginn`. -/
+def aenderungsauftragZulaessig (tag : Datum) (bescheidNachAbs2 : Bool) (erforderlich : Wertung) : Option Wertung :=
+  geltend tag (if bescheidNachAbs2 then .offen else erforderlich)
+
+/-! ## § 9 Abs 3, 6 und 7: Einfriedungen -/
+
+/-- § 9 Abs 2 und 3: Ist die Anzeige vollständig? Sonst Verbesserung nach § 13 Abs 3 AVG, und die Frist des Abs 5 läuft erst ab der
+vollständigen Anzeige. `none`: vor `geltungsbeginn`. -/
+def anzeigeVollstaendig (tag : Datum) (artLageBeschaffenheit hoehe darstellungen : Bool) : Option Bool :=
+  geltend tag (artLageBeschaffenheit && hoehe && darstellungen)
+
+/-- § 9 Abs 6: Darf die Feststellung unter der Bedingung einer Höchsthöhe ergehen? Bei lebenden Einfriedungen ja; bei anderen sagt
+die Bestimmung nichts (`offen`). `none`: vor `geltungsbeginn`. -/
+def hoehenbedingungZulaessig (tag : Datum) (lebend : Bool) : Option Wertung :=
+  geltend tag (if lebend then .ja else .offen)
+
+/-- § 9 Abs 7: Hat der Bürgermeister eine Höhe festzulegen? Eine nicht lebende Einfriedung grenzt bereits ab, im räumlichen
+Zusammenhang wird eine Hecke angelegt, und ihre Höhe verletzt in weiterer Folge Interessen des Ortsbildschutzes. `none`: vor
+`geltungsbeginn`. -/
+def heckenhoeheFestzulegen (tag : Datum) (nichtLebendeAbgrenzung heckeImZusammenhang : Bool) (hoeheVerletzt : Wertung) :
+    Option Wertung :=
+  geltend tag (if nichtLebendeAbgrenzung && heckeImZusammenhang then hoeheVerletzt else .nein)
+
+/-- § 9 Abs 6 und 7: Hält eine Hecke die festgelegte Höhe (in Zentimetern) ein? `none`: vor `geltungsbeginn`. -/
+def hoeheEingehalten (tag : Datum) (festgelegtCm hoeheCm : Nat) : Option Bool :=
+  geltend tag (decide (hoeheCm ≤ festgelegtCm))
+
+/-! ## § 10: Beseitigung -/
+
+/-- Was die Gemeinde findet (§ 10 Abs 1 und 3). -/
+inductive Fund where
+  /-- § 4 Abs 1 lit a: abgelagerte Abfälle. -/
+  | abfaelle
+  /-- § 4 Abs 1 lit c: widerrechtlich angebrachte Plakate. -/
+  | plakat
+  /-- § 5 Abs 3: Plakatständer entgegen der Verordnung. -/
+  | staenderEntgegenVerordnung
+  /-- § 6 Abs 1: ohne Bewilligung durchgeführte Maßnahme, auch nach abgelaufener Bewilligung. -/
+  | ohneBewilligung
+  /-- Abs 3: abweichend von oder vor Wirksamkeit einer Anzeige: Leergebinde, Transparente, Automaten, Plakatständer (§ 7a). -/
+  | gegenAnzeige
+  /-- Alles Übrige (Abs 4). -/
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- § 10 Abs 1 und 3: sofort zu entfernen. `none`: vor `geltungsbeginn`. -/
+def sofortZuEntfernen (tag : Datum) (f : Fund) : Option Bool :=
+  geltend tag (f != .sonstiges)
+
+/-- § 10 Abs 1 für Werbungen: Eine Bewilligung, die abgelaufen ist oder nie erteilt wurde, ist keine Bewilligung im Zeitpunkt des
+Einschreitens (92/05/0014). `ablauf`: letzter Tag der Bewilligung, `none`: nie bewilligt; `einschreiten`: Tag des behördlichen
+Einschreitens. -/
+def fundWerbung (einschreiten : Datum) (ablauf : Option Datum) : Fund :=
+  match ablauf with
+  | none => .ohneBewilligung
+  | some a => if a.toTag < einschreiten.toTag then .ohneBewilligung else .sonstiges
+
+/-- **Abgelaufen ist wie nie bewilligt** (VwGH 92/05/0014): Am Tag nach dem Ende findet die Gemeinde dasselbe vor wie bei einer nie
+bewilligten Werbung. -/
+theorem abgelaufen_ist_ohne_bewilligung (e a : Datum) (h : a.toTag < e.toTag) :
+    fundWerbung e (some a) = fundWerbung e none := by
+  simp [fundWerbung, h]
+
+/-- Der Gegenstand, für die Aufforderung zur Übernahme. -/
+inductive Gegenstand where
+  | muell
+  | unrat
+  | plakat
+  /-- Ein ähnlicher Gegenstand mit geringem Sachwert. -/
+  | aehnlichGeringwertig
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 10 Abs 1 Sätze 2 und 3, Abs 3: Muss die Gemeinde mit Bescheid zur Übernahme auffordern? Bei Müll, Unrat, Plakaten und
+ähnlich Geringwertigem nicht, außer im Fall des Abs 3 (Anzeige), wo der letzte Satz nicht gilt. `none`: vor `geltungsbeginn`. -/
+def aufforderungNoetig (tag : Datum) (f : Fund) (g : Gegenstand) : Option Bool :=
+  geltend tag <|
+    match f with
+    | .sonstiges => false
+    | .gegenAnzeige => true
+    | _ => g == .sonstiger
+
+/-- § 10 Abs 2 Satz 1: Die Kosten der Entfernung und Aufbewahrung sind dann vom Eigentümer oder Verfügungsberechtigten zu
+ersetzen. `none`: vor `geltungsbeginn`. -/
+def kostenpflichtig (tag : Datum) (f : Fund) : Option Bool :=
+  geltend tag (f != .sonstiges)
+
+/-- § 10 Abs 2 Satz 3: Kein Anspruch auf Entschädigung für unvermeidbare Schäden; für vermeidbare sagt die Bestimmung nichts
+(`offen`). `none`: vor `geltungsbeginn`. -/
+def entschaedigung (tag : Datum) (unvermeidbar : Wertung) : Option Wertung :=
+  geltend tag (match unvermeidbar with | .ja => .nein | _ => .offen)
+
+/-- § 10 Abs 2 Satz 2: Ist der entfernte Gegenstand am Tag `heute` zugunsten der Gemeinde verfallen? Aufforderung zugestellt am
+`zugestellt`, `mitHinweis`: mit Hinweis auf die Folgen des Verfalls; `uebernommenAm`: Tag der Übernahme. `none`: Zustellung vor
+`geltungsbeginn`. -/
+def verfallen (zugestellt : Datum) (mitHinweis : Bool) (uebernommenAm : Option Datum) (heute : Datum) : Option Wertung :=
+  geltend zugestellt <|
+    if mitHinweis then versaeumt (endeAvgOderArt5 (Datum.plusMonate zugestellt 1)) uebernommenAm heute else .nein
+
+/-- **Ohne Hinweis kein Verfall,** gleich wie lang der Gegenstand liegen bleibt (§ 10 Abs 2 Satz 2). -/
+theorem ohne_hinweis_kein_verfall (z heute : Datum) (u : Option Datum) (h : ¬ z.toTag < geltungsbeginn.toTag) :
+    verfallen z false u heute = some .nein := by
+  simp [verfallen, geltend, h]
+
+/-- Wie wurde gegen das Gesetz verstoßen (§ 10 Abs 4)? -/
+inductive Verstoss where
+  /-- Abweichend von Bewilligung, Anzeige oder vor deren Wirksamkeit. -/
+  | abweichung
+  /-- Sonst: verboten, ohne Bewilligung, Bedingung nach § 9 Abs 6 oder Anordnung nach § 9 Abs 7 verletzt. -/
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- Wen trifft der Auftrag zur Wiederherstellung? -/
+inductive Pflichtiger where
+  | antragstellerOderNachfolger
+  | veranlasser
+  | grundeigentuemerOderVerfuegungsberechtigter
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 10 Abs 4: Bei Abweichung der Antragsteller oder dessen Rechtsnachfolger; im Übrigen in erster Linie der Veranlasser, kann er
+nicht herangezogen werden, der Grundeigentümer oder Verfügungsberechtigte. `none`: vor `geltungsbeginn`. -/
+def wiederherstellungspflichtig (tag : Datum) (v : Verstoss) (veranlasserHeranziehbar : Wertung) : Option Pflichtiger :=
+  geltend tag <|
+    match v with
+    | .abweichung => .antragstellerOderNachfolger
+    | .sonstiger =>
+      match veranlasserHeranziehbar with
+      | .ja => .veranlasser
+      | .nein => .grundeigentuemerOderVerfuegungsberechtigter
+      | .offen => .offen
+
+/-- **Bei Abweichung zählt nicht, wer gehandelt hat:** Der Antragsteller (oder Nachfolger) haftet, gleich ob der Veranlasser
+heranziehbar ist. -/
+theorem abweichung_trifft_antragsteller (tag : Datum) (w : Wertung) (h : ¬ tag.toTag < geltungsbeginn.toTag) :
+    wiederherstellungspflichtig tag .abweichung w = some .antragstellerOderNachfolger := by
+  simp [wiederherstellungspflichtig, geltend, h]
+
+/-! ## § 12 und § 14: Kommission und Zutritt -/
+
+/-- § 12 Abs 1 und 2: Beschluss der Ortsbildpflegekommission in der Angelegenheit: Vorsitzender, ständiges und das
+nichtständige Mitglied der betroffenen Gemeinde sind anwesend, und von den `jaStimmen` und `neinStimmen` überwiegen die
+Ja-Stimmen. `none`: vor `geltungsbeginn`. -/
+def beschlossen (tag : Datum) (vorsitzender staendiges gemeindeMitglied : Bool) (jaStimmen neinStimmen : Nat) : Option Bool :=
+  geltend tag (vorsitzender && staendiges && gemeindeMitglied && decide (neinStimmen < jaStimmen))
+
+/-- **Ohne Vollzahl kein Beschluss** (§ 12 Abs 2): Fehlt ein Mitglied, hilft auch Einstimmigkeit nicht. -/
+theorem nicht_alle_anwesend_kein_beschluss (tag : Datum) (v s g : Bool) (j n : Nat) (h : (v && s && g) = false)
+    (ht : ¬ tag.toTag < geltungsbeginn.toTag) : beschlossen tag v s g j n = some false := by
+  simp [beschlossen, geltend, ht, h]
+
+/-- § 14 Abs 1: Müssen die Organe der Gemeinde und der Kommission eingelassen werden? Zu amtlichen Erhebungen oder zu Maßnahmen
+nach § 10 Abs 1 und 3, nicht in Wohnungen und Räume des Hauswesens, und nach Vereinbarung eines Zeitpunkts. `none`: vor
+`geltungsbeginn`. -/
+def zutrittZuGewaehren (tag : Datum) (erhebungOderEntfernung wohnraum zeitpunktVereinbart : Bool) : Option Bool :=
+  geltend tag (erhebungOderEntfernung && !wohnraum && zeitpunktVereinbart)
+
+/-! ## Grenzfälle -/
+
+/-- Beispiele zu § 5: Leuchtschrift als Geschäftsbezeichnung nicht erfasst, sonst nur mit Verordnung; Flächenwidmung zählt nur beim
+Lagerplatz. -/
+example : let t : Datum := ⟨2027, 1, 4⟩
+    anzeigepflichtig t (.leuchtschrift true) true = some false ∧ anzeigepflichtig t (.leuchtschrift false) true = some true ∧
+    anzeigepflichtig t .anstrich false = some false ∧ anzeigepflichtig t (.verkaufsstand true) true = some false ∧
+    anzeigepflichtig t (.dachOderBrandwand true true) true = some false ∧
+    anzeigepflichtig t (.dachOderBrandwand false true) true = some true ∧
+    anzeigepflichtig t (.schaufensterAbdecken true) true = some false ∧
+    nachVerordnungZuUntersagen t .ablagerungsplatz .nein .nein .nein .ja = some .ja ∧
+    nachVerordnungZuUntersagen t .anstrich .nein .nein .nein .ja = some .nein := by decide +kernel
+
+example : nachVerordnungZuUntersagen ⟨2027, 1, 4⟩ .anstrich .nein .nein .nein .ja
+    = nachVerordnungZuUntersagen ⟨2027, 1, 4⟩ .anstrich .nein .nein .nein .nein :=
+  flaechenwidmung_nur_bei_lagerplatz _ _ _ _ _ _ _ (by decide)
+
+/-- Beispiele zu § 7: Ablauf Samstag, 9. Jänner 2027: Antrag an diesem Tag rechtzeitig, am Montag, 11. Jänner offen, am
+Dienstag verspätet; höchstens 60 Monate. -/
+example : let a : Datum := ⟨2027, 1, 9⟩
+    erstrecken a a 120 .nein .nein .nein = some (.erstreckt 60) ∧
+    erstrecken a a 36 .nein .nein .nein = some (.erstreckt 36) ∧
+    erstrecken a a 36 .nein .ja .nein = some .versagt ∧ erstrecken a a 36 .offen .nein .nein = some .offen ∧
+    erstrecken ⟨2027, 1, 11⟩ a 36 .nein .nein .nein = some .offen ∧
+    erstrecken ⟨2027, 1, 12⟩ a 36 .nein .nein .nein = some .verspaetet := by decide +kernel
+
+example : (60 : Nat) ≤ 60 ∧ 60 ≤ 120 :=
+  erstreckt_hoechstens_fuenf_jahre ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ 120 60 .nein .nein .nein (by decide +kernel)
+
+/-- Beispiele zu §§ 8 und 9. -/
+example : let t : Datum := ⟨2027, 1, 4⟩
+    bezeichnungEntspricht t .nein .nein .nein .nein = some .ja ∧ bezeichnungEntspricht t .nein .nein .ja .nein = some .nein ∧
+    aenderungsauftragZulaessig t false .ja = some .ja ∧ aenderungsauftragZulaessig t true .ja = some .offen ∧
+    anzeigeVollstaendig t true true false = some false ∧ anzeigeVollstaendig t true true true = some true ∧
+    hoehenbedingungZulaessig t true = some .ja ∧ hoehenbedingungZulaessig t false = some .offen ∧
+    heckenhoeheFestzulegen t true true .ja = some .ja ∧ heckenhoeheFestzulegen t false true .ja = some .nein ∧
+    heckenhoeheFestzulegen t true false .ja = some .nein ∧
+    hoeheEingehalten t 150 150 = some true ∧ hoeheEingehalten t 150 151 = some false := by decide +kernel
+
+/-- Beispiele zu § 10 Abs 1 bis 4. -/
+example : let t : Datum := ⟨2027, 1, 4⟩
+    sofortZuEntfernen t .plakat = some true ∧ sofortZuEntfernen t .sonstiges = some false ∧
+    fundWerbung t (some ⟨2027, 1, 3⟩) = .ohneBewilligung ∧ fundWerbung t (some ⟨2027, 1, 4⟩) = .sonstiges ∧
+    fundWerbung t none = .ohneBewilligung ∧
+    aufforderungNoetig t .plakat .plakat = some false ∧ aufforderungNoetig t .abfaelle .sonstiger = some true ∧
+    aufforderungNoetig t .gegenAnzeige .muell = some true ∧ aufforderungNoetig t .abfaelle .unrat = some false ∧
+    kostenpflichtig t .abfaelle = some true ∧ kostenpflichtig t .sonstiges = some false ∧
+    entschaedigung t .ja = some .nein ∧ entschaedigung t .nein = some .offen ∧
+    wiederherstellungspflichtig t .sonstiger .ja = some .veranlasser ∧
+    wiederherstellungspflichtig t .sonstiger .nein = some .grundeigentuemerOderVerfuegungsberechtigter ∧
+    wiederherstellungspflichtig t .sonstiger .offen = some .offen := by decide +kernel
+
+/-- § 10 Abs 2: Zustellung am Montag, 4. Jänner 2027, Monatsende Donnerstag, 4. Februar: dann noch nicht, am 5. Februar verfallen;
+übernommen am letzten Tag nicht verfallen. -/
+example : let z : Datum := ⟨2027, 1, 4⟩
+    verfallen z true none ⟨2027, 2, 4⟩ = some .nein ∧ verfallen z true none ⟨2027, 2, 5⟩ = some .ja ∧
+    verfallen z true (some ⟨2027, 2, 4⟩) ⟨2027, 3, 1⟩ = some .nein ∧
+    verfallen z true (some ⟨2027, 2, 5⟩) ⟨2027, 3, 1⟩ = some .ja ∧
+    verfallen z false none ⟨2028, 1, 1⟩ = some .nein := by decide +kernel
+
+example : verfallen ⟨2027, 1, 4⟩ false none ⟨2028, 1, 1⟩ = some .nein :=
+  ohne_hinweis_kein_verfall _ _ _ (by decide +kernel)
+
+example : fundWerbung ⟨2027, 1, 4⟩ (some ⟨2025, 1, 4⟩) = fundWerbung ⟨2027, 1, 4⟩ none :=
+  abgelaufen_ist_ohne_bewilligung _ _ (by decide +kernel)
+
+example : wiederherstellungspflichtig ⟨2027, 1, 4⟩ .abweichung .nein = some .antragstellerOderNachfolger :=
+  abweichung_trifft_antragsteller _ _ (by decide +kernel)
+
+/-- § 12 und § 14. -/
+example : let t : Datum := ⟨2027, 1, 4⟩
+    beschlossen t true true true 2 1 = some true ∧ beschlossen t true true true 1 1 = some false ∧
+    beschlossen t true true false 2 0 = some false ∧
+    zutrittZuGewaehren t true false true = some true ∧ zutrittZuGewaehren t true true true = some false ∧
+    zutrittZuGewaehren t true false false = some false := by decide +kernel
+
+example : beschlossen ⟨2027, 1, 4⟩ true true false 3 0 = some false :=
+  nicht_alle_anwesend_kein_beschluss _ _ _ _ _ _ (by decide) (by decide +kernel)
+
+/-- Grenztag des Geltungsbeginns: am 31. März 2014 nichts geregelt. -/
+theorem vor_geltungsbeginn_keine_antwort :
+    anzeigepflichtig ⟨2014, 3, 31⟩ .anstrich true = none ∧ erstrecken ⟨2014, 3, 31⟩ ⟨2014, 4, 30⟩ 12 .nein .nein .nein = none ∧
+    verfallen ⟨2014, 3, 31⟩ true none ⟨2014, 6, 1⟩ = none ∧
+    wiederherstellungspflichtig ⟨2014, 3, 31⟩ .abweichung .ja = none ∧
+    anzeigepflichtig ⟨2014, 4, 1⟩ .anstrich true = some true := by decide +kernel
+
+end AustrianLawLean.KtnOBG.Verfahren
