@@ -15,9 +15,15 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+        "AustrianLawLean/GemeindeAbg/Abfall.lean",
+        "AustrianLawLean/StmkAWG/Gebuehr.lean"
       ],
-      "land": "Steiermark"
+      "land": "Steiermark",
+      "notiz": "Gebühr; Vorfassungen LST40020577 und LST40014023.",
+      "historisch": [
+        "LST40014023",
+        "LST40020577"
+      ]
     },
     {
       "kurz": "Stmk. AWG 2004",
@@ -30,8 +36,55 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/StmkAWG/Strafen.lean"
-      ]
+        "AustrianLawLean/StmkAWG/Strafen.lean",
+        "AustrianLawLean/StmkAWG/Tatbestaende.lean"
+      ],
+      "notiz": "Tatbestände."
+    },
+    {
+      "kurz": "Stmk. AWG 2004",
+      "gesetzesnummer": "20000937",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40014016",
+      "hash": "sha256:1c474b392bc2ff3c4b02e665e58a12ff9d6ee3f07b28b4d93bf25c2469373553",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkAWG/Anschluss.lean"
+      ],
+      "notiz": "Entbindung und Missstandsverordnung."
+    },
+    {
+      "kurz": "Stmk. AWG 2004",
+      "gesetzesnummer": "20000937",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40014018",
+      "hash": "sha256:83b8e791018bd49c74b4f7af9fcf01009a0f63dcbd70e8b5ecb7028af86ffb90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkAWG/Anschluss.lean"
+      ],
+      "notiz": "Anschlusspflicht."
+    },
+    {
+      "kurz": "Stmk. AWG 2004",
+      "gesetzesnummer": "20000937",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40014022",
+      "hash": "sha256:38b2ca4aaf588021732859e8e9a1ac0415b4f11a1b5bd0b2d745f6de84a82743",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkAWG/Tatbestaende.lean"
+      ],
+      "notiz": "Eigentumsübergang."
     }
   ]
 }

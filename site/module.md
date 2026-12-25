@@ -2747,8 +2747,11 @@
 | [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | §§ 6, 10 Oö. Aufzugsverordnung 2010, § 8 Oö. Aufzugsgesetz 1998 (Abstände, Anordnung, Toleranz) | `intervall`, `rechtzeitig`, `anordnung_nur_strenger` |
 | [`OoeAufzG/Sicherheitspruefung.lean`](AustrianLawLean/OoeAufzG/Sicherheitspruefung.lean) | § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `sicherheitspruefung_lesarten_weichen_ab` |
 | [`OoeAWG/Anzeige.lean`](AustrianLawLean/OoeAWG/Anzeige.lean) | § 23 Abs 3, 4, 6 Oö AWG 2009 | `fristEnde`, `untersagungRechtzeitig`, `beginnDarf`, `wirksamkeitEnde` |
+| [`OoeAWG/Gemeinde.lean`](AustrianLawLean/OoeAWG/Gemeinde.lean) | §§ 5 Abs 8, 6 Abs 3 und 4, 18 Abs 1 und 10, 21 Abs 2 Oö AWG 2009 | `meldungRechtzeitig`, `genehmigung`, `gebuehrPflichtig`, `gebuehrBeginn`, `abbruchMeldepflichtig` |
 | [`OoeAWG/Sammlung.lean`](AustrianLawLean/OoeAWG/Sammlung.lean) | § 5 Abs 2, 3 und 5 Oö AWG 2009 | `hausabfallAbstand`, `biotonneAbstand`, `gewerbeAbstand` |
 | [`OoeAWG/Strafen.lean`](AustrianLawLean/OoeAWG/Strafen.lean) | § 25 Abs 1, 2, 3, 3a Oö AWG 2009 | `hoechstbetrag`, `hoechstbetragAm`, `ooe_strafe_grenze` |
+| [`OoeAWG/Tatbestaende.lean`](AustrianLawLean/OoeAWG/Tatbestaende.lean) | § 25 Abs 1 bis 3a Oö AWG 2009 (Tatbestände) | `absatz`, `strafrahmen`, `abbruchTat`, `konzeptTat` |
+| [`OoeAWG/Veranstaltung.lean`](AustrianLawLean/OoeAWG/Veranstaltung.lean) | § 4a Oö AWG 2009 (Veranstaltungen) | `mehrwegPflicht`, `konzeptPflicht`, `speiseGeschirrZulaessig`, `konzeptInhalt` |
 | [`OoeBauO/Querschnitt.lean`](AustrianLawLean/OoeBauO/Querschnitt.lean) | §§ 24, 25, 26 Oö. BauO 1994 | `gartenhaus_randfaelle`, `pool_volumen_egal`, `carport_randfaelle` |
 | [`OoeBZG/Bienenstand.lean`](AustrianLawLean/OoeBZG/Bienenstand.lean) | §§ 3, 8, 9 Oö. Bienenzuchtgesetz | `ooe_heim_grenzen`, `ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung` |
 | [`OoeFischG/Legitimation.lean`](AustrianLawLean/OoeFischG/Legitimation.lean) | §§ 13, 14, 15, 16, 20 Oö. Fischereigesetz 2020 | `jahreskarte_ab_zwoelf`, `dritte_gastkarte_nie`, `sperre_endet_spaetestens`, `fischfang_ohne_legitimation_nie_zulaessig` |
@@ -3190,7 +3193,10 @@
 | [`StKJHG/Pflege.lean`](AustrianLawLean/StKJHG/Pflege.lean) | §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung`, `stkjhg_junge_erwachsene_wie_volle_erziehung`, `stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja` |
 | [`StKJHG/Strafen.lean`](AustrianLawLean/StKJHG/Strafen.lean) | § 48 StKJHG | `stkjhg_hoechststrafe`, `stkjhg_gerichtliche_straftat` |
 | [`StLSG/Strafrahmen.lean`](AustrianLawLean/StLSG/Strafrahmen.lean) | § 4 Abs 1 bis 4, § 4a Abs 3 StLSG (Steiermark) | `stmk_ess_nur_vstg`, `stmk_jugend_keine_ersatzfreiheit`, `jugend_219` |
+| [`StmkAWG/Anschluss.lean`](AustrianLawLean/StmkAWG/Anschluss.lean) | §§ 6 Abs 3 und 5, 8 Abs 3 und 4 Steiermärkisches AWG 2004 | `anschlusspflichtBesteht`, `antragEnde`, `entbindung`, `missstandLetzterTag` |
+| [`StmkAWG/Gebuehr.lean`](AustrianLawLean/StmkAWG/Gebuehr.lean) | § 13 Abs 2, 5 und 6 Steiermärkisches AWG 2004 | `ertragZulaessig`, `gebuehrPflicht`, `einspruch` |
 | [`StmkAWG/Strafen.lean`](AustrianLawLean/StmkAWG/Strafen.lean) | § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `stmk_strafe_grenze` |
+| [`StmkAWG/Tatbestaende.lean`](AustrianLawLean/StmkAWG/Tatbestaende.lean) | §§ 12 Abs 1 bis 4, 18 Abs 1 Steiermärkisches AWG 2004 | `strafbar`, `eigentumsUebergang`, `vorbesitzerHaftet` |
 | [`StmkBauG/Querschnitt.lean`](AustrianLawLean/StmkBauG/Querschnitt.lean) | §§ 19, 20, 21 Stmk. BauG, VwGH Ra 2016/06/0149 | `pv_randfaelle`, `melden_nur_mit_abstaenden`, `gartenhaus_randfaelle` |
 | [`StmkBuG/Ausschank.lean`](AustrianLawLean/StmkBuG/Ausschank.lean) | §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen` |
 | [`StmkBuG/Betrieb.lean`](AustrianLawLean/StmkBuG/Betrieb.lean) | §§ 1, 3 bis 7 StBuG 1979 | `kastanien_und_warm`, `untersagung_stufen` |
@@ -3519,8 +3525,11 @@
 | [`TirAufzHG/Betrieb.lean`](AustrianLawLean/TirAufzHG/Betrieb.lean) | §§ 9 bis 12, 14, 20 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `ausserordentlich_kosten`, `hoechststrafeEuro` |
 | [`TirAufzHG/Pruefung.lean`](AustrianLawLean/TirAufzHG/Pruefung.lean) | § 10 Abs 3 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
 | [`TirAufzHG/Sicherheitspruefung.lean`](AustrianLawLean/TirAufzHG/Sicherheitspruefung.lean) | § 17 Tiroler Aufzugsgesetz, §§ 6, 8 Tiroler Aufzugsverordnung 2015 (Fristen nach Baujahr) | `baujahrTermin`, `planungRechtzeitig` |
+| [`TirAWG/Einloesung.lean`](AustrianLawLean/TirAWG/Einloesung.lean) | §§ 6 Abs 4 und 6, 6a Abs 4, 7 Tiroler AWG | `bausperre`, `einloesungAnspruch`, `zustimmungGilt`, `verguetungsAntrag` |
 | [`TirAWG/Feststellung.lean`](AustrianLawLean/TirAWG/Feststellung.lean) | § 3 Abs 3 Satz 2 und 3 Tiroler AWG | `abaenderungsEnde`, `abaenderungRechtzeitig`, `tir_abaenderung_grenze`, `ende_am_freien_tag` |
+| [`TirAWG/Sammlung.lean`](AustrianLawLean/TirAWG/Sammlung.lean) | §§ 11 Abs 2 und 3, 14 Abs 3, 15 Abs 2 lit d, 15a Tiroler AWG | `abholpflicht`, `bioabfallRichtig`, `sperrmuellSystem`, `eigentumGeht` |
 | [`TirAWG/Strafen.lean`](AustrianLawLean/TirAWG/Strafen.lean) | § 20 Abs 1, 2 und 3 Tiroler AWG | `hoechstbetrag`, `versuchHoechstbetrag`, `hoechstbetragAm` |
+| [`TirAWG/Tarif.lean`](AustrianLawLean/TirAWG/Tarif.lean) | § 17 Abs 1, 2 und 6 Tiroler AWG | `genehmigung`, `befristungZulaessig`, `berichtFaellig`, `aufforderungEnde` |
 | [`TirBWG/Bienenstand.lean`](AustrianLawLean/TirBWG/Bienenstand.lean) | §§ 3, 4, 14 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_stand_mono`, `tirol_altbestand_sechzig` |
 | [`TirCampG/Begriff.lean`](AustrianLawLean/TirCampG/Begriff.lean) | § 2 lit f und lit g TirCampG, VwGH Ro 2022/06/0014 | `wechselnd_grenze`, `wechsel_unterbrechung_grenze`, `wechselnd_monoton`, `lesarten_unterbrechung` |
 | [`TirCampG/Bewilligung.lean`](AustrianLawLean/TirCampG/Bewilligung.lean) | § 6 Abs 1 lit a bis c, § 16 Abs 1, § 17 Abs 4 TirCampG, mit Stichtagen | `kurzzeit_grenze`, `mobilheim_grenze`, `mobilheim_altbestand`, `halb_grenze`, `groesse_stichtag`, `strafe_stichtag`, `lvwg_terrassen` |

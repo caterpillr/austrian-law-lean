@@ -1608,6 +1608,7 @@ import AustrianLawLean.FPG.Strafen
 import AustrianLawLean.Fragen
 import AustrianLawLean.Fragen.Abfall
 import AustrianLawLean.Fragen.Abfallgebuehren
+import AustrianLawLean.Fragen.AbfallGemeinden
 import AustrianLawLean.Fragen.AbfuhrHaftungAllaussagen
 import AustrianLawLean.Fragen.Abgabenarten
 import AustrianLawLean.Fragen.Abgabenexekution
@@ -3249,8 +3250,11 @@ import AustrianLawLean.OoeAufzG.Betrieb
 import AustrianLawLean.OoeAufzG.Pruefung
 import AustrianLawLean.OoeAufzG.Sicherheitspruefung
 import AustrianLawLean.OoeAWG.Anzeige
+import AustrianLawLean.OoeAWG.Gemeinde
 import AustrianLawLean.OoeAWG.Sammlung
 import AustrianLawLean.OoeAWG.Strafen
+import AustrianLawLean.OoeAWG.Tatbestaende
+import AustrianLawLean.OoeAWG.Veranstaltung
 import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeBZG.Bienenstand
 import AustrianLawLean.OoeFischG.Legitimation
@@ -3695,7 +3699,10 @@ import AustrianLawLean.StKJHG.JungeErwachsene
 import AustrianLawLean.StKJHG.Pflege
 import AustrianLawLean.StKJHG.Strafen
 import AustrianLawLean.StLSG.Strafrahmen
+import AustrianLawLean.StmkAWG.Anschluss
+import AustrianLawLean.StmkAWG.Gebuehr
 import AustrianLawLean.StmkAWG.Strafen
+import AustrianLawLean.StmkAWG.Tatbestaende
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.StmkBuG.Betrieb
@@ -4027,8 +4034,11 @@ import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirAufzHG.Betrieb
 import AustrianLawLean.TirAufzHG.Pruefung
 import AustrianLawLean.TirAufzHG.Sicherheitspruefung
+import AustrianLawLean.TirAWG.Einloesung
 import AustrianLawLean.TirAWG.Feststellung
+import AustrianLawLean.TirAWG.Sammlung
 import AustrianLawLean.TirAWG.Strafen
+import AustrianLawLean.TirAWG.Tarif
 import AustrianLawLean.TirBWG.Bienenstand
 import AustrianLawLean.TirCampG.Begriff
 import AustrianLawLean.TirCampG.Bewilligung
