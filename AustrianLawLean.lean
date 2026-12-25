@@ -2618,9 +2618,13 @@ import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.KommStG.Kommunalsteuer
 import AustrianLawLean.KommStG.SteuerAllaussagen
 import AustrianLawLean.KOVG.Anspruch
+import AustrianLawLean.KOVG.Leistungsbetrag
 import AustrianLawLean.KOVG.Minderung
+import AustrianLawLean.KOVG.Pflegezulage
 import AustrianLawLean.KOVG.Rente
 import AustrianLawLean.KOVG.RenteAllaussagen
+import AustrianLawLean.KOVG.Schwerstbeschaedigt
+import AustrianLawLean.KOVG.Zusatzrente
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
