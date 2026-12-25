@@ -17,21 +17,24 @@ open AustrianLawLean.OoeSHG
 /-- **Frage:** Meine Mutter ist in Oberösterreich in einem Pflegeheim, das Land zahlt. Ich bin erwachsen. Muss ich die Heimkosten
     ersetzen?
     **Antwort:** Nein. Volljährige Kinder dürfen für Sozialhilfe, die einem Elternteil in einer stationären Einrichtung geleistet
-    wurde, nicht zum Ersatz herangezogen werden (§ 47 Abs 2 Z 3 Oö. SHG). -/
+    wurde, nicht als unterhaltspflichtige Angehörige zum Ersatz herangezogen werden (§ 47 Abs 2 Z 3 Oö. SHG). Vertraglich oder
+    gerichtlich festgesetzte Ansprüche (etwa aus einem Übergabsvertrag) können nach § 49 trotzdem übergehen. -/
 theorem kind_heimkosten_oberoesterreich :
     Ersatz.angehoerigePflicht ⟨2026, 5, 1⟩ (.kind false) true .ja .nein .nein = some .nein := by decide +kernel
 
 /-- **Frage:** Mein Enkel bekommt in Oberösterreich Sozialhilfe. Kann man von mir als Großmutter Ersatz verlangen?
-    **Antwort:** Nein. Großeltern und Enkel sind vom Ersatz ausgenommen (§ 47 Abs 2 Z 1). -/
+    **Antwort:** Nein, nicht als unterhaltspflichtige Angehörige (§ 47 Abs 2 Z 1); festgesetzte Ansprüche nach § 49 bleiben möglich. -/
 theorem grossmutter_oberoesterreich :
     Ersatz.angehoerigePflicht ⟨2026, 5, 1⟩ .grosselternteil false .ja .nein .nein = some .nein := by decide +kernel
 
 /-- **Frage:** Mein Ehemann bekommt in Oberösterreich Sozialhilfe. Muss ich im Rahmen meiner Unterhaltspflicht Ersatz leisten?
-    **Antwort:** Ja, wenn Sie unterhaltspflichtig sind, der Ersatz nicht wegen seines Verhaltens sittlich ungerechtfertigt wäre, den
-    Erfolg der Hilfe nicht gefährdet und Ihre wirtschaftliche Existenz nicht bedroht (§ 47 Abs 1, § 52 Abs 1). Diese Umstände sind
-    Annahmen. -/
+    **Antwort:** Ja, wenn auf die Hilfe ein Rechtsanspruch besteht und kein Kostenbeitrag ausgeschlossen ist (§ 45), Sie
+    unterhaltspflichtig sind, der Ersatz nicht wegen seines Verhaltens sittlich ungerechtfertigt wäre, den Erfolg der Hilfe nicht
+    gefährdet und Ihre wirtschaftliche Existenz nicht bedroht (§ 47 Abs 1, § 52 Abs 1). Bei besonderer Härte ist der Ersatz mindestens
+    zum Teil nachzusehen (§ 52 Abs 5). Diese Umstände sind Annahmen. -/
 theorem ehegatte_oberoesterreich :
-    Ersatz.angehoerigePflicht ⟨2026, 5, 1⟩ .ehegatte false .ja .nein .nein = some .ja ∧ Ersatz.geltendmachbar .nein = .ja := by
+    Ersatz.angehoerigePflicht ⟨2026, 5, 1⟩ .ehegatte false .ja .nein .nein = some .ja ∧
+      Ersatz.angehoerigeSchuldet true false .nein .ja = .ja := by
   decide +kernel
 
 /-- **Frage:** Die Behörde in Oberösterreich will, dass ich 2030 für Sozialhilfe aus dem Jahr 2026 Ersatz leiste. Ich habe seither kein
@@ -41,7 +44,7 @@ theorem ehegatte_oberoesterreich :
 theorem verjaehrt_2030 :
     Verjaehrung.verjaehrt 2026 ⟨2030, 1, 5⟩ none = some .ja := by decide +kernel
 
-/-- **Frage:** Ich habe in Oberösterreich Sozialhilfe bekommen und seit zwei Wochen ein höheres Einkommen. Ich habe das nicht
+/-- **Frage:** Ich habe in Oberösterreich Sozialhilfe bekommen und seit drei Monaten ein höheres Einkommen. Ich habe das nicht
     gemeldet, und die Behörde hat weitergezahlt. Muss ich zu Unrecht Erhaltenes zurückzahlen?
     **Antwort:** Ja, wenn die Hilfe zu Unrecht zukam und die Verletzung der Anzeigepflicht die Ursache war (§ 28 Abs 2). Änderungen der
     Einkommensverhältnisse sind binnen zwei Wochen anzuzeigen (§ 28 Abs 1). -/
@@ -65,10 +68,9 @@ theorem beratung_kostenlos :
 theorem ohne_zusage_kein_recht :
     Leistung.rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .ja .nein false = some .nein := by decide +kernel
 
-/-- **Frage:** Mein Vater hat 2015 in Oberösterreich Sozialhilfe bekommen, und ich will wissen, ob das Modell sagt, was damals für
-    seine Erben galt.
-    **Antwort:** Offen. Die Fassungen vor 2018 sind nicht modelliert. Heute entschiedene Ersatzansprüche richten sich nach der
-    geltenden Fassung; die Frage, was 2015 entschieden worden wäre, beantwortet das Modell nicht. -/
+/-- **Frage:** Mein Vater hat 2015 in Oberösterreich Sozialhilfe bekommen. Sagt das Modell, ob er sie nach der damaligen Regel aus seinem
+    Vermögen ersetzen musste?
+    **Antwort:** Offen. Die Fassungen vor 2018 sind nicht modelliert; für einen Entscheidungstag davor gibt das Modell keine Antwort. -/
 theorem vor_2018_nicht_modelliert :
     Ersatz.empfaengerPflicht ⟨2017, 12, 31⟩ .ja .nein = none := by decide +kernel
 

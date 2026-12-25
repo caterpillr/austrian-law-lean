@@ -33,6 +33,8 @@ kam dazu. Die Funktionen antworten vor den genannten Tagen mit `none`; ältere F
 
 ## Lesarten
 
+* § 17 Abs 5 Z 1: ‚vorwiegend auf Grund ihrer altersbedingten … Hilfebedürftigkeit‘ steht vor ‚nicht imstande …‘ und vor ‚oder besonderer
+  Pflege bedarf‘. Ob besondere Pflege auch ohne Altersbedingtheit genügt, ist offen; darum gibt `besonderePflege` allein nur `offen`.
 * § 61 Abs 2 Z 1: Ob die vier Monate eine Verfahrensfrist (AVG) oder eine materiellrechtliche Frist sind (Art 5 EuFrÜb), ist offen;
   wo beide dasselbe ergeben, steht die Antwort fest.
 
@@ -90,10 +92,13 @@ deriving DecidableEq
 def giltAb9 : Datum := ⟨2021, 1, 1⟩
 
 /-- § 9 Abs 2 Satz 1 und Abs 3: Ist ein Kostenbeitrag zu entrichten? Ausnahmen durch Verordnung (Abs 3 Satz 2) sind die Eingabe
-    `verordnungsausnahme`. `none` vor 2021. -/
+    `verordnungsausnahme`. `none` vor 2021 und für andere Formen der Hilfe, für die § 9 Abs 2 und 3 nichts sagen. -/
 def beitragspflichtig (tag : Datum) (form : Hilfeform) (verordnungsausnahme : Bool) : Option Bool :=
   if Datum.lt tag giltAb9 then none
-  else some (decide (form = .persoenlich) && !verordnungsausnahme)
+  else match form with
+    | .beratung => some false
+    | .persoenlich => some (!verordnungsausnahme)
+    | .sonstige => none
 
 /-- **Beratung ist frei.** -/
 theorem beratung_frei (t : Datum) (a : Bool) (h : ¬ Datum.lt t giltAb9 = true) :
@@ -102,7 +107,7 @@ theorem beratung_frei (t : Datum) (a : Bool) (h : ¬ Datum.lt t giltAb9 = true) 
 
 example : beitragspflichtig ⟨2026, 1, 1⟩ .beratung false = some false := beratung_frei _ _ (by decide +kernel)
 example : beitragspflichtig ⟨2026, 1, 1⟩ .persoenlich false = some true ∧ beitragspflichtig ⟨2026, 1, 1⟩ .persoenlich true = some false ∧
-    beitragspflichtig ⟨2026, 1, 1⟩ .sonstige false = some false ∧ beitragspflichtig ⟨2020, 12, 31⟩ .persoenlich false = none := by
+    beitragspflichtig ⟨2026, 1, 1⟩ .sonstige false = none ∧ beitragspflichtig ⟨2020, 12, 31⟩ .persoenlich false = none := by
   decide +kernel
 
 /-- § 9 Abs 2 Satz 3: Der Beitrag kann höchstens die Höhe eines kostendeckenden Entgelts erreichen (Cent). -/
@@ -115,12 +120,12 @@ example : beitragImRahmen 5000 5000 = true ∧ beitragImRahmen 5001 5000 = false
 /-- Seit diesem Tag gilt § 17 Abs 5 in der geltenden Fassung. -/
 def giltAb17 : Datum := ⟨2025, 1, 1⟩
 
-/-- § 17 Abs 5 Z 1 bis 3: `altersbedingtUnselbststaendig` und `besonderePflege` (Z 1, eines genügt), `andereHilfenGenuegen` (Z 2: ist der
+/-- § 17 Abs 5 Z 1 bis 3: `altersbedingtUnselbststaendig` (Z 1) und `besonderePflege` (allein nur `offen`, Lesart im Kopf), `andereHilfenGenuegen` (Z 2: ist der
     Bedarf durch andere Hilfen nach § 12 abdeckbar?), `zusicherung` der Einrichtung (Z 3). `none` vor 2025. -/
 def rechtsanspruchHeim (tag : Datum) (altersbedingtUnselbststaendig besonderePflege andereHilfenGenuegen : Wertung)
     (zusicherung : Bool) : Option Wertung :=
   if Datum.lt tag giltAb17 then none
-  else some (und (oder altersbedingtUnselbststaendig besonderePflege)
+  else some (und (oder altersbedingtUnselbststaendig (und besonderePflege .offen))
     (und (andereHilfenGenuegen.nicht) (Wertung.ofBool zusicherung)))
 
 /-- **Ohne Zusicherung der Einrichtung kein Rechtsanspruch.** -/
@@ -132,7 +137,7 @@ theorem heim_ohne_zusicherung (t : Datum) (a b c : Wertung) (h : ¬ Datum.lt t g
 
 example : rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .nein .nein false = some .nein := heim_ohne_zusicherung _ _ _ _ (by decide +kernel)
 example : rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .nein .nein true = some .ja ∧
-    rechtsanspruchHeim ⟨2026, 1, 1⟩ .nein .ja .nein true = some .ja ∧
+    rechtsanspruchHeim ⟨2026, 1, 1⟩ .nein .ja .nein true = some .offen ∧
     rechtsanspruchHeim ⟨2026, 1, 1⟩ .nein .nein .nein true = some .nein ∧
     rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .ja .ja true = some .nein ∧
     rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .nein .offen true = some .offen ∧

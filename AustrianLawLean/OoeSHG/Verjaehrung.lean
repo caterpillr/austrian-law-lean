@@ -13,7 +13,7 @@ gemäß § 52 der oder dem Ersatzpflichtigen zugegangen ist.“
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Tag, an dem die Frage beurteilt wird, und antworten davor mit `none`: Die Fassung bis 31. Dezember 2017
+Die Funktionen nehmen den Tag, an dem die Frage beurteilt wird, und antworten vor dem 1. Jänner 2018 mit `none`: Die Fassung bis 31. Dezember 2017
 (`LOO12009184`) hatte zusätzlich eine Verjährung für Schenkungen auf den Todesfall und ließ sichergestellte Ansprüche nicht
 verjähren.
 
@@ -24,6 +24,10 @@ verjähren.
   rechnerischen Tag und dem Werktag nach § 33 Abs 2 AVG).
 * Nach einer Unterbrechung nennt das Gesetz keine neue Frist: Ging die Geltendmachung vor dem Fristende zu, ist die Antwort für
   spätere Tage `offen`.
+
+* **COVID-19:** Nach § 2 Abs 1 Z 3 des Verwaltungsrechtlichen COVID-19-Begleitgesetzes (`NOR40222503`) wird die Zeit vom 22. März bis
+  30. April 2020 in Verjährungsfristen nicht eingerechnet. Ob das auch für die Verjährung nach § 51 gilt, ist nicht entschieden; für Hilfe
+  der Jahre 2017 bis 2019, deren Frist damals lief, ist bis zum um 40 Tage verlängerten Ende `offen`.
 
 ## Rechtsprechung
 
@@ -55,6 +59,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- § 51 Satz 1: Rechnerisch letzter Tag, an dem die Hilfe des Jahres `jahr` noch nicht verjährt ist. -/
 def ende (jahr : Nat) : Datum := ⟨jahr + 3, 12, 31⟩
 
+/-- Das späteste mögliche Ende: für Fristen, die im Frühjahr 2020 liefen (Hilfe 2017 bis 2019), um 40 Tage später (COVID-19). -/
+def spaetestesEnde (jahr : Nat) : Datum :=
+  if 2017 ≤ jahr ∧ jahr ≤ 2019 then fristendeAvg33 ((ende jahr).plusTage 40) else fristendeAvg33 (ende jahr)
+
 /-- § 51: Ist der Ersatzanspruch für Hilfe des Jahres `jahr` am `tag` verjährt? `zugang`: Tag, an dem die Geltendmachung des Kostenersatzes
     zuging. `none` vor 2018. -/
 def verjaehrt (jahr : Nat) (tag : Datum) (zugang : Option Datum) : Option Wertung :=
@@ -62,10 +70,8 @@ def verjaehrt (jahr : Nat) (tag : Datum) (zugang : Option Datum) : Option Wertun
   else some
     (if Datum.le tag (ende jahr) then .nein
     else match zugang with
-      | some z =>
-        if Datum.le z (fristendeAvg33 (ende jahr)) then .offen
-        else if Datum.le tag (fristendeAvg33 (ende jahr)) then .offen else .ja
-      | none => if Datum.le tag (fristendeAvg33 (ende jahr)) then .offen else .ja)
+      | some z => if Datum.le z (spaetestesEnde jahr) then .offen else if Datum.le tag (spaetestesEnde jahr) then .offen else .ja
+      | none => if Datum.le tag (spaetestesEnde jahr) then .offen else .ja)
 
 /-- **Jahresende:** Hilfe aus 2026: am 31. Dezember 2029 nicht verjährt; das Fristende ist ein Montag, also ohne Verschiebung ab
     1. Jänner 2030 verjährt. Hilfe aus 2030: Der 31. Dezember 2033 ist ein Samstag; der 2. Jänner 2034 ist offen, der 3. Jänner
@@ -81,6 +87,10 @@ theorem unterbrechung_offen :
     verjaehrt 2026 ⟨2031, 1, 1⟩ (some ⟨2029, 6, 1⟩) = some .offen ∧
       verjaehrt 2026 ⟨2031, 1, 1⟩ (some ⟨2030, 2, 1⟩) = some .ja ∧
       verjaehrt 2026 ⟨2031, 1, 1⟩ none = some .ja := by decide +kernel
+
+/-- **COVID-19:** Hilfe aus 2017: Die Frist endet rechnerisch am 31. Dezember 2020; bis 9. Februar 2021 ist offen, danach verjährt. -/
+example : verjaehrt 2017 ⟨2021, 1, 15⟩ none = some .offen ∧ verjaehrt 2017 ⟨2021, 2, 9⟩ none = some .offen ∧
+    verjaehrt 2017 ⟨2021, 2, 10⟩ none = some .ja ∧ verjaehrt 2020 ⟨2024, 1, 3⟩ none = some .ja := by decide +kernel
 
 example : verjaehrt 2014 ⟨2017, 12, 31⟩ none = none ∧ verjaehrt 2015 ⟨2018, 1, 1⟩ none = some .nein := by decide +kernel
 
