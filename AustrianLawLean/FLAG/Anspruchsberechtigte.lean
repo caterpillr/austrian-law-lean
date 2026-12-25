@@ -39,6 +39,7 @@ Unterbrechungen nicht beseitigt. Ob ein gemeinsamer Haushalt besteht, ist deshal
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008220/p2a/abs2/satz4: Anmerkung des RIS zum aufgehobenen Abs 3, ohne Regelung.
 * Eltern, von denen keiner die Mutter ist (die Vermutung nennt nur die Mutter): Der Typ `Elternteil` stellt diesen Fall nicht dar.
 * Der Wechsel des Haushalts innerhalb eines Monats (VwGH Ra 2023/16/0018, Analogie), die Frage, ob eine Erklärung ein Verzicht ist
   (VwGH 2012/16/0047), und Unionsrecht (Verordnung (EG) 883/2004), das eine andere Rangfolge ergeben kann.
@@ -94,7 +95,9 @@ theorem ohne_nachweis_mutter (s : Datum) (hs : Datum.lt s abFassung = false) :
     vorrang s ⟨true, none, false⟩ = some .mutter := by
   simp [vorrang, hs, fuehrt]
 
-/-- Der Verzicht dreht den Vorrang um, der Widerruf (`verzichtet := false`) stellt ihn wieder her. -/
+/-- Der Verzicht dreht den Vorrang um, der Widerruf (`verzichtet := false`) stellt ihn wieder her.
+
+    @key 10008220/p2a/abs2/satz3 -/
 theorem verzicht_dreht (s : Datum) (n : Option Elternteil) (hs : Datum.lt s abFassung = false) :
     vorrang s ⟨true, n, true⟩ = (vorrang s ⟨true, n, false⟩).map Elternteil.anderer := by
   simp [vorrang, hs, fuehrt]

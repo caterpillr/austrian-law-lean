@@ -41,6 +41,7 @@ kennt deshalb keine Eingabe zum Verschulden.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008220/p25/t1/satz1: Wer was zu melden hat; gerechnet wird nur die Frist.
 * Die Verjährung des Rückforderungsanspruchs (BAO §§ 207 und 209), Stundung und Raten (BAO § 212), der
   Kinderabsetzbetrag (§ 33 Abs 3 EStG 1988), die Haftung nach § 26 Abs 3 dem Verfahren nach (BAO § 224).
 * Der Ermessensmaßstab der Anrechnung nach § 26 Abs 2 („können“): Die Funktion rechnet die Anrechnung, wenn sie vorgenommen

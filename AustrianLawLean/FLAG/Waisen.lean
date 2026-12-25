@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Familienbeihilfe für Vollwaisen und Kinder ohne überwiegenden Unterhalt der Eltern (§ 6 FLAG 1967)
 
-Fassung: RIS, geltende Fassung am 25. Dezember 2026. § 6 FLAG 1967 (`NOR40269645`, ab 1. Jänner 2026; Gesetzesnummer 10008220).
+Fassung: RIS, geltende Fassung am 25. Dezember 2026. § 6 FLAG 1967 (`NOR40269645`, ab 1. Jänner 2026), § 2 (`NOR40280887`, ab
+17. Oktober 2026; Gesetzesnummer 10008220).
 
 Zitate:
 * **§ 6 Abs 1:** „Anspruch auf Familienbeihilfe haben auch minderjährige Vollwaisen, wenn a) sie im Inland einen Wohnsitz oder
@@ -24,13 +25,19 @@ Zitate:
   19. Lebensjahr vollendet hat, den Betrag von 17 212 €, so verringert sich die Familienbeihilfe, die der Vollwaise nach § 8
   Abs. 2 einschließlich § 8 Abs. 4 gewährt wird, für dieses Kalenderjahr um den 17 212 € übersteigenden Betrag.“
 
+* **§ 2 Abs 8 Satz 1:** „Personen haben nur dann Anspruch auf Familienbeihilfe, wenn sie den Mittelpunkt der Lebensinteressen
+  im Bundesgebiet haben.“
+* **§ 2 Abs 10 Satz 2:** „Kein Anspruch auf Familienbeihilfe besteht für Kinder, die Leistungen aus der Grundversorgung
+  erhalten.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
 Rechnet ab dem 1. Jänner 2026 (§ 55 Abs 69 Z 2: § 6 Abs 3 in der neuen Fassung), davor `none`. § 6 Abs 5 und 6 in der Fassung
 BGBl. I Nr. 77/2018 gelten nach § 55 Abs 39 schon ab 1. Jänner 2016; die früheren Fassungen der anderen Absätze sind nicht
-gelesen.
+gelesen. § 2 Abs 10 steht in der Fassung ab 17. Oktober 2026 (BGBl. I Nr. 84/2026); bezieht das Kind Grundversorgung, gibt
+`anspruch` für die Zeit davor `none` (frühere Rechtslage nicht gelesen).
 
 ## Rechtsprechung
 
@@ -59,6 +66,12 @@ Quellen nicht alles trägt.
 **Modell:** folgt dem Rechtssatz; `wortlaut_und_rechtsprechung` zeigt den Unterschied an einer Person, deren Unterhalt allein
 die Kinder- und Jugendhilfe trägt.
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 6 Abs 1 nennt für die minderjährige Vollwaise keinen Ausschluss bei voller öffentlicher Tragung des Unterhalts. Ro 2020/16/0048
+  spricht allgemein vom Unterhalt ‚einer Person‘; ob das Vollwaisen nach Abs 1 erfasst, ist nicht entschieden belegt: `anspruch`
+  gibt dafür `none`.
+
 ## Befunde
 
 * **Waisen ohne Eltern oder mit nicht zahlenden Eltern (`sozialwaise_wie_vollwaise`):** Wer keinen überwiegenden Unterhalt von
@@ -67,12 +80,33 @@ die Kinder- und Jugendhilfe trägt.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008220/p2/abs1: Anspruch für Kinder bei Eltern, Begriffe und Dauer (§ 2), hier nicht Gegenstand; siehe `FLAG/Familienbeihilfe.lean`.
+* @nicht-modelliert 10008220/p2/abs2: Anspruch für Kinder bei Eltern, Begriffe und Dauer (§ 2), hier nicht Gegenstand; siehe `FLAG/Familienbeihilfe.lean`.
+* @nicht-modelliert 10008220/p2/abs3: Anspruch für Kinder bei Eltern, Begriffe und Dauer (§ 2), hier nicht Gegenstand; siehe `FLAG/Familienbeihilfe.lean`.
+* @nicht-modelliert 10008220/p2/abs3a: Anspruch für Kinder bei Eltern, Begriffe und Dauer (§ 2), hier nicht Gegenstand; siehe `FLAG/Familienbeihilfe.lean`.
+* @nicht-modelliert 10008220/p2/abs4: Anspruch für Kinder bei Eltern, Begriffe und Dauer (§ 2), hier nicht Gegenstand; siehe `FLAG/Familienbeihilfe.lean`.
+* @nicht-modelliert 10008220/p2/abs5: Anspruch für Kinder bei Eltern, Begriffe und Dauer (§ 2), hier nicht Gegenstand; siehe `FLAG/Familienbeihilfe.lean`.
+* @nicht-modelliert 10008220/p2/abs6: Anspruch für Kinder bei Eltern, Begriffe und Dauer (§ 2), hier nicht Gegenstand; siehe `FLAG/Familienbeihilfe.lean`.
+* @nicht-modelliert 10008220/p2/abs7: Anspruch für Kinder bei Eltern, Begriffe und Dauer (§ 2), hier nicht Gegenstand; siehe `FLAG/Familienbeihilfe.lean`.
+* @nicht-modelliert 10008220/p2/abs9: Anspruch für Kinder bei Eltern, Begriffe und Dauer (§ 2), hier nicht Gegenstand; siehe `FLAG/Familienbeihilfe.lean`.
+* @nicht-modelliert 10008220/p2/abs8/satz2: Begriff des Mittelpunkts der Lebensinteressen: Eingabe `lebensmittelpunktInland`.
+* @nicht-modelliert 10008220/p2/abs10/satz1: Ausschluss der Person selbst; beim Eigenanspruch ist sie das Kind (Satz 2).
+* @nicht-modelliert 10008220/p2/abs10/satz3: Ausnahme bei erheblicher Behinderung, nicht modelliert.
 * @nicht-modelliert 10008220/p6/abs2: Volljährige Vollwaisen (Ausbildung, Dienst, Behinderung): `anspruch` gibt dafür `none`.
 * @nicht-modelliert 10008220/p6/abs7: COVID-Verlängerung der Anspruchsdauer für Volljährige, nicht modelliert.
 * Die Volljährigen nach § 6 Abs 2 (lit a bis k, Ausbildung, Präsenz- und Zivildienst, Behinderung) und die
   COVID-Verlängerung nach Abs 7: Die Funktion beantwortet nur Minderjährige (`volljaehrig` gibt `none`).
-* Die erheblich behinderten Kinder mit eigenständigem Haushalt nach Abs 5 Satz 2, der Wohnsitzbegriff (BAO § 26), die
-  Ausnahmen der Einkommensermittlung in § 6 Abs 3 lit a bis e, das Alter nach § 10 Abs 2 (`FLAG/Kalender.lean`).
+* @nicht-modelliert 10008220/p6/abs5/satz2: Erheblich behinderte Kinder mit eigenständigem Haushalt: Die Bestimmung betrifft
+  Kinder nach § 2 Abs 1 lit c, also Volljährige, die `anspruch` nicht beantwortet.
+* @nicht-modelliert 10008220/p6/abs3/satz3: Ausschluss des § 10 Abs 2 bei der Einkommenskürzung, nicht modelliert.
+* @nicht-modelliert 10008220/p6/abs3/satz4: Außer Ansatz bleibende Einkommen (lit a bis e): Das Einkommen ist eine Eingabe.
+* @nicht-modelliert 10008220/p6/abs3/lita: Einkommen außerhalb von Anspruchszeiträumen: Teil der Eingabe Einkommen.
+* @nicht-modelliert 10008220/p6/abs3/litb: Lehrlingsentschädigungen: Teil der Eingabe Einkommen.
+* @nicht-modelliert 10008220/p6/abs3/litc: Waisenpensionen: Teil der Eingabe Einkommen.
+* @nicht-modelliert 10008220/p6/abs3/litd: Ausgleichs- und Ergänzungszulagen: Teil der Eingabe Einkommen.
+* @nicht-modelliert 10008220/p6/abs3/lite: Pauschalentschädigungen nach dem Heeresgebührengesetz: Teil der Eingabe Einkommen.
+* Die Ausnahme vom Ausschluss der Grundversorgung bei erheblicher Behinderung (§ 2 Abs 10 Satz 3), der Wohnsitzbegriff
+  (BAO § 26), die Ausnahmen der Einkommensermittlung in § 6 Abs 3 lit a bis e, das Alter nach § 10 Abs 2 (`FLAG/Kalender.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -84,6 +118,9 @@ open AustrianLawLean.Grundlagen
 
 /-- § 6 in dieser Fassung ab 1. Jänner 2026. -/
 def abFassung : Datum := ⟨2026, 1, 1⟩
+
+/-- § 2 Abs 10 in dieser Fassung ab 17. Oktober 2026. -/
+def abGrundversorgung : Datum := ⟨2026, 10, 17⟩
 
 /-- Lage des Vaters (Abs 4). -/
 inductive Vater where
@@ -111,16 +148,24 @@ structure AnspruchLage where
   vater : Vater
   mutter : Mutter
   elternLeistenUeberwiegend : Bool
+  /-- Die öffentliche Hand trägt den typischen Unterhalt zur Gänze. Trägt das Kind selbst zum Unterhalt bei, ist das nicht der
+      Fall (VwGH Ra 2024/16/0082): dann `false`. -/
   unterhaltGanzOeffentlich : Bool
   wohnsitzOderAufenthaltInland : Bool
   /-- Österreichisch oder gleichgestellt (§ 53 Abs 1), oder die Voraussetzungen des § 3 für Fremde sind erfüllt. -/
   staatsangehoerigkeitErfuellt : Bool
   unterhaltVomEhegattenZuLeisten : Bool
   andererPersonZuGewaehren : Bool
+  /-- Strafgefangene und Untergebrachte (§ 1 Z 3 und 4 StVG), nach VwGH Ra 2022/16/0065 auch Untersuchungshaft und
+      vorläufige Anhaltung. -/
   strafvollzug : Bool
   volljaehrig : Bool
   /-- Anspruch auf eine gleichartige ausländische Beihilfe (§ 4 Abs 1). -/
   auslandsbeihilfeAnspruch : Bool
+  /-- Mittelpunkt der Lebensinteressen des Kindes im Bundesgebiet (§ 2 Abs 8). -/
+  lebensmittelpunktInland : Bool
+  /-- Bezieht das Kind Leistungen aus der Grundversorgung (§ 2 Abs 10 Satz 2)? -/
+  grundversorgung : Bool
 
 /-- § 6 Abs 5 Satz 1 mit Abs 6: Kind ohne überwiegenden Unterhalt der Eltern, nicht ganz öffentlich erhalten (VwGH
     Ro 2020/16/0048), nicht im Strafvollzug.
@@ -130,13 +175,19 @@ structure AnspruchLage where
 def sozialwaise (l : AnspruchLage) : Bool :=
   !l.elternLeistenUeberwiegend && !l.unterhaltGanzOeffentlich && !l.strafvollzug
 
-/-- § 6 Abs 1 und 5: Anspruch eines Minderjährigen. `none`: vor dem 1. Jänner 2026 oder volljährig (Abs 2 nicht modelliert).
+/-- § 6 Abs 1 und 5 mit § 2 Abs 8 und 10: Anspruch eines Minderjährigen. `none`: vor dem 1. Jänner 2026, volljährig (Abs 2 nicht
+    modelliert), eine Vollwaise, deren Unterhalt zur Gänze die öffentliche Hand trägt (offen, siehe Spannungen), oder
+    Grundversorgung vor dem 17. Oktober 2026.
 
-    @key 10008220/p6/abs1 -/
+    @key 10008220/p6/abs1
+    @key 10008220/p2/abs8/satz1
+    @key 10008220/p2/abs10/satz2 -/
 def anspruch (stichtag : Datum) (l : AnspruchLage) : Option Bool :=
-  if Datum.lt stichtag abFassung || l.volljaehrig then none
+  if Datum.lt stichtag abFassung || l.volljaehrig || (vollwaise l.vater l.mutter && l.unterhaltGanzOeffentlich) ||
+      (l.grundversorgung && Datum.lt stichtag abGrundversorgung) then none
   else some ((vollwaise l.vater l.mutter || sozialwaise l) && l.wohnsitzOderAufenthaltInland && l.staatsangehoerigkeitErfuellt &&
-    !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren && !l.auslandsbeihilfeAnspruch)
+    !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren && !l.auslandsbeihilfeAnspruch &&
+    l.lebensmittelpunktInland && !l.grundversorgung)
 
 /-- § 6 Abs 3: Die Jahresbeihilfe der Waise nach Abzug des übersteigenden Einkommens (wie § 5 Abs 1).
 
@@ -148,12 +199,16 @@ def jahresbeihilfeCent (beihilfeCent einkommenEuro : Nat) (jahrNachNeunzehntem :
 /-- Die wörtliche Lesart des Abs 5 (verneinte Halbsätze mit „oder“), nur zum Vergleich. -/
 def wortlautUnterhalt (ganzKjh ganzSonstigOeffentlich : Bool) : Bool := !ganzKjh || !ganzSonstigOeffentlich
 
-/-- Eine Person ohne überwiegenden Elternunterhalt hat den Anspruch wie eine Vollwaise. -/
+/-- Eine Person ohne überwiegenden Elternunterhalt hat den Anspruch unter den übrigen Voraussetzungen wie eine Vollwaise. -/
 theorem sozialwaise_wie_vollwaise (s : Datum) (l : AnspruchLage) (hs : Datum.lt s abFassung = false)
-    (h : l.volljaehrig = false) (hz : sozialwaise l = true) :
+    (h : l.volljaehrig = false) (hz : sozialwaise l = true)
+    (hg : l.grundversorgung = false) :
     anspruch s l = some (l.wohnsitzOderAufenthaltInland && l.staatsangehoerigkeitErfuellt &&
-      !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren && !l.auslandsbeihilfeAnspruch) := by
-  simp [anspruch, hs, h, hz, Bool.and_assoc]
+      !l.unterhaltVomEhegattenZuLeisten && !l.andererPersonZuGewaehren && !l.auslandsbeihilfeAnspruch &&
+      l.lebensmittelpunktInland && !l.grundversorgung) := by
+  have ho : l.unterhaltGanzOeffentlich = false := by
+    simp [sozialwaise] at hz; exact hz.1.2
+  simp [anspruch, hs, h, hz, ho, hg, Bool.and_assoc]
 
 /-- Die Ausnahme des Abs 6 trifft die Vollwaisen nicht. -/
 theorem strafvollzug_nur_sozialwaise (s : Datum) (l : AnspruchLage) (hs : Datum.lt s abFassung = false)
@@ -164,11 +219,11 @@ theorem strafvollzug_nur_sozialwaise (s : Datum) (l : AnspruchLage) (hs : Datum.
 /-- Nach dem Wortlaut genügte, dass eine Quelle nicht alles trägt; nach der Rechtsprechung schließt die gänzliche Tragung aus. -/
 theorem wortlaut_und_rechtsprechung :
     wortlautUnterhalt true false = true ∧
-    anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .lebtBekannt, false, true, true, true, false, false, false, false, false⟩ = some false := by
+    anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .lebtBekannt, false, true, true, true, false, false, false, false, false, true, false⟩ = some false := by
   decide
 
 /-- Eine Vollwaise mit Wohnsitz im Inland. -/
-def musterVollwaise : AnspruchLage := ⟨.verstorben, .unbekannt, false, false, true, true, false, false, false, false, false⟩
+def musterVollwaise : AnspruchLage := ⟨.verstorben, .unbekannt, false, false, true, true, false, false, false, false, false, true, false⟩
 
 example : anspruch ⟨2026, 12, 25⟩ musterVollwaise = some true := by decide
 example : anspruch ⟨2025, 12, 31⟩ musterVollwaise = none := by decide
@@ -179,16 +234,21 @@ example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with volljaehrig := true
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with wohnsitzOderAufenthaltInland := false } = some false := by decide
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with unterhaltVomEhegattenZuLeisten := true } = some false := by decide
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with andererPersonZuGewaehren := true } = some false := by decide
-example : anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .verstorben, true, false, true, true, false, false, false, false, false⟩ = some false := by
+example : anspruch ⟨2026, 12, 25⟩ ⟨.lebtBekannt, .verstorben, true, false, true, true, false, false, false, false, false, true, false⟩ = some false := by
   decide
+example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with lebensmittelpunktInland := false } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with grundversorgung := true } = some false := by decide
+example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with unterhaltGanzOeffentlich := true } = none := by decide
+example : anspruch ⟨2026, 10, 16⟩ { musterVollwaise with grundversorgung := true } = none := by decide
+example : anspruch ⟨2026, 10, 17⟩ { musterVollwaise with grundversorgung := true } = some false := by decide
 example : vollwaise .nichtFestgestellt .verschollen = true ∧ vollwaise .verstorben .lebtBekannt = false ∧
     vollwaise .lebtBekannt .verstorben = false := by decide
 example : sozialwaise { musterVollwaise with strafvollzug := true } = false := by decide
 example : anspruch ⟨2026, 12, 25⟩ { musterVollwaise with strafvollzug := true } =
     anspruch ⟨2026, 12, 25⟩ { musterVollwaise with strafvollzug := false } :=
   strafvollzug_nur_sozialwaise _ _ (by decide) rfl (by decide)
-example : anspruch ⟨2026, 12, 25⟩ musterVollwaise = some (true && true && !false && !false && !false) :=
-  sozialwaise_wie_vollwaise _ _ (by decide) rfl (by decide)
+example : anspruch ⟨2026, 12, 25⟩ musterVollwaise = some (true && true && !false && !false && !false && true && !false) :=
+  sozialwaise_wie_vollwaise _ _ (by decide) rfl (by decide) rfl
 example : jahresbeihilfeCent 240480 17212 true = 240480 ∧ jahresbeihilfeCent 240480 17312 true = 230480 ∧
     jahresbeihilfeCent 240480 30000 false = 240480 := by decide
 

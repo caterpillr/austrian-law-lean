@@ -22,6 +22,9 @@ Zitate:
   aufhalten.“ „Kein Anspruch auf Familienbeihilfe besteht für Kinder, für die Anspruch auf eine gleichartige ausländische
   Beihilfe besteht. Die Gewährung einer Ausgleichszahlung (§ 4 Abs. 2) wird dadurch nicht ausgeschlossen.“
 
+* **§ 53 Abs 5 (`NOR40246368`):** „Ab 1. Jänner 2019 ist für Leistungen nach diesem Bundesgesetz § 26 Abs. 3 BAO nur für
+  Personen mit Dienstort im Ausland, die im Auftrag einer Gebietskörperschaft tätig werden, sowie für deren Ehegatten und Kinder
+  anwendbar.“
 * **§ 53 Abs 1 (`NOR40246368`):** „Staatsbürger von Vertragsparteien des Übereinkommens über den Europäischen Wirtschaftsraum
   (EWR) sind, soweit es sich aus dem genannten Übereinkommen ergibt, in diesem Bundesgesetz österreichischen Staatsbürgern
   gleichgestellt. Hiebei ist der ständige Aufenthalt eines Kindes in einem Staat des Europäischen Wirtschaftsraums nach Maßgabe
@@ -65,7 +68,9 @@ C-363/08); die Koordinierung nach Unionsrecht ist nicht modelliert.
 * @nicht-modelliert 10008220/p5/abs1: Einkommensgrenze des Kindes: in `FLAG/Familienbeihilfe.lean` gerechnet.
 * @nicht-modelliert 10008220/p53/abs2: Gleichstellung in Amtssitz- und Privilegienabkommen, nicht modelliert.
 * @nicht-modelliert 10008220/p53/abs3: Betrifft den Dienstgeberbeitrag (§ 41), nicht diese Leistungen.
-* @nicht-modelliert 10008220/p53/abs5: Anwendung von § 26 Abs 3 BAO (Wohnsitzbegriff), nicht modelliert.
+* @nicht-modelliert 10008220/p53/abs5: Voraussetzungen des § 26 Abs 3 BAO, nicht modelliert; `kindAusgeschlossen` gibt für
+  Kinder von Auslandsbediensteten außerhalb des EWR `none`.
+* @nicht-modelliert 10008220/p4/abs7/satz1: Übergang des Anspruchs auf die Kinder dem Grunde nach; gerechnet wird nur die Teilung.
 * Unionsrecht (Verordnung (EG) 883/2004, EU- und EWR-Staaten), das § 4 und § 5 Abs 3 überlagert: Die Funktionen rechnen nur
   das FLAG.
 * Die Gleichstellung nach § 53 Abs 2 (Amtssitzabkommen), die Lage von Drittstaatsangehörigen mit Unionsrechten (§ 3).
@@ -104,17 +109,19 @@ def abParagraf4 : Datum := ⟨2023, 3, 1⟩
 
 /-- § 4 Abs 1 und § 5 Abs 2 bis 4: Ist die Familienbeihilfe ausgeschlossen? Für den Aufenthalt in der Schweiz gibt das Modell
     ohne anderen Ausschlussgrund keine Antwort (`none`). Der Aufenthalt in einem EWR-Staat steht dem Inland gleich.
+    `auslandsdienst`: Kind einer Person mit Dienstort im Ausland im Auftrag einer Gebietskörperschaft (§ 53 Abs 5 mit § 26
+    Abs 3 BAO); dann ist der Aufenthalt außerhalb des EWR allein nicht entschieden (`none`).
 
     @key 10008220/p4/abs1
     @key 10008220/p5/abs2
     @key 10008220/p5/abs3
     @key 10008220/p5/abs4
     @key 10008220/p53/abs1/satz2 -/
-def kindAusgeschlossen (unterhaltVomEhegattenZuLeisten : Bool) (aufenthalt : Aufenthalt) (auslandsbeihilfe : Bool) :
-    Option Bool :=
+def kindAusgeschlossen (unterhaltVomEhegattenZuLeisten : Bool) (aufenthalt : Aufenthalt) (auslandsbeihilfe : Bool)
+    (auslandsdienst : Bool) : Option Bool :=
   if unterhaltVomEhegattenZuLeisten || auslandsbeihilfe then some true
   else match aufenthalt with
-    | .drittstaat => some true
+    | .drittstaat => if auslandsdienst then none else some true
     | .schweiz => none
     | _ => some false
 
@@ -166,9 +173,9 @@ theorem ewr_wie_oesterreich (s : Datum) (a : Bool) (i : Nat) (l : Option Nat) :
   simp [ausgleichszahlungCent]
 
 /-- Der ständige Aufenthalt in einem EWR-Staat schließt nicht anders aus als der in Österreich. -/
-theorem ewr_aufenthalt_kein_ausschluss (u b : Bool) :
-    kindAusgeschlossen u .ewrStaat b = kindAusgeschlossen u .inland b := by
-  cases u <;> cases b <;> decide
+theorem ewr_aufenthalt_kein_ausschluss (u b d : Bool) :
+    kindAusgeschlossen u .ewrStaat b d = kindAusgeschlossen u .inland b d := by
+  cases u <;> cases b <;> cases d <;> decide
 
 example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 (some 15000) = some 5040 := by decide
 example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 (some 20039) = some 1 := by decide
@@ -182,10 +189,12 @@ example : ausgleichszahlungCent ⟨2023, 3, 1⟩ .oesterreich true 20040 (some 0
 example : ∃ a, ausgleichszahlungCent ⟨2026, 1, 1⟩ .oesterreich true 17180 (some 5000) = some a ∧ 17180 ≤ 5000 + a :=
   summe_nie_weniger _ _ _ (by decide)
 example : anteilCent 900 3 = some 300 ∧ anteilCent 1000 3 = none ∧ anteilCent 5 0 = none := by decide
-example : kindAusgeschlossen false .inland false = some false ∧ kindAusgeschlossen true .inland false = some true ∧
-    kindAusgeschlossen false .drittstaat false = some true ∧ kindAusgeschlossen false .ewrStaat false = some false ∧
-    kindAusgeschlossen false .inland true = some true ∧ kindAusgeschlossen false .schweiz false = none ∧
-    kindAusgeschlossen true .schweiz false = some true := by decide
+example : kindAusgeschlossen false .inland false false = some false ∧ kindAusgeschlossen true .inland false false = some true ∧
+    kindAusgeschlossen false .drittstaat false false = some true ∧ kindAusgeschlossen false .ewrStaat false false = some false ∧
+    kindAusgeschlossen false .inland true false = some true ∧ kindAusgeschlossen false .schweiz false false = none ∧
+    kindAusgeschlossen true .schweiz false false = some true := by decide
+example : kindAusgeschlossen false .drittstaat false true = none ∧ kindAusgeschlossen false .drittstaat true true = some true := by
+  decide
 example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .sonstiger true 20040 (some 0) = none ∧
     ausgleichszahlungCent ⟨2026, 12, 25⟩ .ewr true 20040 (some 15000) = some 5040 := by decide
 

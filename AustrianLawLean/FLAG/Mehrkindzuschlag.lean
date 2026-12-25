@@ -54,6 +54,12 @@ Abgefragt: `ris.py judikatur "FamLAG 1967 §9a" --gericht Vwgh` (0 Treffer in de
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008220/p9/t1/satz1: Einleitung: verweist auf die Voraussetzungen der §§ 9a bis 9c.
+* @nicht-modelliert 10008220/p9a/abs1/satz1: Abhängigkeit vom Anspruch auf Familienbeihilfe und vom Einkommen; umgesetzt in
+  `Kind.familienbeihilfe` und `einkommenErlaubt`.
+* @nicht-modelliert 10008220/p9b/t1/satz2: Auszahlung im Weg der Veranlagung.
+* @nicht-modelliert 10008220/p9b/t1/satz3: Auszahlung ohne Veranlagung (§ 40 EStG 1988).
+* @nicht-modelliert 10008220/p9b/t1/satz4: Verzicht zugunsten des anderen Elternteils.
 * @nicht-modelliert 10008220/p9c/t1: Sinngemäße Anwendung der Bestimmungen über die Familienbeihilfe: Verweisung, nicht modelliert.
 * Der Verzicht nach § 9b letzter Satz, die Auszahlung im Weg der Veranlagung und § 40 EStG 1988, die sinngemäße Anwendung der
   Bestimmungen über die Familienbeihilfe (§ 9c; Rückforderung: `FLAG/Rueckforderung.lean`).

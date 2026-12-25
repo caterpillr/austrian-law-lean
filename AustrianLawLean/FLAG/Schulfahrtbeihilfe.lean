@@ -39,6 +39,8 @@ Zitate:
   Schülerfahrausweis zu.“
 * **§ 30e Abs 1 Satz 2:** „Der Antrag ist beim Finanzamt Österreich bis 30. Juni des Kalenderjahres einzubringen, das dem
   Kalenderjahr folgt, in dem das Schuljahr endet, für welches die Schulfahrtbeihilfe begehrt wird.“
+* **§ 30d Abs 4 Satz 1:** „Die mögliche Inanspruchnahme einer Beförderung im Linienverkehr zum Pauschalpreis schließt den
+  Anspruch auf eine Schulfahrtbeihilfe nach § 30c auf dieser Strecke aus.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -57,9 +59,6 @@ Gründen als nach § 30f freie Fahrt auf einem zumutbaren Verkehrsmittel zwische
 23. 6. 1998** (`ECLI:AT:VWGH:1998:1997140149.X01`, ältere Fassung): § 30c Abs 1 bis 3 gelten nicht für die Strecke zwischen
 Hauptwohnort und Zweitunterkunft; dort gilt Abs 4. **VwGH 92/14/0004** (`ECLI:AT:VWGH:1995:1992140004.X02`): Für die Pauschbeträge muss der Aufwand den
 Anspruchsberechtigten tatsächlich belasten; dafür steht `Lage.aufwandEntstanden`.
-* **§ 30d Abs 4 Satz 1:** „Die mögliche Inanspruchnahme einer Beförderung im Linienverkehr zum Pauschalpreis schließt den
-  Anspruch auf eine Schulfahrtbeihilfe nach § 30c auf dieser Strecke aus.“
-
 ## Befunde
 
 * **Grenzen (`zehn_km_grenze`, `zweitunterkunft_grenzen`):** Genau 10 km zählt zur niedrigen Stufe, genau 50 km zur ersten
@@ -69,6 +68,17 @@ Anspruchsberechtigten tatsächlich belasten; dafür steht `Lage.aufwandEntstande
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008220/p30b/abs1/satz2: Freie Strecke zwischen Hauptwohnort und Zweitunterkunft; der Weg zur
+  Zweitunterkunft wird in `anspruch` nicht geprüft (`monatlichCent` gibt dann ohne Anspruch für den Schulweg `none`).
+* @nicht-modelliert 10008220/p30d/abs2/satz2: Mehrere Pauschbeträge in einem Monat, nicht modelliert.
+* @nicht-modelliert 10008220/p30d/abs2/satz3: Mehrere Pauschbeträge in einem Monat, nicht modelliert.
+* @nicht-modelliert 10008220/p30d/abs3/satz3: Anrechnung eines schon bezahlten Eigenanteils, nicht modelliert.
+* @nicht-modelliert 10008220/p30d/abs4/satz2: Restschulweg neben der Beförderung zum Pauschalpreis, nicht modelliert.
+* @nicht-modelliert 10008220/p30d/abs4/satz3: Familienheimfahrten auf Reststrecken, nicht modelliert.
+* @nicht-modelliert 10008220/p30d/abs4/satz4: Anrechnung bei Reststrecken über 10 km, nicht modelliert.
+* @nicht-modelliert 10008220/p30e/abs1/satz1: Antragserfordernis; nur die Antragsfrist ist gerechnet.
+* @nicht-modelliert 10008220/p30e/abs1/satz3: Monatliche Auszahlung auf gesonderten Antrag, nicht modelliert.
+* @nicht-modelliert 10008220/p30e/abs1/satz4: Sinngemäße Anwendung des § 10 Abs 5, nicht modelliert.
 * @nicht-modelliert 10008220/p30a/abs2: Vollwaisen: Anspruch unter denselben Voraussetzungen, `Lage.familienbeihilfeGewaehrt` ist die Eingabe; keine eigene Prüfung.
 * @nicht-modelliert 10008220/p30a/abs3: Gleichgestellte Schulen: Teil der Eingabe `Lage.schulbesuchErfasst`.
 * @nicht-modelliert 10008220/p30a/abs4: Außerordentliche Schüler, die als ordentliche gelten: Teil der Eingabe `Lage.schulbesuchErfasst`.
@@ -112,6 +122,9 @@ structure Lage where
   aufwandEntstanden : Bool
   /-- Ist auf der Strecke eine Beförderung im Linienverkehr zum Pauschalpreis möglich (§ 30d Abs 4)? -/
   pauschalpreisMoeglich : Bool
+  /-- Zweitwohnsitz am Ort oder in der Nähe der Schule (§ 30a Abs 1, „bzw.“; § 30b Abs 1 Satz 2): Dieser zweite Weg wird nicht
+      geprüft. -/
+  zweitunterkunftAmSchulort : Bool
 
 /-- Die Länge des Weges, nach der sich die Beihilfe richtet (§ 30b Abs 1: ohne den freien Teil). -/
 def restMeter (l : Lage) : Nat := l.wegMeter - l.freiMeter
@@ -150,7 +163,7 @@ def zweitunterkunftCent (meter : Nat) : Nat :=
   else if meter ≤ 600000 then 5000 else 5800
 
 /-- Die monatliche Schulfahrtbeihilfe für den Schulweg in Cent: nichts ohne Anspruch, sonst nach der Restlänge.
-    `none`: vor dem Schuljahr 2026/27, ohne Schultag oder wenn eine Beförderung zum Pauschalpreis möglich ist (dann gilt § 30d
+    `none`: vor dem Schuljahr 2026/27, ohne Schultag, ohne Anspruch für den Schulweg bei einem Zweitwohnsitz am Schulort oder wenn eine Beförderung zum Pauschalpreis möglich ist (dann gilt § 30d
     Abs 3 und 4, nicht der Pauschbetrag des § 30c).
 
     @key 10008220/p30d/abs4/satz1 -/
@@ -158,6 +171,7 @@ def monatlichCent (stichtag : Datum) (l : Lage) (tageProWoche : Nat) : Option Na
   if Datum.lt stichtag abFassung then none
   else if anspruch l then
     (if l.pauschalpreisMoeglich then none else pauschbetragCent (restMeter l) tageProWoche)
+  else if l.zweitunterkunftAmSchulort then none
   else some 0
 
 /-- § 30d Abs 2 Satz 1: Höchstzahl der Monate je Schuljahr.
@@ -200,7 +214,7 @@ theorem rest_unter_zwei_km_nichts (l : Lage) (hf : l.freiMeter ≠ 0) (h : restM
   simp [anspruch, hf, this]
 
 /-- Ein Schüler mit Familienbeihilfe, 12 km Schulweg ohne freie Strecke. -/
-def musterLage : Lage := ⟨true, false, true, false, false, false, 12000, 0, true, false⟩
+def musterLage : Lage := ⟨true, false, true, false, false, false, 12000, 0, true, false, false⟩
 
 example : monatlichCent ⟨2026, 9, 1⟩ musterLage 5 = some 4500 := by decide
 example : monatlichCent ⟨2026, 8, 31⟩ musterLage 5 = none := by decide
@@ -215,13 +229,14 @@ example : anspruch { musterLage with familienbeihilfeGewaehrt := false } = false
 example : anspruch { musterLage with schulbesuchErfasst := false } = false := by decide
 example : anspruch { musterLage with nurFallweise := true } = false := by decide
 example : monatlichCent ⟨2026, 12, 25⟩ { musterLage with freiMeter := 5000 } 3 = some 2400 := by decide
-example : anspruch ⟨true, false, true, false, true, true, 3000, 1001, true, false⟩ = false :=
+example : anspruch ⟨true, false, true, false, true, true, 3000, 1001, true, false, false⟩ = false :=
   rest_unter_zwei_km_nichts _ (by decide) (by decide)
 example : pauschbetragCent 5000 0 = none ∧ pauschbetragCent 5000 2 = some 1200 ∧ pauschbetragCent 5000 3 = some 2400 ∧
     pauschbetragCent 5000 4 = some 2400 ∧ pauschbetragCent 20000 2 = some 1800 ∧ pauschbetragCent 20000 4 = some 3600 := by
   decide
 example : anspruch { musterLage with aufwandEntstanden := false } = false := by decide
 example : monatlichCent ⟨2026, 12, 25⟩ { musterLage with pauschalpreisMoeglich := true } 5 = none := by decide
+example : monatlichCent ⟨2026, 12, 25⟩ { musterLage with wegMeter := 1900, zweitunterkunftAmSchulort := true } 5 = none := by decide
 example : monateHoechstens false = 10 ∧ monateHoechstens true = 11 := by decide
 example : verbundHoechstensCent 9600 = 6640 ∧ verbundHoechstensCent 1000 = 0 := by decide
 example : verbundAnteilCent 9960 3 = some 1750 ∧ verbundAnteilCent 9961 3 = none := by decide
