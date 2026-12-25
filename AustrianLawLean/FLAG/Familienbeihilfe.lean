@@ -123,11 +123,11 @@ Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
   Schwangerschaft), lit j (Studium mit zehn oder mehr Semestern; lit j nur teilweise) und lit k (freiwillige
   praktische Hilfstätigkeit), die Freiwilligenjahre nach lit l (Teilnahme vor Vollendung des 24.
   Lebensjahres), Kinder mit dauernder Erwerbsunfähigkeit (lit c), Einkommen des Kindes im Einzelnen (§ 5 Abs 1 Satz 4
-  mit den ausgenommenen Bezügen), Ausschluss nach § 5 Abs 2 bis 4 (Unterhalt vom Ehegatten, ständiger
-  Auslandsaufenthalt, gleichartige ausländische Beihilfe), Wohnsitz im Bundesgebiet.
-* Der Aufteilungsmaßstab bei mehreren Anspruchsberechtigten (§ 2a), Waisen (§ 6), Voll- und
-  Zahlungsmodalitäten (§ 10 Abs 1 bis 2, 4, 5), Einmalzahlungen (§ 8 Abs 9, 10), die Anspruchsprüfung bei
-  Kindern, die Adoptiv-, Stief- oder Pflegekinder sind (§ 2 Abs 3).
+  mit den ausgenommenen Bezügen), Wohnsitz im Bundesgebiet. Die Ausschlüsse nach § 5 Abs 2 bis 4 und die
+  Ausgleichszahlung (§ 4) stehen in `FLAG/Ausland.lean`.
+* Zahlungsmodalitäten (§ 10 Abs 1 bis 2, 4, 5), Einmalzahlungen (§ 8 Abs 9, 10), die Anspruchsprüfung bei Kindern,
+  die Adoptiv-, Stief- oder Pflegekinder sind (§ 2 Abs 3). Der Vorrang bei gemeinsamem Haushalt (§ 2a) steht in
+  `FLAG/Anspruchsberechtigte.lean`, minderjährige Vollwaisen (§ 6) in `FLAG/Waisen.lean`.
 * § 8 Abs 6a (`NOR40269646`): „Für eine Person, bei der eine dauernde Erwerbsunfähigkeit nach § 2 Abs. 1 lit. c festgestellt
   wurde, besteht kein Anspruch auf die erhöhte Familienbeihilfe, wenn sie in einem Kalenderjahr ein Einkommen
   bezieht, das die in § 5 Abs. 1 festgelegte Grenze übersteigt. Wenn das Einkommen in einem nachfolgenden

@@ -40,7 +40,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+        "AustrianLawLean/GKTG/Amtshandlungen.lean",
+        "AustrianLawLean/GKTG/Zahlung.lean"
       ]
     },
     {
@@ -53,7 +54,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+        "AustrianLawLean/GKTG/Amtshandlungen.lean",
+        "AustrianLawLean/GKTG/Zahlung.lean"
       ]
     },
     {
@@ -79,7 +81,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+        "AustrianLawLean/GKTG/Amtshandlungen.lean",
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
       ]
     },
     {
@@ -105,7 +108,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+        "AustrianLawLean/GKTG/Amtshandlungen.lean",
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
+      ],
+      "historisch": [
+        "NOR40070526",
+        "NOR40095881"
       ]
     },
     {
@@ -213,7 +221,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+        "AustrianLawLean/GKTG/Amtshandlungen.lean",
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
+      ],
+      "historisch": [
+        "NOR12028916"
       ]
     },
     {
@@ -239,7 +251,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+        "AustrianLawLean/GKTG/Amtshandlungen.lean",
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
       ]
     },
     {
@@ -268,6 +281,109 @@
         "AustrianLawLean/GKTG/Tarif.lean"
       ],
       "notiz": "Art. 96 Z 20 BGBl. I Nr. 98/2001 (Stichtag der Eurobeträge)"
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40095045",
+      "hash": "sha256:f27e10b8bffbfb1d4b2390496139086df9ef0e53572ed7ebcca93700c88de57f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
+      ],
+      "historisch": [
+        "NOR12028898"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12028899",
+      "hash": "sha256:d0621f668aacb15b12d99f2eb5524718af3061569e928e1394fe1816eecc045b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40095050",
+      "hash": "sha256:e4cf0344f62072ffea3f2935f3378ba6767f853ecd27bed98c9952be01c8cd7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
+      ],
+      "historisch": [
+        "NOR12028905"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40095052",
+      "hash": "sha256:ee1b81b579345ae2737489836b05385bb6620d02f28732e283e8c6fe6192d65d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
+      ],
+      "historisch": [
+        "NOR12028906"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40095068",
+      "hash": "sha256:cc47d01062a31359efb964b089239bb79f145876249211ed8c95f1387d8e4ae8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
+      ],
+      "historisch": [
+        "NOR12028917"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12028921",
+      "hash": "sha256:8d21a391c107ee123491542602c62e3730e7a6464bdc9c6de8508eaff6dbead0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GKTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12028922",
+      "hash": "sha256:ca796b713f58def87f55d363e134bad0929d265410d45d7af0c17fbcf06aa35a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -294,6 +410,22 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GKTG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GKTG/Zahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GKTG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GKTG/Sonderfaelle.lean"
       ]
     }
   ]

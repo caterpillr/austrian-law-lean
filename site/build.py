@@ -1752,10 +1752,14 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Zivildienst": 7,  # AustrianLawLean/Fragen/Zivildienst.lean (wie Wehrpflicht)
+    "Aufzugsbetrieb": 2,  # AustrianLawLean/Fragen/Aufzugsbetrieb.lean (Landesrecht: Betrieb von Aufzügen)
+    "FamilienbeihilfeAnspruch": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAnspruch.lean
+    "WWFSGMietzins": 3,  # AustrianLawLean/Fragen/WWFSGMietzins.lean (wie Wohnen und Bauen)
     "RuecktrittFreieTage": 4,  # AustrianLawLean/Fragen/RuecktrittFreieTage.lean (wie Konsumentenschutz)
     "KarenzSchutz": 1,  # AustrianLawLean/Fragen/KarenzSchutz.lean (wie Mutterschutz)
     "SchischulenLaender": 2,  # AustrianLawLean/Fragen/SchischulenLaender.lean
     "SchischulVerband": 2,  # AustrianLawLean/Fragen/SchischulVerband.lean
+    "SchischulenBetrieb": 2,  # AustrianLawLean/Fragen/SchischulenBetrieb.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)

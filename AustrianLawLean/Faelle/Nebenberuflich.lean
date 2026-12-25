@@ -96,7 +96,7 @@ theorem lena_gewerbe :
     Gewerbe.einordnung taetigkeit none none = .freiesGewerbe ∧
     Gewerbe.befaehigungsnachweis .freiesGewerbe = some false ∧
     Gewerbe.ausuebung .freiesGewerbe {} false false = .anmeldungFehlt ∧
-    Gewerbe.ausuebung .freiesGewerbe {} false true = .darfAusueben ∧
+    Gewerbe.ausuebung .freiesGewerbe {} false true = .anmeldungBefaehigungUndKeinAusschluss ∧
     Gewerbe.ausuebung
       (Gewerbe.einordnung taetigkeit none (some (.reglementiert Gewerbe.zUnternehmensberatung)))
       {} false true = .befaehigungsnachweisFehlt := by decide

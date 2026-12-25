@@ -97,6 +97,150 @@
         "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
       ],
       "notiz": "Abs 1 Satz 1, 2, 3, 5 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40017124",
+      "hash": "sha256:62062b44cc582a86a7d6aa1b2ab215dd9bc29ec7f4bf900f0a70d96dedbc8a78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Darlehenskuendigung.lean"
+      ],
+      "historisch": [
+        "LWI40001184"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40001185",
+      "hash": "sha256:606017cfc049ed46fdb76603c1fff48305eb15e881eaca3f64cc5a608bdd0c28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Darlehenskuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LWI40001239",
+      "hash": "sha256:231706e8ad33220c308dddc4e79183070f1740f669728cef87038bb4c563945c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Mietzins.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LWI40017134",
+      "hash": "sha256:bc71a120fc4f0b302244f3f9061394277c0d908b6b2923c0cabf02d16fcf8e32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Mietzins.lean"
+      ],
+      "historisch": [
+        "LWI40001240",
+        "LWI40013186",
+        "LWI40016731"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "LWI40017136",
+      "hash": "sha256:782818954e43b9192dd3d661e45e081588c66188c84990e414995e8a7b900eeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Mietzins.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LWI40016732",
+      "hash": "sha256:5a258d57bee33da606c927fe1fa0fc07b7f338d997c6a7f4328b0f9ad3d0935c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Mietzins.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LWI40001242",
+      "hash": "sha256:fd174d15c5ba92ca350f573ad0afba3453631455b9bed755c9a78c7c4aad6c41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Mietzins.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LWI40001243",
+      "hash": "sha256:55d91fa46a73f7ab890a3e2bc5b29d251bfb67e2b11c12cdfc4a6fd0b83545ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Mietzins.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LWI40001247",
+      "hash": "sha256:ab482218ae087623131556775d96d4c3d6974d69d6609f4d5a3570a5ae0d5b6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Veraeusserung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WWFSG §64",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Mietzins.lean"
+      ]
     }
   ]
 }
