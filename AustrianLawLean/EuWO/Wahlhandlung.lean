@@ -39,7 +39,7 @@ bekannt ist und kein Einspruch gemäß § 57 Abs. 1 erhoben wird“.
 Fassung des Wahlrechtsänderungsgesetzes 2023 seit 1. Jänner 2024 (§ 91 Abs 17). § 47 Abs 2 hat seine Fassung durch
 das Informationsfreiheits-Anpassungsgesetz seit 1. September 2025 (§ 91 Abs 21). Die Funktionen mit Wahltag liefern
 für Wahltage vor 2024 `none`, `geheimhaltungspflichtWahlzeugen` für Wahltage vor dem 1. September 2025; die früheren
-Fassungen sind nicht modelliert. § 39 Abs 7 in der ab 1. Jänner 2028 geltenden Fassung (`NOR40250923`, § 91
+Fassungen sind nicht modelliert. § 39 Abs 7 in der ab 1. Jänner 2028 geltenden Fassung (§ 91
 Abs 18) kennt `barrierefreiheit` über das Datum.
 
 ## Lesarten
