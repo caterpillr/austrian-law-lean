@@ -16,10 +16,10 @@ Fassung: RIS, Umwandlungsgesetz (Gesetzesnummer `10003417`), geltende Fassung am
 
 Abfrage am 25. Dezember 2026 nach Norm zu § 5 UmwG (Justiz), gelesen als Rechtssätze.
 
-* **OGH 6 Ob 235/07p** (auch 6 Ob 236/07k, ähnlich 6 Ob 267/08w), zum heutigen Recht: »muss bei der errichtenden Umwandlung die Höhe der übernommenen Einlagen der Höhe des Stammkapitals entsprechen. Es steht den Gesellschaftern frei, ob sie sich als Kommanditist oder Komplementär beteiligen. Die Personengesellschaft kann auch bloß mit einem Gesellschafter der Kapitalgesellschaft gegründet werden. Dabei muss mindestens ein weiterer Gesellschafter hinzutreten.« Das ist der Beisatz T4 zum Rechtssatz RS0109701, der zum alten Recht entstand. So `einlagenGenuegen` und `besetzungMoeglich`.
-* **OGH RS0109702** (6 Ob 335/97a, 7 Ob 38/98h, 6 Ob 27/99k): »Der ausgeschlossene Minderheitsgesellschafter kann die Verletzung zwingender Umwandlungsvorschriften (der Beteiligungsvorschrift des § 5 Abs 1 UmwG idgF; des § 7 Abs 1 UmwG alt) mit Anfechtungsklage nach § 41 GmbHG bekämpfen.« Nach der Eintragung geht das nicht mehr (`UmwG.Ablauf.klageNachEintragung`).
+* **OGH 6 Ob 235/07p** (auch 6 Ob 236/07k, ähnlich 6 Ob 267/08w), zum heutigen Recht: »muss bei der errichtenden Umwandlung die Höhe der übernommenen Einlagen der Höhe des Stammkapitals entsprechen. Es steht den Gesellschaftern frei, ob sie sich als Kommanditist oder Komplementär beteiligen. Die Personengesellschaft kann auch bloß mit einem Gesellschafter der Kapitalgesellschaft gegründet werden. Dabei muss mindestens ein weiterer Gesellschafter hinzutreten.« Das ist der Beisatz T4 zum Rechtssatz RS0109701, der zum alten Recht entstand. So `einlagenGenuegen` und `personenzahlGenuegt`.
+* **OGH RS0109702** (6 Ob 335/97a, 7 Ob 38/98h, 6 Ob 27/99k), zur früheren Rechtslage: »Der ausgeschlossene Minderheitsgesellschafter kann die Verletzung zwingender Umwandlungsvorschriften (der Beteiligungsvorschrift des § 5 Abs 1 UmwG idgF; des § 7 Abs 1 UmwG alt) mit Anfechtungsklage nach § 41 GmbHG bekämpfen.« Nach der Eintragung geht das nicht mehr (`UmwG.Ablauf.klageNachEintragung`).
 
-**Materialien:** Erläuterungen zu 32 BlgNR XX. GP: Auch wer sich enthalten oder dagegen gestimmt hat, kann später zustimmen. Erläuterungen zu 1334 BlgNR XXII. GP: siehe Spannungen.
+**Materialien:** Erläuterungen zu 32 BlgNR XX. GP zur Fassung 1996, die drei Viertel genügen ließ: Auch wer sich enthalten oder dagegen gestimmt hat, kann später zustimmen. Erläuterungen zu 1334 BlgNR XXII. GP: siehe Spannungen.
 
 ## Befunde
 
@@ -28,14 +28,16 @@ Abfrage am 25. Dezember 2026 nach Norm zu § 5 UmwG (Justiz), gelesen als Rechts
 
 ## Spannungen
 
-### Müssen die Einlagen in der KG so hoch sein wie das Stammkapital?
+### Der OGH verlangt Einlagen in Höhe des Stammkapitals, die Erläuterungen nicht
 **Art:** Höchstgericht
 
-**Wortlaut:** § 5 Abs 1 sagt nur, wie viele der Anteile die Beteiligten bisher haben müssen. Seit 20. Mai 2006 fehlen die Worte, dass sie im gleichen Ausmaß beteiligt sein müssen.
+**Wortlaut:** § 5 Abs 1 Satz 2 UmwG verlangt „Personen, deren Anteilsrechte zumindest neun Zehntel des Grundkapitals (Stammkapitals) der Kapitalgesellschaft umfassen“ (`NOR40070274`). Zur Höhe der Einlagen sagt er nichts. Seit 20. Mai 2006 fehlen die Worte, dass sie im gleichen Ausmaß beteiligt sein müssen.
 
-**Rechtsprechung:** Die Erläuterungen zur Änderung (1334 BlgNR XXII. GP) sagen: »Die Übernahme einer Kommanditeinlage in gleicher Höhe wie die Stammeinlage in der GmbH ist daher nicht mehr erforderlich; dem Gläubigerschutz dient vor allem § 226 AktG.« Der OGH verlangt trotzdem auch zum neuen Text, dass die Einlagen zusammen so hoch sind wie das Stammkapital (6 Ob 235/07p, 7. November 2007, Beisatz T4 zu RS0109701).
+**Materialien:** Erläuterungen zur Änderung, 1334 BlgNR XXII. GP: ‚Die Übernahme einer Kommanditeinlage in gleicher Höhe wie die Stammeinlage in der GmbH ist daher nicht mehr erforderlich; dem Gläubigerschutz dient vor allem § 226 AktG.‘
 
-**Modell:** `einlagenGenuegen` fragt nach der Sicht. Nach der Rechtsprechung reichen niedrigere Einlagen nicht, nach den Erläuterungen schon.
+**Rechtsprechung:** OGH 6 Ob 235/07p, 7. November 2007: Es »muss bei der errichtenden Umwandlung die Höhe der übernommenen Einlagen der Höhe des Stammkapitals entsprechen«. Das ist der Beisatz T4 zum Rechtssatz RS0109701.
+
+**Modell:** `einlagenGenuegen` fragt nach der Sicht. Nach der Rechtsprechung reichen niedrigere Einlagen nicht, nach den Erläuterungen schon (`umwg_einlagen`).
 
 ## Auslegung
 
@@ -67,22 +69,26 @@ open AustrianLawLean.UmwG.Umwandlung (zustimmung)
 
 /-! ## Zustimmung (§ 5 Abs 2) -/
 
-/-- **§ 5 Abs 2:** Haben genug zugestimmt? Hält ein Gesellschafter neun Zehntel (`groessterAnteil`), braucht es Zustimmung von neun Zehnteln des ganzen Kapitals, sonst die von allen. Spätere Zustimmungen zählen mit.
+/-- **§ 5 Abs 2:** Haben genug zugestimmt? Hält ein Gesellschafter neun Zehntel (`groessterAnteil`), braucht es Zustimmung von neun Zehnteln des ganzen Kapitals, sonst die von allen. Spätere Zustimmungen zählen mit. Anteile, die die Gesellschaft selbst hält (`eigene`), gehören keinem Gesellschafter: Bei der Zustimmung aller fehlen sie nicht. Beim gesamten Kapital zählen sie mit. `none`, wenn die Zahlen nicht zusammenpassen.
     * @key p5/abs2/satz1
     * @key p5/abs2/satz2 -/
-def genugZustimmung (groessterAnteil kapital zustimmende : Nat) : Bool :=
-  match zustimmung groessterAnteil kapital with
-  | .neunZehntel => decide (9 * kapital ≤ 10 * zustimmende)
-  | .alle => decide (kapital ≤ zustimmende)
+def genugZustimmung (groessterAnteil eigene kapital zustimmende : Nat) : Option Bool :=
+  if kapital ≤ eigene ∨ kapital < groessterAnteil + eigene ∨ kapital < zustimmende + eigene then none
+  else some (match zustimmung groessterAnteil kapital with
+    | .neunZehntel => decide (9 * kapital ≤ 10 * zustimmende)
+    | .alle => decide (kapital ≤ zustimmende + eigene))
 
-/-- Bei 90 zu 10 entscheidet der Große. Bei 60 zu 40 müssen beide zustimmen, und schon ein fehlender Anteil verhindert die Umwandlung. -/
+/-- Bei 90 zu 10 entscheidet der Große. Bei 60 zu 40 müssen beide zustimmen, und schon ein fehlender Anteil verhindert die Umwandlung. Hält die AG selbst 10 Aktien, A 50 und B 40, genügen die 90 von A und B. -/
 theorem umwg_zustimmung_erreicht :
-    genugZustimmung 90 100 90 = true ∧ genugZustimmung 90 100 89 = false ∧ genugZustimmung 60 100 100 = true ∧ genugZustimmung 60 100 99 = false := by
+    genugZustimmung 90 0 100 90 = some true ∧ genugZustimmung 90 0 100 89 = some false ∧ genugZustimmung 60 0 100 100 = some true ∧ genugZustimmung 60 0 100 99 = some false ∧
+    genugZustimmung 50 10 100 90 = some true ∧ genugZustimmung 50 10 100 89 = some false ∧ genugZustimmung 81 10 100 89 = some false ∧ genugZustimmung 81 10 100 90 = some true ∧
+    genugZustimmung 60 0 100 101 = none ∧ genugZustimmung 91 10 100 90 = none ∧ genugZustimmung 50 10 100 91 = none ∧ genugZustimmung 0 100 100 0 = none := by
   decide
 
 /-- Wer selbst neun Zehntel hält, kann die Umwandlung allein beschließen, bei jeder Größe des Kapitals. -/
-theorem umwg_grosser_gesellschafter_genuegt (a k : Nat) (h : 9 * k ≤ 10 * a) : genugZustimmung a k a = true := by
-  simp [genugZustimmung, zustimmung, h]
+theorem umwg_grosser_gesellschafter_genuegt (a e k : Nat) (h : 9 * k ≤ 10 * a) (he : e < k) (hk : a + e ≤ k) :
+    genugZustimmung a e k a = some true := by
+  simp [genugZustimmung, zustimmung, h, Nat.not_le.mpr he, Nat.not_lt.mpr hk]
 
 /-- Letzter Tag der drei Monate ab dem Beschluss (§ 5 Abs 2 Satz 3), mit beiden Regeln für freie Tage. -/
 def zustimmungsende (k : Fristkalender) (beschluss : KalenderTag) : Ende :=
@@ -104,6 +110,8 @@ def zustimmungAusserhalb (k : Fristkalender) (beschluss erklaert angekommen : Ka
 theorem umwg_zustimmung_spaeter :
     zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 4 30) (kt 2026 4 30) true = some .ja ∧
     zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 4 30) (kt 2026 5 5) true = some .offen ∧
+    zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 5 2) (kt 2026 5 2) true = some .ja ∧
+    zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 5 4) (kt 2026 5 4) true = some .offen ∧
     zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 5 5) (kt 2026 5 5) true = some .nein ∧
     zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 4 30) (kt 2026 4 30) false = some .nein ∧
     zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 2 1) (kt 2026 2 3) true = some .offen ∧
@@ -118,7 +126,7 @@ theorem umwg_zustimmung_spaeter :
 /-- **§ 5 Abs 1 Satz 1 und 2, OGH RS0109701 (Beisatz):** Reicht die Zahl der Gesellschafter? Mindestens einer aus der Kapitalgesellschaft, insgesamt mindestens zwei. Die Anteile prüft `UmwG.Umwandlung.personengesellschaftZulaessig`.
     * @key p5/abs1/satz1
     * @key p5/abs1/satz2 -/
-def besetzungMoeglich (bisherige neue : Nat) : Bool := decide (1 ≤ bisherige) && decide (2 ≤ bisherige + neue)
+def personenzahlGenuegt (bisherige neue : Nat) : Bool := decide (1 ≤ bisherige) && decide (2 ≤ bisherige + neue)
 
 /-- **§ 5 Abs 1 Satz 2 Halbsatz 2:** Bekommt ein bisheriger Gesellschafter eine Abfindung? Wenn er an der neuen Gesellschaft nicht beteiligt ist.
     * @key p5/abs1/satz2 -/
@@ -126,7 +134,7 @@ def abfindung (beteiligtSich : Bool) : Bool := !beteiligtSich
 
 /-- Ein bisheriger und ein neuer Gesellschafter genügen, einer allein nicht. -/
 theorem umwg_besetzung :
-    besetzungMoeglich 1 1 = true ∧ besetzungMoeglich 1 0 = false ∧ besetzungMoeglich 2 0 = true ∧ besetzungMoeglich 0 2 = false ∧
+    personenzahlGenuegt 1 1 = true ∧ personenzahlGenuegt 1 0 = false ∧ personenzahlGenuegt 2 0 = true ∧ personenzahlGenuegt 0 2 = false ∧
     abfindung false = true ∧ abfindung true = false := by
   decide
 
@@ -138,17 +146,17 @@ inductive EinlagenSicht where
   | materialien
   deriving DecidableEq, Repr
 
-/-- **§ 5 Abs 1, OGH RS0109701:** Sind die Einlagen in der Personengesellschaft hoch genug? Beträge in Cent, zusammengezählt. -/
+/-- **§ 5 Abs 1, OGH RS0109701:** Sind die Einlagen in der Personengesellschaft hoch genug? Beträge in Cent, zusammengezählt. Ob es ganz ohne Einlage geht, sagen die Erläuterungen nicht (`offen`). -/
 def einlagenGenuegen (s : EinlagenSicht) (stammkapital einlagen : Nat) : Wertung :=
   match s with
-  | .materialien => .ja
+  | .materialien => if einlagen = 0 then .offen else .ja
   | .rechtsprechung => if einlagen < stammkapital then .nein else if einlagen = stammkapital then .ja else .offen
 
 /-- 35 000 Euro Stammkapital: Einlagen von 35 000 Euro genügen immer, solche von 10 000 Euro nach der Rechtsprechung nicht. -/
 theorem umwg_einlagen (s : EinlagenSicht) :
     einlagenGenuegen s 3500000 3500000 = .ja ∧ einlagenGenuegen .rechtsprechung 3500000 1000000 = .nein ∧
     einlagenGenuegen .rechtsprechung 3500000 3499999 = .nein ∧ einlagenGenuegen .rechtsprechung 3500000 3500001 = .offen ∧
-    einlagenGenuegen .materialien 3500000 1000000 = .ja := by
+    einlagenGenuegen .materialien 3500000 1000000 = .ja ∧ einlagenGenuegen .materialien 3500000 0 = .offen ∧ einlagenGenuegen .materialien 3500000 1 = .ja := by
   cases s <;> decide
 
 /-- Was der Umwandlungsbeschluss festsetzen muss (§ 5 Abs 3). -/
@@ -174,10 +182,10 @@ theorem umwg_beschluss_inhalt :
 
 /-! ## Anmeldung und Entstehung (§ 5 Abs 4 und 5) -/
 
-/-- **§ 5 Abs 4:** Haben alle angemeldet? Die Vertretung der Kapitalgesellschaft und jeder Gesellschafter der neuen Personengesellschaft (ein Wert je Gesellschafter), beim Gericht am Sitz der Kapitalgesellschaft.
+/-- **§ 5 Abs 4:** Haben alle angemeldet? Die Vertretung der Kapitalgesellschaft und jeder Gesellschafter der neuen Personengesellschaft (ein Wert je Gesellschafter, mindestens zwei), beim Gericht am Sitz der Kapitalgesellschaft. Was die Anmeldung einer Personengesellschaft sonst braucht, steht im UGB.
     * @key p5/abs4 -/
-def anmeldungInOrdnung (vertretung amSitzDerKapitalgesellschaft : Bool) (gesellschafter : List Bool) : Bool :=
-  vertretung && amSitzDerKapitalgesellschaft && gesellschafter.all id
+def alleAngemeldet (vertretung amSitzDerKapitalgesellschaft : Bool) (gesellschafter : List Bool) : Bool :=
+  vertretung && amSitzDerKapitalgesellschaft && decide (2 ≤ gesellschafter.length) && gesellschafter.all id
 
 /-- **§ 5 Abs 5 Satz 2:** Gibt es die Personengesellschaft am Tag `tag` schon?
     * @key p5/abs5/satz2 -/
@@ -188,8 +196,8 @@ def entstanden (eintragung : Option KalenderTag) (tag : KalenderTag) : Bool :=
 
 /-- Fehlt die Anmeldung eines einzigen Gesellschafters, ist sie unvollständig. Vor der Eintragung gibt es die neue Gesellschaft nicht. -/
 theorem umwg_entstehung :
-    anmeldungInOrdnung true true [true, true] = true ∧ anmeldungInOrdnung true true [true, false] = false ∧
-    anmeldungInOrdnung false true [true, true] = false ∧ anmeldungInOrdnung true false [true, true] = false ∧
+    alleAngemeldet true true [true, true] = true ∧ alleAngemeldet true true [true, false] = false ∧ alleAngemeldet true true [] = false ∧ alleAngemeldet true true [true] = false ∧
+    alleAngemeldet false true [true, true] = false ∧ alleAngemeldet true false [true, true] = false ∧
     entstanden (some (kt 2026 3 2)) (kt 2026 3 1) = false ∧ entstanden (some (kt 2026 3 2)) (kt 2026 3 2) = true ∧
     entstanden none (kt 2026 3 2) = false := by
   decide

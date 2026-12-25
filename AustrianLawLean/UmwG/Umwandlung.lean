@@ -9,6 +9,8 @@ Eine GmbH oder AG kann umgewandelt werden: Das Unternehmen geht im Ganzen auf de
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Umwandlungsgesetz (UmwG, Gesetzesnummer `10003417`): § 1 (`NOR40070271`), § 2 (`NOR40254320`), § 5 (`NOR40070274`). Das UmgrStG (Art II, §§ 7 bis 11) knüpft an diese Umwandlung an: `AustrianLawLean.UmgrStG.Umwandlung`.
 
+Verwendet wird auch § 1 Abs 3 des Gesellschafter-Ausschlussgesetzes (GesAusG, `20004778`, `NOR40109030`).
+
 Zitate:
 * **§ 1 UmwG:** „Kapitalgesellschaften können nach Maßgabe der folgenden Bestimmungen unter Ausschluß der Abwicklung durch Übertragung des Unternehmens im Weg der Gesamtrechtsnachfolge auf einen Gesellschafter
   oder in eine offene Gesellschaft oder Kommanditgesellschaft (Nachfolgerechtsträger) umgewandelt werden.“
@@ -33,12 +35,12 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 6 UmwG (Justiz und VwGH), g
 
 * **OGH RS0109697** (6 Ob 335/97a, 7 Ob 38/98h), zum alten § 5: »Der Minderheitsgesellschafter einer Gesellschaft mit beschränkter Haftung hat gegen die mit qualifizierter Mehrheit von den Hauptgesellschaftern beschlossene errichtende Umwandlung der Gesellschaft mit beschränkter Haftung in eine Kommanditgesellschaft kein Zustimmungsrecht (Vetorecht), selbst wenn ihm in der übertragenden Gesellschaft ein Aufgriffsrecht (Sonderrecht) eingeräumt ist.« Seit 20. Mai 2006 gilt das nur mehr, wenn ein Gesellschafter neun Zehntel hält; sonst müssen alle zustimmen (`zustimmung`).
 
-**Materialien:** Erläuterungen zur Regierungsvorlage 32 BlgNR XX. GP (Verjährung, siehe Spannungen) und 171 BlgNR XXIII. GP: Eine Umwandlung auf eine Kapitalgesellschaft aus der EU oder dem EWR ist seit 2007 nicht mehr möglich, dafür gibt es die Verschmelzung und den Gesellschafterausschluss. Auf eine Kapitalgesellschaft aus einem anderen Staat bleibt sie zulässig.
+**Materialien:** Erläuterungen zur Regierungsvorlage 32 BlgNR XX. GP zur Fassung 1996 (Verjährung, siehe Auslegung) und 171 BlgNR XXIII. GP: Eine Umwandlung auf eine Kapitalgesellschaft mit Sitz in Österreich oder einem anderen Staat der EU oder des EWR ist seit 2007 nicht mehr möglich, dafür gibt es die Verschmelzung und den Gesellschafterausschluss. Auf eine Kapitalgesellschaft aus einem Staat außerhalb davon bleibt sie zulässig.
 
 ## Befunde
 
 * **Neun Zehntel, nicht „mehr als“ (`hauptgesellschafter_neun_zehntel`):** Der Hauptgesellschafter braucht mindestens neun Zehntel; genau neun Zehntel genügen (z. B. 90 000 von 100 000 Anteilen), 89 999 nicht.
-  Er muss für die Umwandlung stimmen, und ein Hauptgesellschafter, der selbst eine EU-Kapitalgesellschaft ist, fällt nicht unter § 2 (das EU-UmgrG gilt).
+  Er muss für die Umwandlung stimmen, und auf eine Kapitalgesellschaft mit Sitz in Österreich oder einem anderen Staat der EU oder des EWR kann man nicht nach § 2 umwandeln.
 * **Zinsen der Barabfindung (`abfindung_zinsen`):** Die Verzinsung läuft vom Tag nach der Beschlussfassung bis zur Fälligkeit mit dem Basiszinssatz plus zwei Prozentpunkte; die Fälligkeit liegt zwei Monate nach der
   Bekanntmachung der Eintragung. Bei 1 000 000 Euro, 3 % Basiszinssatz (also 5 % Zinssatz) und 100 Tagen sind das (abgerundet) 13 698,63 Euro.
 * **Zustimmung bei der Personengesellschaft (`zustimmung_neun_zehntel_oder_alle`):** Hält ein Gesellschafter neun Zehntel, genügt dessen Zustimmung; sonst müssen alle Gesellschafter zustimmen.
@@ -46,20 +48,12 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 6 UmwG (Justiz und VwGH), g
 * **Eigene Aktien zählen einfach nicht mit** (`eigene_aktien_abziehen`): Das Gesetz rechnet sie allen Gesellschaftern im Verhältnis zu. Das Ergebnis ist immer dasselbe, wie wenn man sie vom Grundkapital abzieht. Wer 81 von 100 Aktien hält, erreicht neun Zehntel, wenn die Gesellschaft selbst 10 hält.
 * **Die Barabfindung verjährt drei Jahre nach der Fälligkeit** (`abfindung_verjaehrung`), also drei Jahre und zwei Monate nach der Eintragung.
 
-## Spannungen
-
-### Ab wann läuft die Verjährung der Barabfindung?
-**Art:** Materialien
-
-**Wortlaut:** § 2 Abs 2 Z 3 Satz 4: „der Anspruch verjährt innerhalb von drei Jahren“. Ab wann, steht nicht da.
-
-**Rechtsprechung:** Keine gefunden. Die Erläuterungen (32 BlgNR XX. GP) sagen zur Fälligkeit: »Zugleich beginnt die dreijährige Verjährungsfrist.«
-
-**Modell:** `abfindungVerjaehrt` rechnet drei Jahre ab dem Tag der Fälligkeit. Das entspricht auch § 1478 ABGB, wonach die Frist läuft, sobald man das Recht ausüben kann.
-
 ## Auslegung
 
-* **Eigene Geschäftsanteile einer GmbH:** § 2 Abs 1 spricht nur von Aktien. Hängt das Ergebnis bei einer GmbH davon ab, ist es `offen` (`neunZehntelErreicht`).
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Beginn der Verjährung (§ 2 Abs 2 Z 3 Satz 4):** Das Gesetz sagt nur, dass „der Anspruch verjährt innerhalb von drei Jahren“, nicht ab wann. `abfindungVerjaehrt` rechnet ab der Fälligkeit. So die Erläuterungen (32 BlgNR XX. GP, zur Fassung 1996): ‚Zugleich beginnt die dreijährige Verjährungsfrist.‘ Das entspricht § 1478 ABGB, wonach die Frist läuft, sobald man das Recht ausüben kann.
+* **Eigene Geschäftsanteile einer GmbH:** § 2 Abs 1 spricht nur von Aktien. Hängt das Ergebnis bei einer GmbH davon ab, ist es `offen` (`neunZehntelErreicht`, `pruefe`).
 * **Anteile verbundener Unternehmen** zählen nach § 5 Abs 2 mit, wenn die Verbindung im ganzen letzten Jahr vor dem Beschluss bestand (§ 1 Abs 3 GesAusG, `anteileMitVerbundenen`). § 2 Abs 1 verweist darauf nicht. Dort zählen im Modell nur die eigenen Anteile.
 
 ## Zeitlicher Bereich
@@ -93,8 +87,8 @@ inductive Grund where
   | wenigerAlsNeunZehntel
   /-- Der Hauptgesellschafter stimmt nicht für die Umwandlung (§ 2 Abs 1). -/
   | stimmtNichtDafuer
-  /-- Der Hauptgesellschafter ist eine EU-Kapitalgesellschaft: das EU-UmgrG gilt (§ 2 Abs 1 Ausnahme). -/
-  | euKapitalgesellschaft
+  /-- Der Hauptgesellschafter ist selbst eine Kapitalgesellschaft mit Sitz in Österreich oder einem anderen Staat der EU oder des EWR (§ 2 Abs 1, Ausnahme). -/
+  | kapitalgesellschaftImEWR
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Prüfung. -/
@@ -103,29 +97,9 @@ inductive Ergebnis where
   | moeglich
   /-- Nach § 2 UmwG nicht möglich. -/
   | nichtMoeglich (grund : Grund)
+  /-- Es hängt davon ab, ob eigene Anteile einer GmbH abgezogen werden. -/
+  | offen
   deriving DecidableEq, Repr
-
-/-- § 2 Abs 1: Die Voraussetzungen der Umwandlung auf den Hauptgesellschafter. `anteile`: Anteilsrechte des Hauptgesellschafters; `kapital`: gesamtes Grund- oder Stammkapital.
-    * @key p2/abs1/satz1 -/
-def pruefe (anteile kapital : Nat) (stimmtDafuer euKapitalgesellschaft : Bool) : Ergebnis :=
-  if euKapitalgesellschaft = true then .nichtMoeglich .euKapitalgesellschaft
-  else if anteile * 10 < kapital * 9 then .nichtMoeglich .wenigerAlsNeunZehntel
-  else if stimmtDafuer = false then .nichtMoeglich .stimmtNichtDafuer
-  else .moeglich
-
-/-- Befund (§ 2 Abs 1): Mindestens neun Zehntel genügen; genau neun Zehntel sind genug, ein Anteil weniger nicht. Alle Ausgänge. -/
-theorem hauptgesellschafter_neun_zehntel :
-    pruefe 90000 100000 true false = .moeglich ∧
-    pruefe 89999 100000 true false = .nichtMoeglich .wenigerAlsNeunZehntel ∧
-    pruefe 100000 100000 false false = .nichtMoeglich .stimmtNichtDafuer ∧
-    pruefe 100000 100000 true true = .nichtMoeglich .euKapitalgesellschaft := by
-  decide
-
-/-- Hauptsatz: Ist die Umwandlung möglich, hält der Hauptgesellschafter mindestens neun Zehntel, stimmt dafür und ist keine EU-Kapitalgesellschaft. -/
-theorem moeglich_verlangt_alles (a k : Nat) (s e : Bool) (h : pruefe a k s e = .moeglich) :
-    9 * k ≤ 10 * a ∧ s = true ∧ e = false := by
-  unfold pruefe at h
-  by_cases h1 : e = true <;> by_cases h2 : a * 10 < k * 9 <;> by_cases h3 : s = false <;> simp_all <;> omega
 
 /-- **§ 2 Abs 1 Satz 2:** Hält der Hauptgesellschafter neun Zehntel, wenn die Gesellschaft selbst `eigene` Anteile hält? Eigene Aktien werden allen im Verhältnis ihrer Anteile zugerechnet. Bei einer GmbH (`aktiengesellschaft = false`) `offen`, wenn es darauf ankommt. `none`, wenn die Zahlen nicht zusammenpassen.
     * @key p2/abs1/satz2 -/
@@ -135,6 +109,35 @@ def neunZehntelErreicht (aktiengesellschaft : Bool) (anteile eigene kapital : Na
     let mitZurechnung := decide (9 * kapital * (kapital - eigene) ≤ 10 * (anteile * (kapital - eigene) + eigene * anteile))
     let ohne := decide (9 * kapital ≤ 10 * anteile)
     some (if aktiengesellschaft ∨ mitZurechnung = ohne then Wertung.ofBool mitZurechnung else .offen)
+
+/-- **§ 2 Abs 1:** Kann die Umwandlung auf den Hauptgesellschafter beschlossen werden? `anteile`: seine Anteilsrechte; `eigene`: Anteile, die die Gesellschaft selbst hält; `kapital`: gesamtes Grund- oder Stammkapital. `none`, wenn die Zahlen nicht zusammenpassen.
+    * @key p2/abs1/satz1 -/
+def pruefe (aktiengesellschaft : Bool) (anteile eigene kapital : Nat) (stimmtDafuer kapitalgesellschaftImEWR : Bool) : Option Ergebnis :=
+  (neunZehntelErreicht aktiengesellschaft anteile eigene kapital).map fun neunZehntel =>
+    if kapitalgesellschaftImEWR then .nichtMoeglich .kapitalgesellschaftImEWR
+    else match neunZehntel with
+      | .nein => .nichtMoeglich .wenigerAlsNeunZehntel
+      | .offen => if stimmtDafuer then .offen else .nichtMoeglich .stimmtNichtDafuer
+      | .ja => if stimmtDafuer then .moeglich else .nichtMoeglich .stimmtNichtDafuer
+
+/-- Befund (§ 2 Abs 1): Mindestens neun Zehntel genügen; genau neun Zehntel sind genug, ein Anteil weniger nicht. Hält die AG selbst 10 von 100 Aktien, genügen 81. Alle Ausgänge. -/
+theorem hauptgesellschafter_neun_zehntel :
+    pruefe true 90000 0 100000 true false = some .moeglich ∧
+    pruefe true 89999 0 100000 true false = some (.nichtMoeglich .wenigerAlsNeunZehntel) ∧
+    pruefe true 81 10 100 true false = some .moeglich ∧ pruefe false 81 10 100 true false = some .offen ∧
+    pruefe false 81 10 100 false false = some (.nichtMoeglich .stimmtNichtDafuer) ∧
+    pruefe true 100000 0 100000 false false = some (.nichtMoeglich .stimmtNichtDafuer) ∧
+    pruefe true 100000 0 100000 true true = some (.nichtMoeglich .kapitalgesellschaftImEWR) ∧
+    pruefe true 95 10 100 true false = none := by
+  decide
+
+/-- Hauptsatz: Ist die Umwandlung möglich, sind die neun Zehntel erreicht, der Hauptgesellschafter stimmt dafür und ist keine Kapitalgesellschaft aus Österreich, der EU oder dem EWR. -/
+theorem moeglich_verlangt_alles (ag : Bool) (a e k : Nat) (s ewr : Bool) (h : pruefe ag a e k s ewr = some .moeglich) :
+    neunZehntelErreicht ag a e k = some .ja ∧ s = true ∧ ewr = false := by
+  unfold pruefe at h
+  cases hn : neunZehntelErreicht ag a e k with
+  | none => simp [hn] at h
+  | some w => cases w <;> cases s <;> cases ewr <;> simp_all
 
 /-- **Eigene Aktien abziehen:** Die Zurechnung im Verhältnis führt immer zum selben Ergebnis wie der Abzug der eigenen Aktien vom Grundkapital. -/
 theorem eigene_aktien_abziehen (a e k : Nat) (h : e < k) :
@@ -205,17 +208,19 @@ theorem abfindung_verjaehrung :
 
 /-! ## Umwandlung in eine Personengesellschaft (§ 5) -/
 
-/-- § 5 Abs 1: Die Gesellschafterstruktur der neuen Personengesellschaft: Die an ihr beteiligten bisherigen Gesellschafter halten mindestens neun Zehntel des Kapitals; neue Gesellschafter erhalten höchstens ein Zehntel.
+/-- § 5 Abs 1: Die Gesellschafterstruktur der neuen Personengesellschaft: Die an ihr beteiligten bisherigen Gesellschafter halten mindestens neun Zehntel des Kapitals; neue Gesellschafter erhalten höchstens ein Zehntel. `none`, wenn die Zahlen nicht zusammenpassen.
     * @key p5/abs1/satz2
     * @key p5/abs1/satz3 -/
-def personengesellschaftZulaessig (kapital bisherigeBeteiligte neueGesellschafter : Nat) : Bool :=
-  decide (9 * kapital ≤ 10 * bisherigeBeteiligte) && decide (10 * neueGesellschafter ≤ kapital)
+def personengesellschaftZulaessig (kapital bisherigeBeteiligte neueGesellschafter : Nat) : Option Bool :=
+  if kapital = 0 ∨ kapital < bisherigeBeteiligte then none
+  else some (decide (9 * kapital ≤ 10 * bisherigeBeteiligte) && decide (10 * neueGesellschafter ≤ kapital))
 
 /-- Befund (§ 5 Abs 1): Genau neun Zehntel bisherige und genau ein Zehntel neue Gesellschafter sind zulässig; ein Anteil weniger bisherige oder einer mehr neue nicht. -/
 theorem personengesellschaft_hoechstens_ein_zehntel_neu :
-    personengesellschaftZulaessig 100000 90000 10000 = true ∧
-    personengesellschaftZulaessig 100000 89999 10000 = false ∧
-    personengesellschaftZulaessig 100000 90000 10001 = false := by
+    personengesellschaftZulaessig 100000 90000 10000 = some true ∧
+    personengesellschaftZulaessig 100000 89999 10000 = some false ∧
+    personengesellschaftZulaessig 100000 90000 10001 = some false ∧
+    personengesellschaftZulaessig 100000 100001 0 = none ∧ personengesellschaftZulaessig 0 0 0 = none ∧ personengesellschaftZulaessig 100000 100000 0 = some true := by
   decide
 
 /-- Welche Zustimmung der Umwandlungsbeschluss braucht. -/
