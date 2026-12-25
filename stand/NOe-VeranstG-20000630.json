@@ -30,7 +30,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/NOeVAG/Anzeige.lean"
+        "AustrianLawLean/NOeVAG/Anzeige.lean",
+        "AustrianLawLean/NOeVAG/Verfahren.lean"
       ]
     },
     {
@@ -45,6 +46,127 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40086037",
+      "hash": "sha256:6219fb26402e842d8772c5018efc2d63e4c60c2a574ac1318290aca35f963ba8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Geltung.lean"
+      ],
+      "historisch": [
+        "LNO40005243"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40005244",
+      "hash": "sha256:ba2f314981ca2d16186b7812bfebf1921cbe7041a886b8f1e587bacb08baac1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40070617",
+      "hash": "sha256:9fdcde597edbbddeca625a7ad096ea1bbf3c50666d8aa8d585af81b827a64cc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40052137",
+      "hash": "sha256:5eac413547715b9db6ec6cf4e1270f531229a96e93fea6004944e6ee46f257c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40052138",
+      "hash": "sha256:9b6f935af6949a2ec1a7b8114423fa91560091a0e7e384911a6a066d3f6f53ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "LNO40020162",
+      "hash": "sha256:34cd82ff815cc6ee8b4578c3f725e2eebdff10a34a8f7d91ba5c3583c752fd36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40082642",
+      "hash": "sha256:054f7ee1e073e0d595f3ccc2dffce2a8555dad1ba6a3d089d4bf507faa1d4646",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LNO40070627"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40082645",
+      "hash": "sha256:8cb717a07122aeb388c3854efe07de9dc66cab57abfd68df8aa9d77bbe150ff6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Geltung.lean"
+      ],
+      "historisch": [
+        "LNO40005255"
       ]
     }
   ]

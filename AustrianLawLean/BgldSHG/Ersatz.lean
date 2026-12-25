@@ -24,6 +24,13 @@ Zitate (wörtlich, Auszüge):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Das Bgld. SHG 2024 gilt seit 1. Oktober 2024 (§ 51 Abs 1, `LBG40029292`). Die Funktionen dieses Moduls rechnen mit Jahreszahlen und
+prüfen das nicht: Für Leistungen aus der Zeit davor gilt nach § 48 Abs 7 (`LBG40026490`) weiter das Bgld. SHG 2000, und ihre Antworten
+gelten nicht. Weitere
+Regeln des Gesetzes (Anzeige, Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) stehen in `BgldSHG.Ansprueche`.
+
 ## Rechtsprechung
 
 Abgefragt (15. 12. 2026, RIS): `judikatur "Sozialhilfe Kostenersatz Verjährung" --gericht Vwgh` (0 Treffer), `judikatur "Sozialhilfe Ersatzanspruch Erben" --gericht Justiz` (0 Treffer), `judikatur "Sozialhilfe Kostenersatz Erben Nachlass" --gericht Lvwg` (0 Treffer), `judikatur "Sozialhilfe" --gericht Vwgh` (72 Treffer, davon 10 gezeigt). Unter den gezeigten Treffern ist ein Rechtssatz zum Kostenersatz, der die Ländervereinbarung über den Kostenersatz in Angelegenheiten der Sozialhilfe betrifft (VwGH Ra 2019/10/0085, ECLI:AT:VWGH:2021:RA2019100085.L01). Er betrifft den Kostenausgleich zwischen den Ländern und nicht die Fristen oder Ausnahmen dieses Gesetzes; er ist deshalb kein Rechtssatz zu den hier modellierten Regeln.
@@ -64,6 +71,13 @@ fünf Jahre“). Die Ausnahme für Eltern und Kinder ist eine Tatsachenfrage (Pf
 * Der Inhalt von § 4 (die Fälle werden als Tatsache übernommen) und die Hemmung und Unterbrechung der
   Verjährung (§ 22 Abs 5 Satz 2 verweist auf § 1497 ABGB, nicht ausgeführt). Die Ausnahmen des § 22 Abs 2 sind
   nur als Tatsachenschalter in `ersatzAusgenommen` modelliert.
+
+## Pflegeregress
+
+Seit 1. Jänner 2018 ist der Zugriff auf das Vermögen von in stationären Pflegeeinrichtungen aufgenommenen Personen, deren Angehörigen,
+Erben und Geschenknehmern zur Abdeckung der Pflegekosten unzulässig (§§ 330a, 707a Abs 2 ASVG, `NOR40196124`, `NOR40196132`), auch für
+ältere Kosten (VwGH Ra 2018/10/0100, OGH RS0132059). `erbenhaftung` rechnet das; die Fristfunktionen sagen nur etwas zur Zeit, nicht
+dazu. Einkommen bleibt heranziehbar.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -129,9 +143,11 @@ def nochGeltendZuMachen (g : Gegner) (grundbuch : Bool) (jahrHilfe jahrGeltend :
   | .dritter => grundbuch || dreijahresfristOffen jahrHilfe jahrGeltend
 
 /-- § 22 Abs 4 Satz 2: Die Erben haften nur bis zum Wert des Nachlasses; höchstens bis zur Höhe der Kosten. Das Modell setzt das als
-    Minimum von Nachlass und Kosten (`erbenhaftung_min` zeigt beide Schranken, `erbenhaftung_groesste`, dass keine größere Summe beide einhält). -/
-def erbenhaftung (nachlass kosten : Nat) : Nat :=
-  min nachlass kosten
+    Minimum von Nachlass und Kosten (`erbenhaftung_min` zeigt beide Schranken, `erbenhaftung_groesste`, dass keine größere Summe beide einhält).
+    Bei Pflegekosten in einer stationären Pflegeeinrichtung (`pflegekostenStationaer`) ist der Zugriff auf das Vermögen der Erben
+    unzulässig (§ 330a ASVG, seit 1. Jänner 2018): 0. -/
+def erbenhaftung (pflegekostenStationaer : Bool) (nachlass kosten : Nat) : Nat :=
+  if pflegekostenStationaer then 0 else min nachlass kosten
 
 /-! ## Beispiele und Sätze -/
 
@@ -221,22 +237,24 @@ theorem ersatz_ausnahme_minderjaehrig :
 example : ersatzAusgenommen false true false false = true := by decide
 
 /-- § 22 Abs 4 Satz 2: Die Erben haften höchstens bis zum Nachlasswert und höchstens bis zur Höhe der Kosten. -/
-theorem erbenhaftung_min (nachlass kosten : Nat) :
-    erbenhaftung nachlass kosten ≤ nachlass ∧ erbenhaftung nachlass kosten ≤ kosten := by
+theorem erbenhaftung_min (p : Bool) (nachlass kosten : Nat) :
+    erbenhaftung p nachlass kosten ≤ nachlass ∧ erbenhaftung p nachlass kosten ≤ kosten := by
   unfold erbenhaftung
-  exact ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
+  cases p
+  · exact ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
+  · exact ⟨Nat.zero_le _, Nat.zero_le _⟩
 
 /-- Die Haftung der Erben ist die größte Summe, die beide Schranken (Nachlasswert, Kosten) einhält: jede Summe unter beiden Schranken liegt
     nicht über `erbenhaftung`. Zusammen mit `erbenhaftung_min` legt das den Wert fest. -/
 theorem erbenhaftung_groesste (nachlass kosten h : Nat) (h1 : h ≤ nachlass) (h2 : h ≤ kosten) :
-    h ≤ erbenhaftung nachlass kosten := by
+    h ≤ erbenhaftung false nachlass kosten := by
   unfold erbenhaftung
   exact Nat.le_min.mpr ⟨h1, h2⟩
 
 /-- Beispiel: Nachlass 3 000 €, Kosten 5 000 €: die Erben haften nur bis 3 000 € (in Cent: 300 000 bis 500 000). -/
-example : erbenhaftung 300000 500000 = 300000 := by decide
+example : erbenhaftung false 300000 500000 = 300000 := by decide
 
 /-- Beispiel: Nachlass 8 000 €, Kosten 5 000 €: die Erben haften bis zu den Kosten, 5 000 €. -/
-example : erbenhaftung 800000 500000 = 500000 := by decide
+example : erbenhaftung false 800000 500000 = 500000 ∧ erbenhaftung true 800000 500000 = 0 := by decide
 
 end AustrianLawLean.BgldSHG.Ersatz

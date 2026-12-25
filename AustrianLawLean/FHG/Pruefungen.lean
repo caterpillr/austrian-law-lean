@@ -49,7 +49,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "FHStG"` bei Justiz (2 Treffer), Vw
   Streitentscheidungsverfahren aus dem privatrechtlichen Ausbildungsverhältnis aufgrund des Ausbildungsvertrags aufzufassen; den gebotenen Rechtsschutz
   gewährleisten bei Streitigkeiten aus dem privatrechtlichen Ausbildungsverhältnis die ordentlichen Gerichte.« Im Modell nicht abgebildet (Rechtsweg).
 * **VwGH 27. 3. 2014, Ro 2014/10/0034** (`ECLI:AT:VWGH:2014:RO2014100034.J01`), Rechtssatz (zu FHStG § 20, Normbezeichnung im RIS): Dritten Personen kommt
-  in Verfahren zur Nichtigerklärung von Beurteilungen weder ein Rechtsanspruch noch ein rechtliches Interesse zu. Betrifft § 20 FHG (Ungültigerklärung), nicht modelliert.
+  in Verfahren zur Nichtigerklärung von Beurteilungen weder ein Rechtsanspruch noch ein rechtliches Interesse zu. Betrifft § 20 FHG (Ungültigerklärung); die Anrechnung steht in `FHG.Antritte`.
 
 ## Spannungen
 
@@ -81,11 +81,11 @@ nicht, ob die Novelle die Rechtslage geändert hat.
 
 ## Nicht modelliert
 
-* Gesamte Prüfungsorganisation (§ 13 Abs 1 bis 4: Termine, Methoden), § 14 (Unterbrechung des Studiums auf Antrag, Ermessen), § 16 (Form der Gesamtprüfungen), § 17 Abs 1 bis 3 (Noten),
-  § 19 (Abschlussarbeiten), § 20 (Ungültigerklärung), das Verfahren und die Wirkung der Beschwerde nach § 21 (Aufhebung ist Ermessen; „kann“), der Rechtsweg zu den ordentlichen Gerichten.
-* § 18 Abs 2 (Lehrveranstaltungen mit immanentem Prüfungscharakter: Nachfrist als erste, kommissionelle Prüfung als zweite Wiederholung, ohne ausdrückliche Satzungsöffnung) und § 21 Satz 5
-  (ein aufgehobener Antritt zählt nicht auf die zulässige Zahl, also nicht in `n` von `lage`): Der Aufrufer zählt `n` ohne aufgehobene Antritte.
-* Wer den Verlust einer Antrittsmöglichkeit beurteilt (§ 13 Abs 5: das „nicht ausreichend begründete Nicht-Antreten“ ist eine Wertung).
+* § 13 Abs 1 („zeitnah“), Abs 8 (Aufbewahrung nach § 53 UG), die „ausreichende Zahl“ der Termine (Abs 3); Abs 2 bis 6 im Übrigen in
+  `FHG.Antritte`. § 14 (Unterbrechung des Studiums auf Antrag, Ermessen), § 16 (Prüfungsteile der Gesamtprüfungen), § 17 Abs 1 und 2 und § 19
+  (in `FHG.Abschluss`), § 20 Satz 1 (wann erschlichen), das Verfahren und die Wirkung der Beschwerde nach § 21 (Aufhebung ist Ermessen;
+  „kann“), der Rechtsweg zu den ordentlichen Gerichten.
+* § 18 Abs 2 und 5 und die Anrechnung aufgehobener Antritte (§ 21 Satz 5) stehen in `FHG.Antritte`; `lage` erwartet die dort gezählte Zahl.
 * Wann eine Frist beginnt, wo das Gesetz es nicht sagt: § 21 sagt „innerhalb von zwei Wochen“ ohne Beginn; das Modell nimmt als Beginn den Tag der Bekanntgabe der Beurteilung an (Lesart, Eingabe `beginn`).
   Verschiebung eines Fristendes auf einen Werktag ist nicht modelliert.
 
