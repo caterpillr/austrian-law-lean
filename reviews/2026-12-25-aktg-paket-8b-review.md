@@ -220,3 +220,55 @@ Klasse 1: 5. Klasse 2: 3. Klasse 3: 3. Klasse 4: 5.
 16. (K4) `abs42/satz1` zugleich `@key` und nicht modelliert.
 
 Urteil: **nach kleinem Fix**.
+
+## Erledigung
+
+Jeder Befund wurde am Text geprüft (§ 262 in der geltenden Fassung und in der Fassung vom 1. Juni 2010, § 258 `NOR40109417`, Anl. 1, RS0122606,
+OLG Graz 4R6/25x). Alle sechzehn tragen.
+
+1. `fassung258` gibt für 1. August 2009 bis 1. Jänner 2011 die Fassung 2009. Liste und Personen antworten; die Rechtsfolgen nach § 24 FBG (`betrag258` und
+   die übrigen) geben dort `none`, weil diese Fassung auf § 283 UGB verweist.
+2. `paragraf92_262_10` hat die Eingabe `geschaeftsjahrsbeginn` und gibt für Geschäftsjahre ab 2009 `none`; Satz `paragraf92_262_10_vertraeglich`.
+3. `paragraf90_262_10` hat die Eingabe `mandatInMuttergesellschaft`; ohne sie gilt § 90 (`besteht`). RS0122606 ist mit der Bedingung zitiert.
+4. Befristete Regeln haben das Inkrafttreten ihrer Novelle als Untergrenze (davor ‚nicht geregelt‘), mit Grenztagen. Abs 19 und 20 gab es seit August 2009
+   mit anderem Wortlaut (Internetseite, Ende 2011); für Tage vor August 2011 ergibt die alte Fassung dasselbe.
+5. `vorschlagNachBoersenverlust262_27` gibt nie mehr `ausgeschlossen` (Satz `boersenverlust_262_nie_ausgeschlossen`), übernimmt die Voraussetzungen des ersten
+   Halbsatzes.
+6. `zustaendig145` rechnet Abs 17 mit der Wertung `anpassungErforderlich` (Zeile in CORRECTIONS.md).
+7. `anteilsgebot262` ersetzt beide Funktionen und nennt die anzuwendende Fassung (keine, 2017, 2026).
+8. Die Zusatzangaben beider Formblätter sind als Daten gerechnet (`angabenAnlage259`); die Begründung für den Rest ist berichtigt. Das bedingte Kapital
+   steht nur im Bahnformblatt.
+9. `ueberwachung259` und `ordnungsstrafenRegel271` haben eine echte Bedingung; `anpassungNoetig262`, `anpassungsPflicht262_27` sind in
+   `einreichungRechtzeitig262` und `anpassungRechtzeitig262_27` aufgegangen; `vorabAnmeldung262_18` fragt nach dem Tag der Anmeldung; `vollzieher273` ist
+   gestrichen (`@nicht-modelliert`).
+10. Tabelle `stichtag262` mit einem Rechenkern `anwendbarNach262`; eigene Funktionen nur mit zusätzlichen Voraussetzungen oder eigener Regel.
+11. Grenztage nach unten ergänzt; `zwangsstrafe258_und_283` rechnet mit `UGB.UeberwachungUebermittlungspflicht.ordentlichZulaessig`; die Frage belegt
+    auch `.gross 2 360001`.
+12. Der Satz zu OLG Graz ist berichtigt (Spruch hebt auf und stellt ein).
+13. ‚Nicht vergangenes Verhalten bestrafen‘ ist gestrichen.
+14. Zwei Spannungen mit Art (Ergänzung, Einschränkung); der Rest unter Wortlautfragen; der Schreibfehlerhinweis ist entfernt.
+15. Kopfsatz zu § 259 berichtigt.
+16. `p262/abs42/satz1` ist nur noch `@key`.
+
+Zusatzfrage 7: Maßgeblich ist der Tag der Bereitstellung oder des Verzichts. `Vereinfacht231` fragt `altesRechtVerschmelzung262_24` (`seit232`);
+`Glaeubiger226.ersatz227` hat dafür die Eingabe `bereitstellung` (Zeile in CORRECTIONS.md). `Fortsetzung215`, `Gremium225g` und `ZugangsportalVorstand`
+rechnen ihre Stichtage über `anwendbarNach262`.
+
+Offen:
+
+* Folgearbeit: Andere Module haben eigene Stichtage aus § 262 (etwa `AufsichtsratWahl`, `VorstandPflichten`, `Inhaberaktien`); sie widersprechen der Tabelle
+  nicht und sind nicht umgestellt.
+* Kein Gate und kein Vollbau; Schnappschüsse der Prüfungen nicht neu gebaut (keine Ergebnisänderung an den dort benutzten Funktionen).
+
+### Mutation
+
+`tools/mutiere.py -j 1`, ganz für die vier Module, `--def` für die geänderten Definitionen älterer Module. Inkrafttreten262 506 von 508, Zwangsstrafen258
+86 von 89, VerkehrsunternehmenBauvereinigungen259 90 von 93, Bestandsschutz266 25 von 27, Satzungsaenderung145, Fortsetzung215, Vereinfacht231 und
+Gremium225g alle, Glaeubiger226 7 von 8 getötet. Keine Definition ohne Killer. `anwendbar78f` hat keinen Werkzeugmutanten (beide Seiten des Stichtags stehen
+in `anwendung78f_beispiele`). Der Satz `boersenverlust_262_nie_ausgeschlossen` bricht an keinem Mutanten (kein Zweig gibt `ausgeschlossen`).
+
+Überlebende: Reihenfolge der zwei Seiten eines `und` oder zweier gleichwertiger Argumente (`nurBeiVerschulden258`, `ersteStrafe258`,
+`ersetzungMoeglich259`, `pruefungNach259`); § 274 steht schon in der ersten Gruppe (`bauvereinigungRegel260`); die Untergrenze drei in
+`aufsichtsratGroesse268` greift erst, wenn die allgemeine Regel nicht schon gilt; der freie Endtag verschiebt sich auf denselben Werktag
+(`einreichungRechtzeitig262`, `aktienbuchAngaben262_26`); in `ersatz227` behandelt § 232 Gesellschaft und Aktionär gleich. Ein echter Überlebender
+(`wennAngehalten258`, Fortdauer bei Verstoß vor August 2009) ist mit einem Testfall in `betrag258_grenzen` geschlossen.
