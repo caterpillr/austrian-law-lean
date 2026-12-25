@@ -1460,9 +1460,12 @@ import AustrianLawLean.FamZeitbG.Anspruch
 import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.FeiertagsruheG.Feiertage
 import AustrianLawLean.FeiertagsruheG.Vergleich
+import AustrianLawLean.FHG.Abschluss
 import AustrianLawLean.FHG.Anerkennung
+import AustrianLawLean.FHG.Antritte
 import AustrianLawLean.FHG.Beitrag
 import AustrianLawLean.FHG.Pruefungen
+import AustrianLawLean.FHG.Studium
 import AustrianLawLean.FHG.Zugang
 import AustrianLawLean.FinStrG.Abstimmung
 import AustrianLawLean.FinStrG.Anwendungsbereich
