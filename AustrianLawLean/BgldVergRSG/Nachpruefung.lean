@@ -65,8 +65,8 @@ gefunden; die übrigen sechs Treffer wurden nicht gelesen.
 
 * Das Verfahren nach § 5 (Inhalt und Zulässigkeit des Antrags) und die Parteistellung (§ 6); die Frist der Bieter, Einwendungen zu erheben
   (zehn Tage ab Bekanntmachung der Verfahrenseinleitung).
-* Die einstweilige Verfügung (§§ 8 bis 11) und die Entscheidungsfrist dafür (§ 20 Abs 2: zehn Tage, verbessern 15 Tage).
-* Das Feststellungsverfahren (§§ 12 ff, Frist nach § 13: sechs Monate) und die Gebühren (§ 22).
+* Einstweilige Verfügung und Feststellungsverfahren stehen in `LandesVergabe.Verfuegung`, `LandesVergabe.Feststellung` und `LandesVergabe.Rechtsfolgen`;
+  die Gebühren (§ 22) sind nicht modelliert.
 * § 20 Abs 1 Satz 2 (Ausfertigung einer mündlich verkündeten Entscheidung spätestens zwei Monate nach der Verkündung).
 -/
 

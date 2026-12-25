@@ -3,12 +3,14 @@ import AustrianLawLean.SbgVergKG.Nachpruefung
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.StmkVergRSG.Nachpruefung
+import AustrianLawLean.LandesVergabe.Rechtsfolgen
 
 /-!
 # Fragen: Nachprüfung von Vergabeentscheidungen vor dem Landesverwaltungsgericht (Kärnten, Salzburg, Vorarlberg, Burgenland, Steiermark)
 
 Beispielfragen an die Module `KtnVergRSG.Nachpruefung`, `SbgVergKG.Nachpruefung`, `VbgVergNG.Nachpruefung`,
-`BgldVergRSG.Nachpruefung` und `StmkVergRSG.Nachpruefung` (und den gemeinsamen Rahmen `LandesVergabe.Nachpruefung`). Die Antworten gelten im
+`BgldVergRSG.Nachpruefung` und `StmkVergRSG.Nachpruefung` (und den gemeinsamen Rahmen `LandesVergabe.Nachpruefung`) sowie an
+`LandesVergabe.Verfuegung`, `LandesVergabe.Feststellung` und `LandesVergabe.Rechtsfolgen`. Die Antworten gelten im
 Modell mit den dort genannten Lesarten; wo der Wortlaut zwei Lesarten zulässt, lautet die Antwort ‚Offen‘. Die Gesetze gelten für
 Aufträge von Land, Gemeinden und deren Einrichtungen; bei Aufträgen des Bundes ist das Bundesverwaltungsgericht zuständig. Keine Rechtsauskunft. Siehe README.
 -/
@@ -79,6 +81,86 @@ eine einstweilige Verfügung erlassen. Ist am 14. April 2026 noch rechtzeitig en
 **Antwort:** Nein. Hier gilt die Frist von sechs Wochen (§ 11 Abs 2); sie endet am 13. April 2026. -/
 theorem frage_stmk_dringlich_nein :
     AustrianLawLean.StmkVergRSG.Nachpruefung.entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ true true = some .nein := by
+  decide +kernel
+
+/-- **Frage:** In Kärnten habe ich in einem 2026 eingeleiteten Vergabeverfahren beantragt, dem Auftraggeber den Zuschlag zu untersagen;
+die Verständigung ist ihm am 2. März 2026 zugegangen. Ist ein Zuschlag am 4. März nichtig, bevor über den Antrag entschieden ist?
+**Antwort:** Ja. Der Antrag hat bis zur Entscheidung aufschiebende Wirkung; ein Zuschlag in dieser Zeit ist nichtig (§ 22 Abs 5). -/
+theorem frage_ktn_zuschlag_waehrend_antrag_ja :
+    AustrianLawLean.LandesVergabe.Verfuegung.verstossFolge .kaernten ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none
+      .zuschlag ⟨2026, 3, 4⟩ = some .nichtig := by
+  decide +kernel
+
+/-- **Frage:** Derselbe Antrag in Salzburg, aber gegen den Abschluss einer Rahmenvereinbarung: Ist sie nichtig, wenn der Auftraggeber
+sie während der aufschiebenden Wirkung abschließt?
+**Antwort:** Offen. Er darf sie nicht abschließen; eine Folge nennt § 20 Abs 5 dafür aber nicht. -/
+theorem frage_sbg_rahmenvereinbarung_offen :
+    AustrianLawLean.LandesVergabe.Verfuegung.verstossFolge .salzburg ⟨2026, 1, 5⟩ [.rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none
+      .rahmenvereinbarung ⟨2026, 3, 4⟩ = some .verbotenOhneFolge := by
+  decide +kernel
+
+/-- **Frage:** In Vorarlberg habe ich nur beantragt, den Zuschlag zu untersagen. Darf der Auftraggeber das Verfahren inzwischen
+widerrufen, ohne gegen die aufschiebende Wirkung zu verstoßen?
+**Antwort:** Ja. Nach § 20 Abs 8 ist nur die Entscheidung gesperrt, deren Untersagung beantragt wurde. -/
+theorem frage_vbg_widerruf_ja :
+    AustrianLawLean.LandesVergabe.Verfuegung.verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none
+      .widerruf ⟨2026, 3, 4⟩ = some .nichtErfasst := by
+  decide +kernel
+
+/-- **Frage:** In der Steiermark habe ich am 2. März 2026 vom Zuschlag in einem 2026 eingeleiteten Verfahren erfahren. Kann ich am
+14. April noch feststellen lassen, dass rechtswidrig vergeben wurde?
+**Antwort:** Nein. Die Frist von sechs Wochen (§ 19 Abs 1) endet am 13. April. -/
+theorem frage_stmk_feststellung_nein :
+    AustrianLawLean.LandesVergabe.Feststellung.antragZulaessig .steiermark ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ .nein false =
+      some .nein := by
+  decide +kernel
+
+/-- **Frage:** Dieselbe Lage in Kärnten: Ist der Feststellungsantrag am 14. April noch rechtzeitig, wenn der Verstoß nicht im
+Nachprüfungsverfahren geltend zu machen war?
+**Antwort:** Ja. Dort gelten sechs Monate (§ 26 Abs 2), also bis 2. September. -/
+theorem frage_ktn_feststellung_ja :
+    AustrianLawLean.LandesVergabe.Feststellung.antragZulaessig .kaernten ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ .nein false =
+      some .ja := by
+  decide +kernel
+
+/-- **Frage:** Im Burgenland lief mein Nachprüfungsverfahren, als der Zuschlag am 2. März 2026 erteilt wurde; davon erfahren habe ich erst
+am 1. Dezember 2026. Kann ich es noch als Feststellungsverfahren weiterführen lassen?
+**Antwort:** Nein. Der Antrag muss längstens innerhalb von sechs Monaten nach dem Zuschlag gestellt werden (§ 12 Abs 4); der letzte
+Tag war der 2. September 2026. -/
+theorem frage_bgld_fortfuehrung_nein :
+    AustrianLawLean.LandesVergabe.Feststellung.fortfuehrungEnde .burgenland ⟨2026, 1, 5⟩ ⟨2026, 12, 1⟩ ⟨2026, 3, 2⟩ 0 =
+      some (.am (⟨2026, 9, 2⟩ : Datum).toTag) := by
+  decide +kernel
+
+/-- **Frage:** In Vorarlberg wurde im Unterschwellenbereich rechtswidrig vergeben. Ordnet das Gesetz dafür eine Geldbuße an?
+**Antwort:** Offen. § 16 ordnet eine Geldbuße nur für den Oberschwellenbereich an; für den Unterschwellenbereich nennt er nichts. -/
+theorem frage_vbg_geldbusse_offen :
+    AustrianLawLean.LandesVergabe.Rechtsfolgen.geldbusseVorarlberg ⟨2026, 1, 5⟩ false .nichtig false = none := by
+  decide +kernel
+
+/-- **Frage:** In Salzburg, Oberschwellenbereich, Auftragssumme 1 Million Euro, wird der Vertrag teilweise aufgehoben und ein Teil von
+400.000 Euro bleibt aufrecht. Darf die Geldbuße 100.000 Euro betragen?
+**Antwort:** Nein. Die Höchstgrenze von 20 Prozent wird dort vom aufrechten Teil gerechnet (§ 26 Abs 10), also höchstens 80.000 Euro. -/
+theorem frage_sbg_geldbusse_nein :
+    AustrianLawLean.LandesVergabe.Rechtsfolgen.geldbusseUnterHoechstgrenze .salzburg ⟨2026, 1, 5⟩ true 100000000 40000000 10000000 =
+      some false := by
+  decide +kernel
+
+/-- **Frage:** Ein Auftraggeber in Kärnten hat im Unterschwellenbereich rechtswidrig widerrufen. Ist der Widerruf für unwirksam zu
+erklären, wenn ich das beantrage und das Interesse der Bieter an der Fortführung überwiegt?
+**Antwort:** Ja. § 29 verlangt den Antrag und das Überwiegen; im Unterschwellenbereich genügt die Feststellung, dass der Widerruf
+rechtswidrig war. -/
+theorem frage_ktn_widerruf_ja :
+    AustrianLawLean.LandesVergabe.Rechtsfolgen.widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ false .widerrufRechtswidrig true .ja =
+      some .ja := by
+  decide +kernel
+
+/-- **Frage:** In der Steiermark wurde erst nach der Zeitschranke festgestellt, dass rechtswidrig vergeben wurde. Muss deshalb eine
+Geldbuße verhängt werden?
+**Antwort:** Offen. Anders als in Kärnten ordnet § 22 Abs 8 das für verspätete Anträge nicht an; dass keine zu verhängen ist, sagt er
+auch nicht. -/
+theorem frage_stmk_spaet_geldbusse_offen :
+    AustrianLawLean.LandesVergabe.Rechtsfolgen.geldbusseZuVerhaengen .steiermark ⟨2026, 1, 5⟩ .aufrecht true = some .offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.LandesVergaberechtsschutz
