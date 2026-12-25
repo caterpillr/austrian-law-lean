@@ -46,6 +46,104 @@
       "dateien": [
         "AustrianLawLean/OoeBZG/Bienenstand.lean"
       ]
+    },
+    {
+      "kurz": "Oö BZG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000194",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40001916",
+      "hash": "sha256:d0b8b84d2c6680f920c0cac2892e1dcb7bf714f634bbe646ef6770b3fc9c169e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BZG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000194",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO12002429",
+      "hash": "sha256:1eaaf3042ccdbade3c498d3b72fae36da85e0b47f92b45f15c14f96c4e915daa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BZG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000194",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO12002432",
+      "hash": "sha256:2bb611cc1e121bae95ed860b8305f77e8df339bbfc4ab59cc386d79542c95339",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BZG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000194",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO12002433",
+      "hash": "sha256:65471d6b275c73e070ecc3f268aca94c6b9fb6bcbf3f9c8ec44e83d91f03a114",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BZG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000194",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO12002434",
+      "hash": "sha256:7fe09b3443714259daefce37e20d4d4666930a0654727bf9b31ae7853e602ed0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BZG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000194",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO12002435",
+      "hash": "sha256:ec46b3a889669cbc62b992bf0c3cc79f13b71ceda28d15a5b59c0a28c187d5ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BZG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000194",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO12002436",
+      "hash": "sha256:062eef1b76aee7236252f85ea8975492df8141bbbd0245eeddedfbeb1c2a9e5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Zucht.lean"
+      ]
     }
   ]
 }
