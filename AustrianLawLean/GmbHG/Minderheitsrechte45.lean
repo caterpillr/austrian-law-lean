@@ -2,6 +2,7 @@ import AustrianLawLean.GmbHG.Beschlussanfechtung41
 import AustrianLawLean.GmbHG.Aufsichtsrat30a
 import AustrianLawLean.GmbHG.Aufsichtsrat30k
 import AustrianLawLean.GmbHG.Generalversammlung34
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Sonderprüfung und Geltendmachung von Ansprüchen durch die Minderheit (§§ 45 bis 48 GmbHG)
@@ -566,7 +567,7 @@ def anlassNachAnmeldung48 (k : Fristkalender) (ausgangstag anmeldung : Datum) : 
 /-- **§ 48 Abs 2 (Ende, ein Rahmen):** Ein Jahr ab dem Tag der erfolgten oder vereitelten Beschlussfassung: der Tag, der der Zahl nach dem Beginn entspricht, ein Jahr später (`Datum.plusJahre`, vom 29. Februar auf den 28. Februar; Annahme); fällt er auf einen freien Tag, verschiebt ihn der Rahmen `r`.
     * @key p48/abs2 -/
 def fristendeNach48 (r : Regel) (k : Fristkalender) (beschlussfassung : Datum) : Ende :=
-  r.ende k (Datum.plusJahre beschlussfassung 1).toTag
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate r k beschlussfassung (fun d => Datum.plusJahre d 1)
 
 /-- **§ 48 Abs 2 (Ende, offener Rahmen):** Wie bei § 41 Abs 4 (`Beschlussanfechtung41.fristende41`): Sonntag und Feiertag verschieben nach beiden Rahmen, der Samstag ist zwischen § 903 Satz 3 ABGB und Art 5 EuFrÜb `offen`.
     * @key p48/abs2 -/
@@ -926,5 +927,9 @@ theorem minderheit48_vertrag_null :
     minderheitErreicht48 100000 3500000 (some 0) = none ∧
     minderheitErreicht48 0 3500000 none = some false ∧
     minderheitErreicht48 1 3500000 (some 1) = some true := by decide
+
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    fristendeNach48 .abgb903 (argKalender .offen) ⟨2019, 4, 1⟩ = .am (tagNr 2020 5 11) := by decide +kernel
 
 end AustrianLawLean.GmbHG.Minderheitsrechte45

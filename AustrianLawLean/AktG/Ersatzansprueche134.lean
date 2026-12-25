@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.AktG.Sonderpruefung130
 import AustrianLawLean.ZPO.Sicherheitsleistung56
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aktiengesellschaft: Ersatzansprüche der Minderheit (§§ 134 bis 136 AktG)
@@ -192,10 +193,14 @@ def gerichtlicherVertreter134 (einberufen tag : Datum) (v : Verlangen134) (wicht
 
 /-! ## Geltendmachung (§ 135) -/
 
-/-- **§ 135 Abs 1 Satz 1:** Binnen sechs Monaten seit dem Tag der Hauptversammlung. Die Verjährung des Anspruchs ist davon unabhängig.
-    * @key p135/abs1/satz1 -/
+/-- **§ 135 Abs 1 Satz 1:** Binnen sechs Monaten seit dem Tag der Hauptversammlung. Die Verjährung des Anspruchs ist davon unabhängig. Die Tage vom 22. März bis 30. April 2020 zählen
+    nach § 2 1. COVID-19-JuBG nicht mit.
+    * @key p135/abs1/satz1
+    * @key 20011087/p2/t1 -/
 def geltendmachungRechtzeitig135 (einberufen : Datum) (k : Fristkalender) (versammlung klage : Datum) : Option Wertung :=
-  seitHV einberufen versammlung (handlungRechtzeitig k (Datum.plusMonate versammlung 6) klage)
+  seitHV einberufen versammlung (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.beideEnden
+    (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endenMonate k versammlung (fun d => Datum.plusMonate d 6))
+    (fun e => handlungRechtzeitig k e klage))
 
 /-- **§ 135 Abs 2:** Die Minderheit verfügt seit mindestens drei Monaten vor der Hauptversammlung über die Anteile (`anteilSeit`: erster Tag) und hält die
     Aktien bis zur Erledigung des Rechtsstreits (`haelt`). Die Höhe ist zehn oder, im Fall des § 134 Abs 1 dritter Satz, fünf Prozent
@@ -347,5 +352,10 @@ theorem schwellen_genau_ag134 :
 /-- § 136: Stimmt die ganze Minderheit zu, bleibt niemand übrig. -/
 theorem verzicht_alle_ag136 : verzichtZulaessig136 ⟨2027, 1, 1⟩ true 10 150 150 1000 = some .nichtGeregelt := by
   decide
+
+/-- Frühjahr 2020: Hauptversammlung am 1. Oktober 2019: die sechs Monate enden rechnerisch am 1. April 2020, mit den 40 Tagen am 11. Mai. -/
+theorem geltendmachung_fruehjahr2020_135 :
+    geltendmachungRechtzeitig135 ⟨2019, 9, 1⟩ (argKalender .offen) ⟨2019, 10, 1⟩ ⟨2020, 5, 11⟩ = some .ja ∧
+    geltendmachungRechtzeitig135 ⟨2019, 9, 1⟩ (argKalender .offen) ⟨2019, 10, 1⟩ ⟨2020, 5, 12⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.AktG.Ersatzansprueche134

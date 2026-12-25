@@ -1,6 +1,7 @@
 import AustrianLawLean.IO.SanierungsplanInhalt
 import AustrianLawLean.IO.SanierungsplanTagsatzung
 import AustrianLawLean.IO.SanierungsplanUeberwachung
+import AustrianLawLean.IO.FristenFruehjahr2020
 
 /-!
 # Der Schuldner übergibt sein Vermögen einem Treuhänder (§§ 157g bis 157m IO)
@@ -61,6 +62,8 @@ Abfrage am 24. Dezember 2026 nach Norm: IO §§ 157g bis 157m in Justiz, VwGH un
 
 * §§ 157g bis 157m gelten so, wenn der Antrag auf einen Sanierungsplan nach dem 30. Juni 2010 eingelangt ist (§ 273 Abs 5, `NOR40118062`; `IO.SanierungsplanAntrag.neuesRecht`). Davor standen ähnliche Regeln in §§ 145, 156 und 157b bis 157g KO. Die Funktionen kennen diesen Stichtag nicht.
 
+**Frühjahr 2020:** Die 14 Tage für die Rechnung rechnen über `IO.FristenFruehjahr2020.tagesfristEnde`: In Insolvenzverfahren gilt die Unterbrechung des § 1 1. COVID-19-JuBG nicht; eine davon erfasste Frist läuft ab der Kundmachung des 2. COVID-19-JuBG am 4. April 2020 neu (§ 7 Abs 1 2. COVID-19-JuBG, `NOR40222511`).
+
 ## Nicht modelliert
 
 * Inhalt und Prüfung der Rechnung (§§ 121, 122), Eintragung der Hypothek, Bekanntmachung der Verlängerung, Prozesse des Treuhänders im Einzelnen.
@@ -77,7 +80,7 @@ open AustrianLawLean.Grundlagen.Fristende (argKalender Ende Fristfunktion)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.SanierungsplanInhalt (quoteCent)
 open AustrianLawLean.IO.SanierungsplanUeberwachung (Einstellungsgrund einstellen)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.IO.FristenFruehjahr2020 (tagesfristEnde)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)

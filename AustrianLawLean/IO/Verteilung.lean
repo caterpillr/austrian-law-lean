@@ -3,6 +3,7 @@ import AustrianLawLean.IO.Pruefungsprozess
 import AustrianLawLean.IO.Rechnungslegung
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
+import AustrianLawLean.IO.FristenFruehjahr2020
 
 /-!
 # Verteilung an die Insolvenzgläubiger (§§ 128, 129, 130, 131, 133, 134, 135 IO)
@@ -52,6 +53,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 128 0/0, § 129 0/2, 
 
 * Für Verfahren ab 1. Juli 2010 gilt die IO (§ 273 Abs 1, `NOR40118062`); inhaltlich änderte sich dabei an diesen Paragraphen nichts. § 128 Abs 2a (`mitVorherigerQuote`) steht erst seit 1. Juli 2003 im Gesetz (`NOR40041857`). Massegläubiger können Erinnerungen (`erinnern`) erst seit der Fassung vom 1. Oktober 1997 anbringen (`NOR12039514`, davor `NOR12023372`). Die Funktionen kennen diese Stichtage nicht.
 
+**Frühjahr 2020:** Die 14 Tage für die Erinnerung rechnen über `IO.FristenFruehjahr2020.tagesfristEnde`: In Insolvenzverfahren gilt die Unterbrechung des § 1 1. COVID-19-JuBG nicht; eine davon erfasste Frist läuft ab der Kundmachung des 2. COVID-19-JuBG am 4. April 2020 neu (§ 7 Abs 1 2. COVID-19-JuBG, `NOR40222511`).
+
 ## Nicht modelliert
 
 * Der Inhalt des Verteilungsentwurfs (§ 129 Abs 3), das Verfahren bei Masseunzulänglichkeit (`IO.Masseunzulaenglichkeit`).
@@ -69,7 +72,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.ForderungenMitverpflichtete (Bedingung hoechstesBegehren)
 open AustrianLawLean.IO.Pruefungsprozess (beiVerteilung verteilungMitTitel)
 open AustrianLawLean.IO.Rechnungslegung (Erledigung erledigung verstaendigen)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.IO.FristenFruehjahr2020 (tagesfristEnde)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)

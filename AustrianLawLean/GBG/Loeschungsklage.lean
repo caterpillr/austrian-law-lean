@@ -1,4 +1,5 @@
 import AustrianLawLean.GBG.Grundbuchsfristen
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Löschungsklage gegen Dritte und Streitanmerkung wegen Strafanzeige (GBG §§ 62, 63, 64, 66)
@@ -58,6 +59,7 @@ erst die Rechtsprechung (RS0011344). Das Ergebnis ‚nicht verfristet gegen Schl
 * **Rekursfrist plus 60 Tage (`rekursfrist_und_60_tage`):** Wer verständigt wurde, muss die Anmerkung in der Rekursfrist und die Klage spätestens 60 Tage danach
   erheben, sonst bleibt nur der Weg gegen Schlechtgläubige.
 * **Ohne Verständigung drei Jahre (`drei_jahre_ohne_verstaendigung`).**
+* **Befund:** Im Frühjahr 2020 zählen die Tage vom 22. März bis 30. April nicht mit; wo die Zählweisen auseinandergehen, ist die Klage `offen` (`klagerecht63_fruehjahr2020`, `klagerecht63_zaehlungen`).
 
 ## Annahmen
 
@@ -67,8 +69,9 @@ erst die Rechtsprechung (RS0011344). Das Ergebnis ‚nicht verfristet gegen Schl
 
 ## Mutationstest
 
-Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`fristen63`, `klagerecht63`): 18 Mutanten, 17 gültig,
-17 getötet, 0 überlebt, 1 ungültig.
+Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen (`mitHemmung2020`, `fristen63`, `klagerecht63Ab`, `klagerecht63`): 30 Mutanten,
+27 gültig, 20 getötet, 7 überlebt, 3 ungültig. Die Überlebenden sind gleichwertig: Die beiden Zählungen werden nur auf Gleichheit verglichen, und die Annahme zum
+Karfreitag ändert an den 40 Tagen nichts.
 
 ## Nicht modelliert
 
@@ -77,7 +80,7 @@ Die allgemeine Verjährung (§§ 1478 ff ABGB), der Inhalt der Klage, die Strafa
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 62, 63, 64, 66 GBG, OGH RS0011344, RS0011345, RS0060871, RS0130235 | `rekursfrist_und_60_tage`, `drei_jahre_ohne_verstaendigung`, `strafanzeige_66`
+-- Modultabelle: §§ 62, 63, 64, 66 GBG, OGH RS0011344, RS0011345, RS0060871, RS0130235 | `rekursfrist_und_60_tage`, `drei_jahre_ohne_verstaendigung`, `klagerecht63_fruehjahr2020`, `klagerecht63_zaehlungen`, `strafanzeige_66`
 
 namespace AustrianLawLean.GBG.Loeschungsklage
 
@@ -91,11 +94,21 @@ open AustrianLawLean.GBG.Grundbuchsfristen
 def dauerNachVerjaehrung62 (gegenUnmittelbarBeguenstigte unmittelbaresVerhaeltnis : Bool) : Wertung :=
   if gegenUnmittelbarBeguenstigte || unmittelbaresVerhaeltnis then .ja else .offen
 
+/-- **§ 2 1. COVID-19-JuBG:** Das rechnerische Ende `ende` einer Klage- oder Antragsfrist mit dem Beginn `beginn`, um die nicht eingerechneten Tage vom 22. März
+    bis 30. April 2020 verlängert; `guenstig` lässt auch ein erst verschobenes Ende am 21. März genügen.
+    @key 20011087/p2/t1 -/
+def mitHemmung2020 (guenstig : Bool) (beginn ende : Datum) : Datum :=
+  tageSpaeter ende (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) false guenstig beginn.toTag ende.toTag)
+
 /-- § 63 Abs 1: Sind die Fristen gewahrt? Anmerkung innerhalb der Rekursfrist, die der Partei zustünde, und Klage spätestens 60 Tage nach deren Ablauf (auch
-    gleichzeitig oder früher).
-    @key 10001941/p63/abs1 -/
+    gleichzeitig oder früher). Die Klage ist nach § 2 1. COVID-19-JuBG im Frühjahr 2020 gehemmt; gehen die Zählungen auseinander, `offen`. Das Ende der Rekursfrist
+    ist eine Eingabe (mit allem, was dafür schon gilt).
+    @key 10001941/p63/abs1
+    @key 20011087/p2/t1 -/
 def fristen63 (rekursfristEnde anmerkungsgesuch klage : Datum) : Wertung :=
-  Wertung.und (fristGB rekursfristEnde anmerkungsgesuch) (fristGB (tageSpaeter rekursfristEnde 60) klage)
+  let f := fun guenstig => Wertung.und (fristGB rekursfristEnde anmerkungsgesuch)
+    (fristGB (mitHemmung2020 guenstig rekursfristEnde (tageSpaeter rekursfristEnde 60)) klage)
+  if f false = f true then f false else .offen
 
 /-- Was für das Klagerecht gegen den Dritten gilt. -/
 inductive Klagerecht where
@@ -117,25 +130,44 @@ def nachFristablauf (guterGlaube : Wertung) : Klagerecht :=
   | .nein => .nichtVerfristetGegenSchlechtglaeubige
   | .offen => .offen
 
-/-- § 63 Abs 1 und 2 und § 64: Steht eine Frist der Löschungsklage gegen den Dritten entgegen, der weitere Rechte auf die angefochtene Einverleibung erworben
-    hat? Nach Eintragung nach der Streitanmerkung: § 61 Abs 2. Bei vorschriftsmäßiger Verständigung wahren Anmerkung und Klage die Fristen (`fristen63`; ohne
-    Anmerkungsgesuch nicht), sonst bleibt der Schlechtgläubige klagbar. Ohne Verständigung erlischt das Recht gegen Gutgläubige erst drei Jahre nach dem
-    Ansuchen um die angefochtene Einverleibung (§ 64).
-    @key 10001941/p63/abs2
-    @key 10001941/p64/t1 -/
-def klagerecht63 (erworbenVorStreitanmerkung verstaendigt : Bool) (rekursfristEnde : Datum) (anmerkungsgesuch : Option Datum)
-    (ansuchenDerEinverleibung klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
+/-- § 63 Abs 1 und 2 und § 64 mit den Fristenden als Eingaben: `gesuchsEnde` (Anmerkungsgesuch), `klageEnde` (Klage, § 63 Abs 1), `klageEnde64` (§ 64). Bei vorschriftsmäßiger Verständigung wahren
+    Anmerkung und Klage die Fristen (ohne Anmerkungsgesuch nicht), sonst bleibt der Schlechtgläubige klagbar.
+    @key 10001941/p63/abs1
+    @key 10001941/p63/abs2 -/
+def klagerecht63MitFristen (erworbenVorStreitanmerkung verstaendigt : Bool) (gesuchsEnde klageEnde klageEnde64 : Datum) (anmerkungsgesuch : Option Datum)
+    (klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
   if !erworbenVorStreitanmerkung then .streitanmerkungWirkt
   else
     let gewahrt := if verstaendigt then
         match anmerkungsgesuch with
-        | some a => fristen63 rekursfristEnde a klage
+        | some a => Wertung.und (fristGB gesuchsEnde a) (fristGB klageEnde klage)
         | none => .nein
-      else fristGB (Datum.plusJahre ansuchenDerEinverleibung 3) klage
+      else fristGB klageEnde64 klage
     match gewahrt with
     | .ja => .nichtVerfristet
     | .nein => nachFristablauf guterGlaube
     | .offen => if guterGlaube = .nein then .nichtVerfristetGegenSchlechtglaeubige else .offen
+
+/-- §§ 63, 64 mit dem Ende des Gesuchs `gesuchsEnde` und einer der beiden Zählungen des § 2 1. COVID-19-JuBG: die Klage nach § 63 Abs 1 binnen 60 Tagen danach,
+    die Klage nach § 64 binnen drei Jahren ab dem Ansuchen.
+    @key 10001941/p63/abs1
+    @key 10001941/p64/t1 -/
+def klagerecht63Ab (guenstig erworbenVorStreitanmerkung verstaendigt : Bool) (gesuchsEnde : Datum) (anmerkungsgesuch : Option Datum)
+    (ansuchenDerEinverleibung klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
+  klagerecht63MitFristen erworbenVorStreitanmerkung verstaendigt gesuchsEnde (mitHemmung2020 guenstig gesuchsEnde (tageSpaeter gesuchsEnde 60))
+    (mitHemmung2020 guenstig ansuchenDerEinverleibung (Datum.plusJahre ansuchenDerEinverleibung 3)) anmerkungsgesuch klage guterGlaube
+
+/-- §§ 63, 64: Steht eine Frist der Löschungsklage gegen den Dritten entgegen, der weitere Rechte auf die angefochtene Einverleibung erworben hat? Nach Eintragung nach der Streitanmerkung:
+    § 61 Abs 2. Bei vorschriftsmäßiger Verständigung wahren Anmerkung und Klage die Fristen (60 Tage nach der Rekursfrist), sonst bleibt der Schlechtgläubige klagbar. Ohne Verständigung erlischt das
+    Recht gegen Gutgläubige erst drei Jahre nach dem Ansuchen um die angefochtene Einverleibung (§ 64). Die Klagen sind im Frühjahr 2020 nach § 2 1. COVID-19-JuBG
+    gehemmt (beide Zählungen, sonst `offen`); das Ende der Rekursfrist ist eine Eingabe.
+    @key 10001941/p63/abs2
+    @key 10001941/p64/t1
+    @key 20011087/p2/t1 -/
+def klagerecht63 (erworbenVorStreitanmerkung verstaendigt : Bool) (rekursfristEnde : Datum) (anmerkungsgesuch : Option Datum)
+    (ansuchenDerEinverleibung klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
+  let f := fun guenstig => klagerecht63Ab guenstig erworbenVorStreitanmerkung verstaendigt rekursfristEnde anmerkungsgesuch ansuchenDerEinverleibung klage guterGlaube
+  if f false = f true then f false else .offen
 
 /-- § 66 Abs 1: Ist die Streitanmerkung wegen einer strafbaren Handlung zu bewilligen? Die Behauptung muss konkret und schlüssig sein (RS0060871), mit der
     Ungültigkeit zusammenhängen (RS0060860), den Antragsteller in einem dinglichen Recht treffen (RS0130235), und die Bestätigung der Strafanzeige beiliegen.
@@ -182,5 +214,30 @@ theorem strafanzeige_66 :
     anmerkung66 .ja .ja true true = .ja ∧ anmerkung66 .ja .ja false true = .nein ∧ anmerkung66 .ja .ja true false = .nein ∧
       anmerkung66 .nein .ja true true = .nein ∧ anmerkung66 .ja .offen true true = .offen ∧
       wirkungGegenFruehere66 ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = .ja ∧ wirkungGegenFruehere66 ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = .nein := by decide
+
+/-- Die 60 Tage nach § 63 Abs 1: Rekursfrist bis 5. März 2026, Klage bis 4. Mai. -/
+example :
+    klagerecht63 true true ⟨2026, 3, 5⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 3, 1⟩ ⟨2026, 5, 4⟩ .ja = .nichtVerfristet ∧
+    klagerecht63 true true ⟨2026, 3, 5⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 3, 1⟩ ⟨2026, 5, 5⟩ .ja = .erloschen := by decide +kernel
+
+/-- Die 60 Tage enden an einem Werktag: Rekursfrist bis 6. März 2026, Klage bis Dienstag, 5. Mai. -/
+example :
+    klagerecht63 true true ⟨2026, 3, 6⟩ (some ⟨2026, 3, 6⟩) ⟨2026, 3, 1⟩ ⟨2026, 5, 5⟩ .ja = .nichtVerfristet ∧
+    klagerecht63 true true ⟨2026, 3, 6⟩ (some ⟨2026, 3, 6⟩) ⟨2026, 3, 1⟩ ⟨2026, 5, 6⟩ .ja = .erloschen := by decide +kernel
+
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG): Ansuchen am 1. Juni 2017, die drei Jahre enden am Pfingstmontag, 1. Juni 2020, mit den 40 Tagen am 13. Juli.
+    Rekursfrist bis 1. März 2020: die 60 Tage nicht rechnerisch am 30. April, sondern mit den 40 Tagen am 9. Juni. -/
+theorem klagerecht63_fruehjahr2020 :
+    klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2017, 6, 1⟩ ⟨2020, 7, 13⟩ .ja = .nichtVerfristet ∧
+    klagerecht63 true false ⟨2026, 3, 31⟩ none ⟨2017, 6, 1⟩ ⟨2020, 7, 14⟩ .ja = .erloschen ∧
+    klagerecht63 true true ⟨2020, 3, 1⟩ (some ⟨2020, 3, 1⟩) ⟨2000, 1, 1⟩ ⟨2020, 6, 9⟩ .ja = .nichtVerfristet ∧
+    klagerecht63 true true ⟨2020, 3, 1⟩ (some ⟨2020, 3, 1⟩) ⟨2000, 1, 1⟩ ⟨2020, 6, 10⟩ .ja = .erloschen ∧
+    fristen63 ⟨2020, 3, 1⟩ ⟨2020, 3, 1⟩ ⟨2020, 6, 9⟩ = .ja ∧ fristen63 ⟨2020, 3, 1⟩ ⟨2020, 3, 1⟩ ⟨2020, 6, 10⟩ = .nein := by decide +kernel
+
+/-- Die Zählungen gehen auseinander, wenn die 60 Tage am Samstag, 21. März 2020 enden (Rekursfrist bis 21. Jänner): dann ist im Frühjahr `offen`. -/
+theorem klagerecht63_zaehlungen :
+    klagerecht63 true true ⟨2020, 1, 21⟩ (some ⟨2020, 1, 21⟩) ⟨2000, 1, 1⟩ ⟨2020, 4, 1⟩ .ja = .offen ∧
+    klagerecht63 true true ⟨2020, 1, 21⟩ (some ⟨2020, 1, 21⟩) ⟨2000, 1, 1⟩ ⟨2020, 3, 23⟩ .ja = .nichtVerfristet ∧
+    fristen63 ⟨2020, 1, 21⟩ ⟨2020, 1, 21⟩ ⟨2020, 4, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.GBG.Loeschungsklage

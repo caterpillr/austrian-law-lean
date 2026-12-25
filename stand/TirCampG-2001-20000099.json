@@ -30,7 +30,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TirCampG/Bewilligung.lean"
+        "AustrianLawLean/TirCampG/Bewilligung.lean",
+        "AustrianLawLean/TirCampG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LTI40002804",
+        "LTI40036899",
+        "LTI40045713"
       ]
     },
     {
@@ -48,7 +54,22 @@
         "LTI40045714"
       ],
       "dateien": [
-        "AustrianLawLean/TirCampG/Bewilligung.lean"
+        "AustrianLawLean/TirCampG/Bewilligung.lean",
+        "AustrianLawLean/TirCampG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TirCampG 2001",
+      "gesetzesnummer": "20000099",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40036901",
+      "hash": "sha256:c2313865bb1bdc4d7321d66f0622d40ba60517b49d42ba93a054845c6f0e21fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Verfahren.lean"
       ]
     },
     {
@@ -68,7 +89,8 @@
         "LTI40045716"
       ],
       "dateien": [
-        "AustrianLawLean/TirCampG/Bewilligung.lean"
+        "AustrianLawLean/TirCampG/Bewilligung.lean",
+        "AustrianLawLean/TirCampG/Strafen.lean"
       ]
     },
     {
@@ -82,7 +104,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TirCampG/Bewilligung.lean"
+        "AustrianLawLean/TirCampG/Bewilligung.lean",
+        "AustrianLawLean/TirCampG/Verfahren.lean"
       ]
     }
   ],

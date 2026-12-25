@@ -2,6 +2,7 @@ import AustrianLawLean.ZPO.Urteilsfaellung412
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Besitzstörungsverfahren (§§ 454 bis 459 ZPO)
@@ -128,7 +129,7 @@ Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`): 64 Mutanten, 62 gü
 
 * **Nachlauf nach dem Review (18. Dezember 2026, `tools/mutiere.py --def besitzstoerungsklageFristEnde --def klageFristgerecht --def vollstaendigeAufzaehlungDerStoerungenErforderlich --def entscheidungSogleichAlsEndbeschluss --def provisorischerBesitzschutzDauert`, `-j 2`):** Diese fünf Definitionen wurden nach dem Review geändert (Eingabe `Regel` der Klagefrist, Eingabe zur Besitzstörungsklage, ‚sogleich‘ als Wertung, Wertung `spiegelgleichesVollrecht`): 12 Mutanten, 9 gültig, 9 getötet, 0 überlebt, 3 ungültig (Fehler in einer Definition; zählen nicht); `klageFristgerecht` hat keinen gültigen Mutanten, die anderen haben je einen Killer. Gezielte Handmutanten dazu (alle gültig und getötet): `klageFristgerecht`: Klagetag und Kenntnistag vertauscht; Ergebnis verneint; Regel fest `Regel.zpo126`: bricht `klagefrist_beispiel`, `klagefrist_ueber_feiertage`, `klagefrist_regeln_unterscheiden`. `besitzstoerungsklageFristEnde`: Regel fest `Regel.zivilrecht` (der Mutant, den das Review nannte): bricht `klagefrist_regeln_unterscheiden`. `entscheidungSogleichAlsEndbeschluss`: Urteil wie Beschluss behandelt; ‚sogleich‘ `nein` als `ausgeschlossen`: bricht `endbeschluss459_beispiele`. `provisorischerBesitzschutzDauert`: offen als `nichtGeregelt`; kein spiegelgleiches Vollrecht als `besteht`; ja als `besteht`; Wertung schon ohne Entscheidung gelesen: bricht `besitzschutz_beispiele`, `besitzschutz_monoton`, `besitzschutz_ohne_entscheidung_unabhaengig`. Die Sätze ohne brechenden Mutanten des Nachlaufs (`besitzschutz_monoton` unter den neuen) sind durch die Handmutanten gebrochen. `vollstaendigeAufzaehlungDerStoerungenErforderlich`: Werkzeug-Mutanten gültig und getötet (`endbeschluss459_beispiele`).
 
-**Frühjahr 2020:** Die Klagefrist war nach § 2 1. COVID-19-JuBG gehemmt (22. März bis 30. April 2020 nicht eingerechnet); das ist nicht gerechnet, die Antwort ‚verspätet‘ für 2020 also zu früh.
+**Frühjahr 2020:** Die Zeit vom 22. März bis 30. April 2020 wird nach § 2 1. COVID-19-JuBG nicht eingerechnet (`Grundlagen.HemmungFruehjahr2020`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -149,7 +150,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
     kein OGH-Rechtssatz) nennt die Frist eine ‚materiellrechtliche Präklusivfrist‘, dann gilt die Voreinstellung des Zivilrechts `Regel.zivilrecht` (Art 5 EuFrÜb, der Karfreitag ist dort eine offene Wertung des
     Kalenders); als Verfahrensfrist der ZPO wäre es `Regel.zpo126` (§ 126 Abs 2 ZPO, der Karfreitag ist dort frei). Der Unterschied zeigt sich an einem Ende auf dem Karfreitag (Satz `klagefrist_regeln_unterscheiden`).
     * @key p454/abs1/satz1 -/
-def besitzstoerungsklageFristEnde (r : Regel) (k : Fristkalender) (kenntnisDerStoerung : Tag) : Ende := r.ende k (kenntnisDerStoerung + 30)
+def besitzstoerungsklageFristEnde (r : Regel) (k : Fristkalender) (kenntnisDerStoerung : Tag) : Ende := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende r k kenntnisDerStoerung (kenntnisDerStoerung + 30)
 
 /-- Ob die Klage am Tag `klageAm` binnen der Frist anhängig gemacht wurde, nach der Regel `r` (siehe `besitzstoerungsklageFristEnde`): `ja` bis zum frühesten möglichen Fristende, `nein` danach, dazwischen `offen`.
     * @key p454/abs1/satz1 -/
@@ -499,5 +500,10 @@ theorem gekuerzt459_beispiele :
     gekuerzteAusfertigungDesEndbeschlussesZulaessig kalender2026 true true (tagNr 2026 12 14) (tagNr 2026 12 28) = .besteht ∧
     gekuerzteAusfertigungDesEndbeschlussesZulaessig kalender2026 true true (tagNr 2026 12 14) (tagNr 2026 12 29) = .ausgeschlossen ∧
     gekuerzteAusfertigungDesEndbeschlussesZulaessig kalender2026 false true (tagNr 2026 12 14) (tagNr 2026 12 28) = .nichtGeregelt := by decide
+
+/-- Frühjahr 2020: Kenntnis am 19. Februar, die 30 Tage enden am 20. März (vor dem Inkrafttreten). Kenntnis am 23. Februar: 40 Tage länger, Montag, 4. Mai. -/
+example :
+    besitzstoerungsklageFristEnde AustrianLawLean.Grundlagen.Fristende.Regel.zpo126 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 2 19) = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    besitzstoerungsklageFristEnde AustrianLawLean.Grundlagen.Fristende.Regel.zpo126 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 2 23) = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) := by decide +kernel
 
 end AustrianLawLean.ZPO.Besitzstoerung454

@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Aufkuendigung560
 import AustrianLawLean.ZPO.Wechselmandat555
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Bestandverfahren: Afterbestandnehmer, stillschweigende Erneuerung, Einwendungen und Urteil (§§ 568 bis 572 ZPO)
@@ -136,7 +137,7 @@ Definitionen ohne gültigen Werkzeug-Mutanten (`vorbereitendeTagsatzung571`, `zu
 Nicht abgebildet sind das materielle Bestandrecht der Untermiete und der Kündigung (RS0020641, RS0020665, RS0018042), die Exekution (RS0000352, RS0000911), die Fragen des § 1114 ABGB zum Bewendenlassen (RS0020790, RS0032945, RS0020804, RS0033050, RS0032952) und die Schriftform nach dem MRG (RS0030289, RS0014381).
 * @nicht-modelliert p571/abs1/satz2: Anweisung an das Gericht, bei der Anberaumung der Tagsatzungen und der Fristbestimmung auf die Dringlichkeit der Bestandsachen Bedacht zu nehmen; eine Ermessensanweisung ohne bestimmte Rechtsfolge.
 
-**Frühjahr 2020:** Fristen für Klage und Antrag waren nach § 2 1. COVID-19-JuBG gehemmt (22. März bis 30. April 2020 nicht eingerechnet); das ist nicht gerechnet, eine Antwort ‚verspätet‘ für 2020 also zu früh.
+**Frühjahr 2020:** Die Zeit vom 22. März bis 30. April 2020 wird nach § 2 1. COVID-19-JuBG nicht eingerechnet (`Grundlagen.HemmungFruehjahr2020`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -195,10 +196,10 @@ def wirkungGegenAfterbestandnehmer568 (l : Lesart568) (p : Person568) (gegenBest
     * @key p569/t1 -/
 def erneuerungsfristEndeNach569 (r : Regel) (k : Fristkalender) (ablaufDerBestandzeit : Tag) (kuerzerAlsEinMonat : Bool) (dauerInTagen : Nat) : Ende :=
   if kuerzerAlsEinMonat then
-    let e1 := r.ende k (ablaufDerBestandzeit + dauerInTagen / 2)
-    let e2 := r.ende k (ablaufDerBestandzeit + (dauerInTagen + 1) / 2)
+    let e1 := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende r k ablaufDerBestandzeit (ablaufDerBestandzeit + dauerInTagen / 2)
+    let e2 := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende r k ablaufDerBestandzeit (ablaufDerBestandzeit + (dauerInTagen + 1) / 2)
     Ende.aus (min e1.frueh e2.frueh) (max e1.spaet e2.spaet)
-  else r.ende k (ablaufDerBestandzeit + 14)
+  else AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende r k ablaufDerBestandzeit (ablaufDerBestandzeit + 14)
 
 /-- **§ 569 (Frist):** Das Ende der Frist als materielle Frist (`Regel.zivilrecht`: § 903 Satz 3 ABGB, Art 5 EuFrÜb): Samstag, Sonntag und Feiertag rücken auf den nächsten Werktag (OGH 6 Ob 575/94 für den Sonntag, sonst Folgerung), am Karfreitag ist das Ende `offen`. `offen` ist es außerdem, wenn die halbe Zeit bei ungerader Zahl von Tagen je nach Rundung an verschiedenen Tagen endet.
     * @key p569/t1 -/
@@ -372,5 +373,10 @@ theorem urteil572_beispiele :
     zurueckweisungWegenVerspaetungNachAuftrag572 true .offen = .offen ∧ zurueckweisungWegenVerspaetungNachAuftrag572 false .ja = .nichtGeregelt ∧
     rechtskraftFuerAnderenTermin572 false = .ausgeschlossen ∧ rechtskraftFuerAnderenTermin572 true = .nichtGeregelt ∧
     spaetereKuendigungUnwirksam572 true = .besteht ∧ spaetereKuendigungUnwirksam572 false = .nichtGeregelt := by decide
+
+/-- Frühjahr 2020: Ablauf der Bestandzeit am 6. März, die 14 Tage enden am 20. März. Ablauf am 9. März: 40 Tage länger, Samstag, 2. Mai, also 4. Mai. -/
+example :
+    erneuerungsfristEndeNach569 AustrianLawLean.Grundlagen.Fristende.Regel.zpo126 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 6) false 0 = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    erneuerungsfristEndeNach569 AustrianLawLean.Grundlagen.Fristende.Regel.zpo126 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) false 0 = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) := by decide +kernel
 
 end AustrianLawLean.ZPO.Bestandverfahren568
