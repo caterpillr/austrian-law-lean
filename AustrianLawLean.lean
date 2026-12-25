@@ -2091,6 +2091,7 @@ import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.Tierrecht
+import AustrianLawLean.Fragen.Tiertransport
 import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
@@ -4336,6 +4337,9 @@ import AustrianLawLean.TSchischG.Fortbildung
 import AustrianLawLean.TSchischG.Lehrkraefte
 import AustrianLawLean.TSchischG.Verband
 import AustrianLawLean.TSchischG.Vorbehalt
+import AustrianLawLean.TTG.Jungtiere
+import AustrianLawLean.TTG.Pflichten
+import AustrianLawLean.TTG.Tatbestaende
 import AustrianLawLean.TTG.Transport
 import AustrianLawLean.TVG.Betriebe
 import AustrianLawLean.TVG.Genehmigung

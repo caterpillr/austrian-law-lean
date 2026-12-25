@@ -3789,6 +3789,9 @@
 | [`TSchischG/Lehrkraefte.lean`](AustrianLawLean/TSchischG/Lehrkraefte.lean) | § 9, §§ 18 bis 32b, § 39 Tiroler Schischulgesetz 1995 | `anwaerter_nur_auf_pisten_und_loipen`, `tour_nur_fuehrer`, `ohne_fortbildung_nie`, `zu_jung_nie_zugelassen`, `diplom_alter_genuegt_fuer_landes`, `wochen_gegen_monate` |
 | [`TSchischG/Verband.lean`](AustrianLawLean/TSchischG/Verband.lean) | §§ 41, 44, 45, 47, 48 Tiroler Schischulgesetz 1995, Tiroler Schilehrerverband | `umlauf_kann_abweichen`, `umlauf_nur_strenger`, `beitrag_gedeckelt` |
 | [`TSchischG/Vorbehalt.lean`](AustrianLawLean/TSchischG/Vorbehalt.lean) | §§ 1 bis 3, § 57 Abs 1 lit a Tiroler Schischulgesetz 1995, LVwG Tirol LVwG-2018/28/1562-3 | `unentgeltlich_nicht_erfasst`, `vereinsausnahme_nein_trotz_umgehung_offen`, `vorbehalt_braucht_entschiedene_freistellung`, `strafrahmen_grenze`, `lvwg_gesbr_gesellschafter` |
+| [`TTG/Jungtiere.lean`](AustrianLawLean/TTG/Jungtiere.lean) | § 20a Abs 2 und 3 TTG 2007 | `innerbetrieblich_und_alm`, `eine_ruhezeit_gdw` |
+| [`TTG/Pflichten.lean`](AustrianLawLean/TTG/Pflichten.lean) | §§ 5, 10, 11, 12, 15, 16, 17, 20 TTG 2007 | `sperre_endet_mit_vorlage`, `sechs_stunden_grenze` |
+| [`TTG/Tatbestaende.lean`](AustrianLawLean/TTG/Tatbestaende.lean) | §§ 4 Abs 4, 21 Abs 1, 3, 4, 22 TTG 2007 | `z29_nur_unternehmer`, `widmung_summe` |
 | [`TTG/Transport.lean`](AustrianLawLean/TTG/Transport.lean) | §§ 18, 19, 20a, 21 TTG 2007, Anlage 2 | `schlacht_ueber_verlaengerung_nein`, `kaelber_regel_gdw`, `strafklasse_vollstaendig` |
 | [`TVG/Betriebe.lean`](AustrianLawLean/TVG/Betriebe.lean) | §§ 16, 19 bis 24, 32 TVG 2012 | `gremium_grenzen`, `gremium_tierzahl_genuegt` |
 | [`TVG/Genehmigung.lean`](AustrianLawLean/TVG/Genehmigung.lean) | §§ 3, 4, 9, 26, 30, 39, 44 TVG 2012 | `nur_leicht_keine_pflicht`, `schwer_neu_nein`, `unzulaessig_nie_nein` |

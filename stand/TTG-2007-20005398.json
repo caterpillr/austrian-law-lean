@@ -55,6 +55,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/TTG/Jungtiere.lean",
         "AustrianLawLean/TTG/Transport.lean"
       ]
     },
@@ -71,6 +72,7 @@
         "NOR40089270"
       ],
       "dateien": [
+        "AustrianLawLean/TTG/Tatbestaende.lean",
         "AustrianLawLean/TTG/Transport.lean"
       ]
     },
@@ -84,6 +86,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/TTG/Jungtiere.lean",
+        "AustrianLawLean/TTG/Pflichten.lean",
+        "AustrianLawLean/TTG/Tatbestaende.lean",
         "AustrianLawLean/TTG/Transport.lean"
       ],
       "notiz": "nur Geltungsbeginn und Fassung 2022 (Abs 10) im Kopf"
@@ -96,6 +101,149 @@
       "dokumentnummer": "NOR40245966",
       "dateien": [
         "AustrianLawLean/TTG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40089253",
+      "hash": "sha256:dfc32256704c1959001b79e1b685f765d4a94d153424628fe9e29174cd7e5e40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Tatbestaende.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40245956",
+      "hash": "sha256:a91678ffced84e0510aa550b631582d772725bc8274c82976571aea3b1aacb35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Pflichten.lean"
+      ],
+      "historisch": [
+        "NOR40089254"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40089259",
+      "hash": "sha256:e956dfe8c738971da43eb0e0f031d9216fd947a5e7bb42e47d572bb715067875",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40089260",
+      "hash": "sha256:3f7b08a94538282eef909f320601f5e3964fb260c474677ddd8bf0e4949ecb6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40089261",
+      "hash": "sha256:2bb177794187957e935dc6e271f0e06e588c6996ac38739c6984b8c499c0cbfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40089264",
+      "hash": "sha256:faf972e042042c46d30b615e4c7c367a8eb75f9106b219a332515ca78275d952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40089265",
+      "hash": "sha256:33513d79becc464f15a512b39cf69393b1b4d1bbece66a1595d432ea44b10cd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40089266",
+      "hash": "sha256:f03843694f3c65bfe123bfcc0ff7b8626a9af245c44f5e0677c3cbd67c8c24b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40089269",
+      "hash": "sha256:732a01f6b021dfd1b03d3890472ad83ef7c5a94854795f8801eebfa545fc9bc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40089271",
+      "hash": "sha256:078a1d6634716e40e490043a9ba46fd868fb7b83002bcf7f55018f5ff3c77589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TTG/Tatbestaende.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TTG 2007 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TTG/Tatbestaende.lean"
       ]
     }
   ]
