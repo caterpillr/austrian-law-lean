@@ -161,7 +161,7 @@ theorem kinderbetreuung_hilfe_offen :
     ahndung .lehrkraft .p9a6 = .nichtImKatalog ∧ ahndung .kinderbetreuung .p9a6 = .offen := ⟨rfl, rfl⟩
 
 /-- **Ausgewiesen:** Die Zuordnung je Litera an Beispielen. -/
-theorem zuordnung_beispiele :
+theorem katalog_litera_beispiele :
     ahndung .schischulinhaber .p8a4 = .strafbar .c ∧ ahndung .schischulinhaber .p9a2 = .strafbar .d ∧
     ahndung .lehrkraft .p9a1 = .strafbar .e ∧ ahndung .lehrkraft .p9a3 = .strafbar .f ∧
     ahndung .kinderbetreuung .p10a2 = .strafbar .f ∧ ahndung .fortbetriebsberechtigt .p11a2 = .strafbar .g ∧
