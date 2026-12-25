@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000813",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. Hundeausbildungs-V",
+      "gesetzesnummer": "20000813",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40025111",
+      "hash": "sha256:97e5e96f35b574340c97d23874fac08808c138c3b179f7716bd6942890e5be06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLSG/Hundehaltung.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

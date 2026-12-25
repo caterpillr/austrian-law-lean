@@ -1,0 +1,23 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000176",
+  "indizes": [
+    "4000 Anstandsverletzung, Ehrenkränkung, Lärmerregung, Polizeistrafen"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. LPolG",
+      "gesetzesnummer": "20000176",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LTI40052150",
+      "hash": "sha256:e8aa2cf3d4ab2a48385b30f3ce8fa625e2cddf9c562a060d7f0cbbb3f8445ee2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirLPG/Hundehaltung.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}
