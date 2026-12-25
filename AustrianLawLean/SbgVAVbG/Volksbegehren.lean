@@ -72,11 +72,11 @@ Tag sechs Monate davor zählt mit.
 ## Nicht modelliert
 
 * Die Antragsberechtigung (§ 3 Abs 2) und was mit den weiteren Erklärungen derselben Person geschieht (§ 18 Abs 3 Satz 5).
-* Der Form-Teil der Unterstützungserklärung und des Antrags (§ 18 Abs 2 und 4 Satz 1, Anlagen 3 und 4) sowie der Gegenstand des Antrags (§ 2 Abs 1).
-* Die Zulässigkeitsprüfung des § 19 Abs 1 (Verbesserung nach § 13 Abs 3 AVG).
-* Der Einspruch gegen den Bescheid über das Abstimmungsergebnis (§ 16 Abs 2, zwei Wochen) und die Einsichtsfrist (§ 7 Abs 5, zehn Tage).
+* Der Form-Teil der Unterstützungserklärung (§ 18 Abs 3 Satz 2, Anlagen 3 und 4).
+* Die Form des Gesetzesantrags, die Mängel und die Feststellung (§§ 2, 18 Abs 2 und 4, 19) stehen in `SbgVAVbG.Antrag`.
+* Einsicht, Stimmzettel, Ergebnis, Einspruch und Wirkung (§§ 7 Abs 5, 11, 12, 14, 16, 17) stehen in `SbgVAVbG.Volksabstimmung`.
 * § 20 Abs 2: die Tage des Postlaufes zählen zur Frist; das Modell kennt keine Postlaufzeit.
-* Die Wirkungen der Volksabstimmung (§ 17) und die Entscheidung über Gesamtänderungen der Landesverfassung (§ 6 Z 1, Art 23 L-VG).
+* Die Entscheidung über Gesamtänderungen der Landesverfassung (§ 6 Z 1, Art 23 L-VG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
