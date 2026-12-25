@@ -1,0 +1,362 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Heeresgebühren: ärztliche Behandlung, Bestattung und Ersatzansprüche (§§ 18 bis 21, § 61 Abs 5 HGG 2001)
+
+Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Heeresgebührengesetz 2001 (HGG 2001), BGBl. I Nr. 31/2001,
+Gesetzesnummer `20001214`: § 18 (`NOR40218285`), § 19 (`NOR40214953`), § 20 (`NOR40017188`), § 21 (`NOR40218286`), § 61
+(`NOR40262487`). Zum Vergleich gelesen: die Fassung mit Stichtag 1. Jänner 2010 der §§ 18, 19 und 21.
+
+## Geltungsbeginn
+
+Jede Funktion bekommt einen Stichtag und sagt `none` für Tage vor dem abgebildeten Wortlaut. §§ 18 Abs 1 bis 5, 19 Abs 1 bis
+4 und 21 haben in der Fassung zum 1. 1. 2010 denselben Regelungsinhalt (geändert sind Bezeichnungen: des Ministers und der
+Versicherungsanstalt); frühere Tage sind nicht gelesen. § 19 Abs 5 wurde zuletzt mit 1. 1. 2014 geändert (§ 60 Abs 2p).
+§ 20 gilt in dieser Fassung seit 1. 4. 2001.
+
+Zitate:
+* **§ 18 Abs 4 (letzter Satz):** „Ein während eines Wehrdienstes durch einen Militärarzt festgestellter Anspruch auf
+  Zahnersatz kann bis spätestens sechs Monate nach der Entlassung aus diesem Wehrdienst geltend gemacht werden.“
+* **§ 18 Abs 5 (letzter Satz):** „Für die Entbindung ist die Anstaltspflege in einer Krankenanstalt für höchstens zehn Tage
+  zu gewähren.“
+* **§ 19 Abs 2 (Satz 4):** „Sie darf nicht verweigert werden für die Behandlung solcher Erkrankungen oder Verletzungen, durch
+  die eine schwere Gesundheitsschädigung mit bleibenden Dauerfolgen entstehen könnte, oder für die Fortsetzung einer vor
+  Antritt des Wehrdienstes begonnenen Behandlung.“
+* **§ 19 Abs 4 (Satz 1 und 2):** „Die Kosten, die Anspruchsberechtigten durch eine ärztliche Behandlung im Falle des Abs. 2
+  Z 1 erwachsen, sind von ihnen selbst zu tragen.“ „Im Falle des Abs. 2 Z 2 sind diese Kosten den Anspruchsberechtigten vom
+  Bund bis zur Höhe der für die Versicherungsanstalt öffentlich Bediensteter, Eisenbahnen und Bergbau geltenden Kostensätze
+  zu ersetzen.“
+* **§ 19 Abs 5 (Satz 1):** „Auf Personen im Ausbildungsdienst sind ab dem 13. Monat dieser Wehrdienstleistung § 18 Abs. 1
+  bis 5 über die ärztliche Behandlung der Anspruchsberechtigten sowie Abs. 1 bis 4 über Sonderfälle dieser ärztlichen
+  Behandlung nicht anzuwenden.“
+* **§ 20 (Satz 2 und 3):** „Ist der Todesort im Ausland gelegen und hat der Anspruchsberechtigte sich nicht aus dienstlichen
+  Gründen im Ausland befunden, so gebühren die Überführungskosten erst ab der Staatsgrenze. Ist der Bestattungsort im Ausland
+  gelegen, so gebühren, sofern der Verstorbene nicht am Ort seines früheren Hauptwohnsitzes bestattet wird, die
+  Überführungskosten nur bis zur Staatsgrenze.“
+* **§ 21 Abs 2 (Satz 1, Auszug):** „innerhalb von drei Jahren ab Eintritt des Ereignisses Rückersatz begehren.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+* Keine: Die Abfrage der Rechtssätze von OGH und VwGH zu ‚HGG 2001 §18, §19, §20, §21‘ am 25. 12. 2026 ergab keinen Treffer
+  (Entscheidungstexte nicht durchsucht).
+
+**Annahmen.** Die Person ist anspruchsberechtigt (§ 1 Abs 1) und die Zeit in die Dienstzeit einzurechnen (§ 2 Abs 1, Abs 2
+Z 2 bei Desertion); das prüfen die Funktionen nicht.
+
+## Lesarten
+
+1. Sechs Monate (§ 18 Abs 4) und drei Jahre (§ 21 Abs 2) enden rechnerisch am gleich bezeichneten Tag (fehlt er, am
+   Monatsletzten); ob ein Ende an einem freien Tag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG, Art 5 EuFrÜb oder gar
+   nicht), ist nicht entschieden: Dazwischen ist die Antwort `offen`.
+2. § 19 Abs 5: Der 13. Monat beginnt zwölf Monate nach Beginn des Ausbildungsdienstes.
+3. § 19 Abs 4: Liegt eine Behandlung in der dienstfreien Zeit und mit schriftlicher Zustimmung, sagt der Text nicht, ob Z 1
+   oder Z 2 die Kosten regelt (`none`); „jedenfalls mit schriftlicher Zustimmung“ spricht für Z 2, ist aber nicht entschieden.
+4. § 19 Abs 3 Z 2: Der Bund trägt den vereinbarten Kostensatz; gibt es keinen, die tatsächlichen Kosten.
+
+## Befunde
+
+* Behandlungen außerhalb der Heeresanstalten in der dienstfreien Zeit sind selbst zu zahlen; mit Zustimmung ersetzt der Bund
+  höchstens den Kostensatz (`zustimmung_hoechstens`).
+* Die Verweigerung der Zustimmung ist bei drohender schwerer Dauerschädigung und bei Fortsetzung einer vor dem Wehrdienst
+  begonnenen Behandlung ausgeschlossen (`fortsetzung_nie_verweigern`).
+
+## Nicht modelliert
+
+* @nicht-modelliert 20001214/p18/abs6: Wer heereseigene Sanitätseinrichtungen mitbenützen darf; Zutritt ohne Anspruch auf
+  Geld oder Frist.
+* @nicht-modelliert 20001214/p19/abs5/satz2: Pflicht, sich auf Anordnung zur Dienstfähigkeit untersuchen zu lassen.
+* @nicht-modelliert 20001214/p21/abs3: Berechnung des Aufwands nach Durchschnittskosten, die eine Verordnung festsetzt.
+* § 19a (besondere Hilfeleistungen nach §§ 23a bis 23c und 23f GehG): Das GehG ist dafür nicht modelliert.
+* @nicht-modelliert 20001214/p21/abs2/satz2: sinngemäße Anwendung der Bestimmungen des Amtshaftungsgesetzes über den Rückersatz.
+* § 21 Abs 1: die Schadenersatzansprüche gegen Dritte selbst.
+* Die Kostensätze, Gebühren der allgemeinen Klasse und tatsächlichen Kosten sind Eingaben.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 18 bis 21 und 61 Abs 5 HGG 2001 | `ausbildungsdienst_ab_dem_13_monat`, `zustimmung_hoechstens`, `fortsetzung_nie_verweigern`
+
+namespace AustrianLawLean.HGG.Gesundheit
+
+open Grundlagen Grundlagen.Datum Grundlagen.Wertung Grundlagen.Fristende
+open Grundlagen.Wertung.Wertung (ja nein offen)
+
+def seit2001 : Datum := ⟨2001, 4, 1⟩
+def seit2010 : Datum := ⟨2010, 1, 1⟩
+def seit2014 : Datum := ⟨2014, 1, 1⟩
+
+/-- `some w`, wenn der Stichtag ab dem Beginn liegt, sonst `none`. -/
+def ab (beginn stichtag : Datum) {α : Type} (w : α) : Option α := if le beginn stichtag then some w else none
+
+/-- Ob am Tag `tag` eine Frist mit rechnerischem Ende `rechnerisch` noch gewahrt ist (Lesart 1): `ja` bis zum rechnerischen
+    Ende, `nein` nach dem spätesten verschobenen Ende, dazwischen `offen`. -/
+def rechtzeitig (rechnerisch tag : Datum) : Wertung :=
+  (Ende.aus rechnerisch.toTag (endeAvgOderArt5 rechnerisch).spaet).rechtzeitig tag.toTag
+
+/-! ## § 18: ärztliche Behandlung -/
+
+/-- § 19 Abs 5: Beginn des 13. Monats des Ausbildungsdienstes (Lesart 2). -/
+def dreizehnterMonat (beginnAusbildungsdienst : Datum) : Datum := plusMonate beginnAusbildungsdienst 12
+
+/-- § 19 Abs 5 (Satz 1): Sind § 18 Abs 1 bis 5 und § 19 Abs 1 bis 4 am `stichtag` nicht anzuwenden? `ad` ist der Beginn des
+    Ausbildungsdienstes, `none` für jeden anderen Wehrdienst. -/
+def ausgeschlossen (stichtag : Datum) : Option Datum → Bool
+  | none => false
+  | some b => le (dreizehnterMonat b) stichtag
+
+/-- Der Wortlaut ab `seit2010`, für die Ausbildungsdienst-Sperre ab `seit2014`; `none` vorher und wenn die Bestimmung nach § 19
+    Abs 5 nicht anzuwenden ist. -/
+def anwendbar (stichtag : Datum) (ad : Option Datum) {α : Type} (w : α) : Option α :=
+  if ausgeschlossen stichtag ad then none
+  else ab (match ad with | some _ => seit2014 | none => seit2010) stichtag w
+
+theorem ausgeschlossen_nie_etwas (s b : Datum) (h : le (plusMonate b 12) s = true) {α : Type} (w : α) :
+    anwendbar s (some b) w = none := by
+  simp [anwendbar, ausgeschlossen, dreizehnterMonat, h]
+
+/-- § 18 Abs 1 bis 3 und § 19 Abs 5 (Satz 1): Gebührt am `stichtag` unentgeltliche ärztliche Behandlung? Anspruchsberechtigten
+    ja; im Ausbildungsdienst ab dem 13. Monat nicht. `ausbildungsdienstSeit` ist der Beginn dieses Dienstes, `none` für andere
+    Wehrdienste.
+    @key 20001214/p18/abs1/satz1
+    @key 20001214/p19/abs5/satz1 -/
+def freieBehandlung (stichtag : Datum) (ausbildungsdienstSeit : Option Datum) : Option Bool :=
+  ab (match ausbildungsdienstSeit with | some _ => seit2014 | none => seit2010) stichtag (match ausbildungsdienstSeit with
+    | none => true
+    | some b => lt stichtag (dreizehnterMonat b))
+
+/-- § 18 Abs 1 (Satz 2) und § 19 Abs 1: Die Behandlung obliegt den Militärärzten; geht es nicht, nicht rechtzeitig oder nicht
+    in vollem Umfang, ist sie durch einen anderen Arzt oder in einer öffentlichen, wenn auch dies nicht geht, in einer privaten
+    Krankenanstalt durchzuführen.
+    @key 20001214/p18/abs1/satz2
+    @key 20001214/p19/abs1 -/
+inductive Behandlungsort where
+  | heereseigen
+  | andererArzt
+  | oeffentlicheAnstalt
+  | privateAnstalt
+  deriving DecidableEq, Repr
+
+def zulaessig (stichtag : Datum) (ad : Option Datum) (militaerischMoeglich oeffentlichMoeglich : Bool) :
+    Behandlungsort → Option Bool :=
+  fun o => anwendbar stichtag ad (match o with
+    | .heereseigen => militaerischMoeglich
+    | .andererArzt => !militaerischMoeglich
+    | .oeffentlicheAnstalt => !militaerischMoeglich
+    | .privateAnstalt => !militaerischMoeglich && !oeffentlichMoeglich)
+
+/-- § 19 Abs 1 (Schlussteil, Satz 2): Sobald der Gesundheitszustand die Maßnahmen für den Wechsel zulässt, sind die
+    Anspruchsberechtigten wieder den Militärärzten zuzuführen.
+    @key 20001214/p19/abs1/s1/satz2 -/
+def zurueckzufuehren (stichtag : Datum) (ad : Option Datum) (zustandLaesstWechselZu : Wertung) : Option Wertung :=
+  anwendbar stichtag ad zustandLaesstWechselZu
+
+example : zurueckzufuehren ⟨2026, 7, 1⟩ none ja = some ja := by decide
+
+/-- § 18 Abs 4 (Satz 1): Zahnersatz und Kieferregulierungen nur, soweit zur Verhütung schwerer Gesundheitsschädigungen oder
+    zur Beseitigung berufsstörender Verunstaltungen notwendig.
+    @key 20001214/p18/abs4/satz1
+    @key 20001214/p18/abs4/satz2 -/
+def zahnersatzGebuehrt (stichtag : Datum) (ad : Option Datum) (verhuetetSchwereSchaeden beseitigtVerunstaltung : Wertung) :
+    Option Wertung :=
+  anwendbar stichtag ad (verhuetetSchwereSchaeden.oder beseitigtVerunstaltung)
+
+/-- § 18 Abs 4 (letzter Satz): Kann ein während des Wehrdienstes von einem Militärarzt festgestellter Anspruch auf
+    Zahnersatz am Tag `geltend` noch erhoben werden? Sechs Monate nach der Entlassung (Lesart 1). `none` ohne Feststellung
+    (der Satz sagt dazu nichts) und vor dem 1. 1. 2010. Liegt die Entlassung aus dem Ausbildungsdienst im oder nach dem 13. Monat,
+    ist offen, ob der Satz noch gilt (§ 19 Abs 5).
+    @key 20001214/p18/abs4/satz3 -/
+def zahnersatzRechtzeitig (ad : Option Datum) (festgestelltWaehrendDienst : Bool) (entlassung geltend : Datum) : Option Wertung :=
+  if festgestelltWaehrendDienst && le seit2010 entlassung then
+    some (if ausgeschlossen entlassung ad then offen else rechtzeitig (plusMonate entlassung 6) geltend)
+  else none
+
+/-- § 18 Abs 5 (letzter Satz): Tage der Anstaltspflege für die Entbindung, höchstens zehn.
+    @key 20001214/p18/abs5 -/
+def entbindungstage (stichtag : Datum) (ad : Option Datum) (benoetigt : Nat) : Option Nat := anwendbar stichtag ad (min benoetigt 10)
+
+/-- § 18 Abs 2: die drei Teile der ärztlichen Behandlung.
+    @key 20001214/p18/abs2 -/
+def behandlungsarten : List String := ["Krankenbehandlung und Anstaltspflege", "Zahnbehandlung und Zahnersatz",
+  "Behandlung im Falle der Mutterschaft"]
+
+/-- § 18 Abs 3 (letzter Satz): Erfordert es die Art der Erkrankung oder Verletzung, tritt an die Stelle der Krankenbehandlung
+    die Anstaltspflege in einer heereseigenen Sanitätseinrichtung.
+    @key 20001214/p18/abs3 -/
+def anstaltspflege (stichtag : Datum) (ad : Option Datum) (artErfordertEs : Wertung) : Option Wertung :=
+  anwendbar stichtag ad artErfordertEs
+
+/-- Nach zwölf Monaten Ausbildungsdienst endet die unentgeltliche Behandlung; bis zum letzten Tag davor besteht sie. -/
+theorem ausbildungsdienst_ab_dem_13_monat (b s : Datum) (h : le seit2014 s = true) :
+    freieBehandlung s (some b) = some (lt s (plusMonate b 12)) := by
+  simp [freieBehandlung, dreizehnterMonat, ab, h]
+
+/-- Muster: Ausbildungsdienst ab 2. 3. 2026: am 1. 3. 2027 noch unentgeltliche Behandlung, am 2. 3. 2027 nicht mehr. -/
+example : freieBehandlung ⟨2027, 3, 1⟩ (some ⟨2026, 3, 2⟩) = some true ∧
+    freieBehandlung ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) = some false ∧
+    freieBehandlung ⟨2026, 3, 2⟩ none = some true ∧ freieBehandlung ⟨2009, 12, 31⟩ none = none ∧
+    freieBehandlung ⟨2013, 12, 31⟩ (some ⟨2013, 6, 1⟩) = none := by decide +kernel
+
+example : zulaessig ⟨2026, 7, 1⟩ none true true .andererArzt = some false ∧ zulaessig ⟨2026, 7, 1⟩ none false true .andererArzt = some true ∧
+    zulaessig ⟨2026, 7, 1⟩ none false true .privateAnstalt = some false ∧ zulaessig ⟨2026, 7, 1⟩ none false false .privateAnstalt = some true ∧
+    zulaessig ⟨2026, 7, 1⟩ none false true .oeffentlicheAnstalt = some true ∧ zulaessig ⟨2026, 7, 1⟩ none true true .heereseigen = some true ∧
+    zahnersatzGebuehrt ⟨2026, 7, 1⟩ none nein ja = some ja ∧ zahnersatzGebuehrt ⟨2026, 7, 1⟩ none nein nein = some nein ∧
+    entbindungstage ⟨2026, 7, 1⟩ none 7 = some 7 ∧ entbindungstage ⟨2026, 7, 1⟩ none 14 = some 10 ∧
+    anstaltspflege ⟨2026, 7, 1⟩ none offen = some offen ∧ behandlungsarten.length = 3 := by decide
+
+/-- Entlassung am 30. 11. 2026: sechs Monate später ist Sonntag, der 30. 5. 2027. Bis dahin `ja`, am Montag `offen`,
+    am Dienstag `nein`. -/
+theorem zahnersatz_wochenende :
+    zahnersatzRechtzeitig none true ⟨2026, 11, 30⟩ ⟨2027, 5, 30⟩ = some ja ∧
+    zahnersatzRechtzeitig none true ⟨2026, 11, 30⟩ ⟨2027, 5, 31⟩ = some offen ∧
+    zahnersatzRechtzeitig none true ⟨2026, 11, 30⟩ ⟨2027, 6, 1⟩ = some nein ∧
+    zahnersatzRechtzeitig none false ⟨2026, 11, 30⟩ ⟨2027, 5, 30⟩ = none := by decide +kernel
+
+/-! ## § 19: Sonderfälle und Kosten -/
+
+/-- § 19 Abs 2 (Satz 3 und 4): Darf die schriftliche Zustimmung zur Behandlung außerhalb der Heeresanstalten verweigert
+    werden? Nicht, wenn eine schwere Gesundheitsschädigung mit bleibenden Dauerfolgen entstehen könnte oder eine vor dem
+    Wehrdienst begonnene Behandlung fortgesetzt wird; sonst nach Maßgabe militärischer und medizinischer Erfordernisse
+    (`offen`).
+    @key 20001214/p19/abs2/s1/satz2
+    @key 20001214/p19/abs2/s1/satz3 -/
+def verweigerungZulaessig (stichtag : Datum) (ad : Option Datum) (schwereDauerfolgenMoeglich : Wertung)
+    (fortsetzungVorWehrdienst : Bool) : Option Wertung :=
+  anwendbar stichtag ad (if fortsetzungVorWehrdienst then nein else match schwereDauerfolgenMoeglich with
+    | .ja => nein
+    | .nein | .offen => offen)
+
+/-- § 19 Abs 2 (Satz 1 und 2): Darf außerhalb heereseigener Einrichtungen behandelt werden, und ist zu melden? Nur in der
+    dienstfreien Zeit oder mit schriftlicher Zustimmung.
+    @key 20001214/p19/abs2/satz1
+    @key 20001214/p19/abs2/z1
+    @key 20001214/p19/abs2/z2
+    @key 20001214/p19/abs2/s1/satz1 -/
+def extern (stichtag : Datum) (ad : Option Datum) (dienstfrei zustimmung : Bool) : Option Bool :=
+  anwendbar stichtag ad (dienstfrei || zustimmung)
+
+/-- § 19 Abs 3: Was der Bund in den Fällen des Abs 1 trägt (Cent): in einer öffentlichen Anstalt die Gebühr der allgemeinen
+    Klasse (`allgemeineGebuehr`); sonst den mit der Versicherungsanstalt vereinbarten Kostensatz, ohne Vereinbarung die
+    tatsächlichen Kosten.
+    @key 20001214/p19/abs3/satz1
+    @key 20001214/p19/abs3/z1
+    @key 20001214/p19/abs3/z2 -/
+def bundTraegtAbs1 (stichtag : Datum) (ad : Option Datum) (oeffentlicheAnstaltspflege : Bool) (allgemeineGebuehr : Nat) (kostensatz : Option Nat)
+    (tatsaechlich : Nat) : Option Nat :=
+  anwendbar stichtag ad (if oeffentlicheAnstaltspflege then allgemeineGebuehr else kostensatz.getD tatsaechlich)
+
+/-- § 19 Abs 4: Was der Bund bei Behandlung nach Abs 2 ersetzt (Cent): in der dienstfreien Zeit nichts, mit Zustimmung bis
+    zum Kostensatz, ohne Kostensatz die tatsächlichen Kosten. Beides zugleich: `none` (Lesart 3); weder noch: `none`, dann
+    ist Abs 2 nicht anwendbar.
+    @key 20001214/p19/abs4/satz1
+    @key 20001214/p19/abs4/satz2
+    @key 20001214/p19/abs4/satz3 -/
+def bundErsetztAbs2 (stichtag : Datum) (ad : Option Datum) (dienstfrei zustimmung : Bool) (kostensatz : Option Nat)
+    (tatsaechlich : Nat) : Option Nat :=
+  if (anwendbar stichtag ad ()).isSome then
+    match dienstfrei, zustimmung with
+    | true, false => some 0
+    | false, true => some (match kostensatz with | some s => min tatsaechlich s | none => tatsaechlich)
+    | _, _ => none
+  else none
+
+/-- Mit Zustimmung ersetzt der Bund höchstens die tatsächlichen Kosten und, wenn es einen gibt, höchstens den Kostensatz. -/
+theorem zustimmung_hoechstens (s : Datum) (k : Option Nat) (t n : Nat) (h : bundErsetztAbs2 s none false true k t = some n) :
+    n ≤ t ∧ ∀ x, k = some x → n ≤ x := by
+  unfold bundErsetztAbs2 at h
+  split at h
+  · cases k <;> simp at h <;> subst h <;> simp <;> omega
+  · cases h
+
+theorem fortsetzung_nie_verweigern (s : Datum) (h : le seit2010 s = true) (w : Wertung) :
+    verweigerungZulaessig s none w true = some nein ∧ verweigerungZulaessig s none ja false = some nein := by
+  simp [verweigerungZulaessig, anwendbar, ausgeschlossen, ab, h]
+
+example : extern ⟨2026, 7, 1⟩ none false false = some false ∧ extern ⟨2026, 7, 1⟩ none true false = some true ∧
+    extern ⟨2026, 7, 1⟩ none false true = some true ∧ verweigerungZulaessig ⟨2026, 7, 1⟩ none nein false = some offen ∧
+    bundTraegtAbs1 ⟨2026, 7, 1⟩ none true 40000 (some 30000) 50000 = some 40000 ∧
+    bundTraegtAbs1 ⟨2026, 7, 1⟩ none false 40000 (some 30000) 50000 = some 30000 ∧
+    bundTraegtAbs1 ⟨2026, 7, 1⟩ none false 40000 none 50000 = some 50000 ∧
+    bundErsetztAbs2 ⟨2026, 7, 1⟩ none true false (some 3000) 5000 = some 0 ∧
+    bundErsetztAbs2 ⟨2026, 7, 1⟩ none false true (some 3000) 5000 = some 3000 ∧
+    bundErsetztAbs2 ⟨2026, 7, 1⟩ none false true none 5000 = some 5000 ∧
+    bundErsetztAbs2 ⟨2026, 7, 1⟩ none true true (some 3000) 5000 = none ∧
+    bundErsetztAbs2 ⟨2026, 7, 1⟩ none false false (some 3000) 5000 = none := by decide
+
+/-- Muster: Ausbildungsdienst ab 2. 3. 2026: ab dem 2. 3. 2027 ist keine der Regeln über die Behandlung mehr anzuwenden. -/
+example : extern ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) true false = none ∧ extern ⟨2027, 3, 1⟩ (some ⟨2026, 3, 2⟩) true false = some true ∧
+    bundTraegtAbs1 ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) false 0 none 100 = none ∧
+    entbindungstage ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) 5 = none ∧
+    zahnersatzRechtzeitig (some ⟨2026, 3, 2⟩) true ⟨2027, 3, 2⟩ ⟨2027, 4, 1⟩ = some offen := by decide +kernel
+
+/-! ## § 61 Abs 5: Dentisten -/
+
+/-- § 61 Abs 5: Darf ein Dentist behandeln? Bei einer Behandlung nach § 18 Abs 4 nur, wenn er beim Bundesheer auf Grund eines
+    Vertrages oder einer Einberufung tätig ist; in den Fällen des § 19 Abs 1 und 2 dürfen auch andere Dentisten.
+    @key 20001214/p61/abs5/satz1
+    @key 20001214/p61/abs5/satz2 -/
+def dentist (stichtag : Datum) (ad : Option Datum) (fallP19 beimBundesheer : Bool) : Option Bool :=
+  anwendbar stichtag ad (fallP19 || beimBundesheer)
+
+example : dentist ⟨2026, 7, 1⟩ none false false = some false ∧ dentist ⟨2026, 7, 1⟩ none false true = some true ∧
+    dentist ⟨2026, 7, 1⟩ none true false = some true := by decide
+
+/-! ## § 20: Bestattung und Überführung -/
+
+/-- Umfang der vom Bund zu tragenden Überführungskosten: `abGrenze` — erst ab der Staatsgrenze; `bisGrenze` — nur bis zur
+    Staatsgrenze. -/
+structure Ueberfuehrung where
+  abGrenze : Bool
+  bisGrenze : Bool
+  deriving DecidableEq, Repr
+
+/-- § 20: Bestattungs- und Überführungskosten trägt der Bund; die Überführung mit den Grenzen der Sätze 2 und 3.
+    @key 20001214/p20/t1/satz1
+    @key 20001214/p20/t1/satz2
+    @key 20001214/p20/t1/satz3 -/
+def ueberfuehrung (stichtag : Datum) (todImAusland ausDienstlichenGruenden bestattungImAusland amFrueherenHauptwohnsitz : Bool) :
+    Option Ueberfuehrung :=
+  ab seit2001 stichtag ⟨todImAusland && !ausDienstlichenGruenden, bestattungImAusland && !amFrueherenHauptwohnsitz⟩
+
+/-- Wer aus dienstlichen Gründen im Ausland stirbt und im Inland oder am früheren Hauptwohnsitz bestattet wird, dessen
+    Überführung trägt der Bund ganz. -/
+theorem ueberfuehrung_ganz (s : Datum) (h : le seit2001 s = true) (t b : Bool) :
+    ueberfuehrung s t true b true = some ⟨false, false⟩ ∧ ueberfuehrung s false t false b = some ⟨false, false⟩ := by
+  simp [ueberfuehrung, ab, h]
+
+example : ueberfuehrung ⟨2026, 7, 1⟩ true false false true = some ⟨true, false⟩ ∧
+    ueberfuehrung ⟨2026, 7, 1⟩ false false true false = some ⟨false, true⟩ ∧
+    ueberfuehrung ⟨2001, 3, 31⟩ true false false true = none := by decide
+
+/-! ## § 21: Ersatzansprüche -/
+
+/-- § 21 Abs 1: Höhe (Cent), bis zu der ein Schadenersatzanspruch gegen einen Dritten auf den Bund übergeht: bis zur Höhe des
+    dem Bund erwachsenen Aufwands (Leistungen nach § 18 Abs 3 bis 5 oder Kosten nach §§ 19 oder 20).
+    @key 20001214/p21/abs1 -/
+def uebergegangen (stichtag : Datum) (anspruch aufwand : Nat) : Option Nat := ab seit2010 stichtag (min anspruch aufwand)
+
+theorem uebergang_grenzen (s : Datum) (a w n : Nat) (h : uebergegangen s a w = some n) : n ≤ a ∧ n ≤ w := by
+  unfold uebergegangen ab at h
+  split at h
+  · cases h; omega
+  · cases h
+
+/-- § 21 Abs 2: Kann der Bund von seinem Organ Rückersatz begehren? Nur bei vorsätzlicher oder grob fahrlässiger
+    Rechtsverletzung, binnen drei Jahren ab Eintritt des Ereignisses (Lesart 1).
+    @key 20001214/p21/abs2/satz1 -/
+def rueckersatz (vorsatzOderGrob : Wertung) (ereignis begehren : Datum) : Option Wertung :=
+  if le seit2010 ereignis then some (vorsatzOderGrob.und (rechtzeitig (plusJahre ereignis 3) begehren)) else none
+
+example : uebergegangen ⟨2026, 7, 1⟩ 800000 300000 = some 300000 ∧ uebergegangen ⟨2026, 7, 1⟩ 100000 300000 = some 100000 := by
+  decide
+
+/-- Ereignis am 1. 6. 2027, rechnerisches Ende Samstag, 1. 6. 2030: danach offen bis Montag, 3. 6., dann nein. Leichte
+    Fahrlässigkeit schließt den Rückersatz von vornherein aus. -/
+example : rueckersatz ja ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some ja ∧ rueckersatz ja ⟨2027, 6, 1⟩ ⟨2030, 6, 3⟩ = some offen ∧
+    rueckersatz ja ⟨2027, 6, 1⟩ ⟨2030, 6, 4⟩ = some nein ∧ rueckersatz nein ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some nein := by
+  decide +kernel
+
+end AustrianLawLean.HGG.Gesundheit
