@@ -50,7 +50,8 @@ Verwesungsprodukten sind, bedarf keiner Bewilligung.“
 
 **§ 23a Abs 2a** (Auszug): „Auch bei mehreren Verlangen auf Entnahme einer symbolischen Aschenmenge darf insgesamt nur eine
 kleine Teilmenge, die weniger als die Hälfte der Aschenmenge betragen muss, entnommen werden“; Voraussetzung ist, dass der
-Verstorbene keine gegenteilige Willenserklärung abgegeben hat und ein Angehöriger es verlangt.
+Verstorbene keine gegenteilige Willenserklärung abgegeben hat, ein Angehöriger es verlangt und die Entnahme „bei der
+Aufnahme der Asche in die Urne“ geschieht.
 
 ## Geltungsbeginn
 
@@ -61,7 +62,14 @@ davor sagt das Modell nichts (`none`).
 
 * § 3 Abs 1 liest die lit a bis d als Alternativen (Abs 4 nennt die Zustimmung nach lit c oder d gesondert). „Unerlässlich“,
   „erforderlich“, „keine Zweifel“ sind Wertungen und Eingaben.
-* § 3 Abs 2 sagt „zwingend geboten“; diese Wertung ist eine eigene Eingabe neben der Unerlässlichkeit der lit b.
+* § 3 Abs 2 sagt „zwingend geboten“; diese Wertung ist eine eigene Eingabe neben der Unerlässlichkeit der lit b. Der zwingende
+  Grund deckt nach dem Wortlaut die Veränderung der Lage; ob auch die Verbringung vom Sterbe- oder Fundort, sagt Abs 2 nicht
+  eindeutig (`offen`).
+* § 15 Abs 2: Gibt es eine Halle und sind Hausaufbahrungen nicht ortsüblich, liest das Modell, dass keine Bewilligung in
+  Betracht kommt, weil Satz 3 sonst leer liefe. Gegenlesart: Satz 3 nennt nur einen Fall, in dem bewilligt werden darf, und
+  schließt andere nicht aus.
+* § 6 Abs 1: Die Stunden sind angefangene Stunden (24 Stunden und eine Minute zählen als 25); für die 36 Stunden des § 14 Abs 1
+  sind es volle Stunden.
 * § 6 Abs 1: Die Stundenzahl ist die Zeit seit Erhalt der Anzeige; „ehestmöglich“ wird nicht gerechnet.
 * § 14 Abs 6: „frühestens nach zwei Tagen“ als ganze Tage seit der Fehlgeburt (Wortlaut nennt den Beginn nicht).
 * § 10 Abs 3: Die berufenen Angehörigen (§ 14 Abs 3) sind die Eingabe: die Zustimmungen aller Berufenen gleichen Grades.
@@ -70,11 +78,12 @@ davor sagt das Modell nichts (`none`).
 ## Rechtsprechung
 
 * **VwGH 7. 5. 2020, Ra 2018/04/0146** (ECLI:AT:VWGH:2020:RA2018040146.L06): »Das Kärntner Bestattungsgesetz - K-BStG enthält
-  keine Bestimmungen über die Lagerung von Leichen.« Die Lagerung in einem Kühlcontainer ist dem Bestattungsunternehmen danach
-  nicht verboten; die Funktionen hier regeln sie nicht.
+  keine Bestimmungen über die Lagerung von Leichen.« Die Lagerung in einem Kühlcontainer ist dem Geschäftsführer eines
+  Bestattungsunternehmens danach »insofern gesetzlich nicht verboten«; die Funktionen hier regeln sie nicht.
 
 Abfragen am 25. Dezember 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach ‚Kärntner Bestattungsgesetz‘ (nur Rechtssätze bzw.
-die dort gezeigten Volltexte); sonst zu diesen Bestimmungen keine Entscheidung.
+die dort gezeigten Volltexte) sowie bei Vwgh nach der Norm ‚BestattungsG Krnt 1971‘; VwGH 5. 9. 2022, Ra 2022/04/0104,
+betrifft nur die aufschiebende Wirkung in einer Gewerbesache. Sonst zu diesen Bestimmungen keine Entscheidung.
 
 ## Befunde
 
@@ -134,13 +143,15 @@ def pflichtige (stichtag : Datum) (anstalt : Bool) (vorhanden : Anzeigender → 
 
 /-! ## § 3: Veränderungsverbot -/
 
-/-- § 3 Abs 1 und 2: Darf die Leiche vor der Totenbeschau verändert oder verbracht werden? `wiederbelebung`: lit a; `unerlaesslich`:
+/-- § 3 Abs 1 und 2: Darf die Leiche vor der Totenbeschau verändert (`verbringung = false`) oder verbracht (`true`) werden?
+`wiederbelebung`: lit a; `unerlaesslich`:
 lit b; `beschauerZustimmt`: lit c (Tod festgestellt, kein Zweifel, ausdrückliche Zustimmung); `arztZustimmt`: lit d (Tod
 festgestellt, kein Zweifel, ausdrückliche Zustimmung; die Unerlässlichkeit ist `unerlaesslich`); `zwingend`: Abs 2. -/
-def veraenderungZulaessig (stichtag : Datum) (verdacht : Bool) (wiederbelebung unerlaesslich beschauerZustimmt arztZustimmt
-    zwingend : Wertung) : Option Wertung :=
+def veraenderungZulaessig (stichtag : Datum) (verdacht verbringung : Bool) (wiederbelebung unerlaesslich beschauerZustimmt
+    arztZustimmt zwingend : Wertung) : Option Wertung :=
   ab inKraft2019 stichtag <|
-    if verdacht then Wertung.oder wiederbelebung zwingend
+    if verdacht then
+      Wertung.oder wiederbelebung (if verbringung then Wertung.und zwingend .offen else zwingend)
     else Wertung.oder wiederbelebung (Wertung.oder unerlaesslich
       (Wertung.oder beschauerZustimmt (Wertung.und arztZustimmt unerlaesslich)))
 
@@ -151,12 +162,12 @@ def zustimmungFuerGemeindewechsel (stichtag : Datum) (ausserhalbGemeinde fallDes
 
 /-! ## § 6 Abs 1 und § 8 Abs 4 -/
 
-/-- § 6 Abs 1 Satz 3: Totenbeschau binnen 24 Stunden nach Erhalt der Anzeige. -/
+/-- § 6 Abs 1 Satz 3: Totenbeschau binnen 24 Stunden nach Erhalt der Anzeige. `stunden`: angefangene Stunden. -/
 def totenbeschauFristgerecht (stichtag : Datum) (stunden : Nat) : Option Bool :=
   ab inKraft2019 stichtag (decide (stunden ≤ 24))
 
 /-- § 8 Abs 4 und § 14 Abs 1: Die Bestattung darf erfolgen, wenn Eintritt und Ursache des Todes beurkundet und 36 Stunden um
-sind (`KtnBStG.Fristen.fruehestensZulaessig`). Sanitäre Interessen (§ 14 Abs 1 Satz 4) sind nicht gerechnet. -/
+sind (`KtnBStG.Fristen.fruehestensZulaessig`). Sanitäre Interessen (§ 14 Abs 1 Satz 4) sind nicht gerechnet. `stundenSeitTod`: volle Stunden. -/
 def bestattungNichtZuFrueh (stichtag : Datum) (beurkundet : Bool) (stundenSeitTod : Nat) : Option Bool :=
   ab inKraft14 stichtag (beurkundet && AustrianLawLean.KtnBStG.Fristen.fruehestensZulaessig stundenSeitTod)
 
@@ -235,39 +246,43 @@ def transportPflicht (stichtag : Datum) (aschenOderGebeine : Bool) (ziel : Ziel)
       | .nachKaernten false => .nichtGeregelt
       | .anatomie => .keineBewilligung
 
-/-- § 16 Abs 2: Bei mehr als 12 Stunden muss der Sarg doppelt abgedichtet sein. `stunden` ist die Transportdauer. -/
-def sargGenuegt (stichtag : Datum) (stunden : Nat) (doppeltAbgedichtet : Bool) : Option Bool :=
+/-- § 16 Abs 2: Bei mehr als 12 Stunden muss der Sarg doppelt abgedichtet sein. `stunden` ist die Transportdauer. Die Eignung
+des Sargs nach Abs 1 prüft die Funktion nicht. -/
+def doppelabdichtungGenuegt (stichtag : Datum) (stunden : Nat) (doppeltAbgedichtet : Bool) : Option Bool :=
   ab inKraft2019 stichtag (decide (stunden ≤ 12) || doppeltAbgedichtet)
 
 /-! ## § 23a Abs 2a: symbolische Aschenmenge -/
 
 /-- § 23a Abs 2a: Darf die Menge `entnommen` (in derselben Einheit wie `gesamt`) entnommen werden? `gegenteiligerWille`:
-der Verstorbene hat sich dagegen erklärt; `verlangt`: ein Angehöriger verlangt es; `klein`: Wertung „kleine“ Teilmenge. -/
-def entnahmeZulaessig (stichtag : Datum) (gegenteiligerWille verlangt : Bool) (klein : Wertung) (entnommen gesamt : Nat) :
-    Option Wertung :=
+der Verstorbene hat sich dagegen erklärt; `verlangt`: ein Angehöriger verlangt es; `beiAufnahme`: die Entnahme geschieht bei der
+Aufnahme der Asche in die Urne; `klein`: Wertung ‚kleine‘ Teilmenge. -/
+def entnahmeZulaessig (stichtag : Datum) (gegenteiligerWille verlangt beiAufnahme : Bool) (klein : Wertung)
+    (entnommen gesamt : Nat) : Option Wertung :=
   ab inKraft2019 stichtag
-    (Wertung.und (Wertung.ofBool (!gegenteiligerWille && verlangt && decide (2 * entnommen < gesamt))) klein)
+    (Wertung.und (Wertung.ofBool (!gegenteiligerWille && verlangt && beiAufnahme && decide (2 * entnommen < gesamt))) klein)
 
 /-! ## Sätze und Beispiele -/
 
 /-- § 3 Abs 2: Bei Verdacht fremden Verschuldens kommt es nur noch auf Wiederbelebung und zwingende Gründe an; Zustimmungen
 helfen nicht. -/
-theorem verdacht_nur_notfall (d : Datum) (w u b a z : Wertung) :
-    veraenderungZulaessig d true w u b a z = veraenderungZulaessig d true w .nein .nein .nein z := by
+theorem verdacht_nur_notfall (d : Datum) (v : Bool) (w u b a z : Wertung) :
+    veraenderungZulaessig d true v w u b a z = veraenderungZulaessig d true v w .nein .nein .nein z := by
   rfl
 
 /-- § 3 Abs 1: lit d ist, was das Ob angeht, in lit b enthalten (Befund). -/
-theorem litD_in_litB (d : Datum) (w u b a z : Wertung) :
-    veraenderungZulaessig d false w u b a z = veraenderungZulaessig d false w u b .nein z := by
+theorem litD_in_litB (d : Datum) (v : Bool) (w u b a z : Wertung) :
+    veraenderungZulaessig d false v w u b a z = veraenderungZulaessig d false v w u b .nein z := by
   cases w <;> cases u <;> cases b <;> cases a <;> rfl
 
 /-- Verdacht: auch die Zustimmung des Totenbeschauers genügt nicht; ohne Verdacht genügt sie. -/
-example : veraenderungZulaessig ⟨2026, 3, 1⟩ true .nein .ja .ja .ja .nein = some .nein ∧
-    veraenderungZulaessig ⟨2026, 3, 1⟩ true .nein .ja .ja .ja .ja = some .ja ∧
-    veraenderungZulaessig ⟨2026, 3, 1⟩ false .nein .nein .ja .nein .nein = some .ja ∧
-    veraenderungZulaessig ⟨2026, 3, 1⟩ false .nein .nein .nein .ja .nein = some .nein ∧
-    veraenderungZulaessig ⟨2026, 3, 1⟩ false .nein .offen .nein .nein .nein = some .offen ∧
-    veraenderungZulaessig ⟨2019, 7, 1⟩ false .ja .ja .ja .ja .ja = none := by decide
+example : veraenderungZulaessig ⟨2026, 3, 1⟩ true false .nein .ja .ja .ja .nein = some .nein ∧
+    veraenderungZulaessig ⟨2026, 3, 1⟩ true false .nein .ja .ja .ja .ja = some .ja ∧
+    veraenderungZulaessig ⟨2026, 3, 1⟩ true true .nein .ja .ja .ja .ja = some .offen ∧
+    veraenderungZulaessig ⟨2026, 3, 1⟩ true true .ja .nein .nein .nein .nein = some .ja ∧
+    veraenderungZulaessig ⟨2026, 3, 1⟩ false true .nein .nein .ja .nein .nein = some .ja ∧
+    veraenderungZulaessig ⟨2026, 3, 1⟩ false true .nein .nein .nein .ja .nein = some .nein ∧
+    veraenderungZulaessig ⟨2026, 3, 1⟩ false false .nein .offen .nein .nein .nein = some .offen ∧
+    veraenderungZulaessig ⟨2019, 7, 1⟩ false true .ja .ja .ja .ja .ja = none := by decide
 
 /-- § 2: In der Anstalt die Leitung, sonst die erste vorhandene Gruppe. -/
 example : pflichtige ⟨2026, 3, 1⟩ true (fun _ => true) = some .leitung ∧
@@ -312,14 +327,15 @@ example : transportPflicht ⟨2026, 3, 1⟩ false .ausKaernten = some .bewilligu
     transportPflicht ⟨2026, 3, 1⟩ false (.nachKaernten false) = some .nichtGeregelt ∧
     transportPflicht ⟨2026, 3, 1⟩ false .anatomie = some .keineBewilligung ∧
     transportPflicht ⟨2026, 3, 1⟩ true .ausKaernten = some .keineBewilligung ∧
-    sargGenuegt ⟨2026, 3, 1⟩ 12 false = some true ∧ sargGenuegt ⟨2026, 3, 1⟩ 13 false = some false ∧
-    sargGenuegt ⟨2026, 3, 1⟩ 13 true = some true := by decide
+    doppelabdichtungGenuegt ⟨2026, 3, 1⟩ 12 false = some true ∧ doppelabdichtungGenuegt ⟨2026, 3, 1⟩ 13 false = some false ∧
+    doppelabdichtungGenuegt ⟨2026, 3, 1⟩ 13 true = some true := by decide
 
 /-- § 23a Abs 2a: weniger als die Hälfte. -/
-example : entnahmeZulaessig ⟨2026, 3, 1⟩ false true .ja 49 100 = some .ja ∧
-    entnahmeZulaessig ⟨2026, 3, 1⟩ false true .ja 50 100 = some .nein ∧
-    entnahmeZulaessig ⟨2026, 3, 1⟩ true true .ja 1 100 = some .nein ∧
-    entnahmeZulaessig ⟨2026, 3, 1⟩ false false .ja 1 100 = some .nein ∧
-    entnahmeZulaessig ⟨2026, 3, 1⟩ false true .offen 1 100 = some .offen := by decide
+example : entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 49 100 = some .ja ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 50 100 = some .nein ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ true true true .ja 1 100 = some .nein ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false false true .ja 1 100 = some .nein ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false true false .ja 1 100 = some .nein ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .offen 1 100 = some .offen := by decide
 
 end AustrianLawLean.KtnBStG.Totenbeschau

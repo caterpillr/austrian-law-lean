@@ -86,7 +86,7 @@ Keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 202
 
 * § 17 (Arten der Anlagen), § 18 (Pflicht der Gemeinden zur Bereitstellung), § 19 (Lage und Ausstattung), § 20 Abs 1 bis 5
   und 7 bis 9 (Bewilligungsverfahren, Auflagen, Nachsorge), § 21 und § 22 (Verwendung und Beisetzung in Sonderanlagen).
-* § 24 Abs 2 und 3 (Mängelbescheid), § 26 Abs 1 bis 3 und 7, § 26a Abs 1 bis 4 (Führung der Verzeichnisse), § 27
+* § 22 Abs 2 bis 4 (Antrag auf Beisetzung in Sonderanlagen), § 24 Abs 2 und 3 (Mängelbescheid), § 26 Abs 1 bis 3 und 7, § 26a Abs 1 bis 4 (Führung der Verzeichnisse), § 27
   (Entgelt), § 27a sonst (Enteignungsverfahren).
 -/
 
@@ -165,15 +165,19 @@ def dauerZulaessig (stichtag : Datum) (s : Staette) (jahre : Nat) : Option Bool 
   ab inKraft2019 stichtag (decide ((match s with | .grab => 10 | .gruft => 25) ≤ jahre))
 
 /-- § 26 Abs 5: Wurde das Erlöschen rechtzeitig (mindestens sechs Monate vorher) mitgeteilt? Geprüft wird der Tag der
-Mitteilung. -/
+Mitteilung. Lesart für Altfälle: Erlischt das Recht früher als sechs Monate nach dem 1. August 2019, sagt das Modell `offen`
+(die Vorfassung kannte die Pflicht nicht, eine Übergangsregel fehlt). -/
 def mitteilungRechtzeitig (mitteilung erloeschen : Datum) : Option Wertung :=
-  ab inKraft2019 mitteilung (mindestensMonateVor 6 mitteilung erloeschen)
+  ab inKraft2019 mitteilung
+    (if Datum.lt erloeschen (inKraft2019.plusMonate 6) then .offen else mindestensMonateVor 6 mitteilung erloeschen)
 
 /-- § 26 Abs 6: Darf der Rechtsträger die Reste am Tag `stichtag` in ein Gemeinschaftsgrab geben? `vorgesehen`: die Ordnung sieht es
-vor; `andersBeigesetzt`: die Reste wurden anderweitig beigesetzt; `hingewiesen`: die Mitteilung wies auf die Rechtsfolge hin. -/
+vor; `andersBeigesetzt`: die Reste wurden anderweitig beigesetzt; `hingewiesen`: die Mitteilung wies auf die Rechtsfolge hin. War
+das Recht schon vor dem 1. August 2019 erloschen, sagt das Modell `offen` (Lesart wie bei Abs 5). -/
 def gemeinschaftsgrabZulaessig (stichtag erloschen : Datum) (vorgesehen andersBeigesetzt hingewiesen : Bool) : Option Wertung :=
   ab inKraft2019 stichtag <|
-    Wertung.und (Wertung.ofBool (vorgesehen && !andersBeigesetzt))
+    if Datum.lt erloschen inKraft2019 then .offen
+    else Wertung.und (Wertung.ofBool (vorgesehen && !andersBeigesetzt))
       (Wertung.und (nachFristende (erloschen.plusMonate 6) stichtag) (if hingewiesen then .ja else .offen))
 
 /-! ## § 24: Aufsicht -/
@@ -194,7 +198,8 @@ def intervall : Anlage → Nat
 /-- § 24 Abs 1: Ist die Überprüfung am Tag `naechste` nach der letzten am Tag `letzte` rechtzeitig? -/
 def ueberpruefungRechtzeitig (a : Anlage) (letzte naechste : Datum) : Option Wertung :=
   ab inKraft2019 naechste <|
-    if Datum.le naechste (letzte.plusJahre (intervall a)) then .ja
+    if Datum.lt naechste letzte then .offen
+    else if Datum.le naechste (letzte.plusJahre (intervall a)) then .ja
     else if decide (letzte.jahr + intervall a < naechste.jahr) then .nein
     else .offen
 
@@ -206,9 +211,20 @@ def mindestensTageVor (n : Nat) (tag ende : Datum) : Wertung :=
   else if decide ((Fristende.Regel.avg33.ende (Fristende.argKalender .offen) (ende.toTag - n)).spaet < tag.toTag) then .nein
   else .offen
 
-/-- § 24 Abs 1a Satz 2: Die Gemeinde informiert die Bezirksverwaltungsbehörde mindestens sechs Wochen vorher. -/
-def informationRechtzeitig (information pruefung : Datum) : Option Wertung :=
-  ab inKraft2019 information (mindestensTageVor 42 information pruefung)
+/-- Ergebnis zur Information über eine geplante Überprüfung. -/
+inductive Information where
+  /-- Bei Aschen-Sonderanlagen wirkt kein Amtsarzt mit; die Informationspflicht greift nicht. -/
+  | keinePflicht
+  | rechtzeitig (w : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 1a: Die Gemeinde informiert die Bezirksverwaltungsbehörde von einer Überprüfung, an der der Amtsarzt mitwirken soll,
+mindestens sechs Wochen vorher. -/
+def informationRechtzeitig (a : Anlage) (information pruefung : Datum) : Option Information :=
+  ab inKraft2019 information
+    (match a with
+      | .ascheSonderanlage => .keinePflicht
+      | _ => .rechtzeitig (mindestensTageVor 42 information pruefung))
 
 /-- § 24 Abs 4 Satz 1: Anzeige des Wechsels der Rechtsträgerschaft. `sonderanlage`: § 17 Abs 2 lit. c. -/
 def wechselAnzeigeRechtzeitig (sonderanlage : Bool) (anzeige wechsel : Datum) : Option Wertung :=
@@ -219,7 +235,8 @@ def wechselAnzeigeRechtzeitig (sonderanlage : Bool) (anzeige wechsel : Datum) : 
 /-- Ergebnis zur Verweigerung der Bewilligung zur Auflassung oder Stilllegung. -/
 inductive Verweigerung where
   | darfNicht
-  | darf
+  /-- Die notwendige Bedingung ist erfüllt; das Gesetz sagt nicht, dass verweigert werden muss oder darf. -/
+  | moeglich
   | offen
   /-- Die Gemeinde ist Rechtsträgerin einer Anlage nach lit. a oder b: § 20 Abs 6 sagt nichts. -/
   | nichtGeregelt
@@ -233,7 +250,7 @@ def verweigern (stichtag : Datum) (sonderanlage gemeindeIstTraeger : Bool) (erfo
     if sonderanlage then .darfNicht
     else if gemeindeIstTraeger then .nichtGeregelt
     else match Wertung.und erforderlich (Wertung.nicht anderweitigDeckbar) with
-      | .ja => .darf
+      | .ja => .moeglich
       | .nein => .darfNicht
       | .offen => .offen
 
@@ -243,8 +260,8 @@ def weiterbetriebImRahmen (stichtag : Datum) (monate : Nat) : Option Bool :=
 
 /-! ## §§ 26a, 8, 27a: Aufbewahrung und Antrag -/
 
-/-- § 26a Abs 5: Darf der Rechtsträger am Tag `stichtag` Verzeichnis und Plan nach Auflassung am Tag `auflassung` vernichten?
-`uebergeben`: der Gemeinde zur Verwahrung übergeben; dann trifft den Rechtsträger die Pflicht nicht mehr. -/
+/-- § 26a Abs 5: Ist am Tag `stichtag` die Mindestzeit um, für die der Rechtsträger Verzeichnis und Plan nach der Auflassung am Tag
+`auflassung` verwahren muss? `uebergeben`: der Gemeinde zur Verwahrung übergeben; dann trifft ihn die Pflicht nicht mehr. -/
 def verwahrungEndet (stichtag auflassung : Datum) (uebergeben : Bool) : Option Wertung :=
   ab inKraft26a stichtag
     (if uebergeben then .ja else nachFristende (auflassung.plusJahre 30) stichtag)
@@ -288,11 +305,14 @@ theorem gemeinschaftsgrab_grenze_ktn :
     gemeinschaftsgrabZulaessig ⟨2026, 9, 2⟩ ⟨2026, 3, 1⟩ true false true = some .ja ∧
     gemeinschaftsgrabZulaessig ⟨2026, 9, 2⟩ ⟨2026, 3, 1⟩ false false true = some .nein ∧
     gemeinschaftsgrabZulaessig ⟨2026, 9, 2⟩ ⟨2026, 3, 1⟩ true true true = some .nein ∧
-    gemeinschaftsgrabZulaessig ⟨2026, 9, 2⟩ ⟨2026, 3, 1⟩ true false false = some .offen := by decide +kernel
+    gemeinschaftsgrabZulaessig ⟨2026, 9, 2⟩ ⟨2026, 3, 1⟩ true false false = some .offen ∧
+    gemeinschaftsgrabZulaessig ⟨2026, 9, 2⟩ ⟨2019, 1, 1⟩ true false true = some .offen := by decide +kernel
 
 /-- § 26 Abs 5: Die Mitteilung zum Erlöschen am 1. März 2027 bis zum 1. September 2026 ist rechtzeitig, am Tag danach nicht. -/
 example : mitteilungRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     mitteilungRechtzeitig ⟨2026, 9, 3⟩ ⟨2027, 3, 1⟩ = some .nein ∧
+    mitteilungRechtzeitig ⟨2026, 9, 2⟩ ⟨2027, 3, 1⟩ = some .nein ∧
+    mitteilungRechtzeitig ⟨2019, 8, 1⟩ ⟨2019, 9, 1⟩ = some .offen ∧
     mitteilungRechtzeitig ⟨2019, 7, 31⟩ ⟨2027, 3, 1⟩ = none := by decide +kernel
 
 /-- § 24 Abs 1: Friedhof letzte Prüfung am 1. März 2021; bis 1. März 2026 rechtzeitig, später im Jahr 2026 offen, 2027 nicht
@@ -301,11 +321,15 @@ example :
     ueberpruefungRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = some .ja ∧
     ueberpruefungRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = some .offen ∧
     ueberpruefungRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2021, 3, 1⟩ ⟨2027, 1, 1⟩ = some .nein ∧
-    ueberpruefungRechtzeitig .ascheSonderanlage ⟨2021, 3, 1⟩ ⟨2027, 1, 1⟩ = some .ja := by decide +kernel
+    ueberpruefungRechtzeitig .ascheSonderanlage ⟨2021, 3, 1⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+    ueberpruefungRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2020, 2, 29⟩ ⟨2025, 2, 28⟩ = some .ja ∧
+    ueberpruefungRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2020, 2, 29⟩ ⟨2025, 3, 1⟩ = some .offen ∧
+    ueberpruefungRechtzeitig .ascheSonderanlage ⟨2021, 3, 1⟩ ⟨2020, 1, 1⟩ = some .offen := by decide +kernel
 
 /-- § 24 Abs 1a und 4: die Vorlaufzeiten an ihren Grenzen. -/
-example : informationRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 14⟩ = some .ja ∧
-    informationRechtzeitig ⟨2026, 3, 4⟩ ⟨2026, 4, 14⟩ = some .nein ∧
+example : informationRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2026, 3, 3⟩ ⟨2026, 4, 14⟩ = some (.rechtzeitig .ja) ∧
+    informationRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2026, 3, 4⟩ ⟨2026, 4, 14⟩ = some (.rechtzeitig .nein) ∧
+    informationRechtzeitig .ascheSonderanlage ⟨2026, 4, 13⟩ ⟨2026, 4, 14⟩ = some .keinePflicht ∧
     wechselAnzeigeRechtzeitig false ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some .ja ∧
     wechselAnzeigeRechtzeitig false ⟨2026, 9, 1⟩ ⟨2026, 9, 2⟩ = some .nein ∧
     wechselAnzeigeRechtzeitig true ⟨2026, 8, 2⟩ ⟨2026, 9, 2⟩ = some .ja ∧
@@ -318,7 +342,7 @@ theorem sonderanlage_nie_versagen (d : Datum) (g : Bool) (e a : Wertung) (h : Da
 
 /-- Friedhof eines privaten Trägers: verweigern nur bei Erforderlichkeit ohne anderweitige Deckung; Gemeindefriedhof nicht
 geregelt. -/
-example : verweigern ⟨2026, 12, 25⟩ false false .ja .nein = some .darf ∧
+example : verweigern ⟨2026, 12, 25⟩ false false .ja .nein = some .moeglich ∧
     verweigern ⟨2026, 12, 25⟩ false false .ja .ja = some .darfNicht ∧
     verweigern ⟨2026, 12, 25⟩ false false .nein .nein = some .darfNicht ∧
     verweigern ⟨2026, 12, 25⟩ false false .offen .nein = some .offen ∧
