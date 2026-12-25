@@ -3014,7 +3014,10 @@
 | [`StiftEG/Eingangssteuer.lean`](AustrianLawLean/StiftEG/Eingangssteuer.lean) | §§ 1, 2, 3, 5 StiftEG (3,5 vH, 25 vH bei Mangel; Grundstücke frei), VwGH 2012/17/0055 | `grundstueck_keine_stiftungseingangssteuer`, `erhoeht_siebenfach`, `schulden_mindern`, `steuer_hoechstens_ein_viertel` |
 | [`StiftEG/Fassungen.lean`](AustrianLawLean/StiftEG/Fassungen.lean) | StiftEG §§ 1, 2, 5 in den Fassungen seit 1. 8. 2008 (2,5 vH, Grundstückszuschlag bis 2011, 3,5 vH ab 2026) | `erhoeht_zehnfach`, `satz_springt_2026`, `vor_august_2008_kein_stiftEG`, `grundstueck_bis_2011`, `grundstueck_ab_2012`, `satz_2026_wie_modell` |
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
+| [`StKJHG/Auskunft.lean`](AustrianLawLean/StKJHG/Auskunft.lean) | §§ 10, 12, 36 Abs 6 StKJHG | `stkjhg_volljaehrig_ohne_zumutbarkeit` |
 | [`StKJHG/JungeErwachsene.lean`](AustrianLawLean/StKJHG/JungeErwachsene.lean) | §§ 3 Z 2, 31, 44 StKJHG | `stkjhg_grenze_21`, `stmk_tirol_grosseltern_unterschied` |
+| [`StKJHG/Pflege.lean`](AustrianLawLean/StKJHG/Pflege.lean) | §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung` |
+| [`StKJHG/Strafen.lean`](AustrianLawLean/StKJHG/Strafen.lean) | § 48 StKJHG | `stkjhg_hoechststrafe`, `stkjhg_gerichtliche_straftat` |
 | [`StLSG/Strafrahmen.lean`](AustrianLawLean/StLSG/Strafrahmen.lean) | § 4 Abs 1 bis 4, § 4a Abs 3 StLSG (Steiermark) | `stmk_ess_nur_vstg`, `stmk_jugend_keine_ersatzfreiheit`, `jugend_219` |
 | [`StmkAWG/Strafen.lean`](AustrianLawLean/StmkAWG/Strafen.lean) | § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `stmk_strafe_grenze` |
 | [`StmkBauG/Querschnitt.lean`](AustrianLawLean/StmkBauG/Querschnitt.lean) | §§ 19, 20, 21 Stmk. BauG, VwGH Ra 2016/06/0149 | `pv_randfaelle`, `melden_nur_mit_abstaenden`, `gartenhaus_randfaelle` |
@@ -3366,7 +3369,11 @@
 | [`TKG/Entgelt.lean`](AustrianLawLean/TKG/Entgelt.lean) | §§ 138, 142, 143, 145 TKG 2021 (Rechnung, Einspruch, Zahlungsverzug, Sperre); Vergleich mit § 34 ElWG, OGH RS0123618 (Vorgänger, Analogie) | `tkg_eine_mahnung_elwg_zwei`, `notruf_nie_gesperrt`, `faellig_nie_ueber_bestritten`, `aufschub_endet_ohne_antrag` |
 | [`TKG/Vertrag.lean`](AustrianLawLean/TKG/Vertrag.lean) | §§ 135, 129 Abs 4 und 5 TKG 2021 (Mindestvertragsdauer, Kündigung, Änderung, Abschlagszahlung, Umzug); Vergleich mit § 24 ElWG und § 15 KSchG | `bindung_laenger_als_elwg`, `tkg_nie_spaeter_als_kschg15`, `abschlag_sinkt_nach_monat_sechs`, `abschlag_sprung_nach_monat_sechs` |
 | [`TKG/Wechsel.lean`](AustrianLawLean/TKG/Wechsel.lean) | §§ 118, 119 TKG 2021 (Anbieterwechsel, Rufnummernmitnahme) | `unterbrechung_hoechstens_ein_arbeitstag`, `antrag_binnen_monat_keine_rueckuebertragung`, `rueckuebertragung_nach_ablauf_der_antragsfrist` |
+| [`TKJHG/Auskunft.lean`](AustrianLawLean/TKJHG/Auskunft.lean) | §§ 14, 17, 35 Abs 5 TKJHG | `tkjhg_aufbewahrung_nicht_deckungsgleich` |
+| [`TKJHG/Einrichtungen.lean`](AustrianLawLean/TKJHG/Einrichtungen.lean) | §§ 12, 12a, 22, 22c TKJHG | `tkjhg_einrichtung_ohne_voraussetzung`, `tkjhg_zwei_jahre_ruhend` |
 | [`TKJHG/JungeErwachsene.lean`](AustrianLawLean/TKJHG/JungeErwachsene.lean) | §§ 2 Abs 2, 5 Abs 3, 15 Abs 2 und 3 TKJHG | `tkjhg_lebenssituation_nein`, `tirol_haerte_nein` |
+| [`TKJHG/Pflege.lean`](AustrianLawLean/TKJHG/Pflege.lean) | §§ 29, 31, 32, 36 TKJHG | `tkjhg_obsorge_keine_bewilligung`, `tkjhg_leichte_maengel_kein_widerrufsgrund` |
+| [`TKJHG/Strafen.lean`](AustrianLawLean/TKJHG/Strafen.lean) | § 48 TKJHG | `tkjhg_hoechststrafe`, `tkjhg_stkjhg_angehoerige_keine_uebertretung` |
 | [`TMSG/Anspruch.lean`](AustrianLawLean/TMSG/Anspruch.lean) | §§ 1, 2, 3 MSG Tir (Tiroler Mindestsicherung, Anspruch) | `fremd_nach_60_monaten`, `strafhaft_schlaegt_offen`, `gleichstellung_nur_vor_frist` |
 | [`TMSG/Bemessung.lean`](AustrianLawLean/TMSG/Bemessung.lean) | §§ 5a bis 5e MSG Tir und Höchstbeträge LGBl. Nr. 45/2026 (Bemessungsgrundlage, Lebensunterhalt, Wohnbedarf nach Bezirk, Zuschläge, Deckelung) | `deckelung_ab_drei`, `mindestbelassung_ab_sechs`, `wohnHoechstTirol_beispiele` |
 | [`TMSG/Ersatz.lean`](AustrianLawLean/TMSG/Ersatz.lean) | §§ 20, 22, 23, 25, 26 MSG Tir (Rückerstattung, Kostenersatz, Verjährung, Ersatz an Helfer) | `verjaehrung_grenze`, `eltern_nur_minderjaehrige`, `nachkommen_nie` |
