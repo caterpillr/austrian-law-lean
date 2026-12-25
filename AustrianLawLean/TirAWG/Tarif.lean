@@ -1,0 +1,107 @@
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.TirAWG.Strafen
+
+/-!
+# Tiroler Abfallwirtschaftsgesetz: Tarife der öffentlichen Behandlungsanlagen (§ 17)
+
+Fassung: RIS, Landesrecht Tirol, abgefragt am 25. Dezember 2026, CC BY 4.0. Tiroler Abfallwirtschaftsgesetz (`LTI`, Gesetzesnummer `20000390`).
+§ 17: `LTI40046725`, ab 1. Dezember 2021. Frühere Fassung: `LTI40025362` (ab 1. Jänner 2009).
+
+Keine Rechtsauskunft. Siehe README.
+
+## Zitate (wörtlich aus dem RIS)
+
+* **§ 17 Abs 2 Satz 3 und 4 Tiroler AWG:** „Die Genehmigung ist mit schriftlichem Bescheid zu erteilen, wenn die im Tarif festgelegten Entgelte betriebswirtschaftlich angemessen sind und in einem angemessenen Verhältnis zu den Tarifen anderer öffentlicher Behandlungsanlagen in Tirol stehen.“ „Die Genehmigung ist befristet auf höchstens zehn Jahre zu erteilen und kann unter Auflagen und Bedingungen erteilt werden.“
+* **§ 17 Abs 2 Satz 5 Tiroler AWG:** „Der Inhaber der öffentlichen Behandlungsanlage hat der Landesregierung drei, sechs und acht Jahre nach rechtskräftiger Genehmigung des Tarifs unaufgefordert einen Bericht darüber vorzulegen“
+* **§ 17 Abs 6 Tiroler AWG (Satz 1):** „so hat die Behörde ihn aufzufordern, binnen acht Wochen einen solchen Antrag samt den erforderlichen Unterlagen einzubringen.“
+
+## Rechtsprechung
+
+* **VwGH Ro 2018/05/0005 (24. April 2018), ECLI:AT:VWGH:2018:RO2018050005.J01:** »Ein bloßes Anhörungsrecht vermittelt keinen Anspruch auf Berücksichtigung bestimmter (materieller) Interessen und damit keine Parteistellung«. Die Gemeinden im Einzugsbereich (§ 17 Abs 3) haben im Genehmigungsverfahren keine Parteistellung.
+
+Abgefragt am 25. Dezember 2026: Norm ‚AWG Tir 2008 §17‘ beim VwGH 1 Treffer, sonst 0.
+
+## Geltungsbeginn
+
+§ 17 Abs 2 in der Fassung mit höchstens zehn Jahren und den Berichten gilt für Genehmigungsbescheide ab dem 1. Dezember 2021; für Bescheide ab dem
+1. Jänner 2009 davor galten höchstens fünf Jahre ohne Berichtspflicht. Davor `none`. Das Modell nimmt an, dass das am Bescheidtag geltende Recht
+die zulässige Befristung bestimmt.
+
+## Befunde
+
+* **Vor dem 1. Dezember 2021 höchstens fünf, seither zehn Jahre (`befristung_grenze`).**
+* **Die Berichte nach sechs und acht Jahren sind bei kürzerer Befristung offen (`bericht_kurze_befristung`):** Der Text verknüpft sie mit keiner Laufzeit.
+* **Die acht Wochen sind eine Frist mit Folge (`aufforderung_ende`):** Verstreicht sie, setzt die Behörde den Tarif von Amts wegen fest; der Verstoß ist zudem strafbar (§ 20 Abs 2 lit f, bis 3 600 Euro, `TirAWG.Strafen`).
+
+**Annahmen (Lesarten):** (1) Die acht Wochen folgen §§ 32 und 33 AVG. (2) Die Befristung wird in Monaten eingegeben.
+
+## Nicht modelliert
+
+Das Verfahren der Genehmigung (§ 17 Abs 2 Satz 2 und Abs 4), die Anhörung der Gemeinden (§ 17 Abs 3) als eigener Schritt, die amtswegige Überprüfung und Neufestsetzung (§ 17 Abs 5) und die Tariffestsetzung nach vergleichbaren Anlagen (§ 17 Abs 6 letzter Satz).
+-/
+
+-- Modultabelle: § 17 Abs 1, 2 und 6 Tiroler AWG | `genehmigung`, `befristungZulaessig`, `berichtFaellig`, `aufforderungEnde`
+
+namespace AustrianLawLean.TirAWG.Tarif
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Ende Fristkalender Regel)
+
+/-- § 17 Abs 2 Satz 3: Die Genehmigung ist zu erteilen, wenn die Entgelte angemessen sind und im angemessenen Verhältnis stehen (gebundene Entscheidung). -/
+def genehmigung (angemessen verhaeltnis : Wertung) : Wertung :=
+  angemessen.und verhaeltnis
+
+/-- § 17 Abs 2 Satz 4: Höchstdauer in Monaten nach dem Tag des Genehmigungsbescheids. `none` vor 2009. -/
+def hoechstMonate (bescheid : Datum) : Option Nat :=
+  if Datum.le ⟨2021, 12, 1⟩ bescheid then some 120
+  else if Datum.le ⟨2009, 1, 1⟩ bescheid then some 60
+  else none
+
+/-- Ob eine Befristung auf `monate` zulässig ist; eine Genehmigung ohne Befristung ist es nicht. -/
+def befristungZulaessig (bescheid : Datum) (monate : Option Nat) : Option Bool :=
+  (hoechstMonate bescheid).map fun h => match monate with
+    | some m => decide (0 < m && m ≤ h)
+    | none => false
+
+/-- § 17 Abs 2 Satz 5: Ist nach `jahre` Jahren ein Bericht vorzulegen? Nur bei drei, sechs und acht Jahren und Genehmigung ab 1. Dezember 2021; endet
+    die befristete Genehmigung vorher, ist es offen. -/
+def berichtFaellig (bescheid : Datum) (befristungMonate jahre : Nat) : Option Wertung :=
+  if !Datum.le ⟨2021, 12, 1⟩ bescheid then none
+  else some (if jahre = 3 || jahre = 6 || jahre = 8 then (if 12 * jahre ≤ befristungMonate then .ja else .offen) else .nein)
+
+/-- § 17 Abs 6: Ende der Frist von acht Wochen nach der Aufforderung (§§ 32, 33 AVG). -/
+def aufforderungEnde (k : Fristkalender) (aufforderung : Datum) : Ende :=
+  Regel.avg33.ende k (aufforderung.toTag + 56)
+
+/-- § 17 Abs 6 und § 20 Abs 2 lit f: Muss die Behörde den Tarif von Amts wegen festsetzen? Nach Fristablauf ohne Antrag. -/
+def amtswegigeFestsetzung (k : Fristkalender) (aufforderung tag : Datum) (antragEingebracht : Bool) : Wertung :=
+  if antragEingebracht then .nein else ((aufforderungEnde k aufforderung).rechtzeitig tag.toTag).nicht
+
+/-! ## Sätze -/
+
+theorem befristung_grenze :
+    befristungZulaessig ⟨2021, 11, 30⟩ (some 60) = some true ∧ befristungZulaessig ⟨2021, 11, 30⟩ (some 61) = some false ∧
+      befristungZulaessig ⟨2021, 12, 1⟩ (some 120) = some true ∧ befristungZulaessig ⟨2021, 12, 1⟩ (some 121) = some false ∧
+      befristungZulaessig ⟨2026, 1, 1⟩ none = some false ∧ befristungZulaessig ⟨2008, 12, 31⟩ (some 12) = none := by
+  decide
+
+theorem genehmigung_beispiele :
+    genehmigung .ja .ja = .ja ∧ genehmigung .nein .offen = .nein ∧ genehmigung .ja .offen = .offen := by
+  decide
+
+theorem bericht_kurze_befristung :
+    berichtFaellig ⟨2022, 1, 1⟩ 60 3 = some .ja ∧ berichtFaellig ⟨2022, 1, 1⟩ 60 6 = some .offen ∧
+      berichtFaellig ⟨2022, 1, 1⟩ 120 8 = some .ja ∧ berichtFaellig ⟨2022, 1, 1⟩ 120 5 = some .nein ∧
+      berichtFaellig ⟨2020, 1, 1⟩ 60 3 = none := by
+  decide
+
+/-- Aufforderung am 2. März 2026: acht Wochen später ist der 27. April. -/
+theorem aufforderung_ende :
+    amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ false = .nein ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ false = .ja ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ true = .nein := by
+  decide +kernel
+
+end AustrianLawLean.TirAWG.Tarif
