@@ -5,7 +5,7 @@ import AustrianLawLean.BPraesWG.Briefwahl
 
 Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Europawahlordnung – EuWO, BGBl. Nr. 117/1996,
 Gesetzesnummer 10001436): § 4 (`NOR40250900`), § 5 (`NOR40250901`), § 6 (`NOR40116091`), § 7 (`NOR40250902`),
-§ 8 (`NOR12015662`), § 9 (`NOR40250903`), § 9a (`NOR40250904`), § 85 (`NOR40250948`). Quelle aller Zitate:
+§ 8 (`NOR12015662`), § 9 (`NOR40250903`), § 9a (`NOR40250904`), § 84 (`NOR40137016`), § 85 (`NOR40250948`). Quelle aller Zitate:
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 5 Abs 4: „Die Bundeswahlbehörde kann auch eine Überschreitung der in den §§ 27, 35, 47 und 85 festgesetzten Termine
@@ -26,7 +26,7 @@ berücksichtigt werden, „als sie zehn Prozent“ dieser Indexzahl „nicht üb
 
 ## Geltungsbeginn
 
-§§ 4, 5 Abs 2, 7, 9 und 9a Abs 4 Z 2 gelten in der Fassung des Wahlrechtsänderungsgesetzes 2023 seit 1. Jänner 2024
+§§ 4, 5 Abs 2, 7 Abs 1 und 3, 9, 9a Abs 4 Z 2 und 85 Abs 1 und 2 gelten in der Fassung des Wahlrechtsänderungsgesetzes 2023 seit 1. Jänner 2024
 (§ 91 Abs 17). Alle Funktionen mit Wahltag liefern für frühere Wahltage `none`; die früheren Fassungen sind nicht
 modelliert.
 
@@ -40,9 +40,17 @@ modelliert.
 * § 9 Abs 2 und § 85 Abs 2: Die Funktion rechnet die Anpassung aus zwei Indexzahlen. Welche Beträge tatsächlich im
   Bundesgesetzblatt kundgemacht sind, ist damit nicht gesagt; nach einer Kundmachung gilt diese. „Auf einen ganzen
   Eurocent-Betrag“ wird kaufmännisch gerundet.
-* § 9 Abs 4: „bis drei Monate nach dem Wahltag“ endet nach § 902 Abs 2 ABGB an dem Tag des dritten Monats, der dem
-  Wahltag entspricht. § 84 Abs 1 EuWO schiebt ein Ende an Samstag, Sonntag oder Feiertag nicht hinaus: Die Behörden
+* § 9 Abs 4: „bis drei Monate nach dem Wahltag“ endet nach § 32 Abs 2 AVG an dem Tag des dritten Monats, der dem
+  Wahltag entspricht (*Lesart*: Antrag im Verwaltungsverfahren; § 902 Abs 2 ABGB gäbe denselben Tag). § 84 Abs 1 EuWO schiebt ein Ende an Samstag, Sonntag oder Feiertag nicht hinaus: Die Behörden
   haben vorzusorgen, dass die Handlung sie auch dann erreicht.
+
+* § 84 Abs 2: „Die Tage des Postlaufes werden in die Frist eingerechnet.“ Ein `tag` bei einer Frist ist der Tag des
+  Einlangens.
+
+## Befunde
+
+* § 9a Abs 8 spricht von der „gemäß Abs. 2 erteilte Akkreditierung“. Abs 2 regelt die Rechtsstellung nach dem
+  OSZE-Gesetz; akkreditiert wird nach Abs 3. Das spricht für einen Verweisfehler; die Materialien sind nicht gelesen.
 
 ## Rechtsprechung
 
@@ -68,14 +76,18 @@ open AustrianLawLean.BPraesWG.Briefwahl (inkrafttreten)
 /-! ## Aufsicht und Termine (§ 5 Abs 3 und 4) -/
 
 /-- § 5 Abs 3: Darf die Bundeswahlbehörde eine Entscheidung einer nachgeordneten Wahlbehörde aufheben oder abändern?
-    Rechtswidrigkeit ist die Voraussetzung; Entscheidungen im Berichtigungs- und Beschwerdeverfahren gegen die
-    Wählerverzeichnisse sind ausgenommen.
+    Rechtswidrige darf sie („insbesondere“): `ja`. Für andere sagt der Text nichts Abschließendes: `offen`.
+    Entscheidungen im Berichtigungs- und Beschwerdeverfahren gegen die Wählerverzeichnisse können „nicht abgeändert
+    werden“: `nein` (*Lesart*: auch nicht aufgehoben).
     @key 10001436/p5/abs3
     @nicht-modelliert 10001436/p4: Wer den Wahlbehörden angehört, regelt die NRWO.
     @nicht-modelliert 10001436/p5/abs1: Zuständigkeit für Durchführung und Leitung, ohne eigene Bedingung.
     @nicht-modelliert 10001436/p5/abs2: Zuweisung von Hilfskräften und Kostentragung. -/
-def aufhebungMoeglich (wahltag : Nat) (rechtswidrig berichtigungOderBeschwerde : Bool) : Option Bool :=
-  if wahltag < inkrafttreten then none else some (rechtswidrig && !berichtigungOderBeschwerde)
+def aufhebungMoeglich (wahltag : Nat) (rechtswidrig berichtigungOderBeschwerde : Bool) : Option Wertung :=
+  if wahltag < inkrafttreten then none
+  else if berichtigungOderBeschwerde then some .nein
+  else if rechtswidrig then some .ja
+  else some .offen
 
 /-- § 5 Abs 4: Darf die Bundeswahlbehörde die Überschreitung eines Termins des `paragraf`en für zulässig erklären?
     Nur für die §§ 27, 35, 47 und 85 und nur, wenn die Einhaltung aus unabweislichen Gründen nicht möglich ist.
@@ -101,9 +113,9 @@ example : terminUeberschreitung (AVG.Fristen.tagNr 2029 6 10) 27 .ja = some .ja 
     terminUeberschreitung (AVG.Fristen.tagNr 2029 6 10) 85 .offen = some .offen ∧
     terminUeberschreitung (AVG.Fristen.tagNr 2019 5 26) 27 .ja = none := by decide
 
-example : aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) true false = some true ∧
-    aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) true true = some false ∧
-    aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) false false = some false := by decide
+example : aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) true false = some .ja ∧
+    aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) true true = some .nein ∧
+    aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) false false = some .offen := by decide
 
 /-! ## Vertrauenspersonen (§ 6 Abs 2 und 3) -/
 
@@ -115,7 +127,8 @@ inductive Ebene where
 /-- § 6 Abs 2: Höchstzahl der zusätzlichen Vertrauenspersonen, die eine Partei bis zum zehnten Tag nach dem
     Stichtag (`tag`, `stichtag` als Tageszahlen) in eine Behörde entsenden kann: zwei in die Bundes- und
     Landeswahlbehörden, wenn sie sich an der Wahlwerbung beteiligen will und dort weder durch Mitglieder noch
-    Vertrauenspersonen vertreten ist, sonst keine. Vertrauenspersonen nach § 15 Abs 4 NRWO (Abs 1) zählen nicht mit.
+    Vertrauenspersonen vertreten ist, sonst keine. Die schon nach § 15 Abs 4 NRWO entsendeten (Abs 1) sind in der
+    Zahl nicht enthalten; wer durch sie vertreten ist, setzt `vertreten`.
     @key 10001436/p6/abs2
     @nicht-modelliert 10001436/p6/abs1: Fortgeltung der Entsendung nach § 15 Abs 4 NRWO. -/
 def zusaetzlicheVertrauenspersonen (wahltag stichtag tag : Nat) (ebene : Ebene)
@@ -219,12 +232,18 @@ structure Lage where
     Unaufschiebbarkeit, Abs 2 allein das Fehlen der Vorschläge („Das gleiche gilt für alle Amtshandlungen“), Abs 3
     die Ermächtigung und Unaufschiebbarkeit. Die Fälle des § 32 (Abs 3) sind nicht erfasst. `Wertung`, weil die
     Dringlichkeit eine Frage des Einzelfalls ist.
-    @key 10001436/p8 -/
+    @key 10001436/p8/abs1/satz1
+    @key 10001436/p8/abs2
+    @key 10001436/p8/abs3
+    @nicht-modelliert 10001436/p8/abs1/satz2: Heranziehung von Vertrauensleuten „nach Möglichkeit“, Verfahrenspflicht
+      ohne Maß. -/
 def wahlleiterAllein (l : Lage) : Wertung :=
   if l.keineVorschlaege then .ja
   else if l.beschlussunfaehig || l.ermaechtigt then l.unaufschiebbar
   else .nein
 
+/-- Ohne Beschlussunfähigkeit, Ermächtigung und fehlende Vorschläge handelt der Wahlleiter nach § 8 nicht allein
+    (die Fälle des § 32, die Abs 3 ausnimmt, sind nicht erfasst). -/
 theorem ohne_grund_nie (u : Wertung) : wahlleiterAllein ⟨false, u, false, false⟩ = .nein := by
   cases u <;> rfl
 
@@ -249,24 +268,26 @@ def satzNachDauer (minuten : Nat) : Nat :=
   if minuten ≤ 180 then 3300 else if minuten ≤ 360 then 6600 else 10000
 
 /-- § 9 Abs 1: Grundbetrag der Entschädigung in Cent, ohne die Anpassung nach Abs 2. `vollerUmfang` ist die „in
-    vollem Umfang ausgeübte Tätigkeit“; ohne sie ordnet Abs 1 keinen Anspruch an (`none`, nicht 0). Bei der
+    vollem Umfang ausgeübte Tätigkeit“; ohne sie ordnet Abs 1 keinen Anspruch an (`none`, nicht 0). `tagNachWahl`
+    zählt ab dem Wahltag (0); Abs 1 nennt nur den Wahltag sowie den ersten und vierten Tag danach, für andere Tage
+    `none`. Bei der
     Bezirkswahlbehörde gibt es den Satz erst bei mehr als zwei Stunden Auswertung (Z 4); darunter ebenfalls `none`.
     Abs 6: Für Vertrauenspersonen sinngemäß.
     @key 10001436/p9/abs1
     @key 10001436/p9/abs6
     @nicht-modelliert 10001436/p9/abs5: Kostentragung. -/
-def entschaedigung (wahltag : Nat) (t : Taetigkeit) (vollerUmfang : Bool) : Option Nat :=
-  if wahltag < inkrafttreten ∨ !vollerUmfang then none
+def entschaedigung (wahltag : Nat) (t : Taetigkeit) (tagNachWahl : Nat) (vollerUmfang : Bool) : Option Nat :=
+  if wahltag < inkrafttreten ∨ !vollerUmfang ∨ ¬ (tagNachWahl = 0 ∨ tagNachWahl = 1 ∨ tagNachWahl = 4) then none
   else match t with
     | .oertlich m => some (satzNachDauer m)
     | .besondere m => some (satzNachDauer m)
     | .bezirk m => if 120 < m then some 5000 else none
 
 theorem entschaedigung_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
-    entschaedigung w (.oertlich 180) true = some 3300 ∧ entschaedigung w (.oertlich 181) true = some 6600 ∧
-    entschaedigung w (.besondere 360) true = some 6600 ∧ entschaedigung w (.besondere 361) true = some 10000 ∧
-    entschaedigung w (.bezirk 120) true = none ∧ entschaedigung w (.bezirk 121) true = some 5000 ∧
-    (∀ t, entschaedigung w t false = none) := by
+    entschaedigung w (.oertlich 180) 0 true = some 3300 ∧ entschaedigung w (.oertlich 181) 0 true = some 6600 ∧
+    entschaedigung w (.besondere 360) 0 true = some 6600 ∧ entschaedigung w (.besondere 361) 0 true = some 10000 ∧
+    entschaedigung w (.bezirk 120) 0 true = none ∧ entschaedigung w (.bezirk 121) 4 true = some 5000 ∧
+    entschaedigung w (.oertlich 180) 2 true = none ∧ (∀ t n, entschaedigung w t n false = none) := by
   have h' : ¬ w < inkrafttreten := by omega
   simp [entschaedigung, satzNachDauer, h']
 
@@ -276,7 +297,7 @@ theorem satz_monoton (a b : Nat) (h : a ≤ b) : satzNachDauer a ≤ satzNachDau
   repeat' split
   all_goals omega
 
-example : entschaedigung (AVG.Fristen.tagNr 2029 6 10) (.oertlich 600) true = some 10000 ∧
+example : entschaedigung (AVG.Fristen.tagNr 2029 6 10) (.oertlich 600) 1 true = some 10000 ∧
     satzNachDauer 100 ≤ satzNachDauer 400 := by decide
 
 /-- § 9 Abs 2 und § 85 Abs 2: Der Satz (Cent) nach der Veränderung der Indexzahl. `basis` ist die Indexzahl für
@@ -305,12 +326,18 @@ example : angepasst 6600 1000 1000 = some 6600 := by decide
 
 /-- § 9 Abs 3: Letzter Tag, an dem die Auszahlung zu veranlassen ist: sechs Wochen nach dem Wahltag. Das Ende
     verschiebt sich nicht (§ 84 Abs 1).
-    @key 10001436/p9/abs3 -/
+    @key 10001436/p9/abs3/satz1
+    @nicht-modelliert 10001436/p9/abs3/satz2: Zuständige Behörde. -/
 def auszahlungBis (wahltag : Nat) : Option Nat :=
   if wahltag < inkrafttreten then none else some (wahltag + 42)
 
 /-- § 9 Abs 4: Ist der Feststellungsantrag am Tag `tag` rechtzeitig? Bis drei Monate nach dem Wahltag.
     @key 10001436/p9/abs4/satz1
+    @key 10001436/p84/abs1/satz3
+    @key 10001436/p84/abs2
+    @nicht-modelliert 10001436/p84/abs1/satz1: Sonn- und Feiertage hindern den Fristenlauf nicht; die Rechnung in
+      Kalendertagen kennt keine Hemmung.
+    @nicht-modelliert 10001436/p84/abs1/satz2: Dasselbe für Samstage und Karfreitag.
     @nicht-modelliert 10001436/p9/abs4/satz2: § 7 AVG (Befangenheit).
     @nicht-modelliert 10001436/p9/abs4/satz3: Zuständigkeit des Landesverwaltungsgerichts. -/
 def antragRechtzeitig (wahltag : Grundlagen.Datum) (tag : Nat) : Option Bool :=
@@ -383,6 +410,9 @@ example : (folgenMoeglich true).length = 2 ∧ folgenMoeglich false = [] := by d
 
 /-! ## Wahlkosten (§ 85) -/
 
+/-- § 85 Abs 1: Der Grundsatz von 2,00 Euro je Wahlberechtigten, in Cent. -/
+def pauschalsatzCent : Nat := 200
+
 /-- § 85 Abs 1: Pauschalentschädigung des Bundes an eine Gemeinde in Cent, mit dem Grundsatz von 2,00 Euro. Nach einer
     Anpassung gilt der Satz, der am Wahltag in Geltung war (Abs 3 Satz 3); dafür ist `satz` Eingabe (Cent).
     @key 10001436/p85/abs1/satz2
@@ -392,13 +422,17 @@ def pauschale (wahltag satz wahlberechtigte : Nat) : Option Nat :=
   if wahltag < inkrafttreten then none else some (satz * wahlberechtigte)
 
 /-- § 85 Abs 3 und 4: Letzter Tag der Anweisung: zwei Jahre nach dem Wahltag (an die Landeshauptleute; für Wien durch
-    den Bundesminister für Inneres innerhalb derselben Frist).
+    den Bundesminister für Inneres innerhalb derselben Frist). § 85 ist nach § 5 Abs 4 ein Termin, dessen
+    Überschreitung die Bundeswahlbehörde für zulässig erklären kann.
     @key 10001436/p85/abs3/satz1
     @key 10001436/p85/abs4
     @nicht-modelliert 10001436/p85/abs3/satz2: Weiterleitung „unverzüglich“. -/
-def anweisungBis (wahltag : Grundlagen.Datum) : Grundlagen.Datum := Grundlagen.Datum.plusMonate wahltag 24
+def anweisungBis (wahltag : Grundlagen.Datum) : Option Grundlagen.Datum :=
+  if AVG.Fristen.tagNr wahltag.jahr wahltag.monat wahltag.tag < inkrafttreten then none
+  else some (Grundlagen.Datum.plusMonate wahltag 24)
 
-example : pauschale (AVG.Fristen.tagNr 2024 6 9) 200 5000 = some 1000000 ∧
-    anweisungBis ⟨2024, 6, 9⟩ = ⟨2026, 6, 9⟩ ∧ anweisungBis ⟨2024, 2, 29⟩ = ⟨2026, 2, 28⟩ := by decide
+example : pauschale (AVG.Fristen.tagNr 2024 6 9) pauschalsatzCent 5000 = some 1000000 ∧
+    anweisungBis ⟨2024, 6, 9⟩ = some ⟨2026, 6, 9⟩ ∧ anweisungBis ⟨2024, 2, 29⟩ = some ⟨2026, 2, 28⟩ ∧
+    anweisungBis ⟨2019, 5, 26⟩ = none := by decide
 
 end AustrianLawLean.EuWO.Wahlbehoerden

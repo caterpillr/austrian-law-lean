@@ -29,7 +29,7 @@ open EuWO.Wahlhandlung in
     **Antwort:** Ja, wenn die Mehrheit der Mitglieder mich persönlich kennt und niemand Einspruch erhebt (§ 53 Abs 3
     EuWO; das gilt für Wähler ohne Wahlkarte). -/
 theorem frage_ohne_ausweis :
-    zulassung (AVG.Fristen.tagNr 2029 6 10) false true false = some .ja := by decide
+    zulassung (AVG.Fristen.tagNr 2029 6 10) false false true false = some .ja := by decide
 
 open EuWO.Stimmabgabe in
 /-- **Frage:** Ich habe eine Wahlkarte, gehe damit ins Wahllokal und habe keinen Ausweis dabei, werde aber von den
@@ -43,7 +43,7 @@ open EuWO.Stimmabgabe in
 /-- **Frage:** Ich habe mich auf dem Stimmzettel verschrieben. Bekomme ich einen neuen?
     **Antwort:** Ja, auf Verlangen; die Ausgabe wird im Abstimmungsverzeichnis festgehalten (§ 54 Abs 4 und 5 EuWO). -/
 theorem frage_neuer_stimmzettel :
-    ausgabe (AVG.Fristen.tagNr 2029 6 10) false true true = some ⟨true, true⟩ := by decide
+    ausgabe (AVG.Fristen.tagNr 2029 6 10) false true true = some ⟨true, .ja⟩ := by decide
 
 open EuWO.Wahlhandlung in
 /-- **Frage:** Meine Partei will mich zehn Tage vor dem Wahltag als Wahlzeugin namhaft machen; ihr Wahlvorschlag ist
@@ -62,7 +62,7 @@ open EuWO.Wahlbehoerden in
     2025 nach dem Verbraucherpreisindex angepasst, sobald dieser um mehr als 10 % von Jänner 2024 abweicht; kundgemachte
     Beträge sind nicht eingetragen. Unverändert bleibt er bei bis zu 10 %. -/
 theorem frage_entschaedigung :
-    entschaedigung (AVG.Fristen.tagNr 2029 6 10) (.oertlich 480) true = some 10000 ∧
+    entschaedigung (AVG.Fristen.tagNr 2029 6 10) (.oertlich 480) 0 true = some 10000 ∧
     angepasst 10000 1000 1100 = some 10000 ∧ angepasst 10000 1000 1101 = some 11010 := by decide
 
 open EuWO.Wahlbehoerden in

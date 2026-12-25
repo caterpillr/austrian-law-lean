@@ -75,23 +75,24 @@ open AustrianLawLean.EuWO.Wahlhandlung (Rahmen)
     @nicht-modelliert 10001436/p54/abs4/satz2: Pflicht zum Zerreißen des ersten Stimmzettels. -/
 structure Ausgabe where
   weitererStimmzettel : Bool
-  vermerken : Bool
+  vermerken : Wertung
   deriving DecidableEq, Repr
 
-/-- Ausgabe eines weiteren Stimmzettels nach § 54 Abs 2, 4 und 5. -/
+/-- Ausgabe eines Stimmzettels nach § 54 Abs 2, 4 und 5. Abs 5 verlangt den Vermerk für „einen weiteren“ Stimmzettel;
+    ob der Ersatz für einen nicht verfügbaren (Abs 2) darunter fällt, sagt der Text nicht: `offen` (*Lesart*). -/
 def ausgabe (wahltag : Nat) (fehlt verschrieben verlangt : Bool) : Option Ausgabe :=
   if wahltag < inkrafttreten then none
-  else
-    let w := fehlt || (verschrieben && verlangt)
-    some ⟨w, w⟩
+  else if verschrieben && verlangt then some ⟨true, .ja⟩
+  else if fehlt then some ⟨true, .offen⟩
+  else some ⟨false, .nein⟩
 
 theorem ohne_verlangen_kein_zweiter (w : Nat) (h : inkrafttreten ≤ w) :
-    ausgabe w false true false = some ⟨false, false⟩ ∧ ausgabe w false true true = some ⟨true, true⟩ ∧
-    ausgabe w true false false = some ⟨true, true⟩ := by
+    ausgabe w false true false = some ⟨false, .nein⟩ ∧ ausgabe w false true true = some ⟨true, .ja⟩ ∧
+    ausgabe w true false false = some ⟨true, .offen⟩ := by
   have h' : ¬ w < inkrafttreten := by omega
   simp [ausgabe, h']
 
-example : ausgabe (AVG.Fristen.tagNr 2029 6 10) false true true = some ⟨true, true⟩ := by decide
+example : ausgabe (AVG.Fristen.tagNr 2029 6 10) false true true = some ⟨true, .ja⟩ := by decide
 
 /-- Was beim Ausfall eines elektronisch geführten Abstimmungsverzeichnisses zu tun ist (§ 54 Abs 6 Z 6). -/
 inductive Ausfallschritt where
@@ -103,9 +104,9 @@ inductive Ausfallschritt where
     @nicht-modelliert 10001436/p54/abs6/satz1: Einleitungssatz; die Maßgaben stehen in den Ziffern.
     @nicht-modelliert 10001436/p54/abs6/z1: Aufbau nach Muster Anlage 4.
     @nicht-modelliert 10001436/p54/abs6/z2: Speicherort und Vernichtung.
-    @nicht-modelliert 10001436/p54/abs6/z3: Ausdruck jeder vollen Seite.
+    @nicht-modelliert 10001436/p54/abs6/z3: Ausdruckpflicht je voller Seite, ohne Folge in diesem Gesetz.
     @nicht-modelliert 10001436/p54/abs6/z4: Ausdrucke als Verzeichnis.
-    @nicht-modelliert 10001436/p54/abs6/z5: Einsichtsrechte.
+    @nicht-modelliert 10001436/p54/abs6/z5: Einsichtsrecht „jederzeit“, ohne Bedingung.
     @nicht-modelliert 10001436/p55: Vermerke in den Verzeichnissen. -/
 def ausfallFolge (ausfall : Bool) : List Ausfallschritt :=
   if ausfall then [.unterbrechen, .rekonstruieren, .papierweise] else []
@@ -117,7 +118,9 @@ example : ausfallFolge true = [.unterbrechen, .rekonstruieren, .papierweise] ∧
 /-- § 56 Abs 1: Darf ein Wahlkartenwähler zur Stimmabgabe zugelassen werden? Er braucht die Wahlkarte und eine
     Urkunde; bei persönlicher Bekanntheit ohne Urkunde `offen` (*Lesart*, siehe Kopf).
     @key 10001436/p56/abs1/satz1
-    @nicht-modelliert 10001436/p56/abs1/satz3: Behandlung der abgenommenen Wahlkarte. -/
+    @nicht-modelliert 10001436/p56/abs1/satz3: Behandlung der abgenommenen Wahlkarte.
+    @nicht-modelliert 10001436/p56/abs3: Annahmepflicht für Briefwahlkarten während der Öffnungszeiten ohne eigene
+      Rechnung; den Eingang behandelt `EuWO.Wahlkarte`. -/
 def wahlkartenZulassung (wahltag : Nat) (wahlkarte urkunde persoenlichBekannt : Bool) : Option Wertung :=
   if wahltag < inkrafttreten then none
   else if !wahlkarte then some .nein
@@ -148,13 +151,6 @@ example : (vermerk true).amSchlussNachtragen = false ∧ (vermerk false).amSchlu
     (vermerk true).karteUebergeben = true ∧ wahlkartenZulassung (AVG.Fristen.tagNr 2029 6 10) true true false =
       some .ja := by decide
 
-/-- § 56 Abs 3: Sind zur Briefwahl verwendete Wahlkarten in diesem Wahllokal entgegenzunehmen? In jedem Wahllokal,
-    auch in besonderen Sprengeln (§ 58) und bei besonderen Wahlbehörden (§ 59), während der Öffnungszeiten.
-    @key 10001436/p56/abs3 -/
-def briefwahlKarteEntgegennehmen (waehrendOeffnungszeit : Bool) : Bool := waehrendOeffnungszeit
-
-example : briefwahlKarteEntgegennehmen true = true ∧ briefwahlKarteEntgegennehmen false = false := by decide
-
 /-! ## Zweifel über die Identität (§ 57) -/
 
 /-- Wer Einspruch erheben will. -/
@@ -162,27 +158,24 @@ inductive Einspruchswerber where
   | mitglied | vertrauensperson | wahlzeuge | anwesenderWaehler | sonstige
   deriving DecidableEq, Repr
 
-/-- § 57 Abs 1: Ist der Einspruch zulässig? Von den genannten Personen und nur, solange die angefochtene Person ihre
-    Stimme nicht abgegeben hat. „sonstige“ sind nicht genannt.
-    @key 10001436/p57/abs1/satz2 -/
-def einspruchZulaessig (wahltag : Nat) (w : Einspruchswerber) (schonAbgestimmt : Bool) : Option Bool :=
+/-- § 57 Abs 1: Ist der Einspruch gegen die Zulassung zur Stimmabgabe zulässig? Nur wegen Zweifeln über die
+    Identität („nur dann“, „aus diesem Grund“), von den genannten Personen und nur, solange die angefochtene Person
+    ihre Stimme nicht abgegeben hat.
+    @key 10001436/p57/abs1
+    @nicht-modelliert 10001436/p57/abs2: Entscheidung vor Fortsetzung, endgültig. -/
+def einspruchZulaessig (wahltag : Nat) (w : Einspruchswerber) (wegenIdentitaet schonAbgestimmt : Bool) :
+    Option Bool :=
   if wahltag < inkrafttreten then none
-  else some (w != .sonstige && !schonAbgestimmt)
+  else some (w != .sonstige && wegenIdentitaet && !schonAbgestimmt)
 
-theorem einspruch_nur_vorher (t : Nat) (h : inkrafttreten ≤ t) (w : Einspruchswerber) :
-    einspruchZulaessig t w true = some false := by
+theorem einspruch_nur_vorher (t : Nat) (h : inkrafttreten ≤ t) (w : Einspruchswerber) (g : Bool) :
+    einspruchZulaessig t w g true = some false := by
   have h' : ¬ t < inkrafttreten := by omega
   simp [einspruchZulaessig, h']
 
-/-- § 57 Abs 1 Satz 1: Steht der Wahlbehörde eine Entscheidung über die Zulassung zu? Nur bei Zweifeln über die
-    Identität.
-    @key 10001436/p57/abs1/satz1
-    @nicht-modelliert 10001436/p57/abs2: Entscheidung vor Fortsetzung, endgültig. -/
-def behoerdeEntscheidet (identitaetZweifelhaft : Bool) : Bool := identitaetZweifelhaft
-
-example : einspruchZulaessig (AVG.Fristen.tagNr 2029 6 10) .wahlzeuge false = some true ∧
-    einspruchZulaessig (AVG.Fristen.tagNr 2029 6 10) .sonstige false = some false ∧
-    behoerdeEntscheidet false = false ∧ behoerdeEntscheidet true = true := by decide
+example : einspruchZulaessig (AVG.Fristen.tagNr 2029 6 10) .wahlzeuge true false = some true ∧
+    einspruchZulaessig (AVG.Fristen.tagNr 2029 6 10) .wahlzeuge false false = some false ∧
+    einspruchZulaessig (AVG.Fristen.tagNr 2029 6 10) .sonstige true false = some false := by decide
 
 /-! ## Anstalten, Haft und besondere Wahlbehörden (§§ 58 bis 60) -/
 
@@ -190,12 +183,13 @@ example : einspruchZulaessig (AVG.Fristen.tagNr 2029 6 10) .wahlzeuge false = so
     untergebrachten mobilen Personen mit Behandlungs- oder Pflegebedarf in dessen Wahllokalen zu wählen; dasselbe mit
     Wahlkarte. Für Untergebrachte in Haft gilt nach § 60 „sinngemäß“ dasselbe. Ohne besonderen Sprengel ordnen diese
     Vorschriften nichts an (`none`). Nicht mobile Personen: die Behörde kann sich in den Liegeraum begeben (Abs 3).
-    @key 10001436/p58/abs1/satz1
     @key 10001436/p58/abs2
-    @key 10001436/p60
+    @key 10001436/p60/t1/satz2
+    @nicht-modelliert 10001436/p58/abs1/satz1: Befugnis, besondere Sprengel zu errichten; `sprengelErrichtet` ist Eingabe.
+    @nicht-modelliert 10001436/p60/t1/satz1: Befugnis, besondere Sprengel in Haftanstalten zu errichten.
     @nicht-modelliert 10001436/p58/abs1/satz2: §§ 39 bis 41 sinngemäß.
     @nicht-modelliert 10001436/p58/abs1/satz3: Entgegennahme von Wahlkartenstimmen Anwesender.
-    @nicht-modelliert 10001436/p58/abs3/satz1: Befugnis, Liegeräume aufzusuchen.
+    @nicht-modelliert 10001436/p58/abs3/satz1: Befugnis („kann sich begeben“) ohne eigene Voraussetzung.
     @nicht-modelliert 10001436/p58/abs3/satz2: Unbeobachtetes Ausfüllen.
     @nicht-modelliert 10001436/p58/abs4: Verweis auf die übrigen Vorschriften. -/
 def wahlortAnstalt (sprengelErrichtet mobil : Bool) : Option Bool :=
@@ -208,11 +202,14 @@ example : wahlortAnstalt true true = some true ∧ wahlortAnstalt true false = n
     @key 10001436/p59/abs1/satz1
     @nicht-modelliert 10001436/p59/abs1/satz2: Zusammensetzung wie die Sprengelwahlbehörde.
     @nicht-modelliert 10001436/p59/abs1/satz4: §§ 39 bis 41 sinngemäß. -/
-def besondereBehoerdenBis (wahltag : Nat) : Nat := wahltag - 21
+def besondereBehoerdenBis (wahltag : Nat) : Option Nat :=
+  if wahltag < inkrafttreten then none else some (wahltag - 21)
 
 /-- § 59 Abs 1: Besucht die besondere Wahlbehörde den Wahlberechtigten? Voraussetzung ist eine Wahlkarte auf
     Grund eines Antrags nach § 26 Abs 2 (Mobilität oder Freiheitsbeschränkung).
-    @key 10001436/p59/abs2
+    @key 10001436/p59/abs1/satz1
+    @nicht-modelliert 10001436/p59/abs2: Verweis auf § 58 Abs 3 und 4 und Zulässigkeit, Wahlkartenstimmen Anwesender
+      entgegenzunehmen (Befugnis).
     @nicht-modelliert 10001436/p59/abs3: Aufbewahrung der Kuverts, Stimmzettelprüfung, Niederschrift.
     @nicht-modelliert 10001436/p59/abs4: Einbeziehung in das Ergebnis einer bestimmten Behörde. -/
 def besondereBehoerdeBesucht (wahltag : Nat) (wahlkarteNach26Abs2 : Bool) : Option Bool :=
@@ -222,11 +219,14 @@ def besondereBehoerdeBesucht (wahltag : Nat) (wahlkarteNach26Abs2 : Bool) : Opti
     @key 10001436/p59/abs1/satz3 -/
 def akkreditierteZulaessig (anzahl : Nat) : Bool := decide (anzahl ≤ 2)
 
-theorem besondere_behoerde_frist (w : Nat) (h : 21 ≤ w) : besondereBehoerdenBis w + 21 = w := by
-  unfold besondereBehoerdenBis; omega
+theorem besondere_behoerde_frist (w t : Nat) (h : 21 ≤ w) (ht : besondereBehoerdenBis w = some t) : t + 21 = w := by
+  unfold besondereBehoerdenBis at ht
+  split at ht
+  · cases ht
+  · injection ht; omega
 
 example : akkreditierteZulaessig 2 = true ∧ akkreditierteZulaessig 3 = false ∧
-    besondereBehoerdenBis 100 = 79 ∧
+    besondereBehoerdenBis (AVG.Fristen.tagNr 2029 6 10) = some (AVG.Fristen.tagNr 2029 5 20) ∧
     besondereBehoerdeBesucht (AVG.Fristen.tagNr 2029 6 10) false = some false := by decide
 
 /-! ## Amtlicher Stimmzettel (§ 61) -/
@@ -237,10 +237,17 @@ example : akkreditierteZulaessig 2 = true ∧ akkreditierteZulaessig 3 = false �
     @nicht-modelliert 10001436/p61/abs2: Gestaltung.
     @nicht-modelliert 10001436/p61/abs3/satz1: Größe nach der Zahl der Listen.
     @nicht-modelliert 10001436/p61/abs3/satz3-8: Schrift, Farbe und Linien. -/
-def groesseGenuegt (breiteMm hoeheMm : Nat) : Bool := decide (210 ≤ breiteMm ∧ 297 ≤ hoeheMm)
+def groesseGenuegt (breiteMm hoeheMm : Nat) : Bool :=
+  decide (210 ≤ min breiteMm hoeheMm ∧ 297 ≤ max breiteMm hoeheMm)
 
-example : groesseGenuegt 210 297 = true ∧ groesseGenuegt 209 297 = false ∧ groesseGenuegt 210 296 = false := by
-  decide
+example : groesseGenuegt 210 297 = true ∧ groesseGenuegt 209 297 = false ∧ groesseGenuegt 210 296 = false ∧
+    groesseGenuegt 297 210 = true := by decide
+
+/-- § 61 Abs 4: Die erste Reserve in Prozent. -/
+def reserveProzent : Nat := 15
+
+/-- § 61 Abs 4: Die weitere Reserve in Prozent. -/
+def weitereReserveProzent : Nat := 5
 
 /-- § 61 Abs 4: Spanne der Reservestimmzettel (abgerundet, aufgerundet) zu `prozent` von `wahlberechtigte`; das
     Gesetz regelt keine Rundung. Die erste Reserve ist 15 %, die weitere 5 % für die Bezirksverwaltungsbehörde.
@@ -256,8 +263,8 @@ theorem reserve_spanne (p n : Nat) :
     (reserveSpanne p n).1 ≤ (reserveSpanne p n).2 ∧ (reserveSpanne p n).2 ≤ (reserveSpanne p n).1 + 1 := by
   simp only [reserveSpanne]; omega
 
-example : reserveSpanne 15 1000 = (150, 150) ∧ reserveSpanne 15 1001 = (150, 151) ∧
-    reserveSpanne 5 1001 = (50, 51) := by decide
+example : reserveSpanne reserveProzent 1000 = (150, 150) ∧ reserveSpanne reserveProzent 1001 = (150, 151) ∧
+    reserveSpanne weitereReserveProzent 1001 = (50, 51) := by decide
 
 /-- § 61 Abs 5 und 6: Unbefugte Handlungen mit Stimmzetteln. -/
 inductive Stimmzetteltat where
