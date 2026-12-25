@@ -8,7 +8,8 @@ import AustrianLawLean.SchFG.Schiffsfuehrer
 # Fragen: Boot, Schiff und Schifffahrtsbetrieb (Schifffahrtsgesetz 1997)
 
 Beispielfragen an die Module unter `SchFG`. Die Antworten gelten im Modell (siehe Dateikopf der Module) für den Stichtag
-1. Juli 2026, soweit nichts anderes gesagt ist. Keine Rechtsauskunft. Siehe README.
+1. Juli 2026, soweit nichts anderes gesagt ist, und für die Donau (auf Bodensee, Alpenrhein und sonstigen Privatgewässern
+gelten zum Teil andere Regeln, §§ 1, 3, 99, 116 SchFG). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Schifffahrt
@@ -16,10 +17,10 @@ namespace AustrianLawLean.Fragen.Schifffahrt
 open AustrianLawLean.Grundlagen.Wertung
 
 open AustrianLawLean.SchFG.Verkehr in
-/-- **Frage:** Ich fahre privat mit meinem Motorboot und habe 0,6 Promille. Gelte ich als durch Alkohol beeinträchtigt, und wird
-    mein Befähigungsausweis deshalb ausgesetzt? **Antwort:** Ja und nein: Ab 0,5 g/l gilt der Zustand jedenfalls als
+/-- **Frage:** Ich fahre privat mit meinem Motorboot und habe 0,6 Promille. Gelte ich als durch Alkohol beeinträchtigt, und ist das
+    ein Anlass nach § 125 Abs 2 Z 2? (Auf der Donau.) **Antwort:** Ja und nein: Ab 0,5 g/l gilt der Zustand jedenfalls als
     beeinträchtigt (§ 6 Abs 1 SchFG), Anlass für die Aussetzung wegen Alkohols ist außerhalb der gewerbsmäßigen Schifffahrt erst
-    0,8 g/l (§ 125 Abs 2 Z 2). Andere Gründe der Aussetzung sind nicht geprüft. -/
+    0,8 g/l (§ 125 Abs 2 Z 2). Ist die Beeinträchtigung offenbar, ist trotzdem nach § 125 Abs 1 auszusetzen (nicht gerechnet). -/
 theorem frage_privatboot_alkohol :
     alkoholBeeintraechtigt ⟨2026, 7, 1⟩ .sonstigeBeteiligte ⟨some 600, none⟩ = .ja ∧
     alkoholAnlass ⟨2026, 7, 1⟩ false ⟨some 600, none⟩ = some false := by decide
@@ -32,7 +33,8 @@ theorem frage_ausflugsschiff_alkohol :
     alkoholBeeintraechtigt ⟨2026, 7, 1⟩ .fuehrerGewerblich ⟨some 80, none⟩ = .offen := by decide
 
 open AustrianLawLean.SchFG.Verkehr in
-/-- **Frage:** Zu zweit unterrichten wir eine Gruppe auf einem See (keine Wasserstraße); eine Lehrperson ist 40, die andere 16
+/-- **Frage:** Zu zweit schulen wir gewerbsmäßig eine Gruppe auf einem See (keine Wasserstraße, nicht Bodensee) mit Booten, für die
+    kein Befähigungsausweis vorgeschrieben ist; eine Lehrperson ist 40, die andere 16
     Jahre alt. Geht das vom Alter her? **Antwort:** Ja, höchstens die Hälfte darf 16 sein (§ 5 Abs 2d). -/
 theorem frage_lehrteam_see :
     lehrteamAlterZulaessig ⟨2026, 7, 1⟩ false [⟨1986, 1, 1⟩, ⟨2010, 6, 1⟩] = some true := by decide
@@ -54,8 +56,8 @@ theorem frage_ruderboot :
 
 open AustrianLawLean.SchFG.Schiffsfuehrer in
 /-- **Frage:** Ich fahre zum Vergnügen ein Boot mit 4 kW Motor. Brauche ich ein Befähigungszeugnis? **Antwort:** Nein, unter 4,4
-    kW nicht (§ 119 Abs 1 Z 6). Ob das Boot eine Zulassung braucht, hängt vom Antrieb ab: Nur ein Elektroantrieb mit
-    Akkumulatoren unter 4,4 kW ist davon ausgenommen. -/
+    kW nicht (§ 119 Abs 1 Z 6). Ob das Boot eine Zulassung braucht, hängt vom Antrieb ab: Nach dem Antrieb ist nur ein Elektroantrieb mit Akkumulatoren unter
+    4,4 kW ausgenommen (andere Ausnahmen, etwa für Beiboote, bleiben). -/
 theorem frage_kleiner_motor :
     befaehigungEntbehrlich ⟨2026, 7, 1⟩ true 4000 = some true ∧
     AustrianLawLean.SchFG.Zulassung.ausgenommen ⟨2026, 7, 1⟩
@@ -80,8 +82,8 @@ open AustrianLawLean.SchFG.Konzession in
 theorem frage_verlaesslich : verlaesslichkeit ⟨2026, 7, 1⟩ ⟨4, 0, true, false⟩ = .nein := by decide
 
 open AustrianLawLean.SchFG.Strafen in
-/-- **Frage:** Wie hoch ist die Geldstrafe, wenn ich beim Schiffführen mit gefährlichen Gütern nicht geeignet bin? **Antwort:**
-    Ja, hier gilt die höhere Spanne: 726 bis 50 870 Euro (§ 42 Abs 3), statt 72 bis 3 633 Euro. -/
+/-- **Frage:** Ich führe ein Schiff mit gefährlichen Gütern und bin dafür nicht geeignet. Gilt die höhere Strafspanne?
+    **Antwort:** Ja, 726 bis 50 870 Euro (§ 42 Abs 3) statt 72 bis 3 633 Euro, sofern die Tat nicht gerichtlich strafbar ist. -/
 theorem frage_gefahrgut_strafe :
     rahmen ⟨2026, 7, 1⟩ .gefaehrlicheGueter = some ⟨72600, 5087000⟩ ∧ rahmen ⟨2026, 7, 1⟩ .polizei = some ⟨7200, 363300⟩ := by
   decide

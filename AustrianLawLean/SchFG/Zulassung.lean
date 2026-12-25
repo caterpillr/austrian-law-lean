@@ -23,6 +23,13 @@ Zitate (Wortlaut RIS):
   Zulassung verpflichtet, binnen zwei Wochen die Zulassungsurkunde und gegebenenfalls das Gefahrgut-Zulassungszeugnis der
   Behörde zurückzustellen.“
 
+## Geltungsbeginn
+
+Die §§ 101, 102 und 106 in der Fassung ab 1. Dezember 2018 (BGBl. I Nr. 82/2018, § 158 Abs 14 nennt einzelne Änderungen). Für frühere
+Zeiten sagt das Modell nichts.
+**Örtlich:** vorausgesetzt ist ein Gewässer, auf dem der 6. Teil gilt (§ 99): nicht Bodensee und Rheinstrecken des § 1 Abs 4, und auf
+sonstigen schiffbaren Privatgewässern nur gewerbsmäßige Schifffahrt, Vermietung oder andere gewerbliche Zwecke.
+
 ## Rechtsprechung
 
 * VwGH 21. Juni 2017, Ra 2017/03/0058 (ECLI:AT:VWGH:2017:RA2017030058.L01, zur Schiffstechnikverordnung 2009 und zu § 106
@@ -38,10 +45,11 @@ Abgefragt am 25. Dezember 2026 (RIS, Rechtssätze zur Norm ‚SchFG‘): Justiz 
   ausgenommen, darüber bis 15 m nur ohne Aufbauten und Wohneinrichtungen.
 * **Beim Erlöschen durch Zeitablauf ist die Urkunde nicht zurückzustellen (`zeitablauf_keine_rueckgabe`).**
 
-**Annahmen und Lesarten:** (1) Die Länge ist die des § 2 Z 15, in Zentimetern; die Antriebsleistung in Watt (‚weniger als 4,4
+**Annahmen und Lesarten:** (0) `.ruder` und `.segel` sind nur Fahrzeuge mit ausschließlich Muskel- bzw. Windantrieb (§ 2 Z 8 und 9); ein Segelboot mit
+mitgeführtem Motor ist ein Motorfahrzeug (Z 7). (1) Die Länge ist die des § 2 Z 15, in Zentimetern; die Antriebsleistung in Watt (‚weniger als 4,4
 kW‘: unter 4400). (2) ‚Nicht mehr als drei Monate‘ wird vom Tag der ersten Inbetriebnahme gerechnet (Jahrestag im Monat,
 § 902 Abs 2 ABGB, Lesart). (3) Die Zweiwochenfrist des § 106 Abs 3 rechnet ab dem Tag des Erlöschens oder des Wirksamwerdens des
-Widerrufs; ob sie sich auf einen Werktag verschiebt, wählt der Aufrufer (`regel`). (4) Für Tage vor dem 1. Dezember 2018 sagt
+Widerrufs; ob sie sich auf einen Werktag verschiebt, wählt der Aufrufer (`regel`). (4) Vor dem 1. Dezember 2018 sagt
 das Modell nichts.
 
 ## Nicht modelliert

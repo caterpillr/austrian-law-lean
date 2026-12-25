@@ -16,6 +16,13 @@ Zitate (Wortlaut RIS):
 * **§ 156 Abs 6 (Schluss):** „bis längstens 17. Jänner 2032 als Befähigungsausweise gemäß dem 2. Hauptstück dieses Teils.“
 * **§ 156 Abs 7:** „vor dem 18. Jänner 2022 ausgestellt wurden, bis längstens 17. Jänner 2042 weiter.“
 
+## Geltungsbeginn
+
+§ 117 ab 24. Juli 2025 (BGBl. I Nr. 35/2025), die übrigen ab 17. Jänner 2022 (BGBl. I Nr. 230/2021, § 158 Abs 16); alte Ausweise nach
+§ 156. Für frühere Zeiten sagt das Modell nichts.
+**Örtlich:** vorausgesetzt ist ein Gewässer, auf dem der 7. Teil gilt (§ 116): nicht Bodensee und Rheinstrecken des § 1 Abs 4 (außer § 125),
+und auf sonstigen schiffbaren Privatgewässern nur gewerbsmäßige Schifffahrt, Vermietung oder andere gewerbliche Zwecke.
+
 ## Rechtsprechung
 
 Zu den modellierten Absätzen ist kein einschlägiger Rechtssatz gefunden. Abgefragt am 25. Dezember 2026 (RIS, Rechtssätze zur Norm ‚SchFG‘): Justiz zu den §§ 6, 42, 76, 79, 85, 101, 106, 155 und 156 keine Treffer, zu § 117 ein Rechtssatz zu einer früheren Gliederung (RS0053060, § 117 Z 7, Frachtrecht); VwGH alle 16 Treffer angesehen. Entscheidungstexte und LVwG nicht abgefragt.
@@ -29,7 +36,8 @@ Zu den modellierten Absätzen ist kein einschlägiger Rechtssatz gefunden. Abgef
 
 **Annahmen und Lesarten:** (1) Maße in Zentimetern, das Volumen aus Länge mal Breite mal Tiefgang in Kubikzentimetern (100 m³
 = 100 000 000 cm³). (2) Die Strom-Kilometer-Strecken des § 121 werden in Metern mit eingeschlossenen Endpunkten gelesen. (3)
-‚Bis längstens 17. Jänner‘ schließt diesen Tag ein. (4) Vor dem Beginn der zitierten Fassung sagt das Modell nichts.
+‚Bis längstens 17. Jänner‘ schließt diesen Tag ein. Ein österreichischer Ausweis, der den Richtlinien 91/672/EWG oder
+96/50/EG entspricht, ist als `.richtlinie` einzugeben, nicht als `.oesterreichischAlt`. (4) Vor dem Beginn der zitierten Fassung sagt das Modell nichts.
 
 ## Nicht modelliert
 
@@ -79,8 +87,8 @@ def unionsFahrzeug (f : Fahrzeugart) : Bool :=
 /-- § 117 Abs 2 und 3: Braucht die Decksmannschaft auf einer Wasserstraße oder dem Inn-Abschnitt Passau ein
 Unionsbefähigungszeugnis? `none` vor dem 24. Juli 2025.
 @key 10012703/p117/abs3 -/
-def unionszeugnisNoetig (tag : Datum) (wasserstrasseOderInnAbschnitt : Bool) (f : Fahrzeugart) (a : Ausnahme117) : Option Bool :=
-  if Datum.lt tag ⟨2025, 7, 24⟩ then none
+def unionszeugnisNoetig (stichtag : Datum) (wasserstrasseOderInnAbschnitt : Bool) (f : Fahrzeugart) (a : Ausnahme117) : Option Bool :=
+  if Datum.lt stichtag ⟨2025, 7, 24⟩ then none
   else some (wasserstrasseOderInnAbschnitt && unionsFahrzeug f &&
     !(a.sportErholung || a.nichtFreiFahrendeFaehre || a.behoerdeOderRettung))
 
@@ -102,8 +110,8 @@ theorem unionszeugnis_grenzen :
 /-- § 119 Abs 1 Z 6 SchFG: Braucht die Führung eines Motorfahrzeugs für Sport oder Erholung wegen der Antriebsleistung kein
 Befähigungszeugnis? `none` vor dem 17. Jänner 2022.
 @key 10012703/p119/abs1/z6 -/
-def befaehigungEntbehrlich (tag : Datum) (sportErholung : Bool) (leistungW : Nat) : Option Bool :=
-  if Datum.lt tag ⟨2022, 1, 17⟩ then none else some (sportErholung && decide (leistungW < 4400))
+def befaehigungEntbehrlich (stichtag : Datum) (sportErholung : Bool) (leistungW : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨2022, 1, 17⟩ then none else some (sportErholung && decide (leistungW < 4400))
 
 /-- Ein kleiner Elektroantrieb braucht weder Zeugnis (§ 119 Abs 1 Z 6) noch Zulassung (§ 101 Abs 1 Z 6); ein gleich starker
 Verbrennungsmotor braucht kein Zeugnis, aber die Zulassung. -/
@@ -122,8 +130,8 @@ theorem befaehigung_grenzen :
 /-- § 121 SchFG: Liegt der Strom-Kilometer der Donau (in Metern) in einem Abschnitt mit besonderen Risiken? `none` vor dem 17.
 Jänner 2022.
 @key 10012703/p121 -/
-def besonderesRisiko (tag : Datum) (stromMeter : Nat) : Option Bool :=
-  if Datum.lt tag ⟨2022, 1, 17⟩ then none
+def besonderesRisiko (stichtag : Datum) (stromMeter : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨2022, 1, 17⟩ then none
   else some ((decide (2074000 ≤ stromMeter) && decide (stromMeter ≤ 2081000)) ||
     (decide (2001000 ≤ stromMeter) && decide (stromMeter ≤ 2036000)) ||
     (decide (1880000 ≤ stromMeter) && decide (stromMeter ≤ 1920000)))
@@ -139,7 +147,7 @@ theorem risiko_grenzen :
 
 /-- Die Art eines alten Befähigungsausweises nach § 156. -/
 inductive Altausweis where
-  /-- Abs 1: Patent oder Ausweis nach österreichischem Recht. -/
+  /-- Abs 1: Patent oder Ausweis nach österreichischem Recht, der nicht unter Abs 6 (Richtlinien) oder Abs 7 (Fähren) fällt. -/
   | oesterreichischAlt
   /-- Abs 6: Ausweis nach den Richtlinien 91/672/EWG oder 96/50/EG, auch eines anderen EU- oder EWR-Staates. -/
   | richtlinie
@@ -157,12 +165,12 @@ Ausstellung, weil § 156 Abs 7 sie nicht regelt.
 @key 10012703/p156/abs3
 @key 10012703/p156/abs6
 @key 10012703/p156/abs7 -/
-def altausweisGilt (art : Altausweis) (ausgestellt tag : Datum) : Option Bool :=
-  if Datum.lt tag ⟨2022, 1, 17⟩ then none
+def altausweisGilt (art : Altausweis) (ausgestellt stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag ⟨2022, 1, 17⟩ then none
   else match art with
     | .oesterreichischAlt => some true
-    | .richtlinie | .anerkennung => some (Datum.le tag ⟨2032, 1, 17⟩)
-    | .faehre => if Datum.lt ausgestellt ⟨2022, 1, 18⟩ then some (Datum.le tag ⟨2042, 1, 17⟩) else none
+    | .richtlinie | .anerkennung => some (Datum.le stichtag ⟨2032, 1, 17⟩)
+    | .faehre => if Datum.lt ausgestellt ⟨2022, 1, 18⟩ then some (Datum.le stichtag ⟨2042, 1, 17⟩) else none
 
 /-- Am 18. Jänner 2032 ist ein Fähren-Ausweis noch gültig, ein Ausweis nach der Richtlinie nicht mehr. -/
 theorem faehre_laenger :
@@ -195,8 +203,8 @@ structure Entziehungsgruende where
 
 /-- § 126 Abs 1: Ist ein österreichisches Zeugnis zu entziehen? Jeder Grund genügt. `none` vor dem 17. Jänner 2022.
 @key 10012703/p126/abs1 -/
-def zuEntziehen (tag : Datum) (g : Entziehungsgruende) : Option Bool :=
-  if Datum.lt tag ⟨2022, 1, 17⟩ then none
+def zuEntziehen (stichtag : Datum) (g : Entziehungsgruende) : Option Bool :=
+  if Datum.lt stichtag ⟨2022, 1, 17⟩ then none
   else some (g.erfordernisWeggefallen || g.wiederholtGrob || g.nachpruefung || g.anderesZeugnis || g.nachweisNichtVorgelegt)
 
 /-- Beispiele: jeder Grund allein genügt. -/
@@ -212,8 +220,8 @@ theorem entziehung_gruende :
 /-- § 134 Abs 2 SchFG: Die Prüfung ist bestanden, wenn alle theoretischen Teile und der praktische Teil bestanden sind. Ohne
 theoretischen Teil gibt es keine Prüfung im Sinne der Bestimmung (`none`); ebenso vor dem 17. Jänner 2022.
 @key 10012703/p134/abs2 -/
-def pruefungBestanden (tag : Datum) (theorie : List Bool) (praxis : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2022, 1, 17⟩ || theorie.isEmpty then none else some (theorie.all id && praxis)
+def pruefungBestanden (stichtag : Datum) (theorie : List Bool) (praxis : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2022, 1, 17⟩ || theorie.isEmpty then none else some (theorie.all id && praxis)
 
 /-- Beispiele. -/
 theorem pruefung_beispiele :

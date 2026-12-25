@@ -16,6 +16,12 @@ Zitate (Wortlaut RIS):
   Euro zu bestrafen“
 * **§ 42 Abs 2 Z 2:** „der Versuch ist strafbar“ (ebenso Z 2a).
 
+## Geltungsbeginn
+
+Jede Bestimmung ab dem oben genannten Tag (`gueltigAb`); § 42 Abs 4 wurde zum 1. Jänner 2026 geändert (§ 158 Abs 18). Für frühere
+Taten sagt das Modell nichts.
+**Örtlich:** vorausgesetzt ist, dass der jeweilige Teil auf dem Gewässer gilt (§§ 1, 3, 99, 116).
+
 ## Rechtsprechung
 
 * VwGH 27. Jänner 2011, 2009/03/0105 (ECLI:AT:VWGH:2011:2009030105.X02): Das Errichten einer Schifffahrtsanlage ohne Bewilligung
@@ -26,7 +32,7 @@ Abgefragt am 25. Dezember 2026 (RIS, Rechtssätze zur Norm ‚SchFG‘): Justiz 
 ## Befunde
 
 * **Fünf der sechs Bestimmungen nennen dieselbe Spanne von 72 bis 3 633 Euro (`grundrahmen_gleich`).** Nur § 42 Abs 3
-  (gefährliche Güter) hat eine höhere Spanne, deren Untergrenze das Zehnfache ist.
+  (gefährliche Güter) hat eine höhere Spanne.
 * **Die Subsidiarität ist verschieden formuliert (`strenger_andere_nur_paragraph_42`):** § 42 Abs 1 tritt auch hinter eine
   strengere Strafe nach anderen Verwaltungsvorschriften zurück, § 42 Abs 3 und die §§ 72, 88, 97 und 114 nennen nur die
   Gerichtszuständigkeit; § 155 nennt gar keine Ausnahme. Für die gerichtlich strafbare Tat ist das Ergebnis trotzdem bei allen
@@ -36,7 +42,7 @@ Abgefragt am 25. Dezember 2026 (RIS, Rechtssätze zur Norm ‚SchFG‘): Justiz 
 Dass § 155 ohne eigene Ausnahme gerichtlich strafbare Taten trotzdem nicht erfasst, folgt aus § 22 Abs 1 VStG (Lesart, weil
 der Text des § 155 schweigt). (3) Ein Tatbestand mit strengerer Strafe nach anderen Verwaltungsvorschriften hindert die übrigen
 Bestimmungen im Modell nicht; dort bleiben die allgemeinen Regeln über das Zusammentreffen (§ 22 Abs 2 VStG) unberührt. (4)
-Für Tage vor dem Beginn der zitierten Fassung sagt das Modell nichts.
+Für frühere Zeiten sagt das Modell nichts.
 
 ## Nicht modelliert
 
@@ -113,7 +119,7 @@ theorem grundrahmen_gleich (s : Datum) (t : Tatbereich) (ht : t ≠ .gefaehrlich
 /-- Beispiel zum Satz. -/
 example := grundrahmen_gleich ⟨2026, 7, 1⟩ .anlagen (by decide) ⟨7200, 363300⟩ (by decide)
 
-/-- Beispiele: die höhere Spanne bei gefährlichen Gütern (Untergrenze 726 Euro, das Zehnfache) und die Fassungsgrenzen. -/
+/-- Beispiele: die höhere Spanne bei gefährlichen Gütern (Untergrenze 726 Euro) und die Fassungsgrenzen. -/
 theorem rahmen_grenzen :
     rahmen ⟨2026, 1, 1⟩ .gefaehrlicheGueter = some ⟨72600, 5087000⟩ ∧
     rahmen ⟨2025, 12, 31⟩ .gefaehrlicheGueter = none ∧
