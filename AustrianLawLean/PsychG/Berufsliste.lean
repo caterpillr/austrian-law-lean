@@ -67,7 +67,8 @@ hier sind vom Fach unabhängig.
 * §§ 20 und 29 Abs 2 Z 1 verweisen auf „§ 21 Abs. 1 Z 3“ (§ 30 Abs 1 Z 3), den Verzicht. Seit 1. 1. 2025 regelt § 21
   Abs 1 die Beendigung der Berufstätigkeit und hat keine Ziffern; der Verzicht steht in § 21a (§ 30a) und führt zum
   Ruhen. In der Fassung bis 31. 12. 2024 (`NOR40179778`) war § 21 Abs 1 Z 3 der Verzicht. Ob eine Person mit
-  ruhender Berechtigung die Bezeichnung privat mit Zusatz führen darf, ist im Modell `offen`.
+  ruhender Berechtigung oder nach Beendigung der Berufstätigkeit die Bezeichnung privat mit Zusatz führen darf, ist im
+  Modell `offen`.
 
 ## Nicht modelliert
 
@@ -231,17 +232,18 @@ example :
   decide
 
 /-- §§ 21b, 30b Abs 11 (bis 31. 12. 2024 § 21 Abs 8 alt): Wiedereintragung nach Entzug mangels
-Vertrauenswürdigkeit frühestens fünf Jahre nach rechtskräftiger Entziehung. Das ist nur die Zeitschranke; der
+Vertrauenswürdigkeit frühestens fünf Jahre nach rechtskräftiger Entziehung (nach § 21 Abs 8 alt: nach der Streichung,
+deren Tag dann einzugeben ist). Das ist nur die Zeitschranke; der
 Nachweis der Aufarbeitung kommt dazu. § 21b Abs 11 nennt die Wiedereintragung; das Modell stellt auf den Tag des
 Antrags ab und sagt damit nichts über eine spätere Entscheidung über einen verfrühten Antrag. Für Anträge vor dem 1. 1. 2025 `offen`. -/
 def sperreAbgelaufen (rechtskraft antrag : Datum) : Wertung :=
   if Datum.lt antrag inkraft2025 then .offen
   else Wertung.ofBool (Datum.lt (rechtskraft.plusJahre 5) antrag)
 
-/-- Rechtskraft am 30. 4. 2023: Die fünf Jahre laufen am 30. 4. 2028 ab, „nach Ablauf“ ist also frühestens der
-1. 5. 2028. -/
+/-- Rechtskraft am 30. 4. 2025: Die fünf Jahre laufen am 30. 4. 2030 ab, „nach Ablauf“ ist also frühestens der
+1. 5. 2030. -/
 theorem sperre_fuenf_jahre :
-    sperreAbgelaufen ⟨2023, 4, 30⟩ ⟨2028, 4, 30⟩ = .nein ∧ sperreAbgelaufen ⟨2023, 4, 30⟩ ⟨2028, 5, 1⟩ = .ja := by
+    sperreAbgelaufen ⟨2025, 4, 30⟩ ⟨2030, 4, 30⟩ = .nein ∧ sperreAbgelaufen ⟨2025, 4, 30⟩ ⟨2030, 5, 1⟩ = .ja := by
   decide
 
 /-- §§ 21a, 30a Abs 1 bis 3: Ruhen durch Verzicht (wirksam mit Eintreffen der Anzeige) oder durch eine Maßnahme nach
@@ -326,7 +328,8 @@ example :
 structure Titellage where
   /-- In die Liste eingetragen und zur selbständigen Ausübung berechtigt. -/
   eingetragenUndBerechtigt : Bool
-  /-- Berechtigung ruht wegen Verzichts (§§ 21a, 30a). -/
+  /-- Berechtigung ruht wegen Verzichts (§§ 21a, 30a), oder die Berufstätigkeit ist seit 2025 beendet (§§ 21, 30 Abs 1);
+  für beide Fälle ist offen, wohin der Verweis der §§ 20, 29 Abs 2 Z 1 heute führt. -/
   verzichtet : Bool
   /-- Berechtigung ist bis 31. 12. 2024 durch Verzicht erloschen (§ 21 Abs 1 Z 3 alt, § 30 Abs 1 Z 3 alt). -/
   altverzicht : Bool
@@ -338,8 +341,8 @@ structure Titellage where
   mitZusatz : Bool
 
 /-- §§ 20, 29 Abs 1 bis 3: darf die Bezeichnung führen. Wer bis 2024 durch Verzicht die Berechtigung verlor, ist vom
-Wortlaut der Z 1 erfasst (privat, mit Zusatz). Beim Ruhen durch Verzicht seit 2025 ging der Verweis ins Leere:
-`offen`. Wer eingetragen ist, in Österreich nicht ausübt und die Bezeichnung nicht privat mit Zusatz führt: `offen`
+Wortlaut der Z 1 erfasst (privat, mit Zusatz). Beim Ruhen durch Verzicht und bei der Beendigung der Berufstätigkeit
+seit 2025 geht der Verweis ins Leere: `offen`. Wer eingetragen ist, in Österreich nicht ausübt und die Bezeichnung nicht privat mit Zusatz führt: `offen`
 (Abs 2 sagt nur, was er jedenfalls darf). Für Tage vor 2025 `offen`. -/
 def darfBezeichnung (stichtag : Datum) (l : Titellage) : Wertung :=
   if Datum.lt stichtag inkraft2025 then .offen

@@ -31,9 +31,11 @@ theorem frage_anzeige_gegen_willen :
 
 open AustrianLawLean.PsychG.Berufspflichten in
 /-- **Frage:** Darf meine Klinische Psychologin die Sitzung nur per Telefon abhalten, weil ich weit weg wohne?
-    **Antwort:** Nein. § 32a PlG erlaubt IT-gestützte oder fernmündliche Leistungen nur „jeweils synchron audio- und
-    videobasiert“; das Modell liest das auch für Telefonate so. -/
-theorem frage_nur_telefon : onlineZulaessig ⟨2026, 6, 1⟩ .ja true false .ja = .nein := by decide
+    **Antwort:** Offen. § 32a PlG erlaubt Leistungen „IT-gestützt (Informationstechnologie-gestützt) oder fernmündlich
+    jeweils synchron audio- und videobasiert“. Ob auch das Telefonat ein Bild braucht, sagt der Text nicht klar. Mit Bild ist
+    es erlaubt, wenn die übrigen Bedingungen erfüllt sind. Angenommen ist, dass die Entfernung die Notwendigkeit begründet,
+    beide einverstanden und die Berufspflichten gewahrt sind. -/
+theorem frage_nur_telefon : onlineZulaessig ⟨2026, 6, 1⟩ .ja true .offen .ja = .offen := by decide
 
 open AustrianLawLean.PsychG.Berufspflichten in
 /-- **Frage:** Meine Klinische Psychologin ist selbständig und hat eine Haftpflichtversicherung über 999 999 Euro je

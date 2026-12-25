@@ -32,11 +32,15 @@ geben die Funktionen dazu `offen`. §§ 35 und 36 gelten in der Fassung ab 25. 5
 ## Lesarten
 
 * **Beginn der zehn Jahre (§ 35 Abs 3):** Der Text nennt kein Ereignis. Das Modell rechnet `ja` bis zehn Jahre nach
-  der Maßnahme, `nein` erst zehn Jahre nach dem Ende der Behandlung, dazwischen `offen`.
+  der Maßnahme, `nein` erst zehn Jahre nach dem Ende der Behandlung, dazwischen `offen`. Für Maßnahmen vor dem
+  1. 7. 2014 (Psychologengesetz BGBl. Nr. 360/1990, nicht gelesen) ist das Ergebnis `offen`.
 * **Fünf Jahre Fortbildung (§ 33 Abs 1):** ‚Innerhalb eines Zeitraumes von fünf Jahren‘ rechnet das Modell für ein
   vom Aufrufer gewähltes Fünfjahresfenster; ob rollierend oder in festen Blöcken, sagt der Text nicht.
-* **Nur mit Bild (§ 32a):** Das Modell liest ‚synchron mit Audio und Video‘ als Bedingung und verneint das reine
-  Telefonat. Gegenlesart: § 32a regelt nur die Online-Ausübung mit Audio und Video und sagt über das Telefon nichts.
+* **Nur Telefon, ohne Bild (§ 32a):** Der Text nennt neben dem IT-gestützten Weg auch den fernmündlichen, verlangt aber
+  ‚jeweils‘ Ton und Bild. Entweder braucht auch das Telefonat ein Bild, oder ‚jeweils‘ verteilt Ton und Bild auf die
+  beiden Wege, und beim Telefon genügt der Ton. Das Modell lässt das reine Telefonat `offen` (`nur_telefon_lesarten`).
+  Die Erläuterungen (ErläutRV 2503 BlgNR 27. GP, Zu § 27a Musiktherapiegesetz, § 32a Psychologengesetz 2013, und zum
+  Vorbild Zu § 39 PThG 2024) sagen zum Telefonat ohne Bild nichts.
 
 ## Spannungen
 
@@ -91,16 +95,24 @@ example : behandlungZulaessig true false false = .nein ∧ behandlungZulaessig t
 /-- § 32a: Online-Ausübung nur bei fachlich oder örtlich begründeter Notwendigkeit, im Einvernehmen, synchron mit
 Audio und Video und unter Einhaltung der Berufspflichten, der Verschwiegenheit und der Barrierefreiheit (Wertung).
 Die Begründung der Notwendigkeit ist zu dokumentieren (Abs 2): Die Dokumentation ist eine eigene Pflicht und keine
-Bedingung der Zulässigkeit. -/
-def onlineZulaessig (stichtag : Datum) (notwendig : Wertung) (einvernehmen synchronAudioVideo : Bool)
-    (pflichtenGewahrt : Wertung) : Wertung :=
+Bedingung der Zulässigkeit. `synchronAudioVideo` ist beim reinen Telefonat `offen` (Lesarten siehe Kopf), bei E-Mail
+oder Chat `nein`. -/
+def onlineZulaessig (stichtag : Datum) (notwendig : Wertung) (einvernehmen : Bool)
+    (synchronAudioVideo pflichtenGewahrt : Wertung) : Wertung :=
   if Datum.lt stichtag inkraft2025 then .offen
-  else Wertung.und (Wertung.ofBool (einvernehmen && synchronAudioVideo)) (Wertung.und notwendig pflichtenGewahrt)
+  else Wertung.und (Wertung.und (Wertung.ofBool einvernehmen) synchronAudioVideo) (Wertung.und notwendig pflichtenGewahrt)
 
-/-- Ein reines Telefonat (ohne Video) ist nicht zulässig, egal wie die Wertungen ausfallen. -/
-theorem ohne_video_nein_plg (s : Datum) (hs : Datum.lt s inkraft2025 = false) (n p : Wertung) (e : Bool) :
-    onlineZulaessig s n e false p = .nein := by
+/-- Nicht synchron oder ohne Ton und Bild (etwa per E-Mail): nicht zulässig, egal wie die Wertungen ausfallen. -/
+theorem asynchron_nein_plg (s : Datum) (hs : Datum.lt s inkraft2025 = false) (n p : Wertung) (e : Bool) :
+    onlineZulaessig s n e .nein p = .nein := by
   unfold onlineZulaessig; rw [hs]; cases e <;> cases n <;> cases p <;> rfl
+
+/-- Ein reines Telefonat, sonst alles erfüllt: Das Ergebnis hängt allein an der Lesart des § 32a Abs 1. Ohne
+Einvernehmen ist es jedenfalls unzulässig. -/
+theorem nur_telefon_lesarten :
+    onlineZulaessig ⟨2026, 6, 1⟩ .ja true .offen .ja = .offen ∧ onlineZulaessig ⟨2026, 6, 1⟩ .ja true .ja .ja = .ja ∧
+    onlineZulaessig ⟨2026, 6, 1⟩ .ja true .nein .ja = .nein ∧ onlineZulaessig ⟨2026, 6, 1⟩ .ja false .offen .ja = .nein ∧
+    onlineZulaessig ⟨2024, 12, 31⟩ .ja true .ja .ja = .offen := by decide
 
 /-- § 33 Abs 1: mindestens 150 Einheiten Fortbildung und Supervision in fünf Jahren, für in die Liste
 Eingetragene. `einheitenImFenster` zählt ein abgelaufenes Fünfjahresfenster; vorher ist noch nichts verletzt.
@@ -113,17 +125,20 @@ example : fortbildungErfuellt true 149 = some false ∧ fortbildungErfuellt true
     fortbildungErfuellt false 0 = none := by decide
 
 /-- § 35 Abs 3: Aufbewahrungspflicht am Tag `heute` für eine Maßnahme am Tag `massnahme`, deren Behandlung am Tag
-`behandlungsende` endete (Lesarten zum Beginn siehe Kopf). -/
+`behandlungsende` endete (Lesarten zum Beginn siehe Kopf). Maßnahmen vor dem 1. 7. 2014: `offen`. -/
 def aufbewahren (massnahme behandlungsende heute : Datum) : Wertung :=
-  if Datum.le heute (massnahme.plusJahre 10) then .ja
+  if Datum.lt massnahme ⟨2014, 7, 1⟩ then .offen
+  else if Datum.le heute (massnahme.plusJahre 10) then .ja
   else if Datum.lt (behandlungsende.plusJahre 10) heute then .nein
   else .offen
 
-/-- Maßnahme 2016, Behandlung bis 2018: 2026 noch `ja`, 2027 `offen`, ab 2. 3. 2028 `nein`. -/
+/-- Maßnahme 2016, Behandlung bis 2018: 2026 noch `ja`, 2027 `offen`, ab 2. 3. 2028 `nein`; Maßnahme vor dem 1. 7. 2014 `offen`. -/
 example :
     aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧
     aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2027, 3, 1⟩ = .offen ∧
-    aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by decide
+    aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein ∧
+    aufbewahren ⟨2014, 6, 30⟩ ⟨2014, 6, 30⟩ ⟨2020, 1, 1⟩ = .offen ∧
+    aufbewahren ⟨2014, 7, 1⟩ ⟨2014, 7, 1⟩ ⟨2020, 1, 1⟩ = .ja := by decide
 
 /-- § 35 Abs 4: Wer beim Tod die Dokumentation außerhalb von Einrichtungen Tätiger übernimmt: die rechtzeitig
 schriftlich benannte Person außerhalb einer Einrichtung, die schriftlich eingewilligt hat, sonst ein vom

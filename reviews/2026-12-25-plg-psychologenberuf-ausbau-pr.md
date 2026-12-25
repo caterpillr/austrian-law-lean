@@ -86,7 +86,14 @@ Begründung zu §§ 12a bis 12k („eigener Weg zur Berechtigung“) passt nicht
 |---|---|
 | 2.1 | `spezialisierungenZulaessig`: bei kurzem Curriculum ohne Kenntnisse `nein` (Beispiel ergänzt). |
 | 2.2 | `ruht`: eine geltende Maßnahme wird vor dem Altverzicht ausgewertet. Ein Altverzicht ohne Maßnahme bleibt `offen` (er führte zum Erlöschen, Wiedereintragung nicht geprüft). |
-| 3.1 | Lesart und Gegenlesart zum Telefonat stehen im Kopf von `Berufspflichten`. |
+| 3.1 | Das reine Telefonat ist jetzt `offen` (`nur_telefon_lesarten`, `frage_nur_telefon`), beide Lesarten stehen im Kopf von `Berufspflichten`. Die Erläuterungen (ErläutRV 2503 BlgNR 27. GP) sagen dazu nichts. |
 | 3.2 | Docstring von `eintragungsfaehig` nennt, was nicht mitgeprüft ist. |
 | 4.1 bis 4.6 | Docstrings, Lesart zu § 8 Abs 3 und Annahme der Frage zur Eintragung ergänzt. |
 | Hinweis Befund | „gehen ins Leere“ in `site/befunde.md` berichtigt. |
+
+## Nachtrag aus der Schlussdurchsicht
+
+* `darfBezeichnung`: Die Beendigung der Berufstätigkeit (§§ 21, 30 Abs 1 seit 2025) hatte kein eigenes Merkmal, das Ergebnis wäre
+  „nein“ gewesen. Sie zählt jetzt wie der Verzicht seit 2025 zum Feld `verzichtet`, privat mit Zusatz also `offen`.
+* `aufbewahren`: Maßnahmen vor dem 1. 7. 2014 sind `offen`.
+* `sperre_fuenf_jahre`: Das Beispiel rechnet jetzt eine Entziehung nach geltendem Recht (2025), nicht eine Streichung nach § 21 alt.
