@@ -7,7 +7,7 @@ import AustrianLawLean.LandesProstitution.Gemeinsam
 # Steiermärkisches Prostitutionsgesetz (Verfahren: Verlässlichkeit, Entziehung, Schließung, Versuch, Fristen, Übergang)
 
 Fassung: RIS, Landesrecht konsolidiert Steiermark, „Fassung vom 25.12.2026“; Gesetzesnummer 20000301. Dokumentnummern:
-§ 6 LST40033177, § 8 LST40004764, § 10 LST40033178, § 11 LST40011227, § 15 LST40033179, § 16 LST40004775, § 17 LST40004778.
+§ 6 LST40033177, § 8 LST40004764, § 10 LST40033178, § 11 LST40011227, § 15 LST40033179, § 16 LST40004775, § 16b LST40004777, § 17 LST40004778.
 Abgefragt am 25. Dezember 2026.
 
 § 6 Z 3 Stmk. ProstG: „verläßlich sind; Verläßlichkeit ist jedenfalls dann nicht gegeben, wenn“
