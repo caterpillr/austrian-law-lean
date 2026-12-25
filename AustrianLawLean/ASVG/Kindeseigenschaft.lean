@@ -162,6 +162,13 @@ theorem unmoegliche_monate :
     angehoerig (ohneGrund 20) ja 35 nein = some nein ∧ angehoerig (ohneGrund 28) ja 12 nein = some ja ∧
     angehoerig (ohneGrund 50) nein 0 nein = some nein := by decide
 
+/-- Die Grenzen der möglichen Monate: mit 20 höchstens 35 seit dem 18. Geburtstag, mit 28 oder 50 mindestens die vollen Jahre seit
+dem 27. -/
+theorem monatePassen_grenzen :
+    monatePassen 20 35 = true ∧ monatePassen 20 36 = false ∧ monatePassen 18 11 = true ∧ monatePassen 18 12 = false ∧
+    monatePassen 28 12 = true ∧ monatePassen 28 11 = false ∧ monatePassen 50 276 = true ∧ monatePassen 50 275 = false ∧
+    monatePassen 17 999 = true := by decide
+
 /-- Erwerbslos: höchstens 24 Monate, und nur in der Krankenversicherung. -/
 theorem erwerbslos_24_monate_asvg :
     angehoerig (ohneGrund 20) ja 23 nein = some ja ∧ angehoerig (ohneGrund 20) ja 24 nein = some nein := by decide

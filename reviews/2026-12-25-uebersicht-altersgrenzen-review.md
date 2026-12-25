@@ -240,3 +240,44 @@ K1: 4 · K2: 9 · K3: 4 · K4: 7
 - K4-1 bis K4-7 Formulierungen.
 
 Urteil: **nicht reif**.
+
+## Erledigung
+
+Alle Befunde am Normtext geprüft (RIS, 25. 12. 2026); keiner wurde verworfen. Kein veröffentlichtes Ergebnis älterer Module hat sich geändert
+(nur neue Definitionen), daher kein Eintrag in `CORRECTIONS.md`.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | Zeile ‚Reisepass oder Personalausweis‘ (§§ 8, 19 PassG); Satz ‚Zum Personalausweis steht hier nichts‘ gestrichen. Fingerabdrücke bleiben beim Reisepass. |
+| K1-2 | Zeile nennt den ordentlichen Zivildienst und die Heranziehung bis 50 bei Katastrophen; neu `ZDG.Dauer.ausserordentlicheZivildienstPflicht` (§ 21 Abs 3). |
+| K1-3 | Zeile 25 nur Kategorie B; neue Zeile 21 für Kategorie C mit neuer Funktion `waffenbesitzkarteC` (§ 35 Abs 1). |
+| K1-4 | Der allgemeine Satz gilt nur für die Strafmündigkeit; die Zeilen 14 (Schutz Unmündiger), 16 (Vergehen, § 207b) und 21 (junge Erwachsene) sagen ‚um den Geburtstag‘, mit einem Satz darunter. JGG- und StGB-Module rechnen mit ganzen Jahren bzw. Monaten und legen keinen Tag fest (außer § 4 Abs 1 JGG, belegt). |
+| K2-1 | Nur bestimmte leichte Arbeiten, mit Zustimmung der Eltern (`leichteArbeit_zustimmung`). |
+| K2-2 | Zellen und Abschnitt neu: ab 13 und ab 12, Gleichgestelltes, die schweren Folgen benannt, § 207b getrennt, § 212 mit Modell-Link; Überschrift sachlich. |
+| K2-3 | Verweis in der Zelle, ein Absatz darunter (Präsenz- und Zivildienst, Kind oder Schwangerschaft, lange Studien, dauernde Selbsterhaltungsunfähigkeit). |
+| K2-4 | ‚Monatserster danach‘, mit Satz zum Stichtag (§ 223 Abs 2 ASVG). |
+| K2-5 | Korridor verlinkt § 38 APG; Altersteilzeit-Altfälle in einem Satz. |
+| K2-6 | Absatz zu Mitversicherung und Waisenpension (ASVG, ‚seit dem 18. Geburtstag oder dem Ausbildungsende‘, Entgelt, Freiwilligendienst). |
+| K2-7 | ‚um den Geburtstag‘ auch an den Zeilen, die auf ‚bis zur Vollendung‘ beruhen. |
+| K2-8 | Die Grundgrenzen stehen im Abschnitt Jugendschutz; `rauchen_ab` und `schnaps_ab` für alle neun Länder. |
+| K2-9 | Neue Zeile C1 ab 18, Hinweis in der Zeile Klasse C. |
+| K3-1 | Test hält je Zeile Kennung, Paragraph, NOR, Modulpfad und eine Prüfsumme des Textes fest, dazu alle Zahlen unter der Tabelle. Alter und Zeitpunkt stehen nur im Modul. Tagessätze `tag_*`; der Modulkopf sagt, wo der Zeitpunkt nur gelesen ist. |
+| K3-2 | `schnaps_ab`, `schutzUnmuendige207_ab`, `waehlenBundespraesident_ab`, `waisenpensionOhneGrund_ab`, `waisenpension_nur_auf_antrag`, `Landesverfassung.Wahlrecht.wahlordnungZulaessig` mit `waehlenLandtag_alle_laender` (Art 95 Abs 2, auch Kärnten, NÖ und Wien). |
+| K3-3 | RS0085125 und RS0124265 im Modul; `angehoerig` liefert `none`, wenn die Monate nicht zum Alter passen; Gründe zu § 123 Abs 9 und 10 berichtigt. |
+| K3-4 | Paketbericht berichtigt; Satz heißt jetzt `erwerbslos_24_monate_asvg`. |
+| K4-1 bis K4-7 | Formulierungen wie vorgeschlagen. |
+
+Fehlende Zeilen: Kindergarten (5), Traktor (16), A2 und C1 (18), Ende des Jugendarbeitsschutzes (18), Kategorie C (21), Studienbeihilfe (33),
+Grundwehrdienst (35); Rauchen und Vapen steht in der Tabakzeile; Personalausweis siehe K1-1. Die Seite hat jetzt 67 Zeilen. Das Beispiel
+Feuerwehr in Kärnten bleibt, weil es das einzige für ‚Ablauf des Jahres‘ ist.
+
+**Negativproben am Test** (je von Hand geändert und zurückgesetzt, alle rot): ‚Schnaps erst mit 18‘ → 16; ‚ab 18 ausnahmsweise‘ (Kategorie C) → 16;
+andere Dokumentnummer; anderer Paragraph; anderes vorhandenes Modul; Texte der Zeilen A2 und C1 vertauscht; ‚24 Monate‘ → 36; ‚höchstens drei‘ → fünf.
+
+**Mutation** (`-j 1`): `monatePassen` und `angehoerig` 39 gültige, 39 getötet (die fünf Lücken an den Monatsgrenzen mit `monatePassen_grenzen`
+geschlossen); `ausserordentlicheZivildienstPflicht` 3/3; `wahlordnungZulaessig` 3/3; `waffenbesitzkarteC` 14/14. `Altersgrenzen/Uebersicht.lean`:
+285 gültige, 233 getötet, 52 überlebt: 33 in `beginn` (kein Lean-Satz, prüft der Python-Test), 1 `alter .ungeboren` (ebenso), 7 in Monatsgrenzen
+der Staffel mit gleichwertigen Werten, 11 in `wirkt`, gleichwertig (unbenutzte Argumente oder Zweige, die am Ergebnis nichts ändern).
+
+**Offen:** Kindergartenpflicht nur für Niederösterreich und Oberösterreich gebunden. Ob der Geburtstag bei ‚um den Geburtstag‘ zählt, bleibt offen.
+Gate, Vollbau und Astro-Bau sind nicht gelaufen.
