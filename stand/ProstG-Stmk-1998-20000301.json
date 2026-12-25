@@ -44,7 +44,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+        "AustrianLawLean/StmkProstG/Querschnitt.lean",
+        "AustrianLawLean/StmkProstG/Verfahren.lean"
       ]
     },
     {
@@ -58,7 +59,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+        "AustrianLawLean/StmkProstG/Querschnitt.lean",
+        "AustrianLawLean/StmkProstG/Verfahren.lean"
       ]
     },
     {
@@ -86,7 +88,78 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+        "AustrianLawLean/StmkProstG/Querschnitt.lean",
+        "AustrianLawLean/StmkProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "gesetzesnummer": "20000301",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40033177",
+      "hash": "sha256:6ad4e2a14f84045fe622a854e0fc6be279bfedb623c39f68bffa1ca72a8422fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "gesetzesnummer": "20000301",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40011227",
+      "hash": "sha256:185e4fa4483f6db45ab69cbff71ec4b1eec9d56ef24247aef41e507557d61e6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "gesetzesnummer": "20000301",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40004775",
+      "hash": "sha256:2d32593ab871aa41edeb4fdece97b5bd8c76241ca8162252f975035b08d3dda0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "gesetzesnummer": "20000301",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "LST40004777",
+      "hash": "sha256:62fc6aa3730b345c6fdd1a9c111faf4e1c3313ea2af1e5ca3c92052e7dab1b4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "gesetzesnummer": "20000301",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40004778",
+      "hash": "sha256:6d54101a1ca7887dd1b0c215ad49582f6b1896c3bc3059a736f4aca231cc07e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Verfahren.lean"
       ]
     }
   ],
@@ -99,6 +172,14 @@
         "AustrianLawLean/StmkProstG/Querschnitt.lean"
       ],
       "notiz": "LVwG Steiermark 30.33-547/2024, 2.5.2024, ECLI:AT:LVWGST:2024:LVwG.30.33.547.2024"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ProstG Stmk 1998 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Verfahren.lean"
+      ]
     }
   ]
 }

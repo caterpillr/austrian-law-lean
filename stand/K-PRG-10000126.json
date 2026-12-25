@@ -114,7 +114,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+        "AustrianLawLean/KtnProstG/Querschnitt.lean",
+        "AustrianLawLean/KtnProstG/Verfahren.lean"
       ]
     },
     {
@@ -142,7 +143,22 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+        "AustrianLawLean/KtnProstG/Querschnitt.lean",
+        "AustrianLawLean/KtnProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "gesetzesnummer": "10000126",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40009549",
+      "hash": "sha256:dc805a94e8df1891286e86ff204466b669cdc395ba9724c02740ff440dabc465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Verfahren.lean"
       ]
     }
   ]

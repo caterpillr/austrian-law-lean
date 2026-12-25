@@ -68,8 +68,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/GewO/Feilbieten53.lean",
         "AustrianLawLean/UGB/Rechnungslegung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "historisch": [
+        "NOR40114059"
       ]
     },
     {

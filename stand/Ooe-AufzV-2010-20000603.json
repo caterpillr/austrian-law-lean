@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeAufzG/Betrieb.lean",
         "AustrianLawLean/OoeAufzG/Pruefung.lean"
       ],
       "notiz": "Abstände, Überschreitung, Vorverlegung; Fassung gültig ab 27.03.2010"
@@ -31,6 +32,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeAufzG/Betrieb.lean",
         "AustrianLawLean/OoeAufzG/Pruefung.lean"
       ],
       "notiz": "Abs 2 Fahrtreppen und Fahrsteige; Fassung gültig ab 01.07.2017"
@@ -49,6 +51,66 @@
         "AustrianLawLean/OoeAufzG/Pruefung.lean"
       ],
       "notiz": "Abs 1 Inkrafttreten; Fassung gültig ab 27.03.2010"
+    },
+    {
+      "kurz": "Oö. AufzV 2010",
+      "gesetzesnummer": "20000603",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LOO40026206",
+      "hash": "sha256:fb07a61b1c10c4873b8a61ee8e3e731016744f33bda69c8d4a7a3ee05717f1da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Sicherheitspruefung.lean"
+      ],
+      "notiz": "Abs 1 und 4"
+    },
+    {
+      "kurz": "Oö. AufzV 2010",
+      "gesetzesnummer": "20000603",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40017821",
+      "hash": "sha256:3092ce6eb7c10af6a5629bff5c8729e2f5702aedcdd770e828de4cebec9170ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 1 bis 3"
+    },
+    {
+      "kurz": "Oö. AufzV 2010",
+      "gesetzesnummer": "20000603",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40017822",
+      "hash": "sha256:7d9db319865d0d2d19f7ce772b9df7e1b0bfd9522338064b910322a11ff10eea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 2 bis 5, 7"
+    },
+    {
+      "kurz": "Oö. AufzV 2010",
+      "gesetzesnummer": "20000603",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO40010371",
+      "hash": "sha256:8b63db32bc6f9c91a899dfe40fd8903b56dce9b65dd9e1e2dea2daa23530368e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 3"
     }
   ]
 }

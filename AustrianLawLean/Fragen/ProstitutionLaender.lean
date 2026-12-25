@@ -13,7 +13,7 @@ namespace AustrianLawLean.Fragen.ProstitutionLaender
 
 open AustrianLawLean.OoeProstG.Querschnitt in
 /-- **Frage:** Darf in Oberösterreich ein neu zu bewilligendes Bordell 120 Meter von einer Volksschule entfernt betrieben werden, wenn keine Mauer oder Bahntrasse dazwischen liegt?
-    **Antwort:** Nein, die Schule liegt im Umkreis von 150 Metern um den Standort (§ 6 Abs 1 Z 1 Oö. SDLG); die Bewilligung ist dann nicht zu erteilen. Für bestehende Bordelle gilt die Übergangsregel des § 19 Abs 4 (nicht modelliert). -/
+    **Antwort:** Nein, die Schule liegt im Umkreis von 150 Metern um den Standort (§ 6 Abs 1 Z 1 Oö. SDLG); die Bewilligung ist dann nicht zu erteilen. Für beim Inkrafttreten bestehende Bordelle gilt die Übergangsregel des § 19 Abs 4 (`OoeProstG.Verfahren.abstandMitBestand`). -/
 theorem frage_bordell_abstand_schule : abstandAb ⟨2026, 12, 23⟩ .offen false (some 120) = some .nein := by decide
 
 open AustrianLawLean.OoeProstG.Querschnitt in
