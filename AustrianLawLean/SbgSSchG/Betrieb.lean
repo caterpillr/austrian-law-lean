@@ -214,7 +214,7 @@ theorem sbg_untersagung_grenze :
   decide +kernel
 
 /-- Betriebspflicht in der Saison 2026/27 (Ostersonntag 28. März 2027): 24. Dezember `offen`, 27. Dezember und Ostersonntag
-    Pflicht, 11. April `offen`, 12. April nicht mehr; ohne Schnee nie. -/
+    Pflicht, 4. April `offen`, 5. April nicht mehr; ohne Schnee nie. -/
 theorem sbg_betriebspflicht_grenze :
     betriebspflicht ⟨2026, 12, 23⟩ ja ja = some nein ∧ betriebspflicht ⟨2026, 12, 24⟩ ja ja = some offen ∧
     betriebspflicht ⟨2026, 12, 27⟩ ja ja = some ja ∧ betriebspflicht ⟨2027, 3, 28⟩ ja ja = some ja ∧

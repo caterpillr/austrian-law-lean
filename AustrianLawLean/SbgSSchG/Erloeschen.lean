@@ -108,7 +108,7 @@ def stellvertretung (tag : Datum) (geeignet : Bool) (g : Grund) : Option Stellve
           | .offen => .offen
 
 /-- § 15 Abs 2: Ist der Fortbetrieb nach dem Tod zulässig? `volleSaisonen`: seit dem Tod abgelaufene volle Wintersaisonen.
-    `erbeBefugt`: Verlassenschaft, Ehegatte oder eingetragener Partner, Kinder, Wahlkinder oder deren Kinder führen weiter.
+    `erbeBefugt`: Verlassenschaft, Ehegatte oder eingetragener Partner, Kinder, Wahlkinder oder Kinder der Wahlkinder führen weiter.
     `verlaengert`: bewilligte weitere Saisonen (höchstens zwei). `stellvertreter`: Er ist bestellt und erfüllt § 7 Abs 1; fehlt er, ist offen, ob die Bewilligung
     dadurch erlischt (der Text verlangt ihn, nennt aber keine Folge).
     `none` vor dem 1. 12. 2018. -/
