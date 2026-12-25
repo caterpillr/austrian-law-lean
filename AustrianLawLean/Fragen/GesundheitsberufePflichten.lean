@@ -1,0 +1,83 @@
+import AustrianLawLean.HebG.Pflichten
+import AustrianLawLean.MTDG.Pflichten
+import AustrianLawLean.PsychThG.Pflichten
+
+/-!
+# Fragen: Pflichten in drei Gesundheitsberufen
+
+Beispielfragen an die Module `HebG.Pflichten`, `MTDG.Pflichten` und `PsychThG.Pflichten`. Stand der Vorschriften: 25. Dezember 2026.
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.GesundheitsberufePflichten
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- **Frage:** Ich bin Hebamme. Bei einer Hausgeburt ist eine Ärztin nicht rechtzeitig erreichbar und es besteht Gefahr. Darf ich ohne
+    ärztliche Anordnung ein wehenhemmendes Mittel geben?
+    **Antwort:** Ja. Bei Gefahr im Verzug genügt nach § 5 Abs 2 HebG, dass ärztliche Hilfe nicht rechtzeitig erreichbar ist. Auf die
+    Einweisung in eine Krankenanstalt kommt es dann nicht an. -/
+theorem frage_wehenmittel : HebG.Pflichten.ohneAnordnung (.wehenmittel .ja .nein .offen) = .ja := by decide
+
+/-- **Frage:** Ein Kind kommt ohne jedes Lebenszeichen mit 480 Gramm zur Welt. Muss die Hebamme die Geburt beim Standesamt anzeigen?
+    **Antwort:** Nein. Unter 500 Gramm ist es eine Fehlgeburt, und Fehlgeburten sind nach § 8 Abs 1 HebG nicht anzuzeigen. -/
+theorem frage_fehlgeburt : HebG.Pflichten.meldepflichtig (HebG.Pflichten.geburtsfall false 480) = false := by decide
+
+/-- **Frage:** Kann eine vorläufige Untersagung wegen Suchtmittelmissbrauchs ein halbes Jahr dauern?
+    **Antwort:** Nein. Die Untersagung nach § 22a Abs 2 HebG dauert höchstens sechs Wochen und kann um höchstens weitere sechs Wochen
+    verlängert werden. Bei Beginn am 2. März 2026 ist spätestens am 25. Mai 2026 Schluss. -/
+theorem frage_untersagung : HebG.Pflichten.untersagungHoechstens ⟨2026, 3, 2⟩ true none = some ⟨2026, 5, 25⟩ := by decide +kernel
+
+/-- **Frage:** Ich bin Physiotherapeutin und habe in den letzten fünf Jahren 50 Stunden Fortbildung besucht. Reicht das?
+    **Antwort:** Nein. Nach § 38 Abs 1 MTD-Gesetz 2024 sind innerhalb von fünf Jahren mindestens 60 Stunden nötig. Die Antwort gilt
+    für einen Zeitraum, der am oder nach dem 1. September 2024 beginnt. -/
+theorem frage_fortbildung_mtd : MTDG.Pflichten.fortbildungErfuellt ⟨2025, 1, 1⟩ 50 = some false := by decide +kernel
+
+/-- **Frage:** Ich mache mich als Logopäde selbständig. Reicht eine Haftpflichtversicherung über 300 000 Euro je Schadensfall?
+    **Antwort:** Nein. § 40 Abs 2 Z 1 MTD-Gesetz 2024 verlangt mindestens 400 000 Euro je Versicherungsfall. -/
+theorem frage_versicherung_mtd : MTDG.Pflichten.vertragGenuegt ⟨30000000, none, false⟩ = false := by decide
+
+/-- **Frage:** Ich bin Diätologin mit eigener Praxis. Ein Befund liegt seit mehr als zehn Jahren im Archiv (Beginn der Aufbewahrung am
+    1. März 2025 angenommen, gefragt am 2. März 2035). Muss ich ihn noch aufbewahren?
+    **Antwort:** Nein, die Aufbewahrungspflicht nach § 34 Abs 3 MTD-Gesetz 2024 ist dann abgelaufen, und die Dokumentation ist zu
+    vernichten. Ab welchem Tag die zehn Jahre laufen, sagt das Gesetz nicht. -/
+theorem frage_aufbewahrung_mtd : MTDG.Pflichten.aufbewahren true ⟨2025, 3, 1⟩ ⟨2035, 3, 2⟩ = some false := by decide +kernel
+
+/-- **Frage:** Ich bin Psychotherapeut. Eine erwachsene Patientin erzählt, dass sie körperlich schwer verletzt wurde, will aber keine
+    Anzeige. Die Behandlung braucht ihr Vertrauen, und es besteht unmittelbare Gefahr. Muss ich nach dem Psychotherapiegesetz anzeigen?
+    **Antwort:** Nein, nach dem Wortlaut von § 45 Abs 6 Z 2 PThG 2024 nicht: Anders als bei Hebammen und MTD-Berufen steht dort keine
+    Ausnahme für unmittelbare Gefahr. Andere Pflichten, etwa zur Verhinderung bevorstehender Straftaten, sind damit nicht geprüft. -/
+theorem frage_anzeige_psychotherapie :
+    PsychThG.Pflichten.anzeigepflicht
+      { begruendet := .ja, fall := .todOderSchwereVerletzung, volljaehrig := true, entscheidungsfaehig := true,
+        widerspricht := true, gefahr := .ja, vertrauenBeeintraechtigt := .ja, dienstgeberHatAngezeigt := false,
+        gegenAngehoerige := false, wohlErfordert := .nein, mitteilungErfolgt := false } = .nein := by decide
+
+/-- **Frage:** Und wenn mir das als Physiotherapeutin passiert: Muss ich dann anzeigen?
+    **Antwort:** Ja. Nach § 37 Abs 2 MTD-Gesetz 2024 entfällt die Pflicht wegen des Willens oder des Vertrauensverhältnisses nur, wenn
+    keine unmittelbare Gefahr besteht. -/
+theorem frage_anzeige_mtd :
+    MTDG.Pflichten.anzeigepflicht
+      { begruendet := .ja, fall := .todOderSchwereVerletzung, volljaehrig := true, entscheidungsfaehig := true,
+        widerspricht := true, gefahr := .ja, vertrauenBeeintraechtigt := .ja, dienstgeberHatAngezeigt := false,
+        gegenAngehoerige := false, wohlErfordert := .nein, mitteilungErfolgt := false } = .ja := by decide
+
+/-- **Frage:** Darf ich als Mutter die Aufzeichnungen über die Psychotherapie meines 16-jährigen Kindes ohne dessen Einwilligung sehen,
+    wenn es die Behandlung selbst versteht und darüber entscheiden kann?
+    **Antwort:** Nein. Dafür ist nach § 46 Abs 5 PThG 2024 die Einwilligung des Kindes nötig. -/
+theorem frage_einsicht_eltern : PsychThG.Pflichten.einsicht ⟨true, false, .nein, true, false⟩ = .nein := by decide
+
+/-- **Frage:** Meine Berufsberechtigung als Psychotherapeutin wurde am 3. März 2026 wegen fehlender Vertrauenswürdigkeit rechtskräftig
+    entzogen. Kann ich mich 2030 wieder in die Berufsliste eintragen lassen?
+    **Antwort:** Nein. Nach § 54 Abs 11 PThG 2024 geht das frühestens nach Ablauf von fünf Jahren, also erst nach dem 3. März 2031. -/
+theorem frage_wiedereintragung : PsychThG.Pflichten.wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2030, 12, 31⟩ = some false := by
+  decide +kernel
+
+/-- **Frage:** In meinen ersten fünf Jahren in der Berufsliste habe ich 6 ECTS Fortbildung gesammelt, davon nur Intervision und Seminare,
+    keine Supervision. Ist die Fortbildungspflicht erfüllt?
+    **Antwort:** Nein. In den ersten fünf Jahren sind nach § 41 Abs 3 PThG 2024 mindestens 2 ECTS Supervision nötig. -/
+theorem frage_supervision :
+    PsychThG.Pflichten.fortbildungErfuellt ⟨2025, 1, 1⟩ ⟨40, 0, 20, 0, true, false, 0⟩ = some false := by decide +kernel
+
+end AustrianLawLean.Fragen.GesundheitsberufePflichten
