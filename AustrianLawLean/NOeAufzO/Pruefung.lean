@@ -51,10 +51,9 @@ Die Aufzugsordnung nennt selbst keinen Abstand; die Verordnung nennt 12, 24 und 
 
 * Eine Fristenhemmung oder Fristverlängerung im Frühjahr 2020 (COVID-19): nicht geprüft; für Fristen in dieser Zeit ist „nein“ nur
   ohne sie gemeint.
-* Die sicherheitstechnische Prüfung nach Baujahr (§ 9 Abs 2 Gesetz, § 13 Verordnung) und die Prüfbereiche.
-* Inspektionsstellen (Verzeichnis, Akkreditierung), Gebrechen und Maßnahmefristen (§ 7 Abs 5, § 9 Abs 4).
-* Übergangsbestimmungen (§ 20 des Gesetzes) und die Sperre (§ 11).
-* Verwaltungsstrafen.
+* Die sicherheitstechnische Prüfung nach Baujahr steht in `NOeAufzO/Sicherheitspruefung.lean`; die Prüfbereiche nicht.
+* §§ 7 Abs 5, 8, 11 und 16 (Gebrechen, außerordentliche Überprüfung, Sperre, Strafen) stehen in `NOeAufzO/Betrieb.lean`;
+  Inspektionsstellen (Verzeichnis, Akkreditierung) und Übergang (§ 20 des Gesetzes) nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
