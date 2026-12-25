@@ -86,8 +86,8 @@ Keine Rechtsauskunft. Siehe README.
 
 * **Die Frist von sechs Monaten** rechnet das Modell nicht: `innerhalbEntscheidbar` ist eine Tatsache, die der Aufrufer
   bestimmt (auch eine vorausschauende: ob noch rechtzeitig entschieden werden kann). Zählweise (ab Einlangen, vollendete Monate, Verschiebung eines Endes auf einen Werktag) ist offen und nicht im Modell.
-* **§ 4 Abs 1 und 2** (Mitteilungen der Gerichte über Entschließungen und den Vollzug) und **§ 2 Abs 2** (als getilgt geltende
-  Altverurteilungen): nicht modelliert.
+* **§ 4 Abs 1 und 2** (Mitteilungen der Gerichte über Entschließungen und den Vollzug): nicht modelliert. § 2 Abs 2 (als getilgt
+  geltende Altverurteilungen) steht in `StRegG.Aufnahme`.
 * **Annahmen zu § 7:** Die Liste `bereitsMitgeteilt` enthält nur Entscheidungen zu der betreffenden bedingten Verurteilung.
   Ob eine Entscheidung zu einer anderen Verurteilung die Pflicht beendet, ist offen und nicht im Modell. Ob ausländische
   Entscheidungen nach § 2 Abs 1 Z 6 als ‚in Z 4 vorgesehen‘ zählen, ist ebenfalls offen.
