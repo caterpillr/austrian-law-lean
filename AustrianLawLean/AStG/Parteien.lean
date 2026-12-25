@@ -46,7 +46,8 @@ Parteien ist für ihre Zustimmung eine angemessene Überlegungsfrist einzuräume
 * **Interessenvertreter nach § 37 Abs 3 Z 9 MRG:** Die Befugnis verlangt der Halbsatz nur von ‚Funktionären und Arbeitnehmern‘; das
   Modell liest ihn als auf die KSchG-Verbände beschränkt (**Lesart**).
 * **Verschwiegenheit (§ 15 Abs 3):** Die Ausnahme nennt nur die Stellen der Z 1 bis 4 des § 4 Abs 1; für die übrigen vier gilt sie
-  nicht. Ob eine Information „benötigt“ wird, ist eine Wertung. Die Vereinbarung der Parteien (Abs 2) kann die Pflicht in jede
+  nicht. Ob eine Information „benötigt“ wird, ist eine Wertung. Braucht eine Stelle der Z 1 bis 4 eine Information, die bei
+  einer anderen Stelle liegt, gibt das Modell `offen`. Die Vereinbarung der Parteien (Abs 2) kann die Pflicht in jede
   Richtung ändern; hier ist nur erfasst, ob sie die Pflicht für die Information aufhebt.
 * **Lösungsvorschlag (§ 16):** `vorschlagMoeglich` prüft die Voraussetzung des Abs 1 Satz 1, `vorgabenEingehalten` die Vorgaben für
   die Zustimmung (Abs 2 Satz 2, Abs 3). Welche Folge ein Verstoß für eine erteilte Zustimmung hat, sagt das Gesetz nicht; das Modell
@@ -59,8 +60,8 @@ Materialien nicht gelesen.
 
 ## Befunde
 
-* **Nur vier Stellen dürfen die Verschwiegenheit für ihre Aufgaben durchbrechen (`ausnahme_nur_z1_bis_z4`).**
-* **Verspätet ist nur, was nach einer angemessenen Frist kommt (`nicht_gedeckt_gdw`).**
+* **Ein Fristende an einem freien Tag lässt die Stellungnahme offen (`stellungnahme_freier_tag`):** Endet die gesetzte Frist an
+  einem Samstag, ist eine Stellungnahme am Montag weder feststehend gedeckt noch feststehend verspätet.
 
 ## Nicht modelliert
 
@@ -75,7 +76,7 @@ Materialien nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12 Abs 1 und 3 bis 6, 15, 16 AStG (Einleitung, Vertretung, Stellungnahme, Vertraulichkeit, Lösungsvorschlag; keine Rechtsprechung im RIS) | `eingeleitet_gdw`, `ausnahme_nur_z1_bis_z4`, `nicht_gedeckt_gdw`, `vorgaben_gdw`
+-- Modultabelle: §§ 12 Abs 1 und 3 bis 6, 15, 16 AStG (Einleitung, Vertretung, Stellungnahme, Vertraulichkeit, Lösungsvorschlag; keine Rechtsprechung im RIS) | `stellungnahme_freier_tag`
 
 namespace AustrianLawLean.AStG.Parteien
 
@@ -87,24 +88,28 @@ open AustrianLawLean.AStG.Anwendungsbereich (Stelle)
 /-! ## § 12 Abs 1: Einleitung -/
 
 /-- **§ 12 Abs 1 AStG:** Ist das Verfahren am `stichtag` eingeleitet? Es braucht das Einlangen bei der zuständigen Stelle (`einlangen`
-    ist der Tag, `none`: nicht eingelangt). `none` vor dem 9. Jänner 2016.
+    ist der Tag, `none`: nicht eingelangt). `none` vor dem 9. Jänner 2016, auch bei einer vorher eingelangten Beschwerde
+    (§ 31 Abs 1, wie `AStG.Ablehnung.ablehnbar`).
 
     @key 20009242/p12/abs1 -/
 def eingeleitet (stichtag : Datum) (einlangen : Option Datum) (beiZustaendigerStelle : Bool) : Option Bool :=
-  if anwendbarAm stichtag then
+  if anwendbarAm stichtag && einlangen.all anwendbarAm then
     some (beiZustaendigerStelle && match einlangen with | some e => Datum.le e stichtag | none => false)
   else none
 
-/-- **Satz (Einleitung):** Ab 2016 ist das Verfahren genau dann eingeleitet, wenn die Beschwerde bei der zuständigen Stelle
-    spätestens am Stichtag eingelangt ist. -/
+/-- **Satz (ausgewiesen: Entfaltung der Definition):** Ab 2016 ist das Verfahren genau dann eingeleitet, wenn die Beschwerde bei der
+    zuständigen Stelle ab dem 9. Jänner 2016 und spätestens am Stichtag eingelangt ist. -/
 theorem eingeleitet_gdw (s : Datum) (e : Option Datum) (z : Bool) (hd : anwendbarAm s = true) :
-    eingeleitet s e z = some true ↔ z = true ∧ ∃ d, e = some d ∧ Datum.le d s = true := by
-  cases e <;> simp [eingeleitet, hd]
+    eingeleitet s e z = some true ↔ z = true ∧ ∃ d, e = some d ∧ anwendbarAm d = true ∧ Datum.le d s = true := by
+  cases e with
+  | none => simp [eingeleitet, hd]
+  | some d => cases h : anwendbarAm d <;> simp [eingeleitet, hd, h]
 
 example : eingeleitet ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) true = some true ∧
     eingeleitet ⟨2027, 3, 1⟩ (some ⟨2027, 3, 2⟩) true = some false ∧
     eingeleitet ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) false = some false ∧
-    eingeleitet ⟨2027, 3, 1⟩ none true = some false ∧ eingeleitet ⟨2016, 1, 8⟩ none true = none := by decide
+    eingeleitet ⟨2027, 3, 1⟩ none true = some false ∧ eingeleitet ⟨2016, 1, 8⟩ none true = none ∧
+    eingeleitet ⟨2027, 3, 1⟩ (some ⟨2015, 12, 1⟩) true = none := by decide
 
 /-! ## § 12 Abs 3 und 4: Vertretung -/
 
@@ -159,11 +164,11 @@ example : vorabInformiert ⟨2027, 1, 1⟩ true true = some true ∧ vorabInform
 /-! ## § 12 Abs 5 und 6: Benachrichtigung und Stellungnahme -/
 
 /-- **§ 12 Abs 5 AStG:** Ist die Benachrichtigung über die Vollständigkeit fällig? Ab dem Tag, an dem erstmals alles vorliegt
-    (`vollstaendigSeit`).
+    (`vollstaendigSeit`). `none` vor dem 9. Jänner 2016, auch wenn schon vorher alles vorlag (§ 31 Abs 1).
 
     @key 20009242/p12/abs5 -/
 def benachrichtigungFaellig (stichtag : Datum) (vollstaendigSeit : Option Datum) : Option Bool :=
-  if anwendbarAm stichtag then
+  if anwendbarAm stichtag && vollstaendigSeit.all anwendbarAm then
     some (match vollstaendigSeit with | some v => Datum.le v stichtag | none => false)
   else none
 
@@ -172,29 +177,41 @@ example : benachrichtigungFaellig ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) = som
     benachrichtigungFaellig ⟨2027, 3, 1⟩ none = some false ∧ benachrichtigungFaellig ⟨2015, 3, 1⟩ none = none := by decide
 
 /-- **§ 12 Abs 6 AStG:** Ist die Stellungnahme vom Recht der Partei gedeckt? `ja`, wenn sie innerhalb der von der Stelle festgesetzten
-    Frist eingeht (`fristende`, letzter Tag, ohne Verschiebung über freie Tage). Danach `nein`, wenn die Frist angemessen ist (ob die
-    Stelle sie trotzdem berücksichtigen darf, sagt das Gesetz nicht), sonst `offen`.
+    Frist eingeht (`fristende`, letzter Tag). Endet die Frist an einem freien Tag, sagt das Gesetz zur Verschiebung nichts: Bis zum
+    nächsten Werktag ist das Ergebnis `offen` (`AStG.Verfahren.fristende`, wie bei den anderen Fristen des Gesetzes). Danach `nein`, wenn
+    die Frist angemessen ist (ob die Stelle die Stellungnahme trotzdem berücksichtigen darf, sagt das Gesetz nicht), sonst `offen`. Bei
+    einem Fristende vor 2000 rechnet das Modell die Verschiebung nicht (`offen`).
 
     @key 20009242/p12/abs6 -/
 def stellungnahmeGedeckt (stichtag : Datum) (eingang fristende : Datum) (angemessen : Wertung) : Option Wertung :=
   if anwendbarAm stichtag then
     some (if Datum.le eingang fristende then .ja
-      else match angemessen with
-        | .ja => .nein
-        | .nein => .offen
-        | .offen => .offen)
+      else if fristende.jahr < 2000 then .offen
+      else match (Verfahren.fristende fristende).rechtzeitig eingang.toTag, angemessen with
+        | .ja, _ => .ja
+        | .nein, .ja => .nein
+        | _, _ => .offen)
   else none
 
-/-- **Satz (nur eine angemessene Frist schließt aus):** Eine Stellungnahme ist genau dann feststehend nicht vom Recht gedeckt, wenn sie nach dem
-    Ende einer angemessenen Frist eingeht. -/
+/-- **Satz (ausgewiesen: Entfaltung der Definition):** Feststehend nicht vom Recht gedeckt ist eine Stellungnahme genau dann, wenn
+    sie nach dem rechnerischen und auch nach dem verschobenen Fristende eingeht und die Frist angemessen ist. -/
 theorem nicht_gedeckt_gdw (s e f : Datum) (a : Wertung) (hd : anwendbarAm s = true) :
-    stellungnahmeGedeckt s e f a = some .nein ↔ Datum.le e f = false ∧ a = .ja := by
-  cases h : Datum.le e f <;> cases a <;> simp [stellungnahmeGedeckt, hd, h]
+    stellungnahmeGedeckt s e f a = some .nein ↔
+      Datum.le e f = false ∧ ¬ f.jahr < 2000 ∧ (Verfahren.fristende f).rechtzeitig e.toTag = .nein ∧ a = .ja := by
+  unfold stellungnahmeGedeckt
+  cases h : Datum.le e f <;> by_cases hj : f.jahr < 2000 <;> cases hr : (Verfahren.fristende f).rechtzeitig e.toTag <;>
+    cases a <;> simp [hd, hj]
+
+/-- Fristende Samstag, 15. Jänner 2028: Eingang am Montag, dem 17., ist offen, am Dienstag nicht mehr gedeckt. -/
+theorem stellungnahme_freier_tag :
+    stellungnahmeGedeckt ⟨2028, 1, 18⟩ ⟨2028, 1, 15⟩ ⟨2028, 1, 15⟩ .ja = some .ja ∧
+    stellungnahmeGedeckt ⟨2028, 1, 18⟩ ⟨2028, 1, 17⟩ ⟨2028, 1, 15⟩ .ja = some .offen ∧
+    stellungnahmeGedeckt ⟨2028, 1, 18⟩ ⟨2028, 1, 18⟩ ⟨2028, 1, 15⟩ .ja = some .nein := by decide +kernel
 
 example : stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = some .ja ∧
     stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ .ja = some .nein ∧
     stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ .nein = some .offen ∧
-    stellungnahmeGedeckt ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ .ja = none := by decide
+    stellungnahmeGedeckt ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ .ja = none := by decide +kernel
 
 /-! ## § 15: Vertraulichkeit -/
 
@@ -205,32 +222,38 @@ def stelleZ1bis4 : Stelle → Bool
   | .energieControl | .telekom | .post | .passagiere => true
   | _ => false
 
-/-- **§ 15 Abs 2 und 3 AStG:** Sind Schlichter und Mitarbeiter zur Verschwiegenheit über die Information verpflichtet?
-    `vereinbartAufgehoben`: Die Parteien haben vereinbart, dass die Pflicht
-    für diese Information nicht gilt (Abs 2 „anderes“; eine strengere Vereinbarung ist `false`). `benoetigt`: Die Stelle benötigt die Information zur
-    Erfüllung ihrer gesetzlichen Aufgaben (Wertung). `none` vor dem 9. Jänner 2016.
+/-- **§ 15 Abs 2 und 3 AStG:** Sind Schlichter und Mitarbeiter der Stelle `stelle` zur Verschwiegenheit über die Information
+    verpflichtet? `vereinbartAufgehoben`: Die Parteien haben vereinbart, dass die Pflicht für diese Information nicht gilt (Abs 2
+    „anderes“; eine strengere Vereinbarung ist `false`). `benoetigtVon` ist die AS-Stelle, die die Information braucht, `benoetigt`,
+    ob sie sie zur Erfüllung ihrer gesetzlichen Aufgaben benötigt (Wertung). Braucht eine Stelle der Z 1 bis 4 die Information einer
+    anderen Stelle, sagt der Wortlaut nicht, ob auch deren Schlichter befreit sind (**Lesart offen**). `none` vor dem 9. Jänner 2016.
 
     @key 20009242/p15/abs2 -/
-def verschwiegen (stichtag : Datum) (stelle : Stelle) (vereinbartAufgehoben : Bool) (benoetigt : Wertung) : Option Wertung :=
+def verschwiegen (stichtag : Datum) (stelle : Stelle) (vereinbartAufgehoben : Bool) (benoetigtVon : Stelle) (benoetigt : Wertung) :
+    Option Wertung :=
   if anwendbarAm stichtag then
     some (if vereinbartAufgehoben then .nein
-      else if stelleZ1bis4 stelle then Wertung.nicht benoetigt
+      else if stelleZ1bis4 benoetigtVon then
+        if stelle = benoetigtVon then Wertung.nicht benoetigt
+        else if benoetigt = .nein then .ja else .offen
       else .ja)
   else none
 
-/-- **Satz (Ausnahme nur für Z 1 bis 4):** Ohne abweichende Vereinbarung bleibt die Pflicht bei den übrigen Stellen bestehen, gleich
-    wie dringend sie die Information benötigen. -/
-theorem ausnahme_nur_z1_bis_z4 (s : Datum) (st : Stelle) (b : Wertung) (hd : anwendbarAm s = true)
-    (h : stelleZ1bis4 st = false) : verschwiegen s st false b = some .ja := by
+/-- **Satz (ausgewiesen: Entfaltung der Definition; Ausnahme nur für Z 1 bis 4):** Ohne abweichende Vereinbarung bleibt die Pflicht,
+    wenn die Information von einer anderen Stelle gebraucht wird, gleich wie dringend. -/
+theorem ausnahme_nur_z1_bis_z4 (s : Datum) (st v : Stelle) (b : Wertung) (hd : anwendbarAm s = true)
+    (h : stelleZ1bis4 v = false) : verschwiegen s st false v b = some .ja := by
   simp [verschwiegen, hd, h]
 
-example : verschwiegen ⟨2027, 1, 1⟩ .energieControl false .ja = some .nein ∧
-    verschwiegen ⟨2027, 1, 1⟩ .telekom false .nein = some .ja ∧
-    verschwiegen ⟨2027, 1, 1⟩ .post false .offen = some .offen ∧
-    verschwiegen ⟨2027, 1, 1⟩ .passagiere false .ja = some .nein ∧
-    verschwiegen ⟨2027, 1, 1⟩ .kreditwirtschaft false .ja = some .ja ∧
-    verschwiegen ⟨2027, 1, 1⟩ .internetOmbudsmann true .nein = some .nein ∧
-    verschwiegen ⟨2015, 1, 1⟩ .post false .ja = none := by decide
+example : verschwiegen ⟨2027, 1, 1⟩ .energieControl false .energieControl .ja = some .nein ∧
+    verschwiegen ⟨2027, 1, 1⟩ .telekom false .telekom .nein = some .ja ∧
+    verschwiegen ⟨2027, 1, 1⟩ .post false .post .offen = some .offen ∧
+    verschwiegen ⟨2027, 1, 1⟩ .passagiere false .passagiere .ja = some .nein ∧
+    verschwiegen ⟨2027, 1, 1⟩ .kreditwirtschaft false .energieControl .ja = some .offen ∧
+    verschwiegen ⟨2027, 1, 1⟩ .kreditwirtschaft false .energieControl .nein = some .ja ∧
+    verschwiegen ⟨2027, 1, 1⟩ .kreditwirtschaft false .kreditwirtschaft .ja = some .ja ∧
+    verschwiegen ⟨2027, 1, 1⟩ .internetOmbudsmann true .internetOmbudsmann .nein = some .nein ∧
+    verschwiegen ⟨2015, 1, 1⟩ .post false .post .ja = none := by decide
 
 /-! ## § 16: Lösungsvorschlag -/
 
@@ -274,7 +297,7 @@ def Aufklaerung.vollstaendig (a : Aufklaerung) : Bool :=
 def vorgabenEingehalten (stichtag : Datum) (a : Aufklaerung) (fristAngemessen : Wertung) : Option Wertung :=
   if anwendbarAm stichtag then some (Wertung.und (Wertung.ofBool a.vollstaendig) fristAngemessen) else none
 
-/-- **Satz (jede Information zählt):** Die Vorgaben sind genau dann feststehend eingehalten, wenn alle vier Informationen gegeben
+/-- **Satz (ausgewiesen: Entfaltung der Definition):** Die Vorgaben sind genau dann feststehend eingehalten, wenn alle vier Informationen gegeben
     sind und die Frist angemessen ist. -/
 theorem vorgaben_gdw (s : Datum) (a : Aufklaerung) (w : Wertung) (hd : anwendbarAm s = true) :
     vorgabenEingehalten s a w = some .ja ↔

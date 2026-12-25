@@ -44,7 +44,7 @@ das RIS in einer einzigen Fassung.
   noch darüber. Nicht festgelegte Schwellen (`none`) tragen nichts.
 * **Z 6 (Lesart):** Der Wortlaut verbindet „nicht glaubhaft macht … oder … nicht nachweislich nachholt“ mit „oder“. Gelesen wird
   beides zusammen: Der Grund liegt nur vor, wenn der Versuch weder glaubhaft gemacht noch fristgerecht nachgeholt ist. Wörtlich
-  genommen wäre auch abzulehnen, wer den Versuch glaubhaft gemacht, aber nichts „nachgeholt“ hat (`z6_lesarten`).
+  genommen wäre auch abzulehnen, wer den Versuch glaubhaft gemacht, aber nichts ‚nachgeholt‘ hat (`z6_lesarten`).
 * **Z 4, Fristende an freien Tagen:** Wie bei den Fristen in `AStG.Verfahren` ist zwischen rechnerischem und verschobenem Ende `offen`
   (`versaeumt_freier_tag`).
 * **Z 6, Nachfrist:** Die angemessene Frist zum Nachholen ist eine Eingabe (`nachfristAbgelaufen`); solange sie nicht gesetzt,
@@ -71,14 +71,14 @@ Atomhaftungsgesetz und zu Versicherungsbedingungen; sie betreffen dieses Gesetz 
   auch nach § 17 Abs 1 Z 4 zu schließen.
 * **Genau an der Schwelle wird nicht abgelehnt (`streitwert_an_der_schwelle`).**
 * **Ein Beitrag bleibt geringfügig oder gar keiner (`verbraucher_beitrag_nur_geringfuegig`):** Ein Verbraucher schuldet ohne
-  gesetzliche Regel nur dann Kosten, wenn die Verfahrensregeln sie vorsehen und sie geringfügig sind.
+  gesetzliche Regel nur dann Kosten, wenn die Verfahrensregeln sie vorsehen, sie bei Einleitung zu leisten und sie geringfügig sind.
 
 ## Nicht modelliert
 
 * § 6 Abs 1 bis 4 (Pflicht zu Verfahrensregeln, deren Ziele, die Regel für offengelegte Umstände, ein Veröffentlichungsverbot):
   Inhaltsvorgaben an die Stellen; die Offenlegung selbst steht in `AStG.Stellen`.
 * Die Verständigung über die Ablehnung (§ 6 Abs 7): ihre Frist in `AStG.Verfahren.verstaendigungRechtzeitig`, die Angabe der Gründe nicht.
-* Wann ein Antrag „zurückgezogen“, die Stelle „nicht zuständig“ oder ein Einigungsversuch „erfolglos“ ist: Tatsachen.
+* Wann ein Antrag ‚zurückgezogen‘, die Stelle „nicht zuständig“ oder ein Einigungsversuch ‚erfolglos‘ ist: Tatsachen.
 
 @nicht-modelliert 20009242/p6/abs1: Pflicht der Stellen, Verfahrensregeln festzulegen; keine Rechtsfolge im Einzelfall.
 @nicht-modelliert 20009242/p6/abs2: Zielvorgabe für die Verfahrensregeln (fair, praktisch, objektiv), eine Wertung ohne Rechenregel.

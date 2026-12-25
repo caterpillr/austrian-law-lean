@@ -58,8 +58,8 @@ theorem frage_rechtsanwalt :
     **Antwort:** Nein, im Modell. Die Ausnahme des § 15 Abs 3 AStG nennt nur die Stellen der Z 1 bis 4 des § 4 Abs 1; der Internet
     Ombudsmann ist Z 6. Andere gesetzliche Offenlegungspflichten prüft das Modell nicht. -/
 theorem frage_verschwiegenheit :
-    Parteien.verschwiegen ⟨2027, 3, 1⟩ .internetOmbudsmann false .ja = some .ja ∧
-    Parteien.verschwiegen ⟨2027, 3, 1⟩ .energieControl false .ja = some .nein := by decide
+    Parteien.verschwiegen ⟨2027, 3, 1⟩ .internetOmbudsmann false .internetOmbudsmann .ja = some .ja ∧
+    Parteien.verschwiegen ⟨2027, 3, 1⟩ .energieControl false .energieControl .ja = some .nein := by decide
 
 /-- **Frage:** Reicht es, einen Schlichter vom 1. Jänner 2027 bis 30. Dezember 2029 zu bestellen?
     **Antwort:** Nein. Er ist „auf mindestens drei Jahre“ zu bestellen (§ 10 Abs 2 AStG); in der Lesart des Modells (erster und letzter Tag

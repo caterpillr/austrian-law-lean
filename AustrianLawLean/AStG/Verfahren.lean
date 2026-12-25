@@ -96,8 +96,8 @@ Entscheidung zu §§ 6, 8, 12 oder 14 AStG 2015.
   Ablehnung (§ 6 Abs 7): Das Modell rechnet nur die Fristen.
 * Was als „vollständige Beschwerde“ gilt (§ 14 Abs 1) und wann Unterlagen „vollständig“ sind (§ 6 Abs 7); die Mitteilung gilt hier als
   Eingabe-Datum.
-* Der Fristablauf an freien Tagen bei der Einreichfrist (§ 6 Abs 6 Z 4) und beim Löschzeitraum (§ 8 Abs 2): Dort rechnet das Modell nur den
-  Kalendertag.
+* Der Fristablauf an freien Tagen bei `AStG.Verfahren.ablehnbarWegenFrist` (§ 6 Abs 6 Z 4; offen geführt in
+  `AStG.Ablehnung.versaeumt`) und beim Löschzeitraum (§ 8 Abs 2): Dort rechnet das Modell nur den Kalendertag.
 * § 6 Abs 6 letzter Satz (Zugang der Verbraucher nicht erheblich beeinträchtigen) wird hier bei der Einreichfrist nicht geprüft; die
   Prüfung aller Ablehnungsgründe samt diesem Satz steht in `AStG.Ablehnung.ablehnbar`, das Verfahrensende (§ 17) ebenda, die Kosten
   (§§ 6 Abs 5, 13) ebenda.
@@ -327,7 +327,8 @@ def einreichfristZulaessig (monate : Nat) : Bool := 12 ≤ monate
     Beschwerde nach dem Ende dieser Frist ab dem Vorbringen beim Unternehmer eingereicht wird (Lesart der Rechnung:
     `Datum.plusMonate`). Dass die Verfahrensregeln die Ablehnung vorsehen, ist vorausgesetzt („kann vorgesehen werden“). `true` heißt nur,
     dass die Frist den Grund der Z 4 trägt; der letzte Satz des Abs 6 („Ablehnungsgründe dürfen den Zugang der Verbraucher zu Verfahren nicht
-    erheblich beeinträchtigen“) ist nicht geprüft. -/
+    erheblich beeinträchtigen“) ist nicht geprüft. Verglichen wird nur der rechnerische Tag; die offene Verschiebung über freie Tage
+    führt `AStG.Ablehnung.versaeumt`. -/
 def ablehnbarWegenFrist (vorgebracht eingereicht : Datum) (monate : Nat) : Bool :=
   einreichfristZulaessig monate && decide (Datum.toTag (Datum.plusMonate vorgebracht monate) < Datum.toTag eingereicht)
 

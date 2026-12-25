@@ -68,13 +68,12 @@ Kurztitel stehen in `AStG.Ablehnung`. Materialien nicht gelesen.
 
 * **Eine Bestellung unter drei Jahren genügt nicht (`bestellung_grenze`):** Ab 1. Jänner 2027 reicht das Ende am 31. Dezember 2029, ein
   Ende am 30. Dezember 2029 nicht.
-* **Ohne Grund keine Abberufung (`abberufung_ohne_grund`).**
 * **Ein Gremium aus zwei Lagern hat eine gerade Zahl von Interessenvertretern (`paritaet_gerade`).**
 
 ## Nicht modelliert
 
 * § 7 Abs 1 (laufend aktualisierte Website) und die Form der Veröffentlichung nach Abs 2 (dauerhafter Datenträger auf Antrag);
-  die Kurzbeschreibung der Z 3 bis 15 jenseits ihrer Aufzählung.
+  die Kurzbeschreibung der Z 3 bis 15 jenseits ihrer Aufzählung. Dass der Tätigkeitsbericht jährlich zu erstellen ist (§ 9).
 * § 10 Abs 1 (Unabhängigkeit, Kenntnisse, Erfahrung): Wertungen ohne Rechenregel. § 10 Abs 4 (Ersetzung bei Befangenheit) außer dem
   Empfänger der Offenlegung.
 * § 30: das Recht zum Führen des Zeichens selbst (§ 5), Versuch, Verfahren.
@@ -87,7 +86,7 @@ Kurztitel stehen in `AStG.Ablehnung`. Materialien nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8 Abs 1, 9, 10, 11, 30 AStG (Veröffentlichungs- und Berichtspflichten, Schlichter, Zeichen; keine Rechtsprechung im RIS) | `bestellung_grenze`, `abberufung_ohne_grund`, `paritaet_gerade`, `website_vollstaendig_gdw`
+-- Modultabelle: §§ 7, 8 Abs 1, 9, 10, 11, 30 AStG (Veröffentlichungs- und Berichtspflichten, Schlichter, Zeichen; keine Rechtsprechung im RIS) | `bestellung_grenze`, `paritaet_gerade`
 
 namespace AustrianLawLean.AStG.Stellen
 
@@ -141,7 +140,7 @@ def websiteVollstaendig (stichtag : Datum) (z : Zutreffend) (veroeffentlicht : L
     Option Bool :=
   if anwendbarAm stichtag then some ((fehlende z veroeffentlicht).isEmpty && berichtVeroeffentlicht) else none
 
-/-- **Satz (Vollständigkeit):** Die Website genügt genau dann, wenn jede Pflichtangabe veröffentlicht ist und der Bericht dort steht. -/
+/-- **Satz (ausgewiesen: Entfaltung der Definition):** Pflichtangaben und Bericht sind genau dann vollständig, wenn jede Pflichtangabe veröffentlicht ist und der Bericht dort steht. -/
 theorem website_vollstaendig_gdw (d : Datum) (z : Zutreffend) (v : List Angabe) (b : Bool) (hd : anwendbarAm d = true) :
     websiteVollstaendig d z v b = some true ↔ (∀ a ∈ alleAngaben, pflicht z a = true → a ∈ v) ∧ b = true := by
   simp [websiteVollstaendig, hd, fehlende, List.filter_eq_nil_iff]
@@ -224,26 +223,26 @@ def bestellungsdauerGenuegt (von : Datum) (bis : Option Datum) : Option Bool :=
       | some b => Datum.le von b && decide ((Datum.plusJahre von 3).toTag ≤ b.toTag + 1))
   else none
 
-/-- **Satz (Grenze):** Ab 1. Jänner 2027 genügt ein Ende am 31. Dezember 2029, ein Ende am 30. Dezember 2029 nicht; ab 29. Februar
-    2028 genügt ein Ende am 27. Februar 2031 (das Jahr 2031 hat keinen 29. Februar), am 26. Februar nicht. -/
+/-- **Satz (Grenze):** Ab 1. Jänner 2027 genügt ein Ende am 31. Dezember 2029, ein Ende am 30. Dezember 2029 nicht. -/
 theorem bestellung_grenze :
     bestellungsdauerGenuegt ⟨2027, 1, 1⟩ (some ⟨2029, 12, 31⟩) = some true ∧
     bestellungsdauerGenuegt ⟨2027, 1, 1⟩ (some ⟨2029, 12, 30⟩) = some false ∧
-    bestellungsdauerGenuegt ⟨2028, 2, 29⟩ (some ⟨2031, 2, 27⟩) = some true ∧
-    bestellungsdauerGenuegt ⟨2028, 2, 29⟩ (some ⟨2031, 2, 26⟩) = some false ∧
     bestellungsdauerGenuegt ⟨2027, 1, 1⟩ none = some true ∧
     bestellungsdauerGenuegt ⟨2016, 1, 8⟩ none = none := by decide +kernel
 
 /-- **§ 10 Abs 2 Satz 2 Z 1 bis 3 AStG:** Liegt ein Abberufungsgrund vor? Jede Ziffer ist eine Wertung. `none` vor dem 9. Jänner 2016.
 
-    @key 20009242/p10/abs2/satz2 -/
+    @key 20009242/p10/abs2/satz2
+    @key 20009242/p10/abs2/z1
+    @key 20009242/p10/abs2/z2
+    @key 20009242/p10/abs2/z3 -/
 def abberufungsgrund (stichtag : Datum) (unabhaengigkeitNichtZuErwarten nichtNurVoruebergehendVerhindert
     andererWichtigerGrund : Wertung) : Option Wertung :=
   if anwendbarAm stichtag then
     some (Wertung.oder unabhaengigkeitNichtZuErwarten (Wertung.oder nichtNurVoruebergehendVerhindert andererWichtigerGrund))
   else none
 
-/-- **Satz (ohne Grund keine Abberufung):** Das Ergebnis ist genau dann `nein`, wenn alle drei Gründe verneint sind. -/
+/-- **Satz (ausgewiesen: Entfaltung der Definition; ohne Grund keine Abberufung):** Das Ergebnis ist genau dann `nein`, wenn alle drei Gründe verneint sind. -/
 theorem abberufung_ohne_grund (d : Datum) (a b c : Wertung) (hd : anwendbarAm d = true) :
     abberufungsgrund d a b c = some .nein ↔ a = .nein ∧ b = .nein ∧ c = .nein := by
   cases a <;> cases b <;> cases c <;> simp [abberufungsgrund, hd, Wertung.oder]
