@@ -30,6 +30,8 @@ Am 25. Dezember 2026 im RIS nach der Norm ‚AWG Tir 2008 §15‘ beim VwGH, VfG
 * **Ein Sperrmüllsystem ohne jährliche Abholung genügt nur, wo Sperrmüll ausgenommen ist (`sperrmuell_grenze`).**
 * **Wertgegenstände gehen nicht über (`tir_wertsache_bleibt`).**
 
+**Strafdrohung:** § 20 Abs 2 lit b nennt § 11 Abs 2 und 3, nicht Abs 5 (ausgenommene Gemeinde); `strafrahmenBesitzer` gibt dort `none`.
+
 ## Nicht modelliert
 
 Die Aufstellung und Bereithaltung der Müllbehälter (§ 11 Abs 1) und das Betretungsrecht (§ 11 Abs 4) als eigene Regeln, die Einrichtung und Aufgaben der Müllabfuhr (§ 14 Abs 1 und 2), die übrigen Pflichtinhalte der Müllabfuhrordnung (§ 15 Abs 2 außer lit d) und der Haftungsausschluss des § 15a Abs 2.
@@ -55,14 +57,23 @@ def abholpflicht (stichtag : Datum) (unvertretbarerAufwand : Wertung) (getrenntO
   if !fassungGilt stichtag then none
   else some (if (getrenntOderSperr && zurSammelstelleNachOrdnung) || bioPerVerordnungAusgenommen then .nein else unvertretbarerAufwand.nicht)
 
-/-- § 11 Abs 2 lit c, Abs 3 und 5: Handelt der Besitzer mit biologisch verwertbarem Siedlungsabfall richtig? Besteht die Abholung (`ausgenommen` = `false`):
+/-- Ob die Abholung für den Bioabfall besteht. -/
+inductive Ausnahme where
+  | keine
+  /-- § 11 Abs 3: das Grundstück ist von der Abholpflicht ausgenommen (§ 14 Abs 3). -/
+  | grundstueck
+  /-- § 11 Abs 5: die Gemeinde oder ein Teil davon ist durch Verordnung ausgenommen (§ 14 Abs 4). -/
+  | gemeinde
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 2 lit c, Abs 3 und 5: Handelt der Besitzer mit biologisch verwertbarem Siedlungsabfall richtig? Besteht die Abholung (`keine` Ausnahme):
     in den Biomüllbehälter, fachgerecht kompostiert auf dem Grundstück des Erzeugers, oder verfüttert, soweit anderes Recht das zulässt. Ist das
-    Grundstück bzw. die Gemeinde von der Abholung ausgenommen (Abs 3 und 5), ist er zur Sammelstelle zu bringen; ob Kompostieren und Verfüttern dann
+    Grundstück bzw. die Gemeinde von der Abholung ausgenommen (Abs 3 bzw. 5), ist er zur Sammelstelle zu bringen; ob Kompostieren und Verfüttern dann
     genügen, sagen Abs 3 und 5 nicht (offen). -/
-def bioabfallRichtig (ausgenommen inBiotonne zurSammelstelle fachgerechtKompostiert verfuettert fuetterungZulaessig : Bool) : Wertung :=
+def bioabfallRichtig (ausnahme : Ausnahme) (inBiotonne zurSammelstelle fachgerechtKompostiert verfuettert fuetterungZulaessig : Bool) : Wertung :=
   let verwertet := fachgerechtKompostiert || (verfuettert && fuetterungZulaessig)
-  if ausgenommen then (if zurSammelstelle then .ja else if verwertet then .offen else .nein)
-  else if inBiotonne || verwertet then .ja else .nein
+  if ausnahme = .keine then (if inBiotonne || verwertet then .ja else .nein)
+  else if zurSammelstelle then .ja else if verwertet then .offen else .nein
 
 /-- § 15 Abs 2 lit d: Ist das Abholsystem für Sperrmüll ausreichend? Mindestens eine Abholung im Jahr, außer Sperrmüll ist von der Abholpflicht
     ausgenommen. `none` vor 2023. -/
@@ -82,10 +93,11 @@ def eigentumGeht (stichtag : Datum) (l : Lage) (wertgegenstand : Bool) : Option 
   if !Datum.le ⟨2011, 4, 13⟩ stichtag then none
   else some (!wertgegenstand && decide (l ≠ .amGrundstueck))
 
-/-- § 20 Abs 2 lit b: Die Nichtbeachtung von § 11 Abs 2 oder 3 ist eine Übertretung mit dem Rahmen bis 3 600 Euro (`Strafen.Absatz.abs2`). `none`,
+/-- § 20 Abs 2 lit b: Die Nichtbeachtung von § 11 Abs 2 oder 3 ist eine Übertretung mit dem Rahmen bis 3 600 Euro (`Strafen.Absatz.abs2`). § 11 Abs 5
+    nennt lit b nicht: In der ausgenommenen Gemeinde gibt diese Funktion `none` (ob eine andere Strafdrohung greift, ist nicht geprüft). `none` auch,
     wenn der Besitzer richtig handelt oder es offen ist, bzw. wenn die Fassung des § 20 nicht gilt. -/
-def strafrahmenBesitzer (tatTag : Datum) (richtig : Wertung) : Option Strafen.Ergebnis :=
-  if richtig = .nein then Strafen.hoechstbetragAm tatTag .abs2 false else none
+def strafrahmenBesitzer (tatTag : Datum) (ausnahme : Ausnahme) (richtig : Wertung) : Option Strafen.Ergebnis :=
+  if ausnahme ≠ .gemeinde ∧ richtig = .nein then Strafen.hoechstbetragAm tatTag .abs2 false else none
 
 /-! ## Sätze -/
 
@@ -105,15 +117,16 @@ example : abholpflicht ⟨2026, 1, 1⟩ .nein false true false = some .ja := by
   rw [sammelstelle_nur_getrennt]; decide
 
 theorem bio_ohne_behaelter :
-    bioabfallRichtig false false false true false false = .ja ∧ bioabfallRichtig false false false false true true = .ja ∧
-      bioabfallRichtig false false false false true false = .nein ∧ bioabfallRichtig false true false false false false = .ja ∧
-      bioabfallRichtig false false false false false true = .nein := by
+    bioabfallRichtig .keine false false true false false = .ja ∧ bioabfallRichtig .keine false false false true true = .ja ∧
+      bioabfallRichtig .keine false false false true false = .nein ∧ bioabfallRichtig .keine true false false false false = .ja ∧
+      bioabfallRichtig .keine false false false false true = .nein := by
   decide
 
 /-- Ohne Abholung genügt die Sammelstelle; Kompost allein ist dann offen, Nichtstun nicht richtig, die Biotonne ohne Bedeutung. -/
 theorem bio_ausgenommen :
-    bioabfallRichtig true false true false false false = .ja ∧ bioabfallRichtig true false false true false false = .offen ∧
-      bioabfallRichtig true true false false false false = .nein := by
+    bioabfallRichtig .grundstueck false true false false false = .ja ∧ bioabfallRichtig .grundstueck false false true false false = .offen ∧
+      bioabfallRichtig .grundstueck true false false false false = .nein ∧ bioabfallRichtig .gemeinde false false true false false = .offen ∧
+      bioabfallRichtig .gemeinde false false false false false = .nein := by
   decide
 
 theorem sperrmuell_grenze :
@@ -132,8 +145,10 @@ theorem eigentum_beispiele :
   decide
 
 theorem besitzer_strafe :
-    strafrahmenBesitzer ⟨2026, 1, 1⟩ .nein = some (.hoechstens 3600) ∧ strafrahmenBesitzer ⟨2026, 1, 1⟩ .ja = none ∧
-      strafrahmenBesitzer ⟨2026, 1, 1⟩ .offen = none ∧ strafrahmenBesitzer ⟨2019, 1, 1⟩ .nein = none := by
+    strafrahmenBesitzer ⟨2026, 1, 1⟩ .keine .nein = some (.hoechstens 3600) ∧
+      strafrahmenBesitzer ⟨2026, 1, 1⟩ .grundstueck .nein = some (.hoechstens 3600) ∧
+      strafrahmenBesitzer ⟨2026, 1, 1⟩ .gemeinde .nein = none ∧ strafrahmenBesitzer ⟨2026, 1, 1⟩ .keine .ja = none ∧
+      strafrahmenBesitzer ⟨2026, 1, 1⟩ .keine .offen = none ∧ strafrahmenBesitzer ⟨2019, 1, 1⟩ .keine .nein = none := by
   decide
 
 end AustrianLawLean.TirAWG.Sammlung

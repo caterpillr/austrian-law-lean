@@ -106,14 +106,16 @@ theorem abbruch_tat_beispiele :
       abbruchTat ⟨2021, 12, 31⟩ true 100001 false = none := by
   decide
 
-/-- Wer kein Konzept braucht, begeht Abs 3a Z 2 nicht. -/
-theorem konzept_strafbar_nur_bei_pflicht (d : Datum) (v : Veranstaltung.Veranstaltung) (g : Bool) (h : v.personen ≤ 2500)
-    (hf : Strafen.fassungGilt d = true) (hv : Veranstaltung.fassungGilt d = true) : konzeptTat d v g = some .nein := by
-  have hk : ¬ 2500 < v.personen := Nat.not_lt.mpr h
-  simp [konzeptTat, hf, Veranstaltung.konzeptPflicht, hv, hk]
+/-- Wer kein Konzept braucht (höchstens 2 500 Personen oder Anlage mit eigenem Konzept), begeht Abs 3a Z 2 nicht. -/
+theorem konzept_strafbar_nur_bei_pflicht (d : Datum) (v : Veranstaltung.Veranstaltung) (g : Bool)
+    (h : v.personen ≤ 2500 ∨ v.anlageMitKonzept = true) (hf : Strafen.fassungGilt d = true) (hv : Veranstaltung.fassungGilt d = true) : konzeptTat d v g = some .nein := by
+  rcases h with h | h
+  · have hk : ¬ 2500 < v.personen := Nat.not_lt.mpr h
+    simp [konzeptTat, hf, Veranstaltung.konzeptPflicht, hv, hk]
+  · simp [konzeptTat, hf, Veranstaltung.konzeptPflicht, hv, h]
 
 example : konzeptTat ⟨2026, 5, 1⟩ ⟨true, 1000, false⟩ false = some .nein :=
-  konzept_strafbar_nur_bei_pflicht _ _ _ (by decide) (by decide) (by decide)
+  konzept_strafbar_nur_bei_pflicht _ _ _ (Or.inl (by decide)) (by decide) (by decide)
 
 theorem konzept_tat_beispiele :
     konzeptTat ⟨2026, 5, 1⟩ ⟨true, 3000, false⟩ false = some .ja ∧ konzeptTat ⟨2026, 5, 1⟩ ⟨true, 3000, false⟩ true = some .nein ∧

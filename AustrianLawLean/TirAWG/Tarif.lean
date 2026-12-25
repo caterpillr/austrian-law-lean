@@ -34,7 +34,7 @@ die zulässige Befristung bestimmt.
 * **Die Berichte nach sechs und acht Jahren sind bei kürzerer Befristung offen (`bericht_kurze_befristung`):** Der Text verknüpft sie mit keiner Laufzeit.
 * **Die acht Wochen sind eine Frist mit Folge (`aufforderung_ende`):** Verstreicht sie, setzt die Behörde den Tarif von Amts wegen fest; der Verstoß ist zudem strafbar (§ 20 Abs 2 lit f, bis 3 600 Euro, `TirAWG.Strafen`).
 
-**Annahmen (Lesarten):** (1) Die acht Wochen folgen §§ 32 und 33 AVG. (2) Die Befristung wird in Monaten eingegeben.
+**Annahmen (Lesarten):** (1) Die acht Wochen folgen §§ 32 und 33 AVG. (2) Die Befristung wird in Monaten eingegeben. (3) Ein nach Fristende eingebrachter Antrag hindert die Festsetzung von Amts wegen nicht.
 
 ## Nicht modelliert
 
@@ -75,11 +75,15 @@ def berichtFaellig (stichtag : Datum) (befristungMonate jahre : Nat) : Option We
 def aufforderungEnde (k : Fristkalender) (stichtag : Datum) : Option Ende :=
   if Datum.le ⟨2009, 1, 1⟩ stichtag then some (Regel.avg33.ende k (stichtag.toTag + 56)) else none
 
-/-- § 17 Abs 6 und § 20 Abs 2 lit f: Muss die Behörde den Tarif von Amts wegen festsetzen? Nach Fristablauf ohne Antrag. `none` vor 2009 und für einen
-    Tag vor der Aufforderung. -/
-def amtswegigeFestsetzung (k : Fristkalender) (stichtag tag : Datum) (antragEingebracht : Bool) : Option Wertung :=
+/-- § 17 Abs 6: Muss die Behörde den Tarif von Amts wegen festsetzen? Wenn am `tag` die Frist ungenützt verstrichen ist; `antrag`: Tag, an dem der
+    Antrag samt Unterlagen eingebracht wurde. Ein erst nach Fristende eingebrachter Antrag ändert nichts (die Frist ist ungenützt verstrichen).
+    `none` vor 2009 und für einen Tag vor der Aufforderung. -/
+def amtswegigeFestsetzung (k : Fristkalender) (stichtag tag : Datum) (antrag : Option Datum) : Option Wertung :=
   if Datum.lt tag stichtag then none
-  else (aufforderungEnde k stichtag).map fun e => if antragEingebracht then .nein else (e.rechtzeitig tag.toTag).nicht
+  else (aufforderungEnde k stichtag).map fun e =>
+    (e.rechtzeitig tag.toTag).nicht.und (match antrag with
+      | none => .ja
+      | some a => (e.rechtzeitig a.toTag).nicht)
 
 /-! ## Sätze -/
 
@@ -101,11 +105,12 @@ theorem bericht_kurze_befristung :
 
 /-- Aufforderung am 2. März 2026: acht Wochen später ist der 27. April. -/
 theorem aufforderung_ende :
-    amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ false = some .nein ∧
-      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ false = some .ja ∧
-      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ true = some .nein ∧
-      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ false = none ∧
-      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2008, 3, 2⟩ ⟨2008, 6, 1⟩ false = none := by
+    amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ none = some .nein ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ none = some .ja ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ (some ⟨2026, 4, 27⟩) = some .nein ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 4, 28⟩) = some .ja ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ none = none ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2008, 3, 2⟩ ⟨2008, 6, 1⟩ none = none := by
   decide +kernel
 
 end AustrianLawLean.TirAWG.Tarif

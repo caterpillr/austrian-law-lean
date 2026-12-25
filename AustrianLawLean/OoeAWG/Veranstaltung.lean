@@ -58,7 +58,7 @@ structure Veranstaltung where
   /-- Findet sie in einer Anlage statt, für die nach § 10 AWG 2002 oder § 353 GewO 1994 ein Abfallwirtschaftskonzept zu erstellen ist? -/
   anlageMitKonzept : Bool
 
-/-- § 4a Abs 1: Bezug und Ausgabe in Mehrweg sind Pflicht, wenn Speisen oder Getränke ausgegeben werden und mehr als 300 Personen teilnehmen können. -/
+/-- § 4a Abs 1: Bezug und Ausgabe in Mehrweg sind Pflicht, wenn Speisen oder Getränke ausgegeben werden und mehr als 300 Personen teilnehmen können, soweit sich aus Abs 3 nichts anderes ergibt (das rechnen die Funktionen zur Zulässigkeit). -/
 def mehrwegPflicht (stichtag : Datum) (v : Veranstaltung) : Option Bool :=
   if fassungGilt stichtag then some (v.ausgabe && decide (300 < v.personen)) else none
 

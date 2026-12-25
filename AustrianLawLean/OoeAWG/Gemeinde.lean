@@ -20,7 +20,8 @@ Keine Rechtsauskunft. Siehe README.
 ## Rechtsprechung
 
 Am 25. Dezember 2026 im RIS nach der Norm ‚AWG OÖ 2009 §21‘ beim Verwaltungsgerichtshof, Verfassungsgerichtshof und den Landesverwaltungsgerichten gesucht (Rechtssätze): 0 Treffer.
-Zu §§ 5, 6 und 18 wurde nicht gesucht; die Funktionen dazu rechnen nur den Wortlaut.
+Zu §§ 5 und 6 wurde nicht gesucht. Zu § 18 beim VwGH 1 Treffer: **VwGH Ra 2018/16/0011 (27. März 2018), ECLI:AT:VWGH:2018:RA2018160011.L01:** die
+Gebühr stellt nicht auf die tatsächliche Inanspruchnahme ab. Die Funktionen rechnen den Wortlaut.
 
 ## Geltungsbeginn
 
@@ -38,7 +39,7 @@ Person, die ein solches Abbruchvorhaben veranlasste, hatte zu melden; das rechne
 
 ## Nicht modelliert
 
-Die Ausnahmen vom Abholbereich (§ 6 Abs 1 Z 1 bis 10, Abs 2), die Inhalte der Abfallordnung, die Genehmigung nach § 6 Abs 5 und 6 (Übergang 2009), die Berechnung der Beiträge
+Die Ausnahmen vom Abholbereich (§ 6 Abs 1 Z 1 bis 10, Abs 2), die Inhalte der Abfallordnung, die Genehmigung nach § 6 Abs 5 und 6 (Übergang 2009), die Befristung der Genehmigungen auf höchstens fünf Jahre und der Verlängerungsantrag sechs Monate vor Ablauf (§ 6 Abs 7), die Berechnung der Beiträge
 (§ 18 Abs 2 bis 9), die Meldung der Gemeinde nach § 21 Abs 1 als Frist („unverzüglich“) und die Meldung der Sammlung sperriger Abfälle (§ 5 Abs 6).
 -/
 
@@ -106,8 +107,7 @@ inductive Beginn where
     Sammlung vor dem Inkrafttreten liegt oder die Abfallordnung vor der Fassung in Kraft trat. -/
 def gebuehrBeginn (inkraft ersteSammlung : Datum) : Option Beginn :=
   if !fassungGilt inkraft || Datum.lt ersteSammlung inkraft then none
-  else if ersteSammlung.jahr == inkraft.jahr && ersteSammlung.monat == inkraft.monat then
-    some (if inkraft.tag == 1 then .ab inkraft else .offen)
+  else if ersteSammlung.jahr == inkraft.jahr && ersteSammlung.monat == inkraft.monat then some .offen
   else some (.ab ⟨ersteSammlung.jahr, ersteSammlung.monat, 1⟩)
 
 /-! ## Abbruchmeldung (§ 21 Abs 2) -/
@@ -165,7 +165,7 @@ theorem gebuehrpflicht_statutarstadt :
   decide
 
 theorem gebuehr_beginn_beispiele :
-    gebuehrBeginn ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ = some (.ab ⟨2026, 3, 1⟩) ∧
+    gebuehrBeginn ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ = some .offen ∧
       gebuehrBeginn ⟨2026, 3, 10⟩ ⟨2026, 5, 20⟩ = some (.ab ⟨2026, 5, 1⟩) ∧
       gebuehrBeginn ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = none ∧
       gebuehrBeginn ⟨2021, 8, 1⟩ ⟨2021, 9, 1⟩ = none := by
