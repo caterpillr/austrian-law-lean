@@ -28,9 +28,16 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/FHG/Abschluss.lean",
         "AustrianLawLean/FHG/Anerkennung.lean"
       ],
-      "notiz": "nur Abs 2 Z 2 zitiert"
+      "notiz": "nur Abs 2 Z 2 zitiert",
+      "historisch": [
+        "NOR40196351",
+        "NOR40225380",
+        "NOR40237273",
+        "NOR40261604"
+      ]
     },
     {
       "kurz": "FHG",
@@ -70,9 +77,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/FHG/Antritte.lean",
         "AustrianLawLean/FHG/Pruefungen.lean"
       ],
-      "notiz": "Abs 6 und 7"
+      "notiz": "Abs 6 und 7",
+      "historisch": [
+        "NOR40201688",
+        "NOR40225390"
+      ]
     },
     {
       "kurz": "FHG",
@@ -112,9 +124,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/FHG/Abschluss.lean",
         "AustrianLawLean/FHG/Pruefungen.lean"
       ],
-      "notiz": "Abs 4"
+      "notiz": "Abs 4",
+      "historisch": [
+        "NOR40129981"
+      ]
     },
     {
       "kurz": "FHG",
@@ -126,6 +142,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/FHG/Antritte.lean",
         "AustrianLawLean/FHG/Pruefungen.lean"
       ],
       "notiz": "Abs 1, 3, 4; Fassung ab 2021-01-01",
@@ -143,9 +160,55 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/FHG/Antritte.lean",
         "AustrianLawLean/FHG/Pruefungen.lean"
       ],
       "notiz": "Satz 1 und 2"
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40225394",
+      "hash": "sha256:12591a6ddde38a9aeefe82a6bea7569e6e6ebe857f4aa01885f3c7f30e3c1a23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FHG/Abschluss.lean"
+      ],
+      "historisch": [
+        "NOR40129983"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40261610",
+      "hash": "sha256:ad2a711afe6ba9d1ea0db62352807d23e3154f12c0906dbbf201719f0762de57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FHG/Antritte.lean"
+      ],
+      "historisch": [
+        "NOR40129984"
+      ]
+    },
+    {
+      "kurz": "FHG",
+      "gesetzesnummer": "10009895",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40237282",
+      "hash": "sha256:3c5fac9ddd9b877d89b074cedd0018e5006641532d02c63253780c8d3aea577d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FHG/Antritte.lean"
+      ]
     }
   ]
 }
