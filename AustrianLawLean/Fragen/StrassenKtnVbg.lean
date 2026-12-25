@@ -22,7 +22,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 theorem frage_ktn_dreissig_jahre :
     AustrianLawLean.KtnStrG.Benuetzung.stillschweigendGewidmet ⟨2026, 6, 1⟩ true true 29 .ja = some .nein := by decide
 
-/-- **Frage:** Sie nutzen in Kärnten seit der Widmung vor 40 Jahren einen Streifen einer ausdrücklich gewidmeten Straße als Garten.
+/-- **Frage:** Sie nutzen in Kärnten seit der Widmung vor 30 Jahren einen Streifen einer ausdrücklich gewidmeten Straße als Garten.
     Haben Sie ihn ersessen? **Antwort:** Nein, an solchem Straßengrund gibt es keine Ersitzung. (§ 2 Abs 4 K-StrG 2017) -/
 theorem frage_ktn_ersitzung :
     AustrianLawLean.KtnStrG.Benuetzung.ersitzbar ⟨2026, 6, 1⟩ .ausdruecklich = some (some false) := by decide

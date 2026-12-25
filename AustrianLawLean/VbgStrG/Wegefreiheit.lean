@@ -59,7 +59,7 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000752/p33/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000752/p33/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000752/p33/abs6/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 20000752/p33/abs6/satz2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000752/p33/abs6/satz3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000752/p33/abs7/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000752/p33/abs7/satz3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000752/p34/abs2/satz1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
@@ -204,9 +204,9 @@ def ersatzwegNoetig (tag : Datum) (fuerKraftfahrzeuge : Bool) (laengeAufWanderwe
     @key 20000752/p33/abs4/satz2 -/
 def ersatzwegBelagZulaessig (tag : Datum) (hartbelag : Bool) : Option Bool := seit ab2021 tag (!hartbelag)
 
-/-- **§ 33 Abs 6 Satz 3**: Sind die Eigentümer mindestens sechs Wochen (42 Tage) vor der beabsichtigten Verlegung verständigt worden?
+/-- **§ 33 Abs 6 Satz 2**: Sind die Eigentümer mindestens sechs Wochen (42 Tage) vor der beabsichtigten Verlegung verständigt worden?
     Zurückberechnete Frist: Ist der letzte Tag ein freier Tag, ist offen, ob schon der Werktag davor nötig ist.
-    @key 20000752/p33/abs6/satz3 -/
+    @key 20000752/p33/abs6/satz2 -/
 def verlegungRechtzeitigAngekuendigt (k : Fristkalender) (verstaendigung verlegung : Datum) : Option Wertung :=
   if verstaendigung.lt ab2021 ∨ verlegung.lt ⟨2000, 1, 1⟩ then none
   else some ((Fristfunktion.rueckwaerts.ende k (verlegung.toTag - 42)).rechtzeitig verstaendigung.toTag)

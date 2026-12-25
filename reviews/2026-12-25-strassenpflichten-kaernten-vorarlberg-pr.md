@@ -64,3 +64,10 @@ Keine verdrehte Ungleichung oder Rundungsrichtung.
 | K2.3 | In `zeitlichFruehestensVorschreibbar` umbenannt (beide Länder), Doc-Kommentar: nur die zeitliche Voraussetzung. |
 | Klasse 3 | Befunde, Überschriften und die Antwort zu § 46 eingeschränkt; zweiter Satzname im Eintrag der Befunde. |
 | Klasse 4 | Verweise berichtigt, Satz in `bodensee_zu_fuss_gedeckt` umbenannt, Doc-Kommentare zu `bausperreGilt` und `wintersperreMoeglich` ergänzt. |
+
+## Abschließende Durchsicht
+
+Ein weiterer Durchgang (KI-Agent) hat alle Definitionen und Sätze noch einmal mit dem Text der Bestimmungen verglichen und zwei Stellen berichtigt:
+
+* `VbgStrG.Wegefreiheit.verlegungRechtzeitigAngekuendigt`: Die sechs Wochen stehen in § 33 Abs 6 Satz 2, nicht in Satz 3; Zuordnung getauscht.
+* `frage_ktn_ersitzung`: 30 statt 40 Jahre. Nachgelesen ist nur, dass § 2 Abs 4 schon im K-StrG 1991 gleich lautete, nicht das Recht davor.

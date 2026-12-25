@@ -92,3 +92,9 @@ Modell. Unter „Nicht modelliert“ nachgelesen: § 55, § 10, § 62 Abs 6 und 
 | 4.1 | § 20 Abs 2 unter „Nicht modelliert“. |
 | 4.2 | Sätze mit Vorsatz `garagen_` umbenannt. |
 | 4.4 | `rechtzeitigGeprueft` gibt für `n = 0` `none`. |
+
+## Abschließende Durchsicht
+
+Ein weiterer Durchgang (KI-Agent) hat die Definitionen und Sätze aller fünf Module samt den Korrekturen oben mit dem Text der Bestimmungen
+verglichen: kein neuer Fund. Offen bleibt eine Stelle außerhalb dieses Beitrags: `GemeindeAbg.Ausgleichsabgaben.wienAusgleich` rechnet mit der
+Höchstgrenze von 25.000 Euro je Stellplatz ohne Stichtag; bis 13. Dezember 2023 waren es nach § 54 höchstens 18.000 Euro.
