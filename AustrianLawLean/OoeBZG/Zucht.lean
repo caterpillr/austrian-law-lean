@@ -8,6 +8,8 @@ Fassung: RIS, Landesrecht Oberösterreich, Fassung vom 25. Dezember 2026, CC BY 
 
 Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 * **§ 13 Abs 1:** „Das Gelände im Umkreis von vier Kilometern um eine anerkannte Belegstelle gilt als ihr Schutzgebiet.“
+* **§ 13 Abs 2 lit. a:** „die im Schutzgebiet aufgestellten Wanderbienenstände nach Beendigung der Tracht unverzüglich zu
+  entfernen sind“
 * **§ 13 Abs 2 lit. c:** „Bienenvölker aus Heimbienenständen innerhalb des Schutzgebietes innerhalb eines Jahres aus dem
   Schutzgebiet zu verbringen oder alle zwei Jahre auf den Bienenstamm umzuweiseln sind, der auf der anerkannten Belegstelle
   gezüchtet wird“
@@ -28,7 +30,8 @@ die Zulässigerklärung der Bezirksverwaltungsbehörde ersetzt werden, wenn die 
 ## Geltungsbeginn
 
 §§ 12 bis 14 gelten seit 1. September 1983. Die Fristrechnungen antworten für frühere Tage `none`; die übrigen Rechnungen haben
-keinen Tag als Eingabe und beschreiben die Fassung vom 25. Dezember 2026.
+keinen Tag als Eingabe und beschreiben die Fassung vom 25. Dezember 2026. Fristrechnungen antworten erst für Tage ab 2000 (`Grundlagen.Bienenfrist`),
+auch wenn die Bestimmung länger gilt.
 
 ## Nicht modelliert
 
@@ -52,8 +55,8 @@ def geltungsbeginn : Datum := ⟨1983, 9, 1⟩
 /-- § 13 Abs 1: Liegt ein Ort `meter` von der anerkannten Belegstelle entfernt im Schutzgebiet? -/
 def imSchutzgebiet (meter : Nat) : Bool := decide (meter ≤ 4000)
 
-/-- § 13 Abs 2 lit. c: Die Völker eines Heimbienenstandes im Schutzgebiet sind bis zum Ende der Jahresfrist zu verbringen;
-`ja`, wenn am Tag `verbracht` rechtzeitig. -/
+/-- § 13 Abs 2 lit. c: Wer für die Völker eines Heimbienenstandes im Schutzgebiet den Weg des Verbringens wählt (statt alle zwei
+Jahre umzuweiseln), hat ein Jahr; `ja`, wenn am Tag `verbracht` rechtzeitig. -/
 def verbringungRechtzeitig (beginn verbracht : Datum) : Option Wertung :=
   if le geltungsbeginn beginn then bisW (plusJahre beginn 1) verbracht else none
 
@@ -78,6 +81,9 @@ def zulaessig (imGebiet zustimmung erklaert : Bool) (_h : Handlung) : Bool := !i
 wird. -/
 def erklaerungSoll (reinzuchtBeeintraechtigt : Wertung) : Wertung := reinzuchtBeeintraechtigt.nicht
 
+/-- § 13 Abs 2 lit. a: Ist ein Wanderbienenstand im Schutzgebiet nach Beendigung der Tracht unverzüglich zu entfernen? -/
+def wanderstandEntfernenNachTracht (meter : Nat) : Bool := imSchutzgebiet meter
+
 /-- § 13 Abs 2 lit. b: Ist ein neuer Wanderbienenstand wegen des Schutzgebiets unzulässig? `false` heißt nicht zulässig:
 §§ 8 bis 11 gelten daneben. -/
 def neuerWanderstandVerboten (meter : Nat) : Bool := imSchutzgebiet meter
@@ -91,7 +97,12 @@ theorem ooe_schutzgebiet_vier_km :
     imSchutzgebiet 4000 = true ∧ imSchutzgebiet 4001 = false ∧
     neuerWanderstandVerboten 4000 = true ∧ neuerWanderstandVerboten 4001 = false := by decide
 
-/-- § 13 Abs 3: Im Schutzgebiet braucht jede genannte Handlung die Zustimmung oder die Erklärung. -/
+/-- § 13 Abs 2 lit. a: Nach der Tracht ist der Wanderstand bis 4 000 m zu entfernen, bei 4 001 m nicht. -/
+theorem ooe_entfernen_nach_tracht :
+    wanderstandEntfernenNachTracht 4000 = true ∧ wanderstandEntfernenNachTracht 4001 = false := by decide
+
+/-- § 13 Abs 3: Im Schutzgebiet braucht jede genannte Handlung die Zustimmung oder die Erklärung (ausgewiesen: folgt
+aus der Definition). -/
 theorem ooe_neuaufstellung_braucht_zustimmung (h : Handlung) :
     zulaessig true false false h = false ∧ zulaessig true true false h = true ∧
     zulaessig true false true h = true ∧ zulaessig false false false h = true := ⟨rfl, rfl, rfl, rfl⟩

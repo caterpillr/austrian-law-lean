@@ -31,7 +31,8 @@ Haftpflichtversicherung muss ausreichen (‚ausreichende‘): Das stellt der Auf
 
 ## Geltungsbeginn
 
-§§ 7, 10 und 11 gelten seit 1. September 1983. Für frühere Tage liefern die Rechnungen `none`.
+§§ 7, 10 und 11 gelten seit 1. September 1983. Für frühere Tage liefern die Rechnungen `none`. Fristrechnungen antworten erst für Tage ab 2000 (`Grundlagen.Bienenfrist`),
+auch wenn die Bestimmung länger gilt.
 
 ## Nicht modelliert
 
@@ -113,9 +114,10 @@ def untersagungRechtzeitig (einlangen zustellung : Datum) : Option Wertung :=
 /-- § 11 Abs 1: Ist die Aufstellung zulässig, was Anzeige und Fristverhalten angeht? Abs 1 verlangt eine „dem § 10 Abs. 1
 und 2 entsprechenden Anzeige“; ohne sie (`anzeigeEntspricht = false`) ist sie es nicht. `untersagt`: Tag der Untersagung, `none`, wenn keine
 erging; dann zählt, ob die acht Tage am Tag `heute` abgelaufen sind (vorher sagt Abs 1 nur, dass die Zulässigkeit von der
-Untersagung abhängt: `offen`). -/
-def aufstellungZulaessig (anzeigeEntspricht : Bool) (einlangen heute : Datum) (untersagt : Option Datum) : Option Wertung :=
-  if !anzeigeEntspricht then (if le geltungsbeginn einlangen then some .nein else none)
+Untersagung abhängt: `offen`). Im Schutzgebiet einer anerkannten Belegstelle (`imSchutzgebiet`) ist die Neuaufstellung nach
+§ 13 Abs 2 lit. b unzulässig, auch wenn keine Untersagung erging. -/
+def aufstellungZulaessig (imSchutzgebiet anzeigeEntspricht : Bool) (einlangen heute : Datum) (untersagt : Option Datum) : Option Wertung :=
+  if imSchutzgebiet || !anzeigeEntspricht then (if le geltungsbeginn einlangen then some .nein else none)
   else match untersagt with
   | some z => (untersagungRechtzeitig einlangen z).map Wertung.nicht
   | none => (untersagungRechtzeitig einlangen heute).map fun w => if w = .nein then .ja else .offen
@@ -141,12 +143,13 @@ theorem ooe_untersagung_gruende :
   decide
 
 /-- § 11 Abs 1: Nach Ablauf der acht Tage ohne Untersagung ist die Aufstellung zulässig, davor offen; eine rechtzeitige
-Untersagung schließt sie aus. -/
+Untersagung schließt sie aus, ebenso die Lage im Schutzgebiet (§ 13 Abs 2 lit. b). -/
 theorem ooe_aufstellung_frist :
-    aufstellungZulaessig true ⟨2027, 5, 3⟩ ⟨2027, 5, 11⟩ none = some .offen ∧
-    aufstellungZulaessig true ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .ja ∧
-    aufstellungZulaessig true ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ (some ⟨2027, 5, 11⟩) = some .nein ∧
-    aufstellungZulaessig true ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ (some ⟨2027, 5, 14⟩) = some .ja ∧
-    aufstellungZulaessig false ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ none = some .nein := by decide +kernel
+    aufstellungZulaessig false true ⟨2027, 5, 3⟩ ⟨2027, 5, 11⟩ none = some .offen ∧
+    aufstellungZulaessig false true ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .ja ∧
+    aufstellungZulaessig false true ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ (some ⟨2027, 5, 11⟩) = some .nein ∧
+    aufstellungZulaessig false true ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ (some ⟨2027, 5, 14⟩) = some .ja ∧
+    aufstellungZulaessig false false ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ none = some .nein ∧
+    aufstellungZulaessig true true ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ none = some .nein := by decide +kernel
 
 end AustrianLawLean.OoeBZG.Wanderung

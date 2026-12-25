@@ -67,8 +67,8 @@ structure Rahmen where
 def strafrahmen (tattag : Datum) (gerichtlichStrafbar : Bool) (_t : Tat) (_versuch : Bool) : Option Rahmen :=
   if le geltungsbeginn tattag && !gerichtlichStrafbar then some ⟨750, 2⟩ else none
 
-/-- § 22 und § 24 Abs 1: nicht-Carnica ist unzulässig und als Übertretung strafbar, auch im Versuch; die gerichtliche
-Strafbarkeit verdrängt. -/
+/-- § 22 und § 24 Abs 1: Die Verbreitung anderer Rassen ist unzulässig (§ 22 sagt nichts über das bloße Halten); der Rahmen gilt
+für jede Übertretung, auch im Versuch; die gerichtliche Strafbarkeit verdrängt. -/
 theorem stmk_strafe_fremde_rasse :
     verbreitungZulaessig false = false ∧ verbreitungZulaessig true = true ∧
     strafrahmen ⟨2027, 1, 1⟩ false .uebertretung false = some ⟨750, 2⟩ ∧
@@ -76,13 +76,13 @@ theorem stmk_strafe_fremde_rasse :
     strafrahmen ⟨2027, 1, 1⟩ true .stoerungBienenvolk false = none ∧
     strafrahmen ⟨2001, 12, 31⟩ false .uebertretung false = none := by decide
 
-/-- § 24 Abs 1: Alle drei Fälle haben denselben Rahmen. -/
+/-- § 24 Abs 1: Alle drei Fälle haben denselben Rahmen (ausgewiesen: folgt aus der Definition). -/
 theorem stmk_tat_gleich (d : Datum) (g v : Bool) (t t' : Tat) : strafrahmen d g t v = strafrahmen d g t' v := rfl
 
 example : strafrahmen ⟨2027, 1, 1⟩ false .uebertretung false = strafrahmen ⟨2027, 1, 1⟩ false .stoerungBienenvolk false :=
   stmk_tat_gleich _ _ _ _ _
 
-/-- § 24 Abs 1: Der Versuch ändert für keine Tat und keinen Tag etwas am Rahmen. -/
+/-- § 24 Abs 1: Der Versuch ändert für keine Tat und keinen Tag etwas am Rahmen (ausgewiesen: folgt aus der Definition). -/
 theorem stmk_versuch_gleich (d : Datum) (g : Bool) (t : Tat) : strafrahmen d g t true = strafrahmen d g t false := rfl
 
 example : strafrahmen ⟨2027, 1, 1⟩ false .beschaedigungEinrichtung true = strafrahmen ⟨2027, 1, 1⟩ false .beschaedigungEinrichtung false :=

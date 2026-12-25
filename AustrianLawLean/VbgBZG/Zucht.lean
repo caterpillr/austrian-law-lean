@@ -105,7 +105,8 @@ def aufstellung (tag : Datum) (meter : Nat) (heimbienenstand bewilligt : Bool) :
 def bewilligungSoll (zuchtzielGefaehrdet : Wertung) : Wertung := zuchtzielGefaehrdet.nicht
 
 /-- § 6 Abs 6: Ein vor Wirksamkeit des Schutzgebietes aufgestellter Wanderbienenstand ist nach Ende der Tracht zu entfernen.
-`schonDa`: vor Wirksamkeit aufgestellt. -/
+`schonDa`: vor Wirksamkeit aufgestellt. `false` heißt nur, dass Abs 6 nicht greift; ein später unzulässig aufgestellter Stand
+ist damit nicht erlaubt (Abs 4). -/
 def entfernenNachTracht (tag : Datum) (meter : Nat) (wanderstand schonDa : Bool) : Option Bool :=
   if le geltungsbeginn tag then some (imSchutzgebiet meter && wanderstand && schonDa) else none
 

@@ -34,13 +34,15 @@ Kärntens‘, das Modell folgt § 7 Abs 2 als der spezielleren Regel. (4) Die Be
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 7 Abs 2 nimmt die Wanderung in der Heimatgemeinde
 vom ganzen III. Abschnitt aus, § 9 Abs 1 Satz 1 verlangt die Wanderbescheinigung für ‚jede Wanderung mit Bienen innerhalb
-Kärntens‘.
+Kärntens‘. § 9 Abs 3 lässt bei einer fremden Bescheinigung die Vorlage der Entscheidung nach § 11 entfallen, Abs 1 lit. e
+verlangt ihre Angabe.
 
 ## Geltungsbeginn
 
 §§ 7 und 8 gelten seit 1. Jänner 2008, § 9 (`LKT40009219`) seit 1. Jänner 2014 und § 5 (`LKT40012608`) seit 1. Dezember 2018.
 Die Rechnungen zu § 8 und § 9 antworten ab 1. Jänner 2014, die zu § 5 ab 1. Dezember 2018; für frühere Tage `none`.
-Rechnungen ohne Tag als Eingabe (Untersagungsgründe, Bescheinigung) beschreiben die Fassung vom 25. Dezember 2026.
+Rechnungen ohne Tag als Eingabe (Untersagungsgründe, Bescheinigung) beschreiben die Fassung vom 25. Dezember 2026. Fristrechnungen antworten erst für Tage ab 2000 (`Grundlagen.Bienenfrist`),
+auch wenn die Bestimmung länger gilt.
 
 ## Nicht modelliert
 
@@ -88,10 +90,13 @@ structure Unterlagen where
   fremdeBescheinigung : Bool
 
 /-- § 9 Abs 1 bis 3: Sind die Voraussetzungen für die Ausstellung im Jahr `jahr` erfüllt? Eine fremde Bescheinigung ersetzt
-die Vorlage der Unterlagen; bei anderen Rassen ist die Entscheidung nach § 11 in jedem Fall anzugeben (Abs 1 lit e; **Lesart**:
-ohne sie keine Bescheinigung). -/
-def bescheinigungAuszustellen (jahr : Nat) (u : Unterlagen) : Bool :=
-  (u.fremdeBescheinigung || (u.krankheitsfreiJahr == some jahr && u.versichert)) && (!u.andereRasse || u.entscheidung11)
+die Vorlage der Unterlagen nach Abs 2 lit. a bis c (Abs 3), also auch der Entscheidung nach § 11. Bei anderen Rassen ohne
+diese Entscheidung verlangt aber Abs 1 lit. e ihre Angabe in der Bescheinigung: dann `offen`. -/
+def bescheinigungAuszustellen (jahr : Nat) (u : Unterlagen) : Wertung :=
+  if !(u.fremdeBescheinigung || (u.krankheitsfreiJahr == some jahr && u.versichert)) then .nein
+  else if !u.andereRasse || u.entscheidung11 then .ja
+  else if u.fremdeBescheinigung then .offen
+  else .nein
 
 /-- § 9 Abs 1 Satz 2: Gilt eine im Jahr `ausgestellt.jahr` ausgestellte Bescheinigung am Tag `tag`? -/
 def bescheinigungGilt (ausgestellt tag : Datum) : Bool := le ausgestellt tag && tag.jahr == ausgestellt.jahr
@@ -114,15 +119,15 @@ theorem ktn_heimatgemeinde_frei :
     untersagen false false true = true ∧ untersagen true false false = false ∧
     untersagen true true true = false ∧ untersagen true true false = true := by decide
 
-/-- § 9: Die Seuchenbescheinigung muss aus dem laufenden Jahr sein; eine fremde Bescheinigung ersetzt die Vorlage, nicht die Entscheidung nach § 11; die
-Gültigkeit endet mit dem Jahr. -/
+/-- § 9: Die Seuchenbescheinigung muss aus dem laufenden Jahr sein; eine fremde Bescheinigung ersetzt die Vorlage; fehlt bei anderen Rassen dann die
+Entscheidung nach § 11, ist es offen; die Gültigkeit endet mit dem Jahr. -/
 theorem ktn_wanderbescheinigung :
-    bescheinigungAuszustellen 2027 ⟨some 2027, true, false, false, false⟩ = true ∧
-    bescheinigungAuszustellen 2027 ⟨some 2026, true, false, false, false⟩ = false ∧
-    bescheinigungAuszustellen 2027 ⟨some 2027, true, true, false, false⟩ = false ∧
-    bescheinigungAuszustellen 2027 ⟨some 2027, true, true, true, false⟩ = true ∧
-    bescheinigungAuszustellen 2027 ⟨none, false, false, false, true⟩ = true ∧
-    bescheinigungAuszustellen 2027 ⟨none, false, true, false, true⟩ = false ∧
+    bescheinigungAuszustellen 2027 ⟨some 2027, true, false, false, false⟩ = .ja ∧
+    bescheinigungAuszustellen 2027 ⟨some 2026, true, false, false, false⟩ = .nein ∧
+    bescheinigungAuszustellen 2027 ⟨some 2027, true, true, false, false⟩ = .nein ∧
+    bescheinigungAuszustellen 2027 ⟨some 2027, true, true, true, false⟩ = .ja ∧
+    bescheinigungAuszustellen 2027 ⟨none, false, false, false, true⟩ = .ja ∧
+    bescheinigungAuszustellen 2027 ⟨none, false, true, false, true⟩ = .offen ∧
     bescheinigungGilt ⟨2027, 3, 1⟩ ⟨2027, 12, 31⟩ = true ∧ bescheinigungGilt ⟨2027, 3, 1⟩ ⟨2028, 1, 1⟩ = false := by decide
 
 /-- § 5 Abs 2: bis 15. April (ein Donnerstag 2027). -/

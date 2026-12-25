@@ -34,7 +34,8 @@ mangelhafte Anmeldung die Frist auslöst, sagt Abs 3 nicht.
 
 ## Geltungsbeginn
 
-§§ 8, 10, 11, 12, 14 und 15 gelten seit 18. März 1965. Für frühere Tage liefern die Rechnungen `none`.
+§§ 8, 10, 11, 12, 14 und 15 gelten seit 18. März 1965. Für frühere Tage liefern die Rechnungen `none`. Fristrechnungen antworten erst für Tage ab 2000 (`Grundlagen.Bienenfrist`),
+auch wenn die Bestimmung länger gilt.
 
 ## Nicht modelliert
 
@@ -144,7 +145,7 @@ theorem bgld_recht_nach_acht_tagen :
     untersagungRechtzeitig ⟨1964, 5, 3⟩ ⟨1964, 5, 4⟩ = none := by decide +kernel
 
 /-- § 11 Abs 3: Fällt der achte Tag auf einen Sonntag (Anmeldung am 8. Mai 2027, Ende 16. Mai 2027), ist eine Zustellung am
-Montag offen (der Wortlaut sagt nicht, ob die Frist rückt). -/
+Dienstag, 18. Mai (nach dem Pfingstmontag) offen (der Wortlaut sagt nicht, ob die Frist rückt). -/
 theorem bgld_untersagung_sonntag :
     untersagungRechtzeitig ⟨2027, 5, 8⟩ ⟨2027, 5, 16⟩ = some .ja ∧
     untersagungRechtzeitig ⟨2027, 5, 8⟩ ⟨2027, 5, 18⟩ = some .offen := by decide +kernel

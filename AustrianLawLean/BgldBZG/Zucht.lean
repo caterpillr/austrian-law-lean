@@ -28,7 +28,8 @@ Jahresfrist auf einem freien Tag rückt, ist offen. (5) Das Kalenderjahr der Fri
 ## Geltungsbeginn
 
 § 16 gilt seit 18. März 1965, § 17 (`LBG40009483`) seit 31. Jänner 1970. Die Fristrechnungen antworten für frühere Tage
-`none`; `imSchutzgebiet` hat keinen Tag als Eingabe und beschreibt die Fassung vom 25. Dezember 2026.
+`none`; `imSchutzgebiet` hat keinen Tag als Eingabe und beschreibt die Fassung vom 25. Dezember 2026. Fristrechnungen antworten erst für Tage ab 2000 (`Grundlagen.Bienenfrist`),
+auch wenn die Bestimmung länger gilt.
 
 ## Nicht modelliert
 
@@ -67,6 +68,8 @@ inductive Anordnung where
   | verbringen
   /-- Standvolk in Grenzlage: verbringen oder umweiseln. -/
   | verbringenOderUmweiseln
+  /-- Erst nach der Festlegung aufgestelltes Standvolk: § 17 sagt dazu nichts. -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- Ein Bienenvolk in der Lage zum Schutzgebiet. -/
@@ -80,6 +83,7 @@ def anordnung (festlegung : Datum) (im : Bool) (v : Volk) : Option Anordnung :=
   if le geltungsbeginn festlegung then
     some (if !im then .keine
       else if v.wandervolk then (if v.schonDaBeiErklaerung then .nachTrachtAbziehen else .wanderungUnzulaessig)
+      else if !v.schonDaBeiErklaerung then .nichtGeregelt
       else if v.grenzlage then .verbringenOderUmweiseln else .verbringen)
   else none
 
@@ -99,6 +103,7 @@ theorem bgld_anordnungen :
     anordnung ⟨2027, 4, 1⟩ true ⟨true, false, false⟩ = some .wanderungUnzulaessig ∧
     anordnung ⟨2027, 4, 1⟩ true ⟨false, true, false⟩ = some .verbringen ∧
     anordnung ⟨2027, 4, 1⟩ true ⟨false, true, true⟩ = some .verbringenOderUmweiseln ∧
+    anordnung ⟨2027, 4, 1⟩ true ⟨false, false, false⟩ = some .nichtGeregelt ∧
     anordnung ⟨1969, 4, 1⟩ true ⟨true, false, false⟩ = none := by decide +kernel
 
 /-- § 17 Abs 3: ein Jahr ab der Festlegung am 1. April 2027: bis Samstag, 1. April 2028 `ja`; der Samstag lässt den Montag offen. -/

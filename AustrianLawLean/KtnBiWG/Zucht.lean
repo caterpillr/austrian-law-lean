@@ -33,7 +33,8 @@ ist eine Höchstfrist; ob sie auf einem freien Tag rückt (der 1. Mai ist ein Fe
 § 12 (`LKT40009220`) gilt seit 1. Jänner 2014, § 13 seit 1. Jänner 2008. Die Rechnungen zu § 12 antworten ab 1. Jänner 2014,
 die zu § 13 ab 1. Jänner 2008; für frühere Tage `none`.
 Rechnungen ohne Tag als Eingabe (Radius im Reinzuchtgebiet, Wanderstände, Nachweis) beschreiben die Fassung vom
-25. Dezember 2026.
+25. Dezember 2026. Fristrechnungen antworten erst für Tage ab 2000 (`Grundlagen.Bienenfrist`),
+auch wenn die Bestimmung länger gilt.
 
 ## Nicht modelliert
 

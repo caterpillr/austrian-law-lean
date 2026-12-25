@@ -30,7 +30,8 @@ bienengefährlich‘ stellt der Aufrufer fest. (4) Die Verständigung mindestens
 ## Geltungsbeginn
 
 §§ 20, 21 und 23 gelten seit 17. März 1998. Die Fristrechnungen antworten für frühere Tage `none`; die übrigen Rechnungen
-haben keinen Tag als Eingabe und beschreiben die Fassung vom 25. Dezember 2026.
+haben keinen Tag als Eingabe und beschreiben die Fassung vom 25. Dezember 2026. Fristrechnungen antworten erst für Tage ab 2000 (`Grundlagen.Bienenfrist`),
+auch wenn die Bestimmung länger gilt.
 
 ## Nicht modelliert
 

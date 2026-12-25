@@ -67,7 +67,7 @@ theorem vbg_strafrahmen :
     hoechststrafe ⟨2018, 6, 14⟩ .aufstellung false = none ∧ herstellungsauftrag true false = true ∧
     herstellungsauftrag false true = true ∧ herstellungsauftrag false false = false := by decide
 
-/-- § 8 Abs 2: Für jeden Tag und Tatbestand hat der Versuch denselben Rahmen. -/
+/-- § 8 Abs 2: Für jeden Tag und Tatbestand hat der Versuch denselben Rahmen (ausgewiesen: folgt aus der Definition). -/
 theorem vbg_versuch_gleich (d : Datum) (t : Tat) : hoechststrafe d t true = hoechststrafe d t false := rfl
 
 example : hoechststrafe ⟨2027, 1, 1⟩ .raubbienen true = hoechststrafe ⟨2027, 1, 1⟩ .raubbienen false := vbg_versuch_gleich _ _
