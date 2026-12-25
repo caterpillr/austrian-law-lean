@@ -211,3 +211,7 @@ Vor dem Review keine. Mit der Nacharbeit:
 ## Folgearbeit
 
 * `AktG/Grundzuege.dreiViertelKapital` gibt bei mehr Ja-Kapital als vertretenem `true`. Geändert sind nur `beschluss236` und `beschluss237` (damit §§ 238, 239); die übrigen Aufrufer (§ 149 ff, § 169, Nachgründung) wären auf `none` umzustellen.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `9164ada35`: alle Spalten 0, Negativkontrollen nicht gelaufen (neg=-).
