@@ -35,13 +35,13 @@ Zitate:
 ## Geltungsbeginn
 
 § 5 gilt in dieser Fassung seit 20. 3. 2008 (Nummer `NOR40096658`), §§ 9 und 14 seit 24. 2. 2015; § 26 Abs 4 wendet sie
-auch auf vorher begonnene Aufbewahrungen, Verwendungen, Untersuchungen und Behandlungen an. Jede Funktion nimmt den Tag der
-Handlung; davor gibt sie `nichtModelliert`.
+auch auf vorher begonnene Aufbewahrungen, Verwendungen, Untersuchungen und Behandlungen an. `verwendung` nimmt den Tag der Handlung und gibt davor
+`nichtModelliert`; die Funktionen zu § 5 haben keinen Tag und rechnen die Fassung seit 20. 3. 2008.
 
 ## Rechtsprechung
 
 Abfrage (RIS, 25. 12. 2026): `ris.py judikatur "FMedG §5"` (Justiz, VwGH): kein Treffer. Zu §§ 9 und 14 Abs 3 wurde keine
-Entscheidung gefunden.
+Entscheidung gefunden (Abfragen `"FMedG §9"` und `"FMedG §14"`, Justiz und VwGH).
 
 ## Befunde
 
@@ -98,23 +98,22 @@ inductive Zulassung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 2 Satz 2 und 3: Ausstattung und Befugnisse (Wertung) und die Beratungs- und Betreuungsmöglichkeit (Tatsache).
-    Ein feststehendes Fehlen der Möglichkeit versagt auch bei offener Wertung. -/
-def zulassungEntscheidung (ausstattung : Wertung) (psychBeratungUndBetreuungMoeglich : Bool) : Zulassung :=
-  if !psychBeratungUndBetreuungMoeglich then .versagen
-  else
-    match ausstattung with
-    | .ja => .erteilen
-    | .nein => .versagen
-    | .offen => .offen
+/-- § 5 Abs 2 Satz 2 und 3: Ausstattung und Befugnisse und die Möglichkeit zu „ausreichender“ psychologischer Beratung und
+    psychotherapeutischer Betreuung, beides Wertungen. Ein feststehendes Fehlen versagt auch bei offener anderer Wertung. -/
+def zulassungEntscheidung (ausstattung beratung : Wertung) : Zulassung :=
+  match Wertung.und ausstattung beratung with
+  | .ja => .erteilen
+  | .nein => .versagen
+  | .offen => .offen
 
-/-- **Satz:** Ohne Beratungs- und Betreuungsmöglichkeit keine Zulassung. -/
-theorem ohne_beratung_keine_zulassung (a : Wertung) : zulassungEntscheidung a false = .versagen := rfl
+/-- **Satz:** Fehlt die ausreichende Beratung oder Betreuung, gibt es keine Zulassung. -/
+theorem ohne_beratung_keine_zulassung (a : Wertung) : zulassungEntscheidung a .nein = .versagen := by
+  cases a <;> rfl
 
 /-- Nicht-Leerheit: alle Ausgänge. -/
 theorem zulassung_beispiele :
-    zulassungEntscheidung .ja true = .erteilen ∧ zulassungEntscheidung .nein true = .versagen ∧
-    zulassungEntscheidung .offen true = .offen := by
+    zulassungEntscheidung .ja .ja = .erteilen ∧ zulassungEntscheidung .nein .offen = .versagen ∧
+    zulassungEntscheidung .offen .ja = .offen ∧ zulassungEntscheidung .ja .offen = .offen := by
   decide
 
 /-- Was der Landeshauptmann bei einer bestehenden Zulassung oder Meldung zu tun hat. -/
@@ -164,8 +163,9 @@ theorem einschreiten_beispiele :
 inductive Handlung where
   /-- Verwendung entwicklungsfähiger Zellen für einen Zweck; `fuerFortpflanzung` oder `pidNach2a`. -/
   | verwenden (fuerFortpflanzung pidNach2a : Bool)
-  /-- Untersuchung oder Behandlung, ob sie nach § 9 Abs 2 erforderlich ist. -/
-  | untersuchen (erforderlich : Wertung)
+  /-- Untersuchung oder Behandlung. `entwicklungsfaehig`: entwicklungsfähige Zellen (sonst Samen oder Eizellen);
+      `fuerFortpflanzungBestimmt`: Samen oder Eizellen, die für eine Fortpflanzung verwendet werden sollen (§ 9 Abs 2 Satz 2). -/
+  | untersuchen (entwicklungsfaehig fuerFortpflanzungBestimmt : Bool) (erforderlich : Wertung)
   /-- Eingriff in die Keimzellbahn. -/
   | keimbahneingriff
   /-- Genetische Untersuchung der entwicklungsfähigen Zellen vor dem Einbringen; `nach2a`: ein in § 2a geregelter Fall. -/
@@ -190,7 +190,9 @@ def verwendung (h : Handlung) (stichtag : Datum) : Verwendung :=
   else
     match h with
     | .verwenden fort pid => if fort || pid then .nichtVerboten else .verboten
-    | .untersuchen e =>
+    | .untersuchen entw best e =>
+      if !entw && !best then .nichtVerboten
+      else
       match e with
       | .ja => .nichtVerboten
       | .nein => .verboten
@@ -210,10 +212,11 @@ theorem verwendung_beispiele :
     verwendung (.verwenden false false) ⟨2015, 2, 24⟩ = .verboten ∧
     verwendung (.verwenden false true) ⟨2015, 2, 24⟩ = .nichtVerboten ∧
     verwendung (.verwenden true false) ⟨2026, 1, 1⟩ = .nichtVerboten ∧
-    verwendung (.untersuchen .ja) ⟨2026, 1, 1⟩ = .nichtVerboten ∧ verwendung (.untersuchen .nein) ⟨2026, 1, 1⟩ = .verboten ∧
-    verwendung (.untersuchen .offen) ⟨2026, 1, 1⟩ = .offen ∧
+    verwendung (.untersuchen true false .ja) ⟨2026, 1, 1⟩ = .nichtVerboten ∧ verwendung (.untersuchen false true .nein) ⟨2026, 1, 1⟩ = .verboten ∧
+    verwendung (.untersuchen true false .offen) ⟨2026, 1, 1⟩ = .offen ∧
     verwendung (.genetischeUntersuchung false) ⟨2026, 1, 1⟩ = .verboten ∧
-    verwendung (.genetischeUntersuchung true) ⟨2026, 1, 1⟩ = .nichtVerboten := by
+    verwendung (.genetischeUntersuchung true) ⟨2026, 1, 1⟩ = .nichtVerboten ∧
+    verwendung (.untersuchen false false .nein) ⟨2026, 1, 1⟩ = .nichtVerboten := by
   decide
 
 end AustrianLawLean.FMedG.Einrichtung
