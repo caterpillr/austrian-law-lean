@@ -2162,6 +2162,9 @@ import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.GewO.Adressverlag151
+import AustrianLawLean.GewO.Anlagenantrag353
+import AustrianLawLean.GewO.Anmeldung339
+import AustrianLawLean.GewO.Anzeigen345
 import AustrianLawLean.GewO.Arbeitskraefte135
 import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.GewO.Aussage
@@ -2180,6 +2183,7 @@ import AustrianLawLean.GewO.Entziehung87
 import AustrianLawLean.GewO.EntzugNachWegfall
 import AustrianLawLean.GewO.Erloeschen80
 import AustrianLawLean.GewO.Feilbieten53
+import AustrianLawLean.GewO.Feststellung346
 import AustrianLawLean.GewO.Fortbetrieb41
 import AustrianLawLean.GewO.FortbetriebDauer42
 import AustrianLawLean.GewO.Gastgarten76a
@@ -2191,6 +2195,7 @@ import AustrianLawLean.GewO.Genehmigungspflicht74
 import AustrianLawLean.GewO.Geschaeftsfuehrer39
 import AustrianLawLean.GewO.GesundheitGift104
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Gisa342
 import AustrianLawLean.GewO.Gisa365
 import AustrianLawLean.GewO.GisaAuskunft365c
 import AustrianLawLean.GewO.Handel154
@@ -2200,11 +2205,14 @@ import AustrianLawLean.GewO.Handwerksrechte150
 import AustrianLawLean.GewO.Holzbau149
 import AustrianLawLean.GewO.Immobilien117
 import AustrianLawLean.GewO.IppcAnlage77a
+import AustrianLawLean.GewO.Kontrolle338
 import AustrianLawLean.GewO.Kreditvermittlung136e
 import AustrianLawLean.GewO.KundenUndLaerm72
 import AustrianLawLean.GewO.LaermUndBaustelle84q
 import AustrianLawLean.GewO.Markt286
 import AustrianLawLean.GewO.Meisterpruefung20
+import AustrianLawLean.GewO.Mitanwendung356a
+import AustrianLawLean.GewO.Nachbarn356
 import AustrianLawLean.GewO.Nachsicht26
 import AustrianLawLean.GewO.Nachtraeglich79
 import AustrianLawLean.GewO.Nebenrechte32
@@ -2212,6 +2220,7 @@ import AustrianLawLean.GewO.Nichtausuebung90a
 import AustrianLawLean.GewO.Nichtigkeit361
 import AustrianLawLean.GewO.Personenbetreuung159
 import AustrianLawLean.GewO.Pfandleiher155
+import AustrianLawLean.GewO.Pruefung350
 import AustrianLawLean.GewO.Pruefung82b
 import AustrianLawLean.GewO.Rauchfangkehrer120
 import AustrianLawLean.GewO.Reisebuero126

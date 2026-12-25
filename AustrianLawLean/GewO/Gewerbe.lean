@@ -393,7 +393,7 @@ def ausschlussW (e : Einordnung) (a : Ausschluss) : Wertung :=
 
 /-! ## Ausübung -/
 
-/-- Ergebnis: Darf die Tätigkeit ausgeübt werden? -/
+/-- Ergebnis: Was steht der Ausübung nach Anmeldung, Befähigung und Ausschlussgründen entgegen? -/
 inductive Ausuebung where
   /-- Die GewO gilt nicht (nicht gewerbsmäßig, verboten, ausgenommen) oder das Modell weiß es nicht. -/
   | gewerbeordnungGiltNicht
@@ -402,12 +402,12 @@ inductive Ausuebung where
   | anmeldungFehlt
   /-- Alles andere ist erfüllt, aber ob ein Ausschluss besteht, ist nicht entschieden. -/
   | ausschlussOffen
-  | darfAusueben
+  /-- Angemeldet, befähigt und kein Ausschlussgrund. Ob schon begonnen werden darf, sagt das nicht: Bei § 95-Gewerben und bei Gewerben mit Eintragung im Register rechnet `GewO.Anmeldung339.darfBeginnen`. -/
+  | anmeldungBefaehigungUndKeinAusschluss
   deriving DecidableEq, Repr
 
-/-- §§ 5, 13, 16, 339: Bei freien und reglementierten Gewerbe darf ausgeübt werden, wenn kein
-    Ausschlussgrund vorliegt, der Befähigungsnachweis (falls nötig; oder ein Geschäftsführer) erbracht
-    und das Gewerbe angemeldet ist. -/
+/-- §§ 5, 13, 16, 339: Prüft bei freien und reglementierten Gewerben nur, ob ein Ausschlussgrund vorliegt, der Befähigungsnachweis (falls nötig; oder ein Geschäftsführer) fehlt oder das Gewerbe nicht angemeldet ist.
+    Den Beginn der Ausübung bei § 95-Gewerben und bei Eintragungsgewerben rechnet `GewO.Anmeldung339.darfBeginnen`. -/
 def ausuebung (e : Einordnung) (a : Ausschluss) (befaehigung angemeldet : Bool) : Ausuebung :=
   match befaehigungsnachweis e with
   | none => .gewerbeordnungGiltNicht
@@ -416,18 +416,18 @@ def ausuebung (e : Einordnung) (a : Ausschluss) (befaehigung angemeldet : Bool) 
     else if noetig && !befaehigung then .befaehigungsnachweisFehlt
     else if !angemeldet then .anmeldungFehlt
     else if ausschlussW e a = .offen then .ausschlussOffen
-    else .darfAusueben
+    else .anmeldungBefaehigungUndKeinAusschluss
 
 /-- Wer von jedem Gewerbe ausgeschlossen ist, darf nie ausüben. Hat die Behörde Nachsicht erteilt (§§ 26, 27), ist der Grund, den sie betrifft, aufgehoben und steht nicht in der Eingabe. -/
 theorem ausschluss_geht_vor (e : Einordnung) (a : Ausschluss) (h : ausgeschlossen a = true)
-    (b m : Bool) : ausuebung e a b m ≠ .darfAusueben := by
+    (b m : Bool) : ausuebung e a b m ≠ .anmeldungBefaehigungUndKeinAusschluss := by
   have hw : ausschlussW e a = .ja := by simp [ausschlussW, ausschlussFest, h]
   unfold ausuebung
   split <;> simp [hw]
 
 /-- Ausgeübt werden darf nur, wenn ein Ausschluss für dieses Gewerbe verneint ist. -/
 theorem darf_nur_ohne_ausschluss (e : Einordnung) (a : Ausschluss) (b m : Bool)
-    (h : ausuebung e a b m = .darfAusueben) : ausschlussW e a = .nein := by
+    (h : ausuebung e a b m = .anmeldungBefaehigungUndKeinAusschluss) : ausschlussW e a = .nein := by
   unfold ausuebung at h
   split at h
   · simp at h
@@ -492,7 +492,7 @@ theorem ausschluss_fuer_das_gewerbe :
 theorem freies_gewerbe_nur_anmeldung (a : Ausschluss) (b m : Bool) :
     ausuebung .freiesGewerbe a b m =
       (if ausschlussW .freiesGewerbe a = .ja then .ausgeschlossen else if !m then .anmeldungFehlt
-       else if ausschlussW .freiesGewerbe a = .offen then .ausschlussOffen else .darfAusueben) := by
+       else if ausschlussW .freiesGewerbe a = .offen then .ausschlussOffen else .anmeldungBefaehigungUndKeinAusschluss) := by
   simp [ausuebung, befaehigungsnachweis]
 
 /-- Der Befähigungsnachweis fehlt nie bei einem freien Gewerbe. -/
@@ -546,10 +546,10 @@ theorem befaehigung_beispiele :
 
 /-- Die Ausübung in allen Ausgängen. -/
 theorem ausuebung_ausgaenge :
-    ausuebung .freiesGewerbe {} false true = .darfAusueben ∧
+    ausuebung .freiesGewerbe {} false true = .anmeldungBefaehigungUndKeinAusschluss ∧
     ausuebung .freiesGewerbe {} false false = .anmeldungFehlt ∧
     ausuebung (.reglementiertesGewerbe 74) {} false true = .befaehigungsnachweisFehlt ∧
-    ausuebung (.reglementiertesGewerbe 74) {} true true = .darfAusueben ∧
+    ausuebung (.reglementiertesGewerbe 74) {} true true = .anmeldungBefaehigungUndKeinAusschluss ∧
     ausuebung .freiesGewerbe { insolvenzMangelsVermoegenUndEinsichtLaeuft := true } true true
       = .ausgeschlossen ∧
     ausuebung .nichtGewerbsmaessig {} true true = .gewerbeordnungGiltNicht := by decide
