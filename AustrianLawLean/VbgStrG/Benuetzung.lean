@@ -114,11 +114,15 @@ inductive Sonder where
   | zustimmungVorhanden
   /-- Ohne Zustimmung nicht erlaubt. -/
   | zustimmungFehlt
+  /-- Keine neuerliche Zustimmung nötig; ob die bestehende Zufahrt bewilligt ist, sagt das nicht. -/
+  | keineNeueZustimmung
   deriving DecidableEq, Repr
 
 /-- **§ 5 Abs 1 und 5 mit § 64 Abs 1**: Sondergebrauch. `uebersGemeingebrauch`: die Benützung geht über den Gemeingebrauch hinaus und
     ist kein Anschluss und keine Zu- oder Abfahrt (dafür § 6, `zufahrt`). `koerperschaft`: Bund, Land, Gemeinde oder Gemeindeverband in
-    Vollziehung der Gesetze. `zustimmung`: Zustimmung nach § 5; `altZustimmung`: nach § 3 der Fassung vor LGBl. Nr. 72/2012 erteilt.
+    Vollziehung der Gesetze. `zustimmung`: Zustimmung nach § 5; `altZustimmung`: nach § 3 der Fassung vor LGBl. Nr. 72/2012 erteilt. Beide nur, wenn sie noch
+    gelten: nicht widerrufen, eine Befristung nicht abgelaufen (§ 5 Abs 2); ein Recht aus der Zeit vor 1969 nur, soweit es heute neu
+    begründet werden könnte (§ 63 Abs 6).
     @key 20000752/p5/abs1
     @key 20000752/p5/abs5
     @key 20000752/p64/abs1 -/
@@ -157,7 +161,7 @@ inductive Vorhaben where
 def zufahrt (tag : Datum) (v : Vorhaben) (zustimmung altZustimmung : Bool) : Option Sonder :=
   seit ab2013 tag (match v with
     | .geaenderteBenuetzung false =>
-      if zustimmung || altZustimmung then .zustimmungVorhanden else .keineZustimmungNoetig
+      if zustimmung || altZustimmung then .zustimmungVorhanden else .keineNeueZustimmung
     | _ => if zustimmung then .zustimmungVorhanden else .zustimmungFehlt)
 
 /-- **§ 6 Abs 1 Satz 2**: Darf zugestimmt werden? Nicht, wenn Interessen des Straßenbaus oder des Verkehrs beeinträchtigt werden.
@@ -222,7 +226,7 @@ example : sondergebrauch ⟨2026, 1, 1⟩ true false false false = some .zustimm
 example : zufahrt ⟨2026, 1, 1⟩ .neu false true = some .zustimmungFehlt ∧ zufahrt ⟨2026, 1, 1⟩ .aenderung true false = some .zustimmungVorhanden ∧
     zufahrt ⟨2026, 1, 1⟩ (.geaenderteBenuetzung true) false true = some .zustimmungFehlt ∧
     zufahrt ⟨2026, 1, 1⟩ (.geaenderteBenuetzung false) false true = some .zustimmungVorhanden ∧
-    zufahrt ⟨2026, 1, 1⟩ (.geaenderteBenuetzung false) false false = some .keineZustimmungNoetig ∧
+    zufahrt ⟨2026, 1, 1⟩ (.geaenderteBenuetzung false) false false = some .keineNeueZustimmung ∧
     zufahrtDarfZugestimmt ⟨2026, 1, 1⟩ .nein .offen = some .offen := by decide
 example : gefahrenpflicht ⟨2026, 1, 1⟩ true false = some true ∧ gefahrenpflicht ⟨2026, 1, 1⟩ false false = some false ∧
     raeumung ⟨2026, 1, 1⟩ false true = some .strassenerhalter ∧ raeumung ⟨2026, 1, 1⟩ false false = some .nichtZumutbar ∧
