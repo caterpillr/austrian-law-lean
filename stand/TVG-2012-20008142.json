@@ -39,7 +39,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TVG/Genehmigung.lean"
+        "AustrianLawLean/TVG/Genehmigung.lean",
+        "AustrianLawLean/TVG/Tierversuch.lean"
       ]
     },
     {
@@ -52,7 +53,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TVG/Genehmigung.lean"
+        "AustrianLawLean/TVG/Genehmigung.lean",
+        "AustrianLawLean/TVG/Tierversuch.lean"
       ]
     },
     {
@@ -68,7 +70,8 @@
         "NOR40145520"
       ],
       "dateien": [
-        "AustrianLawLean/TVG/Genehmigung.lean"
+        "AustrianLawLean/TVG/Genehmigung.lean",
+        "AustrianLawLean/TVG/Projekt.lean"
       ]
     },
     {
@@ -94,7 +97,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TVG/Genehmigung.lean"
+        "AustrianLawLean/TVG/Genehmigung.lean",
+        "AustrianLawLean/TVG/Uebergang.lean"
       ]
     },
     {
@@ -107,7 +111,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/TVG/Genehmigung.lean"
+        "AustrianLawLean/TVG/Genehmigung.lean",
+        "AustrianLawLean/TVG/Projekt.lean",
+        "AustrianLawLean/TVG/Uebergang.lean"
       ],
       "notiz": "nur Abs 10 modelliert (§ 4 Z 10 erst ab 11. Juli 2013)"
     },
@@ -122,6 +128,355 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/TVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40202160",
+      "hash": "sha256:329d2ad5e65bb72d11b6905907e71e152d99ce25ecf2412ad22b8b4d1c773671",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40224544",
+      "hash": "sha256:a166bded12ed23347cf58d9aa50ec14acee99fd7f636102f24bd72f6a3b72de5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ],
+      "historisch": [
+        "NOR40145496"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40145499",
+      "hash": "sha256:fb8b98887372fe44d0ed3eb885be09d340634b5e711812c65208a97064401886",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40145500",
+      "hash": "sha256:144ec8f40d76b7d32ba6168203c8d8e6b94a3635c56b4ff9c51c8169fb8106f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40145501",
+      "hash": "sha256:dcc3c9144155e59f91809b88678eaf9c18a567efd33b235be2366f0a916dcb40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40145502",
+      "hash": "sha256:682eae939310b0bbece718e83f807eea2ba0064227631f51212f143f857b9377",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40145504",
+      "hash": "sha256:e3452701a0fd1e3b1667f7b83c14e186fb1dae12c59149ef09bd3a3691e17eba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40145505",
+      "hash": "sha256:2294b46d75f1b822a67fdb949307b541826ed760f8754aab1e01af3900eef3d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40145506",
+      "hash": "sha256:84db4206f8fe65d88e6aad91b6f194917135666836e907355697ad7808e00778",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40145507",
+      "hash": "sha256:5adadc16620cc12f3adafbace26af99c9c41c1b701aba026612d94b2e5d870ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40145508",
+      "hash": "sha256:4b4a284e2125521bad65eb46714b2ac3437137af8889f567a71552f88f7bc1fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40145509",
+      "hash": "sha256:5b50369f7327bfddf582bcfb53575b686693d9105facc2633f5d669cb55a3356",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Tierversuch.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40145510",
+      "hash": "sha256:0401fae3cdbbc51ad049a68f4560e813bab4cac19f208a9a74262e35e69cdfcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40145513",
+      "hash": "sha256:48be73ae438869ba50f38f914dce633a6325ba41bd3df7d0b52dfc7caaa5d9ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40224545",
+      "hash": "sha256:4911db0d972cfb36fd5baa317cd3f5c309b9b4c6f16af4ee91e05956821b3979",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Betriebe.lean"
+      ],
+      "historisch": [
+        "NOR40145514"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40145515",
+      "hash": "sha256:97fa99fad53d77c07394abeabd11a4dd138e503de767c93e2bd792c670861b92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40224546",
+      "hash": "sha256:d1d1ac619cf36a82df8a099e873dd42c5ec6528226cf643acd545830498e6357",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Betriebe.lean"
+      ],
+      "historisch": [
+        "NOR40145516"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40145517",
+      "hash": "sha256:e2482c55975b59529a4ffbbced829932fc416590ad89b2c2ca70a7cf4a65c446",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40145518",
+      "hash": "sha256:31dac67f5f3baadf3a0bd919093a6020ad836ec8c0090176d54c6f39a269a15a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40224549",
+      "hash": "sha256:0bc97b360ac962e52c1682c1aa2b6e882d1325858ee1e111eed2cc6177bde873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Projekt.lean"
+      ],
+      "historisch": [
+        "NOR40145521"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40145522",
+      "hash": "sha256:1e3bf0a6da7c3937da1f8d3437a091a5366809991b8f99816fa0d7bc386c0bf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Projekt.lean",
+        "AustrianLawLean/TVG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40224551",
+      "hash": "sha256:6aa070886226bf3deb634ffb188573c261e23e74a0979a75ce45a9a5dba589d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Projekt.lean"
+      ],
+      "historisch": [
+        "NOR40145525"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40224552",
+      "hash": "sha256:a2c1e9b9ed3344efb39f9a1ce15a003c6bd5b830f2228ae7ca356933ad7441f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Betriebe.lean"
+      ],
+      "historisch": [
+        "NOR40145526"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40145534",
+      "hash": "sha256:14df949d178f1108ca072dd831e206bf345992032dc687f03605929931ce959c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TVG/Uebergang.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TVG 2012 §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TVG/Uebergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TVG 2012 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TVG/Projekt.lean"
       ]
     }
   ]
