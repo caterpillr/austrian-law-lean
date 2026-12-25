@@ -64,8 +64,8 @@ theorem frage_vbg_dienstpflicht_45 : vbgPersonenkreis true true 45 = .ja := by d
 
 /-- **Frage:** Ich bin eine 45 Jahre alte Frau in Vorarlberg. Bin ich nach § 15 Abs 1 dienstpflichtig?
     **Antwort:** Nein. Nach dem Wortlaut trifft die Pflicht nur Männer; das Modell bildet den geltenden Wortlaut ab und
-    entscheidet die Gleichheitsfrage nicht. Eine Pflicht trifft sie nicht; freiwillig kann sie sich im Alter von 16 bis 60 Jahren
-    nach § 30 Abs 1 melden (nicht modelliert, mit derselben offenen Frage bei 60). -/
+    entscheidet die Gleichheitsfrage nicht. Freiwillig kann sie sich im Alter von 16 bis 60 Jahren beim
+    Bürgermeister melden und gehört dann zu dem Kreis, aus dem die Feuerwehr ihre Mitglieder auswählt (bei 60 offen). -/
 theorem frage_vbg_frau : vbgPersonenkreis false true 45 = .nein := by decide
 
 end AustrianLawLean.Fragen.FeuerwehrLaender

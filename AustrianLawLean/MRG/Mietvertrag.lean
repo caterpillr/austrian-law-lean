@@ -1,3 +1,5 @@
+import AustrianLawLean.MRG.Uebergang5Milg
+
 /-!
 # Wohnungsmietvertrag: Prüfung gegen MRG, ABGB, KSchG und OGH-Rechtsprechung
 
@@ -35,6 +37,13 @@ Kündigungsfrist zu kündigen.
 (3) a) Mietverträge auf bestimmte Zeit, deren Ablauf wegen eines Verstoßes gegen die Regelungen des
 Abs. 1 Z 3 oder des Abs. 4 nicht durchgesetzt werden kann, gelten als auf unbestimmte Zeit abgeschlossen
 oder erneuert.“
+
+§ 29 Abs 1 Z 3 lit b MRG in der Fassung bis 31. Dezember 2025 (`NOR40105102`): „bei Wohnungen die
+ursprünglich vereinbarte Vertragsdauer oder die Verlängerung der Vertragsdauer (Abs. 4) jeweils mindestens
+drei Jahre beträgt“. § 49k Abs 4 MRG (`NOR40273697`): „§ 29 in der Fassung des 5. Mietrechtlichen
+Inflationslinderungsgesetzes, BGBl. I Nr. 114/2025, ist auf Mietverträge anzuwenden, die nach dem 31.
+Dezember 2025 geschlossen oder vertraglich oder gesetzlich erneuert werden; für vor dem 1. Jänner 2026
+vereinbarte Befristungen bleibt die bisherige Rechtslage weiter anwendbar.“
 
 § 30 Abs 3 Satz 1 MRG: „Eine Vereinbarung, wonach dem Vermieter das Kündigungsrecht unbeschränkt oder
 in einem weiteren als dem vorstehend bestimmten Maß zustehen soll, ist rechtsunwirksam.“
@@ -105,6 +114,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   bei Mietverträgen als Dauerschuldverhältnissen nicht (RS0135478), wohl aber zwingend die
   **Zweiseitigkeit** nach § 6 Abs 1 Z 5 KSchG (RS0115215): Eine Wertsicherung nur nach oben ist im
   Verbrauchergeschäft unwirksam (`einseitige_wertsicherung_im_verbrauchergeschaeft_unwirksam`).
+* **Vor 2026 geschlossene Befristungen:** Für sie genügen weiter drei Jahre, auch beim Unternehmer
+  (`befristung_vor_2026_genuegen_drei_jahre`).
 * **Unwirksame Befristung vernichtet den Vertrag nicht:** Nach § 29 Abs 3 lit a MRG bleibt der Vertrag
   aufrecht, gilt aber als **auf unbestimmte Zeit abgeschlossen** (`giltAlsUnbefristet`,
   `zu_kurze_befristung_wird_unbefristet`).
@@ -172,6 +183,9 @@ inductive Wertsicherung
 /-- Pflichtbestandteile und typische Klauseln eines Wohnungsmietvertrags. -/
 structure Wohnungsmietvertrag where
   bereich : Anwendungsbereich
+  /-- Tag des Abschlusses oder der letzten (vertraglichen oder gesetzlichen) Erneuerung der Befristung; er
+      entscheidet nach § 49k Abs 4 MRG über die Fassung des § 29. -/
+  abschluss : Grundlagen.Datum
   /-- Ist der Vermieter Unternehmer im Sinn des KSchG (entscheidet u. a. über 5 vs. 3 Jahre
       Mindestbefristung nach § 29 Abs 1 Z 3 lit b MRG ab 2026 und über die Anwendung des KSchG)? -/
   vermieterUnternehmer : Bool
@@ -253,11 +267,14 @@ inductive Mangel
 /-- Mindestbefristungsdauer in Monaten nach § 29 Abs 1 Z 3 lit b MRG (Fassung seit 1. Jänner 2026):
     60 Monate (5 Jahre) bei Unternehmer-Vermieter, 36 Monate (3 Jahre) bei privatem Vermieter.
     **Ohne Stichtag:** Die Funktion gilt nur für Verträge, die nach dem 31. Dezember 2025 geschlossen oder
-    erneuert werden (§ 49k Abs 4 MRG); für vorher vereinbarte Befristungen gilt weiter die Mindestdauer
-    von drei Jahren. Die Prüfung 10 (`Pruefungen.Mietvertragscheck.mindestMonate`) wählt nach dem
-    Abschlusstag; diese Prüfung 2 kennt den Abschlusstag nicht und prüft immer nach der neuen Fassung. -/
+    erneuert werden (§ 49k Abs 4 MRG); die Wahl nach dem Tag trifft `mindestbefristungAm`. -/
 def mindestbefristungMonate (vermieterUnternehmer : Bool) : Nat :=
   if vermieterUnternehmer then 60 else 36
+
+/-- § 29 Abs 1 Z 3 lit b MRG mit § 49k Abs 4: Mindestdauer für eine am `abschluss` geschlossene oder
+    zuletzt erneuerte Befristung; davor immer drei Jahre. -/
+def mindestbefristungAm (abschluss : Grundlagen.Datum) (vermieterUnternehmer : Bool) : Nat :=
+  if Uebergang5Milg.neueFassung29 abschluss none then mindestbefristungMonate vermieterUnternehmer else 36
 
 /-- Ist ein Verbrauchergeschäft im Sinn des KSchG gegeben? -/
 def Wohnungsmietvertrag.verbrauchergeschaeft (v : Wohnungsmietvertrag) : Bool :=
@@ -282,7 +299,7 @@ def klauselMaengel (v : Wohnungsmietvertrag) : List Mangel :=
   (match v.dauer with
    | some (.befristet monate schriftlich verzicht frist) =>
        wenn (mrg && !schriftlich) .befristungNichtSchriftlich ++
-       wenn (mrg && monate < mindestbefristungMonate v.vermieterUnternehmer) .befristungZuKurz ++
+       wenn (mrg && monate < mindestbefristungAm v.abschluss v.vermieterUnternehmer) .befristungZuKurz ++
        wenn (mrg && (12 < verzicht || 3 < frist)) .mieterKuendigungsrechtEingeschraenkt
    | _ => []) ++
   -- Kündigungsschutz (§ 30 Abs 3 MRG)
@@ -319,7 +336,7 @@ def giltAlsUnbefristet (v : Wohnungsmietvertrag) : Bool :=
   | none => false
   | some .unbefristet => true
   | some (.befristet monate schriftlich _ _) =>
-      v.bereich.hatMrgSchutz && (!schriftlich || monate < mindestbefristungMonate v.vermieterUnternehmer)
+      v.bereich.hatMrgSchutz && (!schriftlich || monate < mindestbefristungAm v.abschluss v.vermieterUnternehmer)
 
 /-! ## Allgemeine Sätze -/
 
@@ -340,6 +357,12 @@ theorem unternehmer_fuenf_jahre_privat_drei_jahre :
     mindestbefristungMonate false ≤ 48 := by
   decide
 
+/-- **Befund (§ 49k Abs 4):** Beim Unternehmer-Vermieter genügen für einen bis 31. Dezember 2025 geschlossenen
+    Vertrag 36 Monate; ab 1. Jänner 2026 sind es 60. -/
+theorem befristung_vor_2026_genuegen_drei_jahre :
+    mindestbefristungAm ⟨2025, 12, 31⟩ true = 36 ∧ mindestbefristungAm ⟨2026, 1, 1⟩ true = 60 ∧
+    mindestbefristungAm ⟨2026, 1, 1⟩ false = 36 := by decide
+
 /-- § 1096 Abs 1 Satz 3 ABGB: Ein Vorausverzicht auf die Zinsminderung ist in *jedem*
     Anwendungsbereich (Voll, Teil und ABGB-Vollausnahme) zwingend unwirksam. -/
 theorem zinsminderungsverzicht_immer_unwirksam (v : Wohnungsmietvertrag)
@@ -355,7 +378,7 @@ theorem zu_kurze_befristung_wird_unbefristet (v : Wohnungsmietvertrag)
     (monate verzicht frist : Nat) (schriftlich : Bool)
     (hmrg : v.bereich.hatMrgSchutz = true)
     (hd : v.dauer = some (.befristet monate schriftlich verzicht frist))
-    (hk : monate < mindestbefristungMonate v.vermieterUnternehmer) :
+    (hk : monate < mindestbefristungAm v.abschluss v.vermieterUnternehmer) :
     giltAlsUnbefristet v = true ∧ Mangel.befristungZuKurz ∈ pruefe v := by
   constructor
   · simp [giltAlsUnbefristet, hd, hmrg, hk]

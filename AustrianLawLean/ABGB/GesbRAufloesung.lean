@@ -1,19 +1,21 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.UGB.OGAufloesung
 
 /-!
-# Gesellschaft bürgerlichen Rechts: Auflösung, Kündigung, Ausschluss, Fortsetzung (§§ 1208, 1209, 1211, 1213 bis 1216 ABGB)
+# Gesellschaft bürgerlichen Rechts: Auflösung, Kündigung, Ausschluss, Fortsetzung (§§ 1208 bis 1216 ABGB ohne § 1212)
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Allgemeines bürgerliches Gesetzbuch (ABGB, Gesetzesnummer `10001622`):
 § 1208 (`NOR40165254`, „Auflösungsgründe“, unter der Überschrift „6. Abschnitt Auflösung“), § 1209 (`NOR40181494`, „Kündigung durch einen Gesellschafter“),
 § 1211 (`NOR40165257`, „Gesellschaft auf Lebenszeit, Befristung“), § 1213 (`NOR40165259`, „Ausschluss statt Auflösung“), § 1214 (`NOR40233201`, „Fortsetzungsbeschluss“),
 § 1215 (`NOR40165261`, „Übergang des Gesellschaftsvermögens“), § 1216 (`NOR40165262`, „Bekanntgabe der Auflösung der Außengesellschaft“). § 1210 („Auflösung durch gerichtliche Entscheidung“, `NOR40165256`)
-ist in `VerG.Mitgliedschaft` erfasst und hier nur als Verweisziel gelesen. Zur Liquidation (§§ 1216a bis 1216e) siehe `ABGB.GesbRLiquidation`, zur Abfindung des Ausgeschiedenen `ABGB.GesbRNachfolge`,
+hat denselben Wortlaut wie § 133 UGB; das Modul rechnet ihn mit den Funktionen aus `UGB.OGAufloesung` (für den Vereinsausschluss siehe `VerG.Mitgliedschaft`). Zur Liquidation (§§ 1216a bis 1216e) siehe `ABGB.GesbRLiquidation`, zur Abfindung des Ausgeschiedenen `ABGB.GesbRNachfolge`,
 zur Innengesellschaft `ABGB.Gesellschaft`.
 
 Zitate:
 * **§ 1208 ABGB:** „Die Gesellschaft wird aufgelöst: 1. durch den Ablauf der Zeit, für die sie eingegangen ist; 2. durch Beschluss der Gesellschafter; 3. durch die rechtskräftige Eröffnung des Konkursverfahrens über das Vermögen eines Gesellschafters, durch die Abänderung der Bezeichnung Sanierungsverfahren in Konkursverfahren oder durch die rechtskräftige Nichteröffnung oder Aufhebung des Insolvenzverfahrens mangels kostendeckenden Vermögens; 4. durch Kündigung oder durch gerichtliche Entscheidung; 5. durch den Tod eines Gesellschafters, sofern sich aus dem Gesellschaftsvertrag nichts anderes ergibt.“
 * **§ 1209 ABGB:** „(1) Die Kündigung der Gesellschaft durch einen Gesellschafter kann, wenn die Gesellschaft für unbestimmte Zeit eingegangen ist, nur für den Schluss eines Geschäftsjahres erfolgen; sie muss mindestens sechs Monate vor diesem Zeitpunkt stattfinden. (2) Eine Vereinbarung, durch die das Kündigungsrecht ausgeschlossen oder in anderer Weise als durch angemessene Verlängerung der Kündigungsfrist erschwert wird, ist nichtig. Dies gilt nicht für Innengesellschaften (§ 1176 Abs. 1).“
+* **§ 1210 ABGB:** „(1) Aufgrund der Klage eines Gesellschafters kann die Auflösung der Gesellschaft vor dem Ablauf der für ihre Dauer bestimmten Zeit oder bei einer für unbestimmte Zeit eingegangenen Gesellschaft ohne Kündigung durch gerichtliche Entscheidung ausgesprochen werden, wenn ein wichtiger Grund vorliegt. (2) Ein solcher Grund ist insbesondere vorhanden, wenn ein anderer Gesellschafter eine ihm nach dem Gesellschaftsvertrag obliegende wesentliche Verpflichtung vorsätzlich oder aus grober Fahrlässigkeit verletzt oder wenn die Erfüllung einer solchen Verpflichtung unmöglich wird. (3) Eine Vereinbarung, durch die das Recht des Gesellschafters, die Auflösung der Gesellschaft zu verlangen, ausgeschlossen oder diesen Vorschriften zuwider beschränkt wird, ist nichtig.“
 * **§ 1211 ABGB:** „Eine Gesellschaft, die für die Lebenszeit eines Gesellschafters eingegangen ist oder nach dem Ablauf der für ihre Dauer bestimmten Zeit stillschweigend fortgesetzt wird, steht im Sinn der §§ 1209 und 1210 einer für unbestimmte Zeit eingegangen Gesellschaft gleich.“
 * **§ 1213 ABGB:** „(1) Tritt in der Person eines Gesellschafters ein Umstand ein, der nach § 1210 für jeden der übrigen Gesellschafter das Recht begründet, die Auflösung der Gesellschaft zu verlangen, so kann vom Gericht aufgrund einer Klage aller übrigen Gesellschafter anstatt der Auflösung der Ausschluss dieses Gesellschafters aus der Gesellschaft ausgesprochen werden. Der Ausschließungsklage steht nicht entgegen, dass nach dem Ausschluss nur ein Gesellschafter verbleibt. (2) Für die Auseinandersetzung zwischen den verbleibenden Gesellschaftern und dem ausgeschlossenen Gesellschafter ist die Vermögenslage der Gesellschaft in dem Zeitpunkt maßgeblich, in dem die Klage auf Ausschließung erhoben wird.“
 * **§ 1214 ABGB:** „(1) Die Gesellschafter können bei Auflösung der Gesellschaft deren Fortsetzung beschließen. In den Fällen des § 1208 Z 3, 4 oder 5, der Kündigung der Gesellschaft nach § 339 Abs. 1 EO und der Auflösung der Gesellschaft durch das Gericht (§ 1210 Abs. 1) steht dieses Recht den übrigen Gesellschaftern zu. In diesen Fällen scheidet der Gesellschafter, in dessen Person der Auflösungsgrund eingetreten ist, infolge des Fortsetzungsbeschlusses aus der Gesellschaft aus. (2) Im Fall der Kündigung nach § 339 Abs. 1 EO scheidet der betreffende Gesellschafter mit dem Ende des Geschäftsjahres aus der Gesellschaft aus; in den übrigen Fällen mit dem Wirksamwerden des Beschlusses. (3) Im Fall der Eröffnung des Konkursverfahrens über das Vermögen eines Gesellschafters ist Abs. 1 mit der Maßgabe anzuwenden, dass eine Erklärung gegenüber dem Masseverwalter zu erfolgen hat und der Schuldner mit dem Zeitpunkt der Konkurseröffnung als aus der Gesellschaft ausgeschieden gilt.“
@@ -35,6 +37,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<nr>" --text
 
 ## Befunde
 
+* **§ 1210: Die Auflösungsklage steht dem Gesellschafter vor Ablauf der Dauer oder bei unbestimmter Zeit zu, wenn ein wichtiger Grund vorliegt; der Ausschluss der Klage ist nichtig (`aufloesungsklage_bei_grober_verletzung`, `leichte_fahrlaessigkeit_oder_sonstiger_grund`, `aufloesungsklage_nach_zeitablauf_offen`, `ausschlussklausel_nichtig_gesbr`).**
 * **§ 1208: Die Gesellschaft wird aufgelöst durch die aufgezählten Gründe; bei Tod nur, wenn der Vertrag nichts anderes bestimmt. Für die anderen Gründe sagt der Wortlaut bei abweichendem Vertrag nichts, das Modell lässt es offen
   (`tod_ohne_abrede_aufloesung`, `tod_mit_abrede_keine_aufloesung`, `andere_gruende_ohne_abrede`, `andere_gruende_mit_abrede_offen`, `aufloesung_beispiele`).**
 * **§ 1209 Abs 1: Die Kündigung gilt nur zum Schluss eines Geschäftsjahres und muss mindestens sechs Monate vorher erfolgen (`kuendigung_rechtzeitig_grenze`, `kuendigung_zu_spaet`, `kuendigung_schaltjahr_ende`).**
@@ -51,26 +54,54 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<nr>" --text
 (sechs Monate vor dem Ende, am gleichnamigen Tag; fehlt der Tag im früheren Monat, am Monatsletzten); der Zugang am letzten Tag genügt. Der Fristablauf an einem Samstag, Sonntag oder Feiertag ist nicht modelliert (§ 902 ABGB, siehe `Grundlagen.Fristende`). (3) Ob eine Verlängerung der Kündigungsfrist „angemessen“ ist und ob ein Grund
 nach § 1210 vorliegt, sind Wertungen (`ja`, `nein`, `offen`).
 
+Abfrage am 25. 12. 2026 zu § 1210: `ris.py judikatur "ABGB § 1210"`, 43 Treffer, die ersten 20 gelistet; Rechtssatztexte nicht gelesen, keine übernommen.
+
 ## Nicht modelliert
 
 * **Wortlautfragen ohne Rechtssatz zum heutigen Text:**
   * § 1208 sagt nur bei Z 5 (Tod), dass sich aus dem Gesellschaftsvertrag anderes ergeben kann. Ob die Gründe Z 1 bis 4 vertraglich abgeändert werden können, folgt weder aus § 1208 noch aus § 1181 (der nur die Vorschriften des 2. Abschnitts betrifft); das Modell lässt es offen.
   * § 1209 Abs 1 sagt nicht, was gilt, wenn die Kündigung nicht mindestens sechs Monate vor dem Geschäftsjahresende zugeht (Wirkung zum nächsten Termin oder Unwirksamkeit); das Modell beantwortet nur, ob sie zum genannten Schluss wirkt.
-  * § 1209 Abs 1 spricht von einer Gesellschaft „für unbestimmte Zeit“; § 1211 gleicht Lebenszeit und stillschweigende Fortsetzung an. Das Kündigungsrecht bei bestimmter Dauer regelt § 1209 nicht (vorzeitige Auflösung: § 1210, siehe `VerG.Mitgliedschaft`).
+  * § 1209 Abs 1 spricht von einer Gesellschaft „für unbestimmte Zeit“; § 1211 gleicht Lebenszeit und stillschweigende Fortsetzung an. Das Kündigungsrecht bei bestimmter Dauer regelt § 1209 nicht (vorzeitige Auflösung: § 1210, `aufloesungsklage`).
   * § 1214 Abs 2 sagt für die „übrigen Fälle“ das Wirksamwerden des Beschlusses, Abs 3 für den Konkurs die Konkurseröffnung (mit der Maßgabe); das Modell rechnet den Konkurs nach Abs 3 als Sonderregel.
   * § 1215 Abs 1 sagt nicht, was bei null Verbleibenden gilt; das Modell antwortet dann nur, dass die Vorschrift nicht greift.
 * Wer den Fortsetzungsbeschluss fassen darf (§ 1214 Abs 1: bei Auflösung nach § 1208 Z 3, 4, 5, Kündigung nach § 339 Abs 1 EO und gerichtlicher Auflösung die übrigen Gesellschafter) und die Erklärung gegenüber dem Masseverwalter (§ 1214 Abs 3 Halbsatz 1) sind nicht modelliert; modelliert ist nur der Zeitpunkt des Ausscheidens.
-* Das Verfahren der gerichtlichen Auflösung und des Ausschlusses, der Auflösungsgrund nach § 1210 im Einzelnen (siehe `VerG.Mitgliedschaft`), die Bekanntmachung „auf verkehrsübliche Weise“ im Einzelnen, die Abfindung (§§ 1203, 1215 Abs 2; siehe `ABGB.GesbRNachfolge`), die Eigenverwaltung im Konkurs.
+* Das Verfahren der gerichtlichen Auflösung und des Ausschlusses, der sonstige wichtige Grund nach § 1210 im Einzelnen, die Bekanntmachung „auf verkehrsübliche Weise“ im Einzelnen, die Abfindung (§§ 1203, 1215 Abs 2; siehe `ABGB.GesbRNachfolge`), die Eigenverwaltung im Konkurs.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1208, 1209, 1211, 1213 bis 1216 ABGB | `tod_ohne_abrede_aufloesung`, `kuendigung_rechtzeitig_grenze`, `innengesellschaft_nie_nichtig`, `ausschluss_unabhaengig_von_verbleibenden`, `erlischt_nur_bei_einem_verbleibenden`
+-- Modultabelle: §§ 1208, 1209, 1210, 1211, 1213 bis 1216 ABGB | `aufloesungsklage_bei_grober_verletzung`, `tod_ohne_abrede_aufloesung`, `kuendigung_rechtzeitig_grenze`, `innengesellschaft_nie_nichtig`, `ausschluss_unabhaengig_von_verbleibenden`, `erlischt_nur_bei_einem_verbleibenden`
 
 namespace AustrianLawLean.ABGB.GesbRAufloesung
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
+
+/-! ## Auflösungsklage (§ 1210) -/
+
+/-- § 1210 Abs 1 und 2: Voraussetzungen der gerichtlichen Auflösung. `zeitAbgelaufen`: die bestimmte Dauer ist schon
+    abgelaufen und die Gesellschaft nicht stillschweigend fortgesetzt (dann sagt Abs 1 nichts, die Auflösung folgt aus
+    § 1208 Z 1). Der wichtige Grund und die Klage sind dieselben wie bei der offenen Gesellschaft (§ 133 UGB). -/
+def aufloesungsklage (k : UGB.OGAufloesung.Klaeger) (zeitAbgelaufen : Bool) (p : UGB.OGAufloesung.Pflichtverstoss)
+    (sonstigerGrund : Wertung) : Wertung :=
+  if zeitAbgelaufen then .offen
+  else UGB.OGAufloesung.klageVoraussetzungen k (UGB.OGAufloesung.wichtigerGrund p sonstigerGrund)
+
+/-- **Befund (§ 1210 Abs 2):** Grob fahrlässige Verletzung einer wesentlichen Verpflichtung berechtigt zur Klage. -/
+theorem aufloesungsklage_bei_grober_verletzung :
+    aufloesungsklage .gesellschafter false ⟨.ja, false, true, false⟩ .nein = .ja := by decide
+
+/-- **Befund (§ 1210 Abs 2):** Leichte Fahrlässigkeit genügt nicht; ein sonstiger wichtiger Grund schon. -/
+theorem leichte_fahrlaessigkeit_oder_sonstiger_grund :
+    aufloesungsklage .gesellschafter false ⟨.ja, false, false, false⟩ .nein = .nein ∧
+    aufloesungsklage .gesellschafter false ⟨.ja, false, false, false⟩ .ja = .ja := by decide
+
+/-- **Befund (§ 1210 Abs 1):** Ist die bestimmte Zeit abgelaufen, sagt Abs 1 nichts. -/
+theorem aufloesungsklage_nach_zeitablauf_offen :
+    aufloesungsklage .gesellschafter true ⟨.ja, true, false, false⟩ .nein = .offen := by decide
+
+/-- **Befund (§ 1210 Abs 3):** Der Ausschluss des Klagerechts ist auch in der GesbR nichtig (gleicher Wortlaut wie § 133 Abs 3 UGB). -/
+theorem ausschlussklausel_nichtig_gesbr : UGB.OGAufloesung.abredeNichtig .ausschluss = .ja := by decide
 
 /-! ## Auflösungsgründe (§ 1208) -/
 

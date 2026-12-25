@@ -18,6 +18,76 @@
       "dateien": [
         "AustrianLawLean/BgldWFG/Grundsaetze.lean"
       ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40020308",
+      "hash": "sha256:2c8491b40bb7d3466a5929a212db5af0b6c07a7c1200c800b8d7d4d1aef1beeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40020319",
+      "hash": "sha256:c91b68f9b4aa34bb3b6affbbddcf4ffafdfbdef21c87d76d1d02d2ed24ce6e1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40020321",
+      "hash": "sha256:1bca1fdafee37dd63644662e1bac1a671a2e211934fe20fc16dc024578b61c09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40029814",
+      "hash": "sha256:4b0a8a07f3211d745f2118e706d72ebc3470f29d822c12a408d011288d48f980",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40029815",
+      "hash": "sha256:06b25a95e535cba84ca80751fbbc8758de41c011cb8aeafdf60cac7f2e575c88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Rueckforderung.lean"
+      ]
     }
   ]
 }

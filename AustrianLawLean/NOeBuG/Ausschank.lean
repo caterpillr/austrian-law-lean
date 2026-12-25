@@ -34,7 +34,7 @@ und Baubewilligungen). Keine Entscheidung legt Ausschankzeit, Dauer oder Fristen
 * Die Untersagung nach § 9 Abs 2 „jederzeit“, wenn nachträglich ein Hindernis eintritt; das Modell zeigt nur die Frist.
 * Die Sperre zwischen 24 und 6 Uhr: Lesart: 6:00 selbst ist noch erlaubt, 24:00 gehört zur Sperre
   (das Modell rechnet mit Minuten seit Mitternacht, 24:00 ist 1440 und gehört nicht mehr zur Ausschankzeit).
-* Zukauf (§ 3, Weingesetz 1999, Gewerbeordnung § 2 Abs 3 Z 1) und die Herkunft des Rohprodukts (§ 4).
+* Zukauf (§ 3), Herkunft (§ 4), Standort (§ 5), Speisen (§ 11) und Strafen (§ 13): `NOeBuG.Betrieb`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
