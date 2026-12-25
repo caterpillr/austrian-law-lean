@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GenG/Genossenschaft.lean"
+        "AustrianLawLean/GenG/Genossenschaft.lean",
+        "AustrianLawLean/GenG/Errichtung.lean"
       ]
     },
     {
@@ -40,7 +41,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GenG/Genossenschaft.lean"
+        "AustrianLawLean/GenG/Genossenschaft.lean",
+        "AustrianLawLean/GenG/Errichtung.lean"
       ]
     },
     {
@@ -53,7 +55,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GenG/Genossenschaft.lean"
+        "AustrianLawLean/GenG/Genossenschaft.lean",
+        "AustrianLawLean/GenG/Errichtung.lean"
       ]
     },
     {
@@ -66,7 +69,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GenG/Genossenschaft.lean"
+        "AustrianLawLean/GenG/Genossenschaft.lean",
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ],
+      "historisch": [
+        "NOR40078738",
+        "NOR40098048"
       ]
     },
     {
@@ -107,6 +115,349 @@
       "dateien": [
         "AustrianLawLean/GenG/Genossenschaft.lean"
       ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263646",
+      "hash": "sha256:10dd27d80ba2c6d43e5eb6e2a015601c5759474bda61f47e3b52b1224937cc4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ],
+      "historisch": [
+        "NOR12019864"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40078737",
+      "hash": "sha256:5d0d9d41671f9cd8f422997b8d1950e86a05be04dcb3bfdf16c6190eb7089c82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR12019959",
+      "hash": "sha256:d67c74cf96af338998a8d456cb16ca0e18136314014d1cce670153541089008f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40263647",
+      "hash": "sha256:385d473db1bfbd2ba06039e6e8cb11532ee0272505979f22b5676ffe4d7fa363",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ],
+      "historisch": [
+        "NOR12019866"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12019867",
+      "hash": "sha256:8a78c7853e42fa5e603fcb392f260a8899726dbb0c843d9b4c005fbfb1faaf2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12019868",
+      "hash": "sha256:64b1a09bf285c1325e89022474a7f47c729627b71eefbe443261578afb359988",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12019869",
+      "hash": "sha256:c09d0b1ab0e7d927e08c718b9b79b35277942104267c1330a960a90ec5d85662",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12019871",
+      "hash": "sha256:816c98cdb90da0c68bbe698e658386822369172fad97a6b5ef13a5eb3a703d90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12019872",
+      "hash": "sha256:9e6baafa74588d24acd419f9623f86cc67ce4175bde350c90b1a6f65adb1d5e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12019874",
+      "hash": "sha256:8f2b1300601da194a2907eb237d62f2afd6218c1a1d0073429eb5b1c2b82a21e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94c",
+      "dokumentnummer": "NOR40070231",
+      "hash": "sha256:1cf11bd01d81f6d5a3b8615fca4942b088bab7521c06a6c600f56a2f512e5e26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94n",
+      "dokumentnummer": "NOR40263656",
+      "hash": "sha256:e940ebfee487140045db0660800d0e7575ee4410b69c24cd810ff31701343864",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40258378",
+      "hash": "sha256:a4c267e4e96e49ac23b439cafd0276a29038946eb8b94627664a53de97dc1cca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ],
+      "historisch": [
+        "NOR12019875",
+        "NOR40098044",
+        "NOR40098046"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40208422",
+      "hash": "sha256:64c5211df724982732639bd3c19ca02986714d705b3765ce1f9340df31aac5c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ],
+      "historisch": [
+        "NOR12019876"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12019877",
+      "hash": "sha256:3839c3469ef1c01083e4e9543be9f66ec80bfe50326ea4d87e704d7367c32ea4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12019878",
+      "hash": "sha256:0641414517ea3cccd852b3463b1d34d77ca9320b98cc84f12ce53abbe55e31b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12019879",
+      "hash": "sha256:f9739ed1693e78cf26c28189f5c7cf05fb85f4479335100085ce84653e5246e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12019880",
+      "hash": "sha256:ac44468b43d96cc601c58aacbae6238b37a16cf9dc5877ddd5ce823eb796ca8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12019881",
+      "hash": "sha256:684410218eda64541b4572cebd3d00f29b631d5d9a5fbedad8bc23bb2b2f7d2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12019883",
+      "hash": "sha256:946ed1aaa052bda697a0ad8f30c4910d3dc34f1038c1d3cd7fe342994f78c1ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "24e",
+      "dokumentnummer": "NOR40167766",
+      "hash": "sha256:992a09c9ec7e2a412c3baa958c67c62b34dbd9e4095ecb4a7ce9b14377cdc181",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94e",
+      "dokumentnummer": "NOR40098052",
+      "hash": "sha256:63b6d081cb61e926c047d4a0153ecea63a1fc6f59c65f358f61f0562cf38d127",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94l",
+      "dokumentnummer": "NOR40258379",
+      "hash": "sha256:1ebb1ada8af7de198132c6f5c4ad123d6d1890cc938133d8588e31028cf5d04f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40275603",
+      "hash": "sha256:d1357012aed44fad36ea003cccab48356f826e7fe91727423ebb6b5f8237c5b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Rechnungswesen.lean"
+      ],
+      "historisch": [
+        "NOR40098047",
+        "NOR40181431"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94o",
+      "dokumentnummer": "NOR40275605",
+      "hash": "sha256:4c178d69c1571c6c70df0023c247eb2dce930dad15527446d7b36a11523c6eaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Rechnungswesen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -123,7 +474,176 @@
       "norm": "GenG §1",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/GenG/Genossenschaft.lean"
+        "AustrianLawLean/GenG/Genossenschaft.lean",
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §5a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §5b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Vorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Rechnungswesen.lean"
       ]
     }
   ]
