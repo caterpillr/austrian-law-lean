@@ -5,7 +5,6 @@ import AustrianLawLean.BAO.Verjaehrung
 import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.UGB.GeschaefteAufbewahrung
 import AustrianLawLean.UStG.Aufzeichnung
-import AustrianLawLean.UrlG.Verjaehrung
 import AustrianLawLean.VerG.Aufbewahrung
 import AustrianLawLean.GlBG.Bewerbung
 import AustrianLawLean.AerzteG.Dokumentation
@@ -16,12 +15,8 @@ import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.PsychG.Berufspflichten
 import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.ZivMediatG.Pflichten
-import AustrianLawLean.NO.Aktenverwahrung
+import AustrianLawLean.RAO.Aktenaufbewahrung
 import AustrianLawLean.FMedG.Aufzeichnungen
-import AustrianLawLean.BSG.Dokumentation
-import AustrianLawLean.WAG.Aufzeichnung
-import AustrianLawLean.GewO.Aufbewahrung365y
-import AustrianLawLean.FMGwG.Sorgfaltspflichten
 
 /-!
 # Aufbewahren und Löschen: die Zeilen der Übersichtsseite
@@ -29,24 +24,33 @@ import AustrianLawLean.FMGwG.Sorgfaltspflichten
 Fassung: RIS, geltende Fassungen am 25. Dezember 2026. Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem
 des Bundes (RIS), CC BY 4.0.
 
-Jede Zeile der Seite „Wie lange muss ich Unterlagen aufheben?“, deren Dauer in Lean steht, ist ein Wert von `Zeile`. `jahre` (bei Fristen mit
-Zusatz auch `monateDazu`) sind die Zahlen der Tabellen; zu jeder Zeile beweist ein Satz `zahl_…`, dass die Zahl das Ergebnis der Fachfunktion
-ist (an der Grenze beidseitig, wo die Fachfunktion nur ‚noch aufbewahren?‘ beantwortet). `art` sagt, ob das Gesetz verlangt aufzuheben (`pflicht`)
-oder ob es nur klug ist (`klug`). `beispiel_…` sind die durchgerechneten Beispiele der Seite.
+Jede Zeile der Seite „Wie lange müssen Sie Unterlagen aufheben?“, deren Dauer in Lean steht, ist ein Wert von `Zeile`. `jahre` (bei Fristen mit
+Zusatz auch `monateDazu`) sind die Zahlen der Tabellen; zu jeder Zeile beweist ein Satz `zahl_…`, dass die Zahl zu den Fachfunktionen passt
+(an der Grenze beidseitig, wo die Fachfunktion nur ‚noch aufbewahren?‘ beantwortet). Manche Zahlen sind eine Empfehlung und als `klug`
+geführt: Dann beweist der Satz, woraus sie sich zusammensetzt. `art` sagt, ob das Gesetz verlangt aufzuheben (`pflicht`) oder ob es nur klug ist
+(`klug`). `beispiel_…` sind die durchgerechneten Beispiele der Seite.
 
-Ohne Lean-Rechnung stehen auf der Seite: der Kassenbon (§ 132a Abs 5 BAO), die Abrechnungen nach dem Mietrechtsgesetz (§ 19 Abs 1 Z 2), die
-Löschung nach der DSGVO und die Videoaufnahmen (§ 13 DSG, VwGH Ra 2023/04/0075).
+Ohne Lean-Rechnung stehen auf der Seite: der Kassenbon (§ 132a Abs 5 BAO), Mietvertrag und Kaution, Nachweise für die Pension (§ 247 ASVG),
+Wertpapierkäufe (§ 93 Abs 4 EStG), kleine Vereine (§ 21 VerG), Zahnärzte (§ 19 ZÄG), Sanitäter (§ 5 SanG), die Abrechnungen nach dem
+Mietrechtsgesetz (§ 19 Abs 1 Z 1 und 2 MRG), die Löschung nach der DSGVO und die Videoaufnahmen (§ 13 DSG).
 
 ## Rechtsprechung
 
-Gelesen am 25. Dezember 2026 (RIS VwGH, Rechtssätze zu ‚DSG §13‘): zu §§ 12, 13 DSG (Videoüberwachung), in der Seite erwähnt:
+Gelesen am 25. Dezember 2026 (RIS; EuGH-Urteile aus CELLAR). RS0018734 und RS0018787: Arbeiten an einem Haus sind Arbeiten an einer unbeweglichen
+Sache.
 
+* **OGH RS0018734** (`ECLI:AT:OGH0002:1974:RS0018734`): »Leistungen auf Grund eines Werkvertrages betreffen nur dann eine unbewegliche Sache, wenn entweder bereits der Vertragsgegenstand als unbewegliche Sache anzusehen ist (Bau eines Hauses usw), oder die Leistungen an einer unbeweglichen Sache vorgenommen werden«.
+* **OGH 3 Ob 157/22t** (`ECLI:AT:OGH0002:2022:0030OB00157.22T.0929.000`, 29. 9. 2022): »verjähren Forderungen, die durch ein rechtskräftiges Urteil zugesprochen oder durch einen die Exekution begründenden Vergleich oder Vertrag anerkannt sind, auch dann gemäß den §§ 1478, 1479 ABGB erst nach 30 Jahren, wenn für sie sonst eine kürzere Verjährungsfrist gilt«. Künftig fällig werdende wiederkehrende Leistungen verjähren nach derselben Entscheidung in drei Jahren.
 * **VwGH Ra 2023/04/0075** (`ECLI:AT:VWGH:2025:RA2023040075.L21`, 22. 10. 2025): »Eine Beschränkung des Art. 6 Abs. 1 lit. f DSGVO durch die §§ 12, 13 DSG kann darauf angesichts des eindeutigen Wortlauts dieser Bestimmung nicht gestützt werden«.
+* **VwGH Ra 2023/04/0075** (`ECLI:AT:VWGH:2025:RA2023040075.L22`): »Die Zulässigkeit der nationalen gesonderten Bestimmungen (§§ 12 und 13 DSG) betreffend (nach Art. 6 Abs. 1 lit. f DSGVO zu prüfende) Videoüberwachungen kann nicht auf die in den Erläuterungen (AB 1761 BlgNR 25. GP) angesprochenen Bestimmungen der DSGVO gestützt werden«.
+* **EuGH C-212/13** (Ryneš, zur Richtlinie 95/46): Eine Hauskamera, die auch den öffentlichen Raum filmt, ist keine ausschließlich persönliche oder familiäre Tätigkeit.
+* **EuGH C-307/22** (FT): Die erste Kopie der eigenen Daten ist auch dann unentgeltlich, wenn der Antrag einen anderen Zweck hat.
 
 ## Befunde
 
-* Sieben Jahre zum Jahresende: Eine Rechnung vom 10. März 2026 darf ab 1. Jänner 2034 weg, wenn kein Verfahren läuft (`beispiel_rechnung`).
-* Arbeitszeit- und Urlaubsaufzeichnungen und die Rechnung eines kleinen Vereins haben in den Fachgesetzen keine eigene Dauer; die Seite empfiehlt dort eine (`art`).
+* **Befund:** Eine gewöhnliche Rechnung vom 10. März 2026 darf ab 1. Jänner 2034 weg, wenn kein Verfahren läuft (`beispiel_rechnung`).
+* **Befund:** Für die Arbeitnehmerveranlagung rät die Seite sieben Jahre; fünf davon sind die Verjährung, der Rest sind Verlängerungen durch
+  Schritte des Finanzamts (`zahl_verjaehrung`).
 
 ## Nicht modelliert
 
@@ -72,6 +76,7 @@ inductive Zeile
   | hauskauf
   | arbeitenAmHaus
   | privatkauf
+  | urteil
   | zahlung
   | arbeitsentgelt
   | miete
@@ -94,13 +99,9 @@ inductive Zeile
   | medizinischTechnisch
   | psychologie
   | psychotherapie
+  | rechtsanwalt
   | mediator
-  | notar
   | fortpflanzung
-  | blutspende
-  | wertpapier
-  | geldwaescheGewerbe
-  | geldwaescheBank
   deriving DecidableEq, Repr
 
 /-- Gesetzliche Pflicht zum Aufbewahren oder nur klug. -/
@@ -115,18 +116,19 @@ def jahre : Zeile → Nat
   | .hauskauf => 3
   | .arbeitenAmHaus => 3
   | .privatkauf => 2
+  | .urteil => 30
   | .zahlung => 3
   | .arbeitsentgelt => 3
   | .miete => 3
   | .schaden => 3
-  | .veranlagung => 5
+  | .veranlagung => 7
   | .buecher => 7
   | .unternehmensunterlagen => 7
   | .kassenbeleg => 7
   | .grundstueck => 22
   | .lohnkonto => 7
   | .arbeitszeit => 7
-  | .urlaub => 2
+  | .urlaub => 7
   | .vereinGross => 7
   | .betriebskosten => 7
   | .bewerbung => 0
@@ -137,29 +139,24 @@ def jahre : Zeile → Nat
   | .medizinischTechnisch => 10
   | .psychologie => 10
   | .psychotherapie => 10
+  | .rechtsanwalt => 5
   | .mediator => 7
-  | .notar => 10
   | .fortpflanzung => 30
-  | .blutspende => 15
-  | .wertpapier => 5
-  | .geldwaescheGewerbe => 5
-  | .geldwaescheBank => 10
 
-/-- Monate, die nach den Jahren noch dazukommen (bei `bewerbung` die ganze Frist). -/
+/-- Monate, die nach den Jahren noch dazukommen (bei `bewerbung` die ganze empfohlene Dauer: die Klagefrist und ein Monat). -/
 def monateDazu : Zeile → Nat
   | .ware | .hauskauf | .arbeitenAmHaus | .privatkauf => 3
-  | .bewerbung => 6
+  | .bewerbung => 7
   | _ => 0
 
 /-- Höchstfrist der Zeile in Jahren, `none`: die Seite nennt keine. -/
 def hoechstens : Zeile → Option Nat
   | .schaden => some 30
-  | .veranlagung => some 10
   | _ => none
 
 /-- Was die Zeile verlangt. -/
 def art : Zeile → Art
-  | .ware | .hauskauf | .arbeitenAmHaus | .privatkauf | .zahlung | .arbeitsentgelt | .miete | .schaden | .veranlagung => .klug
+  | .ware | .hauskauf | .arbeitenAmHaus | .privatkauf | .urteil | .zahlung | .arbeitsentgelt | .miete | .schaden | .veranlagung => .klug
   | .arbeitszeit | .urlaub | .bewerbung => .klug
   | _ => .pflicht
 
@@ -168,12 +165,15 @@ theorem zahl_steuer :
     BAO.AufzeichnungenUndKasse.fristjahr (.baoBuch 2026) = some (2026 + jahre .buecher) ∧
     BAO.AufzeichnungenUndKasse.fristjahr (.ugbBrief 2026) = some (2026 + jahre .unternehmensunterlagen) ∧
     BAO.AufzeichnungenUndKasse.fristjahr (.baoBeleg 2026) = some (2026 + jahre .kassenbeleg) ∧
-    BAO.AufzeichnungenUndKasse.fristjahr (.baoBuch 2026) = some (2026 + jahre .lohnkonto) ∧
-    BAO.AufzeichnungenUndKasse.fristjahr (.baoBeleg 2026) = some (2026 + jahre .arbeitszeit) ∧
-    BAO.AufzeichnungenUndKasse.fristjahr (.baoBeleg 2026) = some (2026 + jahre .betriebskosten) ∧
     UStG.Aufzeichnung.aufbewahrungsjahre .grundstuecke = some (jahre .grundstueck) ∧
     VerG.Aufbewahrung.aufbewahrungsjahre (VerG.Aufbewahrung.grosserVerein 100000001 0 100000001 0) = some (jahre .vereinGross) := by
   decide
+
+/-- Lohnkonto, Arbeitszeit, Urlaub und Betriebskosten folgen der Belegregel des § 132 BAO. Bei Arbeitszeit und Urlaub ist das eine Empfehlung
+    (`art`), weil das Fachgesetz keine Dauer in dieser Höhe nennt. -/
+theorem zahl_beleg (z : Zeile) (h : z = .lohnkonto ∨ z = .arbeitszeit ∨ z = .urlaub ∨ z = .betriebskosten) :
+    BAO.AufzeichnungenUndKasse.fristjahr (.baoBeleg 2026) = some (2026 + jahre z) := by
+  rcases h with rfl | rfl | rfl | rfl <;> decide
 
 /-- §§ 10, 28 VGG und § 933 ABGB: Gewährleistungsfrist und drei Monate Verjährung. -/
 theorem zahl_gewaehrleistung :
@@ -190,17 +190,19 @@ theorem zahl_gewaehrleistung :
       (Datum.plusMonate (Datum.plusJahre ⟨2026, 4, 10⟩ (jahre .privatkauf)) (monateDazu .privatkauf)).toTag := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- §§ 1478, 1486, 1489 ABGB, §§ 207, 209 BAO und § 4 UrlG. -/
-theorem zahl_verjaehrung (d : Datum) :
+/-- §§ 1478, 1486, 1489 ABGB und §§ 207 bis 209 BAO. § 1486 Z 1 bis 7 (auch Miete und Arbeitsentgelt) ist eine Fristart (`geschaeftlicheForderung`).
+    Veranlagung 2026: Nach dem Bescheid von 2027 reicht die Frist bis Ende 2032, mit einer weiteren Amtshandlung 2032 bis Ende 2033. Das sind die
+    sieben Jahre der Seite. -/
+theorem zahl_verjaehrung :
+    ABGB.Verjaehrung.Frist.jahre .dreissig = jahre .urteil ∧
     ABGB.Verjaehrung.Frist.jahre .geschaeftlicheForderung = jahre .zahlung ∧
     ABGB.Verjaehrung.Frist.jahre .geschaeftlicheForderung = jahre .arbeitsentgelt ∧
     ABGB.Verjaehrung.Frist.jahre .geschaeftlicheForderung = jahre .miete ∧
     ABGB.Verjaehrung.Frist.jahre .schadenersatz = jahre .schaden ∧
     some (ABGB.Verjaehrung.Frist.jahre .dreissig) = hoechstens .schaden ∧
-    BAO.Verjaehrung.verjaehrungsfrist .sonstige false = jahre .veranlagung ∧
-    some (BAO.Verjaehrung.verjaehrungsfrist .sonstige true) = hoechstens .veranlagung ∧
-    UrlG.Verjaehrung.letzterTagMonate d 0 = d.plusMonate (12 * jahre .urlaub) := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    BAO.Verjaehrung.endeJahr 2026 (BAO.Verjaehrung.verjaehrungsfrist .sonstige false) [2027] = 2032 ∧
+    BAO.Verjaehrung.endeJahr 2026 (BAO.Verjaehrung.verjaehrungsfrist .sonstige false) [2027, 2032] = 2026 + jahre .veranlagung := by
+  decide
 
 /-- **Befund (Gesundheit und Berufe):** An jeder Grenze gilt die Zahl der Tabelle: am letzten Tag noch aufbewahren, am nächsten nicht mehr
     (bei den Mindestfristen der Hebamme: nicht mehr sicher). -/
@@ -217,24 +219,16 @@ theorem zahl_gesundheit :
     PsychG.Berufspflichten.aufbewahren ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = .nein ∧
     PsychThG.Pflichten.aufbewahren ⟨2025, 6, 30⟩ (Datum.plusJahre ⟨2025, 6, 30⟩ (jahre .psychotherapie)) = some true ∧
     PsychThG.Pflichten.aufbewahren ⟨2025, 6, 30⟩ ⟨2035, 7, 1⟩ = some false ∧
+    RAO.Aktenaufbewahrung.pflichtBesteht ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .rechtsanwalt)) = true ∧
+    RAO.Aktenaufbewahrung.pflichtBesteht ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false ∧
     ZivMediatG.Pflichten.aufbewahrungsEnde ⟨2026, 3, 10⟩ = Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .mediator) := by
   decide +kernel
 
-/-- **Befund (Notar, Fortpflanzung, Blut, Banken, Geldwäsche, Bewerbung):** dieselbe Probe an den Grenzen. -/
+/-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/
 theorem zahl_weitere :
-    NO.Aktenverwahrung.vernichtbar110a (Datum.plusJahre ⟨2015, 3, 10⟩ (jahre .notar)) NO.Aktenverwahrung.gespeichert2015 = some .ausgeschlossen ∧
-    NO.Aktenverwahrung.vernichtbar110a ⟨2025, 3, 11⟩ NO.Aktenverwahrung.gespeichert2015 = some .besteht ∧
     FMedG.Aufzeichnungen.pflichtAm .behandlung ⟨2000, 3, 1⟩ (Datum.plusJahre ⟨2000, 3, 1⟩ (jahre .fortpflanzung)) false = .aufbewahren ∧
     FMedG.Aufzeichnungen.pflichtAm .behandlung ⟨2000, 3, 1⟩ ⟨2030, 3, 2⟩ false ≠ .aufbewahren ∧
-    BSG.Dokumentation.jahre false = jahre .blutspende ∧
-    WAG.Aufzeichnung.aufbewahrung none = .jahre (jahre .wertpapier) ∧
-    GewO.Aufbewahrung365y.umgang (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .geldwaescheGewerbe))
-      { art := .identifizierung, fristbeginn := ⟨2026, 3, 10⟩, laengerePflicht := false } = some .aufbewahren ∧
-    GewO.Aufbewahrung365y.umgang ⟨2031, 3, 11⟩
-      { art := .identifizierung, fristbeginn := ⟨2026, 3, 10⟩, laengerePflicht := false } = some .loeschen ∧
-    FMGwG.Sorgfaltspflichten.aufbewahrungBis ⟨2026, 3, 10⟩ = Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .geldwaescheBank) ∧
-    FMGwG.Sorgfaltspflichten.datenlage ⟨2026, 3, 10⟩ ⟨2036, 3, 11⟩ false = .loeschen ∧
-    GlBG.Bewerbung.klagefristMonate = monateDazu .bewerbung := by
+    GlBG.Bewerbung.klagefristMonate + 1 = monateDazu .bewerbung := by
   decide +kernel
 
 /-- **Beispiel der Seite:** Rechnung vom 10. März 2026, Belege eines Unternehmens: bis Ende 2033 aufheben, ab 1. Jänner 2034 weg (kein Verfahren
