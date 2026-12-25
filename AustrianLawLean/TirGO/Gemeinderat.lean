@@ -43,7 +43,7 @@ Norm ‚GdO Tir 2001 §34‘ und ‚§44‘ (RIS-Schreibweise, VwGH, 21. Dezembe
   Übermittlung) und § 34 Abs 3 (Befangenheit und Verhinderung).
 * Die Zählung der Werktage: die Gemeindeordnung definiert „Werktag“ nicht; ob Samstage oder Feiertage zählen, ist offen.
   Das Modell nimmt die Zahl als Eingabe und entscheidet die Zählweise nicht.
-* § 35 (Tagesordnung, Dringlichkeit) steht in `TirGO/Sitzung.lean`.
+* § 35 Abs 1 und 4 (Bezeichnung und Aufbau der Tagesordnung); Abs 2 und 3 stehen in `TirGO/Sitzung.lean`.
 * § 45 Abs 3 bis 5 (Gegenprobe, namentliche und geheime Abstimmung).
 * „soweit gesetzlich nichts anderes bestimmt ist“ (§ 45 Abs 2): abweichende Mehrheiten sind nicht gerechnet; `TirGO.Gemeinderat.beschluss` ist nur
   der Regelfall.

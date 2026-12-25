@@ -61,6 +61,9 @@ Aufhebung nach § 52 lit c ab. Abfrage „GdO NÖ 1973 §46“ (VwGH): 0 Rechtss
 * „Spätestens eine Woche vor der Gemeinderatssitzung“: sieben Tage vor dem Sitzungstag; rückt dieser auf keinen Werktag, ist der
   Tag danach bis zum rechnerischen Tag offen.
 * „Diese Sitzung ist spätestens innerhalb von drei Wochen“: 21 Tage nach dem Einlangen.
+* „eine Person, die ... in Lebensgemeinschaft lebt, sowie ein Kind, ein Enkelkind und ein Urenkel einer dieser Personen“: die
+  Nachkommen aller Genannten einschließlich der Lebensgefährtin. Ehegatten der Lebensgefährtin oder der Nachkommen kennt das
+  Modell nicht.
 * „ohne diese Stimme“: die eine Stimme des befangenen Mitglieds fällt aus Anwesenheit und, wenn sie zustimmte, aus den
   Zustimmungen weg.
 
@@ -69,7 +72,7 @@ Aufhebung nach § 52 lit c ab. Abfrage „GdO NÖ 1973 §46“ (VwGH): 0 Rechtss
 * Die Gründe nach § 50 Abs 1 Z 5 (wichtige Gründe) sind eine Wertung des Aufrufers; § 50 Abs 2 (Beiziehung zur Auskunft).
 * § 46 Abs 4 (Kundmachung der Tagesordnung) und § 49 (Sitzungspolizei).
 * § 52: die Aufhebung durch die Aufsichtsbehörde selbst (§ 92) und die Kenntnis der Behörde.
-* § 53 Abs 1, 2, 4, 6, 7: Inhalt, Abfassung, Unterfertigung und Einsicht.
+* § 53 Abs 1, 2, 3 Satz 2 bis 4, 4, 6, 7: Inhalt, Abfassung, Unterfertigung, Ausfertigung und Einsicht.
 -/
 
 -- Modultabelle: §§ 45 Abs 2, 46, 50, 52, 53 NÖ GdO 1973 | `frist_getrennt`, `mitwirkung_ohne_folge`
@@ -110,12 +113,13 @@ def aufzunehmen (imWirkungskreis : Bool) (antragsteller mitglieder : Nat) (antra
       (Wertung.und (pruefeZahl antragsteller mitglieder (mindestensEinTeil 3 antragsteller mitglieder))
         (vorDemTagRueckwaerts sitzung antrag 7))
 
-/-- § 46 Abs 2: Der Bürgermeister darf einen aufgenommenen Gegenstand zu Beginn absetzen, außer er ist nach Abs 1 beantragt. -/
-def absetzbar (nachAbs1Beantragt : Bool) (stichtag : Datum) : Option Bool :=
-  seit beginn46 stichtag (!nachAbs1Beantragt)
+/-- § 46 Abs 2: Der Bürgermeister darf einen aufgenommenen Gegenstand zu Beginn der Sitzung absetzen, außer er ist nach Abs 1
+beantragt. -/
+def absetzbar (zuBeginn nachAbs1Beantragt : Bool) (stichtag : Datum) : Option Bool :=
+  seit beginn46 stichtag (zuBeginn && !nachAbs1Beantragt)
 
 /-- § 46 Abs 3: Ein nicht aufgenommener Gegenstand darf behandelt werden, wenn der Antrag schriftlich, begründet und vor Beginn
-eingebracht ist und der Gemeinderat zustimmt (einfache Mehrheit nach § 51 Abs 2). -/
+eingebracht ist und der Gemeinderat zustimmt (einfache Mehrheit nach § 51 Abs 1). -/
 def dringlichkeit (schriftlich begruendet vorBeginn : Bool) (ja anwesend : Nat) (stichtag : Datum) : Option Ergebnis :=
   seit beginn46 stichtag <|
     if schriftlich && begruendet && vorBeginn then einfacheMehrheit ja anwesend else .abgelehnt
@@ -161,14 +165,16 @@ structure Lage where
   /-- Abs 3: nur als Angehöriger einer Berufs- oder Bevölkerungsgruppe beteiligt, deren Interessen zu vertreten sind. -/
   nurGruppeninteresse : Wertung
 
-/-- § 50 Abs 1 und 3: befangen ist, wer unter eine Ziffer fällt und nicht nur ein Gruppeninteresse hat. -/
+/-- § 50 Abs 1 und 3: befangen ist, wer unter eine Ziffer fällt und nicht nur ein Gruppeninteresse hat. Die Ausnahme des Abs 3
+greift nicht für die Bevollmächtigung nach Z 3 (Lesart: wer eine Partei vertritt, ist nicht „lediglich“ als Gruppenangehöriger
+beteiligt). -/
 def befangen (l : Lage) (stichtag : Datum) : Option Wertung :=
   seit beginn46 stichtag <|
-    Wertung.und (Wertung.nicht l.nurGruppeninteresse)
-      (Wertung.oder
-        (Wertung.ofBool ((l.beteiligt.map z1).getD false || l.wahlOderPflegeSache || l.bevollmaechtigt
-          || l.mitgewirktUntereInstanz))
-        l.wichtigeGruende)
+    Wertung.oder (Wertung.ofBool l.bevollmaechtigt)
+      (Wertung.und (Wertung.nicht l.nurGruppeninteresse)
+        (Wertung.oder
+          (Wertung.ofBool ((l.beteiligt.map z1).getD false || l.wahlOderPflegeSache || l.mitgewirktUntereInstanz))
+          l.wichtigeGruende))
 
 /-- Wer über den Gegenstand entscheidet. -/
 inductive Zustaendig where
@@ -184,15 +190,21 @@ def zustaendig (istGemeinderat unfaehigDurchBefangenheit : Bool) (stichtag : Dat
 
 /-! ## § 52: Aufhebung von Beschlüssen -/
 
-/-- § 52 lit c: Ein befangenes Mitglied hat mitgewirkt, und ohne es wäre der Gemeinderat nicht beschlussfähig gewesen
-(§ 48 Abs 1) oder die Mehrheit nicht zustandegekommen (§ 51). Die Zahlen sind die der Sitzung mit dem Mitglied. -/
-def aufzuhebenWegenBefangenheit (anwesend mitglieder ja : Nat) (stimmteZu : Bool) (beschlusstag : Datum) : Option Wertung :=
+/-- § 52 lit c: Ein befangenes Mitglied hat mitgewirkt, und ohne es wäre der Gemeinderat nicht beschlussfähig gewesen (§ 48 Abs 1,
+in der zweiten Sitzung § 48 Abs 2) oder die erforderliche Mehrheit nicht zustandegekommen (§ 51 Abs 1; `zweiDrittel` für Gegenstände,
+die zwei Drittel verlangen). Die Zahlen sind die der Sitzung mit dem Mitglied. Ein Antrag, der auch mit ihm nicht angenommen war,
+ergibt `offen`. -/
+def aufzuhebenWegenBefangenheit (zweiteSitzung zweiDrittel : Bool) (anwesend mitglieder ja : Nat) (stimmteZu : Bool)
+    (beschlusstag : Datum) : Option Wertung :=
   seit beginn46 beschlusstag <|
-    if anwesend = 0 ∨ anwesend < ja ∨ (stimmteZu ∧ ja = 0) ∨ (!stimmteZu ∧ ja = anwesend) then .offen
+    let erreicht := fun (j a : Nat) => if zweiDrittel then decide (2 * a ≤ 3 * j) else mehrAlsHaelfte j a
+    if anwesend = 0 ∨ anwesend < ja ∨ (stimmteZu ∧ ja = 0) ∨ (!stimmteZu ∧ ja = anwesend) ∨ !erreicht ja anwesend then .offen
     else
       let ohneJa := if stimmteZu then ja - 1 else ja
-      Wertung.oder (Wertung.nicht (AustrianLawLean.NOeGO.Gemeinderat.beschlussfaehig (anwesend - 1) mitglieder))
-        (Wertung.ofBool (einfacheMehrheit ohneJa (anwesend - 1) != .angenommen))
+      let faehig :=
+        if zweiteSitzung then AustrianLawLean.NOeGO.Gemeinderat.beschlussfaehigZweiteSitzung (anwesend - 1) mitglieder
+        else AustrianLawLean.NOeGO.Gemeinderat.beschlussfaehig (anwesend - 1) mitglieder
+      Wertung.oder (Wertung.nicht faehig) (Wertung.ofBool (!erreicht ohneJa (anwesend - 1)))
 
 /-- § 52 letzter Satz: Die Aufhebung ist nicht mehr zulässig, wenn drei Jahre seit dem Beschluss abgelaufen sind oder er vollzogen
 ist und ein Dritter gutgläubig Rechte erworben hat. -/
@@ -227,7 +239,7 @@ example : einberufungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = some .nein
 example : aufzunehmen true 7 19 ⟨2027, 3, 8⟩ ⟨2027, 3, 16⟩ = some .ja ∧
     aufzunehmen true 6 19 ⟨2027, 3, 8⟩ ⟨2027, 3, 16⟩ = some .nein ∧
     aufzunehmen true 7 19 ⟨2027, 3, 10⟩ ⟨2027, 3, 16⟩ = some .nein ∧
-    absetzbar true ⟨2027, 3, 16⟩ = some false ∧
+    absetzbar true true ⟨2027, 3, 16⟩ = some false ∧
     dringlichkeit true true true 11 19 ⟨2027, 3, 16⟩ = some .angenommen ∧
     dringlichkeit true false true 19 19 ⟨2027, 3, 16⟩ = some .abgelehnt := by decide +kernel
 
@@ -246,13 +258,20 @@ example : befangen beispielCousine ⟨2027, 3, 16⟩ = some .ja ∧
 /-- Mitwirkung ohne Folge: Bei 19 Mitgliedern, 17 Anwesenden und 15 Zustimmungen bleibt auch ohne die befangene Stimme alles
 gültig; bei 13 Anwesenden (ohne sie 12, zwei Drittel von 19 sind 13) oder bei 9 von 17 Zustimmungen ist aufzuheben. -/
 theorem mitwirkung_ohne_folge :
-    aufzuhebenWegenBefangenheit 17 19 15 true ⟨2027, 3, 16⟩ = some .nein ∧
-    aufzuhebenWegenBefangenheit 13 19 13 true ⟨2027, 3, 16⟩ = some .ja ∧
-    aufzuhebenWegenBefangenheit 17 19 9 true ⟨2027, 3, 16⟩ = some .ja ∧
-    aufzuhebenWegenBefangenheit 17 19 9 false ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+    aufzuhebenWegenBefangenheit false false 17 19 15 true ⟨2027, 3, 16⟩ = some .nein ∧
+    aufzuhebenWegenBefangenheit false false 13 19 13 true ⟨2027, 3, 16⟩ = some .ja ∧
+    aufzuhebenWegenBefangenheit false false 17 19 9 true ⟨2027, 3, 16⟩ = some .ja ∧
+    aufzuhebenWegenBefangenheit false false 17 19 10 false ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
 
-/-- Drei Jahre nach dem Beschluss vom 16. März 2027 (Donnerstag, 16. März 2028 liegt darin): danach keine Aufhebung; vollzogen und
-gutgläubig erworben sperrt sofort. -/
+/-- In der zweiten Sitzung genügt mehr als die Hälfte (11 von 19); bei einem Gegenstand mit Zweidrittelerfordernis fällt die
+Mehrheit ohne die befangene Stimme weg. -/
+example : aufzuhebenWegenBefangenheit true false 12 19 12 true ⟨2027, 3, 16⟩ = some .nein ∧
+    aufzuhebenWegenBefangenheit false false 12 19 12 true ⟨2027, 3, 16⟩ = some .ja ∧
+    aufzuhebenWegenBefangenheit false true 15 19 10 true ⟨2027, 3, 16⟩ = some .ja ∧
+    aufzuhebenWegenBefangenheit false false 15 19 10 true ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
+/-- Drei Jahre nach dem Beschluss vom 16. März 2027 (das Ende ist Samstag, der 16. März 2030): danach keine Aufhebung; vollzogen und gutgläubig erworben
+sperrt sofort. -/
 example : aufhebungZulaessig ⟨2027, 3, 16⟩ ⟨2030, 3, 15⟩ false false = some .ja ∧
     aufhebungZulaessig ⟨2027, 3, 16⟩ ⟨2030, 3, 19⟩ false false = some .nein ∧
     aufhebungZulaessig ⟨2027, 3, 16⟩ ⟨2027, 4, 1⟩ true true = some .nein := by decide +kernel
@@ -263,5 +282,10 @@ example : protokollRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 3, 30⟩ = some .ja �
     einwendungZulaessig true ⟨2027, 3, 16⟩ ⟨2027, 5, 4⟩ ⟨2027, 5, 4⟩ = some true ∧
     einwendungZulaessig false ⟨2027, 3, 16⟩ ⟨2027, 5, 4⟩ ⟨2027, 5, 4⟩ = some false ∧
     protokollRechtzeitig ⟨2026, 1, 26⟩ ⟨2026, 2, 1⟩ = none := by decide +kernel
+
+/-- Grenztage: der siebte Tag vor der Sitzung; drei Jahre enden am Samstag, dem 16. März 2030. -/
+example : aufzunehmen true 7 19 ⟨2027, 3, 9⟩ ⟨2027, 3, 16⟩ = some .ja ∧
+    aufhebungZulaessig ⟨2027, 3, 16⟩ ⟨2030, 3, 16⟩ false false = some .ja ∧
+    aufhebungZulaessig ⟨2027, 3, 16⟩ ⟨2030, 3, 18⟩ false false = some .offen := by decide +kernel
 
 end AustrianLawLean.NOeGO.Sitzung

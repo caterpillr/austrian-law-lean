@@ -32,7 +32,11 @@ Zitate (wörtlich, Auszüge):
 
 § 30 gilt in der Fassung `LSB40032154` ab 23. Dezember 2026. Die frühere Fassung `LSB40023445` (ab 1. Jänner 2020) unterscheidet
 sich in den hier modellierten Absätzen 1, 7 und 8 nicht; die Aufnahme auf Verlangen eines Viertels stand dort in Abs 5 (jetzt
-Abs 5a). Die Funktionen zu § 30 antworten deshalb ab 1. Jänner 2020, § 32 gilt ab demselben Tag. Für frühere Tage `none`.
+Abs 5a; neu steht dort „einen (einzelnen)“). Die Funktionen zu § 30 antworten deshalb ab 1. Jänner 2020, § 32 gilt ab demselben Tag. Für frühere Tage `none`.
+
+## Rechtsprechung
+
+Abfrage „GdO Slbg 1994 §32“ (VwGH, 25. Dezember 2026): 0 Rechtssätze. Zur Gemeindeordnung 2019 nicht gesondert gesucht.
 
 ## Befunde
 
@@ -46,9 +50,14 @@ Abs 5a). Die Funktionen zu § 30 antworten deshalb ab 1. Jänner 2020, § 32 gil
 * Angehörige nach § 32 Abs 2: wie `AVG.Angehoerige.istAngehoeriger` (mit dem Fortwirken von Ehe, Lebensgemeinschaft und
   eingetragener Partnerschaft).
 * „innerhalb von sechs Monaten ab Beschlussfassung“: sechs Kalendermonate.
+* „ohne die Stimmen der befangenen Mitglieder“: nur die Stimmen fallen weg, die Beschlussfähigkeit ohne sie wird nicht geprüft.
+* „einen (einzelnen) … Gegenstand“ (Abs 5a): Ob damit die Zahl der Verlangen begrenzt ist, bleibt offen; das Modell beurteilt
+  einen Gegenstand.
 
 ## Nicht modelliert
 
+* „unverzüglich“ (§ 30 Abs 1): `sitzungRechtzeitig` prüft nur die Höchstfrist für den Sitzungstag.
+* § 30 Abs 8 Satz 2 (schriftliche Zusammenfassung bei zusätzlichen Punkten).
 * § 30 Abs 2 bis 4 und 6 (gesetzwidrige Sitzung, Übermittlung, verkürzte Frist, Amtsberichte), Abs 5 (Festsetzung der
   Tagesordnung, Fragestunde).
 * § 30 Abs 7: Debatte und Abstimmung selbst; die Zustimmung zur Änderung nach Abs 8 ist eine Eingabe.
@@ -82,11 +91,14 @@ def verlangenGueltig (mitGegenstand aufsichtsbehoerde : Bool) (verlangende mitgl
 def sitzungRechtzeitig (verlangen sitzung : Datum) : Option Wertung :=
   seit beginn30 verlangen (binnenTagen verlangen sitzung 14)
 
-/-- § 30 Abs 5a (früher Abs 5): ein Viertel der Mitglieder verlangt die Aufnahme in die nächst einzuberufende Sitzung. -/
-def aufzunehmen (imWirkungsbereich : Bool) (verlangende mitglieder : Nat) (stichtag : Datum) : Option Wertung :=
+/-- § 30 Abs 5 Satz 3 und Abs 5a: Die Tagesordnung ist zu ergänzen, wenn eine Fraktion das in ihrer rechtzeitig eingelangten
+Stellungnahme verlangt oder wenn ein Viertel der Mitglieder einen Gegenstand des Wirkungsbereiches verlangt. -/
+def aufzunehmen (imWirkungsbereich fraktionInRechtzeitigerStellungnahme : Bool) (verlangende mitglieder : Nat)
+    (stichtag : Datum) : Option Wertung :=
   seit beginn30 stichtag <|
-    Wertung.und (Wertung.ofBool imWirkungsbereich)
-      (pruefeZahl verlangende mitglieder (mindestensEinTeil 4 verlangende mitglieder))
+    Wertung.oder (Wertung.ofBool fraktionInRechtzeitigerStellungnahme)
+      (Wertung.und (Wertung.ofBool imWirkungsbereich)
+        (pruefeZahl verlangende mitglieder (mindestensEinTeil 4 verlangende mitglieder)))
 
 /-- § 30 Abs 7 Z 1 bis 7: die von der dringlichen Behandlung ausgenommenen Gegenstände. -/
 inductive Gegenstand where
@@ -131,31 +143,35 @@ structure Lage where
   /-- Abs 3: nur als Angehöriger einer Berufs- oder Bevölkerungsgruppe beteiligt. -/
   nurGruppeninteresse : Wertung
 
-/-- § 32 Abs 1 und 3. -/
+/-- § 32 Abs 1 und 3. Die Gruppenausnahme greift nicht für die Bevollmächtigung nach Z 2 (wer eine Partei vertritt, ist
+nicht „lediglich“ als Gruppenangehöriger beteiligt; Lesart). -/
 def befangen (l : Lage) (stichtag : Datum) : Option Wertung :=
   seit beginn30 stichtag <|
-    Wertung.und (Wertung.nicht l.nurGruppeninteresse)
-      (Wertung.oder (Wertung.ofBool (l.selbstOderVertretene || l.bevollmaechtigt))
-        (Wertung.oder l.angehoerigerBeteiligt l.wichtigeGruende))
+    Wertung.oder (Wertung.ofBool l.bevollmaechtigt)
+      (Wertung.und (Wertung.nicht l.nurGruppeninteresse)
+        (Wertung.oder (Wertung.ofBool l.selbstOderVertretene) (Wertung.oder l.angehoerigerBeteiligt l.wichtigeGruende)))
 
 /-- § 32 Abs 2: die Angehörigen. -/
 def angehoerig (b : Beziehung) (besteht : Bool) : Wertung := istAngehoeriger b besteht
 
-/-- § 32 Abs 4: Bei Beschlussunfähigkeit wegen Befangenheit werden Ersatzmitglieder berufen und eine neue Sitzung einberufen. -/
-def neueSitzungMitErsatz (unfaehigDurchBefangenheit : Bool) (stichtag : Datum) : Option Bool :=
-  seit beginn30 stichtag unfaehigDurchBefangenheit
-
-/-- § 32 Abs 5: Aufhebbar, wenn der Beschluss unter Außerachtlassung des Abs 1 gefasst wurde, ohne die befangenen Stimmen nicht
-zustande gekommen wäre und die Aufsichtsbehörde innerhalb von sechs Monaten handelt. `anwesend` und `ja` sind die der Sitzung,
-`befangeneJa` die Zustimmungen Befangener, `befangeneAnwesend` die anwesenden Befangenen. -/
-def aufhebbar (anwesend ja befangeneAnwesend befangeneJa : Nat) (beschlusstag entscheidung : Datum) : Option Wertung :=
+/-- § 32 Abs 5: Aufhebbar ist ein gefasster Beschluss, der ohne die Stimmen der befangenen Mitglieder nicht zustande gekommen
+wäre, innerhalb von sechs Monaten. Die Mehrheit rechnet `SbgGO.Gemeinderat.beschluss` (§ 35 Abs 1, mit Stichentscheid des
+Vorsitzes): `ja` ohne den Vorsitz, `anwesend` mit ihm. `befangeneAnwesend` und `befangeneJa` zählen Mitglieder außer dem Vorsitz;
+ein befangener Vorsitz ist nicht modelliert. Ein nicht angenommener Beschluss ergibt `nein`, unmögliche Zahlen `offen`. -/
+def aufhebbar (anwesend ja befangeneAnwesend befangeneJa : Nat) (vorsitzJa : Bool) (beschlusstag entscheidung : Datum) :
+    Option Wertung :=
   seit beginn30 beschlusstag <|
-    if anwesend < ja ∨ ja < befangeneJa ∨ anwesend < befangeneAnwesend ∨ befangeneAnwesend < befangeneJa then .offen
+    if ja < befangeneJa ∨ anwesend ≤ befangeneAnwesend ∨ befangeneAnwesend < befangeneJa then .offen
     else
-      Wertung.und
-        (Wertung.ofBool (decide (0 < befangeneAnwesend) &&
-          einfacheMehrheit (ja - befangeneJa) (anwesend - befangeneAnwesend) != .angenommen))
-        (binnenMonaten beschlusstag entscheidung 6)
+      match AustrianLawLean.SbgGO.Gemeinderat.beschluss ja anwesend vorsitzJa with
+      | .offen => .offen
+      | .abgelehnt => .nein
+      | .angenommen =>
+          match AustrianLawLean.SbgGO.Gemeinderat.beschluss (ja - befangeneJa) (anwesend - befangeneAnwesend) vorsitzJa with
+          | .offen => .offen
+          | .angenommen => .nein
+          | .abgelehnt => Wertung.und (Wertung.ofBool (decide (0 < befangeneAnwesend)))
+              (binnenMonaten beschlusstag entscheidung 6)
 
 /-! ## Sätze und Beispiele -/
 
@@ -173,20 +189,25 @@ example : verlangenGueltig true false 7 25 ⟨2027, 3, 1⟩ = some .ja ∧
     verlangenGueltig false true 25 25 ⟨2027, 3, 1⟩ = some .nein ∧
     sitzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
     sitzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein ∧
-    aufzunehmen true 7 25 ⟨2027, 3, 1⟩ = some .ja ∧ aufzunehmen false 25 25 ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
+    aufzunehmen true false 7 25 ⟨2027, 3, 1⟩ = some .ja ∧ aufzunehmen false false 25 25 ⟨2027, 3, 1⟩ = some .nein ∧
+    aufzunehmen true true 1 25 ⟨2027, 3, 1⟩ = some .ja := by decide +kernel
 
 /-- Zwei Tage vor Donnerstag, dem 18. März 2027, ist Dienstag, der 16. März. -/
 example : aenderungOhneDringlichkeit true true ⟨2027, 3, 16⟩ ⟨2027, 3, 18⟩ = some .ja ∧
     aenderungOhneDringlichkeit true true ⟨2027, 3, 17⟩ ⟨2027, 3, 18⟩ = some .nein ∧
     aenderungOhneDringlichkeit false true ⟨2027, 3, 1⟩ ⟨2027, 3, 18⟩ = some .nein := by decide +kernel
 
-/-- 17 anwesend, 9 dafür, davon eine befangene Stimme: ohne sie 8 von 16, nicht mehr als die Hälfte. Bei 12 dafür nicht. -/
-example : aufhebbar 17 9 1 1 ⟨2027, 3, 16⟩ ⟨2027, 9, 16⟩ = some .ja ∧
-    aufhebbar 17 12 1 1 ⟨2027, 3, 16⟩ ⟨2027, 9, 16⟩ = some .nein ∧
-    aufhebbar 17 9 1 1 ⟨2027, 3, 16⟩ ⟨2027, 9, 17⟩ = some .nein ∧
-    aufhebbar 17 9 0 0 ⟨2027, 3, 16⟩ ⟨2027, 4, 1⟩ = some .nein ∧
+/-- 17 anwesend, neun dafür einschließlich des Vorsitzes, eine davon befangen: ohne sie acht von 16, bei Gleichstand entscheidet
+der Vorsitz, der Beschluss steht. Stimmte der Vorsitz dagegen (zehn Ja ohne ihn, zwei befangen: acht von 15), ebenfalls; erst drei
+befangene Ja (sieben von 14) heben die Mehrheit auf. Ein nie gefasster Beschluss ist nicht aufzuheben. -/
+example : aufhebbar 17 8 1 1 true ⟨2027, 3, 16⟩ ⟨2027, 9, 16⟩ = some .nein ∧
+    aufhebbar 17 10 3 3 false ⟨2027, 3, 16⟩ ⟨2027, 9, 16⟩ = some .ja ∧
+    aufhebbar 17 10 3 3 false ⟨2027, 3, 16⟩ ⟨2027, 9, 17⟩ = some .nein ∧
+    aufhebbar 17 10 2 2 false ⟨2027, 3, 16⟩ ⟨2027, 9, 16⟩ = some .nein ∧
+    aufhebbar 17 5 1 0 false ⟨2027, 3, 16⟩ ⟨2027, 4, 1⟩ = some .nein ∧
+    aufhebbar 10 9 5 0 false ⟨2027, 3, 16⟩ ⟨2027, 4, 1⟩ = some .offen ∧
     befangen ⟨false, angehoerig .ehegatte false, false, .nein, .nein⟩ ⟨2027, 3, 16⟩ = some .ja ∧
-    befangen ⟨false, .nein, false, .nein, .nein⟩ ⟨2027, 3, 16⟩ = some .nein ∧
-    neueSitzungMitErsatz true ⟨2027, 3, 16⟩ = some true := by decide +kernel
+    befangen ⟨false, .nein, true, .nein, .ja⟩ ⟨2027, 3, 16⟩ = some .ja ∧
+    befangen ⟨false, .nein, false, .nein, .nein⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.SbgGO.Sitzung

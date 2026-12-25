@@ -23,7 +23,7 @@ theorem frage_noe_sitzung_nach_verlangen :
 /-- **Frage:** In Niederösterreich hat ein befangenes Mitglied mitgestimmt: 17 von 19 sind anwesend, 15 stimmen dafür. Ist der Beschluss wegen der Befangenheit aufzuheben?
 **Antwort:** Nein, auch ohne diese Stimme wären die Beschlussfähigkeit und die Mehrheit erreicht (§ 52 lit c NÖ GdO 1973). -/
 theorem frage_noe_beschluss_trotz_befangenem :
-    AustrianLawLean.NOeGO.Sitzung.aufzuhebenWegenBefangenheit 17 19 15 true ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+    AustrianLawLean.NOeGO.Sitzung.aufzuhebenWegenBefangenheit false false 17 19 15 true ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Im Tiroler Gemeindevorstand mit vier Mitgliedern sind zwei befangen. Geht die Entscheidung auf den Gemeinderat über?
 **Antwort:** Ja, nach dem Verwaltungsgerichtshof (Ra 2014/06/0024) ist der Vorstand dann nicht beschlussfähig; der Wortlaut des § 29 Abs 7 TGO spricht von der Mehrheit. -/
@@ -75,14 +75,15 @@ theorem frage_ktn_finanzantrag :
 theorem frage_ktn_vorstandsmitglied :
     AustrianLawLean.KtnAGO.Sitzung.verlangenGueltig true true 1 23 ⟨2027, 3, 1⟩ = some .ja := by decide +kernel
 
-/-- **Frage:** Eine Salzburger Fraktion bringt einen dringlichen Antrag mit Kosten über den Voranschlag hinaus ohne Deckungsvorschlag ein. Wird darüber abgestimmt?
+/-- **Frage:** Ein Mitglied der Salzburger Gemeindevertretung bringt einen dringlichen Antrag mit Kosten über den Voranschlag hinaus ohne Deckungsvorschlag ein. Wird darüber abgestimmt?
 **Antwort:** Nein, der Antrag muss zugleich Vorschläge zur Deckung enthalten (§ 30 Abs 7 Sbg GdO 2019). -/
 theorem frage_sbg_deckungsvorschlag :
     AustrianLawLean.SbgGO.Sitzung.dringlichAbzustimmen ⟨.sonstiger, true, true, true, false⟩ ⟨2027, 3, 16⟩ = some false := by decide
 
-/-- **Frage:** Die Salzburger Gemeindevertretung ist wegen Befangenheit beschlussunfähig. Werden Ersatzmitglieder berufen und wird neu einberufen?
-**Antwort:** Ja, für den betroffenen Gegenstand (§ 32 Abs 4 Sbg GdO 2019). -/
-theorem frage_sbg_ersatzmitglieder :
-    AustrianLawLean.SbgGO.Sitzung.neueSitzungMitErsatz true ⟨2027, 3, 16⟩ = some true := by decide +kernel
+/-- **Frage:** Eine Fraktion der Salzburger Gemeindevertretung verlangt in ihrer rechtzeitigen Stellungnahme zur Tagesordnung
+einen weiteren Punkt, hat aber nur ein Mitglied von 25. Ist die Tagesordnung zu ergänzen?
+**Antwort:** Ja, der Stellungnahme ist zu entsprechen (§ 30 Abs 5 Sbg GdO 2019). -/
+theorem frage_sbg_fraktion_ergaenzung :
+    AustrianLawLean.SbgGO.Sitzung.aufzunehmen true true 1 25 ⟨2027, 3, 1⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.GemeindeSitzung
