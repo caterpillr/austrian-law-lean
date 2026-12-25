@@ -76,9 +76,131 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/OoeGVG/Genehmigung.lean"
+        "AustrianLawLean/OoeGVG/Genehmigung.lean",
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
       ],
       "notiz": "Abs 1 bis 3 (Freizeitwohnsitz)"
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40025107",
+      "hash": "sha256:6fd8fac11cf473057c3fe776a9921c00b106f91bf77b833a81741bbd198dc746",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40018981",
+      "hash": "sha256:08a2e9c5641ce1afabc20a69ed9ba8947a05319603b90d3bd4f5d2b966549596",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40018982",
+      "hash": "sha256:6fcf68ff9df0b2b86f01a913abce7aec3df89526c2295e9f0892b9ec9b02980e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LOO40003927"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40018984",
+      "hash": "sha256:ef10978e5c766eb9ef5c00e5864813c0a64b5527d09257ad5336f189365fd2e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LOO40003929"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40018985",
+      "hash": "sha256:c6ac4093c476da7111342eeb1dffb823c29bbb7710619c14735fdd70277065fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40018986",
+      "hash": "sha256:12731afc0a287fcad96ed42da3c5e22b958b7b27d72f478161f230bb68e8c866",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LOO40014446",
+      "hash": "sha256:075047deb18c3ae967916d5c85cf0fc80f1d9faa1238cf5643cadc5da294f593",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LOO40003943"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LOO40003944",
+      "hash": "sha256:db7f674b6ffaf793d924722367bd4000e6e509b309fb7f612b8e9044042f2dec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ]
     }
   ]
 }
