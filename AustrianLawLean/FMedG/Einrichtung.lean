@@ -50,7 +50,7 @@ Entscheidung gefunden (Abfragen `"FMedG §9"` und `"FMedG §14"`, Justiz und VwG
   andere braucht es die Zulassung einer Krankenanstalt.
 * **Die Beratungsmöglichkeit ist zwingend** (`ohne_beratung_keine_zulassung`): Fehlt die psychologische oder
   psychotherapeutische Möglichkeit, ist die Zulassung zu versagen, wie die Ausstattung beurteilt wird.
-* **Untersagung der Insemination nur bei Verletzungen** (`untersagung_nur_bei_verletzung`): Der erste Satz des § 5 Abs 3
+* **Untersagung der Insemination nur bei Verletzungen** (`untersagung_gdw`, `untersagung_nur_bei_verletzung`): Der erste Satz des § 5 Abs 3
   (Wegfall der Voraussetzungen) betrifft nur die Zulassung; gemeldete Ordinationen kann der Landeshauptmann nur wegen
   Verletzungen untersagen.
 
@@ -144,6 +144,12 @@ def einschreiten (w : Weg) (voraussetzungenWeggefallen schwerwiegendVerletzt : W
 /-- **Satz (nur Zulassung):** Bei einer Meldung ändert der Wegfall der Voraussetzungen nichts. -/
 theorem untersagung_nur_bei_verletzung (a b s : Wertung) (w e : Bool) :
     einschreiten .meldung a s w e = einschreiten .meldung b s w e := rfl
+
+/-- **Satz (genau dann):** Eine gemeldete Ordination wird genau bei schwerwiegender oder trotz Ermahnung wiederholter
+    Verletzung untersagt. -/
+theorem untersagung_gdw (a s : Wertung) (w e : Bool) :
+    einschreiten .meldung a s w e = .untersagen ↔ s = .ja ∨ (w = true ∧ e = true) := by
+  cases s <;> cases w <;> cases e <;> simp [einschreiten, Wertung.oder, Wertung.ofBool]
 
 /-- **Satz (Wiederholung ohne Ermahnung reicht nicht):** Ohne schwere Verletzung und ohne Ermahnung gibt es bei einer
     Meldung keinen Grund. -/

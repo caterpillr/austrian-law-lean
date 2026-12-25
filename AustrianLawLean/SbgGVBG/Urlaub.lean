@@ -33,7 +33,7 @@ Inanspruchnahme des Erholungsurlaubes durch die oder den Bediensteten hingewirkt
 **§ 129 Abs 5 Gem-VBG (LSB40017982):** Bei Dienstverhältnissen mit Beginn vor dem 1. Dezember 2006 beträgt das Urlaubsausmaß
 ab der Dienstklasse V (Entlohnungsgruppe d ab Erfahrungsstufe 6 der Dienstklasse IV) 32 Werktage.
 
-**§ 129 Abs 9 Gem-VBG** (letzter Satz): Für Dienstverhältnisse, die vor dem 1. Jänner 2016 begonnen haben, bleibt § 38 Abs 2
+**§ 130 Abs 9 Gem-VBG** (LSB40031494, letzter Satz): Für Dienstverhältnisse, die vor dem 1. Jänner 2016 begonnen haben, bleibt § 38 Abs 2
 in der früheren Fassung mit der Maßgabe anwendbar, dass 36 Werktage spätestens ab dem Jahr mit dem
 43. Geburtstag (bis 30. Juni) gebühren. Die bisherige Fassung (LSB40016139, Fassung vom 1. Juni 2015): „36 Werktage bei einem
 Dienstalter von 25 Jahren“, erstmals in dem Jahr, in dem dieses bis zum 30. September vollendet wird.
@@ -49,7 +49,7 @@ das Jahresausmaß gibt es ab dem Urlaubsjahr 2016.
 * **Anteil (Abs 3):** Kürzung nach Kalendertagen (Diensttage durch die Jahreslänge), aufgerundet auf ganze Werktage.
 * **Fünftagewoche:** Das Ausmaß samt Erhöhung wird zusammen umgerechnet.
 * **Mehrere Verschiebungen (§ 43 Abs 1 bis 3):** Trifft mehr als ein Grund zu, gilt der späteste Tag.
-* **§ 129 Abs 5:** Ab 43 gelten 36 Werktage (§ 129 Abs 9). Wie die 32 Werktage zu den 36 nach 25 Jahren Dienstalter vor dem
+* **§ 129 Abs 5:** Ab 43 gelten 36 Werktage (§ 130 Abs 9). Wie die 32 Werktage zu den 36 nach 25 Jahren Dienstalter vor dem
   43. Lebensjahr stehen, sagt der Text nicht; das Modell gibt dort `none`.
 * **Dienstalter:** Vollendet sind 25 Jahre mit Ablauf des Vortags des 25. Jahrestags des Beginns der für die Vorrückung
   maßgebenden Zeit.
@@ -80,7 +80,7 @@ AND Urlaub‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Gemeinde-Vertrag
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 39, 40, 43, 129 Abs 5 und 9 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall`
+-- Modultabelle: §§ 38, 39, 40, 43, 129 Abs 5, 130 Abs 9 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall`
 
 namespace AustrianLawLean.SbgGVBG.Urlaub
 
@@ -95,7 +95,7 @@ also „bis spätestens 30. Juni“ auch bei Geburt am 1. Juli. -/
 def jahrMit36 (geburt : Datum) : Nat :=
   if geburt.monat ≤ 6 ∨ (geburt.monat = 7 ∧ geburt.tag = 1) then geburt.jahr + 43 else geburt.jahr + 44
 
-/-- § 129 Abs 9: Beginn des Dienstverhältnisses. -/
+/-- § 130 Abs 9: Beginn des Dienstverhältnisses. -/
 inductive Eintritt where
   /-- Ab dem 1. Jänner 2016. -/
   | ab2016
@@ -109,7 +109,7 @@ def jahrMit25Dienstjahren (dienstalterSeit : Datum) : Nat :=
   let d := Datum.vortag (Datum.plusJahre dienstalterSeit 25)
   if Datum.le d ⟨d.jahr, 9, 30⟩ then d.jahr else d.jahr + 1
 
-/-- §§ 38 Abs 2, 129 Abs 5 und 9: Ausmaß in Werktagen im Urlaubsjahr. `altfall`: Dienstbeginn vor dem 1. Dezember 2006 und
+/-- §§ 38 Abs 2, 129 Abs 5, 130 Abs 9: Ausmaß in Werktagen im Urlaubsjahr. `altfall`: Dienstbeginn vor dem 1. Dezember 2006 und
 die Dienstklasse bzw. Erfahrungsstufe des § 129 Abs 5 ist erreicht. `none` vor 2016, bei `altfall` mit Eintritt ab 2016
 (unmöglich) und in der offenen Lage (Altfall mit 25 Jahren Dienstalter unter 43). -/
 def werktage (jahr : Nat) (geburt : Datum) (eintritt : Eintritt) (altfall : Bool) : Option Nat :=
@@ -180,7 +180,7 @@ theorem sbg_urlaub_grenze :
     werktage 2015 ⟨1960, 1, 1⟩ .ab2016 false = none := by
   decide
 
-/-- § 129 Abs 9 mit der alten Staffel: 25 Jahre Dienstalter bis 30. September zählen im selben Jahr, danach erst im nächsten;
+/-- § 130 Abs 9 mit der alten Staffel: 25 Jahre Dienstalter bis 30. September zählen im selben Jahr, danach erst im nächsten;
 bei Eintritt ab 2016 zählt nur das Alter. -/
 theorem sbg_dienstalter_grenze :
     werktage 2027 ⟨1987, 3, 1⟩ (.vor2016 ⟨2002, 10, 1⟩) false = some 36 ∧

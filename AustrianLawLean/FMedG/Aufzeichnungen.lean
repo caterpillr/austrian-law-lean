@@ -45,8 +45,10 @@ Zitate:
 
 ## Rechtsprechung
 
-Abfrage (RIS, 25. 12. 2026): `ris.py judikatur "FMedG §15"` (Justiz, VwGH): kein Treffer. Zu §§ 20 und 21 siehe
-`FMedG/Spende.lean` (VGW-101/092/6960/2024).
+* **VGW-101/092/6960/2024** (Verwaltungsgericht Wien, 5. 8. 2024, zu §§ 15, 18 Abs 3 und 20 Abs 2): für Spenden vor dem
+  Inkrafttreten keine Pflicht zu Aufzeichnungen nach § 15 und damit zu deren Aufbewahrung; siehe auch `FMedG/Spende.lean`.
+* Abfragen (RIS, 25. 12. 2026): `"FMedG §15"` (Justiz, VwGH): kein Treffer; `"FMedG §18"` (Justiz, VwGH): kein Treffer,
+  Verwaltungsgerichte nur die Entscheidung oben; `"FMedG §21"` (Justiz, VwGH, Verwaltungsgerichte): kein Treffer.
 
 ## Befunde
 
@@ -90,20 +92,25 @@ inductive Pflicht where
   | anLandeshauptmannUebermitteln
   /-- Die Fassung am Stichtag nennt keine Frist. -/
   | keineFristImText
+  /-- Beginn oder Stichtag vor dem 1. 7. 1992: Das Gesetz galt noch nicht. -/
+  | nichtModelliert
   deriving DecidableEq, Repr
 
 /-- §§ 15 Abs 3 und 18 Abs 3: 30 Jahre ab dem (als Eingabe gegebenen) Beginn, danach oder bei Auflösung Übermittlung. Der
-    Jahrestag zählt noch zur Frist (§ 902 Abs 2 ABGB, **Lesart**). -/
+    Jahrestag zählt noch zur Frist (§ 902 Abs 2 ABGB, **Lesart**). Für Beginn oder Stichtag vor dem 1. 7. 1992 (§ 26
+    Abs 1) rechnet das Modell nicht. -/
 def pflichtAm (u : Unterlagen) (beginn stichtag : Datum) (aufgeloest : Bool) : Pflicht :=
-  if u = .spender && !Datum.le ⟨2018, 5, 25⟩ stichtag then .keineFristImText
+  if !Datum.le ⟨1992, 7, 1⟩ beginn || !Datum.le ⟨1992, 7, 1⟩ stichtag then .nichtModelliert
+  else if u = .spender && !Datum.le ⟨2018, 5, 25⟩ stichtag then .keineFristImText
   else if aufgeloest then .anLandeshauptmannUebermitteln
   else if Datum.le stichtag (Datum.plusJahre beginn 30) then .aufbewahren
   else .anLandeshauptmannUebermitteln
 
 /-- **Satz (vor dem 25. 5. 2018, alle Eingaben):** Für die Spenderunterlagen nennt der Text damals keine Frist. -/
-theorem vor_2018_keine_frist_nach_15 (b s : Datum) (a : Bool) (h : Datum.le ⟨2018, 5, 25⟩ s = false) :
+theorem vor_2018_keine_frist_nach_15 (b s : Datum) (a : Bool) (hb : Datum.le ⟨1992, 7, 1⟩ b = true)
+    (hs : Datum.le ⟨1992, 7, 1⟩ s = true) (h : Datum.le ⟨2018, 5, 25⟩ s = false) :
     pflichtAm .spender b s a = .keineFristImText := by
-  simp [pflichtAm, h]
+  simp [pflichtAm, hb, hs, h]
 
 /-- **Satz (30 Jahre, beidseitig):** Beginn 29. 2. 1996: am 28. 2. 2026 noch aufbewahren, am 1. 3. 2026 übermitteln; bei
     Auflösung sofort. Für Spenderunterlagen erst ab dem 25. 5. 2018. -/
@@ -112,7 +119,9 @@ theorem dreissig_jahre :
     pflichtAm .behandlung ⟨1996, 2, 29⟩ ⟨2026, 3, 1⟩ false = .anLandeshauptmannUebermitteln ∧
     pflichtAm .behandlung ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ true = .anLandeshauptmannUebermitteln ∧
     pflichtAm .spender ⟨2018, 1, 1⟩ ⟨2018, 5, 24⟩ false = .keineFristImText ∧
-    pflichtAm .spender ⟨2018, 1, 1⟩ ⟨2018, 5, 25⟩ false = .aufbewahren := by
+    pflichtAm .spender ⟨2018, 1, 1⟩ ⟨2018, 5, 25⟩ false = .aufbewahren ∧
+    pflichtAm .behandlung ⟨1992, 6, 30⟩ ⟨2026, 1, 1⟩ false = .nichtModelliert ∧
+    pflichtAm .behandlung ⟨1992, 7, 1⟩ ⟨1992, 7, 1⟩ false = .aufbewahren := by
   decide
 
 /-! ## Auskunft an die mit Pflege und Erziehung betraute Person (§ 20 Abs 2 Satz 2) -/
@@ -127,7 +136,8 @@ inductive Ausnahme where
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 2 Satz 2 mit § 26 Abs 3: nach dem Tag der Fortpflanzung. -/
+/-- § 20 Abs 2 Satz 2 mit § 26 Abs 3: nach dem Tag der Fortpflanzung. Die Wertung `medizinischBegruendet` umfasst auch, dass
+    die Auskunft zum Wohl des Kindes verlangt ist. -/
 def ausnahmeAuskunft (fortpflanzung : Datum) (medizinischBegruendet : Wertung) (gerichtGenehmigt : Bool) : Ausnahme :=
   if !Datum.le ⟨1992, 7, 1⟩ fortpflanzung then .nichtModelliert
   else
@@ -188,8 +198,8 @@ theorem meldung_wechsel :
     meldung .krankenanstalt 1992 = .landeshauptmann ⟨1993, 3, 31⟩ := by
   decide
 
-/-- **Satz (Ostern 2024):** Der 31. 3. 2024 war Ostersonntag, der 1. 4. Ostermontag: Die Frist endet am 2. 4. 2024, nach
-    beiden Regeln. Am 3. 4. ist sie versäumt. -/
+/-- **Satz (Ostern 2024):** Der 31. 3. 2024 war Ostersonntag, der 1. 4. Ostermontag: Wenn § 33 Abs 2 AVG oder Art 5
+    EuFrÜb gilt, endet die Frist am 2. 4. 2024 und ist am 3. 4. versäumt. -/
 theorem meldefrist_2024 :
     Grundlagen.Fristende.rechtzeitigAvgOderArt5 ⟨2024, 3, 31⟩ ⟨2024, 4, 2⟩ = .ja ∧
     Grundlagen.Fristende.rechtzeitigAvgOderArt5 ⟨2024, 3, 31⟩ ⟨2024, 4, 3⟩ = .nein := by

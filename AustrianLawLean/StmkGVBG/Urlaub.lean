@@ -87,6 +87,7 @@ Unionsrecht: siehe Spannungen.
 
 ## Nicht modelliert
 
+* § 1 Abs 1 GVBG: Die Städte mit eigenem Statut sind ausgenommen (Annahme: eine andere steirische Gemeinde).
 * § 26a Abs 1 (Teilzeit und Freistellungen: nur die Umrechnung nach Abs 2), § 26b über die Höhe hinaus (welche Rente oder
   welcher Bescheid vorliegt: Eingabe).
 * § 26 Abs 4 (Kürzung bei Karenz und Abwesenheit), Abs 7 (verlängerter Dienstplan) und Abs 8 (tageweiser Verbrauch).

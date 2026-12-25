@@ -112,8 +112,8 @@ open FMedG.Strafen in
     strafbar ist (§ 25 Abs 1). Für eine Tat vom 1. Jänner 2002 bis 23. Februar 2015 wäre das Höchstmaß 36 000 Euro gewesen (§ 26 Abs 5).
     Zuständig ist der Landeshauptmann (§ 25 Abs 4), nicht die Bezirkshauptmannschaft. -/
 theorem frage_strafe_arzt :
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ true .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
-    rahmen .p23Behandlung ⟨2015, 2, 23⟩ true = .strafe ⟨36000, 14⟩ := by
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
+    rahmen .p23Behandlung ⟨2015, 2, 23⟩ .ja = .strafe ⟨36000, 14⟩ := by
   decide
 
 open FMedG.Uebergang in
@@ -131,7 +131,7 @@ open FMedG.Aufzeichnungen in
 /-- **Frage:** Unser Kind wurde 2012 mit einer Samenspende gezeugt. Aus medizinischen Gründen möchte ich als
     obsorgeberechtigte Person Auskunft über den Spender. Genügt ein Antrag bei der Klinik? **Antwort:** Nein. Für
     Fortpflanzungen vor dem 24. Februar 2015 verlangt § 20 Abs 2 in der alten Fassung zusätzlich die
-    pflegschaftsgerichtliche Genehmigung (§ 26 Abs 3 FMedG, **Lesart**). Vorausgesetzt ist eine medizinisch begründete
+    pflegschaftsgerichtliche Genehmigung (§ 26 Abs 3 FMedG, **Lesart**). Vorausgesetzt ist eine zum Wohl des Kindes medizinisch begründete
     Ausnahme. -/
 theorem frage_auskunft_altfall :
     ausnahmeAuskunft ⟨2012, 6, 1⟩ .ja false = .nurMitPflegschaftsgericht ∧

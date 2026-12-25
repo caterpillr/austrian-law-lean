@@ -110,11 +110,15 @@ inductive Anspruch where
   | kalendertage (tage : Nat)
   deriving DecidableEq, Repr
 
-/-- § 113 Abs 1: Zeitraum in Kalendertagen nach der Dauer in vollen Monaten. -/
+/-- § 113 Abs 1: Zeitraum in Kalendertagen nach der Dauer in vollen Monaten. Lesart (siehe Kopf): Bei genau fünf Jahren
+(60 Monaten) gilt schon der längere Zeitraum, obwohl „bis zu fünf Jahren“ auch den kürzeren tragen könnte. -/
 def zeitraum (u : Ursache) (dienstMonate : Nat) : Nat :=
   if dienstMonate < 60 then (if u = .arbeitsunfall ∨ u = .berufskrankheit then 56 else 42)
   else if dienstMonate < 120 then 91
   else 182
+
+/-- Die Lesart bei genau fünf Jahren am Beispiel: 59 Monate 42 Tage, 60 Monate 91 Tage (die Gegenlesart gäbe 42). -/
+example : zeitraum .krankheit 59 = 42 ∧ zeitraum .krankheit 60 = 91 := by decide
 
 /-- § 113 Abs 1: Anspruch auf Monatsentgelt und Kinderzulage. `tageNachAntritt`: Tage nach dem Tag des Dienstantritts.
 Die Wartezeit steht vor der Wertung. Eine Berufskrankheit ist eine Krankheit, die § 113 Abs 1 bei den 56 Tagen neben den

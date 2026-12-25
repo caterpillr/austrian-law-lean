@@ -38,8 +38,7 @@ Tod der Sterbekostenbeitrag, „die Hälfte der Abfertigung“, unter drei Jahre
 
 §§ 47 und 120 in der laut RIS seit dem 16. Juli 2026 geltenden Fassung; die Funktionen nehmen das Ende des
 Dienstverhältnisses als `stichtag` und geben für frühere Tage `none`. § 117 steht in der seit dem 1. Jänner 2023 geltenden Fassung (LSB40026972), `endtermin` nimmt den Tag des Zugangs. § 120
-Abs 1a (Ausbildungsverhältnis vor 2003) gilt
-rückwirkend ab 1. Jänner 2003 und ist nicht modelliert.
+Abs 1a (Ausbildungsverhältnis vor 2003) ist die Eingabe `ausbildungAnschluss`.
 
 ## Lesarten
 
@@ -64,13 +63,16 @@ AND Abfertigung‘ bzw. ‚Urlaub‘: keine Treffer; Entscheidungstexte (Justiz)
 
 * **Unbegründeter Austritt kostet nicht die Entschädigung (`sbg_austritt_entschaedigung`):** Anders als in der Steiermark
   (§ 27 Abs 3 GVBG) bleibt der Anspruch, wird aber auf vier Wochendienstzeiten bemessen.
-* **Abfertigung nur für Altverträge (`sbg_abfertigung_nur_vor_2003`):** Bei Beginn ab 2003 gilt die Mitarbeitervorsorge.
+* **Abfertigung nur für Altverträge (`sbg_abfertigung_nur_vor_2003`):** Bei Beginn ab 2003 gilt die Mitarbeitervorsorge,
+  außer beim unmittelbaren Anschluss an ein vor 2003 begonnenes Ausbildungsverhältnis (§ 120 Abs 1a).
 
 ## Nicht modelliert
 
 * § 47 Abs 2 Z 1 bis 3 über die Summe hinaus (welche Nebengebühren pauschaliert sind), Abs 4, Abs 5 (Erben).
 * § 120 Abs 4 (ein Anspruch je Kind, Vorrang; kein Anspruch nach Abs 3 bei einem weiteren Dienstverhältnis zu einer
   inländischen Gebietskörperschaft: Teil der Eingabe `sonder`), Abs 6 bis 8 (Gleitpension), Abs 10 und 11 (Beschäftigungsausmaß, Zurechnung).
+* Ob eine Kündigung wirksam ist (§ 116 mit § 114 Abs 3 Gem-VBG: Form und Grund) und der besondere Kündigungsschutz
+  (Mutter- und Elternschutz, § 122; Arbeitsplatz-Sicherungsgesetz, § 123; Behinderteneinstellungsgesetz; Personalvertretung).
 * § 118 (Sonderurlaub zur Arbeitssuche), § 119 (Entlassungs- und Austrittsgründe: Eingabe), § 120a (BMSVG).
 
 Keine Rechtsauskunft. Siehe README.
@@ -112,15 +114,20 @@ inductive Beendigung where
   | tod
   deriving DecidableEq, Repr
 
-/-- § 120 Abs 1: Die Abfertigung des § 120 gibt es nur für Dienstverhältnisse, die vor dem 1. Jänner 2003 begonnen haben. -/
-def abfertigungsRegime (dienstbeginn : Datum) : Bool := Datum.lt dienstbeginn ⟨2003, 1, 1⟩
+/-- § 120 Abs 1 und 1a: Die Abfertigung des § 120 gibt es für Dienstverhältnisse, die vor dem 1. Jänner 2003 begonnen haben,
+und (`ausbildungAnschluss`) wenn ein vor 2003 begonnenes, ab 2003 beendetes Ausbildungsverhältnis zur Gemeinde unmittelbar
+in das Dienstverhältnis übergegangen ist. -/
+def abfertigungsRegime (dienstbeginn : Datum) (ausbildungAnschluss : Bool) : Bool :=
+  Datum.lt dienstbeginn ⟨2003, 1, 1⟩ || ausbildungAnschluss
 
 /-- § 120 Abs 1 und 2 und 3: Anspruch dem Grunde nach. `sonder`: ein Tatbestand der Abs 3, 5 oder 6 ist erfüllt und nicht nach
 Abs 4 ausgeschlossen (etwa durch ein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft); nur bei
-Eigenkündigung maßgeblich. `none` vor dem Geltungsbeginn, beim Tod (Abs 12) und bei Dienstbeginn ab 2003 (§ 120a). -/
-def abfertigungDemGrunde (stichtag dienstbeginn : Datum) (b : Beendigung) (sonder : Wertung) : Option Wertung :=
+Eigenkündigung maßgeblich. `ausbildungAnschluss`: Fall des Abs 1a. `none` vor dem Geltungsbeginn, beim Tod (Abs 12) und bei
+Dienstbeginn ab 2003 ohne Fall des Abs 1a (§ 120a). -/
+def abfertigungDemGrunde (stichtag dienstbeginn : Datum) (b : Beendigung) (sonder : Wertung)
+    (ausbildungAnschluss : Bool) : Option Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
-  else if abfertigungsRegime dienstbeginn = false then none
+  else if abfertigungsRegime dienstbeginn ausbildungAnschluss = false then none
   else match b with
     | .tod => none
     | .zeitablauf => some .nein
@@ -159,17 +166,20 @@ def vielfaches (dienstMonate : Nat) : Option Nat :=
 
 /-- § 120 Abs 12: Sterbekostenbeitrag in halben Monatsentgelten: die Hälfte der Abfertigung, unter drei Jahren das Einfache.
 `unterhaltsErbe`: ein gesetzlicher Erbe, zu dessen Unterhalt der Erblasser verpflichtet war; nur ihm gebührt der Beitrag, sonst
-kann er anderen gewährt werden (Ermessen: `none`). `none` auch vor dem Geltungsbeginn und bei Dienstbeginn ab 2003. -/
-def sterbekostenbeitragHalbe (stichtag dienstbeginn : Datum) (dienstMonate : Nat) (unterhaltsErbe : Bool) : Option Nat :=
+kann er anderen gewährt werden (Ermessen: `none`). `none` auch vor dem Geltungsbeginn und bei Dienstbeginn ab 2003 ohne
+Fall des Abs 1a. -/
+def sterbekostenbeitragHalbe (stichtag dienstbeginn : Datum) (dienstMonate : Nat) (unterhaltsErbe ausbildungAnschluss : Bool) :
+    Option Nat :=
   if Datum.lt stichtag geltungsbeginn then none
-  else if abfertigungsRegime dienstbeginn = false then none
+  else if abfertigungsRegime dienstbeginn ausbildungAnschluss = false then none
   else if unterhaltsErbe = false then none
   else some (match vielfaches dienstMonate with
     | some v => v
     | none => 2)
 
 /-- § 117: letzter Tag des Dienstverhältnisses bei einer Kündigung, die am Tag `zugang` zugeht (Frist aus
-`SbgGVBG.Dienstverhaeltnis.kuendigungsfrist`). `none` für einen Zugang vor dem 1. Jänner 2023 (Fassung des § 117). -/
+`SbgGVBG.Dienstverhaeltnis.kuendigungsfrist`). Setzt eine wirksame Kündigung voraus; besonderer Kündigungsschutz wird
+nicht geprüft. `none` für einen Zugang vor dem 1. Jänner 2023 (Fassung des § 117). -/
 def endtermin (zugang : Datum) (dienstMonate : Nat) : Option Datum :=
   if Datum.lt zugang ⟨2023, 1, 1⟩ then none
   else some (GemVBG.endterminDerFrist zugang (SbgGVBG.Dienstverhaeltnis.kuendigungsfrist dienstMonate))
@@ -211,28 +221,31 @@ def bemessungSechstelCent (monatsbezugCent nebengebuehrenCent : Nat) : Nat :=
 
 /-! ## Sätze -/
 
-/-- § 120 Abs 1: Bei Dienstbeginn ab 1. Jänner 2003 gibt das Modell für § 120 keine Aussage, am 31. Dezember 2002 schon. -/
+/-- § 120 Abs 1 und 1a: Bei Dienstbeginn ab 1. Jänner 2003 gibt das Modell für § 120 keine Aussage, am 31. Dezember 2002
+schon; mit einem Ausbildungsverhältnis nach Abs 1a auch bei späterem Beginn. -/
 theorem sbg_abfertigung_nur_vor_2003 :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2002, 12, 31⟩ (.kuendigungGemeinde false) .nein = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ (.kuendigungGemeinde false) .nein = none ∧
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ 60 true = none := by
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2002, 12, 31⟩ (.kuendigungGemeinde false) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ (.kuendigungGemeinde false) .nein false = none ∧
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ 60 true false = none ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2005, 1, 1⟩ (.kuendigungGemeinde false) .nein true = some .ja ∧
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2005, 1, 1⟩ 60 true true = some 3 := by
   decide
 
 /-- Beispiel: § 120 Abs 2 für ein Dienstverhältnis seit 1995. -/
 example :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .zeitablauf .ja = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.kuendigungGemeinde true) .nein = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .kuendigungDienstnehmer .ja = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .kuendigungDienstnehmer .offen = some .offen ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.entlassung true) .nein = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.entlassung false) .nein = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .verlust .nein = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.austritt true) .nein = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.einvernehmlich false) .nein = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .richteramt .nein = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .verhinderung .nein = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .tod .nein = none ∧
-    abfertigungDemGrunde ⟨2026, 7, 15⟩ ⟨1995, 1, 1⟩ .zeitablauf .nein = none := by
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .zeitablauf .ja false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.kuendigungGemeinde true) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .kuendigungDienstnehmer .ja false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .kuendigungDienstnehmer .offen false = some .offen ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.entlassung true) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.entlassung false) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .verlust .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.austritt true) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.einvernehmlich false) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .richteramt .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .verhinderung .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .tod .nein false = none ∧
+    abfertigungDemGrunde ⟨2026, 7, 15⟩ ⟨1995, 1, 1⟩ .zeitablauf .nein false = none := by
   decide
 
 /-- Die Vielfachen der Abfertigung werden mit der Dauer nie kleiner (ohne Höhe zählt als null). -/
@@ -260,9 +273,9 @@ theorem sbg_sechs_monate_grenze :
 
 /-- § 120 Abs 12: Ohne unterhaltsberechtigten gesetzlichen Erben legt das Modell keine Höhe fest. -/
 theorem sbg_sterbekosten :
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 35 true = some 2 ∧
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 60 true = some 3 ∧
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 60 false = none := by
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 35 true false = some 2 ∧
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 60 true false = some 3 ∧
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 60 false false = none := by
   decide
 
 /-- Grenze beidseitig (§ 120 Abs 5): Männer ab 65 (780 Monate), Frauen ab 60 (720), jeweils mit zehn Dienstjahren. -/

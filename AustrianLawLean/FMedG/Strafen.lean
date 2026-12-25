@@ -32,8 +32,8 @@ Zitate:
 ## Geltungsbeginn
 
 § 26 Abs 5 (`NOR40204958`): Die §§ 22 bis 25 in der Fassung 2015 „sind auf strafbare Handlungen anzuwenden, die nach dem
-Inkrafttreten begangen werden“; Inkrafttreten ist der Tag nach der Kundmachung, der 24. 2. 2015. Jede Funktion hier nimmt
-den Tag der Tat: ab 24. 2. 2015 die Fassung 2015, vom 1. 1. 2002 bis 23. 2. 2015 die Euro-Fassung davor, für frühere Taten
+Inkrafttreten begangen werden“; Inkrafttreten ist der Tag nach der Kundmachung, der 24. 2. 2015. `rahmen` und `ahndung`
+nehmen den Tag der Tat (`verfall` hat keinen): ab 24. 2. 2015 die Fassung 2015, vom 1. 1. 2002 bis 23. 2. 2015 die Euro-Fassung davor, für frühere Taten
 (Schilling) `nichtModelliert`. Dass der 24. 2. 2015 selbst schon zur neuen Fassung zählt, ist **Lesart**. Eine Tat, die
 sich über den Stichtag erstreckt, ist kein einzelner Tag; das Modell beurteilt sie nicht.
 
@@ -51,7 +51,7 @@ sich über den Stichtag erstreckt, ist kein einzelner Tag; das Modell beurteilt 
 * **Drei Tatbestände fehlen vor 2015 ganz, andere waren enger** (`neue_tatbestaende_erst_2015`): Das entgeltliche Überlassen von Keimzellen (§ 22
   Abs 1 Z 4), die Missachtung der Aufbewahrungs- und Zustimmungsregeln (§ 24 Z 4) und die unerlaubte Auskunft (§ 24 Z 6)
   kennt die Fassung vor 2015 als Verwaltungsstraftatbestand nicht. Die übrigen alten Tatbestände nannten vor allem den Samen und
-  nicht die §§ 10 und 14 Abs 3 (Eingabe `altErfasst`). Das sagt nichts über andere Strafnormen.
+  nicht die §§ 10 und 14 Abs 3 (Wertung `altErfasst`). Das sagt nichts über andere Strafnormen.
 * **Die Höchststrafen wurden 2015 angehoben** (`alt_nie_hoeher`): Für jeden Tatbestand, den es vorher gab, ist der alte
   Höchstbetrag kleiner (36 000 auf 50 000, 7 260 auf 10 000, 3 600 auf 5 000 Euro); die Ersatzfreiheitsstrafen sind gleich.
 * **Die Verfallsersatzstrafe ist nie höher als das Entgelt** (`ersatzstrafe_nie_ueber_entgelt`).
@@ -126,6 +126,8 @@ inductive Rahmen where
   | keinTatbestand
   /-- Vor dem 1. 1. 2002 (Schilling-Fassung). -/
   | nichtModelliert
+  /-- Offen, ob der alte Wortlaut das Verhalten erfasst. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 26 Abs 5: die Fassung 2015 ab dem 24. 2. 2015. -/
@@ -152,12 +154,16 @@ def rahmenAlt : Tatbestand → Option Strafe
 
 /-- §§ 22 bis 24 mit § 26 Abs 5: der Strafrahmen nach dem Tag der Tat. Die alten Tatbestände sind enger (etwa nur Samen,
     in § 22 Abs 1 Z 3 nur § 9 ohne Überlassen, keine Präimplantationsdiagnostik): Ob der damalige Wortlaut das Verhalten
-    erfasst, gibt `altErfasst` an; die Eingabe wird nur für Taten vor dem 24. 2. 2015 gelesen. -/
-def rahmen (t : Tatbestand) (tat : Datum) (altErfasst : Bool) : Rahmen :=
+    erfasst, gibt `altErfasst` an; die Wertung wird nur für Taten vor dem 24. 2. 2015 gelesen. -/
+def rahmen (t : Tatbestand) (tat : Datum) (altErfasst : Wertung) : Rahmen :=
   if Datum.le inkrafttreten2015 tat then .strafe (rahmenNeu t)
   else if Datum.le ⟨2002, 1, 1⟩ tat then
     match rahmenAlt t with
-    | some s => if altErfasst then .strafe s else .keinTatbestand
+    | some s =>
+      match altErfasst with
+      | .ja => .strafe s
+      | .nein => .keinTatbestand
+      | .offen => .offen
     | none => .keinTatbestand
   else .nichtModelliert
 
@@ -183,14 +189,15 @@ theorem neue_tatbestaende_erst_2015 (t : Tatbestand) :
 /-- **Satz (Stichtag, beidseitig):** Entgeltliche Überlassung am 23. 2. 2015 kein Tatbestand, am 24. 2. 2015 bis 50 000 Euro;
     für eine Behandlung 36 000 gegen 50 000 Euro; vor 2002 nicht modelliert. -/
 theorem stichtag_2015 :
-    rahmen .p22Entgelt ⟨2015, 2, 23⟩ true = .keinTatbestand ∧
-    rahmen .p22Entgelt ⟨2015, 2, 24⟩ true = .strafe ⟨50000, 14⟩ ∧
-    rahmen .p23Behandlung ⟨2015, 2, 23⟩ true = .strafe ⟨36000, 14⟩ ∧
-    rahmen .p23Behandlung ⟨2015, 2, 24⟩ true = .strafe ⟨50000, 14⟩ ∧
-    rahmen .p24AufbewahrungBericht ⟨2002, 1, 1⟩ true = .strafe ⟨3600, 3⟩ ∧
-    rahmen .p24AufbewahrungBericht ⟨2001, 12, 31⟩ true = .nichtModelliert ∧
-    rahmen .p22Verwendung ⟨2014, 6, 2⟩ false = .keinTatbestand ∧
-    rahmen .p22Verwendung ⟨2015, 2, 24⟩ false = .strafe ⟨50000, 14⟩ := by
+    rahmen .p22Entgelt ⟨2015, 2, 23⟩ .ja = .keinTatbestand ∧
+    rahmen .p22Entgelt ⟨2015, 2, 24⟩ .ja = .strafe ⟨50000, 14⟩ ∧
+    rahmen .p23Behandlung ⟨2015, 2, 23⟩ .ja = .strafe ⟨36000, 14⟩ ∧
+    rahmen .p23Behandlung ⟨2015, 2, 24⟩ .ja = .strafe ⟨50000, 14⟩ ∧
+    rahmen .p24AufbewahrungBericht ⟨2002, 1, 1⟩ .ja = .strafe ⟨3600, 3⟩ ∧
+    rahmen .p24AufbewahrungBericht ⟨2001, 12, 31⟩ .ja = .nichtModelliert ∧
+    rahmen .p22Verwendung ⟨2014, 6, 2⟩ .nein = .keinTatbestand ∧
+    rahmen .p22Verwendung ⟨2015, 2, 24⟩ .nein = .strafe ⟨50000, 14⟩ ∧
+    rahmen .p22Verwendung ⟨2014, 6, 2⟩ .offen = .offen := by
   decide
 
 /-! ## Subsidiarität und Versuch (§ 25 Abs 1 und 2) -/
@@ -202,17 +209,18 @@ inductive Ahndung where
   | gerichtlich
   | keinTatbestand
   | nichtModelliert
-  /-- Offen, ob ein gerichtlich strafbarer Tatbestand vorliegt. -/
+  /-- Offen, ob ein gerichtlich strafbarer Tatbestand vorliegt oder der alte Wortlaut das Verhalten erfasst. -/
   | offen
   deriving DecidableEq, Repr
 
 /-- § 25 Abs 1 und 2: die Ahndung. `versuch` ändert nichts, weil der Versuch strafbar ist (`versuch_wie_vollendung`). Ein
     fehlender Tatbestand steht fest, auch wenn die gerichtliche Strafbarkeit offen ist. -/
-def ahndung (t : Tatbestand) (tat : Datum) (altErfasst : Bool) (gerichtlichStrafbar : Wertung) (versuch : Bool) : Ahndung :=
+def ahndung (t : Tatbestand) (tat : Datum) (altErfasst : Wertung) (gerichtlichStrafbar : Wertung) (versuch : Bool) : Ahndung :=
   let _ := versuch
   match rahmen t tat altErfasst with
   | .keinTatbestand => .keinTatbestand
   | .nichtModelliert => .nichtModelliert
+  | .offen => .offen
   | .strafe s =>
     match gerichtlichStrafbar with
     | .ja => .gerichtlich
@@ -220,21 +228,21 @@ def ahndung (t : Tatbestand) (tat : Datum) (altErfasst : Bool) (gerichtlichStraf
     | .offen => .offen
 
 /-- **Satz (§ 25 Abs 2):** Der Versuch wird gleich behandelt wie die Vollendung, bei allen Eingaben. -/
-theorem versuch_wie_vollendung (t : Tatbestand) (tat : Datum) (e : Bool) (g : Wertung) :
+theorem versuch_wie_vollendung (t : Tatbestand) (tat : Datum) (e g : Wertung) :
     ahndung t tat e g true = ahndung t tat e g false := rfl
 
 /-- **Satz (§ 25 Abs 1):** Ist die Tat gerichtlich strafbar, gibt es nie eine Verwaltungsstrafe. -/
-theorem gerichtlich_nie_verwaltungsstrafe (t : Tatbestand) (tat : Datum) (e v : Bool) (s : Strafe) :
+theorem gerichtlich_nie_verwaltungsstrafe (t : Tatbestand) (tat : Datum) (e : Wertung) (v : Bool) (s : Strafe) :
     ahndung t tat e .ja v ≠ .verwaltungsstrafe s := by
   unfold ahndung; cases rahmen t tat e <;> simp
 
 /-- Nicht-Leerheit: alle Ausgänge. -/
 theorem ahndung_beispiele :
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ true .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ true .ja false = .gerichtlich ∧
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ true .offen false = .offen ∧
-    ahndung .p24Auskunft ⟨2014, 5, 4⟩ true .offen false = .keinTatbestand ∧
-    ahndung .p22OhneArzt ⟨1999, 5, 4⟩ true .nein false = .nichtModelliert := by
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .ja false = .gerichtlich ∧
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .offen false = .offen ∧
+    ahndung .p24Auskunft ⟨2014, 5, 4⟩ .ja .offen false = .keinTatbestand ∧
+    ahndung .p22OhneArzt ⟨1999, 5, 4⟩ .ja .nein false = .nichtModelliert := by
   decide
 
 /-! ## Verfall (§ 25 Abs 3) -/

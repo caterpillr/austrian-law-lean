@@ -58,7 +58,7 @@ sind nicht gelesen.
   Wochenende findet nicht statt, weil es um den Eintritt eines Ereignisses geht, nicht um eine Handlung.
 * **Ein Jahr und drei Monate (Abs 9):** Die Jahresfrist läuft bis zum Vortag des ersten Jahrestags. „Spätestens drei Monate vor
   Ablauf“ ist rechtzeitig, wenn drei Monate nach der Verständigung noch in die Frist fallen, verspätet, wenn sie nach dem Tag
-  nach ihrem Ende liegen; am Tag danach ist die Zählweise offen, ebenso am Montag nach einem Wochenende, auf das der letzte
+  nach ihrem Ende liegen; am Tag danach ist die Zählweise offen, ebenso am Sonntag oder Montag nach einem Wochenende, auf das der letzte
   rechtzeitige Tag fällt (offene Lesart zur Verschiebung einer rückwärts gerechneten Frist; Feiertage sind nicht berücksichtigt).
 
 ## Rechtsprechung
@@ -78,6 +78,9 @@ AND Dienstverhinderung‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Geme
 
 ## Nicht modelliert
 
+* Ob eine Kündigung wirksam ist (§ 35 mit § 33 Abs 3 GVBG: Form und Grund) und der besondere Kündigungsschutz
+  (Mutter- und Väterschutz, Arbeitsplatz-Sicherungsgesetz, Behinderteneinstellungsgesetz, Personalvertretung).
+* § 1 Abs 1 GVBG: Die Städte mit eigenem Statut sind ausgenommen (Annahme: eine andere steirische Gemeinde).
 * § 24 Abs 3 (Ansprüche enden mit dem Ende des Dienstverhältnisses), Abs 5 (freiwillige Weitergewährung bei Dienstunfall),
   Abs 7 (Mutterschutz) und Abs 10 (Zurechnung früherer Dienstzeiten: Eingabe).
 * § 24 Abs 6 letzter Satz (sinngemäße Anwendung des Abs 4: eine neuerliche Verhinderung aus denselben Gründen wird nicht
@@ -209,9 +212,9 @@ def verstaendigungRechtzeitig (beginn verstaendigung : Datum) : Wertung :=
       Datum.le (Datum.plusMonate (Datum.vortag (Datum.vortag verstaendigung)) 3) (jahresablauf beginn) = true then .offen
   else .nein
 
-/-- § 24 Abs 9 GVBG: Ende des Dienstverhältnisses, wenn die Gemeinde nach dieser Bestimmung kündigt. -/
+/-- § 24 Abs 9 GVBG: Ende des Dienstverhältnisses nach dieser Bestimmung. -/
 inductive EndeAbs9 where
-  /-- Fortsetzung vereinbart oder Dienst wieder angetreten: kein Ende nach Abs 9. -/
+  /-- Fortsetzung vereinbart, Dienst wieder angetreten oder trotz rechtzeitiger Verständigung nicht gekündigt. -/
   | keines
   /-- Mit Ablauf der Jahresfrist. -/
   | mitAblauf (tag : Datum)
@@ -224,13 +227,16 @@ inductive EndeAbs9 where
 /-- § 24 Abs 9 GVBG. `einJahrGedauert`: die Verhinderung hat bis zum Ablauf ein Jahr gedauert (Satz 1; ohne das kein Ende).
 `vereinbart`: die Fortsetzung wurde vor dem Ablauf der maßgeblichen Frist vereinbart; `wiederAngetreten`:
 der Dienst wurde vor Ablauf der drei Monate wieder angetreten (nur bei verspäteter Verständigung). `none` vor dem
-Geltungsbeginn. -/
-def endeAbs9 (beginn verstaendigung : Datum) (einJahrGedauert vereinbart wiederAngetreten : Bool) : Option EndeAbs9 :=
+Geltungsbeginn. `gekuendigt`: die Gemeinde hat zum Ablauf der Frist gekündigt („kann … gekündigt werden“; ohne Kündigung
+kein Ende bei rechtzeitiger Verständigung). Setzt eine wirksame Kündigung voraus; besonderer Kündigungsschutz wird nicht
+geprüft. -/
+def endeAbs9 (beginn verstaendigung : Datum) (einJahrGedauert vereinbart wiederAngetreten gekuendigt : Bool) :
+    Option EndeAbs9 :=
   if Datum.lt beginn geltungsbeginn then none
   else some <|
     if einJahrGedauert = false ∨ vereinbart = true then .keines
     else match verstaendigungRechtzeitig beginn verstaendigung with
-      | .ja => .mitAblauf (jahresablauf beginn)
+      | .ja => if gekuendigt then .mitAblauf (jahresablauf beginn) else .keines
       | .offen => .offen
       | .nein => if wiederAngetreten then .keines else .nachVerstaendigung (Datum.plusMonate verstaendigung 3)
 
@@ -331,16 +337,17 @@ example : verstaendigungRechtzeitig ⟨2025, 5, 31⟩ ⟨2026, 2, 28⟩ = .ja �
     verstaendigungRechtzeitig ⟨2025, 5, 31⟩ ⟨2026, 3, 1⟩ = .offen ∧
     verstaendigungRechtzeitig ⟨2025, 5, 31⟩ ⟨2026, 3, 2⟩ = .offen := by decide +kernel
 
-/-- Beispiel: rechtzeitig endet das Dienstverhältnis mit dem Jahresablauf, verspätet drei Monate nach der Verständigung; ein
+/-- Beispiel: rechtzeitig und gekündigt endet das Dienstverhältnis mit dem Jahresablauf, verspätet drei Monate nach der Verständigung; ein
 Wiederantritt oder eine Fortsetzungsvereinbarung verhindert das Ende. -/
 example :
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false false = some (.mitAblauf ⟨2028, 2, 29⟩) ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ false false true = some .keines ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false false = some (.nachVerstaendigung ⟨2028, 4, 15⟩) ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false true = some .keines ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true true false = some .keines ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 12, 1⟩ true false false = some .offen ∧
-    endeAbs9 ⟨2020, 3, 1⟩ ⟨2020, 10, 1⟩ true false false = none := by
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false false true = some (.mitAblauf ⟨2028, 2, 29⟩) ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ false false true true = some .keines ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false false true = some (.nachVerstaendigung ⟨2028, 4, 15⟩) ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false true true = some .keines ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true true false true = some .keines ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false false false = some .keines ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 12, 1⟩ true false false true = some .offen ∧
+    endeAbs9 ⟨2020, 3, 1⟩ ⟨2020, 10, 1⟩ true false false true = none := by
   decide
 
 /-- § 24 Abs 9 Satz 4: Ist die Verständigung verspätet, so liegt das Ende drei Monate nach ihr nach dem Ablauf des Jahres (für

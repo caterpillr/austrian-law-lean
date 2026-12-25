@@ -59,6 +59,8 @@ davor (`NOR40059102`), sodass `Spende.aufbewahrungZulaessig` auch für damals be
 ## Nicht modelliert
 
 * Die übrigen Fassungen der §§ 4, 6 und 7 vor 2015 (Befugnis, Beratung) und die Präimplantationsdiagnostik vor 2015.
+* § 8 Abs 2 bis 5 in der Fassung vor 2015 (Widerruf und Höchstalter der Zustimmung, damals ein Jahr statt zwei).
+  `FMedG.Zulaessigkeit.Verfahren` gilt nur für Behandlungen ab dem 24. 2. 2015.
 * § 26 Abs 1, 2, 6 und 7 als eigene Regeln; die Berichtspflicht für die Jahre vor 2016 steht in `FMedG/Aufzeichnungen.lean`.
 
 Keine Rechtsauskunft. Siehe README.

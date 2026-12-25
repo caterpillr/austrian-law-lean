@@ -89,7 +89,8 @@ siehe Spannungen).
   des Kalendermonats nach Ablauf der Frist.
 * **Abfertigung nie kleiner mit der Dauer (`stmk_abfertigung_monoton`):** Die Vielfachen steigen mit der Dauer.
 * **Übernahme schließt aus (`stmk_abfertigung_uebernahme`):** Wer unmittelbar in ein anderes öffentliches Dienstverhältnis
-  übernommen wird, hat unabhängig von der Art der Beendigung keinen Anspruch.
+  übernommen wird, hat keinen Anspruch, außer bei Eigenkündigung mit einem Tatbestand des Abs 3 (dieser gilt „Abweichend vom
+  Abs. 2“) und beim Tod (Abs 6).
 
 ## Nicht modelliert
 
@@ -99,6 +100,9 @@ siehe Spannungen).
 * § 1b (eingetragene Partnerinnen und Partner bei § 38 Abs 3 Z 1: Teil der Eingabe), § 1 Abs 7 (subsidiär anwendbare Gesetze,
   nicht gelesen) und § 39 (Sonderverträge).
 * § 27 Abs 2 letzter Satz und Abs 6 (maßgebliches Beschäftigungsausmaß) und Abs 7 (Erben).
+* Ob eine Kündigung wirksam ist (§ 35 mit § 33 Abs 3 GVBG: Form und Grund) und der besondere Kündigungsschutz
+  (Mutter- und Väterschutz, Arbeitsplatz-Sicherungsgesetz, Behinderteneinstellungsgesetz, Personalvertretung).
+* § 1 Abs 1 GVBG: Die Städte mit eigenem Statut sind ausgenommen (Annahme: eine andere steirische Gemeinde).
 * § 36 Abs 3 (Freizeit während der Frist), § 37 (vorzeitige Auflösung: die Gründe sind Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
@@ -132,6 +136,8 @@ inductive Beendigung where
   | austritt (wichtigerGrund : Bool)
   /-- Einvernehmliche Auflösung; `abfertigungVereinbart`. -/
   | einvernehmlich (abfertigungVereinbart : Bool)
+  /-- Ende nach § 24 Abs 9 (lange Dienstverhinderung); § 38 Abs 2 schließt es nicht aus. -/
+  | verhinderung
   /-- Tod. -/
   | tod
   deriving DecidableEq, Repr
@@ -158,21 +164,24 @@ def rechtzeitigVorKarenzEnde (kuendigung karenzEnde : Datum) : Wertung :=
 
 /-- § 38 Abs 2 und 3: Besteht der Anspruch auf Abfertigung dem Grunde nach? `sonder` ist, ob ein Tatbestand des Abs 3 erfüllt
 ist (nur bei Eigenkündigung maßgeblich), `uebernahme` die unmittelbare Übernahme in ein anderes öffentliches Dienstverhältnis
-nach Abs 2 Z 7 letzter Halbsatz; sie ist ein eigener Ausschlussgrund für jede Art der Beendigung. Der Tod ist Fall des Abs 6 (Sterbekostenbeitrag, `sterbekostenbeitragHalbe`). `none` vor dem Geltungsbeginn
+nach Abs 2 Z 7 letzter Halbsatz. Abs 3 gilt „Abweichend vom Abs. 2“, also auch gegen Z 7: bei Eigenkündigung entscheidet
+`sonder`. Der Tod ist Fall des Abs 6 (Sterbekostenbeitrag, `sterbekostenbeitragHalbe`). `none` vor dem Geltungsbeginn
 und beim Tod. -/
 def abfertigungDemGrunde (stichtag : Datum) (b : Beendigung) (sonder : Wertung) (uebernahme : Bool) : Option Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
   else match b with
     | .tod => none
+    | .kuendigungDienstnehmer => some sonder
     | b => if uebernahme then some .nein else match b with
       | .tod => none
+      | .kuendigungDienstnehmer => some sonder
       | .zeitablauf => some .nein
       | .kuendigungDienstgeber litACE => some (if litACE then .nein else .ja)
-      | .kuendigungDienstnehmer => some sonder
       | .entlassung v => some (if v then .nein else .ja)
       | .verlust => some .nein
       | .austritt g => some (if g then .ja else .nein)
       | .einvernehmlich v => some (if v then .ja else .nein)
+      | .verhinderung => some .ja
 
 /-- § 38 Abs 4: Vielfaches des letzten Monatsentgelts samt Kinderzulage nach der (zugerechneten) Dauer in vollen Monaten.
 Unter drei Jahren bestimmt der Text keine Höhe (`none`). -/
@@ -190,10 +199,11 @@ def abfertigungCent (dienstMonate entgeltCent kinderzulageCent : Nat) : Option N
   (vielfaches dienstMonate).map (· * (entgeltCent + kinderzulageCent))
 
 /-- § 38 Abs 6: Sterbekostenbeitrag in halben Monatsentgelten (mit Kinderzulage): die Hälfte der Abfertigung, unter drei Jahren
-das Einfache. Er gebührt nur gesetzlichen Erben mit Unterhaltsanspruch (hier nicht geprüft). `none` vor dem
-Geltungsbeginn. -/
-def sterbekostenbeitragHalbe (stichtag : Datum) (dienstMonate : Nat) : Option Nat :=
+das Einfache. `unterhaltsErbe`: ein gesetzlicher Erbe, zu dessen Erhaltung der Erblasser verpflichtet war; nur ihm gebührt der
+Beitrag, sonst kann er anderen gewährt werden (Ermessen: `none`). `none` auch vor dem Geltungsbeginn. -/
+def sterbekostenbeitragHalbe (stichtag : Datum) (dienstMonate : Nat) (unterhaltsErbe : Bool) : Option Nat :=
   if Datum.lt stichtag geltungsbeginn then none
+  else if unterhaltsErbe = false then none
   else some (match vielfaches dienstMonate with
     | some v => v
     | none => 2)
@@ -222,7 +232,7 @@ def ersatzJahr (stichtag : Datum) (b : Beendigung) (uebernahmeGemeinde : Bool)
     else match b with
       | .austritt false => .unionsrechtOffen
       | .verlust => .unionsrechtOffen
-      | _ => .anteil (jahresStunden * diensttage - verbraucht * jahrestage) (jahresStunden * jahrestage)
+      | _ => .anteil (jahresStunden * min diensttage jahrestage - verbraucht * jahrestage) (jahresStunden * jahrestage)
 
 /-- Lesart nach RS0133974 (Analogie, zum UrlG ergangen): Ersatz beim Austritt ohne wichtigen Grund für den anteiligen
 Mindesturlaub von vier Wochendienstzeiten, abzüglich des Verbrauchs, als Stunden mal `jahrestage` (Zähler) durch `jahrestage`
@@ -239,7 +249,8 @@ def rueckzahlung (stichtag : Datum) (b : Beendigung) : Option Bool :=
     | .entlassung true => true
     | _ => false)
 
-/-- § 36 Abs 1 und 2: letzter Tag des Dienstverhältnisses bei einer Kündigung, die am Tag `zugang` zugeht, bei der
+/-- § 36 Abs 1 und 2: letzter Tag des Dienstverhältnisses bei einer Kündigung, die am Tag `zugang` zugeht. Setzt eine
+wirksame Kündigung voraus (§ 35 mit § 33 Abs 3); besonderer Kündigungsschutz wird nicht geprüft. Bei der
 zugerechneten Dauer `dienstMonate` (die Frist aus `StmkGVBG.Dienstverhaeltnis.kuendigungsfrist`). -/
 def endtermin (zugang : Datum) (dienstMonate : Nat) : Datum :=
   GemVBG.endterminDerFrist zugang (StmkGVBG.Dienstverhaeltnis.kuendigungsfrist dienstMonate)
@@ -268,8 +279,9 @@ theorem stmk_abfertigung_eigenkuendigung (s : Wertung) :
   have h : Datum.lt ⟨2027, 1, 1⟩ geltungsbeginn = false := by decide
   simp [abfertigungDemGrunde, h]
 
-/-- § 38 Abs 2 Z 7: Die unmittelbare Übernahme schließt bei jeder Art der Beendigung außer dem Tod aus. -/
-theorem stmk_abfertigung_uebernahme (b : Beendigung) (s : Wertung) (hb : b ≠ .tod) :
+/-- § 38 Abs 2 Z 7: Die unmittelbare Übernahme schließt bei jeder Art der Beendigung außer dem Tod und der Eigenkündigung
+(Abs 3) aus. -/
+theorem stmk_abfertigung_uebernahme (b : Beendigung) (s : Wertung) (hb : b ≠ .tod) (hk : b ≠ .kuendigungDienstnehmer) :
     abfertigungDemGrunde ⟨2027, 1, 1⟩ b s true = some .nein := by
   have h : Datum.lt ⟨2027, 1, 1⟩ geltungsbeginn = false := by decide
   cases b <;> simp_all [abfertigungDemGrunde]
@@ -289,6 +301,9 @@ example :
     abfertigungDemGrunde ⟨2027, 1, 1⟩ (.einvernehmlich true) .nein true = some .nein ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ (.kuendigungDienstgeber false) .nein true = some .nein ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ (.einvernehmlich false) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ .kuendigungDienstnehmer .ja true = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ .kuendigungDienstnehmer .nein true = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ .verhinderung .nein false = some .ja ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ .tod .nein false = none ∧
     abfertigungDemGrunde ⟨2020, 10, 13⟩ .zeitablauf .nein false = none := by
   decide
@@ -317,8 +332,9 @@ theorem stmk_karenz_grenze :
 
 /-- Grenze (§ 38 Abs 6): unter drei Jahren ein Monatsentgelt (zwei Halbe), ab drei Jahren die Hälfte der Abfertigung. -/
 theorem stmk_sterbekosten :
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 35 = some 2 ∧ sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 36 = some 2 ∧
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 60 = some 3 ∧ sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 300 = some 12 := by
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 35 true = some 2 ∧ sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 36 true = some 2 ∧
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 60 true = some 3 ∧ sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 300 true = some 12 ∧
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 60 false = none := by
   decide
 
 /-- Beispiel (§ 27): 200 Stunden, Ende am 30. Juni 2027 (181 Diensttage), 40 Stunden verbraucht: 200·181 − 40·365 von

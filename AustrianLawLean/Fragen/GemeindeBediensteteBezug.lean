@@ -9,7 +9,8 @@ import AustrianLawLean.StmkGVBG.Ende
 # Fragen: Krankheit, Urlaub und Abfertigung bei Salzburger und steirischen Gemeinde-Vertragsbediensteten
 
 Beispielfragen an die Module zu Entgeltfortzahlung, Urlaub und Ende des Dienstverhältnisses. Die Antworten gelten im Modell
-(siehe Dateikopf der Module) und für die dort genannten Fassungen. Keine Rechtsauskunft. Siehe README.
+(siehe Dateikopf der Module) und für die dort genannten Fassungen; die steirischen nicht für Städte mit eigenem Statut
+(§ 1 Abs 1 GVBG). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.GemeindeBediensteteBezug
@@ -80,24 +81,27 @@ theorem frage_stmk_austritt_urlaubsersatz :
 open AustrianLawLean.SbgGVBG.Ende in
 /-- **Frage:** Eine Salzburger Gemeindebedienstete, eingetreten 1998, bekommt ein Kind und kündigt drei Monate nach der
 Geburt. Hat sie Anspruch auf Abfertigung?
-    **Antwort:** Ja. Die Kündigung liegt innerhalb der sechs Monate nach der Geburt (§ 120 Abs 3 Z 2); im Modell ist das die
-    Eingabe `sonder`, und `innerhalbSechsMonate` rechnet die Frist. -/
+    **Antwort:** Ja, wenn für dasselbe Kind noch keine Abfertigung in Anspruch genommen wurde, kein Anspruch des anderen
+    Elternteils vorgeht und beim Ausscheiden kein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft besteht
+    (§ 120 Abs 4). Die Kündigung liegt innerhalb der sechs Monate nach der Geburt (§ 120 Abs 3 Z 2). -/
 theorem frage_sbg_abfertigung_nach_geburt :
     innerhalbSechsMonate ⟨2027, 1, 10⟩ ⟨2027, 4, 10⟩ = .ja ∧
-    abfertigungDemGrunde ⟨2027, 5, 31⟩ ⟨1998, 4, 1⟩ .kuendigungDienstnehmer .ja = some .ja := by
+    abfertigungDemGrunde ⟨2027, 5, 31⟩ ⟨1998, 4, 1⟩ .kuendigungDienstnehmer .ja false = some .ja := by
   decide +kernel
 
 open AustrianLawLean.SbgGVBG.Ende in
 /-- **Frage:** Gibt es diese Abfertigung auch, wenn das Dienstverhältnis erst 2005 begonnen hat?
-    **Antwort:** Nein, nicht nach § 120: Ab 2003 begonnene Dienstverhältnisse fallen unter die Betriebliche Mitarbeitervorsorge
-    (§ 120a). Das Modell gibt für § 120 `none`. -/
+    **Antwort:** Nein, in der Regel nicht nach § 120: Ab 2003 begonnene Dienstverhältnisse fallen unter die Betriebliche
+    Mitarbeitervorsorge (§ 120a). Anders, wenn das Dienstverhältnis unmittelbar an ein vor 2003 begonnenes
+    Ausbildungsverhältnis zur Gemeinde angeschlossen hat (§ 120 Abs 1a). -/
 theorem frage_sbg_abfertigung_ab_2003 :
-    abfertigungDemGrunde ⟨2027, 5, 31⟩ ⟨2005, 4, 1⟩ .kuendigungDienstnehmer .ja = none := by decide
+    abfertigungDemGrunde ⟨2027, 5, 31⟩ ⟨2005, 4, 1⟩ .kuendigungDienstnehmer .ja false = none ∧
+    abfertigungDemGrunde ⟨2027, 5, 31⟩ ⟨2005, 4, 1⟩ .kuendigungDienstnehmer .ja true = some .ja := by decide
 
 open AustrianLawLean.StmkGVBG.Ende in
 /-- **Frage:** Eine steirische Gemeinde kündigt nach zwölf Jahren. Sind das vier Monatsentgelte Abfertigung, wenn kein
 Ausschlussgrund vorliegt?
-    **Antwort:** Ja, das Vierfache (§ 38 Abs 4 GVBG, ab zehn und unter fünfzehn
+    **Antwort:** Ja, bei wirksamer Kündigung das Vierfache (§ 38 Abs 4 GVBG, ab zehn und unter fünfzehn
     Jahren). -/
 theorem frage_stmk_abfertigung_zwoelf_jahre :
     abfertigungDemGrunde ⟨2027, 6, 30⟩ (.kuendigungDienstgeber false) .nein false = some .ja ∧

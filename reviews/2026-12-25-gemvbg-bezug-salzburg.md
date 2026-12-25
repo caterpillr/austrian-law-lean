@@ -126,7 +126,7 @@ Wiederholt: Rechtssätze Justiz zu ‚Gemeinde-Vertragsbedienstetengesetz AND Ur
 
 | Fund | Was geschah |
 |---|---|
-| 1.1 | Geprüft (§ 38 Abs 2 alt, LSB40016139; § 129 Abs 9; im Review als § 130 Abs 9 bezeichnet, der Text steht in LSB40017982 = § 129). `werktage` nimmt jetzt den Eintritt (`Eintritt`) mit dem Dienstalter; `sbg_dienstalter_grenze`. |
+| 1.1 | Geprüft (§ 38 Abs 2 alt, LSB40016139; § 130 Abs 9, LSB40031494; das Review hatte den Absatz richtig bezeichnet). `werktage` nimmt jetzt den Eintritt (`Eintritt`) mit dem Dienstalter; `sbg_dienstalter_grenze`. |
 | 1.2 | `verfallen`: Verfallstag vor dem 16. 7. 2026 ohne Hinwirken ist `offen`; Satz und Befund eingeschränkt. |
 | 1.3 | `anteilArbeitstage` rundet nur einmal; `sbg_anteil_einmal_runden`. |
 | 1.4 | `entschaedigung` nimmt die Beendigung; Amtsverlust ist `offen` (Wortlaut: erloschen; Unionsrecht), `urlaubVerloren` wahr. |
