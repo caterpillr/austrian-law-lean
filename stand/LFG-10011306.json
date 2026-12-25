@@ -307,6 +307,19 @@
         "AustrianLawLean/LFG/Haftung.lean"
       ],
       "notiz": "Luftfahrtgerät: Z 2 nimmt unbemannte Luftfahrzeuge aus (beide Fassungen: NOR40236142 mit Verweis auf § 24f und § 24g, NOR40280126 ohne); Drohne ist Luftfahrzeug, Staffel des § 151 Abs 1"
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40151576",
+      "hash": "sha256:66ee1388f289c6ded2c6c7e3877d84e26ed797031012df0bde90796198d51f23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZLPV/Mindestalter.lean"
+      ]
     }
   ],
   "judikatur": [

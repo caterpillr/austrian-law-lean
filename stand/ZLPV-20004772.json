@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20004772",
+  "indizes": [
+    "92 Luft- und Weltraumfahrt"
+  ],
+  "normen": [
+    {
+      "kurz": "ZLPV",
+      "gesetzesnummer": "20004772",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40180637",
+      "hash": "sha256:5b508b69f0a64982bf7cfe59987963879b69c9b1a3812a0c6b1fa0a8ca0d66fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZLPV/Mindestalter.lean"
+      ]
+    },
+    {
+      "kurz": "ZLPV",
+      "gesetzesnummer": "20004772",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40226337",
+      "hash": "sha256:6692c27c18a20fba9b98b0482bafebb2c05eb061f1bb1a594e49c76f29129c5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZLPV/Mindestalter.lean"
+      ]
+    },
+    {
+      "kurz": "ZLPV",
+      "gesetzesnummer": "20004772",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40104535",
+      "hash": "sha256:f9083a9735a2fc6d727158d29fb82daa148d0c0bd436c42f5a46cf4ed2611cfa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZLPV/Mindestalter.lean"
+      ]
+    }
+  ]
+}
