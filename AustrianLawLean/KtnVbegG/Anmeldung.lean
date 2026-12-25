@@ -178,6 +178,10 @@ theorem loeschung_grenze :
     loeschung ⟨2027, 1, 4⟩ false none false false ⟨2027, 1, 3⟩ = none := by
   decide +kernel
 
+/-- Anmeldung, Antrag und heute am selben Tag sind möglich; eine Anmeldung am 1. Juli 2025 fällt schon unter das Gesetz. -/
+example : loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 1, 4⟩) false false ⟨2027, 1, 4⟩ = some .nein ∧
+    loeschung ⟨2025, 7, 1⟩ false none false false ⟨2025, 7, 1⟩ = some .nein := by decide +kernel
+
 /-- Die Rücknahme der Anmeldung endet mit dem Antrag, die des Antrags mit der Entscheidung. -/
 example : anmeldungRuecknehmbar false = true ∧ anmeldungRuecknehmbar true = false ∧ antragRuecknehmbar true false = true ∧
     antragRuecknehmbar true true = false ∧ antragRuecknehmbar false false = false := by

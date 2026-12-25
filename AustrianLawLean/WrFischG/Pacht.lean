@@ -162,6 +162,11 @@ example : verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true nein 
     verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 119 true true false offen = some nein ∧
     verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 false true true ja = some nein := by decide
 
+/-- Die Fassung des § 13 beginnt am 29. Juni 2019. -/
+example : verlaengerungOhneGenehmigung ⟨2019, 6, 28⟩ 120 true true true nein = none ∧
+    verlaengerungOhneGenehmigung ⟨2019, 6, 29⟩ 120 true true true nein = some ja ∧
+    pachtbedingungenErfuellt ⟨2019, 6, 29⟩ true 120 nein = some ja := by decide
+
 /-- § 13 Abs 5: Ist ein Fischzuchtverein bevorzugt? Angebot und Jahresertragswert in Cent; 40 vH sind erfüllt, wenn
 `100 · angebot ≥ 40 · ertragswert`.
 
@@ -341,6 +346,10 @@ example : nachfolge kalender2026 musterTod ⟨2026, 10, 1⟩ = some .eingetreten
     nachfolge kalender2026 musterTod ⟨2026, 2, 9⟩ = none ∧
     nachfolge kalender2026 { musterTod with einantwortung := some ⟨2026, 2, 9⟩, erbenErklaert := none } ⟨2026, 3, 1⟩ = none := by
   decide +kernel
+
+/-- Eine Einantwortung am Todestag ist eine mögliche Angabe. -/
+example : nachfolge kalender2026 { musterTod with einantwortung := some ⟨2026, 2, 10⟩, erbenErklaert := none } ⟨2026, 3, 1⟩ =
+    some .vorlaeufig := by decide +kernel
 
 /-- § 20 Abs 4: Mit dem Untergang der juristischen Person erlischt die Pacht.
 

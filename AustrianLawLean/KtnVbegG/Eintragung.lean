@@ -152,4 +152,8 @@ theorem kundmachung_grenze_ktn :
     kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 9, 5⟩ ⟨2027, 10, 16⟩ = .nein ∧ kundmachungRechtzeitig ⟨2025, 6, 30⟩ ⟨2027, 9, 3⟩ ⟨2027, 10, 15⟩ = .offen := by
   decide +kernel
 
+/-- Einleitungsantrag und Beginn am 1. Juli 2025 fallen schon unter das Gesetz. -/
+example : kundmachungRechtzeitig ⟨2025, 7, 1⟩ ⟨2025, 7, 1⟩ ⟨2027, 10, 15⟩ = .ja ∧
+    kundmachungRechtzeitig ⟨2025, 7, 1⟩ ⟨2025, 5, 1⟩ ⟨2025, 7, 1⟩ = .ja := by decide +kernel
+
 end AustrianLawLean.KtnVbegG.Eintragung

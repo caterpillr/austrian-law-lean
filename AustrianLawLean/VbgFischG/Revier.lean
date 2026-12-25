@@ -253,6 +253,10 @@ example : vertragWirksam kalender2026 ⟨2027, 2, 1⟩ ⟨2026, 11, 2⟩ ⟨2026
     vertragWirksam kalender2026 ⟨2026, 12, 20⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ (some ⟨2026, 12, 21⟩) none false = none ∧
     vertragWirksam kalender2026 ⟨2020, 6, 1⟩ ⟨2020, 3, 2⟩ ⟨2020, 6, 1⟩ (some ⟨2020, 4, 20⟩) none false = none := by decide +kernel
 
+/-- Stichtag, Vorlage und Beanstandung dürfen auf denselben Tag fallen; die Vorlage am 1. Jänner 2001 wird noch beantwortet. -/
+example : vertragWirksam kalender2026 ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ (some ⟨2026, 11, 2⟩) none false = some offen ∧
+    vertragWirksam argKalender ⟨2001, 5, 2⟩ ⟨2001, 1, 1⟩ ⟨2001, 6, 1⟩ none none false = some ja := by decide +kernel
+
 /-! ## Fischereiverwalter (§ 9) -/
 
 /-- Wie das Revier bewirtschaftet wird. -/

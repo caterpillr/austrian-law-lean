@@ -130,6 +130,9 @@ example : gastkartenVerzeichnisBis 2026 = some ⟨2027, 1, 31⟩ ∧ gastkartenV
     sperreImRahmen ⟨2026, 1, 1⟩ false 1 = some false ∧ sperreImRahmen ⟨2026, 1, 1⟩ true 0 = some false ∧
     sperreImRahmen ⟨2026, 1, 1⟩ true 1 = some true := by decide
 
+/-- Die Fassung beginnt am 14. Dezember 2021. -/
+example : sperreImRahmen ⟨2021, 12, 13⟩ true 1 = none ∧ sperreImRahmen ⟨2021, 12, 14⟩ true 1 = some true := by decide
+
 /-! ## Fangstatistik (§ 56) -/
 
 /-- § 56 Abs 1 und 2: die beiden Übermittlungen. -/
@@ -257,6 +260,9 @@ example : bescheinigungAktuell ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧ besc
     bescheinigungAktuell ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ bescheinigungAktuell ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false ∧
     wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some offen ∧ wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = some nein ∧
     wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some ja := by
+  decide
+
+example : bescheinigungAktuell ⟨2021, 12, 1⟩ ⟨2021, 12, 13⟩ = none ∧ bescheinigungAktuell ⟨2021, 12, 1⟩ ⟨2021, 12, 14⟩ = some true := by
   decide
 
 /-! ## Strafen (§ 64) -/

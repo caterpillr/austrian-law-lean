@@ -493,4 +493,7 @@ theorem einspruch_grenzen_sbg :
     einspruchsberechtigt .volksbegehren .sonstige = false := by
   decide +kernel
 
+/-- Beginnt die Frist am 1. September 2008, gibt es eine Antwort. -/
+example : einspruchRechtzeitig .gesetzesbeschluss ⟨2008, 9, 1⟩ ⟨2008, 9, 1⟩ ⟨2008, 9, 1⟩ = some .ja := by decide +kernel
+
 end AustrianLawLean.SbgVAVbG.Volksabstimmung
