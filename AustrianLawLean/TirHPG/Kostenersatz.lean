@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.FristendeWerktag
+import AustrianLawLean.TirHPG.Hilfeleistung
 
 /-!
 # Tiroler Heim- und Pflegeleistungsgesetz (THPG): Rückerstattung, Kostentragung, Kostenersatz, Anzeigepflicht (§§ 31 bis 36, 40)
@@ -44,6 +45,8 @@ Stand 25. Dezember 2026): keine Treffer zu den §§ 31 bis 36 und 40.
 
 ## Befunde
 
+* **Mobile Pflege, Kurzzeit- und Tagespflege ohne Kostenersatz (§ 26 Abs 2):** §§ 33 bis 36 gelten nicht; § 31 (Rückerstattung)
+  galt dort bis 31. August 2024 nicht.
 * **Kinder, Enkel und Großeltern zahlen nicht (`kinder_zahlen_nicht`);** vom Übergang ihrer Unterhaltsansprüche sind sie seit
   dem 1. September 2024 ebenfalls ausgenommen (`uebergang_nach_stichtag`).
 * **Verjährung am Jahresende (`verjaehrung_jahresende`):** Ein Anspruch aus Leistungen 2026 ist am 31. Dezember 2029 noch nicht
@@ -68,6 +71,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen neinWirdOffen)
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.TirHPG.Hilfeleistung (Form)
 
 /-! ## Geltungsbeginn -/
 
@@ -87,12 +91,16 @@ theorem rueckerstattung_jeder_weg :
       erstattungsGrund .nein .nein .ja = .ja ∧ erstattungsGrund .nein .nein .nein = .nein ∧
       erstattungsGrund .nein .offen .nein = .offen := by decide
 
-/-- § 31 Abs 1 am `stichtag` (Tag der Leistung): `none` vor 2022. -/
-def rueckerstattungspflichtig (stichtag : Datum) (unwahr verschwiegen anzeigeVerletzt : Wertung) : Option Wertung :=
-  if Datum.lt stichtag giltAb then none else some (erstattungsGrund unwahr verschwiegen anzeigeVerletzt)
+/-- § 31 Abs 1 mit § 26 Abs 2 am `stichtag` (Tag der Leistung): Für die §§ 23 bis 25 galt § 31 bis 31. August 2024 nicht
+    (‚Die §§ 27 bis 31 … gelten nicht‘), seither gilt er. `none` vor 2022. -/
+def rueckerstattungspflichtig (stichtag : Datum) (form : Form) (unwahr verschwiegen anzeigeVerletzt : Wertung) : Option Wertung :=
+  if Datum.lt stichtag giltAb then none
+  else if decide (form = .ambulant) && Datum.lt stichtag TirHPG.Hilfeleistung.fassung2024 then some .nein
+  else some (erstattungsGrund unwahr verschwiegen anzeigeVerletzt)
 
-example : rueckerstattungspflichtig ⟨2021, 12, 31⟩ .ja .nein .nein = none ∧
-    rueckerstattungspflichtig ⟨2026, 1, 1⟩ .ja .nein .nein = some .ja := by decide +kernel
+example : rueckerstattungspflichtig ⟨2021, 12, 31⟩ .stationaerePflege .ja .nein .nein = none ∧
+    rueckerstattungspflichtig ⟨2024, 8, 31⟩ .ambulant .ja .nein .nein = some .nein ∧
+    rueckerstattungspflichtig ⟨2024, 9, 1⟩ .ambulant .ja .nein .nein = some .ja := by decide +kernel
 
 /-- § 31 Abs 2 Satz 3: Die gänzliche Nachsicht ist nur in besonders begründeten Fällen erlaubt, wenn durch die Rückerstattung der
     Erfolg der Hilfeleistung gefährdet wäre. „kann“: Befugnis, keine Pflicht. -/
@@ -122,17 +130,19 @@ example : gemeindebeitrag 1000000 = 35000000 ∧ ersatzAnteile 1000 = (35000, 65
 /-- § 33 Abs 1 und 2: Der Hilfebezieher hat die Kosten zu ersetzen, wenn nachträglich bekannt wird, dass er während der Gewährung ein
     Einkommen hatte; die Ersatzpflicht darf den Erfolg der Hilfeleistung nicht gefährden (`erfolgGefaehrdet`, dann offen: Abs 2
     nennt die Grenze, nicht die Rechtsfolge). -/
-def ersatzpflichtBezieher (einkommenNachtraeglichBekannt : Bool) (erfolgGefaehrdet : Wertung) : Wertung :=
-  if einkommenNachtraeglichBekannt then
+def ersatzpflichtBezieher (form : Form) (einkommenNachtraeglichBekannt : Bool) (erfolgGefaehrdet : Wertung) : Wertung :=
+  if decide (form ≠ .ambulant) && einkommenNachtraeglichBekannt then
     match erfolgGefaehrdet with
     | .nein => .ja
     | _ => .offen
   else .nein
 
 /-- **Nur bei nachträglich bekanntem Einkommen:** Sonst nie nach Abs 1; gefährdet der Ersatz den Erfolg, ist die Höhe offen. -/
-theorem ersatz_nur_bei_einkommen (g : Wertung) : ersatzpflichtBezieher false g = .nein := rfl
+theorem ersatz_nur_bei_einkommen (f : Form) (g : Wertung) : ersatzpflichtBezieher f false g = .nein := by
+  simp [ersatzpflichtBezieher]
 
-example : ersatzpflichtBezieher true .nein = .ja ∧ ersatzpflichtBezieher true .ja = .offen ∧ ersatzpflichtBezieher true .offen = .offen := by
+example : ersatzpflichtBezieher .stationaerePflege true .nein = .ja ∧ ersatzpflichtBezieher .stationaerePflege true .ja = .offen ∧
+    ersatzpflichtBezieher .stationaereBetreuung true .offen = .offen ∧ ersatzpflichtBezieher .ambulant true .nein = .nein := by
   decide
 
 /-- Wer für den Bezieher ein Dritter ist (§ 34). -/
@@ -153,18 +163,19 @@ def Dritter.ausgenommen : Dritter → Bool
 
 /-- § 34 Abs 1 und 3: Ein Dritter hat Kosten zu ersetzen, wenn der Bezieher im Bezugszeitraum Ansprüche auf bedarfsdeckende oder
     bedarfsmindernde Leistungen gegen ihn hatte (`anspruch`) und er nicht ausgenommen ist. `none` vor 2022. -/
-def ersatzpflichtDritter (wer : Dritter) (anspruch : Wertung) (tag : Datum) : Option Wertung :=
-  if Datum.lt tag ⟨2022, 1, 1⟩ then none
-  else some (if wer.ausgenommen then .nein else anspruch)
+def ersatzpflichtDritter (form : Form) (wer : Dritter) (anspruch : Wertung) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag giltAb then none
+  else some (if decide (form = .ambulant) || wer.ausgenommen then .nein else anspruch)
 
 /-- **Kinder, Enkel und Großeltern zahlen nie,** auch wenn der Bezieher einen Anspruch gegen sie hatte; andere Unterhaltspflichtige
     schon. -/
 theorem kinder_zahlen_nicht :
-    ersatzpflichtDritter .kind .ja ⟨2026, 5, 1⟩ = some .nein ∧ ersatzpflichtDritter .enkelkind .ja ⟨2026, 5, 1⟩ = some .nein ∧
-      ersatzpflichtDritter .grosselternteil .ja ⟨2026, 5, 1⟩ = some .nein ∧
-      ersatzpflichtDritter .unterhaltspflichtiger .ja ⟨2026, 5, 1⟩ = some .ja ∧
-      ersatzpflichtDritter .sonstiger .offen ⟨2026, 5, 1⟩ = some .offen ∧
-      ersatzpflichtDritter .kind .ja ⟨2021, 12, 31⟩ = none := by decide +kernel
+    ersatzpflichtDritter .stationaerePflege .kind .ja ⟨2026, 5, 1⟩ = some .nein ∧ ersatzpflichtDritter .stationaerePflege .enkelkind .ja ⟨2026, 5, 1⟩ = some .nein ∧
+      ersatzpflichtDritter .stationaerePflege .grosselternteil .ja ⟨2026, 5, 1⟩ = some .nein ∧
+      ersatzpflichtDritter .stationaerePflege .unterhaltspflichtiger .ja ⟨2026, 5, 1⟩ = some .ja ∧
+      ersatzpflichtDritter .stationaerePflege .sonstiger .offen ⟨2026, 5, 1⟩ = some .offen ∧
+      ersatzpflichtDritter .stationaerePflege .kind .ja ⟨2021, 12, 31⟩ = none ∧
+      ersatzpflichtDritter .ambulant .unterhaltspflichtiger .ja ⟨2026, 5, 1⟩ = some .nein := by decide +kernel
 
 /-! ## Übergang von Ansprüchen (§ 35) -/
 
@@ -175,16 +186,17 @@ def ausnahmeUebergangAb : Datum := ⟨2024, 9, 1⟩
     `anzeigeTag`: Tag des Einlangens beim Dritten; er entscheidet, welche Fassung gilt (Lesart). `unterhalt`: Der Anspruch ist
     ein gesetzlicher Unterhaltsanspruch. Seit 1. September 2024 kein Übergang eines gesetzlichen Unterhaltsanspruchs gegen
     Kinder, Enkelkinder oder Großeltern; davor hatte der Text diese Ausnahme nicht. Vor 2022 `none`. -/
-def geht_ueber (angezeigt : Bool) (wer : Dritter) (unterhalt : Bool) (anzeigeTag : Datum) : Option Bool :=
-  if Datum.lt anzeigeTag ⟨2022, 1, 1⟩ then none
-  else some (angezeigt && !(Datum.le ausnahmeUebergangAb anzeigeTag && unterhalt && wer.ausgenommen))
+def geht_ueber (form : Form) (angezeigt : Bool) (wer : Dritter) (unterhalt : Bool) (anzeigeTag : Datum) : Option Bool :=
+  if Datum.lt anzeigeTag giltAb then none
+  else some (decide (form ≠ .ambulant) && angezeigt && !(Datum.le ausnahmeUebergangAb anzeigeTag && unterhalt && wer.ausgenommen))
 
 /-- **Am Tag der Änderung:** Der Unterhaltsanspruch gegen ein Kind geht am 31. August 2024 noch über, am 1. September 2024 nicht mehr;
     ein anderer Anspruch gegen dasselbe Kind geht weiterhin über. -/
 theorem uebergang_nach_stichtag :
-    geht_ueber true .kind true ⟨2024, 8, 31⟩ = some true ∧ geht_ueber true .kind true ⟨2024, 9, 1⟩ = some false ∧
-      geht_ueber true .kind false ⟨2024, 9, 1⟩ = some true ∧ geht_ueber true .unterhaltspflichtiger true ⟨2024, 9, 1⟩ = some true ∧
-      geht_ueber false .sonstiger false ⟨2024, 9, 1⟩ = some false := by decide +kernel
+    geht_ueber .stationaerePflege true .kind true ⟨2024, 8, 31⟩ = some true ∧ geht_ueber .stationaerePflege true .kind true ⟨2024, 9, 1⟩ = some false ∧
+      geht_ueber .stationaerePflege true .kind false ⟨2024, 9, 1⟩ = some true ∧ geht_ueber .stationaerePflege true .unterhaltspflichtiger true ⟨2024, 9, 1⟩ = some true ∧
+      geht_ueber .stationaerePflege false .sonstiger false ⟨2024, 9, 1⟩ = some false ∧
+      geht_ueber .ambulant true .sonstiger false ⟨2024, 9, 1⟩ = some false := by decide +kernel
 
 /-! ## Verjährung (§ 36) -/
 
