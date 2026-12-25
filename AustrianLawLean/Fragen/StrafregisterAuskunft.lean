@@ -17,8 +17,9 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.StRegG.Aufnahme in
 /-- **Frage:** Ich habe keine österreichische Staatsbürgerschaft, lebe nicht in Österreich und wurde im Ausland verurteilt
     (nicht wegen einer Tat aus den drei Abkommen des § 2 Abs 1 Z 3). Kommt das ins österreichische Strafregister?
-    **Antwort:** Nein. Ausländische Urteile werden nur bei Österreicherinnen und Österreichern, bei Personen mit Wohnsitz oder
-    gewöhnlichem Aufenthalt in Österreich oder bei Abkommenstaten aufgenommen (§ 2 Abs 1 Z 2 und 3). -/
+    **Antwort:** Nein, die Verurteilung nicht. Ausländische Urteile werden nur bei Österreicherinnen und Österreichern, bei Personen mit Wohnsitz oder
+    gewöhnlichem Aufenthalt in Österreich oder bei Abkommenstaten aufgenommen (§ 2 Abs 1 Z 2 und 3). Ein Tätigkeitsverbot eines Gerichts der EU oder des
+    Vereinigten Königreichs wird davon unabhängig aufgenommen (Z 8). -/
 theorem frage_auslandsurteil_ohne_bezug :
     aufnahme ⟨2026, 12, 25⟩
       { rechtskraeftig := true,
@@ -49,8 +50,8 @@ open AustrianLawLean.StRegG.Auskunft in
 theorem frage_taetigkeitsverbot_in_bescheinigung : inhalt .kinderJugend 0 0 0 1 = .nichtLeer 0 1 := by decide
 
 open AustrianLawLean.StRegG.Auskunft in
-/-- **Frage:** Kann ich die Kinder- und Jugendfürsorge-Bescheinigung ohne Schreiben des Vereins beantragen? **Antwort:**
-    Nein. Dem Antrag ist die an Sie ergangene schriftliche Aufforderung zur Vorlage anzuschließen (§ 10 Abs 1b). Was mit
+/-- **Frage:** Muss ich dem Antrag auf die Kinder- und Jugendfürsorge-Bescheinigung ein Schreiben des Vereins beilegen?
+    **Antwort:** Ja. Dem Antrag ist die an Sie ergangene schriftliche Aufforderung zur Vorlage anzuschließen (§ 10 Abs 1b). Was mit
     einem Antrag ohne sie geschieht, sagt der Text nicht. -/
 theorem frage_aufforderung_noetig : aufforderungNoetig ⟨2026, 12, 25⟩ .kinderJugend = some true := by decide
 
@@ -79,13 +80,14 @@ open AustrianLawLean.StRegG.Loeschung in
 theorem frage_bereinigung_1987 :
     alsNachgesehen
       { inlaendischesOrdentlichesGericht := true,
-        zumStichzeitpunktUnvollstreckt := true,
+        vollzug := .nichtVollstreckt,
         rechtskraftAm := ⟨1987, 5, 4⟩,
         freiheit := ⟨8, 0⟩,
-        ersatzfreiheit := ⟨0, 0⟩ } = true := by decide
+        ersatzfreiheit := ⟨0, 0⟩ } = .ganzeStrafe := by decide
 
 open AustrianLawLean.StRegG.Auskunft in
-/-- **Frage:** Ich beantrage die Bescheinigung in Innsbruck mit E-ID online. Stellt sie der Bürgermeister oder die örtliche
+/-- **Frage:** Ich beantrage die Bescheinigung in Innsbruck online mit E-ID über die dafür eingerichtete Infrastruktur des
+    Strafregisters. Stellt sie der Bürgermeister oder die örtliche
     Polizeidirektion aus? **Antwort:** Nein. Zuständig ist dann die Landespolizeidirektion Wien (§ 10 Abs 2a). -/
 theorem frage_eid_zustaendigkeit : zustaendig ⟨2026, 12, 25⟩ .lpdGebiet true = some .lpdWien := by decide
 
