@@ -14,7 +14,7 @@ namespace AustrianLawLean.Fragen.Vertragsbedienstete
 /-! ## Niederösterreich: Kündigung und Frist -/
 
 open AustrianLawLean.NOeLVBG.Kuendigung in
-/-- **Frage:** Bin ich in Niederösterreich seit 14 Monaten in Vollzeit beim Land angestellt. Darf mich das Land schriftlich
+/-- **Frage:** Ich bin in Niederösterreich seit 14 Monaten in Vollzeit beim Land angestellt. Darf mich das Land schriftlich
 kündigen, ohne den Grund anzugeben?
 **Antwort:** Nein, die Kündigung ist nach § 60 Abs 4 mit § 61 Abs 1 rechtsunwirksam, weil die Angabe des Grundes fehlt; sie wirkt aber, wenn sie nicht binnen eines Monats bei Gericht angefochten wird (§ 61 Abs 3). -/
 theorem frage_noe_grundangabe :
@@ -62,21 +62,21 @@ open AustrianLawLean.OoeLVBG.Kuendigung in
 und keine Fortsetzung rechtzeitig vereinbart wurde?
 **Antwort:** Ja, es endet mit diesem Lebensmonat (§ 51 Abs 5 Satz 1), sofern keine Fortsetzung vereinbart ist. -/
 theorem frage_ooe_lebensmonat :
-    endetOhneFortsetzung ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ = true := by
+    endetOhneFortsetzung ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ = some true := by
   decide
 
 /-! ## Salzburg: Schutzfrist, Form, Frist für Ärzte (Geltung bis 30. 6. 2027) -/
 
 open AustrianLawLean.SbgLVBG.Kuendigung in
-/-- **Frage:** Bin ich in Salzburg seit sechs Jahren in einem Betrieb beim Land beschäftigt. Greift der Kündigungsschutz nach § 66 Abs 1
+/-- **Frage:** Ich bin in Salzburg seit sechs Jahren in einem Betrieb beim Land beschäftigt. Greift der Kündigungsschutz nach § 66 Abs 1
 schon, sodass das Land nur schriftlich und mit Grund kündigen darf?
-**Antwort:** Nein, die Schutzfrist für in Betrieben Beschäftigte sind sieben Jahre (§ 66 Abs 1 Z 1), sofern keine Ausbildung nach Abs 2 Z 4a läuft (dann zwei Jahre). -/
+**Antwort:** Nein, die Schutzfrist für in Betrieben Beschäftigte beträgt sieben Jahre (§ 66 Abs 1 Z 1), sofern keine Ausbildung nach Abs 2 Z 4a läuft (dann zwei Jahre). -/
 theorem frage_sbg_schutzfrist :
     kuendigungsErgebnis { dauerMonate := 72, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .nein } = .nichtGeregelt := by
   decide
 
 open AustrianLawLean.SbgLVBG.Kuendigung in
-/-- **Frage:** Wurde mir in Salzburg nach 7 Jahren und 6 Monaten in einem Betrieb mündlich gekündigt. Ist die Kündigung
+/-- **Frage:** Mir wurde in Salzburg nach 7 Jahren und 6 Monaten in einem Betrieb mündlich gekündigt. Ist die Kündigung
 rechtsunwirksam?
 **Antwort:** Ja (§ 64 Abs 3 mit § 66 Abs 1). Ist auf das Dienstverhältnis das Landes-Personalvertretungsgesetz anzuwenden, kann die
 Kündigung nur innerhalb von sechs Monaten ab Zugang vor Gericht angefochten werden (§ 66 Abs 4, Frist nicht gerechnet). -/

@@ -44,7 +44,7 @@ Kündigungsschutz für Eltern, verweist auf das MSchG), § 55 Abs 1 (Entlassung 
 Die Fassungen (RIS-Angaben „ab“ in der Liste der Bestimmungen, Abruf 24. 12. 2026): § 4 seit 1. 8. 2022, § 51 und § 53 seit 1. 8. 2021,
 § 54 und § 55 seit 1. 1. 2015, § 59 seit 1. 10. 2024. Verglichen wurde § 53 Abs 1 bis 3 mit der Fassung vom 1. 1. 2021: gleich. Abs 4
 ist später hinzugekommen (Anmerkung LGBl. Nr. 76/2021) und hier nicht modelliert. § 51, § 54 und § 55 sind nicht mit früheren Fassungen
-verglichen; für Fälle davor sagt das Modell nichts (`kuendigungsErgebnisAm` liefert `none`).
+verglichen; für Fälle davor sagt das Modell nichts (`kuendigungsErgebnisAm` und `endetOhneFortsetzung` liefern `none`).
 
 ## Lesarten
 
@@ -57,6 +57,9 @@ verglichen; für Fälle davor sagt das Modell nichts (`kuendigungsErgebnisAm` li
   rechtsunwirksam, aber bis zur gerichtlichen Feststellung wirksam. Das Modell nennt das Ergebnis `wirksamBisFeststellung`, nicht `unwirksam`.
   Ob eine Kündigung ohne Grund in diesem Sinn „entgegen § 53“ ausgesprochen ist, folgt aus § 53 Abs 1 und 2 (Lesart).
 * **Grund.** Die Ziffern 1 bis 8 sind Beispiele („insbesondere“); ob ein sonst nicht genannter Umstand ein Grund ist, ist eine Wertung.
+* **Zählweise.** Die Dauer ist eine Zahl voller Monate, wie im NÖ Modell (Lesart). Ein Monat ist mit Ablauf des
+  Vortags des Monatstages vollendet (wie in `VBG.Beendigung`): Beginn am 15. Jänner, sechs Monate also ab dem 15. Juli; am
+  14. Juli gilt noch die kürzere Frist. Gegenlesart: Der letzte Tag zählt schon mit.
 * **Stichtag.** `kuendigungsErgebnisAm` nimmt den Tag des Ausspruchs als maßgeblich (Lesart).
 
 ## Rechtsprechung
@@ -118,27 +121,28 @@ def kuendigungsfrist (monate : Nat) : Frist :=
   else if monate < 180 then .monate 4
   else .monate 5
 
-/-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart nach dem Muster des § 902 Abs 2 ABGB, siehe Kopf): Gibt es im
+/-- Volle Kalendermonate vom `beginn` an, die am Tag `ende` schon abgelaufen sind (Lesart, siehe Kopf): Gibt es im
 Zielmonat den Tag mit der Zahl des `beginn`, endet der Monat am Tag davor (15. Jänner bis 14. Juli); fehlt dieser Tag, endet er
-mit dem letzten Tag des Monats (31. Jänner 2020 bis 29. Februar 2020). Die Suche reicht bis 400 Monate. -/
+mit dem letzten Tag des Monats (31. Jänner 2020 bis 29. Februar 2020). Voll ist er erst mit dem Ablauf dieses Tages, er zählt also
+ab dem Tag danach. Die Suche reicht bis 400 Monate. -/
 def vollendeteMonate (beginn ende : AustrianLawLean.Grundlagen.Datum) : Nat :=
   ((List.range 400).filter (fun n =>
     let t := AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1)
-    AustrianLawLean.Grundlagen.Datum.le (if t.tag = beginn.tag then AustrianLawLean.Grundlagen.Datum.vortag t else t) ende)).length
+    AustrianLawLean.Grundlagen.Datum.lt (if t.tag = beginn.tag then AustrianLawLean.Grundlagen.Datum.vortag t else t) ende)).length
 
-/-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 54 Abs 1). -/
+/-- Kündigungsfrist zum Tag des Ausspruchs: die Monate, die an diesem Tag schon abgelaufen sind, dann die Staffel (§ 54 Abs 1). -/
 def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist :=
   kuendigungsfrist (vollendeteMonate beginn ende)
 
-/-- Grenzen der Monatszählung mit Datum: der Monat vom 15. Jänner endet am 14. Juli; am 13. Juli sind es fünf, am 14. Juli sechs volle Monate. -/
+/-- Grenzen der Monatszählung mit Datum: der Monat vom 15. Jänner endet mit Ablauf des 14. Juli; am 14. Juli sind es fünf, am 15. Juli sechs volle Monate. -/
 theorem monate_grenze_datum :
-    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 13⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 6 := by
+    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 15⟩ = 6 := by
   decide
 
-/-- Monatsende (Lesart, siehe `vollendeteMonate`): fehlt der Tag im Zielmonat, ist der Monat erst mit dem Monatsletzten voll. -/
+/-- Monatsende (Lesart, siehe `vollendeteMonate`): fehlt der Tag im Zielmonat, ist der Monat erst mit Ablauf des Monatsletzten voll. -/
 theorem monatsende_datum :
-    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 1 ∧
-    vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 27⟩ = 5 ∧ vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 28⟩ = 6 := by
+    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 3, 1⟩ = 1 ∧
+    vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 28⟩ = 5 ∧ vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 3, 1⟩ = 6 := by
   decide
 
 /-- Rangzahl zur Ordnung der Fristen: jede Wochenfrist liegt unter jeder Monatsfrist (ausgewiesen). -/
@@ -196,9 +200,11 @@ def probeAufloesung (aufProbe : Bool) : Option Ergebnis :=
 
 /-- § 51 Abs 5: Das Dienstverhältnis endet mit Vollendung des 780. Lebensmonats, das heißt mit dem Tag, an dem die Person
 780 Monate nach ihrer Geburt erreicht (Monatsende nach `Datum.plusMonate`, Lesart), außer eine Fortsetzung wurde rechtzeitig
-vereinbart. Bei Geburt am 29. Februar nimmt `plusMonate` im Nicht-Schaltjahr den 28. Februar (Lesart, Klemmregel). -/
-def endetOhneFortsetzung (geburt stichtag : AustrianLawLean.Grundlagen.Datum) : Bool :=
-  AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusMonate geburt 780) stichtag
+vereinbart. Bei Geburt am 29. Februar nimmt `plusMonate` im Nicht-Schaltjahr den 28. Februar (Lesart, Klemmregel).
+`none`, wenn der 780. Lebensmonat vor dem 1. August 2021 vollendet war: Die Fassung davor ist nicht verglichen. -/
+def endetOhneFortsetzung (geburt stichtag : AustrianLawLean.Grundlagen.Datum) : Option Bool :=
+  let ende := AustrianLawLean.Grundlagen.Datum.plusMonate geburt 780
+  if AustrianLawLean.Grundlagen.Datum.lt ende ⟨2021, 8, 1⟩ then none else some (AustrianLawLean.Grundlagen.Datum.le ende stichtag)
 
 
 /-- Austritt (§ 55 Abs 5): Dienstunfähigkeit ist ein ausdrücklich genannter Fall; ohne ihn bleibt es `offen`. -/
@@ -258,9 +264,11 @@ theorem probe_jederzeit : probeAufloesung true = some .wirksam ∧ probeAufloesu
   decide
 
 /-- Lebensmonate ohne Fortsetzung: am Tag vor dem 780. Monat nach der Geburt noch nicht, am Tag selbst schon (§ 51 Abs 5 Satz 1).
-Die Fortsetzung nach Satz 1 und die Verlängerungen bis zum 840. Lebensmonat sind nicht modelliert. Die Geburt am 31. März 1960 (Monatsende) gibt den 31. März 2025. -/
+Die Fortsetzung nach Satz 1 und die Verlängerungen bis zum 840. Lebensmonat sind nicht modelliert. Die Geburt am 31. März 1960 (Monatsende) gibt den 31. März 2025.
+Wer die 780 Monate schon am 31. Juli 2021 vollendet hatte, fällt nicht unter die geprüfte Fassung (`none`). -/
 theorem endet_780_lebensmonate :
-    endetOhneFortsetzung ⟨1960, 3, 31⟩ ⟨2025, 3, 30⟩ = false ∧ endetOhneFortsetzung ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ = true := by
+    endetOhneFortsetzung ⟨1960, 3, 31⟩ ⟨2025, 3, 30⟩ = some false ∧ endetOhneFortsetzung ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ = some true ∧
+    endetOhneFortsetzung ⟨1956, 7, 31⟩ ⟨2025, 3, 31⟩ = none ∧ endetOhneFortsetzung ⟨1956, 8, 1⟩ ⟨2025, 3, 31⟩ = some true := by
   decide
 
 

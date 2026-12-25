@@ -55,7 +55,9 @@ keinen Vergleich. Für Kündigungen vor dem 16. 6. 2025 sagt das Modell nichts (
 ## Lesarten
 
 * **Zählweise.** Die Dauer des Dienstverhältnisses ist eine Zahl **voller Monate** (Eingabe). Das Modell rechnet nicht mit Tagen
-  und Jahren (nur `vollendeteMonate` leitet die Monate aus zwei Daten ab); die Grenzen „6 Monate“, „1 Jahr“ und „2 Jahre“ liegen bei 6, 12 und 24 vollen Monaten (Lesart: „1 Jahr“ = 12 Monate).
+  und Jahren (nur `vollendeteMonate` leitet die Monate aus zwei Daten ab); die Grenzen „6 Monate“, „1 Jahr“ und „2 Jahre“ liegen bei 6, 12 und 24 vollen Monaten (Lesart: „1 Jahr“ = 12 Monate). Ein Monat ist mit Ablauf des
+  Vortags des Monatstages vollendet (wie in `VBG.Beendigung`): Beginn am 15. Jänner, sechs Monate also ab dem 15. Juli; am
+  14. Juli gilt noch die kürzere Frist. Gegenlesart: Der letzte Tag zählt schon mit.
 * **Anrechnung (§ 62 Abs 1 mit § 40 Abs 10).** Die Verweisung „sinngemäß“ übernimmt die Anrechnung vorheriger Dienstzeiten zur Kündigungsfrist.
   Das Modell nimmt **eine** frühere Dienstzeit an (Eingabe), addiert ihre vollen Monate zur eigenen Dauer und liest „nicht mehr als sechs
   Wochen“ als höchstens 42 Kalendertage. Ob eine Lücke von mehr als 42 Tagen oder eine Auflösung durch Austritt außerhalb der genannten
@@ -150,27 +152,28 @@ def kuendigungsfrist (monate : Nat) : Frist :=
   else if monate < 180 then .monate 4
   else .monate 5
 
-/-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart nach dem Muster des § 902 Abs 2 ABGB, siehe Kopf): Gibt es im
+/-- Volle Kalendermonate vom `beginn` an, die am Tag `ende` schon abgelaufen sind (Lesart, siehe Kopf): Gibt es im
 Zielmonat den Tag mit der Zahl des `beginn`, endet der Monat am Tag davor (15. Jänner bis 14. Juli); fehlt dieser Tag, endet er
-mit dem letzten Tag des Monats (31. Jänner 2020 bis 29. Februar 2020). Die Suche reicht bis 400 Monate. -/
+mit dem letzten Tag des Monats (31. Jänner 2020 bis 29. Februar 2020). Voll ist er erst mit dem Ablauf dieses Tages, er zählt also
+ab dem Tag danach. Die Suche reicht bis 400 Monate. -/
 def vollendeteMonate (beginn ende : AustrianLawLean.Grundlagen.Datum) : Nat :=
   ((List.range 400).filter (fun n =>
     let t := AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1)
-    AustrianLawLean.Grundlagen.Datum.le (if t.tag = beginn.tag then AustrianLawLean.Grundlagen.Datum.vortag t else t) ende)).length
+    AustrianLawLean.Grundlagen.Datum.lt (if t.tag = beginn.tag then AustrianLawLean.Grundlagen.Datum.vortag t else t) ende)).length
 
-/-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 62 Abs 1). -/
+/-- Kündigungsfrist zum Tag des Ausspruchs: die Monate, die an diesem Tag schon abgelaufen sind, dann die Staffel (§ 62 Abs 1). -/
 def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist :=
   kuendigungsfrist (vollendeteMonate beginn ende)
 
-/-- Grenzen der Monatszählung mit Datum: der Monat vom 15. Jänner endet am 14. Juli; am 13. Juli sind es fünf, am 14. Juli sechs volle Monate. -/
+/-- Grenzen der Monatszählung mit Datum: der Monat vom 15. Jänner endet mit Ablauf des 14. Juli; am 14. Juli sind es fünf, am 15. Juli sechs volle Monate. -/
 theorem monate_grenze_datum :
-    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 13⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 6 := by
+    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 15⟩ = 6 := by
   decide
 
-/-- Monatsende (Lesart, siehe `vollendeteMonate`): fehlt der Tag im Zielmonat, ist der Monat erst mit dem Monatsletzten voll. -/
+/-- Monatsende (Lesart, siehe `vollendeteMonate`): fehlt der Tag im Zielmonat, ist der Monat erst mit Ablauf des Monatsletzten voll. -/
 theorem monatsende_datum :
-    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 1 ∧
-    vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 27⟩ = 5 ∧ vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 28⟩ = 6 := by
+    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 3, 1⟩ = 1 ∧
+    vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 28⟩ = 5 ∧ vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 3, 1⟩ = 6 := by
   decide
 
 /-- Rangzahl zur Ordnung der Fristen: jede Wochenfrist liegt unter jeder Monatsfrist (ausgewiesen). -/
@@ -323,7 +326,7 @@ theorem schutzfrist_grenzen :
     schutzfristMonate false = 12 ∧ schutzfristMonate true = 24 := by
   decide
 
-/-- Vor der Schutzfrist schweigt § 61 Abs 1: `nichtGeregelt`, nie `wirksam` oder `unwirksam`. -/
+/-- Vor der Schutzfrist schweigt § 61 Abs 1: `nichtGeregelt`, nie `wirksam` oder `anfechtbar`. -/
 theorem nichtGeregelt_ist_nicht_wirksam (k : Kuendigung) (h : k.dauerMonate < schutzfristMonate k.teilzeitUnterHaelfte) :
     kuendigungsErgebnis k = .nichtGeregelt := by
   unfold kuendigungsErgebnis
@@ -404,9 +407,9 @@ theorem mangel_vor_offen :
     kuendigungsErgebnis { dauerMonate := 14, befristet := false, teilzeitUnterHaelfte := false, schriftlich := true, grundAngegeben := true, unkuendbar := true, grundVorliegend := .nein } = .anfechtbar := by
   decide
 
-/-- Die Kündigungsfrist aus zwei Daten: der sechste Monat ab 15. Jänner ist am 14. Juli voll. -/
+/-- Die Kündigungsfrist aus zwei Daten: der sechste Monat ab 15. Jänner ist mit Ablauf des 14. Juli voll. -/
 theorem frist_aus_daten :
-    kuendigungsfristZum ⟨2020, 1, 15⟩ ⟨2020, 7, 13⟩ = .wochen 1 ∧ kuendigungsfristZum ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = .wochen 2 := by
+    kuendigungsfristZum ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = .wochen 1 ∧ kuendigungsfristZum ⟨2020, 1, 15⟩ ⟨2020, 7, 15⟩ = .wochen 2 := by
   decide
 
 /-- Monotonie im Grund: eine entschiedene Wertung ändert ein schon entschiedenes Ergebnis nicht und macht kein entschiedenes offen. -/

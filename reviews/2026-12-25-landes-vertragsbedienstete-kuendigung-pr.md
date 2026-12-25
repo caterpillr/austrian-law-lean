@@ -102,3 +102,11 @@ Geltungsende 30. 6. 2027. Keine unerfüllbaren Hypothesen. Die beiden Austrittsf
 | 10 | Köpfe berichtigt (Zählweise, Stichtag als Lesart, Fristende unter „Nicht modelliert“, Verweise auf §§ 54 und 67). |
 | 11 | Geburt am 29. Februar als Lesart genannt. |
 | 12 | Definitionssätze als ausgewiesen gekennzeichnet und aus Modultabelle und Befunden genommen; je ein Satz `grund_monoton`. |
+
+## Nachtrag aus der Schlussprüfung (25. 12. 2026)
+
+| Fund | Was getan wurde |
+|---|---|
+| Klasse 1: `vollendeteMonate` zählte den letzten Tag eines Monats schon als vollen Monat. Bei Beginn am 15. Jänner und Kündigung am 14. Juli ergab das zwei Wochen Frist statt einer; der sechste Monat ist erst mit Ablauf dieses Tages vollendet (ebenso die Lesart in `VBG/Beendigung.lean`). | In allen drei Modulen zählt der Monat ab dem Tag danach; Grenzbeispiele am 14. und 15. Juli, 29. Februar und 1. März; Lesart mit Gegenlesart im Kopf. |
+| Klasse 2: `OoeLVBG.endetOhneFortsetzung` antwortete auch für Fälle vor dem 1. August 2021, obwohl die Fassung davor nicht verglichen ist. | `none`, wenn der 780. Lebensmonat vorher vollendet war; Grenzbeispiele 31. Juli und 1. August 2021. |
+| Klasse 4: drei Fragen waren keine ganzen Sätze. | Wortlaut berichtigt. |
