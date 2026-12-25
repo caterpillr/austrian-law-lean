@@ -25,23 +25,24 @@ Abgefragt am 25. Dezember 2026: `ris.py judikatur "MTDG 2024 §50"` bei Vwgh und
 
 ## Befunde
 
-* **Schweigen der Behörde erlaubt den Beginn erst nach der Entscheidungsfrist (`schweigen_nach_zwei_monaten`):** Ohne Entscheidung darf
-  nach Ablauf der Zweimonatsfrist begonnen werden. Zwischen dem rechnerischen Ende und dem nach § 33 Abs 2 AVG verschobenen Ende ist es offen.
+* **Ohne Entscheidung erst nach der Entscheidungsfrist sicher (`schweigen_nach_zwei_monaten`):** Ohne Entscheidung darf nach Ablauf
+  der Zweimonatsfrist begonnen werden. Zwischen dem Ende der Monatsfrist und dem der Zweimonatsfrist ist es offen.
 * **Vor Ablauf eines Monats nicht (`vor_einem_monat_nie`):** Ohne positive Entscheidung beginnt die Dienstleistung nicht, solange die
-  Informationsfrist läuft.
-* **Ein negativer Bescheid wirkt unabhängig vom Zeitablauf (`negativ_bleibt_negativ`):** Besteht ein wesentlicher Unterschied, ist auch
-  nach zwei Monaten nicht erlaubt, solange die Eignungsprüfung nicht bestanden ist.
+  Monatsfrist rechnerisch läuft.
+* **Nur ein gefährlicher Unterschied führt zur Untersagung (`zuUntersagen`, Beispiel):** Ein wesentlicher Unterschied, der die
+  Gesundheit nicht gefährden kann, genügt nicht.
 
 ## Annahmen
 
 Die Fristen des Abs 5 (ein Monat für die Information, zwei Monate für die Entscheidung) und des Abs 6 (ein Monat ab Zustellung) laufen ab
 dem genannten Tag (§ 32 Abs 2 AVG). ‚Nach Ablauf der in Abs. 5 und 6 angeführten Fristen‘ liest das Modell so: Bis zum Ende der
-Monatsfrist `nein`, nach dem Ende der Zweimonatsfrist `ja`, dazwischen offen (die Informationsfrist allein ist keine Entscheidung).
-Die Verschiebung eines Ablaufs auf einen Werktag ist bei bloßem Zeitablauf strittig: zwischen rechnerischem und verschobenem Ende ist das
-Ergebnis offen.
+Monatsfrist `nein`, nach dem Ende der Zweimonatsfrist `ja`, dazwischen offen (die Informationsfrist allein ist keine Entscheidung). Fällt
+ein rechnerisches Ende auf einen freien Tag, ist der Zeitraum bis zum nach § 33 Abs 2 AVG verschobenen Ende offen (*Lesart* und
+Gegenlesart: bloßer Zeitablauf verschiebt nicht).
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20012653/p50/abs3/satz2: Ergänzende Urkunden bei wesentlichen Änderungen: Vorlagepflicht ohne Frist.
 * @nicht-modelliert 20012653/p50/abs4: Nachprüfung der Qualifikation: Maßstab der Behörde, in die Eingabe `Entscheidung` gefasst.
 * @nicht-modelliert 20012653/p50/abs8: Berufspflichten und Bezeichnung während der Dienstleistung (§ 57 Abs 1 Z 4 betrifft § 50 Abs 2 und 3).
 * @nicht-modelliert 20012653/p50/abs9: Meldung der Landeshauptfrau an die Gesundheit Österreich GmbH binnen zwei Wochen: Amtsinterna.
@@ -49,7 +50,7 @@ Ergebnis offen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 50 MTD-Gesetz 2024 | `schweigen_nach_zwei_monaten`, `vor_einem_monat_nie`, `negativ_bleibt_negativ`
+-- Modultabelle: § 50 MTD-Gesetz 2024 | `schweigen_nach_zwei_monaten`, `vor_einem_monat_nie`, `untersagung_sperrt`
 
 namespace AustrianLawLean.MTDG.Dienstleistung
 
@@ -86,38 +87,50 @@ def meldungVollstaendig (m : Meldung) : Bool :=
 example : meldepflichtig true true = true ∧ meldepflichtig false true = false ∧ meldungVollstaendig ⟨true, true, true, true⟩ = true ∧
     meldungVollstaendig ⟨true, true, true, false⟩ = false := by decide
 
-/-- § 50 Abs 3 Satz 1: Erneuerung einmal jährlich, wenn in dem Jahr Leistungen beabsichtigt sind.
-@key 20012653/p50/abs3 -/
-def erneuerungNoetig (leistungImJahrBeabsichtigt meldungFuerDasJahr : Bool) : Bool :=
-  leistungImJahrBeabsichtigt && !meldungFuerDasJahr
+/-- § 50 Abs 3 Satz 1: Die „Meldung gemäß Abs. 2“ ist einmal jährlich zu erneuern, wenn in dem Jahr Leistungen beabsichtigt sind. Wo
+keine Meldung nach Abs 2 nötig war (kein Aufenthalt erforderlich), gibt es nichts zu erneuern.
+@key 20012653/p50/abs3/satz1 -/
+def erneuerungNoetig (erfordertAufenthalt leistungImJahrBeabsichtigt meldungFuerDasJahr : Bool) : Bool :=
+  erfordertAufenthalt && leistungImJahrBeabsichtigt && !meldungFuerDasJahr
 
-example : erneuerungNoetig true false = true ∧ erneuerungNoetig true true = false ∧ erneuerungNoetig false false = false := by decide
+example : erneuerungNoetig true true false = true ∧ erneuerungNoetig true true true = false ∧ erneuerungNoetig true false false = false ∧
+    erneuerungNoetig false true false = false := by decide
 
 /-- Was die Behörde auf die Meldung entschieden hat. -/
 inductive Entscheidung where
   | keine
   /-- Positive Entscheidung (auch: Eignungsprüfung nach Abs 6 bestanden). -/
   | positiv
-  /-- Wesentlicher Unterschied (Abs 6), Nachweis in der Eignungsprüfung steht aus oder ist gescheitert. -/
-  | unterschied
+  /-- Entscheidung mit wesentlichem, die Gesundheit möglicherweise gefährdendem Unterschied (Abs 6), zugestellt an diesem Tag; die
+  Eignungsprüfung steht noch aus und untersagt ist nicht. -/
+  | unterschied (zustellung : Datum)
+  /-- Der Nachweis ist nicht erbracht; die Dienstleistung ist untersagt. -/
+  | untersagt
   deriving DecidableEq, Repr
 
-/-- Ist eine Frist von `monate` Monaten ab `vollstaendig` abgelaufen? `ja` nach dem verschobenen Ende, `nein` bis zum rechnerischen Ende,
-dazwischen offen. -/
+/-- Ist eine Frist von `monate` Monaten ab `vollstaendig` abgelaufen? `nein` bis zum rechnerischen Ende, `ja` nach dem nach § 33 Abs 2 AVG
+verschobenen Ende, dazwischen offen. -/
 def abgelaufen (vollstaendig tag : Datum) (monate : Nat) : Wertung :=
   if Datum.le tag (vollstaendig.plusMonate monate) then .nein
-  else Wertung.nicht ((Anerkennung.behoerdenfristEnde vollstaendig monate).rechtzeitig tag.toTag)
+  else match (Anerkennung.behoerdenfristEnde vollstaendig monate).rechtzeitig tag.toTag with
+    | .nein => .ja
+    | _ => .offen
 
 /-- § 50 Abs 7 mit Abs 5 und 6: Darf die Dienstleistung am Tag `tag` aufgenommen werden? `vollstaendig` ist der Tag der vollständigen
-Meldung. `none` vor dem 1. September 2024.
+Meldung. Nach einem gefährlichen wesentlichen Unterschied gilt während der Monatsfrist des Abs 6 `nein`; ist sie um und weder bestanden
+noch untersagt, ist es offen (*Lesart*: Abs 7 nennt die „in Abs. 5 und 6 angeführten Fristen“). `none` vor dem 1. September 2024.
 @key 20012653/p50/abs5
-@key 20012653/p50/abs6
+@key 20012653/p50/abs6/satz1
 @key 20012653/p50/abs7 -/
 def darfAufgenommenWerden (vollstaendig tag : Datum) (e : Entscheidung) : Option Wertung :=
   abStichtag ⟨2024, 9, 1⟩ vollstaendig <|
     match e with
     | .positiv => .ja
-    | .unterschied => .nein
+    | .untersagt => .nein
+    | .unterschied zustellung =>
+      match (Anerkennung.behoerdenfristEnde zustellung 1).rechtzeitig tag.toTag with
+      | .nein => .offen
+      | _ => .nein
     | .keine =>
       match abgelaufen vollstaendig tag 2, abgelaufen vollstaendig tag 1 with
       | .ja, _ => .ja
@@ -129,7 +142,7 @@ theorem schweigen_nach_zwei_monaten (v t : Datum) (hv : Datum.lt v ⟨2024, 9, 1
     darfAufgenommenWerden v t .keine = some .ja := by
   simp [darfAufgenommenWerden, abStichtag, hv, h]
 
-/-- Solange die Zweimonats- und die Einmonatsfrist rechnerisch laufen, darf nicht begonnen werden. -/
+/-- Solange die Einmonatsfrist rechnerisch läuft, darf nicht begonnen werden. -/
 theorem vor_einem_monat_nie (v t : Datum) (hv : Datum.lt v ⟨2024, 9, 1⟩ = false) (h1 : abgelaufen v t 1 = .nein)
     (h2 : abgelaufen v t 2 ≠ .ja) : darfAufgenommenWerden v t .keine = some .nein := by
   cases hz : abgelaufen v t 2
@@ -137,13 +150,13 @@ theorem vor_einem_monat_nie (v t : Datum) (hv : Datum.lt v ⟨2024, 9, 1⟩ = fa
   · simp [darfAufgenommenWerden, abStichtag, hv, h1, hz]
   · simp [darfAufgenommenWerden, abStichtag, hv, h1, hz]
 
-/-- Ein wesentlicher Unterschied sperrt, auch lange nach Fristablauf. -/
-theorem negativ_bleibt_negativ (v t : Datum) (hv : Datum.lt v ⟨2024, 9, 1⟩ = false) :
-    darfAufgenommenWerden v t .unterschied = some .nein := by
+/-- Eine Untersagung sperrt, auch lange nach Fristablauf. -/
+theorem untersagung_sperrt (v t : Datum) (hv : Datum.lt v ⟨2024, 9, 1⟩ = false) :
+    darfAufgenommenWerden v t .untersagt = some .nein := by
   simp [darfAufgenommenWerden, abStichtag, hv]
 
 /-- Beispiel: vollständige Meldung am Montag, 2. März 2026. Die Zweimonatsfrist endet rechnerisch am Samstag, 2. Mai, nach § 33 Abs 2 AVG
-am Montag, 4. Mai. -/
+am Montag, 4. Mai; die Monatsfrist am Donnerstag, 2. April. -/
 theorem beispiel_fristen :
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ .keine = some .nein ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ .keine = some .offen ∧
@@ -151,18 +164,23 @@ theorem beispiel_fristen :
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ .keine = some .offen ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ .keine = some .ja ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ .positiv = some .ja ∧
-    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .unterschied = some .nein ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ (.unterschied ⟨2026, 3, 16⟩) = some .nein ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 17⟩ (.unterschied ⟨2026, 3, 16⟩) = some .offen ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .untersagt = some .nein ∧
     darfAufgenommenWerden ⟨2024, 8, 1⟩ ⟨2025, 1, 1⟩ .keine = none := by decide +kernel
 
 /-- § 50 Abs 6 Satz 1: Die Monatsfrist für die Eignungsprüfung läuft ab Zustellung der Entscheidung; `ja`: sie ist noch nicht abgelaufen. -/
 def pruefungsfristOffen (zustellung tag : Datum) : Option Wertung :=
   abStichtag ⟨2024, 9, 1⟩ zustellung ((Anerkennung.behoerdenfristEnde zustellung 1).rechtzeitig tag.toTag)
 
-/-- § 50 Abs 6 Satz 2: Wird der Nachweis nicht erbracht, ist die Dienstleistung mit Bescheid zu untersagen.
+/-- § 50 Abs 6 Satz 1 und 2: Zu untersagen ist, wenn ein wesentlicher Unterschied besteht, **der die Gesundheit gefährden könnte**, und
+der Nachweis in der Eignungsprüfung nicht erbracht wird.
 @key 20012653/p50/abs6/satz2 -/
-def zuUntersagen (wesentlicherUnterschied nachweisErbracht : Bool) : Bool := wesentlicherUnterschied && !nachweisErbracht
+def zuUntersagen (wesentlicherUnterschied gesundheitsgefaehrdend : Wertung) (nachweisErbracht : Bool) : Wertung :=
+  Wertung.und wesentlicherUnterschied (Wertung.und gesundheitsgefaehrdend (Wertung.ofBool (!nachweisErbracht)))
 
 example : pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧ pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
-    zuUntersagen true false = true ∧ zuUntersagen true true = false ∧ zuUntersagen false false = false := by decide +kernel
+    zuUntersagen .ja .ja false = .ja ∧ zuUntersagen .ja .nein false = .nein ∧ zuUntersagen .ja .ja true = .nein ∧
+    zuUntersagen .ja .offen false = .offen := by decide +kernel
 
 end AustrianLawLean.MTDG.Dienstleistung

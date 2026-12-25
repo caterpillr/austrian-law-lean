@@ -26,7 +26,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. September 2024 (§ 60 Abs 1). Verfahren nach §§ 6b ff. MTD-Gesetz 1992, die damals anhängig waren, sind nach dem
-neuen Gesetz fortzusetzen (§ 59 Abs 3); das alte Recht ist nicht gelesen. Die Funktionen mit einem Tag geben für frühere Tage `none`.
+neuen Gesetz fortzusetzen (§ 59 Abs 3); das alte Recht ist nicht gelesen. Die Funktionen mit `Option`-Ergebnis geben für frühere Verfahren `none`; die übrigen formulieren nur die Regel der gelesenen Fassung.
 
 ## Rechtsprechung
 
@@ -44,7 +44,7 @@ Abgefragt am 25. Dezember 2026: `ris.py judikatur "MTDG 2024 §44"` und `"§49"`
 
 ## Annahmen
 
-‚Drei Jahre‘ Berufsausübung (§ 44 Abs 3) wird als Summe der Monate eingegeben (Unterbrechungen kennt das Modell nicht);
+Die Aussetzung des § 44 Abs 7 zählt ab dem Aussetzungsantrag (*Lesart*). ‚Drei Jahre‘ Berufsausübung (§ 44 Abs 3) wird als Summe der Monate eingegeben (Unterbrechungen kennt das Modell nicht);
 die Höchstdauern des Lehrgangs und der Fortbildungstätigkeit rechnen vom ersten bis zum letzten Tag. Behördenfristen (§ 44 Abs 6, Abs 7) enden nach § 33 Abs 2 AVG
 am nächsten Werktag, wenn sie auf einen freien Tag fallen (*Lesart*; die AVG-Anwendung folgt aus dem Verwaltungsverfahren). Die
 Zweijahresfrist des § 44 Abs 11 und 12 ist ein bloßer Zeitablauf ohne Handlung und bleibt am rechnerischen Tag stehen (*Lesart*;
@@ -86,12 +86,14 @@ def ukGleichgestellt (ausgestellt : Datum) : Bool := Datum.lt ausgestellt ⟨202
 theorem uk_stichtag : ukGleichgestellt ⟨2020, 12, 31⟩ = true ∧ ukGleichgestellt ⟨2021, 1, 1⟩ = false := by decide +kernel
 
 /-- § 44 Abs 3: ein Drittlanddiplom steht gleich, wenn die Person in einem EWR-Staat oder der Schweiz zur Ausübung berechtigt ist **und**
-dort drei Jahre rechtmäßig tätig war (36 Monate).
+dort drei Jahre rechtmäßig tätig war (36 Monate) und das durch eine Bescheinigung dieses Staates nachweist.
 @key 20012653/p44/abs3 -/
-def drittlandGleichgestellt (berechtigtImEwr : Bool) (monateAusgeuebt : Nat) : Bool := berechtigtImEwr && decide (36 ≤ monateAusgeuebt)
+def drittlandGleichgestellt (berechtigtImEwr bescheinigungVorgelegt : Bool) (monateAusgeuebt : Nat) : Bool :=
+  berechtigtImEwr && bescheinigungVorgelegt && decide (36 ≤ monateAusgeuebt)
 
 theorem drittland_drei_jahre :
-    drittlandGleichgestellt true 36 = true ∧ drittlandGleichgestellt true 35 = false ∧ drittlandGleichgestellt false 60 = false := by
+    drittlandGleichgestellt true true 36 = true ∧ drittlandGleichgestellt true true 35 = false ∧
+    drittlandGleichgestellt true false 60 = false ∧ drittlandGleichgestellt false true 60 = false := by
   decide
 
 /-! ## § 44 Abs 4: Ausgleichsmaßnahmen -/
@@ -154,10 +156,14 @@ Entscheidung binnen vier Monaten ab vollständiger Vorlage. `none` vor dem 1. Se
 def bestaetigungsfristOffen (einlangen tag : Datum) : Option Wertung :=
   abStichtag ⟨2024, 9, 1⟩ einlangen ((behoerdenfristEnde einlangen 1).rechtzeitig tag.toTag)
 
-/-- § 44 Abs 6 Satz 2.
-@key 20012653/p44/abs6/satz2 -/
-def entscheidungsfristOffen (vollstaendig tag : Datum) : Option Wertung :=
-  abStichtag ⟨2024, 9, 1⟩ vollstaendig ((behoerdenfristEnde vollstaendig 4).rechtzeitig tag.toTag)
+/-- § 44 Abs 6 Satz 2 und 3 mit § 6 Abs 4 Satz 3 DLG (`NOR40202675`): Entscheidung binnen vier Monaten ab vollständiger Vorlage. Wurde
+beim Einheitlichen Ansprechpartner eingebracht, beginnt die Frist „erst mit dem dritten Werktag nach der Einbringung“; diesen Tag gibt
+der Aufrufer als `eapBeginn` an (ob der Samstag als Werktag zählt, ist offen).
+@key 20012653/p44/abs6/satz2
+@key 20012653/p44/abs6/satz3 -/
+def entscheidungsfristOffen (vollstaendig : Datum) (eapBeginn : Option Datum) (tag : Datum) : Option Wertung :=
+  let beginn := eapBeginn.getD vollstaendig
+  abStichtag ⟨2024, 9, 1⟩ vollstaendig ((behoerdenfristEnde beginn 4).rechtzeitig tag.toTag)
 
 /-- § 44 Abs 7: Nach einer Aussetzung von länger als sechs Monaten sind mit dem Fortsetzungsantrag neue Nachweise vorzulegen.
 @key 20012653/p44/abs7/satz1-3
@@ -188,8 +194,9 @@ theorem einstellung_an_wochenende :
 example : einzustellen ⟨2025, 11, 1⟩ (some ⟨2026, 5, 1⟩) ⟨2027, 1, 1⟩ = some .nein ∧
     einzustellen ⟨2024, 8, 31⟩ none ⟨2026, 1, 1⟩ = none ∧
     bestaetigungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧ bestaetigungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
-    entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ = some .ja ∧ entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ = some .nein ∧
-    entscheidungsfristOffen ⟨2024, 8, 1⟩ ⟨2024, 9, 2⟩ = none := by decide +kernel
+    entscheidungsfristOffen ⟨2026, 3, 2⟩ none ⟨2026, 7, 2⟩ = some .ja ∧ entscheidungsfristOffen ⟨2026, 3, 2⟩ none ⟨2026, 7, 3⟩ = some .nein ∧
+    entscheidungsfristOffen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 7, 3⟩ = some .ja ∧
+    entscheidungsfristOffen ⟨2024, 8, 1⟩ none ⟨2024, 9, 2⟩ = none := by decide +kernel
 
 /-! ## § 44 Abs 11 und 12, § 52 Abs 2 und 3: vorläufige Assistenztätigkeit -/
 
@@ -243,8 +250,10 @@ theorem antritte_grenze : antrittZulaessig 0 = true ∧ antrittZulaessig 2 = tru
 
 /-! ## § 49: Partieller Berufszugang -/
 
-/-- Die fünf Bedingungen des § 49 Abs 1 Z 1 bis 5 (alle müssen erfüllt sein). -/
+/-- Die Voraussetzungen des § 49 Abs 1: Nachweis in einem Teilgebiet (in EWR oder Schweiz erworben), Antrag und Z 1 bis 5. -/
 structure Teilzugang where
+  nachweisTeilgebietEwrCh : Bool
+  antragGestellt : Bool
   imHerkunftsstaatUneingeschraenkt : Wertung
   keineVergleichbareAnerkennung : Wertung
   unterschiedSoGrossWieVolleAusbildung : Wertung
@@ -254,23 +263,28 @@ structure Teilzugang where
 /-- § 49 Abs 1: der partielle Zugang „ist“ zu gewähren, wenn sämtliche Bedingungen erfüllt sind.
 @key 20012653/p49/abs1 -/
 def partiellZuGewaehren (t : Teilzugang) : Wertung :=
-  Wertung.und t.imHerkunftsstaatUneingeschraenkt (Wertung.und t.keineVergleichbareAnerkennung (Wertung.und t.unterschiedSoGrossWieVolleAusbildung
-    (Wertung.und t.taetigkeitenTrennbar t.keineZwingendenGruende)))
+  Wertung.und (Wertung.ofBool (t.nachweisTeilgebietEwrCh && t.antragGestellt))
+    (Wertung.und t.imHerkunftsstaatUneingeschraenkt (Wertung.und t.keineVergleichbareAnerkennung
+      (Wertung.und t.unterschiedSoGrossWieVolleAusbildung (Wertung.und t.taetigkeitenTrennbar t.keineZwingendenGruende))))
 
 /-- Fehlt die Trennbarkeit, scheidet der Teilzugang aus, auch wenn alles andere offen ist. -/
-theorem nicht_trennbar_kein_zugang (a b c e : Wertung) : partiellZuGewaehren ⟨a, b, c, .nein, e⟩ = .nein := by
-  cases a <;> cases b <;> cases c <;> cases e <;> rfl
+theorem nicht_trennbar_kein_zugang (n g : Bool) (a b c e : Wertung) : partiellZuGewaehren ⟨n, g, a, b, c, .nein, e⟩ = .nein := by
+  cases n <;> cases g <;> cases a <;> cases b <;> cases c <;> cases e <;> rfl
 
-example : partiellZuGewaehren ⟨.ja, .ja, .ja, .ja, .ja⟩ = .ja ∧ partiellZuGewaehren ⟨.ja, .ja, .offen, .ja, .ja⟩ = .offen := by
-  decide
+example : partiellZuGewaehren ⟨true, true, .ja, .ja, .ja, .ja, .ja⟩ = .ja ∧
+    partiellZuGewaehren ⟨true, true, .ja, .ja, .offen, .ja, .ja⟩ = .offen ∧
+    partiellZuGewaehren ⟨false, true, .ja, .ja, .ja, .ja, .ja⟩ = .nein := by decide
 
 /-! ## §§ 52 Abs 1 und 53: außerhalb des EWR und Fortbildung -/
 
-/-- § 52 Abs 1: Eine ausländische Urkunde außerhalb der §§ 44 ff. gilt als Qualifikationsnachweis, wenn der Grad nostrifiziert wurde.
+/-- § 52 Abs 1: Eine ausländische Urkunde, die nicht unter die §§ 44 ff. fällt, gilt als Qualifikationsnachweis, wenn der an einer
+ausländischen tertiären Bildungseinrichtung erworbene Grad nostrifiziert wurde. `false` heißt nur: nicht nach diesem Absatz.
 @key 20012653/p52/abs1 -/
-def nachweisAusserhalbEwr (nostrifiziert : Bool) : Bool := nostrifiziert
+def nachweisAusserhalbEwr (faelltUnter44 tertiaererGrad nostrifiziert : Bool) : Bool :=
+  !faelltUnter44 && tertiaererGrad && nostrifiziert
 
-example : nachweisAusserhalbEwr true = true ∧ nachweisAusserhalbEwr false = false := by decide
+example : nachweisAusserhalbEwr false true true = true ∧ nachweisAusserhalbEwr true true true = false ∧
+    nachweisAusserhalbEwr false false true = false ∧ nachweisAusserhalbEwr false true false = false := by decide
 
 /-- § 53 Abs 1 und 2: Kommt eine Bewilligung zu Fortbildungszwecken in Betracht? Fehlen Grundlagenwissen oder Deutsch, ist sie
 ausgeschlossen; sonst entscheidet die Behörde „unter Bedachtnahme“ auf Kenntnisse und Deutsch (offen).
