@@ -38,6 +38,8 @@ Parteien ist für ihre Zustimmung eine angemessene Überlegungsfrist einzuräume
 
 ## Annahmen und Lesarten
 
+* **Stichtag:** `stichtag` ist der Tag des beurteilten Vorgangs (Ablehnung, Bestellung, Vorschlag). Wie Verfahren zu behandeln sind,
+  die vor dem 9. Jänner 2016 begonnen haben und danach fortlaufen, sagt § 31 Abs 1 nicht näher; das Modell beurteilt das nicht.
 * **Verbandsvertreter (§ 12 Abs 4 gegen Abs 3):** Abs 3 lässt jede dritte Person zur Vertretung zu; Abs 4 nennt Funktionäre und
   Arbeitnehmer der Verbände nach § 29 Abs 1 KSchG eigens und verlangt „hiefür“ eine Befugnis des Verbandes. Ob eine solche Person
   ohne Befugnis wenigstens als „Dritte“ nach Abs 3 auftreten darf, sagt der Text nicht; das Modell gibt `offen`.
@@ -57,15 +59,14 @@ Materialien nicht gelesen.
 
 ## Befunde
 
-* **Niemand muss sich vertreten lassen (`vertretung_nie_pflicht`, ausgewiesen).**
 * **Nur vier Stellen dürfen die Verschwiegenheit für ihre Aufgaben durchbrechen (`ausnahme_nur_z1_bis_z4`).**
-* **Ein gelöster Streit bekommt keinen Vorschlag (`kein_vorschlag_bei_loesung`).**
+* **Verspätet ist nur, was nach einer angemessenen Frist kommt (`nicht_gedeckt_gdw`).**
 
 ## Nicht modelliert
 
 * § 12 Abs 2 und 7 (Freiwilligkeit) stehen in `AStG.Verfahren.teilnahmeFrei`; die Information vor dem Verfahren über die
   Möglichkeit des Abbruchs und der Vertretung steht in `vorabInformiert`, ihre Form nicht.
-* § 15 Abs 1 Folgen eines Verstoßes gegen die Verschwiegenheit.
+* § 15 Abs 1 (Verfahren nicht öffentlich) und die Folgen eines Verstoßes gegen die Verschwiegenheit nach Abs 2.
 
 @nicht-modelliert 20009242/p12/abs2/satz1-2: Freiwilligkeit und Abbruch stehen in `AStG.Verfahren.teilnahmeFrei`.
 @nicht-modelliert 20009242/p12/abs7: ebenda (abweichende Vereinbarung oder Regel für Unternehmer).
@@ -74,7 +75,7 @@ Materialien nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12 Abs 1 und 3 bis 6, 15, 16 AStG (Einleitung, Vertretung, Stellungnahme, Vertraulichkeit, Lösungsvorschlag; keine Rechtsprechung im RIS) | `eingeleitet_gdw`, `ausnahme_nur_z1_bis_z4`, `kein_vorschlag_bei_loesung`, `vorgaben_gdw`
+-- Modultabelle: §§ 12 Abs 1 und 3 bis 6, 15, 16 AStG (Einleitung, Vertretung, Stellungnahme, Vertraulichkeit, Lösungsvorschlag; keine Rechtsprechung im RIS) | `eingeleitet_gdw`, `ausnahme_nur_z1_bis_z4`, `nicht_gedeckt_gdw`, `vorgaben_gdw`
 
 namespace AustrianLawLean.AStG.Parteien
 
@@ -170,12 +171,12 @@ example : benachrichtigungFaellig ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) = som
     benachrichtigungFaellig ⟨2027, 3, 1⟩ (some ⟨2027, 3, 2⟩) = some false ∧
     benachrichtigungFaellig ⟨2027, 3, 1⟩ none = some false ∧ benachrichtigungFaellig ⟨2015, 3, 1⟩ none = none := by decide
 
-/-- **§ 12 Abs 6 AStG:** Ist die Stellungnahme einer Partei zu berücksichtigen? Sie geht innerhalb der von der Stelle festgesetzten
-    Frist ein (`fristende`, letzter Tag); ist die Frist nicht angemessen (`angemessen = nein`), gilt die Aussage ‚innerhalb
-    angemessener Frist‘ nicht, und eine spätere Stellungnahme ist `offen`, ebenso bei offener Angemessenheit.
+/-- **§ 12 Abs 6 AStG:** Ist die Stellungnahme vom Recht der Partei gedeckt? `ja`, wenn sie innerhalb der von der Stelle festgesetzten
+    Frist eingeht (`fristende`, letzter Tag, ohne Verschiebung über freie Tage). Danach `nein`, wenn die Frist angemessen ist (ob die
+    Stelle sie trotzdem berücksichtigen darf, sagt das Gesetz nicht), sonst `offen`.
 
     @key 20009242/p12/abs6 -/
-def stellungnahmeInFrist (stichtag : Datum) (eingang fristende : Datum) (angemessen : Wertung) : Option Wertung :=
+def stellungnahmeGedeckt (stichtag : Datum) (eingang fristende : Datum) (angemessen : Wertung) : Option Wertung :=
   if anwendbarAm stichtag then
     some (if Datum.le eingang fristende then .ja
       else match angemessen with
@@ -184,16 +185,16 @@ def stellungnahmeInFrist (stichtag : Datum) (eingang fristende : Datum) (angemes
         | .offen => .offen)
   else none
 
-/-- **Satz (nur eine angemessene Frist schließt aus):** Eine Stellungnahme ist genau dann feststehend verspätet, wenn sie nach dem
+/-- **Satz (nur eine angemessene Frist schließt aus):** Eine Stellungnahme ist genau dann feststehend nicht vom Recht gedeckt, wenn sie nach dem
     Ende einer angemessenen Frist eingeht. -/
-theorem stellungnahme_verspaetet_gdw (s e f : Datum) (a : Wertung) (hd : anwendbarAm s = true) :
-    stellungnahmeInFrist s e f a = some .nein ↔ Datum.le e f = false ∧ a = .ja := by
-  cases h : Datum.le e f <;> cases a <;> simp [stellungnahmeInFrist, hd, h]
+theorem nicht_gedeckt_gdw (s e f : Datum) (a : Wertung) (hd : anwendbarAm s = true) :
+    stellungnahmeGedeckt s e f a = some .nein ↔ Datum.le e f = false ∧ a = .ja := by
+  cases h : Datum.le e f <;> cases a <;> simp [stellungnahmeGedeckt, hd, h]
 
-example : stellungnahmeInFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = some .ja ∧
-    stellungnahmeInFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ .ja = some .nein ∧
-    stellungnahmeInFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ .nein = some .offen ∧
-    stellungnahmeInFrist ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ .ja = none := by decide
+example : stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = some .ja ∧
+    stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ .ja = some .nein ∧
+    stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ .nein = some .offen ∧
+    stellungnahmeGedeckt ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ .ja = none := by decide
 
 /-! ## § 15: Vertraulichkeit -/
 
@@ -205,13 +206,14 @@ def stelleZ1bis4 : Stelle → Bool
   | _ => false
 
 /-- **§ 15 Abs 2 und 3 AStG:** Sind Schlichter und Mitarbeiter zur Verschwiegenheit über die Information verpflichtet?
-    `vereinbartAnderes`: Die Parteien haben anderes vereinbart (Abs 2). `benoetigt`: Die Stelle benötigt die Information zur
+    `vereinbartAufgehoben`: Die Parteien haben vereinbart, dass die Pflicht
+    für diese Information nicht gilt (Abs 2 „anderes“; eine strengere Vereinbarung ist `false`). `benoetigt`: Die Stelle benötigt die Information zur
     Erfüllung ihrer gesetzlichen Aufgaben (Wertung). `none` vor dem 9. Jänner 2016.
 
     @key 20009242/p15/abs2 -/
-def verschwiegen (stichtag : Datum) (stelle : Stelle) (vereinbartAnderes : Bool) (benoetigt : Wertung) : Option Wertung :=
+def verschwiegen (stichtag : Datum) (stelle : Stelle) (vereinbartAufgehoben : Bool) (benoetigt : Wertung) : Option Wertung :=
   if anwendbarAm stichtag then
-    some (if vereinbartAnderes then .nein
+    some (if vereinbartAufgehoben then .nein
       else if stelleZ1bis4 stelle then Wertung.nicht benoetigt
       else .ja)
   else none
@@ -232,14 +234,16 @@ example : verschwiegen ⟨2027, 1, 1⟩ .energieControl false .ja = some .nein �
 
 /-! ## § 16: Lösungsvorschlag -/
 
-/-- **§ 16 Abs 1 AStG:** Darf der Schlichter einen Lösungsvorschlag unterbreiten? Nur, wenn die Lösung auf andere Weise nicht erreicht
-    wird; er hat sich im Rahmen der Gesetze zu bewegen (`imRahmenDerGesetze`, Wertung).
+/-- **§ 16 Abs 1 AStG:** Darf der Schlichter diesen Lösungsvorschlag unterbreiten? Die Befugnis („so kann“) besteht, wenn die Lösung auf
+    andere Weise nicht erreicht wird; er hat sich im Rahmen der Gesetze zu bewegen (`imRahmenDerGesetze`, Wertung). Bei anders
+    erreichter Lösung `nein` (**Lesart**: die Befugnis ist an die Bedingung geknüpft; nach einer Einigung ist das Verfahren zu
+    schließen, § 17 Abs 1 Z 5).
 
     @key 20009242/p16/abs1 -/
 def vorschlagMoeglich (stichtag : Datum) (andersGeloest : Bool) (imRahmenDerGesetze : Wertung) : Option Wertung :=
   if anwendbarAm stichtag then some (if andersGeloest then .nein else imRahmenDerGesetze) else none
 
-/-- **Satz (gelöster Streit):** Ist der Streit anders gelöst, ist kein Vorschlag mehr zu unterbreiten. -/
+/-- **Satz (gelöster Streit):** Ausgewiesen (Entfaltung der Definition): Ist der Streit anders gelöst, besteht die Befugnis nicht. -/
 theorem kein_vorschlag_bei_loesung (s : Datum) (w : Wertung) (hd : anwendbarAm s = true) :
     vorschlagMoeglich s true w = some .nein := by
   simp [vorschlagMoeglich, hd]

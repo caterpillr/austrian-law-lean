@@ -47,7 +47,9 @@ Abs 1 für alle Tage ab 2016 in der geltenden Fassung aus (**Annahme**).
 
 ## Annahmen und Lesarten
 
-* **„gegebenenfalls“ (§ 7 Abs 2 Z 4, 12, 14):** Diese Angaben sind nur Pflicht, soweit es etwas anzugeben gibt; ob, ist Eingabe.
+* **Stichtag:** `stichtag` ist der Tag des beurteilten Vorgangs (Ablehnung, Bestellung, Vorschlag). Wie Verfahren zu behandeln sind,
+  die vor dem 9. Jänner 2016 begonnen haben und danach fortlaufen, sagt § 31 Abs 1 nicht näher; das Modell beurteilt das nicht.
+* **„gegebenenfalls“ (§ 7 Abs 2 Z 4, 10, 12, 14):** Diese Angaben sind nur Pflicht, soweit es etwas anzugeben gibt; ob, ist Eingabe.
 * **Drei Jahre (§ 10 Abs 2; Lesart):** Beginn und Ende der Bestellung sind erste und letzte Tage. Eine Bestellung ab 1. Jänner 2027
   bis einschließlich 31. Dezember 2029 dauert drei Jahre. Eine unbefristete Bestellung (`bis = none`) erfüllt die Mindestdauer.
   Eine Bestellung vor dem 9. Jänner 2016 beurteilt das Modell nicht.
@@ -110,16 +112,19 @@ def alleAngaben : List Angabe :=
 structure Zutreffend where
   /-- Z 4: Die Stelle gehört einem Netzwerk an. -/
   netzwerk : Bool
+  /-- Z 10: Die Parteien müssen Vorbedingungen erfüllen. -/
+  vorbedingungen : Bool
   /-- Z 12: Die Parteien tragen Kosten. -/
   kosten : Bool
   /-- Z 14: Ein Ergebnis kann vollstreckbar gemacht werden. -/
   vollstreckbar : Bool
 
-/-- **§ 7 Abs 2 AStG:** Ist die Angabe Pflicht? Alle außer Z 4, 12 und 14 jedenfalls.
+/-- **§ 7 Abs 2 AStG:** Ist die Angabe Pflicht? Alle außer Z 4, 10, 12 und 14 jedenfalls.
 
     @key 20009242/p7/abs2 -/
 def pflicht (z : Zutreffend) : Angabe → Bool
   | .netzwerke => z.netzwerk
+  | .vorbedingungen => z.vorbedingungen
   | .kosten => z.kosten
   | .vollstreckbarkeit => z.vollstreckbar
   | _ => true
@@ -141,15 +146,15 @@ theorem website_vollstaendig_gdw (d : Datum) (z : Zutreffend) (v : List Angabe) 
     websiteVollstaendig d z v b = some true ↔ (∀ a ∈ alleAngaben, pflicht z a = true → a ∈ v) ∧ b = true := by
   simp [websiteVollstaendig, hd, fehlende, List.filter_eq_nil_iff]
 
-/-- Ohne Netzwerk, Kosten und Vollstreckbarkeit genügen zwölf Angaben und der Bericht; fehlt der Bericht oder eine Angabe, nicht. -/
+/-- Ohne Netzwerk, Vorbedingungen, Kosten und Vollstreckbarkeit genügen elf Angaben und der Bericht; fehlt der Bericht oder eine Angabe, nicht. -/
 theorem website_beispiele :
-    let z : Zutreffend := ⟨false, false, false⟩
-    let zwoelf := alleAngaben.filter (pflicht z)
-    zwoelf.length = 12 ∧ websiteVollstaendig ⟨2027, 1, 1⟩ z zwoelf true = some true ∧
-    websiteVollstaendig ⟨2027, 1, 1⟩ z zwoelf false = some false ∧
-    websiteVollstaendig ⟨2027, 1, 1⟩ ⟨false, true, false⟩ zwoelf true = some false ∧
-    fehlende ⟨false, true, false⟩ zwoelf = [.kosten] ∧
-    websiteVollstaendig ⟨2016, 1, 8⟩ z zwoelf true = none := by decide
+    let z : Zutreffend := ⟨false, false, false, false⟩
+    let elf := alleAngaben.filter (pflicht z)
+    elf.length = 11 ∧ websiteVollstaendig ⟨2027, 1, 1⟩ z elf true = some true ∧
+    websiteVollstaendig ⟨2027, 1, 1⟩ z elf false = some false ∧
+    websiteVollstaendig ⟨2027, 1, 1⟩ ⟨false, false, true, false⟩ elf true = some false ∧
+    fehlende ⟨false, false, true, false⟩ elf = [.kosten] ∧
+    websiteVollstaendig ⟨2016, 1, 8⟩ z elf true = none := by decide
 
 /-! ## § 8 Abs 1 und § 9 -/
 
@@ -276,11 +281,14 @@ example : rechnungskreisNoetig ⟨2027, 1, 1⟩ true true = some true ∧
 
 /-! ## § 11: Kollegialorgane -/
 
-/-- **§ 11 AStG:** Gleich viele Vertreter der Verbraucher- und der Unternehmerinteressen.
+/-- **§ 11 AStG:** Gleich viele Vertreter der Verbraucher- und der Unternehmerinteressen. `none` auch ohne jeden Interessenvertreter
+    (kein solches Gremium).
 
     @key 20009242/p11 -/
 def paritaetisch (stichtag : Datum) (verbraucherVertreter unternehmerVertreter : Nat) : Option Bool :=
-  if anwendbarAm stichtag then some (verbraucherVertreter == unternehmerVertreter) else none
+  if anwendbarAm stichtag && 0 < verbraucherVertreter + unternehmerVertreter then
+    some (verbraucherVertreter == unternehmerVertreter)
+  else none
 
 /-- **Satz (gerade Zahl):** In einem paritätischen Gremium ist die Zahl der Interessenvertreter gerade. -/
 theorem paritaet_gerade (d : Datum) (v u : Nat) (h : paritaetisch d v u = some true) : (v + u) % 2 = 0 := by
@@ -290,7 +298,7 @@ theorem paritaet_gerade (d : Datum) (v u : Nat) (h : paritaetisch d v u = some t
   · simp at h
 
 example : paritaetisch ⟨2027, 1, 1⟩ 2 2 = some true ∧ paritaetisch ⟨2027, 1, 1⟩ 2 1 = some false ∧
-    paritaetisch ⟨2015, 1, 1⟩ 1 1 = none := by decide
+    paritaetisch ⟨2027, 1, 1⟩ 0 0 = none ∧ paritaetisch ⟨2015, 1, 1⟩ 1 1 = none := by decide
 
 /-! ## § 30: AS-Stellen-Zeichen -/
 
