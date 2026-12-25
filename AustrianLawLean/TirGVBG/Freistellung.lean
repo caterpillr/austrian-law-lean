@@ -1,0 +1,260 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Gemeinde-Vertragsbedienstetengesetz 2012 Tirol (G-VBG 2012): Dienstfreistellungen (§§ 88, 89, 89a, 90, 92)
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20000488), Gesamtfassung vom
+25. Dezember 2026. § 88 `LTI40047857` (seit 1. August 2022), § 89 `LTI40053711` (seit 1. Jänner 2026), § 89a `LTI40050817`
+(seit 1. August 2024), § 90 `LTI40053712` (seit 1. Jänner 2026), § 92 `LTI40055648` (seit 1. September 2026). Frühere
+Fassungen (nur zum Vergleich gelesen): § 89 `LTI40053090` (bis 31. Dezember 2025, statt „Krankenanstalt“ „Heil- und
+Pflegeanstalt“), § 92 `LTI40049690` (bis 31. August 2026; Abs 3 „entscheiden“ statt „zu gewähren“, Abs 4 nur für Kinder
+im gemeinsamen Haushalt).
+
+**§ 88 G-VBG:** Abs 1 „eine Dienstfreistellung im ungeteilten Ausmaß von bis zu 31 Tagen zu gewähren, wenn er mit dem
+Kind (den Kindern) und der Mutter im gemeinsamen Haushalt lebt.“ Abs 2 „ein Kind, das das zweite Lebensjahr noch nicht
+vollendet hat, adoptiert“. Abs 3 „spätestens eine Woche vor dem beabsichtigten Antritt bzw. spätestens am Tag der Annahme
+an Kindes Statt“. Abs 5 „seine bisherigen Bezüge in einem um 20 v. H. gekürzten Ausmaß“.
+
+**§ 89 G-VBG:** Abs 1 lit d „sofern das Kind das zwölfte Lebensjahr noch nicht vollendet hat.“ Abs 3 „darf im Kalenderjahr
+das Ausmaß der auf eine Woche entfallenden dienstplanmäßigen Dienstzeit des Vertragsbediensteten nicht übersteigen.“ Abs 4
+„bis zum Höchstausmaß einer weiteren Woche der im Abs. 3 angeführten Dienstzeit pro Kalenderjahr, sofern dieses Kind das
+zwölfte Lebensjahr noch nicht vollendet hat oder für dieses erhöhte Familienbeihilfe“. Abs 5 „Bruchteile von Stunden sind
+hierbei auf volle Stunden aufzurunden.“ Abs 6 „so kann zu einem im Abs. 4 genannten Zweck noch nicht verbrauchter
+Erholungsurlaub ohne vorherige Vereinbarung mit dem Dienstgeber angetreten werden.“
+
+**§ 89a G-VBG:** Abs 1 lit b „das Kind das 14. Lebensjahr noch nicht vollendet hat“. Abs 2 „höchstens vier Wochen pro Kind
+und Kalenderjahr“. Abs 3: die gleichzeitige Inanspruchnahme durch beide Elternteile ist nur aus therapeutischen Gründen
+zulässig, „in diesem Fall darf die Dauer der Dienstfreistellung insgesamt höchstens vier Wochen betragen.“ Im Anschluss oder
+davor „hat die Dauer der Dienstfreistellung mindestens eine Woche zu betragen.“ Abs 6 „ist ein Dreißigstel des
+Monatsentgeltes und der Kinderzulage abzuziehen.“
+
+**§ 90 G-VBG:** Abs 1 Kur bei Kostentragung oder Kurkostenbeitrag eines Sozialversicherungsträgers oder Bundesamtes,
+„sofern nicht zwingende dienstliche Gründe entgegenstehen“. Abs 3 „gilt als eine durch Krankheit verursachte
+Dienstverhinderung.“
+
+**§ 92 G-VBG:** Abs 1 „für einen bestimmten, drei Monate nicht übersteigenden Zeitraum“; „wobei die Gesamtdauer der
+Maßnahmen pro Anlassfall sechs Monate nicht überschreiten darf.“ Abs 4 „zunächst für einen bestimmten, fünf Monate nicht
+übersteigenden Zeitraum“; „darf die Gesamtdauer der Maßnahme neun Monate nicht überschreiten.“ „so kann sie höchstens
+zweimal für die Dauer von jeweils höchstens neun Monaten gewährt werden“.
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Gesucht am 25. Dezember 2026 in den Rechtssätzen (Norm) und in den Entscheidungstexten (Volltext ‚Gemeinde-Vertragsbedienstetengesetz‘
+und Tirol) von Justiz, VwGH, VfGH und LVwG. Keine der gefundenen Entscheidungen legt die §§ 88 bis 92 aus.
+
+## Persönlicher Geltungsbereich
+
+Für pädagogische Fachkräfte, Assistenzkräfte, Schulassistenzkräfte und Freizeitpädagogen tritt bei § 89 an die Stelle des
+Kalenderjahres das Kinderbetreuungsjahr (§ 104 Abs 5, § 111) bzw. für Schulassistenz und Freizeitpädagogen das Schuljahr
+(§§ 113, 114). Die Wochenzahl bleibt gleich; `verbraucht` in `pflegeRestStunden` ist auf dieses Jahr zu beziehen.
+
+## Geltungsbeginn
+
+Jede Funktion nimmt einen Stichtag und gibt vor dem Beginn der modellierten Fassung `none`. Die früheren Fassungen und
+das Übergangsrecht sind nicht modelliert.
+
+## Befunde
+
+* **Die erste Woche Pflegefreistellung ist kein Kinderrecht (`pflege_wochen`):** Sie steht für alle Gründe des Abs 1 zu;
+  die zweite Woche nur für das erkrankte Kind unter zwölf (oder mit erhöhter Familienbeihilfe) und nur bei Pflege, nicht
+  bei Betreuung wegen Ausfalls der Betreuungsperson (Abs 1 lit c) oder Spitalsbegleitung (lit d).
+* **Am zwölften Geburtstag endet die zweite Woche (`zweite_woche_grenze`):** **Lesart**: Das Lebensjahr ist mit Beginn des
+  Geburtstags vollendet; am Vortag besteht der Anspruch noch, am Geburtstag nicht mehr.
+
+## Nicht modelliert
+
+* § 88 Abs 4 (vorzeitiges Ende bei Aufhebung des Haushalts), Abs 5 (Mindestbetrag Familienzeitbonus) und Abs 6.
+* § 89 Abs 2 (nahe Angehörige: Eingabe `naheAngehoerige` als Tatsache in `Grund`), Abs 7 (Anrechnung der Urlaubsunterbrechung).
+* § 89a Abs 4, 5 und 7, § 90 Abs 2 (Unterbringung in der Krankenanstalt, gleiche Folge wie Abs 1).
+* § 92 Abs 2, 3, 5 und 7; die Glaubhaftmachung; die Fristen von fünf und zehn Arbeitstagen (Arbeitstage des Dienstplans).
+-/
+
+-- Modultabelle: §§ 88, 89, 89a, 90, 92 G-VBG 2012 (Tirol) | `pflege_wochen`, `zweite_woche_grenze`, `rehab_vier_wochen`
+
+namespace AustrianLawLean.TirGVBG.Freistellung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+
+/-! ## § 88: Dienstfreistellung zur Betreuung eines Kindes -/
+
+/-- § 88 Abs 1 und 2: Anlass. -/
+inductive Anlass88 where
+  /-- Geburt des eigenen Kindes; `haushaltMitMutter`: gemeinsamer Haushalt mit Kind und Mutter. -/
+  | geburt (haushaltMitMutter : Bool)
+  /-- Annahme an Kindes Statt oder unentgeltliche Pflege; `geburtstag`: des Kindes, `uebernahme`: Tag der Übernahme. -/
+  | annahme (geburtstag uebernahme : Datum) (haushalt : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 88 Abs 1 und 2: Höchstausmaß der Freistellung in Tagen (0: keine). `none` vor dem 1. August 2022. -/
+def kinderFreistellungTage (stichtag : Datum) (a : Anlass88) : Option Nat :=
+  if Datum.lt stichtag ⟨2022, 8, 1⟩ then none
+  else some (match a with
+    | .geburt h => if h then 31 else 0
+    | .annahme g u h => if h && Datum.lt u (Datum.plusJahre g 2) then 31 else 0)
+
+/-- § 88 Abs 5: Bezüge während der Freistellung, um 20 vom Hundert gekürzt, in Cent mal 100 (ohne Rundung). -/
+def bezuegeHundertstel (bezuegeCent : Nat) : Nat := bezuegeCent * 80
+
+/-! ## § 89: Pflegefreistellung -/
+
+/-- § 89 Abs 1: Verhinderungsgrund. Die Angehörigeneigenschaft (Abs 2) und das gemeinsame Haushaltsmerkmal sind Tatsachen
+in den Feldern. -/
+inductive Grund where
+  /-- lit a und b: Pflege eines erkrankten nahen Angehörigen oder einer Person im Haushalt. -/
+  | pflegeAngehoerige
+  /-- lit c: Betreuung des eigenen Kindes, weil die Betreuungsperson ausfällt. -/
+  | betreuungsausfall
+  /-- lit d: Begleitung des erkrankten Kindes (unter zwölf) bei stationärem Aufenthalt; `geburt`: Geburtstag des Kindes. -/
+  | spitalsbegleitung (geburt : Datum)
+  /-- Pflege eines erkrankten Kindes nach Abs 4: im gemeinsamen Haushalt lebend (lit a) oder eigenes Kind außerhalb des
+  Haushalts (lit b, nicht Stiefkind); dass eine der beiden Lagen vorliegt, ist Annahme des Aufrufers. `erhoehteFbh`:
+  erhöhte Familienbeihilfe. -/
+  | kindPflege (geburt : Datum) (erhoehteFbh : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 89 Abs 1 lit d und Abs 4: Kind noch nicht zwölf Jahre alt? -/
+def unterZwoelf (geburt tag : Datum) : Bool := Datum.lt tag (Datum.plusJahre geburt 12)
+
+/-- § 89 Abs 3 und 4: Wochen (Dienstzeit) der Pflegefreistellung im Kalenderjahr für diesen Grund: 0, 1 oder 2.
+`none` vor dem 1. Jänner 2026. -/
+def pflegeWochen (stichtag : Datum) (g : Grund) : Option Nat :=
+  if Datum.lt stichtag ⟨2026, 1, 1⟩ then none
+  else some (match g with
+    | .pflegeAngehoerige => 1
+    | .betreuungsausfall => 1
+    | .spitalsbegleitung geb => if unterZwoelf geb stichtag then 1 else 0
+    | .kindPflege geb fbh => if unterZwoelf geb stichtag || fbh then 2 else 1)
+
+/-- § 89 Abs 3 und 4: Höchstausmaß in Stunden bei `wochenStunden` dienstplanmäßigen Stunden je Woche, abzüglich der schon
+`verbraucht` Stunden. -/
+def pflegeRestStunden (wochen wochenStunden verbraucht : Nat) : Nat := wochen * wochenStunden - verbraucht
+
+/-- § 89 Abs 5: Bereits verbrauchte Stunden nach Änderung des Beschäftigungsausmaßes von `alt` auf `neu` Wochenstunden,
+auf volle Stunden aufgerundet (`alt` > 0). -/
+def umgerechnet (verbraucht alt neu : Nat) : Nat := (verbraucht * neu + (alt - 1)) / alt
+
+/-- § 89 Abs 6: Urlaub ohne vorherige Vereinbarung, wenn die Pflegefreistellung erschöpft ist und der Zweck ein in Abs 4
+genannter ist. -/
+def urlaubOhneVereinbarung (erschoepft zweckAbs4 : Bool) : Bool := erschoepft && zweckAbs4
+
+/-! ## § 89a: Begleitung beim Rehabilitationsaufenthalt -/
+
+/-- § 89a Abs 1: Anspruch dem Grunde nach (Freistellung unter Entfall der Bezüge). `geburt`: Kind; `bewilligt`:
+stationärer Aufenthalt bewilligt; `notwendig`: notwendige Begleitung. `none` vor dem 1. August 2024. -/
+def rehaAnspruch (stichtag geburt : Datum) (notwendig bewilligt : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2024, 8, 1⟩ then none
+  else some (notwendig && bewilligt && Datum.lt stichtag (Datum.plusJahre geburt 14))
+
+/-- § 89a Abs 2 und 3: Ist diese Inanspruchnahme zulässig? Alle Dauern in Tagen. `eigene`: eigene schon bezogene Tage je
+Kind und Jahr, `andere`: Tage der anderen Betreuungsperson, `gleichzeitig`: beide zugleich; `therapeutisch`: gleichzeitig
+aus therapeutischen Gründen nötig; `beantragt`: Tage dieser Inanspruchnahme. Ist `andere` größer als null, liegt diese
+Inanspruchnahme davor oder danach und dauert mindestens eine Woche.
+**Lesart**: Eine Woche sind sieben Tage. Die vier Wochen gelten je Person und Kind und Kalenderjahr; bei Gleichzeitigkeit
+zählen die Tage beider zusammen. -/
+def rehaZulaessig (eigene andere beantragt : Nat) (gleichzeitig therapeutisch : Bool) : Bool :=
+  if gleichzeitig then therapeutisch && decide (eigene + andere + beantragt ≤ 28)
+  else decide (eigene + beantragt ≤ 28) && (decide (andere = 0) || decide (7 ≤ beantragt))
+
+/-- § 89a Abs 6 und § 92 Abs 6: je Kalendertag ein Dreißigstel des Monatsentgelts samt Kinderzulage; in Dreißigstel-Cent. -/
+def abzugDreissigstel (monatsCent tage : Nat) : Nat := monatsCent * tage
+
+/-! ## § 90: Kuraufenthalt -/
+
+/-- § 90 Abs 1: Dienstbefreiung für eine Kur: Träger oder Beitrag, anerkannte Kurart unter ärztlicher Überwachung, und keine
+zwingenden dienstlichen Gründe (Wertung). -/
+def kurFrei (stichtag : Datum) (kostenOderBeitrag anerkannteKur ueberwacht : Bool) (zwingendeGruende : Wertung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2026, 1, 1⟩ then none
+  else some (Wertung.und (Wertung.ofBool (kostenOderBeitrag && anerkannteKur && ueberwacht)) (Wertung.nicht zwingendeGruende))
+
+/-! ## § 92: Familienhospizfreistellung -/
+
+/-- § 92 Abs 1 und 4: Anlass. -/
+inductive Hospiz where
+  /-- Abs 1: Sterbebegleitung eines nahen Angehörigen. -/
+  | sterbebegleitung
+  /-- Abs 4: Betreuung eines schwerst erkrankten Kindes; `ausgeschoepft`: die neun Monate waren schon voll ausgeschöpft,
+  `weitere`: Zahl der schon gewährten weiteren Perioden. -/
+  | schwerstkrankesKind (ausgeschoepft : Bool) (weitere : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 92 Abs 1 und 4: Höchstmonate der ersten Maßnahme (0: keine Gewährung mehr). `none` vor dem 1. September 2026. -/
+def hospizErst (stichtag : Datum) (h : Hospiz) : Option Nat :=
+  if Datum.lt stichtag ⟨2026, 9, 1⟩ then none
+  else some (match h with
+    | .sterbebegleitung => 3
+    | .schwerstkrankesKind false _ => 5
+    | .schwerstkrankesKind true n => if n < 2 then 9 else 0)
+
+/-- § 92 Abs 1 und 4: Gesamtdauer mit Verlängerung in Monaten (0: keine Gewährung mehr). -/
+def hospizGesamt (stichtag : Datum) (h : Hospiz) : Option Nat :=
+  if Datum.lt stichtag ⟨2026, 9, 1⟩ then none
+  else some (match h with
+    | .sterbebegleitung => 6
+    | .schwerstkrankesKind false _ => 9
+    | .schwerstkrankesKind true n => if n < 2 then 9 else 0)
+
+/-! ## Sätze -/
+
+/-- Die erste Woche steht für jeden Grund des Abs 1 zu (außer der Spitalsbegleitung eines Kindes ab zwölf), die zweite
+nur für die Pflege eines kranken Kindes unter zwölf oder mit erhöhter Familienbeihilfe. -/
+theorem pflege_wochen (geb tag : Datum) (fbh : Bool) (h : Datum.lt tag ⟨2026, 1, 1⟩ = false) :
+    pflegeWochen tag .pflegeAngehoerige = some 1 ∧ pflegeWochen tag .betreuungsausfall = some 1 ∧
+      pflegeWochen tag (.kindPflege geb fbh) = some (if unterZwoelf geb tag || fbh then 2 else 1) := by
+  simp [pflegeWochen, h]
+
+example : pflegeWochen ⟨2026, 5, 4⟩ (.kindPflege ⟨2020, 1, 1⟩ false) = some 2 := by
+  have h := (pflege_wochen ⟨2020, 1, 1⟩ ⟨2026, 5, 4⟩ false (by decide)).2.2
+  rw [h]; decide
+
+/-- Die zweite Woche endet am zwölften Geburtstag; die erhöhte Familienbeihilfe hält sie offen. -/
+theorem zweite_woche_grenze :
+    pflegeWochen ⟨2026, 6, 14⟩ (.kindPflege ⟨2014, 6, 15⟩ false) = some 2 ∧
+      pflegeWochen ⟨2026, 6, 15⟩ (.kindPflege ⟨2014, 6, 15⟩ false) = some 1 ∧
+      pflegeWochen ⟨2026, 6, 15⟩ (.kindPflege ⟨2014, 6, 15⟩ true) = some 2 ∧
+      pflegeWochen ⟨2026, 6, 15⟩ (.spitalsbegleitung ⟨2014, 6, 15⟩) = some 0 ∧
+      pflegeWochen ⟨2025, 12, 31⟩ .pflegeAngehoerige = none := by decide
+
+example : pflegeRestStunden 2 40 30 = 50 ∧ pflegeRestStunden 1 20 25 = 0 ∧ umgerechnet 8 40 20 = 4 ∧ umgerechnet 7 40 20 = 4 ∧
+    umgerechnet 8 20 30 = 12 := by decide
+
+example : urlaubOhneVereinbarung true true = true ∧ urlaubOhneVereinbarung true false = false := by decide
+
+/-- Vier Wochen je Person, gleichzeitig nur therapeutisch und zusammen; im Anschluss an die andere Person mindestens eine. -/
+theorem rehab_vier_wochen :
+    rehaZulaessig 0 0 28 false false = true ∧ rehaZulaessig 0 0 29 false false = false ∧
+      rehaZulaessig 14 0 14 false false = true ∧ rehaZulaessig 14 0 15 false false = false ∧
+      rehaZulaessig 0 28 28 false false = true ∧ rehaZulaessig 0 7 7 false false = true ∧
+      rehaZulaessig 0 7 6 false false = false ∧ rehaZulaessig 0 0 6 false false = true ∧
+      rehaZulaessig 0 14 14 true true = true ∧ rehaZulaessig 0 14 15 true true = false ∧
+      rehaZulaessig 0 0 14 true false = false := by decide
+
+example : rehaAnspruch ⟨2026, 6, 14⟩ ⟨2012, 6, 15⟩ true true = some true ∧
+    rehaAnspruch ⟨2026, 6, 15⟩ ⟨2012, 6, 15⟩ true true = some false ∧
+    rehaAnspruch ⟨2024, 7, 31⟩ ⟨2020, 1, 1⟩ true true = none := by decide
+
+example : kurFrei ⟨2026, 3, 1⟩ true true true .nein = some .ja ∧ kurFrei ⟨2026, 3, 1⟩ true true true .offen = some .offen ∧
+    kurFrei ⟨2026, 3, 1⟩ false true true .nein = some .nein ∧ kurFrei ⟨2025, 12, 31⟩ true true true .nein = none := by decide
+
+example : kinderFreistellungTage ⟨2026, 1, 1⟩ (.geburt true) = some 31 ∧ kinderFreistellungTage ⟨2026, 1, 1⟩ (.geburt false) = some 0 ∧
+    kinderFreistellungTage ⟨2026, 6, 14⟩ (.annahme ⟨2024, 6, 15⟩ ⟨2026, 6, 14⟩ true) = some 31 ∧
+    kinderFreistellungTage ⟨2026, 6, 15⟩ (.annahme ⟨2024, 6, 15⟩ ⟨2026, 6, 15⟩ true) = some 0 ∧
+    kinderFreistellungTage ⟨2022, 7, 31⟩ (.geburt true) = none ∧ bezuegeHundertstel 300000 = 24000000 ∧
+    abzugDreissigstel 300000 7 = 2100000 := by decide
+
+/-- Die Hospizfristen: drei und sechs Monate bei der Sterbebegleitung, fünf und neun beim kranken Kind, danach höchstens
+zweimal neun. -/
+theorem hospiz_grenzen :
+    hospizErst ⟨2026, 9, 1⟩ .sterbebegleitung = some 3 ∧ hospizGesamt ⟨2026, 9, 1⟩ .sterbebegleitung = some 6 ∧
+      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind false 0) = some 5 ∧
+      hospizGesamt ⟨2026, 9, 1⟩ (.schwerstkrankesKind false 0) = some 9 ∧
+      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind true 1) = some 9 ∧
+      hospizErst ⟨2026, 9, 1⟩ (.schwerstkrankesKind true 2) = some 0 ∧
+      hospizErst ⟨2026, 8, 31⟩ .sterbebegleitung = none := by decide
+
+end AustrianLawLean.TirGVBG.Freistellung
