@@ -39,7 +39,8 @@ bekannt ist und kein Einspruch gemäß § 57 Abs. 1 erhoben wird“.
 Fassung des Wahlrechtsänderungsgesetzes 2023 seit 1. Jänner 2024 (§ 91 Abs 17). § 47 Abs 2 hat seine Fassung durch
 das Informationsfreiheits-Anpassungsgesetz seit 1. September 2025 (§ 91 Abs 21). Die Funktionen mit Wahltag liefern
 für Wahltage vor 2024 `none`, `geheimhaltungspflichtWahlzeugen` für Wahltage vor dem 1. September 2025; die früheren
-Fassungen sind nicht modelliert.
+Fassungen sind nicht modelliert. § 39 Abs 7 in der ab 1. Jänner 2028 geltenden Fassung (`NOR40250923`, § 91
+Abs 18) kennt `barrierefreiheit` über das Datum.
 
 ## Lesarten
 
@@ -55,10 +56,10 @@ Fassungen sind nicht modelliert.
 ## Befunde
 
 * § 39 Abs 9 spricht von den „gemäß Abs. 7 übermittelten Daten“. Abs 7 regelt die Barrierefreiheit; die Übermittlung
-  der gesammelten Daten an die Bundeswahlbehörde steht in Abs 8. Nach § 91 Abs 16 wurde durch das
-  Wahlrechtsänderungsgesetz 2022 die Absatzbezeichnung „(7)“ des bisherigen § 39 Abs 6 eingefügt und der bisherige
-  Abs 7 zu Abs 8. Das spricht dafür, dass der Verweis nicht mitgezogen wurde; die Materialien sind nicht gelesen.
-  `datenBisBundeswahlbehoerde` rechnet mit den Daten nach Abs 8 (*Lesart*).
+  der gesammelten Daten an die Bundeswahlbehörde steht in Abs 8. Vor der Neunummerierung durch das
+  Wahlrechtsänderungsgesetz 2022 (§ 91 Abs 16) stand die Übermittlung in Abs 7; der Verweis wurde offenbar nicht
+  mitgezogen. Die Materialien sind nicht gelesen. `datenBisBundeswahlbehoerde` rechnet mit den Daten nach Abs 8
+  (*Lesart*).
 
 ## Rechtsprechung
 
@@ -105,7 +106,8 @@ example : wahlzeitEndeZulaessig (AVG.Fristen.tagNr 2029 6 10) (16 * 60) = some t
 
 /-- § 39 Abs 2 letzter Satz: Letzter Tag, um Wahlsprengel, Wahllokale, Verbotszonen und Wahlzeit festzusetzen.
     @key 10001436/p39/abs2/satz4 -/
-def festsetzungBis (stichtag : Nat) : Nat := stichtag + 28
+def festsetzungBis (wahltag stichtag : Nat) : Option Nat :=
+  if wahltag < inkrafttreten then none else some (stichtag + 28)
 
 /-- Barrierefreiheit der Wahllokale eines Gebäudes (§ 39 Abs 7). -/
 inductive Barrierefrei where
@@ -136,28 +138,33 @@ theorem barrierefrei_2028 :
     (dreizehnter Tag vor der Wahl).
     @key 10001436/p39/abs8/satz2
     @nicht-modelliert 10001436/p39/abs8/satz1: Weiterleitung „unverzüglich“. -/
-def datenBisLandeswahlbehoerden (wahltag : Nat) : Nat := wahltag - 13
+def datenBisLandeswahlbehoerden (wahltag : Nat) : Option Nat :=
+  if wahltag < inkrafttreten then none else some (wahltag - 13)
 
 /-- § 39 Abs 9: Letzter Tag, an dem die Bundeswahlbehörde die Daten zusammenfasst und übermittelt (neunter Tag vor
     der Wahl). Der Text verweist auf Abs 7, gemeint sind nach dem Zusammenhang die Daten nach Abs 8 (*Lesart*, siehe
     „Befunde“).
     @key 10001436/p39/abs9 -/
-def datenBisBundeswahlbehoerde (wahltag : Nat) : Nat := wahltag - 9
+def datenBisBundeswahlbehoerde (wahltag : Nat) : Option Nat :=
+  if wahltag < inkrafttreten then none else some (wahltag - 9)
 
-example : festsetzungBis 100 = 128 ∧ datenBisLandeswahlbehoerden 100 = 87 ∧ datenBisBundeswahlbehoerde 100 = 91 := by
-  decide
+example :
+    let w := AVG.Fristen.tagNr 2029 6 10
+    festsetzungBis w 100 = some 128 ∧ datenBisLandeswahlbehoerden w = some (w - 13) ∧
+    datenBisBundeswahlbehoerde w = some (w - 9) ∧ datenBisBundeswahlbehoerde 100 = none := by decide
 
-/-- § 40 Abs 3: Darf ein Wahlsprengel mit `waehler` Wählern gebildet werden? Ab 30 Wählern braucht es keine
+/-- § 40 Abs 3: Ist das Zustimmungserfordernis für einen Sprengel mit `waehler` Wählern gewahrt? Nur Abs 3 ist
+    geprüft; `ja` heißt nicht, dass der Sprengel sonst zulässig ist. Ab 30 Wählern braucht es keine
     Zustimmung; darunter nur mit Zustimmung der Landeswahlbehörde, die nur bei gewahrtem Wahlgeheimnis gewährt werden
     darf.
     @key 10001436/p40/abs3
     @nicht-modelliert 10001436/p40/abs1: Richtwert „etwa siebzig Wähler in der Stunde“.
     @nicht-modelliert 10001436/p40/abs2: Befugnis bei Streulage. -/
-def sprengelZulaessig (waehler : Nat) (zustimmung : Bool) (geheimnisGewahrt : Wertung) : Wertung :=
+def zustimmungGewahrt (waehler : Nat) (zustimmung : Bool) (geheimnisGewahrt : Wertung) : Wertung :=
   if 30 ≤ waehler then .ja else if zustimmung then geheimnisGewahrt else .nein
 
-example : sprengelZulaessig 30 false .nein = .ja ∧ sprengelZulaessig 29 false .ja = .nein ∧
-    sprengelZulaessig 29 true .ja = .ja ∧ sprengelZulaessig 29 true .offen = .offen := by decide
+example : zustimmungGewahrt 30 false .nein = .ja ∧ zustimmungGewahrt 29 false .ja = .nein ∧
+    zustimmungGewahrt 29 true .ja = .ja ∧ zustimmungGewahrt 29 true .offen = .offen := by decide
 
 /-- § 43: Wahlkartenwähler können in jedem Wahllokal wählen.
     @key 10001436/p43
@@ -230,7 +237,7 @@ structure Rahmen where
 
 /-- §§ 45 Abs 3, 48 Abs 3, 50 Abs 2, 52 Abs 4: bis zu 218 Euro, Ersatzfreiheitsstrafe bis zu zwei Wochen. Bei § 50
     Abs 2 nur, wenn die Tat nicht strenger strafbar ist (`strengerStrafbar`); dann `none` (diese Norm ordnet nichts
-    an). Beim Kuvert ist auch die Versendung des Kuverts selbst nicht Voraussetzung.
+    an).
     @key 10001436/p45/abs3
     @key 10001436/p48/abs3
     @key 10001436/p50/abs2
@@ -259,7 +266,10 @@ inductive Zeugenstand where
 
 /-- § 47 Abs 1: Zwei wahlberechtigte Wahlzeugen je Partei mit veröffentlichtem Wahlvorschlag je örtliche und
     besondere Wahlbehörde, namhaft zu machen spätestens am zehnten Tag vor dem Wahltag. `bereits` zählt die für diese
-    Behörde schon namhaft gemachten.
+    Behörde schon namhaft gemachten. Vorausgesetzt (Annahmen): örtliche oder besondere Wahlbehörde, schriftliche
+    Namhaftmachung bei der Bezirkswahlbehörde durch den zustellungsbevollmächtigten Vertreter oder eine von ihm
+    bevollmächtigte Person. `tag` ist der Tag des Einlangens (§ 84 Abs 2). Nach § 5 Abs 4 kann die
+    Bundeswahlbehörde eine Überschreitung der Termine des § 47 für zulässig erklären; das ist nicht gerechnet.
     @key 10001436/p47/abs1/satz1
     @key 10001436/p47/abs1/satz2
     @nicht-modelliert 10001436/p47/abs1/satz4: Eintrittsschein. -/
@@ -270,7 +280,8 @@ def zeugeNamhaft (wahltag tag bereits : Nat) (veroeffentlicht wahlberechtigt : B
     else if 2 ≤ bereits then .zuVieleZeugen
     else if tag + 10 ≤ wahltag then .zulaessig else .verspaetet)
 
-/-- § 47 Abs 1 Satz 3: Austausch bis zum dritten Tag vor dem Wahltag.
+/-- § 47 Abs 1 Satz 3: Austausch bis zum dritten Tag vor dem Wahltag, durch die für die Namhaftmachung befugten
+    Personen (Annahme). `tag` ist der Tag des Einlangens (§ 84 Abs 2); § 5 Abs 4 ist nicht gerechnet.
     @key 10001436/p47/abs1/satz3 -/
 def austauschRechtzeitig (wahltag tag : Nat) : Option Bool :=
   if wahltag < inkrafttreten then none else some (decide (tag + 3 ≤ wahltag))
@@ -318,7 +329,7 @@ example : leitung true = "Sprengelwahlbehörde" ∧ leitung false = "Gemeindewah
     @key 10001436/p49/abs3/satz2
     @nicht-modelliert 10001436/p49/abs1: Eröffnung und Übergabe der Unterlagen.
     @nicht-modelliert 10001436/p49/abs2: Prüfung der leeren Urne.
-    @nicht-modelliert 10001436/p49/abs3/satz1: Reihenfolge der Stimmabgabe.
+    @nicht-modelliert 10001436/p49/abs3/satz1: Reihenfolge der Stimmabgabe, Ordnungsregel ohne Rechtsfolge.
     @nicht-modelliert 10001436/p49/abs3/satz3: Verweis auf §§ 54 und 56. -/
 def dienstGibtStimmeAb (eingetragenHier wahlkarte : Bool) : Bool := eingetragenHier || wahlkarte
 
@@ -331,9 +342,10 @@ inductive Person where
   deriving DecidableEq, Repr
 
 /-- § 51 Abs 1: Wer darf ins Wahllokal? `zumZweck` ist der Zweck der Anwesenheit (Stimmabgabe beim Wähler,
-    erforderlich bei Begleit- und Ordnungspersonen).
+    erforderlich bei Begleit- und Ordnungspersonen). Beim Wahlzeugen ist der Eintrittschein (§ 47 Abs 1) vorausgesetzt.
     @key 10001436/p51/abs1/satz1
-    @nicht-modelliert 10001436/p51/abs1/satz2: Pflicht, das Lokal nach der Stimmabgabe zu verlassen.
+    @nicht-modelliert 10001436/p51/abs1/satz2: Verhaltenspflicht nach der Stimmabgabe ohne Rechtsfolge in diesem
+      Paragraphen.
     @nicht-modelliert 10001436/p51/abs2: Legitimation und Niederschrift für Wahlbeobachter.
     @nicht-modelliert 10001436/p51/abs3: Befugnis zum Einzeleinlass. -/
 def darfBetreten (p : Person) (zumZweck : Bool) : Bool :=
@@ -385,23 +397,25 @@ example : begleitpersonZulaessig (AVG.Fristen.tagNr 2029 6 10) .ja true true = s
 /-- § 53: Ist der Wähler zur Stimmabgabe zuzulassen? Mit einer Urkunde oder amtlichen Bescheinigung, aus der die
     Identität einwandfrei ersichtlich ist (`urkunde`), ja. Ohne Urkunde nur, wenn er der Mehrheit der Mitglieder
     persönlich bekannt ist und niemand nach § 57 Abs 1 Einspruch erhebt. Ohne beides sagt § 53 nichts Weiteres; bei
-    Zweifeln entscheidet die Behörde (§ 57), deshalb `offen` statt `nein`.
+    Zweifeln entscheidet die Behörde (§ 57), deshalb `offen` statt `nein`. Für Wähler mit `wahlkarte` gilt § 56 Abs 1
+    (`EuWO.Stimmabgabe.wahlkartenZulassung`), hier `none`. Die Eintragung im Wählerverzeichnis wird vorausgesetzt.
     @key 10001436/p53/abs1
     @key 10001436/p53/abs3/satz1
     @nicht-modelliert 10001436/p53/abs2: Beispiele amtlicher Lichtbildausweise („insbesondere“).
     @nicht-modelliert 10001436/p53/abs3/satz2: Vermerk in der Niederschrift. -/
-def zulassung (wahltag : Nat) (urkunde persoenlichBekannt einspruch : Bool) : Option Wertung :=
-  if wahltag < inkrafttreten then none
+def zulassung (wahltag : Nat) (wahlkarte urkunde persoenlichBekannt einspruch : Bool) : Option Wertung :=
+  if wahltag < inkrafttreten ∨ wahlkarte then none
   else if urkunde then some .ja
   else if persoenlichBekannt && !einspruch then some .ja
   else some .offen
 
 theorem ohne_ausweis (w : Nat) (h : inkrafttreten ≤ w) :
-    zulassung w false true false = some .ja ∧ zulassung w false true true = some .offen ∧
-    zulassung w false false false = some .offen ∧ zulassung w true false true = some .ja := by
+    zulassung w false false true false = some .ja ∧ zulassung w false false true true = some .offen ∧
+    zulassung w false false false false = some .offen ∧ zulassung w false true false true = some .ja := by
   have h' : ¬ w < inkrafttreten := by omega
   simp [zulassung, h']
 
-example : zulassung (AVG.Fristen.tagNr 2029 6 10) false true false = some .ja := by decide
+example : zulassung (AVG.Fristen.tagNr 2029 6 10) false false true false = some .ja ∧
+    zulassung (AVG.Fristen.tagNr 2029 6 10) true true false false = none := by decide
 
 end AustrianLawLean.EuWO.Wahlhandlung
