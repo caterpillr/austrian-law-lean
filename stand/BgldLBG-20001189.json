@@ -168,6 +168,21 @@
         "AustrianLawLean/BgldLBG/Aussen.lean"
       ],
       "notiz": "Beisetzung außerhalb eines Friedhofes, nicht in Gewässern"
+    },
+    {
+      "kurz": "BgldLBG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40020407",
+      "hash": "sha256:78909877253273e4e59fc510df089c62a93d52c9984c3d2c301b4193e2a8f741",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Aussen.lean"
+      ],
+      "notiz": "Abs 5: Verständigung bei Überführung einer Urne"
     }
   ]
 }

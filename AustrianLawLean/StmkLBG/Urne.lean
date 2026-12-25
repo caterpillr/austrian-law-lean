@@ -15,6 +15,19 @@ beabsichtigte Beisetzungs- bzw. Verwahrungsart nicht gegen Anstand und gute Sitt
 
 **§ 24 Abs 5:** „Das Vergraben oder Verstreuen der Asche von Verstorbenen ist nur in dafür genehmigten Bestattungsanlagen
 zulässig“.
+
+**Befund:** Die Urne daheim gibt es nur, wenn sicher kein Missbrauch zu erwarten ist und Anstand und gute Sitten gewahrt
+bleiben (`stmk_urne_voraussetzungen`).
+
+## Rechtsprechung
+
+Zu diesem Gesetz wurde keine Entscheidung ausgewertet; wer ohne Landesregel entscheidet, siehe `Bestattung.Uebersicht`.
+
+## Nicht modelliert
+
+* § 24 Abs 3 letzte Sätze (§ 17 Abs 1 sinngemäß, Auflagen), Abs 1, 2 und 4, Überführung (§ 25).
+* Eine Teilmenge der Asche, eine Mindestzeit und eine Zahl zur Ruhezeit nennt das Gesetz nicht (Negativbefund; § 36 lässt die
+  Friedhofsordnung den Turnus der Wiederbelegung regeln).
 -/
 
 -- Modultabelle: § 24 Abs 3 und 5 Steiermärkisches Leichenbestattungsgesetz (Urne außerhalb, Verstreuen) | `verstreuen_nur_genehmigt`

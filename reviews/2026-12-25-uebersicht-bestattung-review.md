@@ -188,3 +188,61 @@ UEBERSICHT_SEITEN-Eintrag vorhanden, verlinkte Module vorhanden.
 Zählung: **K1: 3, K2: 17, K3: 6, K4: 5.** (10a zählt als eigener Befund.)
 
 **Urteil: nicht reif.**
+
+
+## Erledigung
+
+Stand 25. 12. 2026. Alle Befunde am Gesetzestext nachgeprüft; alle halten.
+
+| Nr | Erledigung |
+|---|---|
+| 1 | Alle Fundstellen in `TirGSDG/Bestattung` und `NOeBestG/Bestimmung` neu am Wortlaut gesetzt, ebenso in den übrigen neuen Modulen. |
+| 2 | ‚§ 12 Abs 2‘ in Modul, Frage und Paketbericht. |
+| 3 | Zelle ‚Nein. Bis zur Beisetzung bleibt die Urne beim Bestatter.‘; `aufbewahrungStehtNichtEntgegen`. |
+| 4 | 14 Tage in Zelle und Liste; `urneFristW`, `verwahrungStehtNichtEntgegen`. |
+| 5 | Jede ‚Spätestens‘-Zelle nennt den Fristbeginn. |
+| 6 | OÖ: Reihenfolge nach § 10 Abs 5, ‚nur wer selbst bestattet‘; `festlegungsberechtigt`. |
+| 7 | Steiermark: ‚sicher kein Missbrauch‘ und Anstand in der Zelle. |
+| 8 | Salzburg: ‚10 Jahre bei Erdgräbern‘; `ruhejahreErdgrab`. |
+| 9 | Verstreuverbot in der Zelle, Ausfolgung in der Liste; zwei Funktionen. |
+| 10 | Eigentum eines nahen Angehörigen, Meldung ein Monat vorher, ‚ausnahmsweise‘, Schriftform und Anstand ergänzt; das Modul `WrLBG/Urne` hatte die Punkte schon. |
+| 10a | Satz für sechs Länder, je am Wortlaut; Modelle für Kärnten, Tirol, Vorarlberg. |
+| 11 | ‚welcher Angehörige‘; `Antrag` mit Angehörigeneigenschaft und Zustimmung als eigenen Feldern. |
+| 12 | ‚private oder öffentliche Interessen‘ und Verständigung des Bürgermeisters; `verstaendigt`. |
+| 13 | Altersvorrang für Kärnten, Steiermark, Vorarlberg auf der Seite; `aeltestes`, `aeltestesKind`. |
+| 14 | Absatz auf der Seite und Rechtsprechung im Übersichtsmodul (RS0009719, 9 Ob 38/23p, Volltext gelesen). Für die Urne keine Entscheidung gefunden, so gesagt; `oghEntscheidend`. |
+| 15 | ‚soweit er reicht‘; Haftung des Bestellers mit § 1170 ABGB, Ersatz mit §§ 549, 1042 ABGB. |
+| 16 | ‚Angestellte und Arbeiter‘ mit beiden Paragraphen und Modulen. |
+| 17 | Zuerst die Entlastung (nur so weit, wie die Gesetze die gemeinsame Bestattung erlauben), dann je Länder-Gruppe. |
+| 18 | Steiermark und Niederösterreich ergänzt. |
+| 19 | ‚soweit er erfüllbar und erlaubt ist‘, mit Kostendeckung in Niederösterreich; `willeGiltW`. |
+| 20 | Ein Link je genanntem Paragraphen. |
+| 21 | Seitentest vergleicht Zellen, Spaltenköpfe und volle URL exakt, zählt alle Zeilen; die drei genannten Änderungen sind jetzt rot. |
+| 22 | Sätze setzen die Werte der Fachfunktionen in die Tabelle. |
+| 23 | ‚keine Zahl‘ und ‚nicht geregelt‘ als Negativbefund in den Modulköpfen. |
+| 24 | Köpfe mit Befund, Rechtsprechung und Nicht-Modelliertem. |
+| 25 | Index ‚9400 Gemeindesanitätsdienst, Sprengelärzte‘. |
+| 26 | Fragen in Sie-Form, eine Fundstelle je Antwort. |
+| 27 | ‚Die Anzeige macht meist das Spital oder der Totenbeschauer‘. |
+| 28 | ‚nach unserer Lesart‘ in Zelle und Modul. |
+| 29 | Vorrang der Abkommen in der Tabelle. |
+| 30 | ‚Tod melden‘ und ‚Ausland‘ als eine Tabelle, Urnen-Details als Liste, Seuchen gestrichen, Feiertage in einem Satz, Alltagswörter. |
+
+Neu als erster Schritt: ‚Lassen Sie alles, wie es ist‘ (Fehlendes Nr. 1).
+
+**Korrekturen:** Keine Zeile in `CORRECTIONS.md`: An älteren Modulen (`StmkLBG/Angehoerige`, `OoeLBG/Grab`) kamen nur neue
+Definitionen und Sätze dazu; kein veröffentlichtes Ergebnis ändert sich.
+
+**Geänderte Signatur:** `VbgBestG.Bestimmung.Antrag` hat sechs statt vier Felder (Modul noch nicht veröffentlicht).
+
+**Offen:**
+
+* Eine Entscheidung zur Totenfürsorge über eine Urne wurde nicht gefunden.
+* `OoeLBG.Grab.teilascheZulaessig` (älteres Modul, unverändert): Die Mutation ‚anderer Geltungsbeginn‘ überlebt.
+
+**Mutation** (`tools/mutiere.py -j 1`, geänderte und neue Definitionen): Der erste Lauf fand Lücken bei
+`urneAussenW` (Tirol), `ruhejahreErdgrab`, `fehlgeburtRegel` und `urneUeberfuehrungOhneBewilligung`; vier Sätze ergänzt, im
+zweiten Lauf dort alle gültigen Mutanten getötet. Außer dem oben genannten älteren Überlebenden bleibt keiner.
+
+**Geprüft:** betroffene Module mit `--wfail`, `check_sources.sh --ohne-tests`, Zitate-, Hinweis-, Stellen-, Kernlogik- und
+Hash-Prüfung, `test_ris.py`, `test_gesetze.py`, Seitentest (27 Zeilen). Kein Gate, kein Vollbau.

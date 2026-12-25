@@ -196,6 +196,21 @@
         "AustrianLawLean/NOeBestG/Bestimmung.lean"
       ],
       "notiz": "Abs 2: Urne außerhalb eines Friedhofes"
+    },
+    {
+      "kurz": "NÖ BestG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40014729",
+      "hash": "sha256:5cd2dc9e943948d8df6fb407c71dd7e0fdcf6dcf7a196438898444006224731a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Bestimmung.lean"
+      ],
+      "notiz": "Abs 8: Teilasche"
     }
   ]
 }

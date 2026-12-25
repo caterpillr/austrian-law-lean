@@ -1,7 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000193",
-  "indizes": [],
+  "indizes": [
+    "9400 Gemeindesanitätsdienst, Sprengelärzte"
+  ],
   "normen": [
     {
       "kurz": "Tir. GSDG",
@@ -16,7 +18,7 @@
       "dateien": [
         "AustrianLawLean/TirGSDG/Bestattung.lean"
       ],
-      "notiz": "Abs 2: keine Bestattung vor der Beschau"
+      "notiz": "Abs 1: keine Bestattung vor der Beschau"
     },
     {
       "kurz": "Tir. GSDG",
@@ -31,7 +33,7 @@
       "dateien": [
         "AustrianLawLean/TirGSDG/Bestattung.lean"
       ],
-      "notiz": "Beisetzungsfrist sieben Tage, Urnen 14 Tage, höchstens drei Monate"
+      "notiz": "Abs 1: sieben Tage, Urnen 14 Tage; Abs 3: Aufschub, Verwahrung"
     },
     {
       "kurz": "Tir. GSDG",
@@ -62,6 +64,21 @@
         "AustrianLawLean/TirGSDG/Bestattung.lean"
       ],
       "notiz": "Urne außerhalb des Friedhofs: Bewilligung, Höchstzahl, kein Verstreuen"
+    },
+    {
+      "kurz": "Tir. GSDG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000193",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LTI40051853",
+      "hash": "sha256:c8ea0de637789a6b8296096906f778cc9518dd541781596c4052c07977f8ccdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGSDG/Bestattung.lean"
+      ],
+      "notiz": "Abs 4: Teilasche, höchstens 20 Gramm"
     }
   ]
 }

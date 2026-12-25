@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 10000519, Fassung vom 25. Dezember 2026,
-CC BY 4.0: § 15 (`LSB40020416`), § 21 (`LSB40010907`).
+CC BY 4.0: § 15 (`LSB40020416`), § 21 (`LSB40010907`), § 21a (`LSB40010908`), § 19 (`LSB12005880`) und die Salzburger Leichen- und Bestattungsverordnung, Gesetzesnummer 20000376, § 2 (`LSB40006521`).
 
 **§ 15 Abs 1:** „Liegt eine ausdrückliche Willenserklärung des Verstorbenen nicht vor und ist sein Wille auch sonst nicht
 eindeutig erkennbar, steht dem Ehegatten oder eingetragenen Partner, den großjährigen Kindern, den Eltern und den
@@ -19,6 +19,26 @@ Anwendung.“
 **§ 21 Abs 3:** „Mit Bewilligung des Bürgermeisters kann die die Asche enthaltende Urne auch außerhalb eines Friedhofes,
 eines Urnenhaines oder einer Urnenhalle beigesetzt bzw. verwahrt werden. Die Bewilligung darf nur erteilt werden, wenn die
 beabsichtigte Beisetzungs- bzw. Verwahrungsart nicht gegen den öffentlichen Anstand verstößt.“
+
+**§ 21 Abs 2:** „Anderen Personen, insbesondere Angehörigen des Verstorbenen, darf die Urne außer in den Fällen des Abs. 3 nur
+zur Beisetzung im Ausland ausgefolgt werden.“
+
+**§ 21a Abs 2:** „Außerhalb eines Friedhofes darf die Asche nicht verstreut, jedoch mit Bewilligung des Bürgermeisters in einen
+festen Gegenstand eingebracht werden.“
+
+**§ 2 Abs 5 der Verordnung:** „Die Mindestruhefrist für Erdgräber beträgt zehn Jahre.“
+
+**Befund:** Außerhalb eines Friedhofs darf die Asche nicht verstreut werden (`sbg_kein_verstreuen_aussen`), und Angehörige
+bekommen die Urne nur mit Bewilligung oder fürs Ausland (`sbg_ausfolgung`).
+
+## Rechtsprechung
+
+Zu diesem Gesetz wurde keine Entscheidung ausgewertet; wer ohne Landesregel entscheidet, siehe `Bestattung.Uebersicht`.
+
+## Nicht modelliert
+
+* Die Bewilligung nach § 21a Abs 2 für feste Gegenstände, die Überführung (§ 22), die Ausgrabung.
+* Eine Teilmenge der Asche regeln Gesetz und Verordnung nicht (Negativbefund).
 -/
 
 -- Modultabelle: §§ 15, 21 Abs 3 Salzburger Leichen- und Bestattungsgesetz (Bestimmungsrecht, Urne außerhalb) | `uneinig_buergermeister`
@@ -56,6 +76,27 @@ def bestimmung (vorhanden : Gruppe → Bool) (einig : Bool) : Ergebnis :=
     („kann“): `offen`. -/
 def urneBewilligungW (verstoesst : Wertung) : Wertung :=
   if verstoesst = .ja then .nein else .offen
+
+/-- § 21a Abs 1 und 2: Steht das Verstreuen dem Gesetz nicht entgegen? Nur auf einer dafür vorgesehenen Friedhofsfläche. -/
+def verstreuenStehtNichtEntgegen (vorgeseheneFriedhofsflaeche : Bool) : Bool := vorgeseheneFriedhofsflaeche
+
+/-- § 21 Abs 2 und 3: Darf die Urne an Angehörige ausgefolgt werden? -/
+def ausfolgungStehtNichtEntgegen (bewilligung auslandsBeisetzung : Bool) : Bool := bewilligung || auslandsBeisetzung
+
+/-- § 2 Abs 5 der Salzburger Leichen- und Bestattungsverordnung: Mindestruhefrist der Erdgräber in Jahren. -/
+def ruhejahreErdgrab : Nat := 10
+
+/-- **§ 2 Abs 5 der Verordnung:** Erdgräber haben mindestens zehn Jahre Ruhefrist. -/
+theorem sbg_ruhejahre_erdgrab : ruhejahreErdgrab = 10 := rfl
+
+/-- **§ 21a Abs 2:** Außerhalb vorgesehener Friedhofsflächen kein Verstreuen. -/
+theorem sbg_kein_verstreuen_aussen :
+    verstreuenStehtNichtEntgegen false = false ∧ verstreuenStehtNichtEntgegen true = true := by decide
+
+/-- **§ 21 Abs 2:** Ausfolgung an Angehörige nur mit Bewilligung oder zur Beisetzung im Ausland. -/
+theorem sbg_ausfolgung :
+    ausfolgungStehtNichtEntgegen false false = false ∧ ausfolgungStehtNichtEntgegen true false = true ∧
+    ausfolgungStehtNichtEntgegen false true = true := by decide
 
 /-- **§ 15 Abs 2:** Ohne Einvernehmen entscheidet der Bürgermeister. -/
 theorem uneinig_buergermeister : bestimmung (fun g => g == .grossjaehrigeKinder) false = .buergermeister := by decide

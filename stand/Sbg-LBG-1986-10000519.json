@@ -32,7 +32,8 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/SbgLBG/Fristen.lean",
-        "AustrianLawLean/Fragen/BestattungRest.lean"
+        "AustrianLawLean/Fragen/BestattungRest.lean",
+        "AustrianLawLean/SbgLBG/Bestimmung.lean"
       ],
       "notiz": "Abs 3 und 4: Erdbestattung in der Regel 48 bis 96 Stunden, Kühlraum bis zehn Tage (gültig ab 1. 4. 1989)"
     },
@@ -220,7 +221,22 @@
       "dateien": [
         "AustrianLawLean/SbgLBG/Bestimmung.lean"
       ],
-      "notiz": "Abs 3: Urne außerhalb eines Friedhofes"
+      "notiz": "Abs 2 und 3: Ausfolgung der Urne und Urne außerhalb eines Friedhofes"
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "LSB40010908",
+      "hash": "sha256:d91eaaada6ab8ef8f4911d817100839458ab05df4d925b72612f97bd8e17ae2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Bestimmung.lean"
+      ],
+      "notiz": "Verstreuen außerhalb eines Friedhofs verboten"
     }
   ]
 }

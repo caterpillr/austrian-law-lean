@@ -51,6 +51,21 @@
         "AustrianLawLean/KtnBStG/Bestimmung.lean"
       ],
       "notiz": "Beisetzung nur in Bestattungsanlagen"
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "LKT40013042",
+      "hash": "sha256:f6b03489aed187014e7c8f719a53e354c97b1e73bcfe350dff42e827bf07e622",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Bestimmung.lean"
+      ],
+      "notiz": "Abs 2a: Teilasche"
     }
   ]
 }
