@@ -55,7 +55,7 @@ Vorschlag: Eingabe `gekuendigt : Bool` (rechtzeitige Verständigung ohne Kündig
 ### 2.4 Frage „auch wenn das Dienstverhältnis erst 2005 begonnen hat?“: Das „Nein“ geht zu weit
 
 `Fragen/GemeindeBediensteteBezug.lean`, `frage_sbg_abfertigung_ab_2003`; `SbgGVBG/Ende.lean`, `abfertigungsRegime` (Zeile 116,
-„gibt es nur …“), `sbg_abfertigung_nur_vor_2003` (Zeile 215) und Befund „Abfertigung nur für Altverträge“.
+„gibt es nur …“), `sbg_abfertigung_beginn_ab_2003` (Zeile 215) und Befund „Abfertigung nur für Altverträge“.
 
 Wortlaut § 120 Abs 1a: Abs 1 gilt auch, wenn das **Ausbildungsverhältnis** zur Gemeinde vor dem 1. Jänner 2003 begonnen und ab
 dann geendet hat, „sofern unmittelbar anschließend … ein Dienstverhältnis zur Gemeinde begründet wurde. § 120a findet keine

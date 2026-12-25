@@ -2730,7 +2730,7 @@
 | [`SbgFwG/Mitglieder.lean`](AustrianLawLean/SbgFwG/Mitglieder.lean) | §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag` |
 | [`SbgGO/Gemeinderat.lean`](AustrianLawLean/SbgGO/Gemeinderat.lean) | §§ 30 Abs 1, 3 und 4, 31 Abs 1 bis 3, 35 Abs 1 SbgGO (Salzburg) | `sbg_vorlauf_woche`, `beschlussfaehig_neuerlich_ohne_zahl`, `beschluss_stichentscheid`, `gleichstand_ohne_vorsitz_abgelehnt` |
 | [`SbgGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/SbgGVBG/Dienstverhaeltnis.lean) | §§ 10a, 11 Abs 1 und 2, 116 Abs 1, 117 Gem-VBG (Salzburg) | `sbg_frist_monoton`, `sbg_begruendung_grenze`, `sbg_probezeit_grenze`, `sbg_befristung_grenze` |
-| [`SbgGVBG/Ende.lean`](AustrianLawLean/SbgGVBG/Ende.lean) | §§ 47, 117, 120 Gem-VBG (Salzburg) | `sbg_abfertigung_nur_vor_2003`, `sbg_abfertigung_monoton`, `sbg_austritt_entschaedigung` |
+| [`SbgGVBG/Ende.lean`](AustrianLawLean/SbgGVBG/Ende.lean) | §§ 47, 117, 120 Gem-VBG (Salzburg) | `sbg_abfertigung_beginn_ab_2003`, `sbg_abfertigung_monoton`, `sbg_austritt_entschaedigung` |
 | [`SbgGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/SbgGVBG/Entgeltfortzahlung.lean) | § 113 Abs 1, 2, 3, 5, 7, 9 Gem-VBG (Salzburg) | `sbg_fortzahlung_grenzen`, `sbg_ende_nie_vor_365`, `sbg_kette_bricht` |
 | [`SbgGVBG/Urlaub.lean`](AustrianLawLean/SbgGVBG/Urlaub.lean) | §§ 38, 39, 40, 43, 129 Abs 5, 130 Abs 9 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall` |
 | [`SbgGVG/Genehmigung.lean`](AustrianLawLean/SbgGVG/Genehmigung.lean) | §§ 7 bis 9 S.GVG (Zustimmungspflicht, Voraussetzungen, Versagungsgründe) | `versagt_gdw`, `nicht_ueberwindbar_bleibt` |

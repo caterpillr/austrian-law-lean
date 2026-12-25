@@ -63,7 +63,7 @@ AND Abfertigung‘ bzw. ‚Urlaub‘: keine Treffer; Entscheidungstexte (Justiz)
 
 * **Unbegründeter Austritt kostet nicht die Entschädigung (`sbg_austritt_entschaedigung`):** Anders als in der Steiermark
   (§ 27 Abs 3 GVBG) bleibt der Anspruch, wird aber auf vier Wochendienstzeiten bemessen.
-* **Abfertigung nur für Altverträge (`sbg_abfertigung_nur_vor_2003`):** Bei Beginn ab 2003 gilt die Mitarbeitervorsorge,
+* **Abfertigung für Altverträge (`sbg_abfertigung_beginn_ab_2003`):** Bei Beginn ab 2003 gilt die Mitarbeitervorsorge,
   außer beim unmittelbaren Anschluss an ein vor 2003 begonnenes Ausbildungsverhältnis (§ 120 Abs 1a).
 
 ## Nicht modelliert
@@ -78,7 +78,7 @@ AND Abfertigung‘ bzw. ‚Urlaub‘: keine Treffer; Entscheidungstexte (Justiz)
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 47, 117, 120 Gem-VBG (Salzburg) | `sbg_abfertigung_nur_vor_2003`, `sbg_abfertigung_monoton`, `sbg_austritt_entschaedigung`
+-- Modultabelle: §§ 47, 117, 120 Gem-VBG (Salzburg) | `sbg_abfertigung_beginn_ab_2003`, `sbg_abfertigung_monoton`, `sbg_austritt_entschaedigung`
 
 namespace AustrianLawLean.SbgGVBG.Ende
 
@@ -223,7 +223,7 @@ def bemessungSechstelCent (monatsbezugCent nebengebuehrenCent : Nat) : Nat :=
 
 /-- § 120 Abs 1 und 1a: Bei Dienstbeginn ab 1. Jänner 2003 gibt das Modell für § 120 keine Aussage, am 31. Dezember 2002
 schon; mit einem Ausbildungsverhältnis nach Abs 1a auch bei späterem Beginn. -/
-theorem sbg_abfertigung_nur_vor_2003 :
+theorem sbg_abfertigung_beginn_ab_2003 :
     abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2002, 12, 31⟩ (.kuendigungGemeinde false) .nein false = some .ja ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ (.kuendigungGemeinde false) .nein false = none ∧
     sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ 60 true false = none ∧
