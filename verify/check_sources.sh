@@ -218,6 +218,7 @@ selbsttest test_pflichtexemplare.py
 # Tage der Seite Feiertage gegen die Module.
 selbsttest test_feiertage.py
 selbsttest test_uebersicht_altersgrenzen.py
+selbsttest test_uebersicht_hunde.py
 selbsttest test_uebersicht_jugendschutz.py
 selbsttest test_uebersicht_fristen.py
 #    Rechtsprechung als Tabelle in der API-Dokumentation und Detailseiten rechtsprechung/ (tools/rechtsprechung_seite.py): Parser, Ersetzung, Querverweise.
