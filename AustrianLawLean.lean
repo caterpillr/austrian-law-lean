@@ -2577,6 +2577,7 @@ import AustrianLawLean.KartG.Amtshilfe
 import AustrianLawLean.KartG.Anmeldeschwellen
 import AustrianLawLean.KartG.AntragUndVeroeffentlichung
 import AustrianLawLean.KartG.Bundeskartellanwalt
+import AustrianLawLean.KartG.Fruehjahr2020
 import AustrianLawLean.KartG.Geldbusse
 import AustrianLawLean.KartG.GeldbusseSchuldner
 import AustrianLawLean.KartG.Geltung
