@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20003860",
+  "indizes": [
+    "86/01 Veterinärrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "2. THV",
+      "gesetzesnummer": "20003860",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40278569",
+      "hash": "sha256:0b72b143853d3237af25f391eed87eb122ba7c399dc4054470f6c720b8cb672c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Hundehaltung/DiagrammAnschaffung.lean",
+        "AustrianLawLean/TSchG/Hundehaltung.lean"
+      ]
+    }
+  ]
+}
