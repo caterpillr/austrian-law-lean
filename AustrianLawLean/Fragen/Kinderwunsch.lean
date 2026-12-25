@@ -2,11 +2,16 @@ import AustrianLawLean.FMedG.Zulaessigkeit
 import AustrianLawLean.FMedG.Verfahren
 import AustrianLawLean.FMedG.Spende
 import AustrianLawLean.IVFFondsG.Anspruch
+import AustrianLawLean.FMedG.Strafen
+import AustrianLawLean.FMedG.Uebergang
+import AustrianLawLean.FMedG.Einrichtung
+import AustrianLawLean.FMedG.Aufzeichnungen
 
 /-!
 # Fragen: Kinderwunsch und Fortpflanzungsmedizin
 
-Beispielfragen an die Module `FMedG/Zulaessigkeit.lean`, `FMedG/Verfahren.lean`, `FMedG/Spende.lean` und
+Beispielfragen an die Module `FMedG/Zulaessigkeit.lean`, `FMedG/Verfahren.lean`, `FMedG/Spende.lean`,
+`FMedG/Strafen.lean`, `FMedG/Uebergang.lean`, `FMedG/Einrichtung.lean`, `FMedG/Aufzeichnungen.lean` und
 `IVFFondsG/Anspruch.lean`. Die Antworten gelten im Modell (siehe Dateikopf der Module, besonders die Lesarten zu
 Geburtstagen und Fristen). Keine Rechtsauskunft. Siehe README.
 -/
@@ -99,6 +104,55 @@ theorem frage_nach_eileiterschwangerschaft :
     anspruchW { muster with bisher := [erfolglos, erfolglos, eileiter, erfolglos] } = .offen ∧
     anspruchW { muster with bisher :=
       [erfolglos, erfolglos, { eileiter with eileiterSpontanRueckgebildet := true }, erfolglos] } = .nein := by
+  decide
+
+open FMedG.Strafen in
+/-- **Frage:** Sie sind Ärztin oder Arzt und haben 2026 eine Kinderwunschbehandlung ohne die vorgeschriebene Zustimmung
+    durchgeführt. Drohen Ihnen mehr als 36 000 Euro Strafe? **Antwort:** Ja, bis zu 50 000 Euro, sofern die Tat nicht vor Gericht
+    strafbar ist. Für eine Tat von 2002 bis zum 23. Februar 2015 wären es höchstens 36 000 Euro gewesen. Über die Strafe
+    entscheidet der Landeshauptmann, nicht die Bezirkshauptmannschaft. -/
+theorem frage_strafe_arzt :
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .nein = .verwaltungsstrafe ⟨50000, 14⟩ ∧
+    rahmen .p23Behandlung ⟨2015, 2, 23⟩ .ja = .strafe ⟨36000, 14⟩ := by
+  decide
+
+open FMedG.Uebergang in
+/-- **Frage:** Sie sind zwei Frauen in Lebensgemeinschaft und hatten im Jänner 2015 eine Insemination mit Spendersamen. War
+    das damals schon erlaubt? **Antwort:** Ja, was Geschlecht und Spendersamen betrifft: Der Verfassungsgerichtshof hat diese
+    Verbote mit Ende 2014 aufgehoben. Die übrigen Voraussetzungen wie Beratung und Zustimmung sind dabei nicht geprüft. Am
+    31. Dezember 2014 war die Behandlung noch verboten. -/
+theorem frage_jaenner_2015 :
+    pruefenAm musterFrauen musterKeimzellen ⟨2015, 1, 15⟩ = .altErfuellt ∧
+    pruefenAm musterFrauen musterKeimzellen ⟨2014, 12, 31⟩ = .altUnzulaessig .gleichesGeschlecht := by
+  decide
+
+open FMedG.Aufzeichnungen in
+/-- **Frage:** Ihr Kind wurde 2012 mit einer Samenspende gezeugt, und Sie haben die Obsorge. Aus medizinischen Gründen
+    möchten Sie Auskunft über den Spender. Genügt ein Antrag bei der Klinik? **Antwort:** Nein. Für Behandlungen vor dem
+    24. Februar 2015 muss auch das Pflegschaftsgericht zustimmen, so liest das Modell die Übergangsregel. Voraussetzung ist ein
+    medizinisch begründeter Ausnahmefall zum Wohl des Kindes. Stellen Sie den Antrag beim Bezirksgericht und legen Sie die
+    ärztliche Begründung bei. -/
+theorem frage_auskunft_altfall :
+    ausnahmeAuskunft ⟨2012, 6, 1⟩ .ja false = .nurMitPflegschaftsgericht ∧
+    ausnahmeAuskunft ⟨2012, 6, 1⟩ .ja true = .erteilen := by
+  decide
+
+open FMedG.Aufzeichnungen in
+/-- **Frage:** Sie führen eine Kinderwunschklinik und haben Unterlagen über eine Behandlung vom 1. März 2000. Dürfen Sie
+    diese am 25. Dezember 2026 vernichten? **Antwort:** Nein. Die 30 Jahre laufen noch; das Modell rechnet sie ab dem
+    Behandlungstag. Danach müssen Sie die Unterlagen an den Landeshauptmann übermitteln, nicht vernichten. -/
+theorem frage_unterlagen_2000 :
+    pflichtAm .behandlung ⟨2000, 3, 1⟩ ⟨2026, 12, 25⟩ false = .aufbewahren ∧
+    pflichtAm .behandlung ⟨2000, 3, 1⟩ ⟨2030, 3, 2⟩ false = .anLandeshauptmannUebermitteln := by
+  decide
+
+open FMedG.Einrichtung FMedG.Zulaessigkeit in
+/-- **Frage:** Sie sind Frauenärztin oder Frauenarzt und melden dem Landeshauptmann, dass Sie In-vitro-Fertilisationen in
+    Ihrer Ordination durchführen wollen. Reicht das? **Antwort:** Nein. Eine Meldung genügt nur für die Insemination mit dem Samen
+    des Partners. Für die In-vitro-Fertilisation braucht es eine zugelassene Krankenanstalt. -/
+theorem frage_meldung_ivf :
+    erforderlich .vereinigungAusserhalb .desPaares = .zulassung ∧
+    erforderlich .samenEinbringen .desPaares = .meldung := by
   decide
 
 end AustrianLawLean.Fragen.Kinderwunsch

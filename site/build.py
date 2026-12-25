@@ -1797,6 +1797,7 @@ FRAGEN_GRUPPE = {
     "Feuerwehr": 6, "Jagdgesetze": 4, "Bienen": 4,
     "FeuerwehrLaender": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
+    "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "GemeindeSitzung": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean

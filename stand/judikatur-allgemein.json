@@ -1748,6 +1748,68 @@
       "dateien": [
         "AustrianLawLean/TSchischG/Fortbildung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LVergRG Krnt 2018 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LVergKG Slbg 2018 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LVergRG Stmk 2012 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "LVWGT_KA_20240918_KLVwG_1495_3_2024_00@2026-11-24",
+        "LVWGT_KA_20240313_KLVwG_367_4_2024_00@2026-07-16",
+        "LVWGT_KA_20240122_KLVwG_118_2_2024_00@2025-11-17",
+        "LVWGT_KA_20240108_KLVwG_2448_12_2023_00@2024-08-23",
+        "LVWGT_KA_20230307_KLVwG_1961_8_2022_00@2024-07-10",
+        "LVWGT_KA_20220908_KLVwG_1157_4_2022_00@2024-07-10",
+        "LVWGT_KA_20220704_KLVwG_820_7_2022_00@2024-01-30",
+        "LVWGT_KA_20220310_KLVwG_94_5_2022_00@2024-07-10",
+        "LVWGT_KA_20210729_KLVwG_1037_5_2021_00@2023-10-13"
+      ],
+      "norm": "SHG Krnt 2021",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Anspruch.lean",
+        "AustrianLawLean/KtnSHG/Einsatz.lean",
+        "AustrianLawLean/KtnSHG/Ersatz.lean",
+        "AustrianLawLean/KtnSHG/Kuerzung.lean",
+        "AustrianLawLean/KtnSHG/Lebensunterhalt.lean",
+        "AustrianLawLean/KtnSHG/Verfahren.lean",
+        "AustrianLawLean/KtnSHG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG Krnt 2021",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Anspruch.lean",
+        "AustrianLawLean/KtnSHG/Einsatz.lean",
+        "AustrianLawLean/KtnSHG/Ersatz.lean",
+        "AustrianLawLean/KtnSHG/Kuerzung.lean",
+        "AustrianLawLean/KtnSHG/Lebensunterhalt.lean",
+        "AustrianLawLean/KtnSHG/Verfahren.lean",
+        "AustrianLawLean/KtnSHG/Zuschlaege.lean"
+      ]
     }
   ]
 }

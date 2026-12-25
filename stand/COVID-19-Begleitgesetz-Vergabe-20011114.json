@@ -1,0 +1,44 @@
+{
+  "gesetzesnummer": "20011114",
+  "indizes": [
+    "97 Öffentliches Auftragswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "COVID-19 Begleitgesetz Vergabe",
+      "gesetzesnummer": "20011114",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40228748",
+      "ausser_kraft": "2023-06-30",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ],
+      "historisch": [
+        "NOR40222489"
+      ]
+    },
+    {
+      "kurz": "COVID-19 Begleitgesetz Vergabe",
+      "gesetzesnummer": "20011114",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40222491",
+      "ausser_kraft": "2023-06-30",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "COVID-19 Begleitgesetz Vergabe",
+      "gesetzesnummer": "20011114",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40249127",
+      "ausser_kraft": "2023-06-30",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    }
+  ]
+}
