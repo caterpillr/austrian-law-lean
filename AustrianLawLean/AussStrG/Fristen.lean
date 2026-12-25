@@ -113,9 +113,11 @@ def rechtzeitigBeiPost (ende aufgabe einlangen : Tag) (anZustaendigesGerichtAdre
   else if anZustaendigesGerichtAdressiert then .offen
   else .nein
 
-/-- § 222 ZPO ist ausgenommen: Kein Zeitraum hemmt. Die Tagesfrist ist genau das Notfristende der ZPO ohne Hemmung. -/
+/-- § 222 ZPO ist ausgenommen: Kein Zeitraum hemmt. Die Tagesfrist, mit dem Neubeginn nach § 1 1. COVID-19-JuBG (`letzterTag`), ist genau das
+Notfristende der ZPO ohne Hemmung. `tagesfrist23` selbst rechnet den Neubeginn nicht: Die Module zum Freiheitsentzug, auf die § 1 Abs 1 nicht
+anzuwenden ist, benützen sie. -/
 theorem keine_hemmung (k : Fristkalender) (v : Rechtsmittelverfahren) (b tage : Tag) :
-    tagesfrist23 k b tage = notfristEndeTag k v Notfristlage.ohneHemmung b tage := by
+    Grundlagen.GerichtsfristFruehjahr2020.letzterTag (fun a => tagesfrist23 k a tage) b = notfristEndeTag k v Notfristlage.ohneHemmung b tage := by
   cases v <;> rfl
 
 /-- Vierzehn Tage ab dem 10. Juli 2026: im Außerstreitverfahren endet die Frist am 24. Juli; ein Revisionsrekurs der ZPO (mit § 222) endete erst nach dem 17. August. -/

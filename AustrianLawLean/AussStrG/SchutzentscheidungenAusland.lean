@@ -7,6 +7,7 @@ import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.AussStrG.Durchsetzung
 import AustrianLawLean.AussStrG.Geltung
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Anerkennung, Vollstreckbarerklärung und Durchsetzung ausländischer Schutzentscheidungen (§§ 131a bis 131g AußStrG)
@@ -98,6 +99,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 131a bis 131g AußStrG (ausländische Schutzentscheidungen: Anerkennung, Vollstreckbarerklärung, Durchsetzung) | `ausstr_anerkennung131b`, `ausstr_frist131c`, `ausstr_durchsetzung131g`
 
 namespace AustrianLawLean.AussStrG.SchutzentscheidungenAusland
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -214,12 +217,13 @@ structure Rekurslage131c where
 def rekursmonate131c (l : Rekurslage131c) : Wertung := Wertung.und (Wertung.ofBool l.gewoehnlicherAufenthaltImAusland) l.ersteBeteiligungsmoeglichkeit
 
 /-- **§ 131c Abs 3 mit § 23 und § 46 Abs 1:** Die eigene Frist für das Rekursmodul (Rekurs und Beantwortung, jeweils ab der eigenen Zustellung `zustellung`); gegen eine Entscheidung zweiter Instanz keine eigene. Ist offen, ob zwei
-    Monate gelten, und führen beide zum selben Ende, steht es fest, sonst `unbekannt`. -/
+    Monate gelten, und führen beide zum selben Ende, steht es fest, sonst `unbekannt`. War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1 -/
 def eigenfrist131c (k : Fristkalender) (zustellung : Datum) (l : Rekurslage131c) (gegenEntscheidungErsterInstanz : Bool) : Eigenfrist46 :=
   if !gegenEntscheidungErsterInstanz then .keine
   else
-    let eins := monatsfrist23 k zustellung 1
-    let zwei := monatsfrist23 k zustellung 2
+    let eins := letzterTag (fun a => monatsfrist23 k (Datum.ofTag a) 1) zustellung.toTag
+    let zwei := letzterTag (fun a => monatsfrist23 k (Datum.ofTag a) 2) zustellung.toTag
     match rekursmonate131c l with
     | .nein => .endet eins
     | .ja => .endet zwei
@@ -385,5 +389,15 @@ theorem ausstr_durchsetzung131g :
     unmittelbarerZwang131g ⟨2026, 3, 1⟩ true .ja = some .ausgeschlossen ∧ unmittelbarerZwang131g ⟨2026, 3, 1⟩ false .ja = some .besteht ∧
     unmittelbarerZwang131g ⟨2026, 3, 1⟩ false .nein = some .ausgeschlossen ∧ unmittelbarerZwang131g ⟨2026, 3, 1⟩ false .offen = some .offen ∧
     absehen131g ⟨2026, 3, 1⟩ .ja = some .besteht ∧ absehen131g ⟨2026, 3, 1⟩ .nein = some .ausgeschlossen := by decide
+
+/-- **Frühjahr 2020, Monatsfrist:** Die einmonatige Frist läuft ab 1. 5. neu und endet rechnerisch am Pfingstmontag, 1. 6.; letzter Tag ist der 2. 6. Zustellung am 20. 2.: 20. 3., abgelaufen. -/
+theorem monatsfrist131c_fruehjahr2020 :
+    letzterTag (fun a => monatsfrist23 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.Grundlagen.Datum.ofTag a) 1) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 2) = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2) ∧
+    letzterTag (fun a => monatsfrist23 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.Grundlagen.Datum.ofTag a) 1) (AustrianLawLean.AVG.Fristen.tagNr 2020 2 20) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) := by decide +kernel
+
+/-- **Frühjahr 2020, § 131c Abs 3:** Zustellung am 2. 3.: ein Monat bis 2. 6., zwei Monate bis 1. 7. -/
+theorem eigenfrist131c_fruehjahr2020 :
+    eigenfrist131c (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) ⟨false, .nein⟩ true = .endet (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2) ∧
+    eigenfrist131c (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) ⟨true, .ja⟩ true = .endet (AustrianLawLean.AVG.Fristen.tagNr 2020 7 1) := by decide +kernel
 
 end AustrianLawLean.AussStrG.SchutzentscheidungenAusland

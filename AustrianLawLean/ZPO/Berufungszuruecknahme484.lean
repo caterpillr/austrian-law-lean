@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Berufungsverhandlung479
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Zurücknahme der Berufung, Ehesachen, Vortrag und Beweisaufnahme (§§ 483a bis 489 ZPO)
@@ -97,7 +98,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 483a (8 T
 
 **Rechtsprechung:** OGH RS0127189: »Im Eheverfahren ist nach Schluss der mündlichen Verhandlung erster Instanz eine Zurücknahme der Klage nur mit Zustimmung der beklagten Partei zulässig. Eine Zurücknahme der Klage unter Anspruchsverzicht genügt nicht.«
 
-**Modell:** `klagsruecknahmeEhesacheNachWortlaut` sagt nach dem Schluss zur Rücknahme mit bloßem Verzicht nichts (‚nicht geregelt‘); `klagsruecknahmeEhesacheNachRechtsprechung` schließt sie aus (‚nur mit Zustimmung‘ ist eine notwendige Bedingung: ohne Zustimmung nach dem Schluss `ausgeschlossen`, mit Zustimmung gilt der Wortlaut). RS0042005 nennt keinen Zeitpunkt; ob sie auch vor dem Schluss gilt, steht in der Eingabe `LesartVerzicht`. RS0042018 betrifft den rechtskräftigen Verschuldensausspruch; ob sie auf jeden anderen teilrechtskräftigen Ausspruch übertragen wird, ist eine Verallgemeinerung (Eingabe `verallgemeinerung` ohne Voreinstellung). Der Satz `ehesache_wortlaut_und_rechtsprechung` zeigt den Unterschied nach dem Schluss, `lesarten_verzicht_unterscheiden` den vor dem Schluss, `ehesache_teilrechtskraft_lesarten` die Lesarten zur Teilrechtskraft.
+**Modell:** `klagsruecknahmeEhesacheNachWortlaut` sagt nach dem Schluss zur Rücknahme mit bloßem Verzicht nichts (‚nicht geregelt‘); `klagsruecknahmeEhesacheNachRechtsprechung` schließt sie aus (‚nur mit Zustimmung‘ ist eine notwendige Bedingung: ohne Zustimmung nach dem Schluss `ausgeschlossen`, mit Zustimmung gilt der Wortlaut). RS0042005 nennt keinen Zeitpunkt; ob sie auch vor dem Schluss gilt, steht in der Eingabe `LesartVerzicht`. RS0042018 betrifft den rechtskräftigen Verschuldensausspruch; ob sie auf jeden anderen teilrechtskräftigen Ausspruch übertragen wird, ist eine Verallgemeinerung (Eingabe ‚Verallgemeinerung‘ ohne Voreinstellung). Der Satz `ehesache_wortlaut_und_rechtsprechung` zeigt den Unterschied nach dem Schluss, `lesarten_verzicht_unterscheiden` den vor dem Schluss, `ehesache_teilrechtskraft_lesarten` die Lesarten zur Teilrechtskraft.
 
 ### Zurücknahme der Berufung nach der Entscheidung
 **Art:** Ergänzung
@@ -124,7 +125,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 483a (8 T
 
 **Rechtsprechung:** OGH RS0042256: »Bei Bedenken gegen die Beweiswürdigung des Prozeßgerichtes ist das Berufungsgericht verpflichtet, die Beweisaufnahme durch Parteienvernehmung, und zwar auch dann zu wiederholen, wenn das Prozeßgericht eine der Parteien unter Eid vernommen hat; nur darf das Berufungsgericht nicht die Partei unter Eid vernehmen.«
 
-**Modell:** `eidlicheVernehmungGesperrt` bildet die Bedingungen des Abs 3 ab; `eidlicheVernehmungNachRechtssatz` schließt die eidliche Vernehmung durch das Berufungsgericht nach dem Rechtssatz aus. Der Rechtssatz beruht auf einer Entscheidung von 1925; Abs 1 ist laut Anmerkung des RIS 1983 aufgehoben, ob der Rechtssatz daneben noch gilt, wurde nicht geprüft; die Eingabe `rechtssatzGiltNoch` führt das ohne Voreinstellung (`ja`: `ausgeschlossen`, `nein`: ‚nicht geregelt‘, `offen`: `offen`). Die Aufforderung zur Wiederholung der Parteienvernehmung (`parteienvernehmungWiederholen`) folgt derselben Eingabe. Der Satz `eid_wortlaut_und_rechtssatz` zeigt den Unterschied.
+**Modell:** `eidlicheVernehmungGesperrt` bildet die Bedingungen des Abs 3 ab; `eidlicheVernehmungNachRechtssatz` schließt die eidliche Vernehmung durch das Berufungsgericht nach dem Rechtssatz aus. Der Rechtssatz beruht auf einer Entscheidung von 1925; Abs 1 ist laut Anmerkung des RIS 1983 aufgehoben, ob der Rechtssatz daneben noch gilt, wurde nicht geprüft; die Eingabe ‚Rechtssatz gilt noch‘ führt das ohne Voreinstellung (`ja`: `ausgeschlossen`, `nein`: ‚nicht geregelt‘, `offen`: `offen`). Die Aufforderung zur Wiederholung der Parteienvernehmung (`parteienvernehmungWiederholen`) folgt derselben Eingabe. Der Satz `eid_wortlaut_und_rechtssatz` zeigt den Unterschied.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -171,6 +172,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 483a bis 489 ZPO, OGH RS0127189, RS0104364, RS0042041, RS0042075, RS0043461, RS0040667, RS0042256 | `ehesache_wortlaut_und_rechtsprechung`, `zuruecknahme_wortlaut_und_rechtsprechung`, `kostenantrag484_beispiele`, `abweichung488_beispiele`, `eid_wortlaut_und_rechtssatz`
 
 namespace AustrianLawLean.ZPO.Berufungszuruecknahme484
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -381,9 +384,11 @@ def kostenfestsetzungUebertragbar (o : Organ484) : Ausgang :=
   | .vorsitzenderAlsEinzelrichter => .nichtGeregelt
 
 /-- Das Ende der Notfrist für den Kostenantrag: 28 Tage (vier Wochen) ab der Zustellung der Verständigung (`Bevollmaechtigte34.tagesfristEnde`; der Zustellungstag zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p484/abs3/satz3 -/
 def kostenantragFristEnde (k : Fristkalender) (verstaendigung : Tag) : Tag :=
-  tagesfristEnde k verstaendigung 28
+  letzterTag (fun a => tagesfristEnde k a 28) verstaendigung
 
 /-- **§ 484 Abs 3 Satz 3:** Der Kostenantrag ist bei sonstigem Ausschluss bei der mündlichen Berufungsverhandlung, wenn aber keine abgehalten worden ist, binnen einer Notfrist von vier Wochen nach Verständigung des Berufungsgegners von der Zurücknahme durch das Gericht zu stellen. `besteht`: rechtzeitig; `ausgeschlossen`: Ausschluss (nicht in der Verhandlung oder nach Fristende gestellt); ‚nicht geregelt‘: Es wurde noch nicht verständigt, die Frist läuft nicht.
     * @key p484/abs3/satz3 -/

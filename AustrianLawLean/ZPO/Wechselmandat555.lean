@@ -2,6 +2,7 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Rekursverfahren521
 import AustrianLawLean.ZPO.Fristberechnung125
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Wechselmandatsverfahren: Zahlungsauftrag, Einwendungen und Urteil (§§ 555 bis 559 ZPO)
@@ -40,7 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 555 (12 Treffer), § 556 (2 Treffer), § 557 (77 Treffer), § 559 (19 Treffer); § 558 (0 Treffer: Unter dieser Norm ist im RIS nichts verzeichnet; ob es Rechtsprechung gibt, die die Bestimmung anders zitiert, ist damit nicht geprüft). Je Paragraph höchstens zehn Rechtssätze gelesen, die übrigen Treffer nicht (die gelesenen sind nur ein Ausschnitt). Nicht abgefragt: VwGH und VfGH. Sehr alte Rechtssätze (letzte Entscheidung vor 1990) sind in den Einordnungen mit dem Jahr genannt; wo ein Rechtssatz im Modell eine Wirkung hat, steht die Eingabe `rechtssatzGiltHeute` ohne Voreinstellung (§ 559: RS0044420). Rechtssätze im Wortlaut:
+Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 555 (12 Treffer), § 556 (2 Treffer), § 557 (77 Treffer), § 559 (19 Treffer); § 558 (0 Treffer: Unter dieser Norm ist im RIS nichts verzeichnet; ob es Rechtsprechung gibt, die die Bestimmung anders zitiert, ist damit nicht geprüft). Je Paragraph höchstens zehn Rechtssätze gelesen, die übrigen Treffer nicht (die gelesenen sind nur ein Ausschnitt). Nicht abgefragt: VwGH und VfGH. Sehr alte Rechtssätze (letzte Entscheidung vor 1990) sind in den Einordnungen mit dem Jahr genannt; wo ein Rechtssatz im Modell eine Wirkung hat, steht die Eingabe ‚gilt der Rechtssatz heute noch‘ ohne Voreinstellung (§ 559: RS0044420). Rechtssätze im Wortlaut:
 * § 555, OGH **RS0037359** (`ECLI:AT:OGH0002:1979:RS0037359`, 1Ob752/79; 2Ob641/85; 8Ob562/87; 7Ob670/87; 8Ob2328/96b; 8Ob255/00h; 8Ob25/07w; 8Ob117/22x; 2022-09-27): »Ferialsachen sind gemäß § 224 Abs 1 Z 1 ZPO Wechselstreitigkeiten schlechthin, das sind Klagen, womit wechselmäßige Ansprüche geltend gemacht werden, also Klagen wegen Ansprüche aus einem wechselrechtlichen Skripturakt. Solche Ansprüche sind ohne Rücksicht darauf, ob sie im besonderen Wechselmandatverfahren geltend gemacht werden oder nicht, Ferialsachen.« Einordnung: Wechselstreitigkeiten schlechthin sind Ferialsachen nach § 224 Abs 1 Z 1, gleichgültig, ob sie im Mandatsverfahren geltend gemacht werden (Entscheidungen von 1979 bis 2022); Regelung des § 224, nicht modelliert.
 * § 555, OGH **RS0039442** (`ECLI:AT:OGH0002:1980:RS0039442`, 1Ob664/80; 2Ob525/81; 7Ob694/86; 8Ob59/89; 8Ob325/99y; 1Ob42/02m; 8Ob113/03f; 8Ob80/08k; 2008-07-10): »Im Wechselprozeß ist es dem Kläger ohne Klagsänderung verwehrt, bei Verneinung des wechselrechtlichen Anspruches diesen auf das Grundgeschäft zu stützen; die bloße Replik auf die nach Wechselrecht zulässigen Einwendungen steht ihm aber zu.« Einordnung: Im Wechselprozess darf der Kläger bei Verneinung des wechselrechtlichen Anspruchs ohne Klagsänderung nicht auf das Grundgeschäft ausweichen (Entscheidungen von 1980 bis 2008); modelliert in `ausspruchUeberZahlungsauftrag558` (Spruch `aufgehobenUndAusGrundgeschaeftVerurteilt`).
 * § 555, OGH **RS0102880** (`ECLI:AT:OGH0002:1996:RS0102880`, ZPO § 555; 1996-09-26): »Informationen zu § 555 ZPO Aufgehoben durch § 36 Z 16 KSchG nach Maßgabe des Übergangsrechts § 33 Abs 2 Z 4 KSchG.« Einordnung: Hinweis des Rechtssatzes: »Aufgehoben durch § 36 Z 16 KSchG nach Maßgabe des Übergangsrechts« (einzige Entscheidung 1996); der geltende Text enthält einen § 555 (Fassung `NOR40229295`), ob und in welchem Umfang die frühere Fassung galt, ist nicht geprüft; keine Wirkung im Modell, siehe Spannungen.
@@ -52,7 +53,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 555 (12 T
 * § 555, OGH **RS0041313** (`ECLI:AT:OGH0002:1972:RS0041313`, 5Ob275/71 (5Ob276/71 - 5Ob278/71); 1972-01-25): »Dreitägige Leistungsfrist gemäß § 555 ZPO auch dann, wenn das Verfahren über einen Wechselzahlungsauftrag als Prüfungsprozeß nach §§ 110, 113 KO fortgesetzt wird.« Einordnung: Dreitägige Leistungsfrist auch bei Fortsetzung als Prüfungsprozess nach §§ 110, 113 KO (einzige Entscheidung 1972); die geltende Frist beträgt 14 Tage, siehe Spannungen.
 * § 555, OGH **RS0044721** (`ECLI:AT:OGH0002:1961:RS0044721`, 1Ob292/61; 1961-06-28): »Das Gericht kann bei Einklagung eines zu früh fällig gestellten Blankoakzeptes den richtigen Zahlungstag festsetzen.« Einordnung: Das Gericht kann bei Einklagung eines zu früh fällig gestellten Blankoakzepts den richtigen Zahlungstag festsetzen (einzige Entscheidung 1961); Wechselrecht, nicht modelliert.
 * § 556, OGH **RS0108378** (`ECLI:AT:OGH0002:1997:RS0108378`, 8Ob86/97y; 1997-08-28): »Durch diese Bestimmung soll der Schutz des gutgläubigen Wechselregreßberechtigten erreicht werden, der nachträglich, also nach Fällung des Erkenntnisses, aber vor Einbringung des Wiedereinsetzungsantrages oder der Wiederaufnahmsklage seine wechselmäßigen Ansprüche an Dritte durch Ablauf der Zeit, zum Beispiel infolge Verjährung des Rückgriffsanspruches gegen Indossatare (Art 70 WG), ganz oder zum Teil verloren hat oder doch nicht mehr geltend machen kann.« Einordnung: Zweck des § 559: Schutz des gutgläubigen Wechselregressberechtigten, der nach Fällung des Erkenntnisses, aber vor Einbringung des Wiedereinsetzungsantrags oder der Wiederaufnahmsklage seine Ansprüche durch Zeitablauf verloren hat (einzige Entscheidung 1997); Auslegung der Voraussetzung in `wiedereinsetzungUndWiederaufnahme559`.
-* § 556, OGH **RS0044420** (`ECLI:AT:OGH0002:1960:RS0044420`, 1Ob364/60; 1Ob365/60; 1Ob366/60; 4Ob521/62; 6Ob115/75; 1975-11-27): »Gegen einen Wechselzahlungsauftrag kann keine Wiederaufnahmsklage erhoben werden.« Einordnung: Gegen einen Wechselzahlungsauftrag kann keine Wiederaufnahmsklage erhoben werden (Entscheidungen von 1960 bis 1975); modelliert in `wiederaufnahmsklageGegenZahlungsauftrag559` mit der Eingabe `rechtssatzGiltHeute`, siehe Spannungen.
+* § 556, OGH **RS0044420** (`ECLI:AT:OGH0002:1960:RS0044420`, 1Ob364/60; 1Ob365/60; 1Ob366/60; 4Ob521/62; 6Ob115/75; 1975-11-27): »Gegen einen Wechselzahlungsauftrag kann keine Wiederaufnahmsklage erhoben werden.« Einordnung: Gegen einen Wechselzahlungsauftrag kann keine Wiederaufnahmsklage erhoben werden (Entscheidungen von 1960 bis 1975); modelliert in `wiederaufnahmsklageGegenZahlungsauftrag559` mit der Eingabe ‚gilt der Rechtssatz heute noch‘, siehe Spannungen.
 * § 557, OGH **RS0106423** (`ECLI:AT:OGH0002:1996:RS0106423`, 3Ob2359/96z; 3Ob50/19b; 2019-05-23): »Auch Beschlüsse können ihrem Inhalte nach auf Leistung, Feststellung oder Rechtsgestaltung gerichtet sein. Rechtsgestaltend ist ein Beschluß dann, wenn durch den Richterspruch selbst unmittelbar eine Änderung der Rechtslage durch Begründung, Änderung oder Aufhebung von Rechtsverhältnissen herbeigeführt wird. Weist nach Erhebung von Einwendungen gegen Wechselzahlungsaufträge das Gericht die Klage wegen Streitanhängigkeit zurück, so ist mit der Wirksamkeit des Beschlusses rechtsgestaltend der Wechselzahlungsauftrag als Exekutionstitel weggefallen.« Einordnung: Beschlüsse können auf Leistung, Feststellung oder Rechtsgestaltung gerichtet sein; weist das Gericht die Klage nach Einwendungen wegen Streitanhängigkeit zurück, wirkt der Beschluss rechtsgestaltend (Entscheidungen von 1996 bis 2019); Beschlusswirkungen, nicht modelliert.
 * § 557, OGH **RS0004611** (`ECLI:AT:OGH0002:1980:RS0004611`, 3Ob106/80; 3Ob182/93; 3Ob2397/96p; 3Ob251/05s; 3Ob145/09h; 1Ob58/13f; 2013-05-21): »Auf Grund eines noch nicht zugestellten Wechselzahlungsauftrages darf die Exekution zur Sicherstellung nicht bewilligt werden. An dieser Rechtslage hat auch das Konsumentenschutzgesetz nichts geändert.« Einordnung: Auf Grund eines noch nicht zugestellten Wechselzahlungsauftrags darf die Exekution zur Sicherstellung nicht bewilligt werden (Entscheidungen von 1980 bis 2013); modelliert in `sicherstellungsexekutionVorZustellung556`.
 * § 557, OGH **RS0016344** (`ECLI:AT:OGH0002:1980:RS0016344`, 1Ob791/79; 6Ob508/86 (6Ob509/86); 8Ob221/01k; 8Ob96/05h; 2006-08-03): »Das Begehren auf Zurückstellung der Vorteile aus einem nichtigen Wechseldiskontvertrag kann nicht im Wechselmandatsverfahren geltend gemacht werden.« Einordnung: Das Begehren auf Zurückstellung der Vorteile aus einem nichtigen Wechseldiskontvertrag kann nicht im Wechselmandatsverfahren geltend gemacht werden (Entscheidungen von 1980 bis 2006); betrifft den Gegenstand des Verfahrens, nicht modelliert.
@@ -89,7 +90,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 555 (12 T
 
 **Rechtsprechung:** OGH RS0044420, Entscheidungen von 1960 bis 1975: »Gegen einen Wechselzahlungsauftrag kann keine Wiederaufnahmsklage erhoben werden.«
 
-**Modell:** Der Rechtssatz schließt die Wiederaufnahmsklage gegen einen Zahlungsauftrag ganz aus, der Wortlaut des § 559 nur unter den dort genannten Voraussetzungen. Der Rechtssatz stammt aus 1975; ob er heute gilt, ist nicht geprüft. `wiederaufnahmsklageGegenZahlungsauftrag559` führt die Geltung als Eingabe `rechtssatzGiltHeute` ohne Voreinstellung; der Satz `urteil558_559_beispiele` zeigt die Wirkung.
+**Modell:** Der Rechtssatz schließt die Wiederaufnahmsklage gegen einen Zahlungsauftrag ganz aus, der Wortlaut des § 559 nur unter den dort genannten Voraussetzungen. Der Rechtssatz stammt aus 1975; ob er heute gilt, ist nicht geprüft. `wiederaufnahmsklageGegenZahlungsauftrag559` führt die Geltung als Eingabe ‚gilt der Rechtssatz heute noch‘ ohne Voreinstellung; der Satz `urteil558_559_beispiele` zeigt die Wirkung.
 
 ### Aufhebung des Zahlungsauftrags bei Verurteilung aus dem Grundgeschäft
 **Art:** Ergänzung
@@ -119,7 +120,7 @@ Das Modul `Wechselmandat555` bildet §§ 555 bis 559 in Definitionen und Sätzen
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). „Nur“ (§ 555 Abs 2) und „bis“ (§ 557 Abs 4) sind notwendige Bedingungen; „wenn“ ist hinreichend.
-* Die Voraussetzungen sind Wertungen ohne Voreinstellung; die 14-Tage-Frist (§ 556 Abs 3) rechnet über `Fristkalender` und `tagesfristEnde`, die Rechtzeitigkeit der Einwendungen über `rechtzeitigNachFrist` (§ 464 Abs 3 sinngemäß). Die Frist der Einwendungen ist keine Notfrist in einem Rechtsmittelverfahren; eine Hemmung nach § 222 Abs 1 rechnet sie nicht (`Rechtsmittelverfahren.anderes`; hätte sie eine, schlösse § 222 Abs 2 Satz 2 Z 1 für Wechselstreitigkeiten die Hemmung ohnehin aus, die Lage ist deshalb `wechselstreitigkeit`). Das Beispiel mit Fristende am Weihnachtstag in `frist556_beispiele` zeigt, dass der Zeitraum 24. Dezember bis 6. Jänner die Frist nicht verlängert.
+* Die Voraussetzungen sind Wertungen ohne Voreinstellung; die Zahlungsfrist (§ 556 Abs 3) rechnet über `Fristkalender` und `tagesfristEnde`, die Frist der Einwendungen (`einwendungsfristEnde556`) ebenso, aber mit dem Neubeginn am 1. Mai 2020 (§ 1 1. COVID-19-JuBG), die Rechtzeitigkeit der Einwendungen über `rechtzeitigNachFrist` (§ 464 Abs 3 sinngemäß). Die Frist der Einwendungen ist keine Notfrist in einem Rechtsmittelverfahren; eine Hemmung nach § 222 Abs 1 rechnet sie nicht (`Rechtsmittelverfahren.anderes`; hätte sie eine, schlösse § 222 Abs 2 Satz 2 Z 1 für Wechselstreitigkeiten die Hemmung ohnehin aus, die Lage ist deshalb `wechselstreitigkeit`). Das Beispiel mit Fristende am Weihnachtstag in `frist556_beispiele` zeigt, dass der Zeitraum 24. Dezember bis 6. Jänner die Frist nicht verlängert.
 * RS0044420 stützt sich auf Entscheidungen von 1960 bis 1975; ihre Geltung ist als Eingabe `rechtssatzGiltHeute` geführt.
 * Die dreitägige Leistungsfrist in OGH RS0044719 und RS0041313 stützt sich auf Entscheidungen von 1962 bis 1979; ob die Frist damals anders geregelt war, ist nicht geprüft (siehe Spannungen).
 
@@ -144,6 +145,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 555 bis 559 ZPO, OGH RS0044420, RS0004611, RS0044698, RS0120275, RS0044685, RS0115453, RS0040837, RS0044706 | `begehren555_beispiele`, `erlassung556_beispiele`, `erlassung556_auslandssitz`, `frist556_beispiele`, `verlaengerung556_unerheblich`, `rechtsmittel557_beispiele`, `verfahren557_beispiele`, `urteil558_559_beispiele`
 
 namespace AustrianLawLean.ZPO.Wechselmandat555
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -213,10 +216,18 @@ def zahlungsauftragZuErlassen556 (antragInDerKlage : Bool) (voraussetzungenNach5
 def verhandlungVorZahlungsauftrag556 (vorDerErlassung : Bool) : Ausgang :=
   if vorDerErlassung then .ausgeschlossen else .nichtGeregelt
 
-/-- **§ 556 Abs 3 Satz 1 (und § 555 Abs 1):** Das Ende der Frist von vierzehn Tagen nach Zustellung des Zahlungsauftrags, binnen der die beklagte Partei zu zahlen oder Einwendungen zu erheben hat (`Bevollmaechtigte34.tagesfristEnde`).
+/-- **§ 556 Abs 3 Satz 1 (und § 555 Abs 1):** Das Ende der Frist von vierzehn Tagen nach Zustellung des Zahlungsauftrags, binnen der die beklagte Partei zu zahlen oder Einwendungen zu erheben hat (`Bevollmaechtigte34.tagesfristEnde`). Diese Funktion rechnet die Frist zur Zahlung: Leistungsfristen
+    unterbricht § 1 Abs 1 1. COVID-19-JuBG nicht. Die Frist für Einwendungen rechnet `einwendungsfristEnde556`.
     * @key p556/abs3/satz1 -/
 def zahlungsfristEnde556 (k : Fristkalender) (zustellung : Tag) : Tag :=
   tagesfristEnde k zustellung 14
+
+/-- **§ 556 Abs 3 Satz 1, Einwendungen:** Der letzte Tag, an dem gegen den Zahlungsauftrag Einwendungen erhoben werden können: vierzehn Tage nach der Zustellung. Anders als die Frist zur
+    Zahlung (Leistungsfrist, `zahlungsfristEnde556`) ist sie eine verfahrensrechtliche Frist: War sie im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
+    * @key p556/abs3/satz1 -/
+def einwendungsfristEnde556 (k : Fristkalender) (zustellung : Tag) : Tag :=
+  letzterTag (fun a => tagesfristEnde k a 14) zustellung
 
 /-- **§ 556 Abs 3 Satz 2:** Diese Frist kann nicht verlängert werden; § 464 Abs 3 ist jedoch sinngemäß anzuwenden: Die Einwendungen sind rechtzeitig, wenn sie vom Zustellungstag an bis einschließlich zum Fristende (nach einem Antrag auf Verfahrenshilfe mit Rechtsanwaltsbeigebung: ab dem später beginnenden Fristlauf) eingebracht werden (`besteht`); später `ausgeschlossen`; vor der Zustellung ‚nicht geregelt‘; hängt der Fristbeginn an einem unentschiedenen Antrag, `offen`. Eine gewährte Verlängerung bleibt wirkungslos (`_verlaengerungGewaehrt`, Satz `verlaengerung556_unerheblich`).
     * @key p556/abs3/satz2 -/
@@ -419,5 +430,18 @@ theorem urteil558_559_beispiele :
     wiedereinsetzungUndWiederaufnahme559 true false .ja = .nichtGeregelt ∧
     wiederaufnahmsklageGegenZahlungsauftrag559 true .ja = .ausgeschlossen ∧ wiederaufnahmsklageGegenZahlungsauftrag559 true .nein = .nichtGeregelt ∧
     wiederaufnahmsklageGegenZahlungsauftrag559 true .offen = .offen ∧ wiederaufnahmsklageGegenZahlungsauftrag559 false .ja = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020, Einwendungen gegen den Wechselzahlungsauftrag:** Zustellung 6. 3.: 20. 3. (vor dem Inkrafttreten abgelaufen); 7. 3. (Ende wäre 23. 3.) und 30. 4.: 15. 5.; 1. 5.: gewöhnlich 15. 5. -/
+theorem einwendungsfrist556_fruehjahr2020 :
+    einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 6) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 7) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 1) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) := by decide +kernel
+
+/-- Ohne Antrag auf Verfahrenshilfe und ab der Zustellung sind die Einwendungen genau dann rechtzeitig, wenn sie nicht nach dem Fristende einlangen. -/
+theorem einwendungenRechtzeitig556_iff_fristende (k : Fristkalender) (z t : Tag) (v : Bool) (h : z ≤ t) :
+    einwendungenRechtzeitig556 k z t .keiner v = .besteht ↔ t ≤ einwendungsfristEnde556 k z := by
+  unfold einwendungenRechtzeitig556 einwendungsfristEnde556
+  rw [ZPO.Rekursverfahren521.rechtzeitigNachFrist_keiner_iff _ _ _ _ _ _ h, ZPO.Fristberechnung125.notfristEndeTag_ohne_hemmung _ _ _ _ _ (by decide)]
 
 end AustrianLawLean.ZPO.Wechselmandat555
