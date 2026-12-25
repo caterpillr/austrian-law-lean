@@ -21,7 +21,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit dem 1. Juli 2025 (§ 22 Abs 1). Anträge auf Einleitung, die davor eingebracht wurden, richten sich nach dem Gesetz von 1975
-(§ 22 Abs 3). Die Funktionen mit Stichtag geben davor `none`.
+(§ 22 Abs 3). `stattgeben` gibt davor `none`, `loeschung` für Anmeldungen davor `offen`; die übrigen Funktionen haben kein Datum und geben das
+heutige Recht wieder.
 
 ## Rechtsprechung
 
@@ -37,7 +38,8 @@ VfGH E714/2025 (10. März 2026, ECLI:AT:VFGH:2026:E714.2025) zum VolksbegehrenG 
   dasselbe Ende. Ist dieser Tag ein Sonntag (2028), ist bis zum nächsten Werktag offen.
 
 **Annahmen (Lesarten):**
-(1) Die Worte der Kurzbezeichnung zählt der Aufrufer; was ein Wort ist, ist nicht gerechnet.
+(1) Die Worte der Kurzbezeichnung zählt der Aufrufer; was ein Wort ist, ist nicht gerechnet. § 3 Abs 5 (Wählerevidenz, Wahlberechtigung der
+Vertreter) wird bei der Zulassung mitgeprüft, obwohl § 4 Abs 2 nur § 3 Abs 2 und 3 nennt.
 (2) § 4 Abs 1 („innerhalb von zwei Wochen“) ist eine Pflicht der Behörde ohne genannte Rechtsfolge und nicht gerechnet.
 (3) Ob der Einleitungsantrag an einem freien 31. Dezember noch am nächsten Werktag rechtzeitig ist (§ 33 Abs 2 AVG), ist offen.
 
@@ -45,7 +47,9 @@ VfGH E714/2025 (10. März 2026, ECLI:AT:VFGH:2026:E714.2025) zum VolksbegehrenG 
 
 * Die Muster der Anlagen 1 bis 4, die Registrierung im Zentralen Wählerregister (§ 4 Abs 3 und 5), die elektronische Abgabe (§ 6 Abs 1 Z 1),
   die Aufbewahrung und Vernichtung der Formulare (§ 6 Abs 3) und die Zuständigkeit der Gemeinde (§ 6 Abs 6).
-* Die Hinzurechnung alter Unterstützungserklärungen (§ 22 Abs 4) steht in `KtnVbegG.Ergebnis`.
+* Ob alte Unterstützungserklärungen gültig sind (§ 22 Abs 4): sie zählen für § 7 und § 15, `stattgeben` erhält die Summe als Eingabe.
+* § 4 Abs 5: Nach Einbringung des Einleitungsantrags sind keine weiteren Unterstützungserklärungen online oder vorgemerkt möglich; und nach
+  Ablauf der Frist des § 4 Abs 7 ist die Registrierung gelöscht. `darfUnterstuetzen` und `stattgeben` prüfen beides nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -135,12 +139,13 @@ def letzterTagAntrag (anmeldung : Datum) : Datum := ⟨anmeldung.jahr + 1, 12, 3
 
 /-- § 4 Abs 7: Ist die Registrierung zu löschen? Ohne rechtzeitigen Antrag nach Ablauf des 31. Dezember des Folgejahres, oder wenn der
     Antrag unanfechtbar abgewiesen ist. `antrag` ist der Tag des Einleitungsantrags, falls gestellt. Ist der 31. Dezember ein freier Tag, ist
-    bis zum nächsten Werktag `offen` (§ 33 Abs 2 AVG, Lesart). -/
+    bis zum nächsten Werktag `offen` (§ 33 Abs 2 AVG, Lesart). Anmeldungen vor dem 1. Juli 2025 sind `offen`. -/
 def loeschung (anmeldung : Datum) (antrag : Option Datum) (abweisungUnanfechtbar : Bool) (heute : Datum) : Wertung :=
   let verspaetet := (Fristende.rechtzeitigMitOderOhneVerschiebung (letzterTagAntrag anmeldung) (antrag.getD heute)).nicht
-  match antrag with
-  | none => verspaetet
-  | some _ => if abweisungUnanfechtbar then .ja else verspaetet
+  if !Datum.le geltungsbeginn anmeldung then .offen
+  else match antrag with
+    | none => verspaetet
+    | some _ => if abweisungUnanfechtbar then .ja else verspaetet
 
 /-- Anmeldung 2027: der 31. Dezember 2028 ist ein Sonntag, der 1. Jänner 2029 ein Feiertag: bis zum 2. Jänner 2029 ist `offen`, ab dem 3. ist
     ohne Antrag zu löschen. Anmeldung 2028 (31. Dezember 2029, ein Montag): ab dem 1. Jänner 2030 zu löschen. -/
@@ -151,7 +156,8 @@ theorem loeschung_grenze :
     loeschung ⟨2027, 12, 30⟩ none false ⟨2028, 12, 31⟩ = .nein ∧
     loeschung ⟨2028, 1, 4⟩ none false ⟨2029, 12, 31⟩ = .nein ∧ loeschung ⟨2028, 1, 4⟩ none false ⟨2030, 1, 1⟩ = .ja ∧
     loeschung ⟨2027, 1, 4⟩ (some ⟨2028, 12, 31⟩) false ⟨2029, 6, 1⟩ = .nein ∧
-    loeschung ⟨2027, 1, 4⟩ (some ⟨2027, 6, 1⟩) true ⟨2027, 7, 1⟩ = .ja := by
+    loeschung ⟨2027, 1, 4⟩ (some ⟨2027, 6, 1⟩) true ⟨2027, 7, 1⟩ = .ja ∧
+    loeschung ⟨2025, 6, 30⟩ none false ⟨2027, 1, 1⟩ = .offen := by
   decide +kernel
 
 /-- Die Rücknahme der Anmeldung endet mit dem Antrag, die des Antrags mit der Entscheidung. -/
@@ -193,7 +199,7 @@ structure Einleitungsantrag where
   schriftlich : Bool
 
 /-- § 7 Abs 2: stattgeben, wenn § 5 Abs 2 erfüllt ist und mindestens 2 000 Unterstützungserklärungen vorliegen; sonst abweisen.
-    `none` vor dem 1. Juli 2025 (§ 22 Abs 3). -/
+    `none` vor dem 1. Juli 2025 (§ 22 Abs 3). `unterstuetzungen` zählt auch die gültigen Erklärungen aus der Zeit davor (§ 22 Abs 4). -/
 def stattgeben (eingebracht : Datum) (a : Einleitungsantrag) (unterstuetzungen : Nat) : Option Bool :=
   if Datum.le geltungsbeginn eingebracht then
     some (a.schriftlich && a.textWieAngemeldet && a.kurzbezeichnungWieAngemeldet && a.vertreterMitUnterschriften

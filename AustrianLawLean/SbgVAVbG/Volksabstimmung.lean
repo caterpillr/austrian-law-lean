@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.ARG.Feiertage
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Landesverfassung.Volksrechte
@@ -48,7 +49,7 @@ Abgefragt am 25. Dezember 2026 im RIS beim Verfassungsgerichtshof, beim Verwaltu
 
 * **Gleichstand: Das Gesetz lässt die Kundmachung unterbleiben (`gleichstand_keine_kundmachung`).** § 17 Abs 1 veranlasst die Kundmachung nur,
   wenn die Frage „überwiegend bejaht“ wird. Die Tabelle `Volksrechte.abstimmungsfolge` führt den Gleichstand als vom Verfassungstext nicht
-  geregelt; das Ausführungsgesetz regelt ihn durch ‚andernfalls‘.
+  geregelt; das Ausführungsgesetz regelt ihn durch „andernfalls“.
 * **Ein Kuvert mit ‚ja‘ und ‚nein‘ zählt als eine ungültige Stimme (`kuvert_ja_nein_ungueltig`)**, gleich viele Zettel es sonst enthält und in
   welcher Reihenfolge (`kuvert_reihenfolge`).
 * **Ein gültiger Zettel neben einem Zettel, dessen Bezeichnung Zweifel weckt, ist offen (`kuvert_zweifel_offen`):** § 11 Abs 5 zählt dann nicht,
@@ -59,7 +60,7 @@ Abgefragt am 25. Dezember 2026 im RIS beim Verfassungsgerichtshof, beim Verwaltu
 (2) ‚Bezeichnung‘ in § 12 Abs 1 lit c ist der Kreis oder das Wort: Ist weder ‚ja‘ noch ‚nein‘ angezeichnet, ist der Zettel ungültig.
 (3) Sind alle Zettel eines Kuverts ungültig, zählt das Kuvert als ein ungültiger Stimmzettel (§ 12 Abs 3 sagt es nur für das leere Kuvert).
 (4) Die Einspruchsfrist von zwei Wochen endet am vierzehnten Tag nach dem Ereignis. Ein Ende an einem Sonntag oder Feiertag wird nicht
-verschoben (§ 20 Abs 1). Für ein Ende am Samstag sagt das Gesetz nichts; ob dann das AVG (§ 33 Abs 2) oder die Landtagswahlordnung
+verschoben (§ 20 Abs 1). Ein Samstag, der Feiertag ist, ist ein öffentlicher Ruhetag und wird ebenso nicht verschoben. Für ein Ende an einem anderen Samstag sagt das Gesetz nichts; ob dann das AVG (§ 33 Abs 2) oder die Landtagswahlordnung
 (§ 96, „sinngemäß“) eine Verschiebung bringt, ist nicht gelesen: bis zum folgenden Werktag ist das Ergebnis `offen`.
 
 ## Nicht modelliert
@@ -149,7 +150,8 @@ theorem ausschreibung_grenzen :
 
 /-! ## Einsicht (§ 7 Abs 5) -/
 
-/-- § 7 Abs 5 Satz 3: zehn Tage mit je wenigstens vier Stunden Einsicht. `stunden`: Stunden je Tag, an dem Einsicht möglich war. -/
+/-- § 7 Abs 5 Satz 3: zehn Tage mit je wenigstens vier Stunden Einsicht. `stunden`: Stunden je Tag, an dem Einsicht möglich war. Satz 2 verlangt die Auflage nur, wenn die Länge des Gesetzesantrages einen
+    Anschlag nicht zulässt; ob das so ist, prüft die Funktion nicht. -/
 def einsichtReicht (stunden : List Nat) : Bool :=
   decide (10 ≤ (stunden.filter (fun h => decide (4 ≤ h))).length)
 
@@ -383,11 +385,13 @@ theorem wirkung_beispiele :
 /-- § 17 Abs 1 bei Gleichstand: keine Kundmachung; die Verfassungstabelle führt den Gleichstand als nicht geregelt. -/
 theorem gleichstand_keine_kundmachung (n u : Nat) :
     bejaht ⟨n, n, u, 0, 0⟩ = .nein ∧
+    wirkung ⟨2027, 6, 6⟩ .gesetzesbeschluss ⟨n, n, u, 0, 0⟩ = some .keineKundmachung ∧
     Volksrechte.abstimmungsfolge .salzburg { stimmberechtigte := 0, teilgenommen := 0, dafuer := n, dagegen := n }
       = .gleichstandNichtGeregelt := by
-  refine ⟨?_, ?_⟩
-  · have : ¬ n < n := Nat.lt_irrefl n
-    simp [bejaht, this]
+  have hb : bejaht ⟨n, n, u, 0, 0⟩ = .nein := by simp [bejaht, Nat.lt_irrefl n]
+  refine ⟨hb, ?_, ?_⟩
+  · have hd : Datum.le geltungsbeginn ⟨2027, 6, 6⟩ = true := by decide
+    simp [wirkung, hd, hb]
   · simp [Volksrechte.abstimmungsfolge, Volksrechte.abstimmungsregel, Tabelle.zelle]
 
 /-- Ohne offene Kuverts und ohne Gleichstand führt § 17 Abs 1 genau zur Abstimmungsregel der Verfassungstabelle. -/
@@ -428,18 +432,18 @@ def fristBeginn (art : Art) (anschlag zustellung : Datum) : Datum :=
   | .volksbegehren => zustellung
 
 /-- § 16 Abs 2 und § 20: ist der Einspruch, der am Tag `einlangen` bei der Behörde ist, rechtzeitig? § 20 Abs 2 rechnet den Postlauf ein, es
-    zählt also das Einlangen. Ende an einem Samstag: bis zum folgenden Werktag `offen` (Annahme 4). `none`, wenn die Frist vor dem
+    zählt also das Einlangen. Ende an einem Samstag, der kein Feiertag ist: bis zum folgenden Werktag `offen` (Annahme 4). `none`, wenn die Frist vor dem
     1. September 2008 beginnt. -/
 def einspruchRechtzeitig (art : Art) (anschlag zustellung einlangen : Datum) : Option Wertung :=
   let beginn := fristBeginn art anschlag zustellung
   let ende := beginn.plusTage 14
   if !Datum.le geltungsbeginn beginn then none
-  else if Datum.wochentag ende = 5 then some (Fristende.rechtzeitigMitOderOhneVerschiebung ende einlangen)
+  else if Datum.wochentag ende = 5 && !ARG.Feiertage.istFeiertag ende then some (Fristende.rechtzeitigMitOderOhneVerschiebung ende einlangen)
   else some (if Datum.le einlangen ende then .ja else .nein)
 
 /-- Grenzen: Zustellung Mittwoch, 16. Juni 2027: letzter Tag 30. Juni. Beim Gesetzesbeschluss zählt der Anschlag, nicht die Zustellung.
     Ende am Sonntag (Anschlag 13. Juni 2027, Ende 27. Juni) wird nicht verschoben; Ende am Samstag (12. Juni, Ende 26. Juni) ist am Montag
-    offen und am Dienstag verspätet. Ende Samstag, 25. Dezember 2027: der Montag ist Werktag (27. Dezember), Dienstag verspätet. -/
+    offen und am Dienstag verspätet. Ende Samstag, 25. Dezember 2027 (Feiertag): nicht verschoben, am 27. Dezember verspätet. -/
 theorem einspruch_grenzen :
     einspruchRechtzeitig .volksbegehren ⟨2027, 6, 1⟩ ⟨2027, 6, 16⟩ ⟨2027, 6, 30⟩ = some .ja ∧
     einspruchRechtzeitig .volksbegehren ⟨2027, 6, 1⟩ ⟨2027, 6, 16⟩ ⟨2027, 7, 1⟩ = some .nein ∧
@@ -448,7 +452,7 @@ theorem einspruch_grenzen :
     einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 6, 12⟩ ⟨2027, 6, 12⟩ ⟨2027, 6, 26⟩ = some .ja ∧
     einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 6, 12⟩ ⟨2027, 6, 12⟩ ⟨2027, 6, 28⟩ = some .offen ∧
     einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 6, 12⟩ ⟨2027, 6, 12⟩ ⟨2027, 6, 29⟩ = some .nein ∧
-    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 12, 11⟩ ⟨2027, 12, 11⟩ ⟨2027, 12, 27⟩ = some .offen ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 12, 11⟩ ⟨2027, 12, 11⟩ ⟨2027, 12, 27⟩ = some .nein ∧
     einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 12, 11⟩ ⟨2027, 12, 11⟩ ⟨2027, 12, 28⟩ = some .nein ∧
     einspruchRechtzeitig .gesetzesbeschluss ⟨2008, 8, 31⟩ ⟨2008, 8, 31⟩ ⟨2008, 9, 1⟩ = none ∧
     einspruchsberechtigt .gesetzesbeschluss .landtagspartei = true ∧
