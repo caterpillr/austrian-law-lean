@@ -6,7 +6,7 @@ import AustrianLawLean.FHG.Pruefungen
 /-!
 # Fachhochschulgesetz: Prüfungsmodalitäten, verbrauchte Antritte, Ausschluss (§§ 13, 13a, 18, 20, 21 FHG)
 
-Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer 10009895), gelesen am 25. Dezember 2026: § 13 (`NOR40261609`, gültig ab 1. Juli 2024),
+Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer `10009895`), gelesen am 25. Dezember 2026: § 13 (`NOR40261609`, gültig ab 1. Juli 2024),
 § 13a (`NOR40237282`, gültig ab 1. Oktober 2021),
 § 18 (`NOR40225393`), § 20 (`NOR40261610`), § 21 (`NOR40129985`). Frühere Fassungen: § 13 am 30. Juni 2024 (`NOR40225390`), § 18 am
 31. Dezember 2020 (`NOR40129982`), § 20 am 30. Juni 2024 (`NOR40129984`).

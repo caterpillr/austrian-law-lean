@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Fachhochschulgesetz: Umfang und Aufbau der Studiengänge (§ 3 Abs 2 Z 2, 2a, 3 und 10 FHG)
 
-Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer 10009895), § 3 (`NOR40278442`, gültig ab 2. Juli 2026), gelesen am 25. Dezember 2026.
+Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer `10009895`), § 3 (`NOR40278442`, gültig ab 2. Juli 2026), gelesen am 25. Dezember 2026.
 Frühere Fassungen, gelesen am 25. Dezember 2026: `NOR40196351` (Fassung am 31. Dezember 2020), `NOR40225380` (am 30. September 2021),
 `NOR40237273` (am 30. Juni 2024), `NOR40261604` (am 1. Juli 2026).
 
