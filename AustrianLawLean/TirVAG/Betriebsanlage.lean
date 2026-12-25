@@ -81,13 +81,14 @@ def abstandMonate (verkuerzt : Option Nat) : Nat :=
   match verkuerzt with | none => 24 | some m => min m 24
 
 /-- § 12 Abs 1: Ist eine Überprüfung am Tag `tag` nach der Überprüfung am Tag `letzte` noch rechtzeitig? `none`: vor der Fassung oder
-noch nie überprüft (nicht geregelt). Annahme: Die Anlage kann die Interessen nach § 3 lit b oder c beeinträchtigen; nur für solche
+noch nie überprüft (nicht geregelt) oder `tag` vor der letzten Überprüfung (unmögliche Eingabe). Annahme: Die Anlage kann die Interessen nach § 3 lit b oder c beeinträchtigen; nur für solche
 Anlagen gilt § 12 Abs 1. -/
 def naechsteRechtzeitig (letzte : Option Datum) (verkuerzt : Option Nat) (tag : Datum) : Option Wertung :=
   if Datum.le fassung tag then
     match letzte with
     | none => none
     | some l =>
+      if Datum.lt tag l then none else
       let ende := Datum.plusMonate l (abstandMonate verkuerzt)
       some (if Datum.lt ende fassung then .nein else rechtzeitigMitOderOhneVerschiebung ende tag)
   else none
@@ -139,6 +140,8 @@ theorem tirol_zwei_jahre_grenzen :
     naechsteRechtzeitig (some { jahr := 2025, monat := 6, tag := 15 }) (some 36) { jahr := 2027, monat := 6, tag := 16 } = some .nein ∧
     naechsteRechtzeitig (some { jahr := 2025, monat := 6, tag := 12 }) none { jahr := 2027, monat := 6, tag := 14 } = some .offen ∧
     naechsteRechtzeitig none none beispielTag = none ∧
+    naechsteRechtzeitig (some { jahr := 2027, monat := 6, tag := 16 }) none beispielTag = none ∧
+    naechsteRechtzeitig (some beispielTag) none beispielTag = some .ja ∧
     naechsteRechtzeitig (some { jahr := 1990, monat := 1, tag := 1 }) none beispielTag = some .nein ∧
     naechsteRechtzeitig (some { jahr := 2012, monat := 1, tag := 1 }) none { jahr := 2014, monat := 1, tag := 30 } = none := by
   decide +kernel

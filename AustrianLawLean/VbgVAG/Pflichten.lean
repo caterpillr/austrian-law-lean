@@ -31,7 +31,8 @@ nicht erfüllt werden.“
 oder entgegen einem Verbot nach § 9 Abs. 1 oder 5 abgehalten werden, können von den Organen der zur Überwachung zuständigen Behörde
 verhindert oder abgebrochen werden.“
 
-§ 14 Abs 4 (Verfall): „wenn sie im Eigentum des Täters oder eines Mitschuldigen stehen oder ihnen vom Verfügungsberechtigten
+§ 14 Abs 4 Satz 1 (Verfall): „Gegenstände, die zur Veranstaltung von Spielen gemäß § 9 Abs. 1 und Werbemittel, die zur Begehung einer
+Übertretung dieses Gesetzes verwendet wurden, können für verfallen erklärt werden, wenn sie im Eigentum des Täters oder eines Mitschuldigen stehen oder ihnen vom Verfügungsberechtigten
 überlassen worden sind, obwohl dieser hätte erkennen müssen, dass die Überlassung der Begehung einer Übertretung dieses Gesetzes
 dienen werde.“
 
@@ -53,6 +54,9 @@ Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Vorarlberge
 2. **Juristische Personen (§ 2 Abs 2 Satz 2)** müssen die Erfordernisse durch eine vertretungsbefugte, mit der Durchführung betraute
    Person erfüllen; der Aufrufer gibt deren Eigenschaften ein.
 3. **§ 14 Abs 1 lit i:** Die Kenntnis („wusste oder hätte wissen müssen“) ist eine Wertung.
+4. **§ 14 Abs 4 Satz 1:** „verwendet wurden“ gehört zu beiden Gliedern: Der erste Relativsatz („die zur Veranstaltung von Spielen
+   gemäß § 9 Abs. 1“) hat kein eigenes Verb. Ein nie verwendeter Gegenstand kann daher nicht für verfallen erklärt werden (*Lesart*
+   aus dem Satzbau). „können“ ist Ermessen.
 
 ## Befunde
 
@@ -182,16 +186,22 @@ def abbruchZulaessig (stichtag : Datum) (entgegenUntersagung ohneBewilligung ver
 def liegenschaftUebertretung (stichtag : Datum) (ueberlassen : Bool) (wusteOderMusste : Wertung) : Option Wertung :=
   if Datum.le fassung14 stichtag then some (if ueberlassen then wusteOderMusste else .nein) else none
 
-/-- § 14 Abs 4: Kann ein Spielgegenstand oder Werbemittel für verfallen erklärt werden? -/
-def verfallMoeglich (stichtag : Datum) (spielOderWerbemittel eigentumTaeter ueberlassen : Bool) (haetteErkennen : Wertung) :
-    Option Wertung :=
+/-- § 14 Abs 4 Satz 1: Kann der Gegenstand für verfallen erklärt werden? `zurSpielveranstaltungVerwendet`: Er wurde zur Veranstaltung
+von Spielen nach § 9 Abs 1 verwendet. `werbemittelVerwendet`: Er ist ein Werbemittel, das zur Begehung einer Übertretung dieses
+Gesetzes verwendet wurde. `ja` heißt: möglich; ob es geschieht, ist Ermessen. -/
+def verfallMoeglich (stichtag : Datum) (zurSpielveranstaltungVerwendet werbemittelVerwendet eigentumTaeter ueberlassen : Bool)
+    (haetteErkennen : Wertung) : Option Wertung :=
   if Datum.le fassung14 stichtag then
-    some (if spielOderWerbemittel then Wertung.oder (Wertung.ofBool eigentumTaeter)
+    some (if zurSpielveranstaltungVerwendet || werbemittelVerwendet then Wertung.oder (Wertung.ofBool eigentumTaeter)
       (Wertung.und (Wertung.ofBool ueberlassen) haetteErkennen) else .nein)
   else none
 
 /-- Der Tag der Beispiele. -/
 def beispielTag : Datum := { jahr := 2027, monat := 7, tag := 10 }
+
+/-- § 14 Abs 4 gilt in der modellierten Fassung ab dem 1. Jänner 2018. -/
+example : verfallMoeglich fassung14 true false true false .nein = some .ja ∧
+    verfallMoeglich { jahr := 2017, monat := 12, tag := 31 } true false true false .nein = none := by decide +kernel
 
 /-- Eine bewilligungsfreie Veranstaltung ohne Gefahr und ohne Mangel. -/
 def musterLage : Lage :=
@@ -269,11 +279,13 @@ theorem abbruch_und_verfall :
     abbruchZulaessig beispielTag false false false false .offen = some .offen ∧
     liegenschaftUebertretung beispielTag true .ja = some .ja ∧
     liegenschaftUebertretung beispielTag false .ja = some .nein ∧
-    verfallMoeglich beispielTag true true false .nein = some .ja ∧
-    verfallMoeglich beispielTag true false true .ja = some .ja ∧
-    verfallMoeglich beispielTag true false true .nein = some .nein ∧
-    verfallMoeglich beispielTag true false false .ja = some .nein ∧
-    verfallMoeglich beispielTag false true true .ja = some .nein ∧
+    verfallMoeglich beispielTag true false true false .nein = some .ja ∧
+    verfallMoeglich beispielTag false true true false .nein = some .ja ∧
+    verfallMoeglich beispielTag true false false true .ja = some .ja ∧
+    verfallMoeglich beispielTag true false false true .nein = some .nein ∧
+    verfallMoeglich beispielTag true false false false .ja = some .nein ∧
+    -- nie verwendetes eigenes Werbemittel, und Gegenstand, der nicht zu solchen Spielen gedient hat
+    verfallMoeglich beispielTag false false true true .ja = some .nein ∧
     liegenschaftUebertretung { jahr := 2017, monat := 12, tag := 31 } true .ja = none := by
   decide +kernel
 

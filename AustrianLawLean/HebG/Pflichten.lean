@@ -82,6 +82,7 @@ Prüfbericht, dazu beim LVwG zu den §§ 22 und 22a und beim VwGH zu § 10. Zur 
 * @nicht-modelliert 10010804/p22a/abs5: Anhörung vor der Untersagung: Verfahren.
 * @nicht-modelliert 10010804/p22a/abs6: Beschwerde ohne aufschiebende Wirkung: Rechtsmittel.
 * @nicht-modelliert 10010804/p22a/abs7: Meldung an EWR-Behörden.
+* @nicht-modelliert 10010804/p37/abs1/satz3: redaktionelle Anmerkung.
 * @nicht-modelliert 10010804/p37/abs4: Organisation der Kurse durch das Gremium.
 * @nicht-modelliert 10010804/p37/abs5: Bestätigung im Fortbildungspass.
 * @nicht-modelliert 10010804/p37/abs6: Anrechnung durch das Gremium (Ermessen); die Kurstage sind Eingabe.
@@ -159,6 +160,9 @@ inductive Verdachtsfall where
 /-- Sachverhalt für die Anzeigepflicht. Die Felder sind für HebG, MTD-Gesetz und PThG gleich; `volljaehrig` und
 `entscheidungsfaehig` meinen die Person, deren Wille nach der jeweiligen Z 1 zählt. -/
 structure Anzeigelage where
+  /-- ‚in Ausübung der beruflichen Tätigkeit‘: Der Verdacht hat sich bei der Berufsausübung ergeben (§ 6a Abs 1 HebG, § 37 Abs 1
+  MTD-Gesetz, § 45 Abs 5 PThG). -/
+  inBerufsausuebung : Wertung
   /-- ‚der begründete Verdacht‘, dass eine gerichtlich strafbare Handlung vorliegt. -/
   begruendet : Wertung
   /-- Worauf sich der Verdacht richtet. -/
@@ -192,24 +196,26 @@ def darfUnterbleiben (l : Anzeigelage) : Wertung :=
     (l.wohlErfordert.und (if l.zugleichZ1 then .offen else .ja))
 
 /-- § 6a Abs 1, 3 und 4: die Pflicht zur Anzeige. `ja`: Anzeigepflicht; `nein`: keine Pflicht nach § 6a Abs 1 (kein Verbot der Anzeige).
+Hat sich der Verdacht nicht in Ausübung der beruflichen Tätigkeit ergeben, verpflichtet diese Bestimmung nicht.
 @key 10010804/p6a/abs1
 @key 10010804/p6a/abs3 -/
 def anzeigepflicht (l : Anzeigelage) : Wertung :=
   let z1 := (Wertung.ofBool (l.volljaehrig && l.entscheidungsfaehig && l.widerspricht)).und l.gefahr.nicht
   let z2 := l.vertrauenBeeintraechtigt.und l.gefahr.nicht
   let z3 := Wertung.ofBool l.dienstgeberHatAngezeigt
-  l.begruendet.und ((z1.oder (z2.oder z3)).oder (darfUnterbleiben l)).nicht
+  (l.inBerufsausuebung.und l.begruendet).und ((z1.oder (z2.oder z3)).oder (darfUnterbleiben l)).nicht
 
 /-- § 6a Abs 2: Unterschiebung eines Kindes oder Aussetzung; unverzügliche Anzeige an die Sicherheitsbehörde. Die Ausnahmen des
-Abs 3 nennen nur Abs 1; aus der Lage liest die Funktion deshalb nur den begründeten Verdacht.
+Abs 3 nennen nur Abs 1. Anders als Abs 1 verlangt Abs 2 keinen Verdacht ‚in Ausübung der beruflichen Tätigkeit‘ (er lautet ‚wenn
+sich ihnen begründeter Verdacht … ergibt‘); aus der Lage liest die Funktion deshalb nur den begründeten Verdacht.
 @key 10010804/p6a/abs2 -/
 def anzeigeUnterschiebung (l : Anzeigelage) : Wertung := l.begruendet
 
 /-- Bei unmittelbarer Gefahr hebt weder der Wille noch das Vertrauensverhältnis die Pflicht auf; nur Z 3 und Abs 4 bleiben. -/
-theorem anzeigepflicht_bei_gefahr (l : Anzeigelage) (hg : l.gefahr = .ja) (hb : l.begruendet = .ja)
+theorem anzeigepflicht_bei_gefahr (l : Anzeigelage) (hg : l.gefahr = .ja) (hb : l.begruendet = .ja) (ha : l.inBerufsausuebung = .ja)
     (hd : l.dienstgeberHatAngezeigt = false) (hu : darfUnterbleiben l = .nein) : anzeigepflicht l = .ja := by
   cases hv : l.vertrauenBeeintraechtigt <;> cases hw : (l.volljaehrig && l.entscheidungsfaehig && l.widerspricht) <;>
-    simp [anzeigepflicht, hg, hb, hd, hu, hv, hw, Wertung.und, Wertung.oder, Wertung.nicht, Wertung.ofBool]
+    simp [anzeigepflicht, ha, hg, hb, hd, hu, hv, hw, Wertung.und, Wertung.oder, Wertung.nicht, Wertung.ofBool]
 
 /-- Wille, Gefahr und Dienstgebermeldung ändern an der Anzeige nach Abs 2 nichts (ausgewiesen: Entfaltung der Definition). -/
 theorem unterschiebung_ignoriert_ausnahmen (l : Anzeigelage) (w d : Bool) (g : Wertung) :
@@ -217,11 +223,18 @@ theorem unterschiebung_ignoriert_ausnahmen (l : Anzeigelage) (w d : Bool) (g : W
 
 /-- Beispiel: Wille der volljährigen entscheidungsfähigen Frau, keine Gefahr: keine Pflicht. -/
 def beispielWille : Anzeigelage :=
-  { begruendet := .ja, fall := .todOderSchwereVerletzung, zugleichZ1 := false, volljaehrig := true, entscheidungsfaehig := true,
+  { inBerufsausuebung := .ja, begruendet := .ja, fall := .todOderSchwereVerletzung, zugleichZ1 := false, volljaehrig := true, entscheidungsfaehig := true,
     widerspricht := true, gefahr := .nein, vertrauenBeeintraechtigt := .nein, dienstgeberHatAngezeigt := false,
     gegenAngehoerige := false, wohlErfordert := .nein, mitteilungErfolgt := false }
 
 example : anzeigepflicht beispielWille = .nein := by decide
+/-- Jede der Ausnahmen des Abs 3 genügt für sich. -/
+example : anzeigepflicht { beispielWille with widerspricht := false, vertrauenBeeintraechtigt := .ja } = .nein ∧
+    anzeigepflicht { beispielWille with widerspricht := false, dienstgeberHatAngezeigt := true } = .nein := by decide
+/-- Privat erfahren: keine Pflicht nach Abs 1, auch bei unmittelbarer Gefahr; offen, wenn die Einordnung offen ist. -/
+example : anzeigepflicht { beispielWille with inBerufsausuebung := .nein, gefahr := .ja } = .nein := by decide
+example : anzeigepflicht { beispielWille with inBerufsausuebung := .offen, gefahr := .ja } = .offen := by decide
+example : anzeigeUnterschiebung { beispielWille with inBerufsausuebung := .nein } = .ja := by decide
 example : anzeigepflicht { beispielWille with volljaehrig := false } = .ja := by decide
 example : anzeigepflicht { beispielWille with gefahr := .ja } = .ja := by decide
 example : anzeigepflicht { beispielWille with gefahr := .offen } = .offen := by decide
@@ -412,17 +425,22 @@ inductive Anlass where
   | entziehung
   | tod
 
-/-- § 42d Abs 1 Z 1 bis 4; zeitweiliger Verzicht nur bei einer Dauer von ‚mehr als drei Jahren‘.
+/-- § 42d Abs 1 Z 1 bis 4; zeitweiliger Verzicht nur bei einer Dauer von ‚mehr als drei Jahren‘. `none`: das Ende liegt vor dem
+Beginn (unmögliche Eingabe).
 @key 10010804/p42d/abs1 -/
-def zuStreichen : Anlass → Bool
-  | .dauernderVerzicht => true
-  | .zeitweiligerVerzicht v b => Datum.lt (v.plusJahre 3) b
-  | .entziehung => true
-  | .tod => true
+def zuStreichen : Anlass → Option Bool
+  | .dauernderVerzicht => some true
+  | .zeitweiligerVerzicht v b => if Datum.lt b v then none else some (Datum.lt (v.plusJahre 3) b)
+  | .entziehung => some true
+  | .tod => some true
 
-example : zuStreichen (.zeitweiligerVerzicht ⟨2022, 1, 1⟩ ⟨2025, 1, 1⟩) = false := by decide +kernel
-example : zuStreichen (.zeitweiligerVerzicht ⟨2022, 1, 1⟩ ⟨2025, 1, 2⟩) = true := by decide +kernel
-example : zuStreichen .dauernderVerzicht = true := by decide
+example : zuStreichen (.zeitweiligerVerzicht ⟨2022, 1, 1⟩ ⟨2025, 1, 1⟩) = some false := by decide +kernel
+example : zuStreichen (.zeitweiligerVerzicht ⟨2022, 1, 1⟩ ⟨2025, 1, 2⟩) = some true := by decide +kernel
+example : zuStreichen (.zeitweiligerVerzicht ⟨2025, 1, 2⟩ ⟨2022, 1, 1⟩) = none := by decide +kernel
+example : zuStreichen .dauernderVerzicht = some true := by decide
+example : zuStreichen .entziehung = some true ∧ zuStreichen .tod = some true := by decide
+/-- Ende am Tag des Beginns: möglich, aber keine drei Jahre. -/
+example : zuStreichen (.zeitweiligerVerzicht ⟨2022, 1, 1⟩ ⟨2022, 1, 1⟩) = some false := by decide +kernel
 
 /-! ## Antworten für einen Stichtag -/
 
@@ -464,7 +482,7 @@ example : untersagungAbs2Am ⟨2018, 7, 1⟩ .ja .ja = some .ja := by decide +ke
 
 /-- § 42d Abs 1 am Tag der Streichung. -/
 def zuStreichenAm (stichtag : Datum) (a : Anlass) : Option Bool :=
-  abStichtag ⟨2014, 1, 1⟩ stichtag (zuStreichen a)
+  (abStichtag ⟨2014, 1, 1⟩ stichtag (zuStreichen a)).join
 
 example : anzeigepflichtAm ⟨2019, 10, 29⟩ beispielWille = none := by decide +kernel
 example : anzeigepflichtAm ⟨2019, 10, 30⟩ beispielWille = some .nein := by decide +kernel
@@ -473,5 +491,6 @@ example : anzeigeUnterschiebungAm ⟨2019, 10, 29⟩ beispielWille = none := by 
 example : meldepflichtigAm ⟨2013, 10, 31⟩ .totgeburt = none := by decide +kernel
 example : zuEntziehenAm ⟨2016, 1, 17⟩ ⟨.ja, .ja, .ja, .ja, .ja⟩ = none := by decide +kernel
 example : zuStreichenAm ⟨2013, 12, 31⟩ .entziehung = none := by decide +kernel
+example : zuStreichenAm ⟨2014, 1, 1⟩ .entziehung = some true := by decide +kernel
 
 end AustrianLawLean.HebG.Pflichten

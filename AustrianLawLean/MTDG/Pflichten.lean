@@ -120,10 +120,10 @@ def anzeigepflicht (l : Anzeigelage) : Wertung := HebG.Pflichten.anzeigepflicht 
 /-- Das Vertrauensverhältnis hebt die Pflicht auf, wenn keine unmittelbare Gefahr besteht und sonst kein Ausschlussgrund greift. -/
 theorem vertrauen_ohne_gefahr_hebt_auf (l : Anzeigelage) (hv : l.vertrauenBeeintraechtigt = .ja) (hg : l.gefahr = .nein) :
     anzeigepflicht l = .nein := by
-  cases hb : l.begruendet <;> cases hd : darfUnterbleiben l <;> cases hw : (l.volljaehrig && l.entscheidungsfaehig && l.widerspricht) <;>
+  cases ha : l.inBerufsausuebung <;> cases hb : l.begruendet <;> cases hd : darfUnterbleiben l <;> cases hw : (l.volljaehrig && l.entscheidungsfaehig && l.widerspricht) <;>
     cases hm : l.dienstgeberHatAngezeigt <;>
     simp only [anzeigepflicht, HebG.Pflichten.anzeigepflicht, darfUnterbleiben] at * <;>
-    simp [hv, hg, hb, hd, hw, hm, Wertung.und, Wertung.oder, Wertung.nicht, Wertung.ofBool]
+    simp [ha, hv, hg, hb, hd, hw, hm, Wertung.und, Wertung.oder, Wertung.nicht, Wertung.ofBool]
 
 example : anzeigepflicht { HebG.Pflichten.beispielWille with widerspricht := false, vertrauenBeeintraechtigt := .ja } = .nein := by decide
 

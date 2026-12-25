@@ -3488,7 +3488,7 @@
 | [`TirStrG/Strafen.lean`](AustrianLawLean/TirStrG/Strafen.lean) | § 76 Tiroler Straßengesetz (Ableitung auf die Straße, Maut, Kennzeichnungen; bis 720 Euro; Haftung des Zulassungsbesitzers) | `haftung_nur_maut`, `hoechststrafe_einheitlich` |
 | [`TirVAG/Anmeldung.lean`](AustrianLawLean/TirVAG/Anmeldung.lean) | §§ 4, 6, 32 Tiroler Veranstaltungsgesetz 2003 | `schwelle_1000`, `anmeldefrist_vier_wochen`, `anmeldefrist_sechs_wochen` |
 | [`TirVAG/Betriebsanlage.lean`](AustrianLawLean/TirVAG/Betriebsanlage.lean) | §§ 11 bis 15 Tiroler Veranstaltungsgesetz 2003 | `betrieb_beispiele`, `tirol_zwei_jahre_grenzen`, `nachkontrolle_grenzen` |
-| [`TirVAG/Filmalter.lean`](AustrianLawLean/TirVAG/Filmalter.lean) | §§ 19, 21, 26a Tiroler Veranstaltungsgesetz 2003 | `ab_14_begleitung_egal`, `ueber_14_keine_begleitung`, `tirol_begleitung_drei_jahre` |
+| [`TirVAG/Filmalter.lean`](AustrianLawLean/TirVAG/Filmalter.lean) | §§ 19, 21, 26a Tiroler Veranstaltungsgesetz 2003 | `ab_14_begleitung_egal`, `ueber_14_keine_begleitung`, `tirol_begleitung_drei_jahre`, `tirol_kino_lesarten_unterschied` |
 | [`TirVAG/Untersagung.lean`](AustrianLawLean/TirVAG/Untersagung.lean) | §§ 7, 9 Tiroler Veranstaltungsgesetz 2003 | `vier_tage_grenzen`, `beurteilbar_nie_grund_lit_a`, `staendige_zwei_jahre` |
 | [`TirVAG/Veranstalter.lean`](AustrianLawLean/TirVAG/Veranstalter.lean) | §§ 5, 6a, 16, 18 Tiroler Veranstaltungsgesetz 2003 | `dreimal_nie_verlaesslich`, `konzept_grenze`, `ordnerdienst_grenze` |
 | [`TirWFG/Beihilfe.lean`](AustrianLawLean/TirWFG/Beihilfe.lean) | §§ 11, 17 Abs 4 TWFG 1991 | `anspruchsvoraussetzungen`, `ueber_viertel_immer_belastet`, `einstellungsGrund` |

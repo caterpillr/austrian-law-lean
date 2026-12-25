@@ -42,9 +42,12 @@ ECLI:AT:VWGH:2007:2004050268.X01, betrifft die Beschlagnahme von Glücksspielaut
 
 1. **Alter:** Das n-te Lebensjahr ist mit Beginn des n-ten Geburtstags vollendet (§§ 902 Abs 2, 903 ABGB,
    `Grundlagen.Datum.vollendetAmAnfang`).
-2. **Um höchstens drei Jahre höhere Altersstufe:** Die Freigabestufe ist höchstens drei höher als die vollendeten Lebensjahre. Bei
-   ganzzahligen Stufen heißt das: Das Kind hat das Lebensjahr (Stufe minus 3) vollendet. Gegenlesart: Verglichen wird mit der Altersstufe, der das Kind angehört (bei Stufen 0, 6, 10, 12, 14, 16
-   etwa dürfte ein neunjähriges Kind der Stufe 6 dann höchstens Stufe 9 und damit nicht den Film ab 12 besuchen).
+2. **Um höchstens drei Jahre höhere Altersstufe:** Der Text sagt nicht, höher als was; beide Lesarten trägt er.
+   (a) Höher als das Alter des Kindes: Das Kind hat das Lebensjahr (Stufe minus 3) vollendet.
+   (b) Höher als die Altersstufe, der das Kind angehört (`besuchNachStufe`). Als Stufen setzt das Modell dabei 0, 6, 10, 12, 14 und
+   16 an (`stufenFreigabe`); das Gesetz nennt sie nicht. Ein neunjähriges Kind gehört dann zur Stufe 6 und darf den Film ab 12 nicht
+   besuchen.
+   Wo (a) und (b) auseinandergehen, gibt `besuchErlaubt` `offen` (Satz `tirol_kino_lesarten_unterschied`); (b) erlaubt nie mehr als (a).
 3. **Kinder:** Das Gesetz bestimmt den Begriff nicht. Ob die begleitete Person ein Kind ist, ist eine Eingabe (`kind`); ab 14
    vollendeten Jahren kommt es darauf nicht mehr an (Satz `ab_14_begleitung_egal`).
 4. **Frist nach § 26a:** Sie beginnt mit dem Tag, den der Aufrufer angibt (Kundmachung; das Gesetz nennt keinen Beginn, **Lesart**).
@@ -61,7 +64,7 @@ ECLI:AT:VWGH:2007:2004050268.X01, betrifft die Beschlagnahme von Glücksspielaut
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 21, 26a Tiroler Veranstaltungsgesetz 2003 | `ab_14_begleitung_egal`, `ueber_14_keine_begleitung`, `tirol_begleitung_drei_jahre`
+-- Modultabelle: §§ 19, 21, 26a Tiroler Veranstaltungsgesetz 2003 | `ab_14_begleitung_egal`, `ueber_14_keine_begleitung`, `tirol_begleitung_drei_jahre`, `tirol_kino_lesarten_unterschied`
 
 namespace AustrianLawLean.TirVAG.Filmalter
 
@@ -86,13 +89,33 @@ def stufe (datenbank verordnung : Option Nat) : Nat :=
   | some n => n
   | none => datenbank.getD 16
 
+/-- Angenommene Altersstufen für Lesart (b); im Gesetz nicht genannt. -/
+def stufenFreigabe : List Nat := [0, 6, 10, 12, 14, 16]
+
+/-- Die Stufe, der die Person am Tag angehört: die höchste Stufe aus `stufenFreigabe`, deren Lebensjahr vollendet ist. -/
+def kindStufe (geburt tag : Datum) : Nat :=
+  stufenFreigabe.foldl (fun s n => if Datum.vollendetAmAnfang geburt tag n then max s n else s) 0
+
+/-- Lesart (b) zu § 21 Abs 2 Satz 1: Die Filmstufe liegt höchstens drei Jahre über der Stufe, der das Kind angehört. -/
+def besuchNachStufe (n : Nat) (geburt tag : Datum) : Bool := decide (n ≤ kindStufe geburt tag + 3)
+
+/-- Die Stufe wechselt am Geburtstag; drei Jahre darüber zählt noch mit. -/
+example : (([0, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17].map fun alter =>
+      kindStufe { jahr := 2027 - alter, monat := 6, tag := 15 } { jahr := 2027, monat := 6, tag := 15 })
+      = [0, 0, 6, 6, 10, 10, 12, 12, 14, 14, 16, 16]) ∧
+    besuchNachStufe 9 { jahr := 2018, monat := 6, tag := 15 } { jahr := 2027, monat := 6, tag := 15 } = true ∧
+    besuchNachStufe 10 { jahr := 2018, monat := 6, tag := 15 } { jahr := 2027, monat := 6, tag := 15 } = false := by
+  decide +kernel
+
 /-- § 21 Abs 1 und 2: Darf die Person den Film besuchen? Ohne Begleitung zählt nur die Stufe; mit Begleitung eines
-Erziehungsberechtigten darf ein Kind eine Stufe bis drei Jahre darüber besuchen, aber nur bei Stufen bis 14. -/
+Erziehungsberechtigten darf ein Kind eine Stufe bis drei Jahre darüber besuchen, aber nur bei Stufen bis 14. Erlaubt die
+Zählung vom Alter den Besuch, die Zählung von der Stufe des Kindes aber nicht, ist das Ergebnis für ein Kind `offen` (Annahme 2). -/
 def besuchErlaubt (datenbank verordnung : Option Nat) (geburt tag : Datum) (kind : Wertung) (begleitet : Bool) : Option Wertung :=
   if Datum.le fassung21 tag then
     let n := stufe datenbank verordnung
     some (if Datum.vollendetAmAnfang geburt tag n then .ja
-      else if begleitet && decide (n ≤ 14) && Datum.vollendetAmAnfang geburt tag (n - 3) then kind
+      else if begleitet && decide (n ≤ 14) && Datum.vollendetAmAnfang geburt tag (n - 3) then
+        kind.und (if besuchNachStufe n geburt tag then .ja else .offen)
       else .nein)
   else none
 
@@ -145,20 +168,33 @@ theorem ab_14_begleitung_egal (db vo : Option Nat) (geburt tag : Datum) (kind : 
 example : besuchErlaubt (some 12) none { jahr := 2013, monat := 6, tag := 15 } beispielTag .nein true = some .ja :=
   ab_14_begleitung_egal _ _ _ _ _ _ (by decide) (by decide +kernel) (by decide +kernel)
 
-/-- § 21 Abs 2: Film ab 12. Begleitet ab dem 9. Geburtstag, einen Tag davor nicht; ohne Begleitung erst ab dem 12. Geburtstag. Ob das
-Kind ein Kind ist, entscheidet der Aufrufer. -/
+/-- § 21 Abs 2: Film ab 12. Begleitet ab dem 10. Geburtstag jedenfalls; mit neun Jahren offen (Lesarten), darunter nein; ohne
+Begleitung erst ab dem 12. Geburtstag. Ob das Kind ein Kind ist, entscheidet der Aufrufer. -/
 theorem tirol_begleitung_drei_jahre :
-    besuchErlaubt (some 12) none { jahr := 2018, monat := 6, tag := 15 } beispielTag .ja true = some .ja ∧
+    besuchErlaubt (some 12) none { jahr := 2017, monat := 6, tag := 15 } beispielTag .ja true = some .ja ∧
+    besuchErlaubt (some 12) none { jahr := 2017, monat := 6, tag := 16 } beispielTag .ja true = some .offen ∧
+    besuchErlaubt (some 12) none { jahr := 2018, monat := 6, tag := 15 } beispielTag .ja true = some .offen ∧
     besuchErlaubt (some 12) none { jahr := 2018, monat := 6, tag := 16 } beispielTag .ja true = some .nein ∧
     besuchErlaubt (some 12) none { jahr := 2015, monat := 6, tag := 16 } beispielTag .ja false = some .nein ∧
     besuchErlaubt (some 12) none { jahr := 2015, monat := 6, tag := 15 } beispielTag .nein false = some .ja ∧
-    besuchErlaubt (some 12) none { jahr := 2018, monat := 6, tag := 15 } beispielTag .offen true = some .offen ∧
+    besuchErlaubt (some 12) none { jahr := 2017, monat := 6, tag := 15 } beispielTag .offen true = some .offen ∧
+    besuchErlaubt (some 12) none { jahr := 2018, monat := 6, tag := 15 } beispielTag .nein true = some .nein ∧
     besuchErlaubt (some 12) (some 16) { jahr := 2015, monat := 6, tag := 15 } beispielTag .ja true = some .nein ∧
     besuchErlaubt none none { jahr := 2011, monat := 6, tag := 15 } beispielTag .nein false = some .ja ∧
     besuchErlaubt none none { jahr := 2011, monat := 6, tag := 16 } beispielTag .ja true = some .nein ∧
-    besuchErlaubt (some 14) none { jahr := 2016, monat := 6, tag := 15 } beispielTag .ja true = some .ja ∧
+    besuchErlaubt (some 14) none { jahr := 2015, monat := 6, tag := 15 } beispielTag .ja true = some .ja ∧
+    besuchErlaubt (some 14) none { jahr := 2016, monat := 6, tag := 15 } beispielTag .ja true = some .offen ∧
     besuchErlaubt (some 14) none { jahr := 2016, monat := 6, tag := 16 } beispielTag .ja true = some .nein ∧
     besuchErlaubt (some 12) none { jahr := 2015, monat := 6, tag := 15 } { jahr := 2023, monat := 5, tag := 5 } .ja true = none := by
+  decide +kernel
+
+/-- § 21 Abs 2: Das begleitete neunjährige Kind beim Film ab 12 darf nach Lesart (a) hinein, nach (b) nicht; das Modell gibt `offen`.
+Mit zehn Jahren stimmen die Lesarten überein. -/
+theorem tirol_kino_lesarten_unterschied :
+    Datum.vollendetAmAnfang { jahr := 2018, monat := 6, tag := 15 } beispielTag (12 - 3) = true ∧
+    besuchNachStufe 12 { jahr := 2018, monat := 6, tag := 15 } beispielTag = false ∧
+    besuchErlaubt (some 12) none { jahr := 2018, monat := 6, tag := 15 } beispielTag .ja true = some .offen ∧
+    besuchNachStufe 12 { jahr := 2017, monat := 6, tag := 15 } beispielTag = true := by
   decide +kernel
 
 /-- § 19: Ein Euro Einsatz schützt die Warenausspielung noch, 1,01 Euro nicht mehr; geringe Beträge sind nie verboten. -/

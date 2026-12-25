@@ -41,6 +41,14 @@ Die §§ 41 bis 54 gelten seit 1. Jänner 2025 (§ 67 Abs 1). Die Funktionen mit
 gelesenen Fassung. Das
 Psychotherapiegesetz BGBl. Nr. 361/1990 ist für diese Pflichten nicht gelesen.
 
+**Anhängige Verfahren (§ 63 Abs 1, `NOR40261834`):** „Bis zum Inkrafttreten dieses Bundesgesetzes bei der für das Gesundheitswesen
+zuständigen Bundesministerin bzw. dem für das Gesundheitswesen zuständigen Bundesminister anhängige Verfahren sind von dieser bzw.
+diesem nach dem bis zum Inkrafttreten dieses Bundesgesetzes geltenden Bestimmungen mit Ausnahme der in den §§ 4, 5, 7, 8, 11, 12, 17
+und 19 des Psychotherapiegesetzes BGBl. Nr. 361/1990, vorgesehenen verpflichtenden Anhörung, der gemäß § 10 vorgesehenen
+Begutachtung des Psychotherapiebeirats sowie der Eignung gemäß § 10 Abs. 1 Z 5 und 6, fortzuführen und abzuschließen.“ Ein damals
+laufendes Entziehungsverfahren läuft also nach altem Recht; `zuEntziehenAm` gibt dafür `none` (das alte Recht rechnet das Modul
+nicht). § 63 Abs 2 (günstigere Bestimmungen des § 60, der die Ausbildung betrifft) ist nicht modelliert.
+
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 beim OGH (Justiz) und beim VwGH (‚PsychotherapieG 2024 §41‘, ‚§44‘, ‚§45‘, ‚§54‘), siehe den
@@ -48,7 +56,7 @@ Prüfbericht: kein Treffer; ebenso beim LVwG zu § 54 und beim VfGH zu § 45. Zu
 (§ 19 mit § 11 Z 4) gibt es Rechtssätze des VwGH. Ihre Übertragung auf § 54 PThG 2024 ist eine **Analogie**; im Modell sind Eignung und
 Vertrauenswürdigkeit eine Wertung, die der Aufrufer trifft:
 
-* **VwGH 2011/11/0056, 17. 6. 2013** (ECLI:AT:VWGH:2013:2011110056.X01), gesundheitliche Eignung: »dass die Fähigkeit besteht, den Beruf entsprechend den Anforderungen fachgerecht auszuüben«.
+* **VwGH 2011/11/0056, 17. 6. 2013** (ECLI:AT:VWGH:2013:2011110056.X01), gesundheitliche Eignung: »dass die Fähigkeit besteht, den Beruf entsprechend den Anforderungen fachgerecht auszuüben, dass die erforderliche Intelligenz und psychische Stabilität vorliegen und dass in diesem Zusammenhang auch die Fähigkeit vorhanden ist, entsprechende Strategien zur persönlichen Bewältigung der psychischen Anforderungen des Berufs zu entwickeln«.
 * **VwGH 2013/11/0210, 10. 6. 2015** (ECLI:AT:VWGH:2015:2013110210.X01): Eine sexuelle Beziehung während aufrechter Therapie als schwere
   Berufspflichtverletzung, die Vertrauensunwürdigkeit begründet, wurde nicht in Zweifel gezogen.
 
@@ -71,6 +79,9 @@ Vertrauenswürdigkeit eine Wertung, die der Aufrufer trifft:
 * § 44 Abs 1 (Inhalt), Abs 3 Satz 3 (Richtigstellung), Abs 5 (Ton- und Bildaufnahmen).
 * § 45 Abs 1 bis 4, 7, 8 (Verschwiegenheit und Entbindung).
 * § 48, § 49, § 51, § 53 Abs 1 und 3 bis 5; § 54 Abs 4 bis 7, 9 und 10 (Verfahren der Maßnahmen, Verständigungen).
+
+* Ob die Sperre des § 54 Abs 11 auch für eine Entziehung gilt, die nach § 63 Abs 1 noch nach altem Recht ausgesprochen wird, sagt
+  das Gesetz nicht ausdrücklich: `wiedereintragungNach54Abs11` gibt dafür `offen`.
 
 * @nicht-modelliert 20012578/p41/abs1: Fortbildung als Teil der Berufspflicht, ohne eigenes Maß.
 * @nicht-modelliert 20012578/p41/abs5/satz1: Nachweis auf Aufforderung.
@@ -109,7 +120,8 @@ Vertrauenswürdigkeit eine Wertung, die der Aufrufer trifft:
 * @nicht-modelliert 20012578/p54/abs10: Meldung an EWR-Behörden.
 
 * **Mutmaßlicher Verweisfehler:** § 59 Abs 2 lässt Berufssitze ‚entgegen der Bestimmung des § 37 Abs. 1‘ bestehen; die Grenze von
-  zwei Berufssitzen steht in § 37 Abs 2. Nicht weiter geprüft (Fassungsgeschichte, Materialien).
+  zwei Berufssitzen steht in § 37 Abs 2 Satz 2, Abs 1 nennt keine Zahl. So steht es auch im Bundesgesetzblatt (BGBl. I Nr. 49/2024),
+  siehe `site/fehler/pthg-59-abs-2-verweis-37-abs-1.md`.
 * § 54 Abs 11 Satz 2 im Einzelnen (welche Maßnahmen) und die ‚Regelmäßigkeit‘ von Fortbildung und Supervision (§ 41 Abs 2, 3).
 
 * @nicht-modelliert 20012578/p24/abs1: Antrag und Nachweise zur Eintragung.
@@ -257,13 +269,13 @@ example : aufbewahren ⟨2024, 12, 31⟩ ⟨2026, 1, 1⟩ = none := by decide +k
 @key 20012578/p45/abs6 -/
 def darfUnterbleiben (l : Anzeigelage) : Wertung := HebG.Pflichten.darfUnterbleiben l
 
-/-- § 45 Abs 5 und 6: die Pflicht. `volljaehrig` spielt in Z 1 keine Rolle, Z 2 hat keinen Gefahrenvorbehalt.
+/-- § 45 Abs 5 und 6: die Pflicht. Ohne Verdacht ‚in Ausübung ihrer beruflichen Tätigkeit‘ verpflichtet Abs 5 nicht. `volljaehrig` spielt in Z 1 keine Rolle, Z 2 hat keinen Gefahrenvorbehalt.
 @key 20012578/p45/abs5 -/
 def anzeigepflicht (l : Anzeigelage) : Wertung :=
   let z1 := (Wertung.ofBool (l.entscheidungsfaehig && l.widerspricht)).und l.gefahr.nicht
   let z2 := l.vertrauenBeeintraechtigt
   let z3 := Wertung.ofBool l.dienstgeberHatAngezeigt
-  l.begruendet.und ((z1.oder (z2.oder z3)).oder (darfUnterbleiben l)).nicht
+  (l.inBerufsausuebung.und l.begruendet).und ((z1.oder (z2.oder z3)).oder (darfUnterbleiben l)).nicht
 
 /-- Vertrauensverhältnis beeinträchtigt und unmittelbare Gefahr: nach dem Wortlaut besteht die Pflicht nach HebG und MTD-Gesetz, nach
 dem PThG nicht. Die übrigen Ausnahmen greifen in diesem Fall nicht (Dienstgeber hat nicht angezeigt, Abs 4 nicht anwendbar). -/
@@ -280,12 +292,13 @@ theorem wille_minderjaehrig_drei_gesetze :
 
 /-- Das PThG verlangt nie mehr als HebG und MTD-Gesetz, wenn das Vertrauensverhältnis sicher beeinträchtigt ist. -/
 theorem pthg_vertrauen_hebt_immer_auf (l : Anzeigelage) (h : l.vertrauenBeeintraechtigt = .ja) : anzeigepflicht l = .nein := by
-  cases hb : l.begruendet <;> cases hd : darfUnterbleiben l <;> cases hg : l.gefahr <;>
+  cases ha : l.inBerufsausuebung <;> cases hb : l.begruendet <;> cases hd : darfUnterbleiben l <;> cases hg : l.gefahr <;>
     cases hw : (l.entscheidungsfaehig && l.widerspricht) <;> cases hm : l.dienstgeberHatAngezeigt <;>
-    simp [anzeigepflicht, h, hb, hd, hg, hw, hm, Wertung.und, Wertung.oder, Wertung.nicht, Wertung.ofBool]
+    simp [anzeigepflicht, ha, h, hb, hd, hg, hw, hm, Wertung.und, Wertung.oder, Wertung.nicht, Wertung.ofBool]
 
 example : anzeigepflicht { HebG.Pflichten.beispielWille with widerspricht := false } = .ja := by decide
 example : anzeigepflicht { HebG.Pflichten.beispielWille with gefahr := .ja } = .ja := by decide
+example : anzeigepflicht { HebG.Pflichten.beispielWille with widerspricht := false, begruendet := .nein } = .nein := by decide
 
 /-! ## § 47 und § 52 Abs 1: Meldepflichten -/
 
@@ -419,16 +432,20 @@ example : zuEntziehen .ja .nein .ja .ja .ja false .laufend = .offen := by decide
 fünf Jahre nach Rechtskraft zählt noch zur Frist (*Lesart*). Danach kommt es auf die Nachweise nach Satz 2 an (Maßnahmen zur
 Aufarbeitung und wiederhergestellte Vertrauenswürdigkeit, `nachweise`). `none`: anderer Entziehungsgrund (keine Frist genannt) oder
 Entziehung vor dem 1. Jänner 2025. `ja` heißt nur, dass § 54 Abs 11 nicht entgegensteht; die übrigen Voraussetzungen der Eintragung
-(§ 22 Abs 1, § 24) prüft die Funktion nicht.
+(§ 22 Abs 1, § 24) prüft die Funktion nicht. `altesVerfahren`: Die Entziehung stammt aus einem am 31. Dezember 2024 beim Ministerium
+anhängigen Verfahren (§ 63 Abs 1): `offen`.
 @key 20012578/p54/abs11 -/
-def wiedereintragungNach54Abs11 (mangelsVertrauen : Bool) (rechtskraft tag : Datum) (nachweise : Wertung) : Option Wertung :=
+def wiedereintragungNach54Abs11 (mangelsVertrauen altesVerfahren : Bool) (rechtskraft tag : Datum) (nachweise : Wertung) :
+    Option Wertung :=
   if mangelsVertrauen = false || Datum.lt rechtskraft inkraft then none
-  else some (if Datum.lt (rechtskraft.plusJahre 5) tag then nachweise else .nein)
+  else some (if altesVerfahren then .offen else if Datum.lt (rechtskraft.plusJahre 5) tag then nachweise else .nein)
 
-example : wiedereintragungNach54Abs11 true ⟨2026, 3, 3⟩ ⟨2031, 3, 3⟩ .ja = some .nein := by decide +kernel
-example : wiedereintragungNach54Abs11 true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .ja = some .ja := by decide +kernel
-example : wiedereintragungNach54Abs11 true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .offen = some .offen := by decide +kernel
-example : wiedereintragungNach54Abs11 false ⟨2026, 3, 3⟩ ⟨2027, 1, 1⟩ .ja = none := by decide +kernel
+example : wiedereintragungNach54Abs11 true false ⟨2026, 3, 3⟩ ⟨2031, 3, 3⟩ .ja = some .nein := by decide +kernel
+example : wiedereintragungNach54Abs11 true false ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .ja = some .ja := by decide +kernel
+example : wiedereintragungNach54Abs11 true false ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .offen = some .offen := by decide +kernel
+example : wiedereintragungNach54Abs11 true true ⟨2026, 3, 3⟩ ⟨2027, 1, 1⟩ .ja = some .offen := by decide +kernel
+example : wiedereintragungNach54Abs11 false false ⟨2026, 3, 3⟩ ⟨2027, 1, 1⟩ .ja = none := by decide +kernel
+example : wiedereintragungNach54Abs11 true false ⟨2025, 1, 1⟩ ⟨2027, 1, 1⟩ .ja = some .nein := by decide +kernel
 
 /-! ## Antworten für einen Stichtag (seit 1. Jänner 2025) -/
 
@@ -444,10 +461,18 @@ def anzeigepflichtAm (stichtag : Datum) (l : Anzeigelage) : Option Wertung :=
 def vertragGenuegtAm (stichtag : Datum) (v : MTDG.Pflichten.Vertrag) : Option Bool :=
   abStichtag inkraft stichtag (vertragGenuegt v)
 
-/-- § 54 am Tag der Entscheidung. -/
-def zuEntziehenAm (stichtag : Datum) (handlungsfaehig eignungUndVertrauen qualifikation sprache versicherung : Wertung)
-    (verzicht24 : Bool) (m : Massnahmen) : Option Wertung :=
-  abStichtag inkraft stichtag (zuEntziehen handlungsfaehig eignungUndVertrauen qualifikation sprache versicherung verzicht24 m)
+/-- § 54 am Tag der Entscheidung. `altesVerfahren`: Das Entziehungsverfahren war am 31. Dezember 2024 beim Ministerium anhängig; dann
+gilt nach § 63 Abs 1 altes Recht, das das Modul nicht rechnet: `none`. -/
+def zuEntziehenAm (altesVerfahren : Bool) (stichtag : Datum)
+    (handlungsfaehig eignungUndVertrauen qualifikation sprache versicherung : Wertung) (verzicht24 : Bool) (m : Massnahmen) :
+    Option Wertung :=
+  if altesVerfahren then none
+  else abStichtag inkraft stichtag (zuEntziehen handlungsfaehig eignungUndVertrauen qualifikation sprache versicherung verzicht24 m)
+
+example : zuEntziehenAm true ⟨2026, 6, 1⟩ .ja .nein .ja .ja .ja false .fristVersaeumt = none := by decide +kernel
+example : zuEntziehenAm false ⟨2026, 6, 1⟩ .ja .nein .ja .ja .ja false .fristVersaeumt = some .ja := by decide +kernel
+example : zuEntziehenAm false ⟨2026, 6, 1⟩ .ja .ja .ja .ja .nein true .laufend = some .offen := by decide +kernel
+example : zuEntziehenAm false ⟨2024, 12, 31⟩ .ja .ja .ja .ja .ja false .laufend = none := by decide +kernel
 
 example : einsichtAm ⟨2024, 12, 31⟩ ⟨true, false, .nein, true, false⟩ = none := by decide +kernel
 example : einsichtAm ⟨2025, 1, 1⟩ ⟨true, false, .nein, true, false⟩ = some .nein := by decide +kernel
