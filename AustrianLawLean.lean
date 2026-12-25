@@ -1940,6 +1940,7 @@ import AustrianLawLean.Fragen.OGGewinn
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.OoeUferschutz
+import AustrianLawLean.Fragen.Opferfuersorge
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
 import AustrianLawLean.Fragen.Ortsbild
@@ -2028,6 +2029,7 @@ import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.Tierrecht
+import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.Todeserklaerung
@@ -3262,7 +3264,10 @@ import AustrianLawLean.OeZG.Geltung
 import AustrianLawLean.OeZG.Landesverbund
 import AustrianLawLean.OeZG.Offenhaltezeiten
 import AustrianLawLean.OFG.Anspruch
+import AustrianLawLean.OFG.Haftentschaedigung
 import AustrianLawLean.OFG.Leistungen
+import AustrianLawLean.OFG.Rentenfuersorge
+import AustrianLawLean.OFG.Tatbestaende
 import AustrianLawLean.OoeAufzG.Betrieb
 import AustrianLawLean.OoeAufzG.Pruefung
 import AustrianLawLean.OoeAufzG.Sicherheitspruefung
@@ -4135,7 +4140,11 @@ import AustrianLawLean.TSchischG.Lehrkraefte
 import AustrianLawLean.TSchischG.Verband
 import AustrianLawLean.TSchischG.Vorbehalt
 import AustrianLawLean.TTG.Transport
+import AustrianLawLean.TVG.Betriebe
 import AustrianLawLean.TVG.Genehmigung
+import AustrianLawLean.TVG.Projekt
+import AustrianLawLean.TVG.Tierversuch
+import AustrianLawLean.TVG.Uebergang
 import AustrianLawLean.UbG.Aufnahme
 import AustrianLawLean.UbG.AufnahmeAufVerlangen
 import AustrianLawLean.UbG.Behandlung
