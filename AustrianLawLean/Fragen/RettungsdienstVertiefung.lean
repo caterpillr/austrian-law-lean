@@ -52,7 +52,7 @@ open AustrianLawLean.NoeRDG.Beitrag in
 30. März 2026 ist noch nicht gezahlt. Ist schon mit Bescheid vorzuschreiben?
 **Antwort:** Nein. Die vier Wochen enden erst am 30. März 2026; am 31. März ist vorzuschreiben. -/
 theorem frage_noe_vier_wochen :
-    bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false = some .nein := by decide +kernel
+    bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ none = some .nein := by decide +kernel
 
 open AustrianLawLean.NoeRDG.Beitrag in
 /-- **Frage:** Schuldet in Niederösterreich auch eine unterhaltspflichtige Person den Kostenersatz, wenn die Hilfeleistung für ihr
