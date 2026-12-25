@@ -68,11 +68,13 @@ und § 33. Zu §§ 4, 6, 12, 15, 16 wurde keine Entscheidung gefunden.
 2. **Anträge vor der Inbetriebnahme** werden zurückgerechnet (sechs Wochen sind 42 Tage, vier Monate nach dem Monatstag);
    der freie Tag davor ist wie in Annahme 1 offen. Gelangt ein Antrag verspätet ein, darf die Behörde ihn zurückweisen oder
    behandeln (§ 15 Abs 2 letzter Satz, nicht modelliert).
-3. **Verlängerung der Entscheidungsfrist** (§ 16 Abs 4 letzter Satz, einmal angemessen): Die neue Dauer steht im Bescheid und
-   ist Eingabe; das Modell beurteilt nur, ob die Mitteilung rechtzeitig zuging.
+3. **Verlängerung der Entscheidungsfrist** (§ 16 Abs 4 letzter Satz): Eine rechtzeitig mitgeteilte Verlängerung schließt
+   die Fiktion für die ursprüngliche Frist aus. Ob und wann sie nach Ablauf der verlängerten Frist eintritt, beantwortet das
+   Modell nicht (`offen`).
 
 ## Nicht modelliert
 
+* § 5 (Pflichten des Veranstalters) und § 17 (Berechtigungsdauer, Erlöschen, Ruhensanzeige binnen drei Wochen).
 * Die Unterbrechung der Fristen vom 22. März bis 30. April 2020 (COVID-19): Fristfunktionen mit Anknüpfungstag vor dem
   1. Mai 2020 geben `none`.
 * § 4 Abs 1, Abs 2, Abs 4 bis 6 (Eigenberechtigung, Nachweise, Unionsbürger, Sitz); § 6 Abs 2, Abs 5 bis 7, Abs 9;
@@ -224,17 +226,17 @@ inductive Entscheidung where
   deriving DecidableEq, Repr
 
 /-- § 16 Abs 4: der Tag, ab dem die Frist läuft: das Einlangen des vollständigen mängelfreien Antrags, bei angeordneten
-weiteren Unterlagen deren Vorlage. -/
-def fristbeginn (vollstaendig : Datum) (unterlagenVorgelegt : Option Datum) : Datum :=
-  match unterlagenVorgelegt with
-  | some u => u
-  | none => vollstaendig
+weiteren Unterlagen (§ 16 Abs 3) deren Vorlage. `none`: angeordnete Unterlagen sind noch nicht vorgelegt, die Frist läuft
+nicht. Ob der Antrag rechtzeitig war, prüft `genehmigungsfiktion`. -/
+def fristbeginn (vollstaendig : Datum) (angeordnet : Bool) (vorgelegt : Option Datum) : Option Datum :=
+  if angeordnet then vorgelegt else some vollstaendig
 
-/-- § 16 Abs 4: Angeordnete Unterlagen verschieben den Beginn auf ihre Vorlage. -/
+/-- § 16 Abs 4: Angeordnete Unterlagen verschieben den Beginn auf ihre Vorlage; ohne Vorlage gibt es keinen. -/
 theorem unterlagen_verschieben_beginn (v u : Datum) :
-    fristbeginn v (some u) = u ∧ fristbeginn v none = v := ⟨rfl, rfl⟩
+    fristbeginn v true (some u) = some u ∧ fristbeginn v true none = none ∧ fristbeginn v false none = some v :=
+  ⟨rfl, rfl, rfl⟩
 
-example : fristbeginn ⟨2027, 3, 1⟩ (some ⟨2027, 4, 1⟩) = ⟨2027, 4, 1⟩ := (unterlagen_verschieben_beginn _ _).1
+example : fristbeginn ⟨2027, 3, 1⟩ true (some ⟨2027, 4, 1⟩) = some ⟨2027, 4, 1⟩ := (unterlagen_verschieben_beginn _ _).1
 
 /-- § 15 Abs 4 und 5 mit § 32 AVG: der rechnerisch letzte Tag der Entscheidungsfrist ab `beginn`. -/
 def rechnerischesEnde : Entscheidung → Datum → Nat
@@ -248,11 +250,15 @@ def rechnerischesEnde : Entscheidung → Datum → Nat
 def fristende (e : Entscheidung) (beginn : Datum) : Ende :=
   Ende.aus (rechnerischesEnde e beginn) (Regel.avg33.verschiebe (argKalender .offen) true (rechnerischesEnde e beginn))
 
-/-- § 15 Abs 7: gilt die Berechtigung am `tag` als erteilt?
-`zugestellt` ist der Tag, an dem Versagung oder Verlängerungsmitteilung zuging; `vereitelt` heißt, dass eine fristgerechte
-Zustellung aus vom Werber zu vertretenden Umständen nicht möglich war. `none` vor dem 1. November 2017. -/
-def genehmigungsfiktion (e : Entscheidung) (beginn : Datum) (zugestellt : Option Datum) (vereitelt : Bool) (tag : Datum) :
-    Option Wertung :=
+/-- § 15 Abs 7 mit § 16 Abs 4: gilt die Berechtigung am `tag` als erteilt?
+`beginn` ist der Fristbeginn (`fristbeginn`), `zugestellt` der Tag, an dem die Versagung zuging, `verlaengert` der Tag, an dem
+die begründete Verlängerung der Entscheidungsfrist mitgeteilt wurde, `antragRechtzeitig` die Rechtzeitigkeit des Antrags
+(§ 16 Abs 4: die Fristen beginnen erst mit dem rechtzeitigen Einlangen), `vereitelt` heißt, dass eine fristgerechte
+Zustellung aus vom Werber zu vertretenden Umständen nicht möglich war. Nach einer rechtzeitig mitgeteilten Verlängerung
+ist die Fiktion nach Ablauf der ursprünglichen Frist offen: Die neue Dauer und ihre Folge sind nicht modelliert.
+`none` vor dem 1. November 2017 und vor dem 1. Mai 2020. -/
+def genehmigungsfiktion (e : Entscheidung) (beginn : Datum) (zugestellt verlaengert : Option Datum)
+    (antragRechtzeitig : Wertung) (vereitelt : Bool) (tag : Datum) : Option Wertung :=
   if gilt inKraft2017 beginn && gilt nachUnterbrechung beginn then
     let ende := fristende e beginn
     let abgelaufen : Wertung := Wertung.nicht (ende.rechtzeitig tag.toTag)
@@ -260,38 +266,52 @@ def genehmigungsfiktion (e : Entscheidung) (beginn : Datum) (zugestellt : Option
       match zugestellt with
       | some z => Wertung.nicht (ende.rechtzeitig z.toTag)
       | none => .ja
-    some (Wertung.und (Wertung.ofBool (!vereitelt)) (Wertung.und abgelaufen keineRechtzeitige))
+    let ohneVerlaengerung : Wertung :=
+      match verlaengert with
+      | some m => Wertung.oder (Wertung.nicht (ende.rechtzeitig m.toTag)) .offen
+      | none => .ja
+    some (Wertung.und antragRechtzeitig (Wertung.und (Wertung.ofBool (!vereitelt))
+      (Wertung.und abgelaufen (Wertung.und keineRechtzeitige ohneVerlaengerung))))
   else none
 
 /-- § 15 Abs 7 Satz 2: Hat der Werber die Zustellung vereitelt, gilt nichts als erteilt. -/
-theorem fiktion_nicht_bei_vereitelung (e : Entscheidung) (b : Datum) (z : Option Datum) (tag : Datum)
+theorem fiktion_nicht_bei_vereitelung (e : Entscheidung) (b : Datum) (z m : Option Datum) (r : Wertung) (tag : Datum)
     (h : gilt inKraft2017 b = true) (hc : gilt nachUnterbrechung b = true) :
-    genehmigungsfiktion e b z true tag = some .nein := by
-  simp [genehmigungsfiktion, h, hc, Wertung.ofBool, Wertung.und]
+    genehmigungsfiktion e b z m r true tag = some .nein := by
+  cases r <;> simp [genehmigungsfiktion, h, hc, Wertung.ofBool, Wertung.und]
 
-example : genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none true ⟨2028, 1, 1⟩ = some .nein :=
-  fiktion_nicht_bei_vereitelung _ _ _ _ (by decide) (by decide)
+example : genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none none .ja true ⟨2028, 1, 1⟩ = some .nein :=
+  fiktion_nicht_bei_vereitelung _ _ _ _ _ _ (by decide) (by decide)
 
 /-- § 15 Abs 4 lit a und Abs 7: Antrag am Montag, 1. März 2027, zehn Tage enden am Donnerstag, 11. März. Am 11. März noch nicht,
-am 12. März gilt die Bewilligung als erteilt. -/
+am 12. März gilt die Bewilligung als erteilt, nicht aber bei verspätetem Antrag (§ 16 Abs 4). -/
 theorem fiktion_nach_frist :
-    genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none false ⟨2027, 3, 11⟩ = some .nein ∧
-      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none false ⟨2027, 3, 12⟩ = some .ja := by
+    genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none none .ja false ⟨2027, 3, 11⟩ = some .nein ∧
+      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none none .ja false ⟨2027, 3, 12⟩ = some .ja ∧
+      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none none .nein false ⟨2027, 3, 12⟩ = some .nein := by
   decide +kernel
 
-/-- § 15 Abs 7: Geht die Versagung oder die Verlängerung bis zum 11. März zu, tritt die Fiktion nicht ein; erst am 12. März
-zugegangen, ändert sie nichts. -/
+/-- § 15 Abs 7: Geht die Versagung bis zum 11. März zu, tritt die Fiktion nicht ein; erst am 12. März zugegangen, ändert sie
+nichts. -/
 theorem fiktion_nicht_bei_zustellung :
-    genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 11⟩) false ⟨2027, 4, 1⟩ = some .nein ∧
-      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 12⟩) false ⟨2027, 4, 1⟩ = some .ja := by
+    genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 11⟩) none .ja false ⟨2027, 4, 1⟩ = some .nein ∧
+      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 12⟩) none .ja false ⟨2027, 4, 1⟩ = some .ja := by
+  decide +kernel
+
+/-- § 15 Abs 7 und § 16 Abs 4: Die am 11. März mitgeteilte Verlängerung verhindert die Fiktion für die ursprüngliche Frist;
+danach ist sie offen. Am 12. März mitgeteilt, ist sie zu spät. -/
+theorem fiktion_bei_verlaengerung :
+    genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none (some ⟨2027, 3, 11⟩) .ja false ⟨2027, 3, 11⟩ = some .nein ∧
+      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none (some ⟨2027, 3, 11⟩) .ja false ⟨2028, 1, 1⟩ = some .offen ∧
+      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none (some ⟨2027, 3, 12⟩) .ja false ⟨2028, 1, 1⟩ = some .ja := by
   decide +kernel
 
 /-- Annahme 1: Antrag am 25. März 2027, zehn Tage enden rechnerisch am Sonntag, 4. April; verschoben am Montag, 5. April.
 Am 5. April ist die Fiktion offen, am 6. April tritt sie ein. -/
 theorem fiktion_freier_tag :
-    genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 25⟩ none false ⟨2027, 4, 4⟩ = some .nein ∧
-      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 25⟩ none false ⟨2027, 4, 5⟩ = some .offen ∧
-      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 25⟩ none false ⟨2027, 4, 6⟩ = some .ja := by
+    genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 25⟩ none none .ja false ⟨2027, 4, 4⟩ = some .nein ∧
+      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 25⟩ none none .ja false ⟨2027, 4, 5⟩ = some .offen ∧
+      genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 25⟩ none none .ja false ⟨2027, 4, 6⟩ = some .ja := by
   decide +kernel
 
 /-- § 15 Abs 4 und 5: die Längen der Entscheidungsfristen für den Beginn am 1. März 2027 (drei Monate enden am 1. Juni). -/
@@ -324,26 +344,31 @@ theorem bescheidverlangen_grenze :
 
 /-! ## § 12 Abs 1a bis 3: wiederkehrende Überprüfung -/
 
-/-- § 12 Abs 2 und 3: Prüfintervall in Jahren; ein anderes Intervall in der Genehmigung geht vor (`abweichend`). -/
-def pruefintervall (gefaehrlich : Bool) (abweichend : Option Nat) : Nat :=
-  match abweichend with
-  | some n => n
-  | none => if gefaehrlich then 5 else 10
+/-- § 12 Abs 2 und 3: Prüfintervall in Jahren. Ein anderes Intervall in der Genehmigung geht nach Abs 2 vor (`abweichend`).
+Für gefährliche Einrichtungen ordnet Abs 3 „abweichend von Abs. 2“ fünf Jahre an; setzt die Genehmigung dafür etwas anderes
+fest, sagt der Text nicht sicher, was gilt (`none`). -/
+def pruefintervall (gefaehrlich : Bool) (abweichend : Option Nat) : Option Nat :=
+  if gefaehrlich then
+    match abweichend with
+    | none => some 5
+    | some n => if n = 5 then some 5 else none
+  else some (abweichend.getD 10)
 
-/-- § 12 Abs 3 lautet „abweichend von Abs. 2“: ohne Bescheidregel 5 statt 10 Jahre für gefährliche Einrichtungen. -/
 theorem pruefintervall_gefaehrlich :
-    pruefintervall true none = 5 ∧ pruefintervall false none = 10 ∧ pruefintervall false (some 3) = 3 := by
+    pruefintervall true none = some 5 ∧ pruefintervall false none = some 10 ∧ pruefintervall false (some 3) = some 3 ∧
+      pruefintervall true (some 8) = none := by
   decide
 
-/-- § 12: der rechnerisch nächste Prüftermin nach der letzten Überprüfung; `none` vor dem 1. Jänner 2022. Lesart: Jahre ab dem
-Tag der letzten Überprüfung. -/
+/-- § 12: der rechnerisch nächste Prüftermin nach der letzten Überprüfung; `none` vor dem 1. Jänner 2022 oder wenn das
+Intervall nicht feststeht. Lesart: Jahre ab dem Tag der letzten Überprüfung. -/
 def naechstePruefung (letzte : Datum) (gefaehrlich : Bool) (abweichend : Option Nat) : Option Datum :=
-  if gilt inKraft12 letzte then some (Datum.plusJahre letzte (pruefintervall gefaehrlich abweichend)) else none
+  if gilt inKraft12 letzte then (pruefintervall gefaehrlich abweichend).map (Datum.plusJahre letzte) else none
 
 /-- § 12: Zehn bzw. fünf Jahre nach der Prüfung vom 29. Februar 2028 endet die Frist am 28. Februar (Schalttag fehlt). -/
 theorem naechste_pruefung :
     naechstePruefung ⟨2028, 2, 29⟩ false none = some ⟨2038, 2, 28⟩ ∧
       naechstePruefung ⟨2028, 2, 29⟩ true none = some ⟨2033, 2, 28⟩ ∧
+      naechstePruefung ⟨2028, 2, 29⟩ true (some 10) = none ∧
       naechstePruefung ⟨2021, 12, 31⟩ false none = none := by
   decide +kernel
 

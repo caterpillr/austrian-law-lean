@@ -163,8 +163,9 @@ inductive Ausnahme where
   | bildung (ueberwiegend : Wertung)
   /-- Z 9: Schulen, Musikschulen, Heime, Kindergärten, Horte. -/
   | schule
-  /-- Z 10: Jugendorganisationen, „ausgenommen Tanzveranstaltungen“. -/
-  | jugendorganisation (tanzveranstaltung : Bool)
+  /-- Z 10: Jugendorganisationen: „Kulturelle und sportliche Veranstaltungen sowie Veranstaltungen zum Zweck der
+  Jugendbildung“, „ausgenommen Tanzveranstaltungen“. -/
+  | jugendorganisation (kulturellSportlichOderJugendbildung : Wertung) (tanzveranstaltung : Bool)
   /-- Z 11 bis 15: Gewerbeausstellungen, Volksbrauchtum, Haushaltsgeräte, Erwerbsausübung, Spielautomaten. -/
   | gewerbeausstellung
   | volksbrauchtum (imBrauchtumBegruendet : Wertung)
@@ -189,7 +190,7 @@ def ausnahme (a : Ausnahme) (tag : Datum) : Option Wertung :=
     | .sport w => some w
     | .bildung w => some w
     | .schule => some .ja
-    | .jugendorganisation t => some (Wertung.ofBool (!t))
+    | .jugendorganisation z t => some (Wertung.und z (Wertung.ofBool (!t)))
     | .gewerbeausstellung => some .ja
     | .volksbrauchtum w => some w
     | .haushaltsgeraete => some .ja
@@ -208,10 +209,13 @@ theorem uebertragung_grenze :
       ausnahme (.uebertragung 10 .ja .ja true) ⟨2026, 4, 14⟩ = some .ja := by
   decide
 
-/-- § 1 Abs 4 Z 10: Die Jugendorganisation ist für Tanzveranstaltungen nicht ausgenommen. -/
+/-- § 1 Abs 4 Z 10: Die Jugendorganisation ist nur für kulturelle, sportliche und jugendbildende Veranstaltungen ausgenommen,
+nie für Tanzveranstaltungen. -/
 theorem jugendorganisation_tanz :
-    ausnahme (.jugendorganisation true) ⟨2026, 6, 1⟩ = some .nein ∧
-      ausnahme (.jugendorganisation false) ⟨2026, 6, 1⟩ = some .ja := by
+    ausnahme (.jugendorganisation .ja true) ⟨2026, 6, 1⟩ = some .nein ∧
+      ausnahme (.jugendorganisation .ja false) ⟨2026, 6, 1⟩ = some .ja ∧
+      ausnahme (.jugendorganisation .nein false) ⟨2026, 6, 1⟩ = some .nein ∧
+      ausnahme (.jugendorganisation .offen false) ⟨2026, 6, 1⟩ = some .offen := by
   decide
 
 /-- § 1 Abs 4 Z 5: Steht das Veranstalten im Vordergrund (`nein`, LVwG NÖ), greift die Gastgewerbe-Ausnahme nicht; außerhalb
@@ -275,7 +279,7 @@ theorem karfreitag_heiligabend :
 
 /-- Person und Film. -/
 structure Kinobesuch where
-  /-- Vollendetes Alter der Person in Jahren, berechnet mit `lebensalter`. -/
+  /-- Geburtsdatum; das vollendete Alter berechnet `lebensalter`. -/
   geburt : Datum
   /-- Altersfreigabe der Filmdatenbank in Jahren; `none`, wenn keine vorliegt. -/
   freigabe : Option Nat
