@@ -2281,7 +2281,10 @@ import AustrianLawLean.GemeindeWahl.Gemeinsam
 import AustrianLawLean.GemVBG.Endtermin
 import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
+import AustrianLawLean.GenG.Aufloesung
+import AustrianLawLean.GenG.Aufsichtsrat
 import AustrianLawLean.GenG.Errichtung
+import AustrianLawLean.GenG.Generalversammlung
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.GenG.Rechnungswesen
 import AustrianLawLean.GenG.Vorstand
