@@ -57,6 +57,19 @@
       "dateien": [
         "AustrianLawLean/VKG/Karenz.lean"
       ]
+    },
+    {
+      "kurz": "VKG",
+      "gesetzesnummer": "10008674",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40178149",
+      "hash": "sha256:32c98d41113f96bf9d6332de5cdb15c4daac83ec9b42143ee23c7ec99d1cf0c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
+      ]
     }
   ]
 }
