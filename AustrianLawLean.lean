@@ -701,6 +701,8 @@ import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
+import AustrianLawLean.BgldLBG.Grab
+import AustrianLawLean.BgldLBG.Strafen
 import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldStrG.Bauabstand
@@ -1645,6 +1647,7 @@ import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.Bestattung
+import AustrianLawLean.Fragen.BestattungGrabStrafen
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.Betriebsrat
@@ -3139,6 +3142,8 @@ import AustrianLawLean.NOeAufzO.Betrieb
 import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeAufzO.Sicherheitspruefung
 import AustrianLawLean.NOeBestG.Fristen
+import AustrianLawLean.NOeBestG.Grab
+import AustrianLawLean.NOeBestG.Strafen
 import AustrianLawLean.NOeBO.Querschnitt
 import AustrianLawLean.NOeBuG.Ausschank
 import AustrianLawLean.NOeCPG.Ausstattung
@@ -3216,6 +3221,8 @@ import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
 import AustrianLawLean.OoeLBG.Fristen
+import AustrianLawLean.OoeLBG.Grab
+import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLVBG.Kuendigung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoePolStG.Strafrahmen
@@ -3381,6 +3388,8 @@ import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgJagdG.Jagdkarte
 import AustrianLawLean.SbgLBG.Fristen
+import AustrianLawLean.SbgLBG.Grab
+import AustrianLawLean.SbgLBG.Strafen
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgLVBG.Kuendigung
 import AustrianLawLean.SbgOBG.Bewilligung
@@ -4327,6 +4336,8 @@ import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBergfG.Befugnis
 import AustrianLawLean.VbgBergfG.Bergfuehrer
 import AustrianLawLean.VbgBestG.Fristen
+import AustrianLawLean.VbgBestG.Grab
+import AustrianLawLean.VbgBestG.Strafen
 import AustrianLawLean.VbgBZG.Bienenstand
 import AustrianLawLean.VbgCampG.Begriff
 import AustrianLawLean.VbgCampG.Bewilligung

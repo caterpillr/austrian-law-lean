@@ -50,6 +50,132 @@
         "AustrianLawLean/SbgLBG/Fristen.lean"
       ],
       "notiz": "Abs 2: Feuerbestattung, § 19 Abs 3 bis 5 sinngemäß (gültig ab 1. 1. 2018)"
+    },
+    {
+      "kurz": "Sbg-LBG-1986",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB12005884",
+      "hash": "sha256:f3b6db4e7af63a881855e13640115727dfa46f9f496e2716d4dc1a0456554565",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg-LBG-1986",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB12005890",
+      "hash": "sha256:5c53fd822af557246cc95d23dab026be9f3f87ac41da417140dff4892dc67505",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg-LBG-1986",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LSB12005894",
+      "hash": "sha256:f702106e3e6411a992db337cdd77ff999020949f709a226d9be6e5d758c6c95a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg-LBG-1986",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB12005900",
+      "hash": "sha256:38d70a0c07a4726214c7a9fc4099f3b333e6a9e7eb195a95af64440f628dac8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg-LBG-1986",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB12005901",
+      "hash": "sha256:bf9a4d0d236d5cb655a5134bbbb4e4db94154ccc43538623e01902f830ed0c78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg-LBG-1986",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LSB40012691",
+      "hash": "sha256:5f1b66c7478be300a3133838ccebd3bb06a270b1ab29520477ff7a66f1bd8c3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ],
+      "historisch": [
+        "LSB12005892"
+      ]
+    },
+    {
+      "kurz": "Sbg-LBG-1986",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB12005893",
+      "hash": "sha256:bfb3179e82f462871918df0bffa96906a8a1a43272811d9b1b2013ab3ce7c439",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg-LBG-1986",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LSB40005716",
+      "hash": "sha256:176d707697cf905992fea08701ada2c23b4dcea330db48a5c2ebc6c4eb58bd2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Strafen.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ],
+      "historisch": [
+        "LSB40002484"
+      ]
     }
   ]
 }

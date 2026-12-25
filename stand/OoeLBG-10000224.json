@@ -19,6 +19,102 @@
         "AustrianLawLean/OoeLBG/Fristen.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
       ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40024876",
+      "hash": "sha256:e3b9efedcad4b10ddd28c75855476491eae20abbb01e52d7cc5f0d111a8acd10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ],
+      "historisch": [
+        "LOO40012383"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40024878",
+      "hash": "sha256:d8a36abd0e12181192c25a1acf0ae1299c033bca8db4357e899ba55cf63fee8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40024879",
+      "hash": "sha256:d70620c1746ff2128f47bcfc35a21d838bd013f57c829a951c4d9d057686b740",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "LOO40024880",
+      "hash": "sha256:b0fa2beb765d4e10636062c86bfdb9bbc6d9667f062686550f2d400aa77f48ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LOO12002821",
+      "hash": "sha256:c84e745c2d859d605b56bf90cbdd4b063f0a8486693aa48ab43676a110fc95a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "gesetzesnummer": "10000224",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LOO40024889",
+      "hash": "sha256:77ddaf2b3fcc78bb4cb593d4b1496da83be52fdab238594fc24ee46952dd921a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Strafen.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ],
+      "historisch": [
+        "LOO40003435"
+      ]
     }
   ]
 }
