@@ -2781,8 +2781,15 @@ import AustrianLawLean.KtnProstG.Verfahren
 import AustrianLawLean.KtnRDG.Rettungsdienst
 import AustrianLawLean.KtnSG.Sammlung
 import AustrianLawLean.KtnSHG.Anspruch
+import AustrianLawLean.KtnSHG.Arbeitskraft
+import AustrianLawLean.KtnSHG.Einsatz
+import AustrianLawLean.KtnSHG.Ersatz
+import AustrianLawLean.KtnSHG.Fassungen
+import AustrianLawLean.KtnSHG.Kuerzung
 import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
+import AustrianLawLean.KtnSHG.Verfahren
+import AustrianLawLean.KtnSHG.Zuschlaege
 import AustrianLawLean.KtnSSchG.Schischulbewilligung
 import AustrianLawLean.KtnStrG.Anrainer
 import AustrianLawLean.KtnStrG.Bauabstand
@@ -2831,7 +2838,10 @@ import AustrianLawLean.Landesverfassung.Untersuchung
 import AustrianLawLean.Landesverfassung.Volksrechte
 import AustrianLawLean.Landesverfassung.Wahlrecht
 import AustrianLawLean.Landesverfassung.Wien
+import AustrianLawLean.LandesVergabe.Feststellung
 import AustrianLawLean.LandesVergabe.Nachpruefung
+import AustrianLawLean.LandesVergabe.Rechtsfolgen
+import AustrianLawLean.LandesVergabe.Verfuegung
 import AustrianLawLean.LDG.Berufsschule
 import AustrianLawLean.LDG.BerufsschuleAllaussagen
 import AustrianLawLean.LDG.Disziplinar
