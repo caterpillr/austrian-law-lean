@@ -28,7 +28,7 @@ Abgefragt am 23. Dezember 2026: die VwGH-Rechtssätze zu „GrEStG 1987 §3 Abs2
 ## Spannungen
 
 ### Welche Einheit
-**Art:** Rechtsprechung gegen Rechtsprechung
+**Art:** Gerichte
 **Wortlaut:** „ein Grundstück, das mehreren Miteigentümern gehört“.
 **Rechtsprechung:** Der VwGH verlangt eine wirtschaftliche Einheit, der VfGH (B 371/92) lässt die Teilung einer sachenrechtlichen Einheit genügen.
 **Modell:** Bejaht wird die Einheit, wenn eine sachenrechtliche oder eine wirtschaftliche Einheit geteilt wird.

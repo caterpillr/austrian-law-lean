@@ -94,7 +94,11 @@ def inAnhangII : Produktgruppe → Bool
     * @nicht-modelliert 10002462/p9b/abs6: Ablehnungsverbot, gerechnet in `VGG.Garantie.ablehnungZulaessig`.
     * @nicht-modelliert 10002462/p9c/abs1/satz1: Reihenfolge der Verpflichteten, gerechnet in `VGG.Garantie.verpflichteter`.
     * @nicht-modelliert 10002462/p9c/abs2/satz1: Importeur an nächster Stelle, in `VGG.Garantie.verpflichteter`.
-    * @nicht-modelliert 10002462/p9c/abs3/satz1: Vertreiber zuletzt, in `VGG.Garantie.verpflichteter`. -/
+    * @nicht-modelliert 10002462/p9c/abs3/satz1: Vertreiber zuletzt, in `VGG.Garantie.verpflichteter`.
+    * @key 10002462/p41a/abs45
+    * @nicht-modelliert 10002462/p41a/abs1-32: Inkrafttreten und Übergang früherer Novellen; kein Datum wird geprüft.
+    * @nicht-modelliert 10002462/p41a/abs33: Rücktrittsrecht ab 2019, gerechnet in `KSchG.RuecktrittFristende.neueFassung` (dort ohne Stellen-Tags).
+    * @nicht-modelliert 10002462/p41a/abs34-44: Inkrafttreten anderer Bestimmungen; hier nicht gerechnet. -/
 def pflichtAm (verlangenAm : Datum) (g : Produktgruppe) (l : Reparaturlage) : Option Reparaturpflicht :=
   if Datum.lt verlangenAm ⟨2026, 10, 1⟩ then none
   else some (reparaturpflicht { l with rechtsaktMitReparierbarkeit := l.rechtsaktMitReparierbarkeit && inAnhangII g })

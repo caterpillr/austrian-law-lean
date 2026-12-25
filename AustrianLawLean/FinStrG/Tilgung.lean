@@ -67,7 +67,7 @@ namespace AustrianLawLean.FinStrG.Tilgung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebungBao)
 open Geltung (seit)
 
 /-! ## Tilgungsfrist (§ 186) -/
@@ -99,7 +99,7 @@ def laeuftNoch (ende : Option Datum) (tag : Datum) : Wertung :=
   | some e =>
     if Datum.le tag e then .ja
     else if e.jahr < 2000 then (if Datum.lt (Datum.plusMonate e 1) tag then .nein else .offen)
-    else rechtzeitigMitOderOhneVerschiebung e tag
+    else rechtzeitigMitOderOhneVerschiebungBao e tag
 
 /-- § 186 Abs 4: Bestrafungen in der Reihenfolge ihrer Rechtskraft; jede kommt zur laufenden Gruppe, wenn deren Tilgung an diesem Tag noch nicht eingetreten ist. `none`: Das ist offen. -/
 def gruppen (gruppe : List Bestrafung) (ende : Option Datum) : List Bestrafung → Option (List (List Bestrafung × Option Datum))

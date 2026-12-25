@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
 /-!
 # Abfertigung neu: Beitrag, Anspruch und Verfügung (§§ 6, 14, 17, 46 BMSVG)
 
@@ -95,8 +96,8 @@ um.
 
 **Annahmen:** Beträge in Cent, der Beitrag wird ganzzahlig abgerundet (Rundungsregeln der
 Sozialversicherung nicht modelliert). Die Zahl der Beitragsmonate ist ein Parameter, ebenso ob die
-Tatbestände von Abs 4 vorliegen. „Binnen sechs Monaten“ heißt im Modell: höchstens sechs ganze
-Monate nach dem Ende.
+Tatbestände von Abs 4 vorliegen. „Binnen sechs Monaten“ wird aus Daten gerechnet: bis zum Tag, der dem
+Fristbeginn sechs Monate später entspricht, ein freier letzter Tag rückt ihn (materielle Frist, `inFrist`).
 
 ## Nicht modelliert
 
@@ -120,6 +121,11 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 6, 14, 17, 46 BMSVG | `selbstkuendigung_keine_verfuegung`, `unter_36_monaten_keine_verfuegung`, `beitrag_monoton`, `system_nach_beginn`
 
 namespace AustrianLawLean.BMSVG.Abfertigung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
 
 /-- Welches Abfertigungssystem für ein Arbeitsverhältnis gilt. -/
 inductive System where
@@ -225,10 +231,12 @@ def moeglicheVerfuegungen (l : Lage) : List Verfuegung :=
   | .nurWeiterveranlagung => if l.dreiJahreBeitragsfrei then [.uebertragung] else []
   | .anAngehoerige => [.auszahlung]
 
-/-- § 17 Abs 2 Satz 1: Wird nicht binnen sechs Monaten nach der Beendigung erklärt, wie verfügt
-    wird, bleibt die Abfertigung weiter veranlagt. -/
-def weiterveranlagtWeilFristVersaeumt (monateSeitEnde : Nat) (erklaert : Bool) : Bool :=
-  decide (6 < monateSeitEnde) && !erklaert
+/-- § 17 Abs 2 Satz 1: Wird die Erklärung „nicht binnen sechs Monaten nach Beendigung des Arbeitsverhältnisses oder nach den sich aus § 14 Abs. 4 Z 2
+    oder 3 ergebenden Zeitpunkten“ abgegeben, ist weiter zu veranlagen. `beginn` ist der maßgebende dieser Zeitpunkte, `erklaertAm` der Tag der Erklärung
+    (`none`: noch keine), `heute` der Tag der Prüfung. Das Ende rückt an freien Tagen (materielle Frist, `inFrist`); das Verfahren vor dem
+    Arbeitsgericht nach Satz 2 ist nicht modelliert. -/
+def weiterveranlagtWeilFristVersaeumt (k : Fristkalender) (beginn heute : Datum) (erklaertAm : Option Datum) : Wertung :=
+  Wertung.nicht (inFrist k (beginn.plusMonate 6) (erklaertAm.getD heute))
 
 /-- Beispiele für jeden Ausgang von `systemFuer`, `beitragspflichtig` und `ergebnis`. -/
 example :
@@ -252,9 +260,10 @@ example :
     moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72,
                             dreiJahreBeitragsfrei := true } = [.uebertragung] ∧
     (moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 72 }).length = 4 ∧
-    weiterveranlagtWeilFristVersaeumt 7 false = true ∧
-    weiterveranlagtWeilFristVersaeumt 7 true = false ∧
-    weiterveranlagtWeilFristVersaeumt 6 false = false := by
+    weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ none = .nein ∧
+    weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 3, 10⟩ ⟨2027, 9, 11⟩ none = .ja ∧
+    weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 3, 10⟩ ⟨2027, 9, 14⟩ none = .ja ∧
+    weiterveranlagtWeilFristVersaeumt argKalender ⟨2027, 3, 10⟩ ⟨2027, 12, 1⟩ (some ⟨2027, 9, 10⟩) = .nein := by
   decide
 
 /-- Befund: Vor 2003 gilt die Abfertigung alt, ab 2003 die Abfertigung neu. -/

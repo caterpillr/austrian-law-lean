@@ -170,8 +170,11 @@ def frei(regel, tag, karfreitag_notifiziert):
         return sonntag or ist_feiertag(tag)
     if regel == "art5":               # Art 5 EuFrÜb: Samstag, Sonntag, gesetzlicher Feiertag, wie ein Feiertag behandelter Tag
         return samstag or sonntag or ist_feiertag(tag) or (karfreitag_notifiziert and ist_karfreitag(tag))
-    if regel == "avg33":              # § 33 Abs 2 AVG
-        return samstag or sonntag or ist_feiertag(tag) or ist_karfreitag(tag) or (tag.month == 12 and tag.day == 24)
+    heiligabend = tag.month == 12 and tag.day == 24
+    if regel == "avg33":              # § 33 Abs 2 AVG; der 24. Dezember steht erst in der Fassung ab 1. März 2013 (NOR40148217, davor NOR40095824)
+        return samstag or sonntag or ist_feiertag(tag) or ist_karfreitag(tag) or (heiligabend and tag >= dt.date(2013, 3, 1))
+    if regel == "bao108":             # § 108 Abs 3 BAO: der 24. Dezember schon in der Fassung ab 1980 (NOR12043881)
+        return samstag or sonntag or ist_feiertag(tag) or ist_karfreitag(tag) or heiligabend
     if regel == "zpo126":             # § 126 Abs 2 ZPO
         return samstag or sonntag or ist_feiertag(tag) or ist_karfreitag(tag)
     raise ValueError(regel)
@@ -257,6 +260,7 @@ def main():
         z("F", s, "art5_kf_nein", iso(fristende("art5", d, False)))
         z("F", s, "art5_offen", fristende_offen(d))
         z("F", s, "avg33", iso(fristende("avg33", d, False)))
+        z("F", s, "bao108", iso(fristende("bao108", d, False)))
         z("F", s, "zpo126", iso(fristende("zpo126", d, False)))
     ausgabe.write("\n".join(zeilen) + "\n")
 

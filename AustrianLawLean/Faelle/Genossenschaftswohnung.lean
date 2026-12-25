@@ -106,10 +106,11 @@ def grundkosten : Option (Nat × Nat) := some (2000000, 1000000)
 /-- Der Nutzungsvertrag der Bergers: Jänner 2010. -/
 def vertragsabschluss : Grundlagen.Datum := ⟨2010, 1, 1⟩
 
-/-- Die Voraussetzungen des § 15b: Erstbezug Jänner 2009, also 215 Monate bis Dezember 2026. -/
+/-- Die Voraussetzungen des § 15b: Erstbezug Jänner 2009, geprüft am 5. Dezember 2026. -/
 def uebertragung : Eigentum.Uebertragung where
   erstUeberlassungMiete := true
-  monateSeitErstbezug := 215
+  erstbezug := ⟨2009, 1, 1⟩
+  stichtag := ⟨2026, 12, 5⟩
   erwerberUebernimmt := true
   preisAngemessen := true
 
@@ -125,18 +126,18 @@ theorem berger_auszug :
   decide
 
 /-- Teil 2 (Kauf): Vertrag von 2010, also Vorfassung: Anspruch nach § 15c lit a ohne Angebot, auch noch nach 30 Jahren seit Erstbezug
-    (361 Monate). Antrag im 17. Vertragsjahr nach § 39 Abs 37 Satz 1 zulässig, ein zweiter nicht; im 14. Jahr wäre keiner möglich
+    (geprüft im Februar 2039). Antrag im 17. Vertragsjahr nach § 39 Abs 37 Satz 1 zulässig, ein zweiter nicht; im 14. Jahr wäre keiner möglich
     gewesen (Fenster der Vorfassung ab Erstbezug vorbei). Ohne aufrechte Förderung gäbe es weder Anspruch noch Antrag. Von 3000 Euro
     nicht verbrauchten Beiträgen mindern 60 vH, also 1800 Euro, den Preis (Antrag 2026, § 39 Abs 34). -/
 theorem berger_kauf :
     Eigentum.anspruch vertragsabschluss uebertragung objekt false .offen foerderungZugesagt grundkosten = ⟨.ja, .nein⟩ ∧
-    Eigentum.anspruch vertragsabschluss { uebertragung with monateSeitErstbezug := 361 } objekt false .offen foerderungZugesagt grundkosten = ⟨.ja, .nein⟩ ∧
+    Eigentum.anspruch vertragsabschluss { uebertragung with stichtag := ⟨2039, 2, 1⟩ } objekt false .offen foerderungZugesagt grundkosten = ⟨.ja, .nein⟩ ∧
     Eigentum.anspruch vertragsabschluss uebertragung { objekt with foerderungAufrechtHeute := false } false .offen foerderungZugesagt grundkosten = ⟨.nein, .nein⟩ ∧
-    Eigentum.fenster vertragsabschluss objekt.anlass true 17 215 = .uebergang ∧
-    Eigentum.antragZulaessig vertragsabschluss objekt.anlass true 17 215 0 = .ja ∧
-    Eigentum.antragZulaessig vertragsabschluss objekt.anlass true 18 227 1 = .nein ∧
-    Eigentum.antragZulaessig vertragsabschluss objekt.anlass false 17 215 0 = .nein ∧
-    Eigentum.fenster vertragsabschluss objekt.anlass true 14 181 = .keines ∧
+    Eigentum.fenster vertragsabschluss objekt.anlass true 17 ⟨2009, 1, 1⟩ ⟨2026, 12, 5⟩ = .uebergang ∧
+    Eigentum.antragZulaessig vertragsabschluss objekt.anlass true 17 ⟨2009, 1, 1⟩ ⟨2026, 12, 5⟩ 0 = .ja ∧
+    Eigentum.antragZulaessig vertragsabschluss objekt.anlass true 18 ⟨2009, 1, 1⟩ ⟨2027, 12, 5⟩ 1 = .nein ∧
+    Eigentum.antragZulaessig vertragsabschluss objekt.anlass false 17 ⟨2009, 1, 1⟩ ⟨2026, 12, 5⟩ 0 = .nein ∧
+    Eigentum.fenster vertragsabschluss objekt.anlass true 14 ⟨2009, 1, 1⟩ ⟨2024, 2, 1⟩ = .keines ∧
     Eigentum.evbAnrechnung ⟨2026, 9, 1⟩ 300000 = some 180000 := by
   decide +kernel
 

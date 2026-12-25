@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
 /-!
 # Telekom: Anbieterwechsel und Rufnummernmitnahme (§§ 118, 119 TKG 2021)
 
@@ -60,17 +61,17 @@ Modell nicht verwendet.
   Wechsel des Internetanbieters (§ 118) und bei der Rufnummernübertragung (§ 119) ist eine
   Unterbrechung von mehr als einem Arbeitstag unzulässig; die Aktivierung der Nummer hat spätestens
   einen Arbeitstag nach der Vereinbarung zu erfolgen (`aktivierung_hoechstens_ein_arbeitstag`).
-* **Antragsfrist und Rückübertragung greifen ineinander (`antrag_binnen_monat_keine_rueckuebertragung`,
-  `ohne_antrag_rueckuebertragung`):** Wer binnen eines Monats nach Vertragsende die Mitnahme beantragt,
+* **Antragsfrist und Rückübertragung greifen ineinander (`nummer_grenztage`):** Wer binnen eines Monats nach Vertragsende die Mitnahme beantragt,
   dessen Nummer wird übertragen; wer das unterlässt, dessen Nummer ist spätestens einen Monat nach
-  Ablauf dieser Frist (also zwei Monate nach Vertragsende) rückzuübertragen
-  (`rueckuebertragung_nach_ablauf_der_antragsfrist`).
+  Ablauf dieser Frist rückzuübertragen. Fällt das Ende der Antragsfrist auf einen freien Tag, zählt der
+  Monat vom verschobenen Ende an (`nummer_grenztage`).
 * **Der alte Vertrag endet mit der Übertragung (`vertrag_endet_mit_uebertragung`):** Der Vertrag mit
   dem abgebenden Anbieter endet automatisch, es sei denn, der Endnutzer verlangt ausdrücklich die
   Fortsetzung. Die Mindestvertragsdauer (§ 135 TKG, Modul `TKG.Vertrag`) kommt in dieser Regel nicht
   vor; wie sich das zu einer noch laufenden Bindung verhält, sagt der Wortlaut nicht (offen).
 
-**Annahmen:** (1) Zeiten sind Arbeitstage bzw. ganze Monate. (2) Ein Antrag nach Ablauf der
+**Annahmen:** (1) Die Unterbrechung zählt in Arbeitstagen; die Monatsfristen werden aus Daten gerechnet, ein freier
+letzter Tag rückt sie (materielle Frist, `inFrist`). (2) Ein Antrag nach Ablauf der
 Monatsfrist des Abs 4 gilt für Abs 5 als nicht rechtzeitig gestellt (Abs 5 sagt „keinen Antrag“;
 ob ein verspäteter Antrag zählt, ist eine Lehrfrage, keine Rechtsprechung gefunden).
 
@@ -85,9 +86,14 @@ ob ein verspäteter Antrag zählt, ist eine Lehrfrage, keine Rechtsprechung gefu
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 118, 119 TKG 2021 (Anbieterwechsel, Rufnummernmitnahme) | `unterbrechung_hoechstens_ein_arbeitstag`, `antrag_binnen_monat_keine_rueckuebertragung`, `rueckuebertragung_nach_ablauf_der_antragsfrist`
+-- Modultabelle: §§ 118, 119 TKG 2021 (Anbieterwechsel, Rufnummernmitnahme) | `unterbrechung_hoechstens_ein_arbeitstag`, `nummer_grenztage`, `verzicht_kein_anspruch`
 
 namespace AustrianLawLean.TKG.Wechsel
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist spaetestens)
 
 /-- § 118 Abs 3 Satz 2 und § 119 Abs 3 Z 4: Der Dienst darf höchstens einen Arbeitstag unterbrochen
     sein. -/
@@ -111,10 +117,11 @@ def uebertragungZulaessig (nummernuebertragung ausdruecklicheZustimmung inElektr
 def vertragEndetMitUebertragung (erfolgreich fortsetzungVerlangt : Bool) : Bool :=
   erfolgreich && !fortsetzungVerlangt
 
-/-- § 119 Abs 4: Die Mitnahme ist auch nach Vertragsende durchzuführen, wenn sie innerhalb eines
-    Monats nach Vertragsende beantragt wurde, außer der Endnutzer verzichtet ausdrücklich. -/
-def mitnahmeAnspruch (antragNachMonaten : Nat) (verzichtet : Bool) : Bool :=
-  decide (antragNachMonaten ≤ 1) && !verzichtet
+/-- § 119 Abs 4: Die Mitnahme ist auch nach Vertragsende durchzuführen, wenn sie „innerhalb von einem Monat nach Vertragsende beim aufnehmenden
+    Anbieter beantragt wurde“, außer der Endnutzer verzichtet ausdrücklich. `ende` ist der Tag des Vertragsendes, `antrag` der Tag des Antrags; das
+    Ende rückt an freien Tagen (materielle Frist, `inFrist`). -/
+def mitnahmeAnspruch (k : Fristkalender) (ende antrag : Datum) (verzichtet : Bool) : Wertung :=
+  Wertung.und (inFrist k (ende.plusMonate 1) antrag) (Wertung.ofBool (!verzichtet))
 
 /-- Schicksal einer Nummer nach Vertragsende. -/
 inductive Nummer where
@@ -125,23 +132,36 @@ inductive Nummer where
   /-- Ohne rechtzeitigen Antrag ist die Nummer rückzuübertragen, spätestens einen Monat nach Ablauf
       der Antragsfrist (Abs 5). -/
   | rueckuebertragung
+  /-- Ob die Antragsfrist eingehalten ist, ist offen (Karfreitag oder Jahre vor 2000). -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 119 Abs 4 und 5 Satz 1: Was mit der Nummer nach Vertragsende geschieht. `antragNachMonaten`:
-    Monate nach Vertragsende, in denen die Übertragung beantragt wurde (`none`: kein Antrag);
-    `monateSeitEnde`: die seit Vertragsende vergangenen Monate. -/
-def schicksal (antragNachMonaten : Option Nat) (monateSeitEnde : Nat) : Nummer :=
-  match antragNachMonaten with
-  | some a => if a ≤ 1 then .uebertragungDurchzufuehren else .rueckuebertragung
-  | none => if monateSeitEnde ≤ 1 then .nochOffen else .rueckuebertragung
+/-- § 119 Abs 4 und 5 Satz 1: Was mit der Nummer nach Vertragsende (`ende`) geschieht. `antragAm`: Tag des Übertragungsantrags (`none`: kein
+    Antrag), `heute`: Tag der Prüfung. -/
+def schicksal (k : Fristkalender) (ende heute : Datum) (antragAm : Option Datum) : Nummer :=
+  match inFrist k (ende.plusMonate 1) (antragAm.getD heute), antragAm with
+  | .ja, some _ => .uebertragungDurchzufuehren
+  | .ja, none => .nochOffen
+  | .nein, _ => .rueckuebertragung
+  | .offen, _ => .offen
 
-/-- § 119 Abs 5 Satz 1: Spätester Zeitpunkt der Rückübertragung in Monaten nach Vertragsende (Monat der
-    Antragsfrist des Abs 4 plus ein Monat). -/
-def rueckuebertragungSpaetestens : Nat := 1 + 1
+/-- Das Ende der Antragsfrist des § 119 Abs 4 nach der Verschiebung an freien Tagen: frühester und spätester Tag (verschieden nur
+    bei offener Verschiebung, etwa am Karfreitag oder vor 2000). -/
+def antragsfristEnde (k : Fristkalender) (ende : Datum) : Datum × Datum :=
+  let a := ende.plusMonate 1
+  if a.jahr < 2000 then (a, spaetestens a)
+  else
+    let e := Regel.zivilrecht.ende k a.toTag
+    (Datum.ofTag e.frueh, Datum.ofTag e.spaet)
 
-/-- Die Rückübertragung erfolgte rechtzeitig. -/
-def rueckuebertragungRechtzeitig (monateSeitEnde : Nat) : Bool :=
-  decide (monateSeitEnde ≤ rueckuebertragungSpaetestens)
+/-- § 119 Abs 5 Satz 1: Die Rückübertragung hat „innerhalb von einem Monat nach Ablauf der Frist gemäß Abs. 4“ zu erfolgen. Der
+    Monat zählt darum vom verschobenen Ende der Antragsfrist (`antragsfristEnde`) an. Ist dieses Ende offen und hängt das Ergebnis
+    davon ab, ist es `offen`. -/
+def rueckuebertragungRechtzeitig (k : Fristkalender) (ende rueckuebertragung : Datum) : Wertung :=
+  let frist := antragsfristEnde k ende
+  let frueh := inFrist k (frist.1.plusMonate 1) rueckuebertragung
+  let spaet := inFrist k (frist.2.plusMonate 1) rueckuebertragung
+  if frueh = spaet then frueh else .offen
 
 /-! ## Sätze -/
 
@@ -166,41 +186,32 @@ theorem nummernuebertragung_braucht_elektronische_form (z : Bool) :
     uebertragungZulaessig true z false = false := by
   cases z <;> simp [uebertragungZulaessig]
 
-/-- Wer binnen eines Monats nach Vertragsende die Mitnahme beantragt, dessen Nummer wird nie
-    rückübertragen (§ 119 Abs 4). -/
-theorem antrag_binnen_monat_keine_rueckuebertragung (a t : Nat) (h : a ≤ 1) :
-    schicksal (some a) t = .uebertragungDurchzufuehren := by
-  simp [schicksal, h]
+/-- Grenztage (§ 119 Abs 4 und 5), Vertragsende am 10. März 2027: Antrag am 12. April (der 10. April ist ein Samstag) führt zur Übertragung, am
+    13. April zur Rückübertragung; ohne Antrag läuft die Frist am 12. April noch, am 13. April nicht mehr. Die Rückübertragung ist bis 12. Mai
+    rechtzeitig, weil der Monat ab dem verschobenen Ende (12. April) zählt. Endet die Antragsfrist am Karfreitag (Vertragsende
+    26. Februar 2027), ist die Rückübertragung am 28. April `offen`. -/
+theorem nummer_grenztage :
+    schicksal argKalender ⟨2027, 3, 10⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 4, 12⟩) = .uebertragungDurchzufuehren ∧
+    schicksal argKalender ⟨2027, 3, 10⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 4, 13⟩) = .rueckuebertragung ∧
+    schicksal argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ none = .nochOffen ∧
+    schicksal argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ none = .rueckuebertragung ∧
+    rueckuebertragungRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 5, 12⟩ = .ja ∧
+    rueckuebertragungRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 5, 13⟩ = .nein ∧
+    rueckuebertragungRechtzeitig argKalender ⟨2027, 2, 26⟩ ⟨2027, 4, 28⟩ = .offen := by
+  decide +kernel
 
-/-- Ohne Antrag ist die Nummer nach der Antragsfrist rückzuübertragen (§ 119 Abs 5). -/
-theorem ohne_antrag_rueckuebertragung (t : Nat) (h : 1 < t) :
-    schicksal none t = .rueckuebertragung := by
-  simp [schicksal]
-  omega
-
-/-- Die Rückübertragung kann frühestens nach der Antragsfrist anstehen und muss spätestens einen
-    Monat danach erfolgt sein: Ein Monat nach Ablauf der Antragsfrist ist Monat zwei. -/
-theorem rueckuebertragung_nach_ablauf_der_antragsfrist (t : Nat)
-    (h1 : schicksal none t = .rueckuebertragung) (h2 : rueckuebertragungRechtzeitig t = true) :
-    t = 2 := by
-  have h3 : ¬ t ≤ 1 := by
-    intro hh
-    simp [schicksal, hh] at h1
-  have h4 : t ≤ 2 := by
-    have := of_decide_eq_true h2
-    simpa [rueckuebertragungSpaetestens] using this
-  omega
+/-- Wer verzichtet, hat keinen Anspruch auf Mitnahme (§ 119 Abs 4 letzter Halbsatz); ohne Verzicht gilt die Antragsfrist. -/
+theorem verzicht_kein_anspruch :
+    mitnahmeAnspruch argKalender ⟨2027, 3, 10⟩ ⟨2027, 3, 20⟩ true = .nein ∧
+    mitnahmeAnspruch argKalender ⟨2027, 3, 10⟩ ⟨2027, 3, 20⟩ false = .ja ∧
+    mitnahmeAnspruch argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ false = .nein := by
+  decide +kernel
 
 /-- Der Vertrag mit dem abgebenden Anbieter endet ohne Fortsetzungsverlangen mit erfolgreicher
     Übertragung, und nur dann. -/
 theorem vertrag_endet_mit_uebertragung (e f : Bool) :
     vertragEndetMitUebertragung e f = true ↔ (e = true ∧ f = false) := by
   cases e <;> cases f <;> simp [vertragEndetMitUebertragung]
-
-/-- Wer verzichtet, hat keinen Anspruch auf Mitnahme nach Vertragsende (§ 119 Abs 4 letzter
-    Halbsatz). -/
-theorem verzicht_kein_anspruch (a : Nat) : mitnahmeAnspruch a true = false := by
-  simp [mitnahmeAnspruch]
 
 /-! ## Nicht-Leerheit: Beispiele -/
 
@@ -215,14 +226,5 @@ example : uebertragungZulaessig false false true = false := by decide
 example : vertragEndetMitUebertragung true false = true := by decide
 example : vertragEndetMitUebertragung true true = false := by decide
 example : vertragEndetMitUebertragung false false = false := by decide
-example : mitnahmeAnspruch 1 false = true := by decide
-example : mitnahmeAnspruch 2 false = false := by decide
-example : mitnahmeAnspruch 0 true = false := by decide
-example : schicksal (some 1) 5 = .uebertragungDurchzufuehren := by decide
-example : schicksal none 0 = .nochOffen := by decide
-example : schicksal none 2 = .rueckuebertragung := by decide
-example : schicksal (some 3) 3 = .rueckuebertragung := by decide
-example : rueckuebertragungRechtzeitig 2 = true := by decide
-example : rueckuebertragungRechtzeitig 3 = false := by decide
 
 end AustrianLawLean.TKG.Wechsel

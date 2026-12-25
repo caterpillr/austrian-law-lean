@@ -80,10 +80,11 @@ Kündigung‘ liefert nur die allgemeinen Sätze (siehe Modul SbgGVBG). Lvwg Tir
 ## Nicht modelliert
 
 * § 94 Abs 1 Satz 3 (schriftliche Darlegung der Gründe auf Verlangen bei Rechten nach §§ 142f und 142h): nicht modelliert.
-* § 94 Abs 2 (Gründe, die zur Kündigung berechtigen): nicht modelliert.
-* § 95 Abs 2 (Endtermin der Frist: Ablauf einer Woche bzw. eines Kalendermonats) und der Verweis auf § 70 Abs 9 (Zurechnung früherer Dienstzeiten bei inländischen
-  Gebietskörperschaften zur Dauer des Dienstverhältnisses; das Modell nimmt die Dauer als Eingabe): nicht modelliert.
-* § 93 Abs 2 (während der Probezeit jederzeit auflösbar) und Abs 3 (Kündigung entgegen § 94 rechtsunwirksam): nicht modelliert;
+* § 94 Abs 2 lit a bis f (Gründe, die zur Kündigung berechtigen: Wertungen): nicht modelliert; lit g bis i siehe
+  `TirGVBG.Ende`.
+* § 95 Abs 2 (Endtermin) steht in `TirGVBG.Ende`; der Verweis auf § 70 Abs 9 (Zurechnung früherer Dienstzeiten) ist nicht
+  modelliert, das Modell nimmt die Dauer als Eingabe.
+* § 93 Abs 2 (während der Probezeit jederzeit auflösbar): nicht modelliert; § 93 Abs 3 siehe `TirGVBG.Ende`.
   `kuendigungsform` sagt nur, was § 94 Abs 1 für die Form vorsieht, nicht die Wirksamkeit.
 * § 6 Abs 3 (Begriff der Befristung) und Abs 5 Satz 4 (Fünf-Jahres-Grenze bei Vertretungen, Anrechnung früherer Zeiten
   in Satz 3): nicht modelliert; der Ausnahmefall gibt den Ausgang Ausnahme nicht modelliert.
@@ -101,8 +102,7 @@ open AustrianLawLean.GemVBG
 
 /-- § 95 Abs 1 G-VBG: Kündigungsfrist nach der zugerechneten Dauer des Dienstverhältnisses in vollen Monaten (inklusive der
 Zurechnung nach § 70 Abs 9, die nicht modelliert ist). Staffel: weniger als 6 Monate 1 Woche; 6 Monate 2 Wochen; 1 Jahr 1 Monat;
-2 Jahre 2 Monate; 5 Jahre 3 Monate; 10 Jahre 4 Monate; 15 Jahre 5 Monate. Der Endtermin der Frist (Abs 2: Ablauf einer Woche,
-anders als die Kalenderwoche in Salzburg und der Steiermark) ist nicht modelliert. -/
+2 Jahre 2 Monate; 5 Jahre 3 Monate; 10 Jahre 4 Monate; 15 Jahre 5 Monate. Den Endtermin (Abs 2) rechnet `TirGVBG.Ende.endtermin`. -/
 def kuendigungsfrist (zugerechneteMonate : Nat) : Frist :=
   if zugerechneteMonate < 6 then .wochen 1
   else if zugerechneteMonate < 12 then .wochen 2

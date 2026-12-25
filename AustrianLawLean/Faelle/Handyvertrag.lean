@@ -70,7 +70,7 @@ ElWG § 24 und § 34 (Module `ElWG.Lieferung`, `ElWG.Versorgung`) und KSchG § 1
 
 * Die Lehrfrage, ob die Erhöhung angemessen ist, und ob eine vertragliche Preisanpassungsklausel nach
   § 6 KSchG wirksam wäre; Wertsicherung, Rundung des Kaufpreises, UVP-Veröffentlichung (§ 135 Abs 16).
-* Tagesgenaue Fristen (der Fall rechnet in vollen Monaten und Tagen), das Ende der Schlichtung, das
+* Die Restlaufzeit für den Abschlag in Tagen (der Fall rechnet sie in vollen Monaten), das Ende der Schlichtung, das
   Verhältnis der Rufnummernübertragung zur Mindestvertragsdauer.
 * Die Rechtsfolgen der Verstöße (Teilnichtigkeit, Schadenersatz, Aufsichtsverfahren nach § 184).
 
@@ -127,9 +127,9 @@ theorem kuendigung_und_abschlag :
     bestrittene Rechnungsperioden berechtigen zur Drittanbietersperre, eine nicht. -/
 theorem einspruch :
     Entgelt.sofortFaelligCent true 9000 4000 = 4000 ∧
-    Entgelt.aufschubBesteht none 2 = true ∧
-    Entgelt.aufschubBesteht none 4 = false ∧
-    Entgelt.aufschubBesteht (some 2) 4 = true ∧
+    Entgelt.aufschubBesteht (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ none = .ja ∧
+    Entgelt.aufschubBesteht (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 7, 12⟩ none = .nein ∧
+    Entgelt.aufschubBesteht (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 7, 12⟩ (some ⟨2027, 5, 10⟩) = .ja ∧
     Entgelt.drittanbietersperreRecht 2 = true ∧
     Entgelt.drittanbietersperreRecht 1 = false := by
   decide
@@ -158,9 +158,9 @@ theorem umzug_und_nummer :
     Vertrag.umzugFolge lena true true = some .weiterErbringen ∧
     Vertrag.umzugsentgeltOk 4900 4900 = true ∧
     Wechsel.aktivierungOk 1 = true ∧ Wechsel.unterbrechungOk 2 = false ∧
-    Wechsel.schicksal (some 1) 1 = .uebertragungDurchzufuehren ∧
-    Wechsel.schicksal none 2 = .rueckuebertragung := by
-  decide
+    Wechsel.schicksal (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 20⟩) = .uebertragungDurchzufuehren ∧
+    Wechsel.schicksal (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ none = .rueckuebertragung := by
+  decide +kernel
 
 /-- Teil 7: Für eine große GmbH als Endnutzer greift die Höchstdauer von 24 Monaten nicht; für ein
     Kleinunternehmen schon. -/

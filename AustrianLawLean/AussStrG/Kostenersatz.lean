@@ -41,6 +41,7 @@ Gelesen und ohne Beitrag: Billigkeit bei gleich verteilten Schwierigkeiten (RWZ0
 ## Spannungen
 
 ### offene-rechtsfrage: Ob ein Kostenrekurs bis 50 Euro im Außerstreitverfahren unzulässig ist
+**Art:** Analogie
 
 Das AußStrG nennt keine Wertgrenze für Kostenrekurse und verweist nicht auf § 517 Abs 3 ZPO. LG Salzburg (21R146/19w) wendet die Grenze dennoch an, weil es die Nichtübernahme für ein Redaktionsversehen hält (RSA0000054); eine Entscheidung des OGH haben wir nicht gefunden. Die andere Lesart: Ohne Anordnung gibt es keinen Ausschluss. `kostenrekursKleinbetrag78` gibt bis 50 Euro ‚offen‘ aus.
 

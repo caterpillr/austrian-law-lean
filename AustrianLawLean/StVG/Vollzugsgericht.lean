@@ -72,10 +72,9 @@ Abgefragt: `StVG §16` (20 Treffer), `§16a` (5), `§17` (15), dazu VwGH zu § 1
 
 ## Spannungen
 
-### Aufschiebende Wirkung für Z 3 und 3a
-Die Novelle 2026 nennt bei der aufschiebenden Wirkung „1, 2, 6, 9, 10 und 12“; die früheren „1 bis 3a“ schlossen die Z 3 und 3a (Nichteinrechnung) ein. Die Erläuterungen zur Regierungsvorlage
-(625 BlgNR XXVIII. GP, ‚Zu Z 8, 19, 22 und 24‘) nennen nur den neuen Ausnahmefall für das Absehen nach § 4; zum Wegfall der Z 3 und 3a sagen sie nichts. Es ist eine Wortlautfrage, kein festgestellter Fehler
-(`stvgAufschiebendeWirkungZ3Verloren`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Aufschiebende Wirkung für Z 3 und 3a.** Die Novelle 2026 nennt bei der aufschiebenden Wirkung „1, 2, 6, 9, 10 und 12“; die früheren „1 bis 3a“ schlossen die Z 3 und 3a (Nichteinrechnung) ein. Die Erläuterungen zur Regierungsvorlage (625 BlgNR XXVIII. GP, ‚Zu Z 8, 19, 22 und 24‘) nennen nur den neuen Ausnahmefall für das Absehen nach § 4; zum Wegfall der Z 3 und 3a sagen sie nichts. Es ist eine Wortlautfrage, kein festgestellter Fehler (`stvgAufschiebendeWirkungZ3Verloren`).
 
 ## Befunde
 

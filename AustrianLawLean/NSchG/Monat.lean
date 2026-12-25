@@ -58,17 +58,8 @@ CC BY 4.0. Art. XI gilt in dieser Fassung seit 1. Jänner 2013 (`NOR40144608`), 
 
 ## Spannungen
 
-### Die Sätze der Verordnungen gegen die Schwelle von fünf Prozentpunkten
-**Art:** Wortlaut gegen Verordnungspraxis
-
-**Wortlaut:** Art. XI Abs. 5 Satz 2 NSchG: „Änderungen dieses Hundertsatzes um weniger als fünf Prozentpunkte bleiben hiebei außer Betracht.“ (wortgleich
-in der Fassung zum 1. 1. 2000).
-
-**Praxis:** Die Verordnungen setzen 3,7 vH (ab 2013), 3,4 vH (ab 2016) und 3,8 vH (ab 2020). Jeder Schritt (2 auf 3,7, 3,7 auf 3,4, 3,4 auf 3,8) liegt weit unter
-fünf Prozentpunkten.
-
-**Modell:** Das Modell führt die Sätze der Verordnungen als geltend an und entscheidet nichts über ihre Gültigkeit; `aenderungBeachtlich` rechnet nur den
-Wortlaut (in Zehntelpunkten) und zeigt die Spannung (`verordnungen_unter_fuenf_punkten`). Eine Entscheidung dazu wurde nicht gefunden.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Die Sätze der Verordnungen liegen unter der Schwelle von fünf Prozentpunkten.** Art. XI Abs. 5 Satz 2 NSchG: „Änderungen dieses Hundertsatzes um weniger als fünf Prozentpunkte bleiben hiebei außer Betracht.“ (wortgleich in der Fassung zum 1. 1. 2000). Die Verordnungen setzen 3,7 vH (ab 2013), 3,4 vH (ab 2016) und 3,8 vH (ab 2020); jeder Schritt (2 auf 3,7, 3,7 auf 3,4, 3,4 auf 3,8) liegt weit unter fünf Prozentpunkten. Das Modell führt die Sätze der Verordnungen als geltend und entscheidet nichts über ihre Gültigkeit; `aenderungBeachtlich` rechnet nur den Wortlaut (in Zehntelpunkten), `verordnungen_unter_fuenf_punkten` zeigt den Unterschied. Eine Entscheidung dazu wurde nicht gefunden.
 
 ## Rechtsprechung
 
@@ -396,7 +387,7 @@ theorem aenderung_grenzen_nschg :
     aenderungBeachtlich 20 70 = true ∧ aenderungBeachtlich 20 69 = false ∧
     aenderungBeachtlich 80 30 = true ∧ aenderungBeachtlich 80 31 = false := by decide
 
-/-- **Die Spannung:** Keiner der Schritte der Verordnungen erreicht fünf Prozentpunkte. -/
+/-- **Der Unterschied:** Keiner der Schritte der Verordnungen erreicht fünf Prozentpunkte. -/
 theorem verordnungen_unter_fuenf_punkten :
     aenderungBeachtlich satzGesetz 37 = false ∧ aenderungBeachtlich 37 34 = false ∧ aenderungBeachtlich 34 satzVerordnung2020 = false := by decide
 

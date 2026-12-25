@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.UG.Studium
 
 /-!
@@ -82,6 +83,11 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UG.Pruefungen
 
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
+
 /-! ## Zulässige Antritte -/
 
 /-- Die Satzung der Universität (§ 77 Abs 2 Satz 3): Zahl weiterer zulässiger Wiederholungen über
@@ -158,10 +164,11 @@ def nachNegativ (s : Satzung) (letztePruefung einzigerVorgang aufgehoben : Bool)
     .wiederholungMoeglich (kommission einzigerVorgang n)
   else .zulassungErloschen
 
-/-- Positiv beurteilte Prüfung: Wiederholung nach § 77 Abs 1 bis zu zwölf Monate nach der
-    Ablegung, solange das Studium (der Abschnitt) nicht abgeschlossen ist; einmal. -/
-def positiveWiederholbar (monateSeitAblegung : Nat) (abgeschlossen schonWiederholt : Bool) : Bool :=
-  decide (monateSeitAblegung ≤ 12) && !abgeschlossen && !schonWiederholt
+/-- Positiv beurteilte Prüfung: Wiederholung nach § 77 Abs 1 „bis zwölf Monate nach der Ablegung“, längstens bis zum Abschluss des Studienabschnittes oder
+    des Studiums, einmal. `ablegung` ist der Tag der Prüfung, `antritt` der Tag des Wiederholungsantritts. Bis zum Tag, der der Ablegung zwölf Monate
+    später entspricht, `ja`; ob ein Ende an einem freien Tag rückt, sagt das UG nicht (`offen` bis zum spätesten Ende der Verschiebung). -/
+def positiveWiederholbar (k : Fristkalender) (ablegung antritt : Datum) (abgeschlossen schonWiederholt : Bool) : Wertung :=
+  Wertung.und (inFristVerschiebungOffen k (ablegung.plusMonate 12) antritt) (Wertung.ofBool (!abgeschlossen && !schonWiederholt))
 
 /-- Prüfungstermine nach § 76 Abs 3: mindestens drei je Semester bei einzigem
     Prüfungsvorgang. -/
@@ -189,10 +196,11 @@ example :
 /-- Beispiele für die Nebenregeln: positive Prüfung zwölf Monate lang einmal wiederholbar; drei
     Termine je Semester. -/
 example :
-    positiveWiederholbar 12 false false = true ∧
-    positiveWiederholbar 13 false false = false ∧
-    positiveWiederholbar 6 true false = false ∧
-    positiveWiederholbar 6 false true = false ∧
+    positiveWiederholbar argKalender ⟨2027, 3, 10⟩ ⟨2028, 3, 10⟩ false false = .ja ∧
+    positiveWiederholbar argKalender ⟨2027, 3, 10⟩ ⟨2028, 3, 11⟩ false false = .nein ∧
+    positiveWiederholbar argKalender ⟨2027, 3, 11⟩ ⟨2028, 3, 13⟩ false false = .offen ∧
+    positiveWiederholbar argKalender ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ true false = .nein ∧
+    positiveWiederholbar argKalender ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ false true = .nein ∧
     termineAusreichend 3 = true ∧ termineAusreichend 2 = false := by
   decide
 
