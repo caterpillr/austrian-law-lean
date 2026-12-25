@@ -687,6 +687,7 @@ import AustrianLawLean.BFAVG.Privatleben
 import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBuG.Ausschank
+import AustrianLawLean.BgldBuG.Betrieb
 import AustrianLawLean.BgldBZG.Bienenstand
 import AustrianLawLean.BgldCampG.Begriff
 import AustrianLawLean.BgldCampG.Bewilligung
@@ -790,6 +791,7 @@ import AustrianLawLean.BUAG.Abfertigung
 import AustrianLawLean.BUAG.Geltung
 import AustrianLawLean.BUAG.Urlaub
 import AustrianLawLean.BUAG.Urlaubsentgelt
+import AustrianLawLean.Buschenschank.Fristen
 import AustrianLawLean.BVergG.Direktvergabe
 import AustrianLawLean.BVergG.Schwellenwerte
 import AustrianLawLean.BVergG.Zuschlag
@@ -1658,6 +1660,7 @@ import AustrianLawLean.Fragen.BPraesWahlTag
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
+import AustrianLawLean.Fragen.BuschenschankBetrieb
 import AustrianLawLean.Fragen.Campingplatz
 import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.Datenschutz
@@ -2844,6 +2847,7 @@ import AustrianLawLean.KtnBSFG.Bergfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBuG.Ausschank
+import AustrianLawLean.KtnBuG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFLG.Verfahren
@@ -3122,6 +3126,7 @@ import AustrianLawLean.NOeAufzO.Sicherheitspruefung
 import AustrianLawLean.NOeBestG.Fristen
 import AustrianLawLean.NOeBO.Querschnitt
 import AustrianLawLean.NOeBuG.Ausschank
+import AustrianLawLean.NOeBuG.Betrieb
 import AustrianLawLean.NOeCPG.Ausstattung
 import AustrianLawLean.NOeCPG.Errichtung
 import AustrianLawLean.NOeFischG.Fischereirecht
@@ -3610,6 +3615,7 @@ import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StmkAWG.Strafen
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
+import AustrianLawLean.StmkBuG.Betrieb
 import AustrianLawLean.StmkBZG.Bienenstand
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
@@ -4600,6 +4606,8 @@ import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
+import AustrianLawLean.WrBuG.Betrieb
+import AustrianLawLean.WrBuG.Standort
 import AustrianLawLean.WrFischG.Fischkarte
 import AustrianLawLean.WrFwG.Betrieb
 import AustrianLawLean.WrFwG.Mitglieder

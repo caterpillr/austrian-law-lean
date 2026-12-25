@@ -13,7 +13,8 @@
       "nummer": "2",
       "dokumentnummer": "LKT12000972",
       "dateien": [
-        "AustrianLawLean/KtnBuG/Ausschank.lean"
+        "AustrianLawLean/KtnBuG/Ausschank.lean",
+        "AustrianLawLean/KtnBuG/Betrieb.lean"
       ],
       "hash": "sha256:d087244bddc63acad8a035a8cf6da7bb3b07c95a52976dfec8bc6b31595a9030",
       "hash_art": "norm-text-v1",
@@ -27,7 +28,8 @@
       "nummer": "3",
       "dokumentnummer": "LKT40015743",
       "dateien": [
-        "AustrianLawLean/KtnBuG/Ausschank.lean"
+        "AustrianLawLean/KtnBuG/Ausschank.lean",
+        "AustrianLawLean/KtnBuG/Betrieb.lean"
       ],
       "hash": "sha256:0243f9bed6e3b0e613a31114041044de2bc43135f0d06cb4e2544fdbdcec25c3",
       "hash_art": "norm-text-v1",
@@ -41,11 +43,65 @@
       "nummer": "5",
       "dokumentnummer": "LKT40015744",
       "dateien": [
-        "AustrianLawLean/KtnBuG/Ausschank.lean"
+        "AustrianLawLean/KtnBuG/Ausschank.lean",
+        "AustrianLawLean/KtnBuG/Betrieb.lean"
       ],
       "hash": "sha256:3001c417341a02368e1f7cfa4d37a289b7646b2bdcf58eb2cd6577f0453a432b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "KtnBuG",
+      "gesetzesnummer": "10000101",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT12000971",
+      "hash": "sha256:e432e7e13ce1bc7c665a45a180cb7721db1e78505f01c89db35faaaac4f4a410",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "KtnBuG",
+      "gesetzesnummer": "10000101",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40014881",
+      "hash": "sha256:d8c4c7a8c7a12a4e5478fa43fdcce10161b25f486fef913d8c6d9f833e46500b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "KtnBuG",
+      "gesetzesnummer": "10000101",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40014882",
+      "hash": "sha256:19ca19c4f0a9aa0ce80fa69dce52a3ece7775f28a2b472de6b4d6dc07531ac82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "KtnBuG",
+      "gesetzesnummer": "10000101",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40015740",
+      "dateien": [
+        "AustrianLawLean/KtnBuG/Betrieb.lean"
+      ]
     }
   ]
 }

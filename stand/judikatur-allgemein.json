@@ -1935,6 +1935,33 @@
       "dateien": [
         "AustrianLawLean/SchBG/Aenderung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BuschenschankG Wr §7",
+      "gericht": "Vwgh",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Standort.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BuschenschankG NÖ",
+      "gericht": "Vwgh",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BuschenschankG NÖ",
+      "gericht": "Vfgh",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Betrieb.lean"
+      ]
     }
   ]
 }

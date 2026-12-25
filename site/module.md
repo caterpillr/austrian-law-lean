@@ -692,6 +692,7 @@
 | [`BFAVG/Schubhaftkontrolle.lean`](AustrianLawLean/BFAVG/Schubhaftkontrolle.lean) | § 22a BFA-VG (Überprüfung der Schubhaft durch das Bundesverwaltungsgericht: Termine, Aktenvorlage) | `entscheidung_nie_frueher`, `termine_abstand_vier_wochen`, `vorlage_eine_woche_vor_termin` |
 | [`BgldBauG/Querschnitt.lean`](AustrianLawLean/BgldBauG/Querschnitt.lean) | §§ 16, 17 Bgld. BauG 1997 | `gartenhaus_randfaelle`, `ueber_schwelle_none`, `mitteilungsfrist_tage` |
 | [`BgldBuG/Ausschank.lean`](AustrianLawLean/BgldBuG/Ausschank.lean) | §§ 6, 8, 9 Bgld BuG | `dauer_grenzen`, `dauer_sechs_monate`, `rechtzeitig_schliesst_frist` |
+| [`BgldBuG/Betrieb.lean`](AustrianLawLean/BgldBuG/Betrieb.lean) | §§ 2, 3, 4, 7, 8, 10 Bgld BuG | `zukaufHoechstmengeKg_le`, `aenderungsanzeige_grenzen` |
 | [`BgldBZG/Bienenstand.lean`](AustrianLawLean/BgldBZG/Bienenstand.lean) | §§ 3, 9, 10, 13 Bgld. Bienenzuchtgesetz | `bgld_verkehrsweg_trotz_zustimmung` |
 | [`BgldCampG/Begriff.lean`](AustrianLawLean/BgldCampG/Begriff.lean) | § 1 BgldCampG in der Fassung bis 2026 und ab 2027 | `alt_grenze_personen`, `alt_grenze_tage`, `alt_stichtag`, `neu_sechs_standplaetze`, `mikrocamping_ueberschneidung`, `fassung_unterschied`, `neu_weiter_als_alt`, `zeltlager_ausgenommen` |
 | [`BgldCampG/Bewilligung.lean`](AustrianLawLean/BgldCampG/Bewilligung.lean) | § 8 Abs 3, § 20 Abs 1, § 23 Abs 2, § 24 Abs 1 und 3, § 29 Abs 1 und 2 BgldCampG | `erloeschen_grenze`, `erloeschen_feiertag`, `mobilheimplatz_grenze`, `altes_mobilheim_offen`, `abstand_grenze`, `hoehe_grenze`, `ueberdacht_grenze`, `bgld_strafe_grenze`, `beispiel_mobilheim_bgld` |
@@ -1589,6 +1590,7 @@
 | [`Fragen/BankenEinlagen.lean`](AustrianLawLean/Fragen/BankenEinlagen.lean) | fünf Fragen zu Einlagensicherung, Sparbuch, Bankgeheimnis, Sorgfaltspflichten | `frage_einlagensicherung_130000`, `frage_auszahlungsfrist`, `frage_sparbuch_losungswort`, `frage_bankgeheimnis`, `frage_sparbuch_einzahlung` |
 | [`Fragen/Bundesgebuehren.lean`](AustrianLawLean/Fragen/Bundesgebuehren.lean) | fünf Fragen zu Bundesgebühren (Revision beim VwGH, verspätete Verfahrenshilfe beim VfGH, Eingabe und Verwaltungsabgabe, Auskunftsbescheid, Feuerschutzsteuer) | `frage_revision_vwgh`, `frage_verfahrenshilfe_spaet`, `frage_eingabe_und_verwaltungsabgabe`, `frage_auskunftsbescheid`, `frage_feuerschutzsteuer` |
 | [`Fragen/Buschenschank.lean`](AustrianLawLean/Fragen/Buschenschank.lean) | Fragen zu fünf Buschenschankgesetzen | zehn Fragen |
+| [`Fragen/BuschenschankBetrieb.lean`](AustrianLawLean/Fragen/BuschenschankBetrieb.lean) | Fragen zum Betrieb eines Buschenschanks | zwölf Fragen |
 | [`Fragen/Dienstnehmerhaftung.lean`](AustrianLawLean/Fragen/Dienstnehmerhaftung.lean) | 5 Fragen zu Mäßigung, Rückgriff ohne Einverständnis, Sechsmonatsfrist, Aufrechnung mit dem Lohn, Bauarbeiter-Abfertigung | `frage_maschine_beschaedigt`, `frage_freiwillig_gezahlt`, `frage_frist_sechs_monate`, `frage_aufrechnung_lohn`, `frage_bauarbeiter_abfertigung` |
 | [`Fragen/Dienstrecht.lean`](AustrianLawLean/Fragen/Dienstrecht.lean) | Fünf Fragen zum Dienstrecht der Bundesbeamten (Nebenbeschäftigung, Weisung, Versetzung im provisorischen Dienstverhältnis, Urlaub ab dem 43. Geburtstag, Verjährung der Disziplinarverfügung) | `frage_nachhilfe_melden`, `frage_weisung_ablehnen`, `frage_provisorisch_versetzung`, `frage_urlaub_43`, `frage_disziplinarverfuegung_sechs_monate` |
 | [`Fragen/EigentumErwerbFreizuegigkeit.lean`](AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean) | Sechs Fragen: Grünland-Widmung (Beschränkung, offen), Straße und Entschädigung (Enteignung, Entschädigung nicht modelliert), Beruf verbieten (Art 6 und 18), Pensionssicherungsbeitrag im Wohlfahrtsfonds (E3591/2025, nur Ablehnung der Behandlung), überall wohnen (Art 4 StGG, Art 6, 4. ZP Art 2), Ausländer und Grundstück (nur Frage, Landesrecht) | `frage_gruenland`, `frage_strasse`, `frage_beruf_verbieten`, `frage_wohlfahrtsfonds`, `frage_wohnsitz`, `frage_auslaender_grundstueck` |
@@ -2363,6 +2365,7 @@
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_gdw`, `niemand_da_gemeinde` |
 | [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
 | [`KtnBuG/Ausschank.lean`](AustrianLawLean/KtnBuG/Ausschank.lean) | §§ 2, 3, 5 K-BuG | `tage_grenzen`, `ohne_bescheid_beginn_braucht_vier_wochen` |
+| [`KtnBuG/Betrieb.lean`](AustrianLawLean/KtnBuG/Betrieb.lean) | §§ 1 bis 6 K-BuG | `aenderung_nach_zwei_wochen`, `zukauf_grenze` |
 | [`KtnCPG/Bewilligung.lean`](AustrianLawLean/KtnCPG/Bewilligung.lean) | §§ 1 Abs 1, 10, 14 Abs 1, 15 Abs 1 K-CPG, VwGH 2011/06/0159 | `bewilligung_grenze`, `bewilligung_monoton`, `dauer_grenzen`, `dauer_hoechstens_sechs`, `strafe_grenze` |
 | [`KtnFischG/Fischkarte.lean`](AustrianLawLean/KtnFischG/Fischkarte.lean) | K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefungLitAB`, `aufsichtAbs2Abs2aErfuellt` |
 | [`KtnFLG/Verfahren.lean`](AustrianLawLean/KtnFLG/Verfahren.lean) | § 11 Abs 1, Abs 4, § 20a Abs 2, § 20b Abs 4 K-FLG (Quoren, Stichstimme, UVP-Schwellen, Auflagefrist) | `wahl_drittel_grenze`, `vorstand_haelfte_grenze`, `vorstand_gleichstand`, `uvp_grenze_30ha_ktn`, `auflage_grenze` |
@@ -2639,6 +2642,7 @@
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
 | [`NOeBO/Querschnitt.lean`](AustrianLawLean/NOeBO/Querschnitt.lean) | §§ 14, 15, 17 NÖ BO 2014, VwGH Ra 2026/05/0083 | `gartenhaus_randfaelle`, `pv_nie_bewilligung`, `einfriedung_nie_frei` |
 | [`NOeBuG/Ausschank.lean`](AustrianLawLean/NOeBuG/Ausschank.lean) | §§ 7 bis 10 NÖ BuG | `zeit_grenzen`, `pause_grenzen`, `beginn_grenze` |
+| [`NOeBuG/Betrieb.lean`](AustrianLawLean/NOeBuG/Betrieb.lean) | §§ 3, 4, 5, 10, 11, 13 NÖ BuG | `zukauf_haltbar_grenze`, `standort_erzeugung` |
 | [`NOeCPG/Ausstattung.lean`](AustrianLawLean/NOeCPG/Ausstattung.lean) | § 6 Abs 2 und 4 NÖ CPG | `achter_grenzen`, `zwanzig_grenzen`, `dreissig_grenzen`, `achter_knapp`, `achter_monoton`, `wasser_weg_grenze` |
 | [`NOeCPG/Errichtung.lean`](AustrianLawLean/NOeCPG/Errichtung.lean) | §§ 3 Abs 1, 5 Abs 3, 7 Abs 2, 11 Abs 2 NÖ CPG | `anzeigeRechtzeitig`, `kfzGenuegt`, `mobilheimStromGenuegt`, `strafeImRahmen` |
 | [`NOeFischG/Fischereirecht.lean`](AustrianLawLean/NOeFischG/Fischereirecht.lean) | §§ 4, 10, 12, 36 NÖ Fischereigesetz 2001 | `aneignung_erlaubt_genau_dann`, `bescheid_nie_strenger`, `nachweis_geht_vor` |
@@ -3123,6 +3127,7 @@
 | [`StmkAWG/Strafen.lean`](AustrianLawLean/StmkAWG/Strafen.lean) | § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `stmk_strafe_grenze` |
 | [`StmkBauG/Querschnitt.lean`](AustrianLawLean/StmkBauG/Querschnitt.lean) | §§ 19, 20, 21 Stmk. BauG, VwGH Ra 2016/06/0149 | `pv_randfaelle`, `melden_nur_mit_abstaenden`, `gartenhaus_randfaelle` |
 | [`StmkBuG/Ausschank.lean`](AustrianLawLean/StmkBuG/Ausschank.lean) | §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen` |
+| [`StmkBuG/Betrieb.lean`](AustrianLawLean/StmkBuG/Betrieb.lean) | §§ 1, 3 bis 7 StBuG 1979 | `kastanien_und_warm`, `untersagung_stufen` |
 | [`StmkBZG/Bienenstand.lean`](AustrianLawLean/StmkBZG/Bienenstand.lean) | §§ 4, 12, 13, 16 Stmk. Bienenzuchtgesetz | `stmk_wander_mono` |
 | [`StmkFischG/Fangregeln.lean`](AustrianLawLean/StmkFischG/Fangregeln.lean) | §§ 12, 26, 26a Stmk. FischG 2000, Schonzeiten-Verordnung LGBl. Nr. 81/2000 | `entnahme_kein_verbot_gdw`, `schonzeit_grenzen`, `bachforelle_schonzeit_gdw`, `salmoniden_schonzeit_gleich`, `regenbogenforelle_schonzeit_nur_fruehjahr` |
 | [`StmkFischG/Fischerkarte.lean`](AustrianLawLean/StmkFischG/Fischerkarte.lean) | §§ 9, 10, 26, 30 Stmk. FischG 2000, VwGH 2000/03/0319 | `unter14_begleitet_ohne_karte`, `stimmt_mit_landesabgaben`, `verweigern_unter14`, `sperreZ2_nach_drei_jahren`, `verweigern_monoton`, `gastkarte_lesarten_unterscheiden_sich_nur_am_letzten_tag` |
@@ -4108,6 +4113,8 @@
 | [`WrBO/KurzfristigeVermietung.lean`](AustrianLawLean/WrBO/KurzfristigeVermietung.lean) | §§ 7a, 119 Abs 2a, 129 Abs 1a BO für Wien, VwGH Ra 2025/05/0007 | `lit_b_in_der_wohnzone_offen`, `vertragsklausel_ersetzt_zustimmung_nicht` |
 | [`WrBO/Querschnitt.lean`](AustrianLawLean/WrBO/Querschnitt.lean) | §§ 60, 62, 62a BO für Wien (Gartenhaus, Pool, PV, Carport, Einfriedung vollständig) | `gartenhaus_randfaelle`, `gartenhaus_frei_monoton`, `pool_frei_nur_wenn`, `pv_bis_15kw_ausserhalb_schutzgebiet_frei`, `nie_anzeige_oder_mitteilung` |
 | [`WrBuG/Ausschank.lean`](AustrianLawLean/WrBuG/Ausschank.lean) | §§ 2 bis 5, 7, 11 WrBuG, VO Ausschankzeit § 1 | `zeit_grenzen`, `anmeldung_grenze`, `rechtzeitig_schliesst_frist`, `beginn_zulaessig_grenzen` |
+| [`WrBuG/Betrieb.lean`](AustrianLawLean/WrBuG/Betrieb.lean) | §§ 2, 3, 5, 8, 10, 12 WrBuG | `preisregel_je_liter`, `zukauf_sperrt_zwei_jahre` |
+| [`WrBuG/Standort.lean`](AustrianLawLean/WrBuG/Standort.lean) | §§ 4, 5, 7 WrBuG | `fuenf_tage_mit_feiertag`, `standort_grenzen` |
 | [`WrFischG/Fischkarte.lean`](AustrianLawLean/WrFischG/Fischkarte.lean) | Wiener Fischereigesetz §§ 27, 30 (Unmündige, Verweigerung) | `unmuendigFischenGestattet`, `karteVerweigertLitA` |
 | [`WrFwG/Betrieb.lean`](AustrianLawLean/WrFwG/Betrieb.lean) | §§ 14 bis 16 W-FWG | `ersatz_alle_dann_ausrueckung`, `fristen_feiertag` |
 | [`WrFwG/Mitglieder.lean`](AustrianLawLean/WrFwG/Mitglieder.lean) | §§ 5, 8, 12 W-FWG | `minderjaehrige_brauchen_zustimmung`, `verurteilung_schlaegt_offen`, `aufnahme_monoton` |
