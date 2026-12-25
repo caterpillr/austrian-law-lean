@@ -871,6 +871,48 @@
         "AustrianLawLean/SbgSHG/Ersatz.lean"
       ],
       "notiz": "Verbot des Pflegeregresses"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40275019",
+      "hash": "sha256:c78622f80046a4e4588a3c3dacf0a9c4c555695f0854f34f98d693fce3ea5ce3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kindeseigenschaft.lean"
+      ],
+      "notiz": "Abs 4 (Angehörige: Altersgrenzen)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "252",
+      "dokumentnummer": "NOR40264354",
+      "hash": "sha256:f789a4e01b18c8fcabd33d8b5cf509515fe6329438a8c46ca95446d893c5ef31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kindeseigenschaft.lean"
+      ],
+      "notiz": "Abs 1 und 2 (Kindeseigenschaft)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "260",
+      "dokumentnummer": "NOR40276438",
+      "hash": "sha256:579c6c04b35b54a47dd1f2edde3629013ce835566b15e17bf61f44ea7a2749ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kindeseigenschaft.lean"
+      ],
+      "notiz": "Waisenpension"
     }
   ],
   "judikatur": [
