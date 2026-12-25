@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Gemeinde-Vertragsbedienstetengesetz 2012 Tirol (G-VBG 2012): Ansprüche bei Dienstverhinderung (§§ 70, 71)
@@ -52,7 +53,7 @@ geben für Tage vor 2012 `none`.
   Dauer verlängert, sagt der Text nicht.
 * **Kalendertage:** Der Tag `n` ist der `n`-te (angerechnete) Tag der Verhinderung.
 * **Jahresfrist (Abs 8):** ununterbrochen gerechnet bis zum Vortag des ersten Jahrestages. Ob eine rückwärts gerechnete Frist
-  (drei Monate vor Ablauf) auf einem Wochenende endet, ist offen (`verstaendigungRechtzeitig`).
+  (drei Monate vor Ablauf) auf einem freien Tag endet, ist offen (`verstaendigungRechtzeitig`).
 
 ## Rechtsprechung
 
@@ -84,6 +85,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 70, 71 G-VBG 2012 (Tirol) | `tir_dauer_grenzen`, `tir_bezug_grenzen`, `tir_jahr_ende`
 
 namespace AustrianLawLean.TirGVBG.Entgeltfortzahlung
+
+open AustrianLawLean.Grundlagen.Fristende (argKalender vorangehenderTagAvg)
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
@@ -181,19 +184,28 @@ def andererGrund (stichtag : Datum) (dienstMonate n : Nat) (wichtig verschuldet 
 /-- § 70 Abs 8 Satz 1: letzter Tag der einjährigen Dienstverhinderung bei ununterbrochener Verhinderung ab `beginn`. -/
 def jahresablauf (beginn : Datum) : Datum := Datum.vortag (Datum.plusJahre beginn 1)
 
+/-- Lesart für rückwärts gerechnete Fristen: War am ersten freien Tag (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember)
+unmittelbar vor `handlung` die Handlung noch drei Monate vor `grenze`? Ob sich eine solche Frist verschiebt, sagt der Text nicht. -/
+def freierTagDavorRechtzeitig (handlung grenze : Datum) : Bool :=
+  let davor := vorangehenderTagAvg (argKalender .offen) (handlung.toTag - 1)
+  decide (davor + 1 < handlung.toTag) && Datum.le (Datum.plusMonate (Datum.ofTag (davor + 1)) 3) grenze
+
 /-- § 70 Abs 8 Satz 3: Ist die Verständigung am `verstaendigung` rechtzeitig (spätestens drei Monate vor dem Ablauftag
-`ablauf`)? Offen, wenn die drei Monate genau am Tag nach dem Ablauf enden (Zählweise), und am Sonntag oder Montag, wenn ein
-Samstag oder Sonntag unmittelbar davor noch rechtzeitig war (ob sich eine rückwärts gerechnete Frist verschiebt, sagt der
-Text nicht). -/
+`ablauf`)? Offen, wenn die drei Monate genau am Tag nach dem Ablauf enden (Zählweise), und am ersten Werktag nach freien Tagen,
+wenn an diesen noch rechtzeitig gewesen wäre (`freierTagDavorRechtzeitig`). -/
 def verstaendigungRechtzeitig (ablauf verstaendigung : Datum) : Wertung :=
   let ende := Datum.plusMonate verstaendigung 3
   if Datum.le ende ablauf then .ja
   else if ende = Datum.folgetag ablauf then .offen
-  else if Datum.wochentag verstaendigung = 6 ∧
-      Datum.le (Datum.plusMonate (Datum.vortag verstaendigung) 3) ablauf = true then .offen
-  else if Datum.wochentag verstaendigung = 0 ∧
-      Datum.le (Datum.plusMonate (Datum.vortag (Datum.vortag verstaendigung)) 3) ablauf = true then .offen
+  else if freierTagDavorRechtzeitig verstaendigung ablauf then .offen
   else .nein
+
+/-- **Feiertag vor dem Wochenende:** Ablauf 1. April 2027; die drei Monate davor enden am Freitag, 1. Jänner (Feiertag). Am
+Montag, 4. Jänner, ist die Rechtzeitigkeit offen, am Dienstag nicht mehr gegeben. -/
+theorem verstaendigung_nach_feiertag_offen :
+    verstaendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 1, 4⟩ = .offen ∧
+      verstaendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 1, 5⟩ = .nein := by
+  decide +kernel
 
 /-- § 70 Abs 8: Ende des Dienstverhältnisses. -/
 inductive EndeAbs8 where

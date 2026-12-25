@@ -92,8 +92,7 @@ versetzt hat. Die Übertragung auf § 79 ist **Anwendung**.
 ## Rechtsprechung
 
 Abfrage (RIS, 25. 12. 2026), Entscheidungstexte der Justiz zu ‚G-VBG 2012‘ und ‚Gemeinde-Vertragsbedienstetengesetz 2012‘:
-zu den §§ 74 bis 79 nichts gefunden. OGH 8 ObA 4/20a (ECLI:AT:OGH0002:2020:008OBA00004.20A.0424.000) betrifft die
-Urlaubsvereinbarung nach § 76 Abs 1.
+zu den §§ 74 bis 79 nichts gefunden.
 
 ## Befunde
 
@@ -104,6 +103,8 @@ Urlaubsvereinbarung nach § 76 Abs 1.
 
 ## Nicht modelliert
 
+* § 49: Bei Teilzeit gebührt das Ausmaß nach §§ 74 und 75 nur entsprechend der Wochendienstzeit; die Stunden hier gelten für
+  Vollbeschäftigte.
 * § 76 Abs 1 (Vereinbarung, Hälfte ungeteilt), § 77 (Vorgriff), § 80 (Unterbrechung, Mehrauslagen).
 * § 74 Abs 3: welche Zeiten darunter fallen (Eingabe als Kalendertage); Zeiten mit Pension neben anderen Zeiten in 2026 sind
   nicht getrennt geführt.
@@ -159,7 +160,8 @@ def eintrittsjahr (beginn geburt : Datum) (erhoehung : Nat) : Option Nat :=
     (anteil · (13 - beginn.monat) (sechsMonateImJahr beginn ⟨beginn.jahr, 12, 31⟩))
 
 /-- § 74 Abs 3 mit Art. 12 Abs 2 LGBl. Nr. 66/2026: Zählen Zeiten mit voll bezogener Alterspension im Urlaubsjahr `jahr` als
-Kürzungszeiten? Ab 2027 ja; 2026 nur für an Kinderbetreuungseinrichtungen Verwendete (ab 1. September); davor nein. -/
+Kürzungszeiten? Ab 2027 ja; 2026 nur für an Kinderbetreuungseinrichtungen Verwendete (ab 1. September); davor nein.
+Annahme für 2026: Die eingegebenen Tage liegen ab dem 1. September. -/
 def alterspensionKuerzt (jahr : Nat) (kinderbetreuung : Bool) : Bool :=
   decide (2027 ≤ jahr) || (kinderbetreuung && decide (jahr = 2026))
 

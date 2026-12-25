@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GemVBG.Endtermin
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
+import AustrianLawLean.TirGVBG.Entgeltfortzahlung
 
 /-!
 # Gemeinde-Vertragsbedienstetengesetz 2012 Tirol (G-VBG 2012): Ende des Dienstverhältnisses (§§ 81, 93, 94, 95 Abs 2, 151)
@@ -106,8 +107,10 @@ Abfrage (RIS, 25. 12. 2026), Entscheidungstexte der Justiz zu ‚G-VBG 2012‘ u
 OGH 23. März 2023, 9 ObA 5/23k (ECLI:AT:OGH0002:2023:009OBA00005.23K.0323.000), zu § 81: Eine Assistenzkraft mit Ferien bekam
 bei Ausscheiden im Laufe des Jahres keine zusätzliche Ersatzleistung für die Ferienzeit; die Entscheidung sieht darin keinen
 Verstoß gegen Art. 31 Abs 2 GRC und Art. 7 der Richtlinie. OGH 27. Mai 2020, 8 ObA 29/20b (ECLI:AT:OGH0002:2020:008OBA00029.20B.0527.000), zu § 93 Abs 3: Die Kündigung eines
-befristeten Dienstverhältnisses war unwirksam, weil § 94 eine solche nicht vorsieht. Zu § 151 und zu § 94 Abs 2 lit g bis i
-nichts gefunden.
+befristeten Dienstverhältnisses war unwirksam, weil § 94 eine solche nicht vorsieht. OGH 27. Jänner 2022, 9 ObA 138/21s
+(ECLI:AT:OGH0002:2022:009OBA00138.21S.0127.000), zur Vorgängerregel § 124 Abs 9: In das abfertigungswirksame Monatsentgelt zählen
+die Zulagen nach § 37, nicht aber Nebengebühren wie die Erschwerniszulage. Die Übertragung auf § 151 Abs 6 ist **Anwendung**.
+Zu § 94 Abs 2 lit g bis i nichts gefunden.
 
 ## Befunde
 
@@ -170,15 +173,13 @@ def innerhalbSechsMonate (ereignis kuendigung : Datum) : Wertung :=
   else (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate ereignis 6).toTag).rechtzeitig kuendigung.toTag
 
 /-- § 151 Abs 3 lit c: Kündigung spätestens drei Monate vor dem Ablauf des Karenzurlaubes (`karenzEnde`: letzter Tag). Liegen
-die drei Monate genau einen Tag über dem Ende, ist die Zählweise offen; ebenso am Sonntag oder Montag, wenn ein Samstag oder
-Sonntag unmittelbar davor noch rechtzeitig war. -/
+die drei Monate genau einen Tag über dem Ende, ist die Zählweise offen; ebenso am ersten Werktag nach freien Tagen, wenn an
+diesen noch rechtzeitig gewesen wäre. -/
 def rechtzeitigVorKarenzEnde (kuendigung karenzEnde : Datum) : Wertung :=
   let e := Datum.plusMonate kuendigung 3
   if Datum.le e karenzEnde then .ja
   else if e = Datum.folgetag karenzEnde then .offen
-  else if Datum.wochentag kuendigung = 6 ∧ Datum.le (Datum.plusMonate (Datum.vortag kuendigung) 3) karenzEnde = true then .offen
-  else if Datum.wochentag kuendigung = 0 ∧
-      Datum.le (Datum.plusMonate (Datum.vortag (Datum.vortag kuendigung)) 3) karenzEnde = true then .offen
+  else if Entgeltfortzahlung.freierTagDavorRechtzeitig kuendigung karenzEnde then .offen
   else .nein
 
 /-- § 151 Abs 5 lit a: mindestens drei Jahre (36 Monate) ununterbrochen und Alter erreicht (`altersgrenze`: Männer 65, Frauen
@@ -220,7 +221,8 @@ def vielfaches (dienstMonate : Nat) : Option Nat :=
   else if dienstMonate < 300 then some 9
   else some 12
 
-/-- § 151 Abs 6: Abfertigung in Cent. -/
+/-- § 151 Abs 6: Abfertigung in Cent. `entgeltCent`: Monatsentgelt samt den Zulagen, die ihm zuzuzählen sind, ohne Nebengebühren
+(zur Vorgängerregel OGH 9 ObA 138/21s; Anwendung). -/
 def abfertigungCent (dienstMonate entgeltCent kinderzulageCent : Nat) : Option Nat :=
   (vielfaches dienstMonate).map (· * (entgeltCent + kinderzulageCent))
 
