@@ -19,6 +19,140 @@
         "AustrianLawLean/BgldLBG/Fristen.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
       ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40020394",
+      "hash": "sha256:badc0589f8967f7da7b86b18a411f2db2454485699676a58a72bb5f5f8282eba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40020403",
+      "hash": "sha256:d1939e9af2e1f2bf5964d0dc68774bcac6e49989f114491829dd7eda2ee3afe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG40020410",
+      "hash": "sha256:42d01596722c5104b19cf441f77cdba3333aa7fe2cde8c6b4fb577860f69f172",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40020414",
+      "hash": "sha256:e8c0ddfda656ab61faa95e417c9146b904ea9cec5da1b321212277134b4f7bd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LBG40020418",
+      "hash": "sha256:054b20e72f3a5b5b901909adc995098f5374380b98fd07f85745b6219c283eab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LBG40020420",
+      "hash": "sha256:f605674de34e69171d883fed438c24612cbd4c477600904f0b9962bfe06e78d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LBG40020421",
+      "hash": "sha256:2be8bdfdea8a340b261a4a635cd349684924e662facc873d288c38ee1ff1df72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40020424",
+      "hash": "sha256:0c1a997052fb5223f49377928489c23c4a1d913fc3bc42a89433338b717eba8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Strafen.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LBG40020427",
+      "hash": "sha256:727a46a300e55cdd79a6f8928fb981add1681726347e227321598abf3c0e8713",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Grab.lean"
+      ]
     }
   ]
 }
