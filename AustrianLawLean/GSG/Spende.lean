@@ -72,7 +72,8 @@ das GSG nicht; das Modell nimmt den 20. März 2008 (RIS). `erfasstZurZeit` und `
 
 ## Nicht modelliert
 
-* § 3 Abs 9 (Verbot, die Spende mit einem Gewinn zu bewerben) und § 3 Abs 1a (Gewinnung bei unvorhergesehenem Bedarf).
+* § 3 Abs 9 (Verbot, die Spende mit einem Gewinn zu bewerben). § 3 Abs 1a (Gewinnung bei unvorhergesehenem Bedarf) steht in
+  `GSG/Einrichtung.lean`.
 
 * Die Einwilligung des Lebendspenders (§ 4 Abs 3) und die Aufklärung (Schriftform, Datum): Tatsachen, die sonst eingegeben
   werden müssen, hier nicht modelliert.
