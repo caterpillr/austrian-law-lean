@@ -2123,7 +2123,16 @@ import AustrianLawLean.GemeindeWahl.Gemeinsam
 import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
+import AustrianLawLean.GewO.Ausnahmen3
+import AustrianLawLean.GewO.Befaehigung17
+import AustrianLawLean.GewO.Fortbetrieb41
+import AustrianLawLean.GewO.Geschaeftsfuehrer39
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Meisterpruefung20
+import AustrianLawLean.GewO.Nachsicht26
+import AustrianLawLean.GewO.Nebenrechte32
+import AustrianLawLean.GewO.Uebergang11
+import AustrianLawLean.GewO.Voraussetzungen8
 import AustrianLawLean.GGG.Akteneinsicht
 import AustrianLawLean.GGG.Bemessung
 import AustrianLawLean.GGG.Eintragungsgebuehr
