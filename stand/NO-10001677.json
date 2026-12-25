@@ -71,6 +71,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/NO/Verschwiegenheit37.lean",
         "AustrianLawLean/RAO/Verschwiegenheit.lean"
       ],
       "notiz": "Verschwiegenheit des Notars"
