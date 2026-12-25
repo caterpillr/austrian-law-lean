@@ -53,7 +53,8 @@ Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §6"` beim `Vwgh` und beim
 
 ## Nicht modelliert
 
-* Die Leistungen der §§ 12 bis 20 im Einzelnen (siehe `KtnSHG/Lebensunterhalt.lean` für § 12 Abs 2).
+* Die Leistungen der §§ 15 bis 20 im Einzelnen (§§ 12 und 13: `KtnSHG.Lebensunterhalt` und `KtnSHG.Zuschlaege`).
+* Die Übergangsregel für subsidiär Schutzberechtigte bis 31. Mai 2021 (§ 44 Abs 7): `KtnSHG.Verfahren.anspruchAm`.
 * Die Ausnahme nach Abs 7 für §§ 18 bis 20 gegen Abs 5 (Hilfe zur Arbeit, Gewaltschutz): nicht modelliert; das Modell gibt
   für Asylwerber und subsidiär Schutzberechtigte dort nichts Eigenes aus.
 * Der Ausschluss nach Z 6 und Z 7 nur als Tatsache übergeben; die Ausnahmen (kurzzeitige Unterbringung, Pflegegeld des § 9) nicht.
