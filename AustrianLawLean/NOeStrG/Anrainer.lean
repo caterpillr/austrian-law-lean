@@ -29,23 +29,26 @@ Abgefragt am 26. 12. 2026 (VwGH und Justiz; Norm „LStG NÖ 1999 §6“, „§7
 
 ## Geltungsbeginn
 
-Vor dem 9. 6. 2015 (§ 6) und vor dem 1. 1. 2015 (§§ 7, 14) sagt das Modell nichts (`none`).
+Vor dem 9. 6. 2015 (§ 6) und vor dem 1. 1. 2015 (§ 7) sagen `inKraft`, `darfGebautWerden`, `behoerdeAnrufbar` und
+`istGemeindestrasse` `none`. Die Funktionen zu § 14 und `pruefe` haben kein Datum und beschreiben die Fassung seit 2015.
 
 ## Lesarten
 
 * **30 Jahre (§ 7):** Ob der erste Tag der Benützung mitzählt, sagt das Gesetz nicht: Der Tag vor dem 30. Jahrestag ist `offen`, ab dem Jahrestag `ja`.
-  Die Frist beginnt nach einer Widersetzung am folgenden Tag neu.
+  Die Frist beginnt nach einer Widersetzung am folgenden Tag neu; nach vollendeten 30 Jahren ist die Wirkung einer Widersetzung `offen`.
+* **Altes Öffentlichkeitsmerkmal (§ 26 Abs 3):** Das Modell verlangt dafür weder das Verkehrsbedürfnis neu noch zählt es Widersetzungen.
 * **Fünf Jahre (§ 6 Abs 6):** Die Verordnung gilt noch am fünften Jahrestag der Erlassung (§ 903 ABGB); ab dem Tag danach nicht mehr.
   Gegenlesart: Außerkrafttreten schon am Jahrestag. Am Tag der Rechtskraft der Bewilligung gilt sie nicht mehr.
-* **Sechs Wochen (§ 6 Abs 4):** Erst nach Ablauf kann die Behörde angerufen werden; ein Ende am freien Tag wird nach der Regel des
-  Aufrufers verschoben. Schweigen gilt **nicht** als Zustimmung (anders als § 13b Abs 2).
+* **Sechs Wochen (§ 6 Abs 4):** Erst nach Ablauf kann die Behörde angerufen werden; fällt das Ende auf einen freien Tag, ist der
+  Zeitraum bis zum verschobenen Ende (Regel des Aufrufers) `offen`. Schweigen gilt **nicht** als Zustimmung (anders als § 13b Abs 2).
 
 ## Nicht modelliert
 
 * § 6 Abs 2, 3 und 5 (Auflage, Kundmachung, Beseitigung auf Antrag), § 6 Abs 4 Satz 4 (Parteistellung des Landes) und die Entscheidung der Behörde.
 * Was ein altes Öffentlichkeitsmerkmal nach § 2 des früheren Gesetzes verlangt (Eingabe `altesMerkmal`).
 * § 7 Abs 2 bis 4 (Feststellungsverfahren, Bescheidinhalt), Kostentragung der Gemeinde (Abs 1 Satz 2).
-* § 14 Abs 3 (Entscheidung im Streitfall), Höhe der Entschädigung (Abs 4 Satz 3 und 4).
+* § 14 Abs 3 (Entscheidung im Streitfall), Höhe der Entschädigung (Abs 4 Satz 3 und 4, mit § 11 Abs 4 und 5 sinngemäß, darunter
+  die gerichtliche Frist von drei Monaten).
 -/
 
 -- Modultabelle: §§ 6, 7, 14 NÖ StraßenG 1999 (Privatstraße als Gemeindestraße, Planungsgebiet, Duldungspflichten) | `dreissig_jahre_grenze`, `schweigen_gibt_keine_zustimmung`, `wasser_nicht_vergolten`
@@ -80,24 +83,25 @@ structure Benuetzung where
       (LGBl. 8500-3)? Dann gilt sie nach § 26 Abs 3 als Privatstraße mit Öffentlichkeitscharakter nach § 7. -/
   altesMerkmal : Bool
 
-/-- Beginn der laufenden Frist: nach einer Widersetzung der folgende Tag, sonst der Beginn der Benützung. -/
-def fristBeginn (b : Benuetzung) : Datum :=
-  match b.letzteWidersetzung with
-  | none => b.seit
-  | some d => if Datum.le b.seit d then d.folgetag else b.seit
-
 /-- „mindestens dreißig Jahre lang“ bis zum Stichtag: ab dem 30. Jahrestag `ja`, am Vortag `offen` (Zählung des ersten Tags), davor `nein`. -/
 def dreissigJahre (beginn stichtag : Datum) : Wertung :=
   if Datum.le (beginn.plusJahre 30) stichtag then ja
   else if stichtag.folgetag = beginn.plusJahre 30 then offen
   else nein
 
-/-- § 7 Abs 1: Gilt die Privatstraße am Stichtag als Gemeindestraße? `none`: Stichtag vor der modellierten Fassung. -/
+/-- § 7 Abs 1: Gilt die Privatstraße am Stichtag als Gemeindestraße? `none`: Stichtag vor der modellierten Fassung. Eine Widersetzung nach dem
+    Stichtag zählt nicht. Eine Widersetzung nach schon vollendeten 30 Jahren gibt `offen`: VwGH 2004/05/0164 nennt die Frist
+    gegenwartsbezogen, entscheidet diesen Fall aber nicht ausdrücklich. -/
 def istGemeindestrasse (b : Benuetzung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag geltung7 then none
   else if b.altesMerkmal then some (if b.benuetztAmStichtag then ja else offen)
   else if !(b.benuetztAmStichtag && b.unbestimmterKreis) then some nein
-  else some (und (dreissigJahre (fristBeginn b) stichtag) b.verkehrsbeduerfnis)
+  else match b.letzteWidersetzung with
+    | none => some (und (dreissigJahre b.seit stichtag) b.verkehrsbeduerfnis)
+    | some d =>
+      if Datum.lt stichtag d || Datum.lt d b.seit then some (und (dreissigJahre b.seit stichtag) b.verkehrsbeduerfnis)
+      else if Datum.le (b.seit.plusJahre 30) d then some (und offen b.verkehrsbeduerfnis)
+      else some (und (dreissigJahre d.folgetag stichtag) b.verkehrsbeduerfnis)
 
 /-- § 7 Abs 1: Die ausdrückliche Zustimmung des Eigentümers ist unerheblich. -/
 theorem zustimmung_unerheblich (b : Benuetzung) (s : Datum) :
@@ -126,6 +130,10 @@ theorem dreissig_jahre_grenze :
 theorem widersetzung_unterbricht :
     istGemeindestrasse { musterBenuetzung with letzteWidersetzung := some ⟨2023, 6, 1⟩ } ⟨2026, 6, 1⟩ = some nein := by
   decide +kernel
+
+/-- Eine Widersetzung nach vollen 30 Jahren ist `offen`, eine nach dem Stichtag zählt nicht. -/
+example : istGemeindestrasse { musterBenuetzung with letzteWidersetzung := some ⟨2027, 1, 1⟩ } ⟨2028, 1, 1⟩ = some offen
+    ∧ istGemeindestrasse { musterBenuetzung with letzteWidersetzung := some ⟨2027, 1, 1⟩ } ⟨2026, 6, 1⟩ = some ja := by decide +kernel
 
 /-- Eine Widersetzung vor Beginn der Benützung ändert nichts. -/
 example : istGemeindestrasse { musterBenuetzung with letzteWidersetzung := some ⟨1990, 1, 1⟩ } ⟨2026, 5, 10⟩ = some ja := by
@@ -234,22 +242,39 @@ def behoerdeAnrufbar (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum
     else if (fristEnde r k einlangen).spaet < stichtag.toTag then ja
     else offen)
 
-/-- Stand der Zustimmung: Schweigen ersetzt sie in § 6 nicht. -/
-def zustimmungVorhanden (erteilt : Bool) : Bool := erteilt
+/-- Musterverordnung: erlassen am 1. 3. 2022, kundgemacht am 15. 3. 2022. -/
+def musterVerordnung : Verordnung := { erlassen := ⟨2022, 3, 1⟩, kundgemacht := ⟨2022, 3, 15⟩, bewilligungRechtskraft := none }
 
-/-- Ein Jahr Schweigen: Die Behörde ist anrufbar, eine Zustimmung liegt nicht vor (anders als die Fiktion in § 13b Abs 2). -/
-theorem schweigen_gibt_keine_zustimmung :
-    behoerdeAnrufbar Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 12⟩ ⟨2026, 12, 1⟩ false = some ja
-      ∧ zustimmungVorhanden false = false := by decide +kernel
+/-- Muster: ein Gartenhaus (Neubau), das weder erschwert noch verteuert. -/
+def musterVorhaben : Vorhaben :=
+  { erfasst := true, vorherAnhaengig := false, flurverfassung := false, erheblichErschwert := nein,
+    wesentlichVerteuert := nein, schutzNotwendig := nein }
+
+/-- § 6 Abs 4 und 6: Darf im Planungsgebiet am Stichtag nach § 6 gebaut werden? `ja`, wenn die Verordnung nicht (mehr) gilt, das Vorhaben
+    nicht erfasst ist oder Zustimmung bzw. Ausnahmebewilligung vorliegt; sonst `nein`, auch wenn zuzustimmen wäre oder das Land schweigt.
+    `none`: vor dem 9. 6. 2015. Andere Vorschriften (etwa die Bauordnung) prüft das Modell nicht. -/
+def darfGebautWerden (v : Verordnung) (w : Vorhaben) (zustimmungOderBewilligung : Bool) (s : Datum) : Option Wertung :=
+  match inKraft v s with
+  | none => none
+  | some false => some ja
+  | some true => some (ofBool (decide (pruefe w = .nichtVerboten) || zustimmungOderBewilligung))
+
+/-- Ohne Zustimmung oder Bewilligung darf im geltenden Planungsgebiet nicht gebaut werden, auch wenn die Zustimmung zu erteilen wäre
+    (anders als die Fiktion in § 13b Abs 2 kennt § 6 keine Zustimmung durch Schweigen). -/
+theorem schweigen_gibt_keine_zustimmung (v : Verordnung) (w : Vorhaben) (s : Datum) (hv : inKraft v s = some true)
+    (hw : pruefe w ≠ .nichtVerboten) : darfGebautWerden v w false s = some nein := by
+  simp [darfGebautWerden, hv, hw, ofBool]
+
+/-- Ein Beispiel: zuzustimmen wäre, aber ohne Zustimmung `nein`; nach fünf Jahren `ja`. -/
+example : darfGebautWerden musterVerordnung musterVorhaben false ⟨2026, 1, 1⟩ = some nein
+    ∧ darfGebautWerden musterVerordnung musterVorhaben true ⟨2026, 1, 1⟩ = some ja
+    ∧ darfGebautWerden musterVerordnung musterVorhaben false ⟨2027, 3, 2⟩ = some ja := by decide +kernel
 
 /-- Am letzten Tag der sechs Wochen ist die Behörde noch nicht anrufbar, am Tag danach schon. -/
 example :
     behoerdeAnrufbar Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 2, 3⟩ ⟨2026, 3, 17⟩ false = some nein
       ∧ behoerdeAnrufbar Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 2, 3⟩ ⟨2026, 3, 18⟩ false = some ja := by
   decide +kernel
-
-/-- Musterverordnung: erlassen am 1. 3. 2022, kundgemacht am 15. 3. 2022. -/
-def musterVerordnung : Verordnung := { erlassen := ⟨2022, 3, 1⟩, kundgemacht := ⟨2022, 3, 15⟩, bewilligungRechtskraft := none }
 
 /-- Grenzen: vor der Kundmachung nicht in Kraft, am fünften Jahrestag noch, am Tag danach nicht mehr. -/
 theorem planungsgebiet_grenzen :
@@ -262,11 +287,6 @@ example :
     inKraft { musterVerordnung with bewilligungRechtskraft := some ⟨2024, 6, 1⟩ } ⟨2024, 5, 31⟩ = some true
       ∧ inKraft { musterVerordnung with bewilligungRechtskraft := some ⟨2024, 6, 1⟩ } ⟨2024, 6, 1⟩ = some false
       ∧ inKraft musterVerordnung ⟨2015, 6, 8⟩ = none := by decide +kernel
-
-/-- Muster: ein Gartenhaus (Neubau), das weder erschwert noch verteuert. -/
-def musterVorhaben : Vorhaben :=
-  { erfasst := true, vorherAnhaengig := false, flurverfassung := false, erheblichErschwert := nein,
-    wesentlichVerteuert := nein, schutzNotwendig := nein }
 
 example : pruefe musterVorhaben = .zustimmungZuErteilen
     ∧ pruefe { musterVorhaben with wesentlichVerteuert := ja } = .keinePflicht

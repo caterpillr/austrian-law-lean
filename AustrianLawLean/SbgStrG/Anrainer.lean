@@ -29,7 +29,7 @@ erforderlichen zusätzlichen Bauarbeiten ist nicht modelliert.
 ## Geltungsbeginn
 
 § 26: vor dem 1. 10. 2001 `none`. § 44 Abs 1: vor dem 1. 7. 2005 `none`. § 21 Abs 1: nach § 47 Abs 4 nur für Grundeinlösen nach dem
-1. 10. 2001. §§ 16, 20 und 22: Stammfassung von 1972; das Modell nimmt keine Fassung vor dem 12. 12. 1972 an. Die Frist des § 16 Abs 2 rechnet das
+1. 10. 2001. §§ 16, 20 und 22 (§§ 20, 22 ohne Datum im Modell): Stammfassung von 1972; das Modell nimmt keine Fassung vor dem 12. 12. 1972 an. Die Frist des § 16 Abs 2 rechnet das
 Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
 
 ## Spannungen
@@ -44,9 +44,11 @@ Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
 ## Nicht modelliert
 
 * § 16 Abs 1 und 3 (Bewilligung der Vorarbeiten), Abs 2 Sätze 1, 3 bis 5 (gerichtlicher Weg nach Zustellung des Bescheids).
-* § 20 Abs 1 (Verordnung nur in Gemeinden ohne Flächenwidmungsplan) als Eingabe `ohneFlaechenwidmungsplan`, Stellungnahme der Gemeinden;
+* § 20 Abs 1 (Verordnung nur in Gemeinden ohne Flächenwidmungsplan; das Modell setzt eine zulässige Verordnung voraus), Stellungnahme der Gemeinden;
   Abs 3 (Beseitigung), Abs 4 Satz 2 (Aufhebung bei Wegfall des Grundes, als Eingabe).
 * § 26 Abs 1 (Zustimmungsbedürftigkeit), Abs 2 Satz 2 (Bedingungen und Auflagen) und Satz 3 (Antrag an die Straßenrechtsbehörde bei Verweigerung).
+* § 42 (die §§ 25 und 26 gelten auch für andere Straßen von überörtlicher Bedeutung nach Verordnung): `zustimmungZuErteilen` prüft den
+  Inhalt, ob die Straße erfasst ist, nicht.
 * § 21 Abs 2, § 22 Abs 2 bis 4, § 41 (Feststellung der Verkehrsbedeutung), § 44 Abs 2 (Ansprüche im Straferkenntnis).
 -/
 
@@ -77,9 +79,6 @@ example :
   decide +kernel
 
 /-! ## § 20: Landesstraßenplanungsgebiet -/
-
-/-- § 20 Abs 1: Die Verordnung ist nur in Gemeinden ohne Flächenwidmungsplan zulässig. -/
-def verordnungZulaessig (ohneFlaechenwidmungsplan : Bool) : Bool := ohneFlaechenwidmungsplan
 
 /-- § 20 Abs 4: Gilt die Verordnung am Tag `s`? Drei Jahre ab Wirksamkeit (bis einschließlich zum Jahrestag, § 903 ABGB); nicht mehr ab
     Aufhebung. -/
@@ -138,24 +137,46 @@ example : zulassungPflicht musterArbeiten = nein
     ∧ zulassungPflicht { musterArbeiten with unberuehrt := true } = ja
     ∧ zulassungPflicht { musterArbeiten with erschwert := nein } = ja
     ∧ zulassungPflicht { musterArbeiten with wertsteigernd := nein } = ja
-    ∧ zulassungPflicht { musterArbeiten with erschwert := offen } = offen
-    ∧ verordnungZulaessig false = false := by decide
+    ∧ zulassungPflicht { musterArbeiten with erschwert := offen } = offen := by decide
 
 /-! ## § 21 Abs 1 und § 22 Abs 1: Kostenanteile der Gemeinden -/
 
 /-- § 47 Abs 4: Ab diesem Tag gilt § 21 Abs 1 in der Fassung LGBl Nr 92/2001 für Grundeinlösen. -/
 def geltung21 : Datum := ⟨2001, 10, 1⟩
 
-/-- § 21 Abs 1 Satz 1: Anteil der Gemeinde an den Kosten des Grunderwerbs in Cent (Hälfte, auf halbe Cent nach unten gerundet; Rundung ist
-    Lesart), wenn die Gemeindevertretung den Bau verlangt hat. `none`: Einlösung vor dem 1. 10. 2001. -/
-def grundkostenAnteil (verlangtVonGemeindevertretung : Bool) (einloesung : Datum) (kostenCent : Nat) : Option Nat :=
-  if Datum.lt einloesung geltung21 then none
-  else some (if verlangtVonGemeindevertretung then kostenCent / 2 else 0)
+/-- Ergebnis nach § 21 Abs 1. -/
+inductive Anteil where
+  /-- Die Gemeinde ersetzt diesen Betrag (Cent). -/
+  | cent (betrag : Nat)
+  /-- Mehrere Gemeinden, Verlangen nicht für den größeren Teil: Der Text sagt nichts über die verlangende Gemeinde. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
 
-/-- Ohne Verlangen der Gemeindevertretung trägt die Gemeinde nichts nach § 21 Abs 1. -/
-example : grundkostenAnteil false ⟨2026, 1, 1⟩ 1000000 = some 0 ∧ grundkostenAnteil true ⟨2026, 1, 1⟩ 1000000 = some 500000
-    ∧ grundkostenAnteil true ⟨2001, 9, 30⟩ 1000000 = none ∧ grundkostenAnteil true ⟨2001, 10, 1⟩ 1000001 = some 500000 := by
-  decide +kernel
+/-- § 21 Abs 1: Anteil einer Gemeinde an den Grunderwerbskosten für die Straße in ihrem Gebiet (Hälfte, auf ganze Cent abgerundet; die
+    Rundung ist Lesart). Kommen mehrere Gemeinden in Frage (letzter Satz), zahlen alle, wenn für den größeren Teil der Straße verlangt wurde.
+    `none`: Einlösung nicht nach dem 1. 10. 2001 (§ 47 Abs 4). -/
+def grundkostenAnteil (mehrereGemeinden verlangtSelbst verlangtFuerGroesserenTeil : Bool) (einloesung : Datum) (kostenCent : Nat) :
+    Option Anteil :=
+  if Datum.le einloesung geltung21 then none
+  else some (
+    if mehrereGemeinden then
+      if verlangtFuerGroesserenTeil then .cent (kostenCent / 2)
+      else if verlangtSelbst then .nichtGeregelt
+      else .cent 0
+    else if verlangtSelbst then .cent (kostenCent / 2) else .cent 0)
+
+/-- Bei mehreren Gemeinden zahlt auch die, die selbst nichts verlangt hat, wenn für den größeren Teil verlangt wurde. -/
+theorem ohne_eigenes_verlangen_zahlt_mit (v : Bool) (e : Datum) (k : Nat) (h : Datum.le e geltung21 = false) :
+    grundkostenAnteil true v true e k = some (.cent (k / 2)) := by
+  simp [grundkostenAnteil, h]
+
+example : grundkostenAnteil false false false ⟨2026, 1, 1⟩ 1000000 = some (.cent 0)
+    ∧ grundkostenAnteil false true false ⟨2026, 1, 1⟩ 1000000 = some (.cent 500000)
+    ∧ grundkostenAnteil true false true ⟨2026, 1, 1⟩ 1000000 = some (.cent 500000)
+    ∧ grundkostenAnteil true true false ⟨2026, 1, 1⟩ 1000000 = some .nichtGeregelt
+    ∧ grundkostenAnteil true false false ⟨2026, 1, 1⟩ 1000000 = some (.cent 0)
+    ∧ grundkostenAnteil false true false ⟨2001, 10, 1⟩ 1000000 = none
+    ∧ grundkostenAnteil false true false ⟨2001, 10, 2⟩ 1000001 = some (.cent 500000) := by decide +kernel
 
 /-- § 22 Abs 1: Darf die Gemeinde an den Kosten (Durchzugsstrecken in geschlossenen Ortschaften, ortsbedingte Einrichtungen) mit diesem
     Anteil beteiligt werden? „wenigstens zu einem Drittel“ ist eine Untergrenze; den Rest trägt das Land. -/
@@ -178,15 +199,15 @@ example : anteilNach22Zulaessig 100 300 = true ∧ anteilNach22Zulaessig 99 300 
 /-- Beginn der geltenden Fassung von § 26. -/
 def geltung26 : Datum := ⟨2001, 10, 1⟩
 
-/-- § 26 Abs 2: Muss die Landesstraßenverwaltung zustimmen? Ja, wenn Interessen des Straßenbaus und Sicherheit, Leichtigkeit und
-    Flüssigkeit des Verkehrs durch die Maßnahme nicht beeinträchtigt werden (Wertung). `none`: vor dem 1. 10. 2001. -/
-def zustimmungZuErteilen (beeintraechtigt : Wertung) (stichtag : Datum) : Option Wertung :=
+/-- § 26 Abs 2: Muss die Landesstraßenverwaltung zustimmen? Ja, wenn weder die Interessen des Straßenbaus noch Sicherheit, Leichtigkeit und
+    Flüssigkeit des Verkehrs beeinträchtigt werden (zwei Wertungen). `none`: vor dem 1. 10. 2001. -/
+def zustimmungZuErteilen (strassenbau verkehr : Wertung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag geltung26 then none
-  else some (nicht beeintraechtigt)
+  else some (und (nicht strassenbau) (nicht verkehr))
 
-example : zustimmungZuErteilen nein ⟨2026, 1, 1⟩ = some ja ∧ zustimmungZuErteilen ja ⟨2026, 1, 1⟩ = some nein
-    ∧ zustimmungZuErteilen offen ⟨2001, 10, 1⟩ = some offen ∧ zustimmungZuErteilen nein ⟨2001, 9, 30⟩ = none := by
-  decide +kernel
+example : zustimmungZuErteilen nein nein ⟨2026, 1, 1⟩ = some ja ∧ zustimmungZuErteilen ja nein ⟨2026, 1, 1⟩ = some nein
+    ∧ zustimmungZuErteilen nein ja ⟨2026, 1, 1⟩ = some nein ∧ zustimmungZuErteilen offen nein ⟨2001, 10, 1⟩ = some offen
+    ∧ zustimmungZuErteilen nein nein ⟨2001, 9, 30⟩ = none := by decide +kernel
 
 /-! ## § 44 Abs 1: Meldung einer fahrlässigen Beschädigung -/
 
@@ -206,9 +227,8 @@ inductive Verschulden where
 /-- Höchststrafe in Euro. -/
 def hoechstEuro : Nat := 2200
 
-/-- § 44 Abs 1: Höchststrafe in Euro, wenn die nicht unverzüglich mitgeteilte fahrlässige Beschädigung strafbar ist. `some none`: § 44 Abs 1
-    erfasst den Fall nicht; `some (some n)`: bis zu `n` Euro; `none`: vor dem 1. 7. 2005. Ob die Mitteilung unverzüglich war, ist eine
-    Wertung; `offen` bleibt offen (zweiter Wert). -/
+/-- § 44 Abs 1: Liegt eine Übertretung vor (nur fahrlässige Beschädigung, nicht unverzüglich mitgeteilt)? `ja`: ja; `nein`: § 44 Abs 1
+    erfasst den Fall nicht; `offen`: hängt an der Wertung „unverzüglich“; `none`: vor dem 1. 7. 2005. -/
 def strafbar44 (v : Verschulden) (unverzueglichMitgeteilt : Wertung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag geltung44 then none
   else some (if v = .fahrlaessig then nicht unverzueglichMitgeteilt else nein)
