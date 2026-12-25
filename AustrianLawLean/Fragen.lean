@@ -740,7 +740,7 @@ theorem fagg_rechtzeitig_trotz_spaeter_bestaetigung :
 
 /-- **Frage:** Ein Online-Shop hat mich bei der Bestellung nicht über mein Rücktrittsrecht
     (§ 4 Abs 1 Z 8 FAGG) belehrt, wohl aber über die Rücksendekosten (§ 4 Abs 1 Z 9). Wie lange
-    kann ich zurücktreten — und muss ich Rücksendekosten oder Wertersatz zahlen?
+    kann ich zurücktreten — und muss ich Rücksendekosten oder Wertersatz zahlen? Die Ware kam am 2. November 2026.
     **Antwort:** Die Frist verlängert sich um zwölf Monate auf 12 Monate + 14 Tage (§ 12 Abs 1 FAGG)
     und es entfällt jede Haftung für Wertverlust (§ 15 Abs 4 Satz 2). Die Rücksendekosten
     (§ 15 Abs 2) entfallen hingegen erst, wenn auch die eigene Kosteninformation (§ 4 Abs 1 Z 9)
@@ -750,7 +750,7 @@ theorem fagg_ohne_belehrung_folgen :
       { verbraucher := true, ort := .fernabsatz, erstabschluss := true,
         unerbetenerBesuchUnterDruck := false, ausnahme := .keine,
         ueberRuecktrittsrechtBelehrt := false, ueberRuecksendekostenBelehrt := true }
-    FAGG.Verbraucherkauf.ruecktrittsfristTage k = 379 ∧
+    FAGG.Verbraucherkauf.ruecktrittsfristTage k ⟨2026, 11, 2⟩ = (379, 379) ∧
     FAGG.Verbraucherkauf.wertersatzMoeglich k true = false ∧
     FAGG.Verbraucherkauf.verbraucherTraegtRuecksendekosten k false = true ∧
     FAGG.Verbraucherkauf.verbraucherTraegtRuecksendekosten

@@ -30,7 +30,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/KtnRDG/Beitraege.lean",
         "AustrianLawLean/KtnRDG/Rettungsdienst.lean"
+      ],
+      "historisch": [
+        "LKT40016694"
       ]
     },
     {
@@ -44,6 +48,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/KtnRDG/Beitraege.lean",
         "AustrianLawLean/KtnRDG/Rettungsdienst.lean"
       ]
     },
@@ -58,6 +63,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/KtnRDG/Beitraege.lean",
         "AustrianLawLean/KtnRDG/Rettungsdienst.lean"
       ]
     },
@@ -73,6 +79,51 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/KtnRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "K-RDG",
+      "gesetzesnummer": "10000150",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40016692",
+      "hash": "sha256:6047bf6a609f5650f180a97c5b528845e5ee14dc5d1b6acf14aab679c8fd6c58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnRDG/Beitraege.lean"
+      ],
+      "historisch": [
+        "LKT40007146"
+      ]
+    },
+    {
+      "kurz": "K-RDG",
+      "gesetzesnummer": "10000150",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40016695",
+      "hash": "sha256:fe63223eb89142e3b6f071db2363678a306904114ebfa5e05ecee023615d6be9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnRDG/Beitraege.lean"
+      ],
+      "historisch": [
+        "LKT12002248"
+      ]
+    },
+    {
+      "kurz": "K-RDG",
+      "gesetzesnummer": "10000150",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019798",
+      "dateien": [
+        "AustrianLawLean/KtnRDG/Beitraege.lean"
       ]
     }
   ]

@@ -74,6 +74,8 @@ Abfragen `ris.py judikatur "ZPO §125"`, `"ZPO §126"` und `"ZPO §222"` (Justiz
 
 * Die Länge anderer Fristen (§ 128 Abs 1: Verlängerung), die Tagsatzungsfristen der §§ 130 ff. und die Erstreckung der Tagsatzung selbst (§ 134, `TagsatzungErstreckung`).
 * Postlauf und Zeitpunkt des Einlangens (RS0127420, RW0000527 zu Telefax und ERV): nicht abgefragt als Teil des Modells.
+* Vor den Arbeits- und Sozialgerichten ist § 222 ZPO nicht anzuwenden (§ 39 Abs 4 ASGG, `NOR40124905`): Diese Verfahren rechnet das Modul nicht richtig, wenn
+  die Hemmung dort mitgerechnet wird.
 * Die früheren Gerichtsferien (RS0036565, RS0036550, RS0036586, RS0036496): Rechtssätze zur früheren Fassung, nur gelesen.
 
 Keine Rechtsauskunft. Siehe README.

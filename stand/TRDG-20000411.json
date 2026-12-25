@@ -30,7 +30,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/TRDG/Finanzierung.lean",
         "AustrianLawLean/TRDG/Kosten.lean"
+      ],
+      "historisch": [
+        "LTI40027194",
+        "LTI40030552"
       ]
     },
     {
@@ -90,7 +95,53 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/TRDG/Finanzierung.lean",
         "AustrianLawLean/TRDG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "TRDG",
+      "gesetzesnummer": "20000411",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40034967",
+      "hash": "sha256:c9e0d9de5412b647241db276a9cdb26147d3be33aa3121e00b5da229d3991f19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TRDG/Finanzierung.lean"
+      ],
+      "historisch": [
+        "LTI40027192"
+      ]
+    },
+    {
+      "kurz": "TRDG",
+      "gesetzesnummer": "20000411",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40027193",
+      "hash": "sha256:e6b48af4bb11e546b403c79f33167d90423b4fff814f8b63f8c8f6d71df63f46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TRDG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "TRDG",
+      "gesetzesnummer": "20000411",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40027195",
+      "hash": "sha256:b2dbb8e4f3c74429479cb0adc07a89a12f5d65c388c02dac01bc3aafc40f377c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TRDG/Finanzierung.lean"
       ]
     }
   ]

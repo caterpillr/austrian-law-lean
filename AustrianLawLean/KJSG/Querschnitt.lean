@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Jugendschutz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Kärntner Jugendschutzgesetz – K-JSG (Querschnitt: Ausgehzeiten, Alkohol, Tabak)
@@ -148,5 +149,10 @@ theorem ab_16_keine_ausgehzeit (a : Aufenthalt) (h16 : 16 ≤ a.alter) :
   have h14 : ¬ a.alter < 14 := by omega
   have h16' : ¬ a.alter < 16 := by omega
   simp [aufenthaltErlaubt, erlaubteZeit, h14, h16']
+
+/-- § 12 Abs 3 nennt Tabak, Shisha und E-Zigarette, keine Nikotinbeutel; ob Abs 4 (Stoffe, die Süchtigkeit hervorrufen können)
+    sie erfasst, ist offen. -/
+def nikotinbeutelVerboten (alter : Nat) : Grundlagen.Wertung.Wertung :=
+  if jung alter then .offen else .nein
 
 end AustrianLawLean.KJSG

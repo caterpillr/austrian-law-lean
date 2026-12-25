@@ -45,6 +45,20 @@
       "bekannt": [
         "NOR40119934"
       ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40124905",
+      "hash": "sha256:9cdbca50743ffd8e6f34cc6ee697927c4aee20611cc39702c677c67c247ea8a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZPO/Fristberechnung125.lean"
+      ],
+      "notiz": "nur Abs 4 (§ 222 ZPO nicht anzuwenden) als Grenze genannt"
     }
   ],
   "judikatur": [

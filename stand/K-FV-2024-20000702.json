@@ -1,0 +1,51 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000702",
+  "indizes": [
+    "76 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "K-FV 2024",
+      "gesetzesnummer": "20000702",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40018717",
+      "hash": "sha256:8c27e639ebfd7d546c0df40cabc7ce8984c400234582bd84ab894fca085c7963",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FV 2024",
+      "gesetzesnummer": "20000702",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40018718",
+      "hash": "sha256:f66ea0bb7b50939aad901a177c6c520100139f6366804a062b9b739b6b219c4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FV 2024",
+      "gesetzesnummer": "20000702",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40018719",
+      "hash": "sha256:043ad7fb30792ead832c5485501f5c33e1b7fe7ed854cd1794e8df8aaf1ae9a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean"
+      ]
+    }
+  ]
+}

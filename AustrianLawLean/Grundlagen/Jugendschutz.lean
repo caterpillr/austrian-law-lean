@@ -50,7 +50,8 @@ inductive Stoff
   | bierWein
   /-- Alkoholisches Getränk, das gebrannten Alkohol enthält (Schnaps, Wodka, Alkopops mit Spirituosen). -/
   | spirituose
-  /-- Tabakwaren, Nikotinprodukte, E-Zigaretten, Wasserpfeifen, verwandte Erzeugnisse. -/
+  /-- Tabakwaren, E-Zigaretten, Wasserpfeifen und verwandte Erzeugnisse. Nikotinbeutel nennen nicht alle Länder; dafür
+      `nikotinbeutelVerboten` der Landesmodule. -/
   | nikotin
   /-- Sonstige Rausch- und Suchtmittel außerhalb des Suchtmittelgesetzes. -/
   | rauschmittel
