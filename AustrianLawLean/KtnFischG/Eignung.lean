@@ -45,6 +45,9 @@ Die gelesenen Fassungen: §§ 26, 29, 30, 63 seit 23. September 2022, §§ 28, 3
 Verweise auf die Berufsausbildungsordnung in lit d Z 4 und 6 unterscheiden sich); `eignung` rechnet deshalb ab dem 3. August 2010
 (Stand von § 27). § 29 Satz 2 gab es vorher nicht (`erwerbGesperrt` gibt für frühere Tage `none`). Die Höchststrafen waren zum
 22. September 2022 gleich hoch; die frühere Liste der Tatbestände ist nicht verglichen, `hoechststrafeCent` gibt davor `none`.
+Einen Stichtag haben `eignung`, `gastGueltigKtn`, `erwerbGesperrt`, `gastWeitergabeW`, `hoechststrafeCent` und die Abgaben (Jahr);
+die übrigen Funktionen rechnen den Text der gelesenen Fassung ohne Stichtag und sind für frühere Sachverhalte nicht zu
+verwenden.
 Die Abgabensätze: `jahresabgabeCent` kennt 2024 bis 2027 (Verordnung, Stand 25. Dezember 2026); davor und danach `none` (bis
 Ende 2023 galt nach § 3 Abs 2 K-FV 2024 die nicht gelesene Verordnung LGBl Nr 79/2019, eine neue Verordnung kann die Sätze
 ändern).
