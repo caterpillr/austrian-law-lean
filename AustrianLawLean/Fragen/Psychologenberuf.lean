@@ -54,24 +54,23 @@ open AustrianLawLean.PsychG.Berufsliste in
     Psychologin“ nennen, mit dem Hinweis, dass ich nicht arbeite?
     **Antwort:** Offen. § 29 Abs 2 Z 1 PlG verweist für diesen Fall auf § 30 Abs 1 Z 3, den es seit 1. Jänner 2025
     nicht mehr gibt. -/
-theorem frage_titel_nach_verzicht : darfBezeichnung ⟨2026, 3, 1⟩ ⟨false, true, false, true, true⟩ = .offen := by decide
+theorem frage_titel_nach_verzicht : darfBezeichnung ⟨2026, 3, 1⟩ ⟨false, true, false, false, true, true⟩ = .offen := by decide
 
 open AustrianLawLean.PsychG.Ausbildung in
 /-- **Frage:** Ich habe 500 Stunden Praxis neben der Theorie und insgesamt 1 553 Stunden Tätigkeit, 100 Einheiten
-    Supervision (30 einzeln) und 76 Einheiten Selbsterfahrung (40 einzeln). Reicht das als praktische Ausbildung in
+    Supervision (30 einzeln) und 76 Einheiten Selbsterfahrung (40 einzeln), alles im Arbeitsverhältnis, davon 300 Stunden Teamaufgaben. Reicht das als praktische Ausbildung in
     Gesundheitspsychologie?
     **Antwort:** Ja, was die Zahlen der §§ 8 und 15 PlG betrifft. Die Verteilung auf die Tätigkeitsbereiche und die
     anleitenden Personen prüft das Modell nicht. -/
 theorem frage_praxis_gesundheit : praxisErfuellt .gesundheit musterPraxisGesundheit = true := by decide
 
 open AustrianLawLean.PsychG.Strafen in
-/-- **Frage:** Ich bin nicht berechtigt und erstelle trotzdem klinisch-psychologische Gutachten, ohne dass jemand
-    gefährdet wird. Wie hoch ist die Strafe höchstens?
-    **Antwort:** Offen, solange nicht feststeht, ob es berufsmäßig geschieht: Die Tätigkeit nach § 22 Abs 2 allein ist
-    mit bis zu 5 000 Euro bedroht (§ 47 Abs 2), berufsmäßige Ausübung der Klinischen Psychologie mit bis zu
-    15 000 Euro (Abs 1 Z 1). Angenommen ist eine Tat 2026, die nicht gerichtlich strafbar ist, ohne Vorstrafen. -/
+/-- **Frage:** Ich bin nicht berechtigt und erstelle einmal, nicht berufsmäßig, ein klinisch-psychologisches Gutachten.
+    Drohen mir mehr als 5 000 Euro?
+    **Antwort:** Nein, nach dem Modell unter diesen Annahmen: Tat 2026, niemand wird gefährdet, keine Vorstrafen, keine
+    gerichtlich strafbare Handlung, keine Berechtigung nach anderen Vorschriften (§ 47 Abs 2 PlG). Berufsmäßige
+    Ausübung wäre mit bis zu 15 000 Euro bedroht (Abs 1 Z 1). -/
 theorem frage_gutachten_ohne_berechtigung :
-    strafrahmen .diagnostikUndGutachten muster = some (.bisEuro 5000) ∧
-    strafrahmen .unbefugteAusuebung muster = some (.bisEuro 15000) := by decide
+    strafrahmen .diagnostikUndGutachten muster = some (.bisEuro 5000) := by decide
 
 end AustrianLawLean.Fragen.Psychologenberuf

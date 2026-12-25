@@ -33,7 +33,8 @@ Ausbildungen nach neuem Recht.
 * **Anrechnung:** ‚Insgesamt 100 Einheiten‘ ist der Deckel für beide Module zusammen, ‚jeweils ein Drittel‘ ein
   zweiter Deckel je Modul (gemessen an den Mindesteinheiten 220 und 120). Gegenlesart: 100 Einheiten je Modul; dann
   wäre der erste Deckel neben den Dritteln (73 und 40) wirkungslos.
-* **Drei Monate, fünf Jahre:** Der fünfjährige Rahmen (§ 8 Abs 1) endet an dem durch Zahl entsprechenden Tag
+* **Drittel:** Gemessen wird je Modul; die Lesart ‚ein Drittel je einzelnem Inhaltsblock‘ rechnet das Modell nicht.
+* **Fünf Jahre:** Der fünfjährige Rahmen (§ 8 Abs 1) endet an dem durch Zahl entsprechenden Tag
   (§ 902 Abs 2 ABGB, analog) und wird um die Tage der berücksichtigungswürdigen Unterbrechung verlängert; eine
   Verschiebung auf einen Werktag rechnet das Modell nicht (bloßer Zeitablauf).
 * **Beginn vor dem 1. 7. 2014:** Wer die theoretische Ausbildung davor begonnen hat, kann nach altem oder neuem
@@ -41,10 +42,13 @@ Ausbildungen nach neuem Recht.
 
 ## Nicht modelliert
 
+* § 11 Abs 3 (Anrechnung praktischer Tätigkeit, begrenzt durch § 8 Abs 2) und Abs 5 (Asylberechtigte ohne
+  Nachweise); § 12 Abs 7 und die übrigen Prüfungsregeln; § 48 Abs 2, 4 und 5 (alte Ausbildung, Aufbaumodul für das
+  zweite Fach).
 * Die Themen der zwölf und fünf Inhaltsblöcke (§§ 14 und 23 Abs 2 und 3): geführt sind nur die Mindesteinheiten in
   der Reihenfolge der Ziffern.
 * Die Aufteilung der praktischen Tätigkeit ‚zu möglichst gleichen Anteilen‘ auf die lit a bis d (§§ 15, 24 Abs 1 Z 1),
-  die 300 Stunden der lit d in § 15, die Personen für Anleitung, Fallsupervision und Selbsterfahrung samt
+  die Personen für Anleitung, Fallsupervision und Selbsterfahrung samt
   Unvereinbarkeit (§§ 15, 24 Abs 2 bis 4), Prüfungen und Zertifikat (§ 12), Ausbildungseinrichtungen (§§ 9, 10),
   Verordnungen.
 
@@ -156,15 +160,20 @@ structure Praxis where
   selbsterfahrung : Nat
   /-- Davon Einzelselbsterfahrung bei höchstens zwei Personen. -/
   einzelselbsterfahrung : Nat
+  /-- § 15 Abs 1 Z 1 lit d: Stunden mitarbeiter- und teambezogener Aufgaben (nur Gesundheitspsychologie). -/
+  teamStunden : Nat
+  /-- § 8 Abs 1 Z 2: Die Tätigkeit wird unter Anleitung im Rahmen von Arbeitsverhältnissen erbracht. -/
+  imArbeitsverhaeltnis : Bool
 
 /-- § 8 Abs 2 und §§ 15, 24 Abs 1: die Zahlen der praktischen Ausbildung. -/
 def praxisErfuellt (f : Fach) (p : Praxis) : Bool :=
   decide (mindestTaetigkeit f ≤ p.taetigkeit) && decide (500 ≤ p.begleitend) &&
   decide (mindestSupervision f ≤ p.supervision) && decide (mindestEinzelsupervision f ≤ p.einzelsupervision) &&
-  decide (76 ≤ p.selbsterfahrung) && decide (40 ≤ p.einzelselbsterfahrung)
+  decide (76 ≤ p.selbsterfahrung) && decide (40 ≤ p.einzelselbsterfahrung) && p.imArbeitsverhaeltnis &&
+  (match f with | .gesundheit => decide (300 ≤ p.teamStunden) | .klinisch => true)
 
 /-- Genau die Mindestzahlen der Gesundheitspsychologie. -/
-def musterPraxisGesundheit : Praxis := ⟨1553, 500, 100, 30, 76, 40⟩
+def musterPraxisGesundheit : Praxis := ⟨1553, 500, 100, 30, 76, 40, 300, true⟩
 
 /-- Die Mindestzahlen reichen für Gesundheitspsychologie, für Klinische Psychologie nicht. -/
 example : praxisErfuellt .gesundheit musterPraxisGesundheit = true ∧
@@ -177,11 +186,13 @@ example :
     praxisErfuellt .gesundheit { musterPraxisGesundheit with supervision := 99 } = false ∧
     praxisErfuellt .gesundheit { musterPraxisGesundheit with einzelsupervision := 29 } = false ∧
     praxisErfuellt .gesundheit { musterPraxisGesundheit with selbsterfahrung := 75 } = false ∧
-    praxisErfuellt .gesundheit { musterPraxisGesundheit with einzelselbsterfahrung := 39 } = false := by decide
+    praxisErfuellt .gesundheit { musterPraxisGesundheit with einzelselbsterfahrung := 39 } = false ∧
+    praxisErfuellt .gesundheit { musterPraxisGesundheit with teamStunden := 299 } = false ∧
+    praxisErfuellt .gesundheit { musterPraxisGesundheit with imArbeitsverhaeltnis := false } = false := by decide
 
 /-- Klinische Psychologie: genau 2098, 500, 120, 40, 76 und 40. -/
-example : praxisErfuellt .klinisch ⟨2098, 500, 120, 40, 76, 40⟩ = true ∧
-    praxisErfuellt .klinisch ⟨2097, 500, 120, 40, 76, 40⟩ = false := by decide
+example : praxisErfuellt .klinisch ⟨2098, 500, 120, 40, 76, 40, 0, true⟩ = true ∧
+    praxisErfuellt .klinisch ⟨2097, 500, 120, 40, 76, 40, 0, true⟩ = false := by decide
 
 /-- § 7: Voraussetzungen, um die Ausbildung zu beginnen. -/
 structure Zulassung where
@@ -262,14 +273,17 @@ example :
     imRahmen ⟨2020, 10, 1⟩ ⟨2025, 10, 2⟩ [(.sonstiger, 10)] = .nein ∧
     imRahmen ⟨2014, 6, 30⟩ ⟨2015, 1, 1⟩ [] = .offen := by decide +kernel
 
-/-- §§ 14 und 23 Abs 1: Die theoretische Ausbildung dauert mindestens zwölf Monate ab der ersten Einheit (Lesart: der
-letzte Tag des zwölften Monats zählt, der Tag des Jahrestags genügt). -/
-def theorieDauerErreicht (erste letzte : Datum) : Bool :=
-  Datum.le (erste.plusMonate 12) letzte
+/-- §§ 14 und 23 Abs 1: Die theoretische Ausbildung dauert mindestens zwölf Monate ab der ersten Einheit. Ab dem
+Jahrestag steht das fest; endet sie am Tag davor, hängt es davon ab, ob der erste Tag mitzählt (`offen`). -/
+def theorieDauerErreicht (erste letzte : Datum) : Wertung :=
+  if Datum.le (erste.plusMonate 12) letzte then .ja
+  else if Datum.le (erste.plusMonate 12) letzte.folgetag then .offen
+  else .nein
 
-/-- Beispiel an der Grenze: ein Jahr später genügt, ein Tag früher nicht. -/
-example : theorieDauerErreicht ⟨2023, 3, 15⟩ ⟨2024, 3, 15⟩ = true ∧
-    theorieDauerErreicht ⟨2023, 3, 15⟩ ⟨2024, 3, 14⟩ = false := by decide
+/-- Beispiel an der Grenze. -/
+example : theorieDauerErreicht ⟨2023, 3, 15⟩ ⟨2024, 3, 15⟩ = .ja ∧
+    theorieDauerErreicht ⟨2023, 3, 15⟩ ⟨2024, 3, 14⟩ = .offen ∧
+    theorieDauerErreicht ⟨2023, 3, 15⟩ ⟨2024, 3, 13⟩ = .nein := by decide
 
 /-- § 11 Abs 1 bis 4: Antrag auf Anrechnung theoretischer Einheiten. -/
 structure Anrechnung where
