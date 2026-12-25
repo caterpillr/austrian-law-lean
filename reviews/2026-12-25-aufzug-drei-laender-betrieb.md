@@ -90,3 +90,9 @@ die Verordnungsermächtigung; § 20 TAHG hatte 2016 die Subsidiaritätsklausel b
 | 12 Docstring | neu formuliert |
 | 13 Köpfe der Prüfmodule | Abdeckung genauer angegeben |
 | 14 Voraussetzungen § 18 Abs 2 | `fahrkorbtuerRechtzeitig` hat die Eingabe `erfasst`; der Docstring nennt die Voraussetzungen |
+
+## Nach dem Review
+
+Die Datumsprüfung des Gates meldete danach, dass die Funktionen ohne Tagesangabe einen älteren Fall nach heutigem Recht
+beantworten. Sie nehmen jetzt den Tag des Vorgangs (`stichtag`) und geben vor der gelesenen Fassung `offen` oder `none`
+(bisherige `Bool`-Ergebnisse sind `Option Bool`), mit je einem Grenzbeispiel. Diese Änderung hat der Reviewer nicht gesehen.

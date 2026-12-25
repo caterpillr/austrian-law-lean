@@ -43,6 +43,9 @@ Das Gesetz trat mit Ablauf des Tages der Kundmachung in Kraft (§ 24 Abs 1) und 
 Rechtskräftige Bewilligungen und Prüfzeugnisse danach bleiben nach § 23 Abs 1 unberührt; bestellte Wärter und Betreuungs-
 personen gelten als Hebeanlagenwärter (§ 23 Abs 3).
 
+Jede Entscheidungsfunktion kennt den Tag des beurteilten Vorgangs (`stichtag`, sonst ihre eigene Tagesangabe) und gibt vor dem
+ersten Tag der gelesenen Fassung `offen` oder `none`.
+
 ## Rechtsprechung
 
 LVwG Tirol 31. Jänner 2018, LVwG-2018/22/0068-4 (ECLI:AT:LVWGTI:2018:LVwG.2018.22.0068.4): Der Betrieb eines
@@ -81,25 +84,28 @@ def fassungAb : Datum := ⟨2012, 12, 22⟩
 /-! ## Befreiung und Wärter (§§ 9, 14) -/
 
 /-- § 9 Abs 1 und 2: unverzüglich befreien (Wertung), höchstens 30 Minuten bis zum Eintreffen. -/
-def befreiungRechtzeitig (minutenBisEintreffen : Nat) (unverzueglich : Wertung) : Wertung :=
-  if 30 < minutenBisEintreffen then .nein else unverzueglich
+def befreiungRechtzeitig (stichtag : Datum) (minutenBisEintreffen : Nat) (unverzueglich : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (if 30 < minutenBisEintreffen then .nein else unverzueglich)
 
-example : befreiungRechtzeitig 30 .ja = .ja := by decide
-example : befreiungRechtzeitig 31 .ja = .nein := by decide
-example : befreiungRechtzeitig 5 .offen = .offen := by decide
+example : befreiungRechtzeitig ⟨2027, 1, 1⟩ 30 .ja = .ja := by decide
+example : befreiungRechtzeitig ⟨2027, 1, 1⟩ 31 .ja = .nein := by decide
+example : befreiungRechtzeitig ⟨2027, 1, 1⟩ 5 .offen = .offen := by decide
 
 /-- § 9 Abs 3: muss die Zweiweg-Kommunikation gegeben sein? Bei bestehenden Anlagen ohne CE-Kennzeichnung erst nach
     sicherheitstechnischer Überprüfung und Nachrüstung nach § 17. -/
-def kommunikationspflicht (bestehendOhneCE nachgeruestet : Bool) : Bool :=
-  !bestehendOhneCE || nachgeruestet
+def kommunikationspflicht (stichtag : Datum) (bestehendOhneCE nachgeruestet : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (!bestehendOhneCE || nachgeruestet)
 
-example : kommunikationspflicht false false = true := by decide
-example : kommunikationspflicht true false = false := by decide
-example : kommunikationspflicht true true = true := by decide
+example : kommunikationspflicht ⟨2027, 1, 1⟩ false false = some true := by decide
+example : kommunikationspflicht ⟨2027, 1, 1⟩ true false = some false := by decide
+example : kommunikationspflicht ⟨2027, 1, 1⟩ true true = some true := by decide
 
 /-- § 14 Abs 1: Mindestalter 18 Jahre und Eignung und Verlässlichkeit (Wertung). -/
 def waerterBestellbar (geburt tag : Datum) (geeignetUndVerlaesslich : Wertung) : Wertung :=
-  (Wertung.ofBool (vollendetAmAnfang geburt tag 18)).und geeignetUndVerlaesslich
+  if tag.lt fassungAb then .offen
+  else ((Wertung.ofBool (vollendetAmAnfang geburt tag 18)).und geeignetUndVerlaesslich)
 
 example : waerterBestellbar ⟨2009, 5, 20⟩ ⟨2027, 5, 20⟩ .ja = .ja := by decide +kernel
 example : waerterBestellbar ⟨2009, 5, 20⟩ ⟨2027, 5, 19⟩ .ja = .nein := by decide +kernel
@@ -127,30 +133,34 @@ inductive Anordnung where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 5 Satz 1: Anordnung aus Gründen der Sicherheit von Personen, der Energieeffizienz oder des Lärmschutzes. -/
-def ausserordentlich (sicherheit energie laerm : Wertung) : Anordnung :=
-  match (sicherheit.oder energie).oder laerm with
+def ausserordentlich (stichtag : Datum) (sicherheit energie laerm : Wertung) : Anordnung :=
+  if stichtag.lt fassungAb then .offen
+  else (match (sicherheit.oder energie).oder laerm with
   | .ja => .darfAnordnen
   | .nein => .keineBefugnis
-  | .offen => .offen
+  | .offen => .offen)
 
 /-- Jeder der drei Gründe genügt allein. -/
-theorem sicherheit_allein_genuegt (e l : Wertung) : ausserordentlich .ja e l = .darfAnordnen := by
-  cases e <;> cases l <;> rfl
+theorem sicherheit_allein_genuegt (s : Datum) (hs : s.lt fassungAb = false)
+    (e l : Wertung) : ausserordentlich s .ja e l = .darfAnordnen := by
+  cases e <;> cases l <;> simp [ausserordentlich, hs, Wertung.oder]
 
-example : ausserordentlich .ja .nein .nein = .darfAnordnen := sicherheit_allein_genuegt .nein .nein
-example : ausserordentlich .nein .ja .nein = .darfAnordnen := by decide
-example : ausserordentlich .nein .nein .ja = .darfAnordnen := by decide
-example : ausserordentlich .nein .nein .nein = .keineBefugnis := by decide
-example : ausserordentlich .nein .offen .nein = .offen := by decide
+example : ausserordentlich ⟨2027, 1, 1⟩ .ja .nein .nein = .darfAnordnen := sicherheit_allein_genuegt ⟨2027, 1, 1⟩ (by decide) .nein .nein
+example : ausserordentlich ⟨2027, 1, 1⟩ .nein .ja .nein = .darfAnordnen := by decide
+example : ausserordentlich ⟨2027, 1, 1⟩ .nein .nein .ja = .darfAnordnen := by decide
+example : ausserordentlich ⟨2027, 1, 1⟩ .nein .nein .nein = .keineBefugnis := by decide
+example : ausserordentlich ⟨2027, 1, 1⟩ .nein .offen .nein = .offen := by decide
 
 /-- § 10 Abs 5 Satz 2: die Kosten der außerordentlichen Überprüfung trägt der Betreiber, wenn Mängel festgestellt werden. Ohne
     Mängel ordnet Satz 2 nichts an (`offen`, **nicht** „nein“: der Text schweigt, wer dann zahlt). -/
-def betreiberTraegtKosten (maengelFestgestellt : Bool) : Wertung :=
-  if maengelFestgestellt then .ja else .offen
+def betreiberTraegtKosten (stichtag : Datum) (maengelFestgestellt : Bool) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (if maengelFestgestellt then .ja else .offen)
 
 /-- Die Kostenfolge des Satzes 2 hängt an den Mängeln. -/
-theorem ausserordentlich_kosten : betreiberTraegtKosten true = .ja ∧ betreiberTraegtKosten false ≠ .ja := by
-  decide
+theorem ausserordentlich_kosten (s : Datum) (hs : s.lt fassungAb = false)
+    : betreiberTraegtKosten s true = .ja ∧ betreiberTraegtKosten s false ≠ .ja := by
+  simp [betreiberTraegtKosten, hs]
 
 /-! ## Mängel (§ 11 Abs 2) -/
 
@@ -169,20 +179,23 @@ example : verstaendigungspflicht ⟨2027, 3, 13⟩ ⟨2027, 3, 15⟩ none = .off
 /-! ## Sperre (§ 12) -/
 
 /-- § 12 Abs 1: sofort außer Betrieb, wenn erkannt oder vom Hebeanlagenprüfer mitgeteilt. -/
-def ausserBetriebZuNehmen (erkannt vomPrueferMitgeteilt : Bool) : Bool :=
-  erkannt || vomPrueferMitgeteilt
+def ausserBetriebZuNehmen (stichtag : Datum) (erkannt vomPrueferMitgeteilt : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (erkannt || vomPrueferMitgeteilt)
 
-example : ausserBetriebZuNehmen false false = false := by decide
-example : ausserBetriebZuNehmen true false = true := by decide
-example : ausserBetriebZuNehmen false true = true := by decide
+example : ausserBetriebZuNehmen ⟨2027, 1, 1⟩ false false = some false := by decide
+example : ausserBetriebZuNehmen ⟨2027, 1, 1⟩ true false = some true := by decide
+example : ausserBetriebZuNehmen ⟨2027, 1, 1⟩ false true = some true := by decide
 
 /-- § 12 Abs 2 Satz 1: der Prüfer sperrt, wenn seine Mitteilung nicht befolgt wird **und** Gefahr im Verzug ist. -/
-def prueferSperrt (vomPrueferMitgeteilt sofortAusserBetrieb : Bool) (gefahrImVerzug : Wertung) : Wertung :=
-  (Wertung.ofBool (vomPrueferMitgeteilt && !sofortAusserBetrieb)).und gefahrImVerzug
+def prueferSperrt (stichtag : Datum) (vomPrueferMitgeteilt sofortAusserBetrieb : Bool) (gefahrImVerzug : Wertung) :
+    Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else ((Wertung.ofBool (vomPrueferMitgeteilt && !sofortAusserBetrieb)).und gefahrImVerzug)
 
-example : prueferSperrt true false .ja = .ja := by decide
-example : prueferSperrt true true .ja = .nein := by decide
-example : prueferSperrt true false .offen = .offen := by decide
+example : prueferSperrt ⟨2027, 1, 1⟩ true false .ja = .ja := by decide
+example : prueferSperrt ⟨2027, 1, 1⟩ true true .ja = .nein := by decide
+example : prueferSperrt ⟨2027, 1, 1⟩ true false .offen = .offen := by decide
 
 /-- § 12 Abs 3 lit a bis e. `personenanlage` ist Aufzug oder Hebeeinrichtung für Personen (nur lit c und d). -/
 structure Zustand where
@@ -200,41 +213,46 @@ structure Zustand where
   deriving DecidableEq, Repr
 
 /-- Ein Grund des § 12 Abs 3 liegt vor; die Behörde hat dann mit Bescheid zu untersagen. -/
-def untersagungsgrund (z : Zustand) : Bool :=
-  z.nichtUeberprueft || z.nichtBetriebssicher || (z.personenanlage && (z.pruefungVersaeumt || z.massnahmenVersaeumt))
-    || z.ohneBetreuung
+def untersagungsgrund (stichtag : Datum) (z : Zustand) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (z.nichtUeberprueft || z.nichtBetriebssicher || (z.personenanlage && (z.pruefungVersaeumt || z.massnahmenVersaeumt))
+    || z.ohneBetreuung)
 
 /-- Ohne Betreuung wird immer untersagt, für jede Anlage (lit e gilt nicht nur für Personenanlagen). -/
-theorem ohne_betreuung_untersagt (z : Zustand) (h : z.ohneBetreuung = true) : untersagungsgrund z = true := by
-  simp [untersagungsgrund, h]
+theorem ohne_betreuung_untersagt (s : Datum) (hs : s.lt fassungAb = false)
+    (z : Zustand) (h : z.ohneBetreuung = true) : untersagungsgrund s z = some true := by
+  simp [untersagungsgrund, hs, h]
 
-example : untersagungsgrund ⟨false, false, false, false, false, true⟩ = true :=
-  ohne_betreuung_untersagt ⟨false, false, false, false, false, true⟩ rfl
-example : untersagungsgrund ⟨false, false, true, false, false, false⟩ = false := by decide
-example : untersagungsgrund ⟨true, false, false, false, false, false⟩ = true := by decide
-example : untersagungsgrund ⟨false, true, false, false, false, false⟩ = true := by decide
-example : untersagungsgrund ⟨false, false, true, true, false, false⟩ = true := by decide
-example : untersagungsgrund ⟨false, false, true, false, true, false⟩ = true := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, false, false, false, false, true⟩ = some true :=
+  ohne_betreuung_untersagt ⟨2027, 1, 1⟩ (by decide) ⟨false, false, false, false, false, true⟩ rfl
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, false, true, false, false, false⟩ = some false := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨true, false, false, false, false, false⟩ = some true := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, true, false, false, false, false⟩ = some true := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, false, true, true, false, false⟩ = some true := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, false, true, false, true, false⟩ = some true := by decide
 /-- lit c und d gelten nicht für Anlagen ohne Personenbeförderung. -/
-example : untersagungsgrund ⟨false, false, false, true, true, false⟩ = false := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, false, false, true, true, false⟩ = some false := by decide
 
 /-- § 12 Abs 4 Satz 2: Wiederbetrieb erst mit Bestätigung des Prüfers an die Behörde und Aufhebung. -/
-def wiederbetriebNachUntersagung (bestaetigungVorgelegt aufgehoben : Bool) : Bool :=
-  bestaetigungVorgelegt && aufgehoben
+def wiederbetriebNachUntersagung (stichtag : Datum) (bestaetigungVorgelegt aufgehoben : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (bestaetigungVorgelegt && aufgehoben)
 
-example : wiederbetriebNachUntersagung true true = true := by decide
-example : wiederbetriebNachUntersagung true false = false := by decide
-example : wiederbetriebNachUntersagung false true = false := by decide
+example : wiederbetriebNachUntersagung ⟨2027, 1, 1⟩ true true = some true := by decide
+example : wiederbetriebNachUntersagung ⟨2027, 1, 1⟩ true false = some false := by decide
+example : wiederbetriebNachUntersagung ⟨2027, 1, 1⟩ false true = some false := by decide
 
 /-- § 12 Abs 2 Satz 2: nach dem Außerbetriebnehmen erst nach Behebung der Mängel wieder betreiben; hat der Prüfer die Maßnahmen
     veranlasst, außerdem nur nach seiner vorherigen Prüfung. -/
-def wiederbetriebNachAusserBetrieb (maengelBehoben prueferVeranlasst prueferGeprueft : Bool) : Bool :=
-  maengelBehoben && (!prueferVeranlasst || prueferGeprueft)
+def wiederbetriebNachAusserBetrieb (stichtag : Datum) (maengelBehoben prueferVeranlasst prueferGeprueft : Bool) :
+    Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (maengelBehoben && (!prueferVeranlasst || prueferGeprueft))
 
-example : wiederbetriebNachAusserBetrieb true false false = true := by decide
-example : wiederbetriebNachAusserBetrieb true true false = false := by decide
-example : wiederbetriebNachAusserBetrieb true true true = true := by decide
-example : wiederbetriebNachAusserBetrieb false false true = false := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2027, 1, 1⟩ true false false = some true := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2027, 1, 1⟩ true true false = some false := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2027, 1, 1⟩ true true true = some true := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2027, 1, 1⟩ false false true = some false := by decide
 
 /-! ## Strafen (§ 20) -/
 
@@ -263,5 +281,18 @@ def versuchStrafbar (tattag : Datum) : Option Bool :=
 
 example : versuchStrafbar ⟨2027, 1, 1⟩ = some true := by decide
 example : versuchStrafbar ⟨2012, 12, 21⟩ = none := by decide
+
+/-! ## Vor der gelesenen Fassung: kein Ergebnis -/
+
+example : befreiungRechtzeitig ⟨2012, 12, 21⟩ 31 .ja = .offen := by decide
+example : kommunikationspflicht ⟨2012, 12, 21⟩ false false = none := by decide
+example : waerterBestellbar ⟨1990, 1, 1⟩ ⟨2012, 12, 21⟩ .ja = .offen := by decide
+example : ausserordentlich ⟨2012, 12, 21⟩ .ja .nein .nein = .offen := by decide
+example : betreiberTraegtKosten ⟨2012, 12, 21⟩ true = .offen := by decide
+example : ausserBetriebZuNehmen ⟨2012, 12, 21⟩ true true = none := by decide
+example : prueferSperrt ⟨2012, 12, 21⟩ true false .ja = .offen := by decide
+example : untersagungsgrund ⟨2012, 12, 21⟩ ⟨true, false, false, false, false, false⟩ = none := by decide
+example : wiederbetriebNachUntersagung ⟨2012, 12, 21⟩ true true = none := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2012, 12, 21⟩ true false false = none := by decide
 
 end AustrianLawLean.TirAufzHG.Betrieb

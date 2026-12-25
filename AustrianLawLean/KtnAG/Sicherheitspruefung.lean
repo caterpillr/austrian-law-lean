@@ -30,6 +30,9 @@ Zitate (wörtlich):
 Die K-AV trat mit 1. September 2012 in Kraft (§ 7 Abs 1) und ist seither unverändert. § 3 verlangt die Prüfung bis 30. April
 2013; später in Verkehr gebrachte Aufzüge ohne CE-Kennzeichnung nennt die Verordnung nicht.
 
+Jede Entscheidungsfunktion kennt den Tag des beurteilten Vorgangs (`stichtag`, sonst ihre eigene Tagesangabe) und gibt vor dem
+ersten Tag der gelesenen Fassung `offen` oder `none`.
+
 ## Rechtsprechung
 
 Abfrage im RIS (Lvwg, Entscheidungstexte, ‚sicherheitstechnische Prüfung UND Aufzug‘): 6 Treffer, keiner zur K-AV.
@@ -69,23 +72,24 @@ structure Aufzug where
     fehlende CE-Kennzeichnung („und daher insbesondere nicht mit der CE-Kennzeichnung versehen sind“). Trägt ein nicht so in
     Verkehr gebrachter Aufzug dennoch ein CE-Zeichen (etwa nach einer späteren Sicherheitsverordnung), ist das Ergebnis `offen`
     (Lesart). -/
-def pruefpflichtig (a : Aufzug) : Wertung :=
-  if !a.istAufzug || a.nachAsv then .nein
-  else if a.ceKennzeichen then .offen else .ja
+def pruefpflichtig (stichtag : Datum) (a : Aufzug) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (if !a.istAufzug || a.nachAsv then .nein
+  else if a.ceKennzeichen then .offen else .ja)
 
-example : pruefpflichtig ⟨true, false, false⟩ = .ja := by decide
-example : pruefpflichtig ⟨true, false, true⟩ = .offen := by decide
-example : pruefpflichtig ⟨true, true, true⟩ = .nein := by decide
-example : pruefpflichtig ⟨false, false, false⟩ = .nein := by decide
+example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, false, false⟩ = .ja := by decide
+example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, false, true⟩ = .offen := by decide
+example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, true, true⟩ = .nein := by decide
+example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨false, false, false⟩ = .nein := by decide
 
 /-- § 3: letzter Tag der Prüfung für diesen Aufzug; `none`, wenn die Pflicht nicht feststeht. -/
-def pruefungsfrist (a : Aufzug) : Option Datum := if pruefpflichtig a = .ja then some fristBis else none
+def pruefungsfrist (a : Aufzug) : Option Datum := if pruefpflichtig fassungAb a = .ja then some fristBis else none
 
 /-- War die Prüfung am Tag `tag` rechtzeitig? `offen`, wenn die Pflicht nicht feststeht (kein Urteil) oder der Tag vor dem
     Inkrafttreten liegt. -/
 def pruefungRechtzeitig (a : Aufzug) (tag : Datum) : Wertung :=
   if tag.lt fassungAb then .offen
-  else match pruefpflichtig a with
+  else match pruefpflichtig tag a with
     | .ja => rechtzeitigMitOderOhneVerschiebung fristBis tag
     | _ => .offen
 
@@ -113,16 +117,23 @@ example : behoerdeZuBefassen ⟨2012, 5, 13⟩ ⟨2012, 8, 15⟩ none = .offen :
 
 /-- § 5 Abs 2 Satz 3 und Abs 3 Satz 3: die Behörde hat zu sperren, wenn ihrem Auftrag nicht innerhalb der gesetzten Frist
     nachgekommen wird. -/
-def sperreNachAuftrag (auftragErteilt fristAbgelaufen befolgt : Bool) : Bool :=
-  auftragErteilt && fristAbgelaufen && !befolgt
+def sperreNachAuftrag (stichtag : Datum) (auftragErteilt fristAbgelaufen befolgt : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (auftragErteilt && fristAbgelaufen && !befolgt)
 
 /-- Ohne behördlichen Auftrag gibt es keine Sperre nach § 5, auch wenn alle Fristen abgelaufen sind. -/
-theorem keine_sperre_ohne_auftrag (f b : Bool) : sperreNachAuftrag false f b = false := by
-  cases f <;> cases b <;> rfl
+theorem keine_sperre_ohne_auftrag (s : Datum) (hs : s.lt fassungAb = false)
+    (f b : Bool) : sperreNachAuftrag s false f b = some false := by
+  simp [sperreNachAuftrag, hs]
 
-example : sperreNachAuftrag false true false = false := keine_sperre_ohne_auftrag true false
-example : sperreNachAuftrag true true false = true := by decide
-example : sperreNachAuftrag true false false = false := by decide
-example : sperreNachAuftrag true true true = false := by decide
+example : sperreNachAuftrag ⟨2027, 1, 1⟩ false true false = some false := keine_sperre_ohne_auftrag ⟨2027, 1, 1⟩ (by decide) true false
+example : sperreNachAuftrag ⟨2027, 1, 1⟩ true true false = some true := by decide
+example : sperreNachAuftrag ⟨2027, 1, 1⟩ true false false = some false := by decide
+example : sperreNachAuftrag ⟨2027, 1, 1⟩ true true true = some false := by decide
+
+/-! ## Vor der gelesenen Fassung: kein Ergebnis -/
+
+example : pruefpflichtig ⟨2012, 8, 31⟩ ⟨true, false, false⟩ = .offen := by decide
+example : sperreNachAuftrag ⟨2012, 8, 31⟩ true true false = none := by decide
 
 end AustrianLawLean.KtnAG.Sicherheitspruefung

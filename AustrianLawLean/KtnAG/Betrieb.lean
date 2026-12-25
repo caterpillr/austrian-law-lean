@@ -32,9 +32,8 @@ Zitate (wörtlich):
 1. **Fristen.** Ob die Monatsfrist des § 8 Abs 1, die Frist des Aufzugsprüfers nach § 9 Abs 2 und die Zehnjahresfrist des § 18
    Abs 2 an einem freien Tag weiterlaufen, ordnet das K-AG nicht an: Zwischen dem rechnerischen und dem verschobenen Ende ist
    das Ergebnis `offen`.
-2. **Stichtag.** Gelesen ist die Rechtslage ab dem 1. Jänner 2014. Die Funktionen mit Tagesangabe (Anzeige, Verständigung,
-   Strafen) geben für frühere Vorfälle `offen` oder `none`; die übrigen haben keinen Stichtag und setzen einen Vorfall ab
-   diesem Tag voraus (die Frist des § 18 Abs 2 gehört zum Stammgesetz). Die früheren Fassungen (2000 bis
+2. **Stichtag.** Gelesen ist die Rechtslage ab dem 1. Jänner 2014. Für frühere Vorfälle geben die Funktionen `offen` oder
+   `none` (die Frist des § 18 Abs 2 gehört zum Stammgesetz und hat ihr eigenes Datum). Die früheren Fassungen (2000 bis
    2013) sind nur für § 10 und § 16 in der Fassung 2011 verglichen: § 10 Abs 2 sagte dort ‚mit Bescheid zu untersagen‘, § 16
    enthielt eine Subsidiaritätsklausel gegenüber dem gerichtlichen Strafrecht.
 3. **Zehnjahresfrist.** Das Stammgesetz trat mit dem 1. August 2000 in Kraft (§ 19 Abs 1); zehn Jahre danach ist der
@@ -52,6 +51,9 @@ Zitate (wörtlich):
 §§ 8, 10 und 16 in der gelesenen Fassung gelten ab 1. Jänner 2014, §§ 9, 11b und 12 ab 1. Juli 2011; das Modell rechnet ab dem
 1. Jänner 2014. Rechtskräftige Bewilligungen nach dem Aufzugsgesetz 1977 bleiben nach § 18 Abs 1 unberührt. Art. VI Abs 2 der
 Novelle LGBl. Nr. 48/2021 (anhängige Verfahren laufen nach altem Recht weiter) betrifft Verfahren, nicht diese Pflichten.
+
+Jede Entscheidungsfunktion kennt den Tag des beurteilten Vorgangs (`stichtag`, sonst ihre eigene Tagesangabe) und gibt vor dem
+ersten Tag der gelesenen Fassung `offen` oder `none`; die Frist des § 18 Abs 2 K-AG (bis 2010) gehört zum Stammgesetz.
 
 ## Rechtsprechung
 
@@ -112,15 +114,16 @@ inductive Anordnung where
 
 /-- § 8 Abs 5: außerordentliche Überprüfung, wenn aus Gründen der Sicherheit von Personen erforderlich (`erforderlich` ist eine
     Wertung). -/
-def ausserordentlich (erforderlich : Wertung) : Anordnung :=
-  match erforderlich with
+def ausserordentlich (stichtag : Datum) (erforderlich : Wertung) : Anordnung :=
+  if stichtag.lt fassungAb then .offen
+  else (match erforderlich with
   | .ja => .darfAufKostenBetreiber
   | .nein => .keineBefugnis
-  | .offen => .offen
+  | .offen => .offen)
 
-example : ausserordentlich .ja = .darfAufKostenBetreiber := by decide
-example : ausserordentlich .nein = .keineBefugnis := by decide
-example : ausserordentlich .offen = .offen := by decide
+example : ausserordentlich ⟨2027, 1, 1⟩ .ja = .darfAufKostenBetreiber := by decide
+example : ausserordentlich ⟨2027, 1, 1⟩ .nein = .keineBefugnis := by decide
+example : ausserordentlich ⟨2027, 1, 1⟩ .offen = .offen := by decide
 
 /-! ## Mängel (§ 9 Abs 2) -/
 
@@ -145,32 +148,37 @@ example : verstaendigungspflicht ⟨2027, 3, 13⟩ ⟨2027, 3, 16⟩ none = .ja 
 
 /-- § 10 Abs 1 lit a und b: Betreiber, Wärter und Betreuungsunternehmen müssen die Anlage sofort außer Betrieb nehmen, wenn sie
     das Fehlen der Betriebssicherheit erkennen oder der Aufzugsprüfer sie davon in Kenntnis setzt. -/
-def ausserBetriebZuNehmen (erkannt vomPrueferMitgeteilt : Bool) : Bool :=
-  erkannt || vomPrueferMitgeteilt
+def ausserBetriebZuNehmen (stichtag : Datum) (erkannt vomPrueferMitgeteilt : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (erkannt || vomPrueferMitgeteilt)
 
-example : ausserBetriebZuNehmen false false = false := by decide
-example : ausserBetriebZuNehmen false true = true := by decide
-example : ausserBetriebZuNehmen true false = true := by decide
+example : ausserBetriebZuNehmen ⟨2027, 1, 1⟩ false false = some false := by decide
+example : ausserBetriebZuNehmen ⟨2027, 1, 1⟩ false true = some true := by decide
+example : ausserBetriebZuNehmen ⟨2027, 1, 1⟩ true false = some true := by decide
 
 /-- § 10 Abs 1 Satz 2: muss der Aufzugsprüfer selbst sperren? Nur im Fall der lit b (Mitteilung), wenn die Anlage nicht sofort
     außer Betrieb genommen wurde **und** Gefahr im Verzug ist. -/
-def prueferSperrt (vomPrueferMitgeteilt sofortAusserBetrieb : Bool) (gefahrImVerzug : Wertung) : Wertung :=
-  (Wertung.ofBool (vomPrueferMitgeteilt && !sofortAusserBetrieb)).und gefahrImVerzug
+def prueferSperrt (stichtag : Datum) (vomPrueferMitgeteilt sofortAusserBetrieb : Bool) (gefahrImVerzug : Wertung) :
+    Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else ((Wertung.ofBool (vomPrueferMitgeteilt && !sofortAusserBetrieb)).und gefahrImVerzug)
 
-example : prueferSperrt true false .ja = .ja := by decide
-example : prueferSperrt true true .ja = .nein := by decide
-example : prueferSperrt false false .ja = .nein := by decide
-example : prueferSperrt true false .offen = .offen := by decide
+example : prueferSperrt ⟨2027, 1, 1⟩ true false .ja = .ja := by decide
+example : prueferSperrt ⟨2027, 1, 1⟩ true true .ja = .nein := by decide
+example : prueferSperrt ⟨2027, 1, 1⟩ false false .ja = .nein := by decide
+example : prueferSperrt ⟨2027, 1, 1⟩ true false .offen = .offen := by decide
 
 /-- § 10 Abs 1 Satz 3: Wiederinbetriebnahme nach dem Außerbetriebnehmen nur nach Behebung; hat der Aufzugsprüfer die Maßnahmen
     veranlasst, außerdem nur nach seiner vorherigen Prüfung. -/
-def wiederbetriebNachAusserBetrieb (maengelBehoben prueferVeranlasst prueferGeprueft : Bool) : Bool :=
-  maengelBehoben && (!prueferVeranlasst || prueferGeprueft)
+def wiederbetriebNachAusserBetrieb (stichtag : Datum) (maengelBehoben prueferVeranlasst prueferGeprueft : Bool) :
+    Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (maengelBehoben && (!prueferVeranlasst || prueferGeprueft))
 
-example : wiederbetriebNachAusserBetrieb true false false = true := by decide
-example : wiederbetriebNachAusserBetrieb true true false = false := by decide
-example : wiederbetriebNachAusserBetrieb true true true = true := by decide
-example : wiederbetriebNachAusserBetrieb false false true = false := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2027, 1, 1⟩ true false false = some true := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2027, 1, 1⟩ true true false = some false := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2027, 1, 1⟩ true true true = some true := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2027, 1, 1⟩ false false true = some false := by decide
 
 /-! ## Untersagung durch die Behörde (§ 10 Abs 2 und 3) -/
 
@@ -187,71 +195,78 @@ structure Zustand where
   deriving DecidableEq, Repr
 
 /-- Ein Grund des § 10 Abs 2 liegt vor. -/
-def untersagungsgrund (z : Zustand) : Bool :=
-  z.nichtGeprueft || z.nichtBetriebssicher || (z.personenanlage && z.sicherheitspruefungVersaeumt)
+def untersagungsgrund (stichtag : Datum) (z : Zustand) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (z.nichtGeprueft || z.nichtBetriebssicher || (z.personenanlage && z.sicherheitspruefungVersaeumt))
 
 /-- Kein Untersagungsgrund ohne Mangel: eine geprüfte, sichere Anlage ohne versäumte Sicherheitsprüfung wird nicht untersagt. -/
-theorem kein_grund_ohne_mangel (p : Bool) :
-    untersagungsgrund ⟨false, false, p, false⟩ = false := by
-  cases p <;> rfl
+theorem kein_grund_ohne_mangel (s : Datum) (hs : s.lt fassungAb = false) (p : Bool) :
+    untersagungsgrund s ⟨false, false, p, false⟩ = some false := by
+  cases p <;> simp [untersagungsgrund, hs]
 
-example : untersagungsgrund ⟨false, false, true, false⟩ = false := kein_grund_ohne_mangel true
-example : untersagungsgrund ⟨true, false, false, false⟩ = true := by decide
-example : untersagungsgrund ⟨false, true, false, false⟩ = true := by decide
-example : untersagungsgrund ⟨false, false, true, true⟩ = true := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, false, true, false⟩ = some false := kein_grund_ohne_mangel ⟨2027, 1, 1⟩ (by decide) true
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨true, false, false, false⟩ = some true := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, true, false, false⟩ = some true := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, false, true, true⟩ = some true := by decide
 /-- lit c gilt nicht für Güteraufzüge und andere Anlagen ohne Personenbeförderung. -/
-example : untersagungsgrund ⟨false, false, false, true⟩ = false := by decide
+example : untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, false, false, true⟩ = some false := by decide
 
 /-- § 10 Abs 3: darf die Behörde von der sofortigen Verhängung einer Sperre absehen? Nur wenn keine Gefahr für Leben oder
     Gesundheit besteht **und** sie eine einmalige Frist einräumt. -/
-def absehenVonSofortigerSperre (gefahrFuerLeben : Wertung) (einmaligeFrist : Bool) : Wertung :=
-  gefahrFuerLeben.nicht.und (Wertung.ofBool einmaligeFrist)
+def absehenVonSofortigerSperre (stichtag : Datum) (gefahrFuerLeben : Wertung) (einmaligeFrist : Bool) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (gefahrFuerLeben.nicht.und (Wertung.ofBool einmaligeFrist))
 
-example : absehenVonSofortigerSperre .nein true = .ja := by decide
-example : absehenVonSofortigerSperre .ja true = .nein := by decide
-example : absehenVonSofortigerSperre .nein false = .nein := by decide
-example : absehenVonSofortigerSperre .offen true = .offen := by decide
+example : absehenVonSofortigerSperre ⟨2027, 1, 1⟩ .nein true = .ja := by decide
+example : absehenVonSofortigerSperre ⟨2027, 1, 1⟩ .ja true = .nein := by decide
+example : absehenVonSofortigerSperre ⟨2027, 1, 1⟩ .nein false = .nein := by decide
+example : absehenVonSofortigerSperre ⟨2027, 1, 1⟩ .offen true = .offen := by decide
 
 /-- § 10 Abs 2 letzter Satz: nach Untersagung oder Sperre darf erst wieder betrieben werden, wenn die Bestätigung eines
     Aufzugsprüfers nach § 5 vorliegt **und** die Behörde die Maßnahme aufgehoben hat. -/
-def wiederbetriebNachUntersagung (bestaetigungVorgelegt aufgehoben : Bool) : Bool :=
-  bestaetigungVorgelegt && aufgehoben
+def wiederbetriebNachUntersagung (stichtag : Datum) (bestaetigungVorgelegt aufgehoben : Bool) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (bestaetigungVorgelegt && aufgehoben)
 
 /-- Ohne Aufhebung durch die Behörde kein Betrieb, auch mit Prüferbestätigung. -/
-theorem wiederinbetriebnahme_braucht_aufhebung (b : Bool) : wiederbetriebNachUntersagung b false = false := by
-  cases b <;> rfl
+theorem wiederinbetriebnahme_braucht_aufhebung (s : Datum) (hs : s.lt fassungAb = false)
+    (b : Bool) : wiederbetriebNachUntersagung s b false = some false := by
+  cases b <;> simp [wiederbetriebNachUntersagung, hs]
 
-example : wiederbetriebNachUntersagung true false = false := wiederinbetriebnahme_braucht_aufhebung true
-example : wiederbetriebNachUntersagung true true = true := by decide
-example : wiederbetriebNachUntersagung false true = false := by decide
+example : wiederbetriebNachUntersagung ⟨2027, 1, 1⟩ true false = some false := wiederinbetriebnahme_braucht_aufhebung ⟨2027, 1, 1⟩ (by decide) true
+example : wiederbetriebNachUntersagung ⟨2027, 1, 1⟩ true true = some true := by decide
+example : wiederbetriebNachUntersagung ⟨2027, 1, 1⟩ false true = some false := by decide
 
 /-! ## Befreiung und Wärter (§ 11b, § 12 Abs 1) -/
 
 /-- § 11b Abs 1 und 2: unverzüglich befreien (Wertung), höchstens 30 Minuten bis zum Eintreffen. Wer später kommt, verletzt
     die Pflicht in jedem Fall. -/
-def befreiungRechtzeitig (minutenBisEintreffen : Nat) (unverzueglich : Wertung) : Wertung :=
-  if 30 < minutenBisEintreffen then .nein else unverzueglich
+def befreiungRechtzeitig (stichtag : Datum) (minutenBisEintreffen : Nat) (unverzueglich : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (if 30 < minutenBisEintreffen then .nein else unverzueglich)
 
-example : befreiungRechtzeitig 30 .ja = .ja := by decide
-example : befreiungRechtzeitig 31 .ja = .nein := by decide
-example : befreiungRechtzeitig 10 .offen = .offen := by decide
+example : befreiungRechtzeitig ⟨2027, 1, 1⟩ 30 .ja = .ja := by decide
+example : befreiungRechtzeitig ⟨2027, 1, 1⟩ 31 .ja = .nein := by decide
+example : befreiungRechtzeitig ⟨2027, 1, 1⟩ 10 .offen = .offen := by decide
 
 /-- § 11b Abs 3: muss die Zweiweg-Kommunikation gegeben sein? Bei bestehenden Aufzügen ohne CE-Kennzeichnung, vor dem
     Inkrafttreten der ASV 1996 in Verkehr gebracht, erst nach sicherheitstechnischer Prüfung und Nachrüstung, „unvorgreiflich
     einer vorhergehenden Änderung gemäß § 15b“. Was ein Umbau nach § 15b daran ändert, sagt der Vorbehalt nicht (`offen`). -/
-def kommunikationspflicht (ohneCEVorAsv1996 nachgeruestet geaendertNach15b : Bool) : Wertung :=
-  if !ohneCEVorAsv1996 || nachgeruestet then .ja
-  else if geaendertNach15b then .offen else .nein
+def kommunikationspflicht (stichtag : Datum) (ohneCEVorAsv1996 nachgeruestet geaendertNach15b : Bool) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (if !ohneCEVorAsv1996 || nachgeruestet then .ja
+  else if geaendertNach15b then .offen else .nein)
 
-example : kommunikationspflicht false false false = .ja := by decide
-example : kommunikationspflicht true false false = .nein := by decide
-example : kommunikationspflicht true false true = .offen := by decide
-example : kommunikationspflicht true true false = .ja := by decide
+example : kommunikationspflicht ⟨2027, 1, 1⟩ false false false = .ja := by decide
+example : kommunikationspflicht ⟨2027, 1, 1⟩ true false false = .nein := by decide
+example : kommunikationspflicht ⟨2027, 1, 1⟩ true false true = .offen := by decide
+example : kommunikationspflicht ⟨2027, 1, 1⟩ true true false = .ja := by decide
 
 /-- § 12 Abs 1: darf die Person zum Hebeanlagenwärter bestellt werden? Mindestens 18 Jahre alt (§ 903 ABGB: mit Beginn des
     Geburtstags) und geeignet und verlässlich (Wertung). -/
 def waerterBestellbar (geburt tag : Datum) (geeignetUndVerlaesslich : Wertung) : Wertung :=
-  (Wertung.ofBool (vollendetAmAnfang geburt tag 18)).und geeignetUndVerlaesslich
+  if tag.lt fassungAb then .offen
+  else ((Wertung.ofBool (vollendetAmAnfang geburt tag 18)).und geeignetUndVerlaesslich)
 
 example : waerterBestellbar ⟨2009, 3, 10⟩ ⟨2027, 3, 10⟩ .ja = .ja := by decide +kernel
 example : waerterBestellbar ⟨2009, 3, 10⟩ ⟨2027, 3, 9⟩ .ja = .nein := by decide +kernel
@@ -315,5 +330,18 @@ example : fahrkorbtuerRechtzeitig true ⟨2010, 8, 2⟩ = .offen := by decide +k
 example : fahrkorbtuerRechtzeitig true ⟨2010, 8, 3⟩ = .nein := by decide +kernel
 
 example : fahrkorbtuerRechtzeitig false ⟨2020, 1, 1⟩ = .offen := by decide
+
+/-! ## Vor der gelesenen Fassung: kein Ergebnis -/
+
+example : ausserordentlich ⟨2013, 12, 31⟩ .ja = .offen := by decide
+example : ausserBetriebZuNehmen ⟨2013, 12, 31⟩ true true = none := by decide
+example : prueferSperrt ⟨2013, 12, 31⟩ true false .ja = .offen := by decide
+example : wiederbetriebNachAusserBetrieb ⟨2013, 12, 31⟩ true false false = none := by decide
+example : untersagungsgrund ⟨2013, 12, 31⟩ ⟨true, false, false, false⟩ = none := by decide
+example : absehenVonSofortigerSperre ⟨2013, 12, 31⟩ .nein true = .offen := by decide
+example : wiederbetriebNachUntersagung ⟨2013, 12, 31⟩ true true = none := by decide
+example : befreiungRechtzeitig ⟨2013, 12, 31⟩ 31 .ja = .offen := by decide
+example : kommunikationspflicht ⟨2013, 12, 31⟩ false false false = .offen := by decide
+example : waerterBestellbar ⟨1990, 1, 1⟩ ⟨2013, 12, 31⟩ .ja = .offen := by decide
 
 end AustrianLawLean.KtnAG.Betrieb
