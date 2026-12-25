@@ -38,8 +38,7 @@ theorem frage_tirol_strassenmusik_minderjaehrig :
 
 /-- **Frage:** Zu meinem Konzert in Tirol werden 3.500 Besucher gleichzeitig erwartet. Muss die Behörde einen Ordnerdienst
 vorschreiben?
-    **Antwort:** Ja: ab mehr als 3.000 Besuchern (§ 18 Abs 2 lit a). Außerdem ist der Anmeldung ab mehr als 1.500 ein
-    Sicherheitskonzept anzuschließen (§ 6a). -/
+    **Antwort:** Ja: ab mehr als 3.000 Besuchern (§ 18 Abs 2 lit a). -/
 theorem frage_tirol_ordnerdienst :
     TirVAG.Veranstalter.ordnerdienstVorzuschreiben TirVAG.Veranstalter.beispielTag 3500 .nein .nein = some .ja := by
   decide +kernel
