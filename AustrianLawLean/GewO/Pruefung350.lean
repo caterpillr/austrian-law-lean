@@ -142,6 +142,7 @@ Keine belegte.
 @nicht-modelliert 10007517/p351/abs6/satz6: Zuständigkeit für den Ausschluss, ohne Tatbestand.
 @nicht-modelliert 10007517/p351/abs8: Ermessen des Landeshauptmanns, einen Vertreter zu entsenden, ohne Tatbestand.
 @nicht-modelliert 10007517/p352/abs1/satz1: Termine regelmäßig festsetzen und verlautbaren; die Häufigkeit steht in Satz 2.
+@nicht-modelliert 10007517/p352/abs2/satz2: Freie Wahl der Meisterprüfungsstelle, ohne Voraussetzung.
 @nicht-modelliert 10007517/p352/abs3/satz1: Einladung „rechtzeitig“, ohne bestimmte Frist.
 @nicht-modelliert 10007517/p352/abs4/satz2: Zuständigkeit für Zweifelsfälle, ohne Tatbestand.
 @nicht-modelliert 10007517/p352/abs6: Niederschrift, Dokumentationspflicht ohne Rechtsfolge.
@@ -299,10 +300,6 @@ def imRegelabstand (tag voriger naechster : Datum) : Option Bool :=
 def anmeldungZurPruefungRechtzeitig (tag termin angemeldet : Datum) : Option Wertung :=
   seit fassung351 tag ((Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (termin.toTag - 42)).rechtzeitig angemeldet.toTag)
 
-/-- Darf der Kandidat die Meisterprüfungsstelle frei wählen?
-    @key 10007517/p352/abs2/satz2 -/
-def stellenwahlFrei (tag : Datum) : Option Bool := seit fassung351 tag true
-
 /-- Die Zulassung. -/
 inductive Zulassung where
   | zulassen | verweigernMitBescheid | offen
@@ -340,10 +337,11 @@ inductive Bekanntgabe where
   | schriftlichDurchDieStelle
   deriving DecidableEq, Repr
 
-/-- @key 10007517/p352/abs4/satz5
+/-- Ist das Ergebnis in der vorgeschriebenen Form bekannt gegeben? Das mündliche durch den Vorsitzenden vor der gesamten Kommission, das schriftliche schriftlich durch die Meisterprüfungsstelle.
+    @key 10007517/p352/abs4/satz5
     @key 10007517/p352/abs5/satz1 -/
-def ergebnisBekanntgabe (tag : Datum) (teil : Teil) : Option Bekanntgabe :=
-  seit fassung351 tag (match teil with | .muendlich => .vorsitzVorDerKommission | .schriftlich => .schriftlichDurchDieStelle)
+def ergebnisBekanntgabeOrdnungsgemaess (tag : Datum) (teil : Teil) (wie : Bekanntgabe) : Option Bool :=
+  seit fassung351 tag (wie == (match teil with | .muendlich => .vorsitzVorDerKommission | .schriftlich => .schriftlichDurchDieStelle))
 
 /-- Ist Einsicht in die Beurteilung der schriftlichen Arbeiten zu gewähren? Auf Ersuchen innerhalb eines Jahres nach der Prüfung.
     @key 10007517/p352/abs5/satz2 -/
@@ -450,7 +448,7 @@ def verarbeitungErmaechtigt (tag : Datum) (art : Datenart) (erforderlich : Wertu
 private def heute : Datum := ⟨2026, 12, 25⟩
 
 /-- **Satz (Fassungsbeginn):** Vorher keine Antwort. -/
-theorem vor_beginn :
+theorem meisterpruefung_vor_fassung_ohne_antwort :
     kommissionZulaessig ⟨2017, 12, 31⟩ 2 false .anderes = none ∧ pruefungBestanden ⟨2017, 12, 31⟩ [.ja] = none ∧
     verarbeitungErmaechtigt ⟨2018, 5, 24⟩ .name .ja = none := by decide
 
@@ -466,7 +464,7 @@ theorem kommission_faelle :
     vonKommissionsbildungAbsehbar heute .ja .nein = some .ja ∧ vonKommissionsbildungAbsehbar heute .nein .nein = some .nein := by decide
 
 /-- **Satz (Bestellung und Eignung):** Je ein Fall. -/
-theorem bestellung_faelle :
+theorem pruefer_bestellung_und_eignung :
     bestellungBis heute ⟨2024, 3, 1⟩ = some ⟨2029, 3, 1⟩ ∧ vorsitzGeeignet heute .ja .ja .nein = some .nein ∧
     vorsitzZuBeachten heute true false true = some [.imGewerbeSelbstaendig, .beschaeftigtBeiInteressenvertretung] ∧
     beisitzerGeeignet heute .ja .ja 4 = some .nein ∧ beisitzerGeeignet heute .ja .ja 5 = some .ja ∧
@@ -489,16 +487,16 @@ theorem termin_faelle :
     anmeldungZurPruefungRechtzeitig heute ⟨2026, 5, 15⟩ ⟨2026, 4, 4⟩ = some .nein ∧
     jahresterminErfuellt heute ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧ jahresterminErfuellt heute ⟨2026, 3, 1⟩ ⟨2027, 6, 1⟩ = some .offen ∧
     jahresterminErfuellt heute ⟨2026, 3, 1⟩ ⟨2028, 6, 1⟩ = some .nein ∧
-    imRegelabstand heute ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = some true ∧ imRegelabstand heute ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ = some false ∧
-    stellenwahlFrei heute = some true := by decide
+    imRegelabstand heute ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = some true ∧ imRegelabstand heute ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ = some false := by decide
 
 /-- **Satz (Ablauf):** Zulassung, Öffentlichkeit, Kommission, Bekanntgabe. -/
-theorem ablauf_faelle :
+theorem meisterpruefung_zulassung_oeffentlichkeit_bekanntgabe :
     zulassung heute .ja = some .zulassen ∧ zulassung heute .nein = some .verweigernMitBescheid ∧ zulassung heute .offen = some .offen ∧
     muendlicherTeilOeffentlich heute false .ja = some .ja ∧ muendlicherTeilOeffentlich heute true .ja = some .nein ∧
     vorGesamterKommission heute false .ja .ja = some .ja ∧ vorGesamterKommission heute true .ja .ja = some .nein ∧
     vorGesamterKommission heute true .nein .ja = some .ja ∧
-    ergebnisBekanntgabe heute .muendlich = some .vorsitzVorDerKommission ∧ ergebnisBekanntgabe heute .schriftlich = some .schriftlichDurchDieStelle := by decide
+    ergebnisBekanntgabeOrdnungsgemaess heute .muendlich .vorsitzVorDerKommission = some true ∧ ergebnisBekanntgabeOrdnungsgemaess heute .muendlich .schriftlichDurchDieStelle = some false ∧
+    ergebnisBekanntgabeOrdnungsgemaess heute .schriftlich .schriftlichDurchDieStelle = some true ∧ ergebnisBekanntgabeOrdnungsgemaess heute .schriftlich .vorsitzVorDerKommission = some false := by decide
 
 set_option maxRecDepth 20000 in
 /-- **Satz (Einsicht):** Innerhalb eines Jahres; danach nicht. -/
@@ -528,17 +526,17 @@ theorem rechte_faelle :
 
 set_option maxRecDepth 20000 in
 /-- **Satz (Randfälle):** Ein vor eineinhalb Jahren beendetes Naheverhältnis befangt noch; Bestätigungen nur für bestandene Gegenstände. -/
-theorem rand_faelle :
+theorem pruefer_befangenheit_und_bestaetigung_randfaelle :
     befangen ⟨2026, 12, 25⟩ .nein (some ⟨2024, 6, 1⟩) ⟨2025, 12, 1⟩ = some .ja ∧
     bestaetigungen ⟨2026, 12, 25⟩ [(1, true), (2, false), (3, true)] = some [1, 3] := by decide
 
 /-- **Satz (kumulativ):** Jede Eignungsvoraussetzung zählt; ohne Bestehen keine Auszeichnung; der Bescheid kommt auf Verlangen. -/
-theorem kumulativ_faelle :
+theorem pruefer_eignung_braucht_alles :
     vorsitzGeeignet ⟨2026, 12, 25⟩ .ja .nein .ja = some .nein ∧ beisitzerGeeignet ⟨2026, 12, 25⟩ .nein .ja 5 = some .nein ∧
     auszeichnung ⟨2026, 12, 25⟩ .nein .ja = some (.gilt false) ∧ bescheidUeberAnrechnung ⟨2026, 12, 25⟩ true = some (.gilt true) := by decide
 
 /-- **Satz (Beginn jeder Fassung):** Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und am Tag davor nicht. -/
-theorem beginn_je_funktion :
+theorem meisterpruefung_beginn_je_funktion :
     (∀ (inPruefungsordnungAngeordnet : Bool) (g : Kommissionsgewerbe), (zusaetzlicheBeisitzerHoechstens ⟨2018, 1, 1⟩ inPruefungsordnungAngeordnet g).isSome = true ∧ zusaetzlicheBeisitzerHoechstens ⟨2017, 12, 31⟩ inPruefungsordnungAngeordnet g = none) ∧
     (∀ (art : Pruefungsart), (kommissionenZuBilden ⟨2018, 1, 1⟩ art).isSome = true ∧ kommissionenZuBilden ⟨2017, 12, 31⟩ art = none) ∧
     (∀ (zuWenigeKandidaten infrastrukturFehlt : Wertung), (vonKommissionsbildungAbsehbar ⟨2018, 1, 1⟩ zuWenigeKandidaten infrastrukturFehlt).isSome = true ∧ vonKommissionsbildungAbsehbar ⟨2017, 12, 31⟩ zuWenigeKandidaten infrastrukturFehlt = none) ∧
@@ -554,11 +552,10 @@ theorem beginn_je_funktion :
     (∀ (voriger naechster : Datum), (jahresterminErfuellt ⟨2018, 1, 1⟩ voriger naechster).isSome = true ∧ jahresterminErfuellt ⟨2017, 12, 31⟩ voriger naechster = none) ∧
     (∀ (voriger naechster : Datum), (imRegelabstand ⟨2018, 1, 1⟩ voriger naechster).isSome = true ∧ imRegelabstand ⟨2017, 12, 31⟩ voriger naechster = none) ∧
     (∀ (termin angemeldet : Datum), (anmeldungZurPruefungRechtzeitig ⟨2018, 1, 1⟩ termin angemeldet).isSome = true ∧ anmeldungZurPruefungRechtzeitig ⟨2017, 12, 31⟩ termin angemeldet = none) ∧
-    ((stellenwahlFrei ⟨2018, 1, 1⟩).isSome = true ∧ stellenwahlFrei ⟨2017, 12, 31⟩ = none) ∧
     (∀ (voraussetzungen : Wertung), (zulassung ⟨2018, 1, 1⟩ voraussetzungen).isSome = true ∧ zulassung ⟨2017, 12, 31⟩ voraussetzungen = none) ∧
     (∀ (einspruch : Bool) (raeumeLassenZu : Wertung), (muendlicherTeilOeffentlich ⟨2018, 1, 1⟩ einspruch raeumeLassenZu).isSome = true ∧ muendlicherTeilOeffentlich ⟨2017, 12, 31⟩ einspruch raeumeLassenZu = none) ∧
     (∀ (abweichendeRegelDerPruefungsordnung : Bool) (sachlichGerechtfertigt unmittelbarkeitGewahrt : Wertung), (vorGesamterKommission ⟨2018, 1, 1⟩ abweichendeRegelDerPruefungsordnung sachlichGerechtfertigt unmittelbarkeitGewahrt).isSome = true ∧ vorGesamterKommission ⟨2017, 12, 31⟩ abweichendeRegelDerPruefungsordnung sachlichGerechtfertigt unmittelbarkeitGewahrt = none) ∧
-    (∀ (teil : Teil), (ergebnisBekanntgabe ⟨2018, 1, 1⟩ teil).isSome = true ∧ ergebnisBekanntgabe ⟨2017, 12, 31⟩ teil = none) ∧
+    (∀ (teil : Teil) (wie : Bekanntgabe), (ergebnisBekanntgabeOrdnungsgemaess ⟨2018, 1, 1⟩ teil wie).isSome = true ∧ ergebnisBekanntgabeOrdnungsgemaess ⟨2017, 12, 31⟩ teil wie = none) ∧
     (∀ (pruefung ersuchtAm : Datum), (einsichtZuGewaehren ⟨2018, 1, 1⟩ pruefung ersuchtAm).isSome = true ∧ einsichtZuGewaehren ⟨2017, 12, 31⟩ pruefung ersuchtAm = none) ∧
     (∀ (module : List Wertung), (pruefungBestanden ⟨2018, 1, 1⟩ module).isSome = true ∧ pruefungBestanden ⟨2017, 12, 31⟩ module = none) ∧
     (∀ (bestanden exzellent : Wertung), (auszeichnung ⟨2018, 1, 1⟩ bestanden exzellent).isSome = true ∧ auszeichnung ⟨2017, 12, 31⟩ bestanden exzellent = none) ∧
@@ -573,6 +570,6 @@ theorem beginn_je_funktion :
     (∀ (a : Abgabe), (befreit ⟨2018, 1, 1⟩ a).isSome = true ∧ befreit ⟨2017, 12, 31⟩ a = none) ∧
     (∀ (gebuehrenCent aufwandCent entschaedigungCent : Nat), (gebuehrenDeckend ⟨2018, 1, 1⟩ gebuehrenCent aufwandCent entschaedigungCent).isSome = true ∧ gebuehrenDeckend ⟨2017, 12, 31⟩ gebuehrenCent aufwandCent entschaedigungCent = none) ∧
     (∀ (art : Datenart) (erforderlich : Wertung), (verarbeitungErmaechtigt ⟨2018, 5, 25⟩ art erforderlich).isSome = true ∧ verarbeitungErmaechtigt ⟨2018, 5, 24⟩ art erforderlich = none) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
 
 end AustrianLawLean.GewO.Pruefung350

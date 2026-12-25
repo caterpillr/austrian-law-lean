@@ -54,7 +54,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Das Verfahren nach § 348 Abs 1 läuft von Amts wegen, ein Antragsrecht Beteiligter gibt es nicht.** VwGH Ra 2018/04/0162 (ECLI:AT:VWGH:2018:RA2018040162.L01) und 2013/04/0118 (ECLI:AT:VWGH:2015:2013040118.X02, ältere Fassung).
 * **Gegenstand des § 348 ist die abstrakte Frage, ob die Gewerbeordnung gilt.** VwGH Ro 2016/04/0002 (ECLI:AT:VWGH:2018:RO2016040002.J04, ältere Fassung).
 * **Gegenstand des § 349 Abs 1 Z 1 ist die abstrakte Frage nach dem Umfang.** VwGH Ra 2019/04/0051 (ECLI:AT:VWGH:2022:RA2019040051.L01, ältere Fassung).
-* **Das Strafgericht darf die Umfangsfrage nicht selbst lösen, wenn § 349 Abs 3 greift.** VwGH Ra 2024/04/0418 (ECLI:AT:VWGH:2025:RA2024040418.L03).
+* **Im Verwaltungsstrafverfahren darf die Umfangsfrage nicht selbst gelöst werden, wenn § 349 Abs 3 greift.** VwGH Ra 2024/04/0418 (ECLI:AT:VWGH:2025:RA2024040418.L03).
 
 ## Spannungen
 
@@ -78,7 +78,7 @@ Keine belegte.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 346 bis 349 GewO 1994 | `beschwerderecht347`, `zuEntscheiden348`, `antragVonAmtsWegen`, `zurueckweisungMoeglich`
+-- Modultabelle: §§ 346 bis 349 GewO 1994 | `beschwerderecht347`, `zuEntscheiden348`, `ministerZustaendig`, `antragVonAmtsWegen`, `zurueckweisungMoeglich`
 
 namespace AustrianLawLean.GewO.Feststellung346
 
@@ -179,9 +179,10 @@ inductive Anlass where
 def zuEntscheiden348 (tag : Datum) (a : Anlass) (zweifel : Wertung) : Option (Aussage Wertung) :=
   seit fassung346 tag <| if a == .anderer then .nichtGeregelt else .gilt zweifel
 
-/-- Die vor dieser Entscheidung zu hörenden Stellen (Gutachten binnen sechs Wochen).
+/-- Die vor einer Entscheidung nach Abs 1 zu hörenden Stellen (Gutachten binnen sechs Wochen). Steht keine solche Entscheidung an, regelt der Absatz nichts.
     @key 10007517/p348/abs2/satz1 -/
-def zuHoeren348 (tag : Datum) : Option (List Stelle) := seit fassung346 tag [.landeskammer, .interessenvertretungen]
+def zuHoeren348 (tag : Datum) (entscheidungNachAbs1Steht : Bool) : Option (Aussage (List Stelle)) :=
+  seit fassung346 tag <| if entscheidungNachAbs1Steht then .gilt [.landeskammer, .interessenvertretungen] else .nichtGeregelt
 
 /-- @key 10007517/p348/abs2/satz2 -/
 def beschwerderecht348 (tag : Datum) (wer : Stelle) (gehoert gutachtenFristgerechtAbgegeben bescheidWiderspricht : Bool) : Option (Aussage Bool) :=
@@ -190,10 +191,11 @@ def beschwerderecht348 (tag : Datum) (wer : Stelle) (gehoert gutachtenFristgerec
     | .landeskammer | .interessenvertretungen => .gilt (beschwerdeGrund gehoert gutachtenFristgerechtAbgegeben bescheidWiderspricht)
     | _ => .nichtGeregelt
 
-/-- Muss die Behörde mit Bescheid feststellen, ob die Gewerbeberechtigung aufrecht ist? Von Amts wegen (`vonAmtsWegen`) oder auf Antrag einer Person mit rechtlichem Interesse.
+/-- Muss die Behörde auf einen Antrag hin mit Bescheid feststellen, ob die Gewerbeberechtigung aufrecht ist? Wer den Antrag stellt, braucht ein rechtliches Interesse an der Feststellung. Von Amts wegen trifft die Behörde
+    die Feststellung ohne weitere Voraussetzung; dafür ist nichts zu rechnen.
     @key 10007517/p348/abs4 -/
-def berechtigungFeststellen (tag : Datum) (vonAmtsWegen antragGestellt : Bool) (rechtlichesInteresse : Wertung) : Option Wertung :=
-  seit fassung346 tag ((Wertung.ofBool vonAmtsWegen).oder ((Wertung.ofBool antragGestellt).und rechtlichesInteresse))
+def feststellungAufAntrag (tag : Datum) (antragGestellt : Bool) (rechtlichesInteresse : Wertung) : Option (Aussage Wertung) :=
+  seit fassung346 tag <| if antragGestellt then .gilt rechtlichesInteresse else .nichtGeregelt
 
 /-- Der Inhalt der Feststellung. -/
 inductive Inhalt where
@@ -216,12 +218,16 @@ inductive Frage where
   | andere
   deriving DecidableEq, Repr
 
-/-- Entscheidet der für das Gewerbe zuständige Bundesminister?
+/-- Entscheidet der für das Gewerbe zuständige Bundesminister? Über die Einordnung als freies Gewerbe, Teilgewerbe oder reglementiertes Gewerbe nur, wenn die Tätigkeit Gegenstand einer Gewerbeanmeldung ist.
     @key 10007517/p349/abs1/satz1
     @key 10007517/p349/abs1/z1
     @key 10007517/p349/abs1/z2 -/
-def ministerZustaendig (tag : Datum) (f : Frage) : Option (Aussage Bool) :=
-  seit fassung346 tag <| if f == .andere then .nichtGeregelt else .gilt true
+def ministerZustaendig (tag : Datum) (f : Frage) (gegenstandEinerGewerbeanmeldung : Bool) : Option (Aussage Bool) :=
+  seit fassung346 tag <|
+    match f with
+    | .umfang => .gilt true
+    | .einordnungDerTaetigkeit => if gegenstandEinerGewerbeanmeldung then .gilt true else .nichtGeregelt
+    | .andere => .nichtGeregelt
 
 /-- Wer am Verfahren beteiligt ist oder einen Antrag stellt. -/
 inductive Beteiligter where
@@ -294,8 +300,8 @@ def parteiMitRechtsmittel (tag : Datum) (wer : Beteiligter) : Option (Aussage Bo
 private def heute : Datum := ⟨2026, 12, 25⟩
 
 /-- **Satz (Fassungsbeginn):** Vorher keine Antwort. -/
-theorem vor_beginn :
-    gutachtenAufforderbar ⟨2025, 12, 31⟩ true .ja false = none ∧ zuHoeren348 ⟨2025, 12, 31⟩ = none ∧
+theorem gewerbefeststellung_vor_fassung_ohne_antwort :
+    gutachtenAufforderbar ⟨2025, 12, 31⟩ true .ja false = none ∧ zuHoeren348 ⟨2025, 12, 31⟩ true = none ∧
     antragsberechtigt ⟨2025, 12, 31⟩ .anmelder = none := by decide
 
 /-- **Satz (Gutachten im Nachsichtsverfahren):** Auffordern, außer es liegt vor; Handel an die Sektion Handel. -/
@@ -326,15 +332,15 @@ theorem beschwerde_faelle :
 theorem anwendbarkeit_faelle :
     zuEntscheiden348 heute .gewerbeanmeldung .ja = some (.gilt .ja) ∧ zuEntscheiden348 heute .strafverfahrenNach366 .offen = some (.gilt .offen) ∧
     zuEntscheiden348 heute .feststellungsantragNach74 .nein = some (.gilt .nein) ∧ zuEntscheiden348 heute .anlagengenehmigungsansuchen .ja = some (.gilt .ja) ∧
-    zuEntscheiden348 heute .anderer .ja = some .nichtGeregelt ∧ zuHoeren348 heute = some [.landeskammer, .interessenvertretungen] ∧
-    berechtigungFeststellen heute true false .nein = some .ja ∧ berechtigungFeststellen heute false true .ja = some .ja ∧
-    berechtigungFeststellen heute false true .nein = some .nein ∧ berechtigungFeststellen heute false false .ja = some .nein ∧
+    zuEntscheiden348 heute .anderer .ja = some .nichtGeregelt ∧ zuHoeren348 heute true = some (.gilt [.landeskammer, .interessenvertretungen]) ∧ zuHoeren348 heute false = some .nichtGeregelt ∧
+    feststellungAufAntrag heute true .ja = some (.gilt .ja) ∧ feststellungAufAntrag heute true .nein = some (.gilt .nein) ∧
+    feststellungAufAntrag heute false .ja = some .nichtGeregelt ∧
     feststellungsinhalt heute false = some [.nichtAufrecht, .zeitpunktDerEndigung] ∧ feststellungsinhalt heute true = some [.aufrecht] := by decide
 
 /-- **Satz (§ 349, Antrag und Rechte):** Zuständigkeit, Antragsrecht, Form, Parteistellung. -/
 theorem umfang_faelle :
-    ministerZustaendig heute .umfang = some (.gilt true) ∧ ministerZustaendig heute .einordnungDerTaetigkeit = some (.gilt true) ∧
-    ministerZustaendig heute .andere = some .nichtGeregelt ∧
+    ministerZustaendig heute .umfang false = some (.gilt true) ∧ ministerZustaendig heute .einordnungDerTaetigkeit true = some (.gilt true) ∧
+    ministerZustaendig heute .einordnungDerTaetigkeit false = some .nichtGeregelt ∧ ministerZustaendig heute .andere true = some .nichtGeregelt ∧
     antragsberechtigt heute .anmelder = some (.gilt true) ∧ antragsberechtigt heute .anderer = some .nichtGeregelt ∧
     antragFormgerecht heute true false = some false ∧ parteiMitRechtsmittel heute .beruehrteKammergliederung = some (.gilt true) ∧
     parteiMitRechtsmittel heute .anderer = some .nichtGeregelt ∧
@@ -368,7 +374,7 @@ theorem stellungnahmen_liste :
 theorem form_faelle : antragFormgerecht ⟨2026, 12, 25⟩ true true = some true ∧ antragFormgerecht ⟨2026, 12, 25⟩ false true = some false := by decide
 
 /-- **Satz (Beginn jeder Fassung):** Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und am Tag davor nicht. -/
-theorem beginn_je_funktion :
+theorem gewerbefeststellung_beginn_je_funktion :
     (∀ (nachsichtsverfahren : Bool) (zweckentsprechend : Wertung) (liegtBereitsVor : Bool), (gutachtenAufforderbar ⟨2026, 1, 1⟩ nachsichtsverfahren zweckentsprechend liegtBereitsVor).isSome = true ∧ gutachtenAufforderbar ⟨2025, 12, 31⟩ nachsichtsverfahren zweckentsprechend liegtBereitsVor = none) ∧
     (∀ (gremiumDerSektionHandel : Bool), (gutachtenGliederung ⟨2026, 1, 1⟩ gremiumDerSektionHandel).isSome = true ∧ gutachtenGliederung ⟨2025, 12, 31⟩ gremiumDerSektionHandel = none) ∧
     (∀ (eingelangt erlassen : Datum), (bescheidRechtzeitig ⟨2026, 1, 1⟩ eingelangt erlassen).isSome = true ∧ bescheidRechtzeitig ⟨2025, 12, 31⟩ eingelangt erlassen = none) ∧
@@ -378,11 +384,11 @@ theorem beginn_je_funktion :
     (∀ (mehrereFachgruppenEinerSektion : Bool), (zuHoeren347 ⟨2026, 1, 1⟩ mehrereFachgruppenEinerSektion).isSome = true ∧ zuHoeren347 ⟨2025, 12, 31⟩ mehrereFachgruppenEinerSektion = none) ∧
     (∀ (wer : Stelle) (gehoert gutachtenFristgerechtAbgegeben bescheidWiderspricht : Bool), (beschwerderecht347 ⟨2026, 1, 1⟩ wer gehoert gutachtenFristgerechtAbgegeben bescheidWiderspricht).isSome = true ∧ beschwerderecht347 ⟨2025, 12, 31⟩ wer gehoert gutachtenFristgerechtAbgegeben bescheidWiderspricht = none) ∧
     (∀ (a : Anlass) (zweifel : Wertung), (zuEntscheiden348 ⟨2026, 1, 1⟩ a zweifel).isSome = true ∧ zuEntscheiden348 ⟨2025, 12, 31⟩ a zweifel = none) ∧
-    ((zuHoeren348 ⟨2026, 1, 1⟩).isSome = true ∧ zuHoeren348 ⟨2025, 12, 31⟩ = none) ∧
+    (∀ (e : Bool), (zuHoeren348 ⟨2026, 1, 1⟩ e).isSome = true ∧ zuHoeren348 ⟨2025, 12, 31⟩ e = none) ∧
     (∀ (wer : Stelle) (gehoert gutachtenFristgerechtAbgegeben bescheidWiderspricht : Bool), (beschwerderecht348 ⟨2026, 1, 1⟩ wer gehoert gutachtenFristgerechtAbgegeben bescheidWiderspricht).isSome = true ∧ beschwerderecht348 ⟨2025, 12, 31⟩ wer gehoert gutachtenFristgerechtAbgegeben bescheidWiderspricht = none) ∧
-    (∀ (vonAmtsWegen antragGestellt : Bool) (rechtlichesInteresse : Wertung), (berechtigungFeststellen ⟨2026, 1, 1⟩ vonAmtsWegen antragGestellt rechtlichesInteresse).isSome = true ∧ berechtigungFeststellen ⟨2025, 12, 31⟩ vonAmtsWegen antragGestellt rechtlichesInteresse = none) ∧
+    (∀ (antragGestellt : Bool) (rechtlichesInteresse : Wertung), (feststellungAufAntrag ⟨2026, 1, 1⟩ antragGestellt rechtlichesInteresse).isSome = true ∧ feststellungAufAntrag ⟨2025, 12, 31⟩ antragGestellt rechtlichesInteresse = none) ∧
     (∀ (aufrecht : Bool), (feststellungsinhalt ⟨2026, 1, 1⟩ aufrecht).isSome = true ∧ feststellungsinhalt ⟨2025, 12, 31⟩ aufrecht = none) ∧
-    (∀ (f : Frage), (ministerZustaendig ⟨2026, 1, 1⟩ f).isSome = true ∧ ministerZustaendig ⟨2025, 12, 31⟩ f = none) ∧
+    (∀ (f : Frage) (g : Bool), (ministerZustaendig ⟨2026, 1, 1⟩ f g).isSome = true ∧ ministerZustaendig ⟨2025, 12, 31⟩ f g = none) ∧
     (∀ (wer : Beteiligter), (antragsberechtigt ⟨2026, 1, 1⟩ wer).isSome = true ∧ antragsberechtigt ⟨2025, 12, 31⟩ wer = none) ∧
     (∀ (schriftlich begruendet : Bool), (antragFormgerecht ⟨2026, 1, 1⟩ schriftlich begruendet).isSome = true ∧ antragFormgerecht ⟨2025, 12, 31⟩ schriftlich begruendet = none) ∧
     (∀ (ernstZuNehmenderZweifel : Wertung) (letzteEntscheidung : Option Datum) (heute : Datum), (zurueckweisungMoeglich ⟨2026, 1, 1⟩ ernstZuNehmenderZweifel letzteEntscheidung heute).isSome = true ∧ zurueckweisungMoeglich ⟨2025, 12, 31⟩ ernstZuNehmenderZweifel letzteEntscheidung heute = none) ∧

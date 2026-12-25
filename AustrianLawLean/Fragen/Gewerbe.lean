@@ -1,5 +1,6 @@
 import AustrianLawLean.GewO.Gewerbe
 import AustrianLawLean.GewO.Anmeldung339
+import AustrianLawLean.GewO.Anzeigen345
 import AustrianLawLean.GewO.Kontrolle338
 import AustrianLawLean.GewO.Nachbarn356
 import AustrianLawLean.GewO.Pruefung350
@@ -59,7 +60,7 @@ open GewO.Gewerbe in
 theorem frage_gewerbeschein_nebenbei :
     gewerbsmaessig { selbstaendig := true, regelmaessig := true, ertragsabsicht := true } = true ∧
     ausuebung .freiesGewerbe {} false false = .anmeldungFehlt ∧
-    ausuebung .freiesGewerbe {} false true = .darfAusueben := by
+    ausuebung .freiesGewerbe {} false true = .anmeldungBefaehigungUndKeinAusschluss := by
   decide
 
 /-! ## Umsatzsteuer und Kleinunternehmer -/
@@ -501,27 +502,32 @@ theorem frage_inkassobuero_klage :
 
 open GewO.Anmeldung339 in
 /-- **Frage:** Sie haben Ihr Gewerbe online angemeldet. Dürfen Sie gleich anfangen?
-    **Antwort:** Ja, wenn Sie alle Voraussetzungen erfüllen und alle Unterlagen bei der Behörde sind. Bei manchen Gewerben, etwa dem Baumeister, dürfen Sie erst anfangen, wenn der Bescheid rechtskräftig ist. Fehlt ein
-    Nachweis, gilt die Anmeldung noch nicht. -/
+    **Antwort:** Meistens ja, wenn Sie alle Voraussetzungen erfüllen und alle Unterlagen bei der Behörde sind. Manche Gewerbe dürfen Sie erst später ausüben: Baumeister erst mit dem Bescheid, den niemand mehr anfechten kann
+    (‚rechtskräftig‘). Versicherungsvermittler erst mit der Eintragung im Gewerberegister. Bei manchen Berufen wartet nur eine Tätigkeit, etwa die Kreditvermittlung. -/
 theorem frage_gewerbeanmeldung_anfangen :
-    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja (some ⟨2027, 1, 15⟩) none = some (.gilt .ja) ∧
-    darfBeginnen ⟨2027, 1, 15⟩ 5 .ja (some ⟨2027, 1, 15⟩) none = some (.gilt .nein) ∧
-    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja none none = some (.gilt .nein) := by
-  decide
+    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja (some ⟨2027, 1, 15⟩) none .gewoehnlich = some (.gilt .ja) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja none none .gewoehnlich = some (.gilt .nein) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 5 .ja (some ⟨2027, 1, 15⟩) none .gewoehnlich = some (.gilt .nein) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 76 .ja (some ⟨2027, 1, 15⟩) none (.versicherungsvermittlung none) = some (.gilt .nein) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja (some ⟨2027, 1, 15⟩) none (.kreditvermittlung none) = some (.gilt .nein) := by
+  decide +kernel
 
 open GewO.Kontrolle338 in
 /-- **Frage:** Darf die Gewerbebehörde ohne Ankündigung in Ihren Betrieb kommen?
-    **Antwort:** Ja, während Ihrer Betriebszeiten und soweit es zur Kontrolle der Gewerbevorschriften nötig ist. Spätestens beim Betreten muss man Sie oder Ihre Vertretung verständigen. Außerhalb der Betriebszeiten gibt
-    dieses Recht nichts her. -/
+    **Antwort:** Ja, während Ihrer Betriebszeiten, soweit es zur Kontrolle der Gewerbevorschriften nötig ist. Spätestens beim Betreten muss man Sie oder Ihre Vertretung verständigen. Außerhalb der Betriebszeiten erlaubt
+    dieses Recht kein Betreten. Ob ein anderes Gesetz es erlaubt, ist damit nicht gesagt. -/
 theorem frage_gewerbekontrolle_ohne_ankuendigung :
     betretenBefugt ⟨2027, 1, 15⟩ .behoerdenorgan .betrieb .ja true = some (.gilt .ja) ∧
+    betretenBefugt ⟨2027, 1, 15⟩ .behoerdenorgan .betrieb .nein true = some (.gilt .nein) ∧
     verstaendigungGewahrt ⟨2027, 1, 15⟩ true .beimBetreten = some true ∧
-    betretenBefugt ⟨2027, 1, 15⟩ .behoerdenorgan .betrieb .ja false = some (.gilt .nein) := by
+    verstaendigungGewahrt ⟨2027, 1, 15⟩ true .danach = some false ∧
+    betretenBefugt ⟨2027, 1, 15⟩ .behoerdenorgan .betrieb .ja false = some .nichtGeregelt := by
   decide
 
 open GewO.Nachbarn356 in
 /-- **Frage:** Neben Ihrem Haus soll eine Werkstatt genehmigt werden. Müssen Sie zur Verhandlung kommen, um Ihre Rechte als Nachbar zu behalten?
-    **Antwort:** Nein. Schriftliche Einwendungen spätestens am Tag davor während der Amtsstunden genügen. Tun Sie gar nichts, verlieren Sie Ihre Parteistellung, wenn die Verhandlung richtig kundgemacht war. -/
+    **Antwort:** Nein. Es genügt, wenn Sie Ihre Bedenken (‚Einwendungen‘) schriftlich spätestens am Tag davor während der Amtsstunden abgeben. Tun Sie gar nichts und war die Verhandlung richtig bekannt gemacht, dürfen Sie
+    danach nicht mehr mitreden (Verlust der ‚Parteistellung‘). -/
 theorem frage_nachbar_werkstatt_verhandlung :
     parteistellung356 ⟨2027, 1, 15⟩ ⟨true, true, true, true, false⟩ .ja
       { bekannt := false, verstaendigtRechtzeitig := false, einwendung := .vorVerhandlung (AustrianLawLean.AVG.Fristen.tagNr 2027 2 10) true,
@@ -531,17 +537,20 @@ theorem frage_nachbar_werkstatt_verhandlung :
       (AustrianLawLean.AVG.Fristen.tagNr 2027 2 11) = some .nein := by
   decide +kernel
 
-open GewO.Pruefung350 in
-/-- **Frage:** Sie sind bei der Meisterprüfung durchgefallen. Dürfen Sie die Beurteilung Ihrer schriftlichen Arbeiten ansehen?
-    **Antwort:** Ja. Fragen Sie innerhalb eines Jahres nach der Prüfung bei der Meisterprüfungsstelle an. Später haben Sie darauf keinen Anspruch mehr. -/
-theorem frage_meisterpruefung_einsicht :
-    einsichtZuGewaehren ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2027, 12, 1⟩ = some .ja ∧
-    einsichtZuGewaehren ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2028, 2, 1⟩ = some .nein := by
+open GewO.Anzeigen345 in
+/-- **Frage:** Sie haben eine Änderung Ihrer genehmigten Betriebsanlage angezeigt. Dürfen Sie die geänderte Anlage gleich betreiben?
+    **Antwort:** Nein, erst nach dem Bescheid, mit dem die Behörde Ihre Anzeige zur Kenntnis nimmt. Das gilt für Änderungen, die die Nachbarn nicht stärker belasten und die Sie vorher anzeigen müssen. Die Behörde hat dafür
+    zwei Monate Zeit. Für andere Änderungen gelten andere Regeln. -/
+theorem frage_betriebsanlage_nach_anzeige_betreiben :
+    betriebDerAenderungErlaubt ⟨2027, 1, 15⟩ none = some .nein ∧
+    betriebDerAenderungErlaubt ⟨2027, 1, 15⟩ (some ⟨2027, 1, 10⟩) = some .ja ∧
+    bescheidRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    bescheidRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2027, 3, 16⟩ = some .nein := by
   decide +kernel
 
 open GewO.Pruefung350 in
 /-- **Frage:** Reicht es, sich eine Woche vor der Meisterprüfung anzumelden?
-    **Antwort:** Nein. Die Anmeldung muss spätestens sechs Wochen vor dem festgesetzten Termin bei der Meisterprüfungsstelle sein. Die Stelle dürfen Sie sich aussuchen. -/
+    **Antwort:** Nein. Die Anmeldung muss spätestens sechs Wochen vor dem festgesetzten Termin bei der Meisterprüfungsstelle sein. -/
 theorem frage_meisterpruefung_anmeldefrist :
     anmeldungZurPruefungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 6, 15⟩ ⟨2027, 6, 8⟩ = some .nein ∧
     anmeldungZurPruefungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 6, 15⟩ ⟨2027, 4, 30⟩ = some .ja := by

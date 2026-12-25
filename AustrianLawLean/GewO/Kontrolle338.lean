@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
 
@@ -42,7 +43,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **Nur für das Gewerberecht, auch gegen Schwarzarbeit ohne Berechtigung.** VwGH Ro 2017/04/0019 (ECLI:AT:VWGH:2017:RO2017040019.J01): § 338 trägt das Betreten nur, soweit es der Vollziehung der Gewerbevorschriften dient;
+* **Nur für das Gewerberecht, auch zur Kontrolle, ob ohne Gewerbeberechtigung gearbeitet wird.** VwGH Ro 2017/04/0019 (ECLI:AT:VWGH:2017:RO2017040019.J01): § 338 trägt das Betreten nur, soweit es der Vollziehung der Gewerbevorschriften dient;
   dazu gehört bei Verdacht auch die Kontrolle, ob ein Gewerbe ohne die nötige Berechtigung ausgeübt wird.
 * **Mitwirken ohne Vorankündigung.** VwGH Ra 2019/04/0124 (ECLI:AT:VWGH:2022:RA2019040124.L04) und 98/04/0101 (ECLI:AT:VWGH:1998:1998040101.X02, ältere Fassung): Die Pflichten des Abs 2 hängen nicht von einer vorherigen
   Verständigung oder Ladung ab.
@@ -55,10 +56,15 @@ Keine belegte.
 
 ## Befunde
 
-Keine.
+* **Außerhalb der Betriebszeiten gibt dieses Recht der Behörde kein Betreten.** Ob sie aus einem anderen Grund kommen darf, sagt § 338 nicht (`betreten_und_mitwirken_nur_zur_betriebszeit`).
+* **Droht unmittelbar Gefahr für Leben oder Gesundheit, handelt das Bundesamt bei Maschinen sofort und muss den Bescheid binnen zwei Wochen nachreichen** (`maschine_sofortmassnahme_bescheid_binnen_zwei_wochen`).
 
 ## Annahmen
 
+* § 338 Abs 1 Satz 1 ist eine Eingriffsbefugnis und nennt nur die Betriebszeiten; außerhalb dieser Zeit trägt er kein Betreten. Ob eine andere Bestimmung es trägt, ist nicht geregelt.
+* § 338 Abs 9 Satz 2 und 7: Die verwiesenen §§ 7 und 10 MING (Maschinen-Inverkehrbringungs- und Notifizierungsgesetz, RIS-Gesetzesnummer `20009219`, `NOR40248257` und `NOR40248258`) wurden gelesen. Gerechnet sind § 7 Abs 4 und 8; die Zusammenarbeit
+  mit dem Zollamt und die Datenverarbeitung (§ 6 Abs 2 und 3), die Befugnisse aus Art 14 der Verordnung (EU) 2019/1020 (§ 7 Abs 2 und 3) und die Meldungen über RAPEX (§ 10) sind nicht gerechnet. § 13a MING regelt die Evaluierung, daraus ist nichts zu berechnen.
+* Die Verfahrenskosten vor der Telekom-Control-Kommission sind nur mit dem gesetzlichen Grundbetrag angegeben; die jährliche Anpassung an den Verbraucherpreisindex ab 2023 ist nicht gerechnet.
 * Ein Betreten anderer Räume als Betrieb und Lagerraum (etwa einer Wohnung) regelt Abs 1 nicht; ob ein Raum zum Betrieb gehört, entscheidet der Aufrufer.
 * In Abs 1 Satz 4 ist die Aufzählung der Übertretungen als Liste gelesen (eine genügt), obwohl der Wortlaut mit „und“ verbindet.
 * Ob Abs 5 die Weitergabe eines Verdachts nach Abs 7 begrenzt, entscheidet das Modul nicht.
@@ -69,17 +75,16 @@ Keine.
 @nicht-modelliert 10007517/p338/abs6: Unberührtheitsklausel zum Arbeitsinspektionsgesetz, nichts zu berechnen.
 @nicht-modelliert 10007517/p338/abs8/satz1: Zusammenarbeit von Ministerium und FMA, Organisationsprogramm ohne Tatbestand.
 @nicht-modelliert 10007517/p338/abs8/satz3: Auftrag, Mechanismen gegen Geldwäsche vorzusehen, Organisationsprogramm ohne Tatbestand.
-@nicht-modelliert 10007517/p338/abs9/satz2: Verweist für die Durchführung auf §§ 6, 7 und 10 MING, deren Inhalt hier nicht gelesen ist.
-@nicht-modelliert 10007517/p338/abs9/satz7: Verweist auf § 7 Abs 6 und 8 und § 13a MING, deren Inhalt hier nicht gelesen ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 337, 338 GewO 1994 | `betretenBefugt`, `mitwirkungspflicht`, `entschaedigung`
+-- Modultabelle: §§ 337, 338 GewO 1994 | `betretenBefugt`, `mitwirkungspflicht`, `entschaedigung`, `bevSofortmassnahme`
 
 namespace AustrianLawLean.GewO.Kontrolle338
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GewO (Aussage)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
@@ -116,18 +121,19 @@ inductive Kammeraufgabe where
   | andere
   deriving DecidableEq, Repr
 
-/-- Gehört die Aufgabe zum übertragenen Wirkungsbereich der Organisationen der gewerblichen Wirtschaft?
-    @key 10007517/p337/abs2/satz1 -/
-def uebertragenerWirkungsbereich (tag : Datum) (a : Kammeraufgabe) : Option (Aussage Bool) :=
+/-- Was für eine genannte Kammeraufgabe gilt. -/
+inductive Uebertragung where
+  | uebertragenerWirkungsbereich | anWeisungenDesBundesministersGebunden
+  deriving DecidableEq, Repr
+
+/-- Gehört die Aufgabe zum übertragenen Wirkungsbereich der Organisationen der gewerblichen Wirtschaft, und ist die Stelle dabei an Weisungen gebunden? Satz 2 knüpft an die „jeweils genannten“ Aufgaben an.
+    @key 10007517/p337/abs2/satz1
+    @key 10007517/p337/abs2/satz2 -/
+def uebertragenerWirkungsbereich (tag : Datum) (a : Kammeraufgabe) : Option (Aussage (List Uebertragung)) :=
   seit fassung337 tag <|
     match a with
     | .andere => .nichtGeregelt
-    | _ => .gilt true
-
-/-- Ist die Stelle bei dieser Aufgabe an Weisungen des zuständigen Bundesministers gebunden? Satz 2 knüpft an die „jeweils genannten“ Aufgaben an.
-    @key 10007517/p337/abs2/satz2 -/
-def weisungsgebunden (tag : Datum) (a : Kammeraufgabe) : Option (Aussage Bool) :=
-  uebertragenerWirkungsbereich tag a
+    | _ => .gilt [.uebertragenerWirkungsbereich, .anWeisungenDesBundesministersGebunden]
 
 /-! ## § 338 Abs 1: Betreten, Ansehen, Verständigen -/
 
@@ -149,14 +155,14 @@ inductive Ort where
   deriving DecidableEq, Repr
 
 /-- Darf der Raum betreten und besichtigt, der Lagerbestand kontrolliert, in Unterlagen gesehen und Beweis gesichert werden?
-    Voraussetzung: erforderlich für die Vollziehung der Gewerbevorschriften und während der Betriebszeiten.
+    Voraussetzung: erforderlich für die Vollziehung der Gewerbevorschriften. Außerhalb der Betriebszeiten trägt der Satz kein Betreten; ob eine andere Bestimmung es trägt, ist nicht geregelt.
     @key 10007517/p338/abs1/satz1 -/
 def betretenBefugt (tag : Datum) (wer : Amtstraeger) (ort : Ort) (erforderlich : Wertung) (waehrendBetriebszeiten : Bool) : Option (Aussage Wertung) :=
   seit fassung338 tag <|
     match wer, ort with
     | .anderer, _ => .gilt .nein
     | _, .anderer => .nichtGeregelt
-    | _, _ => .gilt (erforderlich.und (Wertung.ofBool waehrendBetriebszeiten))
+    | _, _ => if waehrendBetriebszeiten then .gilt erforderlich else .nichtGeregelt
 
 /-- Zeitpunkt der Verständigung im Verhältnis zum Betreten. -/
 inductive Verstaendigungszeit where
@@ -199,13 +205,14 @@ inductive Pflicht where
   deriving DecidableEq, Repr
 
 /-- Besteht die Pflicht gegenüber dieser Person? `erforderlich`: die Vollziehung der Gewerbevorschriften braucht es; `notwendig`: diese Auskunft, Unterlage oder dieser Einblick ist nötig (nur für die drei letzten
-    Pflichten). Auskunft, Unterlagen und Lagereinblick schuldet man nur den Behörden.
+    Pflichten). Auskunft, Unterlagen und Lagereinblick schuldet man nur den Behörden. Das Betreten ermöglichen muss man in den Betriebszeiten, wie das Recht dazu (Abs 1) reicht; außerhalb ist es nicht geregelt.
     @key 10007517/p338/abs2 -/
-def mitwirkungspflicht (tag : Datum) (p : Pflicht) (gegenueber : Amtstraeger) (erforderlich notwendig : Wertung) : Option (Aussage Wertung) :=
+def mitwirkungspflicht (tag : Datum) (p : Pflicht) (gegenueber : Amtstraeger) (erforderlich notwendig : Wertung) (waehrendBetriebszeiten : Bool) : Option (Aussage Wertung) :=
   seit fassung338 tag <|
     match p, gegenueber with
     | _, .anderer => .nichtGeregelt
-    | .betretenErmoeglichen, _ | .anordnungenBefolgen, _ => .gilt erforderlich
+    | .betretenErmoeglichen, _ => if waehrendBetriebszeiten then .gilt erforderlich else .nichtGeregelt
+    | .anordnungenBefolgen, _ => .gilt erforderlich
     | _, .behoerdenorgan => .gilt (erforderlich.und notwendig)
     | _, .sachverstaendiger => .nichtGeregelt
 
@@ -332,6 +339,44 @@ def tkkBeauftragbar (tag : Datum) (nichtBefolgtVon : Adressat) (akteurUnbekanntU
     let massgeblich : Adressat := if akteurUnbekanntUndNichtFeststellbar then .diensteanbieter else .wirtschaftsakteur
     (Wertung.ofBool (nichtBefolgtVon == massgeblich)).und befolgtInAngemessenerFrist.nicht
 
+/-! ## § 338 Abs 9 Satz 2 und 7: sinngemäß nach dem MING -/
+
+/-- Muss das Bundesamt die Maßnahmen ohne vorausgegangenes Verfahren an Ort und Stelle treffen (§ 7 Abs 4 MING)? Wenn es zur Abwendung einer drohenden unmittelbaren Gefahr für Leben oder Gesundheit geboten ist, nach vorheriger
+    Verständigung des Wirtschaftsakteurs, der das Produkt in Gewahrsam hat. Sonst regelt der Absatz nichts.
+    @key 10007517/p338/abs9/satz2 -/
+def bevSofortmassnahme (tag : Datum) (unmittelbareGefahrAbzuwenden : Wertung) (wirtschaftsakteurVorherVerstaendigt : Bool) : Option (Aussage Wertung) :=
+  seit fassung338 tag <|
+    match unmittelbareGefahrAbzuwenden with
+    | .nein => .nichtGeregelt
+    | w => .gilt (w.und (Wertung.ofBool wirtschaftsakteurVorherVerstaendigt))
+
+/-- Gilt die Sofortmaßnahme als aufgehoben? Wenn nicht binnen zwei Wochen ein Bescheid erlassen wird (§ 7 Abs 4 MING). Fällt das Ende auf einen arbeitsfreien Tag, ist die Verschiebung offen (`Grundlagen.Fristende`).
+    @key 10007517/p338/abs9/satz2 -/
+def sofortmassnahmeGiltAlsAufgehoben (tag massnahmeAm : Datum) (bescheidAm : Option Datum) (heute : Datum) : Option Wertung :=
+  seit fassung338 tag (rechtzeitigMitOderOhneVerschiebung (massnahmeAm.plusTage 14) (bescheidAm.getD heute)).nicht
+
+/-- Muss dem Wirtschaftsakteur mit Bescheid der Ersatz der Überprüfungskosten vorgeschrieben werden (§ 7 Abs 8 MING)? Wenn sich bei der Überprüfung die Nichtkonformität herausstellt.
+    @key 10007517/p338/abs9/satz7 -/
+def ueberpruefungskostenVorzuschreiben (tag : Datum) (nichtkonformitaetHerausgestellt : Wertung) : Option (Aussage Wertung) :=
+  seit fassung338 tag <|
+    match nichtkonformitaetHerausgestellt with
+    | .nein => .nichtGeregelt
+    | w => .gilt w
+
+/-- Wer die Verfahrenskosten vor der Telekom-Control-Kommission trägt. -/
+inductive Kostentraeger where
+  /-- Mit dem Grundbetrag in Cent, ab 2023 an den Verbraucherpreisindex angepasst. -/
+  | wirtschaftsakteur (grundbetragCent : Nat)
+  | bundeshaushalt
+  deriving DecidableEq, Repr
+
+/-- Die Kosten des Verfahrens vor der Kommission, wenn sie im Auftrag tätig wird (§ 7 Abs 8 MING): 2 000 Euro vom Wirtschaftsakteur; ist er oder sein Aufenthalt unbekannt und das Geld daher nicht einbringlich, zahlt der Bund.
+    @key 10007517/p338/abs9/satz7 -/
+def tkkVerfahrenskosten (tag : Datum) (kommissionImAuftragTaetig akteurUnbekannt : Bool) : Option (Aussage Kostentraeger) :=
+  seit fassung338 tag <|
+    if !kommissionImAuftragTaetig then .nichtGeregelt
+    else .gilt (if akteurUnbekannt then .bundeshaushalt else .wirtschaftsakteur 200000)
+
 /-! ## Beispiele und Sätze -/
 
 private def heute : Datum := ⟨2026, 12, 25⟩
@@ -339,7 +384,7 @@ private def heute : Datum := ⟨2026, 12, 25⟩
 /-- **Satz (Fassungsbeginn):** Vor dem Beginn der gelesenen Fassung gibt das Modul keine Antwort. -/
 theorem vor_fassungsbeginn :
     eigenerWirkungsbereichGemeinde ⟨2019, 1, 27⟩ .p53 = none ∧ uebertragenerWirkungsbereich ⟨2019, 1, 27⟩ .p350 = none ∧
-    weisungsgebunden ⟨2019, 1, 27⟩ .p351 = none ∧ betretenBefugt ⟨2023, 4, 27⟩ .behoerdenorgan .betrieb .ja true = none ∧
+    betretenBefugt ⟨2023, 4, 27⟩ .behoerdenorgan .betrieb .ja true = none ∧
     entschaedigung ⟨2023, 4, 27⟩ true 4000 .nichts = none := by decide
 
 /-- **Satz (§ 337):** Genannte Gemeindeaufgaben sind eigene, das Strafverfahren ist ausgenommen, Ungenanntes bleibt ungeregelt; Kammeraufgaben der Liste sind übertragen und weisungsgebunden. -/
@@ -347,12 +392,14 @@ theorem wirkungsbereiche :
     eigenerWirkungsbereichGemeinde heute .p286 = some (.gilt true) ∧
     eigenerWirkungsbereichGemeinde heute .verwaltungsstrafverfahren = some (.gilt false) ∧
     eigenerWirkungsbereichGemeinde heute .andere = some .nichtGeregelt ∧
-    weisungsgebunden heute .p351 = some (.gilt true) ∧ uebertragenerWirkungsbereich heute .andere = some .nichtGeregelt := by decide
+    uebertragenerWirkungsbereich heute .p351 = some (.gilt [.uebertragenerWirkungsbereich, .anWeisungenDesBundesministersGebunden]) ∧
+    uebertragenerWirkungsbereich heute .andere = some .nichtGeregelt := by decide
 
 /-- **Satz (Betreten):** Behördenorgan im Betrieb zur Betriebszeit, außerhalb der Zeit, ein Fernsehteam, eine Wohnung, eine offene Erforderlichkeit. -/
 theorem betreten_faelle :
     betretenBefugt heute .behoerdenorgan .betrieb .ja true = some (.gilt .ja) ∧
-    betretenBefugt heute .sachverstaendiger .lagerraum .ja false = some (.gilt .nein) ∧
+    betretenBefugt heute .sachverstaendiger .lagerraum .ja true = some (.gilt .ja) ∧
+    betretenBefugt heute .behoerdenorgan .betrieb .ja false = some .nichtGeregelt ∧
     betretenBefugt heute .anderer .betrieb .ja true = some (.gilt .nein) ∧
     betretenBefugt heute .behoerdenorgan .anderer .ja true = some .nichtGeregelt ∧
     betretenBefugt heute .behoerdenorgan .betrieb .offen true = some (.gilt .offen) := by decide
@@ -366,11 +413,31 @@ theorem verstaendigung_urkunde_ausweis :
     ausweispflicht heute .p366Abs1Z1 false = some .nichtGeregelt := by decide
 
 /-- **Satz (Mitwirkung):** Betreten ermöglicht man auch dem Sachverständigen, Auskunft schuldet man nur der Behörde. -/
-theorem mitwirkung_faelle :
-    mitwirkungspflicht heute .betretenErmoeglichen .sachverstaendiger .ja .offen = some (.gilt .ja) ∧
-    mitwirkungspflicht heute .auskunftGeben .behoerdenorgan .ja .nein = some (.gilt .nein) ∧
-    mitwirkungspflicht heute .unterlagenVorlegen .sachverstaendiger .ja .ja = some .nichtGeregelt ∧
-    mitwirkungspflicht heute .anordnungenBefolgen .anderer .ja .ja = some .nichtGeregelt := by decide
+theorem betriebsinhaber_mitwirkung_faelle :
+    mitwirkungspflicht heute .betretenErmoeglichen .sachverstaendiger .ja .offen true = some (.gilt .ja) ∧
+    mitwirkungspflicht heute .auskunftGeben .behoerdenorgan .ja .nein true = some (.gilt .nein) ∧
+    mitwirkungspflicht heute .unterlagenVorlegen .sachverstaendiger .ja .ja true = some .nichtGeregelt ∧
+    mitwirkungspflicht heute .anordnungenBefolgen .anderer .ja .ja true = some .nichtGeregelt := by decide
+
+/-- **Satz (Betriebszeiten):** Außerhalb der Betriebszeiten sagt weder das Recht zu betreten noch die Pflicht, das Betreten zu ermöglichen, etwas. -/
+theorem betreten_und_mitwirken_nur_zur_betriebszeit :
+    betretenBefugt heute .behoerdenorgan .betrieb .ja false = some .nichtGeregelt ∧
+    mitwirkungspflicht heute .betretenErmoeglichen .behoerdenorgan .ja .ja false = some .nichtGeregelt ∧
+    mitwirkungspflicht heute .auskunftGeben .behoerdenorgan .ja .ja false = some (.gilt .ja) := by decide
+
+set_option maxRecDepth 20000 in
+/-- **Satz (Maschinen, MING):** Sofortmaßnahme nur bei drohender Gefahr und nach Verständigung; ohne Bescheid binnen zwei Wochen aufgehoben; Kosten bei Nichtkonformität, bei der Telekom-Control-Kommission 2 000 Euro oder der Bund. -/
+theorem maschine_sofortmassnahme_bescheid_binnen_zwei_wochen :
+    bevSofortmassnahme heute .ja true = some (.gilt .ja) ∧ bevSofortmassnahme heute .ja false = some (.gilt .nein) ∧
+    bevSofortmassnahme heute .offen true = some (.gilt .offen) ∧ bevSofortmassnahme heute .nein true = some .nichtGeregelt ∧
+    sofortmassnahmeGiltAlsAufgehoben heute ⟨2026, 3, 2⟩ (some ⟨2026, 3, 16⟩) heute = some .nein ∧
+    sofortmassnahmeGiltAlsAufgehoben heute ⟨2026, 3, 2⟩ (some ⟨2026, 3, 17⟩) heute = some .ja ∧
+    sofortmassnahmeGiltAlsAufgehoben heute ⟨2026, 3, 2⟩ none ⟨2026, 3, 10⟩ = some .nein ∧
+    sofortmassnahmeGiltAlsAufgehoben heute ⟨2026, 3, 2⟩ none ⟨2026, 3, 20⟩ = some .ja ∧
+    ueberpruefungskostenVorzuschreiben heute .ja = some (.gilt .ja) ∧ ueberpruefungskostenVorzuschreiben heute .offen = some (.gilt .offen) ∧
+    ueberpruefungskostenVorzuschreiben heute .nein = some .nichtGeregelt ∧
+    tkkVerfahrenskosten heute true false = some (.gilt (.wirtschaftsakteur 200000)) ∧ tkkVerfahrenskosten heute true true = some (.gilt .bundeshaushalt) ∧
+    tkkVerfahrenskosten heute false false = some .nichtGeregelt := by decide
 
 /-- **Satz (Proben und Entschädigung):** 36 € genau geben nichts, ein Cent mehr den Einstandspreis; Strafe oder ein Verzicht auf das Verlangen lassen ihn entfallen. -/
 theorem proben_und_entschaedigung :
@@ -398,7 +465,7 @@ theorem marktueberwachung :
     tkkBeauftragbar heute .diensteanbieter true .nein = some .ja ∧ tkkBeauftragbar heute .wirtschaftsakteur false .ja = some .nein := by decide
 
 /-- **Satz (kumulativ):** Probe und Verständigung verlangen beide Voraussetzungen. -/
-theorem kumulativ_faelle :
+theorem kontrolle_braucht_beide_voraussetzungen :
     (∀ w, w ≠ Amtstraeger.anderer → probeZulaessig ⟨2026, 12, 25⟩ w .ja .nein = some (.gilt .nein)) ∧
     verstaendigungAndererBehoerdenErlaubt ⟨2026, 12, 25⟩ .behoerdenorgan .steuerrecht true .nein = some (.gilt .nein) := by
   refine ⟨?_, by decide⟩
@@ -406,14 +473,14 @@ theorem kumulativ_faelle :
   cases w <;> first | rfl | exact absurd rfl hw
 
 /-- **Satz (Beginn jeder Fassung):** Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und am Tag davor nicht. -/
-theorem beginn_je_funktion :
+theorem betriebskontrolle_beginn_je_funktion :
     (∀ (a : Gemeindeaufgabe), (eigenerWirkungsbereichGemeinde ⟨2019, 1, 28⟩ a).isSome = true ∧ eigenerWirkungsbereichGemeinde ⟨2019, 1, 27⟩ a = none) ∧
     (∀ (a : Kammeraufgabe), (uebertragenerWirkungsbereich ⟨2019, 1, 28⟩ a).isSome = true ∧ uebertragenerWirkungsbereich ⟨2019, 1, 27⟩ a = none) ∧
     (∀ (wer : Amtstraeger) (ort : Ort) (erforderlich : Wertung) (waehrendBetriebszeiten : Bool), (betretenBefugt ⟨2023, 4, 28⟩ wer ort erforderlich waehrendBetriebszeiten).isSome = true ∧ betretenBefugt ⟨2023, 4, 27⟩ wer ort erforderlich waehrendBetriebszeiten = none) ∧
     (∀ (anInhaberOderStellvertreter : Bool) (zeit : Verstaendigungszeit), (verstaendigungGewahrt ⟨2023, 4, 28⟩ anInhaberOderStellvertreter zeit).isSome = true ∧ verstaendigungGewahrt ⟨2023, 4, 27⟩ anInhaberOderStellvertreter zeit = none) ∧
     (∀ (mitwirkungNach336 verlangt massgebendeBehoerdlicheUrkunde : Bool), (urkundeVorzuweisen ⟨2023, 4, 28⟩ mitwirkungNach336 verlangt massgebendeBehoerdlicheUrkunde).isSome = true ∧ urkundeVorzuweisen ⟨2023, 4, 27⟩ mitwirkungNach336 verlangt massgebendeBehoerdlicheUrkunde = none) ∧
     (∀ (v : Verdacht) (gegenueberSicherheitsorgan : Bool), (ausweispflicht ⟨2023, 4, 28⟩ v gegenueberSicherheitsorgan).isSome = true ∧ ausweispflicht ⟨2023, 4, 27⟩ v gegenueberSicherheitsorgan = none) ∧
-    (∀ (p : Pflicht) (gegenueber : Amtstraeger) (erforderlich notwendig : Wertung), (mitwirkungspflicht ⟨2023, 4, 28⟩ p gegenueber erforderlich notwendig).isSome = true ∧ mitwirkungspflicht ⟨2023, 4, 27⟩ p gegenueber erforderlich notwendig = none) ∧
+    (∀ (p : Pflicht) (gegenueber : Amtstraeger) (erforderlich notwendig : Wertung) (z : Bool), (mitwirkungspflicht ⟨2023, 4, 28⟩ p gegenueber erforderlich notwendig z).isSome = true ∧ mitwirkungspflicht ⟨2023, 4, 27⟩ p gegenueber erforderlich notwendig z = none) ∧
     (∀ (wer : Amtstraeger) (erforderlich nurImUnbedingtenAusmass : Wertung), (probeZulaessig ⟨2023, 4, 28⟩ wer erforderlich nurImUnbedingtenAusmass).isSome = true ∧ probeZulaessig ⟨2023, 4, 27⟩ wer erforderlich nurImUnbedingtenAusmass = none) ∧
     (∀ (gegenprobeVerlangt : Bool), (auszufolgen ⟨2023, 4, 28⟩ gegenprobeVerlangt).isSome = true ∧ auszufolgen ⟨2023, 4, 27⟩ gegenprobeVerlangt = none) ∧
     (∀ (verlangt : Bool) (einstandspreisCent : Nat) (ausgang : Probenausgang), (entschaedigung ⟨2023, 4, 28⟩ verlangt einstandspreisCent ausgang).isSome = true ∧ entschaedigung ⟨2023, 4, 27⟩ verlangt einstandspreisCent ausgang = none) ∧
@@ -424,7 +491,11 @@ theorem beginn_je_funktion :
     (∀ (v : Marktverordnung), (bevZustaendig ⟨2023, 4, 28⟩ v).isSome = true ∧ bevZustaendig ⟨2023, 4, 27⟩ v = none) ∧
     (∀ (imRahmenDerTaetigkeit : Bool) (begruendeterVerdacht : Wertung) (aufforderungRechtzeitigErfuellt : Bool), (bevVerstaendigung ⟨2023, 4, 28⟩ imRahmenDerTaetigkeit begruendeterVerdacht aufforderungRechtzeitigErfuellt).isSome = true ∧ bevVerstaendigung ⟨2023, 4, 27⟩ imRahmenDerTaetigkeit begruendeterVerdacht aufforderungRechtzeitigErfuellt = none) ∧
     (∀ (verstaendigtDurchBev : Bool), (bvbBeratungStattStrafe ⟨2023, 4, 28⟩ verstaendigtDurchBev).isSome = true ∧ bvbBeratungStattStrafe ⟨2023, 4, 27⟩ verstaendigtDurchBev = none) ∧
-    (∀ (nichtBefolgtVon : Adressat) (akteurUnbekanntUndNichtFeststellbar : Bool) (befolgtInAngemessenerFrist : Wertung), (tkkBeauftragbar ⟨2023, 4, 28⟩ nichtBefolgtVon akteurUnbekanntUndNichtFeststellbar befolgtInAngemessenerFrist).isSome = true ∧ tkkBeauftragbar ⟨2023, 4, 27⟩ nichtBefolgtVon akteurUnbekanntUndNichtFeststellbar befolgtInAngemessenerFrist = none) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
+    (∀ (nichtBefolgtVon : Adressat) (akteurUnbekanntUndNichtFeststellbar : Bool) (befolgtInAngemessenerFrist : Wertung), (tkkBeauftragbar ⟨2023, 4, 28⟩ nichtBefolgtVon akteurUnbekanntUndNichtFeststellbar befolgtInAngemessenerFrist).isSome = true ∧ tkkBeauftragbar ⟨2023, 4, 27⟩ nichtBefolgtVon akteurUnbekanntUndNichtFeststellbar befolgtInAngemessenerFrist = none) ∧
+    (∀ (g : Wertung) (v : Bool), (bevSofortmassnahme ⟨2023, 4, 28⟩ g v).isSome = true ∧ bevSofortmassnahme ⟨2023, 4, 27⟩ g v = none) ∧
+    (∀ (m : Datum) (b : Option Datum) (h : Datum), (sofortmassnahmeGiltAlsAufgehoben ⟨2023, 4, 28⟩ m b h).isSome = true ∧ sofortmassnahmeGiltAlsAufgehoben ⟨2023, 4, 27⟩ m b h = none) ∧
+    (∀ (n : Wertung), (ueberpruefungskostenVorzuschreiben ⟨2023, 4, 28⟩ n).isSome = true ∧ ueberpruefungskostenVorzuschreiben ⟨2023, 4, 27⟩ n = none) ∧
+    (∀ (k u : Bool), (tkkVerfahrenskosten ⟨2023, 4, 28⟩ k u).isSome = true ∧ tkkVerfahrenskosten ⟨2023, 4, 27⟩ k u = none) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
 
 end AustrianLawLean.GewO.Kontrolle338

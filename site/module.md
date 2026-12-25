@@ -1707,7 +1707,7 @@
 | [`GenG/Genossenschaft.lean`](AustrianLawLean/GenG/Genossenschaft.lean) | §§ 1 bis 4, 24, 27, 33, 76 GenG, § 1 GenRevG, OGH RS0134481 | `nie_mehr_als_hoechstbetrag`, `ausschluss_nur_einlage`, `zweidrittel_strenger_als_einfach`, `ab_vierzig_arbeitnehmern_jaehrliche_revision` |
 | [`GewO/Adressverlag151.lean`](AustrianLawLean/GewO/Adressverlag151.lean) | § 151 GewO, OGH 6 Ob 19/23x | `telefonnummer_nicht`, `auskunft_drei_monate`, `liste_sperrt`, `loeschen_frist`, `besondere_daten_untersagung_offen` |
 | [`GewO/Anlagenantrag353.lean`](AustrianLawLean/GewO/Anlagenantrag353.lean) | §§ 353 bis 355 GewO 1994 | `fehlendeUnterlagen`, `fehlendeIppcAngaben`, `antragRechtzeitig353b`, `verfahrensanordnungAnfechtbar` |
-| [`GewO/Anmeldung339.lean`](AustrianLawLean/GewO/Anmeldung339.lean) | §§ 339 bis 341 GewO 1994 | `tagDerAnmeldung`, `erledigung`, `darfBeginnen` |
+| [`GewO/Anmeldung339.lean`](AustrianLawLean/GewO/Anmeldung339.lean) | §§ 339 bis 341 GewO 1994 | `anmeldestelle`, `tagDerAnmeldung`, `erledigung`, `darfBeginnen` |
 | [`GewO/Anzeigen345.lean`](AustrianLawLean/GewO/Anzeigen345.lean) | § 345 GewO 1994 | `anzeigeStelle`, `erledigungAnzeige`, `betriebDerAenderungErlaubt` |
 | [`GewO/Arbeitskraefte135.lean`](AustrianLawLean/GewO/Arbeitskraefte135.lean) | § 135 GewO | `sommerverleih`, `hoechstdauer_135`, `weitere_ausnahmen`, `staatsangehoerigkeit_135`, `zuverlaessigkeit_und_entzug`, `kammern` |
 | [`GewO/Ausnahmen3.lean`](AustrianLawLean/GewO/Ausnahmen3.lean) | §§ 3, 4, 34 GewO, VwGH Ra 2017/04/0056, 2006/04/0131 | `garage_grenze`, `arbeitgeber_vor`, `erfinder_ausnahmen` |
@@ -1724,7 +1724,7 @@
 | [`GewO/Entziehung87.lean`](AustrianLawLean/GewO/Entziehung87.lean) | §§ 87, 88, 89, 91 GewO 1994 | `verurteilung_allein_reicht_nicht`, `finanzgrund_entzieht_nur_mit_bescheid`, `absehen_bei_insolvenz`, `nichtausuebung_und_umlage`, `nach_widerruf_keine_frist`, `erklaerung_sperrt_fuenf_jahre`, `zahlung_nur_mit_beschwerde` |
 | [`GewO/Erloeschen80.lean`](AustrianLawLean/GewO/Erloeschen80.lean) | §§ 80, 83 GewO | `neue_siebenjahresfrist`, `verlaengerte_frist_haelt`, `antrag_hemmt`, `alte_frist_abgelaufen`, `auflassung_erst_rechtskraft` |
 | [`GewO/Feilbieten53.lean`](AustrianLawLean/GewO/Feilbieten53.lean) | §§ 53, 53a GewO | `ohne_grundlage`, `landwirt_mehr_waren`, `bewilligung_faelle`, `grundlage_je_anbieter` |
-| [`GewO/Feststellung346.lean`](AustrianLawLean/GewO/Feststellung346.lean) | §§ 346 bis 349 GewO 1994 | `beschwerderecht347`, `zuEntscheiden348`, `antragVonAmtsWegen`, `zurueckweisungMoeglich` |
+| [`GewO/Feststellung346.lean`](AustrianLawLean/GewO/Feststellung346.lean) | §§ 346 bis 349 GewO 1994 | `beschwerderecht347`, `zuEntscheiden348`, `ministerZustaendig`, `antragVonAmtsWegen`, `zurueckweisungMoeglich` |
 | [`GewO/Fortbetrieb41.lean`](AustrianLawLean/GewO/Fortbetrieb41.lean) | § 41 GewO, VwGH Ra 2020/04/0075 | `nur_die_genannten`, `nicht_zweimal_an_den_ehegatten`, `nachsicht_nur_ungefaehrlich` |
 | [`GewO/FortbetriebDauer42.lean`](AustrianLawLean/GewO/FortbetriebDauer42.lean) | §§ 42 bis 45, 65 GewO | `fruehester_entscheidet`, `kein_ueberlapp`, `verzicht_wochenende`, `verzicht_der_masse_nur_verwalter`, `kind_bis_24`, `zwangspaechter_nicht_genannt` |
 | [`GewO/Gastgarten76a.lean`](AustrianLawLean/GewO/Gastgarten76a.lean) | § 76a GewO, VwGH Ra 2014/04/0005 | `strassengarten_bis_23`, `plaetze_grenze`, `ohne_voraussetzungen_keine_erlaubnis` |
@@ -1742,7 +1742,7 @@
 | [`GewO/Holzbau149.lean`](AustrianLawLean/GewO/Holzbau149.lean) | §§ 149, 150 Abs 2a GewO, VwGH Ro 2017/04/0016 | `leitung_holzkonstruktion`, `nur_befaehigungsnachweis_zaehlt`, `aufraeumen_nur_bei_holzbau` |
 | [`GewO/Immobilien117.lean`](AustrianLawLean/GewO/Immobilien117.lean) | § 117 GewO | `bautraeger_umsatzgrenze`, `makler_und_verwalter_versicherung`, `entziehung_binnen_zwei_monaten`, `vertretung_und_vertraege` |
 | [`GewO/IppcAnlage77a.lean`](AustrianLawLean/GewO/IppcAnlage77a.lean) | §§ 71c, 77a, 77b, 81a, 81b, 81c, 81d, 82a, 83a GewO | `wesentlich_oder_anzeige`, `vier_jahre_anpassung`, `neun_monate` |
-| [`GewO/Kontrolle338.lean`](AustrianLawLean/GewO/Kontrolle338.lean) | §§ 337, 338 GewO 1994 | `betretenBefugt`, `mitwirkungspflicht`, `entschaedigung` |
+| [`GewO/Kontrolle338.lean`](AustrianLawLean/GewO/Kontrolle338.lean) | §§ 337, 338 GewO 1994 | `betretenBefugt`, `mitwirkungspflicht`, `entschaedigung`, `bevSofortmassnahme` |
 | [`GewO/Kreditvermittlung136e.lean`](AustrianLawLean/GewO/Kreditvermittlung136e.lean) | §§ 136e, 136f und 136g GewO | `kreditvermittlung_begriff`, `anmeldung_kreditvermittler`, `gebunden_oder_ungebunden`, `ausland_kredit`, `bedingungen_auslaender`, `grenztage_kredit` |
 | [`GewO/KundenUndLaerm72.lean`](AustrianLawLean/GewO/KundenUndLaerm72.lean) | §§ 72, 73, 73a GewO | `achtzig_db_grenze`, `altverwender_haben_bis_zum_verordnungstermin` |
 | [`GewO/LaermUndBaustelle84q.lean`](AustrianLawLean/GewO/LaermUndBaustelle84q.lean) | §§ 84p–84r GewO 1994 | `einwohnerschwelle_uebersteigt`, `vier_wochen_und_altanlagen`, `pegel_erreicht_genuegt`, `selbst_taetig_nichts_weniger` |

@@ -71,7 +71,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **Die Betriebsbeschreibung muss so genau sein, dass sie dem Schutz der Nachbarn dient.** VwGH Ra 2021/04/0132 (ECLI:AT:VWGH:2024:RA2021040132.L03); bei Gastbetrieben gehört die Zahl der Verabreichungsplätze dazu (ECLI:AT:VWGH:2024:RA2021040132.L04).
+* **Die Betriebsbeschreibung muss alle Angaben enthalten, die für die Immissionen auf die Nachbarn zählen, und die Grenzen des Betriebs klar erkennen lassen.** VwGH Ra 2021/04/0132 (ECLI:AT:VWGH:2024:RA2021040132.L03); bei Gastbetrieben gehört die Zahl der Verabreichungsplätze dazu (ECLI:AT:VWGH:2024:RA2021040132.L04).
 * **Der Antrag bestimmt den Gegenstand des Verfahrens.** VwGH Ra 2016/04/0126 (ECLI:AT:VWGH:2017:RA2016040126.L01).
 * Die Folge fehlender Unterlagen stützt das Modul auf § 13 Abs 3 AVG (Modul `AVG.Anbringen`).
 
@@ -81,7 +81,7 @@ Keine belegte.
 
 ## Befunde
 
-Keine.
+* **Die Vorschreibung eines Kostenvorschusses können Sie nur ausnahmsweise sofort bekämpfen:** wegen der Höhe und über 4 000 Euro, sonst erst gemeinsam mit dem Bescheid (`sachverstaendige_faelle`).
 
 ## Annahmen
 
@@ -93,7 +93,7 @@ Keine.
 
 ## Nicht modelliert
 
-Keine.
+@nicht-modelliert 10007517/p354/t1/satz2: Gegen die vorläufige Genehmigung gibt es kein abgesondertes Rechtsmittel; das gilt ohne Voraussetzung, nichts zu berechnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -297,7 +297,7 @@ def beginnEntscheidungsfrist (tag : Datum) (antragGestellt : Bool) (zurueckweisu
 def kostenTraegtAntragsteller (tag : Datum) (aufAntragBeigezogen : Bool) : Option (Aussage Bool) :=
   seit fassung353b tag <| if aufAntragBeigezogen then .gilt true else .nichtGeregelt
 
-/-- Ist die Verfahrensanordnung anfechtbar? Nur wegen der Höhe und nur, wenn die Vorschüsse zusammen mehr als 4 000 Euro ausmachen.
+/-- Ist die Verfahrensanordnung gesondert anfechtbar? Nur wegen der Höhe und nur, wenn die Vorschüsse zusammen mehr als 4 000 Euro ausmachen; sonst erst gemeinsam mit dem Bescheid (§ 63 Abs 2 AVG).
     @key 10007517/p353b/abs5 -/
 def verfahrensanordnungAnfechtbar (tag : Datum) (nurWegenDerHoehe : Bool) (vorschuesseCent : Nat) : Option Bool :=
   seit fassung353b tag (nurWegenDerHoehe && decide (400000 < vorschuesseCent))
@@ -309,10 +309,6 @@ def verfahrensanordnungAnfechtbar (tag : Datum) (nurWegenDerHoehe : Bool) (vorsc
     @key 10007517/p354/t1/satz1 -/
 def vorabGenehmigungMoeglich (tag : Datum) (langesVerfahrenZuErwarten zulaessigMitAuflagenAnzunehmen vorarbeitenErforderlich ergebnisWesentlich : Wertung) (muendlicheVerhandlung : Bool) : Option Wertung :=
   seit fassung354 tag (((langesVerfahrenZuErwarten.und zulaessigMitAuflagenAnzunehmen).oder (vorarbeitenErforderlich.oder ergebnisWesentlich)).und (Wertung.ofBool muendlicheVerhandlung))
-
-/-- Gibt es gegen diese Genehmigung ein abgesondertes Rechtsmittel?
-    @key 10007517/p354/t1/satz2 -/
-def abgesondertesRechtsmittel (tag : Datum) : Option Bool := seit fassung354 tag false
 
 /-! ## § 355: Wen man anhört -/
 
@@ -336,9 +332,9 @@ def sicherheitsbehoerdeZuHoeren (tag : Datum) (genehmigungsverfahren : Bool) (a 
 private def heute : Datum := ⟨2026, 12, 25⟩
 
 /-- **Satz (Fassungsbeginn):** Vorher keine Antwort. -/
-theorem vor_beginn :
+theorem anlagenantrag_fassungsgrenzen :
     fehlendeUnterlagen ⟨2024, 7, 22⟩ [] false false = none ∧ verfahrensanordnungAnfechtbar ⟨2017, 7, 17⟩ true 500000 = none ∧
-    abgesondertesRechtsmittel ⟨2002, 7, 31⟩ = none ∧ gemeindeZuHoeren ⟨2006, 1, 23⟩ true = none := by decide
+    vorabGenehmigungMoeglich ⟨2002, 7, 31⟩ .ja .ja .ja .ja true = none ∧ gemeindeZuHoeren ⟨2006, 1, 23⟩ true = none := by decide
 
 /-- **Satz (Unterlagen):** Nichts vorhanden fehlt alles aus Z 1; elektronisch genügt eine Ausfertigung. -/
 theorem unterlagen_faelle :
@@ -391,7 +387,7 @@ theorem sachverstaendige_faelle :
 theorem vorab_und_anhoerung :
     vorabGenehmigungMoeglich heute .ja .ja .nein .nein true = some .ja ∧ vorabGenehmigungMoeglich heute .ja .nein .nein .nein true = some .nein ∧
     vorabGenehmigungMoeglich heute .nein .nein .ja .nein true = some .ja ∧ vorabGenehmigungMoeglich heute .nein .nein .nein .ja true = some .ja ∧
-    vorabGenehmigungMoeglich heute .ja .ja .ja .ja false = some .nein ∧ abgesondertesRechtsmittel heute = some false ∧
+    vorabGenehmigungMoeglich heute .ja .ja .ja .ja false = some .nein ∧
     gemeindeZuHoeren heute true = some (.gilt true) ∧ gemeindeZuHoeren heute false = some .nichtGeregelt ∧
     sicherheitsbehoerdeZuHoeren heute true .lagerung = some (.gilt true) ∧ sicherheitsbehoerdeZuHoeren heute true .erzeugung = some (.gilt true) ∧
     sicherheitsbehoerdeZuHoeren heute true .verarbeitung = some (.gilt true) ∧
@@ -409,7 +405,7 @@ theorem erlag_letzter_tag : erlagsstand ⟨2026, 3, 30⟩ ⟨2026, 3, 30⟩ none
 theorem verzeichnis_kumulativ : verzeichnisGenuegt ⟨2026, 12, 25⟩ .ja .nein .ja = some .nein := by decide
 
 /-- **Satz (Beginn jeder Fassung):** Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und am Tag davor nicht. -/
-theorem beginn_je_funktion :
+theorem anlagenantrag_beginn_je_funktion :
     (∀ (vorhanden : List Unterlage) (z2Erforderlich z3Erforderlich : Bool), (fehlendeUnterlagen ⟨2024, 7, 23⟩ vorhanden z2Erforderlich z3Erforderlich).isSome = true ∧ fehlendeUnterlagen ⟨2024, 7, 22⟩ vorhanden z2Erforderlich z3Erforderlich = none) ∧
     (∀ (rahmenangaben beispielhafteGeraete hoechstwerte : Wertung), (verzeichnisGenuegt ⟨2024, 7, 23⟩ rahmenangaben beispielhafteGeraete hoechstwerte).isSome = true ∧ verzeichnisGenuegt ⟨2024, 7, 22⟩ rahmenangaben beispielhafteGeraete hoechstwerte = none) ∧
     (∀ (u : Unterlage) (elektronisch : Bool), (ausfertigungen ⟨2024, 7, 23⟩ u elektronisch).isSome = true ∧ ausfertigungen ⟨2024, 7, 22⟩ u elektronisch = none) ∧
@@ -424,9 +420,8 @@ theorem beginn_je_funktion :
     (∀ (aufAntragBeigezogen : Bool), (kostenTraegtAntragsteller ⟨2017, 7, 18⟩ aufAntragBeigezogen).isSome = true ∧ kostenTraegtAntragsteller ⟨2017, 7, 17⟩ aufAntragBeigezogen = none) ∧
     (∀ (nurWegenDerHoehe : Bool) (vorschuesseCent : Nat), (verfahrensanordnungAnfechtbar ⟨2017, 7, 18⟩ nurWegenDerHoehe vorschuesseCent).isSome = true ∧ verfahrensanordnungAnfechtbar ⟨2017, 7, 17⟩ nurWegenDerHoehe vorschuesseCent = none) ∧
     (∀ (langesVerfahrenZuErwarten zulaessigMitAuflagenAnzunehmen vorarbeitenErforderlich ergebnisWesentlich : Wertung) (muendlicheVerhandlung : Bool), (vorabGenehmigungMoeglich ⟨2002, 8, 1⟩ langesVerfahrenZuErwarten zulaessigMitAuflagenAnzunehmen vorarbeitenErforderlich ergebnisWesentlich muendlicheVerhandlung).isSome = true ∧ vorabGenehmigungMoeglich ⟨2002, 7, 31⟩ langesVerfahrenZuErwarten zulaessigMitAuflagenAnzunehmen vorarbeitenErforderlich ergebnisWesentlich muendlicheVerhandlung = none) ∧
-    ((abgesondertesRechtsmittel ⟨2002, 8, 1⟩).isSome = true ∧ abgesondertesRechtsmittel ⟨2002, 7, 31⟩ = none) ∧
     (∀ (genehmigungsverfahrenBetriebsanlage : Bool), (gemeindeZuHoeren ⟨2006, 1, 24⟩ genehmigungsverfahrenBetriebsanlage).isSome = true ∧ gemeindeZuHoeren ⟨2006, 1, 23⟩ genehmigungsverfahrenBetriebsanlage = none) ∧
     (∀ (genehmigungsverfahren : Bool) (a : Sprengmittelanlage), (sicherheitsbehoerdeZuHoeren ⟨2006, 1, 24⟩ genehmigungsverfahren a).isSome = true ∧ sicherheitsbehoerdeZuHoeren ⟨2006, 1, 23⟩ genehmigungsverfahren a = none) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
 
 end AustrianLawLean.GewO.Anlagenantrag353

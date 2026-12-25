@@ -78,7 +78,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Die Maßnahmen des Wasserrechts sind abschließend aufgezählt.** VwGH Ra 2022/04/0117 (ECLI:AT:VWGH:2025:RA2022040117.L06, ältere Fassung).
 * **Die Änderungsgenehmigung kann als wasserrechtliche Bewilligung gelten, auch wenn der Spruch das WRG nicht nennt.** VwGH Ra 2022/04/0117 (ECLI:AT:VWGH:2025:RA2022040117.L07, ältere Fassung).
-* **Die Rechte der Umweltorganisationen nach § 356b Abs 7 bestehen nur in IPPC-Verfahren.** VwGH Ra 2024/04/0426 (ECLI:AT:VWGH:2025:RA2024040426.L01, ältere Fassung).
+* **Parteistellung und Beschwerderecht anerkannter Umweltorganisationen nach § 356b Abs 7 Z 1 bestehen nur in IPPC-Verfahren.** VwGH Ra 2024/04/0426 (ECLI:AT:VWGH:2025:RA2024040426.L01, ältere Fassung).
 * **Landesrechtliche Bewilligungen erfasst die Konzentration nicht.** VwGH Ra 2024/04/0426 (ECLI:AT:VWGH:2025:RA2024040426.L06).
 
 Die Rechtsprechung des Gerichtshofs der EU zur Beteiligung von Umweltorganisationen wurde nicht gelesen.
@@ -89,11 +89,14 @@ Keine belegte.
 
 ## Befunde
 
+* **Für Abfallanlagen und UVP-Vorhaben gilt das eine Verfahren nicht.** Dann sagt das Modul zu den Folgen nichts (`konzentration_greift_bei_awg_und_uvp_nicht`).
+* **Kommt ein Antrag aus dem Ausland, macht die Behörde ihn bekannt und schickt die Stellungnahmen an diesen Staat.** (`auslandsantrag_bekannt_geben_und_stellungnahmen_uebermitteln`)
 * § 356b Abs 3 beschränkt die Kontrollbefugnisse beim Wasserrecht auf die Maßnahmen der Z 1 bis 6. Die Z 7 (Brücken und Stege im Hochwasserabflussbereich) kam mit 18. Juli 2017 in Abs 1 dazu; Abs 3 blieb
   unverändert. Für Z 7 weist das Modul die Kontrolle daher nicht der Gewerbebehörde zu.
 
 ## Annahmen
 
+* § 382 Abs 94: Auf Verfahren, die beim Inkrafttreten des BGBl. I Nr. 96/2017 noch nicht abgeschlossen waren, ist § 356b Abs 1 in dieser Fassung nicht anzuwenden. Das Modul rechnet nur Verfahren, die danach begonnen haben.
 * Die Einsichtsfrist von mindestens sechs Wochen ist bei genau 41 Tagen Abstand offen (je nach Zählung des ersten Tages), ab 42 Tagen erfüllt.
 * Am Ende der Aufzählung in § 356b Abs 1 Schlussteil Satz 1 („jedenfalls“) bleiben nicht genannte Bestimmungen offen.
 * Zustellung durch Internet-Bereitstellung beginnt die Beschwerdefrist nach § 7 Abs 4 VwGVG.
@@ -181,24 +184,37 @@ def benachrichtigungRechtzeitig (tag benachrichtigtAm bekanntgegebenAm : Datum) 
 inductive Leistung where
   | antragsunterlagenUndWeitereZuleiten | stellungnahmefristEinraeumen | konsultationenFuehren
   | ergebnisseUndEntscheidungUebermitteln
+  | verfahrensinformationenErteilen | fristFuerTeilnahmewunschEinraeumen
+  | nachAbs1Bekanntgeben | stellungnahmenAnStaatUebermitteln
+  deriving DecidableEq, Repr
+
+/-- Was mit der Benachrichtigung zu verbinden ist: verfügbare Informationen über mögliche Auswirkungen und den Ablauf, und eine Frist, um die Teilnahme zu wünschen.
+    @key 10007517/p356a/abs3 -/
+def mitBenachrichtigungZuErbringen (tag : Datum) (staatZuBenachrichtigen : Bool) : Option (Aussage (List Leistung)) :=
+  seit fassung356a tag <|
+    if staatZuBenachrichtigen then .gilt [.verfahrensinformationenErteilen, .fristFuerTeilnahmewunschEinraeumen] else .nichtGeregelt
+
+/-- Die Leistungen an den teilnehmenden Staat und ob Konsultationen zu führen sind (`offen`, solange ihre Erforderlichkeit offen ist). -/
+structure AnTeilnehmer where
+  leistungen : List Leistung
+  konsultationen : Wertung
   deriving DecidableEq, Repr
 
 /-- Unterlagen und Stellungnahmefrist auf Wunsch, Konsultationen erforderlichenfalls, am Ende die Ergebnisse, Gründe, Beteiligungsangaben und die Entscheidung.
     @key 10007517/p356a/abs4/satz1
     @key 10007517/p356a/abs4/satz2
     @key 10007517/p356a/abs5 -/
-def leistungenAnTeilnehmendenStaat (tag : Datum) (wuenschtTeilnahme : Bool) (konsultationenErforderlich : Wertung) : Option (Aussage (List Leistung)) :=
+def leistungenAnTeilnehmendenStaat (tag : Datum) (wuenschtTeilnahme : Bool) (konsultationenErforderlich : Wertung) : Option (Aussage AnTeilnehmer) :=
   seit fassung356a tag <|
     if wuenschtTeilnahme then
-      .gilt ([Leistung.antragsunterlagenUndWeitereZuleiten, .stellungnahmefristEinraeumen] ++
-        (if konsultationenErforderlich == .ja then [Leistung.konsultationenFuehren] else []) ++ [.ergebnisseUndEntscheidungUebermitteln])
+      .gilt ⟨[.antragsunterlagenUndWeitereZuleiten, .stellungnahmefristEinraeumen, .ergebnisseUndEntscheidungUebermitteln], konsultationenErforderlich⟩
     else .nichtGeregelt
 
-/-- Antrag aus dem Ausland: die Behörde geht nach Abs 1 vor und leitet eingelangte Stellungnahmen an den Staat weiter.
+/-- Antrag aus dem Ausland: die Behörde geht nach Abs 1 vor (Bekanntgabe) und übermittelt eingelangte Stellungnahmen an den Staat.
     @key 10007517/p356a/abs6/satz1
     @key 10007517/p356a/abs6/satz2 -/
 def beiAuslaendischemVerfahren (tag : Datum) (antragAusAuslandUebermittelt : Bool) : Option (Aussage (List Leistung)) :=
-  seit fassung356a tag <| if antragAusAuslandUebermittelt then .gilt [.ergebnisseUndEntscheidungUebermitteln] else .nichtGeregelt
+  seit fassung356a tag <| if antragAusAuslandUebermittelt then .gilt [.nachAbs1Bekanntgeben, .stellungnahmenAnStaatUebermitteln] else .nichtGeregelt
 
 /-- Gelten die Abs 3 bis 6 für diesen Staat? Vertragsstaaten des EWR immer, andere nur bei Gegenseitigkeit.
     @key 10007517/p356a/abs7 -/
@@ -217,14 +233,15 @@ inductive Zweck where
 def konzentrationAnwendbar (tag : Datum) (awgParagraf37 uvpPflichtig : Bool) : Option Bool :=
   seit fassung356b tag (!awgParagraf37 && !uvpPflichtig)
 
+/-- Die Abs 1 bis 3 gelten nicht für AWG- und UVP-Anlagen (Abs 4): Dann regelt § 356b die Frage nicht. -/
+private def nachAbs4 {α : Type} (tag : Datum) (awgParagraf37 uvpPflichtig : Bool) (a : Aussage α) : Option (Aussage α) :=
+  (konzentrationAnwendbar tag awgParagraf37 uvpPflichtig).map fun gilt => if gilt then a else .nichtGeregelt
+
 /-- Entfällt die gesonderte Bewilligung nach anderem Bundesrecht? Wenn die Anlage nach der Gewerbeordnung genehmigungspflichtig ist und die andere Bewilligung dem Schutz vor Auswirkungen, des Erscheinungsbildes oder der
-    Rodung dient.
+    Rodung dient. Für AWG- und UVP-Anlagen nicht geregelt.
     @key 10007517/p356b/abs1/satz1 -/
 def gesonderteGenehmigungEntfaellt (tag : Datum) (gewoGenehmigungspflichtig bundesrechtlich : Bool) (z : Zweck) (awgParagraf37 uvpPflichtig : Bool) : Option (Aussage Bool) :=
-  match konzentrationAnwendbar tag awgParagraf37 uvpPflichtig with
-  | none => none
-  | some false => some (.gilt false)
-  | some true => some (if gewoGenehmigungspflichtig && bundesrechtlich && z != .anderer then .gilt true else .nichtGeregelt)
+  nachAbs4 tag awgParagraf37 uvpPflichtig (if gewoGenehmigungspflichtig && bundesrechtlich && z != .anderer then .gilt true else .nichtGeregelt)
 
 /-- Die Folgen der Konzentration. -/
 inductive Folge where
@@ -234,8 +251,8 @@ inductive Folge where
 /-- @key 10007517/p356b/abs1/satz1
     @key 10007517/p356b/abs1/satz2
     @key 10007517/p356b/abs1/satz3 -/
-def konzentrationsfolgen (tag : Datum) (entfaellt : Bool) : Option (Aussage (List Folge)) :=
-  seit fassung356b tag <|
+def konzentrationsfolgen (tag : Datum) (entfaellt awgParagraf37 uvpPflichtig : Bool) : Option (Aussage (List Folge)) :=
+  nachAbs4 tag awgParagraf37 uvpPflichtig <|
     if entfaellt then .gilt [.materielleRegelnAnwenden, .sachverstaendigeBeiziehen, .giltAlsBewilligungNachDemAnderenRecht] else .nichtGeregelt
 
 /-- Die Maßnahmen, auf die sich das WRG 1959 bezieht, und andere. -/
@@ -260,8 +277,8 @@ inductive Massnahme where
     @key 10007517/p356b/abs1/z5
     @key 10007517/p356b/abs1/z6
     @key 10007517/p356b/abs1/z7 -/
-def wrgMitanzuwenden (tag : Datum) (m : Massnahme) : Option (Aussage Bool) :=
-  seit fassung356b tag <|
+def wrgMitanzuwenden (tag : Datum) (m : Massnahme) (awgParagraf37 uvpPflichtig : Bool) : Option (Aussage Bool) :=
+  nachAbs4 tag awgParagraf37 uvpPflichtig <|
     match m with
     | .andereMassnahme => .gilt false
     | .abwasserInGewaesser klaer => .gilt (!klaer)
@@ -275,8 +292,8 @@ inductive WrgBestimmung where
 
 /-- „Jedenfalls“ mitanzuwenden; anderes bleibt offen.
     @key 10007517/p356b/abs1/s1/satz1 -/
-def wrgBestimmungMitanzuwenden (tag : Datum) (b : WrgBestimmung) : Option (Aussage Bool) :=
-  seit fassung356b tag <| if b == .andere then .nichtGeregelt else .gilt true
+def wrgBestimmungMitanzuwenden (tag : Datum) (b : WrgBestimmung) (awgParagraf37 uvpPflichtig : Bool) : Option (Aussage Bool) :=
+  nachAbs4 tag awgParagraf37 uvpPflichtig <| if b == .andere then .nichtGeregelt else .gilt true
 
 /-- Die Rechte des wasserwirtschaftlichen Planungsorgans. -/
 inductive Recht where
@@ -285,16 +302,16 @@ inductive Recht where
 
 /-- In allen Verfahren, die wasserwirtschaftliche Interessen berühren.
     @key 10007517/p356b/abs1/s1/satz2 -/
-def planungsorganRechte (tag : Datum) (wasserwirtschaftlicheInteressenBeruehrt : Wertung) : Option (Aussage (List Recht)) :=
-  seit fassung356b tag <|
+def planungsorganRechte (tag : Datum) (wasserwirtschaftlicheInteressenBeruehrt : Wertung) (awgParagraf37 uvpPflichtig : Bool) : Option (Aussage (List Recht)) :=
+  nachAbs4 tag awgParagraf37 uvpPflichtig <|
     match wasserwirtschaftlicheInteressenBeruehrt with
     | .ja => .gilt [.parteistellung, .beschwerde, .revision, .fristsetzungsantrag]
     | _ => .nichtGeregelt
 
 /-- Muss die Gewerbebehörde mit anderen Behörden koordinieren? Wenn eine nicht mitangewendete Vorschrift eine Genehmigung, Bewilligung oder Anzeige zum Schutz vor Auswirkungen oder des Erscheinungsbildes verlangt.
     @key 10007517/p356b/abs2 -/
-def zuKoordinieren (tag : Datum) (nichtMitangewendetesRechtVerlangtEtwas : Bool) (z : Zweck) : Option (Aussage Bool) :=
-  seit fassung356b tag <|
+def zuKoordinieren (tag : Datum) (nichtMitangewendetesRechtVerlangtEtwas : Bool) (z : Zweck) (awgParagraf37 uvpPflichtig : Bool) : Option (Aussage Bool) :=
+  nachAbs4 tag awgParagraf37 uvpPflichtig <|
     if nichtMitangewendetesRechtVerlangtEtwas && (z == .schutzVorAuswirkungen || z == .schutzDesErscheinungsbildes) then .gilt true else .nichtGeregelt
 
 /-- Woher eine Befugnis oder Aufgabe stammt. -/
@@ -313,8 +330,8 @@ inductive Quelle where
     @key 10007517/p356b/abs3/satz2
     @key 10007517/p356b/abs3/satz3
     @key 10007517/p356b/abs6 -/
-def wahrnehmungDurchGewerbebehoerde (tag : Datum) (q : Quelle) : Option (Aussage Bool) :=
-  seit fassung356b tag <|
+def wahrnehmungDurchGewerbebehoerde (tag : Datum) (q : Quelle) (awgParagraf37 uvpPflichtig : Bool) : Option (Aussage Bool) :=
+  nachAbs4 tag awgParagraf37 uvpPflichtig <|
     match q with
     | .bundesrechtNachAbs1 => .gilt true
     | .wasserrecht .brueckenUndStegeImHochwasserabfluss => .gilt false
@@ -432,14 +449,14 @@ def akteneinsichtZuGewaehren (tag bereitgestelltAm heute : Datum) (rechtsmittelB
 private def heute : Datum := ⟨2026, 12, 25⟩
 
 /-- **Satz (Fassungsbeginn):** Vorher keine Antwort. -/
-theorem vor_beginn :
+theorem umweltverfahren_vor_fassung_ohne_antwort :
     fehlendeBekanntgabewege ⟨2017, 7, 17⟩ true true = none ∧ konzentrationAnwendbar ⟨2017, 7, 17⟩ false false = none ∧
     generalgenehmigungZuErteilen ⟨1997, 6, 30⟩ true true true false = none ∧ zugestelltAm ⟨2025, 12, 23⟩ true heute = none ∧
     gesonderteGenehmigungEntfaellt ⟨2017, 7, 17⟩ true true .rodung false false = none := by decide
 
 set_option maxRecDepth 20000 in
 /-- **Satz (§ 356a, Bekanntgabe):** Zeitung und Internet, vier Informationen, mindestens sechs Wochen. -/
-theorem bekanntgabe_faelle :
+theorem ippc_bekanntgabe_wege_inhalt_und_sechs_wochen :
     fehlendeBekanntgabewege heute true false = some [.internet] ∧ fehlendeBekanntgabewege heute false true = some [.zeitung] ∧
     angabeInBekanntgabeZulaessig heute true = some (.gilt false) ∧ angabeInBekanntgabeZulaessig heute false = some .nichtGeregelt ∧
     fehlendeInformationen heute false [.entscheidungDurchBescheid] = some [.behoerdeUndEinsichtUndStellungnahme, .weitereInformationenSpaeter] ∧
@@ -452,10 +469,11 @@ theorem staat_faelle :
     staatBenachrichtigen heute true .nein true = some (.gilt .ja) ∧ staatBenachrichtigen heute true .nein false = some (.gilt .nein) ∧
     staatBenachrichtigen heute false .ja true = some .nichtGeregelt ∧
     benachrichtigungRechtzeitig heute ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some true ∧ benachrichtigungRechtzeitig heute ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ = some false ∧
-    leistungenAnTeilnehmendenStaat heute true .ja = some (.gilt [.antragsunterlagenUndWeitereZuleiten, .stellungnahmefristEinraeumen, .konsultationenFuehren, .ergebnisseUndEntscheidungUebermitteln]) ∧
-    leistungenAnTeilnehmendenStaat heute true .nein = some (.gilt [.antragsunterlagenUndWeitereZuleiten, .stellungnahmefristEinraeumen, .ergebnisseUndEntscheidungUebermitteln]) ∧
+    mitBenachrichtigungZuErbringen heute true = some (.gilt [.verfahrensinformationenErteilen, .fristFuerTeilnahmewunschEinraeumen]) ∧
+    mitBenachrichtigungZuErbringen heute false = some .nichtGeregelt ∧
+    leistungenAnTeilnehmendenStaat heute true .ja = some (.gilt ⟨[.antragsunterlagenUndWeitereZuleiten, .stellungnahmefristEinraeumen, .ergebnisseUndEntscheidungUebermitteln], .ja⟩) ∧
+    leistungenAnTeilnehmendenStaat heute true .offen = some (.gilt ⟨[.antragsunterlagenUndWeitereZuleiten, .stellungnahmefristEinraeumen, .ergebnisseUndEntscheidungUebermitteln], .offen⟩) ∧
     leistungenAnTeilnehmendenStaat heute false .ja = some .nichtGeregelt ∧
-    beiAuslaendischemVerfahren heute true = some (.gilt [.ergebnisseUndEntscheidungUebermitteln]) ∧
     absaetzeDreiBisSechsAnwendbar heute true .nein = some .ja ∧ absaetzeDreiBisSechsAnwendbar heute false .nein = some .nein ∧
     absaetzeDreiBisSechsAnwendbar heute false .ja = some .ja := by decide
 
@@ -466,30 +484,44 @@ theorem konzentration_faelle :
     gesonderteGenehmigungEntfaellt heute true true .schutzDesErscheinungsbildes false false = some (.gilt true) ∧
     gesonderteGenehmigungEntfaellt heute true true .anderer false false = some .nichtGeregelt ∧
     gesonderteGenehmigungEntfaellt heute true false .rodung false false = some .nichtGeregelt ∧
-    gesonderteGenehmigungEntfaellt heute true true .rodung true false = some (.gilt false) ∧
-    gesonderteGenehmigungEntfaellt heute true true .rodung false true = some (.gilt false) ∧
-    konzentrationsfolgen heute true = some (.gilt [.materielleRegelnAnwenden, .sachverstaendigeBeiziehen, .giltAlsBewilligungNachDemAnderenRecht]) ∧
+    gesonderteGenehmigungEntfaellt heute true true .rodung true false = some .nichtGeregelt ∧
+    gesonderteGenehmigungEntfaellt heute true true .rodung false true = some .nichtGeregelt ∧
+    konzentrationsfolgen heute true false false = some (.gilt [.materielleRegelnAnwenden, .sachverstaendigeBeiziehen, .giltAlsBewilligungNachDemAnderenRecht]) ∧
     geltenImForstverfahren heute true = some (.gilt true) ∧ geltenImForstverfahren heute false = some .nichtGeregelt := by decide
 
 /-- **Satz (Wasserrecht):** Sieben Maßnahmen, Kläranlagen ausgenommen; Kontrolle nur für die Z 1 bis 6. -/
 theorem wasser_faelle :
-    wrgMitanzuwenden heute .brueckenUndStegeImHochwasserabfluss = some (.gilt true) ∧
-    wrgMitanzuwenden heute (.abwasserInGewaesser true) = some (.gilt false) ∧ wrgMitanzuwenden heute (.abwasserInGewaesser false) = some (.gilt true) ∧
-    wrgMitanzuwenden heute .wasserentnahmeKuehlungLoeschen = some (.gilt true) ∧ wrgMitanzuwenden heute .andereMassnahme = some (.gilt false) ∧
-    wrgBestimmungMitanzuwenden heute .ueberwachung = some (.gilt true) ∧ wrgBestimmungMitanzuwenden heute .andere = some .nichtGeregelt ∧
-    wahrnehmungDurchGewerbebehoerde heute (.wasserrecht .erdUndWasserwaermepumpe) = some (.gilt true) ∧
-    wahrnehmungDurchGewerbebehoerde heute (.wasserrecht .brueckenUndStegeImHochwasserabfluss) = some (.gilt false) ∧
-    wahrnehmungDurchGewerbebehoerde heute (.wasserrecht (.abwasserInGewaesser false)) = some (.gilt true) ∧
-    wahrnehmungDurchGewerbebehoerde heute .bundesrechtNachAbs1 = some (.gilt true) ∧
-    wahrnehmungDurchGewerbebehoerde heute .arbeitsinspektion = some (.gilt false) ∧
-    wahrnehmungDurchGewerbebehoerde heute .altlastenParagraf17 = some (.gilt false) ∧
-    wahrnehmungDurchGewerbebehoerde heute .gewaesseraufsicht = some (.gilt false) := by decide
+    wrgMitanzuwenden heute .brueckenUndStegeImHochwasserabfluss false false = some (.gilt true) ∧
+    wrgMitanzuwenden heute (.abwasserInGewaesser true) false false = some (.gilt false) ∧ wrgMitanzuwenden heute (.abwasserInGewaesser false) false false = some (.gilt true) ∧
+    wrgMitanzuwenden heute .wasserentnahmeKuehlungLoeschen false false = some (.gilt true) ∧ wrgMitanzuwenden heute .andereMassnahme false false = some (.gilt false) ∧
+    wrgBestimmungMitanzuwenden heute .ueberwachung false false = some (.gilt true) ∧ wrgBestimmungMitanzuwenden heute .andere false false = some .nichtGeregelt ∧
+    wahrnehmungDurchGewerbebehoerde heute (.wasserrecht .erdUndWasserwaermepumpe) false false = some (.gilt true) ∧
+    wahrnehmungDurchGewerbebehoerde heute (.wasserrecht .brueckenUndStegeImHochwasserabfluss) false false = some (.gilt false) ∧
+    wahrnehmungDurchGewerbebehoerde heute (.wasserrecht (.abwasserInGewaesser false)) false false = some (.gilt true) ∧
+    wahrnehmungDurchGewerbebehoerde heute .bundesrechtNachAbs1 false false = some (.gilt true) ∧
+    wahrnehmungDurchGewerbebehoerde heute .arbeitsinspektion false false = some (.gilt false) ∧
+    wahrnehmungDurchGewerbebehoerde heute .altlastenParagraf17 false false = some (.gilt false) ∧
+    wahrnehmungDurchGewerbebehoerde heute .gewaesseraufsicht false false = some (.gilt false) := by decide
 
 /-- **Satz (Planungsorgan und Koordination):** Je ein Fall. -/
 theorem planung_faelle :
-    planungsorganRechte heute .ja = some (.gilt [.parteistellung, .beschwerde, .revision, .fristsetzungsantrag]) ∧
-    planungsorganRechte heute .nein = some .nichtGeregelt ∧ zuKoordinieren heute true .schutzVorAuswirkungen = some (.gilt true) ∧
-    zuKoordinieren heute true .rodung = some .nichtGeregelt ∧ zuKoordinieren heute false .schutzDesErscheinungsbildes = some .nichtGeregelt := by decide
+    planungsorganRechte heute .ja false false = some (.gilt [.parteistellung, .beschwerde, .revision, .fristsetzungsantrag]) ∧
+    planungsorganRechte heute .nein false false = some .nichtGeregelt ∧ zuKoordinieren heute true .schutzVorAuswirkungen false false = some (.gilt true) ∧
+    zuKoordinieren heute true .rodung false false = some .nichtGeregelt ∧ zuKoordinieren heute false .schutzDesErscheinungsbildes false false = some .nichtGeregelt := by decide
+
+/-- **Satz (Abs 4):** Bei AWG- und bei UVP-Anlagen antwortet keine Funktion zu Abs 1 bis 3 mit einer Regel. -/
+theorem konzentration_greift_bei_awg_und_uvp_nicht :
+    konzentrationsfolgen heute true true false = some .nichtGeregelt ∧ konzentrationsfolgen heute true false true = some .nichtGeregelt ∧
+    wrgMitanzuwenden heute .wasserentnahmeKuehlungLoeschen true false = some .nichtGeregelt ∧ wrgMitanzuwenden heute .andereMassnahme false true = some .nichtGeregelt ∧
+    wrgBestimmungMitanzuwenden heute .ueberwachung true false = some .nichtGeregelt ∧ wrgBestimmungMitanzuwenden heute .ueberwachung false true = some .nichtGeregelt ∧
+    planungsorganRechte heute .ja true false = some .nichtGeregelt ∧ planungsorganRechte heute .ja false true = some .nichtGeregelt ∧
+    zuKoordinieren heute true .schutzVorAuswirkungen true false = some .nichtGeregelt ∧ zuKoordinieren heute true .schutzVorAuswirkungen false true = some .nichtGeregelt ∧
+    wahrnehmungDurchGewerbebehoerde heute .bundesrechtNachAbs1 true false = some .nichtGeregelt ∧ wahrnehmungDurchGewerbebehoerde heute .bundesrechtNachAbs1 false true = some .nichtGeregelt := by decide
+
+/-- **Satz (§ 356a Abs 6):** Antrag aus dem Ausland: Bekanntgabe nach Abs 1 und Übermittlung der Stellungnahmen. -/
+theorem auslandsantrag_bekannt_geben_und_stellungnahmen_uebermitteln :
+    beiAuslaendischemVerfahren heute true = some (.gilt [.nachAbs1Bekanntgeben, .stellungnahmenAnStaatUebermitteln]) ∧
+    beiAuslaendischemVerfahren heute false = some .nichtGeregelt := by decide
 
 set_option maxRecDepth 20000 in
 /-- **Satz (Umweltorganisationen):** Ohne Einwendungen seit 24. Dezember 2025 nur die Beschwerde, davor nichts; ausländische nur mit allen drei Voraussetzungen. -/
@@ -513,7 +545,7 @@ theorem sonder_faelle :
 
 set_option maxRecDepth 20000 in
 /-- **Satz (§ 356f):** Kategorien, Zustellfiktion und Beschwerdefrist: Bereitstellung am 2. März 2026, Fristende am 30. März. -/
-theorem rechtsmittel_faelle :
+theorem abfallanlage_rechtsmittel_zustellung_und_frist :
     rechtsmittel356f heute true true .z3a false true = some (.gilt true) ∧ rechtsmittel356f heute true true .andere false true = some .nichtGeregelt ∧
     rechtsmittel356f heute true true .z1 true true = some .nichtGeregelt ∧ rechtsmittel356f heute false true .z1 false true = some .nichtGeregelt ∧
     bereitstellungGenuegt heute ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some .ja ∧ bereitstellungGenuegt heute ⟨2026, 3, 2⟩ ⟨2026, 4, 11⟩ = some .nein ∧
@@ -524,15 +556,15 @@ theorem rechtsmittel_faelle :
 
 set_option maxRecDepth 20000 in
 /-- **Satz (Randfälle):** 42 Tage genügen, 41 sind offen, 40 nicht; andere Maßnahmen nimmt die Gewerbebehörde nicht wahr; ab dem 24. Dezember 2025 bleibt die Beschwerde. -/
-theorem rand_faelle :
+theorem einsicht_und_beschwerde_randtage :
     bereitstellungGenuegt ⟨2026, 12, 25⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 12⟩ = some .ja ∧
     bereitstellungGenuegt ⟨2026, 12, 25⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 11⟩ = some .offen ∧
     bereitstellungGenuegt ⟨2026, 12, 25⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 10⟩ = some .nein ∧
-    wahrnehmungDurchGewerbebehoerde ⟨2026, 12, 25⟩ (.wasserrecht .andereMassnahme) = some (.gilt false) ∧
+    wahrnehmungDurchGewerbebehoerde ⟨2026, 12, 25⟩ (.wasserrecht .andereMassnahme) false false = some (.gilt false) ∧
     umweltorganisationRechte ⟨2025, 12, 24⟩ true .anerkannt false = some (.gilt [.beschwerde]) := by decide
 
 /-- **Satz (Beginn jeder Fassung):** Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und am Tag davor nicht. -/
-theorem beginn_je_funktion :
+theorem anlagenverfahren356_beginn_je_funktion :
     (∀ (inZeitung imInternet : Bool), (fehlendeBekanntgabewege ⟨2017, 7, 18⟩ inZeitung imInternet).isSome = true ∧ fehlendeBekanntgabewege ⟨2017, 7, 17⟩ inZeitung imInternet = none) ∧
     (∀ (geheimnis : Bool), (angabeInBekanntgabeZulaessig ⟨2017, 7, 18⟩ geheimnis).isSome = true ∧ angabeInBekanntgabeZulaessig ⟨2017, 7, 17⟩ geheimnis = none) ∧
     (∀ (konsultationenNoetig : Bool) (vorhanden : List Information), (fehlendeInformationen ⟨2017, 7, 18⟩ konsultationenNoetig vorhanden).isSome = true ∧ fehlendeInformationen ⟨2017, 7, 17⟩ konsultationenNoetig vorhanden = none) ∧
@@ -541,14 +573,15 @@ theorem beginn_je_funktion :
     (∀ (benachrichtigtAm bekanntgegebenAm : Datum), (benachrichtigungRechtzeitig ⟨2017, 7, 18⟩ benachrichtigtAm bekanntgegebenAm).isSome = true ∧ benachrichtigungRechtzeitig ⟨2017, 7, 17⟩ benachrichtigtAm bekanntgegebenAm = none) ∧
     (∀ (wuenschtTeilnahme : Bool) (konsultationenErforderlich : Wertung), (leistungenAnTeilnehmendenStaat ⟨2017, 7, 18⟩ wuenschtTeilnahme konsultationenErforderlich).isSome = true ∧ leistungenAnTeilnehmendenStaat ⟨2017, 7, 17⟩ wuenschtTeilnahme konsultationenErforderlich = none) ∧
     (∀ (antragAusAuslandUebermittelt : Bool), (beiAuslaendischemVerfahren ⟨2017, 7, 18⟩ antragAusAuslandUebermittelt).isSome = true ∧ beiAuslaendischemVerfahren ⟨2017, 7, 17⟩ antragAusAuslandUebermittelt = none) ∧
+    (∀ (b : Bool), (mitBenachrichtigungZuErbringen ⟨2017, 7, 18⟩ b).isSome = true ∧ mitBenachrichtigungZuErbringen ⟨2017, 7, 17⟩ b = none) ∧
     (∀ (ewrVertragspartei : Bool) (gegenseitigkeit : Wertung), (absaetzeDreiBisSechsAnwendbar ⟨2017, 7, 18⟩ ewrVertragspartei gegenseitigkeit).isSome = true ∧ absaetzeDreiBisSechsAnwendbar ⟨2017, 7, 17⟩ ewrVertragspartei gegenseitigkeit = none) ∧
     (∀ (awgParagraf37 uvpPflichtig : Bool), (konzentrationAnwendbar ⟨2017, 7, 18⟩ awgParagraf37 uvpPflichtig).isSome = true ∧ konzentrationAnwendbar ⟨2017, 7, 17⟩ awgParagraf37 uvpPflichtig = none) ∧
-    (∀ (entfaellt : Bool), (konzentrationsfolgen ⟨2017, 7, 18⟩ entfaellt).isSome = true ∧ konzentrationsfolgen ⟨2017, 7, 17⟩ entfaellt = none) ∧
-    (∀ (m : Massnahme), (wrgMitanzuwenden ⟨2017, 7, 18⟩ m).isSome = true ∧ wrgMitanzuwenden ⟨2017, 7, 17⟩ m = none) ∧
-    (∀ (b : WrgBestimmung), (wrgBestimmungMitanzuwenden ⟨2017, 7, 18⟩ b).isSome = true ∧ wrgBestimmungMitanzuwenden ⟨2017, 7, 17⟩ b = none) ∧
-    (∀ (wasserwirtschaftlicheInteressenBeruehrt : Wertung), (planungsorganRechte ⟨2017, 7, 18⟩ wasserwirtschaftlicheInteressenBeruehrt).isSome = true ∧ planungsorganRechte ⟨2017, 7, 17⟩ wasserwirtschaftlicheInteressenBeruehrt = none) ∧
-    (∀ (nichtMitangewendetesRechtVerlangtEtwas : Bool) (z : Zweck), (zuKoordinieren ⟨2017, 7, 18⟩ nichtMitangewendetesRechtVerlangtEtwas z).isSome = true ∧ zuKoordinieren ⟨2017, 7, 17⟩ nichtMitangewendetesRechtVerlangtEtwas z = none) ∧
-    (∀ (q : Quelle), (wahrnehmungDurchGewerbebehoerde ⟨2017, 7, 18⟩ q).isSome = true ∧ wahrnehmungDurchGewerbebehoerde ⟨2017, 7, 17⟩ q = none) ∧
+    (∀ (entfaellt awg uvp : Bool), (konzentrationsfolgen ⟨2017, 7, 18⟩ entfaellt awg uvp).isSome = true ∧ konzentrationsfolgen ⟨2017, 7, 17⟩ entfaellt awg uvp = none) ∧
+    (∀ (m : Massnahme) (awg uvp : Bool), (wrgMitanzuwenden ⟨2017, 7, 18⟩ m awg uvp).isSome = true ∧ wrgMitanzuwenden ⟨2017, 7, 17⟩ m awg uvp = none) ∧
+    (∀ (b : WrgBestimmung) (awg uvp : Bool), (wrgBestimmungMitanzuwenden ⟨2017, 7, 18⟩ b awg uvp).isSome = true ∧ wrgBestimmungMitanzuwenden ⟨2017, 7, 17⟩ b awg uvp = none) ∧
+    (∀ (w : Wertung) (awg uvp : Bool), (planungsorganRechte ⟨2017, 7, 18⟩ w awg uvp).isSome = true ∧ planungsorganRechte ⟨2017, 7, 17⟩ w awg uvp = none) ∧
+    (∀ (n : Bool) (z : Zweck) (awg uvp : Bool), (zuKoordinieren ⟨2017, 7, 18⟩ n z awg uvp).isSome = true ∧ zuKoordinieren ⟨2017, 7, 17⟩ n z awg uvp = none) ∧
+    (∀ (q : Quelle) (awg uvp : Bool), (wahrnehmungDurchGewerbebehoerde ⟨2017, 7, 18⟩ q awg uvp).isSome = true ∧ wahrnehmungDurchGewerbebehoerde ⟨2017, 7, 17⟩ q awg uvp = none) ∧
     (∀ (verfahrenNach50ForstG : Bool), (geltenImForstverfahren ⟨2017, 7, 18⟩ verfahrenNach50ForstG).isSome = true ∧ geltenImForstverfahren ⟨2017, 7, 17⟩ verfahrenNach50ForstG = none) ∧
     (∀ (ippcGenehmigungOderWesentlicheAenderung : Bool) (o : Organisation) (einwendungenInDerAuflagefrist : Bool), (umweltorganisationRechte ⟨2017, 7, 18⟩ ippcGenehmigungOderWesentlicheAenderung o einwendungenInDerAuflagefrist).isSome = true ∧ umweltorganisationRechte ⟨2017, 7, 17⟩ ippcGenehmigungOderWesentlicheAenderung o einwendungenInDerAuflagefrist = none) ∧
     (∀ (festlegungNach77bAbs3 imAnpassungsverfahrenNach81b : Bool), (beiWenigerStrengenGrenzwerten ⟨2017, 7, 18⟩ festlegungNach77bAbs3 imAnpassungsverfahrenNach81b).isSome = true ∧ beiWenigerStrengenGrenzwerten ⟨2017, 7, 17⟩ festlegungNach77bAbs3 imAnpassungsverfahrenNach81b = none) ∧
@@ -560,6 +593,6 @@ theorem beginn_je_funktion :
     (∀ (rechtsmittelBerechtigt : Bool) (bereitgestelltAm : Datum), (zugestelltAm ⟨2025, 12, 24⟩ rechtsmittelBerechtigt bereitgestelltAm).isSome = true ∧ zugestelltAm ⟨2025, 12, 23⟩ rechtsmittelBerechtigt bereitgestelltAm = none) ∧
     (∀ (k : AustrianLawLean.AVG.Fristen.Kalender) (bereitgestelltAm : Datum), (beschwerdefristEnde ⟨2025, 12, 24⟩ k bereitgestelltAm).isSome = true ∧ beschwerdefristEnde ⟨2025, 12, 23⟩ k bereitgestelltAm = none) ∧
     (∀ (bereitgestelltAm heute : Datum) (rechtsmittelBerechtigt : Bool), (akteneinsichtZuGewaehren ⟨2025, 12, 24⟩ bereitgestelltAm heute rechtsmittelBerechtigt).isSome = true ∧ akteneinsichtZuGewaehren ⟨2025, 12, 23⟩ bereitgestelltAm heute rechtsmittelBerechtigt = none) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
 
 end AustrianLawLean.GewO.Mitanwendung356a

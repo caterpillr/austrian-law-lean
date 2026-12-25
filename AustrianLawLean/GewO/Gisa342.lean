@@ -45,7 +45,7 @@ Keine belegte.
 
 ## Befunde
 
-Keine.
+* **Endet die Berechtigung mitten in einem der drei Entziehungs-, Widerrufs- oder Entfernungsverfahren, läuft es als Feststellung weiter** (`wegfall_faelle`).
 
 ## Annahmen
 
@@ -133,10 +133,16 @@ def erledigungsweg (tag : Datum) (a : Anbringen) : Option Erledigungsweg :=
 def giltAlsGenehmigt (tag : Datum) (a : Anbringen) : Option (Aussage Bool) :=
   (erledigungsweg tag a).map fun w => if w == .unmittelbar then .gilt true else .nichtGeregelt
 
-/-- Was nach Abschluss der Eingabe mitzuteilen ist: die zuständige Behörde und, ob eingetragen wurde oder geprüft werden muss.
+/-- Die Information an den Einschreiter: die zuständige Behörde und, ob unmittelbar eingetragen wurde oder ein Mensch prüfen muss. -/
+structure Mitteilung (β : Type) where
+  zustaendigeBehoerde : β
+  weg : Erledigungsweg
+  deriving DecidableEq, Repr
+
+/-- Was nach Abschluss der Eingabe eines im Weg des GISA eingebrachten Anbringens mitzuteilen ist. Für andere Anbringen regelt der Absatz nichts.
     @key 10007517/p343/abs3 -/
-def mitteilung (tag : Datum) (a : Anbringen) : Option (List Erledigungsweg) :=
-  (erledigungsweg tag a).map fun w => [w]
+def mitteilung {β : Type} (tag : Datum) (a : Anbringen) (zustaendigeBehoerde : β) : Option (Aussage (Mitteilung β)) :=
+  (erledigungsweg tag a).map fun w => if a.elektronischImWegDesGisa then .gilt ⟨zustaendigeBehoerde, w⟩ else .nichtGeregelt
 
 /-! ## § 344: Eidesstattliche Erklärung -/
 
@@ -178,12 +184,24 @@ inductive Fortgang where
   | nichtFortfuehren
   deriving DecidableEq, Repr
 
-/-- Gilt für die Verfahren nach § 87 Abs 1 Z 3a, § 91 Abs 1 und § 91 Abs 2: Endet die Berechtigung nach dem Vermerk im GISA (§ 87 Abs 9), bevor das Verfahren abgeschlossen ist, läuft es als Feststellungsverfahren weiter, außer bei Tod der natürlichen Person.
+/-- Welches Verfahren noch läuft. -/
+inductive Verfahren where
+  /-- Gewerbeentziehung nach § 87 Abs 1 Z 3a. -/
+  | entziehung87Abs1Z3a
+  /-- Widerruf nach § 91 Abs 1. -/
+  | widerruf91Abs1
+  /-- Entfernung einer Person nach § 91 Abs 2. -/
+  | entfernung91Abs2
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- Endet die Berechtigung nach dem Vermerk im GISA (§ 87 Abs 9), bevor eines der drei Verfahren abgeschlossen ist, läuft es als Feststellungsverfahren weiter, außer bei Tod der natürlichen Person.
+    Für andere Verfahren regelt die Stelle nichts.
     @key 10007517/p344a/abs1
     @key 10007517/p344a/abs2 -/
-def verfahrenNachEndigung (tag : Datum) (endetNachDemVermerk abgeschlossen : Bool) (e : Endigung) : Option (Aussage Fortgang) :=
+def verfahrenNachEndigung (tag : Datum) (v : Verfahren) (endetNachDemVermerk abgeschlossen : Bool) (e : Endigung) : Option (Aussage Fortgang) :=
   seit fassung344 tag <|
-    if endetNachDemVermerk && !abgeschlossen then
+    if v != .anderes && endetNachDemVermerk && !abgeschlossen then
       .gilt (if e == .todDerNatuerlichenPerson then .nichtFortfuehren else .feststellungsverfahren)
     else .nichtGeregelt
 
@@ -205,14 +223,16 @@ private def heute : Datum := ⟨2026, 12, 25⟩
 private def alles : Anbringen := { elektronischImWegDesGisa := true, nachweis := .eId, istOderWillRechtsinhaber := true, automatisiertValidierbar := true }
 
 /-- **Satz (Fassungsbeginn):** Vorher keine Antwort. -/
-theorem vor_beginn :
+theorem register_vor_fassung_ohne_antwort :
     fehlendeVoraussetzungen ⟨2025, 12, 31⟩ alles = none ∧ erledigungsweg ⟨2025, 12, 31⟩ alles = none ∧
     feststellungMitAufforderung ⟨2024, 7, 22⟩ true true = none := by decide
 
 /-- **Satz (unmittelbare Eintragung):** Alle vier Voraussetzungen führen zur unmittelbaren Eintragung, jede fehlende zur Prüfung durch einen Menschen. -/
 theorem eintragung_faelle :
     fehlendeVoraussetzungen heute alles = some [] ∧ erledigungsweg heute alles = some .unmittelbar ∧
-    giltAlsGenehmigt heute alles = some (.gilt true) ∧ mitteilung heute alles = some [.unmittelbar] ∧
+    giltAlsGenehmigt heute alles = some (.gilt true) ∧ mitteilung heute alles "BH Liezen" = some (.gilt ⟨"BH Liezen", .unmittelbar⟩) ∧
+    mitteilung heute { alles with nachweis := .keiner } "BH Liezen" = some (.gilt ⟨"BH Liezen", .pruefungDurchMensch⟩) ∧
+    mitteilung heute { alles with elektronischImWegDesGisa := false } "BH Liezen" = some .nichtGeregelt ∧
     erledigungsweg heute { alles with elektronischImWegDesGisa := false } = some .pruefungDurchMensch ∧
     erledigungsweg heute { alles with nachweis := .anderer } = some .pruefungDurchMensch ∧
     erledigungsweg heute { alles with nachweis := .signaturLandeskammer } = some .unmittelbar ∧
@@ -234,22 +254,25 @@ theorem erklaerung_faelle :
 
 /-- **Satz (§ 344a):** Weiterführen, bei Tod nicht; Feststellung mit Erledigung oder Aufforderung. -/
 theorem wegfall_faelle :
-    verfahrenNachEndigung heute true false .andere = some (.gilt .feststellungsverfahren) ∧
-    verfahrenNachEndigung heute true false .todDerNatuerlichenPerson = some (.gilt .nichtFortfuehren) ∧
-    verfahrenNachEndigung heute true true .andere = some .nichtGeregelt ∧
-    verfahrenNachEndigung heute false false .andere = some .nichtGeregelt ∧
+    verfahrenNachEndigung heute .entziehung87Abs1Z3a true false .andere = some (.gilt .feststellungsverfahren) ∧
+    verfahrenNachEndigung heute .entziehung87Abs1Z3a true false .todDerNatuerlichenPerson = some (.gilt .nichtFortfuehren) ∧
+    verfahrenNachEndigung heute .entziehung87Abs1Z3a true true .andere = some .nichtGeregelt ∧
+    verfahrenNachEndigung heute .entziehung87Abs1Z3a false false .andere = some .nichtGeregelt ∧
+    verfahrenNachEndigung heute .widerruf91Abs1 true false .andere = some (.gilt .feststellungsverfahren) ∧
+    verfahrenNachEndigung heute .entfernung91Abs2 true false .andere = some (.gilt .feststellungsverfahren) ∧
+    verfahrenNachEndigung heute .anderes true false .andere = some .nichtGeregelt ∧
     feststellungMitErledigung heute { alles with nachweis := .keiner } true = some (.gilt true) ∧
     feststellungMitErledigung heute alles true = some .nichtGeregelt ∧
     feststellungMitAufforderung heute true true = some (.gilt true) ∧ feststellungMitAufforderung heute true false = some .nichtGeregelt := by decide
 
 
 /-- **Satz (Beginn jeder Fassung):** Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und am Tag davor nicht. -/
-theorem beginn_je_funktion :
+theorem register_beginn_je_funktion :
     (∀ (a : Anbringen), (fehlendeVoraussetzungen ⟨2026, 1, 1⟩ a).isSome = true ∧ fehlendeVoraussetzungen ⟨2025, 12, 31⟩ a = none) ∧
     (∀ (p : Pruefung) (imAuslandEntstanden erklaert : Bool), (erklaerungGenuegtFuerAuslandsgruende ⟨2024, 7, 23⟩ p imAuslandEntstanden erklaert).isSome = true ∧ erklaerungGenuegtFuerAuslandsgruende ⟨2024, 7, 22⟩ p imAuslandEntstanden erklaert = none) ∧
     (∀ (einschreiterNatuerlichePerson erklaertKeinGrund : Bool), (registerpruefungEinflusspersonenGenuegt ⟨2024, 7, 23⟩ einschreiterNatuerlichePerson erklaertKeinGrund).isSome = true ∧ registerpruefungEinflusspersonenGenuegt ⟨2024, 7, 22⟩ einschreiterNatuerlichePerson erklaertKeinGrund = none) ∧
     (∀ (einschreiterNatuerlichePerson erklaertKeinGrundNach13Abs5 : Bool), (registerpruefungRechtstraegerGenuegt ⟨2024, 7, 23⟩ einschreiterNatuerlichePerson erklaertKeinGrundNach13Abs5).isSome = true ∧ registerpruefungRechtstraegerGenuegt ⟨2024, 7, 22⟩ einschreiterNatuerlichePerson erklaertKeinGrundNach13Abs5 = none) ∧
-    (∀ (endetNachDemVermerk abgeschlossen : Bool) (e : Endigung), (verfahrenNachEndigung ⟨2024, 7, 23⟩ endetNachDemVermerk abgeschlossen e).isSome = true ∧ verfahrenNachEndigung ⟨2024, 7, 22⟩ endetNachDemVermerk abgeschlossen e = none) ∧
+    (∀ (v : Verfahren) (endetNachDemVermerk abgeschlossen : Bool) (e : Endigung), (verfahrenNachEndigung ⟨2024, 7, 23⟩ v endetNachDemVermerk abgeschlossen e).isSome = true ∧ verfahrenNachEndigung ⟨2024, 7, 22⟩ v endetNachDemVermerk abgeschlossen e = none) ∧
     (∀ (aufforderungNach91Abs2 grundZ3a : Bool), (feststellungMitAufforderung ⟨2024, 7, 23⟩ aufforderungNach91Abs2 grundZ3a).isSome = true ∧ feststellungMitAufforderung ⟨2024, 7, 22⟩ aufforderungNach91Abs2 grundZ3a = none) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
 

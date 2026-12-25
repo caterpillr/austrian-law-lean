@@ -4,13 +4,18 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.GewO.Baumeister99
+import AustrianLawLean.GewO.Kreditvermittlung136e
+import AustrianLawLean.GewO.Rauchfangkehrer120
+import AustrianLawLean.GewO.Reisebuero126
+import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
+import AustrianLawLean.GewO.Wertpapiervermittler136b
 import AustrianLawLean.VwGVG.Beschwerde
 
 /-!
 # Gewerbeordnung: Ein Gewerbe anmelden, und wann man anfangen darf (§§ 339 bis 341 GewO 1994)
 
 Wer ein Gewerbe ausüben will, meldet es bei der Bezirkshauptmannschaft oder dem Magistrat an. Im Regelfall darf man schon mit der Anmeldung anfangen, wenn alle Voraussetzungen erfüllt und alle Unterlagen
-eingelangt sind. Bei einigen Gewerben (§ 95, etwa Baumeister) erst, wenn der Bescheid der Behörde unanfechtbar (‚rechtskräftig‘) ist. ‚Belege‘ sind die Urkunden, die man beilegt; das ‚GISA‘ ist das Gewerberegister.
+eingelangt sind. Bei einigen Gewerben (§ 95, etwa Baumeister) erst, wenn der Bescheid der Behörde unanfechtbar (‚rechtskräftig‘) ist, bei anderen (etwa Versicherungsvermittlung) erst mit der Eintragung im Register. ‚Belege‘ sind die Urkunden, die man beilegt; das ‚GISA‘ ist das Gewerberegister.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 339 (`NOR40263417`) seit 23. Juli 2024, § 340 (`NOR40272180`) seit 1. November 2025,
 § 341 (`NOR40032675`) seit 1. August 2002. Das Modul gibt vor dem jeweiligen Beginn keine Antwort.
@@ -55,7 +60,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Ohne alle Nachweise gibt es keine wirksame Anmeldung.** VwGH Ra 2024/04/0305 (ECLI:AT:VWGH:2025:RA2024040305.L05): Fehlende Unterlagen nach § 339 Abs 3 sind kein nach § 13 Abs 3 AVG verbesserungsfähiger Mangel;
   nachgereichte Unterlagen wirken erst ab ihrem Einlangen.
 * **Die Anmeldung wirkt selbst, außer bei § 95.** VwGH Ra 2023/04/0003 (ECLI:AT:VWGH:2026:RA2023040003.L01) und Ra 2026/04/0045 (ECLI:AT:VWGH:2026:RA2026040045.L05): Im Regelfall begründet die Anmeldung das Recht;
-  beim Baumeister beginnt man erst mit der Rechtskraft des Bescheides.
+  beim Baumeister beginnt man erst mit der Rechtskraft des Bescheides, und auch die Anmeldung der Versicherungsvermittlung wirkt nach Ra 2026/04/0045 nicht rechtsbegründend.
 * **Bei einem Ausschlussgrund wird untersagt, ohne Prognose.** VwGH Ra 2026/04/0064 (ECLI:AT:VWGH:2026:RA2026040064.L03).
 * **Die Eintragung im GISA ist schlichtes Handeln der Behörde.** VwGH Ra 2024/04/0305 (ECLI:AT:VWGH:2025:RA2024040305.L02); das Verwaltungsgericht trägt nicht selbst ein (ECLI:AT:VWGH:2025:RA2024040305.L01).
 
@@ -65,7 +70,8 @@ Keine belegte.
 
 ## Befunde
 
-Keine.
+* **Nicht jedes Gewerbe darf man schon mit der Anmeldung ausüben.** Versicherungs- und Wertpapiervermittler warten auf die Eintragung im Register, Baumeister auf den rechtskräftigen Bescheid (`beginn_erst_mit_eintragung_oder_bescheid`).
+* **Bei manchen Berufen wartet nur eine Tätigkeit**, etwa die Kreditvermittlung oder die Reiseleistung mit Sicherheit; das übrige Gewerbe darf schon vorher ausgeübt werden.
 
 ## Annahmen
 
@@ -78,14 +84,13 @@ Keine.
 
 ## Nicht modelliert
 
-@nicht-modelliert 10007517/p339/abs1: Zuständigkeit der Bezirksverwaltungsbehörde des Standortes, kein Tatbestand zu berechnen.
 @nicht-modelliert 10007517/p339/abs3/z2/satz2: Nur der Hinweis auf die Aufhebung der Z 3, kein Rechtssatz.
 @nicht-modelliert 10007517/p339/abs4/satz1: Erlaubt jeden technisch möglichen Weg der Einbringung, ohne Unterscheidung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 339 bis 341 GewO 1994 | `tagDerAnmeldung`, `erledigung`, `darfBeginnen`
+-- Modultabelle: §§ 339 bis 341 GewO 1994 | `anmeldestelle`, `tagDerAnmeldung`, `erledigung`, `darfBeginnen`
 
 namespace AustrianLawLean.GewO.Anmeldung339
 
@@ -122,6 +127,11 @@ inductive Standortangabe where
   | standort | wohnanschrift | anschriftDesBuerobetriebs
   deriving DecidableEq, Repr
 
+/-- Wo die Anmeldung zu erstatten ist: bei der Bezirksverwaltungsbehörde des Standortes; welche Anschrift als Standort gilt, richtet sich nach `standortangabe`. -/
+inductive Anmeldestelle where
+  | bezirksverwaltungsbehoerdeAm (ort : Standortangabe)
+  deriving DecidableEq, Repr
+
 /-- Die Angabe, die als Standort verlangt ist.
     @key 10007517/p339/abs2/satz2
     @key 10007517/p339/abs2/satz3 -/
@@ -131,6 +141,11 @@ def standortangabe (tag : Datum) (t : Taetigkeit) : Option Standortangabe :=
     | .gewoehnlich => .standort
     | .marktfahrer | .feilbieten => .wohnanschrift
     | .verkehrsmittelUeberGrenzen | .wanderveranstaltung => .anschriftDesBuerobetriebs
+
+/-- Bei welcher Behörde ist anzumelden? Die Pflicht trifft, wer ein Gewerbe ausüben will.
+    @key 10007517/p339/abs1 -/
+def anmeldestelle (tag : Datum) (willGewerbeAusueben : Bool) (t : Taetigkeit) : Option (Aussage Anmeldestelle) :=
+  (standortangabe tag t).map fun ort => if willGewerbeAusueben then .gilt (.bezirksverwaltungsbehoerdeAm ort) else .nichtGeregelt
 
 /-- Was eine Anmeldung enthalten muss. -/
 inductive Angabe where
@@ -162,15 +177,15 @@ def belege (tag : Datum) (befaehigungVorgeschrieben falldesParagraf16Abs1Satz2 :
         [if falldesParagraf16Abs1Satz2 then Beleg.anzeigeDerGeschaeftsfuehrerbestellung else .befaehigungsbelege]
       else [])
 
-/-- Darf die Behörde das Original verlangen? Nur bei Zweifeln an der Echtheit.
-    @key 10007517/p339/abs4/satz2 -/
-def originalVerlangbar (tag : Datum) (zweifelAnEchtheit : Wertung) : Option Wertung :=
-  seit fassung339 tag zweifelAnEchtheit
-
-/-- Der Tag, an dem ein Beleg eingelangt ist: wird das Original verlangt, erst mit dem Original.
+/-- Der Tag, an dem ein Beleg eingelangt ist. Verlangt die Behörde das Original, was sie nur bei Zweifeln an der Echtheit darf, zählt erst das Original; ob eine Aufforderung ohne solche Zweifel wirkt, regelt der Satz nicht.
+    @key 10007517/p339/abs4/satz2
     @key 10007517/p339/abs4/satz3 -/
-def belegEingelangtAm (tag : Datum) (originalVerlangt : Bool) (kopieAm originalAm : Option Datum) : Option (Option Datum) :=
-  seit fassung339 tag (if originalVerlangt then originalAm else kopieAm)
+def belegEingelangtAm (tag : Datum) (originalVerlangt : Bool) (zweifelAnEchtheit : Wertung) (kopieAm originalAm : Option Datum) : Option (Aussage (Option Datum)) :=
+  seit fassung339 tag <|
+    if !originalVerlangt then .gilt kopieAm else
+    match zweifelAnEchtheit with
+    | .ja => .gilt originalAm
+    | _ => .nichtGeregelt
 
 /-- Die Wege, auf denen die Behörde die Daten eines Belegs schon hat. -/
 structure Datenweg where
@@ -252,13 +267,48 @@ def anhaengigesBeruecksichtigen (tag : Datum) (beiAnmeldungAnhaengig : Bool) (an
 
 /-! ## Ab wann darf man anfangen? -/
 
-/-- Darf das Gewerbe am Tag ausgeübt werden? Bei § 95-Gewerben erst mit der Rechtskraft des bejahenden Bescheides (wie `Baumeister99.beginnErlaubt`), sonst schon aufgrund der Anmeldung, wenn die
-    Voraussetzungen vorliegen und der Tag der Gewerbeanmeldung erreicht ist. Gilt nicht für die sicherheitsrelevanten Rauchfangkehrertätigkeiten (§ 340 Abs 2a, § 120). -/
-def darfBeginnen (tag : Datum) (ziffer : Nat) (vor : Wertung) (tagAnmeldung : Option Datum) (rechtskraftBejahenderBescheid : Option Datum) : Option (Aussage Wertung) :=
-  if Baumeister99.paragraf95Ziffern.contains ziffer then
-    Baumeister99.beginnErlaubt tag ziffer rechtskraftBejahenderBescheid
-  else
-    seit fassung340 tag (.gilt (vor.und (Wertung.ofBool ((tagAnmeldung.map (Datum.le · tag)).getD false))))
+/-- Gewerbe und Tätigkeiten, für die über die Anmeldung hinaus noch etwas verlangt ist. Die Eintragung oder der Bescheid ist `none`, solange es sie nicht gibt. -/
+inductive Beginnfall where
+  /-- Nichts Zusätzliches. -/
+  | gewoehnlich
+  /-- § 137c Abs 3 Satz 3: die ganze Gewerbeausübung des Versicherungsvermittlers erst ab der Eintragung im GISA. -/
+  | versicherungsvermittlung (eintragung : Option Datum)
+  /-- § 136b Abs 2 Satz 2: die ganze Gewerbeausübung des Wertpapiervermittlers erst ab der Eintragung im GISA. -/
+  | wertpapiervermittler (eintragung : Option Datum)
+  /-- § 136a Abs 4 Satz 2 und Abs 9 Satz 2: beim Vermögensberater nur die Wertpapiervermittlung und die Tätigkeit als gebundener Vermittler erst ab der Eintragung. -/
+  | vermittlertaetigkeitDesVermoegensberaters (eintragung : Option Datum)
+  /-- § 136e Abs 2 Schlussteil Satz 2: nur die Kreditvermittlung erst ab der Eintragung im Register. -/
+  | kreditvermittlung (eintragung : Option Datum)
+  /-- § 127 Abs 2 Satz 2: nur die Reiseleistung, für die Sicherheit zu leisten ist, erst ab der Eintragung im Verzeichnis. -/
+  | reiseleistungMitSicherheit (eingetragen inP127aBis127cGenannt vermittlerNachP127b : Bool)
+  /-- § 125 Abs 3 Satz 1: nur die sicherheitsrelevanten Rauchfangkehrertätigkeiten erst mit der Rechtskraft des Bescheides nach § 340 Abs 2a. -/
+  | sicherheitsrelevanteRauchfangkehrertaetigkeit (rechtskraftDesBescheids : Option Datum)
+  deriving DecidableEq, Repr
+
+/-- Ist das Zusätzliche des Falles am Tag erfüllt (`none`: vor dem Beginn der betreffenden Fassung)? -/
+def zusatzErfuellt (tag : Datum) : Beginnfall → Option Bool
+  | .gewoehnlich => some true
+  | .versicherungsvermittlung e => VersicherungsvermittlerPflichten137b.beginnVermittlung tag e
+  | .wertpapiervermittler e => Wertpapiervermittler136b.beginnWertpapiervermittler tag e
+  | .vermittlertaetigkeitDesVermoegensberaters e => Vermoegensberatung136.vermittlerBeginn tag e
+  | .kreditvermittlung e => Kreditvermittlung136e.beginnKreditvermittler tag e
+  | .reiseleistungMitSicherheit e g v => Reisebuero126.beginnReiseleistung tag e g v
+  | .sicherheitsrelevanteRauchfangkehrertaetigkeit r =>
+    Rauchfangkehrer120.beginnSicherheitsrelevant tag .sicherheitsrelevant ((r.map (Datum.le · tag)).getD false)
+
+/-- Darf das Gewerbe oder die Tätigkeit des Falles am Tag ausgeübt werden? Bei § 95-Gewerben erst mit der Rechtskraft des bejahenden Bescheides (wie `Baumeister99.beginnErlaubt`), sonst aufgrund der Anmeldung, wenn die
+    Voraussetzungen vorliegen und der Tag der Gewerbeanmeldung erreicht ist. In den Fällen des `Beginnfall` muss zusätzlich das dort Verlangte erfüllt sein.
+    @key 10007517/p340/abs1/satz1 -/
+def darfBeginnen (tag : Datum) (ziffer : Nat) (vor : Wertung) (tagAnmeldung : Option Datum) (rechtskraftBejahenderBescheid : Option Datum) (fall : Beginnfall) : Option (Aussage Wertung) :=
+  let grund : Option (Aussage Wertung) :=
+    if Baumeister99.paragraf95Ziffern.contains ziffer then
+      Baumeister99.beginnErlaubt tag ziffer rechtskraftBejahenderBescheid
+    else
+      seit fassung340 tag (.gilt (vor.und (Wertung.ofBool ((tagAnmeldung.map (Datum.le · tag)).getD false))))
+  match grund, zusatzErfuellt tag fall with
+  | some (.gilt w), some z => some (.gilt (w.und (Wertung.ofBool z)))
+  | some .nichtGeregelt, some _ => some .nichtGeregelt
+  | _, _ => none
 
 /-! ## § 340 Abs 2a und 4 -/
 
@@ -318,9 +368,9 @@ private def heute : Datum := ⟨2026, 12, 25⟩
 private def t0 : Datum := ⟨2026, 3, 2⟩
 
 /-- **Satz (Fassungsbeginn):** Vorher keine Antwort. -/
-theorem vor_beginn :
+theorem anmeldung_vor_fassung_ohne_antwort :
     standortangabe ⟨2024, 7, 22⟩ .gewoehnlich = none ∧ erledigung ⟨2025, 10, 31⟩ 1 .ja = none ∧
-    darfBeginnen ⟨2025, 10, 31⟩ 1 .ja (some t0) none = none ∧ geschaeftsfuehrerBelege ⟨2002, 7, 31⟩ 5 = none := by decide
+    darfBeginnen ⟨2025, 10, 31⟩ 1 .ja (some t0) none .gewoehnlich = none ∧ geschaeftsfuehrerBelege ⟨2002, 7, 31⟩ 5 = none := by decide
 
 /-- **Satz (Standort, Angaben, Belege):** Marktfahrer geben die Wohnung an, Wanderveranstalter das Büro; mit vorgeschriebenem Befähigungsnachweis die Belege, im Fall des § 16 die Anzeige. -/
 theorem anmeldung_inhalt :
@@ -331,10 +381,14 @@ theorem anmeldung_inhalt :
     belege heute false false = some [.identitaetsurkunden] ∧ belege heute true false = some [.identitaetsurkunden, .befaehigungsbelege] ∧
     belege heute true true = some [.identitaetsurkunden, .anzeigeDerGeschaeftsfuehrerbestellung] := by decide
 
-/-- **Satz (Original, Entbindung, Abfrage):** Ein verlangtes Original zählt erst mit dem Original; ein Weg der Behörde genügt. -/
+/-- **Satz (Stelle, Original, Entbindung, Abfrage):** Anmeldung bei der Bezirksverwaltungsbehörde des Standortes; ein bei Zweifeln verlangtes Original zählt erst mit dem Original; ein Weg der Behörde genügt. -/
 theorem belege_einlangen :
-    originalVerlangbar heute .nein = some .nein ∧ originalVerlangbar heute .ja = some .ja ∧
-    belegEingelangtAm heute true (some t0) none = some none ∧ belegEingelangtAm heute false (some t0) none = some (some t0) ∧
+    belegEingelangtAm heute true .ja (some t0) none = some (.gilt none) ∧ belegEingelangtAm heute false .nein (some t0) none = some (.gilt (some t0)) ∧
+    belegEingelangtAm heute true .ja (some t0) (some ⟨2026, 3, 9⟩) = some (.gilt (some ⟨2026, 3, 9⟩)) ∧
+    belegEingelangtAm heute true .nein (some t0) none = some .nichtGeregelt ∧ belegEingelangtAm heute true .offen (some t0) none = some .nichtGeregelt ∧
+    anmeldestelle heute true .gewoehnlich = some (.gilt (.bezirksverwaltungsbehoerdeAm .standort)) ∧
+    anmeldestelle heute true .marktfahrer = some (.gilt (.bezirksverwaltungsbehoerdeAm .wohnanschrift)) ∧
+    anmeldestelle heute false .gewoehnlich = some .nichtGeregelt ∧
     belegEntbehrlich heute ⟨false, true, false⟩ = some true ∧ belegEntbehrlich heute ⟨false, false, false⟩ = some false ∧
     abfrageZulaessig heute true false = some false := by decide
 
@@ -368,12 +422,31 @@ theorem drei_monate_wochenende :
 
 /-- **Satz (Beginn):** Beim freien Gewerbe schon ab dem Tag der Anmeldung; beim Baumeister erst ab Rechtskraft. -/
 theorem beginn_faelle :
-    darfBeginnen heute 1 .ja (some heute) none = some (.gilt .ja) ∧
-    darfBeginnen heute 1 .ja none none = some (.gilt .nein) ∧
-    darfBeginnen heute 1 .ja (some ⟨2026, 12, 26⟩) none = some (.gilt .nein) ∧
-    darfBeginnen heute 1 .nein (some t0) none = some (.gilt .nein) ∧
-    darfBeginnen heute 5 .ja (some t0) none = some (.gilt .nein) ∧
-    darfBeginnen heute 5 .ja (some t0) (some t0) = some (.gilt .ja) := by decide
+    darfBeginnen heute 1 .ja (some heute) none .gewoehnlich = some (.gilt .ja) ∧
+    darfBeginnen heute 1 .ja none none .gewoehnlich = some (.gilt .nein) ∧
+    darfBeginnen heute 1 .ja (some ⟨2026, 12, 26⟩) none .gewoehnlich = some (.gilt .nein) ∧
+    darfBeginnen heute 1 .nein (some t0) none .gewoehnlich = some (.gilt .nein) ∧
+    darfBeginnen heute 5 .ja (some t0) none .gewoehnlich = some (.gilt .nein) ∧
+    darfBeginnen heute 5 .ja (some t0) (some t0) .gewoehnlich = some (.gilt .ja) := by decide
+
+set_option maxRecDepth 20000 in
+/-- **Satz (Eintragung oder Bescheid):** Versicherungsvermittlung (Ziffer 76) und Wertpapiervermittlung erst ab der Eintragung; beim Vermögensberater (§ 95) braucht die Vermittlertätigkeit Bescheid und Eintragung; Reiseleistung und
+    Rauchfangkehrer ebenso ihre Voraussetzung. -/
+theorem beginn_erst_mit_eintragung_oder_bescheid :
+    darfBeginnen heute 76 .ja (some t0) none (.versicherungsvermittlung none) = some (.gilt .nein) ∧
+    darfBeginnen heute 76 .ja (some t0) none (.versicherungsvermittlung (some t0)) = some (.gilt .ja) ∧
+    darfBeginnen heute 76 .ja (some t0) none (.versicherungsvermittlung (some ⟨2026, 12, 26⟩)) = some (.gilt .nein) ∧
+    darfBeginnen heute 76 .nein (some t0) none (.versicherungsvermittlung (some t0)) = some (.gilt .nein) ∧
+    darfBeginnen heute 62 .ja (some t0) none (.wertpapiervermittler none) = some (.gilt .nein) ∧
+    darfBeginnen heute 75 .ja (some t0) (some t0) (.vermittlertaetigkeitDesVermoegensberaters none) = some (.gilt .nein) ∧
+    darfBeginnen heute 75 .ja (some t0) (some t0) (.vermittlertaetigkeitDesVermoegensberaters (some t0)) = some (.gilt .ja) ∧
+    darfBeginnen heute 75 .ja (some t0) none (.vermittlertaetigkeitDesVermoegensberaters (some t0)) = some (.gilt .nein) ∧
+    darfBeginnen heute 1 .ja (some t0) none (.kreditvermittlung none) = some (.gilt .nein) ∧
+    darfBeginnen heute 1 .ja (some t0) none (.kreditvermittlung (some t0)) = some (.gilt .ja) ∧
+    darfBeginnen heute 1 .ja (some t0) none (.reiseleistungMitSicherheit false false false) = some (.gilt .nein) ∧
+    darfBeginnen heute 1 .ja (some t0) none (.reiseleistungMitSicherheit false true false) = some (.gilt .ja) ∧
+    darfBeginnen heute 55 .ja (some t0) none (.sicherheitsrelevanteRauchfangkehrertaetigkeit none) = some (.gilt .nein) ∧
+    darfBeginnen heute 55 .ja (some t0) none (.sicherheitsrelevanteRauchfangkehrertaetigkeit (some t0)) = some (.gilt .ja) := by decide
 
 /-- **Satz (Rauchfangkehrer, Versicherungsvermittler, Geschäftsführer):** Je ein Fall. -/
 theorem sonderfaelle :
@@ -394,12 +467,12 @@ theorem saeumnis_faelle :
     saeumnisbeschwerde heute AustrianLawLean.AVG.Fristen.kalender2026 false t0 false (AustrianLawLean.AVG.Fristen.tagNr 2026 7 1) = some .offen := by decide
 
 set_option maxRecDepth 20000 in
-/-- **Satz (Randfälle):** Rechtskraft zählt gegen die Anmeldung, nicht umgekehrt; die Säumnis beginnt ohne Zuschlag; die Echtheitszweifel werden durchgereicht. -/
-theorem rand_faelle :
+/-- **Satz (Randfälle):** Rechtskraft zählt gegen die Anmeldung, nicht umgekehrt; die Säumnis beginnt ohne Zuschlag; vor der Fassung des § 136a Abs 4 gibt es keine Antwort. -/
+theorem anmeldung_frist_und_fassung_randfaelle :
     anhaengigesBeruecksichtigen ⟨2026, 12, 25⟩ true ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = some (.gilt .ja) ∧
     anhaengigesBeruecksichtigen ⟨2026, 12, 25⟩ true ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ = some (.gilt .nein) ∧
     saeumnisbeschwerde ⟨2026, 12, 25⟩ AustrianLawLean.AVG.Fristen.kalender2026 true ⟨2026, 3, 2⟩ false (AustrianLawLean.AVG.Fristen.tagNr 2026 6 8) = some .ja ∧
-    originalVerlangbar ⟨2026, 12, 25⟩ .ja = some .ja ∧ originalVerlangbar ⟨2026, 12, 25⟩ .nein = some .nein := by decide
+    darfBeginnen ⟨2019, 1, 27⟩ 75 .ja (some ⟨2019, 1, 2⟩) (some ⟨2019, 1, 2⟩) (.vermittlertaetigkeitDesVermoegensberaters (some ⟨2019, 1, 2⟩)) = none := by decide
 
 set_option maxRecDepth 20000 in
 /-- **Satz (beide Voraussetzungen):** Abfrage und Eintrag brauchen beide; die Säumnis beginnt am Tag nach den drei Monaten. -/
@@ -409,12 +482,12 @@ theorem beide_faelle :
     saeumnisbeschwerde ⟨2026, 12, 25⟩ AustrianLawLean.AVG.Fristen.kalender2026 true ⟨2026, 3, 2⟩ false (AustrianLawLean.AVG.Fristen.tagNr 2026 6 3) = some .ja := by decide
 
 /-- **Satz (Beginn jeder Fassung):** Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und am Tag davor nicht. -/
-theorem beginn_je_funktion :
+theorem anmeldung_beginn_je_funktion :
     (∀ (t : Taetigkeit), (standortangabe ⟨2024, 7, 23⟩ t).isSome = true ∧ standortangabe ⟨2024, 7, 22⟩ t = none) ∧
     (∀ (bezeichnung anschrift : Bool), (fehlendeAngaben ⟨2024, 7, 23⟩ bezeichnung anschrift).isSome = true ∧ fehlendeAngaben ⟨2024, 7, 22⟩ bezeichnung anschrift = none) ∧
     (∀ (befaehigungVorgeschrieben falldesParagraf16Abs1Satz2 : Bool), (belege ⟨2024, 7, 23⟩ befaehigungVorgeschrieben falldesParagraf16Abs1Satz2).isSome = true ∧ belege ⟨2024, 7, 22⟩ befaehigungVorgeschrieben falldesParagraf16Abs1Satz2 = none) ∧
-    (∀ (zweifelAnEchtheit : Wertung), (originalVerlangbar ⟨2024, 7, 23⟩ zweifelAnEchtheit).isSome = true ∧ originalVerlangbar ⟨2024, 7, 22⟩ zweifelAnEchtheit = none) ∧
-    (∀ (originalVerlangt : Bool) (kopieAm originalAm : Option Datum), (belegEingelangtAm ⟨2024, 7, 23⟩ originalVerlangt kopieAm originalAm).isSome = true ∧ belegEingelangtAm ⟨2024, 7, 22⟩ originalVerlangt kopieAm originalAm = none) ∧
+    (∀ (willGewerbeAusueben : Bool) (t : Taetigkeit), (anmeldestelle ⟨2024, 7, 23⟩ willGewerbeAusueben t).isSome = true ∧ anmeldestelle ⟨2024, 7, 22⟩ willGewerbeAusueben t = none) ∧
+    (∀ (originalVerlangt : Bool) (zweifel : Wertung) (kopieAm originalAm : Option Datum), (belegEingelangtAm ⟨2024, 7, 23⟩ originalVerlangt zweifel kopieAm originalAm).isSome = true ∧ belegEingelangtAm ⟨2024, 7, 22⟩ originalVerlangt zweifel kopieAm originalAm = none) ∧
     (∀ (d : Datenweg), (belegEntbehrlich ⟨2024, 7, 23⟩ d).isSome = true ∧ belegEntbehrlich ⟨2024, 7, 22⟩ d = none) ∧
     (∀ (erforderlichZurVollziehung gesetzlicheErmaechtigung : Bool), (abfrageZulaessig ⟨2024, 7, 23⟩ erforderlichZurVollziehung gesetzlicheErmaechtigung).isSome = true ∧ abfrageZulaessig ⟨2024, 7, 22⟩ erforderlichZurVollziehung gesetzlicheErmaechtigung = none) ∧
     (∀ (anmeldungEingelangt : Datum) (nachweise wirksamkeiten : List (Option Datum)), (tagDerAnmeldung ⟨2025, 11, 1⟩ anmeldungEingelangt nachweise wirksamkeiten).isSome = true ∧ tagDerAnmeldung ⟨2025, 10, 31⟩ anmeldungEingelangt nachweise wirksamkeiten = none) ∧

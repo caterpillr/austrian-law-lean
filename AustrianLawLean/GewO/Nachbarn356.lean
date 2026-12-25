@@ -47,8 +47,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Die Parteistellung endet erst bei ordnungsgemäßer Kundmachung in der besonderen Form.** VwGH Ro 2019/04/0015 (ECLI:AT:VWGH:2023:RO2019040015.J01) und Ra 2024/04/0389 (ECLI:AT:VWGH:2025:RA2024040389.L01): grundsätzlich auf jede der in
   § 356 Abs 1 Z 2 bis 4 vorgesehenen Weisen, neben der Amtstafel (»doppelte« Kundmachung: Ra 2018/04/0198, ECLI:AT:VWGH:2020:RA2018040198.L01).
 * **Ein Mangel schadet nur den davon Betroffenen.** VwGH Ra 2024/04/0389 (ECLI:AT:VWGH:2025:RA2024040389.L03): Wen er nicht trifft, der ist trotzdem präkludiert.
-* **Die Anschläge erreichen keine weiter entfernten Häuser.** VwGH Ra 2024/04/0389 (ECLI:AT:VWGH:2025:RA2024040389.L02).
-* **Folgeverfahren nur für Nachbarn mit aufrechter Parteistellung.** VwGH Ra 2025/04/0236 (ECLI:AT:VWGH:2026:RA2025040236.L02).
+* **Die Anschläge dienen nicht dazu, Nachbarn weiter entfernter Häuser zu verständigen.** VwGH Ra 2024/04/0389 (ECLI:AT:VWGH:2025:RA2024040389.L02).
+* **In den Folgeverfahren des § 356 Abs 3 sind nur Nachbarn Partei, deren Parteistellung aufrecht geblieben ist.** VwGH Ra 2025/04/0236 (ECLI:AT:VWGH:2026:RA2025040236.L02).
 * **Das Verfahren nach § 358 gibt es nur auf Antrag des Inhabers.** VwGH Ro 2014/04/0044 (ECLI:AT:VWGH:2014:RO2014040044.J04) und 2010/04/0108 (ECLI:AT:VWGH:2012:2010040108.X04, ältere Fassung): weder von Amts wegen noch auf Antrag eines Nachbarn.
 * **Bei offenkundiger Genehmigungspflicht wird der Antrag zurückgewiesen.** VwGH Ra 2015/04/0100 (ECLI:AT:VWGH:2015:RA2015040100.L01), auch für Änderungen nach § 81 (L02).
 
@@ -58,7 +58,7 @@ Keine belegte.
 
 ## Befunde
 
-Keine.
+* **Wer seine Parteistellung als Nachbar verloren hat, redet bei geänderten Auflagen, Abweichungen und Betriebsübernahme nur insoweit wieder mit, als neue oder größere nachteilige Wirkungen möglich sind** (`nachbar_besichtigung_und_folgeverfahren`).
 
 ## Annahmen
 
@@ -70,7 +70,7 @@ Keine.
 
 ## Nicht modelliert
 
-Keine.
+@nicht-modelliert 10007517/p358/abs2: Spätere Feststellungen zu Art und Umfang der Gefährdungen werden nicht vorweggenommen; gilt ohne Voraussetzung, nichts zu berechnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -174,15 +174,31 @@ inductive Folgeverfahren where
   | anderes
   deriving DecidableEq, Repr
 
-/-- Hat der Nachbar im Folgeverfahren Parteistellung? Wenn sie im Genehmigungsverfahren aufrecht geblieben ist; bei Änderung von Auflagen, Abweichungen und Betriebsübernahme auch, soweit neue oder größere nachteilige
-    Wirkungen möglich sind.
+/-- Wie weit der Nachbar im Folgeverfahren Partei ist. -/
+inductive Umfang where
+  | keine
+  /-- Im ganzen Folgeverfahren. -/
+  | voll
+  /-- Nur soweit neue oder größere nachteilige Wirkungen möglich sind. -/
+  | insoweit
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Hat der Nachbar im Folgeverfahren Parteistellung? Wenn sie im Genehmigungsverfahren aufrecht geblieben ist; bei Änderung von Auflagen, Abweichungen und Betriebsübernahme auch, aber nur insoweit, als neue oder größere
+    nachteilige Wirkungen möglich sind.
     @key 10007517/p356/abs3
     @key 10007517/p356/abs4 -/
-def parteiImFolgeverfahren (tag : Datum) (v : Folgeverfahren) (imErstverfahrenAufrecht neueOderGroessereWirkungenMoeglich : Wertung) : Option (Aussage Wertung) :=
+def parteiImFolgeverfahren (tag : Datum) (v : Folgeverfahren) (imErstverfahrenAufrecht neueOderGroessereWirkungenMoeglich : Wertung) : Option (Aussage Umfang) :=
   seit fassung356 tag <|
+    let nachErstverfahren : Umfang := match imErstverfahrenAufrecht with | .ja => .voll | .nein => .keine | .offen => .offen
     match v with
-    | .p79abs1 | .p79abs3 | .p82abs2 | .p82abs3 | .p82abs4 => .gilt imErstverfahrenAufrecht
-    | .p79cabs1 | .p79cabs2 | .p79d => .gilt (imErstverfahrenAufrecht.oder neueOderGroessereWirkungenMoeglich)
+    | .p79abs1 | .p79abs3 | .p82abs2 | .p82abs3 | .p82abs4 => .gilt nachErstverfahren
+    | .p79cabs1 | .p79cabs2 | .p79d =>
+      .gilt (match imErstverfahrenAufrecht, neueOderGroessereWirkungenMoeglich with
+        | .ja, _ => .voll
+        | .nein, .ja => .insoweit
+        | .nein, .nein => .keine
+        | _, _ => .offen)
     | .vereinfachtesVerfahren359b | .anderes => .nichtGeregelt
 
 /-! ## § 356c: Ein gemeinsamer Zustellbevollmächtigter -/
@@ -252,13 +268,9 @@ def feststellung358 (tag : Datum) (antragDesInhabers : Bool) (umstaendeBekannt :
     if !antragDesInhabers || !inhaberBezweifelt || umstaendeBekannt == .nein then .nichtGeregelt else
     .gilt (match genehmigungspflichtOffenkundig, zweifelAnAnwendbarkeit, umstaendeBekannt with
       | .ja, _, _ => .keinFeststellungsbescheid
-      | _, .ja, .ja => .unterbrechenUndVerfahren348
+      | .nein, .ja, .ja => .unterbrechenUndVerfahren348
       | .nein, .nein, .ja => .feststellungsbescheid
       | _, _, _ => .offen)
-
-/-- Nimmt ein Feststellungsverfahren spätere Feststellungen zu Art und Umfang der Gefährdungen vorweg? Nein.
-    @key 10007517/p358/abs2 -/
-def praejudiziertSpaetereFeststellungen (tag : Datum) : Option Bool := seit fassung358 tag false
 
 /-- Der Gegenstand einer Feststellung nach Abs 3. -/
 inductive Gegenstand358 where
@@ -279,8 +291,8 @@ private def stumm : Beteiligter :=
   { bekannt := false, verstaendigtRechtzeitig := false, einwendung := .keine, projektErheblichGeaendert := false, nachtrag := .nein }
 
 /-- **Satz (Fassungsbeginn):** Vorher keine Antwort. -/
-theorem vor_beginn :
-    fehlendeWege ⟨2013, 5, 28⟩ voll = none ∧ praejudiziertSpaetereFeststellungen ⟨2015, 7, 9⟩ = none ∧
+theorem nachbarverfahren_vor_fassung_ohne_antwort :
+    fehlendeWege ⟨2013, 5, 28⟩ voll = none ∧ abs1Sinngemaess ⟨2015, 7, 9⟩ true .verordnungNach82 = none ∧
     zustellbevollmaechtigterAuftragbar ⟨1997, 6, 30⟩ 25 .ja = none := by decide
 
 /-- **Satz (Wege der Bekanntgabe):** Persönliche Verständigung ersetzt die Anschläge, nicht Internet oder Amtstafel. -/
@@ -302,14 +314,15 @@ theorem praeklusion_faelle :
     parteistellung356 heute voll .ja { stumm with einwendung := .inVerhandlung } beginn = some .ja := by decide
 
 /-- **Satz (Besichtigung und Folgeverfahren):** Aufrechte Parteistellung; bei § 79c und § 79d auch neue Wirkungen. -/
-theorem folge_faelle :
+theorem nachbar_besichtigung_und_folgeverfahren :
     besichtigungGestattet heute .ja false = some (.gilt .nein) ∧ besichtigungGestattet heute .ja true = some (.gilt .ja) ∧
     besichtigungGestattet heute .offen false = some (.gilt .offen) ∧ besichtigungGestattet heute .nein false = some .nichtGeregelt ∧
-    parteiImFolgeverfahren heute .p79abs1 .nein .ja = some (.gilt .nein) ∧ parteiImFolgeverfahren heute .p79abs3 .ja .nein = some (.gilt .ja) ∧
-    parteiImFolgeverfahren heute .p82abs2 .ja .nein = some (.gilt .ja) ∧ parteiImFolgeverfahren heute .p82abs3 .ja .nein = some (.gilt .ja) ∧
-    parteiImFolgeverfahren heute .p82abs4 .ja .nein = some (.gilt .ja) ∧
-    parteiImFolgeverfahren heute .p79cabs1 .nein .ja = some (.gilt .ja) ∧ parteiImFolgeverfahren heute .p79cabs2 .nein .ja = some (.gilt .ja) ∧
-    parteiImFolgeverfahren heute .p79d .nein .nein = some (.gilt .nein) ∧
+    parteiImFolgeverfahren heute .p79abs1 .nein .ja = some (.gilt .keine) ∧ parteiImFolgeverfahren heute .p79abs3 .ja .nein = some (.gilt .voll) ∧
+    parteiImFolgeverfahren heute .p82abs2 .ja .nein = some (.gilt .voll) ∧ parteiImFolgeverfahren heute .p82abs3 .offen .nein = some (.gilt .offen) ∧
+    parteiImFolgeverfahren heute .p82abs4 .ja .nein = some (.gilt .voll) ∧
+    parteiImFolgeverfahren heute .p79cabs1 .nein .ja = some (.gilt .insoweit) ∧ parteiImFolgeverfahren heute .p79cabs2 .nein .ja = some (.gilt .insoweit) ∧
+    parteiImFolgeverfahren heute .p79cabs1 .ja .ja = some (.gilt .voll) ∧ parteiImFolgeverfahren heute .p79d .offen .ja = some (.gilt .offen) ∧
+    parteiImFolgeverfahren heute .p79d .nein .nein = some (.gilt .keine) ∧
     parteiImFolgeverfahren heute .vereinfachtesVerfahren359b .ja .ja = some .nichtGeregelt ∧
     parteiImFolgeverfahren heute .anderes .ja .ja = some .nichtGeregelt := by decide
 
@@ -334,10 +347,9 @@ theorem feststellung_faelle :
     feststellung358 heute true .ja true .nein .nein = some (.gilt .feststellungsbescheid) ∧
     feststellung358 heute true .ja true .ja .ja = some (.gilt .keinFeststellungsbescheid) ∧
     feststellung358 heute true .ja true .nein .ja = some (.gilt .unterbrechenUndVerfahren348) ∧
-    feststellung358 heute true .ja true .offen .nein = some (.gilt .offen) ∧
+    feststellung358 heute true .ja true .offen .nein = some (.gilt .offen) ∧ feststellung358 heute true .ja true .offen .ja = some (.gilt .offen) ∧
     feststellung358 heute false .ja true .nein .nein = some .nichtGeregelt ∧ feststellung358 heute true .ja false .nein .nein = some .nichtGeregelt ∧
     feststellung358 heute true .nein true .nein .nein = some .nichtGeregelt ∧
-    praejudiziertSpaetereFeststellungen heute = some false ∧
     abs1Sinngemaess heute true .verordnungNach82 = some (.gilt true) ∧ abs1Sinngemaess heute true .abschnitt8aSchwereUnfaelle = some (.gilt true) ∧
     abs1Sinngemaess heute false .verordnungNach82 = some .nichtGeregelt := by decide
 
@@ -347,7 +359,7 @@ theorem anschluss_348 :
 
 set_option maxRecDepth 20000 in
 /-- **Satz (letzter Tag, Anschlag, Zustimmung):** Am letzten Tag läuft die Frist noch; mit Zustimmung ist die offene Besichtigung erlaubt. -/
-theorem rand_faelle :
+theorem bevollmaechtigter_frist_letzter_tag :
     bevollmaechtigtenstand ⟨2026, 3, 16⟩ ⟨2026, 3, 16⟩ none = some .fristLaeuft := by decide
 
 set_option maxRecDepth 20000 in
@@ -358,7 +370,7 @@ theorem inhalt_faelle :
     parteistellung356 ⟨2026, 12, 25⟩ ⟨false, true, true, true, false⟩ .ja stumm beginn = some .ja := by decide
 
 /-- **Satz (Beginn jeder Fassung):** Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und am Tag davor nicht. -/
-theorem beginn_je_funktion :
+theorem nachbarverfahren_beginn_je_funktion :
     (∀ (a : Aushang), (fehlendeWege ⟨2013, 5, 29⟩ a).isSome = true ∧ fehlendeWege ⟨2013, 5, 28⟩ a = none) ∧
     (∀ (vorhanden : List Inhalt), (fehlenderInhalt ⟨2013, 5, 29⟩ vorhanden).isSome = true ∧ fehlenderInhalt ⟨2013, 5, 28⟩ vorhanden = none) ∧
     (∀ (eigentuemerEinesBetroffenenHauses : Bool), (anschlagZuDulden ⟨2013, 5, 29⟩ eigentuemerEinesBetroffenenHauses).isSome = true ∧ anschlagZuDulden ⟨2013, 5, 28⟩ eigentuemerEinesBetroffenenHauses = none) ∧
@@ -370,8 +382,7 @@ theorem beginn_je_funktion :
     (∀ (fristEnde : Datum) (namhaftGemachtAm : Option Datum), (bevollmaechtigtenstand ⟨1997, 7, 1⟩ fristEnde namhaftGemachtAm).isSome = true ∧ bevollmaechtigtenstand ⟨1997, 6, 30⟩ fristEnde namhaftGemachtAm = none) ∧
     (∀ (privatrechtlich : Wertung) (einigungErzielt : Bool), (privatrechtlicheEinwendung ⟨1994, 3, 19⟩ privatrechtlich einigungErzielt).isSome = true ∧ privatrechtlicheEinwendung ⟨1994, 3, 18⟩ privatrechtlich einigungErzielt = none) ∧
     (∀ (antragDesInhabers : Bool) (umstaendeBekannt : Wertung) (inhaberBezweifelt : Bool) (genehmigungspflichtOffenkundig zweifelAnAnwendbarkeit : Wertung), (feststellung358 ⟨2015, 7, 10⟩ antragDesInhabers umstaendeBekannt inhaberBezweifelt genehmigungspflichtOffenkundig zweifelAnAnwendbarkeit).isSome = true ∧ feststellung358 ⟨2015, 7, 9⟩ antragDesInhabers umstaendeBekannt inhaberBezweifelt genehmigungspflichtOffenkundig zweifelAnAnwendbarkeit = none) ∧
-    ((praejudiziertSpaetereFeststellungen ⟨2015, 7, 10⟩).isSome = true ∧ praejudiziertSpaetereFeststellungen ⟨2015, 7, 9⟩ = none) ∧
     (∀ (antragDesInhabers : Bool) (g : Gegenstand358), (abs1Sinngemaess ⟨2015, 7, 10⟩ antragDesInhabers g).isSome = true ∧ abs1Sinngemaess ⟨2015, 7, 9⟩ antragDesInhabers g = none) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> exact ⟨rfl, rfl⟩
 
 end AustrianLawLean.GewO.Nachbarn356
