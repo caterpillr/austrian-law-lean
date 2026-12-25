@@ -6,9 +6,6 @@ import AustrianLawLean.SbgOBG.Bewilligung
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20000004, abgerufen am 25. Dezember 2026. § 29 (`LSB40000211`), § 30
 (`LSB40010340`), § 31 (`LSB40000213`), § 32 (`LSB40006177`), § 33 (`LSB40010341`), § 34 (`LSB40000216`).
 
-**Geltungsbeginn:** wie in `SbgOBG.Bewilligung` (`SbgOBG.Bewilligung.geltungsbeginn`, 1. August 2025), vorsichtshalber auch für
-die älteren Fassungen dieses Abschnitts. Vor diesem Tag geben alle Funktionen `none`.
-
 Zitate:
 * **§ 30 Abs 2 Sätze 1 und 4:** „Bauten im Ensembleschutzgebiet, für die gemäß § 59 Abs. 1 ROG 2009 ein Erhaltungsgebot gilt,
   gelten jedenfalls als charakteristische Bauten im Sinn des Abs. 1.“ „Bis zu der den Bau betreffenden Feststellung, längstens
@@ -34,6 +31,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   die Bestimmung nicht (`offen`). Eine ergangene Feststellung gilt, auch wenn sie nach der Frist erging. Fällt das Fristende auf
   einen freien Tag, ist der Tag danach `offen`.
 * § 30 Abs 3 Satz 2 nennt nur den Abbruch ‚solcher Bauten‘, nicht die Beseitigung einzelner Bauteile.
+
+## Geltungsbeginn
+
+Wie in `SbgOBG.Bewilligung` (`SbgOBG.Bewilligung.geltungsbeginn`, 1. August 2025), vorsichtshalber auch für die älteren
+Fassungen dieses Abschnitts. Vor diesem Tag geben alle Funktionen `none`. Gelesen: §§ 39 bis 41 (Inkrafttreten und Übergang).
 
 ## Rechtsprechung
 
@@ -80,7 +82,7 @@ structure Bau where
 /-- § 30 Abs 2: Gilt der Bau am Tag `heute` als charakteristisch? `verordnungSeit`: Inkrafttreten der Verordnung. `none`: `heute`
 vor `geltungsbeginn` oder vor dem Inkrafttreten der Verordnung. -/
 def charakteristisch (b : Bau) (verordnungSeit heute : Datum) : Option Wertung :=
-  if heute.toTag < verordnungSeit.toTag then none else geltend heute <|
+  if Datum.lt heute verordnungSeit then none else geltend heute <|
     if b.erhaltungsgebotRog || b.verordnungNurDieser then .ja
     else if b.bezeichnetAlsNicht then .nein
     else match b.feststellung with
@@ -93,14 +95,14 @@ def charakteristisch (b : Bau) (verordnungSeit heute : Datum) : Option Wertung :
 /-- **Jedenfalls:** Ein Erhaltungsgebot nach dem Raumordnungsgesetz macht den Bau charakteristisch, gleich was die Verordnung
 bezeichnet oder die Baubehörde festgestellt hat. -/
 theorem erhaltungsgebot_schlaegt_bezeichnung (b : Bau) (v h : Datum) (hr : b.erhaltungsgebotRog = true)
-    (hv : ¬ h.toTag < v.toTag) (hg : ¬ h.toTag < geltungsbeginn.toTag) : charakteristisch b v h = some .ja := by
+    (hv : ¬ Datum.lt h v = true) (hg : ¬ h.toTag < geltungsbeginn.toTag) : charakteristisch b v h = some .ja := by
   unfold charakteristisch geltend
   rw [ite_eq_right hv, ite_eq_right hg, hr]
   rfl
 
 /-- **Drei Jahre Schonfrist:** Ohne Feststellung und ohne Bezeichnung nach § 29 Abs 2 gilt der Bau bis zum Fristende als charakteristisch. -/
 theorem bis_fristende_charakteristisch (b : Bau) (v h : Datum) (hb : b.bezeichnetAlsNicht = false) (hf : b.feststellung = none)
-    (hv : ¬ h.toTag < v.toTag) (hg : ¬ h.toTag < geltungsbeginn.toTag)
+    (hv : ¬ Datum.lt h v = true) (hg : ¬ h.toTag < geltungsbeginn.toTag)
     (hfr : rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre v 3) h = .ja) : charakteristisch b v h = some .ja := by
   unfold charakteristisch geltend
   rw [ite_eq_right hv, ite_eq_right hg, hb, hf, hfr]
@@ -108,9 +110,9 @@ theorem bis_fristende_charakteristisch (b : Bau) (v h : Datum) (hb : b.bezeichne
 
 /-- § 30 Abs 1: Ist der Bauteil eines Baues im Ensembleschutzgebiet zu erhalten? Die äußere Gestalt charakteristischer Bauten;
 nicht in Erscheinung tretende Teile, soweit es für die äußere Gestalt erforderlich ist. `none`: vor `geltungsbeginn`. -/
-def erhaltungspflichtCharakteristisch (tag : Datum) (charakteristisch : Wertung) (sichtbar : Bool)
+def erhaltungspflichtCharakteristisch (stichtag : Datum) (charakteristisch : Wertung) (sichtbar : Bool)
     (erforderlichFuerAeusseres : Wertung) : Option Wertung :=
-  geltend tag (Wertung.und charakteristisch (if sichtbar then .ja else erforderlichFuerAeusseres))
+  geltend stichtag (Wertung.und charakteristisch (if sichtbar then .ja else erforderlichFuerAeusseres))
 
 /-- Was soll beseitigt werden? -/
 inductive Beseitigung where
@@ -124,33 +126,33 @@ inductive Beseitigung where
 Bewilligung nach § 31 Abs 1 nicht)? Nur wenn die Instandhaltung nicht allgemein
 wirtschaftlich vertretbar erscheint; der Abbruch des Baues auch bei Einsturzgefahr oder technisch unbehebbarer Baufälligkeit.
 `none`: vor `geltungsbeginn`. -/
-def ausserhalbBeseitigungsverbot (tag : Datum) (was : Beseitigung) (instandhaltungUnvertretbar einsturzgefahr technischUnmoeglich : Wertung) :
+def ausserhalbBeseitigungsverbot (stichtag : Datum) (was : Beseitigung) (instandhaltungUnvertretbar einsturzgefahr technischUnmoeglich : Wertung) :
     Option Wertung :=
-  geltend tag <|
+  geltend stichtag <|
     match was with
     | .abbruchBau => Wertung.oder instandhaltungUnvertretbar (Wertung.oder einsturzgefahr technischUnmoeglich)
     | .bauteil => instandhaltungUnvertretbar
 
 /-- **Bauteil ohne Einsturzausnahme:** Die Einsturzgefahr ändert beim einzelnen Bauteil nichts. -/
-theorem bauteil_keine_einsturzausnahme (tag : Datum) (u e f t : Wertung) :
-    ausserhalbBeseitigungsverbot tag .bauteil u e t = ausserhalbBeseitigungsverbot tag .bauteil u f t := rfl
+theorem bauteil_keine_einsturzausnahme (stichtag : Datum) (u e f t : Wertung) :
+    ausserhalbBeseitigungsverbot stichtag .bauteil u e t = ausserhalbBeseitigungsverbot stichtag .bauteil u f t := rfl
 
 /-- § 30 Abs 4: Ist die Änderung zulässig? Nur wenn ohne Bedeutung für das Gepräge **und** harmonisch eingefügt („nur insoweit …“:
 notwendige Bedingung, `nein` oder `offen`). `none`: vor `geltungsbeginn`. -/
-def aenderungZulaessig (tag : Datum) (ohneBedeutung fuegtSichEin : Wertung) : Option Wertung :=
-  geltend tag (match Wertung.und ohneBedeutung fuegtSichEin with | .nein => .nein | _ => .offen)
+def aenderungZulaessig (stichtag : Datum) (ohneBedeutung fuegtSichEin : Wertung) : Option Wertung :=
+  geltend stichtag (match Wertung.und ohneBedeutung fuegtSichEin with | .nein => .nein | _ => .offen)
 
 /-- § 31 Abs 1: Bedarf es einer Bewilligung der Baubehörde? Beseitigung erhaltener Bauteile (auch Abbruch) und im Orts- oder
 Stadtbild wahrnehmbare Änderungen eines charakteristischen Baues. `none`: vor `geltungsbeginn` oder der Bau ist nicht
 charakteristisch (dann regelt § 31 nichts). -/
-def baubewilligungNoetig (tag : Datum) (charakteristisch beseitigt aenderungWahrnehmbar : Bool) : Option Bool :=
-  geltend tag (if charakteristisch then some (beseitigt || aenderungWahrnehmbar) else none) |>.join
+def baubewilligungNoetig (stichtag : Datum) (charakteristisch beseitigt aenderungWahrnehmbar : Bool) : Option Bool :=
+  geltend stichtag (if charakteristisch then some (beseitigt || aenderungWahrnehmbar) else none) |>.join
 
 /-- § 32 Abs 2: Darf für Neubauten, Erneuerung, Zu- und Aufbauten bewilligt werden? Nur wenn die harmonische Einfügung
 sichergestellt erscheint (notwendige Bedingung: `nein` oder `offen`). `none`: vor
 `geltungsbeginn`. -/
-def neubauBewilligen (tag : Datum) (sichergestellt : Wertung) : Option Wertung :=
-  geltend tag (match sichergestellt with | .nein => .nein | _ => .offen)
+def neubauBewilligen (stichtag : Datum) (sichergestellt : Wertung) : Option Wertung :=
+  geltend stichtag (match sichergestellt with | .nein => .nein | _ => .offen)
 
 /-- Muss die Baubehörde den Gestaltungsbeirat befassen? -/
 inductive Beirat where
@@ -162,13 +164,13 @@ inductive Beirat where
 
 /-- § 33: Ansuchen um Baubewilligung nach § 2 Abs 1 Z 1 BauPolG (`hauptfall`), das nicht nach § 8 Abs 1 BauPolG abzuweisen ist:
 Pflicht; sonstige Maßnahmen: darf. `none`: vor `geltungsbeginn`. -/
-def gestaltungsbeirat (tag : Datum) (hauptfall abzuweisen : Bool) : Option Beirat :=
-  geltend tag (if hauptfall then (if abzuweisen then .entfaellt else .pflicht) else .darf)
+def gestaltungsbeirat (stichtag : Datum) (hauptfall abzuweisen : Bool) : Option Beirat :=
+  geltend stichtag (if hauptfall then (if abzuweisen then .entfaellt else .pflicht) else .darf)
 
 /-- § 34 Abs 2: Ist die Ankündigung zu Reklamezwecken (auch eine nicht nur geringfügige Änderung) im Ensembleschutzgebiet zu
 untersagen? `none`: vor `geltungsbeginn`. -/
-def ankuendigungZuUntersagen (tag : Datum) (beeintraechtigt wahrnehmbarkeitErheblichVermindert : Wertung) : Option Wertung :=
-  geltend tag (Wertung.oder beeintraechtigt wahrnehmbarkeitErheblichVermindert)
+def ankuendigungZuUntersagen (stichtag : Datum) (beeintraechtigt wahrnehmbarkeitErheblichVermindert : Wertung) : Option Wertung :=
+  geltend stichtag (Wertung.oder beeintraechtigt wahrnehmbarkeitErheblichVermindert)
 
 /-! ## Grenzfälle -/
 

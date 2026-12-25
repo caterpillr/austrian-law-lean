@@ -9,9 +9,6 @@ Fassung: RIS, Landesrecht Tirol, Gesetzesnummer 20000845, abgerufen am 25. Dezem
 (`LTI40051494`), § 19 (`LTI40055124`), § 21 (`LTI40055125`), § 22 (`LTI40051497`), § 23a (`LTI40055127`), § 24
 (`LTI40049833`), § 25 (`LTI40045077`).
 
-**Geltungsbeginn:** wie in `TirOBG.Bewilligung` (`TirOBG.Bewilligung.geltungsbeginn`, 7. Juli 2026). Vor diesem Tag geben alle
-Funktionen `none`.
-
 Zitate:
 * **§ 5 Abs 3:** „Die Behörde hat über Vorhaben zur Anbringung von Solarenergieanlagen mit einer Engpassleistung von maximal
   11 kW spätestens innerhalb von einem Monat nach dem Einlangen des vollständigen Bauansuchens zu entscheiden. Ergeht innerhalb
@@ -38,6 +35,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (`Grundlagen.Fristende.endeAvgOderArt5`); ebenso die von der Behörde gesetzte Frist des Abs 2.
 * § 24 Abs 2 letzter Satz: Für Werbeeinrichtungen nach § 17 Abs 1 lit f gilt § 57 Tiroler Bauordnung 2022; das Modell antwortet
   dann nicht (`nichtGeregelt`).
+
+## Geltungsbeginn
+
+Wie in `TirOBG.Bewilligung` (`TirOBG.Bewilligung.geltungsbeginn`, 7. Juli 2026). Vor diesem Tag geben alle Funktionen `none`.
+Gelesen: § 45 (Übergangsbestimmungen).
 
 ## Rechtsprechung
 
@@ -98,7 +100,8 @@ def solarfiktion (eingang : Datum) (leistungW anlageW anschlussW : Nat) (entschi
       let e := fristende (Datum.plusMonate eingang 1)
       match entschiedenAm with
       | some d =>
-        if d.toTag ≤ e.frueh then .keineFiktion
+        if d.jahr < 2000 then .offen
+        else if d.toTag ≤ e.frueh then .keineFiktion
         else if d.toTag ≤ e.spaet then .offen
         else .giltAlsErteilt
       | none =>
@@ -144,9 +147,9 @@ inductive Art where
 (lit b, mit Zusammenhang im Inneren); `wirkungErhalten` (lit c); für Antennen und Solar genügt auch `imWesentlichen` und kein
 weniger beeinträchtigender Standort, der rechtlich, technisch und wirtschaftlich vertretbar ist (`keineAlternative`). `none`:
 vor `geltungsbeginn`. -/
-def erteilenGebaeude (tag : Datum) (art : Art) (fuegtSichEin elementeErhalten wirkungErhalten imWesentlichen
+def erteilenGebaeude (stichtag : Datum) (art : Art) (fuegtSichEin elementeErhalten wirkungErhalten imWesentlichen
     keineAlternative : Wertung) : Option Wertung :=
-  geltend tag <|
+  geltend stichtag <|
     match art with
     | .zubau => fuegtSichEin
     | .umbau => elementeErhalten
@@ -154,8 +157,8 @@ def erteilenGebaeude (tag : Datum) (art : Art) (fuegtSichEin elementeErhalten wi
     | .sonstige true => Wertung.oder wirkungErhalten (Wertung.und imWesentlichen keineAlternative)
 
 /-- **Die Ausweichregel hilft nur Antennen und Solar:** Für andere Maßnahmen zählt allein, ob die Wirkung erhalten bleibt. -/
-theorem ausweichregel_nur_anlagen (tag : Datum) (f e w i a i' a' : Wertung) :
-    erteilenGebaeude tag (.sonstige false) f e w i a = erteilenGebaeude tag (.sonstige false) f e w i' a' := rfl
+theorem ausweichregel_nur_anlagen (stichtag : Datum) (f e w i a i' a' : Wertung) :
+    erteilenGebaeude stichtag (.sonstige false) f e w i a = erteilenGebaeude stichtag (.sonstige false) f e w i' a' := rfl
 
 /-- Welche lit des § 19 Abs 1 trifft das Vorhaben? -/
 inductive Zonenvorhaben where
@@ -173,9 +176,9 @@ inductive Zonenvorhaben where
 Einfügen in Straßenbild, Dachlandschaft, Baufluchten, Bauhöhen und Fassaden) und bei charakteristischen Gebäuden überdies lit b oder c
 (`gebaeude`). In der Ensembleschutzzone (§ 20) müssen auch Sichtbeziehungen und Raumwirkungen gewahrt sein. Gilt nicht für
 Antennen nach § 17 Abs 1 lit d Z 1 und lit g und Solaranlagen nach lit d Z 4 (§ 19 Abs 3). `none`: vor `geltungsbeginn`. -/
-def erteilenZone (tag : Datum) (v : Zonenvorhaben) (ensembleschutzzone : Bool)
+def erteilenZone (stichtag : Datum) (v : Zonenvorhaben) (ensembleschutzzone : Bool)
     (beeintraechtigt strassenbild gebaeude sichtbeziehungenGewahrt : Wertung) : Option Wertung :=
-  geltend tag <|
+  geltend stichtag <|
     let lit : Wertung := match v with
       | .gebaeude => strassenbild
       | .zubauCharakteristisch | .umbauCharakteristisch => Wertung.und strassenbild gebaeude
@@ -185,22 +188,22 @@ def erteilenZone (tag : Datum) (v : Zonenvorhaben) (ensembleschutzzone : Bool)
 
 /-- **Charakteristisch braucht beides:** Fügt sich der Zubau nicht ins Straßenbild ein, hilft auch die beste Einfügung ins Gebäude
 nicht. -/
-theorem zubau_braucht_strassenbild (tag : Datum) (e : Bool) (b g s : Wertung) (hg : ¬ tag.toTag < geltungsbeginn.toTag) :
-    erteilenZone tag .zubauCharakteristisch e b .nein g s = some .nein := by
+theorem zubau_braucht_strassenbild (stichtag : Datum) (e : Bool) (b g s : Wertung) (hg : ¬ stichtag.toTag < geltungsbeginn.toTag) :
+    erteilenZone stichtag .zubauCharakteristisch e b .nein g s = some .nein := by
   unfold erteilenZone geltend
   rw [ite_eq_right hg]
   cases e <;> cases b <;> cases g <;> cases s <;> rfl
 
 /-- § 19 Abs 2: Abbruch eines **nicht** charakteristischen Gebäudes in der Schutzzone. `denkmal`: denkmalgeschützt;
 `denkmalBewilligt`: rechtskräftige denkmalschutzrechtliche Bewilligung liegt vor. `none`: vor `geltungsbeginn`. -/
-def abbruchZone (tag : Datum) (denkmal denkmalBewilligt : Bool) (beeintraechtigt : Wertung) : Option Wertung :=
-  geltend tag <|
+def abbruchZone (stichtag : Datum) (denkmal denkmalBewilligt : Bool) (beeintraechtigt : Wertung) : Option Wertung :=
+  geltend stichtag <|
     if denkmal && !denkmalBewilligt then .nein else Wertung.nicht beeintraechtigt
 
 /-- **Denkmalschutz geht vor:** Ohne rechtskräftige Bewilligung darf nicht abgebrochen werden, auch wenn nichts beeinträchtigt
 wird. -/
-theorem denkmal_ohne_bewilligung (tag : Datum) (b : Wertung) (hg : ¬ tag.toTag < geltungsbeginn.toTag) :
-    abbruchZone tag true false b = some .nein := by
+theorem denkmal_ohne_bewilligung (stichtag : Datum) (b : Wertung) (hg : ¬ stichtag.toTag < geltungsbeginn.toTag) :
+    abbruchZone stichtag true false b = some .nein := by
   unfold abbruchZone geltend
   rw [ite_eq_right hg]
   rfl
@@ -209,14 +212,14 @@ theorem denkmal_ohne_bewilligung (tag : Datum) (b : Wertung) (hg : ¬ tag.toTag 
 
 /-- § 21 Abs 3: Nach dem Erlöschen der Bewilligung sind bereits errichtete Teile zu beseitigen; kommt der Inhaber dem nicht nach,
 hat die Behörde es mit Bescheid aufzutragen. Ergebnis: Ist ein Auftrag zu erlassen? `none`: vor `geltungsbeginn`. -/
-def beseitigungsauftragNachErloeschen (tag : Datum) (erloschen errichteteTeile beseitigt wiederhergestellt : Bool) :
+def beseitigungsauftragNachErloeschen (stichtag : Datum) (erloschen errichteteTeile beseitigt wiederhergestellt : Bool) :
     Option Bool :=
-  geltend tag (erloschen && errichteteTeile && !(beseitigt && wiederhergestellt))
+  geltend stichtag (erloschen && errichteteTeile && !(beseitigt && wiederhergestellt))
 
 /-- § 22 Abs 5: Darf die Behörde den elektronischen Antrag zurückweisen? Nur wenn verlangte physische Ausfertigungen nicht
 fristgerecht kamen **und** das Verfahren deshalb nicht fortgesetzt werden kann. `none`: vor `geltungsbeginn`. -/
-def zurueckweisenDarf (tag : Datum) (ausfertigungenVerlangt fristgerechtUebermittelt fortsetzbar : Bool) : Option Bool :=
-  geltend tag (ausfertigungenVerlangt && !fristgerechtUebermittelt && !fortsetzbar)
+def zurueckweisenDarf (stichtag : Datum) (ausfertigungenVerlangt fristgerechtUebermittelt fortsetzbar : Bool) : Option Bool :=
+  geltend stichtag (ausfertigungenVerlangt && !fristgerechtUebermittelt && !fortsetzbar)
 
 /-! ## § 24: Herstellung des gesetzmäßigen Zustandes -/
 
@@ -284,9 +287,9 @@ def auftragNachAusfuehrung (heute : Datum) (bewilligungsbeduerftigeAbweichung we
 Anlagen in Ensembleschutzzonen; `vorlaeufig`: schon ab Zustellung der Mitteilung nach § 6 Abs 1 (§ 7 Abs 2) oder während der
 vorläufigen Bewilligungspflicht für im Entwurf als charakteristisch festgelegte Gebäude und für Ensembleschutzzonen (§ 18 Abs 1);
 `erhalten`: die typischen architektonischen Elemente sind erhalten. `none`: vor `geltungsbeginn`. -/
-def instandsetzungsauftrag (tag : Datum) (charakteristisch ensembleschutzzone vorlaeufig : Bool) (erhalten : Wertung) :
+def instandsetzungsauftrag (stichtag : Datum) (charakteristisch ensembleschutzzone vorlaeufig : Bool) (erhalten : Wertung) :
     Option Wertung :=
-  geltend tag (if charakteristisch || ensembleschutzzone || vorlaeufig then Wertung.nicht erhalten else .nein)
+  geltend stichtag (if charakteristisch || ensembleschutzzone || vorlaeufig then Wertung.nicht erhalten else .nein)
 
 /-! ## Grenzfälle -/
 
