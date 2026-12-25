@@ -21,8 +21,10 @@ gilt nicht bei einer Sammelbestattung nach § 16 Abs. 2.“ Abs 3 (Auszug): „M
 Urne beigesetzt bzw. verwahrt werden soll, können die Aschenreste (Urne) auch außerhalb eines Friedhofes, eines Urnenhaines
 oder einer Urnenhalle beigesetzt bzw. verwahrt werden. Diese Bewilligung ist zu erteilen, wenn mit Sicherheit erwartet
 werden kann, dass sie nicht missbraucht wird und die beabsichtigte Beisetzungs- bzw. Verwahrungsart nicht gegen Anstand und
-gute Sitten verstößt.“ Abs 5: „Das Vergraben oder Verstreuen der Asche von Verstorbenen ist nur in dafür genehmigten
-Bestattungsanlagen zulässig“.
+gute Sitten verstößt.“ Abs 2: „Die Bestimmungen des Abs. 1 gelten nicht für Aschenreste von Leichenteilen und abgetrennten
+menschlichen Körperteilen. Solche Aschenreste dürfen jedoch nicht mit Aschenresten eingeäscherter Leichen vermischt werden.“
+Abs 5: „Das Vergraben oder Verstreuen der Asche von Verstorbenen ist nur in dafür genehmigten Bestattungsanlagen zulässig; dabei
+sind die Bestimmungen über die Vermischung von Aschenresten bzw. deren Verwahrung in Urnen nicht anzuwenden.“
 
 **§ 29:** Abs 1: „Die Enterdigung einer bereits beigesetzten Leiche zum Zwecke der Umbettung oder Überführung bedarf einer
 Bewilligung der für den Friedhof zuständigen Gemeinde, auf welchem die Leiche bestattet ist; ausgenommen hievon sind
@@ -58,8 +60,11 @@ Stammfassung gleich.
 
 ## Rechnung (Lesarten)
 
-* Enterdigung aus anderem Zweck als Umbettung oder Überführung (§ 29 Abs 1 nennt nur diese): `nichtGeregelt`. § 17 Abs 1
-  ist nach Abs 2 Satz 2 sinngemäß anzuwenden (wer bestimmt, siehe `StmkLBG/Angehoerige.lean`), hier nicht gerechnet.
+* Enterdigung aus anderem Zweck als Umbettung oder Überführung (§ 29 Abs 1 nennt nur diese): `nichtGeregelt`.
+* § 17 Abs 1 ist nach § 24 Abs 3 und § 29 Abs 2 sinngemäß anzuwenden: Ob der Antrag dem danach maßgeblichen Willen (der
+  verstorbenen Person, sonst der Berechtigten) entspricht, ist eine Wertung (`willeGewahrt`); wer berechtigt ist, steht in
+  `StmkLBG/Angehoerige.lean`.
+* § 21 Abs 3 Satz 3: § 33 Abs 1 bis 4 gilt sinngemäß; ob diese Voraussetzungen erfüllt sind, ist eine Wertung.
 * § 21 Abs 3: „kann nur erteilt werden, wenn“ nennt notwendige Bedingungen; sind sie erfüllt, sagt das Modell nur
   `moeglich`.
 * § 24 Abs 3: „ist zu erteilen, wenn“: sind beide Bedingungen erfüllt, ist zu erteilen; sonst sagt das Modell nur, dass
@@ -73,8 +78,16 @@ Stammfassung gleich.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach
-‚Leichenbestattungsgesetz Steiermark‘ (Treffer nur zum Tiroler Gemeindesanitätsdienstgesetz).
+Zum Gesetz 2010 keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 2026 bei Vwgh, Lvwg, Vfgh und
+Justiz nach ‚Leichenbestattungsgesetz Steiermark‘ und bei Vwgh nach der Norm ‚LeichenbestattungsG Stmk‘.
+
+Zum **Vorgängergesetz 1992** (nicht zur geltenden Fassung ergangen):
+
+* VwGH 14. Mai 2009, 2008/11/0201 (ECLI:AT:VWGH:2009:2008110201.X01), zu § 23 Abs 4 StLBG 1992 (Urne außerhalb eines
+  Friedhofs): »Primär ist also der Wille des Verstorbenen zu respektieren, soweit dies mit den bestehenden
+  öffentlich-rechtlichen Vorschriften vereinbar ist.«
+* VwGH 22. April 2008, 2008/11/0025 (ECLI:AT:VWGH:2008:2008110025.X04), zu § 23 Abs 1 und 3 StLBG 1992: Ein Verstreuen der
+  Asche über dem Meer war nicht zulässig. Das Gesetz 2010 regelt Vergraben und Verstreuen nun selbst (§ 24 Abs 5).
 
 ## Befunde
 
@@ -127,21 +140,24 @@ inductive Privatstaette where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 3 Satz 2: Pietät, keine Gesundheitsgefahr, keine nachteiligen optischen Auswirkungen auf Nachbargrundstücke, keine
-entgegenstehenden öffentlichen Interessen. -/
-def privatstaette (stichtag : Datum) (pietaet gefahrAusgeschlossen optikAusgeschlossen interessenFrei : Wertung) :
+/-- § 21 Abs 3 Satz 2 und 3: Pietät, keine Gesundheitsgefahr, keine nachteiligen optischen Auswirkungen auf Nachbargrundstücke,
+keine entgegenstehenden öffentlichen Interessen; `paragraph33`: die sinngemäß anzuwendenden Voraussetzungen des § 33 Abs 1 bis 4. -/
+def privatstaette (stichtag : Datum) (pietaet gefahrAusgeschlossen optikAusgeschlossen interessenFrei paragraph33 : Wertung) :
     Option Privatstaette :=
   ab inKraft stichtag <|
-    match Wertung.und pietaet (Wertung.und gefahrAusgeschlossen (Wertung.und optikAusgeschlossen interessenFrei)) with
+    match Wertung.und (Wertung.und pietaet (Wertung.und gefahrAusgeschlossen (Wertung.und optikAusgeschlossen interessenFrei)))
+      paragraph33 with
     | .ja => .moeglich
     | .nein => .zuVersagen
     | .offen => .offen
 
 /-! ## § 24: Aschenreste -/
 
-/-- § 24 Abs 1 Satz 3 und 4: Dürfen die Aschenreste mehrerer Leichen vermischt werden? `sammelbestattung`: § 16 Abs 2. -/
-def vermischenZulaessig (stichtag : Datum) (sammelbestattung : Bool) : Option Bool :=
-  ab inKraft stichtag sammelbestattung
+/-- § 24 Abs 1 Satz 3 und 4, Abs 2 und Abs 5: Dürfen Aschenreste vermischt werden? `sammelbestattung`: § 16 Abs 2;
+`vergrabenOderVerstreuen`: in einer dafür genehmigten Bestattungsanlage (Abs 5); `nurLeichenteile`: es sind ausschließlich
+Aschenreste von Leichenteilen oder abgetrennten Körperteilen (Abs 2). -/
+def vermischenZulaessig (stichtag : Datum) (sammelbestattung vergrabenOderVerstreuen nurLeichenteile : Bool) : Option Bool :=
+  ab inKraft stichtag (sammelbestattung || vergrabenOderVerstreuen || nurLeichenteile)
 
 /-- § 24 Abs 5: Vergraben oder Verstreuen der Asche nur in dafür genehmigten Bestattungsanlagen. -/
 def vergrabenVerstreuenZulaessig (stichtag : Datum) (genehmigteAnlage : Bool) : Option Bool :=
@@ -154,10 +170,11 @@ inductive Urnenantrag where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 3 Satz 3: `keinMissbrauch`: mit Sicherheit zu erwarten; `anstandGewahrt`: nicht gegen Anstand und gute Sitten. -/
-def urneAusserhalb (stichtag : Datum) (keinMissbrauch anstandGewahrt : Wertung) : Option Urnenantrag :=
+/-- § 24 Abs 3 Satz 3 und 4: `keinMissbrauch`: mit Sicherheit zu erwarten; `anstandGewahrt`: nicht gegen Anstand und gute Sitten;
+`willeGewahrt`: entspricht dem nach § 17 Abs 1 maßgeblichen Willen. -/
+def urneAusserhalb (stichtag : Datum) (keinMissbrauch anstandGewahrt willeGewahrt : Wertung) : Option Urnenantrag :=
   ab inKraft stichtag <|
-    match Wertung.und keinMissbrauch anstandGewahrt with
+    match Wertung.und keinMissbrauch (Wertung.und anstandGewahrt willeGewahrt) with
     | .ja => .zuErteilen
     | .nein => .keinAnspruch
     | .offen => .offen
@@ -176,15 +193,16 @@ inductive Enterdigung where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 1 und 2. `bedenken`: sanitätspolizeiliche Bedenken (Wertung). -/
-def enterdigung (stichtag : Datum) (behoerdlich umbettungOderUeberfuehrung : Bool) (bedenken : Wertung) :
+/-- § 29 Abs 1 und 2. `bedenken`: sanitätspolizeiliche Bedenken (Wertung); `willeGewahrt`: entspricht dem nach § 17 Abs 1
+maßgeblichen Willen (Abs 2 Satz 2). -/
+def enterdigung (stichtag : Datum) (behoerdlich umbettungOderUeberfuehrung : Bool) (bedenken willeGewahrt : Wertung) :
     Option Enterdigung :=
   ab inKraft stichtag <|
     if behoerdlich then .behoerdlich
     else if !umbettungOderUeberfuehrung then .nichtGeregelt
-    else match bedenken with
-      | .nein => .moeglich
-      | .ja => .zuVersagen
+    else match Wertung.und (Wertung.nicht bedenken) willeGewahrt with
+      | .ja => .moeglich
+      | .nein => .zuVersagen
       | .offen => .offen
 
 /-- § 30 Abs 1: Wer darf enterdigen? `grabarbeitenBisZumSarg`: nur Grabarbeiten, `beauftragt`: vom Rechtsträger beauftragt. -/
@@ -237,7 +255,11 @@ Verlängerung (Abs 2); `zustellbar`: Abgabestelle im Inland oder eine der Altern
 def genehmigt (v : Verfahren) (stichtag antrag : Datum) (bescheid zustellbar : Bool) (verlaengertBis : Option Datum) :
     Option Wertung :=
   ab inKraft antrag <|
-    let ende := verlaengertBis.getD (antrag.plusMonate 3)
+    -- Abs 2 erlaubt nur eine Verlängerung: ein früheres Datum verkürzt die Frist nicht.
+    let regel := antrag.plusMonate 3
+    let ende := match verlaengertBis with
+      | some v => if Datum.lt regel v then v else regel
+      | none => regel
     let lauf : Wertung := if bescheid || !zustellbar then .nein else nachFristende ende stichtag
     match v with
     | .aufbahrungshalle =>
@@ -261,28 +283,34 @@ theorem erddeckung_grenzen :
 
 /-- Ohne ausgeschlossene Gesundheitsgefahr wird die private Begräbnisstätte versagt. -/
 theorem gefahr_versagt_privatstaette (d : Datum) (p o i : Wertung) (h : Datum.le inKraft d = true) :
-    privatstaette d p .nein o i = some .zuVersagen := by
-  have e : Wertung.und p (Wertung.und .nein (Wertung.und o i)) = .nein := by
+    privatstaette d p .nein o i .ja = some .zuVersagen := by
+  have e : Wertung.und (Wertung.und p (Wertung.und .nein (Wertung.und o i))) .ja = .nein := by
     cases p <;> cases o <;> cases i <;> rfl
   simp [privatstaette, ab, h, e]
 
 /-- Private Begräbnisstätte, Aschenreste und Urne. -/
-example : privatstaette ⟨2026, 3, 1⟩ .ja .ja .ja .ja = some .moeglich ∧
-    privatstaette ⟨2026, 3, 1⟩ .ja .ja .nein .ja = some .zuVersagen ∧
-    privatstaette ⟨2026, 3, 1⟩ .ja .offen .ja .ja = some .offen ∧
-    vermischenZulaessig ⟨2026, 3, 1⟩ false = some false ∧ vermischenZulaessig ⟨2026, 3, 1⟩ true = some true ∧
+example : privatstaette ⟨2026, 3, 1⟩ .ja .ja .ja .ja .ja = some .moeglich ∧
+    privatstaette ⟨2026, 3, 1⟩ .ja .ja .nein .ja .ja = some .zuVersagen ∧
+    privatstaette ⟨2026, 3, 1⟩ .ja .offen .ja .ja .ja = some .offen ∧
+    privatstaette ⟨2026, 3, 1⟩ .ja .ja .ja .ja .nein = some .zuVersagen ∧
+    vermischenZulaessig ⟨2026, 3, 1⟩ false false false = some false ∧
+    vermischenZulaessig ⟨2026, 3, 1⟩ true false false = some true ∧
+    vermischenZulaessig ⟨2026, 3, 1⟩ false true false = some true ∧
+    vermischenZulaessig ⟨2026, 3, 1⟩ false false true = some true ∧
     vergrabenVerstreuenZulaessig ⟨2026, 3, 1⟩ false = some false ∧ vergrabenVerstreuenZulaessig ⟨2026, 3, 1⟩ true = some true ∧
-    urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja = some .zuErteilen ∧
-    urneAusserhalb ⟨2026, 3, 1⟩ .ja .nein = some .keinAnspruch ∧
-    urneAusserhalb ⟨2026, 3, 1⟩ .offen .ja = some .offen ∧
-    urneAusserhalb ⟨2010, 9, 16⟩ .ja .ja = none := by decide
+    urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja .ja = some .zuErteilen ∧
+    urneAusserhalb ⟨2026, 3, 1⟩ .ja .nein .ja = some .keinAnspruch ∧
+    urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja .nein = some .keinAnspruch ∧
+    urneAusserhalb ⟨2026, 3, 1⟩ .offen .ja .ja = some .offen ∧
+    urneAusserhalb ⟨2010, 9, 16⟩ .ja .ja .ja = none := by decide
 
 /-- § 29 und § 30. -/
-example : enterdigung ⟨2026, 3, 1⟩ false true .nein = some .moeglich ∧
-    enterdigung ⟨2026, 3, 1⟩ false true .ja = some .zuVersagen ∧
-    enterdigung ⟨2026, 3, 1⟩ false true .offen = some .offen ∧
-    enterdigung ⟨2026, 3, 1⟩ false false .nein = some .nichtGeregelt ∧
-    enterdigung ⟨2026, 3, 1⟩ true false .ja = some .behoerdlich ∧
+example : enterdigung ⟨2026, 3, 1⟩ false true .nein .ja = some .moeglich ∧
+    enterdigung ⟨2026, 3, 1⟩ false true .ja .ja = some .zuVersagen ∧
+    enterdigung ⟨2026, 3, 1⟩ false true .nein .nein = some .zuVersagen ∧
+    enterdigung ⟨2026, 3, 1⟩ false true .offen .ja = some .offen ∧
+    enterdigung ⟨2026, 3, 1⟩ false false .nein .ja = some .nichtGeregelt ∧
+    enterdigung ⟨2026, 3, 1⟩ true false .ja .nein = some .behoerdlich ∧
     enterdigenDarf ⟨2026, 3, 1⟩ false true true = some true ∧
     enterdigenDarf ⟨2026, 3, 1⟩ false false true = some false ∧
     gemeindeMussFriedhof ⟨2026, 3, 1⟩ .nein = some .ja ∧
@@ -294,7 +322,8 @@ example : uebertragungGenehmigt ⟨2026, 6, 2⟩ ⟨2026, 3, 2⟩ false = some .
     uebertragungGenehmigt ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ true = some .nein := by decide +kernel
 
 /-- § 35 Abs 1: Die Prüfung nach dem 3. Mai 2022: am 3. Mai 2025 noch rechtzeitig, am 4. Mai 2025 nicht; nach dem 27. Februar
-2026 ist die alte Frist schon abgelaufen (`offen`). Nach dem 1. März 2025 gelten sieben Jahre. -/
+2026 ist die alte Frist schon abgelaufen (`offen`). Liegt die letzte Prüfung am 27. Februar 2023 oder später, gelten für
+Prüfungen ab dem 27. Februar 2026 sieben Jahre (Beispiel: letzte Prüfung 3. März 2025). -/
 theorem pruefintervall_verlaengert :
     pruefungRechtzeitig ⟨2022, 5, 3⟩ ⟨2025, 5, 3⟩ = some .ja ∧
     pruefungRechtzeitig ⟨2022, 5, 3⟩ ⟨2025, 5, 6⟩ = some .nein ∧
@@ -316,6 +345,8 @@ example : genehmigt .urneAusserhalb ⟨2026, 6, 2⟩ ⟨2026, 3, 2⟩ false true
     genehmigt .urneAusserhalb ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ false true (some ⟨2026, 8, 3⟩) = some .nein ∧
     genehmigt .aufbahrungshalle ⟨2025, 6, 4⟩ ⟨2025, 3, 3⟩ false true none = some .ja ∧
     genehmigt .aufbahrungshalle ⟨2026, 3, 3⟩ ⟨2025, 12, 1⟩ false true none = some .offen ∧
+    genehmigt .urneAusserhalb ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ false true (some ⟨2026, 4, 1⟩) = some .ja ∧
+    genehmigt .urneAusserhalb ⟨2026, 6, 2⟩ ⟨2026, 3, 2⟩ false true (some ⟨2026, 4, 1⟩) = some .nein ∧
     genehmigt .urneAusserhalb ⟨2026, 6, 3⟩ ⟨2010, 9, 16⟩ false true none = none := by decide +kernel
 
 /-- § 41 Abs 1: Für Anträge zur Aufbahrungshalle seit dem 27. Februar 2026 gibt es keine Genehmigungsfiktion. -/

@@ -50,40 +50,45 @@ theorem frage_ktn_kirche :
     AustrianLawLean.KtnBStG.Totenbeschau.aufbahrungAusserhalb ⟨2026, 3, 1⟩ true .ja .ja = some .darfErteiltWerden := by decide
 
 /-- **Frage:** Sie wollen in der Steiermark die Urne zu Hause aufbewahren. Geht das?
-**Antwort:** Ja, mit Bewilligung der Gemeinde, und die ist zu erteilen, wenn mit Sicherheit kein Missbrauch zu erwarten ist
-und es nicht gegen Anstand und gute Sitten verstößt. -/
+**Antwort:** Ja, mit Bewilligung der Gemeinde, und die ist zu erteilen, wenn mit Sicherheit kein Missbrauch zu erwarten ist,
+es nicht gegen Anstand und gute Sitten verstößt und es dem Willen der verstorbenen Person (sonst der Berechtigten)
+entspricht. -/
 theorem frage_stmk_urne :
-    AustrianLawLean.StmkLBG.Grab.urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja = some .zuErteilen := by decide
+    AustrianLawLean.StmkLBG.Grab.urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja .ja = some .zuErteilen ∧
+    AustrianLawLean.StmkLBG.Grab.urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja .nein = some .keinAnspruch := by decide
 
 /-- **Frage:** Sie haben in der Steiermark eine Urne außerhalb eines Friedhofs beantragt und seit drei Monaten nichts gehört.
 Gilt der Antrag als bewilligt?
-**Antwort:** Ja, nach Ablauf von drei Monaten ab Einlangen eines mängelfreien Antrags, wenn die Behörde die Frist nicht
+**Antwort:** Ja, nach Ablauf von drei Monaten ab Einlangen eines mängelfreien schriftlichen Antrags, wenn die Behörde die Frist nicht
 verlängert hat und Sie im Inland zustellbar sind oder eine der Alternativen erfüllen. -/
 theorem frage_stmk_fiktion :
     AustrianLawLean.StmkLBG.Grab.genehmigt .urneAusserhalb ⟨2026, 6, 2⟩ ⟨2026, 3, 2⟩ false true none = some .nein ∧
     AustrianLawLean.StmkLBG.Grab.genehmigt .urneAusserhalb ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ false true none = some .ja := by
   decide +kernel
 
-/-- **Frage:** Darf man in der Steiermark in einem Wohngebiet die verstorbene Mutter zu Hause aufbahren?
-**Antwort:** Nein, in geschlossenen Siedlungsgebieten nicht. Sie dürfen sie aber bis zu zwölf Stunden zur Verabschiedung im
-Sterbehaus lassen, wenn der Totenbeschauer zustimmt. -/
+/-- **Frage:** Darf man in der Steiermark in einem geschlossenen Siedlungsgebiet die verstorbene Mutter zu Hause aufbahren?
+**Antwort:** Nein. Sie dürfen sie aber bis zu zwölf Stunden zur Verabschiedung im Sterbehaus lassen, wenn der Totenbeschauer
+zustimmt. -/
 theorem frage_stmk_aufbahrung :
-    AustrianLawLean.StmkLBG.Totenbeschau.aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sonst true) true .ja .ja = some .nein ∧
-    AustrianLawLean.StmkLBG.Totenbeschau.aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 12) true .ja .ja = some .ja := by
+    AustrianLawLean.StmkLBG.Totenbeschau.aufbahrungZulaessig ⟨2026, 3, 1⟩ (.haus true) true true .ja .ja = some .nein ∧
+    AustrianLawLean.StmkLBG.Totenbeschau.aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 12 true) true true .ja .ja =
+      some .ja := by
   decide
 
-/-- **Frage:** Werden Sie in der Steiermark bestraft, wenn Sie ohne Bewilligung enterdigen lassen?
+/-- **Frage:** Wird in der Steiermark bestraft, wer ohne die nötige Bewilligung eine Enterdigung vornimmt?
 **Antwort:** Ja, mit bis zu 5.000 Euro, bei Uneinbringlichkeit bis zu vier Wochen Ersatzfreiheitsstrafe, sofern die Tat nicht
-schon gerichtlich strafbar ist. -/
+schon gerichtlich strafbar ist. Behördlich angeordnete Enterdigungen brauchen keine Bewilligung. -/
 theorem frage_stmk_enterdigung :
     AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .enterdigungOhneBewilligung false = some (.uebertretung 500000 4) ∧
     AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .enterdigungOhneBewilligung true = some .subsidiaer := by decide
 
-/-- **Frage:** Ist in der Steiermark klar, dass eine Bestattung auf dem eigenen Grundstück ohne Bewilligung nach dem
-Bestattungsgesetz strafbar ist?
+/-- **Frage:** Ist in der Steiermark klar, dass ein Begräbnis eines Leichnams auf dem eigenen Grundstück ohne Bewilligung nach
+dem Bestattungsgesetz strafbar ist?
 **Antwort:** Offen. Die Bewilligung braucht man. Die Strafbestimmung nennt aber den Absatz, der die Auflassung privater
-Grabstätten regelt, nicht den über die Beisetzung außerhalb des Friedhofs. -/
+Grabstätten regelt, nicht den über die Beisetzung außerhalb des Friedhofs. Wer dagegen eine Urne ohne die nötige Bewilligung
+zu Hause beisetzt oder verwahrt, begeht eine Übertretung. -/
 theorem frage_stmk_eigengrund :
-    AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .bestattungAusserhalbOhneBewilligung false = some .offen := by decide
+    AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .bestattungAusserhalbOhneBewilligung false = some .offen ∧
+    AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .aschenwidrig false = some (.uebertretung 500000 4) := by decide
 
 end AustrianLawLean.Fragen.BestattungGrabStmkKtn

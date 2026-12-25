@@ -6,12 +6,19 @@ import AustrianLawLean.StmkLBG.Grab
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Steiermärkisches Leichenbestattungsgesetz 2010, Gesetzesnummer 20000024, Fassung vom 25. Dezember 2026,
-CC BY 4.0. § 3 (`LST40024260`), § 6 (`LST40022811`), § 8 (`LST40000209`), § 9 (`LST40000210`), § 12 (`LST40014879`), § 17
+CC BY 4.0. § 3 (`LST40024260`), § 6 (`LST40022811`), § 8 (`LST40000209`), § 9 (`LST40000210`), § 12 (`LST40014879`), § 13
+(`LST40000214`), § 17
 (`LST40000218`), § 18 (`LST40000219`), § 25 (`LST40000226`).
 
 **§ 3 Abs 3** (Auszug): „Ist eine mehr als vier Wochen dauernde Vertretung erforderlich, bedarf die Bestellung der
 Vertreterin/des Vertreters der Zustimmung der Gemeinde.“ Abs 4 (Auszug): die Namen bestellter Totenbeschauer sind „der
 Standortgemeinde binnen drei Tagen bekanntzugeben“.
+
+**§ 13 Abs 3** (Auszug): Nach einer Obduktion ist die Niederschrift bekanntzugeben bzw. auszufolgen; „Erst danach ist der
+Totenbeschauschein auszustellen.“
+
+**§ 6 Abs 3:** „Die Leiche darf erst nach Feststellung der Todesursache mit Zustimmung der Totenbeschauerin/des Totenbeschauers
+aufgebahrt oder eingesargt werden.“
 
 **§ 6 Abs 1:** „Bis zur Durchführung der Totenbeschau ist die Leiche am Sterbeort zu belassen. Hievon darf nur mit Zustimmung
 der Totenbeschauerin/des Totenbeschauers Abstand genommen werden, wenn für sie/ihn keinerlei Zweifel an der Todesursache
@@ -58,12 +65,17 @@ seit 1. Jänner 2014. Jede Funktion sagt für Tage davor nichts (`none`).
 * § 17 Abs 2: „Binnen 72 Stunden“: ab 73 Stunden muss die Gemeinde bestatten; bis einschließlich 72 Stunden noch nicht.
 * § 25: Ist eine enterdigte Leiche ins Ausland zu überführen, sind beide Bewilligungen erforderlich (Lesart: beide Sätze
   des Abs 2 nebeneinander).
-* § 18: „ausnahmsweise“ wird nicht gerechnet; die übrigen Voraussetzungen sind notwendig.
+* § 18: „ausnahmsweise“ wird nicht gerechnet; die übrigen Voraussetzungen sind notwendig. Ein Belassen im Sterbehaus über zwölf
+  Stunden behandelt das Modell als Hausaufbahrung. Das Verbot für geschlossene Siedlungsgebiete trifft nur die Hausaufbahrung.
+* § 6 Abs 1 und 2: ‚Entfernen‘ (Abs 1) und Lageänderung (Abs 2) sind getrennt. Ob bei Verdacht ein zwingender Grund, die Lage zu
+  ändern, auch das Entfernen vom Sterbeort deckt, sagt Abs 2 nicht eindeutig (`offen`). Zur bloßen Lageänderung ohne Verdacht
+  sagt § 6 nichts (`offen`).
 
 ## Rechtsprechung
 
-Keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach
-‚Leichenbestattungsgesetz Steiermark‘ (Treffer nur zum Tiroler Gemeindesanitätsdienstgesetz).
+Zum Gesetz 2010 keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 2026 bei Vwgh, Lvwg, Vfgh und
+Justiz nach ‚Leichenbestattungsgesetz Steiermark‘ und bei Vwgh nach der Norm ‚LeichenbestattungsG Stmk‘ (dort zum
+Vorgängergesetz 1992 nur Dienstrecht der Totenbeschauer, Steuerrecht und Urnenfälle, siehe `StmkLBG/Grab.lean`).
 
 ## Befunde
 
@@ -72,12 +84,12 @@ Keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 202
 
 ## Nicht modelliert
 
-* §§ 2, 4, 5, 7 (Beschau, Todesfallsanzeige, Behandlungsschein, Durchführung), § 6 Abs 3 und 4, §§ 10 und 11 (Protokoll,
-  Formblätter), § 12 Abs 1 und 3, §§ 13 bis 15 (Durchführung der Obduktion), §§ 19 und 20 (Einsargung, Thanatopraxie), § 25
+* §§ 2, 4, 5, 7 (Beschau, Todesfallsanzeige, Behandlungsschein, Durchführung), § 6 Abs 3 (Einsargung) und 4, §§ 10 und 11 (Protokoll,
+  Formblätter), § 12 Abs 1 und 3, § 13 Abs 1, 2 und 4, §§ 14 und 15 (Durchführung der Obduktion), §§ 19 und 20 (Einsargung, Thanatopraxie), § 25
   Abs 3, 5 und 6, §§ 26 bis 28 (Verfahren und Durchführung der Überführung).
 -/
 
--- Modultabelle: §§ 3, 6, 8, 12, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung`, `kind_ohne_ausschluss`, `verdacht_nur_notfall_stmk`
+-- Modultabelle: §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung`, `kind_ohne_ausschluss`, `verdacht_nur_notfall_stmk`
 
 namespace AustrianLawLean.StmkLBG.Totenbeschau
 
@@ -91,17 +103,22 @@ def inKraft3 : Datum := ⟨2019, 7, 6⟩
 /-- Inkrafttreten der Fassung des § 6. -/
 def inKraft6 : Datum := ⟨2018, 7, 10⟩
 
-/-- § 3 Abs 3: Braucht die Bestellung einer Vertretung die Zustimmung der Gemeinde? `tage`: erforderliche Dauer. -/
-def vertretungBrauchtZustimmung (stichtag : Datum) (tage : Nat) : Option Bool :=
-  ab inKraft3 stichtag (decide (28 < tage))
+/-- § 3 Abs 3: Braucht die Bestellung einer Vertretung die Zustimmung der Gemeinde? `tage`: erforderliche Dauer;
+`andersGesichert`: die Vertretung ist anders gesichert, dann gilt Abs 3 nicht und das Modell sagt `offen`. -/
+def vertretungBrauchtZustimmung (stichtag : Datum) (andersGesichert : Bool) (tage : Nat) : Option Wertung :=
+  ab inKraft3 stichtag (if andersGesichert then .offen else Wertung.ofBool (decide (28 < tage)))
 
-/-- § 6 Abs 1 und 2: Darf die Leiche vor der Beschau vom Sterbeort entfernt oder verändert werden? `verdacht`: gewaltsamer Tod
-oder Verdacht fremden Verschuldens. -/
-def veraenderungZulaessig (stichtag : Datum) (verdacht : Bool) (zustimmung keineZweifel unzweckmaessig
+/-- § 6 Abs 1 und 2: Darf die Leiche vor der Beschau vom Sterbeort entfernt werden? `verdacht`: gewaltsamer Tod oder Verdacht
+fremden Verschuldens. -/
+def entfernungZulaessig (stichtag : Datum) (verdacht : Bool) (zustimmung keineZweifel unzweckmaessig
     wiederbelebung zwingend : Wertung) : Option Wertung :=
   ab inKraft6 stichtag <|
-    if verdacht then Wertung.oder wiederbelebung zwingend
+    if verdacht then Wertung.oder wiederbelebung (Wertung.und zwingend .offen)
     else Wertung.und zustimmung (Wertung.und keineZweifel unzweckmaessig)
+
+/-- § 6 Abs 2: Darf die Lage der Leiche verändert werden? Ohne Verdacht regelt § 6 das nicht (`offen`). -/
+def lageAenderungZulaessig (stichtag : Datum) (verdacht : Bool) (wiederbelebung zwingend : Wertung) : Option Wertung :=
+  ab inKraft6 stichtag (if verdacht then Wertung.oder wiederbelebung zwingend else .offen)
 
 /-- § 8 Abs 1 und 2: Anzeige an die Staatsanwaltschaft bzw. die Bezirksverwaltungsbehörde. -/
 structure Anzeigen where
@@ -120,10 +137,11 @@ def anzeigen (stichtag : Datum) (verdacht todesursacheKlar krankheit kindUnterEi
     else
       ⟨false, Wertung.ofBool (!todesursacheKlar || krankheit || kind)⟩
 
-/-- § 9 Abs 2: Darf der Totenbeschauschein ausgestellt werden? `faelleDesParagraph8`: Anzeigefall; `freigegeben`: die Leiche ist
-zur Bestattung freigegeben. -/
-def scheinAusstellbar (stichtag : Datum) (faelleDesParagraph8 freigegeben : Bool) : Option Bool :=
-  ab inKraft stichtag (!faelleDesParagraph8 || freigegeben)
+/-- § 9 Abs 2 und § 13 Abs 3: Darf der Totenbeschauschein ausgestellt werden? `faelleDesParagraph8`: Anzeigefall; `freigegeben`:
+die Leiche ist zur Bestattung freigegeben; `obduktionNichtBekanntgegeben`: eine Obduktion läuft oder ihr Ergebnis ist noch nicht
+bekanntgegeben bzw. ausgefolgt. -/
+def scheinAusstellbar (stichtag : Datum) (faelleDesParagraph8 freigegeben obduktionNichtBekanntgegeben : Bool) : Option Bool :=
+  ab inKraft stichtag ((!faelleDesParagraph8 || freigegeben) && !obduktionNichtBekanntgegeben)
 
 /-- § 12 Abs 2 Satz 2: Darf obduziert werden (Zulässigkeit der Obduktion, nicht die Person des Obduzenten)? -/
 def obduktionZulaessig (stichtag : Datum) (behoerdlich oeffentlicheAnstalt verfuegung angehoerigeSchriftlich : Bool) :
@@ -143,22 +161,26 @@ def gemeindeMussBestatten (stichtag : Datum) (vorsorge institutUebernimmt : Bool
 inductive Aufbahrungsort where
   | halle
   /-- Belassen im Sterbehaus zur Abschiednahme, in Stunden. -/
-  | sterbehausAbschied (stunden : Nat)
-  /-- Sonst außerhalb, `geschlossenesSiedlungsgebiet`: Hausaufbahrung dort. -/
-  | sonst (geschlossenesSiedlungsgebiet : Bool)
+  | sterbehausAbschied (stunden : Nat) (geschlossenesSiedlungsgebiet : Bool)
+  /-- Hausaufbahrung. -/
+  | haus (geschlossenesSiedlungsgebiet : Bool)
+  /-- Anderer Ort außerhalb der Halle, etwa eine Kirche. -/
+  | andererOrt
   deriving DecidableEq, Repr
 
-/-- § 18. `zustimmung`: der Totenbeschauerin oder des Totenbeschauers; `brauchtum`, `bedenkenfrei`: Wertungen. Außerhalb eines
-geschlossenen Siedlungsgebiets ist „sonst“ nur unter allen Voraussetzungen zulässig. -/
-def aufbahrungZulaessig (stichtag : Datum) (ort : Aufbahrungsort) (zustimmung : Bool) (brauchtum bedenkenfrei : Wertung) :
-    Option Wertung :=
+/-- § 18 und § 6 Abs 3. `ursacheFestgestellt`: die Todesursache ist festgestellt; `zustimmung`: der Totenbeschauerin oder des
+Totenbeschauers; `brauchtum`, `bedenkenfrei`: Wertungen. Außerhalb der Halle müssen alle Voraussetzungen vorliegen. -/
+def aufbahrungZulaessig (stichtag : Datum) (ort : Aufbahrungsort) (ursacheFestgestellt zustimmung : Bool)
+    (brauchtum bedenkenfrei : Wertung) : Option Wertung :=
   ab inKraft stichtag <|
+    let ausserhalb (siedlungsVerbot : Bool) : Wertung :=
+      if siedlungsVerbot then .nein
+      else Wertung.und (Wertung.ofBool (ursacheFestgestellt && zustimmung)) (Wertung.und brauchtum bedenkenfrei)
     match ort with
-    | .halle => .ja
-    | .sterbehausAbschied h => Wertung.ofBool (zustimmung && decide (h ≤ 12))
-    | .sonst siedlung =>
-      if siedlung then .nein
-      else Wertung.und (Wertung.ofBool zustimmung) (Wertung.und brauchtum bedenkenfrei)
+    | .halle => Wertung.ofBool (ursacheFestgestellt && zustimmung)
+    | .sterbehausAbschied h siedlung => if h ≤ 12 then Wertung.ofBool zustimmung else ausserhalb siedlung
+    | .haus siedlung => ausserhalb siedlung
+    | .andererOrt => ausserhalb false
 
 /-- Was § 25 für die Überführung verlangt. -/
 structure Ueberfuehrung where
@@ -187,12 +209,12 @@ def ueberfuehrung (stichtag : Datum) (art : Transportart) (enterdigt insAusland 
 
 /-- § 6 Abs 2: Bei Verdacht zählen nur Wiederbelebung und zwingende Gründe; die Zustimmung hilft nicht. -/
 theorem verdacht_nur_notfall_stmk (d : Datum) (z k u w e : Wertung) :
-    veraenderungZulaessig d true z k u w e = veraenderungZulaessig d true .nein .nein .nein w e := by
+    entfernungZulaessig d true z k u w e = entfernungZulaessig d true .nein .nein .nein w e := by
   rfl
 
 /-- § 18: In einem geschlossenen Siedlungsgebiet ist die Hausaufbahrung nie zulässig. -/
-theorem siedlung_nie_hausaufbahrung (d : Datum) (z : Bool) (b f : Wertung) (h : Datum.le inKraft d = true) :
-    aufbahrungZulaessig d (.sonst true) z b f = some .nein := by
+theorem siedlung_nie_hausaufbahrung (d : Datum) (u z : Bool) (b f : Wertung) (h : Datum.le inKraft d = true) :
+    aufbahrungZulaessig d (.haus true) u z b f = some .nein := by
   simp [aufbahrungZulaessig, ab, h]
 
 /-- § 8 Abs 2 Satz 2: Bei einem Kind unter einem Jahr, bei dem SIDS nicht ausgeschlossen ist, ist ohne Verdacht immer die
@@ -202,13 +224,19 @@ theorem kind_ohne_ausschluss (d : Datum) (t k : Bool) (h : Datum.le inKraft d = 
   cases t <;> cases k <;> simp [anzeigen, ab, h, Wertung.ofBool]
 
 /-- § 3 Abs 3 und § 6. -/
-example : vertretungBrauchtZustimmung ⟨2026, 3, 1⟩ 28 = some false ∧ vertretungBrauchtZustimmung ⟨2026, 3, 1⟩ 29 = some true ∧
-    veraenderungZulaessig ⟨2026, 3, 1⟩ false .ja .ja .ja .nein .nein = some .ja ∧
-    veraenderungZulaessig ⟨2026, 3, 1⟩ false .ja .nein .ja .ja .ja = some .nein ∧
-    veraenderungZulaessig ⟨2026, 3, 1⟩ false .ja .offen .ja .nein .nein = some .offen ∧
-    veraenderungZulaessig ⟨2026, 3, 1⟩ true .ja .ja .ja .nein .nein = some .nein ∧
-    veraenderungZulaessig ⟨2026, 3, 1⟩ true .nein .nein .nein .nein .ja = some .ja ∧
-    veraenderungZulaessig ⟨2018, 7, 9⟩ false .ja .ja .ja .ja .ja = none := by decide
+example : vertretungBrauchtZustimmung ⟨2026, 3, 1⟩ false 28 = some .nein ∧
+    vertretungBrauchtZustimmung ⟨2026, 3, 1⟩ false 29 = some .ja ∧
+    vertretungBrauchtZustimmung ⟨2026, 3, 1⟩ true 29 = some .offen ∧
+    entfernungZulaessig ⟨2026, 3, 1⟩ false .ja .ja .ja .nein .nein = some .ja ∧
+    entfernungZulaessig ⟨2026, 3, 1⟩ false .ja .nein .ja .ja .ja = some .nein ∧
+    entfernungZulaessig ⟨2026, 3, 1⟩ false .ja .offen .ja .nein .nein = some .offen ∧
+    entfernungZulaessig ⟨2026, 3, 1⟩ true .ja .ja .ja .nein .nein = some .nein ∧
+    entfernungZulaessig ⟨2026, 3, 1⟩ true .nein .nein .nein .nein .ja = some .offen ∧
+    entfernungZulaessig ⟨2026, 3, 1⟩ true .nein .nein .nein .ja .nein = some .ja ∧
+    lageAenderungZulaessig ⟨2026, 3, 1⟩ true .nein .ja = some .ja ∧
+    lageAenderungZulaessig ⟨2026, 3, 1⟩ true .nein .nein = some .nein ∧
+    lageAenderungZulaessig ⟨2026, 3, 1⟩ false .nein .nein = some .offen ∧
+    entfernungZulaessig ⟨2018, 7, 9⟩ false .ja .ja .ja .ja .ja = none := by decide
 
 /-- § 8 und § 9. -/
 example : anzeigen ⟨2026, 3, 1⟩ true false false false false = some ⟨true, .nein⟩ ∧
@@ -216,8 +244,10 @@ example : anzeigen ⟨2026, 3, 1⟩ true false false false false = some ⟨true,
     anzeigen ⟨2026, 3, 1⟩ false false false false false = some ⟨false, .ja⟩ ∧
     anzeigen ⟨2026, 3, 1⟩ false true true false false = some ⟨false, .ja⟩ ∧
     anzeigen ⟨2026, 3, 1⟩ false true false true true = some ⟨false, .nein⟩ ∧
-    scheinAusstellbar ⟨2026, 3, 1⟩ true false = some false ∧ scheinAusstellbar ⟨2026, 3, 1⟩ true true = some true ∧
-    scheinAusstellbar ⟨2026, 3, 1⟩ false false = some true := by decide
+    scheinAusstellbar ⟨2026, 3, 1⟩ true false false = some false ∧
+    scheinAusstellbar ⟨2026, 3, 1⟩ true true false = some true ∧
+    scheinAusstellbar ⟨2026, 3, 1⟩ false false false = some true ∧
+    scheinAusstellbar ⟨2026, 3, 1⟩ false false true = some false := by decide
 
 /-- § 12 Abs 2 und § 17 Abs 2. -/
 example : obduktionZulaessig ⟨2026, 3, 1⟩ false false false false = some false ∧
@@ -230,13 +260,17 @@ example : obduktionZulaessig ⟨2026, 3, 1⟩ false false false false = some fal
     gemeindeMussBestatten ⟨2026, 3, 1⟩ true false 73 = some false := by decide
 
 /-- § 18. -/
-example : aufbahrungZulaessig ⟨2026, 3, 1⟩ .halle false .nein .nein = some .ja ∧
-    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 12) true .nein .nein = some .ja ∧
-    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 13) true .ja .ja = some .nein ∧
-    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 1) false .ja .ja = some .nein ∧
-    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sonst false) true .ja .ja = some .ja ∧
-    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sonst false) true .nein .ja = some .nein ∧
-    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sonst false) true .ja .offen = some .offen := by decide
+example : aufbahrungZulaessig ⟨2026, 3, 1⟩ .halle true true .nein .nein = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ .halle true false .ja .ja = some .nein ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ .halle false true .ja .ja = some .nein ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 12 true) false true .nein .nein = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 13 true) true true .ja .ja = some .nein ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 13 false) true true .ja .ja = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 1 false) true false .ja .ja = some .nein ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.haus false) true true .ja .ja = some .ja ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.haus false) true true .nein .ja = some .nein ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ (.haus false) true true .ja .offen = some .offen ∧
+    aufbahrungZulaessig ⟨2026, 3, 1⟩ .andererOrt true true .ja .ja = some .ja := by decide
 
 /-- § 25. -/
 example : ueberfuehrung ⟨2026, 3, 1⟩ .leiche false false = some ⟨true, false, false⟩ ∧
