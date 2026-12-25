@@ -56,12 +56,10 @@ Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten und VwGH zu 
 
 ## Nicht modelliert
 
-* § 21 Abs 5 Satz 2: Die Beitragsfreiheit schließt Entgelte für Mahlzeiten, Spezialangebote, Ferienbetreuung und Materialien nicht aus. Modelliert ist nur der Elternbeitrag.
-* § 21 Abs 1 Satz 2 und § 21 Abs 4: Beginn der Pflicht am zweiten Montag im September, Ende mit den Hauptferien; Wahl
-  des Kindergartens und Platzzuweisung nach § 19a.
-* § 21 Abs 2 lit b bis d: Ausnahmen wegen Behinderung, medizinischer Gründe und Entfernung (nur als Tatsache
-  ‚Ausnahme vorliegend‘).
-* § 23 Abs 2 und 3: Schulfreie Tage, Fernbleiben und gerechtfertigte Verhinderung.
+* § 21 Abs 1 Satz 2, Abs 2 bis 4, § 23 Abs 2 und 3, § 24 (häusliche Erziehung und andere Einrichtungen), § 20a, § 3a und
+  die Strafen nach § 57: in `KKBBG.Besuchsausnahmen`.
+* § 21 Abs 5 Satz 2: Die Beitragsfreiheit schließt Entgelte für Mahlzeiten, Spezialangebote, Ferienbetreuung und Materialien
+  nicht aus. Modelliert ist nur der Elternbeitrag.
 * § 23 Abs 1 Satz 2: Festsetzung der Zeiten in der Kindergartenordnung.
 
 Keine Rechtsauskunft. Siehe README.

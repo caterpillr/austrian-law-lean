@@ -2,6 +2,7 @@ import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Aktienbuch61
+import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Anfechtung195
 import AustrianLawLean.AktG.Ersatzansprueche134
 import AustrianLawLean.AktG.Kapitalerhoehung149
@@ -18,9 +19,13 @@ import AustrianLawLean.AktG.Aktionaersantraege
 import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.Stimmrecht
-import AustrianLawLean.AktG.Verteilung212
+import AustrianLawLean.AktG.EuroUmstellung
+import AustrianLawLean.AktG.Inhaberaktien
 import AustrianLawLean.AktG.Fortsetzung215
+import AustrianLawLean.AktG.UmwandlungGmbH239
 import AustrianLawLean.AktG.VerschmelzungEintragung223
+import AustrianLawLean.AktG.Verteilung212
+import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.UGB.UebergangHandelsrechtsaenderung
 import AustrianLawLean.AktG.Ueberpruefung225c
@@ -290,8 +295,8 @@ theorem frage_verschmelzung_zu_wenig_aktien :
     antragsberechtigt225c ⟨2026, 12, 24⟩ false .ja false ⟨1, 100000000, false⟩ = some .besteht ∧
     antragsberechtigt225c ⟨2026, 12, 24⟩ false .ja true ⟨1, 100000000, false⟩ = some .ausgeschlossen ∧
     antragsberechtigt225c ⟨2026, 12, 24⟩ false .nein false ⟨1, 100000000, false⟩ = some .ausgeschlossen ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 10) (tagNr 2026 4 10) true = some .ja ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 11) (tagNr 2026 4 11) true = some .nein ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none none .ja (tagNr 2026 4 10) (tagNr 2026 4 10) true = some .ja ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none none .ja (tagNr 2026 4 11) (tagNr 2026 4 11) true = some .nein ∧
     anspruch225c ⟨2026, 12, 24⟩ .ja false = some .besteht ∧
     ermaechtigungsantrag225e ⟨2026, 12, 24⟩ true = some .besteht := by
   decide +kernel
@@ -431,6 +436,57 @@ theorem frage_klage_gegen_vorstand_ag134 :
     haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .ja = some .besteht ∧
     haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .nein = some .nichtGeregelt := by
   decide +kernel
+
+open UGB.UebergangSchillingKapital ZPO.UebergangRegel AktG.Inhaberaktien in
+/-- **Frage:** Die Aktien Ihrer Firma lauten noch auf Schilling. Darf das so bleiben, und gilt Ihr altes Papier noch?
+    **Antwort:** Ja, die Aktien dürfen auf Schilling bleiben, wenn die Aktiengesellschaft vor 1999 eingetragen oder angemeldet war, manchmal auch
+    später. Ein altes Inhaberpapier kann trotzdem seit Oktober 2014 ungültig sein. Ihren Anteil verlieren Sie dadurch nicht: Er läuft als Aktie auf
+    Ihren Namen weiter. Will die Firma ihr Kapital erhöhen oder senken, muss spätestens dann ihre Satzung, also ihr Regelwerk, an das neue Recht
+    angepasst sein (Art. 10 §§ 3 und 4, § 262 Abs 28 und 33 AktG). -/
+theorem frage_aktien_in_schilling_ag_a10 :
+    fall (.ag true) (kt 1998 12 31) none = some .p3 ∧ schilling .p3 = .besteht ∧
+    fall (.ag true) (kt 1999 1 1) (some (kt 2001 12 31)) = some .p4 ∧ schilling .p4 = .besteht ∧
+    urkundeKraftlos262 ⟨2026, 12, 25⟩ .ja = some .besteht ∧
+    giltAlsNamensaktie262 ⟨2026, 12, 25⟩ false true .nein = some .besteht ∧
+    eintragung .p3 .kapitalbeschluss (kt 2026 12 25) .nein = .ausgeschlossen := by
+  decide +kernel
+
+open AktG.Zwangsstrafen258 in
+/-- **Frage:** Der Vorstand Ihrer AG legt dem Aufsichtsrat den Jahresabschluss nicht vor. Kann das Gericht ihn dazu zwingen?
+    **Antwort:** Ja. Das Firmenbuchgericht hält die Vorstandsmitglieder mit Geldstrafen dazu an (§ 258 AktG). Jede Strafe beträgt höchstens
+    3 600 Euro, ab der dritten bei größeren Gesellschaften mehr. Es braucht aber ein Verschulden, wobei leichte Fahrlässigkeit genügt. Wer die
+    Pflicht gar nicht erfüllen kann, wird nicht bestraft. -/
+theorem frage_zwangsstrafe_vorstand :
+    anzuhalten258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .klein 1 360000 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .klein 1 360001 = some .ausgeschlossen ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .gross 3 2160000 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .gross 2 360001 = some .ausgeschlossen ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .nein .ja .klein 1 100 = some .ausgeschlossen ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .nein .klein 1 100 = some .ausgeschlossen := by
+  decide
+
+open AktG.UmwandlungGmbH239 (anspruch244) in
+open AktG.VerschmelzungGmbH234a (annahmefrist234b) in
+open Grundlagen.Fristende (argKalender) in
+open AVG.Fristen (tagNr) in
+/-- **Frage:** Ihre AG wird in eine GmbH umgewandelt und Sie wollen nicht mitmachen. Bekommen Sie Geld für Ihre Anteile?
+    **Antwort:** Ja, wenn Sie in der Hauptversammlung Widerspruch zu Protokoll gegeben haben. Sie dürfen Ihre Anteile bis zu Ihrer Forderung nicht weggeben. Dann können Sie diese gegen eine angemessene Barabfindung hergeben. Für die Annahme haben Sie zwei Monate ab dem Tag, an dem die Eintragung als bekannt gemacht gilt. -/
+theorem frage_umwandlung_barabfindung :
+    anspruch244 ⟨2026, 1, 1⟩ true true .keiner = some .besteht ∧ anspruch244 ⟨2026, 1, 1⟩ false true .keiner = some .ausgeschlossen ∧
+    anspruch244 ⟨2026, 1, 1⟩ true false .keiner = some .ausgeschlossen ∧
+    annahmefrist234b (argKalender .offen) ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none false none = some (.endet (.am (tagNr 2026 10 12))) := by
+  decide +kernel
+
+open AktG.Zweigniederlassung254 (bestellpflicht254 beschraenkung254) in
+/-- **Frage:** Eine Aktiengesellschaft aus den USA eröffnet eine Niederlassung in Österreich. Braucht sie hier einen Vertreter?
+    **Antwort:** Ja, sie muss mindestens eine Person mit gewöhnlichem Aufenthalt in Österreich als ständigen Vertreter bestellen. Er vertritt die Gesellschaft für alle Geschäfte der Niederlassung. Eine Beschränkung seiner Vollmacht wirkt nicht gegenüber Dritten. Firmen aus der EU oder dem EWR dürfen das, müssen es aber nicht. -/
+theorem frage_zweigniederlassung_vertreter :
+    bestellpflicht254 ⟨2026, 1, 1⟩ .drittstaat ⟨.einzel, 0, 0, true, true⟩ = some .besteht ∧
+    bestellpflicht254 ⟨2026, 1, 1⟩ .drittstaat ⟨.einzel, 1, 1, true, false⟩ = some .besteht ∧
+    beschraenkung254 ⟨2026, 1, 1⟩ .drittstaat .umfang = some .ausgeschlossen ∧
+    bestellpflicht254 ⟨2026, 1, 1⟩ .euEwr ⟨.einzel, 0, 0, true, true⟩ = some .nichtGeregelt := by
+  decide
 
 /-! ## Genossenschaft -/
 

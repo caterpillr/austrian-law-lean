@@ -142,6 +142,19 @@
       "kurz": "GewO 1994",
       "gesetzesnummer": "10007517",
       "art": "§",
+      "nummer": "371c",
+      "dokumentnummer": "NOR40194342",
+      "hash": "sha256:ee026506e8c482a55c23a188fbb3efc1ef45a67571a475022c6b9e7303d7d352",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
       "nummer": "376",
       "dokumentnummer": "NOR40281316",
       "hash": "sha256:d83a57750a26e5e0b23a43035b13152f37e219851534f571fe22544a58c00455",

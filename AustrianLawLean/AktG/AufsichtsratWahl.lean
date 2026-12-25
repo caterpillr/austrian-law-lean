@@ -147,7 +147,8 @@ inductive Beachtung87 where
 /-- **§ 87 Abs 2a:** Nicht beachtete Punkte. Wahlen nach dem 31. August 2012.
     * @key p87/abs2a/satz1
     * @key p87/abs2a/satz2
-    * @key p87/abs2a/satz3 -/
+    * @key p87/abs2a/satz3
+    * @key p262/abs31/satz2 -/
 def nichtBeachtet87 (wahltag : Datum) (boersennotiert qualifikation ausgewogen diversitaet internationalitaet unbescholten : Bool) :
     Option (List Beachtung87) :=
   if !Datum.lt ⟨2012, 8, 31⟩ wahltag then none

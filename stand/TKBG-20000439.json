@@ -13,7 +13,8 @@
       "nummer": "10",
       "dokumentnummer": "LTI40047727",
       "dateien": [
-        "AustrianLawLean/TKBG/Gruppen.lean"
+        "AustrianLawLean/TKBG/Gruppen.lean",
+        "AustrianLawLean/TKBG/GruppenAusnahmen.lean"
       ],
       "hash": "sha256:7b3d262dd35f4264563bfe80470f9d729c85a8c14633af81e762c4bad7bf47fb",
       "hash_art": "norm-text-v1",
@@ -27,11 +28,15 @@
       "nummer": "26",
       "dokumentnummer": "LTI40051531",
       "dateien": [
+        "AustrianLawLean/TKBG/Besuchsausnahmen.lean",
         "AustrianLawLean/TKBG/Besuchspflicht.lean"
       ],
       "hash": "sha256:19ddd211044f975607d222ebc1c52a4f26a94fb4dc9d338011a6f868b962221f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-16"
+      "hash_stand": "2026-12-16",
+      "historisch": [
+        "LTI40047735"
+      ]
     },
     {
       "kurz": "TKBG",
@@ -46,6 +51,79 @@
       "hash": "sha256:149d4b0ef7e1c3974ec1b22d1df2ad208412078cd4cd8eab87b8872b199920ee",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16"
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40049360",
+      "hash": "sha256:5c825a41a177748a0c1c32542ac020c86cf6759f865953c954564d62449f8a78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKBG/GruppenAusnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40051529",
+      "hash": "sha256:fcd98ef6bfb24a66ecd0a9562ab76c7e8bf956991444038075fd20e786eb3ad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKBG/GruppenAusnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "LTI40047755",
+      "hash": "sha256:1f72cacc95923bad8e80fd194a9b1c72cabb9b9ad421b5107713f3c2266e0f0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKBG/GruppenAusnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40047737",
+      "hash": "sha256:b282eea5c58e85b5463bc5a999b14be33e518e18f7e25fc0532c8f39325b9439",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKBG/Besuchsausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LTI40053195",
+      "hash": "sha256:c4bb07a06a4afc682a5d72b968a71efaa3fdb6a2a618fb2951ffd0210a977766",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKBG/Besuchsausnahmen.lean"
+      ],
+      "historisch": [
+        "LTI40047753"
+      ]
     }
   ]
 }
