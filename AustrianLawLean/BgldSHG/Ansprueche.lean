@@ -45,7 +45,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Das Gesetz gilt seit 1. Oktober 2024 (§ 51 Abs 1). Für Kostenersatz, Rückerstattung und Einstellung zu Leistungen, die davor gewährt
 wurden, gilt nach § 48 Abs 7 weiter das Bgld. SHG 2000; das ist nicht modelliert. `rueckerstattung`, `uebergangAb`,
 `kostentagErsatzfaehig`, `anzeigeRechtzeitig` und `strafrahmen` antworten für ihr Datum davor mit `none`; `beitragAusgenommen`,
-`beitragsBasisCent`, `pflegebefreiung`, `vorschreibungVerboten`, `dieselbeHilfe`, `uebergegangenCent` und `ersatzDritterCent` kennen
+`beitragsBasisCent`, `pflegebefreiung`, `vorschreibungVerboten`, `dieselbeHilfe`, `uebergegangenCent`, `ersatzDritterCent` und
+`uebertretung` kennen
 kein Datum und sagen nur etwas zum geltenden Gesetz.
 
 ## Rechtsprechung
@@ -60,8 +61,8 @@ Abgefragt (25. 12. 2026, RIS): `judikatur "SHG Bgld 2000 §42" --gericht Vwgh` (
 
 ## Befunde
 
-* **Rückerstattungspflicht nur bei verletzter Anzeigepflicht, Verbot für jede Ursache:** § 20 Abs 2 nennt allein die Verletzung der
-  Anzeigepflicht; das Verbot des Abs 4 gilt für jede zu Unrecht empfangene Leistung. Greift es, ist die Antwort nein; sonst ist ein
+* **Verbot für jede Ursache:** § 20 Abs 2 ordnet die Rückerstattung nur für die Verletzung der Anzeigepflicht an (zu anderen
+  Ursachen sagt das Modell nichts); das Verbot des Abs 4 gilt für jede zu Unrecht empfangene Leistung. Greift es, ist die Antwort nein; sonst ist ein
   anderer Grund in § 20 nicht geregelt (`none`).
 * **Sechs Monate rückwärts (`uebergang_hoechstens_sechs_monate`):** Der Übergang erfasst keine Aufwendungen vor dem Tag sechs Monate
   vor der Anzeige.
@@ -78,8 +79,7 @@ Abgefragt (25. 12. 2026, RIS): `judikatur "SHG Bgld 2000 §42" --gericht Vwgh` (
 ## Nicht modelliert
 
 * § 8 Abs 5 (Absehen bei besonderer sozialer Härte, Wertung), der Umfang der Unterhaltspflicht (‚im Rahmen‘), § 8 Abs 2 (Bemessung), Abs 3 (Verordnung über das Ausmaß), Abs 6 (§ 7 Abs 7 sinngemäß); § 20 Abs 3 und 5 (Teilbeträge,
-  Belehrung); § 24 Abs 1 (‚kann … bewirken‘, Ermessen) und Abs 2 Satz 2 (Klage ohne Zutun); § 26 Abs 4 (Mitteilung); § 47 Abs 3
-  für andere als Z 3; Verfahren, Verjährung im Strafrecht (§ 31 VStG).
+  Belehrung); § 24 Abs 1 (‚kann … bewirken‘, Ermessen) und Abs 2 Satz 2 (Klage ohne Zutun); § 26 Abs 4 (Mitteilung); Verfahren, Verjährung im Strafrecht (§ 31 VStG).
 -/
 
 -- Modultabelle: §§ 8, 20, 23, 24, 26, 47 Bgld. SHG 2024 (Kostenbeitrag, Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) | `uebergang_hoechstens_sechs_monate`
@@ -135,7 +135,8 @@ def beitragAusgenommen (v : Verwandtschaft) (imBereich : Bool) (wesentlicherPfle
 
 /-- § 8 Abs 1: Das Einkommen über dem Höchstsatz nach § 13 Bgld. SUG (Eingabe), von dem der Kostenbeitrag zu leisten ist: nur für
     gesetzlich oder vertraglich Unterhaltspflichtige, in den Fällen des § 7 Abs 1 und ohne Anrechnung des Einkommens nach § 7 Abs 3;
-    sonst null.
+    sonst null. Die Ausnahmen des § 8 Abs 4 (`beitragAusgenommen`) und das Absehen nach Abs 5 prüft die Funktion nicht: Eine positive
+    Basis heißt noch nicht, dass beizutragen ist.
     @key 20001460/p8/abs1
     @nicht-modelliert 20001460/p8/abs2: Bemessung im Einzelfall
     @nicht-modelliert 20001460/p8/abs3: Ausmaß durch Verordnung und Richtlinien
@@ -190,7 +191,8 @@ def dieselbeHilfe (letzterTagAlt ersterTagNeu : Datum) : Bool :=
   decide (ersterTagNeu.toTag - letzterTagAlt.toTag - 1 < 90)
 
 /-- § 24 Abs 3 und 4: Übergegangen höchstens der Anspruch, die Aufwendungen und das, was bei rechtzeitiger Leistung des Dritten erspart
-    oder ersetzt worden wäre; Voraussetzung ist die schriftliche Anzeige.
+    oder ersetzt worden wäre; Voraussetzung ist die schriftliche Anzeige. Angenommen ist ein Anspruch, der nach Abs 2 übergeht; § 24
+    Abs 1 nennt für die Anzeige nach Ermessen nur ‚Rechtsansprüche zur Deckung des Lebensbedarfs‘, was die Funktion nicht prüft.
     @key 20001460/p24/abs2
     @key 20001460/p24/abs3
     @nicht-modelliert 20001460/p24/abs1: Ermessen ‚kann … bewirken‘ -/

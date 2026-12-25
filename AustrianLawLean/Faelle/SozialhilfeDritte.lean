@@ -2,7 +2,7 @@ import AustrianLawLean.NOeSHAG.Ansprueche
 import AustrianLawLean.BgldSHG.Ansprueche
 
 /-!
-# Fall 7.40: Notaufnahme, Anzeige und Übergang in der Sozialhilfe (NÖ und Burgenland)
+# Fall 7.40: Notaufnahme und Anzeige in der Sozialhilfe (NÖ und Burgenland)
 
 Keine Rechtsauskunft. Siehe README.
 

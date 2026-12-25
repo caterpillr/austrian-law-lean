@@ -54,15 +54,16 @@ Abgefragt (25. 12. 2026, RIS): `judikatur "SHG Slbg 1975 §44" --gericht Vwgh` (
 * **Der Ersatz unterhaltspflichtiger Kinder entfällt auch beim Übergang (`uebergang_kinder`):** § 44 Abs 1 lässt Unterhaltsansprüche
   übergehen, Abs 2 lässt den Kostenersatz für Kinder gegenüber Eltern entfallen. Das Modell liest Abs 2 als Schranke auch des
   Übergangs (**Lesart**); die Gegenlesart zeigt `uebergangOhneAbs2`.
-* **Frühere Fassung: drei statt fünf Jahre außerhalb von Heimen (`frist_frueher_kuerzer`):** Bis 17. Juli 2020 galt außerhalb von § 17
-  eine Frist von drei Jahren; für solche Hilfe nennt die geltende Fassung keine Frist ausdrücklich (siehe
+* **Frühere Fassung: drei Jahre außerhalb von § 17, fünf bei § 17 (`frist_frueher_kuerzer`):** So galt es bis 17. Juli 2020; für Hilfe
+  außerhalb von § 17 nennt die geltende Fassung keine Frist ausdrücklich (siehe
   `SbgSHG.Ersatz.geltendmachungsfrist`).
 
 ## Lesarten
 
 * Hilfe vor, Geltendmachung ab dem 18. Juli 2020: Bei § 17 nennen beide Fassungen fünf Jahre. Sonst läuft die Frist innerhalb von drei
   Jahren nach beiden; eine vor 2020 abgelaufene Frist lebt nicht wieder auf (die Neufassung ordnet das nicht an). War sie bei der
-  Änderung noch offen, ist das Ergebnis `offen`, ebenso bei Sicherstellung nach früherem § 8 Abs 4.
+  Änderung noch offen, ist das Ergebnis `offen`, ebenso nach Ablauf dieser Jahre bei Sicherstellung nach früherem § 8 Abs 4.
+* § 45 Abs 2 früherer Fassung schränkt auch den Übergang nach § 44 Abs 1 ein (`uebergangCent`).
 
 ## Nicht modelliert
 
@@ -81,7 +82,11 @@ open AustrianLawLean.SbgSHG.Ersatz (Fristlage Verhaeltnis kostenersatzEntfaellt 
 /-! ## § 44: Übergang -/
 
 /-- § 44 Abs 1 und 2: Der übergegangene Betrag: nach schriftlicher Anzeige höchstens Anspruch und Kosten, nur für Ansprüche, die den Lebensbedarf decken können; entfällt der Ersatz nach
-    Abs 2, geht nichts über (**Lesart**). `kindGrossjaehrig` ist die Eingabe zu Abs 2 lit b. `none` für Anzeigen vor dem 1. Juli 2008.
+    Abs 2, geht nichts über (**Lesart**). `kindGrossjaehrig` ist die Eingabe zu Abs 2 lit b. `anspruchCent` ist der Teil des Anspruchs,
+    der auf die Dauer der Hilfeleistung entfällt. Für eine Anzeige bis 17. Juli 2020 geht auch gegen Großeltern, Enkel und weiter
+    Entfernte (`weiterEntfernt`) nichts über, außer § 44a greift (`vorbehalt44a`; § 45 Abs 2 früherer Fassung als Schranke auch des
+    Übergangs, **Lesart**; bei offenem § 44a `none`, § 45 Abs 3 früherer Fassung nicht geprüft). `none` auch für Anzeigen vor dem
+    1. Juli 2008 und, gegen weiter Entfernte, vor dem 1. Juni 2011.
     @nicht-modelliert 10000242/p45/abs2: Schutz der wirtschaftlichen Existenz der Unterhaltspflichtigen, Wertung im Einzelfall
     @nicht-modelliert 10000242/p48/abs1: Auskunftspflicht oder Abfragerecht ohne eigene Strafe (bestraft wird nur Abs 3), nicht Gegenstand dieses Moduls
     @nicht-modelliert 10000242/p48/abs2: Auskunftspflicht oder Abfragerecht ohne eigene Strafe (bestraft wird nur Abs 3), nicht Gegenstand dieses Moduls
@@ -92,10 +97,17 @@ open AustrianLawLean.SbgSHG.Ersatz (Fristlage Verhaeltnis kostenersatzEntfaellt 
     @nicht-modelliert 10000242/p48/abs8: Auskunftspflicht oder Abfragerecht ohne eigene Strafe (bestraft wird nur Abs 3), nicht Gegenstand dieses Moduls
     @key 10000242/p44/abs1
     @key 10000242/p44/abs2 -/
-def uebergangCent (anzeige : Datum) (angezeigt dientLebensbedarf : Bool) (v : Verhaeltnis) (kindGrossjaehrig : Bool)
-    (anspruchCent kostenCent : Nat) : Option Nat :=
+def uebergangCent (anzeige : Datum) (angezeigt dientLebensbedarf : Bool) (v : Verhaeltnis) (kindGrossjaehrig weiterEntfernt : Bool)
+    (vorbehalt44a : Wertung) (anspruchCent kostenCent : Nat) : Option Nat :=
+  let betrag := if angezeigt && dientLebensbedarf && !kostenersatzEntfaellt v kindGrossjaehrig then min anspruchCent kostenCent else 0
   if Datum.lt anzeige ⟨2008, 7, 1⟩ then none
-  else some (if angezeigt && dientLebensbedarf && !kostenersatzEntfaellt v kindGrossjaehrig then min anspruchCent kostenCent else 0)
+  else if weiterEntfernt && Datum.lt anzeige ⟨2020, 7, 18⟩ then
+    if Datum.lt anzeige ⟨2011, 6, 1⟩ then none
+    else match vorbehalt44a with
+      | .ja => some betrag
+      | .nein => some 0
+      | .offen => if betrag = 0 then some 0 else none
+  else some betrag
 
 /-- Gegenlesart: Abs 2 schränkt nur den Kostenersatz ein, nicht den Übergang des Anspruchs. -/
 def uebergangOhneAbs2 (angezeigt : Bool) (anspruchCent kostenCent : Nat) : Nat :=
@@ -117,16 +129,16 @@ def fristAlt (heim sichergestellt : Bool) (jahrHilfe jahrGeltend : Nat) : Fristl
 /-- Kann der Ersatz noch geltend gemacht werden? `hilfe` ist der Tag der Hilfe, `geltend` der Tag der Geltendmachung, `sichergestellt`
     die Sicherstellung nach § 8 Abs 4 früherer Fassung. Beide ab 18. Juli 2020: geltende Fassung; beide davor: frühere. Hilfe davor,
     Geltendmachung danach (keine Übergangsbestimmung): bei § 17 nennen beide Fassungen fünf Jahre; sonst läuft die Frist innerhalb der
-    drei Jahre nach beiden, war sie vor 2020 abgelaufen, bleibt sie es (**Lesart**: kein Wiederaufleben), dazwischen offen; bei
-    Sicherstellung offen. `none` für Hilfe vor dem 1. Juni 2011.
+    drei Jahre nach beiden (bei § 17 innerhalb der fünf), war sie vor 2020 abgelaufen, bleibt sie es (**Lesart**: kein Wiederaufleben),
+    dazwischen offen; Sicherstellung macht erst nach Ablauf dieser Jahre einen Unterschied (dann offen). `none` für Hilfe vor dem 1. Juni 2011.
     @key 10000242/p45/abs1 -/
 def fristEnde (heim sichergestellt : Bool) (hilfe geltend : Datum) : Option Fristlage :=
   if Datum.lt hilfe geltungsbeginnAlt then none
   else if Datum.le geltungsbeginnNeu hilfe then some (geltendmachungsfrist heim hilfe.jahr geltend.jahr)
   else if Datum.lt geltend geltungsbeginnNeu then some (fristAlt heim sichergestellt hilfe.jahr geltend.jahr)
+  else if geltend.jahr ≤ hilfe.jahr + (if heim then 5 else 3) then some .laeuft
   else if sichergestellt then some .offen
-  else if heim then some (fristAlt true false hilfe.jahr geltend.jahr)
-  else if geltend.jahr ≤ hilfe.jahr + 3 then some .laeuft
+  else if heim then some .abgelaufen
   else if hilfe.jahr + 3 < geltungsbeginnNeu.jahr then some .abgelaufen
   else some .offen
 
@@ -165,13 +177,20 @@ def auskunftHoechststrafeCent (tat : Datum) : Option Nat :=
 
 /-! ## Beispiele -/
 
-example : uebergangCent ⟨2026, 1, 1⟩ true true .sonstige false 500 900 = some 500 ∧
-    uebergangCent ⟨2026, 1, 1⟩ true true .sonstige false 900 500 = some 500 ∧
-    uebergangCent ⟨2026, 1, 1⟩ false true .sonstige false 500 900 = some 0 ∧
-    uebergangCent ⟨2026, 1, 1⟩ true false .sonstige false 500 900 = some 0 ∧
-    uebergangCent ⟨2026, 1, 1⟩ true true .elternGegenueberKind false 500 900 = some 500 ∧
-    uebergangCent ⟨2026, 1, 1⟩ true true .elternGegenueberKind true 500 900 = some 0 ∧
-    uebergangCent ⟨2008, 6, 30⟩ true true .sonstige false 500 900 = none := by decide
+example : uebergangCent ⟨2026, 1, 1⟩ true true .sonstige false false .nein 500 900 = some 500 ∧
+    uebergangCent ⟨2026, 1, 1⟩ true true .sonstige false false .nein 900 500 = some 500 ∧
+    uebergangCent ⟨2026, 1, 1⟩ false true .sonstige false false .nein 500 900 = some 0 ∧
+    uebergangCent ⟨2026, 1, 1⟩ true false .sonstige false false .nein 500 900 = some 0 ∧
+    uebergangCent ⟨2026, 1, 1⟩ true true .elternGegenueberKind false false .nein 500 900 = some 500 ∧
+    uebergangCent ⟨2026, 1, 1⟩ true true .elternGegenueberKind true false .nein 500 900 = some 0 ∧
+    uebergangCent ⟨2008, 6, 30⟩ true true .sonstige false false .nein 500 900 = none := by decide
+
+example : uebergangCent ⟨2015, 3, 1⟩ true true .sonstige false true .nein 500 900 = some 0 ∧
+    uebergangCent ⟨2015, 3, 1⟩ true true .sonstige false true .ja 500 900 = some 500 ∧
+    uebergangCent ⟨2015, 3, 1⟩ true true .sonstige false true .offen 500 900 = none ∧
+    uebergangCent ⟨2020, 7, 17⟩ true true .sonstige false true .nein 500 900 = some 0 ∧
+    uebergangCent ⟨2020, 7, 18⟩ true true .sonstige false true .nein 500 900 = some 500 ∧
+    uebergangCent ⟨2011, 5, 31⟩ true true .sonstige false true .nein 500 900 = none := by decide
 
 example : fristEnde false false ⟨2015, 3, 1⟩ ⟨2018, 12, 31⟩ = some .laeuft ∧
     fristEnde false false ⟨2015, 3, 1⟩ ⟨2019, 1, 1⟩ = some .abgelaufen ∧
@@ -183,6 +202,9 @@ example : fristEnde false false ⟨2015, 3, 1⟩ ⟨2018, 12, 31⟩ = some .laeu
     fristEnde true false ⟨2015, 3, 1⟩ ⟨2026, 6, 1⟩ = some .abgelaufen ∧
     fristEnde true false ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ = some .laeuft ∧
     fristEnde false true ⟨2015, 3, 1⟩ ⟨2026, 6, 1⟩ = some .offen ∧
+    fristEnde true true ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ = some .laeuft ∧
+    fristEnde false true ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ = some .laeuft ∧
+    fristEnde true true ⟨2015, 3, 1⟩ ⟨2026, 6, 1⟩ = some .offen ∧
     fristEnde true false ⟨2021, 3, 1⟩ ⟨2026, 12, 31⟩ = some .laeuft ∧
     fristEnde false false ⟨2021, 3, 1⟩ ⟨2027, 1, 1⟩ = some .offen ∧
     fristEnde false false ⟨2011, 5, 31⟩ ⟨2012, 1, 1⟩ = none := by decide
@@ -204,16 +226,15 @@ example : auskunftHoechststrafeCent ⟨2026, 8, 1⟩ = some 22000 ∧ auskunftHo
 
 /-- **Kinder gegenüber Eltern:** Seit 2008 geht nichts über, während die Gegenlesart den Anspruch übergehen ließe. -/
 theorem uebergang_kinder (anzeige : Datum) (h : Datum.lt anzeige ⟨2008, 7, 1⟩ = false) (angezeigt dient kindGrossjaehrig : Bool)
-    (a k : Nat) :
-    uebergangCent anzeige angezeigt dient .kindGegenueberEltern kindGrossjaehrig a k = some 0 ∧
+    (vorbehalt : Wertung) (a k : Nat) :
+    uebergangCent anzeige angezeigt dient .kindGegenueberEltern kindGrossjaehrig false vorbehalt a k = some 0 ∧
       uebergangOhneAbs2 true 500 900 = 500 := by
   refine ⟨?_, by decide⟩
   unfold uebergangCent
-  rw [h]
-  cases angezeigt <;> cases dient <;> rfl
+  simp [h, kostenersatzEntfaellt]
 
-example : uebergangCent ⟨2026, 1, 1⟩ true true .kindGegenueberEltern true 500 900 = some 0 :=
-  (uebergang_kinder ⟨2026, 1, 1⟩ (by decide) true true true 500 900).1
+example : uebergangCent ⟨2026, 1, 1⟩ true true .kindGegenueberEltern true false .nein 500 900 = some 0 :=
+  (uebergang_kinder ⟨2026, 1, 1⟩ (by decide) true true true .nein 500 900).1
 
 /-- **Frühere Fassung außerhalb von Heimen:** Ohne Sicherstellung war der Ersatz ab dem vierten Jahr nach dem Hilfejahr abgelaufen, bei
     § 17 erst ab dem sechsten. -/

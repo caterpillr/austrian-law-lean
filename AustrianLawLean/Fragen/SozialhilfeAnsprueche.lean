@@ -59,7 +59,7 @@ theorem tat_2025 :
 /-- **Frage:** Ich habe im Burgenland 2025 Sozialhilfe zu Unrecht bekommen, weil die Behörde falsch gerechnet hat; ich habe alles richtig
     gemeldet und das Geld gutgläubig verbraucht. Muss ich es zurückzahlen?
     **Antwort:** Nein, nach § 20 Abs 4 Z 1 darf die Rückerstattung nicht vorgeschrieben werden, wenn die Hilfe ohne Verschulden zu
-    Unrecht geleistet und gutgläubig empfangen wurde. **Annahme:** Verschulden und Gutglauben sind festgestellt. -/
+    Unrecht geleistet und gutgläubig empfangen wurde. **Annahme:** Es steht fest, dass Sie kein Verschulden trifft und dass Sie das Geld gutgläubig empfangen haben. -/
 theorem fehler_der_behoerde :
     BgldSHG.Ansprueche.rueckerstattung ⟨2025, 6, 1⟩ false (BgldSHG.Ansprueche.vorschreibungVerboten .ja .ja .nein .nein) = some .nein := by
   decide
@@ -72,8 +72,9 @@ theorem tochter_beitrag :
 
 /-- **Frage:** Die Behörde im Burgenland zeigt meinem Schuldner am 15. März 2026 an, dass der Anspruch auf sie übergeht; die Hilfe läuft
     seit 1. Jänner 2025. Gehen auch die Aufwendungen von 2025 über?
-    **Antwort:** Nein, nicht vor dem 15. September 2025: Der Übergang reicht höchstens sechs Monate vor die Anzeige (§ 24 Abs 4).
-    Ab diesem Tag ja. **Annahme:** Die Hilfe wurde nicht unterbrochen. -/
+    **Antwort:** Nein, nicht alle: Der Übergang reicht höchstens sechs Monate vor die Anzeige (§ 24 Abs 4), Aufwendungen vor dem
+    15. September 2025 gehen nicht über. Die ab diesem Tag gehen über, soweit auch die übrigen Voraussetzungen des § 24 vorliegen.
+    **Annahme:** Die Hilfe wurde nicht unterbrochen. -/
 theorem uebergang_2025 :
     BgldSHG.Ansprueche.uebergangAb ⟨2025, 1, 1⟩ ⟨2026, 3, 15⟩ = some ⟨2025, 9, 15⟩ := by decide
 
@@ -92,7 +93,7 @@ theorem kosten_april :
     schränkt auch den Übergang nach Abs 1 ein. Bei der Bemessung der Hilfe kann Unterhalt dennoch berücksichtigt werden
     (VwGH Ra 2017/10/0010). -/
 theorem tochter_uebergang :
-    SbgSHG.Ansprueche.uebergangCent ⟨2026, 1, 1⟩ true true .kindGegenueberEltern true 30000 90000 = some 0 := by decide
+    SbgSHG.Ansprueche.uebergangCent ⟨2026, 1, 1⟩ true true .kindGegenueberEltern true false .nein 30000 90000 = some 0 := by decide
 
 /-- **Frage:** Ich habe 2015 in Salzburg offene Sozialhilfe (keine Heimunterbringung) bekommen. Konnte das Land 2019 noch Ersatz
     verlangen?
