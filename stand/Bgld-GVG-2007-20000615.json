@@ -64,6 +64,216 @@
         "AustrianLawLean/BglGVG/Genehmigung.lean"
       ],
       "notiz": "§ 3 (Gleichstellung, nur erwähnt; nicht ausgewertet)"
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40007699",
+      "hash": "sha256:0cd2972956a21bd09c936d7fd5ab50dc1ed6a127a1eaac60cccd791a472fe78b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40007700",
+      "hash": "sha256:1328fdab0f89b0fbdcb19bfb4502f9ee00a6c3068d1abcb7b7b2439159a50b03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40007701",
+      "hash": "sha256:e738098e66f2f7f65839a86878ac3efa1194f9c4a26d268ae98062bc8d21d660",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40007702",
+      "hash": "sha256:7913c3fbafa3b650199b18d5d6e1c85c33b1d03b3777d3f010bb0904401a83b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40007703",
+      "hash": "sha256:083439254381f9a95ffa06a4f9b52cd55c37e0cc3f91aab59acb53a6d8a5da4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40007707",
+      "hash": "sha256:69d77dbc409c1ed076dcabd06abe67e82a96a17ad88168ccc307089e74ee21af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40007709",
+      "hash": "sha256:7b36791a6e97d65f4ece34fbe890785609bc14086ba837b1c0535818b9647d0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40015598",
+      "hash": "sha256:e99b907903c037627ab63c1ad79efbc8eb838d9eceec934f4b8aaf4dd25cad4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40015599",
+      "hash": "sha256:bf29df3836a0de645abcb7a86d0d4b7ed055aa6493b57fc6977abbd65b636bf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40015600",
+      "hash": "sha256:fabe482f0ecc5ad25f50c34e52bd7d7286317c9bbb4f86b30674ffd47b8a6d8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40007715",
+      "hash": "sha256:16c6736cf57f2609f0f0601b5e58a95dec41ba7dc69d76c110caa3100e786df1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40015601",
+      "hash": "sha256:3c44a35ba3afb71a740062edb589967fc5eb3936b76a8647785cda77e5c2b2a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LBG40007721",
+      "hash": "sha256:c39d9a01d0d5678ad310b8877e4b6c3697c090081e17be1abc4f629071cd276b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40015603",
+      "hash": "sha256:ea93f2ffc3c3845729574e1df21d424d8f67e0acc054522eb0aef40840b4e3ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40007726",
+      "hash": "sha256:186598a7c75cb9630eda6b8b781aed11e9e1356ff2686c82c405a95fef7975c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ]
     }
   ]
 }
