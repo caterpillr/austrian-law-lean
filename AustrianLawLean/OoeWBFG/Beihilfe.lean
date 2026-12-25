@@ -202,27 +202,32 @@ def aenderung (stichtag : Datum) (voraussetzungenFehlen erheblichGeaendert : Boo
   else if Datum.lt stichtag fassung2021 then some (if erheblichGeaendert then .befugnis else .keine)
   else some (if voraussetzungenFehlen || erheblichGeaendert then .pflicht else .keine)
 
-/-- Ende einer Frist von `monate` Monaten ab `beginn`, zwischen rechnerischem und nach der Zivilrechtsregel verschobenem Tag. -/
-def fristende (k : Fristkalender) (beginn : Datum) (monate : Nat) : Ende :=
-  let tag := Datum.toTag (Datum.plusMonate beginn monate)
-  Ende.aus tag (Regel.zivilrecht.ende k tag).spaet
+/-- Ist eine Handlung am Tag `handlung` innerhalb von `monate` Monaten ab `beginn` gesetzt? Zwischen dem rechnerischen und dem nach der
+    Zivilrechtsregel verschobenen Ende offen. Vor 2000 zählt der Kalender nicht: ein solcher Beginn gibt `offen`, eine so frühe Handlung nach
+    späterem Beginn liegt jedenfalls vor dem Ende. -/
+def rechtzeitigBis (k : Fristkalender) (beginn : Datum) (monate : Nat) (handlung : Datum) : Wertung :=
+  if Datum.lt beginn ⟨2000, 1, 1⟩ then .offen
+  else if Datum.lt handlung ⟨2000, 1, 1⟩ then .ja
+  else
+    let tag := Datum.toTag (Datum.plusMonate beginn monate)
+    (Ende.aus tag (Regel.zivilrecht.ende k tag).spaet).rechtzeitig (Datum.toTag handlung)
 
 /-- § 25 Abs 2: Meldung innerhalb eines Monats nach dem Bekanntwerden. `none` vor dem 1. Jänner 2003.
     @key p25/abs2 -/
 def meldungRechtzeitig (k : Fristkalender) (bekannt gemeldet : Datum) : Option Wertung :=
-  if Datum.lt bekannt fassung25Alt then none else some ((fristende k bekannt 1).rechtzeitig (Datum.toTag gemeldet))
+  if Datum.lt bekannt fassung25Alt then none else some (rechtzeitigBis k bekannt 1 gemeldet)
 
 /-- § 27 Abs 1: Endabrechnung „längstens“ zwölf Monate nach dem Bezug (die Vorlage „ohne Verzug“ nach Bauende kann früher fällig sein).
     Natürliche Personen bei Eigenheimen erbringen stattdessen den Nachweis des Bezugs: dort `none` (keine Endabrechnung).
     @key p27/abs1 -/
 def endabrechnungLaengstensGewahrt (k : Fristkalender) (eigenheimNatuerlich : Bool) (bezug vorgelegt : Datum) : Option Wertung :=
-  if Datum.lt bezug fassung27 || eigenheimNatuerlich then none else some ((fristende k bezug 12).rechtzeitig (Datum.toTag vorgelegt))
+  if Datum.lt bezug fassung27 || eigenheimNatuerlich then none else some (rechtzeitigBis k bezug 12 vorgelegt)
 
 /-- § 27 Abs 1: Aufgabe der Rechte an der bisherigen Wohnung binnen sechs Monaten nach dem Bezug. Die Pflicht trifft nur natürliche Personen,
     sonst `none`.
     @key p27/abs1 -/
 def altwohnungRechtzeitigAufgegeben (k : Fristkalender) (natuerlichePerson : Bool) (bezug aufgegeben : Datum) : Option Wertung :=
-  if Datum.lt bezug fassung27 || !natuerlichePerson then none else some ((fristende k bezug 6).rechtzeitig (Datum.toTag aufgegeben))
+  if Datum.lt bezug fassung27 || !natuerlichePerson then none else some (rechtzeitigBis k bezug 6 aufgegeben)
 
 /-- Art des Bauvorhabens für den vorzeitigen Baubeginn (§ 27 Abs 2). -/
 inductive Vorhaben where
@@ -329,6 +334,9 @@ example : altwohnungRechtzeitigAufgegeben kalender2026 true ⟨2025, 9, 2⟩ ⟨
 
 example : endabrechnungLaengstensGewahrt kalender2026 true ⟨2025, 3, 2⟩ ⟨2026, 3, 3⟩ = none
     ∧ altwohnungRechtzeitigAufgegeben kalender2026 false ⟨2025, 9, 2⟩ ⟨2026, 3, 3⟩ = none := by decide
+
+/-- Eine Aufgabe vor 2000 liegt vor dem Ende der Frist. -/
+example : altwohnungRechtzeitigAufgegeben kalender2026 true ⟨2025, 9, 2⟩ ⟨1999, 5, 1⟩ = some .ja := by decide
 
 /-- Vorzeitiger Baubeginn. -/
 example : baubeginnVorAnnahmeZulaessig ⟨2026, 3, 2⟩ .sanierungBisDrei false false .nein = some .ja := by decide
