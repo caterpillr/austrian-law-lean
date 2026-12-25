@@ -18,6 +18,9 @@ import AustrianLawLean.AktG.Aktionaersantraege
 import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.Stimmrecht
+import AustrianLawLean.AktG.Verteilung212
+import AustrianLawLean.AktG.Fortsetzung215
+import AustrianLawLean.AktG.VerschmelzungEintragung223
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.UGB.UebergangHandelsrechtsaenderung
 import AustrianLawLean.AktG.Ueberpruefung225c
@@ -305,6 +308,41 @@ theorem frage_verschmelzung_sicherheit :
     sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 9 1) false .nein .nein = some .ausgeschlossen ∧
     sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2027 1 4) false .ja .nein = some .ausgeschlossen ∧
     sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 9 1) false .ja .ja = some .ausgeschlossen := by
+  decide
+
+open AktG.Verteilung212 ZPO.UebergangRegel Grundlagen.Fristende in
+/-- **Frage:** Ihre AG wird aufgelöst. Wann bekommen Sie als Aktionär Geld?
+    **Antwort:** Das Vermögen darf in der Regel frühestens ein Jahr nach dem dritten Aufruf an die Gläubiger verteilt werden (§ 213 AktG). Bei strittigen oder noch nicht fälligen Schulden muss vorher
+    Sicherheit geleistet werden. Was übrig bleibt, wird in der Regel nach den Anteilen am Grundkapital aufgeteilt (§ 212 AktG). Kam der dritte Aufruf am 15. Jänner 2026, darf frühestens am 16. Jänner
+    2027 verteilt werden. -/
+theorem frage_ag_aufloesung_geld :
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 15) .nein .nein false = some .ausgeschlossen ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) .nein .nein false = some .nichtGeregelt ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) .nein .ja false = some .ausgeschlossen ∧
+    verteilung212 ⟨2027, 1, 16⟩ false 900 [⟨100, 100, 0⟩, ⟨200, 200, 0⟩] = some (.verteilt ⟨[300, 600], [0, 0], 0⟩) := by
+  decide +kernel
+
+open AktG.VerschmelzungEintragung223 ZPO.UebergangRegel in
+/-- **Frage:** Ihre AG wird mit einer anderen verschmolzen. Was wird aus Ihren Aktien?
+    **Antwort:** Mit der Eintragung werden Sie in der Regel Aktionär der übernehmenden Gesellschaft (§ 225a Abs 3 AktG). Das Umtauschverhältnis steht im Verschmelzungsvertrag. Halten Sie es für zu
+    niedrig, können Sie den Beschluss deshalb nicht anfechten (§ 225b AktG). Sie können aber bei Gericht eine Überprüfung mit barer Zuzahlung beantragen, wenn Sie seit dem Beschluss Aktionär sind (§ 225c
+    AktG). Dafür haben Sie nur einen Monat, ab dem Tag, an dem die Eintragung als bekanntgemacht gilt (§ 225e Abs 2 AktG). -/
+theorem frage_ag_verschmelzung_aktien :
+    wirdAktionaer225a ⟨2026, 12, 25⟩ true false = some .besteht ∧
+    anfechtungsgrund225b ⟨2026, 12, 25⟩ .umtauschverhaeltnisUnangemessen = some .ausgeschlossen := by
+  decide
+
+open AktG.Fortsetzung215 in
+/-- **Frage:** Die Hauptversammlung hat die Auflösung beschlossen. Kann sie es sich anders überlegen?
+    **Antwort:** Ja, solange mit der Verteilung des Vermögens nicht begonnen wurde (§ 215 Abs 1 AktG). Nötig sind drei Viertel des vertretenen Grundkapitals. Die Satzung darf mehr verlangen. Wirksam wird
+    die Fortsetzung erst mit der Eintragung ins Firmenbuch. -/
+theorem frage_ag_fortsetzung :
+    fortsetzbar215 ⟨2026, 12, 25⟩ .hauptversammlung false false = some .besteht ∧
+    fortsetzbar215 ⟨2026, 12, 25⟩ .hauptversammlung true false = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 75 100 none .ja = some .nichtGeregelt ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 74 100 none .ja = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 79 100 (some ⟨4, 5⟩) .ja = some .ausgeschlossen ∧
+    wirkung215 ⟨2026, 12, 25⟩ none = some .ausgeschlossen := by
   decide
 
 open AktG.Anfechtung195 in
