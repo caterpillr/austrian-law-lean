@@ -79,12 +79,14 @@ def frist (eingeleitet : Datum) (direktvergabe : Bool) (w : Zustellweg) : Option
 /-- § 13 Abs 1 und 2 S.VKG 2018 als Datum: das Fristende ab `beginn` (Übermittlung, Bereitstellung oder Bekanntmachung), begrenzt durch Zuschlag oder
 Widerruf (siehe `LandesVergabe.Nachpruefung.mitZuschlagsgrenze`). -/
 def fristEnde (eingeleitet beginn : Datum) (direktvergabe : Bool) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  if beginn.jahr < inkraft.jahr then none else
-  (frist eingeleitet direktvergabe w).map fun t => antragsEnde beginn t zuschlagOderWiderruf antragstag
+  covidFrei beginn 15 <|
+    if beginn.jahr < inkraft.jahr then none else
+    (frist eingeleitet direktvergabe w).map fun t => antragsEnde beginn t zuschlagOderWiderruf antragstag
 
 /-- § 18 S.VKG 2018: Liegt die Entscheidung innerhalb von sechs Wochen (42 Tagen) nach Einlangen? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) : Option Wertung.Wertung :=
-  abInkraft inkraft eingeleitet (innerhalbTage einlangen entscheidung 42)
+  covidFrei einlangen 42 <|
+    abInkraft inkraft eingeleitet (innerhalbTage einlangen entscheidung 42)
 
 /-- § 13 Abs 3 S.VKG 2018 und § 33 AVG: die Anfechtung der Ausschreibung als Kalenderdatum (`ausschreibungsEnde` im gemeinsamen Modul: letzter sicherer
 Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, freie Tage beidseitig), begrenzt durch Zuschlag oder Widerruf.
@@ -92,9 +94,10 @@ Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, frei
 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
-    (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
+  covidFrei bekanntmachung (angebotsfristEnde.toTag - bekanntmachung.toTag) <|
+    if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
+      (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
 
 /-- § 13 Abs 3 S.VKG 2018: Angebotsfrist bis Montag, 30. März 2026: sicher bis Freitag, 20. März, offen bis Montag, 23. März; nach dem Zuschlag nicht mehr. -/
 example : ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 10⟩ =

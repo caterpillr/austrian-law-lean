@@ -112,8 +112,9 @@ def spanne (tag : Datum) (art : Mitteilungsart) : Fristende.Ende :=
 Zuschlag oder Widerruf (§ 12 Abs 1; `mitZuschlagsgrenze`). -/
 def ende (eingeleitet tag : Datum) (art : Mitteilungsart) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) :
     Option Ausgang :=
-  if tag.jahr < inkraft.jahr then none else
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis (spanne tag art)))
+  covidFrei tag 15 <|
+    if tag.jahr < inkraft.jahr then none else
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis (spanne tag art)))
 
 /-- § 7 Abs 1 lit c, Verfahren ohne Bekanntmachung: bis zur Zuschlagserteilung; wurde die Zuschlagsentscheidung am Tag
 `veroeffentlicht` veröffentlicht, bis zehn Tage danach. -/
@@ -122,8 +123,9 @@ def ohneBekanntmachungEnde (eingeleitet : Datum) (veroeffentlicht : Option Datum
   match veroeffentlicht with
   | none => abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag .bisZurZuschlagserteilung)
   | some d =>
-    if d.jahr < inkraft.jahr then none else
-    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis (fristende d 10)))
+    covidFrei d 10 <|
+      if d.jahr < inkraft.jahr then none else
+      abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis (fristende d 10)))
 
 /-- § 7 Abs 2 und § 33 AVG: die Anfechtung der Ausschreibung und der anderen Entscheidungen während der Angebotsfrist als
 Kalenderdatum. Sicher ist der Werktag an oder vor dem siebten Tag vor `angebotsfristEnde`, offen bis zum Werktag an oder nach ihm. Die
@@ -132,19 +134,21 @@ Verfahren `ohneBekanntmachung` (lit c) ist darüber hinaus bis zur Zuschlagserte
 zwischen beiden Tagen. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (art : Mitteilungsart) (ohneBekanntmachung : Bool)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  if bekanntmachung.jahr < inkraft.jahr || angebotsfristEnde.toTag - bekanntmachung.toTag < 7 then none else
-  let siebter := Fristende.Ende.aus
-    (Fristende.vorangehenderTagAvg (Fristende.argKalender .offen) (angebotsfristEnde.toTag - 7))
-    (Fristende.fristendeAvg33 (Datum.ofTag (angebotsfristEnde.toTag - 7))).toTag
-  let ergebnis : Ausgang :=
-    if ohneBekanntmachung then .mindestensBis siebter
-    else .bis (Fristende.Ende.aus siebter.frueh (max siebter.spaet (spanne bekanntmachung art).spaet))
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag ergebnis)
+  covidFrei bekanntmachung (angebotsfristEnde.toTag - bekanntmachung.toTag) <|
+    if bekanntmachung.jahr < inkraft.jahr || angebotsfristEnde.toTag - bekanntmachung.toTag < 7 then none else
+    let siebter := Fristende.Ende.aus
+      (Fristende.vorangehenderTagAvg (Fristende.argKalender .offen) (angebotsfristEnde.toTag - 7))
+      (Fristende.fristendeAvg33 (Datum.ofTag (angebotsfristEnde.toTag - 7))).toTag
+    let ergebnis : Ausgang :=
+      if ohneBekanntmachung then .mindestensBis siebter
+      else .bis (Fristende.Ende.aus siebter.frueh (max siebter.spaet (spanne bekanntmachung art).spaet))
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag ergebnis)
 
 /-- § 21 Abs 2: Liegt die Entscheidung innerhalb von zwei Monaten, im Unterschwellenbereich innerhalb eines Monats? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) (unterschwelle : Bool) : Option Wertung.Wertung :=
-  abInkraft inkraft eingeleitet
-    (innerhalbMonate einlangen entscheidung (if unterschwelle then 1 else 2))
+  covidFrei einlangen 70 <|
+    abInkraft inkraft eingeleitet
+      (innerhalbMonate einlangen entscheidung (if unterschwelle then 1 else 2))
 
 /-- Übergang (§ 25 Abs 11): Am 21. August 2018 eingeleitet gilt die Fassung, am Tag davor gibt das Modell kein Ergebnis. -/
 theorem vbg_vergabe_geltungsbeginn_grenze :

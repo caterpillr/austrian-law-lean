@@ -81,23 +81,26 @@ def frist (eingeleitet : Datum) (w : Zustellweg) : Option Nat :=
 /-- § 6 Abs 1 StVergRG 2018 als Datum: das Fristende ab `beginn` (Übermittlung, Bereitstellung oder Bekanntmachung), begrenzt durch Zuschlag oder
 Widerruf (siehe `LandesVergabe.Nachpruefung.mitZuschlagsgrenze`). -/
 def fristEnde (eingeleitet beginn : Datum) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  if beginn.jahr < inkraft.jahr then none else
-  (frist eingeleitet w).map fun t => antragsEnde beginn t zuschlagOderWiderruf antragstag
+  covidFrei beginn 15 <|
+    if beginn.jahr < inkraft.jahr then none else
+    (frist eingeleitet w).map fun t => antragsEnde beginn t zuschlagOderWiderruf antragstag
 
 /-- § 11 Abs 1 und 2 StVergRG 2018: Liegt die Entscheidung innerhalb der Frist? `dringlich` ist eine Verfahrensart des Abs 2
 (Verhandlungsverfahren ohne vorherige Bekanntmachung aus dringlichen Gründen oder beschleunigtes Verfahren), `einstweilig`, dass in
 diesem Nachprüfungsverfahren eine einstweilige Verfügung erlassen wurde. Nur wenn beides zutrifft, gelten sechs Wochen (42 Tage),
 sonst zwei Monate. -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) (dringlich einstweilig : Bool) : Option Wertung.Wertung :=
-  abInkraft inkraft eingeleitet
-    (if dringlich && einstweilig then innerhalbTage einlangen entscheidung 42
-     else innerhalbMonate einlangen entscheidung 2)
+  covidFrei einlangen 70 <|
+    abInkraft inkraft eingeleitet
+      (if dringlich && einstweilig then innerhalbTage einlangen entscheidung 42
+       else innerhalbMonate einlangen entscheidung 2)
 
 /-- § 6 Abs 1 Z 4 (Lesart, siehe Kopf): Ist die Entscheidung weder übermittelt, bereitgestellt noch bekannt gemacht, läuft die Frist
 ab der Kenntnis `kenntnisTag`; das Ende liegt zwischen dem zehnten und dem 15. Tag. -/
 def kenntnisFristende (eingeleitet kenntnisTag : Datum) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
-    (.bis (Fristende.Ende.aus (fristende kenntnisTag 10).frueh (fristende kenntnisTag 15).spaet)))
+  covidFrei kenntnisTag 15 <|
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
+      (.bis (Fristende.Ende.aus (fristende kenntnisTag 10).frueh (fristende kenntnisTag 15).spaet)))
 
 /-- § 6 Abs 2 StVergRG 2018 und § 33 AVG: die Anfechtung der Ausschreibung als Kalenderdatum (`ausschreibungsEnde` im gemeinsamen Modul: letzter sicherer
 Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, freie Tage beidseitig), begrenzt durch Zuschlag oder Widerruf.
@@ -105,9 +108,10 @@ Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, frei
 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
-    (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
+  covidFrei bekanntmachung (angebotsfristEnde.toTag - bekanntmachung.toTag) <|
+    if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
+      (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
 
 /-- § 6 Abs 2 StVergRG 2018: Angebotsfrist bis Montag, 30. März 2026: sicher bis Freitag, 20. März, offen bis Montag, 23. März; nach dem Zuschlag nicht mehr. -/
 example : ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 10⟩ =

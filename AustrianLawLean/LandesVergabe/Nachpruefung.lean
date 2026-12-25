@@ -67,6 +67,14 @@ Lesarten, die der Wortlaut offen lässt (im Kopf jeder Definition genannt):
 * **Postlauf**: Nach § 33 Abs 3 AVG wird die Zeit von der Übergabe an den Zustelldienst bis zum Einlangen in die Frist nicht
   eingerechnet. Das Ende im Modell ist der letzte Tag zum Einbringen oder zur Postaufgabe.
 
+## COVID-19 (März und April 2020)
+
+§ 2 Abs 1 COVID-19-VwBG (`NOR40222503`, mit § 6 Abs 1 `NOR40221452` für die Verwaltungsgerichte) rechnet die Zeit vom
+22. März 2020 bis zum Ablauf des 30. April 2020 in Fristen für verfahrenseinleitende Anträge und in Entscheidungsfristen nicht ein. § 3
+COVID-19 Begleitgesetz Vergabe (`NOR40228748`, ursprünglich `NOR40222489`), Bundesverfassungsgesetz für alle Vergabesachen, beendet
+diese Verlängerung für die Nachprüfung mit seinem Inkrafttreten. Wie die beiden zusammen ein einzelnes Fristende verschieben, rechnet
+das Modell nicht: Jede Fristfunktion, deren Frist in diese Zeit fällt, gibt `none` (`covidBetroffen`).
+
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026 (VwGH, Volltextsuche nach den Geschäftszahlen; die folgenden Entscheidungen im Volltext gelesen). Sie
@@ -150,6 +158,15 @@ def ausschreibungsFristFuer (direktMitBek : Bool) (elektronisch : Bool) (w : Zus
 eingeleitet wurden (`eingeleitet`); sonst `none`, weil das frühere Recht nicht modelliert ist. -/
 def abInkraft {α : Type} (inkraft eingeleitet : Datum) (x : α) : Option α :=
   if Datum.le inkraft eingeleitet then some x else none
+
+/-- COVID-19 (siehe Kopf): Läuft eine Frist von `tage` Tagen ab `beginn` in die Zeit vom 22. März bis 30. April 2020? Gerechnet mit fünf Tagen
+Zugabe für eine Verschiebung des Endes; lieber kein Ergebnis zu viel als ein falsches Datum. -/
+def covidBetroffen (beginn : Datum) (tage : Nat) : Bool :=
+  Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (beginn.plusTage (tage + 5))
+
+/-- Kein Ergebnis, wenn die Frist in die COVID-Zeit fällt (`covidBetroffen`). -/
+def covidFrei {α : Type} (beginn : Datum) (tage : Nat) (x : Option α) : Option α :=
+  if covidBetroffen beginn tage then none else x
 
 /-- Das Fristende einer Frist von `tage` Tagen ab dem Tag `beginn` (Lesart: der Tag des Beginns zählt nicht mit). Das
 rechnerische Datum wird nach § 33 Abs 2 AVG bzw. Art 5 EuFrÜb verschoben, mit dem Baustein `Fristende.endeAvgOderArt5`; die
@@ -312,6 +329,13 @@ example : ausschreibungsFristFuer true true .elektronischOderBekanntmachung 30 =
 Unterlagen (Schwelle 17, nicht 22). -/
 example : ausschreibungsFristFuer false true .elektronischOderBekanntmachung 20 = (12, 13) ∧
     ausschreibungsFristFuer false false .elektronischOderBekanntmachung 20 = (10, 10) := by
+  decide +kernel
+
+/-- COVID-19, Zehntagesfrist mit fünf Tagen Zugabe: ab dem 6. März 2020 nicht betroffen (bis 21. März), ab dem 7. März betroffen (bis 22.
+März); ab dem 30. April betroffen, ab dem 1. Mai nicht. -/
+theorem landesvergabe_covid_fenster :
+    covidBetroffen ⟨2020, 3, 6⟩ 10 = false ∧ covidBetroffen ⟨2020, 3, 7⟩ 10 = true ∧
+    covidBetroffen ⟨2020, 4, 30⟩ 10 = true ∧ covidBetroffen ⟨2020, 5, 1⟩ 10 = false := by
   decide +kernel
 
 end AustrianLawLean.LandesVergabe.Nachpruefung
