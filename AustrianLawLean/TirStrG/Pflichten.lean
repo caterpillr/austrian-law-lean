@@ -82,8 +82,9 @@ def giltAb57 : Datum := ⟨2024, 3, 26⟩
 /-! ## §§ 50 bis 52: Sofortmaßnahmen -/
 
 /-- **§ 50 Abs 2 Satz 2**: Bei Gefahr im Verzug **kann** die Behörde die Änderung oder Beseitigung ohne Verfahren veranlassen; ohne Gefahr
-    geht das nicht.
-    @key 20000250/p50/abs2 -/
+    geht das nicht. Ebenso § 52 Abs 2 Satz 2 für die Beendigung einer Ableitung.
+    @key 20000250/p50/abs2
+    @key 20000250/p52/abs2/satz2 -/
 def ohneVerfahrenVeranlassen (gefahrImVerzug : Wertung) : Wertung :=
   match gefahrImVerzug with
   | .nein => .nein
@@ -102,7 +103,7 @@ def zwangsweiseEinstellen (ohneBewilligungOderAnzeige : Bool) (gefahrImVerzug : 
 /-- **§ 52 Abs 1 und 2**: Ableitungen auf Straßen sind verboten; die sofortige Beendigung ist auf Antrag des Straßenverwalters
     aufzutragen.
     @key 20000250/p52/abs1
-    @key 20000250/p52/abs2 -/
+    @key 20000250/p52/abs2/satz1 -/
 def beendigungsauftrag (leitetAufStrasseAb antrag : Bool) : Bool := leitetAufStrasseAb && antrag
 
 /-! ## §§ 53 und 54: Duldung und Vergütung -/

@@ -12,16 +12,17 @@ den dort genannten Lesarten, und für den Rechtsstand Dezember 2026. Keine Recht
 
 namespace AustrianLawLean.Fragen.StrassenPflichten
 
-/-- **Frage:** Sie wohnen an einer Straße in der Steiermark und leiten Ihr Dachwasser in den Straßengraben. Die Straßenverwaltung hat
-zugestimmt. Ist das in Ordnung?
-**Antwort:** Ja, für Dachwasser genügt die Zustimmung. Jauche oder Hausabwässer wären auch mit Zustimmung verboten. -/
+/-- **Frage:** Sie wohnen an einer Straße in der Steiermark und leiten seit einer Änderung im Jahr 2020 Ihr Dachwasser in den Straßengraben. Die
+Straßenverwaltung hat zugestimmt. Ist das nach dem Straßengesetz in Ordnung?
+**Antwort:** Ja, für Dachwasser genügt nach § 26 Abs 2 die Zustimmung; andere nötige Genehmigungen bleiben unberührt. Jauche oder
+Hausabwässer wären auch mit Zustimmung verboten. -/
 theorem frage_stmk_dachwasser :
     AustrianLawLean.StmkStrG.Pflichten.ableitungZulaessig .dachwasser true true = .ja ∧
     AustrianLawLean.StmkStrG.Pflichten.ableitungZulaessig .jauche true true = .nein :=
   by decide
 
-/-- **Frage:** Die Straßenverwaltung in der Steiermark hat Ihnen auf Ihren Antrag vom 2. März 2026 noch nicht geantwortet. Können Sie
-schon am 13. April die Behörde anrufen?
+/-- **Frage:** Ihr Antrag an die Straßenverwaltung in der Steiermark auf eine Ausnahme vom Bauverbot an der Straße (§ 24) ist am 2. März
+2026 eingelangt und noch unbeantwortet. Können Sie schon am 13. April die Behörde anrufen?
 **Antwort:** Nein. Die sechs Wochen sind erst mit dem 13. April um; ab dem 14. April geht der Antrag. -/
 theorem frage_stmk_sechs_wochen :
     AustrianLawLean.StmkStrG.Pflichten.ersatzAntraegbar ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ false false = some .nein ∧

@@ -45,6 +45,7 @@ zum privaten Rechtsträger hinzugekommen, die Fristen gleich); §§ 63, 65, 66, 
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000250/p71/abs3/satz1: Erwerb tritt schon mit dem rechtskräftigen Ausspruch ein, ohne weitere Bedingung; `ausuebungMoeglich` betrifft erst die Ausübung
 * @nicht-modelliert 20000250/p71/abs3/satz2: Erwerb durch das Land bei übertragener Straßenverwaltung, Zuordnungsregel
 * @nicht-modelliert 20000250/p61/abs1: Zwecke der Enteignung als Aufzählung lit a bis h, ob ein Vorhaben darunterfällt, ist Tatsachenfrage
 * @nicht-modelliert 20000250/p63/abs1: Arten der einräumbaren und entziehbaren Rechte, Aufzählung ohne Bedingung
@@ -63,6 +64,7 @@ zum privaten Rechtsträger hinzugekommen, die Fristen gleich); §§ 63, 65, 66, 
 * § 64 (Parteien), § 65 Abs 2 lit a und b (Höhe), Abs 4 (Stichtag), § 66 Abs 1 und 2 (Verkehrswert).
 * § 67, § 68 (Verfahren, Verhandlung, Kennzeichnung), § 69 Abs 1, 3, 5, § 70 Abs 1, 2 (Inhalt des Bescheides).
 * § 71 Abs 8 und 9 (Verwaltungsvollstreckung, abweichende Verträge).
+* § 75a (Beschwerden ohne aufschiebende Wirkung, Zuerkennung auf Antrag).
 * § 73 und § 74 stehen in `AustrianLawLean.TirStrG.Enteignung`.
 -/
 
@@ -102,6 +104,18 @@ def bedarfNachgewiesen (baubewilligungRechtskraeftig verlaufNachAnlage3 : Bool) 
     unmittelbare Verwirklichung (lit d) vorliegen. Sind alle vier `ja`, ist die Notwendigkeit erfüllt; andere Schranken (§ 63) bleiben.
     @key 20000250/p62/abs1 -/
 def notwendig (bedarf geeignet nichtAnders unmittelbar : Wertung) : Wertung := bedarf.und (geeignet.und (nichtAnders.und unmittelbar))
+
+/-- § 62 Abs 2 und 3 mit Stichtag: `none` vor der Fassung vom 10. 7. 2002. -/
+def bedarfNachgewiesenAm (tag : Datum) (baubewilligungRechtskraeftig verlaufNachAnlage3 : Bool) (bedarf : Wertung) : Option Wertung :=
+  if tag.lt giltAb62 then none else some (bedarfNachgewiesen baubewilligungRechtskraeftig verlaufNachAnlage3 bedarf)
+
+/-- § 61 Abs 2 mit Stichtag: `none` vor der Fassung vom 10. 7. 2002. -/
+def zulaessigFuerPrivatstrasseAm (tag : Datum) (privatstrasse feststellungsbescheid : Bool) : Option Wertung :=
+  if tag.lt giltAb62 then none else some (zulaessigFuerPrivatstrasse privatstrasse feststellungsbescheid)
+
+example : bedarfNachgewiesenAm ⟨2002, 7, 9⟩ false true .offen = none ∧ bedarfNachgewiesenAm ⟨2002, 7, 10⟩ false true .offen = some .ja ∧
+    zulaessigFuerPrivatstrasseAm ⟨2002, 7, 9⟩ true false = none ∧ zulaessigFuerPrivatstrasseAm ⟨2002, 7, 10⟩ true false = some .nein := by
+  decide
 
 /-- **§ 63 Abs 2**: Keine Enteignung an Grundstücken von Bund und Land, die öffentlichen Zwecken dienen, und an Grundstücken für Zwecke,
     für die andere Gesetze eine Enteignung zulassen.
@@ -253,7 +267,6 @@ def rechtErlischt (eigentumEnteignet rechtPrivatrechtlich stehtZweckEntgegen : B
 
 /-- **§ 71 Abs 3, 5 und 6**: Der Enteigner erwirbt mit dem rechtskräftigen Ausspruch; ausüben (Abs 5) darf er eingeräumte Nutzungsrechte,
     und eingeschränkt ausüben muss der Enteignete (Abs 6), erst nach Zahlung oder Hinterlegung.
-    @key 20000250/p71/abs3/satz1
     @key 20000250/p71/abs5
     @key 20000250/p71/abs6 -/
 def ausuebungMoeglich (rechtskraeftig gezahltOderHinterlegt : Bool) : Bool := rechtskraeftig && gezahltOderHinterlegt

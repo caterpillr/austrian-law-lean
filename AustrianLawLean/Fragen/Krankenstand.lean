@@ -89,7 +89,8 @@ theorem frage_abfertigung_alt_25_jahre :
     anzufechten, und wäre eine Klage am 15. Tag zu spät?
     **Antwort:** Ja. Hat der Betriebsrat nicht Stellung genommen oder zugestimmt, können Sie die
     Kündigung innerhalb von zwei Wochen nach Zugang selbst bei Gericht anfechten (§ 105 Abs 4
-    ArbVG); am 14. Tag ist es noch rechtzeitig, am 15. nicht mehr. Hat der Betriebsrat ausdrücklich
+    ArbVG); am 14. Tag ist es noch rechtzeitig, am 15. nicht mehr, außer der 14. Tag fällt auf einen Samstag, Sonntag oder Feiertag:
+    Dann läuft die Frist erst am nächsten Werktag ab (§ 169 ArbVG, § 33 Abs 2 AVG). Hat der Betriebsrat ausdrücklich
     widersprochen, hat zuerst er eine Woche Zeit (ab Verständigung vom Ausspruch), und danach Sie
     zwei weitere Wochen, aber nur, wenn Sie ihn vorher zur Anfechtung aufgefordert haben
     (OGH RS0133000). Wegen

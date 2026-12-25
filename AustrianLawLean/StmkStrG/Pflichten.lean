@@ -44,7 +44,7 @@ Entschädigungsregel (kein Schnee und Streugut, kein EisbEG-Verweis in der heuti
 * **Die Ersatzentscheidung nach sechs Wochen ist erst nach Ablauf beantragbar; fällt das rechnerische Ende auf ein Wochenende oder einen
   Feiertag, ist offen, ob der nächste Werktag noch zur Wartezeit zählt (`ersatz_nach_sechs_wochen`).**
 * **Wer Hausabwässer, Betriebsabwässer oder Jauche auf die Straße leitet, braucht keine Zustimmung zu suchen: Sie sind verboten
-  (`jauche_auch_mit_zustimmung_verboten`), soweit die Ableitung nach dem 25. 8. 1963 die natürlichen Verhältnisse verändert hat (Rechtsprechung).**
+  (`jauche_auch_mit_zustimmung_verboten`), soweit die Ableitung nach dem 25. 8. 1963 die natürlichen Verhältnisse verändert hat (in **Analogie** zu VwGH 1320/78, der die Zustimmung auf Interessentenwegen betraf).**
 * **Schaden durch das Wasser oder den Schnee von der Straße wird nach § 26 Abs 2 nur bei empfindlicher Einbuße ersetzt
   (`empfindliche_einbusse_noetig`), Schaden durch die Benützung nach § 26 Abs 1 ohne diese Schwelle.**
 
@@ -59,7 +59,7 @@ Entschädigungsregel (kein Schnee und Streugut, kein EisbEG-Verweis in der heuti
 * § 24 Abs 1 Z 5 (straßenpolizeiliche Vorschriften bleiben unberührt), § 25 Abs 4 Satz 1 Abstand selbst (Wertung), § 26 Abs 5
   (Rücksichtnahme ohne Rechtsfolge).
 * § 27 Abs 4 Satz 2 (sinngemäße Anwendung des EisbEG für Ermittlung und Ausmaß), Höhe jeder Entschädigung.
-* § 25a Abs 2 Satz 2 (Parteistellung), § 47 Abs 1 Sätze 4 bis 6 (Militär, Eisenbahn, Urkunden), Abs 3 (Bedingungen im Bescheid) außer der Behörde.
+* § 25a Abs 2 Satz 2 (Parteistellung), § 47 Abs 1 Sätze 4 bis 6 (Militär, Eisenbahn, Urkunden), Abs 3 (Bedingungen im Bescheid und zuständige Behörde).
 * § 51 (Betretungsbewilligung), §§ 48 bis 50 (Enteignung; dazu `AustrianLawLean.StmkStrG.Enteignung` nur zum Bauverbot).
 -/
 
@@ -104,7 +104,7 @@ inductive Behoerde where
   deriving DecidableEq, Repr
 
 /-- **§ 24 Abs 3**: Wer ordnet die Beseitigung eines vorschriftswidrig herbeigeführten Zustandes an? Nur bei einem durch vorschriftswidriges Verhalten herbeigeführten Zustand und auf Antrag der
-    Straßenverwaltung (sonst `none`). Z 1 bis 3 schließt die Eisenbahn-Zufahrtstraßen (Z 2a) ein.
+    Straßenverwaltung (sonst `none`). Z 1 bis 3 schließt die Zufahrtstraßen nach Z 2 und Z 2a ein.
     @key 20000068/p24/abs3 -/
 def beseitigungsBehoerde (vorschriftswidrigerZustand strasseNachZ1bis3 antragStrassenverwaltung : Bool) : Option Behoerde :=
   if !(vorschriftswidrigerZustand && antragStrassenverwaltung) then none

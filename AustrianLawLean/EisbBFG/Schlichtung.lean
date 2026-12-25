@@ -661,7 +661,7 @@ inductive ApfAblehnungsgrund where
     Jahr): Darf die apf die Behandlung der Beschwerde ablehnen? „mehr als ein Jahr zurückliegt“ bedeutet
     nach dem Wortlaut „nach dem Jahrestag“. Fällt der Jahrestag auf einen Samstag, Sonntag oder Feiertag, ist offen, ob er nach
     Art 5 EuFrÜb auf den nächsten Werktag rückt (**Lesart**: die Frist wird wie eine Handlungsfrist des Verbrauchers gerechnet;
-    Gegenlesart: ein bloßer Zeitablauf; der Karfreitag nach Issue #832 kommt dazu). Bis zum Jahrestag steht kein Ablauf, nach dem spätesten
+    Gegenlesart: ein bloßer Zeitablauf; der Karfreitag nach Issue #832 kommt dazu; ebenso, ob das Jahr als zurückberechnete Frist nach Art 1 Abs 1 EuFrÜb ausgenommen ist). Bis zum Jahrestag steht kein Ablauf, nach dem spätesten
     verschobenen Ende steht er fest, auch bei `mutwilligOderBeeintraechtigend = .offen`; dazwischen ist `.jahresfristOffen`, außer die Mutwilligkeit steht
     schon fest (`.ja`): dann darf abgelehnt werden, wie immer das Jahr ausgeht. -/
 def apfAblehnungPruefen (befassungDatum : Datum) (einbringungTag : Tag)

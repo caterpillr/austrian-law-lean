@@ -73,7 +73,7 @@ open AustrianLawLean.AVG.Fristen (Datum tagNr) in
 open AustrianLawLean.Grundlagen.Fristende (argKalender) in
 /-- **Frage:** Mein Chef hat mir am 1. Dezember 2026 mitgeteilt, dass er einen Schaden mit meinem Lohn aufrechnet. Das Dienstverhältnis läuft weiter. Darf er das einfach tun?
     **Antwort:** Nein, nicht sofort: Solange das Dienstverhältnis aufrecht ist, ist die Aufrechnung zulässig, wenn ich nicht binnen 14 Tagen widerspreche (§ 7 Abs 1 DHG). Am 9. Dezember läuft die Frist noch (bis 15. Dezember 2026);
-    widerspreche ich am 10. Dezember, ist die Aufrechnung unzulässig; ohne Widerspruch ist sie ab dem 16. Dezember zulässig. -/
+    widerspreche ich am 10. Dezember, ist die Aufrechnung unzulässig; ohne Widerspruch steht § 7 DHG ihr ab dem 16. Dezember nicht mehr entgegen; andere Grenzen, etwa das Existenzminimum, bleiben. -/
 theorem frage_aufrechnung_lohn :
     aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 9⟩ : Datum).toTag = .frist14TageLaeuft ∧
     aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag (some (⟨2026, 12, 10⟩ : Datum).toTag) (⟨2026, 12, 16⟩ : Datum).toTag = .unzulaessigWegenWiderspruch ∧
