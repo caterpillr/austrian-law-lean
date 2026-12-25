@@ -28,7 +28,10 @@ Die Zeitrechnung teilt das Modul mit `NOeStrG.Enteignung`. Keine Rechtsauskunft.
 
 ## Lesarten
 
-* Wie in `NOeStrG.Enteignung` (drei Jahre, Fristende an freien Tagen, zu frühe Aufforderung). Die Ausführungsfrist wird nicht an die
+* Wie in `NOeStrG.Enteignung` (drei Jahre, Fristende an freien Tagen, zu frühe Aufforderung). COVID-19: Für die Anrufung des Gerichts
+  (§ 15 Abs 1 lit c, § 16 Abs 2 Satz 4) rechnet das Modell § 2 1. COVID-19-JuBG (`NOR40221458`; der Antrag an das Gericht ist in lit c ‚Antrag‘
+  genannt), für die Anträge bei der Landesregierung (§ 15a Abs 1) und bei der Bezirksverwaltungsbehörde (§ 16 Abs 2 Satz 2) § 2 Abs 1 Z 1
+  COVID-19-VwBG (`NOR40222503`). Die Wiederherstellung nach § 15a Abs 3 bleibt `offen`. Die Ausführungsfrist wird nicht an die
   zehn Jahre angehängt, weil § 15a das nicht sagt.
 * § 15a Abs 3: Die drei Monate rechnet das Modell ab der Verständigung; der Text nennt den Beginn nicht.
 
@@ -63,7 +66,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
 open AustrianLawLean.KtnStrG.Enteignung (rueckerstattungCent)
-open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung fristWahrt beispielKalender)
+open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung fristWahrt fristWahrtOffen beispielKalender)
 
 /-- Inkrafttreten des § 15a (§ 47 Abs 2). -/
 def giltAb : Datum := ⟨2001, 10, 1⟩
@@ -98,11 +101,11 @@ def rueckersatzCent (entschaedigung minderung erhoehungAufwand : Nat) (zulaessig
     then rueckerstattungCent entschaedigung minderung 0 weitere else none
 
 /-- **§ 15a Abs 3**: Wiederherstellung der Rechte Nebenberechtigter binnen drei Monaten ab Verständigung (Lesart).
-    Die Frist läuft in einem anhängigen Verfahren; § 1 Abs 1 COVID-19-VwBG (BGBl. I Nr. 16/2020) unterbricht solche Fristen bis 30. 4. 2020 und
+    Die Frist läuft in einem anhängigen Verfahren; § 1 Abs 1 COVID-19-VwBG (`NOR40222502`) unterbricht solche Fristen bis 30. 4. 2020 und
     lässt sie neu laufen (ob er diese Frist erfasst, entscheidet das Modell nicht: `offen` bis 3. 8. 2020). -/
 def wiederherstellungRechtzeitig (k : Fristkalender) (verstaendigung tag : Datum) : Option Wertung :=
   if verstaendigung.lt giltAb then none else
-    let w := fristWahrt k verstaendigung (verstaendigung.plusMonate 3) tag
+    let w := fristWahrtOffen k verstaendigung (verstaendigung.plusMonate 3) tag
     some (if w == .nein && verstaendigung.le ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (verstaendigung.plusMonate 3)
         && tag.le ⟨2020, 8, 3⟩ then .offen else w)
 
@@ -161,6 +164,16 @@ example : vorarbeitenAnspruchRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨20
     vorarbeitenGerichtRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 7, 8⟩ = some .nein ∧
     vorarbeitenAnspruchRechtzeitig beispielKalender ⟨1999, 6, 1⟩ ⟨2000, 6, 1⟩ = none ∧
     vorarbeitenGerichtRechtzeitig beispielKalender ⟨1973, 1, 1⟩ ⟨1999, 1, 1⟩ = none := by decide
+-- COVID-19: Zustellung am 7. 1. 2020, drei Monate enden am 7. 4. 2020; 40 Tage länger bis Sonntag, 17. 5., also Montag, 18. 5.
+example : gerichtRechtzeitig beispielKalender ⟨2020, 1, 7⟩ ⟨2020, 5, 18⟩ = some .ja ∧
+    gerichtRechtzeitig beispielKalender ⟨2020, 1, 7⟩ ⟨2020, 5, 19⟩ = some .nein ∧
+    vorarbeitenAnspruchRechtzeitig beispielKalender ⟨2019, 10, 7⟩ ⟨2020, 5, 18⟩ = some .ja ∧
+    vorarbeitenGerichtRechtzeitig beispielKalender ⟨2019, 10, 7⟩ ⟨2020, 5, 19⟩ = some .nein := by decide +kernel
+-- § 15a Abs 3: Grenzen der offenen Zeit (Fristende ab 22. 3. 2020, Tag bis 3. 8. 2020).
+example : wiederherstellungRechtzeitig beispielKalender ⟨2019, 12, 22⟩ ⟨2020, 7, 1⟩ = some .offen ∧
+    wiederherstellungRechtzeitig beispielKalender ⟨2019, 12, 21⟩ ⟨2020, 7, 1⟩ = some .nein ∧
+    wiederherstellungRechtzeitig beispielKalender ⟨2020, 1, 7⟩ ⟨2020, 8, 3⟩ = some .offen ∧
+    wiederherstellungRechtzeitig beispielKalender ⟨2020, 4, 30⟩ ⟨2020, 8, 3⟩ = some .offen := by decide +kernel
 example : vollzugNichtHinderbar true true = true ∧ vollzugNichtHinderbar true false = false := by decide
 example : ausfuehrungsfristZuBestimmen .ja .ja .ja .ja = .nein ∧ ausfuehrungsfristZuBestimmen .nein .nein .ja .offen = .offen := by decide
 example : restEinzuloesen true .offen = .offen := by decide

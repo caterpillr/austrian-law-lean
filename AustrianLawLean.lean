@@ -2231,6 +2231,7 @@ import AustrianLawLean.GrStG.Steuer
 import AustrianLawLean.Grundlagen.Abgabenarten
 import AustrianLawLean.Grundlagen.Abwaegung
 import AustrianLawLean.Grundlagen.AbwaegungAusgleich
+import AustrianLawLean.Grundlagen.Aufschubgrenze
 import AustrianLawLean.Grundlagen.Auslegungsquellen
 import AustrianLawLean.Grundlagen.Bauen
 import AustrianLawLean.Grundlagen.Befund

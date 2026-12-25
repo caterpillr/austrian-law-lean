@@ -83,7 +83,7 @@ abgefragt: Entscheidungstexte der Verwaltungsgerichte.
   leisten, wird nach § 60 (im Fall des § 58 Abs 2 nach § 61) bestraft, nicht vom Gericht.
 
 * **Ablehnen ist enger als Straflosigkeit (`straflos_weiter_als_ablehnen`).** § 22 Abs 2 Satz 3 erlaubt das Ablehnen einer Weisung nur
-  bei Unzuständigkeit oder Strafgesetzwidrigkeit; § 64 Abs 2 nennt weitere Gründe (etwa die Verletzung der
+  bei Unzuständigkeit oder Strafgesetzwidrigkeit (ob dazu auch Verwaltungsstrafrecht zählt, ist offen); § 64 Abs 2 nennt weitere Gründe (etwa die Verletzung der
   Menschenwürde), aus denen das Nichtbefolgen straflos bleibt. Ob eine Weisung ohne jeden Bezug zum Zivildienst abgelehnt werden darf, ist offen. Was
   das für die übrigen Folgen (etwa nach Abschnitt X) heißt, sagt das Modell nicht.
 
@@ -263,8 +263,10 @@ example :
 /-! ## Tätige Reue (§ 58 Abs 3) -/
 
 /-- § 58 Abs 3: Liegt tätige Reue vor? Ohne Beziehung auf einen Einsatz beim außerordentlichen Notstand, das erste Mal, binnen sechs Wochen
-    (bis zum 42. Tag nach `tat`, dem Beginn der Entziehung) freiwillig gestellt und zur Erfüllung bereit. Fällt das Ende auf einen freien
-    Tag, sagt der Text nichts über eine Verschiebung (`offen` dazwischen).
+    (bis zum 42. Tag nach `tat`) freiwillig gestellt und zur Erfüllung bereit. **Lesart:** Der Text sagt nicht, ab wann die sechs Wochen
+    laufen; das Modell zählt ab `tat`, dem Beginn der Entziehung. Nach der Gegenlesart (ab einem späteren Zeitpunkt, etwa ab dem Ende der
+    Tat) wäre eine spätere Stellung noch rechtzeitig: Mit Beginn am 1. März führt eine Stellung am 20. April nicht mehr zur Reue, zählte man
+    ab dem 1. April, noch (Beispiel). Fällt das Ende auf einen freien Tag, sagt der Text nichts über eine Verschiebung (`offen` dazwischen).
     @key 10005603/p58/abs3 -/
 def taetigeReue (notstandBezug erstmals freiwillig bereit : Bool) (tat stellung : Datum) : Wertung :=
   (Wertung.ofBool (!notstandBezug && erstmals && freiwillig && bereit)).und
@@ -283,6 +285,11 @@ def nachReueFernbleiben (reue : Wertung) : Fernbleiben :=
   | .ja => .verwaltung61
   | .nein => .gericht58
   | .offen => .offen
+
+/-- Beispiel zur Lesart des Beginns: Ab dem 1. März gezählt ist die Stellung am 20. April zu spät, ab dem 1. April gezählt nicht. -/
+example :
+    taetigeReue false true true true ⟨2027, 3, 1⟩ ⟨2027, 4, 20⟩ = .nein ∧ taetigeReue false true true true ⟨2027, 4, 1⟩ ⟨2027, 4, 20⟩ = .ja := by
+  decide +kernel
 
 /-- Befund: Am 42. Tag nach dem 1. März 2027 führt die Reue noch zu § 60 bzw. § 61, am 43. Tag bleibt es beim Gericht. -/
 theorem reue_fuehrt_zu_60 :
@@ -384,6 +391,8 @@ structure Weisung where
   ohneBezug : Bool
   /-- Z 6: ordnet eine gerichtlich strafbare Handlung an. -/
   strafbar : Bool
+  /-- § 22 Abs 2 Satz 3: Die Befolgung verstieße gegen Verwaltungsstrafrecht (nur für das Ablehnen; § 64 Abs 2 nennt das nicht). -/
+  verwaltungsstrafbar : Bool
 
 /-- § 64 Abs 2: Bleibt das Nichtbefolgen straflos?
     @key 10005603/p64/abs2 -/
@@ -396,7 +405,8 @@ def weisungsVerstoss (vorsaetzlich : Bool) (w : Weisung) : Wertung := (Wertung.o
 
 /-- Muster: eine ordnungsgemäße Weisung. -/
 def musterWeisung : Weisung :=
-  { menschenwuerde := .nein, unzustaendig := false, unwirksam := false, ueberholt := .nein, ohneBezug := false, strafbar := false }
+  { menschenwuerde := .nein, unzustaendig := false, unwirksam := false, ueberholt := .nein, ohneBezug := false, strafbar := false,
+    verwaltungsstrafbar := false }
 
 /-- Ausgewiesen (folgt aus der Definition): Ohne offene Wertung ist die Weisung genau dann straflos zu missachten, wenn einer der Gründe der Z 1 bis 6 vorliegt. -/
 theorem weisung_straflos_gdw (w : Weisung) (h1 : w.menschenwuerde = .nein) (h4 : w.ueberholt = .nein) :
@@ -442,20 +452,21 @@ example :
 
 /-! ## Ablehnen und Straflosigkeit (§ 22 Abs 2 Satz 3 gegen § 64 Abs 2) -/
 
-/-- § 22 Abs 2 Satz 3: Darf er die Befolgung ablehnen? Ja bei unzuständigem Organ oder wenn die Befolgung gegen Strafgesetze verstieße. Hat
-    die Weisung keine Beziehung zum Zivildienst, ist `offen`: Befolgen muss er nur „dienstliche Weisungen“ (Satz 1; VwGH 90/11/0185), Satz 3
+/-- § 22 Abs 2 Satz 3: Darf er die Befolgung ablehnen? Ja bei unzuständigem Organ oder wenn die Befolgung gerichtlich strafbar wäre. Verstieße
+    sie nur gegen Verwaltungsstrafrecht, ist `offen`: Ob „strafgesetzliche Vorschriften“ auch dieses meint, sagt der Text nicht. Hat die
+    Weisung keine Beziehung zum Zivildienst, ist ebenso `offen`: Befolgen muss er nur „dienstliche Weisungen“ (Satz 1; VwGH 90/11/0185), Satz 3
     erlaubt das Ablehnen aber „nur dann“. Sonst nein. Lesart: „unzuständiges Organ“ und „gerichtlich strafbare Handlung“ (§ 64 Abs 2) sind
     dieselben Eingaben wie dort, obwohl die Wortlaute nicht gleich sind.
     @key 10005603/p22/abs2/satz3 -/
 def ablehnenDarf (w : Weisung) : Wertung :=
-  if w.unzustaendig || w.strafbar then .ja else if w.ohneBezug then .offen else .nein
+  if w.unzustaendig || w.strafbar then .ja else if w.ohneBezug || w.verwaltungsstrafbar then .offen else .nein
 
 /-- Befund: Wer ablehnen darf, bleibt auch straflos (unter der Lesart zu den Feldern). -/
 theorem ablehnbar_ist_straflos (w : Weisung) (h : ablehnenDarf w = .ja) : straflos w = .ja := by
   unfold ablehnenDarf at h
   unfold straflos
-  cases hz : w.unzustaendig <;> cases hs : w.strafbar <;> cases ho : w.ohneBezug <;> simp [hz, hs, ho] at h <;>
-    cases w.menschenwuerde <;> cases w.ueberholt <;> cases w.unwirksam <;> rfl
+  cases hz : w.unzustaendig <;> cases hs : w.strafbar <;> cases ho : w.ohneBezug <;> cases hv : w.verwaltungsstrafbar <;>
+    simp [hz, hs, ho, hv] at h <;> cases w.menschenwuerde <;> cases w.ueberholt <;> cases w.unwirksam <;> rfl
 
 /-- Befund: Umgekehrt nicht: Eine Weisung, die die Menschenwürde verletzt, nicht zu befolgen ist straflos, obwohl § 22 Abs 2 Satz 3 das
     Ablehnen dafür nicht vorsieht. -/
@@ -463,10 +474,13 @@ theorem straflos_weiter_als_ablehnen :
     straflos { musterWeisung with menschenwuerde := .ja } = .ja ∧ ablehnenDarf { musterWeisung with menschenwuerde := .ja } = .nein := by
   decide
 
-/-- Beispiele: ohne Bezug offen, unzuständig oder strafbar ja. -/
+/-- Beispiele: ohne Bezug oder nur verwaltungsstrafrechtlich verboten offen, unzuständig oder strafbar ja. Das Nichtbefolgen einer Weisung,
+    deren Befolgung nur eine Verwaltungsübertretung wäre, ist nach § 64 Abs 2 nicht straflos. -/
 example :
     ablehnenDarf { musterWeisung with ohneBezug := true } = .offen ∧ ablehnenDarf { musterWeisung with unzustaendig := true } = .ja ∧
-    ablehnenDarf { musterWeisung with strafbar := true } = .ja ∧ ablehnenDarf musterWeisung = .nein := by
+    ablehnenDarf { musterWeisung with strafbar := true } = .ja ∧ ablehnenDarf musterWeisung = .nein ∧
+    ablehnenDarf { musterWeisung with verwaltungsstrafbar := true } = .offen ∧
+    weisungsVerstoss true { musterWeisung with verwaltungsstrafbar := true } = .ja := by
   decide
 
 /-! ## Strafrahmen (§§ 58 bis 68) -/

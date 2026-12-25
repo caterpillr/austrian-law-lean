@@ -19,7 +19,8 @@ VwGH und OGH (Rechtssätze), RIS-Normsuche vom 24. 12. 2026: `Bgld StraßenG 200
 
 ## Lesarten
 
-* Wie in `NOeStrG.Enteignung` (drei Jahre, Fristende an freien Tagen, zu frühe Aufforderung). Die Ausführungsfrist wird in Burgenland
+* Wie in `NOeStrG.Enteignung` (drei Jahre, Fristende an freien Tagen, zu frühe Aufforderung; COVID-19 nach § 2 Abs 1 Z 1 COVID-19-VwBG,
+  `NOR40222503`, weil bei der Behörde zu beantragen ist). Die Ausführungsfrist wird in Burgenland
   nicht an die zehn Jahre angehängt, weil § 31 das nicht sagt (**Lesart**).
 
 ## Geltungsbeginn
@@ -112,7 +113,7 @@ theorem ausfuehrungsfrist_hoechstens_ein_jahr (b e : Datum) (h : ausfuehrungsfri
   · exact Option.some.inj h
 
 /-- **Verschulden schließt die Fristsetzung aus.** -/
-theorem verschulden_keine_frist (b u a : Wertung) : ausfuehrungsfristZuBestimmen .ja b u a = .nein := by
+theorem bgld_verschulden_keine_frist (b u a : Wertung) : ausfuehrungsfristZuBestimmen .ja b u a = .nein := by
   cases b <;> cases u <;> cases a <;> rfl
 
 /-- **Ohne gerichtlichen Erlag greift die Sperre nie.** -/
@@ -125,7 +126,7 @@ example : ausfuehrungsfristZulaessig ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = some 
     ausfuehrungsfristZulaessig ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ = some false ∧
     ausfuehrungsfristZulaessig ⟨2013, 1, 15⟩ ⟨2013, 6, 1⟩ = none := by decide
 example : ausfuehrungsfristZuBestimmen .nein .nein .ja .ja = .ja ∧ ausfuehrungsfristZuBestimmen .nein .nein .nein .ja = .nein := by decide
-example : ausfuehrungsfristZuBestimmen .ja .ja .ja .ja = .nein := verschulden_keine_frist _ _ _
+example : ausfuehrungsfristZuBestimmen .ja .ja .ja .ja = .nein := bgld_verschulden_keine_frist _ _ _
 example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none none ⟨2024, 3, 1⟩ = some .zuFrueh ∧
     rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none none ⟨2024, 3, 2⟩ = some .stattzugeben ∧
     rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none none ⟨2031, 3, 4⟩ = some .erloschen ∧

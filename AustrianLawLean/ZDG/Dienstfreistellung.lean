@@ -71,8 +71,10 @@ eine andere Regel, `NOR40068166`). § 23a Abs 2 bis 5 standen in `NOR40068170`
 gleich, Abs 1 gab den Anspruch dort erst ab dem siebenten Monat. Für vor dem 1. März 1997 angetretenen Dienst gilt § 76b Abs 1 (eine
 Woche Freistellung; nicht modelliert).
 
-**Zum Inkrafttreten der Novelle 2024:** § 76c Abs 39 nennt für BGBl. I Nr. 104/2024 in der geltenden Fassung des RIS als Tag ‚XX. XXXX 202X‘.
-Das Modell folgt dem Datum, das das RIS den neuen Fassungen gibt (19. Juli 2024).
+**Zum Inkrafttreten der Novelle 2024:** § 76c Abs 39 nennt für BGBl. I Nr. 104/2024 als Tag ‚XX. XXXX 202X‘, so auch die Kundmachung
+selbst. Ohne gültige Angabe wendet das Modell Art 49 Abs 1 B-VG (`NOR40152501`) an (**Annahme**, eigene Folgerung): Das Gesetz tritt mit Ablauf
+des Tages seiner Kundmachung (18. Juli 2024) in Kraft, also ab dem 19. Juli 2024. Das ist auch das Datum, das das RIS den neuen Fassungen
+gibt.
 
 ## Rechtsprechung
 
@@ -147,6 +149,14 @@ def halbeSiebenterMonat (beginn dienstende : Datum) : Option Datum :=
   let siebter := plusMonate ⟨beginn.jahr, beginn.monat, 1⟩ 6
   if Datum.le siebter dienstende then some siebter else none
 
+/-- § 23a Abs 4 zweiter Teil: Der Rest gebührt am Ende des letzten Monats der Dienstleistung. Endet der Dienst am letzten Tag eines
+    Kalendermonats (gezählt wird ab einem Monatsersten, § 11 Abs 2 Satz 2), ist das der Tag `dienstende`. Endet er mitten im Monat oder
+    vor dem siebenten Monat (dann gibt es auch keine erste Hälfte), ist der Zeitpunkt nicht geregelt (`none`).
+    @key 10005603/p23a/abs4 -/
+def restAmLetztenMonatsende (beginn dienstende : Datum) : Option Datum :=
+  if (halbeSiebenterMonat beginn dienstende).isSome && dienstende.tag == tageImMonat dienstende.jahr dienstende.monat
+  then some dienstende else none
+
 /-- Befund: Eine halbe Freistellung gibt es genau bei acht Monaten durch die Kommission. -/
 theorem ausmass_halb_nur_kommission (w : Dienstwoche) :
     ausmass w true * 2 = ausmass w false ∧ ausmass w true < ausmass w false := by
@@ -160,6 +170,13 @@ theorem halbeSiebenterMonat_nur_ab_sieben (b e : Datum) :
   cases h : Datum.le (plusMonate ⟨b.jahr, b.monat, 1⟩ 6) e <;> simp
 
 example : halbeSiebenterMonat ⟨2027, 3, 3⟩ ⟨2027, 11, 30⟩ = some ⟨2027, 9, 1⟩ := by decide
+
+/-- Beispiele zum Rest: Ende am 30. November 2027 ja; am 15. November nicht geregelt; Ende vor dem siebenten Monat (31. August) auch nicht. -/
+example :
+    restAmLetztenMonatsende ⟨2027, 3, 1⟩ ⟨2027, 11, 30⟩ = some ⟨2027, 11, 30⟩ ∧ restAmLetztenMonatsende ⟨2027, 3, 1⟩ ⟨2027, 11, 15⟩ = none ∧
+    restAmLetztenMonatsende ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ = none ∧ restAmLetztenMonatsende ⟨2027, 3, 1⟩ ⟨2027, 9, 30⟩ = some ⟨2027, 9, 30⟩ ∧
+    restAmLetztenMonatsende ⟨2027, 9, 1⟩ ⟨2028, 5, 31⟩ = some ⟨2028, 5, 31⟩ := by
+  decide
 
 /-- Beispiele: zwölf bzw. zehn Arbeitstage, bei Kommission sechs bzw. fünf; die Hälfte von fünf ist nicht geregelt; Dienstbeginn 1. März
     2027: Der siebente Monat beginnt am 1. September (auch bei Antritt am 3. März); endet der Dienst am 31. August, gibt es ihn nicht. -/
@@ -179,14 +196,14 @@ example :
 def abSonderfrei : Datum := ⟨2010, 11, 1⟩
 
 /-- § 23a Abs 4a: Ist die Freistellung aus beruflichen oder Ausbildungsgründen zu gewähren? Bis zwei Tage zusätzlich zum Anspruch (das
-    stundenweise Verbrauchen bleibt außer Betracht; `verbraucht`: schon gewährte Tage, Lesart: zwei Tage je Dienst), mit Bestätigung. Ist
-    nicht mindestens eine Woche (sieben Tage) vorher informiert worden, ist die Folge offen, denn Satz 2 nennt keine. `stichtag` ist der
-    Termin; vor dem 1. November 2010 `none`.
+    stundenweise Verbrauchen bleibt außer Betracht; `verbraucht`: schon gewährte Tage, Lesart: zwei Tage je Dienst). Satz 2 verlangt die
+    Information mindestens eine Woche (sieben Tage) vorher und eine Bestätigung, nennt aber für keines der beiden eine Folge: Fehlt eines,
+    ist die Antwort offen. `stichtag` ist der Termin; vor dem 1. November 2010 `none`.
     @key 10005603/p23a/abs4a -/
 def zweiTageZuGewaehren (stichtag : Datum) (grund : Bool) (tage verbraucht vorlaufTage : Nat) (bestaetigung : Bool) : Option Wertung :=
   if Datum.lt stichtag abSonderfrei then none
-  else some (if grund && decide (tage + verbraucht ≤ 2) && bestaetigung then
-    (if 7 ≤ vorlaufTage then .ja else .offen) else .nein)
+  else some (if grund && decide (tage + verbraucht ≤ 2) then
+    (if decide (7 ≤ vorlaufTage) && bestaetigung then .ja else .offen) else .nein)
 
 /-- § 23a Abs 5: Werden die Tage einer Erkrankung während der Freistellung nicht auf den Anspruch angerechnet? Dauer länger als drei
     Kalendertage und Meldung und Nachweis eingehalten.
@@ -206,22 +223,11 @@ structure Geburtsurlaub where
   imHaushalt : Bool
   /-- Tag, an dem der Vorgesetzte informiert wurde. -/
   informiert : Datum
+  /-- Letzter Tag der Dienstleistung (§ 23a Abs 6 Satz 5). -/
+  dienstende : Datum
 
 /-- § 23a Abs 6 ist in dieser Fassung ab diesem Tag anwendbar (BGBl. I Nr. 104/2024; siehe Geltungsbeginn). -/
 def abGeburtsurlaub : Datum := ⟨2024, 7, 19⟩
-
-/-- § 23a Abs 6 Satz 1: Anspruch auf vier Wochen (28 Tage) innerhalb der zwölf Wochen (84 Tage) nach der Geburt: Die 28 Tage beginnen
-    frühestens am Tag der Geburt und enden spätestens mit dem 84. Tag nach ihr (Lesart der Zählung: Freistellung von `beginn` bis
-    `beginn` + 27). Ist nicht eine Woche vorher informiert worden (Satz 7), ist die Folge offen, denn der Text nennt keine. Vor dem
-    Geltungsbeginn `none`.
-    @key 10005603/p23a/abs6/satz1
-    @key 10005603/p23a/abs6/satz7
-    @nicht-modelliert 10005603/p23a/abs6/satz2-4: Ansprüche während der Freistellung und Abschluss begonnener Ausbildungen.
-    @nicht-modelliert 10005603/p23a/abs6/satz6: Einrechnung in die Dienstdauer, keine eigene Rechnung. -/
-def geburtsAnspruch (g : Geburtsurlaub) : Option Wertung :=
-  if Datum.lt g.geburt abGeburtsurlaub then none
-  else some (if g.ordentlich && g.imHaushalt && Datum.le g.geburt g.beginn && decide (g.beginn.toTag + 27 ≤ g.geburt.toTag + 84) then
-    (if g.informiert.toTag + 7 ≤ g.beginn.toTag then .ja else .offen) else .nein)
 
 /-- § 23a Abs 6 Satz 5: der letzte Tag der Freistellung: 27 Tage nach dem Beginn, spätestens das Ende der Dienstleistung. Beginnt sie erst
     nach dem Dienstende, gibt es keinen (`none`).
@@ -230,15 +236,30 @@ def geburtsEnde (beginn dienstende : Datum) : Option Datum :=
   if Datum.lt dienstende beginn then none
   else some (if Datum.le (plusTage beginn 27) dienstende then plusTage beginn 27 else dienstende)
 
+/-- § 23a Abs 6 Satz 1 und 5: Anspruch auf vier Wochen (28 Tage) innerhalb der zwölf Wochen (84 Tage) nach der Geburt: Die Freistellung
+    beginnt frühestens am Tag der Geburt und endet spätestens mit dem 84. Tag nach ihr (Lesart der Zählung: von `beginn` bis
+    `beginn` + 27). Sie endet jedenfalls mit dem Dienst (`geburtsEnde`); maßgeblich für die zwölf Wochen ist das so gekürzte Ende. Ist
+    nicht eine Woche vorher informiert worden (Satz 7), ist die Folge offen, denn der Text nennt keine. Vor dem Geltungsbeginn `none`.
+    @key 10005603/p23a/abs6/satz1
+    @key 10005603/p23a/abs6/satz7
+    @nicht-modelliert 10005603/p23a/abs6/satz2-4: Ansprüche während der Freistellung und Abschluss begonnener Ausbildungen.
+    @nicht-modelliert 10005603/p23a/abs6/satz6: Einrechnung in die Dienstdauer, keine eigene Rechnung. -/
+def geburtsAnspruch (g : Geburtsurlaub) : Option Wertung :=
+  if Datum.lt g.geburt abGeburtsurlaub then none
+  else some (if g.ordentlich && g.imHaushalt && Datum.le g.geburt g.beginn &&
+      (geburtsEnde g.beginn g.dienstende).any (fun e => decide (e.toTag ≤ g.geburt.toTag + 84)) then
+    (if g.informiert.toTag + 7 ≤ g.beginn.toTag then .ja else .offen) else .nein)
+
 /-- § 23a Abs 7: Werktage Freistellung im außerordentlichen Zivildienst: 30 je Jahr, anteilig nach Kalendertagen, angebrochene Werktage voll.
     `jahrTage` ist die Zahl der Tage des Jahres, an dem der Anteil gemessen wird (Lesart: der Text nennt keine Tageszählung). -/
 def werktageAnteil (diensttage jahrTage : Nat) : Nat := (30 * diensttage + jahrTage - 1) / jahrTage
 
-/-- § 23a Abs 7 (seit 19. Juli 2024): die Werktage für außerordentlichen Dienst, der am Tag `beginn` beginnt; früher `none`.
+/-- § 23a Abs 7 (seit 19. Juli 2024): die Werktage für außerordentlichen Dienst, der am Tag `beginn` beginnt; früher `none`, ebenso bei
+    einem Jahr ohne Tage (unmögliche Eingabe).
     @key 10005603/p23a/abs7/satz1-3
     @nicht-modelliert 10005603/p23a/abs7/satz4: Ohne Vereinbarung am Ende des letzten Monats; ein Zeitpunkt ohne Rechnung. -/
 def werktageAusserordentlich (beginn : Datum) (diensttage jahrTage : Nat) : Option Nat :=
-  if Datum.lt beginn abGeburtsurlaub then none else some (werktageAnteil diensttage jahrTage)
+  if Datum.lt beginn abGeburtsurlaub || jahrTage == 0 then none else some (werktageAnteil diensttage jahrTage)
 
 /-- § 23b: Kann eine Sonderfreistellung bewilligt werden? In dringenden Fällen, im unbedingt notwendigen Ausmaß, höchstens eine Woche
     (sieben Tage). `ja` heißt nur, dass die Grenzen eingehalten sind, ein Anspruch besteht nicht. Vor dem 1. November 2010 `none` (damals
@@ -266,29 +287,42 @@ theorem werktage_hoechstens_aufgerundet (d j : Nat) (hj : 0 < j) : werktageAntei
 example :
     zweiTageZuGewaehren ⟨2027, 3, 1⟩ true 2 0 7 true = some .ja ∧ zweiTageZuGewaehren ⟨2027, 3, 1⟩ true 3 0 7 true = some .nein ∧
     zweiTageZuGewaehren ⟨2027, 3, 1⟩ true 1 2 7 true = some .nein ∧ zweiTageZuGewaehren ⟨2027, 3, 1⟩ true 1 1 7 true = some .ja ∧
-    zweiTageZuGewaehren ⟨2027, 3, 1⟩ true 2 0 6 true = some .offen ∧ zweiTageZuGewaehren ⟨2027, 3, 1⟩ true 2 0 7 false = some .nein ∧
+    zweiTageZuGewaehren ⟨2027, 3, 1⟩ true 2 0 6 true = some .offen ∧ zweiTageZuGewaehren ⟨2027, 3, 1⟩ true 2 0 7 false = some .offen ∧
     zweiTageZuGewaehren ⟨2027, 3, 1⟩ false 2 0 7 true = some .nein ∧ zweiTageZuGewaehren ⟨2010, 10, 31⟩ true 2 0 7 true = none ∧
     erkrankungNichtAngerechnet 4 true = true ∧ erkrankungNichtAngerechnet 3 true = false ∧ erkrankungNichtAngerechnet 4 false = false ∧
     werktageAusserordentlich ⟨2027, 1, 1⟩ 365 365 = some 30 ∧ werktageAusserordentlich ⟨2027, 1, 1⟩ 73 365 = some 6 ∧
     werktageAusserordentlich ⟨2027, 1, 1⟩ 74 365 = some 7 ∧ werktageAusserordentlich ⟨2027, 1, 1⟩ 1 365 = some 1 ∧
-    werktageAusserordentlich ⟨2027, 1, 1⟩ 0 365 = some 0 ∧ werktageAusserordentlich ⟨2024, 7, 18⟩ 73 365 = none ∧
+    werktageAusserordentlich ⟨2027, 1, 1⟩ 0 365 = some 0 ∧ werktageAusserordentlich ⟨2027, 1, 1⟩ 73 0 = none ∧ werktageAusserordentlich ⟨2024, 7, 18⟩ 73 365 = none ∧
     sonderfreistellungZulaessig ⟨2027, 3, 1⟩ 7 .ja .ja = some .ja ∧ sonderfreistellungZulaessig ⟨2027, 3, 1⟩ 8 .ja .ja = some .nein ∧
     sonderfreistellungZulaessig ⟨2027, 3, 1⟩ 7 .ja .nein = some .nein ∧ sonderfreistellungZulaessig ⟨2027, 3, 1⟩ 3 .offen .ja = some .offen ∧
     sonderfreistellungZulaessig ⟨2010, 10, 31⟩ 3 .ja .ja = none := by
   decide
 
-/-- Beispiele zu Abs 6: Geburt 1. März 2027, der 84. Tag danach ist der 24. Mai. Beginn am 27. April (28 Tage bis 24. Mai) geht, am 28. April
-    nicht; vor der Geburt nicht; Information am 20. April für den 27. April reicht, am 21. ist die Folge offen; Fall vor dem Geltungsbeginn nicht entschieden. -/
+/-- Beispiele zu Abs 6: Geburt 1. März 2027, der 84. Tag danach ist der 24. Mai; Dienstende am 30. November. Beginn am 27. April (28 Tage bis
+    24. Mai) geht, am 28. April nicht; vor der Geburt nicht; Information am 20. April für den 27. April reicht, am 21. ist die Folge offen; Fall
+    vor dem Geltungsbeginn nicht entschieden. Endet der Dienst am 20. Mai, geht auch ein Beginn am 10. Mai (Freistellung bis 20. Mai), nach dem
+    Dienstende nicht. -/
 example :
-    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 27⟩, true, true, ⟨2027, 4, 20⟩⟩ = some .ja ∧
-    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 28⟩, true, true, ⟨2027, 4, 20⟩⟩ = some .nein ∧
-    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 27⟩, true, true, ⟨2027, 4, 21⟩⟩ = some .offen ∧
-    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 3, 1⟩, true, true, ⟨2027, 2, 22⟩⟩ = some .ja ∧
-    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 2, 28⟩, true, true, ⟨2027, 2, 1⟩⟩ = some .nein ∧
-    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 1⟩, false, true, ⟨2027, 3, 1⟩⟩ = some .nein ∧
-    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 1⟩, true, false, ⟨2027, 3, 1⟩⟩ = some .nein ∧
-    geburtsAnspruch ⟨⟨2023, 3, 1⟩, ⟨2023, 4, 1⟩, true, true, ⟨2023, 3, 1⟩⟩ = none ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 27⟩, true, true, ⟨2027, 4, 20⟩, ⟨2027, 11, 30⟩⟩ = some .ja ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 28⟩, true, true, ⟨2027, 4, 20⟩, ⟨2027, 11, 30⟩⟩ = some .nein ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 27⟩, true, true, ⟨2027, 4, 21⟩, ⟨2027, 11, 30⟩⟩ = some .offen ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 3, 1⟩, true, true, ⟨2027, 2, 22⟩, ⟨2027, 11, 30⟩⟩ = some .ja ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 2, 28⟩, true, true, ⟨2027, 2, 1⟩, ⟨2027, 11, 30⟩⟩ = some .nein ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 1⟩, false, true, ⟨2027, 3, 1⟩, ⟨2027, 11, 30⟩⟩ = some .nein ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 4, 1⟩, true, false, ⟨2027, 3, 1⟩, ⟨2027, 11, 30⟩⟩ = some .nein ∧
+    geburtsAnspruch ⟨⟨2023, 3, 1⟩, ⟨2023, 4, 1⟩, true, true, ⟨2023, 3, 1⟩, ⟨2023, 11, 30⟩⟩ = none ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 5, 10⟩, true, true, ⟨2027, 5, 1⟩, ⟨2027, 5, 20⟩⟩ = some .ja ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 5, 21⟩, true, true, ⟨2027, 5, 1⟩, ⟨2027, 5, 20⟩⟩ = some .nein ∧
+    geburtsAnspruch ⟨⟨2027, 3, 1⟩, ⟨2027, 5, 10⟩, true, true, ⟨2027, 5, 1⟩, ⟨2027, 5, 25⟩⟩ = some .nein ∧
     geburtsEnde ⟨2027, 4, 1⟩ ⟨2027, 12, 31⟩ = some ⟨2027, 4, 28⟩ ∧ geburtsEnde ⟨2027, 4, 1⟩ ⟨2027, 4, 15⟩ = some ⟨2027, 4, 15⟩ ∧ geburtsEnde ⟨2027, 5, 1⟩ ⟨2027, 4, 15⟩ = none := by
+  decide +kernel
+
+/-- Grenztage: die Geltungsbeginne selbst und ein Dienstende am Beginn bzw. am 27. Tag danach. -/
+example :
+    zweiTageZuGewaehren ⟨2010, 11, 1⟩ true 2 0 7 true = some .ja ∧
+    geburtsEnde ⟨2027, 4, 1⟩ ⟨2027, 4, 1⟩ = some ⟨2027, 4, 1⟩ ∧ geburtsEnde ⟨2027, 4, 1⟩ ⟨2027, 4, 27⟩ = some ⟨2027, 4, 27⟩ ∧
+    geburtsAnspruch ⟨⟨2024, 7, 19⟩, ⟨2024, 7, 19⟩, true, true, ⟨2024, 7, 1⟩, ⟨2024, 12, 31⟩⟩ = some .ja ∧
+    werktageAusserordentlich ⟨2024, 7, 19⟩ 73 365 = some 6 := by
   decide +kernel
 
 /-! ## Krankheit: Bestätigung, Nichteinrechnung, Entlassung -/
@@ -298,14 +332,17 @@ example :
 def abSiebterTag : Datum := ⟨2013, 10, 1⟩
 
 /-- § 23c Abs 2 Z 2 und § 15 Abs 2 Z 3: Wird die Zeit der Abwesenheit nicht in den ordentlichen Zivildienst eingerechnet? Die Bestätigung war
-    nicht spätestens am siebten Kalendertag nach Beginn übermittelt, obwohl es zumutbar war. `uebermittelt = none`: noch gar nicht. Vor dem
-    1. Oktober 2013 `none`.
+    nicht spätestens am siebten Kalendertag nach Beginn übermittelt, obwohl es zumutbar war. `uebermittelt = none`: bis zum Tag `heute` nicht
+    übermittelt. Läuft die Frist am Tag `heute` noch, ist noch nichts versäumt: `offen`, außer die Übermittlung ist nicht zumutbar (`nein`).
+    Vor dem 1. Oktober 2013 `none`.
     **Lesart:** Der siebte Kalendertag bleibt auch an einem freien Tag das Ende (der Text sagt „Kalendertag“; die Zumutbarkeit ist Eingabe);
     nach der Gegenlesart (§ 33 Abs 2 AVG) rückte er auf den nächsten Werktag.
     @key 10005603/p15/abs2/z3 -/
-def nichtEingerechnet (beginn : Datum) (uebermittelt : Option Datum) (zumutbar : Wertung) : Option Wertung :=
+def nichtEingerechnet (beginn heute : Datum) (uebermittelt : Option Datum) (zumutbar : Wertung) : Option Wertung :=
   if Datum.lt beginn abSiebterTag then none
-  else some (if uebermittelt.any (fun t => decide (t.toTag ≤ beginn.toTag + 7)) then .nein else zumutbar)
+  else some (if uebermittelt.any (fun t => decide (t.toTag ≤ beginn.toTag + 7)) then .nein
+    else if uebermittelt.isNone && decide (heute.toTag ≤ beginn.toTag + 7) then (if zumutbar = .nein then .nein else .offen)
+    else zumutbar)
 
 /-- Zeiten nach § 15 Abs 2 Z 1, 2, 4 und 5. -/
 structure Abwesenheit where
@@ -421,12 +458,15 @@ example :
     entlassen ⟨2018, 12, 31⟩ [⟨30, false, false⟩] = none ∧ entlassen ⟨2019, 1, 1⟩ [⟨30, false, false⟩] = some true := by
   decide +kernel
 
-/-- Beispiele zur Nichteinrechnung: Beginn 1. März, der siebte Kalendertag danach ist der 8. März. -/
+/-- Beispiele zur Nichteinrechnung: Beginn 1. März, der siebte Kalendertag danach ist der 8. März; an diesem Tag ist noch nichts
+    versäumt, am 9. schon. -/
 example :
-    nichtEingerechnet ⟨2027, 3, 1⟩ (some ⟨2027, 3, 8⟩) .ja = some .nein ∧
-    nichtEingerechnet ⟨2027, 3, 1⟩ (some ⟨2027, 3, 9⟩) .ja = some .ja ∧
-    nichtEingerechnet ⟨2027, 3, 1⟩ none .offen = some .offen ∧ nichtEingerechnet ⟨2027, 3, 1⟩ none .nein = some .nein ∧
-    nichtEingerechnet ⟨2013, 9, 30⟩ none .ja = none ∧ nichtEingerechnet ⟨2013, 10, 1⟩ none .ja = some .ja := by
+    nichtEingerechnet ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 8⟩) .ja = some .nein ∧
+    nichtEingerechnet ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 9⟩) .ja = some .ja ∧
+    nichtEingerechnet ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ none .offen = some .offen ∧ nichtEingerechnet ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ none .nein = some .nein ∧
+    nichtEingerechnet ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ none .ja = some .offen ∧ nichtEingerechnet ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ none .ja = some .ja ∧
+    nichtEingerechnet ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ none .nein = some .nein ∧
+    nichtEingerechnet ⟨2013, 9, 30⟩ ⟨2013, 11, 1⟩ none .ja = none ∧ nichtEingerechnet ⟨2013, 10, 1⟩ ⟨2013, 11, 1⟩ none .ja = some .ja := by
   decide +kernel
 
 /-- Beispiele zur Verlängerung: 21 Tage insgesamt gehen, 22 nicht, ohne Verstoß nie. -/

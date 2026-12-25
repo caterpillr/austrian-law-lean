@@ -35,6 +35,8 @@ VwGH zu § 37 EisbEG (Bahnrecht; die Übertragung auf Vorarlberg ist **Analogie*
   der Maßnahme.
 * Verlängerung der Bausperre „auf die Höchstdauer von zwei Jahren“: höchstens zwei Jahre zusätzlich. Am Tag des Außerkrafttretens
   selbst `offen`.
+* COVID-19: Für die Anträge bei der Behörde (§ 52 mit § 37 EisbEG, Festsetzung nach §§ 46 bis 48) wird der Zeitraum 22. 3. bis 30. 4.
+  2020 nach § 2 Abs 1 Z 1 COVID-19-VwBG (`NOR40222503`) nicht eingerechnet; beim Anspruch selbst binnen zwei Jahren bleibt es `offen`.
 * Fristende an freien Tagen wie in `KtnStrG.Enteignung.bisEnde`; die zurückberechnete Frist in `verstaendigungRechtzeitig` rechnet rückwärts.
 
 ## Geltungsbeginn
@@ -72,7 +74,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Fristfunktion)
-open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung fristWahrt beispielKalender)
+open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung fristWahrt fristWahrtOffen beispielKalender)
 
 /-- Inkrafttreten der modellierten Fassung des § 52. -/
 def giltAb : Datum := ⟨2014, 1, 1⟩
@@ -142,9 +144,9 @@ def kostenersatz (eingeleitet tag : Datum) (e : Erledigung) (nichtNurGeringfuegi
     else .pauschal (min (max (50000 * 1000) (entschaedigungCent * 15)) (750000 * 1000)))
 
 /-- **§ 46 Abs 2, § 47 Abs 3, § 48 Abs 2**: Anspruch binnen zwei Jahren nach Kenntnis vom Eintritt des Schadens. `ab` ist das Inkrafttreten
-    der jeweiligen Fassung. -/
+    der jeweiligen Fassung. Bei wem geltend zu machen ist, sagt der Satz nicht; für 2020 bleibt es darum `offen` (`fristWahrtOffen`). -/
 def anspruchRechtzeitig (k : Fristkalender) (ab kenntnis tag : Datum) : Option Wertung :=
-  if kenntnis.lt ab then none else some (fristWahrt k kenntnis (kenntnis.plusJahre 2) tag)
+  if kenntnis.lt ab then none else some (fristWahrtOffen k kenntnis (kenntnis.plusJahre 2) tag)
 
 /-- **Dieselben Absätze Satz 3**: Antrag an die Landesregierung spätestens ein Jahr nach der Geltendmachung. -/
 def festsetzungRechtzeitig (k : Fristkalender) (ab geltendmachung tag : Datum) : Option Wertung :=

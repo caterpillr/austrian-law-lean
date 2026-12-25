@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Aufschubgrenze
 
 /-!
 # Befreiung, Aufschub, Teilung und außerordentlicher Zivildienst (§§ 7 Abs 3, 13, 13a, 14, 21 Abs 3 ZDG)
@@ -51,8 +52,12 @@ führt die privaten Interessen als Wertung. § 14 steht seit 1. Oktober 2005 in 
 Voraussetzungen und dieselbe Höchstgrenze (mit Verweis auf § 36a Abs 3 WG). Aufschübe vor dem 1. Jänner 1997 gelten nach § 76 Abs 1 als
 solche nach § 14 (nicht modelliert). § 21 Abs 3 steht in `NOR40014277` gleich.
 
-**Zum Inkrafttreten der Novelle 2024:** § 76c Abs 39 nennt für BGBl. I Nr. 104/2024 in der geltenden Fassung des RIS als Tag ‚XX. XXXX 202X‘.
-Das Modell folgt dem Datum, das das RIS den neuen Fassungen gibt (19. Juli 2024).
+**Zum Inkrafttreten der Novelle 2024:** § 76c Abs 39 nennt für BGBl. I Nr. 104/2024 als Tag ‚XX. XXXX 202X‘, so auch die Kundmachung
+selbst. Ohne gültige Angabe wendet das Modell Art 49 Abs 1 B-VG (`NOR40152501`) an (**Annahme**, eigene Folgerung): Das Gesetz tritt mit Ablauf
+des Tages seiner Kundmachung (18. Juli 2024) in Kraft, also ab dem 19. Juli 2024. Das ist auch das Datum, das das RIS den neuen Fassungen
+gibt.
+
+**Geburt am 1. Jänner:** Die Höchstgrenze des § 14 ist dann offen (`Grundlagen.Aufschubgrenze`, gemeinsam mit § 26 WG 2001).
 
 ## Rechtsprechung
 
@@ -63,7 +68,8 @@ Das Modell folgt dem Datum, das das RIS den neuen Fassungen gibt (19. Juli 2024)
 * VwGH 20. 3. 2001, 99/11/0044 (ECLI:AT:VWGH:2001:1999110044.X01): Die mit dem Zivildienst verbundene Verhinderung eines zügigen Studiums
   »stellt für sich allein noch keinen bedeutenden Nachteil iSd Gesetzes dar« (in die Wertung `bedeutenderNachteil`).
 * VwGH 26. 9. 2013, 2013/11/0165 (ECLI:AT:VWGH:2013:2013110165.X01): Für § 14 Abs 2 Satz 1 kommt es darauf an, dass der Antragsteller bei
-  Erlassung des Bescheids nicht so zugewiesen war, dass er den Zivildienst binnen Jahresfrist anzutreten hatte.
+  Erlassung des Bescheids nicht so zugewiesen war, dass er den Zivildienst binnen Jahresfrist anzutreten hatte. Die Entscheidung erging nach
+  dem Sachverhalt innerhalb eines Jahres nach der Zivildiensterklärung (siehe Spannungen).
 * VwGH 23. 5. 2000, 2000/11/0009 (ECLI:AT:VWGH:2000:2000110009.X01): Wurde innerhalb der Einjahresfrist entschieden, ohne dass zugewiesen war,
   war der Antrag »am zweiten Satz des § 14 Abs 2 ZDG zu messen« (siehe Spannungen).
 
@@ -87,6 +93,11 @@ der Rechtssatz nicht)
 
 VwGH 20. 2. 2013, 2012/11/0081 (ECLI:AT:VWGH:2013:2012110081.X01): Für Satz 1 kommt es darauf an, dass der Antragsteller bei Erlassung des
 Bescheids nicht so zugewiesen war, dass er den Zivildienst binnen Jahresfrist anzutreten hatte.
+
+VwGH 26. 9. 2013, 2013/11/0165 (ECLI:AT:VWGH:2013:2013110165.X00, Erkenntnis im Volltext): Antrag vom 11. 5. 2012, erstmals tauglich am 17. 11. 2011.
+Die Zivildiensterklärung folgt der Tauglichkeit, der Bescheid vom 3. 10. 2012 erging also innerhalb eines Jahres nach ihrem Wirksamwerden (eigene
+Folgerung aus den Daten). Der VwGH maß den Antrag an § 14 Abs 2 und wandte Satz 1 an (bedeutender Nachteil; die Beschwerde wurde abgewiesen).
+Ob das Jahr noch lief, erörtert er nicht.
 
 **Modell:** Vor Ablauf des Jahres ist sowohl der bedeutende Nachteil (Satz 1) als auch die außerordentliche Härte ohne weiterführende Ausbildung
 `offen` (`haerte_vor_ablauf`).
@@ -217,12 +228,10 @@ example :
 
 /-! ## Aufschub (§ 14) -/
 
-/-- § 14 Abs 1 und 3: die Höchstgrenze, der 15. September des Jahres, in dem das 28. Lebensjahr vollendet wird. Nach § 902 Abs 2 ABGB endet
-    das 28. Lebensjahr mit dem Ablauf des Tages vor dem 28. Geburtstag; bei Geburt am 1. Jänner also noch im Vorjahr (Lesart: das Modell
-    nimmt das Jahr, in dem der 28. Geburtstag liegt, wenn er nicht der 1. Jänner ist).
+/-- § 14 Abs 1 und 3: die Höchstgrenze, der 15. September des Jahres, in dem das 28. Lebensjahr vollendet wird. `none` bei Geburt am
+    1. Jänner, weil offen ist, in welchem Jahr es vollendet ist (`Grundlagen.Aufschubgrenze`).
     @key 10005603/p14/abs1/satz1 -/
-def aufschubHoechstens (geburt : Datum) : Datum :=
-  ⟨if geburt.monat = 1 ∧ geburt.tag = 1 then geburt.jahr + 27 else geburt.jahr + 28, 9, 15⟩
+def aufschubHoechstens (geburt : Datum) : Option Datum := Aufschubgrenze.grenze geburt
 
 /-- § 14 Abs 1: Voraussetzungen des Aufschubs wegen einer bereits laufenden Ausbildung. -/
 structure AufschubEins where
@@ -240,15 +249,14 @@ structure AufschubEins where
     Ausbildung nicht mehr.
     @key 10005603/p14/abs1/satz2 -/
 def aufschubEins (tag geburt : Datum) (a : AufschubEins) : Wertung :=
-  if Datum.lt (aufschubHoechstens geburt) tag then .nein
-  else (Wertung.ofBool (a.antrag && a.inAusbildungZumStichtag && !a.abgeschlossen)).und a.erfordernisseDagegen.nicht
+  (Aufschubgrenze.vorbei geburt tag).nicht.und
+    ((Wertung.ofBool (a.antrag && a.inAusbildungZumStichtag && !a.abgeschlossen)).und a.erfordernisseDagegen.nicht)
 
 /-- § 14 Abs 1 und 3: bis wann der Aufschub reicht: Abschluss der Ausbildung, längstens die Höchstgrenze.
     @key 10005603/p14/abs3
     @nicht-modelliert 10005603/p14/abs4/satz1: Wirkung auf einen Zuweisungsbescheid, keine Rechenregel.
     @nicht-modelliert 10005603/p14/abs5: Mitteilungspflicht. -/
-def aufschubBis (geburt abschluss : Datum) : Datum :=
-  if Datum.le abschluss (aufschubHoechstens geburt) then abschluss else aufschubHoechstens geburt
+def aufschubBis (geburt abschluss : Datum) : Option Datum := Aufschubgrenze.bis geburt abschluss
 
 /-- § 14 Abs 2: Voraussetzungen des Aufschubs wegen einer später begonnenen Ausbildung. -/
 structure AufschubZwei where
@@ -275,30 +283,31 @@ structure AufschubZwei where
     offen (siehe Spannungen im Kopf); deshalb bleibt dort auch die außerordentliche Härte ohne weiterführende Ausbildung offen.
     @key 10005603/p14/abs2 -/
 def aufschubZwei (tag geburt : Datum) (a : AufschubZwei) : Wertung :=
-  if Datum.lt (aufschubHoechstens geburt) tag then .nein else
+  (Aufschubgrenze.vorbei geburt tag).nicht.und <|
   (Wertung.ofBool a.antrag).und <| a.erfordernisseDagegen.nicht.und <|
     (((Wertung.ofBool (!a.zugewiesenImJahr && a.ausbildungNachStichtag)).und a.bedeutenderNachteil).und
         (if a.vorAblaufDesJahres then .offen else .ja)).oder
       (((Wertung.ofBool a.weiterfuehrendOhneZuweisung).und a.ausserordentlicheHaerte).oder
         ((Wertung.ofBool (a.vorAblaufDesJahres && !a.zugewiesenImJahr)).und (a.ausserordentlicheHaerte.und .offen)))
 
-/-- Befund: Der Aufschub reicht nie über den 15. September des Jahres der Vollendung des 28. Lebensjahres. -/
-theorem aufschub_hoechstens (geburt abschluss : Datum) :
-    Datum.le (aufschubBis geburt abschluss) (aufschubHoechstens geburt) = true := by
-  unfold aufschubBis
-  split
-  · assumption
-  · simp [Datum.le]
+/-- Befund: Ein festgestelltes Ende liegt nie nach dem 15. September des Jahres des 28. Geburtstags. -/
+theorem aufschub_hoechstens (geburt abschluss ende : Datum) (h : aufschubBis geburt abschluss = some ende) :
+    Datum.le ende (Aufschubgrenze.spaete geburt) = true :=
+  Aufschubgrenze.bis_hoechstens_spaet geburt abschluss ende h
 
 /-- Beispiele: geboren am 2. Juni 2004, Höchstgrenze 15. September 2032; Abschluss im Juli 2030 gilt selbst, im Jahr 2035 gilt die Grenze.
-    Geboren am 31. Dezember 2004: ebenfalls 2032; am 1. Jänner 2005: 2032; am 2. Jänner 2005: 2033. -/
+    Geboren am 31. Dezember 2004: ebenfalls 2032; am 1. Jänner 2005: offen; am 2. Jänner 2005: 2033. Am 16. September 2032 ist der Aufschub
+    eines am 1. Jänner 2005 Geborenen weder sicher noch sicher nicht möglich. -/
 example :
-    aufschubBis ⟨2004, 6, 2⟩ ⟨2030, 7, 1⟩ = ⟨2030, 7, 1⟩ ∧
-    aufschubBis ⟨2004, 6, 2⟩ ⟨2035, 7, 1⟩ = ⟨2032, 9, 15⟩ ∧
-    aufschubHoechstens ⟨2004, 12, 31⟩ = ⟨2032, 9, 15⟩ ∧
-    aufschubHoechstens ⟨2005, 1, 1⟩ = ⟨2032, 9, 15⟩ ∧
-    aufschubHoechstens ⟨2005, 1, 2⟩ = ⟨2033, 9, 15⟩ := by
-  decide
+    aufschubBis ⟨2004, 6, 2⟩ ⟨2030, 7, 1⟩ = some ⟨2030, 7, 1⟩ ∧
+    aufschubBis ⟨2004, 6, 2⟩ ⟨2035, 7, 1⟩ = some ⟨2032, 9, 15⟩ ∧
+    aufschubHoechstens ⟨2004, 12, 31⟩ = some ⟨2032, 9, 15⟩ ∧
+    aufschubHoechstens ⟨2005, 1, 1⟩ = none ∧
+    aufschubHoechstens ⟨2005, 1, 2⟩ = some ⟨2033, 9, 15⟩ ∧
+    aufschubEins ⟨2032, 9, 16⟩ ⟨2005, 1, 1⟩ ⟨true, true, .nein, false⟩ = .offen ∧
+    aufschubEins ⟨2032, 9, 16⟩ ⟨2005, 1, 1⟩ ⟨false, true, .nein, false⟩ = .nein ∧
+    aufschubZwei ⟨2033, 9, 16⟩ ⟨2005, 1, 1⟩ ⟨true, .nein, false, false, true, .ja, false, .nein⟩ = .nein := by
+  decide +kernel
 
 /-- Befund: Vor Ablauf des Jahres bleibt die außerordentliche Härte auch ohne weiterführende Ausbildung offen, danach reicht sie allein nicht. -/
 theorem haerte_vor_ablauf :
@@ -340,7 +349,7 @@ structure Teilung where
   /-- Besonders berücksichtigungswürdige wirtschaftliche oder familiäre Interessen erfordern sie (Wertung). -/
   interessen : Wertung
 
-/-- § 7 Abs 3 steht (wieder) seit dem 19. Juli 2024 im Gesetz (BGBl. I Nr. 104/2024; die Fassung bis 18. Juli 2024, `NOR40122076`, hat
+/-- § 7 Abs 3 steht seit dem 19. Juli 2024 im Gesetz (BGBl. I Nr. 104/2024; die Fassung bis 18. Juli 2024, `NOR40122076`, hat
     keinen Abs 3). -/
 def abTeilung : Datum := ⟨2024, 7, 19⟩
 

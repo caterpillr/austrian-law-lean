@@ -29,7 +29,10 @@ abgefragt.
   einem freien Tag erst am nächsten Werktag).
 * **Ende eines Jahres und der zehn Jahre (Abs 2):** An Samstag, Sonntag und Feiertag rückt das Ende wie in `KtnStrG.Enteignung.bisEnde` auf den
   nächsten Werktag (Art 5 EuFrÜb); Karfreitag und 24. Dezember bleiben `offen`. Die Ausführungsfrist wird als Zahl von Tagen an die zehn Jahre angehängt.
-* **COVID-19:** Lief eine Frist über den 22. 3. bis 30. 4. 2020, antwortet das Modell 44 Tage lang `offen` statt `nein` (`fristWahrt`).
+* **COVID-19:** Der Zeitraum 22. 3. bis 30. 4. 2020 wird nicht eingerechnet (`fristWahrt`). Für die Anrufung des Gerichts (§ 11 Abs 5:
+  Neufestsetzung beim Landesgericht zu ‚begehren‘) gilt § 2 1. COVID-19-JuBG (`NOR40221458`; Überschrift: ‚Hemmung von Fristen für die
+  Anrufung des Gerichts‘; das Begehren ist ein Antrag an das Gericht), für die Anträge bei der Landesregierung (§ 11a) § 2 Abs 1 Z 1
+  COVID-19-VwBG (`NOR40222503`, verfahrenseinleitende Anträge nach § 13 Abs 8 AVG).
 * **Aufforderung, bevor beantragt werden kann:** Nach dem Wortlaut läuft das Jahr ab der Aufforderung, auch wenn das Recht noch nicht
   ausgeübt werden kann (VwGH Ra 2020/03/0037 zum Bahnrecht spricht gegen einen Fristlauf vor diesem Zeitpunkt, **Analogie**). Das Modell
   antwortet nach diesem Jahr `offen`, nie `erloschen`; läuft das Jahr ganz vor dem Antragsrecht ab, immer `offen`.
@@ -66,15 +69,20 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
-open AustrianLawLean.KtnStrG.Enteignung (bisEnde mitHemmung rueckerstattungCent)
+open AustrianLawLean.KtnStrG.Enteignung (bisEnde bisEndeCovid mitHemmung rueckerstattungCent)
 
 /-- Ab diesem Tag gelten die modellierten Fassungen der §§ 11 und 11a. -/
 def giltAb : Datum := ⟨2015, 1, 1⟩
 
-/-- Frist von `beginn` bis `ende`, gefragt am `tag`: Ende an freien Tagen nach `KtnStrG.Enteignung.bisEnde`; lief sie über den Zeitraum
-    22. 3. bis 30. 4. 2020, wird ein ‚verspätet‘ für 44 Tage zu `offen` (`KtnStrG.Enteignung.mitHemmung`; das passt zu § 2 Abs 1 COVID-19-VwBG, der Zeiträume nicht einrechnet; welche Vorschrift
-    die einzelne Frist trifft, entscheidet das Modell nicht). -/
+/-- Frist für eine Anrufung des Gerichts oder einen verfahrenseinleitenden Antrag vom `beginn` bis `ende`, gefragt am `tag`: ohne den
+    Zeitraum 22. 3. bis 30. 4. 2020, Ende an freien Tagen verschoben (`KtnStrG.Enteignung.bisEndeCovid`; § 2 1. COVID-19-JuBG, § 2 Abs 1
+    Z 1 COVID-19-VwBG). -/
 def fristWahrt (k : Fristkalender) (beginn ende tag : Datum) : Wertung :=
+  bisEndeCovid k beginn ende tag
+
+/-- Frist, bei der nicht feststeht, ob eines der Begleitgesetze sie erfasst: Ende an freien Tagen wie oben; lief sie über den Zeitraum
+    22. 3. bis 30. 4. 2020, wird ein ‚verspätet‘ für 44 Tage zu `offen` (`KtnStrG.Enteignung.mitHemmung`). -/
+def fristWahrtOffen (k : Fristkalender) (beginn ende tag : Datum) : Wertung :=
   mitHemmung beginn ende tag (bisEnde k ende tag)
 
 /-- Zeitliche Lage eines Rückübereignungsanspruchs am Tag der Geltendmachung. -/
@@ -168,7 +176,8 @@ def rueckersatzCent (entschaedigung minderung erhoehungAufwand weitere : Nat) : 
 def restEinzuloesen (antrag : Bool) (nichtMehrNutzbar : Wertung) : Wertung :=
   if antrag then nichtMehrNutzbar else .nein
 
-/-- **§ 11 Abs 5**: Neufestsetzung der Entschädigung beim Landesgericht binnen drei Monaten ab Rechtskraft. `none` vor dem 1. 1. 2015. -/
+/-- **§ 11 Abs 5**: Neufestsetzung der Entschädigung beim Landesgericht binnen drei Monaten ab Rechtskraft (COVID: § 2 1. COVID-19-JuBG).
+    `none` vor dem 1. 1. 2015. -/
 def neufestsetzungRechtzeitig (k : Fristkalender) (rechtskraft tag : Datum) : Option Wertung :=
   if rechtskraft.lt giltAb then none else some (fristWahrt k rechtskraft (rechtskraft.plusMonate 3) tag)
 
@@ -208,7 +217,7 @@ theorem stattzugeben_gdw (v : Wertung) (l : Stand) (w : Option Wertung) :
   cases v <;> cases l <;> rcases w with _ | (_ | _ | _) <;> simp [entscheidung]
 
 /-- **Die Ausführungsfrist ist bei feststehendem Verschulden nie zu bestimmen.** -/
-theorem verschulden_keine_frist (b c : Wertung) : ausfuehrungsfristZuBestimmen .ja b c = .nein := by
+theorem noe_verschulden_keine_frist (b c : Wertung) : ausfuehrungsfristZuBestimmen .ja b c = .nein := by
   cases b <;> cases c <;> rfl
 
 /-- Kalender ohne Feiertage für die Beispiele. -/
@@ -230,9 +239,10 @@ example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 365 (some
 -- Aufforderung am 10. 5. 2027: bis 10. 5. 2028 rechtzeitig, am 11. 5. 2028 erloschen.
 example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 5, 10⟩) 0 none ⟨2028, 5, 10⟩ = some .stattzugeben := by decide
 example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 5, 10⟩) 0 none ⟨2028, 5, 11⟩ = some .erloschen := by decide
--- Zehn Jahre enden am 6. 4. 2020, während der COVID-Unterbrechung: danach 44 Tage offen, dann erloschen.
-example : rueckuebereignung beispielKalender .ja ⟨2010, 4, 6⟩ none 0 none ⟨2020, 5, 4⟩ = some .offen ∧
-    rueckuebereignung beispielKalender .ja ⟨2010, 4, 6⟩ none 0 none ⟨2020, 6, 30⟩ = some .erloschen := by decide
+-- Zehn Jahre enden am 6. 4. 2020, in der Zeit nach § 2 Abs 1 COVID-19-VwBG: 40 Tage länger, der 16. 5. ist ein Samstag, also noch
+-- am 18. 5. möglich, am 19. 5. erloschen.
+example : rueckuebereignung beispielKalender .ja ⟨2010, 4, 6⟩ none 0 none ⟨2020, 5, 18⟩ = some .stattzugeben ∧
+    rueckuebereignung beispielKalender .ja ⟨2010, 4, 6⟩ none 0 none ⟨2020, 5, 19⟩ = some .erloschen := by decide +kernel
 -- Aufforderung kurz vor dem Antragsrecht (3. 4. 2023, Recht ab 2. 3. 2024): bis 3. 4. 2024 möglich, danach offen.
 example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2023, 4, 3⟩) 0 none ⟨2024, 4, 3⟩ = some .stattzugeben ∧
     rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2023, 4, 3⟩) 0 none ⟨2024, 4, 4⟩ = some .offen := by decide
