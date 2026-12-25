@@ -112,7 +112,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/WrGarG/Ausstattung.lean"
+        "AustrianLawLean/WrGarG/Ausstattung.lean",
+        "AustrianLawLean/WrGarG/Lage.lean"
+      ],
+      "historisch": [
+        "LWI40001274"
       ]
     },
     {
@@ -242,6 +246,502 @@
       "dateien": [
         "AustrianLawLean/WrGarG/Erfuellung.lean"
       ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40001275",
+      "hash": "sha256:84d729c624f6bedf0f570917b02a50627b8c5f8c58db70820d74f2a73e5431e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lage.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40001297",
+      "hash": "sha256:d888e31eec9bcc979a5e00bd018d3b32085d15d7015ca8d6fd0323793c35b9ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lage.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40001279",
+      "hash": "sha256:09eeac20dfd4ad5d8652180b8943e85eb41f30040c6f9d57a09bce215aa92e8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40001281",
+      "hash": "sha256:d8e6c91af06394fe5651d52e5d3ad205a760607d3e0ed1ca5e52783edb008b93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40001282",
+      "hash": "sha256:e4fed70f8170c762fa7287679cf32aac2903cab96e7e15658e0b2638c7460624",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40001283",
+      "hash": "sha256:320402d9ca578bbdf09304657b1112751b42c6619974184bff943be7bad711c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40001284",
+      "hash": "sha256:a38b6f12c76b2bca9676a65fa9840cf3aeb28b65ae52be754f3548b59c5c64f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40001285",
+      "hash": "sha256:6eb19c86dd259a5b6b9f3067a81733c4cfca6e3a65aee25bca192b994acd4765",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40001286",
+      "hash": "sha256:fb8e8ac604ecc99a0d4133906281e541e307fe606321bdcab0ac11f173563166",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40001288",
+      "hash": "sha256:26c13f0fa6e8782947c6cc24fec3c22b0cb26d8b3c480928bfe66c190154776d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40016500",
+      "hash": "sha256:6658b40c85fd81a0c77e51e61e897ac08a28cb79e0399f5fd13ee245704f5724",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ],
+      "historisch": [
+        "LWI40001289"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40001290",
+      "hash": "sha256:80b4c316c842db78a3dca4b911aa48b61c3ae806f9cb81a17a9b842a7e4902b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40001293",
+      "hash": "sha256:6f979be54133f35bd43f1e004f9b6cc3656b09cc6efa41779b27c0401e844a84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40001294",
+      "hash": "sha256:47017b3ed0ed9a4858ba4910879944cf9e740c74678c4e06d576c56207e24aee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Parkeinrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LWI40001300",
+      "hash": "sha256:60a0a3f37085ab88d8a6afe85459fc244bb0eb6e757a73bbdbebc0878b067607",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lagerung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LWI40001301",
+      "hash": "sha256:cc2fd8c7508d10ef4529023a278b38011a756b362803d41161f706b2eea13eae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lagerung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LWI40001302",
+      "hash": "sha256:3344b5a6f42d6d50f1ba0c9f0ded5f24c725d6bfc274b9142e3cd937fb8d4570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lagerung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LWI40001303",
+      "hash": "sha256:1b1fdd4018bce25aadd07c470c1bb7489ebc8fee1233ba3c123be1531c7946c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lagerung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LWI40001304",
+      "hash": "sha256:ff547c38062d4ba5dbe8b54a99d45f7f2609e38570daf6ef020d7d7d4a1b6e7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lagerung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LWI40001305",
+      "hash": "sha256:a22b2faa7b510eb2b5445c76f912049657aa338a926e88942cabc09f53d45332",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lagerung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40001306",
+      "hash": "sha256:4a06bb84167a751f9f1c1fb79b0f4c4c658b7b17085b5560f34d4878d514914d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lagerung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LWI40001307",
+      "hash": "sha256:ce1f5a7e33ca84b478facc042f684cbdeb91fe4e40d025b72b31b8eed2612bd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lagerung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LWI40001308",
+      "hash": "sha256:981aece78c01defb6605f7bcc9646af2af3e77c0a69a8cfe36f98b031de98cb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lagerung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LWI40001296",
+      "hash": "sha256:b5b623149fdb02c2b8b4a97316a1f69da83df601ae7eb2acb80d0dd27e57e403",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Tankstellen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LWI40001310",
+      "hash": "sha256:9667f378c2160f3560ae0aac291434e24815718394b00a723679d0f2ecb958ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Tankstellen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LWI40001311",
+      "hash": "sha256:d97ef6b27e4e40eeb73a97d62eeda435f73bbe27128ae7ae156ca7a3a54e769c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Tankstellen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LWI40001312",
+      "hash": "sha256:c7e8287da71c495ccf8e88d5359ffb6e36e137422fe584f2b23958e9e932c959",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Tankstellen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LWI40001313",
+      "hash": "sha256:70fec2a62337cb8ad1b0e78707eb86e214a916b9560d0e5550db21f12d8908fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Tankstellen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LWI40001314",
+      "hash": "sha256:50c874f9ea14892a0e47ea57733ce1346d39463d7d4ebca00d611908a0a8bd6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Tankstellen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LWI40001315",
+      "hash": "sha256:0dfc99016b2947fd39100fdde6fda3da7b3f93fb461e633a0fa42fb6bee75399",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Tankstellen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LWI40001316",
+      "hash": "sha256:39f7311baa3c80c1235f029ed9dba58b391c3f3e9e2b9d7a174aac1db3e3ecf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Tankstellen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LWI40001317",
+      "hash": "sha256:ac3c992fbf58b52512cd191f7944f06c8465ea089a49243be0d2816908e8742a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Tankstellen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LWI40001325",
+      "hash": "sha256:66b102bd6a6cd1fef77a696b73b1d635689df7eb2acecd623cf0809fc2dc5e63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/AbgabeVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LWI40001326",
+      "hash": "sha256:29d4100818f5e6bf3e9646b61e65f2333d406d31066200c40aa5374bda6614fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/AbgabeVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LWI40013216",
+      "hash": "sha256:ba0b24c2075127a26dc1fa0df84946b74427db9820dc65997a432281ffe77e52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrGarG/AbgabeVerfahren.lean"
+      ],
+      "historisch": [
+        "LWI40001327"
+      ]
     }
   ],
   "judikatur": [
@@ -259,6 +759,14 @@
       "gericht": "Lvwg",
       "dateien": [
         "AustrianLawLean/WrGarG/Erfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. GarageG 2008 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Lage.lean"
       ]
     }
   ]

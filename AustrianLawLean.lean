@@ -1801,6 +1801,7 @@ import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Garagen
+import AustrianLawLean.Fragen.GaragenTechnik
 import AustrianLawLean.Fragen.GaragenUmfang
 import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
@@ -2076,6 +2077,7 @@ import AustrianLawLean.Fragen.StrafregisterAuskunft
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
 import AustrianLawLean.Fragen.StrassenEnteignung
+import AustrianLawLean.Fragen.StrassenKtnVbg
 import AustrianLawLean.Fragen.StrassenPflichten
 import AustrianLawLean.Fragen.StrassenRest
 import AustrianLawLean.Fragen.Streitbeilegung
@@ -3061,7 +3063,9 @@ import AustrianLawLean.KtnSSchG.Schischulbewilligung
 import AustrianLawLean.KtnSSchG.Strafen
 import AustrianLawLean.KtnStrG.Anrainer
 import AustrianLawLean.KtnStrG.Bauabstand
+import AustrianLawLean.KtnStrG.Benuetzung
 import AustrianLawLean.KtnStrG.Enteignung
+import AustrianLawLean.KtnStrG.Pflichten
 import AustrianLawLean.KtnStrG.Strafen
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVAG.Geltung
@@ -4695,7 +4699,10 @@ import AustrianLawLean.VbgPFG.Wahl
 import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgStrG.Bauabstand
+import AustrianLawLean.VbgStrG.Benuetzung
 import AustrianLawLean.VbgStrG.Enteignung
+import AustrianLawLean.VbgStrG.Pflichten
+import AustrianLawLean.VbgStrG.Wegefreiheit
 import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgVAG.Pflichten
 import AustrianLawLean.VbgVergNG.Nachpruefung
@@ -4990,12 +4997,17 @@ import AustrianLawLean.WRG.Anlagen
 import AustrianLawLean.WRG.Benutzung
 import AustrianLawLean.WRG.Bewilligung
 import AustrianLawLean.WRG.Strafen
+import AustrianLawLean.WrGarG.AbgabeVerfahren
 import AustrianLawLean.WrGarG.Aenderung
 import AustrianLawLean.WrGarG.Ausstattung
 import AustrianLawLean.WrGarG.Erfuellung
 import AustrianLawLean.WrGarG.Gebaeudearten
 import AustrianLawLean.WrGarG.Ladeinfrastruktur
+import AustrianLawLean.WrGarG.Lage
+import AustrianLawLean.WrGarG.Lagerung
+import AustrianLawLean.WrGarG.Parkeinrichtungen
 import AustrianLawLean.WrGarG.Stellplatzverpflichtung
+import AustrianLawLean.WrGarG.Tankstellen
 import AustrianLawLean.WrJagdG.Jagdkarte
 import AustrianLawLean.WrJagdG.Wildschaden
 import AustrianLawLean.WrJSchG.Ausgehzeiten
