@@ -38,7 +38,8 @@ Verwaltungsstrafrecht stellt auf den Tag der Tat ab (§ 1 Abs 2 VStG, hier nicht
 
 * **LVwG Kärnten 24. 1. 2022, KLVwG-2042-2043/11/2021** (ECLI:AT:LVWGKA:2022:KLVwG.2042.2043.11.2021): Entscheidung zur
   Entziehung der Gewerbeberechtigung; sie führt unter den rechtskräftigen Straferkenntnissen eines nach § 29 Abs 1 lit b
-  iVm § 15 Abs 2 K-BStG wegen Aufbahrung in einer Kirche ohne Bewilligung an. Über § 29 selbst entscheidet sie nicht.
+  iVm § 15 Abs 2 K-BStG wegen Aufbahrung in einer Kirche ohne Bewilligung an (an anderer Stelle nennt sie lit d). Über § 29
+  selbst entscheidet sie nicht.
 
 Abfragen am 25. Dezember 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach ‚Kärntner Bestattungsgesetz‘; keine weitere
 Entscheidung zu § 29 gefunden.
@@ -49,6 +50,8 @@ Entscheidung zu § 29 gefunden.
   nicht aber das Verbot des § 23a Abs 2, Aschenreste mehrerer Leichen zu vermischen; auch § 16 Abs 2 (doppelt abgedichteter
   Sarg bei mehr als 12 Stunden) und die Ausfolgung nach § 23a Abs 3 sind nicht genannt. Zuwiderhandeln gegen Verordnungen
   oder Bescheide kann anders erfasst sein.
+* **Verweise in § 29, die ins Leere gehen (nur festgestellt, Materialien nicht gelesen):** lit b nennt ‚§ 5 Abs. 1‘, § 5 hat
+  keine Absätze; lit c nennt Auflagen nach § 16 Abs 3, der in der geltenden Fassung keine Auflagen vorsieht.
 
 ## Nicht modelliert
 

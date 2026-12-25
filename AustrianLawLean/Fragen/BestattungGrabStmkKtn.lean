@@ -29,18 +29,20 @@ theorem frage_ktn_mitteilung :
     AustrianLawLean.KtnBStG.Grab.mitteilungRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     AustrianLawLean.KtnBStG.Grab.mitteilungRechtzeitig ⟨2026, 9, 3⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
 
-/-- **Frage:** Dürfen Sie in Kärnten die Asche Ihrer Eltern gemeinsam in einer Urne aufbewahren, und werden Sie dafür nach dem
-Bestattungsgesetz bestraft?
-**Antwort:** Nein, das Vermischen ist verboten (außer bei einem tot- oder neugeborenen Kind mit der Mutter und beim
-Verstreuen). Im Strafkatalog des Gesetzes ist der Verstoß aber nicht genannt; andere Vorschriften sind damit nicht geprüft. -/
+/-- **Frage:** Werden Sie in Kärnten nach dem Bestattungsgesetz bestraft, wenn Sie die Asche Ihrer Eltern vermischen?
+**Antwort:** Nein. Das Vermischen ist zwar verboten (außer bei einem tot- oder neugeborenen Kind mit der Mutter und beim
+Verstreuen), steht aber nicht im Strafkatalog. Andere Verstöße stehen darin, etwa eine Beisetzung außerhalb einer
+Bestattungsanlage; andere Vorschriften sind damit nicht geprüft. -/
 theorem frage_ktn_vermischen :
     AustrianLawLean.KtnBStG.Strafen.folge ⟨2026, 3, 1⟩ .ascheVermischen false false = some .nichtImKatalog := by decide
 
 /-- **Frage:** Dürfen Sie in Kärnten eine kleine Menge Asche Ihres verstorbenen Vaters für ein Schmuckstück bekommen?
-**Antwort:** Ja, wenn er sich nicht dagegen erklärt hat, Sie es verlangen und es eine kleine Menge unter der Hälfte ist. -/
+**Antwort:** Ja, wenn er sich nicht dagegen erklärt hat, Sie es verlangen, es eine kleine Menge unter der Hälfte ist und sie
+beim Füllen der Urne entnommen wird. Aus einer schon verschlossenen oder beigesetzten Urne erlaubt das Gesetz es nicht. -/
 theorem frage_ktn_schmuckstueck :
-    AustrianLawLean.KtnBStG.Totenbeschau.entnahmeZulaessig ⟨2026, 3, 1⟩ false true .ja 5 100 = some .ja ∧
-    AustrianLawLean.KtnBStG.Totenbeschau.entnahmeZulaessig ⟨2026, 3, 1⟩ true true .ja 5 100 = some .nein := by decide
+    AustrianLawLean.KtnBStG.Totenbeschau.entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 5 100 = some .ja ∧
+    AustrianLawLean.KtnBStG.Totenbeschau.entnahmeZulaessig ⟨2026, 3, 1⟩ false true false .ja 5 100 = some .nein ∧
+    AustrianLawLean.KtnBStG.Totenbeschau.entnahmeZulaessig ⟨2026, 3, 1⟩ true true true .ja 5 100 = some .nein := by decide
 
 /-- **Frage:** Darf die Aufbahrung in Kärnten in Ihrer Kirche stattfinden, ohne dass Sie jemanden fragen?
 **Antwort:** Nein. Außerhalb der Aufbahrungshalle braucht es die Bewilligung des Bürgermeisters. Hat die Gemeinde eine Halle,
