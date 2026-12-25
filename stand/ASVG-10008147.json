@@ -837,6 +837,40 @@
         "AustrianLawLean/TirKAG/Kostenbeitrag.lean"
       ],
       "notiz": "Abs 7: Kostenbeitrag Angehörige und BSVG-Versicherte"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "330a",
+      "dokumentnummer": "NOR40196124",
+      "hash": "sha256:0d689c23e669758e5c3122dd077ca64fc44c73a86ed39f1606869abf6fd3443f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean",
+        "AustrianLawLean/BgldSHG/Ersatz.lean",
+        "AustrianLawLean/SbgSHG/Ansprueche.lean",
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ],
+      "notiz": "Verbot des Pflegeregresses"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "707a",
+      "dokumentnummer": "NOR40196132",
+      "hash": "sha256:52ad179253474a85d63d1d15bb8701609030efc14df6905496c883d2bd254d38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean",
+        "AustrianLawLean/BgldSHG/Ersatz.lean",
+        "AustrianLawLean/SbgSHG/Ansprueche.lean",
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ],
+      "notiz": "Verbot des Pflegeregresses"
     }
   ],
   "judikatur": [
@@ -1025,6 +1059,26 @@
         "AustrianLawLean/HOG/Verfahren.lean"
       ],
       "notiz": "22. 12. 2026: Analogie zu § 7 Abs 3 HOG, die zehn jüngsten durchgesehen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §330a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean",
+        "AustrianLawLean/SbgSHG/Ansprueche.lean"
+      ],
+      "notiz": "25. 12. 2026: Ro 2018/10/0035, Ra 2018/10/0100"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §330a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean",
+        "AustrianLawLean/SbgSHG/Ansprueche.lean"
+      ],
+      "notiz": "25. 12. 2026: RS0132059, RS0132711"
     }
   ]
 }

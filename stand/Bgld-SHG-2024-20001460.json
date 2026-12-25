@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean",
         "AustrianLawLean/BgldSHG/Ersatz.lean"
       ]
     },
@@ -47,6 +48,105 @@
         "AustrianLawLean/BgldSHG/Ersatz.lean"
       ],
       "notiz": "nur Verweis in § 23 Abs 1 (Fälle der Pflege), Inhalt nicht modelliert"
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40026450",
+      "hash": "sha256:77badd103fc382e64ae983ceda33772d3500658cda7f657468c35d3d6e9649fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40026462",
+      "hash": "sha256:a008fca7849c44ca27a6db886e028e9a6c63f4fcabfb56ed9b9d5f1b760049e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40026466",
+      "hash": "sha256:e6430669b6fab8e3168a845046b7d0d3a631dfb28fc1cc7d8e78acfd704749b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40026468",
+      "hash": "sha256:db0c61808ef9b58292500bbfbf095cb4f425ac846951f1d447d88a3620c521f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LBG40026489",
+      "hash": "sha256:be94754bc7861f1fb6dcdb697984940f93182f6925a9c345006001ab92bd3fcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LBG40029292",
+      "hash": "sha256:ac9d8ffee8594eb2e3e29efeab9dad56421e3f5f4bf431e73aecd172cb908816",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LBG40026490",
+      "hash": "sha256:52ef3390b68a0168061ba0411660ebdb3e762ae4bd95c16bd6556ceaa80fc933",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ansprueche.lean",
+        "AustrianLawLean/BgldSHG/Ersatz.lean"
+      ]
     }
   ]
 }
