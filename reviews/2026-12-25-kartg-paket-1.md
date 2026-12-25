@@ -77,3 +77,7 @@ Neu aus dem RIS geholt: § 14a WettbG, die geltenden §§ 3, 6, 15, 16, 18 bis 2
 * **Build:** alle 14 Module und das Fragenmodul ohne Fehler (300 Jobs). Kein Gate, kein Vollbau, kein Linkcheck.
 * **Mutation:** Vor dem Review überlebten 10 von 409 gültigen Mutanten der neuen Module, ohne Bedeutung für die Regeln. Nach dem Review liefen die geänderten und neuen Funktionen in neun Modulen noch einmal: 337 von 342 gültigen Mutanten getötet. Die 5 übrigen ändern kein Ergebnis: zwei an einem Zweig von `Ersuchen.schritt`, den die Prüfung davor schon abfängt, einer an der Angabe zum EU-Recht in `titelInsAusland`, einer vertauscht zwei gleichwertige Verlängerungsgründe, einer betrifft den Karfreitag an einer Stelle ohne Wirkung.
 * **Skripte und Zitate:** `check_sources.sh --ohne-tests`, 34 Python-Selbsttests und `stellen --streng` (126 Absätze, 332 Sätze) ohne Fehler. Gesetzeszitate der neuen Module online gegen das RIS: kein Fehler. `zitate_gate.py` meldet nichts zum KartG. Auf dieser Maschine nennt es `BVG/Gleichheit.lean` (3 statt 2 Fehlzitate; die Datei ist wie auf main), beim Review trat das nicht auf. `hinweise --nur-fehler` meldet nichts zum KartG.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `3f800ff3b`: alle Spalten 0, auch die Negativkontrollen (gelaufen, weil `site/build.py` geändert ist).
