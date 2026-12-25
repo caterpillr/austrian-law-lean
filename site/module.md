@@ -2337,6 +2337,7 @@
 | [`KtnHG/Anwendungsbereich.lean`](AustrianLawLean/KtnHG/Anwendungsbereich.lean) | § 1 Abs 1 und 2, § 16 Abs 2a K-HG (Landesrecht Kärnten) | `ktn_ausnahme_nein`, `ktn_angehoerige_nein`, `pflegeheim_erfasst`, `ktn_schweigen_beispiele`, `kleinheim_grenze`, `kleinheim_zehn_zaehlende_nie`, `kleinheim_zaehlung_offen`, `kleinheim_offen` |
 | [`KtnHG/Bewilligung.lean`](AustrianLawLean/KtnHG/Bewilligung.lean) | § 16 Abs 2, 6, 7, 7a, 8 und 10 K-HG (Landesrecht Kärnten) | `verlaesslich_grenze`, `verlaesslichkeit_nie_ja`, `abs10_auf_beide_merkmale`, `erteilung_verstoesse_nein`, `erteilung_personal_nein`, `erteilung_offen`, `erteilung_monoton`, `versagung_nur_ohne_behebung`, `auflagenfrist_grenzen`, `ktn_auflagen_verlaengerung_grenze`, `ruhe_drei_jahre`, `entzug_durch_gruende` |
 | [`KtnJG/Jagdkarte.lean`](AustrianLawLean/KtnJG/Jagdkarte.lean) | §§ 37 bis 40 K-JG 2000 | `unter_sechzehn_nein`, `verurteilung_allein_offen`, `weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`, `ausschluss_schlaegt_gastkarte` |
+| [`KtnJG/Wildschaden.lean`](AustrianLawLean/KtnJG/Wildschaden.lean) | §§ 74 bis 76, 79 Kärntner Jagdgesetz 2000 | `geschuetzte_arten_nie` |
 | [`KtnLWO/Wahlrecht.lean`](AustrianLawLean/KtnLWO/Wahlrecht.lean) | §§ 1, 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit, Stichtag, Übergang | `ktn_zuzug_nach_stichtag`, `ktn_alte_tat`, `ktn_waehlbar_ja_wahlberechtigt` |
 | [`KtnMSchG/Schulgeld.lean`](AustrianLawLean/KtnMSchG/Schulgeld.lean) | § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung |
 | [`KtnOBG/Bewilligung.lean`](AustrianLawLean/KtnOBG/Bewilligung.lean) | §§ 3, 4, 6, 7, 7a, 9 Kärntner Ortsbildpflegegesetz 1990 | `bewilligung_hoechstens_fuenf_jahre` |
@@ -2833,6 +2834,7 @@
 | [`SbgGWO/Wahlrecht.lean`](AustrianLawLean/SbgGWO/Wahlrecht.lean) | §§ 5, 19, 21, 36 SGWO (Wahlrecht, Wählbarkeit, Größe der Gemeindevertretung) | `mitgliederzahl_monoton`, `sbg_wahlalter_grenze`, `sbg_wahlbar_alter_grenze` |
 | [`SbgGWO/Wahlvorschlag.lean`](AustrianLawLean/SbgGWO/Wahlvorschlag.lean) | §§ 37, 88 SGWO (Einbringung 55 Tage vor der Wahl, Unterschriften) | `sbg_erforderlich_gdw`, `aufgerundet_oder_abgerundet`, `frist_ostermontag` |
 | [`SbgJagdG/Jagdkarte.lean`](AustrianLawLean/SbgJagdG/Jagdkarte.lean) | §§ 41, 42, 43, 44, 46, 48 Salzburger Jagdgesetz 1993 | `verurteilung_oder_und`, `feststehend_verurteilt_nein`, `unter_sechzehn_nein`, `gast_auslaender_offen` |
+| [`SbgJagdG/Wildschaden.lean`](AustrianLawLean/SbgJagdG/Wildschaden.lean) | §§ 91 bis 94, 98 bis 100 Salzburger Jagdgesetz 1993 | `beutegreifer_nie` |
 | [`SbgLBG/Fristen.lean`](AustrianLawLean/SbgLBG/Fristen.lean) | §§ 6 Abs 1, 19 Abs 3 und 4, 20 Abs 2 Sbg. LBG 1986: Totenbeschau, Erdbestattung in der Regel, Kühlraum | `inRegel_iff`, `erdbestattungW_ausserhalb`, `kuehlraum_verlaengert` |
 | [`SbgLTWO/Wahlrecht.lean`](AustrianLawLean/SbgLTWO/Wahlrecht.lean) | §§ 20, 37 Salzburger Landtagswahlordnung 1998, Art 6 L-VG: Wahlrecht und Wählbarkeit | `sbg_ohne_wohnsitz_nicht_waehlbar`, `sbg_zuzug_nach_stichtag`, `sbg_waehlbar_ja_wahlberechtigt` |
 | [`SbgLVBG/Kuendigung.lean`](AustrianLawLean/SbgLVBG/Kuendigung.lean) | §§ 11 Abs 1a, 60 Abs 10, 64, 66, 67, 69 Abs 5 L-VBG 2000 (Probe, Kündigung, Frist, Austritt; Geltung bis 30. 6. 2027) | `nichtGeregelt_vor_schutzfrist`, `formfehler_unwirksam`, `arzt_erstes_jahr_ein_monat` |
@@ -4069,6 +4071,7 @@
 | [`WrGarG/Ladeinfrastruktur.lean`](AustrianLawLean/WrGarG/Ladeinfrastruktur.lean) | §§ 2 Abs 22 und 27, 3 Abs 1 Z 4, 6 Abs 3a bis 3f, 8 Abs 1a Wiener Garagengesetz 2008 | `abs3c_wahl`, `oeffentlich_ohne_schwelle` |
 | [`WrGarG/Stellplatzverpflichtung.lean`](AustrianLawLean/WrGarG/Stellplatzverpflichtung.lean) | §§ 50, 50a, 50b Wiener Garagengesetz 2008 | `spanne_exakt_gdw`, `kompensation_hoechstens_zehn_prozent`, `bedarf_monoton` |
 | [`WrJagdG/Jagdkarte.lean`](AustrianLawLean/WrJagdG/Jagdkarte.lean) | §§ 50, 51, 53, 54 Wiener Jagdgesetz | `unter_sechzehn_nein`, `sechzehn_grenze`, `keine_gewaehr_offen`, `gast_ohne_berechtigung` |
+| [`WrJagdG/Wildschaden.lean`](AustrianLawLean/WrJagdG/Wildschaden.lean) | §§ 95 bis 97, 99 bis 101, 105 bis 107, 110, 112 Wiener Jagdgesetz | `andere_arten_nie` |
 | [`WrJSchG/Ausgehzeiten.lean`](AustrianLawLean/WrJSchG/Ausgehzeiten.lean) | § 8 WrJSchG 2002 | `ab_16_keine_ausgehzeit`, `aelter_nie_strenger` |
 | [`WrJSchG/Begriffe.lean`](AustrianLawLean/WrJSchG/Begriffe.lean) | §§ 3, 4 Wiener Jugendschutzgesetz 2002, § 21 Abs 2 ABGB | `jung_gleich_minderjaehrig`, `begleitperson_unter_18` |
 | [`WrJSchG/Strafen.lean`](AustrianLawLean/WrJSchG/Strafen.lean) | §§ 12, 12a WrJSchG 2002, § 4 Abs 1 VStG | `jede_tat_hat_folge`, `abs3_und_abs4`, `begleitperson_unter_14`, `testkauf` |

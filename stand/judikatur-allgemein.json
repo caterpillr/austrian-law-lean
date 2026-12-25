@@ -1887,6 +1887,30 @@
       "dateien": [
         "AustrianLawLean/SchBG/Aenderung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Krnt 2000 §76",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Wildschaden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Krnt §74",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Wildschaden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Wr §106",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
     }
   ]
 }

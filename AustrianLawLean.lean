@@ -2033,6 +2033,7 @@ import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.Windkraftabgabe
 import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.Fragen.WMGZeitreihe
@@ -2810,6 +2811,7 @@ import AustrianLawLean.KtnHG.Aenderungen
 import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Bewilligung
 import AustrianLawLean.KtnJG.Jagdkarte
+import AustrianLawLean.KtnJG.Wildschaden
 import AustrianLawLean.KtnLWO.Wahlrecht
 import AustrianLawLean.KtnMSchG.Schulgeld
 import AustrianLawLean.KtnOBG.Bewilligung
@@ -3310,6 +3312,7 @@ import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgJagdG.Jagdkarte
+import AustrianLawLean.SbgJagdG.Wildschaden
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgLVBG.Kuendigung
@@ -4553,6 +4556,7 @@ import AustrianLawLean.WrGarG.Gebaeudearten
 import AustrianLawLean.WrGarG.Ladeinfrastruktur
 import AustrianLawLean.WrGarG.Stellplatzverpflichtung
 import AustrianLawLean.WrJagdG.Jagdkarte
+import AustrianLawLean.WrJagdG.Wildschaden
 import AustrianLawLean.WrJSchG.Ausgehzeiten
 import AustrianLawLean.WrJSchG.Begriffe
 import AustrianLawLean.WrJSchG.Strafen
