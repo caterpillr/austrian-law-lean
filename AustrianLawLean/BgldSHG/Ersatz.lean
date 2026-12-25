@@ -24,6 +24,13 @@ Zitate (wörtlich, Auszüge):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Das Bgld. SHG 2024 gilt seit 1. Oktober 2024 (§ 51 Abs 1, `LBG40029292`). Die Funktionen dieses Moduls rechnen mit Jahreszahlen und
+prüfen das nicht: Für Leistungen aus der Zeit davor gilt nach § 48 Abs 7 (`LBG40026490`) weiter das Bgld. SHG 2000, und ihre Antworten
+gelten nicht. Weitere
+Regeln des Gesetzes (Anzeige, Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) stehen in `BgldSHG.Ansprueche`.
+
 ## Rechtsprechung
 
 Abgefragt (15. 12. 2026, RIS): `judikatur "Sozialhilfe Kostenersatz Verjährung" --gericht Vwgh` (0 Treffer), `judikatur "Sozialhilfe Ersatzanspruch Erben" --gericht Justiz` (0 Treffer), `judikatur "Sozialhilfe Kostenersatz Erben Nachlass" --gericht Lvwg` (0 Treffer), `judikatur "Sozialhilfe" --gericht Vwgh` (72 Treffer, davon 10 gezeigt). Unter den gezeigten Treffern ist ein Rechtssatz zum Kostenersatz, der die Ländervereinbarung über den Kostenersatz in Angelegenheiten der Sozialhilfe betrifft (VwGH Ra 2019/10/0085, ECLI:AT:VWGH:2021:RA2019100085.L01). Er betrifft den Kostenausgleich zwischen den Ländern und nicht die Fristen oder Ausnahmen dieses Gesetzes; er ist deshalb kein Rechtssatz zu den hier modellierten Regeln.

@@ -34,6 +34,12 @@ Zitate (wörtlich, Auszüge):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Das NÖ SAG gilt seit 1. Jänner 2020. Für Kostenersatz zu Leistungen für die Zeit davor ist nach § 50 Abs 4 (`LNO40042734`) das NÖ
+Mindestsicherungsgesetz anzuwenden; die Funktionen dieses Moduls rechnen mit Jahreszahlen und prüfen das nicht. Den Leistungstag
+prüft `NOeSHAG.Ansprueche.geltendmachbar`.
+
 ## Rechtsprechung
 
 Abgefragt (15. 12. 2026, RIS): `judikatur "Sozialhilfe Kostenersatz Verjährung" --gericht Vwgh` (0 Treffer), `judikatur "Sozialhilfe Ersatzanspruch Erben" --gericht Justiz` (0 Treffer), `judikatur "Sozialhilfe Kostenersatz Erben Nachlass" --gericht Lvwg` (0 Treffer), `judikatur "Sozialhilfe" --gericht Vwgh` (72 Treffer, davon 10 gezeigt). Unter den gezeigten Treffern ist ein Rechtssatz zum Kostenersatz, der die Ländervereinbarung über den Kostenersatz in Angelegenheiten der Sozialhilfe betrifft (VwGH Ra 2019/10/0085, ECLI:AT:VWGH:2021:RA2019100085.L01). Er betrifft den Kostenausgleich zwischen den Ländern und nicht die Fristen oder Ausnahmen dieses Gesetzes; er ist deshalb kein Rechtssatz zu den hier modellierten Regeln.
