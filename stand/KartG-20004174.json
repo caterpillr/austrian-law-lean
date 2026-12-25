@@ -145,7 +145,10 @@
       "dateien": [
         "AustrianLawLean/KartG/Pruefverfahren.lean"
       ],
-      "notiz": "Prüfungsantrag, Frist vier/sechs/acht Wochen; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+      "notiz": "Prüfungsantrag, Frist vier/sechs/acht Wochen; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40146404"
+      ]
     },
     {
       "kurz": "KartG",
@@ -187,7 +190,10 @@
       "dateien": [
         "AustrianLawLean/KartG/Pruefverfahren.lean"
       ],
-      "notiz": "Entscheidungsfrist fünf/sechs Monate, Rekursfrist; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+      "notiz": "Entscheidungsfrist fünf/sechs Monate, Rekursfrist; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40146405"
+      ]
     },
     {
       "kurz": "KartG",
@@ -273,7 +279,10 @@
       "dateien": [
         "AustrianLawLean/KartG/Verjaehrung.lean"
       ],
-      "notiz": "Verjährung der Antragsberechtigung; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+      "notiz": "Verjährung der Antragsberechtigung; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40192501"
+      ]
     },
     {
       "kurz": "KartG",

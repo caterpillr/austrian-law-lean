@@ -20,6 +20,7 @@
         "AustrianLawLean/EPG/Pflichten.lean",
         "AustrianLawLean/KartG/Gerichtsgebuehren.lean",
         "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean",
+        "AustrianLawLean/KartG/Verjaehrung.lean",
         "AustrianLawLean/KtnStrG/Enteignung.lean",
         "AustrianLawLean/NOeStrG/Enteignung.lean",
         "AustrianLawLean/SbgStrG/Enteignung.lean",
@@ -39,7 +40,9 @@
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungKlage.lean",
         "AustrianLawLean/AHG/Haftung.lean",
-        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+        "AustrianLawLean/KartG/Fruehjahr2020.lean",
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean",
+        "AustrianLawLean/KartG/Verjaehrung.lean"
       ],
       "notiz": "Inkrafttreten; Gesetz am 30. 6. 2023 außer Kraft"
     },
@@ -53,6 +56,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2020-05-01",
       "dateien": [
+        "AustrianLawLean/KartG/Fruehjahr2020.lean",
         "AustrianLawLean/KartG/Gerichtsgebuehren.lean",
         "AustrianLawLean/KartG/Gerichtsverfahren.lean"
       ],
@@ -68,7 +72,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2020-05-01",
       "dateien": [
-        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+        "AustrianLawLean/KartG/Fruehjahr2020.lean",
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean",
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
       ],
       "notiz": "Fristen bei Zusammenschlussanmeldungen ab 1. 5. 2020; Gesetz am 30. 6. 2023 außer Kraft"
     }
