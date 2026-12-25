@@ -127,9 +127,9 @@ Sterbeverfügung nach dem StVfG: Eine so frühe Errichtung ist nie wirksam.
   Abs 1 nur für später ausgestellte Bestätigungen gelten, die Erläuterungen sagen nur, ältere Bestätigungen sollen für die
   Errichtung weiter hinreichen. Das Modell gibt dafür `bestaetigungVorNovelleOffen` aus.
 * Die Wertungen bei der Erneuerung (§ 6 Abs 1 und 2, Bestätigung der Entscheidungsfähigkeit), ihre Form und Dokumentation
-  (§ 8a Abs 2 Satz 2 und 4, Abs 3 und 4), das Register (§ 9).
-* Die Unwirksamkeit nach § 10 Abs 1, die Aufbewahrung und Vernichtung der Abschrift (§ 10 Abs 3 bis 5).
-* Abgabe und Verwendung nach der Errichtung (§ 11) sowie §§ 12, 13.
+  (§ 8a Abs 2 Satz 2 und 4, Abs 3 und 4).
+* Die Aufbewahrung und Vernichtung der Abschrift (§ 10 Abs 3 bis 5) steht in `StVfG.Aufbewahrung`, die Abgabe des Präparats
+  (§ 11) in `StVfG.Praeparat`, §§ 12 und 13 in `StVfG.Verbote`, das Register (§ 9) in `StVfG.Dokumentation`.
 * `wirksamAm` beantwortet nur, ob die Verfügung nach Zeit, Widerruf und den Fristen ihrer Erneuerungen noch wirkt. Es setzt eine
   wirksame Errichtung voraus und prüft die Unwirksamkeit wegen strafrechtlich unzulässigen Inhalts nicht (§ 10 Abs 1).
 

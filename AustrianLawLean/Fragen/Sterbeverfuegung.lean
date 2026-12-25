@@ -1,10 +1,15 @@
 import AustrianLawLean.StVfG.Errichtung
 import AustrianLawLean.StVfG.Wirksamkeit
+import AustrianLawLean.StVfG.Praeparat
+import AustrianLawLean.StVfG.Aufbewahrung
+import AustrianLawLean.StVfG.Dokumentation
+import AustrianLawLean.StVfG.Verbote
 
 /-!
 # Fragen: Gültigkeit einer Sterbeverfügung
 
-Beispielfragen an die Module `StVfG.Errichtung` und `StVfG.Wirksamkeit` (Sterbeverfügungsgesetz). Die Antworten gelten nur im
+Beispielfragen an die Module `StVfG.Errichtung`, `StVfG.Wirksamkeit`, `StVfG.Praeparat`, `StVfG.Aufbewahrung`,
+`StVfG.Dokumentation` und `StVfG.Verbote` (Sterbeverfügungsgesetz). Die Antworten gelten nur im
 Modell (siehe Dateikopf der Module) und betreffen allein Fristen und förmliche Voraussetzungen; die Wertungen des § 6 StVfG
 (Entscheidungsfähigkeit, freier Entschluss, Krankheit) sind als gegeben angenommen. Keine Rechtsauskunft. Siehe README.
 
@@ -23,7 +28,8 @@ Inhalt nach § 7 Abs 2 Z 4 „einen Hinweis auf konkrete Angebote für ein psych
 suizidpräventive Beratung“ gehört. Wer in einer Krise ist oder an Suizid denkt, erreicht die Telefonseelsorge unter **142**,
 kostenlos und rund um die Uhr. -/
 
-open StVfG.Errichtung StVfG.Wirksamkeit
+open StVfG StVfG.Errichtung StVfG.Wirksamkeit
+open AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Die erste ärztliche Aufklärung war am Montag, 2. November 2026, die zweite am 9. November; eine terminale Phase ist
     nicht bestätigt. Kann eine Sterbeverfügung schon am 24. Jänner 2027 errichtet werden? **Antwort:** Nein, die Wartefrist von
@@ -91,5 +97,64 @@ theorem frage_fenster_offen :
     wirksamAm ⟨⟨2025, 6, 1⟩, [], none⟩ ⟨2026, 6, 1⟩ = .ja ∧
     wirksamAm ⟨⟨2025, 6, 1⟩, [], none⟩ ⟨2026, 6, 15⟩ = .offen := by
   decide +kernel
+
+/-! ## Präparat, Aufbewahrung, Form und Verbote -/
+
+/-- **Frage:** Darf die Apotheke am 1. März 2027 ein zweites Präparat ausfolgen, wenn das erste nicht zurückgegeben wird und auf
+    der Sterbeverfügung kein Vermerk steht? **Antwort:** Nein (§ 11 Abs 3 StVfG). Mit gleichzeitiger Rückgabe oder mit dem Vermerk
+    nach § 8 Abs 4 StVfG steht dem im Modell nichts entgegen. -/
+theorem frage_zweites_praeparat :
+    Praeparat.pruefe { Praeparat.muster with schonAbgegeben := true }
+      = .unzulaessig [.zweiteAbgabeOhneRueckgabeOderVermerk] ∧
+    Praeparat.pruefe { Praeparat.muster with schonAbgegeben := true, vermerk := true } = .keinMangelImModell := by
+  decide +kernel
+
+/-- **Frage:** Bekommt die sterbewillige Person nach einem Diebstahl des Präparats den Vermerk, dass neuerlich eines ausgefolgt
+    werden darf? **Antwort:** Ja, wenn sie das vor der dokumentierenden Person bei gültiger Verfügung verlangt und an ihrer
+    Zuverlässigkeit kein Zweifel besteht (§ 8 Abs 4 StVfG). -/
+theorem frage_vermerk_nach_diebstahl :
+    Praeparat.vermerkPruefen ⟨2027, 1, 1⟩ .diebstahl true false .ja .nein = .zuErteilenUndZuMelden := by decide +kernel
+
+/-- **Frage:** Muss die Notarin die Abschrift einer am 5. Oktober 2026 errichteten, nie erneuerten Sterbeverfügung am
+    6. Oktober 2036 vernichten? **Antwort:** Ja, zehn Jahre nach der Errichtung (§ 10 Abs 3 StVfG), wenn keine längere
+    Aufbewahrung verfügt wurde; die Verfügung ist dann längst nicht mehr wirksam. -/
+theorem frage_abschrift_vernichten :
+    Aufbewahrung.pflicht Aufbewahrung.muster ⟨2036, 10, 6⟩ = .zuVernichten := by decide +kernel
+
+/-- **Frage:** Eine Sterbeverfügung wird am 7. Jänner 2027 widerrufen, das Original ist nicht nachweislich vernichtet. Muss die
+    Abschrift schon am Tag darauf auf Wunsch vernichtet werden? **Antwort:** Offen. § 10 Abs 4 Z 2 StVfG verlangt die nachweisliche
+    Vernichtung des Originals oder den Ablauf der Wirksamkeit; ob ein Widerruf ein Ablauf ist, sagt der Text nicht. -/
+theorem frage_abschrift_nach_widerruf :
+    Aufbewahrung.aufWunsch true ⟨⟨2026, 10, 5⟩, [], some ⟨2027, 1, 7⟩⟩ ⟨2027, 1, 8⟩ false false false = .offen := by
+  decide +kernel
+
+/-- **Frage:** Darf der Sohn der sterbewilligen Person die Hilfe leisten, wenn er selbst die ärztliche Aufklärung als Arzt
+    geleistet hat? **Antwort:** Nein, die Hilfe leistende Person darf nicht die aufklärende sein (§ 6 Abs 4 StVfG). -/
+theorem frage_hilfsperson_aufklaerend :
+    Dokumentation.hilfspersonZulaessig ⟨2027, 1, 1⟩ true true .ja [.aufklaerend] = some .nein := by decide +kernel
+
+/-- **Frage:** Kann ich gegen eine Apotheke klagen, die vertraglich versprochen hat, das Präparat abzugeben, und es dann doch
+    verweigert? **Antwort:** Nein, niemand ist zur Hilfeleistung verpflichtet, und ein solches Versprechen kann nicht gerichtlich
+    geltend gemacht werden (§ 2 Abs 1 StVfG). -/
+theorem frage_apotheke_klage :
+    Dokumentation.versprechenEinklagbar (some .hilfeleistung) = some false := rfl
+
+/-- **Frage:** Darf ein Verein 2027 sachlich mitteilen, dass er bereit ist, bei der Durchführung zu helfen, ohne etwas
+    anzupreisen? **Antwort:** Ja, nach der Lesart des Modells: Seit 31. Dezember 2024 verbietet § 12 Abs 1 StVfG nach dem VfGH (G
+    229/2023) nur noch das Anpreisen. Das Verbot wirtschaftlicher Vorteile (§ 12 Abs 3) bleibt daneben. -/
+theorem frage_sachlicher_hinweis :
+    Verbote.werbung ⟨2027, 1, 1⟩ .sachlichAnbietenOderAnkuendigen = .nichtErfasst := by decide +kernel
+
+/-- **Frage:** Darf ich für die Hilfeleistung mehr verlangen, als ich an Kosten nachweisen kann, etwa 100 Euro zu 80 Euro
+    Aufwand? **Antwort:** Nein (§ 12 Abs 3 StVfG); bis zum nachgewiesenen Aufwand ist der Ersatz zulässig. -/
+theorem frage_entgelt_fuer_hilfe :
+    Verbote.vorteilsVerbot ⟨2027, 1, 1⟩ 10000 8000 true = .verboten ∧
+    Verbote.vorteilsVerbot ⟨2027, 1, 1⟩ 8000 8000 true = .nichtErfasst := by decide +kernel
+
+/-- **Frage:** Ist schon der Versuch, für die Hilfeleistung Geld über den Aufwand zu verlangen, eine Verwaltungsübertretung?
+    **Antwort:** Nein, der Versuch ist nach § 13 StVfG nur beim Werbeverbot strafbar. Ob eine vollendete oder versuchte Tat
+    gerichtlich strafbar ist, prüft das Modell nicht selbst. -/
+theorem frage_versuch_vorteil :
+    Verbote.strafe .wirtschaftlicheVorteile true .nein .nein = .versuchNichtStrafbar := by decide
 
 end AustrianLawLean.Fragen.Sterbeverfuegung

@@ -110,10 +110,9 @@ spricht davon, dass die Wartefrist von zwölf Wochen »auf zwei Wochen verkürzt
 
 ## Nicht modelliert
 
-* Freiwilligkeit der Mitwirkung (§ 2), Höchstpersönlichkeit (§ 4), Inhalt der Sterbeverfügung (§ 5), Hilfe leistende Person
-  (§ 6 Abs 4), Inhalt der Aufklärung (§ 7 Abs 2, 3), Abklärung einer psychischen Störung (§ 7 Abs 4), Form, Belehrung,
-  Registerabfrage und Bestätigungen der dokumentierenden Person (§ 8 Abs 2, 3), die Pflicht, eine noch gültige
-  vorhergehende Sterbeverfügung vor der neuen Errichtung zu widerrufen (§ 8 Abs 2 dritter Satz), Vermerke nach § 8 Abs 4, Register (§ 9).
+* Freiwilligkeit der Mitwirkung (§ 2), Höchstpersönlichkeit (§ 4), Inhalt der Verfügung (§ 5), die Hilfsperson (§ 6 Abs 4),
+  Inhalt der Aufklärung und Abklärung (§ 7 Abs 2 bis 4), Dokumentation (§ 8 Abs 2 und 3) und Registermeldungen (§ 9 Abs 3, 4)
+  stehen in `StVfG.Dokumentation`; der Vermerk nach § 8 Abs 4 in `StVfG.Praeparat`. `pruefe` setzt sie nicht zusammen.
 * Wer bestätigt, dass die terminale Phase vorliegt: Das Modell nimmt nur die Tatsache einer ärztlichen Bestätigung
   (`Errichtungsfall.terminalBestaetigt`).
 * Ob die Volljährigkeit nach § 21 ABGB vorliegt, und der gewöhnliche Aufenthalt: Tatsachen, die der Aufrufer liefert.
