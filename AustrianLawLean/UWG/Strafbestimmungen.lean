@@ -99,7 +99,8 @@ inductive Tat where
 /-- Alle Taten. -/
 def taten : List Tat := [.werbung, .bestechung, .bestechlichkeit, .verrat, .verwertung, .vorlagen]
 
-/-- Der Strafrahmen für eine Tat an diesem Tag. `none`: vor dem 12. Dezember 2007. -/
+/-- Der Strafrahmen für eine Tat an diesem Tag. `none`: vor dem 12. Dezember 2007.
+    * @key p44/abs15 -/
 def Tat.rahmen (t : Tat) (tag : Datum) : Option Strafrahmen :=
   if Datum.lt tag ⟨2007, 12, 12⟩ then none
   else some (match t with
