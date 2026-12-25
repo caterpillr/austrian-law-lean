@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 Fassung: RIS, Oö. Grundverkehrsgesetz 1994, Gesetzesnummer 10000413, Fassung vom 25. Dezember 2026, CC BY 4.0.
 Dokumentnummern: § 7 (`LOO40003919`), § 10 (`LOO40025107`), § 12 (`LOO40018981`), § 15 (`LOO40018982`), § 17
-(`LOO40018984`), § 20 (`LOO40018985`), § 21 (`LOO40018986`), § 35 (`LOO40014446`), § 36 (`LOO40003944`), Artikel II der Novelle LGBl. Nr. 85/2002 (`LOO40003948`).
+(`LOO40018984`), § 20 (`LOO40018985`), § 21 (`LOO40018986`), § 35 (`LOO40014446`), § 36 (`LOO40003944`).
 
 Zitate:
 * **§ 7 Abs 2 Z 2:** „durch nahe Angehörige (§ 2 Abs. 7), wobei bei einer Übertragung des Eigentums der Rechtsvorgänger
@@ -25,8 +25,8 @@ Zitate:
 ## Geltungsbeginn
 
 § 36 Abs 1 und 3: Das Gesetz gilt seit 1. Dezember 1994 nicht für Rechtstitel, die früher entstanden sind. Die hier
-modellierten Regeln folgen der Fassung seit der Novelle LGBl. Nr. 85/2002 (Artikel II Abs 1: „Dieses Landesgesetz tritt
-am 1. Jänner 2003 in Kraft.“); Funktionen mit Datum geben für frühere Ereignisse `none`; Funktionen ohne Datum geben die geltende Fassung wieder. Die Fristen und Beträge der
+modellierten Regeln folgen der Fassung seit der Novelle LGBl. Nr. 85/2002 (Inkrafttreten am 1. Jänner 2003 nach
+Artikel II Abs 1 der Novelle; das RIS führt die Bestimmungen ab diesem Tag); Funktionen mit Datum geben für frühere Ereignisse `none`; Funktionen ohne Datum geben die geltende Fassung wieder. Die Fristen und Beträge der
 §§ 10, 12, 20 und 21 stimmen in den gelesenen Fassungen von 2004 bzw. 2010 und heute in den gerechneten Zahlen und
 Fristen überein. §§ 15 und 35 wurden mit 30. Mai 2006 geändert (LGBl. Nr. 59/2006): Davor wurde der Rechtstitel erst
 unwirksam, wenn nicht binnen zwei Jahren nach Ablauf der Antragsfrist die Genehmigung beantragt wurde
