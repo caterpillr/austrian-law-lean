@@ -224,13 +224,17 @@ theorem anwalt_ohne_weiterfuehrung :
 example : beendet { muster with ausgeschieden := true } ⟨2025, 1, 1⟩ = some .ja ∧
     beendet { muster with dienstverhaeltnisAufgeloest := true } ⟨2025, 1, 1⟩ = some .ja := by decide +kernel
 
-/-- § 13e Abs 1 Satz 1 mit § 55 Abs 7: Ende der fünfjährigen Periode der Stellvertretung; eine vor der Novelle auf unbestimmte Zeit
-    erfolgte Bestellung beginnt am 19. 7. 2024. @key p13e/abs1/satz1 p55/abs7/satz2 -/
-def stellvertretungEnde (bestellt : Datum) : Datum :=
-  Datum.plusJahre (if Datum.lt bestellt reform then reform else bestellt) 5
+/-- § 13e Abs 1 Satz 1 mit § 55 Abs 7: Ende der fünfjährigen Periode der Stellvertretung. Eine vor dem 19. 7. 2024 auf
+    unbestimmte Zeit erfolgte Bestellung (`aufUnbestimmteZeit`) beginnt an diesem Tag; für eine frühere befristete Bestellung,
+    bei der die bisherige Zeit anzurechnen wäre, rechnet das Modell nicht (`none`). @key p13e/abs1/satz1 p55/abs7/satz2 -/
+def stellvertretungEnde (bestellt : Datum) (aufUnbestimmteZeit : Bool) : Option Datum :=
+  if Datum.lt bestellt reform then
+    if aufUnbestimmteZeit then some (Datum.plusJahre reform 5) else none
+  else some (Datum.plusJahre bestellt 5)
 
-example : stellvertretungEnde ⟨2015, 3, 1⟩ = ⟨2029, 7, 19⟩ := by decide +kernel
-example : stellvertretungEnde ⟨2025, 3, 1⟩ = ⟨2030, 3, 1⟩ := by decide +kernel
+example : stellvertretungEnde ⟨2015, 3, 1⟩ true = some ⟨2029, 7, 19⟩ := by decide +kernel
+example : stellvertretungEnde ⟨2024, 1, 1⟩ false = none := by decide
+example : stellvertretungEnde ⟨2025, 3, 1⟩ false = some ⟨2030, 3, 1⟩ := by decide +kernel
 
 /-- § 13e Abs 1 Satz 2: Weiterausübung nach Ablauf, bis eine neue Bestellung erfolgt ist. @key p13e/abs1/satz2 -/
 def stellvertretungImAmt (abgelaufen neueBestellt : Bool) : Bool := !abgelaufen || !neueBestellt
