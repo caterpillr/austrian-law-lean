@@ -2050,6 +2050,7 @@ import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Fragen.StreitbeilegungFristen
 import AustrianLawLean.Fragen.Strom
 import AustrianLawLean.Fragen.Studentenheim
+import AustrianLawLean.Fragen.StudentenheimEntgelt
 import AustrianLawLean.Fragen.Studium
 import AustrianLawLean.Fragen.Stufenbau
 import AustrianLawLean.Fragen.Suchtmittel
@@ -4040,7 +4041,10 @@ import AustrianLawLean.StRegG.Mitteilungen
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.StudHG.Ausnahmen
+import AustrianLawLean.StudHG.Entgelt
 import AustrianLawLean.StudHG.Heimbetrieb
+import AustrianLawLean.StudHG.Schlichtung
+import AustrianLawLean.StudHG.Statut
 import AustrianLawLean.StudHG.Verlaengerung
 import AustrianLawLean.StudHG.Vertrag
 import AustrianLawLean.StVfG.Errichtung
