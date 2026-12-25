@@ -6,6 +6,7 @@ import AustrianLawLean.ZPO.FristenFestsetzung
 import AustrianLawLean.ZPO.ZeugnisVerweigerung320
 import AustrianLawLean.ZPO.Prozessleitung180
 import AustrianLawLean.ZPO.Sachverstaendige351
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Gutachtenserstattung, Eid und Verzicht (§§ 357 bis 363 ZPO)
@@ -175,6 +176,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Gutachtenserstattung357
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.ZeugnisVerweigerung320 (Organ)
@@ -325,9 +328,10 @@ def fehlendeMitwirkungAngezeigt (benoetigtMitwirkung : Bool) (nichtUnverzueglich
     * @key p359/abs2/satz2 -/
 def auftragAnParteienAbgesondertAnfechtbar : Ausgang := .ausgeschlossen
 
-/-- Das Ende der Frist, die das Gericht den Parteien für das Erforderliche setzt: eine gerichtliche Tagesfrist ab Zustellung, die nach § 126 Abs 2 auf den nächsten Werktag rückt (wie `Prozessfaehigkeitsmangel.gerichtlicheFristEnde`; Annahmen). -/
+/-- Das Ende der Frist, die das Gericht den Parteien für das Erforderliche setzt: eine gerichtliche Tagesfrist ab Zustellung, die nach § 126 Abs 2 auf den nächsten Werktag rückt (wie `Prozessfaehigkeitsmangel.gerichtlicheFristEnde`; Annahmen). War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1 -/
 def mitwirkungsfristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) (tage : Nat) : Tag :=
-  tagesfristEnde k zustellungDesAuftrags tage
+  letzterTag (fun a => tagesfristEnde k a tage) zustellungDesAuftrags
 
 /-- Das Ende der dem Sachverständigen gesetzten Frist, wenn der Zeitraum der Mitwirkung nicht einzurechnen ist: Die Frist endet um die Länge des Zeitraums später. Das neue Ende rechnet über den Baustein der Tagesfristen (`Bevollmaechtigte34.tagesfristEndeOffen`); ob die Verlängerung wie eine gerichtliche Frist nach § 126 Abs 2 auf den nächsten Werktag rückt, sagt der Text nicht, daher ist das Ende ein bestimmter Tag, wenn beide Lesarten übereinstimmen, sonst `offen` zwischen dem rechnerischen und dem verschobenen Ende (Annahmen).
     * @key p359/abs2/satz3 -/

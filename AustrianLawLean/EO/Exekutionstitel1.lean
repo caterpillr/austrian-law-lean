@@ -126,7 +126,7 @@ Das Modul `Exekutionstitel1` bildet §§ 1 und 2 EO in Definitionen und Sätzen 
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht. Ausgenommen § 1 Z 8: Dort kommt es auf den Tag der strafgerichtlichen Entscheidung an, nicht auf den Exekutionsantrag (§ 497 Abs 2, `erfasst1z8`).
 * Kodierung: Titel nach § 1 = `besteht`; ausdrücklich keiner (nur Sicht der Rechtsprechung) = `ausgeschlossen`; der Text schweigt (Voraussetzung nicht erfüllt, Akt nicht in der Liste) = ‚nicht geregelt‘, weil andere Gesetze weitere Titel schaffen. § 1 Satz 1 ist eine notwendige Bedingung (`durchsetzung1`).
 * Die Art des Akts (welche Ziffer) ist Eingabe (Konstruktor von `Akt1`); Rechtskraft, Vollstreckbarkeit nach anderen Vorschriften, Überweisung an die ordentlichen Gerichte, Leistungsbefehl und Inhalt sind Wertungen ohne Voreinstellung.
-* Fristen der Z 2 bis 4 kommen aus den ZPO-Modulen (§ 126 Abs 2 ZPO verschiebt dort das Ende über freie Tage); beim Wechselzahlungsauftrag ohne Antrag auf Verfahrenshilfe (`ZPO.Wechselmandat555.zahlungsfristEnde556`). Ein Rechtsbehelf vor der Zustellung ist eine unmögliche Eingabe (`none`); einer am Tag der Zustellung ist rechtzeitig. Teileinspruch und Teileinwendungen rechnet das Modell nicht (ganzer Titel). Tage als `KalenderTag`.
+* Fristen der Z 2 bis 4 kommen aus den ZPO-Modulen (§ 126 Abs 2 ZPO verschiebt dort das Ende über freie Tage); beim Wechselzahlungsauftrag ohne Antrag auf Verfahrenshilfe (`ZPO.Wechselmandat555.einwendungsfristEnde556`). Ein Rechtsbehelf vor der Zustellung ist eine unmögliche Eingabe (`none`); einer am Tag der Zustellung ist rechtzeitig. Teileinspruch und Teileinwendungen rechnet das Modell nicht (ganzer Titel). Tage als `KalenderTag`.
 
 ## Mutationstest
 
@@ -341,10 +341,10 @@ def fristOhneBehelfAbgelaufen1 (fristEnde : Tag) (zustellung : KalenderTag) (beh
     else some .ja
   | none => if stichtag.val.toTag ≤ fristEnde then some .nein else some .ja
 
-/-- **§ 1 Z 2 erster Fall:** Wechselzahlungsauftrag, gegen den bis zum Stichtag nicht rechtzeitig Einwendungen erhoben worden sind: Frist von vierzehn Tagen nach `ZPO.Wechselmandat555.zahlungsfristEnde556` (ohne Antrag auf Verfahrenshilfe).
+/-- **§ 1 Z 2 erster Fall:** Wechselzahlungsauftrag, gegen den bis zum Stichtag nicht rechtzeitig Einwendungen erhoben worden sind: Frist von vierzehn Tagen nach `ZPO.Wechselmandat555.einwendungsfristEnde556` (ohne Antrag auf Verfahrenshilfe).
     * @key p1/z2 -/
 def zahlungsauftragWechsel1 (k : Fristkalender) (zustellung : KalenderTag) (einwendungen : Option KalenderTag) (stichtag : KalenderTag) : Option Wertung :=
-  fristOhneBehelfAbgelaufen1 (ZPO.Wechselmandat555.zahlungsfristEnde556 k zustellung.val.toTag) zustellung einwendungen stichtag
+  fristOhneBehelfAbgelaufen1 (ZPO.Wechselmandat555.einwendungsfristEnde556 k zustellung.val.toTag) zustellung einwendungen stichtag
 
 /-- **§ 1 Z 2 zweiter Fall (Verweis auf § 549 ZPO):** Unterlassungsauftrag, gegen den bis zum Stichtag nicht rechtzeitig Einwendungen erhoben worden sind: Frist nach `ZPO.Unterlassungsauftrag549.einwendungsfristEnde549`.
     * @key p1/z2 -/

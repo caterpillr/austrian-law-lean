@@ -4,6 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Geltung
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Abänderungsantrag (§§ 72 bis 77 AußStrG)
@@ -110,6 +111,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 72 bis 77 AußStrG, §§ 90, 107, 111d, 139, 180, 203 Abs 8 AußStrG, OGH RS0129368, RS0124752, RS0122775 (Abänderungsantrag: Subsidiarität, Gründe, Fristen, Entscheidung) | `ausstr_frist74_zehn_jahre`, `ausstr_grund73`, `ausstr_entscheidung77`
 
 namespace AustrianLawLean.AussStrG.Abaenderungsantrag
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
@@ -224,8 +227,11 @@ def fristbeginn74 (l : Fristlage74) : Tag :=
   max e l.rechtskraft
 
 /-- **§ 74 Abs 1:** Letzter Tag der Vierwochenfrist, berechnet nach § 23.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p74/abs1 -/
-def fristende74 (k : Fristkalender) (l : Fristlage74) : Tag := wochenfrist23 k (fristbeginn74 l) 4
+def fristende74 (k : Fristkalender) (l : Fristlage74) : Tag :=
+  letzterTag (fun a => wochenfrist23 k a 4) (fristbeginn74 l)
 
 /-- **§ 74 Abs 5:** Ist der Antrag nach Ablauf von zehn Jahren ab Rechtskraft noch möglich? Nur in den Fällen des § 73 Abs 1 Z 1 und 2. ‚zehnJahreEnde‘ ist der letzte Tag der zehn Jahre, ‚k‘ dient der Verschiebung
     eines Endes an einem freien Tag, die der Gesetzestext nicht anordnet: dazwischen offen.

@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Berufungsverhandlung479
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Zurücknahme der Berufung, Ehesachen, Vortrag und Beweisaufnahme (§§ 483a bis 489 ZPO)
@@ -171,6 +172,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 483a bis 489 ZPO, OGH RS0127189, RS0104364, RS0042041, RS0042075, RS0043461, RS0040667, RS0042256 | `ehesache_wortlaut_und_rechtsprechung`, `zuruecknahme_wortlaut_und_rechtsprechung`, `kostenantrag484_beispiele`, `abweichung488_beispiele`, `eid_wortlaut_und_rechtssatz`
 
 namespace AustrianLawLean.ZPO.Berufungszuruecknahme484
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -381,9 +384,11 @@ def kostenfestsetzungUebertragbar (o : Organ484) : Ausgang :=
   | .vorsitzenderAlsEinzelrichter => .nichtGeregelt
 
 /-- Das Ende der Notfrist für den Kostenantrag: 28 Tage (vier Wochen) ab der Zustellung der Verständigung (`Bevollmaechtigte34.tagesfristEnde`; der Zustellungstag zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p484/abs3/satz3 -/
 def kostenantragFristEnde (k : Fristkalender) (verstaendigung : Tag) : Tag :=
-  tagesfristEnde k verstaendigung 28
+  letzterTag (fun a => tagesfristEnde k a 28) verstaendigung
 
 /-- **§ 484 Abs 3 Satz 3:** Der Kostenantrag ist bei sonstigem Ausschluss bei der mündlichen Berufungsverhandlung, wenn aber keine abgehalten worden ist, binnen einer Notfrist von vier Wochen nach Verständigung des Berufungsgegners von der Zurücknahme durch das Gericht zu stellen. `besteht`: rechtzeitig; `ausgeschlossen`: Ausschluss (nicht in der Verhandlung oder nach Fristende gestellt); ‚nicht geregelt‘: Es wurde noch nicht verständigt, die Frist läuft nicht.
     * @key p484/abs3/satz3 -/

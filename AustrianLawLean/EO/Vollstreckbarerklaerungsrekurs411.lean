@@ -2,6 +2,7 @@ import AustrianLawLean.EO.Rekurs65
 import AustrianLawLean.ZPO.Revisionsrekurs526
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.EO.Vollstreckbarerklaerung403
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Rekurs gegen die Entscheidung über die Vollstreckbarerklärung (§ 411 EO)
@@ -116,6 +117,7 @@ open AustrianLawLean.ZPO.Rekursverfahren521 (rechtzeitigNachFrist)
 open AustrianLawLean.ZPO.Revisionsrekurs526 (Revisionsrekurslage528 lage528Muster revisionsrekurs528)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.EO.Rekurs65 (Entscheidung65 zweiseitig65)
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 /-! ## Zweiseitigkeit und Fristen (Abs 1 bis 3) -/
 
@@ -169,9 +171,11 @@ def gemeinsameRekursfrist411 (gemeinsameAusfertigung : Bool) (tageDerErklaerung 
   if !gemeinsameAusfertigung then .nichtGeregelt else if tageDerErklaerung = 28 then .besteht else .offen
 
 /-- Der letzte Tag der Frist, mit der Verschiebung nach § 126 Abs 2 ZPO.
-    * @key p411/abs1 -/
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key p411/abs1
+    * @key 20011087/p1/abs1 -/
 def fristEnde411 (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) : Tag :=
-  tagesfristEnde k zustellung.val.toTag tage
+  letzterTag (fun a => tagesfristEnde k a tage) zustellung.val.toTag
 
 /-- **§ 411 Abs 1 bis 2:** Ist der Rekurs rechtzeitig? Die Frist nach `rekursfristTage411`, ohne Hemmung (OGH RS0116740), mit dem Antrag auf Verfahrenshilfe.
     * @key p411/abs1 -/
@@ -374,5 +378,11 @@ theorem sicherheit411_beispiele :
 theorem rekursSicherheitAbgewiesen411_beispiele :
     rekursSicherheitAbgewiesen411 .rechtsprechung true true = .ausgeschlossen ∧ rekursSicherheitAbgewiesen411 .wortlaut true true = .nichtGeregelt ∧
     rekursSicherheitAbgewiesen411 .rechtsprechung false true = .nichtGeregelt ∧ rekursSicherheitAbgewiesen411 .rechtsprechung true false = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020, Rekursfrist nach § 411:** Vier Wochen: Zustellung 21. 2.: 20. 3.; 22. 2.: 29. 5.; acht Wochen ab 2. 3.: 26. 6. -/
+theorem fristEnde411_fruehjahr2020 :
+    fristEnde411 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 2 21) 28 = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    fristEnde411 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 2 22) 28 = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) ∧
+    fristEnde411 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 2) 56 = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 26) := by decide +kernel
 
 end AustrianLawLean.EO.Vollstreckbarerklaerungsrekurs411

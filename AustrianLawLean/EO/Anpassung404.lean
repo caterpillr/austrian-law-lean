@@ -2,6 +2,7 @@ import AustrianLawLean.EO.Unterlassung355
 import AustrianLawLean.EO.Drittschuldnererklaerung300a
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Anpassung ausländischer Exekutionstitel und Bruchteilstitel (§§ 404, 405 EO)
@@ -103,6 +104,7 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.EO.Drittschuldnererklaerung300a (Empfaenger301 Erfuellung301 uebersendung301 nichtErfuellt301 verstoss301 bekanntgabe301 ersatzbetrag302 auferlegung302 bestimmung302 anteile302)
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 /-! ## Anpassung (§ 404) -/
 
@@ -158,10 +160,12 @@ def widerspruchNach404 (l : Lesart404) (p : Partei404) (einvernommen : Bool) : A
 def widerspruch404 (p : Partei404) (einvernommen : Bool) : Ausgang :=
   beide5b (widerspruchNach404 .nurNichtEinvernommene p einvernommen) (widerspruchNach404 .befugnisDesSatzes p einvernommen)
 
-/-- **§ 404 Abs 4 Satz 1:** Ist der Widerspruch wirksam erhoben? Die Befugnis (Eingabe) zusammen mit der Frist von vierzehn Tagen nach Zustellung des Beschlusses (`Unterlassung355.widerspruchRechtzeitig358`): verspätet `ausgeschlossen`, rechtzeitig wie die Befugnis. Steht die Rechtzeitigkeit nicht fest (Eingang vor der Zustellung), ist er `offen`, außer die Befugnis fehlt schon.
+/-- **§ 404 Abs 4 Satz 1:** Ist der Widerspruch wirksam erhoben? Die Befugnis (Eingabe) zusammen mit der Frist von vierzehn Tagen nach Zustellung des Beschlusses (gerechnet wie `Unterlassung355.widerspruchRechtzeitig358`, dazu der Neubeginn am 1. Mai 2020 nach § 1 Abs 1 1. COVID-19-JuBG): verspätet `ausgeschlossen`, rechtzeitig wie die Befugnis. Steht die Rechtzeitigkeit nicht fest (Eingang vor der Zustellung), ist er `offen`, außer die Befugnis fehlt schon.
     * @key p404/abs4/satz1 -/
 def mitFrist404 (k : Fristkalender) (befugt : Ausgang) (zustellung einbringung : KalenderTag) : Ausgang :=
-  match Unterlassung355.widerspruchRechtzeitig358 k zustellung einbringung with
+  match (if einbringung.val.toTag < zustellung.val.toTag then Wertung.offen
+      else Wertung.ofBool (decide (einbringung.val.toTag ≤
+        letzterTag (fun a => ZPO.Bevollmaechtigte34.tagesfristEnde k a 14) zustellung.val.toTag))) with
   | .ja => befugt
   | .nein => .ausgeschlossen
   | .offen => if befugt = .ausgeschlossen then .ausgeschlossen else .offen
@@ -215,17 +219,19 @@ def rechtsmittel405 : Beschluss405 → Ausgang
   | _ => .nichtGeregelt
 
 /-- **§ 405 Abs 1 Satz 1 (Frist von vier Wochen):** Ende der Frist; Frist für eine Handlung, § 126 Abs 2 ZPO über § 78 EO.
-    * @key p405/abs1/satz1 -/
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key p405/abs1/satz1
+    * @key 20011087/p1/abs1 -/
 def fristEnde405 (k : Fristkalender) (zustellung : KalenderTag) : Tag :=
-  ZPO.Bevollmaechtigte34.tagesfristEnde k zustellung.val.toTag 28
+  letzterTag (fun a => ZPO.Bevollmaechtigte34.tagesfristEnde k a 28) zustellung.val.toTag
 
-/-- **§ 405 Abs 1 Satz 3 (Säumnis am Stichtag):** Ist die Person säumig? Frist von so vielen Tagen ab Zustellung (vier Wochen: `fristEnde405`; weitere Fristen bestimmt das Gericht): ohne Abgabe nach dem Ende `ja`; rechtzeitige Abgabe `nein`; nach dem Ende, aber bis zum Stichtag abgegeben: `offen`. Eine Frist von null Tagen, ein Stichtag oder eine Abgabe vor der Zustellung: `none`.
+/-- **§ 405 Abs 1 Satz 3 (Säumnis am Stichtag):** Ist die Person säumig? Frist von so vielen Tagen ab Zustellung (vier Wochen: `fristEnde405`; weitere Fristen bestimmt das Gericht; auch sie beginnen nach einer Unterbrechung im Frühjahr 2020 am 1. Mai 2020 neu, § 1 Abs 1 1. COVID-19-JuBG): ohne Abgabe nach dem Ende `ja`; rechtzeitige Abgabe `nein`; nach dem Ende, aber bis zum Stichtag abgegeben: `offen`. Eine Frist von null Tagen, ein Stichtag oder eine Abgabe vor der Zustellung: `none`.
     * @key p405/abs1/satz3 -/
 def saeumig405 (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) (abgabe : Option KalenderTag) (stichtag : KalenderTag) :
     Option Wertung :=
   if tage = 0 ∨ stichtag.val.toTag < zustellung.val.toTag then none
   else
-    let ende := ZPO.Bevollmaechtigte34.tagesfristEnde k zustellung.val.toTag tage
+    let ende := letzterTag (fun a => ZPO.Bevollmaechtigte34.tagesfristEnde k a tage) zustellung.val.toTag
     let abgelaufen := Wertung.ofBool (decide (ende < stichtag.val.toTag))
     match abgabe with
     | none => some abgelaufen
@@ -553,5 +559,16 @@ theorem anpassungsverfahren405_sichten :
     anpassungsverfahren405 .wortlaut .unterhaltsfestsetzung = .nichtGeregelt ∧
     anpassungsverfahren405 .rechtsprechung .unterhaltsfestsetzung = .ausgeschlossen ∧
     anpassungsverfahren405 .rechtsprechung .exekution = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020, vier Wochen nach § 405:** Zustellung 21. 2.: 20. 3. (abgelaufen); 22. 2. und 30. 4.: 29. 5.; ohne Abgabe am 29. 5. nicht säumig, am 30. 5. säumig. -/
+theorem fristEnde405_fruehjahr2020 :
+    fristEnde405 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 2 21) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    fristEnde405 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 2 22) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) ∧
+    fristEnde405 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) ∧
+    saeumig405 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 2) 28 none (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 29) = some .nein ∧
+    saeumig405 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 2) 28 none (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 30) = some .ja ∧
+    mitFrist404 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .besteht (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 15) = .besteht ∧
+    mitFrist404 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .besteht (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 16) = .ausgeschlossen ∧
+    mitFrist404 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .besteht (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) = .besteht := by decide +kernel
 
 end AustrianLawLean.EO.Anpassung404

@@ -5,6 +5,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Geltung
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Rekurs
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Anerkennung ausländischer Entscheidungen über Adoption und Ehe (§§ 91a bis 91d, 97 bis 100 AußStrG)
@@ -113,6 +114,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 91a bis 91d, 97 bis 100 AußStrG, OGH RS0143813, RS0143815, RS0131452 (Anerkennung ausländischer Adoptions- und Eheentscheidungen, Rekursfrist) | `ausstr_anerkennung_grundfall`, `ausstr_anerkennung_rekursfrist`, `ausstr_anerkennung_vorrang`
 
 namespace AustrianLawLean.AussStrG.AuslandsAnerkennung
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
@@ -329,14 +332,16 @@ def zweiMonate (l : Rekurslage) : Wertung :=
 
 /-- **§ 91b Abs 4, § 98 Abs 4:** Die Frist für Rekurs und Rekursbeantwortung gegen die Entscheidung erster Instanz, ab der Zustellung an diese Partei: ein Monat, bei `zweiMonate` zwei (ist das offen, liegt
     das Ende dazwischen). ‚none‘: Entscheidung vor dem Beginn der Bestimmungen. Sie ersetzt die vierzehn Tage von `Rekurs.rekursfristEnde46`.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p91b/abs4/satz1
     * @key 20003047/p98/abs4/satz1 -/
 def rekursfristAnerkennung (k : Fristkalender) (a : Art) (entscheidungAm zustellung : Datum) (l : Rekurslage) : Option Ende :=
   nurAb (beginn a) entscheidungAm
     (match zweiMonate l with
-     | .nein => .am (monatsfrist23 k zustellung 1)
-     | .ja => .am (monatsfrist23 k zustellung 2)
-     | .offen => .offen (monatsfrist23 k zustellung 1) (monatsfrist23 k zustellung 2))
+     | .nein => .am (letzterTag (fun a => monatsfrist23 k (Datum.ofTag a) 1) zustellung.toTag)
+     | .ja => .am (letzterTag (fun a => monatsfrist23 k (Datum.ofTag a) 2) zustellung.toTag)
+     | .offen => .offen (letzterTag (fun a => monatsfrist23 k (Datum.ofTag a) 1) zustellung.toTag) (letzterTag (fun a => monatsfrist23 k (Datum.ofTag a) 2) zustellung.toTag))
 
 /-- **§ 91b Abs 4, § 98 Abs 4 mit § 46 Abs 1 und § 23:** Ist Rekurs oder Rekursbeantwortung rechtzeitig (Postlauf, `Rekurs.rekursRechtzeitig46` mit der Sonderfrist)? `zustellung` ist die an diese Partei
     (für die Beantwortung die der Gleichschrift). Ist das Fristende offen und hängt das Ergebnis davon ab, offen; ebenso vor dem Beginn der Bestimmungen. -/

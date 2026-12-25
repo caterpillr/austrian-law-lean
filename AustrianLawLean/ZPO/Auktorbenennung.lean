@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Benennung des Auktors (§§ 22 bis 25 ZPO)
@@ -73,6 +74,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Auktorbenennung
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.Grundlagen.Fristende
@@ -103,9 +106,11 @@ def aufforderungsPflicht (l : BeklagterLage) : Ausgang :=
     setzen). Das ist eine Annahme, keine belegte Lesart: Rechtsprechung dazu wurde nicht gefunden (§ 22: 6 Treffer, alle gelesen). Eine Lesart
     „ab Zustellung der Klage“ stützt sich nur auf „sogleich nach Zustellung der Klage“, das den Zeitpunkt der Aufforderung regelt, und ist deshalb
     nicht modelliert.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     @key p22/abs1 (Frist) -/
 def erklaerungsfristEnde (k : Fristkalender) (aufforderungZugestellt : Tag) : Tag :=
-  Regel.zpo126.verschiebe k false (aufforderungZugestellt + 28)
+  letzterTag (fun a => Regel.zpo126.verschiebe k false (a + 28)) aufforderungZugestellt
 
 /-- Der Karfreitag-Parameter von `verschiebe` ist für `Regel.zpo126` ohne Einfluss, weil § 126 Abs 2 ZPO den Karfreitag ausdrücklich nennt
     (`Regel.frei`, Fall `zpo126`, liest ihn nicht). Das Fristende hängt deshalb nicht von der Wertung zur Karfreitag-Notifikation ab. -/

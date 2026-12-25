@@ -4,6 +4,7 @@ import AustrianLawLean.EO.Vollstreckbarerklaerung403
 import AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
 import AustrianLawLean.ZPO.Revisionsrekurs526
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Versagung der Vollstreckung ohne Vollstreckbarerklärung (§ 418 EO)
@@ -82,6 +83,7 @@ open AustrianLawLean.ZPO.Revisionsrekurs526 (lage528Muster revisionsrekursZ2_528
 open AustrianLawLean.EO.Exekutionstitel1 (Akt1)
 open AustrianLawLean.EO.Vollstreckbarerklaerung403 (Urheber403 bedarf403)
 open AustrianLawLean.EO.Einstellung39 (kosten39)
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 /-! ## Anwendungsbereich (Abs 1) -/
 
@@ -131,9 +133,11 @@ def beginn418 (zustellung : KalenderTag) : Tatsachen418 → Option (KalenderTag 
       | _ => some (fruehest, spaetest)
 
 /-- **§ 418 Abs 2 mit § 126 Abs 2 ZPO:** Der letzte Tag der acht Wochen (56 Tage) ab dem Beginn.
-    * @key 10001700/p418/abs2 -/
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert). Angenommen ist dabei, dass die Frist für den Einstellungsantrag eine verfahrensrechtliche ist; wäre sie nach § 2 1. COVID-19-JuBG nur gehemmt, ergäbe sich ein anderes Ende.
+    * @key 10001700/p418/abs2
+    * @key 20011087/p1/abs1 -/
 def fristEnde418 (k : Fristkalender) (beginn : KalenderTag) : Tag :=
-  tagesfristEnde k beginn.val.toTag 56
+  letzterTag (fun a => tagesfristEnde k a 56) beginn.val.toTag
 
 /-- **§ 418 Abs 2:** Ist die Einstellung wegen Verspätung ausgeschlossen (‚nur innerhalb‘)? Nach dem Ende `ausgeschlossen`, bis dahin nicht geregelt; weichen die beiden möglichen Beginne ab, `offen`; vor der Zustellung `offen`. Unmögliche Kenntnis: `none`.
     * @key 10001700/p418/abs2
@@ -287,5 +291,11 @@ theorem revisionsrekurs418_bestaetigt (w : Wertung) :
 theorem revisionsrekurs418_uebrige :
     revisionsrekurs418 .sonstige .ja = .ausgeschlossen ∧ revisionsrekurs418 .sonstige .nein = .nichtGeregelt ∧
     revisionsrekurs418 .zurueckweisung .ja = .offen ∧ revisionsrekurs418 .zurueckweisung .nein = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020, acht Wochen nach § 418 Abs 2:** Beginn 24. 1.: 20. 3. (abgelaufen); Beginn 27. 1. und 30. 4.: 26. 6. -/
+theorem fristEnde418_fruehjahr2020 :
+    fristEnde418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 24) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    fristEnde418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 27) = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 26) ∧
+    fristEnde418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 26) := by decide +kernel
 
 end AustrianLawLean.EO.Versagung418

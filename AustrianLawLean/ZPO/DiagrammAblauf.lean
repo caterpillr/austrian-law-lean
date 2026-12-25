@@ -84,9 +84,10 @@ def beantwortungsfristTage : Nat := 28
 theorem beantwortungsfrist_diagramm (k : Fristkalender) (z : Tag) :
     Klage226.beantwortungsfristEnde k z = Prozessfaehigkeitsmangel.gerichtlicheFristEnde k z beantwortungsfristTage := rfl
 
-/-- **Satz (Frist des Einspruchs):** Das Fristende von `einspruchFristEnde` ist das einer Tagesfrist von `einspruchsfristVorgeschrieben` Tagen. -/
+/-- **Satz (Frist des Einspruchs):** Das Fristende von `einspruchFristEnde` ist das einer Tagesfrist von `einspruchsfristVorgeschrieben` Tagen (mit dem Neubeginn am 1. Mai 2020 nach § 1 1. COVID-19-JuBG). -/
 theorem einspruchsfrist_diagramm (k : Fristkalender) (z : Tag) :
-    Mahnverfahren245.einspruchFristEnde k z = Bevollmaechtigte34.tagesfristEnde k z Mahnverfahren245.einspruchsfristVorgeschrieben := rfl
+    Mahnverfahren245.einspruchFristEnde k z =
+      AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.letzterTag (fun a => Bevollmaechtigte34.tagesfristEnde k a Mahnverfahren245.einspruchsfristVorgeschrieben) z := rfl
 
 /-- **Satz (Vorbereitungsfrist):** Die Frist ist gewahrt, wenn die Tagsatzung mindestens `vorbereitungsfristTage` Tage nach der Zustellung der Ladung liegt. -/
 theorem vorbereitungsfrist_diagramm (z t : Tag) :

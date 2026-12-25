@@ -620,10 +620,11 @@ theorem beantwortungsfrist468_hemmung222 :
   decide
 
 /-- Brücke zu `Fristberechnung125`: Das Ende der Beantwortungsfrist ist das Ende, das `notfristEndeImVerfahren` für das Berufungsverfahren liefert;
-    ohne Hemmung ist es die Tagesfrist (`Bevollmaechtigte34.tagesfristEnde`), mit der Lage `Notfristlage.ohneHemmung` immer. -/
+    ohne Hemmung ist es die Tagesfrist (`Bevollmaechtigte34.tagesfristEnde`, mit dem Neubeginn nach § 1 1. COVID-19-JuBG), mit der Lage `Notfristlage.ohneHemmung` immer. -/
 theorem beantwortungsfristEnde_wie_notfrist (k : Fristkalender) (l : Notfristlage) (z : Tag) :
     Fristberechnung125.notfristEndeImVerfahren k .berufung l.art l.gegenVersaeumnisOderAnerkenntnisurteil z 28 = .am (beantwortungsfristEnde k l z) ∧
-    beantwortungsfristEnde k .ohneHemmung z = Bevollmaechtigte34.tagesfristEnde k z 28 :=
+    beantwortungsfristEnde k .ohneHemmung z =
+      Grundlagen.GerichtsfristFruehjahr2020.letzterTag (fun a => Bevollmaechtigte34.tagesfristEnde k a 28) z :=
   ⟨Fristberechnung125.notfristEndeTag_wie_im_verfahren k .berufung l z 28,
    Fristberechnung125.notfristEndeTag_ohne_hemmung k .berufung .ohneHemmung z 28 (by decide)⟩
 

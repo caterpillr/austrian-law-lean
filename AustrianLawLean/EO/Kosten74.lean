@@ -787,9 +787,8 @@ theorem rueckersatz75_sichten (g : Grund75) (b : Wertung) :
 theorem einhebung76_gegen_54ZPO (k : Fristkalender) (beginn : Tag) (w : Wertung) :
     einhebung76 w true = .ausgeschlossen ∧ ZPO.Kostenentscheidung48.ergaenzungRechtzeitig k beginn beginn = true := by
   refine ⟨rfl, ?_⟩
-  have h := Grundlagen.Fristende.verschiebe_nie_frueher .zpo126 k false (beginn + 28)
-  simp [ZPO.Kostenentscheidung48.ergaenzungRechtzeitig, ZPO.Kostenentscheidung48.ergaenzungsfristEnde,
-    ZPO.Bevollmaechtigte34.tagesfristEnde]
+  have h := ZPO.Kostenentscheidung48.ergaenzungsfrist_nie_kuerzer k beginn
+  unfold ZPO.Kostenentscheidung48.ergaenzungRechtzeitig
   exact decide_eq_true (Nat.le_trans (Nat.le_add_right beginn 28) h)
 
 theorem einhebung76_beispiele :

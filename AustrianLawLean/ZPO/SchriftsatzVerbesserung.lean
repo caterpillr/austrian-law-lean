@@ -2,6 +2,7 @@ import AustrianLawLean.ZPO.SchriftsatzInhalt
 import AustrianLawLean.ZPO.VerfahrenshilfeFristlauf
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Verbesserung von Schriftsätzen, Urkunden und Beilagen (§§ 79, 81 bis 85 ZPO)
@@ -139,6 +140,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 79, 81 bis 85 ZPO, OGH RS0036534, RS0036577 | `uebersendung_frist_samstag`, `kombiniere_kommutativ`, `abweisung_offen`, `missbrauch_wortlaut_und_rechtsprechung`, `verspaetet_bleibt_verspaetet`
 
 namespace AustrianLawLean.ZPO.SchriftsatzVerbesserung
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -352,11 +355,13 @@ def handUebergabeFrei (beideRechtsanwaelte empfangsbescheinigung : Bool) : Ausga
 /-- Das Ende der Frist zur Rückgabe: mangels Vereinbarung drei Tage nach dem Empfang (`Bevollmaechtigte34.tagesfristEnde`); die vereinbarte Frist
     (als Tag) übernimmt das Modell unverschoben: § 126 Abs 2 gilt für gesetzliche und richterliche Fristen, nicht für vereinbarte
     (`rueckgabe_vereinbarte_frist_unverschoben`).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     @key p83/abs2/satz1 (Frist) -/
 def rueckgabefristEnde (k : Fristkalender) (vereinbart : Option Tag) (empfang : Tag) : Tag :=
   match vereinbart with
   | some t => t
-  | none => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k empfang 3
+  | none => letzterTag (fun a => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k a 3) empfang
 
 /-- Ist der Rechtsanwalt zur unverzüglichen Rückgabe zu verhalten? Wenn er die Urkunde nicht binnen der Frist zurückgegeben hat (am Tag `heute` ist das
     Ende überschritten), auf Antrag und nach vorgängiger mündlicher oder schriftlicher Einvernehmung. Fehlt eine Voraussetzung, sagt Satz 1 nichts.

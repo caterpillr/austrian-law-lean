@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Wiederaufnahmsklage532
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Wiederaufnahmsverfahren: Richterausschluss, Vorprüfung, Strafverfahren und Verhandlung (§§ 537 bis 542 ZPO)
@@ -162,6 +163,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Wiederaufnahmsverfahren537
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
@@ -225,9 +228,10 @@ def zurueckweisungWegenUnschluessigkeit538 (aenderungBeiWahrunterstellungMoeglic
   folgeWenn (Wertung.nicht aenderungBeiWahrunterstellungMoeglich)
 
 /-- Gegen den Beschluss nach § 538 Abs 1 auf Zurückweisung im Vorprüfungsverfahren beträgt die Rechtsmittelfrist 14 Tage, mangels eines Ausnahmefalls nach § 521a (OGH RS0122036): das Ende der Frist ab Zustellung (`Bevollmaechtigte34.tagesfristEnde`).
-    * Keine Stelle des Gesetzes; Rechtsprechung zu § 538 Abs 1. -/
+    * Keine Stelle des Gesetzes; Rechtsprechung zu § 538 Abs 1. War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1 -/
 def rekursfristEnde538 (k : Fristkalender) (zustellung : Tag) : Tag :=
-  tagesfristEnde k zustellung 14
+  letzterTag (fun a => tagesfristEnde k a 14) zustellung
 
 /-- Wurde die Wiederaufnahmsklage vor dem Eintritt der Streitanhängigkeit zurückgewiesen, ist das Rechtsmittelverfahren einseitig; der Beschluss ist, weil der Ausnahmefall des § 528 Abs 2 Z 2 zweiter Halbsatz vorliegt, nicht jedenfalls unanfechtbar (OGH RS0125126): `besteht` (einseitiges Verfahren), wenn die Zurückweisung vor der Streitanhängigkeit erfolgte; sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 538. -/

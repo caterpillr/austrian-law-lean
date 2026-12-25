@@ -2,6 +2,7 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Rekursverfahren521
 import AustrianLawLean.ZPO.Fristberechnung125
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Wechselmandatsverfahren: Zahlungsauftrag, Einwendungen und Urteil (§§ 555 bis 559 ZPO)
@@ -145,6 +146,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Wechselmandat555
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
@@ -213,10 +216,18 @@ def zahlungsauftragZuErlassen556 (antragInDerKlage : Bool) (voraussetzungenNach5
 def verhandlungVorZahlungsauftrag556 (vorDerErlassung : Bool) : Ausgang :=
   if vorDerErlassung then .ausgeschlossen else .nichtGeregelt
 
-/-- **§ 556 Abs 3 Satz 1 (und § 555 Abs 1):** Das Ende der Frist von vierzehn Tagen nach Zustellung des Zahlungsauftrags, binnen der die beklagte Partei zu zahlen oder Einwendungen zu erheben hat (`Bevollmaechtigte34.tagesfristEnde`).
+/-- **§ 556 Abs 3 Satz 1 (und § 555 Abs 1):** Das Ende der Frist von vierzehn Tagen nach Zustellung des Zahlungsauftrags, binnen der die beklagte Partei zu zahlen oder Einwendungen zu erheben hat (`Bevollmaechtigte34.tagesfristEnde`). Diese Funktion rechnet die Frist zur Zahlung: Leistungsfristen
+    unterbricht § 1 Abs 1 1. COVID-19-JuBG nicht. Die Frist für Einwendungen rechnet `einwendungsfristEnde556`.
     * @key p556/abs3/satz1 -/
 def zahlungsfristEnde556 (k : Fristkalender) (zustellung : Tag) : Tag :=
   tagesfristEnde k zustellung 14
+
+/-- **§ 556 Abs 3 Satz 1, Einwendungen:** Der letzte Tag, an dem gegen den Zahlungsauftrag Einwendungen erhoben werden können: vierzehn Tage nach der Zustellung. Anders als die Frist zur
+    Zahlung (Leistungsfrist, `zahlungsfristEnde556`) ist sie eine verfahrensrechtliche Frist: War sie im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
+    * @key p556/abs3/satz1 -/
+def einwendungsfristEnde556 (k : Fristkalender) (zustellung : Tag) : Tag :=
+  letzterTag (fun a => tagesfristEnde k a 14) zustellung
 
 /-- **§ 556 Abs 3 Satz 2:** Diese Frist kann nicht verlängert werden; § 464 Abs 3 ist jedoch sinngemäß anzuwenden: Die Einwendungen sind rechtzeitig, wenn sie vom Zustellungstag an bis einschließlich zum Fristende (nach einem Antrag auf Verfahrenshilfe mit Rechtsanwaltsbeigebung: ab dem später beginnenden Fristlauf) eingebracht werden (`besteht`); später `ausgeschlossen`; vor der Zustellung ‚nicht geregelt‘; hängt der Fristbeginn an einem unentschiedenen Antrag, `offen`. Eine gewährte Verlängerung bleibt wirkungslos (`_verlaengerungGewaehrt`, Satz `verlaengerung556_unerheblich`).
     * @key p556/abs3/satz2 -/
@@ -419,5 +430,12 @@ theorem urteil558_559_beispiele :
     wiedereinsetzungUndWiederaufnahme559 true false .ja = .nichtGeregelt ∧
     wiederaufnahmsklageGegenZahlungsauftrag559 true .ja = .ausgeschlossen ∧ wiederaufnahmsklageGegenZahlungsauftrag559 true .nein = .nichtGeregelt ∧
     wiederaufnahmsklageGegenZahlungsauftrag559 true .offen = .offen ∧ wiederaufnahmsklageGegenZahlungsauftrag559 false .ja = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020, Einwendungen gegen den Wechselzahlungsauftrag:** Zustellung 6. 3.: 20. 3. (vor dem Inkrafttreten abgelaufen); 7. 3. (Ende wäre 23. 3.) und 30. 4.: 15. 5.; 1. 5.: gewöhnlich 15. 5. -/
+theorem einwendungsfrist556_fruehjahr2020 :
+    einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 6) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 7) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 1) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) := by decide +kernel
 
 end AustrianLawLean.ZPO.Wechselmandat555

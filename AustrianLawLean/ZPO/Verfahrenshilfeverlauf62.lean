@@ -4,6 +4,7 @@ import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Verfahrenshilfe
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Ergänzung der Sicherheit, Verfahrenshilfe-Verlauf und Entziehung (§§ 62, 64a, 64b, 65, 67, 68 ZPO)
@@ -123,6 +124,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 62, 64a, 64b, 65, 67, 68 ZPO, OGH RS0034825 (Ergänzung der Sicherheit, Verfahrenshilfe-Verlauf, Entziehung, Fristunterbrechung) | `frist68_beispiele`, `abs68_1_beispiele`, `ueberpruefung_wochenende`
 
 namespace AustrianLawLean.ZPO.Verfahrenshilfeverlauf62
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr tageImMonat)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -379,6 +382,8 @@ bei Gericht einen Enthebungsantrag gegen die Rechtsmittelfrist gestellt und lieg
 RS0034825 verschieden aus (`offenUnterbrechungDurchEnthebungsantrag`, siehe Spannungen); Umbestellung bei der Kammer und Entziehungsantrag
 unterbrechen nach RS0116897 und RS0036170 nicht, und für die Klagebeantwortung gilt RS0034825 nicht. Das Ende rechnet nach § 125 Abs 1, § 126 Abs 2; die Hemmung der Notfristen im
 Rechtsmittelverfahren nach § 222 ZPO ist nicht eingerechnet (siehe Wortlautfragen).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
 @key p68/abs4/satz2
 @key p68/abs4/satz3 -/
 def fristEnde68 (k : Fristkalender) (art : Frist68) (beginn : Tag) (tage : Nat) (zustellungBeschluss rechtskraft : Option Tag) (antrag : Option Antrag68) :
@@ -386,7 +391,7 @@ def fristEnde68 (k : Fristkalender) (art : Frist68) (beginn : Tag) (tage : Nat) 
   match art with
   | .andere => .nichtErfasst
   | _ =>
-    let urspruenglich := tagesfristEnde k beginn tage
+    let urspruenglich := letzterTag (fun a => tagesfristEnde k a tage) beginn
     match zustellungBeschluss with
     | none =>
       match art, antrag with
@@ -397,7 +402,7 @@ def fristEnde68 (k : Fristkalender) (art : Frist68) (beginn : Tag) (tage : Nat) 
       if urspruenglich < z then .am urspruenglich
       else match rechtskraft with
         | none => .unterbrochen
-        | some r => .am (tagesfristEnde k r tage)
+        | some r => .am (letzterTag (fun a => tagesfristEnde k a tage) r)
 
 /-! ## Sätze -/
 
@@ -531,9 +536,9 @@ theorem frist68_verschoben :
 /-- § 68 Abs 4 Satz 3: Läuft die Frist bei der Zustellung noch, beginnt sie mit der Rechtskraft von neuem, unabhängig vom ursprünglichen
 Beginn. -/
 theorem frist68_neubeginn_ab_rechtskraft (k : Fristkalender) (a : Frist68) (ha : a ≠ .andere) (b : Tag) (n : Nat) (z r : Tag)
-    (h : tagesfristEnde k b n ≥ z) (e : Option Antrag68) :
-    fristEnde68 k a b n (some z) (some r) e = .am (tagesfristEnde k r n) := by
-  have h' : ¬ tagesfristEnde k b n < z := Nat.not_lt.mpr h
+    (h : letzterTag (fun t => tagesfristEnde k t n) b ≥ z) (e : Option Antrag68) :
+    fristEnde68 k a b n (some z) (some r) e = .am (letzterTag (fun t => tagesfristEnde k t n) r) := by
+  have h' : ¬ letzterTag (fun t => tagesfristEnde k t n) b < z := Nat.not_lt.mpr h
   cases a
   · simp [fristEnde68, h']
   · simp [fristEnde68, h']

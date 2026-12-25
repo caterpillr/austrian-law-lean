@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Berufungsbeantwortung468
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Mitteilung nach § 473a, Folgen von Mängeln und Nichtigkeit der Berufung (§§ 473a bis 478 ZPO)
@@ -176,6 +177,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Berufungsmitteilung473a
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -236,9 +239,11 @@ def mitteilungsfristZulaessig (gesetzteTage : Nat) (denUmstaendenAngemessen : We
   if 28 < gesetzteTage then .ausgeschlossen else befugnis denUmstaendenAngemessen
 
 /-- Das Ende der vom Berufungsgericht bestimmten Frist: `gesetzteTage` Tage ab der Zustellung der Mitteilung (der Zustellungstag zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag; `Bevollmaechtigte34.tagesfristEnde`).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p473a/abs2 -/
 def mitteilungsfristEnde (k : Fristkalender) (zustellungDerMitteilung : Tag) (gesetzteTage : Nat) : Tag :=
-  tagesfristEnde k zustellungDerMitteilung gesetzteTage
+  letzterTag (fun a => tagesfristEnde k a gesetzteTage) zustellungDerMitteilung
 
 /-- **§ 473a Abs 3 Satz 1:** Der Schriftsatz kann nicht durch ein gerichtliches Protokoll ersetzt werden: `ausgeschlossen`, wenn die Rüge zu Protokoll erklärt wird; sonst regelt Satz 1 nichts (‚nicht geregelt‘).
     * @key p473a/abs3/satz1 -/

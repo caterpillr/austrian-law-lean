@@ -105,7 +105,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 88 (41 Treffer; nur die ers
 
 * **Bewilligung und Lasten (`bewilligung88_beispiele`, `last88_und_97`, `bewilligung88_wie_97`):** Ohne Last und ohne die Voraussetzung des § 97 Abs 4 rechnen die zwangsweise Pfandrechtsbegründung und die Zwangsverwaltung für alle Eingaben gleich; bei einem Veräußerungs- und Belastungsverbot ist nach der Rechtsprechung die Pfandrechtsbegründung ausgeschlossen (LG Eisenstadt, zweite Instanz), die Zwangsverwaltung nicht (OGH).
 * **Abgleich mit `GBG.Eintragung` (`eintragung89_unbedingt`):** Die Pfandrechtsbegründung ist genau bei den Objekten im öffentlichen Buch eine Einverleibung und wirkt dann als unbedingter Erwerb (§ 8 Z 1 GBG); beim Superädifikat wird das Pfandrecht durch pfandweise Beschreibung erworben (für alle Gegenstände).
-* **Abgleich mit `Rekurs65` (`rekursfrist89_wie_65`, `rekursfrist89_beispiele`, `rechtzeitig89_gegen_65`):** Die Rekursfrist nach § 89 Abs 2 endet für alle Zustelltage wie die allgemeine Rekursfrist der EO (`Rekurs65.rekursfristEnde65`, 14 Tage): Zustellung am 24. 11. 2026, rechnerisches Ende am Feiertag 8. 12.; ein Rekurs am 9. 12. ist nach beiden rechtzeitig. Eine Abweichung bleibt beim Antrag auf Beigebung eines Rechtsanwalts: Rekurs am 20. 12. nach Antrag und Beigebung ist nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`. Ohne die Maßgabe gälten die 30 Tage des § 123 Abs 1 GBG.
+* **Abgleich mit `Rekurs65` (`rekursfrist89_wie_65`, `rekursfrist89_beispiele`, `rechtzeitig89_gegen_65`):** Die Rekursfrist nach § 89 Abs 2 endet für alle Zustelltage nach dem 30. April 2020 wie die allgemeine Rekursfrist der EO (`Rekurs65.rekursfristEnde65`, 14 Tage): Zustellung am 24. 11. 2026, rechnerisches Ende am Feiertag 8. 12.; ein Rekurs am 9. 12. ist nach beiden rechtzeitig. Eine Abweichung bleibt beim Antrag auf Beigebung eines Rechtsanwalts: Rekurs am 20. 12. nach Antrag und Beigebung ist nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`. Ohne die Maßgabe gälten die 30 Tage des § 123 Abs 1 GBG.
 * **Abgleich mit `EO.Zwangsverwaltung97` (`wirkung89_gegen_98`, `wirkung89_beispiele`):** Bei Liegenschaft und Superädifikat rechnet die Wirkung der Einverleibung gegen spätere Erwerber für alle Ränge wie die Wirkung der Anmerkung der Zwangsverwaltung (§ 98 Abs 2). Beim Anteil und beim Baurecht rechnet die Zwangsverwaltung über § 131 (`Zwangsverwaltung97.liegenschaft131`, ob das Gesetz anderes bestimmt, ist Eingabe); bestimmt es nichts anderes, wirkt sie beim Anteil wie das Pfandrecht, das § 89 Abs 3 Satz 2 für den Anteil ausdrücklich anordnet. Beim Baurecht sagt § 89 Abs 3 Satz 2 nichts (das Baurecht erfasst erst § 96, `Weiterer94.wirkung96_baurecht`). Die frühere Abweichung (Zwangsverwaltung fest `offen`) ist mit `Zwangsverwaltung97` nachgezogen.
 * **Superädifikat (`pfaendung92_beispiele`, `bekanntmachung93_umfang`):** Ohne ziffernmäßig bestimmte Geldsumme oder ohne Besitz des Verpflichteten ist die Pfändung ausgeschlossen; die öffentliche Bekanntmachung erfolgt durch die Ediktsdatei (§ 71 Abs 1), in Zeitungen nur bei Versteigerungsedikten.
 
@@ -392,12 +392,13 @@ theorem eintragung89_unbedingt (g : Gegenstand97) :
     (begruendung89 g = .pfandweiseBeschreibung ↔ g = .superaedifikat) := by
   cases g <;> simp [eintragungsart89, begruendung89, buecherlich97, GBG.Eintragung.wirkung]
 
-/-- **Abgleich mit `Rekurs65` (§ 89 Abs 2 und § 65, für alle Kalender und Zustelltage):** Die Rekursfrist gegen die zwangsweise Pfandrechtsbegründung endet wie die allgemeine Rekursfrist der EO (14 Tage, § 126 Abs 2 ZPO; OGH 3 Ob 60/84). -/
-theorem rekursfrist89_wie_65 (k : Fristkalender) (z : KalenderTag) :
+/-- **Abgleich mit `Rekurs65` (§ 89 Abs 2 und § 65, für alle Kalender und Zustelltage nach dem 30. April 2020):** Die Rekursfrist gegen die zwangsweise Pfandrechtsbegründung endet wie die allgemeine Rekursfrist der EO (14 Tage, § 126 Abs 2 ZPO; OGH 3 Ob 60/84). -/
+theorem rekursfrist89_wie_65 (k : Fristkalender) (z : KalenderTag)
+    (h30 : Grundlagen.GerichtsfristFruehjahr2020.unterbrochenBis < z.val.toTag) :
     rekursfristEnde89 .einverleibung89 k z = .am (Rekurs65.rekursfristEnde65 .wortlaut k .anderer z) := by
   have h := ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k z.val.toTag 14
   simpa [rekursfristEnde89, rekursfristTage89, Fristart78.ende78, Rekurs65.rekursfristEnde65, Rekurs65.rekursfristTage65,
-    ZPO.Rekursverfahren521.rekursfristTage] using h
+    ZPO.Rekursverfahren521.rekursfristTage, Grundlagen.GerichtsfristFruehjahr2020.letzterTag_nach_dem_30_april _ _ h30] using h
 
 /-- **§ 89 Abs 2, Fristende am Feiertag:** Zustellung am 24. 11. 2026: die 14 Tage enden rechnerisch am Feiertag 8. 12. und rücken auf den 9. 12. (OGH 3 Ob 60/84). Rekurs am 8. und 9. 12. rechtzeitig, am 10. 12. nicht; vor der Zustellung ‚nicht geregelt‘; am Tag der Zustellung rechtzeitig. Ohne die Maßgabe (30 Tage, § 123 Abs 1 GBG) endete die Frist am Donnerstag, 24. 12. (kein freier Tag); bei Zustellung am 8. 11. am Feiertag 8. 12., verschoben auf den 9. 12.; bei Zustellung am 4. 3. am Karfreitag, 3. 4., offen bis 7. 4. (Art 5 EuFrÜb). -/
 theorem rekursfrist89_beispiele :

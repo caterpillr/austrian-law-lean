@@ -1,6 +1,7 @@
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Berufung: Statthaftigkeit, Umfang, Erhebung, Hemmung, Berufungsschrift (§§ 461 bis 467 ZPO)
@@ -182,6 +183,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Berufung461
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -251,8 +254,11 @@ inductive Anmeldung461 where
 
 /-- Das Ende der Frist von vierzehn Tagen ab der Zustellung der Protokollsabschrift über die Tagsatzung, in der das Urteil verkündet worden ist (Handlungsfrist des § 126 Abs 2 ZPO; der Zustellungstag zählt nicht mit,
     das Ende rückt von einem freien Tag auf den nächsten Werktag).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p461/abs2/satz1 -/
-def anmeldefristEnde (k : Fristkalender) (zustellungDerProtokollsabschrift : Tag) : Tag := tagesfristEnde k zustellungDerProtokollsabschrift 14
+def anmeldefristEnde (k : Fristkalender) (zustellungDerProtokollsabschrift : Tag) : Tag :=
+  letzterTag (fun a => tagesfristEnde k a 14) zustellungDerProtokollsabschrift
 
 /-- **§ 461 Abs 2 Satz 1 und 2:** Gegen ein in Anwesenheit beider Parteien mündlich verkündetes Urteil kann Berufung von einer Partei nur erhoben werden, die diese sofort nach der Verkündung mündlich oder binnen
     vierzehn Tagen ab der Zustellung der Protokollsabschrift in einem bei dem Prozessgericht erster Instanz überreichten Schriftsatz angemeldet hat (Satz 1). Wird in dieser Frist ein Antrag im Sinn des § 464 Abs 3
@@ -678,5 +684,12 @@ theorem berufungsgruende467_beispiele :
     rechtsruegeGesetzmaessigAusgefuehrt true = .besteht ∧ rechtsruegeGesetzmaessigAusgefuehrt false = .ausgeschlossen ∧
     unerledigterAnspruchsteilGeruegt true true = .besteht ∧ unerledigterAnspruchsteilGeruegt true false = .ausgeschlossen ∧
     unerledigterAnspruchsteilGeruegt false true = .nichtGeregelt ∧ unerledigterAnspruchsteilGeruegt false false = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020, Anmeldung der Berufung:** Zustellung 6. 3.: 20. 3. (vor dem Inkrafttreten abgelaufen); 7. 3. (Ende wäre 23. 3.) und 30. 4.: 15. 5.; 1. 5.: gewöhnlich 15. 5. -/
+theorem anmeldefrist461_fruehjahr2020 :
+    anmeldefristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 6) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    anmeldefristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 7) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    anmeldefristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    anmeldefristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 1) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) := by decide +kernel
 
 end AustrianLawLean.ZPO.Berufung461

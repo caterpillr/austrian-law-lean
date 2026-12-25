@@ -2,6 +2,7 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Rekursverfahren521
 import AustrianLawLean.Grundlagen.DatumZurueck
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Gerichtliche Aufkündigung und Übergabsauftrag: Termine, Fristen, Zustellung (§§ 560 bis 564 und 567 ZPO)
@@ -161,6 +162,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 560 bis 564 und 567 ZPO, OGH RS0044897, RS0044863, RS0044775, RS0013437, RS0021030, RS0044870, RS0000083, RS0044846, RS0131166, RS0044794, RS0110246, RS0044885 | `kuendigungsfristen560_beispiele`, `kuendigungstermine560_beispiele`, `termin560_folgen`, `rueckwaertsfrist560_beispiele`, `abs2_560_beispiele`, `aufkuendigung561_562_beispiele`, `zurueckweisung562_beispiele`, `fristbeginn563_beispiele`, `zustellung563_unerheblich`, `zustellung563_folgen`, `spaeterer_termin563_beispiele`, `spaetere_termine563_sind_termine`, `uebergabeauftrag567_beispiele`
 
 namespace AustrianLawLean.ZPO.Aufkuendigung560
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
@@ -326,9 +329,11 @@ def zurueckweisungDerAufkuendigung562 (entsprichtVorschriften gerichtZustaendig 
     (Wertung.und (Wertung.oder (Wertung.nicht entsprichtVorschriften) (Wertung.nicht gerichtZustaendig)) (Wertung.nicht mangelBehebbarNach84))
 
 /-- **§ 562 Abs 1 Satz 3:** Zur Anbringung der Einwendungen ist eine Frist von vier Wochen zu bestimmen: Das Ende dieser Frist von vier Wochen (28 Tage) ab Zustellung des Auftrags (`Bevollmaechtigte34.tagesfristEnde`); die Zustellung selbst regelt § 564. Dieselbe Frist gilt für den Auftrag nach § 567 (`einwendungsfristEnde567`).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p562/abs1/satz3 -/
 def einwendungsfristEnde562 (k : Fristkalender) (zustellung : Tag) : Tag :=
-  tagesfristEnde k zustellung 28
+  letzterTag (fun a => tagesfristEnde k a 28) zustellung
 
 /-- **§ 564 Satz 1 und 2:** Der über die Aufkündigung vom Gericht an den Gegner nach § 562 erlassene Auftrag ist dem Gegner unter Mitteilung eines Exemplares des Schriftsatzes oder einer Protokollsabschrift nach den für die Zustellung von Klagen maßgebenden Vorschriften unverzüglich zuzustellen: `besteht` (Zustellung geboten), wenn der Auftrag erlassen ist; sonst ‚nicht geregelt‘.
     * @key p564/t1/satz1

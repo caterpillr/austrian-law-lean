@@ -28,7 +28,7 @@ Die Endknoten sind die Ausgänge von `Ausgang`: grün `besteht`, rot `ausgeschlo
 * **Jeder Weg ist ein Weg im Diagramm (`weg_folgt_kanten`)** und **jeder Endknoten ist erreichbar (`endknoten_erreichbar`).**
 * **Jeder Knoten ist ein Link (`wiedereinsetzung_verlinkt`)** auf die Deklaration, die ihn rechnet, mit einem zweiten Link auf den Text im RIS.
 * **Die Frist des Diagramms ist die der Funktion (`antragsfrist_diagramm`):** Die Beschriftung der Kante nennt `wiedereinsetzungsfristTage`, und für jeden Kalender und jeden Tag des Wegfalls ist
-  `wiedereinsetzungsfristEnde` das Ende einer Tagesfrist dieser Länge (`Bevollmaechtigte34.tagesfristEnde`).
+  `wiedereinsetzungsfristEnde` das Ende einer Tagesfrist dieser Länge (`Bevollmaechtigte34.tagesfristEnde`, mit dem Neubeginn 2020).
 
 ## Nicht modelliert
 
@@ -56,9 +56,10 @@ private def kn (id beschriftung : String) (art : Knotenart) (decl : Lean.Name) (
 def wiedereinsetzungsfristTage : Nat := 14
 
 /-- **Satz (die Frist des Diagramms ist die der Funktion):** Das Ende der Frist ist für jeden Kalender und jeden Tag des Wegfalls das Ende einer Tagesfrist von
-    `wiedereinsetzungsfristTage` Tagen; die Beschriftung der Kante nennt genau diese Zahl. -/
+    `wiedereinsetzungsfristTage` Tagen (mit dem Neubeginn am 1. Mai 2020 nach § 1 1. COVID-19-JuBG); die Beschriftung der Kante nennt genau diese Zahl. -/
 theorem antragsfrist_diagramm (k : Fristkalender) (wegfall : Tag) :
-    wiedereinsetzungsfristEnde k wegfall = Bevollmaechtigte34.tagesfristEnde k wegfall wiedereinsetzungsfristTage := rfl
+    wiedereinsetzungsfristEnde k wegfall =
+      AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.letzterTag (fun a => Bevollmaechtigte34.tagesfristEnde k a wiedereinsetzungsfristTage) wegfall := rfl
 
 /-- Die Kennung des Endknotens zu einem Ausgang. -/
 def Ausgang.knotenId : Ausgang → String
