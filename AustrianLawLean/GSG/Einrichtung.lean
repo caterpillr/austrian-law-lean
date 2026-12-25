@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.GSG.Spende
 
 /-!
 # Gewebe: Meldung der Entnahmeeinrichtung und Bewilligung der Gewebebank (§§ 3, 19, 22 GSG)
@@ -7,7 +8,8 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewebesicherheitsgesetz (GSG), Gesetzesnummer `20005698`:
-§ 2 (`NOR40203829`), § 3 (`NOR40107318`), § 19 (`NOR40096686`), § 22 (`NOR40188211`), StF BGBl. I Nr. 49/2008.
+§ 1 (`NOR40107316`), § 2 (`NOR40203829`), § 3 (`NOR40107318`), § 19 (`NOR40096686`), § 22 (`NOR40188211`), § 37
+(`NOR40153064`), StF BGBl. I Nr. 49/2008.
 
 Frühere Fassungen, gelesen am 25. Dezember 2026: § 3 bis 15. Juli 2009 (`NOR40096670`): ohne Abs 1a. § 22 bis 28. April 2017
 (`NOR40096689`): nur Abs 1 und 2.
@@ -30,6 +32,7 @@ Normen ‚GSG §19‘ (`Vwgh`), ‚GSG §5‘ und ‚GSG §18‘ (`Justiz`) ohne
 * VwGH Ro 2016/11/0002, 3. November 2017, ECLI:AT:VWGH:2017:RO2016110002.J03: Die Aufnahme des Betriebs an einem zweiten Ort ist keine
   bloße Änderung der bewilligten Gewebebank (§ 22 Abs 2), sondern verlangt für diesen örtlich abgegrenzten Betrieb eine eigene
   Bewilligung nach Abs 1. Satz `zweiter_standort`.
+* VwGH Ra 2015/11/0113 (§ 1 Abs 3 Z 1): siehe `GSG/Spende.lean`.
 * VwGH Ro 2016/11/0002, ECLI:AT:VWGH:2017:RO2016110002.J02: Abs 1 (Betrieb) und Abs 2 (Änderung) sind zu unterscheiden.
 * OGH 6 Ob 230/23a, RS0135238 (Eigentum an Stammzellen, § 285 ABGB): betrifft die hier modellierten Bestimmungen nicht.
 * BVwG W127 2349376-1 und W174 2100448-1 (Verfahren zu §§ 22, 27): nur als Treffer gesehen, nicht ausgewertet.
@@ -37,12 +40,14 @@ Normen ‚GSG §19‘ (`Vwgh`), ‚GSG §5‘ und ‚GSG §18‘ (`Justiz`) ohne
 ## Geltungsbeginn
 
 § 3 Abs 1a gilt seit 16. Juli 2009, § 22 Abs 3 und 4 seit 29. April 2017, das GSG selbst seit 20. März 2008. Funktionen mit Stichtag
-geben davor `none` oder die frühere Regel.
+geben davor `none` oder die frühere Regel. § 37 Abs 1 und 4: Wer am 20. März 2008 schon Zellen gewann, hatte sechs Monate für die
+Meldung; ob er bis dahin ungemeldet gewinnen durfte, sagt der Text nicht (`offen`). § 37 Abs 2 (bestehende Gewebebanken dürfen
+bis zur Entscheidung weiterbetrieben werden) ist nicht modelliert.
 
 ## Befunde
 
-* Eine nicht gemeldete Einrichtung darf nur bei unvorhergesehenem Bedarf zur eigenen späteren Verwendung gewinnen, und erst seit
-  dem 16. Juli 2009 (`ausnahme_grenze`).
+* Für eine nicht gemeldete Einrichtung ohne Altbestand trägt nur der unvorhergesehene Bedarf zur eigenen späteren Verwendung, und
+  erst seit dem 16. Juli 2009. Transplantate innerhalb desselben Eingriffs erfasst das GSG nicht (§ 1 Abs 3 Z 1) (`ausnahme_grenze`).
 * Ein zweiter Standort braucht eine eigene Bewilligung, auch wenn die Änderung am ersten ohne Belang wäre (`zweiter_standort`).
 * Eine einmalige Einfuhr von einem nicht erfassten Lieferanten ist nur dann keine wesentliche Änderung, wenn die Bank dieselbe Art
   von Zellen von einem anderen Drittstaatslieferanten einführen darf (`einmalige_einfuhr`).
@@ -57,7 +62,7 @@ geben davor `none` oder die frühere Regel.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 19, 22 GSG: gemeldete Entnahmeeinrichtung, Untersagung, Bewilligung der Gewebebank und wesentliche Einfuhränderung (VwGH Ro 2016/11/0002) | `zweiter_standort`, `einmalige_einfuhr`
+-- Modultabelle: §§ 3, 19, 22 GSG: gemeldete Entnahmeeinrichtung, Untersagung, Bewilligung der Gewebebank und wesentliche Einfuhränderung (VwGH Ro 2016/11/0002) | `ausnahme_grenze`, `einmalige_einfuhr`
 
 namespace AustrianLawLean.GSG.Einrichtung
 
@@ -73,16 +78,21 @@ def abs1aAb : Datum := { jahr := 2009, monat := 7, tag := 16 }
 /-- § 22 Abs 3 und 4 gelten seit 29. April 2017. -/
 def einfuhrRegelAb : Datum := { jahr := 2017, monat := 4, tag := 29 }
 
-/-- § 3 Abs 1 und 1a: ob eine Einrichtung Zellen oder Gewebe gewinnen darf. `untersagt` ist eine Untersagung nach § 19 Abs 3,
-`unvorhergesehenAutolog` die Wertung, ob sich im Eingriff unvorhergesehen der Bedarf zur späteren eigenen Verwendung ergibt. `none`
-vor dem 20. März 2008. -/
-def gewinnungErlaubt (stichtag : Datum) (gemeldet untersagt : Bool) (unvorhergesehenAutolog : Wertung) : Option Wertung :=
-  if Datum.lt stichtag inkrafttreten then none
+/-- § 37 Abs 1: Ende der sechs Monate nach dem Inkrafttreten. -/
+def altbetriebFristEnde : Datum := { jahr := 2008, monat := 9, tag := 20 }
+
+/-- § 3 Abs 1 und 1a: ob die Meldevoraussetzung für die Gewinnung erfüllt ist. `verwendung` entscheidet, ob das GSG gilt (§ 1 Abs 3 Z 1),
+`altbetrieb` heißt, dass schon am 20. März 2008 gewonnen wurde (§ 37 Abs 1), `untersagt` ist eine Untersagung nach § 19 Abs 3,
+`unvorhergesehenAutolog` die Wertung zum unvorhergesehenen Bedarf. `none` vor dem 20. März 2008 und außerhalb des Geltungsbereichs. -/
+def meldungGedeckt (stichtag : Datum) (verwendung : GSG.Spende.Verwendung) (gemeldet altbetrieb untersagt : Bool)
+    (unvorhergesehenAutolog : Wertung) : Option Wertung :=
+  if Datum.lt stichtag inkrafttreten || !GSG.Spende.erfasst verwendung then none
   else some (
     if untersagt then .nein
     else if gemeldet then .ja
-    else if Datum.lt stichtag abs1aAb then .nein
-    else unvorhergesehenAutolog)
+    else
+      let ausnahme : Wertung := if Datum.lt stichtag abs1aAb then .nein else unvorhergesehenAutolog
+      if altbetrieb && Datum.le stichtag altbetriebFristEnde then ausnahme.oder .offen else ausnahme)
 
 /-- Die Untersagungsgründe des § 19 Abs 3 Z 1 bis 5. -/
 inductive Grund where
@@ -160,12 +170,19 @@ def wesentlicheEinfuhraenderung (stichtag : Datum) : Einfuhraenderung → Option
 
 /-! ## Sätze -/
 
-/-- Ohne Meldung nur seit dem 16. Juli 2009 und nur im unvorhergesehenen Fall; mit Meldung ohne Untersagung immer. -/
+/-- Ohne Meldung trägt nur die Ausnahme (seit 16. Juli 2009); Altbetriebe sind bis 20. September 2008 offen; im selben Eingriff gilt das
+GSG nicht. -/
 theorem ausnahme_grenze :
-    gewinnungErlaubt ⟨2009, 7, 15⟩ false false .ja = some .nein ∧ gewinnungErlaubt ⟨2009, 7, 16⟩ false false .ja = some .ja ∧
-    gewinnungErlaubt ⟨2026, 1, 1⟩ false false .nein = some .nein ∧ gewinnungErlaubt ⟨2026, 1, 1⟩ false false .offen = some .offen ∧
-    gewinnungErlaubt ⟨2026, 1, 1⟩ true false .nein = some .ja ∧ gewinnungErlaubt ⟨2026, 1, 1⟩ true true .ja = some .nein ∧
-    gewinnungErlaubt ⟨2008, 3, 19⟩ true false .ja = none := by decide
+    meldungGedeckt ⟨2009, 7, 15⟩ .autologAusserhalb false false false .ja = some .nein ∧
+    meldungGedeckt ⟨2009, 7, 16⟩ .autologAusserhalb false false false .ja = some .ja ∧
+    meldungGedeckt ⟨2026, 1, 1⟩ .autologAusserhalb false false false .nein = some .nein ∧
+    meldungGedeckt ⟨2026, 1, 1⟩ .autologAusserhalb false false false .offen = some .offen ∧
+    meldungGedeckt ⟨2026, 1, 1⟩ .allogen true false false .nein = some .ja ∧
+    meldungGedeckt ⟨2026, 1, 1⟩ .allogen true false true .ja = some .nein ∧
+    meldungGedeckt ⟨2008, 9, 20⟩ .allogen false true false .nein = some .offen ∧
+    meldungGedeckt ⟨2008, 9, 21⟩ .allogen false true false .nein = some .nein ∧
+    meldungGedeckt ⟨2026, 1, 1⟩ .autologInEingriff false false false .nein = none ∧
+    meldungGedeckt ⟨2008, 3, 19⟩ .allogen true false false .ja = none := by decide
 
 /-- Ein feststehender Grund genügt für die Untersagung, auch wenn die anderen offen sind; sind alle bejaht, wird nicht untersagt. -/
 theorem untersagung_faelle :
@@ -174,7 +191,8 @@ theorem untersagung_faelle :
     festgestellteGruende { ausstattung := .nein, standDerTechnik := .nein } = [.ausstattung, .nichtStandDerTechnik] ∧
     festgestellteGruende {} = [] := by decide
 
-/-- Ohne Bewilligung für den Standort ist der Betrieb bewilligungspflichtig nach Abs 1, nicht nur eine Änderung. -/
+/-- Ausgewiesen (entfaltet die Definition): Ohne Bewilligung für den Standort ist der Betrieb bewilligungspflichtig nach Abs 1, nicht
+nur eine Änderung (VwGH Ro 2016/11/0002). -/
 theorem zweiter_standort (aenderung : Bool) (w : Wertung) : erfordernis false aenderung w = .betriebsbewilligung := by
   simp [erfordernis]
 

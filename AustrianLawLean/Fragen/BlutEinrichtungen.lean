@@ -19,13 +19,14 @@ open BSG.Einrichtung in
 **Antwort:** Ja, für Vollblut, wenn ein qualifizierter Arzt dafür Vorgaben gemacht hat und sofort ein entsprechend ausgebildeter Arzt
 befragt werden kann. Seit 1. August 2019 darf der Bus dann ohne Arzt vor Ort betrieben werden (§ 7 Abs 6 und 7 BSG 1999). -/
 theorem frage_bus_ohne_arzt :
-    betriebZulaessig ⟨2026, 12, 25⟩ ⟨false, true, true, true, true, true⟩ = some true := by decide
+    anwesenheitGewahrt ⟨2026, 12, 25⟩ ⟨false, true, true, true, true, true⟩ = some true ∧
+    pflegeGewinnungGedeckt ⟨2026, 12, 25⟩ ⟨false, true, true, true, true, true⟩ = some true := by decide
 
 open BSG.Einrichtung in
 /-- **Frage:** Kann eine Blutspendestelle im Krankenhaus eine Plasmaspende ohne anwesenden Arzt durchführen?
 **Antwort:** Nein. Die Ausnahme gilt nur für mobile Einrichtungen und nur für Vollblut (§ 7 Abs 6 BSG 1999). -/
 theorem frage_plasma_ohne_arzt :
-    betriebZulaessig ⟨2026, 12, 25⟩ ⟨false, false, false, true, true, true⟩ = some false := by decide
+    anwesenheitGewahrt ⟨2026, 12, 25⟩ ⟨false, false, false, true, true, true⟩ = some false := by decide
 
 open BSG.Dokumentation in
 /-- **Frage:** Kann die Spendeeinrichtung meine Unterlagen nach zwölf Jahren vernichten?
@@ -52,9 +53,10 @@ theorem frage_entbunden :
 open GSG.Einrichtung in
 /-- **Frage:** Kann ein Spital bei einer Operation Knochen entnehmen, um ihn dem Patienten später wieder einzusetzen, obwohl es nicht als
 Entnahmeeinrichtung gemeldet ist?
-**Antwort:** Ja, wenn sich der Bedarf dafür beim Eingriff unvorhergesehen ergibt (§ 3 Abs 1a GSG). -/
+**Antwort:** Ja, wenn sich der Bedarf dafür beim Eingriff unvorhergesehen ergibt (§ 3 Abs 1a GSG). Wird er noch im selben Eingriff
+wieder eingesetzt, gilt das Gesetz dafür gar nicht (§ 1 Abs 3 Z 1 GSG). -/
 theorem frage_knochen_unerwartet :
-    gewinnungErlaubt ⟨2026, 12, 25⟩ false false .ja = some .ja := by decide
+    meldungGedeckt ⟨2026, 12, 25⟩ .autologAusserhalb false false false .ja = some .ja := by decide
 
 open GSG.Einrichtung in
 /-- **Frage:** Kann eine bewilligte Gewebebank einfach einen zweiten Standort eröffnen?

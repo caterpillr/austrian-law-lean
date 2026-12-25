@@ -27,7 +27,10 @@ Zitat (RIS, geltende Fassung):
   sofern eine unmittelbare Rückfrage bei einem entsprechend ausgebildeten Arzt möglich ist.“
 * **§ 7 Abs 7 BSG 1999:** „Die Gewinnung von Blut und von Blutbestandteilen hat unter Beachtung der in den Berufsgesetzen für
   Angehörige von Gesundheitsberufen vorgesehenen Regelungen durch einen zur selbständigen Berufsausübung in Österreich berechtigten
-  Arzt zu erfolgen.“
+  Arzt zu erfolgen.“ „Abweichend davon kann die Gewinnung von Vollblutspenden in mobilen Blutspendeeinrichtungen auch ohne
+  Anwesenheit eines Arztes nach Vorgaben eines hiefür qualifizierten und zur selbstständigen Berufsausübung in Österreich
+  berechtigten Arztes durch einen hiefür qualifizierten Angehörigen des gehobenen Dienstes für Gesundheits- und Krankenpflege
+  erfolgen.“
 * **§ 14 Abs 6 BSG 1999:** „spätestens aber ein Jahr nach Einlangen des Antrages den Bescheid zu erlassen“.
 * **§ 28a BSG 1999:** „Personen, die im Zeitpunkt des In-Kraft-Tretens dieses Bundesgesetzes in der Fassung des Bundesgesetzes
   BGBl. I Nr. 168/2004 die Qualifikation eines Leiters einer Blutspendeeinrichtung aufweisen, sind berechtigt, diese Funktion weiterhin
@@ -51,7 +54,7 @@ Einrichtungen gilt seit 1. August 2019 (§ 29 Abs 8); die Fassung davor seit 31.
   und möglicher Rückfrage (`ohne_arzt_gdw`). Die Gewinnung durch die Pflegeperson (Abs 7) verlangt die Rückfrage nach dem Wortlaut nicht.
 * Vor dem 1. August 2019 gab es die Ausnahme nicht (`ohne_arzt_vor_2019`).
 * Die Frist für den Bescheid über die Betriebsbewilligung ist offen, wenn ihr rechnerisches Ende auf einen freien Tag fällt
-  (`bescheid_samstag`).
+  (`bescheid_feiertag`).
 
 ## Nicht modelliert
 
@@ -65,7 +68,7 @@ Einrichtungen gilt seit 1. August 2019 (§ 29 Abs 8); die Fassung davor seit 31.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 14 BSG 1999: Bewilligung, ärztliche Leitung und ärztliche Anwesenheit, Bescheidfrist | `ohne_arzt_gdw`, `bescheid_samstag`
+-- Modultabelle: §§ 6, 7, 14 BSG 1999: Bewilligung, ärztliche Leitung und ärztliche Anwesenheit, Bescheidfrist | `ohne_arzt_gdw`, `bescheid_feiertag`
 
 namespace AustrianLawLean.BSG.Einrichtung
 
@@ -82,10 +85,10 @@ def paragraph7Ab : Datum := { jahr := 2004, monat := 12, tag := 31 }
 /-- § 29 Abs 8: § 7 Abs 6 und 7 in der Fassung BGBl. I Nr. 92/2019 gelten seit 1. August 2019. -/
 def mobilAusnahmeAb : Datum := { jahr := 2019, monat := 8, tag := 1 }
 
-/-- § 6 Abs 1 und § 14 Abs 3: Gewinnung nur mit Betriebsbewilligung; eine Änderung, die sich auf den Gesundheitsschutz des Spenders oder
+/-- § 6 Abs 1 und § 14 Abs 3: ob die Bewilligungsvoraussetzung erfüllt ist. Gewinnung nur mit Betriebsbewilligung; eine Änderung, die sich auf den Gesundheitsschutz des Spenders oder
 die Beschaffenheit des Blutes auswirken kann, braucht ebenfalls eine Bewilligung. `bewilligt` ist die Betriebsbewilligung,
 `aenderungKannWirken` die Wertung zur Änderung (`nein`, wenn es keine gibt), `aenderungBewilligt` die Bewilligung der Änderung. -/
-def gewinnungErlaubt (bewilligt : Bool) (aenderungKannWirken : Wertung) (aenderungBewilligt : Bool) : Wertung :=
+def bewilligungGedeckt (bewilligt : Bool) (aenderungKannWirken : Wertung) (aenderungBewilligt : Bool) : Wertung :=
   if !bewilligt then .nein
   else if aenderungBewilligt then .ja
   else match aenderungKannWirken with
@@ -105,9 +108,10 @@ structure Arzt where
   leiterQualifiziert2004 : Bool
   deriving DecidableEq, Repr
 
-/-- Ob eine Person die Funktion des Leiters ausüben darf. -/
+/-- Ob eine Person die Funktion des Leiters ausüben darf. § 28a lässt Altqualifizierte die Funktion „weiterhin“ ausüben; ob er auch
+eine fehlende Berufsberechtigung ersetzt, sagt er nicht (`offen`). -/
 def alsLeiterGeeignet (a : Arzt) : Wertung :=
-  if a.leiterQualifiziert2004 then .ja
+  if a.leiterQualifiziert2004 then (if a.selbstaendigBerechtigt then .ja else .offen)
   else if !a.selbstaendigBerechtigt || decide (a.taetigkeitMonate < 24) then .nein
   else a.kenntnisse
 
@@ -138,14 +142,14 @@ structure Anwesenheit where
 def mobileAusnahme (a : Anwesenheit) : Bool :=
   a.mobil && a.vollblut && a.pflegeQualifiziert && a.aerztlicheVorgaben && a.rueckfrageMoeglich
 
-/-- § 7 Abs 6: ob der Betrieb zulässig ist; `none` vor der gelesenen Fassung. Vor dem 1. August 2019 nur mit Arzt. -/
-def betriebZulaessig (stichtag : Datum) (a : Anwesenheit) : Option Bool :=
+/-- § 7 Abs 6: ob die Anwesenheitsvoraussetzung für den Betrieb erfüllt ist (andere Voraussetzungen wie die Bewilligung prüft sie nicht); `none` vor der gelesenen Fassung. Vor dem 1. August 2019 nur mit Arzt. -/
+def anwesenheitGewahrt (stichtag : Datum) (a : Anwesenheit) : Option Bool :=
   if Datum.lt stichtag paragraph7Ab then none
   else some (a.arztAnwesend || (Datum.le mobilAusnahmeAb stichtag && mobileAusnahme a))
 
-/-- § 7 Abs 7: ob die Blutgewinnung durch eine Pflegeperson (statt durch einen Arzt) zulässig ist. Der Wortlaut nennt die Rückfrage hier
-nicht. `none` vor der gelesenen Fassung. -/
-def gewinnungDurchPflege (stichtag : Datum) (a : Anwesenheit) : Option Bool :=
+/-- § 7 Abs 7 Satz 2: ob dessen Voraussetzungen für die Gewinnung durch eine Pflegeperson (statt durch einen Arzt) vorliegen. Der
+Wortlaut nennt die Rückfrage hier nicht; ob der Betrieb ohne Arzt zulässig ist, richtet sich nach Abs 6 (`anwesenheitGewahrt`). `none` vor der gelesenen Fassung. -/
+def pflegeGewinnungGedeckt (stichtag : Datum) (a : Anwesenheit) : Option Bool :=
   if Datum.lt stichtag paragraph7Ab then none
   else some (Datum.le mobilAusnahmeAb stichtag && a.mobil && a.vollblut && a.pflegeQualifiziert && a.aerztlicheVorgaben)
 
@@ -228,32 +232,32 @@ def qsAktuell (stichtag letzte : Datum) (bedarf : Wertung) : Option Wertung :=
 /-- Ohne Arzt ist der Betrieb ab August 2019 genau dann zulässig, wenn die Ausnahme für mobile Einrichtungen greift. -/
 theorem ohne_arzt_gdw (s : Datum) (a : Anwesenheit) (hs : Datum.lt s paragraph7Ab = false)
     (h2 : Datum.le mobilAusnahmeAb s = true) (h : a.arztAnwesend = false) :
-    betriebZulaessig s a = some (mobileAusnahme a) := by
-  simp [betriebZulaessig, hs, h2, h]
+    anwesenheitGewahrt s a = some (mobileAusnahme a) := by
+  simp [anwesenheitGewahrt, hs, h2, h]
 
 /-- Vor dem 1. August 2019 war der Betrieb ohne Arzt nie zulässig. -/
 theorem ohne_arzt_vor_2019 (s : Datum) (a : Anwesenheit) (hs : Datum.lt s paragraph7Ab = false)
-    (h2 : Datum.le mobilAusnahmeAb s = false) (h : a.arztAnwesend = false) : betriebZulaessig s a = some false := by
-  simp [betriebZulaessig, hs, h2, h]
+    (h2 : Datum.le mobilAusnahmeAb s = false) (h : a.arztAnwesend = false) : anwesenheitGewahrt s a = some false := by
+  simp [anwesenheitGewahrt, hs, h2, h]
 
 /-- Die mobile Vollblutspende mit Pflegeperson, ärztlichen Vorgaben und Rückfrage: am 1. August 2019 zulässig, am Tag davor nicht. -/
 theorem mobil_grenze :
-    betriebZulaessig ⟨2019, 8, 1⟩ ⟨false, true, true, true, true, true⟩ = some true ∧
-    betriebZulaessig ⟨2019, 7, 31⟩ ⟨false, true, true, true, true, true⟩ = some false ∧
-    betriebZulaessig ⟨2004, 12, 30⟩ ⟨true, false, true, false, false, false⟩ = none := by decide
+    anwesenheitGewahrt ⟨2019, 8, 1⟩ ⟨false, true, true, true, true, true⟩ = some true ∧
+    anwesenheitGewahrt ⟨2019, 7, 31⟩ ⟨false, true, true, true, true, true⟩ = some false ∧
+    anwesenheitGewahrt ⟨2004, 12, 30⟩ ⟨true, false, true, false, false, false⟩ = none := by decide
 
 /-- Fehlt eine der fünf Voraussetzungen, ist der Betrieb ohne Arzt unzulässig (mobil, Vollblut, Pflege, Vorgaben, Rückfrage). -/
 theorem mobil_alle_noetig :
-    betriebZulaessig ⟨2026, 12, 25⟩ ⟨false, false, true, true, true, true⟩ = some false ∧
-    betriebZulaessig ⟨2026, 12, 25⟩ ⟨false, true, false, true, true, true⟩ = some false ∧
-    betriebZulaessig ⟨2026, 12, 25⟩ ⟨false, true, true, false, true, true⟩ = some false ∧
-    betriebZulaessig ⟨2026, 12, 25⟩ ⟨false, true, true, true, false, true⟩ = some false ∧
-    betriebZulaessig ⟨2026, 12, 25⟩ ⟨false, true, true, true, true, false⟩ = some false := by decide
+    anwesenheitGewahrt ⟨2026, 12, 25⟩ ⟨false, false, true, true, true, true⟩ = some false ∧
+    anwesenheitGewahrt ⟨2026, 12, 25⟩ ⟨false, true, false, true, true, true⟩ = some false ∧
+    anwesenheitGewahrt ⟨2026, 12, 25⟩ ⟨false, true, true, false, true, true⟩ = some false ∧
+    anwesenheitGewahrt ⟨2026, 12, 25⟩ ⟨false, true, true, true, false, true⟩ = some false ∧
+    anwesenheitGewahrt ⟨2026, 12, 25⟩ ⟨false, true, true, true, true, false⟩ = some false := by decide
 
 /-- Die Gewinnung durch die Pflege verlangt keine Rückfrage (§ 7 Abs 7), der Betrieb schon (Abs 6). -/
 theorem rueckfrage_nur_beim_betrieb :
-    gewinnungDurchPflege ⟨2026, 12, 25⟩ ⟨false, true, true, true, true, false⟩ = some true ∧
-    betriebZulaessig ⟨2026, 12, 25⟩ ⟨false, true, true, true, true, false⟩ = some false := by decide
+    pflegeGewinnungGedeckt ⟨2026, 12, 25⟩ ⟨false, true, true, true, true, false⟩ = some true ∧
+    anwesenheitGewahrt ⟨2026, 12, 25⟩ ⟨false, true, true, true, true, false⟩ = some false := by decide
 
 /-- Die Zwei-Jahres-Grenze: 23 Monate genügen nicht, 24 genügen (§ 7 Abs 3 Z 3). -/
 theorem leiter_monatsgrenze :
@@ -262,18 +266,18 @@ theorem leiter_monatsgrenze :
 
 /-- Die Altqualifikation von 2004 trägt den Leiter, für den Stellvertreter bleibt sie offen (§ 28a). -/
 theorem alt_leiter :
-    alsLeiterGeeignet ⟨true, .ja, 0, true⟩ = .ja ∧ alsStellvertreterGeeignet ⟨true, .ja, 0, true⟩ = .offen ∧
+    alsLeiterGeeignet ⟨true, .ja, 0, true⟩ = .ja ∧ alsLeiterGeeignet ⟨false, .nein, 0, true⟩ = .offen ∧ alsStellvertreterGeeignet ⟨true, .ja, 0, true⟩ = .offen ∧
     alsStellvertreterGeeignet ⟨true, .ja, 24, false⟩ = .ja ∧ alsStellvertreterGeeignet ⟨true, .ja, 23, false⟩ = .nein := by decide
 
 /-- Ohne Bewilligung keine Gewinnung; eine wirkende Änderung ohne Bewilligung verbietet sie, eine offene Wirkung bleibt offen. -/
 theorem bewilligung_faelle :
-    gewinnungErlaubt false .nein true = .nein ∧ gewinnungErlaubt true .nein false = .ja ∧
-    gewinnungErlaubt true .ja false = .nein ∧ gewinnungErlaubt true .ja true = .ja ∧
-    gewinnungErlaubt true .offen false = .offen := by decide
+    bewilligungGedeckt false .nein true = .nein ∧ bewilligungGedeckt true .nein false = .ja ∧
+    bewilligungGedeckt true .ja false = .nein ∧ bewilligungGedeckt true .ja true = .ja ∧
+    bewilligungGedeckt true .offen false = .offen := by decide
 
 /-- § 14 Abs 6: Das Jahr ab 24. Dezember 2025 endet am 24. Dezember 2026, danach ist es offen bis zum nächsten Werktag (§ 33 Abs 2 AVG:
 der 25. und 26. sind Feiertage, der 27. ein Sonntag). -/
-theorem bescheid_samstag :
+theorem bescheid_feiertag :
     bescheidRechtzeitig ⟨2025, 12, 24⟩ false ⟨2026, 12, 24⟩ = some .ja ∧
     bescheidRechtzeitig ⟨2025, 12, 24⟩ false ⟨2026, 12, 28⟩ = some .offen ∧
     bescheidRechtzeitig ⟨2025, 12, 24⟩ false ⟨2026, 12, 29⟩ = some .nein := by decide +kernel

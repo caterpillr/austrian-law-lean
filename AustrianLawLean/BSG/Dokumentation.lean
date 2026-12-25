@@ -38,7 +38,7 @@ lässt die Zeit zwischen zehn und fünfzehn bzw. dreißig Jahren für solche Dok
 
 * Die Fristen sind Mindestfristen: Vor ihrem Ende ist die Aufbewahrung sicher Pflicht, danach verlangt § 11 Abs 5 nichts
   (`aufbewahrung_grenze`); andere Gesetze können länger verlangen.
-* Bei Dokumentationen von vor 2005 ist zwischen dem zehnten und dem neuen Fristende offen, ob sie noch aufbewahrt werden müssen
+* Bei Dokumentationen von vor dem 31. Dezember 2004 ist zwischen dem zehnten und dem neuen Fristende offen, ob sie noch aufbewahrt werden müssen
   (`alt_offen`).
 * Ein Zwischenfall ohne den Verdacht eines Einflusses ist nach § 11 Abs 6 nicht zu melden (`meldung_faelle`).
 
@@ -75,16 +75,17 @@ inductive Inhalt where
   | personal
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 3: alle Pflichtinhalte. Z 8 (Zwischenfälle) und Z 10 (Information über Werte) setzen voraus, dass es etwas zu vermerken
-gibt; `zwischenfall` und `informationAnlass` sind dafür die Eingaben. -/
-def verlangt (zwischenfall informationAnlass : Bool) : List Inhalt :=
-  [.personendaten, .einwilligung, .bestaetigungAufklaerung, .anamnese, .gewinnungsdaten, .eignungsuntersuchung, .spenderausschluss]
+/-- § 11 Abs 3: alle Pflichtinhalte. Z 7 (Spenderausschluss), Z 8 (Zwischenfälle) und Z 10 (Information über Werte) setzen voraus,
+dass es etwas zu vermerken gibt (bei Z 7 Lesart); `ausschluss`, `zwischenfall` und `informationAnlass` sind dafür die Eingaben. -/
+def verlangt (ausschluss zwischenfall informationAnlass : Bool) : List Inhalt :=
+  [.personendaten, .einwilligung, .bestaetigungAufklaerung, .anamnese, .gewinnungsdaten, .eignungsuntersuchung]
+  ++ (if ausschluss then [.spenderausschluss] else [])
   ++ (if zwischenfall then [.zwischenfaelle] else []) ++ [.laboruntersuchungen]
   ++ (if informationAnlass then [.informationWerte] else []) ++ [.medizinprodukte, .personal]
 
 /-- Die verlangten Inhalte, die in der Dokumentation fehlen. -/
-def fehlend (zwischenfall informationAnlass : Bool) (vorhanden : List Inhalt) : List Inhalt :=
-  (verlangt zwischenfall informationAnlass).filter fun i => !vorhanden.contains i
+def fehlend (ausschluss zwischenfall informationAnlass : Bool) (vorhanden : List Inhalt) : List Inhalt :=
+  (verlangt ausschluss zwischenfall informationAnlass).filter fun i => !vorhanden.contains i
 
 /-- Beginn der geltenden Fassung des § 11 (31. Dezember 2004). -/
 def neueFristAb : Datum := { jahr := 2004, monat := 12, tag := 31 }
@@ -116,12 +117,13 @@ def verschwiegen (stichtag : Datum) (inEinrichtung entbunden : Bool) (hoeherwert
 
 /-! ## Sätze -/
 
-/-- Ein vollständiger Eintrag ohne Zwischenfall und ohne Anlass hat nichts Fehlendes; mit Zwischenfall fehlt dessen Vermerk. -/
+/-- Ein Eintrag ohne Anlass hat nichts Fehlendes; Ausschluss, Zwischenfall und auffällige Werte verlangen je ihren Vermerk. -/
 theorem vollstaendig_und_luecke :
-    fehlend false false (verlangt false false) = [] ∧
-    fehlend true false (verlangt false false) = [.zwischenfaelle] ∧
-    fehlend false true (verlangt false false) = [.informationWerte] ∧
-    fehlend false false (verlangt false false |>.erase .einwilligung) = [.einwilligung] := by decide
+    fehlend false false false (verlangt false false false) = [] ∧
+    fehlend true false false (verlangt false false false) = [.spenderausschluss] ∧
+    fehlend false true false (verlangt false false false) = [.zwischenfaelle] ∧
+    fehlend false false true (verlangt false false false) = [.informationWerte] ∧
+    fehlend false false false (verlangt false false false |>.erase .einwilligung) = [.einwilligung] := by decide
 
 /-- 15 und 30 Jahre, am Jahrestag noch Pflicht, am Tag danach nicht. -/
 theorem aufbewahrung_grenze :
