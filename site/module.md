@@ -697,6 +697,8 @@
 | [`BEinstG/Diskriminierung.lean`](AustrianLawLean/BEinstG/Diskriminierung.lean) | §§ 3, 7b, 7e, 7f, 7i, 7k, 7p BEinstG, OGH RS0126582, RS0130640 | `weg_wie_glbg`, `geschuetzte_kuendigung_kein_7f`, `klage_nie_ohne_schlichtung`, `schlichtung_verkuerzt_nie`, `restfrist_kuendigung_kuerzer_als_glbg` |
 | [`BEinstG/Kuendigung.lean`](AustrianLawLean/BEinstG/Kuendigung.lean) | § 8 BEinstG (Zustimmung des Behindertenausschusses, Wartezeit von vier Jahren), OGH RS0052626, RS0129631 | `ohne_zustimmung_nie_wirksam`, `schutz_monoton_in_dauer`, `nach_vier_jahren_geschuetzt`, `gesetzliche_frist_nie_unter_vier_wochen` |
 | [`BEinstG/TaxeAllaussagen.lean`](AustrianLawLean/BEinstG/TaxeAllaussagen.lean) | §§ 1, 4, 5, 9 BEinstG: Pflichtzahl und Stufen genau an 25, 100, 400; Taxe ohne beschäftigte behinderte Personen sinkt mit der Betriebsgröße nie; eine entlohnte begünstigte Einstellung erhöht die Taxe nie, auch über die Stufengrenze (Gegenbeispiel ohne Entlohnung) | `pflichtzahl_grenzen`, `taxe_ohne_behinderte_monoton`, `einstellung_ueber_stufengrenze`, `einstellung_nicht_entlohnt_erhoeht` |
+| [`Bestattung/Diagramm.lean`](AustrianLawLean/Bestattung/Diagramm.lean) | Entscheidungsbaum ‚Darf die Urne nach Hause?‘ für die neun Länder | `urnebaum_wie_fachfunktionen`, `urnebaum_jedes_land_einmal` |
+| [`Bestattung/Uebersicht.lean`](AustrianLawLean/Bestattung/Uebersicht.lean) | Bestattung aller neun Länder im Überblick (Übersichtsseite) | `frist_oberoesterreich`, `entscheidet_tabelle`, `ogh_ohne_sicheren_willen` |
 | [`BewHG/Anordnung.lean`](AustrianLawLean/BewHG/Anordnung.lean) | §§ 48, 50, 52 StGB, § 20 BewHG (Anordnung der Bewährungshilfe bei bedingter Entlassung, Mindest- und Höchstdauer, Jahresprüfung, erster Bericht, Probezeit), OGH RS0131914, RS0131740 | `stets_bei_z2a_z3_z4`, `absehen_nur_bei_z1_z2`, `wirksam_nie_ueber_probezeit`, `zu_kurz_unter_mindestdauer`, `probezeit_mindestens_ein_jahr` |
 | [`BewHG/Bewaehrungshelfer.lean`](AustrianLawLean/BewHG/Bewaehrungshelfer.lean) | §§ 2, 12, 17, 22 BewHG (Alter 24 oder 21, Aufnahme ehrenamtlicher Bewährungshelfer, Entschädigung 64 Euro, Betreuungsschlüssel, Wechsel), OGH RS0052912 | `alter_unter_21_nie`, `ab_24_nie_ausnahme`, `polizei_nie`, `moeglich_nur_bei_allen_voraussetzungen`, `entschaedigung_erhoeht_nie_weniger` |
 | [`BezugeG/Anfall.lean`](AustrianLawLean/BezugeG/Anfall.lean) | §§ 4, 5, 7, 7a BBezG (Teilmonat mit einem Dreißigstel je Tag, Tod, Sonderzahlung, Auszahlung am vorhergehenden Arbeitstag, Rundung auf 10 Cent) | `teilmonat_beispiele`, `teilmonat_nicht_ueber_vollbezug`, `jahressumme_zwei_monatsbezuege`, `auszahlung_beispiele`, `sonderzahlung_vor_quartalsende` |
@@ -730,6 +732,7 @@
 | [`BgldJagdG/Wildschaden.lean`](AustrianLawLean/BgldJagdG/Wildschaden.lean) | §§ 105, 109, 110, 112 Bgld. Jagdgesetz 2017 | `aliquot_summe_le`, `aliquot_le_eigen` |
 | [`BgldJSchG/`](AustrianLawLean/BgldJSchG/Querschnitt.lean), [`KJSG/`](AustrianLawLean/KJSG/Querschnitt.lean), [`NOeJG/`](AustrianLawLean/NOeJG/Querschnitt.lean), [`OoeJSchG/`](AustrianLawLean/OoeJSchG/Querschnitt.lean), [`SJG/`](AustrianLawLean/SJG/Querschnitt.lean), [`StJG/`](AustrianLawLean/StJG/Querschnitt.lean), [`TJG/`](AustrianLawLean/TJG/Querschnitt.lean), [`VbgKJG/`](AustrianLawLean/VbgKJG/Querschnitt.lean) | Jugendschutzgesetze der acht übrigen Bundesländer (Querschnitt: Ausgehzeiten, Alkohol, Tabak) | `promille_grenze_ab_16` (Ktn), `strenger_als_23_und_1` (OÖ), `kinder_unter_12_bis_21_uhr` (Sbg), `jugendorg_ab_16` (Vbg) |
 | [`BgldKFBG/Kulturfoerderungsbeitrag.lean`](AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean) | §§ 1 bis 3 Bgld. KFBG 2024, VwGH Ra 2025/15/0014 | `rundung_hoechstens_fuenf_cent`, `abgabe_privat`, `monatsrundung_vs_jahr` |
+| [`BgldLBG/Aussen.lean`](AustrianLawLean/BgldLBG/Aussen.lean) | § 23 Burgenländisches Leichen- und Bestattungswesengesetz (Urne außerhalb des Friedhofs) | `nicht_in_gewaesser` |
 | [`BgldLBG/Fristen.lean`](AustrianLawLean/BgldLBG/Fristen.lean) | § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau`, `achter_tag_offen` |
 | [`BgldLBG/Grab.lean`](AustrianLawLean/BgldLBG/Grab.lean) | §§ 20 Abs 2, 27, 31 Abs 2, 35, 37, 38 BgldLBG (Burgenland) | `ruhefrist_grenze`, `freigabe_grenze`, `bedenken_schliessen_aus` |
 | [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar` |
@@ -2458,6 +2461,7 @@
 | [`KtnBSFG/Befugnis.lean`](AustrianLawLean/KtnBSFG/Befugnis.lean) | §§ 5, 6, 10, 11, 17, 35, 40, 41 Kärntner Berg- und Schiführergesetz | `grob_ohne_wirkung`, `strafrahmen_hoechstens`, `aussetzung_sperrt`, `ktn_nachweis_grenze` |
 | [`KtnBSFG/Bergfuehrer.lean`](AustrianLawLean/KtnBSFG/Bergfuehrer.lean) | § 4 Abs 2, § 5 Abs 2, 3, § 8 Abs 3 Kärntner Berg- und Schiführergesetz | `verlaesslichkeit_beschraenkt_offen`, `gewinnsucht_mit_beschraenkt_nein`, `gewinnsucht_allgemein`, `sprache_allgemein`, `genehmigung_ja_nur_wenn` |
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_gdw`, `niemand_da_gemeinde` |
+| [`KtnBStG/Bestimmung.lean`](AustrianLawLean/KtnBStG/Bestimmung.lean) | §§ 13 Abs 5, 17 Kärntner Bestattungsgesetz (Bestimmungsrecht, Asche nur in Bestattungsanlagen) | `garten_ohne_anlage` |
 | [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
 | [`KtnBuG/Ausschank.lean`](AustrianLawLean/KtnBuG/Ausschank.lean) | §§ 2, 3, 5 K-BuG | `tage_grenzen`, `ohne_bescheid_beginn_braucht_vier_wochen` |
 | [`KtnBuG/Betrieb.lean`](AustrianLawLean/KtnBuG/Betrieb.lean) | §§ 1 bis 6 K-BuG | `aenderung_nach_zwei_wochen`, `zukauf_grenze` |
@@ -2760,6 +2764,7 @@
 | [`NOeAufzO/Betrieb.lean`](AustrianLawLean/NOeAufzO/Betrieb.lean) | §§ 7, 8, 11, 16 NÖ Aufzugsordnung 2016, §§ 16 bis 19 NÖ ATV 2017 (Sperre, Befreiung, Strafen) | `ausserordentlich`, `sperrgrund`, `strafrahmen` |
 | [`NOeAufzO/Pruefung.lean`](AustrianLawLean/NOeAufzO/Pruefung.lean) | § 12 NÖ Aufzugstechnikverordnung 2017, § 7 NÖ Aufzugsordnung 2016 (Abstände, Toleranz) | `intervall`, `rechtzeitig` |
 | [`NOeAufzO/Sicherheitspruefung.lean`](AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean) | § 9 NÖ Aufzugsordnung 2016, § 13 NÖ ATV 2017 (Fristen nach Baujahr) | `baujahrTermin`, `pruefungRechtzeitig` |
+| [`NOeBestG/Bestimmung.lean`](AustrianLawLean/NOeBestG/Bestimmung.lean) | §§ 12, 17 Abs 2 NÖ Bestattungsgesetz 2007 (Bestimmungsrecht, Urne außerhalb des Friedhofs) | `lebensgefaehrte_vor_kindern` |
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
 | [`NOeBestG/Grab.lean`](AustrianLawLean/NOeBestG/Grab.lean) | §§ 19, 27, 28, 29, 30, 33 NÖ Bestattungsgesetz 2007 (Grabrecht) | `erdgrab_ende`, `eintritt_frist`, `mahnung_jahreswechsel` |
 | [`NOeBestG/Strafen.lean`](AustrianLawLean/NOeBestG/Strafen.lean) | § 40 NÖ Bestattungsgesetz 2007, Strafrahmen | `anlage_fuenffach`, `versuch_nicht_strafbar_noe` |
@@ -3062,6 +3067,7 @@
 | [`SbgGWO/Wahlvorschlag.lean`](AustrianLawLean/SbgGWO/Wahlvorschlag.lean) | §§ 37, 88 SGWO (Einbringung 55 Tage vor der Wahl, Unterschriften) | `sbg_erforderlich_gdw`, `aufgerundet_oder_abgerundet`, `frist_ostermontag` |
 | [`SbgJagdG/Jagdkarte.lean`](AustrianLawLean/SbgJagdG/Jagdkarte.lean) | §§ 41, 42, 43, 44, 46, 48 Salzburger Jagdgesetz 1993 | `verurteilung_oder_und`, `feststehend_verurteilt_nein`, `unter_sechzehn_nein`, `gast_auslaender_offen` |
 | [`SbgJagdG/Wildschaden.lean`](AustrianLawLean/SbgJagdG/Wildschaden.lean) | §§ 91 bis 94, 98 bis 100 Salzburger Jagdgesetz 1993 | `beutegreifer_nie` |
+| [`SbgLBG/Bestimmung.lean`](AustrianLawLean/SbgLBG/Bestimmung.lean) | §§ 15, 21 Abs 3 Salzburger Leichen- und Bestattungsgesetz (Bestimmungsrecht, Urne außerhalb) | `uneinig_buergermeister` |
 | [`SbgLBG/Fristen.lean`](AustrianLawLean/SbgLBG/Fristen.lean) | §§ 6 Abs 1, 19 Abs 3 und 4, 20 Abs 2 Sbg. LBG 1986: Totenbeschau, Erdbestattung in der Regel, Kühlraum | `inRegel_iff`, `erdbestattungW_ausserhalb`, `kuehlraum_verlaengert` |
 | [`SbgLBG/Grab.lean`](AustrianLawLean/SbgLBG/Grab.lean) | §§ 23, 29, 31, 32, 33, 39, 40 Salzburger Leichen- und Bestattungsgesetz 1986 | `ruhefrist_verlaengern`, `nachfolge`, `vertreter_aeltester` |
 | [`SbgLBG/Strafen.lean`](AustrianLawLean/SbgLBG/Strafen.lean) | § 46 Salzburger Leichen- und Bestattungsgesetz 1986, Verwaltungsstrafen | `versuch_nicht_strafbar_sbg` |
@@ -3366,6 +3372,7 @@
 | [`StmkJagdG/Wildschaden.lean`](AustrianLawLean/StmkJagdG/Wildschaden.lean) | §§ 63, 64, 71, 72 Steiermärkisches Jagdgesetz 1986 | `ausschluss_nach_jagdgesetz` (ausgewiesen) |
 | [`StmkLBG/Angehoerige.lean`](AustrianLawLean/StmkLBG/Angehoerige.lean) | § 17 Abs 1 StLBG (Steiermark) | `ehegatte_vor_kindern`, `eltern_nur_ohne_vorrang`, `keiner_da_erdbestattung` |
 | [`StmkLBG/Fristen.lean`](AustrianLawLean/StmkLBG/Fristen.lean) | § 23 StLBG (Steiermark), §§ 902, 903 ABGB | `rechtzeitig_plusTage`, `sonntag_offen`, `erlaubt_fruehere_bestattung`, `ohne_schein_nie` |
+| [`StmkLBG/Urne.lean`](AustrianLawLean/StmkLBG/Urne.lean) | § 24 Abs 3 und 5 Steiermärkisches Leichenbestattungsgesetz (Urne außerhalb, Verstreuen) | `verstreuen_nur_genehmigt` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
 | [`StmkOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/StmkOeffnV/Offenhaltezeiten.lean) | §§ 1 bis 7 und 9 Steiermärkische Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `stmk_verordnung_nie_nein` |
@@ -3691,6 +3698,7 @@
 | [`TirFischG/Versagung.lean`](AustrianLawLean/TirFischG/Versagung.lean) | Tiroler Fischereigesetz 2020 §§ 18, 62 Abs 5 (Dauer der Versagung je Grund) | `laeuft_erstes_jahr`, `bemessung_verfeinert` |
 | [`TirGO/Gemeinderat.lean`](AustrianLawLean/TirGO/Gemeinderat.lean) | §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_ab_fuenf_werktagen`, `rechtzeitig_unter_fuenf_werktagen`, `beschlussfaehig_haelfte_reicht_nicht`, `tir_beschluss_gleichstand_abgelehnt` |
 | [`TirGO/Sitzung.lean`](AustrianLawLean/TirGO/Sitzung.lean) | §§ 29, 34 Abs 1, 35, 36 Abs 3, 46 Abs 4 TGO | `vorstand_hälfte_befangen` |
+| [`TirGSDG/Bestattung.lean`](AustrianLawLean/TirGSDG/Bestattung.lean) | §§ 32, 33 Abs 5, 41a Tiroler Gemeindesanitätsdienstgesetz (Beisetzung, Urne außerhalb des Friedhofs) | `beerdigung_in_der_regel`, `sechste_urne_braucht_ausnahme` |
 | [`TirGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/TirGVBG/Dienstverhaeltnis.lean) | §§ 6 Abs 4 bis 6, 94 Abs 1, 95 Abs 1 und 2 G-VBG 2012 (Tirol) | `tir_frist_grenzen`, `tir_probezeit_grenze`, `tir_befristung_grenze`, `tir_form_grenze` |
 | [`TirGVBG/Ende.lean`](AustrianLawLean/TirGVBG/Ende.lean) | §§ 81, 93 Abs 3, 94 Abs 2 lit g bis i, 95 Abs 2, 151 G-VBG 2012 (Tirol) | `tir_vielfaches_grenzen`, `tir_austritt_grenze`, `tir_abfertigung_ausschluss` |
 | [`TirGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/TirGVBG/Entgeltfortzahlung.lean) | §§ 70, 71 G-VBG 2012 (Tirol) | `tir_dauer_grenzen`, `tir_bezug_grenzen`, `tir_jahr_ende` |
@@ -4089,6 +4097,7 @@
 | [`VbgBauG/Querschnitt.lean`](AustrianLawLean/VbgBauG/Querschnitt.lean) | §§ 18, 19, 20 Vbg. BauG | `gartenhaus_randfaelle`, `ohne_abstaende_bewilligung`, `pool_anzeige` |
 | [`VbgBergfG/Befugnis.lean`](AustrianLawLean/VbgBergfG/Befugnis.lean) | §§ 17, 18, 19, 20, 44, 46, 47, 48 Vorarlberger Bergführergesetz | `vbg_erlischt_grenze`, `winterbergfuehrer_monate`, `vbg_strafe_hoechstens` |
 | [`VbgBergfG/Bergfuehrer.lean`](AustrianLawLean/VbgBergfG/Bergfuehrer.lean) | § 4 Abs 1, 3, 4 Vorarlberger Bergführergesetz | `vbg_ausschluss_schlaegt_offen`, `konzession_ja_nur_wenn`, `widerruf_grenze_beidseitig`, `achtzehn_grenze_beidseitig`, `vbg_geltungsbeginn_grenze` |
+| [`VbgBestG/Bestimmung.lean`](AustrianLawLean/VbgBestG/Bestimmung.lean) | §§ 3 Abs 2 und 6, 25 Abs 7 Vorarlberger Bestattungsgesetz (Bestimmungsrecht, Urne außerhalb) | `teil_auf_friedhof_noetig` |
 | [`VbgBestG/Fristen.lean`](AustrianLawLean/VbgBestG/Fristen.lean) | §§ 7 Abs 1, 22 Abs 1 Vbg. BestG: Totenbeschau, Bestattungspflicht 72 Stunden und zehn Tage, Genehmigung | `bestattung_grenze_mit_kuehlung`, `klaerung_offen_offen` |
 | [`VbgBestG/Grab.lean`](AustrianLawLean/VbgBestG/Grab.lean) | §§ 26, 35, 38, 39, 40, 45, 66 Vorarlberger Bestattungsgesetz | `genehmigung_gebunden`, `altrecht_erloschen`, `auflassung_faelle` |
 | [`VbgBestG/Strafen.lean`](AustrianLawLean/VbgBestG/Strafen.lean) | § 65 Vorarlberger Bestattungsgesetz, Verwaltungsstrafen | `ordnung_nur_groeblich` |
