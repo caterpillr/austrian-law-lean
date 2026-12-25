@@ -86,9 +86,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   eine Person); das Modell setzt voraus, dass das Gesetz anwendbar ist.
 * § 6 Abs 1 und 1a (Staatsbürgerschaft, Sitz), § 6 Abs 3 lit b (bisheriges Verhalten als Wertung), § 6 Abs 4 und 5 (Geschäftsführer und verantwortliche
   Personen), § 4 Abs 3 und 4 (Antragsinhalt, Belege), § 5 Abs 1 bis 3 (Erteilung, Befristung und Auflagen, Verständigung), § 7 lit d bis g
-  (Nachbarschaft, dörflicher Charakter, Gebäudenutzung, Hygiene; Wertungen), § 11 (Änderungen), § 12 (Gemeinderatsverordnung), § 13 und § 14 (Überwachung, Bundespolizei), § 15 (Behörde), § 10 Abs 1 (Schließung)
-  außer der Zuordnung im Dateikopf.
-* § 17 (Inkrafttreten 1990, Übergang für damals bestehende Bordelle) und die Übergangsbestimmungen der Novellen, soweit nicht oben als Altbewilligung geführt:
+  (Nachbarschaft, dörflicher Charakter, Gebäudenutzung, Hygiene; Wertungen), § 12 (Gemeinderatsverordnung), § 13 und § 14 (Überwachung, Bundespolizei), § 15 (Behörde), § 10, § 11 und § 17 Abs 1 bis 5: `KtnProstG.Verfahren`.
+* Die Übergangsbestimmungen der Novellen, soweit nicht oben als Altbewilligung geführt:
   Art II Abs 2 Satz 2 Buchstabe a (für Änderungen einer Altbewilligung gilt § 7 lit b in der früheren Fassung; deren Text ist nicht modelliert) und Abs 3 (die damals
   anhängigen Verfahren sind von § 5 Abs 4 ausgenommen).
 * § 9 Satz 2 (vorherige Anzeige der Unterbrechung und der beabsichtigten Wiederaufnahme).

@@ -9,7 +9,7 @@ Fassung: RIS, Landesrecht konsolidiert Oberösterreich, „Fassung vom 23.12.202
 StF LGBl. Nr. 80/2012, Änderungen LGBl. Nr. 4/2013, 90/2013, 27/2018 (letzte). Abgefragt am 23. Dezember 2026.
 Dokumentnummern: § 1 LOO40012544, § 2 LOO40018704, § 3 LOO40018705, § 4 LOO40012547, § 5 LOO40018706,
 § 6 LOO40018707, § 7 LOO40018708, § 8 LOO40018709, § 9 LOO40018710, § 10 LOO40012553, § 11 LOO40018711,
-§ 17 LOO40018712, § 19 LOO40012562. Die Übergangsbestimmungen des § 19 Abs 4 bis 6 sind nicht modelliert (siehe unten).
+§ 17 LOO40018712, § 19 LOO40012562. Das Übergangsrecht des § 19 Abs 4 und 6 steht in `OoeProstG.Verfahren`.
 
 Modelliert sind das Mindestalter des § 3 Abs 1 Z 1, der Abstand nach § 6 Abs 1 Z 1 je Einrichtung, die Geldstrafen des § 17 Abs 3 und 4 und die Verlässlichkeit nach § 5 Abs 2 (als Lesart). Die Bewilligungspflicht des § 4 Abs 1 geht nur als Tatbestand der Strafe ein.
 
@@ -57,8 +57,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Fassungsbeginn 30. März 2018. Die Fassungen davor sind nicht gelesen.
 * Die Funktionen mit Stichtag (`mindestalterVerbotAb`, `abstandAb`, `geldstrafeAb`, `verlaesslichkeitAb`) geben vor dem 30. März 2018
   `none`; die Funktionen ohne Stichtag rechnen die Fassung ab diesem Tag.
-* Die Übergangsbestimmungen des § 19 Abs 5 und 6 (Bordelle, die beim Inkrafttreten bestehen) sind nicht gerechnet, siehe
-  ‚Nicht modelliert‘.
+* Die Übergangsbestimmungen des § 19 Abs 4 und 6 (Bordelle und Berechtigungen beim Inkrafttreten) rechnet
+  `OoeProstG.Verfahren`; `abstandAb` gilt für neue Bordelle.
 
 ## Befunde
 
@@ -77,9 +77,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* § 17 Abs 3 und 4 Freiheitsstrafe (vier beziehungsweise sechs Wochen, zwei beziehungsweise vier Wochen): nicht modelliert, nur die Geldstrafe ist gerechnet.
-* § 19 Abs 4: Berechtigungen nach dem Oö. Polizeistrafgesetz gelten bis höchstens 18 Monate nach Inkrafttreten; für ein bestehendes Bordell ist § 6 Abs 1 Z 1 bei der Erteilung nicht erforderlich. Nicht modelliert.
-* § 11 Abs 2 Z 4 letzter Satz: nachträglich entstandene Einrichtungen sind kein Schließungsgrund. Nicht modelliert.
+* Erlöschen, Widerruf, Schließung, Überprüfung, Freiheitsstrafen und das Übergangsrecht des § 19 Abs 4 und 6: `OoeProstG.Verfahren`.
 * § 3 Abs 1 Z 2 bis 4 (pflegschaftsbehördliche Bedenken, Gesundheitsbuch, Tuberkulose-Reihenuntersuchung): Tatsachen, die nicht
   als Rechnung geführt werden; sie gehen in die Eingaben der Bewilligung ein, ohne Modell.
 * § 3 Abs 2 bis 4 im Übrigen (Mitführen des Gesundheitsbuchs, Überlassung von Räumen, Bewerbungsverbote, Verordnung über
@@ -87,10 +85,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 5 Abs 1 Z 1 (Eigenberechtigung), Z 2 (Staatsangehörigkeit und Aufenthaltstitel), Abs 3 und 4 (juristische Personen, Geschäftsführung): Eingaben.
 * § 6 Abs 1 Z 2 bis 6 (Verordnungen der Gemeinde, Verkehr und Nachbarschaft, Gebäudenutzung, Sicherheit, Hygiene) und Abs 2
   (Verordnung der Landesregierung).
-* § 7 bis § 11 (Verfahren, Verantwortung, Erlöschen, Mängelbehebung, Schließung), § 12 (Peep-Shows), § 13 (Hausbesuche),
-  § 15 und § 16 (Überprüfung, Mitwirkung der Sicherheitsorgane), § 17 Abs 1 Z 3 bis 9 und Abs 2 (Versuch), Abs 5.
-* § 18 (Verweisungen) und § 19 Abs 2 bis 6 (Außerkrafttreten des Oö. Polizeistrafgesetzes, Übergangsfristen für bestehende Bordelle
-  mit drei und sechs Monaten): nicht gerechnet.
+* § 7 (Antrag), § 9 (Vertretung), § 11 Abs 1 (Mängelauftrag), § 12 (Peep-Shows), § 13 (Hausbesuche), § 16 (Mitwirkung),
+  § 17 Abs 1 Z 3 bis 9 (Tatbestände), Abs 5.
+* § 18 (Verweisungen) und § 19 Abs 2, 3 und 5 (Außerkrafttreten, alte Verordnungen, Anpassung an die Verordnung nach § 6 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
