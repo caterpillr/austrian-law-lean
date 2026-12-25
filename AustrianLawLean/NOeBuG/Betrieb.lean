@@ -29,6 +29,10 @@ Buschenschankes teilzunehmen oder eines zur Einschränkung zu beantragen. VwGH 1
 muss ihr Vorliegen prüfen. VwGH 7. 6. 2000, 2000/01/0150 (ECLI:AT:VWGH:2000:2000010150.X01): Die Untersagung nach § 9
 ist keine Aufgabe des eigenen Wirkungsbereichs. Diese Entscheidungen betreffen Verfahrensfragen, keine der hier
 gerechneten Grenzen.
+VfGH 4. 10. 2003, G9/02 (ECLI:AT:VFGH:2003:G9.2002), Leitsatz zu § 11 in der damaligen Fassung: Der Ausschluss warmer
+Speisen ist kompetenzrechtlich geboten, und die Auswahl der gestatteten Mehlspeisen liegt im Gestaltungsspielraum des
+Landesgesetzgebers; kein Verstoß gegen Gleichheitssatz und Erwerbsausübungsfreiheit.
+VfGH nach der Norm ‚BuschenschankG NÖ‘ abgefragt: 1 Treffer (dieser).
 
 ## Lesarten
 
