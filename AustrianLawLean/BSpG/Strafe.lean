@@ -89,7 +89,10 @@ inductive Hoechststrafe where
 
 /-- § 15 BSpG in der am Tattag (`stichtag`) geltenden Fassung: die Höchststrafe. `none`: vor dem 1. Jänner 1994 bestand die Strafdrohung nicht.
 
-    @key 10004829/p15 -/
+    @key 10004829/p15
+
+    @key 10005770/p1/abs1
+    @key 10005770/p1/abs2 -/
 def hoechststrafe (stichtag : Datum) : Option Hoechststrafe :=
   if Datum.lt stichtag ⟨1994, 1, 1⟩ then none
   else if Datum.lt stichtag ⟨2002, 4, 1⟩ then some (.schilling 300000)
@@ -169,7 +172,10 @@ structure Tat where
     Verschulden und Verjährung nicht entgegenstehen, die das Modell nicht prüft)? Die Tatumschreibung ist in allen Fassungen
     seit 1994 dieselbe. `none`: Tattag vor dem 1. Jänner 1994.
 
-    @key 10004829/p15 -/
+    @key 10004829/p15
+
+    @key 10005770/p22/abs1
+    @nicht-modelliert 10005770/p22/abs2: Zusammentreffen mehrerer Übertretungen, Teil der Strafbemessung. -/
 def tatbestandsmaessig (stichtag : Datum) (t : Tat) : Option Wertung :=
   if Datum.lt stichtag ⟨1994, 1, 1⟩ then none
   else some (Wertung.und (Wertung.ofBool (t.beiZuteilung && t.abweichung))

@@ -161,7 +161,9 @@ inductive Geschaeft where
 
 /-- § 2 Abs 1: Darf die Bausparkasse das Geschäft betreiben? `none`: Stichtag vor dem 8. Juli 2022 (andere Liste).
 
-    @key 10004829/p2/abs1 -/
+    @key 10004829/p2/abs1
+
+    @nicht-modelliert 10004829/p18: Inkrafttretensbestimmung; ihre Daten stehen als Stichtage in den Funktionen und im Kopf. -/
 def zulaessig (stichtag : Datum) (g : Geschaeft) : Option Bool :=
   if Datum.lt stichtag ⟨2022, 7, 8⟩ then none else
   some <| match g with
@@ -230,7 +232,9 @@ inductive TreuhandMangel where
 /-- § 6 Abs 1: Was der Bewilligung zwingend entgegensteht. Die leere Liste heißt nicht, dass die Bewilligung zu erteilen ist
     (weitere Voraussetzungen nach Abs 2 und § 5 sind nicht geprüft).
 
-    @key 10004829/p6/abs1 -/
+    @key 10004829/p6/abs1
+
+    @nicht-modelliert 10004829/p6/abs2: Verweis auf die für Bausparkassen geltenden Bestimmungen; die Ausnahme von der Rechtsform steht in BSpG.Konzession. -/
 def treuhandMaengel (einlagengeschaeft schonFuerAndere : Bool) : List TreuhandMangel :=
   (if einlagengeschaeft then [] else [.keinEinlagengeschaeft]) ++
   (if schonFuerAndere then [.mehrereBausparkassen] else [])
@@ -268,7 +272,13 @@ def anlageErfasst (stichtag : Datum) : Anlage → Bool
     1. Jänner 1997 bleiben (`bestandBeiInkrafttreten`). `none`: Stichtag vor dem 1. Jänner 1994.
 
     @key 10004829/p8/abs3
-    @key 10004829/p16/abs4 -/
+    @key 10004829/p16/abs4
+
+    @nicht-modelliert 10004829/p8/abs1: Einsatz der Zahlungen und Vorsorge, siehe BSpG.Sicherstellung.
+    @nicht-modelliert 10004829/p8/abs2: Trägheitsreserve, modelliert im Modul BSpG.Sicherstellung.
+    @nicht-modelliert 10004829/p8/abs4: Zwischenveranlagung und Fonds, siehe BSpG.Sicherstellung.
+    @nicht-modelliert 10004829/p8/abs5: Veräußerung und Verpfändung von Darlehensforderungen, eine Befugnis ohne Bedingung.
+    @nicht-modelliert 10004829/p8/abs6: Sicherungsgeschäfte gegen Zinsrisiken, Aufsichtsrecht ohne Rechenregel im Modell. -/
 def anlageZulaessig (stichtag : Datum) (bestandBeiInkrafttreten : Bool) (a : Anlage) : Option Bool :=
   if Datum.lt stichtag ⟨1994, 1, 1⟩ then none
   else some (anlageErfasst stichtag a || (bestandBeiInkrafttreten && Datum.le stichtag ⟨1997, 1, 1⟩))

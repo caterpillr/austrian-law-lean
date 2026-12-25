@@ -108,7 +108,9 @@ def planinhalte : List Planinhalt :=
 
 /-- § 3 Abs 2: Welche angeführten Inhalte fehlen (`enthaelt` sagt, welche vorhanden sind)?
 
-    @key 10004829/p3/abs2 -/
+    @key 10004829/p3/abs2
+
+    @nicht-modelliert 10004829/p3/abs1: Pflicht, Geschäftsplan und Bedingungen zugrunde zu legen; die Inhalte prüfen planMaengel und bedingungsMaengel. -/
 def planMaengel (enthaelt : Planinhalt → Bool) : List Planinhalt := planinhalte.filter (fun p => !enthaelt p)
 
 theorem plan_vollstaendig : planMaengel (fun _ => true) = [] ∧ (planMaengel (fun _ => false)).length = 7 := by decide
@@ -131,7 +133,10 @@ def bedingungen : List Bedingung :=
 /-- § 4 Abs 1 Z 1 bis 8: Die fehlenden Punkte. Z 7 (Lebensversicherung) wird nur verlangt, wenn der Bausparer zum Abschluss
     verpflichtet wird.
 
-    @key 10004829/p4/abs1 -/
+    @key 10004829/p4/abs1
+
+    @nicht-modelliert 10004829/p4/abs2: Aushändigung der Tarifangebote auf Verlangen samt Effektivverzinsung; keine eigene Prüfung.
+    @nicht-modelliert 10004829/p7/abs3: Zinsgleitklausel, modelliert im Modul BSpG.Zinsen. -/
 def bedingungsMaengel (versicherungspflicht : Bool) (enthaelt : Bedingung → Bool) : List Bedingung :=
   bedingungen.filter (fun b => !enthaelt b && (b != .lebensversicherung || versicherungspflicht))
 
@@ -178,7 +183,10 @@ inductive Rechtsform where
     1. Jänner 1994 in dieser Rechtsform betrieben. `treuhand`: Es geht um eine Bewilligung nach § 6 Abs 1.
 
     @key 10004829/p5/abs1/z1
-    @key 10004829/p16/abs2 -/
+    @key 10004829/p16/abs2
+
+    @nicht-modelliert 10004829/p16/abs1: Fortgeltung der am 1. Jänner 1994 bestehenden Konzessionen und Bewilligungen.
+    @nicht-modelliert 10004829/p16/abs3: Einreichung binnen sechs Monaten ab 1. Jänner 1994, ohne Wirkung für heutige Fälle. -/
 def rechtsformOk (f : Rechtsform) (bestandsschutz treuhand : Bool) : Bool :=
   treuhand || f == .aktiengesellschaft || (bestandsschutz && (f == .genossenschaft || f == .gmbh))
 
@@ -317,7 +325,9 @@ theorem monatsende_offen :
 /-- § 13 Abs 1 und 2: Wird die Bestandsübertragung auf eine andere Bausparkasse (`aufBausparkasse`) rechtswirksam? `_zustimmung` der Bausparer ist ohne Einfluss.
 
     @key 10004829/p13/abs1
-    @key 10004829/p13/abs2/satz1 -/
+    @key 10004829/p13/abs2/satz1
+
+    @nicht-modelliert 10004829/p13/abs3: Übergang der Rechte und Pflichten mit der Bewilligung; keine eigene Prüfung. -/
 def uebertragungWirksam (aufBausparkasse schriftlicherVertrag bewilligtDurchFma _zustimmung : Bool) : Bool :=
   aufBausparkasse && schriftlicherVertrag && bewilligtDurchFma
 

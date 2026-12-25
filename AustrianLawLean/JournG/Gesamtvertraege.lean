@@ -192,7 +192,10 @@ theorem erstreckung_faelle :
     selbst Mitglied; `andererGesamtvertrag`: für ihn ist ein anderer Gesamtvertrag abgeschlossen;
     `mitarbeiterImGeltungsbereich`: er fällt in den räumlichen, fachlichen und persönlichen Geltungsbereich.
 
-    @key 10008068/p19/abs3 -/
+    @key 10008068/p19/abs3
+
+    @nicht-modelliert 10008068/p19/abs1: Die Bestimmungen werden Bestandteil der Einzelverträge; keine eigene Prüfung.
+    @nicht-modelliert 10008068/p19/abs2: Wirksamkeitsbeginn, modelliert im Modul JournG.FreieMitarbeiter. -/
 def giltFuerMitarbeiter (stichtag : Datum) (u : Unternehmen)
     (mitarbeiterImGeltungsbereich vertragsangehoerig andererGesamtvertrag : Bool) : Option Wertung :=
   (erstrecktSich stichtag u).map (fun e =>
@@ -227,7 +230,11 @@ inductive Erloeschensgrund where
 /-- § 22 Abs 3 und 4: Der Tag des Erlöschens. Abs 4 betrifft nur die Mitglieder der Berufsvereinigung.
 
     @key 10008068/p22/abs3
-    @key 10008068/p22/abs4 -/
+    @key 10008068/p22/abs4
+
+    @nicht-modelliert 10008068/p22/abs1: Kündigung, modelliert im Modul JournG.FreieMitarbeiter.
+    @nicht-modelliert 10008068/p22/abs2: Anzeige des Erlöschens, modelliert im Modul JournG.FreieMitarbeiter.
+    @nicht-modelliert 10008068/p22/abs6: Vormerkung im Kataster der Gesamtverträge, Verwaltungshandlung ohne Rechtsfolge. -/
 def erloeschenstag (g : Erloeschensgrund) (mitgliedDerVereinigung : Bool) : Option Datum :=
   match g with
   | .faehigkeitVerloren k => some k
