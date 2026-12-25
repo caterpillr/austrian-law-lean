@@ -278,6 +278,19 @@
         "AustrianLawLean/VerG/Gruendung.lean"
       ],
       "notiz": "Errichtungsanzeige"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40167773",
+      "hash": "sha256:a3f2da22ee4e1ad84f538792e3eb4d5b56d8098ea59c1656bce6c0be753776dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VerG/Aufbewahrung.lean"
+      ]
     }
   ],
   "judikatur": [

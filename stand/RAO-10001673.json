@@ -78,6 +78,20 @@
       "kurz": "RAO",
       "gesetzesnummer": "10001673",
       "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40221680",
+      "hash": "sha256:99b6ff6ac195a8425be32bb632859f03692c4e94f7c3e3dfac1230efa8397277",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/RAO/Aktenaufbewahrung.lean"
+      ],
+      "notiz": "Aktenaufbewahrung fünf Jahre"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
       "nummer": "16",
       "dokumentnummer": "NOR40221681",
       "hash": "sha256:1e612afe9fdadcb2403653b80519a83a46b0d5e97dbd1d1839273ea7e4409803",
