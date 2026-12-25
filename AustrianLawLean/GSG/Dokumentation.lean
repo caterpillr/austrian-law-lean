@@ -75,7 +75,8 @@ def vereinbarungAufzubewahren (ende : Option Datum) (stichtag : Datum) : Option 
     | some e => if Datum.lt e inkrafttreten then none else some (Datum.le stichtag (e.plusJahre 10))
 
 /-- § 16 Abs 6: Ob der Bericht über das Kalenderjahr `berichtsjahr` bei Abgabe am `abgabe` rechtzeitig ist. Für 2008 bis 2015 der
-30. Juni des Folgejahres, ab 2017 der 30. April, für 2016 beide (dazwischen `offen`). `none` vor 2008. -/
+30. Juni des Folgejahres, ab 2017 der 30. April, für 2016 beide (dazwischen `offen`). `none` vor 2008. Ob die Regeln
+über Fristen im Frühjahr 2020 (COVID-19-VwBG) den am 30. April 2020 fälligen Bericht über 2019 erfassen, ist nicht modelliert. -/
 def berichtRechtzeitig (berichtsjahr : Nat) (abgabe : Datum) : Option Wertung :=
   if berichtsjahr < 2008 then none
   else

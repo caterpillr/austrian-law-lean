@@ -85,3 +85,6 @@ Ausnahme vom Arzterfordernis.
 | 8 bis 11 | Fragen und Antworten wie vorgeschlagen geschärft. |
 | 12 | „Nicht modelliert“ ergänzt. |
 | 13 | `zweiter_standort` im Befund als ausgewiesen bezeichnet. |
+
+Nachtrag vor dem PR: `bescheidRechtzeitig` beachtete die Verlängerung der Entscheidungsfristen im Frühjahr 2020 nicht (§ 2 Abs 1 Z 2
+COVID-19-VwBG); ein sonst verspäteter Bescheid ist dort jetzt `offen` (`bescheid_2020`). Diese Änderung hat kein weiterer Agent geprüft.

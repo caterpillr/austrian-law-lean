@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Blutspendeeinrichtungen: Bewilligung, ärztliche Leitung und Anwesenheit eines Arztes (§§ 6, 7, 10, 11a, 14, 28, 28a BSG 1999)
@@ -48,6 +48,9 @@ VGW-001/009/15465/2019/E zum Eigenblut, § 6 Abs 1; BVwG W217 2298757-1 zum GTel
 Einrichtungen gilt seit 1. August 2019 (§ 29 Abs 8); die Fassung davor seit 31. Dezember 2004, ältere sind nicht gelesen.
 § 11a gilt seit 22. Jänner 2010 (§ 29 Abs 6, drei Monate nach der Kundmachung). Funktionen mit Stichtag geben davor `none`.
 
+**Frühjahr 2020:** § 2 Abs 1 Z 2 COVID-19-VwBG (BGBl. I Nr. 16/2020) verlängerte Entscheidungsfristen um höchstens sechs Wochen. Berührt das
+Jahr des § 14 Abs 6 die Zeit vom 22. März bis 30. April 2020, ist ein sonst verspäteter Bescheid bis zu diesem Ende `offen` (`bescheid_2020`).
+
 ## Befunde
 
 * Ohne Arzt darf nur eine **mobile** Einrichtung und nur für **Vollblut** arbeiten, mit anwesender Pflegeperson, ärztlichen Vorgaben
@@ -77,7 +80,7 @@ namespace AustrianLawLean.BSG.Einrichtung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (behoerdenfrist)
 
 /-- § 29 Abs 1: Anwendung auf Sachverhalte nach dem 10. März 1999. -/
 def anwendbarNach : Datum := { jahr := 1999, monat := 3, tag := 10 }
@@ -167,9 +170,10 @@ def fristbeginn (einlangen : Datum) (plasmapherese : Bool) : Option Datum :=
   else some einlangen
 
 /-- Ob ein Bescheid am Tag `bescheid` innerhalb eines Jahres ab `einlangen` erlassen ist (§ 14 Abs 6). Fällt das rechnerische Ende auf
-einen freien Tag, ist zwischen dem Tag und dem nächsten Werktag `offen` (Höchstfrist der Behörde). -/
+einen freien Tag, ist zwischen dem Tag und dem nächsten Werktag `offen` (Höchstfrist der Behörde); ebenso bis zum verlängerten Ende, wenn die
+Frist das Frühjahr 2020 berührt. -/
 def bescheidRechtzeitig (einlangen : Datum) (plasmapherese : Bool) (bescheid : Datum) : Option Wertung :=
-  (fristbeginn einlangen plasmapherese).map fun b => rechtzeitigMitOderOhneVerschiebung (b.plusJahre 1) bescheid
+  (fristbeginn einlangen plasmapherese).map fun b => behoerdenfrist b (b.plusJahre 1) bescheid
 
 /-! ## § 11a: Vertrag über Laboruntersuchungen -/
 
@@ -284,6 +288,14 @@ theorem bescheid_feiertag :
     bescheidRechtzeitig ⟨2025, 12, 24⟩ false ⟨2026, 12, 24⟩ = some .ja ∧
     bescheidRechtzeitig ⟨2025, 12, 24⟩ false ⟨2026, 12, 28⟩ = some .offen ∧
     bescheidRechtzeitig ⟨2025, 12, 24⟩ false ⟨2026, 12, 29⟩ = some .nein := by decide +kernel
+
+/-- Antrag vom 23. April 2019: Das Jahr endet am 23. April 2020 und berührt das Frühjahr 2020; bis zum 4. Juni 2020 ist offen, ob der Bescheid
+rechtzeitig ist, danach ist er verspätet. Das Jahr ab dem 4. Mai 2020 ist nicht berührt. -/
+theorem bescheid_2020 :
+    bescheidRechtzeitig ⟨2019, 4, 23⟩ false ⟨2020, 4, 23⟩ = some .ja ∧
+    bescheidRechtzeitig ⟨2019, 4, 23⟩ false ⟨2020, 6, 4⟩ = some .offen ∧
+    bescheidRechtzeitig ⟨2019, 4, 23⟩ false ⟨2020, 6, 5⟩ = some .nein ∧
+    bescheidRechtzeitig ⟨2020, 5, 4⟩ false ⟨2021, 5, 5⟩ = some .nein := by decide +kernel
 
 /-- § 28: Der übergeleitete Antrag von 1998 beginnt 1999 neu; ein anderer Antrag von 1998 hat keine Frist im Modell. -/
 theorem plasmapherese_neubeginn :

@@ -1,4 +1,5 @@
 import AustrianLawLean.StmkTanzG.Bewilligung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Steiermärkisches Tanzschulgesetz 2014: Unterrichtsort, fachliche Eignung, Geschäftsführung, Umgründung, Fortbetrieb, Ruhen, Entziehung, Strafen
@@ -58,6 +59,8 @@ Abgefragt am 25. Dezember 2026: `ris.py judikatur --suchworte "Tanzschulgesetz S
 * *Lesart (§ 4):* Die Voraussetzungen Z 1 bis 3 gelten nebeneinander („und“, „sowie“).
 * *Fristen:* Die Fristen der §§ 9 Abs 5, 14 und 16 sind über `Grundlagen.Fristende` und `Datum` gerechnet; ob ein Ende am Samstag, Sonntag oder
   Feiertag verschoben wird, ist offen (§ 903 ABGB oder § 33 Abs 2 AVG; der Text sagt nichts).
+* *Frühjahr 2020:* Ob das COVID-19-VwBG (BGBl. I Nr. 16/2020) solche Anzeigen erfasst, ist offen. Berührt die Frist die Zeit vom 22. März bis
+  30. April 2020, ist eine sonst verspätete Anzeige bis zu dem nach § 2 Abs 1 Z 2 um höchstens sechs Wochen verlängerten Ende `offen` (`stmk_fristen_2020`).
 * *Verjährung:* Für die Strafen gilt das VStG (§ 31: ein Jahr Verfolgungsverjährung, drei Jahre Strafbarkeitsverjährung); nicht modelliert.
 
 ## Nicht modelliert
@@ -222,7 +225,7 @@ theorem gf_bestellbar_faelle :
 
 /-- § 9 Abs 5: War die neue Bestellung am `tag` rechtzeitig (drei Monate ab Ausscheiden)? -/
 def neubestellungRechtzeitig (stichtag ausgeschieden tag : Datum) : Option Wertung :=
-  inFassung stichtag (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ausgeschieden 3) tag)
+  inFassung stichtag (GrundverkehrFrist.behoerdenfrist ausgeschieden (Datum.plusMonate ausgeschieden 3) tag)
 
 /-- Drei Monate ab Montag, 1. 3. 2027: Dienstag, 1. 6. ist rechtzeitig, Mittwoch, 2. 6. nicht. -/
 theorem neubestellung_grenze :
@@ -281,8 +284,8 @@ def berechtigungEndet (stichtag ereignis heute : Datum) (angezeigtAm : Option Da
   let ende := Datum.plusMonate ereignis 6
   inFassung stichtag <|
     match angezeigtAm with
-    | some a => Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende a)
-    | none => Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende heute)
+    | some a => Wertung.nicht (GrundverkehrFrist.behoerdenfrist ereignis ende a)
+    | none => Wertung.nicht (GrundverkehrFrist.behoerdenfrist ereignis ende heute)
 
 /-- Sechs Monate ab Dienstag, 1. 6. 2027 enden am Mittwoch, 1. 12.: an diesem Tag besteht die Berechtigung noch (`nein`), am 2. 12. ist sie beendet; eine
 Anzeige am 1. 12. erhält sie, eine am 2. 12. nicht. -/
@@ -335,12 +338,23 @@ theorem uebergang_auf_ehegatten :
 
 /-- § 16: War die Meldung des Ruhens oder der Wiederaufnahme am `tag` binnen drei Wochen nach `ereignis`? -/
 def ruhendmeldungRechtzeitig (stichtag ereignis tag : Datum) : Option Wertung :=
-  inFassung stichtag (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ereignis 21) tag)
+  inFassung stichtag (GrundverkehrFrist.behoerdenfrist ereignis (Datum.plusTage ereignis 21) tag)
 
 /-- Drei Wochen ab Montag, 1. 3. 2027: Montag, 22. 3. ist rechtzeitig, Dienstag, 23. 3. nicht. -/
 theorem ruhendmeldung_grenze :
     ruhendmeldungRechtzeitig ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = some .ja ∧
     ruhendmeldungRechtzeitig ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = some .nein := by decide +kernel
+
+/-- Fristen, die das Frühjahr 2020 berühren: Ausscheiden am 10. Februar 2020 (Ende 10. Mai, ein Sonntag), Umgründung am 10. Dezember 2019 (Ende
+10. Juni), Ruhen ab 10. März 2020 (Ende 31. März). Am Tag nach dem Ende `offen`, nach der Verlängerung verspätet bzw. beendet. -/
+theorem stmk_fristen_2020 :
+    neubestellungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 2, 10⟩ ⟨2020, 5, 12⟩ = some .offen ∧
+    neubestellungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 2, 10⟩ ⟨2020, 6, 23⟩ = some .nein ∧
+    berechtigungEndet ⟨2020, 8, 1⟩ ⟨2019, 12, 10⟩ ⟨2020, 6, 12⟩ none = some .offen ∧
+    berechtigungEndet ⟨2020, 8, 1⟩ ⟨2019, 12, 10⟩ ⟨2020, 8, 1⟩ (some ⟨2020, 6, 12⟩) = some .offen ∧
+    berechtigungEndet ⟨2020, 8, 1⟩ ⟨2019, 12, 10⟩ ⟨2020, 8, 1⟩ none = some .ja ∧
+    ruhendmeldungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 4, 1⟩ = some .offen ∧
+    ruhendmeldungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 4, 22⟩ = some .nein := by decide +kernel
 
 /-! ## Endigung und Entziehung (§ 17) -/
 

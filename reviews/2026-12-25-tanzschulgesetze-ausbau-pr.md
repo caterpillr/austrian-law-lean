@@ -77,3 +77,7 @@ Tanzunterricht sind“). `berechtigungEndet` hängt davon nicht ab. Ob daraus ei
 | 4.6 | Docstring beginnt mit „unter anderem“. |
 
 Die Wortdoppelung in § 14 Abs 2 des steirischen Gesetzes bleibt ein Hinweis; sie ändert kein Ergebnis.
+
+Nachtrag vor dem PR: Die Anzeigefristen in der Steiermark (§§ 9, 14, 16) und in Oberösterreich (§ 10) gaben für das Frühjahr 2020 ein festes
+Ergebnis. Ob das COVID-19-VwBG sie erfasst, ist offen; eine sonst verspätete Anzeige ist dort jetzt `offen` (`stmk_fristen_2020`,
+`ooe_anzeige_2020`). Diese Änderung hat kein weiterer Agent geprüft.

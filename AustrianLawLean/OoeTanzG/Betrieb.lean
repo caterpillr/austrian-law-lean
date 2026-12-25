@@ -1,6 +1,7 @@
 import AustrianLawLean.OoeTanzG.Bewilligung
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Oö. Tanzschulgesetz 2010: Anzeige, Nachsicht, Untersagung, Räume, Stellvertretung, Übergang, Veranstaltungen, Strafen
@@ -55,6 +56,8 @@ Tanzschule --gericht Vwgh` (9 Treffer, andere Gesetze). Keine Entscheidung zu de
   Am rechnerischen Ende selbst `ja`; liegt das Ende an einem freien Tag, ist der Zwischenraum `offen`.
 * *Fristen (§ 10 Abs 1):* Die zwei Monate der Anzeige laufen nach dem Modell ab dem Tod (der Text nennt den Beginn nicht: **Lesart**); ob das Ende
   verschoben wird, ist offen.
+* *Frühjahr 2020:* Ob das COVID-19-VwBG (BGBl. I Nr. 16/2020) solche Anzeigen erfasst, ist offen. Berührt die Frist die Zeit vom 22. März bis
+  30. April 2020, ist eine sonst verspätete Anzeige bis zu dem nach § 2 Abs 1 Z 2 um höchstens sechs Wochen verlängerten Ende `offen` (`ooe_anzeige_2020`).
 * *Verwitwung:* ‚Witwerstand‘ endet mit der Wiederverheiratung; eingetragene Partnerschaften nennt § 10 nicht.
 
 ## Nicht modelliert
@@ -199,7 +202,13 @@ theorem stellvertretung_faelle :
 
 /-- § 10 Abs 1: War die Anzeige binnen zwei Monaten (ab dem Tod, **Lesart**) rechtzeitig? -/
 def anzeigeRechtzeitig (stichtag tod anzeige : Datum) : Option Wertung :=
-  abFassung ab2010 stichtag (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate tod 2) anzeige)
+  abFassung ab2010 stichtag (GrundverkehrFrist.behoerdenfrist tod (Datum.plusMonate tod 2) anzeige)
+
+/-- Tod am 10. März 2020: Die zwei Monate enden rechnerisch am 10. Mai 2020 und berühren das Frühjahr 2020; am 12. Mai ist die Anzeige `offen`, am
+23. Juni (nach der Verlängerung) verspätet. -/
+theorem ooe_anzeige_2020 :
+    anzeigeRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 5, 12⟩ = some .offen ∧
+    anzeigeRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 6, 23⟩ = some .nein := by decide +kernel
 
 /-- Wer fortsetzt. -/
 inductive Fortsetzer where
