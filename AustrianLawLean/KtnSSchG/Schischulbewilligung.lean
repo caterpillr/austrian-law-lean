@@ -37,7 +37,7 @@ Abfrage im RIS am 24. Dezember 2026: Die Normsuche zu §§ 3 und 4 des Kärntner
 
 ## Nicht modelliert
 
-* § 2 (Ausnahmen vom Gesetz; die Funktion setzt die Bewilligungspflicht voraus), § 2a (Dienstleistungsfreiheit), § 3a (juristische Personen und Gesellschaften), die weiteren Standorte nach § 1 Abs 3 bis 3b.
+* `erteilung` setzt die Bewilligungspflicht voraus (§§ 1, 2: `KtnSSchG.Befugnis`); § 2a (Dienstleistungsfreiheit), § 3a (juristische Personen und Gesellschaften; die Anzeige nach Abs 4 in `KtnSSchG.Betrieb`), die weiteren Standorte nach § 1 Abs 3 bis 3b.
 * Die Verordnung zu § 3 Abs 1 Z 6 bis 8a und zu § 4 Abs 4 (Prüfungen und Anforderungen im Einzelnen): die Nachweise sind Eingaben.
 * Die übrigen Übergangsbestimmungen der Anlage 1 (Novellen LGBl Nr 3/1990, 29/1992, 4/2007 und 34/2010 außer Art II Abs 3): Sie betreffen bestehende Bewilligungen, Verwaltungsstrafen und die Anerkennung früherer Prüfungen (LGBl Nr 29/1992). Ob eine frühere Prüfung als Diplomschilehrer- oder Schiführerprüfung gilt, ist Teil der Eingaben `diplomschilehrer` und `schifuehrer`.
 * **Lücke (nur LGBl 51/2024):** Der Inkrafttretenssatz dieser Novelle steht im PDF der Kundmachung nicht (Reader); das RIS-Feld nennt 5. 7. 2024. Das Modell beruht auf LGBl 69/2022, Art IV, nicht auf 51/2024.
