@@ -11,19 +11,20 @@ Landesgesetze die Antragsfristen, die Weiterführung eines laufenden Nachprüfun
 Unzulässigkeit und die Entscheidungsfristen. Was das Gericht dann mit dem Vertrag tut, steht in `LandesVergabe.Rechtsfolgen`.
 
 Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 20000328 (K-VergRG 2018): § 25 (`LKT40012407`), § 26 (`LKT40012408`), § 27
-(`LKT40012409`).
+(`LKT40012409`), § 13
+(`LKT40012395`).
 
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20001173 (S.VKG 2018): § 23 (`LSB40021363`), § 24 (`LSB40021364`), § 25
-(`LSB40021365`).
+(`LSB40021365`), § 9 (`LSB40021349`).
 
 Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20000369 (Vergabenachprüfungsgesetz): § 8 (`LVB40036009`), § 10
-(`LVB40005089`), § 19 (`LVB40005098`).
+(`LVB40005089`), § 19 (`LVB40005098`), § 4a (`LVB40036020`).
 
 Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer 20000601 (Bgld. VergRSG): § 12 (`LBG40020118`), § 13 (`LBG40020119`), § 14
-(`LBG40020120`), § 20 (`LBG40020126`).
+(`LBG40020120`), § 20 (`LBG40020126`), § 18b (`LBG40020134`).
 
 Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001432 (StVergRG 2018): § 18 (`LST40022662`), § 19 (`LST40022663`), § 23
-(`LST40022667`).
+(`LST40022667`), § 26 (`LST40022670`).
 
 **§ 26 Abs 2 K-VergRG 2018**: „Anträge gemäß § 25 Abs. 1 sind binnen sechs Monaten ab dem Zeitpunkt einzubringen, in dem der
 Antragsteller vom Zuschlag bzw. vom Widerruf Kenntnis erlangt hat oder Kenntnis erlangen hätte können.“
@@ -49,7 +50,9 @@ Novellen (ältere Dokumentnummern) und gelten unverändert weiter.
 ## COVID-19
 
 Wie in `LandesVergabe.Nachpruefung`: Fällt eine Frist in die Zeit vom 22. März bis 30. April 2020, gibt es kein Ergebnis (`none`,
-`covidBetroffen`).
+`covidBetroffen`); beim Höchstrahmen der Weiterführung zählt auch das Fenster ab dem Zuschlag. Die Verlängerung endete nach § 3
+COVID-19 Begleitgesetz Vergabe mit 5. April 2020; das Modell gibt auch für später beginnende Fristen bis 30. April kein Ergebnis
+(vorsichtig, nicht gerechnet).
 
 ## Lesarten
 
@@ -96,7 +99,7 @@ Die Entscheidungen zur Antragslegitimation und zum Prüfungsmaßstab sind nicht 
   angegebene Kontrollbehörde).
 -/
 
--- Modultabelle: §§ 25 bis 27 K-VergRG 2018, §§ 23 bis 25 S.VKG 2018, §§ 8, 10, 19 Vergabenachprüfungsgesetz, §§ 12 bis 14, 20 Bgld. VergRSG, §§ 18, 19, 23 StVergRG 2018: Antragsfristen der Feststellungsanträge, Weiterführung, Unzulässigkeit, Entscheidungsfristen | `vergaberecht_feststellung_fristen_verschieden`, `vergaberecht_fortfuehrung_hoechstrahmen`
+-- Modultabelle: §§ 13, 25 bis 27 K-VergRG 2018, §§ 9, 23 bis 25 S.VKG 2018, §§ 4a, 8, 10, 19 Vergabenachprüfungsgesetz, §§ 12 bis 14, 18b, 20 Bgld. VergRSG, §§ 18, 19, 23, 26 StVergRG 2018: Antragsfristen der Feststellungsanträge, Weiterführung, Unzulässigkeit, Entscheidungsfristen | `vergaberecht_feststellung_fristen_verschieden`, `vergaberecht_fortfuehrung_hoechstrahmen`
 
 namespace AustrianLawLean.LandesVergabe.Feststellung
 
@@ -104,16 +107,31 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.LandesVergabe.Nachpruefung
 open AustrianLawLean.LandesVergabe.Verfuegung
 
+/-- Die längste Kalenderdauer der Antragsfrist in Tagen, für die Prüfung des COVID-19-Fensters. -/
+def antragsfristHoechstTage : Land → Nat
+  | .kaernten | .salzburg | .burgenland => 184
+  | .steiermark => 42
+  | .vorarlberg => 30
+
 /-- K § 26 Abs 2, S § 24 Abs 2, Bgld § 13 (sechs Monate), Stmk § 19 Abs 1 (sechs Wochen), Vbg § 8 Abs 1 (30 Tage): das Ende der
 Antragsfrist ab dem Tag `kenntnis`, an dem der Antragsteller vom Zuschlag oder Widerruf wusste oder wissen konnte. -/
 def antragsfristEnde (l : Land) (eingeleitet kenntnis : Datum) : Option Fristende.Ende :=
-  covidFrei kenntnis 185 <| abInkraft l.inkraft eingeleitet
+  covidFrei kenntnis (antragsfristHoechstTage l) <| abInkraft l.inkraft eingeleitet
     (match l with
      | .kaernten | .salzburg | .burgenland => Fristende.endeAvgOderArt5 (kenntnis.plusMonate 6)
      | .steiermark => fristende kenntnis 42
      | .vorarlberg => fristende kenntnis 30)
 
-/-- Ein Feststellungsantrag nach Abs 1: fristgerecht und nicht deshalb unzulässig, weil der Verstoß im Nachprüfungsverfahren geltend
+/-- Verfahrenshilfe (K § 13, S § 9, Vbg § 4a, Bgld § 18b, Stmk § 26): Wurde sie innerhalb der Antragsfrist beantragt, beginnt die
+Frist für den Feststellungsantrag mit der Zustellung des Beschlusses über die Bestellung der Vertretung samt Unterlagen
+(`zustellung`). Für einen später gestellten Antrag auf Verfahrenshilfe gibt es kein Ergebnis. -/
+def antragsfristEndeNachVerfahrenshilfe (l : Land) (eingeleitet kenntnis vhAntrag zustellung : Datum) : Option Fristende.Ende :=
+  (antragsfristEnde l eingeleitet kenntnis).bind fun e =>
+    match e.rechtzeitig vhAntrag.toTag with
+    | .ja => antragsfristEnde l eingeleitet zustellung
+    | _ => none
+
+/-- Ein Feststellungsantrag nach Abs 1 (ohne Verfahrenshilfe, sonst `antragsfristEndeNachVerfahrenshilfe`): fristgerecht und nicht deshalb unzulässig, weil der Verstoß im Nachprüfungsverfahren geltend
 gemacht werden konnte (K § 26 Abs 4, S § 24 Abs 4, Bgld § 14 Abs 3, Stmk § 18 Abs 6, Vbg § 10 Abs 2 lit b). `verbessernVersaeumt`: Trotz
 Aufforderung nicht ordnungsgemäß vergebührt (Abs 5 bzw. 4, 7, Vbg lit c). `Wertung` für die Rechtsfrage, ob er geltend zu machen war. -/
 def antragZulaessig (l : Land) (eingeleitet kenntnis antragstag : Datum) (imNachpruefungsverfahrenGeltendZuMachen : Wertung)
@@ -137,7 +155,8 @@ def hatHoechstrahmen : Land → Bool
 Nachprüfungsverfahren als Feststellungsverfahren weiterführen zu lassen. `zuschlag` ist der Tag des Zuschlags oder Widerrufs,
 `gerichtshofTage` sind die Tage eines Verfahrens vor VfGH oder VwGH, die nicht eingerechnet werden. -/
 def fortfuehrungEnde (l : Land) (eingeleitet kenntnis zuschlag : Datum) (gerichtshofTage : Nat) : Option Fristende.Ende :=
-  covidFrei kenntnis (fortfuehrungsTage l + gerichtshofTage) <| abInkraft l.inkraft eingeleitet
+  covidFrei kenntnis (fortfuehrungsTage l + gerichtshofTage) <|
+  (if hatHoechstrahmen l then covidFrei zuschlag (184 + gerichtshofTage) else id) <| abInkraft l.inkraft eingeleitet
     (let wochen := fristende kenntnis (fortfuehrungsTage l + gerichtshofTage)
      if hatHoechstrahmen l then
        -- Lesart A: der Rahmen läuft unverändert; Lesart B: auch er ruht während des Gerichtshofverfahrens.
@@ -204,6 +223,7 @@ theorem vergaberecht_feststellung_entscheidungsfrist :
     entscheidungInnerhalb .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = some .nein ∧
     entscheidungInnerhalb .burgenland ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = some .nein ∧
     entscheidungInnerhalb .kaernten ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = some .ja ∧
+    entscheidungInnerhalb .kaernten ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = some .offen ∧
     entscheidungInnerhalb .steiermark ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = some .ja ∧
     entscheidungInnerhalb .vorarlberg ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = none := by
   decide +kernel
@@ -213,7 +233,18 @@ rechnet das Modell. -/
 theorem vergaberecht_feststellung_covid :
     antragsfristEnde .kaernten ⟨2019, 1, 7⟩ ⟨2020, 3, 2⟩ = none ∧
     (antragsfristEnde .kaernten ⟨2019, 1, 7⟩ ⟨2020, 5, 1⟩).isSome = true ∧
+    (antragsfristEnde .steiermark ⟨2019, 1, 7⟩ ⟨2019, 10, 1⟩).isSome = true ∧
+    fortfuehrungEnde .kaernten ⟨2019, 1, 7⟩ ⟨2020, 5, 1⟩ ⟨2019, 11, 2⟩ 0 = none ∧
+    (fortfuehrungEnde .steiermark ⟨2019, 1, 7⟩ ⟨2020, 5, 1⟩ ⟨2019, 11, 2⟩ 0).isSome = true ∧
     entscheidungInnerhalb .salzburg ⟨2019, 1, 7⟩ ⟨2020, 3, 2⟩ ⟨2020, 5, 2⟩ = none := by
+  decide +kernel
+
+/-- Verfahrenshilfe in der Steiermark, Kenntnis am 2. März 2026: Am 10. März beantragt und am 4. Mai zugestellt, endet die Frist sechs
+Wochen nach dem 4. Mai, am 15. Juni; nach Fristende beantragt, gibt es kein Ergebnis. -/
+theorem vergaberecht_verfahrenshilfe :
+    antragsfristEndeNachVerfahrenshilfe .steiermark ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ ⟨2026, 5, 4⟩ =
+      some (.am (⟨2026, 6, 15⟩ : Datum).toTag) ∧
+    antragsfristEndeNachVerfahrenshilfe .steiermark ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ ⟨2026, 5, 4⟩ = none := by
   decide +kernel
 
 /-- Übergang: Vor dem Inkrafttreten gibt es kein Fristende (Steiermark: 9. gegen 10. Juli 2018). -/

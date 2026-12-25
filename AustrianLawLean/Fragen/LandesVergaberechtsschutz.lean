@@ -143,7 +143,7 @@ theorem frage_vbg_geldbusse_offen :
 **Antwort:** Nein. Die Höchstgrenze von 20 Prozent wird dort vom aufrechten Teil gerechnet (§ 26 Abs 10), also höchstens 80.000 Euro. -/
 theorem frage_sbg_geldbusse_nein :
     AustrianLawLean.LandesVergabe.Rechtsfolgen.geldbusseUnterHoechstgrenze .salzburg ⟨2026, 1, 5⟩ true 100000000 40000000 10000000 =
-      some false := by
+      some .nein := by
   decide +kernel
 
 /-- **Frage:** Ein Auftraggeber in Kärnten hat im Unterschwellenbereich rechtswidrig widerrufen. Ist der Widerruf für unwirksam zu

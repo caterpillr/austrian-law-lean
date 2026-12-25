@@ -15,7 +15,7 @@ Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 20000328 (K-VergRG 2018): § 
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20001173 (S.VKG 2018): § 26 (`LSB40021366`), § 27 (`LSB40021367`).
 
 Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20000369 (Vergabenachprüfungsgesetz): § 13 (`LVB40005092`), § 14 (`LVB40036013`),
-§ 15 (`LVB40005094`), § 16 (`LVB40005095`).
+§ 15 (`LVB40005094`), § 16 (`LVB40005095`), § 17 (`LVB40005096`), § 18 (`LVB40005097`).
 
 Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer 20000601 (Bgld. VergRSG): § 16 (`LBG40020122`), § 16a (`LBG40015800`).
 
@@ -50,6 +50,10 @@ Wie in `LandesVergabe.Verfuegung`: `none` für Vergabeverfahren, die vor dem Ink
 
 ## Lesarten
 
+* **Absehen und Aufhebung für die Zukunft (Abs 5):** Salzburg (Abs 2 und 6) und Kärnten im Oberschwellenbereich (Abs 2) nennen beim
+  Absehen Abs 5 nicht; sind beide beantragt, ist das Ergebnis dort `offen`.
+* **Geldbuße in der Steiermark:** § 22 Abs 8 nennt nur das Absehen. Bei teilweiser Aufhebung stützt sich `ja` auf VwGH 2013/04/0046 X02
+  (Fassung 2012, **Analogie**); bei Aufhebung ab einem Zeitpunkt ist es `offen`.
 * **Welche Feststellungen gemeint sind:** Die Nichtigerklärung knüpft an die Feststellungen nach den Ziffern 3 bis 5 (K, Sbg, Bgld)
   bzw. 2 bis 4 (Stmk) an; ob eine solche vorliegt, setzt der Aufrufer voraus.
 * **Aufhebung nach Zeitpunkt (Abs 5):** Ist sie beantragt, entscheidet das Gericht nach Abwägung („kann“): `ermessen`.
@@ -91,8 +95,9 @@ spielt der Umfang des aufrecht erhaltenen Vertragsteiles keine Rolle.«
 Das StVergRG 2012 ließ das Ausmaß der Aufrechterhaltung nur bei der Bemessung berücksichtigen; § 22 Abs 8 von 2018 enthält dazu den
 zitierten Satz. Die Übertragung auf die neue Fassung ist darum eine Analogie.
 
-**Modell:** `geldbusseBasis` rechnet die Höchstgrenze in der Steiermark und im Burgenland (Analogie) von der ganzen Auftragssumme, in
-Kärnten und Salzburg nach dem Wortlaut vom nicht aufgehobenen Teil (`vergaberecht_geldbusse_basis`).
+**Modell:** `geldbusseUnterHoechstgrenze` gibt in der Steiermark und im Burgenland (dort Analogie zur Entscheidung aus der
+Steiermark) zwischen den beiden Grenzen `offen`; in Kärnten und Salzburg gilt nach dem Wortlaut der nicht aufgehobene Teil
+(`vergaberecht_geldbusse_basis`).
 
 ## Befunde
 
@@ -108,12 +113,10 @@ Kärnten und Salzburg nach dem Wortlaut vom nicht aufgehobenen Teil (`vergaberec
 
 * Die Feststellung selbst, ihr Maßstab (wesentlicher Einfluss, K § 28 Abs 1 und die Entsprechungen), die Bemessung der Geldbuße
   (Schwere, Milderungsgründe) und ihre Verwendung.
-* Die Unwirksamerklärung des Widerrufs in Vorarlberg: das Gesetz hat keine solche Bestimmung unter den abgefragten §§.
-* § 16 Abs 8 Bgld, § 28 Abs 8 K-VergRG (freiwillige Bekanntmachung mit zehn Tagen Wartezeit) nur als Eingabe
-  (`bekanntgemachtUndGewartet`), ohne die Bekanntmachung zu prüfen.
+* Ob die freiwillige Bekanntmachung zulässig war und die zehn Tage abgelaufen sind (Eingabe `freiwilligBekanntgemacht`).
 -/
 
--- Modultabelle: §§ 28, 29 K-VergRG 2018, §§ 26, 27 S.VKG 2018, §§ 13 bis 16 Vergabenachprüfungsgesetz, §§ 16, 16a Bgld. VergRSG, §§ 19, 22 StVergRG 2018: Nichtigerklärung, Aufhebung, Zeitschranke, Geldbuße und Höchstgrenze, Unwirksamerklärung des Widerrufs | `vergaberecht_spaeter_antrag_geldbusse`, `vergaberecht_geldbusse_basis`, `vergaberecht_vorarlberg_geldbusse_unterschwelle`
+-- Modultabelle: §§ 28, 29 K-VergRG 2018, §§ 26, 27 S.VKG 2018, §§ 13 bis 18 Vergabenachprüfungsgesetz, §§ 16, 16a Bgld. VergRSG, §§ 19, 22 StVergRG 2018: Nichtigerklärung, Aufhebung, Zeitschranke, Geldbuße und Höchstgrenze, Unwirksamerklärung des Widerrufs | `vergaberecht_spaeter_antrag_geldbusse`, `vergaberecht_geldbusse_basis`, `vergaberecht_vorarlberg_geldbusse_unterschwelle`
 
 namespace AustrianLawLean.LandesVergabe.Rechtsfolgen
 
@@ -136,6 +139,9 @@ structure Vertragsfall where
   nichtRueckstellbar : Wertung
   /-- Hat der Auftraggeber die Aufhebung mit dem Zeitpunkt der Entscheidung oder später beantragt? -/
   zeitpunktBeantragt : Bool
+  /-- Antrag nach Abs 1 Z 2, obwohl der Auftraggeber die Entscheidung in zulässiger Weise freiwillig bekannt gemacht und den Zuschlag
+  erst nach Ablauf von zehn Tagen erteilt hat (K § 28 Abs 8, S § 26 Abs 8, Bgld § 16 Abs 8, Stmk § 22 Abs 7)? -/
+  freiwilligBekanntgemacht : Wertung
   deriving DecidableEq, Repr
 
 /-- Was mit dem Vertrag geschieht. -/
@@ -152,6 +158,8 @@ inductive Vertragsfolge where
   | nichtOffenkundig
   /-- Ermessen des Gerichts (Abs 5: Aufhebung oder Nichtigkeit). -/
   | ermessen
+  /-- Die Regeln über Nichtigerklärung und Aufhebung gelten nicht (zulässige freiwillige Bekanntmachung mit Wartezeit). -/
+  | regelnGeltenNicht
   /-- Hängt an einer offenen Wertung. -/
   | offen
   deriving DecidableEq, Repr
@@ -170,8 +178,11 @@ def vertragsfolge (l : Land) (eingeleitet : Datum) (f : Vertragsfall) : Option V
      let absehen : Wertung :=
        if !f.absehenBeantragt then .nein
        else if f.oberschwelle then f.zwingendeGruende else interesse
-     match absehen with
-     | .ja => .aufrecht
+     -- Ob das Absehen auch die Aufhebung nach Abs 5 erfasst: in Salzburg (Abs 2 und 6) und in Kärnten im Oberschwellenbereich
+     -- (Abs 2) nennt der Wortlaut Abs 5 nicht.
+     let abs5Offen : Bool := f.zeitpunktBeantragt && (l == .salzburg || (l == .kaernten && f.oberschwelle))
+     let folge : Vertragsfolge := match absehen with
+     | .ja => if abs5Offen then .offen else .aufrecht
      | .offen => .offen
      | .nein =>
        if f.zeitpunktBeantragt then .ermessen
@@ -185,7 +196,11 @@ def vertragsfolge (l : Land) (eingeleitet : Datum) (f : Vertragsfall) : Option V
          | .ja, .ja => .teilweise
          | .ja, .nein => .nichtig
          | .nein, .nein => .nichtOffenkundig
-         | _, _ => .offen)
+         | _, _ => .offen
+     match f.freiwilligBekanntgemacht with
+     | .ja => .regelnGeltenNicht
+     | .nein => folge
+     | .offen => .offen)
 
 /-- Die Tatsachen und Wertungen für die Entscheidung in Vorarlberg (§§ 14, 15). -/
 structure VertragsfallVbg where
@@ -230,7 +245,9 @@ wenn es sie nicht gab. Vorarlberg hat stattdessen § 8 Abs 3 (`unwirksamkeitNoch
 def vertragsfolgenZeitgerecht (l : Land) (eingeleitet zuschlag antragstag : Datum) (verbliebenerBieter istZ2 : Bool)
     (mitteilung bekanntgabe : Option Datum) : Option Wertung :=
   if l = .vorarlberg then none else
-  covidFrei zuschlag 185 <| abInkraft l.inkraft eingeleitet
+  covidFrei ((if verbliebenerBieter then mitteilung else if istZ2 then bekanntgabe else none).getD zuschlag)
+    (if (if verbliebenerBieter then mitteilung else if istZ2 then bekanntgabe else none).isSome then 30 else 184) <|
+  abInkraft l.inkraft eingeleitet
     (let kurz : Option Datum :=
        if verbliebenerBieter then mitteilung else if istZ2 then bekanntgabe else none
      match kurz with
@@ -242,7 +259,7 @@ def vertragsfolgenZeitgerecht (l : Land) (eingeleitet zuschlag antragstag : Datu
 
 /-- Vbg § 8 Abs 3: Nach sechs Monaten ab dem Zuschlag kann die Unwirksamerklärung nicht mehr beantragt werden. -/
 def unwirksamkeitNochBeantragbar (eingeleitet zuschlag antragstag : Datum) : Option Wertung :=
-  covidFrei zuschlag 185 <| abInkraft Land.vorarlberg.inkraft eingeleitet
+  covidFrei zuschlag 184 <| abInkraft Land.vorarlberg.inkraft eingeleitet
     ((Fristende.endeAvgOderArt5 (zuschlag.plusMonate 6)).rechtzeitig antragstag.toTag)
 
 /-- K § 28 Abs 9, S § 26 Abs 9, Bgld § 16 Abs 9, Stmk § 22 Abs 8: Ist nach der Folge `folge` eine Geldbuße zu verhängen? `spaet`: Der
@@ -255,9 +272,10 @@ def geldbusseZuVerhaengen (l : Land) (eingeleitet : Datum) (folge : Vertragsfolg
         | .steiermark => .offen
         | _ => .ja)
      else match folge with
-       | .aufrecht | .teilweise | .abZeitpunkt => .ja
+       | .aufrecht | .teilweise => .ja
+       | .abZeitpunkt => if l = .steiermark then .offen else .ja
        | .nichtig => .nein
-       | .nichtOffenkundig | .ermessen | .offen => .offen)
+       | .nichtOffenkundig | .ermessen | .regelnGeltenNicht | .offen => .offen)
 
 /-- Vbg § 16 Abs 1: Geldbuße im Oberschwellenbereich bei zwingenden Gründen (§ 14 Abs 2 lit b) und bei Aufhebung (§ 15 Abs 1 und 2).
 `wegenZwingenderGruende` sagt, dass die Unwirksamkeit gerade deshalb unterbleibt. Für den Unterschwellenbereich nennt § 16 nichts
@@ -270,25 +288,29 @@ def geldbusseVorarlberg (eingeleitet : Datum) (oberschwelle : Bool) (folge : Ver
      | .teilweise | .abZeitpunkt => .ja
      | .aufrecht => Wertung.ofBool wegenZwingenderGruende
      | .nichtig => .nein
-     | .nichtOffenkundig | .ermessen | .offen => .offen)
+     | .nichtOffenkundig | .ermessen | .regelnGeltenNicht | .offen => .offen)
 
 /-- K § 28 Abs 10, S § 26 Abs 10, Bgld § 16 Abs 10, Stmk § 22 Abs 8: der Höchstsatz der Geldbuße in Prozent. Vbg § 16 Abs 2: 10. -/
 def geldbusseSatz (l : Land) (oberschwelle : Bool) : Nat :=
   if l = .vorarlberg then 10 else if oberschwelle then 20 else 10
 
-/-- Die Auftragssumme in Cent, von der die Höchstgrenze gerechnet wird: in Kärnten und Salzburg bei teilweiser Aufrechterhaltung der nicht
-aufgehobene Teil (`nichtAufgehoben`), sonst die ganze Summe (Stmk und Bgld: VwGH 2013/04/0046, Analogie; siehe Spannungen). -/
-def geldbusseBasis (l : Land) (gesamt nichtAufgehoben : Nat) : Nat :=
+/-- Die Auftragssumme in Cent, von der die Höchstgrenze jedenfalls bzw. höchstens gerechnet wird. In Kärnten und Salzburg ist es nach
+dem Wortlaut der nicht aufgehobene Teil (`nichtAufgehoben`), in Vorarlberg die ganze Summe. In der Steiermark und im Burgenland liegt
+die Grenze zwischen beiden Lesarten (Wortlaut „zu bemessen“ gegen VwGH 2013/04/0046 zur Fassung 2012, siehe Spannungen). -/
+def geldbusseBasis (l : Land) (gesamt nichtAufgehoben : Nat) : Nat × Nat :=
   match l with
-  | .kaernten | .salzburg => min nichtAufgehoben gesamt
-  | _ => gesamt
+  | .kaernten | .salzburg => (min nichtAufgehoben gesamt, min nichtAufgehoben gesamt)
+  | .burgenland | .steiermark => (min nichtAufgehoben gesamt, gesamt)
+  | .vorarlberg => (gesamt, gesamt)
 
 /-- Ob eine Geldbuße von `betrag` Cent die Höchstgrenze nicht übersteigt (ganzzahlig verglichen). Ob sie im Einzelfall richtig bemessen
-ist (Schwere, Umfang des aufrechten Teils), sagt das nicht. -/
+ist, sagt das nicht. -/
 def geldbusseUnterHoechstgrenze (l : Land) (eingeleitet : Datum) (oberschwelle : Bool) (gesamt nichtAufgehoben betrag : Nat) :
-    Option Bool :=
+    Option Wertung :=
   abInkraft l.inkraft eingeleitet
-    (decide (betrag * 100 ≤ geldbusseSatz l oberschwelle * geldbusseBasis l gesamt nichtAufgehoben))
+    (let satz := geldbusseSatz l oberschwelle
+     let basis := geldbusseBasis l gesamt nichtAufgehoben
+     if betrag * 100 ≤ satz * basis.1 then .ja else if betrag * 100 ≤ satz * basis.2 then .offen else .nein)
 
 /-- Die Art der Feststellung beim Widerruf. -/
 inductive Widerrufsfall where
@@ -299,7 +321,8 @@ inductive Widerrufsfall where
   deriving DecidableEq, Repr
 
 /-- K § 29, S § 27, Bgld § 16a, Stmk § 22 Abs 10: Ist der Widerruf für unwirksam zu erklären? Bei einer rechtswidrigen Erklärung nur im
-Unterschwellenbereich; immer nur auf Antrag. In Vorarlberg nicht geregelt (`none`). -/
+Unterschwellenbereich; immer nur auf Antrag. Vorarlberg hat andere
+Voraussetzungen (`widerrufUnwirksamVorarlberg`, dort `none`). -/
 def widerrufUnwirksam (l : Land) (eingeleitet : Datum) (oberschwelle : Bool) (art : Widerrufsfall) (beantragt : Bool)
     (interesseBieterUeberwiegt : Wertung) : Option Wertung :=
   if l = .vorarlberg then none else
@@ -310,12 +333,23 @@ def widerrufUnwirksam (l : Land) (eingeleitet : Datum) (oberschwelle : Bool) (ar
        | .salzburg, _ => .offen
        | _, w => w)
 
+/-- Vbg § 18 (mit § 4 Abs 4, § 17 Abs 3): Der Widerruf ist für unwirksam zu erklären, wenn er ohne vorherige Mitteilung oder
+Bekanntmachung der Widerrufsentscheidung (`ohneMitteilung`) und ohne rechtlich anerkannten Grund erfolgt ist und das Interesse des
+Antragstellers an der Fortsetzung überwiegt; nicht, wenn er auch bei rechtmäßigem Verhalten keine echte Chance gehabt hätte (auf Antrag
+des Auftraggebers festgestellt). -/
+def widerrufUnwirksamVorarlberg (eingeleitet : Datum) (beantragt ohneMitteilung : Bool)
+    (ohneAnerkanntenGrund interesseAntragstellerUeberwiegt keineEchteChance : Wertung) : Option Wertung :=
+  abInkraft Land.vorarlberg.inkraft eingeleitet
+    (if !beantragt || !ohneMitteilung then .nein
+     else (ohneAnerkanntenGrund.und interesseAntragstellerUeberwiegt).und keineEchteChance.nicht)
+
 /-! ## Sätze -/
 
 /-- Ein Muster für die Sätze und Beispiele: Oberschwelle, nichts beantragt, rückstellbar. -/
 def musterfall : Vertragsfall :=
   { oberschwelle := true, offenkundig := .nein, absehenBeantragt := false, zwingendeGruende := .nein,
-    interesseAuftraggeber := .nein, nichtRueckstellbar := .nein, zeitpunktBeantragt := false }
+    interesseAuftraggeber := .nein, nichtRueckstellbar := .nein, zeitpunktBeantragt := false,
+    freiwilligBekanntgemacht := .nein }
 
 /-- Im Oberschwellenbereich ist der Vertrag nichtig, wenn nichts entgegensteht; mit zwingenden Gründen und Antrag bleibt er; ohne Antrag
 helfen zwingende Gründe nicht; ist die Leistung nicht rückstellbar, wird nur teilweise aufgehoben. -/
@@ -356,6 +390,23 @@ theorem vergaberecht_spaeter_antrag_geldbusse :
   intro l h
   rcases h with rfl | rfl | rfl <;> decide +kernel
 
+/-- Steiermark: § 22 Abs 8 nennt für die Geldbuße nur das Absehen; bei Aufhebung ab einem Zeitpunkt ist sie offen. -/
+theorem vergaberecht_stmk_geldbusse_zeitpunkt :
+    geldbusseZuVerhaengen .steiermark ⟨2026, 1, 5⟩ .abZeitpunkt false = some .offen ∧
+    geldbusseZuVerhaengen .kaernten ⟨2026, 1, 5⟩ .abZeitpunkt false = some .ja := by
+  decide +kernel
+
+/-- Zulässige freiwillige Bekanntmachung mit Wartezeit: Die Regeln zum Vertrag gelten nicht. Salzburg, Absehen mit zwingenden Gründen und
+zugleich beantragte Aufhebung ab Zeitpunkt: offen, im Burgenland (dort nennt Abs 2 auch Abs 5) bleibt der Vertrag. -/
+theorem vergaberecht_bekanntmachung_und_abs5 :
+    vertragsfolge .kaernten ⟨2026, 1, 5⟩ { musterfall with freiwilligBekanntgemacht := .ja } = some .regelnGeltenNicht ∧
+    vertragsfolge .kaernten ⟨2026, 1, 5⟩ { musterfall with freiwilligBekanntgemacht := .offen } = some .offen ∧
+    vertragsfolge .salzburg ⟨2026, 1, 5⟩
+      { musterfall with absehenBeantragt := true, zwingendeGruende := .ja, zeitpunktBeantragt := true } = some .offen ∧
+    vertragsfolge .burgenland ⟨2026, 1, 5⟩
+      { musterfall with absehenBeantragt := true, zwingendeGruende := .ja, zeitpunktBeantragt := true } = some .aufrecht := by
+  decide +kernel
+
 /-- Nach einer Nichtigerklärung keine Geldbuße, nach Aufrechterhaltung oder teilweiser Aufhebung eine. -/
 theorem vergaberecht_geldbusse_folge (l : Land) (hl : l ≠ .vorarlberg) :
     geldbusseZuVerhaengen l ⟨2026, 1, 5⟩ .nichtig false = some .nein ∧
@@ -363,16 +414,18 @@ theorem vergaberecht_geldbusse_folge (l : Land) (hl : l ≠ .vorarlberg) :
     geldbusseZuVerhaengen l ⟨2026, 1, 5⟩ .teilweise false = some .ja := by
   cases l <;> first | exact absurd rfl hl | decide +kernel
 
-/-- Auftragssumme 1 000 000 Euro, davon 400 000 Euro aufrecht, Oberschwelle: In der Steiermark sind 200 000 Euro zulässig (20 vH von der
-ganzen Summe), in Kärnten nur 80 000 Euro (20 vH vom aufrechten Teil). -/
+/-- Auftragssumme 1 000 000 Euro, davon 400 000 Euro aufrecht, Oberschwelle: In Kärnten sind höchstens 80 000 Euro zulässig; in der
+Steiermark sind bis 80 000 Euro sicher zulässig, bis 200 000 Euro offen, darüber nicht. -/
 theorem vergaberecht_geldbusse_basis :
-    geldbusseUnterHoechstgrenze .steiermark ⟨2026, 1, 5⟩ true 100000000 40000000 20000000 = some true ∧
-    geldbusseUnterHoechstgrenze .steiermark ⟨2026, 1, 5⟩ true 100000000 40000000 20000001 = some false ∧
-    geldbusseUnterHoechstgrenze .kaernten ⟨2026, 1, 5⟩ true 100000000 40000000 8000000 = some true ∧
-    geldbusseUnterHoechstgrenze .kaernten ⟨2026, 1, 5⟩ true 100000000 40000000 8000001 = some false ∧
-    geldbusseUnterHoechstgrenze .kaernten ⟨2026, 1, 5⟩ false 100000000 100000000 10000000 = some true ∧
-    geldbusseUnterHoechstgrenze .kaernten ⟨2026, 1, 5⟩ false 100000000 100000000 10000001 = some false ∧
-    geldbusseUnterHoechstgrenze .vorarlberg ⟨2026, 1, 5⟩ true 100000000 100000000 10000001 = some false := by
+    geldbusseUnterHoechstgrenze .steiermark ⟨2026, 1, 5⟩ true 100000000 40000000 8000000 = some .ja ∧
+    geldbusseUnterHoechstgrenze .steiermark ⟨2026, 1, 5⟩ true 100000000 40000000 8000001 = some .offen ∧
+    geldbusseUnterHoechstgrenze .steiermark ⟨2026, 1, 5⟩ true 100000000 40000000 20000000 = some .offen ∧
+    geldbusseUnterHoechstgrenze .steiermark ⟨2026, 1, 5⟩ true 100000000 40000000 20000001 = some .nein ∧
+    geldbusseUnterHoechstgrenze .kaernten ⟨2026, 1, 5⟩ true 100000000 40000000 8000000 = some .ja ∧
+    geldbusseUnterHoechstgrenze .kaernten ⟨2026, 1, 5⟩ true 100000000 40000000 8000001 = some .nein ∧
+    geldbusseUnterHoechstgrenze .kaernten ⟨2026, 1, 5⟩ false 100000000 100000000 10000000 = some .ja ∧
+    geldbusseUnterHoechstgrenze .kaernten ⟨2026, 1, 5⟩ false 100000000 100000000 10000001 = some .nein ∧
+    geldbusseUnterHoechstgrenze .vorarlberg ⟨2026, 1, 5⟩ true 100000000 100000000 10000001 = some .nein := by
   decide +kernel
 
 /-- Vorarlberg nennt für den Unterschwellenbereich keine Geldbuße (`none`). -/
@@ -417,6 +470,18 @@ theorem vergaberecht_widerruf :
     widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true .ohneMitteilung true .nein = some .nein ∧
     widerrufUnwirksam .salzburg ⟨2026, 1, 5⟩ true .ohneMitteilung true .nein = some .offen ∧
     widerrufUnwirksam .vorarlberg ⟨2026, 1, 5⟩ true .ohneMitteilung true .ja = none := by
+  decide +kernel
+
+/-- Vorarlberg: Unwirksamerklärung nur auf Antrag, ohne Mitteilung, ohne anerkannten Grund und bei überwiegendem Interesse des
+Antragstellers; nicht ohne echte Chance. -/
+theorem vergaberecht_vorarlberg_widerruf :
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .ja .nein = some .ja ∧
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ false true .ja .ja .nein = some .nein ∧
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true false .ja .ja .nein = some .nein ∧
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .nein .ja .nein = some .nein ∧
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .nein .nein = some .nein ∧
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .ja .ja = some .nein ∧
+    widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .offen .nein = some .offen := by
   decide +kernel
 
 /-- Übergang: Vor dem Inkrafttreten gibt es kein Ergebnis (Burgenland: 21. gegen 22. August 2018). -/
