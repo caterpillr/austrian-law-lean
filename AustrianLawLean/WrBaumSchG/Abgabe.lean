@@ -214,10 +214,13 @@ inductive Kundmachung where
   | offen
   /-- Später: das Gesetz sagt nichts. -/
   | nichtGeregelt
+  /-- Anpassung vor 2025: Abs 3a bis 3c gab es noch nicht. -/
+  | nichtBelegt
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 3b und 3c: Kundmachung am Tag `am` für die Anpassung zum 1. 1. des Jahres `jahr`. -/
+/-- § 9 Abs 3b und 3c: Kundmachung am Tag `am` für die Anpassung zum 1. 1. des Jahres `jahr` (ab 2025). -/
 def kundmachungWirkung (jahr : Nat) (am : Datum) : Kundmachung :=
+  if jahr < 2025 then .nichtBelegt else
   let ende := Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender (Datum.toTag ⟨jahr, 5, 1⟩)
   if Datum.le am ⟨jahr, 5, 1⟩ then .wirktAbErstemJaenner
   else if Datum.toTag am ≤ ende.spaet then .offen
@@ -228,7 +231,8 @@ theorem kundmachung_grenze :
     kundmachungWirkung 2027 ⟨2026, 12, 1⟩ = .wirktAbErstemJaenner ∧
     kundmachungWirkung 2027 ⟨2027, 5, 1⟩ = .wirktAbErstemJaenner ∧
     kundmachungWirkung 2027 ⟨2027, 5, 3⟩ = .offen ∧
-    kundmachungWirkung 2027 ⟨2027, 5, 4⟩ = .nichtGeregelt := by
+    kundmachungWirkung 2027 ⟨2027, 5, 4⟩ = .nichtGeregelt ∧
+    kundmachungWirkung 2024 ⟨2024, 1, 2⟩ = .nichtBelegt := by
   decide +kernel
 
 end AustrianLawLean.WrBaumSchG.Abgabe
