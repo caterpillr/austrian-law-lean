@@ -36,7 +36,7 @@ Im RIS abgefragt (Lvwg und Vwgh, Rechtssätze und Entscheidungstexte: ‚Kärntn
 
 * **Die Untergrenze verdoppelt sich im Wiederholungsfall nicht überall gleich (`wiederholung_rahmen`):** In lit a steigt das
   Minimum von 3.000 auf 4.000 Euro, in lit b von 1.500 auf 3.000, in lit c von 1.000 auf 2.000.
-* **Keine Ersatzfreiheitsstrafe (`keine_ersatzfreiheitsstrafe`).**
+* **Keine Ersatzfreiheitsstrafe (`khg_keine_ersatzfreiheitsstrafe`).**
 
 ## Nicht modelliert
 
@@ -46,7 +46,7 @@ Strafbemessung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 20 K-HG (Landesrecht Kärnten) | `wiederholung_rahmen`, `keine_ersatzfreiheitsstrafe`, `dauerdelikt_endet`
+-- Modultabelle: § 20 K-HG (Landesrecht Kärnten) | `wiederholung_rahmen`, `khg_keine_ersatzfreiheitsstrafe`, `dauerdelikt_endet`
 
 namespace AustrianLawLean.KtnHG.Strafen
 
@@ -93,7 +93,7 @@ def imRahmen (s : Stufe) (wiederholung : Bool) (euro : Nat) : Bool :=
   decide ((rahmenEuro s wiederholung).1 ≤ euro ∧ euro ≤ (rahmenEuro s wiederholung).2)
 
 /-- **Grenzen eingeschlossen:** lit a ohne Wiederholung von 3.000 bis 30.000 Euro. -/
-theorem rahmen_grenzen :
+theorem khg_rahmen_grenzen :
     imRahmen .a false 2999 = false ∧ imRahmen .a false 3000 = true ∧ imRahmen .a false 30000 = true ∧
       imRahmen .a false 30001 = false := by decide
 
@@ -105,7 +105,7 @@ example : strafbar false true = true ∧ strafbar false false = false := by deci
 /-- § 20 Abs 3: Eine Ersatzfreiheitsstrafe darf nicht verhängt werden; zulässig ist daher nur die Dauer 0. -/
 def ersatzfreiheitsstrafeErlaubt (tage : Nat) : Bool := decide (tage = 0)
 
-theorem keine_ersatzfreiheitsstrafe (n : Nat) (h : 0 < n) : ersatzfreiheitsstrafeErlaubt n = false := by
+theorem khg_keine_ersatzfreiheitsstrafe (n : Nat) (h : 0 < n) : ersatzfreiheitsstrafeErlaubt n = false := by
   simp only [ersatzfreiheitsstrafeErlaubt, decide_eq_false_iff_not]; omega
 
 example : ersatzfreiheitsstrafeErlaubt 0 = true ∧ ersatzfreiheitsstrafeErlaubt 1 = false := by decide

@@ -53,7 +53,7 @@ Stand 25. Dezember 2026): keine Treffer zu den §§ 31 bis 36 und 40.
   dem 1. September 2024 ebenfalls ausgenommen (`uebergang_nach_stichtag`).
 * **Verjährung am Jahresende (`verjaehrung_jahresende`):** Ein Anspruch aus Leistungen 2026 ist am 31. Dezember 2029 noch nicht
   verjährt.
-* **35 und 65 vom Hundert ergeben das Ganze (`anteile_summe`).**
+* **35 und 65 vom Hundert ergeben das Ganze (`thpg_anteile_summe`).**
 
 ## Nicht modelliert
 
@@ -122,7 +122,7 @@ def gemeindebeitrag (aufwandCent : Nat) : Nat := 35 * aufwandCent
 def ersatzAnteile (kostenCent : Nat) : Nat × Nat := (35 * kostenCent, 65 * kostenCent)
 
 /-- **Alles wird ersetzt:** Die beiden Anteile ergeben zusammen die vollen Kosten. -/
-theorem anteile_summe (k : Nat) : (ersatzAnteile k).1 + (ersatzAnteile k).2 = 100 * k := by
+theorem thpg_anteile_summe (k : Nat) : (ersatzAnteile k).1 + (ersatzAnteile k).2 = 100 * k := by
   simp only [ersatzAnteile]; omega
 
 example : gemeindebeitrag 1000000 = 35000000 ∧ ersatzAnteile 1000 = (35000, 65000) := by decide

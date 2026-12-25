@@ -32,7 +32,7 @@ Im RIS abgefragt (Lvwg und Vwgh, Rechtssätze und Entscheidungstexte: ‚Wiener 
 
 ## Befunde
 
-* **Gerichtsdelikt verdrängt die Verwaltungsstrafe (`subsidiaritaet`).**
+* **Gerichtsdelikt verdrängt die Verwaltungsstrafe (`wwpg_subsidiaritaet`).**
 * **Verfallsersatz in Höhe des Werts (`verfallsersatz_nur_ohne_verfall`):** Nur, wenn der Verfall nicht möglich ist.
 * **Die höhere Stufe trifft die Aufsicht und die Untersagung (`stufe_eins_bei_aufsicht`).**
 
@@ -43,7 +43,7 @@ Die Widmung der Erlöse (§ 31 Abs 5), das Verwaltungsstrafverfahren und die Str
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 31 Abs 1 bis 4 WWPG (Landesrecht Wien) | `subsidiaritaet`, `stufe_eins_bei_aufsicht`, `verfallsersatz_nur_ohne_verfall`
+-- Modultabelle: § 31 Abs 1 bis 4 WWPG (Landesrecht Wien) | `wwpg_subsidiaritaet`, `stufe_eins_bei_aufsicht`, `verfallsersatz_nur_ohne_verfall`
 
 namespace AustrianLawLean.WrWWPG.Strafen
 
@@ -113,7 +113,7 @@ def verwaltungsuebertretung (tatbestandErfuellt gerichtlichStrafbar : Wertung) :
 
 /-- **Gerichtsdelikt verdrängt:** Ist die Tat gerichtlich strafbar, liegt nach § 31 keine Verwaltungsübertretung vor, gleich was
     sonst festgestellt ist. -/
-theorem subsidiaritaet (t : Wertung) : verwaltungsuebertretung t .ja = .nein := by cases t <;> rfl
+theorem wwpg_subsidiaritaet (t : Wertung) : verwaltungsuebertretung t .ja = .nein := by cases t <;> rfl
 
 example : verwaltungsuebertretung .ja .nein = .ja ∧ verwaltungsuebertretung .ja .offen = .offen ∧
     verwaltungsuebertretung .nein .offen = .nein := by decide

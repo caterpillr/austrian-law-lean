@@ -35,7 +35,7 @@ theorem frage_geschenk : zuwendungZulaessig ⟨2026, 3, 1⟩ .nein false .nein =
 open TirHPG.Hilfeleistung in
 /-- **Frage:** Meine Mutter ist am 2. März 2026 in Tirol ins Pflegeheim gezogen. Den Antrag auf Hilfe zur Pflege stellen wir erst am 3. September 2026. Gibt es die Leistung ab dem Einzug?
     **Antwort:** Nein, erst ab dem Antragstag: Die sechs Monate des § 26 Abs 1 THPG endeten am 2. September 2026. **Annahmen:** Sie war bei der Aufnahme geschäftsfähig, und die Aufnahme liegt nach dem 1. September 2024. -/
-theorem frage_antrag_zu_spaet :
+theorem frage_heim_antrag_zu_spaet :
     anspruchsBeginn ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .abAntrag := by decide +kernel
 
 open TirHPG.Hilfeleistung in
@@ -53,7 +53,7 @@ theorem frage_kinder :
 open TirHPG.Kostenersatz in
 /-- **Frage:** Bis wann kann das Land Tirol Kostenersatz (§§ 33 und 34 THPG) für Leistungen aus dem Jahr 2026 verlangen, der nicht im Grundbuch gesichert ist?
     **Antwort:** Offen, wenn eine Hemmung oder Unterbrechung im Spiel ist; sonst bis zum 31. Dezember 2029, drei Jahre nach Ablauf des Jahres 2026 (§ 36 THPG). Für die Rückerstattung zu Unrecht bezogener Leistungen (§ 31) gilt diese Frist nicht. -/
-theorem frage_verjaehrung :
+theorem frage_heim_verjaehrung :
     nichtVerjaehrt 2026 ⟨2029, 12, 31⟩ false = some .ja ∧ nichtVerjaehrt 2026 ⟨2030, 1, 5⟩ false = some .nein ∧
       nichtVerjaehrt 2026 ⟨2030, 1, 5⟩ true = some .offen := by decide +kernel
 
