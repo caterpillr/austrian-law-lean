@@ -47,7 +47,7 @@ Rechtsprechung gefunden.
   auch die Verringerung der Mitgliederzahl, wenn Vorschläge ausbleiben.
 * **Ein Beschluss braucht mehr als ein Viertel aller Mitglieder (`beschluss_mehr_als_ein_viertel`).** Aus
   ‚mindestens die Hälfte anwesend‘ und ‚Mehrheit der Anwesenden‘ folgt das; bei 20 Mitgliedern genügen sechs
-  Stimmen, fünf genügen nie (`viertel_scharf`).
+  Stimmen, wenn 10 oder 11 anwesend sind; fünf genügen nie (`viertel_scharf`).
 
 ## Nicht modelliert
 

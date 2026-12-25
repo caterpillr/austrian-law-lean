@@ -30,6 +30,13 @@ Zitate:
   diese Klausel fällt, nicht, ob eine Rückforderung im Einzelfall durchsetzbar ist.
 * **Juristische Person „inländisch“**: Tatsache; **ständiger Aufenthalt** natürlicher Personen ebenso.
 * Die innovativen Maßnahmen, besonderen Aktivitäten oder Initiativen (§ 36 Abs 1) sind eine Wertung.
+* **§ 36 Abs 1a** („können auch … gewährt werden“) liest das Modell als eigenen Zweck neben Abs 1: Im
+  Notstandszusammenhang braucht es für anerkannte Träger und Freiwilligenorganisationen (juristische Personen) den
+  Beitrag nach Abs 1 nicht (**Lesart**).
+* **Gemeinnützigkeit (§ 36 Abs 3):** „ausschließlich gemeinnützigen Zwecken“ ist eine Wertung für jede Zuwendung.
+* **Richtlinien (§ 37):** Ob die Voraussetzungen der Richtlinien erfüllt sind, prüft das Modell nicht;
+  `gesetzlicheSchranken` sagt nur, ob die Schranken der §§ 36 und 38 eingehalten sind.
+* **Verschulden** an der Verspätung und an der verletzten Bedingung sind zwei getrennte Wertungen.
 
 ## Rechtsprechung
 
@@ -71,6 +78,12 @@ def Empfaenger.zulaessig : Empfaenger → Bool
   | .natuerlich s a => s || a
   | .juristisch i => i
 
+/-- Juristische Person? Anerkannte Träger und Freiwilligenorganisationen (§ 36 Abs 1a) sind juristische Personen
+    (§ 3 Abs 1, § 8 Abs 1). -/
+def Empfaenger.istJuristisch : Empfaenger → Bool
+  | .natuerlich _ _ => false
+  | .juristisch _ => true
+
 /-- Eine natürliche Person ohne Staatsbürgerschaft und ohne ständigen Aufenthalt kann es nicht sein. -/
 theorem natuerliche_person_ohne_bezug : (Empfaenger.natuerlich false false).zulaessig = false := rfl
 
@@ -100,38 +113,48 @@ structure Zuwendung where
   nachweisGebunden : Bool
   /-- § 36 Abs 1: innovative Maßnahmen, besondere Aktivitäten oder Initiativen (Wertung). -/
   beitragZumEngagement : Wertung := .offen
+  /-- § 36 Abs 3: dient ausschließlich gemeinnützigen Zwecken (Wertung). -/
+  gemeinnuetzig : Wertung := .offen
   /-- § 36 Abs 1a: Zusammenhang mit Elementarereignis, Unglücksfall oder Notstand (Tatsache). -/
   notstandsZusammenhang : Bool
   /-- § 36 Abs 1a: Empfängerin ist anerkannter Träger oder Freiwilligenorganisation (Tatsache). -/
   traegerOderOrganisation : Bool
   deriving DecidableEq, Repr
 
-/-- Darf der Fonds gewähren? Die Schranken des § 36 Abs 2 und § 38 Abs 2 sind Voraussetzungen; dazu entweder der
-    Zweck des § 36 Abs 1 (Wertung) oder der Notstandsfall des Abs 1a. Ein Anspruch besteht nie (§ 38 Abs 1). -/
-def Zuwendung.zulaessig (z : Zuwendung) : Wertung :=
+/-- §§ 36 und 38: Sind die gesetzlichen Schranken eingehalten? Empfängerkreis, Antrag oder Vorschlag und
+    Nachweisbindung sind Voraussetzungen; dazu die Gemeinnützigkeit und entweder der Zweck des § 36 Abs 1 (Wertung)
+    oder der Notstandsfall des Abs 1a (Lesart). Die Richtlinien (§ 37) sind nicht geprüft; ein Anspruch besteht nie
+    (§ 38 Abs 1). -/
+def Zuwendung.gesetzlicheSchranken (z : Zuwendung) : Wertung :=
   if !z.empfaenger.zulaessig || z.anlass.isNone || !z.nachweisGebunden then .nein
-  else if z.notstandsZusammenhang && z.traegerOderOrganisation then .ja
-  else z.beitragZumEngagement
+  else Wertung.und z.gemeinnuetzig
+    (if z.notstandsZusammenhang && z.traegerOderOrganisation && z.empfaenger.istJuristisch then .ja
+     else z.beitragZumEngagement)
 
 /-- Eine Zuwendung, deren Voraussetzungen bis auf den Zweck feststehen. -/
 def musterZuwendung : Zuwendung :=
-  { empfaenger := .juristisch true, anlass := some .antrag, nachweisGebunden := true,
+  { empfaenger := .juristisch true, anlass := some .antrag, nachweisGebunden := true, gemeinnuetzig := .ja,
     notstandsZusammenhang := false, traegerOderOrganisation := false }
 
 /-- Ohne Antrag und Vorschlag keine Zuwendung, gleich was sonst vorliegt. -/
-theorem ohne_anlass_nein (z : Zuwendung) (h : z.anlass = none) : z.zulaessig = .nein := by
-  simp [Zuwendung.zulaessig, h]
+theorem ohne_anlass_nein (z : Zuwendung) (h : z.anlass = none) : z.gesetzlicheSchranken = .nein := by
+  simp [Zuwendung.gesetzlicheSchranken, h]
 
-example : musterZuwendung.zulaessig = .offen ∧
-    { musterZuwendung with beitragZumEngagement := .ja }.zulaessig = .ja ∧
-    { musterZuwendung with beitragZumEngagement := .nein }.zulaessig = .nein ∧
-    { musterZuwendung with anlass := none }.zulaessig = .nein ∧
-    { musterZuwendung with anlass := some .vorschlagRat, beitragZumEngagement := .ja }.zulaessig = .ja ∧
-    { musterZuwendung with nachweisGebunden := false, beitragZumEngagement := .ja }.zulaessig = .nein ∧
-    { musterZuwendung with empfaenger := .juristisch false, beitragZumEngagement := .ja }.zulaessig = .nein ∧
-    { musterZuwendung with notstandsZusammenhang := true, traegerOderOrganisation := true }.zulaessig = .ja ∧
-    { musterZuwendung with notstandsZusammenhang := true }.zulaessig = .offen ∧
-    { musterZuwendung with traegerOderOrganisation := true }.zulaessig = .offen := by decide
+example : musterZuwendung.gesetzlicheSchranken = .offen ∧
+    { musterZuwendung with beitragZumEngagement := .ja }.gesetzlicheSchranken = .ja ∧
+    { musterZuwendung with beitragZumEngagement := .nein }.gesetzlicheSchranken = .nein ∧
+    { musterZuwendung with anlass := none }.gesetzlicheSchranken = .nein ∧
+    { musterZuwendung with anlass := some .vorschlagRat, beitragZumEngagement := .ja }.gesetzlicheSchranken = .ja ∧
+    { musterZuwendung with nachweisGebunden := false, beitragZumEngagement := .ja }.gesetzlicheSchranken = .nein ∧
+    { musterZuwendung with empfaenger := .juristisch false, beitragZumEngagement := .ja }.gesetzlicheSchranken = .nein ∧
+    { musterZuwendung with notstandsZusammenhang := true, traegerOderOrganisation := true }.gesetzlicheSchranken = .ja ∧
+    { musterZuwendung with notstandsZusammenhang := true }.gesetzlicheSchranken = .offen ∧
+    { musterZuwendung with traegerOderOrganisation := true }.gesetzlicheSchranken = .offen ∧
+    { musterZuwendung with gemeinnuetzig := .offen, beitragZumEngagement := .ja }.gesetzlicheSchranken = .offen ∧
+    { musterZuwendung with gemeinnuetzig := .nein, beitragZumEngagement := .ja }.gesetzlicheSchranken = .nein ∧
+    { musterZuwendung with
+        empfaenger := .natuerlich true true, notstandsZusammenhang := true,
+        traegerOderOrganisation := true }.gesetzlicheSchranken = .offen := by decide
 
 /-! ## Richtlinien (§ 37 Abs 2) -/
 
@@ -156,41 +179,44 @@ structure Vorfall where
   widmungswidrig : Bool
   /-- Z 3: Bedingungen nicht eingehalten. -/
   bedingungVerletzt : Bool
-  /-- Verschulden der Empfängerin oder des Empfängers (für Verspätung und Bedingungen). -/
-  verschulden : Bool
+  /-- Z 2: Verschulden an der Verspätung (Wertung). -/
+  verschuldenVerspaetung : Wertung := .offen
+  /-- Z 3: Verschulden an der Nichteinhaltung der Bedingungen (Wertung). -/
+  verschuldenBedingung : Wertung := .offen
   /-- Z 4: Überprüfung der widmungsgemäßen Verwendung vereitelt. -/
   pruefungVereitelt : Bool
   deriving DecidableEq, Repr
 
 /-- § 39: Fällt der Vorfall unter eine der vier Ziffern, für die die Rückzahlung (oder das Unterbleiben der
-    Auszahlung) auszubedingen ist? -/
-def Vorfall.klauselGrund (v : Vorfall) : Bool :=
-  v.falschUnterrichtet || v.nichtDurchgefuehrt || (v.verspaetet && v.verschulden) || v.widmungswidrig ||
-    (v.bedingungVerletzt && v.verschulden) || v.pruefungVereitelt
+    Auszahlung) auszubedingen ist? Feststehende Gründe gehen den offenen Verschuldensfragen vor. -/
+def Vorfall.klauselGrund (v : Vorfall) : Wertung :=
+  Wertung.oder
+    (Wertung.ofBool (v.falschUnterrichtet || v.nichtDurchgefuehrt || v.widmungswidrig || v.pruefungVereitelt))
+    (Wertung.oder (Wertung.und (Wertung.ofBool v.verspaetet) v.verschuldenVerspaetung)
+      (Wertung.und (Wertung.ofBool v.bedingungVerletzt) v.verschuldenBedingung))
 
 /-- Nichts vorgefallen. -/
 def musterVorfall : Vorfall :=
   { falschUnterrichtet := false, nichtDurchgefuehrt := false, verspaetet := false, widmungswidrig := false,
-    bedingungVerletzt := false, verschulden := false, pruefungVereitelt := false }
+    bedingungVerletzt := false, pruefungVereitelt := false }
 
 /-- **Satz (Verschulden):** Ohne Verschulden ist eine Nichtdurchführung ein Grund, eine Verspätung nicht. -/
 theorem verschulden_nur_teilweise :
-    { musterVorfall with nichtDurchgefuehrt := true }.klauselGrund = true ∧
-    { musterVorfall with verspaetet := true }.klauselGrund = false ∧
-    { musterVorfall with verspaetet := true, verschulden := true }.klauselGrund = true ∧
-    { musterVorfall with bedingungVerletzt := true }.klauselGrund = false ∧
-    { musterVorfall with bedingungVerletzt := true, verschulden := true }.klauselGrund = true ∧
-    { musterVorfall with widmungswidrig := true }.klauselGrund = true := by decide
+    { musterVorfall with nichtDurchgefuehrt := true, verschuldenVerspaetung := .nein }.klauselGrund = .ja ∧
+    { musterVorfall with verspaetet := true, verschuldenVerspaetung := .nein }.klauselGrund = .nein ∧
+    { musterVorfall with verspaetet := true, verschuldenVerspaetung := .ja }.klauselGrund = .ja ∧
+    { musterVorfall with verspaetet := true }.klauselGrund = .offen ∧
+    { musterVorfall with bedingungVerletzt := true, verschuldenBedingung := .nein }.klauselGrund = .nein ∧
+    { musterVorfall with bedingungVerletzt := true, verschuldenBedingung := .ja }.klauselGrund = .ja ∧
+    { musterVorfall with widmungswidrig := true }.klauselGrund = .ja := by decide
 
-example : musterVorfall.klauselGrund = false ∧ { musterVorfall with verschulden := true }.klauselGrund = false ∧
-    { musterVorfall with falschUnterrichtet := true }.klauselGrund = true ∧
-    { musterVorfall with pruefungVereitelt := true }.klauselGrund = true := by decide
-
-/-- Verschulden allein ist kein Grund, und es nimmt keinen weg: Mehr Verschulden macht nie aus einem Grund keinen. -/
-theorem verschulden_monoton (v : Vorfall) (h : v.klauselGrund = true) :
-    { v with verschulden := true }.klauselGrund = true := by
-  obtain ⟨a, b, c, d, e, f, g⟩ := v
-  revert h
-  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> cases g <;> decide
+/-- Das Verschulden an der Verspätung trägt nicht die verletzte Bedingung und umgekehrt. -/
+example : musterVorfall.klauselGrund = .nein ∧
+    { musterVorfall with
+        verspaetet := true, verschuldenVerspaetung := .nein, verschuldenBedingung := .ja }.klauselGrund = .nein ∧
+    { musterVorfall with
+        bedingungVerletzt := true, verschuldenBedingung := .nein, verschuldenVerspaetung := .ja }.klauselGrund = .nein ∧
+    { musterVorfall with falschUnterrichtet := true }.klauselGrund = .ja ∧
+    { musterVorfall with pruefungVereitelt := true }.klauselGrund = .ja := by decide
 
 end AustrianLawLean.FreiwG.Fonds

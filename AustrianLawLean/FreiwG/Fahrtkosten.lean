@@ -22,6 +22,7 @@ Zitate:
 ## Lesarten
 
 * **„Anspruchsberechtigten Teilnehmenden“:** Wer anspruchsberechtigt ist, sagt § 13a nicht; das ist eine Wertung.
+* **„Notwendigen Fahrtkosten“:** Ob eine Fahrt notwendig ist, ist eine Wertung.
 * **Netzkarte:** Ist eine bundesweit gültige Netzkarte zur Verfügung gestellt, gilt der Ersatz als abgegolten:
   `bar` (ein weiterer Geldersatz) ist dann ausgeschlossen.
 * **Vor dem 1. 10. 2023** gab es § 13a in diesem Gesetz nicht: `none`.
@@ -81,6 +82,10 @@ structure Fahrt where
   notstandFortsetzung : Bool
   /-- Anspruchsberechtigt (Wertung). -/
   berechtigt : Wertung := .offen
+  /-- Abs 1: Die Fahrtkosten sind »notwendig« (Wertung). -/
+  notwendig : Wertung := .offen
+  /-- Die Fahrt wurde auf Kosten des Bundes benützt (Ersatz geleistet oder Karte bezahlt). -/
+  aufKostenDesBundes : Bool
   /-- Verkehrsmittel. -/
   verkehrsmittel : Verkehrsmittel
   /-- Zweck. -/
@@ -99,7 +104,7 @@ def voraussetzungen (stichtag : Datum) (f : Fahrt) : Option Wertung :=
   if Datum.lt stichtag ⟨2023, 10, 1⟩ then none
   else some (
     if freifahrt f.dienst f.ort f.notstandFortsetzung && f.waehrendEinsatz && f.imInland &&
-        f.verkehrsmittel == .oeffentlich && f.zweck != .privat then f.berechtigt
+        f.verkehrsmittel == .oeffentlich && f.zweck != .privat then Wertung.und f.berechtigt f.notwendig
     else .nein)
 
 /-- § 13a Abs 3: Ist ein Geldersatz neben einer Netzkarte zu leisten? Mit Netzkarte nie; sonst wie die
@@ -107,18 +112,18 @@ def voraussetzungen (stichtag : Datum) (f : Fahrt) : Option Wertung :=
 def bar (stichtag : Datum) (netzkarte : Bool) (f : Fahrt) : Option Wertung :=
   (voraussetzungen stichtag f).map fun w => if netzkarte then .nein else w
 
-/-- § 13a Abs 4: Fahrpreis in Cent, den die Teilnehmerin oder der Teilnehmer dem Bund ersetzen muss, wenn die
-    Voraussetzungen für eine kostenlose Benützung nicht vorlagen; `none`, solange das offen ist oder vor dem
-    1. 10. 2023. -/
+/-- § 13a Abs 4: Fahrpreis in Cent, den die Teilnehmerin oder der Teilnehmer dem Bund ersetzen muss. Ersetzt wird nur
+    der »hierfür geleistete« Fahrpreis: Wurde die Fahrt nicht auf Kosten des Bundes benützt, ist nichts zu ersetzen.
+    `none`, solange die Voraussetzungen offen sind oder vor dem 1. 10. 2023. -/
 def rueckersatzCent (stichtag : Datum) (f : Fahrt) (preisCent : Nat) : Option Nat :=
   match voraussetzungen stichtag f with
-  | some .nein => some preisCent
+  | some .nein => some (if f.aufKostenDesBundes then preisCent else 0)
   | some .ja => some 0
   | _ => none
 
 /-- Eine Fahrt eines Sozialjahres vom Wohnsitz zur Einsatzstelle. -/
 def musterFahrt : Fahrt :=
-  { dienst := .sozialjahr, ort := .inland, notstandFortsetzung := false, berechtigt := .ja,
+  { dienst := .sozialjahr, ort := .inland, notstandFortsetzung := false, berechtigt := .ja, notwendig := .ja, aufKostenDesBundes := true,
     verkehrsmittel := .oeffentlich, zweck := .wohnsitzEinsatzort, imInland := true, waehrendEinsatz := true,
     krankOderFreigestellt := false }
 
@@ -147,6 +152,8 @@ example : voraussetzungen ⟨2023, 9, 30⟩ musterFahrt = none ∧
     voraussetzungen ⟨2026, 1, 1⟩ { musterFahrt with imInland := false } = some .nein ∧
     voraussetzungen ⟨2026, 1, 1⟩ { musterFahrt with waehrendEinsatz := false } = some .nein ∧
     voraussetzungen ⟨2026, 1, 1⟩ { musterFahrt with berechtigt := .offen } = some .offen ∧
+    voraussetzungen ⟨2026, 1, 1⟩ { musterFahrt with notwendig := .offen } = some .offen ∧
+    voraussetzungen ⟨2026, 1, 1⟩ { musterFahrt with notwendig := .nein } = some .nein ∧
     voraussetzungen ⟨2026, 1, 1⟩ { musterFahrt with dienst := .gedenkdienst, ort := .ausland } = some .nein ∧
     voraussetzungen ⟨2026, 1, 1⟩ { musterFahrt with dienst := .friedensdienst, notstandFortsetzung := true } =
       some .ja := by decide
@@ -154,6 +161,7 @@ example : voraussetzungen ⟨2023, 9, 30⟩ musterFahrt = none ∧
 example : bar ⟨2026, 1, 1⟩ false musterFahrt = some .ja ∧ bar ⟨2026, 1, 1⟩ true musterFahrt = some .nein ∧
     rueckersatzCent ⟨2026, 1, 1⟩ musterFahrt 500 = some 0 ∧
     rueckersatzCent ⟨2026, 1, 1⟩ { musterFahrt with zweck := .privat } 500 = some 500 ∧
+    rueckersatzCent ⟨2026, 1, 1⟩ { musterFahrt with zweck := .privat, aufKostenDesBundes := false } 500 = some 0 ∧
     rueckersatzCent ⟨2026, 1, 1⟩ { musterFahrt with berechtigt := .offen } 500 = none ∧
     rueckersatzCent ⟨2023, 9, 30⟩ musterFahrt 500 = none := by decide
 

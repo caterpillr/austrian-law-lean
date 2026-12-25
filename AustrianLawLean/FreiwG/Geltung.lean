@@ -21,6 +21,8 @@ Zitate:
 * **„Mit dem der Kundmachung folgenden Tag“ (Abs 10 und 11):** BGBl. I Nr. 23/2020 wurde am 4. April 2020
   kundgemacht; die Fassung des § 27 mit Z 2 steht im RIS ab 5. April 2020 (`NOR40222456`). Diesen Tag nimmt das
   Modell.
+* **Beginn der Gleichstellung (Abs 4):** Abs 4 nennt nur das Ende; das Modell lässt sie mit dem Inkrafttreten des
+  Abschnitts 4 am 1. 1. 2016 (Abs 3) beginnen (**Lesart**).
 * **Rückwirkung (Abs 15):** Das Modell beantwortet, was heute für einen Tag gilt, nicht, was an diesem Tag schon
   kundgemacht war.
 
@@ -53,7 +55,7 @@ open Grundlagen
 def gesetzGilt (t : Datum) : Bool := Datum.le ⟨2012, 6, 1⟩ t
 
 /-- § 46 Abs 4: Gilt ein am 31. 12. 2015 nach dem ZDG anerkannter Träger am Tag `t` als Träger nach Abschnitt 4?
-    Die Gleichstellung beginnt mit Abschnitt 4a (1. 1. 2016, Abs 3) und endet mit dem 31. 12. 2018. -/
+    Sie endet mit dem 31. 12. 2018; der Beginn am 1. 1. 2016 ist Lesart (siehe Dateikopf). -/
 def altTraegerGilt (am31Dezember2015Anerkannt : Bool) (t : Datum) : Bool :=
   am31Dezember2015Anerkannt && Datum.le ⟨2016, 1, 1⟩ t && Datum.le t ⟨2018, 12, 31⟩
 
