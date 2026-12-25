@@ -123,3 +123,7 @@ Nach der Review-Behebung neu gelaufen; die Zahlen stehen im Abschnitt „Erledig
   StPO.
 * Der Vermerk des RIS zu § 157 Abs 2 StPO ist am Bundesgesetzblatt geprüft; die Seite
   `site/fehler/stpo-157-abs-2-einfuegung-gespeicherte.md` steht, ein Issue ist nicht angelegt.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `61326dc26`: alle Spalten 0, Negativkontrollen nicht gelaufen (kein Prüfcode geändert).
