@@ -5,7 +5,7 @@ import AustrianLawLean.BgldLBG.Strafen
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 10000963, Fassung vom 25. Dezember 2026, CC BY 4.0.
+Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 10000519, Fassung vom 25. Dezember 2026, CC BY 4.0.
 **§ 46** (`LSB40005716`, in Kraft seit 1. Jänner 2004).
 
 **§ 46:** „Zuwiderhandlungen gegen die Bestimmungen dieses Gesetzes und der zu seiner Durchführung erlassenen Verordnungen

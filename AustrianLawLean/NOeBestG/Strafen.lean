@@ -5,7 +5,7 @@ import AustrianLawLean.BgldLBG.Strafen
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, NÖ Bestattungsgesetz 2007, LGBl. 9480, Gesetzesnummer 20000825, Fassung vom 25. Dezember 2026, CC BY 4.0.
+Quelle: RIS, NÖ Bestattungsgesetz 2007, LGBl. 9480, Gesetzesnummer 20000968, Fassung vom 25. Dezember 2026, CC BY 4.0.
 **§ 40** (`LNO40046263`, in Kraft seit 11. Februar 2020).
 
 **§ 40 Abs 2:** „Verwaltungsübertretungen 1. nach Abs. 1 Z 1 bis 11 und Z 13 bis 15 sind mit einer Geldstrafe bis zu

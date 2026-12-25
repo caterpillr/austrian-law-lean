@@ -5,7 +5,7 @@ import AustrianLawLean.BgldLBG.Grab
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, NÖ Bestattungsgesetz 2007, LGBl. 9480, Gesetzesnummer 20000825, Fassung vom 25. Dezember 2026, CC BY 4.0.
+Quelle: RIS, NÖ Bestattungsgesetz 2007, LGBl. 9480, Gesetzesnummer 20000968, Fassung vom 25. Dezember 2026, CC BY 4.0.
 § 11 (`LNO40014724`), § 19 (`LNO40014732`), § 27 (`LNO40014740`), § 28 (`LNO40014741`), § 29 (`LNO40014742`),
 § 33 (`LNO40014746`), alle in dieser Fassung in Kraft seit 7. Juli 2015; § 30 (`LNO40009951`), in Kraft seit 1. Jänner 2015.
 
