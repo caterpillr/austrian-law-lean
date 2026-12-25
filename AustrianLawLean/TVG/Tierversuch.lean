@@ -57,8 +57,8 @@ Dokument nicht mehr abgedruckt, `verbotsgrundAm` sagt deshalb für Tage bis dahi
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "TierversuchsG 2012" --gericht Vwgh` am 25. Dezember 2026: fünf Rechtssätze; keiner davon betrifft die §§ 1, 2
-und 4 bis 15 (sie betreffen § 26 Abs 2 und § 27, § 42 und die Behördenzuständigkeit des § 2 Z 8). OGH und VfGH: siehe
+Abfrage `ris.py judikatur "TierversuchsG 2012" --gericht Vwgh` am 25. Dezember 2026: fünf Rechtssätze; keiner davon legt die §§ 4 bis 15
+aus. Ro 2019/10/0019 nennt die §§ 1 und 2 zur Behördenzuständigkeit (§ 2 Z 8). OGH und VfGH: siehe
 `TVG/Genehmigung.lean`.
 
 ## Befunde
@@ -66,16 +66,17 @@ und 4 bis 15 (sie betreffen § 26 Abs 2 und § 27, § 42 und die Behördenzustä
 * **Eine Notsituation hebt die Voraussetzungen des § 7 Abs 2 und 3 auf, nicht den Abs 1 (`notsituation_nur_abs2_3`):** Auch dann darf nur
   unter geringstmöglichen Schmerzen, Leiden und Ängsten getötet werden.
 * **Große Menschenaffen sind ohne Ausnahme ausgeschlossen (`menschenaffen_nie`):** Weder § 12 noch § 13 helfen.
-* **Die Ausnahme des § 9 Abs 2 setzt Z 2 bis 4 voraus (`erneuteVerwendungAbs2_ohne_erholung`):** Sie weicht nur von Z 1 ab.
+* **Die Ausnahme des § 9 Abs 2 setzt Z 2 bis 4 voraus (`erneuteVerwendungAbs2_ohne_z2_bis_z4`):** Sie weicht nur von Z 1 ab.
 
 ## Nicht modelliert
 
 * § 2 Z 2 bis 10 (Begriffe, als Eingaben verwendet), § 3 Abs 2 und 3 (Zuordnung der Schweregrade), § 6 Abs 1 Z 1 bis 3 und 7 bis 10 sowie
   Abs 2 und 3 (Gestaltungsgrundsätze ohne eigene Rechtsfolge in Zahlen).
+* § 10 Abs 2 Satz 2 (Auswilderungsprogramm für wildlebende Tiere, „gegebenenfalls“).
 * Die Verordnungen nach § 43 (zulässige Tötungsmethoden, Liste der eigens zu züchtenden Arten, als überholt erklärte Methoden).
 -/
 
--- Modultabelle: §§ 1, 2, 4 bis 15 TVG 2012 | `menschenaffen_nie`, `notsituation_nur_abs2_3`, `erneuteVerwendungAbs2_ohne_erholung`
+-- Modultabelle: §§ 1, 2, 4 bis 15 TVG 2012 | `menschenaffen_nie`, `notsituation_nur_abs2_3`, `erneuteVerwendungAbs2_ohne_z2_bis_z4`
 
 namespace AustrianLawLean.TVG
 
@@ -148,7 +149,7 @@ structure Verbotsfall where
   nachkommeGefangenschaft : Bool
   /-- Z 6 und 7: aus einer sich selbst erhaltenden Kolonie bezogen. -/
   ausSelbsterhaltenderKolonie : Bool
-  /-- Z 7 lit b: fünf Jahre nach der Durchführbarkeitsstudie abgelaufen und dort keine längere Frist empfohlen. -/
+  /-- Z 7 lit b: die Frist ist abgelaufen: fünf Jahre nach Veröffentlichung der Durchführbarkeitsstudie, oder die dort empfohlene längere. -/
   primatenFristAbgelaufen : Wertung
   /-- Z 8: starke, voraussichtlich lang anhaltende, nicht linderbare Schmerzen, Leiden oder Ängste. -/
   schwerNichtLinderbar : Wertung
@@ -179,9 +180,11 @@ def z6 (f : Verbotsfall) : Bool :=
 def z7 (f : Verbotsfall) : Wertung :=
   und (ofBool (f.andererPrimat && !f.nachkommeGefangenschaft && !f.ausSelbsterhaltenderKolonie)) f.primatenFristAbgelaufen
 
-/-- Z 8: schwer und nicht linderbar, außer (erforderlich und keine Primaten). -/
+/-- Z 8: schwer und nicht linderbar, außer (erforderlich und keine Primaten). Weißohrseidenäffchen und andere Primaten zählen immer als
+    Primaten, auch wenn `mitPrimaten` nicht gesetzt ist. -/
 def z8 (f : Verbotsfall) : Wertung :=
-  und f.schwerNichtLinderbar (nicht (und f.wissenschaftlichErforderlich (ofBool (!f.mitPrimaten))))
+  und f.schwerNichtLinderbar (nicht (und f.wissenschaftlichErforderlich
+    (ofBool (!(f.mitPrimaten || f.weissohrseidenaffe || f.andererPrimat)))))
 
 /-- Z 9: ohne Betäubung und entweder schwere Verletzungen oder Substanzen gegen die Schmerzäußerung. -/
 def z9 (f : Verbotsfall) : Wertung :=
@@ -259,12 +262,10 @@ def toetungZulaessig (t : Toetung) : Wertung :=
     Zweck unvereinbar ist. -/
 def ohneBetaeubungZulaessig (traumatischer unvereinbar : Wertung) : Wertung := oder traumatischer unvereinbar
 
-/-- § 8 Abs 3: ist bei Substanzen gegen die Schmerzäußerung eine wissenschaftliche Begründung mit dem Antrag vorzulegen? -/
-def begruendungNachAbs3 (substanzen : Bool) : Bool := substanzen
-
 /-! ## Erneute Verwendung (§ 9 Abs 2) -/
 
-/-- § 9 Abs 2: darf die Behörde abweichend von Abs 1 Z 1 genehmigen? `anzahlSchwer` ist die Zahl der früheren Versuche mit starken
+/-- § 9 Abs 2: darf die Behörde abweichend von Abs 1 Z 1 genehmigen? Vorausgesetzt ist, dass Abs 1 greift (auch andere Tiere kommen in
+    Betracht, `erneuteVerwendung`). `anzahlSchwer` ist die Zahl der früheren Versuche mit starken
     Schmerzen, schweren Ängsten oder vergleichbaren Leiden. Die übrigen Voraussetzungen des Abs 1 (Z 2 bis 4) bleiben. -/
 def erneuteVerwendungAbs2 (anzahlSchwer : Nat) (tieraerztlichUntersucht ausnahmefall : Bool)
     (neu : Schwere) (wiederhergestellt empfehlung : Bool) : Wertung :=
@@ -366,14 +367,14 @@ theorem notsituation_nur_abs2_3 (w : Wertung) (o s m a : Bool) :
     toetungZulaessig ⟨w, o, s, m, a, true⟩ = w := by
   cases w <;> rfl
 
-/-- § 9 Abs 2 hilft nicht über fehlende Erholung, fehlende Empfehlung oder einen schweren neuen Versuch hinweg. -/
-theorem erneuteVerwendungAbs2_ohne_erholung (n : Nat) (u a : Bool) (s : Schwere) (e : Bool) :
-    erneuteVerwendungAbs2 n u a s false e = .nein := by
-  cases s <;> rfl
+/-- § 9 Abs 2 hilft nicht über fehlende Erholung (Z 2), einen schweren neuen Versuch (Z 3) oder eine fehlende Empfehlung (Z 4) hinweg. -/
+theorem erneuteVerwendungAbs2_ohne_z2_bis_z4 (n : Nat) (u a w e : Bool) (s : Schwere)
+    (h : s = .schwer ∨ w = false ∨ e = false) : erneuteVerwendungAbs2 n u a s w e = .nein := by
+  rcases h with h | h | h <;> subst h <;> simp [erneuteVerwendungAbs2]
 
 /-- Grundlagenforschung rechtfertigt bei gefährdeten Primaten keinen Versuch (§ 13 Abs 2), bei anderen Primaten kann sie es. -/
 theorem grundlagenforschung_gefaehrdete_primaten (s : Bool) (b a : Wertung) :
-    primatenVersuch false true .grundlagenforschung s b a = .nein := by
+    primatenVersuch false true .grundlagenforschung s b a = .nein ∧ primatenVersuch false false .grundlagenforschung s b a = b := by
   simp [primatenVersuch, primatenZweck]
 
 /-! ## Beispiele -/
@@ -430,7 +431,6 @@ example : toetungZulaessig ⟨.ja, true, true, false, true, false⟩ = .ja := by
 example : toetungZulaessig ⟨.nein, false, false, false, false, true⟩ = .nein := by decide
 example : ohneBetaeubungZulaessig .nein .nein = .nein := by decide
 example : ohneBetaeubungZulaessig .nein .ja = .ja := by decide
-example : begruendungNachAbs3 true = true ∧ begruendungNachAbs3 false = false := by decide
 example : erneuteVerwendungAbs2 1 true true .gering true true = .ja := by decide
 example : erneuteVerwendungAbs2 2 true true .gering true true = .nein := by decide
 example : freilassungZulaessig .ja .ja .nein = .nein := by decide

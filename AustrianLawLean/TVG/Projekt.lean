@@ -32,7 +32,7 @@ in der heutigen Fassung (sechs Wochen, sechs Monate) gilt erst seit 1. Jänner 2
 * **§ 28 Abs 1 und 2:** „Bei Änderungen von Projekten, die sich nachteilig auf das Wohlergehen der Tiere auswirken können, ist ein neuer
   Antrag gemäß § 26 Abs. 2 bei der zuständigen Behörde einzubringen.“ / „Die zuständige Behörde kann die Genehmigung widerrufen, wenn das
   Projekt nicht gemäß der Genehmigung durchgeführt wird und dem Mangel nicht innerhalb einer von der Behörde gesetzten Frist abgeholfen wird.“
-* **§ 31 Abs 1, 1a und 3:** Zusammenfassungen „innerhalb von sechs Wochen nach Genehmigung“, das Bundesministerium „spätestens sechs Monate
+* **§ 31 Abs 1 und 3:** Zusammenfassungen „innerhalb von sechs Wochen nach Genehmigung“, das Bundesministerium „spätestens sechs Monate
   nach Genehmigung“; Verwender: „mindestens drei Jahre nach Ablauf der Geltungsdauer der Genehmigung aufzubewahren“.
 
 ## Lesarten
@@ -52,6 +52,8 @@ in der heutigen Fassung (sechs Wochen, sechs Monate) gilt erst seit 1. Jänner 2
   Projektleitung zu enthalten (§ 26 Abs 2 Z 2), und Fragen zu deren Genehmigung können für die Genehmigungsfähigkeit eines Projektteils
   Bedeutung haben. Das Modell führt die Projektleitung deshalb als eigene Angabe (`antragVollstaendig`).
 
+VwGH Ra 2020/10/0124 (ECLI:AT:VWGH:2022:RA2020100124.L02) nennt die §§ 26 bis 31 nur für die Übergangsfälle (`TVG/Uebergang.lean`).
+
 ## Befunde
 
 * **Ohne Zusammenfassung oder Erklärung zu Ersatzmethoden ist der Antrag unvollständig (`antrag_braucht_alle`):** Fehlt eine der Angaben
@@ -60,7 +62,7 @@ in der heutigen Fassung (sechs Wochen, sechs Monate) gilt erst seit 1. Jänner 2
 ## Nicht modelliert
 
 * § 26 Abs 6 (Inhalt des Bescheids) und Abs 8 (Ausnahmen vom § 4 Z 8), § 28 Abs 3 (Ausführung des Widerrufs), §§ 29 und 30 Abs 3 (Inhalt der
-  Beurteilung; die Entscheidung zur rückblickenden Bewertung steht in `TVG/Genehmigung.lean`), § 31 Abs 2, 4 und 5.
+  Beurteilung; die Entscheidung zur rückblickenden Bewertung steht in `TVG/Genehmigung.lean`), § 31 Abs 1a, 2, 4 und 5.
 -/
 
 -- Modultabelle: §§ 26, 27, 28, 31, 42 Abs 7 TVG 2012 | `antrag_braucht_alle`, `genehmigung_nur_mit_positiver_beurteilung`
@@ -92,11 +94,14 @@ def katalogPflicht (veroeffentlicht : Option Datum) (antragstag : Datum) : Wertu
     else if antragstag == v.plusMonate 6 then .offen
     else .ja
 
-/-- § 26 Abs 2: ist der Antrag vollständig? Z 1 bis 7 immer; Z 8 nach `katalogPflicht`. -/
-def antragVollstaendig (a : Projektantrag) (katalog : Wertung) : Wertung :=
-  und (ofBool (a.verwender && a.projektleitung && a.einrichtungen && a.projektvorschlag && a.zusammenfassung && a.unterlagen
+/-- § 26 Abs 2 und 3: ist der Antrag vollständig? Z 1 bis 7 immer; Z 8 nach `katalogPflicht`. Liegt der vereinfachte Fall des Abs 3 vor
+    oder ist er offen (`vereinfachtAbs3`), bestimmt die Verordnung den Umfang: Ein Antrag mit allen Angaben genügt, ein kürzerer bleibt
+    `offen`. -/
+def antragVollstaendig (a : Projektantrag) (katalog vereinfacht : Wertung) : Wertung :=
+  let voll := und (ofBool (a.verwender && a.projektleitung && a.einrichtungen && a.projektvorschlag && a.zusammenfassung && a.unterlagen
       && a.erklaerungErsatzmethoden))
     (oder (nicht katalog) (ofBool a.kriterienkatalog))
+  if voll == .ja || vereinfacht == .nein then voll else .offen
 
 /-- § 26 Abs 7: ist die Genehmigung zu erteilen? Positive Projektbeurteilung und erfüllte Anforderungen. -/
 def genehmigungZuErteilen (beurteilungPositiv anforderungenErfuellt : Wertung) : Wertung :=
@@ -108,11 +113,18 @@ def dauerHoechstensFuenfJahre (beginn ende : Datum) : Wertung :=
   else if ende == beginn.plusJahre 5 then .offen
   else .nein
 
-/-- § 26 Abs 1: ist die Durchführung am `tag` durch eine Genehmigung gedeckt? Sie muss vor dem Beginn erteilt sein. -/
-def durchfuehrungGedeckt (genehmigtAm : Option Datum) (versuchstag : Datum) : Bool :=
-  match genehmigtAm with
-  | none => false
-  | some g => Datum.le g versuchstag
+/-- § 26 Abs 1 und 7: deckt eine Genehmigung den Versuch am `stichtag`? Sie muss vorher erteilt, darf nicht widerrufen und nicht abgelaufen
+    sein (höchstens fünf Jahre). Bis 31. Dezember 2017 können Übergangsfälle ohne neue Genehmigung zulässig sein (§ 42): dort `offen`. -/
+def genehmigungDeckt (genehmigtAm : Option Datum) (ende stichtag : Datum) (widerrufen : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2013, 1, 1⟩ then .offen
+  else
+    let ohne : Wertung := if Datum.le stichtag ⟨2017, 12, 31⟩ then .offen else .nein
+    match genehmigtAm with
+    | none => ohne
+    | some g =>
+      if Datum.lt stichtag g then ohne
+      else if widerrufen || Datum.lt ende stichtag then .nein
+      else dauerHoechstensFuenfJahre g stichtag
 
 /-- § 26 Abs 9: dürfen mehrere gleichartige Projekte desselben Verwenders in einer Genehmigung zusammengefasst werden? -/
 def sammelgenehmigungErlaubt (gleichartig gleicherVerwender regulatorisch herstellungOderDiagnostikBewaehrt : Bool) : Bool :=
@@ -122,17 +134,21 @@ def sammelgenehmigungErlaubt (gleichartig gleicherVerwender regulatorisch herste
 inductive Ausbildung where
   | studiumMedizinPharmazieBiologie
   | studiumNaturwissenschaftBoku
+  /-- Z 1: Ausbildung auf einem in der Verordnung genannten oder gleichwertigen Gebiet. -/
   | ausbildungNachVerordnung
+  /-- Z 2 lit b: Ausbildung auf einem solchen Gebiet einer sonstigen naturwissenschaftlichen oder BOKU-Studienrichtung. -/
+  | naturwissenschaftNachVerordnung
   | keine
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 1 Z 1 und 2: sind die Voraussetzungen erfüllt? `operativ` heißt Tierversuch mit operativen Eingriffen an Wirbeltieren. Für die
-    Ausbildung nach der Verordnung ist offen, ob die Spezialkenntnisse daneben verlangt sind. -/
+    Ausbildungen nach der Verordnung ist offen, ob die Spezialkenntnisse daneben verlangt sind. -/
 def projektleitungQualifiziert (operativ : Bool) (spezialkenntnisse : Bool) (a : Ausbildung) : Wertung :=
   match a with
   | .studiumMedizinPharmazieBiologie => ofBool spezialkenntnisse
   | .studiumNaturwissenschaftBoku => ofBool (!operativ && spezialkenntnisse)
   | .ausbildungNachVerordnung => if spezialkenntnisse then .ja else .offen
+  | .naturwissenschaftNachVerordnung => if operativ then .nein else if spezialkenntnisse then .ja else .offen
   | .keine => .nein
 
 /-- § 27 Abs 1 am Stichtag: vor dem 1. Jänner 2013 galt das Gesetz 1989 (`none`). Bis 24. Juli 2020 verlangte der Text „ausreichende“ statt
@@ -145,19 +161,16 @@ def projektleitungQualifiziertAm (stichtag : Datum) (operativ spezialkenntnisse 
 def ausnahmeVonAusbildungMoeglich (operativ aufAntrag ausreichendeKenntnisse : Bool) : Bool :=
   !operativ && aufAntrag && ausreichendeKenntnisse
 
-/-- § 28 Abs 1: ist bei einer Änderung ein neuer Antrag nach § 26 Abs 2 einzubringen? -/
-def neuerAntragNoetig (koennteNachteiligSein : Wertung) : Wertung := koennteNachteiligSein
-
 /-- Ausgang des § 28 Abs 2: die Behörde darf widerrufen, oder die Bestimmung sagt dazu nichts. -/
 inductive Widerruf where
   | darfWiderrufen
   | hierNichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 2: Widerruf, wenn das Projekt nicht gemäß der Genehmigung durchgeführt wird und dem Mangel nicht innerhalb der gesetzten Frist
-    abgeholfen wird. -/
-def widerrufBefugnis (abweichend innerhalbFristAbgeholfen : Bool) : Widerruf :=
-  if abweichend && !innerhalbFristAbgeholfen then .darfWiderrufen else .hierNichtGeregelt
+/-- § 28 Abs 2: Widerruf, wenn das Projekt nicht gemäß der Genehmigung durchgeführt wird und dem Mangel nicht innerhalb der von der Behörde
+    gesetzten Frist abgeholfen wird (ohne gesetzte und abgelaufene Frist nicht). -/
+def widerrufBefugnis (abweichend fristGesetztUndAbgelaufen abgeholfen : Bool) : Widerruf :=
+  if abweichend && fristGesetztUndAbgelaufen && !abgeholfen then .darfWiderrufen else .hierNichtGeregelt
 
 /-- § 31 Abs 1 Satz 1: hat die Behörde die Zusammenfassung rechtzeitig übermittelt (sechs Wochen nach Genehmigung)? Für Genehmigungen vor dem
     1. Jänner 2021 gilt die Frist nicht (`none`). -/
@@ -181,14 +194,16 @@ def projektunterlagenVernichtbar (ablauf tag : Datum) (rueckblickendBewertet bew
 
 /-! ## Sätze -/
 
-/-- Fehlt eine der Angaben Z 1 bis 7, ist der Antrag unvollständig, wie immer es um den Kriterienkatalog steht. -/
+/-- Im normalen Fall (kein Abs 3) ist der Antrag unvollständig, sobald irgendeine der Angaben Z 1 bis 7 fehlt, wie immer es um den
+    Kriterienkatalog steht. -/
 theorem antrag_braucht_alle (a : Projektantrag) (k : Wertung)
-    (h : a.zusammenfassung = false ∨ a.erklaerungErsatzmethoden = false ∨ a.projektleitung = false) :
-    antragVollstaendig a k = .nein := by
+    (h : a.verwender = false ∨ a.projektleitung = false ∨ a.einrichtungen = false ∨ a.projektvorschlag = false ∨
+      a.zusammenfassung = false ∨ a.unterlagen = false ∨ a.erklaerungErsatzmethoden = false) :
+    antragVollstaendig a k .nein = .nein := by
   unfold antragVollstaendig
   have : (a.verwender && a.projektleitung && a.einrichtungen && a.projektvorschlag && a.zusammenfassung && a.unterlagen
       && a.erklaerungErsatzmethoden) = false := by
-    rcases h with h | h | h <;> simp [h]
+    rcases h with h | h | h | h | h | h | h <;> simp [h]
   rw [this]
   cases (oder (nicht k) (ofBool a.kriterienkatalog)) <;> rfl
 
@@ -201,12 +216,13 @@ theorem genehmigung_nur_mit_positiver_beurteilung (a : Wertung) : genehmigungZuE
 /-- Ein Antrag mit allen Angaben außer dem Kriterienkatalog. -/
 def musterAntrag : Projektantrag := ⟨true, true, true, true, true, true, true, false⟩
 
-example : antragVollstaendig musterAntrag .nein = .ja := by decide
-example : antragVollstaendig musterAntrag .ja = .nein := by decide
-example : antragVollstaendig musterAntrag .offen = .offen := by decide
-example : antragVollstaendig { musterAntrag with kriterienkatalog := true } .ja = .ja := by decide
-example : antragVollstaendig { musterAntrag with zusammenfassung := false } .nein = .nein :=
-  antrag_braucht_alle _ _ (Or.inl rfl)
+example : antragVollstaendig musterAntrag .nein .nein = .ja := by decide
+example : antragVollstaendig musterAntrag .ja .nein = .nein := by decide
+example : antragVollstaendig musterAntrag .offen .nein = .offen := by decide
+example : antragVollstaendig { musterAntrag with kriterienkatalog := true } .ja .nein = .ja := by decide
+example : antragVollstaendig { musterAntrag with zusammenfassung := false } .nein .nein = .nein :=
+  antrag_braucht_alle _ _ (by decide)
+example : antragVollstaendig { musterAntrag with zusammenfassung := false } .nein .ja = .offen := by decide
 example : katalogPflicht none ⟨2026, 1, 1⟩ = .offen := by decide
 -- Veröffentlichung 1. Juli 2015: am 31. Dezember 2015 noch nicht, am 1. Jänner 2016 offen, am 2. Jänner 2016 Pflicht
 example : katalogPflicht (some ⟨2015, 7, 1⟩) ⟨2015, 12, 31⟩ = .nein := by decide +kernel
@@ -218,9 +234,13 @@ example : genehmigungZuErteilen .nein .ja = .nein := genehmigung_nur_mit_positiv
 example : dauerHoechstensFuenfJahre ⟨2021, 3, 1⟩ ⟨2026, 2, 28⟩ = .ja := by decide +kernel
 example : dauerHoechstensFuenfJahre ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = .offen := by decide +kernel
 example : dauerHoechstensFuenfJahre ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = .nein := by decide +kernel
-example : durchfuehrungGedeckt none ⟨2026, 1, 1⟩ = false := by decide
-example : durchfuehrungGedeckt (some ⟨2026, 1, 1⟩) ⟨2026, 1, 1⟩ = true := by decide
-example : durchfuehrungGedeckt (some ⟨2026, 1, 2⟩) ⟨2026, 1, 1⟩ = false := by decide
+example : genehmigungDeckt none ⟨2030, 1, 1⟩ ⟨2026, 1, 1⟩ false = .nein := by decide
+example : genehmigungDeckt none ⟨2030, 1, 1⟩ ⟨2015, 1, 1⟩ false = .offen := by decide
+example : genehmigungDeckt (some ⟨2026, 1, 1⟩) ⟨2028, 1, 1⟩ ⟨2026, 1, 1⟩ false = .ja := by decide +kernel
+example : genehmigungDeckt (some ⟨2026, 1, 2⟩) ⟨2028, 1, 1⟩ ⟨2026, 1, 1⟩ false = .nein := by decide +kernel
+example : genehmigungDeckt (some ⟨2026, 1, 1⟩) ⟨2028, 1, 1⟩ ⟨2027, 1, 1⟩ true = .nein := by decide +kernel
+example : genehmigungDeckt (some ⟨2026, 1, 1⟩) ⟨2028, 1, 1⟩ ⟨2028, 1, 2⟩ false = .nein := by decide +kernel
+example : genehmigungDeckt (some ⟨2015, 3, 1⟩) ⟨2040, 1, 1⟩ ⟨2026, 3, 1⟩ false = .nein := by decide +kernel
 example : sammelgenehmigungErlaubt true true false true = true := by decide
 example : sammelgenehmigungErlaubt true false true true = false := by decide
 example : sammelgenehmigungErlaubt true true false false = false := by decide
@@ -233,9 +253,11 @@ example : projektleitungQualifiziert false true .keine = .nein := by decide
 example : projektleitungQualifiziertAm ⟨2012, 12, 31⟩ true true .keine = none := by decide
 example : projektleitungQualifiziertAm ⟨2013, 1, 1⟩ false true .studiumNaturwissenschaftBoku = some .ja := by decide
 example : ausnahmeVonAusbildungMoeglich false true true = true ∧ ausnahmeVonAusbildungMoeglich true true true = false := by decide
-example : neuerAntragNoetig .offen = .offen := by decide
-example : widerrufBefugnis true false = .darfWiderrufen := by decide
-example : widerrufBefugnis true true = .hierNichtGeregelt := by decide
+example : widerrufBefugnis true true false = .darfWiderrufen := by decide
+example : widerrufBefugnis true true true = .hierNichtGeregelt := by decide
+example : widerrufBefugnis true false false = .hierNichtGeregelt := by decide
+example : projektleitungQualifiziert true true .naturwissenschaftNachVerordnung = .nein := by decide
+example : projektleitungQualifiziert false false .naturwissenschaftNachVerordnung = .offen := by decide
 -- § 31: Genehmigung am 4. Mai 2026, sechs Wochen enden am Montag, 15. Juni; sechs Monate am 4. November
 example : zusammenfassungBehoerde ⟨2026, 5, 4⟩ ⟨2026, 6, 15⟩ = some .ja := by decide +kernel
 example : zusammenfassungBehoerde ⟨2026, 5, 4⟩ ⟨2026, 6, 16⟩ = some .nein := by decide +kernel

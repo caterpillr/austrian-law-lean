@@ -18,8 +18,7 @@ Teilen (Häufigkeit, Aufbewahrung) gleich geblieben. Die Übergangsbestimmungen 
 
 ## Modellierte Bestimmungen
 
-* **§ 16 Abs 1, 4 und 5 (Genehmigung und Änderungen):** „Die Tätigkeit von Züchtern, Lieferanten und Verwendern bedarf einer Genehmigung der
-  zuständigen Behörde.“ / „Änderungen in Bezug auf die in Abs. 2 genannten Angaben sind der zuständigen Behörde schriftlich anzuzeigen.“ /
+* **§ 16 Abs 4 und 5 (Änderungen):** „Änderungen in Bezug auf die in Abs. 2 genannten Angaben sind der zuständigen Behörde schriftlich anzuzeigen.“ /
   „Erhebliche Änderungen der Struktur oder Funktionsweise gemäß Abs. 2 Z 4, die sich nachteilig auf das Wohlergehen der Tiere auswirken
   könnten, bedürfen einer Genehmigung der zuständigen Behörde.“
 * **§ 19 Abs 2 und 3 (Ausbildung und Aufsicht).**
@@ -49,7 +48,9 @@ Teilen (Häufigkeit, Aufbewahrung) gleich geblieben. Die Übergangsbestimmungen 
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "TierversuchsG 2012" --gericht Vwgh` am 25. Dezember 2026: keiner der fünf Rechtssätze betrifft die §§ 16 bis 24 oder 32.
+Abfrage `ris.py judikatur "TierversuchsG 2012" --gericht Vwgh` am 25. Dezember 2026: VwGH Ra 2020/10/0124 (14. 3. 2022,
+ECLI:AT:VWGH:2022:RA2020100124.L02) wendet die §§ 16 und 18 auf Übergangsfälle nach § 42 Abs 4 an (siehe `TVG/Uebergang.lean`); zu den
+§§ 19 bis 24 und 32 fand sich nichts.
 
 ## Befunde
 
@@ -60,7 +61,8 @@ Abfrage `ris.py judikatur "TierversuchsG 2012" --gericht Vwgh` am 25. Dezember 2
 ## Nicht modelliert
 
 * § 17 (Widerruf; Auswahl zwischen den Maßnahmen ohne Rechenregel), § 18 (Anforderungen an Anlagen: Verordnung nach § 43), § 21 Abs 4
-  (Aufgaben), § 22 Abs 1 und 4 sowie § 23 Abs 1 und 2 (Inhalt der Aufzeichnungen), § 25 (Pflege; Verordnung), § 32 Abs 1 und 5 (Befugnisse),
+  (Aufgaben), § 20 Abs 2 (Berichte an das Gremium), § 21 Abs 2 (Aufgaben ohne Gremium), § 23 Abs 3 Satz 2
+  (Mitgabe der Informationen), § 24 Abs 4 (Begründung auf Anfrage), § 22 Abs 1 und 4 sowie § 23 Abs 1 und 2 (Inhalt der Aufzeichnungen), § 25 (Pflege; Verordnung), § 32 Abs 1 und 5 (Befugnisse),
   §§ 33 bis 38.
 -/
 
@@ -78,9 +80,6 @@ inductive Rolle where
   | lieferant
   | verwender
   deriving DecidableEq, Repr
-
-/-- § 16 Abs 1: ohne Genehmigung darf die Tätigkeit nicht ausgeübt werden. -/
-def betriebZulaessig (genehmigt : Bool) : Bool := genehmigt
 
 /-- Die Folge einer Änderung nach § 16 Abs 4 und 5. -/
 inductive Aenderungsfolge where
@@ -104,13 +103,14 @@ inductive Taetigkeit where
   | toetung
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 2 und 3: darf die Tätigkeit ausgeübt werden? Ohne Ausbildung nie (Abs 2). Die Durchführung nur unter Verantwortung oder Aufsicht
-    einer Projektleitung; Pflege und Töten nur unter Aufsicht, bis die Sachkunde nachgewiesen ist. Die Gestaltung ist an Abs 3 nicht gebunden
-    (sie ist Sache der Projektleitung, `TVG/Projekt.lean`). -/
-def taetigkeitZulaessig (t : Taetigkeit) (ausgebildet unterProjektleitung unterAufsichtNachAbs1 sachkundeNachgewiesen : Bool) : Bool :=
+/-- § 19 Abs 2 und 3, § 27 Abs 2: darf die Tätigkeit ausgeübt werden? Ohne Ausbildung nie (§ 19 Abs 2). Die Durchführung nur unter
+    Verantwortung oder Aufsicht einer Projektleitung; die Gestaltung von Versuchen und Projekten ist die Tätigkeit der Projektleitung und
+    braucht deren Genehmigung (§ 27 Abs 1 und 2); Pflege und Töten nur unter Aufsicht, bis die Sachkunde nachgewiesen ist. -/
+def taetigkeitZulaessig (t : Taetigkeit) (ausgebildet unterProjektleitung unterAufsichtNachAbs1 sachkundeNachgewiesen
+    alsProjektleitungGenehmigt : Bool) : Bool :=
   ausgebildet && (match t with
     | .durchfuehrung => unterProjektleitung
-    | .gestaltung => true
+    | .gestaltung => alsProjektleitungGenehmigt
     | .pflege | .toetung => sachkundeNachgewiesen || unterProjektleitung || unterAufsichtNachAbs1)
 
 /-- § 20 Abs 1 am Stichtag: Ab 25. Juli 2020 ist die Spezialistin nur dann ausreichend, wenn dies geeigneter ist; davor genügte sie ohne
@@ -164,23 +164,39 @@ def jahresmeldungRechtzeitig (berichtsjahr : Nat) (tag : Datum) : Wertung :=
   if berichtsjahr < 2013 then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨berichtsjahr + 1, 3, 1⟩ tag
 
+/-- Wie das Tier zum Betrieb kam (§ 24 Abs 2 und 3). -/
+inductive Uebergabe where
+  | keine
+  /-- Abs 2: vor dem Absetzen übernommen, vorher zu kennzeichnen war praktisch nicht möglich. -/
+  | vorAbsetzenKennzeichnungUnmoeglich
+  /-- Abs 3: nach dem Absetzen ungekennzeichnet aufgenommen. -/
+  | nachAbsetzenUngekennzeichnet
+  deriving DecidableEq, Repr
+
 /-- Zustand der Kennzeichnung nach § 24. -/
 inductive Kennzeichnung where
   | noch_nicht_faellig
   | erfuellt
   | offenAmAbsetztag
   | verletzt
+  /-- Abs 2: der Empfänger führt Aufzeichnungen (mit Muttertieren), bis die Tiere gekennzeichnet sind. -/
+  | aufzeichnungenBisKennzeichnung
+  /-- Abs 3: so bald als möglich zu kennzeichnen; eine Tageszahl nennt das Gesetz nicht. -/
+  | sobaldAlsMoeglich
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 1 für Hunde, Katzen und nichtmenschliche Primaten: dauerhaft und individuell spätestens beim Absetzen. `kennzeichnung` ist der
-    Tag der Kennzeichnung (`none`: nicht gekennzeichnet). -/
-def kennzeichnungsStand (absetzen heute : Datum) (kennzeichnung : Option Datum) : Kennzeichnung :=
-  match kennzeichnung with
-  | some k =>
+/-- § 24 Abs 1 bis 3 für Hunde, Katzen und nichtmenschliche Primaten: dauerhaft und individuell spätestens beim Absetzen, mit den Regeln
+    für übernommene Tiere. `kennzeichnung` ist der Tag der Kennzeichnung (`none`: nicht gekennzeichnet). -/
+def kennzeichnungsStand (u : Uebergabe) (absetzen heute : Datum) (kennzeichnung : Option Datum) : Kennzeichnung :=
+  match u, kennzeichnung with
+  | .vorAbsetzenKennzeichnungUnmoeglich, none => .aufzeichnungenBisKennzeichnung
+  | .vorAbsetzenKennzeichnungUnmoeglich, some _ => .erfuellt
+  | .nachAbsetzenUngekennzeichnet, _ => .sobaldAlsMoeglich
+  | .keine, some k =>
     if Datum.lt k absetzen then .erfuellt
     else if k == absetzen then .offenAmAbsetztag
     else .verletzt
-  | none =>
+  | .keine, none =>
     if Datum.lt heute absetzen then .noch_nicht_faellig
     else if heute == absetzen then .offenAmAbsetztag
     else .verletzt
@@ -213,17 +229,17 @@ theorem gremium_ab_fuenf_arbeitnehmern (r : Rolle) (a t : Nat) (h : 5 ≤ a) : g
 
 example : gremiumPflicht .verwender 7 3 = true := gremium_ab_fuenf_arbeitnehmern .verwender 7 3 (by decide)
 example : gremiumPflicht .verwender 0 (51 + 10) = true := gremium_tierzahl_genuegt 10
-example : betriebZulaessig false = false ∧ betriebZulaessig true = true := by decide
 example : aenderungsfolge true true true = .genehmigungNoetig := by decide
 example : aenderungsfolge true true false = .anzeigeNoetig := by decide
 example : aenderungsfolge false false true = .hierNichtGeregelt := by decide
-example : taetigkeitZulaessig .durchfuehrung true false true true = false := by decide
-example : taetigkeitZulaessig .durchfuehrung true true false false = true := by decide
-example : taetigkeitZulaessig .pflege true false true false = true := by decide
-example : taetigkeitZulaessig .toetung true false false false = false := by decide
-example : taetigkeitZulaessig .toetung true false false true = true := by decide
-example : taetigkeitZulaessig .gestaltung true false false false = true := by decide
-example : taetigkeitZulaessig .pflege false true true true = false := by decide
+example : taetigkeitZulaessig .durchfuehrung true false true true false = false := by decide
+example : taetigkeitZulaessig .durchfuehrung true true false false false = true := by decide
+example : taetigkeitZulaessig .pflege true false true false false = true := by decide
+example : taetigkeitZulaessig .toetung true false false false false = false := by decide
+example : taetigkeitZulaessig .toetung true false false true false = true := by decide
+example : taetigkeitZulaessig .gestaltung true true true true false = false := by decide
+example : taetigkeitZulaessig .gestaltung true false false false true = true := by decide
+example : taetigkeitZulaessig .pflege false true true true true = false := by decide
 -- § 20: Stichtag 24. und 25. Juli 2020
 example : tieraerztlicheBetreuungErfuellt ⟨2020, 7, 24⟩ false true .nein = some .ja := by decide
 example : tieraerztlicheBetreuungErfuellt ⟨2020, 7, 25⟩ false true .nein = some .nein := by decide
@@ -241,12 +257,15 @@ example : jahresmeldungRechtzeitig 2025 ⟨2026, 3, 1⟩ = .ja := by decide +ker
 example : jahresmeldungRechtzeitig 2025 ⟨2026, 3, 2⟩ = .offen := by decide +kernel
 example : jahresmeldungRechtzeitig 2025 ⟨2026, 3, 3⟩ = .nein := by decide +kernel
 example : jahresmeldungRechtzeitig 2012 ⟨2013, 1, 1⟩ = .offen := by decide
-example : kennzeichnungsStand ⟨2026, 5, 4⟩ ⟨2026, 5, 3⟩ none = .noch_nicht_faellig := by decide
-example : kennzeichnungsStand ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ none = .offenAmAbsetztag := by decide
-example : kennzeichnungsStand ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ none = .verletzt := by decide
-example : kennzeichnungsStand ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 3⟩) = .erfuellt := by decide
-example : kennzeichnungsStand ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 4⟩) = .offenAmAbsetztag := by decide
-example : kennzeichnungsStand ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 5⟩) = .verletzt := by decide
+example : kennzeichnungsStand .keine ⟨2026, 5, 4⟩ ⟨2026, 5, 3⟩ none = .noch_nicht_faellig := by decide
+example : kennzeichnungsStand .keine ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ none = .offenAmAbsetztag := by decide
+example : kennzeichnungsStand .keine ⟨2026, 5, 4⟩ ⟨2026, 5, 5⟩ none = .verletzt := by decide
+example : kennzeichnungsStand .keine ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 3⟩) = .erfuellt := by decide
+example : kennzeichnungsStand .keine ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 4⟩) = .offenAmAbsetztag := by decide
+example : kennzeichnungsStand .keine ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 5⟩) = .verletzt := by decide
+example : kennzeichnungsStand .vorAbsetzenKennzeichnungUnmoeglich ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ none = .aufzeichnungenBisKennzeichnung := by decide
+example : kennzeichnungsStand .vorAbsetzenKennzeichnungUnmoeglich ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 20⟩) = .erfuellt := by decide
+example : kennzeichnungsStand .nachAbsetzenUngekennzeichnet ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ none = .sobaldAlsMoeglich := by decide
 example : kontrollenErfuellt .verwender false 3 0 = some false := by decide
 example : kontrollenErfuellt .verwender false 0 1 = some true := by decide
 example : kontrollenErfuellt .zuechter true 1 0 = some true := by decide

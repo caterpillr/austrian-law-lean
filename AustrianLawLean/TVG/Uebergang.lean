@@ -34,6 +34,7 @@ Dokumenten von 2012, § 42 in der Fassung ab 11. Juli 2013 (Abs 9 trat mit Ablau
 * **1. Jänner 2018:** Der Tag ist ein Feiertag. Ob eine Genehmigung vom 2. Jänner 2018 noch „bis zum 1. Jänner 2018“ eingeholt ist, ist
   offen; einen Tag später nicht mehr.
 * **§ 42 Abs 5 und Abs 6:** Abs 5 nennt nur die Fälle der Abs 1 bis 4, nicht den Abs 6.
+* **§ 42 Abs 2:** Alte Genehmigungen von Projektleitungen bleiben gültig (keine eigene Rechnung).
 * **§ 42 Abs 3:** Die Gültigkeit endet mit Ablauf des 31. Dezember 2017; die Übergangsgenehmigung der Projektleitung (Abs 2) bleibt gültig.
 
 ## Rechtsprechung
@@ -46,7 +47,7 @@ Dokumenten von 2012, § 42 in der Fassung ab 11. Juli 2013 (Abs 9 trat mit Ablau
 ## Befunde
 
 * **Im Übergangsfall sind nur 11 der 19 Ziffern des Abs 1 strafbar (`uebergang_elf_von_neunzehn`)**, darunter nicht die Tötungsmethode (Z 2)
-  und nicht die Ausnahme vom Primatenverbot (Z 7).
+  und nicht der Verstoß gegen § 13 (nichtmenschliche Primaten, Z 7).
 * **Die Änderungsanzeige in § 39 Abs 1 Z 19 hat in § 28 Abs 1 keine Entsprechung im Wortlaut.** § 28 Abs 1 verlangt „ein neuer Antrag gemäß
   § 26 Abs. 2“, Z 19 bestraft, wer „die Anzeige von Änderungen gemäß § 28 Abs. 1 unterlässt“. Das Modell führt Z 19 als eigenen Tatbestand und
   liest die Anzeige als den neuen Antrag nicht hinein.
@@ -127,7 +128,7 @@ inductive Delikt where
   | zutrittVerweigert
   deriving DecidableEq, Repr
 
-/-- Die Ziffer und der Absatz eines Tatbestands. -/
+/-- Absatz und Ziffer eines Tatbestands. -/
 def Delikt.stelle : Delikt → Nat × Nat
   | .unzulaessigerVersuch => (1, 1) | .toetungsmethode => (1, 2) | .betaeubung => (1, 3) | .erneuteVerwendungEntgegen => (1, 4)
   | .ueberlebensentscheidung => (1, 5) | .gefaehrdeteArt => (1, 6) | .primaten => (1, 7) | .wildtiere => (1, 8)
@@ -192,13 +193,10 @@ def neueGenehmigungRechtzeitig (genehmigt : Datum) : Wertung :=
   else if genehmigt == ⟨2018, 1, 2⟩ then .offen
   else .nein
 
-/-- § 42 Abs 2: Genehmigungen von Projektleitungen nach § 7 des Gesetzes 1989 behalten ihre Gültigkeit. -/
-def alteProjektleitergenehmigungGilt (nachParagraph7Alt : Bool) : Bool := nachParagraph7Alt
-
-/-- § 42 Abs 1 und 6: darf die Tätigkeit ohne neue Genehmigung fortgeführt werden? Nur, wenn der Antrag rechtzeitig eingelangt ist, bis zur
-    Entscheidung der Behörde. -/
-def fortfuehrungBisEntscheidung (eingang : Datum) (behoerdeEntschieden : Bool) : Wertung :=
-  und (uebergangsantragRechtzeitig eingang) (ofBool (!behoerdeEntschieden))
+/-- § 42 Abs 1 und 6: darf die Tätigkeit ohne neue Genehmigung fortgeführt werden? Nur, wenn der Antrag vollständig und korrekt ausgefüllt
+    und rechtzeitig eingelangt ist, bis zur Entscheidung der Behörde. -/
+def fortfuehrungBisEntscheidung (eingang : Datum) (vollstaendigKorrekt behoerdeEntschieden : Bool) : Wertung :=
+  und (uebergangsantragRechtzeitig eingang) (ofBool (vollstaendigKorrekt && !behoerdeEntschieden))
 
 /-! ## Sätze -/
 
@@ -238,7 +236,7 @@ example : altesProjektFortfuehrbar ⟨2012, 12, 31⟩ = .nein ∧ altesProjektFo
 example : altesProjektFortfuehrbar ⟨2017, 12, 31⟩ = .ja ∧ altesProjektFortfuehrbar ⟨2018, 1, 1⟩ = .nein := by decide
 example : neueGenehmigungRechtzeitig ⟨2018, 1, 1⟩ = .ja ∧ neueGenehmigungRechtzeitig ⟨2018, 1, 2⟩ = .offen ∧
     neueGenehmigungRechtzeitig ⟨2018, 1, 3⟩ = .nein := by decide
-example : alteProjektleitergenehmigungGilt true = true ∧ alteProjektleitergenehmigungGilt false = false := by decide
-example : fortfuehrungBisEntscheidung ⟨2013, 6, 1⟩ false = .ja ∧ fortfuehrungBisEntscheidung ⟨2013, 6, 1⟩ true = .nein := by decide
+example : fortfuehrungBisEntscheidung ⟨2013, 6, 1⟩ true false = .ja ∧ fortfuehrungBisEntscheidung ⟨2013, 6, 1⟩ true true = .nein ∧
+    fortfuehrungBisEntscheidung ⟨2013, 6, 1⟩ false false = .nein := by decide
 
 end AustrianLawLean.TVG
