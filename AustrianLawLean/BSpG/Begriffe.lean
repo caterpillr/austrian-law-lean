@@ -77,7 +77,7 @@ Abgefragt: `ris.py judikatur "BSpG"` und `"BSpG §7"` sowie `"Bausparkassengeset
   für § 4).
 * Welche Einzahlungen und Vermögenszuwendungen im Innenverhältnis wirksam sind (ABGB), und die Gläubigerstellung bei
   Zession, Verpfändung oder Tod.
-* Die Verwendung der Darlehen im Ausland (§ 9 Abs 1 BSpG), Zwischendarlehen und sonstige Gelddarlehen (§ 2 BSpG).
+* Die Verwendung der Darlehen im Ausland (§ 9 Abs 1 BSpG) und die Arten der Darlehen (§ 2 BSpG): siehe `BSpG.Geschaeft`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

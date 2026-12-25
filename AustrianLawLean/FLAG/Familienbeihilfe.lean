@@ -117,14 +117,11 @@ Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
 
 ## Nicht modelliert
 
-* Die Ausnahmen und Verlängerungen der Studienzeit (Studienbehinderung, Auslandsstudium, Mutterschutz,
-  Studienwechsel nach § 17 StudFG), die Überbrückungszeiten nach lit d und e, die Verlängerungen bis zur
-  Vollendung des 25. Lebensjahres nach lit g (Präsenz-, Ausbildungs- oder Zivildienst), lit i (Geburt oder
-  Schwangerschaft), lit j (Studium mit zehn oder mehr Semestern; lit j nur teilweise) und lit k (freiwillige
-  praktische Hilfstätigkeit), die Freiwilligenjahre nach lit l (Teilnahme vor Vollendung des 24.
-  Lebensjahres), Kinder mit dauernder Erwerbsunfähigkeit (lit c), Einkommen des Kindes im Einzelnen (§ 5 Abs 1 Satz 4
-  mit den ausgenommenen Bezügen), Wohnsitz im Bundesgebiet. Die Ausschlüsse nach § 5 Abs 2 bis 4 und die
-  Ausgleichszahlung (§ 4) stehen in `FLAG/Ausland.lean`.
+* **In eigenen Modulen, hier nicht berücksichtigt:** die Verlängerung der Studienzeit (`FLAG/Studienzeit.lean`), lit d und e
+  (`FLAG/Ueberbrueckung.lean`), lit c, g, i, j und k (`FLAG/Verlaengerung.lean`), lit l (`FLAG/Freiwilligendienst.lean`), die
+  Einkommensausnahmen des § 5 Abs 1 Satz 4 und § 8 Abs 6a (`FLAG/Ausschluss.lean`).
+* Der Studienwechsel nach § 17 StudFG, Wohnsitz im Bundesgebiet. Die Ausschlüsse nach § 5 Abs 2 bis 4 und die Ausgleichszahlung
+  (§ 4) stehen in `FLAG/Ausland.lean`.
 * Zahlungsmodalitäten (§ 10 Abs 1 bis 2, 4, 5), Einmalzahlungen (§ 8 Abs 9, 10), die Anspruchsprüfung bei Kindern,
   die Adoptiv-, Stief- oder Pflegekinder sind (§ 2 Abs 3). Der Vorrang bei gemeinsamem Haushalt (§ 2a) steht in
   `FLAG/Anspruchsberechtigte.lean`, minderjährige Vollwaisen (§ 6) in `FLAG/Waisen.lean`.
@@ -357,7 +354,7 @@ inductive Anspruch where
   /-- § 2 Abs 1 lit h: erheblich behindert, unter 25, in Berufsausbildung. -/
   | behinderteBerufsausbildung
   /-- Volljährig, aber keine Berufsausbildung im Sinn des Gesetzes: Das Modell kennt keinen weiteren
-      Grund (andere Gründe, etwa lit c bis e, g bis l, sind nicht modelliert; das heißt nicht, dass kein
+      Grund (andere Gründe, etwa lit c bis e, g bis l, prüft dieses Modul nicht; das heißt nicht, dass kein
       Anspruch besteht). -/
   | keinGrundImModell
   /-- Das Alter hat die Grenze des § 2 Abs 1 lit b überschritten. -/

@@ -60,6 +60,82 @@
       "dateien": [
         "AustrianLawLean/StmkJagdG/Jagdkarte.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LST40032051",
+      "hash": "sha256:29d02cb6a2c67b4d3697fe4b026542f8266ec9b7630df33c14822dba2af079d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Wildschaden.lean"
+      ],
+      "historisch": [
+        "LST40012137"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LST40036284",
+      "hash": "sha256:ef5ac96bba32cba56f78501c02d81112cbcde5f18278f12d8336bf27a7069826",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Wildschaden.lean"
+      ],
+      "historisch": [
+        "LST40018218"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LST40034291",
+      "hash": "sha256:473d25c061424cdd2feac25d73a03d145c8440ab969bc843638bd83ffec7d6ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Wildschaden.lean"
+      ],
+      "historisch": [
+        "LST40032052",
+        "LST40018223"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LST40012146",
+      "hash": "sha256:a0458b37ed2d5ce47ca3dd81bc73dc052a3eae03045e8d38864146b60918eb9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Wildschaden.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk §64",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Wildschaden.lean"
+      ]
     }
   ]
 }

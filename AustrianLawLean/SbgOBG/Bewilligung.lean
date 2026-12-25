@@ -84,9 +84,8 @@ Vorgängergesetz `OrtsbildschutzG Slbg 1975` bei `Vwgh` 49 Treffer.
 ## Nicht modelliert
 
 * §§ 1 und 2 (Ziele und Begriffsbestimmungen): die Einordnung als Ankündigung oder Anlage ist eine Eingabe.
-* § 3 (grobe Beeinträchtigungen), § 7 Abs 2 (Verlängerung), § 8 (Entfernung), § 10 Abs 2 und 3 (Einzelbewilligung,
-  Kundmachung, drei Jahre Bauzeit), § 12 Abs 1 und 3 (Erhaltungspflicht), § 13, § 14, § 16 bis § 28 (Besichtigung, Kommission,
-  Förderung), § 29 bis § 35 (Ensembleschutz in der Stadt Salzburg).
+* § 10 Abs 3, § 13, § 14, § 17 bis § 28 (Evidenz, Kommission, Förderung), § 29 und § 35. Die §§ 3, 7 Abs 2, 8, 10 Abs 2, 12
+  Abs 1 und 16 Abs 1 stehen in `SbgOBG.Verfahren`, die §§ 30 bis 34 in `SbgOBG.Ensembleschutz`.
 * § 9 Abs 2: Welche Ziffer der Befreiungsverordnung erfüllt ist, ist eine Eingabe (`befreiungsverordnung`); ihre Merkmale
   (Ortsüblichkeit, Maße, Zahl) prüft der Aufrufer. § 39 Abs 8: § 9 alter Fassung galt nur bis zum Inkrafttreten einer
   solchen Verordnung.
@@ -209,7 +208,7 @@ def bewilligenImSchutzgebiet (tag : Datum) (beeintraechtigt wahrnehmbarkeitVermi
   geltend tag (if Wertung.oder beeintraechtigt wahrnehmbarkeitVermindert = .ja then .nein else .offen)
 
 /-- § 5 Abs 1 erster Satz: Untersagt wird, was das Ortsbild stören oder verunstalten würde; außer im Ensembleschutzgebiet der
-Stadt Salzburg, wo § 34 Abs 2 einen strengeren Maßstab setzt (nicht modelliert). `none`: vor `geltungsbeginn`. -/
+Stadt Salzburg, wo § 34 Abs 2 einen strengeren Maßstab setzt (`SbgOBG.Ensembleschutz.ankuendigungZuUntersagen`). `none`: vor `geltungsbeginn`. -/
 def zuUntersagen (tag : Datum) (stoert verunstaltet : Wertung) : Option Wertung := geltend tag (Wertung.oder stoert verunstaltet)
 
 /-- § 6 Abs 3, außerhalb des Ortsbildschutzgebiets (dort `bewilligenImSchutzgebiet`) und außerhalb des Ensembleschutzgebiets
@@ -222,7 +221,7 @@ def anlageBewilligen (tag : Datum) (stoert verunstaltet : Wertung) : Option Wert
 Anzeige; zwei Monate (§ 32 Abs 2 AVG, Lesart zum Fristende in `Ortsbild.Anzeige`); `zugestimmtAm`: ausdrückliche Zustimmung der
 Gemeinde vor Fristablauf. `imSchutzgebiet`: `none` außerhalb eines Ortsbildschutzgebiets; im Gebiet berechtigt das Schweigen
 nicht (§ 15 Abs 4), und `some w` sagt, ob eine Bewilligung erteilt ist oder eine Ausnahme des § 9 greift (`offen`, wo
-`verfahren` offen bleibt). Die Untersagungsgründe im Ensembleschutzgebiet (§ 34 Abs 2) sind nicht modelliert. Ortsübliche
+`verfahren` offen bleibt). Die Untersagungsgründe im Ensembleschutzgebiet (§ 34 Abs 2) stehen in `SbgOBG.Ensembleschutz.ankuendigungZuUntersagen`. Ortsübliche
 Veranstaltungsankündigungen dürfen schon ab der Anzeige angebracht werden; wird eine solche untersagt, gilt das bis zum
 Tag vor der Untersagung, danach ist offen. `none`: Anzeige vor `geltungsbeginn`. -/
 def darfAnbringen (imSchutzgebiet : Option Wertung) (eingang : Datum) (untersagtAm zugestimmtAm : Option Datum)

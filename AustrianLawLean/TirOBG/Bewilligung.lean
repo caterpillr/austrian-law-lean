@@ -78,17 +78,15 @@ Länder und sind nicht gelesen). `Vwgh`, `SOG Tir 2003` (Vorgängergesetz): 2 Tr
 
 ## Nicht modelliert
 
-* § 7 Abs 1 (Bewilligungsvoraussetzungen), § 24 (Herstellung des gesetzmäßigen Zustandes), § 17 Abs 1 lit c (Änderung
-  sonstiger baulicher Anlagen).
+* § 17 Abs 1 lit c (Änderung sonstiger baulicher Anlagen). Die §§ 5 Abs 3, 7 Abs 1, 19 Abs 1 und 2, 21 Abs 3, 22 Abs 5, 23a,
+  24 und 25 stehen in `TirOBG.Verfahren`.
 * § 3 und §§ 8, 9 (Erklärung zum charakteristischen Gebäude), § 6 Abs 2 bis 4 (Ende der vorläufigen Bewilligungspflicht;
   ob sie noch läuft, sagt der Aufrufer), § 10 bis § 16
-  (Verordnung von Zonen), § 17 Abs 1 lit h bis j (Stadtmöblierung, Straßenoberflächen, öffentliche Flächen), § 19 Abs 1 und 2
-  (Bewilligungsvoraussetzungen der Gebäude, Abbruch), § 20 bis § 22, § 25 (Instandsetzung), § 26 bis § 42, § 46 bis § 48.
+  (Verordnung von Zonen), § 17 Abs 1 lit h bis j (Stadtmöblierung, Straßenoberflächen, öffentliche Flächen), § 26 bis § 42, § 46 bis § 48.
 * § 18: Die vorläufige Bewilligungspflicht ab Auflegung des Entwurfes wird mit der Lage `entwurfAufgelegt` wie § 17
   behandelt; ihr Ende nach § 18 Abs 2 (zwei Jahre) prüft der Aufrufer.
 * § 45 Abs 1 bis 4 und 6 bis 8 (Übergang bestehender Zonen, Beirat). § 45 Abs 4 nimmt § 5 bei schon erteilter Baubewilligung
   aus (Feld `baubewilligungVorErklaerung`).
-* § 5 Abs 3 (Entscheidungsfrist mit Genehmigungsfiktion für Solaranlagen bis 11 kW) und § 23a (Unionsrecht, Fristen).
 
 Keine Rechtsauskunft. Siehe README.
 -/

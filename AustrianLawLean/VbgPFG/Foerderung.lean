@@ -63,7 +63,7 @@ von 90 % und der Rest (§ 4 Abs 2) und die beiden Rückzahlungsgrößen des § 1
 
 Abfrage vom 22. Dezember 2026 (RIS, Volltextsuche ‚ParteienförderungsG‘, der Kurztitel im RIS; VfGH, VwGH, LVwG): LVwG Vorarlberg
 22. April 2026, LVwG-381-2/2025 (`ECLI:AT:LVWGVO:2026:LVwG.381.2.2025.S2`) und LVwG-381-3/2025 betreffen § 12 Abs 1 lit d und e (unrichtige
-oder unvollständige Angaben), die nicht modelliert sind. Zu den modellierten Bestimmungen wurde dabei nichts gefunden; keine Aussage dieses
+oder unvollständige Angaben); sie stehen in `VbgPFG/Sanktionen.lean`. Zu den in diesem Modul modellierten Bestimmungen wurde dabei nichts gefunden; keine Aussage dieses
 Moduls stützt sich auf eine Entscheidung.
 
 ## Befunde
@@ -78,19 +78,16 @@ Moduls stützt sich auf eine Entscheidung.
 
 ## Nicht modelliert
 
-* § 1 Abs 2 bis 6 (Begriffe) und § 1a Abs 2 bis § 1d (Wahlwerbungsbericht, zeitliche Begrenzung, Standorte, Überwachung); von § 1 ist nur
-  der Anwendungsbereich der Wahlwerbung (Abs 1 lit a) als Eingabe aufgenommen.
-* § 2 Abs 2 (Zurechnung von Abgeordneten zu einer Partei und Austritt): die Zahl der Abgeordneten ist Eingabe.
-* § 3 Abs 1 (Gesamthöhe nach dem Landesbudget), § 3 Abs 4 (Zweckbindung), § 3 Abs 5 (Bedingung der vollen Höhe).
-* § 4 Abs 2 Satz 1 und 3 (Bescheid, Nachzahlung bei Änderung) und § 4 Abs 3 (Vertretung der Partei durch einen Abgeordneten).
-  § 4 Abs 2 Satz 2 ist modelliert (`sofortTeil`, `restTeil`).
-* § 5 und § 6 (Änderungen bei Landtagswahl und während der Periode).
-* § 7 bis § 9 (Fraktionenförderung, Klubräumlichkeiten).
-* § 1a Abs 1 Satz 2 (gemeinsamer Höchstbetrag mehrerer Parteien), § 1 Abs 5 (was zu den Wahlwerbungsaufwendungen zählt), § 3 Abs 3 zweiter Halbsatz
-  (Anteil bei unterlassenem Antrag).
-* § 12 Abs 1 lit c bis g (Nachfrist, unvollständige Angaben, Spenden, Widmung), § 12 Abs 2 bis 4 und § 12a (Transparenz-Senat).
-* § 10 bis § 11 (Rechenschaft, Prüfung), § 13 (Verweise), § 14 (Übergangsbestimmungen). § 12 gilt in der modellierten Fassung nicht für
-  Sachverhalte vor dem 1. Jänner 2023 (§ 14 Abs 4).
+* § 1 Abs 2 bis 6 (Begriffe), § 1a Abs 3 bis 5 und 7 (Inhalt und Prüfung des Wahlwerbungsberichts), § 1d (Überwachung); von § 1 ist
+  nur der Anwendungsbereich der Wahlwerbung (Abs 1 lit a) als Eingabe aufgenommen.
+* § 3 Abs 1 (Gesamthöhe nach dem Landesbudget), § 3 Abs 4 und 5 (Zweckbindung, Bedingung).
+* § 4 Abs 2 Satz 1 und 3, Abs 3 (Bescheid, Nachzahlung bei Änderung, Vertretung).
+* § 6 Abs 2, § 7 Abs 1, 3 bis 5, § 8 und § 9 (Klubräume, Verfahren der Fraktionen).
+* § 1a Abs 1 Satz 2 (gemeinsamer Höchstbetrag mehrerer Parteien), § 1 Abs 5.
+* § 10 Abs 1 lit a und b, Abs 2, § 10a (Inhalt des Berichts), § 12 Abs 1 lit d in den Tatbeständen, Abs 2 und 3, § 12a (Senat),
+  § 13 (Verweise), § 14 Abs 2, 3 und 5.
+* §§ 2 Abs 2, 3 Abs 3 Halbsatz 2, 5, 6 Abs 1 und 7 Abs 2 stehen in `VbgPFG/Wahl.lean`; §§ 1a Abs 2 und 6, 1b, 1c, 10 Abs 1 lit c,
+  10b, 10c, 11, 12 Abs 1 lit b bis g und Abs 4 in `VbgPFG/Sanktionen.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

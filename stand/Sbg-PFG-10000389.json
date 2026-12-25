@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/SbgPFG/Foerderung.lean"
+        "AustrianLawLean/SbgPFG/Foerderung.lean",
+        "AustrianLawLean/SbgPFG/Verwendung.lean"
       ]
     },
     {
@@ -30,7 +31,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/SbgPFG/Foerderung.lean"
+        "AustrianLawLean/SbgPFG/Foerderung.lean",
+        "AustrianLawLean/SbgPFG/Verwendung.lean"
       ],
       "bekannt": [
         "LSB40030177"
@@ -49,7 +51,11 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/Fragen/LandesParteienfoerderung.lean",
-        "AustrianLawLean/SbgPFG/Foerderung.lean"
+        "AustrianLawLean/SbgPFG/Foerderung.lean",
+        "AustrianLawLean/SbgPFG/Verwendung.lean"
+      ],
+      "historisch": [
+        "LSB12004773"
       ]
     },
     {
@@ -64,7 +70,8 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/Fragen/LandesParteienfoerderung.lean",
-        "AustrianLawLean/SbgPFG/Foerderung.lean"
+        "AustrianLawLean/SbgPFG/Foerderung.lean",
+        "AustrianLawLean/SbgPFG/Verwendung.lean"
       ]
     },
     {
@@ -73,12 +80,117 @@
       "land": "Salzburg",
       "art": "§",
       "nummer": "16",
-      "dokumentnummer": "LSB40030174",
-      "hash": "sha256:d94ef3eb2e11c7f6d07d5b51fa8b25a2a5ea120f66c022d33b75c481949bc814",
+      "dokumentnummer": "LSB40032182",
+      "hash": "sha256:897dea191a1f5a6efdb715532c80fd97b78a47e55ef8fc1f5689f486883bb4ae",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22",
+      "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/SbgPFG/Foerderung.lean"
+        "AustrianLawLean/SbgPFG/Foerderung.lean",
+        "AustrianLawLean/SbgPFG/Verwendung.lean"
+      ],
+      "historisch": [
+        "LSB40030174"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40014325",
+      "hash": "sha256:13570fcc40cff71e3306fd634e044afe0ede83b5f8e4bee924573685eb634475",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Verwendung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB12004780",
+      "hash": "sha256:42ddac6e8fd5362282d83988f48eec5566cd7bc94f47c4ec73370b49fe069a13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Verwendung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB12004781",
+      "hash": "sha256:b13abb5fd2e775b83bea286230d88e301b1ddea89d0d75824432448b3e41e97b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Verwendung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40014328",
+      "hash": "sha256:1b0f4d06f96bb97ec16191f37fde7b98e3199497d93f5af2b4af1f06ea014281",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Verwendung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40020714",
+      "hash": "sha256:7a7c7f55eeabaef1598d2c3385d1110da49289ef53aaf05058b19e49a7fdea7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Fraktionen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40030176",
+      "hash": "sha256:000082096a994537a6b1758c673d4a21f7343d04fba96f444efc5fe597f77501",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Fraktionen.lean"
+      ],
+      "bekannt": [
+        "LSB40030178"
+      ]
+    },
+    {
+      "kurz": "Sbg. PFG",
+      "gesetzesnummer": "10000389",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40017481",
+      "hash": "sha256:c057c25a69b50ee486c7c064b427b5909f210cbde95e8714d1e4dd9a1deb2390",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgPFG/Fraktionen.lean"
       ]
     }
   ]
