@@ -63,6 +63,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37a bis 37e (Just
 * @nicht-modelliert p37a/abs1: Umschreibt nur den Inhalt des Abschnitts.
 * @nicht-modelliert p37a/abs2: Nennt nur die umgesetzte Richtlinie.
 * @nicht-modelliert p37a/abs3: Verweist auf § 37k und § 37m; gerechnet in `KartG.SchadenBeweismittel`.
+* @nicht-modelliert p37b/t1/satz1: Leitet nur die Begriffe ein.
 * @nicht-modelliert p37b/z2: Rechtsverletzer ist der Unternehmer oder die Unternehmensvereinigung, die den Verstoß begangen hat.
 * @nicht-modelliert p37b/z3, p37b/z4, p37b/z5: Was Wettbewerbsbehörde, Kronzeugenerklärung und Vergleichsausführung bedeuten; gebraucht in `KartG.SchadenBeweismittel` und `KartG.SchadenVergleichVerjaehrung`.
 * @nicht-modelliert p37e/abs4/satz2: Welche Umstände die Verantwortung bestimmen; der Anteil ist eine Eingabe.
@@ -266,7 +267,7 @@ structure Kmu where
 def Kmu.klein (k : Kmu) : Bool := decide (k.beschaeftigte < 250) && (decide (k.umsatzCent ≤ 5000000000) || decide (k.bilanzsummeCent ≤ 4300000000))
 
 /-- § 37e Abs 2: Haftet das Unternehmen nur den eigenen Abnehmern und Lieferanten?
-    * @key p37e/abs2/z2, p37e/abs2/z3, p37e/abs2/schlussteil -/
+    * @key p37e/abs2/z2, p37e/abs2/z3, p37e/abs2/satz1, p37e/abs2/s1 -/
 def Kmu.beguenstigt (k : Kmu) : Wertung :=
   und (ofBool (k.klein && decide (k.hoechsterMarktanteil < 500) && !k.wiederholt)) (und (und k.lebensfaehigkeitGefaehrdet k.vermoegenEntwertet) (nicht (oder k.organisiert k.andereGezwungen)))
 

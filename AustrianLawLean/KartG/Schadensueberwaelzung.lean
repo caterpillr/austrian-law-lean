@@ -99,7 +99,7 @@ theorem kartg_weitergabe_nie_zu_viel (s : KalenderTag) (aufschlag weitergegeben 
 /-! ## Klage des mittelbaren Abnehmers (Abs 2 und 3) -/
 
 /-- § 37f Abs 2 und 3: Ist davon auszugehen, dass der Aufschlag an den mittelbaren Abnehmer weitergegeben wurde? `bewiesen`: Er hat die Weitergabe selbst bewiesen. Sonst hilft die Vermutung, wenn er `verletzung`, `aufschlag` (für die unmittelbaren Abnehmer) und `ware` (Kauf der betroffenen Ware oder von etwas, das sie enthält) nachweist und der Beklagte das Gegenteil nicht glaubhaft macht. `none`: Schaden vor dem 27. Dezember 2016.
-    * @key p37f/abs2, p37f/abs3/z1, p37f/abs3/z2, p37f/abs3/z3, p37f/abs3/schlussteil -/
+    * @key p37f/abs2, p37f/abs3/z1, p37f/abs3/z2, p37f/abs3/z3, p37f/abs3/satz1, p37f/abs3/s1/satz1, p37f/abs3/s1/satz2 -/
 def weitergabeAnzunehmen (schaden : KalenderTag) (bewiesen verletzung aufschlag ware gegenteilGlaubhaft : Wertung) : Option Wertung :=
   if schaden.val.lt (kt 2016 12 27).val then none else some (oder bewiesen (und (und verletzung (und aufschlag ware)) (nicht gegenteilGlaubhaft)))
 
@@ -120,7 +120,7 @@ def streitverkuendung (klaeger empfaenger : Abnehmer) : Ausgang :=
   | _, _ => .nichtGeregelt
 
 /-- § 37f Abs 4 Schlussteil: Ist der Abnehmer, dem der Streit verkündet wurde, an die rechtskräftige Entscheidung über die Weitergabe gebunden? `rechtzeitig`: Der Streit wurde ihm rechtzeitig verkündet. `nurVermutung`: Das Gericht hat die Weitergabe nur wegen der Vermutung des Abs 3 angenommen.
-    * @key p37f/abs4/schlussteil -/
+    * @key p37f/abs4/satz1, p37f/abs4/s1 -/
 def gebunden (klaeger empfaenger : Abnehmer) (rechtzeitig : Wertung) (rechtskraeftig nurVermutung : Bool) : Ausgang :=
   match streitverkuendung klaeger empfaenger with
   | .besteht => match rechtzeitig, rechtskraeftig with

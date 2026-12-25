@@ -12,7 +12,7 @@ Fassung: RIS, Kartellgesetz 2005 (Gesetzesnummer `20004174`), geltende Fassung a
 * **Zwei Listen für Akten der Wettbewerbsbehörde:** Manches darf erst nach dem Ende ihres Verfahrens offengelegt werden („graue Liste“). Kronzeugenerklärungen und Vergleichsausführungen nie („schwarze Liste“). Unterlagen, die es unabhängig vom Verfahren gibt, sind nicht gesperrt.
 * **Wer Beweise verschwinden lässt oder verbotene Beweismittel benutzt,** zahlt bis zu 100.000 Euro.
 
-Auch § 37a Abs 3 (`NOR40236044`) wird hier gerechnet; die übrigen Stellen dieses Paragrafen stehen in `KartG.Schadenersatz`.
+Auch § 37a Abs 3 (`NOR40236044`) und § 39 Abs 2 Satz 3 (`NOR40236045`) werden hier gerechnet; die übrigen Stellen dieser Paragrafen stehen in `KartG.Schadenersatz` und `KartG.Gerichtsverfahren`.
 
 ## Rechtsprechung
 
@@ -29,7 +29,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37j bis 37m (Just
 ## Befunde
 
 * **Ohne Klage keine Offenlegung** (`kartg_beweismittel_offenlegung`).
-* **„Dann werde ich ja verklagt“ zählt nicht** (`kartg_beweismittel_abwaegung`): Dieses Interesse hat das Gericht nicht zu beachten.
+* **Die Angst vor einer Klage zählt nicht** (`kartg_beweismittel_abwaegung`): Dieses Interesse hat das Gericht nicht zu beachten.
 * **Gewonnen gleich, verloren später** (`kartg_beweismittel_anfechtung`): Wer offenlegen muss, kann sich sofort wehren. Wer mit dem Antrag scheitert, erst mit dem Urteil.
 * **Eine E-Mail aus der Hausdurchsuchung ist nicht gesperrt** (`kartg_beweismittel_listen`), eine Kronzeugenerklärung bleibt es auch nach dem Ende des Verfahrens.
 * **Einfach nicht vorlegen kostet keine Ordnungsstrafe** (`kartg_beweismittel_ordnungsstrafe`). Dafür gibt es Zwangsmittel, die sich wiederholen lassen.
@@ -39,7 +39,8 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37j bis 37m (Just
 * **§ 37j Abs 2:** Das Gericht „kann“ die Offenlegung auftragen; `besteht` heißt, dass es das darf. Fehlt eine der Bedingungen, darf es das nach § 37j nicht. Die Regeln der ZPO zur Vorlage von Urkunden (§§ 303 ff ZPO) gelten daneben weiter (Erläuterungen).
 * **§ 37j Abs 6:** Die Maßnahmen sind Beispiele („insbesondere“); andere sind möglich, wenn sie wirksam sind. Den Parteien und ihren Vertretern darf die Kenntnis nicht nach Z 3 genommen werden.
 * **§ 37k Abs 2 Satz 2:** Die Wettbewerbsbehörde ist zu hören, wenn Unterlagen aus ihrem Akt verlangt werden. Bei unabhängig vorliegenden Unterlagen gilt das nur, wenn sie von der Behörde selbst kommen sollen (Erläuterungen).
-* **§ 37k Abs 6 außerhalb eines Ersatzprozesses:** § 37a Abs 3 erstreckt das Verbot seit 10. September 2021 auf alle gerichtlichen Verfahren. Für Fremde ist das ein Verbot. Ob derjenige, der selbst Akteneinsicht hatte, die Unterlagen dort benutzen darf, sagt der Text nicht klar (`offen`). Für die Zeit davor ist das ganze Verbot außerhalb von Ersatzprozessen `offen`; die Erläuterungen nennen die neue Regel eine „Klarstellung“.
+* **§ 37k Abs 5 und 6 außerhalb eines Ersatzprozesses:** § 37a Abs 3 erstreckt das Verbot seit 10. September 2021 auf alle gerichtlichen Verfahren. Für Fremde ist das ein Verbot. Ob derjenige, der selbst Akteneinsicht hatte, zulässige Unterlagen dort benutzen darf, sagt der Text nicht klar (`offen`). Für die Zeit davor ist das ganze Verbot außerhalb von Ersatzprozessen `offen`; die Erläuterungen nennen die neue Regel eine „Klarstellung“.
+* **Verteidigung im eigenen Kartellverfahren:** Wer dort belangt wird, darf benutzen, was er im Akt sieht; die Erläuterungen halten das für selbstverständlich. Dasselbe gilt seit 10. September 2021 im Streit darüber, wer von mehreren welchen Teil einer gemeinsamen Geldbuße trägt (§ 39 Abs 2 Satz 3).
 * **§ 37m:** Das Gericht „hat“ die Strafe zu verhängen; die Höhe bis 100.000 Euro bestimmt es.
 
 ## Zeitlicher Bereich
@@ -57,7 +58,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37j bis 37m (Just
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 37a Abs 3, 37j bis 37m KartG, OGH RS0135243, 8 Ob 66/24z, 16 Ok 1/22s, 16 Ok 1/23t, OLG Linz 4 R 139/24z (Offenlegung von Beweismitteln im Kartellschadenersatzprozess, Akten der Wettbewerbsbehörde, graue und schwarze Liste, Ordnungsstrafen) | `kartg_beweismittel_klage`, `kartg_beweismittel_offenlegung`, `kartg_beweismittel_abwaegung`, `kartg_beweismittel_schutz`, `kartg_beweismittel_nur_gericht`, `kartg_beweismittel_anfechtung`, `kartg_beweismittel_durchsetzung`, `kartg_beweismittel_listen`, `kartg_beweismittel_behoerde`, `kartg_beweismittel_verwendung`, `kartg_beweismittel_pruefung`, `kartg_beweismittel_amtshilfe`, `kartg_beweismittel_ordnungsstrafe`
+-- Modultabelle: §§ 37a Abs 3, 37j bis 37m KartG, OGH RS0135243, 8 Ob 66/24z, 16 Ok 1/22s, 16 Ok 1/23t, OLG Linz 4 R 139/24z (Offenlegung von Beweismitteln im Kartellschadenersatzprozess, Akten der Wettbewerbsbehörde, graue und schwarze Liste, Ordnungsstrafen) | `kartg_beweismittel_klage`, `kartg_beweismittel_offenlegung`, `kartg_beweismittel_abwaegung`, `kartg_beweismittel_schutz`, `kartg_beweismittel_nur_gericht`, `kartg_beweismittel_anfechtung`, `kartg_beweismittel_durchsetzung`, `kartg_beweismittel_listen`, `kartg_beweismittel_behoerde`, `kartg_beweismittel_verwendung`, `kartg_beweismittel_eigenes_verfahren`, `kartg_beweismittel_pruefung`, `kartg_beweismittel_amtshilfe`, `kartg_beweismittel_ordnungsstrafe`
 
 namespace AustrianLawLean.KartG.SchadenBeweismittel
 
@@ -103,7 +104,7 @@ inductive Unterlage where
   deriving DecidableEq, Repr
 
 /-- § 37k Abs 3, 4 und 5 Satz 1: Darf das Gericht diese Unterlage überhaupt offenlegen lassen? Das gilt für die Behörde wie für Aufträge an die Parteien. `behoerdeFertig`: Die Wettbewerbsbehörde hat ihr Verfahren beendet.
-    * @key p37k/abs3/z1, p37k/abs3/z2, p37k/abs3/z3, p37k/abs4/satz1, p37k/abs4/satz2, p37k/abs5/satz1 -/
+    * @key p37k/abs3/satz1, p37k/abs3/z1, p37k/abs3/z2, p37k/abs3/z3, p37k/abs4/satz1, p37k/abs4/satz2, p37k/abs5/satz1 -/
 def Unterlage.frei (u : Unterlage) (behoerdeFertig : Wertung) : Wertung :=
   match u with
   | .kronzeugenerklaerung | .vergleichsausfuehrung => .nein
@@ -193,7 +194,7 @@ inductive Gesichtspunkt where
   deriving DecidableEq, Repr
 
 /-- § 37j Abs 4 und 5: Muss das Gericht das bei der Abwägung berücksichtigen (`besteht`), oder darf es das nicht (`ausgeschlossen`)?
-    * @key p37j/abs4/z1, p37j/abs4/z2, p37j/abs4/z3, p37j/abs5 -/
+    * @key p37j/abs4/satz1, p37j/abs4/z1, p37j/abs4/z2, p37j/abs4/z3, p37j/abs5 -/
 def Gesichtspunkt.zaehlt : Gesichtspunkt → Ausgang
   | .klagenVermeiden => .ausgeschlossen
   | _ => .besteht
@@ -220,7 +221,7 @@ inductive Schutz where
   deriving DecidableEq, Repr
 
 /-- § 37j Abs 6: Darf das Gericht diese Maßnahme anordnen?
-    * @key p37j/abs6/z1, p37j/abs6/z2, p37j/abs6/z3, p37j/abs6/z4 -/
+    * @key p37j/abs6/satz1, p37j/abs6/z1, p37j/abs6/z2, p37j/abs6/z3, p37j/abs6/z4 -/
 def Schutz.zulaessig : Schutz → Ausgang
   | .bereinigterAuszug | .ohneOeffentlichkeit | .zusammenfassung => .besteht
   | .personenkreis auchParteien ungebuehrlich => if auchParteien then .ausgeschlossen else match ungebuehrlich with
@@ -323,21 +324,45 @@ inductive Benutzer where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 37k Abs 5 Satz 2 und Abs 6, § 37a Abs 3: Ist es verboten, dieses Beweismittel vor Gericht zu benutzen? `nurDurchAkteneinsicht`: Es wurde nur durch Einsicht in den Akt der Wettbewerbsbehörde bekannt. `ersatzprozess`: Prozess um Kartellschäden, sonst ein anderes gerichtliches Verfahren.
-    * @key p37k/abs5/satz2, p37k/abs6, p37a/abs3 -/
-def benutzungVerboten (u : Unterlage) (behoerdeFertig : Wertung) (nurDurchAkteneinsicht : Bool) (b : Benutzer) (ersatzprozess : Bool) (tag : KalenderTag) : Wertung :=
-  let handel : Wertung := if !nurDurchAkteneinsicht then .nein else match b, ersatzprozess with
-    | .anderer, _ => .ja
-    | .eingesehenOderNachfolger, true => .nein
-    | .eingesehenOderNachfolger, false => .offen
-  let verbot := oder (nicht (u.frei behoerdeFertig)) handel
-  if ersatzprozess || (kt 2021 9 10).val.le tag.val then verbot else und verbot .offen
+/-- Vor Gericht, aber in welchem Verfahren? -/
+inductive Verfahren where
+  /-- Prozess um Ersatz nach einem Kartell oder Missbrauch. -/
+  | ersatzprozess
+  /-- Das Verfahren vor dem Kartellgericht oder Kartellobergericht, in dem sich der Benutzer selbst verteidigt. -/
+  | eigenesKartellverfahren
+  /-- Streit, wer welchen Teil einer gemeinsam auferlegten Geldbuße trägt. -/
+  | aufteilungGeldbusse
+  /-- Ein anderes gerichtliches Verfahren. -/
+  | anderes
+  deriving DecidableEq, Repr
 
-/-- Eine Kronzeugenerklärung darf niemand als Beweismittel benutzen, seit 10. September 2021 in keinem gerichtlichen Verfahren. Wer selbst Akteneinsicht hatte, darf andere Unterlagen in seinem Ersatzprozess benutzen, sie aber nicht an andere Kläger weitergeben. -/
+/-- § 37k Abs 5 Satz 2 und Abs 6, § 37a Abs 3, § 39 Abs 2 Satz 3: Ist es verboten, dieses Beweismittel zu benutzen? `nurDurchAkteneinsicht`: Es wurde nur durch Einsicht in den Akt der Wettbewerbsbehörde bekannt. `tag`: Tag der Benutzung.
+    * @key p37k/abs5/satz2, p37k/abs6, p37a/abs3, p39/abs2/satz3 -/
+def benutzungVerboten (u : Unterlage) (behoerdeFertig : Wertung) (nurDurchAkteneinsicht : Bool) (b : Benutzer) (v : Verfahren) (tag : KalenderTag) : Wertung :=
+  let gesperrt := nicht (u.frei behoerdeFertig)
+  let fremd := ofBool (nurDurchAkteneinsicht && b = .anderer)
+  let ab2021 := (kt 2021 9 10).val.le tag.val
+  match v, b with
+  | .ersatzprozess, _ => oder gesperrt fremd
+  | .eigenesKartellverfahren, .eingesehenOderNachfolger => .nein
+  | .aufteilungGeldbusse, .eingesehenOderNachfolger => if ab2021 then .nein else und (oder gesperrt (ofBool nurDurchAkteneinsicht)) .offen
+  | _, _ =>
+    if ab2021 then oder (oder gesperrt fremd) (und (ofBool nurDurchAkteneinsicht) .offen)
+    else und (oder gesperrt (ofBool nurDurchAkteneinsicht)) .offen
+
+/-- Eine Kronzeugenerklärung ist in einem Ersatzprozess immer verboten, seit 10. September 2021 auch in anderen Gerichtsverfahren. Wer selbst Akteneinsicht hatte, darf zulässige Unterlagen in seinem Ersatzprozess benutzen, sie aber nicht an andere Kläger weitergeben. -/
 theorem kartg_beweismittel_verwendung :
-    benutzungVerboten .kronzeugenerklaerung .ja false .eingesehenOderNachfolger true (kt 2018 5 7) = .ja ∧ benutzungVerboten .kronzeugenerklaerung .ja false .anderer false (kt 2021 9 10) = .ja ∧ benutzungVerboten .kronzeugenerklaerung .ja false .anderer false (kt 2021 9 9) = .offen ∧
-    benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger true (kt 2026 3 2) = .nein ∧ benutzungVerboten .vonBehoerdeUebermittelt .nein true .eingesehenOderNachfolger true (kt 2026 3 2) = .ja ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .anderer true (kt 2026 3 2) = .ja ∧
-    benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger false (kt 2026 3 2) = .offen ∧ benutzungVerboten (.unabhaengig false) .nein false .anderer true (kt 2026 3 2) = .nein ∧ benutzungVerboten (.unabhaengig false) .nein false .anderer false (kt 2020 3 2) = .nein := by
+    benutzungVerboten .kronzeugenerklaerung .ja false .eingesehenOderNachfolger .ersatzprozess (kt 2018 5 7) = .ja ∧ benutzungVerboten .kronzeugenerklaerung .ja false .anderer .anderes (kt 2021 9 10) = .ja ∧ benutzungVerboten .kronzeugenerklaerung .ja false .anderer .anderes (kt 2021 9 9) = .offen ∧
+    benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger .ersatzprozess (kt 2026 3 2) = .nein ∧ benutzungVerboten .vonBehoerdeUebermittelt .nein true .eingesehenOderNachfolger .ersatzprozess (kt 2026 3 2) = .ja ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .anderer .ersatzprozess (kt 2026 3 2) = .ja ∧
+    benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger .anderes (kt 2026 3 2) = .offen ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .anderer .anderes (kt 2026 3 2) = .ja ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .anderer .anderes (kt 2020 3 2) = .offen ∧
+    benutzungVerboten (.unabhaengig false) .nein false .anderer .ersatzprozess (kt 2026 3 2) = .nein ∧ benutzungVerboten (.unabhaengig false) .nein false .anderer .anderes (kt 2020 3 2) = .nein ∧ benutzungVerboten (.unabhaengig false) .nein false .anderer .anderes (kt 2026 3 2) = .nein := by
+  decide
+
+/-- Im eigenen Kartellverfahren darf man sich mit allem verteidigen, was im Akt steht. Müssen sich mehrere eine Geldbuße teilen, darf jeder von ihnen seit 10. September 2021 auch dort eine Kronzeugenerklärung aus dem Akt benutzen, ein Fremder nicht. -/
+theorem kartg_beweismittel_eigenes_verfahren :
+    benutzungVerboten .kronzeugenerklaerung .nein true .eingesehenOderNachfolger .eigenesKartellverfahren (kt 2026 3 2) = .nein ∧ benutzungVerboten .kronzeugenerklaerung .ja true .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 10) = .nein ∧
+    benutzungVerboten .kronzeugenerklaerung .ja true .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 9) = .offen ∧ benutzungVerboten .kronzeugenerklaerung .ja true .anderer .aufteilungGeldbusse (kt 2026 3 2) = .ja ∧ benutzungVerboten .kronzeugenerklaerung .ja true .anderer .eigenesKartellverfahren (kt 2026 3 2) = .ja ∧
+    benutzungVerboten (.unabhaengig false) .ja false .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 9) = .nein ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 9) = .offen := by
   decide
 
 /-- Wer bei der Prüfung nach § 37k Abs 7 eine Rolle spielen kann. -/
@@ -392,7 +417,7 @@ inductive Verhalten where
   deriving DecidableEq, Repr
 
 /-- § 37m: Ist eine Ordnungsstrafe in dieser Höhe zu verhängen? Sie trifft Parteien, ihre Vertreter und Dritte gleich. `klage`: Tag des ersten Schriftsatzes; `none` vor dem 27. Dezember 2016. Für ein Verhalten vor dem 1. Mai 2017 ist sie ausgeschlossen (§ 86 Abs 9 Satz 4).
-    * @key p37m/z1, p37m/z2, p37m/z3 -/
+    * @key p37m/t1/satz1, p37m/z1, p37m/z2, p37m/z3 -/
 def Verhalten.ordnungsstrafe (v : Verhalten) (klage tag : KalenderTag) (betragCent : Nat) : Option Ausgang :=
   if klage.val.lt (kt 2016 12 27).val then none
   else if tag.val.lt (kt 2017 5 1).val || decide (10000000 < betragCent) then some .ausgeschlossen

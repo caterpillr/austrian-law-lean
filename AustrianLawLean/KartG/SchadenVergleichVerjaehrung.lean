@@ -159,7 +159,7 @@ structure Fall where
   deriving DecidableEq, Repr
 
 /-- § 37h Abs 2 Schlussteil Satz 1 und Abs 3 Satz 2: Die Hemmung endet ein Jahr nach dem Ende des Verfahrens. Dauert sie bei der Klage noch an, reicht sie bis dahin.
-    * @key p37h/abs2/z1, p37h/abs2/z2, p37h/abs2/schlussteil/satz1, p37h/abs3/satz1, p37h/abs3/satz2 -/
+    * @key p37h/abs2/satz1, p37h/abs2/z1, p37h/abs2/z2, p37h/abs2/s1/satz1, p37h/abs3/satz1, p37h/abs3/satz2 -/
 def Hemmung.ende (h : Hemmung) (klage : KalenderTag) : Nat :=
   match h.bis with
   | some b => (b.val.plusJahre 1).toTag
@@ -225,7 +225,7 @@ theorem kartg_verjaehrung_kronzeuge :
   decide +kernel
 
 /-- § 37h Abs 2 Z 3 und Schlussteil Satz 2: Ist die Klage nach Vergleichsgesprächen rechtzeitig? `ohneGespraeche`: das Ergebnis von `Fall.rechtzeitig`. `begonnenInFrist`: Die Gespräche begannen vor dem Ablauf. `laufenNoch`: Sie sind bei der Klage noch nicht abgebrochen. `rechtzeitigDanach`: Die Klage wurde nach dem Abbruch in angemessener Frist eingebracht und gehörig fortgesetzt. Das gilt nur zwischen denen, die verhandelt haben.
-    * @key p37h/abs2/z3, p37h/abs2/schlussteil/satz2 -/
+    * @key p37h/abs2/z3, p37h/abs2/s1/satz2 -/
 def nachVergleichsgespraechen (ohneGespraeche begonnenInFrist : Wertung) (laufenNoch : Bool) (rechtzeitigDanach : Wertung) : Wertung :=
   oder ohneGespraeche (und begonnenInFrist (oder (ofBool laufenNoch) rechtzeitigDanach))
 
