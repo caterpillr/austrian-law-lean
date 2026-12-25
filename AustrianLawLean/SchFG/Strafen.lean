@@ -108,7 +108,7 @@ def rahmen (stichtag : Datum) (t : Tatbereich) : Option Rahmen :=
     | .gefaehrlicheGueter => ⟨72600, 5087000⟩
     | _ => ⟨7200, 363300⟩)
 
-/-- Außer bei gefährlichen Gütern ist die Spanne überall dieselbe. -/
+/-- Außer bei gefährlichen Gütern ist die Spanne überall dieselbe. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem grundrahmen_gleich (s : Datum) (t : Tatbereich) (ht : t ≠ .gefaehrlicheGueter) (r : Rahmen) (h : rahmen s t = some r) :
     r = ⟨7200, 363300⟩ := by
   unfold rahmen at h
@@ -140,14 +140,14 @@ theorem rahmen_grenzen :
 def gesperrt (t : Tatbereich) (gerichtlich strengerAnderswo : Bool) : Bool :=
   gerichtlich || (decide (t = .polizei) && strengerAnderswo)
 
-/-- Die Gerichtszuständigkeit schließt jede der Verwaltungsstrafen aus. -/
+/-- Die Gerichtszuständigkeit schließt jede der Verwaltungsstrafen aus. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem gericht_schliesst_ueberall_aus (t : Tatbereich) (s : Bool) : gesperrt t true s = true := by
   simp [gesperrt]
 
 /-- Beispiel zum Satz. -/
 example := gericht_schliesst_ueberall_aus .befaehigung false
 
-/-- Eine strengere Strafe nach anderen Verwaltungsvorschriften sperrt genau bei § 42 Abs 1. -/
+/-- Eine strengere Strafe nach anderen Verwaltungsvorschriften sperrt genau bei § 42 Abs 1. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem strenger_andere_nur_paragraph_42 (t : Tatbereich) : gesperrt t false true = true ↔ t = .polizei := by
   cases t <;> simp [gesperrt]
 

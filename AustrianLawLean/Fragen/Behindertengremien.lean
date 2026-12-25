@@ -18,12 +18,12 @@ namespace AustrianLawLean.Fragen.Behindertengremien
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.BBG
 
-/-- **Frage:** Ich habe mich mit meinem Antrag auf Rehabilitation an den falschen Träger gewandt. Habe ich dadurch Zeit verloren?
+/-- **Frage:** Ich habe mich mit meinem Antrag auf Rehabilitation an den falschen Rehabilitationsträger gewandt. Habe ich dadurch Zeit verloren?
     **Antwort:** Nein. Nach § 4 Abs 2 BBG gilt der Antrag als beim zuständigen Träger am selben Tag eingebracht. -/
 theorem frage_falscher_traeger : Rehabilitation.giltAls ⟨3, 1, ⟨2026, 2, 2⟩⟩ = (1, ⟨2026, 2, 2⟩) := by decide
 
-/-- **Frage:** Der Pensionsversicherungsträger gewährt eine Reha-Maßnahme nur nach Ermessen. Kann sie trotzdem die Kosten vor den übrigen
-    Trägern tragen müssen? **Antwort:** Ja. Nach § 7 Abs 2 steht die Gewährung nach pflichtgemäßem Ermessen dem Rechtsanspruch
+/-- **Frage:** Der Pensionsversicherungsträger gewährt eine Reha-Maßnahme nur nach Ermessen. Muss er die Kosten trotzdem vor den übrigen
+    Trägern tragen? **Antwort:** Ja. Nach § 7 Abs 2 steht die Gewährung nach pflichtgemäßem Ermessen dem Rechtsanspruch
     gleich. -/
 theorem frage_ermessen : Rehabilitation.kostentraeger [⟨1, false, false⟩, ⟨2, false, true⟩] = [2] := by decide
 

@@ -39,13 +39,14 @@ Abfrage im VfGH zu „NRWO §60“: 0 Rechtssätze (25. 12. 2026); zu §§ 38, 3
 
 ## Befunde
 
-* **Ein telefonischer Antrag und ein Antrag durch einen Vertreter, auch einen Erwachsenenvertreter, zählen nie**
-  (`antrag_telefon`, `antrag_vertreter`).
+* **Ein telefonischer Antrag und ein Antrag durch einen Vertreter, auch einen Erwachsenenvertreter, zählen nie**.
 * **Für eine verlorene Wahlkarte gibt es keinen Ersatz; für eine verschriebene darf die Gemeinde ein Duplikat
-  ausstellen**, wenn sie nicht zugeklebt, die Erklärung nicht unterschrieben und sie zurückgegeben ist (`duplikat_faelle`).
-* **Für eine Briefwahlkarte zählt das Einlangen, nicht der Poststempel** (`brief_faelle`).
+  ausstellen**, wenn sie nicht zugeklebt, die Erklärung nicht unterschrieben und sie zurückgegeben ist.
+* **Für eine Briefwahlkarte zählt das Einlangen, nicht der Poststempel**.
 
 ## Nicht modelliert
+
+* Die Angabe des Grundes im Antrag (§ 39 Abs 1) und die Öffnungszeiten der Wahllokale bei der Abgabe (§ 60).
 
 * Die Glaubhaftmachung der Identität und die Register (§ 39 Abs 1 Sätze 8 bis 11), der Inhalt des Antrags im Fall
   des § 38 Abs 2 und die Verständigungen (§ 39 Abs 2, 6, 8, 9; § 40): Pflichten der Gemeinden.
@@ -67,7 +68,7 @@ Abfrage im VfGH zu „NRWO §60“: 0 Rechtssätze (25. 12. 2026); zu §§ 38, 3
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 39, 60 NRWO 1992: Wahlkarte und Briefwahl | `antrag_grenzen`, `duplikat_faelle`, `brief_faelle`
+-- Modultabelle: §§ 38, 39, 60 NRWO 1992: Wahlkarte und Briefwahl | `antrag_grenzen`
 
 namespace AustrianLawLean.NRWO.Wahlkarte
 
@@ -106,7 +107,7 @@ def bisUhr (frist : Zeitpunkt) (t : Zeitpunkt) : Option Bool :=
 /-- § 39 Abs 1: ob der Antrag rechtzeitig und in zulässiger Form gestellt ist. `uebergabeAnBevollmaechtigte`:
     eine persönliche Übergabe an eine bevollmächtigte Person ist möglich; `vertreter`: nicht der Wahlberechtigte
     selbst beantragt; `ausschreibung`: Tag der Wahlausschreibung. `none` für Wahltage vor 2024 und in der Minute
-    12:00.
+    12:00. Die Angabe des Grundes, die der Antrag verlangt, ist nicht geprüft.
     @key 10001199/p39/abs1/satz1-7 -/
 def antragRechtzeitig (wahltag ausschreibung : Nat) (form : Form) (t : Zeitpunkt)
     (uebergabeAnBevollmaechtigte vertreter : Bool) : Option Bool :=
@@ -141,7 +142,7 @@ inductive Grund where
   | mehrereKuverts | kuvertBeschriftet
   deriving DecidableEq, Repr
 
-/-- Was bei der Briefwahl an der Wahlkarte festgestellt wird. -/
+/-- Was bei der Briefwahl an der Wahlkarte festgestellt wird. Ob das Wahllokal zum Zeitpunkt der Abgabe offen war, wird nicht geprüft. -/
 structure Briefkarte where
   /-- Die Erklärung wurde abgegeben, und nicht nachweislich von jemand anderem. -/
   erklaerungDesWaehlers : Bool
@@ -215,7 +216,7 @@ theorem antrag_grenzen :
     antragRechtzeitig beispielWahltag 0 .muendlich ⟨beispielWahltag - 2, 721⟩ false false = some false ∧
     antragRechtzeitig beispielWahltag 0 .muendlich ⟨beispielWahltag - 1, 0⟩ false false = some false := by decide
 
-/-- § 39 Abs 1 Satz 2: Telefonisch geht es nie, für jeden Zeitpunkt ab 2024. -/
+/-- § 39 Abs 1 Satz 2: Telefonisch geht es nie, für jeden Zeitpunkt ab 2024. (Ausgewiesen: Beispiele bzw. unmittelbare Folge der Definition.) -/
 theorem antrag_telefon (w a : Nat) (t : Zeitpunkt) (u v : Bool) (h : geltungsbeginn ≤ w) :
     antragRechtzeitig w a .telefonisch t u v = some false := by
   unfold antragRechtzeitig
@@ -224,7 +225,7 @@ theorem antrag_telefon (w a : Nat) (t : Zeitpunkt) (u v : Bool) (h : geltungsbeg
 example : antragRechtzeitig beispielWahltag 0 .telefonisch ⟨beispielWahltag - 30, 0⟩ true false = some false :=
   antrag_telefon _ _ _ _ _ (by decide)
 
-/-- § 39 Abs 1 Satz 3: Auch ein Vertreter kann nicht beantragen. -/
+/-- § 39 Abs 1 Satz 3: Auch ein Vertreter kann nicht beantragen. (Ausgewiesen: Beispiele bzw. unmittelbare Folge der Definition.) (Ausgewiesen: Beispiele bzw. unmittelbare Folge der Definition.) -/
 theorem antrag_vertreter (w a : Nat) (f : Form) (t : Zeitpunkt) (u : Bool) (h : geltungsbeginn ≤ w) :
     antragRechtzeitig w a f t u true = some false := by
   unfold antragRechtzeitig
@@ -255,14 +256,14 @@ def beispielKarte : Briefkarte :=
     kuvertBeschriftet := false }
 
 /-- § 60 Abs 3: Einlangen um 16:59 gilt, um 17:01 nicht, um 17:00 offen; jeder andere Mangel macht nichtig, auch um
-    17:00; ein zweites Kuvert neben dem Wahlkuvert steht nicht im Katalog. -/
+    17:00; ein zweites Kuvert neben dem Wahlkuvert steht nicht im Katalog. (Ausgewiesen: Beispiele bzw. unmittelbare Folge der Definition.) -/
 theorem brief_faelle :
     nichtig beispielWahltag beispielKarte = some false ∧
     nichtig beispielWahltag { beispielKarte with eingelangt := ⟨beispielWahltag, 1020⟩ } = none ∧
     nichtig beispielWahltag { beispielKarte with eingelangt := ⟨beispielWahltag, 1021⟩ } = some true ∧
     nichtig beispielWahltag { beispielKarte with eingelangt := ⟨beispielWahltag, 1020⟩, zugeklebt := false } =
       some true ∧
-    nichtig beispielWahltag { beispielKarte with eingelangt := ⟨beispielWahltag + 1, 0⟩, vorab := true } = some false ∧
+    nichtig beispielWahltag { beispielKarte with eingelangt := ⟨beispielWahltag, 1021⟩, vorab := true } = some false ∧
     nichtig beispielWahltag { beispielKarte with wahlkuverts := 0 } = some true ∧
     nichtig beispielWahltag { beispielKarte with wahlkuverts := 0, andereKuverts := 1 } = some true ∧
     nichtig beispielWahltag { beispielKarte with wahlkuverts := 2 } = some true ∧

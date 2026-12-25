@@ -31,7 +31,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §7"` und `"BBG §4"`, Justiz,
 
 ## Befunde
 
-* **Wer beim falschen Träger beantragt, verliert keine Zeit (`antrag_beim_falschen_traeger`):** Der Antrag gilt als beim
+* **Wer beim falschen Träger beantragt, verliert keine Zeit:** Der Antrag gilt als beim
   zuständigen eingebracht.
 * **Eine Ermessensleistung nach § 301 Abs 1 ASVG reiht bei der Kostentragung wie ein Anspruch (`ermessen_wie_anspruch`).**
 
@@ -85,7 +85,7 @@ structure Antrag where
 /-- § 4 Abs 2 Satz 3: Der Antrag gilt als beim zuständigen Träger am Tag der Einbringung eingebracht. @key p4/abs2/satz3 -/
 def giltAls (a : Antrag) : Nat × Datum := (a.zustaendig, a.tag)
 
-/-- Entfaltet die Definition. -/
+/-- Entfaltet die Definition. (Ausgewiesen: folgt aus der Definition.) -/
 theorem antrag_beim_falschen_traeger (e z : Nat) (t : Datum) : giltAls ⟨e, z, t⟩ = giltAls ⟨z, z, t⟩ := rfl
 
 example : giltAls ⟨3, 1, ⟨2026, 2, 2⟩⟩ = (1, ⟨2026, 2, 2⟩) := by decide
@@ -115,7 +115,8 @@ structure Traeger where
 def gleichAnspruch (t : Traeger) : Bool := t.anspruch || t.ermessen
 
 /-- § 7 Abs 1 Satz 1 und 2: Die zur Kostentragung vorrangigen Träger; mehrere tragen die Kosten einvernehmlich. Eine leere Liste
-    heißt: § 7 Abs 1 bestimmt keinen. Alle Einträge betreffen dieselbe Maßnahme (Annahme). @key p7/abs1/satz1 p7/abs1/satz2 -/
+    heißt: § 7 Abs 1 bestimmt keinen. Alle Einträge betreffen dieselbe Maßnahme (Annahme). Maßnahmen nach § 7 Abs 3 (etwa berufliche, gemeinsam nach
+    Vereinbarungen zu erbringen) sind nicht erfasst. @key p7/abs1/satz1 p7/abs1/satz2 -/
 def kostentraeger (ts : List Traeger) : List Nat := (ts.filter gleichAnspruch).map (·.id)
 
 theorem ermessen_wie_anspruch : kostentraeger [⟨1, false, false⟩, ⟨2, false, true⟩] = [2] := by decide

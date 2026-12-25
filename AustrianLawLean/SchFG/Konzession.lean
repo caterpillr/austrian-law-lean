@@ -61,7 +61,7 @@ Modell nichts.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 75, 76 Abs 1 Z 1, 4, 6, 7, 78 Abs 2 Z 1, 79, 81, 83 Abs 5, 85 SchFG | `kind_ab_vierundzwanzig_nein`, `verlaesslichkeit_nie_ja`
+-- Modultabelle: §§ 75, 76 Abs 1 Z 1, 4, 6, 7, 78 Abs 2 Z 1, 79, 81, 83 Abs 5, 85 SchFG | `mahnungen_grenzen`, `fortfuehrung_grenzen`
 
 namespace AustrianLawLean.SchFG.Konzession
 
@@ -69,23 +69,25 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Datum (vollendetAmAnfang)
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- § 75 Abs 2 SchFG: Wird die Schifffahrt gewerbsmäßig ausgeübt? Selbständig, regelmäßig und mit Ertragsabsicht (ohne Abs 3, das
-Anbieten). `none` vor dem 26. März 2009.
-@key 10012703/p75/abs2 -/
-def gewerbsmaessig (stichtag : Datum) (selbstaendig regelmaessig ertragsabsicht : Bool) : Option Bool :=
-  if Datum.lt stichtag ⟨2009, 3, 26⟩ then none else some (selbstaendig && regelmaessig && ertragsabsicht)
+/-- § 75 Abs 2 und 3 SchFG: Wird die Schifffahrt gewerbsmäßig ausgeübt oder dem gleichgehalten? Selbständig, regelmäßig und mit
+Ertragsabsicht (Abs 2), oder die Tätigkeit wird einem größeren Personenkreis oder bei Ausschreibungen angeboten (Abs 3,
+`angeboten`). `none` vor dem 26. März 2009.
+@key 10012703/p75/abs2
+@key 10012703/p75/abs3 -/
+def gewerbsmaessig (stichtag : Datum) (selbstaendig regelmaessig ertragsabsicht angeboten : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2009, 3, 26⟩ then none else some ((selbstaendig && regelmaessig && ertragsabsicht) || angeboten)
 
-/-- Beispiele: alle drei Merkmale oder keine Gewerbsmäßigkeit. -/
+/-- Beispiele: alle drei Merkmale, oder das Anbieten allein. -/
 theorem gewerbsmaessig_merkmale :
-    gewerbsmaessig ⟨2026, 7, 1⟩ true true true = some true ∧ gewerbsmaessig ⟨2026, 7, 1⟩ false true true = some false ∧
-    gewerbsmaessig ⟨2026, 7, 1⟩ true false true = some false ∧ gewerbsmaessig ⟨2026, 7, 1⟩ true true false = some false ∧
-    gewerbsmaessig ⟨2009, 3, 25⟩ true true true = none := by decide
+    gewerbsmaessig ⟨2026, 7, 1⟩ true true true false = some true ∧ gewerbsmaessig ⟨2026, 7, 1⟩ false true true false = some false ∧
+    gewerbsmaessig ⟨2026, 7, 1⟩ true false true false = some false ∧ gewerbsmaessig ⟨2026, 7, 1⟩ true true false false = some false ∧
+    gewerbsmaessig ⟨2026, 7, 1⟩ false false false true = some true ∧ gewerbsmaessig ⟨2009, 3, 25⟩ true true true true = none := by decide
 
 /-- Die Merkmale des Werkverkehrs bei der Güterbeförderung (§ 76 Abs 2 Z 2) und bei der Beförderung von Arbeitnehmern (Z 1). -/
 structure Werkverkehr where
   /-- Z 1: Arbeitnehmer, ausschließlich zum Erreichen des Unternehmens, der Arbeitsstätte oder der Wohnung. -/
   arbeitnehmerfahrt : Bool
-  /-- Z 2 lit a: Güter im Eigentum oder von diesem verkauft, gekauft, verliehen, gemietet, erzeugt, bearbeitet oder gefördert. -/
+  /-- Z 2 lit a: Güter im Eigentum des Unternehmens oder von diesem verkauft, gekauft, verliehen, gemietet, erzeugt, bearbeitet oder gefördert. -/
   eigeneGueter : Bool
   /-- Z 2 lit b: unmittelbar zum oder vom Unternehmen zum Eigengebrauch. -/
   eigengebrauch : Bool
@@ -152,7 +154,7 @@ def verlaesslichkeit (stichtag : Datum) (s : Strafen) : Wertung :=
   else if ((decide (3 < s.freiheitsstrafeMonate) || decide (180 < s.geldstrafeTagessaetze)) && s.wirktNoch) || s.verwaltungsstrafe
   then .nein else .offen
 
-/-- Das Modell sagt nie ja: § 79 Abs 1 nennt nur, wann die Verlässlichkeit fehlt. -/
+/-- Das Modell sagt nie ja: § 79 Abs 1 nennt nur, wann die Verlässlichkeit fehlt. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem verlaesslichkeit_nie_ja (t : Datum) (s : Strafen) : verlaesslichkeit t s ≠ .ja := by
   unfold verlaesslichkeit
   split
@@ -190,11 +192,12 @@ theorem finanz_grenzen :
     finanziellAusgeschlossen ⟨2019, 12, 31⟩ false 0 100000 false = none ∧
     finanziellAusgeschlossen ⟨2026, 7, 1⟩ true 0 100000 true = some false := by decide
 
-/-- § 83 Abs 5 SchFG: Ist die in der Konzession festgesetzte Aufnahmefrist zulässig (höchstens ein Jahr ab Erteilung)? `none` vor
-dem 17. Jänner 2022.
+/-- § 83 Abs 5 SchFG: Ist die in der Konzession festgesetzte Aufnahmefrist zulässig? Mehr als ein Jahr ab Erteilung: nein; sonst
+offen, denn die Frist muss auch ‚angemessen‘ sein. `none` vor dem 17. Jänner 2022 und bei einem Fristende vor der Erteilung.
 @key 10012703/p83/abs5/satz1 -/
-def aufnahmefristZulaessig (erteilung fristEnde : Datum) : Option Bool :=
-  if Datum.lt erteilung ⟨2022, 1, 17⟩ then none else some (Datum.le fristEnde (erteilung.plusJahre 1))
+def aufnahmefristZulaessig (erteilung fristEnde : Datum) : Option Wertung :=
+  if Datum.lt erteilung ⟨2022, 1, 17⟩ || Datum.lt fristEnde erteilung then none
+  else some (if Datum.le fristEnde (erteilung.plusJahre 1) then .offen else .nein)
 
 /-- § 83 Abs 5 Satz 2: letzter Tag der Meldung der Aufnahme (ein Monat nach der Aufnahme; davor ‚unverzüglich‘). `none` vor dem
 17. Jänner 2022.
@@ -202,10 +205,11 @@ def aufnahmefristZulaessig (erteilung fristEnde : Datum) : Option Bool :=
 def meldungSpaetestens (aufnahme : Datum) : Option Datum :=
   if Datum.lt aufnahme ⟨2022, 1, 17⟩ then none else some (aufnahme.plusMonate 1)
 
-/-- Beispiele: ein Jahr ist zulässig, ein Tag mehr nicht; Meldung einen Monat nach der Aufnahme. -/
+/-- Beispiele: ein Jahr kann zulässig sein, ein Tag mehr nicht; Meldung einen Monat nach der Aufnahme. -/
 theorem aufnahme_grenzen :
-    aufnahmefristZulaessig ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧
-    aufnahmefristZulaessig ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some false ∧
+    aufnahmefristZulaessig ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
+    aufnahmefristZulaessig ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    aufnahmefristZulaessig ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = none ∧
     meldungSpaetestens ⟨2026, 1, 31⟩ = some ⟨2026, 2, 28⟩ ∧
     meldungSpaetestens ⟨2022, 1, 16⟩ = none := by decide
 
@@ -233,7 +237,7 @@ theorem erloeschen_gruende :
   decide
 
 /-- § 85 Abs 2 Z 2: Erlauben zwei Mahnungen den Widerruf am Tag `tag`, weil die Pflicht weiter nicht erfüllt ist? Zwischen den
-Mahnungen und nach der zweiten liegen wenigstens 28 Tage. `none` vor dem 28. Mai 2015.
+Mahnungen und nach der zweiten liegen wenigstens 28 Tage. `none` vor dem 28. Mai 2015. Vor dem 1. Jänner 2000 liegende erste Mahnungen beurteilt das Modell nicht (`none`). Lesart: Am 28. Tag danach ist der Zeitraum erfüllt.
 @key 10012703/p85/abs2/z2 -/
 def mahnungenGenuegen (mahnung1 mahnung2 stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2015, 5, 28⟩ then none
@@ -262,26 +266,30 @@ theorem ruhen_grenzen :
 /-- § 85 Abs 4 SchFG: Darf ein erbberechtigtes Kind nach dem rechtskräftigen Ende des Verlassenschaftsverfahrens die Konzession
 ausüben? Voraussetzung: Anzeige binnen eines Jahres nach dem Tod und das Kind hat am Tag `tag` das 24. Lebensjahr noch nicht
 vollendet. Ohne Anzeige offen, solange das Jahr läuft, danach nein. Die weiteren Erfordernisse (Betriebsführer, wenn § 78
-nicht erfüllt ist) sind nicht geprüft. `.offen` vor dem 28. Mai 2015.
+nicht erfüllt ist, § 85 Abs 4 Satz 2) sind die Eingabe `erfordernisse`: Sie ist auch dann nötig, wenn Alter und Anzeige passen.
+`.offen` vor dem 28. Mai 2015.
 @key 10012703/p85/abs4 -/
-def kindDarfFortfuehren (geburt tod : Datum) (anzeige : Option Datum) (stichtag : Datum) : Wertung :=
+def kindDarfFortfuehren (geburt tod : Datum) (anzeige : Option Datum) (stichtag : Datum) (erfordernisse : Wertung := .offen) :
+    Wertung :=
   if Datum.lt tod ⟨2015, 5, 28⟩ then .offen
   else if vollendetAmAnfang geburt stichtag 24 then .nein
   else match anzeige with
-    | some a => Wertung.ofBool (Datum.le a (tod.plusJahre 1))
+    | some a => if Datum.le a (tod.plusJahre 1) then erfordernisse else .nein
     | none => if Datum.le stichtag (tod.plusJahre 1) then .offen else .nein
 
-/-- Ab dem 24. Geburtstag nie mehr. -/
+/-- Ab dem 24. Geburtstag nie mehr. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem kind_ab_vierundzwanzig_nein (g tod tag : Datum) (a : Option Datum) (ht : Datum.lt tod ⟨2015, 5, 28⟩ = false)
-    (h : vollendetAmAnfang g tag 24 = true) : kindDarfFortfuehren g tod a tag = .nein := by
+    (h : vollendetAmAnfang g tag 24 = true) (e : Wertung) : kindDarfFortfuehren g tod a tag e = .nein := by
   simp [kindDarfFortfuehren, ht, h]
 
 /-- Beispiel zum Satz. -/
-example := kind_ab_vierundzwanzig_nein ⟨2002, 7, 1⟩ ⟨2026, 1, 1⟩ ⟨2026, 7, 1⟩ none (by decide) (by decide)
+example := kind_ab_vierundzwanzig_nein ⟨2002, 7, 1⟩ ⟨2026, 1, 1⟩ ⟨2026, 7, 1⟩ none (by decide) (by decide) .ja
 
 /-- Beispiele: Geburtstag, Anzeige am letzten Tag und einen Tag danach, ohne Anzeige vor und nach dem Jahr. -/
 theorem fortfuehrung_grenzen :
-    kindDarfFortfuehren ⟨2002, 7, 2⟩ ⟨2026, 1, 1⟩ (some ⟨2027, 1, 1⟩) ⟨2026, 7, 1⟩ = .ja ∧
+    kindDarfFortfuehren ⟨2002, 7, 2⟩ ⟨2026, 1, 1⟩ (some ⟨2027, 1, 1⟩) ⟨2026, 7, 1⟩ .ja = .ja ∧
+    kindDarfFortfuehren ⟨2010, 1, 1⟩ ⟨2026, 1, 1⟩ (some ⟨2027, 1, 1⟩) ⟨2026, 7, 1⟩ = .offen ∧
+    kindDarfFortfuehren ⟨2010, 1, 1⟩ ⟨2026, 1, 1⟩ (some ⟨2027, 1, 1⟩) ⟨2026, 7, 1⟩ .nein = .nein ∧
     kindDarfFortfuehren ⟨2002, 7, 1⟩ ⟨2026, 1, 1⟩ (some ⟨2027, 1, 1⟩) ⟨2026, 7, 1⟩ = .nein ∧
     kindDarfFortfuehren ⟨2010, 1, 1⟩ ⟨2026, 1, 1⟩ (some ⟨2027, 1, 2⟩) ⟨2027, 2, 1⟩ = .nein ∧
     kindDarfFortfuehren ⟨2010, 1, 1⟩ ⟨2026, 1, 1⟩ none ⟨2027, 1, 1⟩ = .offen ∧

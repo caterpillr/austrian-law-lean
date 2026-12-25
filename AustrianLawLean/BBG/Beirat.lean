@@ -40,8 +40,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §9"` (Justiz), 0 Treffer. Nur
 
 ## Befunde
 
-* **Die Behindertenorganisationen haben im Beirat so viele Sitze wie Ministerien, Länder und Sozialversicherung zusammen
-  (`organisierte_so_viele_wie_staat`):** Bei P Parlamentsparteien und M Ministerien sind es P + 2 M + 18 stimmberechtigte
+* **Die Behindertenorganisationen haben im Beirat so viele Sitze wie Ministerien, Länder und Sozialversicherung zusammen:** Bei P Parlamentsparteien und M Ministerien sind es P + 2 M + 18 stimmberechtigte
   Mitglieder (`mitglieder_formel`), davon M + 4 aus den organisierten Gruppen.
 * **Eine alte Funktionsperiode von vier Jahren, die am 19. Juli 2024 noch lief, dauert fünf Jahre (`beirat_laufend_fuenf`,
   *Lesart* des § 55 Abs 7).**
@@ -90,6 +89,8 @@ Modell `none`.
 
 ## Annahmen
 
+* `vorschlagRechtzeitig` hat keinen Stichtag; die zwei Monate nach § 10 Abs 4 werden ab der Einladung in Monaten gezählt (Annahme).
+
 Die Tage sind gültige Kalendertage. „Innerhalb von zwei Monaten“ rechnet ab dem Tag der Einladung (`Datum.plusMonate`); ob das
 Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt das BBG nicht (offen zwischen beiden Enden).
 
@@ -114,7 +115,8 @@ def periodeJahre (stichtag : Datum) : Option Nat :=
 
 /-- § 9 Abs 4 Satz 1 mit § 55 Abs 7: Jahre einer Periode, die am Tag `beginn` (ab 1. 1. 2020) begann. Lief sie bei Inkrafttreten der
     Novelle noch (Ende nach vier Jahren nach dem 19. 7. 2024), gilt die neue Länge und die Zeit wird angerechnet (*Lesart*). Fällt der
-    vierte Jahrestag genau auf diesen Tag, ist offen, ob sie noch lief (`none`).
+    vierte Jahrestag genau auf diesen Tag, ist offen, ob sie noch lief (`none`). Nach der alten Fassung zählt die Weiterführung
+    durch den alten Beirat auf die neue Periode: Dann ist `beginn` der Ablauf der Vorgängerperiode, nicht das Zusammentreten.
     @key p9/abs4/satz1 p55/abs7/satz1 -/
 def periodeEnde (beginn : Datum) : Option Datum :=
   if Datum.lt beginn ⟨2020, 1, 1⟩ then none
@@ -168,7 +170,8 @@ def sitzeAm (stichtag : Datum) (parteien ministerien : Nat) : Option Sitze :=
 
 example : sitzeAm ⟨2024, 7, 18⟩ 5 13 = none ∧ sitzeAm ⟨2024, 7, 19⟩ 5 13 = some (sitze 5 13) := by decide
 
-/-- § 9 Abs 1 Z 7: so viele wie die Vertreter der Ministerien, der Länder und des Dachverbandes. -/
+/-- § 9 Abs 1 Z 7: so viele wie die Vertreter der Ministerien, der Länder und des Dachverbandes. (Ausgewiesen: folgt aus der
+Definition.) -/
 theorem organisierte_so_viele_wie_staat (p m : Nat) :
     (sitze p m).organisierte = (sitze p m).ministerien + (sitze p m).laender + (sitze p m).dachverband := rfl
 
@@ -184,25 +187,27 @@ def vorschlagRechtzeitig (einladung vorschlag : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einladung 2) vorschlag
 
 /-- § 10 Abs 4: Mitgliederzahl des Beirates, wenn `nichtVorgeschlagen` Mitglieder wegen eines nicht erstatteten Vorschlags fehlen;
-    solange der Vorschlag nicht erstattet ist. Die Kürzung endet mit der Ausübung des Vorschlagsrechts (hier `0`). Vorsitz, Anwalt und
+    solange der Vorschlag nicht erstattet ist und nur, wenn die zwei Monate ab der Einladung abgelaufen sind (`fristAbgelaufen`). Die Kürzung endet mit der Ausübung des Vorschlagsrechts (hier `0`). Vorsitz, Anwalt und
     Monitoringvorsitz hängen an keinem Vorschlag, mehr als die übrigen können also nicht fehlen (`none`). Ob Z 7 bei fehlenden
     Ministerienvertretern mitschrumpft, entscheidet die Eingabe (*nicht geregelt*). @key p10/abs4 -/
-def mitgliederzahl (stichtag : Datum) (parteien ministerien nichtVorgeschlagen : Nat) : Option Nat :=
+def mitgliederzahl (stichtag : Datum) (parteien ministerien nichtVorgeschlagen : Nat)
+    (fristAbgelaufen : Bool) : Option Nat :=
   (sitzeAm stichtag parteien ministerien).bind fun s =>
-    if mitglieder s < nichtVorgeschlagen + 3 then none else some (mitglieder s - nichtVorgeschlagen)
+    if mitglieder s < nichtVorgeschlagen + 3 then none else some (mitglieder s - (if fristAbgelaufen then nichtVorgeschlagen else 0))
 
 /-- Jedes nicht vorgeschlagene Mitglied mindert die Zahl um eins. -/
 theorem mitgliederzahl_kuerzung (p m n : Nat) (h : n + 3 ≤ mitglieder (sitze p m)) :
-    (mitgliederzahl ⟨2026, 1, 1⟩ p m n).map (· + n) = some (mitglieder (sitze p m)) := by
+    (mitgliederzahl ⟨2026, 1, 1⟩ p m n true).map (· + n) = some (mitglieder (sitze p m)) := by
   have hs : sitzeAm ⟨2026, 1, 1⟩ p m = some (sitze p m) := by
     have : Datum.lt ⟨2026, 1, 1⟩ reform = false := by decide
     simp [sitzeAm, this]
   have hn : ¬ mitglieder (sitze p m) < n + 3 := by omega
   simp [mitgliederzahl, hs, hn]; omega
 
-example : mitgliederzahl ⟨2026, 1, 1⟩ 5 13 6 = some 43 := by decide
-example : mitgliederzahl ⟨2026, 1, 1⟩ 5 13 49 = none := by decide
-example : mitgliederzahl ⟨2024, 1, 1⟩ 5 13 6 = none := by decide
+example : mitgliederzahl ⟨2026, 1, 1⟩ 5 13 6 true = some 43 := by decide
+example : mitgliederzahl ⟨2026, 1, 1⟩ 5 13 6 false = some 49 := by decide
+example : mitgliederzahl ⟨2026, 1, 1⟩ 5 13 49 true = none := by decide
+example : mitgliederzahl ⟨2024, 1, 1⟩ 5 13 6 true = none := by decide
 
 example : vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = .ja := by decide +kernel
 example : vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = .offen := by decide +kernel
@@ -352,6 +357,8 @@ example : kommissionGenugSitzungen 1 = false := by decide
 theorem beirat_laufend_fuenf :
     periodeEnde ⟨2021, 3, 1⟩ = some ⟨2026, 3, 1⟩ ∧ periodeEnde ⟨2020, 3, 1⟩ = some ⟨2024, 3, 1⟩ := by decide +kernel
 
+/-- Die Vorgängerperiode lief am 10. 1. 2022 ab: Die neue endet am 10. 1. 2027, auch wenn der Beirat erst später zusammentrat. -/
+example : periodeEnde ⟨2022, 1, 10⟩ = some ⟨2027, 1, 10⟩ := by decide +kernel
 example : periodeEnde ⟨2024, 10, 1⟩ = some ⟨2029, 10, 1⟩ := by decide +kernel
 example : periodeEnde ⟨2019, 12, 31⟩ = none := by decide
 example : periodeJahre ⟨2026, 12, 25⟩ = some 5 ∧ periodeJahre ⟨2024, 7, 18⟩ = some 4 ∧ periodeJahre ⟨2024, 7, 19⟩ = some 5 ∧

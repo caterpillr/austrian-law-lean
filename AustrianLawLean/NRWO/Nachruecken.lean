@@ -61,7 +61,8 @@ open AustrianLawLean.NRWO.Vorzugsstimmen (Ebene reihung)
 def geltungsbeginn : Nat := AVG.Fristen.tagNr 2013 7 12
 
 /-- Die Reihe, aus der berufen wird: auf Regional- und Landeslisten nach den Vorzugsstimmen (§ 98 Abs 5, § 102
-    Abs 5), auf der Bundesparteiliste nach der Liste. Wer ein Mandat hat, die Streichung verlangt hat, gerade
+    Abs 5), auf der Bundesparteiliste nach der Liste. Wer aus dieser Liste schon ein Mandat hat (`mandat`; wer anderswo gewählt ist, bleibt in der Reihe und wird
+    nach § 111 Abs 2 zur Erklärung aufgefordert), die Streichung verlangt hat, gerade
     ausscheidet oder verstorben ist (`tot`), ist nicht dabei.
     @key 10001199/p111/abs1/satz1
     @key 10001199/p111/abs2/satz1-2
@@ -108,7 +109,7 @@ inductive Rueckkehr where
 
 /-- § 111 Abs 1 Satz 3: `ausgeschieden`: Tag des Ausscheidens aus dem Amt (in den Fällen des Art 71 B-VG der
     Enthebung von der Fortführung), `none` solange er im Amt ist; `verzicht`: Tag, an dem der Verzicht bei der
-    Wahlbehörde einlangt.
+    Wahlbehörde einlangt. Lesart: Die acht Tage laufen ab dem Ausscheiden.
     @key 10001199/p111/abs1/satz3 -/
 def rueckkehr (ausgeschieden verzicht : Option Nat) (heute : Nat) : Rueckkehr :=
   match ausgeschieden with
@@ -120,7 +121,7 @@ def rueckkehr (ausgeschieden verzicht : Option Nat) (heute : Nat) : Rueckkehr :=
 /-- § 111 Abs 1 Satz 4 und 5: Wer wieder nicht gewählter Bewerber wird, wenn das Regierungsmitglied zurückkehrt:
     jener, der das Mandat ausübt, außer ein anderer Abgeordnete der Liste hat vor seiner Berufung erklärt, es für den
     Ausgeschiedenen ausüben zu wollen; bei mehreren Erklärungen zählt die zuletzt abgegebene. `erklaerungen`: Paare
-    aus Tag der Erklärung und Abgeordnetem.
+    aus Tag der Erklärung und Abgeordnetem. Bei zwei Erklärungen am selben Tag entscheidet im Modell die erste der Liste; das Gesetz regelt das nicht.
     @key 10001199/p111/abs1/satz4-5 -/
 def weicht (ausuebend : Nat) (erklaerungen : List (Nat × Nat)) : Nat :=
   match erklaerungen with
@@ -137,10 +138,10 @@ def wahlbehoerdeEntscheidet (aufgefordert : Nat) (erklaert : Option Nat) (heute 
 
 /-- § 112 Abs 1: Ist die Landesparteiliste durch Tod oder Streichung erschöpft, fordert die Behörde zur Nennung von
     Wahlwerbern anderer Landeswahlvorschläge auf. Erschöpft ist die Liste, wenn jeder nicht gewählte Bewerber tot
-    oder gestrichen ist; Ablehnende bleiben auf der Liste (§ 111 Abs 3).
+    oder gestrichen ist; Ablehnende bleiben auf der Liste (§ 111 Abs 3). Gab es keinen nicht gewählten Bewerber, ist die Erschöpfung ‚durch Tod oder Streichung‘ nicht geregelt (`none`).
     @key 10001199/p112/abs1 -/
-def landeslisteErschoepft (nichtGewaehlt : List Nat) (tot gestrichen : List Nat) : Bool :=
-  nichtGewaehlt.all fun i => tot.contains i || gestrichen.contains i
+def landeslisteErschoepft (nichtGewaehlt : List Nat) (tot gestrichen : List Nat) : Option Bool :=
+  if nichtGewaehlt.isEmpty then none else some (nichtGewaehlt.all fun i => tot.contains i || gestrichen.contains i)
 
 /-- § 112 Abs 1 (und § 98 Abs 5): Die Frist von 14 Tagen für die Bekanntgabe.
     @key 10001199/p98/abs5/satz3 -/
@@ -209,7 +210,8 @@ theorem doppelt_grenze :
 
 /-- § 112: Ablehnung erschöpft die Liste nicht, Tod und Streichung schon; die Frist von 14 Tagen beidseitig. -/
 theorem erschoepfung_faelle :
-    landeslisteErschoepft [1, 2] [1] [2] = true ∧ landeslisteErschoepft [1, 2] [1] [] = false ∧
+    landeslisteErschoepft [1, 2] [1] [2] = some true ∧ landeslisteErschoepft [1, 2] [1] [] = some false ∧
+    landeslisteErschoepft [] [] [] = none ∧
     nennungRechtzeitig 100 114 = true ∧ nennungRechtzeitig 100 115 = false ∧
     ergaenzungZulaessig true false = true ∧ ergaenzungZulaessig true true = false ∧
     ergaenzungZulaessig false false = false := by decide

@@ -120,6 +120,8 @@ structure Verurteilung where
   rechtsfolgenAusgeschlossen : Bool
   /-- Tag der Tat. -/
   tat : Datum
+  /-- Tag, an dem die Verurteilung rechtskräftig wurde. -/
+  rechtskraft : Datum
   /-- § 41 Abs 1 letzter Satz: Beginn der sechs Monate: Vollstreckung der Strafe, bei Vorhaft oder gänzlich
       bedingter Nachsicht die Rechtskraft. `none`, solange sie nicht begonnen hat. -/
   fristbeginn : Option Datum
@@ -129,7 +131,7 @@ structure Verurteilung where
 
 /-- § 41 Abs 1 Z 1 bis 3: ob die Strafe die Schwelle erreicht. `z3` sagt, ob Z 3 am Stichtag schon gilt. Alle drei
     Ziffern verlangen mehr als sechs Monate. `none` bei teilbedingter Strafe darüber, die Z 1 und 2 nicht eindeutig
-    erfassen. -/
+    erfassen. Bei teilbedingter Strafe auch dann `none`, wenn jede Lesart zum selben Ergebnis käme (der unbedingte Teil ist nicht Eingabe). -/
 def schwelleErreicht (z3 : Bool) (v : Verurteilung) : Option Bool :=
   if v.monate ≤ 6 then some false
   else if z3 && v.korruption then some true
@@ -154,14 +156,17 @@ def nochAusgeschlossen (fristbeginn : Option Datum) (am : Datum) : Option Bool :
 /-- § 41 Abs 1 und 2: ob der Verurteilte am Stichtag `am` von der Wählbarkeit ausgeschlossen ist. Wurde die bedingte
     Nachsicht bis dahin widerrufen, gilt die Strafe ab mehr als sechs Monaten als Ausschlussgrund; darunter ist offen,
     welcher Ausschluss eintreten soll. `none` außerdem: Tat vor 2017, teilbedingte Strafe über sechs Monate ohne
-    Korruptionsdelikt, oder `am` ist der Tag sechs Monate nach Fristbeginn.
+    Korruptionsdelikt, oder `am` ist der Tag sechs Monate nach Fristbeginn. Vor der Rechtskraft besteht kein Ausschluss. Nach einem Widerruf zählt nur ein Fristbeginn nach dem Widerruf (der frühere, aus der bedingten Nachsicht, ist überholt).
     @key 10001199/p41/abs1
     @key 10001199/p41/abs2 -/
 def ausschlussWaehlbarkeit (v : Verurteilung) (am : Datum) : Option Bool :=
   if Datum.lt v.tat neuesRecht then none
   else if !v.vorsatzOffizialdelikt || v.rechtsfolgenAusgeschlossen then some false
+  else if Datum.lt am v.rechtskraft then some false
   else if (v.bedingt || v.teilbedingt) && (v.widerruf.map fun w => Datum.le w am) == some true then
-    if 6 < v.monate then nochAusgeschlossen v.fristbeginn am else none
+    if 6 < v.monate then
+      nochAusgeschlossen (v.fristbeginn.filter fun b => (v.widerruf.map fun w => Datum.lt w b) == some true) am
+    else none
   else match schwelleErreicht (Datum.le korruptionAb am) v with
     | none => none
     | some false => some false
@@ -195,13 +200,16 @@ structure Erklaerung where
   vorDerBehoerdeUnterschrieben : Bool
   /-- Am Stichtag in der Wählerevidenz eingetragen und wahlberechtigt. -/
   wahlberechtigt : Bool
+  /-- Für diese Person wurde zu dieser Wahl noch keine Unterstützungserklärung bestätigt (§ 42 Abs 4). -/
+  nochKeineBestaetigung : Bool
   deriving DecidableEq, Repr
 
 /-- § 42 Abs 3: Die Gemeinde bestätigt nur, wenn alles vorliegt.
-    @key 10001199/p42/abs3 -/
+    @key 10001199/p42/abs3
+    @key 10001199/p42/abs4/satz2 -/
 def bestaetigt (e : Erklaerung) : Bool :=
   e.persoenlichErschienen && e.lichtbildausweis && e.angabenVollstaendig && e.vorDerBehoerdeUnterschrieben &&
-    e.wahlberechtigt
+    e.wahlberechtigt && e.nochKeineBestaetigung
 
 /-- § 46 Abs 1: Von den Wahlvorschlägen, die dieselbe Person unterstützt hat, zählt nur der zuerst eingelangte.
     `eingelangt`: Eingangszeitpunkte (Minuten) der unterstützten Vorschläge; Ergebnis: Index, für den die
@@ -267,15 +275,18 @@ inductive Pruefung where
   /-- Zugelassen; mangelhafte Regionalparteilisten gelten als nicht eingebracht. -/
   | zulassenOhneRegionallisten
   | zulassen
+  /-- Ohne den Beitrag gilt der Vorschlag als nicht eingebracht (§ 43 Abs 4). -/
+  | nichtEingebracht
   deriving DecidableEq, Repr
 
-/-- § 46 Abs 3: Fehlende Unterstützung, Mängel außerhalb der Regionallisten oder der fehlende Beitrag führen zur
-    Zurückweisung. Mangelhafte Regionallisten gelten als nicht eingebracht. Bleibt keine Regionalliste übrig, ist offen
+/-- § 46 Abs 3: Fehlende Unterstützung oder Mängel außerhalb der Regionallisten führen zur
+    Zurückweisung; ohne Beitrag gilt der Vorschlag nach § 43 Abs 4 als nicht eingebracht. Mangelhafte Regionallisten gelten als nicht eingebracht. Bleibt keine Regionalliste übrig, ist offen
     (`none`): § 43 Abs 1 Z 2 verlangt „zumindest eine“, § 46 Abs 3 nimmt die Regionallisten aber von der
     Zurückweisung aus.
     @key 10001199/p46/abs3/satz1-2 -/
 def pruefe (unterstuetzt sonstigeVoraussetzungen beitrag : Bool) (regionallisten mangelhafte : Nat) : Option Pruefung :=
-  if !unterstuetzt || !sonstigeVoraussetzungen || !beitrag then some .zurueckweisen
+  if !beitrag then some .nichtEingebracht
+  else if !unterstuetzt || !sonstigeVoraussetzungen then some .zurueckweisen
   else if regionallisten ≤ mangelhafte then none
   else if mangelhafte = 0 then some .zulassen else some .zulassenOhneRegionallisten
 
@@ -318,15 +329,15 @@ def verbleibt (gewaehlt : Option Nat) (eingelangt : List Nat) : Option Nat :=
     Abgeordneten oder der Hälfte der Unterstützer. `abgeordnete`: Zahl der unterschreibenden Abgeordneten, die den
     Vorschlag unterschrieben hatten; `unterzeichner` von `unterstuetzer`.
     @key 10001199/p50/abs1 -/
-def zurueckziehung (wahltag tag minute abgeordnete unterzeichner unterstuetzer : Nat) : Option Bool :=
+def zurueckziehung (wahltag tag minute abgeordnete unterzeichner unterstuetzer : Nat) (schriftlich : Bool) : Option Bool :=
   if wahltag < geltungsbeginn then none
-  else if 3 ≤ abgeordnete || (0 < unterstuetzer && unterstuetzer ≤ 2 * unterzeichner) then
+  else if schriftlich && (3 ≤ abgeordnete || (0 < unterstuetzer && unterstuetzer ≤ 2 * unterzeichner)) then
     bis17 (wahltag - 55) tag minute
   else some false
 
 /-- § 50 Abs 2 und 3: Verzichten alle Bewerber der Landesparteiliste schriftlich bis zum 55. Tag vor dem Wahltag,
     gilt der Vorschlag als zurückgezogen; verzichten so nur alle einer Regionalliste, nur diese. Ergebnis: (Vorschlag,
-    Regionalliste). `tag`: Tag des letzten Verzichts. `none` vor 2024.
+    Regionalliste). `tag`: Tag des letzten Verzichts. `none` vor 2024. (Ausgewiesen: folgt aus der Definition.) (Ausgewiesen: folgt aus der Definition.)
     @key 10001199/p50/abs2
     @key 10001199/p50/abs3 -/
 def zurueckgezogenDurchVerzicht (wahltag tag : Nat) (schriftlich alleLandesliste alleRegionalliste : Bool) :
@@ -354,9 +365,10 @@ theorem unterstuetzung_grenze :
     genuegendUnterstuetzt .burgenland 0 100 = true ∧ genuegendUnterstuetzt .burgenland 0 99 = false := by decide
 
 theorem bestaetigung_faelle :
-    bestaetigt ⟨true, true, true, true, true⟩ = true ∧ bestaetigt ⟨false, true, true, true, true⟩ = false ∧
-    bestaetigt ⟨true, false, true, true, true⟩ = false ∧ bestaetigt ⟨true, true, false, true, true⟩ = false ∧
-    bestaetigt ⟨true, true, true, false, true⟩ = false ∧ bestaetigt ⟨true, true, true, true, false⟩ = false := by
+    bestaetigt ⟨true, true, true, true, true, true⟩ = true ∧ bestaetigt ⟨false, true, true, true, true, true⟩ = false ∧
+    bestaetigt ⟨true, false, true, true, true, true⟩ = false ∧ bestaetigt ⟨true, true, false, true, true, true⟩ = false ∧
+    bestaetigt ⟨true, true, true, false, true, true⟩ = false ∧ bestaetigt ⟨true, true, true, true, false, true⟩ = false ∧
+    bestaetigt ⟨true, true, true, true, true, false⟩ = false := by
   decide
 
 theorem unterstuetzung_erster :
@@ -377,9 +389,10 @@ theorem frist_grenzen :
     zurueckziehungWirkt beispielWahltag (beispielWahltag - 55) true = some true ∧
     zurueckziehungWirkt beispielWahltag (beispielWahltag - 54) true = some false ∧
     zurueckziehungWirkt beispielWahltag (beispielWahltag - 55) false = some false ∧
-    zurueckziehung beispielWahltag (beispielWahltag - 55) 0 3 0 0 = some true ∧
-    zurueckziehung beispielWahltag (beispielWahltag - 55) 0 2 250 500 = some true ∧
-    zurueckziehung beispielWahltag (beispielWahltag - 55) 0 2 249 500 = some false ∧
+    zurueckziehung beispielWahltag (beispielWahltag - 55) 0 3 0 0 true = some true ∧
+    zurueckziehung beispielWahltag (beispielWahltag - 55) 0 2 250 500 true = some true ∧
+    zurueckziehung beispielWahltag (beispielWahltag - 55) 0 2 249 500 true = some false ∧
+    zurueckziehung beispielWahltag (beispielWahltag - 55) 0 3 0 0 false = some false ∧
     einbringungRechtzeitig (geltungsbeginn - 1) 0 0 = none := by decide
 
 /-- § 47 zählt die Anlässe auf; die Streichung wegen Doppelkandidatur ist nicht darunter, der Text schweigt. -/
@@ -406,7 +419,7 @@ theorem listen_faelle :
 
 theorem pruefung_faelle :
     pruefe false true true 1 0 = some .zurueckweisen ∧ pruefe true false true 1 0 = some .zurueckweisen ∧
-    pruefe true true false 1 0 = some .zurueckweisen ∧ pruefe true true true 2 1 = some .zulassenOhneRegionallisten ∧
+    pruefe true true false 1 0 = some .nichtEingebracht ∧ pruefe true true true 2 1 = some .zulassenOhneRegionallisten ∧
     pruefe true true true 2 0 = some .zulassen ∧ pruefe true true true 1 1 = none ∧
     pruefe true true true 0 0 = none ∧ bewerberStreichen true true = false ∧
     bewerberStreichen false true = true ∧ bewerberStreichen true false = true ∧
@@ -419,7 +432,13 @@ theorem pruefung_faelle :
 /-- Eine Verurteilung zu sieben Monaten unbedingt wegen einer Tat 2020, Strafe vollstreckt am 1. März 2024. -/
 def beispielUrteil : Verurteilung :=
   { vorsatzOffizialdelikt := true, monate := 7, bedingt := false, teilbedingt := false, korruption := false,
-    rechtsfolgenAusgeschlossen := false, tat := ⟨2020, 1, 1⟩, fristbeginn := some ⟨2024, 3, 1⟩, widerruf := none }
+    rechtsfolgenAusgeschlossen := false, tat := ⟨2020, 1, 1⟩, rechtskraft := ⟨2021, 1, 1⟩, fristbeginn := some ⟨2024, 3, 1⟩, widerruf := none }
+
+/-- Neun Monate bedingt, Rechtskraft 2021, Frist ab 2022, Nachsicht 2024 widerrufen. -/
+def beispielWiderruf : Verurteilung :=
+  { vorsatzOffizialdelikt := true, monate := 9, bedingt := true, teilbedingt := false, korruption := false,
+    rechtsfolgenAusgeschlossen := false, tat := ⟨2020, 1, 1⟩, rechtskraft := ⟨2021, 1, 1⟩,
+    fristbeginn := some ⟨2022, 3, 1⟩, widerruf := some ⟨2024, 1, 1⟩ }
 
 /-- § 41: sechs Monate nach der Vollstreckung endet der Ausschluss; der Tag selbst bleibt offen. Sechs Monate
     Freiheitsstrafe genügen nicht, ebenso zwölf bedingte; sieben Monate teilbedingt ohne Korruption sind offen. -/
@@ -442,7 +461,9 @@ theorem ausschluss_grenzen :
     ausschlussWaehlbarkeit { beispielUrteil with bedingt := true, monate := 9, widerruf := some ⟨2024, 1, 1⟩ }
       ⟨2024, 4, 1⟩ = some true ∧
     ausschlussWaehlbarkeit { beispielUrteil with bedingt := true, monate := 6, widerruf := some ⟨2024, 1, 1⟩ }
-      ⟨2024, 4, 1⟩ = none := by decide
+      ⟨2024, 4, 1⟩ = none ∧
+    ausschlussWaehlbarkeit beispielWiderruf ⟨2024, 4, 1⟩ = some true ∧
+    ausschlussWaehlbarkeit { beispielUrteil with rechtskraft := ⟨2024, 8, 1⟩ } ⟨2024, 7, 9⟩ = some false := by decide
 
 theorem waehlbar_faelle :
     waehlbar true 18 (some false) = some true ∧ waehlbar true 17 (some false) = some false ∧

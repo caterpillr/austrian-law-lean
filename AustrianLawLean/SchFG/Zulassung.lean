@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Zulassung von Fahrzeugen: Ausnahmen, Erlöschen, Rückstellung, Bescheinigung des Finanzamtes (Schifffahrtsgesetz 1997, §§ 101, 102 und 106 SchFG)
@@ -69,6 +70,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.SchFG.Zulassung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Regel Ende Fristkalender)
 
 /-- Ab hier gelten die zitierten Fassungen der §§ 101, 102 und 106. -/
@@ -105,7 +107,7 @@ structure Fahrzeug where
   deriving DecidableEq, Repr
 
 /-- § 101 Abs 1 Z 3 bis 10 SchFG: Ist eine Zulassung wegen der Art des (inländischen) Fahrzeugs nicht erforderlich? `none` vor
-dem 1. Dezember 2018. Die Ziffern 1 und 2 (ausländisch zugelassene Fahrzeuge) sind nicht erfasst.
+dem 1. Dezember 2018. Die Ziffern 1 und 2 (ausländisch zugelassene Fahrzeuge) sind nicht erfasst. Geprüft sind nur Z 3 bis 10; die Z 1 und 2 nicht.
 @key 10012703/p101/abs1/z3
 @key 10012703/p101/abs1/z4
 @key 10012703/p101/abs1/z5
@@ -140,7 +142,7 @@ theorem ruder_elektro_grenzen :
     ausgenommen ⟨2026, 7, 1⟩ { musterFahrzeug with leistungW := 100 } = some false ∧
     ausgenommen ⟨2018, 11, 30⟩ { musterFahrzeug with behoerde := true } = none := by decide
 
-/-- § 101 Abs 1 Z 4 und 5: Segelfahrzeuge bis 10 m sind ausgenommen, bis 15 m nur ohne Aufbauten und Wohneinrichtungen. -/
+/-- § 101 Abs 1 Z 4 und 5: Segelfahrzeuge bis 10 m sind ausgenommen, bis 15 m nur ohne Aufbauten und Wohneinrichtungen. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem segel_grenzen :
     ausgenommen ⟨2026, 7, 1⟩ { musterFahrzeug with antrieb := .segel, laengeCm := 1000 } = some true ∧
     ausgenommen ⟨2026, 7, 1⟩ { musterFahrzeug with antrieb := .segel, laengeCm := 1001 } = some false ∧
@@ -150,22 +152,23 @@ theorem segel_grenzen :
   decide
 
 /-- § 101 Abs 7 (mit Abs 1): Darf ein nicht zulassungspflichtiges Fahrzeug verwendet werden? Nur, wenn es fahrtauglich ist;
-der Text nennt damit eine notwendige Bedingung, andere Regeln bleiben unberührt. `none` vor dem 1. Dezember 2018 oder wenn das
+der Text nennt damit eine notwendige Bedingung: ohne Fahrtauglichkeit `.nein`, mit ihr `.offen` (andere Regeln bleiben
+unberührt). `none` vor dem 1. Dezember 2018 oder wenn das
 Fahrzeug nach Z 3 bis 10 nicht ausgenommen ist.
 @key 10012703/p101/abs7 -/
-def ohneZulassungVerwendbar (stichtag : Datum) (f : Fahrzeug) (fahrtauglich : Bool) : Option Bool :=
+def ohneZulassungVerwendbar (stichtag : Datum) (f : Fahrzeug) (fahrtauglich : Bool) : Option Wertung :=
   match ausgenommen stichtag f with
-  | some true => some fahrtauglich
+  | some true => some (if fahrtauglich then .offen else .nein)
   | _ => none
 
-/-- Ausgenommen oder nicht: Was nicht fahrtauglich ist, darf nicht ohne Zulassung verwendet werden. -/
-theorem verwendbar_nur_fahrtauglich (s : Datum) (f : Fahrzeug) : ohneZulassungVerwendbar s f false ≠ some true := by
+/-- Ausgenommen oder nicht: Was nicht fahrtauglich ist, darf nicht ohne Zulassung verwendet werden. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
+theorem verwendbar_nur_fahrtauglich (s : Datum) (f : Fahrzeug) : ohneZulassungVerwendbar s f false ≠ some .ja := by
   unfold ohneZulassungVerwendbar
   split <;> simp
 
 /-- Beispiel zum Satz und beide Ausgänge. -/
 example := verwendbar_nur_fahrtauglich ⟨2026, 7, 1⟩ { musterFahrzeug with behoerde := true }
-example : ohneZulassungVerwendbar ⟨2026, 7, 1⟩ { musterFahrzeug with behoerde := true } true = some true ∧
+example : ohneZulassungVerwendbar ⟨2026, 7, 1⟩ { musterFahrzeug with behoerde := true } true = some .offen ∧
     ohneZulassungVerwendbar ⟨2026, 7, 1⟩ musterFahrzeug true = none := by decide
 
 /-- § 102 Abs 6 SchFG: Braucht die erstmalige Zulassung die Bescheinigung des Finanzamtes? Länge über 7,5 m und zur Personen- oder
@@ -243,7 +246,7 @@ def rueckstellungBis (ereignis : Datum) (grund : Ende106) (regel : Regel) (kalen
   else if grund = .zeitablauf then some none
   else some (some (regel.ende kalender (Datum.plusTage ereignis 14).toTag))
 
-/-- Beim Erlöschen durch Zeitablauf besteht keine Rückstellungspflicht, bei jedem anderen Ende schon. -/
+/-- Beim Erlöschen durch Zeitablauf besteht keine Rückstellungspflicht, bei jedem anderen Ende schon. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem zeitablauf_keine_rueckgabe (e : Datum) (g : Ende106) (r : Regel) (k : Fristkalender)
     (he : Datum.lt e gueltigAb = false) : rueckstellungBis e g r k = some none ↔ g = .zeitablauf := by
   unfold rueckstellungBis

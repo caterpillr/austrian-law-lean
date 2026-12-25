@@ -20,7 +20,7 @@ open AustrianLawLean.SchFG.Verkehr in
 /-- **Frage:** Ich fahre privat mit meinem Motorboot und habe 0,6 Promille. Gelte ich als durch Alkohol beeinträchtigt, und ist das
     ein Anlass nach § 125 Abs 2 Z 2? (Auf der Donau.) **Antwort:** Ja und nein: Ab 0,5 g/l gilt der Zustand jedenfalls als
     beeinträchtigt (§ 6 Abs 1 SchFG), Anlass für die Aussetzung wegen Alkohols ist außerhalb der gewerbsmäßigen Schifffahrt erst
-    0,8 g/l (§ 125 Abs 2 Z 2). Ist die Beeinträchtigung offenbar, ist trotzdem nach § 125 Abs 1 auszusetzen (nicht gerechnet). -/
+    0,8 g/l (§ 125 Abs 2 Z 2). Strafbar ist das Führen in diesem Zustand trotzdem (§ 42 Abs 2 Z 2). Ist die Beeinträchtigung offenbar, ist trotzdem nach § 125 Abs 1 auszusetzen (nicht gerechnet). -/
 theorem frage_privatboot_alkohol :
     alkoholBeeintraechtigt ⟨2026, 7, 1⟩ .sonstigeBeteiligte ⟨some 600, none⟩ = .ja ∧
     alkoholAnlass ⟨2026, 7, 1⟩ false ⟨some 600, none⟩ = some false := by decide
@@ -51,7 +51,7 @@ open AustrianLawLean.SchFG.Zulassung in
     trotzdem sein (§ 101 Abs 7). -/
 theorem frage_ruderboot :
     ausgenommen ⟨2026, 7, 1⟩ { musterFahrzeug with antrieb := .ruder, laengeCm := 600 } = some true ∧
-    ohneZulassungVerwendbar ⟨2026, 7, 1⟩ { musterFahrzeug with antrieb := .ruder, laengeCm := 600 } false = some false := by
+    ohneZulassungVerwendbar ⟨2026, 7, 1⟩ { musterFahrzeug with antrieb := .ruder, laengeCm := 600 } false = some .nein := by
   decide
 
 open AustrianLawLean.SchFG.Schiffsfuehrer in
@@ -66,7 +66,8 @@ theorem frage_kleiner_motor :
 
 open AustrianLawLean.SchFG.Schiffsfuehrer in
 /-- **Frage:** Ich habe ein altes Schifferpatent nach der EU-Richtlinie 96/50/EG. Gilt es noch im Juni 2032? **Antwort:** Nein, es
-    gilt längstens bis 17. Jänner 2032 (§ 156 Abs 6). -/
+    gilt längstens bis 17. Jänner 2032 (§ 156 Abs 6). Auf Antrag kann es durch ein neues
+    Zeugnis ersetzt werden (§ 156). -/
 theorem frage_altpatent : altausweisGilt .richtlinie ⟨2012, 4, 1⟩ ⟨2032, 6, 1⟩ = some false := by decide
 
 open AustrianLawLean.SchFG.Konzession in
@@ -78,7 +79,8 @@ theorem frage_kind_konzession :
 
 open AustrianLawLean.SchFG.Konzession in
 /-- **Frage:** Ich habe vier Monate Freiheitsstrafe, die noch nicht getilgt ist. Gelte ich für eine Schifffahrtskonzession als
-    verlässlich? **Antwort:** Nein (§ 79 Abs 1 Z 1: mehr als drei Monate). Eine Nachsicht nach Abs 4 ist nicht geprüft. -/
+    verlässlich? **Antwort:** Nein (§ 79 Abs 1 Z 1: mehr als drei Monate). Bei guter Prognose ist aber Nachsicht zu erteilen
+    (§ 79 Abs 4, hier nicht gerechnet). -/
 theorem frage_verlaesslich : verlaesslichkeit ⟨2026, 7, 1⟩ ⟨4, 0, true, false⟩ = .nein := by decide
 
 open AustrianLawLean.SchFG.Strafen in
@@ -90,7 +92,8 @@ theorem frage_gefahrgut_strafe :
 
 open AustrianLawLean.SchFG.Zulassung in
 /-- **Frage:** Die Zulassung meines Bootes ist am 1. Juli 2026 abgelaufen. Muss ich die Urkunde zurückgeben? **Antwort:** Nein,
-    beim Erlöschen durch Zeitablauf besteht diese Pflicht nicht (§ 106 Abs 3). -/
+    beim Erlöschen durch Zeitablauf besteht diese Pflicht nicht (§ 106 Abs 3). Ohne neue
+    Zulassung darf ein zulassungspflichtiges Boot aber nicht mehr verwendet werden. -/
 theorem frage_urkunde_zeitablauf : rueckstellungBis ⟨2026, 7, 1⟩ .zeitablauf .keine {} = some none := by decide
 
 end AustrianLawLean.Fragen.Schifffahrt

@@ -43,7 +43,7 @@ Rechtssätzen.
 * **Eine späte Neubestellung verschiebt das Ende der neuen Periode nicht (`neue_periode_ab_altem_ende`):** Die Zeit der
   Weiterführung zählt auf die vier Jahre.
 * **Die Vergütung des Vorsitzes hängt an der Rundung je Tätigkeit oder auf die Monatssumme (`rundung_je_taetigkeit`);** das
-  Gesetz sagt nur „für jede, wenn auch nur begonnene Stunde“. Der Deckel liegt bei 70 vH des Ausgangsbetrages (`vergueteung_gedeckelt`).
+  Gesetz sagt nur „für jede, wenn auch nur begonnene Stunde“. Der Deckel liegt bei 70 vH des Ausgangsbetrages (`verguetung_gedeckelt`).
 * **Ob die Abwahl zwei Drittel der abgegebenen Stimmen oder der Mitglieder braucht, sagt § 13j Abs 4 nicht
   (`abwahl_offen_band`).**
 
@@ -167,9 +167,9 @@ def begonneneStunden (min : Nat) : Nat := (min + 59) / 60
     abgerundet (*Lesart*). @key p13j/abs5/satz2-3 -/
 def verguetung (stunden sitzungstag ausgang : Nat) : Nat := min (stunden * sitzungstag / 10) (ausgang * 70 / 100)
 
-theorem vergueteung_gedeckelt (h s a : Nat) : verguetung h s a ≤ a * 70 / 100 := Nat.min_le_right _ _
+theorem verguetung_gedeckelt (h s a : Nat) : verguetung h s a ≤ a * 70 / 100 := Nat.min_le_right _ _
 
-theorem vergueteung_monoton (h h' s a : Nat) (hh : h ≤ h') : verguetung h s a ≤ verguetung h' s a := by
+theorem verguetung_monoton (h h' s a : Nat) (hh : h ≤ h') : verguetung h s a ≤ verguetung h' s a := by
   unfold verguetung
   have : h * s / 10 ≤ h' * s / 10 := Nat.div_le_div_right (Nat.mul_le_mul_right s hh)
   omega

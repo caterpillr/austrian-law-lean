@@ -67,7 +67,8 @@ open NRWO.Wahlvorschlag in
     hat die Strafe am 1. März 2024 verbüßt. Kann er bei der Wahl am 29. September 2024 (Stichtag 9. Juli)
     kandidieren?
     **Antwort:** Nein. Es kommt auf den Stichtag an, nicht auf den Wahltag. Der Ausschluss endet erst sechs Monate nach
-    der Vollstreckung, also Anfang September, und dauert am 9. Juli noch an. -/
+    der Vollstreckung, also Anfang September, und dauert am 9. Juli noch an. Anders, wenn die
+    Rechtsfolgen ausgeschlossen, erloschen oder nachgesehen sind (§ 41 Abs 2). -/
 theorem frage_kandidatur_nach_haft :
     ausschlussWaehlbarkeit beispielUrteil ⟨2024, 7, 9⟩ = some true ∧
     waehlbar true 30 (ausschlussWaehlbarkeit beispielUrteil ⟨2024, 7, 9⟩) = some false := by decide

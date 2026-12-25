@@ -67,7 +67,7 @@ Parameter `regel` (Lesart: es ist keine Frist eines anhängigen Verfahrens). (5)
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 Abs 2b, 2d, 8, 6 Abs 1, 7, 125 Abs 2 Z 1, 2 SchFG | `beeintraechtigt_ohne_aussetzungsanlass`, `strenge_grenze_nur_gewerbliche_fuehrung`
+-- Modultabelle: §§ 5 Abs 2b, 2d, 8, 6 Abs 1, 7, 125 Abs 2 Z 1, 2 SchFG | `beeintraechtigt_ohne_aussetzungsanlass`, `anlass_nur_bei_beeintraechtigung`
 
 namespace AustrianLawLean.SchFG.Verkehr
 
@@ -112,7 +112,7 @@ def alkoholBeeintraechtigt (stichtag : Datum) (r : Rolle) (m : Messung) : Wertun
   if Datum.lt stichtag gueltigAb then .offen
   else if ueberGrenze r m then .ja else .offen
 
-/-- Ausgewiesen: Unter der Grenze ist das Ergebnis offen, nie nein. -/
+/-- Ausgewiesen: Unter der Grenze ist das Ergebnis offen, nie nein. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem unter_der_grenze_offen (s : Datum) (r : Rolle) (m : Messung) (h : ueberGrenze r m = false) :
     alkoholBeeintraechtigt s r m = .offen := by
   unfold alkoholBeeintraechtigt
@@ -132,7 +132,7 @@ theorem grenzen_alkohol :
     alkoholBeeintraechtigt ⟨2022, 1, 16⟩ .sonstigeBeteiligte ⟨some 500, none⟩ = .offen := by decide
 
 /-- § 6 Abs 1: Die strenge Grenze von 0,1 g/l gilt nur für die Führung in der gewerbsmäßigen Schifffahrt; für jeden Wert
-zwischen den Grenzen ist dort das Ergebnis ja, bei allen anderen offen. -/
+zwischen den Grenzen ist dort das Ergebnis ja, bei allen anderen offen. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem strenge_grenze_nur_gewerbliche_fuehrung (s : Datum) (n : Nat) (hs : Datum.lt s gueltigAb = false)
     (h1 : 100 ≤ n) (h2 : n < 500) :
     alkoholBeeintraechtigt s .fuehrerGewerblich ⟨some n, none⟩ = .ja ∧
@@ -145,12 +145,12 @@ example := strenge_grenze_nur_gewerbliche_fuehrung ⟨2026, 7, 1⟩ 300 (by deci
 
 /-- § 125 Abs 2 Z 1 und 2 SchFG: Ist das Führen mit diesen Werten ein Anlass nach § 125 Abs 2 Z 1 oder 2? (Die
 Aussetzung nach Abs 1 bei offenbarer Beeinträchtigung ist davon unabhängig.) Gewerbsmäßig
-ab 0,5 g/l oder 0,25 mg/l, sonst ab 0,8 g/l oder 0,4 mg/l. Vor dem 17. Jänner 2022 `none`. Vorausgesetzt ist, dass die Person
+ab 0,5 g/l oder 0,25 mg/l, sonst ab 0,8 g/l oder 0,4 mg/l. Vor dem 17. Jänner 2022 und ohne jeden Messwert `none`. Vorausgesetzt ist, dass die Person
 über ein Befähigungszeugnis für Schiffsführer verfügt und das Fahrzeug geführt hat.
 @key 10012703/p125/abs2/z1
 @key 10012703/p125/abs2/z2 -/
 def alkoholAnlass (stichtag : Datum) (gewerbsmaessig : Bool) (m : Messung) : Option Bool :=
-  if Datum.lt stichtag gueltigAb then none
+  if Datum.lt stichtag gueltigAb || (m.blut.isNone && m.atem.isNone) then none
   else some (if gewerbsmaessig then erreicht m.blut 500 || erreicht m.atem 250
              else erreicht m.blut 800 || erreicht m.atem 400)
 
@@ -161,7 +161,8 @@ theorem grenzen_anlass :
     alkoholAnlass ⟨2026, 7, 1⟩ false ⟨some 800, none⟩ = some true ∧
     alkoholAnlass ⟨2026, 7, 1⟩ false ⟨some 799, some 399⟩ = some false ∧
     alkoholAnlass ⟨2026, 7, 1⟩ false ⟨none, some 400⟩ = some true ∧
-    alkoholAnlass ⟨2022, 1, 16⟩ false ⟨some 2000, none⟩ = none := by decide
+    alkoholAnlass ⟨2022, 1, 16⟩ false ⟨some 2000, none⟩ = none ∧
+    alkoholAnlass ⟨2026, 7, 1⟩ false ⟨none, none⟩ = none := by decide
 
 private theorem erreicht_mono {w : Option Nat} {a b : Nat} (h : a ≤ b) (hw : erreicht w b = true) : erreicht w a = true := by
   cases w with
@@ -177,8 +178,11 @@ theorem anlass_nur_bei_beeintraechtigung (s : Datum) (g : Bool) (m : Messung) (h
   · simp at h
   · rename_i hs
     have h' := Option.some.inj h
+    have hs' : ¬ Datum.lt s gueltigAb = true := by
+      intro x
+      exact hs (by simp [x])
     unfold alkoholBeeintraechtigt
-    rw [ite_eq_right hs]
+    rw [ite_eq_right hs']
     have : ueberGrenze (if g then .fuehrerGewerblich else .sonstigeBeteiligte) m = true := by
       cases g
       · simp only [Bool.false_eq_true, ite_false, ueberGrenze, Bool.or_eq_true] at h' ⊢

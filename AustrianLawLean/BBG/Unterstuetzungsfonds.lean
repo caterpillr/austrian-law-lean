@@ -77,7 +77,7 @@ Fassung seit 1. 1. 2023; §§ 25 und 26 gelten seit 1. 7. 1990. Vor dem 1. 1. 20
 ## Annahmen
 
 Die Rückzahlungsgründe des § 26 Abs 1 sind vereinbart: Der Fonds muss sie sich ausbedingen, das Modell prüft nur die Gründe.
-Beträge in ganzen Cent. „Verzug“ mit Raten ist eine Zahl; die Umstände der soziale Notlage sind Wertungen.
+Beträge in ganzen Cent. „Verzug“ mit Raten ist eine Zahl; die Umstände der sozialen Notlage sind Wertungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

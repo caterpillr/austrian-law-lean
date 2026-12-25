@@ -152,7 +152,8 @@ example : vorzug ⟨3, true⟩ ⟨3, true⟩ = none := by decide
 example : vorzug ⟨4, false⟩ ⟨3, true⟩ = none := by decide
 
 /-- § 13c Abs 7 Satz 6: Das Gutachten ist „innerhalb von drei Monaten, ab dem Ablauf der Bewerbungsfrist“ vorzulegen; Lesart wie
-    beim Vorschlagsrecht (Verschiebung offen). @key p13c/abs7/satz6 -/
+    beim Vorschlagsrecht (Verschiebung offen). Ohne Stichtag: die Funktion prüft nicht, ab wann der Absatz gilt.
+    @key p13c/abs7/satz6 -/
 def gutachtenRechtzeitig (ablaufBewerbung vorlage : Datum) : Wertung :=
   Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ablaufBewerbung 3) vorlage
 
@@ -209,7 +210,8 @@ structure Funktionslage where
 /-- § 13d Abs 1 Z 1 bis 5: `none` vor dem 19. 7. 2024 (die Aufzählung und die Altersgrenze stehen erst in dieser Fassung);
     sonst `ja`, wenn die Funktion am Tag `tag` beendet ist; die Z 2 bis 4 wirken ab ihrem Eintritt (Eingabe als
     Wahrheitswert für den Tag). `offen` am Jahrestag selbst (Zählweise), im Band der Zählweise nach Z 5 und wenn die Periode vor der
-    Novelle ablief (Weiterführung nach alter Fassung; § 55 Abs 7 sagt dazu nichts). @key p13d/abs1 -/
+    Novelle ablief (Weiterführung nach alter Fassung; § 55 Abs 7 sagt dazu nichts). Ebenso `offen`, wenn die Altersgrenze schon vor
+    der Novelle erreicht war (die Grenze gibt es erst seit dem 19. 7. 2024, eine Übergangsregel fehlt). @key p13d/abs1 -/
 def beendet (l : Funktionslage) (tag : Datum) : Option Wertung :=
   let ende := l.weiterbestelltBis.getD l.periodeEnde
   if Datum.lt tag reform then none else some (Wertung.oder
@@ -217,12 +219,15 @@ def beendet (l : Funktionslage) (tag : Datum) : Option Wertung :=
     (Wertung.oder
       (if Datum.lt ende tag then (if Datum.lt ende reform then .offen else .ja)
        else if tag = ende then .offen else .nein)
-      (if Datum.lt (altersende l.geburt).2 tag then .ja
+      (if Datum.lt (altersende l.geburt).2 tag then (if Datum.lt (altersende l.geburt).2 reform then .offen else .ja)
        else if Datum.lt (altersende l.geburt).1 tag then .offen else .nein)))
 
 def muster : Funktionslage :=
   { periodeEnde := ⟨2029, 10, 1⟩, weiterbestelltBis := none, dienstverhaeltnisAufgeloest := false, ausgeschieden := false,
     enthoben := false, geburt := ⟨1961, 6, 1⟩ }
+
+/-- Vor der Novelle 65 geworden: offen. -/
+example : beendet { muster with geburt := ⟨1955, 1, 1⟩ } ⟨2025, 1, 1⟩ = some .offen := by decide +kernel
 
 /-- Die Altersgrenze beendet die Funktion vor Ablauf der Periode. -/
 theorem altersgrenze_vor_periode : beendet muster ⟨2026, 7, 1⟩ = some .ja ∧ beendet muster ⟨2026, 5, 31⟩ = some .nein ∧

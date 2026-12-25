@@ -31,7 +31,8 @@ Zu den modellierten Absätzen ist kein einschlägiger Rechtssatz gefunden. Abgef
 
 * **Ein kleiner elektrischer Sportmotor unter 4,4 kW braucht weder Befähigungszeugnis noch Zulassung, ein Verbrennungsmotor
   unter 4,4 kW nur kein Befähigungszeugnis (`kleiner_motor`).** Die Ausnahme von der Zulassung (§ 101 Abs 1 Z 6) verlangt
-  Akkumulatoren, die von der Befähigung (§ 119 Abs 1 Z 6) nicht.
+  Akkumulatoren und schließt die gewerbliche Personenbeförderung aus; die Befähigungsausnahme (§ 119 Abs 1 Z 6) gilt nur für
+  Sport- oder Erholungszwecke und verlangt keine Akkumulatoren.
 * **Ein altes Fährpatent gilt länger als ein altes Patent nach der Richtlinie 96/50/EG (`faehre_laenger`).**
 
 **Annahmen und Lesarten:** (1) Maße in Zentimetern, das Volumen aus Länge mal Breite mal Tiefgang in Kubikzentimetern (100 m³
@@ -49,7 +50,7 @@ Zu den modellierten Absätzen ist kein einschlägiger Rechtssatz gefunden. Abgef
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 117 Abs 2, 3, 119 Abs 1 Z 6, 121, 126 Abs 1, 134 Abs 2, 156 Abs 1, 3, 6, 7 SchFG | `kleiner_motor`, `faehre_laenger`
+-- Modultabelle: §§ 117 Abs 2, 3, 119 Abs 1 Z 6, 121, 126 Abs 1, 134 Abs 2, 156 Abs 1, 3, 6, 7 SchFG | `kleiner_motor`
 
 namespace AustrianLawLean.SchFG.Schiffsfuehrer
 
@@ -85,7 +86,7 @@ def unionsFahrzeug (f : Fahrzeugart) : Bool :=
     f.fahrgastschiff || f.gefahrgut || f.schwimmendesGeraet
 
 /-- § 117 Abs 2 und 3: Braucht die Decksmannschaft auf einer Wasserstraße oder dem Inn-Abschnitt Passau ein
-Unionsbefähigungszeugnis? `none` vor dem 24. Juli 2025.
+Unionsbefähigungszeugnis? `none` vor dem 24. Juli 2025. Die Ausnahme des § 117 Abs 4 ist nicht geprüft.
 @key 10012703/p117/abs3 -/
 def unionszeugnisNoetig (stichtag : Datum) (wasserstrasseOderInnAbschnitt : Bool) (f : Fahrzeugart) (a : Ausnahme117) : Option Bool :=
   if Datum.lt stichtag ⟨2025, 7, 24⟩ then none
@@ -108,7 +109,7 @@ theorem unionszeugnis_grenzen :
     unionszeugnisNoetig ⟨2025, 7, 23⟩ true { musterArt with fahrgastschiff := true } ohneAusnahme = none := by decide
 
 /-- § 119 Abs 1 Z 6 SchFG: Braucht die Führung eines Motorfahrzeugs für Sport oder Erholung wegen der Antriebsleistung kein
-Befähigungszeugnis? `none` vor dem 17. Jänner 2022.
+Befähigungszeugnis? `none` vor dem 17. Jänner 2022. Geprüft ist nur Z 6; die übrigen Fälle des § 119 Abs 1 (etwa Beiboote) nicht.
 @key 10012703/p119/abs1/z6 -/
 def befaehigungEntbehrlich (stichtag : Datum) (sportErholung : Bool) (leistungW : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2022, 1, 17⟩ then none else some (sportErholung && decide (leistungW < 4400))
@@ -172,7 +173,7 @@ def altausweisGilt (art : Altausweis) (ausgestellt stichtag : Datum) : Option Bo
     | .richtlinie | .anerkennung => some (Datum.le stichtag ⟨2032, 1, 17⟩)
     | .faehre => if Datum.lt ausgestellt ⟨2022, 1, 18⟩ then some (Datum.le stichtag ⟨2042, 1, 17⟩) else none
 
-/-- Am 18. Jänner 2032 ist ein Fähren-Ausweis noch gültig, ein Ausweis nach der Richtlinie nicht mehr. -/
+/-- Am 18. Jänner 2032 ist ein Fähren-Ausweis noch gültig, ein Ausweis nach der Richtlinie nicht mehr. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
 theorem faehre_laenger :
     altausweisGilt .faehre ⟨2010, 5, 5⟩ ⟨2032, 1, 18⟩ = some true ∧
     altausweisGilt .richtlinie ⟨2010, 5, 5⟩ ⟨2032, 1, 18⟩ = some false := by decide

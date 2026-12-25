@@ -36,7 +36,7 @@ Abgefragt am 25. 12. 2026: zu § 50 BBG (Zuwendung an den Verein) keine Entschei
 
 * **Die Bestätigung des Wirtschaftsprüfers ist bis zum 30. Juni fällig; fällt er auf einen freien Tag, ist offen, ob sich die
   Frist verschiebt (`bestaetigung_samstag`).**
-* **Zinsen laufen mit drei Prozentpunkten über dem Basiszinssatz (`zinssatz_ueber_basis`).**
+* **Zinsen laufen mit drei Prozentpunkten über dem Basiszinssatz.**
 
 ## Geltungsbeginn
 
@@ -60,7 +60,7 @@ Der Basiszinssatz steht in Basispunkten und kann negativ sein. Der Anpassungsfak
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 50 BBG: Mittel für den Österreichischen Behindertenrat | `bestaetigung_samstag`, `zinssatz_ueber_basis`
+-- Modultabelle: § 50 BBG: Mittel für den Österreichischen Behindertenrat | `bestaetigung_samstag`
 
 namespace AustrianLawLean.BBG.Behindertenrat
 
@@ -95,7 +95,7 @@ theorem bei_aufloesung_alles (w u : Nat) : rueckzahlungCent w u true = w + u := 
 
 example : rueckzahlungCent 100 50 true = 150 ∧ rueckzahlungCent 0 50 false = 0 := by decide
 
-/-- § 50 Abs 4 Satz 3: Zinssatz in Basispunkten pro Jahr, 3 vH über dem Basiszinssatz. @key p50/abs4/satz3 -/
+/-- § 50 Abs 4 Satz 3: Zinssatz in Basispunkten pro Jahr, 3 vH über dem Basiszinssatz. @key p50/abs4/satz3 (Ausgewiesen: folgt aus der Definition.) -/
 def zinssatzBp (basisBp : Int) : Int := basisBp + 300
 
 theorem zinssatz_ueber_basis (b : Int) : zinssatzBp b - b = 300 := by simp [zinssatzBp]; omega
