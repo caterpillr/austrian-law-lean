@@ -1,4 +1,5 @@
 import AustrianLawLean.SchBG.Hoehe
+import AustrianLawLean.SchBG.Aenderung
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 
@@ -39,18 +40,23 @@ Rückzahlung der Beihilfen.“ nach dem ersten Satz); das Modell liest ihn als W
   die Rückforderung von 294 Euro nach Abbruch mit Ende des Wintersemesters (`rueckforderung_w203`).
 * **BVwG 1. 8. 2024, I413 2296270-1** (ECLI:AT:BVWG:2024:I413.2296270.1.00): Rückforderung von 625 Euro nach
   Abbruch (§ 21 Abs 1 Z 2, § 18 Abs 2).
+* **VwGH 25. 9. 1995, 95/10/0165** (ECLI:AT:VWGH:1995:1995100165.X02): Die Mitteilung, dem Antrag auf außerordentliche
+  Unterstützung nach § 20a werde nicht näher getreten, ist kein Bescheid.
 * **VwGH 6. 5. 1996, 95/10/0195** (ECLI:AT:VWGH:1996:1995100195.X02): Die Haftung der nach § 14 Abs 2
   Einbringenden im Rückzahlungsfall (§ 21 Abs 1 und 4).
 * Abfragen vom 25. 12. 2026 (`"SchBeihG 1983 §21"`): VwGH ein Rechtssatz (oben), BVwG fünf Entscheidungen; `§20` und
-  `§23` beim VwGH ohne Rechtssatz.
+  `§23` beim VwGH ohne Rechtssatz; `§20a` beim VwGH ein Rechtssatz (oben).
 
 ## Befunde
 
-* **Ohne einen der vier Gründe des § 21 Abs 1 gibt es keine Rückforderung (`ohne_grund_keine_rueckzahlung`).**
+* **War die Beihilfe in voller Höhe richtig, ist auch bei unwahren Angaben nichts zurückzuzahlen
+  (`nichts_zurueck_wenn_richtig`); stand nur ein Teil zu, lässt das Modell den Betrag bei Z 1 offen.** Beides ist
+  eine **Lesart** des Wortes „veranlaßt“.
 * **Die Begünstigungen entfallen nur bei Erschleichung, nicht schon, weil die Angaben unwahr waren
   (`begünstigung_ohne_erschleichung`).** Z 1 nennt „veranlaßt oder erschlichen“; Abs 3 nur die Erschleichung.
-* **Die Verjährung ist kürzestens drei volle Jahre nach dem Jahr der letzten Rate (`verjaehrung_mindestens`), ein
-  Auslandsaufenthalt schiebt sie hinaus (`verjaehrung_hemmung_schiebt`).**
+* **Die Verjährung endet ohne Auslandsaufenthalt drei Jahre nach dem Jahr der letzten Rate
+  (`verjaehrung_ohne_ausland`); 100 Tage im Ausland schieben sie im Beispiel um 100 Tage hinaus
+  (`verjaehrung_hemmung_schiebt`).**
 
 ## Geltungsbeginn
 
@@ -62,15 +68,18 @@ Mindestbeträge je Schuljahr folgen aus § 20a und den Anmerkungen mit den Veror
 ## Nicht modelliert
 
 * § 21 Abs 6 (Exekutionstitel, Vertretung durch die Finanzprokuratur).
+* Die Vollstreckung eines erlassenen Rückzahlungsbescheids (§ 21 Abs 6) und eine Verjährung danach.
 * Unterbrechung der Verjährung und Hemmungen nach anderen Gesetzen (etwa die COVID-19-Hemmungen 2020).
 * Zinsen für angebrochene Jahre (`zinsenCent` rechnet volle Jahre; wie Teiljahre zu rechnen sind, sagt Abs 3 nicht).
-* § 23: die Verfolgungs- und Strafbarkeitsverjährung nach § 31 VStG (ein Jahr) und die Konkurrenz mit § 146 StGB
+* § 23: die Verfolgungsverjährung (ein Jahr) und die Strafbarkeitsverjährung (drei Jahre) nach § 31 VStG und die Konkurrenz mit § 146 StGB
   (nur als Wertung „strenger bedroht“).
+
+* @nicht-modelliert 10009531/art2p21/abs6: Exekutionstitel und Vertretung durch die Finanzprokuratur.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20a, 21 und 23 SchBG, BVwG W203 2232967-2 | `ohne_grund_keine_rueckzahlung`, `verjaehrung_mindestens`, `mindestbetrag_je_schuljahr`
+-- Modultabelle: §§ 20a, 21 und 23 SchBG, BVwG W203 2232967-2 | `nichts_zurueck_wenn_richtig`, `begünstigung_ohne_erschleichung`, `mindestbetrag_je_schuljahr`
 
 namespace AustrianLawLean.SchBG.Rueckzahlung
 
@@ -138,31 +147,50 @@ inductive Grund where
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 1: Rückzuzahlender Betrag in Cent. `empfangen` = ausbezahlt, `gebuehrt` = was richtigerweise zustand.
-Bei Z 1 ist es die ganze durch die Angaben veranlasste Beihilfe (`empfangen`); bei Z 2 bis 4 das zu viel Empfangene.
+Z 2 bis 4: das zu viel Empfangene. Z 1 erfasst die Beihilfen, deren Gewährung die Angaben „veranlaßt“ haben: Stand die
+Beihilfe auch richtigerweise zu, ist nichts veranlasst (`0`); stand nichts zu, alles; stand ein Teil zu, sagt der
+Text nicht, ob alles oder nur der Überschuss zurückzuzahlen ist (`none`).
 
 @key 10009531/art2p21/abs1 -/
-def rueckzahlungCent (g : Grund) (empfangen gebuehrt : Nat) : Nat :=
+def rueckzahlungCent (g : Grund) (empfangen gebuehrt : Nat) : Option Nat :=
   match g with
-  | .unwahreAngaben => empfangen
-  | .minderungOderWegfall | .steuerbescheid | .hoehererUnterhalt => empfangen - gebuehrt
-  | .keiner => 0
+  | .unwahreAngaben =>
+    if empfangen ≤ gebuehrt then some 0 else if gebuehrt = 0 then some empfangen else none
+  | .minderungOderWegfall | .steuerbescheid | .hoehererUnterhalt => some (empfangen - gebuehrt)
+  | .keiner => some 0
 
-/-- **Rechtsprechung, BVwG W203 2232967-2** (abschließende Regelung): ohne Grund keine Rückzahlung, auch wenn mehr
-empfangen wurde. -/
-theorem ohne_grund_keine_rueckzahlung (e g : Nat) : rueckzahlungCent .keiner e g = 0 := rfl
+/-- **Ausgewiesen (entfaltet die Definition):** Ohne einen der vier Gründe keine Rückzahlung, auch wenn mehr empfangen
+wurde (BVwG W203 2232967-2: § 21 ist abschließend). -/
+theorem ohne_grund_keine_rueckzahlung (e g : Nat) : rueckzahlungCent .keiner e g = some 0 := rfl
 
 /-- **Satz:** Nie wird mehr zurückverlangt, als empfangen wurde. -/
-theorem hoechstens_das_empfangene (r : Grund) (e g : Nat) : rueckzahlungCent r e g ≤ e := by
-  cases r <;> simp [rueckzahlungCent] <;> omega
+theorem hoechstens_das_empfangene (r : Grund) (e g b : Nat) (h : rueckzahlungCent r e g = some b) : b ≤ e := by
+  cases r <;> simp only [rueckzahlungCent] at h
+  case unwahreAngaben =>
+    split at h
+    · simp at h; omega
+    · split at h
+      · simp at h; omega
+      · cases h
+  all_goals (simp at h; omega)
+
+/-- **Satz:** War die Beihilfe in voller Höhe richtig, gibt es aus keinem Grund etwas zurückzuzahlen. -/
+theorem nichts_zurueck_wenn_richtig (r : Grund) (e g : Nat) (h : e ≤ g) : rueckzahlungCent r e g = some 0 := by
+  cases r <;> simp [rueckzahlungCent, h]
 
 /-- **Rechtsprechung, BVwG W203 2232967-2:** Heimbeihilfe 735 Euro im Schuljahr, Abbruch mit Ende des
-Wintersemesters nach sechs Monaten: 294 Euro zurück. -/
-theorem rueckforderung_w203 : rueckzahlungCent .minderungOderWegfall 73500 44100 = 29400 := by decide
+Wintersemesters (sechs Zehntel nach § 18 Abs 2, also 441 Euro): 294 Euro zurück. -/
+theorem rueckforderung_w203 :
+    rueckzahlungCent .minderungOderWegfall 73500 (SchBG.Aenderung.cent 735 (SchBG.Aenderung.zehntel .vorBeginn (some 6))) =
+      some 29400 := by decide
 
-example : rueckzahlungCent .steuerbescheid 100000 120000 = 0 := by decide
-example : rueckzahlungCent .unwahreAngaben 100000 100000 = 100000 := by decide
-example : rueckzahlungCent .hoehererUnterhalt 100000 60000 = 40000 := by decide
-example : rueckzahlungCent .keiner 100000 0 ≤ 100000 := hoechstens_das_empfangene _ _ _
+example : rueckzahlungCent .steuerbescheid 100000 120000 = some 0 := by decide
+example : rueckzahlungCent .unwahreAngaben 100000 100000 = some 0 := by decide
+example : rueckzahlungCent .unwahreAngaben 100000 0 = some 100000 := by decide
+example : rueckzahlungCent .unwahreAngaben 100000 60000 = none := by decide
+example : rueckzahlungCent .hoehererUnterhalt 100000 60000 = some 40000 := by decide
+example : (40000 : Nat) ≤ 100000 := hoechstens_das_empfangene .hoehererUnterhalt 100000 60000 _ (by decide)
+example : rueckzahlungCent .unwahreAngaben 5 9 = some 0 := nichts_zurueck_wenn_richtig _ _ _ (by decide)
 
 /-! ## Begünstigungen und Zinsen (§ 21 Abs 2 und 3) -/
 
@@ -205,14 +233,17 @@ example : einbringung .nein true .ja = .aufrechnung ∧ einbringung .nein true .
     einbringung .offen false .nein = .offen := by decide
 
 /-- § 21 Abs 3 Satz 2: Zinsen in Cent für volle Jahre ab Erhalt, 4 vH je Jahr, ohne Zinseszins (**Lesart**: „vH“ je
-Jahr, der Text nennt keinen Zeitraum); nur bei Erschleichung.
+Jahr, der Text nennt keinen Zeitraum); nur bei Erschleichung, `none`, solange offen ist, ob erschlichen wurde.
 
 @key 10009531/art2p21/abs3/satz2 -/
-def zinsenCent (erschlichen : Bool) (betragCent volleJahre : Nat) : Nat :=
-  if erschlichen then betragCent * 4 * volleJahre / 100 else 0
+def zinsenCent (erschlichen : Wertung) (betragCent volleJahre : Nat) : Option Nat :=
+  match erschlichen with
+  | .ja => some (betragCent * 4 * volleJahre / 100)
+  | .nein => some 0
+  | .offen => none
 
-example : zinsenCent true 100000 3 = 12000 ∧ zinsenCent false 100000 3 = 0 ∧ zinsenCent true 100000 0 = 0 := by
-  decide
+example : zinsenCent .ja 100000 3 = some 12000 ∧ zinsenCent .nein 100000 3 = some 0 ∧
+    zinsenCent .ja 100000 0 = some 0 ∧ zinsenCent .offen 100000 3 = none := by decide
 
 /-- § 21 Abs 3 Satz 2: Fälligkeit bei Erschleichung, zwei Wochen nach Rechtskraft, als Paar: rechnerischer Tag und
 Tag nach Verschiebung an freien Tagen (§ 33 Abs 2 AVG); welcher gilt, sagt das Modell nicht (**Lesart**: Zahlungsfrist).
@@ -290,14 +321,14 @@ theorem verjaehrung_hemmung_schiebt :
     verjaehrungEnde ⟨2026, 6, 15⟩ 100 = some ⟨2030, 4, 10⟩ ∧
     verjaehrt ⟨2026, 6, 15⟩ ⟨2030, 4, 10⟩ 100 = some .nein := by decide +kernel
 
-/-- **Satz:** Ohne Auslandsaufenthalt endet die Frist am 31. Dezember des dritten Jahres nach dem Jahr der letzten
-Rate, für jede Rate ab September 1985, also mindestens drei volle Jahre nach Ablauf dieses Jahres. -/
-theorem verjaehrung_mindestens (r : Datum) (h : Datum.lt r ⟨1985, 9, 1⟩ = false) :
+/-- **Ausgewiesen (entfaltet die Definition):** Ohne Auslandsaufenthalt endet die Frist am 31. Dezember des dritten
+Jahres nach dem Jahr der letzten Rate, für jede Rate ab September 1985. -/
+theorem verjaehrung_ohne_ausland (r : Datum) (h : Datum.lt r ⟨1985, 9, 1⟩ = false) :
     verjaehrungEnde r 0 = some (Datum.plusTage ⟨r.jahr + 3, 12, 31⟩ 0) := by
   simp [verjaehrungEnde, h]
 
 example : verjaehrungEnde ⟨2026, 1, 1⟩ 0 = some (Datum.plusTage ⟨2029, 12, 31⟩ 0) :=
-  verjaehrung_mindestens _ (by decide)
+  verjaehrung_ohne_ausland _ (by decide)
 
 /-! ## Strafe (§ 23) -/
 
@@ -307,12 +338,16 @@ structure Rahmen where
   freiheitWochen : Nat
   deriving DecidableEq, Repr
 
-/-- § 23: Strafbarkeit als Verwaltungsübertretung, für den, der die Angaben macht, wie für den, der dabei Hilfe leistet. `wissentlich` und `strengerBedroht` (die Tat ist nach anderen
-Bestimmungen mit strengeren Strafen bedroht) sind Wertungen. `none` für Taten vor dem 1. September 2001.
+/-- § 23: Strafbarkeit als Verwaltungsübertretung, für den, der die Angaben macht, wie für den, der dabei Hilfe leistet.
+`unwahr`: die Angaben sind unwahr oder unvollständig; `erlangtOderVersucht`: dadurch wurde die Beihilfe erlangt oder
+zu erlangen gesucht. `wissentlich` und `strengerBedroht` (die Tat ist nach anderen Bestimmungen mit strengeren Strafen
+bedroht) sind Wertungen. `none` für Taten vor dem 1. September 2001.
 
 @key 10009531/art2p23 -/
-def strafbar (wissentlich strengerBedroht : Wertung) (tat : Datum) : Option Wertung :=
+def strafbar (unwahr erlangtOderVersucht : Bool) (wissentlich strengerBedroht : Wertung) (tat : Datum) :
+    Option Wertung :=
   if Datum.lt tat ⟨2001, 9, 1⟩ then none
+  else if !(unwahr && erlangtOderVersucht) then some .nein
   else some (Wertung.und wissentlich (Wertung.nicht strengerBedroht))
 
 /-- Der Rahmen der Strafe, wenn sie zu verhängen ist.
@@ -321,11 +356,13 @@ def strafbar (wissentlich strengerBedroht : Wertung) (tat : Datum) : Option Wert
 def strafrahmen (tat : Datum) : Option Rahmen :=
   if Datum.lt tat ⟨2001, 9, 1⟩ then none else some ⟨2180, 6⟩
 
-example : strafbar .ja .nein ⟨2026, 10, 1⟩ = some .ja ∧
-    strafbar .ja .ja ⟨2026, 10, 1⟩ = some .nein ∧
-    strafbar .nein .nein ⟨2026, 10, 1⟩ = some .nein ∧
-    strafbar .offen .nein ⟨2026, 10, 1⟩ = some .offen ∧
-    strafbar .ja .nein ⟨2001, 8, 31⟩ = none := by decide
+example : strafbar true true .ja .nein ⟨2026, 10, 1⟩ = some .ja ∧
+    strafbar true true .ja .ja ⟨2026, 10, 1⟩ = some .nein ∧
+    strafbar true true .nein .nein ⟨2026, 10, 1⟩ = some .nein ∧
+    strafbar true true .offen .nein ⟨2026, 10, 1⟩ = some .offen ∧
+    strafbar false true .ja .nein ⟨2026, 10, 1⟩ = some .nein ∧
+    strafbar true false .ja .nein ⟨2026, 10, 1⟩ = some .nein ∧
+    strafbar true true .ja .nein ⟨2001, 8, 31⟩ = none := by decide
 
 /-- **Grenze beidseitig:** am 31. August 2001 nicht modelliert, ab 1. September 2001 bis 2 180 Euro oder sechs Wochen. -/
 theorem strafrahmen_grenze :

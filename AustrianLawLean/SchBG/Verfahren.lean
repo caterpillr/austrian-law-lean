@@ -55,7 +55,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 26 Abs 19 Z 2: § 13 Z 1 und 4 traten mit 1. Jänner 2019 in Kraft (Bildungsreformgesetz 2017); davor hießen die
-Behörden anders (Landesschulrat, zweite Instanz beim Bundesminister), `zustaendig` gibt dafür `none`.
+Behörden anders (Landesschulrat; bis Ende 2013 mit zweiter Instanz beim Bundesminister), `zustaendig` gibt dafür `none`.
 § 15 Abs 6 bis 8 treten nach § 26 Abs 20 Z 2 mit 25. Mai 2018 in Kraft (`loeschungSpaetestens` gibt davor `none`).
 § 16 Abs 7 gilt seit 1. Jänner 2014 (§ 26 Abs 16); `entscheidungsfristEnde` gibt für beide Fristen davor `none`, obwohl Abs 6 schon früher galt. § 14 Abs 4 gilt in dieser Fassung seit BGBl. I Nr. 54/1999
 (§ 26 Abs 6 Z 1); `antragsstand` gibt für Unterrichtsjahre, die vor dem 1. September 1999 begannen, `none`.
@@ -66,7 +66,24 @@ Behörden anders (Landesschulrat, zweite Instanz beim Bundesminister), `zustaend
   (Ort der Einbringung, Nachweise), Abs 5 Satz 1 (Formblätter), Abs 6 (elektronisches Verfahren samt Verordnung).
 * § 15 Abs 1 bis 4 (Mitwirkungs- und Auskunftspflichten; die Vierwochenfrist des Abs 2 nennt keinen Beginn), Abs 6 und 7
   (Datenverarbeitung und Übermittlung; Anlage).
+* § 14 Abs 4: ob der Postlauf einer Ergänzung zählt (§ 33 Abs 3 AVG); `ergaenzt` ist der maßgebliche Tag.
+* § 16 Abs 1 (Zeitraum: Schuljahr, an Semester-Sonderformen Halbjahr) ohne eigene Funktion; Abs 5 (Nichtigkeit bei
+  Erschleichung) ist eine Rechtsfolge der Wertung selbst, ohne eigene Rechnung.
 * § 16 Abs 2 (Mandatsbescheid), Abs 3 (Berichtigung bei Datenfehlern), Abs 8 (Schriftverkehr).
+
+* @nicht-modelliert 10009531/art2p14/abs1: Jederzeit einbringbar; die Fahrtkostenbeihilfe ohne eigenen Antrag steht in `SchBG/Anspruch.lean`.
+* @nicht-modelliert 10009531/art2p14/abs3: Ort der Einbringung und Nachweise, ohne eigene Rechtsfolge im Modell.
+* @nicht-modelliert 10009531/art2p14/abs6: Elektronisches Verfahren, Einführung durch Verordnung.
+* @nicht-modelliert 10009531/art2p15/abs1: Mitwirkungs- und Auskunftspflichten ohne eigene Rechnung.
+* @nicht-modelliert 10009531/art2p15/abs2: Vierwochenfrist, für die der Text keinen Beginn nennt.
+* @nicht-modelliert 10009531/art2p15/abs3: Zwangsstrafen ohne Betrag.
+* @nicht-modelliert 10009531/art2p15/abs6: Befugnis zur Datenverarbeitung nach der Anlage.
+* @nicht-modelliert 10009531/art2p15/abs7: Übermittlung von Daten durch Einrichtungen nach der Anlage.
+* @nicht-modelliert 10009531/art2p16/abs1: Gewährungszeitraum (Schuljahr, Halbjahr); er geht als Monatszahl in `SchBG/Aenderung.lean` ein.
+* @nicht-modelliert 10009531/art2p16/abs2: Zulässigkeit des Mandatsbescheids nach § 57 AVG ohne eigene Rechnung.
+* @nicht-modelliert 10009531/art2p16/abs3: Berichtigung von Amts wegen, Ermessen.
+* @nicht-modelliert 10009531/art2p16/abs5: Nichtigkeit folgt allein aus der Wertung der Erschleichung, ohne eigene Rechnung.
+* @nicht-modelliert 10009531/art2p16/abs8: Schriftverkehr, Ordnungsvorschrift.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -135,6 +152,8 @@ example : zustaendig .uebrige ⟨2026, 9, 1⟩ = some .bildungsdirektion :=
 inductive Antragsform where
   /-- richtig eingebracht. -/
   | wirksam
+  /-- für Volljährige, die andere vertreten, sagt § 14 Abs 2 nichts. -/
+  | nichtGeregelt
   /-- Formgebrechen: Mängelbehebungsauftrag (§ 13 Abs 3 AVG), keine sofortige Zurückweisung. -/
   | maengelbehebung
   deriving DecidableEq, Repr
@@ -144,12 +163,13 @@ ein Formgebrechen (VwGH 95/10/0195, zur Berufung; **Anwendung** auf den Antrag).
 
 @key 10009531/art2p14/abs2 -/
 def antragsform (minderjaehrig vonErziehungsberechtigten : Bool) : Antragsform :=
-  if minderjaehrig && !vonErziehungsberechtigten then .maengelbehebung else .wirksam
+  if minderjaehrig then (if vonErziehungsberechtigten then .wirksam else .maengelbehebung)
+  else if vonErziehungsberechtigten then .nichtGeregelt else .wirksam
 
 /-- **Satz (ausgewiesen):** Ein volljähriger Schüler kann selbst einbringen; ein minderjähriger braucht die
 Erziehungsberechtigten. -/
 theorem antragsform_faelle :
-    antragsform false false = .wirksam ∧ antragsform false true = .wirksam ∧
+    antragsform false false = .wirksam ∧ antragsform false true = .nichtGeregelt ∧
     antragsform true true = .wirksam ∧ antragsform true false = .maengelbehebung := by decide
 
 /-- § 14 Abs 5 Satz 2: Muss ein Elternteil die Angaben zu Familie und Einkommen unterfertigen?
@@ -175,7 +195,7 @@ inductive Antragsstand where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 4: Stand des Antrags am Tag `heute`. `ergaenzt` ist der Tag der Ergänzung, falls eine erfolgt ist.
-Nicht modelliert ist die Zeit vor dem 1. September 1999 (`none`).
+`none` für Unterrichtsjahre, die vor dem Jahr 2000 endeten, also vor dem 1. September 1999 begannen.
 
 @key 10009531/art2p14/abs4 -/
 def antragsstand (vollstaendig : Bool) (ergaenzt : Option Datum) (unterrichtsjahrEnde heute : Datum) :
@@ -227,38 +247,24 @@ theorem loeschung_siebtes_jahr :
 
 /-! ## Entscheidung (§ 16) -/
 
-/-- § 16 Abs 1: Zahl der Monate eines Gewährungszeitraums der Schul- und Heimbeihilfe: ein Schuljahr (zehn Monate
-September bis Juni, wie in `SchBG/Hoehe.lean` angenommen), an Semester-Sonderformen ein Halbjahr (fünf).
-
-@key 10009531/art2p16/abs1/satz1 -/
-def monateJeZeitraum (semesterform : Bool) : Nat := if semesterform then 5 else 10
-
-example : monateJeZeitraum true = 5 := by decide
-example : monateJeZeitraum false = 10 := by decide
-
-/-- § 16 Abs 5: Der Zuerkennungsbescheid ist nichtig, wenn der Bezug erschlichen wurde; die Frage, ob
-erschlichen, ist eine Wertung.
-
-@key 10009531/art2p16/abs5 -/
-def bescheidNichtig (erschlichen : Wertung) : Wertung := erschlichen
-
-example : bescheidNichtig .ja = .ja := rfl
-example : bescheidNichtig .nein = .nein := rfl
-
 /-- § 16 Abs 6 und 7, dieselbe Frist für die Behörde (ab Antrag) und das Verwaltungsgericht (ab Beschwerdevorlage):
-rechnerisches Ende der Dreimonatsfrist (§ 32 Abs 2 AVG: der
-Tag mit derselben Zahl). Die Verschiebung an freien Tagen ist nicht gerechnet: Es ist eine Höchstfrist für die
-Behörde, keine Handlung der Partei. `none` vor dem 1. Jänner 2014.
+drei Monate (§ 32 Abs 2 AVG: der Tag mit derselben Zahl), als Paar aus rechnerischem und nach § 33 Abs 2 AVG
+verschobenem Ende; welches bei einer Höchstfrist der Behörde gilt, ist offen. `none` vor dem 1. Jänner 2014.
 
 @key 10009531/art2p16/abs6
 @key 10009531/art2p16/abs7 -/
-def entscheidungsfristEnde (einlangen : Datum) : Option Datum :=
-  if Datum.lt einlangen ⟨2014, 1, 1⟩ then none else some (Datum.plusMonate einlangen 3)
+def entscheidungsfristEnde (einlangen : Datum) : Option (Datum × Datum) :=
+  if Datum.lt einlangen ⟨2014, 1, 1⟩ then none
+  else
+    let r := Datum.plusMonate einlangen 3
+    some (r, Grundlagen.Fristende.fristendeAvg33 r)
 
-/-- **Beispiele:** Antrag am 30. November: drei Monate später ist der letzte Februar (Klemmregel). -/
+/-- **Beispiele:** Antrag am 30. November: drei Monate später ist der letzte Februar (Klemmregel), ein Sonntag;
+Antrag am 12. September 2026: Ende Samstag, 12. Dezember, verschoben 14. Dezember. -/
 theorem frist_beispiele :
-    entscheidungsfristEnde ⟨2026, 9, 15⟩ = some ⟨2026, 12, 15⟩ ∧
-    entscheidungsfristEnde ⟨2026, 11, 30⟩ = some ⟨2027, 2, 28⟩ ∧
-    entscheidungsfristEnde ⟨2013, 12, 31⟩ = none := by decide
+    entscheidungsfristEnde ⟨2026, 9, 15⟩ = some (⟨2026, 12, 15⟩, ⟨2026, 12, 15⟩) ∧
+    entscheidungsfristEnde ⟨2026, 11, 30⟩ = some (⟨2027, 2, 28⟩, ⟨2027, 3, 1⟩) ∧
+    entscheidungsfristEnde ⟨2026, 9, 12⟩ = some (⟨2026, 12, 12⟩, ⟨2026, 12, 14⟩) ∧
+    entscheidungsfristEnde ⟨2013, 12, 31⟩ = none := by decide +kernel
 
 end AustrianLawLean.SchBG.Verfahren
