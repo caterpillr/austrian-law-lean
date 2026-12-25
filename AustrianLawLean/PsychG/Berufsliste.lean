@@ -46,6 +46,8 @@ hier sind vom Fach unabhängig.
   nicht aus einer Verurteilung abgelesen.
 * VwGH 23. 4. 2024, Ra 2023/11/0042, `ECLI:AT:VWGH:2024:RA2023110042.L02`: »dass ein unmittelbarer Zusammenhang
   zwischen einem Fehlverhalten und der beruflichen Tätigkeit des Betreffenden nicht bestehen muss«.
+* VwGH 25. 2. 2026, Ra 2024/11/0199, `ECLI:AT:VWGH:2026:RA2024110199.L01`: bestätigt die Übertragung der
+  Rechtsprechung zur Vertrauenswürdigkeit auf § 16 Abs 1 Z 4 PlG (Ra 2023/11/0042).
 * LVwG Wien 15. 11. 2021, `ECLI:AT:LVWGWI:2021:VGW.101.060.9672.2021` (kein Höchstgericht): Fehlt eine
   Voraussetzung des § 25 Abs 1, ist die Eintragung mit Bescheid zu versagen, nicht zurückzuweisen.
 
@@ -195,20 +197,31 @@ theorem wiedereintragung_fortbildung :
     rueckkehrNachweise ⟨false, false, true, 0, 59⟩ = false ∧ rueckkehrNachweise ⟨true, true, true, 30, 60⟩ = true ∧
     rueckkehrNachweise ⟨true, true, true, 0, 60⟩ = false := by decide
 
-/-- § 21b Abs 1 (§ 30b Abs 1): Entzug, wenn eine Voraussetzung der Z 1 bis 5 weggefallen ist oder nie bestanden hat.
-Der Arbeitsort (Z 6) und die Eintragung (Z 7) gehören nicht dazu. Bei Nichtausübung in Österreich ist die
-Versicherung nicht verlangt (§§ 16, 25 Abs 2). -/
-def zuEntziehen (stichtag : Datum) (p : Person) : Wertung :=
+/-- § 21b Abs 1, 4 und 8 (§ 30b): Entzug. Fehlt Titel, Kompetenz, Deutsch, Handlungsfähigkeit oder (bei Ausübung in
+Österreich) die Versicherung, ist zu entziehen. Sind nur die gesundheitliche Eignung oder die Vertrauenswürdigkeit
+beeinträchtigt, wird zuerst geprüft, ob Maßnahmen nach Abs 6 sie erhalten oder wiederherstellen (Abs 4); entzogen wird,
+wenn das nicht gelingt (Abs 8, Wertung `massnahmenErfolglos`). Der Arbeitsort (Z 6) und die Eintragung (Z 7)
+gehören nicht dazu. -/
+def zuEntziehen (stichtag : Datum) (p : Person) (massnahmenErfolglos : Wertung) : Wertung :=
   if Datum.lt stichtag inkraft2025 then .offen
-  else Wertung.nicht (Wertung.und (persoenlich p) (Wertung.ofBool (!p.uebtInOesterreichAus || p.versicherung)))
+  else
+    let uebrige := Wertung.und p.darfTitel (Wertung.und p.handlungsfaehig
+      (Wertung.ofBool (p.kompetenzNachweis && p.deutsch && (!p.uebtInOesterreichAus || p.versicherung))))
+    let eignungVertrauen := Wertung.und p.eignung p.vertrauenswuerdig
+    Wertung.oder (Wertung.nicht uebrige) (Wertung.und (Wertung.nicht eignungVertrauen) massnahmenErfolglos)
 
 /-- Ein fehlender Arbeitsort führt nie zum Entzug. -/
-theorem arbeitsort_kein_entzug_plg (s : Datum) (p : Person) (a : Bool) :
-    zuEntziehen s { p with arbeitsort := a } = zuEntziehen s p := rfl
+theorem arbeitsort_kein_entzug_plg (s : Datum) (p : Person) (a : Bool) (m : Wertung) :
+    zuEntziehen s { p with arbeitsort := a } m = zuEntziehen s p m := rfl
 
-/-- Beispiel: fehlende Versicherung bei Ausübung führt zum Entzug, bei Nichtausübung nicht. -/
-example : zuEntziehen ⟨2026, 1, 1⟩ { musterNeu with versicherung := false } = .ja ∧
-    zuEntziehen ⟨2026, 1, 1⟩ { musterNeu with versicherung := false, uebtInOesterreichAus := false } = .nein := by
+/-- Fehlende Versicherung bei Ausübung führt zum Entzug, bei Nichtausübung nicht; fehlende Vertrauenswürdigkeit
+erst, wenn Maßnahmen erfolglos sind. -/
+example :
+    zuEntziehen ⟨2026, 1, 1⟩ { musterNeu with versicherung := false } .offen = .ja ∧
+    zuEntziehen ⟨2026, 1, 1⟩ { musterNeu with versicherung := false, uebtInOesterreichAus := false } .offen = .nein ∧
+    zuEntziehen ⟨2026, 1, 1⟩ { musterNeu with vertrauenswuerdig := .nein } .offen = .offen ∧
+    zuEntziehen ⟨2026, 1, 1⟩ { musterNeu with vertrauenswuerdig := .nein } .ja = .ja ∧
+    zuEntziehen ⟨2026, 1, 1⟩ { musterNeu with vertrauenswuerdig := .nein } .nein = .nein := by
   decide
 
 /-- §§ 21b, 30b Abs 11 (bis 31. 12. 2024 § 21 Abs 8 alt): Wiedereintragung nach Entzug mangels
@@ -216,11 +229,12 @@ Vertrauenswürdigkeit frühestens fünf Jahre nach rechtskräftiger Entziehung. 
 Nachweis der Aufarbeitung kommt dazu. Für Anträge vor dem 1. 1. 2025 `offen`. -/
 def sperreAbgelaufen (rechtskraft antrag : Datum) : Wertung :=
   if Datum.lt antrag inkraft2025 then .offen
-  else Wertung.ofBool (Datum.le (rechtskraft.plusJahre 5) antrag)
+  else Wertung.ofBool (Datum.lt (rechtskraft.plusJahre 5) antrag)
 
-/-- Rechtskraft am 30. 4. 2023: am 30. 4. 2028 ist die Sperre um, am 29. noch nicht. -/
+/-- Rechtskraft am 30. 4. 2023: Die fünf Jahre laufen am 30. 4. 2028 ab, „nach Ablauf“ ist also frühestens der
+1. 5. 2028. -/
 theorem sperre_fuenf_jahre :
-    sperreAbgelaufen ⟨2023, 4, 30⟩ ⟨2028, 4, 30⟩ = .ja ∧ sperreAbgelaufen ⟨2023, 4, 30⟩ ⟨2028, 4, 29⟩ = .nein := by
+    sperreAbgelaufen ⟨2023, 4, 30⟩ ⟨2028, 4, 30⟩ = .nein ∧ sperreAbgelaufen ⟨2023, 4, 30⟩ ⟨2028, 5, 1⟩ = .ja := by
   decide
 
 /-- §§ 21a, 30a Abs 1 bis 3: Ruhen durch Verzicht (wirksam mit Eintreffen der Anzeige) oder durch eine Maßnahme nach
@@ -233,9 +247,11 @@ structure Ruhensstand where
   /-- Eine Maßnahme nach Abs 6 Z 11 oder 12 gilt an dem Tag. -/
   massnahme : Bool
 
-/-- §§ 21a, 30a: Die Berechtigung ruht am Tag `t`. -/
+/-- §§ 21a, 30a: Die Berechtigung ruht am Tag `t`. Ein vor dem 1. 1. 2025 eingetroffener Verzicht ist `offen`: Er
+führte damals zum Erlöschen (§ 21 Abs 1 Z 3 alt), nicht zum Ruhen. -/
 def ruht (t : Datum) (r : Ruhensstand) : Wertung :=
   if Datum.lt t inkraft2025 then .offen
+  else if (match r.verzichtEingetroffen with | some a => Datum.lt a inkraft2025 | none => false) then .offen
   else
     let verzicht : Bool :=
       match r.verzichtEingetroffen with
@@ -252,13 +268,24 @@ example :
     ruht ⟨2026, 9, 1⟩ ⟨some ⟨2026, 3, 1⟩, some ⟨2026, 9, 1⟩, false⟩ = .nein ∧
     ruht ⟨2026, 9, 1⟩ ⟨none, none, true⟩ = .ja := by decide
 
+/-- Zur selbständigen Ausübung am Tag `t`: die Voraussetzungen der §§ 16, 25 Abs 1 und kein Ruhen (§§ 21a, 30a).
+Eine frühere Entziehung ist hier nicht geprüft; für die Wiedereintragung siehe `sperreAbgelaufen`. -/
+def darfAusueben (t : Datum) (p : Person) (r : Ruhensstand) : Wertung :=
+  Wertung.und (berechtigtSelbstaendig t p) (Wertung.nicht (ruht t r))
+
+/-- Eingetragen und alles erfüllt: ja; bei ruhender Berechtigung nein. -/
+example :
+    darfAusueben ⟨2026, 3, 1⟩ { musterNeu with eingetragen := true } ⟨none, none, false⟩ = .ja ∧
+    darfAusueben ⟨2026, 3, 1⟩ { musterNeu with eingetragen := true } ⟨some ⟨2026, 2, 1⟩, none, false⟩ = .nein := by
+  decide
+
 /-- §§ 31 Abs 1: meldepflichtige Änderungen; eine Unterbrechung nur, wenn sie voraussichtlich mehr als drei Monate
 dauert (Z 4). -/
 inductive Aenderung where
   | name
   | arbeitsort
   | zustelladresse
-  | unterbrechung (voraussichtlicheMonate : Nat)
+  | unterbrechung (beginn voraussichtlichesEnde : Datum)
   | wiederaufnahme
   | beendigung
   deriving DecidableEq, Repr
@@ -266,12 +293,12 @@ inductive Aenderung where
 /-- § 31 Abs 1 Z 4: Die Meldepflicht entsteht. Die Aufzählung ist mit ‚insbesondere‘ offen; die hier genannten sind
 jedenfalls zu melden. -/
 def meldepflichtig : Aenderung → Bool
-  | .unterbrechung m => decide (3 < m)
+  | .unterbrechung b e => Datum.lt (b.plusMonate 3) e
   | _ => true
 
-/-- Genau drei Monate Unterbrechung sind nicht zu melden, vier schon. -/
-example : meldepflichtig (.unterbrechung 3) = false ∧ meldepflichtig (.unterbrechung 4) = true ∧
-    meldepflichtig .name = true := by decide
+/-- Genau drei Monate Unterbrechung sind nicht zu melden, ein Tag mehr schon. -/
+example : meldepflichtig (.unterbrechung ⟨2026, 1, 10⟩ ⟨2026, 4, 10⟩) = false ∧
+    meldepflichtig (.unterbrechung ⟨2026, 1, 10⟩ ⟨2026, 4, 11⟩) = true ∧ meldepflichtig .name = true := by decide
 
 /-- § 31 Abs 1: Die Meldung ist binnen einem Monat (materielle Frist oder Verfahrensfrist: beide Regeln
 gerechnet). Für Änderungen vor dem 1. 1. 2025 `offen`. -/
@@ -290,6 +317,8 @@ structure Titellage where
   eingetragenUndBerechtigt : Bool
   /-- Berechtigung ruht wegen Verzichts (§§ 21a, 30a). -/
   verzichtet : Bool
+  /-- Berechtigung ist bis 31. 12. 2024 durch Verzicht erloschen (§ 21 Abs 1 Z 3 alt, § 30 Abs 1 Z 3 alt). -/
+  altverzicht : Bool
   /-- Eingetragen, übt aber nach §§ 16, 25 Abs 2 in Österreich nicht aus. -/
   uebtNichtInOesterreichAus : Bool
   /-- Führung im privaten Bereich ohne Bezug zu einer Berufsausübung. -/
@@ -297,36 +326,49 @@ structure Titellage where
   /-- Mit Zusatz als Hinweis auf die Nichtausübung. -/
   mitZusatz : Bool
 
-/-- §§ 20, 29 Abs 2 und 3: darf die Bezeichnung führen. Bei Verzicht ist der Verweis der Z 1 ins Leere gegangen:
-`offen`, wenn die übrigen Bedingungen der Z 1 (privat, mit Zusatz) erfüllt sind. Für Tage vor 2025 `offen`. -/
+/-- §§ 20, 29 Abs 1 bis 3: darf die Bezeichnung führen. Wer bis 2024 durch Verzicht die Berechtigung verlor, ist vom
+Wortlaut der Z 1 erfasst (privat, mit Zusatz). Beim Ruhen durch Verzicht seit 2025 ging der Verweis ins Leere:
+`offen`. Wer eingetragen ist, in Österreich nicht ausübt und die Bezeichnung nicht privat mit Zusatz führt: `offen`
+(Abs 2 sagt nur, was er jedenfalls darf). Für Tage vor 2025 `offen`. -/
 def darfBezeichnung (stichtag : Datum) (l : Titellage) : Wertung :=
   if Datum.lt stichtag inkraft2025 then .offen
   else if l.eingetragenUndBerechtigt && !l.verzichtet && !l.uebtNichtInOesterreichAus then .ja
   else if l.privat && l.mitZusatz then
-    (if l.uebtNichtInOesterreichAus then .ja else if l.verzichtet then .offen else .nein)
+    (if l.uebtNichtInOesterreichAus || l.altverzicht then .ja else if l.verzichtet then .offen else .nein)
+  else if l.uebtNichtInOesterreichAus && !l.verzichtet then .offen
   else .nein
 
-/-- Nichtausübung in Österreich: privat mit Zusatz ja, ohne Zusatz nein; Verzicht: `offen`. -/
+/-- Nichtausübung in Österreich: privat mit Zusatz ja, ohne Zusatz offen; Verzicht seit 2025 offen, Verzicht bis
+2024 ja. -/
 example :
-    darfBezeichnung ⟨2026, 1, 1⟩ ⟨false, false, true, true, true⟩ = .ja ∧
-    darfBezeichnung ⟨2026, 1, 1⟩ ⟨false, false, true, true, false⟩ = .nein ∧
-    darfBezeichnung ⟨2026, 1, 1⟩ ⟨false, true, false, true, true⟩ = .offen ∧
-    darfBezeichnung ⟨2026, 1, 1⟩ ⟨true, false, false, false, false⟩ = .ja ∧
-    darfBezeichnung ⟨2026, 1, 1⟩ ⟨false, false, false, true, true⟩ = .nein := by decide
+    darfBezeichnung ⟨2026, 1, 1⟩ ⟨false, false, false, true, true, true⟩ = .ja ∧
+    darfBezeichnung ⟨2026, 1, 1⟩ ⟨false, false, false, true, true, false⟩ = .offen ∧
+    darfBezeichnung ⟨2026, 1, 1⟩ ⟨false, true, false, false, true, true⟩ = .offen ∧
+    darfBezeichnung ⟨2026, 1, 1⟩ ⟨false, false, true, false, true, true⟩ = .ja ∧
+    darfBezeichnung ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, false⟩ = .ja ∧
+    darfBezeichnung ⟨2026, 1, 1⟩ ⟨false, false, false, false, true, true⟩ = .nein := by decide
 
-/-- §§ 20, 29 Abs 5: höchstens vier Hinweise auf Spezialisierungen in Klammern, jeder mit nach der
-Berufsberechtigung erworbenen Kenntnissen aus mehrjähriger Tätigkeit und einem Curriculum von mindestens
-120 Einheiten. -/
-def spezialisierungenZulaessig (anzahl : Nat) (mehrjaehrig : Wertung) (curriculumEinheiten : List Nat) : Wertung :=
-  if decide (4 < anzahl) || curriculumEinheiten.length != anzahl || curriculumEinheiten.any (fun e => decide (e < 120))
-  then .nein
+/-- §§ 20, 29 Abs 5: höchstens vier Hinweise auf Spezialisierungen in Klammern. Die Kenntnisse müssen nach der
+Berufsberechtigung erworben sein, ‚insbesondere‘ durch mehrjährige Tätigkeit und ein Curriculum von mindestens
+120 Einheiten; die Methode braucht ein Mindestmaß an Rationalität und das Wissen des Psychologiestudiums. Weil
+‚insbesondere‘ andere Wege nicht ausschließt, ist ein kürzeres Curriculum `offen`, ebenso der Altfall des § 48 Abs 6
+(am 1. 7. 2014 eingetragen, eigene Voraussetzungen, nicht modelliert). -/
+def spezialisierungenZulaessig (anzahl : Nat) (kenntnisseNachBerechtigung methodeGeeignet : Wertung)
+    (curriculumEinheiten : List Nat) (altfall : Bool) : Wertung :=
+  if decide (4 < anzahl) then .nein
   else if anzahl == 0 then .ja
-  else mehrjaehrig
+  else
+    let weg : Wertung :=
+      if altfall || curriculumEinheiten.length != anzahl || curriculumEinheiten.any (fun e => decide (e < 120))
+      then .offen else kenntnisseNachBerechtigung
+    Wertung.und weg methodeGeeignet
 
-/-- Vier Hinweise gehen, fünf nicht; 119 Einheiten reichen nicht. -/
+/-- Vier Hinweise gehen, fünf nicht; unter 120 Einheiten und im Altfall ist es offen. -/
 example :
-    spezialisierungenZulaessig 4 .ja [120, 120, 130, 200] = .ja ∧
-    spezialisierungenZulaessig 5 .ja [120, 120, 120, 120, 120] = .nein ∧
-    spezialisierungenZulaessig 1 .ja [119] = .nein ∧ spezialisierungenZulaessig 1 .offen [120] = .offen := by decide
+    spezialisierungenZulaessig 4 .ja .ja [120, 120, 130, 200] false = .ja ∧
+    spezialisierungenZulaessig 5 .ja .ja [120, 120, 120, 120, 120] false = .nein ∧
+    spezialisierungenZulaessig 1 .ja .ja [119] false = .offen ∧
+    spezialisierungenZulaessig 1 .ja .ja [] true = .offen ∧
+    spezialisierungenZulaessig 1 .ja .nein [120] false = .nein := by decide
 
 end AustrianLawLean.PsychG.Berufsliste

@@ -80,8 +80,10 @@ structure Umstaende where
   tattag : Datum
   /-- Aus der Tat ist eine schwerwiegende Gefahr für Leib, Leben oder Gesundheit entstanden. -/
   schwereGefahr : Bool
-  /-- Bereits rechtskräftige Vorstrafen nach Abs 3 Z 2 oder 3 (Anzahl). -/
-  vorstrafen : Nat
+  /-- Z 2: Bestrafungen wegen unbefugter berufsmäßiger Ausübung oder Heranziehung (Anzahl). -/
+  vorstrafenAusuebung : Nat
+  /-- Z 3: Bestrafungen wegen unbefugter Ausübung einer in §§ 13 Abs 2, 22 Abs 2 umschriebenen Tätigkeit (Anzahl). -/
+  vorstrafenTaetigkeit : Nat
   /-- Die Tat bildet eine gerichtlich strafbare Handlung. -/
   gerichtlichStrafbar : Bool
 
@@ -98,16 +100,20 @@ def qualifizierbar : Tat → Bool
   | .unbefugteAusuebung | .heranziehung | .diagnostikUndGutachten => true
   | _ => false
 
+/-- Z 2 oder Z 3: zweimal bestraft; die beiden Gruppen werden nicht zusammengezählt. -/
+def zweimalBestraft (u : Umstaende) : Bool :=
+  decide (2 ≤ u.vorstrafenAusuebung) || decide (2 ≤ u.vorstrafenTaetigkeit)
+
 /-- § 47 Abs 1 bis 4 und § 48 Abs 9. -/
 def strafrahmen (t : Tat) (u : Umstaende) : Option Rahmen :=
   if Datum.lt u.tattag inkraft || u.gerichtlichStrafbar then none
   else if t = .militaerbezeichnung then some .offen
-  else if qualifizierbar t && (u.schwereGefahr || decide (2 ≤ u.vorstrafen)) then some (.bisEuro 25000)
+  else if qualifizierbar t && (u.schwereGefahr || zweimalBestraft u) then some (.bisEuro 25000)
   else match t with
     | .diagnostikUndGutachten => some (.bisEuro 5000)
     | .unbefugteAusuebung | .heranziehung => some (.bisEuro 15000)
-    | .bezeichnung => if decide (2 ≤ u.vorstrafen) then some .offen else some (.bisEuro 15000)
-    | .berufspflicht => if decide (2 ≤ u.vorstrafen) then some .offen else some (.bisEuro 15000)
+    | .bezeichnung => if zweimalBestraft u then some .offen else some (.bisEuro 15000)
+    | .berufspflicht => if zweimalBestraft u then some .offen else some (.bisEuro 15000)
     | .militaerbezeichnung => some .offen
 
 /-- Eine schwerwiegende Gefahr hebt jede Tat nach Abs 1 oder 2 auf 25 000 Euro. -/
@@ -127,17 +133,18 @@ theorem militaerbezeichnung_offen (u : Umstaende) (hz : Datum.lt u.tattag inkraf
   unfold strafrahmen; simp [hz, hg]
 
 /-- Eine Tat 2026 ohne Vorstrafen. -/
-def muster : Umstaende := ⟨⟨2026, 3, 1⟩, false, 0, false⟩
+def muster : Umstaende := ⟨⟨2026, 3, 1⟩, false, 0, 0, false⟩
 
-/-- 5 000, 15 000, 25 000 Euro; zwei Vorstrafen qualifizieren, eine nicht; vor dem 1. 7. 2014 `none`. -/
+/-- 5 000, 15 000, 25 000 Euro; zwei Vorstrafen derselben Gruppe qualifizieren, je eine aus beiden nicht; vor dem 1. 7. 2014 `none`. -/
 example :
     strafrahmen .diagnostikUndGutachten muster = some (.bisEuro 5000) ∧
     strafrahmen .unbefugteAusuebung muster = some (.bisEuro 15000) ∧
-    strafrahmen .unbefugteAusuebung { muster with vorstrafen := 1 } = some (.bisEuro 15000) ∧
-    strafrahmen .unbefugteAusuebung { muster with vorstrafen := 2 } = some (.bisEuro 25000) ∧
+    strafrahmen .unbefugteAusuebung { muster with vorstrafenAusuebung := 1, vorstrafenTaetigkeit := 1 } = some (.bisEuro 15000) ∧
+    strafrahmen .unbefugteAusuebung { muster with vorstrafenAusuebung := 2 } = some (.bisEuro 25000) ∧
+    strafrahmen .diagnostikUndGutachten { muster with vorstrafenTaetigkeit := 2 } = some (.bisEuro 25000) ∧
     strafrahmen .heranziehung { muster with schwereGefahr := true } = some (.bisEuro 25000) ∧
     strafrahmen .berufspflicht muster = some (.bisEuro 15000) ∧
-    strafrahmen .berufspflicht { muster with vorstrafen := 2 } = some .offen ∧
+    strafrahmen .berufspflicht { muster with vorstrafenAusuebung := 2 } = some .offen ∧
     strafrahmen .bezeichnung muster = some (.bisEuro 15000) ∧
     strafrahmen .unbefugteAusuebung { muster with tattag := ⟨2014, 6, 30⟩ } = none := by decide
 

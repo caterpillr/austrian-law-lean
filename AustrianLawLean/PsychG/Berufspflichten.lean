@@ -64,12 +64,17 @@ namespace AustrianLawLean.PsychG.Berufspflichten
 def inkraft2025 : Datum := ⟨2025, 1, 1⟩
 
 /-- § 32 Abs 3: Behandlung, Beratung oder Diagnostik nur mit Einwilligung der Person oder Einwilligung
-(Zustimmung) der gesetzlichen Vertretung. -/
-def behandlungZulaessig (einwilligungPerson einwilligungVertreter : Bool) : Bool :=
-  einwilligungPerson || einwilligungVertreter
+(Zustimmung) der gesetzlichen Vertretung. Wessen Einwilligung zählt, richtet sich nach der Entscheidungsfähigkeit;
+passt die vorhandene Einwilligung nicht dazu, ist das Ergebnis `offen` (der Satz selbst sagt es nicht). -/
+def behandlungZulaessig (entscheidungsfaehig einwilligungPerson einwilligungVertreter : Bool) : Wertung :=
+  if !einwilligungPerson && !einwilligungVertreter then .nein
+  else if (entscheidungsfaehig && einwilligungPerson) || (!entscheidungsfaehig && einwilligungVertreter) then .ja
+  else .offen
 
-/-- Ohne jede Einwilligung nie (ausgewiesen: entfaltet die Definition). -/
-example : behandlungZulaessig false false = false ∧ behandlungZulaessig false true = true := by decide
+/-- Ohne jede Einwilligung nie; die Vertretung allein überstimmt eine entscheidungsfähige Person nicht sicher. -/
+example : behandlungZulaessig true false false = .nein ∧ behandlungZulaessig true true false = .ja ∧
+    behandlungZulaessig false false true = .ja ∧ behandlungZulaessig true false true = .offen ∧
+    behandlungZulaessig false true false = .offen := by decide
 
 /-- § 32a: Online-Ausübung nur bei fachlich oder örtlich begründeter Notwendigkeit, im Einvernehmen, synchron mit
 Audio und Video und unter Einhaltung der Berufspflichten, der Verschwiegenheit und der Barrierefreiheit (Wertung).
@@ -101,7 +106,7 @@ def aufbewahren (massnahme behandlungsende heute : Datum) : Wertung :=
   else if Datum.lt (behandlungsende.plusJahre 10) heute then .nein
   else .offen
 
-/-- Maßnahme 2016, Behandlung bis 2018: 2026 noch `ja`, 2027 `offen`, ab 2029 `nein`. -/
+/-- Maßnahme 2016, Behandlung bis 2018: 2026 noch `ja`, 2027 `offen`, ab 2. 3. 2028 `nein`. -/
 example :
     aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧
     aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2027, 3, 1⟩ = .offen ∧
@@ -142,6 +147,19 @@ def auskunft (wer : Anfragender) (gefaehrdetVertrauen : Wertung) : Option Wertun
 /-- Die Patientin erhält Auskunft auch bei gefährdetem Vertrauen (Abs 1 hat keinen Vorbehalt). -/
 example : auskunft .patient .ja = some .ja ∧ auskunft .vertreterOderBenannte .ja = some .nein ∧
     auskunft .sonstige .nein = none := by decide
+
+/-- § 35 Abs 2: Einsicht in die Dokumentation und Abschriften (gegen Kostenersatz) erhalten Patientin und
+gesetzliche Vertretung nur, soweit das Vertrauensverhältnis nicht gefährdet wird, anders als bei der Auskunft nach
+§ 36 Abs 1. `none`: nicht nach § 35 Abs 2. -/
+def einsicht (wer : Anfragender) (istGesetzlicheVertretung : Bool) (gefaehrdetVertrauen : Wertung) : Option Wertung :=
+  match wer with
+  | .patient => some (Wertung.nicht gefaehrdetVertrauen)
+  | .vertreterOderBenannte => if istGesetzlicheVertretung then some (Wertung.nicht gefaehrdetVertrauen) else none
+  | .sonstige => none
+
+/-- Gefährdet die Einsicht das Vertrauen, erhält auch die Patientin sie nicht; bloß Benannte fallen nicht darunter. -/
+example : einsicht .patient false .ja = some .nein ∧ einsicht .patient false .nein = some .ja ∧
+    einsicht .vertreterOderBenannte false .nein = none := by decide
 
 /-- § 37 Abs 2: Entbinden kann nur die entscheidungsfähige Patientin selbst. -/
 def entbindungWirksam (durchPatient entscheidungsfaehig : Bool) : Bool :=
