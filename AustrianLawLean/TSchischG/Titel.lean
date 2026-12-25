@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Tiroler Schischulgesetz 1995: Titel, Abzeichen und Ausweis (§ 36 Abs 1 bis 7, § 58 Abs 2)
@@ -49,8 +50,8 @@ Volltextsuche wie im Modul `TSchischG/Pflichten.lean` (25. 12. 2026): keine Ents
 ## Befunde
 
 * **Snowboard-Diplom gibt nur den Snowboard-Titel (`snowboard_diplom_nicht_diplomschilehrer`):** Abs 3 Satz 2 („nur“).
-* **Alte Prüfungen tragen den Diplomlanglauftitel nicht (`altes_recht_ohne_diplomlanglauf`):** § 58 Abs 2 Satz 3 nennt nur § 36 Abs 2 bis 5;
-  Abs 6 (Diplomlanglauflehrer) fehlt. Das ist der Wortlaut; das Modell sagt dafür nein.
+* **Alte Prüfung und Diplomlanglauftitel (`altes_recht_diplomlanglauf_offen`):** § 58 Abs 2 Satz 3 nennt nur § 36 Abs 2 bis 5; Satz 2 lässt
+  die alte Prüfung aber als Prüfung nach diesem Gesetz gelten. Das Modell lässt Abs 6 offen.
 * **Die Ergänzungsprüfung sperrt (`ergaenzungspruefung_sperrt`):** Bedingt Anerkannte führen den Titel erst nach bestandener Ergänzungsprüfung.
 
 ## Nicht modelliert
@@ -62,11 +63,12 @@ Volltextsuche wie im Modul `TSchischG/Pflichten.lean` (25. 12. 2026): keine Ents
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 36 Abs 1 bis 7, § 58 Abs 2 Tiroler Schischulgesetz 1995 | `snowboard_diplom_nicht_diplomschilehrer`, `altes_recht_ohne_diplomlanglauf`, `ergaenzungspruefung_sperrt`, `ausweis_anwaerter_nur_bei_taetigkeit`
+-- Modultabelle: § 36 Abs 1 bis 7, § 58 Abs 2 Tiroler Schischulgesetz 1995 | `snowboard_diplom_nicht_diplomschilehrer`, `altes_recht_diplomlanglauf_offen`, `ergaenzungspruefung_sperrt`, `ausweis_anwaerter_nur_bei_taetigkeit`
 
 namespace AustrianLawLean.TSchischG.Titel
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
 
 /-- Die angewandte Fassung des § 36 (ab 3. Jänner 2026). -/
 def fassungAb : Datum := ⟨2026, 1, 3⟩
@@ -111,56 +113,63 @@ structure Abschluss where
   nachweis : Nachweis
   deriving DecidableEq, Repr
 
-/-- § 36 Abs 7 Satz 2 und § 58 Abs 2 Satz 3: Trägt dieser Abschluss einen Titel des Abs 2 bis 6? Die Alt-Prüfung trägt Abs 2 bis 5, nicht Abs 6. -/
-def Abschluss.zaehlt (a : Abschluss) : Bool :=
+/-- § 36 Abs 7 Satz 2 und § 58 Abs 2: Trägt dieser Abschluss den Titel des Abs 2 bis 6? Die Alt-Prüfung trägt nach § 58 Abs 2 Satz 3 die Titel
+    der Abs 2 bis 5. Für Abs 6 ist sie offen: Satz 2 lässt sie als die entsprechende Prüfung nach diesem Gesetz gelten, Satz 3 nennt Abs 6
+    nicht. -/
+def Abschluss.zaehlt (a : Abschluss) : Wertung :=
   match a.nachweis with
-  | .abgelegtOderAnerkannt => true
-  | .bedingtAnerkannt bestanden => bestanden
-  | .altesRecht => a.pruefung != .diplomlanglauflehrer
+  | .abgelegtOderAnerkannt => .ja
+  | .bedingtAnerkannt bestanden => Wertung.ofBool bestanden
+  | .altesRecht => if a.pruefung = .diplomlanglauflehrer then .offen else .ja
 
 /-- Liegt die Prüfung in zählender Form vor? -/
-def hat (liste : List Abschluss) (p : Pruefung) : Bool := liste.any fun a => a.pruefung == p && a.zaehlt
+def hat (liste : List Abschluss) (p : Pruefung) : Wertung :=
+  liste.foldl (fun w a => if a.pruefung = p then Wertung.oder w a.zaehlt else w) .nein
 
-/-- § 36 Abs 2 bis 6: Darf der Titel geführt (und das Abzeichen getragen) werden? Die beiden Verbindungstitel brauchen beide Prüfungen im selben
-    Bereich; eine gemischte Kombination (Diplom alpin, Schiführer Snowboard) gibt den Verbindungstitel nicht. -/
-def darfTitel (liste : List Abschluss) : Titel → Bool
+/-- § 36 Abs 2 bis 6: Darf der Titel geführt (und das Abzeichen getragen) werden? ‚Diplomschilehrer und Schiführer‘ (Abs 3 Satz 3) braucht beide
+    Prüfungen; liegt nur eine davon im Bereich Snowboard, ist das Ergebnis offen (Satz 4 nennt den Fall, dass beide dort liegen, Satz 2
+    spricht bei einer Diplomschilehrerprüfung im Snowboard von „nur“ dem Titel Diplomsnowboardlehrer: dann nein). -/
+def darfTitel (liste : List Abschluss) : Titel → Wertung
   | .landesschilehrer => hat liste .landesschilehrer
   | .diplomschilehrer => hat liste .diplomschilehrerAlpin
   | .diplomsnowboardlehrer => hat liste .diplomschilehrerSnowboard
-  | .diplomschilehrerUndSchifuehrer => hat liste .diplomschilehrerAlpin && hat liste .schifuehrerAlpin
-  | .diplomsnowboardlehrerUndSnowboardfuehrer => hat liste .diplomschilehrerSnowboard && hat liste .schifuehrerSnowboard
+  | .diplomschilehrerUndSchifuehrer =>
+      Wertung.und (hat liste .diplomschilehrerAlpin)
+        (Wertung.oder (hat liste .schifuehrerAlpin) (Wertung.und (hat liste .schifuehrerSnowboard) .offen))
+  | .diplomsnowboardlehrerUndSnowboardfuehrer => Wertung.und (hat liste .diplomschilehrerSnowboard) (hat liste .schifuehrerSnowboard)
   | .snowboardlehrer => hat liste .snowboardlehrer
   | .langlauflehrer => hat liste .langlauflehrer
   | .diplomlanglauflehrer => hat liste .diplomlanglauflehrer
 
 /-- § 36 mit Stichtag: vor der angewandten Fassung `none`. -/
-def darfTitelAm (liste : List Abschluss) (t : Titel) (stichtag : Datum) : Option Bool :=
+def darfTitelAm (liste : List Abschluss) (t : Titel) (stichtag : Datum) : Option Wertung :=
   if Datum.le fassungAb stichtag then some (darfTitel liste t) else none
 
 /-- **Satz (§ 36 Abs 3 Satz 2):** Wer die Diplomschilehrerprüfung nur im Bereich Snowboard abgelegt hat, darf sich nicht ‚Diplomschilehrer‘
     nennen. -/
 theorem snowboard_diplom_nicht_diplomschilehrer (n : Nachweis) :
-    darfTitel [⟨.diplomschilehrerSnowboard, n⟩] .diplomschilehrer = false := by
+    darfTitel [⟨.diplomschilehrerSnowboard, n⟩] .diplomschilehrer = .nein := by
   simp [darfTitel, hat]
 
-/-- **Satz (§ 58 Abs 2 Satz 3):** Eine Alt-Prüfung zum Diplomlanglauflehrer gibt den Titel des Abs 6 nicht, die Alt-Prüfung zum
-    Langlauflehrer den Titel des Abs 5. -/
-theorem altes_recht_ohne_diplomlanglauf :
-    darfTitel [⟨.diplomlanglauflehrer, .altesRecht⟩] .diplomlanglauflehrer = false ∧
-    darfTitel [⟨.langlauflehrer, .altesRecht⟩] .langlauflehrer = true := by decide
+/-- **Satz (§ 58 Abs 2):** Eine Alt-Prüfung zum Diplomlanglauflehrer lässt den Titel des Abs 6 offen; die Alt-Prüfung zum Langlauflehrer gibt
+    den Titel des Abs 5. -/
+theorem altes_recht_diplomlanglauf_offen :
+    darfTitel [⟨.diplomlanglauflehrer, .altesRecht⟩] .diplomlanglauflehrer = .offen ∧
+    darfTitel [⟨.langlauflehrer, .altesRecht⟩] .langlauflehrer = .ja := by decide
 
 /-- **Satz (§ 36 Abs 7 Satz 2):** Vor bestandener Ergänzungsprüfung gibt eine bedingte Anerkennung keinen Titel, nach ihr denselben. -/
 theorem ergaenzungspruefung_sperrt (p : Pruefung) (t : Titel) :
-    darfTitel [⟨p, .bedingtAnerkannt false⟩] t = false ∧
+    darfTitel [⟨p, .bedingtAnerkannt false⟩] t = .nein ∧
     darfTitel [⟨p, .bedingtAnerkannt true⟩] t = darfTitel [⟨p, .abgelegtOderAnerkannt⟩] t := by
   cases p <;> cases t <;> decide
 
-/-- **Beispiel (§ 36 Abs 3 Satz 3):** Diplom und Schiführer alpin: beide Titel; gemischt kein Verbindungstitel. -/
+/-- **Beispiel (§ 36 Abs 3 Satz 3 und 4):** Diplom und Schiführer alpin: ja; Diplom alpin mit Schiführer im Snowboard: offen; ohne Schiführer nein. -/
 theorem verbindungstitel_beispiele :
-    darfTitel [⟨.diplomschilehrerAlpin, .abgelegtOderAnerkannt⟩, ⟨.schifuehrerAlpin, .abgelegtOderAnerkannt⟩] .diplomschilehrerUndSchifuehrer = true ∧
-    darfTitel [⟨.diplomschilehrerAlpin, .abgelegtOderAnerkannt⟩, ⟨.schifuehrerSnowboard, .abgelegtOderAnerkannt⟩] .diplomschilehrerUndSchifuehrer = false := by decide
+    darfTitel [⟨.diplomschilehrerAlpin, .abgelegtOderAnerkannt⟩, ⟨.schifuehrerAlpin, .abgelegtOderAnerkannt⟩] .diplomschilehrerUndSchifuehrer = .ja ∧
+    darfTitel [⟨.diplomschilehrerAlpin, .abgelegtOderAnerkannt⟩, ⟨.schifuehrerSnowboard, .abgelegtOderAnerkannt⟩] .diplomschilehrerUndSchifuehrer = .offen ∧
+    darfTitel [⟨.diplomschilehrerAlpin, .abgelegtOderAnerkannt⟩] .diplomschilehrerUndSchifuehrer = .nein := by decide
 
-example : darfTitelAm [⟨.landesschilehrer, .abgelegtOderAnerkannt⟩] .landesschilehrer ⟨2026, 1, 3⟩ = some true := by decide
+example : darfTitelAm [⟨.landesschilehrer, .abgelegtOderAnerkannt⟩] .landesschilehrer ⟨2026, 1, 3⟩ = some .ja := by decide
 example : darfTitelAm [⟨.landesschilehrer, .abgelegtOderAnerkannt⟩] .landesschilehrer ⟨2026, 1, 2⟩ = none := by decide
 
 /-! ## Der Ausweis (§ 36 Abs 1) -/

@@ -98,8 +98,10 @@ inductive Buchung where
   | persoenlichImGebiet
   /-- Persönlich außerhalb des eigenen (im Fall des § 5 Abs 3a: des angegebenen) Schischulgebietes. -/
   | persoenlichAusserhalb
-  /-- Elektronisch, vom Gast selbst über die Homepage der Schischule. -/
-  | elektronischDurchGast
+  /-- Persönlich im angegebenen Schischulgebiet im Fall des § 5 Abs 3a (es gibt kein Schischulbüro). -/
+  | persoenlichImGebietOhneBuero
+  /-- Mit elektronischen Kommunikationsmitteln, etwa vom Gast selbst über die Homepage der Schischule. -/
+  | elektronisch
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 2 Satz 1 und 5: Darf der Gast so aufgenommen werden? Im Büro ja; außerhalb des Gebietes nein; im Gebiet außerhalb des Büros offen
@@ -108,15 +110,16 @@ def aufnahmeZulaessig : Buchung → Wertung
   | .imBuero => .ja
   | .persoenlichImGebiet => .offen
   | .persoenlichAusserhalb => .nein
-  | .elektronischDurchGast => .ja
+  | .persoenlichImGebietOhneBuero => .ja
+  | .elektronisch => .ja
 
 /-- § 8 Abs 2 mit Stichtag: vor der angewandten Fassung `none`. -/
 def aufnahmeZulaessigAm (b : Buchung) (stichtag : Datum) : Option Wertung :=
   if Datum.le fassung8Ab stichtag then some (aufnahmeZulaessig b) else none
 
-/-- **Satz (§ 8 Abs 2, LVwG, Anwendung):** Die elektronische Buchung durch den Gast ist zulässig, ab der angewandten Fassung an jedem Tag. -/
+/-- **Satz (§ 8 Abs 2, LVwG, Anwendung):** Die elektronische Buchung ist zulässig, ab der angewandten Fassung an jedem Tag. -/
 theorem online_buchung_ueberall (d : Datum) (h : Datum.le fassung8Ab d = true) :
-    aufnahmeZulaessigAm .elektronischDurchGast d = some .ja := by
+    aufnahmeZulaessigAm .elektronisch d = some .ja := by
   simp [aufnahmeZulaessigAm, h, aufnahmeZulaessig]
 
 /-- **Satz (§ 8 Abs 2 Satz 1, Wortlaut):** Persönlich außerhalb des Schischulgebietes: nein. -/
@@ -171,6 +174,12 @@ def jahresmeldungGeschuldet (lehrkraefteAmErstenJaenner : Nat) : Bool := decide 
 theorem jahresmeldung_2027_wochenende :
     meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 1⟩ = some .ja ∧
     meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 2⟩ = some .nein := by decide +kernel
+
+/-- **Gegenlesart (§ 9 Abs 4):** Ohne Verschiebung (`Fristfunktion.zeitablauf`) wäre die Meldung am 1. Februar 2027 zu spät; das Modell folgt
+    der Verschiebung. -/
+theorem jahresmeldung_gegenlesart :
+    (Fristfunktion.zeitablauf.ende argKalender (Datum.toTag (meldungEndeRechnerisch true 2027 ⟨2026, 12, 1⟩))).rechtzeitig
+      (Datum.toTag ⟨2027, 2, 1⟩) = .nein := by decide +kernel
 
 /-- **Satz (§ 9 Abs 4 Satz 2, Grenze beidseitig):** Beginn am Montag, 4. Jänner 2027: Meldung am Montag, 18. Jänner rechtzeitig, am 19. nicht. -/
 theorem zwei_wochen_grenze :

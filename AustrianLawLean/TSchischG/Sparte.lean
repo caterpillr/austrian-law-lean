@@ -44,17 +44,20 @@ nicht modelliert.
 
 ## Rechtsprechung
 
-Volltextsuche wie im Modul `TSchischG/Pflichten.lean` (25. 12. 2026): keine Entscheidung zu § 5 Abs 6a, 6b, 9, 10 oder § 56d gefunden.
+Volltextsuche wie im Modul `TSchischG/Pflichten.lean` und ‚Spartenschischule‘ bei den Landesverwaltungsgerichten (25. 12. 2026). LVwG Tirol
+LVwG-2014/18/0002-1, 20. 5. 2014 (`ECLI:AT:LVWGTI:2014:LVwG.2014.18.0002.1`), gibt § 5 Abs 6b wieder und nennt unter den Mängeln eines Antrags den
+fehlenden Namen im Sinn des § 5 Abs 9; zur Auslegung der hier gerechneten Regeln sagt das Modul daraus nichts. Keine Entscheidung zu § 56d
+gefunden.
 
 ## Befunde
 
 * **Die Sparte Langlauf braucht weder Schiführer noch Diplomschilehrer (`langlauf_ohne_schifuehrer`):** Abs 6b ersetzt die Prüfungen des Abs 6a.
-* **Eine Verordnung nach Abs 6c kann alles verschieben (`verordnung_offen`):** Besteht für die Sparte eine Verordnung, ist das Ergebnis `offen`
+* **Eine Verordnung nach Abs 6c kann alles verschieben (`verordnung_offen`):** Besteht für die Sparte eine Verordnung, ist das Ergebnis ab 25 Wochen `offen`
   (sie kann Prüfungen entfallen lassen oder zusätzliche verlangen); das Modell kennt sie nicht.
 
 ## Nicht modelliert
 
-* Verordnungen nach Abs 6c; die Anerkennung nach dem EU-Berufsangelegenheiten-Gesetz (Abs 6 Satz 3, sinngemäß); die Gleichwertigkeit ausländischer
+* Verordnungen nach Abs 6c; ein Umfang, der alpinen Schilauf und Snowboard zugleich umfasst; die Anerkennung nach dem EU-Berufsangelegenheiten-Gesetz (Abs 6 Satz 3, sinngemäß); die Gleichwertigkeit ausländischer
   Tätigkeit (Abs 7); ob eine Ortsbezeichnung ‚auf das Schischulgebiet Bezug nimmt‘, und die Verwechslungsgefahr des Namens (Wertungen);
   § 56d Abs 3 (übrige Verfahren) und der Wechsel der Zuständigkeit nach Abs 2 letzter Satz.
 
@@ -122,11 +125,12 @@ def pruefungenVorhanden (u : Umfang) (n : Nachweise) : Bool :=
     | .snowboard => n.diplomschilehrer.isSome && n.diplomschilehrerImSnowboard && n.schifuehrer.isSome && n.schifuehrerImSnowboard
     | .langlauf => n.diplomlanglauflehrer.isSome
 
-/-- § 5 Abs 6a bis 6c: Ist die fachliche Befähigung bei Einbringung am `stichtag` nachgewiesen? Mit einer Verordnung nach Abs 6c offen; sonst
-    Prüfungen, 25 Wochen und, wo nötig, die Fortbildung. -/
+/-- § 5 Abs 6a bis 6c: Ist die fachliche Befähigung bei Einbringung am `stichtag` nachgewiesen? Unter 25 Wochen nein (Abs 6c ändert nur Prüfungen
+    und Fortbildungen); sonst mit einer Verordnung nach Abs 6c offen; sonst Prüfungen und, wo nötig, die Fortbildung. -/
 def befaehigt (u : Umfang) (n : Nachweise) (stichtag : Datum) : Wertung :=
-  if n.verordnung then .offen
-  else Wertung.und (Wertung.ofBool (pruefungenVorhanden u n && decide (25 ≤ n.wochen)))
+  if n.wochen < 25 then .nein
+  else if n.verordnung then .offen
+  else Wertung.und (Wertung.ofBool (pruefungenVorhanden u n))
     (Wertung.oder (Wertung.nicht (fortbildungNoetig u n stichtag)) (Wertung.ofBool n.fortbildungBestaetigt))
 
 /-- § 5 mit dem Tag der Einbringung: vor der angewandten Fassung `none`. -/
@@ -143,11 +147,13 @@ def musterLanglauf : Nachweise :=
 theorem langlauf_ohne_schifuehrer :
     befaehigtAm .langlauf musterLanglauf ⟨2026, 12, 1⟩ = some .ja ∧ befaehigtAm .alpin musterLanglauf ⟨2026, 12, 1⟩ = some .nein := by decide
 
-/-- **Satz (§ 5 Abs 6c):** Mit einer Verordnung ist jedes Ergebnis offen. -/
-theorem verordnung_offen (u : Umfang) (n : Nachweise) (stichtag : Datum) (h : n.verordnung = true) : befaehigt u n stichtag = .offen := by
-  simp [befaehigt, h]
+/-- **Satz (§ 5 Abs 6c):** Mit einer Verordnung und mindestens 25 Wochen ist das Ergebnis offen. -/
+theorem verordnung_offen (u : Umfang) (n : Nachweise) (stichtag : Datum) (h : n.verordnung = true) (hw : 25 ≤ n.wochen) :
+    befaehigt u n stichtag = .offen := by
+  have : ¬ n.wochen < 25 := by omega
+  simp [befaehigt, h, this]
 
-example : befaehigt .alpin { musterLanglauf with verordnung := true } ⟨2026, 12, 1⟩ = .offen := verordnung_offen _ _ _ rfl
+example : befaehigt .alpin { musterLanglauf with verordnung := true } ⟨2026, 12, 1⟩ = .offen := verordnung_offen _ _ _ rfl (by decide)
 
 /-- **Satz (§ 5 Abs 6a, 6b, Grenze beidseitig):** 24 Wochen genügen nicht. -/
 theorem wochen_grenze :
@@ -238,7 +244,8 @@ inductive Bezirk where
   | anderer (nummer : Nat)
   deriving DecidableEq, Repr
 
-/-- § 56d Abs 1 und 2: die für Erteilung und Entzug zuständige Behörde. `buero`: Sprengel des Schischulbüros; `wohnsitz`: Hauptwohnsitz in Tirol;
+/-- § 56d Abs 1 und 2: die für die Erteilung (im Regelfall auch für den Entzug) zuständige Behörde; im Fall des § 5 Abs 3a entzieht die Behörde,
+    die erteilt hat (Abs 2 letzter Satz, nicht gerechnet). `buero`: Sprengel des Schischulbüros; `wohnsitz`: Hauptwohnsitz in Tirol;
     `aufenthalt`: Aufenthalt in Tirol bei Einbringung, `none` auch, wenn er zweifelhaft ist. Ohne Büro im Regelfall sagt das Modell nichts. -/
 def zustaendig (fall3a : Bool) (buero wohnsitz aufenthalt : Option Bezirk) : Option Bezirk :=
   if !fall3a then buero

@@ -19,7 +19,7 @@ open TSchischG.Pflichten in
     Standort des Schischulbüros gebunden. Eine persönliche Aufnahme außerhalb des Schischulgebietes wäre dagegen unzulässig (§ 8 Abs 2
     TSchischG). -/
 theorem frage_online_buchung :
-    aufnahmeZulaessig .elektronischDurchGast = .ja ∧ aufnahmeZulaessig .persoenlichAusserhalb = .nein := ⟨rfl, rfl⟩
+    aufnahmeZulaessig .elektronisch = .ja ∧ aufnahmeZulaessig .persoenlichAusserhalb = .nein := ⟨rfl, rfl⟩
 
 open TSchischG.Pflichten AustrianLawLean.Grundlagen.Fristende in
 /-- **Frage:** Ein Schischulinhaber hatte am 1. Jänner 2027 Schilehrer beschäftigt und meldet sie erst am Montag, 1. Februar 2027. Ist das zu
@@ -37,9 +37,9 @@ theorem frage_betriebsordnung : ahndung .schischulinhaber .p8a9 = .nichtImKatalo
 
 open TSchischG.Strafen in
 /-- **Frage:** Ein Schilehrer an einer Schischule leistet nach einem Lawinenunglück keine Hilfe (§ 9 Abs 6). Ist das nach § 57 Abs 1 TSchischG
-    strafbar? **Antwort:** Nein, dieser Katalog nennt für Lehrkräfte nur § 9 Abs 3 und 5. Andere Gesetze (etwa das Strafgesetzbuch zur
-    unterlassenen Hilfeleistung) prüft das Modell nicht; bei einem Unfall der eigenen Gäste gehört Erste Hilfe zu § 9 Abs 5, und der ist
-    bewehrt. -/
+    strafbar? **Antwort:** Nein, soweit es um § 9 Abs 6 geht: Der Katalog nennt für Lehrkräfte nur § 9 Abs 3 und 5. Bei einem Unfall im Rahmen
+    der Schischule verlangt aber § 9 Abs 5 lit c selbst Erste Hilfe, und diese Verletzung ist bewehrt. Andere Gesetze (etwa das
+    Strafgesetzbuch) prüft das Modell nicht. -/
 theorem frage_lawine :
     ahndung .lehrkraft .p9a6 = .nichtImKatalog ∧ ahndung .lehrkraft .p9a5 = .strafbar .f := ⟨rfl, rfl⟩
 
@@ -48,31 +48,31 @@ open TSchischG.Strafen in
     Lit b nennt ‚Schischule‘ und ‚Tiroler Schischule‘; die Schreibweise mit k steht nur in § 5 Abs 9 beim Namen. Das LVwG Tirol hat in einem
     Fall mit ‚Skischule‘ lit b bejaht, ohne die Schreibweise zu erörtern. Unabhängig davon kann das Anbieten von Unterricht ohne Bewilligung
     unter lit a fallen. -/
-theorem frage_skischule : bezeichnung .skischule true false = .offen ∧ bezeichnung .schischule true false = .ja := ⟨rfl, rfl⟩
+theorem frage_skischule : bezeichnung .skischule true .keine = .offen ∧ bezeichnung .schischule true .keine = .ja := ⟨rfl, rfl⟩
 
 open TSchischG.Titel in
 /-- **Frage:** Ich habe die Diplomschilehrerprüfung im Bereich Snowboard abgelegt. Darf ich mich ‚Diplomschilehrer‘ nennen? **Antwort:** Nein.
     Nach § 36 Abs 3 Satz 2 TSchischG darf dann nur der Titel ‚Diplomsnowboardlehrer‘ geführt werden. -/
 theorem frage_snowboard_titel :
-    darfTitel [⟨.diplomschilehrerSnowboard, .abgelegtOderAnerkannt⟩] .diplomschilehrer = false ∧
-    darfTitel [⟨.diplomschilehrerSnowboard, .abgelegtOderAnerkannt⟩] .diplomsnowboardlehrer = true := by decide
+    darfTitel [⟨.diplomschilehrerSnowboard, .abgelegtOderAnerkannt⟩] .diplomschilehrer = .nein ∧
+    darfTitel [⟨.diplomschilehrerSnowboard, .abgelegtOderAnerkannt⟩] .diplomsnowboardlehrer = .ja := by decide
 
 open TSchischG.Titel in
 /-- **Frage:** Meine Qualifikation aus dem Ausland wurde unter der Bedingung einer Ergänzungsprüfung anerkannt, die ich noch nicht abgelegt habe.
     Darf ich den Titel ‚Snowboardlehrer‘ schon führen? **Antwort:** Nein (§ 36 Abs 7 Satz 2 TSchischG). -/
 theorem frage_ergaenzungspruefung :
-    darfTitel [⟨.snowboardlehrer, .bedingtAnerkannt false⟩] .snowboardlehrer = false := by decide
+    darfTitel [⟨.snowboardlehrer, .bedingtAnerkannt false⟩] .snowboardlehrer = .nein := by decide
 
 open TSchischG.Sparte in
 /-- **Frage:** Braucht man für eine reine Langlauf-Spartenschischule die Schiführerprüfung? **Antwort:** Nein. Nach § 5 Abs 6b TSchischG genügen
-    Diplomlanglauflehrer- und Unternehmerprüfung sowie die bestätigte Tätigkeit von mindestens 25 Wochen; das gilt, soweit keine Verordnung nach
-    Abs 6c etwas anderes verlangt (das Modell kennt keine). -/
+    Diplomlanglauflehrer- und Unternehmerprüfung sowie die bestätigte Tätigkeit von mindestens 25 Wochen; liegt die Prüfung mehr als fünf Jahre vor dem Antrag, braucht es
+    zusätzlich die Fortbildungsbestätigung. Das gilt, soweit keine Verordnung nach Abs 6c etwas anderes verlangt (das Modell kennt keine). -/
 theorem frage_langlaufschule : befaehigt .langlauf musterLanglauf ⟨2026, 12, 1⟩ = .ja := by decide
 
 open TSchischG.Sparte in
-/-- **Frage:** Mein Strafregisterauszug für den Antrag auf die Schischulbewilligung wurde am 1. September 2026 ausgestellt. Kann ich ihn am
+/-- **Frage:** Mein ärztliches Zeugnis für den Antrag auf die Schischulbewilligung (§ 5 Abs 5) wurde am 1. September 2026 ausgestellt. Kann ich ihn am
     1. Dezember 2026 noch einreichen? **Antwort:** Ja (§ 5 Abs 10 TSchischG). Am 2. Dezember nicht mehr. -/
-theorem frage_auszug_alt :
+theorem frage_zeugnis_alt :
     unterlageFrischGenug ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ = .ja ∧ unterlageFrischGenug ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ = .nein := by decide
 
 end AustrianLawLean.Fragen.SchischulenPflichten

@@ -1,8 +1,9 @@
 import AustrianLawLean.TSchischG.Vorbehalt
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.TSchischG.Titel
 
 /-!
-# Tiroler Schischulgesetz 1995: Welche Pflichtverletzung ist strafbar? (§ 57 Abs 1 lit b bis h und j, Abs 2)
+# Tiroler Schischulgesetz 1995: Welche Pflichtverletzung ist strafbar? (§ 57 Abs 1 lit b bis h und j)
 
 Fassung: RIS, Landesrecht Tirol, geltende Fassung vom 25. Dezember 2026 (Gesetzesnummer 10000183).
 Dokumentnummern: § 57 `LTI40043251` (ab 1. Jänner 2020), § 2 `LTI40053632`, § 8 `LTI40029388`, § 9 `LTI40041911`, § 10 `LTI40041912`,
@@ -26,7 +27,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-`ahndungAm` und `bezeichnungAm` rechnen ab dem 1. Jänner 2020 (Stichtag ist der Tag der Tat) und sagen davor `none`. Die früheren Fassungen weichen ab: Die am
+`ahndungAm` und `bezeichnungAm` rechnen ab dem 1. Jänner 2020 (`titelfuehrungAm` ab der Fassung des § 36, 3. Jänner 2026) (Stichtag ist der Tag der Tat) und sagen davor `none`. Die früheren Fassungen weichen ab: Die am
 1. Juni 2019 geltende (`LTI40039747`) nennt in lit d nur § 9 Abs 1 und 2 und in lit f nicht § 10 Abs 2; die am 1. Jänner 2015 geltende
 (`LTI40032345`) stellt die Taten überdies unter den Vorbehalt, dass sie nicht in die Zuständigkeit der Gerichte fallen. § 58 (`LTI40053637`)
 enthält keine Übergangsregel zu § 57.
@@ -38,7 +39,7 @@ Fall.
 
 * **LVwG Tirol LVwG-2013/31/2488-3, 31. 3. 2015 (`ECLI:AT:LVWGTI:2015:LVwG.2013.31.2488.3`), zur damaligen Fassung:** Wer selbst keine
   Bewilligung hat und im Internet als Verantwortlicher einer ‚Skischule‘ auftritt, verstößt gegen lit b; die Bezeichnung ‚Schischule‘ dürfen
-  im geschäftlichen Verkehr nur Inhaber einer Bewilligung führen. Die Schreibweise ‚Skischule‘ erörtert das Gericht nicht eigens.
+  im geschäftlichen Verkehr nur Inhaber einer Bewilligung führen. Nach dem neu gefassten Spruch war es die Bezeichnung ‚Skischulbüro‘; die Schreibweise erörtert das Gericht nicht eigens.
 
 ## Befunde
 
@@ -52,6 +53,7 @@ Fall.
 
 ## Nicht modelliert
 
+* Der Versuch (Abs 2) wird nicht unterschieden.
 * Der Strafrahmen (bis 3.000,– Euro) steht in `TSchischG.Vorbehalt.imStrafrahmen`.
 * lit a steht in `TSchischG/Vorbehalt.lean`, lit i (Ausflugsverkehr) in `TSchischG/Ausflugsverkehr.lean`; die Verjährung und die Strafbemessung
   nach dem VStG; die Zusammenrechnung mehrerer Übertretungen (§ 22 VStG).
@@ -60,7 +62,7 @@ Fall.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 57 Abs 1 lit b bis h und j, Abs 2 Tiroler Schischulgesetz 1995 | `rettung_und_betriebsordnung_nicht_im_katalog`, `verein_nur_sorgfalt`, `kinderbetreuung_hilfe_offen`, `skischule_offen`
+-- Modultabelle: § 57 Abs 1 lit b bis h und j Tiroler Schischulgesetz 1995 | `rettung_und_betriebsordnung_nicht_im_katalog`, `verein_nur_sorgfalt`, `kinderbetreuung_hilfe_offen`, `skischule_offen`
 
 namespace AustrianLawLean.TSchischG.Strafen
 
@@ -90,8 +92,10 @@ inductive Taeter where
 /-- Eine Pflicht (Paragraph und Absatz), deren Verletzung geprüft wird. -/
 inductive Pflicht where
   | p8a1 | p8a2 | p8a3 | p8a4 | p8a5 | p8a6 | p8a7 | p8a8 | p8a9
-  /-- § 9 Abs 1, 2, 2a: nur Lehrkräfte mit den Voraussetzungen verwenden (Inhaber), nur berechtigt tätig werden (Lehrkraft). -/
+  /-- § 9 Abs 1: nur vorgesehene Lehrkräfte verwenden (Inhaber), nur berechtigt tätig werden (Lehrkraft). -/
   | p9a1
+  /-- § 9 Abs 2 und 2a: Fortbildung und Deutschkenntnisse der verwendeten Lehrkraft. -/
+  | p9a2
   | p9a3 | p9a4 | p9a5 | p9a6
   /-- § 10 Abs 2 Satz 1: Abzeichen, Bestätigung, Lichtbildausweis. -/
   | p10a2
@@ -114,13 +118,13 @@ inductive Ahndung where
   deriving DecidableEq, Repr
 
 /-- § 57 Abs 1 lit c bis g und j (und lit i zu den Gruppen): Zuordnung der Verletzung. **Lesarten:** Für den Inhaber, der selbst unterrichtet
-    (§ 9 Abs 7 ordnet § 9 Abs 3 und 5 sinngemäß an), bleibt lit f offen; für Fortbetriebsberechtigte bleiben die Pflichten des § 8 offen
-    (lit c nennt den ‚Schischulinhaber‘); ob lit c auch die Meldung der Kinderbetreuungspersonen erfasst (§ 10 Abs 2 Satz 2 ordnet § 9 Abs 4
+    (§ 9 Abs 7 ordnet § 9 Abs 3 und 5 sinngemäß an), bleibt lit f offen; für Fortbetriebsberechtigte bleiben die Pflichten des § 8 und die des § 9 Abs 1,
+    2 und 4 offen (lit c und d nennen den ‚Schischulinhaber‘); ob lit c auch die Meldung der Kinderbetreuungspersonen erfasst (§ 10 Abs 2 Satz 2 ordnet § 9 Abs 4
     sinngemäß an, lit c nennt nur § 9 Abs 4), bleibt offen. Der Versuch ist bei jeder Tat strafbar (Abs 2) und wird nicht unterschieden. -/
 def ahndung : Taeter → Pflicht → Ahndung
   | .schischulinhaber, .p8a1 | .schischulinhaber, .p8a2 | .schischulinhaber, .p8a3 | .schischulinhaber, .p8a4
   | .schischulinhaber, .p8a6 | .schischulinhaber, .p8a7 | .schischulinhaber, .p9a4 => .strafbar .c
-  | .schischulinhaber, .p9a1 => .strafbar .d
+  | .schischulinhaber, .p9a1 | .schischulinhaber, .p9a2 => .strafbar .d
   | .schischulinhaber, .p9a3 | .schischulinhaber, .p9a5 => .offen
   | .schischulinhaber, .p10a2meldung => .offen
   | .lehrkraft, .p9a1 => .strafbar .e
@@ -130,7 +134,8 @@ def ahndung : Taeter → Pflicht → Ahndung
   | .fortbetriebsberechtigt, .p11a2 => .strafbar .g
   | .fortbetriebsberechtigt, .p8a1 | .fortbetriebsberechtigt, .p8a2 | .fortbetriebsberechtigt, .p8a3
   | .fortbetriebsberechtigt, .p8a4 | .fortbetriebsberechtigt, .p8a6 | .fortbetriebsberechtigt, .p8a7
-  | .fortbetriebsberechtigt, .p9a4 => .offen
+  | .fortbetriebsberechtigt, .p9a4 | .fortbetriebsberechtigt, .p9a1 | .fortbetriebsberechtigt, .p9a2
+  | .fortbetriebsberechtigt, .p10a2meldung => .offen
   | .vereinslehrkraft, .p9a5 => .strafbar .j
   | .ausflugslehrkraft, .p9a5 => .strafbar .j
   | .ausflugslehrkraft, .p8a4 => .strafbar .i
@@ -157,10 +162,15 @@ theorem kinderbetreuung_hilfe_offen :
 
 /-- **Ausgewiesen:** Die Zuordnung je Litera an Beispielen. -/
 theorem zuordnung_beispiele :
-    ahndung .schischulinhaber .p8a4 = .strafbar .c ∧ ahndung .schischulinhaber .p9a1 = .strafbar .d ∧
+    ahndung .schischulinhaber .p8a4 = .strafbar .c ∧ ahndung .schischulinhaber .p9a2 = .strafbar .d ∧
     ahndung .lehrkraft .p9a1 = .strafbar .e ∧ ahndung .lehrkraft .p9a3 = .strafbar .f ∧
     ahndung .kinderbetreuung .p10a2 = .strafbar .f ∧ ahndung .fortbetriebsberechtigt .p11a2 = .strafbar .g ∧
     ahndung .ausflugslehrkraft .p8a4 = .strafbar .i := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Satz (§ 57 Abs 1 lit e):** Die Lehrkraft ohne Fortbildung oder Deutschkenntnisse (§ 9 Abs 2, 2a) steht nicht im Katalog, ihr Verwender
+    schon (lit d). -/
+theorem abs2_nur_verwender :
+    ahndung .lehrkraft .p9a2 = .nichtImKatalog ∧ ahndung .schischulinhaber .p9a2 = .strafbar .d := ⟨rfl, rfl⟩
 
 /-- **Satz (Geltungsbeginn):** Vor dem 1. Jänner 2020 sagt das Modell nichts. -/
 theorem vor_2020_keine_antwort (t : Taeter) (p : Pflicht) (tat : Datum) (h : Datum.le fassungAb tat = false) :
@@ -181,25 +191,53 @@ inductive Bezeichnung where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 57 Abs 1 lit b: Erfüllt das Führen der Bezeichnung den Tatbestand? Nur im geschäftlichen Verkehr und ohne Bewilligung. Die Schreibweise
-    ‚Skischule‘ und andere Bezeichnungen nennt der Wortlaut nicht: ‚Skischule‘ ist offen (siehe Rechtsprechung), andere nein. -/
-def bezeichnung (b : Bezeichnung) (imGeschaeftsverkehr inhaberEinerBewilligung : Bool) : Wertung :=
-  if inhaberEinerBewilligung || !imGeschaeftsverkehr then .nein
+/-- Worauf sich jemand stützt, der die Bezeichnung führt. -/
+inductive Befugnis where
+  | schischulbewilligung
+  /-- Fortbetriebsberechtigt nach § 11 Abs 2. -/
+  | fortbetrieb
+  /-- Ausflugsverkehr im Rahmen einer Schischule: § 4b Abs 3 schreibt das Wort „Schischule“ in der Berufsbezeichnung vor. -/
+  | ausflugMitSchischule
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 57 Abs 1 lit b: Erfüllt das Führen der Bezeichnung den Tatbestand? Nur im geschäftlichen Verkehr und ohne Befugnis. **Lesart:** Wer den
+    Betrieb fortführen darf (§ 11 Abs 2) oder im Ausflugsverkehr das Wort führen muss (§ 4b Abs 3), erfüllt ihn nicht, obwohl lit b nur den
+    Inhaber einer Bewilligung ausnimmt. Die Schreibweise ‚Skischule‘ nennt lit b nicht: offen (siehe Rechtsprechung). -/
+def bezeichnung (b : Bezeichnung) (imGeschaeftsverkehr : Bool) (befugnis : Befugnis) : Wertung :=
+  if befugnis != .keine || !imGeschaeftsverkehr then .nein
   else match b with
     | .schischule | .tirolerSchischule => .ja
     | .skischule => .offen
     | .andere => .nein
 
 /-- § 57 Abs 1 lit b mit Tag der Tat: vor der angewandten Fassung `none`. -/
-def bezeichnungAm (b : Bezeichnung) (imGeschaeftsverkehr inhaberEinerBewilligung : Bool) (stichtag : Datum) : Option Wertung :=
-  if Datum.le fassungAb stichtag then some (bezeichnung b imGeschaeftsverkehr inhaberEinerBewilligung) else none
+def bezeichnungAm (b : Bezeichnung) (imGeschaeftsverkehr : Bool) (befugnis : Befugnis) (stichtag : Datum) : Option Wertung :=
+  if Datum.le fassungAb stichtag then some (bezeichnung b imGeschaeftsverkehr befugnis) else none
 
-/-- **Satz (lit b):** Der Inhaber einer Bewilligung erfüllt den Tatbestand nie, ebenso wer nicht im geschäftlichen Verkehr auftritt. -/
-theorem inhaber_oder_privat_nie (b : Bezeichnung) (x : Bool) :
-    bezeichnung b x true = .nein ∧ bezeichnung b false x = .nein := by
-  cases b <;> cases x <;> exact ⟨rfl, rfl⟩
+/-- **Satz (lit b):** Mit Befugnis oder außerhalb des Geschäftsverkehrs nie. -/
+theorem befugt_oder_privat_nie (b : Bezeichnung) (g : Bool) (x : Befugnis) (h : x ≠ .keine) :
+    bezeichnung b g x = .nein ∧ bezeichnung b false .keine = .nein := by
+  cases b <;> cases g <;> cases x <;> simp_all [bezeichnung]
 
-/-- **Satz (lit b):** ‚Skischule‘ ohne Bewilligung im Geschäftsverkehr bleibt offen, ‚Schischule‘ erfüllt den Tatbestand. -/
-theorem skischule_offen : bezeichnung .skischule true false = .offen ∧ bezeichnung .schischule true false = .ja := ⟨rfl, rfl⟩
+example : bezeichnung .schischule true .fortbetrieb = .nein := (befugt_oder_privat_nie _ _ _ (by decide)).1
+
+/-- **Satz (lit b):** ‚Skischule‘ ohne Befugnis im Geschäftsverkehr bleibt offen, ‚Schischule‘ erfüllt den Tatbestand. -/
+theorem skischule_offen : bezeichnung .skischule true .keine = .offen ∧ bezeichnung .schischule true .keine = .ja := ⟨rfl, rfl⟩
+
+/-! ## Titel und Abzeichen (§ 57 Abs 1 lit h) -/
+
+/-- § 57 Abs 1 lit h: Führt jemand einen Titel des § 36 Abs 2 bis 6 (oder trägt das Abzeichen), ohne dazu berechtigt zu sein? Vor der
+    angewandten Fassung des § 36 `none`. -/
+def titelfuehrungAm (liste : List Titel.Abschluss) (t : Titel.Titel) (stichtag : Datum) : Option Wertung :=
+  (Titel.darfTitelAm liste t stichtag).map Wertung.nicht
+
+/-- **Satz (lit h):** Ohne jede Prüfung ist jedes Führen tatbestandsmäßig. -/
+theorem titel_ohne_pruefung (t : Titel.Titel) : titelfuehrungAm [] t ⟨2026, 12, 1⟩ = some .ja := by
+  cases t <;> decide
+
+/-- **Beispiel (lit h):** Snowboard-Diplom, geführt als ‚Diplomschilehrer‘: ja. -/
+theorem titel_snowboard_als_alpin :
+    titelfuehrungAm [⟨.diplomschilehrerSnowboard, .abgelegtOderAnerkannt⟩] .diplomschilehrer ⟨2026, 12, 1⟩ = some .ja := by decide
 
 end AustrianLawLean.TSchischG.Strafen
