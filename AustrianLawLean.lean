@@ -708,6 +708,7 @@ import AustrianLawLean.BgldStrG.Enteignung
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BglGVG.Genehmigung
+import AustrianLawLean.BglGVG.Verfahren
 import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.SteuerAllaussagen
@@ -752,6 +753,9 @@ import AustrianLawLean.BPGG.UebergangLaenderBPGG
 import AustrianLawLean.BPGG.UebergangNovellenBPGG
 import AustrianLawLean.BPraesWG.Briefwahl
 import AustrianLawLean.BPraesWG.Ergebnis
+import AustrianLawLean.BPraesWG.Stimmzettel
+import AustrianLawLean.BPraesWG.Verfahren
+import AustrianLawLean.BPraesWG.Wahlkarte
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.BRPG.AnerkennungAllaussagen
 import AustrianLawLean.BRPG.Pruefung
@@ -1650,6 +1654,7 @@ import AustrianLawLean.Fragen.Betriebsvereinbarung
 import AustrianLawLean.Fragen.Bienen
 import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
+import AustrianLawLean.Fragen.BPraesWahlTag
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
@@ -1758,6 +1763,7 @@ import AustrianLawLean.Fragen.Grundstuecksteilung
 import AustrianLawLean.Fragen.Grundverkehr
 import AustrianLawLean.Fragen.Grundverkehr4
 import AustrianLawLean.Fragen.GrundverkehrDrei
+import AustrianLawLean.Fragen.GrundverkehrVerfahren
 import AustrianLawLean.Fragen.Haftentschaedigung
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
@@ -1937,6 +1943,7 @@ import AustrianLawLean.Fragen.Rettungsdienst3
 import AustrianLawLean.Fragen.RueckforderungAllaussagen
 import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.Sammlungen
+import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schischulen
@@ -2383,6 +2390,7 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.DiagrammLinks
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.Grundlagen.Lebensalter
@@ -2745,6 +2753,7 @@ import AustrianLawLean.KGEG.Anspruch
 import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Genehmigung
+import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.KHVG.Laufzeit
 import AustrianLawLean.KHVG.LaufzeitAllaussagen
@@ -2851,6 +2860,7 @@ import AustrianLawLean.KtnPFG.Foerderung
 import AustrianLawLean.KtnProstG.Querschnitt
 import AustrianLawLean.KtnProstG.Verfahren
 import AustrianLawLean.KtnRDG.Rettungsdienst
+import AustrianLawLean.KtnSG.Pflichten
 import AustrianLawLean.KtnSG.Sammlung
 import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Arbeitskraft
@@ -3120,6 +3130,7 @@ import AustrianLawLean.NOeFwG.Dienstpflicht
 import AustrianLawLean.NOeGO.Gemeinderat
 import AustrianLawLean.NOeGO.Sitzung
 import AustrianLawLean.NoeGVG.Genehmigung
+import AustrianLawLean.NoeGVG.Verfahren
 import AustrianLawLean.NOeHHG.Fuehren
 import AustrianLawLean.NOeHHG.FuehrenAllaussagen
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
@@ -3176,6 +3187,7 @@ import AustrianLawLean.OoeFwG.Dienstpflicht
 import AustrianLawLean.OoeGO.Gemeinderat
 import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGVG.Genehmigung
+import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
@@ -3356,6 +3368,7 @@ import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.SbgPFG.Foerderung
+import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ansprueche
 import AustrianLawLean.SbgSHG.Ersatz
@@ -3619,6 +3632,7 @@ import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren
 import AustrianLawLean.StmkRDG.Rettungsdienst
+import AustrianLawLean.StmkSG.Pflichten
 import AustrianLawLean.StmkSG.Sammlung
 import AustrianLawLean.StmkStrG.Anrainer
 import AustrianLawLean.StmkStrG.Bauabstand
@@ -3934,6 +3948,7 @@ import AustrianLawLean.TirLTWO.Wahlrecht
 import AustrianLawLean.TirMSchG.Schulgeld
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
+import AustrianLawLean.TirSG.Pflichten
 import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Anrainer
 import AustrianLawLean.TirStrG.Bauabstand
@@ -4305,6 +4320,7 @@ import AustrianLawLean.VbgKBBG.Besuchspflicht
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.VbgPFG.Foerderung
+import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgStrG.Bauabstand
 import AustrianLawLean.VbgStrG.Enteignung
@@ -4612,6 +4628,7 @@ import AustrianLawLean.WrLBG.Urne
 import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren
+import AustrianLawLean.WrSG.Pflichten
 import AustrianLawLean.WrSG.Sammlung
 import AustrianLawLean.WrTanzG.Bewilligung
 import AustrianLawLean.WrTHG.Hundefuehrschein

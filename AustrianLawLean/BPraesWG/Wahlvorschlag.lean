@@ -125,7 +125,8 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche ‚Bundespräsidenten
   des 34. Tages, nicht die Ergänzung selbst.
 * Der Stellvertreter des zustellungsbevollmächtigten Vertreters (§ 8 Abs 2), die Wahlbehörden und Wahlkreise
   (§§ 2, 3), die Wahlwerbungskosten und Spenden (§ 24a), die Kosten der Wahl (§ 25).
-* Wahlausschreibung und Stichtag (§ 1), Wählerverzeichnis und Wahlkarten (§§ 5, 5a), die Reihenfolge auf
+* Wählerverzeichnis (§ 5; die Ausschreibung nach § 1 steht in `BPraesWG/Verfahren.lean`, die Wahlkarten nach
+  § 5a in `BPraesWG/Wahlkarte.lean`), die Reihenfolge auf
   dem Stimmzettel (§ 9 Abs 1), mehrere Wahlvorschläge für denselben Wahlwerber.
 * Die sinngemäße Anwendung des § 42 Abs 1 NRWO (§ 7 Abs 1 BPräsWG; `NOR40250836`: Verbesserung offensichtlicher
   Mängel über Verlangen, „wobei die Wiedervorlage des verbesserten Landeswahlvorschlages gleichfalls innerhalb

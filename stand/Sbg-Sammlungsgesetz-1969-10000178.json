@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/SbgSG/Pflichten.lean",
         "AustrianLawLean/SbgSG/Sammlung.lean"
       ]
     },
@@ -44,6 +45,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/SbgSG/Pflichten.lean",
         "AustrianLawLean/SbgSG/Sammlung.lean"
       ]
     },
@@ -72,6 +74,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/SbgSG/Pflichten.lean",
         "AustrianLawLean/SbgSG/Sammlung.lean"
       ]
     },
@@ -86,6 +89,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/SbgSG/Pflichten.lean",
         "AustrianLawLean/SbgSG/Sammlung.lean"
       ]
     },
@@ -114,6 +118,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/SbgSG/Pflichten.lean",
         "AustrianLawLean/SbgSG/Sammlung.lean"
       ]
     },
@@ -128,6 +133,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/SbgSG/Pflichten.lean",
         "AustrianLawLean/SbgSG/Sammlung.lean"
       ]
     },
@@ -143,6 +149,20 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB12002060",
+      "hash": "sha256:55a4cad87afcbccf8bf6ac82627d210d8641aa40666373a66dbf46c5d3f3105e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Pflichten.lean"
       ]
     }
   ]

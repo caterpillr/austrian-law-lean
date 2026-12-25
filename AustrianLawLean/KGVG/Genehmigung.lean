@@ -82,8 +82,8 @@ Parameter vom Typ `Wertung`, Voreinstellung `offen`. (4) Ist Abs 1 verneint (das
 * § 10 Abs 1 Satz 2 (Bergbau, Sand und Schotter), § 10 Abs 2 lit d bis j und l (Entfernung des Wohnsitzes,
   Großgrundbesitz, Flurbereinigung, Enklaven, Waldgrundstücke, Flächenwidmung, Vollerwerb mit Verkehrswert).
 * § 3 (land- und forstwirtschaftliche Grundstücke, Flächenwidmung und Dorfgebiet), § 4 (Wohnsitz), § 5 (Freizeitwohnsitz),
-  § 6 (Ausländer), § 7 Abs 2 und 3 (Nachweis, Staatsverträge), das Verfahren vor der Grundverkehrskommission, die Fristen
-  (§ 9) und die Rechtsmittel.
+  § 6 (Ausländer), § 7 Abs 2 und 3 (Nachweis, Staatsverträge), das Verfahren vor der Grundverkehrskommission und die
+  Rechtsmittel. Fristen (§ 9), Versteigerung und Strafen: siehe `KGVG.Verfahren`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

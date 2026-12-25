@@ -87,6 +87,9 @@ ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitie
 
 ## Nicht modelliert
 
+Ein Teil der folgenden Punkte (Ausnahmen im Einzelnen, Aufsicht, Strafen, Übergang) ist in `SbgSG.Pflichten` ergänzt; was dort
+fehlt, steht in dessen Kopf.
+
 * § 1 bei bewilligten Sammlungen: die Behörde hat ihn bei der Bewilligung geprüft; das Modell prüft ihn dort nicht noch einmal.
 * § 2 Abs 3 (Zeitungsaufrufe, Vereinsaufforderungen, Betriebsangehörige): in der Tatsache `oeffentlich` enthalten.
 * Aufruf im Internet mit Kontonummer: § 2 Abs 1 erfasst „jede mündliche oder schriftliche Aufforderung“ und nimmt Zeitungsaufrufe aus

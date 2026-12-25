@@ -44,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/VbgSG/Pflichten.lean",
         "AustrianLawLean/VbgSG/Sammlung.lean"
       ]
     },
@@ -72,6 +73,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/VbgSG/Pflichten.lean",
         "AustrianLawLean/VbgSG/Sammlung.lean"
       ]
     },
@@ -86,7 +88,36 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/VbgSG/Pflichten.lean",
         "AustrianLawLean/VbgSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Sammlungsgesetz",
+      "gesetzesnummer": "20000262",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40003571",
+      "hash": "sha256:30539ce8d92ae8856f4df3cb4c6ef49129af10e3660e141110ec7e06b5b367b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgSG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Sammlungsgesetz",
+      "gesetzesnummer": "20000262",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40003572",
+      "hash": "sha256:13543cd3da4b8e373640f7c8e16a8c34102839b18bb7051c6f3084a18ba1cc87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgSG/Pflichten.lean"
       ]
     }
   ]
