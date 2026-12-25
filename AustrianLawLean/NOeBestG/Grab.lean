@@ -43,7 +43,7 @@ nicht modelliert. § 30 gilt seit 1. Jänner 2015. § 44 Abs 2 führt die Rechte
 
 ## Rechnung (Lesarten)
 
-* „Mindestens sechs Monate vor dem Zeitablauf“: `BgldLBG.Grab.mindestensMonateVor`, mit offenem Bereich, wenn das
+* ‚Mindestens sechs Monate vor dem Zeitablauf‘: `BgldLBG.Grab.mindestensMonateVor`, mit offenem Bereich, wenn das
   zurückgerechnete Ende auf einen Werktag rücken könnte.
 * Zehn Jahre Mindestruhefrist: Die Frist endet mit dem Ablauf des Jahrestags der Beisetzung; die Friedhofsordnung kann sie
   verlängern (§ 24 Abs 3), nie verkürzen (`ruhejahre`).
