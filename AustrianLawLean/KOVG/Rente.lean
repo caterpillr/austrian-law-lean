@@ -23,6 +23,12 @@ Zitate:
   Schwerbeschädigten auf die Vollendung des 60., im Falle von weiblichen Schwerbeschädigten auf die Vollendung des 55.
   Lebensjahres folgt, um 16,93 € (Anm. 1) zu erhöhen.“
 
+## Geltungsbeginn
+
+§ 11 gilt in dieser Fassung seit 1. 1. 2008. Seit 1. 2. 2017 erfolgen keine Erhöhungen der Zulage zur Grundrente nach Abs 2
+und 3 mehr (§ 113j Abs 1 Z 4 KOVG). `erhoeht` und `erhoehungBeginn` beschreiben deshalb nur die Voraussetzungen des § 11
+Abs 2; ob die Erhöhung heute gebührt, sagt `Leistungsbetrag.erhoehtAbs2` in `KOVG/Leistungsbetrag.lean`.
+
 ## Rechtsprechung
 
 Zu den Hundertsätzen des § 11 Abs 1 gibt es in der Abfrage `KOVG §11` (VwGH, drei Treffer) keine Entscheidung; die
@@ -40,14 +46,13 @@ Einschätzung der Minderung, die § 11 voraussetzt, steht in `KOVG/Minderung.lea
 * **Grundrente ohne 15 vH (`grundrente_15_keine`):** Der Rohwert 15 vH ist nach § 9 Abs 1 die Stufe 20, aber für die
   Grundrente gilt die Mitumfassung nicht; deshalb gibt es für ihn keine Grundrente, auch wenn 25 vH die Stufe 30 ist und
   20 Prozent der Grundrente gibt.
-* **Erhöhung nach dem Geburtstag, erst im Folgemonat (`erhoehung_nach_monat`):** Die Erhöhung nach § 11 Abs 2 wirkt vom
+* **Erhöhung nach dem Geburtstag, erst im Folgemonat (`erhoehung_nach_monat`; nur § 11 Abs 2, ohne § 113j):** Die Erhöhung nach § 11 Abs 2 wirkt vom
   Ersten des Monats, der auf die Vollendung des 60. Lebensjahres (Männer) bzw. 55. (Frauen) folgt. Wer am 14. 12. 2026
   60 wird, bekommt sie erst ab 1. 1. 2027, nicht im Dezember 2026. Wer am 1. 12. 2026 60 wird, hat das Lebensjahr nach
   der Lesart in Annahme 3 schon am 30. 11. vollendet und bekommt die Erhöhung ab 1. 12. 2026 (`erhoehung_erster_des_monats`).
 
 **Annahmen:** (1) Die Grundrente ist der Betrag für erwerbsunfähige Schwerbeschädigte mal dem Hundertsatz; die Beträge
-sind nicht modelliert. (2) Zusatzrente (§ 12), Schwerstbeschädigtenzulage (§ 14 bis 17), Familienzulagen und die
-Abs 3 des § 11 (Erhöhung mit 65, 70, 75, 80 Jahren, die den Betrag aus Abs 2 ersetzt) sind nicht modelliert.
+sind nicht modelliert. (2) Die übrigen Leistungen und § 11 Abs 3 stehen in anderen Modulen.
 (3) Lesart: Das Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet (Konvention des Repositoriums,
 `Grundlagen/Lebensalter.lean`, VwGH 95/08/0240). Nur der Monat der Vollendung zählt; er ist der Monat des Geburtstags, außer
 bei einer Geburt am Ersten eines Monats, dann der Vormonat (`erhoehung_erster_des_monats`). Eine Sonderregel für den
@@ -56,8 +61,9 @@ bei einer Geburt am Ersten eines Monats, dann der Vormonat (`erhoehung_erster_de
 ## Nicht modelliert
 
 * Die Beträge in € (§ 11 Abs 1 Satz 1 und Abs 2, „Anm. 1“ mit den Betragsanpassungen nach BGBl. II).
-* Zusatzrente (§ 12), Schwerstbeschädigtenzulage, Pflegezulage, Diätverpflegung (§ 14), Familienzulagen (§§ 16, 17).
-* Erhöhung nach § 11 Abs 3 (Lebensjahre 65 bis 80), die den Betrag des Abs 2 ersetzt.
+* Zusatzrente, Zulagen und Familienzulagen: `KOVG/Zusatzrente.lean`, `KOVG/Pflegezulage.lean`,
+  `KOVG/Schwerstbeschaedigt.lean`.
+* Die Beträge der Erhöhung nach § 11 Abs 3; die Altersstufe steht in `KOVG/Leistungsbetrag.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -102,8 +108,9 @@ def erhoehungBeginn (geburt : Grundlagen.Datum) (maennlich : Bool) : Grundlagen.
   else if geburt.monat == 12 then ⟨geburt.jahr + jahre + 1, 1, 1⟩
   else ⟨geburt.jahr + jahre, geburt.monat + 1, 1⟩
 
-/-- § 11 Abs 2 KOVG: Die Erhöhung gilt am Stichtag `stichtag` für Schwerbeschädigte (§ 9 Abs 2, Parameter `schwer`, Tatsache),
-wenn dieser nicht vor ihrem Beginn liegt. -/
+/-- § 11 Abs 2 KOVG: Die Voraussetzungen der Erhöhung sind am Stichtag `stichtag` erfüllt: Schwerbeschädigte (§ 9 Abs 2,
+Parameter `schwer`, Tatsache) und `stichtag` nicht vor dem Beginn. **Ohne § 113j Abs 1 Z 4:** Ob die Erhöhung seit
+1. 2. 2017 noch gebührt, sagt `Leistungsbetrag.erhoehtAbs2`. -/
 def erhoeht (geburt stichtag : Grundlagen.Datum) (maennlich schwer : Bool) : Bool :=
   schwer && Grundlagen.Datum.le (erhoehungBeginn geburt maennlich) stichtag
 
