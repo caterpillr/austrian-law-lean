@@ -36,11 +36,11 @@ Abfrage am 25. Dezember 2026 nach Norm zu § 22 (Justiz, VwGH): kein Rechtssatz,
 ### Muss der Sonderbericht schriftlich sein?
 **Art:** Materialien
 
-**Wortlaut:** Nach § 22 Abs 3 Satz 4 GenG ist nur der Jahresbericht „schriftlich zu erstatten“.
+**Wortlaut:** Nach § 22 Abs 3 Satz 4 GenG ist nur der Jahresbericht „schriftlich zu erstatten“ (`NOR40275603`).
 
-**Materialien:** Die Erläuterungen sagen das auch vom Sonderbericht.
+**Materialien:** ErläutRV 467 BlgNR XXIII. GP, S. 40, zu § 22 GenG: Berichte im Quartal können mündlich sein, »während der Jahresbericht und der Sonderbericht schriftlich zu erstatten sind«. So stand es auch im Text der Regierungsvorlage, nicht aber im beschlossenen Gesetz.
 
-**Modell:** `schriftlich` antwortet beim Sonderbericht mit `offen`.
+**Modell:** `schriftlich` antwortet beim Sonderbericht mit `offen` (`geng_berichte`).
 
 ## Auslegung
 

@@ -11,7 +11,7 @@ Fassung: RIS, Genossenschaftsgesetz (Gesetzesnummer `10001680`), geltende Fassun
 * **Ordnungsstrafe:** bis zu 3 600 Euro, wenn eine Mitteilung oder ein Nachweis falsch war.
 * **Für Verstöße bis 31. März 2026** gilt noch der alte § 87: bis zu 3 500 Euro, auch gegen den Aufsichtsrat.
 
-Zum Vergleich mit früher dient § 87 (`NOR40014547`), in Geltung bis 31. März 2026.
+Zum Vergleich mit früher dienen § 87 (`NOR40014547`), in Geltung bis 31. März 2026, und § 22 (`NOR12039221`, `NOR40070230`), in Geltung bis Ende 2006 und bis September 2008.
 
 ## Rechtsprechung
 
@@ -22,12 +22,23 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 87 bis 89 (Justiz, VwGH, VfGH), g
 ## Befunde
 
 * **Den Aufsichtsrat trifft § 87 nicht mehr** (`geng_strafe_wer`): Das alte Recht nannte ihn, das neue nennt nur die gesetzlichen Vertreter.
-* **Den Jahresabschluss kann das Gericht erst seit April 2026 nach § 87 erzwingen** (`geng_strafe_wer`): Der alte Text verwies auf die falsche Stelle.
+* **Von 2007 bis März 2026 konnte das Gericht den Jahresabschluss nicht nach § 87 erzwingen** (`geng_strafe_alt`): Der alte Text verwies auf § 22 Abs 3, der den Abschluss in dieser Zeit nicht regelte. Für die Jahre davor ist es `offen`.
+
+## Spannungen
+
+### Der Verweis auf die Rechnungslegung vor 2007
+**Art:** Materialien
+
+**Wortlaut:** § 22 Abs 3 GenG sagte von 1998 bis 2006 für bestimmte Genossenschaften mit kaufmännischem Betrieb: Es „gelten die Vorschriften des Ersten Abschnitts des Dritten Buches des HGB“ (`NOR12039221`), also Regeln über den Jahresabschluss. Auf diesen Absatz verwies der alte § 87.
+
+**Materialien:** 300 BlgNR XXVIII. GP, zu § 87: Der Verweis »lief schon seit dem GenRevRÄG 1997 leer«.
+
+**Modell:** `strafbar` antwortet beim Jahresabschluss für Verstöße bis Ende 2006 mit `offen` (`geng_strafe_alt`).
 
 ## Auslegung
 
 * **§ 87 Abs 1 Satz 2:** Den höheren Rahmen gibt es erst, wenn auch eine weitere Strafe nicht geholfen hat, also ab der dritten. So rechnet auch `GmbHG.Schlussbestimmungen121`.
-* **§ 87 alt:** Der Verweis auf § 22 Abs 3 führt seit Oktober 2008 zu den Berichten an den Aufsichtsrat. Ob der alte § 87 sie erfasste, ist `offen`.
+* **§ 87 alt:** Der Verweis auf § 22 Abs 3 führt seit Oktober 2008 zu den Berichten an den Aufsichtsrat. Ob der alte § 87 sie erfasste, ist `offen`. Davor gab es diese Berichtspflicht nicht.
 * **Gesetzliche Vertreter** sind der Vorstand und in der Liquidation die Liquidatoren.
 
 ## Zeitlicher Bereich
@@ -43,7 +54,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 87 bis 89 (Justiz, VwGH, VfGH), g
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 87, 94g, 94j und 94o GenG (Pflichten, die das Firmenbuchgericht seit April 2026 mit Zwangsstrafen erzwingt; Höhe der ersten und weiteren Strafen nach Größe; Ordnungsstrafe für falsche Mitteilungen; altes Recht für Verstöße bis 31. März 2026) | `geng_strafe_wer`, `geng_strafe_hoehe`, `geng_strafe_wiederholt`, `geng_ordnungsstrafe`
+-- Modultabelle: §§ 87, 94g, 94j und 94o GenG (Pflichten, die das Firmenbuchgericht seit April 2026 mit Zwangsstrafen erzwingt; Höhe der ersten und weiteren Strafen nach Größe; Ordnungsstrafe für falsche Mitteilungen; altes Recht für Verstöße bis 31. März 2026) | `geng_strafe_wer`, `geng_strafe_alt`, `geng_strafe_hoehe`, `geng_strafe_wiederholt`, `geng_ordnungsstrafe`
 
 namespace AustrianLawLean.GenG.Strafen
 
@@ -87,14 +98,15 @@ inductive Person where
   deriving DecidableEq, Repr
 
 /-- **§ 87 Abs 1 Satz 1 mit § 94o Abs 2:** Kann das Firmenbuchgericht diese Person bestrafen, weil diese Pflicht am Tag `verstoss` verletzt wurde? Vor 2002 kein Ergebnis.
+    Der alte § 87 verwies auf § 22 Abs 3. Dort standen bis 2006 Regeln über den Abschluss, dann nichts und ab Oktober 2008 die Berichte an den Aufsichtsrat.
     * @key p87/abs1/satz1
     * @key p94o/abs2 -/
 def strafbar (verstoss : KalenderTag) (p : Pflicht) (wer : Person) : Option Ausgang :=
   seit ⟨2002, 1, 1⟩ verstoss (
     if Datum.le neuAb verstoss.1 then (if wer = .aufsichtsratsmitglied ∨ p = .berichtAnAufsichtsrat then .nichtGeregelt else .besteht)
     else match p with
-      | .jahresabschluss => .nichtGeregelt
-      | .berichtAnAufsichtsrat => .offen
+      | .jahresabschluss => if Datum.lt verstoss.1 ⟨2007, 1, 1⟩ then .offen else .nichtGeregelt
+      | .berichtAnAufsichtsrat => if Datum.lt verstoss.1 ⟨2008, 10, 1⟩ then .nichtGeregelt else .offen
       | _ => .besteht)
 
 /-- **§ 87 Abs 1:** Wie hoch kann die `nr`-te Strafe höchstens sein (Cent)? Bis März 2026 3 500 Euro. Seither 3 600 Euro, ab der dritten Strafe 20 000 Euro bei einer mittelgroßen und 50 000 Euro bei einer großen Genossenschaft.
@@ -124,7 +136,7 @@ def weitereStrafe (verstoss rechtskraft tag : KalenderTag) (erfuellt : Option Ka
 def veroeffentlicht (verstoss : KalenderTag) (nr : Nat) : Option Ausgang :=
   if Datum.lt verstoss.1 neuAb then none else GmbHG.Schlussbestimmungen121.veroeffentlichung125 nr
 
-/-- **§ 87 Abs 1 Satz 2 (Verweis auf § 24 Abs 3 und 4 des Firmenbuchgesetzes):** Darf das Gericht die erste Strafe verhängen, ohne sie vorher anzudrohen? Nur mit einer Zwangsstrafverfügung und nur, wenn der Verstoß naheliegt.
+/-- **§ 87 Abs 1 Satz 2 (Verweis auf § 24 Abs 3 und 4 des Firmenbuchgesetzes):** Darf das Gericht die erste Strafe verhängen, ohne sie vorher anzudrohen? Mit einer Zwangsstrafverfügung, wenn der Verstoß naheliegt.
     * @key p87/abs1/satz2 -/
 def ohneAndrohung (verstoss : KalenderTag) (zwangsstrafverfuegung : Bool) (naheliegend : Wertung) : Option Ausgang :=
   if Datum.lt verstoss.1 neuAb then none else some (GmbHG.Schlussbestimmungen121.ersteZwangsstrafe125 false zwangsstrafverfuegung naheliegend)
@@ -139,7 +151,7 @@ def ordnungsstrafeErlaubt (verstoss : KalenderTag) (wer : Person) (unrichtig : B
 
 /-! ## Beispiele -/
 
-/-- **§ 87 Abs 1 mit § 94o Abs 2:** Wer das Register der Mitglieder nicht führt, konnte schon bisher bestraft werden. Beim Jahresabschluss geht das erst bei Verstößen ab 1. April 2026. Den Aufsichtsrat trifft es seither nicht mehr. -/
+/-- **§ 87 Abs 1 mit § 94o Abs 2:** Wer das Register der Mitglieder nicht führt, konnte schon bisher bestraft werden. Beim Jahresabschluss ging es zuletzt nicht, erst wieder bei Verstößen ab 1. April 2026. Den Aufsichtsrat trifft es seither nicht mehr. -/
 theorem geng_strafe_wer :
     (∀ p : Pflicht, p ≠ .berichtAnAufsichtsrat → strafbar (kt 2026 4 1) p .gesetzlicherVertreter = some .besteht) ∧ (∀ p : Pflicht, strafbar (kt 2026 4 1) p .aufsichtsratsmitglied = some .nichtGeregelt) ∧
     (∀ w : Person, strafbar (kt 2026 3 31) .jahresabschluss w = some .nichtGeregelt ∧ strafbar (kt 2026 3 31) .berichtAnAufsichtsrat w = some .offen ∧ strafbar (kt 2026 3 31) .mitgliederregister w = some .besteht) ∧
@@ -149,6 +161,12 @@ theorem geng_strafe_wer :
   · intro p; cases p <;> rfl
   · intro w; cases w <;> decide
   all_goals decide
+
+/-- **§ 87 alt, § 22 Abs 3 in den früheren Fassungen:** Ob das Gericht wegen des Jahresabschlusses strafen konnte, ist bis Ende 2006 `offen`; danach konnte es das bis März 2026 nicht. Berichte an den Aufsichtsrat gibt es dort erst seit Oktober 2008. -/
+theorem geng_strafe_alt :
+    strafbar (kt 2002 1 1) .jahresabschluss .gesetzlicherVertreter = some .offen ∧ strafbar (kt 2006 12 31) .jahresabschluss .gesetzlicherVertreter = some .offen ∧ strafbar (kt 2007 1 1) .jahresabschluss .gesetzlicherVertreter = some .nichtGeregelt ∧
+    strafbar (kt 2002 1 1) .berichtAnAufsichtsrat .gesetzlicherVertreter = some .nichtGeregelt ∧ strafbar (kt 2008 9 30) .berichtAnAufsichtsrat .gesetzlicherVertreter = some .nichtGeregelt ∧ strafbar (kt 2008 10 1) .berichtAnAufsichtsrat .gesetzlicherVertreter = some .offen := by
+  decide
 
 /-- **§ 87 Abs 1:** Die ersten zwei Strafen betragen höchstens 3 600 Euro. Die dritte kann bei einer mittelgroßen Genossenschaft 20 000 und bei einer großen 50 000 Euro erreichen. Für Verstöße bis März 2026 sind es immer höchstens 3 500 Euro. -/
 theorem geng_strafe_hoehe :

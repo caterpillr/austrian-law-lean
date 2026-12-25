@@ -50,20 +50,20 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15 bis 23 (Justiz, VwGH). 5 Ob 49
 ### Beschränkung der Vertretung gegenüber Dritten
 **Art:** Einschränkung
 
-**Wortlaut:** Nach § 19 Satz 2 GenG hat eine Beschränkung gegen Dritte „keine rechtliche Wirkung“, ohne Ausnahme.
+**Wortlaut:** Nach § 19 Satz 2 GenG hat eine Beschränkung gegen Dritte „keine rechtliche Wirkung“, ohne Ausnahme (`NOR12019879`).
 
-**Rechtsprechung:** Sie wirkt, wenn der andere davon wusste oder es sich aufdrängen musste (OGH 6 Ob 107/25s).
+**Rechtsprechung:** OGH 6 Ob 107/25s, 12. August 2026, Rn 59: Die Genossenschaft kann Dritten, »die wissen, dass das Handeln ihres Vertreters nicht vom Willen der juristischen Person gedeckt ist, deren mangelnde Schutzwürdigkeit entgegen halten«. Das gilt auch, wenn sich die Überschreitung aufdrängen musste. Der OGH sagt es dort nur nebenbei.
 
-**Modell:** `internGrenzeWirkt` folgt der Rechtsprechung.
+**Modell:** `internGrenzeWirkt` folgt der Rechtsprechung. Den Unterschied zeigt `geng_interne_grenze`.
 
 ### Alleinvertretung durch Ermächtigung
 **Art:** Höchstgericht
 
-**Wortlaut:** Nach § 17 Abs 2 GenG kann der Vorstand ein Mitglied nur zu „bestimmter Geschäfte oder bestimmter Arten von Geschäften“ ermächtigen.
+**Wortlaut:** Nach § 17 Abs 2 GenG kann der Vorstand ein Mitglied nur zu „bestimmter Geschäfte oder bestimmter Arten von Geschäften“ ermächtigen (`NOR12019877`).
 
-**Rechtsprechung:** OGH RS0019398 geht weiter und lässt eine Vollmacht zur Alleinvertretung zu. Für die Prokura verneint der OGH das.
+**Rechtsprechung:** OGH RS0019398 (6 Ob 517/84), 8. März 1984: Können sie gemeinsam einen Dritten zur Einzelvertretung bevollmächtigen, »müssen sie erst recht einen aus ihrer Mitte durch Ergänzung seiner Vertretungsmacht zur Alleinvertretung befähigen können«. Für die Prokura verneint der OGH das (6 Ob 43/09f, 16. April 2009).
 
-**Modell:** Bei einer allgemeinen Vollmacht ist das Ergebnis `offen`.
+**Modell:** Bei einer allgemeinen Vollmacht ist das Ergebnis `offen` (`geng_ermaechtigung`).
 
 ## Auslegung
 

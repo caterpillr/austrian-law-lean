@@ -99,6 +99,7 @@ inductive Inhalt where
   deriving DecidableEq, Repr
 
 /-- **§ 91a Abs 2 Satz 3:** Was fehlt im Beschluss noch?
+    Nach dem Ausschussbericht gehört auch die Höhe neuer Einmalzahlungen hinein. Im Gesetz steht das nicht, deshalb fehlt es in dieser Liste.
     * @key p91a/abs2/satz3 -/
 def fehltImBeschluss (vorhanden : List Inhalt) : List Inhalt := [Inhalt.firma, .statutenaenderungen].filter fun i => !vorhanden.contains i
 

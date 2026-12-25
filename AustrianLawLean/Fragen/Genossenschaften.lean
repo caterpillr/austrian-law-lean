@@ -190,36 +190,41 @@ open GenG.Nachschuss ZPO.UebergangRegel in
 /-- **Frage:** Ihre Genossenschaft ist in Konkurs. Sie haben drei voll eingezahlte Anteile zu 100 Euro. Müssen Sie noch etwas zahlen?
     **Antwort:** Ja, wenn das Geld für die Gläubiger nicht reicht: bis zu 300 Euro, so viel wie Ihre Anteile. Der Vertrag kann mehr vorsehen, seit 2025 auch weniger oder gar nichts. Die Gläubiger selbst können von Ihnen nichts verlangen. (§§ 2, 76 GenG) -/
 theorem frage_genossenschaft_konkurs_nachschuss :
-    zahlung (kt 2026 3 2) true 100000 0 3 10000 .standard = some ⟨0, 30000⟩ ∧ zahlung (kt 2026 3 2) true 100000 0 3 10000 .ausgeschlossen = some ⟨0, 0⟩ ∧ glaeubigerGegenMitglied (kt 2026 3 2) = some .ausgeschlossen := by
+    zahlung (kt 2026 3 2) true 100000 0 3 10000 .standard = some ⟨0, 30000⟩ ∧ zahlung (kt 2026 3 2) true 100000 0 3 10000 .ausgeschlossen = some ⟨0, 0⟩ ∧
+    zahlung (kt 2026 3 2) true 100000 0 3 10000 (.betragJeAnteil 25000) = some ⟨0, 75000⟩ ∧ zahlung (kt 2026 3 2) true 100000 0 3 10000 (.betragJeAnteil 5000) = some ⟨0, 15000⟩ ∧
+    regelZulaessig (kt 2024 12 31) .nein 10000 (.betragJeAnteil 5000) = some .ausgeschlossen ∧ regelZulaessig (kt 2025 1 1) .nein 10000 (.betragJeAnteil 5000) = some .besteht ∧ glaeubigerGegenMitglied (kt 2026 3 2) = some .ausgeschlossen := by
   decide
 
 open GenG.Nachschuss ZPO.UebergangRegel in
 /-- **Frage:** Sie kündigen Ihre Mitgliedschaft am 10. Dezember 2026. Das Geschäftsjahr ist das Kalenderjahr. Wann sind Sie draußen?
-    **Antwort:** Erst am 31. Dezember 2027. Die Kündigung muss mindestens vier Wochen vor dem Ende des Geschäftsjahrs da sein, für 2026 also am 3. Dezember. Der Vertrag kann eine längere Frist verlangen. (§ 77 GenG) -/
+    **Antwort:** In der Regel erst am 31. Dezember 2027. Die Kündigung muss mindestens vier Wochen vor dem Ende des Geschäftsjahrs da sein, für 2026 also spätestens am 3. Dezember. Der Vertrag kann eine längere Frist verlangen. (§ 77 GenG) -/
 theorem frage_genossenschaft_zu_spaet_gekuendigt :
-    austrittZum (kt 2026 12 31) (kt 2026 12 10) 0 = some ⟨2027, 12, 31⟩ ∧ austrittZum (kt 2026 12 31) (kt 2026 12 3) 0 = some ⟨2026, 12, 31⟩ := by
+    austrittZum (kt 2026 12 31) (kt 2026 12 10) 0 = some ⟨2027, 12, 31⟩ ∧ austrittZum (kt 2026 12 31) (kt 2026 12 3) 0 = some ⟨2026, 12, 31⟩ ∧ austrittZum (kt 2026 12 31) (kt 2026 12 3) 8 = some ⟨2027, 12, 31⟩ := by
   decide +kernel
 
 open GenG.Nachschuss ZPO.UebergangRegel in
 /-- **Frage:** Sie sind aus der Genossenschaft ausgetreten. Kann sie von Ihnen noch einen Nachschuss verlangen?
-    **Antwort:** Ja, noch drei Jahre lang, wenn sie in Konkurs geht oder abgewickelt wird. Die Frist beginnt erst, wenn Ihr Ausscheiden im Register der Mitglieder steht. Bei einem Eintrag am 4. Jänner 2027 endet sie am 4. Jänner 2030. Fragen Sie daher nach, ob Sie ausgetragen sind. (§ 78 GenG) -/
+    **Antwort:** Ja, wenn der Vertrag den Nachschuss nicht ausschließt: noch drei Jahre lang, wenn sie in Konkurs geht oder abgewickelt wird. Sie zahlen höchstens so viel, wie die Genossenschaft laut Bilanz des Jahres, in dem Sie ausgeschieden sind, insgesamt an Schulden hatte. Die drei Jahre beginnen erst, wenn Ihr Ausscheiden im Register der Mitglieder steht. Bei einem Eintrag am 4. Jänner 2027 enden sie am 4. Jänner 2030. Fragen Sie daher nach, ob Sie ausgetragen sind. (§ 78 GenG) -/
 theorem frage_genossenschaft_nachhaftung :
-    verjaehrt (some (kt 2027 1 4)) none (kt 2030 1 4) false = some .nein ∧ verjaehrt (some (kt 2027 1 4)) none (kt 2030 1 5) false = some .ja ∧ verjaehrt none none (kt 2030 1 5) false = some .nein := by
+    verjaehrt true (some (kt 2027 1 4)) none (kt 2030 1 4) false = some .nein ∧ verjaehrt true (some (kt 2027 1 4)) none (kt 2030 1 5) false = some .ja ∧ verjaehrt true none none (kt 2030 1 5) false = some .nein ∧
+    nachschussNachAusscheiden (kt 2026 12 31) 10 10000 40000 .ausgeschlossen = some 0 ∧ nachschussNachAusscheiden (kt 2026 12 31) 10 10000 40000 .standard = some 40000 := by
   decide +kernel
 
 open GenG.Nachschuss in
 /-- **Frage:** Können Sie Ihren Anteil an der Genossenschaft Ihrer Schwester übertragen?
-    **Antwort:** Ja, wenn der Vorstand zustimmt. Der Vertrag kann es leichter machen oder ganz ausschließen. Zahlt Ihre Schwester später einen Nachschuss nicht, müssen Sie noch einspringen, solange er nicht verjährt ist. (§ 83 GenG) -/
+    **Antwort:** Ja, wenn der Vorstand zustimmt. Der Vertrag kann es leichter machen oder ganz ausschließen. Zahlt Ihre Schwester später in einem Konkurs oder bei einer Abwicklung den Nachschuss nicht, müssen Sie noch einspringen, solange er nicht verjährt ist. (§ 83 GenG) -/
 theorem frage_genossenschaft_anteil_uebertragen :
-    uebertragbar .nichts true = .besteht ∧ uebertragbar .nichts false = .ausgeschlossen ∧ uebertragbar .ausgeschlossen true = .ausgeschlossen ∧ uebertraegerZahlt .nein .nein = .besteht := by
+    uebertragbar .nichts true = .besteht ∧ uebertragbar .nichts false = .ausgeschlossen ∧ uebertragbar .ausgeschlossen true = .ausgeschlossen ∧ uebertragbar .ohneBewilligung false = .besteht ∧
+    uebertraegerZahlt true 30000 .nein .nein = .besteht ∧ uebertraegerZahlt true 30000 .nein .ja = .nichtGeregelt := by
   decide
 
 open GenG.Strafen ZPO.UebergangRegel in
 /-- **Frage:** Der Vorstand lässt Sie das Mitgliederregister nicht ansehen. Kann ihn jemand dazu zwingen?
-    **Antwort:** Ja, das Firmenbuchgericht, mit einer Strafe bis zu 3.600 Euro. Hilft das nicht, kann es weitere verhängen. (§ 14 Abs 2, § 87 Abs 1 GenG) -/
+    **Antwort:** Ja, das Firmenbuchgericht, mit einer Strafe bis zu 3.600 Euro. Hilft das nicht, muss es nach zwei Monaten eine weitere verhängen. (§ 14 Abs 2, § 87 Abs 1 GenG, § 24 Abs 2 FBG) -/
 theorem frage_genossenschaft_register_verweigert :
-    strafbar (kt 2026 9 1) .einsichtInsRegister .gesetzlicherVertreter = some .besteht ∧ zwangsstrafeErlaubt (kt 2026 9 1) .klein 1 360000 = some .besteht ∧ zwangsstrafeErlaubt (kt 2026 9 1) .klein 1 360001 = some .ausgeschlossen := by
-  decide
+    strafbar (kt 2026 9 1) .einsichtInsRegister .gesetzlicherVertreter = some .besteht ∧ zwangsstrafeErlaubt (kt 2026 9 1) .klein 1 360000 = some .besteht ∧ zwangsstrafeErlaubt (kt 2026 9 1) .klein 1 360001 = some .ausgeschlossen ∧
+    weitereStrafe (kt 2026 9 1) (kt 2026 10 5) (kt 2026 12 10) none = some .besteht ∧ weitereStrafe (kt 2026 9 1) (kt 2026 10 5) (kt 2026 12 4) none = some .nichtGeregelt := by
+  decide +kernel
 
 /-! ## Vom Verein zur Genossenschaft -/
 

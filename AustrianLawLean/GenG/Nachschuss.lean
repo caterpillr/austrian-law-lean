@@ -9,7 +9,7 @@ Fassung: RIS, Genossenschaftsgesetz (Gesetzesnummer `10001680`), geltende Fassun
 
 * **Den Gläubigern** der Genossenschaft haften die Mitglieder nicht. Nur im Konkurs oder in der Liquidation müssen sie der Genossenschaft Geld geben: zuerst die Einlage, die sie noch schulden, dann einen Nachschuss.
 * **Der Nachschuss** ist höchstens so hoch wie die Geschäftsanteile, wenn der Vertrag nichts anderes sagt. Seit 2025 kann der Vertrag ihn auch senken oder ganz ausschließen.
-* **Wer austritt,** haftet noch drei Jahre, höchstens für die Schulden in der Bilanz des Jahres, in dem er ausgeschieden ist.
+* **Wer austritt,** haftet noch drei Jahre ab der Eintragung im Register der Mitglieder, höchstens für die Schulden in der Bilanz des Jahres, in dem er ausgeschieden ist.
 * **Kündigen** kann man zum Ende des Geschäftsjahrs, mindestens vier Wochen vorher.
 * **Übertragen** kann man den Anteil, wenn der Vorstand zustimmt.
 * **Ist die Hälfte der Einzahlungen verloren,** muss der Vorstand sofort eine Generalversammlung einberufen.
@@ -22,15 +22,17 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 2 und 53 bis 84 (Justiz, VwGH, Vf
 
 * **OGH RS0134481** (6 Ob 246/22b): Bis 2024 konnte der Vertrag die Haftung nicht unter das Maß des § 76 senken, auch nicht für bloß investierende Mitglieder (`regelZulaessig`). Seit 2025 steht im Gesetz das Gegenteil.
 * **OGH RS0121867** (8 Ob 8/07w): Fällt ein Mitglied aus, zahlen die anderen im Konkurs mehr, aber nie über ihren Höchstbetrag (`geng_nachschuss_hoechstens`). Ergangen zur Genossenschaftskonkursverordnung.
-* **OGH RS0059911** (1 Ob 270/67): Der Vertrag kann ausschließen, dass Erben den Anteil übertragen (`Vertragsregel.ausgeschlossen`).
-* **OGH RS0059301** (7 Ob 105/75): Eine Kündigung durch die Genossenschaft sieht das Gesetz nicht vor. Sie kann ein Mitglied nur nach dem Vertrag ausschließen (`GenG.Errichtung.Klausel`).
+* **OGH RS0059911** (1 Ob 270/67): »Im Statut kann die Übertragung des Geschäftsguthabens durch die Erben des Genossenschafters ausgeschlossen werden.« Für die Übertragung unter Lebenden folgt dasselbe aus § 83 Abs 1 (`Vertragsregel.ausgeschlossen`).
+* **OGH RS0059301** (7 Ob 105/75): »Eine Kündigung der Mitgliedschaft durch die Genossenschaft ist im GenG nicht vorgesehen.« Daraus folgern wir, dass sie ein Mitglied nur nach den Regeln des Vertrags ausschließen kann (`GenG.Errichtung.Klausel`).
 
 **Materialien** (2622 BlgNR XXVII. GP, Ausschussbericht zu BGBl. I Nr. 133/2024): Forderungen der Gläubiger »können nicht direkt gegen die Mitglieder geltend gemacht werden«. Auch bestehende Genossenschaften können die Haftung senken; »dabei wird § 33a GenG zu beachten sein«. Der neue Ausdruck Nachschusspflicht in § 78 ändert inhaltlich nichts.
 
+**Materialien** (1421 BlgNR XXII. GP, Regierungsvorlage zu BGBl. I Nr. 104/2006, Allgemeiner Teil): Die Novelle greift die Kritik »an der Undurchführbarkeit des § 78 GenG« auf, der bis dahin auf einzelne Forderungen der Gläubiger abstellte. Wie die Grenze des Abs 2 bei mehreren Ausgeschiedenen wirkt, sagen sie nicht.
+
 ## Befunde
 
-* **Vergisst die Genossenschaft den Eintrag, verjährt nichts** (`geng_nachhaftung_eintrag`): Die drei Jahre beginnen nicht mit dem Austritt, sondern mit seiner Eintragung in das Register der Mitglieder.
-* **Wer zu spät kündigt, bleibt ein ganzes Jahr länger dabei** (`geng_austritt`): Bei einem Geschäftsjahr bis 31. Dezember ist der 3. Dezember der letzte Tag.
+* **Vergisst die Genossenschaft den Eintrag, verjährt nichts** (`geng_nachhaftung_eintrag`): Die drei Jahre beginnen nicht mit dem Austritt, sondern mit seiner Eintragung in das Register der Mitglieder. Auch die Löschung der Genossenschaft ersetzt den Eintrag nach dem Wortlaut nicht.
+* **Wer zu spät kündigt, bleibt in der Regel ein ganzes Jahr länger dabei** (`geng_austritt`): Bei einem Geschäftsjahr bis 31. Dezember ist der 3. Dezember der letzte Tag.
 
 ## Spannungen
 
@@ -39,21 +41,23 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 2 und 53 bis 84 (Justiz, VwGH, Vf
 
 **Wortlaut:** § 76 GenG seit 2025: „Im Genossenschaftsvertrag kann ein höherer Haftungsbetrag festgesetzt oder die Nachschusspflicht eingeschränkt oder ausgeschlossen werden.“ (`NOR40263651`)
 
-**Rechtsprechung:** OGH RS0134481: »Eine Reduktion der Haftung unter die Grenzen des § 76 GenG durch die Satzung kommt auch für (bloß) investierende Mitglieder iSd § 5a Abs 2 Z 1 GenG nicht in Betracht«.
+**Rechtsprechung:** OGH RS0134481 (6 Ob 246/22b), 30. August 2023: »Eine Reduktion der Haftung unter die Grenzen des § 76 GenG durch die Satzung kommt auch für (bloß) investierende Mitglieder iSd § 5a Abs 2 Z 1 GenG nicht in Betracht«.
 
-**Modell:** Der Rechtssatz betrifft den alten Text. `regelZulaessig` folgt ihm bis 31. Dezember 2024 und danach dem neuen Wortlaut.
+**Modell:** Der Rechtssatz betrifft den alten Text. `regelZulaessig` folgt ihm bis 31. Dezember 2024 und danach dem neuen Wortlaut. Den Unterschied zeigt `geng_nachschuss_regeln`.
 
 ## Auslegung
 
 * **§ 76 Satz 1 und 2:** ‚Darüber hinaus‘ heißt: zuerst die offene Einlage, dann der Nachschuss.
 * **§ 77:** Es zählt der Tag, an dem die Kündigung bei der Genossenschaft ankommt. Der Vertrag kann eine längere, aber keine kürzere Frist vorsehen. Das nächste Geschäftsjahr dauert zwölf Monate.
+* **§ 77, verspätete Kündigung:** Hier wirkt sie zum Ende des nächsten Geschäftsjahrs. Ausdrücklich sagt das Gesetz das nicht. Man könnte auch verlangen, dass das Mitglied neu kündigt. Rechtsprechung dazu haben wir nicht gefunden.
 * **§ 78 Abs 1:** Die Verjährung richtet sich nach dem Tag der Klage. Freie Tage und die 40 Tage im Frühjahr 2020 rechnet `ABGB.VerjaehrungKlage`.
-* **§ 78 Abs 2:** Die Grenze gilt hier für das einzelne Mitglied. Ob sie auch für alle Ausgeschiedenen zusammen gilt, sagt der Text nicht.
+* **§ 78 Abs 1 Satz 2:** Wer vor der Auflösung ausgeschieden ist, für den zählt nur der Eintrag im Register, nicht die spätere Löschung der Genossenschaft.
+* **§ 78 Abs 2:** Die Grenze gilt hier für jedes ausgeschiedene Mitglied für sich. Man könnte sie auch als Grenze für alle Ausgeschiedenen zusammen lesen; der Text und die Materialien sagen dazu nichts. Den Unterschied zeigt `geng_nachhaftung_je_mitglied`.
 * **§ 84 Abs 1:** Verloren ist, was vom Vermögen nach Abzug der Schulden auf die Einzahlungen fehlt. Reserven fangen Verluste also zuerst auf.
 
 ## Zeitlicher Bereich
 
-`errichtbar` und `regelZulaessig` rechnen ab 1. August 1989, `glaeubigerGegenMitglied` und `zahlung` ab 1. Jänner 2025, `verjaehrt` für Eintragungen seit 18. August 2006; davor kein Ergebnis. Die übrigen Funktionen haben kein Datum und geben den heutigen Text wieder, der in diesen Teilen seit 1989 gilt; die Grenze nach der Bilanz (`nachschussNachAusscheiden`) gilt erst seit 18. August 2006.
+`errichtbar` und `regelZulaessig` rechnen ab 1. August 1989, `glaeubigerGegenMitglied` und `zahlung` ab 1. Jänner 2025, `verjaehrt` für Eintragungen und Löschungen und `nachschussNachAusscheiden` für ein Ausscheiden seit 18. August 2006, `einzelnerAnteilAuszahlbar` ab 1. August 1989; davor kein Ergebnis. Die übrigen Funktionen haben kein Datum und geben den heutigen Text wieder, der in diesen Teilen seit 1989 gilt.
 
 ## Nicht modelliert
 
@@ -69,7 +73,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 2 und 53 bis 84 (Justiz, VwGH, Vf
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 76 bis 80, 83, 84 und 94n GenG, OGH RS0134481, RS0121867, RS0059911, RS0059301 (keine Haftung gegenüber Gläubigern, offene Einlage und Nachschuss in Konkurs und Liquidation, Ausschluss der Nachschusspflicht seit 2025, Kündigung zum Ende des Geschäftsjahrs, drei Jahre Nachhaftung, Ersatz verfrühter Auszahlungen, Übertragung des Anteils, Verlust der halben Einzahlungen) | `geng_haftungsarten`, `geng_nachschuss_regeln`, `geng_nachschuss_zahlung`, `geng_nachschuss_wie_bisher`, `geng_nachschuss_hoechstens`, `geng_austritt`, `geng_nachhaftung`, `geng_nachhaftung_eintrag`, `geng_verfruehte_zahlung`, `geng_uebertragung`, `geng_halber_verlust`
+-- Modultabelle: §§ 2, 76 bis 80, 83, 84 und 94n GenG, OGH RS0134481, RS0121867, RS0059911, RS0059301 (keine Haftung gegenüber Gläubigern, offene Einlage und Nachschuss in Konkurs und Liquidation, Ausschluss der Nachschusspflicht seit 2025, Kündigung zum Ende des Geschäftsjahrs, drei Jahre Nachhaftung, Ersatz verfrühter Auszahlungen, Übertragung des Anteils, Verlust der halben Einzahlungen) | `geng_haftungsarten`, `geng_nachschuss_regeln`, `geng_nachschuss_zahlung`, `geng_nachschuss_wie_bisher`, `geng_nachschuss_hoechstens`, `geng_austritt`, `geng_nachhaftung`, `geng_nachhaftung_eintrag`, `geng_nachhaftung_grenze`, `geng_nachhaftung_je_mitglied`, `geng_verfruehte_zahlung`, `geng_uebertragung`, `geng_halber_verlust`
 
 namespace AustrianLawLean.GenG.Nachschuss
 
@@ -137,15 +141,15 @@ structure Zahlung where
   nachschuss : Nat
   deriving DecidableEq, Repr
 
-/-- **§ 2 Satz 3 und § 76 Satz 1 bis 3:** Was muss das Mitglied zahlen (Cent), wenn auf es der Fehlbetrag `bedarf` entfällt? Zuerst die offene Einlage, dann den Nachschuss bis zum Höchstbetrag. Vor 2025 kein Ergebnis.
+/-- **§ 2 Satz 3 und § 76 Satz 1 bis 3:** Was muss das Mitglied zahlen (Cent), wenn auf es der Fehlbetrag `bedarf` entfällt? Zuerst die offene Einlage, dann den Nachschuss bis zum Höchstbetrag.
+    Das regelt nur den Konkurs und die Liquidation. Sonst kann die Genossenschaft offene Einlagen nach dem Vertrag verlangen; dazu und für die Zeit vor 2025 gibt es hier kein Ergebnis.
     * @key p2/t1/satz3
     * @key p76/t1/satz1
     * @key p76/t1/satz2
     * @key p76/t1/satz3 -/
 def zahlung (tag : KalenderTag) (konkursOderLiquidation : Bool) (bedarf offeneEinlage anteile anteilsbetrag : Nat) (r : Regel) : Option Zahlung :=
-  seit reformAb tag (
-    if konkursOderLiquidation then ⟨min bedarf offeneEinlage, min (bedarf - offeneEinlage) (nachschussHoechstbetrag anteile anteilsbetrag r)⟩
-    else ⟨0, 0⟩)
+  if konkursOderLiquidation then seit reformAb tag ⟨min bedarf offeneEinlage, min (bedarf - offeneEinlage) (nachschussHoechstbetrag anteile anteilsbetrag r)⟩
+  else none
 
 /-! ## Austritt (§ 77) -/
 
@@ -153,6 +157,7 @@ def zahlung (tag : KalenderTag) (konkursOderLiquidation : Bool) (bedarf offeneEi
 def naechstesEnde (ende : KalenderTag) : Datum := (ende.1.folgetag.plusJahre 1).vortag
 
 /-- **§ 77 Abs 1 und 2:** Mit welchem Tag wirkt eine Kündigung, die am Tag `kuendigung` ankommt? `ende` ist der letzte Tag des laufenden Geschäftsjahrs, `vertragWochen` eine längere Frist im Vertrag (sonst 0).
+    Lesart: Eine verspätete Kündigung wirkt ohne Weiteres zum Ende des nächsten Geschäftsjahrs. Ausdrücklich steht das nicht im Gesetz.
     Liegt die Kündigung nicht in diesem Geschäftsjahr oder reicht auch das nächste nicht: kein Ergebnis.
     * @key p77/abs1
     * @key p77/abs2 -/
@@ -169,22 +174,24 @@ def eintragungNoetig (gekuendigt : Bool) : Ausgang := folgeWenn (ofBool gekuendi
 
 /-! ## Nachhaftung (§§ 78, 80) -/
 
-/-- **§ 78 Abs 1 Satz 2:** Wann beginnt die Verjährung? Beim ausgeschiedenen Mitglied mit der Eintragung im Register der Mitglieder, sonst mit der Löschung der Genossenschaft im Firmenbuch. `none`: noch gar nicht.
+/-- **§ 78 Abs 1 Satz 2:** Wann beginnt die Verjährung? `vorherAusgeschieden`: Das Mitglied ist vor der Auflösung ausgeschieden. Dann zählt nur die Eintragung im Register der Mitglieder, sonst nur die Löschung der Genossenschaft im Firmenbuch. `none`: noch gar nicht.
     * @key p78/abs1/satz2 -/
-def verjaehrungsbeginn (ausscheidenEingetragen loeschung : Option KalenderTag) : Option KalenderTag := ausscheidenEingetragen <|> loeschung
+def verjaehrungsbeginn (vorherAusgeschieden : Bool) (ausscheidenEingetragen loeschung : Option KalenderTag) : Option KalenderTag := if vorherAusgeschieden then ausscheidenEingetragen else loeschung
 
 /-- **§ 78 Abs 1, § 80:** Ist die Forderung auf den Nachschuss verjährt, wenn am Tag `klage` geklagt wird? Drei Jahre. Das gilt auch für einzelne gekündigte Anteile.
     `hemmungBehauptet`: Es gab etwas, das die Frist anhält oder neu beginnen lässt. Beginn vor dem 18. August 2006: kein Ergebnis.
     * @key p78/abs1/satz1
     * @key p80/t1 -/
-def verjaehrt (ausscheidenEingetragen loeschung : Option KalenderTag) (klage : KalenderTag) (hemmungBehauptet : Bool) : Option Wertung :=
-  match verjaehrungsbeginn ausscheidenEingetragen loeschung with
+def verjaehrt (vorherAusgeschieden : Bool) (ausscheidenEingetragen loeschung : Option KalenderTag) (klage : KalenderTag) (hemmungBehauptet : Bool) : Option Wertung :=
+  match verjaehrungsbeginn vorherAusgeschieden ausscheidenEingetragen loeschung with
   | none => some .nein
   | some b => seit ⟨2006, 8, 18⟩ b (ABGB.VerjaehrungKlage.verjaehrtBeiKlage (argKalender .offen) b.1 (b.1.plusJahre 3) klage.1 hemmungBehauptet)
 
 /-- **§ 78 Abs 2:** Wie viel Nachschuss kann ein Mitglied, das vor der Auflösung ausgeschieden ist, höchstens schulden (Cent)? Nie mehr als alle Schulden in der Bilanz des Jahres, in dem es ausgeschieden ist.
+    Lesart: Die Grenze gilt für jedes ausgeschiedene Mitglied für sich, nicht für alle zusammen. Ausgeschieden vor dem 18. August 2006: kein Ergebnis.
     * @key p78/abs2 -/
-def nachschussNachAusscheiden (anteile anteilsbetrag schuldenLautBilanz : Nat) (r : Regel) : Nat := min (nachschussHoechstbetrag anteile anteilsbetrag r) schuldenLautBilanz
+def nachschussNachAusscheiden (ausgeschieden : KalenderTag) (anteile anteilsbetrag schuldenLautBilanz : Nat) (r : Regel) : Option Nat :=
+  seit ⟨2006, 8, 18⟩ ausgeschieden (min (nachschussHoechstbetrag anteile anteilsbetrag r) schuldenLautBilanz)
 
 /-- **§ 80 mit § 79 Abs 1:** Darf am Tag `tag` ein einzelner Anteil ausgezahlt werden, der zum Tag `ende` gekündigt ist, soweit es auf die Wartezeit ankommt? Wie beim Austritt.
     * @key p80/t1 -/
@@ -208,9 +215,11 @@ def uebertragbar (v : Vertragsregel) (vorstandBewilligt : Bool) : Ausgang :=
   | .ohneBewilligung => .besteht
   | .ausgeschlossen => .ausgeschlossen
 
-/-- **§ 83 Abs 2:** Muss das Mitglied, das übertragen hat, den Nachschuss noch leisten? Nur, wenn der Erwerber nicht zahlt und die Forderung nicht verjährt ist.
+/-- **§ 83 Abs 2:** Muss das Mitglied, das übertragen hat, den Nachschuss noch leisten? Nur in Konkurs oder Liquidation, wenn der Erwerber nicht zahlt und die Forderung nicht verjährt ist (`verjaehrt`).
+    `hoechstens`: der Höchstbetrag in Cent nach `nachschussNachAusscheiden`; er ist 0, wenn der Vertrag den Nachschuss ausschließt.
     * @key p83/abs2 -/
-def uebertraegerZahlt (erwerberZahlt verjaehrung : Wertung) : Ausgang := folgeWenn (und (nicht erwerberZahlt) (nicht verjaehrung))
+def uebertraegerZahlt (konkursOderLiquidation : Bool) (hoechstens : Nat) (erwerberZahlt verjaehrung : Wertung) : Ausgang :=
+  if konkursOderLiquidation && decide (0 < hoechstens) then folgeWenn (und (nicht erwerberZahlt) (nicht verjaehrung)) else .nichtGeregelt
 
 /-! ## Verlust der halben Einzahlungen (§ 84) -/
 
@@ -242,14 +251,14 @@ theorem geng_nachschuss_regeln :
 /-- **§§ 2 und 76:** Drei Anteile zu 100 Euro, 50 Euro davon noch offen. Entfallen im Konkurs 200 Euro auf das Mitglied, zahlt es 50 Euro Einlage und 150 Euro Nachschuss. Bei 1.000 Euro sind es 50 und 300 Euro. Ist der Nachschuss ausgeschlossen, bleibt es bei 50 Euro. -/
 theorem geng_nachschuss_zahlung :
     zahlung (kt 2026 3 2) true 20000 5000 3 10000 .standard = some ⟨5000, 15000⟩ ∧ zahlung (kt 2026 3 2) true 100000 5000 3 10000 .standard = some ⟨5000, 30000⟩ ∧ zahlung (kt 2026 3 2) true 100000 5000 3 10000 .ausgeschlossen = some ⟨5000, 0⟩ ∧
-    zahlung (kt 2026 3 2) true 4000 5000 3 10000 .standard = some ⟨4000, 0⟩ ∧ zahlung (kt 2026 3 2) false 100000 5000 3 10000 .standard = some ⟨0, 0⟩ ∧
+    zahlung (kt 2026 3 2) true 4000 5000 3 10000 .standard = some ⟨4000, 0⟩ ∧ zahlung (kt 2026 3 2) false 100000 5000 3 10000 .standard = none ∧
     zahlung (kt 2025 1 1) true 100000 5000 3 10000 (.betragJeAnteil 25000) = some ⟨5000, 75000⟩ ∧ zahlung (kt 2024 12 31) true 100000 5000 3 10000 .standard = none := by
   decide
 
-/-- Einlage und Nachschuss zusammen sind für alle Beträge genau die Zahlungspflicht aus `GenG.Genossenschaft`. -/
-theorem geng_nachschuss_wie_bisher (tag : KalenderTag) (h : Datum.lt tag.1 reformAb = false) (v : Bool) (bedarf offen anteile betrag : Nat) (r : Regel) :
-    (zahlung tag v bedarf offen anteile betrag r).map (fun z => z.einlage + z.nachschuss) = some (zahlungspflicht v bedarf offen anteile betrag r) := by
-  cases v <;> simp [zahlung, seit, h, zahlungspflicht, hoechstbetrag]
+/-- In Konkurs und Liquidation sind Einlage und Nachschuss zusammen für alle Beträge genau die Zahlungspflicht aus `GenG.Genossenschaft`. -/
+theorem geng_nachschuss_wie_bisher (tag : KalenderTag) (h : Datum.lt tag.1 reformAb = false) (bedarf offen anteile betrag : Nat) (r : Regel) :
+    (zahlung tag true bedarf offen anteile betrag r).map (fun z => z.einlage + z.nachschuss) = some (zahlungspflicht true bedarf offen anteile betrag r) := by
+  simp [zahlung, seit, h, zahlungspflicht, hoechstbetrag]
   omega
 
 /-- **OGH RS0121867:** Auch wenn andere Mitglieder ausfallen und auf dieses Mitglied mehr entfällt, zahlt es nie mehr Nachschuss als seinen Höchstbetrag. -/
@@ -257,11 +266,12 @@ theorem geng_nachschuss_hoechstens (tag : KalenderTag) (v : Bool) (bedarf offen 
     z.nachschuss ≤ nachschussHoechstbetrag anteile betrag r := by
   unfold zahlung seit at h
   split at h
+  · split at h
+    · cases h
+    · cases h; simp; omega
   · cases h
-  · cases h
-    cases v <;> simp <;> omega
 
-/-- **§ 77:** Das Geschäftsjahr endet am 31. Dezember. Kommt die Kündigung am 3. Dezember an, endet die Mitgliedschaft mit dem Jahr, am 4. Dezember erst ein Jahr später. Verlangt der Vertrag 13 Wochen, ist der 1. Oktober der letzte Tag. -/
+/-- **§ 77:** Das Geschäftsjahr endet am 31. Dezember. Kommt die Kündigung am 3. Dezember an, endet die Mitgliedschaft mit dem Jahr, am 4. Dezember nach unserer Lesart ein Jahr später. Verlangt der Vertrag 13 Wochen, ist der 1. Oktober der letzte Tag. -/
 theorem geng_austritt :
     austrittZum (kt 2026 12 31) (kt 2026 12 3) 0 = some ⟨2026, 12, 31⟩ ∧ austrittZum (kt 2026 12 31) (kt 2026 12 4) 0 = some ⟨2027, 12, 31⟩ ∧ austrittZum (kt 2026 12 31) (kt 2026 12 31) 0 = some ⟨2027, 12, 31⟩ ∧
     austrittZum (kt 2026 12 31) (kt 2026 10 1) 13 = some ⟨2026, 12, 31⟩ ∧ austrittZum (kt 2026 12 31) (kt 2026 10 2) 13 = some ⟨2027, 12, 31⟩ ∧ austrittZum (kt 2026 12 31) (kt 2026 12 4) 2 = some ⟨2027, 12, 31⟩ ∧
@@ -270,17 +280,28 @@ theorem geng_austritt :
     naechstesEnde (kt 2027 2 28) = ⟨2028, 2, 29⟩ ∧ eintragungNoetig true = .besteht ∧ eintragungNoetig false = .nichtGeregelt := by
   decide +kernel
 
-/-- **§ 78 Abs 1:** Ist der Austritt am 4. Jänner 2027 (Montag) eingetragen, kann bis Freitag, 4. Jänner 2030 geklagt werden. Wer 1 000 Euro Nachschuss schuldet, zahlt nur 400 Euro, wenn die Genossenschaft im Jahr seines Ausscheidens insgesamt nur so viel Schulden hatte (Abs 2). Endet die Frist an einem Karfreitag wie am 19. April 2030, ist das Ergebnis bis zum Dienstag nach Ostern `offen`. -/
+/-- **§ 78 Abs 1:** Ist der Austritt am 4. Jänner 2027 (Montag) eingetragen, kann bis Freitag, 4. Jänner 2030 geklagt werden. Bleibt jemand bis zur Auflösung Mitglied, zählt stattdessen die Löschung der Genossenschaft. Endet die Frist an einem Karfreitag wie am 19. April 2030, ist das Ergebnis bis zum Dienstag nach Ostern `offen`. -/
 theorem geng_nachhaftung :
-    verjaehrt (some (kt 2027 1 4)) none (kt 2030 1 4) false = some .nein ∧ verjaehrt (some (kt 2027 1 4)) none (kt 2030 1 5) false = some .ja ∧ verjaehrt (some (kt 2027 1 4)) none (kt 2030 1 5) true = some .offen ∧
-    verjaehrt none (some (kt 2027 1 4)) (kt 2030 1 5) false = some .ja ∧ verjaehrt (some (kt 2027 1 4)) (some (kt 2029 1 4)) (kt 2030 1 5) false = some .ja ∧
-    verjaehrt (some (kt 2006 8 18)) none (kt 2026 1 5) false = some .ja ∧ verjaehrt (some (kt 2006 8 17)) none (kt 2026 1 5) false = none ∧
-    verjaehrt (some (kt 2027 4 19)) none (kt 2030 4 19) false = some .nein ∧ verjaehrt (some (kt 2027 4 19)) none (kt 2030 4 23) false = some .offen ∧ verjaehrt (some (kt 2027 4 19)) none (kt 2030 4 24) false = some .ja ∧
-    nachschussNachAusscheiden 10 10000 40000 .standard = 40000 ∧ nachschussNachAusscheiden 10 10000 400000 .standard = 100000 ∧ nachschussNachAusscheiden 10 10000 40000 .ausgeschlossen = 0 := by
+    verjaehrt true (some (kt 2027 1 4)) none (kt 2030 1 4) false = some .nein ∧ verjaehrt true (some (kt 2027 1 4)) none (kt 2030 1 5) false = some .ja ∧ verjaehrt true (some (kt 2027 1 4)) none (kt 2030 1 5) true = some .offen ∧
+    verjaehrt false none (some (kt 2027 1 4)) (kt 2030 1 5) false = some .ja ∧ verjaehrt false none none (kt 2030 1 5) false = some .nein ∧
+    verjaehrt true (some (kt 2027 1 4)) (some (kt 2029 1 4)) (kt 2030 1 5) false = some .ja ∧ verjaehrt false (some (kt 2027 1 4)) (some (kt 2029 1 4)) (kt 2030 1 5) false = some .nein ∧
+    verjaehrt true (some (kt 2006 8 18)) none (kt 2026 1 5) false = some .ja ∧ verjaehrt true (some (kt 2006 8 17)) none (kt 2026 1 5) false = none ∧
+    verjaehrt true (some (kt 2027 4 19)) none (kt 2030 4 19) false = some .nein ∧ verjaehrt true (some (kt 2027 4 19)) none (kt 2030 4 23) false = some .offen ∧ verjaehrt true (some (kt 2027 4 19)) none (kt 2030 4 24) false = some .ja := by
   decide +kernel
 
-/-- **§ 78 Abs 1 Satz 2:** Solange das Ausscheiden nicht im Register steht und die Genossenschaft nicht gelöscht ist, verjährt an keinem Tag etwas. -/
-theorem geng_nachhaftung_eintrag (klage : KalenderTag) (h : Bool) : verjaehrt none none klage h = some .nein := rfl
+/-- **§ 78 Abs 1 Satz 2:** Ist jemand vor der Auflösung ausgeschieden und steht das nicht im Register, verjährt an keinem Tag etwas, auch wenn die Genossenschaft längst gelöscht ist. -/
+theorem geng_nachhaftung_eintrag (loeschung : Option KalenderTag) (klage : KalenderTag) (h : Bool) : verjaehrt true none loeschung klage h = some .nein := rfl
+
+/-- **§ 78 Abs 2:** Wer 1.000 Euro Nachschuss schuldet, zahlt nur 400 Euro, wenn die Genossenschaft im Jahr seines Ausscheidens insgesamt nur so viel Schulden hatte. -/
+theorem geng_nachhaftung_grenze :
+    nachschussNachAusscheiden (kt 2026 12 31) 10 10000 40000 .standard = some 40000 ∧ nachschussNachAusscheiden (kt 2026 12 31) 10 10000 400000 .standard = some 100000 ∧ nachschussNachAusscheiden (kt 2026 12 31) 10 10000 40000 .ausgeschlossen = some 0 ∧
+    nachschussNachAusscheiden (kt 2006 8 18) 10 10000 40000 .standard = some 40000 ∧ nachschussNachAusscheiden (kt 2006 8 17) 10 10000 40000 .standard = none := by
+  decide
+
+/-- **§ 78 Abs 2, Lesart:** Zwei Mitglieder mit je 1.000 Euro Höchstbetrag scheiden im selben Jahr aus, die Schulden betragen 400 Euro. Gilt die Grenze für jedes Mitglied für sich, haften beide zusammen mit bis zu 800 Euro. Gälte sie für alle zusammen, wären es nur 400 Euro. -/
+theorem geng_nachhaftung_je_mitglied :
+    [10, 10].map (fun n => nachschussNachAusscheiden (kt 2026 12 31) n 10000 40000 .standard) = [some 40000, some 40000] ∧ 40000 < 40000 + 40000 := by
+  decide
 
 /-- **§§ 80 und 82:** Ein Anteil ist zum 31. Dezember 2026 gekündigt. Zahlt ein Vorstandsmitglied ihn 2027 schuldhaft aus, muss es das Geld ersetzen. Ab 1. Jänner 2028 gilt das nicht mehr. -/
 theorem geng_verfruehte_zahlung :
@@ -288,10 +309,11 @@ theorem geng_verfruehte_zahlung :
     ersetzt .vorstandsmitglied (einzelnerAnteilAuszahlbar (kt 2026 12 31) (kt 2027 12 31)) .ja = some .besteht ∧ ersetzt .vorstandsmitglied (einzelnerAnteilAuszahlbar (kt 2026 12 31) (kt 2028 1 1)) .ja = some .nichtGeregelt := by
   decide +kernel
 
-/-- **§ 83:** Ohne Zustimmung des Vorstands geht es nur, wenn der Vertrag es erlaubt. Zahlt der Erwerber den Nachschuss nicht, muss das frühere Mitglied einspringen. -/
+/-- **§ 83:** Ohne Zustimmung des Vorstands geht es nur, wenn der Vertrag es erlaubt. Zahlt der Erwerber in Konkurs oder Liquidation den Nachschuss nicht, muss das frühere Mitglied einspringen, außer der Vertrag schließt den Nachschuss aus. -/
 theorem geng_uebertragung :
     uebertragbar .nichts true = .besteht ∧ uebertragbar .nichts false = .ausgeschlossen ∧ uebertragbar .ohneBewilligung false = .besteht ∧ uebertragbar .ausgeschlossen true = .ausgeschlossen ∧
-    uebertraegerZahlt .nein .nein = .besteht ∧ uebertraegerZahlt .ja .nein = .nichtGeregelt ∧ uebertraegerZahlt .nein .ja = .nichtGeregelt ∧ uebertraegerZahlt .offen .nein = .offen ∧ uebertraegerZahlt .nein .offen = .offen := by
+    uebertraegerZahlt true 1 .nein .nein = .besteht ∧ uebertraegerZahlt true 30000 .ja .nein = .nichtGeregelt ∧ uebertraegerZahlt true 30000 .nein .ja = .nichtGeregelt ∧ uebertraegerZahlt true 30000 .offen .nein = .offen ∧ uebertraegerZahlt true 30000 .nein .offen = .offen ∧
+    uebertraegerZahlt false 30000 .nein .nein = .nichtGeregelt ∧ uebertraegerZahlt true 0 .nein .nein = .nichtGeregelt := by
   decide
 
 /-- **§ 84 Abs 1:** 100.000 Euro sind eingezahlt. Bleiben nach den Schulden nur 50.000 Euro, muss der Vorstand sofort einberufen, bei einem Cent mehr noch nicht. -/
