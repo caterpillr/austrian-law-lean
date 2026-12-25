@@ -1880,6 +1880,8 @@ FRAGEN_GRUPPE = {
     "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrVerfahren": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean
+    "BestattungGrabStmkKtn": 1,  # AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean
+    "StudentenheimEntgelt": 3,  # AustrianLawLean/Fragen/StudentenheimEntgelt.lean
     "LandesParteienfoerderungAusbau": 7,  # AustrianLawLean/Fragen/LandesParteienfoerderungAusbau.lean
     "WildschadenWest": 4,  # AustrianLawLean/Fragen/WildschadenWest.lean
     "BausparkassenAufsicht": 4,  # AustrianLawLean/Fragen/BausparkassenAufsicht.lean

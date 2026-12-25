@@ -1699,6 +1699,7 @@ import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.Bestattung
+import AustrianLawLean.Fragen.BestattungGrabStmkKtn
 import AustrianLawLean.Fragen.BestattungGrabStrafen
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
@@ -2073,6 +2074,7 @@ import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Fragen.StreitbeilegungFristen
 import AustrianLawLean.Fragen.Strom
 import AustrianLawLean.Fragen.Studentenheim
+import AustrianLawLean.Fragen.StudentenheimEntgelt
 import AustrianLawLean.Fragen.Studium
 import AustrianLawLean.Fragen.Stufenbau
 import AustrianLawLean.Fragen.Suchtmittel
@@ -2994,6 +2996,9 @@ import AustrianLawLean.KtnBSFG.Befugnis
 import AustrianLawLean.KtnBSFG.Bergfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
+import AustrianLawLean.KtnBStG.Grab
+import AustrianLawLean.KtnBStG.Strafen
+import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnBuG.Betrieb
 import AustrianLawLean.KtnCPG.Betrieb
@@ -3907,6 +3912,9 @@ import AustrianLawLean.StmkJagdG.Pacht
 import AustrianLawLean.StmkJagdG.Wildschaden
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
+import AustrianLawLean.StmkLBG.Grab
+import AustrianLawLean.StmkLBG.Strafen
+import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkOBG.Bewilligung
 import AustrianLawLean.StmkOBG.Strafen
 import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
@@ -4111,7 +4119,10 @@ import AustrianLawLean.StRegG.Mitteilungen
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.StudHG.Ausnahmen
+import AustrianLawLean.StudHG.Entgelt
 import AustrianLawLean.StudHG.Heimbetrieb
+import AustrianLawLean.StudHG.Schlichtung
+import AustrianLawLean.StudHG.Statut
 import AustrianLawLean.StudHG.Verlaengerung
 import AustrianLawLean.StudHG.Vertrag
 import AustrianLawLean.StVfG.Errichtung
