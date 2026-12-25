@@ -162,9 +162,350 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BBG/Behindertenpass.lean"
+        "AustrianLawLean/BBG/Behindertenanwalt.lean",
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Beirat.lean"
       ],
       "notiz": "nur Abs 5 Satz 2 zitiert (Nicht modelliert)"
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12104684",
+      "hash": "sha256:2bbe6a665bd05104ca3f65966e0e765a897b1a1d482f4e03df1171d5e3c7699b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Rehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12104686",
+      "hash": "sha256:1070dbc1e3589ae02f13a6774a6e383817eac98f155ab0dfa7de8697f47c11db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Rehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40035664",
+      "hash": "sha256:e3f25c94d8add0beb2fe614d7009f5988f22bff98ac4cdf80e7a36a7d0dc0dc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Rehabilitation.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40271108",
+      "hash": "sha256:0c795ab80f9b44bdfc40b401941aff34686342dcebff39b7322dfa889a5131a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Beirat.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40263886",
+      "hash": "sha256:b3bfe33871cfc1b15d1c290d989b809fab3f4e67d4ec4d5234f168c05b4c3bcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Beirat.lean"
+      ],
+      "historisch": [
+        "NOR40215256"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40271109",
+      "hash": "sha256:0d32f00fdbf1a108a16a9ef355d2ecd061ea39abfe6c472905770564e3898de9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Beirat.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40100641",
+      "hash": "sha256:7e421a1486213fd6caf642ac0b0488eadaa78c8a2b0cad08080634b4d2e592cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Beirat.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40263888",
+      "hash": "sha256:9b2f3c8e228da64253147bb603ac4aef01ec5426bab5b7bb971ad0dddc789d3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Beirat.lean"
+      ],
+      "historisch": [
+        "NOR40100642"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "13c",
+      "dokumentnummer": "NOR40263939",
+      "hash": "sha256:fa5f8bb0320118197d24573093eb966f7ab65d2c02da7c5948de20901d310aa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "13d",
+      "dokumentnummer": "NOR40263940",
+      "hash": "sha256:2643a7c71bc3c1920a34eb098bd3ef385568668925f2372e9f1c26e8098451ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenanwalt.lean"
+      ],
+      "historisch": [
+        "NOR40205183"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "13e",
+      "dokumentnummer": "NOR40263943",
+      "hash": "sha256:f7a5873a97bde6c07e3feba13763f7cc4a99ef8398fc0896776bca215b81c83b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "13g",
+      "dokumentnummer": "NOR40271111",
+      "hash": "sha256:0b95aefa3690e3ed437f184d236d85f699d7a4a6a117c7980eda9fd80a063fbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Monitoring.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "13j",
+      "dokumentnummer": "NOR40263941",
+      "hash": "sha256:c33061571bd8ec21063044efd87225351e319cb0d35b393805581d3720b7ba2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Monitoring.lean"
+      ],
+      "historisch": [
+        "NOR40198317"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "13k",
+      "dokumentnummer": "NOR40198318",
+      "hash": "sha256:b33ca3c2f36c7a98638ba14ee809bedbc43ea31e20133c03c75301d6adda0b50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Monitoring.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "13l",
+      "dokumentnummer": "NOR40263942",
+      "hash": "sha256:a30322ccee47965fa2041239db7d60efd21dc8bbfdcfe6125a7bbebe8349e7c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Monitoring.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40263944",
+      "hash": "sha256:5c08aa0f10780c80364de68b816186486a5f8f2c3ab8cccddeec5e7691e4753f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Unterstuetzungsfonds.lean"
+      ],
+      "historisch": [
+        "NOR40248418"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12104710",
+      "hash": "sha256:8ca473d7f63dbcc34287a547f6f496ca840b07d46200ff3d78b37a75708ce41b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Unterstuetzungsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12104711",
+      "hash": "sha256:601cc809607d3cbf4364032967448c17fe1bfb0ec80b5de124dd9c4edf2ef47d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Unterstuetzungsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40190449",
+      "hash": "sha256:3f57e4a01be15acd9f30e0faf0e496fbda93bdcfb44972a3732036449555baf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Unterstuetzungsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40263945",
+      "hash": "sha256:2ce13bed11bfa4c0a4597687541f8fbeaeb276ac59ad35dd58ff7fac7bd966b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Unterstuetzungsfonds.lean"
+      ],
+      "historisch": [
+        "NOR40248419"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40018837",
+      "hash": "sha256:6536d91c043301560ec62fd5e61d087a69b1e952d6bf9b660b121b136127a206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Unterstuetzungsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40263946",
+      "historisch": [
+        "NOR40248422"
+      ],
+      "hash": "sha256:bbf6f6b6354c2aac877f110a50ad2fd0dccd091e077f100cb10b8aa294ff70d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Unterstuetzungsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "39a",
+      "dokumentnummer": "NOR40263947",
+      "hash": "sha256:90cd4e5e4e9c07ecac6423293dbd62a1ad554ca4bbeacee462d2e4bf3d645625",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Assistenzhunde.lean"
+      ],
+      "historisch": [
+        "NOR40198310"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40263952",
+      "historisch": [
+        "NOR40263951"
+      ],
+      "hash": "sha256:0d47abe2f1198c13a53cf6f81815da5b87adf40d8fb866086bb85dbc473c564e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenrat.lean"
+      ]
     }
   ],
   "judikatur": [

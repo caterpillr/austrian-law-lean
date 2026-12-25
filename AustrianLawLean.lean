@@ -663,8 +663,15 @@ import AustrianLawLean.BauRG.Regime
 import AustrianLawLean.BauRG.Uebergang1990
 import AustrianLawLean.BauRG.Verfahren
 import AustrianLawLean.BauRG.Wert
+import AustrianLawLean.BBG.Assistenzhunde
+import AustrianLawLean.BBG.Behindertenanwalt
 import AustrianLawLean.BBG.Behindertenpass
+import AustrianLawLean.BBG.Behindertenrat
+import AustrianLawLean.BBG.Beirat
 import AustrianLawLean.BBG.Einschaetzung
+import AustrianLawLean.BBG.Monitoring
+import AustrianLawLean.BBG.Rehabilitation
+import AustrianLawLean.BBG.Unterstuetzungsfonds
 import AustrianLawLean.BBG.Verfahren
 import AustrianLawLean.BBG.Zusatzeintragungen
 import AustrianLawLean.BDG.Aufloesung
@@ -1661,6 +1668,7 @@ import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Fragen.Beglaubigung
+import AustrianLawLean.Fragen.Behindertengremien
 import AustrianLawLean.Fragen.Behindertenpass
 import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
