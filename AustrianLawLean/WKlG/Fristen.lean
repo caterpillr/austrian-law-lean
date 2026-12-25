@@ -56,7 +56,7 @@ Treffer, „§7“ 7 Treffer, keiner zur Dauer oder zum Widerruf.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 7 Abs 3, 8 Abs 7 und 8 Wiener Kleingartengesetz 1996 | `unzustellbar_rechtzeitig`, `widerruf_noetig`, `nachtraeglich_grenzen`
+-- Modultabelle: §§ 4, 7 Abs 3, 8 Abs 7 und 8 Wiener Kleingartengesetz 1996 | `unzustellbar_rechtzeitig`, `widerruf_noetig`, `nachbareinwendung_grenzen`
 
 namespace AustrianLawLean.WKlG.Fristen
 
@@ -76,7 +76,7 @@ def einwendungNachtraeglich (einreichung kenntnis einwendung : Datum) : Option W
 
 /-- Grenzen: Kenntnis am 10. 3. 2027, Einwendung bis 10. 6. 2027 (Donnerstag) rechtzeitig, am 11. 6. nicht mehr; eine
     Kenntnis vor der Einreichung ist nicht modelliert. -/
-theorem nachtraeglich_grenzen :
+theorem nachbareinwendung_grenzen :
     einwendungNachtraeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 6, 10⟩ = some .ja ∧
     einwendungNachtraeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 6, 11⟩ = some .nein ∧
     einwendungNachtraeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = some .ja ∧
@@ -116,7 +116,7 @@ theorem unzustellbar_rechtzeitig (vorlage versuch : Datum)
 
 /-- Grenzen: Vorlage 15. 3. 2027, Frist bis 15. 6. 2027: Versuch an diesem Tag zurückgestellt `ja`, am 16. 6. `offen`
     (zugestellt am 16. 6. dagegen `nein`). -/
-theorem bescheid_grenzen :
+theorem untersagungsbescheid_grenzen :
     bescheidRechtzeitig ⟨2027, 3, 15⟩ (.unzustellbar ⟨2027, 6, 15⟩) = some .ja ∧
     bescheidRechtzeitig ⟨2027, 3, 15⟩ (.unzustellbar ⟨2027, 6, 16⟩) = some .offen ∧
     bescheidRechtzeitig ⟨2027, 3, 15⟩ (.zugestellt ⟨2027, 6, 16⟩) = some .nein ∧
@@ -177,7 +177,7 @@ def beschlussMoeglich (stichtag : Datum) (a : Nutzungsantrag) : Option Wertung :
     some ((Wertung.ofBool (a.baulandOderVerkehrsband && a.antragDesMagistrats)).und a.ruecksichtenStehenNichtEntgegen)
   else none
 
-theorem beschluss_beispiele :
+theorem nutzungsbeschluss_beispiele :
     beschlussMoeglich ⟨2027, 3, 1⟩ ⟨true, true, .ja⟩ = some .ja ∧
     beschlussMoeglich ⟨2027, 3, 1⟩ ⟨true, true, .offen⟩ = some .offen ∧
     beschlussMoeglich ⟨2027, 3, 1⟩ ⟨false, true, .ja⟩ = some .nein ∧

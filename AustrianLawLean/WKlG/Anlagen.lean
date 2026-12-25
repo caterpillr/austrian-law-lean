@@ -64,6 +64,11 @@ abgerufen und zu den Absätzen 2 und 6 bis 9 durchsucht), 25. 12. 2026). Überno
 * **VwGH 4. 3. 2008, 2005/05/0316** (`ECLI:AT:VWGH:2008:2005050316.X02`): Die erlaubte Erstreckung unter die Terrasse
   betrifft »selbstverständlich nur genehmigte Terrassen«. Eingabe `terrasseGenehmigt`.
 
+Beim LVwG („KlGG Wr 1996 §12“, „§15“, 25. 12. 2026, Texte abgerufen) zu § 14 nicht abgefragt. **LVwG Wien 17. 6. 2022,
+VGW-112/093/13283/2021** (`ECLI:AT:LVWGWI:2022:VGW.112.093.13283.2021`): Ragt die Terrasse beim Anschluss an das Haus um
+mehr als 10 cm aus dem Gelände, sind Fläche und Kubatur des Kellerzubaus dem Haus zuzurechnen. `kellerOhneAnrechnung` gibt
+dort `offen` und ist insoweit zurückhaltender als diese Entscheidung.
+
 ## Befunde
 
 * **Die Breite der Wege entscheidet, was gilt (`wegabstand_breit_lesarten`):** Bei einem Aufschließungsweg über 3 m Breite
@@ -153,10 +158,10 @@ structure Dach where
 
 /-- § 12 Abs 5 Satz 1 zweiter Halbsatz: zulässig bis 1,20 m Ausladung und 7 m² Fläche; nicht zugerechnet, wenn höchstens die
     Hälfte des Umfangs von Wänden umschlossen ist. Mehr als die Hälfte: keine Regel zum Maß (`ungeregelt`). Über 1,20 m oder
-    7 m²: `offen`, denn „sind bis zu … zulässig“ spricht für die Unzulässigkeit, Satz 2 („im Ausmaß der Überschreitung …
+    7 m²: `offen`. Mehr umschlossen als umfangen (`wand` über `umfang`) gibt es nicht: `none`. Über den Maßen `offen`, denn „sind bis zu … zulässig“ spricht für die Unzulässigkeit, Satz 2 („im Ausmaß der Überschreitung …
     zuzurechnen“) für die bloße Zurechnung (`dachNachSatz2`, `dach_ueber_maß_lesarten`). -/
 def dach (stichtag : Datum) (d : Dach) : Option Zurechnung :=
-  if le abPar12 stichtag then
+  if le abPar12 stichtag && d.wand ≤ d.umfang then
     some (if 120 < d.ausladung || quadratmeter 7 < d.flaeche then .offen
           else if 2 * d.wand ≤ d.umfang then .nichts else .ungeregelt)
   else none
@@ -164,7 +169,7 @@ def dach (stichtag : Datum) (d : Dach) : Option Zurechnung :=
 /-- Die Gegenlesart zu `dach`: Auch beim Dach wird nach Satz 2 die Überschreitung zugerechnet; gerechnet wird nur die über
     7 m². Lädt das Dach weiter als 1,20 m aus, fehlen die Maße für den Überschuss (`nichtBerechnet`). -/
 def dachNachSatz2 (stichtag : Datum) (d : Dach) : Option Zurechnung :=
-  if le abPar12 stichtag then
+  if le abPar12 stichtag && d.wand ≤ d.umfang then
     some (if 2 * d.wand ≤ d.umfang then
             (if 120 < d.ausladung then .nichtBerechnet
              else if d.flaeche ≤ quadratmeter 7 then .nichts else .flaeche (d.flaeche - quadratmeter 7))
@@ -200,7 +205,19 @@ theorem dach_waende_grenzen :
     dach ⟨2027, 3, 1⟩ ⟨121, quadratmeter 7, 1000, 500⟩ = some .offen ∧
     dach ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7 + 1, 1000, 500⟩ = some .offen ∧
     dach ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7, 1000, 501⟩ = some .ungeregelt ∧
+    dach ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7, 1000, 1000⟩ = some .ungeregelt ∧
+    dach ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7, 1000, 1001⟩ = none ∧
+    dachNachSatz2 ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7, 1000, 1001⟩ = none ∧
     dach ⟨2023, 12, 13⟩ ⟨100, 100, 100, 0⟩ = none := by decide
+
+/-- Die Gegenlesart an ihren Grenzen: 7 m² nichts, darüber die Überschreitung; mehr als 1,20 m Ausladung nicht berechnet. -/
+theorem dachNachSatz2_grenzen :
+    dachNachSatz2 ⟨2023, 12, 14⟩ ⟨120, quadratmeter 7, 1000, 500⟩ = some .nichts ∧
+    dachNachSatz2 ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7 + 1, 1000, 500⟩ = some (.flaeche 1) ∧
+    dachNachSatz2 ⟨2027, 3, 1⟩ ⟨121, quadratmeter 7, 1000, 500⟩ = some .nichtBerechnet ∧
+    dachNachSatz2 ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7, 1000, 501⟩ = some .ungeregelt ∧
+    dachNachSatz2 ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7, 1000, 1000⟩ = some .ungeregelt ∧
+    dachNachSatz2 ⟨2023, 12, 13⟩ ⟨100, 100, 100, 0⟩ = none := by decide
 
 /-- Bei 7,5 m² Überdachung ist das Ergebnis offen; nach der Lesart zu Satz 2 wären 0,5 m² zugerechnet. -/
 theorem dach_ueber_maß_lesarten :
@@ -215,7 +232,8 @@ theorem dach_ueber_maß_lesarten :
     `ragtGelaendebedingt`: er ragt im Bereich der Terrasse geländebedingt über das anschließende Gelände;
     `terrasseUeberGelaende`: höchste Höhe der Terrasse über dem Gelände beim Anschluss an das Haus (cm). Ergebnis: Ist der
     Kellerteil nach Abs 6 von der bebauten Fläche und der Gesamtkubatur ausgenommen? `offen`, wenn der Keller ragt und die
-    Terrasse höher liegt (der Text sagt dann nicht „anzurechnen“) oder wenn er nicht ragt (dazu sagt Satz 2 nichts). -/
+    Terrasse höher liegt (der Text sagt dann nicht „anzurechnen“; das LVwG Wien, VGW-112/093/13283/2021, rechnet an) oder
+    wenn er nicht ragt (dazu sagt Satz 2 nichts). -/
 def kellerOhneAnrechnung (stichtag : Datum) (terrasseGenehmigt ausgegraben ragtGelaendebedingt : Bool)
     (terrasseUeberGelaende : Nat) : Option Wertung :=
   if le abPar15 stichtag then

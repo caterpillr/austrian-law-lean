@@ -60,6 +60,13 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Normen „KlGG Wr 1996 §6“ (3 T
   maximal bebaubare Fläche des § 12 Abs. 1 dieses Gesetzes nicht einzuberechnen wären.« Darum beurteilt `flugdachEingehalten`
   nur ein Flugdach über einem bewilligten oder zulässigen Stellplatz.
 
+Beim LVwG („KlGG Wr 1996 §6“, „§7“, „§13“, 25. 12. 2026, Texte abgerufen): **LVwG Wien 23. 7. 2018, VGW-111/072/4061/2018**
+(`ECLI:AT:LVWGWI:2018:VGW.111.072.4061.2018`) misst die 30 m von der Liegenschaft bzw. dem Kleingartengebiet zum
+Grundstück mit dem Kanal, nicht von der Baulichkeit; nur sporadische Nutzung befreit nicht. Darum ist `kanal` diese
+Entfernung. **LVwG Wien 2. 6. 2017, VGW-211/005/2454/2017/VOR** (`ECLI:AT:LVWGWI:2017:VGW.211.005.2454.2017.VOR`): Ein Stellplatz
+im eigenen Kleingarten ohne Bewilligung ist vorschriftswidrig; ob eine Gemeinschaftsanlage vorliegt, prüft das Gericht im
+Bauauftragsverfahren nicht. Zu § 13 Abs 4 keine Regel gefunden.
+
 ## Befunde
 
 * **Ein Kanal nach dem Haus zählt auch (ausgewiesen, `spaeterer_kanal_unerheblich`):** Liegt der neue Kanal bis 30 m entfernt, entsteht
@@ -239,9 +246,9 @@ theorem gemeinschaftsanlage_grenzen :
 
 /-- § 17: Muss ein Eingang zu dieser Zeit offen sein? `monat` 1 bis 12, `minute` seit Mitternacht. Gewidmete öffentliche
     Durchgänge ständig; sonst Mai bis September 9.00 bis 19.00 (**Lesart**: beide Uhrzeiten eingeschlossen). `false` heißt
-    nur, dass § 17 nichts verlangt. -/
+    nur, dass § 17 nichts verlangt. Einen Monat außerhalb 1 bis 12 oder eine Minute ab 24.00 Uhr gibt es nicht: `none`. -/
 def offenZuHalten (stichtag : Datum) (oeffentlicherDurchgang : Bool) (monat minute : Nat) : Option Bool :=
-  if le ab2014 stichtag then
+  if le ab2014 stichtag && decide (1 ≤ monat) && decide (monat ≤ 12) && decide (minute < 1440) then
     some (oeffentlicherDurchgang ||
       (decide (5 ≤ monat) && decide (monat ≤ 9) && decide (540 ≤ minute) && decide (minute ≤ 1140)))
   else none
@@ -250,7 +257,10 @@ theorem oeffnung_grenzen :
     offenZuHalten ⟨2027, 3, 1⟩ false 5 540 = some true ∧ offenZuHalten ⟨2027, 3, 1⟩ false 4 720 = some false ∧
     offenZuHalten ⟨2027, 3, 1⟩ false 9 1140 = some true ∧ offenZuHalten ⟨2027, 3, 1⟩ false 10 720 = some false ∧
     offenZuHalten ⟨2027, 3, 1⟩ false 7 539 = some false ∧ offenZuHalten ⟨2027, 3, 1⟩ false 7 1141 = some false ∧
-    offenZuHalten ⟨2027, 3, 1⟩ true 1 0 = some true := by decide
+    offenZuHalten ⟨2027, 3, 1⟩ true 1 0 = some true ∧ offenZuHalten ⟨2027, 3, 1⟩ true 12 1439 = some true ∧
+    offenZuHalten ⟨2027, 3, 1⟩ true 0 0 = none ∧ offenZuHalten ⟨2027, 3, 1⟩ true 13 0 = none ∧
+    offenZuHalten ⟨2027, 3, 1⟩ true 1 1440 = none ∧ offenZuHalten ⟨2014, 1, 1⟩ true 1 0 = some true ∧
+    offenZuHalten ⟨2013, 12, 31⟩ true 1 0 = none := by decide
 
 /-- § 22 Abs 2: § 33a VStG kommt nur für Übertretungen des § 17 in Betracht. Ob seine eigenen Voraussetzungen vorliegen,
     prüft das Modell nicht. -/

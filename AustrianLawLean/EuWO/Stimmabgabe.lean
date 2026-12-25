@@ -36,6 +36,8 @@ Fassung wieder und sind nur für Wahltage ab 2024 gedacht.
   sagt der Text nicht; bei persönlicher Bekanntheit ohne Urkunde ist das Ergebnis `offen`, ohne sie `nein`.
 * § 61 Abs 4: Die Reserven werden auf die Zahl der Wahlberechtigten bezogen; das Gesetz regelt keine Rundung, das
   Modell gibt die Spanne aus Ab- und Aufrunden.
+* § 61 Abs 5: Ob „unbefugt“ auch für die den amtlichen Stimmzetteln gleichen oder ähnlichen gilt, sagt der Satz nicht
+  ausdrücklich; bei befugtem Handeln mit solchen Stimmzetteln ist das Ergebnis `offen`.
 * § 61 Abs 3: DIN A4 wird als mindestens 210 mal 297 mm gelesen, in beiden Richtungen.
 
 ## Rechtsprechung
@@ -274,16 +276,35 @@ inductive Stimmzetteltat where
   | kennzeichnen
   deriving DecidableEq, Repr
 
-/-- § 61 Abs 5 und 6: Strafrahmen; `none`, wenn befugt oder die Tat strenger strafbar ist (Abs 5 ist subsidiär, Abs 6
-    verweist auf „Strafe nach Abs. 5“). *Lesart:* „unbefugt“ wird auch bei gleichen oder ähnlichen Stimmzetteln
-    verlangt.
+/-- Folge nach § 61 Abs 5 und 6. -/
+inductive Stimmzettelfolge where
+  /-- Diese Vorschriften ordnen keine Strafe an. -/
+  | keine
+  /-- Befugtes Handeln mit gleichen oder ähnlichen Stimmzetteln: nach dem Satzbau offen. -/
+  | offen
+  /-- Verwaltungsübertretung mit diesem Rahmen. -/
+  | strafbar (r : Rahmen)
+  deriving DecidableEq, Repr
+
+/-- § 61 Abs 5 und 6: Folge der Tat `t`; `gleichtOderAehnelt`: es sind nicht amtliche, sondern den amtlichen gleiche oder
+    ähnliche Stimmzettel. Unbefugt: strafbar. Strenger strafbare Taten sind von Abs 5 nicht erfasst (subsidiär, Abs 6
+    verweist auf „Strafe nach Abs. 5“). Befugt: `keine`, außer beim Herstellen oder Verbreiten gleicher oder ähnlicher
+    Stimmzettel (**Lesart** offen, ob „unbefugt“ auch sie meint); Abs 6 betrifft nur amtliche Stimmzettel. `none` vor dem
+    1. Jänner 2024.
     @key 10001436/p61/abs5/satz1
     @key 10001436/p61/abs6 -/
-def stimmzettelStrafe (wahltag : Nat) (unbefugt strengerStrafbar : Bool) : Option Rahmen :=
-  if wahltag < inkrafttreten ∨ !unbefugt ∨ strengerStrafbar then none else some ⟨21800, 14⟩
+def stimmzettelStrafe (wahltag : Nat) (t : Stimmzetteltat) (unbefugt gleichtOderAehnelt strengerStrafbar : Bool) :
+    Option Stimmzettelfolge :=
+  if wahltag < inkrafttreten then none
+  else some (if strengerStrafbar then .keine
+    else if unbefugt then .strafbar ⟨21800, 14⟩
+    else if t == .herstellenOderVerbreiten && gleichtOderAehnelt then .offen
+    else .keine)
 
 /-- § 61 Abs 5 Satz 2: Kann ein Verfall ausgesprochen werden? Nur bei unbefugt hergestellten oder gleichenden
-    Stimmzetteln (Abs 5), nicht beim Kennzeichnen; es ist eine Befugnis („können“).
+    Stimmzetteln (Abs 5), nicht beim Kennzeichnen; es ist eine Befugnis („können“). Die Funktion beurteilt nur den Gegenstand:
+    Satz 2 sagt „Hierbei“ und setzt ein Verfahren nach Satz 1 voraus; ob es eines gibt, entscheidet `stimmzettelStrafe`
+    (bei befugtem Handeln mit gleichen Stimmzetteln offen).
     @key 10001436/p61/abs5/satz2 -/
 def verfallMoeglich (t : Stimmzetteltat) (unbefugtHergestellt gleichtOderAehnelt : Bool) : Bool :=
   t == .herstellenOderVerbreiten && (unbefugtHergestellt || gleichtOderAehnelt)
@@ -295,8 +316,19 @@ theorem verfall_nur_bei_abs5 :
     verfallMoeglich .herstellenOderVerbreiten false true = true := by
   refine ⟨fun h g => by cases h <;> cases g <;> decide, fun t => by cases t <;> decide, by decide, by decide⟩
 
-example : stimmzettelStrafe (AVG.Fristen.tagNr 2029 6 10) true false = some ⟨21800, 14⟩ ∧
-    stimmzettelStrafe (AVG.Fristen.tagNr 2029 6 10) true true = none ∧
-    stimmzettelStrafe (AVG.Fristen.tagNr 2029 6 10) false false = none := by decide
+/-- **Befugt, aber gleich oder ähnlich: offen**; die amtlichen befugt: keine Strafe; der Gegenstand kann in beiden Fällen
+    verfallen, wenn es ein Verfahren gibt. -/
+theorem stimmzettel_befugt_aehnlich :
+    let w := AVG.Fristen.tagNr 2029 6 10
+    stimmzettelStrafe w .herstellenOderVerbreiten false true false = some .offen ∧
+    stimmzettelStrafe w .herstellenOderVerbreiten false false false = some .keine ∧
+    stimmzettelStrafe w .kennzeichnen false true false = some .keine ∧
+    stimmzettelStrafe w .herstellenOderVerbreiten false true true = some .keine ∧
+    stimmzettelStrafe w .herstellenOderVerbreiten true true false = some (.strafbar ⟨21800, 14⟩) ∧
+    stimmzettelStrafe w .herstellenOderVerbreiten true false true = some .keine ∧
+    stimmzettelStrafe w .kennzeichnen true false false = some (.strafbar ⟨21800, 14⟩) ∧
+    stimmzettelStrafe inkrafttreten .kennzeichnen true false false = some (.strafbar ⟨21800, 14⟩) ∧
+    stimmzettelStrafe (inkrafttreten - 1) .kennzeichnen true false false = none ∧
+    verfallMoeglich .herstellenOderVerbreiten false true = true := by decide
 
 end AustrianLawLean.EuWO.Stimmabgabe

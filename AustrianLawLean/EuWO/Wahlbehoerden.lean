@@ -66,7 +66,7 @@ Zu §§ 5, 7 und 9 EuWO ergab die Abfrage der Rechtssätze beim VfGH und VwGH (S
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 bis 9a, 85 EuWO | `beschlussfaehig_grenzen`, `beschluss_gleichstand`, `anpassung_grenze`
+-- Modultabelle: §§ 4 bis 9a, 85 EuWO | `wahlbehoerde_beschlussfaehig_grenzen`, `beschluss_gleichstand`, `anpassung_grenze`
 
 namespace AustrianLawLean.EuWO.Wahlbehoerden
 
@@ -167,25 +167,27 @@ inductive Art where
 
 /-- § 7 Abs 1: Beschlussfähig? `vorsitz` ist die Anwesenheit des Vorsitzenden oder seines Stellvertreters,
     `bestellt` die Zahl der nach § 15 NRWO bestellten Beisitzer, `anwesend` die der mitzählenden Anwesenden
-    (Ersatzbeisitzer nur nach Abs 3, siehe `ersatzZaehlt`).
+    (Ersatzbeisitzer nur nach Abs 3, siehe `ersatzZaehlt`, also nie mehr als `bestellt`; sonst `none`).
     @key 10001436/p7/abs1 -/
 def beschlussfaehig (wahltag : Nat) (art : Art) (vorsitz : Bool) (bestellt anwesend : Nat) : Option Bool :=
-  if wahltag < inkrafttreten ∨ bestellt = 0 then none
+  if wahltag < inkrafttreten ∨ bestellt = 0 ∨ bestellt < anwesend then none
   else some (vorsitz && match art with
     | .sprengelOderBesondere => decide (2 ≤ anwesend)
     | .uebrige => decide (bestellt ≤ 2 * anwesend))
 
 /-- Die Grenzen beidseitig: bei Sprengel- und besonderen Wahlbehörden zwei Beisitzer, bei den übrigen die Hälfte
     (bei neun bestellten fünf, bei acht vier). -/
-theorem beschlussfaehig_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
+theorem wahlbehoerde_beschlussfaehig_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
     beschlussfaehig w .sprengelOderBesondere true 9 2 = some true ∧
     beschlussfaehig w .sprengelOderBesondere true 9 1 = some false ∧
     beschlussfaehig w .uebrige true 9 5 = some true ∧ beschlussfaehig w .uebrige true 9 4 = some false ∧
     beschlussfaehig w .uebrige true 8 4 = some true ∧ beschlussfaehig w .uebrige true 8 3 = some false ∧
-    (∀ a b n, 0 < b → beschlussfaehig w a false b n = some false) := by
+    beschlussfaehig w .uebrige true 9 10 = none ∧
+    (∀ a b n, 0 < b → n ≤ b → beschlussfaehig w a false b n = some false) := by
   have h' : ¬ w < inkrafttreten := by omega
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, fun a b n hb => ?_⟩
-  all_goals (try have hb0 : b ≠ 0 := Nat.ne_of_gt hb) <;> simp [beschlussfaehig, *]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, fun a b n hb hn => ?_⟩
+  all_goals (try have hb0 : b ≠ 0 := Nat.ne_of_gt hb) <;> (try have hnb : ¬ b < n := Nat.not_lt.mpr hn) <;>
+    simp [beschlussfaehig, *]
 
 example : beschlussfaehig (AVG.Fristen.tagNr 2029 6 10) .uebrige true 9 5 = some true := by decide
 
@@ -285,7 +287,7 @@ def entschaedigung (wahltag : Nat) (t : Taetigkeit) (tagNachWahl : Nat) (vollerU
     | .besondere m => some (satzNachDauer m)
     | .bezirk m => if 120 < m then some 5000 else none
 
-theorem entschaedigung_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
+theorem wahlentschaedigung_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
     entschaedigung w (.oertlich 180) 0 true = some 3300 ∧ entschaedigung w (.oertlich 181) 0 true = some 6600 ∧
     entschaedigung w (.besondere 360) 0 true = some 6600 ∧ entschaedigung w (.besondere 361) 0 true = some 10000 ∧
     entschaedigung w (.bezirk 120) 0 true = none ∧ entschaedigung w (.bezirk 121) 4 true = some 5000 ∧
@@ -294,7 +296,7 @@ theorem entschaedigung_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
   simp [entschaedigung, satzNachDauer, h']
 
 /-- Längere Öffnung gibt nie weniger. -/
-theorem satz_monoton (a b : Nat) (h : a ≤ b) : satzNachDauer a ≤ satzNachDauer b := by
+theorem entschaedigungssatz_monoton (a b : Nat) (h : a ≤ b) : satzNachDauer a ≤ satzNachDauer b := by
   unfold satzNachDauer
   repeat' split
   all_goals omega

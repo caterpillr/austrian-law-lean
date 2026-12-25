@@ -188,14 +188,16 @@ example : wahlkartenwaehlerDarfHier true true false = true ∧ wahlkartenwaehler
 def mindestZellen (wahlberechtigte : Nat) : Nat := if 500 < wahlberechtigte then 2 else 1
 
 /-- § 44 Abs 1 und 6: Erfüllt das Wahllokal die Zellenzahl? In einem barrierefrei erreichbaren Wahllokal muss
-    mindestens eine Zelle barrierefrei benutzbar sein. -/
-def zellenGenuegen (wahlberechtigte zellen barrierefreieZellen : Nat) (barrierefreiesLokal : Bool) : Bool :=
-  decide (mindestZellen wahlberechtigte ≤ zellen) && (!barrierefreiesLokal || decide (1 ≤ barrierefreieZellen))
+    mindestens eine Zelle barrierefrei benutzbar sein. Mehr barrierefreie als vorhandene Zellen gibt es nicht: `none`. -/
+def zellenGenuegen (wahlberechtigte zellen barrierefreieZellen : Nat) (barrierefreiesLokal : Bool) : Option Bool :=
+  if zellen < barrierefreieZellen then none
+  else some (decide (mindestZellen wahlberechtigte ≤ zellen) && (!barrierefreiesLokal || decide (1 ≤ barrierefreieZellen)))
 
 theorem zellen_grenze : mindestZellen 500 = 1 ∧ mindestZellen 501 = 2 := by decide
 
-example : zellenGenuegen 500 1 0 false = true ∧ zellenGenuegen 501 1 0 false = false ∧
-    zellenGenuegen 200 1 0 true = false ∧ zellenGenuegen 200 1 1 true = true := by decide
+example : zellenGenuegen 500 1 0 false = some true ∧ zellenGenuegen 501 1 0 false = some false ∧
+    zellenGenuegen 200 1 0 true = some false ∧ zellenGenuegen 200 1 1 true = some true ∧
+    zellenGenuegen 200 1 2 true = none := by decide
 
 /-! ## Verbotszone (§ 45) und Strafrahmen -/
 
@@ -329,15 +331,18 @@ def leitung (inSprengelEingeteilt : Bool) : String :=
 example : leitung true = "Sprengelwahlbehörde" ∧ leitung false = "Gemeindewahlbehörde" := by decide
 
 /-- § 49 Abs 3: Die Mitglieder der Wahlbehörde, Hilfskräfte, Vertrauenspersonen und Wahlzeugen stimmen zuerst ab;
-    wer im Verzeichnis eines anderen Sprengels steht, braucht eine Wahlkarte.
+    wer im Verzeichnis eines anderen Sprengels steht, braucht eine Wahlkarte. Für Wahlkartenwähler gelten die §§ 54 und 56
+    (Satz 3): Wem eine Karte ausgestellt ist, der braucht sie auch im eigenen Sprengel (`wahlkartenwaehlerDarfHier`).
     @key 10001436/p49/abs3/satz2
+    @key 10001436/p49/abs3/satz3
     @nicht-modelliert 10001436/p49/abs1: Eröffnung und Übergabe der Unterlagen.
     @nicht-modelliert 10001436/p49/abs2: Prüfung der leeren Urne.
-    @nicht-modelliert 10001436/p49/abs3/satz1: Reihenfolge der Stimmabgabe, Ordnungsregel ohne Rechtsfolge.
-    @nicht-modelliert 10001436/p49/abs3/satz3: Verweis auf §§ 54 und 56. -/
-def dienstGibtStimmeAb (eingetragenHier wahlkarte : Bool) : Bool := eingetragenHier || wahlkarte
+    @nicht-modelliert 10001436/p49/abs3/satz1: Reihenfolge der Stimmabgabe, Ordnungsregel ohne Rechtsfolge. -/
+def dienstGibtStimmeAb (eingetragenHier karteAusgestellt karteUebergeben : Bool) : Bool :=
+  wahlkartenwaehlerDarfHier karteAusgestellt karteUebergeben eingetragenHier
 
-example : dienstGibtStimmeAb false false = false ∧ dienstGibtStimmeAb false true = true := by decide
+example : dienstGibtStimmeAb false false false = false ∧ dienstGibtStimmeAb false true true = true ∧
+    dienstGibtStimmeAb true false false = true ∧ dienstGibtStimmeAb true true false = false := by decide
 
 /-- Wer das Wahllokal betreten will (§ 51 Abs 1). -/
 inductive Person where

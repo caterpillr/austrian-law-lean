@@ -57,7 +57,8 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "HeimarbG" --gericht Justiz` (23 Re
 Rechtsverhältnisse der Heimarbeiter nicht regeln.
 
 VfGH (`ris.py judikatur "Heimarbeitsgesetz" --gericht Vfgh`, 25. 12. 2026): fünf Rechtssätze (B77/58, G46/58, B67/64, B309/66, V2/74), alle zu den früheren
-Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechnete Regel.
+Heimarbeitskommissionen oder Gleichstellungen. V 2/74 (Verfallsklausel im Tarif) betrifft den zulässigen Inhalt eines
+Tarifs, siehe `HeimarbG.Tarif`; die hier gerechneten Regeln berührt keiner.
 
 ## Befunde
 
@@ -110,10 +111,11 @@ theorem kammer_verliert_nur_bei_beidem :
     kammerNichtGesperrt true true = false ∧ kammerNichtGesperrt true false = true ∧
     kammerNichtGesperrt false true = true := by decide
 
-/-- § 43 Abs 4: Gilt eine Sondervereinbarung neben dem Gesamtvertrag? `ausschluss`: der Vertrag schließt Sondervereinbarungen aus. Ist der Anspruch nicht
+/-- § 43 Abs 4: Gilt eine Sondervereinbarung neben dem Gesamtvertrag? `schliesstAbredeAus`: der Vertrag schließt gerade diese
+    Abrede aus; wie weit sein Ausschluss reicht, ist seine Auslegung und hier Eingabe. Ist der Anspruch nicht
     geregelt, ist die Voraussetzung („nur gültig, soweit“) nur nicht verletzt: `offen` (§ 58 und andere Vorschriften bleiben). -/
-def sondervereinbarungGilt (ausschluss geregelt : Bool) (guenstiger : Wertung) : Wertung :=
-  if ausschluss then .nein else if geregelt then guenstiger else .offen
+def sondervereinbarungGilt (schliesstAbredeAus geregelt : Bool) (guenstiger : Wertung) : Wertung :=
+  if schliesstAbredeAus then .nein else if geregelt then guenstiger else .offen
 
 /-- § 43 Abs 4: Bei Ausschluss gilt auch eine günstigere Abrede nicht. -/
 theorem ausschluss_sperrt_guenstigeres (g : Bool) (w : Wertung) : sondervereinbarungGilt true g w = .nein := by

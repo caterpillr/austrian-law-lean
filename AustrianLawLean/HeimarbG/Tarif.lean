@@ -41,10 +41,17 @@ Zitate:
 Abgefragt am 25. 12. 2026: `ris.py judikatur "HeimarbG" --gericht Justiz` (23 Rechtssätze) und `--gericht Vwgh` (0). OGH RS0062887
 (`ECLI:AT:OGH0002:1974:RS0062887`, 4 Ob 93/73): »Heimarbeitstarife sind Verordnungen (VfGH 17.12.1971, V 25, 26/71, VfSlg 3573).« Das ist zu
 den Tarifen der früheren Heimarbeitskommissionen ergangen; für die heutigen Tarife des Bundeseinigungsamtes ist es eine Anwendung. RS0034586
-(Antrag des OGH an den VfGH zu einer Verfallsklausel in einem Tarif) zeigt denselben Weg der Prüfung. Zu §§ 29, 35 und 58 keine weiteren.
+(Antrag des OGH an den VfGH zu einer Verfallsklausel in einem Tarif, Ausgang: V 2/74) zeigt denselben Weg der Prüfung. Zu
+§§ 29, 35 und 58 keine weiteren.
 
 VfGH (`ris.py judikatur "Heimarbeitsgesetz" --gericht Vfgh`, 25. 12. 2026): fünf Rechtssätze (B77/58, G46/58, B67/64, B309/66, V2/74), alle zu den früheren
-Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechnete Regel.
+Heimarbeitskommissionen oder Gleichstellungen.
+**VfGH 8. 10. 1974, V 2/74** (`ECLI:AT:VFGH:1974:V2.1974`, VfSlg 7388, Volltext gelesen): § 8 eines Heimarbeitstarifs, eine
+Verfallsklausel (‚Alle Ansprüche … erlöschen, wenn sie nicht innerhalb eines Jahres nach Lieferung … geltend gemacht
+werden‘), war gesetzwidrig. Nur Arbeits- und Lieferungsbedingungen können Inhalt eines Tarifs sein; Verfallsbestimmungen
+gehören nicht dazu. Die Begründung stützt sich auf die damalige Aufzählung in § 8 Abs 2; das Erkenntnis erging zum
+HeimarbG in der Fassung der Wiederverlautbarung von 1960 (BGBl. Nr. 105/1961). Für die Tarife nach dem heutigen § 34 Abs 1
+ist es eine Anwendung. Ob ein Gesamtvertrag eine Verfallsfrist regeln darf, entschied der Gerichtshof nicht.
 
 ## Befunde
 
@@ -57,7 +64,7 @@ Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechn
 
 * § 28 (Zuständigkeit von Bundeseinigungsamt und Bundesminister ohne eigene Regel), § 29 Abs 3 (Verweise auf das ArbVG über das Verfahren),
   § 34 Abs 4 (Abschriften an Behörden und Interessenvertretungen), § 57 (andere Schutzvorschriften bleiben unberührt).
-* Der Inhalt eines konkreten Tarifs (Verordnung).
+* Der Inhalt eines konkreten Tarifs (Verordnung), auch welche Regeln ein Tarif enthalten darf (siehe V 2/74 oben).
 
 Keine Rechtsauskunft. Siehe README.
 -/

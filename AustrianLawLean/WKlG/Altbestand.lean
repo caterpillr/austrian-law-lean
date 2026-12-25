@@ -40,12 +40,25 @@ Zitate:
 
 ## Rechtsprechung
 
-Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §23" --gericht Vwgh --text`, 25. 12. 2026): 1 Treffer.
+Abfragen beim VwGH (`ris.py judikatur "KlGG Wr 1996 §23" --gericht Vwgh --text`, 25. 12. 2026: 1 Treffer) und beim LVwG
+(`--gericht Lvwg`, 25. 12. 2026: 3 Treffer, alle Texte abgerufen; VGW-112/077/3284/2024 behandelt Abs 4 nicht).
 
 * **VwGH 20. 7. 2004, 2001/05/1212** (`ECLI:AT:VWGH:2004:2001051212.X01`): Es ist »auf den konkreten Zustand eines Gebäudes
   zum 1. März 1991 abzustellen und danach zu beurteilen ist, ob die Ausnahmeregelung anzuwenden ist oder nicht«; ein 1996
   errichteter Zubau fällt nicht darunter. Darum ist `stand1991` die Tatsache, dass gerade dieser Bauzustand am 1. März 1991
   bestand. Satz: `zubau_nach_1991_nicht_erfasst`.
+* **LVwG Wien 11. 2. 2025, VGW-112/067/10792/2024** (`ECLI:AT:LVWGWI:2025:VGW.112.067.10792.2024`), zu einem
+  Nebengebäude und einer flugdachähnlichen Konstruktion: »Die auftragsgegenständlichen Bauwerke sind keine Kleingartenhäuser
+  – es ist ein Nebengebäude und eine flugdachähnliche Konstruktion – und sind daher vom Anwendungsbereich des § 23 Abs. 4
+  WKlG 1996 nicht erfasst.« Satz: `nur_kleingartenhaeuser`. Ob gegen das Erkenntnis eine außerordentliche Revision erhoben
+  wurde, ist nicht geprüft.
+* **LVwG Wien 15. 2. 2022, VGW-112/072/15411/2021** (`ECLI:AT:LVWGWI:2022:VGW.112.072.15411.2021`): Eine
+  Terrassenüberdachung ohne Seitenwände ist kein Gebäude und fällt nicht unter Abs 4. Nach Abs 4 zulässige Gebäude gelten
+  nicht als bewilligt; das Gericht verweist auf das Bewilligungsverfahren nach § 8 (mit VfGH B 1466/98, diese
+  Entscheidung ist nicht gelesen). Ob Abs 4 auf Nebengebäude anwendbar ist, ließ es offen.
+
+„Zulässig“ (`zulaessig`, `zulaessigMitZustimmung`) heißt darum: Die genannten Abweichungen stehen nicht entgegen. Eine
+Bewilligung nach § 8 ersetzt das nicht.
 
 ## Spannungen
 
@@ -53,8 +66,37 @@ Abfrage beim VwGH (`ris.py judikatur "KlGG Wr 1996 §23" --gericht Vwgh --text`,
 fehlender Abstände zu den Nachbargrenzen „zulässig“, der zweite Halbsatz verlangt dann die Zustimmung des Nachbarn. Das
 Modell liest beide zusammen: zulässig, aber nur mit Zustimmung (`nachbarabstand_braucht_zustimmung`).
 
+### Der Wortlaut nennt Gebäude, das LVwG Wien lässt die Übergangsregel nur für Kleingartenhäuser gelten
+**Art:** Gerichte
+
+**Wortlaut:** § 23 Abs 4: „Gebäude, die am 1. März 1991 bereits bestanden haben, sind im „Grünland - Erholungsgebiet -
+Kleingartengebiet“ und im „Grünland - Erholungsgebiet - Kleingartengebiet für ganzjähriges Wohnen“ auch dann zulässig“
+(`LWI40013154`).
+
+**Rechtsprechung:** LVwG Wien 11. 2. 2025, VGW-112/067/10792/2024: »Die auftragsgegenständlichen Bauwerke sind keine
+Kleingartenhäuser – es ist ein Nebengebäude und eine flugdachähnliche Konstruktion – und sind daher vom Anwendungsbereich
+des § 23 Abs. 4 WKlG 1996 nicht erfasst.« Das Gericht stützt sich auf die Materialien und die Bewilligungspflicht nach
+§ 8. LVwG Wien 15. 2. 2022, VGW-112/072/15411/2021, ließ die Frage für ein Nebengebäude offen. Eine Entscheidung eines
+Höchstgerichts ist nicht gefunden.
+
+**Modell:** folgt als Lesart dem Erkenntnis von 2025: Für andere Bauwerke als Kleingartenhäuser und Kleingartenwohnhäuser
+gibt `bestandsschutz` nicht `zulaessig`, sondern `keinKleingartenhaus` (`nur_kleingartenhaeuser`).
+
+### Die Materialien verlangen die Einhaltung der Ausnützbarkeit, der Wortlaut erlaubt die Überschreitung der Fläche
+**Art:** Materialien
+
+**Wortlaut:** § 23 Abs 4: zulässig auch, wenn Gebäude „die zulässig bebaubare Fläche überschreiten“ (`LWI40013154`).
+
+**Materialien:** Beilage Nr. 31/1996, PrZ 1268/96-MDPLTG, wiedergegeben in LVwG Wien VGW-112/067/10792/2024 (selbst nicht
+gelesen): ‚Festgehalten wird weiters, daß diese Übergangsbestimmung keine Abstandnahme von den Bestimmungen über die
+bauliche Ausnützbarkeit des Kleingartens (§ 12) bedeutet; diese müssen daher jedenfalls eingehalten sein.‘
+
+**Modell:** folgt dem Wortlaut: Die Überschreitung der Fläche allein schließt `zulaessig` nicht aus
+(`nur_kleingartenhaeuser`, `altbau_flaeche_wortlaut`).
+
 ## Befunde
 
+* **Die Regel hilft nach dem LVwG nur Häusern (`nur_kleingartenhaeuser`, Lesart).**
 * **Der Nachbar entscheidet schon bei kleinen Häusern (`nachbarabstand_braucht_zustimmung`):** Ein Altbau von 1991, dem der
   Abstand zur Nachbargrenze fehlt, braucht die Zustimmung des Nachbarn, auch wenn er weit unter 250 m³ bleibt; fehlt nur
   der Abstand zum Weg oder ist nur die Fläche überschritten, braucht er sie bis 250 m³ und 5,50 m nicht.
@@ -66,12 +108,13 @@ Modell liest beide zusammen: zulässig, aber nur mit Zustimmung (`nachbarabstand
 * § 23 Abs 2 und 3 (Bewilligungen nach § 71 der Bauordnung), Abs 6 (alte Bebauungspläne), Abs 7 und 8 (Verordnungen und
   Abtragungsaufträge, Fristen 1997 und 1998 abgelaufen).
 * Ob die Wärmedämmung das „erforderliche Ausmaß“ hat: Eingabe.
+* Die Bewilligung nach § 8 selbst (siehe `WKlG.Verfahren`).
 * Der Tag, an dem die Techniknovelle 2007 in Kraft trat: nicht gelesen, Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 23 Abs 1, 4, 5 und 9 Wiener Kleingartengesetz 1996, VwGH 2001/05/1212 | `nachbarabstand_braucht_zustimmung`, `zubau_nach_1991_nicht_erfasst`, `daemmung_abs9_grenzen`
+-- Modultabelle: § 23 Abs 1, 4, 5 und 9 Wiener Kleingartengesetz 1996, VwGH 2001/05/1212, LVwG Wien VGW-112/067/10792/2024 | `nur_kleingartenhaeuser`, `nachbarabstand_braucht_zustimmung`, `zubau_nach_1991_nicht_erfasst`, `daemmung_abs9_grenzen`
 
 namespace AustrianLawLean.WKlG.Altbestand
 
@@ -86,11 +129,20 @@ def abPar23 : Datum := ⟨2018, 12, 22⟩
 
 /-! ## Gebäude von 1991 (§ 23 Abs 4) -/
 
-/-- Ein Gebäude, wie § 23 Abs 4 es misst. `stand1991`: gerade dieser Bauzustand bestand am 1. März 1991 (VwGH 2001/05/1212);
+/-- Art des Bauwerks. -/
+inductive Bauwerk where
+  /-- Kleingartenhaus oder Kleingartenwohnhaus. -/
+  | kleingartenhaus
+  /-- Nebengebäude, anderes Gebäude oder sonstige Konstruktion (etwa Flugdach, Terrassenüberdachung). -/
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- Ein Bauwerk, wie § 23 Abs 4 es misst. `stand1991`: gerade dieser Bauzustand bestand am 1. März 1991 (VwGH 2001/05/1212);
     `kubatur` in dm³ über dem anschließenden Gelände, `hoehe` in cm über dem verglichenen Gelände; `nachbarabstandFehlt`,
     `wegabstandFehlt`, `flaecheUeberschritten`: was nicht eingehalten ist. -/
 structure Altbau where
   stand1991 : Bool
+  art : Bauwerk
   kubatur : Nat
   hoehe : Nat
   nachbarabstandFehlt : Bool
@@ -104,7 +156,10 @@ inductive Bestandsschutz
   /-- § 23 Abs 4 ist nicht einschlägig (kein Stand von 1991, keine der genannten Abweichungen, vorübergehende Nutzung). Es
       gelten die allgemeinen Regeln; „zulässig“ oder „unzulässig“ folgt daraus nicht. -/
   | nichtErfasst
-  /-- Trotz der Abweichung zulässig, ohne Zustimmung. -/
+  /-- Kein Kleingartenhaus oder Kleingartenwohnhaus: nach der Lesart des LVwG Wien (VGW-112/067/10792/2024) nicht erfasst.
+      Der Wortlaut nennt „Gebäude“; „zulässig“ oder „unzulässig“ folgt daraus nicht. -/
+  | keinKleingartenhaus
+  /-- Trotz der Abweichung zulässig, ohne Zustimmung. Die Bewilligung nach § 8 ersetzt das nicht. -/
   | zulaessig
   /-- Zulässig nur mit der vorhandenen Zustimmung des Nachbarn. -/
   | zulaessigMitZustimmung
@@ -112,27 +167,28 @@ inductive Bestandsschutz
   | zustimmungFehlt
   deriving DecidableEq, Repr
 
-/-- § 23 Abs 4: Braucht der Altbau die Zustimmung des Nachbarn? Ab 250 m³ aufwärts (über), über 5,50 m oder ohne Abstand zur
+/-- § 23 Abs 4: Braucht der Altbau die Zustimmung des Nachbarn? Über 250 m³, über 5,50 m oder ohne Abstand zur
     Nachbargrenze. -/
 def zustimmungNoetig (a : Altbau) : Bool :=
   decide (kubikmeter 250 < a.kubatur) || decide (550 < a.hoehe) || a.nachbarabstandFehlt
 
-/-- § 23 Abs 4. Erfasst sind nur Gebäude in den beiden Kleingartengebieten im Stand von 1991, die einen der genannten Mängel
-    haben. **Lesart:** Ohne Abweichung bei Abständen oder Fläche ist Abs 4 nicht einschlägig, auch wenn der Bau über 250 m³
+/-- § 23 Abs 4. Erfasst sind nur Bauten in den beiden Kleingartengebieten im Stand von 1991, die einen der genannten Mängel
+    haben, und davon (**Lesart** des LVwG Wien) nur Kleingartenhäuser und Kleingartenwohnhäuser. **Lesart:** Ohne Abweichung bei Abständen oder Fläche ist Abs 4 nicht einschlägig, auch wenn der Bau über 250 m³
     misst. `zulaessig` gilt nur für die genannten Abweichungen; den Straßenabstand (§ 14 Abs 1) erfasst Abs 4 nicht. -/
 def bestandsschutz (stichtag : Datum) (g : Gebiet) (a : Altbau) : Option Bestandsschutz :=
   if le abPar23 stichtag then
     some (if !(g.istKleingarten && a.stand1991 &&
               (a.nachbarabstandFehlt || a.wegabstandFehlt || a.flaecheUeberschritten)) then .nichtErfasst
+          else if a.art != .kleingartenhaus then .keinKleingartenhaus
           else if !zustimmungNoetig a then .zulaessig
           else if a.zustimmungNachbar then .zulaessigMitZustimmung else .zustimmungFehlt)
   else none
 
-/-- Musteraltbau: 1991 vorhanden, 200 m³, 5 m, nur der Wegabstand fehlt. -/
-def musteraltbau : Altbau := ⟨true, kubikmeter 200, 500, false, true, false, false⟩
+/-- Musteraltbau: 1991 vorhandenes Kleingartenhaus, 200 m³, 5 m, nur der Wegabstand fehlt. -/
+def musteraltbau : Altbau := ⟨true, .kleingartenhaus, kubikmeter 200, 500, false, true, false, false⟩
 
 /-- **Grenzen** beidseitig: 250 m³ und 5,50 m gehen ohne Zustimmung, je 1 dm³ bzw. 1 cm mehr nicht. -/
-theorem altbau_grenzen :
+theorem bestandsschutz_grenzen :
     bestandsschutz ⟨2027, 3, 1⟩ .kleingartengebiet { musteraltbau with kubatur := kubikmeter 250, hoehe := 550 } = some .zulaessig ∧
     bestandsschutz ⟨2027, 3, 1⟩ .kleingartengebiet { musteraltbau with kubatur := kubikmeter 250 + 1 } = some .zustimmungFehlt ∧
     bestandsschutz ⟨2027, 3, 1⟩ .kleingartengebiet { musteraltbau with hoehe := 551 } = some .zustimmungFehlt ∧
@@ -141,6 +197,21 @@ theorem altbau_grenzen :
     bestandsschutz ⟨2027, 3, 1⟩ .voruebergehend musteraltbau = some .nichtErfasst ∧
     bestandsschutz ⟨2027, 3, 1⟩ .kleingartengebiet { musteraltbau with wegabstandFehlt := false } = some .nichtErfasst ∧
     bestandsschutz ⟨2018, 12, 21⟩ .kleingartengebiet musteraltbau = none := by decide
+
+/-- **Nur Kleingartenhäuser** (LVwG Wien, Lesart): Ein Nebengebäude, dem nur der Wegabstand fehlt, ist nicht `zulaessig`; auch
+    mit Zustimmung nicht. -/
+theorem nur_kleingartenhaeuser :
+    bestandsschutz ⟨2027, 3, 1⟩ .kleingartengebiet { musteraltbau with art := .sonstiges } = some .keinKleingartenhaus ∧
+    bestandsschutz ⟨2027, 3, 1⟩ .kleingartengebiet
+      { musteraltbau with art := .sonstiges, zustimmungNachbar := true } = some .keinKleingartenhaus ∧
+    bestandsschutz ⟨2027, 3, 1⟩ .kleingartengebiet
+      { musteraltbau with art := .sonstiges, stand1991 := false } = some .nichtErfasst := by decide
+
+/-- § 23 Abs 4 nach dem Wortlaut: Nur die Fläche ist überschritten, das Haus ist klein: `zulaessig` (die Materialien verlangen
+    anderes, siehe „Spannungen“). -/
+theorem altbau_flaeche_wortlaut :
+    bestandsschutz ⟨2027, 3, 1⟩ .kleingartengebiet
+      { musteraltbau with wegabstandFehlt := false, flaecheUeberschritten := true } = some .zulaessig := by decide
 
 /-- **Fehlt der Nachbarabstand, braucht es die Zustimmung,** gleich wie klein der Bau ist. -/
 theorem nachbarabstand_braucht_zustimmung (a : Altbau) (h : a.nachbarabstandFehlt = true) :

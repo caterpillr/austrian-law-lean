@@ -56,7 +56,8 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "HeimarbG" --gericht Justiz` (23 Re
 Entgeltberechnungsausschuss, frühere Rechtslage, für das Modell ohne Folge). **Keine Entscheidung zu den hier gerechneten Regeln gefunden.**
 
 VfGH (`ris.py judikatur "Heimarbeitsgesetz" --gericht Vfgh`, 25. 12. 2026): fünf Rechtssätze (B77/58, G46/58, B67/64, B309/66, V2/74), alle zu den früheren
-Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechnete Regel.
+Heimarbeitskommissionen oder Gleichstellungen. V 2/74 (Verfallsklausel im Tarif) betrifft den zulässigen Inhalt eines
+Tarifs, siehe `HeimarbG.Tarif`; die hier gerechneten Regeln berührt keiner.
 
 ## Befunde
 

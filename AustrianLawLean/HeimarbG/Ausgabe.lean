@@ -40,7 +40,8 @@ zu §§ 14 Abs 2 Satz 2 und 17 Abs 2 Satz 1, 3 und 4 haben ebenfalls einen Stich
 1. **Arbeitsmenge:** Die Vergleichsmenge (was in dem Zeitraum in Normalarbeitszeit bewältigt werden kann) ist Eingabe. Ist der gewählte Zeitraum
    länger als ein Monat, sagt der Text nicht, wie zu messen ist (`offen`).
 2. **Betriebsangehörige (§ 15):** „nur insoweit“: die Summe aus Heimarbeitszeit und Betriebsarbeitszeit darf die Normalarbeitszeit nicht
-   übersteigen; die Normalarbeitszeit selbst ist Eingabe.
+   übersteigen; die Normalarbeitszeit selbst ist Eingabe. Gerechnet wird die Summe eines Zeitraums (etwa einer Woche); die
+   Grenze je Tag, die die gesetzliche Normalarbeitszeit auch kennt, ist als eigene Eingabe `taeglich` (bekannt oder nicht) geführt.
 3. **§ 65:** „mehr als einmal“ wird auf beide Gruppen getrennt gelesen; je einmal bestraft und einmal nur wegen der strengeren Vorschrift nicht
    bestraft, ist `offen`. Ob getilgte Strafen (§ 55 VStG) mitzählen, ist nicht geprüft: die Zahl der Bestrafungen ist Eingabe. „kann … verbieten“
    ist eine Befugnis, keine Pflicht.
@@ -54,7 +55,8 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "HeimarbG" --gericht Justiz` (23 Re
 Arbeitsinspektorates). **Keine Entscheidung zu den hier gerechneten Regeln gefunden.**
 
 VfGH (`ris.py judikatur "Heimarbeitsgesetz" --gericht Vfgh`, 25. 12. 2026): fünf Rechtssätze (B77/58, G46/58, B67/64, B309/66, V2/74), alle zu den früheren
-Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechnete Regel.
+Heimarbeitskommissionen oder Gleichstellungen. V 2/74 (Verfallsklausel im Tarif) betrifft den zulässigen Inhalt eines
+Tarifs, siehe `HeimarbG.Tarif`; die hier gerechneten Regeln berührt keiner.
 
 ## Befunde
 
@@ -107,15 +109,13 @@ theorem menge_vorrang_betriebsarbeit :
 
 /-- § 14 Abs 2 Satz 2: Wie viel ist fertigzustellen, wenn das Verhältnis gelöst wird? `durchHeimarbeiter`: nur das Stück in Arbeit; bei Lösung
     durch den Auftraggeber sagt der Satz nichts (`none`, ebenso vor dem 1. 8. 2009). -/
-def fertigzustellen (stichtag : Datum) (durchHeimarbeiter : Bool) (inArbeit _ausgegeben : Nat) : Option Nat :=
+def fertigzustellen (stichtag : Datum) (durchHeimarbeiter : Bool) (inArbeit : Nat) : Option Nat :=
   if gilt seit2009 stichtag && durchHeimarbeiter then some inArbeit else none
 
-/-- Unabhängig von der ausgegebenen Menge: nur das Stück in Arbeit. -/
-theorem nur_das_stueck_in_arbeit (s : Datum) (a b : Nat) : fertigzustellen s true 1 a = fertigzustellen s true 1 b := rfl
-
-/-- § 14 Abs 2 Satz 2 am Beispiel: 1 Stück in Arbeit von 40 ausgegebenen; bei Lösung durch den Auftraggeber keine Aussage. -/
+/-- § 14 Abs 2 Satz 2 am Beispiel: nur das Stück in Arbeit, gleich wie viel ausgegeben ist (die ausgegebene Menge ist darum keine
+    Eingabe); bei Lösung durch den Auftraggeber keine Aussage. -/
 theorem fertigstellen_nur_bei_selbstloesung :
-    fertigzustellen ⟨2027, 1, 1⟩ true 1 40 = some 1 ∧ fertigzustellen ⟨2027, 1, 1⟩ false 1 40 = none := by decide
+    fertigzustellen ⟨2027, 1, 1⟩ true 1 = some 1 ∧ fertigzustellen ⟨2027, 1, 1⟩ false 1 = none := by decide
 
 /-! ## Lieferfristen (§ 14 Abs 3) -/
 
@@ -144,15 +144,25 @@ theorem nachtarbeit_nur_fuer_frauen_und_jugendliche :
 /-! ## Heimarbeit an Betriebsangehörige (§ 15) -/
 
 /-- § 15: Ist die Grenze für die Ausgabe an eigene Dienstnehmer (Lehrlinge) eingehalten? „nur insoweit“ ist eine
-    notwendige Bedingung. Heimarbeitszeit plus Betriebsarbeitszeit (in Minuten) höchstens
-    die Normalarbeitszeit. `none` vor dem 1. 8. 2009. -/
-def betriebszeitEingehalten (stichtag : Datum) (heimMin betriebMin normalMin : Nat) : Option Bool :=
-  if !gilt seit2009 stichtag then none else some (decide (heimMin + betriebMin ≤ normalMin))
+    notwendige Bedingung. Heimarbeitszeit plus Betriebsarbeitszeit (in Minuten, je Woche oder sonstigem Zeitraum) höchstens
+    die Normalarbeitszeit dieses Zeitraums. `taeglich`: Ist auch an jedem Tag die Normalarbeitszeit des Tages nicht
+    überschritten (`none`: nicht bekannt, dann `offen`)? `none` vor dem 1. 8. 2009. -/
+def betriebszeitEingehalten (stichtag : Datum) (heimMin betriebMin normalMin : Nat) (taeglich : Option Bool) : Option Wertung :=
+  if !gilt seit2009 stichtag then none
+  else some (if normalMin < heimMin + betriebMin then .nein
+    else match taeglich with
+      | some b => Wertung.ofBool b
+      | none => .offen)
 
-/-- Bei 40 Stunden Normalarbeitszeit und 38 Stunden im Betrieb sind zwei Stunden Heimarbeit möglich, eine Minute mehr nicht. -/
+/-- Bei 40 Stunden Normalarbeitszeit und 38 Stunden im Betrieb passen zwei Stunden in die Woche, eine Minute mehr nicht; ob sie
+    zulässig sind, hängt noch an der Grenze je Tag. -/
 theorem betriebsangehoerige_grenze :
-    betriebszeitEingehalten ⟨2027, 1, 1⟩ 120 2280 2400 = some true ∧
-    betriebszeitEingehalten ⟨2027, 1, 1⟩ 121 2280 2400 = some false := by decide
+    betriebszeitEingehalten ⟨2027, 1, 1⟩ 120 2280 2400 (some true) = some .ja ∧
+    betriebszeitEingehalten ⟨2027, 1, 1⟩ 120 2280 2400 none = some .offen ∧
+    betriebszeitEingehalten ⟨2027, 1, 1⟩ 120 2280 2400 (some false) = some .nein ∧
+    betriebszeitEingehalten ⟨2027, 1, 1⟩ 121 2280 2400 (some true) = some .nein ∧
+    betriebszeitEingehalten ⟨2027, 1, 1⟩ 121 2280 2400 none = some .nein ∧
+    betriebszeitEingehalten ⟨2009, 7, 31⟩ 0 0 0 none = none := by decide
 
 /-! ## Verbote und Anzeigen (§ 17) -/
 
