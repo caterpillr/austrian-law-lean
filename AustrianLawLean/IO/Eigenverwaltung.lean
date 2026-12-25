@@ -144,14 +144,14 @@ theorem io_eigenverwaltung_unterschrift :
 /-- Frühestes und spätestes Ende einer Frist von `n` Tagen ab der Bekanntmachung. -/
 def nTage (bekanntmachung : Datum) (n : Nat) : Ende := Ende.aus (bekanntmachung.plusTage n).toTag (tagesfristEnde (argKalender .offen) (wirkungsbeginn bekanntmachung).toTag n)
 
-/-- § 170 Abs 1 Z 3: Frühestes und spätestes Ende der Annahmefrist: 90 Tage, vom 5. April 2020 bis zum 30. Juni 2021 120 Tage („Die Frist des § 170 Abs. 1 Z 3 IO beträgt 120 Tage.“, § 7 Abs 4 2. COVID-19-JuBG). Lesart:
-    Die 120 Tage gelten auch für eine am 5. April noch laufende Frist; reicht die längere Frist über den 30. Juni 2021 hinaus, ist zwischen beiden offen (§ 7 tritt mit diesem Tag außer Kraft, § 17 Abs 8, `NOR40235191`).
+/-- § 170 Abs 1 Z 3: Frühestes und spätestes Ende der Annahmefrist: 90 Tage, vom 5. April 2020 bis zum 29. Juni 2021 120 Tage („Die Frist des § 170 Abs. 1 Z 3 IO beträgt 120 Tage.“, § 7 Abs 4 2. COVID-19-JuBG). Lesart:
+    Die 120 Tage gelten auch für eine am 5. April noch laufende Frist; reicht die längere Frist über den 29. Juni 2021 hinaus, ist zwischen beiden offen (§ 7 tritt „mit 30. Juni 2021 außer Kraft“, § 17 Abs 8, `NOR40235191`, also nicht „mit Ablauf“; ob er am 30. Juni noch gilt, ist offen).
     * @key 20011115/p7/abs4 -/
 def annahmefrist170 (bekanntmachung : Datum) : Ende :=
   let alt := nTage bekanntmachung 90
   let neu := nTage bekanntmachung 120
   if alt.spaet < AustrianLawLean.AVG.Fristen.tagNr 2020 4 5 || AustrianLawLean.AVG.Fristen.tagNr 2021 6 30 < bekanntmachung.toTag then alt
-  else if neu.spaet ≤ AustrianLawLean.AVG.Fristen.tagNr 2021 6 30 then neu
+  else if neu.spaet ≤ AustrianLawLean.AVG.Fristen.tagNr 2021 6 29 then neu
   else Ende.aus (min alt.frueh neu.frueh) (max alt.spaet neu.spaet)
 
 /-- § 170 Abs 1 Z 3: Ist die Eigenverwaltung am Tag `heute` zu entziehen, weil der Plan nicht rechtzeitig angenommen wurde? `angenommen`: Tag der Annahme durch die Gläubiger.
@@ -283,15 +283,15 @@ example :
     zuSpaetAngenommen ⟨2020, 2, 1⟩ ⟨2020, 6, 3⟩ none = .ja ∧ zuSpaetAngenommen ⟨2019, 12, 1⟩ ⟨2020, 3, 4⟩ none = .ja ∧ zuSpaetAngenommen ⟨2021, 1, 4⟩ ⟨2021, 5, 4⟩ none = .nein ∧ zuSpaetAngenommen ⟨2021, 1, 4⟩ ⟨2021, 5, 8⟩ none = .ja ∧
     zuSpaetAngenommen ⟨2021, 7, 1⟩ ⟨2021, 10, 4⟩ none = .ja := by decide +kernel
 
-/-- Ränder der 120 Tage: Die 90 Tage enden vor dem 5. April (3. Jänner 2020) oder nicht (4. Jänner); die 120 Tage reichen bis zum 30. Juni 2021 (1. März 2021) oder darüber hinaus (2. März 2021: `offen`). -/
+/-- Ränder der 120 Tage: Die 90 Tage enden vor dem 5. April (3. Jänner 2020) oder nicht (4. Jänner); die 120 Tage reichen bis zum 29. Juni 2021 (28. Februar 2021) oder darüber hinaus (1. März 2021: `offen`). -/
 example :
     zuSpaetAngenommen ⟨2020, 1, 3⟩ ⟨2020, 4, 4⟩ none = .ja ∧
     zuSpaetAngenommen ⟨2020, 1, 4⟩ ⟨2020, 4, 7⟩ none = .nein ∧
-    zuSpaetAngenommen ⟨2021, 3, 1⟩ ⟨2021, 6, 1⟩ none = .nein ∧
-    zuSpaetAngenommen ⟨2021, 3, 1⟩ ⟨2021, 7, 1⟩ none = .ja ∧
-    zuSpaetAngenommen ⟨2021, 3, 2⟩ ⟨2021, 6, 15⟩ none = .offen := by decide +kernel
+    zuSpaetAngenommen ⟨2021, 2, 28⟩ ⟨2021, 6, 1⟩ none = .nein ∧
+    zuSpaetAngenommen ⟨2021, 2, 28⟩ ⟨2021, 7, 1⟩ none = .ja ∧
+    zuSpaetAngenommen ⟨2021, 3, 1⟩ ⟨2021, 6, 15⟩ none = .offen := by decide +kernel
 
-/-- Bekanntmachung am 30. Juni 2021, dem letzten Tag des § 7: Zwischen den 90 und den 120 Tagen `offen`. -/
+/-- Bekanntmachung am 30. Juni 2021, ob § 7 an diesem Tag noch gilt, ist offen: Zwischen den 90 und den 120 Tagen `offen`. -/
 example :
     zuSpaetAngenommen ⟨2021, 6, 30⟩ ⟨2021, 10, 4⟩ none = .offen := by decide +kernel
 

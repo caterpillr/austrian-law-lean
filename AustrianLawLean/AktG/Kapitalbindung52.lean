@@ -586,4 +586,9 @@ theorem vorweg_schwelle_ag53 :
     verteilung53 ⟨2026, 1, 1⟩ false 365 365 6100 [a, b] = some (.eindeutig { betraege := [4050, 2050], rest := 0 }) := by
   decide
 
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    klageRechtzeitig56 argKalender ⟨2015, 4, 1⟩ ⟨2020, 5, 11⟩ = some .ja ∧
+    klageRechtzeitig56 argKalender ⟨2015, 4, 1⟩ ⟨2020, 5, 12⟩ = some .nein := by decide +kernel
+
 end AustrianLawLean.AktG.Kapitalbindung52

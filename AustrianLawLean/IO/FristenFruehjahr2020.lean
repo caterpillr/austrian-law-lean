@@ -17,6 +17,10 @@ Geltung: § 17 des Gesetzes (`NOR40222521`, seit 2021 `NOR40235191`: §§ 6, 7 u
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Befunde
+
+* **Befund:** War eine Tagesfrist in einem Insolvenzverfahren schon unterbrochen, beginnt sie am 4. April 2020 von vorne und wartet nicht bis Mai (`insolvenzfrist_2020_beispiele`).
+
 ## Annahmen
 
 * Die Frist läuft nach Tagen (§ 125 Abs 1 ZPO) und ist eine verfahrensrechtliche Frist in einem Insolvenzverfahren; Leistungsfristen und Klagefristen

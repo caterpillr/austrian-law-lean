@@ -333,13 +333,18 @@ def anspruchBleibt (k : Fristkalender) (rechtskraft tag : Datum) (anerkanntOderG
   if anerkanntOderGeltendGemacht then inJahresfrist95 k rechtskraft tag hemmungBehauptet else .nein
 
 /-- Befund: Nach Ablauf des Jahres bleibt der Anspruch ohne behauptete Hemmung oder Unterbrechung nie bestehen, für jeden Kalender und jede Rechtskraft: `tag` liegt nach
-    dem rechnerischen Ende (`hr`) und nach dem spätesten Ende der Verschiebung (`hs`); das Jahr endet 2000 oder später, die Rechtskraft liegt am 30. April 2020 oder später (davor zählt
-    die Hemmung nach § 2 1. COVID-19-JuBG mit). -/
+    dem rechnerischen Ende (`hr`) und nach dem spätesten Ende der Verschiebung (`hs`); das Jahr endet 2000 oder später. Die Voraussetzung `hc`: Die Rechtskraft liegt am
+    30. April 2020 oder später, oder das Jahr ist samt Verschiebung vor dem 22. März 2020 abgelaufen. Sonst kann die Hemmung nach § 2 1. COVID-19-JuBG mitzählen. -/
 theorem aufteilung_nach_einem_jahr_erloschen (k : Fristkalender) (r t : Datum) (b : Bool)
     (h2000 : 2000 ≤ (jahresEnde95 r).jahr) (hr : Datum.lt (jahresEnde95 r) t = true)
-    (hs : (Regel.zivilrecht.ende k (jahresEnde95 r).toTag).spaet < t.toTag) (hc : AustrianLawLean.AHG.Haftung.covidBis ≤ r.toTag) :
+    (hs : (Regel.zivilrecht.ende k (jahresEnde95 r).toTag).spaet < t.toTag) (hc : AustrianLawLean.AHG.Haftung.covidBis ≤ r.toTag ∨
+      (Regel.zivilrecht.ende k (jahresEnde95 r).toTag).spaet < AustrianLawLean.AHG.Haftung.covidVon) :
     anspruchBleibt k r t b false = .nein := by
-  cases b <;> simp [anspruchBleibt, inJahresfrist95, ABGB.VerjaehrungKlage.covid_ohne_bedeutung k r (jahresEnde95 r) t hc, Grundlagen.MaterielleFrist.neinWirdOffen, Grundlagen.MaterielleFrist.nach_verschiebung_abgelaufen k _ t h2000 hr hs]
+  have hk : ABGB.VerjaehrungKlage.inKlagefrist k r (jahresEnde95 r) t = Grundlagen.MaterielleFrist.inFrist k (jahresEnde95 r) t := by
+    cases hc with
+    | inl h => exact ABGB.VerjaehrungKlage.covid_ohne_bedeutung k r (jahresEnde95 r) t h
+    | inr h => exact ABGB.VerjaehrungKlage.covid_ohne_bedeutung_davor k r (jahresEnde95 r) t h
+  cases b <;> simp [anspruchBleibt, inJahresfrist95, hk, Grundlagen.MaterielleFrist.neinWirdOffen, Grundlagen.MaterielleFrist.nach_verschiebung_abgelaufen k _ t h2000 hr hs]
 
 /-- Befund (§ 1497 ABGB analog, OGH RS0034613): Ist eine Hemmung oder Unterbrechung behauptet, sagt das Modell bei einem
     anerkannten oder geltend gemachten Anspruch nie, er sei erloschen, für jeden Kalender und jeden Tag. -/

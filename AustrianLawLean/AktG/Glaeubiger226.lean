@@ -2,6 +2,7 @@ import AustrianLawLean.AktG.Ueberpruefung225c
 import AustrianLawLean.GmbHG.Verschmelzung96
 import AustrianLawLean.AktG.Vereinfacht231
 import AustrianLawLean.AktG.Verteilung212
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aktiengesellschaft: Gläubigerschutz, Haftung und Anfechtung nach der Verschmelzung (§§ 226 bis 230 AktG)
@@ -92,6 +93,7 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §226‘ 11 Treffer, �
 * **Sicherheit nur bei rechtzeitiger Meldung und Gefährdung (`sicherheit_226`).**
 * **Vorstand und Aufsichtsrat haften, wenn sie ihre Sorgfalt nicht beweisen; gehören alle Aktien der übernehmenden Gesellschaft, nicht gegenüber der untergehenden Gesellschaft und ihrem Aktionär (`haftung_227`).**
 * **Fünf Jahre ab der Bekanntmachung der Eintragung, nicht ab Kenntnis (`verjaehrung_227`).**
+* **Befund:** Die fünf Jahre Verjährung werden um die Frühjahrspause 2020 verlängert: Wer die Verschmelzung im März 2020 bekannt gemacht fand, hat bis Ende April 2025 Zeit (`verjaehrung_227`).
 * **Erst die Gläubiger, dann die Aktionäre; wer sich nicht meldet, geht leer aus (`verteilung_228`).**
 * **Reicht das Geld nicht einmal für die Einlagen, wird keine Nachzahlung errechnet (`verteilung_ungleiche_einlagen_228`).** Ob der Vertreter sie einfordern kann, ist offen; ausgewiesen wird nur, was jeder jedenfalls bekommt.
 * **Nach der Eintragung bleibt die Verschmelzung; neu anfechten kann man nach der Rechtsprechung nicht mehr (`anfechtung_230`).**
@@ -216,12 +218,13 @@ def ersatz227 (tag bereitstellung : Datum) (organ : Organ227) (geschaedigt : Ges
 def vereinigung227 (tag : Datum) (anspruchNach227OderAllgemeinAusVerschmelzung : Bool) : Option Ausgang :=
   seitTag fassung227 tag (if anspruchNach227OderAllgemeinAusVerschmelzung then .ausgeschlossen else .nichtGeregelt)
 
-/-- **§ 227 Abs 3 und § 229:** Rechtzeitig geltend gemacht? Fünf Jahre seit dem Tag, an dem die Eintragung als bekannt gemacht gilt (nicht seit der Kenntnis wie § 84 Abs 6); freie Tage nach § 903 ABGB. Danach nein, außer eine Straftat im Sinn des § 1489 Satz 2 ABGB kommt in Frage (dann offen, wie `SchaedlicherEinfluss.verjaehrungRechtzeitig101`).
+/-- **§ 227 Abs 3 und § 229:** Rechtzeitig geltend gemacht? Fünf Jahre seit dem Tag, an dem die Eintragung als bekannt gemacht gilt (nicht seit der Kenntnis wie § 84 Abs 6); freie Tage nach § 903 ABGB. Die Tage vom 22. März bis 30. April 2020 zählen nicht mit (§ 2 1. COVID-19-JuBG, `Grundlagen.HemmungFruehjahr2020`; OGH 4 Ob 210/23w zur Verjährung). Danach nein, außer eine Straftat im Sinn des § 1489 Satz 2 ABGB kommt in Frage (dann offen, wie `SchaedlicherEinfluss.verjaehrungRechtzeitig101`).
     * @key 10002070/p227/abs3
-    * @key 10002070/p229/t1 -/
+    * @key 10002070/p229/t1
+    * @key 20011087/p2/t1 -/
 def rechtzeitig227 (k : Fristkalender) (bekanntgemacht : Datum) (geltend : Datum) (straftat1489 : Wertung) : Option Wertung :=
   seitTag fassung227 bekanntgemacht
-    (match (Regel.zivilrecht.ende k (Datum.plusJahre bekanntgemacht 5).toTag).rechtzeitig geltend.toTag with
+    (match (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k bekanntgemacht (fun d => Datum.plusJahre d 5)).rechtzeitig geltend.toTag with
       | .ja => .ja
       | w => if straftat1489 = .nein then w else .offen)
 
@@ -424,11 +427,14 @@ theorem haftung_227 :
     vereinigung227 ⟨2026, 12, 25⟩ true = some .ausgeschlossen ∧
     vereinigung227 ⟨2026, 12, 25⟩ false = some .nichtGeregelt := by decide
 
-/-- **§ 227 Abs 3:** Bekanntmachung 10. März 2020: am 10. März 2025 noch rechtzeitig, danach nein (mit möglicher Straftat offen). Vor 1996 keine Antwort. -/
+/-- **§ 227 Abs 3:** Bekanntmachung 10. März 2020: Die fünf Jahre enden rechnerisch am 10. März 2025, mit den 40 Tagen des § 2 1. COVID-19-JuBG am Dienstag nach Ostern,
+    22. April 2025 (der 19. ist der Karsamstag): am 11. März 2025 noch rechtzeitig, am 22. April auch, am 23. nein (mit möglicher Straftat offen). Vor 1996 keine Antwort. -/
 theorem verjaehrung_227 :
     rechtzeitig227 (argKalender .offen) ⟨2020, 3, 10⟩ ⟨2025, 3, 10⟩ .nein = some .ja ∧
-    rechtzeitig227 (argKalender .offen) ⟨2020, 3, 10⟩ ⟨2025, 3, 11⟩ .nein = some .nein ∧
-    rechtzeitig227 (argKalender .offen) ⟨2020, 3, 10⟩ ⟨2025, 3, 11⟩ .ja = some .offen ∧
+    rechtzeitig227 (argKalender .offen) ⟨2020, 3, 10⟩ ⟨2025, 3, 11⟩ .nein = some .ja ∧
+    rechtzeitig227 (argKalender .offen) ⟨2020, 3, 10⟩ ⟨2025, 4, 22⟩ .nein = some .ja ∧
+    rechtzeitig227 (argKalender .offen) ⟨2020, 3, 10⟩ ⟨2025, 4, 23⟩ .nein = some .nein ∧
+    rechtzeitig227 (argKalender .offen) ⟨2020, 3, 10⟩ ⟨2025, 4, 23⟩ .ja = some .offen ∧
     rechtzeitig227 (argKalender .offen) ⟨2020, 3, 10⟩ ⟨2025, 3, 10⟩ .ja = some .ja ∧
     rechtzeitig227 (argKalender .offen) ⟨1996, 6, 30⟩ ⟨2001, 6, 30⟩ .nein = none := by
   decide +kernel

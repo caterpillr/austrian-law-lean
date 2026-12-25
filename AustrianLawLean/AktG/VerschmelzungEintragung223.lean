@@ -528,4 +528,9 @@ theorem fassung225a_grenzen :
     umtausch225a ⟨1996, 6, 30⟩ false .p67 = none ∧ umtausch225a ⟨1996, 7, 1⟩ false .p67 = some .besteht ∧
     anfechtungsgrund225b ⟨1996, 6, 30⟩ .andere = none ∧ anfechtungsgrund225b ⟨1996, 7, 1⟩ .andere = some .nichtGeregelt := by decide +kernel
 
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    klagemonatEnde225 argKalender (kt 2020 3 2) = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 5 12) ∧
+    klagemonatEnde225 argKalender (kt 2020 2 19) = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 3 19) := by decide +kernel
+
 end AustrianLawLean.AktG.VerschmelzungEintragung223

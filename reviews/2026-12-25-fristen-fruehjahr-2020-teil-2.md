@@ -10,7 +10,7 @@ Bericht vom 25. Dezember 2026. Folge zu `reviews/2026-12-25-fristen-fruehjahr-20
 
 § 12 2. COVID-19-JuBG (`NOR40222516`): §§ 2 und 8 1. COVID-19-JuBG „gelten auch für die Frist für ein Gesuch um Eintragung eines Rechtes oder einer Löschung, für die eine Rangordnung angemerkt worden ist“.
 
-§ 7 1. COVID-19-JuBG betrifft Unterhaltsvorschüsse, nicht die Insolvenz (der Auftrag nannte ihn). § 5 1. COVID-19-JuBG (Mahnung und Verzug nach § 156a Abs 1 IO) ist keine Frist und nicht umgesetzt.
+§ 7 1. COVID-19-JuBG betrifft Unterhaltsvorschüsse, nicht die Insolvenz. § 5 1. COVID-19-JuBG (Mahnung und Verzug nach § 156a Abs 1 IO) ist keine Frist und nicht umgesetzt.
 
 ## Umsetzung
 
@@ -23,7 +23,8 @@ Lesarten, die im Ergebnis sichtbar sind:
 * Ein rechnerisches Ende am 21. März, das erst verschoben in den Zeitraum fällt: beide Lesarten, dazwischen `offen`.
 * Wo auch § 1 (Neubeginn) in Betracht kommt (Einspruch nach dem LiegTeilG, Erbantritt nach § 158 AußStrG, Rekursfrist im Grundbuch mit Anmerkung und Klage), gilt bis zum Ende nach § 2 `rechtzeitig`, nach dem Ende nach § 1 `verspätet`, dazwischen `offen`.
 * § 12 2. JuBG für eine am 5. April schon abgelaufene Rangordnungsfrist: `offen`.
-* § 7 Abs 4: auch für am 5. April laufende Fristen (Annahme); reicht die längere Frist über den 30. Juni 2021 hinaus, `offen`.
+* § 7 Abs 4: auch für am 5. April laufende Fristen (Annahme); reicht die längere Frist über den 29. Juni 2021 hinaus, `offen`.
+* Ob § 2 eine Zehnjahresfrist hemmt (§ 534 Abs 3 ZPO, § 57 Abs 2 EheG), ließ OGH 4 Ob 199/22a Rz 22 offen: ohne und mit den 40 Tagen, dazwischen `offen`.
 
 ## Stellen
 
@@ -52,7 +53,20 @@ Lesarten, die im Ergebnis sichtbar sind:
 | EheG/Aufteilung | `inJahresfrist95` (auch EPG, Kredithaftung, § 382j EO) | Antrag, 1 Jahr | 2 | ja | ja |
 | EheG/Aufhebung | `klageRechtzeitig`, `klageNachVersaeumnis` | Klage | 2 | ja | ja |
 | GBG/Rekursverfahren | `klagerecht63MitZustellung`, neu `mitHemmung2020`, `klagerecht63Ab` | Anmerkung und Klage | 1 und 2 | ja | ja |
-| GBG/Loeschungsklage | neu `klagerecht63MitFristen` | Fristenden als Eingaben | – | – | herausgelöst |
+| GBG/Loeschungsklage | `fristen63`, `klagerecht63` | Anmerkung und Klage | 1 und 2 | ja | ja (beide Zählweisen, sonst `offen`) |
+| GBG/Streitanmerkung | `klage67InFrist` | Klage, 60 Tage | 2 | ja | ja |
+| WEG/Vorzugspfandrecht | `fristEnde27` | Klage, 6 Monate | 2 | ja | ja |
+| AktG/Ersatzansprueche134 | `geltendmachungRechtzeitig135` | Klage, 6 Monate | 2 | ja | ja |
+| AktG/SchaedlicherEinfluss | `verjaehrungRechtzeitig101` | Verjährung 5 Jahre | 2 | ja | ja |
+| GmbHG/Pflichten21 (auch § 79 AktG) | `erloeschensfristNach24` | Verjährung bzw. Erlöschen | 2 | ja | ja |
+| UGB/PruefungsberichtBestaetigungsvermerkHaftung (auch § 132 AktG) | `verjaehrt` | Verjährung 5 Jahre | 2 | ja | ja |
+| AktG/VerschmelzungGmbH234a | `verjaehrungEnde234b` | Verjährung 3 Jahre | 2 | ja | ja |
+| EO/Aufschiebung42 | `klagefristEnde44` | Klage, 14 Tage | 2 | ja | ja |
+| JN/Wahlgerichtsstand | `klagefrist87a` | Klage, 2 Jahre | 2 | ja | ja |
+| EheG/Scheidung, EPG/Aufloesung | `verschuldensklageZulaessig` | Klage, 6 Monate und 10 Jahre | 2 | ja | ja |
+| ZPO/RechtsbehelfGegenSchiedsspruch611 | `aufhebungsklageFristEnde611` | Klage, 3 Monate | 2 | ja | ja |
+| AktG/Glaeubiger226 | `rechtzeitig227` | Verjährung 5 Jahre | 2 | ja | ja |
+| IO/Anfechtungsanspruch | `jahresfristEnde` | Klage, 1 Jahr (§ 43 Abs 2 IO) | 2 | ja (17 Ob 5/23v) | ja |
 | GBG/RangordnungWirkung, RangordnungGesuch | `gesuchInFrist55`, `antrag57a` | Gesuch | 2 (§ 12 2. JuBG für §§ 55, 56) | ja | ja |
 | LiegTeilG/Aufforderung | `einspruchRechtzeitig` | Einspruch | 1 oder 2 | ja | ja |
 | AussStrG/Erbantrittsverfahren | `fristEnde158`, neu `fristEnde158Gehemmt`, `fristAbgelaufen158` | Anmeldung, 6 Monate | 1 oder 2 | ja | ja |
@@ -64,25 +78,32 @@ Lesarten, die im Ergebnis sichtbar sind:
 | IO/Abschoepfung, AbschoepfungObliegenheiten | Fristen aus dem Recht seit 2021 | | – | nein | nein |
 | IO/ZahlungsplanAenderung | `Ratenmahnung.hindertNicht` | Mahnfrist, § 198 IO | 1, 2 oder § 5: unklar | unklar | nein, offen |
 | IO/Entlohnung | `fortfuehrung` | Monat bis zur Vorlage | § 7 Abs 1 | unklar | nein, offen |
-| IO, Anfechtungsklage (§ 43 Abs 2) und Klage nach der Sanierungsplannichtigkeit | | Klagefristen | 2 | nicht geprüft | nein |
+| IO, Klage nach der Sanierungsplannichtigkeit | | Klagefrist | 2 | nicht geprüft | nein |
 | ArbVG (Anfechtung) | | Modul beschreibt die Fassung seit 1. Juli 2022 | – | nein | nein |
-| EPG (Verschuldensklage), JN `klagefrist87a`, EO `klagefristEnde44`, ZPO §§ 610, 611 (Dreimonatsfrist), LandesVergabe, GSpG | weitere Klage- und Antragsfristen | 2 | möglich | **nein, offen** |
+| LandesVergabe, `GSpG/Spielbank`, IO-Antragsfristen (AbschoepfungObliegenheiten, AbschoepfungGlaeubiger), allgemeine Verjährungsfristen über `Grundlagen.MaterielleFrist` | Klage-, Antrags- und Verjährungsfristen | | 2 | möglich | nein, offen (Vorbehalt im Kopf, `GSpG/Spielbank` ohne) |
 | KlGG | | behandelt COVID bereits mit `offen` | 2 | ja | nein |
+
+Die Liste ist nicht vollständig: Sie stammt aus Signaturen und Namenssuche.
 
 ## Geänderte veröffentlichte Ergebnisse
 
 | Modul / Norm | Vorher | Nachher | Bestimmung |
 |---|---|---|---|
-| Wiederaufnahmsklage532 und SchiedsspruchsG § 611 Z 6, Rechtskraft 1. 3. 2016, Zehnjahresgrenze | 3. 3. 2026 ausgeschlossen | Ende 10. 4. 2026 | § 2 |
+| Wiederaufnahmsklage532 und ZPO § 611 Z 6, Rechtskraft 1. 3. 2016, Zehnjahresgrenze | 3. 3. 2026 ausgeschlossen | 2. 3. bis 10. 4. 2026 `offen` (4 Ob 199/22a) | § 2 |
+| GmbHG §§ 30f, 33, 52, 64, 83 (`Aufsichtsrat30a`, `Aufsichtsrat30k`, `Kapitalerhoehung52`, `Stammeinlagen61`, `Kapitalerhaltung82`), AktG § 197 (`Anfechtung195.klageRechtzeitig197`), Beschluss 2. 3. 2020 | ohne nicht eingerechnete Tage (§ 197: bis Anfang April) | bis zu 40 Tage später (§ 197: 12. 5. 2020) | § 2 |
+| AktG § 227, bekannt gemacht 10. 3. 2020 | zu spät ab 11. 3. 2025 | rechtzeitig bis 22. 4. 2025 | § 2 |
+| GBG `klagerecht63`, `klage67InFrist`; § 27 WEG, § 135 AktG, EO § 44, JN § 87a, ZPO § 611 (drei Monate), § 43 Abs 2 IO, §§ 101, 79, 132, 234b AktG, § 24 GmbHG, § 275 UGB, § 57 EheG, § 16 EPG | ohne nicht eingerechnete Tage | bis zu 40 Tage später oder `offen` | § 2 |
+| § 57 Abs 2 EheG, § 16 EPG (zehn Jahre über das Frühjahr 2020, z. B. Eintritt 5. 5. 2017, Klage 7. 5. 2027) | `nein` | `offen` (bis 14. 6. 2027) | § 2, 4 Ob 199/22a |
 | Aufsichtsrat30k, Verjährung ab 6. 4. 2018 | Ende 6. 4. 2023 | 16. 5. 2023 | § 2 |
 | Satzungsaenderung145, Eintragung 15. 3. 2019 | Änderung ab 18. 3. 2024 | ab 25. 4. 2024 | § 2 |
 | Kredithaftung, Rechtskraft 2. 3. 2020 | 3. 3. 2021 verspätet | Ende 12. 4. 2021 | § 2 |
 | GBG `klagerecht63MitZustellung`, Zustellung 2. 3. 2020 (Anmerkung 2. 6., Klage 2. 6.) | erloschen | offen | §§ 1, 2 |
 | Fristen mit Beginn oder Ende im Frühjahr 2020 in allen oben geänderten Modulen | ohne nicht eingerechnete Tage | bis zu 40 Tage später oder `offen` | § 2 |
 | IO-Parteienfristen, die am 22. März 2020 noch liefen (Beispiel: 14 Tage ab 7. März) | Ende 23. März | Ende 20. April | § 7 Abs 1 2. JuBG |
+| Eigenverwaltung, Bekanntmachung 1. 3. 2021, Annahme am 15. 6. | rechtzeitig (120 Tage) | `offen` (§ 7 außer Kraft „mit 30. Juni 2021“) | § 7 Abs 4 2. JuBG |
 | Eigenverwaltung, Bekanntmachung 1. 2. 2020 | zu spät ab Anfang Mai | zu spät ab 3. Juni | § 7 Abs 4 2. JuBG |
 
-Signaturen: `EheG.Aufteilung.aufteilung_nach_einem_jahr_erloschen` und die gleichnamigen Sätze in EPG und `nach_einem_jahr_erloschen` setzen jetzt eine Rechtskraft ab 30. April 2020 voraus (`hc`); `GBG.Rekursverfahren.klagerecht63MitZustellung_ende` setzt voraus, dass die Hemmung nichts ändert.
+Signaturen: `EheG.Aufteilung.aufteilung_nach_einem_jahr_erloschen` und die gleichnamigen Sätze in EPG und `nach_einem_jahr_erloschen` setzen jetzt eine Rechtskraft ab 30. April 2020 oder ein Jahresende vor dem 22. März 2020 voraus (`hc`); `GBG.Rekursverfahren.klagerecht63MitZustellung_ende` hat nur noch die Voraussetzungen `hr` und `hg`; `EheG.Scheidung.verschuldensklage_nach_zehn_jahren_nie` und `EPG.Aufloesung.verschuldensklage_nach_zehn_jahren_nie` setzen voraus, dass die zehn Jahre nicht in das Frühjahr 2020 reichen (`hc`).
 
 ## Rechtsprechung
 
@@ -90,7 +111,9 @@ Abgefragt am 25. Dezember 2026, Justiz, Volltexte: »2. COVID-19-JuBG Insolvenzv
 
 * 4 Ob 210/23w, Rz 15: »jener Fristteil, der bei Beginn der Hemmung offen war, nach Wegfall der Hemmung noch ablaufen; Fristen, die während des Hemmungszeitraums ausgelöst werden, beginnen erst nach Wegfall der Hemmung in voller Länge zu laufen«; die Entscheidung zählt Verjährungsfristen dazu (auch 6 Ob 81/24s).
 * 10 ObS 141/20p: die Klagefrist nach § 67 Abs 2 ASGG ist nur nach § 2 gehemmt, nicht nach § 1 unterbrochen.
-* 4 Ob 199/22a: § 2 gilt wegen der Richtlinie nicht für die absolute Frist des § 13 PHG. Für die übrigen absoluten Fristen (etwa § 534 Abs 3 ZPO) ist das Modell beim Wortlaut geblieben.
+* 4 Ob 199/22a: § 2 gilt wegen der Richtlinie nicht für die absolute Frist des § 13 PHG. Ob § 2 sonst eine Zehnjahresfrist hemmt, ließ die Entscheidung Rz 22 offen (»Diese Frage braucht hier jedoch nicht abschließend geklärt werden«): § 534 Abs 3 ZPO und § 57 Abs 2 EheG rechnen darum `offen`. Die zehnjährige Frist des § 6 AHG und die 30 Jahre nach ABGB bleiben wie auf main.
+* 17 Ob 5/23v, Rz 50: rechnet bei der Frist des § 43 Abs 2 IO die Hemmung nach §§ 1 f COVID-19-JuBG mit.
+* 8 Ob 99/25d: die 40 Tage bei der Verjährung nach § 44 AktG (im Volltext vom Review gelesen).
 
 ## Mutation
 
@@ -111,9 +134,14 @@ Abgefragt am 25. Dezember 2026, Justiz, Volltexte: »2. COVID-19-JuBG Insolvenzv
 
 `WEG/Minderheit.antragsfristEnde` hat keinen gültigen Werkzeugmutanten. Nicht mutiert: die Weiterleitungen in `AHG/Haftung` und `ABGB/VerjaehrungKlage`.
 
+### Nach dem Review
+
+`tools/mutiere.py -j 1` auf die bei der Erledigung geänderten und neuen Definitionen: 243 gültige Mutanten, 198 getötet, 45 überlebt. Diese Läufe ersetzen für die betroffenen Definitionen die Zahlen oben; die Aufstellung steht in der Erledigung des Reviews.
+
 ## Nicht geprüft
 
 * Kein Gate, kein Vollbau. Gebaut wurden die geänderten Module und ihre direkten Aufrufer mit `--wfail`; mittelbare Aufrufer nicht.
-* Module der Zeile „nein, offen“ in der Tabelle: ihre Fristen aus dem Frühjahr 2020 sind weiterhin ohne Hemmung gerechnet.
+* Die Klage nach der Sanierungsplannichtigkeit.
+* Module mit „nein, offen“ in der Tabelle: ihre Fristen aus dem Frühjahr 2020 sind weiterhin ohne Hemmung gerechnet.
 * Die Verordnungsermächtigung des § 8 1. JuBG (keine verlängernde Verordnung gefunden, aus dem ersten Bericht übernommen).
 * Sondervorschriften für das Disziplinarverfahren der NO.

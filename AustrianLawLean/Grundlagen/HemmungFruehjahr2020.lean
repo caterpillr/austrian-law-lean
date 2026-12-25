@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Hemmung der Klage- und Antragsfristen im Frühjahr 2020 (§ 2 1. COVID-19-JuBG)
@@ -7,7 +8,7 @@ Ein gemeinsamer Baustein für die Fristen, binnen deren bei Gericht zu klagen, e
 22. März bis 30. April 2020 wird nicht eingerechnet. Die Frist wird dadurch um höchstens 40 Tage länger; die Unterbrechung der verfahrensrechtlichen
 Fristen (§ 1) ist eine andere Regel (`Grundlagen.GerichtsfristFruehjahr2020`).
 
-Fassung: RIS, Fassung vom 1. April 2020 (§ 2 bis 30. Dezember 2020 unverändert), CC BY 4.0. 1. COVID-19-Justiz-Begleitgesetz § 2 (`NOR40221458`).
+Fassung: RIS, Fassung vom 1. April 2020, CC BY 4.0 (§ 2 galt in dieser Fassung unverändert bis zum Außerkrafttreten am 30. Juni 2023). 1. COVID-19-Justiz-Begleitgesetz § 2 (`NOR40221458`).
 
 Geltung: § 12 (`NOR40221468`): in Kraft mit Ablauf des Tages der Kundmachung, 22. März 2020. Das Gesetz ist außer Kraft; für Fristen aus dem Frühjahr 2020 bleibt die Regel maßgebend.
 
@@ -20,7 +21,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **4 Ob 210/23w** (`ECLI:AT:OGH0002:2023:0040OB00210.23W.1121.000`, zu einer Verjährungsfrist): »Fristen, die während des Hemmungszeitraums ausgelöst
   werden, beginnen erst nach Wegfall der Hemmung in voller Länge zu laufen« (unter Berufung auf die Lehre); »bei laufenden Fristen, die während des oder nach
-  dem laufenden Hemmungszeitraum enden, muss jener Fristteil, der bei Beginn der Hemmung offen war, nach Wegfall der Hemmung noch ablaufen«.
+  dem […] laufenden Hemmungszeitraum enden, muss jener Fristteil, der bei Beginn der Hemmung offen war, nach Wegfall der Hemmung noch ablaufen«.
   Einordnung: So rechnet der Baustein.
 
 ## Spannungen
@@ -51,7 +52,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 1. COVID-19-JuBG (Hemmung der Klage- und Antragsfristen vom 22. März bis 30. April 2020) | `hemmung_2020_beispiele`, `tage_le_vierzig`, `tage_nach_dem_30_april`
+-- Modultabelle: § 2 1. COVID-19-JuBG (Hemmung der Klage- und Antragsfristen vom 22. März bis 30. April 2020) | `hemmung_2020_beispiele`, `tage_le_vierzig`, `tage_nach_dem_30_april`, `enden_2020_beispiele`
 
 namespace AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
@@ -88,6 +89,33 @@ def endeMonate (r : Regel) (k : Fristkalender) (beginn : AustrianLawLean.Grundla
     let neu := r.ende k (max (plus ⟨2020, 4, 30⟩).toTag (plus beginn).toTag)
     Ende.aus (min e.frueh neu.frueh) (max e.spaet neu.spaet)
   else e
+
+/-- **§ 2 für Datumsrechnungen:** die beiden rechnerischen letzten Tage einer Frist mit dem Beginn `beginn` und dem rechnerischen Ende `e`, mit der engeren und
+    der weiteren Zählung der nicht eingerechneten Tage (`tageMit`). Eine Frist, die vor dem 1. März 2020 endet oder erst am 30. April 2020 beginnt, bleibt.
+    * @key 20011087/p2/t1 -/
+def enden (k : Fristkalender) (beginn e : AustrianLawLean.Grundlagen.Datum) : AustrianLawLean.Grundlagen.Datum × AustrianLawLean.Grundlagen.Datum :=
+  if AustrianLawLean.Grundlagen.Datum.lt e ⟨2020, 3, 1⟩ || AustrianLawLean.Grundlagen.Datum.le ⟨2020, 4, 30⟩ beginn then (e, e)
+  else
+    (AustrianLawLean.Grundlagen.Datum.ofTag (e.toTag + tageMit .zivilrecht k false false beginn.toTag e.toTag),
+     AustrianLawLean.Grundlagen.Datum.ofTag (e.toTag + tageMit .zivilrecht k false true beginn.toTag e.toTag))
+
+/-- **§ 2 für Monats- und Jahresfristen als Datum:** wie `enden` mit dem rechnerischen Ende `plus beginn`; beginnt die Frist im Zeitraum, kommt die zweite
+    Rechnung (die ganze Frist ab dem 30. April 2020) dazu.
+    * @key 20011087/p2/t1 -/
+def endenMonate (k : Fristkalender) (beginn : AustrianLawLean.Grundlagen.Datum)
+    (plus : AustrianLawLean.Grundlagen.Datum → AustrianLawLean.Grundlagen.Datum) : AustrianLawLean.Grundlagen.Datum × AustrianLawLean.Grundlagen.Datum :=
+  let p := enden k beginn (plus beginn)
+  if AustrianLawLean.Grundlagen.Datum.le ⟨2020, 3, 22⟩ beginn && AustrianLawLean.Grundlagen.Datum.lt beginn ⟨2020, 4, 30⟩ then
+    let neu := plus ⟨2020, 4, 30⟩
+    let n := if AustrianLawLean.Grundlagen.Datum.lt neu (plus beginn) then plus beginn else neu
+    (if AustrianLawLean.Grundlagen.Datum.lt n p.1 then n else p.1, if AustrianLawLean.Grundlagen.Datum.lt p.2 n then n else p.2)
+  else p
+
+/-- Ergebnis für beide rechnerischen Enden aus `enden`: stimmen die Antworten überein, gilt sie, sonst `offen`.
+    * Keine Stelle des Gesetzes; Hilfsfunktion zu § 2. -/
+def beideEnden (p : AustrianLawLean.Grundlagen.Datum × AustrianLawLean.Grundlagen.Datum)
+    (f : AustrianLawLean.Grundlagen.Datum → AustrianLawLean.Grundlagen.Wertung.Wertung) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if f p.1 = f p.2 then f p.1 else .offen
 
 /-- Die nicht eingerechneten Tage werden mit einem früheren Beginn und einem späteren Ende nie weniger. -/
 theorem tageMit_mono (r : Regel) (k : Fristkalender) (kf g : Bool) {beginn beginn' ende ende' : Nat} (hb : beginn' ≤ beginn) (he : ende ≤ ende') :
@@ -193,5 +221,27 @@ theorem hemmung_monatsfrist_beispiel :
     endeMonate .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ (fun d => d.plusMonate 1) = .am (tagNr 2020 5 12) ∧
     endeMonate .keine (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 22⟩ (fun d => d.plusMonate 1) = .offen (tagNr 2020 5 30) (tagNr 2020 5 31) := by
   decide +kernel
+
+/-- **Datumsrechnung nach § 2:** 60 Tage ab dem 20. Februar 2020 enden rechnerisch am 20. April (kein Zuschlag bei Beginn am 30. April; 40 Tage sonst);
+    Beginn 23. Februar mit Ende 24. März: am 3. Mai; Ende 21. März (Samstag): zwischen beiden Zählungen am 21. März oder 30. April. Beginn im Zeitraum (24. März,
+    ein Monat): 31. Mai mit den Tagen, 30. Mai neu ab dem 30. April: beide Enden. Vor März 2020 bleibt es. -/
+theorem enden_2020_beispiele :
+    enden (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 2, 23⟩ ⟨2020, 3, 24⟩ = (⟨2020, 5, 3⟩, ⟨2020, 5, 3⟩) ∧
+    enden (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 2, 20⟩ ⟨2020, 3, 21⟩ = (⟨2020, 3, 21⟩, ⟨2020, 4, 30⟩) ∧
+    enden (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 4, 30⟩ ⟨2020, 5, 30⟩ = (⟨2020, 5, 30⟩, ⟨2020, 5, 30⟩) ∧
+    enden (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2019, 12, 1⟩ ⟨2020, 2, 28⟩ = (⟨2020, 2, 28⟩, ⟨2020, 2, 28⟩) ∧
+    enden (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 4, 29⟩ ⟨2020, 5, 29⟩ = (⟨2020, 5, 30⟩, ⟨2020, 5, 30⟩) ∧
+    endenMonate (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 24⟩ (fun d => d.plusMonate 1) = (⟨2020, 5, 30⟩, ⟨2020, 5, 31⟩) ∧
+    endenMonate (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ (fun d => d.plusMonate 1) = (⟨2020, 5, 12⟩, ⟨2020, 5, 12⟩) := by
+  decide +kernel
+
+theorem beideEnden_beispiele :
+    beideEnden (⟨2020, 3, 21⟩, ⟨2020, 4, 30⟩) (fun d => if d = ⟨2020, 3, 21⟩ then .ja else .nein) = .offen ∧
+    beideEnden (⟨2020, 3, 21⟩, ⟨2020, 4, 30⟩) (fun _ => .nein) = .nein := by decide
+
+/-- Ränder des Beginns für Monatsfristen: am 21. März eine Rechnung, ab dem 22. März zwei. -/
+example :
+    endenMonate (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 21⟩ (fun d => AustrianLawLean.Grundlagen.Datum.plusMonate d 1) = (⟨2020, 5, 31⟩, ⟨2020, 5, 31⟩) ∧
+    endenMonate (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 22⟩ (fun d => AustrianLawLean.Grundlagen.Datum.plusMonate d 1) = (⟨2020, 5, 30⟩, ⟨2020, 5, 31⟩) := by decide +kernel
 
 end AustrianLawLean.Grundlagen.HemmungFruehjahr2020

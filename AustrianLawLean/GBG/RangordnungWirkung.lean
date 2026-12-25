@@ -74,6 +74,7 @@ löschen, die den Erwerber beeinträchtigen (`zuLoeschen57`, zwei Wertungen).
 
 ## Befunde
 
+* **Befund:** Wer im Frühjahr 2020 eine Rangordnung hatte, die vor der Kundmachung abgelaufen scheint, bekommt am verlängerten Tag `offen` statt `nein` (`gesuchInFrist55`).
 * **Ein Jahr, auch am 29. Februar (`jahresfrist_55`).**
 * **Ohne Vorlage kein Rang (`ohne_vorlage_kein_rang`):** Ausgenommen die Namensrangordnung (§ 57a).
 * **Insolvenz am selben Tag (`insolvenz_gleicher_tag`):** Nur eine vor dem Eröffnungstag errichtete Urkunde. Vor dem 1. August 2010 beschränkt nur der Konkurs.
@@ -118,12 +119,12 @@ def fristEnde55 (bewilligung : Datum) (imBeschlussGenannt : Option Datum) : Datu
 /-- §§ 55 Satz 1 und 56 Abs 1 Satz 1: Ist ein Gesuch an diesem Tag (Einlangen beim Gericht) noch innerhalb der Frist? Bis zum genannten Tag ja; ein freier
     letzter Tag rückt auf den nächsten Werktag (bei § 55 mitgesagt von OGH 5 Ob 56/22d; `fristGB` mit dem Rechtssatz RS0060996); danach nein.
     Im Frühjahr 2020 gelten die §§ 2 und 8 1. COVID-19-JuBG auch für diese Frist (§ 12 2. COVID-19-JuBG, `NOR40222516`): die Zeit vom 22. März bis 30. April wird nicht eingerechnet. Ob das
-    auch für eine Frist gilt, die vor dem Inkrafttreten des § 12 am 5. April schon abgelaufen war, ist offen.
+    auch für eine Frist gilt, die vor dem Inkrafttreten des § 12 am 5. April schon abgelaufen war (das nach `fristGB` verschobene Ende liegt vor dem 5. April), ist offen.
     * Stelle § 55 Satz 1, § 56 Abs 1 Satz 1. -/
 def gesuchInFrist55 (bewilligung : Datum) (imBeschlussGenannt : Option Datum) (gesuch : Datum) : Wertung :=
   let e := fristEnde55 bewilligung imBeschlussGenannt
   let gehemmt := fun guenstig => fristGB (tageSpaeter e (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) false guenstig bewilligung.toTag e.toTag)) gesuch
-  let abgelaufenVorKundmachung := Datum.lt e ⟨2020, 4, 5⟩ && Datum.le ⟨2020, 3, 22⟩ e
+  let abgelaufenVorKundmachung := Datum.le ⟨2020, 3, 22⟩ e && fristGB e ⟨2020, 4, 5⟩ == .nein
   if abgelaufenVorKundmachung then (if fristGB e gesuch = gehemmt true then fristGB e gesuch else .offen)
   else if gehemmt false = gehemmt true then gehemmt false else .offen
 
@@ -274,7 +275,9 @@ example :
     gesuchInFrist55 ⟨2019, 3, 21⟩ none ⟨2020, 3, 23⟩ = .ja ∧
     gesuchInFrist55 ⟨2019, 3, 21⟩ none ⟨2020, 4, 1⟩ = .offen ∧
     gesuchInFrist55 ⟨2019, 3, 22⟩ none ⟨2020, 4, 1⟩ = .offen ∧
-    gesuchInFrist55 ⟨2019, 4, 4⟩ none ⟨2020, 5, 14⟩ = .offen ∧
+    gesuchInFrist55 ⟨2019, 4, 4⟩ none ⟨2020, 5, 14⟩ = .ja ∧
+    gesuchInFrist55 ⟨2019, 4, 4⟩ none ⟨2020, 5, 18⟩ = .nein ∧
+    gesuchInFrist55 ⟨2019, 4, 2⟩ none ⟨2020, 5, 12⟩ = .offen ∧
     gesuchInFrist55 ⟨2019, 4, 5⟩ none ⟨2020, 5, 15⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.GBG.RangordnungWirkung

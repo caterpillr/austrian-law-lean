@@ -134,3 +134,41 @@ Klasse 1: 4 (Befunde 2, 3, 5, 6) · Klasse 2: 2 (1, 4) · Klasse 3: 2 (8, 9) · 
 * 11 (4): Befund fehlt, Fassungsangabe ungenau.
 
 **Urteil: nach kleinem Fix** (Befunde 1, 2, 3, 5, 6 ändern Ergebnisse; 4 mindestens als Vorbehalt).
+
+## Erledigung
+
+Stand 25. Dezember 2026. Alle elf Befunde am Normtext bzw. an der genannten Entscheidung geprüft; keiner abgelehnt. Keine Rechtsauskunft.
+
+1. **Zehnjahresfristen.** `zehnJahresEnde534` rechnet ohne und mit den 40 Tagen, dazwischen `offen`; 4 Ob 199/22a Rz 22 gelesen und im Kopf genannt. Ebenso § 611 Abs 2 Z 6 ZPO (über § 534) und § 57 Abs 2 EheG (mit § 16 EPG): neu `offen`, wo die zehn Jahre über das Frühjahr 2020 reichen. Die übrigen kurzen Verjährungsfristen dieses Zweigs sind nach 4 Ob 210/23w, 6 Ob 81/24s, 8 Ob 99/25d und 8 Ob 120/25t gedeckt. **Offen:** die zehnjährige Frist des § 6 AHG und die 30 Jahre nach ABGB rechnen wie auf main mit den Tagen, obwohl dieselbe Frage besteht.
+2. **§§ 63, 64 GBG.** `klagerecht63`, `fristen63` und `klagerecht63MitZustellung` rechnen über dieselbe Funktion `mitHemmung2020`; gehen die Zählweisen auseinander, `offen`.
+3. **§ 227 AktG.** Über `endeMonate`; 10. März 2020 bekannt gemacht: am 22. April 2025 rechtzeitig, am 23. zu spät.
+4. **Weitere Fristen.** Nachgezogen: § 67 GBG, § 27 WEG, §§ 135, 101, 79 (mit § 24 GmbHG), 132 (mit § 275 UGB) und 234b AktG, § 44 EO, § 87a JN, § 57 EheG und § 16 EPG, § 611 ZPO (drei Monate), § 43 Abs 2 IO. Vorbehalt statt Rechnung: `Grundlagen.MaterielleFrist`, `IO/AbschoepfungObliegenheiten`, `IO/AbschoepfungGlaeubiger`. LandesVergabe hatte schon einen. **Offen:** `GSpG/Spielbank` (nicht angefasst), die Klage nach der Sanierungsplannichtigkeit; die Liste ist nicht vollständig.
+5. **§ 12 2. COVID-19-JuBG.** Verglichen wird das verschobene Ende: Bewilligung am 4. April 2019 ergibt bis 14. Mai 2020 `ja`.
+6. **§ 7 Abs 4.** Letzter sicherer Tag ist der 29. Juni 2021; der 30. ist `offen`.
+7. **Bericht und CORRECTIONS.md** um die fehlenden Module und § 197 AktG ergänzt, ZPO § 611 berichtigt, der Verweis auf den Auftrag gestrichen.
+8. **§ 95 EheG, EPG.** Voraussetzung: Rechtskraft ab 30. April 2020 oder Jahresende samt Verschiebung vor dem 22. März 2020; dafür neu `ABGB.VerjaehrungKlage.covid_ohne_bedeutung_davor`.
+9. **Grenztage** für die fünf genannten Funktionen und `klageRechtzeitig44` ergänzt; Beispiel, dass die Voraussetzungen von `klagerecht63MitZustellung_ende` erfüllbar sind.
+10. **Zitat** aus 4 Ob 210/23w mit Auslassungszeichen.
+11. **Köpfe:** Befund in `IO/FristenFruehjahr2020`; Fassungsangabe berichtigt.
+
+**Geänderte Signaturen:** `klagerecht63MitZustellung_ende` (nur noch `hr`, `hg`), `verschuldensklage_nach_zehn_jahren_nie` in EheG und EPG (neu `hc`), `aufteilung_nach_einem_jahr_erloschen` und `nach_einem_jahr_erloschen` (schwächeres `hc`); `klagerecht63Ab` und `mitHemmung2020` liegen in `GBG/Loeschungsklage`; neu `enden`, `endenMonate`, `beideEnden`, `sechsMonatsEnden57`, `zehnJahresEnden57`.
+
+**Mutation** (`tools/mutiere.py -j 1`, geänderte und neue Definitionen): 243 gültige Mutanten, 198 getötet, 45 überlebt.
+
+| Modul | gültig | überlebt: Grund |
+|---|---|---|
+| HemmungFruehjahr2020 | 46 | 17: die Schranke in `enden` ist nur eine Abkürzung; an den oberen Rändern von `endenMonate` fallen beide Rechnungen zusammen; Karfreitag |
+| GBG/RangordnungWirkung | 24 | 8: Karfreitag; Ränder, an denen beide Zweige dasselbe liefern; nie erreichbare Wochenendtage |
+| GBG/Loeschungsklage | 27 | 7: Zählweisen nur auf Gleichheit verglichen; Karfreitag |
+| IO/Eigenverwaltung | 29 | 3: Schwellentage am Wochenende |
+| EO/Aufschiebung42 | 9 | 3: Karfreitag |
+| ZPO/Wiederaufnahmsklage532 | 7 | 2: Karfreitag |
+| ZPO/RechtsbehelfGegenSchiedsspruch611 | 6 | 1: das kleinste Ende ist immer das unverschobene |
+| GBG/Rekursverfahren | 5 | 1: die weite Zählung liegt zwischen der engen und dem Ende nach § 1 |
+| GBG/Streitanmerkung, UGB `verjaehrt`, JN | je 3 bis 4 | je 1: Karfreitag |
+| IO/Anfechtungsanspruch | 41 | 0 |
+| übrige (AktG Glaeubiger226, Ersatzansprueche134, SchaedlicherEinfluss, VerschmelzungGmbH234a, WEG, GmbHG, EheG) | 38 | 0 |
+
+Die Begründungen der Überlebenden sind durch Lesen gewonnen, nicht je Mutant nachgerechnet.
+
+**Nicht geprüft:** kein Gate, kein Vollbau; gebaut wurden die geänderten Module und ihre direkten Aufrufer mit `--wfail`.

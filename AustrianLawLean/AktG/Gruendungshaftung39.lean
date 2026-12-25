@@ -465,4 +465,9 @@ theorem verzicht_ohne_kapital_ag43 :
       zahlungsunfaehig := false, ueberschuldet := false, vergleichtSichMitGlaeubigern := false } = none := by
   decide
 
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    klageRechtzeitig44 argKalender ⟨2015, 4, 1⟩ ⟨2020, 5, 11⟩ = some .ja ∧
+    klageRechtzeitig44 argKalender ⟨2015, 4, 1⟩ ⟨2020, 5, 12⟩ = some .nein := by decide +kernel
+
 end AustrianLawLean.AktG.Gruendungshaftung39

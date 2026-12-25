@@ -84,6 +84,36 @@ theorem verjaehrt_nur_nach_ablauf (k : Fristkalender) (beginn letzterTag klage :
     simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at *
     omega
 
+/-- **Befund:** Ist die Frist samt Verschiebung vor dem 22. März 2020 abgelaufen, ändert das COVID-19-Gesetz nichts. -/
+theorem covid_ohne_bedeutung_davor (k : Fristkalender) (beginn ende tag : Datum) (h : (Regel.zivilrecht.ende k ende.toTag).spaet < covidVon) :
+    inKlagefrist k beginn ende tag = inFrist k ende tag := by
+  have h0 : ∀ kf g, Regel.zivilrecht.verschiebe k kf ende.toTag < covidVon → covidTage .zivilrecht k kf g beginn.toTag ende.toTag = 0 := fun kf g hv => by
+    have he : ende.toTag < covidVon := Nat.lt_of_le_of_lt (Grundlagen.Fristende.verschiebe_nie_frueher _ _ _ _) hv
+    unfold covidTage AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit
+    apply ite_eq_right
+    cases g
+    · exact Nat.not_le.mpr he
+    · exact Nat.not_le.mpr hv
+  have he : endeMitCovid k beginn.toTag ende.toTag = Regel.zivilrecht.ende k ende.toTag := by
+    unfold covidTage at h0
+    unfold Regel.ende at h
+    unfold endeMitCovid AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende Regel.ende Fristkalender.auswerten
+    have hle := Grundlagen.Fristende.ende_frueh_le_spaet .zivilrecht k ende.toTag
+    unfold Regel.ende at hle
+    cases hk : k.karfreitagNotifiziert <;> rw [hk] at h hle <;> dsimp only at h hle ⊢
+    · simp only [Ende.spaet] at h
+      simp [Ende.frueh, Ende.spaet, Ende.aus, h0 _ _ h]
+    · simp only [Ende.spaet] at h
+      simp [Ende.frueh, Ende.spaet, Ende.aus, h0 _ _ h]
+    · rw [aus_spaet] at h hle
+      rw [aus_frueh] at hle
+      simp only [h0 _ _ h, h0 _ _ (Nat.lt_of_le_of_lt hle h), Nat.add_zero, aus_frueh, aus_spaet]
+  unfold inKlagefrist inFrist
+  rw [he]
+  split
+  · rfl
+  · split <;> rfl
+
 /-- **Befund:** Beginnt die Frist am 30. April 2020 oder später, ändert das COVID-19-Gesetz nichts. -/
 theorem covid_ohne_bedeutung (k : Fristkalender) (beginn ende tag : Datum) (h : covidBis ≤ beginn.toTag) :
     inKlagefrist k beginn ende tag = inFrist k ende tag := by

@@ -49,6 +49,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 205 4/2, § 206 2/2, 
 
 ## Nicht modelliert
 
+* Die Hemmung der Antragsfristen nach § 2 1. COVID-19-JuBG (22. März bis 30. April 2020, `Grundlagen.HemmungFruehjahr2020`) rechnen die Fristen dieses Moduls nicht ein.
+
 * Höhe des Freibetrags, Zustellung nach § 205 Abs 2, weitergehende Ersatzansprüche, Unterhaltsvorschuss.
 
 Keine Rechtsauskunft. Siehe README.

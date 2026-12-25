@@ -928,4 +928,8 @@ theorem minderheit48_vertrag_null :
     minderheitErreicht48 0 3500000 none = some false ∧
     minderheitErreicht48 1 3500000 (some 1) = some true := by decide
 
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    fristendeNach48 .abgb903 (argKalender .offen) ⟨2019, 4, 1⟩ = .am (tagNr 2020 5 11) := by decide +kernel
+
 end AustrianLawLean.GmbHG.Minderheitsrechte45

@@ -1113,4 +1113,8 @@ theorem veroeffentlichung12_beispiele :
     fehlendeBestimmungen12 ⟨true, false, false, false⟩ = [.artDerBekanntmachungen] ∧
     fehlendeBestimmungen12 ⟨false, false, true, false⟩ = [.bestimmungenNachParagraph6Abs4] := by decide
 
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    fuenfJahreAbEintragungNach10 .abgb903 (argKalender .offen) ⟨2015, 4, 1⟩ = .am (tagNr 2020 5 11) := by decide +kernel
+
 end AustrianLawLean.GmbHG.Anmeldung9

@@ -264,10 +264,12 @@ def anspruchBleibt (k : Fristkalender) (rechtskraft tag : Datum) (anerkanntOderG
   EheG.Aufteilung.anspruchBleibt k rechtskraft tag anerkanntOderGeltendGemacht hemmungBehauptet
 
 /-- Befund: Nach Ablauf der Jahresfrist (rechnerisches Ende und spätestes Ende der Verschiebung) bleibt der Anspruch ohne
-    behauptete Hemmung oder Unterbrechung nie bestehen, wie auch immer er später anerkannt oder geltend gemacht wird; das Jahr endet 2000 oder später. -/
+    behauptete Hemmung oder Unterbrechung nie bestehen, wie auch immer er später anerkannt oder geltend gemacht wird; das Jahr endet 2000 oder später. Wie beim Ehegesetz setzt `hc` eine Rechtskraft ab dem 30. April 2020 voraus oder ein Jahr, das samt Verschiebung vor
+    dem 22. März 2020 abgelaufen ist. -/
 theorem nach_einem_jahr_erloschen (k : Fristkalender) (r t : Datum) (b : Bool)
     (h2000 : 2000 ≤ (EheG.Aufteilung.jahresEnde95 r).jahr) (hr : Datum.lt (EheG.Aufteilung.jahresEnde95 r) t = true)
-    (hs : (Regel.zivilrecht.ende k (EheG.Aufteilung.jahresEnde95 r).toTag).spaet < t.toTag) (hc : AustrianLawLean.AHG.Haftung.covidBis ≤ r.toTag) :
+    (hs : (Regel.zivilrecht.ende k (EheG.Aufteilung.jahresEnde95 r).toTag).spaet < t.toTag) (hc : AustrianLawLean.AHG.Haftung.covidBis ≤ r.toTag ∨
+      (Regel.zivilrecht.ende k (EheG.Aufteilung.jahresEnde95 r).toTag).spaet < AustrianLawLean.AHG.Haftung.covidVon) :
     anspruchBleibt k r t b false = .nein :=
   EheG.Aufteilung.aufteilung_nach_einem_jahr_erloschen k r t b h2000 hr hs hc
 
