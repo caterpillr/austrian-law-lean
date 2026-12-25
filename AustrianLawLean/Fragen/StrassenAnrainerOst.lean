@@ -30,11 +30,12 @@ theorem frage_noe_privatweg :
 open AustrianLawLean.NOeStrG.Anrainer in
 /-- **Frage:** Mein Grundstück liegt im Landesstraßenplanungsgebiet. Ich habe um Zustimmung zu einem Zubau gebeten, seit sechs Wochen
     kommt nichts. Darf ich bauen?
-    **Antwort:** Nein. Anders als beim Bauabstand nach § 13b gibt es in § 6 keine Zustimmung durch Schweigen; Sie können aber bei der
+    **Antwort:** Nein, solange die Verordnung gilt und das Vorhaben erfasst ist (nicht schon vorher anhängig, keine
+    Flurverfassungsmaßnahme): Anders als beim Bauabstand nach § 13b gibt es in § 6 keine Zustimmung durch Schweigen. Sie können bei der
     Behörde um die Ausnahmebewilligung ansuchen (§ 6 Abs 4 Satz 3). Beispiel: Ersuchen am 3. 2. 2026, ab 18. 3. 2026 ist der Antrag
     möglich. -/
 theorem frage_noe_schweigen :
-    zustimmungVorhanden false = false
+    darfGebautWerden musterVerordnung musterVorhaben false ⟨2026, 3, 18⟩ = some nein
       ∧ behoerdeAnrufbar AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht
           AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 2, 3⟩ ⟨2026, 3, 18⟩ false = some ja := by
   decide +kernel
@@ -54,24 +55,23 @@ open AustrianLawLean.BgldStrG.Anrainer in
 /-- **Frage:** Die Straßenbauarbeiten vor meinem Haus im Burgenland beeinträchtigen die Nutzung wesentlich. Bekomme ich Schadenersatz,
     obwohl niemand etwas falsch gemacht hat?
     **Antwort:** Nein, außer es gibt Sachschäden an Bauwerken oder die Nutzung von Grund- oder Quellwasser ist nicht bloß vorübergehend
-    und unerheblich beeinträchtigt (§ 34 Abs 6). Angenommen ist hier: kein Verschulden. -/
+    und unerheblich beeinträchtigt (§ 34 Abs 6); dann nur, soweit es um diese Schäden geht. Angenommen ist hier: kein Verschulden. -/
 theorem frage_bgld_bauarbeiten :
     schadenersatz musterEinwirkung = nein
       ∧ schadenersatz { musterEinwirkung with sachschadenAnBauwerk := true } = ja := by
   decide
 
 open AustrianLawLean.BgldStrG.Anrainer in
-/-- **Frage:** Ich habe die Regenrinne meines Daches auf die Gemeindestraße geleitet und lasse es so. Droht eine Strafe?
+/-- **Frage:** Ich habe die Regenrinne meines Daches im Burgenland auf die Gemeindestraße geleitet und lasse es so. Droht eine Strafe?
     **Antwort:** Ja, bis zu 2.000 Euro, wenn keine Zustimmung der Straßenverwaltung vorliegt, der Zustand aufrecht erhalten wird und
     die Tat nicht gerichtlich oder straßenpolizeilich zu ahnden ist (§ 34 Abs 1, § 41 lit h). -/
 theorem frage_bgld_dachwasser :
-    ableitungErlaubt false = false
-      ∧ strafrahmen .verstoss34 { musterUmstaende with zustandAufrecht := true } ⟨2026, 1, 1⟩ = some 2000
-      ∧ strafrahmen .verstoss34 musterUmstaende ⟨2026, 1, 1⟩ = some 0 := by
+    strafrahmen .verstoss34 { musterUmstaende with zustandAufrecht := true } ⟨2026, 1, 1⟩ = some (.bisEuro 2000)
+      ∧ strafrahmen .verstoss34 musterUmstaende ⟨2026, 1, 1⟩ = some .nichtNach41 := by
   decide +kernel
 
 open AustrianLawLean.BgldStrG.Anrainer in
-/-- **Frage:** Ich habe nicht eingezäunte Felder an der Straße. Darf ich quer zur Straße pflügen?
+/-- **Frage:** Ich habe im Burgenland nicht eingezäunte Felder an der Straße. Darf ich quer zur Straße pflügen?
     **Antwort:** Nein, innerhalb von 4 m nur parallel (§ 34 Abs 5). Weiter entfernt oder eingefriedet sagt diese Vorschrift nichts. -/
 theorem frage_bgld_pfluegen :
     pfluegenErlaubt false 300 false = some false ∧ pfluegenErlaubt false 500 false = none
@@ -97,7 +97,7 @@ open AustrianLawLean.SbgStrG.Anrainer in
     **Antwort:** Ja, wenn auch die Interessen des Straßenbaus nicht beeinträchtigt werden (§ 26 Abs 2). Ob das so ist, ist eine Wertung;
     steht sie noch offen, bleibt auch die Antwort offen. -/
 theorem frage_sbg_zufahrt :
-    zustimmungZuErteilen nein ⟨2026, 1, 1⟩ = some ja ∧ zustimmungZuErteilen offen ⟨2026, 1, 1⟩ = some offen := by
+    zustimmungZuErteilen nein nein ⟨2026, 1, 1⟩ = some ja ∧ zustimmungZuErteilen nein offen ⟨2026, 1, 1⟩ = some offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.StrassenAnrainerOst

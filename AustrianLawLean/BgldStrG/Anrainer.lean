@@ -27,12 +27,14 @@ Entscheidung gefunden.
 
 ## Geltungsbeginn
 
-Vor dem 1. 10. 2005 (§§ 3, 24, 33, 34, 36), vor dem 10. 2. 2007 (§ 35) und vor dem 1. 1. 2014 (§ 41) sagt das Modell nichts (`none`).
+Vor dem 1. 10. 2005 (§ 3), vor dem 10. 2. 2007 (§ 35 und die Frist der §§ 35, 36) und vor dem 1. 1. 2014 (§ 41) sagen die Funktionen
+mit Datum `none`. Die Funktionen zu §§ 24, 33 und 34 haben kein Datum und beschreiben die Fassung seit 1. 10. 2005.
 
 ## Lesarten
 
 * **20 Jahre (§ 3 Abs 2):** Nach einer Absperrung oder Aufschrift beginnt die Zeit am folgenden Tag neu (Lesart: Das Gesetz verlangt 20 Jahre ohne
   solche Zeichen). Der Tag vor dem 20. Jahrestag ist `offen` (Zählung des ersten Tags), ab dem Jahrestag genügt die Dauer.
+* **4 m (§§ 33, 34 Abs 5):** gemessen nach § 32 Abs 3; der Abstand ist Eingabe.
 * **Drei Jahre (§ 24 Abs 6):** „höchstens“ ist eine Obergrenze; die angeordnete Dauer in Monaten ist Eingabe. Eine Dauer über 36 Monate
   ist unzulässig.
 * **§ 41 lit d, e, h bis k** verlangen auch, dass der rechtswidrige Zustand aufrecht erhalten wird; bei lit h genügt stattdessen die Nichtbefolgung
@@ -42,6 +44,7 @@ Vor dem 1. 10. 2005 (§§ 3, 24, 33, 34, 36), vor dem 10. 2. 2007 (§ 35) und vo
 
 * § 42 Abs 1: Zustimmungen der Straßenverwaltung aus der Zeit vor diesem Gesetz bleiben unberührt; bestehende Zustimmungen sind keine Eingabe.
   § 42 Abs 5: Nach altem Recht gewidmete Straßen behalten diese Eigenschaft (keine Frage an `stillschweigendGewidmet`).
+* § 24 Abs 6 Satz 2 (mit Fertigstellung der Landesstraße tritt die Verordnung außer Kraft); § 34 Abs 4 (Weide-, Baum- und Grasnutzungsverbot).
 * § 3 Abs 1, 4 bis 8 (Begriff, Verhandlung, Bescheid, Behebung von Behinderungen, Ersitzungsverbot).
 * § 24 Abs 1 bis 3 und 5 (Voraussetzungen der Verordnung, Anhörung, Beseitigung) und die Ausnahmen innerhalb der Frist von Abs 4 außer der
   Zulassungspflicht.
@@ -67,19 +70,13 @@ def geltungAlt : Datum := ⟨2005, 10, 1⟩
 structure Duldung where
   /-- Beginn der Duldung. -/
   seit : Datum
-  /-- Letzter Tag, an dem Absperrungen, Aufschriften oder ähnliche Vorkehrungen den Gemeingebrauch unmissverständlich ausschlossen oder als
+  /-- Tage, an denen Absperrungen, Aufschriften oder ähnliche Vorkehrungen den Gemeingebrauch unmissverständlich ausschlossen oder als
       nur vorübergehend bezeichneten. -/
-  letzteVorkehrung : Option Datum
+  vorkehrungen : List Datum
   /-- Wurde die Straße in diesem Zeitraum allgemein und ungehindert benutzt? -/
   allgemeinUngehindert : Bool
   /-- Beruhte die Benützung auf einem dringenden Verkehrsbedürfnis (unbestimmter Begriff)? -/
   dringendesBeduerfnis : Wertung
-
-/-- Beginn der laufenden 20 Jahre: nach einer Vorkehrung der folgende Tag. -/
-def fristBeginn (d : Duldung) : Datum :=
-  match d.letzteVorkehrung with
-  | none => d.seit
-  | some v => if Datum.le d.seit v then v.folgetag else d.seit
 
 /-- „mindestens 20 Jahre“: ab dem Jahrestag `ja`, am Vortag `offen`, davor `nein`. -/
 def zwanzigJahre (beginn stichtag : Datum) : Wertung :=
@@ -87,11 +84,23 @@ def zwanzigJahre (beginn stichtag : Datum) : Wertung :=
   else if stichtag.folgetag = beginn.plusJahre 20 then offen
   else nein
 
+/-- Die möglichen Anfänge eines Duldungszeitraums: der Beginn und der Tag nach jeder Vorkehrung. -/
+def anfaenge (d : Duldung) : List Datum := d.seit :: (d.vorkehrungen.filter (Datum.le d.seit ·)).map Datum.folgetag
+
+/-- Ist der Zeitraum ab `b` frei von Vorkehrungen bis zum Ende der 20 Jahre? -/
+def freiVonVorkehrungen (d : Duldung) (b : Datum) : Bool :=
+  d.vorkehrungen.all fun v => Datum.lt v b || Datum.le (b.plusJahre 20) v
+
+/-- 20 Jahre ohne Vorkehrung, die bis zum Stichtag erfüllt sind (eine spätere Vorkehrung hebt die schon eingetretene Widmung nicht auf):
+    die beste Antwort über alle möglichen Anfänge. -/
+def zwanzigJahreOhneVorkehrung (d : Duldung) (stichtag : Datum) : Wertung :=
+  (anfaenge d).foldl (fun w b => oder w (if freiVonVorkehrungen d b then zwanzigJahre b stichtag else nein)) nein
+
 /-- § 3 Abs 2: Liegt am Stichtag eine stillschweigende Widmung vor? `none`: vor dem 1. 10. 2005. -/
 def stillschweigendGewidmet (d : Duldung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag geltungAlt then none
   else if !d.allgemeinUngehindert then some nein
-  else some (und (zwanzigJahre (fristBeginn d) stichtag) d.dringendesBeduerfnis)
+  else some (und (zwanzigJahreOhneVorkehrung d stichtag) d.dringendesBeduerfnis)
 
 /-- Ohne allgemeine und ungehinderte Benützung keine stillschweigende Widmung, gleich wie lange geduldet wurde. -/
 theorem ohne_allgemeine_benuetzung (d : Duldung) (s : Datum) (hg : Datum.lt s geltungAlt = false) (h : d.allgemeinUngehindert = false) :
@@ -99,7 +108,7 @@ theorem ohne_allgemeine_benuetzung (d : Duldung) (s : Datum) (hg : Datum.lt s ge
   simp [stillschweigendGewidmet, hg, h]
 
 /-- Muster: geduldet seit 1. 4. 2007, dringendes Bedürfnis. -/
-def musterDuldung : Duldung := { seit := ⟨2007, 4, 1⟩, letzteVorkehrung := none, allgemeinUngehindert := true, dringendesBeduerfnis := ja }
+def musterDuldung : Duldung := { seit := ⟨2007, 4, 1⟩, vorkehrungen := [], allgemeinUngehindert := true, dringendesBeduerfnis := ja }
 
 /-- Grenze der 20 Jahre. -/
 theorem zwanzig_jahre_grenze :
@@ -109,9 +118,9 @@ theorem zwanzig_jahre_grenze :
 
 /-- Eine Absperrung im Jahr 2015 lässt die 20 Jahre neu beginnen. -/
 example :
-    stillschweigendGewidmet { musterDuldung with letzteVorkehrung := some ⟨2015, 8, 3⟩ } ⟨2027, 4, 1⟩ = some nein
+    stillschweigendGewidmet { musterDuldung with vorkehrungen := [⟨2015, 8, 3⟩] } ⟨2027, 4, 1⟩ = some nein
       ∧ stillschweigendGewidmet musterDuldung ⟨2005, 9, 30⟩ = none
-      ∧ stillschweigendGewidmet { musterDuldung with letzteVorkehrung := some ⟨1990, 1, 1⟩ } ⟨2027, 4, 1⟩ = some ja := by
+      ∧ stillschweigendGewidmet { musterDuldung with vorkehrungen := [⟨1990, 1, 1⟩] } ⟨2027, 4, 1⟩ = some ja := by
   decide +kernel
 
 /-- § 3 Abs 3 Satz 2: Ein Feststellungsverfahren ist jedenfalls einzuleiten, wenn es Verfügungsberechtigte, Gemeinde oder
@@ -122,6 +131,9 @@ def feststellungsverfahren (zweifel verlangtBerechtigte verlangtGemeinde verlang
 example : feststellungsverfahren false false false false = false ∧ feststellungsverfahren false false false true = true
     ∧ feststellungsverfahren true false false false = true ∧ feststellungsverfahren false true false false = true
     ∧ feststellungsverfahren false false true false = true := by decide
+
+/-- Eine Absperrung erst nach vollen 20 Jahren ändert nichts. -/
+example : stillschweigendGewidmet { musterDuldung with vorkehrungen := [⟨2028, 1, 1⟩] } ⟨2028, 6, 1⟩ = some ja := by decide +kernel
 
 /-! ## § 24: Straßenplanungsgebiet -/
 
@@ -149,10 +161,11 @@ def ausnahmeZuzulassen (erheblichErschwert wesentlichVerteuert : Wertung) : Wert
   und (nicht erheblichErschwert) (nicht wesentlichVerteuert)
 
 /-- Eine vor der Erklärung rechtmäßig begonnene Bauführung berührt das Verbot nicht (§ 24 Abs 4 letzter Satz). -/
-def vomVerbotErfasst (rechtmaessigVorherBegonnen : Bool) : Bool := !rechtmaessigVorherBegonnen
+def vomVerbotErfasst (bauvorhaben rechtmaessigVorherBegonnen : Bool) : Bool := bauvorhaben && !rechtmaessigVorherBegonnen
 
 example : ausnahmeZuzulassen nein nein = ja ∧ ausnahmeZuzulassen ja nein = nein ∧ ausnahmeZuzulassen nein ja = nein
-    ∧ ausnahmeZuzulassen offen nein = offen ∧ vomVerbotErfasst true = false := by decide
+    ∧ ausnahmeZuzulassen offen nein = offen ∧ vomVerbotErfasst true true = false ∧ vomVerbotErfasst true false = true
+    ∧ vomVerbotErfasst false false = false := by decide
 
 /-! ## § 33: Waldstreifen -/
 
@@ -167,9 +180,35 @@ example : waldAnordnungMoeglich true true true 400 ja = ja ∧ waldAnordnungMoeg
 
 /-! ## § 34: Verpflichtungen der Nachbarn -/
 
-/-- § 34 Abs 1: Wasser- oder Abwasserableitung auf die Straße ist verboten, außer die Straßenverwaltung stimmt zu (sie kann, wenn keine
-    Beeinträchtigung zu befürchten ist). -/
-def ableitungErlaubt (zugestimmt : Bool) : Bool := zugestimmt
+/-- Die Duldungen des § 34 Abs 2 und 3. -/
+inductive Duldung34 where
+  /-- Abs 2 Satz 1: freier, nicht gesammelter Wasserabfluss von der Straße. -/
+  | wasserabfluss
+  /-- Abs 2 Satz 1: Ablagerung des Schneeräumguts entlang des Grundstücks. -/
+  | schneeraeumgut
+  /-- Abs 2 Satz 2: Ableitungsgräben, Sickergruben und dergleichen. -/
+  | ableitungsgraben
+  /-- Abs 3: Schneezäune und jahreszeitliche Vorkehrungen. -/
+  | schneezaun
+  deriving DecidableEq, Repr
+
+/-- Was die Duldung einbringt. -/
+inductive Ausgleich where
+  | ohneEntschaedigung
+  | gegenEntschaedigung
+  /-- Ohne Anspruch auf Entschädigung für die Duldung; entstehende Schäden an der Liegenschaft werden vergütet (Abs 3 Satz 2). -/
+  | nurSchadensverguetung
+  deriving DecidableEq, Repr
+
+/-- § 34 Abs 2 und 3. -/
+def ausgleich : Duldung34 → Ausgleich
+  | .wasserabfluss | .schneeraeumgut => .ohneEntschaedigung
+  | .ableitungsgraben => .gegenEntschaedigung
+  | .schneezaun => .nurSchadensverguetung
+
+/-- Nur für Gräben gibt es eine Entschädigung für die Duldung. -/
+theorem entschaedigung_nur_fuer_graeben (d : Duldung34) (h : ausgleich d = .gegenEntschaedigung) : d = .ableitungsgraben := by
+  cases d <;> simp [ausgleich] at h ⊢
 
 /-- § 34 Abs 1 Satz 2: Die Straßenverwaltung darf nur zustimmen, wenn keine Beeinträchtigung zu befürchten ist. -/
 def zustimmungMoeglich (beeintraechtigungZuBefuerchten : Wertung) : Wertung := nicht beeintraechtigungZuBefuerchten
@@ -193,7 +232,8 @@ structure Einwirkung where
   /-- Nicht bloß vorübergehende oder unerhebliche Beeinträchtigung einer rechtmäßigen Nutzung des Grund- oder Quellwassers? -/
   wassernutzung : Wertung
 
-/-- § 34 Abs 6 Satz 2: Schadenersatzanspruch gegen die Straßenverwaltung. -/
+/-- § 34 Abs 6 Satz 2: Besteht ein Schadenersatzanspruch gegen die Straßenverwaltung? Ohne Verschulden reicht er nur so weit wie der
+    Sachschaden an Bauwerken oder die Wassernutzung („soweit“); der Umfang wird nicht gerechnet. -/
 def schadenersatz (e : Einwirkung) : Wertung :=
   und e.wesentlicheBeeintraechtigung (oder e.verschulden (oder (ofBool e.sachschadenAnBauwerk) e.wassernutzung))
 
@@ -220,9 +260,9 @@ example : schadenersatz musterEinwirkung = nein
     ∧ schadenersatz { musterEinwirkung with sachschadenAnBauwerk := true } = ja
     ∧ schadenersatz { musterEinwirkung with wassernutzung := ja } = ja
     ∧ schadenersatz { musterEinwirkung with verschulden := offen } = offen
-    ∧ ableitungErlaubt false = false ∧ zustimmungMoeglich ja = nein ∧ zustimmungMoeglich nein = ja := by decide
+    ∧ zustimmungMoeglich ja = nein ∧ zustimmungMoeglich nein = ja := by decide
 
-/-! ## §§ 35 und 36: Anschlüsse und Betriebe an Landesstraßen -/
+/-! ## §§ 35 und 36: Anschlüsse an Straßen und Betriebe an Landesstraßen -/
 
 /-- Beginn der geltenden Fassung von § 35. -/
 def geltung35 : Datum := ⟨2007, 2, 10⟩
@@ -322,22 +362,33 @@ structure Umstaende where
 /-- Höchststrafe des § 41 in Euro. -/
 def hoechstEuro : Nat := 2000
 
-/-- Höchststrafe in Euro, wenn die Tat nach § 41 strafbar ist; `some 0`: nach § 41 nicht strafbar; `none`: Stichtag vor dem 1. 1. 2014. -/
-def strafrahmen (t : Tat) (u : Umstaende) (stichtag : Datum) : Option Nat :=
+/-- Ergebnis nach § 41. -/
+inductive Strafe where
+  /-- Nicht nach § 41 strafbar (andere Vorschriften bleiben). -/
+  | nichtNach41
+  /-- Geldstrafe bis zu diesem Betrag in Euro. -/
+  | bisEuro (hoechstens : Nat)
+  deriving DecidableEq, Repr
+
+/-- Strafrahmen nach § 41; `none`: Stichtag vor dem 1. 1. 2014. -/
+def strafrahmen (t : Tat) (u : Umstaende) (stichtag : Datum) : Option Strafe :=
   if Datum.lt stichtag geltung41 then none
-  else if u.anderweitigStrafbar || (verlangtVorsatz t && !u.vorsatz) || (verlangtAufrechterhaltung t && !u.zustandAufrecht) then some 0
-  else some hoechstEuro
+  else if u.anderweitigStrafbar || (verlangtVorsatz t && !u.vorsatz) || (verlangtAufrechterhaltung t && !u.zustandAufrecht) then some .nichtNach41
+  else some (.bisEuro hoechstEuro)
 
 /-- Die Höchststrafe des § 41 wird nie überschritten. -/
-theorem strafrahmen_hoechstens (t : Tat) (u : Umstaende) (s : Datum) (n : Nat) (h : strafrahmen t u s = some n) : n ≤ hoechstEuro := by
+theorem strafrahmen_hoechstens (t : Tat) (u : Umstaende) (s : Datum) (n : Nat) (h : strafrahmen t u s = some (.bisEuro n)) :
+    n ≤ hoechstEuro := by
   unfold strafrahmen at h
   split at h
   · cases h
-  · split at h <;> (injection h with h; subst h) <;> decide
+  · split at h
+    · cases h
+    · injection h with h; injection h with h; omega
 
 /-- § 41 Satz 1: Ist die Tat gerichtlich oder straßenpolizeilich zu ahnden, ist sie nicht nach § 41 strafbar. -/
 theorem vorrang (t : Tat) (u : Umstaende) (s : Datum) (hg : Datum.lt s geltung41 = false) (h : u.anderweitigStrafbar = true) :
-    strafrahmen t u s = some 0 := by
+    strafrahmen t u s = some .nichtNach41 := by
   simp [strafrahmen, hg, h]
 
 /-- Muster: unbeabsichtigt, Zustand nicht aufrecht erhalten, nicht anderweitig strafbar. -/
@@ -345,14 +396,14 @@ def musterUmstaende : Umstaende := { vorsatz := false, zustandAufrecht := false,
 
 /-- Vorsatz (lit b, c) und Aufrechterhaltung (lit d, e, h bis k) sind eigene Voraussetzungen; Bescheidverstöße brauchen beides nicht. -/
 example :
-    strafrahmen .zeichenEntfernt musterUmstaende ⟨2026, 1, 1⟩ = some 0
-      ∧ strafrahmen .zeichenEntfernt { musterUmstaende with vorsatz := true } ⟨2026, 1, 1⟩ = some 2000
-      ∧ strafrahmen .duldungMissachtet { musterUmstaende with vorsatz := true } ⟨2026, 1, 1⟩ = some 2000
-      ∧ strafrahmen .duldungMissachtet musterUmstaende ⟨2026, 1, 1⟩ = some 0
-      ∧ strafrahmen .bauverbotMissachtet musterUmstaende ⟨2026, 1, 1⟩ = some 0
-      ∧ strafrahmen .bauverbotMissachtet { musterUmstaende with zustandAufrecht := true } ⟨2026, 1, 1⟩ = some 2000
-      ∧ strafrahmen .bescheid35Verstoss musterUmstaende ⟨2026, 1, 1⟩ = some 2000
-      ∧ strafrahmen .unbefugteBenuetzung musterUmstaende ⟨2014, 1, 1⟩ = some 2000
+    strafrahmen .zeichenEntfernt musterUmstaende ⟨2026, 1, 1⟩ = some .nichtNach41
+      ∧ strafrahmen .zeichenEntfernt { musterUmstaende with vorsatz := true } ⟨2026, 1, 1⟩ = some (.bisEuro 2000)
+      ∧ strafrahmen .duldungMissachtet { musterUmstaende with vorsatz := true } ⟨2026, 1, 1⟩ = some (.bisEuro 2000)
+      ∧ strafrahmen .duldungMissachtet musterUmstaende ⟨2026, 1, 1⟩ = some .nichtNach41
+      ∧ strafrahmen .bauverbotMissachtet musterUmstaende ⟨2026, 1, 1⟩ = some .nichtNach41
+      ∧ strafrahmen .bauverbotMissachtet { musterUmstaende with zustandAufrecht := true } ⟨2026, 1, 1⟩ = some (.bisEuro 2000)
+      ∧ strafrahmen .bescheid35Verstoss musterUmstaende ⟨2026, 1, 1⟩ = some (.bisEuro 2000)
+      ∧ strafrahmen .unbefugteBenuetzung musterUmstaende ⟨2014, 1, 1⟩ = some (.bisEuro 2000)
       ∧ strafrahmen .unbefugteBenuetzung musterUmstaende ⟨2013, 12, 31⟩ = none := by decide +kernel
 
 end AustrianLawLean.BgldStrG.Anrainer
