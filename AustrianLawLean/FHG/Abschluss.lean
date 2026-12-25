@@ -29,8 +29,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Fassungen von § 3 Abs 2 Z 6, § 17 Abs 2 und § 19 gelten seit 1. Jänner 2021 (§ 26 Abs 11 FHG). `masterAbschluss`, `bachelorAbschluss`
-und `sperre` haben einen Stichtag (davor `offen` bzw. `none`; bei der Sperre maßgeblich ist der Tag der Ablieferung): Z 6 beschrieb den
-Abschluss davor anders (Gesamtprüfung aus Arbeit und kommissioneller Prüfung). `zulassungGesamtpruefung`, `beurteilungZulaessig` und
+und `sperre` haben einen Stichtag (davor `offen` bzw. `none`): Z 6 beschrieb den Abschluss davor anders (Gesamtprüfung aus Arbeit und
+kommissioneller Prüfung). Bei `sperre` ist es der Tag der Ablieferung ab 1. März 2012: § 19 Abs 3 lautet seither gleich (bis auf
+‚des Erhalters‘). `zulassungGesamtpruefung`, `beurteilungZulaessig` und
 `gesamtnote` haben keinen: § 17 Abs 1 und § 19 Abs 2 lauten für die Masterarbeit und die Skala am 31. Dezember 2020 gleich, und die drei
 Stufen des § 17 Abs 2 ebenso. Fachhochschul-Diplomstudiengänge waren bis 31. Dezember 2021 nach der früheren Fassung
 abzuschließen (§ 27 Abs 17 FHG) und kommen nicht vor.
@@ -118,13 +119,16 @@ instance : Verfeinerbar Sperre := Verfeinerbar.flach .offen
 /-- Beginn der modellierten Fassung. -/
 def abJaenner2021 : Datum := ⟨2021, 1, 1⟩
 
+/-- § 19 Abs 3 lautet seit 1. März 2012 gleich (bis auf ‚des Erhalters‘, `NOR40129983`). -/
+def abMaerz2012 : Datum := ⟨2012, 3, 1⟩
+
 /-- § 19 Abs 3 FHG: Sperre bis zum Tag `bis`, beantragt anlässlich der Ablieferung am Tag `ablieferung`. Feststehende Ausschlüsse gehen der
     Wertung vor. **Lesart:** Die „Ablieferung“ ist die Übergabe der positiv beurteilten Arbeit nach Satz 1; Satz 2 selbst nennt die
     Beurteilung nicht, deshalb ist eine nicht positiv beurteilte Arbeit `offen` (ohne glaubhafte Gefährdung jedenfalls keine Stattgabe).
     Die Höchstdauer endet mit dem fünften Jahrestag der Ablieferung (Zeitablauf ohne Handlung, nicht verschoben, **Lesart**).
-    `none`: Ablieferung vor dem 1. Jänner 2021 oder unmögliche Eingabe (`bis` vor der Ablieferung). -/
+    `none`: Ablieferung vor dem 1. März 2012 oder unmögliche Eingabe (`bis` vor der Ablieferung). -/
 def sperre (positivBeurteilt beiAblieferung : Bool) (ablieferung bis : Datum) (gefaehrdungGlaubhaft : Wertung) : Option Sperre :=
-  if ablieferung.lt abJaenner2021 || bis.lt ablieferung then none
+  if ablieferung.lt abMaerz2012 || bis.lt ablieferung then none
   else some <|
     if !beiAblieferung then .keinAntragsrecht
     else if !(bis.le (ablieferung.plusJahre 5)) then .laengerAlsZulaessig
@@ -141,18 +145,18 @@ theorem sperre_grenze :
     sperre true true ⟨2024, 2, 29⟩ ⟨2029, 3, 1⟩ .ja = some .laengerAlsZulaessig := by decide
 
 /-- Jeder Ausgang und der Stichtag. -/
-theorem sperre_beispiele :
+theorem fhg_sperre_beispiele :
     sperre false true ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ .ja = some .offen ∧
     sperre false true ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ .nein = some .keinAnspruchAufStattgabe ∧
     sperre true true ⟨2026, 3, 15⟩ ⟨2026, 3, 14⟩ .ja = none ∧
     sperre true false ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ .ja = some .keinAntragsrecht ∧
     sperre true true ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ .nein = some .keinAnspruchAufStattgabe ∧
     sperre true true ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ .offen = some .offen ∧
-    sperre true true ⟨2020, 12, 31⟩ ⟨2021, 12, 31⟩ .ja = none ∧
-    sperre true true ⟨2021, 1, 1⟩ ⟨2022, 1, 1⟩ .ja = some .stattgeben := by decide
+    sperre true true ⟨2012, 2, 29⟩ ⟨2013, 1, 1⟩ .ja = none ∧
+    sperre true true ⟨2012, 3, 1⟩ ⟨2013, 1, 1⟩ .ja = some .stattgeben := by decide
 
 /-- Stattzugeben ist genau dann, wenn alle vier Voraussetzungen vorliegen. -/
-theorem sperre_stattgeben_gdw (p b : Bool) (a e : Datum) (g : Wertung) (ha : a.lt abJaenner2021 = false) (he : e.lt a = false) :
+theorem sperre_stattgeben_gdw (p b : Bool) (a e : Datum) (g : Wertung) (ha : a.lt abMaerz2012 = false) (he : e.lt a = false) :
     sperre p b a e g = some .stattgeben ↔ p = true ∧ b = true ∧ e.le (a.plusJahre 5) = true ∧ g = .ja := by
   unfold sperre
   cases p <;> cases b <;> cases h : e.le (a.plusJahre 5) <;> cases g <;> simp [ha, he]
@@ -167,7 +171,7 @@ theorem sperre_monoton (p b : Bool) (a e : Datum) :
   show (sperre p b a e x).getD .offen = .offen ∨ (sperre p b a e x).getD .offen = (sperre p b a e y).getD .offen
   unfold sperre
   rcases h with rfl | rfl
-  · cases ha : a.lt abJaenner2021 <;> cases hb : e.lt a <;> cases p <;> cases b <;> cases he : e.le (a.plusJahre 5) <;> cases y <;> simp
+  · cases ha : a.lt abMaerz2012 <;> cases hb : e.lt a <;> cases p <;> cases b <;> cases he : e.le (a.plusJahre 5) <;> cases y <;> simp
   · exact Or.inr rfl
 
 /-- Eine Beurteilung nach § 17 Abs 1. -/
@@ -190,7 +194,7 @@ def beurteilungZulaessig (b : Beurteilung) (ziffernUnmoeglichOderUnzweckmaessig 
   | _ => ziffernUnmoeglichOderUnzweckmaessig
 
 /-- Notenskala beidseitig und die Ersatzbeurteilung. -/
-theorem beurteilung_beispiele :
+theorem fhg_beurteilung_beispiele :
     beurteilungZulaessig (.note 1) .nein = .ja ∧ beurteilungZulaessig (.note 4) .nein = .ja ∧
     beurteilungZulaessig (.note 5) .nein = .ja ∧ beurteilungZulaessig (.note 0) .nein = .nein ∧
     beurteilungZulaessig (.note 6) .nein = .nein ∧ beurteilungZulaessig (.note 2) .ja = .nein ∧

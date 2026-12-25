@@ -72,7 +72,7 @@ Ganz-oder-nichts gelesen, siehe „Nicht modelliert“.
 * § 43 Abs 1 Satz 2 (Bemessung nach Kalendermonaten unter Berücksichtigung des zur Zeit der Hilfeleistung zur Verfügung stehenden
   Einkommens): nicht modelliert.
 * Die Hemmung und Unterbrechung der Frist (§ 45 Abs 1 Satz 2 verweist auf die §§ 1494 bis 1497 ABGB und auf das
-  Parteiengehör nach § 45 Abs 3 AVG), nicht ausgeführt.
+  Parteiengehör nach § 45 Abs 3 AVG) rechnet dieses Modul nicht; `SbgSHG.Ansprueche.fristEnde` nimmt sie als Eingabe.
 * Der Begriff „hinreichendes Einkommen“ (§ 43 Abs 1) und der Begriff der „Unterhaltspflicht“ (§ 44 Abs 1); beides geht
   als Tatsache ein, die Schwelle selbst ist nicht im Modell.
 * Der Teil „insoweit“ des § 43 Abs 1 Satz 4 (teilweiser Verzicht auf den Ersatz) und die Schutzregel des § 43 Abs 2
@@ -83,6 +83,13 @@ Ganz-oder-nichts gelesen, siehe „Nicht modelliert“.
   § 17 im Einzelnen (Zustimmung, Anstalten); die Frist ist an die Hilfe nach § 17 gebunden, deren Voraussetzungen nicht
   geprüft werden.
 * Die Entscheidung im Verwaltungsweg (§ 46) und die Schadenersatzansprüche wegen unrechtmäßigen Bezuges (§ 43 Abs 3).
+
+## Pflegeregress
+
+Seit 1. Jänner 2018 ist der Zugriff auf das Vermögen von in stationären Pflegeeinrichtungen aufgenommenen Personen, deren Angehörigen,
+Erben und Geschenknehmern zur Abdeckung der Pflegekosten unzulässig (§§ 330a, 707a Abs 2 ASVG, `NOR40196124`, `NOR40196132`), auch für
+ältere Kosten (VwGH Ra 2018/10/0100, OGH RS0132059). `erbenhaftung` rechnet das; die Fristfunktionen sagen nur etwas zur Zeit, nicht
+dazu. Einkommen bleibt heranziehbar.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -160,9 +167,11 @@ def kostenersatzEntfaelltGegenlesart (v : Verhaeltnis) (kindGrossjaehrig : Bool)
 def einkommenImHilfezeitraum (monat hilfeVon hilfeBis : Nat) : Bool :=
   decide (hilfeVon ≤ monat ∧ monat ≤ hilfeBis)
 
-/-- § 43 Abs 2 Satz 2: Die Erben haften nur bis zum Wert des Nachlasses, höchstens bis zur Höhe der Kosten. -/
-def erbenhaftung (nachlass kosten : Nat) : Nat :=
-  min nachlass kosten
+/-- § 43 Abs 2 Satz 2: Die Erben haften nur bis zum Wert des Nachlasses, höchstens bis zur Höhe der Kosten. Bei Pflegekosten in einer
+    stationären Pflegeeinrichtung (`pflegekostenStationaer`) ist der Zugriff auf das Vermögen der Erben unzulässig (§ 330a ASVG, seit
+    1. Jänner 2018): 0. -/
+def erbenhaftung (pflegekostenStationaer : Bool) (nachlass kosten : Nat) : Nat :=
+  if pflegekostenStationaer then 0 else min nachlass kosten
 
 /-- § 43 Abs 1 Satz 1, 3 und 4: Die Tatsachen für den Ersatz (Einkommen hinreichend, nachträglich bekannt geworden, dem Hilfezeitraum
     zurechenbar, kein Gefährden des Erfolgs der Hilfe) sind alle erfüllt; `true` heißt ‚alle modellierten Voraussetzungen‘. Die Schwelle
@@ -257,16 +266,18 @@ theorem zurechenbar_lesart_enger :
   decide
 
 /-- § 43 Abs 2 Satz 2: Die Erben haften höchstens bis zum Nachlasswert und höchstens bis zur Höhe der Kosten. -/
-theorem erbenhaftung_min (nachlass kosten : Nat) :
-    erbenhaftung nachlass kosten ≤ nachlass ∧ erbenhaftung nachlass kosten ≤ kosten := by
+theorem erbenhaftung_min (p : Bool) (nachlass kosten : Nat) :
+    erbenhaftung p nachlass kosten ≤ nachlass ∧ erbenhaftung p nachlass kosten ≤ kosten := by
   unfold erbenhaftung
-  exact ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
+  cases p
+  · exact ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
+  · exact ⟨Nat.zero_le _, Nat.zero_le _⟩
 
 /-- Beispiel: Nachlass 2 000 €, Kosten 7 000 €: die Erben haften bis 2 000 € (200 000 Cent). -/
-example : erbenhaftung 200000 700000 = 200000 := by decide
+example : erbenhaftung false 200000 700000 = 200000 := by decide
 
 /-- Beispiel: Nachlass 7 000 €, Kosten 2 000 €: die Erben haften bis zu den Kosten, 2 000 €. -/
-example : erbenhaftung 700000 200000 = 200000 := by decide
+example : erbenhaftung false 700000 200000 = 200000 ∧ erbenhaftung true 700000 200000 = 0 := by decide
 
 /-- § 43 Abs 1: Alle drei Tatsachen müssen erfüllt sein. Beispiel: Ist der Erfolg der Hilfe gefährdet, scheidet
     der Ersatz aus, auch wenn das Einkommen hinreichend und zurechenbar war. -/

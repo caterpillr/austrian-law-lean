@@ -46,19 +46,22 @@ des LVwG NÖ; VwGH 23. 4. 2010, 2008/02/0416 betrifft Feuerwehraufgaben und § 1
 * **LVwG NÖ 16. 5. 2023, LVwG-AV-1260/001-2022** (`ECLI:AT:LVWGNI:2023:LVwG.AV.1260.001.2022`): »Die Öffentlichkeit einer
   Veranstaltung iSd § 1 Abs 2 NÖ VeranstaltungsG kann dadurch ausgeschlossen werden, dass die Einladung der Gäste mittels
   persönlicher namentlicher Einladungen ausgesprochen wird und keine weiteren (nicht eingeladenen) Personen eingelassen
-  werden.«
+  werden. Maßgeblich ist sohin, dass ein individueller bestimmbarer Personenkreis geladen wird und somit ein persönliches Band,
+  welches zwischen den persönlich geladenen Gästen untereinander und zum Veranstalter geknüpft ist, besteht.«
 * **LVwG NÖ 27. 3. 2026, LVwG-AV-431/002-2026** (`ECLI:AT:LVWGNI:2026:LVwG.AV.431.002.2026`), zu Abs 4 Z 1: »Aus der
   einschränkenden Formulierung in § 1 Abs 4 Z 1 NÖ Veranstaltungsgesetz („im Rahmen ihres gesetzlichen Wirkungsbereiches“)
   lässt sich ableiten, dass der Gesetzgeber nicht jede Tätigkeit einer politischen Partei vom NÖ Veranstaltungsgesetz
   ausgenommen haben wollte«.
 * **LVwG NÖ 9. 8. 2017, LVwG-S-2545/001-2016** (`ECLI:AT:LVWGNI:2017:LVwG.S.2545.001.2016`), zu Abs 4 Z 5: »Steht die Abhaltung
-  von Veranstaltungen im Vordergrund, so handelt es sich auch dann nicht um eine Gastgewerbebetriebsanlage«.
+  von Veranstaltungen im Vordergrund, so handelt es sich auch dann nicht um eine Gastgewerbebetriebsanlage […], wenn auch Speisen
+  jeder Art verabreicht und Getränke ausgeschenkt werden können«.
 
 Alle drei sind Entscheidungen eines Verwaltungsgerichts, keine eines Höchstgerichts; das Modell führt ihre Merkmale als Eingaben.
 
 ## Befunde
 
-* **Persönlich Geladene, sonst niemand: nicht öffentlich** (`oeffentlich_nur_geladene`, Rechtsprechung LVwG NÖ).
+* **Persönlich Geladene mit persönlichem Band, sonst niemand: nicht öffentlich** (`oeffentlich_nur_geladene`, Rechtsprechung LVwG
+  NÖ). Ohne festgestelltes Band ist das Ergebnis offen.
 * **Die Kinder-Regel reicht nur bis zur Altersfreigabe 14:** Bei einem Film ab 16 hilft die Begleitung nicht
   (`begleitung_grenze_14`).
 * **Ohne Altersfreigabe gilt 16** (`ohne_freigabe_ab_16`), ohne Ausnahme für Begleitung.
@@ -67,8 +70,10 @@ Alle drei sind Entscheidungen eines Verwaltungsgerichts, keine eines Höchstgeri
 
 ## Annahmen und Lesarten
 
-1. **Öffentlich:** Der Mitgliedschafts-Satz geht vor; sonst allgemein zugänglich, außer nur persönlich und namentlich Geladene
-   ohne weitere Einlassung (LVwG NÖ).
+1. **Öffentlich:** Der Mitgliedschafts-Satz geht vor. Wer allgemein zugänglich veranstaltet und nicht nur namentlich Geladene
+   einlässt, veranstaltet öffentlich. Werden nur namentlich Geladene eingelassen und besteht zwischen ihnen und zum Veranstalter
+   ein persönliches Band, ist die Veranstaltung nicht öffentlich; ohne festgestelltes Band bleibt es offen, weil die Einladung die
+   Öffentlichkeit nur ausschließen ‚kann‘ (LVwG NÖ).
 2. **„Kinder“** definiert das Gesetz nicht; ob die Person ein Kind im Sinne des § 13 Abs 4 ist, ist Eingabe (Wertung). Die
    Altersfreigabe ist die wirksame Zahl (auch eine abweichende nach Verordnung, § 13 Abs 3 letzter Satz).
 3. **Alter:** Das 16. Lebensjahr ist mit Beginn des 16. Geburtstags vollendet (§ 903 ABGB). „Um höchstens drei Jahre höher“
@@ -111,31 +116,38 @@ structure Zugang where
   allgemeinZugaenglich : Bool
   /-- LVwG NÖ: nur persönlich und namentlich geladene Gäste, niemand sonst eingelassen. -/
   nurNamentlichGeladene : Bool
+  /-- LVwG NÖ: ein persönliches Band zwischen den Geladenen untereinander und zum Veranstalter (Wertung). -/
+  persoenlichesBand : Wertung
   /-- § 1 Abs 2 Satz 2: Mitgliedschaft nur zum Zweck der Teilnahme erworben. -/
   mitgliedschaftNurZurTeilnahme : Bool
 
 /-- § 1 Abs 2: öffentlich? `none` vor dem 1. Jänner 2015. -/
-def oeffentlich (z : Zugang) (tag : Datum) : Option Bool :=
+def oeffentlich (z : Zugang) (tag : Datum) : Option Wertung :=
   if gilt inKraft2015 tag then
-    some (z.mitgliedschaftNurZurTeilnahme || (z.allgemeinZugaenglich && !z.nurNamentlichGeladene))
+    some (if z.mitgliedschaftNurZurTeilnahme then .ja
+      else if z.nurNamentlichGeladene then (if z.persoenlichesBand = .ja then .nein else .offen)
+      else Wertung.ofBool z.allgemeinZugaenglich)
   else none
 
-/-- § 1 Abs 2 in der Lesart des LVwG NÖ: nur namentlich Geladene, ohne Mitgliedschaft zur Teilnahme: nicht öffentlich. -/
+/-- § 1 Abs 2 in der Lesart des LVwG NÖ: nur namentlich Geladene mit persönlichem Band, ohne Mitgliedschaft zur Teilnahme: nicht
+    öffentlich. -/
 theorem oeffentlich_nur_geladene (z : Zugang) (tag : Datum) (h : gilt inKraft2015 tag = true)
-    (hg : z.nurNamentlichGeladene = true) (hv : z.mitgliedschaftNurZurTeilnahme = false) :
-    oeffentlich z tag = some false := by
-  simp [oeffentlich, h, hg, hv]
+    (hg : z.nurNamentlichGeladene = true) (hb : z.persoenlichesBand = .ja) (hv : z.mitgliedschaftNurZurTeilnahme = false) :
+    oeffentlich z tag = some .nein := by
+  simp [oeffentlich, h, hg, hb, hv]
 
 /-- § 1 Abs 2 Satz 2: Der Verein zum Zweck der Teilnahme veranstaltet öffentlich. -/
-theorem oeffentlich_scheinverein (z : Zugang) (tag : Datum) (h : gilt inKraft2015 tag = true)
-    (hv : z.mitgliedschaftNurZurTeilnahme = true) : oeffentlich z tag = some true := by
+theorem noe_oeffentlich_scheinverein (z : Zugang) (tag : Datum) (h : gilt inKraft2015 tag = true)
+    (hv : z.mitgliedschaftNurZurTeilnahme = true) : oeffentlich z tag = some .ja := by
   simp [oeffentlich, h, hv]
 
-example : oeffentlich ⟨true, true, false⟩ ⟨2026, 6, 1⟩ = some false := oeffentlich_nur_geladene _ _ (by decide) rfl rfl
-example : oeffentlich ⟨false, true, true⟩ ⟨2026, 6, 1⟩ = some true := oeffentlich_scheinverein _ _ (by decide) rfl
-example : oeffentlich ⟨true, false, false⟩ ⟨2026, 6, 1⟩ = some true := by decide
-example : oeffentlich ⟨false, false, false⟩ ⟨2026, 6, 1⟩ = some false := by decide
-example : oeffentlich ⟨true, false, false⟩ ⟨2014, 12, 31⟩ = none := by decide
+example : oeffentlich ⟨false, true, .ja, false⟩ ⟨2026, 6, 1⟩ = some .nein := oeffentlich_nur_geladene _ _ (by decide) rfl rfl rfl
+example : oeffentlich ⟨false, true, .ja, true⟩ ⟨2026, 6, 1⟩ = some .ja := noe_oeffentlich_scheinverein _ _ (by decide) rfl
+example : oeffentlich ⟨false, true, .nein, false⟩ ⟨2026, 6, 1⟩ = some .offen := by decide
+example : oeffentlich ⟨false, true, .offen, false⟩ ⟨2026, 6, 1⟩ = some .offen := by decide
+example : oeffentlich ⟨true, false, .nein, false⟩ ⟨2026, 6, 1⟩ = some .ja := by decide
+example : oeffentlich ⟨false, false, .ja, false⟩ ⟨2026, 6, 1⟩ = some .nein := by decide
+example : oeffentlich ⟨true, false, .nein, false⟩ ⟨2014, 12, 31⟩ = none := by decide
 
 /-! ## § 1 Abs 4: Ausnahmen -/
 
@@ -200,7 +212,7 @@ def ausnahme (a : Ausnahme) (tag : Datum) : Option Wertung :=
 
 /-- § 1 Abs 4 Z 5a: 42 Tage liegen innerhalb der sechs Wochen, 43 nicht mehr; vor dem 14. April 2026 gab es die Ausnahme nicht,
 das Modell sagt dann `none`. -/
-theorem uebertragung_grenze :
+theorem noe_uebertragung_grenze :
     ausnahme (.uebertragung 42 .ja .ja true) ⟨2026, 6, 1⟩ = some .ja ∧
       ausnahme (.uebertragung 43 .ja .ja true) ⟨2026, 6, 1⟩ = some .nein ∧
       ausnahme (.uebertragung 10 .nein .ja true) ⟨2026, 6, 1⟩ = some .nein ∧

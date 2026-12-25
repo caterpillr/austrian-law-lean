@@ -310,7 +310,7 @@ def wesentlicheAenderung (fremdeTage : Nat) (nachteilig : Wertung) (gleichartige
   else none
 
 /-- § 18 Abs 2 Z 1: drei Tage sind nicht „mehr als drei“; der Ersatz (Abs 3) nimmt nur sich selbst aus. -/
-theorem drei_tage_grenze :
+theorem stmk_drei_tage_grenze :
     wesentlicheAenderung 3 .nein false ⟨2027, 1, 1⟩ = some .offen ∧
       wesentlicheAenderung 4 .nein false ⟨2027, 1, 1⟩ = some .ja ∧
       wesentlicheAenderung 0 .ja false ⟨2027, 1, 1⟩ = some .ja ∧

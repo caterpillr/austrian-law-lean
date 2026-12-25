@@ -41,7 +41,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Jänner 2020 (§ 51 Abs 1). Für Kostenersatz und Rückerstattung zu Leistungen für die Zeit davor gilt nach § 50
-Abs 4 das NÖ Mindestsicherungsgesetz; die Funktionen mit einem Leistungstag antworten dort mit `none`. Der Strafrahmen des § 45
+Abs 4 das NÖ Mindestsicherungsgesetz. Die Funktionen nehmen den Tag der Leistung, der Abwesenheit, der Kenntnis oder der Tat und
+antworten davor mit `none`. Der Strafrahmen des § 45
 Abs 3 hat seit 6. Jänner 2026 eine neue Fassung; `strafrahmen` wählt nach dem Tag der Tat (§ 1 Abs 2 VStG: Das spätere Recht ist
 hier strenger, für frühere Taten bleibt es beim früheren; die Günstigkeit ist nicht weiter geprüft).
 
@@ -69,7 +70,7 @@ benachrichtigt" --gericht Vwgh` (1 Treffer).
   nimmt keine an (**Lesart**).
 * **Die Verlängerung für Krankenanstalten verkürzt nie (`fristKrankenhaus_nie_kuerzer`):** § 38 Abs 4 sagt „verlängert sich“; kommt die
   Stellungnahme früh, bleibt es bei den drei Monaten.
-* **Strafrahmen seit 2026 (`strafrahmen_grenze`):** Vom 1. Jänner 2020 bis 5. Jänner 2026 bis 2 500 €, ohne Mindeststrafe; seither
+* **Strafrahmen seit 2026 (`noe_strafrahmen_grenze`):** Vom 1. Jänner 2020 bis 5. Jänner 2026 bis 2 500 €, ohne Mindeststrafe; seither
   200 bis 5 000 € und Ersatzfreiheitsstrafe bis sechs Wochen.
 
 ## Lesarten
@@ -91,7 +92,7 @@ benachrichtigt" --gericht Vwgh` (1 Treffer).
   eine Anzeige nach § 29 aus dieser Zeit ist sie nicht geprüft.
 -/
 
--- Modultabelle: §§ 29, 35 bis 38, 45, 50 NÖ SAG (Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) | `fristKrankenhaus_nie_kuerzer`, `strafrahmen_grenze`
+-- Modultabelle: §§ 29, 35 bis 38, 45, 50 NÖ SAG (Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) | `fristKrankenhaus_nie_kuerzer`, `noe_strafrahmen_grenze`
 
 namespace AustrianLawLean.NOeSHAG.Ansprueche
 
@@ -102,6 +103,12 @@ open AustrianLawLean.Grundlagen
 /-- § 51 Abs 1: Das Gesetz gilt seit 1. Jänner 2020.
     @nicht-modelliert 20001239/p29/abs5: Belehrungspflicht der Behörde
     @nicht-modelliert 20001239/p29/abs6: Mitwirkungspflicht, nicht Gegenstand dieses Moduls
+    @nicht-modelliert 20001239/p31/abs1/satz1: Ersatzpflicht bei Leistungen mit Rechtsanspruch: Gegenstand von `NOeSHAG.Ersatz` (hier nur
+    Eingabe `rechtsanspruchAufHilfe` in `rueckwirkend`)
+    @nicht-modelliert 20001239/p31/abs1/z1: Ersatz durch die leistungsempfangende Person oder deren Erben: Gegenstand von `NOeSHAG.Ersatz`
+    @nicht-modelliert 20001239/p31/abs1/z2: Ersatz durch Geschenknehmer: Gegenstand von `NOeSHAG.Ersatz`
+    @nicht-modelliert 20001239/p31/abs1/z3: Ersatz aus vertraglicher Verpflichtung: Gegenstand von `NOeSHAG.Ersatz`
+    @nicht-modelliert 20001239/p31/abs1/z4: Ersatz durch Dritte bei Rechtsansprüchen: Übergang in `uebergang`, sonst `NOeSHAG.Ersatz`
     @nicht-modelliert 20001239/p31/abs2: Mitwirkungspflichten des § 24 im Verfahren
     @nicht-modelliert 20001239/p35/abs1: Dreijahresfrist des Ersatzes: Gegenstand von `NOeSHAG.Ersatz`
     @nicht-modelliert 20001239/p35/abs2: Sicherstellung und Fristlauf beim Ersatz: Gegenstand von `NOeSHAG.Ersatz`
@@ -147,8 +154,10 @@ inductive Abwesenheit where
 /-- § 29 Abs 1: Ist die Abwesenheit von `tage` Tagen anzuzeigen? Länger als zwei Wochen: ja. Bis zu zwei Wochen: sonstige Abwesenheiten
     fallen nicht darunter (das `nein` gilt nur für die Abwesenheit als solche; die allgemeine Pflicht zur Anzeige jeder maßgeblichen
     Änderung bleibt); bei Anstaltsaufenthalten ist offen, ob die Schwelle für sie gilt (**Lesart offen**).
+    `tag` ist der Tag der Abwesenheit; `none` vor 2020.
     @key 20001239/p29/abs1 -/
-def abwesenheitAnzuzeigen (a : Abwesenheit) (tage : Nat) : Wertung :=
+def abwesenheitAnzuzeigen (tag : Datum) (a : Abwesenheit) (tage : Nat) : Option Wertung :=
+  if !gilt tag then none else some <|
   if 14 < tage then .ja else
     match a with
     | .sonstige => .nein
@@ -173,23 +182,25 @@ inductive Verfahren where
 
 /-- § 29 Abs 2 Satz 2: Weitergewährte Leistungen (§ 41 Abs 2) sind zurückzuzahlen, wenn das Beschwerdeverfahren damit geendet hat, dass
     sie nicht oder nicht in diesem Umfang gebührten. Ein Revisionsverfahren nennt der Satz nicht (**Analogie** zu Ro 2020/10/0015):
-    `none`.
+    `none`, ebenso für Leistungen vor 2020 (§ 50 Abs 4).
     @key 20001239/p29/abs2 -/
-def weitergewaehrt (v : Verfahren) (gebuehrteNicht : Bool) : Option Bool :=
+def weitergewaehrt (leistungstag : Datum) (v : Verfahren) (gebuehrteNicht : Bool) : Option Bool :=
+  if !gilt leistungstag then none else
   match v with
   | .beschwerde => some gebuehrteNicht
   | .revision => none
 
 /-- § 29 Abs 3 Satz 2: Die Anrechnung auf die laufende Geldleistung liegt zwischen 10 und 50 vom Hundert (beide Grenzen
-    eingeschlossen).
+    eingeschlossen). `leistungstag` ist der Tag der zurückzuerstattenden Leistung; `none` vor 2020.
     @key 20001239/p29/abs3 -/
-def anrechnungZulaessig (laufendCent rateCent : Nat) : Bool :=
-  decide (laufendCent ≤ 10 * rateCent) && decide (2 * rateCent ≤ laufendCent)
+def anrechnungZulaessig (leistungstag : Datum) (laufendCent rateCent : Nat) : Option Bool :=
+  if !gilt leistungstag then none else some (decide (laufendCent ≤ 10 * rateCent) && decide (2 * rateCent ≤ laufendCent))
 
-/-- § 29 Abs 4: Befugnis zu Stundung oder Nachsicht, wenn einer der drei Gründe vorliegt (‚darf‘).
+/-- § 29 Abs 4: Befugnis zu Stundung oder Nachsicht, wenn einer der drei Gründe vorliegt (‚darf‘). `leistungstag` ist der Tag der
+    zurückzuerstattenden Leistung; `none` vor 2020.
     @key 20001239/p29/abs4 -/
-def nachsichtBefugnis (gefaehrdetErfolg besondereHaerte aufwandAusserVerhaeltnis : Wertung) : Wertung :=
-  Wertung.oder gefaehrdetErfolg (Wertung.oder besondereHaerte aufwandAusserVerhaeltnis)
+def nachsichtBefugnis (leistungstag : Datum) (gefaehrdetErfolg besondereHaerte aufwandAusserVerhaeltnis : Wertung) : Option Wertung :=
+  if !gilt leistungstag then none else some (Wertung.oder gefaehrdetErfolg (Wertung.oder besondereHaerte aufwandAusserVerhaeltnis))
 
 /-! ## § 35 Abs 4: Verjährung nur beim Ersatz -/
 
@@ -227,12 +238,13 @@ inductive DritterAnspruch where
 /-- § 36 Abs 1 bis 3: Der übergegangene Betrag. Er setzt einen Rechtsanspruch auf die Sozialhilfeleistung, die Zweckwidmung des Anspruchs
     für denselben Bedarf und die schriftliche Anzeige voraus, ist auf die Kosten beschränkt und betrifft nur den Anteil für den
     Hilfezeitraum (Eingabe). Gegen die Sozialversicherung gelten deren Regeln: `none`. Ob bei Schadenersatz dieselben Voraussetzungen gelten,
-    folgt aus ‚Abs. 1 gilt auch‘.
+    folgt aus ‚Abs. 1 gilt auch‘. `leistungstag` ist der Tag der Hilfe, für die übergehen soll; `none` vor 2020.
     @key 20001239/p36/abs1
     @key 20001239/p36/abs2
     @nicht-modelliert 20001239/p36/abs3: verweist auf die sozialversicherungsrechtlichen Bestimmungen; nur `none` -/
-def uebergang (art : DritterAnspruch) (rechtsanspruchAufHilfe dientDemBedarf angezeigt : Bool) (imZeitraumCent kostenCent : Nat) :
-    Option Nat :=
+def uebergang (leistungstag : Datum) (art : DritterAnspruch) (rechtsanspruchAufHilfe dientDemBedarf angezeigt : Bool)
+    (imZeitraumCent kostenCent : Nat) : Option Nat :=
+  if !gilt leistungstag then none else
   match art with
   | .sozialversicherung => none
   | _ => some (if rechtsanspruchAufHilfe && dientDemBedarf && angezeigt then min imZeitraumCent kostenCent else 0)
@@ -251,7 +263,6 @@ inductive Grundlage where
     liegt (§ 50 Abs 4). `_notlage` und `_einkommenOderVermoegen` sind nach Satz 2 unerheblich
     (`rueckwirkend_unerheblich`).
     @key 20001239/p37/abs1
-    @key 20001239/p31/abs1/z1
     @nicht-modelliert 20001239/p37/abs2: Entscheidung mit Bescheid und Aufrechnung; § 29 Abs 3 und 4 gelten sinngemäß -/
 def rueckwirkend (leistungstag : Datum) (g : Grundlage) (rechtsanspruchAufHilfe : Bool) (kostenCent : Nat)
     (_notlage _einkommenOderVermoegen : Bool) : Option Nat :=
@@ -284,9 +295,10 @@ def anspruchDritter (beginn : Datum) (frist : Ende) (antrag : Datum) (dringend n
   if Datum.le ⟨2020, 5, 1⟩ beginn then some (Wertung.und dringend (Wertung.und (frist.rechtzeitig antrag.toTag) nichtAnderweitig))
   else none
 
-/-- § 38 Abs 3: höchstens der Betrag, den Sozialhilfe gekostet hätte.
+/-- § 38 Abs 3: höchstens der Betrag, den Sozialhilfe gekostet hätte. `beginn` ist der Beginn der Hilfeleistung; `none` vor 2020.
     @key 20001239/p38/abs3 -/
-def kostenDritter (aufgewendetCent sozialhilfeCent : Nat) : Nat := min aufgewendetCent sozialhilfeCent
+def kostenDritter (beginn : Datum) (aufgewendetCent sozialhilfeCent : Nat) : Option Nat :=
+  if !gilt beginn then none else some (min aufgewendetCent sozialhilfeCent)
 
 /-! ## § 45: Strafen -/
 
@@ -302,12 +314,12 @@ inductive Tatbestand where
   | auskunft30
   deriving DecidableEq, Repr
 
-/-- § 45 Abs 1 und 2: Ist die Tat eine Verwaltungsübertretung? Der Versuch ist nur bei Z 1 strafbar; eine gerichtlich strafbare Handlung
-    schließt die Übertretung aus.
+/-- § 45 Abs 1 und 2: Ist die Tat vom Tag `tat` eine Verwaltungsübertretung? Der Versuch ist nur bei Z 1 strafbar; eine gerichtlich
+    strafbare Handlung schließt die Übertretung aus. `none` vor 2020.
     @key 20001239/p45/abs1
     @key 20001239/p45/abs2 -/
-def uebertretung (t : Tatbestand) (versuch : Bool) (gerichtlichStrafbar : Wertung) : Wertung :=
-  if versuch && t != .erschlichen then .nein else Wertung.nicht gerichtlichStrafbar
+def uebertretung (tat : Datum) (t : Tatbestand) (versuch : Bool) (gerichtlichStrafbar : Wertung) : Option Wertung :=
+  if !gilt tat then none else some (if versuch && t != .erschlichen then .nein else Wertung.nicht gerichtlichStrafbar)
 
 /-- Strafrahmen: Mindest- und Höchstbetrag in Cent, Ersatzfreiheitsstrafe in Wochen (`none`: im Absatz nicht genannt). -/
 structure Strafrahmen where
@@ -335,8 +347,9 @@ example : anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ .offen = some .n
 example : anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ .ja = some .ja := by decide +kernel
 example : anzeigeRechtzeitig ⟨2019, 12, 31⟩ ⟨2020, 1, 2⟩ .ja = none := by decide +kernel
 
-example : abwesenheitAnzuzeigen .sonstige 15 = .ja ∧ abwesenheitAnzuzeigen .sonstige 14 = .nein ∧
-    abwesenheitAnzuzeigen .anstalt 14 = .offen ∧ abwesenheitAnzuzeigen .anstalt 15 = .ja := by decide
+example : abwesenheitAnzuzeigen ⟨2026, 1, 1⟩ .sonstige 15 = some .ja ∧ abwesenheitAnzuzeigen ⟨2026, 1, 1⟩ .sonstige 14 = some .nein ∧
+    abwesenheitAnzuzeigen ⟨2026, 1, 1⟩ .anstalt 14 = some .offen ∧ abwesenheitAnzuzeigen ⟨2026, 1, 1⟩ .anstalt 15 = some .ja ∧
+    abwesenheitAnzuzeigen ⟨2020, 1, 1⟩ .sonstige 15 = some .ja ∧ abwesenheitAnzuzeigen ⟨2019, 12, 31⟩ .sonstige 15 = none := by decide
 
 example : rueckerstattung ⟨2021, 1, 1⟩ true true false false = some .ja ∧
     rueckerstattung ⟨2021, 1, 1⟩ true false true false = some .ja ∧
@@ -345,23 +358,31 @@ example : rueckerstattung ⟨2021, 1, 1⟩ true true false false = some .ja ∧
     rueckerstattung ⟨2021, 1, 1⟩ false true true true = some .nein ∧
     rueckerstattung ⟨2019, 12, 31⟩ true true false false = none := by decide
 
-example : weitergewaehrt .beschwerde true = some true ∧ weitergewaehrt .beschwerde false = some false ∧
-    weitergewaehrt .revision true = none := by decide
+example : weitergewaehrt ⟨2026, 1, 1⟩ .beschwerde true = some true ∧ weitergewaehrt ⟨2026, 1, 1⟩ .beschwerde false = some false ∧
+    weitergewaehrt ⟨2026, 1, 1⟩ .revision true = none ∧ weitergewaehrt ⟨2019, 12, 31⟩ .beschwerde true = none ∧
+    weitergewaehrt ⟨2020, 1, 1⟩ .beschwerde true = some true := by decide
 
-example : anrechnungZulaessig 100000 10000 = true ∧ anrechnungZulaessig 100000 9999 = false ∧
-    anrechnungZulaessig 100000 50000 = true ∧ anrechnungZulaessig 100000 50001 = false := by decide
+example : anrechnungZulaessig ⟨2026, 1, 1⟩ 100000 10000 = some true ∧ anrechnungZulaessig ⟨2026, 1, 1⟩ 100000 9999 = some false ∧
+    anrechnungZulaessig ⟨2026, 1, 1⟩ 100000 50000 = some true ∧ anrechnungZulaessig ⟨2026, 1, 1⟩ 100000 50001 = some false ∧
+    anrechnungZulaessig ⟨2019, 12, 31⟩ 100000 10000 = none ∧ anrechnungZulaessig ⟨2020, 1, 1⟩ 100000 10000 = some true := by decide
 
-example : nachsichtBefugnis .nein .nein .nein = .nein ∧ nachsichtBefugnis .ja .nein .nein = .ja ∧
-    nachsichtBefugnis .nein .ja .nein = .ja ∧ nachsichtBefugnis .nein .nein .ja = .ja ∧
-    nachsichtBefugnis .offen .nein .nein = .offen := by decide
+example : nachsichtBefugnis ⟨2026, 1, 1⟩ .nein .nein .nein = some .nein ∧ nachsichtBefugnis ⟨2026, 1, 1⟩ .ja .nein .nein = some .ja ∧
+    nachsichtBefugnis ⟨2026, 1, 1⟩ .nein .ja .nein = some .ja ∧ nachsichtBefugnis ⟨2026, 1, 1⟩ .nein .nein .ja = some .ja ∧
+    nachsichtBefugnis ⟨2026, 1, 1⟩ .offen .nein .nein = some .offen ∧ nachsichtBefugnis ⟨2019, 12, 31⟩ .ja .ja .ja = none ∧
+    nachsichtBefugnis ⟨2020, 1, 1⟩ .ja .nein .nein = some .ja := by decide
 
 example : dreijahresfristLaesstZu .ersatz false ⟨2021, 5, 1⟩ 2024 = some .ja ∧ dreijahresfristLaesstZu .ersatz false ⟨2021, 5, 1⟩ 2025 = some .nein ∧
     dreijahresfristLaesstZu .rueckerstattung false ⟨2021, 5, 1⟩ 2040 = some .ja ∧
     dreijahresfristLaesstZu .rueckerstattung false ⟨2019, 5, 1⟩ 2020 = none := by decide
 
-example : uebergang .sonstiger true true true 50000 40000 = some 40000 ∧ uebergang .schadenersatz true true true 30000 40000 = some 30000 ∧
-    uebergang .sonstiger false true true 50000 40000 = some 0 ∧ uebergang .sonstiger true false true 50000 40000 = some 0 ∧
-    uebergang .sonstiger true true false 50000 40000 = some 0 ∧ uebergang .sozialversicherung true true true 50000 40000 = none := by
+example : uebergang ⟨2026, 1, 1⟩ .sonstiger true true true 50000 40000 = some 40000 ∧
+    uebergang ⟨2026, 1, 1⟩ .schadenersatz true true true 30000 40000 = some 30000 ∧
+    uebergang ⟨2026, 1, 1⟩ .sonstiger false true true 50000 40000 = some 0 ∧
+    uebergang ⟨2026, 1, 1⟩ .sonstiger true false true 50000 40000 = some 0 ∧
+    uebergang ⟨2026, 1, 1⟩ .sonstiger true true false 50000 40000 = some 0 ∧
+    uebergang ⟨2026, 1, 1⟩ .sozialversicherung true true true 50000 40000 = none ∧
+    uebergang ⟨2019, 12, 31⟩ .sonstiger true true true 50000 40000 = none ∧
+    uebergang ⟨2020, 1, 1⟩ .sonstiger true true true 50000 40000 = some 40000 := by
   decide
 
 example : rueckwirkend ⟨2026, 1, 1⟩ .asvg true 500000 true true = some 500000 ∧ rueckwirkend ⟨2026, 1, 1⟩ .alvg true 1 false false = some 1 ∧
@@ -390,11 +411,13 @@ example : anspruchDritter ⟨2026, 3, 2⟩ (antragEnde ⟨2026, 3, 2⟩) ⟨2026
     anspruchDritter ⟨2020, 4, 30⟩ (antragEnde ⟨2020, 4, 30⟩) ⟨2020, 5, 2⟩ .ja .ja = none ∧
     anspruchDritter ⟨2019, 3, 2⟩ (antragEnde ⟨2019, 3, 2⟩) ⟨2019, 4, 2⟩ .ja .ja = none := by decide +kernel
 
-example : kostenDritter 900 700 = 700 ∧ kostenDritter 500 700 = 500 := by decide
+example : kostenDritter ⟨2026, 3, 2⟩ 900 700 = some 700 ∧ kostenDritter ⟨2026, 3, 2⟩ 500 700 = some 500 ∧
+    kostenDritter ⟨2019, 12, 31⟩ 900 700 = none ∧ kostenDritter ⟨2020, 1, 1⟩ 900 700 = some 700 := by decide
 
-example : uebertretung .erschlichen true .nein = .ja ∧ uebertretung .anzeige29 true .nein = .nein ∧
-    uebertretung .anzeige29 false .nein = .ja ∧ uebertretung .auskunft24 false .ja = .nein ∧
-    uebertretung .auskunft30 false .offen = .offen := by decide
+example : uebertretung ⟨2026, 1, 1⟩ .erschlichen true .nein = some .ja ∧ uebertretung ⟨2026, 1, 1⟩ .anzeige29 true .nein = some .nein ∧
+    uebertretung ⟨2026, 1, 1⟩ .anzeige29 false .nein = some .ja ∧ uebertretung ⟨2026, 1, 1⟩ .auskunft24 false .ja = some .nein ∧
+    uebertretung ⟨2026, 1, 1⟩ .auskunft30 false .offen = some .offen ∧ uebertretung ⟨2019, 12, 31⟩ .erschlichen false .nein = none ∧
+    uebertretung ⟨2020, 1, 1⟩ .erschlichen false .nein = some .ja := by decide
 
 /-! ## Sätze -/
 
@@ -422,16 +445,21 @@ example : rueckwirkend ⟨2026, 1, 1⟩ .asvg true 500000 true true = rueckwirke
   rueckwirkend_unerheblich _ _ _ _ _ _ _ _
 
 /-- **§ 36 Abs 1:** Übergegangen ist nie mehr als die Kosten und nie mehr als der Anspruch im Hilfezeitraum. -/
-theorem uebergang_le (art : DritterAnspruch) (r d a : Bool) (z k b : Nat) (h : uebergang art r d a z k = some b) : b ≤ z ∧ b ≤ k := by
-  have key : ∀ c : Bool, (if c = true then min z k else 0) ≤ z ∧ (if c = true then min z k else 0) ≤ k := by
-    intro c
-    cases c <;> simp <;> omega
-  cases art with
-  | sozialversicherung => simp [uebergang] at h
-  | sonstiger => simp only [uebergang, Option.some.injEq] at h; subst h; exact key _
-  | schadenersatz => simp only [uebergang, Option.some.injEq] at h; subst h; exact key _
+theorem uebergang_le (t : Datum) (art : DritterAnspruch) (r d a : Bool) (z k b : Nat) (h : uebergang t art r d a z k = some b) :
+    b ≤ z ∧ b ≤ k := by
+  have key : ∀ (c : Prop) [Decidable c], (if c then min z k else 0) ≤ z ∧ (if c then min z k else 0) ≤ k := by
+    intro c _
+    by_cases h : c <;> simp [h] <;> omega
+  unfold uebergang at h
+  cases hg : gilt t
+  · simp [hg] at h
+  · cases art with
+    | sozialversicherung => simp [hg] at h
+    | sonstiger => simp [hg] at h; subst h; exact key _
+    | schadenersatz => simp [hg] at h; subst h; exact key _
 
-example : (40000 : Nat) ≤ 50000 ∧ (40000 : Nat) ≤ 40000 := uebergang_le .sonstiger true true true 50000 40000 40000 (by decide)
+example : (40000 : Nat) ≤ 50000 ∧ (40000 : Nat) ≤ 40000 :=
+  uebergang_le ⟨2026, 1, 1⟩ .sonstiger true true true 50000 40000 40000 (by decide)
 
 /-- **§ 38 Abs 4 „verlängert sich“:** Die Frist der Krankenanstalt endet nie vor der allgemeinen Frist, weder am frühesten noch am
     spätesten möglichen Tag. -/
@@ -456,7 +484,7 @@ example : (antragEnde ⟨2026, 3, 2⟩).spaet ≤ (antragEndeKrankenhaus ⟨2026
   (fristKrankenhaus_nie_kuerzer _ _ _).2
 
 /-- **§ 45 Abs 3:** Der Wechsel liegt zwischen dem 5. und dem 6. Jänner 2026. -/
-theorem strafrahmen_grenze :
+theorem noe_strafrahmen_grenze :
     strafrahmen ⟨2019, 12, 31⟩ = none ∧ strafrahmen ⟨2020, 1, 1⟩ = some ⟨0, 250000, none⟩ ∧
       strafrahmen ⟨2026, 1, 5⟩ = some ⟨0, 250000, none⟩ ∧ strafrahmen ⟨2026, 1, 6⟩ = some ⟨20000, 500000, some 6⟩ := by
   decide

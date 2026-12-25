@@ -51,17 +51,18 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG NÖ"`, Vwgh u
 * **Die Nachreichung rettet nur die Anmeldung:** Sie beseitigt Z 1, keinen anderen Grund (`nachreichung_heilt_nur_z1`).
 * **Lärm- und Geruchspflicht entfällt mit Nachweis auf öffentlichem Gut oder über 10 000 Besuchern:** Die Gefährdungspflicht bleibt
   (`ausschluss_nur_z2`).
-* **Genau 10 000 Besucher genügen nicht,** auf privatem Grund braucht es mehr (`abs5_grenze`).
-* **Drei Monate Haft oder 180 Tagsätze nehmen die Verlässlichkeit noch nicht jedenfalls;** eine höhere Strafe tut es bei befürchtetem
-  Missbrauch, ohne ihn ist das offen (`verlaesslich_grenzen`).
+* **Genau 10 000 Besucher genügen nicht,** auf privatem Grund braucht es mehr (`noe_abs5_grenze`).
+* **Drei Monate Haft oder 180 Tagsätze nehmen die Verlässlichkeit noch nicht jedenfalls;** eine höhere Strafe tut es, auch ohne
+  befürchteten Missbrauch (`verlaesslich_grenzen`).
 
 ## Annahmen und Lesarten
 
 1. Die Verlässlichkeit nach § 3 Abs 2 definiert das Gesetz für die Anmeldung nicht näher; `verlaesslich7` bildet nur § 7 Abs 4
    (Umherziehen) ab.
 2. ‚Mindestens drei Mal und Missbrauch zu befürchten‘: beides nötig; die Zahl ist die der rechtskräftigen Bestrafungen
-   innerhalb der letzten fünf Jahre. ‚Jeweils nach der Art der strafbaren Handlung‘ steht am Ende der Z 2; ob es auch die
-   Verurteilung nach Z 1 erfasst, ist **offen gelassen** (Lesart): Z 1 ohne befürchteten Missbrauch ergibt `offen`.
+   innerhalb der letzten fünf Jahre. ‚Jeweils nach der Art der strafbaren Handlung ein Missbrauch … zu befürchten ist‘ steht im
+   RIS-HTML von `LNO40052137` innerhalb der Z 2 (Auszeichnung `AufzaehlungE1`, kein Schlussteil); es gilt nicht für die Z 1, die
+   mit ‚oder‘ abschließt.
 3. § 3 Abs 5: „überwiegendes Vorliegen“ der fünf Kriterien ist eine Wertung der Behörde.
 4. § 12: „kann“ ist eine Befugnis; das Modell beantwortet nur, ob die Behörde darf, nie, ob sie muss.
 5. § 10 Abs 2 Z 2: „innerhalb der letzten fünf Jahre“ zählt ab dem Tag der früheren Bewilligung bis einschließlich des Jahrestags.
@@ -178,7 +179,7 @@ theorem ausschluss_nur_z2 :
   decide
 
 /-- § 3 Abs 5: Auf privatem Grund braucht es mehr als 10 000 Besucher. -/
-theorem abs5_grenze :
+theorem noe_abs5_grenze :
     ausschlussZ2 ⟨false, 10000, .ja⟩ = .nein ∧ ausschlussZ2 ⟨false, 10001, .ja⟩ = .ja ∧
       ausschlussZ2 ⟨true, 0, .ja⟩ = .ja := by
   decide
@@ -205,22 +206,21 @@ def verlaesslich7 (v : Vorstrafen) (bewilligungAnderesLand : Bool) (tag : Datum)
   if gilt inKraft78 tag then
     some (if bewilligungAnderesLand then .ja
       else Wertung.und
-        (if decide (v.freiheitsstrafeMonate ≤ 3) && decide (v.geldstrafeTagsaetze ≤ 180) then .ja
-          else if v.missbrauchZuBefuerchten = .ja then .nein else .offen)
+        (Wertung.ofBool (decide (v.freiheitsstrafeMonate ≤ 3) && decide (v.geldstrafeTagsaetze ≤ 180)))
         (Wertung.und
           (Wertung.nicht (Wertung.und (Wertung.ofBool (decide (3 ≤ v.bestrafungenFuenfJahre))) v.missbrauchZuBefuerchten))
           v.sonstVerlaesslich))
   else none
 
 /-- § 7 Abs 4: drei Monate und 180 Tagsätze sind nicht „übersteigend“; vier Monate, 181 Tagsätze oder drei Bestrafungen mit
-Missbrauchsgefahr nehmen die Verlässlichkeit jedenfalls (bei der Verurteilung ohne befürchteten Missbrauch offen, Annahme 2).
+Missbrauchsgefahr nehmen die Verlässlichkeit jedenfalls; die Verurteilung tut es auch ohne befürchteten Missbrauch (Annahme 2).
 Ohne diese Gründe folgt noch kein Ja. -/
 theorem verlaesslich_grenzen :
     verlaesslich7 ⟨3, 180, 2, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .ja ∧
       verlaesslich7 ⟨4, 0, 0, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
-      verlaesslich7 ⟨4, 0, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .offen ∧
+      verlaesslich7 ⟨4, 0, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
       verlaesslich7 ⟨0, 181, 0, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
-      verlaesslich7 ⟨0, 181, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .offen ∧
+      verlaesslich7 ⟨0, 181, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
       verlaesslich7 ⟨0, 0, 3, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
       verlaesslich7 ⟨0, 0, 3, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .ja ∧
       verlaesslich7 ⟨0, 0, 3, .offen, .ja⟩ false ⟨2027, 1, 1⟩ = some .offen ∧
@@ -321,7 +321,7 @@ def staetteBewilligungsfrei (s : Staette) (tag : Datum) : Option Bool :=
   else none
 
 /-- § 10 Abs 2 Z 2: Die Bewilligung vom 10. Juni 2023 trägt bis zum 10. Juni 2028, nicht mehr am 11. -/
-theorem fuenf_jahre_grenze :
+theorem noe_fuenf_jahre_grenze :
     staetteBewilligungsfrei ⟨false, some ⟨2023, 6, 10⟩, false, false, false⟩ ⟨2028, 6, 10⟩ = some true ∧
       staetteBewilligungsfrei ⟨false, some ⟨2023, 6, 10⟩, false, false, false⟩ ⟨2028, 6, 11⟩ = some false ∧
       staetteBewilligungsfrei ⟨false, some ⟨2027, 6, 10⟩, false, false, false⟩ ⟨2027, 1, 1⟩ = some false ∧

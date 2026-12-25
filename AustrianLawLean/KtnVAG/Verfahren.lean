@@ -56,7 +56,7 @@ und § 33. Zu §§ 4, 6, 12, 15, 16 wurde keine Entscheidung gefunden.
   Verlängerung ging rechtzeitig zu oder der Werber hat die Zustellung vereitelt (`fiktion_nach_frist`,
   `fiktion_nicht_bei_zustellung`).
 * **Ist der letzte Tag frei, ist der erste Tag danach offen:** Ob sich die Entscheidungsfrist der Behörde nach § 33 Abs 2 AVG
-  verschiebt, sagt das Gesetz nicht; das Modell rechnet beide Enden (`fiktion_freier_tag`).
+  verschiebt, sagt das Gesetz nicht; das Modell rechnet beide Enden (`ktn_fiktion_freier_tag`).
 * **Gefährliche Einrichtungen werden doppelt so oft geprüft** (5 statt 10 Jahre), wenn die Genehmigung nichts anderes festlegt
   (`pruefintervall_gefaehrlich`).
 
@@ -170,7 +170,7 @@ def bewilligungZuErteilen (v : Voraussetzungen) (tag : Datum) : Option Wertung :
 
 /-- § 6 Abs 4: Fehlt eine Voraussetzung mit `nein`, ist zu versagen, gleich was die anderen sind; alle vier mit `ja` geben ein
 Ja. -/
-theorem bewilligung_beispiele :
+theorem ktn_bewilligung_beispiele :
     bewilligungZuErteilen ⟨.ja, .ja, .ja, .ja⟩ ⟨2026, 6, 1⟩ = some .ja ∧
       bewilligungZuErteilen ⟨.ja, .nein, .offen, .ja⟩ ⟨2026, 6, 1⟩ = some .nein ∧
       bewilligungZuErteilen ⟨.ja, .ja, .offen, .ja⟩ ⟨2026, 6, 1⟩ = some .offen ∧
@@ -309,7 +309,7 @@ theorem fiktion_bei_verlaengerung :
 
 /-- Annahme 1: Antrag am 25. März 2027, zehn Tage enden rechnerisch am Sonntag, 4. April; verschoben am Montag, 5. April.
 Am 5. April ist die Fiktion offen, am 6. April tritt sie ein. -/
-theorem fiktion_freier_tag :
+theorem ktn_fiktion_freier_tag :
     genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 25⟩ none none .ja false ⟨2027, 4, 4⟩ = some .nein ∧
       genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 25⟩ none none .ja false ⟨2027, 4, 5⟩ = some .offen ∧
       genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 25⟩ none none .ja false ⟨2027, 4, 6⟩ = some .ja := by

@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Stand 25. Dezember 2026, CC BY 4.0. Burgenländisches Sozialhilfegesetz 2024 (Gesetzesnummer `20001460`, LGBl.
-Nr. 30/2024, zuletzt geändert durch LGBl. Nr. 40/2026). Dokumentnummern: § 8 (`LBG40026450`), § 20 (`LBG40026462`), § 23
+Nr. 30/2024, zuletzt geändert durch LGBl. Nr. 40/2026). Außerdem §§ 330a, 707a ASVG (`NOR40196124`, `NOR40196132`). Dokumentnummern: § 8 (`LBG40026450`), § 20 (`LBG40026462`), § 23
 (`LBG40026465`), § 24 (`LBG40026466`), § 26 (`LBG40026468`), § 47 (`LBG40026489`), § 48 (`LBG40026490`), § 51 (`LBG40029292`).
 
 Zitate (wörtlich, Auszüge):
@@ -59,6 +59,16 @@ Abgefragt (25. 12. 2026, RIS): `judikatur "SHG Bgld 2000 §42" --gericht Vwgh` (
   MSG 2010 setzt voraus, dass die zu leistende Hilfe so dringend gewährt werden muss, dass das für die Gewährung der betreffenden
   Leistung zuständige Organ nicht vorher benachrichtigt werden könnte.« Die Dringlichkeit ist hier eine Wertung (**Analogie**).
 
+* **Pflegeregress** (Bund, §§ 330a, 707a ASVG; `NOR40196124`, `NOR40196132`):
+  * VwGH 30. 4. 2019, Ro 2018/10/0035 (ECLI:AT:VWGH:2019:RO2018100035.J00): »Liegt eine Unterbringung in einer stationären
+    Pflegeeinrichtung vor, so greift das Verbot des Pflegeregresses des § 330a ASVG, der auch einen Vermögenszugriff auf die
+    Geschenknehmer zur Abdeckung der Pflegekosten für unzulässig erklärt«.
+  * VwGH 30. 1. 2019, Ra 2018/10/0100 (ECLI:AT:VWGH:2019:RA2018100100.L01): »Demnach umfasst das in § 330a legcit enthaltene Verbot
+    des Pflegeregresses nach § 707a Abs. 2 legcit auch Kosten, die vor dem 1. Jänner 2018 angefallen sind«.
+  * OGH RS0132059: »Das Verbot des Pflegeregresses nach § 330a ASVG erfasst auch vor dem 1. 1. 2018 verwirklichte Sachverhalte.«
+  * OGH RS0132711, zu § 6 Abs 2 K-MSG: »Ein nachträglich hervorgekommenes Einkommensteuerguthaben ist nicht als Vermögen iSd § 330a
+    ASVG, sondern als Einkommen (hier iSd § 6 Abs 2 K-MSG) zu qualifizieren.«
+
 ## Befunde
 
 * **Verbot für jede Ursache:** § 20 Abs 2 ordnet die Rückerstattung nur für die Verletzung der Anzeigepflicht an (zu anderen
@@ -73,7 +83,13 @@ Abgefragt (25. 12. 2026, RIS): `judikatur "SHG Bgld 2000 §42" --gericht Vwgh` (
 
 * § 24 Abs 4: ‚weniger als 90 Tage‘ zählt die Tage ohne Hilfe zwischen dem letzten Tag der alten und dem ersten der neuen.
 * § 24 Abs 4: Der Tag sechs Monate vor der Anzeige zählt mit (‚höchstens‘).
-* § 26 Abs 2: Der Tag genau drei Monate vor dem Antrag und der Tag der Entscheidung sind `offen`.
+* § 26 Abs 2: Der Tag genau drei Monate vor dem Antrag und der Tag der Entscheidung sind `offen`. ‚Antrag‘ ist der Antrag auf
+  Leistungen der Sozialhilfe (nicht der Kostenantrag der Person, die geholfen hat; für diesen nennt § 26 keine Frist). Gibt es keinen
+  solchen Antrag, sagt der Text nichts: `offen`.
+* § 330a ASVG (Verfassungsbestimmung) verbietet seit 1. Jänner 2018 (§ 707a Abs 2 ASVG), zur Abdeckung der Pflegekosten auf das Vermögen
+  von in stationären Pflegeeinrichtungen aufgenommenen Personen, deren Angehörigen, Erben und Geschenknehmern zu greifen. Deshalb geht
+  bei Pflegekosten ein Anspruch, der ein solcher Vermögenszugriff wäre, nicht über (`uebergegangenCent`, **Lesart**: der Übergang ist
+  Mittel des Zugriffs); Einkommen bleibt heranziehbar.
 * § 20 Abs 1: Die vier Wochen laufen ab der Kenntnis der Änderung; der Rahmen eines freien letzten Tages ist offen.
 
 ## Nicht modelliert
@@ -193,26 +209,33 @@ def dieselbeHilfe (letzterTagAlt ersterTagNeu : Datum) : Bool :=
 /-- § 24 Abs 3 und 4: Übergegangen höchstens der Anspruch, die Aufwendungen und das, was bei rechtzeitiger Leistung des Dritten erspart
     oder ersetzt worden wäre; Voraussetzung ist die schriftliche Anzeige. Angenommen ist ein Anspruch, der nach Abs 2 übergeht; § 24
     Abs 1 nennt für die Anzeige nach Ermessen nur ‚Rechtsansprüche zur Deckung des Lebensbedarfs‘, was die Funktion nicht prüft.
+    Nach § 330a ASVG geht nichts über, wenn es um Pflegekosten bei stationärer Aufnahme geht und der Anspruch ein Zugriff auf Vermögen
+    wäre (`pflegekostenStationaer`, `vermoegenszugriff`; etwa Rückforderung einer Schenkung); Einkommen bleibt heranziehbar.
     @key 20001460/p24/abs2
     @key 20001460/p24/abs3
     @nicht-modelliert 20001460/p24/abs1: Ermessen ‚kann … bewirken‘ -/
-def uebergegangenCent (angezeigt : Bool) (anspruchCent aufwendungenCent erspartCent : Nat) : Nat :=
-  if angezeigt then min anspruchCent (min aufwendungenCent erspartCent) else 0
+def uebergegangenCent (angezeigt pflegekostenStationaer vermoegenszugriff : Bool) (anspruchCent aufwendungenCent erspartCent : Nat) : Nat :=
+  if angezeigt && !(pflegekostenStationaer && vermoegenszugriff) then min anspruchCent (min aufwendungenCent erspartCent) else 0
 
 /-! ## § 26: Ersatzansprüche Dritter -/
 
-/-- § 26 Abs 2: Sind die Kosten vom Tag `kosten` ersatzfähig? `antrag` ist der Antragstag, `entschieden` der Tag der Entscheidung
-    (`none`: noch nicht entschieden). Bis zu drei Monate davor: ja (der Randtag ist offen); am Antragstag ja; danach nur vor der
-    Entscheidung (am Entscheidungstag offen). `none`, wenn die Kosten vor dem 1. Oktober 2024 entstanden sind.
+/-- § 26 Abs 2: Sind die Kosten vom Tag `kosten` ersatzfähig? `antragSozialhilfe` ist der Tag des Antrags auf Leistungen der
+    Sozialhilfe (nicht der Kostenantrag der Person, die geholfen hat; für ihn nennt § 26 keine Frist), `entschieden` der Tag der
+    Entscheidung darüber (`none`: noch nicht entschieden). Bis zu drei Monate davor: ja (der Randtag ist offen); am Antragstag ja;
+    danach nur vor der Entscheidung (am Entscheidungstag offen). Ohne Sozialhilfeantrag (`antragSozialhilfe` = `none`) sagt der Text
+    nichts: `offen`. `none`, wenn die Kosten vor dem 1. Oktober 2024 entstanden sind.
     @key 20001460/p26/abs2 -/
-def kostentagErsatzfaehig (antrag : Datum) (entschieden : Option Datum) (kosten : Datum) : Option Wertung :=
+def kostentagErsatzfaehig (antragSozialhilfe entschieden : Option Datum) (kosten : Datum) : Option Wertung :=
   if !gilt kosten then none else some <|
-  if Datum.lt kosten (DatumZurueck.monateZurueck antrag 3) then .nein
-  else if kosten == DatumZurueck.monateZurueck antrag 3 then .offen
-  else if Datum.le kosten antrag then .ja
-  else match entschieden with
-    | none => .ja
-    | some e => if Datum.lt kosten e then .ja else if kosten == e then .offen else .nein
+  match antragSozialhilfe with
+  | none => .offen
+  | some antrag =>
+    if Datum.lt kosten (DatumZurueck.monateZurueck antrag 3) then .nein
+    else if kosten == DatumZurueck.monateZurueck antrag 3 then .offen
+    else if Datum.le kosten antrag then .ja
+    else match entschieden with
+      | none => .ja
+      | some e => if Datum.lt kosten e then .ja else if kosten == e then .offen else .nein
 
 /-- § 26 Abs 1 und 3: Der Anspruch setzt die Dringlichkeit (die Hilfe nach § 10 konnte nicht vorher gemeldet werden) und einen
     ersatzfähigen Kostentag voraus; die Höhe ist höchstens das, was der Träger selbst aufgewendet hätte.
@@ -293,17 +316,22 @@ example : uebergangAb ⟨2025, 1, 1⟩ ⟨2026, 3, 15⟩ = some ⟨2025, 9, 15�
 -- 89 Tage ohne Hilfe: dieselbe Hilfe; 90: beendet.
 example : dieselbeHilfe ⟨2026, 1, 1⟩ ⟨2026, 4, 1⟩ = true ∧ dieselbeHilfe ⟨2026, 1, 1⟩ ⟨2026, 4, 2⟩ = false := by decide
 
-example : uebergegangenCent true 900 700 500 = 500 ∧ uebergegangenCent true 400 700 500 = 400 ∧
-    uebergegangenCent true 900 300 500 = 300 ∧ uebergegangenCent false 900 700 500 = 0 := by decide
+example : uebergegangenCent true false false 900 700 500 = 500 ∧ uebergegangenCent true false false 400 700 500 = 400 ∧
+    uebergegangenCent true false false 900 300 500 = 300 ∧ uebergegangenCent false false false 900 700 500 = 0 ∧
+    uebergegangenCent true true true 900 700 500 = 0 ∧ uebergegangenCent true true false 900 700 500 = 500 ∧
+    uebergegangenCent true false true 900 700 500 = 500 := by decide
 
-example : kostentagErsatzfaehig ⟨2026, 6, 15⟩ none ⟨2026, 3, 14⟩ = some .nein ∧
-    kostentagErsatzfaehig ⟨2026, 6, 15⟩ none ⟨2026, 3, 15⟩ = some .offen ∧
-    kostentagErsatzfaehig ⟨2026, 6, 15⟩ none ⟨2026, 3, 16⟩ = some .ja ∧
-    kostentagErsatzfaehig ⟨2026, 6, 15⟩ none ⟨2026, 6, 15⟩ = some .ja ∧
-    kostentagErsatzfaehig ⟨2026, 6, 15⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 6, 30⟩ = some .ja ∧
-    kostentagErsatzfaehig ⟨2026, 6, 15⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 7, 1⟩ = some .offen ∧
-    kostentagErsatzfaehig ⟨2026, 6, 15⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 7, 2⟩ = some .nein ∧
-    kostentagErsatzfaehig ⟨2024, 11, 1⟩ none ⟨2024, 9, 30⟩ = none := by decide
+example : kostentagErsatzfaehig (some ⟨2026, 6, 15⟩) none ⟨2026, 3, 14⟩ = some .nein ∧
+    kostentagErsatzfaehig (some ⟨2026, 6, 15⟩) none ⟨2026, 3, 15⟩ = some .offen ∧
+    kostentagErsatzfaehig (some ⟨2026, 6, 15⟩) none ⟨2026, 3, 16⟩ = some .ja ∧
+    kostentagErsatzfaehig (some ⟨2026, 6, 15⟩) none ⟨2026, 6, 15⟩ = some .ja ∧
+    kostentagErsatzfaehig (some ⟨2026, 6, 15⟩) none ⟨2026, 7, 15⟩ = some .ja ∧
+    kostentagErsatzfaehig (some ⟨2026, 6, 15⟩) (some ⟨2026, 7, 1⟩) ⟨2026, 6, 30⟩ = some .ja ∧
+    kostentagErsatzfaehig (some ⟨2026, 6, 15⟩) (some ⟨2026, 7, 1⟩) ⟨2026, 7, 1⟩ = some .offen ∧
+    kostentagErsatzfaehig (some ⟨2026, 6, 15⟩) (some ⟨2026, 7, 1⟩) ⟨2026, 7, 2⟩ = some .nein ∧
+    kostentagErsatzfaehig (some ⟨2026, 6, 15⟩) (some ⟨2026, 6, 15⟩) ⟨2026, 6, 15⟩ = some .ja ∧
+    kostentagErsatzfaehig none none ⟨2026, 3, 1⟩ = some .offen ∧
+    kostentagErsatzfaehig (some ⟨2024, 11, 1⟩) none ⟨2024, 9, 30⟩ = none := by decide
 
 example : ersatzDritterCent 900 700 .ja .ja = some 700 ∧ ersatzDritterCent 500 700 .ja .ja = some 500 ∧
     ersatzDritterCent 900 700 .nein .offen = some 0 ∧ ersatzDritterCent 900 700 .offen .ja = none := by decide

@@ -47,7 +47,7 @@ gefunden. Zum VfGH: G 110/2024 und E 3608/2023 betreffen das aufgehobene Karfrei
 ## Befunde
 
 * **Private Feiern für persönlich Geladene sind nicht öffentlich** (Haushalt, Familien- oder Betriebsfeier,
-  `oeffentlich_private_feier_nein`), außer die Mitgliedschaft wird nur zur Teilnahme erworben (`oeffentlich_scheinverein`).
+  `oeffentlich_private_feier_nein`), außer die Mitgliedschaft wird nur zur Teilnahme erworben (`ktn_oeffentlich_scheinverein`).
 * **Am 24. Dezember ist jede öffentliche Veranstaltung verboten**, die unter das Gesetz fällt (`heiligabend_verboten`). Der
   Karsamstag erlaubt einen Beginn erst ab 14 Uhr (`karsamstag_grenze`).
 * **Der Karfreitag verbietet nicht alles:** Nur was geeignet ist, den Tag zu stören, **und** draußen wahrnehmbar ist
@@ -130,13 +130,13 @@ theorem oeffentlich_private_feier_nein (z : Zugang) (tag : Datum) (h : gilt inKr
 
 /-- § 2 Abs 2 Satz 4: Wird die Mitgliedschaft nur zum Zweck der Teilnahme erworben, ist die Veranstaltung öffentlich, auch wenn
 nur Mitglieder kommen. -/
-theorem oeffentlich_scheinverein (z : Zugang) (tag : Datum) (h : gilt inKraft2 tag = true)
+theorem ktn_oeffentlich_scheinverein (z : Zugang) (tag : Datum) (h : gilt inKraft2 tag = true)
     (hv : z.mitgliedschaftNurZurTeilnahme = true) : oeffentlich z tag = some true := by
   simp [oeffentlich, h, hv]
 
 example : oeffentlich ⟨true, true, true, false⟩ ⟨2026, 6, 1⟩ = some false :=
   oeffentlich_private_feier_nein _ _ (by decide) rfl rfl rfl
-example : oeffentlich ⟨false, true, true, true⟩ ⟨2026, 6, 1⟩ = some true := oeffentlich_scheinverein _ _ (by decide) rfl
+example : oeffentlich ⟨false, true, true, true⟩ ⟨2026, 6, 1⟩ = some true := ktn_oeffentlich_scheinverein _ _ (by decide) rfl
 example : oeffentlich ⟨true, true, false, false⟩ ⟨2026, 6, 1⟩ = some true := by decide
 example : oeffentlich ⟨true, false, true, false⟩ ⟨2026, 6, 1⟩ = some true := by decide
 example : oeffentlich ⟨false, false, false, false⟩ ⟨2026, 6, 1⟩ = some false := by decide
@@ -210,7 +210,7 @@ theorem strasse_mit_gebaeude_gilt (s m : Bool) (tag : Datum) (h : gilt inKraft1 
   simp [ausnahme, h, Wertung.ofBool]
 
 /-- § 1 Abs 2 lit h und lit q: Beide Ausnahmen hängen an einem Merkmal, ohne das das Gesetz gilt. -/
-theorem ausnahme_beispiele :
+theorem ktn_ausnahme_beispiele :
     ausnahme (.strasse true false false) ⟨2026, 6, 1⟩ = some .ja ∧
       ausnahme (.strasse false false false) ⟨2026, 6, 1⟩ = some .nein ∧
       ausnahme (.strasse true false true) ⟨2026, 6, 1⟩ = some .nein ∧

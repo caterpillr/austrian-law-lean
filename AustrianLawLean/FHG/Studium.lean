@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer `10009895`), § 3 (`NOR40278442`, gültig ab 2. Juli 2026), gelesen am 25. Dezember 2026.
 Frühere Fassungen, gelesen am 25. Dezember 2026: `NOR40196351` (Fassung am 31. Dezember 2020), `NOR40225380` (am 30. September 2021),
-`NOR40237273` (am 30. Juni 2024), `NOR40261604` (am 1. Juli 2026).
+`NOR40237273` (am 30. Juni 2024), `NOR40261604` (am 1. Juli 2026), `NOR40129964` (ab 1. März 2012).
 
 * **§ 3 Abs 2 Z 2 FHG:** „Der Arbeitsaufwand für Fachhochschul-Bachelorstudiengänge hat 180 ECTS-Anrechnungspunkte und für
   Fachhochschul-Masterstudiengänge 60, 90 oder 120 ECTS-Anrechnungspunkte zu betragen, wobei dem Arbeitsaufwand eines Studienjahres 60
@@ -31,8 +31,10 @@ Das Modell rechnet ab dem 1. Jänner 2021 (§ 3 in der Fassung BGBl. I Nr. 77/20
 erlaubte der Text die Unterschreitung nur berufsbegleitenden **Bachelor**studiengängen (BGBl. I Nr. 177/2021 ab 1. Oktober 2021, § 26 Abs 13);
 den Satz über 60 Punkte je Studienjahr enthält das FHG selbst erst ab dem 2. Juli 2026 (BGBl. I Nr. 48/2026, § 26 Abs 17), davor verwies es
 auf § 54 Abs 2 UG, der hier nicht gelesen ist. Fachhochschul-Diplomstudiengänge waren bis 31. Dezember 2021 abzuschließen (§ 27 Abs 17 FHG)
-und kommen nicht vor. `einstellungsfrist` und `curriculumPraktikum` haben keinen Stichtag: Für Studiendauer plus zwei Semester und das
-Praktikum im Bachelorstudiengang lautet der Text am 31. Dezember 2020 gleich.
+und kommen nicht vor. `einstellungsfrist` hat einen eigenen Stichtag: Der Satz mit ‚Studiendauer zuzüglich von zwei Semestern‘ steht
+seit 1. Oktober 2017 im Gesetz (BGBl. I Nr. 129/2017, `NOR40196351`); die Fassung ab 1. März 2012 (`NOR40129964`) enthält in § 3 Abs 2
+Z 10 keine Frist, davor antwortet die Funktion mit `none`. `curriculumPraktikum` hat keinen Stichtag: Für das Praktikum im
+Bachelorstudiengang lautet der Text am 31. Dezember 2020 gleich.
 
 ## Rechtsprechung
 
@@ -195,33 +197,44 @@ theorem praktikum_beispiele :
     curriculumPraktikum .bachelor false = .nein ∧ curriculumPraktikum .bachelor true = .offen ∧
     curriculumPraktikum .master false = .offen := by decide
 
-/-- § 3 Abs 2 Z 10 letzter Satz FHG: Ist die Frist für den Abschluss eines auslaufenden gemeinsamen Studiums ausreichend? Unter
-    Studiendauer plus zwei Semester: nein; sonst entscheidet, ob sie angemessen ist. `dauer` und `frist` in Semestern. -/
-def einstellungsfrist (dauer frist : Nat) (angemessen : Wertung) : Wertung :=
-  if frist < dauer + 2 then .nein else angemessen
+/-- Seit wann § 3 Abs 2 Z 10 FHG die Frist für auslaufende gemeinsame Studien nennt (BGBl. I Nr. 129/2017). -/
+def abOktober2017 : Datum := ⟨2017, 10, 1⟩
 
-/-- Grenze beidseitig bei sechs Semestern Studiendauer: sieben genügen nie, acht nur, wenn angemessen. -/
+/-- § 3 Abs 2 Z 10 letzter Satz FHG: Ist die Frist für den Abschluss eines auslaufenden gemeinsamen Studiums ausreichend? Unter
+    Studiendauer plus zwei Semester: nein; sonst entscheidet, ob sie angemessen ist. `dauer` und `frist` in Semestern. `none`:
+    Stichtag vor dem 1. Oktober 2017, damals nannte das Gesetz diese Frist nicht. -/
+def einstellungsfrist (dauer frist : Nat) (angemessen : Wertung) (stichtag : Datum) : Option Wertung :=
+  if stichtag.lt abOktober2017 then none else some (if frist < dauer + 2 then .nein else angemessen)
+
+/-- Grenze beidseitig bei sechs Semestern Studiendauer: sieben genügen nie, acht nur, wenn angemessen; der Stichtag ebenso. -/
 theorem einstellungsfrist_grenze :
-    einstellungsfrist 6 7 .ja = .nein ∧ einstellungsfrist 6 8 .ja = .ja ∧ einstellungsfrist 6 8 .offen = .offen ∧
-    einstellungsfrist 6 8 .nein = .nein := by decide
+    einstellungsfrist 6 7 .ja ⟨2026, 1, 1⟩ = some .nein ∧ einstellungsfrist 6 8 .ja ⟨2026, 1, 1⟩ = some .ja ∧
+    einstellungsfrist 6 8 .offen ⟨2026, 1, 1⟩ = some .offen ∧ einstellungsfrist 6 8 .nein ⟨2026, 1, 1⟩ = some .nein ∧
+    einstellungsfrist 6 8 .ja ⟨2017, 9, 30⟩ = none ∧ einstellungsfrist 6 8 .ja ⟨2017, 10, 1⟩ = some .ja := by decide
 
 /-- Eine längere Frist schadet nie. -/
-theorem einstellungsfrist_monoton (d f f' : Nat) (w : Wertung) (h : f ≤ f') (hj : einstellungsfrist d f w = .ja) :
-    einstellungsfrist d f' w = .ja := by
+theorem einstellungsfrist_monoton (d f f' : Nat) (w : Wertung) (t : Datum) (h : f ≤ f') (hj : einstellungsfrist d f w t = some .ja) :
+    einstellungsfrist d f' w t = some .ja := by
   unfold einstellungsfrist at *
-  by_cases h1 : f < d + 2
-  · simp [h1] at hj
-  · have h2 : ¬ f' < d + 2 := by omega
-    simpa [h1, h2] using hj
+  cases ht : t.lt abOktober2017
+  · by_cases h1 : f < d + 2
+    · simp [ht, h1] at hj
+    · have h2 : ¬ f' < d + 2 := by omega
+      simpa [ht, h1, h2] using hj
+  · simp [ht] at hj
 
-example : einstellungsfrist 6 12 .ja = .ja := einstellungsfrist_monoton 6 8 12 .ja (by decide) (by decide)
+example : einstellungsfrist 6 12 .ja ⟨2026, 1, 1⟩ = some .ja :=
+  einstellungsfrist_monoton 6 8 12 .ja _ (by decide) (by decide)
 
 /-- Wird die Wertung „angemessen“ entschieden, verfeinert sich das Ergebnis. -/
-theorem einstellungsfrist_wertung_monoton (d f : Nat) : Monoton (einstellungsfrist d f) := by
+theorem einstellungsfrist_wertung_monoton (d f : Nat) (t : Datum) :
+    Monoton (fun w => (einstellungsfrist d f w t).getD .offen) := by
   intro a a' h
   unfold einstellungsfrist
-  by_cases h1 : f < d + 2
-  · simp [h1]; exact Or.inr rfl
-  · simpa [h1] using h
+  cases ht : t.lt abOktober2017
+  · by_cases h1 : f < d + 2
+    · simp [h1]; exact Or.inr rfl
+    · simpa [h1] using h
+  · simp; exact Or.inl rfl
 
 end AustrianLawLean.FHG.Studium

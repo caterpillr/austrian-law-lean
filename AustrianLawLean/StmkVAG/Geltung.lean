@@ -35,9 +35,9 @@ Nr. 52/2018) ebenfalls `none`. § 2 seit 13. Dezember 2013, §§ 3 und 6 seit 1.
 
 Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, Vwgh und Lvwg). Zu §§ 1, 2, 3, 6 und 13 fand
 sich nur **LVwG Stmk 20. 11. 2023, LVwG 30.19-3518/2023** (Abgrenzung zur Gewerbeordnung): Drift- und Track-Days sind keine
-Tätigkeit der Gewerbeordnung, sondern unterliegen dem Veranstaltungsrecht der Länder. LVwG 30.15-3633/2023 (5. 2. 2024)
-streift § 1 Abs 2 Z 11 (nicht entscheidungserheblich) und verneint eine Kleinveranstaltung nach der Größe. Das betrifft die Kompetenz, keine
-Ziffer dieses Gesetzes. VwGH 12. 9. 2017, Ra 2017/02/0173 betrifft § 3 Abs 3 (Auflagen des Bewilligungsinhabers).
+Tätigkeit der Gewerbeordnung, sondern unterliegen dem Veranstaltungsrecht der Länder; das betrifft die Kompetenz, keine Ziffer dieses
+Gesetzes. LVwG 30.15-3633/2023 (5. 2. 2024) streift § 1 Abs 2 Z 11 (nicht entscheidungserheblich) und verneint eine Kleinveranstaltung
+nach der Größe. VwGH 12. 9. 2017, Ra 2017/02/0173 betrifft § 3 Abs 3 (Auflagen des Bewilligungsinhabers).
 
 ## Befunde
 

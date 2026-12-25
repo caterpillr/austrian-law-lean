@@ -29,10 +29,12 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/FHG/Abschluss.lean",
-        "AustrianLawLean/FHG/Anerkennung.lean"
+        "AustrianLawLean/FHG/Anerkennung.lean",
+        "AustrianLawLean/FHG/Studium.lean"
       ],
       "notiz": "nur Abs 2 Z 2 zitiert",
       "historisch": [
+        "NOR40129964",
         "NOR40196351",
         "NOR40225380",
         "NOR40237273",

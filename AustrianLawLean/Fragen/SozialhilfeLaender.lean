@@ -1,4 +1,5 @@
 import AustrianLawLean.BgldSHG.Ersatz
+import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.NOeSHAG.Ersatz
 import AustrianLawLean.SbgSHG.Ersatz
 
@@ -24,15 +25,14 @@ theorem tochter_pflegeheim :
   decide
 
 open BgldSHG.Ersatz in
-/-- **Frage:** Das Land Burgenland hat im Jahr 2025 Sozialhilfe an meinen Vater geleistet, der 2028 verstorben
-    ist. Kann das Land im Jahr 2029 noch Kosten von seinen Erben zurückverlangen?
-    **Antwort:** Ja, was die Frist betrifft. Gegenüber den Erben gilt die Fünfjahresfrist des § 22 Abs 5 Satz 4,
-    die im Jahr 2029 noch läuft; die Dreijahresfrist gilt für Erben nicht (§ 22 Abs 5 Satz 3). Die Erben haften
-    nur bis zum Wert des Nachlasses (§ 22 Abs 4). Ob ein Anspruch dem Grunde nach besteht (Einkommen, Ausnahmen,
-    Härte), ist hier nicht geprüft. Für Hilfe vor dem 1. Oktober 2024 gilt die Antwort nicht (§ 51 Abs 1 Bgld. SHG 2024).
-    **Annahme:** Jahresgenaue Zählung. -/
+/-- **Frage:** Das Land Burgenland hat 2025 Sozialhilfe an meinen Vater geleistet, der 2028 verstorben ist. Kann das Land 2029 noch
+    Kosten von mir als Erbin verlangen?
+    **Antwort:** Ja, die Frist läuft 2029 noch, denn gegen Erben beträgt sie fünf Jahre (§ 22 Abs 5 Bgld. SHG 2024). Sie haften höchstens
+    bis zum Wert des Nachlasses. Für Pflegekosten in einem Heim darf aber nicht auf Ihr Erbe zugegriffen werden (§ 330a ASVG). Für Hilfe
+    vor dem 1. Oktober 2024 gilt noch das Sozialhilfegesetz 2000. Ob der Anspruch dem Grunde nach besteht, ist eine eigene Frage. -/
 theorem erben_2029 :
-    nochGeltendZuMachen .erbe false 2025 2029 = true := by
+    nochGeltendZuMachen .erbe false 2025 2029 = true ∧ erbenhaftung false 300000 500000 = 300000 ∧
+      erbenhaftung true 300000 500000 = 0 ∧ BgldSHG.Ansprueche.gilt ⟨2024, 9, 30⟩ = false := by
   decide
 
 /-! ## Niederösterreich: Dreijahresfrist und Geschenke -/
@@ -76,7 +76,7 @@ open SbgSHG.Ersatz in
     § 17). Kann es im Jahr 2031 noch Ersatz verlangen?
     **Antwort:** Nein. Bei der Unterbringung nach § 17 sind die Ersatzansprüche längstens innerhalb von fünf Jahren
     nach dem Kalenderjahr der Hilfe geltend zu machen (§ 45 Abs 1); diese Frist ist 2030 abgelaufen. **Annahme:**
-    Jahresgenaue Zählung; eine Hemmung nach § 45 Abs 1 Satz 2 ist nicht berücksichtigt. -/
+    Jahresgenaue Zählung; kein Parteiengehör und keine Hemmung oder Unterbrechung. -/
 theorem salzburg_2031_abgelaufen :
     geltendmachungsfrist true 2025 2031 = .abgelaufen := by
   decide

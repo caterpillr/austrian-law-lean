@@ -128,7 +128,7 @@ theorem abweichende_methode_monoton (n : Bool) (u b : Wertung) :
 def termineGenuegen (amAnfang amEnde : Bool) : Wertung := if amAnfang && amEnde then .offen else .nein
 
 /-- Beide Termine sind nötig. -/
-theorem termine_beispiele :
+theorem fhg_termine_beispiele :
     termineGenuegen true false = .nein ∧ termineGenuegen false true = .nein ∧ termineGenuegen true true = .offen := by decide
 
 /-- § 13 Abs 4 FHG: Sind die Prüfungsmodalitäten „spätestens zu Beginn“ der Lehrveranstaltung bekannt gegeben? `none` für
@@ -259,7 +259,7 @@ example : weitererAntritt [.ungueltigErklaert, .negativ, .negativ] 0 ⟨2026, 1,
   rw [ungueltig_wie_negativ]; decide
 
 /-- Jeder Ausgang: drei negative erschöpfen ohne Satzung, mit einer Zusatzmöglichkeit nicht; offen, wenn die Begründung entscheidet. -/
-theorem antritt_beispiele :
+theorem fhg_antritt_beispiele :
     weitererAntritt [.negativ, .negativ] 0 ⟨2026, 1, 1⟩ = .ja ∧
     weitererAntritt [.negativ, .negativ, .negativ] 0 ⟨2026, 1, 1⟩ = .nein ∧
     weitererAntritt [.negativ, .negativ, .negativ] 1 ⟨2026, 1, 1⟩ = .ja ∧
