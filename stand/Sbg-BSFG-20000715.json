@@ -31,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/SbgBSFG/Befugnis.lean",
         "AustrianLawLean/SbgBSFG/Bergfuehrer.lean"
       ]
     },
@@ -46,6 +47,62 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/SbgBSFG/Bergfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "S.BFG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000715",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40012271",
+      "hash": "sha256:0d4bd010eb77e17cd0d4e776fdd1101eaa40d7d4905dee061807e2b6c8cad821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "S.BFG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000715",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40012273",
+      "hash": "sha256:083e78d03a79f47ad00f99162aaf1d35ee552c3c5705a64873a071de9bd6aaea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "S.BFG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000715",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40012274",
+      "hash": "sha256:b9a361c7579fe66d36996a82b610fdaeb4e5ac3ed7384771bccf0bd7e78f1ea2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "S.BFG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000715",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40012289",
+      "hash": "sha256:ed448231c9fe20da27931ffa9b9f75ae4028156f8a0ce7c5e55be37b1f2047f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Befugnis.lean"
       ]
     }
   ]

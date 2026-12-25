@@ -1,4 +1,7 @@
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Voraussetzungen8
+import AustrianLawLean.GewO.Fortbetrieb41
+import AustrianLawLean.GewO.Nebenrechte32
 import AustrianLawLean.UStG.Kleinunternehmer
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.Maengelruege
@@ -90,6 +93,48 @@ theorem frage_maengelruege :
     folge { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 10 14 = .ansprueche_erhalten ∧
     folge { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 20 14 = .ansprueche_verloren ∧
     folge { beideUnternehmer := false } 20 14 = .keineRuegeobliegenheit := by
+  decide
+
+/-! ## Betrieb weiterführen, Geschäftsführer und Nebenrechte -/
+
+open GewO.Fortbetrieb41 in
+/-- **Frage:** Sie erben die Tischlerei Ihres Ehepartners, haben aber keine Meisterprüfung. Dürfen Sie
+    weitermachen?
+    **Antwort:** Ja, aber erst nach der Verlassenschaft: Zuerst führt sie den Betrieb fort, Ihr Recht als
+    überlebender Ehegatte beginnt, wenn ihres endet (§ 43 Abs 1 GewO). Den Fortbetrieb müssen Sie dann ohne unnötigen
+    Aufschub der Bezirksverwaltungsbehörde anzeigen. Ohne die nötige Befähigung müssen Sie außerdem rasch einen
+    gewerberechtlichen Geschäftsführer bestellen, eine Person, die für die fachlich richtige Arbeit und das
+    Gewerberecht geradesteht; die Behörde kann auf Antrag darauf verzichten, wenn niemand gefährdet wird. -/
+theorem frage_tischlerei_geerbt :
+    fortbetriebsrecht ⟨2026, 12, 25⟩ ⟨.vonTodesWegen, true, false, false⟩ .ehegatteOderPartner = some .steht ∧
+    geschaeftsfuehrerNoetig ⟨2026, 12, 25⟩ true false false true = some (.zuBestellen false) ∧
+    nachsehbar ⟨2026, 12, 25⟩ true true .ja = some .ja := by
+  decide
+
+open GewO.Voraussetzungen8 in
+/-- **Frage:** Ihre GmbH verliert den gewerberechtlichen Geschäftsführer. Müssen Sie sofort zusperren?
+    **Antwort:** Nein, höchstens sechs Monate lang dürfen Sie weitermachen, bis ein neuer bestellt ist. Die
+    Behörde muss die Frist verkürzen, wenn ohne Geschäftsführer Menschen besonders gefährdet sind. Das gilt
+    auch, wenn Sie in den zwei Jahren davor zusammen länger als sechs Monate ohne waren. -/
+theorem frage_geschaeftsfuehrer_weg :
+    weiterausuebung9 ⟨2026, 12, 25⟩ ⟨2026, 10, 1⟩ .paragraf9OderAnderes none none = some .darfOhne ∧
+    weiterausuebung9 ⟨2027, 6, 1⟩ ⟨2026, 10, 1⟩ .paragraf9OderAnderes none none = some .darfNicht ∧
+    verkuerzungPflicht9 ⟨2026, 12, 25⟩ .nein true = some .zuVerkuerzen ∧
+    verkuerzungPflicht9 ⟨2026, 12, 25⟩ .ja false = some .zuVerkuerzen := by
+  decide
+
+open GewO.Nebenrechte32 in
+/-- **Frage:** Sie sind Tischler und sollen bei einem Auftrag auch ausmalen. Dürfen Sie das?
+    **Antwort:** Ja, in Grenzen, wenn das Ausmalen Ihre eigene Arbeit sinnvoll ergänzt. Es darf höchstens 15
+    Prozent des ganzen Auftrags ausmachen. Alle solchen Zusatzarbeiten zusammen dürfen höchstens 30 Prozent
+    Ihres Jahresumsatzes erreichen. Der Kunde muss das Ausmalen bestellen, bevor er Ihre Arbeit abnimmt. -/
+theorem frage_tischler_malt_aus :
+    ergaenzungZulaessig ⟨2026, 12, 25⟩
+      ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .ja ∧
+    ergaenzungZulaessig ⟨2026, 12, 25⟩
+      ⟨.ja, 3000000, 10000000, true, 150001, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .nein ∧
+    ergaenzungZulaessig ⟨2026, 12, 25⟩
+      ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 12, 2⟩⟩ = some .nein := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe

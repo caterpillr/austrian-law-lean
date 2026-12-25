@@ -1,11 +1,15 @@
 import AustrianLawLean.VbgBergfG.Bergfuehrer
+import AustrianLawLean.VbgBergfG.Befugnis
 import AustrianLawLean.SbgBSFG.Bergfuehrer
+import AustrianLawLean.SbgBSFG.Befugnis
 import AustrianLawLean.KtnBSFG.Bergfuehrer
+import AustrianLawLean.KtnBSFG.Befugnis
 
 /-!
 # Fragen: Bergführer- und Bergsportführergesetze (Vorarlberg, Salzburg, Kärnten)
 
-Beispielfragen an die Module `VbgBergfG.Bergfuehrer`, `SbgBSFG.Bergfuehrer` und `KtnBSFG.Bergfuehrer`. Die Antworten gelten im Modell
+Beispielfragen an die Module `VbgBergfG.Bergfuehrer`, `SbgBSFG.Bergfuehrer` und `KtnBSFG.Bergfuehrer` (Erteilung) sowie
+`VbgBergfG.Befugnis`, `SbgBSFG.Befugnis` und `KtnBSFG.Befugnis` (Ausübung, Ende, Strafen). Die Antworten gelten im Modell
 (siehe Dateikopf der Module), mit den dort genannten Annahmen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -78,5 +82,50 @@ open AustrianLawLean.KtnBSFG.Bergfuehrer in
     eigenen Regel aus. Ob das auf Abs 2 durchschlägt, entscheidet das Modell nicht. -/
 theorem frage_ktn_beschraenkt_offen :
     zuErteilen { beispielAntrag with vorsaetzlichSchwer := true, beschraenkt := true, verlaesslichSonst := .ja } = some .offen := by rfl
+
+/-! ## Ausübung, Ende und Strafen -/
+
+/-- **Frage:** Eine Berg- und Schiführerin in Kärnten hat sich nicht gegen Haftpflicht versichert. Muss die Bezirksverwaltungsbehörde
+    die Genehmigung entziehen (Entscheidung am 1. Dezember 2026)?
+    **Antwort:** Ja: § 10 Abs 2 lit d verlangt die Entziehung, wenn der Versicherungspflicht nach § 16 nicht nachgekommen wird. -/
+theorem frage_ktn_versicherung_entzug :
+    KtnBSFG.Befugnis.entzug { KtnBSFG.Befugnis.beispielLage with unversichert := true } = some .ja := by rfl
+
+/-- **Frage:** Kann ein Kärntner Berg- und Schiführer, der am 1. Jänner 2026 erstmals unbefugt führt, mit 2 200 Euro bestraft werden?
+    **Antwort:** Nein: die 2 200 Euro gelten nach § 41 Abs 3 nur im Wiederholungsfall, sonst höchstens 720 Euro. (Annahme: keine
+    strengere andere Strafdrohung.) -/
+theorem frage_ktn_erstmals_hoechstens_720 :
+    KtnBSFG.Befugnis.strafrahmen ⟨2026, 1, 1⟩ .fuehrenBergtour false false = some 72000 := by rfl
+
+/-- **Frage:** Die Salzburger Landesregierung entscheidet über einen am 14. Jänner 2026 eingelangten Antrag nicht. Gilt die
+    Bergführerbewilligung am 15. April 2026 als erteilt?
+    **Antwort:** Ja: nach § 14 Abs 3 gilt sie als erteilt, wenn binnen drei Monaten kein Bescheid erlassen wird. (Annahme: die Frist
+    läuft ab diesem Einlangen.) -/
+theorem frage_sbg_fiktion :
+    SbgBSFG.Befugnis.antragsstand ⟨2026, 1, 14⟩ none ⟨2026, 4, 15⟩ = some .fingiert := by decide +kernel
+
+/-- **Frage:** Ein Salzburger Bergsportführer hat zweimal an der Fortbildung nicht teilgenommen. Ist die Befugnis deshalb zu entziehen?
+    **Antwort:** Nein: § 15 Abs 2 Z 2 verlangt „öfter als zweimal“. (Annahme: keine Voraussetzung der Bewilligung ist weggefallen.) -/
+theorem frage_sbg_zweimal_versaeumt :
+    SbgBSFG.Befugnis.entzug ⟨2026, 1, 1⟩ .nein 2 = some .nein := by rfl
+
+/-- **Frage:** Eine Vorarlberger Bergführerin wurde wegen einer mit mehr als einjähriger Freiheitsstrafe bedrohten Tat im Zusammenhang
+    mit dem Beruf verurteilt; die Verurteilung ist getilgt. Ist die Konzession nach § 18 Abs 2 lit b zu widerrufen?
+    **Antwort:** Nein: lit b nimmt die getilgte Verurteilung aus. (Annahme: keine andere Voraussetzung ist weggefallen.) -/
+theorem frage_vbg_getilgt_kein_widerruf :
+    VbgBergfG.Befugnis.widerruf
+      { VbgBergfG.Befugnis.beispielLage with verurteiltImZusammenhang := true, getilgtOderBeschraenkt := true } = some .nein := by rfl
+
+/-- **Frage:** Ein außerhalb Vorarlbergs anerkannter Bergführer wirbt in Vorarlberg Gäste für Skitouren an, führt aber niemanden.
+    Ist das eine Übertretung nach § 46 Abs 1 lit a?
+    **Antwort:** Nein: nach LVwG Vorarlberg, LVwG-1-1062/2024, ist bloßes Anwerben nicht mit Strafe bedroht (Entscheidung des
+    Landesverwaltungsgerichts). -/
+theorem frage_vbg_anwerben :
+    VbgBergfG.Befugnis.tatbestandFuehren ⟨2024, 2, 5⟩ .angeworben false .offen = some .nein := by rfl
+
+/-- **Frage:** Die Konzession einer Vorarlberger Bergführerin ruht seit dem 1. Juli 2015. Ist sie am 1. Juli 2025 erloschen?
+    **Antwort:** Nein: nach § 18 Abs 3 erlischt sie erst, wenn mehr als zehn Jahre verstrichen sind, also ab dem 2. Juli 2025. -/
+theorem frage_vbg_zehnter_jahrestag :
+    VbgBergfG.Befugnis.erloschen ⟨2015, 7, 1⟩ ⟨2025, 7, 1⟩ = some false := by rfl
 
 end AustrianLawLean.Fragen.Bergfuehrer
