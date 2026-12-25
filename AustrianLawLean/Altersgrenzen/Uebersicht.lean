@@ -12,6 +12,7 @@ import AustrianLawLean.GSpG.Spielbank
 import AustrianLawLean.Grundlagen.Vollendung
 import AustrianLawLean.KtnFwG.Dienstpflicht
 import AustrianLawLean.KtnLWO.Wahlrecht
+import AustrianLawLean.LFG.Betrieb
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
 import AustrianLawLean.StudFG.Beihilfe
@@ -25,6 +26,7 @@ import AustrianLawLean.WG.Wehrpflicht
 import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.ZDG.Dauer
+import AustrianLawLean.ZLPV.Mindestalter
 
 /-!
 # Was gilt ab welchem Geburtstag: die Zeilen der Übersichtsseite
@@ -88,9 +90,11 @@ inductive Zeile
   | verwaltungsstraf
   | passSelbst
   | schutzUnmuendige
+  | alleinflugSegel
   | moped
   | jugendlich
   | schulpflichtEnde
+  | paragleiter
   | waehlenNR
   | waehlenEU
   | waehlenLandtag
@@ -99,8 +103,11 @@ inductive Zeile
   | vergehenPrivileg
   | schutz207b
   | alkohol
+  | segelschein
+  | fernpilot
   | l17
   | wehrpflicht
+  | privatpilot
   | volljaehrig
   | lehrvertrag
   | eigenhaendigTestament
@@ -112,6 +119,8 @@ inductive Zeile
   | spielbank
   | tabak
   | schusswaffe
+  | drohneBetreiber
+  | berufspilot
   | ausbildungspflichtEnde
   | arbeitsschutzEnde
   | familienbeihilfeGrund
@@ -120,6 +129,7 @@ inductive Zeile
   | jungerErwachsenerEnde
   | lkw
   | waffenKategorieC
+  | linienpilot
   | motorradADirekt
   | bus
   | familienbeihilfeEnde
@@ -159,9 +169,11 @@ def alter : Zeile → Nat
   | .verwaltungsstraf => 14
   | .passSelbst => 14
   | .schutzUnmuendige => 14
+  | .alleinflugSegel => 14
   | .moped => 15
   | .jugendlich => 15
   | .schulpflichtEnde => 15
+  | .paragleiter => 15
   | .waehlenNR => 16
   | .waehlenEU => 16
   | .waehlenLandtag => 16
@@ -170,8 +182,11 @@ def alter : Zeile → Nat
   | .vergehenPrivileg => 16
   | .schutz207b => 16
   | .alkohol => 16
+  | .segelschein => 16
+  | .fernpilot => 16
   | .l17 => 17
   | .wehrpflicht => 17
+  | .privatpilot => 17
   | .volljaehrig => 18
   | .lehrvertrag => 18
   | .eigenhaendigTestament => 18
@@ -183,6 +198,8 @@ def alter : Zeile → Nat
   | .spielbank => 18
   | .tabak => 18
   | .schusswaffe => 18
+  | .drohneBetreiber => 18
+  | .berufspilot => 18
   | .ausbildungspflichtEnde => 18
   | .arbeitsschutzEnde => 18
   | .familienbeihilfeGrund => 18
@@ -191,6 +208,7 @@ def alter : Zeile → Nat
   | .jungerErwachsenerEnde => 21
   | .lkw => 21
   | .waffenKategorieC => 21
+  | .linienpilot => 21
   | .motorradADirekt => 24
   | .bus => 24
   | .familienbeihilfeEnde => 24
@@ -321,11 +339,43 @@ def wirkt : Zeile → Nat → Bool
       decide (FLAG.Familienbeihilfe.anspruch { alter := n, erheblichBehindert := true } (some { studium := false }) = .zuAlt)
   | .mitversicherungEnde, n => decide (ASVG.Kindeseigenschaft.angehoerig (lernend n) nein 0 nein = some nein)
   | .waisenpensionEnde, n => decide (ASVG.Kindeseigenschaft.waisenpension (lernend n) false true nein = nein)
+  | .alleinflugSegel, n => ZLPV.Mindestalter.euAlterGenuegt .alleinflugSegel n && ZLPV.Mindestalter.euAlterGenuegt .alleinflugBallon n
+  | .paragleiter, n => ZLPV.Mindestalter.zlpvAlterGenuegt .haengeParagleiter n && ZLPV.Mindestalter.zlpvAlterGenuegt .fallschirm n
+  | .segelschein, n => ZLPV.Mindestalter.euAlterGenuegt .spl n && ZLPV.Mindestalter.euAlterGenuegt .bpl n &&
+      ZLPV.Mindestalter.euAlterGenuegt .alleinflugMotor n
+  | .fernpilot, n => decide (ZLPV.Mindestalter.fernpilotAlterOk ZLPV.Mindestalter.beispielOffenerFlug n = ja)
+  | .privatpilot, n => ZLPV.Mindestalter.euAlterGenuegt .ppl n && ZLPV.Mindestalter.euAlterGenuegt .lapl n &&
+      ZLPV.Mindestalter.zlpvAlterGenuegt .ultraleicht n
+  | .drohneBetreiber, n => LFG.Betrieb.betreiberAlterOk n
+  | .berufspilot, n => ZLPV.Mindestalter.euAlterGenuegt .cpl n
+  | .linienpilot, n => ZLPV.Mindestalter.euAlterGenuegt .atpl n
   | _, _ => false
+
+/-- Die Zeilen zum Fliegen und zu Drohnen. -/
+def istFlug : Zeile → Bool
+  | .alleinflugSegel | .paragleiter | .segelschein | .fernpilot | .privatpilot | .drohneBetreiber | .berufspilot | .linienpilot => true
+  | _ => false
+
+/-- Die Zeilen zum Fliegen wechseln an dem Alter, das die Tabelle nennt: § 3 ZLPV, Teil-FCL, -SFCL und -BFCL, Art 9 der
+Durchführungsverordnung (EU) 2019/947 und § 24j Abs 6 LFG. -/
+theorem flug_ab (z : Zeile) (h : istFlug z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
+  have zwei : ∀ a : Nat, (decide (a ≤ n) && decide (a ≤ n)) = true ↔ a ≤ n := by intro a; simp
+  have drei : ∀ a : Nat, (decide (a ≤ n) && decide (a ≤ n) && decide (a ≤ n)) = true ↔ a ≤ n := by intro a; simp
+  cases z <;> simp [istFlug] at h <;> simp only [wirkt, alter]
+  · exact zwei 14
+  · exact zwei 15
+  · exact drei 16
+  · exact ZLPV.Mindestalter.fernpilot_ab n
+  · exact drei 17
+  · exact decide_eq_true_iff
+  · exact decide_eq_true_iff
+  · exact decide_eq_true_iff
 
 /-- **Hauptsatz:** Jede Zeile, die nur vom Alter abhängt, wechselt genau an dem Alter, das die Tabelle nennt. -/
 theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
-  cases z <;> simp [nurAlter] at h <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
+  by_cases hf : istFlug z = true
+  · exact flug_ab z hf n
+  cases z <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
   · simp [RelKEG.Kindererziehung.anzuhoeren]
   · simp [RelKEG.Kindererziehung.umerziehungNurMitWillen]
   · simp [PassG.Ausstellung.ohnePapillarlinien]
@@ -440,8 +490,8 @@ theorem schnaps_ab (l : Grundlagen.Bundesland) (n : Nat) :
     NOeJG.jung, OoeJSchG.jung, SJG.jung, StJG.jung, TJG.jung, VbgKJG.jung, WrJSchG.jung, Grundlagen.Ort.strasse,
     Grundlagen.Ort.oeffentlich] <;> omega
 
-/-- Jugendschutzgesetze aller neun Länder: An allgemein zugänglichen Orten sind Tabak und Nikotin (kaufen, besitzen,
-konsumieren) genau ab 18 erlaubt. -/
+/-- Jugendschutzgesetze aller neun Länder: An allgemein zugänglichen Orten sind Tabak und E-Zigaretten (Stoff `nikotin`:
+kaufen, besitzen, konsumieren) genau ab 18 erlaubt. Nikotinbeutel nennen nicht alle Länder. -/
 theorem rauchen_ab (l : Grundlagen.Bundesland) (h : Grundlagen.Handlung) (n : Nat) :
     Jugendschutz.darf l n .nikotin h Grundlagen.Ort.strasse = some true ↔ alter .tabak ≤ n := by
   cases l <;> cases h <;> simp [Jugendschutz.darf, Jugendschutz.erwerbRauschmittelUngeregelt, alter,

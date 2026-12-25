@@ -2,12 +2,13 @@ import AustrianLawLean.LFG.Registrierung
 import AustrianLawLean.LFG.Luftverkehrsregeln
 import AustrianLawLean.LFG.Versicherung
 import AustrianLawLean.LFG.Strafen
+import AustrianLawLean.ZLPV.Mindestalter
 
 /-!
 # Fragen: Drohnen
 
 Beispielfragen an die Module von AP 145 (Luftfahrtgesetz, Luftverkehrsregeln 2014; Betreiberalter, Kontrollzone, Haftungshöchstbetrag, Strafrahmen, Anzeigefrist). Die Antworten gelten im Modell (siehe Dateikopf der
-Module); das unmittelbar anwendbare Unionsrecht über Drohnen ist nicht modelliert. Keine Rechtsauskunft. Siehe README.
+Module); das unmittelbar anwendbare Unionsrecht über Drohnen ist nur beim Mindestalter des Fernpiloten modelliert. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Drohnen
@@ -17,10 +18,21 @@ namespace AustrianLawLean.Fragen.Drohnen
 open LFG.Registrierung in
 /-- **Frage:** Mein Sohn ist 17 und hat sich eine Drohne gekauft. Kann er sich selbst als Betreiber registrieren lassen, auch wenn er die Nummer der Versicherungspolizze eingibt?
     **Antwort:** Nein, der Betreiber im Sinn der unionsrechtlichen Regelungen muss mindestens 18 Jahre alt sein (§ 24j Abs 6 LFG); die Polizzennummer allein genügt nicht (Abs 3), sie kommt zum Alter hinzu. Mit 18 und angegebener Polizzennummer
-    sind die Voraussetzungen des LFG erfüllt; die Registrierung selbst regelt das Unionsrecht und ist hier nicht gerechnet. Ob er mit einer Drohne fliegen darf, die ein Erwachsener registriert hat, ist eine andere Frage
-    (Fernpilot, Unionsrecht; nicht modelliert). -/
+    sind die Voraussetzungen des LFG erfüllt; die Registrierung selbst regelt das Unionsrecht und ist hier nicht gerechnet. Ob er mit einer Drohne fliegen darf, die ein Erwachsener registriert hat, ist eine andere Frage:
+    Dem Alter nach ja, siehe die nächste Frage. -/
 theorem frage_betreiber_17 :
     voraussetzung 17 true = .betreiberZuJung ∧ voraussetzung 18 true = .erfuellt := by
+  decide
+
+/-! ## Fernpilot -/
+
+open ZLPV.Mindestalter in
+open AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Frage:** Darf ich mit 15 selbst eine Drohne fliegen, und mit 16?
+    **Antwort:** Mit 16 ja, mit 15 nein, wenn es um einen gewöhnlichen Flug in der offenen Kategorie geht (Art 9 Abs 1 der Durchführungsverordnung (EU) 2019/947). Kein Mindestalter gibt es bei Spielzeugdrohnen der Klasse C0, bei selbst gebauten Drohnen unter 250 Gramm und unter direkter Aufsicht eines berechtigten Fernpiloten (Abs 2). Österreich hat die Grenze nach unserer Suche nicht gesenkt. Das nötige Können nach Art 8 ist hier nicht geprüft. -/
+theorem frage_fernpilot_15_16 :
+    fernpilotAlterOk beispielOffenerFlug 15 = nein ∧ fernpilotAlterOk beispielOffenerFlug 16 = ja ∧
+    fernpilotAlterOk { beispielOffenerFlug with unterDirekterAufsicht := true } 15 = ja := by
   decide
 
 /-! ## Betrieb in der Nähe eines Flughafens -/
