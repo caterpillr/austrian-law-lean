@@ -93,6 +93,8 @@ pruefe(any("§ 466c Abs 1 Satz 1" in w for w in e.warnungen), f"§ 466c Abs 1 Sa
 # 5. Formfehler: Schlüssel, den es nicht gibt; Begründung fehlt; ganzer Paragraph aus der Fassung-Zeile vergessen
 e = lauf(PROBE.replace("@key p466c/abs5", "@key p466c/abs6"))
 pruefe(any("p466c/abs6 gibt es im Text nicht" in f for f in e.fehler), f"falscher Schlüssel: {e.fehler}")
+e = lauf(PROBE.replace("@key p466c/abs5", "@key p466c/abs5/z1"))
+pruefe(any("p466c/abs5/z1 gibt es im Text nicht (vorhanden: abs5;" in f for f in e.fehler), f"zu tiefer Schlüssel: {e.fehler}")
 e = lauf(PROBE.replace("p466a/abs2: Bedachtnahme auf die Interessen des Pfandgebers (Wertung ohne Rechtsfolge)", "p466a/abs2:"))
 pruefe(any("ohne Begründung" in f for f in e.fehler), f"fehlende Begründung: {e.fehler}")
 t = re.sub(r".*p460a.*\n", "", PROBE)
