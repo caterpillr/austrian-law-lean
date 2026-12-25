@@ -37,6 +37,19 @@
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
+      "nummer": "247",
+      "dokumentnummer": "NOR40196110",
+      "hash": "sha256:7ca8d3eb0f17155dcec39940b6eb607e9978195fbb2acdc7a473cb931a685e1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Aufbewahrung/DiagrammDarfDasWeg.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
       "nummer": "292",
       "dokumentnummer": "NOR40270819",
       "hash": "sha256:bc2b24dafcc65fa6ead4832988d1d1e3388d3419d9454c149f11c411a7d03d32",
