@@ -1,4 +1,5 @@
 import AustrianLawLean.GewO.Handwerk100
+import AustrianLawLean.GewO.Bestellungen54
 
 /-!
 # Bestattung und Fremdenführer (§§ 101, 108 GewO 1994)
@@ -50,12 +51,12 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 101‘ 3 
 * **Bestatter dürfen Privatpersonen nur auf ausdrückliche Aufforderung aufsuchen (`bestatter_nur_auf_aufforderung`).** Bestellungen nehmen sie nur in ihrer Betriebsstätte oder bei einem solchen Besuch entgegen.
 * **Höchsttarife für Bestattungen kommen schon bei einem der beiden Gründe (`hoechsttarife_bei_einem_grund`):** Preise zum Nachteil der Kunden oder zum Verdrängen der Mitbewerber.
 * **Wer im Taxi oder in eigenen Räumen erklärt, braucht kein Fremdenführergewerbe (`fremdenfuehrung_ausnahmen`).**
-* **Fremdenführer brauchen geeignetes und, außer bei Aushilfe, volljähriges Personal (`fremdenfuehrer_personal`).**
+* **Fremdenführer brauchen geeignetes und, außer bei Aushilfe, eigenberechtigtes Personal (`fremdenfuehrer_personal`).**
 
 ## Annahmen
 
 * ‚Grund zu der Annahme‘ (§ 101 Abs 4) und ‚fachlich befähigt‘ (Abs 2) sind Wertungen.
-* Die Rechte der Kirchen und Religionsgemeinschaften (§ 101 Abs 3) sind als eigener Fall mit ‚Nebenrecht‘ gerechnet: Sie brauchen dafür nach der Stelle das Gewerbe nicht.
+* Die Rechte der Kirchen und Religionsgemeinschaften (§ 101 Abs 3) sind ein eigener Fall (`rechteUnberuehrt`): Sie brauchen dafür nach der Stelle das Gewerbe nicht.
 * § 108 Abs 8 verlangt eine Verurteilung, die § 13 Abs 1 entspricht; ob sie vorliegt, ist Eingabe.
 
 ## Nicht modelliert
@@ -73,6 +74,7 @@ namespace AustrianLawLean.GewO.Bestattung101
 
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.GewO.Handwerk100 (Berechtigung)
+open AustrianLawLean.GewO.Bestellungen54 (Anspruch62 anspruchAufLegitimation)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
@@ -91,7 +93,8 @@ inductive Bestattungstaetigkeit where
   deriving Repr
 
 /-- **§ 101 Abs 1 bis 3:** Braucht es das Bestattungsgewerbe? Die Rechte der Kirchen und Religionsgemeinschaften bleiben unberührt. Thanatopraxie dürfen
-    nur fachlich befähigte Personen ausführen (wie die Befähigung nachzuweisen ist, legt eine Verordnung fest).
+    nur fachlich befähigte Personen ausführen, sonst ist sie verboten (wie die Befähigung nachzuweisen ist, legt eine Verordnung fest). Für die Kirchen
+    heißt Abs 3: Sie brauchen für die gottesdienstlichen Feiern das Gewerbe nicht, ihre Rechte bleiben unberührt.
 
     @key 10007517/p101/abs1
     @key 10007517/p101/abs2/satz1
@@ -100,8 +103,8 @@ inductive Bestattungstaetigkeit where
 def bestattungsgewerbe (tag : Datum) (t : Bestattungstaetigkeit) : Option Berechtigung :=
   seit fassung101 tag (match t with
     | .bestattungsleistung => .brauchtGewerbe
-    | .thanatopraxie w => .aus w .brauchtGewerbe .ausDieserStelleNicht
-    | .religioeseFeier => .nebenrecht)
+    | .thanatopraxie w => .aus w .brauchtGewerbe .verboten
+    | .religioeseFeier => .rechteUnberuehrt)
 
 /-- **§ 101 Abs 4 Satz 1:** Muss der Landeshauptmann Höchsttarife festlegen? Grund zur Annahme einer Preispolitik zum Nachteil der Kunden oder des
     Versuchs, Mitbewerber auszuschalten.
@@ -174,11 +177,13 @@ def fremdenfuehrung (tag : Datum) (f : Fuehrer) (g : Fuehrungsgegenstand) : Opti
     | .reisebetreuerHinweis => .keinReglementiertesGewerbe
     | _ => if g = .anderes then .ausDieserStelleNicht else .brauchtGewerbe)
 
-/-- **§ 108 Abs 4:** Hat der Berechtigte Anspruch auf eine Gewerbelegitimation? Auf Antrag (Näheres zum Verfahren: § 62, `Bestellungen54`).
+/-- **§ 108 Abs 4:** Hat der Berechtigte Anspruch auf eine Gewerbelegitimation (§ 62)? Ohne Gewerbeberechtigung nicht; sonst entscheidet § 62 Abs 1
+    (Antrag, Identitätsnachweis, Daten; `Bestellungen54.anspruchAufLegitimation`).
 
     @key 10007517/p108/abs4 -/
-def fremdenfuehrerLegitimation (tag : Datum) (berechtigt antrag : Bool) : Option Bool :=
-  seit fassung108 tag (berechtigt && antrag)
+def fremdenfuehrerLegitimation (tag : Datum) (berechtigt antrag identitaetNachgewiesen datenEnthalten : Bool) : Option Anspruch62 :=
+  (seit fassung108 tag ()).bind fun _ =>
+    if berechtigt then anspruchAufLegitimation tag .gewerbetreibender true antrag identitaetNachgewiesen datenEnthalten else some .keinAnspruch
 
 /-- **§ 108 Abs 5:** Eine international gebräuchliche Berufsbezeichnung dürfen die Berechtigten führen.
 
@@ -187,14 +192,14 @@ def internationaleBezeichnung (tag : Datum) (berechtigt : Bool) : Option Berecht
   seit fassung108 tag (if berechtigt then .nebenrecht else .ausDieserStelleNicht)
 
 /-- **§ 108 Abs 6 und 7 Satz 2 und 3:** Muss die Legitimation bei der Führung mitgeführt und auf Verlangen vorgewiesen werden? Gilt für Gewerbetreibende
-    und Arbeitnehmer; nicht bei vorübergehender grenzüberschreitender Dienstleistung (§ 373a Abs 1).
+    und Arbeitnehmer bei der Ausübung der Tätigkeiten des Abs 1; nicht bei vorübergehender grenzüberschreitender Dienstleistung (§ 373a Abs 1).
 
     @key 10007517/p108/abs6/satz1
     @key 10007517/p108/abs6/satz2
     @key 10007517/p108/abs7/satz2
     @key 10007517/p108/abs7/satz3 -/
-def legitimationMitzufuehren (tag : Datum) (grenzueberschreitendVoruebergehend : Bool) : Option Bool :=
-  seit fassung108 tag (!grenzueberschreitendVoruebergehend)
+def legitimationMitzufuehren (tag : Datum) (beiTaetigkeitNachAbs1 grenzueberschreitendVoruebergehend : Bool) : Option Bool :=
+  seit fassung108 tag (beiTaetigkeitNachAbs1 && !grenzueberschreitendVoruebergehend)
 
 /-- **§ 108 Abs 7 Satz 1:** Darf der Fremdenführer die Person verwenden? Fachlich geeignet und, wenn nicht bloß aushilfsweise, eigenberechtigt.
 
@@ -214,8 +219,9 @@ def legitimationArbeitnehmerZuVersagen (tag : Datum) (verurteilungWieP13Abs1 wie
 theorem bestattung_braucht_gewerbe :
     bestattungsgewerbe ⟨2026, 12, 25⟩ .bestattungsleistung = some .brauchtGewerbe ∧
     bestattungsgewerbe ⟨2026, 12, 25⟩ (.thanatopraxie .ja) = some .brauchtGewerbe ∧
-    bestattungsgewerbe ⟨2026, 12, 25⟩ (.thanatopraxie .nein) = some .ausDieserStelleNicht ∧
-    bestattungsgewerbe ⟨2026, 12, 25⟩ .religioeseFeier = some .nebenrecht := by decide
+    bestattungsgewerbe ⟨2026, 12, 25⟩ (.thanatopraxie .nein) = some .verboten ∧
+    bestattungsgewerbe ⟨2026, 12, 25⟩ (.thanatopraxie .offen) = some .offen ∧
+    bestattungsgewerbe ⟨2026, 12, 25⟩ .religioeseFeier = some .rechteUnberuehrt := by decide
 
 theorem hoechsttarife_bei_einem_grund :
     hoechsttarifeFestzulegen ⟨2026, 12, 25⟩ .ja .nein = some .ja ∧ hoechsttarifeFestzulegen ⟨2026, 12, 25⟩ .nein .ja = some .ja ∧
@@ -240,10 +246,14 @@ theorem fremdenfuehrung_ausnahmen :
     fremdenfuehrung ⟨2026, 12, 25⟩ .reisebetreuerHinweis .kulturerbeOesterreich = some .keinReglementiertesGewerbe := by decide
 
 theorem fremdenfuehrer_ausweis :
-    fremdenfuehrerLegitimation ⟨2026, 12, 25⟩ true true = some true ∧ fremdenfuehrerLegitimation ⟨2026, 12, 25⟩ true false = some false ∧
-    fremdenfuehrerLegitimation ⟨2026, 12, 25⟩ false true = some false ∧
+    fremdenfuehrerLegitimation ⟨2026, 12, 25⟩ true true true true = some .besteht ∧
+    fremdenfuehrerLegitimation ⟨2026, 12, 25⟩ true false true true = some .keinAnspruch ∧
+    fremdenfuehrerLegitimation ⟨2026, 12, 25⟩ false true true true = some .keinAnspruch ∧
+    fremdenfuehrerLegitimation ⟨2026, 12, 25⟩ true true false true = some .antragUnvollstaendig ∧
+    fremdenfuehrerLegitimation ⟨2026, 12, 25⟩ true true true false = some .antragUnvollstaendig ∧
     internationaleBezeichnung ⟨2026, 12, 25⟩ true = some .nebenrecht ∧ internationaleBezeichnung ⟨2026, 12, 25⟩ false = some .ausDieserStelleNicht ∧
-    legitimationMitzufuehren ⟨2026, 12, 25⟩ false = some true ∧ legitimationMitzufuehren ⟨2026, 12, 25⟩ true = some false := by decide
+    legitimationMitzufuehren ⟨2026, 12, 25⟩ true false = some true ∧ legitimationMitzufuehren ⟨2026, 12, 25⟩ true true = some false ∧
+    legitimationMitzufuehren ⟨2026, 12, 25⟩ false false = some false := by decide
 
 theorem fremdenfuehrer_personal :
     fuehrungspersonZulaessig ⟨2026, 12, 25⟩ .ja true false = some .ja ∧ fuehrungspersonZulaessig ⟨2026, 12, 25⟩ .ja false false = some .nein ∧
@@ -258,9 +268,9 @@ theorem bestattung_fassungsgrenzen_gewo5 :
     (bestatterDarfAufsuchen ⟨2004, 11, 29⟩ true true).isSome = false ∧ (bestatterDarfAufsuchen ⟨2004, 11, 30⟩ true true).isSome = true ∧
     (bestellungEntgegennehmen ⟨2004, 11, 29⟩ .betriebsstaette).isSome = false ∧ (bestellungEntgegennehmen ⟨2004, 11, 30⟩ .betriebsstaette).isSome = true ∧
     (fremdenfuehrung ⟨2024, 12, 31⟩ .anderer .kulturerbeOesterreich).isSome = false ∧ (fremdenfuehrung ⟨2025, 1, 1⟩ .anderer .kulturerbeOesterreich).isSome = true ∧
-    (fremdenfuehrerLegitimation ⟨2024, 12, 31⟩ true true).isSome = false ∧ (fremdenfuehrerLegitimation ⟨2025, 1, 1⟩ true true).isSome = true ∧
+    (fremdenfuehrerLegitimation ⟨2024, 12, 31⟩ false true true true).isSome = false ∧ (fremdenfuehrerLegitimation ⟨2024, 12, 31⟩ true true true true).isSome = false ∧ (fremdenfuehrerLegitimation ⟨2025, 1, 1⟩ true true true true).isSome = true ∧
     (internationaleBezeichnung ⟨2024, 12, 31⟩ true).isSome = false ∧ (internationaleBezeichnung ⟨2025, 1, 1⟩ true).isSome = true ∧
-    (legitimationMitzufuehren ⟨2024, 12, 31⟩ false).isSome = false ∧ (legitimationMitzufuehren ⟨2025, 1, 1⟩ false).isSome = true ∧
+    (legitimationMitzufuehren ⟨2024, 12, 31⟩ true false).isSome = false ∧ (legitimationMitzufuehren ⟨2025, 1, 1⟩ true false).isSome = true ∧
     (fuehrungspersonZulaessig ⟨2024, 12, 31⟩ .ja true false).isSome = false ∧ (fuehrungspersonZulaessig ⟨2025, 1, 1⟩ .ja true false).isSome = true ∧
     (legitimationArbeitnehmerZuVersagen ⟨2024, 12, 31⟩ .ja .ja).isSome = false ∧ (legitimationArbeitnehmerZuVersagen ⟨2025, 1, 1⟩ .ja .ja).isSome = true := by decide +kernel
 

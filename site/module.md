@@ -1730,7 +1730,7 @@
 | [`GewO/Nebenrechte32.lean`](AustrianLawLean/GewO/Nebenrechte32.lean) | §§ 29, 32, 33 GewO, VwGH Ra 2024/04/0418, Ra 2023/04/0257 | `grenzen_einschliesslich`, `beauftragung_bis_abnahme`, `vermittlung_erst_registriert`, `pruefen_nur` |
 | [`GewO/Pruefung82b.lean`](AustrianLawLean/GewO/Pruefung82b.lean) | §§ 82, 82b, 82c, 84 GewO | `sechs_oder_fuenf`, `register_befreit`, `uebermittelt_statt_vor_ort` |
 | [`GewO/Rauchfangkehrer120.lean`](AustrianLawLean/GewO/Rauchfangkehrer120.lean) | §§ 120 bis 125 GewO | `wechsel_vier_wochen_vorher`, `hoechstens_zwei_kehrgebiete`, `einstellung_sechs_wochen_vorher`, `innung_gutachten_und_beschwerde` |
-| [`GewO/Reisebuero126.lean`](AustrianLawLean/GewO/Reisebuero126.lean) | §§ 126 bis 127c GewO | `reisebuero_vorbehalt_und_ausnahmen`, `insolvenzsicherung_nach_niederlassung`, `vermittler_haftet_und_beginn` |
+| [`GewO/Reisebuero126.lean`](AustrianLawLean/GewO/Reisebuero126.lean) | §§ 126 bis 127c GewO | `reisebuero_vorbehalt_und_ausnahmen`, `insolvenzsicherung_nach_niederlassung`, `vermittler_pflichten_127_und_beginn` |
 | [`GewO/Schutz69.lean`](AustrianLawLean/GewO/Schutz69.lean) | §§ 69 bis 71b GewO | `fachkraft_pflicht`, `maschine_ohne_erklaerung`, `behoerde_nur_ohne_verordnung` |
 | [`GewO/Sperrstunde113.lean`](AustrianLawLean/GewO/Sperrstunde113.lean) | § 113 GewO | `vereinslokal_bis_20_uhr`, `bewilligung_widerruf_vorschreibung`, `sperrzeit_hausgaeste` |
 | [`GewO/Uebergang11.lean`](AustrianLawLean/GewO/Uebergang11.lean) | § 11 GewO, VwGH 2003/04/0138, Ra 2020/03/0040 | `umgruendung_braucht_voraussetzungen`, `anzeige_nach_sechs_monaten`, `paragraf95_antrag_rettet`, `fortsetzung` |

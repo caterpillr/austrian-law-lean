@@ -55,12 +55,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 117‘ 16 Treffer, Justiz keine Treffer.
 
-* **VwGH Ra 2024/04/0305** (Rechtssatz, 27. Februar 2025): Kommt der Versicherungsnachweis erst nach dem Antrag, gilt der Tag seines Einlangens als Tag der Eintragung: ECLI:AT:VWGH:2025:RA2024040305.L09.
+* **VwGH Ra 2024/04/0305** (Rechtssatz, 27. Februar 2025): Wird der Versicherungsnachweis erst nach der Gewerbeanmeldung eingebracht, gilt:
+  ECLI:AT:VWGH:2025:RA2024040305.L09 »kann erst der Tag des Einlangens dieses Nachweises bei der Behörde (vorausgesetzt, auch die übrigen Nachweise liegen vor) den Tag der Anmeldung begründen«.
 * **VwGH Ra 2015/04/0026** (Rechtssatz, 20. Mai 2015): Für den Bauträger genügt der Bezug zu Dritten, wenn er während der Errichtung beabsichtigt ist: ECLI:AT:VWGH:2015:RA2015040026.L02.
 
 ## Befunde
 
-* **Immobilientreuhänder dürfen ohne Anwalt vertreten, wo kein Anwaltszwang besteht (`vertretung_und_vertraege`).** Verträge dürfen sie nur durch Ausfüllen von Formularen errichten; zu anderem sagt die Stelle nichts.
+* **Immobilientreuhänder dürfen ohne Anwalt vertreten, wo kein Anwaltszwang besteht (`vertretung_und_vertraege`).** Sie dürfen Verträge errichten, indem sie Formularverträge ausfüllen; ob darüber hinaus, sagt die Stelle nicht.
 * **Die Pflichtversicherung hängt vom Bereich ab (`makler_und_verwalter_versicherung`, `bautraeger_umsatzgrenze`):** 100 000 Euro (Makler), 400 000 Euro (Verwalter), 1 000 000 Euro (Bauträger) je Schadensfall.
 * **Fällt die Versicherung weg, ist die Gewerbeberechtigung binnen zwei Monaten zu entziehen (`entziehung_binnen_zwei_monaten`).**
 
@@ -73,8 +74,11 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 117‘ 16
 ## Nicht modelliert
 
 * @nicht-modelliert 10007517/p117/abs9/satz1: Verweis auf § 92 und §§ 158b bis 158i VersVG.
+* @nicht-modelliert 10007517/p117/abs10/satz3: Beschwerden gegen den Entziehungsbescheid haben nie aufschiebende Wirkung; der Satz hat keine Eingabe.
 * @nicht-modelliert 10007517/p117/abs10/satz2: Ausschluss des § 361 Abs 2 (Verweis auf das Verfahren).
 * @nicht-modelliert 10007517/p117/abs10/satz4: Vermerk im Gewerbeinformationssystem (GISA).
+
+Die unverzügliche Einleitung des Entziehungsverfahrens (§ 117 Abs 10 Satz 1) ist nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -127,7 +131,8 @@ inductive Immobilientaetigkeit where
   | gebaeudeVerwerten
   deriving Repr
 
-/-- **§ 117 Abs 1 bis 4:** Gehört die Tätigkeit zum Bereich der Sparte? Außerhalb sagt die Stelle nur, dass sie nicht aus diesem Absatz folgt.
+/-- **§ 117 Abs 1 bis 4:** Gehört die Tätigkeit zum Bereich der Sparte (`gehoertZumGewerbe`) oder gibt die Stelle ein zusätzliches Recht
+    (‚sind auch berechtigt‘, ‚sind weiters berechtigt‘: `nebenrecht`)? Außerhalb sagt die Stelle nur, dass sie nicht aus diesem Absatz folgt.
 
     @key 10007517/p117/abs1
     @key 10007517/p117/abs2/satz1
@@ -149,19 +154,19 @@ inductive Immobilientaetigkeit where
     @key 10007517/p117/abs4/satz2 -/
 def immobilienBereich (tag : Datum) (s : Sparte) (t : Immobilientaetigkeit) : Option Berechtigung :=
   seit fassung117 tag (match s, t with
-    | .makler, .vermittlungKauf => .nebenrecht
-    | .makler, .vermittlungBestand => .nebenrecht
-    | .makler, .handelMitImmobilien => .nebenrecht
-    | .makler, .vermittlungImmobilienfonds => .nebenrecht
-    | .makler, .beratungZuZ1bis4 => .nebenrecht
+    | .makler, .vermittlungKauf => .gehoertZumGewerbe
+    | .makler, .vermittlungBestand => .gehoertZumGewerbe
+    | .makler, .handelMitImmobilien => .gehoertZumGewerbe
+    | .makler, .vermittlungImmobilienfonds => .gehoertZumGewerbe
+    | .makler, .beratungZuZ1bis4 => .gehoertZumGewerbe
     | .makler, .vermittlungHypothekarkredit => .nebenrecht
     | .makler, .vermittlungPrivatzimmer => .nebenrecht
-    | .makler, .versteigerungLiegenschaft => .nebenrecht
-    | .verwalter, .verwaltungSamtZahlungen => .nebenrecht
+    | .makler, .versteigerungLiegenschaft => .gehoertZumGewerbe
+    | .verwalter, .verwaltungSamtZahlungen => .gehoertZumGewerbe
     | .verwalter, .steuerberatungImVerwaltungsvertrag => .nebenrecht
     | .verwalter, .verwaltungEinzelnerMiteigentuemer w => .aus w .nebenrecht .ausDieserStelleNicht
     | .verwalter, .einfacheReparatur v => if v then .nebenrecht else .ausDieserStelleNicht
-    | .bautraeger, .bauvorhabenAbwickeln => .nebenrecht
+    | .bautraeger, .bauvorhabenAbwickeln => .gehoertZumGewerbe
     | .bautraeger, .gebaeudeVerwerten => .nebenrecht
     | _, _ => .ausDieserStelleNicht)
 
@@ -242,47 +247,43 @@ def wirktGegenDritte (tag anzeigeBehoerde : Datum) : Option Bool :=
   seit fassung117 tag (Datum.lt (Datum.plusMonate anzeigeBehoerde 2) tag)
 
 inductive Entzug117 where
-  | keinEntzug
+  /-- Neue Versicherung unverzüglich nachgewiesen: § 87 Abs 1 Z 4a verlangt die Entziehung beim Wegfall, § 117 Abs 10 nur ohne neuen Nachweis. -/
+  | offen
   | entzugInDerFrist (w : Wertung)
   deriving DecidableEq, Repr
 
-/-- **§ 117 Abs 10 Satz 1:** Nach Wegfall ist unverzüglich ein Entziehungsverfahren einzuleiten; wird eine neue Versicherung nicht unverzüglich
-    nachgewiesen, ist längstens binnen zwei Monaten zu entziehen. Die Stelle sagt nicht, ab wann die zwei Monate laufen (Wegfall oder Einleitung):
-    `ja`, wenn beide Lesarten eingehalten sind, `nein`, wenn keine, sonst `offen`.
+/-- **§ 117 Abs 10 Satz 1:** Wird eine neue Versicherung nicht unverzüglich nachgewiesen, ist längstens binnen zwei Monaten zu entziehen. Die Stelle
+    sagt nicht, ab wann die zwei Monate laufen (Wegfall oder Einleitung): `ja`, wenn beide Lesarten eingehalten sind, `nein`, wenn keine, sonst
+    `offen`. Mit unverzüglich nachgewiesener neuer Versicherung ist offen, ob zu entziehen ist (wie § 99 Abs 10 und § 87 Abs 1 Z 4d). Die
+    unverzügliche Einleitung des Verfahrens ist nicht gerechnet.
 
     @key 10007517/p117/abs10/satz1 -/
 def entzug (tag wegfall einleitung bescheid : Datum) (neueUnverzueglichNachgewiesen : Bool) : Option Entzug117 :=
   seit fassung117 tag (
-    if neueUnverzueglichNachgewiesen then .keinEntzug
+    if neueUnverzueglichNachgewiesen then .offen
     else
       let abWegfall := rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate wegfall 2) bescheid
       let abEinleitung := rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einleitung 2) bescheid
       .entzugInDerFrist (if abWegfall = .ja then .ja else if abEinleitung = .nein then .nein else .offen))
 
-/-- **§ 117 Abs 10 Satz 3:** Beschwerden gegen den Entziehungsbescheid haben keine aufschiebende Wirkung (gleiche Antwort wie § 99 Abs 10).
-
-    @key 10007517/p117/abs10/satz3 -/
-def beschwerdeAufschiebend (tag : Datum) : Option Wertung :=
-  seit fassung117 tag .nein
-
 /-! ## Sätze -/
 
 theorem immobilien_taetigkeiten_je_sparte :
-    immobilienBereich ⟨2026, 12, 25⟩ .makler .vermittlungKauf = some .nebenrecht ∧
-    immobilienBereich ⟨2026, 12, 25⟩ .makler .vermittlungBestand = some .nebenrecht ∧
-    immobilienBereich ⟨2026, 12, 25⟩ .makler .handelMitImmobilien = some .nebenrecht ∧
-    immobilienBereich ⟨2026, 12, 25⟩ .makler .vermittlungImmobilienfonds = some .nebenrecht ∧
-    immobilienBereich ⟨2026, 12, 25⟩ .makler .beratungZuZ1bis4 = some .nebenrecht ∧
+    immobilienBereich ⟨2026, 12, 25⟩ .makler .vermittlungKauf = some .gehoertZumGewerbe ∧
+    immobilienBereich ⟨2026, 12, 25⟩ .makler .vermittlungBestand = some .gehoertZumGewerbe ∧
+    immobilienBereich ⟨2026, 12, 25⟩ .makler .handelMitImmobilien = some .gehoertZumGewerbe ∧
+    immobilienBereich ⟨2026, 12, 25⟩ .makler .vermittlungImmobilienfonds = some .gehoertZumGewerbe ∧
+    immobilienBereich ⟨2026, 12, 25⟩ .makler .beratungZuZ1bis4 = some .gehoertZumGewerbe ∧
     immobilienBereich ⟨2026, 12, 25⟩ .makler .vermittlungHypothekarkredit = some .nebenrecht ∧
     immobilienBereich ⟨2026, 12, 25⟩ .makler .vermittlungPrivatzimmer = some .nebenrecht ∧
-    immobilienBereich ⟨2026, 12, 25⟩ .makler .versteigerungLiegenschaft = some .nebenrecht ∧
-    immobilienBereich ⟨2026, 12, 25⟩ .verwalter .verwaltungSamtZahlungen = some .nebenrecht ∧
+    immobilienBereich ⟨2026, 12, 25⟩ .makler .versteigerungLiegenschaft = some .gehoertZumGewerbe ∧
+    immobilienBereich ⟨2026, 12, 25⟩ .verwalter .verwaltungSamtZahlungen = some .gehoertZumGewerbe ∧
     immobilienBereich ⟨2026, 12, 25⟩ .verwalter .steuerberatungImVerwaltungsvertrag = some .nebenrecht ∧
     immobilienBereich ⟨2026, 12, 25⟩ .verwalter (.verwaltungEinzelnerMiteigentuemer .nein) = some .ausDieserStelleNicht ∧
     immobilienBereich ⟨2026, 12, 25⟩ .verwalter (.verwaltungEinzelnerMiteigentuemer .ja) = some .nebenrecht ∧
     immobilienBereich ⟨2026, 12, 25⟩ .verwalter (.einfacheReparatur true) = some .nebenrecht ∧
     immobilienBereich ⟨2026, 12, 25⟩ .verwalter (.einfacheReparatur false) = some .ausDieserStelleNicht ∧
-    immobilienBereich ⟨2026, 12, 25⟩ .bautraeger .bauvorhabenAbwickeln = some .nebenrecht ∧
+    immobilienBereich ⟨2026, 12, 25⟩ .bautraeger .bauvorhabenAbwickeln = some .gehoertZumGewerbe ∧
     immobilienBereich ⟨2026, 12, 25⟩ .bautraeger .gebaeudeVerwerten = some .nebenrecht ∧
     immobilienBereich ⟨2026, 12, 25⟩ .verwalter .vermittlungKauf = some .ausDieserStelleNicht := by decide
 
@@ -318,8 +319,7 @@ theorem entziehung_binnen_zwei_monaten :
     entzug ⟨2027, 4, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ false = some (.entzugInDerFrist .ja) ∧
     entzug ⟨2027, 4, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 8⟩ false = some (.entzugInDerFrist .offen) ∧
     entzug ⟨2027, 4, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ false = some (.entzugInDerFrist .nein) ∧
-    entzug ⟨2027, 4, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ true = some .keinEntzug ∧
-    beschwerdeAufschiebend ⟨2026, 12, 25⟩ = some .nein := by decide +kernel
+    entzug ⟨2027, 4, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ true = some .offen := by decide +kernel
 
 theorem bautraeger_grenzbetraege :
     versicherungGenuegt ⟨2026, 12, 25⟩ .bautraeger 1999999 false ⟨1000000, some 1499999, 50000, true, false⟩ = some false ∧
@@ -327,7 +327,6 @@ theorem bautraeger_grenzbetraege :
 
 /-- Am Tag vor dem Beginn der gelesenen Fassung gibt es keine Antwort, ab dem Beginn eine. -/
 theorem immobilien_fassungsgrenzen_gewo5 :
-    beschwerdeAufschiebend ⟨2017, 7, 17⟩ = none ∧ (beschwerdeAufschiebend ⟨2017, 7, 18⟩).isSome = true ∧
     (immobilienBereich ⟨2017, 7, 17⟩ .makler .vermittlungKauf).isSome = false ∧ (immobilienBereich ⟨2017, 7, 18⟩ .makler .vermittlungKauf).isSome = true ∧
     (vertretungZulaessig ⟨2017, 7, 17⟩ true true false).isSome = false ∧ (vertretungZulaessig ⟨2017, 7, 18⟩ true true false).isSome = true ∧
     (vertragErrichten ⟨2017, 7, 17⟩ true).isSome = false ∧ (vertragErrichten ⟨2017, 7, 18⟩ true).isSome = true ∧

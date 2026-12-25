@@ -1,4 +1,5 @@
 import AustrianLawLean.GewO.Handwerk100
+import AustrianLawLean.GewO.Bestellungen54
 
 /-!
 # Inkasso, Lebensberatung, Berufsdetektive und Bewachung (§§ 118, 119, 129 GewO 1994)
@@ -96,6 +97,7 @@ namespace AustrianLawLean.GewO.Beratung118
 
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.GewO.Handwerk100 (Berechtigung)
+open AustrianLawLean.GewO.Bestellungen54 (Anspruch62 anspruchAufLegitimation)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
@@ -262,7 +264,8 @@ inductive Sicherheitsgewerbe where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 129 Abs 1, 4 und 5:** Welches Gewerbe? Zum Schutz von Personen ist der Detektiv berufen, die Bewachung von Sachen der Bewachung.
+/-- **§ 129 Abs 1, 4 und 5:** Welches Gewerbe? Zum Schutz von Personen ist der Detektiv berufen, die Bewachung von Sachen der Bewachung. Die
+    Aufzählung des Abs 5 beginnt mit ‚insbesondere‘; ein dort nicht genannter Fall ist `offen`.
 
     @key 10007517/p129/abs1/satz1
     @key 10007517/p129/abs1/z1
@@ -298,7 +301,7 @@ def sicherheitsgewerbe (tag : Datum) (t : Sicherheitstaetigkeit) : Option Sicher
     | .portierdienst => .bewachung
     | .ordnerdienstVeranstaltung => .bewachung
     | .betriebsfeuerwehr => .bewachung
-    | .andere => .ausDieserStelleKeines)
+    | .andere => .offen)
 
 /-- **§ 129 Abs 2:** Auskünfte über Kreditverhältnisse zu geschäftlichen Zwecken: Berufsdetektive dürfen sie nicht erteilen.
 
@@ -306,11 +309,13 @@ def sicherheitsgewerbe (tag : Datum) (t : Sicherheitstaetigkeit) : Option Sicher
 def detektivKreditauskunftVerboten (tag : Datum) (kreditverhaeltnisse geschaeftlicherZweck : Bool) : Option Bool :=
   seit fassung129 tag (kreditverhaeltnisse && geschaeftlicherZweck)
 
-/-- **§ 129 Abs 3:** Die Behörde hat auf Antrag eine Gewerbelegitimation auszustellen (§ 62).
+/-- **§ 129 Abs 3:** Anspruch auf eine Gewerbelegitimation im Sinne des § 62. Ohne Gewerbeberechtigung nicht; sonst entscheidet § 62 Abs 1 (Antrag,
+    Identitätsnachweis, Daten; `Bestellungen54.anspruchAufLegitimation`).
 
     @key 10007517/p129/abs3 -/
-def detektivLegitimation (tag : Datum) (berechtigt antrag : Bool) : Option Bool :=
-  seit fassung129 tag (berechtigt && antrag)
+def detektivLegitimation (tag : Datum) (berechtigt antrag identitaetNachgewiesen datenEnthalten : Bool) : Option Anspruch62 :=
+  (seit fassung129 tag ()).bind fun _ =>
+    if berechtigt then anspruchAufLegitimation tag .gewerbetreibender true antrag identitaetNachgewiesen datenEnthalten else some .keinAnspruch
 
 /-- **§ 129 Abs 6 Satz 1 und 2:** Darf die einheitliche Berufskleidung der Bewachung getragen werden (genehmigt, keine Verwechslungsgefahr mit den
     genannten Uniformen) und sind die Kennzeichnungen nach §§ 63 ff angebracht?
@@ -388,13 +393,16 @@ theorem detektiv_oder_bewachung :
     sicherheitsgewerbe ⟨2026, 12, 25⟩ .portierdienst = some .bewachung ∧
     sicherheitsgewerbe ⟨2026, 12, 25⟩ .ordnerdienstVeranstaltung = some .bewachung ∧
     sicherheitsgewerbe ⟨2026, 12, 25⟩ .betriebsfeuerwehr = some .bewachung ∧
-    sicherheitsgewerbe ⟨2026, 12, 25⟩ .andere = some .ausDieserStelleKeines := by decide
+    sicherheitsgewerbe ⟨2026, 12, 25⟩ .andere = some .offen := by decide
 
 theorem detektiv_und_berufskleidung :
     detektivKreditauskunftVerboten ⟨2026, 12, 25⟩ true true = some true ∧
     detektivKreditauskunftVerboten ⟨2026, 12, 25⟩ true false = some false ∧
     detektivKreditauskunftVerboten ⟨2026, 12, 25⟩ false true = some false ∧
-    detektivLegitimation ⟨2026, 12, 25⟩ true true = some true ∧ detektivLegitimation ⟨2026, 12, 25⟩ true false = some false ∧
+    detektivLegitimation ⟨2026, 12, 25⟩ true true true true = some .besteht ∧
+    detektivLegitimation ⟨2026, 12, 25⟩ true false true true = some .keinAnspruch ∧
+    detektivLegitimation ⟨2026, 12, 25⟩ false true true true = some .keinAnspruch ∧
+    detektivLegitimation ⟨2026, 12, 25⟩ true true false true = some .antragUnvollstaendig ∧
     berufskleidungZulaessig ⟨2026, 12, 25⟩ true true = some true ∧ berufskleidungZulaessig ⟨2026, 12, 25⟩ true false = some false ∧
     berufskleidungZulaessig ⟨2026, 12, 25⟩ false true = some false ∧
     berufskleidungGenehmigen ⟨2026, 12, 25⟩ .nein = some .ja ∧ berufskleidungGenehmigen ⟨2026, 12, 25⟩ .ja = some .nein ∧
@@ -413,7 +421,7 @@ theorem beratung_fassungsgrenzen_gewo5 :
     (aenderungAnzuzeigen ⟨2004, 11, 29⟩ true false).isSome = false ∧ (aenderungAnzuzeigen ⟨2004, 11, 30⟩ true false).isSome = true ∧
     (sicherheitsgewerbe ⟨2024, 12, 31⟩ .auskuenftePrivatverhaeltnisse).isSome = false ∧ (sicherheitsgewerbe ⟨2025, 1, 1⟩ .auskuenftePrivatverhaeltnisse).isSome = true ∧
     (detektivKreditauskunftVerboten ⟨2024, 12, 31⟩ true true).isSome = false ∧ (detektivKreditauskunftVerboten ⟨2025, 1, 1⟩ true true).isSome = true ∧
-    (detektivLegitimation ⟨2024, 12, 31⟩ true true).isSome = false ∧ (detektivLegitimation ⟨2025, 1, 1⟩ true true).isSome = true ∧
+    (detektivLegitimation ⟨2024, 12, 31⟩ false true true true).isSome = false ∧ (detektivLegitimation ⟨2024, 12, 31⟩ true true true true).isSome = false ∧ (detektivLegitimation ⟨2025, 1, 1⟩ true true true true).isSome = true ∧
     (berufskleidungZulaessig ⟨2024, 12, 31⟩ true true).isSome = false ∧ (berufskleidungZulaessig ⟨2025, 1, 1⟩ true true).isSome = true ∧
     (berufskleidungGenehmigen ⟨2024, 12, 31⟩ .nein).isSome = false ∧ (berufskleidungGenehmigen ⟨2025, 1, 1⟩ .nein).isSome = true ∧
     (berufskleidungWiderrufen ⟨2024, 12, 31⟩ true .ja).isSome = false ∧ (berufskleidungWiderrufen ⟨2025, 1, 1⟩ true .ja).isSome = true := by decide +kernel

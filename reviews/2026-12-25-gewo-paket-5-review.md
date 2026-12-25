@@ -198,3 +198,45 @@ Nicht gemacht.
 - MaklerG, KSchG §§ 30b ff, BTVG inhaltlich; §§ 376 ff.
 - Der Jugendschutz-Stand je Land vor 2019 wurde nicht im Einzelnen nachgelesen (Befund 14 beruht auf der bekannten Vereinheitlichung der Altersgrenzen 2019).
 - Rechtschreibfehler im RIS: nur die auf den Fehlerseiten genannten.
+
+## Erledigung
+
+25. Dezember 2026. Jeder Befund wurde am Normtext geprüft; alle 30 tragen und sind behoben. Gebaut wurden nur die geänderten Module, ihre Aufrufer und die Module aus Paket 3, kein Gate, kein Vollbau.
+
+| Nr | Lösung |
+|---|---|
+| 1 | `Befreiungsfall.deckt` je Ziffer; `einstufung` wendet die Befreiung nur dann an (`befreiung_nur_fuer_die_genannte_taetigkeit`). |
+| 2 | Umbenannt in `vermittlerTreffenVeranstalterPflichtenAbs2`, nur Pflichten nach § 127 Abs 2, keine Haftung; Satz `vermittler_pflichten_127_und_beginn`. |
+| 3 | Antwort nennt die Ausnahme (bestrittener Schadenersatz ohne Vertrag); ‚Gläubiger kann klagen‘ entfällt, weil unbewiesen. |
+| 4 | Eingabe `schriftlich` in `wechselberichtErfuellt`. |
+| 5 | `Art120` in `kehrgebietSchrankeErfuellt`; Befund auf sicherheitsrelevante Tätigkeiten eingeschränkt. |
+| 6 | Parameter gestrichen; eigene Funktion `pyrotechnikAnhoerungFehlt`. |
+| 7 | ‚Tag der Anmeldung‘ mit Wortlaut des Rechtssatzes. |
+| 8 | Neuer Wert `rechteUnberuehrt`. |
+| 9 | Neuer Wert `gehoertZumGewerbe` für die Kerntätigkeiten; `brauchtGewerbe` nur, wo es schon stand. Zusatzrechte (‚auch‘, ‚weiters berechtigt‘) bleiben `nebenrecht`. |
+| 10 | Fall `gastwirtPaket` in `reisebuerogewerbe`; `reisebuero_und_gastwirt_paket_stimmig` zeigt die Übereinstimmung mit `gastNebenrecht`. |
+| 11 | Neuer Wert `verboten` (Thanatopraxie, Fußpflege durch Friseure, Brennerwartung ohne fachliche Befähigung). |
+| 12 | Beide `@key` entfernt und als nicht modelliert geführt. |
+| 13 | `Abs8Art` als Eingabe in `waehrendSperrzeit` und in den Pflichten des Satzes 3; für die übrigen Funktionen steht die Einschränkung im Kopf. |
+| 14 | `jugendschutzStand` (3., Tirol 4. Dezember 2026); davor `none`. |
+| 15 | Bei mehr als zwei Rauchfangkehrern `offen`; Ro 2014/04/0061 im Kopf. |
+| 16 | `gegenEntgeltAndernortsBewirten` hat die Art des Gasts und des Betriebs als Eingaben. |
+| 17 | `.andere` ist `offen`. Geldtransport bleibt ausgenommen (Z 3 sagt es ausdrücklich). Weitere ‚insbesondere‘-Listen mit offenem Rest wurden in den neun Modulen nicht gefunden. |
+| 18 | `Absicherer` gestrichen. |
+| 19 | `beschwerdeAufschiebend` gestrichen (nicht modelliert); beide Legitimationsfunktionen rechnen über `Bestellungen54.anspruchAufLegitimation`; `legitimationMitzufuehren` hat die Ausübung nach Abs 1 als Eingabe. |
+| 20 | Unterscheidende Fälle ergänzt; siehe Mutation. |
+| 21 | Die Verordnung muss früher als nach Abs 1 und frühestens 20 Uhr festlegen; Befund entsprechend. |
+| 22, 23 | Befunde neu formuliert. |
+| 24 | Frage neu formuliert; der Satz deckt jede Aussage. |
+| 25 | `zentimeterUeberErde`. |
+| 26 | `gastVerlaesstRechtzeitig` und `wirtMachtAufmerksam`. |
+| 27 | `abgasmessung` und `luftDunstleitungen` getrennt. |
+| 28 | `grillhuhnAnzeigeEntfaellt` mit eigenem Ergebnistyp `Anzeige112`. |
+| 29 | 2006/04/0174 steht richtig beschrieben bei der Sperrstunde; dazu Ra 2022/04/0164. |
+| 30 | ‚eigenberechtigtes Personal‘; Rauchfangkehrer-Frage nennt den offenen Fall. |
+
+Außerhalb der Befunde: § 111 Abs 4 Z 4 (Bäcker, Fleischer) bleibt, Begründung im Paketbericht. § 117 Abs 10 mit neuer Versicherung ist wie in Paket 4 `offen` (bisher ‚keine Entziehung‘). MaklerG, KSchG §§ 30b ff und BTVG: kein Widerspruch zu § 117 (Paketbericht, ‚Schnittstelle‘).
+
+**Mutation** der geänderten und neuen Definitionen (`-j 1`): 240 Mutanten, 209 gültig, 204 getötet, 5 überlebt, 31 ungültig. Zwei Überlebende des ersten Laufs (Fassungsbeginn der beiden Legitimationsfunktionen) sind durch Grenzfälle getötet. Die fünf übrigen sind gleichwertig: drei tauschen `fassung107` gegen `fassung116` (derselbe Tag), einer vertauscht die Argumente von `Wertung.und`, einer den Karfreitag bei einer zurückgerechneten Frist. `alkoholAbgabeVerboten` hat keinen gültigen Mutanten. Das Werkzeug vertauscht importierte Konstruktoren nicht; für `bestattungsgewerbe`, `drogistenKleinhandel`, `arzneiGewerbe` und `pyrotechnikgewerbe` wurde deshalb jeder Ergebniswert von Hand getauscht: 17 von 17 brechen einen Satz.
+
+**Offen:** § 117 Abs 9 Satz 1 und ‚unverzüglich einzuleiten‘ in Abs 10 sind nicht modelliert. Die Funktionen zu § 113 Abs 1 bis 6 haben die Art nach Abs 8 nicht als Eingabe. Link-Check der Webseite und Gate sind nicht gelaufen.

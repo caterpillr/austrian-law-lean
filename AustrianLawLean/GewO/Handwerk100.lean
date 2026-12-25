@@ -87,7 +87,7 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 109‘ ke
 * **Holzbau-Meister und Tischler dürfen Schädlinge ohne sehr giftige Gase bekämpfen (`holzschutz_ausnahme_endet_bei_sehr_giftig`).** Mit sehr giftigen Gasen braucht es das Schädlingsbekämpfergewerbe.
 * **Alarmanlagen für Betriebe, Gebäude oder Grundstücke sind Sache der Elektrotechnik (`elektroarbeiten`).** Ab mehr als 42 Volt oder 100 Watt, oder mit Starkstromquelle, ist auch die Installation Sache dieses Gewerbes (`starkstrom_grenzen`).
 * **Brunnenmeister dürfen Silos in brunnenmäßiger Ausführung bis ein Meter über dem Erdboden bauen (`silo_grenze_ein_meter`).**
-* **Die Fußpflege durften Friseure nach 1993 nur mit altem Nachweis und Anzeige bis 30. November 1993 behalten (`fusspflege_altfall_anzeige_bis_30_november_1993`).**
+* **Die Fußpflege durften Friseure nach 1993 nur mit altem Nachweis und Anzeige bis 30. November 1993 behalten; sonst ist sie ihnen im Friseurgewerbe verboten (`fusspflege_altfall_anzeige_bis_30_november_1993`).**
 
 ## Annahmen
 
@@ -129,6 +129,12 @@ inductive Berechtigung where
   | keinReglementiertesGewerbe
   /-- Wer das Gewerbe ausübt, darf die Tätigkeit zusätzlich ausüben. -/
   | nebenrecht
+  /-- Die Stelle zählt die Tätigkeit zum Bereich dieses Gewerbes; ob nur seine Inhaber sie ausüben dürfen, sagt der Satz nicht. -/
+  | gehoertZumGewerbe
+  /-- Die Tätigkeit braucht dieses Gewerbe nicht; die Rechte anderer bleiben unberührt. -/
+  | rechteUnberuehrt
+  /-- Die Stelle verbietet die Tätigkeit so (‚darf nur‘, ‚dürfen nicht mehr‘). -/
+  | verboten
   /-- Die Stelle gibt den Gewerbetreibenden das Recht nur dort, wo sie es nennt. -/
   | ausDieserStelleNicht
   /-- Die Frage lässt sich nur mit einer offenen Wertung beantworten. -/
@@ -152,7 +158,7 @@ inductive Brunnenarbeit where
   | nebenbauwerk (imAusmass : Wertung)
   /-- Abwasserreinigungs- und -beseitigungsanlagen in brunnenmäßiger Ausführung. -/
   | abwasseranlage (brunnenmaessig : Bool)
-  /-- Nicht freitragende Silos in brunnenmäßiger Ausführung; `dezimeterUeberErde`: Höhe über dem Erdboden. -/
+  /-- Nicht freitragende Silos in brunnenmäßiger Ausführung; `zentimeterUeberErde`: Höhe über dem Erdboden. -/
   | silo (brunnenmaessig nichtFreitragend : Bool) (zentimeterUeberErde : Nat)
   deriving Repr
 
@@ -164,7 +170,7 @@ inductive Brunnenarbeit where
     @key 10007517/p100/abs2 -/
 def brunnenmeisterDarf (tag : Datum) (a : Brunnenarbeit) : Option Berechtigung :=
   seit fassung100 tag (match a with
-    | .brunnenUndQuellfassung => .nebenrecht
+    | .brunnenUndQuellfassung => .gehoertZumGewerbe
     | .geruestMitStatik => .nebenrecht
     | .tiefbohrung => .nebenrecht
     | .nebenbauwerk w => .aus w .nebenrecht .ausDieserStelleNicht
@@ -373,7 +379,7 @@ inductive Betrieb109 where
     @key 10007517/p109/abs6 -/
 def schoenheit (tag : Datum) (b : Betrieb109) (t : Schoenheitstaetigkeit) : Option Berechtigung :=
   seit fassung109 tag (match t, b with
-    | .piercenOderTaetowieren, .kosmetik => .nebenrecht
+    | .piercenOderTaetowieren, .kosmetik => .gehoertZumGewerbe
     | .piercenOderTaetowieren, _ => .brauchtGewerbe
     | .dekorativeKosmetikNagelpflege, .friseur => .nebenrecht
     | .ohrlaeppchenStechen s, .friseur => if s then .nebenrecht else .ausDieserStelleNicht
@@ -427,8 +433,8 @@ structure Altfall1993 where
 def anzeigeEnde1993 : Datum := ⟨1993, 11, 30⟩
 
 /-- **§ 109 Abs 2:** Darf ein Friseur die Fußpflege ab dem 1. Dezember 1993 weiter ausüben? Altberechtigte nur mit Nachweis (Z 1) und Anzeige bis
-    30. November 1993 (Z 2); andere nach dem Schlussteil Satz 2 nicht mehr auf Grund des Friseurgewerbes (§ 345 Abs 7 bis 9 sinngemäß: nicht
-    modelliert). Die Antwort gilt für die Stichtage des Gesetzes (vor 2000 nur Datumsvergleiche).
+    30. November 1993 (Z 2); sonst ‚darf nur‘ und ‚dürfen nicht mehr‘: auf Grund des Friseurgewerbes verboten (ein Fußpflegegewerbe bleibt davon
+    unberührt; § 345 Abs 7 bis 9 sinngemäß: nicht modelliert). Die Antwort gilt für die Stichtage des Gesetzes (vor 2000 nur Datumsvergleiche).
 
     @key 10007517/p109/abs2/satz1
     @key 10007517/p109/abs2/z1
@@ -438,7 +444,7 @@ def fusspflegeWeiter (tag : Datum) (a : Altfall1993) : Option Berechtigung :=
   seit fassung109 tag (
     if a.friseurAm1Juli1993 && a.fusspflegeDabeiAusgeuebt && a.nachweisRegelmaessig &&
         (a.anzeige.map fun d => Datum.le d anzeigeEnde1993).getD false
-    then .nebenrecht else .ausDieserStelleNicht)
+    then .nebenrecht else .verboten)
 
 /-! ## § 110: Gas- und Sanitärtechnik -/
 
@@ -517,7 +523,7 @@ theorem silo_grenze_ein_meter :
     brunnenmeisterDarf ⟨2024, 8, 21⟩ (.silo true true 50) = none := by decide
 
 theorem brunnenmeister_uebrige_arbeiten :
-    brunnenmeisterDarf ⟨2026, 12, 25⟩ .brunnenUndQuellfassung = some .nebenrecht ∧
+    brunnenmeisterDarf ⟨2026, 12, 25⟩ .brunnenUndQuellfassung = some .gehoertZumGewerbe ∧
     brunnenmeisterDarf ⟨2026, 12, 25⟩ .geruestMitStatik = some .nebenrecht ∧
     brunnenmeisterDarf ⟨2026, 12, 25⟩ .tiefbohrung = some .nebenrecht ∧
     brunnenmeisterDarf ⟨2026, 12, 25⟩ (.nebenbauwerk .nein) = some .ausDieserStelleNicht ∧
@@ -584,7 +590,7 @@ theorem verzeichnis_eine_woche :
 theorem piercen_nur_kosmetik :
     schoenheit ⟨2026, 12, 25⟩ .friseur .piercenOderTaetowieren = some .brauchtGewerbe ∧
     schoenheit ⟨2026, 12, 25⟩ .fusspflege .piercenOderTaetowieren = some .brauchtGewerbe ∧
-    schoenheit ⟨2026, 12, 25⟩ .kosmetik .piercenOderTaetowieren = some .nebenrecht ∧
+    schoenheit ⟨2026, 12, 25⟩ .kosmetik .piercenOderTaetowieren = some .gehoertZumGewerbe ∧
     schoenheit ⟨2026, 12, 25⟩ .friseur .dekorativeKosmetikNagelpflege = some .nebenrecht ∧
     schoenheit ⟨2026, 12, 25⟩ .friseur (.ohrlaeppchenStechen false) = some .ausDieserStelleNicht ∧
     schoenheit ⟨2026, 12, 25⟩ .kosmetik (.ohrlaeppchenStechen true) = some .nebenrecht ∧
@@ -609,11 +615,11 @@ theorem piercing_zwei_millimeter :
 /-- Der Altfall von 1993: Nachweis und Anzeige bis 30. November 1993, sonst nicht mehr auf Grund des Friseurgewerbes. -/
 theorem fusspflege_altfall_anzeige_bis_30_november_1993 :
     fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨true, true, true, some ⟨1993, 11, 30⟩⟩ = some .nebenrecht ∧
-    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨true, true, true, some ⟨1993, 12, 1⟩⟩ = some .ausDieserStelleNicht ∧
-    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨true, true, true, none⟩ = some .ausDieserStelleNicht ∧
-    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨false, true, true, some ⟨1993, 11, 1⟩⟩ = some .ausDieserStelleNicht ∧
-    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨true, false, true, some ⟨1993, 11, 1⟩⟩ = some .ausDieserStelleNicht ∧
-    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨true, true, false, some ⟨1993, 11, 1⟩⟩ = some .ausDieserStelleNicht := by decide
+    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨true, true, true, some ⟨1993, 12, 1⟩⟩ = some .verboten ∧
+    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨true, true, true, none⟩ = some .verboten ∧
+    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨false, true, true, some ⟨1993, 11, 1⟩⟩ = some .verboten ∧
+    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨true, false, true, some ⟨1993, 11, 1⟩⟩ = some .verboten ∧
+    fusspflegeWeiter ⟨2026, 12, 25⟩ ⟨true, true, false, some ⟨1993, 11, 1⟩⟩ = some .verboten := by decide
 
 theorem gas_und_sanitaer :
     gasSanitaer ⟨2026, 12, 25⟩ .gasleitungOderGeraeteanschluss = some .brauchtGewerbe ∧

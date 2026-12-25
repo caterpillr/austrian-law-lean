@@ -56,7 +56,7 @@ Die §§ 104, 107, 115 und 116 wurden nicht in der Rechtsprechung abgefragt.
 
 ## Befunde
 
-* **Harmlose Feuerwerksscherzartikel darf man ohne Pyrotechnikgewerbe verkaufen (`pyrotechnik_und_scherzartikel`).** Für die Berechtigung sonst braucht es auch keine Bedenken für Ruhe, Ordnung und Sicherheit, und die Polizei wird gehört.
+* **Harmlose Feuerwerksscherzartikel darf man ohne Pyrotechnikgewerbe verkaufen (`pyrotechnik_und_scherzartikel`).** Eine Gewerbeberechtigung für Pyrotechnik gibt es nur, wenn der Bewerber zuverlässig ist und nichts aus Sicht von Ruhe, Ordnung und Sicherheit dagegen spricht; die Behörde hört dazu die Landespolizeidirektion.
 * **Arzneimittel, Diagnostika, Blut und Gifte herzustellen oder damit im Großhandel zu handeln ist vorbehalten (`arznei_vorbehalt_und_zusatzrechte`).**
 * **Suchtgiftpersonal muss zwei Wochen vor dem ersten Einsatz gemeldet sein (`suchtgift_verzeichnis_zwei_wochen_vorher`).**
 * **Drogisten dürfen Säfte ausschenken, Tees ohne Heilwirkung mischen und schminken (`drogist_nebenrechte`).**
@@ -189,14 +189,19 @@ def pyrotechnikgewerbe (tag : Datum) (p : Pyrotechnik) : Option Berechtigung :=
     | .handel => .brauchtGewerbe
     | .handelScherzartikel h => .aus h .keinReglementiertesGewerbe .brauchtGewerbe)
 
-/-- **§ 107 Abs 5:** Darf die Gewerbeberechtigung erteilt werden? Zur Zuverlässigkeit (§ 95) kommt: keine Bedenken für öffentliche Ruhe, Ordnung und
-    Sicherheit. Die Landespolizeidirektion ist im Anmeldungsverfahren zu hören (Verfahrensschritt, hier Eingabe).
+/-- **§ 107 Abs 5 Satz 1:** Darf die Gewerbeberechtigung erteilt werden? Zur Zuverlässigkeit (§ 95) kommt: keine Bedenken für öffentliche Ruhe,
+    Ordnung und Sicherheit.
 
-    @key 10007517/p107/abs5/satz1
+    @key 10007517/p107/abs5/satz1 -/
+def pyrotechnikBerechtigungErteilbar (tag : Datum) (zuverlaessig : Wertung) (bedenkenRuheOrdnungSicherheit : Wertung) : Option Wertung :=
+  seit fassung107 tag (Wertung.und zuverlaessig (Wertung.nicht bedenkenRuheOrdnungSicherheit))
+
+/-- **§ 107 Abs 5 Satz 2 und Abs 6 Satz 3:** Verletzt die Behörde die Pflicht, die Landespolizeidirektion zu hören? Im Anmeldungsverfahren (§ 339)
+    und im Anzeigeverfahren zum neuen Standort. Die Stelle ordnet nur die Anhörung an; eine Rechtsfolge für die Berechtigung nennt sie nicht.
+
     @key 10007517/p107/abs5/satz2 -/
-def pyrotechnikBerechtigungErteilbar (tag : Datum) (zuverlaessig : Wertung) (bedenkenRuheOrdnungSicherheit : Wertung) (polizeiGehoert : Bool) :
-    Option Wertung :=
-  seit fassung107 tag (if !polizeiGehoert then .nein else Wertung.und zuverlaessig (Wertung.nicht bedenkenRuheOrdnungSicherheit))
+def pyrotechnikAnhoerungFehlt (tag : Datum) (anmeldeOderAnzeigeverfahren landespolizeidirektionGehoert : Bool) : Option Bool :=
+  seit fassung107 tag (anmeldeOderAnzeigeverfahren && !landespolizeidirektionGehoert)
 
 /-- Was die Behörde bei einer Anzeige zum neuen Standort tut (§ 107 Abs 6). -/
 inductive Standortbescheid where
@@ -325,6 +330,8 @@ theorem drogist_vorbehalt :
     drogistenKleinhandel ⟨2026, 12, 25⟩ .verbandzeugImKfzBehaelter = some .ausDieserStelleNicht ∧
     drogistenKleinhandel ⟨2026, 12, 25⟩ (.arzneimittel .ja) = some .brauchtGewerbe ∧
     drogistenKleinhandel ⟨2026, 12, 25⟩ (.arzneimittel .nein) = some .ausDieserStelleNicht ∧
+    drogistenKleinhandel ⟨2026, 12, 25⟩ (.arzneimittel .offen) = some .offen ∧
+    drogistenKleinhandel ⟨2026, 12, 25⟩ .andereWare = some .ausDieserStelleNicht ∧
     drogistenKleinhandel ⟨2026, 12, 25⟩ .futtermittel = some .keinReglementiertesGewerbe := by decide
 
 theorem drogist_nebenrechte :
@@ -350,9 +357,12 @@ theorem pyrotechnik_und_scherzartikel :
     pyrotechnikgewerbe ⟨2026, 12, 25⟩ .erzeugung = some .brauchtGewerbe ∧ pyrotechnikgewerbe ⟨2026, 12, 25⟩ .handel = some .brauchtGewerbe ∧
     pyrotechnikgewerbe ⟨2026, 12, 25⟩ (.handelScherzartikel .ja) = some .keinReglementiertesGewerbe ∧
     pyrotechnikgewerbe ⟨2026, 12, 25⟩ (.handelScherzartikel .nein) = some .brauchtGewerbe ∧
-    pyrotechnikBerechtigungErteilbar ⟨2026, 12, 25⟩ .ja .nein true = some .ja ∧
-    pyrotechnikBerechtigungErteilbar ⟨2026, 12, 25⟩ .ja .ja true = some .nein ∧
-    pyrotechnikBerechtigungErteilbar ⟨2026, 12, 25⟩ .ja .nein false = some .nein := by decide
+    pyrotechnikgewerbe ⟨2026, 12, 25⟩ (.handelScherzartikel .offen) = some .offen ∧
+    pyrotechnikBerechtigungErteilbar ⟨2026, 12, 25⟩ .ja .nein = some .ja ∧
+    pyrotechnikBerechtigungErteilbar ⟨2026, 12, 25⟩ .ja .ja = some .nein ∧
+    pyrotechnikBerechtigungErteilbar ⟨2026, 12, 25⟩ .nein .nein = some .nein ∧
+    pyrotechnikAnhoerungFehlt ⟨2026, 12, 25⟩ true false = some true ∧ pyrotechnikAnhoerungFehlt ⟨2026, 12, 25⟩ true true = some false ∧
+    pyrotechnikAnhoerungFehlt ⟨2026, 12, 25⟩ false false = some false := by decide
 
 theorem pyrotechnik_neuer_standort :
     standortBescheid ⟨2026, 12, 25⟩ .ja = some .zurKenntnis ∧ standortBescheid ⟨2026, 12, 25⟩ .nein = some .untersagen ∧
@@ -362,6 +372,14 @@ theorem pyrotechnik_neuer_standort :
 
 theorem arznei_vorbehalt_und_zusatzrechte :
     arzneiGewerbe ⟨2026, 12, 25⟩ .herstellungGifte = some .brauchtGewerbe ∧
+    arzneiGewerbe ⟨2026, 12, 25⟩ .herstellungAbfuellungArzneimittel = some .brauchtGewerbe ∧
+    arzneiGewerbe ⟨2026, 12, 25⟩ .herstellungAbfuellungDiagnostikum = some .brauchtGewerbe ∧
+    arzneiGewerbe ⟨2026, 12, 25⟩ .sterilisierungImpraegnierungVerbandmaterial = some .brauchtGewerbe ∧
+    arzneiGewerbe ⟨2026, 12, 25⟩ .herstellungAbfuellungBlut = some .brauchtGewerbe ∧
+    arzneiGewerbe ⟨2026, 12, 25⟩ .grosshandelArzneiDiagnostikumVerband = some .brauchtGewerbe ∧
+    arzneiGewerbe ⟨2026, 12, 25⟩ .grosshandelGifte = some .brauchtGewerbe ∧
+    arzneiNebenrecht ⟨2026, 12, 25⟩ .z1Arzneimittel .abfuellenArzneimittel = some .ausDieserStelleNicht ∧
+    arzneiNebenrecht ⟨2026, 12, 25⟩ .z5Grosshandel .injektionsgeraeteSterilisieren = some .ausDieserStelleNicht ∧
     arzneiGewerbe ⟨2026, 12, 25⟩ .futtermittel = some .keinReglementiertesGewerbe ∧
     arzneiGewerbe ⟨2026, 12, 25⟩ .andere = some .ausDieserStelleNicht ∧
     arzneiNebenrecht ⟨2026, 12, 25⟩ .z1Arzneimittel .injektionsgeraeteSterilisieren = some .nebenrecht ∧
@@ -392,7 +410,8 @@ theorem gesundheit_gift_fassungsgrenzen_gewo5 :
     (drogistNebenrecht ⟨2002, 7, 31⟩ (.abfuellen true)).isSome = false ∧ (drogistNebenrecht ⟨2002, 8, 1⟩ (.abfuellen true)).isSome = true ∧
     (drogistenpersonZulaessig ⟨2002, 7, 31⟩ false ⟨true, .ja, true, false, false, false, false⟩).isSome = false ∧ (drogistenpersonZulaessig ⟨2002, 8, 1⟩ false ⟨true, .ja, true, false, false, false, false⟩).isSome = true ∧
     (pyrotechnikgewerbe ⟨2012, 8, 31⟩ .erzeugung).isSome = false ∧ (pyrotechnikgewerbe ⟨2012, 9, 1⟩ .erzeugung).isSome = true ∧
-    (pyrotechnikBerechtigungErteilbar ⟨2012, 8, 31⟩ .ja .nein true).isSome = false ∧ (pyrotechnikBerechtigungErteilbar ⟨2012, 9, 1⟩ .ja .nein true).isSome = true ∧
+    (pyrotechnikBerechtigungErteilbar ⟨2012, 8, 31⟩ .ja .nein).isSome = false ∧ (pyrotechnikBerechtigungErteilbar ⟨2012, 9, 1⟩ .ja .nein).isSome = true ∧
+    (pyrotechnikAnhoerungFehlt ⟨2012, 8, 31⟩ true false).isSome = false ∧ (pyrotechnikAnhoerungFehlt ⟨2012, 9, 1⟩ true false).isSome = true ∧
     (standortBescheid ⟨2012, 8, 31⟩ .ja).isSome = false ∧ (standortBescheid ⟨2012, 9, 1⟩ .ja).isSome = true ∧
     (neuerStandortBeginnErlaubt ⟨2012, 8, 31⟩ true true).isSome = false ∧ (neuerStandortBeginnErlaubt ⟨2012, 9, 1⟩ true true).isSome = true ∧
     (arzneiGewerbe ⟨2012, 8, 31⟩ .herstellungGifte).isSome = false ∧ (arzneiGewerbe ⟨2012, 9, 1⟩ .herstellungGifte).isSome = true ∧

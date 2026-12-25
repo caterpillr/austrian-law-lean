@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Gastgewerbe111
 import AustrianLawLean.GewO.Handwerk100
 
 /-!
@@ -68,9 +69,10 @@ Die Pauschalreiseverordnung wurde nicht gelesen.
 ## Befunde
 
 * **Fahrscheine der Verkehrsunternehmen im Stadt- und Vorortverkehr und die Privatzimmervermittlung darf man ohne Reisebürogewerbe anbieten (`reisebuero_vorbehalt_und_ausnahmen`).**
-* **Reiseveranstalter dürfen erst beginnen, wenn die Absicherung gegen Insolvenz im Verzeichnis eingetragen ist (`vermittler_haftet_und_beginn`).** ‚GISA‘ ist das elektronische Gewerberegister.
+* **Reiseveranstalter dürfen erst beginnen, wenn die Absicherung gegen Insolvenz im Verzeichnis eingetragen ist (`vermittler_pflichten_127_und_beginn`).** ‚GISA‘ ist das elektronische Gewerberegister.
 * **Ein Veranstalter aus dem EWR kann mit der Sicherheit seines Staates genügen; aus Drittstaaten, die nach Österreich anbieten, muss er sichern (`insolvenzsicherung_nach_niederlassung`).**
-* **Der Vermittler steht wie ein Veranstalter ein, wenn dieser außerhalb des EWR sitzt und kein Nachweis vorliegt (`vermittler_haftet_und_beginn`).**
+* **Sitzt der Veranstalter außerhalb des EWR und fehlt der Nachweis, treffen den Vermittler die Sicherheits- und Eintragungspflichten eines Veranstalters (`vermittler_pflichten_127_und_beginn`).**
+* **Gastwirtinnen und Gastwirte dürfen für Beherbergungsgäste eigene Zimmer mit bestimmten Leistungen zu Paketen verbinden, ohne Reisebüro zu sein (`reisebuero_und_gastwirt_paket_stimmig`).**
 
 ## Annahmen
 
@@ -89,7 +91,7 @@ Die Pauschalreiseverordnung wurde nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 126 bis 127c GewO | `reisebuero_vorbehalt_und_ausnahmen`, `insolvenzsicherung_nach_niederlassung`, `vermittler_haftet_und_beginn`
+-- Modultabelle: §§ 126 bis 127c GewO | `reisebuero_vorbehalt_und_ausnahmen`, `insolvenzsicherung_nach_niederlassung`, `vermittler_pflichten_127_und_beginn`
 
 namespace AustrianLawLean.GewO.Reisebuero126
 
@@ -119,6 +121,9 @@ inductive Reisetaetigkeit where
   | unterkunftDurchBahnOderFlug (keinePauschalreise aufWunsch keineWerbung : Bool)
   | taxiVermittlungPerFunk
   | privatzimmerVermitteln
+  /-- Pauschalreise oder verbundene Reiseleistung eines Gastgewerbetreibenden aus eigener Unterbringung und einer in § 111 Abs 4 Z 3 genannten Leistung
+      (Veranstaltung oder Zusage, nicht Vermittlung). -/
+  | gastwirtPaket (gaesteBeherbergt eigeneUnterbringung genannteLeistung : Bool)
   | andere
   deriving DecidableEq, Repr
 
@@ -152,6 +157,7 @@ def reisebuerogewerbe (tag : Datum) (t : Reisetaetigkeit) : Option Berechtigung 
     | .unterkunftDurchBahnOderFlug p w o => if p && w && o then .keinReglementiertesGewerbe else .brauchtGewerbe
     | .taxiVermittlungPerFunk => .keinReglementiertesGewerbe
     | .privatzimmerVermitteln => .keinReglementiertesGewerbe
+    | .gastwirtPaket b e l => if b && e && l then .rechteUnberuehrt else .brauchtGewerbe
     | .andere => .ausDieserStelleNicht)
 
 /-- Umfang der Reisebüroberechtigung. -/
@@ -191,12 +197,6 @@ def reisebetreuerNoetig (tag : Datum) (gesellschaftsfahrt betreuungVermittelter 
 
 /-! ## §§ 127 bis 127c: Insolvenzabsicherung -/
 
-/-- Wer sichern muss. -/
-inductive Absicherer where
-  | veranstalter
-  | vermittlerVerbundenerLeistungen
-  deriving DecidableEq, Repr
-
 /-- Wo der Verpflichtete niedergelassen ist. -/
 inductive Niederlassung where
   | oesterreich
@@ -223,18 +223,19 @@ inductive Sicherungspflicht where
     @key 10007517/p127a/t1
     @key 10007517/p127c/abs1
     @key 10007517/p127c/abs2 -/
-def sicherungspflicht (tag : Datum) (_ : Absicherer) (n : Niederlassung) : Option Sicherungspflicht :=
+def sicherungspflicht (tag : Datum) (n : Niederlassung) : Option Sicherungspflicht :=
   seit fassung127 tag (match n with
     | .oesterreich => .zuLeisten
     | .ewrMitGleichwertigerSicherheit => .genuegtMitAuslandssicherheit
     | .ewrOhneSicherheit => .zuLeisten
     | .drittstaat a => if a then .zuLeisten else .ausDieserStelleNicht)
 
-/-- **§ 127b:** Trifft den Reisevermittler die Pflicht eines Veranstalters? Ja, wenn der Veranstalter außerhalb des EWR niedergelassen ist und der
-    Vermittler nicht nachweist, dass dieser Kapitel V der Richtlinie (EU) 2015/2302 einhält. Die Richtlinie selbst ist nicht modelliert.
+/-- **§ 127b:** Gelten für den Reisevermittler die Pflichten eines Veranstalters nach § 127 Abs 2 (Sicherheit, Eintragung im Verzeichnis)? Ja, wenn der
+    Veranstalter außerhalb des EWR niedergelassen ist und der Vermittler nicht nachweist, dass dieser Kapitel V der Richtlinie (EU) 2015/2302 einhält.
+    Eine Haftung ordnet die Stelle nicht an. Die Richtlinie selbst ist nicht modelliert.
 
     @key 10007517/p127b/t1 -/
-def vermittlerHaftetWieVeranstalter (tag : Datum) (veranstalterAusserhalbEwr nachweisKapitelV : Bool) : Option Bool :=
+def vermittlerTreffenVeranstalterPflichtenAbs2 (tag : Datum) (veranstalterAusserhalbEwr nachweisKapitelV : Bool) : Option Bool :=
   seit fassung127 tag (veranstalterAusserhalbEwr && !nachweisKapitelV)
 
 /-- **§ 127 Abs 2 Satz 2 und 3:** Darf mit der Tätigkeit begonnen werden? Erst ab der Eintragung der Reiseleistungsausübungsberechtigung im
@@ -272,7 +273,15 @@ theorem reisebuero_vorbehalt_und_ausnahmen :
     reisebuerogewerbe ⟨2026, 12, 25⟩ (.unterkunftDurchBahnOderFlug true false true) = some .brauchtGewerbe ∧
     reisebuerogewerbe ⟨2026, 12, 25⟩ .taxiVermittlungPerFunk = some .keinReglementiertesGewerbe ∧
     reisebuerogewerbe ⟨2026, 12, 25⟩ .privatzimmerVermitteln = some .keinReglementiertesGewerbe ∧
+    reisebuerogewerbe ⟨2026, 12, 25⟩ (.gastwirtPaket true true true) = some .rechteUnberuehrt ∧
+    reisebuerogewerbe ⟨2026, 12, 25⟩ (.gastwirtPaket true true false) = some .brauchtGewerbe ∧
     reisebuerogewerbe ⟨2026, 12, 25⟩ .andere = some .ausDieserStelleNicht := by decide
+
+/-- Was Gastwirtinnen und Gastwirte nach § 111 Abs 4 Z 3 anbieten dürfen, braucht das Reisebürogewerbe nicht, und umgekehrt. -/
+theorem reisebuero_und_gastwirt_paket_stimmig :
+    ∀ b e l : Bool,
+      reisebuerogewerbe ⟨2026, 12, 25⟩ (.gastwirtPaket b e l) = some .rechteUnberuehrt ↔
+        AustrianLawLean.GewO.Gastgewerbe111.gastNebenrecht ⟨2026, 12, 25⟩ (.pauschalreise b e l) = some .nebenrecht := by decide
 
 theorem reisebuero_zusatzrechte :
     reiseZusatzrecht ⟨2026, 12, 25⟩ .voll .betreuungUndVermittlung = some .nebenrecht ∧
@@ -283,17 +292,17 @@ theorem reisebuero_zusatzrechte :
     reisebetreuerNoetig ⟨2026, 12, 25⟩ false false = some false := by decide
 
 theorem insolvenzsicherung_nach_niederlassung :
-    sicherungspflicht ⟨2026, 12, 25⟩ .veranstalter .oesterreich = some .zuLeisten ∧
-    sicherungspflicht ⟨2026, 12, 25⟩ .veranstalter .ewrMitGleichwertigerSicherheit = some .genuegtMitAuslandssicherheit ∧
-    sicherungspflicht ⟨2026, 12, 25⟩ .veranstalter .ewrOhneSicherheit = some .zuLeisten ∧
-    sicherungspflicht ⟨2026, 12, 25⟩ .vermittlerVerbundenerLeistungen (.drittstaat true) = some .zuLeisten ∧
-    sicherungspflicht ⟨2026, 12, 25⟩ .veranstalter (.drittstaat false) = some .ausDieserStelleNicht ∧
-    sicherungspflicht ⟨2018, 9, 30⟩ .veranstalter .oesterreich = none := by decide
+    sicherungspflicht ⟨2026, 12, 25⟩ .oesterreich = some .zuLeisten ∧
+    sicherungspflicht ⟨2026, 12, 25⟩ .ewrMitGleichwertigerSicherheit = some .genuegtMitAuslandssicherheit ∧
+    sicherungspflicht ⟨2026, 12, 25⟩ .ewrOhneSicherheit = some .zuLeisten ∧
+    sicherungspflicht ⟨2026, 12, 25⟩ (.drittstaat true) = some .zuLeisten ∧
+    sicherungspflicht ⟨2026, 12, 25⟩ (.drittstaat false) = some .ausDieserStelleNicht ∧
+    sicherungspflicht ⟨2018, 9, 30⟩ .oesterreich = none := by decide
 
-theorem vermittler_haftet_und_beginn :
-    vermittlerHaftetWieVeranstalter ⟨2026, 12, 25⟩ true false = some true ∧
-    vermittlerHaftetWieVeranstalter ⟨2026, 12, 25⟩ true true = some false ∧
-    vermittlerHaftetWieVeranstalter ⟨2026, 12, 25⟩ false false = some false ∧
+theorem vermittler_pflichten_127_und_beginn :
+    vermittlerTreffenVeranstalterPflichtenAbs2 ⟨2026, 12, 25⟩ true false = some true ∧
+    vermittlerTreffenVeranstalterPflichtenAbs2 ⟨2026, 12, 25⟩ true true = some false ∧
+    vermittlerTreffenVeranstalterPflichtenAbs2 ⟨2026, 12, 25⟩ false false = some false ∧
     beginnReiseleistung ⟨2026, 12, 25⟩ false false false = some false ∧
     beginnReiseleistung ⟨2026, 12, 25⟩ true false false = some true ∧
     beginnReiseleistung ⟨2026, 12, 25⟩ false true false = some true ∧
@@ -306,8 +315,8 @@ theorem reisebuero_fassungsgrenzen_gewo5 :
     (reisebuerogewerbe ⟨2018, 7, 12⟩ .fahrausweise).isSome = false ∧ (reisebuerogewerbe ⟨2018, 7, 13⟩ .fahrausweise).isSome = true ∧
     (reiseZusatzrecht ⟨2018, 7, 12⟩ .voll .betreuungUndVermittlung).isSome = false ∧ (reiseZusatzrecht ⟨2018, 7, 13⟩ .voll .betreuungUndVermittlung).isSome = true ∧
     (reisebetreuerNoetig ⟨2018, 7, 12⟩ true false).isSome = false ∧ (reisebetreuerNoetig ⟨2018, 7, 13⟩ true false).isSome = true ∧
-    (sicherungspflicht ⟨2018, 9, 30⟩ .veranstalter .oesterreich).isSome = false ∧ (sicherungspflicht ⟨2018, 10, 1⟩ .veranstalter .oesterreich).isSome = true ∧
-    (vermittlerHaftetWieVeranstalter ⟨2018, 9, 30⟩ true false).isSome = false ∧ (vermittlerHaftetWieVeranstalter ⟨2018, 10, 1⟩ true false).isSome = true ∧
+    (sicherungspflicht ⟨2018, 9, 30⟩ .oesterreich).isSome = false ∧ (sicherungspflicht ⟨2018, 10, 1⟩ .oesterreich).isSome = true ∧
+    (vermittlerTreffenVeranstalterPflichtenAbs2 ⟨2018, 9, 30⟩ true false).isSome = false ∧ (vermittlerTreffenVeranstalterPflichtenAbs2 ⟨2018, 10, 1⟩ true false).isSome = true ∧
     (beginnReiseleistung ⟨2018, 9, 30⟩ false false false).isSome = false ∧ (beginnReiseleistung ⟨2018, 10, 1⟩ false false false).isSome = true ∧
     (anzeigeZulaessig ⟨2018, 9, 30⟩ true true).isSome = false ∧ (anzeigeZulaessig ⟨2018, 10, 1⟩ true true).isSome = true := by decide +kernel
 

@@ -40,19 +40,23 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 113‘ 65
 * **VwGH 2004/04/0137** (Rechtssätze, 20. Dezember 2005): ‚Unzumutbare Belästigung‘ bedeutet im Wesentlichen dasselbe wie bei Betriebsanlagen; maßgeblich sind die örtlichen Verhältnisse und das wiederholte Verhalten: ECLI:AT:VWGH:2005:2004040137.X03.
 * **VwGH Ra 2018/04/0089** (Rechtssatz, 22. März 2019): Der Sachverständige ist nur zur Beurteilung der Belästigung beizuziehen, nicht für sicherheitspolizeiliche Bedenken: ECLI:AT:VWGH:2019:RA2018040089.L07.
 * **VwGH Ro 2014/04/0005** (Rechtssatz, 29. April 2014): Sperrzeiten sind Ausübungsvorschriften des Gastgewerbes, unabhängig vom Betriebsanlagenrecht: ECLI:AT:VWGH:2014:RO2014040005.J01.
+* **VwGH Ra 2022/04/0164** (Rechtssatz, 3. Juli 2024, zum früheren § 152 Abs 3, heute § 113 Abs 7): ECLI:AT:VWGH:2024:RA2022040164.L01 Die Sperrzeit ist schon nicht eingehalten: »liegt bereits dann vor, wenn den Gästen lediglich ein weiteres Verweilen gestattet wird«. Als Gast genügt, wer den Betrieb in Anspruch nimmt, auch nur durch Aufenthalt.
+* **VwGH 2006/04/0174** (Rechtssatz, 26. November 2010): Die Rechtsprechung zu § 113 Abs 7 wird auf die Betriebszeiten der Gastgärten nach dem damaligen § 112 Abs 3 übertragen: ECLI:AT:VWGH:2010:2006040174.X01 »ein Nicht-Einhalten dieser Bestimmung bereits dann vor, wenn den Gästen lediglich ein weiteres Verweilen gestattet wird«.
 
 ## Befunde
 
 * **Bei Lärm kann die Gemeinde ein einzelnes Lokal früher zusperren lassen (`bewilligung_widerruf_vorschreibung`).** Dafür braucht es wiederholte unzumutbare Belästigung (dann mit Sachverständigen) oder sicherheitspolizeiliche Bedenken. ‚Sperrstunde‘ ist der Zeitpunkt, zu dem der Betrieb schließen muss.
 * **Eine spätere Sperrstunde gibt es nicht bei wiederholter Belästigung oder Bestrafung (`bewilligung_widerruf_vorschreibung`).**
-* **Ein Vereinslokal darf immer bis 20 Uhr offen sein (`vereinslokal_bis_20_uhr`).**
-* **Während der Sperrzeit dürfen nur Beherbergungsgäste bewirtet werden (`sperrzeit_hausgaeste`).**
+* **Die Verordnung darf für ein Vereinslokal keine Sperrstunde vor 20 Uhr vorschreiben (`vereinslokal_bis_20_uhr`).**
+* **Während der Sperrzeit dürfen in Beherbergungsbetrieben nur die Beherbergungsgäste bewirtet werden (`sperrzeit_hausgaeste`).**
 
 ## Annahmen
 
 * Die Sperrzeiten selbst setzen die Verordnungen der Länder fest; sie sind nicht modelliert. Die Uhrzeit ist Eingabe (Minuten seit Mitternacht des Öffnungstages).
 * ‚Unzumutbar‘, sicherheitspolizeiliche Bedenken und die Lärmstörung sind Wertungen; die Gemeinde hat bei Bewilligung und Vorschreibung Ermessen (‚kann‘).
 * Der Wortlaut des § 113 Abs 7 Satz 3 lautet ‚sie haben den Betrieb spätestens zur Sperrstunde zu verlassen‘; das Modell bezieht ‚sie‘ auf die Gäste.
+* Für Tätigkeiten nach § 111 Abs 2 Z 1 und 6 gelten Abs 1 bis 7 nicht, für Z 2 bis 5 Abs 6 nicht (Abs 8). `waehrendSperrzeit` und die Pflichten des
+  Satzes 3 haben die Art der Tätigkeit als Eingabe; die Funktionen zu Abs 1 bis 6 setzen voraus, dass der Absatz anwendbar ist (`absatzAnwendbar`).
 
 ## Nicht modelliert
 
@@ -102,15 +106,17 @@ def zustaendig (tag : Datum) (m : Massnahme113) : Option Organ :=
 
 /-- **§ 113 Abs 2:** Darf die Verordnung für ein Vereinslokal eine frühere Sperrstunde vorsehen, und bis wann muss die Tätigkeit mindestens gestattet
     sein? Zeiten in Minuten seit Mitternacht des Öffnungstages (20 Uhr = 1200; nach Mitternacht über 1440). Die Verordnung darf nicht gelten für Lokale
-    mit dem typischen Erscheinungsbild eines Gastgewerbes; sie dient dem Schutz vor störendem Lärm im Wohnbereich.
+    mit dem typischen Erscheinungsbild eines Gastgewerbes; sie dient dem Schutz vor störendem Lärm im Wohnbereich. Sie muss früher sein als die nach
+    Abs 1 festgelegte Sperrstunde (`sperrstundeNachAbs1Minute`) und darf nicht vor 20 Uhr liegen.
 
     @key 10007517/p113/abs2/satz2
     @key 10007517/p113/abs2/satz3 -/
 def vereinslokalVerordnungZulaessig (tag : Datum) (vereinslokal typischesGastgewerbeBild stoerenderLaermImWohnbereich : Wertung)
-    (sperrstundeMinute : Nat) : Option Wertung :=
+    (sperrstundeMinute sperrstundeNachAbs1Minute : Nat) : Option Wertung :=
   seit fassung113 tag (
     Wertung.und vereinslokal (Wertung.und (Wertung.nicht typischesGastgewerbeBild)
-      (Wertung.und stoerenderLaermImWohnbereich (Wertung.ofBool (decide (1200 ≤ sperrstundeMinute))))))
+      (Wertung.und stoerenderLaermImWohnbereich
+        (Wertung.ofBool (decide (1200 ≤ sperrstundeMinute ∧ sperrstundeMinute < sperrstundeNachAbs1Minute))))))
 
 /-- Was gegen den Betrieb vorliegt. -/
 structure Stoerungen where
@@ -188,11 +194,25 @@ def eigeneZeitZulaessig (tag : Datum) (t : Betriebsteil) : Option Bool :=
     | .gastgarten => true
     | .einzelnerRaumOderFlaeche => false)
 
+/-- Die Tätigkeit im Sinne des § 113 Abs 8. -/
+inductive Abs8Art where
+  | z1
+  | z2bis5
+  | z6
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Gelten Abs 1 bis 7 für diese Tätigkeit nicht (Z 1 und 6)? -/
+def Abs8Art.ausgenommen : Abs8Art → Bool
+  | .z1 => true
+  | .z6 => true
+  | _ => false
+
 /-- Die Pflichten während der Sperrzeit (Abs 7). -/
 inductive Sperrzeitverhalten where
   | raeumeOffenhalten (dientDerBeherbergung : Bool)
   | gaestenZutrittOderVerweilenGestatten (dientDerBeherbergung : Bool)
-  | gegenEntgeltAndernortsBewirten
+  | gegenEntgeltAndernortsBewirten (beherbergungsbetrieb beherbergungsgast : Bool)
   | beherbergungsgaesteBewirten (beherbergungsbetrieb : Bool)
   deriving DecidableEq, Repr
 
@@ -203,32 +223,48 @@ inductive Erlaubnis113 where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§ 113 Abs 7:** Was während der Sperrzeit verboten ist. Die Räume, die der Beherbergung dienen, sind ausgenommen; Beherbergungsgäste dürfen auch
-    während der Sperrzeit bewirtet werden.
+/-- **§ 113 Abs 7 und 8:** Was während der Sperrzeit verboten ist. Die Räume, die der Beherbergung dienen, sind ausgenommen; Beherbergungsgäste in
+    Beherbergungsbetrieben dürfen auch während der Sperrzeit bewirtet werden (Satz 4). Für Z 1 und 6 des § 111 Abs 2 gilt Abs 7 nicht.
 
     @key 10007517/p113/abs7/satz1
     @key 10007517/p113/abs7/satz2
     @key 10007517/p113/abs7/satz4 -/
-def waehrendSperrzeit (tag : Datum) (v : Sperrzeitverhalten) : Option Erlaubnis113 :=
-  seit fassung113 tag (match v with
-    | .raeumeOffenhalten b => if b then .nichtGeregelt else .verboten
-    | .gaestenZutrittOderVerweilenGestatten b => if b then .nichtGeregelt else .verboten
-    | .gegenEntgeltAndernortsBewirten => .verboten
-    | .beherbergungsgaesteBewirten b => if b then .gestattet else .nichtGeregelt)
+def waehrendSperrzeit (tag : Datum) (art : Abs8Art) (v : Sperrzeitverhalten) : Option Erlaubnis113 :=
+  seit fassung113 tag (
+    if art.ausgenommen then .nichtGeregelt
+    else match v with
+      | .raeumeOffenhalten b => if b then .nichtGeregelt else .verboten
+      | .gaestenZutrittOderVerweilenGestatten b => if b then .nichtGeregelt else .verboten
+      | .gegenEntgeltAndernortsBewirten b g => if b && g then .gestattet else .verboten
+      | .beherbergungsgaesteBewirten b => if b then .gestattet else .nichtGeregelt)
 
-/-- **§ 113 Abs 7 Satz 3:** Spätestens zur Sperrstunde haben die Gäste den Betrieb zu verlassen; der Wirt macht rechtzeitig aufmerksam.
+/-- Stand einer Pflicht aus § 113 Abs 7 Satz 3. -/
+inductive Pflichtstand113 where
+  | erfuellt
+  | verletzt
+  | offen
+  /-- Abs 7 ist nach Abs 8 nicht anzuwenden. -/
+  | nichtAnwendbar
+  deriving DecidableEq, Repr
+
+/-- **§ 113 Abs 7 Satz 3 zweiter Halbsatz:** Pflicht der Gäste, den Betrieb spätestens zur Sperrstunde zu verlassen (Zeiten in Minuten seit
+    Mitternacht des Öffnungstages).
 
     @key 10007517/p113/abs7/satz3 -/
-def sperrstundenpflichtenErfuellt (tag : Datum) (rechtzeitigAufmerksamGemacht : Wertung) (gaesteBisSperrstundeGegangen : Bool) : Option Wertung :=
-  seit fassung113 tag (Wertung.und rechtzeitigAufmerksamGemacht (Wertung.ofBool gaesteBisSperrstundeGegangen))
+def gastVerlaesstRechtzeitig (tag : Datum) (art : Abs8Art) (verlassenMinute sperrstundeMinute : Nat) : Option Pflichtstand113 :=
+  seit fassung113 tag (
+    if art.ausgenommen then .nichtAnwendbar
+    else if verlassenMinute ≤ sperrstundeMinute then .erfuellt else .verletzt)
 
-/-- Die Tätigkeit im Sinne des § 113 Abs 8. -/
-inductive Abs8Art where
-  | z1
-  | z2bis5
-  | z6
-  | andere
-  deriving DecidableEq, Repr
+/-- **§ 113 Abs 7 Satz 3 erster Halbsatz:** Pflicht der Gastgewerbetreibenden, rechtzeitig auf die Sperrstunde aufmerksam zu machen. Wann es
+    rechtzeitig ist, ist eine Wertung.
+
+    @key 10007517/p113/abs7/satz3 -/
+def wirtMachtAufmerksam (tag : Datum) (art : Abs8Art) (aufmerksamGemacht : Bool) (rechtzeitig : Wertung) : Option Pflichtstand113 :=
+  seit fassung113 tag (
+    if art.ausgenommen then .nichtAnwendbar
+    else if !aufmerksamGemacht then .verletzt
+    else match rechtzeitig with | .ja => .erfuellt | .nein => .verletzt | .offen => .offen)
 
 /-- **§ 113 Abs 8:** Welche Absätze gelten? Für Z 1 und 6 keiner; für Z 2 bis 5 alle außer Abs 6.
 
@@ -252,11 +288,14 @@ theorem verordnung_landeshauptmann_einzelbetrieb_gemeinde :
     zustaendig ⟨2017, 7, 17⟩ .bewilligungEinzelbetrieb = none := by decide
 
 theorem vereinslokal_bis_20_uhr :
-    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .nein .ja 1200 = some .ja ∧
-    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .nein .ja 1199 = some .nein ∧
-    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .ja .ja 1320 = some .nein ∧
-    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .nein .nein .ja 1320 = some .nein ∧
-    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .nein .nein 1320 = some .nein := by decide
+    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .nein .ja 1200 1320 = some .ja ∧
+    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .nein .ja 1199 1320 = some .nein ∧
+    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .nein .ja 1319 1320 = some .ja ∧
+    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .nein .ja 1320 1320 = some .nein ∧
+    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .ja .ja 1260 1320 = some .nein ∧
+    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .nein .nein .ja 1260 1320 = some .nein ∧
+    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .ja .nein .nein 1260 1320 = some .nein ∧
+    vereinslokalVerordnungZulaessig ⟨2026, 12, 25⟩ .offen .nein .ja 1260 1320 = some .offen := by decide
 
 theorem bewilligung_widerruf_vorschreibung :
     bewilligungAusgeschlossen ⟨2026, 12, 25⟩ ⟨.ja, false, .nein⟩ = some .ja ∧
@@ -284,14 +323,28 @@ theorem polizei_und_betriebsteile :
 
 /-- Nach der Sperrstunde bleibt nur die Beherbergung. -/
 theorem sperrzeit_hausgaeste :
-    waehrendSperrzeit ⟨2026, 12, 25⟩ (.raeumeOffenhalten false) = some .verboten ∧
-    waehrendSperrzeit ⟨2026, 12, 25⟩ (.raeumeOffenhalten true) = some .nichtGeregelt ∧
-    waehrendSperrzeit ⟨2026, 12, 25⟩ (.gaestenZutrittOderVerweilenGestatten false) = some .verboten ∧
-    waehrendSperrzeit ⟨2026, 12, 25⟩ (.gaestenZutrittOderVerweilenGestatten true) = some .nichtGeregelt ∧
-    waehrendSperrzeit ⟨2026, 12, 25⟩ .gegenEntgeltAndernortsBewirten = some .verboten ∧
-    waehrendSperrzeit ⟨2026, 12, 25⟩ (.beherbergungsgaesteBewirten true) = some .gestattet ∧
-    waehrendSperrzeit ⟨2026, 12, 25⟩ (.beherbergungsgaesteBewirten false) = some .nichtGeregelt ∧
-    sperrstundenpflichtenErfuellt ⟨2026, 12, 25⟩ .ja true = some .ja ∧ sperrstundenpflichtenErfuellt ⟨2026, 12, 25⟩ .ja false = some .nein := by decide
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .andere (.raeumeOffenhalten false) = some .verboten ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .andere (.raeumeOffenhalten true) = some .nichtGeregelt ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .z2bis5 (.gaestenZutrittOderVerweilenGestatten false) = some .verboten ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .andere (.gaestenZutrittOderVerweilenGestatten true) = some .nichtGeregelt ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .andere (.gegenEntgeltAndernortsBewirten true true) = some .gestattet ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .andere (.gegenEntgeltAndernortsBewirten true false) = some .verboten ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .andere (.gegenEntgeltAndernortsBewirten false true) = some .verboten ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .andere (.beherbergungsgaesteBewirten true) = some .gestattet ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .andere (.beherbergungsgaesteBewirten false) = some .nichtGeregelt ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .z1 (.raeumeOffenhalten false) = some .nichtGeregelt ∧
+    waehrendSperrzeit ⟨2026, 12, 25⟩ .z6 (.gegenEntgeltAndernortsBewirten false false) = some .nichtGeregelt := by decide
+
+theorem sperrstunde_pflichten_gast_und_wirt :
+    gastVerlaesstRechtzeitig ⟨2026, 12, 25⟩ .andere 1320 1320 = some .erfuellt ∧
+    gastVerlaesstRechtzeitig ⟨2026, 12, 25⟩ .andere 1321 1320 = some .verletzt ∧
+    gastVerlaesstRechtzeitig ⟨2026, 12, 25⟩ .z1 1321 1320 = some .nichtAnwendbar ∧
+    gastVerlaesstRechtzeitig ⟨2026, 12, 25⟩ .z2bis5 1321 1320 = some .verletzt ∧
+    wirtMachtAufmerksam ⟨2026, 12, 25⟩ .andere true .ja = some .erfuellt ∧
+    wirtMachtAufmerksam ⟨2026, 12, 25⟩ .andere true .nein = some .verletzt ∧
+    wirtMachtAufmerksam ⟨2026, 12, 25⟩ .andere true .offen = some .offen ∧
+    wirtMachtAufmerksam ⟨2026, 12, 25⟩ .andere false .ja = some .verletzt ∧
+    wirtMachtAufmerksam ⟨2026, 12, 25⟩ .z6 false .nein = some .nichtAnwendbar := by decide
 
 theorem absatz_8_ausnahmen :
     absatzAnwendbar ⟨2026, 12, 25⟩ .z1 1 = some false ∧ absatzAnwendbar ⟨2026, 12, 25⟩ .z6 7 = some false ∧
@@ -302,7 +355,7 @@ theorem absatz_8_ausnahmen :
 /-- Am Tag vor dem Beginn der gelesenen Fassung gibt es keine Antwort, ab dem Beginn eine. -/
 theorem sperrstunde_fassungsgrenzen_gewo5 :
     (zustaendig ⟨2017, 7, 17⟩ .verordnungBetriebsarten).isSome = false ∧ (zustaendig ⟨2017, 7, 18⟩ .verordnungBetriebsarten).isSome = true ∧
-    (vereinslokalVerordnungZulaessig ⟨2017, 7, 17⟩ .ja .nein .ja 1200).isSome = false ∧ (vereinslokalVerordnungZulaessig ⟨2017, 7, 18⟩ .ja .nein .ja 1200).isSome = true ∧
+    (vereinslokalVerordnungZulaessig ⟨2017, 7, 17⟩ .ja .nein .ja 1200 1320).isSome = false ∧ (vereinslokalVerordnungZulaessig ⟨2017, 7, 18⟩ .ja .nein .ja 1200 1320).isSome = true ∧
     (bewilligungAusgeschlossen ⟨2017, 7, 17⟩ ⟨.ja, false, .nein⟩).isSome = false ∧ (bewilligungAusgeschlossen ⟨2017, 7, 18⟩ ⟨.ja, false, .nein⟩).isSome = true ∧
     (widerrufPflicht ⟨2017, 7, 17⟩ ⟨.nein, false, .ja⟩).isSome = false ∧ (widerrufPflicht ⟨2017, 7, 18⟩ ⟨.nein, false, .ja⟩).isSome = true ∧
     (vorschreibungZulaessig ⟨2017, 7, 17⟩ ⟨.ja, false, .nein⟩ false).isSome = false ∧ (vorschreibungZulaessig ⟨2017, 7, 18⟩ ⟨.ja, false, .nein⟩ false).isSome = true ∧
@@ -310,8 +363,9 @@ theorem sperrstunde_fassungsgrenzen_gewo5 :
     (nachbarBeteiligte ⟨2017, 7, 17⟩ true true).isSome = false ∧ (nachbarBeteiligte ⟨2017, 7, 18⟩ true true).isSome = true ∧
     (polizeiZuHoeren ⟨2017, 7, 17⟩ .bewilligungEinzelbetrieb true).isSome = false ∧ (polizeiZuHoeren ⟨2017, 7, 18⟩ .bewilligungEinzelbetrieb true).isSome = true ∧
     (eigeneZeitZulaessig ⟨2017, 7, 17⟩ .gastgarten).isSome = false ∧ (eigeneZeitZulaessig ⟨2017, 7, 18⟩ .gastgarten).isSome = true ∧
-    (waehrendSperrzeit ⟨2017, 7, 17⟩ (.raeumeOffenhalten false)).isSome = false ∧ (waehrendSperrzeit ⟨2017, 7, 18⟩ (.raeumeOffenhalten false)).isSome = true ∧
-    (sperrstundenpflichtenErfuellt ⟨2017, 7, 17⟩ .ja true).isSome = false ∧ (sperrstundenpflichtenErfuellt ⟨2017, 7, 18⟩ .ja true).isSome = true ∧
+    (waehrendSperrzeit ⟨2017, 7, 17⟩ .andere (.raeumeOffenhalten false)).isSome = false ∧ (waehrendSperrzeit ⟨2017, 7, 18⟩ .andere (.raeumeOffenhalten false)).isSome = true ∧
+    (gastVerlaesstRechtzeitig ⟨2017, 7, 17⟩ .andere 1 2).isSome = false ∧ (gastVerlaesstRechtzeitig ⟨2017, 7, 18⟩ .andere 1 2).isSome = true ∧
+    (wirtMachtAufmerksam ⟨2017, 7, 17⟩ .andere true .ja).isSome = false ∧ (wirtMachtAufmerksam ⟨2017, 7, 18⟩ .andere true .ja).isSome = true ∧
     (absatzAnwendbar ⟨2017, 7, 17⟩ .z1 1).isSome = false ∧ (absatzAnwendbar ⟨2017, 7, 18⟩ .z1 1).isSome = true := by decide +kernel
 
 end AustrianLawLean.GewO.Sperrstunde113

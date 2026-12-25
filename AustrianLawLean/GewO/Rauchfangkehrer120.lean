@@ -72,6 +72,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 121‘ 7, ‚§ 123‘ 2 Treffer; VfGH ‚§ 121‘ 1, ‚§ 123‘ 2 Treffer (G219/2014 u. a., 11. Juni 2015, Zurückweisung von Individualanträgen; G135/05, 28. September 2006, zum burgenländischen Kehrgesetz). §§ 120, 122, 124 und 125 wurden nicht abgefragt.
 
 * **VwGH Ro 2016/04/0008** (Rechtssätze, 11. Mai 2017): Vor der Novelle BGBl I Nr. 48/2015 galt der Bedarf für alle Kehrtätigkeiten; seither trennt das Gesetz die sicherheitsrelevanten: ECLI:AT:VWGH:2017:RO2016040008.J04.
+* **VwGH Ro 2014/04/0061** (Rechtssatz, 27. Oktober 2014): ECLI:AT:VWGH:2014:RO2014040061.J02 »Einschränkungen des Wechsels werden in § 124 zweiter Satz GewO 1994 alleine in zeitlicher Hinsicht normiert«. Ob der neue Rauchfangkehrer im Kehrgebiet tätig sein darf, »liegt alleine in dessen Verantwortung«.
 * **EuGH C-293/14** (Hiebler, 23. Dezember 2015, CELEX 62014CJ0293): Die Dienstleistungsrichtlinie gilt für das ganze Rauchfangkehrergewerbe. Sie steht einer Gebietsbeschränkung der gesamten Berechtigung entgegen, wenn das Ziel der öffentlichen Gesundheit nicht kohärent und systematisch verfolgt wird (Prüfung durch das nationale Gericht); für Aufgaben der Feuerpolizei als Dienstleistung von allgemeinem wirtschaftlichem Interesse kann die Beschränkung erforderlich und verhältnismäßig sein. Die Novelle BGBl I Nr. 48/2015 hat die Beschränkung auf die sicherheitsrelevanten Tätigkeiten begrenzt.
 
 ## Spannungen
@@ -86,7 +87,7 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 121‘ 7,
 ## Befunde
 
 * **Sie dürfen den Rauchfangkehrer wechseln, aber nicht in der Heizperiode und spätestens vier Wochen vor dem nächsten Kehrtermin (`wechsel_vier_wochen_vorher`).** ‚Kehrgebiet‘ ist der Bereich, für den ein Rauchfangkehrer die sicherheitsrelevanten Aufgaben hat.
-* **Niemand darf in mehr als zwei Kehrgebieten tätig sein (`hoechstens_zwei_kehrgebiete`).**
+* **Für sicherheitsrelevante Tätigkeiten darf niemand in mehr als zwei Kehrgebieten Inhaber oder Geschäftsführer sein (`hoechstens_zwei_kehrgebiete`).**
 * **Die Niederlassung in Österreich ist nur für die sicherheitsrelevanten Tätigkeiten nötig (`rauchfangkehrer_vorbehalt_und_nebenrechte`).**
 * **Ein Rauchfangkehrer, der länger als zwei Monate ruht, muss das sechs Wochen vorher melden (`einstellung_sechs_wochen_vorher`).**
 * **Die Innung kann gegen die Zulassung Beschwerde führen, wenn die Behörde ihrem Gutachten widerspricht oder sie nicht gefragt hat (`innung_gutachten_und_beschwerde`).**
@@ -94,7 +95,7 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 121‘ 7,
 ## Annahmen
 
 * ‚Durch mehr als zwei Monate‘ (§ 122 Abs 2) bezieht das Modell nur auf das Ruhen; die Einstellung löst die Pflicht immer aus (Lesart).
-* Bei mehr als zwei Rauchfangkehrern im Gebiet ist der Wechsel in ein anderes Kehrgebiet für sicherheitsrelevante Tätigkeiten unzulässig, weil § 123 Abs 2 sie auf das Kehrgebiet beschränkt (Lesart; § 124 Satz 3 allein erlaubt nur den Fall von höchstens zwei).
+* Bei mehr als zwei Rauchfangkehrern im Gebiet ist der Wechsel in ein anderes Kehrgebiet für sicherheitsrelevante Tätigkeiten `offen`: § 124 Satz 3 (‚jedenfalls‘) nennt nur den Fall von höchstens zwei, und § 124 Satz 2 schränkt den Wechsel nur zeitlich ein.
 * Die vier Wochen vor dem Kehrtermin sind zurückgerechnet (28 Tage); ob ein freier Tag sie vorverlegt, ist offen. Die sechs Wochen sind eine zurückberechnete Frist an die Behörde.
 * Für die Schweiz antwortet `rauchfangkehrerEignung` `offen`; das Abkommen ist nicht modelliert.
 
@@ -103,6 +104,7 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 121‘ 7,
 * @nicht-modelliert 10007517/p120/abs5/satz3: Verordnungsermächtigung zum Nachweis der fachlichen Befähigung.
 * @nicht-modelliert 10007517/p120/abs5/satz4: Verordnungsermächtigung zum Nachweis der fachlichen Befähigung.
 * @nicht-modelliert 10007517/p123/abs1/satz1: Verordnungsauftrag zur gebietsweisen Abgrenzung; die Vorgaben dafür rechnet `zuschnittZulaessig`.
+* @nicht-modelliert 10007517/p123/abs3/satz1: Pflicht, sicherheitsrelevante Tätigkeiten im Kehrgebiet auszuführen (Leistungspflicht ohne Rechtsfolge an der Stelle); wo verrichtet werden darf, rechnet `sicherheitsrelevantDort`.
 * @nicht-modelliert 10007517/p125/abs1/satz1: Verordnungsauftrag zu den Höchsttarifen.
 * @nicht-modelliert 10007517/p125/abs1/satz2: Verordnungsauftrag zu den Höchsttarifen.
 * @nicht-modelliert 10007517/p125/abs1/satz3: Verordnungsauftrag zu den Höchsttarifen.
@@ -131,8 +133,10 @@ inductive Kehrtaetigkeit where
   | reinigenKehrenUeberpruefen
   /-- Reinigen von Rauchgasabzügen durch Hafner bei Kachelofen-Innenreinigung oder Ausbesserungsarbeiten. -/
   | hafnerAbzuege (hafner zusammenhangKachelofenOderAusbesserung : Bool)
-  /-- Abgasmessung, Prüfen und Reinigen von Luft- und Dunstleitungen auf brennbare Rückstände. -/
-  | messungUndLuftleitungen (klimaanlage : Bool)
+  /-- Abgasmessung in Rauch- und Abgasfängen und -leitungen. -/
+  | abgasmessung
+  /-- Prüfen und Reinigen von Luft- und Dunstleitungen und -fängen auf brennbare Rückstände; Klimaanlagen sind ausgenommen. -/
+  | luftDunstleitungen (klimaanlage : Bool)
   | ausschleifenUndDichten
   /-- Brenner ab- und aufmontieren, Verbrennungseinrichtungen warten, anlässlich des Kehrens. -/
   | brennerUndWartung (anlaesslichKehren : Bool) (fachlichBefaehigt : Wertung)
@@ -150,9 +154,10 @@ def rauchfangkehrerTaetigkeit (tag : Datum) (t : Kehrtaetigkeit) : Option Berech
   seit fassung120 tag (match t with
     | .reinigenKehrenUeberpruefen => .brauchtGewerbe
     | .hafnerAbzuege h z => if h && z then .keinReglementiertesGewerbe else .ausDieserStelleNicht
-    | .messungUndLuftleitungen k => if k then .ausDieserStelleNicht else .nebenrecht
+    | .abgasmessung => .nebenrecht
+    | .luftDunstleitungen k => if k then .ausDieserStelleNicht else .nebenrecht
     | .ausschleifenUndDichten => .nebenrecht
-    | .brennerUndWartung a w => if a then .aus w .nebenrecht .ausDieserStelleNicht else .ausDieserStelleNicht)
+    | .brennerUndWartung a w => if a then .aus w .nebenrecht .verboten else .ausDieserStelleNicht)
 
 /-- Art der Arbeit für die Frage der Niederlassung (dieselbe Unterscheidung wie für Kehrgebiet, Bedarf und Beginn). -/
 inductive Art120 where
@@ -209,13 +214,14 @@ def rauchfangkehrerEignung (tag : Datum) (r : Rechtsform121) (staat wohnsitz : Z
 def giltAlsAusuebung (tag : Datum) (persoenlichHaftend : Bool) (massgebenderEinfluss : Wertung) : Option Wertung :=
   seit fassung120 tag (Wertung.oder (Wertung.ofBool persoenlichHaftend) massgebenderEinfluss)
 
-/-- **§ 121 Abs 1a Z 1:** Ist die Kehrgebiets-Schranke erfüllt? Nicht schon im selben Kehrgebiet und nicht schon in zwei verschiedenen Kehrgebieten als
-    Inhaber, Geschäftsführer oder Filialgeschäftsführer tätig (einschließlich der Stellungen nach Abs 4).
+/-- **§ 121 Abs 1a Z 1:** Ist die Kehrgebiets-Schranke erfüllt? Für sicherheitsrelevante Tätigkeiten: nicht schon im selben Kehrgebiet und nicht schon in
+    zwei verschiedenen Kehrgebieten als Inhaber, Geschäftsführer oder Filialgeschäftsführer tätig (einschließlich der Stellungen nach Abs 4). Für die
+    sonstigen Tätigkeiten gilt die Schranke nicht.
 
     @key 10007517/p121/abs1a/satz1
     @key 10007517/p121/abs1a/z1 -/
-def kehrgebietSchrankeErfuellt (tag : Datum) (ziel : Nat) (bisherige : List Nat) : Option Bool :=
-  seit fassung120 tag (!(bisherige.contains ziel) && decide (bisherige.eraseDups.length < 2))
+def kehrgebietSchrankeErfuellt (tag : Datum) (a : Art120) (ziel : Nat) (bisherige : List Nat) : Option Bool :=
+  seit fassung120 tag (a != .sicherheitsrelevant || (!(bisherige.contains ziel) && decide (bisherige.eraseDups.length < 2)))
 
 /-- **§ 121 Abs 1a Z 2 und Abs 2:** Liegt Bedarf vor? Maßgeblich gegenwärtiger und zu erwartender Bedarf (nur für sicherheitsrelevante Tätigkeiten;
     sonst wird kein Bedarf geprüft).
@@ -314,10 +320,9 @@ def sicherheitsrelevantDort (tag : Datum) (imEigenenKehrgebiet : Bool) (anlass :
 def kehrgebietNachAenderung (tag : Datum) (abgrenzungGeaendert : Bool) (kehrgebietVorher kehrgebietDesStandorts : Nat) : Option Nat :=
   seit fassung120 tag (if abgrenzungGeaendert then kehrgebietDesStandorts else kehrgebietVorher)
 
-/-- **§ 123 Abs 3:** Verpflichtung, sicherheitsrelevante Tätigkeiten im Kehrgebiet auszuführen und den Höchsttarif für die Tätigkeiten des § 120 Abs 1
-    Satz 1 einzuhalten.
+/-- **§ 123 Abs 3 Satz 2:** Verpflichtung, den Höchsttarif für die Tätigkeiten des § 120 Abs 1
+    Satz 1 einzuhalten. Gerechnet ist der Höchsttarif (Satz 2).
 
-    @key 10007517/p123/abs3/satz1
     @key 10007517/p123/abs3/satz2 -/
 def hoechsttarifEingehalten (tag : Datum) (entgeltCent hoechsttarifCent : Nat) : Option Bool :=
   seit fassung120 tag (decide (entgeltCent ≤ hoechsttarifCent))
@@ -351,22 +356,23 @@ structure Wechselfall where
   deriving DecidableEq, Repr
 
 /-- **§ 124 Satz 2 und 3:** Darf am Tag des Wechsels gewechselt werden? Nicht während der Heizperiode und spätestens vier Wochen vor dem nächsten
-    Kehrtermin. In ein anderes Kehrgebiet: ja, wenn dort höchstens zwei Rauchfangkehrer sind; sonst für die sicherheitsrelevanten Tätigkeiten nicht
-    (Lesart aus § 123 Abs 2), für die sonstigen gibt es keine Gebietsschranke.
+    Kehrtermin. In ein anderes Kehrgebiet: ‚jedenfalls‘ zulässig, wenn dort höchstens zwei Rauchfangkehrer sind (Satz 3 nennt den sicheren Fall); bei
+    mehr sagt der Satz für sicherheitsrelevante Tätigkeiten nichts (`offen`), für die sonstigen gibt es keine Gebietsschranke.
 
     @key 10007517/p124/t1/satz2
     @key 10007517/p124/t1/satz3 -/
 def wechselZulaessig (tag : Datum) (w : Wechselfall) (wechseltag kehrtermin : Datum) : Option Wertung :=
   seit fassung124 tag (
     if w.heizperiode then .nein
-    else if w.anderesKehrgebiet && decide (2 < w.rauchfangkehrerImKehrgebiet) && w.art == .sicherheitsrelevant then .nein
-    else (Fristfunktion.rueckwaerts.ende (argKalender .offen) (kehrtermin.toTag - 28)).rechtzeitig wechseltag.toTag)
+    else Wertung.und ((Fristfunktion.rueckwaerts.ende (argKalender .offen) (kehrtermin.toTag - 28)).rechtzeitig wechseltag.toTag)
+      (if w.anderesKehrgebiet && decide (2 < w.rauchfangkehrerImKehrgebiet) && w.art == .sicherheitsrelevant then .offen else .ja))
 
-/-- **§ 124 Satz 1:** Bericht des bisherigen Rauchfangkehrers über letzte Kehrung und Zustand an den neuen, die Gemeinde und die Inhaber.
+/-- **§ 124 Satz 1:** Schriftlicher Bericht des bisherigen Rauchfangkehrers über letzte Kehrung und Zustand, unverzüglich an den neuen, die Gemeinde und
+    die Inhaber.
 
     @key 10007517/p124/t1/satz1 -/
-def wechselberichtErfuellt (tag : Datum) (anNeuen anGemeinde anInhaber unverzueglich : Bool) : Option Bool :=
-  seit fassung124 tag (anNeuen && anGemeinde && anInhaber && unverzueglich)
+def wechselberichtErfuellt (tag : Datum) (schriftlich anNeuen anGemeinde anInhaber unverzueglich : Bool) : Option Bool :=
+  seit fassung124 tag (schriftlich && anNeuen && anGemeinde && anInhaber && unverzueglich)
 
 /-! ## § 125: Höchsttarife, Beginn, Gutachten -/
 
@@ -446,10 +452,12 @@ theorem rauchfangkehrer_vorbehalt_und_nebenrechte :
     rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.hafnerAbzuege true true) = some .keinReglementiertesGewerbe ∧
     rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.hafnerAbzuege true false) = some .ausDieserStelleNicht ∧
     rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.hafnerAbzuege false true) = some .ausDieserStelleNicht ∧
-    rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.messungUndLuftleitungen false) = some .nebenrecht ∧
-    rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.messungUndLuftleitungen true) = some .ausDieserStelleNicht ∧
+    rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ .abgasmessung = some .nebenrecht ∧
+    rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.luftDunstleitungen false) = some .nebenrecht ∧
+    rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.luftDunstleitungen true) = some .ausDieserStelleNicht ∧
     rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ .ausschleifenUndDichten = some .nebenrecht ∧
-    rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.brennerUndWartung true .nein) = some .ausDieserStelleNicht ∧
+    rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.brennerUndWartung true .nein) = some .verboten ∧
+    rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.brennerUndWartung true .offen) = some .offen ∧
     rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.brennerUndWartung true .ja) = some .nebenrecht ∧
     rauchfangkehrerTaetigkeit ⟨2026, 12, 25⟩ (.brennerUndWartung false .ja) = some .ausDieserStelleNicht ∧
     niederlassungNoetig ⟨2026, 12, 25⟩ .sicherheitsrelevant = some true ∧ niederlassungNoetig ⟨2026, 12, 25⟩ .sonstige = some false := by decide
@@ -466,8 +474,9 @@ theorem rauchfangkehrer_wer_darf :
 
 /-- Höchstens zwei Kehrgebiete, und nie dasselbe zweimal. -/
 theorem hoechstens_zwei_kehrgebiete :
-    kehrgebietSchrankeErfuellt ⟨2026, 12, 25⟩ 3 [1] = some true ∧ kehrgebietSchrankeErfuellt ⟨2026, 12, 25⟩ 1 [1] = some false ∧
-    kehrgebietSchrankeErfuellt ⟨2026, 12, 25⟩ 3 [1, 2] = some false ∧ kehrgebietSchrankeErfuellt ⟨2026, 12, 25⟩ 3 [1, 1] = some true ∧
+    kehrgebietSchrankeErfuellt ⟨2026, 12, 25⟩ .sicherheitsrelevant 3 [1] = some true ∧ kehrgebietSchrankeErfuellt ⟨2026, 12, 25⟩ .sicherheitsrelevant 1 [1] = some false ∧
+    kehrgebietSchrankeErfuellt ⟨2026, 12, 25⟩ .sicherheitsrelevant 3 [1, 2] = some false ∧ kehrgebietSchrankeErfuellt ⟨2026, 12, 25⟩ .sicherheitsrelevant 3 [1, 1] = some true ∧
+    kehrgebietSchrankeErfuellt ⟨2026, 12, 25⟩ .sonstige 1 [1, 2] = some true ∧
     bedarfsvoraussetzung ⟨2026, 12, 25⟩ .sicherheitsrelevant .nein = some .nein ∧
     bedarfsvoraussetzung ⟨2026, 12, 25⟩ .sonstige .nein = some .ja ∧
     entziehungPflicht ⟨2026, 12, 25⟩ .ja .ja = some .nein ∧ entziehungPflicht ⟨2026, 12, 25⟩ .nein .ja = some .ja ∧
@@ -509,13 +518,15 @@ theorem wechsel_vier_wochen_vorher :
     wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 2⟩ ⟨2027, 3, 1⟩ = some .nein ∧
     wechselZulaessig ⟨2027, 1, 15⟩ ⟨true, false, 5, .sonstige⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .nein ∧
     wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 2, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
-    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 3, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .nein ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 3, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 3, .sicherheitsrelevant⟩ ⟨2027, 2, 2⟩ ⟨2027, 3, 1⟩ = some .nein ∧
     wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 3, .sonstige⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
-    wechselberichtErfuellt ⟨2027, 1, 15⟩ true true true true = some true ∧
-    wechselberichtErfuellt ⟨2027, 1, 15⟩ true false true true = some false ∧
-    wechselberichtErfuellt ⟨2027, 1, 15⟩ true true false true = some false ∧
-    wechselberichtErfuellt ⟨2027, 1, 15⟩ false true true true = some false ∧
-    wechselberichtErfuellt ⟨2027, 1, 15⟩ true true true false = some false := by decide +kernel
+    wechselberichtErfuellt ⟨2027, 1, 15⟩ true true true true true = some true ∧
+    wechselberichtErfuellt ⟨2027, 1, 15⟩ true true false true true = some false ∧
+    wechselberichtErfuellt ⟨2027, 1, 15⟩ true true true false true = some false ∧
+    wechselberichtErfuellt ⟨2027, 1, 15⟩ true false true true true = some false ∧
+    wechselberichtErfuellt ⟨2027, 1, 15⟩ true true true true false = some false ∧
+    wechselberichtErfuellt ⟨2027, 1, 15⟩ false true true true true = some false := by decide +kernel
 
 theorem hoechsttarif_beginn_und_titel :
     anhoerungHoechsttarifErfuellt ⟨2026, 12, 25⟩ ⟨true, true, false, true, true⟩ = some true ∧
@@ -556,7 +567,7 @@ theorem rauchfangkehrer_fassungsgrenzen_gewo5 :
     (niederlassungNoetig ⟨2015, 6, 29⟩ .sicherheitsrelevant).isSome = false ∧ (niederlassungNoetig ⟨2015, 6, 30⟩ .sicherheitsrelevant).isSome = true ∧
     (rauchfangkehrerEignung ⟨2015, 6, 29⟩ .natuerlichePerson .ewr .ewr).isSome = false ∧ (rauchfangkehrerEignung ⟨2015, 6, 30⟩ .natuerlichePerson .ewr .ewr).isSome = true ∧
     (giltAlsAusuebung ⟨2015, 6, 29⟩ false .ja).isSome = false ∧ (giltAlsAusuebung ⟨2015, 6, 30⟩ false .ja).isSome = true ∧
-    (kehrgebietSchrankeErfuellt ⟨2015, 6, 29⟩ 3 [1]).isSome = false ∧ (kehrgebietSchrankeErfuellt ⟨2015, 6, 30⟩ 3 [1]).isSome = true ∧
+    (kehrgebietSchrankeErfuellt ⟨2015, 6, 29⟩ .sicherheitsrelevant 3 [1]).isSome = false ∧ (kehrgebietSchrankeErfuellt ⟨2015, 6, 30⟩ .sicherheitsrelevant 3 [1]).isSome = true ∧
     (bedarfsvoraussetzung ⟨2015, 6, 29⟩ .sicherheitsrelevant .nein).isSome = false ∧ (bedarfsvoraussetzung ⟨2015, 6, 30⟩ .sicherheitsrelevant .nein).isSome = true ∧
     (entziehungPflicht ⟨2015, 6, 29⟩ .ja .ja).isSome = false ∧ (entziehungPflicht ⟨2015, 6, 30⟩ .ja .ja).isSome = true ∧
     (geschaeftsfuehrerZulaessig ⟨2015, 6, 29⟩ .sicherheitsrelevant .ja .nein 3 [1]).isSome = false ∧ (geschaeftsfuehrerZulaessig ⟨2015, 6, 30⟩ .sicherheitsrelevant .ja .nein 3 [1]).isSome = true ∧
@@ -569,7 +580,7 @@ theorem rauchfangkehrer_fassungsgrenzen_gewo5 :
     (hoechsttarifEingehalten ⟨2015, 6, 29⟩ 5000 5000).isSome = false ∧ (hoechsttarifEingehalten ⟨2015, 6, 30⟩ 5000 5000).isSome = true ∧
     (anhoerungAbgrenzungErfuellt ⟨2015, 6, 29⟩ ⟨true, true, false, false, false⟩).isSome = false ∧ (anhoerungAbgrenzungErfuellt ⟨2015, 6, 30⟩ ⟨true, true, false, false, false⟩).isSome = true ∧
     (wechselZulaessig ⟨2002, 7, 31⟩ ⟨false, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩).isSome = false ∧ (wechselZulaessig ⟨2002, 8, 1⟩ ⟨false, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩).isSome = true ∧
-    (wechselberichtErfuellt ⟨2002, 7, 31⟩ true true true true).isSome = false ∧ (wechselberichtErfuellt ⟨2002, 8, 1⟩ true true true true).isSome = true ∧
+    (wechselberichtErfuellt ⟨2002, 7, 31⟩ true true true true true).isSome = false ∧ (wechselberichtErfuellt ⟨2002, 8, 1⟩ true true true true true).isSome = true ∧
     (anhoerungHoechsttarifErfuellt ⟨2015, 6, 29⟩ ⟨true, true, false, true, true⟩).isSome = false ∧ (anhoerungHoechsttarifErfuellt ⟨2015, 6, 30⟩ ⟨true, true, false, true, true⟩).isSome = true ∧
     (beginnSicherheitsrelevant ⟨2015, 6, 29⟩ .sicherheitsrelevant false).isSome = false ∧ (beginnSicherheitsrelevant ⟨2015, 6, 30⟩ .sicherheitsrelevant false).isSome = true ∧
     (bezeichnungOeffentlichZugelassen ⟨2015, 6, 29⟩ true true).isSome = false ∧ (bezeichnungOeffentlichZugelassen ⟨2015, 6, 30⟩ true true).isSome = true ∧

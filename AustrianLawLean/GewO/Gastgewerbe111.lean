@@ -64,7 +64,6 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 111‘ 93
 * **VwGH Ra 2025/04/0226** (Rechtssatz, 28. Jänner 2026): ECLI:AT:VWGH:2026:RA2025040226.L06 »Die vertragliche Ausgestaltung stellt ein Kriterium bei der Klärung der Abgrenzung«.
 * **VwGH Ra 2019/04/0021** (Rechtssatz, 14. Oktober 2022): Seit der Novelle BGBl I Nr. 85/2013 sind die Tätigkeiten des § 111 Abs 2 Gastgewerbe ohne Befähigungsnachweis, auf die die Nebenrechte des Abs 4 anzuwenden sind: ECLI:AT:VWGH:2022:RA2019040021.L01.
   Die Entscheidung 2011/11/0009 (26. April 2013, ECLI:AT:VWGH:2013:2011110009.X08) zur früheren Rechtslage ist insoweit überholt.
-* **VwGH 2006/04/0174** (Rechtssatz, 26. November 2010, § 112 Abs 3 und § 113 Abs 7 in früheren Fassungen): ECLI:AT:VWGH:2010:2006040174.X01 »ein Nicht-Einhalten« der Sperrstunde liegt »bereits dann vor, wenn den Gästen lediglich ein weiteres Verweilen gestattet wird«.
 * **VwGH Ro 2026/04/0085** (Rechtssätze, 30. September 2026) und **Ra 2026/04/0046** (30. April 2026): Die Strafe nach § 367a setzt voraus, dass tatsächlich an Jugendliche ausgeschenkt wurde; die Ausweiskontrolle ist keine eigene Verwaltungsvorschrift:
   ECLI:AT:VWGH:2026:RO2026040085.J06 »stellt diese Regelung keine von der Verpflichtung des § 114 erster Satz GewO 1994 getrennte … Verwaltungsvorschrift dar«. Ebenso ECLI:AT:VWGH:2026:RA2026040046.L04.
 
@@ -72,6 +71,7 @@ Die Fassung des § 114 vor dem 30. Oktober 2026 (`NOR40096330`, ohne E-ID) rechn
 
 ## Befunde
 
+* **Die Ausnahmen vom Befähigungsnachweis gelten nur für die jeweils genannte Tätigkeit (`befreiung_nur_fuer_die_genannte_taetigkeit`).**
 * **Ein kleines Lokal mit höchstens acht Plätzen braucht keine Befähigungsprüfung (`kleines_cafe_ohne_befaehigung`)**, wenn es nur Speisen einfacher Art, alkoholfreie Getränke und Bier in verschlossenen Gefäßen anbietet. Eine Gewerbeberechtigung braucht es trotzdem. ‚Verabreichungsplatz‘ ist ein zum Essen und Trinken bestimmter Platz.
 * **Ein Lokal muss zwei alkoholfreie Getränke so billig anbieten wie das billigste kalte alkoholische, je Liter verglichen (`zwei_guenstige_alkoholfreie_je_liter`).** Obstwein zählt nicht mit.
 * **Ab neun Verabreichungsplätzen gelten die Ausstattungsvorschriften (`ausstattungspflicht_ab_neun_plaetzen`).**
@@ -83,10 +83,12 @@ Die Fassung des § 114 vor dem 30. Oktober 2026 (`NOR40096330`, ohne E-ID) rechn
 * Bei § 111 Abs 2 Z 3 und Z 4 bezieht das Modell die verschlossenen Gefäße auf das Bier (Lesart; der Wortlaut lässt auch die Beziehung auf beide Getränkegruppen zu).
 * Die häusliche Nebenbeschäftigung (§ 2 Abs 1 Z 9) und die Abgrenzung zur Raumvermietung sind Wertungen. Zur Kurzzeitvermietung in Wien siehe auch `WrBO.DiagrammKurzzeitvermietung` und, im Wohnungseigentum, das WEG.
 * Bei § 112 Abs 4 zählt jede Sorte einmal; ‚Sorte‘ ist eine Nummer der Eingabe. Preise in Cent je Menge in Millilitern, verglichen ohne Rundung.
-* § 114 Satz 1 wird an einem allgemein zugänglichen Ort nach dem Jugendschutzmodell beurteilt; die Landesgesetze sind dort nicht datiert.
+* § 114 Satz 1 wird an einem allgemein zugänglichen Ort nach dem Jugendschutzmodell beurteilt. Es ist nicht datiert; `alkoholAbgabeVerboten` antwortet
+  erst ab dem Tag, an dem die Landesgesetze gelesen wurden.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10007517/p111/abs5/satz1: Angabe bei der Gewerbeanmeldung (Bezeichnung der Betriebsart) ohne an der Stelle genannte Rechtsfolge.
 * @nicht-modelliert 10007517/p112/abs2/satz2: Verordnungsermächtigung des Landeshauptmanns zu den Ausstattungsmaßnahmen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -153,6 +155,19 @@ def befreiungGreift (tag : Datum) (f : Befreiungsfall) : Option Wertung :=
     | .automat n a => Wertung.ofBool (n && a)
     | .keiner => .nein)
 
+/-- **§ 111 Abs 2:** Nennt die Ziffer des Falls diese Art der Tätigkeit? Z 2 (Schutzhütte) und Z 4 (Frühstückspension) nennen Beherbergung und
+    Verabreichung oder Ausschank, Z 1, 3, 5 und 6 nur Verabreichung oder Ausschank.
+
+    @key 10007517/p111/abs2/satz1 -/
+def Befreiungsfall.deckt : Befreiungsfall → Gasttaetigkeit → Bool
+  | .schutzhuette .., _ => true
+  | .fruehstueckspension .., _ => true
+  | .omnibus .., .verabreichungAusschank _ => true
+  | .kleinbetrieb .., .verabreichungAusschank _ => true
+  | .buschenschank .., .verabreichungAusschank _ => true
+  | .automat .., .verabreichungAusschank _ => true
+  | _, _ => false
+
 inductive Einstufung111 where
   | gastgewerbeMitBefaehigungsnachweis
   | gastgewerbeOhneBefaehigungsnachweis
@@ -170,7 +185,8 @@ private def nachBefreiung (frei : Wertung) : Einstufung111 :=
   | .offen => .offen
 
 /-- **§ 111 Abs 1 und 3 mit Abs 2:** Gastgewerbe, mit oder ohne Befähigungsnachweis? Verabreichung und Ausschank nur, wenn auf Genuss an Ort und Stelle
-    abgestellt ist; Abholen und Mitnehmen ist kein Gastgewerbe. `haeuslicheNebenbeschaeftigung` (§ 2 Abs 1 Z 9) geht vor, ist aber nach der Stelle selbst
+    abgestellt ist; Abholen und Mitnehmen ist kein Gastgewerbe. Eine Befreiung wirkt nur für die Tätigkeit, die ihre Ziffer nennt
+    (`Befreiungsfall.deckt`). `haeuslicheNebenbeschaeftigung` (§ 2 Abs 1 Z 9) geht vor, ist aber nach der Stelle selbst
     eine Frage des Einzelfalls.
 
     @key 10007517/p111/abs1/satz1
@@ -187,7 +203,7 @@ def einstufung (tag : Datum) (t : Gasttaetigkeit) (befreiung : Befreiungsfall) (
       match istTaetigkeit with
       | .nein => .keinGastgewerbe
       | .offen => .offen
-      | .ja => nachBefreiung frei
+      | .ja => nachBefreiung (if befreiung.deckt t then frei else .nein)
 
 /-! ## § 111 Abs 4 und 5: Nebenrechte und Betriebsart -/
 
@@ -258,10 +274,8 @@ inductive Betriebsartmeldung where
   | anmelden
   deriving DecidableEq, Repr
 
-/-- **§ 111 Abs 5 Satz 2:** Änderung der Betriebsart: anzeigen; von einer Betriebsart nach Abs 2 auf eine mit Befähigungsnachweis: anmelden. Die
-    Betriebsart bezeichnen muss man schon bei der Anmeldung (Satz 1).
+/-- **§ 111 Abs 5 Satz 2:** Änderung der Betriebsart: anzeigen; von einer Betriebsart nach Abs 2 auf eine mit Befähigungsnachweis: anmelden.
 
-    @key 10007517/p111/abs5/satz1
     @key 10007517/p111/abs5/satz2 -/
 def betriebsartAenderung (tag : Datum) (vonAbs2Art nachBefaehigungspflichtig : Bool) : Option Betriebsartmeldung :=
   seit fassung111 tag (if vonAbs2Art && nachBefaehigungspflichtig then .anmelden else .anzeigen)
@@ -395,13 +409,19 @@ def alkoholAusschankVerboten (tag : Datum) (alkoholisch : Bool) (trunkenheit ver
   seit fassung112 tag (Wertung.und (Wertung.ofBool alkoholisch)
     (Wertung.und (Wertung.oder trunkenheit (Wertung.oder verhalten zustand)) stoertRuheUndOrdnung))
 
-/-- **§ 112 Abs 6:** Muss die Grillhuhn-Verabreichung im Umfeld eines Lebensmittelgeschäfts als weitere Betriebsstätte angezeigt werden? Nein, wenn
-    Geflügel gegrillt, mit Beilagen verabreicht und im Umgebungsbereich regelmäßig ausgeübt wird; sonst gilt § 46 (`Betriebsstaetten46`), von dem die
-    Stelle nichts sagt.
+/-- Ob eine Anzeige als weitere Betriebsstätte entfällt. -/
+inductive Anzeige112 where
+  | keineAnzeigeNoetig
+  /-- Die Stelle sagt dazu nichts; es gilt § 46 (`Betriebsstaetten46`). -/
+  | ausDieserStelleNicht
+  deriving DecidableEq, Repr
+
+/-- **§ 112 Abs 6:** Entfällt die Anzeige der Grillhuhn-Verabreichung als weitere Betriebsstätte? Ja, wenn Geflügel gegrillt, mit Beilagen verabreicht
+    und im Umgebungsbereich von Lebensmittelgeschäften regelmäßig ausgeübt wird.
 
     @key 10007517/p112/abs6 -/
-def grillhuhnOhneAnzeige (tag : Datum) (grilltGefluegelMitBeilagen umfeldLebensmittelgeschaeft : Bool) : Option Berechtigung :=
-  seit fassung112 tag (if grilltGefluegelMitBeilagen && umfeldLebensmittelgeschaeft then .nebenrecht else .ausDieserStelleNicht)
+def grillhuhnAnzeigeEntfaellt (tag : Datum) (grilltGefluegelMitBeilagen umfeldLebensmittelgeschaeft : Bool) : Option Anzeige112 :=
+  seit fassung112 tag (if grilltGefluegelMitBeilagen && umfeldLebensmittelgeschaeft then .keineAnzeigeNoetig else .ausDieserStelleNicht)
 
 /-! ## § 114: Alkohol an Jugendliche -/
 
@@ -415,13 +435,19 @@ private def stoff : Alkohol114 → Stoff
   | .bierWein => .bierWein
   | .spirituose => .spirituose
 
+/-- Stand des Jugendschutzmodells je Land: der Tag, an dem die Landesgesetze gelesen wurden (Köpfe der Querschnittsmodule: 3., Tirol 4. Dezember 2026). -/
+def jugendschutzStand : Bundesland → Datum
+  | .tirol => ⟨2026, 12, 4⟩
+  | _ => ⟨2026, 12, 3⟩
+
 /-- **§ 114 Satz 1:** Dürfen Gewerbetreibende (auch Händler) an diesen Jugendlichen nicht ausschenken oder abgeben? Verboten, wenn nach dem
     Jugendschutzgesetz des Landes in diesem Alter der Genuss verboten ist (`Jugendschutz.darf`, an einem allgemein zugänglichen Ort). `none`, wenn das
-    Jugendschutzmodell es nicht weiß oder der Tag vor dem Fassungsbeginn liegt; die Landesgesetze selbst sind nicht datiert.
+    Jugendschutzmodell es nicht weiß oder der Tag vor seinem Stand liegt (`jugendschutzStand`): Die Landesgesetze sind nicht datiert, und frühere
+    Grenzen waren zum Teil andere.
 
     @key 10007517/p114/t1/satz1 -/
 def alkoholAbgabeVerboten (tag : Datum) (land : Bundesland) (alter : Nat) (a : Alkohol114) : Option Bool :=
-  (seit fassung114alt tag ()).bind fun _ => (AustrianLawLean.Jugendschutz.darf land alter (stoff a) .konsumieren Ort.strasse).map (!·)
+  (seit (jugendschutzStand land) tag ()).bind fun _ => (AustrianLawLean.Jugendschutz.darf land alter (stoff a) .konsumieren Ort.strasse).map (!·)
 
 /-- Wie das Alter festgestellt wird. -/
 inductive Altersfeststellung where
@@ -540,9 +566,33 @@ theorem zwei_guenstige_alkoholfreie_je_liter :
     alkoholAusschankVerboten ⟨2026, 12, 25⟩ true .nein .nein .ja .nein = some .nein := by decide +kernel
 
 theorem grillhuhn_vor_dem_supermarkt :
-    grillhuhnOhneAnzeige ⟨2026, 12, 25⟩ true true = some .nebenrecht ∧
-    grillhuhnOhneAnzeige ⟨2026, 12, 25⟩ true false = some .ausDieserStelleNicht ∧
-    grillhuhnOhneAnzeige ⟨2026, 12, 25⟩ false true = some .ausDieserStelleNicht := by decide
+    grillhuhnAnzeigeEntfaellt ⟨2026, 12, 25⟩ true true = some .keineAnzeigeNoetig ∧
+    grillhuhnAnzeigeEntfaellt ⟨2026, 12, 25⟩ true false = some .ausDieserStelleNicht ∧
+    grillhuhnAnzeigeEntfaellt ⟨2026, 12, 25⟩ false true = some .ausDieserStelleNicht := by decide
+
+/-- Je Ziffer des § 111 Abs 2: Die Befreiung wirkt für die genannte Tätigkeit, für eine nicht genannte nicht (Beherbergung im Kleinbetrieb, im
+    Omnibus, am Automaten und im Buschenschank braucht den Befähigungsnachweis). -/
+theorem befreiung_nur_fuer_die_genannte_taetigkeit :
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.omnibus true true true) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.beherbergung .ja) (.omnibus true true true) .nein = some .gastgewerbeMitBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.beherbergung .ja) (.schutzhuette .ja .ja .ja) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.schutzhuette .ja .ja .ja) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.kleinbetrieb .ja true true 8) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.beherbergung .ja) (.kleinbetrieb .ja true true 8) .nein = some .gastgewerbeMitBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.beherbergung .ja) (.kleinbetrieb .offen true true 8) .nein = some .gastgewerbeMitBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.beherbergung .ja) (.fruehstueckspension 10 true) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.fruehstueckspension 10 true) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.buschenschank .ja .ja .ja) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.beherbergung .ja) (.buschenschank .ja .ja .ja) .nein = some .gastgewerbeMitBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.verabreichungAusschank .ja) (.automat true true) .nein = some .gastgewerbeOhneBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.beherbergung .ja) (.automat true true) .nein = some .gastgewerbeMitBefaehigungsnachweis ∧
+    einstufung ⟨2026, 12, 25⟩ (.beherbergung .ja) .keiner .nein = some .gastgewerbeMitBefaehigungsnachweis := by decide
+
+/-- Vor dem Stand des Jugendschutzmodells gibt es keine Antwort. -/
+theorem abgabe_vor_dem_stand_unbekannt :
+    alkoholAbgabeVerboten ⟨2026, 12, 2⟩ .wien 16 .bierWein = none ∧ (alkoholAbgabeVerboten ⟨2026, 12, 3⟩ .wien 16 .bierWein).isSome = true ∧
+    alkoholAbgabeVerboten ⟨2026, 12, 3⟩ .tirol 16 .bierWein = none ∧ (alkoholAbgabeVerboten ⟨2026, 12, 4⟩ .tirol 16 .bierWein).isSome = true ∧
+    alkoholAbgabeVerboten ⟨2018, 6, 1⟩ .wien 16 .bierWein = none := by decide +kernel
 
 /-- Bier an 16-Jährige in Wien ist erlaubt, Schnaps nicht. -/
 theorem abgabe_folgt_dem_landesjugendschutz :
@@ -580,8 +630,7 @@ theorem gastgewerbe_fassungsgrenzen_gewo5 :
     (preisbefund ⟨2013, 7, 31⟩ (karte 400)).isSome = false ∧ (preisbefund ⟨2013, 8, 1⟩ (karte 400)).isSome = true ∧
     (alkoholfreiAufVerlangenPflicht ⟨2013, 7, 31⟩ true true).isSome = false ∧ (alkoholfreiAufVerlangenPflicht ⟨2013, 8, 1⟩ true true).isSome = true ∧
     (alkoholAusschankVerboten ⟨2013, 7, 31⟩ true .ja .nein .nein .ja).isSome = false ∧ (alkoholAusschankVerboten ⟨2013, 8, 1⟩ true .ja .nein .nein .ja).isSome = true ∧
-    (grillhuhnOhneAnzeige ⟨2013, 7, 31⟩ true true).isSome = false ∧ (grillhuhnOhneAnzeige ⟨2013, 8, 1⟩ true true).isSome = true ∧
-    (alkoholAbgabeVerboten ⟨2008, 2, 26⟩ .wien 16 .bierWein).isSome = false ∧ (alkoholAbgabeVerboten ⟨2008, 2, 27⟩ .wien 16 .bierWein).isSome = true ∧
+    (grillhuhnAnzeigeEntfaellt ⟨2013, 7, 31⟩ true true).isSome = false ∧ (grillhuhnAnzeigeEntfaellt ⟨2013, 8, 1⟩ true true).isSome = true ∧
     (altersfeststellungGenuegt ⟨2008, 2, 26⟩ .eIdEingerichtet).isSome = false ∧ (altersfeststellungGenuegt ⟨2008, 2, 27⟩ .eIdEingerichtet).isSome = true ∧
     (aushangGenuegt ⟨2008, 2, 26⟩ true true true).isSome = false ∧ (aushangGenuegt ⟨2008, 2, 27⟩ true true true).isSome = true := by decide +kernel
 

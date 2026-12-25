@@ -257,14 +257,17 @@ theorem frage_kleines_cafe :
   decide
 
 open GewO.Gastgewerbe111 in
-/-- **Frage:** Muss ein Lokal ein alkoholfreies Getränk anbieten, das nicht teurer ist als das Bier?
-    **Antwort:** Ja, sogar zwei Sorten, wenn Bier das billigste kalte alkoholische Getränk ist. Verglichen wird
-    der Preis für einen Liter. Obstwein zählt dabei nicht. Diese günstigen Getränke muss das Lokal besonders
-    kennzeichnen. -/
+/-- **Frage:** Muss Ihr Lokal ein alkoholfreies Getränk anbieten, das nicht teurer ist als das Bier?
+    **Antwort:** Ja. Ein Lokal mit Alkoholausschank muss sogar zwei Sorten kalter alkoholfreier Getränke so billig anbieten. Verglichen wird je Liter mit
+    dem billigsten kalten alkoholischen Getränk. Obstwein zählt dabei nicht. Diese zwei Sorten muss das Lokal besonders kennzeichnen. -/
 theorem frage_alkoholfreie_preisgrenze :
     preisbefund ⟨2026, 12, 25⟩ (karte 400) = some .erfuellt ∧
     preisbefund ⟨2026, 12, 25⟩ (karte 401) = some .verletzt ∧
-    guenstigeGekennzeichnet ⟨2026, 12, 25⟩ (karte 400) = some true := by
+    preisbefund ⟨2026, 12, 25⟩ (karte 400 |>.filter (fun g => !g.alkoholisch)) = some .keinAlkohol ∧
+    preisbefund ⟨2026, 12, 25⟩ (karte 400 ++ [⟨4, 10, 1000, true, true, true, false⟩]) = some .erfuellt ∧
+    preisbefund ⟨2026, 12, 25⟩ (karte 400 |>.filter (fun g => g.sorte != 2)) = some .verletzt ∧
+    guenstigeGekennzeichnet ⟨2026, 12, 25⟩ (karte 400) = some true ∧
+    guenstigeGekennzeichnet ⟨2026, 12, 25⟩ (karte 400 |>.map (fun g => { g with gekennzeichnet := false })) = some false := by
   decide +kernel
 
 open GewO.Sperrstunde113 in
@@ -280,24 +283,26 @@ theorem frage_laerm_vor_dem_lokal :
 
 open GewO.Rauchfangkehrer120 in
 /-- **Frage:** Dürfen Sie Ihren Rauchfangkehrer wechseln?
-    **Antwort:** Ja, aber nicht während der Heizperiode. Der Wechsel muss spätestens vier Wochen vor dem
-    nächsten Kehrtermin geschehen. In ein anderes Kehrgebiet dürfen Sie jedenfalls wechseln, wenn es in Ihrem
-    höchstens zwei Rauchfangkehrer gibt. -/
+    **Antwort:** Ja, aber nicht während der Heizperiode. Der Wechsel muss spätestens vier Wochen vor dem nächsten Kehrtermin geschehen. In ein anderes
+    Kehrgebiet dürfen Sie jedenfalls wechseln, wenn es in Ihrem höchstens zwei Rauchfangkehrer gibt. Gibt es mehr, ist das für sicherheitsrelevante
+    Arbeiten offen. -/
 theorem frage_rauchfangkehrer_wechseln :
     wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     wechselZulaessig ⟨2027, 1, 15⟩ ⟨true, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .nein ∧
     wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, false, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 2⟩ ⟨2027, 3, 1⟩ = some .nein ∧
-    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 2, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja := by
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 2, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    wechselZulaessig ⟨2027, 1, 15⟩ ⟨false, true, 5, .sicherheitsrelevant⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = some .offen := by
   decide +kernel
 
 open GewO.Beratung118 in
 /-- **Frage:** Darf ein Inkassobüro Sie klagen?
-    **Antwort:** Nein. Es darf fremde Forderungen nicht vor Gericht eintreiben und sie sich auch nicht
-    abtreten lassen. Ihr Gläubiger selbst kann aber klagen. Außergerichtlich darf das Büro Sie mahnen. -/
+    **Antwort:** Nein. Es darf fremde Forderungen nicht vor Gericht eintreiben und sie sich nicht abtreten lassen. Außergerichtlich darf das Büro Sie
+    mahnen, außer bei bestrittenem Schadenersatz ohne Vertrag. -/
 theorem frage_inkassobuero_klage :
     inkassoDarf ⟨2026, 12, 25⟩ .gerichtlichEintreiben = some .verboten ∧
     inkassoDarf ⟨2026, 12, 25⟩ .abtretenLassen = some .verboten ∧
-    inkassoDarf ⟨2026, 12, 25⟩ (.einziehen false .nein) = some .gestattet := by
+    inkassoDarf ⟨2026, 12, 25⟩ (.einziehen false .nein) = some .gestattet ∧
+    inkassoDarf ⟨2026, 12, 25⟩ (.einziehen true .nein) = some .verboten := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe
