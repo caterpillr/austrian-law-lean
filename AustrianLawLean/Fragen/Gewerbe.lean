@@ -23,6 +23,11 @@ import AustrianLawLean.GewO.Rauchfangkehrer120
 import AustrianLawLean.GewO.Beratung118
 import AustrianLawLean.KSchG.Ruecktritt
 import AustrianLawLean.FAGG.Verbraucherkauf
+import AustrianLawLean.GewO.Aussenaggregat358a
+import AustrianLawLean.GewO.Vereinfacht359b
+import AustrianLawLean.GewO.Zwangsmassnahmen360
+import AustrianLawLean.GewO.GisaAuskunft365c
+import AustrianLawLean.GewO.Sorgfalt365o
 
 /-!
 # Fragen: Unternehmer, Gewerbe und Kleinunternehmer
@@ -359,6 +364,60 @@ theorem frage_inkassobuero_klage :
     inkassoDarf ⟨2026, 12, 25⟩ .abtretenLassen = some .verboten ∧
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen false .nein) = some .gestattet ∧
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen true .nein) = some .verboten := by
+  decide
+
+/-! ## Gewerberegister, Betriebsanlagen und Geldwäsche -/
+
+open GewO.GisaAuskunft365c in
+/-- **Frage:** Kann jeder nachsehen, wo Sie wohnen, wenn Sie ein Gewerbe haben?
+    **Antwort:** Nein, Ihre Wohnanschrift erfährt nur, wer ein berechtigtes Interesse glaubhaft macht. Den Standort Ihres Gewerbes kann dagegen jeder sehen. Ist das Ihre Wohnung, steht diese Adresse also
+    öffentlich. Kammern und Sicherheitsbehörden sehen mehr. -/
+theorem frage_wohnanschrift_im_gewerberegister :
+    auskunft ⟨2026, 12, 25⟩ (.jedermann .nein) (.natuerlichAbs2 .z4Wohnanschrift) = some .nein ∧
+    auskunft ⟨2026, 12, 25⟩ (.jedermann .ja) (.natuerlichAbs2 .z4Wohnanschrift) = some .ja ∧
+    auskunft ⟨2026, 12, 25⟩ (.jedermann .nein) (.natuerlichAbs1 .z6Standorte) = some .ja ∧
+    auskunft ⟨2026, 12, 25⟩ (.sicherheitsbehoerde true) (.natuerlichAbs2 .z4Wohnanschrift) = some .ja := by
+  decide
+
+open GewO.Zwangsmassnahmen360 in
+/-- **Frage:** Darf die Behörde Ihren Betrieb sofort schließen?
+    **Antwort:** Ja, in bestimmten Fällen. Arbeiten Sie offenkundig ohne Gewerbeberechtigung, muss sie sogar schließen. Bei Gefahr für Menschen darf sie ebenfalls sofort handeln. Danach muss binnen eines
+    Monats ein schriftlicher Bescheid kommen, sonst gilt die Maßnahme als aufgehoben. -/
+theorem frage_betrieb_sofort_schliessen :
+    sofortAbs3 ⟨2026, 12, 25⟩ .ohneBerechtigung366Z1 .ja = some .schliessungPflicht ∧
+    sofortAbs4 ⟨2026, 12, 25⟩ { musterLage with gefahr := .ja } .ja .inhaberStellvertreterEigentuemer = some .darf ∧
+    stand ⟨2026, 12, 25⟩ ⟨2027, 3, 1⟩ .keiner ⟨2027, 4, 2⟩ = some .aufgehoben := by
+  decide
+
+open GewO.Vereinfacht359b in
+/-- **Frage:** Neben Ihnen wird ein kleines Lokal im vereinfachten Verfahren genehmigt. Können Sie sich wehren?
+    **Antwort:** Ja, aber nur begrenzt. Sie können in der bekannt gegebenen Frist einwenden, dass dieses vereinfachte Verfahren gar nicht zulässig ist. Die Frist beträgt höchstens drei Wochen. Schweigen Sie,
+    endet Ihre Parteistellung. -/
+theorem frage_nachbar_vereinfachtes_verfahren :
+    parteistellung ⟨2027, 1, 1⟩ ⟨2027, 1, 8⟩ 21 true ⟨none, .nein⟩ ⟨2027, 1, 29⟩ = some .nurZurZulaessigkeit ∧
+    parteistellung ⟨2027, 1, 1⟩ ⟨2027, 1, 8⟩ 21 true ⟨none, .nein⟩ ⟨2027, 1, 30⟩ = some .beendet ∧
+    bekanntgabeZulaessig ⟨2027, 1, 1⟩ .ja 22 = some .nein := by
+  decide
+
+open GewO.Sorgfalt365o in
+/-- **Frage:** Sie kaufen ein Auto um 12 000 Euro in bar. Muss der Händler Ihren Ausweis prüfen?
+    **Antwort:** Ja, ab 10 000 Euro in bar muss ein Händler in Österreich Ihre Identität prüfen. Zahlen Sie den Kauf einmalig per Überweisung, gilt das erst ab 15 000 Euro. Bei Verdacht auf Geldwäsche muss er
+    ohne jede Grenze prüfen. -/
+theorem frage_auto_bar_ausweis :
+    anlaesse ⟨2026, 12, 25⟩ (.handelBar 1200000) false false = some [.z3Handel] ∧
+    anlaesse ⟨2026, 12, 25⟩ (.gelegentlich 1200000) false false = some [] ∧
+    anlaesse ⟨2026, 12, 25⟩ (.gelegentlich 100) true false = some [.z4Verdacht] := by
+  decide
+
+open GewO.Aussenaggregat358a in
+/-- **Frage:** Sie wollen am Geschäft ein Klimagerät montieren. Brauchen Sie dafür eine Genehmigung der ganzen Anlage?
+    **Antwort:** Nicht unbedingt. Stört nur der Lärm des Außengeräts, können Sie seit 30. Oktober 2026 beantragen, dass nur dieser Lärm geprüft wird. Haben Sie schon eine Anlagengenehmigung oder läuft ein
+    Verfahren, geht dieser Weg nicht. Stört auch anderes, muss die Anlage genehmigt werden. -/
+theorem frage_klimageraet_genehmigung :
+    ausgang ⟨2026, 12, 25⟩ true muster musterPruefung = some .keineGenehmigungMitMassnahmen ∧
+    ausgang ⟨2026, 12, 25⟩ true { muster with genehmigungBesteht := true } musterPruefung = some .zurueckweisen ∧
+    ausgang ⟨2026, 12, 25⟩ true muster { musterPruefung with andereAuswirkungen := .ja } = some .genehmigungspflichtig ∧
+    ausgang ⟨2026, 10, 29⟩ true muster musterPruefung = none := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe
