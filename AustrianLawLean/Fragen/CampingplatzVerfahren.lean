@@ -19,8 +19,8 @@ open AustrianLawLean.TirCampG.Verfahren in
 /-- **Frage:** Ich habe am 2. März 2026 in Tirol vollständig angezeigt, dass ich meinen Campingplatz wesentlich ändere, und nichts gehört. Darf ich am 3. Juli bauen?
     **Antwort:** Ja. Die Behörde hat vier Monate Zeit (bis 2. Juli); erledigt sie die Anzeige bis dahin nicht, darf das Vorhaben ausgeführt werden (§ 4 Abs 4 und 5). Am 2. Juli noch nicht. -/
 theorem frage_tirol_schweigen :
-    ausfuehrung ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ .keine ⟨2026, 3, 2⟩ false = .erlaubt ∧
-      ausfuehrung ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ .keine ⟨2026, 3, 2⟩ false = .verboten := by decide +kernel
+    ausfuehrung ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ .keine ⟨2026, 3, 2⟩ false false = .erlaubt ∧
+      ausfuehrung ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ .keine ⟨2026, 3, 2⟩ false false = .verboten := by decide +kernel
 
 open AustrianLawLean.TirCampG.Strafen in
 /-- **Frage:** Ich habe in Tirol ein Mobilheim aufgestellt, ohne es anzuzeigen, am Campingplatz hat sich sonst nichts wesentlich geändert. Droht mir dafür eine Geldstrafe?
@@ -53,7 +53,7 @@ open AustrianLawLean.VbgCampG.Strafen in
 /-- **Frage:** Ein Gast stellt trotz Untersagung des Bürgermeisters ein Zelt außerhalb des Campingplatzes in Vorarlberg auf. Droht ihm höchstens 700 Euro Strafe, solange das Zelt steht?
     **Antwort:** Ja: höchstens 700 Euro (lit g), und als Dauerdelikt dauert die Tat an, solange das Zelt steht (§ 19 Abs 2 und 4). -/
 theorem frage_vbg_zelt :
-    hoechststrafe ⟨2026, 12, 25⟩ .g = some 700 ∧ dauerdelikt .g = true := by decide
+    hoechststrafe ⟨2026, 12, 25⟩ .g = some 700 ∧ dauerdelikt ⟨2026, 12, 25⟩ .g = some true := by decide
 
 /-! ## Salzburg -/
 
@@ -68,11 +68,11 @@ open AustrianLawLean.SbgCampG.Verfahren in
 /-- **Frage:** Mein Salzburger Campingplatz war vier Jahre geschlossen. Ist mein Betriebsrecht deshalb schon erloschen?
     **Antwort:** Nein, solange die Behörde das nicht mit Bescheid festgestellt hat. Mit Bescheid ist es nach mehr als drei Jahren erloschen, ohne Verlängerung (§ 12 Abs 1 lit c). -/
 theorem frage_sbg_erloschen :
-    betriebsrechtErloschen (.nichtAusgeuebt 48 false false) = false ∧ betriebsrechtErloschen (.nichtAusgeuebt 48 true false) = true := by decide
+    betriebsrechtErloschen (.nichtAusgeuebt 48 false false) = .nein ∧ betriebsrechtErloschen (.nichtAusgeuebt 48 true false) = .ja := by decide
 
 open AustrianLawLean.SbgCampG.Strafen in
 /-- **Frage:** Kann ich in Salzburg dafür bestraft werden, dass für die Gäste niemand Verantwortlicher erreichbar ist?
-    **Antwort:** Offen. Nach dem Wortlaut bestraft § 15 Abs 1 Z 7 das Sorgen dafür, dass jemand erreichbar ist; gemeint ist offensichtlich das Gegenteil. Die Pflicht zur Erreichbarkeit (§ 9 Abs 2) besteht jedenfalls. -/
+    **Antwort:** Offen. Nach dem Wortlaut bestraft § 15 Abs 1 Z 7 das Sorgen dafür, dass jemand erreichbar ist; gemeint ist offensichtlich das Gegenteil. Ob die allgemeine Ziffer 9 (Vorgaben dieses Gesetzes nicht erfüllt) den Fall erfasst, ist nicht entschieden. Die Pflicht zur Erreichbarkeit (§ 9 Abs 2) besteht jedenfalls. -/
 theorem frage_sbg_verantwortlicher :
     ergebnis ⟨2026, 12, 25⟩ .verantwortlicherUnerreichbar = some .offen := by decide
 

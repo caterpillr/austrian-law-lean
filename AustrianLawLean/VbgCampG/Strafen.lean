@@ -1,7 +1,7 @@
 import AustrianLawLean.VbgCampG.Bewilligung
 
 /-!
-# Vorarlberger Campingplatzgesetz (VbgCampG): welche Tat in welche Strafgruppe fällt, Versuch und Dauerdelikt (§ 19 Abs 1 bis 4)
+# Vorarlberger Campingplatzgesetz (VbgCampG): welche Tat in welche Strafgruppe fällt und wann sie Dauerdelikt ist (§ 19 Abs 1, 2 und 4)
 
 Fassung: RIS, Landesrecht Vorarlberg, Fassung vom 25. Dezember 2026, CC BY 4.0. Campingplatzgesetz (Gesetzesnummer `20000745`), § 19 `LVB40041571` (seit 1. 1. 2021, LGBl.Nr. 24/2021). Gelesene frühere Fassung `LVB40033096` (ab 1. 1. 2018): dieselben Beträge. Die Beträge rechnet `VbgCampG.Bewilligung.strafeEuro`.
 
@@ -22,18 +22,18 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 ## Befunde
 
 * **Drei Strafgruppen (`gruppen`):** 14 000 Euro für die Übertretungen der lit a bis e, 3 000 Euro für lit h, 700 Euro für lit f und g. Lit h (Zutritt der Überwachung) ist höher als lit f (Benützer).
-* **Dauerdelikt (`dauerdelikt_liste`):** lit a bis c, f und g, nicht d, e und h. Solange der Zustand anhält, beginnt die Verjährung nicht.
+* **Dauerdelikt (`dauerdelikt_liste`):** lit a bis c, f und g, nicht d, e und h. Die Tat dauert dann an, solange der rechtswidrige Zustand anhält.
 
 **Annahmen (Lesarten):** (1) Die Buchstaben sind Eingabe; ob der Tatbestand erfüllt ist, prüft das Modell nicht. (2) ‚Dauerdelikt‘ sagt nur, dass die Tat andauert, nicht wann die Verjährung beginnt.
 
 ## Nicht modelliert
 
-Die Ersatzfreiheitsstrafe und die Verjährung (§§ 16 und 31 VStG), die Zwangsbefugnisse ohne Verfahren (§ 18).
+Der Versuch (er ist strafbar, das Modell beurteilt nur vollendete Taten). Die Ersatzfreiheitsstrafe und die Verjährung (§§ 16 und 31 VStG), die Zwangsbefugnisse ohne Verfahren (§ 18).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 19 Abs 1, 3 und 4 VbgCampG: Strafgruppe und Dauerdelikt je Buchstabe | `gruppen`, `dauerdelikt_liste`
+-- Modultabelle: § 19 Abs 1, 2 und 4 VbgCampG: Strafgruppe und Dauerdelikt je Buchstabe | `gruppen`, `dauerdelikt_liste`
 
 namespace AustrianLawLean.VbgCampG.Strafen
 
@@ -55,10 +55,12 @@ def gruppe : Litera → Kategorie
 def hoechststrafe (stichtag : Datum) (l : Litera) : Option Nat :=
   strafeEuro stichtag (gruppe l)
 
-/-- § 19 Abs 4: Dauerdelikt, solange der rechtswidrige Zustand anhält. -/
-def dauerdelikt : Litera → Bool
-  | .a | .b | .c | .f | .g => true
-  | .d | .e | .h => false
+/-- § 19 Abs 4: Dauerdelikt, solange der rechtswidrige Zustand anhält; vor 2018 `none` (die ältere Fassung hat diesen Absatz nicht). -/
+def dauerdelikt (stichtag : Datum) (l : Litera) : Option Bool :=
+  if Datum.lt stichtag ⟨2018, 1, 1⟩ then none
+  else some (match l with
+    | .a | .b | .c | .f | .g => true
+    | .d | .e | .h => false)
 
 theorem gruppen :
     hoechststrafe ⟨2026, 1, 1⟩ .a = some 14000 ∧ hoechststrafe ⟨2026, 1, 1⟩ .e = some 14000 ∧
@@ -67,7 +69,9 @@ theorem gruppen :
   decide
 
 theorem dauerdelikt_liste :
-    [Litera.a, .b, .c, .d, .e, .f, .g, .h].map dauerdelikt = [true, true, true, false, false, true, true, false] := by
+    [Litera.a, .b, .c, .d, .e, .f, .g, .h].map (dauerdelikt ⟨2026, 1, 1⟩) =
+        [some true, some true, some true, some false, some false, some true, some true, some false] ∧
+      dauerdelikt ⟨2015, 1, 1⟩ .a = none := by
   decide
 
 end AustrianLawLean.VbgCampG.Strafen

@@ -1,7 +1,7 @@
 import AustrianLawLean.TirCampG.Bewilligung
 
 /-!
-# Tiroler Campinggesetz 2001 (TirCampG): welche Tat welchen Strafrahmen hat (§ 16 Abs 1 bis 3)
+# Tiroler Campinggesetz 2001 (TirCampG): welche Tat welchen Strafrahmen hat (§ 16 Abs 1 und 3)
 
 Fassung: RIS, Landesrecht Tirol, Fassung vom 25. Dezember 2026, CC BY 4.0. Campinggesetz 2001, Tiroler (Gesetzesnummer `20000099`), § 16 `LTI40051522` (seit 16. 11. 2024). Gelesene frühere Fassungen: `LTI40002816` (ab 1. 6. 2001), `LTI40036905` (26. 11. 2014 bis 25. 3. 2021), `LTI40045716` (bis 15. 11. 2024). Die Höchstbeträge rechnet `TirCampG.Bewilligung.hoechststrafeEuro`.
 
@@ -17,13 +17,13 @@ Das Gesetz gilt seit 1. Juni 2001 (§ 18 Abs 1); Stichtag ist der Tag der Tat (�
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 im RIS (LVwG Tirol, Norm ‚CampingG Tir 2001 §16‘, drei Treffer, die dritte zu lit d).
+Abgefragt am 25. Dezember 2026 im RIS (LVwG Tirol, Norm ‚CampingG Tir 2001 §16‘, drei Treffer). Zu lit c auch **LVwG-2025/15/3075-1, 22. Dezember 2025** (ein Parkplatz ohne campingtypische Einrichtung ist kein Campingplatz), zu lit d LVwG-2021/22/2370-13.
 
 * **LVwG Tirol LVwG-2024/18/1327-2, 11. Juli 2024** (ECLI:AT:LVWGTI:2024:LVwG.2024.18.1327.2): Die seit dem LGBl. Nr. 48/2021 bestehende Anzeigepflicht für Mobilheime hat keinen Straftatbestand; lit c erfasst nur den Campingplatz. Das Straferkenntnis wurde behoben und das Verfahren eingestellt (§ 45 Abs 1 Z 1 VStG). Das Gericht: »Da sohin der Tatvorwurf mangels Strafbestimmung nicht sanktionierbar ist«.
 
 ## Befunde
 
-* **Ein nicht angezeigtes Mobilheim ist straflos (`mobilheim_ohne_anzeige_straflos`):** Die Anzeigepflicht nach § 4 Abs 1 besteht, ein Straftatbestand für ihre Verletzung fehlt (LVwG Tirol). Ist mit dem Mobilheim zugleich der Campingplatz wesentlich geändert, greift lit c (Wertung). Verstöße gegen die Größen- oder Flächengrenzen des § 6 Abs 1 treffen den Inhaber über lit f.
+* **Ein nicht angezeigtes Mobilheim ist straflos (`mobilheim_ohne_anzeige_straflos`):** Die Anzeigepflicht nach § 4 Abs 1 besteht, ein Straftatbestand für ihre Verletzung fehlt (LVwG Tirol). Ist mit dem Mobilheim zugleich der Campingplatz wesentlich geändert, greift lit c (ob das so ist, gibt der Aufrufer als Tatsache ein). Verstöße gegen die Größen- oder Flächengrenzen des § 6 Abs 1 treffen den Inhaber über lit f.
 
 ## Spannungen
 
@@ -36,16 +36,16 @@ Abgefragt am 25. Dezember 2026 im RIS (LVwG Tirol, Norm ‚CampingG Tir 2001 §1
 
 **Modell:** folgt dem Wortlaut und dem Erkenntnis (`mobilheim_ohne_anzeige_straflos`); die Gegenlesart wäre `.litC`.
 
-**Annahmen (Lesarten):** (1) lit a bis g werden als Eingabe gewählt; ob die Tat den Tatbestand erfüllt, prüft das Modell nicht. (2) Die Zuordnung in lit f (auch § 17 Abs 3 und Abs 4) gilt ab der Fassung LGBl. Nr. 48/2021.
+**Annahmen (Lesarten):** (1) lit a bis g werden als Eingabe gewählt; ob die Tat den Tatbestand erfüllt, prüft das Modell nicht. (2) Ob eine Pflicht zur Tatzeit schon bestand (die Pflichten aus § 17 Abs 3 und 4 erst ab der Fassung LGBl. Nr. 48/2021), prüft das Modell nicht.
 
 ## Nicht modelliert
 
-Die Ersatzfreiheitsstrafe (VStG § 16), die Verjährung (§ 31 VStG), die Zweckwidmung der Strafgelder über lit a und b hinaus, die Anstiftung und Beihilfe (§ 7 VStG).
+Der Versuch (er ist strafbar, das Modell beurteilt nur vollendete Taten). Die Ersatzfreiheitsstrafe (VStG § 16), die Verjährung (§ 31 VStG), die Zweckwidmung der Strafgelder über lit a und b hinaus, die Anstiftung und Beihilfe (§ 7 VStG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 Abs 1 bis 3 TirCampG: Tatbestand, Höchststrafe, Gemeindeanteil | `mobilheim_ohne_anzeige_straflos`, `strafrahmen_je_tat`
+-- Modultabelle: § 16 Abs 1 und 3 TirCampG: Tatbestand, Höchststrafe, Gemeindeanteil | `mobilheim_ohne_anzeige_straflos`, `strafrahmen_je_tat`
 
 namespace AustrianLawLean.TirCampG.Strafen
 

@@ -25,8 +25,8 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 
 * **Ohne Bewilligung bauen ist die schwerste Gruppe (`rahmen_heute`).**
 * **Das Dauervermieten von Stellplätzen wird erst seit Oktober 2022 bestraft (`andere_rechte_seit_2022`).**
-* **Die Überprüfungspflicht (§ 10 Abs 2) ist seit August 2026 nicht mehr strafbar (`pruefung_entfallen`).**
-* **§ 15 Abs 1 Z 7 bestraft nach dem Wortlaut das Sorgen (`verantwortlicher_offen`):** Der Halbsatz zu § 9 Abs 2 lautet ‚dafür sorgt, dass ein Verantwortlicher erreichbar ist‘ statt ‚nicht dafür sorgt‘, seit 2013 in allen drei Fassungen. Offensichtlich ein Redaktionsversehen; ob die Unerreichbarkeit nach dem verunglückten Wortlaut strafbar ist, lässt das Modell `offen`.
+* **Die Überprüfungspflicht des § 10 Abs 2 ist seit August 2026 aus dem Gesetz gestrichen (`pruefung_entfallen`).**
+* **§ 15 Abs 1 Z 7 bestraft nach dem Wortlaut das Sorgen (`verantwortlicher_offen`):** Der Halbsatz zu § 9 Abs 2 lautet ‚dafür sorgt, dass ein Verantwortlicher erreichbar ist‘ statt ‚nicht dafür sorgt‘, seit 2013 in allen drei Fassungen. Offensichtlich ein Redaktionsversehen; ob die Unerreichbarkeit nach dem verunglückten Wortlaut strafbar ist, lässt das Modell `offen`. Als zweite Grundlage kommt § 15 Abs 1 Z 9 iVm § 10 in Betracht (‚Vorgaben dieses Gesetz‘, 10 000 Euro); ob er diese Pflicht erfasst, ist nicht entschieden.
 
 **Annahmen (Lesarten):** (1) Die Tat wird als Verstoß bezeichnet, nicht als Ziffer, weil sich die Ziffern verschoben haben; ob der Tatbestand erfüllt ist, prüft das Modell nicht. (2) Für Taten in Übergangsverfahren (§ 16 Abs 11) gilt ohnehin das Recht zur Tatzeit.
 
