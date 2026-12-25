@@ -26,7 +26,10 @@ Abgefragt am 14. Dezember 2026 im RIS (VwGH und Landesverwaltungsgerichte, Suchw
 
 ## Nicht modelliert
 
-Die Pflichten der Bewilligung nach § 9 (Höchstzahl der Gäste, Waschanlagen, Löschgeräte), das Ansuchen und die mündliche Verhandlung (§§ 6 bis 8), die Fertigstellungsanzeige und Überprüfung (§ 11), die Abstellplätze für motorisierte mobile Unterkünfte (§ 1 Abs 5 und 6, § 5a), die Platzordnung (§ 13), die Sperre nach § 15 Abs 2 und die Mitwirkung der Bundespolizei (§ 17). Die Ausstattung nach §§ 2 bis 5 ist nicht modelliert.
+Die §§ 2, 3 und 6 bis 11 stehen in `KtnCPG.Verfahren`, die Abstellplätze, Betreiberpflichten, Platzordnung und Überprüfung
+(§§ 1 Abs 5 und 6, 5a, 12 bis 14) in `KtnCPG.Betrieb`, die Strafen und Sperren (§§ 15, 17) in `KtnCPG.Strafen`.
+`naechsteUeberpruefungSpaetestens` hier rechnet nur mit der Fünfjahresfrist seit 1. August 2020. Die Ausstattung nach §§ 4 und 5
+ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
