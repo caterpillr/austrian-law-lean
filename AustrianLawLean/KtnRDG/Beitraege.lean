@@ -7,7 +7,8 @@ import AustrianLawLean.KtnRDG.Rettungsdienst
 
 Fassung: RIS, Landesrecht Kärnten, abgefragt am 25. Dezember 2026 (Gesetzesnummer `10000150`), CC BY 4.0. Dokumentnummern:
 § 7 (`LKT40016692`, seit 28. Juni 2022; davor `LKT40007146`), § 9 (`LKT40019796`, seit 7. August 2024; davor `LKT40016694`),
-§ 9a (`LKT40019797`), § 9b (`LKT40019795`, seit 1. Juli 2024), § 10 (`LKT40016695`, seit 28. Juni 2022; davor `LKT12002248`).
+§ 9a (`LKT40019797`), § 9b (`LKT40019795`, seit 1. Juli 2024), § 10 (`LKT40016695`, seit 28. Juni 2022; davor `LKT12002248`),
+Anlage 1 (`LKT40019798`).
 
 ## Geltungsbeginn
 
