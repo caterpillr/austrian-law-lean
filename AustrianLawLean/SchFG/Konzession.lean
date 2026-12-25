@@ -21,6 +21,12 @@ Zitate (Wortlaut RIS):
 * **§ 85 Abs 4:** „bzw. bis zur Vollendung des 24. Lebensjahres der Kinder von diesen ausgeübt werden, sofern dies innerhalb
   eines Jahres nach dem Tod des Konzessionsinhabers angezeigt wird“
 
+## Geltungsbeginn
+
+Je Paragraph ab dem oben genannten Tag der Dokumentfassung; die Funktionen geben für frühere Stichtage `none` oder `.offen`.
+Übergangsrecht zu alten Konzessionen ist nicht modelliert.
+**Örtlich:** vorausgesetzt ist ein Gewässer, auf dem der 4. Teil gilt (§§ 1, 74).
+
 ## Rechtsprechung
 
 Zu den modellierten Absätzen ist kein einschlägiger Rechtssatz gefunden. Abgefragt am 25. Dezember 2026 (RIS, Rechtssätze zur Norm ‚SchFG‘): Justiz zu den §§ 6, 42, 76, 79, 85, 101, 106, 155 und 156 keine Treffer, zu § 117 ein Rechtssatz zu einer früheren Gliederung (RS0053060, § 117 Z 7, Frachtrecht); VwGH alle 16 Treffer angesehen. Entscheidungstexte und LVwG nicht abgefragt.
@@ -33,7 +39,8 @@ Zu den modellierten Absätzen ist kein einschlägiger Rechtssatz gefunden. Abgef
   Fälle auf, in denen die Verlässlichkeit fehlt (‚insbesondere‘); sonst bleibt das Ergebnis offen.
 
 **Annahmen und Lesarten:** (1) ‚Drei Monate übersteigend‘ und ‚mehr als 180 Tagessätze‘: Monate und Tagessätze sind
-ganze Zahlen; eine Freiheitsstrafe mit zusätzlichen Tagen wird aufgerundet. (2) Vier Wochen sind 28 Tage. (3) Jahres- und
+ganze Zahlen; eine Freiheitsstrafe mit zusätzlichen Tagen wird aufgerundet. (2) Vier Wochen sind 28 Tage; die zweite Mahnung und der Widerruf sind schon am 28. Tag danach möglich (Lesart: man kann auch
+28 volle Tage dazwischen verlangen). (3) Jahres- und
 Monatsfristen enden am entsprechenden Tag (§ 902 Abs 2 ABGB); eine Verschiebung auf den Werktag nimmt das Modell nicht vor
 (die Frist der Meldung nach § 83 Abs 5 und die der Anzeige nach § 85 Abs 4 sind keine Fristen eines anhängigen Verfahrens;
 Lesart, das Ergebnis am Ende eines freien Tages wäre nach § 903 Satz 3 ABGB bei Anwendbarkeit später). (4) Das
@@ -65,8 +72,8 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- § 75 Abs 2 SchFG: Wird die Schifffahrt gewerbsmäßig ausgeübt? Selbständig, regelmäßig und mit Ertragsabsicht (ohne Abs 3, das
 Anbieten). `none` vor dem 26. März 2009.
 @key 10012703/p75/abs2 -/
-def gewerbsmaessig (tag : Datum) (selbstaendig regelmaessig ertragsabsicht : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2009, 3, 26⟩ then none else some (selbstaendig && regelmaessig && ertragsabsicht)
+def gewerbsmaessig (stichtag : Datum) (selbstaendig regelmaessig ertragsabsicht : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2009, 3, 26⟩ then none else some (selbstaendig && regelmaessig && ertragsabsicht)
 
 /-- Beispiele: alle drei Merkmale oder keine Gewerbsmäßigkeit. -/
 theorem gewerbsmaessig_merkmale :
@@ -112,8 +119,8 @@ ausländische Unternehmen sind nicht erfasst, `some false` heißt nur: keine die
 @key 10012703/p76/abs1/z4
 @key 10012703/p76/abs1/z6
 @key 10012703/p76/abs1/z7 -/
-def eigeneAusnahme (tag : Datum) (a : Ausnahmen) : Option Bool :=
-  if Datum.lt tag ⟨2025, 7, 24⟩ then none
+def eigeneAusnahme (stichtag : Datum) (a : Ausnahmen) : Option Bool :=
+  if Datum.lt stichtag ⟨2025, 7, 24⟩ then none
   else some (istWerkverkehr a.werkverkehr || a.rudergelegenheit || a.schulung || a.rafting)
 
 /-- Beispiele zum Werkverkehr (beide Wege) und zum Rafting. -/
@@ -137,11 +144,11 @@ structure Strafen where
   verwaltungsstrafe : Bool
   deriving DecidableEq, Repr
 
-/-- § 79 Abs 1: `.nein`, wenn ein genannter Fall vorliegt, sonst `.offen` (die Fälle sind Beispiele). `.offen` auch vor dem
+/-- § 79 Abs 1 (ohne die Nachsicht nach Abs 4, die auch bei `.nein` zu erteilen sein kann): `.nein`, wenn ein genannter Fall vorliegt, sonst `.offen` (die Fälle sind Beispiele). `.offen` auch vor dem
 31. Dezember 2021.
 @key 10012703/p79/abs1 -/
-def verlaesslichkeit (tag : Datum) (s : Strafen) : Wertung :=
-  if Datum.lt tag ⟨2021, 12, 31⟩ then .offen
+def verlaesslichkeit (stichtag : Datum) (s : Strafen) : Wertung :=
+  if Datum.lt stichtag ⟨2021, 12, 31⟩ then .offen
   else if ((decide (3 < s.freiheitsstrafeMonate) || decide (180 < s.geldstrafeTagessaetze)) && s.wirktNoch) || s.verwaltungsstrafe
   then .nein else .offen
 
@@ -166,17 +173,22 @@ example := verlaesslichkeit_nie_ja ⟨2026, 7, 1⟩ ⟨12, 0, true, false⟩
 
 /-- § 81 Abs 1 SchFG: Sind die wirtschaftlichen Mittel als hinreichend ausgeschlossen? Ja, wenn höchstens die Hälfte von
 EWR-Staatsangehörigen stammt oder erhebliche Steuer- oder Beitragsrückstände bestehen; sonst sagt das nichts über die
-Höhe. `none` vor dem 1. Jänner 2020.
+Höhe. `nurAbs2Z5`: Konzessionsart nach § 78 Abs 3 (etwa Fährverkehr, Güterbeförderung bis 200 t), für die keine finanzielle
+Leistungsfähigkeit verlangt ist; dann greift dieser Ausschluss nicht. In `ewrCent` zählen auch die nach § 78 Abs 5
+Gleichgehaltenen. `none` vor dem 1. Jänner 2020.
 @key 10012703/p81/abs1 -/
-def finanziellAusgeschlossen (tag : Datum) (ewrCent gesamtCent : Nat) (erheblicheRueckstaende : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2020, 1, 1⟩ then none else some (decide (2 * ewrCent ≤ gesamtCent) || erheblicheRueckstaende)
+def finanziellAusgeschlossen (stichtag : Datum) (nurAbs2Z5 : Bool) (ewrCent gesamtCent : Nat) (erheblicheRueckstaende : Bool) :
+    Option Bool :=
+  if Datum.lt stichtag ⟨2020, 1, 1⟩ then none
+  else some (!nurAbs2Z5 && (decide (2 * ewrCent ≤ gesamtCent) || erheblicheRueckstaende))
 
 /-- Beispiele: genau die Hälfte reicht nicht, ein Cent mehr schon. -/
 theorem finanz_grenzen :
-    finanziellAusgeschlossen ⟨2026, 7, 1⟩ 50000 100000 false = some true ∧
-    finanziellAusgeschlossen ⟨2026, 7, 1⟩ 50001 100000 false = some false ∧
-    finanziellAusgeschlossen ⟨2026, 7, 1⟩ 100000 100000 true = some true ∧
-    finanziellAusgeschlossen ⟨2019, 12, 31⟩ 0 100000 false = none := by decide
+    finanziellAusgeschlossen ⟨2026, 7, 1⟩ false 50000 100000 false = some true ∧
+    finanziellAusgeschlossen ⟨2026, 7, 1⟩ false 50001 100000 false = some false ∧
+    finanziellAusgeschlossen ⟨2026, 7, 1⟩ false 100000 100000 true = some true ∧
+    finanziellAusgeschlossen ⟨2019, 12, 31⟩ false 0 100000 false = none ∧
+    finanziellAusgeschlossen ⟨2026, 7, 1⟩ true 0 100000 true = some false := by decide
 
 /-- § 83 Abs 5 SchFG: Ist die in der Konzession festgesetzte Aufnahmefrist zulässig (höchstens ein Jahr ab Erteilung)? `none` vor
 dem 17. Jänner 2022.
@@ -209,8 +221,8 @@ structure Erloeschen where
 
 /-- § 85 Abs 1: Ist die Konzession erloschen? `none` vor dem 28. Mai 2015.
 @key 10012703/p85/abs1 -/
-def erloschen (tag : Datum) (e : Erloeschen) : Option Bool :=
-  if Datum.lt tag ⟨2015, 5, 28⟩ then none
+def erloschen (stichtag : Datum) (e : Erloeschen) : Option Bool :=
+  if Datum.lt stichtag ⟨2015, 5, 28⟩ then none
   else some (e.zeitAbgelaufen || e.zurueckgelegt || e.inhaberWeggefallenOhneFortfuehrung || e.nichtRechtzeitigAufgenommen)
 
 /-- Beispiele: jeder Grund allein genügt. -/
@@ -223,22 +235,24 @@ theorem erloeschen_gruende :
 /-- § 85 Abs 2 Z 2: Erlauben zwei Mahnungen den Widerruf am Tag `tag`, weil die Pflicht weiter nicht erfüllt ist? Zwischen den
 Mahnungen und nach der zweiten liegen wenigstens 28 Tage. `none` vor dem 28. Mai 2015.
 @key 10012703/p85/abs2/z2 -/
-def mahnungenGenuegen (mahnung1 mahnung2 tag : Datum) : Option Bool :=
-  if Datum.lt tag ⟨2015, 5, 28⟩ then none
-  else some (decide (mahnung1.toTag + 28 ≤ mahnung2.toTag) && decide (mahnung2.toTag + 28 ≤ tag.toTag))
+def mahnungenGenuegen (mahnung1 mahnung2 stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag ⟨2015, 5, 28⟩ then none
+  else if Datum.lt mahnung1 ⟨2000, 1, 1⟩ then none
+  else some (decide (mahnung1.toTag + 28 ≤ mahnung2.toTag) && decide (mahnung2.toTag + 28 ≤ stichtag.toTag))
 
 /-- Beispiele: 27 und 28 Tage zwischen und nach den Mahnungen. -/
 theorem mahnungen_grenzen :
     mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ ⟨2026, 4, 26⟩ = some true ∧
     mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 28⟩ ⟨2026, 4, 26⟩ = some false ∧
     mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ ⟨2026, 4, 25⟩ = some false ∧
-    mahnungenGenuegen ⟨2015, 1, 1⟩ ⟨2015, 2, 1⟩ ⟨2015, 5, 27⟩ = none := by decide
+    mahnungenGenuegen ⟨2015, 1, 1⟩ ⟨2015, 2, 1⟩ ⟨2015, 5, 27⟩ = none ∧
+    mahnungenGenuegen ⟨1999, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 7, 1⟩ = none := by decide
 
 /-- § 85 Abs 2 Z 3: Wird am Tag `tag` länger als zwei Jahre keine Dienstleistung erbracht? Gerechnet ab der letzten
 Dienstleistung. `none` vor dem 28. Mai 2015.
 @key 10012703/p85/abs2/z3 -/
-def ruhtZuLange (letzteLeistung tag : Datum) : Option Bool :=
-  if Datum.lt tag ⟨2015, 5, 28⟩ then none else some (Datum.lt (letzteLeistung.plusJahre 2) tag)
+def ruhtZuLange (letzteLeistung stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag ⟨2015, 5, 28⟩ then none else some (Datum.lt (letzteLeistung.plusJahre 2) stichtag)
 
 /-- Beispiele: am zweiten Jahrestag noch nicht, am Tag danach schon. -/
 theorem ruhen_grenzen :
@@ -250,12 +264,12 @@ ausüben? Voraussetzung: Anzeige binnen eines Jahres nach dem Tod und das Kind h
 vollendet. Ohne Anzeige offen, solange das Jahr läuft, danach nein. Die weiteren Erfordernisse (Betriebsführer, wenn § 78
 nicht erfüllt ist) sind nicht geprüft. `.offen` vor dem 28. Mai 2015.
 @key 10012703/p85/abs4 -/
-def kindDarfFortfuehren (geburt tod : Datum) (anzeige : Option Datum) (tag : Datum) : Wertung :=
+def kindDarfFortfuehren (geburt tod : Datum) (anzeige : Option Datum) (stichtag : Datum) : Wertung :=
   if Datum.lt tod ⟨2015, 5, 28⟩ then .offen
-  else if vollendetAmAnfang geburt tag 24 then .nein
+  else if vollendetAmAnfang geburt stichtag 24 then .nein
   else match anzeige with
     | some a => Wertung.ofBool (Datum.le a (tod.plusJahre 1))
-    | none => if Datum.le tag (tod.plusJahre 1) then .offen else .nein
+    | none => if Datum.le stichtag (tod.plusJahre 1) then .offen else .nein
 
 /-- Ab dem 24. Geburtstag nie mehr. -/
 theorem kind_ab_vierundzwanzig_nein (g tod tag : Datum) (a : Option Datum) (ht : Datum.lt tod ⟨2015, 5, 28⟩ = false)

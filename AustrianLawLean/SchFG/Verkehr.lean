@@ -25,16 +25,24 @@ Zitate (Wortlaut RIS):
   Alkohol beeinträchtigten Zustand mit einem Alkoholgehalt des Blutes von 0,5 g/l (0,5 Promille) oder darüber oder einem
   Alkoholgehalt der Atemluft von 0,25 mg/l oder darüber geführt“; für die nicht gewerbsmäßige Schifffahrt 0,8 g/l oder 0,4 mg/l.
 
+## Geltungsbeginn
+
+Die §§ 5, 6 und 125 in der Fassung ab 17. Jänner 2022 (BGBl. I Nr. 230/2021, § 158 Abs 16; § 6 auch BGBl. I Nr. 82/2018). Für frühere Zeiten sagt das Modell nichts.
+**Örtlich:** vorausgesetzt ist ein Gewässer, auf dem der 2. Teil gilt (§§ 1, 3). Auf Bodensee und den Rheinstrecken des § 1 Abs 4 gelten § 6
+Abs 1 und § 5 Abs 2b und 2d nicht (§ 5 Abs 8 und § 125 schon); auf sonstigen Privatgewässern können die Verfügungsberechtigten anderes
+bestimmen (§ 3 Abs 2). Ausgenommen sind Angehörige des Bundesheeres nach § 13 Abs 6 und Aufsichtsorgane bei Gefahr im Verzug (§ 13 Abs 5).
+
 ## Rechtsprechung
 
 Zu den §§ 5 und 6 ist kein Rechtssatz gefunden. Abgefragt am 25. Dezember 2026 (RIS, Rechtssätze zur Norm ‚SchFG‘): Justiz zu den §§ 6, 42, 76, 79, 85, 101, 106, 155 und 156 keine Treffer, zu § 117 ein Rechtssatz zu einer früheren Gliederung (RS0053060, § 117 Z 7, Frachtrecht); VwGH alle 16 Treffer angesehen. Entscheidungstexte und LVwG nicht abgefragt.
 
 ## Befunde
 
-* **Die Grenze des § 6 Abs 1 und die Grenzen der Aussetzung nach § 125 Abs 2 Z 1 und 2 fallen auseinander
-  (`beeintraechtigt_ohne_aussetzungsanlass`):** Wer gewerbsmäßig fährt, gilt schon ab 0,1 g/l als beeinträchtigt, ein Anlass für
-  die Aussetzung wegen Alkohols ist es erst ab 0,5 g/l; nicht gewerbsmäßig ab 0,5 g/l, Anlass erst ab 0,8 g/l. Umgekehrt
-  setzt jeder Anlass die Beeinträchtigung voraus (`anlass_nur_bei_beeintraechtigung`).
+* **Die Grenze des § 6 Abs 1 und die Grenzen der Anlässe nach § 125 Abs 2 Z 1 und 2 fallen auseinander
+  (`beeintraechtigt_ohne_aussetzungsanlass`):** Wer gewerbsmäßig fährt, gilt schon ab 0,1 g/l als beeinträchtigt, ein Anlass nach
+  § 125 Abs 2 Z 1 ist es erst ab 0,5 g/l; nicht gewerbsmäßig ab 0,5 g/l, Anlass nach Z 2 erst ab 0,8 g/l. Umgekehrt setzt jeder
+  solche Anlass die Beeinträchtigung voraus (`anlass_nur_bei_beeintraechtigung`). Das heißt nicht, dass darunter nicht ausgesetzt
+  wird: Nach § 125 Abs 1 ist auch bei einer offenbaren Beeinträchtigung durch Alkohol auszusetzen (hier nicht modelliert).
 * **Die strenge Grenze von 0,1 g/l trifft nur den Führer der gewerbsmäßigen Schifffahrt (`strenge_grenze_nur_gewerbliche_fuehrung`):**
   Für die übrige diensthabende Besatzung bleibt es auch auf gewerbsmäßigen Fahrzeugen bei 0,5 g/l.
 * **Unterschreiten der Grenze heißt nicht geeignet:** Der Wert nennt nur, wann der Zustand ‚jedenfalls‘ beeinträchtigt ist;
@@ -135,7 +143,8 @@ theorem strenge_grenze_nur_gewerbliche_fuehrung (s : Datum) (n : Nat) (hs : Datu
 /-- Beispiel zum Satz. -/
 example := strenge_grenze_nur_gewerbliche_fuehrung ⟨2026, 7, 1⟩ 300 (by decide) (by decide) (by decide)
 
-/-- § 125 Abs 2 Z 1 und 2 SchFG: Ist das Führen mit diesen Werten ein Anlass für die Aussetzung wegen Alkohols? Gewerbsmäßig
+/-- § 125 Abs 2 Z 1 und 2 SchFG: Ist das Führen mit diesen Werten ein Anlass nach § 125 Abs 2 Z 1 oder 2? (Die
+Aussetzung nach Abs 1 bei offenbarer Beeinträchtigung ist davon unabhängig.) Gewerbsmäßig
 ab 0,5 g/l oder 0,25 mg/l, sonst ab 0,8 g/l oder 0,4 mg/l. Vor dem 17. Jänner 2022 `none`. Vorausgesetzt ist, dass die Person
 über ein Befähigungszeugnis für Schiffsführer verfügt und das Fahrzeug geführt hat.
 @key 10012703/p125/abs2/z1
@@ -185,8 +194,8 @@ theorem anlass_nur_bei_beeintraechtigung (s : Datum) (g : Bool) (m : Messung) (h
 /-- Beispiel zum Satz. -/
 example := anlass_nur_bei_beeintraechtigung ⟨2026, 7, 1⟩ true ⟨some 600, none⟩ (by decide)
 
-/-- Die Gegenrichtung gilt nicht: Es gibt Werte, bei denen der Zustand beeinträchtigt ist, aber kein Aussetzungsanlass wegen
-Alkohols vorliegt, gewerbsmäßig wie nicht gewerbsmäßig. -/
+/-- Die Gegenrichtung gilt nicht: Es gibt Werte, bei denen der Zustand beeinträchtigt ist, aber kein Anlass nach § 125
+Abs 2 Z 1 oder 2 vorliegt, gewerbsmäßig wie nicht gewerbsmäßig. -/
 theorem beeintraechtigt_ohne_aussetzungsanlass :
     (alkoholBeeintraechtigt ⟨2026, 7, 1⟩ .fuehrerGewerblich ⟨some 300, none⟩ = .ja ∧
       alkoholAnlass ⟨2026, 7, 1⟩ true ⟨some 300, none⟩ = some false) ∧
