@@ -1,0 +1,32 @@
+{
+  "gesetzesnummer": "20009219",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "MING",
+      "gesetzesnummer": "20009219",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40248257",
+      "hash": "sha256:9c5bf9b90b54e3c095b28822edd562513af7513cf52952d1c01d9b5a73a0d02f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Kontrolle338.lean"
+      ]
+    },
+    {
+      "kurz": "MING",
+      "gesetzesnummer": "20009219",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40248258",
+      "hash": "sha256:cdd0a1fc1717e1e9ab4122e5dc7d8cf6b6d14efb57b32df99efff490d97aeed0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Kontrolle338.lean"
+      ]
+    }
+  ]
+}
