@@ -90,9 +90,9 @@ open AustrianLawLean.BSchEG.Anspruch (Betriebsart imKatalog)
 def eigenregieNachKatalog (art : Betriebsart) (gueterwegMitEigenenKraeften : Bool) : Bool :=
   !gueterwegMitEigenenKraeften && imKatalog art
 
-/-- § 1 Abs 3 am Tag `tag`. `none` vor dem 1. 11. 2024: Bis dahin nannte Abs 1 die Spenglerbetriebe nicht. -/
-def eigenregieErfasst (tag : Datum) (art : Betriebsart) (gueterwegMitEigenenKraeften : Bool) : Option Bool :=
-  if tag.lt ⟨2024, 11, 1⟩ then none else some (eigenregieNachKatalog art gueterwegMitEigenenKraeften)
+/-- § 1 Abs 3 am Tag `stichtag`. `none` vor dem 1. 11. 2024: Bis dahin nannte Abs 1 die Spenglerbetriebe nicht. -/
+def eigenregieErfasst (stichtag : Datum) (art : Betriebsart) (gueterwegMitEigenenKraeften : Bool) : Option Bool :=
+  if stichtag.lt ⟨2024, 11, 1⟩ then none else some (eigenregieNachKatalog art gueterwegMitEigenenKraeften)
 
 /-- **Satz (Güterwege, Abs 3 Satz 2):** Ein Güterwegebau mit eigenen land- und forstwirtschaftlichen Arbeitskräften fällt nie darunter,
     auch wenn er seiner Art nach Straßenbau ist (ausgewiesen: entfaltet nur die Definition). -/
@@ -111,9 +111,9 @@ example : eigenregieNachKatalog .strassenbau true = false := eigenregie_gueterwe
 /-- § 1 Abs 5: Ist der Überlassungsbetrieb bezüglich dieses Arbeitnehmers erfasst? `anKatalogbetrieb`: Überlassung an einen Betrieb
     nach Abs 1; `buagUrlaub`: Der Arbeitnehmer ist nach § 2 Abs 1 lit. h BUAG in die Urlaubsregelung einbezogen (nur für die Fassung
     bis 31. 10. 2024). `none` vor dem 1. 4. 2021. -/
-def ueberlassungErfasst (tag : Datum) (anKatalogbetrieb buagUrlaub : Bool) : Option Bool :=
-  if tag.lt ⟨2021, 4, 1⟩ then none
-  else if tag.lt ⟨2024, 11, 1⟩ then some buagUrlaub
+def ueberlassungErfasst (stichtag : Datum) (anKatalogbetrieb buagUrlaub : Bool) : Option Bool :=
+  if stichtag.lt ⟨2021, 4, 1⟩ then none
+  else if stichtag.lt ⟨2024, 11, 1⟩ then some buagUrlaub
   else some anKatalogbetrieb
 
 /-- Grenzen der Fassungen: bis 31. 10. 2024 zählt die Einbeziehung nach dem BUAG, ab 1. 11. 2024 die Überlassung an einen Betrieb
@@ -162,8 +162,8 @@ def abs7 : Montage → Wertung
     `ergaenzungsarbeit`: auftragsbezogene Ergänzungsarbeit bei einer vorgehängten hinterlüfteten Fassade; `art` und `montage` die
     Betriebsart und, bei Metalltechnik, die Montage. `none` vor dem 30. 7. 2026. Ohne Metalltechnik gilt der Katalog des Abs 1; ein
     Betrieb außerhalb bleibt `offen` (Abs 4: Verordnung). -/
-def arbeitErfasst (tag : Datum) (metalltechnik ergaenzungsarbeit : Bool) (art : Betriebsart) (montage : Montage) : Option Wertung :=
-  if tag.lt ⟨2026, 7, 30⟩ then none
+def arbeitErfasst (stichtag : Datum) (metalltechnik ergaenzungsarbeit : Bool) (art : Betriebsart) (montage : Montage) : Option Wertung :=
+  if stichtag.lt ⟨2026, 7, 30⟩ then none
   else
     let sonst : Wertung := if metalltechnik then abs7 montage else if imKatalog art then .ja else .offen
     if ergaenzungsarbeit then

@@ -145,10 +145,10 @@ inductive Ergebnis where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 10 Abs 2 und 3: Prüfung eines Erstattungsantrags über einen Abrechnungszeitraum mit dem letzten Tag `zeitraumEnde`. Die
+/-- § 10 Abs 2 und 3: Prüfung eines Erstattungsantrags über einen Abrechnungszeitraum mit dem letzten Tag `stichtag`. Die
     feststehenden Ausschlüsse kommen vor der Wertung. `none` vor dem 1. 11. 2014. -/
-def antragPruefen (zeitraumEnde : Datum) (a : Antrag) : Option Ergebnis :=
-  if zeitraumEnde.lt ⟨2014, 11, 1⟩ then none
+def antragPruefen (stichtag : Datum) (a : Antrag) : Option Ergebnis :=
+  if stichtag.lt ⟨2014, 11, 1⟩ then none
   else some <|
     if a.auslandsbaustelle || !a.selbstAusgezahlt then .keinAntragsrecht
     else if a.einsichtVerweigert then .anspruchVerloren
@@ -223,8 +223,8 @@ structure Spanne where
 /-- § 11 Abs 1 Satz 1 nach dem Wortlaut. Ohne Grund (weder unrichtige Angaben noch verweigerte Prüfung) nichts; bei verweigerter
     Prüfung alles (§ 10 Abs 3: Verlust des Anspruchs); bei unrichtigen Angaben vom errechenbaren Teil bis alles (**Lesart:** der
     Wortlaut nennt den Umfang nicht); ist der Teil nicht errechenbar, von null bis alles. `none` vor dem 1. 5. 1996. -/
-def rueckforderung (zeitraumEnde : Datum) (p : Nachpruefung) : Option Spanne :=
-  if zeitraumEnde.lt ⟨1996, 5, 1⟩ then none
+def rueckforderung (stichtag : Datum) (p : Nachpruefung) : Option Spanne :=
+  if stichtag.lt ⟨1996, 5, 1⟩ then none
   else some <|
     if p.pruefungVerweigert then ⟨p.erstattet, p.erstattet⟩
     else if p.angabenUnrichtig then ⟨min (p.unrichtigerTeil.getD 0) p.erstattet, p.erstattet⟩
