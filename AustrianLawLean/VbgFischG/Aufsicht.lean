@@ -61,6 +61,7 @@ Abfragen am 25. Dezember 2026 (VwGH und Justiz, Suchwort ‚Fischereiaufseher‘
 * @nicht-modelliert 20000571/p20/abs5: Verordnungsermächtigung zur fachlichen Eignung.
 * @nicht-modelliert 20000571/p22/abs1: Anzeige- und Meldepflichten ohne Frist außer „unverzüglich“.
 * @nicht-modelliert 20000571/p22/abs2: Abzeichen und Dienstausweis.
+* @nicht-modelliert 20000571/p30/abs1: die einzelnen Tatbestände im Wortlaut; hier nur als Kennung der litera.
 * @nicht-modelliert 20000571/p22/abs3: Befugnisse zum Betreten, Anhalten, Prüfen und Durchsuchen; Voraussetzungen ohne Schwellen.
 * § 21 (Bewilligung, Widerruf, Angelobung), § 30 Abs 1 im Wortlaut der einzelnen Tatbestände (hier nur als Kennung der litera).
 * Die Verfolgungs- und Strafbarkeitsverjährung nach § 31 VStG und die Tilgung: eigene Module (`VStG`).

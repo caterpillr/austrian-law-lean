@@ -74,6 +74,7 @@ diesen Bestimmungen gefunden.
 * @nicht-modelliert 20000446/p13/abs7: Verbot der Unterverpachtung; in `Aufsicht` als Straftatbestand.
 * @nicht-modelliert 20000446/p13/abs8: Widerruf der Genehmigung; Wertung ohne Schwellen.
 * @nicht-modelliert 20000446/p17/abs2: Neufestsetzung des Zinses bei Zuwachs oder Abfall; Höhe nach Ermessen.
+* @nicht-modelliert 20000446/p18/t1/satz6: Verfall der Sicherstellung bei eigenmächtiger Lösung des Pachtverhältnisses (Befugnis).
 * @nicht-modelliert 20000446/p20/abs1: Auflösungsgründe durch den Magistrat (Befugnis, an Mahnung und Wertungen geknüpft).
 * @nicht-modelliert 20000446/p20/abs2: Haftung bei Auflösung nur bei Verschulden.
 * @nicht-modelliert 20000446/p21/abs1: Verteilung des Pachtzinses nach Ausdehnung oder Billigkeit.
@@ -92,9 +93,9 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.ABGB.GesbRAufloesung (minusMonate)
 
-def stand13 : Datum := ⟨2019, 6, 29⟩
-def stand17 : Datum := ⟨2014, 1, 1⟩
-def stand18 : Datum := ⟨2014, 4, 16⟩
+def giltAb13 : Datum := ⟨2019, 6, 29⟩
+def giltAb17 : Datum := ⟨2014, 1, 1⟩
+def giltAb18 : Datum := ⟨2014, 4, 16⟩
 
 /-! ## Eigenreviere (§ 13) -/
 
@@ -103,7 +104,7 @@ Fischereizweige), Dauer in Monaten, `besondererFall` für die Ausnahme (ob sie a
 
 @key p13/abs1/satz1-2 -/
 def mindestdauerErfuellt (abschluss : Datum) (ungeteilt : Bool) (dauerMonate : Nat) (besondererFall : Wertung) : Option Wertung :=
-  if Datum.lt abschluss stand13 then none else
+  if Datum.lt abschluss giltAb13 then none else
     some (und (oder (ofBool ungeteilt) (und offen besondererFall)) (oder (ofBool (decide (120 ≤ dauerMonate))) besondererFall))
 
 /-- Zwölf Jahre genügen, neun nur im besonderen Fall. -/
@@ -117,7 +118,7 @@ theorem mindestdauer_laenger :
 
 @key p13/abs1/satz3 -/
 def ansuchenEnde (k : Fristkalender) (abschluss : Datum) : Option Ende :=
-  if Datum.lt abschluss stand13 then none else some (Regel.avg33.ende k (Datum.toTag (Datum.plusTage abschluss 28)))
+  if Datum.lt abschluss giltAb13 then none else some (Regel.avg33.ende k (Datum.toTag (Datum.plusTage abschluss 28)))
 
 /-- Abschluss am 7. April 2026: 5. Mai 2026. Abschluss am 27. November 2026: das rechnerische Ende ist der 25. Dezember 2026,
 die Frist endet am 28. Dezember 2026. -/
@@ -131,7 +132,7 @@ example : ansuchenEnde (argKalender) ⟨2026, 4, 7⟩ = some (.am (Datum.toTag �
 @key p13/abs3 -/
 def verlaengerungOhneGenehmigung (tag : Datum) (bisher : Nat) (pflichtenErfuellt ohneUebertretung gleicherZins : Bool)
     (veraenderungen : Wertung) : Option Wertung :=
-  if Datum.lt tag stand13 then none else
+  if Datum.lt tag giltAb13 then none else
     some (und (ofBool (decide (120 ≤ bisher) && pflichtenErfuellt && ohneUebertretung && gleicherZins)) (oder (nicht veraenderungen) offen))
 
 example : verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true nein = some ja ∧
@@ -145,7 +146,7 @@ example : verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true nein 
 
 @key p13/abs5 -/
 def bevorzugt (tag : Datum) (fischzuchtverein : Bool) (angebot ertragswert : Nat) : Option Bool :=
-  if Datum.lt tag stand13 then none else some (fischzuchtverein && decide (40 * ertragswert ≤ 100 * angebot))
+  if Datum.lt tag giltAb13 then none else some (fischzuchtverein && decide (40 * ertragswert ≤ 100 * angebot))
 
 theorem bevorzugt_ab_vierzig :
     bevorzugt ⟨2026, 1, 1⟩ true 40000 100000 = some true ∧ bevorzugt ⟨2026, 1, 1⟩ true 39999 100000 = some false ∧
@@ -156,7 +157,7 @@ theorem bevorzugt_ab_vierzig :
 
 @key p13/abs6 -/
 def ausgeschlossen (tag : Datum) (natuerlich : Bool) (keineGewaehr karteZuVerweigern : Wertung) : Option Wertung :=
-  if Datum.lt tag stand13 then none else some (oder keineGewaehr (und (ofBool natuerlich) karteZuVerweigern))
+  if Datum.lt tag giltAb13 then none else some (oder keineGewaehr (und (ofBool natuerlich) karteZuVerweigern))
 
 example : ausgeschlossen ⟨2026, 1, 1⟩ true nein ja = some ja ∧ ausgeschlossen ⟨2026, 1, 1⟩ false nein ja = some nein ∧
     ausgeschlossen ⟨2026, 1, 1⟩ false ja nein = some ja ∧ ausgeschlossen ⟨2026, 1, 1⟩ true offen nein = some offen := by decide
@@ -178,7 +179,7 @@ Frist einlangt.
 
 @key p17/abs1 -/
 def begehrenRechtzeitig (k : Fristkalender) (vertragsMonate verstrichenMonate : Nat) (eingang pachtende : Datum) : Option Wertung :=
-  if Datum.lt eingang stand17 then none else
+  if Datum.lt eingang giltAb17 || Datum.lt pachtende giltAb17 then none else
     some (und (zehnJahre vertragsMonate verstrichenMonate)
       (und (ofBool (Datum.le (minusMonate (Datum.plusTage pachtende 1) 12) eingang))
         ((Fristfunktion.rueckwaertsBehoerde.ende k (letzterTagVorAblauf pachtende 3)).rechtzeitig (Datum.toTag eingang))))
@@ -202,7 +203,7 @@ example : begehrenRechtzeitig kalender2026 144 141 ⟨2027, 3, 31⟩ ⟨2027, 6,
 
 @key p19 -/
 def ausscheidungsantragRechtzeitig (k : Fristkalender) (antrag pachtende : Datum) : Option Wertung :=
-  if Datum.lt antrag stand17 then none else
+  if Datum.lt antrag giltAb17 || Datum.lt pachtende giltAb17 then none else
     some ((Fristfunktion.rueckwaertsBehoerde.ende k (letzterTagVorAblauf pachtende 6)).rechtzeitig (Datum.toTag antrag))
 
 /-- Pachtende am 31. Dezember 2027: letzter Tag ist der 30. Juni 2027. Bei Pachtende am 27. Dezember 2026 wäre es der 27. Juni 2026,
@@ -223,22 +224,22 @@ example : ausscheidungsantragRechtzeitig kalender2026 ⟨2026, 12, 31⟩ ⟨2027
 /-- § 18 Satz 1: letzter Tag für den Erlag (in Höhe eines Jahrespachtzinses, zwei Wochen nach Rechtskraft), mit der gewählten
 Verschieberegel.
 
-@key p18/satz1 -/
+@key p18/t1/satz1-3 -/
 def erlagEnde (k : Fristkalender) (r : Regel) (rechtskraft : Datum) : Option Ende :=
-  if Datum.lt rechtskraft stand18 then none else some (r.ende k (Datum.toTag (Datum.plusTage rechtskraft 14)))
+  if Datum.lt rechtskraft giltAb18 then none else some (r.ende k (Datum.toTag (Datum.plusTage rechtskraft 14)))
 
 /-- § 18 Satz 4: Sinkt der Betrag unter den einjährigen Pachtzins, ist er binnen zwei Wochen „auf die ursprüngliche Höhe“ zu
 ergänzen; der zu erlegende Betrag in Cent.
 
-@key p18/satz4 -/
+@key p18/t1/satz4 -/
 def ergaenzung (tag : Datum) (vorhanden jahreszins urspruenglich : Nat) : Option Nat :=
-  if Datum.lt tag stand18 then none else some (if vorhanden < jahreszins then urspruenglich - vorhanden else 0)
+  if Datum.lt tag giltAb18 then none else some (if vorhanden < jahreszins then urspruenglich - vorhanden else 0)
 
 /-- § 18 Satz 5: Rückstellung vier Wochen nach Ablauf der Pachtzeit (nur der Zeitablauf; soweit nicht in Anspruch genommen).
 
-@key p18/satz5 -/
+@key p18/t1/satz5 -/
 def rueckstellungAm (pachtende : Datum) : Option Datum :=
-  if Datum.lt pachtende stand18 then none else some (Datum.plusTage pachtende 28)
+  if Datum.lt pachtende giltAb18 then none else some (Datum.plusTage pachtende 28)
 
 example : ergaenzung ⟨2026, 1, 1⟩ 80000 120000 120000 = some 40000 ∧ ergaenzung ⟨2026, 1, 1⟩ 80000 100000 120000 = some 40000 ∧
     ergaenzung ⟨2026, 1, 1⟩ 130000 120000 120000 = some 0 ∧ rueckstellungAm ⟨2026, 12, 31⟩ = some ⟨2027, 1, 28⟩ ∧
@@ -278,12 +279,12 @@ jeweiligen Frist von drei Monaten. `none`: vor 2014, vor dem Tod oder wenn es au
 
 @key p20/abs3 -/
 def nachfolge (k : Fristkalender) (f : Todesfall) (heute : Datum) : Option Nachfolge :=
-  if Datum.lt f.tod stand17 || Datum.lt heute f.tod then none else
+  if Datum.lt f.tod giltAb17 || Datum.lt heute f.tod then none else
     let fristLaeuft (beginn : Datum) : Option Nachfolge :=
       if Datum.toTag heute ≤ (Regel.avg33.ende k (Datum.toTag (Datum.plusMonate beginn 3))).spaet then some .vorlaeufig
       else some .erloschen
     let erklaert (beginn : Datum) (tag : Option Datum) : Bool :=
-      tag.any fun d => Datum.le d heute && binnenDreiMonaten k beginn d == ja
+      tag.any fun d => Datum.le f.tod d && Datum.le d heute && binnenDreiMonaten k beginn d == ja
     if !erklaert f.tod f.vorlaeufigErklaert then fristLaeuft f.tod
     else match f.einantwortung.filter (fun e => Datum.le e heute) with
       | none => some .vorlaeufig
@@ -315,7 +316,7 @@ example : nachfolge kalender2026 musterTod ⟨2026, 10, 1⟩ = some .eingetreten
 
 @key p20/abs4 -/
 def erlischtMitUntergang (tag : Datum) (juristischePerson untergegangen : Bool) : Option Bool :=
-  if Datum.lt tag stand17 then none else some (juristischePerson && untergegangen)
+  if Datum.lt tag giltAb17 then none else some (juristischePerson && untergegangen)
 
 example : erlischtMitUntergang ⟨2026, 1, 1⟩ true true = some true ∧ erlischtMitUntergang ⟨2026, 1, 1⟩ false true = some false := by
   decide
@@ -326,7 +327,7 @@ example : erlischtMitUntergang ⟨2026, 1, 1⟩ true true = some true ∧ erlisc
 
 @key p21/abs4 -/
 def anteilVerlangenRechtzeitig (k : Fristkalender) (r : Regel) (faellig verlangt : Datum) : Option Wertung :=
-  if Datum.lt faellig stand18 then none else
+  if Datum.lt faellig giltAb18 || Datum.lt verlangt giltAb18 then none else
     some ((r.ende k (Datum.toTag (Datum.plusMonate faellig 6))).rechtzeitig (Datum.toTag verlangt))
 
 /-- Fällig am 1. März 2026: Der 1. September 2026 ist der letzte Tag. -/

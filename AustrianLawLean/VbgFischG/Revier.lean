@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung, abgerufen am 25. Dezember 2026, § 6 (`LVB40007502`), § 8 (`LVB40007503`), § 9 (`LVB40007504`),
-§ 10 (`LVB40007505`), § 18 (`LVB40007512`), § 25 (`LVB40007526`), § 26 (`LVB40021288`), § 31 (`LVB40021292`); Gesetzesnummer
-`20000571`, ‚Gesetz über die Fischerei in Binnengewässern‘, LGBl Nr 47/2000.
+§ 10 (`LVB40007505`), § 18 (`LVB40007512`), § 25 (`LVB40007526`), § 26 (`LVB40021288`), § 31 (`LVB40021292`); 
+Gesetzesnummer `20000571`, ‚Gesetz über die Fischerei in Binnengewässern‘, LGBl Nr 47/2000.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 6 Abs 1 bis 3:** „Ein Eigenrevier ist festzulegen, wenn Fischgewässer, in denen das Fischereirecht einer oder mehreren Personen
@@ -180,7 +180,7 @@ letzten Tag offen.
 
 @key p8/abs4/satz1 -/
 def vorlageRechtzeitig (k : Fristkalender) (vorlage beginn : Datum) : Option Wertung :=
-  if Datum.lt vorlage inKraft then none else
+  if Datum.lt vorlage inKraft || Datum.lt beginn inKraft then none else
     let t := Datum.toTag (minusMonate beginn 1)
     some ((Ende.aus (Fristfunktion.rueckwaertsBehoerde.ende k (t - 1)).frueh
       (Fristfunktion.rueckwaertsBehoerde.ende k t).spaet).rechtzeitig (Datum.toTag vorlage))
@@ -199,7 +199,7 @@ Monats zählt nicht. Die Frist der Behörde endet nach § 33 Abs 2 AVG am nächs
 @key p8/abs4/satz2
 @key p8/abs4/satz3 -/
 def vertragWirksam (k : Fristkalender) (vorlage : Datum) (beanstandet : Option Datum) (behoben : Bool) : Option Wertung :=
-  if Datum.lt vorlage inKraft then none else some <|
+  if Datum.lt vorlage inKraft || beanstandet.any (fun b => Datum.lt b vorlage) then none else some <|
     match beanstandet with
     | none => ja
     | some b =>
