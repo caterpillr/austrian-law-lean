@@ -24,14 +24,15 @@ theorem tochter_pflegeheim :
   decide
 
 open BgldSHG.Ersatz in
-/-- **Frage:** Das Land Burgenland hat im Jahr 2020 Sozialhilfe an meinen Vater geleistet, der 2023 verstorben
-    ist. Kann das Land im Jahr 2024 noch Kosten von seinen Erben zurückverlangen?
+/-- **Frage:** Das Land Burgenland hat im Jahr 2025 Sozialhilfe an meinen Vater geleistet, der 2028 verstorben
+    ist. Kann das Land im Jahr 2029 noch Kosten von seinen Erben zurückverlangen?
     **Antwort:** Ja, was die Frist betrifft. Gegenüber den Erben gilt die Fünfjahresfrist des § 22 Abs 5 Satz 4,
-    die im Jahr 2024 noch läuft; die Dreijahresfrist gilt für Erben nicht (§ 22 Abs 5 Satz 3). Die Erben haften
+    die im Jahr 2029 noch läuft; die Dreijahresfrist gilt für Erben nicht (§ 22 Abs 5 Satz 3). Die Erben haften
     nur bis zum Wert des Nachlasses (§ 22 Abs 4). Ob ein Anspruch dem Grunde nach besteht (Einkommen, Ausnahmen,
-    Härte), ist hier nicht geprüft. **Annahme:** Jahresgenaue Zählung. -/
-theorem erben_2024 :
-    nochGeltendZuMachen .erbe false 2020 2024 = true := by
+    Härte), ist hier nicht geprüft. Für Hilfe vor dem 1. Oktober 2024 gilt die Antwort nicht (§ 51 Abs 1 Bgld. SHG 2024).
+    **Annahme:** Jahresgenaue Zählung. -/
+theorem erben_2029 :
+    nochGeltendZuMachen .erbe false 2025 2029 = true := by
   decide
 
 /-! ## Niederösterreich: Dreijahresfrist und Geschenke -/
