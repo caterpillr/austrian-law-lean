@@ -1686,7 +1686,15 @@
 | [`GemeindeWahl/Gemeinsam.lean`](AustrianLawLean/GemeindeWahl/Gemeinsam.lean) | § 19a GWO Bgld, § 36 SGWO, § 41 GWO Stmk (Alter am Wahltag, Ausschluss von der Wählbarkeit durch Verurteilung) | `unbedingt_gdw`, `sechs_monate_und_ein_tag`, `kein_ausschluss` |
 | [`GemVBG/Vergleich.lean`](AustrianLawLean/GemVBG/Vergleich.lean) | Vergleich der Kündigungsfristen, Probezeit und Begründungsschwelle der Gemeinde-Vertragsbedienstetengesetze Salzburg, Tirol und Steiermark | `probezeit_unterschied_beispiel`, `befristung_unterschied_beispiel`, `begruendung_schwelle_beispiel` |
 | [`GenG/Genossenschaft.lean`](AustrianLawLean/GenG/Genossenschaft.lean) | §§ 1 bis 4, 24, 27, 33, 76 GenG, § 1 GenRevG, OGH RS0134481 | `nie_mehr_als_hoechstbetrag`, `ausschluss_nur_einlage`, `zweidrittel_strenger_als_einfach`, `ab_vierzig_arbeitnehmern_jaehrliche_revision` |
+| [`GewO/Erloeschen80.lean`](AustrianLawLean/GewO/Erloeschen80.lean) | §§ 80, 83 GewO | `neue_siebenjahresfrist`, `alte_frist_abgelaufen`, `auflassung_erst_rechtskraft` |
+| [`GewO/Gastgarten76a.lean`](AustrianLawLean/GewO/Gastgarten76a.lean) | § 76a GewO, VwGH Ra 2014/04/0005 | `strassengarten_bis_23`, `plaetze_grenze`, `ohne_voraussetzungen_keine_erlaubnis` |
+| [`GewO/Genehmigung77.lean`](AustrianLawLean/GewO/Genehmigung77.lean) | §§ 77, 78 GewO | `drei_jahre_ab_zustellung`, `feinstaub_35_36`, `gefaehrdung_und_belaestigung` |
+| [`GewO/Genehmigungspflicht74.lean`](AustrianLawLean/GewO/Genehmigungspflicht74.lean) | §§ 74, 75, 76, 76b, 80a, 81 Abs 1 bis 4 GewO | `eignung_genuegt`, `gast_kein_nachbar`, `hotel_fuer_gaeste`, `wertminderung_keine_gefaehrdung`, `veranstaltung_laenger` |
 | [`GewO/Gewerbe.lean`](AustrianLawLean/GewO/Gewerbe.lean) | §§ 1, 2, 5, 13, 16, 94, 339 GewO, VwGH Ra 2024/04/0338 | `ausschluss_geht_vor`, `freies_gewerbe_nur_anmeldung`, `grenze_drei_monate` |
+| [`GewO/IppcAnlage77a.lean`](AustrianLawLean/GewO/IppcAnlage77a.lean) | §§ 71c, 77a, 77b, 81a, 81b, 81c, 81d, 82a, 83a GewO | `wesentlich_oder_anzeige`, `vier_jahre_anpassung`, `neun_monate` |
+| [`GewO/KundenUndLaerm72.lean`](AustrianLawLean/GewO/KundenUndLaerm72.lean) | §§ 72, 73, 73a GewO | `achtzig_db_grenze`, `alte_regeln_weiter` |
+| [`GewO/Nachtraeglich79.lean`](AustrianLawLean/GewO/Nachtraeglich79.lean) | §§ 79, 79a, 79b, 79c, 79d GewO | `zugezogene_nur_gefahr`, `zugezogene_kein_antrag`, `uebernahme_fuenf_statt_drei`, `zusammen_hoechstens_fuenf` |
+| [`GewO/Pruefung82b.lean`](AustrianLawLean/GewO/Pruefung82b.lean) | §§ 82, 82b, 82c, 84 GewO | `sechs_oder_fuenf`, `register_befreit`, `uebermittelt_statt_vor_ort` |
 | [`GGG/Akteneinsicht.lean`](AustrianLawLean/GGG/Akteneinsicht.lean) | § 29a GGG | `ggg29a_akteneinsicht` |
 | [`GGG/Bemessung.lean`](AustrianLawLean/GGG/Bemessung.lean) | §§ 14–17 und 29 GGG, VwGH Ra 2024/16/0023 | `ggg15_teil_gegen_jn`, `ggg14_reihenfolge` |
 | [`GGG/Eintragungsgebuehr.lean`](AustrianLawLean/GGG/Eintragungsgebuehr.lean) | TP 9 lit b, §§ 26, 26a GGG | `pfandrecht_teurer_als_eigentum`, `beguenstigt_nie_teurer`, `eigentumsgebuehr_monoton` |

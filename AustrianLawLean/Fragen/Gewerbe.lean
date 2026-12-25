@@ -1,4 +1,8 @@
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Gastgarten76a
+import AustrianLawLean.GewO.Genehmigungspflicht74
+import AustrianLawLean.GewO.Nachtraeglich79
+import AustrianLawLean.GewO.Erloeschen80
 import AustrianLawLean.UStG.Kleinunternehmer
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.Maengelruege
@@ -90,6 +94,46 @@ theorem frage_maengelruege :
     folge { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 10 14 = .ansprueche_erhalten ∧
     folge { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 20 14 = .ansprueche_verloren ∧
     folge { beideUnternehmer := false } 20 14 = .keineRuegeobliegenheit := by
+  decide
+
+/-! ## Betriebsanlagen -/
+
+open GewO.Gastgarten76a in
+/-- **Frage:** Darf der Gastgarten unter meiner Wohnung bis 23 Uhr offen haben?
+    **Antwort:** Ja, ohne eigene Genehmigung, wenn er an der Straße liegt und weitere Bedingungen erfüllt. Er darf höchstens 75 Plätze haben, nur Speisen und Getränke anbieten, und lautes Reden, Singen und
+    Musizieren müssen verboten und angeschlagen sein. Außerdem dürfen keine unzumutbaren Störungen zu erwarten sein. Im Innenhof ist schon um 22 Uhr Schluss. Ihre Gemeinde kann für das Gebiet andere
+    Zeiten festlegen. -/
+theorem frage_gastgarten_bis_23 :
+    betrieb ⟨2026, 12, 25⟩ musterGarten none 480 1380 .nein = some .genehmigungsfrei ∧
+    betrieb ⟨2026, 12, 25⟩ { musterGarten with strassenlage := false } none 540 1380 .ja = some .genehmigungErforderlich ∧
+    betrieb ⟨2026, 12, 25⟩ { musterGarten with plaetze := 76 } none 480 1380 .nein = some .keineBefreiungNach76a := by
+  decide
+
+open GewO.Genehmigungspflicht74 in
+/-- **Frage:** Ich ersetze in meinem genehmigten Geschäft eine alte Maschine durch eine gleichartige neue. Brauche ich eine neue Genehmigung?
+    **Antwort:** Nein, wenn die neue Maschine demselben Zweck dient und nicht wesentlich anders auf die Umgebung wirkt. Wirkt sie deutlich anders, etwa lauter, kann eine Genehmigung nötig sein. -/
+theorem frage_neue_maschine :
+    aenderungGenehmigungspflichtig ⟨2026, 12, 25⟩ true .ja (.gleichartigerErsatz .ja .ja) = some .nein ∧
+    aenderungGenehmigungspflichtig ⟨2026, 12, 25⟩ true .ja (.gleichartigerErsatz .ja .nein) = some .ja := by
+  decide
+
+open GewO.Nachtraeglich79 in
+/-- **Frage:** Ich bin neben eine schon genehmigte Fabrik gezogen, und sie ist mir zu laut. Kann ich strengere Auflagen beantragen?
+    **Antwort:** Nein, den Antrag können nur Personen stellen, die schon bei der Genehmigung Nachbarn waren. Die Behörde kann aber selbst einschreiten. Zu Ihren Gunsten schreibt sie vor allem dann etwas
+    vor, wenn Ihr Leben oder Ihre Gesundheit gefährdet sind. -/
+theorem frage_zugezogen_laerm :
+    nachbarAntragZulaessig ⟨2026, 12, 25⟩ .ja false = some .nein ∧
+    zugunstenZugezogener ⟨2026, 12, 25⟩ .ja .nein .nein = some .ja ∧
+    zugunstenZugezogener ⟨2026, 12, 25⟩ .nein .nein .ja = some .nein := by
+  decide
+
+open GewO.Erloeschen80 in
+/-- **Frage:** Meine genehmigte Werkstatt steht seit sechs Jahren völlig still. Gilt die Genehmigung noch?
+    **Antwort:** Nein. Bis Oktober 2026 erlosch sie nach mehr als fünf Jahren Stillstand, und diese Zeit war damals schon abgelaufen. Die neue Frist von sieben Jahren macht sie nicht wieder lebendig. Das
+    gilt, wenn alle für den Betrieb wichtigen Teile der Anlage stillstanden. -/
+theorem frage_werkstatt_leer :
+    erloschenWegenUnterbrechung ⟨2026, 12, 25⟩ ⟨2020, 12, 20⟩ true = some .ja ∧
+    erloschenWegenUnterbrechung ⟨2026, 12, 25⟩ ⟨2020, 12, 20⟩ false = some .nein := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe
