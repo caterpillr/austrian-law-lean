@@ -4437,6 +4437,7 @@ import AustrianLawLean.UGB.HavereiVerteilung
 import AustrianLawLean.UGB.Investitionsersatz
 import AustrianLawLean.UGB.Jahresabschluss
 import AustrianLawLean.UGB.JahresabschlussGliederung
+import AustrianLawLean.UGB.JahresabschlussPandemie
 import AustrianLawLean.UGB.KommanditistAnmeldungKontrolle
 import AustrianLawLean.UGB.KommissionHaftungForderungen
 import AustrianLawLean.UGB.KommissionProvisionPfandrecht

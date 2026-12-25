@@ -257,7 +257,7 @@ def imRahmen (r : Rahmen) (betrag : Nat) : Bool := decide (r.untergrenze ≤ bet
 def grundrahmen (klasse : Klasse) : Rahmen :=
   if klasse == Klasse.kleinst then ⟨35000, 180000⟩ else ⟨70000, 360000⟩
 
-/-- § 283 Abs 1 Satz 2: Die Zwangsstrafe ist nach Ablauf der Offenlegungsfrist zu verhängen: Die Frist ist abgelaufen, wenn eine Einreichung am betrachteten Tag nicht mehr rechtzeitig wäre (`einreichungRechtzeitig`, neun Monate nach dem Stichtag).
+/-- § 283 Abs 1 Satz 2: Die Zwangsstrafe ist nach Ablauf der Offenlegungsfrist zu verhängen: Die Frist ist abgelaufen, wenn eine Einreichung am betrachteten Tag nicht mehr rechtzeitig wäre (`einreichungRechtzeitig`, neun Monate nach dem Stichtag, in der Pandemie länger).
     @key 10001702/p283/abs1/satz2 -/
 def fristAbgelaufen (stichtag heute : Datum) : Wertung := Wertung.nicht (einreichungRechtzeitig stichtag heute)
 
