@@ -1,10 +1,10 @@
 import AustrianLawLean.KtnStrG.Enteignung
 
 /-!
-# Kärntner Straßengesetz 2017: Pflanzungen, Straßenwasser, Straßenbeitrag, Bausperre und Elementarereignisse (§§ 23, 41, 42, 45, 46, 51)
+# Kärntner Straßengesetz 2017: Pflanzungen, Straßenwasser, Straßenbeitrag, Bausperre und Elementarereignisse (§§ 23, 41, 42, 45, 51)
 
 Fassung: RIS, Landesrecht Kärnten, Stichtag 25. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000303. § 23 `LKT40016639` (gültig ab
-1. 1. 2022), § 41 `LKT40011374`, § 46 `LKT40011379` und § 51 `LKT40011384` (ab 10. 3. 2017), § 42 `LKT40018192` und § 45 `LKT40018193`
+1. 1. 2022), § 41 `LKT40011374` und § 51 `LKT40011384` (ab 10. 3. 2017), § 42 `LKT40018192` und § 45 `LKT40018193`
 (ab 1. 7. 2023).
 Zitate (RIS, Landesrecht Kärnten):
 * **§ 23 Abs 2:** „Die Summe der Straßenbeiträge darf 40 vH der für die Aufschließung erforderlichen Herstellungskosten einschließlich der Grunderwerbskosten nicht überschreiten.“
@@ -22,7 +22,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-VwGH-Rechtssätze, RIS-Normsuche vom 25. 12. 2026: `LStG Krnt 2017` §§ 23, 42 und 51 je 0 Treffer; §§ 41, 45 und 46 nicht abgefragt.
+VwGH-Rechtssätze, RIS-Normsuche vom 25. 12. 2026: `LStG Krnt 2017` §§ 23, 42 und 51 je 0 Treffer; §§ 41 und 45 nicht abgefragt.
 OGH, VfGH und Entscheidungstexte nicht abgefragt.
 
 ## Geltungsbeginn
@@ -34,8 +34,9 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none` (Daten oben); früh
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * **§ 51 Abs 2 („in diesem Fall“):** Der Satz über die Obstbäume folgt auf den Satz über Sichtbehinderung und Schneeverwehungen. Das
   Modell liest „in diesem Fall“ als diesen Fall; bei Ästen, die nur in die Straße ragen (Satz 1), gibt es nach Satz 1 keine Entschädigung.
-* **§ 42 Abs 1:** Ob die Duldung von Gräben auch ohne „empfindliche Einbuße“ gegen Entschädigung besteht oder ob es die Entschädigung nur
-  bei Einbuße gibt, liest das Modell so: Die Duldung besteht, die Entschädigung nur bei Einbuße.
+* **Gräben ohne „empfindliche Einbuße“ (§ 42 Abs 1):** Der Satz kann heißen, dass Gräben nur bei einer Einbuße geduldet werden
+  müssen, dass sie stets gegen Entschädigung zu dulden sind oder dass es die Entschädigung nur bei Einbuße gibt. Das Modell nimmt die
+  Duldung an (**Lesart**) und lässt die Entschädigung ohne Einbuße offen; bei Einbuße gebührt sie.
 
 ## Befunde
 
@@ -47,12 +48,13 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none` (Daten oben); früh
 
 * § 23 Abs 1, 3, 4, 6, 7 Satz 2 (Ermächtigung, Beitragspflichtige, dingliche Wirkung; die Verordnung selbst), Abs 8 Zinssatz im Einzelnen.
 * § 41 Abs 2 Satz 1 (Erforderlichkeit als Wertung), Abs 3, 4 und 6 (Auflage sechs Wochen, Kundmachung, Beseitigung).
-* § 42 Abs 2 und 3; § 45 Abs 1 Sätze 1, 2 und 4, Abs 2 und 3 im Einzelnen (nur die Entbehrlichkeit und die Preisbedingung).
+* §§ 43 und 44 (Befugnisse der Straßenverwaltung, Grundstreifen und Pflanzungen der Anrainer zu benützen; § 43 nennt einen Streifen von
+  1 m); § 42 Abs 2 und 3; § 45 Abs 1 Sätze 1, 2 und 4, Abs 2 und 3 im Einzelnen (nur die Entbehrlichkeit und die Preisbedingung).
 * § 46 Abs 1 (Festsetzung der Vergütung) und Abs 2 Sätze 3 bis 5; die Höhe aller Entschädigungen.
 * § 51 Abs 1 Satz 3 (hochwüchsige Kulturpflanzen), Abs 2 Satz 5 (fachgerechter Schnitt), Abs 3 Sätze 2 und 3 (Forstrecht).
 -/
 
--- Modultabelle: §§ 23, 41, 42, 45, 46, 51 Kärntner Straßengesetz 2017 (Pflanzabstand und Überhang, Straßenwasser, Straßenbeitrag, Bausperre, Leistungen bei Elementarereignissen) | `strassenbeitraege_hoechstens`, `ueberhang_ohne_entschaedigung`
+-- Modultabelle: §§ 23, 41, 42, 45, 51 Kärntner Straßengesetz 2017 (Pflanzabstand und Überhang, Straßenwasser, Straßenbeitrag, Bausperre, Leistungen bei Elementarereignissen) | `strassenbeitraege_hoechstens`, `ueberhang_ohne_entschaedigung`
 
 namespace AustrianLawLean.KtnStrG.Pflichten
 
@@ -62,7 +64,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
 open AustrianLawLean.KtnStrG.Enteignung (bisEnde)
 
-/-- Inkrafttreten K-StrG 2017 (§§ 41, 46, 51). -/
+/-- Inkrafttreten K-StrG 2017 (§§ 41, 51). -/
 def ab2017 : Datum := ⟨2017, 3, 10⟩
 /-- Inkrafttreten § 23 in der geltenden Fassung. -/
 def ab23 : Datum := ⟨2022, 1, 1⟩
@@ -102,11 +104,11 @@ def pflanzung (tag : Datum) (ueberregionalerRadweg zustimmung : Bool) (abstandCm
 def zustimmungZuErteilen (tag : Datum) (sicherheit verkehr entwicklung : Wertung) : Option Wertung :=
   seit ab2017 tag (Wertung.nicht (Wertung.oder sicherheit (Wertung.oder verkehr entwicklung)))
 
-/-- **§ 51 Abs 1 Satz 2**: Hecken dürfen die Straße um höchstens 100 cm überragen und den Luftdurchzug nicht behindern. „überragen“ wird
+/-- **§ 51 Abs 1 Satz 2 und Abs 4** (für überregionale Radverkehrswege `some none`: § 51 gilt nicht): Hecken dürfen die Straße um höchstens 100 cm überragen und den Luftdurchzug nicht behindern. „überragen“ wird
     als Höhe über der Straßenfläche gelesen (**Lesart**; gemeint sein könnte auch das Hineinragen).
     @key 20000303/p51/abs1/satz2 -/
-def heckeZulaessig (tag : Datum) (ueberragtCm : Nat) (luftdurchzugBehindert : Bool) : Option Bool :=
-  seit ab2017 tag (decide (ueberragtCm ≤ 100) && !luftdurchzugBehindert)
+def heckeZulaessig (tag : Datum) (ueberregionalerRadweg : Bool) (ueberragtCm : Nat) (luftdurchzugBehindert : Bool) : Option (Option Bool) :=
+  seit ab2017 tag (if ueberregionalerRadweg then none else some (decide (ueberragtCm ≤ 100) && !luftdurchzugBehindert))
 
 /-- Warum die Straßenverwaltung Rückschnitt oder Beseitigung verlangt. -/
 inductive Anlass where
@@ -116,18 +118,18 @@ inductive Anlass where
   | sichtOderSchnee
   deriving DecidableEq, Repr
 
-/-- **§ 51 Abs 2 Satz 3**: Gebührt Entschädigung für die verlangte Maßnahme? Nur im Fall des Satzes 2 und nur bei Obstbäumen.
+/-- **§ 51 Abs 2 Satz 3 und Abs 4** (für überregionale Radverkehrswege `some none`): Gebührt Entschädigung für die verlangte Maßnahme? Nur im Fall des Satzes 2 und nur bei Obstbäumen.
     @key 20000303/p51/abs2/satz1
     @key 20000303/p51/abs2/satz2
     @key 20000303/p51/abs2/satz3 -/
-def entschaedigungRueckschnitt (tag : Datum) (a : Anlass) (obstbaum : Bool) : Option Bool :=
-  seit ab2017 tag (match a with | .ragtHinein => false | .sichtOderSchnee => obstbaum)
+def entschaedigungRueckschnitt (tag : Datum) (ueberregionalerRadweg : Bool) (a : Anlass) (obstbaum : Bool) : Option (Option Bool) :=
+  seit ab2017 tag (if ueberregionalerRadweg then none else some (match a with | .ragtHinein => false | .sichtOderSchnee => obstbaum))
 
 /-- **§ 51 Abs 3 Satz 1**: Kann die Straßenverwaltung Auslichten oder eine Betriebsweise für den Wald verlangen? Nur innerhalb von 400 cm
-    vom äußeren Straßenrand und wenn Straßenerhaltung oder Verkehr es erfordern.
+    vom äußeren Straßenrand und wenn Straßenerhaltung oder Verkehr es erfordern, nicht an überregionalen Radverkehrswegen (Abs 4).
     @key 20000303/p51/abs3/satz1 -/
-def waldAuslichtenVerlangbar (tag : Datum) (abstandCm : Nat) (erforderlich : Wertung) : Option Wertung :=
-  seit ab2017 tag (if abstandCm ≤ 400 then erforderlich else .nein)
+def waldAuslichtenVerlangbar (tag : Datum) (ueberregionalerRadweg : Bool) (abstandCm : Nat) (erforderlich : Wertung) : Option Wertung :=
+  seit ab2017 tag (if !ueberregionalerRadweg ∧ abstandCm ≤ 400 then erforderlich else .nein)
 
 /-! ## Straßenwasser (§ 42) -/
 
@@ -156,22 +158,23 @@ def wasserDuldung (tag : Datum) (e : Einwirkung) (empfindlicheEinbusse : Wertung
     | .wasserUndSchnee => .ohneEntschaedigung
     | .graeben => match empfindlicheEinbusse with
       | .ja => .gegenEntschaedigung
-      | .nein => .ohneEntschaedigung
-      | .offen => .entschaedigungOffen)
+      | _ => .entschaedigungOffen)
 
 /-! ## Elementarereignisse (§§ 45, 46) -/
 
 /-- **§ 45 Abs 1 Satz 3**: Muss der Besitzer das Fahrzeug oder Zugtier beistellen? Nur auf Aufforderung des Bürgermeisters, wenn die
-    Arbeiten unaufschiebbar sind und es für den eigenen Betrieb entbehrlich ist. Gegen Vergütung.
+    Arbeiten unaufschiebbar sind und es für den eigenen Betrieb entbehrlich ist. `elementarNotfall` fasst Satz 1 zusammen: Die Straße ist
+    durch ein Elementarereignis beschädigt oder unbenützbar, sofortige Maßnahmen sind nötig und mit den gewöhnlichen Mitteln der
+    Straßenverwaltung nicht ausführbar, die Arbeiten also unaufschiebbar. Gegen Vergütung.
     @key 20000303/p45/abs1/satz3 -/
-def fahrzeugBeistellen (tag : Datum) (aufgefordert unaufschiebbar : Bool) (entbehrlich : Wertung) : Option Wertung :=
-  seit ab2023 tag (if aufgefordert ∧ unaufschiebbar then entbehrlich else .nein)
+def fahrzeugBeistellen (tag : Datum) (aufgefordert elementarNotfall : Bool) (entbehrlich : Wertung) : Option Wertung :=
+  seit ab2023 tag (if aufgefordert ∧ elementarNotfall then entbehrlich else .nein)
 
 /-- **§ 45 Abs 2 Satz 1**: Baustoffe sind nur beizustellen, wenn sie am Schadensort nicht zu angemessenen Preisen im freien Verkehr
-    erhältlich sind.
+    erhältlich sind (`elementarNotfall` wie bei `fahrzeugBeistellen`).
     @key 20000303/p45/abs2/satz1 -/
-def baustoffeBeistellen (tag : Datum) (aufgefordert unaufschiebbar : Bool) (amOrtZuAngemessenenPreisen : Wertung) : Option Wertung :=
-  seit ab2023 tag (if aufgefordert ∧ unaufschiebbar then Wertung.nicht amOrtZuAngemessenenPreisen else .nein)
+def baustoffeBeistellen (tag : Datum) (aufgefordert elementarNotfall : Bool) (amOrtZuAngemessenenPreisen : Wertung) : Option Wertung :=
+  seit ab2023 tag (if aufgefordert ∧ elementarNotfall then Wertung.nicht amOrtZuAngemessenenPreisen else .nein)
 
 /-! ## Straßenbeitrag (§ 23) -/
 
@@ -244,10 +247,11 @@ theorem strassenbeitraege_hoechstens (kosten gesamt : Nat) (h0 : 0 < gesamt) (fl
 
 /-- **Für den Rückschnitt eines hineinragenden Astes gibt es nie Entschädigung, auch nicht beim Obstbaum.** -/
 theorem ueberhang_ohne_entschaedigung (tag : Datum) (h : tag.lt ab2017 = false) (o : Bool) :
-    entschaedigungRueckschnitt tag .ragtHinein o = some false := by
+    entschaedigungRueckschnitt tag false .ragtHinein o = some (some false) := by
   simp [entschaedigungRueckschnitt, seit, h]
 
-/-- **Abfluss und Schnee von der Straße sind stets ohne Entschädigung zu dulden.** -/
+/-- **Abfluss und Schnee von der Straße sind ohne Entschädigung zu dulden.** Für Eisenbahn- und Luftfahrtgrundstücke gelten nach § 42 Abs 3
+    eigene Vorschriften; die Funktion ist für sie nicht gedacht. -/
 theorem wasser_und_schnee_ohne_entschaedigung (tag : Datum) (h : tag.lt ab2023 = false) (e : Wertung) :
     wasserDuldung tag .wasserUndSchnee e = some .ohneEntschaedigung := by
   simp [wasserDuldung, seit, h]
@@ -256,11 +260,14 @@ example : pflanzung ⟨2026, 1, 1⟩ false false 400 = some .erlaubt ∧ pflanzu
     pflanzung ⟨2026, 1, 1⟩ false true 100 = some .erlaubtMitZustimmung ∧ pflanzung ⟨2026, 1, 1⟩ true false 0 = some .nichtErfasst ∧
     pflanzung ⟨2017, 3, 9⟩ false false 400 = none ∧ zustimmungZuErteilen ⟨2026, 1, 1⟩ .nein .nein .nein = some .ja ∧
     zustimmungZuErteilen ⟨2026, 1, 1⟩ .nein .ja .nein = some .nein := by decide
-example : heckeZulaessig ⟨2026, 1, 1⟩ 100 false = some true ∧ heckeZulaessig ⟨2026, 1, 1⟩ 101 false = some false ∧
-    heckeZulaessig ⟨2026, 1, 1⟩ 0 true = some false ∧ entschaedigungRueckschnitt ⟨2026, 1, 1⟩ .sichtOderSchnee true = some true ∧
-    entschaedigungRueckschnitt ⟨2026, 1, 1⟩ .sichtOderSchnee false = some false ∧
-    waldAuslichtenVerlangbar ⟨2026, 1, 1⟩ 400 .ja = some .ja ∧ waldAuslichtenVerlangbar ⟨2026, 1, 1⟩ 401 .ja = some .nein := by decide
-example : wasserDuldung ⟨2026, 1, 1⟩ .graeben .ja = some .gegenEntschaedigung ∧ wasserDuldung ⟨2026, 1, 1⟩ .graeben .nein = some .ohneEntschaedigung ∧
+example : heckeZulaessig ⟨2026, 1, 1⟩ false 100 false = some (some true) ∧ heckeZulaessig ⟨2026, 1, 1⟩ false 101 false = some (some false) ∧
+    heckeZulaessig ⟨2026, 1, 1⟩ false 0 true = some (some false) ∧ heckeZulaessig ⟨2026, 1, 1⟩ true 200 true = some none ∧
+    entschaedigungRueckschnitt ⟨2026, 1, 1⟩ false .sichtOderSchnee true = some (some true) ∧
+    entschaedigungRueckschnitt ⟨2026, 1, 1⟩ false .sichtOderSchnee false = some (some false) ∧
+    entschaedigungRueckschnitt ⟨2026, 1, 1⟩ true .sichtOderSchnee true = some none ∧
+    waldAuslichtenVerlangbar ⟨2026, 1, 1⟩ false 400 .ja = some .ja ∧ waldAuslichtenVerlangbar ⟨2026, 1, 1⟩ false 401 .ja = some .nein ∧
+    waldAuslichtenVerlangbar ⟨2026, 1, 1⟩ true 100 .ja = some .nein := by decide
+example : wasserDuldung ⟨2026, 1, 1⟩ .graeben .ja = some .gegenEntschaedigung ∧ wasserDuldung ⟨2026, 1, 1⟩ .graeben .nein = some .entschaedigungOffen ∧
     wasserDuldung ⟨2026, 1, 1⟩ .graeben .offen = some .entschaedigungOffen ∧ wasserDuldung ⟨2023, 6, 30⟩ .graeben .ja = none ∧
     fahrzeugBeistellen ⟨2026, 1, 1⟩ true true .ja = some .ja ∧ fahrzeugBeistellen ⟨2026, 1, 1⟩ false true .ja = some .nein ∧
     fahrzeugBeistellen ⟨2026, 1, 1⟩ true true .nein = some .nein ∧ baustoffeBeistellen ⟨2026, 1, 1⟩ true true .ja = some .nein ∧
@@ -278,7 +285,7 @@ example : bausperreGilt ⟨2024, 5, 6⟩ 0 false ⟨2029, 5, 5⟩ = some .ja ∧
     bausperreGilt ⟨2024, 5, 6⟩ 6 false ⟨2029, 5, 7⟩ = none ∧ bausperreGilt ⟨2024, 5, 6⟩ 0 true ⟨2025, 1, 1⟩ = some .nein := by decide +kernel
 example : ([500, 1500].map (fun f => hoechstsummeCent 10000000 * f / 2000)).sum ≤ 10000000 * 40 / 100 :=
   strassenbeitraege_hoechstens 10000000 2000 (by decide) [500, 1500] (by decide)
-example : entschaedigungRueckschnitt ⟨2026, 4, 1⟩ .ragtHinein true = some false := ueberhang_ohne_entschaedigung _ (by decide) true
+example : entschaedigungRueckschnitt ⟨2026, 4, 1⟩ false .ragtHinein true = some (some false) := ueberhang_ohne_entschaedigung _ (by decide) true
 example : wasserDuldung ⟨2026, 4, 1⟩ .wasserUndSchnee .ja = some .ohneEntschaedigung := wasser_und_schnee_ohne_entschaedigung _ (by decide) .ja
 
 end AustrianLawLean.KtnStrG.Pflichten

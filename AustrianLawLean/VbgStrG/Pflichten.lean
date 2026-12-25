@@ -45,7 +45,7 @@ als eigenes Dokument; sie ist nicht ausgewertet. Nach § 65 Abs 2 sind am 31. 12
 * § 21 Abs 1 (Verordnung, Umgrenzung des Gebiets, Erschließungsvorteil: Eingabe) und die dingliche Wirkung.
 * § 38 Abs 1 bis 6 und 8, § 39 Abs 1 und 2 (Bau- und Erhaltungspflichten); § 38 Abs 7 ab Satz 2 (Festsetzung: wie
   `VbgStrG.Enteignung.festsetzungRechtzeitig`).
-* Die Höhe der Entschädigungen nach §§ 44 und 46; § 46 Abs 3 Satz 2 (Bedingungen), Abs 4 letzter Satz (Vorkehrungen an Gebäuden) und
+* Die Entschädigungsansprüche nach § 44 Abs 1 (samt den Fristen Sätze 4 und 5) und Abs 3 Satz 2; die Höhe der Entschädigungen nach §§ 44 und 46; § 46 Abs 3 Satz 2 (Bedingungen), Abs 4 letzter Satz (Vorkehrungen an Gebäuden) und
   Abs 5 (Beseitigungsauftrag).
 * Die Ermessensübung der Behörde („kann“) nach §§ 42, 44 Abs 1 und 45 Abs 2; Zwangsbefugnisse nach § 61.
 * § 62 Abs 1 lit b bis f und h bis o im Einzelnen: Die Funktion `strafbar` nimmt die Übertretung als Tatsache; nur das Verschulden bei
@@ -124,7 +124,8 @@ def entfernungVerlangbar (tag : Datum) (ausserhalbOrtsgebiet : Bool) (notwendig 
   seit ab2014 tag (if ausserhalbOrtsgebiet then notwendig else .nein)
 
 /-- **§ 44 Abs 3 Satz 3**: Gebührt Schadenersatz für Schäden durch die Schneeräumung an einer Einfriedung, deren Entfernung verlangt wurde?
-    `false`: wenn sie trotz (berechtigten) Verlangens stehen blieb. Sonst sagt der Satz nichts (`none`).
+    `some (some true)` (der Ersatz entfällt): wenn sie trotz (berechtigten) Verlangens stehen blieb. Sonst sagt der Satz nichts
+    (`some none`).
     @key 20000752/p44/abs3/satz3 -/
 def schneeschadenErsatzEntfaellt (tag : Datum) (berechtigtVerlangt entfernt : Bool) : Option (Option Bool) :=
   seit ab2014 tag (if berechtigtVerlangt && !entfernt then some true else none)
@@ -132,8 +133,8 @@ def schneeschadenErsatzEntfaellt (tag : Datum) (berechtigtVerlangt entfernt : Bo
 /-- Die vier Duldungen des § 46 Abs 1. -/
 inductive Duldung where
   /-- lit a: Bau- oder Abraummaterial lagern; `breiteCm` Breite des Streifens, `strasseUngeeignet`: Ablagerung auf der Straße ohne
-      erhebliche Beeinträchtigung nicht möglich. -/
-  | material (breiteCm : Nat) (strasseUngeeignet : Bool)
+      erhebliche Beeinträchtigung nicht möglich; `voruebergehend`: nur vorübergehend. -/
+  | material (breiteCm : Nat) (strasseUngeeignet voruebergehend : Bool)
   /-- lit b: Niederschlagswasser und Ableitungsanlagen. -/
   | wasser (bebautImOrtsgebiet : Bool)
   /-- lit c: Schnee mit Streumitteln. -/
@@ -147,7 +148,7 @@ inductive Duldung where
     @key 20000752/p46/abs1 -/
 def muessenDulden (tag : Datum) (d : Duldung) (andereVerkehrsanlagen : Bool) : Option Bool :=
   seit ab46 tag (!andereVerkehrsanlagen && match d with
-    | .material breite ungeeignet => decide (breite ≤ 200) && ungeeignet
+    | .material breite ungeeignet voruebergehend => decide (breite ≤ 200) && ungeeignet && voruebergehend
     | .wasser bebaut => !bebaut
     | .schnee => true
     | .gelaender => true)
@@ -248,8 +249,9 @@ example : beseitigungMoeglich ⟨2026, 1, 1⟩ false true .ja .nein = some .ja �
     entfernungVerlangbar ⟨2026, 1, 1⟩ false .ja = some .nein ∧ entfernungVerlangbar ⟨2026, 1, 1⟩ true .ja = some .ja ∧
     schneeschadenErsatzEntfaellt ⟨2026, 1, 1⟩ true false = some (some true) ∧
     schneeschadenErsatzEntfaellt ⟨2026, 1, 1⟩ true true = some none := by decide
-example : muessenDulden ⟨2026, 1, 1⟩ (.material 200 true) false = some true ∧ muessenDulden ⟨2026, 1, 1⟩ (.material 201 true) false = some false ∧
-    muessenDulden ⟨2026, 1, 1⟩ (.material 100 false) false = some false ∧ muessenDulden ⟨2026, 1, 1⟩ (.wasser false) false = some true ∧
+example : muessenDulden ⟨2026, 1, 1⟩ (.material 200 true true) false = some true ∧ muessenDulden ⟨2026, 1, 1⟩ (.material 201 true true) false = some false ∧
+    muessenDulden ⟨2026, 1, 1⟩ (.material 100 false true) false = some false ∧
+    muessenDulden ⟨2026, 1, 1⟩ (.material 100 true false) false = some false ∧ muessenDulden ⟨2026, 1, 1⟩ (.wasser false) false = some true ∧
     muessenDulden ⟨2026, 1, 1⟩ .schnee false = some true ∧ muessenDulden ⟨2026, 1, 1⟩ .gelaender true = some false ∧
     muessenDulden ⟨2014, 9, 9⟩ .schnee false = none := by decide
 example : entschaedigungNachEinbusse ⟨2026, 1, 1⟩ .ja = some .ja ∧ zustimmungNoetig ⟨2026, 1, 1⟩ .nein .ja = some .ja ∧

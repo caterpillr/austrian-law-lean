@@ -45,7 +45,7 @@ begonnen haben; gefragt wird nur, wie heute zu entscheiden ist.
 
 ## Befunde
 
-* **Ohne Ersitzung: Am gewidmeten Straßengrund kann niemand Eigentum ersitzen, gleich wie lange (`ersitzung_ausgeschlossen`).**
+* **Am ausdrücklich gewidmeten Straßengrund kann während der Widmung niemand Eigentum ersitzen (`ersitzung_ausgeschlossen`).**
 * **Die stillschweigende Widmung braucht alle vier Voraussetzungen; 29 Jahre reichen nie (`unter_dreissig_jahren_keine_widmung`).**
 
 ## Nicht modelliert
@@ -88,7 +88,8 @@ inductive Widmung where
   | stillschweigend
   deriving DecidableEq, Repr
 
-/-- **§ 2 Abs 4 Satz 2**: Kann Eigentum am Straßengrund ersessen werden? Bei Straßen nach lit a nie. Für lit b sagt der Satz nichts
+/-- **§ 2 Abs 4 Satz 2**: Kann Eigentum am Straßengrund ersessen werden, solange die Straße gewidmet ist? Bei Straßen nach lit a nicht. Ob eine
+    vor der Widmung vollendete Ersitzung wirkt, sagt der Satz nicht. Für lit b sagt der Satz nichts
     (`none`).
     @key 20000303/p2/abs4/satz2 -/
 def ersitzbar (tag : Datum) (w : Widmung) : Option (Option Bool) :=
@@ -116,6 +117,7 @@ inductive Gruppe where
   | landesstrasse
   | gemeindestrasse
   | verbindungsstrasse
+  | eisenbahnzufahrtsstrasse
   deriving DecidableEq, Repr
 
 /-- Wer eine Wintersperre verfügt. -/
@@ -124,11 +126,13 @@ inductive Organ where
   | buergermeister
   deriving DecidableEq, Repr
 
-/-- **§ 35 Abs 1 Satz 1 und 2**: Zuständigkeit für die Wintersperre.
+/-- **§ 35 Abs 1 Satz 1 und 2**: Zuständigkeit für die Wintersperre; für Eisenbahnzufahrtsstraßen nennt Abs 1 keine (`none`).
     @key 20000303/p35/abs1/satz2 -/
-def wintersperreOrgan : Gruppe → Organ
-  | .landesstrasse => .landesregierung
-  | _ => .buergermeister
+def wintersperreOrgan : Gruppe → Option Organ
+  | .landesstrasse => some .landesregierung
+  | .gemeindestrasse => some .buergermeister
+  | .verbindungsstrasse => some .buergermeister
+  | .eisenbahnzufahrtsstrasse => none
 
 /-- **§ 35 Abs 1 Satz 1**: Darf die Straße im Winter gesperrt werden? Beides: kein erheblicher Verkehr (`verkehr` verneint) und
     unverhältnismäßig hohe Räumkosten.
@@ -197,9 +201,13 @@ def abzweigungZustimmbar (tag : Datum) (o : Ort) (keineNachteile nurUeberB : Wer
     | .landesstrasseBAusserorts => if traegtKosten then Wertung.und nurUeberB keineNachteile else .nein)
 
 /-- **§ 55 Abs 2 und 5**: Ist die Zustimmung der Straßenverwaltung nötig? Für eine neue Abzweigung und für jede Änderung in der Art der
-    Benützung einer bestehenden.
+    Benützung einer bestehenden. `baulicheAbaenderungLandesstrasseB`: bauliche Abänderung eines Anschlusses an eine Landesstraße B
+    außerhalb des Ortsgebiets, für die Abs 4 Satz 2 gilt (dann mit `abzweigungZustimmbar` zu prüfen). `false` heißt nur, dass § 55 keine
+    Zustimmung verlangt.
+    @key 20000303/p55/abs4/satz2
     @key 20000303/p55/abs5 -/
-def abzweigungZustimmungNoetig (tag : Datum) (neu benuetzungGeaendert : Bool) : Option Bool := seit ab2017 tag (neu || benuetzungGeaendert)
+def abzweigungZustimmungNoetig (tag : Datum) (neu benuetzungGeaendert baulicheAbaenderungLandesstrasseB : Bool) : Option Bool :=
+  seit ab2017 tag (neu || benuetzungGeaendert || baulicheAbaenderungLandesstrasseB)
 
 /-! ## Verbotene Maßnahmen (§ 56) -/
 
@@ -256,7 +264,7 @@ def vereinbarungspartnerZulaessig (tag : Datum) (gehoertZuLiegenschaftOderAnlage
     @key 20000303/p57/abs4 -/
 def entgeltVerboten (tag : Datum) (g : Gruppe) (wasserOderAbwasser gebrauchsabgabe : Bool) : Option (Option Bool) :=
   seit ab2017 tag (
-    if wasserOderAbwasser ∨ (g ≠ .landesstrasse ∧ gebrauchsabgabe) then some true else none)
+    if wasserOderAbwasser ∨ ((g = .gemeindestrasse ∨ g = .verbindungsstrasse) ∧ gebrauchsabgabe) then some true else none)
 
 /-! ## Sätze -/
 
@@ -287,8 +295,8 @@ example : ersitzbar ⟨2026, 1, 1⟩ .stillschweigend = some none ∧ nochOeffen
     nochOeffentlich ⟨2026, 1, 1⟩ .ausdruecklich true .ja = some .nein ∧ nochOeffentlich ⟨2026, 1, 1⟩ .stillschweigend false .nein = some .nein ∧
     anrainerVorrang ⟨2026, 1, 1⟩ true false .ja = some (some true) ∧ anrainerVorrang ⟨2026, 1, 1⟩ true true .ja = some none ∧
     anrainerVorrang ⟨2026, 1, 1⟩ true false .offen = some none ∧ anrainerVorrang ⟨2023, 6, 30⟩ true false .ja = none := by decide
-example : wintersperreOrgan .landesstrasse = .landesregierung ∧ wintersperreOrgan .gemeindestrasse = .buergermeister ∧
-    wintersperreOrgan .verbindungsstrasse = .buergermeister ∧ wintersperreMoeglich ⟨2026, 12, 1⟩ .nein .ja = some .ja ∧
+example : wintersperreOrgan .landesstrasse = some .landesregierung ∧ wintersperreOrgan .gemeindestrasse = some .buergermeister ∧
+    wintersperreOrgan .verbindungsstrasse = some .buergermeister ∧ wintersperreOrgan .eisenbahnzufahrtsstrasse = none ∧ wintersperreMoeglich ⟨2026, 12, 1⟩ .nein .ja = some .ja ∧
     wintersperreMoeglich ⟨2026, 12, 1⟩ .ja .ja = some .nein ∧ wintersperreMoeglich ⟨2026, 12, 1⟩ .nein .nein = some .nein ∧
     tauwettersperreMoeglich ⟨2026, 3, 1⟩ .ja .nein = some .ja ∧ tauwettersperreMoeglich ⟨2026, 3, 1⟩ .ja .ja = some .nein ∧
     ausnahmeGenannt ⟨2026, 3, 1⟩ .frischmilch = some .ja ∧ ausnahmeGenannt ⟨2026, 3, 1⟩ .sonstiger = some .offen := by decide
@@ -298,7 +306,8 @@ example : ueberfahrenErlaubt ⟨2026, 1, 1⟩ true false = some false ∧ ueberf
     abzweigungZustimmbar ⟨2026, 1, 1⟩ .landesstrasseBImOrt .ja .nein false = some .nein ∧
     abzweigungZustimmbar ⟨2026, 1, 1⟩ .landesstrasseBAusserorts .ja .nein true = some .nein ∧
     abzweigungZustimmbar ⟨2026, 1, 1⟩ .landesstrasseBAusserorts .ja .ja true = some .ja ∧
-    abzweigungZustimmungNoetig ⟨2026, 1, 1⟩ false true = some true ∧ abzweigungZustimmungNoetig ⟨2026, 1, 1⟩ false false = some false := by decide
+    abzweigungZustimmungNoetig ⟨2026, 1, 1⟩ false true false = some true ∧ abzweigungZustimmungNoetig ⟨2026, 1, 1⟩ false false true = some true ∧
+    abzweigungZustimmungNoetig ⟨2026, 1, 1⟩ false false false = some false := by decide
 example : einleitungVerboten ⟨2026, 1, 1⟩ .dachwasser = some (some true) ∧ einleitungVerboten ⟨2026, 1, 1⟩ .sonstiges = some none ∧
     hauseigentuemerMussSchneeEntfernen ⟨2026, 1, 1⟩ true = some (some true) ∧ hauseigentuemerMussSchneeEntfernen ⟨2026, 1, 1⟩ false = some none ∧
     beseitigungZuVerfuegen ⟨2026, 1, 1⟩ true true = some true ∧ beseitigungZuVerfuegen ⟨2026, 1, 1⟩ true false = some false := by decide

@@ -48,7 +48,7 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none`: §§ 33, 34, 37 ab
 
 * § 33 Abs 3 (Böschung, Markierung an der Schnittstelle), Abs 5 (Verlegung nach Naturereignissen: nur die Fristen der Abs 6 und 7),
   Abs 8 (Pfade: die sinngemäße Anwendung ist im Feld `wanderweg` enthalten, ein Pfad nach Abs 8 zählt als Wanderweg).
-* § 36 Abs 2 (Ausnahmebewilligung: nur als Tatsache `bewilligteEinfriedung`); die Lage des Streifens nach dem Wasserstand.
+* § 36 Abs 2 (Ausnahmebewilligung: nur als Tatsache `bewilligteAusnahme`); die Lage des Streifens nach dem Wasserstand.
 * § 37 Abs 2 und 3 (Kundmachung; Pfade); ob eine Verordnung nach § 37 wirksam erlassen ist, ist die Tatsache `beschraenkt`.
 * Jagd-, Forst- und Naturschutzrecht, die daneben gelten; insbesondere das Betretungsrecht des Waldes nach § 33 ForstG 1975.
 -/
@@ -121,7 +121,7 @@ inductive Flaeche where
 
 /-- **§ 35 Abs 1 mit § 37 Abs 1**: Land- und forstwirtschaftliche Grundstücke. Bauwerke, Äcker, Wiesen und Weingärten sind ausgenommen;
     während einer Schneedecke (`schnee`) dürfen Äcker und Wiesen zum Schifahren oder Rodeln benützt werden (nicht zum Gehen).
-    `notwendig`: die Absperrung ist aus land- oder forstwirtschaftlichen Gründen notwendig. `verordnetBeschraenkt` setzt eine Verordnung
+    `notwendig`: die Absperrung ist aus land- oder forstwirtschaftlichen Gründen notwendig. `beschraenkt` setzt eine Verordnung
     nach § 37 voraus, die erst seit 18. 2. 2021 in dieser Fassung gilt.
     @key 20000752/p35/abs1 -/
 def landwirtschaftlich (tag : Datum) (t : Taetigkeit) (f : Flaeche) (schnee gesperrt : Bool) (notwendig : Wertung) (beschraenkt : Bool) :
@@ -139,20 +139,20 @@ def landwirtschaftlich (tag : Datum) (t : Taetigkeit) (f : Flaeche) (schnee gesp
     @key 20000752/p35/abs2 -/
 def schonendBetreten (tag : Datum) (schaden viehBelaestigt : Bool) : Option Bool := seit ab2013 tag (!schaden && !viehBelaestigt)
 
-/-- **§ 36 Abs 1**: Der 10 m breite Uferstreifen am Bodensee. `abstandCm`: Abstand vom Ufer (je nach Wasserstand); `bewilligteEinfriedung`:
-    eine nach Abs 2 bewilligte Einfriedung. Die Gemeinde kann nach § 37 nur die §§ 34 und 35 beschränken, nicht § 36.
+/-- **§ 36 Abs 1**: Der 10 m breite Uferstreifen am Bodensee. `abstandCm`: Abstand vom Ufer (je nach Wasserstand); `bewilligteAusnahme`:
+    eine nach Abs 2 mit Bescheid bewilligte Ausnahme (Einfriedung oder andere). Die Gemeinde kann nach § 37 nur die §§ 34 und 35 beschränken, nicht § 36.
     Wer weiter als 10 m vom Ufer steht, ist von § 36 nicht erfasst.
     @key 20000752/p36/abs1/satz1 -/
-def bodenseeufer (tag : Datum) (t : Taetigkeit) (abstandCm : Nat) (bauwerk bewilligteEinfriedung : Bool) : Option Befugnis :=
+def bodenseeufer (tag : Datum) (t : Taetigkeit) (abstandCm : Nat) (bauwerk bewilligteAusnahme : Bool) : Option Befugnis :=
   seit ab2014 tag (
-    if t = .gehen ∧ abstandCm ≤ 1000 ∧ ¬ bauwerk ∧ ¬ bewilligteEinfriedung then .gedeckt else .nichtGedeckt)
+    if t = .gehen ∧ abstandCm ≤ 1000 ∧ ¬ bauwerk ∧ ¬ bewilligteAusnahme then .gedeckt else .nichtGedeckt)
 
 /-- **§ 36 Abs 1 Satz 3**: Ist eine Sperre des Zugangs zum See im Uferstreifen untersagt? Nicht für bewilligte Einfriedungen.
     @key 20000752/p36/abs1/satz3 -/
 def zugangssperreUntersagt (tag : Datum) (abstandCm : Nat) (behindertZugang bewilligt : Bool) : Option Bool :=
   seit ab2014 tag (decide (abstandCm ≤ 1000) && behindertZugang && !bewilligt)
 
-/-- **§ 33 Abs 1 mit Abs 8**: Muss der Eigentümer die Erhaltung und Markierung durch diese Stelle dulden? `wanderweg`: öffentliche
+/-- **§ 33 Abs 1 mit Abs 8**: Muss der Eigentümer die Erhaltung des Wegs durch diese Stelle dulden? `wanderweg`: öffentliche
     Privatstraße nur für Fußgänger oder Tiere, vorwiegend zum Wandern (oder Pfad nach Abs 8); `traeger`: Gemeinde oder in Vorarlberg tätige
     Organisation mit dem Satzungszweck der Wanderförderung; `imBisherigenUmfang`: die Erhaltung geht nicht darüber hinaus.
     @key 20000752/p33/abs1/satz1
@@ -168,16 +168,16 @@ inductive Beschraenker where
   | sonst
   deriving DecidableEq, Repr
 
-/-- **§ 33 Abs 2**: Darf der Gemeingebrauch eines Wanderwegs vorübergehend beschränkt werden? Der Straßenerhalter wegen der üblichen land-
-    oder forstwirtschaftlichen Nutzung (`nutzung`); die erhaltende Stelle nur wegen Schäden am Weg oder Gefahren (`gefahr`). Für den
-    Straßenerhalter bei Schäden oder Gefahren gilt § 4 Abs 2 (`VbgStrG.Benuetzung.beschraenkungZulaessig`), den das Modell hier nicht fragt.
+/-- **§ 33 Abs 2**: Darf der Gemeingebrauch eines Wanderwegs beschränkt werden? Der Straßenerhalter vorübergehend wegen der üblichen land-
+    oder forstwirtschaftlichen Nutzung (`nutzung`); die erhaltende Stelle vorübergehend wegen Schäden am Weg oder Gefahren (`gefahr`). Für
+    den Straßenerhalter schließt das andere Gründe nicht aus: Dafür gilt § 4 Abs 2 (`VbgStrG.Benuetzung.beschraenkungZulaessig`), den diese
+    Funktion nicht fragt, darum dort `offen`.
     @key 20000752/p33/abs2 -/
 def wanderwegBeschraenkbar (tag : Datum) (wer : Beschraenker) (vorübergehend : Bool) (nutzung gefahr : Wertung) : Option Wertung :=
-  seit ab2021 tag (
-    if !vorübergehend then .nein else match wer with
-      | .strassenerhalter => nutzung
-      | .erhaltendeStelle => gefahr
-      | .sonst => .nein)
+  seit ab2021 tag (match wer with
+    | .strassenerhalter => if vorübergehend ∧ nutzung = .ja then .ja else .offen
+    | .erhaltendeStelle => if vorübergehend then gefahr else .nein
+    | .sonst => .nein)
 
 /-- **§ 33 Abs 4**: Braucht es beim Bau einer Straße für Kraftfahrzeuge auf Wanderwegen einen Fußweg? Nur bei mehr als 300 m.
     @key 20000752/p33/abs4/satz1 -/
@@ -202,7 +202,7 @@ def entschaedigungsantragRechtzeitig (k : Fristkalender) (verlegung tag : Datum)
   if verlegung.lt ab2021 then none else some (fristWahrt k verlegung (verlegung.plusJahre 3) tag)
 
 /-- **Am Uferstreifen wirkt eine Beschränkung nach § 37 nicht: die Funktion hat dafür keine Eingabe, und zu Fuß ist jeder Punkt bis 10 m
-    gedeckt** (ohne Bauwerk und bewilligte Einfriedung). -/
+    gedeckt** (ohne Bauwerk und bewilligte Ausnahme). -/
 theorem bodensee_ohne_gemeindebeschraenkung (tag : Datum) (h : tag.lt ab2014 = false) (a : Nat) (ha : a ≤ 1000) :
     bodenseeufer tag .gehen a false false = some .gedeckt := by
   simp [bodenseeufer, seit, h, ha]
@@ -236,7 +236,9 @@ example : duldungErhaltung ⟨2026, 7, 1⟩ true true true = some true ∧ duldu
     wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .strassenerhalter true .ja .nein = some .ja ∧
     wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .erhaltendeStelle true .ja .nein = some .nein ∧
     wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .erhaltendeStelle true .nein .ja = some .ja ∧
-    wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .strassenerhalter false .ja .ja = some .nein ∧
+    wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .strassenerhalter false .ja .ja = some .offen ∧
+    wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .strassenerhalter true .nein .ja = some .offen ∧
+    wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .erhaltendeStelle false .ja .ja = some .nein ∧
     wanderwegBeschraenkbar ⟨2026, 7, 1⟩ .sonst true .ja .ja = some .nein := by decide
 example : ersatzwegNoetig ⟨2026, 7, 1⟩ true 300 = some false ∧ ersatzwegNoetig ⟨2026, 7, 1⟩ true 301 = some true ∧
     ersatzwegNoetig ⟨2026, 7, 1⟩ false 5000 = some false ∧ ersatzwegBelagZulaessig ⟨2026, 7, 1⟩ true = some false := by decide
