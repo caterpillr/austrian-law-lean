@@ -1,4 +1,8 @@
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Entziehung87
+import AustrianLawLean.GewO.RuhenUndVersicherung93
+import AustrianLawLean.GewO.Nichtausuebung90a
+import AustrianLawLean.GewO.Baumeister99
 import AustrianLawLean.GewO.Voraussetzungen8
 import AustrianLawLean.GewO.Fortbetrieb41
 import AustrianLawLean.GewO.Nebenrechte32
@@ -135,6 +139,42 @@ theorem frage_tischler_malt_aus :
       ⟨.ja, 3000000, 10000000, true, 150001, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .nein ∧
     ergaenzungZulaessig ⟨2026, 12, 25⟩
       ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 12, 2⟩⟩ = some .nein := by
+  decide
+
+open GewO.Entziehung87 in
+/-- **Frage:** Sie wurden wegen Betrugs verurteilt. Verlieren Sie Ihre Gewerbeberechtigung automatisch?
+    **Antwort:** Nein, erst ein Bescheid der Behörde nimmt sie Ihnen weg. Sie tut das, wenn die Verurteilung Sie vom Gewerbe ausschließt und bei der Arbeit wieder so eine Tat zu befürchten ist. Diese
+    Befürchtung muss sie selbst begründen. Dass das Gericht die Strafe bedingt nachgesehen hat, bindet sie nicht. -/
+theorem frage_verurteilung_betrug :
+    grundZ1 ⟨2026, 12, 25⟩ .ja .nein = some .nein ∧ grundZ1 ⟨2026, 12, 25⟩ .ja .ja = some .ja := by
+  decide
+
+open GewO.RuhenUndVersicherung93 in
+/-- **Frage:** Sie wollen mit Ihrem Betrieb ein Jahr pausieren. Müssen Sie das melden?
+    **Antwort:** Ja. Als Versicherungsvermittler, Immobilientreuhänder, Baumeister oder Vermögensberater zeigen Sie es vorher der Behörde an, nachträglich ist das unwirksam. Alle anderen melden es binnen
+    drei Wochen der Wirtschaftskammer. Auch den Wiederbeginn müssen Sie melden. -/
+theorem frage_pause_melden :
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ = some .nein ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ = some .ja := by
+  decide +kernel
+
+open GewO.Nichtausuebung90a in
+/-- **Frage:** In dem Lokal, das Sie vermieten wollen, ist noch der frühere Mieter mit seinem Gewerbe eingetragen. Können Sie das ändern lassen?
+    **Antwort:** Ja, als Eigentümer können Sie bei der Behörde feststellen lassen, dass dort kein Gewerbe mehr ausgeübt wird. Sie sieht vor Ort nach, und Sie müssen sie hineinlassen. Läuft ein
+    Gerichtsverfahren über die gewerbliche Nutzung des Lokals, geht der Antrag nicht. -/
+theorem frage_alter_mieter_eingetragen :
+    antragZulaessig ⟨2026, 12, 25⟩ ⟨.dinglichVerfuegungsberechtigt, true, true, false⟩ = some .zulaessig ∧
+    antragZulaessig ⟨2026, 12, 25⟩ ⟨.dinglichVerfuegungsberechtigt, true, true, true⟩ = some .gesperrt ∧
+    antragZurueckweisen ⟨2026, 12, 25⟩ .verweigert = some true := by
+  decide
+
+open GewO.Baumeister99 in
+/-- **Frage:** Darf ein Baumeister auch die Elektroleitungen selbst verlegen?
+    **Antwort:** Nein, als Baumeister grundsätzlich nicht. Er darf solche Arbeiten bei seinem Bau übernehmen, planen und leiten. Verlegen muss sie ein befugter Elektrobetrieb. Ob ihm seine allgemeinen
+    Nebenrechte im Einzelfall kleine Ergänzungen erlauben, ist eine eigene Frage. -/
+theorem frage_baumeister_elektro :
+    uebernehmenPlanenLeiten ⟨2026, 12, 25⟩ true = some true ∧
+    ausfuehrungsrecht ⟨2026, 12, 25⟩ .anderes true = some .ueberBefugte := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe
