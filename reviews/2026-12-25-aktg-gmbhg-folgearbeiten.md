@@ -107,3 +107,7 @@ Ohne gültigen Werkzeug-Mutanten: `klausel169`, `kapitalMehrheit`, `mehrheitErre
 ## Nicht geprüft
 
 Kein Gate und kein Vollbau (Auftrag). Gebaut wurden die geänderten Module und ihre direkten Importeure mit `--wfail`. VwGH, VfGH und Literatur nicht abgefragt. Die Rechtssätze zu ‚GmbHG §25‘ sind nur zu 50 von 111 gelesen.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `d75223c46`: alle Spalten 0, Negativkontrollen nicht gelaufen (kein Prüfcode geändert).
