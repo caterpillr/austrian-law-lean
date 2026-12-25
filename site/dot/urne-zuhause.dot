@@ -1,0 +1,22 @@
+digraph "Darf die Urne nach Hause?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Darf die Urne nach Hause?"; labelloc=t; fontname="Helvetica";
+  "land" [label="In welchem Bundesland\nsoll die Urne stehen?", URL="docs/AustrianLawLean/Bestattung/Diagramm.html#AustrianLawLean.Bestattung.Diagramm.folge", tooltip="In welchem Bundesland soll die Urne stehen?", fillcolor="#dbe9f7"];
+  "nein" [label="NEIN\nDie Urne bleibt bis zur\nBeisetzung beim Bestatter.", URL="docs/AustrianLawLean/BgldLBG/Aussen.html#AustrianLawLean.BgldLBG.Aussen.aufbewahrungStehtNichtEntgegen", tooltip="NEIN Die Urne bleibt bis zur Beisetzung beim Bestatter.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020406/LBG40020406.html", fillcolor="#f4b6b6", peripheries=2];
+  "anlage" [label="Nur in einer bewilligten\nFamilienanlage\n(unsere Lesart)", URL="docs/AustrianLawLean/KtnBStG/Bestimmung.html#AustrianLawLean.KtnBStG.Bestimmung.ortStehtNichtEntgegen", tooltip="Nur in einer bewilligten Familienanlage (unsere Lesart)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009201/LKT40009201.html", fillcolor="#d0d0d0", peripheries=2];
+  "bewilligung" [label="Mit Bewilligung", URL="docs/AustrianLawLean/Bestattung/Diagramm.html#AustrianLawLean.Bestattung.Diagramm.urnebaum_wie_fachfunktionen", tooltip="Mit Bewilligung", fillcolor="#f2f2f2"];
+  "ausnahme" [label="Nur ausnahmsweise\nmit Bewilligung", URL="docs/AustrianLawLean/Bestattung/Diagramm.html#AustrianLawLean.Bestattung.Diagramm.urnebaum_wie_fachfunktionen", tooltip="Nur ausnahmsweise mit Bewilligung", fillcolor="#f2f2f2"];
+  "frage" [label="Haben Sie die\nBewilligung schon?", URL="docs/AustrianLawLean/Bestattung/Diagramm.html#AustrianLawLean.Bestattung.Diagramm.urnebaum_wie_fachfunktionen", tooltip="Haben Sie die Bewilligung schon?", fillcolor="#f2f2f2"];
+  "ja" [label="JA\nHalten Sie die\nAuflagen ein.", URL="docs/AustrianLawLean/Bestattung/Diagramm.html#AustrianLawLean.Bestattung.Diagramm.urnebaum_wie_fachfunktionen", tooltip="JA Halten Sie die Auflagen ein.", fillcolor="#c7e9c0", peripheries=2];
+  "warten" [label="NOCH NICHT\nBis dahin nicht nach Hause.\nIn Tirol sonst binnen\n14 Tagen beisetzen.", URL="docs/AustrianLawLean/TirGSDG/Bestattung.html#AustrianLawLean.TirGSDG.Bestattung.urneFristW", tooltip="NOCH NICHT Bis dahin nicht nach Hause. In Tirol sonst binnen 14 Tagen beisetzen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051851/LTI40051851.html", fillcolor="#ffe9a8", peripheries=2];
+  "land" -> "nein" [label="Burgenland"];
+  "land" -> "anlage" [label="Kärnten"];
+  "land" -> "bewilligung" [label="Niederösterreich,\nOberösterreich,\nSalzburg,\nSteiermark,\nTirol"];
+  "land" -> "ausnahme" [label="Vorarlberg,\nWien"];
+  "bewilligung" -> "frage" [label=""];
+  "ausnahme" -> "frage" [label=""];
+  "frage" -> "ja" [label="ja"];
+  "frage" -> "warten" [label="nein"];
+}

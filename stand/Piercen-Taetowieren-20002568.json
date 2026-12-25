@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20002568",
+  "indizes": [
+    "50/01 Gewerbeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Piercen/Tätowieren-V",
+      "gesetzesnummer": "20002568",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40100339",
+      "hash": "sha256:b24c29f32a5c9c264f490376b663ea9592a4e123f5535420e61c512fb302c21d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Koerper.lean"
+      ]
+    }
+  ]
+}

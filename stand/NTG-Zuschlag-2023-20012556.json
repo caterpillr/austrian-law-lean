@@ -16,6 +16,19 @@
       "dateien": [
         "AustrianLawLean/NTG/Tarif.lean"
       ]
+    },
+    {
+      "kurz": "NTG-Zuschlag 2023",
+      "gesetzesnummer": "20012556",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260886",
+      "hash": "sha256:430a2fa960c8dceeda886298540d83e54e2327ea4c6d37a4a8124826294c293e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Sondertarife.lean"
+      ]
     }
   ]
 }

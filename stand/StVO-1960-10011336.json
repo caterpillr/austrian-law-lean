@@ -396,6 +396,58 @@
         "NOR40175093",
         "NOR40065127"
       ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40276988",
+      "hash": "sha256:495b0edd6b0a1623664f15a5d6545ad95638dff63626db55ade0a5a0baa5407b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVO/Alter.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "68a",
+      "dokumentnummer": "NOR40276991",
+      "hash": "sha256:c1ff0366673d44b4a169fb9f7a386c9b5392b802806f6851b5d0ff3566815963",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVO/Alter.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "88a",
+      "dokumentnummer": "NOR40147690",
+      "hash": "sha256:3822a288a818ab430b5eda79c97772c7250f7a8b90396e1b7ff4c78b2a7a4822",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVO/Alter.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40276989",
+      "hash": "sha256:0ca33cceb3813a9866a821a4da8693ad5fcdb2af39d9d14e9dd32443bd3040d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVO/Alter.lean"
+      ]
     }
   ],
   "judikatur": [

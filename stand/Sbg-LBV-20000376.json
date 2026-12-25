@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000376",
+  "indizes": [
+    "10 Sanitätswesen und Umweltschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg LBV",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000376",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40006521",
+      "hash": "sha256:04ee32dfd54a98724da7a67e9dbae1c2d623574efe6e31605e9939d9e2fd1394",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Bestimmung.lean"
+      ],
+      "notiz": "Abs 5: Mindestruhefrist Erdgräber zehn Jahre"
+    }
+  ]
+}

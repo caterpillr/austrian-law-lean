@@ -18,7 +18,7 @@ Keine Rechtsauskunft. Siehe README.
 
 VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStG OÖ 1991`): § 19 3 Treffer, § 20 6 Treffer, alle gesehen. OGH, VfGH und Entscheidungstexte nicht abgefragt.
 * VwGH 2001/10/0134, ECLI:AT:VWGH:2004:2001100134.X02: § 19 Abs 1 »betrifft lediglich die Pflanzung einzelner Bäume, Baumreihen und Sträucher (also nicht Wald iSd Forstgesetzes 1975)«. So trennt auch das Modell `pflanzen` (Abs 1) von `waldAnordnung` (Abs 2).
-* VwGH 2011/06/0091, ECLI:AT:VWGH:2011:2011060091.X01: »Im gesamten § 20 OÖ LStG 1991 ist von einem Antrag nicht die Rede«; `anschlussZustimmung` verlangt keinen Antrag als Eingabe.
+* VwGH 2011/06/0091, ECLI:AT:VWGH:2011:2011060091.X01: »Im gesamten § 20 OÖ LStG 1991 ist von einem Antrag nicht die Rede«; der Rechtssatz setzt den Antrag aber »als selbstverständlich« voraus. `anschlussZustimmung` prüft nur die sachlichen Voraussetzungen; zum weiteren Antrag an die Behörde siehe `OoeStrG.Pflichten.behoerdeEntscheidet`.
 * Die übrigen Treffer betreffen Vollstreckung, Waldeigenschaft und die Parteistellung nach § 31 und ändern keine Funktion.
 
 ## Geltungsbeginn
@@ -34,13 +34,11 @@ Novelle LGBl. Nr. 82/1997) nennen §§ 19 und 20 nicht.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10000313/p20/abs4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Bescheid bei verweigerter Zustimmung und Beseitigung
-* @nicht-modelliert 10000313/p20/abs5: Kostentragung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* §§ 20 Abs 4 und 5 und 21 stehen in `AustrianLawLean.OoeStrG.Pflichten`.
 * @nicht-modelliert 10000313/p19/abs1/satz4-5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 * @nicht-modelliert 10000313/p20/abs1/satz4-5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 * § 18 Abs 1: Lebende Zäune und Hecken brauchen innerhalb von 8 m vom Straßenrand die Zustimmung der Straßenverwaltung (soweit der
   Bebauungsplan nichts anderes festlegt); `pflanzen` prüft nur § 19, für § 18 siehe `OoeStrG/Bauabstand.lean`.
-* § 20 Abs 4 (Entscheidung der Behörde mit Auflagen und Befristungen, Beseitigungsauftrag) und Abs 5 (Kosten).
 * § 40a Abs 3 Z 5: Zustimmungen der Bundesstraßenverwaltung nach dem Bundesstraßengesetz 1971 gelten an übertragenen Straßen als Zustimmung nach § 20;
   bestehende Zustimmungen sind keine Eingabe.
 * § 19: Messpunkt am Straßenrand (§ 2) und das Ermessen der Behörde.
