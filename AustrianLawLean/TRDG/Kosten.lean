@@ -24,7 +24,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Ausgangsbetrag, nicht der geschuldete Betrag:** Die 4 Euro gelten zum Stand des Inkrafttretens am 1. Oktober 2009 (§ 19
 Abs 1, `LTI40027202`). Nach § 11 Abs 4 wird der Beitrag seither mit dem Verbraucherpreisindex angepasst. Alle Beträge dieses
-Moduls sind deshalb Ausgangsbeträge von 2009; heute ist mehr geschuldet. Die Anpassung ist nicht gerechnet: Die Indexzahlen
+Moduls sind deshalb Ausgangsbeträge von 2009; heute ist mehr geschuldet. Hier ist die Anpassung nicht gerechnet (die Formel steht in `TRDG.Finanzierung`): Die Indexzahlen
 stehen nicht im Gesetz, und im RIS wurde keine Kundmachung der angepassten Beträge gefunden.
 
 ## Rechtsprechung

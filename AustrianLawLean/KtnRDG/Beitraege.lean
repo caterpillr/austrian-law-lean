@@ -53,8 +53,8 @@ Abgefragt am 25. Dezember 2026 im RIS mit der Norm ‚RettungsdienstG Krnt‘ (J
 ## Befunde
 
 * **9,37 v.H. des Beitrags nennt die Valorisierung nicht (`anteile_nicht_vollstaendig`):** Personalkosten 57,66 v.H. und Sachkosten
-  32,97 v.H. ergeben 90,63 v.H. Wie der Rest fortgeschrieben wird, sagt § 9 Abs 4 nicht; das Modell lässt ihn unverändert (Lesart).
-* **Die Biennalsprünge heben auch ohne Lohnabschluss (`valorisiert_ohne_erhoehung`):** Mit null Kollektivvertrags- und
+  32,97 v.H. ergeben 90,63 v.H. (ausgewiesen, reine Addition). Wie der Rest fortgeschrieben wird, sagt § 9 Abs 4 nicht; das Modell lässt ihn unverändert (Lesart).
+* **Die Biennalsprünge heben zum Beispiel auch ohne Lohnabschluss (`valorisiert_ohne_erhoehung`):** Mit null Kollektivvertrags- und
   Inflationserhöhung steigt der Beitrag dennoch um 0,5 v.H. des Personalanteils.
 
 ## Nicht modelliert
@@ -159,17 +159,18 @@ example : entschaedigung ⟨2022, 6, 27⟩ .rettung musterfall = none ∧
     entschaedigung ⟨2022, 6, 28⟩ .rettung musterfall = some (.gebuehrt .gemeinde) := by decide
 example : ersatzfaehigCent 10000 3000 = 7000 := by decide
 
-/-- § 7 Abs 4: Rückgriff gegen die Person, die durch rechtswidriges und schuldhaftes Verhalten Anlass gab (Wertungen). -/
-def regress (tag : Datum) (anlassGegeben : Bool) (rechtswidrig schuldhaft : Wertung) : Option Wertung :=
+/-- § 7 Abs 4: Rückgriff gegen die Person, die durch rechtswidriges und schuldhaftes Verhalten Anlass gab (Wertungen). Ohne geleistete Entschädigung (`geleistet`) gibt es nichts zurückzufordern. -/
+def regress (tag : Datum) (geleistet anlassGegeben : Bool) (rechtswidrig schuldhaft : Wertung) : Option Wertung :=
   if Datum.le geltungsbeginnEntschaedigung tag then
-    some (if !anlassGegeben then .nein else rechtswidrig.und schuldhaft)
+    some (if !(geleistet && anlassGegeben) then .nein else rechtswidrig.und schuldhaft)
   else none
 
 /-- Ohne Rechtswidrigkeit oder ohne Schuld kein Rückgriff, auch wenn das andere offen ist. -/
 theorem regress_braucht_beides :
-    regress ⟨2026, 6, 1⟩ true .nein .offen = some .nein ∧ regress ⟨2026, 6, 1⟩ true .offen .nein = some .nein ∧
-      regress ⟨2026, 6, 1⟩ true .ja .ja = some .ja ∧ regress ⟨2026, 6, 1⟩ true .ja .offen = some .offen ∧
-      regress ⟨2026, 6, 1⟩ false .ja .ja = some .nein := by decide
+    regress ⟨2026, 6, 1⟩ true true .nein .offen = some .nein ∧ regress ⟨2026, 6, 1⟩ true true .offen .nein = some .nein ∧
+      regress ⟨2026, 6, 1⟩ true true .ja .ja = some .ja ∧ regress ⟨2026, 6, 1⟩ true true .ja .offen = some .offen ∧
+      regress ⟨2026, 6, 1⟩ true false .ja .ja = some .nein ∧
+      regress ⟨2026, 6, 1⟩ false true .ja .ja = some .nein := by decide
 
 /-! ## Endabrechnung (§ 9 Abs 1b, § 9a Abs 5, § 9b Abs 5) -/
 
@@ -225,7 +226,7 @@ theorem abrechnung_grenze :
 def personalAnteil : Nat := 5766
 def sachAnteil : Nat := 3297
 
-/-- Die beiden genannten Anteile ergeben nicht den ganzen Beitrag. -/
+/-- Die beiden genannten Anteile ergeben nicht den ganzen Beitrag (ausgewiesen). -/
 theorem anteile_nicht_vollstaendig : personalAnteil + sachAnteil = 9063 := by decide
 
 /-- Der neue Beitrag in Cent: Der Personalanteil steigt um den Abschluss und 0,5 Prozentpunkte, der Sachanteil um die Inflation, der

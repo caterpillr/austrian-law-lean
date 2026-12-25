@@ -50,7 +50,8 @@ Rechtssätze aus Ro 2021/08/0011 zu § 3 (Sozialversicherung der Helfer), die di
   baulichen Anlagen, Abs 2 nennt als Anlass der Vergütung nur die Benützung von Grundstücken. Für bauliche Anlagen antwortet das Modell
   ‚nicht geregelt‘, nicht ‚kein Anspruch‘; Ansprüche nach anderem Recht prüft es nicht.
 * **Mutwilligkeit verdrängt den Kostenträger nach Abs 1 nicht ausdrücklich (`mutwillig_neben_beguenstigtem`):** Abs 2 begründet
-  einen Ersatz an das Land; ob daneben die begünstigte Person nach Abs 1 haftet, sagt der Text nicht.
+  einen Ersatz an das Land; ob daneben die begünstigte Person nach Abs 1 haftet, sagt der Text nicht. Das Modell lässt die Haftung
+  nach Abs 1 daneben bestehen (**Lesart**).
 * **Abgerundete Anteile überschreiten den Gesamtbetrag nicht (`anteil_summe_hoechstens`):** Für zwei Gemeinden mit zusammen der ganzen
   Finanzkraft bewiesen; die Rundung ordnet der Text nicht an (Lesart).
 
@@ -64,7 +65,7 @@ Rechtssätze aus Ro 2021/08/0011 zu § 3 (Sozialversicherung der Helfer), die di
   einer eigenen Anordnung des Textes (Lesart).
 * § 12 Abs 2 und 3 (Sachförderung, Richtlinien), § 13 bis § 16, § 17 (siehe `TRDG.Strafen`), § 18 (siehe `TRDG.Kosten`).
 -/
--- Modultabelle: §§ 9 bis 12 TRDG (Kosten, Vergütung, Finanzkraftbeitrag, Fälligkeit, Wertsicherung) | `kostentraeger`, `anteil_monoton`, `rate_summe`, `wertgesichert_monoton`
+-- Modultabelle: §§ 9 bis 12 TRDG (Kosten, Vergütung, Finanzkraftbeitrag, Fälligkeit, Wertsicherung) | `kostentraeger`, `finanzkraft_anteil_monoton`, `rate_summe`, `wertgesichert_monoton`
 
 namespace AustrianLawLean.TRDG.Finanzierung
 
@@ -108,7 +109,7 @@ def verguetung (tag : Datum) (was : Benuetzt) (eigentuemerOderVerfuegungsberecht
       | .grundstueck => if nachteil then .gegenLand else .ohneNachteil
 
 /-- Die Vergütung steht nur beim Grundstück mit Nachteil zu. -/
-theorem verguetung_gdw (tag : Datum) (hg : Datum.le geltungsbeginn tag = true) (was : Benuetzt) (e n : Bool) :
+theorem trdg_verguetung_gdw (tag : Datum) (hg : Datum.le geltungsbeginn tag = true) (was : Benuetzt) (e n : Bool) :
     verguetung tag was e n = some .gegenLand ↔ e = true ∧ was = .grundstueck ∧ n = true := by
   cases was <;> cases e <;> cases n <;> simp [verguetung, geltend, hg]
 
@@ -117,7 +118,7 @@ theorem bauliche_anlage_nicht_geregelt :
     verguetung ⟨2026, 6, 1⟩ .baulicheAnlage true true = some .nichtGeregelt := by decide
 
 example : verguetung ⟨2026, 6, 1⟩ .grundstueck true true = some .gegenLand :=
-  (verguetung_gdw ⟨2026, 6, 1⟩ (by decide) .grundstueck true true).mpr ⟨rfl, rfl, rfl⟩
+  (trdg_verguetung_gdw ⟨2026, 6, 1⟩ (by decide) .grundstueck true true).mpr ⟨rfl, rfl, rfl⟩
 example : verguetung ⟨2026, 6, 1⟩ .grundstueck true false = some .ohneNachteil := by decide
 example : verguetung ⟨2026, 6, 1⟩ .grundstueck false true = some .nichtBerechtigt := by decide
 /-- Grenze des Inkrafttretens. -/
@@ -176,7 +177,7 @@ def anteilCent (tag : Datum) (gesamtCent eigene uebrige : Nat) : Option Nat :=
   else geltend tag (gesamtCent * eigene / (eigene + uebrige))
 
 /-- Rechenschritt: Mehr eigene Finanzkraft (bei gleicher Finanzkraft der übrigen) bedeutet nie einen kleineren Anteil. -/
-theorem anteil_monoton_nat (G a b r : Nat) (hab : a ≤ b) (hr : 0 < a + r) :
+theorem finanzkraft_anteil_monoton_nat (G a b r : Nat) (hab : a ≤ b) (hr : 0 < a + r) :
     G * a / (a + r) ≤ G * b / (b + r) := by
   have hbr : 0 < b + r := by omega
   rw [Nat.le_div_iff_mul_le hbr]
@@ -211,7 +212,7 @@ theorem anteil_summe_nat (G a b : Nat) : G * a / (a + b) + G * b / (a + b) ≤ G
     exact Nat.le_of_mul_le_mul_right h3 (by omega)
 
 /-- Mehr eigene Finanzkraft (bei gleicher Finanzkraft der übrigen) bedeutet nie einen kleineren Anteil. -/
-theorem anteil_monoton (tag : Datum) (G a b r x y : Nat) (hab : a ≤ b) (ha : 0 < a + r) (hx : anteilCent tag G a r = some x)
+theorem finanzkraft_anteil_monoton (tag : Datum) (G a b r x y : Nat) (hab : a ≤ b) (ha : 0 < a + r) (hx : anteilCent tag G a r = some x)
     (hy : anteilCent tag G b r = some y) : x ≤ y := by
   unfold anteilCent geltend at hx hy
   rw [ite_eq_right (by omega : ¬ a + r = 0)] at hx
@@ -222,7 +223,7 @@ theorem anteil_monoton (tag : Datum) (G a b r x y : Nat) (hab : a ≤ b) (ha : 0
     injection hx with hx
     injection hy with hy
     subst hx hy
-    exact anteil_monoton_nat G a b r hab ha
+    exact finanzkraft_anteil_monoton_nat G a b r hab ha
   · cases hx
 
 /-- Zwei Gemeinden, die zusammen die ganze Finanzkraft haben: Die abgerundeten Anteile übersteigen den Gesamtbetrag nie. -/
@@ -242,7 +243,7 @@ theorem anteil_summe_hoechstens (tag : Datum) (G a b x y : Nat) (hx : anteilCent
       exact anteil_summe_nat G a b
     · cases hx
 
-example : (25000 : Nat) ≤ 40000 := anteil_monoton ⟨2026, 6, 1⟩ 100000 1 2 3 25000 40000 (by decide) (by decide) (by decide) (by decide)
+example : (25000 : Nat) ≤ 40000 := finanzkraft_anteil_monoton ⟨2026, 6, 1⟩ 100000 1 2 3 25000 40000 (by decide) (by decide) (by decide) (by decide)
 example : (33333 : Nat) + 66666 ≤ 100000 := anteil_summe_hoechstens ⟨2026, 6, 1⟩ 100000 1 2 33333 66666 (by decide) (by decide)
 
 /-- Beispiel: 100 000 Cent, Finanzkraft 1 zu 2: 33 333 und 66 666 Cent. -/

@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Steiermärkisches Rettungsdienstgesetz: Beitragsstreit, Beitrag 2016 bis 2024, Berg- und besondere Rettungsdienste, Übergang (§§ 6, 9, 11, 16a)
+# Steiermärkisches Rettungsdienstgesetz: Beitragsstreit, Beitrag 2016 bis 2025, Berg- und besondere Rettungsdienste, Übergang (§§ 6, 9, 11, 16a)
 
 Fassung: RIS, Landesrecht Steiermark, abgefragt am 25. Dezember 2026 (Gesetzesnummer `20000433`), CC BY 4.0. Dokumentnummern:
 § 6 (`LST40006991`), § 9 (`LST40006994`), § 11 (`LST40033821`, seit 1. Jänner 2025; davor `LST40019700`), § 16a (`LST40007002`),
@@ -141,7 +141,8 @@ theorem organisationsantrag_nach_frist :
 /-! ## Anerkennung der Berg- und besonderen Rettungsdienste (§ 6, § 9) -/
 
 /-- § 6 Abs 2 bzw. § 9 Abs 2 Z 1 und 4: Sitz in der Steiermark und kein Gewinnzweck. Die übrigen Voraussetzungen sind mit
-„insbesondere“ nicht erschöpfend aufgezählt; `uebrige` ist die Wertung darüber. -/
+„insbesondere“ nicht erschöpfend aufgezählt; `uebrige` ist die eine Wertung über alle weiteren, auch die ausdrücklich genannten
+(Z 2, 3 und 5 bis 7). -/
 def anerkennung (tag : Datum) (sitzSteiermark nichtAufGewinn : Bool) (uebrige : Wertung) : Option Wertung :=
   if Datum.le ⟨2009, 7, 1⟩ tag then
     some (if sitzSteiermark && nichtAufGewinn then uebrige else .nein)

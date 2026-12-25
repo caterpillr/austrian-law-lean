@@ -40,9 +40,9 @@ angesehenen Rechtssätze betrifft Beitrag, Kostenersatzpflichtige oder Übergang
 
 ## Befunde
 
-* **Zwölftel lassen einen Rest offen (`raten_rest`):** Zwölf abgerundete Monatsraten bleiben
-  höchstens 11 Cent unter dem festgesetzten Betrag; wie der Rest geleistet wird, sagt § 10 Abs 2 nicht.
-* **Kein Bescheid vor Ablauf der vier Wochen (`bescheid_grenze`):** Fällt das Ende auf einen freien Tag, ist bis zum nächsten Werktag
+* **Folge der Rundungs-Lesart (`raten_rest`):** § 10 Abs 2 nennt nur „je ein Zwölftel“. Rundet man jede Rate ab (Lesart des
+  Modells), bleiben zwölf Raten höchstens 11 Cent unter dem festgesetzten Betrag.
+* **Kein Bescheid vor Ablauf der vier Wochen (`noe_bescheid_grenze`):** Fällt das Ende auf einen freien Tag, ist bis zum nächsten Werktag
   offen, ob schon vorzuschreiben ist.
 
 ## Nicht modelliert
@@ -52,7 +52,7 @@ angesehenen Rechtssätze betrifft Beitrag, Kostenersatzpflichtige oder Übergang
 * § 11 Abs 2 (Verordnung), Abs 3: die Unterhaltspflicht nach bürgerlichem Recht selbst (Eingabe).
 * § 14 Abs 5 bis 11 (Vertragsanpassung, Verordnungen, Vertragsübernahme).
 -/
--- Modultabelle: §§ 10, 11, 14 NÖ RDG (Gemeindebeitrag, Kostenersatzpflicht, Übergang) | `beitrag_nie_unter_2021`, `raten_rest`, `bescheid_grenze`, `vertragsorganisation_grenze`
+-- Modultabelle: §§ 10, 11, 14 NÖ RDG (Gemeindebeitrag, Kostenersatzpflicht, Übergang) | `beitrag_nie_unter_2021`, `raten_rest`, `noe_bescheid_grenze`, `vertragsorganisation_grenze`
 
 namespace AustrianLawLean.NoeRDG.Beitrag
 
@@ -89,7 +89,7 @@ theorem beitragImJahr_grenze :
       beitragImJahr 2022 100000000 [200] = some 4284000 ∧ beitragImJahr 2023 100000000 [200] = none := by decide
 
 /-- Beispiel: Basis 1 000 000,00 Euro ergibt 2021 42 000,00 Euro, 2022 bei 2 v.H. 42 840,00 Euro. -/
-theorem beitrag_beispiel : beitrag2021Cent 100000000 = 4200000 ∧ beitragCent 100000000 [200] = 4284000 := by decide
+theorem noe_beitrag_beispiel : beitrag2021Cent 100000000 = 4200000 ∧ beitragCent 100000000 [200] = 4284000 := by decide
 
 example : beitrag2021Cent 100000000 ≤ beitragCent 100000000 [200, 300] := beitrag_nie_unter_2021 _ _
 
@@ -147,7 +147,7 @@ def bescheidFaellig (aufforderung heute : Datum) (zahltag : Option Datum) : Opti
       | .nein => if Datum.lt heute z then abgelaufen else abgelaufen.und .offen
 
 /-- Aufforderung am 2. März 2026 (Montag), Ende Montag, 30. März 2026; Zahlung am Ende ist rechtzeitig, Zahlung danach nicht. -/
-theorem bescheid_grenze :
+theorem noe_bescheid_grenze :
     bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ none = some .nein ∧
       bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none = some .ja ∧
       bescheidFaellig ⟨2026, 3, 2⟩ ⟨2026, 4, 7⟩ (some ⟨2026, 3, 30⟩) = some .nein ∧

@@ -126,8 +126,10 @@ def Bestrafung.einschlaegig (b : Bestrafung) (zirkus : Bool) : Bool :=
 Bestrafung genau am Tag fünf Jahre vorher abhängt. -/
 def mehrAlsEinmalBestraft (heute : Datum) (zirkus : Bool) (bs : List Bestrafung) : Wertung :=
   let grenze : Datum := { heute with jahr := heute.jahr - 5 }
+  -- Am 29. Februar gibt es den Tag fünf Jahre vorher nicht: Auch der 28. Februar bleibt offen.
+  let grenzeFrueh : Datum := if heute.monat == 2 && heute.tag == 29 then { grenze with tag := 28 } else grenze
   let sicher := bs.countP (fun b => b.einschlaegig zirkus && Datum.lt grenze b.tag && Datum.le b.tag heute)
-  let moeglich := bs.countP (fun b => b.einschlaegig zirkus && Datum.le grenze b.tag && Datum.le b.tag heute)
+  let moeglich := bs.countP (fun b => b.einschlaegig zirkus && Datum.le grenzeFrueh b.tag && Datum.le b.tag heute)
   if 2 ≤ sicher then .ja else if 2 ≤ moeglich then .offen else .nein
 
 /-- § 6 Abs 3: Fehlt die Zuverlässigkeit nach lit a oder lit b? `.nein` heißt nur: nicht nach Abs 3. -/
@@ -228,7 +230,8 @@ def entziehungNachParagraf10 (e : Entzug) : Wertung :=
   Wertung.oder (Wertung.oder e.voraussetzungWeggefallen e.auflageNachFristNichtErfuellt)
     (Wertung.oder e.missbrauch (Wertung.und (Wertung.und e.maengel e.verschulden) e.nichtBehoben))
 
-/-- § 12: Darf mit der Veranstaltung begonnen werden? `rechtskraftTag` ist der Tag der rechtskräftigen Verleihung. `false` heißt:
+/-- § 12: Darf mit der Veranstaltung begonnen werden? `rechtskraftTag` ist der Tag der rechtskräftigen Verleihung. Vorausgesetzt ist, dass die Veranstaltung nach § 4
+bewilligungspflichtig ist und keine nach § 6 Abs 5 anerkannte Bewilligung vorliegt. `false` heißt:
 verboten; `true` heißt nur: nicht wegen § 12 verboten. -/
 def beginnDarf (beginn : Datum) (rechtskraftTag : Option Datum) : Option Bool :=
   if Datum.le geltungsbeginn beginn then

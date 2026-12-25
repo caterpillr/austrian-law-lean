@@ -57,8 +57,8 @@ und ‚Zuverlässigkeit‘): keine Rechtssätze.
 3. **§ 26 Abs 1:** Die Pflicht zur Beendigung geht der Befugnis vor, wenn beide Fälle vorliegen.
 4. **Fristen:** Die zwei Wochen (§ 26 Abs 3) und der Monat (§ 27 Abs 2) enden nach § 33 Abs 2 AVG am nächsten Werktag, wenn sie
    auf einen freien Tag fallen (**Lesart**: Verfahrensfristen). Der Monat läuft ab dem Tag des Anschlags (**Lesart**).
-5. **§ 27 Abs 2:** `meldung` ist eine Meldung mit Nachweis des Eigentums. Eine Meldung ohne Nachweis innerhalb der Frist ist
-   hier keine Meldung (**Lesart**: die Aufforderung verlangt beides).
+5. **§ 27 Abs 2:** Die Aufforderung verlangt Meldung und Eigentumsnachweis, der Verfall knüpft an „meldet sich nicht“. Eine
+   rechtzeitige Meldung ohne Nachweis ist daher `offen`.
 6. **§ 30 Abs 1:** Die Frage, ob eine Tat den Tatbestand erfüllt, ist Sache des Aufrufers; das Modell ordnet jedem Buchstaben
    seinen Strafrahmen zu.
 
@@ -66,7 +66,7 @@ und ‚Zuverlässigkeit‘): keine Rechtssätze.
 
 * Eine Veranstaltung, die wegen eines Verbots (§ 15 Abs 1 lit b) oder mangels Bewilligung oder Anmeldung (lit a) untersagt wurde,
   ist nicht nach § 30 Abs 1 lit c strafbar: Diese nennt nur die Untersagungen nach § 15 Abs 1 lit c oder d und nach § 16
-  (`untersagt_abhalten`). Die Tat kann nach lit a, b, i, j oder k strafbar sein.
+  (`untersagt_abhalten`, ausgewiesen). Die Tat kann nach lit a, b, i, j oder k strafbar sein.
 
 ## Nicht modelliert
 
@@ -80,7 +80,7 @@ und ‚Zuverlässigkeit‘): keine Rechtssätze.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 16, 25 bis 27 und 30 Salzburger Veranstaltungsgesetz 2026 | `erstauffuehrung_nur_lit_b_und_d`, `untersagt_abhalten`, `strafrahmen_faelle`
+-- Modultabelle: §§ 15, 16, 25 bis 27 und 30 Salzburger Veranstaltungsgesetz 2026 | `erstauffuehrung_nur_lit_b_und_d`, `strafrahmen_faelle`
 
 namespace AustrianLawLean.SbgVAG.Strafen
 
@@ -177,15 +177,17 @@ inductive Schicksal where
   | beschlagnahmeWennErforderlich
   /-- Die Frist läuft noch, oder die Eigentümerin ist unbekannt und noch nicht säumig. -/
   | warten
+  /-- Rechtzeitige Meldung ohne Eigentumsnachweis: Der Text entscheidet nicht (Annahme 5). -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 2 und 3: `bekannt` (der Behörde bekannt), `meldung` der Tag der Meldung (mit Nachweis des Eigentums), `heute` der Tag
-der Beurteilung. -/
-def schicksal (anschlag heute : Datum) (bekannt : Bool) (meldung : Option Datum) : Option Schicksal :=
+/-- § 27 Abs 2 und 3: `bekannt` (der Behörde bekannt), `meldung` der Tag der Meldung, `nachweis` (mit Nachweis des Eigentums),
+`heute` der Tag der Beurteilung. Eine rechtzeitige Meldung ohne Nachweis ist offen. -/
+def schicksal (anschlag heute : Datum) (bekannt : Bool) (meldung : Option Datum) (nachweis : Bool) : Option Schicksal :=
   (meldefristBis anschlag).map fun ende =>
     if bekannt then .beschlagnahmeWennErforderlich
     else match meldung with
-      | some m => if Datum.le m ende then .beschlagnahmeWennErforderlich else .verfall
+      | some m => if Datum.le m ende then (if nachweis then .beschlagnahmeWennErforderlich else .offen) else .verfall
       | none => if Datum.lt ende heute then .verfall else .warten
 
 /-- Die Buchstaben des § 30 Abs 1. -/
@@ -287,11 +289,12 @@ theorem fristen_faelle :
 /-- § 27 Abs 2 und 3: unbekannte Eigentümerin bis zum Fristende warten, danach Verfall; rechtzeitige Meldung oder Bekanntheit führt
 zur Beschlagnahmeprüfung. -/
 theorem schicksal_faelle :
-    schicksal heute ⟨2027, 7, 15⟩ false none = some .warten ∧
-    schicksal heute ⟨2027, 7, 16⟩ false none = some .verfall ∧
-    schicksal heute ⟨2027, 8, 1⟩ false (some ⟨2027, 7, 15⟩) = some .beschlagnahmeWennErforderlich ∧
-    schicksal heute ⟨2027, 8, 1⟩ false (some ⟨2027, 7, 16⟩) = some .verfall ∧
-    schicksal heute ⟨2027, 8, 1⟩ true none = some .beschlagnahmeWennErforderlich := by
+    schicksal heute ⟨2027, 7, 15⟩ false none false = some .warten ∧
+    schicksal heute ⟨2027, 7, 16⟩ false none false = some .verfall ∧
+    schicksal heute ⟨2027, 8, 1⟩ false (some ⟨2027, 7, 15⟩) true = some .beschlagnahmeWennErforderlich ∧
+    schicksal heute ⟨2027, 8, 1⟩ false (some ⟨2027, 7, 15⟩) false = some .offen ∧
+    schicksal heute ⟨2027, 8, 1⟩ false (some ⟨2027, 7, 16⟩) true = some .verfall ∧
+    schicksal heute ⟨2027, 8, 1⟩ true none false = some .beschlagnahmeWennErforderlich := by
   decide +kernel
 
 /-- § 30 Abs 2: genau lit f und j tragen die Freiheitsstrafe und das Mindestmaß. -/
@@ -306,7 +309,7 @@ example : rahmen heute .o = some ⟨(none, 370000), 0⟩ := by rw [strafrahmen_f
 
 example : rahmen ⟨2026, 4, 30⟩ .a = none := by decide +kernel
 
-/-- § 30 Abs 1 lit c gegen § 15 Abs 1: die beiden ersten Gründe stehen nicht in lit c. -/
+/-- § 30 Abs 1 lit c gegen § 15 Abs 1: die beiden ersten Gründe stehen nicht in lit c (ausgewiesen). -/
 theorem untersagt_abhalten :
     strafbarNachC .a = false ∧ strafbarNachC .b = false ∧ strafbarNachC .c = true ∧ strafbarNachC .d = true ∧
     strafbarNachC .paragraf16 = true := by

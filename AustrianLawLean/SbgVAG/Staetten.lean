@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SbgVAG.Anmeldung
 
 /-!
@@ -65,11 +66,14 @@ Am 25. Dezember 2026 im RIS gesucht (VwGH, LVwG, VfGH; ‚Salzburger Veranstaltu
 5. **Anmeldefreie Veranstaltungen (§ 19 Abs 1):** Der Text verlangt den Bewilligungsbescheid „bzw“ die Anmeldebescheinigung.
    Bei Veranstaltungen, die nach § 13 Abs 2 oder 3 nicht anzumelden sind, gibt es keine Bescheinigung; ob die Zulassung dann
    verboten ist, sagt der Text nicht: `offen`.
-6. **§ 17 Abs 3:** Der Relativsatz über die betriebstechnischen Einrichtungen für das Umherziehen steht nach der Genehmigung des
+6. **Jugendeinrichtungen (§ 18 Abs 3):** „vornehmlich von Kindern oder Jugendlichen besucht“ wird nur auf die anderen
+   Jugendeinrichtungen bezogen, nicht auf Schulen (**Lesart**). Für § 17 Abs 2 lit b ist vorausgesetzt, dass die Betriebsstätte
+   nach Bauweise und Ausstattung Veranstaltungen ermöglicht.
+   **§ 17 Abs 3:** Der Relativsatz über die betriebstechnischen Einrichtungen für das Umherziehen steht nach der Genehmigung des
    anderen Bundeslandes; ob er auch die der Salzburger Bezirksverwaltungsbehörde einschränkt, ist offen.
 7. **Prüffrist (§ 19 Abs 2):** Drei Jahre ab der letzten Prüfung (**Lesart**); ob das Ende auf einen freien Tag verschoben wird,
-   sagt der Text nicht: Der Tag bleibt der rechnerische, am Ende hängt eine Handlung, daher ist die Verschiebung eine offene Frage
-   und die Funktion nennt nur den rechnerischen Tag.
+   sagt der Text nicht: Am Ende hängt eine Handlung, daher nennt die Funktion beide Tage (rechnerisch und verschoben) und
+   entscheidet nicht.
 
 ## Befunde
 
@@ -93,6 +97,7 @@ namespace AustrianLawLean.SbgVAG.Staetten
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (fristendeAvg33)
 open AustrianLawLean.SbgVAG.Anmeldung (geltungsbeginn)
 
 /-- Die Fälle des § 17 Abs 2. -/
@@ -144,6 +149,7 @@ def zustaendig (tag : Datum) (nurKlein umherzieherTechnik mehrereGemeinden mehre
   else none
 
 /-- § 17 Abs 3 Satz 1: Liegt eine genehmigte Stätte vor, sei es mit eigener Genehmigung (§ 17 Abs 4) oder durch Ersatz?
+`eigene` umfasst auch die Fiktion für bestehende Stätten (§ 33 Abs 3, `giltAlsGenehmigt`).
 `bvbSalzburg`: Genehmigung einer Salzburger Bezirksverwaltungsbehörde nach diesen Bestimmungen; `anderesLand`: die Wertung, ob
 eine gleichartige Genehmigung eines anderen Bundeslandes vorliegt; `umherzieherTechnik`: für betriebstechnische Einrichtungen für
 Veranstaltungen im Umherziehen erteilt. Der Ersatz reicht nur „insoweit“; das prüft der Aufrufer. -/
@@ -222,8 +228,9 @@ def zulassenDarf (tag : Datum) (nachweisVorgelegt anmeldefrei : Bool) (genehmigt
 /-- Stand der wiederkehrenden Prüfung nach § 19 Abs 2. -/
 inductive Pruefung where
   | keinePflicht
-  /-- Nächste Prüfung an diesem rechnerischen Tag. -/
-  | bis (tag : Datum)
+  /-- Nächste Prüfung: rechnerischer Tag und Tag nach einer Verschiebung vom freien Tag (§ 33 Abs 2 AVG); ob verschoben wird,
+  ist offen (Annahme 7). -/
+  | bis (tag verschoben : Datum)
   /-- Die letzte Prüfung liegt vor dem 1. Mai 2026: nicht beurteilt. -/
   | altfall
   deriving DecidableEq, Repr
@@ -231,7 +238,7 @@ inductive Pruefung where
 /-- § 19 Abs 2: nächste wiederkehrende Prüfung, drei Jahre nach der letzten (Annahme 7). -/
 def naechstePruefung (gefaehrlich : Bool) (letzte : Datum) : Pruefung :=
   if !gefaehrlich then .keinePflicht
-  else if Datum.le geltungsbeginn letzte then .bis (Datum.plusJahre letzte 3) else .altfall
+  else if Datum.le geltungsbeginn letzte then .bis (Datum.plusJahre letzte 3) (fristendeAvg33 (Datum.plusJahre letzte 3)) else .altfall
 
 /-- § 33 Abs 3 Satz 1: Eine beim Inkrafttreten bestehende genehmigungspflichtige Stätte gilt als genehmigt, wenn sie § 18 Abs 1
 entspricht. -/
@@ -318,8 +325,8 @@ theorem obliegenheiten :
     zulassenDarf heute true false true false = some .ja ∧ zulassenDarf heute false false true true = some .nein ∧
     zulassenDarf heute false true true false = some .offen ∧ zulassenDarf heute false true false false = some .nein ∧
     zulassenDarf heute true false false false = some .nein ∧ zulassenDarf heute true false false true = some .ja ∧
-    naechstePruefung true ⟨2026, 9, 30⟩ = .bis ⟨2029, 9, 30⟩ ∧
-    naechstePruefung true ⟨2028, 2, 29⟩ = .bis ⟨2031, 2, 28⟩ ∧
+    naechstePruefung true ⟨2026, 9, 30⟩ = .bis ⟨2029, 9, 30⟩ ⟨2029, 10, 1⟩ ∧
+    naechstePruefung true ⟨2028, 2, 29⟩ = .bis ⟨2031, 2, 28⟩ ⟨2031, 2, 28⟩ ∧
     naechstePruefung false ⟨2027, 1, 1⟩ = .keinePflicht ∧ naechstePruefung true ⟨2026, 4, 30⟩ = .altfall ∧
     giltAlsGenehmigt .ja .ja = .ja ∧ giltAlsGenehmigt .ja .offen = .offen ∧ giltAlsGenehmigt .nein .ja = .nein := by
   decide +kernel
