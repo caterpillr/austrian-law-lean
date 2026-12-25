@@ -1805,6 +1805,7 @@ FRAGEN_GRUPPE = {
     "StartUpBeteiligung": 2,  # AustrianLawLean/Fragen/StartUpBeteiligung.lean (Arbeitnehmerbesteuerung)
     "Streitbeilegung": 4,  # AustrianLawLean/Fragen/Streitbeilegung.lean
     "StreitbeilegungFristen": 4,  # AustrianLawLean/Fragen/StreitbeilegungFristen.lean
+    "AStGStellen": 4,  # AustrianLawLean/Fragen/AStGStellen.lean
     "Baurecht": 3,  # AustrianLawLean/Fragen/Baurecht.lean
     "Rechtsanwaltstarif": 7,  # AustrianLawLean/Fragen/Rechtsanwaltstarif.lean
     "Heeresgebuehren": 7,  # AustrianLawLean/Fragen/Heeresgebuehren.lean
