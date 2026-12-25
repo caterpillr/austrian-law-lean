@@ -44,7 +44,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/NoeRDG/Beitrag.lean",
         "AustrianLawLean/NoeRDG/Rettungsdienst.lean"
+      ],
+      "historisch": [
+        "LNO40021532"
       ]
     },
     {
@@ -73,7 +77,25 @@
       "hash_stand": "2026-12-22",
       "notiz": "nur in den Nicht-modelliert-Angaben genannt",
       "dateien": [
+        "AustrianLawLean/NoeRDG/Beitrag.lean",
         "AustrianLawLean/NoeRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ RDG",
+      "gesetzesnummer": "20001142",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40049799",
+      "hash": "sha256:89dc7db6aa3f5aeabcfcceaf2d52d6d3389719adfd3b14da144713b2a9584431",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeRDG/Beitrag.lean"
+      ],
+      "historisch": [
+        "LNO40021531"
       ]
     }
   ]
