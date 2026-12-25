@@ -37,7 +37,7 @@ lässt die Zeit zwischen zehn und fünfzehn bzw. dreißig Jahren für solche Dok
 ## Befunde
 
 * Die Fristen sind Mindestfristen: Vor ihrem Ende ist die Aufbewahrung sicher Pflicht, danach verlangt § 11 Abs 5 nichts
-  (`aufbewahrung_grenze`); andere Gesetze können länger verlangen.
+  (`bsg_aufbewahrung_grenze`); andere Gesetze können länger verlangen.
 * Bei Dokumentationen von vor dem 31. Dezember 2004 ist zwischen dem zehnten und dem neuen Fristende offen, ob sie noch aufbewahrt werden müssen
   (`alt_offen`).
 * Ein Zwischenfall ohne den Verdacht eines Einflusses ist nach § 11 Abs 6 nicht zu melden (`meldung_faelle`).
@@ -52,7 +52,7 @@ lässt die Zeit zwischen zehn und fünfzehn bzw. dreißig Jahren für solche Dok
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 13 BSG 1999: Inhalt und Aufbewahrung der Spenderdokumentation, Meldung, Verschwiegenheit | `aufbewahrung_grenze`, `alt_offen`
+-- Modultabelle: §§ 11, 13 BSG 1999: Inhalt und Aufbewahrung der Spenderdokumentation, Meldung, Verschwiegenheit | `bsg_aufbewahrung_grenze`, `alt_offen`
 
 namespace AustrianLawLean.BSG.Dokumentation
 
@@ -95,9 +95,9 @@ def jahre (transfusionskette : Bool) : Nat := if transfusionskette then 30 else 
 
 /-- § 11 Abs 5: Muss die Dokumentation, die ab `beginn` aufzubewahren ist, am `stichtag` noch bereitgehalten werden? Bei `beginn` ab dem
 31. Dezember 2004 nach der geltenden Frist; bei früherem Beginn (ab 11. März 1999) sicher zehn Jahre, nach dem neuen Fristende nicht
-mehr, dazwischen `offen`. `none` für frühere Tage. -/
+mehr, dazwischen `offen`. `none` für frühere Tage und für einen Stichtag vor dem Beginn. -/
 def aufzubewahren (beginn stichtag : Datum) (transfusionskette : Bool) : Option Wertung :=
-  if !Datum.lt BSG.Einrichtung.anwendbarNach beginn then none
+  if !Datum.lt BSG.Einrichtung.anwendbarNach beginn || Datum.lt stichtag beginn then none
   else
     let neu : Bool := Datum.le stichtag (beginn.plusJahre (jahre transfusionskette))
     if Datum.lt beginn neueFristAb then
@@ -126,8 +126,13 @@ theorem vollstaendig_und_luecke :
     fehlend false false true (verlangt false false false) = [.informationWerte] ∧
     fehlend false false false (verlangt false false false |>.erase .einwilligung) = [.einwilligung] := by decide
 
+/-- Am Tag des Beginns ist aufzubewahren; für einen Stichtag davor gibt es keine Antwort. -/
+theorem bsg_aufbewahrung_beginn :
+    aufzubewahren ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ false = some .ja ∧ aufzubewahren ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ false = none := by
+  decide
+
 /-- 15 und 30 Jahre, am Jahrestag noch Pflicht, am Tag danach nicht. -/
-theorem aufbewahrung_grenze :
+theorem bsg_aufbewahrung_grenze :
     aufzubewahren ⟨2026, 1, 15⟩ ⟨2041, 1, 15⟩ false = some .ja ∧ aufzubewahren ⟨2026, 1, 15⟩ ⟨2041, 1, 16⟩ false = some .nein ∧
     aufzubewahren ⟨2026, 1, 15⟩ ⟨2056, 1, 15⟩ true = some .ja ∧ aufzubewahren ⟨2026, 1, 15⟩ ⟨2056, 1, 16⟩ true = some .nein ∧
     aufzubewahren ⟨2024, 2, 29⟩ ⟨2039, 2, 28⟩ false = some .ja ∧ aufzubewahren ⟨2024, 2, 29⟩ ⟨2039, 3, 1⟩ false = some .nein := by

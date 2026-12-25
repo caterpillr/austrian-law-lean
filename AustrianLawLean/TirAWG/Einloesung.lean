@@ -131,7 +131,7 @@ theorem bausperre_inkraft :
       bausperre ⟨2024, 1, 1⟩ ⟨2024, 6, 1⟩ (some ⟨2024, 6, 1⟩) = some .nein := by
   decide
 
-theorem anlage_beispiele :
+theorem tir_anlage_beispiele :
     anlageZulaessig true .ja = some .nein ∧ anlageZulaessig true .nein = some .ja ∧ anlageZulaessig true .offen = some .offen ∧
       anlageZulaessig false .ja = none := by
   decide

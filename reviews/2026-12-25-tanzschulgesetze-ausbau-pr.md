@@ -23,8 +23,8 @@ Reviewer: ein KI-Modell, unabhängig vom Autor. Geprüft nach `.agents/skills/se
 
 **3.1 Oö: Die Antwort an die Witwe sagt „Ja“, ohne den Ausschluss nach § 4 zu prüfen**
 `Fragen/TanzschulenAusbau.lean`, `frage_ooe_witwe`; `OoeTanzG/Betrieb.lean`, `fortsetzungErlaubt`.
-Nach § 4 Abs 1 Satz 1 ist jeder mit einer dort genannten, noch ersichtlichen Verurteilung „von der Erteilung von Tanzunterricht jedenfalls
-ausgeschlossen“. `fortsetzungErlaubt` hat dafür keine Eingabe; die Antwort nennt die Bedingung nicht. Gegenbeispiel: Die Witwe ist wegen einer aus
+Nach § 4 Abs 1 Satz 1 ist jeder mit einer dort genannten, noch ersichtlichen Verurteilung ‚von der Erteilung von Tanzunterricht jedenfalls
+ausgeschlossen‘. `fortsetzungErlaubt` hat dafür keine Eingabe; die Antwort nennt die Bedingung nicht. Gegenbeispiel: Die Witwe ist wegen einer aus
 Gewinnsucht begangenen Tat vorbestraft, zeigt rechtzeitig an und bestellt eine Stellvertretung; die Antwort sagt trotzdem „Ja“.
 Vorschlag: in Antwort und Docstring ergänzen, dass ein Ausschluss nach § 4 nicht vorliegen darf (hier nicht geprüft, siehe
 `OoeTanzG.Bewilligung.ausschlussNachSatz1`).
@@ -37,11 +37,11 @@ Vorschlag: `frage_ooe_umzug` um `mitteilungUnterlassen ⟨2027, 1, 1⟩ .mitteil
 ## Klasse 4: Kleinere Unschärfen
 
 **4.1 Land fehlt in einer Frage.** `frage_stmk_umgruendung` nennt weder in der Frage noch in der Antwort die Steiermark.
-Vorschlag: „Meine steirische Tanzschule wurde …“ und in der Antwort „§ 14 Abs 1 Steiermärkisches Tanzschulgesetz 2014“.
+Vorschlag: ‚Meine steirische Tanzschule wurde …‘ und in der Antwort ‚§ 14 Abs 1 Steiermärkisches Tanzschulgesetz 2014‘.
 
-**4.2 Beginn der Nichtausübung.** `frage_wien_nichtausuebung` fragt „seit dem 10. März 2026 nicht mehr betrieben“; `nichtausuebung_grenze` und der Satz
+**4.2 Beginn der Nichtausübung.** `frage_wien_nichtausuebung` fragt ‚seit dem 10. März 2026 nicht mehr betrieben‘; `nichtausuebung_grenze` und der Satz
 zur Frage rechnen den 10. März 2026 als letzten Tag der Ausübung. Nach dem Wortlaut der Frage wäre der letzte Tag der 9. März.
-Vorschlag: „Ich habe zuletzt am 10. März 2026 Tanzunterricht erteilt.“
+Vorschlag: ‚Ich habe zuletzt am 10. März 2026 Tanzunterricht erteilt.‘
 
 **4.3 Veralteter Name in der Modultabelle.** Die Zeile `-- Modultabelle:` in `WrTanzG/Betrieb.lean` nennt als Satz `strafrahmen` (das ist die
 Funktion); der Satz heißt `wr_strafrahmen_werte`. Vorschlag: ändern und `site/module.md` neu erzeugen.
@@ -52,7 +52,7 @@ Funktion); der Satz heißt `wr_strafrahmen_werte`. Vorschlag: ändern und `site/
 
 **4.5 Listen „Nicht modelliert“.** Wien: § 1 (Geltungsbereich, nimmt künstlerische Tänze und die Pflege traditioneller Volkstänze aus) und § 12
 Abs 2 Z 4 und 5 als Entziehungsgründe (nur als `Grund` für Abs 4 und 5 vorhanden) fehlen. Steiermark: § 17 Abs 1 (Endigungsgründe) und § 6 Abs 4
-(Wechsel des Unterrichtsortes) fehlen; „nur der Auftrag zur Mängelbehebung“ stimmt nicht, gerechnet ist die Schließung nach § 6 Abs 2 Satz 4
+(Wechsel des Unterrichtsortes) fehlen; ‚nur der Auftrag zur Mängelbehebung‘ stimmt nicht, gerechnet ist die Schließung nach § 6 Abs 2 Satz 4
 (`schliessungAnzuordnen`). Vorschlag: nachtragen und berichtigen.
 
 **4.6 Docstring von `strafrahmen` (Wien).** Die Klammer zu § 29 Abs 1 lässt Fälle der Z 1 weg (ohne Fortführungsrecht, ungeeignete Stätte, trotz

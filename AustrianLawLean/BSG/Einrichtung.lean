@@ -224,9 +224,9 @@ def musterVertrag : Laborvertrag :=
 /-- § 10 Abs 1 Satz 2: Die Bestandteile des Qualitätssicherungssystems sind mindestens einmal jährlich oder bei Bedarf auf den neuesten
 Stand zu bringen; seit 31. Dezember 2004. Zwei Lesarten zum Jahr (zwölf Monate oder Kalenderjahr): innerhalb von zwölf Monaten `ja`,
 nach dem Ende des folgenden Kalenderjahres `nein`, dazwischen `offen`. `bedarf` ist der Bedarf an einer früheren Änderung seit der
-letzten Aktualisierung. -/
+letzten Aktualisierung. `none` auch für einen Stichtag vor der letzten Aktualisierung. -/
 def qsAktuell (stichtag letzte : Datum) (bedarf : Wertung) : Option Wertung :=
-  if Datum.lt stichtag paragraph7Ab then none
+  if Datum.lt stichtag paragraph7Ab || Datum.lt stichtag letzte then none
   else
     let jahr : Wertung :=
       if Datum.le stichtag (letzte.plusJahre 1) then .ja
@@ -248,7 +248,7 @@ theorem ohne_arzt_vor_2019 (s : Datum) (a : Anwesenheit) (hs : Datum.lt s paragr
   simp [anwesenheitGewahrt, hs, h2, h]
 
 /-- Die mobile Vollblutspende mit Pflegeperson, ärztlichen Vorgaben und Rückfrage: am 1. August 2019 zulässig, am Tag davor nicht. -/
-theorem mobil_grenze :
+theorem bsg_mobil_grenze :
     anwesenheitGewahrt ⟨2019, 8, 1⟩ ⟨false, true, true, true, true, true⟩ = some true ∧
     anwesenheitGewahrt ⟨2019, 7, 31⟩ ⟨false, true, true, true, true, true⟩ = some false ∧
     anwesenheitGewahrt ⟨2004, 12, 30⟩ ⟨true, false, true, false, false, false⟩ = none := by decide
@@ -277,7 +277,7 @@ theorem alt_leiter :
     alsStellvertreterGeeignet ⟨true, .ja, 24, false⟩ = .ja ∧ alsStellvertreterGeeignet ⟨true, .ja, 23, false⟩ = .nein := by decide
 
 /-- Ohne Bewilligung keine Gewinnung; eine wirkende Änderung ohne Bewilligung verbietet sie, eine offene Wirkung bleibt offen. -/
-theorem bewilligung_faelle :
+theorem bsg_bewilligung_faelle :
     bewilligungGedeckt false .nein true = .nein ∧ bewilligungGedeckt true .nein false = .ja ∧
     bewilligungGedeckt true .ja false = .nein ∧ bewilligungGedeckt true .ja true = .ja ∧
     bewilligungGedeckt true .offen false = .offen := by decide
@@ -311,6 +311,12 @@ theorem vertrag_grenze :
       some [.nichtSchriftlich, .nichtAufliegend, .verantwortlichkeitenUnklar, .keinKontrollrecht,
         .auftragnehmerOhneBewilligung, .weitergabeOhneGenehmigung] ∧
     festgestellteVertragsmaengel ⟨2026, 1, 1⟩ { musterVertrag with verantwortlichkeitenKlar := .offen } = some [] := by decide
+
+/-- Grenzen des Stichtags: am Tag der letzten Aktualisierung aktuell, davor und vor der gelesenen Fassung keine Antwort. -/
+theorem bsg_qs_stichtag :
+    qsAktuell ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ .nein = some .ja ∧ qsAktuell ⟨2026, 2, 28⟩ ⟨2026, 3, 1⟩ .nein = none ∧
+      qsAktuell ⟨2004, 12, 31⟩ ⟨2004, 12, 1⟩ .nein = some .ja ∧ qsAktuell ⟨2004, 12, 30⟩ ⟨2004, 12, 1⟩ .nein = none := by
+  decide
 
 /-- Aktualisierung des Qualitätssystems: bis zum Jahrestag ja, bis Ende des Folgejahres offen, danach nein; ein Bedarf verlangt sie sofort. -/
 theorem qs_grenze :

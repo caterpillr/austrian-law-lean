@@ -26,7 +26,7 @@ Am 25. Dezember 2026 nicht gesondert gesucht; die Suche zu § 18 vom 24. Dezembe
 
 * **Ein nicht bezahlter Gebührenbescheid ist kein Delikt nach Z 7 (`gebuehrenbescheid_nicht_strafbar`).**
 * **Wertgegenstände im Abfall wechseln den Eigentümer nicht (`wertsache_bleibt`).**
-* **Haftung des Vorbesitzers bei Vorsatz und grober Fahrlässigkeit (`haftung_grob`):** § 12 Abs 4 nennt nur diese beiden Verschuldensformen.
+* **Haftung des Vorbesitzers bei Vorsatz und grober Fahrlässigkeit (`haftung_grob`):** § 12 Abs 4 nennt nur diese beiden Verschuldensformen und setzt einen Eigentumsübergang und einen Schaden durch den eingebrachten Abfall voraus.
 
 ## Nicht modelliert
 
@@ -84,10 +84,14 @@ def eigentumsUebergang (tag : Datum) (s : Stand) (wertgegenstand : Bool) : Optio
     | .verladen => .verband
     | .anAnlageUebergeben => .anlagenbetreiber)
 
-/-- § 12 Abs 4: Haftet der bisherige Eigentümer nach dem Übergang nach diesem Gesetz für Schäden aus dem eingebrachten Abfall? `false` heißt nur: keine Haftung
-    nach § 12 Abs 4; andere Anspruchsgrundlagen sind nicht gerechnet. -/
-def vorbesitzerHaftet (vorsatz grobeFahrlaessigkeit : Bool) : Bool :=
-  vorsatz || grobeFahrlaessigkeit
+/-- § 12 Abs 4: Haftet der bisherige Eigentümer nach dem Übergang für Schäden aus dem eingebrachten Abfall? Voraussetzungen: ein
+    Eigentumsübergang nach Abs 1 oder 2 (nicht bei Wertgegenständen), ein Schaden, den der eingebrachte Abfall verursacht hat, und
+    Vorsatz oder grobe Fahrlässigkeit. `some false` heißt nur: keine Haftung nach § 12 Abs 4; andere Anspruchsgrundlagen sind nicht
+    gerechnet. `none` vor dem 1. November 2004. -/
+def vorbesitzerHaftet (tag : Datum) (s : Stand) (wertgegenstand schadenDurchAbfall vorsatz grobeFahrlaessigkeit : Bool) :
+    Option Bool :=
+  (eigentumsUebergang tag s wertgegenstand).map fun e =>
+    decide (e ≠ .keiner) && schadenDurchAbfall && (vorsatz || grobeFahrlaessigkeit)
 
 /-! ## Sätze -/
 
@@ -110,14 +114,20 @@ theorem wertsache_bleibt (d : Datum) (s : Stand) (h : Datum.le ⟨2004, 11, 1⟩
 
 example : eigentumsUebergang ⟨2026, 1, 1⟩ .verladen true = some .keiner := wertsache_bleibt _ _ (by decide)
 
-theorem uebergang_beispiele :
+theorem stmk_uebergang_beispiele :
     eigentumsUebergang ⟨2026, 1, 1⟩ .noch false = some .keiner ∧ eigentumsUebergang ⟨2026, 1, 1⟩ .verladen false = some .verband ∧
       eigentumsUebergang ⟨2026, 1, 1⟩ .anAnlageUebergeben false = some .anlagenbetreiber ∧
       eigentumsUebergang ⟨2004, 10, 31⟩ .verladen false = none := by
   decide
 
 theorem haftung_grob :
-    vorbesitzerHaftet false false = false ∧ vorbesitzerHaftet true false = true ∧ vorbesitzerHaftet false true = true := by
+    vorbesitzerHaftet ⟨2026, 1, 1⟩ .verladen false true false false = some false ∧
+      vorbesitzerHaftet ⟨2026, 1, 1⟩ .verladen false true true false = some true ∧
+      vorbesitzerHaftet ⟨2026, 1, 1⟩ .anAnlageUebergeben false true false true = some true ∧
+      vorbesitzerHaftet ⟨2026, 1, 1⟩ .noch false true true true = some false ∧
+      vorbesitzerHaftet ⟨2026, 1, 1⟩ .verladen true true true true = some false ∧
+      vorbesitzerHaftet ⟨2026, 1, 1⟩ .verladen false false true true = some false ∧
+      vorbesitzerHaftet ⟨2004, 10, 31⟩ .verladen false true true true = none := by
   decide
 
 end AustrianLawLean.StmkAWG.Tatbestaende

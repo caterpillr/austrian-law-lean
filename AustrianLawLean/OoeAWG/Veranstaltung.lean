@@ -23,10 +23,12 @@ Am 25. Dezember 2026 im RIS nach der Norm ‚AWG OÖ 2009 §4a‘ beim Verwaltun
 ## Geltungsbeginn
 
 § 4a gilt seit dem 1. Jänner 2022; eine Fassung davor gibt es nicht (Abfrage zum 31. Dezember 2021: nichts gefunden). Alle Funktionen mit `stichtag`
-(Tag der Veranstaltung) geben davor `none`.
+(Tag der Veranstaltung) geben davor `none`. Wo die Mehrwegpflicht nicht besteht, geben die Funktionen zu Geschirr, Gebinden und Bezug
+‚nicht geregelt‘.
 
 ## Befunde
 
+* **Unter der Schwelle nicht geregelt (`ohne_pflicht_nicht_geregelt`):** Wo keine Mehrwegpflicht besteht, sagt § 4a zu Geschirr, Gebinden und Bezug nichts.
 * **Mehr als 300, nicht 300 (`schwelle_300`):** Die Mehrwegpflicht setzt mehr als 300 gleichzeitig mögliche Teilnehmende voraus; das Abfallkonzept mehr als 2 500 (`schwelle_2500`).
 * **Getränke dürfen nicht in Karton ausgegeben werden (`getraenk_karton`):** Die Gleichstellung des Geschirrersatzes aus nachwachsenden Rohstoffen in Abs 2 betrifft nur Speisen; für Getränke gilt sie nur, wo Mehrweg aus Sicherheitsgründen verboten ist (Abs 3).
 * **Abfallkonzept ohne Speisen und Getränke ist offen (`konzept_ohne_ausgabe_offen`):** Abs 4 wiederholt die Speisen- und Getränke-Voraussetzung des Abs 1 nicht, „ergänzend zu den im Abs. 1 vorgesehenen Verpflichtungen“ setzt sie aber nahe.
@@ -76,24 +78,42 @@ inductive Material where
   | einwegSonst
   deriving DecidableEq, Repr
 
+/-- Ergebnis der Frage, ob etwas nach § 4a ausgegeben oder bezogen werden darf. -/
+inductive Zulaessigkeit where
+  | zulaessig
+  | unzulaessig
+  | offen
+  /-- Die Veranstaltung fällt nicht unter die Mehrwegpflicht (§ 4a Abs 1): § 4a regelt die Frage nicht. Kein ‚zulässig‘. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- Wendet `z` nur an, wo die Mehrwegpflicht besteht; `none` vor dem 1. Jänner 2022. -/
+def beiPflicht (stichtag : Datum) (v : Veranstaltung) (z : Zulaessigkeit) : Option Zulaessigkeit :=
+  (mehrwegPflicht stichtag v).map fun p => if p then z else .nichtGeregelt
+
 /-- § 4a Abs 1 Z 3, Abs 2, Abs 3: Speisen in Mehrweggeschirr oder in Geschirrersatz aus nachwachsenden Rohstoffen; verbieten Sicherheitsgründe Mehrweg, nur
     nachwachsende Rohstoffe. -/
-def speiseGeschirrZulaessig (m : Material) (sicherheitsverbot : Bool) : Bool :=
-  match m with
-  | .mehrweg => !sicherheitsverbot
-  | .nachwachsend => true
-  | .einwegSonst => false
+def speiseGeschirrZulaessig (stichtag : Datum) (v : Veranstaltung) (m : Material) (sicherheitsverbot : Bool) : Option Zulaessigkeit :=
+  beiPflicht stichtag v (match m with
+    | .mehrweg => if sicherheitsverbot then .unzulaessig else .zulaessig
+    | .nachwachsend => .zulaessig
+    | .einwegSonst => .unzulaessig)
 
 /-- § 4a Abs 1 Z 2 und Abs 3: Getränke nur in Mehrweggebinden; verbieten Sicherheitsgründe Mehrweg, in Gebinden aus nachwachsenden Rohstoffen. -/
-def getraenkGebindeZulaessig (m : Material) (sicherheitsverbot : Bool) : Bool :=
-  match m with
-  | .mehrweg => !sicherheitsverbot
-  | .nachwachsend => sicherheitsverbot
-  | .einwegSonst => false
+def getraenkGebindeZulaessig (stichtag : Datum) (v : Veranstaltung) (m : Material) (sicherheitsverbot : Bool) : Option Zulaessigkeit :=
+  beiPflicht stichtag v (match m with
+    | .mehrweg => if sicherheitsverbot then .unzulaessig else .zulaessig
+    | .nachwachsend => if sicherheitsverbot then .zulaessig else .unzulaessig
+    | .einwegSonst => .unzulaessig)
 
-/-- § 4a Abs 1 Z 1: Getränke, die in Oberösterreich in Mehrweggebinden erhältlich sind, sind in Mehrweggebinden zu beziehen. -/
-def bezugZulaessig (inOoeInMehrwegErhaeltlich inMehrwegBezogen : Bool) : Bool :=
-  !inOoeInMehrwegErhaeltlich || inMehrwegBezogen
+/-- § 4a Abs 1 Z 1: Getränke, die in Oberösterreich in Mehrweggebinden erhältlich sind, sind in Mehrweggebinden zu beziehen. Verbieten
+    Sicherheitsgründe die Mehrwegausgabe, gilt Z 1 nur, ‚soweit sich aus Abs. 3 nichts anderes ergibt‘; Abs 3 nennt die Ausgabe und die
+    zu verwendenden Gebinde, nicht den Bezug. Ob der Bezug dann entfällt, ist offen (*Lesart*). -/
+def bezugZulaessig (stichtag : Datum) (v : Veranstaltung) (inOoeInMehrwegErhaeltlich inMehrwegBezogen sicherheitsverbot : Bool) :
+    Option Zulaessigkeit :=
+  beiPflicht stichtag v (
+    if !inOoeInMehrwegErhaeltlich || inMehrwegBezogen then .zulaessig
+    else if sicherheitsverbot then .offen else .unzulaessig)
 
 /-- § 4a Abs 4 Z 1 bis 4: der Inhalt des Abfallkonzepts. -/
 structure Konzept where
@@ -166,25 +186,50 @@ example : mehrwegPflicht ⟨2026, 6, 1⟩ ⟨true, 2501, false⟩ = some true :=
 
 /-- Getränke in Karton sind ohne Sicherheitsverbot unzulässig, Speisen in Karton zulässig. -/
 theorem getraenk_karton :
-    getraenkGebindeZulaessig .nachwachsend false = false ∧ speiseGeschirrZulaessig .nachwachsend false = true := by
+    getraenkGebindeZulaessig ⟨2026, 6, 1⟩ ⟨true, 400, false⟩ .nachwachsend false = some .unzulaessig ∧
+      speiseGeschirrZulaessig ⟨2026, 6, 1⟩ ⟨true, 400, false⟩ .nachwachsend false = some .zulaessig := by
   decide
 
-/-- Unter Sicherheitsverbot bleibt nur das nachwachsende Material, für Speisen und Getränke. -/
-theorem sicherheitsverbot_nur_nachwachsend (m : Material) :
-    speiseGeschirrZulaessig m true = true ↔ m = .nachwachsend := by
-  cases m <;> simp [speiseGeschirrZulaessig]
+/-- Unter Sicherheitsverbot bleibt, wo die Mehrwegpflicht besteht, nur das nachwachsende Material, für Speisen. -/
+theorem sicherheitsverbot_nur_nachwachsend (s : Datum) (v : Veranstaltung) (m : Material) (h : mehrwegPflicht s v = some true) :
+    speiseGeschirrZulaessig s v m true = some .zulaessig ↔ m = .nachwachsend := by
+  cases m <;> simp [speiseGeschirrZulaessig, beiPflicht, h]
 
-example : speiseGeschirrZulaessig .nachwachsend true = true := (sicherheitsverbot_nur_nachwachsend _).mpr rfl
+example : speiseGeschirrZulaessig ⟨2026, 6, 1⟩ ⟨true, 400, false⟩ .nachwachsend true = some .zulaessig :=
+  (sicherheitsverbot_nur_nachwachsend _ _ _ (by decide)).mpr rfl
 
-theorem sicherheitsverbot_getraenk (m : Material) :
-    getraenkGebindeZulaessig m true = true ↔ m = .nachwachsend := by
-  cases m <;> simp [getraenkGebindeZulaessig]
+theorem sicherheitsverbot_getraenk (s : Datum) (v : Veranstaltung) (m : Material) (h : mehrwegPflicht s v = some true) :
+    getraenkGebindeZulaessig s v m true = some .zulaessig ↔ m = .nachwachsend := by
+  cases m <;> simp [getraenkGebindeZulaessig, beiPflicht, h]
 
-example : getraenkGebindeZulaessig .mehrweg true = false := by decide
-example : getraenkGebindeZulaessig .nachwachsend true = true := (sicherheitsverbot_getraenk _).mpr rfl
+example : getraenkGebindeZulaessig ⟨2026, 6, 1⟩ ⟨true, 400, false⟩ .mehrweg true = some .unzulaessig := by decide
+example : getraenkGebindeZulaessig ⟨2026, 6, 1⟩ ⟨true, 400, false⟩ .nachwachsend true = some .zulaessig :=
+  (sicherheitsverbot_getraenk _ _ _ (by decide)).mpr rfl
 
-theorem bezug_grenzen :
-    bezugZulaessig true false = false ∧ bezugZulaessig false false = true ∧ bezugZulaessig true true = true := by
+/-- Wo keine Mehrwegpflicht besteht, regelt § 4a weder Geschirr noch Gebinde noch Bezug; vor 2022 gibt es keine Antwort. -/
+theorem ohne_pflicht_nicht_geregelt (s : Datum) (v : Veranstaltung) (m : Material) (a b c : Bool) (h : mehrwegPflicht s v = some false) :
+    speiseGeschirrZulaessig s v m c = some .nichtGeregelt ∧ getraenkGebindeZulaessig s v m c = some .nichtGeregelt ∧
+      bezugZulaessig s v a b c = some .nichtGeregelt := by
+  simp [speiseGeschirrZulaessig, getraenkGebindeZulaessig, bezugZulaessig, beiPflicht, h]
+
+/-- 300 Personen: nicht geregelt; 301: der Bezug in Einweg ist unzulässig, unter Sicherheitsverbot offen; vor 2022 nichts. -/
+theorem ooe_bezug_grenzen :
+    bezugZulaessig ⟨2026, 6, 1⟩ ⟨true, 300, false⟩ true false false = some .nichtGeregelt ∧
+      bezugZulaessig ⟨2026, 6, 1⟩ ⟨true, 301, false⟩ true false false = some .unzulaessig ∧
+      bezugZulaessig ⟨2026, 6, 1⟩ ⟨true, 301, false⟩ false false false = some .zulaessig ∧
+      bezugZulaessig ⟨2026, 6, 1⟩ ⟨true, 301, false⟩ true true false = some .zulaessig ∧
+      bezugZulaessig ⟨2026, 6, 1⟩ ⟨true, 301, false⟩ true false true = some .offen ∧
+      bezugZulaessig ⟨2021, 12, 31⟩ ⟨true, 301, false⟩ true false false = none ∧
+      speiseGeschirrZulaessig ⟨2026, 6, 1⟩ ⟨false, 5000, false⟩ .einwegSonst false = some .nichtGeregelt ∧
+      getraenkGebindeZulaessig ⟨2022, 1, 1⟩ ⟨true, 301, false⟩ .einwegSonst false = some .unzulaessig := by
+  decide
+
+/-- Je Material und Sicherheitsverbot bei 400 Personen. -/
+theorem ooe_ausgabe_material :
+    speiseGeschirrZulaessig ⟨2026, 6, 1⟩ ⟨true, 400, false⟩ .mehrweg false = some .zulaessig ∧
+      speiseGeschirrZulaessig ⟨2026, 6, 1⟩ ⟨true, 400, false⟩ .mehrweg true = some .unzulaessig ∧
+      speiseGeschirrZulaessig ⟨2026, 6, 1⟩ ⟨true, 400, false⟩ .einwegSonst false = some .unzulaessig ∧
+      getraenkGebindeZulaessig ⟨2026, 6, 1⟩ ⟨true, 400, false⟩ .mehrweg false = some .zulaessig := by
   decide
 
 /-- Im Freien ersetzt die Fläche die Personenzahl, in geschlossenen Räumen nicht. -/

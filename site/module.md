@@ -785,10 +785,10 @@
 | [`BSchEG/Geltung.lean`](AustrianLawLean/BSchEG/Geltung.lean) | § 1 Abs 3, 5, 6, 7 BSchEG 1957 | `stein_grenze`, `faserzement_grenze`, `ergaenzungsarbeit_offen`, `holz_erfasst` |
 | [`BSchEG/Hoehe.lean`](AustrianLawLean/BSchEG/Hoehe.lean) | §§ 4, 6, 8, 10, 12 BSchEG 1957 | `kappung_summe_le`, `kappung_scharf`, `erstattung_eq_entschaedigung_plus_pauschale`, `beitragsgrundlage_deckel` |
 | [`BSchEG/Rueckerstattung.lean`](AustrianLawLean/BSchEG/Rueckerstattung.lean) | §§ 5 Abs 3, 10, 11, 19 Abs 19 BSchEG 1957, § 40 Abs 52 BUAG | `einsicht_verweigert_verloren`, `rueckforderung_unrichtig_spanne`, `aufrechnung_summe`, `ausscheiden_grenze` |
-| [`BSG/Dokumentation.lean`](AustrianLawLean/BSG/Dokumentation.lean) | §§ 11, 13 BSG 1999: Inhalt und Aufbewahrung der Spenderdokumentation, Meldung, Verschwiegenheit | `aufbewahrung_grenze`, `alt_offen` |
+| [`BSG/Dokumentation.lean`](AustrianLawLean/BSG/Dokumentation.lean) | §§ 11, 13 BSG 1999: Inhalt und Aufbewahrung der Spenderdokumentation, Meldung, Verschwiegenheit | `bsg_aufbewahrung_grenze`, `alt_offen` |
 | [`BSG/Einrichtung.lean`](AustrianLawLean/BSG/Einrichtung.lean) | §§ 6, 7, 14 BSG 1999: Bewilligung, ärztliche Leitung und ärztliche Anwesenheit, Bescheidfrist | `ohne_arzt_gdw`, `bescheid_feiertag` |
 | [`BSG/Spende.lean`](AustrianLawLean/BSG/Spende.lean) | § 8 Abs 4 BSG 1999: Gewinnverbot und unentgeltliche Vollblutspende zur direkten Transfusion | `unbezahlt_verletzt_gdw` |
-| [`BSG/Spender.lean`](AustrianLawLean/BSG/Spender.lean) | §§ 8, 9, 12 BSG 1999: Zustimmung, jährliche Aufklärung, Eignungsbeurteilung, Spenderausweis | `aufklaerung_grenze`, `eignung_grenze` |
+| [`BSG/Spender.lean`](AustrianLawLean/BSG/Spender.lean) | §§ 8, 9, 12 BSG 1999: Zustimmung, jährliche Aufklärung, Eignungsbeurteilung, Spenderausweis | `aufklaerung_grenze`, `bsg_eignung_grenze` |
 | [`BSG/Strafen.lean`](AustrianLawLean/BSG/Strafen.lean) | §§ 20, 22, 29 BSG 1999: Strafrahmen, Entziehung der Betriebsbewilligung, Anwendungsbeginn | `bsg_weitere_strafe_hebt_z4_nicht_auf`, `entzug_lesarten_offen` |
 | [`BSpG/Begriffe.lean`](AustrianLawLean/BSpG/Begriffe.lean) | § 1 BSpG, OGH RS0119033 | `erfasst_nein_bei_fehlendem_bezug`, `erfasst_monoton`, `glaeubiger_unabhaengig` |
 | [`BSpG/Geschaeft.lean`](AustrianLawLean/BSpG/Geschaeft.lean) | §§ 2, 6, 8 Abs 3 und 9 BSpG | `fuenffach_grenze`, `anlage_bis_1997`, `fremdwaehrung_ohne_masse_nein` |
@@ -3240,7 +3240,7 @@
 | [`StKJHG/Pflege.lean`](AustrianLawLean/StKJHG/Pflege.lean) | §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung`, `stkjhg_junge_erwachsene_wie_volle_erziehung`, `stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja` |
 | [`StKJHG/Strafen.lean`](AustrianLawLean/StKJHG/Strafen.lean) | § 48 StKJHG | `stkjhg_hoechststrafe`, `stkjhg_gerichtliche_straftat` |
 | [`StLSG/Strafrahmen.lean`](AustrianLawLean/StLSG/Strafrahmen.lean) | § 4 Abs 1 bis 4, § 4a Abs 3 StLSG (Steiermark) | `stmk_ess_nur_vstg`, `stmk_jugend_keine_ersatzfreiheit`, `jugend_219` |
-| [`StLSG/Tatbestaende.lean`](AustrianLawLean/StLSG/Tatbestaende.lean) | §§ 2, 3, 3a, 4, 4a StLSG mit § 56 VStG: Anstand, Ehrenkränkung, Bettelei, Höchststrafe nach Tattag, Jugendliche | `tiermitnahme_erst_seit_2025`, `jugend_offen_bei_nichterfuellung` |
+| [`StLSG/Tatbestaende.lean`](AustrianLawLean/StLSG/Tatbestaende.lean) | §§ 2, 3, 3a, 4, 4a StLSG mit § 56 VStG: Anstand, Ehrenkränkung, Bettelei samt Verordnung der Gemeinde, Höchststrafe nach Tattag, Jugendliche | `tiermitnahme_erst_seit_2025`, `stmk_bettelei_verordnung`, `jugend_offen_bei_nichterfuellung` |
 | [`StLSG/Tierhaltung.lean`](AustrianLawLean/StLSG/Tierhaltung.lean) | §§ 3b, 3c, 3e, 4 Abs 6, 5a StLSG: Hunde, gefährliche Tiere, Schipisten | `park_braucht_leine`, `alte_meldung_gilt` |
 | [`StmkAWG/Anschluss.lean`](AustrianLawLean/StmkAWG/Anschluss.lean) | §§ 6 Abs 3 und 5, 8 Abs 3 und 4 Steiermärkisches AWG 2004 | `anschlusspflichtBesteht`, `antragEnde`, `entbindung`, `missstandLetzterTag` |
 | [`StmkAWG/Gebuehr.lean`](AustrianLawLean/StmkAWG/Gebuehr.lean) | § 13 Abs 2, 5 und 6 Steiermärkisches AWG 2004 | `ertragZulaessig`, `gebuehrPflicht`, `einspruch` |
@@ -4266,7 +4266,7 @@
 | [`WKlG/Bebauung.lean`](AustrianLawLean/WKlG/Bebauung.lean) | §§ 1, 2, 3, 5, 7, 12 bis 16 Wiener Kleingartengesetz 1996, VwGH 2003/05/0032, 2009/05/0012, 2013/05/0043, 2005/05/0316 | `flaeche_zulaessig_gdw`, `volle_flaeche_ab`, `plan_erhoeht_nie`, `balkon_freibetrag`, `abstand_sprung_10m`, `haus_terrasse_drittel`, `grenzen_reichen_nicht` |
 | [`WKlG/Verfahren.lean`](AustrianLawLean/WKlG/Verfahren.lean) | §§ 4, 7, 8, 11 Wiener Kleingartengesetz 1996, VwGH 2009/05/0006, 2006/05/0265, 2008/05/0024 | `einwendungsfrist_nicht_frueher`, `bewilligungsfrei_aber_unzulaessig`, `ausgang_grenzen`, `untersagung_samstag`, `ausgang_samstag`, `ausgang_heiligabend` |
 | [`WLSG/Strafrahmen.lean`](AustrianLawLean/WLSG/Strafrahmen.lean) | § 1 Abs 1, § 2 Abs 1 und 3, § 3 Abs 4 WLSG (Wien) | `wien_einheitlich`, `bettelei_701`, `betteleiVerwaltungsrechtlich` |
-| [`WLSG/Tatbestaende.lean`](AustrianLawLean/WLSG/Tatbestaende.lean) | §§ 1 bis 3 WLSG (Wien): Tatbestände Anstand, Lärm, Bettelei, Anweisung und Wegweisung | `stille_bettelei_keine`, `bettelei_kind_unter14`, `abs2_braucht_dauer_oder_rausch` |
+| [`WLSG/Tatbestaende.lean`](AustrianLawLean/WLSG/Tatbestaende.lean) | §§ 1 bis 3 WLSG (Wien): Tatbestände Anstand, Lärm, Bettelei, Anweisung und Wegweisung | `wien_stille_bettelei_keine`, `bettelei_kind_unter14`, `abs2_braucht_dauer_oder_rausch` |
 | [`WMG/Anrechnung.lean`](AustrianLawLean/WMG/Anrechnung.lean) | §§ 4, 10, 12 WMG, WMG-VO 2026 (Einkommen, Vermögensfreibetrag) | `vermoegensfreibetrag_sechsfach`, `partner_anrechnung`, `ohne_voraussetzung_kein_anspruch` |
 | [`WMG/Gesamtleistung.lean`](AustrianLawLean/WMG/Gesamtleistung.lean) | §§ 4 Abs 2, 9 Abs 1 und 2 WMG, LVwG Wien VGW-141/086/2746/2026 | `gesamt_sinkt_gdw`, `sprung_mietbeihilfe`, `offen_gdw`, `ergebnis_exakt` |
 | [`WMG/Mietbeihilfe.lean`](AustrianLawLean/WMG/Mietbeihilfe.lean) | § 9 WMG, WMG-VO 2026 (Mietbeihilfe, Obergrenzen) | `mietbeihilfe_le_obergrenze_minus_grundbetrag`, `mietbeihilfe_mono`, `erhoeht_nie_niedriger` |

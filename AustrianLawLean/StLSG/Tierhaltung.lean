@@ -37,6 +37,8 @@ September 2005, § 3e ab dem 6. November 2020 (§ 6a). Davor `none`.
 
 * `park_braucht_leine`: In einer Parkanlage genügt der Maulkorb nicht; nur auf einer gekennzeichneten **und** eingezäunten
   Hundewiese entfällt die Leine.
+* Von dem Hundekundenachweis kann die Verordnung Ausnahmen vorsehen: Ob jemand davon ausgenommen ist, ist eine Eingabe von
+  `nachweisPflicht`; bei offener Ausnahme ist das Ergebnis offen.
 * `alte_meldung_gilt`: Ein vor dem 20. September 2005 gemeldetes gefährliches Tier gilt als bewilligt (§ 5a), solange die
   Bewilligung nicht widerrufen ist.
 * Die Bewilligung eines gefährlichen Tieres verlangt hier nur, dass keine **unzumutbare** Belästigung zu erwarten ist; in
@@ -49,8 +51,8 @@ September 2005, § 3e ab dem 6. November 2020 (§ 6a). Davor `none`.
 
 ## Nicht modelliert
 
-* § 3b Abs 9 (Inhalt der Verordnung über den Nachweis, auch die Ausnahmen von der Nachweispflicht nach Z 6: `nachweisPflicht`
-  kennt sie nicht; die Jahresfrist des Abs 8 ist nicht gerechnet), § 3c Abs 2 (Begriff der Gefährlichkeit: Eingabe), § 3d (Sofortmaßnahmen),
+* § 3b Abs 9 (Inhalt der Verordnung über den Nachweis; ob jemand nach Z 6 ausgenommen ist, ist Eingabe von
+  `nachweisPflicht`); die Jahresfrist des Abs 8 ist nicht gerechnet. § 3c Abs 2 (Begriff der Gefährlichkeit: Eingabe), § 3d (Sofortmaßnahmen),
   § 3f. § 4 Abs 3 (die Übertretungen selbst; Rahmen: `StLSG.Strafen`), Abs 5 (Geld aus Bettelei:
   `Landespolizeistrafrecht.Tatbestaende.verfallStmk`).
 * Ob ein Hund „zu speziellen Zwecken“ gehalten wird und die Sicherung entgegensteht (Eingaben); § 3b Abs 6 wird als Ausnahme von
@@ -137,14 +139,24 @@ def ausbildungVerboten (stichtag : Datum) (schutzhundeausbildung vergleichbar an
 Anschaffung nachweisen. Die fünf Jahre zählen „ausgehend vom Monat der Meldung“; die Eingabe `monateSeitLetzterHaltung`
 rechnet sie in Monaten (*Lesart*: „innerhalb der letzten fünf Jahre“ heißt höchstens 60 Monate).
 
-@key 20000211/p3b/abs8
+`verordnungAusnahme`: Ist die Person nach der Verordnung nach Abs 9 Z 6 vom Nachweis ausgenommen? Deren Inhalt ist
+nicht gelesen, daher eine Eingabe.
 
-@nicht-modelliert 20000211/p3b/abs9: Verordnung über Inhalt und Ausnahmen des Hundekundenachweises; die Verordnung ist nicht modelliert
+@key 20000211/p3b/abs8
+@key 20000211/p3b/abs9/z6
+
+@nicht-modelliert 20000211/p3b/abs9/satz1: Auftrag an die Landesregierung, eine Verordnung zu erlassen; ohne eigene Rechtsfolge für Halter
+@nicht-modelliert 20000211/p3b/abs9/satz2: Auftrag zum Mindestinhalt der Verordnung; gerechnet wird nur die Ausnahme nach Z 6
+@nicht-modelliert 20000211/p3b/abs9/z1: Inhalt der Verordnung (Ausbildungsberechtigung)
+@nicht-modelliert 20000211/p3b/abs9/z2: Inhalt der Verordnung (Dauer der Ausbildung)
+@nicht-modelliert 20000211/p3b/abs9/z3: Inhalt der Verordnung (Ausbildungsinhalte)
+@nicht-modelliert 20000211/p3b/abs9/z4: Inhalt der Verordnung (Kosten)
+@nicht-modelliert 20000211/p3b/abs9/z5: Inhalt der Verordnung (Form und Inhalt des Nachweises)
 @nicht-modelliert 20000211/p3b/abs10: im Abruf nur der Fassungsvermerk, keine Regel -/
-def nachweisPflicht (stichtag : Datum) (monateSeitLetzterHaltung : Option Nat) : Option Bool :=
-  seit giltAb2014 stichtag (match monateSeitLetzterHaltung with
+def nachweisPflicht (stichtag : Datum) (monateSeitLetzterHaltung : Option Nat) (verordnungAusnahme : Wertung) : Option Wertung :=
+  seit giltAb2014 stichtag (und (ofBool (match monateSeitLetzterHaltung with
     | none => true
-    | some m => decide (60 < m))
+    | some m => decide (60 < m))) (nicht verordnungAusnahme))
 
 example : versicherungGenuegt ⟨2026, 1, 2⟩ 725000 = some true ∧ versicherungGenuegt ⟨2026, 1, 2⟩ 724999 = some false ∧
     versicherungGenuegt ⟨2012, 12, 31⟩ 725000 = none ∧ ausbildungVerboten ⟨2026, 1, 2⟩ true false true false = some .ja ∧
@@ -152,8 +164,10 @@ example : versicherungGenuegt ⟨2026, 1, 2⟩ 725000 = some true ∧ versicheru
     ausbildungVerboten ⟨2026, 1, 2⟩ false true false false = some .nein ∧
     ausbildungVerboten ⟨2026, 1, 2⟩ true false true true = some .nein ∧
     ausbildungVerboten ⟨2024, 11, 25⟩ true false true false = none ∧
-    nachweisPflicht ⟨2026, 1, 2⟩ none = some true ∧ nachweisPflicht ⟨2026, 1, 2⟩ (some 60) = some false ∧
-    nachweisPflicht ⟨2026, 1, 2⟩ (some 61) = some true ∧ nachweisPflicht ⟨2013, 12, 31⟩ none = none := by decide +kernel
+    nachweisPflicht ⟨2026, 1, 2⟩ none .nein = some .ja ∧ nachweisPflicht ⟨2026, 1, 2⟩ (some 60) .nein = some .nein ∧
+    nachweisPflicht ⟨2026, 1, 2⟩ (some 61) .nein = some .ja ∧ nachweisPflicht ⟨2026, 1, 2⟩ none .ja = some .nein ∧
+    nachweisPflicht ⟨2026, 1, 2⟩ (some 61) .offen = some .offen ∧ nachweisPflicht ⟨2026, 1, 2⟩ (some 60) .offen = some .nein ∧
+    nachweisPflicht ⟨2013, 12, 31⟩ none .nein = none := by decide +kernel
 
 example : hundGesichert ⟨2026, 1, 2⟩ .oeffentlich true false false false = some true ∧
     hundGesichert ⟨2026, 1, 2⟩ .oeffentlich false false false false = some false ∧

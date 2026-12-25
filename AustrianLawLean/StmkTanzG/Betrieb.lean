@@ -135,7 +135,7 @@ def fachlichGeeignet (stichtag : Datum) (verwendungMonate : Nat) (unternehmerpru
   inFassung stichtag (decide (36 ≤ verwendungMonate) && unternehmerpruefung && ausbildung)
 
 /-- 36 Monate genügen, 35 nicht; jede der drei Voraussetzungen ist nötig. -/
-theorem eignung_grenze :
+theorem stmk_tanz_eignung_grenze :
     fachlichGeeignet ⟨2027, 1, 1⟩ 36 true true = some true ∧ fachlichGeeignet ⟨2027, 1, 1⟩ 35 true true = some false ∧
     fachlichGeeignet ⟨2027, 1, 1⟩ 36 false true = some false ∧ fachlichGeeignet ⟨2027, 1, 1⟩ 36 true false = some false := by decide
 
@@ -307,6 +307,7 @@ inductive Berechtigte where
 /-- Ereignisse, an die § 15 Abs 2 und 5 das Entstehen und Enden knüpft. -/
 inductive Ereignis where
   | ableben | einantwortung | uebernahme | keineAbhandlung | insolvenzEroeffnet | insolvenzAufgehoben | verwalterBestellt | verwaltungEingestellt
+  | pachtBeendet
   deriving DecidableEq, Repr
 
 /-- § 15 Abs 5 Z 1: Einantwortung, Übernahme durch Vermächtnisnehmer oder auf den Todesfall Beschenkte, Verständigung, dass keine
@@ -320,19 +321,20 @@ def entstehtMit : Berechtigte → List Ereignis
   | .insolvenzmasse => [.insolvenzEroeffnet]
   | .zwangsverwaltung => [.verwalterBestellt]
 
-/-- § 15 Abs 5: Mit welchen Ereignissen endet das Recht? Für Ehegatten und Nachkommen nennt Abs 5 keines. -/
+/-- § 15 Abs 5: Mit welchen Ereignissen endet das Recht? Z 3 nennt für die Zwangsverwaltung deren Einstellung ‚bzw.‘ die
+Beendigung des Pachtverhältnisses (Zwangspacht). Für Ehegatten und Nachkommen nennt Abs 5 keines. -/
 def endetMit : Berechtigte → List Ereignis
   | .verlassenschaft => endeVerlassenschaft
   | .insolvenzmasse => [.insolvenzAufgehoben]
-  | .zwangsverwaltung => [.verwaltungEingestellt]
+  | .zwangsverwaltung => [.verwaltungEingestellt, .pachtBeendet]
   | .ehegatte | .nachkomme => []
 
 /-- Das Recht der Ehegattin beginnt, wo das der Verlassenschaft endet; Abs 5 nennt für sie kein Ende. -/
-theorem uebergang_auf_ehegatten :
+theorem stmk_tanz_uebergang_auf_ehegatten :
     entstehtMit .ehegatte = endetMit .verlassenschaft ∧ Ereignis.keineAbhandlung ∈ entstehtMit .ehegatte ∧
     endetMit .ehegatte = [] ∧ endetMit .nachkomme = [] ∧ entstehtMit .verlassenschaft = [.ableben] ∧
     entstehtMit .insolvenzmasse = [.insolvenzEroeffnet] ∧ endetMit .insolvenzmasse = [.insolvenzAufgehoben] ∧
-    endetMit .zwangsverwaltung = [.verwaltungEingestellt] := by decide
+    endetMit .zwangsverwaltung = [.verwaltungEingestellt, .pachtBeendet] := by decide
 
 /-! ## Ruhen (§ 16) -/
 

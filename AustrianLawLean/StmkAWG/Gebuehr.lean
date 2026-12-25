@@ -114,7 +114,7 @@ theorem gebuehr_nur_bei_anschluss (tag : Datum) (l : Anschluss.Liegenschaft) (h 
 example : gebuehrPflicht ⟨2026, 3, 9⟩ ⟨true, some ⟨2026, 3, 10⟩, none, true, false, false⟩ = some .nein :=
   gebuehr_nur_bei_anschluss _ _ (by decide)
 
-theorem gebuehr_beispiele :
+theorem stmk_gebuehr_beispiele :
     gebuehrPflicht ⟨2026, 3, 10⟩ ⟨true, some ⟨2026, 3, 10⟩, none, false, false, false⟩ = some .ja ∧
       gebuehrPflicht ⟨2026, 3, 10⟩ ⟨false, none, some ⟨2026, 1, 1⟩, true, false, false⟩ = some .offen ∧
       gebuehrPflicht ⟨2026, 3, 10⟩ ⟨false, some ⟨2026, 4, 1⟩, some ⟨2026, 1, 1⟩, true, false, false⟩ = some .offen ∧

@@ -48,7 +48,7 @@ bis zur Entscheidung weiterbetrieben werden) ist nicht modelliert.
 
 * Für eine nicht gemeldete Einrichtung ohne Altbestand trägt nur der unvorhergesehene Bedarf zur eigenen späteren Verwendung, und
   erst seit dem 16. Juli 2009. Transplantate innerhalb desselben Eingriffs erfasst das GSG nicht (§ 1 Abs 3 Z 1) (`ausnahme_grenze`).
-* Ein zweiter Standort braucht eine eigene Bewilligung, auch wenn die Änderung am ersten ohne Belang wäre (`zweiter_standort`,
+* Ein zweiter, räumlich getrennter Standort braucht eine eigene Bewilligung, auch wenn die Änderung am ersten ohne Belang wäre (`zweiter_standort`,
   ausgewiesen: entfaltet die Definition).
 * Eine einmalige Einfuhr von einem nicht erfassten Lieferanten ist nur dann keine wesentliche Änderung, wenn die Bank dieselbe Art
   von Zellen von einem anderen Drittstaatslieferanten einführen darf (`einmalige_einfuhr`).

@@ -40,7 +40,7 @@ Tattage vor dem 1. Jänner 2014 gibt `hoechststrafe` `none`. `StLSG.Strafen.stra
 ## Rechtsprechung
 
 * VfGH 6. 12. 2012, G64/11 (ECLI:AT:VFGH:2012:G64.2011): Das ausnahmslose Bettelverbot des § 3a idF LGBl 37/2011 wurde aufgehoben;
-  die Fassung LGBl 88/2005 trat wieder in Kraft. Der Satz `stille_bettelei_keine` gilt für die alte und die neue Fassung.
+  die Fassung LGBl 88/2005 trat wieder in Kraft. Der Satz `stmk_stille_bettelei_keine` gilt für die alte und die neue Fassung.
 * VfGH 5. 12. 2007, V41/07 (ECLI:AT:VFGH:2007:V41.2007): Eine Gemeindeverordnung gegen passives Betteln ohne örtlichen Missstand
   war gesetzwidrig. Die Voraussetzungen einer solchen Verordnung sind nicht modelliert.
 * VfGH 24. 11. 2017, E716/2017 (ECLI:AT:VFGH:2017:E716.2017): zu §§ 1 und 2, Verfahren (mündliche Verhandlung), nicht modelliert.
@@ -49,8 +49,10 @@ Tattage vor dem 1. Jänner 2014 gibt `hoechststrafe` `none`. `StLSG.Strafen.stra
 
 ## Befunde
 
-* `stille_bettelei_keine`: Wer ruhig, ohne Gruppe, Kind oder Tier bettelt, verstößt weder alt noch neu gegen § 3a (ohne
-  Gemeindeverordnung).
+* `stmk_stille_bettelei_keine`: Wer ruhig, ohne Gruppe, Kind oder Tier bettelt und dabei keine Verordnung der Gemeinde
+  verletzt, verstößt weder alt noch neu gegen § 3a.
+* `stmk_bettelei_verordnung`: Seit dem 13. August 2025 kann die Gemeinde durch Verordnung auch stilles Betteln an bestimmten
+  öffentlichen Orten untersagen (§ 3a Abs 3); wer dagegen verstößt, begeht eine Übertretung (§ 4 Abs 2).
 * `tiermitnahme_erst_seit_2025`: Mit Tier zu betteln, um mehr zu bekommen, war vor dem 13. August 2025 nicht verboten; seither
   ist es verboten, außer mit einem Assistenzhund.
 * `gruppe_erst_seit_2025`: Ebenso die organisierte Gruppe.
@@ -66,13 +68,13 @@ Tattage vor dem 1. Jänner 2014 gibt `hoechststrafe` `none`. `StLSG.Strafen.stra
   `einwendung`).
 * Die Frist des § 56 Abs 1 VStG: die Hemmung oder Fristen nach § 31 VStG; ob § 33 Abs 2 AVG das Ende verschiebt, ist *Lesart*
   über § 24 VStG.
-* § 3a Abs 3 (Gemeindeverordnung), § 4 Abs 6 (Tierverfall: `StLSG.Tierhaltung`), § 4b, § 5, §§ 6 bis 7.
+* Ob eine Verordnung der Gemeinde nach § 3a Abs 3 gültig ist und welche Orte sie nennt (Eingabe `entgegenVerordnung`); § 4 Abs 6 (Tierverfall: `StLSG.Tierhaltung`), § 4b, § 5, §§ 6 bis 7.
 * Die Jugendlichen nach § 3 des Jugendschutzgesetzes: Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 3a, 4, 4a StLSG mit § 56 VStG: Anstand, Ehrenkränkung, Bettelei, Höchststrafe nach Tattag, Jugendliche | `tiermitnahme_erst_seit_2025`, `jugend_offen_bei_nichterfuellung`
+-- Modultabelle: §§ 2, 3, 3a, 4, 4a StLSG mit § 56 VStG: Anstand, Ehrenkränkung, Bettelei samt Verordnung der Gemeinde, Höchststrafe nach Tattag, Jugendliche | `tiermitnahme_erst_seit_2025`, `stmk_bettelei_verordnung`, `jugend_offen_bei_nichterfuellung`
 
 namespace AustrianLawLean.StLSG.Tatbestaende
 
@@ -143,6 +145,9 @@ structure Bettelei where
   veranlasstOderOrganisiert : Bool
   /-- Alte Fassung Abs 2: eine unmündige Person zum Betteln veranlasst. -/
   unmuendigeVeranlasst : Bool
+  /-- Neu (§ 3a Abs 3): Es wird an einem öffentlichen Ort gebettelt, an dem eine gültige Verordnung der Gemeinde das Betteln
+  untersagt. Die alte Fassung kennt keine solche Ermächtigung. -/
+  entgegenVerordnung : Wertung
 
 def kind (tat : Datum) (geboren : Option Datum) : Bool :=
   match geboren with
@@ -153,14 +158,13 @@ def kind (tat : Datum) (geboren : Option Datum) : Bool :=
 
 @key 20000211/p3a/abs1
 @key 20000211/p3a/abs2
-
-@nicht-modelliert 20000211/p3a/abs3: Ermächtigung der Gemeinde zu weiteren Verboten durch Verordnung; Verordnungen sind nicht modelliert -/
+@key 20000211/p3a/abs3 -/
 def betteleiNeu (tat : Datum) (b : Bettelei) : Wertung :=
   oder (und (ofBool b.oeffentlichOderHausZuHaus)
       (oder (oder b.aufdringlich b.aggressiv) (oder b.organisierteGruppe
         (oder (ofBool (kind tat b.mitgefuehrtGeboren))
           (und (ofBool (b.tierMitgenommen && !b.assistenzhund)) b.umErtragZuSteigern)))))
-    (ofBool (b.veranlasstOderOrganisiert || b.unmuendigeVeranlasst))
+    (oder (ofBool (b.veranlasstOderOrganisiert || b.unmuendigeVeranlasst)) b.entgegenVerordnung)
 
 /-- § 3a alt (`LST40003190`): aufdringliches Betteln (Abs 1), Veranlassen oder Mitführen einer unmündigen Person (Abs 2). Der
 alte Wortlaut nennt keinen Ort und nicht das aggressive Betteln; ob ein nur aggressives Betteln als aufdringlich zählte, ist offen. -/
@@ -172,31 +176,40 @@ def betteleiAlt (tat : Datum) (b : Bettelei) : Wertung :=
 def bettelei (tat : Datum) (b : Bettelei) : Option Wertung :=
   seit giltAb2014 tat (if Datum.lt tat giltAbBettelNeu then betteleiAlt tat b else betteleiNeu tat b)
 
-/-- Ruhiges Betteln ohne Gruppe, Kind, Tier und ohne jemanden zu veranlassen: keine Übertretung, für jeden Tattag ab 2014 (alt
-und neu), an jedem Ort. Der Sachverhalt beschreibt eine Person, die selbst bettelt. -/
-theorem stille_bettelei_keine (tat : Datum) (o a : Bool) (u : Wertung) (h : Datum.lt tat giltAb2014 = false) :
-    bettelei tat ⟨o, .nein, .nein, .nein, none, false, a, u, false, false⟩ = some .nein := by
+/-- Ruhiges Betteln ohne Gruppe, Kind, Tier und ohne jemanden zu veranlassen und ohne Verstoß gegen eine Verordnung der
+Gemeinde: keine Übertretung, für jeden Tattag ab 2014 (alt und neu). Der Sachverhalt beschreibt eine Person, die selbst
+bettelt. -/
+theorem stmk_stille_bettelei_keine (tat : Datum) (o a : Bool) (u : Wertung) (h : Datum.lt tat giltAb2014 = false) :
+    bettelei tat ⟨o, .nein, .nein, .nein, none, false, a, u, false, false, .nein⟩ = some .nein := by
   cases o <;> cases u <;> cases hh : Datum.lt tat giltAbBettelNeu <;>
     simp [bettelei, seit, h, hh, betteleiAlt, betteleiNeu, kind, und, oder, ofBool]
 
+/-- Stilles Betteln entgegen einer Verordnung der Gemeinde ist seit dem 13. August 2025 eine Übertretung; offen, wenn
+offen ist, ob eine gültige Verordnung den Ort erfasst. Davor zählt die Verordnung nicht. -/
+theorem stmk_bettelei_verordnung :
+    bettelei ⟨2025, 8, 13⟩ ⟨true, .nein, .nein, .nein, none, false, false, .nein, false, false, .ja⟩ = some .ja ∧
+    bettelei ⟨2025, 8, 13⟩ ⟨true, .nein, .nein, .nein, none, false, false, .nein, false, false, .offen⟩ = some .offen ∧
+    bettelei ⟨2025, 8, 12⟩ ⟨true, .nein, .nein, .nein, none, false, false, .nein, false, false, .ja⟩ = some .nein := by
+  decide +kernel
+
 /-- Am 12. August 2025 noch erlaubt, am 13. verboten (Tier zur Ertragssteigerung); mit Assistenzhund bleibt es erlaubt. -/
 theorem tiermitnahme_erst_seit_2025 :
-    bettelei ⟨2025, 8, 12⟩ ⟨true, .nein, .nein, .nein, none, true, false, .ja, false, false⟩ = some .nein ∧
-    bettelei ⟨2025, 8, 13⟩ ⟨true, .nein, .nein, .nein, none, true, false, .ja, false, false⟩ = some .ja ∧
-    bettelei ⟨2025, 8, 13⟩ ⟨true, .nein, .nein, .nein, none, true, true, .ja, false, false⟩ = some .nein := by decide +kernel
+    bettelei ⟨2025, 8, 12⟩ ⟨true, .nein, .nein, .nein, none, true, false, .ja, false, false, .nein⟩ = some .nein ∧
+    bettelei ⟨2025, 8, 13⟩ ⟨true, .nein, .nein, .nein, none, true, false, .ja, false, false, .nein⟩ = some .ja ∧
+    bettelei ⟨2025, 8, 13⟩ ⟨true, .nein, .nein, .nein, none, true, true, .ja, false, false, .nein⟩ = some .nein := by decide +kernel
 
 theorem gruppe_erst_seit_2025 :
-    bettelei ⟨2025, 8, 12⟩ ⟨true, .nein, .nein, .ja, none, false, false, .nein, false, false⟩ = some .nein ∧
-    bettelei ⟨2025, 8, 13⟩ ⟨true, .nein, .nein, .ja, none, false, false, .nein, false, false⟩ = some .ja := by decide +kernel
+    bettelei ⟨2025, 8, 12⟩ ⟨true, .nein, .nein, .ja, none, false, false, .nein, false, false, .nein⟩ = some .nein ∧
+    bettelei ⟨2025, 8, 13⟩ ⟨true, .nein, .nein, .ja, none, false, false, .nein, false, false, .nein⟩ = some .ja := by decide +kernel
 
 /-- Aufdringlich war schon vorher verboten, auch ohne öffentlichen Ort; nur aggressiv ist für die alte Fassung offen; eine
 unmündige Person zu veranlassen ist alt und neu verboten; vor 2014 keine Aussage. -/
-example : bettelei ⟨2020, 1, 2⟩ ⟨false, .ja, .nein, .nein, none, false, false, .nein, false, false⟩ = some .ja ∧
-    bettelei ⟨2020, 1, 2⟩ ⟨true, .nein, .ja, .nein, none, false, false, .nein, false, false⟩ = some .offen ∧
-    bettelei ⟨2026, 1, 2⟩ ⟨true, .nein, .ja, .nein, none, false, false, .nein, false, false⟩ = some .ja ∧
-    bettelei ⟨2020, 1, 2⟩ ⟨true, .nein, .nein, .nein, none, false, false, .nein, false, true⟩ = some .ja ∧
-    bettelei ⟨2026, 1, 2⟩ ⟨true, .nein, .nein, .nein, none, false, false, .nein, false, true⟩ = some .ja ∧
-    bettelei ⟨2013, 12, 31⟩ ⟨true, .ja, .nein, .nein, none, false, false, .nein, false, false⟩ = none := by decide +kernel
+example : bettelei ⟨2020, 1, 2⟩ ⟨false, .ja, .nein, .nein, none, false, false, .nein, false, false, .nein⟩ = some .ja ∧
+    bettelei ⟨2020, 1, 2⟩ ⟨true, .nein, .ja, .nein, none, false, false, .nein, false, false, .nein⟩ = some .offen ∧
+    bettelei ⟨2026, 1, 2⟩ ⟨true, .nein, .ja, .nein, none, false, false, .nein, false, false, .nein⟩ = some .ja ∧
+    bettelei ⟨2020, 1, 2⟩ ⟨true, .nein, .nein, .nein, none, false, false, .nein, false, true, .nein⟩ = some .ja ∧
+    bettelei ⟨2026, 1, 2⟩ ⟨true, .nein, .nein, .nein, none, false, false, .nein, false, true, .nein⟩ = some .ja ∧
+    bettelei ⟨2013, 12, 31⟩ ⟨true, .ja, .nein, .nein, none, false, false, .nein, false, false, .nein⟩ = none := by decide +kernel
 
 /-- § 1 Abs 1: störender Lärm, ungebührlicherweise erregt. Das Gesetz definiert beides nicht; nach VwGH Ra 2020/03/0171 gilt
 für die Ungebührlichkeit ein objektiver Maßstab.

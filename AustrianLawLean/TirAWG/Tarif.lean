@@ -31,7 +31,7 @@ die zulässige Befristung bestimmt.
 
 ## Befunde
 
-* **Vor dem 1. Dezember 2021 höchstens fünf, seither zehn Jahre (`befristung_grenze`).**
+* **Vor dem 1. Dezember 2021 höchstens fünf, seither zehn Jahre (`tirawg_befristung_grenze`).**
 * **Die Berichte nach sechs und acht Jahren sind bei kürzerer Befristung offen (`bericht_kurze_befristung`):** Der Text verknüpft sie mit keiner Laufzeit.
 * **Die acht Wochen sind eine Frist mit Folge (`aufforderung_ende`):** Verstreicht sie, setzt die Behörde den Tarif von Amts wegen fest; der Verstoß ist zudem strafbar (§ 20 Abs 2 lit f, bis 3 600 Euro, `TirAWG.Strafen`).
 
@@ -94,13 +94,13 @@ def amtswegigeFestsetzung (k : Fristkalender) (stichtag tag : Datum) (antrag : O
 
 /-! ## Sätze -/
 
-theorem befristung_grenze :
+theorem tirawg_befristung_grenze :
     befristungZulaessig ⟨2021, 11, 30⟩ (some 60) = some true ∧ befristungZulaessig ⟨2021, 11, 30⟩ (some 61) = some false ∧
       befristungZulaessig ⟨2021, 12, 1⟩ (some 120) = some true ∧ befristungZulaessig ⟨2021, 12, 1⟩ (some 121) = some false ∧
       befristungZulaessig ⟨2026, 1, 1⟩ none = some false ∧ befristungZulaessig ⟨2008, 12, 31⟩ (some 12) = none := by
   decide
 
-theorem genehmigung_beispiele :
+theorem tir_genehmigung_beispiele :
     genehmigung .ja .ja = .ja ∧ genehmigung .nein .offen = .nein ∧ genehmigung .ja .offen = .offen := by
   decide
 

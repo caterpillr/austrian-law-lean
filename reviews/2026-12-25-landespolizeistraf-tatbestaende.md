@@ -23,8 +23,8 @@ Reviewer: ein KI-Modell, unabhängig vom Autor. Geprüft nach `.agents/skills/se
 **2.1 Verfall sichergestellter Sachen: die zweite Alternative fehlt**
 `Landespolizeistrafrecht/Tatbestaende.lean`, `verfallen`.
 § 1 Abs 5 WLSG und § 2 Abs 7 StLSG: verfallen auch, wenn der nachweislich aufgeforderte Berechtigte die Sachen nicht binnen der sechs Monate
-abholt. `verfallen ⟨2026,2,10⟩ (some ⟨2026,3,1⟩) ⟨2027,1,1⟩ = some false`, unabhängig davon. Der Beispielkommentar „ein rechtzeitiges
-Verlangen verhindert den Verfall“ ist so falsch, und „Nicht modelliert“ nennt die Alternative nicht.
+abholt. `verfallen ⟨2026,2,10⟩ (some ⟨2026,3,1⟩) ⟨2027,1,1⟩ = some false`, unabhängig davon. Der Beispielkommentar ‚ein rechtzeitiges
+Verlangen verhindert den Verfall‘ ist so falsch, und „Nicht modelliert“ nennt die Alternative nicht.
 Vorschlag: Eingaben `nachweislichAufgefordert` und `abgeholt : Option Datum`; Verfall auch bei Aufforderung ohne fristgerechte Abholung; Zitat im
 Modulkopf um diesen Halbsatz ergänzen.
 
@@ -57,7 +57,7 @@ Vorschlag: ohne Maulkorb und Leine auf der Hundewiese `none` (oder Abs 3 anwende
 
 **2.6 Oö. § 1a Abs 5 (Versuch) ist behauptet, aber nicht modelliert**
 `OoePolStG/Tatbestaende.lean`, `betteleiUebertretung`.
-Doc-Kommentar: „`versuch` ist ein nicht vollendeter Versuch“; eine Eingabe `versuch` gibt es nicht, trotzdem steht `@key 10000161/p1a/abs5`.
+Doc-Kommentar: ‚`versuch` ist ein nicht vollendeter Versuch‘; eine Eingabe `versuch` gibt es nicht, trotzdem steht `@key 10000161/p1a/abs5`.
 Vorschlag: Eingabe `versuch` (mit den Merkmalen als Tatplan) ergänzen und beweisen, dass der Versuch ebenso erfasst ist, oder `@key` durch
 `@nicht-modelliert` ersetzen und den Satz streichen.
 
@@ -85,25 +85,25 @@ Vorschlag: Abfragen wiederholen, Abschnitte `## Rechtsprechung` und Prüfblatt b
 `StLSG/Tatbestaende.lean`. § 4 Abs 1, 2 und 4 nannten seit 1. 1. 2014 (`LST40011224`, Abruf 1. 1. 2014) 2 000 Euro; LGBl 100/2020 änderte nur
 Abs 3. Vorschlag: Grenze auf `⟨2014,1,1⟩`, Kopf und Beispiel anpassen.
 
-**3.2 § 8 lit c: „ein Gewerbebetrieb braucht keine Bewilligung“**
+**3.2 § 8 lit c: ‚ein Gewerbebetrieb braucht keine Bewilligung‘**
 `OoePolStG/Tierhaltung.lean`, `## Befunde` (`ausnahme_auch_gefaehrlich`); `Fragen`, `frage_ooe_gewerbe_tier`.
 Ausgenommen ist das Halten „im Rahmen von Tätigkeiten“, die der GewO unterliegen, nicht jedes Tier in einem Gewerbebetrieb.
-Vorschlag: Frage „… im Rahmen der gewerblichen Tätigkeit gehalten“, Befund ebenso.
+Vorschlag: Frage ‚… im Rahmen der gewerblichen Tätigkeit gehalten‘, Befund ebenso.
 
 **3.3 Wien § 3 Abs 4: rechtmäßige Wegweisung nicht verlangt**
 `WLSG/Tatbestaende.lean`, `wegweisungMissachtet`; `frage_wien_rueckkehr`.
-„Wer sich bei einer Wegweisung gemäß Abs. 3 …“: weder Eingabe noch Annahme. Vorschlag: Eingabe `wegweisungNachAbs3 : Wertung` (oder ausdrückliche
+‚Wer sich bei einer Wegweisung gemäß Abs. 3 …‘: weder Eingabe noch Annahme. Vorschlag: Eingabe `wegweisungNachAbs3 : Wertung` (oder ausdrückliche
 Annahme im Doc-Kommentar und in der Antwort).
 
 **3.4 Schutzhundeausbildung nur bei Angriff auf Menschen verboten**
 `StLSG/Tierhaltung.lean`, `ausbildungVerboten`.
-§ 3b Abs 7a verbietet die Ausbildung zu Schutzzwecken und „sonstige vergleichbare Ausbildungen …, die ein gegen den Menschen gerichtetes
-Angriffsverhalten beinhalten“. Der Relativsatz gehört jedenfalls zu den vergleichbaren; `ausbildungVerboten … false false = some false` auch für
+§ 3b Abs 7a verbietet die Ausbildung zu Schutzzwecken und ‚sonstige vergleichbare Ausbildungen …, die ein gegen den Menschen gerichtetes
+Angriffsverhalten beinhalten‘. Der Relativsatz gehört jedenfalls zu den vergleichbaren; `ausbildungVerboten … false false = some false` auch für
 eine Schutzhundeausbildung. Vorschlag: zwei Eingaben (`schutzausbildung`, `vergleichbarGegenMenschen`), oder die andere Lesart offen führen.
 
 **3.5 Lärm: Name und Befund sagen mehr als der Satz**
 `OoePolStG/Tatbestaende.lean`, `musik_ohne_ungebuehr_keine`, `laermBeispiel`.
-Befund: „ohne ungebührlich erregten störenden Lärm gibt es nichts zu bestrafen“; der Satz deckt nur `unangenehm = .nein` (nicht störend), nicht
+Befund: ‚ohne ungebührlich erregten störenden Lärm gibt es nichts zu bestrafen‘; der Satz deckt nur `unangenehm = .nein` (nicht störend), nicht
 fehlende Ungebühr. `_b` wird nicht gelesen (Scheinparameter), ebenso `_z` in `StLSG.Tatbestaende.ehrenkraenkung`.
 Vorschlag: Satz als `¬ (verstoss = .ja ∧ ruecksicht = .ja)`-Fälle (je ein Satz für `verstoss = .nein` und `ruecksichtslos = .nein`); `b`
 entweder streichen oder die Ortsbedingung der Z 1 und 2 (nicht Straßen mit öffentlichem Verkehr) auswerten.
@@ -117,14 +117,14 @@ Vorschlag: Eingabe `widerrufen : Bool`, die Bewilligung und Fiktion aufhebt.
 `OoePolStG/Tierhaltung.lean`, `tierverfallZulaessig`. Verfallbar sind nur Tiere, die Gegenstand einer Übertretung nach §§ 5 und 6 sind
 (`StLSG.Tierhaltung.tierVerfall` hat die Eingabe). Vorschlag: Eingabe `uebertretung5oder6`.
 
-**3.8 „Auf jeden Fall für verfallen erklärt“**
+**3.8 ‚Auf jeden Fall für verfallen erklärt‘**
 `Fragen`, `frage_stmk_verfall`. § 4 Abs 5 ordnet den Verfall an, aber § 17 Abs 1 VStG (`NOR12063099`) lässt ihn, soweit nichts anderes bestimmt
 ist, nur bei Eigentum des Täters oder Mitschuldigen (oder Überlassung in vorwerfbarer Weise) zu. Vorschlag: Frage „Muss die Behörde …“ und die
 Einschränkung in der Antwort nennen.
 
 ## Klasse 4: Kleinere Unschärfen
 
-* `WLSG` `## Rechtsprechung`, `frage_wien_stille_bettelei`: G134/10 spricht von stiller Bettelei „zur Überbrückung einer Notlage“; die Antwort
+* `WLSG` `## Rechtsprechung`, `frage_wien_stille_bettelei`: G134/10 spricht von stiller Bettelei ‚zur Überbrückung einer Notlage‘; die Antwort
   lässt das weg. Die Entscheidung ist eine Zurückweisung.
 * `WLSG.Tatbestaende.NachWegweisung.rechtfertigenderGrund`: unbestimmter Begriff als `Bool`; besser `Wertung`. Dass genau 720 Minuten noch
   „innerhalb“ sind, als Lesart kennzeichnen.
@@ -133,7 +133,7 @@ Einschränkung in der Antwort nennen.
 * `StLSG.Tatbestaende.verfolgbar`: `true` ohne Prüfung der Verfolgungsverjährung (§ 31 VStG); Name oder Doc-Kommentar („Antrag rechtzeitig“).
 * Prüfblatt: § 3d Stmk ist nicht „ohne Wirkung“: Abs 3 ist Tatbestand zu § 4 Abs 3 Z 4; diese Ziffer und Z 3, 6 sind nicht als
   Übertretung modelliert (Oö. hat mit `uebertretung103` das Gegenstück).
-* `StLSG/Strafrahmen.lean`: „Die Tatbestände stehen in …“ trifft für § 1 Abs 1 (Lärm) nicht zu; der Grund „keine Begriffsbestimmung“ trägt
+* `StLSG/Strafrahmen.lean`: ‚Die Tatbestände stehen in …‘ trifft für § 1 Abs 1 (Lärm) nicht zu; der Grund „keine Begriffsbestimmung“ trägt
   nicht (Wertung möglich, VwGH Ra 2020/03/0171). Stichproben der anderen „ohne Wirkung“-Zeilen (§ 4 WLSG, § 1b Oö): in Ordnung.
 * Im geprüften Diff fehlen Importe (`AustrianLawLean.lean`), `site/module.md`, `stand/` und ein Befund in `site/befunde.md`.
 
@@ -146,7 +146,7 @@ Zitate E5004/2018 und G134/10 wörtlich richtig; Altfassungen Wien und Oö. §§
 
 | Fund | Was geschehen ist |
 |---|---|
-| 2.1 | `Landespolizeistrafrecht.Tatbestaende.verfallen`: Alternative „aufgefordert und nicht abgeholt“ als Eingaben ergänzt, Zitat vollständig, Beispiele. |
+| 2.1 | `Landespolizeistrafrecht.Tatbestaende.verfallen`: Alternative ‚aufgefordert und nicht abgeholt‘ als Eingaben ergänzt, Zitat vollständig, Beispiele. |
 | 2.2 | `OoePolStG.Tatbestaende.wegweisungWiderstand`: Eingabe `verhaltenNachAbs1` ergänzt. |
 | 2.3 | `StLSG.Tatbestaende.betteleiAlt`: Ortsbedingung gestrichen; `aggressiv` als eigenes Feld, in der alten Fassung offen. |
 | 2.4 | `betteleiNeu`: Veranlassen einer unmündigen Person ergänzt, mit Beispiel. |

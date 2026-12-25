@@ -36,7 +36,7 @@ Abgefragt am 25. Dezember 2026: Norm ‚AWG Stmk 2004 §8‘ beim VwGH 6, beim L
 * **Ob die Verordnung nach § 6 Abs 4 am Jahrestag noch gilt, ist offen (`missstand_ende`):** „mit Ablauf eines Jahres vom Tag ihres Inkrafttretens an gerechnet“.
 
 **Frühjahr 2020:** Der Antrag nach § 8 Abs 3 leitet ein Verfahren ein; § 2 Abs 1 Z 1 COVID-19-VwBG ist in `antragRechtzeitig` als
-offener Bereich berücksichtigt.
+offener Bereich berücksichtigt (nur die nach der Zustellung in den Zeitraum fallenden Tage).
 
 **Annahmen (Lesarten):** (1) Die Antragsfrist ist eine verfahrensrechtliche Frist nach §§ 32 und 33 AVG (Monat endet am gleich bezifferten Tag, Verschiebung nach § 33 Abs 2 AVG). (2) Die Lage im oder außerhalb des Abfuhrbereichs steht fest (Eingabe). (3) `anschlusspflichtBesteht` setzt voraus, dass keine Entbindung nach § 6 Abs 3 ausgesprochen ist.
 
@@ -90,12 +90,13 @@ def antragEnde (k : Fristkalender) (zustellung : Datum) : Option Ende :=
 
 /-- Ob der Antrag, aufgegeben am `tag` (§ 33 Abs 3 AVG: Übergabe an den Zustelldienst), fristgerecht ist. Ein Antrag vor der Zustellung der
     Verständigung ist offen (der Text rechnet „ab Zustellung“). Berührt die Frist die Zeit vom 22. März bis 30. April 2020, die nach
-    § 2 Abs 1 Z 1 COVID-19-VwBG (BGBl. I Nr. 16/2020) nicht eingerechnet wird, ist eine sonst verspätete Aufgabe bis zum um diese 40 Tage
-    verlängerten Ende offen. -/
+    § 2 Abs 1 Z 1 COVID-19-VwBG (BGBl. I Nr. 16/2020) nicht eingerechnet wird, ist eine sonst verspätete Aufgabe offen bis zum Ende,
+    das um die nach der Zustellung in diesen Zeitraum fallenden Tage verlängert ist (`Grundlagen.GrundverkehrFrist.verlaengertAntrag`,
+    höchstens 40 Tage). -/
 def antragRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wertung :=
   (antragEnde k zustellung).map fun e =>
     let rechnerisch := zustellung.plusMonate 1
-    let grenze := Regel.avg33.ende k (rechnerisch.toTag + 40)
+    let grenze := Regel.avg33.ende k (Grundlagen.GrundverkehrFrist.verlaengertAntrag zustellung rechnerisch).toTag
     if Datum.lt tag zustellung then .offen
     else if e.rechtzeitig tag.toTag = .nein ∧ Grundlagen.GrundverkehrFrist.beruehrt2020 zustellung rechnerisch = true ∧
         grenze.rechtzeitig tag.toTag ≠ .nein then .offen
@@ -111,13 +112,16 @@ inductive Entbindung where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 3 Satz 1: nicht private Haushalte, Konzeptpflicht nach § 10 AWG, Vorlage des Konzepts und Anforderungen, die Gemeinde (Sammellogistik) oder
-    Abfallwirtschaftsverband (Behandlung) nicht erfüllen können. -/
-def entbindung (privatHaushalt konzeptPflichtig konzeptVorgelegt : Bool) (logistikNichtErfuellbar behandlungNichtErfuellbar : Wertung) : Entbindung :=
-  if privatHaushalt || !konzeptPflichtig || !konzeptVorgelegt then .ausgeschlossen
-  else match logistikNichtErfuellbar.oder behandlungNichtErfuellbar with
-    | .ja => .moeglich
-    | .nein => .ausgeschlossen
-    | .offen => .offen
+    Abfallwirtschaftsverband (Behandlung) nicht erfüllen können. `none` vor dem 1. November 2004. -/
+def entbindung (stichtag : Datum) (privatHaushalt konzeptPflichtig konzeptVorgelegt : Bool)
+    (logistikNichtErfuellbar behandlungNichtErfuellbar : Wertung) : Option Entbindung :=
+  if !fassungGilt stichtag then none
+  else some (
+    if privatHaushalt || !konzeptPflichtig || !konzeptVorgelegt then .ausgeschlossen
+    else match logistikNichtErfuellbar.oder behandlungNichtErfuellbar with
+      | .ja => .moeglich
+      | .nein => .ausgeschlossen
+      | .offen => .offen)
 
 /-- § 6 Abs 5: der letzte Tag, an dem eine Missstandsverordnung nach Abs 4 gilt, mit `verlaengert`: die eine zulässige Verlängerung um ein Jahr.
     Ob der Jahrestag noch dazugehört, ist offen (Ende zwischen dem Vortag und dem Jahrestag). `none` vor dem 1. November 2004. -/
@@ -163,25 +167,47 @@ theorem antrag_ende_wochentag :
       antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 6, 9⟩ = some .offen := by
   decide +kernel
 
-/-- Zustellung am 10. März 2020: Die Frist berührt das Frühjahr 2020, der 4. Mai ist darum offen; nach dem verlängerten Ende ist die
-Aufgabe verspätet. Zustellung am 21. Februar 2020 (Ende vor dem 22. März) ist nicht berührt. -/
-theorem antrag_2020 :
-    antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2020, 3, 10⟩ ⟨2020, 5, 4⟩ = some .offen ∧
-      antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2020, 3, 10⟩ ⟨2020, 6, 2⟩ = some .nein ∧
-      antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2020, 2, 21⟩ ⟨2020, 3, 24⟩ = some .nein := by
+/-- Am Tag der Zustellung selbst ist der Antrag rechtzeitig, am Vortag offen. -/
+theorem antrag_am_zustelltag :
+    antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 6, 10⟩ = some .ja := by
   decide +kernel
 
-theorem entbindung_beispiele :
-    entbindung false true true .ja .nein = .moeglich ∧ entbindung false true true .nein .ja = .moeglich ∧
-      entbindung false true true .nein .nein = .ausgeschlossen ∧ entbindung false true true .offen .nein = .offen ∧
-      entbindung true true true .ja .ja = .ausgeschlossen ∧ entbindung false false true .ja .ja = .ausgeschlossen ∧
-      entbindung false true false .ja .ja = .ausgeschlossen := by
+/-- Zustellung am 10. März 2020 (Monatsende 10. April, 40 nicht eingerechnete Tage, Ende 20. Mai): der 4. und der 20. Mai sind
+offen, der 22. Mai ist verspätet. Zustellung am 21. Februar 2020 (Ende vor dem 22. März)
+ist nicht berührt. Zustellung am 21. März: Ende 2. Juni offen, 3. Juni verspätet; ebenso 1. April (29 Tage) und 30. April (keine
+nicht eingerechneten Tage mehr, das Ende rückt nur vom Samstag, 30. Mai, über Pfingsten auf den 2. Juni); Zustellung am 1. Mai
+ist nicht berührt: Ende 2. Juni ist `ja`, 3. Juni verspätet. -/
+theorem antrag_2020 :
+    antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 10⟩ ⟨2020, 5, 4⟩ = some .offen ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 10⟩ ⟨2020, 5, 20⟩ = some .offen ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 10⟩ ⟨2020, 5, 22⟩ = some .nein ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 2, 21⟩ ⟨2020, 3, 24⟩ = some .nein ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 21⟩ ⟨2020, 6, 2⟩ = some .offen ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 21⟩ ⟨2020, 6, 3⟩ = some .nein ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 4, 1⟩ ⟨2020, 6, 2⟩ = some .offen ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 4, 1⟩ ⟨2020, 6, 3⟩ = some .nein ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 4, 30⟩ ⟨2020, 6, 2⟩ = some .ja ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 4, 30⟩ ⟨2020, 6, 3⟩ = some .nein ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 5, 1⟩ ⟨2020, 6, 2⟩ = some .ja ∧
+      antragRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2020, 5, 1⟩ ⟨2020, 6, 3⟩ = some .nein := by
+  decide +kernel
+
+theorem stmk_entbindung_beispiele :
+    entbindung ⟨2026, 1, 1⟩ false true true .ja .nein = some .moeglich ∧
+      entbindung ⟨2026, 1, 1⟩ false true true .nein .ja = some .moeglich ∧
+      entbindung ⟨2026, 1, 1⟩ false true true .nein .nein = some .ausgeschlossen ∧
+      entbindung ⟨2026, 1, 1⟩ false true true .offen .nein = some .offen ∧
+      entbindung ⟨2026, 1, 1⟩ true true true .ja .ja = some .ausgeschlossen ∧
+      entbindung ⟨2026, 1, 1⟩ false false true .ja .ja = some .ausgeschlossen ∧
+      entbindung ⟨2026, 1, 1⟩ false true false .ja .ja = some .ausgeschlossen ∧
+      entbindung ⟨2004, 11, 1⟩ false true true .ja .ja = some .moeglich ∧
+      entbindung ⟨2004, 10, 31⟩ false true true .ja .ja = none := by
   decide
 
 /-- Feststehend schlägt offen: Fehlt eine Voraussetzung aus den Tatsachen, ist die Entbindung ausgeschlossen, auch bei offenen Wertungen. -/
-theorem entbindung_ausgeschlossen (h k g : Bool) (w v : Wertung) (hf : h = true ∨ k = false ∨ g = false) :
-    entbindung h k g w v = .ausgeschlossen := by
-  rcases hf with rfl | rfl | rfl <;> simp [entbindung]
+theorem entbindung_ausgeschlossen (d : Datum) (h k g : Bool) (w v : Wertung) (hd : fassungGilt d = true)
+    (hf : h = true ∨ k = false ∨ g = false) : entbindung d h k g w v = some .ausgeschlossen := by
+  rcases hf with rfl | rfl | rfl <;> simp [entbindung, hd]
 
 theorem missstand_ende :
     missstandLetzterTag ⟨2026, 3, 1⟩ false = some (.offen (Datum.toTag ⟨2027, 2, 28⟩) (Datum.toTag ⟨2027, 3, 1⟩)) ∧

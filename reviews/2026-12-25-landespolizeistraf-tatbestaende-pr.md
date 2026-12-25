@@ -17,12 +17,12 @@ Alle neuen und geänderten Module und Fragen des Pakets, die Zeile in `site/befu
 ## Klasse 2: Sachliche Widersprüche
 
 **2.1 Befund: stilles Betteln in Wien ist nicht allgemein erlaubt**
-`site/befunde.md`, Eintrag „Polizeistrafgesetze: Was verboten ist, hängt vom Land und vom Tag ab“: „in Wien und Oberösterreich bleibt stilles Betteln
-ohne Kind erlaubt, wenn keine Verordnung es verbietet“. § 2 Abs 1 lit a WLSG verbietet auch das gewerbsmäßige Betteln und das Betteln als
+`site/befunde.md`, Eintrag ‚Polizeistrafgesetze: Was verboten ist, hängt vom Land und vom Tag ab‘: ‚in Wien und Oberösterreich bleibt stilles Betteln
+ohne Kind erlaubt, wenn keine Verordnung es verbietet‘. § 2 Abs 1 lit a WLSG verbietet auch das gewerbsmäßige Betteln und das Betteln als
 Beteiligter einer organisierten Gruppe, auch wenn es still ist: `WLSG.Tatbestaende.bettelei` mit `gewerbsmaessig = .ja` gibt `some .ja`. In
 Oberösterreich ist dieser Fall im Modell offen (`OoePolStG.Tatbestaende.abs1`). Die Sätze `stille_bettelei_keine` setzen beide Merkmale auf `.nein`.
-Vorschlag: „… bleibt stilles Betteln erlaubt, wenn es weder gewerbsmäßig noch in einer organisierten Gruppe geschieht, kein Kind unter 14
-dabei ist und keine Verordnung es verbietet“.
+Vorschlag: ‚… bleibt stilles Betteln erlaubt, wenn es weder gewerbsmäßig noch in einer organisierten Gruppe geschieht, kein Kind unter 14
+dabei ist und keine Verordnung es verbietet‘.
 
 ## Klasse 3: Unvollständig oder überzogen
 
@@ -31,14 +31,14 @@ dabei ist und keine Verordnung es verbietet“.
 § 3b Abs 3 verlangt Maulkorb **oder** eine Leine, die jederzeitige Beherrschung gewährleistet; Abs 4 verlangt im Park nur, den Hund „an der
 Leine zu führen“. Ein Hund mit Maulkorb an einer langen Leine erfüllt nach dem Wortlaut beides. `hundGesichert ⟨2026,1,2⟩ .parkanlage true false false
 = some false`, weil ein einziger Parameter „angeleint“ und „beherrschbar“ zusammenfasst.
-Vorschlag: eigene Eingabe `angeleint : Bool`; im Park `angeleint && (maulkorbWirksam || leineBeherrschbar)`, und für „angeleint ohne Beherrschung
-und ohne Maulkorb“ `some false`. Oder die Lesart „im Park beherrschbare Leine“ im Doc-Kommentar nennen und den abweichenden Fall auf `none` setzen.
+Vorschlag: eigene Eingabe `angeleint : Bool`; im Park `angeleint && (maulkorbWirksam || leineBeherrschbar)`, und für ‚angeleint ohne Beherrschung
+und ohne Maulkorb‘ `some false`. Oder die Lesart ‚im Park beherrschbare Leine‘ im Doc-Kommentar nennen und den abweichenden Fall auf `none` setzen.
 
 **3.2 Gerichtlich strafbare Tat: Subsidiarität fehlt außerhalb von Wien § 2 und § 3 Abs 4**
 `StLSG/Tatbestaende.lean`, `ehrenkraenkung` (ebenso `anstandsverletzung`); auch die Funktionen in `OoePolStG`.
 § 22 Abs 1 VStG (`NOR40147707`): Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat nur dann als Verwaltungsübertretung
 strafbar, wenn sie nicht den Tatbestand einer gerichtlich strafbaren Handlung bildet. Gerade bei der Ehrenkränkung ist das häufig (§§ 83, 107, 111,
-115 StGB). Das Modell gibt ohne jede Eingabe oder Annahme „begeht die Verwaltungsübertretung“; der Kopf von `StLSG.Tatbestaende` nennt das
+115 StGB). Das Modell gibt ohne jede Eingabe oder Annahme ‚begeht die Verwaltungsübertretung‘; der Kopf von `StLSG.Tatbestaende` nennt das
 unter „Nicht modelliert“ nicht. Zum früheren Text des Oö. § 1: VwGH 18. 6. 1984, 84/10/0060 (auch Privatanklagedelikte, § 115 StGB, gehen vor).
 Vorschlag: mindestens in den Köpfen `StLSG.Tatbestaende` und `OoePolStG.Tatbestaende` unter „Nicht modelliert“ § 22 Abs 1 VStG nennen; besser
 in `ehrenkraenkung` eine Eingabe `gerichtlichStrafbar : Wertung`.
@@ -51,29 +51,29 @@ Funktion antwortet „ja“ ohne diesen Vorbehalt.
 Vorschlag: in `## Rechtsprechung` und „Nicht modelliert“ aufnehmen (oder Eingabe `spezielleRegelung : Wertung`).
 
 **3.4 Frage zum Hund im Park: Ausnahme nach Abs 6 nur halb**
-`Fragen/PolizeistrafTatbestaende.lean`, Frage „Darf mein Hund in der Steiermark im Park mit Maulkorb, aber ohne Leine laufen?“.
-„Ausgenommen sind … Hunde zu speziellen Zwecken (Abs 6)“. Abs 6 verlangt zusätzlich, dass Maulkorb oder Leine der bestimmungsgemäßen Verwendung
+`Fragen/PolizeistrafTatbestaende.lean`, Frage ‚Darf mein Hund in der Steiermark im Park mit Maulkorb, aber ohne Leine laufen?‘.
+‚Ausgenommen sind … Hunde zu speziellen Zwecken (Abs 6)‘. Abs 6 verlangt zusätzlich, dass Maulkorb oder Leine der bestimmungsgemäßen Verwendung
 entgegenstehen. Ein Therapiehund beim Spaziergang ist nicht schon wegen seiner Art ausgenommen.
-Vorschlag: „… Hunde zu speziellen Zwecken, soweit Maulkorb oder Leine ihrer Verwendung entgegenstehen (Abs 6)“.
+Vorschlag: ‚… Hunde zu speziellen Zwecken, soweit Maulkorb oder Leine ihrer Verwendung entgegenstehen (Abs 6)‘.
 
 ## Klasse 4: Kleinere Unschärfen
 
-* **4.1** `StLSG.Tatbestaende.anstandsverletzung`: Der Doc-Kommentar sagt, die Ziffern „ersetzen diese Prüfung nicht“, und im selben Satz, ein
+* **4.1** `StLSG.Tatbestaende.anstandsverletzung`: Der Doc-Kommentar sagt, die Ziffern ‚ersetzen diese Prüfung nicht‘, und im selben Satz, ein
   erfülltes Beispiel sei zu bejahen; die Funktion bejaht bei `unschicklich = .nein`, `beispielErfuellt = .ja`. Vorschlag: ersten Halbsatz streichen.
-* **4.2** `StLSG.Tatbestaende.verfolgbar`: Doc-Kommentar „`none` auch: Antrag nicht gestellt“; die Funktion gibt dann `some false`. Satz
+* **4.2** `StLSG.Tatbestaende.verfolgbar`: Doc-Kommentar ‚`none` auch: Antrag nicht gestellt‘; die Funktion gibt dann `some false`. Satz
   streichen.
-* **4.3** `Fragen`, Frage zum Verfall in der Steiermark: Die Antwort beginnt nicht mit Ja, Nein oder Offen. Vorschlag: Frage „Muss die Behörde
-  … für verfallen erklären?“, Antwort „Ja, § 4 Abs 5 … („sind“); …“.
+* **4.3** `Fragen`, Frage zum Verfall in der Steiermark: Die Antwort beginnt nicht mit Ja, Nein oder Offen. Vorschlag: Frage ‚Muss die Behörde
+  … für verfallen erklären?‘, Antwort „Ja, § 4 Abs 5 … („sind“); …“.
 * **4.4** `Fragen`, Musik in Oberösterreich: Das „Nein“ betrifft nur § 3; Lärmschutzverordnungen der Gemeinden (§ 4, Strafe nach § 10 Abs 2)
   sind nicht beurteilt. Einen Halbsatz ergänzen. Die Antwort „Ja“ zum mitgeführten Kind in Wien nennt den Vorbehalt des § 2 Abs 3 nicht
   (`WLSG.Tatbestaende.bettelei` rechnet ihn auch nicht; er steht in `WLSG.Strafen`): im Doc-Kommentar der Funktion verweisen.
-* **4.5** `OoePolStG.Tatbestaende.abs1Eng`: „umherzieht, um so zu betteln“ ist schon selbst strafbar; `betteltSelbst` ist als „bettelt selbst“
-  beschrieben. Doc-Kommentar des Feldes: „bettelt selbst oder zieht zu diesem Zweck umher“.
-* **4.6** `StLSG.Tatbestaende.Bettelei`: Die Annahme „Sachverhalt einer selbst bettelnden Person“ steht nur beim Satz
+* **4.5** `OoePolStG.Tatbestaende.abs1Eng`: ‚umherzieht, um so zu betteln‘ ist schon selbst strafbar; `betteltSelbst` ist als „bettelt selbst“
+  beschrieben. Doc-Kommentar des Feldes: ‚bettelt selbst oder zieht zu diesem Zweck umher‘.
+* **4.6** `StLSG.Tatbestaende.Bettelei`: Die Annahme ‚Sachverhalt einer selbst bettelnden Person‘ steht nur beim Satz
   `stille_bettelei_keine`, nicht an der Struktur (so in der Erledigung des ersten Reviews angegeben). Dort ergänzen.
 * **4.7** `Landespolizeistrafrecht.Tatbestaende.verfallen`: `abgeholt = true` verhindert den Verfall auch dann, wenn das Verlangen verspätet
-  war (`some ⟨2026,9,1⟩`, Sicherstellung 10. 2. 2026: `some false`), obwohl die Sachen dann schon verfallen waren. Annahme „abgeholt heißt
-  rechtmäßig innerhalb der Frist ausgefolgt“ im Doc-Kommentar nennen oder `abgeholt` nur mit rechtzeitigem Verlangen wirken lassen.
+  war (`some ⟨2026,9,1⟩`, Sicherstellung 10. 2. 2026: `some false`), obwohl die Sachen dann schon verfallen waren. Annahme ‚abgeholt heißt
+  rechtmäßig innerhalb der Frist ausgefolgt‘ im Doc-Kommentar nennen oder `abgeholt` nur mit rechtzeitigem Verlangen wirken lassen.
 
 ## Erledigung
 

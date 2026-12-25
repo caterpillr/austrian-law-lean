@@ -80,7 +80,7 @@ def konzeptTat (stichtag : Datum) (v : Veranstaltung.Veranstaltung) (rechtzeitig
 
 /-! ## Sätze -/
 
-theorem strafrahmen_beispiele :
+theorem ooe_awg_strafrahmen_beispiele :
     strafrahmen ⟨2026, 1, 1⟩ .trotzUntersagung = some 36000 ∧ strafrahmen ⟨2026, 1, 1⟩ .altstoffeNicht = some 8500 ∧
       strafrahmen ⟨2026, 1, 1⟩ .abbruchNichtGemeldet = some 3500 ∧ strafrahmen ⟨2026, 1, 1⟩ .konzeptFehlt = some 18000 ∧
       strafrahmen ⟨2021, 12, 31⟩ .konzeptFehlt = none := by

@@ -57,8 +57,9 @@ def fassungGilt (stichtag : Datum) : Bool :=
 
 /-! ## Jahresmeldung (§ 5 Abs 8) -/
 
-/-- Stichtag der Fassung ist der rechnerische 15. März. § 5 Abs 8: Ende der Frist für die Meldung über das Jahr `jahr`: der 15. März des Folgejahres, mit offener Verschiebung nach § 33 Abs 2 AVG
-    (Ende zwischen dem 15. März und dem nächsten Werktag). `none` vor der Fassung. -/
+/-- § 5 Abs 8: Ende der Frist für die Meldung über das Jahr `jahr`: der 15. März des Folgejahres, mit offener Verschiebung nach
+    § 33 Abs 2 AVG (Ende zwischen dem 15. März und dem nächsten Werktag). Ob die Fassung gilt, richtet sich nach dem rechnerischen
+    15. März; `none` davor. -/
 def meldungEnde (k : Fristkalender) (jahr : Nat) : Option Ende :=
   let roh := (⟨jahr + 1, 3, 15⟩ : Datum)
   if fassungGilt roh then some (Ende.aus roh.toTag (Regel.avg33.verschiebe k true roh.toTag)) else none
@@ -154,7 +155,7 @@ theorem fehlende_ueberwachung_versagt (s : Sonderbereich) (h : s.ueberwacht = fa
 
 example : genehmigung ⟨.offen, false, true, true⟩ = .nein := fehlende_ueberwachung_versagt _ (Or.inl rfl)
 
-theorem genehmigung_beispiele :
+theorem ooe_genehmigung_beispiele :
     genehmigung ⟨.ja, true, true, true⟩ = .ja ∧ genehmigung ⟨.nein, true, true, true⟩ = .nein ∧
       genehmigung ⟨.offen, true, true, true⟩ = .offen := by
   decide

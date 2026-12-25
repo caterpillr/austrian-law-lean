@@ -96,7 +96,7 @@ def verschwiegen (stichtag : Datum) (inEinrichtung entbunden : Bool) (hoeherwert
 /-! ## Sätze -/
 
 /-- 10 und 30 Jahre: am Jahrestag noch Pflicht, am Tag danach nicht. -/
-theorem aufbewahrung_grenze :
+theorem gsg_aufbewahrung_grenze :
     aufzubewahren ⟨2016, 5, 10⟩ ⟨2026, 5, 10⟩ false = some true ∧ aufzubewahren ⟨2016, 5, 10⟩ ⟨2026, 5, 11⟩ false = some false ∧
     aufzubewahren ⟨2016, 5, 10⟩ ⟨2046, 5, 10⟩ true = some true ∧ aufzubewahren ⟨2016, 5, 10⟩ ⟨2046, 5, 11⟩ true = some false ∧
     aufzubewahren ⟨2008, 3, 19⟩ ⟨2010, 1, 1⟩ false = none ∧ aufzubewahren ⟨2008, 3, 20⟩ ⟨2010, 1, 1⟩ false = some true := by
@@ -109,7 +109,7 @@ theorem vereinbarung_grenze :
     vereinbarungAufzubewahren (some ⟨2020, 6, 30⟩) ⟨2030, 7, 1⟩ = some false := by decide
 
 /-- Der 30. April 2027 ist ein Freitag; der 30. April 2022 ein Samstag, bis zum Montag ist offen. -/
-theorem bericht_grenze :
+theorem gsg_bericht_grenze :
     berichtRechtzeitig 2026 ⟨2027, 4, 30⟩ = some .ja ∧ berichtRechtzeitig 2026 ⟨2027, 5, 3⟩ = some .nein ∧
     berichtRechtzeitig 2021 ⟨2022, 5, 2⟩ = some .offen ∧ berichtRechtzeitig 2021 ⟨2022, 5, 3⟩ = some .nein ∧
     berichtRechtzeitig 2015 ⟨2016, 6, 30⟩ = some .ja ∧ berichtRechtzeitig 2007 ⟨2008, 6, 30⟩ = none := by decide +kernel

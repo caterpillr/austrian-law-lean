@@ -42,7 +42,7 @@ der gelesenen Fassung `none`.
 * Die jährliche Wiederholung der Aufklärung lässt offen, ob zwölf Monate oder das Kalenderjahr gemeint sind; bis zum Jahrestag ist sie
   jedenfalls gewahrt, nach dem Ende des Folgejahres jedenfalls verletzt (`aufklaerung_grenze`).
 * Die Pflegeperson darf in der mobilen Einrichtung nur über die Zulassung zur Vollblutspende entscheiden, nicht über andere Spenden
-  (`eignung_grenze`).
+  (`bsg_eignung_grenze`).
 
 ## Nicht modelliert
 
@@ -54,7 +54,7 @@ der gelesenen Fassung `none`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 9, 12 BSG 1999: Zustimmung, jährliche Aufklärung, Eignungsbeurteilung, Spenderausweis | `aufklaerung_grenze`, `eignung_grenze`
+-- Modultabelle: §§ 8, 9, 12 BSG 1999: Zustimmung, jährliche Aufklärung, Eignungsbeurteilung, Spenderausweis | `aufklaerung_grenze`, `bsg_eignung_grenze`
 
 namespace AustrianLawLean.BSG.Spender
 
@@ -88,9 +88,9 @@ def aufklaerungVollstaendig (stichtag : Datum) (a : Aufklaerung) : Option Bool :
 
 /-- § 8 Abs 2 Satz 2: Bei wiederholt spendenden Personen ist die Aufklärung einmal jährlich zu wiederholen. `letzte` ist der Tag der
 letzten Aufklärung. Bis zum Jahrestag `ja`, nach dem Ende des folgenden Kalenderjahres `nein`, dazwischen `offen` (zwölf Monate oder
-Kalenderjahr sind zwei Lesarten). `none` vor dem 11. März 1999. -/
+Kalenderjahr sind zwei Lesarten). `none` vor dem 11. März 1999 und für einen Stichtag vor der letzten Aufklärung. -/
 def wiederholungGewahrt (stichtag letzte : Datum) : Option Wertung :=
-  if anwendbar stichtag then
+  if anwendbar stichtag && Datum.le letzte stichtag then
     some (if Datum.le stichtag (letzte.plusJahre 1) then .ja
       else if letzte.jahr + 1 < stichtag.jahr then .nein
       else .offen)
@@ -183,7 +183,7 @@ def folge (a : Anlass) (liegtVor : Bool) : Folge :=
 /-! ## Sätze -/
 
 /-- Ohne vorherige schriftliche Zustimmung ist die Entnahme nie zulässig, mit ihr entscheidet die Freiwilligkeit. -/
-theorem zustimmung_faelle :
+theorem bsg_zustimmung_faelle :
     zustimmungGedeckt ⟨2026, 1, 1⟩ false .ja = some .nein ∧ zustimmungGedeckt ⟨2026, 1, 1⟩ true .ja = some .ja ∧
     zustimmungGedeckt ⟨2026, 1, 1⟩ true .nein = some .nein ∧ zustimmungGedeckt ⟨2026, 1, 1⟩ true .offen = some .offen ∧
     zustimmungGedeckt ⟨1999, 3, 10⟩ true .ja = none := by decide
@@ -194,6 +194,12 @@ theorem zweck_grenze :
     aufklaerungVollstaendig ⟨2005, 7, 5⟩ ⟨true, false⟩ = some true ∧
     aufklaerungVollstaendig ⟨2026, 1, 1⟩ ⟨true, true⟩ = some true ∧
     aufklaerungVollstaendig ⟨2026, 1, 1⟩ ⟨false, true⟩ = some false := by decide
+
+/-- Am Tag der letzten Aufklärung gewahrt; für einen Stichtag davor oder vor der Anwendbarkeit keine Antwort. -/
+theorem bsg_wiederholung_stichtag :
+    wiederholungGewahrt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some .ja ∧ wiederholungGewahrt ⟨2026, 2, 28⟩ ⟨2026, 3, 1⟩ = none ∧
+      wiederholungGewahrt ⟨1999, 3, 10⟩ ⟨1999, 1, 1⟩ = none := by
+  decide
 
 /-- Bis zum Jahrestag ja, bis Ende des Folgejahres offen, danach nein. -/
 theorem aufklaerung_grenze :
@@ -208,7 +214,7 @@ theorem eignung_durch_pflege (b : Beurteilung) (s : Datum) (hs : anwendbar s = t
   simp [beurteilungZulaessig, hs, h, h2]
 
 /-- Die mobile Vollblutzulassung durch die Pflege: seit August 2019, davor nicht; ohne Rückfrage nur im Zweifelsfall verboten. -/
-theorem eignung_grenze :
+theorem bsg_eignung_grenze :
     beurteilungZulaessig ⟨2019, 8, 1⟩ ⟨false, true, true, true, true, true, true⟩ = some .ja ∧
     beurteilungZulaessig ⟨2019, 7, 31⟩ ⟨false, true, true, true, true, true, true⟩ = some .nein ∧
     beurteilungZulaessig ⟨2026, 1, 1⟩ ⟨false, true, true, true, true, true, false⟩ = some .nein ∧
@@ -223,7 +229,7 @@ theorem ausweis_faelle :
     ausweis .vollblut false true = .kann ∧ ausweis .vollblut true false = .nichtGeregelt := by decide
 
 /-- Bei Dauerausschluss regelt § 12 Abs 5 nur den vorliegenden Ausweis. -/
-theorem folge_faelle :
+theorem bsg_folge_faelle :
     folge .dauerausschluss true = .einbehaltenOderZurueck ∧ folge .dauerausschluss false = .nichtGeregelt ∧
     folge .unleserlich false = .neuAusstellen ∧ folge .verlust true = .zweitausweis := by decide
 

@@ -151,7 +151,7 @@ theorem organisieren_hoeher :
     20 * (strafrahmen .bettelei).geldstrafeEuro < (strafrahmen .betteleiVeranlassen).geldstrafeEuro := by decide
 
 /-- Stilles Betteln ohne Kind, ohne Organisation und ohne Verordnung ist keine Übertretung (ab 27. 9. 2014). -/
-theorem stille_bettelei_keine (tat : Datum) (o : Bool) (h : Datum.lt tat giltAbBettelei = false) :
+theorem ooe_stille_bettelei_keine (tat : Datum) (o : Bool) (h : Datum.lt tat giltAbBettelei = false) :
     betteleiUebertretung tat ⟨true, o, .nein, .nein, .nein, none, false, false⟩ = some .nein := by
   cases o <;> simp [betteleiUebertretung, seit, h, abs1, abs1Eng, abs1Weit, abs3, und, oder, ofBool]
 

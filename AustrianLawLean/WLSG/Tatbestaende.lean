@@ -35,7 +35,7 @@ Alle Funktionen mit Tattag liefern `none` vor dem 1. Jänner 2014 (ältere Fassu
 * VfGH 18. 6. 2019, E5004/2018 (ECLI:AT:VFGH:2019:E5004.2018), zu § 1 Abs 1 und Art 10 EMRK: »Die Äußerung einer Meinung als solche kann, sofern sie nicht aus anderen – zulässigen – Gründen verpönt ist, grundsätzlich keine Anstandsverletzung sein.« Er lässt eine Bestrafung zu, wenn die Art der Äußerung die Grenzen des Anstandes so überschreitet, dass ein Eingriff zwingend erscheint: Eingabe `aeusserungUeberschreitet`.
 * VfGH 30. 9. 1997, B3516/96 (ECLI:AT:VFGH:1997:B3516.1996), zu § 1 Abs 1 Z 2: Lärm durch Klavierspielen; die Behörde musste die
   Kunstfreiheit (Art 17a StGG) abwägen. Das Ergebnis der Abwägung ist offen: Eingabe `kunstUeberwiegt`.
-* VfGH 12. 10. 2012, G134/10 (ECLI:AT:VFGH:2012:G134.2010), zu § 2 Abs 1 lit a: »Da §2 Abs1 lita WLSG kein absolutes Bettelverbot normiert, sondern bloß eine weitere, qualifizierte Form der Bettelei erfasst und zumindest die stille Bettelei zur Überbrückung einer Notlage weiterhin erlaubt«. Der Satz `stille_bettelei_keine`.
+* VfGH 12. 10. 2012, G134/10 (ECLI:AT:VFGH:2012:G134.2010), zu § 2 Abs 1 lit a: »Da §2 Abs1 lita WLSG kein absolutes Bettelverbot normiert, sondern bloß eine weitere, qualifizierte Form der Bettelei erfasst und zumindest die stille Bettelei zur Überbrückung einer Notlage weiterhin erlaubt«. Der Satz `wien_stille_bettelei_keine`.
 * VfGH 1. 10. 2013, B1208/2012 (ECLI:AT:VFGH:2013:B1208.2012): Ob dieselbe Bettelei auch nach § 81 SPG bestraft werden darf,
   ist zu prüfen; das Modell entscheidet darüber nicht.
 * VwGH 29. 1. 2009, 2006/09/0202, zu § 1 Abs 1 Z 2: »Nach dem Wr LSicherheitsG 1993 ist nicht schon die Erregung von störendem Lärm strafbar, sondern es muss als zweites Tatbestandsmerkmal hinzukommen, dass dieser ungebührlicher Weise erregt wurde.« (ECLI:AT:VWGH:2009:2006090202.X03). So rechnet `laermerregung`.
@@ -48,7 +48,7 @@ Alle Funktionen mit Tattag liefern `none` vor dem 1. Jänner 2014 (ältere Fassu
 
 ## Befunde
 
-* `stille_bettelei_keine`: Wer ohne Aufdringlichkeit, Aggression, Gewerbsmäßigkeit und Gruppe bettelt und kein Kind unter 14
+* `wien_stille_bettelei_keine`: Wer ohne Aufdringlichkeit, Aggression, Gewerbsmäßigkeit und Gruppe bettelt und kein Kind unter 14
   dabei hat, begeht keine Übertretung nach § 2 (für jeden Sachverhalt; am Ort öffentlich oder nicht).
 * `bettelei_kind_unter14`: Ein Kind unter 14 mitzuführen ist auch bei sonst stiller Bettelei eine Übertretung; ab dem
   14. Geburtstag des Kindes nicht mehr (für jedes Datum).
@@ -67,7 +67,7 @@ Alle Funktionen mit Tattag liefern `none` vor dem 1. Jänner 2014 (ältere Fassu
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 3 WLSG (Wien): Tatbestände Anstand, Lärm, Bettelei, Anweisung und Wegweisung | `stille_bettelei_keine`, `bettelei_kind_unter14`, `abs2_braucht_dauer_oder_rausch`
+-- Modultabelle: §§ 1 bis 3 WLSG (Wien): Tatbestände Anstand, Lärm, Bettelei, Anweisung und Wegweisung | `wien_stille_bettelei_keine`, `bettelei_kind_unter14`, `abs2_braucht_dauer_oder_rausch`
 
 namespace AustrianLawLean.WLSG.Tatbestaende
 
@@ -83,6 +83,7 @@ def seit {α : Type} (tat : Datum) (w : α) : Option α := if Datum.lt tat giltA
 bei einer Meinungsäußerung (`meinung`) kommt `aeusserungUeberschreitet` hinzu (überschreitet die Art der Äußerung die Grenzen des
 Anstandes so, dass ein Eingriff zwingend erscheint?). *Anwendung* des Erkenntnisses, das zum Transparent im Stadion erging.
 
+@key 20000160/p1/abs1/satz1
 @key 20000160/p1/abs1/z1 -/
 def anstandsverletzung (tat : Datum) (verletzt : Wertung) (meinung : Bool) (aeusserungUeberschreitet : Wertung) :
     Option Wertung :=
@@ -140,7 +141,7 @@ def bettelei (tat : Datum) (b : Bettelei) : Option Wertung :=
       (ofBool (unmuendig tat b.kindGeboren && (b.veranlasst || b.umGeld)))))
 
 /-- Für jeden Sachverhalt ohne eines der Merkmale und ohne unmündige Person gibt es keine Übertretung (ab 2014). -/
-theorem stille_bettelei_keine (tat : Datum) (o u : Bool) (h : Datum.lt tat giltAb = false) :
+theorem wien_stille_bettelei_keine (tat : Datum) (o u : Bool) (h : Datum.lt tat giltAb = false) :
     bettelei tat ⟨o, u, .nein, .nein, .nein, none, false⟩ = some .nein := by
   cases o <;> cases u <;> simp [bettelei, seit, h, unmuendig, und, oder, ofBool]
 

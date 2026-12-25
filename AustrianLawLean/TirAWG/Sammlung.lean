@@ -48,14 +48,25 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def fassungGilt (stichtag : Datum) : Bool :=
   Datum.le ⟨2023, 4, 22⟩ stichtag
 
+/-- Die Abfallarten, auf die § 14 Abs 3 und 4 abstellen. -/
+inductive Abfallart where
+  /-- Restmüll. -/
+  | rest
+  /-- Getrennt zu sammelnde Abfälle (ohne biologisch verwertbare Siedlungsabfälle) oder Sperrmüll. -/
+  | getrenntOderSperr
+  /-- Biologisch verwertbare Siedlungsabfälle. -/
+  | bio
+  deriving DecidableEq, Repr
+
 /-- § 14 Abs 3 und 4: Besteht die Abholpflicht der Gemeinde für ein Grundstück und eine Abfallart? `unvertretbarerAufwand`: Wertung zur Lage und
     Erschließung; `zurSammelstelleNachOrdnung`: die Müllabfuhrordnung verpflichtet die Besitzer, getrennt zu sammelnde Abfälle oder Sperrmüll zu
-    Sammelstellen zu bringen (nur für `getrenntOderSperr` von Bedeutung); `bioPerVerordnungAusgenommen`: die Landesregierung hat die Gemeinde für diese
-    (biologisch verwertbare) Abfallart ausgenommen (§ 14 Abs 4). `none` vor 2023. -/
-def abholpflicht (stichtag : Datum) (unvertretbarerAufwand : Wertung) (getrenntOderSperr zurSammelstelleNachOrdnung bioPerVerordnungAusgenommen : Bool) :
+    Sammelstellen zu bringen (nur für `getrenntOderSperr` von Bedeutung); `perVerordnungAusgenommen`: die Landesregierung hat die Gemeinde
+    ausgenommen (§ 14 Abs 4: nur für biologisch verwertbare Siedlungsabfälle, bei anderen Abfallarten ohne Wirkung). `none` vor 2023. -/
+def abholpflicht (stichtag : Datum) (unvertretbarerAufwand : Wertung) (art : Abfallart) (zurSammelstelleNachOrdnung perVerordnungAusgenommen : Bool) :
     Option Wertung :=
   if !fassungGilt stichtag then none
-  else some (if (getrenntOderSperr && zurSammelstelleNachOrdnung) || bioPerVerordnungAusgenommen then .nein else unvertretbarerAufwand.nicht)
+  else some (if (art = .getrenntOderSperr && zurSammelstelleNachOrdnung) || (art = .bio && perVerordnungAusgenommen) then .nein
+    else unvertretbarerAufwand.nicht)
 
 /-- Ob die Abholung für den Bioabfall besteht. -/
 inductive Ausnahme where
@@ -103,18 +114,19 @@ def strafrahmenBesitzer (tatTag : Datum) (ausnahme : Ausnahme) (richtig : Wertun
 /-! ## Sätze -/
 
 theorem abhol_beispiele :
-    abholpflicht ⟨2026, 1, 1⟩ .nein false false false = some .ja ∧ abholpflicht ⟨2026, 1, 1⟩ .ja false false false = some .nein ∧
-      abholpflicht ⟨2026, 1, 1⟩ .offen false false false = some .offen ∧ abholpflicht ⟨2026, 1, 1⟩ .nein false true false = some .ja ∧
-      abholpflicht ⟨2026, 1, 1⟩ .nein true true false = some .nein ∧ abholpflicht ⟨2026, 1, 1⟩ .nein false false true = some .nein ∧
-      abholpflicht ⟨2023, 4, 21⟩ .nein false false false = none := by
+    abholpflicht ⟨2026, 1, 1⟩ .nein .rest false false = some .ja ∧ abholpflicht ⟨2026, 1, 1⟩ .ja .rest false false = some .nein ∧
+      abholpflicht ⟨2026, 1, 1⟩ .offen .rest false false = some .offen ∧ abholpflicht ⟨2026, 1, 1⟩ .nein .rest true false = some .ja ∧
+      abholpflicht ⟨2026, 1, 1⟩ .nein .getrenntOderSperr true false = some .nein ∧ abholpflicht ⟨2026, 1, 1⟩ .nein .bio false true = some .nein ∧
+      abholpflicht ⟨2026, 1, 1⟩ .nein .rest false true = some .ja ∧ abholpflicht ⟨2026, 1, 1⟩ .nein .bio true false = some .ja ∧
+      abholpflicht ⟨2023, 4, 21⟩ .nein .rest false false = none := by
   decide
 
-/-- Restmüll (weder getrennt zu sammelnd noch sperrig) bleibt trotz Sammelstellenregel der Müllabfuhrordnung abholpflichtig. -/
+/-- Restmüll (weder getrennt zu sammelnd noch sperrig noch biologisch) bleibt trotz Sammelstellenregel und Verordnung abholpflichtig. -/
 theorem sammelstelle_nur_getrennt (tag : Datum) (w : Wertung) (o b : Bool) :
-    abholpflicht tag w false o b = abholpflicht tag w false false b := by
+    abholpflicht tag w .rest o b = abholpflicht tag w .rest false false := by
   simp [abholpflicht]
 
-example : abholpflicht ⟨2026, 1, 1⟩ .nein false true false = some .ja := by
+example : abholpflicht ⟨2026, 1, 1⟩ .nein .rest true true = some .ja := by
   rw [sammelstelle_nur_getrennt]; decide
 
 theorem bio_ohne_behaelter :
@@ -140,7 +152,7 @@ theorem tir_wertsache_bleibt (tag : Datum) (l : Lage) (h : Datum.le ⟨2011, 4, 
 
 example : eigentumGeht ⟨2026, 1, 1⟩ .abgeholt true = some false := tir_wertsache_bleibt _ _ (by decide)
 
-theorem eigentum_beispiele :
+theorem tir_eigentum_beispiele :
     eigentumGeht ⟨2026, 1, 1⟩ .amGrundstueck false = some false ∧ eigentumGeht ⟨2026, 1, 1⟩ .abgeholt false = some true ∧
       eigentumGeht ⟨2026, 1, 1⟩ .anSammelstelleBereitgestellt false = some true ∧ eigentumGeht ⟨2011, 4, 12⟩ .abgeholt false = none := by
   decide
