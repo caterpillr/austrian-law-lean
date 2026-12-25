@@ -54,7 +54,7 @@ theorem noe_baujahr_1970 :
 /-- **Frage (Tirol):** Muss ein Personenaufzug ohne CE-Kennzeichnung mit 0,15 m/s sicherheitstechnisch geprüft werden?
     **Nein**, erst bei mehr als 0,15 m/s. -/
 theorem tir_geschwindigkeit :
-    TirAufzHG.Sicherheitspruefung.pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, 15, false, false, false, 1990, false⟩ = false := by decide
+    TirAufzHG.Sicherheitspruefung.pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, 15, false, false, false, 1990, false⟩ = .nein := by decide
 
 /-- **Frage (Kärnten):** War die Prüfung eines alten Aufzugs (nicht nach ASV, ohne CE) am 1. Mai 2013 noch rechtzeitig?
     **Nein**, die Frist endete am 30. April 2013 (§ 3 K-AV). -/

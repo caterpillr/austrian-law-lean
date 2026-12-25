@@ -34,10 +34,15 @@ Zitate (wörtlich):
 
 1. **Fristen.** Ob die Frist nach § 7 Abs 5 und die Fünfjahresfrist des § 19 Abs 2 ATV an einem freien Tag weiterlaufen, ordnet
    der Text nicht an: dazwischen `offen`.
-2. **Stichtag.** Gerechnet wird ab dem 1. März 2017 (Inkrafttreten, § 21 Abs 1); davor kein Urteil.
+2. **Stichtag.** Gesetz und Verordnung gelten ab dem 1. März 2017 (§ 21 Abs 1). Mitteilungspflicht, Fernüberwachung und
+   Strafrahmen geben für frühere Vorfälle `offen` oder `none`; die übrigen Funktionen haben keinen Stichtag und setzen einen
+   Vorfall ab diesem Tag voraus.
 3. **Strafrahmen** gilt nur, wenn die Tat nicht gerichtlich strafbar ist (Eingabe `gerichtlichStrafbar`).
 4. **Versuch.** § 16 erwähnt ihn nicht; nach § 8 Abs 1 VStG ist der Versuch nur strafbar, wenn die Verwaltungsvorschrift das
    ausdrücklich anordnet (nicht modelliert).
+
+5. **Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach §§ 1 und 2; die Ausnahmen des § 1 Abs 2 sind
+   nicht geprüft. Die Befreiungsfrist betrifft Personenaufzüge und Hebeeinrichtungen für Personen.
 
 ## Geltungsbeginn
 
@@ -56,8 +61,8 @@ gefunden. VwGH-Rechtssätze zu ‚Aufzugsordnung‘ betreffen Nachbarrechte (200
 
 * Die außerordentliche Überprüfung ist in Niederösterreich Pflicht (`ausserordentlich`), nicht wie in Kärnten ein Ermessen:
   `noe_pflicht`.
-* Die Sperre wird nur mit positivem Befund aufgehoben, bei fehlender Betreuung (Z 4) zusätzlich mit nachgewiesener Vorsorge
-  (`sperreAufzuheben`, `ohne_befund_keine_aufhebung`).
+* § 11 Abs 2 ordnet die Aufhebung der Sperre an, wenn ein positiver Befund vorliegt und bei fehlender Betreuung (Z 4) auch die
+  Vorsorge nachgewiesen ist (`sperreAufzuheben`). Ohne Befund ergibt das Modell keine Aufhebungspflicht.
 
 ## Nicht modelliert
 
@@ -160,7 +165,7 @@ example : sperrgrund [] = false := by decide
 def sperreAufzuheben (keineBetreuungWarAnlass positiverBefund vorsorgeNachgewiesen : Bool) : Bool :=
   positiverBefund && (!keineBetreuungWarAnlass || vorsorgeNachgewiesen)
 
-/-- Ohne positiven Befund wird nie aufgehoben. -/
+/-- Ohne positiven Befund besteht im Modell keine Pflicht zur Aufhebung. -/
 theorem ohne_befund_keine_aufhebung (a v : Bool) : sperreAufzuheben a false v = false := by
   cases a <;> cases v <;> rfl
 
@@ -168,6 +173,15 @@ example : sperreAufzuheben true false true = false := ohne_befund_keine_aufhebun
 example : sperreAufzuheben true true false = false := by decide
 example : sperreAufzuheben true true true = true := by decide
 example : sperreAufzuheben false true false = true := by decide
+
+/-- § 16 Abs 2 ATV: sind nicht sofort behebbare Mängel geeignet, die Sicherheit von Personen zu gefährden, ist die Anlage
+    unverzüglich außer Betrieb zu setzen und die weitere Benutzung zu verhindern. -/
+def maengelZwingenAusserBetrieb (nichtSofortBehebbar : Bool) (gefaehrdetPersonen : Wertung) : Wertung :=
+  if nichtSofortBehebbar then gefaehrdetPersonen else .offen
+
+example : maengelZwingenAusserBetrieb true .ja = .ja := by decide
+example : maengelZwingenAusserBetrieb true .nein = .nein := by decide
+example : maengelZwingenAusserBetrieb false .ja = .offen := by decide
 
 /-! ## Betreuung: Befreiung, Wärter, Fernüberwachung (ATV §§ 17 bis 19) -/
 
@@ -217,7 +231,8 @@ inductive Uebertretung where
 
 /-- Geldstrafenrahmen in Euro und höchste Ersatzfreiheitsstrafe in Wochen. -/
 structure Rahmen where
-  mindestEuro : Nat
+  /-- `none`: § 16 nennt keine Mindeststrafe (allgemeine Regeln des VStG nicht modelliert). -/
+  mindestEuro : Option Nat
   hoechstEuro : Nat
   ersatzHoechstWochen : Nat
   deriving DecidableEq, Repr
@@ -227,25 +242,25 @@ structure Rahmen where
 def strafrahmen (tattag : Datum) (u : Uebertretung) (gerichtlichStrafbar : Bool) : Option Rahmen :=
   if tattag.lt fassungAb || gerichtlichStrafbar then none
   else some (match u with
-    | .ohneBewilligung | .unrichtigesGutachten | .betreuungUnterlassen => ⟨365, 7300, 2⟩
-    | _ => ⟨0, 3650, 1⟩)
+    | .ohneBewilligung | .unrichtigesGutachten | .betreuungUnterlassen => ⟨some 365, 7300, 2⟩
+    | _ => ⟨none, 3650, 1⟩)
 
 /-- Eine Mindeststrafe (365 Euro) gibt es genau für Z 1, 6 und 7. -/
 theorem mindeststrafe_gdw (t : Datum) (u : Uebertretung) (r : Rahmen) (h : strafrahmen t u false = some r) :
-    r.mindestEuro = 365 ↔ (u = .ohneBewilligung ∨ u = .unrichtigesGutachten ∨ u = .betreuungUnterlassen) := by
+    r.mindestEuro = some 365 ↔ (u = .ohneBewilligung ∨ u = .unrichtigesGutachten ∨ u = .betreuungUnterlassen) := by
   unfold strafrahmen at h
   split at h
   · cases h
   · cases u <;> cases h <;> decide
 
-example : strafrahmen ⟨2027, 1, 1⟩ .ohneBewilligung false = some ⟨365, 7300, 2⟩ := by decide
-example : strafrahmen ⟨2027, 1, 1⟩ .unrichtigesGutachten false = some ⟨365, 7300, 2⟩ := by decide
-example : strafrahmen ⟨2027, 1, 1⟩ .betreuungUnterlassen false = some ⟨365, 7300, 2⟩ := by decide
-example : strafrahmen ⟨2027, 1, 1⟩ .zutrittVerweigert false = some ⟨0, 3650, 1⟩ := by decide
-example : strafrahmen ⟨2027, 1, 1⟩ .trotzGebrechenBetrieben false = some ⟨0, 3650, 1⟩ := by decide
+example : strafrahmen ⟨2027, 1, 1⟩ .ohneBewilligung false = some ⟨some 365, 7300, 2⟩ := by decide
+example : strafrahmen ⟨2027, 1, 1⟩ .unrichtigesGutachten false = some ⟨some 365, 7300, 2⟩ := by decide
+example : strafrahmen ⟨2027, 1, 1⟩ .betreuungUnterlassen false = some ⟨some 365, 7300, 2⟩ := by decide
+example : strafrahmen ⟨2027, 1, 1⟩ .zutrittVerweigert false = some ⟨none, 3650, 1⟩ := by decide
+example : strafrahmen ⟨2027, 1, 1⟩ .trotzGebrechenBetrieben false = some ⟨none, 3650, 1⟩ := by decide
 example : strafrahmen ⟨2027, 1, 1⟩ .zutrittVerweigert true = none := by decide
 example : strafrahmen ⟨2017, 2, 28⟩ .zutrittVerweigert false = none := by decide
-example : (⟨365, 7300, 2⟩ : Rahmen).mindestEuro = 365 ↔
+example : (⟨some 365, 7300, 2⟩ : Rahmen).mindestEuro = some 365 ↔
     (Uebertretung.ohneBewilligung = .ohneBewilligung ∨ Uebertretung.ohneBewilligung = .unrichtigesGutachten
       ∨ Uebertretung.ohneBewilligung = .betreuungUnterlassen) :=
   mindeststrafe_gdw ⟨2027, 1, 1⟩ .ohneBewilligung _ (by decide)
