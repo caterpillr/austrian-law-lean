@@ -164,6 +164,7 @@ def regulaererWahltermin (a : Amt) (tag : Datum) : Option Bool :=
 /-- Rückwärtsfrist von `n` Kalendertagen: rechtzeitig bis zum rechnerischen Tag, verspätet nach ihm; fällt der
 rechnerische Tag auf einen freien Tag, ist eine Handlung nach dem vorangehenden Werktag `offen` (Lesart). -/
 def rueckwaerts (n : Nat) (wahltag tag : Datum) : Wertung :=
+  if wahltag.jahr < 2000 || tag.jahr < 2000 then .offen else
   let grenze := wahltag.toTag - n
   if grenze < tag.toTag then .nein
   else if (vorangehenderTagAvg (argKalender .offen) grenze) < tag.toTag then .offen
@@ -186,7 +187,7 @@ def kandidaturGueltig (a : Amt) (schriftlich : Bool) (unterstuetzer : Nat) (auss
 /-- § 26 Abs 3a: Übermittlung an den Wahlleiter mindestens 72 Stunden vor dem Wahltermin (drei Kalendertage; die
 Uhrzeit ist nicht Eingabe: genau am dritten Tag `offen`; davor wie bei `rueckwaerts` an freien Tagen). -/
 def uebermittlungRechtzeitig (tag wahltag : Datum) : Option Wertung :=
-  if ab2026 tag then
+  if ab2026 tag && decide (2000 ≤ wahltag.jahr) then
     some (if wahltag.toTag < tag.toTag + 3 then .nein else if tag.toTag + 3 = wahltag.toTag then .offen
       else rueckwaerts 3 wahltag tag)
   else none
