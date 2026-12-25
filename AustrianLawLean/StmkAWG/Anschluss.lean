@@ -167,7 +167,7 @@ theorem antrag_ende_wochentag :
       antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 6, 9⟩ = some .offen := by
   decide +kernel
 
-/-- Am Tag der Zustellung selbst ist der Antrag rechtzeitig, am Vortag offen. -/
+/-- Am Tag der Zustellung selbst ist der Antrag rechtzeitig, am Vortag offen (`antrag_ende_wochentag`). -/
 theorem antrag_am_zustelltag :
     antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 6, 10⟩ = some .ja := by
   decide +kernel
