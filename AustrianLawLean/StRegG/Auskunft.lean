@@ -55,7 +55,7 @@ später in die Aufzählung.
 
 * § 11 Abs 1: „fünf Jahre verstrichen“ erst nach dem Ende des fünften Jahrestags (§ 902 Abs 2 ABGB, analog); ohne
   Verschiebung wegen freier Tage (reiner Zeitablauf, Lesart). „Das 90. Lebensjahr vollendet“ nach
-  `Grundlagen.Lebensalter`: am Tag vor dem Geburtstag offen (VwGH 95/08/0240 gegen 84/03/0354), ab dem Geburtstag ja.
+  `Grundlagen.Lebensalter`: am Geburtstag selbst offen (VwGH 95/08/0240 gegen 84/03/0354), ab dem Tag danach ja.
   Ist die Person vor ihrem 90. Geburtstag gestorben, sagt der Text nicht, ob das Alter nach dem Tod weiterläuft:
   dann `offen`, bis die fünf Jahre seit dem Tod verstrichen sind.
 * § 10 Abs 1b, 1d, 1f: Ob ein Antrag ohne die Aufforderung abzuweisen ist, sagt der Text nicht ausdrücklich („hat …
@@ -161,7 +161,7 @@ inductive Sonderempfaenger where
   | verwaltung9d5
   /-- Gericht, Staatsanwaltschaft oder Sicherheitsbehörde eines EU-Staats oder des Vereinigten Königreichs in einem
       Strafverfahren (§ 9a Abs 1 Z 5; § 9d Abs 1 Z 6 nennt nur EU-Staaten). -/
-  | auslandStrafverfahren (vereinigtesKoenigreich : Bool)
+  | auslandStrafverfahren (vereinigtesKoenigreich kapitelV : Bool)
   /-- Sonstige ausländische Stellen in Strafverfahren nach Kapitel V der DSGVO. -/
   | drittlandStrafverfahren (kapitelV : Bool)
   /-- § 9a Abs 2 Z 1 (Jugendhilfe, Schulbehörden, Personalstellen der Gebietskörperschaften im Zusammenhang mit Kindern)
@@ -183,7 +183,7 @@ def auskunft9a (stichtag : Datum) (e : Sonderempfaenger) : Option Bool :=
     | .sicherheit z => z
     | .strafvollzug => true
     | .verwaltung9d5 => false
-    | .auslandStrafverfahren _ => true
+    | .auslandStrafverfahren _ _ => true
     | .drittlandStrafverfahren kv => kv
     | .anstellungKinder r => r
     | .anstellungPflege r => r
@@ -191,8 +191,8 @@ def auskunft9a (stichtag : Datum) (e : Sonderempfaenger) : Option Bool :=
     | .anstellungKritisch _ => false)
 
 /-- § 9d Abs 1 und 2: Bekommt der Empfänger die nach Abs 1b gekennzeichneten Verurteilungen und die Daten der Z 7a?
-    § 9d Abs 1 Z 6 nennt, anders als § 9a, das Vereinigte Königreich nicht; ein Ersuchen dieses Staates fällt dann nur
-    unter Z 7 (Kapitel V), dort als Eingabe `drittlandStrafverfahren`. -/
+    § 9d Abs 1 Z 6 nennt, anders als § 9a, das Vereinigte Königreich nicht; dieses fällt unter Z 7 (andere ausländische
+    Stellen nach Kapitel V der DSGVO). -/
 def auskunft9d (stichtag : Datum) (e : Sonderempfaenger) : Option Bool :=
   if Datum.lt stichtag ⟨2023, 3, 1⟩ then none
   else some (match e with
@@ -200,15 +200,16 @@ def auskunft9d (stichtag : Datum) (e : Sonderempfaenger) : Option Bool :=
     | .sicherheit z => z
     | .strafvollzug => true
     | .verwaltung9d5 => true
-    | .auslandStrafverfahren vk => !vk
+    | .auslandStrafverfahren vk kv => !vk || kv
     | .drittlandStrafverfahren kv => kv
     | .anstellungKinder _ => false
     | .anstellungPflege _ => false
     | .anstellungStaat r => r
     | .anstellungKritisch r => r)
 
-/-- § 9 Abs 1 und § 9a Abs 1: Welche Daten eine Auskunft nach § 9 oder § 9a umfasst. -/
-def umfasst9 (d : Daten) : Bool := d == .z1bis6
+/-- § 9 Abs 1: „Z 1 bis 6“. Die nach Abs 1a und 1b gekennzeichneten Verurteilungen sind solche Einträge nach Z 1 bis 3
+    und daher umfasst (die Beschränkungen des § 6 TilgG bleiben bei § 9 unberührt, siehe `TilgG.Auskunft`). -/
+def umfasst9 (d : Daten) : Bool := d == .z1bis6 || d == .gekennzeichnet1a || d == .gekennzeichnet1b
 
 def umfasst9a (d : Daten) : Bool := d == .gekennzeichnet1a || d == .z7 || d == .z8
 
@@ -265,14 +266,15 @@ structure Aufforderung where
   beruflich : Bool
   organisiertEhrenamtlich : Bool
 
-/-- § 10 Abs 1b, 1d, 1f: Entspricht die Aufforderung dem, was für die Art verlangt ist? -/
-def aufforderungGenuegt (a : Art) (f : Aufforderung) : Bool :=
-  f.schriftlich && f.anAntragsteller && f.bestimmteTaetigkeitImVerantwortungsbereich && f.taetigkeitDerArt &&
-    (match a with
-     | .normal => true
-     | .kinderJugend => f.beruflich || f.organisiertEhrenamtlich
-     | .pflege => f.beruflich || f.organisiertEhrenamtlich
-     | .terror => f.beruflich)
+/-- § 10 Abs 1b, 1d, 1f: Entspricht die Aufforderung dem, was für die Art verlangt ist? `none` bei der allgemeinen Bescheinigung (keine Aufforderung
+    verlangt). -/
+def aufforderungGenuegt (a : Art) (f : Aufforderung) : Option Bool :=
+  let grund := f.schriftlich && f.anAntragsteller && f.bestimmteTaetigkeitImVerantwortungsbereich && f.taetigkeitDerArt
+  match a with
+  | .normal => none
+  | .kinderJugend => some (grund && (f.beruflich || f.organisiertEhrenamtlich))
+  | .pflege => some (grund && (f.beruflich || f.organisiertEhrenamtlich))
+  | .terror => some (grund && f.beruflich)
 
 /-- Muster: berufliche Tätigkeit mit Kindern, alles bestätigt. -/
 def musterAufforderung : Aufforderung :=
@@ -318,17 +320,19 @@ def inhalt (a : Art) (verurteilungen z7 z7a z8 : Nat) : Inhalt :=
 /-! ## Die Sperre nach Tod und Alter (§ 11 Abs 1) -/
 
 /-- § 11 Abs 1: Dürfen die Verurteilungen der Person nicht mehr aufgenommen werden? `tod`: Todestag, `none` bei
-    Lebenden. `ja` heißt gesperrt. -/
+    Lebenden. `ja` heißt gesperrt. Am 90. Geburtstag selbst ist `offen`: Nach VwGH 95/08/0240 ist das Jahr schon mit
+    Ablauf des Vortags vollendet, nach VwGH 84/03/0354 tritt der Rechtsverlust erst mit Ende des Tages ein
+    (`Grundlagen/Lebensalter`). -/
 def gesperrt (stichtag geburt : Datum) (tod : Option Datum) : Wertung :=
   match tod with
   | none =>
-    if Datum.vollendetAmAnfang geburt stichtag 90 then .ja
-    else if Datum.vollendetBisAblauf geburt stichtag 90 then .offen
+    if Datum.vollendetNachAblauf geburt stichtag 90 then .ja
+    else if Datum.vollendetAmAnfang geburt stichtag 90 then .offen
     else .nein
   | some t =>
     if Datum.lt (Datum.plusJahre t 5) stichtag then .ja
-    else if Datum.vollendetAmAnfang geburt t 90 then .ja
-    else if Datum.vollendetBisAblauf geburt stichtag 90 then .offen
+    else if Datum.vollendetNachAblauf geburt t 90 then .ja
+    else if Datum.vollendetAmAnfang geburt stichtag 90 then .offen
     else .nein
 
 /-! ## Ausländische Tilgung (§ 11 Abs 3) -/
@@ -355,22 +359,33 @@ def hoechstArbeitstage : Ersuchen → Nat
   | .fuerBetroffenen => 20
   | .fuerTaetigkeit => 10
 
-/-- Ist die Antwort nach `arbeitstageSeitEingang` Arbeitstagen noch rechtzeitig? Vor dem 1. November 2025 `none`. Das
-    Gebot „unverzüglich“ des § 9b Abs 2 rechnet das Modell nicht. -/
-def rechtzeitig (stichtag : Datum) (e : Ersuchen) (arbeitstageSeitEingang : Nat) : Option Bool :=
-  if Datum.lt stichtag ⟨2025, 11, 1⟩ then none else some (arbeitstageSeitEingang ≤ hoechstArbeitstage e)
+/-- Ist die Antwort noch rechtzeitig? Gezählt wird ab Eingang; bei § 9b Abs 2 Satz 2 ab Erhalt der weiteren Informationen,
+    wenn die Landespolizeidirektion rückfragen musste (`seitWeitererInformation`, nur für den Anhang beachtet). Vor dem
+    1. November 2025 `none`. Das Gebot „unverzüglich“ rechnet das Modell nicht. -/
+def rechtzeitig (stichtag : Datum) (e : Ersuchen) (arbeitstageSeitEingang : Nat)
+    (seitWeitererInformation : Option Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨2025, 11, 1⟩ then none
+  else some (match e, seitWeitererInformation with
+    | .anhang9b, some k => k ≤ hoechstArbeitstage e
+    | _, _ => arbeitstageSeitEingang ≤ hoechstArbeitstage e)
 
-/-- § 10b Abs 1 und 2: Welche Beschränkungen gelten? Abs 1: ohne Z 7 bis 9, Fahndung beachten; Abs 2: Auskunft über die
-    gekennzeichneten Verurteilungen und Z 7, 8, ohne die Ablehnungsgründe und ohne § 6 TilgG. -/
-def beschraenkungDesParagraphen10Abs3Gilt : Ersuchen → Bool
+/-- § 10b Abs 1 verweist auf den Ablehnungsgrund der Fahndung (§ 10 Abs 3 Satz 2), Abs 2 nimmt die Ablehnungsgründe aus.
+    Für den Anhang nach § 9b stellt sich die Frage nicht. -/
+def fahndungsAblehnungGilt : Ersuchen → Bool
   | .fuerBetroffenen => true
   | _ => false
 
 /-- § 10a Abs 2: Ist der Betroffene zu verständigen, dass keine Informationen kamen? `ersuchenAm`: Zeitpunkt des
-    Auskunftsersuchens. Vor dem 1. November 2025 `none`. -/
-def keineAntwortMitzuteilen (stichtag ersuchenAm : Datum) (reaktion : Bool) : Option Bool :=
+    Auskunftsersuchens; `reaktionAm`: Tag der Reaktion, falls eine kam. Eine Reaktion nach Ablauf der zwei Monate ändert
+    nichts daran, dass innerhalb der Frist keine kam (Lesart). Vor dem 1. November 2025 `none`. -/
+def keineAntwortMitzuteilen (stichtag ersuchenAm : Datum) (reaktionAm : Option Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2025, 11, 1⟩ then none
-  else some (!reaktion && Datum.lt (Datum.plusMonate ersuchenAm 2) stichtag)
+  else
+    let ende := Datum.plusMonate ersuchenAm 2
+    let innerhalb := match reaktionAm with
+      | some r => Datum.le r ende
+      | none => false
+    some (!innerhalb && Datum.lt ende stichtag)
 
 /-! ## Beispiele und Sätze -/
 
@@ -381,7 +396,8 @@ theorem auskunft9_ohne_sonderdaten : umfasst9 .z7 = false ∧ umfasst9 .z7a = fa
 
 example : umfasst9a .z8 = true ∧ umfasst9a .z7a = false ∧ umfasst9d .z7a = true ∧ umfasst9d .z8 = false := by decide
 
-/-- Eine inländische Behörde erhält ab dem Geltungsbeginn immer Auskunft. -/
+/-- Eine inländische Behörde hat ab dem Geltungsbeginn dem Grunde nach Anspruch auf Auskunft; den Inhalt begrenzen § 6 TilgG
+    und § 11. -/
 theorem inland_immer (s : Datum) (h : Datum.lt s ⟨2020, 1, 1⟩ = false) : auskunft9 s .inlandBehoerde = some true := by
   simp [auskunft9, h]
 
@@ -401,15 +417,16 @@ example : auskunft9 ⟨2026, 12, 25⟩ (.kjhGefaehrdung true true) = some true �
     auskunft9 ⟨2019, 12, 31⟩ .inlandBehoerde = none := by decide
 
 /-- § 9a und § 9d im Vergleich (Stichtag 2026): Schulbehörden bekommen nur 9a, Arbeitgeber der kritischen Infrastruktur nur
-    9d, und das Vereinigte Königreich steht nur in 9a. -/
+    9d, und das Vereinigte Königreich steht in 9a ausdrücklich, in 9d nur über Kapitel V. -/
 theorem sonderauskunft_trennung :
     auskunft9a ⟨2026, 12, 25⟩ (.anstellungKinder true) = some true ∧
     auskunft9d ⟨2026, 12, 25⟩ (.anstellungKinder true) = some false ∧
     auskunft9a ⟨2026, 12, 25⟩ (.anstellungKritisch true) = some false ∧
     auskunft9d ⟨2026, 12, 25⟩ (.anstellungKritisch true) = some true ∧
-    auskunft9a ⟨2026, 12, 25⟩ (.auslandStrafverfahren true) = some true ∧
-    auskunft9d ⟨2026, 12, 25⟩ (.auslandStrafverfahren true) = some false ∧
-    auskunft9d ⟨2026, 12, 25⟩ (.auslandStrafverfahren false) = some true := by
+    auskunft9a ⟨2026, 12, 25⟩ (.auslandStrafverfahren true false) = some true ∧
+    auskunft9d ⟨2026, 12, 25⟩ (.auslandStrafverfahren true false) = some false ∧
+    auskunft9d ⟨2026, 12, 25⟩ (.auslandStrafverfahren true true) = some true ∧
+    auskunft9d ⟨2026, 12, 25⟩ (.auslandStrafverfahren false false) = some true := by
   decide
 
 example : auskunft9a ⟨2026, 12, 25⟩ (.gericht false) = some false ∧
@@ -429,10 +446,11 @@ example : zustaendig ⟨2026, 12, 25⟩ .gemeinde false = some .buergermeister �
 
 -- Aufforderung: Terrorbescheinigung nur für berufliche Tätigkeit, die anderen auch ehrenamtlich.
 example : aufforderungGenuegt .terror { musterAufforderung with beruflich := false, organisiertEhrenamtlich := true } =
-    false := by decide
+    some false := by decide
 example : aufforderungGenuegt .kinderJugend
-    { musterAufforderung with beruflich := false, organisiertEhrenamtlich := true } = true := by decide
-example : aufforderungGenuegt .pflege { musterAufforderung with schriftlich := false } = false := by decide
+    { musterAufforderung with beruflich := false, organisiertEhrenamtlich := true } = some true := by decide
+example : aufforderungGenuegt .pflege { musterAufforderung with schriftlich := false } = some false := by decide
+example : aufforderungGenuegt .normal musterAufforderung = none := by decide
 example : aufforderungNoetig ⟨2020, 6, 30⟩ .pflege = none ∧ aufforderungNoetig ⟨2020, 7, 1⟩ .pflege = some true ∧
     aufforderungNoetig ⟨2014, 1, 1⟩ .kinderJugend = some true ∧ aufforderungNoetig ⟨2013, 12, 31⟩ .kinderJugend = none ∧
     aufforderungNoetig ⟨2023, 3, 1⟩ .terror = some true ∧ aufforderungNoetig ⟨2000, 1, 1⟩ .normal = some false := by decide
@@ -468,10 +486,10 @@ theorem nach_fuenf_jahren_gesperrt (s geburt t : Datum) (h : Datum.lt (Datum.plu
 example : gesperrt ⟨2026, 12, 25⟩ ⟨1970, 1, 1⟩ (some ⟨2021, 12, 24⟩) = .ja :=
   nach_fuenf_jahren_gesperrt _ _ _ (by decide)
 
--- Lebende: am Tag vor dem Vortag des 90. Geburtstags nein, am Vortag offen, ab dem Geburtstag ja.
-example : gesperrt ⟨2026, 3, 8⟩ ⟨1936, 3, 10⟩ none = .nein := by decide
-example : gesperrt ⟨2026, 3, 9⟩ ⟨1936, 3, 10⟩ none = .offen := by decide
-example : gesperrt ⟨2026, 3, 10⟩ ⟨1936, 3, 10⟩ none = .ja := by decide
+-- Lebende: am Vortag des 90. Geburtstags nein, am Geburtstag offen, ab dem Tag danach ja.
+example : gesperrt ⟨2026, 3, 9⟩ ⟨1936, 3, 10⟩ none = .nein := by decide
+example : gesperrt ⟨2026, 3, 10⟩ ⟨1936, 3, 10⟩ none = .offen := by decide
+example : gesperrt ⟨2026, 3, 11⟩ ⟨1936, 3, 10⟩ none = .ja := by decide
 -- Tod: der fünfte Jahrestag zählt noch.
 example : gesperrt ⟨2026, 6, 1⟩ ⟨1970, 1, 1⟩ (some ⟨2021, 6, 1⟩) = .nein := by decide
 example : gesperrt ⟨2026, 6, 2⟩ ⟨1970, 1, 1⟩ (some ⟨2021, 6, 1⟩) = .ja := by decide
@@ -486,25 +504,32 @@ theorem ohne_urkunde_nicht (g : Bool) : auslandTilgungZuBeruecksichtigen g false
 example : auslandTilgungZuBeruecksichtigen true true = true ∧ auslandTilgungZuBeruecksichtigen true false = false ∧
     auslandTilgungZuBeruecksichtigen false true = false := by decide
 
--- Arbeitstage: am zehnten noch, am elften nicht; für den Betroffenen zwanzig.
-example : rechtzeitig ⟨2026, 12, 25⟩ .anhang9b 10 = some true ∧ rechtzeitig ⟨2026, 12, 25⟩ .anhang9b 11 = some false ∧
-    rechtzeitig ⟨2026, 12, 25⟩ .fuerBetroffenen 20 = some true ∧
-    rechtzeitig ⟨2026, 12, 25⟩ .fuerBetroffenen 21 = some false ∧
-    rechtzeitig ⟨2026, 12, 25⟩ .fuerTaetigkeit 11 = some false ∧ rechtzeitig ⟨2025, 10, 31⟩ .anhang9b 1 = none ∧
-    beschraenkungDesParagraphen10Abs3Gilt .fuerTaetigkeit = false ∧
-    beschraenkungDesParagraphen10Abs3Gilt .fuerBetroffenen = true := by decide
+-- Arbeitstage: am zehnten noch, am elften nicht; für den Betroffenen zwanzig; nach Rückfrage zählt der Eingang der
+-- weiteren Informationen.
+example : rechtzeitig ⟨2026, 12, 25⟩ .anhang9b 10 none = some true ∧
+    rechtzeitig ⟨2026, 12, 25⟩ .anhang9b 11 none = some false ∧
+    rechtzeitig ⟨2026, 12, 25⟩ .anhang9b 15 (some 5) = some true ∧
+    rechtzeitig ⟨2026, 12, 25⟩ .anhang9b 30 (some 11) = some false ∧
+    rechtzeitig ⟨2026, 12, 25⟩ .fuerBetroffenen 20 none = some true ∧
+    rechtzeitig ⟨2026, 12, 25⟩ .fuerBetroffenen 21 (some 1) = some false ∧
+    rechtzeitig ⟨2026, 12, 25⟩ .fuerTaetigkeit 11 none = some false ∧
+    rechtzeitig ⟨2025, 10, 31⟩ .anhang9b 1 none = none ∧
+    fahndungsAblehnungGilt .fuerTaetigkeit = false ∧ fahndungsAblehnungGilt .fuerBetroffenen = true := by decide
 
-/-- Mit einer Reaktion des Herkunftsstaates ist nie mitzuteilen, dass keine Information kam. -/
-theorem reaktion_keine_mitteilung (s e : Datum) (b : Bool) (h : keineAntwortMitzuteilen s e true = some b) :
-    b = false := by
+/-- Mit einer Reaktion innerhalb der zwei Monate ist nie mitzuteilen, dass keine Information kam. -/
+theorem reaktion_keine_mitteilung (s e r : Datum) (hr : Datum.le r (Datum.plusMonate e 2) = true) (b : Bool)
+    (h : keineAntwortMitzuteilen s e (some r) = some b) : b = false := by
   unfold keineAntwortMitzuteilen at h
   split at h
   · cases h
-  · simp at h; exact h
+  · simp [hr] at h; exact h
 
-example : keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ false = some true ∧
-    keineAntwortMitzuteilen ⟨2026, 5, 1⟩ ⟨2026, 3, 1⟩ false = some false ∧
-    keineAntwortMitzuteilen ⟨2026, 5, 2⟩ ⟨2026, 3, 1⟩ false = some true ∧
-    keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ true = some false := by decide
+example : ∀ b, keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 5, 1⟩) = some b → b = false :=
+  fun b h => reaktion_keine_mitteilung _ _ _ (by decide) b h
+
+example : keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ none = some true ∧
+    keineAntwortMitzuteilen ⟨2026, 5, 1⟩ ⟨2026, 3, 1⟩ none = some false ∧
+    keineAntwortMitzuteilen ⟨2026, 5, 2⟩ ⟨2026, 3, 1⟩ none = some true ∧
+    keineAntwortMitzuteilen ⟨2027, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 5, 2⟩) = some true := by decide
 
 end AustrianLawLean.StRegG.Auskunft

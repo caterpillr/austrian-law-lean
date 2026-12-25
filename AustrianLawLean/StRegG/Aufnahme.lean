@@ -18,6 +18,8 @@ Zitate:
   oder gewöhnlichen Aufenthalt haben, durch ausländische Strafgerichte“.
 * **§ 2 Abs 1 Z 3:** „alle rechtskräftigen Verurteilungen durch ausländische Strafgerichte, zu deren gegenseitiger
   Mitteilung sich die vertragschließenden Staaten“ in den drei genannten Abkommen verpflichtet haben.
+* **§ 2 Abs 1 Z 8:** „rechtskräftige Tätigkeitsverbote gemäß § 220b StGB sowie gemäß vergleichbarer Bestimmungen anderer
+  Mitgliedstaaten der Europäischen Union oder des Vereinigten Königreichs ausgesprochene Tätigkeitsverbote“.
 * **§ 2 Abs 1 Z 9:** „ausschließlich zum Zwecke der Übermittlung eines Anhangs zu einer Strafregisterauskunft (§ 9b)
   alle rechtskräftigen Verurteilungen österreichischer Staatsbürger durch Strafgerichte anderer Mitgliedstaaten der
   Europäischen Union, oder des Vereinigten Königreichs und zwar unabhängig davon, ob das zugrunde liegende Verhalten
@@ -175,11 +177,38 @@ inductive Tat where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 1a Satz 1: Kennzeichnung für § 9a, nur für gewöhnliche Einträge. -/
-def kennzeichnung1a (e : Eintrag) (t : Tat) : Bool := e == .ordentlich && t == .sexualdelikt
+/-- § 2 Abs 1a Satz 1: Kennzeichnung für § 9a, nur für gewöhnliche Einträge; `none`, solange der Eintrag offen ist. -/
+def kennzeichnung1a (e : Eintrag) (t : Tat) : Option Bool :=
+  if t != .sexualdelikt then some false
+  else match e with
+    | .ordentlich => some true
+    | .offen => none
+    | _ => some false
 
-/-- § 2 Abs 1b: Kennzeichnung für § 9d, nur für gewöhnliche Einträge. -/
-def kennzeichnung1b (e : Eintrag) (t : Tat) : Bool := e == .ordentlich && t == .terrorOderVoelkerstrafrecht
+/-- § 2 Abs 1b: Kennzeichnung für § 9d, nur für gewöhnliche Einträge; `none`, solange der Eintrag offen ist. -/
+def kennzeichnung1b (e : Eintrag) (t : Tat) : Option Bool :=
+  if t != .terrorOderVoelkerstrafrecht then some false
+  else match e with
+    | .ordentlich => some true
+    | .offen => none
+    | _ => some false
+
+/-! ## Tätigkeitsverbote (§ 2 Abs 1 Z 8) -/
+
+/-- Wo das Tätigkeitsverbot ausgesprochen wurde. -/
+inductive Verbotsstaat where
+  | oesterreich
+  | euMitgliedstaat
+  | vereinigtesKoenigreich
+  | drittstaat
+  deriving DecidableEq, Repr
+
+/-- § 2 Abs 1 Z 8: Ein rechtskräftiges Tätigkeitsverbot nach § 220b StGB oder ein vergleichbares eines EU-Staats oder des
+    Vereinigten Königreichs wird aufgenommen, ohne dass ein Bezug zu Österreich verlangt ist. Vor dem 1. November 2025
+    `none`. -/
+def verbotAufnahme (stichtag : Datum) (rechtskraeftig : Bool) (staat : Verbotsstaat) : Option Bool :=
+  if Datum.lt stichtag ⟨2025, 11, 1⟩ then none
+  else some (rechtskraeftig && staat != .drittstaat)
 
 /-! ## Als getilgt geltende Altverurteilungen (§ 2 Abs 2) -/
 
@@ -200,7 +229,8 @@ structure Altfall where
 /-- § 2 Abs 2 lit a: vor dem 27. April 1945, in- oder ausländisch, nicht auf Tod oder lebenslang. -/
 def litA (f : Altfall) : Bool := Datum.lt f.tag ⟨1945, 4, 27⟩ && f.strafe != .todOderLebenslang
 
-/-- § 2 Abs 2 lit b: vor dem 26. Oktober 1955, Österreicher, ausländisches Gericht, höchstens fünf Jahre (60 Monate). -/
+/-- § 2 Abs 2 lit b: vor dem 26. Oktober 1955, Österreicher, ausländisches Gericht, höchstens fünf Jahre (60 Monate).
+    **Lesart:** Auch eine Geldstrafe (0 Monate) ist „zu nicht mehr als fünf Jahren Freiheitsstrafe“. -/
 def litB (f : Altfall) : Bool :=
   Datum.lt f.tag ⟨1955, 10, 26⟩ && f.ausland && f.oesterreicher &&
     (match f.strafe with
@@ -260,7 +290,7 @@ theorem ohne_rechtskraft_nichts (f : Fall) (h : f.rechtskraeftig = false) : aufn
 example : aufnahmeNachWortlaut { musterFall with rechtskraeftig := false } = .keiner :=
   ohne_rechtskraft_nichts _ rfl
 
-/-- Jede rechtskräftige inländische Verurteilung nach § 1a Z 1, die nicht nach § 2 Abs 2 als getilgt gilt, wird aufgenommen,
+/-- Im Modell wird jede rechtskräftige inländische Verurteilung nach § 1a Z 1, die nicht nach § 2 Abs 2 als getilgt gilt, aufgenommen,
     auch bei Ausländern. -/
 theorem inland_immer (f : Fall) (hr : f.rechtskraeftig = true) (hg : f.gericht = .inland)
     (hv : f.istVerurteilung = .ja) (ha : f.altGetilgt = false) : aufnahmeNachWortlaut f = .ordentlich := by
@@ -307,12 +337,21 @@ example : aufnahmeNachWortlaut { musterFall with gericht := .euOderVk } = .orden
 
 /-- Nur ein gewöhnlicher Eintrag wird gekennzeichnet: Ein Eintrag nur für den Anhang (Z 9) weder nach Abs 1a noch nach
     Abs 1b, weil Abs 1a und 1b „nach Z 1 bis 3“ aufgenommene Verurteilungen nennen. -/
-theorem anhang_nie_gekennzeichnet (t : Tat) : kennzeichnung1a .nurAnhang t = false ∧ kennzeichnung1b .nurAnhang t = false := by
+theorem anhang_nie_gekennzeichnet (t : Tat) :
+    kennzeichnung1a .nurAnhang t = some false ∧ kennzeichnung1b .nurAnhang t = some false := by
   cases t <;> decide
 
-example : kennzeichnung1a .ordentlich .sexualdelikt = true ∧ kennzeichnung1a .ordentlich .sonstige = false ∧
-    kennzeichnung1b .ordentlich .terrorOderVoelkerstrafrecht = true ∧
-    kennzeichnung1b .ordentlich .sexualdelikt = false := by decide
+example : kennzeichnung1a .ordentlich .sexualdelikt = some true ∧ kennzeichnung1a .ordentlich .sonstige = some false ∧
+    kennzeichnung1a .offen .sexualdelikt = none ∧ kennzeichnung1a .offen .sonstige = some false ∧
+    kennzeichnung1b .ordentlich .terrorOderVoelkerstrafrecht = some true ∧
+    kennzeichnung1b .offen .terrorOderVoelkerstrafrecht = none ∧
+    kennzeichnung1b .ordentlich .sexualdelikt = some false := by decide
+
+example : verbotAufnahme ⟨2026, 12, 25⟩ true .euMitgliedstaat = some true ∧
+    verbotAufnahme ⟨2026, 12, 25⟩ true .vereinigtesKoenigreich = some true ∧
+    verbotAufnahme ⟨2026, 12, 25⟩ true .drittstaat = some false ∧
+    verbotAufnahme ⟨2026, 12, 25⟩ false .oesterreich = some false ∧
+    verbotAufnahme ⟨2025, 10, 31⟩ true .oesterreich = none := by decide
 
 /-- Vor dem 27. April 1945 bleibt eine Verurteilung nur dann nicht getilgt, wenn sie auf Todesstrafe oder lebenslang
     lautet und weder lit b noch lit c greift. Für eine zeitliche Strafe ist sie immer getilgt. -/

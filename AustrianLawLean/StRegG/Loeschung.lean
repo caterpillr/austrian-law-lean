@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Strafregistergesetz 1968: Löschung der Daten (§ 12) und Bereinigung alter Strafen (§ 13b)
@@ -40,10 +41,12 @@ Bereinigung wird nach heutigem Text beantwortet, ohne Stichtag.
 * „Nach Ablauf von zwei Jahren nach Eintritt der Tilgung“: Der zweite Jahrestag zählt noch zur Frist, die Löschpflicht
   besteht ab dem Tag danach (§ 902 Abs 2 ABGB, analog). Keine Verschiebung wegen Wochenenden oder Feiertagen: Am Ende der
   Frist steht eine Pflicht der Behörde, keine Handlung eines Beteiligten; das ist eine Lesart. Ebenso die zehn Jahre.
+* „soweit sie … nicht vollstreckt sind“: Bei teilweisem Vollzug gilt nur der Rest als nachgesehen.
 * § 13b Abs 1 „bis zum Zeitpunkt des Inkrafttretens dieses Bundesgesetzes nicht vollstreckt“: Welches Inkrafttreten
-  gemeint ist, sagt die Stelle nicht (Gesetz von 1968 oder die Novelle, die § 13b einfügte). `zumStichzeitpunktUnvollstreckt`
-  ist deshalb Eingabe.
-* „ein Jahr nicht übersteigt“: in Monaten und Tagen (12 Monate und 0 Tage sind nicht mehr als ein Jahr); Freiheits- und
+  gemeint ist, sagt die Stelle nicht (Gesetz von 1968 oder die Novelle, die § 13b einfügte). Der Stand des Vollzugs zu
+  diesem Zeitpunkt (`vollzug`) ist deshalb Eingabe.
+* „ein Jahr nicht übersteigt“: in Monaten und Tagen (12 Monate und 0 Tage sind nicht mehr als ein Jahr; wo Resttage je nach Monatslänge darüber oder darunter liegen, `offen`);
+  Freiheits- und
   Ersatzfreiheitsstrafe werden zusammengezählt, weil § 13b Abs 1 die Summe nennt.
 
 Keine Rechtsauskunft. Siehe README.
@@ -68,6 +71,7 @@ oder sonst fehlerhafte (noch nicht getilgte) Verurteilung« bleibt bis dahin ein
 namespace AustrianLawLean.StRegG.Loeschung
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Getilgte Verurteilungen (§ 12 Abs 1 Satz 1) -/
 
@@ -120,31 +124,62 @@ structure Dauer where
 /-- Summe zweier Dauern, Monate und Tage getrennt. -/
 def Dauer.plus (a b : Dauer) : Dauer := ⟨a.monate + b.monate, a.tage + b.tage⟩
 
-/-- § 13b Abs 1: „ein Jahr nicht übersteigt“. Bis zu 30 Resttage werden nicht in Monate umgerechnet; jeder Tag über
-    12 Monate hinaus übersteigt das Jahr (Lesart). -/
-def Dauer.hoechstensEinJahr (d : Dauer) : Bool := d.monate < 12 || (d.monate == 12 && d.tage == 0)
+/-- § 13b Abs 1: „ein Jahr nicht übersteigt“. Weil Monate 28 bis 31 Tage haben, ist die Antwort nur dort sicher, wo die
+    Resttage in die Monate bis zum zwölften passen (höchstens 28 je fehlendem Monat: nicht mehr als ein Jahr) oder sie
+    sicher sprengen (mehr als 31 je fehlendem Monat, oder irgendein Tag über zwölf Monate: mehr als ein Jahr). Dazwischen
+    `offen`. -/
+def Dauer.hoechstensEinJahr (d : Dauer) : Wertung :=
+  if d.monate > 12 || d.tage > 31 * (12 - d.monate) then .nein
+  else if d.tage ≤ 28 * (12 - d.monate) then .ja
+  else .offen
+
+/-- Wie weit die Strafe zum Stichzeitpunkt vollstreckt war. -/
+inductive Vollzug where
+  | nichtVollstreckt
+  | teilweise
+  | ganz
+  deriving DecidableEq, Repr
 
 /-- Die Tatsachen zu einer Strafe. -/
 structure Altstrafe where
   inlaendischesOrdentlichesGericht : Bool
-  /-- „bis zum Zeitpunkt des Inkrafttretens dieses Bundesgesetzes nicht vollstreckt“ (Lesart oben). -/
-  zumStichzeitpunktUnvollstreckt : Bool
+  /-- Vollzug „bis zum Zeitpunkt des Inkrafttretens dieses Bundesgesetzes“ (Lesart oben). -/
+  vollzug : Vollzug
   rechtskraftAm : Datum
+  /-- Die verhängte Freiheitsstrafe (auch der schon vollstreckte Teil). -/
   freiheit : Dauer
   ersatzfreiheit : Dauer
 
-/-- § 13b Abs 1: Gilt die Strafe mit 1. Jänner 2005 als nachgesehen? -/
-def alsNachgesehen (s : Altstrafe) : Bool :=
-  s.inlaendischesOrdentlichesGericht && s.zumStichzeitpunktUnvollstreckt &&
-    Datum.le s.rechtskraftAm ⟨1989, 12, 31⟩ && (s.freiheit.plus s.ersatzfreiheit).hoechstensEinJahr
+/-- Was als nachgesehen gilt. -/
+inductive Nachsicht where
+  | keine
+  /-- Die ganze Strafe. -/
+  | ganzeStrafe
+  /-- Nur der nicht vollstreckte Teil („soweit“). -/
+  | nichtVollstreckterTeil
+  /-- Ob die Strafe ein Jahr übersteigt, lässt sich aus Monaten und Tagen nicht sagen. -/
+  | offen
+  deriving DecidableEq, Repr
 
-/-- § 13b Abs 2: Beginn der Tilgungsfrist der erfassten Verurteilung, sonst `none` (nichts zugeordnet). -/
+/-- § 13b Abs 1: Was gilt mit 1. Jänner 2005 als nachgesehen? Die Jahresgrenze bemisst sich an der verhängten Strafe
+    (Lesart). -/
+def alsNachgesehen (s : Altstrafe) : Nachsicht :=
+  if !s.inlaendischesOrdentlichesGericht || s.vollzug == .ganz || Datum.lt ⟨1989, 12, 31⟩ s.rechtskraftAm then .keine
+  else match (s.freiheit.plus s.ersatzfreiheit).hoechstensEinJahr with
+    | .nein => .keine
+    | .offen => .offen
+    | .ja => if s.vollzug == .teilweise then .nichtVollstreckterTeil else .ganzeStrafe
+
+/-- § 13b Abs 2: Beginn der Tilgungsfrist der erfassten Verurteilung, sonst `none` (nichts zugeordnet oder offen). -/
 def beginnTilgungsfrist (s : Altstrafe) : Option Datum :=
-  if alsNachgesehen s then some ⟨2005, 1, 1⟩ else none
+  match alsNachgesehen s with
+  | .ganzeStrafe => some ⟨2005, 1, 1⟩
+  | .nichtVollstreckterTeil => some ⟨2005, 1, 1⟩
+  | _ => none
 
 /-- Muster: unvollstreckte Strafe von drei Monaten aus dem Jahr 1985. -/
 def musterStrafe : Altstrafe :=
-  { inlaendischesOrdentlichesGericht := true, zumStichzeitpunktUnvollstreckt := true, rechtskraftAm := ⟨1985, 6, 1⟩,
+  { inlaendischesOrdentlichesGericht := true, vollzug := .nichtVollstreckt, rechtskraftAm := ⟨1985, 6, 1⟩,
     freiheit := ⟨3, 0⟩, ersatzfreiheit := ⟨0, 0⟩ }
 
 /-! ## Beispiele und Sätze -/
@@ -175,13 +210,13 @@ example : inlandVerbotZuLoeschen ⟨2026, 12, 25⟩ false = some false ∧
     inlandVerbotZuLoeschen ⟨2026, 12, 25⟩ true = some true ∧ inlandVerbotZuLoeschen ⟨2019, 12, 31⟩ true = none := by decide
 
 /-- Mit Mitteilung des Urteilsstaates wird ein ausländisches Verbot ab dem Geltungstag der Regel sofort gelöscht. -/
-theorem ausland_mitteilung_loescht (stichtag eingetragen : Datum) (h : Datum.lt stichtag ⟨2025, 11, 1⟩ = false)
-    (h2 : Datum.lt stichtag ⟨2012, 4, 27⟩ = false) (s : Urteilsstaat) :
+theorem ausland_mitteilung_loescht (stichtag eingetragen : Datum) (s : Urteilsstaat)
+    (h : Datum.lt stichtag (match s with | .eu => ⟨2012, 4, 27⟩ | .vereinigtesKoenigreich => ⟨2025, 11, 1⟩) = false) :
     auslandVerbotZuLoeschen stichtag s true eingetragen = some true := by
-  cases s <;> simp [auslandVerbotZuLoeschen, h, h2]
+  cases s <;> simp at h <;> simp [auslandVerbotZuLoeschen, h]
 
 example : auslandVerbotZuLoeschen ⟨2026, 12, 25⟩ .vereinigtesKoenigreich true ⟨2026, 1, 1⟩ = some true :=
-  ausland_mitteilung_loescht _ _ (by decide) (by decide) _
+  ausland_mitteilung_loescht _ _ _ (by decide)
 
 -- Ohne Mitteilung: zehn Jahre ab Eintragung, der zehnte Jahrestag zählt noch.
 example : auslandVerbotZuLoeschen ⟨2026, 5, 2⟩ .eu false ⟨2016, 5, 2⟩ = some false := by decide
@@ -195,23 +230,29 @@ example : protokollAufzubewahren ⟨2026, 4, 1⟩ ⟨2023, 4, 1⟩ = some true �
 
 /-- Eine Verurteilung, die nach dem 31. Dezember 1989 rechtskräftig wurde, wird nie bereinigt. -/
 theorem bereinigung_nach_1989_nie (s : Altstrafe) (h : Datum.lt ⟨1989, 12, 31⟩ s.rechtskraftAm = true) :
-    alsNachgesehen s = false ∧ beginnTilgungsfrist s = none := by
-  have := Datum.le_eq_false_of_lt s.rechtskraftAm ⟨1989, 12, 31⟩ h
-  simp [alsNachgesehen, beginnTilgungsfrist, this]
+    alsNachgesehen s = .keine ∧ beginnTilgungsfrist s = none := by
+  have : alsNachgesehen s = .keine := by simp [alsNachgesehen, h]
+  simp [beginnTilgungsfrist, this]
 
-example : alsNachgesehen { musterStrafe with rechtskraftAm := ⟨1990, 1, 1⟩ } = false :=
+example : alsNachgesehen { musterStrafe with rechtskraftAm := ⟨1990, 1, 1⟩ } = .keine :=
   (bereinigung_nach_1989_nie _ (by decide)).1
 
 -- Grenztag: am 31. Dezember 1989 rechtskräftig genügt.
-example : alsNachgesehen { musterStrafe with rechtskraftAm := ⟨1989, 12, 31⟩ } = true ∧
+example : alsNachgesehen { musterStrafe with rechtskraftAm := ⟨1989, 12, 31⟩ } = .ganzeStrafe ∧
     beginnTilgungsfrist musterStrafe = some ⟨2005, 1, 1⟩ := by decide
 -- Ein Jahr genau genügt, ein Tag mehr nicht; Freiheits- und Ersatzfreiheitsstrafe zählen zusammen.
-example : alsNachgesehen { musterStrafe with freiheit := ⟨12, 0⟩ } = true ∧
-    alsNachgesehen { musterStrafe with freiheit := ⟨12, 1⟩ } = false ∧
-    alsNachgesehen { musterStrafe with freiheit := ⟨6, 0⟩, ersatzfreiheit := ⟨6, 0⟩ } = true ∧
-    alsNachgesehen { musterStrafe with freiheit := ⟨7, 0⟩, ersatzfreiheit := ⟨6, 0⟩ } = false := by decide
--- Vollstreckte oder ausländische Strafen nicht.
-example : alsNachgesehen { musterStrafe with zumStichzeitpunktUnvollstreckt := false } = false ∧
-    alsNachgesehen { musterStrafe with inlaendischesOrdentlichesGericht := false } = false := by decide
+example : alsNachgesehen { musterStrafe with freiheit := ⟨12, 0⟩ } = .ganzeStrafe ∧
+    alsNachgesehen { musterStrafe with freiheit := ⟨12, 1⟩ } = .keine ∧
+    alsNachgesehen { musterStrafe with freiheit := ⟨6, 0⟩, ersatzfreiheit := ⟨6, 0⟩ } = .ganzeStrafe ∧
+    alsNachgesehen { musterStrafe with freiheit := ⟨7, 0⟩, ersatzfreiheit := ⟨6, 0⟩ } = .keine := by decide
+-- Resttage: 11 Monate und 28 Tage sicher, 29 bis 31 offen, 32 sicher zu viel; 400 Tage allein sind zu viel.
+example : alsNachgesehen { musterStrafe with freiheit := ⟨11, 28⟩ } = .ganzeStrafe ∧
+    alsNachgesehen { musterStrafe with freiheit := ⟨11, 31⟩ } = .offen ∧
+    alsNachgesehen { musterStrafe with freiheit := ⟨11, 32⟩ } = .keine ∧
+    alsNachgesehen { musterStrafe with freiheit := ⟨0, 0⟩, ersatzfreiheit := ⟨0, 400⟩ } = .keine := by decide
+-- Teilweise vollstreckt: nur der Rest; ganz vollstreckt oder ausländisches Gericht: nichts.
+example : alsNachgesehen { musterStrafe with vollzug := .teilweise } = .nichtVollstreckterTeil ∧
+    alsNachgesehen { musterStrafe with vollzug := .ganz } = .keine ∧
+    alsNachgesehen { musterStrafe with inlaendischesOrdentlichesGericht := false } = .keine := by decide
 
 end AustrianLawLean.StRegG.Loeschung
