@@ -42,11 +42,11 @@
       "dateien": [
         "AustrianLawLean/Faelle/Lebensmittel.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/FinStrG/Landesabgaben.lean",
         "AustrianLawLean/Fragen/Lebensmittel.lean",
         "AustrianLawLean/LMSVG/Verfolgung.lean",
         "AustrianLawLean/VStG/Verjaehrung.lean",
-        "AustrianLawLean/WTBG/Disziplinar.lean",
-        "AustrianLawLean/FinStrG/Landesabgaben.lean"
+        "AustrianLawLean/WTBG/Disziplinar.lean"
       ],
       "historisch": [
         "NOR12066838",
@@ -290,6 +290,32 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/KKBBG/Besuchsausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12063089",
+      "hash": "sha256:fb95a0193c1b8c4cd052b2eb0197e869dd242c63a27615d59bf640f23107bc73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/VertriebUndAuszeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR40205663",
+      "hash": "sha256:69ade54732cd19eda003b97e5938f7be47628e5196b4bb4eb244d607eca876f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/KennzeichnungUndZoll.lean"
       ]
     }
   ],
