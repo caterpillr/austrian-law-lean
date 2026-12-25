@@ -91,7 +91,7 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: § 149 (2, beide gelesen),
 * **Zeichnungsschein:** Das ist die schriftliche Erklärung, neue Aktien zu übernehmen. Fehlt eine Angabe, ist er nichtig (`zeichnung_ag152`). Ist die Erhöhung bis zum genannten Tag nicht eingetragen, ist er unverbindlich (`unverbindlichkeit_ag152`).
 * **Bezugsrecht (`bezugsverhaeltnis_ag153`):** Wer Aktien hat, darf im selben Verhältnis neue beziehen, mindestens zwei Wochen lang. Ein Ausschluss geht nur im Erhöhungsbeschluss mit Ankündigung, Bericht und drei Vierteln (`ausschluss_ag153`); die Vorzugsaktionäre behalten ihr Recht auf neue gleichrangige Aktien (`vorzug_bezug_unentziehbar_ag153`).
 
-**Annahmen:** (1) Eine Satzungsklausel zur Kapitalmehrheit ist ein Bruch oder die einfache Mehrheit; ein Bruch von höchstens der Hälfte ist keine Kapitalmehrheit. (2) Die Bezugsfrist misst sich vom Beginn bis zum Ende; ‚mindestens zwei Wochen‘ heißt Ende frühestens 14 Tage nach Beginn. (3) ‚Unerheblich‘ und ‚noch geleistet werden können‘ sind Wertungen. (4) Ob eine Beschränkung im Zeichnungsschein vorliegt, ist Eingabe.
+**Annahmen:** (1) Eine Satzungsklausel zur Kapitalmehrheit ist ein Bruch oder die einfache Mehrheit; ein Bruch von höchstens der Hälfte ist keine Kapitalmehrheit. Ein Bruch mit Nenner oder Zähler null gibt keine Antwort; ein Bruch über eins (mehr als das ganze vertretene Kapital) gibt `offen`, weil der Text nicht sagt, ob die Klausel dann unbeachtlich ist oder den Beschluss hindert (gilt für alle Bestimmungen, die diesen Baustein verwenden). (2) Die Bezugsfrist misst sich vom Beginn bis zum Ende; ‚mindestens zwei Wochen‘ heißt Ende frühestens 14 Tage nach Beginn. (3) ‚Unerheblich‘ und ‚noch geleistet werden können‘ sind Wertungen. (4) Ob eine Beschränkung im Zeichnungsschein vorliegt, ist Eingabe.
 
 ## Nicht modelliert
 
@@ -126,17 +126,19 @@ inductive Kapitalmehrheit where
   | bruch (zaehler nenner : Nat)
   deriving DecidableEq, Repr
 
-/-- Ist die Kapitalmehrheit erreicht? Ein unmöglicher Bruch (Nenner null, über eins oder null) gilt nicht (`none`). Ein Bruch von höchstens der Hälfte
+/-- Ist die Kapitalmehrheit erreicht? Nenner oder Zähler null: keine Antwort (`none`). Eine Quote über eins ist `offen` (ob die Klausel dann unbeachtlich ist oder den Beschluss hindert, sagt der Text nicht). Ein Bruch von höchstens der Hälfte
     ist keine Kapitalmehrheit: Ab drei Vierteln ja (auch nach dem Gesetz), bis zur Hälfte nein, dazwischen `offen` (ob die Klausel dann wegfällt und
     das Gesetz gilt, sagt der Text nicht). Mehr Ja-Kapital als vertretenes ist eine unmögliche Eingabe (`none`). Der gemeinsame Baustein für die
-    Kapitalmehrheiten der §§ 146, 149, 153, 160, 169, 174, 175, 203, 215, 221, 237, 238 und 239. -/
+    Kapitalmehrheiten der §§ 149, 153, 160, 169, 174, 175, 203, 215, 221, 237, 238 und 239 (ohne Klausel wie § 146 mit `Grundzuege.dreiViertelKapital`, das auch § 45 verwendet). -/
 def kapitalErreicht (m : Kapitalmehrheit) (jaKapital vertreten : Nat) : Option Wertung :=
   if vertreten < jaKapital then none else
   match m with
-  | .gesetzlich => some (Wertung.ofBool (dreiViertelKapital jaKapital vertreten))
+  | .gesetzlich => (dreiViertelKapital jaKapital vertreten).map Wertung.ofBool
   | .einfach => some (Wertung.ofBool (decide (0 < vertreten) && decide (vertreten < 2 * jaKapital)))
   | .bruch z n =>
-      if n = 0 || n < z || z = 0 then none
+      if n = 0 then none
+      else if n < z then some .offen
+      else if z = 0 then none
       else if 2 * z ≤ n then
         some (if 0 < vertreten && 3 * vertreten ≤ 4 * jaKapital then .ja else if 2 * jaKapital ≤ vertreten then .nein else .offen)
       else some (Wertung.ofBool (decide (0 < vertreten) && decide (z * vertreten ≤ n * jaKapital)))
@@ -153,15 +155,14 @@ def erhoehungBeschlossen149 (tag : Datum) (satzung : Kapitalmehrheit) (ja nein j
   seit fassung2009 tag (mehrheit149 satzung ja nein jaKapital vertreten)
 
 /-- Die Kapitalmehrheit, wenn die Satzung die drei Viertel **nur durch eine größere** ersetzen darf (§ 153 Abs 3 Satz 3, § 160 Abs 1 Satz 1): Eine
-    kleinere ist unbeachtlich. -/
+    kleinere ist unbeachtlich. Nenner null und eine Quote über eins bleiben stehen, damit `kapitalErreicht` sie gleich behandelt wie in § 149 (`none` bzw. `offen`). -/
 def nurGroesser (m : Kapitalmehrheit) : Kapitalmehrheit :=
   match m with
-  | .bruch z n => if n ≠ 0 && z ≤ n && 3 * n ≤ 4 * z then .bruch z n else .gesetzlich
+  | .bruch z n => if 3 * n ≤ 4 * z then .bruch z n else .gesetzlich
   | _ => .gesetzlich
 
 /-- **§ 149 Abs 2:** Bei mehreren Gattungen stimmberechtigter Aktien braucht jede in gesonderter Abstimmung die Mehrheit des Abs 1. Je Gattung `(ja,
-    nein, jaKapital, vertreten)`. Bei nur einer Gattung gibt es keinen Sonderbeschluss. Die Satzungsmehrheit gilt für alle; eine unmögliche
-    Satzungsklausel ergibt keine Antwort (`none`).
+    nein, jaKapital, vertreten)`. Bei nur einer Gattung gibt es keinen Sonderbeschluss. Die Satzungsmehrheit gilt für alle; Nenner oder Zähler null ergibt keine Antwort (`none`), eine Quote über eins `offen`.
     * @key p149/abs2 -/
 def gattungenZugestimmt149 (tag : Datum) (satzung : Kapitalmehrheit) (gattungen : List (Nat × Nat × Nat × Nat)) : Option Ausgang :=
   if gattungen.length ≤ 1 then seit fassung2009 tag .nichtGeregelt
@@ -443,14 +444,14 @@ def grund153 (vorrangigAnMitarbeiter : Bool) (sachlichGerechtfertigt : Wertung) 
     * @key p153/abs4/satz3 -/
 def ausschlussZulaessig153 (einberufen tag : Datum) (a : Ausschluss153) (satzung : Kapitalmehrheit) (jaKapital vertreten : Nat) (grund : Wertung) :
     Option Ausgang :=
-  if vertreten < jaKapital then none else
-  seitHV einberufen tag
-    (if !(a.imErhoehungsbeschluss && a.angekuendigt && a.bericht && a.ausgabebetragBegruendet &&
-          (!a.bedientOptionen || a.optionenBerichtEntsprechend) && decide ((kapitalErreicht (nurGroesser satzung) jaKapital vertreten) = some .ja)) then
-       .ausgeschlossen
-     else match grund with
-       | .ja => .nichtGeregelt
-       | _ => .offen)
+  (kapitalErreicht (nurGroesser satzung) jaKapital vertreten).bind fun kapital =>
+    seitHV einberufen tag
+      (if !(a.imErhoehungsbeschluss && a.angekuendigt && a.bericht && a.ausgabebetragBegruendet &&
+            (!a.bedientOptionen || a.optionenBerichtEntsprechend)) || kapital = .nein then
+         .ausgeschlossen
+       else match kapital, grund with
+         | .ja, .ja => .nichtGeregelt
+         | _, _ => .offen)
 
 /-- **§ 153 Abs 6 Satz 1:** Kein Ausschluss, wenn nach dem Beschluss ein Kreditinstitut die Aktien mit der Verpflichtung übernehmen soll, sie den
     Aktionären anzubieten. `besteht`: es gilt nicht als Ausschluss.
@@ -480,14 +481,18 @@ def zusicherung154 (tag : Datum) (vorbehalt vorBeschluss : Bool) : Option Ausgan
 
 /-! ## Sätze -/
 
-/-- § 149 Abs 1 und § 146: Ohne Satzungsklausel ist der Erhöhungsbeschluss dasselbe wie die Satzungsänderung im Regelfall (für jedes mögliche
-    Verhältnis: Ja-Kapital höchstens das vertretene). -/
-theorem erhoehung_wie_satzungsaenderung_ag149 (ja nein jaK v : Nat) (h : jaK ≤ v) :
+/-- § 149 Abs 1 und § 146: Ohne Satzungsklausel ist der Erhöhungsbeschluss dasselbe wie die Satzungsänderung im Regelfall (für alle Eingaben;
+    mehr Ja-Kapital als vertretenes gibt beide Male keine Antwort). -/
+theorem erhoehung_wie_satzungsaenderung_ag149 (ja nein jaK v : Nat) :
     erhoehungBeschlossen149 ⟨2027, 1, 1⟩ .gesetzlich ja nein jaK v =
-      some (some (Wertung.ofBool (satzungsaenderungBeschlossen ja nein jaK v))) := by
-  have h' : ¬ v < jaK := by omega
-  simp [erhoehungBeschlossen149, mehrheit149, kapitalErreicht, satzungsaenderungBeschlossen, seit, fassung2009, Datum.lt, Wertung.und, Wertung.ofBool, h']
-  cases einfacheMehrheit ja nein <;> cases dreiViertelKapital jaK v <;> rfl
+      some ((satzungsaenderungBeschlossen ja nein jaK v).map Wertung.ofBool) := by
+  have hs : seit (α := Option Wertung) fassung2009 ⟨2027, 1, 1⟩ = some := by
+    funext x; rfl
+  simp only [erhoehungBeschlossen149, hs, mehrheit149, kapitalErreicht, satzungsaenderungBeschlossen, dreiViertelKapital]
+  by_cases h : v < jaK
+  · simp [h]
+  · simp only [h, ite_false, Option.map_some]
+    cases einfacheMehrheit ja nein <;> cases decide (0 < v) <;> cases decide (3 * v ≤ 4 * jaK) <;> rfl
 
 /-- § 149 Abs 1: Drei Viertel genau genügen, 74 Prozent nicht; die Satzung kann auf die einfache Mehrheit senken (RS0118262), beim Ausschluss des
     Bezugsrechts aber nur erhöhen. -/
@@ -495,9 +500,12 @@ theorem mehrheiten_ag149 :
     kapitalErreicht .gesetzlich 75 100 = some .ja ∧ kapitalErreicht .gesetzlich 74 100 = some .nein ∧
       kapitalErreicht .einfach 51 100 = some .ja ∧ kapitalErreicht .einfach 50 100 = some .nein ∧
       kapitalErreicht (.bruch 9 10) 89 100 = some .nein ∧ kapitalErreicht (.bruch 9 10) 90 100 = some .ja ∧
-      kapitalErreicht (.bruch 1 0) 1 1 = none ∧ kapitalErreicht (.bruch 3 2) 1 1 = none ∧ kapitalErreicht (.bruch 0 1) 1 1 = none ∧
+      kapitalErreicht (.bruch 1 0) 1 1 = none ∧ kapitalErreicht (.bruch 3 2) 1 1 = some .offen ∧ kapitalErreicht (.bruch 0 1) 1 1 = none ∧
       nurGroesser .einfach = .gesetzlich ∧ nurGroesser (.bruch 1 2) = .gesetzlich ∧ nurGroesser (.bruch 9 10) = .bruch 9 10 ∧
-      nurGroesser (.bruch 3 4) = .bruch 3 4 ∧ nurGroesser (.bruch 5 4) = .gesetzlich ∧
+      nurGroesser (.bruch 3 4) = .bruch 3 4 ∧ nurGroesser (.bruch 5 4) = .bruch 5 4 ∧
+      nurGroesser (.bruch 1 0) = .bruch 1 0 ∧ nurGroesser (.bruch 0 4) = .gesetzlich ∧
+      kapitalErreicht (nurGroesser (.bruch 1 0)) 80 100 = none ∧ kapitalErreicht (nurGroesser (.bruch 5 4)) 100 100 = some .offen ∧
+      kapitalErreicht (nurGroesser (.bruch 5 4)) 1 100 = some .offen ∧
       kapitalErreicht (.bruch 1 10) 10 100 = some .nein ∧ kapitalErreicht (.bruch 1 10) 50 100 = some .nein ∧
       kapitalErreicht (.bruch 1 10) 51 100 = some .offen ∧ kapitalErreicht (.bruch 1 2) 74 100 = some .offen ∧
       kapitalErreicht (.bruch 1 2) 75 100 = some .ja ∧ kapitalErreicht (.bruch 1 2) 1 1 = some .ja ∧ kapitalErreicht (.bruch 51 100) 51 100 = some .ja ∧
@@ -511,7 +519,7 @@ theorem kapital_grenzen_ag149 :
     kapitalErreicht .gesetzlich 75000000 100000000 = some .ja ∧ kapitalErreicht .gesetzlich 74999999 100000000 = some .nein ∧
       kapitalErreicht .gesetzlich 0 0 = some .nein ∧ kapitalErreicht .gesetzlich 101 100 = none ∧ kapitalErreicht .einfach 101 100 = none ∧
       kapitalErreicht (.bruch 1 2) 101 100 = none ∧ kapitalErreicht (.bruch 9 10) 101 100 = none ∧
-      dreiViertelKapital 101 100 = false ∧ kapitalErreicht (.bruch 9 10) 0 0 = some .nein ∧
+      dreiViertelKapital 101 100 = none ∧ kapitalErreicht (.bruch 9 10) 0 0 = some .nein ∧
       ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 100 100 .ja = some .nichtGeregelt ∧
       erhoehungBeschlossen149 ⟨2027, 1, 1⟩ .gesetzlich 10 1 101 100 = some none ∧
       ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 101 100 .ja = none := by
@@ -623,6 +631,9 @@ theorem ausschluss_ag153 :
     ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 75 100 (grund153 true .nein) = some .nichtGeregelt ∧
       ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 74 100 .ja = some .ausgeschlossen ∧
       ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .einfach 74 100 .ja = some .ausgeschlossen ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ (.bruch 5 4) 100 100 .ja = some .offen ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ (.bruch 1 0) 100 100 .ja = none ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨false, true, true, true, false, false⟩ (.bruch 5 4) 100 100 .ja = some .ausgeschlossen ∧
       ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨false, true, true, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
       ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, false, true, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
       ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, false, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧

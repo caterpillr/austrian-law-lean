@@ -106,8 +106,9 @@ def beginn79 : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs34
 def gilt79 {α : Type} (tag gjBeginn : Datum) (x : α) : Option α :=
   if AktG.Inkrafttreten262.anwendbarNach262 .abs34Satz1 gjBeginn = .besteht then giltAb beginn79 tag x else none
 
-/-- Beginn der Fassungen der §§ 80 und 83 (AktRÄG 2009). -/
-def beginn80 : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs15
+/-- Beginn der Fassungen der §§ 80 und 83 (AktRÄG 2009): 1. August 2009, nach den RIS-Metadaten zu §§ 80 (`NOR40109214`) und 83
+    (`NOR40109217`); § 262 Abs 15 nennt diese Paragrafen nicht. -/
+def beginn80 : Datum := ⟨2009, 8, 1⟩
 
 /-- Beginn der Fassung des § 81. -/
 def beginn81 : Datum := ⟨1997, 10, 1⟩

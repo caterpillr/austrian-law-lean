@@ -87,3 +87,29 @@ nicht gemacht.
 ## Nicht geprüft
 
 Kein Build, kein Gate, keine Mutation. VwGH, VfGH, Literatur und Gesetzesmaterialien nicht abgefragt. `verify/option_alle.json` nicht neu erzeugt. Webseite und Diagramme nicht angesehen.
+
+## Erledigung
+
+Jeder Befund am Normtext bzw. an der Entscheidung geprüft. Alle zwölf bearbeitet, keiner verworfen.
+
+1. **8Ob522/84:** Im Volltext gelesen und in `GmbHG/Haftung25` angeführt, mit der Einschränkung, dass § 25 Abs 6 und die fünf Jahre nicht genannt sind. `straftat1489 = .ja` bleibt `offen`.
+2. **Nachzahlung bei § 228:** `nachzahlungOffen` statt einer gerechneten Forderung; gerechnet ist nur, was je Aktionär sicher zusteht.
+3. **Unmögliche Klausel:** Nenner null keine Antwort, Quote über eins `offen`, in allen Funktionen gleich.
+4. **§ 174:** `beschlussAusgabe174` nimmt die Klausel als `Kapitalmehrheit` wie §§ 149 und 237.
+5. **Stimmenmehrheit:** Neue Eingabe in den Beschlüssen nach §§ 169, 174, 175, 203 und 215; der ordentliche Weg des § 192 reicht sie durch (neue Eingabe `gattungsStimmen`).
+6. **Verjährung:** `klageRechtzeitig26` (Gesellschaft) und `verjaehrt30f` über `nachKurzfrist25`; `verjaehrungsende25AusFall` durch `klageRechtzeitig25AusFall` ersetzt. Zu § 84 Abs 6 AktG antwortet keine Funktion.
+7. **AG und GmbH:** Nicht angeglichen. 6Ob35/19v verneint eine Erkundigungsobliegenheit, betrifft aber eine Privatstiftung und gibt RS0019708 nicht ausdrücklich auf. Der Unterschied steht als Satz (`wirkung74_nachfrage_nur_ag`) und im Modulkopf.
+8. **§ 170 und § 149:** Doc und Paketbericht auf die gekoppelte Eingabe eingeschränkt.
+9. **§ 33:** Der Befund im Modulkopf nennt die Bedingung zur Vorsatzstraftat.
+10. **§ 174 Doc:** Doc, Annahme und Satz neu gefasst.
+11. **Stichtage §§ 80 und 88:** Nicht mehr aus § 262 abgeleitet.
+12. **`dreiViertelKapital`:** `Option Bool`.
+
+**Offen:**
+
+* Liegt das Ja-Kapital unter dem gesetzlichen Mindestmaß und ist die Klausel über eins, ist die Antwort `offen`, obwohl beide Lesarten (unbeachtlich oder unerfüllbar) `nein` ergäben.
+* `ausschlussZulaessig153` und `anpassungsbeschlussMehrheit262` haben keine Eingabe zur Stimmenmehrheit bekommen; sie stellen nicht fest, dass ein Beschluss gefasst ist.
+
+**Mutation:** 184 gültige Werkzeug-Mutanten, 172 getötet, 12 überlebt, alle gleichwertig; dazu sechs Handmutanten, fünf getötet, einer gleichwertig (Einzelheiten im Paketbericht).
+
+**Geprüft:** Geänderte Module und ihre direkten Importeure mit `--wfail` gebaut; `check_sources.sh --ohne-tests`, `zitate_gate`, `hinweise --nur-fehler`, `stellen --streng`, `kernlogik`, `hash_gate`, `test_ris`, `test_gesetze` und der Schnappschuss `gesellschaftsvertrag` sind grün. Kein Gate, kein Vollbau.

@@ -80,7 +80,7 @@ Dagegen die jüngere Formel in OGH 6Ob35/19v (2019): schwebend unwirksam nur, we
 
 **Annahmen:** (1) Als mitwirkend zählt, wessen Erklärung sich nach RS0052927 als Gesamtakt darstellt. (2) Die Stellvertreter zählen wie Vorstandsmitglieder (§ 85), auch in der Zahl der Vorstandsmitglieder.
 (3) Bei Einzelvertretung durch die Satzung gibt der Fall an, ob unter den Handelnden ein berechtigtes Mitglied ist.
-(4) Wie beim GmbHG (`GmbHG.Vertretung18.wirkungGegenDritte20`, 6Ob35/19v und 9ObA32/20a) genügt das Wissen oder geradezu Aufdrängen; `wirkung74_wie_gmbh20` zeigt, dass beide Module dabei gleich rechnen.
+(4) Wie beim GmbHG (`GmbHG.Vertretung18.wirkungGegenDritte20`, 6Ob35/19v und 9ObA32/20a) genügt das Wissen oder geradezu Aufdrängen; `wirkung74_wie_gmbh20` zeigt, dass beide Module bei Wissen, Aufdrängen und völliger Gutgläubigkeit gleich antworten. Verschieden ist der Fall, dass der Dritte nichts weiß und sich ihm nichts aufdrängen musste, er es aber bei Nachfrage hätte erfahren können: bei der AG `offen`, bei der GmbH bindet der Vertrag, weil `wirkungGegenDritte20` dafür keine Eingabe hat (`wirkung74_nachfrage_nur_ag`). Grund: 6Ob35/19v verneint eine Erkundigungsobliegenheit in einem Fall zur Privatstiftung, nennt 7Ob46/75 nur als Gegenmeinung (‚hingegen‘) und gibt den Rechtssatz nicht ausdrücklich auf; RS0019708 (7Ob46/75, 1975, ‚hätte wissen müssen‘) steht zu § 74 Abs 2 AktG weiter in Geltung.
 
 ## Nicht modelliert
 
@@ -327,6 +327,12 @@ theorem wirkung74_wie_gmbh20 :
     wirkungGegenDritte74 ⟨2027, 1, 1⟩ .ja .nein = some .schwebendUnwirksam ∧
     GmbHG.Vertretung18.wirkungGegenDritte20 .zustimmungEinesOrgans .nein .ja = .besteht ∧
     wirkungGegenDritte74 ⟨2027, 1, 1⟩ .nein .nein = some .bindet ∧
+    GmbHG.Vertretung18.wirkungGegenDritte20 .zustimmungEinesOrgans .nein .nein = .ausgeschlossen := by decide
+
+/-- **Unterschied zur GmbH (§ 74 Abs 2 AktG, § 20 Abs 2 GmbHG):** Weiß der Dritte nichts und musste sich ihm nichts aufdrängen, hätte er die Überschreitung aber bei Nachfrage erfahren, ist die Wirkung bei der AG `offen`
+    (die Entscheidung 6Ob35/19v gegen den Rechtssatz RS0019708 zu 7Ob46/75). Das GmbH-Modul fragt danach nicht; dort bindet der Vertrag. -/
+theorem wirkung74_nachfrage_nur_ag :
+    wirkungGegenDritte74 ⟨2027, 1, 1⟩ .nein .ja = some .offen ∧
     GmbHG.Vertretung18.wirkungGegenDritte20 .zustimmungEinesOrgans .nein .nein = .ausgeschlossen := by decide
 
 /-! ## Notvorstand (§ 76) -/

@@ -135,7 +135,7 @@ Das Modul `Aufsichtsrat30k` bildet §§ 30k bis 33 in Definitionen und Sätzen a
 * **Anwendbarkeit und Bericht nach § 32 (`anwendbar3233_sichten`, `berichtspflicht32_beispiele`, `bericht32_naechste`):** Beim fakultativen Aufsichtsrat bleibt die Anwendbarkeit offen; der Bericht in der ersten Versammlung nach dem Geschäft ist rechtzeitig, in einer späteren nicht.
 * **Sorgfalt (`sorgfalt33_wie_sorgfalt25`, `sorgfalt33_abgleich_organe`, `sorgfalt33_ohne_wohl_wie_organe`, `sorgfalt33_hafen`):** Für alle Eingaben derselbe Maßstab wie `Haftung25.sorgfaltsgemaess25`. Abgleich mit `GmbHG.Organe`: Mit denselben drei Tatsachen stimmen `sorgfaltsgemaess33` und `Organe.sorgfalt` für alle Eingaben überein. Darf das Mitglied nicht annehmen, zum Wohle der Gesellschaft zu handeln, gibt keines den Hafen; `Organe.sorgfalt` kannte dieses Merkmal bis zum Review von Paket 2 nicht. Der sichere Hafen macht ein Ergebnis nie schlechter.
 * **Haftung (`verletzung33_wortlaut_und_rechtsprechung`, `ersatz33_beispiele`, `geschaeft33_beispiele`, `ungeteilteHand33_beispiele`, `restschuld33_beispiele`, `zahler_gleich33`):** Ersatzpflicht nur mit Anwendbarkeit, haftbarer Verletzung und Schaden; zur ungeteilten Hand ist es für den Rest gleich, wer zahlt.
-* **Verjährung (`verjaehrung33_werktag`, `verjaehrung33_freie_tage`, `verjaehrung33_karfreitag`):** Beginn 10. 3. 2021: Klage am 10. 3. 2026 rechtzeitig, am 11. 3. nicht. Ende am Christtag 2026 rückt auf Montag, 28. 12.; ein Ende am Samstag, 28. 11. 2026 auf Montag, 30. 11.; ein Ende am Karfreitag 2023 ist bis Dienstag nach Ostern offen.
+* **Verjährung (`verjaehrung33_werktag`, `verjaehrung33_freie_tage`, `verjaehrung33_karfreitag`):** Beginn 10. 3. 2021: Klage am 10. 3. 2026 rechtzeitig, am 11. 3. nicht, wenn eine Vorsatzstraftat nach § 1489 Satz 2 ABGB ausscheidet, sonst `offen`. Ende am Christtag 2026 rückt auf Montag, 28. 12.; ein Ende am Samstag, 28. 11. 2026 auf Montag, 30. 11.; ein Ende am Karfreitag 2023 ist bis Dienstag nach Ostern offen.
 
 **Annahmen:**
 
@@ -831,11 +831,12 @@ theorem geschaeft33_beispiele :
     haftungAusGeschaeft33 .ja true true .ja = .nichtGeregelt ∧ haftungAusGeschaeft33 .ja false false .ja = .nichtGeregelt ∧
     haftungAusGeschaeft33 .nein true false .ja = .nichtGeregelt := by decide
 
-/-- § 33 Abs 1 mit § 25 Abs 6, Werktag: Beginn 10. 3. 2021, Ende Dienstag 10. 3. 2026; Klage am 10. 3. `ja`, am 11. 3. `nein`; eine Klage am Tag des Beginns ist rechtzeitig, eine davor unmöglich. -/
+/-- § 33 Abs 1 mit § 25 Abs 6, Werktag: Beginn 10. 3. 2021, Ende Dienstag 10. 3. 2026; Klage am 10. 3. `ja`, am 11. 3. `nein` ohne, `offen` mit möglicher Vorsatzstraftat; eine Klage am Tag des Beginns ist rechtzeitig, eine davor unmöglich. -/
 theorem verjaehrung33_werktag :
     verjaehrungsende33 kalender2026 (tag30k 2021 3 10) = .am (tagNr 2026 3 10) ∧
     klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2026 3 10) .nein = some .ja ∧
     klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2026 3 11) .nein = some .nein ∧
+    klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2026 3 11) .ja = some .offen ∧
     klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2021 3 9) .nein = none ∧
     klageRechtzeitig33 kalender2026 (tag30k 2021 3 10) (tag30k 2021 3 10) .nein = some .ja := by decide
 

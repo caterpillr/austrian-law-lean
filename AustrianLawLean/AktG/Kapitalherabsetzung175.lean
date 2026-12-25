@@ -79,7 +79,7 @@ Bei der ordentlichen Kapitalherabsetzung verringert die Aktiengesellschaft ihr G
 
 **Annahmen:** (1) Beträge in Cent. (2) Alle Aktien haben denselben Nennbetrag oder anteiligen Betrag. (3) Die Meldung nach § 178 ist eine Erklärung im Zivilrecht; ihr freies Ende rückt nach `Regel.zivilrecht` (Art 5 EuFrÜb), der Rahmen ist Eingabe. Anders liegt es bei der Eintragungsfrist des § 181: Dort handelt das Gericht, und ein freies Ende bleibt offen. Die Sechsmonatssperre für Zahlungen läuft mit dem Ablauf der sechs Monate selbst ab. (4) Die Fassungen gelten ab 1. August 2009 (§ 178: ab 1. Dezember 2022). (5) Die Gläubiger werden in der Veröffentlichung hingewiesen; das ist Sache des Gerichts.
 
-**Stimmenmehrheit:** Gerechnet ist die Kapitalmehrheit; die daneben nötige Stimmenmehrheit (§ 121 Abs 2 AktG) rechnet dieses Modul nicht, ein `ja` ist insoweit nur notwendig.
+**Stimmenmehrheit:** Die neben der Kapitalmehrheit nötige einfache Stimmenmehrheit (§ 121 Abs 2 AktG) ist die Eingabe `stimmenmehrheit`; sie umfasst auch die gesonderten Abstimmungen der Gattungen. Eine Klausel zur Kapitalmehrheit mit Nenner oder Zähler null gibt keine Antwort (ein Zähler null zählt hier als kleinere Klausel), eine über eins `offen`.
 
 ## Nicht modelliert
 
@@ -101,7 +101,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.AktG.GenehmigtesKapital169 (kapitalMehrheit alleGattungen Sonderabstimmung)
+open AustrianLawLean.AktG.GenehmigtesKapital169 (kapitalMehrheit alleGattungen klausel169 Sonderabstimmung)
 open AustrianLawLean.AktG.Grundzuege (mindestGrundkapital Aktienart)
 open AustrianLawLean.AktG.Einzahlung57 (Nachfrist58 veroeffentlichungenGenuegen58 Verwertung59)
 open AustrianLawLean.GmbHG.Kapitalherabsetzung54 (nachEintragung57 nichtig54 gemeinsamEingetragen54)
@@ -119,15 +119,16 @@ private def gelesen178 {α : Type} (eintragung : Datum) (x : α) : Option α := 
 /-! ## Beschluss (§ 175) -/
 
 /-- **§ 175 Abs 1 und 2:** Ist die Herabsetzung beschlossen? Drei Viertel des vertretenen Grundkapitals, die Satzung nur strenger,
-    bei mehreren Gattungen stimmberechtigter Aktien jede gesondert, dazu die weiteren Erfordernisse der Satzung.
+    bei mehreren Gattungen stimmberechtigter Aktien jede gesondert, dazu die weiteren Erfordernisse der Satzung. Daneben die einfache Mehrheit der abgegebenen Stimmen (§ 121 Abs 2): `stimmenmehrheit` ist sie
+    für den Beschluss und jede gesonderte Abstimmung zusammen.
     @key 10002070/p175/abs1/satz1
     @key 10002070/p175/abs1/satz2
     @key 10002070/p175/abs2 -/
 def beschlussHerabsetzung175 (tag : Datum) (satzung : Option (Nat × Nat)) (jaKapital vertreten : Nat) (gattungen : List Sonderabstimmung)
-    (weitereErfordernisse : Wertung) : Option Wertung :=
-  (kapitalMehrheit .nurGroessere satzung jaKapital vertreten).bind fun k =>
-    (alleGattungen .nurGroessere satzung gattungen).bind fun g =>
-      gelesen tag (Wertung.und (Wertung.und k g) weitereErfordernisse)
+    (stimmenmehrheit weitereErfordernisse : Wertung) : Option Wertung :=
+  (kapitalMehrheit .nurGroessere (klausel169 satzung) jaKapital vertreten).bind fun k =>
+    (alleGattungen .nurGroessere (klausel169 satzung) gattungen).bind fun g =>
+      gelesen tag (Wertung.und (Wertung.und (Wertung.und k g) stimmenmehrheit) weitereErfordernisse)
 
 /-- Was im Beschluss fehlen kann. -/
 inductive Mangel175 where
@@ -313,7 +314,7 @@ theorem unter_mindestkapital_nur_mit_erhoehung181 :
 
 /-- Beide Grenztage der gelesenen Fassungen (§ 178: 1. Dezember 2022). -/
 theorem fassung_grenztage175 :
-    (beschlussHerabsetzung175 ⟨2009, 8, 1⟩ none 3 4 [] .ja).isSome ∧ (beschlussHerabsetzung175 ⟨2009, 7, 31⟩ none 3 4 [] .ja).isNone ∧
+    (beschlussHerabsetzung175 ⟨2009, 8, 1⟩ none 3 4 [] .ja .ja).isSome ∧ (beschlussHerabsetzung175 ⟨2009, 7, 31⟩ none 3 4 [] .ja .ja).isNone ∧
     (beschlussMaengel175 ⟨2009, 8, 1⟩ true true).isSome ∧ (beschlussMaengel175 ⟨2009, 7, 31⟩ true true).isNone ∧
     (gemeinsamEingetragen181 ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩).isSome ∧
     (gemeinsamEingetragen181 ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩).isNone ∧
@@ -326,10 +327,10 @@ theorem fassung_grenztage175 :
 
 /-- Beschluss und Inhalt. -/
 theorem beschluss_und_inhalt175 :
-    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [] .ja = some .ja ∧
-    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 2 4 [] .ja = some .nein ∧
-    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [] .nein = some .nein ∧
-    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [none, none] .ja = some .nein ∧
+    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [] .ja .ja = some .ja ∧
+    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 2 4 [] .ja .ja = some .nein ∧
+    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [] .ja .nein = some .nein ∧
+    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [none, none] .ja .ja = some .nein ∧
     beschlussMaengel175 ⟨2026, 1, 2⟩ true true = some [] ∧
     beschlussMaengel175 ⟨2026, 1, 2⟩ false true = some [.zweckNichtFestgesetzt] ∧
     beschlussMaengel175 ⟨2026, 1, 2⟩ true false = some [.artNichtAngegeben] ∧
@@ -341,7 +342,9 @@ theorem beschluss_und_inhalt175 :
 theorem gemeinsame_eintragung181 :
     gemeinsamEingetragen181 ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ = some true ∧
       gemeinsamEingetragen181 ⟨2026, 4, 1⟩ ⟨2026, 4, 2⟩ ⟨2026, 4, 1⟩ = some false ∧
-      gemeinsamEingetragen181 ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 2⟩ = some false := by decide
+      gemeinsamEingetragen181 ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 2⟩ = some false ∧
+    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [] .nein .ja = some .nein ∧
+    beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [] .offen .ja = some .offen := by decide
 
 /-- Meldung vor oder am Tag der Eintragung und der Betrag bei Verneinung und Offenheit. -/
 theorem sicherheit178_raender :

@@ -211,10 +211,10 @@ def pruefpunkte45 (tag : Datum) : Option (List Pruefpunkt26) :=
     @key 10002070/p45/abs4/satz2 -/
 def beschlussZustande45 (v : Vertrag45) (ja nein jaKapital vertretenesKapital : Nat) (satzungErfuellt : Bool) :
     Option Bool :=
-  if vertretenesKapital < jaKapital then none else
-  gelesen ab45 v.tag
-    (einfacheMehrheit ja nein && dreiViertelKapital jaKapital vertretenesKapital && satzungErfuellt &&
-      (!Datum.le v.tag (Datum.plusJahre v.eintragung 1) || decide (v.grundkapital ≤ 4 * jaKapital)))
+  (dreiViertelKapital jaKapital vertretenesKapital).bind fun dreiViertel =>
+    gelesen ab45 v.tag
+      (einfacheMehrheit ja nein && dreiViertel && satzungErfuellt &&
+        (!Datum.le v.tag (Datum.plusJahre v.eintragung 1) || decide (v.grundkapital ≤ 4 * jaKapital)))
 
 /-! ## Eintragung (§ 46) -/
 

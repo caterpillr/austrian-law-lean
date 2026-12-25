@@ -42,13 +42,13 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`: Rechtssätze ‚AktG §215‘ 
 
 * **Fortsetzen darf man nur, solange noch nicht verteilt wird und die Gesellschaft nicht gelöscht ist (`fortsetzbar215_beispiele`).**
 * **Nach Insolvenz nur bei bestätigtem Sanierungsplan oder mit Einverständnis der Gläubiger (`fortsetzbar215_insolvenz`):** andere Fälle sind offen.
-* **Drei Viertel des bei der Abstimmung vertretenen Grundkapitals; die Satzung kann nur mehr verlangen (`beschluss215_mehrheit`).**
+* **Drei Viertel des bei der Abstimmung vertretenen Grundkapitals und die einfache Stimmenmehrheit; die Satzung kann nur mehr verlangen (`beschluss215_mehrheit`).**
 * **Der Beschluss wirkt erst mit der Eintragung (`wirkung215_beispiele`).**
 
 **Annahmen:** (1) Kodierung: `besteht` = Befugnis, `ausgeschlossen` = eine Schranke greift, `nichtGeregelt` = die notwendige Bedingung ist erfüllt und der Text sagt nicht mehr, `offen` = nicht geregelt oder unbekannt.
 (2) Der Sitz und die Zuständigkeit des Firmenbuchs werden nicht geprüft.
 
-**Stimmenmehrheit:** Gerechnet ist die Kapitalmehrheit; die daneben nötige Stimmenmehrheit (§ 121 Abs 2 AktG) rechnet dieses Modul nicht, ein `ja` ist insoweit nur notwendig.
+**Stimmenmehrheit:** Die neben der Kapitalmehrheit nötige einfache Stimmenmehrheit (§ 121 Abs 2 AktG) ist die Eingabe `stimmenmehrheit`. Eine Klausel mit Nenner null gibt keine Antwort (ein Zähler null zählt als kleinere Klausel), eine über eins `offen`.
 
 ## Nicht modelliert
 
@@ -118,20 +118,20 @@ structure Quote215 where
   nenner : Nat
   deriving DecidableEq, Repr
 
-/-- Ist die Mehrheit von mindestens drei Vierteln erreicht, und bei größerer Satzungsmehrheit auch diese? Eine kleinere oder unmögliche Satzungsmehrheit ändert nichts; mehr Ja-Kapital als vertretenes ist nichts erreicht. Gerechnet mit
+/-- Ist die Mehrheit von mindestens drei Vierteln erreicht, und bei größerer Satzungsmehrheit auch diese? Eine kleinere Satzungsmehrheit ändert nichts; Nenner null oder mehr Ja-Kapital als vertretenes: `none`; eine Quote über eins: `offen`. Gerechnet mit
     `Kapitalerhoehung149.kapitalErreicht` und `nurGroesser`. -/
-def mehrheitErreicht215 (ja vertreten : Nat) (satzung : Option Quote215) : Bool :=
+def mehrheitErreicht215 (ja vertreten : Nat) (satzung : Option Quote215) : Option Wertung :=
   AktG.Kapitalerhoehung149.kapitalErreicht (AktG.Kapitalerhoehung149.nurGroesser
     (match satzung with
       | none => .gesetzlich
-      | some q => .bruch q.zaehler q.nenner)) ja vertreten == some .ja
+      | some q => .bruch q.zaehler q.nenner)) ja vertreten
 
 /-- **§ 215 Abs 1 Satz 2:** Der Fortsetzungsbeschluss bedarf drei Vierteln des vertretenen Grundkapitals; die Satzung kann eine größere Mehrheit und weitere Erfordernisse verlangen.
-    Notwendige Bedingungen: verfehlt `ausgeschlossen`, erfüllt ‚nicht geregelt‘. Mehr Ja-Kapital als vertretenes: `none`.
+    Daneben die einfache Mehrheit der abgegebenen Stimmen (§ 121 Abs 2): `stimmenmehrheit`. Notwendige Bedingungen: verfehlt `ausgeschlossen`, erfüllt ‚nicht geregelt‘. Mehr Ja-Kapital als vertretenes: `none`.
     * @key 10002070/p215/abs1/satz2 -/
-def fortsetzungsBeschluss215 (tag : Datum) (ja vertreten : Nat) (satzung : Option Quote215) (weitereErfordernisseErfuellt : Wertung) : Option Ausgang :=
-  if vertreten < ja then none
-  else giltAb ab215 tag (notwendigeBedingung (Wertung.und (Wertung.ofBool (mehrheitErreicht215 ja vertreten satzung)) weitereErfordernisseErfuellt))
+def fortsetzungsBeschluss215 (tag : Datum) (ja vertreten : Nat) (satzung : Option Quote215) (stimmenmehrheit weitereErfordernisseErfuellt : Wertung) : Option Ausgang :=
+  (mehrheitErreicht215 ja vertreten satzung).bind fun kapital =>
+    giltAb ab215 tag (notwendigeBedingung (Wertung.und (Wertung.und kapital stimmenmehrheit) weitereErfordernisseErfuellt))
 
 /-- Was bei der Anmeldung der Fortsetzung fehlen kann. -/
 inductive Mangel215 where
@@ -182,17 +182,21 @@ theorem fortsetzbar215_insolvenz :
 
 /-- **§ 215 Abs 1 Satz 2:** Genau drei Viertel genügen; knapp darunter nicht; die Satzung kann 80 Prozent verlangen; eine Satzungsmehrheit von 50 Prozent ändert nichts. -/
 theorem beschluss215_mehrheit :
-    fortsetzungsBeschluss215 ⟨2010, 7, 31⟩ 1 1 none .ja = none ∧ maengelAnmeldung215 ⟨2010, 7, 31⟩ true true true = none ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 1 1 none .ja = some .nichtGeregelt ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 75 100 none .ja = some .nichtGeregelt ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 74 100 none .ja = some .ausgeschlossen ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 79 100 (some ⟨4, 5⟩) .ja = some .ausgeschlossen ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 80 100 (some ⟨4, 5⟩) .ja = some .nichtGeregelt ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 60 100 (some ⟨1, 2⟩) .ja = some .ausgeschlossen ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 100 100 none .nein = some .ausgeschlossen ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 100 100 none .offen = some .offen ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 0 0 none .ja = some .ausgeschlossen ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 101 100 none .ja = none := by decide
+    fortsetzungsBeschluss215 ⟨2010, 7, 31⟩ 1 1 none .ja .ja = none ∧ maengelAnmeldung215 ⟨2010, 7, 31⟩ true true true = none ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 1 1 none .ja .ja = some .nichtGeregelt ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 75 100 none .ja .ja = some .nichtGeregelt ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 74 100 none .ja .ja = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 79 100 (some ⟨4, 5⟩) .ja .ja = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 80 100 (some ⟨4, 5⟩) .ja .ja = some .nichtGeregelt ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 60 100 (some ⟨1, 2⟩) .ja .ja = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 100 100 none .ja .nein = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 100 100 none .ja .offen = some .offen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 0 0 none .ja .ja = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 101 100 none .ja .ja = none ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 100 100 none .nein .ja = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 100 100 none .offen .ja = some .offen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 100 100 (some ⟨5, 4⟩) .ja .ja = some .offen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 100 100 (some ⟨1, 0⟩) .ja .ja = none := by decide
 
 /-- **§ 215 Abs 3 und 4:** Die Anmeldung braucht den Nachweis; wirksam ist der Beschluss ab dem Tag der Eintragung. -/
 theorem wirkung215_beispiele :

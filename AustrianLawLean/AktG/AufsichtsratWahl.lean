@@ -115,8 +115,9 @@ open AustrianLawLean.GmbHG.Aufsichtsrat30a (Wahlgang30b drittelJeWahlgang30b dri
 /-- Beginn der gelesenen Fassung des § 87. -/
 def beginn87 : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs31
 
-/-- Beginn der Fassungen der §§ 88, 89 und 91. -/
-def beginn88 : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs15
+/-- Beginn der Fassungen der §§ 88, 89 und 91: 1. August 2009, nach den RIS-Metadaten (`NOR40109225`, `NOR40109226`, `NOR40109228`);
+    § 262 Abs 15 nennt nur § 88 Abs 1 und 4. -/
+def beginn88 : Datum := ⟨2009, 8, 1⟩
 
 /-! ## Vor und bei der Wahl (§ 87 Abs 1 bis 3) -/
 

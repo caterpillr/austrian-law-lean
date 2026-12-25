@@ -93,6 +93,7 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §226‘ 11 Treffer, �
 * **Vorstand und Aufsichtsrat haften, wenn sie ihre Sorgfalt nicht beweisen; gehören alle Aktien der übernehmenden Gesellschaft, nicht gegenüber der untergehenden Gesellschaft und ihrem Aktionär (`haftung_227`).**
 * **Fünf Jahre ab der Bekanntmachung der Eintragung, nicht ab Kenntnis (`verjaehrung_227`).**
 * **Erst die Gläubiger, dann die Aktionäre; wer sich nicht meldet, geht leer aus (`verteilung_228`).**
+* **Reicht das Geld nicht einmal für die Einlagen, wird keine Nachzahlung errechnet (`verteilung_ungleiche_einlagen_228`).** Ob der Vertreter sie einfordern kann, ist offen; ausgewiesen wird nur, was jeder jedenfalls bekommt.
 * **Nach der Eintragung bleibt die Verschmelzung; neu anfechten kann man nach der Rechtsprechung nicht mehr (`anfechtung_230`).**
 
 **Annahmen:** (1) Die Fünfjahresfrist wird wie eine Frist für eine Handlung verschoben (§ 903 ABGB, Art 5 EuFrÜb). (2) Schaden und Kausalität sind festgestellt.
@@ -102,8 +103,8 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §226‘ 11 Treffer, �
 * Die Höhe des Schadens, das Verhältnis zu allgemeinen Haftungsregeln, die Entlohnung des besonderen Vertreters (Gericht), der Klagewechsel im Einzelnen (§ 235 ZPO) und die Anfechtungsgründe (§§ 195 ff).
   Die Verteilung bei Gattungen mit verschiedenen Rechten bei der Verteilung wird nicht gerechnet (`Anteile228.nichtGerechnet`; § 212 Abs 2 sagt nicht, wie).
   Bei ungleichen Einlagen rechnet `verteilung228` mit `AktG.Verteilung212.verteilung212` (§ 212 Abs 3 sinngemäß), berücksichtigt aber nur die gemeldeten Aktionäre (§ 228 Abs 3 Satz 3)
-  auch beim Verlust nach Anteilen (Lesart). Ob der besondere Vertreter ausstehende Einlagen einziehen kann, sagt § 228 nicht ausdrücklich; die Nachzahlungen nach § 212 Abs 3 Satz 2 stehen
-  eigens in `Anteile228.mitEinziehung`.
+  auch beim Verlust nach Anteilen (Lesart). Ob der besondere Vertreter ausstehende Einlagen einziehen kann, sagt § 228 nicht ausdrücklich; wo nach § 212 Abs 3 Satz 2
+  nachzuzahlen wäre, gibt `Anteile228.nachzahlungOffen` keine Forderung aus, sondern nur, was jeder Aktionär jedenfalls bekommt.
 * @nicht-modelliert p228/abs4/satz2: Festsetzung der Beträge durch das Gericht.
 * @nicht-modelliert p228/abs4/satz3: Ermessen des Gerichts, wie weit Aktionäre und Gläubiger die Auslagen und die Entlohnung tragen.
 
@@ -282,8 +283,10 @@ def offeneForderung228 (g : Glaeubiger228) : Nat := if g.gemeldet then g.forderu
 inductive Anteile228 where
   /-- Je Aktionär in Cent. -/
   | gerechnet (cent : List Nat)
-  /-- § 212 Abs 3 Satz 2: Der Rest reicht nicht für die Einlagen; wer mehr Verlust trägt, als er geleistet hat, zahlt nach. Je Aktionär in Cent. -/
-  | mitEinziehung (auszahlung nachzahlung : List Nat)
+  /-- Der Rest reicht nicht für die geleisteten Einlagen, und nach § 212 Abs 3 Satz 2 müsste nachgezahlt werden. Ob der besondere Vertreter
+      einziehen kann, sagt § 228 nicht: Ob und was nachzuzahlen ist, ist offen; `sicher` ist je Aktionär nur, was er jedenfalls bekommt (in Cent),
+      auch wenn keine Nachzahlung eingeht. -/
+  | nachzahlungOffen (sicher : List Nat)
   /-- Nicht gerechnet: Gattungen mit verschiedenen Rechten (§ 212 Abs 2 sinngemäß). -/
   | nichtGerechnet
   deriving DecidableEq, Repr
@@ -305,7 +308,9 @@ def aufAlle228 : List Aktionaer228 → List Nat → List Nat
     if a.gemeldet then werte.headD 0 :: aufAlle228 rest werte.tail else 0 :: aufAlle228 rest werte
 
 /-- **§ 228 Abs 3 Satz 2 und 3 mit § 212 Abs 2 und 3:** Verteilung des Rests unter die gemeldeten Aktionäre, gerechnet mit `Verteilung212.verteilung212`. Mehr geleistet als der Anteil (bei
-    einem gemeldeten Aktionär): `none`. Kein gemeldetes Grundkapital: alle bekommen null. -/
+    einem gemeldeten Aktionär): `none`. Kein gemeldetes Grundkapital: alle bekommen null. Müsste nachgezahlt werden, ist dieser Teil offen: keine
+    Forderung wird ausgegeben, je Aktionär nur der Betrag, den er ohne jede Nachzahlung jedenfalls bekommt (Ergebnis nach § 212 Abs 3 abzüglich
+    der ganzen Nachzahlungssumme, nicht unter null). -/
 def anteile228 (tag : Datum) (verschiedeneGattungsrechte : Bool) (rest : Nat) (aktionaere : List Aktionaer228) : Option Anteile228 :=
   let gemeldete := (aktionaere.filter (·.gemeldet)).map (fun a => (⟨a.anteil, a.geleistet, 0⟩ : AktG.Verteilung212.Aktionaer212))
   if AktG.Verteilung212.grundkapital212 gemeldete = 0 then some (.gerechnet (aktionaere.map (fun _ => 0)))
@@ -313,7 +318,7 @@ def anteile228 (tag : Datum) (verschiedeneGattungsrechte : Bool) (rest : Nat) (a
     | .nichtGeregelt => .nichtGerechnet
     | .verteilt e =>
       if e.nachzahlung.all (· = 0) then .gerechnet (aufAlle228 aktionaere e.auszahlung)
-      else .mitEinziehung (aufAlle228 aktionaere e.auszahlung) (aufAlle228 aktionaere e.nachzahlung)
+      else .nachzahlungOffen (aufAlle228 aktionaere (e.auszahlung.map (· - e.nachzahlung.foldl (· + ·) 0)))
 
 /-- **§ 228 Abs 3:** Zuerst die Gläubiger (nur gemeldete, soweit nicht durch die übernehmende Gesellschaft befriedigt oder sichergestellt), höchstens ihre Forderungen; der Rest an die gemeldeten Aktionäre
     (§ 212 Abs 2 und 3 sinngemäß, `anteile228`, abgerundet). Säumige bekommen nichts. Mehr geleistet als der Anteil: `none`.
@@ -476,7 +481,8 @@ theorem verteilung_228 :
 theorem verteilung_ungleiche_einlagen_228 :
     verteilung228 ⟨2026, 12, 25⟩ 85 [] [⟨50, 50, true⟩, ⟨50, 25, true⟩, ⟨50, 10, false⟩] false = some ⟨0, some [], .gerechnet [55, 30, 0]⟩ ∧
     verteilung228 ⟨2026, 12, 25⟩ 25 [] [⟨50, 50, true⟩, ⟨50, 25, true⟩] false = some ⟨0, some [], .gerechnet [25, 0]⟩ ∧
-    verteilung228 ⟨2026, 12, 25⟩ 15 [] [⟨50, 25, false⟩, ⟨50, 50, true⟩, ⟨50, 25, true⟩] false = some ⟨0, some [], .mitEinziehung [0, 20, 0] [0, 0, 5]⟩ ∧
+    verteilung228 ⟨2026, 12, 25⟩ 15 [] [⟨50, 25, false⟩, ⟨50, 50, true⟩, ⟨50, 25, true⟩] false = some ⟨0, some [], .nachzahlungOffen [0, 15, 0]⟩ ∧
+    verteilung228 ⟨2026, 12, 25⟩ 0 [] [⟨50, 50, true⟩, ⟨50, 25, true⟩] false = some ⟨0, some [], .nachzahlungOffen [0, 0]⟩ ∧
     verteilung228 ⟨2026, 12, 25⟩ 100 [] [⟨50, 51, true⟩] false = none ∧
     verteilung228 ⟨2026, 12, 25⟩ 100 [] [⟨50, 51, false⟩] false = some ⟨0, some [], .gerechnet [0]⟩ := by decide
 
