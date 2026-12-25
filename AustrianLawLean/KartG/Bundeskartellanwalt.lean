@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.KartG.Laienrichter
+import AustrianLawLean.KartG.SchadenBeweismittel
 
 /-!
 # Bundeskartellanwalt und Zusammenarbeit in der EU (§§ 75 bis 85 KartG)
@@ -18,7 +19,7 @@ Zum Vergleich mit früher dienen § 75 (`NOR40065860`) und § 79 (`NOR40065864`)
 Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 75 bis 85 (Justiz, VwGH, VfGH). Zu §§ 75 bis 82 und 83a bis 85 ist keine Entscheidung zur geltenden Rechtslage bekannt.
 
 * **VwGH Ro 2018/04/0001** (18. März 2022): Zuständig im Sinn der Verordnung 1/2003 sind das Kartellgericht »für die Erlassung von Entscheidungen« und »die Bundeswettbewerbsbehörde und der Bundeskartellanwalt für die Antragstellung beim Kartellgericht«.
-* **OGH 16 Ok 2/22p** (Rz 57): Ob das Kartellgericht feststellen darf, dass jemand gegen EU-Kartellrecht verstoßen hat, auch wenn keine Geldbuße verhängt wird, ist durch EuGH C-681/11 (Schenker) mit Ja beantwortet.
+* **OGH 16 Ok 2/22p** (Rz 57): Bekommt ein Kronzeuge keine Geldbuße, darf das Kartellgericht trotzdem feststellen, dass er gegen EU-Kartellrecht verstoßen hat. Der OGH stützt sich auf EuGH C-681/11 (Schenker); das Urteil des EuGH ist hier nicht selbst gelesen.
 
 **Materialien** (Auslegungshilfe): ErläutRV 926 BlgNR XXII. GP zu §§ 58 bis 85; ErläutRV 1522 BlgNR XXV. GP zu §§ 75 und 79; ErläutRV 951 BlgNR XXVII. GP zu § 83a.
 
@@ -47,6 +48,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 75 bis 85 (Justiz
 
 * @nicht-modelliert p75/abs1/satz1, p75/abs1/satz2, p75/abs2: Aufgabe, Unabhängigkeit vom Gericht und Unterstellung; keine Bedingung.
 * @nicht-modelliert p76/abs3/satz1, p76/abs3/satz2: Ablauf der Ausschreibung.
+* @nicht-modelliert p78/abs1/z2: Endet das Dienstverhältnis, endet auch die Funktion; wann es endet, regelt das Dienstrecht.
 * @nicht-modelliert p79/abs1/satz1, p79/abs1/satz2, p79/abs1/satz3, p79/abs3, p79/abs4/satz1, p79/abs4/satz2: Dienstrecht von Bundesbediensteten und Vertragsbediensteten.
 * @nicht-modelliert p80/abs1, p80/abs2, p80/abs3: Kanzlei, Zustellung und Ausgaben über das Oberlandesgericht Wien; keine Bedingung.
 * @nicht-modelliert p81/abs1, p81/abs3/satz1, p81/abs3/z1, p81/abs3/z2, p81/abs3/z3: Was der Bundeskartellanwalt bei der Bundeswettbewerbsbehörde verlangen kann, soweit er es für seine Aufgaben braucht.
@@ -69,6 +71,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.KartG.Laienrichter (jahrDesAmtsendes)
+open AustrianLawLean.KartG.SchadenBeweismittel (Stelle)
 
 /-! ## Bestellung (§§ 75 bis 77) -/
 
@@ -146,17 +149,17 @@ theorem kartg_kartellanwalt_politik :
 
 /-! ## Ende der Funktion (§ 78) -/
 
-/-- § 76 Abs 1, § 78 Abs 1 Z 1 und 4: Letzter Tag der Funktion ohne Wiederbestellung, frühestens und spätestens: fünf Jahre nach der Bestellung oder das Ende des Jahres, in dem die Person 65 wird. Die zwei Tage unterscheiden sich nur bei einem Geburtstag am 1. Jänner. `none`: Das Geburtsdatum liegt nicht vor der Bestellung.
+/-- § 76 Abs 1, § 78 Abs 1 Z 1 und 4: Letzter Tag der Funktion ohne Wiederbestellung, frühestens und spätestens: fünf Jahre nach der Bestellung oder das Ende des Jahres, in dem die Person 65 wird. Die zwei Tage unterscheiden sich nur bei einem Geburtstag am 1. Jänner. `none`: Die Angaben passen nicht, oder das Jahr, in dem die Person 65 wird, war bei der Bestellung (bei Geburtstag am 1. Jänner vielleicht) schon vorbei.
     * @key p76/abs1/satz1, p76/abs1/satz2, p78/abs1/satz1, p78/abs1/z1, p78/abs1/z4 -/
 def funktionsende (geburt bestellung : KalenderTag) : Option (Nat × Nat) :=
   let periode := (bestellung.val.plusJahre 5).toTag - 1
   let (frueh, spaet) := jahrDesAmtsendes geburt
-  if geburt.val.lt bestellung.val then some (min periode (Grundlagen.Datum.mk frueh 12 31).toTag, min periode (Grundlagen.Datum.mk spaet 12 31).toTag) else none
+  if geburt.val.lt bestellung.val && bestellung.val.jahr ≤ frueh then some (min periode (Grundlagen.Datum.mk frueh 12 31).toTag, min periode (Grundlagen.Datum.mk spaet 12 31).toTag) else none
 
 /-- Wer am 1. Juli 2026 bestellt wird, bleibt bis 30. Juni 2031. Wer 2028 65 wird, nur bis Ende 2028. -/
 theorem kartg_kartellanwalt_funktionsende :
     funktionsende (kt 1975 5 4) (kt 2026 7 1) = some ((kt 2031 6 30).val.toTag, (kt 2031 6 30).val.toTag) ∧ funktionsende (kt 1963 5 4) (kt 2026 7 1) = some ((kt 2028 12 31).val.toTag, (kt 2028 12 31).val.toTag) ∧ funktionsende (kt 1964 1 1) (kt 2026 7 1) = some ((kt 2028 12 31).val.toTag, (kt 2029 12 31).val.toTag) ∧
-    funktionsende (kt 2026 7 1) (kt 2026 7 1) = none := by
+    funktionsende (kt 2026 7 1) (kt 2026 7 1) = none ∧ funktionsende (kt 1960 5 4) (kt 2026 7 1) = none ∧ funktionsende (kt 1961 5 4) (kt 2026 7 1) = some ((kt 2026 12 31).val.toTag, (kt 2026 12 31).val.toTag) := by
   decide +kernel
 
 /-- Warum die Funktion vorzeitig enden soll (§ 78 Abs 2). -/
@@ -254,13 +257,6 @@ theorem kartg_verzicht_vorab :
 
 /-! ## Unionsrecht (§§ 83 bis 84) -/
 
-/-- Die Stellen in Kartellsachen. -/
-inductive Stelle where
-  | kartellgericht
-  | bundeskartellanwalt
-  | bundeswettbewerbsbehoerde
-  deriving DecidableEq, Repr
-
 /-- Was bei einem Verstoß gegen Art. 101 oder 102 AEUV zu tun ist. -/
 inductive Aufgabe where
   | entscheiden
@@ -299,14 +295,14 @@ theorem kartg_kronzeugenerklaerung_austausch :
     austausch .kommission (kt 2026 3 2) false .nein .ja = .nichtGeregelt ∧ austausch .behoerdeEuEwr (kt 2021 9 10) false .nein .nein = .ausgeschlossen ∧ austausch .behoerdeEuEwr (kt 2021 9 9) false .nein .nein = .nichtGeregelt := by
   decide
 
-/-- § 84: Darf diese Stelle gegenüber der Kommission und ausländischen Wettbewerbsbehörden Erklärungen zur Zusammenarbeit abgeben, zum Beispiel zum Schutz von Kronzeugen? Zur Bundeswettbewerbsbehörde sagt § 84 nichts.
+/-- § 84: Darf diese Stelle gegenüber der Kommission und den Wettbewerbsbehörden der anderen Mitgliedstaaten Erklärungen zur Zusammenarbeit abgeben, zum Beispiel zum Schutz von Kronzeugen? Zur Bundeswettbewerbsbehörde sagt § 84 nichts.
     * @key p84/t1 -/
-def Stelle.erklaerungen : Stelle → Ausgang
+def erklaerungen : Stelle → Ausgang
   | .bundeskartellanwalt => .besteht
-  | .kartellgericht | .bundeswettbewerbsbehoerde => .nichtGeregelt
+  | .kartellgericht | .bundeswettbewerbsbehoerde | .andere => .nichtGeregelt
 
 /-- § 84 gibt dieses Recht nur dem Bundeskartellanwalt. -/
-theorem kartg_eu_erklaerungen : [Stelle.bundeskartellanwalt, .kartellgericht, .bundeswettbewerbsbehoerde].map (·.erklaerungen) = [.besteht, .nichtGeregelt, .nichtGeregelt] := by
+theorem kartg_eu_erklaerungen : [.bundeskartellanwalt, .kartellgericht, .bundeswettbewerbsbehoerde].map erklaerungen = [.besteht, .nichtGeregelt, .nichtGeregelt] := by
   decide
 
 end AustrianLawLean.KartG.Bundeskartellanwalt

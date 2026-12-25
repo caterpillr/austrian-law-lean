@@ -48,15 +48,15 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 86 bis 96 (Justiz
 
 ## Nicht modelliert
 
-* @nicht-modelliert p86/abs1: Nur eine Anmerkung des RIS; das Gesetz trat am 1. Jänner 2006 in Kraft.
+* @nicht-modelliert p86/t1/satz1: Nur eine Anmerkung des RIS; das Gesetz trat am 1. Jänner 2006 in Kraft.
 * @nicht-modelliert p86/abs2: Verordnungen gelten frühestens mit dem Gesetz.
-* @nicht-modelliert p86/abs3/satz1, p86/abs3/satz2, p86/abs5/satz1, p86/abs5/satz2, p86/abs5/satz3, p86/abs8/satz1, p86/abs8/satz2, p86/abs10, p86/abs11/satz1, p86/abs11/satz2, p86/abs5/satz6: Tage des Inkrafttretens; sie stehen bei der jeweiligen Regel.
+* @nicht-modelliert p86/abs3/satz1, p86/abs3/satz2, p86/abs5/satz1, p86/abs5/satz2, p86/abs5/satz3, p86/abs8/satz1, p86/abs8/satz2, p86/abs10, p86/abs11/satz1, p86/abs11/satz2, p86/abs11/satz3, p86/abs11/satz4, p86/abs5/satz6: Tage des Inkrafttretens; sie stehen bei der jeweiligen Regel.
 * @nicht-modelliert p86/abs5/satz4, p86/abs5/satz5: Anpassung und Evaluierung des Betrags für die Bundeswettbewerbsbehörde.
 * @nicht-modelliert p86/abs4/satz4, p86/abs6/satz1, p86/abs6/satz2, p86/abs9/satz1, p86/abs9/satz2, p86/abs9/satz3, p86/abs9/satz4, p86/abs9/satz5: In den oben genannten Modulen gerechnet.
 * @nicht-modelliert p86/abs6/satz4: Sachverständige bleiben in einem laufenden Verfahren beeidet.
-* @nicht-modelliert p87/abs1: Nur eine Anmerkung des RIS.
+* @nicht-modelliert p87/t1/satz1: Nur eine Anmerkung des RIS.
 * @nicht-modelliert p88/abs2: Keine Aufbewahrung alter Verzeichnisse mehr.
-* @nicht-modelliert p92/abs1, p92/abs2, p93/t1/satz1, p93/t1/satz2, p94/t1, p95/t1/satz1, p95/z1, p95/z2, p95/z3, p96/t1: Weitergeltung alter Ernennungen, sprachliche Gleichbehandlung, Verweise auf die geltende Fassung, zuständige Minister, umgesetzte Richtlinie; keine Bedingung.
+* @nicht-modelliert p92/abs1/satz1, p92/abs1/satz2, p93/t1/satz1, p93/t1/satz2, p94/t1, p95/t1/satz1, p95/z1, p95/z2, p95/z3, p96/t1: Weitergeltung alter Ernennungen, sprachliche Gleichbehandlung, Verweise auf die geltende Fassung, zuständige Minister, umgesetzte Richtlinie; keine Bedingung.
 * Das KartG 1988 selbst.
 
 Keine Rechtsauskunft. Siehe README.
@@ -120,7 +120,7 @@ theorem kartg_bagatell_unterschied :
 inductive Regel where
   /-- Gemeinsame Marktbeherrschung mehrerer Unternehmen (§ 4 Abs 1a, 2 und 2a) und der Preisvergleich mit anderen Märkten (§ 5 Abs 1 Z 1). -/
   | marktbeherrschung2013
-  /-- Bemessung der Geldbuße (§ 30) in der Fassung von 2013. -/
+  /-- Bemessung der Geldbuße (§ 30) in der Fassung von 2013. Für § 37a gilt derselbe Tag, gerechnet in `KartG.Schadenersatz`. -/
   | bemessung2013
   /-- Geldbuße gegen Muttergesellschaften, Nachfolger und Verbände (§§ 29, 31) in der Fassung von 2021. -/
   | geldbusse2021
@@ -247,7 +247,7 @@ inductive Fortsetzung where
   deriving DecidableEq, Repr
 
 /-- § 90: Wie geht ein Verfahren weiter, das am 1. Jänner 2006 anhängig war?
-    * @key p90/t1, p90/z1, p90/z1/lit-a, p90/z1/lit-b, p90/z1/lit-c, p90/z1/lit-d, p90/z1/lit-e, p90/z1/lit-f, p90/z1/lit-g, p90/z1/lit-h, p90/z2, p90/z2/lit-a, p90/z2/lit-b, p90/z2/lit-c, p90/z2/lit-d, p90/z3, p90/z3/lit-a, p90/z3/lit-b -/
+    * @key p90/t1, p90/z1, p90/z1/lita, p90/z1/litb, p90/z1/litc, p90/z1/litd, p90/z1/lite, p90/z1/litf, p90/z1/litg, p90/z1/lith, p90/z2, p90/z2/lita, p90/z2/litb, p90/z2/litc, p90/z2/litd, p90/z3, p90/z3/lita, p90/z3/litb -/
 def AltesVerfahren.fortsetzung : AltesVerfahren → Fortsetzung
   | .anzeige19 | .genehmigung | .verlaengerung | .widerrufZ1 | .vertriebsbindung | .verbandsempfehlung | .anzeige60 => .nichtFortgesetzt
   | .vertragshilfe | .feststellung42a | .zusammenschluss | .geldbusse => .nachKartG1988

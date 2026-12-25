@@ -4,7 +4,7 @@ import AustrianLawLean.ZPO.UebergangRegel
 /-!
 # Kartellgericht und Kartellobergericht: Wer entscheidet? (§§ 58 bis 63 KartG)
 
-Fassung: RIS, Kartellgesetz 2005 (Gesetzesnummer `20004174`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 58 (`NOR40065843`), § 59 (`NOR40065844`), § 60 (`NOR40236049`), § 61 (`NOR40236050`), § 62 (`NOR40065847`), § 63 (`NOR40065848`).
+Fassung: RIS, Kartellgesetz 2005 (Gesetzesnummer `20004174`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 58 (`NOR40065843`), § 59 (`NOR40065844`), § 60 (`NOR40236049`), § 61 (`NOR40236050`), § 62 (`NOR40065847`), § 63 (`NOR40065848`), § 74 (`NOR40146420`).
 
 * **Kartellgericht** ist für ganz Österreich das Oberlandesgericht Wien. Darüber gibt es nur eine Instanz: den Obersten Gerichtshof als Kartellobergericht.
 * **Nicht nur Richter entscheiden:** In jedem Senat sitzen auch zwei fachkundige Laienrichter, meist einer von der Arbeiterkammer und einer von der Wirtschaftskammer.
@@ -46,6 +46,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 58 bis 63 (Justiz
 * @nicht-modelliert p58/abs1: Es gibt ein einziges Kartellgericht; keine Bedingung.
 * @nicht-modelliert p60/abs1/satz2: Die Auslastung von 50 % „soll“ nur nach Möglichkeit erreicht werden.
 * @nicht-modelliert p60/abs2, p60/abs3: Aufgaben der Geschäftsverteilung ohne Bedingung.
+* @nicht-modelliert p74/t1/satz1, p74/t1/satz2: Jährlicher Tätigkeitsbericht des Kartellobergerichts an den Justizminister; keine Bedingung.
 * Wann der Oberste Gerichtshof in einem verstärkten Senat entscheidet (§ 8 OGHG).
 
 Keine Rechtsauskunft. Siehe README.
@@ -169,7 +170,7 @@ theorem kartg_berichterstatter :
 
 /-- Was das Kartellgericht entscheidet. -/
 inductive Erledigung where
-  /-- Ein Zwischenschritt, zum Beispiel ein Beschluss über Akteneinsicht. -/
+  /-- Ein Zwischenschritt, zum Beispiel ein Beschluss darüber, ob jemand am Verfahren teilnehmen und die Akten einsehen darf (16 Ok 2/20k). -/
   | zwischenerledigung
   /-- Eine Endentscheidung, die das Gesetz ausdrücklich dem Vorsitz zuweist, zum Beispiel die Gebühr (§ 54). -/
   | vomGesetzZugewiesen

@@ -1777,6 +1777,7 @@ import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
 import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.KarenzSchutz
+import AustrianLawLean.Fragen.Kartellgericht
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Kartellschaden
 import AustrianLawLean.Fragen.Katastrophenfonds
@@ -2554,12 +2555,15 @@ import AustrianLawLean.KartG.Abstellung
 import AustrianLawLean.KartG.Amtshilfe
 import AustrianLawLean.KartG.Anmeldeschwellen
 import AustrianLawLean.KartG.AntragUndVeroeffentlichung
+import AustrianLawLean.KartG.Bundeskartellanwalt
 import AustrianLawLean.KartG.Geldbusse
 import AustrianLawLean.KartG.GeldbusseSchuldner
 import AustrianLawLean.KartG.Geltung
 import AustrianLawLean.KartG.Gerichtsgebuehren
 import AustrianLawLean.KartG.Gerichtsverfahren
+import AustrianLawLean.KartG.Kartellgericht
 import AustrianLawLean.KartG.Kartellverbot
+import AustrianLawLean.KartG.Laienrichter
 import AustrianLawLean.KartG.Marktbeherrschung
 import AustrianLawLean.KartG.NachDemZusammenschluss
 import AustrianLawLean.KartG.Pruefverfahren
@@ -2567,6 +2571,7 @@ import AustrianLawLean.KartG.SchadenBeweismittel
 import AustrianLawLean.KartG.Schadenersatz
 import AustrianLawLean.KartG.Schadensueberwaelzung
 import AustrianLawLean.KartG.SchadenVergleichVerjaehrung
+import AustrianLawLean.KartG.Uebergangsrecht
 import AustrianLawLean.KartG.Verjaehrung
 import AustrianLawLean.KartG.Vollstreckung
 import AustrianLawLean.KartG.Zusammenschluss
