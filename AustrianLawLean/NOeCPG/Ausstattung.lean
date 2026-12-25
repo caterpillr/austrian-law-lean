@@ -42,8 +42,8 @@ Keine Entscheidung zu § 6 Abs 2 NÖ CPG gefunden (siehe `NOeCPG.Errichtung`, Ab
 ## Nicht modelliert
 
 Die Trinkwassermenge (§ 6 Abs 1) und die Warm- und Kaltwasserpflicht (§ 6 Abs 2 letzter Satz) sind nur Tatfragen; die Angaben der
-Hinweistafel stehen als Liste der Punkte, ohne Prüfung ihrer Richtigkeit. Die Teilung der Duschen bei ungerader Zahl lässt der Text
-offen.
+Hinweistafel stehen als Liste der Punkte, ohne Prüfung ihrer Richtigkeit. Die Trennung der Duschen nach Geschlechtern (§ 6 Abs 3)
+ist nicht modelliert.
 
 ## Weitere Befunde
 
@@ -230,13 +230,15 @@ theorem abwasser_faelle :
 /-! ## Beleuchtung, Brandschutz, Erste Hilfe (§§ 7 Abs 1, 8, 9 Abs 1) -/
 
 /-- § 8 Abs 1 und 2: Ein Brandschutzstreifen bzw. eine Brandschutzeinrichtung ist nur geschuldet, wenn erforderlich. -/
-def brandschutzErfuellt (erforderlich vorhanden : Bool) : Bool := !erforderlich || vorhanden
+def brandschutzErfuellt (erforderlich : Wertung) (vorhanden : Bool) : Wertung :=
+  erforderlich.nicht.oder (Wertung.ofBool vorhanden)
 
 /-- § 7 Abs 1 und § 9 Abs 1: allgemein zugängliche Teile ausreichend beleuchtet, Erste-Hilfe-Einrichtungen vorhanden. -/
 def grundausstattung (beleuchtet ersteHilfe : Wertung) : Wertung := beleuchtet.und ersteHilfe
 
 theorem ausstattung_faelle :
-    brandschutzErfuellt false false = true ∧ brandschutzErfuellt true false = false ∧ brandschutzErfuellt true true = true ∧
+    brandschutzErfuellt .nein false = .ja ∧ brandschutzErfuellt .ja false = .nein ∧ brandschutzErfuellt .ja true = .ja ∧
+      brandschutzErfuellt .offen false = .offen ∧
       grundausstattung .ja .ja = .ja ∧ grundausstattung .nein .offen = .nein ∧ grundausstattung .ja .offen = .offen := by
   decide
 

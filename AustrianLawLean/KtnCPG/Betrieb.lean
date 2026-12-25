@@ -43,7 +43,8 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
 
 ## Befunde
 
-* **Drei oder fünf Jahre (`intervall_faelle`):** Für Überprüfungen, die ab 1. August 2020 anstehen, gelten fünf Jahre, vorher drei.
+* **Drei oder fünf Jahre (`intervall_faelle`):** Lief die alte Dreijahresfrist am 1. August 2020 noch (letzte Überprüfung ab 2018),
+  gelten fünf Jahre; war sie vor 2020 abgelaufen, drei; für die Überprüfung von 2017 bleibt die Spanne offen.
 * **Gefahr sperrt sofort (`sperre_bei_gefahr`):** Ein Mangel, der Sicherheit und Gesundheit gefährden kann, führt zur Sperre, gleich ob
   die Frist zur Behebung noch läuft.
 * **Ohne Bewilligung kein Behebungsauftrag (`konsenslos`):** Für einen nicht bewilligten Platz wendet das Modell § 14 nicht an.
@@ -51,8 +52,9 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
   setzt andere Leistungen als die Stellfläche voraus.
 
 **Annahmen (Lesarten):** (1) „in der Regel kurzfristig“ ist als Tatsache eingegeben (Feld `kurzfristig`). (2) Die Überprüfungsfrist
-zählt das Modell in Jahreszahlen (spätestens im Jahr `letzte + 5`, vor Beginn der Hauptsaison); ob eine Überprüfung von vor 2020 noch
-nach drei Jahren fällig wird, hängt am Übergang und bleibt eine Spanne.
+zählt das Modell in Jahreszahlen (spätestens im Jahr `letzte + 5`, vor Beginn der Hauptsaison); eine am 1. August 2020 noch laufende
+Frist verlängert sich auf fünf Jahre. (3) Die Aufzählung des § 13 Abs 2 steht unter „jedenfalls“: `mindestinhaltVorhanden` prüft nur
+die genannten Mindestpunkte, nicht ob alle „notwendigen“ Bedingungen enthalten sind.
 
 ## Nicht modelliert
 
@@ -61,7 +63,7 @@ Abs 3 (Überprüfung nach der Fertigstellungsanzeige, `KtnCPG.Verfahren`); Hinwe
 Sanitäreinrichtungen (§ 4); die Begriffe des § 1 Abs 2 bis 4 (Mobilheim, Zubehör).
 -/
 
--- Modultabelle: §§ 1 Abs 5 und 6, 5a, 12 bis 14 K-CPG, VwGH 93/06/0228 | `abstellplatz_grenze`, `pflichten_beispiele`, `platzordnung_vollstaendig_gdw`, `intervall_faelle`, `sperre_bei_gefahr`
+-- Modultabelle: §§ 1 Abs 5 und 6, 5a, 12 bis 14 K-CPG, VwGH 93/06/0228 | `abstellplatz_grenze`, `pflichten_beispiele`, `mindestinhalt_gdw`, `intervall_faelle`, `sperre_bei_gefahr`
 
 namespace AustrianLawLean.KtnCPG.Betrieb
 
@@ -223,25 +225,27 @@ structure Platzordnung where
   /-- jedem Inhaber eines Lagerplatzes ausgehändigt. -/
   ausgehaendigt : Bool
 
-/-- § 13 Abs 1 bis 3: Die Platzordnung genügt, wenn sie erlassen, angeschlagen oder ausgehändigt ist und alle Pflichtpunkte enthält. -/
-def vollstaendig (p : Platzordnung) : Bool :=
+/-- § 13 Abs 1 bis 3: Ist sie erlassen, angeschlagen oder ausgehändigt und enthält sie alle ausdrücklich genannten Punkte? Das ist
+    notwendig, nicht hinreichend (§ 13 Abs 2: „jedenfalls“). -/
+def mindestinhaltVorhanden (p : Platzordnung) : Bool :=
   p.erlassen && (p.angeschlagen || p.ausgehaendigt) && pflichtinhalte.all (fun i => p.inhalte.contains i)
 
-/-- Eine Platzordnung genügt genau dann, wenn sie erlassen, auf einem der beiden Wege bekannt gemacht und lückenlos ist. -/
-theorem platzordnung_vollstaendig_gdw (p : Platzordnung) :
-    vollstaendig p = true ↔
+/-- Der Mindestinhalt liegt genau dann vor, wenn die Platzordnung erlassen, auf einem der beiden Wege bekannt gemacht und in den
+    genannten Punkten lückenlos ist. -/
+theorem mindestinhalt_gdw (p : Platzordnung) :
+    mindestinhaltVorhanden p = true ↔
       p.erlassen = true ∧ (p.angeschlagen = true ∨ p.ausgehaendigt = true) ∧ ∀ i ∈ pflichtinhalte, i ∈ p.inhalte := by
-  simp [vollstaendig, and_assoc]
+  simp [mindestinhaltVorhanden, and_assoc]
 
 /-- Beispiel: alles drin, nur ausgehändigt. -/
 def musterOrdnung : Platzordnung :=
   { erlassen := true, inhalte := pflichtinhalte, angeschlagen := false, ausgehaendigt := true }
 
 theorem platzordnung_beispiele :
-    vollstaendig musterOrdnung = true ∧ vollstaendig { musterOrdnung with ausgehaendigt := false, angeschlagen := true } = true ∧
-      vollstaendig { musterOrdnung with ausgehaendigt := false } = false ∧
-      vollstaendig { musterOrdnung with erlassen := false } = false ∧
-      vollstaendig { musterOrdnung with inhalte := [.anmeldung, .entgelt, .benuetzung, .laerm, .ruhezeiten, .hoechstzahl,
+    mindestinhaltVorhanden musterOrdnung = true ∧ mindestinhaltVorhanden { musterOrdnung with ausgehaendigt := false, angeschlagen := true } = true ∧
+      mindestinhaltVorhanden { musterOrdnung with ausgehaendigt := false } = false ∧
+      mindestinhaltVorhanden { musterOrdnung with erlassen := false } = false ∧
+      mindestinhaltVorhanden { musterOrdnung with inhalte := [.anmeldung, .entgelt, .benuetzung, .laerm, .ruhezeiten, .hoechstzahl,
         .gesperrteFlaechen, .brandfall] } = false := by
   decide
 
@@ -255,18 +259,18 @@ inductive Faellig where
   | offen (frueh spaet : Nat)
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 1: letzte Überprüfung im Jahr `letzte`. Ab 2020 fünf Jahre. Liegt auch das Ende der alten Dreijahresfrist vor 2020, gilt
-    sie; liegt die letzte Überprüfung vor 2020 und das Ende danach, ist offen, ob drei oder fünf Jahre gelten (das Jahr 2020 selbst
-    ist wegen des Stichtags 1. August offen). `none`: Überprüfung vor 2012 (Fassung davor nicht gelesen). -/
+/-- § 14 Abs 1: letzte Überprüfung im Jahr `letzte`. Endete die alte Dreijahresfrist vor 2020, gilt sie. Lief sie am 1. August 2020
+    noch (ab 2018), gelten fünf Jahre. 2017: Die Frist endete 2020, vor oder nach dem Stichtag, offen. `none`: Überprüfung vor 2012 (Fassung davor nicht gelesen). -/
 def pruefIntervall (letzte : Nat) : Option Faellig :=
   if letzte < 2012 then none
   else if letzte + 3 < 2020 then some (.bis (letzte + 3))
-  else if letzte < 2021 then some (.offen (letzte + 3) (letzte + 5))
+  else if letzte < 2018 then some (.offen (letzte + 3) (letzte + 5))
   else some (.bis (letzte + 5))
 
 theorem intervall_faelle :
     pruefIntervall 2011 = none ∧ pruefIntervall 2012 = some (.bis 2015) ∧ pruefIntervall 2016 = some (.bis 2019) ∧
-      pruefIntervall 2017 = some (.offen 2020 2022) ∧ pruefIntervall 2020 = some (.offen 2023 2025) ∧
+      pruefIntervall 2017 = some (.offen 2020 2022) ∧ pruefIntervall 2018 = some (.bis 2023) ∧
+      pruefIntervall 2020 = some (.bis 2025) ∧
       pruefIntervall 2021 = some (.bis 2026) := by
   decide
 
@@ -278,6 +282,8 @@ inductive Massnahme where
   | auftrag
   /-- Behebungsauftrag und Sperre bis zur Behebung -/
   | auftragUndSperre
+  /-- Sperre wegen versäumten Auftrags, ohne neue Beanstandung -/
+  | sperre
   /-- § 14 gilt nicht: nicht bewilligter Platz (§ 15 Abs 2) -/
   | nichtAnwendbar
   deriving DecidableEq, Repr
@@ -293,21 +299,22 @@ structure Befund where
   /-- früherer Behebungsauftrag nicht oder nicht fristgerecht erfüllt. -/
   auftragVersaeumt : Bool
 
-/-- § 14 Abs 2 (VwGH 93/06/0228 zum Bewilligungserfordernis). -/
+/-- § 14 Abs 2 (VwGH 93/06/0228 zum Bewilligungserfordernis). Ein gefährdender Mangel ist selbst Grund zur Beanstandung. -/
 def massnahme (b : Befund) : Massnahme :=
   if !b.bewilligt then .nichtAnwendbar
-  else if b.auftragVersaeumt || (b.beanstandung && b.gefahr) then .auftragUndSperre
+  else if b.gefahr then .auftragUndSperre
+  else if b.auftragVersaeumt then (if b.beanstandung then .auftragUndSperre else .sperre)
   else if b.beanstandung then .auftrag
   else .keine
 
 /-- § 14 Abs 2 Satz 2: Bei Gefahr ist zu sperren. -/
-theorem sperre_bei_gefahr (b : Befund) (hb : b.bewilligt = true) (h : b.beanstandung = true) (g : b.gefahr = true) :
+theorem sperre_bei_gefahr (b : Befund) (hb : b.bewilligt = true) (g : b.gefahr = true) :
     massnahme b = .auftragUndSperre := by
   unfold massnahme
-  simp [hb, h, g]
+  simp [hb, g]
 
 example : massnahme { bewilligt := true, beanstandung := true, gefahr := true, auftragVersaeumt := false } = .auftragUndSperre :=
-  sperre_bei_gefahr _ rfl rfl rfl
+  sperre_bei_gefahr _ rfl rfl
 
 theorem konsenslos :
     massnahme { bewilligt := false, beanstandung := true, gefahr := true, auftragVersaeumt := false } = .nichtAnwendbar := by
@@ -315,8 +322,9 @@ theorem konsenslos :
 
 theorem massnahme_faelle :
     massnahme { bewilligt := true, beanstandung := true, gefahr := false, auftragVersaeumt := false } = .auftrag ∧
-      massnahme { bewilligt := true, beanstandung := false, gefahr := false, auftragVersaeumt := true } = .auftragUndSperre ∧
-      massnahme { bewilligt := true, beanstandung := false, gefahr := true, auftragVersaeumt := false } = .keine := by
+      massnahme { bewilligt := true, beanstandung := false, gefahr := false, auftragVersaeumt := true } = .sperre ∧
+      massnahme { bewilligt := true, beanstandung := true, gefahr := false, auftragVersaeumt := true } = .auftragUndSperre ∧
+      massnahme { bewilligt := true, beanstandung := false, gefahr := false, auftragVersaeumt := false } = .keine := by
   decide
 
 end AustrianLawLean.KtnCPG.Betrieb

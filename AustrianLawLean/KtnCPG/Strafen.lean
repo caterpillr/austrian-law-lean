@@ -38,7 +38,7 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
 * VwGH 2011/06/0159, ECLI:AT:VWGH:2011:2011060159.X01: Ein Parkplatz für Mobilheime, dessen Verweildauer durch ein Campierverbot
   begrenzt ist und dem die typische Ausstattung fehlt, ist kein Campingplatz; »Da aber die Qualifikation einer Grundfläche als
   Campingplatz Voraussetzung für eine Sperre gemäß § 15 Abs. 2 erster Satz Krnt CampingplatzG 1970 ist, erfolgte demgemäß die Sperre
-  zu Unrecht.« (Eingabe `istCampingplatz` von `sperreOhneErlaubnis`).
+  zu Unrecht.« (Eingabe `einordnung` von `sperreOhneErlaubnis`).
 
 ## Befunde
 
@@ -75,7 +75,8 @@ open AustrianLawLean.Grundlagen.Fristende (Ende argKalender Regel)
 inductive Tat where
   /-- lit a: Campingplatz für `gaeste` Campinggäste ohne Bewilligung errichtet -/
   | errichtetOhneBewilligung (gaeste : Nat)
-  /-- lit a: Abstellplatz vor Anzeige in Betrieb genommen -/
+  /-- lit a: Abstellplatz vor Anzeige in Betrieb genommen (Tattag: Inbetriebnahme; ein am 1. August 2020 schon betriebener Platz
+      wurde nicht neu in Betrieb genommen) -/
   | abstellplatzOhneAnzeige
   /-- lit b: Gäste über die Höchstzahl aufgenommen (`gaeste` statt höchstens `hoechstzahl`) -/
   | ueberHoechstzahl (gaeste hoechstzahl : Nat)
@@ -146,16 +147,45 @@ theorem verjaehrung_beispiele :
 
 /-! ## Sperren (§ 15 Abs 2) -/
 
-/-- § 15 Abs 2 Satz 1: Sperre eines ohne Bewilligung oder Anzeige betriebenen Platzes. `istCampingplatz` ist die Vorfrage, ob die Fläche
-    überhaupt ein Campingplatz ist (VwGH 2011/06/0159). `erlaubtOderNichtPflichtig`: bewilligt bzw. angezeigt, oder gar nicht
-    bewilligungs- oder anzeigepflichtig. -/
-def sperreOhneErlaubnis (istCampingplatz : Wertung) (betrieben erlaubtOderNichtPflichtig : Bool) : Wertung :=
-  istCampingplatz.und (Wertung.ofBool (betrieben && !erlaubtOderNichtPflichtig))
+/-- Die zwei Arten von Plätzen. -/
+inductive Platzart where
+  /-- Campingplatz -/
+  | campingplatz
+  /-- Abstellplatz für motorisierte mobile Unterkünfte -/
+  | abstellplatz
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 2 Satz 1: Sperre eines ohne Bewilligung bzw. Anzeige betriebenen Platzes. `einordnung` ist die Vorfrage, ob die Fläche
+    ein Campingplatz (VwGH 2011/06/0159) bzw. ein Abstellplatz nach § 1 Abs 6 ist. `erlaubtOderNichtPflichtig`: bewilligt bzw.
+    angezeigt, oder gar nicht bewilligungs- oder anzeigepflichtig. `altbestand`: Abstellplatz, der am 1. August 2020 schon bestand;
+    bis 2. November 2020 lief die Anzeigefrist (Art II Abs 2), dann offen. `none` vor dem 1. Oktober 2011. -/
+def sperreOhneErlaubnis (platz : Platzart) (stichtag : Datum) (einordnung : Wertung)
+    (betrieben erlaubtOderNichtPflichtig altbestand : Bool) : Option Wertung :=
+  if Datum.lt stichtag ⟨2011, 10, 1⟩ then none
+  else
+    let grund := einordnung.und (Wertung.ofBool (betrieben && !erlaubtOderNichtPflichtig))
+    some <| match platz with
+      | .campingplatz => grund
+      | .abstellplatz =>
+        if Datum.lt stichtag ⟨2020, 8, 1⟩ then .nein
+        else if altbestand && Datum.le stichtag ⟨2020, 11, 2⟩ then grund.und .offen
+        else grund
 
 theorem sperre_vorfrage :
-    sperreOhneErlaubnis .ja true false = .ja ∧ sperreOhneErlaubnis .nein true false = .nein ∧
-      sperreOhneErlaubnis .offen true false = .offen ∧ sperreOhneErlaubnis .offen false false = .nein ∧
-      sperreOhneErlaubnis .ja true true = .nein := by
+    sperreOhneErlaubnis .campingplatz ⟨2026, 7, 1⟩ .ja true false false = some .ja ∧
+      sperreOhneErlaubnis .campingplatz ⟨2026, 7, 1⟩ .nein true false false = some .nein ∧
+      sperreOhneErlaubnis .campingplatz ⟨2026, 7, 1⟩ .offen true false false = some .offen ∧
+      sperreOhneErlaubnis .campingplatz ⟨2026, 7, 1⟩ .offen false false false = some .nein ∧
+      sperreOhneErlaubnis .campingplatz ⟨2026, 7, 1⟩ .ja true true false = some .nein ∧
+      sperreOhneErlaubnis .campingplatz ⟨2011, 9, 30⟩ .ja true false false = none := by
+  decide
+
+theorem sperre_abstellplatz :
+    sperreOhneErlaubnis .abstellplatz ⟨2026, 7, 1⟩ .ja true false false = some .ja ∧
+      sperreOhneErlaubnis .abstellplatz ⟨2020, 7, 31⟩ .ja true false false = some .nein ∧
+      sperreOhneErlaubnis .abstellplatz ⟨2020, 9, 1⟩ .ja true false true = some .offen ∧
+      sperreOhneErlaubnis .abstellplatz ⟨2020, 11, 3⟩ .ja true false true = some .ja ∧
+      sperreOhneErlaubnis .abstellplatz ⟨2020, 9, 1⟩ .ja true false false = some .ja := by
   decide
 
 /-- § 15 Abs 2 Satz 2: dreimal wegen § 12 Abs 3 bestraft (`bestrafungen` sind die zählenden Bestrafungen); gesperrt bis zur Behebung
@@ -169,14 +199,6 @@ theorem sperre_dreimal :
   decide
 
 /-! ## Mitwirkung der Bundespolizei (§ 17) -/
-
-/-- Die zwei Arten von Plätzen. -/
-inductive Platzart where
-  /-- Campingplatz -/
-  | campingplatz
-  /-- Abstellplatz für motorisierte mobile Unterkünfte -/
-  | abstellplatz
-  deriving DecidableEq, Repr
 
 /-- § 17 Abs 1 bis 3: Muss die Bundespolizei mitwirken? Nach Abs 1 nur bei der Ahndung der Errichtung ohne Bewilligung (lit a). -/
 def polizeiAhndung (platz : Platzart) (t : Tat) : Bool :=

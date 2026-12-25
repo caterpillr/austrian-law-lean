@@ -54,8 +54,9 @@ nach § 4 (§ 11 Abs 1 Z 2: „vor Feststellung nach § 4“) ist eine Eingabe.
 
 ## Nicht modelliert
 
-§ 2 Abs 1 (eigener Wirkungsbereich); § 3 Abs 2 (§ 15 Abs 3 bis 7 NÖ Bauordnung 2014 sinngemäß, früher § 15 Abs 3 bis 5 der
-Bauordnung 1996: Prüfung, Untersagung, Fristen); die Zuständigkeit vor 2026 (§ 2 NÖ Bauordnung 1996); § 13 (Inkrafttreten 1999).
+§ 2 Abs 1 (eigener Wirkungsbereich); § 3 Abs 2 (das Anzeigeverfahren: „§ 15 Abs. 3 bis 7 der NÖ Bauordnung 2014“ sinngemäß, früher
+§ 15 Abs 3 bis 5 der Bauordnung 1996). Der heute geltende § 15 NÖ Bauordnung 2014 (`LNO40085453`, Fassung vom 25. Dezember 2026) hat
+keine Absätze; wohin der Verweis heute führt, ist hier nicht geklärt; die Zuständigkeit vor 2026 (§ 2 NÖ Bauordnung 1996); § 13 (Inkrafttreten 1999).
 -/
 
 -- Modultabelle: §§ 2 bis 4, 12 Abs 3 NÖ CPG | `anzeige_stichtag`, `anzeige_sonntag`, `unterlagen_faelle`, `betrieb_vor_feststellung`
@@ -133,14 +134,15 @@ inductive Behoerde where
   | magistrat
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2: die zuständige Behörde; `none` vor dem 1. Jänner 2026 (Verweis auf die Bauordnung 1996, nicht modelliert). -/
-def behoerde (stichtag : Datum) (statutarstadt : Bool) : Option Behoerde :=
-  if Datum.lt stichtag ⟨2026, 1, 1⟩ then none
+/-- § 2 Abs 2: die zuständige Behörde; `none` vor dem 1. Jänner 2026 (Verweis auf die Bauordnung 1996, nicht modelliert) und in
+    damals anhängigen Verfahren (`altverfahren`, § 12 Abs 3 Satz 2). -/
+def behoerde (stichtag : Datum) (statutarstadt altverfahren : Bool) : Option Behoerde :=
+  if Datum.lt stichtag ⟨2026, 1, 1⟩ || altverfahren then none
   else some (if statutarstadt then .magistrat else .buergermeister)
 
 theorem behoerde_faelle :
-    behoerde ⟨2026, 1, 1⟩ false = some .buergermeister ∧ behoerde ⟨2026, 1, 1⟩ true = some .magistrat ∧
-      behoerde ⟨2025, 12, 31⟩ false = none := by
+    behoerde ⟨2026, 1, 1⟩ false false = some .buergermeister ∧ behoerde ⟨2026, 1, 1⟩ true false = some .magistrat ∧
+      behoerde ⟨2025, 12, 31⟩ false false = none ∧ behoerde ⟨2026, 3, 1⟩ false true = none := by
   decide
 
 /-! ## Fertigstellung (§ 4) -/
@@ -157,22 +159,25 @@ structure Fertigstellung where
 /-- § 4 Abs 1: Ist die Anzeige der Fertigstellung noch geschuldet? -/
 def anzeigeGeschuldet (f : Fertigstellung) : Bool := f.abgeschlossen && !f.angezeigt
 
-/-- § 11 Abs 1 Z 2: Betreiben vor der Feststellung nach § 4 ist strafbar. -/
-def betriebStrafbar (f : Fertigstellung) : Bool := !f.festgestellt
+/-- § 11 Abs 1 Z 2: Betreiben vor der Feststellung nach § 4 ist strafbar. Für einen Altbestand aus der Zeit vor dem Gesetz, der
+    nie eine solche Feststellung hatte (`altbestand`), sagt der Text nichts: `offen`. -/
+def betriebStrafbar (f : Fertigstellung) (altbestand : Bool) : Wertung :=
+  if f.festgestellt then .nein else if altbestand then .offen else .ja
 
 /-- § 4 und § 11 Abs 1 Z 2: Die Anzeige allein erlaubt den Betrieb nicht. -/
 theorem betrieb_vor_feststellung (f : Fertigstellung) (h : f.festgestellt = false) (a : Bool) :
-    betriebStrafbar { f with angezeigt := a } = true := by
+    betriebStrafbar { f with angezeigt := a } false = .ja := by
   simp [betriebStrafbar, h]
 
-example : betriebStrafbar { abgeschlossen := true, angezeigt := true, festgestellt := false } = true :=
+example : betriebStrafbar { abgeschlossen := true, angezeigt := true, festgestellt := false } false = .ja :=
   betrieb_vor_feststellung { abgeschlossen := true, angezeigt := false, festgestellt := false } rfl true
 
 theorem fertigstellung_faelle :
     anzeigeGeschuldet { abgeschlossen := true, angezeigt := false, festgestellt := false } = true ∧
       anzeigeGeschuldet { abgeschlossen := false, angezeigt := false, festgestellt := false } = false ∧
       anzeigeGeschuldet { abgeschlossen := true, angezeigt := true, festgestellt := false } = false ∧
-      betriebStrafbar { abgeschlossen := true, angezeigt := true, festgestellt := true } = false := by
+      betriebStrafbar { abgeschlossen := true, angezeigt := true, festgestellt := true } false = .nein ∧
+      betriebStrafbar { abgeschlossen := true, angezeigt := false, festgestellt := false } true = .offen := by
   decide
 
 /-- § 4 Abs 3: Ist der Platz nicht anzeigegemäß ausgeführt, ist die gesetzmäßige Herstellung zu verfügen. -/
