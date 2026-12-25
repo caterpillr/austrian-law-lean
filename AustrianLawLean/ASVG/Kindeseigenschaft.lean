@@ -36,12 +36,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Enkel haben keinen Anspruch auf Waisenpension (§ 260 nennt nur Z 1 bis 4).
 * Ab 27 bleibt in der Krankenversicherung nur, wer erwerbsunfähig oder (höchstens 24 Monate lang) erwerbslos ist
   (`ab27_nur_z2`); bei der Waisenpension nur die Erwerbsunfähigkeit (`ab27_waisenpension_nur_erwerbsunfaehig`).
+* Monate der Erwerbslosigkeit, die zum Alter nicht passen, beantwortet das Modul nicht (`unmoegliche_monate`).
+
+## Rechtsprechung
+
+* **OGH RS0085125** (`ECLI:AT:OGH0002:1988:RS0085125`): »Die Kindeseigenschaft besteht bei einer Berufsausbildung nur dann über die Vollendung des achtzehnten Lebensjahres hinaus weiter, wenn im Rahmen der Ausbildung kein oder nur ein geringer, die Selbsterhaltungsfähigkeit nicht sicherndes Entgelt bezogen wird«. Der Satz betrifft § 252 (Waisenpension); im Feld `ausbildung` ist er vom Anwender zu berücksichtigen.
+* **OGH RS0124265** (`ECLI:AT:OGH0002:2008:RS0124265`): »Das vollendete 27. Lebensjahr stellt für den Anspruch auf Waisenpension eine Altershöchstgrenze dar.« Auch Präsenz- oder Zivildienst verlängert nicht. Der Rechtssatz steht zu § 252 Abs 2 Z 1; die Erwerbsunfähigkeit (Z 3) hat nach dem Wortlaut keine Altersgrenze.
 
 ## Nicht modelliert
 
 * Die Voraussetzungen des § 123 Abs 1 und 2 (Aufenthalt im Inland, keine eigene Versicherung, Kreis der Angehörigen,
-  Hausgemeinschaft) und Abs 9 und 10; die Pensionsvoraussetzungen der Waisenpension (Wartezeit, Tod der versicherten Person);
+  Hausgemeinschaft) und Abs 10; die Pensionsvoraussetzungen der Waisenpension (Wartezeit, Tod der versicherten Person);
   § 252 Abs 3 (Wiederaufleben). Diese sind angenommen.
+* Ob eine Ausbildung ein die Selbsterhaltung sicherndes Entgelt bringt (RS0085125), rechnet das Modul nicht; die Wertung `ausbildung`
+  ist bei der Waisenpension dann mit `nein` anzugeben.
 * Das Alter ist die Zahl der vollendeten Lebensjahre; an welchem Tag ein Jahr vollendet ist, rechnet das Modul nicht.
 
 Keine Rechtsauskunft. Siehe README.
@@ -56,8 +64,8 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10008147/p123/abs7: Haushaltsführende Angehörige, keine Kinder.
 * @nicht-modelliert 10008147/p123/abs7a: Pflegende Angehörige.
 * @nicht-modelliert 10008147/p123/abs8: Ermächtigung an die Satzung.
-* @nicht-modelliert 10008147/p123/abs9: Ausschlüsse nach Berufsgruppen; angenommen, dass keiner vorliegt.
-* @nicht-modelliert 10008147/p123/abs10: Weiterer Ausschluss; angenommen, dass er nicht greift.
+* @nicht-modelliert 10008147/p123/abs9: Ausschlüsse nach Berufsgruppen, die für Kinder nicht gelten (nur Abs 2 Z 1 und Abs 7, 7a, 8).
+* @nicht-modelliert 10008147/p123/abs10: Ausschluss bei Erwerbstätigkeit im Ausland oder Pension daraus; angenommen, dass keine vorliegt.
 * @nicht-modelliert 10008147/p123/abs11: Weitere Pflegekinder.
 * @nicht-modelliert 10008147/p252/abs3: Wiederaufleben der Kindeseigenschaft.
 -/
@@ -73,7 +81,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 structure Kind where
   /-- Alter in vollendeten Lebensjahren. -/
   alter : Nat
-  /-- Schul- oder Berufsausbildung, die die Arbeitskraft überwiegend beansprucht. -/
+  /-- Schul- oder Berufsausbildung, die die Arbeitskraft überwiegend beansprucht. Bei der Waisenpension nur ohne die
+  Selbsterhaltung sicherndes Entgelt (OGH RS0085125). -/
   ausbildung : Wertung
   /-- Das Kind besucht eine im § 3 StudFG genannte Einrichtung. -/
   hochschule : Bool
@@ -86,13 +95,20 @@ structure Kind where
 def ausbildungsGrund (k : Kind) : Wertung :=
   und (ofBool (decide (k.alter < 27))) (und k.ausbildung (if k.hochschule then k.beihilfeOderZielstrebig else ja))
 
+/-- Können `m` Monate Erwerbslosigkeit seit dem 18. Geburtstag oder dem Ausbildungsende (spätestens dem 27. Geburtstag) zum Alter
+passen? Unter 18 kommt es nicht darauf an. -/
+def monatePassen (alter m : Nat) : Bool :=
+  decide (alter < 18) || (decide (m < 12 * (alter - 17)) && decide (12 * (alter - 27) ≤ m))
+
 /-- § 123 Abs 4 ASVG: Gilt das Kind (Enkel) als Angehöriger? `erwerbslos`: seit dem 18. Geburtstag oder dem Ausbildungsende
 erwerbslos; `monateErwerbslos`: Monate seit diesem Zeitpunkt; `euProgramm`: Teilnahme an einem Mobilitätsprogramm der EU.
+`none`: Die Angaben zur Erwerbslosigkeit passen nicht zum Alter (`monatePassen`).
     @key 10008147/p123/abs4 -/
-def angehoerig (k : Kind) (erwerbslos : Wertung) (monateErwerbslos : Nat) (euProgramm : Wertung) : Wertung :=
-  if k.alter < 18 then ja
-  else oder (ausbildungsGrund k) (oder k.erwerbsunfaehig
-    (oder (und erwerbslos (ofBool (decide (monateErwerbslos < 24)))) (und (ofBool (decide (k.alter < 27))) euProgramm)))
+def angehoerig (k : Kind) (erwerbslos : Wertung) (monateErwerbslos : Nat) (euProgramm : Wertung) : Option Wertung :=
+  if erwerbslos ≠ nein && !monatePassen k.alter monateErwerbslos then none
+  else if k.alter < 18 then some ja
+  else some (oder (ausbildungsGrund k) (oder k.erwerbsunfaehig
+    (oder (und erwerbslos (ofBool (decide (monateErwerbslos < 24)))) (und (ofBool (decide (k.alter < 27))) euProgramm))))
 
 /-- § 252 Abs 1 und 2 ASVG: Besteht die Kindeseigenschaft in der Pensionsversicherung? `freiwilligendienst`: Freiwilliges
 Sozialjahr, Umweltschutzjahr, Gedenkdienst oder Friedens- und Sozialdienst im Ausland.
@@ -111,8 +127,9 @@ def waisenpension (k : Kind) (enkel antrag : Bool) (freiwilligendienst : Wertung
   else und (ofBool antrag) (kindeseigenschaft k freiwilligendienst)
 
 /-- Bis zum 18. Geburtstag ist das Kind ohne weitere Voraussetzung Angehöriger. -/
-theorem unter18_angehoerig (k : Kind) (h : k.alter < 18) (e : Wertung) (m : Nat) (p : Wertung) : angehoerig k e m p = ja := by
-  simp [angehoerig, h]
+theorem unter18_angehoerig (k : Kind) (h : k.alter < 18) (e : Wertung) (m : Nat) (p : Wertung) :
+    angehoerig k e m p = some ja := by
+  simp [angehoerig, monatePassen, h]
 
 /-- Bis zum 18. Geburtstag braucht die Waisenpension keinen besonderen Antrag (Enkel ausgenommen). -/
 theorem unter18_waisenpension (k : Kind) (h : k.alter < 18) (a : Bool) (f : Wertung) : waisenpension k false a f = ja := by
@@ -130,25 +147,39 @@ theorem unter18_kind_enkel_keine_waisenpension :
     kindeseigenschaft (ohneGrund 17) nein = ja ∧ waisenpension (ohneGrund 17) true true nein = nein := by decide
 
 theorem ab18_ohne_grund_weg :
-    angehoerig (ohneGrund 17) nein 0 nein = ja ∧ angehoerig (ohneGrund 18) nein 0 nein = nein ∧
+    angehoerig (ohneGrund 17) nein 0 nein = some ja ∧ angehoerig (ohneGrund 18) nein 0 nein = some nein ∧
     waisenpension (ohneGrund 18) false true nein = nein ∧ waisenpension (ohneGrund 17) false false nein = ja := by decide
 
 theorem ausbildung_bis_27 :
-    angehoerig (lernend 26) nein 0 nein = ja ∧ angehoerig (lernend 27) nein 0 nein = nein ∧
+    angehoerig (lernend 26) nein 0 nein = some ja ∧ angehoerig (lernend 27) nein 0 nein = some nein ∧
     waisenpension (lernend 26) false true nein = ja ∧ waisenpension (lernend 27) false true nein = nein ∧
     waisenpension (lernend 26) false false nein = nein := by decide
 
+/-- Monate, die zum Alter nicht passen, werden nicht beantwortet: mit 50 sind fünf Monate seit dem 27. Geburtstag zu wenig,
+mit 20 sind vier Jahre zu viel. -/
+theorem unmoegliche_monate :
+    angehoerig (ohneGrund 50) ja 5 nein = none ∧ angehoerig (ohneGrund 20) ja 48 nein = none ∧
+    angehoerig (ohneGrund 20) ja 35 nein = some nein ∧ angehoerig (ohneGrund 28) ja 12 nein = some ja ∧
+    angehoerig (ohneGrund 50) nein 0 nein = some nein := by decide
+
+/-- Die Grenzen der möglichen Monate: mit 20 höchstens 35 seit dem 18. Geburtstag, mit 28 oder 50 mindestens die vollen Jahre seit
+dem 27. -/
+theorem monatePassen_grenzen :
+    monatePassen 20 35 = true ∧ monatePassen 20 36 = false ∧ monatePassen 18 11 = true ∧ monatePassen 18 12 = false ∧
+    monatePassen 28 12 = true ∧ monatePassen 28 11 = false ∧ monatePassen 50 276 = true ∧ monatePassen 50 275 = false ∧
+    monatePassen 17 999 = true := by decide
+
 /-- Erwerbslos: höchstens 24 Monate, und nur in der Krankenversicherung. -/
-theorem erwerbslos_24_monate :
-    angehoerig (ohneGrund 20) ja 23 nein = ja ∧ angehoerig (ohneGrund 20) ja 24 nein = nein := by decide
+theorem erwerbslos_24_monate_asvg :
+    angehoerig (ohneGrund 20) ja 23 nein = some ja ∧ angehoerig (ohneGrund 20) ja 24 nein = some nein := by decide
 
 /-- Ab 27 trägt in der Krankenversicherung nur noch Z 2 (erwerbsunfähig oder kurz erwerbslos). -/
-theorem ab27_nur_z2 (k : Kind) (h : 27 ≤ k.alter) (e : Wertung) (m : Nat) (p : Wertung) :
-    angehoerig k e m p = oder k.erwerbsunfaehig (und e (ofBool (decide (m < 24)))) := by
+theorem ab27_nur_z2 (k : Kind) (h : 27 ≤ k.alter) (e : Wertung) (m : Nat) (p : Wertung) (hm : monatePassen k.alter m = true) :
+    angehoerig k e m p = some (oder k.erwerbsunfaehig (und e (ofBool (decide (m < 24))))) := by
   have h1 : ¬ k.alter < 18 := by omega
   have h2 : ¬ k.alter < 27 := by omega
   unfold angehoerig ausbildungsGrund
-  simp only [h1, h2, ite_false, decide_false]
+  simp only [hm, Bool.not_true, Bool.and_false, Bool.false_eq_true, h1, h2, ite_false, decide_false]
   cases k.erwerbsunfaehig <;> cases e <;> cases p <;> cases (ofBool (decide (m < 24))) <;> rfl
 
 /-- Ab 27 trägt bei der Waisenpension nur die Erwerbsunfähigkeit. -/

@@ -38,7 +38,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §1363"` (17 T
 * § 1367 sagt „von dem Erben die verfallene Schuld“: ob die Einmahnung bei jedem von mehreren Erben nötig ist, sagt der Wortlaut nicht; das Modell nimmt die Einmahnung beim Erben als Eingabe.
 
 ### § 1367: Bürge und Zahler
-**Art:** Spannung
+**Art:** Höchstgericht
 
 **Wortlaut:** § 1367 (`NOR12019112`) nimmt nur den durch Hypothek oder Faustpfand befestigten Vertrag aus. Vom „Bürgen und Zahler“ (§ 1357) sagt er nichts.
 

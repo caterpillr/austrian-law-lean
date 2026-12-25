@@ -73,7 +73,92 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/WrWWPG/Anzeige.lean"
+        "AustrianLawLean/WrWWPG/Anzeige.lean",
+        "AustrianLawLean/WrWWPG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40005157",
+      "hash": "sha256:23eb6c9114f0f87b5b4fab9b7ed193f12db6f2844ecaa3f159dd6b2bb0f717d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Bewohner.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40005158",
+      "hash": "sha256:a338abdbbc5f6217262b1fdc0e5f96c6f471662fa85530e09636d168091b9a4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Bewohner.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40005159",
+      "hash": "sha256:f8dacc88a68094923136f2d5c73cb0b37c7ad4004ec3795d9bf61f34c13d5e36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Bewohner.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40012846",
+      "hash": "sha256:e86d432f6c50e0dc763ef3e17ae6d0fafdc3349e2aa6754f6385886d8cbf3b70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Bewohner.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40005172",
+      "hash": "sha256:b474228bd284d67f33b951d20045f249d81f2e76a7689f850efd71e16c511b65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Bewohner.lean"
+      ]
+    },
+    {
+      "kurz": "WWPG",
+      "land": "Wien",
+      "gesetzesnummer": "20000277",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40005180",
+      "hash": "sha256:b02d640fd317f0f3fdad456c1d4feda3b4e3cb24275c4f614865af8a354bcc3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWWPG/Bewohner.lean"
       ]
     }
   ]

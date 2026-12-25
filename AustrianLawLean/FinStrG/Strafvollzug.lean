@@ -76,7 +76,7 @@ namespace AustrianLawLean.FinStrG.Strafvollzug
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebungBao)
 open Geltung (seit)
 open Untersuchungshaft (Haftgruende Sicherheitslage)
 
@@ -110,10 +110,10 @@ def leistungsstand (ersatzfreiheitsstrafe : Bool) (aufforderung erklaerung : Dat
   let danach := Leistungsstand.antrittBis (Datum.ofTag (bis.toTag + ((antrittBis aufforderung).toTag - erklaerung.toTag)))
   if !ersatzfreiheitsstrafe then .nichtVorgesehen
   else if Datum.lt erklaerung aufforderung || Datum.lt heute erklaerung then .offen
-  else match rechtzeitigMitOderOhneVerschiebung (antrittBis aufforderung) erklaerung with
+  else match rechtzeitigMitOderOhneVerschiebungBao (antrittBis aufforderung) erklaerung with
     | .nein => .verspaetet
     | .offen => .offen
-    | .ja => match einigung.filter (Datum.le · heute), rechtzeitigMitOderOhneVerschiebung bis ((einigung.filter (Datum.le · heute)).getD heute) with
+    | .ja => match einigung.filter (Datum.le · heute), rechtzeitigMitOderOhneVerschiebungBao bis ((einigung.filter (Datum.le · heute)).getD heute) with
       | some _, .ja => .aufgeschoben
       | none, .ja => .einvernehmenBis bis
       | _, .offen => .offen
@@ -191,7 +191,7 @@ def schritt (l : Lage) : Schritt :=
     | none, .nein => .auffordern
     | none, .offen => .offen
     | some z, f =>
-      let bis (ende : Datum) : Schritt := match rechtzeitigMitOderOhneVerschiebung ende l.heute with
+      let bis (ende : Datum) : Schritt := match rechtzeitigMitOderOhneVerschiebungBao ende l.heute with
         | .nein => .vorfuehren
         | .offen => .offen
         | .ja => if f = .nein then .fristLaeuft else .offen
@@ -335,7 +335,7 @@ theorem ohne_einigung_kein_aufschub (e : Bool) (auf erkl heute : Datum) (v g : W
     leistungsstand e auf erkl none heute ≠ .aufgeschoben ∧ leistungsfolge (leistungsstand e auf erkl none heute) v g ≠ .widerrufen ∧ leistungsfolge (leistungsstand e auf erkl none heute) v g ≠ .verlaengern := by
   have h : leistungsstand e auf erkl none heute ≠ .aufgeschoben := by
     simp only [leistungsstand, Option.filter_none, Option.getD_none]
-    cases e <;> cases (Datum.lt erkl auf || Datum.lt heute erkl) <;> cases rechtzeitigMitOderOhneVerschiebung (antrittBis auf) erkl <;> cases rechtzeitigMitOderOhneVerschiebung (antrittBis erkl) heute <;> simp
+    cases e <;> cases (Datum.lt erkl auf || Datum.lt heute erkl) <;> cases rechtzeitigMitOderOhneVerschiebungBao (antrittBis auf) erkl <;> cases rechtzeitigMitOderOhneVerschiebungBao (antrittBis erkl) heute <;> simp
   refine ⟨h, ?_, ?_⟩ <;> (unfold leistungsfolge; (repeat' split) <;> simp_all)
 
 /-! ## Aufschub von Amts wegen (§ 176) -/

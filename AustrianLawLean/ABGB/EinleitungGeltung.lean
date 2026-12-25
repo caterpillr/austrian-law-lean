@@ -96,7 +96,8 @@ inductive LesartKenntnis where
 def gesetzGiltUnabhaengigVonKenntnis (kundgemacht : Bool) (_kenntnis : Bool) : Bool := kundgemacht
 
 /-- Ist dem Betroffenen die Unkenntnis des gehörig kundgemachten Gesetzes vorzuwerfen? `erkennbar`: Die Gesetzeslage war ihm trotz
-    zumutbarer Aufmerksamkeit erkennbar. -/
+    zumutbarer Aufmerksamkeit erkennbar. Vorausgesetzt ist, dass das Gesetz gehörig kundgemacht wurde.
+    * @key 10001622/p2/t1 -/
 def vorwerfbar (l : LesartKenntnis) (erkennbar : Wertung) : Wertung :=
   match l with
   | .wortlaut => ja
@@ -144,7 +145,9 @@ inductive LesartBeginn where
   | folgetag
   deriving DecidableEq, Repr
 
-/-- Erster Tag der Wirksamkeit. -/
+/-- Erster Tag der Wirksamkeit.
+    * @key 10001622/p3/t1
+    * @nicht-modelliert 10000138/art49: Zur Gegenüberstellung; die Kundmachung rechnet `BVG.Gesetzgebung`. -/
 def beginn (l : LesartBeginn) (k : Kundmachung) : Datum :=
   match k.bestimmterBeginn with
   | some d => d
@@ -227,7 +230,8 @@ def zeitlich (inkraft : Datum) (s : Sachverhalt) : Folge :=
     | none => .abInkrafttretenNeues
 
 /-- Das anzuwendende Recht. Reihenfolge: ausdrückliche Rückwirkung, ausdrückliche Übergangsregel, Verfahrensrecht (nur in der Lesart der
-    Rechtsprechung), sonst die zeitliche Zuordnung. -/
+    Rechtsprechung), sonst die zeitliche Zuordnung.
+    * @key 10001622/p5/t1 -/
 def recht (l : LesartZeit) (inkraft : Datum) (a : Anordnung) (s : Sachverhalt) : Folge :=
   if a.rueckwirkend then .neues
   else if a.uebergangsregel then .uebergangsrecht
@@ -309,7 +313,9 @@ theorem verfahren_lesarten_beispiel :
 /-- Verlangt § 8 Satz 2 die Anwendung der Erklärung auf den noch zu entscheidenden Rechtsfall? `vomGesetzgeber`: Die Erklärung stammt vom Gesetzgeber (auch
     schlüssig, RS0008908; nicht die Äußerung eines Abgeordneten, RS0008907). `ausgeschlossen`: Der Gesetzgeber fügt hinzu, dass sie auf Rechtsfälle über
     vor der Erklärung unternommene Handlungen und angesprochene Rechte nicht bezogen werden soll. `fruehereHandlung`: Der Rechtsfall betrifft solche
-    Handlungen oder Rechte. `nochNichtEntschieden`: Der Rechtsfall ist noch zu entscheiden. -/
+    Handlungen oder Rechte. `nochNichtEntschieden`: Der Rechtsfall ist noch zu entscheiden.
+    * @key 10001622/p8/t1/satz1
+    * @key 10001622/p8/t1/satz2 -/
 def authentischAnzuwenden (vomGesetzgeber ausgeschlossen fruehereHandlung nochNichtEntschieden : Bool) : Bool :=
   vomGesetzgeber && nochNichtEntschieden && !(ausgeschlossen && fruehereHandlung)
 
@@ -347,7 +353,9 @@ inductive Endegrund where
   deriving DecidableEq, Repr
 
 /-- § 9: Verliert das Gesetz dadurch seine Kraft? Nichtanwendung beendet sie nicht (bis Abänderung oder Aufhebung); zu
-    anderen Gründen sagt § 9 nichts (`offen`). -/
+    anderen Gründen sagt § 9 nichts (`offen`).
+    * @key 10001622/p9/t1
+    * @nicht-modelliert 10001622/p1/t1: Begriff des bürgerlichen Rechts. -/
 def verliertKraft : Endegrund → Wertung
   | .abgeaendert | .ausdruecklichAufgehoben => .ja
   | .nichtAngewendet => .nein

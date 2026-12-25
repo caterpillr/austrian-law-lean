@@ -137,13 +137,13 @@ weggefallenen Voraussetzung streicht (**Lesart**).
 
 ## Nicht modelliert
 
-* § 9 Abs 2 (Angabe der Räumlichkeiten im Antrag), § 33 Abs 4 (Eintragung wirksam erst ab 1. 5. 2004).
-* Antrag und Verfahren der Eintragung (§§ 8, 11, 12: Urkunden, Strafregisterbescheinigung, Aufforderung zur Ergänzung, Anhörung,
-  Gutachten des Ausschusses für Mediation), der Inhalt der Liste (§ 8), die Mitteilungspflicht (§ 21).
-* Die Ausbildung nach § 29 samt Verordnung (200 bis 300 und 100 bis 200 Ausbildungseinheiten), die Übergangsregel des § 34
-  (Antrag bis 30. Dezember 2004), die Ausbildungseinrichtungen (§§ 23 bis 28), der Beirat und der Ausschuss (§§ 4 bis 7).
+* Antrag, Beilagen, Prüfung, Aufforderung und Ladung (§§ 8, 9 Abs 2, 11, 12) stehen in `ZivMediatG.Antrag`; die Ausbildung nach § 29 samt
+  Verordnung und die Übergangsregel des § 34 in `ZivMediatG.Ausbildung`; die Ausbildungseinrichtungen (§§ 23 bis 28) in
+  `ZivMediatG.Ausbildungseinrichtung`; Beirat und Ausschuss (§§ 4 bis 7) in `ZivMediatG.Gremien`.
+* Die Mitteilungspflicht (§ 21); ihre Verletzung ist eine Verwaltungsübertretung in `ZivMediatG.Pflichten`.
 * Die Fortbildungsstunden werden nur als Gesamtzahl je Fünfjahreszeitraum gezählt; welche Veranstaltung „angemessen“ ist, bleibt
-  offen. Der Fortbildungszeitraum ist nicht an die Eintragungsdauer gebunden.
+  offen. Der Fortbildungszeitraum ist nicht an die Eintragungsdauer gebunden; die Verlängerung von 2020 (§ 20 zweiter Satz) rechnet
+  `ZivMediatG.Antrag.zeitraumEnde`, das Feld `fortbildungszeitraumAbgelaufen` bleibt hier eine Eingabe.
 * Die Rechtsfolgen der Streichung (§ 14 Abs 3: Eintrag „in Evidenz“) und der Bescheid; die Zurückweisung eines verspäteten Antrags und die
   Mitwirkungspflicht des Antragstellers (VwGH 2007/06/0316).
 * § 35 (die Gewerbeordnung 1994 ist auf die Tätigkeit eingetragener Mediatoren nicht anzuwenden; Verweise sind dynamisch) und § 36

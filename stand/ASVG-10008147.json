@@ -23,6 +23,20 @@
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
+      "nummer": "223",
+      "dokumentnummer": "NOR40134256",
+      "hash": "sha256:3fdb644ab11183501f5bc65efd26f6c75b828da3600c929cc98054d2849d058e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Altersgrenzen/Uebersicht.lean"
+      ],
+      "notiz": "Abs 2 (Stichtag)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
       "nummer": "292",
       "dokumentnummer": "NOR40270819",
       "hash": "sha256:bc2b24dafcc65fa6ead4832988d1d1e3388d3419d9454c149f11c411a7d03d32",
@@ -851,7 +865,8 @@
         "AustrianLawLean/BgldSHG/Ansprueche.lean",
         "AustrianLawLean/BgldSHG/Ersatz.lean",
         "AustrianLawLean/SbgSHG/Ansprueche.lean",
-        "AustrianLawLean/SbgSHG/Ersatz.lean"
+        "AustrianLawLean/SbgSHG/Ersatz.lean",
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
       ],
       "notiz": "Verbot des Pflegeregresses"
     },
@@ -868,7 +883,8 @@
         "AustrianLawLean/BgldSHG/Ansprueche.lean",
         "AustrianLawLean/BgldSHG/Ersatz.lean",
         "AustrianLawLean/SbgSHG/Ansprueche.lean",
-        "AustrianLawLean/SbgSHG/Ersatz.lean"
+        "AustrianLawLean/SbgSHG/Ersatz.lean",
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
       ],
       "notiz": "Verbot des Pflegeregresses"
     },

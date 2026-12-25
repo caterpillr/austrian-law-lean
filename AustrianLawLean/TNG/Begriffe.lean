@@ -69,9 +69,9 @@ Vorgängergesetzes (TNG 1997) und zum allgemeinen Zivilrecht:
   Der Volltext der ersten Entscheidung (OGH 1 Ob 176/98h, 25. 8. 1998, SZ 71/141,
   JJT_19980825_OGH0002_0010OB00176_98H0000_000; Vereinsmodell, Grund aus der Sphäre der Nutzungsberechtigten: ein Herzinfarkt; Aufhebung und Zurückverweisung) führt hypothetisch aus, was gilt, wenn der Grund für sich vorläge: »Wären derartige Prämissen einer vorzeitigen Auflösung des Dauerschuldverhältnisses verwirklicht, hätten die Kläger - wie bereits erwähnt - aber auch noch darzutun, daß es ihnen an einer zumutbaren Möglichkeit fehlte, ihre Teilzeitnutzungsrechte zu derzeit marktgerechten Bedingungen zu veräußern.« Zugleich: »Einer Auflösung aus wichtigem Grund kann im konkreten Fall überdies der Umstand entgegenstehen,
   daß die Teilzeitnutzungsrechte übertragbar sind.« Für Gründe außerhalb der Sphäre der Nutzungsberechtigten sagt die
-  Entscheidung das nicht; der Beisatz T1 (OGH 2 Ob 122/05p, 1. 12. 2005) lautet: „Die vertrags- und statutenwidrigen Löschung des
+  Entscheidung das nicht; der Beisatz T1 (OGH 2 Ob 122/05p, 1. 12. 2005) lautet: »Die vertrags- und statutenwidrigen Löschung des
   Fruchtgenussrechts führt zum Verlust der grundbücherlichen Absicherung der Ferienwohnrechte, was zur Auflösung des
-  Vertragsverhältnisses aus wichtigem Grund berechtigt.“ (Volltext von 2 Ob 122/05p nicht gelesen.) Das Modell wendet
+  Vertragsverhältnisses aus wichtigem Grund berechtigt.« (Volltext von 2 Ob 122/05p nicht gelesen.) Das Modell wendet
   den Vorbehalt der Veräußerung daher nur auf Gründe aus der Sphäre des Nutzungsberechtigten an (*Lesart*: der
   Rechtssatz selbst nennt keine Einschränkung) und gibt sonst bei zumutbarer Veräußerung `offen` aus
   (`fremde_sphaere_nie_nein`). Die Kette des Rechtssatzes endet mit 3 Ob 132/15f (20. 1. 2016); eine spätere
@@ -122,9 +122,10 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
 
 ## Nicht modelliert
 
-* § 2 Abs 1 Z 6 (akzessorische Verträge) nur als Begriff in `TNG/Ruecktritt.lean`; § 3 und § 4 (Werbung,
-  Verkaufsveranstaltungen), § 5 (Formblätter nach den Anhängen der Richtlinie), § 6 Abs 1 bis 3 und Abs 6 (Form und
-  Inhalt des Vertragsdokuments), § 7 (Vertragssprache) und § 17 (Fälle mit Drittstaatsrecht).
+* § 2 Abs 1 Z 6 (akzessorische Verträge) nur als Begriff in `TNG/Ruecktritt.lean`. Werbung und Verkaufsveranstaltungen
+  (§§ 3, 4) stehen in `TNG/Werbung.lean`, Vorabinformation, Vertragsform und Sprache (§§ 5 bis 7) in `TNG/Vertrag.lean`,
+  Fälle mit Drittstaatsrecht (§ 17) in `TNG/Drittstaat.lean`; der Inhalt der Formblätter (Anhänge der Richtlinie)
+  ist nicht modelliert.
 * Die Begriffe „Unternehmer“ und „Verbraucher“ (§ 1 KSchG; siehe `KSchG/Geltungsbereich.lean`), „wiederkehrend“ und
   „begrenzter Zeitraum“: Parameter.
 * Das TNG 1997 selbst (nur als Ergebnis von `fassung`).

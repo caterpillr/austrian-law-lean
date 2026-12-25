@@ -1,7 +1,9 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Privatstiftung: Errichtung, Stifter, Begünstigte, Vorstand und Widerruf (PSG §§ 1, 3, 4, 5, 7, 9, 15, 33, 34)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, Privatstiftungsgesetz (Gesetzesnummer 10003154,
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, Privatstiftungsgesetz (Gesetzesnummer `10003154`,
 47 Bestimmungen). § 1 (`NOR40070515`), § 3 (`NOR12037009`), § 4 (`NOR40022047`), § 5
 (`NOR40217654`), § 7 (`NOR12037013`), § 9 (`NOR12037015`), § 10 (`NOR12037016`), § 15
 (`NOR40124537`), § 33 (`NOR12037039`), § 34 (`NOR12037040`), § 35 (`NOR40119948`).
@@ -76,6 +78,9 @@ Abfragen: `ris.py judikatur "PSG §34" --gericht Justiz` (7 Treffer) und `"PSG �
   aufschiebend bedingt oder (für die Zukunft) befristet ist, sind noch nicht Begünstigte im Sinn des
   § 5 PSG und haben keinen Auskunftsanspruch.« Das Modell setzt das in `aktuellBegunstigt` um.
 
+* **RS0125390** (OGH, ECLI:AT:OGH0002:2009:RS0125390): »Bei Stiftermehrheit führt der Wegfall eines Stifters bei Fehlen einer
+  abweichenden Regelung in der Stiftungsurkunde zum Erlöschen des Widerrufsrechts.« Umgesetzt in `widerrufZulaessig`.
+
 ## Befunde
 
 * **Widerruf nur bei Vorbehalt (`widerruf_nur_mit_vorbehalt`):** Nach dem Entstehen der Privatstiftung
@@ -92,37 +97,42 @@ Abfragen: `ris.py judikatur "PSG §34" --gericht Justiz` (7 Treffer) und `"PSG �
   dessen Angehöriger, ist der Vorstand nie in Ordnung. Beispiele (`vorstand_beispiele`): mit nur zwei
   Mitgliedern, mit nur einem Mitglied aus der EU oder dem EWR oder mit einer juristischen Person im
   Vorstand fehlt es ebenfalls.
-* **Stelle geht vor Vorstand (`feststellung_vorrang`):** Ist eine Stelle zur Feststellung der
-  Begünstigten berufen, ist nie der Vorstand der Feststellende; die Bezeichnung in der Erklärung geht
-  beiden vor (Annahme: „sonst“ in § 5 Satz 2 heißt
-  „wenn keine Stelle berufen ist“; die Rechtssätze zu § 5 sagen dazu nichts).
+* **Stelle geht vor Vorstand, aber nicht um jeden Preis (`feststellung_vorrang`,
+  `feststellung_stelle_untaetig`):** Die Bezeichnung in der Erklärung geht beiden vor, dann kommt die berufene Stelle. Wird sie nicht
+  tätig oder entscheidet sie ganz offensichtlich gegen den Stiftungszweck, stellt der Vorstand fest. So lesen es die Erläuterungen
+  (1132 BlgNR XVIII. GP, zu § 5): ‚Wird die Stelle nicht tätig, so hat der Stiftungsvorstand den Begünstigten festzustellen.‘
+  Die Erläuterungen gehen dabei davon aus, dass die Stelle kein Stiftungsorgan ist und der Vorstand keine Kontrollrechte über sie hat.
+  Gibt ihm die Stiftungserklärung solche Rechte, kommt es auf sie an; das rechnet das Modell nicht.
+  Rechtsprechung dazu wurde nicht gefunden (Volltextsuche am 25. Dezember 2026).
+* **Stirbt einer von mehreren Stiftern, endet das Widerrufsrecht (`widerruf_nach_wegfall_eines_stifters`),** wenn die
+  Stiftungsurkunde nichts anderes sagt (OGH RS0125390).
 
-**Annahmen:** Beträge in Cent. Die Wirksamkeit der Stiftungserklärung im Übrigen (Name nach § 2,
-Gründungsprüfer, Gerichtsverfahren, Firmenbucheintragung) ist nicht modelliert, `Lage.entstanden` ist
-Eingabe. Ob die Stifter nach der Stiftungsurkunde auch anders als gemeinsam handeln können, ist Eingabe
+**Annahmen:** Beträge in Cent. `Lage.entstanden` ist Eingabe (siehe `PSG.Entstehung`). Ob die Stifter nach der Stiftungsurkunde auch anders als gemeinsam handeln können, ist Eingabe
 (`ausuebungOk`).
 
 ## Nicht modelliert
 
-* § 15 Abs 3 und 3a PSG (Ausschluss der an einem juristischen Begünstigten Beteiligten und der mit
-  der Wahrnehmung der Interessen Beauftragten): nicht eigens modelliert, der Aufrufer ordnet solche
-  Personen über `Mitglied.begunstigterOderAngehoeriger` ein.
-* Die Rechte und Pflichten der Organe im Einzelnen (Stiftungsprüfer, Aufsichtsrat, Stiftungskurator,
-  §§ 8, 14, 20 ff PSG), Zuwendungen, Letztbegünstigte, Änderungsrechte (§ 33 Abs 2 Satz 1 nur
-  zitiert), Auflösung außerhalb des Widerrufs (§ 35), Gläubigerzugriff (OGH RS0120752).
+* @nicht-modelliert p1/abs1: Begriff der Privatstiftung; keine eigene Voraussetzung, die sich rechnen lässt.
+* § 15 Abs 3 und 3a PSG (Beteiligte an einem juristischen Begünstigten, Beauftragte): hier eine Eingabe über
+  `Mitglied.begunstigterOderAngehoeriger`; `PSG.Stiftungsvorstand` rechnet sie aus, auch für frühere Fassungen.
+* Der Zugriff von Gläubigern des Stifters (OGH RS0120752). Die Entstehung, die Organe und den Inhalt
+  der Stiftungsurkunde behandeln `PSG.Entstehung`, `PSG.Stiftungsvorstand`, `PSG.Stiftungspruefer`, `PSG.Aufsichtsrat`, `PSG.Organe`
+  und `PSG.Stiftungserklaerung`, Änderungen `PSG.Aenderung`, das Ende `PSG.Aufloesung`, die Meldung ans Finanzamt
+  `PSG.UmwandlungUebergang`.
 * Die Besteuerung der Privatstiftung (Zwischenbesteuerung nach § 13 Abs 3 KStG, 27,5 Prozent ab
   2026 nach § 22 Abs 2 KStG, Kapitalertragsteuer auf Zuwendungen) und das Stiftungseingangssteueräquivalent
   (siehe `PSG.Grunderwerb`).
 * Ob eine Tätigkeit „gewerbsmäßig“ ist und über eine „bloße Nebentätigkeit“ hinausgeht (Einzelfall,
-  `verstossGegenVerbote` nimmt das Ergebnis als Eingabe), Abs 3 Satz 2 des § 35 (Auflösung durch das
-  Gericht nach Unterlassungsanordnung).
+  `verstossGegenVerbote` nimmt das Ergebnis als Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3, 4, 5, 7, 9, 10, 15, 33, 34 PSG, OGH RS0115134, RS0118046, RS0119643 | `widerruf_nur_mit_vorbehalt`, `juristische_person_nie_widerruf`, `mindestvermoegen_grenze`, `begunstigter_nie_im_vorstand`
+-- Modultabelle: §§ 1, 3, 4, 5, 7, 9, 10, 15, 33, 34 PSG, OGH RS0115134, RS0118046, RS0119643, RS0125390 | `widerruf_nur_mit_vorbehalt`, `juristische_person_nie_widerruf`, `mindestvermoegen_grenze`, `begunstigter_nie_im_vorstand`
 
 namespace AustrianLawLean.PSG.Privatstiftung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Stiftungserklärung (§§ 4, 9, 10) -/
 
@@ -169,7 +179,15 @@ structure Erklaerung where
   beurkundet : Bool
   deriving DecidableEq, Repr
 
-/-- Fehlende Pflichtinhalte nach §§ 4, 9 Abs 1 und 10 Abs 1 (Reihenfolge wie im Gesetz). -/
+/-- Fehlende Pflichtinhalte nach §§ 4, 9 Abs 1 und 10 Abs 1 (Reihenfolge wie im Gesetz).
+    * @key p9/abs1/satz1
+    * @key p9/abs1/z1
+    * @key p9/abs1/z2
+    * @key p9/abs1/z3
+    * @key p9/abs1/z4
+    * @key p9/abs1/z5
+    * @key p9/abs1/z6
+    * @key p10/abs1 -/
 def fehlt (e : Erklaerung) : List Pflichtinhalt :=
   (match e.widmung with
     | none => [.widmung]
@@ -198,12 +216,16 @@ inductive Rolle where
   | begunstigter
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 3 und 4: Stifterrechte (Gestaltungsrechte) hat nur der Stifter. -/
+/-- § 3 Abs 3 und 4: Stifterrechte (Gestaltungsrechte) hat nur der Stifter.
+    * @key p3/abs3
+    * @key p3/abs4 -/
 def hatStifterrechte : Rolle → Bool
   | .stifter => true
   | _ => false
 
-/-- § 3 Abs 1: Mindestens ein Stifter; bei einer Privatstiftung von Todes wegen genau einer. -/
+/-- § 3 Abs 1: Mindestens ein Stifter; bei einer Privatstiftung von Todes wegen genau einer.
+    * @key p3/abs1/satz1
+    * @key p3/abs1/satz2 -/
 def stifterzahlOk (vonTodesWegen : Bool) (n : Nat) : Bool :=
   decide (1 ≤ n) && (!vonTodesWegen || decide (n = 1))
 
@@ -223,22 +245,41 @@ structure Lage where
   vorbehalten : Bool
   /-- Der Stifter ist eine juristische Person (§ 34 Satz 2). -/
   stifterJuristischePerson : Bool
-  /-- § 33 Abs 1: Vor dem Entstehen: Einer von mehreren Stiftern ist weggefallen. -/
+  /-- § 33 Abs 1, OGH RS0125390: Einer von mehreren Stiftern ist weggefallen. -/
   mehrereStifterEinerWeggefallen : Bool
+  /-- OGH RS0125390: Die Stiftungsurkunde sieht vor, dass die übrigen Stifter auch dann noch widerrufen können. -/
+  urkundeErlaubtWiderrufDerUebrigen : Bool
   /-- § 3 Abs 2: Die Stifter üben das Recht in der erforderlichen Weise aus. -/
   ausuebungOk : Bool
   deriving DecidableEq, Repr
 
 /-- § 33 Abs 1 und § 34: Ist der Widerruf der Stiftung durch den Stifter zulässig? Nach dem
-    Entstehen nur bei Vorbehalt, und nie bei einem Stifter, der eine juristische Person ist; vor dem
-    Entstehen, solange nicht einer von mehreren Stiftern weggefallen ist. In beiden Fällen muss das
-    Recht in der Weise des § 3 Abs 2 ausgeübt werden. -/
+    Entstehen nur bei Vorbehalt, und nie bei einem Stifter, der eine juristische Person ist. Ist einer von
+    mehreren Stiftern weggefallen, erlischt das Widerrufsrecht: vor dem Entstehen immer, danach, wenn die
+    Stiftungsurkunde nichts anderes regelt (OGH RS0125390). In allen Fällen muss das
+    Recht in der Weise des § 3 Abs 2 ausgeübt werden.
+    * @key p33/abs1/satz1
+    * @key p34/t1/satz1
+    * @key p34/t1/satz2 -/
 def widerrufZulaessig (l : Lage) : Bool :=
   l.ausuebungOk &&
-    (if l.entstanden then l.vorbehalten && !l.stifterJuristischePerson
+    (if l.entstanden then l.vorbehalten && !l.stifterJuristischePerson &&
+        (!l.mehrereStifterEinerWeggefallen || l.urkundeErlaubtWiderrufDerUebrigen)
      else !l.mehrereStifterEinerWeggefallen)
 
 /-! ## Begünstigte (§ 5) -/
+
+/-- Was die Stelle getan hat, die den Begünstigten feststellen soll (§ 5 Satz 2, § 9 Abs 1 Z 3). -/
+inductive Stelle5 where
+  /-- Der Stifter hat keine Stelle berufen. -/
+  | keineBerufen
+  /-- Die Stelle ist berufen und kann noch entscheiden. -/
+  | nochNichtEntschieden
+  /-- Die Stelle wird nicht tätig. -/
+  | bleibtUntaetig
+  /-- Die Stelle hat entschieden; `zweckwidrig`: Die Entscheidung ist mit dem Stiftungszweck ganz offensichtlich unvereinbar. -/
+  | hatFestgestellt (zweckwidrig : Wertung)
+  deriving DecidableEq, Repr
 
 /-- Wer den Begünstigten festgestellt hat. -/
 inductive Feststellung where
@@ -250,22 +291,39 @@ inductive Feststellung where
   | durchVorstand
   /-- Weder bezeichnet noch festgestellt. -/
   | nochNichtFestgestellt
+  /-- Es hängt davon ab, ob die Entscheidung der Stelle zählt. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 5: Bezeichnung in der Erklärung geht vor; sonst entscheidet die berufene Stelle (falls eine
-    berufen ist), nur wenn keine berufen ist, der Vorstand. -/
-def feststellung (bezeichnet stelleBerufen stelleHatFestgestellt vorstandHatFestgestellt : Bool) :
-    Feststellung :=
+/-- § 5 Satz 2 „sonst“: Darf der Stiftungsvorstand den Begünstigten feststellen? Ja, wenn keine Stelle berufen ist. Nach den
+    Erläuterungen auch dann, wenn die Stelle nicht tätig wird oder ihre Entscheidung ganz offensichtlich nicht zum Zweck passt.
+    Gerechnet ist der Normalfall, dass die Stiftungserklärung dem Vorstand keine Kontrolle über die Stelle gibt.
+    * @key p5/t1/satz2 -/
+def Stelle5.vorstandAnDerReihe : Stelle5 → Wertung
+  | .keineBerufen | .bleibtUntaetig => .ja
+  | .nochNichtEntschieden => .nein
+  | .hatFestgestellt w => w
+
+/-- § 5: Die Bezeichnung in der Erklärung geht vor. Sonst entscheidet die berufene Stelle, und der Vorstand, wenn er nach
+    `Stelle5.vorstandAnDerReihe` zuständig ist.
+    * @key p5/t1/satz1
+    * @key p5/t1/satz2 -/
+def feststellung (bezeichnet : Bool) (stelle : Stelle5) (vorstandHatFestgestellt : Bool) : Feststellung :=
   if bezeichnet then .inErklaerungBezeichnet
-  else if stelleBerufen then
-    (if stelleHatFestgestellt then .durchBerufeneStelle else .nochNichtFestgestellt)
-  else if vorstandHatFestgestellt then .durchVorstand
-  else .nochNichtFestgestellt
+  else match stelle, stelle.vorstandAnDerReihe with
+    | .hatFestgestellt _, .nein => .durchBerufeneStelle
+    | .hatFestgestellt _, .offen => .offen
+    | _, .ja => if vorstandHatFestgestellt then .durchVorstand else .nochNichtFestgestellt
+    | _, _ => .nochNichtFestgestellt
 
 /-- Rechtsprechung (OGH RS0119643): Wer nur aufschiebend bedingt oder für die Zukunft befristet
     begünstigt ist, ist noch nicht Begünstigter im Sinn des § 5. -/
-def aktuellBegunstigt (f : Feststellung) (aufschiebendBedingtOderBefristet : Bool) : Bool :=
-  decide (f ≠ .nochNichtFestgestellt) && !aufschiebendBedingtOderBefristet
+def aktuellBegunstigt (f : Feststellung) (aufschiebendBedingtOderBefristet : Bool) : Wertung :=
+  if aufschiebendBedingtOderBefristet then .nein
+  else match f with
+    | .nochNichtFestgestellt => .nein
+    | .offen => .offen
+    | _ => .ja
 
 /-! ## Stiftungsvorstand (§ 15) und Verbote (§ 1 Abs 2) -/
 
@@ -292,7 +350,11 @@ def vorstandOk (ms : List Mitglied) : Bool :=
     ms.all (fun m => !m.ausgeschlossen)
 
 /-- § 1 Abs 2: Verstößt die Privatstiftung gegen eines der drei Verbote? Die Einordnung als
-    „gewerbsmäßig über eine bloße Nebentätigkeit hinaus“ ist Eingabe. -/
+    ‚gewerbsmäßig und mehr als eine bloße Nebentätigkeit‘ ist Eingabe.
+    * @key p1/abs2/satz1
+    * @key p1/abs2/z1
+    * @key p1/abs2/z2
+    * @key p1/abs2/z3 -/
 def verstossGegenVerbote (gewerbsmaessigUeberNebentaetigkeit geschaeftsfuehrungHandelsgesellschaft
     unbeschraenktHaftenderGesellschafter : Bool) : Bool :=
   gewerbsmaessigUeberNebentaetigkeit || geschaeftsfuehrungHandelsgesellschaft ||
@@ -323,12 +385,20 @@ theorem vor_entstehen_widerruf_frei (l : Lage) (he : l.entstanden = false)
     zulässig; ohne Vorbehalt: nicht; eine GmbH als Stifterin: nie; vor der Eintragung ohne
     Vorbehalt: zulässig; vor der Eintragung nach Wegfall eines von mehreren Stiftern: nicht. -/
 theorem widerruf_beispiele :
-    widerrufZulaessig ⟨true, true, false, false, true⟩ = true ∧
-    widerrufZulaessig ⟨true, false, false, false, true⟩ = false ∧
-    widerrufZulaessig ⟨true, true, true, false, true⟩ = false ∧
-    widerrufZulaessig ⟨false, false, false, false, true⟩ = true ∧
-    widerrufZulaessig ⟨false, false, false, true, true⟩ = false ∧
-    widerrufZulaessig ⟨true, true, false, false, false⟩ = false := by
+    widerrufZulaessig ⟨true, true, false, false, false, true⟩ = true ∧
+    widerrufZulaessig ⟨true, false, false, false, false, true⟩ = false ∧
+    widerrufZulaessig ⟨true, true, true, false, false, true⟩ = false ∧
+    widerrufZulaessig ⟨false, false, false, false, false, true⟩ = true ∧
+    widerrufZulaessig ⟨false, false, false, true, false, true⟩ = false ∧
+    widerrufZulaessig ⟨true, true, false, false, false, false⟩ = false := by
+  decide
+
+/-- Befund (OGH RS0125390): Stirbt einer von mehreren Stiftern, können die anderen die entstandene Stiftung nur
+    widerrufen, wenn die Stiftungsurkunde das vorsieht. Vor dem Entstehen hilft auch die Urkunde nicht (§ 33 Abs 1). -/
+theorem widerruf_nach_wegfall_eines_stifters :
+    widerrufZulaessig ⟨true, true, false, true, false, true⟩ = false ∧
+    widerrufZulaessig ⟨true, true, false, true, true, true⟩ = true ∧
+    widerrufZulaessig ⟨false, true, false, true, true, true⟩ = false := by
   decide
 
 /-- Befund (§ 4): Mindestvermögen. 69 999,99 Euro: es fehlt das Mindestvermögen; 70 000 Euro genügen;
@@ -346,7 +416,8 @@ theorem erklaerung_beispiele :
     let e : Erklaerung := ⟨some 7000000, true, false, false, true, true, true, true⟩
     fehlt e = [.begunstigter] ∧ fehlt { e with zweckAllgemeinheit := true } = [] ∧
     fehlt { e with begunstigterOderStelle := true, stifterAngaben := false, dauer := false,
-                   beurkundet := false } = [.stifter, .dauer, .beurkundung] := by
+                   beurkundet := false } = [.stifter, .dauer, .beurkundung] ∧
+    fehlt { e with zweck := false } = [.zweck, .begunstigter] ∧ fehlt { e with nameUndSitz := false } = [.begunstigter, .nameSitz] := by
   decide
 
 /-- Befund (§ 3): Nur der Stifter hat Stifterrechte; Zustifter, Rechtsnachfolger und Begünstigte
@@ -368,25 +439,34 @@ theorem gemeinsame_ausuebung :
     ausuebungOk 2 0 true = false := by
   decide
 
-/-- Befund (§ 5): Bezeichnung in der Erklärung geht vor (jede Kombination der übrigen Angaben ergibt
-    `inErklaerungBezeichnet`); ist eine Stelle berufen, ist nie der Vorstand der Feststellende; fehlt
-    die Stelle (und ist nichts bezeichnet), stellt der Vorstand fest, wenn er festgestellt hat. -/
-theorem feststellung_vorrang (b s h v : Bool) :
-    (b = true → feststellung b s h v = .inErklaerungBezeichnet) ∧
-    (feststellung b true h v ≠ .durchVorstand) ∧
-    (b = false → feststellung b false h true = .durchVorstand) := by
-  cases b <;> cases s <;> cases h <;> cases v <;> decide
+/-- Befund (§ 5): Die Bezeichnung in der Erklärung geht immer vor. Solange die Stelle noch entscheiden kann oder richtig entschieden
+    hat, stellt nie der Vorstand fest. -/
+theorem feststellung_vorrang (st : Stelle5) (v : Bool) :
+    feststellung true st v = .inErklaerungBezeichnet ∧
+    (st.vorstandAnDerReihe = .nein → feststellung false st v ≠ .durchVorstand) := by
+  cases v <;> rcases st with _ | _ | _ | w <;> (try cases w) <;> decide
 
-/-- Nicht-Leerheit der Feststellung: Jeder Ausgang kommt vor. Ein aufschiebend bedingt Berufener ist
-    noch kein Begünstigter (RS0119643). -/
-theorem feststellung_beispiele :
-    feststellung true false false false = .inErklaerungBezeichnet ∧
-    feststellung false true true false = .durchBerufeneStelle ∧
-    feststellung false false false true = .durchVorstand ∧
-    feststellung false true false true = .nochNichtFestgestellt ∧
-    aktuellBegunstigt .inErklaerungBezeichnet false = true ∧
-    aktuellBegunstigt .inErklaerungBezeichnet true = false ∧
-    aktuellBegunstigt .nochNichtFestgestellt false = false := by
+/-- Befund (§ 5 Satz 2, Erläuterungen): Bleibt die berufene Stelle untätig oder entscheidet sie ganz offensichtlich gegen den Zweck,
+    stellt der Vorstand fest. Ob eine Entscheidung so krass ist, kann offen sein. -/
+theorem feststellung_stelle_untaetig :
+    feststellung false .bleibtUntaetig true = .durchVorstand ∧
+    feststellung false .bleibtUntaetig false = .nochNichtFestgestellt ∧
+    feststellung false (.hatFestgestellt .ja) true = .durchVorstand ∧
+    feststellung false (.hatFestgestellt .ja) false = .nochNichtFestgestellt ∧
+    feststellung false (.hatFestgestellt .nein) true = .durchBerufeneStelle ∧
+    feststellung false (.hatFestgestellt .offen) true = .offen ∧
+    feststellung false .nochNichtEntschieden true = .nochNichtFestgestellt ∧ Stelle5.nochNichtEntschieden.vorstandAnDerReihe = .nein ∧
+    feststellung false .keineBerufen true = .durchVorstand := by
+  decide
+
+/-- Befund (RS0119643): Ein aufschiebend bedingt Berufener ist noch kein Begünstigter. -/
+theorem aktuell_beguenstigt_beispiele :
+    aktuellBegunstigt .inErklaerungBezeichnet false = .ja ∧
+    aktuellBegunstigt .durchVorstand false = .ja ∧
+    aktuellBegunstigt .inErklaerungBezeichnet true = .nein ∧
+    aktuellBegunstigt .nochNichtFestgestellt false = .nein ∧
+    aktuellBegunstigt .offen false = .offen ∧
+    aktuellBegunstigt .offen true = .nein := by
   decide
 
 /-- Befund (§ 15 Abs 2): Ist ein Mitglied Begünstigter oder dessen Angehöriger, ist der Vorstand nie in

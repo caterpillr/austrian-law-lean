@@ -58,23 +58,17 @@ Wortlaut gebildet.
 * *Annahme (Freiheitsstrafe):* Die Freiheitsstrafe geht in ganzen Monaten und überzähligen Tagen ein (Tage unter einem Monat, höchstens 27). „Drei Monate übersteigend“
   heißt: mehr als drei Monate, oder genau drei Monate und mindestens ein Tag. Strafen in Wochen oder Jahren sind vorher umzurechnen; mehr überzählige Tage geben `none`.
 * *Fristen:* Die Frist des § 7 Abs 2 („binnen vier Monaten nach Erhalt der vollständigen Anzeige“) ist über `Grundlagen.Fristende` gerechnet; ob ein auf einen freien Tag fallendes Ende
-  verschoben wird, ist offen. Die Fristen der §§ 9 Abs 5 und 14 Abs 1 sind nur zitiert (Folge der Fristversäumnis nicht modelliert).
+  verschoben wird, ist offen. Die Fristen der §§ 9 Abs 5 und 14 Abs 1 rechnet `StmkTanzG.Betrieb`.
 * *Rechtsprechung:* Gezeigt wurden 4 von 9 Vwgh-Treffern zu „Tanzschule“; die gezeigten betreffen andere
   Gesetze, die übrigen 5 sind nicht geprüft. Keine Abfrage des LVwG Steiermark.
 * *Tatsachen als Eingabe:* Verurteilung, Strafe, Vorsatz, Rechtskraft, Tilgung und der Tag einer Untersagung sind Eingaben.
 
 ## Nicht modelliert
 
-Nur die Stellen sind genannt; der Text dieser Bestimmungen ist, soweit nicht oben zitiert oder unten als gelesen genannt, nicht ausgewertet und
-nichts über ihren Inhalt behauptet: § 1, § 2, §§ 3, 4, § 5 Abs 1 Z 2 und Z 3 und Abs 2 und 3, § 5 Abs 1 Z 1
-Satz 2 („Bei Geldstrafen, die nicht in Tagessätzen bemessen sind, ist die Ersatzfreiheitsstrafe maßgebend.“,
-`LST40016826`), § 6, § 7 Abs 2 im Übrigen, §§ 8, 9 (auch die Frist des Abs 5), §§ 10 bis 13, § 14 (Frist von sechs
-Monaten und Abs 2), § 15 Abs 1 Z 1, 2, 4, 5 und Abs 2 bis 5, §§ 16 bis 23, § 24 (der Höchstbetrag 2 200 Euro ist
-nur zitiert) und §§ 25, 26.
-
-Gelesen (Gesamtfassung vom 20. Dezember 2026) und ohne Einfluss auf die modellierten Stellen: § 26 (frühere Bewilligungen gelten als
-Berechtigung), § 26a (Bezeichnungen), § 27 und § 27a (Inkrafttreten 24. Juni 2014, Novelle LGBl. Nr. 136/2016 zu §§ 12, 19, 25), § 28
-(Außerkrafttreten des Gesetzes von 2000).
+Dieses Modul rechnet § 5 Abs 1 Z 1, § 7 Abs 1 und 2 und § 15 Abs 1 Z 3. §§ 1 Abs 2, 3 Abs 2, 4, 5 Abs 1 Z 3 und Abs 2 und 3, 6 Abs 2, 9, 10, 12,
+14, 15 Abs 1, 2 und 5, 16, 17, 24 und 26 stehen in `StmkTanzG.Betrieb` (dort auch der Rest unter „Nicht modelliert“). § 5 Abs 1 Z 1 Satz 2 („Bei Geldstrafen, die
+nicht in Tagessätzen bemessen sind, ist die Ersatzfreiheitsstrafe maßgebend.“, `LST40016826`) und Z 2 („sonstige schwerwiegende Verstöße“) sind nicht
+modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -59,6 +59,8 @@ als Art 26 Abs 1 B-VG, beantwortet der Wortlaut des Art 95 Abs 2 B-VG („nicht 
   in sechs Ländern (Burgenland, Oberösterreich, Salzburg, Steiermark, Tirol, Vorarlberg). In Kärnten, Niederösterreich und Wien steht
   das Wahlalter nicht im Verfassungstext, sondern in der Landtagswahlordnung beziehungsweise der Gemeindewahlordnung; das Modell sagt
   dann „nicht im Verfassungstext“ (`Wahlrechtsurteil.nichtImVerfassungstext`) und rät nicht.
+* **Auch Kärnten, Niederösterreich und Wien (`wahlordnungZulaessig_iff`):** Kein Land darf für den Landtag mehr als 16 Jahre
+  verlangen, auch wo die Zahl nur in der Wahlordnung steht.
 * **Art 95 Abs 2 B-VG begrenzt die Länder nach oben (`aktiv_hoechstens_16`, `passiv_hoechstens_18`):** Kein Land darf das aktive
   Wahlalter über 16 und das passive über 18 anheben. Die Tabelle erfüllt das (`tabelle_erfuellt_art_95`). Die zweite Hälfte des Absatzes
   („nicht weiter ziehen als die bundesgesetzlichen Bestimmungen“) betrifft die Wählbarkeit nach der Nationalrats-Wahlordnung: § 41 Abs 1 NRWO
@@ -172,6 +174,23 @@ theorem passiv_hoechstens_18 (l : Land) (n : Nat) (h : (passivesWahlalter l).wer
   have := passiv_ist_18_wo_geregelt l n h
   omega
 
+/-- Anschluss an `NRWO.Wahlrecht`: Die Nationalratsseite ist bei 16 Jahren am Wahltag wahlberechtigt (für Staatsbürger ohne
+    Ausschluss), genau wie das aktive Landtagswahlalter in den sechs Ländern. -/
+theorem nr_wahlalter_gleich_landtag (a : Nat) :
+    NRWO.Wahlrecht.wahlberechtigt ⟨true, a, false⟩ = true ↔ 16 ≤ a := by
+  simp [NRWO.Wahlrecht.wahlberechtigt]
+
+/-- Art 95 Abs 2 B-VG für jede Landtagswahlordnung, auch wo die Landesverfassung keine Zahl nennt (Kärnten, Niederösterreich,
+Wien): Zulässig ist ein aktives Wahlalter nur, wenn es nicht höher ist als das zum Nationalrat (16). -/
+def wahlordnungZulaessig (wahlalter : Nat) : Bool := decide (wahlalter ≤ 16)
+
+/-- Ein zulässiges Wahlalter erreicht jeder, der nach seinem Alter zum Nationalrat wahlberechtigt ist, und keine höhere Zahl ist
+zulässig. -/
+theorem wahlordnungZulaessig_iff (n : Nat) :
+    wahlordnungZulaessig n = true ↔ ∀ a, NRWO.Wahlrecht.wahlberechtigt ⟨true, a, false⟩ = true → n ≤ a := by
+  simp only [wahlordnungZulaessig, nr_wahlalter_gleich_landtag, decide_eq_true_eq]
+  exact ⟨fun h a ha => Nat.le_trans h ha, fun h => h 16 (Nat.le_refl _)⟩
+
 /-- Die Tabelle erfüllt die Obergrenze des Art 95 Abs 2 B-VG in jedem Land. -/
 theorem tabelle_erfuellt_art_95 (l : Land) :
     (∀ n, (aktivesWahlalter l).wert = some n → n ≤ 16) ∧ (∀ n, (passivesWahlalter l).wert = some n → n ≤ 18) :=
@@ -225,12 +244,6 @@ theorem nationalrat_dann_landtag (l : Land) (geb wahltag : Datum)
     have hn := aktiv_hoechstens_16 l n hw
     have := vollendet_monoton geb wahltag n 16 hn h
     simp [aktivesWahlrecht, urteil, hw, this]
-
-/-- Anschluss an `NRWO.Wahlrecht`: Die Nationalratsseite ist bei 16 Jahren am Wahltag wahlberechtigt (für Staatsbürger ohne
-    Ausschluss), genau wie das aktive Landtagswahlalter in den sechs Ländern. -/
-theorem nr_wahlalter_gleich_landtag (a : Nat) :
-    NRWO.Wahlrecht.wahlberechtigt ⟨true, a, false⟩ = true ↔ 16 ≤ a := by
-  simp [NRWO.Wahlrecht.wahlberechtigt]
 
 /-! ## Beispiele (alle drei Ausgänge) -/
 

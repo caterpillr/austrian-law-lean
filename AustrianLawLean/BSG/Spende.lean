@@ -65,8 +65,8 @@ Stichtag der Spende (`stichtag`) und gibt vor dem 6. Juli 2005 `none`.
 
 ## Nicht modelliert
 
-* § 8 Abs 1 bis 3 und 5 bis 7 (schriftliche Zustimmung, Aufklärung, Datenschutz, Hinweis zu HIV): eigene Bestimmungen, keine
-  Zahlung.
+* § 8 Abs 1 und 2 (Zustimmung, Aufklärung) stehen in `BSG/Spender.lean`; § 8 Abs 3 und 5 bis 7 (Hinweise, Privatsphäre,
+  Daten) sind nicht modelliert.
 * Der Begriff „Gewinn“ und die Höhe eines angemessenen Aufwandersatzes: Wertungen, die der Wortlaut nicht festlegt. Im Modell
   sind sie nicht ausgerechnet, die Frage nach dem Gewinn ist eine eigene Eingabe.
 * Die Fassungen von § 8 vor dem 6. Juli 2005 (nicht gelesen): `ergebnisZurZeit` gibt `none`, kein Ergebnis.

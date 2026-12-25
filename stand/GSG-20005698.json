@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/GSG/Einrichtung.lean",
         "AustrianLawLean/GSG/Spende.lean"
       ],
       "historisch": [
@@ -31,6 +32,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/GSG/Einrichtung.lean",
         "AustrianLawLean/GSG/Spende.lean"
       ]
     },
@@ -89,6 +91,142 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/GSG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40107318",
+      "hash": "sha256:8c1f2e468f61964636deedaa50a50ac75da3b10966aa1df766e321948c69929a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GSG/Einrichtung.lean"
+      ],
+      "historisch": [
+        "NOR40096670"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40096686",
+      "hash": "sha256:bf85ab55f09cb5269fd53b0a9d2877bdab7c61a7a1cd81aa5c4939131999845f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GSG/Einrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40188211",
+      "hash": "sha256:683932256b8c3bb5f951218aaf71b958b888b755120e27842d0541642979188c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GSG/Einrichtung.lean"
+      ],
+      "historisch": [
+        "NOR40096689"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40203831",
+      "hash": "sha256:41e49bf4655254f79b13595924f81a8e4eb8638e8e72eb3d869cba78130585c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GSG/Dokumentation.lean"
+      ],
+      "historisch": [
+        "NOR40096672"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40188205",
+      "hash": "sha256:3efed62c65dc38a6eba8cb03d93d19c027007df3cd1c916d6bc366f76404105f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GSG/Dokumentation.lean"
+      ],
+      "historisch": [
+        "NOR40096673"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40203833",
+      "hash": "sha256:92eeea9beebfe602dba41cbc84933d14b49938fe1314e09b1bfdbeea725f4e3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GSG/Dokumentation.lean"
+      ],
+      "historisch": [
+        "NOR40096683",
+        "NOR40153063"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40203834",
+      "hash": "sha256:945d50d440915f16eb77930a03fe08b3cee17cee9283a735238d209f76045a3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GSG/Dokumentation.lean"
+      ],
+      "historisch": [
+        "NOR40096685"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40153064",
+      "hash": "sha256:3be2a612d31c61f2b35cec8468ae36e2380f8cb9f92efb0d8a4b4d985df7fe29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GSG/Einrichtung.lean"
+      ],
+      "historisch": [
+        "NOR40096704"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GSG §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSG/Einrichtung.lean"
       ]
     }
   ]

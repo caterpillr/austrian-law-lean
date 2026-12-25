@@ -98,9 +98,9 @@ Abgefragt: `StVG §18`, `§18a` bis `§18d`, keine Treffer.
 
 ## Spannungen
 
-### Weisungen und Bewährungshelfer seit 1. November 2026
-Bis 31. Oktober 2026 entschied der Senat auch über Anordnungen, die nur Weisungen oder die Bewährungshelferbestellung betreffen; allein entschied der Vorsitzende nur über die Zurückweisung (§ 18c Abs 7 alt).
-Seit 1. November 2026 entscheidet er darüber allein (`stvgSenatNurEntlassungUndWiderruf`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Weisungen und Bewährungshelfer seit 1. November 2026.** Bis 31. Oktober 2026 entschied der Senat auch über Anordnungen, die nur Weisungen oder die Bewährungshelferbestellung betreffen; allein entschied der Vorsitzende nur über die Zurückweisung (§ 18c Abs 7 alt). Seit 1. November 2026 entscheidet er darüber allein (`stvgSenatNurEntlassungUndWiderruf`).
 
 ## Befunde
 

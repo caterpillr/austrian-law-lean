@@ -22,9 +22,9 @@ def studierend (alter : Nat) : ASVG.Kindeseigenschaft.Kind :=
 **Antwort:** Mit 26 ja, mit 27 nicht mehr aus diesem Grund. § 123 Abs 4 ASVG begrenzt die Ausbildung als Grund mit dem 27. Geburtstag;
 andere Gründe wie Erwerbsunfähigkeit bleiben möglich. Annahmen: die übrigen Voraussetzungen der Mitversicherung sind erfüllt. -/
 theorem frage_mitversichert_im_studium :
-    ASVG.Kindeseigenschaft.angehoerig (studierend 26) nein 0 nein = ja ∧
-    ASVG.Kindeseigenschaft.angehoerig (studierend 27) nein 0 nein = nein ∧
-    ASVG.Kindeseigenschaft.angehoerig { ASVG.Kindeseigenschaft.ohneGrund 27 with erwerbsunfaehig := ja } nein 0 nein = ja := by decide
+    ASVG.Kindeseigenschaft.angehoerig (studierend 26) nein 0 nein = some ja ∧
+    ASVG.Kindeseigenschaft.angehoerig (studierend 27) nein 0 nein = some nein ∧
+    ASVG.Kindeseigenschaft.angehoerig { ASVG.Kindeseigenschaft.ohneGrund 27 with erwerbsunfaehig := ja } nein 0 nein = some ja := by decide
 
 /-- **Frage:** Unser Kind ist zwölf und will in seinem Bekenntnis bleiben. Dürfen wir es trotzdem in einem anderen erziehen?
 **Antwort:** Nein. Nach § 5 RelKEG kann ein Kind ab dem vollendeten 12. Lebensjahr nicht gegen seinen Willen in einem anderen

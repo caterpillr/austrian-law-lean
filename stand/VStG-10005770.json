@@ -202,8 +202,10 @@
         "AustrianLawLean/DMSG/Strafen.lean",
         "AustrianLawLean/EAVG/Strafe.lean",
         "AustrianLawLean/EMRK/Doppelbestrafung.lean",
-        "AustrianLawLean/TRDG/Strafen.lean",
+        "AustrianLawLean/KtnCPG/Strafen.lean",
+        "AustrianLawLean/NOeCPG/Strafen.lean",
         "AustrianLawLean/TKJHG/Strafen.lean",
+        "AustrianLawLean/TRDG/Strafen.lean",
         "AustrianLawLean/VbgFischG/Aufsicht.lean"
       ],
       "notiz": "Abs 1: gerichtlich strafbare Tat ist keine Verwaltungsübertretung (Subsidiarität auch bei § 9 EAVG in der Fassung 2026)"
@@ -360,6 +362,32 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/WrFischG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12063103",
+      "hash": "sha256:885fb3c5d5df589c218f79ce9178545a88891cb5287776183352b2a653a5670d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeCPG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40147741",
+      "hash": "sha256:9fe4cfe180b2ca9fdeb47342a554652e45233f1ac740ab9d82d328012ae714f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StLSG/Tatbestaende.lean"
       ]
     }
   ],

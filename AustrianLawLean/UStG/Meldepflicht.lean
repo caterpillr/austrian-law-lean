@@ -180,9 +180,8 @@ def letzter (z : Zeitraum) (m : Nat) : Nat :=
   match z with | .monat => m | .quartal => ((m + 2) / 3) * 3
 
 /-- Fristende nach dem Rahmen der Verschiebung, der ein Parameter ist. Für Fristen nach Abgabenvorschriften gilt BAO § 108
-    Abs 3 (Samstag, Sonntag, Feiertag, Karfreitag und 24. Dezember rücken auf den nächsten Tag); diese Regel ist die
-    des § 33 Abs 2 AVG (BAO.Fristen.bao_wie_avg), im Modell die Regel avg33. Der Kalender kennt die Feiertage jedes Jahres
-    (ARG § 7 über argKalender). -/
+    Abs 3 (Samstag, Sonntag, Feiertag, Karfreitag und 24. Dezember rücken auf den nächsten Tag), im Modell die Regel `bao108`.
+    Der Kalender kennt die Feiertage jedes Jahres (ARG § 7 über argKalender). -/
 def fristende (rahmen : Fristende.Regel) (rechnerisch : Datum) : Datum :=
   Datum.ofTag (rahmen.verschiebe (Fristende.argKalender .offen) true rechnerisch.toTag)
 
@@ -248,23 +247,23 @@ theorem zm_korrektur_nach_abgabe (rahmen : Fristende.Regel) (z : Zeitraum) (ende
     simp only [hc, Bool.not_eq_true']
     simp [hk]
 
-example : meldung .avg33 .quartal ⟨2027,2,1⟩ (some ⟨2027,2,3⟩) =
+example : meldung .bao108 .quartal ⟨2027,2,1⟩ (some ⟨2027,2,3⟩) =
     .zeitraum ⟨2027,3,31⟩ ⟨2027,4,30⟩ := by decide +kernel
-example : meldung .avg33 .quartal ⟨2026,12,30⟩ none =
+example : meldung .bao108 .quartal ⟨2026,12,30⟩ none =
     .zeitraum ⟨2027,3,31⟩ ⟨2027,4,30⟩ := by decide +kernel
 -- Monatsmelder: Lieferung am 31.12.2026 ohne Rechnung, Periode Jänner 2027, Frist 28.2.2027 (Sonntag) verschoben auf 1.3.2027.
-example : meldung .avg33 .monat ⟨2026,12,31⟩ none = .zeitraum ⟨2027,1,31⟩ ⟨2027,3,1⟩ := by decide +kernel
+example : meldung .bao108 .monat ⟨2026,12,31⟩ none = .zeitraum ⟨2027,1,31⟩ ⟨2027,3,1⟩ := by decide +kernel
 -- Rechnung am letzten Tag des Folgemonats zählt noch für den Folgemonat, am Tag danach gilt die Grenze.
-example : meldung .avg33 .monat ⟨2026,12,31⟩ (some ⟨2027,1,31⟩) = .zeitraum ⟨2027,1,31⟩ ⟨2027,3,1⟩ ∧
-    meldung .avg33 .monat ⟨2026,12,31⟩ (some ⟨2027,2,1⟩) = .zeitraum ⟨2027,1,31⟩ ⟨2027,3,1⟩ ∧
-    meldung .avg33 .monat ⟨2026,12,31⟩ (some ⟨2026,12,1⟩) = .vorabrechnungNichtModelliert ∧
-    meldung .avg33 .monat ⟨2019,12,31⟩ none = .ungueltig := by decide +kernel
-example : korrektur .avg33 .monat ⟨2026,1,31⟩ ⟨2026,1,31⟩ ⟨2026,2,1⟩ =
+example : meldung .bao108 .monat ⟨2026,12,31⟩ (some ⟨2027,1,31⟩) = .zeitraum ⟨2027,1,31⟩ ⟨2027,3,1⟩ ∧
+    meldung .bao108 .monat ⟨2026,12,31⟩ (some ⟨2027,2,1⟩) = .zeitraum ⟨2027,1,31⟩ ⟨2027,3,1⟩ ∧
+    meldung .bao108 .monat ⟨2026,12,31⟩ (some ⟨2026,12,1⟩) = .vorabrechnungNichtModelliert ∧
+    meldung .bao108 .monat ⟨2019,12,31⟩ none = .ungueltig := by decide +kernel
+example : korrektur .bao108 .monat ⟨2026,1,31⟩ ⟨2026,1,31⟩ ⟨2026,2,1⟩ =
     .frist ⟨2026,1,31⟩ ⟨2026,3,2⟩ := by decide +kernel
-example : korrektur .avg33 .quartal ⟨2026,9,30⟩ ⟨2026,10,5⟩ ⟨2026,12,6⟩ =
+example : korrektur .bao108 .quartal ⟨2026,9,30⟩ ⟨2026,10,5⟩ ⟨2026,12,6⟩ =
     .frist ⟨2026,9,30⟩ ⟨2027,1,7⟩ := by decide +kernel
-example : korrektur .avg33 .monat ⟨2026,1,31⟩ ⟨2026,2,10⟩ ⟨2026,2,9⟩ = .nochNichtAbgegeben ∧
-    korrektur .avg33 .monat ⟨2026,1,30⟩ ⟨2026,2,10⟩ ⟨2026,2,11⟩ = .ungueltig ∧
+example : korrektur .bao108 .monat ⟨2026,1,31⟩ ⟨2026,2,10⟩ ⟨2026,2,9⟩ = .nochNichtAbgegeben ∧
+    korrektur .bao108 .monat ⟨2026,1,30⟩ ⟨2026,2,10⟩ ⟨2026,2,11⟩ = .ungueltig ∧
     korrektur .keine .monat ⟨2026,1,31⟩ ⟨2026,1,31⟩ ⟨2026,2,1⟩ = .frist ⟨2026,1,31⟩ ⟨2026,3,1⟩ := by decide +kernel
 
 /-- Getrennte EU-Prüfung für Warenmeldungen nach Art 263 Abs 1a MwStSystRL. Der Absatz selbst ist nicht gelesen (im
@@ -282,12 +281,12 @@ example : quartalsbedingung 5000000 [0,0,0,0] = some true ∧
 -- Grenzen der Gültigkeit (2020), einzeln ungültige Daten und der Karfreitag nach Art 5 EuFrÜb (2027: Ostermontag am 29.3.).
 example : entfallNach .verordnung 2026 0 0 false (.zahlung 0 (some 0)) = none ∧
     entfallNach .verordnung 2026 0 0 false (.zahlung 0 none) = none := by decide
-example : meldung .avg33 .monat ⟨2020,1,15⟩ none = .zeitraum ⟨2020,2,29⟩ ⟨2020,3,31⟩ ∧
-    korrektur .avg33 .monat ⟨2020,1,31⟩ ⟨2020,1,31⟩ ⟨2020,2,1⟩ = .frist ⟨2020,1,31⟩ ⟨2020,3,2⟩ ∧
-    korrektur .avg33 .monat ⟨2019,12,31⟩ ⟨2019,12,31⟩ ⟨2020,1,1⟩ = .ungueltig ∧
-    korrektur .avg33 .monat ⟨2026,13,31⟩ ⟨2027,1,5⟩ ⟨2027,1,6⟩ = .ungueltig ∧
-    korrektur .avg33 .monat ⟨2026,1,31⟩ ⟨2026,2,40⟩ ⟨2026,3,1⟩ = .ungueltig ∧
-    korrektur .avg33 .monat ⟨2026,1,31⟩ ⟨2026,2,1⟩ ⟨2026,3,40⟩ = .ungueltig := by decide +kernel
-example : fristende .art5 ⟨2027,3,26⟩ = ⟨2027,3,30⟩ ∧ fristende .avg33 ⟨2027,3,26⟩ = ⟨2027,3,30⟩ := by decide +kernel
+example : meldung .bao108 .monat ⟨2020,1,15⟩ none = .zeitraum ⟨2020,2,29⟩ ⟨2020,3,31⟩ ∧
+    korrektur .bao108 .monat ⟨2020,1,31⟩ ⟨2020,1,31⟩ ⟨2020,2,1⟩ = .frist ⟨2020,1,31⟩ ⟨2020,3,2⟩ ∧
+    korrektur .bao108 .monat ⟨2019,12,31⟩ ⟨2019,12,31⟩ ⟨2020,1,1⟩ = .ungueltig ∧
+    korrektur .bao108 .monat ⟨2026,13,31⟩ ⟨2027,1,5⟩ ⟨2027,1,6⟩ = .ungueltig ∧
+    korrektur .bao108 .monat ⟨2026,1,31⟩ ⟨2026,2,40⟩ ⟨2026,3,1⟩ = .ungueltig ∧
+    korrektur .bao108 .monat ⟨2026,1,31⟩ ⟨2026,2,1⟩ ⟨2026,3,40⟩ = .ungueltig := by decide +kernel
+example : fristende .art5 ⟨2027,3,26⟩ = ⟨2027,3,30⟩ ∧ fristende .bao108 ⟨2027,3,26⟩ = ⟨2027,3,30⟩ := by decide +kernel
 
 end AustrianLawLean.UStG.Meldepflicht

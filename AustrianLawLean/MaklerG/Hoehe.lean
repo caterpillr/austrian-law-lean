@@ -41,7 +41,9 @@ Abfragen am 22. Dezember 2026 (RIS Justiz): § 8 (2), § 9 (0), § 10 (3), § 11
 
 ### § 11 Satz 2: ‚Kenntnis erlangen konnte‘ und ‚Kenntnis erlangt hat‘
 
-Art: enger Wortsinn gegen die Auslegung des OGH. Der Wortlaut hemmt, „solange der Makler vom Zustandekommen des vermittelten Geschäfts keine Kenntnis erlangen konnte“; nach RS0127104 (8 Ob 68/11z) ist gehemmt, bis der Makler tatsächlich Kenntnis erlangt hat, und Erkundigungspflichten treffen ihn nicht. Der OGH versteht das als Auslegung des Wortlauts; die Frage ist entschieden. `rechtzeitig` rechnet deshalb nach der Rechtsprechung. Die Lesart, die auf das Kennenkönnen abstellt (im Verfahren die des Berufungsgerichts), ist als Gegenlesart in `rechtzeitigBei .erlangenKonnte` gerechnet (`verjaehrung_gegenlesart`).
+**Art:** Höchstgericht
+
+Der Wortlaut hemmt, „solange der Makler vom Zustandekommen des vermittelten Geschäfts keine Kenntnis erlangen konnte“; nach RS0127104 (8 Ob 68/11z) ist gehemmt, bis der Makler tatsächlich Kenntnis erlangt hat, und Erkundigungspflichten treffen ihn nicht. Der OGH versteht das als Auslegung des Wortlauts; die Frage ist entschieden. `rechtzeitig` rechnet deshalb nach der Rechtsprechung. Die Lesart, die auf das Kennenkönnen abstellt (im Verfahren die des Berufungsgerichts), ist als Gegenlesart in `rechtzeitigBei .erlangenKonnte` gerechnet (`verjaehrung_gegenlesart`).
 
 **Wortlautfragen** (nicht als Spannung geführt):
 * § 8 Abs 2 sagt ‚nur dann … wenn‘: ohne Vereinbarung beim Abschluss vermindert ein Nachlass die Grundlage nicht; dass ein beim Abschluss vereinbarter Nachlass sie vermindert, sagt die Bestimmung nicht ausdrücklich, das Modell lässt es offen.

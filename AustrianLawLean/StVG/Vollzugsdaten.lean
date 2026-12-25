@@ -69,8 +69,9 @@ Abgefragt: `StVG §15a` bis `§15d` und `§19`, keine Treffer. Die Datenschutz-E
 
 ## Spannungen
 
-### Verhältnis zum DSG
-§§ 15a bis 15d sind eine Ermächtigung im Sinne der §§ 38 und 39 DSG; ein `.nein` heißt nur, dass diese Ermächtigung den Fall nicht erfasst, nicht, dass jede Verarbeitung unzulässig ist.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Verhältnis zum DSG.** §§ 15a bis 15d sind eine Ermächtigung im Sinne der §§ 38 und 39 DSG; ein `.nein` heißt nur, dass diese Ermächtigung den Fall nicht erfasst, nicht, dass jede Verarbeitung unzulässig ist.
 
 ## Befunde
 

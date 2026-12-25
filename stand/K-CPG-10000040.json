@@ -13,6 +13,7 @@
       "nummer": "1",
       "dokumentnummer": "LKT40015697",
       "dateien": [
+        "AustrianLawLean/KtnCPG/Betrieb.lean",
         "AustrianLawLean/KtnCPG/Bewilligung.lean"
       ],
       "hash": "sha256:c57b5526a27d54e6454bebe9b3b44b4754f45a855d6307001a758b28f91eccd1",
@@ -27,7 +28,8 @@
       "nummer": "10",
       "dokumentnummer": "LKT40006656",
       "dateien": [
-        "AustrianLawLean/KtnCPG/Bewilligung.lean"
+        "AustrianLawLean/KtnCPG/Bewilligung.lean",
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
       ],
       "hash": "sha256:026083f409c700b14f51e76628694a9b7933f80089e24bfd5c9964e9c44f53ed",
       "hash_art": "norm-text-v1",
@@ -41,11 +43,16 @@
       "nummer": "14",
       "dokumentnummer": "LKT40014865",
       "dateien": [
+        "AustrianLawLean/KtnCPG/Betrieb.lean",
         "AustrianLawLean/KtnCPG/Bewilligung.lean"
       ],
       "hash": "sha256:a9af2c4edeb9bc7d1f735459124c04166e9aa5c64bcf9f749af71c8e6c9c2368",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-14"
+      "hash_stand": "2026-12-14",
+      "historisch": [
+        "LKT40006660",
+        "LKT40009223"
+      ]
     },
     {
       "kurz": "K-CPG",
@@ -55,11 +62,194 @@
       "nummer": "15",
       "dokumentnummer": "LKT40014866",
       "dateien": [
-        "AustrianLawLean/KtnCPG/Bewilligung.lean"
+        "AustrianLawLean/KtnCPG/Bewilligung.lean",
+        "AustrianLawLean/KtnCPG/Strafen.lean"
       ],
       "hash": "sha256:911326a734a4c10aae6452d4f92c9081386337b3eafdc497241db5965ae28e65",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-14"
+      "hash_stand": "2026-12-14",
+      "historisch": [
+        "LKT40006661",
+        "LKT40009224"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT12000211",
+      "hash": "sha256:5726a5cba01ca97cdd3a6561459a3aed1061950721545c66a15809124007fb62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT12000212",
+      "hash": "sha256:abaa70972cd06eb3924764cfb73a46b5ca343318fc8c1e3eb5bfa894e3b8878a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LKT40014862",
+      "hash": "sha256:24ecae09f9258f2e40c88e5cb5e8bed63d55e49d2c0e2dd113a1a696a8d570a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT12000215",
+      "hash": "sha256:bdab3286eadb18411e8322634686257cdac946b1230b3f8acbaddd1afe0bf08d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40006653",
+      "hash": "sha256:ed73b79b5268e5cdeb3d8eead0ee0dc94a756e58507c21f031b608af64866556",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT12000217",
+      "hash": "sha256:e82379c42ddda9006cd673436b3cd9f6b8da31e60bc5ff35b4e5c8aedd4b100c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40006655",
+      "hash": "sha256:c277a7d0650de6d89649015bc38348ca5cf3eba5559f6f153e526178051cc96d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40006657",
+      "hash": "sha256:8090e22374530e3cbb4cd839d30e4237d5f38fee3896df15eb0e69562c1c9e85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT12000221",
+      "hash": "sha256:38886e36461a009d9525a8e5e22540d16f338c00e783b10d287dc2641a9215ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40006659",
+      "hash": "sha256:a91d9a52d770148f531c9da3ba93f9c735b5b6366d45747cf13ff4c05a475aa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40014867",
+      "hash": "sha256:47d1d10bc60767d021aab50863cadf59b16bbedf5dcbf0db9100f5a1a45454a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LKT11000040",
+      "ohne_normtext": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
+      ],
+      "notiz": "Kopf mit Art II LGBl Nr 77/2011 (Übergang anhängiger Verfahren)"
+    },
+    {
+      "kurz": "K-CPG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000040",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40015698",
+      "dateien": [
+        "AustrianLawLean/KtnCPG/Strafen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -68,7 +258,10 @@
       "norm": "K-CPG §1",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/KtnCPG/Bewilligung.lean"
+        "AustrianLawLean/KtnCPG/Betrieb.lean",
+        "AustrianLawLean/KtnCPG/Bewilligung.lean",
+        "AustrianLawLean/KtnCPG/Strafen.lean",
+        "AustrianLawLean/KtnCPG/Verfahren.lean"
       ]
     }
   ]

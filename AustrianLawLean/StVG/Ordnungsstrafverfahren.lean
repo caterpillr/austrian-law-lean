@@ -60,12 +60,12 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 116 StVG (4 Recht
 
 ## Spannungen
 
-### Absonderung ohne Höchstdauer
-§ 116 Abs 2 erlaubt die Absonderung eines Verdächtigen ohne eine Höchstdauer zu nennen.
-
 **Formulierungsfragen ohne erkennbare Folge:**
 * § 116 Abs 6 Satz 2 lässt Verfolgung und Vollstreckung während eines Strafblocks und anschließender Zeiten einer Untersuchungshaft oder behördlichen Anhaltung zu; er verweist auf § 173 Abs 4 StPO.
 * § 116 Abs 6 Satz 3 ordnet bei Versäumung der sechs Monate die Neufestsetzung an, ohne zu sagen, was für vor dem 1. November 2026 rechtskräftige Strafen gilt; das Modell gibt dann ‚offen‘ aus.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Absonderung ohne Höchstdauer.** § 116 Abs 2 erlaubt die Absonderung eines Verdächtigen ohne eine Höchstdauer zu nennen.
 
 ## Befunde
 
