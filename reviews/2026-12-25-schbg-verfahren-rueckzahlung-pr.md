@@ -165,3 +165,7 @@ Vorschlag: So formulieren.
 | 6 | `anlass` antwortet erst ab 1. September 1988. |
 | 7 | Wer einbringt ist eine Aufzählung (`Einbringer`); andere Personen bei Volljährigen `nichtGeregelt`. |
 | 8 bis 12 | Fragen, Befund und Rechtsprechungsabschnitt wie vorgeschlagen umformuliert. |
+
+Nachtrag der Schlussprüfung: `anlass` gab bei Tod, Krankheit oder Pensionierung einer in § 17 Abs 1 nicht genannten Person (etwa
+schwere Erkrankung des Schülers selbst) `nein`; das kann aber ein gleich schweres, von außen kommendes Ereignis sein, jetzt `offen`.
+Ebenso beim eingetragenen Partner vor 2010.

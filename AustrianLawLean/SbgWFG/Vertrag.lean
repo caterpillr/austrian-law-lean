@@ -106,7 +106,8 @@ def gilt2025 (b : Bestimmung) (beantragt : Datum) (aeltererAls2015 : Bool) : Wer
   else .ja
 
 /-- § 50 Abs 1 Z 3: Objektförderungen, die bis 31. Jänner 2025 beantragt werden und deren Baubeginn bis 31. Mai 2025 erfolgt,
-    fallen ebenfalls unter das S.WFG 2015. -/
+    fallen ebenfalls unter das S.WFG 2015. Gerechnet ist nach dem Kalendertag; der 31. Mai 2025 war ein Samstag, und ob ein Baubeginn
+    bis Montag, 2. Juni, noch genügt, sagt der Text nicht (`SbgWFG.Mietwohnung` macht dafür keine Aussage). -/
 def objektfoerderungNachAltemRecht (beantragt baubeginn : Datum) : Bool :=
   Datum.lt beantragt ⟨2025, 1, 1⟩ ||
     Datum.le beantragt ⟨2025, 1, 31⟩ && Datum.le baubeginn ⟨2025, 5, 31⟩

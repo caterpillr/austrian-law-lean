@@ -46,7 +46,8 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen 
 * § 6 Abs 1 (die behördlichen Genehmigungen müssen vorliegen): Ein `ja` von `errichtungFoerderbar`, `wohnheimFoerderbar` und
   `sanierungFoerderbar` heißt nur, dass die modellierten Voraussetzungen erfüllt sind.
 * § 50 Abs 1 Z 3: Der 31. Mai 2025 war ein Samstag; bei Baubeginn bis Montag, 2. Juni 2025, macht das Modell keine Aussage.
-
+* § 23 Abs 1 Z 1 bis 4 (wer Mietwohnungen gefördert errichten kann) prüft `errichtungFoerderbar` nicht; § 25 Abs 3 Z 1 (Befristung bei
+  Wohnungen mit Anspruch auf Übertragung) hat keine eigene Funktion.
 * § 6 Abs 3 (offene Mängel nach dem WGG), § 20 (Baubeginn vor dem Förderungsvertrag), § 29 Abs 1 (Antragsberechtigte, Zustimmung
   bei Reihenhäusern), § 25 Abs 3 Z 2 Satz 2 (Umwandlung nur mit Nachweis der Gemeinschaft), § 51 Abs 2 (höchstens fünfzehn Jahre
   Gesamtmietdauer bei Startwohnungen).

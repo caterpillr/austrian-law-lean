@@ -117,7 +117,8 @@ inductive Person where
 /-- § 17 Abs 1: Gehört das Ereignis bei dieser Person zu den Anlässen? `offen`, wo der Satz nicht sagt, wen die
 Arbeitslosigkeit oder das gleich schwere Ereignis treffen muss, und die Person weder Elternteil noch Partner ist
 (**Lesart**: bei Eltern und Partnern `ja`). Eine Pensionierung aus anderem Grund ist `offen`: Sie ist kein genannter
-Anlass, kann aber ein gleich schweres, von außen kommendes Ereignis sein. `none` vor dem 1. September 1988 (älteste
+Anlass, kann aber ein gleich schweres, von außen kommendes Ereignis sein. Dasselbe gilt für Tod, Krankheit oder
+Pensionierung einer nicht genannten Person (etwa die schwere Erkrankung des Schülers selbst). `none` vor dem 1. September 1988 (älteste
 gelesene Fassung). -/
 def anlass (a : Ereignisart) (p : Person) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag ⟨1988, 9, 1⟩ then none
@@ -126,11 +127,11 @@ def anlass (a : Ereignisart) (p : Person) (stichtag : Datum) : Option Wertung :=
     some <| match a, p with
     | .todKrankheitPension, .elternteil => .ja
     | .todKrankheitPension, .ehepartner => .ja
-    | .todKrankheitPension, .eingetragenerPartner => Wertung.ofBool partnerAb2010
-    | .todKrankheitPension, _ => .nein
+    | .todKrankheitPension, .eingetragenerPartner => if partnerAb2010 then .ja else .offen
+    | .todKrankheitPension, _ => .offen
     | .pensionAndererGrund, .elternteil => .offen
     | .pensionAndererGrund, .ehepartner => .offen
-    | .pensionAndererGrund, .eingetragenerPartner => if partnerAb2010 then .offen else .nein
+    | .pensionAndererGrund, .eingetragenerPartner => .offen
     | .pensionAndererGrund, _ => .offen
     | .arbeitslosigkeitOderGleichSchwer, .elternteil => .ja
     | .arbeitslosigkeitOderGleichSchwer, .ehepartner => .ja
@@ -167,7 +168,7 @@ example : erhoehungBeantragbar .todKrankheitPension .elternteil .nein true false
   by decide
 example : erhoehungBeantragbar .todKrankheitPension .elternteil .ja false false ⟨2026, 11, 3⟩ = some .nein :=
   by decide
-example : erhoehungBeantragbar .todKrankheitPension .sonstige .ja true false ⟨2026, 11, 3⟩ = some .nein := by decide
+example : erhoehungBeantragbar .todKrankheitPension .sonstige .ja true false ⟨2026, 11, 3⟩ = some .offen := by decide
 example : erhoehungBeantragbar .arbeitslosigkeitOderGleichSchwer .sonstige .ja true false ⟨2026, 11, 3⟩ =
     some .offen := by decide
 /-- Pensionierung aus anderem Grund bleibt offen; vor dem 1. September 1988 keine Antwort. -/
@@ -177,10 +178,10 @@ example :
     anlass .todKrankheitPension .elternteil ⟨1988, 9, 1⟩ = some .ja := by decide
 example : erhoehungBeantragbar .berufsaufgabeSchueler .schueler .offen true false ⟨2026, 11, 3⟩ = some .offen := by
   decide
-/-- Grenze 2010: am 31. Dezember 2009 zählt der eingetragene Partner nicht, am 1. Jänner 2010 schon; Grenze 2013
+/-- Grenze 2010: am 31. Dezember 2009 ist der eingetragene Partner nicht genannt (`offen`), am 1. Jänner 2010 schon; Grenze 2013
 für den Antrag nach Abweisung. -/
 example :
-    erhoehungBeantragbar .todKrankheitPension .eingetragenerPartner .ja true false ⟨2009, 12, 31⟩ = some .nein ∧
+    erhoehungBeantragbar .todKrankheitPension .eingetragenerPartner .ja true false ⟨2009, 12, 31⟩ = some .offen ∧
     erhoehungBeantragbar .todKrankheitPension .eingetragenerPartner .ja true false ⟨2010, 1, 1⟩ = some .ja ∧
     erhoehungBeantragbar .todKrankheitPension .elternteil .ja true true ⟨2013, 8, 31⟩ = none ∧
     erhoehungBeantragbar .todKrankheitPension .elternteil .ja true true ⟨2013, 9, 1⟩ = some .ja := by decide

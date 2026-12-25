@@ -95,7 +95,8 @@ def abgelaufeneMonate (auszahlung stichtag : Datum) : Nat :=
   if Datum.lt stichtag (auszahlung.plusMonate k) then k - 1 else k
 
 /-- § 19 Abs 1: Der Betrag bei Auflösung am Tag `stichtag` eines am Tag `auszahlung` ausgezahlten Zuschusses; vor 2025
-    `none`. -/
+    `none`. Vorausgesetzt ist eine Förderung nach dem S.WFG 2025 oder dem S.WFG 2015 (§ 50 Abs 1 Z 1); für noch ältere Förderungen gilt
+    der Betrag nicht ohne Weiteres. -/
 def betrag (auszahlung stichtag : Datum) (eigentum mietkauf : Bool) (zuschuss dauer : Nat) : Option (Nat × Nat) :=
   if gilt stichtag then
     some (nichtRueckzahlbar eigentum mietkauf zuschuss dauer (abgelaufeneMonate auszahlung stichtag))

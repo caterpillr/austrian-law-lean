@@ -152,3 +152,6 @@ frühere Fassung des § 27 stimmen mit den eigenen Antworten überein.
 | 10 | Keine Aussage bei Baubeginn bis Montag, 2. Juni 2025. |
 | 11, 14 | Voraussetzung bzw. Lesart im Docstring genannt. |
 | 12, 13 | Antworten und Docstring umformuliert. |
+
+Nachtrag der Schlussprüfung: § 23 Abs 1 Z 1 bis 4 und § 25 Abs 3 Z 1 stehen jetzt unter „Nicht modelliert“; `betrag` nennt die
+Voraussetzung (Förderung nach dem S.WFG 2025 oder 2015), `objektfoerderungNachAltemRecht` den Samstag, 31. Mai 2025.
