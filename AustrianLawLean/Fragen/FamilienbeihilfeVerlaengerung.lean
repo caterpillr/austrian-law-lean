@@ -28,7 +28,7 @@ theorem frage_nach_der_matura :
 open FLAG.Ueberbrueckung in
 /-- **Frage:** Meine Tochter beendet den Zivildienst am 30. Juni. Bekomme ich für Juni Familienbeihilfe, wenn sie im Oktober studiert?
     **Antwort:** Nein, für Juni nicht: Endet der Dienst am letzten Tag des Monats, beginnt der Anspruch nach lit e erst im Juli; er
-    läuft dann bis Oktober (Lesart nach VwGH Ra 2023/16/0125). Endete der Dienst am 29. Juni, zählte auch der Juni. Annahmen:
+    läuft dann bis Oktober (so verstehen wir VwGH Ra 2023/16/0125). Endete der Dienst am 29. Juni, zählte auch der Juni. Annahmen:
     Studienbeginn am 1. Oktober 2026 zum frühestmöglichen Zeitpunkt, unter 24. -/
 theorem frage_zivildienst_ende_juni :
     let l : Lage := ⟨.amGeburtstag, ⟨2004, 3, 15⟩, ⟨2026, 6, 30⟩, false⟩
@@ -66,8 +66,8 @@ theorem frage_drei_monate_krank :
 
 open FLAG.Studienzeit in
 /-- **Frage:** Ich hatte zweimal zwei Monate eine schwere Krankheit. Zählen die vier Monate zusammen?
-    **Antwort:** Offen: Das Gesetz sagt „von jeweils drei Monaten“ und nicht, ob getrennte Zeiten zusammenzählen. Das Modell entscheidet
-    es nicht. Annahmen: ein Semester zählt aus anderen Gründen nicht zur Studienzeit, und Sie sind drei Semester über der
+    **Antwort:** Offen: Das Gesetz sagt „von jeweils drei Monaten“ und nicht, ob getrennte Zeiten zusammenzählen. Deshalb lässt sich
+    das nicht sicher beantworten. Annahmen: ein Semester zählt aus anderen Gründen nicht zur Studienzeit, und Sie sind drei Semester über der
     vorgesehenen Studiendauer. -/
 theorem frage_zweimal_zwei_monate :
     inDerStudienzeit ⟨2026, 10, 1⟩ ⟨3, true, [2, 2], [], false, 0, 0⟩ = some .offen := by decide
@@ -87,7 +87,7 @@ open FLAG.Ausschluss in
 /-- **Frage:** Unser 14-jähriges Kind lebt dauerhaft in einer Anstalt. Wir zahlen 150 Euro im Monat zum Unterhalt dazu. Gehört es noch zu unserem
     Haushalt?
     **Antwort:** Nein. Bei nicht nur vorübergehender Anstaltspflege wegen eines Leidens müssen Sie mindestens in Höhe der Familienbeihilfe für ein Kind dieses Alters zum Unterhalt beitragen, 2026 also 171,80 Euro (§ 2 Abs 5 lit c
-    FLAG, Lesart: Betrag ohne Geschwisterzuschlag); bei erheblicher Behinderung 361 Euro. -/
+    FLAG; wir rechnen ohne Geschwisterzuschlag); bei erheblicher Behinderung 361 Euro. -/
 theorem frage_anstaltspflege_150_euro :
     haushaltszugehoerig ⟨2026, 1, 1⟩ ⟨14, false⟩ .ja (.anstaltspflege .ja .ja 15000) = some .nein ∧
     haushaltszugehoerig ⟨2026, 1, 1⟩ ⟨14, false⟩ .ja (.anstaltspflege .ja .ja 17180) = some .ja := by decide

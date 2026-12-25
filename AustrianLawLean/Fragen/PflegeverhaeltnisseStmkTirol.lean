@@ -97,8 +97,8 @@ theorem frage_tirol_akte :
 
 /-- **Frage:** Ist in Tirol schon der Versuch strafbar, ein Kind unter 14 ohne die nötige Bewilligung in Pflege zu nehmen?
 **Antwort:** Ja. § 48 Abs 2 TKJHG erklärt den Versuch für strafbar. Das setzt Vorsatz voraus, wer freiwillig aufgibt, wird nicht
-bestraft (§ 8 VStG), und die Tat darf kein Gerichtsdelikt sein. Dafür gilt nach der Lesart des Moduls dieselbe Geldstrafe bis
-1 500 Euro wie für die vollendete Tat; Vorsatz und Aufgeben prüft das Modell nicht. -/
+bestraft (§ 8 VStG), und die Tat darf kein Gerichtsdelikt sein. Wir gehen davon aus, dass dann dieselbe Geldstrafe bis
+1 500 Euro wie für die vollendete Tat droht; das Gesetz sagt das nicht ausdrücklich. -/
 theorem frage_tirol_versuch :
     AustrianLawLean.TKJHG.Strafen.strafe ⟨2026, 3, 1⟩ .ohnePflegebewilligung .nein
       = some (.verwaltungsuebertretung 150000) := by decide +kernel
