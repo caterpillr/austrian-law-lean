@@ -44,7 +44,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/TirHPG/Anzeige.lean"
+        "AustrianLawLean/TirHPG/Anzeige.lean",
+        "AustrianLawLean/TirHPG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LTI40042062"
       ]
     },
     {
@@ -73,6 +77,262 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/TirHPG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40015256",
+      "hash": "sha256:3d3bf1902f624aced66fe92e2bb5e67b6cdc5422e710932d5cdce5b99d740b80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40052266",
+      "hash": "sha256:60fb943567282b04e623fd38ef5c5001f1cf967d0af29446ec465408d0bdd0fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LTI40015257"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40052218",
+      "hash": "sha256:ee4bef0ed6542824a2657f871601a558e07502339cd3523ff102632b04bec0a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LTI40015259"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40015262",
+      "hash": "sha256:e1ca15632744a05e1d1f414ae265829f316f52036c9a762c42826501d98fc917",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40047033",
+      "hash": "sha256:2d1d74985dde7e8413137609683b293ffc734f1a85fb9541c4d67353ebb68bf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Hilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40052219",
+      "hash": "sha256:cb23baffe5fde3697dd15e3286cfac7883c3ca9aa4ab9e8b2841db5d3df84a37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Hilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40051093",
+      "hash": "sha256:f65138b90f0cebe11f730d9988ea32996334622b31891dda1fbf3eb46e8a8cef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Hilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40051094",
+      "hash": "sha256:b180828fa2a0bc2bec08d8e406bb6812a0a7f6f7d8205a3977d2bc3cbcb1ef71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Hilfeleistung.lean"
+      ],
+      "historisch": [
+        "LTI40047041"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40051095",
+      "hash": "sha256:0d9f0f3900389ac49f4c7f3693176a370cd11c21e4cce8d0016125b13ca3646f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Hilfeleistung.lean"
+      ],
+      "historisch": [
+        "LTI40047042"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40051097",
+      "hash": "sha256:20490727f9b287b3206682b4e9bd7ae253204c8f591c3aac2b55f79243f3db32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Hilfeleistung.lean"
+      ],
+      "historisch": [
+        "LTI40047045"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40051098",
+      "hash": "sha256:3539ddd9e23e5d6c24e7760a62e3c9ce0d252b3cd879084fa0e343318c42b1a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40051099",
+      "hash": "sha256:4d86e88880f3ebab8145c4475df9e6a5143db50b2dcedc38406448974811ede4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40047048",
+      "hash": "sha256:a019fdcef0af3083bec62f4f29d4ee4a0c1eb3147c580f0b577e10d41b230105",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LTI40047049",
+      "hash": "sha256:81a87f7c6e1b5bc0c2af9bcdc77fe7149dde38705ee46ebcfc1a0b2e9a0f3a21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40051100",
+      "hash": "sha256:200478f174dfe304f4c9dfd5b5d2f0801d726c0416ad26eec890badb2acb1d8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
+      ],
+      "historisch": [
+        "LTI40047050"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40047051",
+      "hash": "sha256:4bb8423143372b6dc18d416aad0e120f7cb3cde8140113e04f5f2fc2ac196d4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LTI40047055",
+      "hash": "sha256:efe86dc375182d1253f7c10a7c925d61b6e3b340573044b77da4f29c469e3dbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
       ]
     }
   ]

@@ -1763,6 +1763,7 @@ import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.Fragen.GemeindeBediensteteBezug
+import AustrianLawLean.Fragen.GemeindeBediensteteTirol
 import AustrianLawLean.Fragen.Gemeindegrundabgabe
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
@@ -1801,6 +1802,7 @@ import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
 import AustrianLawLean.Fragen.Heime
+import AustrianLawLean.Fragen.HeimeVertiefung
 import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
@@ -2928,6 +2930,8 @@ import AustrianLawLean.KtnFwG.Pflichten
 import AustrianLawLean.KtnHG.Aenderungen
 import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Bewilligung
+import AustrianLawLean.KtnHG.Bewohner
+import AustrianLawLean.KtnHG.Strafen
 import AustrianLawLean.KtnJG.Jagdkarte
 import AustrianLawLean.KtnJG.Wildschaden
 import AustrianLawLean.KtnLWO.Wahlrecht
@@ -4062,8 +4066,14 @@ import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGO.Gemeinderat
 import AustrianLawLean.TirGO.Sitzung
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
+import AustrianLawLean.TirGVBG.Ende
+import AustrianLawLean.TirGVBG.Entgeltfortzahlung
+import AustrianLawLean.TirGVBG.Urlaub
 import AustrianLawLean.TirHPG.Anwendungsbereich
 import AustrianLawLean.TirHPG.Anzeige
+import AustrianLawLean.TirHPG.Betrieb
+import AustrianLawLean.TirHPG.Hilfeleistung
+import AustrianLawLean.TirHPG.Kostenersatz
 import AustrianLawLean.TirJagdG.Jagdgebiet
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TirJagdG.Pacht
@@ -4801,6 +4811,8 @@ import AustrianLawLean.WrWettG.Bewilligung
 import AustrianLawLean.WrWettG.Spielerschutz
 import AustrianLawLean.WrWWPG.Anwendungsbereich
 import AustrianLawLean.WrWWPG.Anzeige
+import AustrianLawLean.WrWWPG.Bewohner
+import AustrianLawLean.WrWWPG.Strafen
 import AustrianLawLean.WTBG.Berufsberechtigung
 import AustrianLawLean.WTBG.Disziplinar
 import AustrianLawLean.WWBG.Wohnbeihilfe
