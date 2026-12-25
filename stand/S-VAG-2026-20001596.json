@@ -56,7 +56,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+        "AustrianLawLean/SbgVAG/Anmeldung.lean",
+        "AustrianLawLean/SbgVAG/Bewilligung.lean"
       ]
     },
     {
@@ -70,7 +71,64 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+        "AustrianLawLean/SbgVAG/Anmeldung.lean",
+        "AustrianLawLean/SbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40030551",
+      "hash": "sha256:a8f1f4ec723d128510a09783ad1843ac64b38b6385105e41079b561800923ee0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40030552",
+      "hash": "sha256:4f4caca279d928da0957f9428e119326d208fd67886ccd09c83018aa855ef96c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40030554",
+      "hash": "sha256:b79206f318f53e358f1941796628f2c5a343b9219de21579c0e24cef32e01ff1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40030556",
+      "hash": "sha256:e5b361f5896de0963589090fb5cc67e93e2c8df9c4dac01a3d63c32e5c6c3a31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Bewilligung.lean"
       ]
     },
     {
@@ -106,6 +164,90 @@
       "land": "Salzburg",
       "gesetzesnummer": "20001596",
       "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40030559",
+      "hash": "sha256:199e9115488ef02feca742025e800756c3d328dcff4aa40e5af28524a2986864",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40030560",
+      "hash": "sha256:64027cd43942e12604d6b4c8a41a1fe72069aec2bf9e0e7bd3fd042de3a2e85e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40030561",
+      "hash": "sha256:f10b33c6cb10dc48e65a32a3029bd5efca76343d54cc9d4b8218beb24d62ed84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Staetten.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40030562",
+      "hash": "sha256:66dc5fa08c95b0c2749254672e38e388e52c7a6538cf79ef6b44410f97822a1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Staetten.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40030563",
+      "hash": "sha256:b1f432be63db7bfbf7a5d4c84c697270a527f10b35a37e8dcd65f635208b3dfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Staetten.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40030566",
+      "hash": "sha256:13571dc7c050633039a0ea28bf2fca18f56f10ae89f1dd7e37700c58a0cd0efd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
       "nummer": "23",
       "dokumentnummer": "LSB40030567",
       "hash": "sha256:98e64e97746ca1f882cdec9252f099994639dc9a7eaf3065af4cdb5fd0d91040",
@@ -120,13 +262,70 @@
       "land": "Salzburg",
       "gesetzesnummer": "20001596",
       "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40030568",
+      "hash": "sha256:0f47f5c6c69da8d262e34614789f86973d7338eac77c0e7a6575e9f7c30c28e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40030569",
+      "hash": "sha256:28da07a48ac25e44a8bb52feb2e544bda95c6729ce8dddd26fcbb3cb087e27c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40030570",
+      "hash": "sha256:f5e671dbdf1ccceaa231ee80df176af3d6c93d0c55f210228821b490df0cafc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40030571",
+      "hash": "sha256:c47adc2348c11ef1a4e8e8c2af036057e6f9ab10e0a8643146c0b369c5864b45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
       "nummer": "30",
       "dokumentnummer": "LSB40030574",
       "hash": "sha256:c09c11b5eca2c10d675a92e971cbca6cbccbdafc1398c78b158a58adbf237690",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+        "AustrianLawLean/SbgVAG/Anmeldung.lean",
+        "AustrianLawLean/SbgVAG/Strafen.lean"
       ]
     },
     {
@@ -140,7 +339,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+        "AustrianLawLean/SbgVAG/Anmeldung.lean",
+        "AustrianLawLean/SbgVAG/Staetten.lean"
       ]
     }
   ]
