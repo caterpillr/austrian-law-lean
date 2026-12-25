@@ -100,18 +100,19 @@ Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die e
 
 ## Nicht modelliert
 
-* Die Nachsicht von den Ausschlussgründen (§ 26 GewO, Bescheid der Behörde).
+* Die Nachsicht von den Ausschlussgründen (§§ 26, 27 GewO) steht in `GewO.Nachsicht26`.
 * § 13 Abs 1 Satz 2 (Gastgewerbe: Verurteilung nach §§ 28 bis 31a SMG) und die Gleichstellung ausländischer
   Verurteilungen im Auslandssatz des § 13 Abs 1.
 * Die Einordnung einer konkreten Tätigkeit unter eine Ziffer des § 94 oder unter ein freies Gewerbe
   (Parameter `angefuehrt`), die Teilgewerbe des § 31 (nur als Wert), die Ausnahmen des § 2 im Einzelnen
-  (Abs 2 bis 11) und die weiteren Ausnahmen der §§ 3 und 4; die Aufzählung der Ausnahmen in
-  `Ausnahme` ist eine Auswahl.
+  (Abs 2 bis 11); die Aufzählung der Ausnahmen in `Ausnahme` ist eine Auswahl. Die §§ 3, 4 und 34
+  stehen in `GewO.Ausnahmen3`.
 * Das Anbieten an einen größeren Kreis (§ 1 Abs 4 Satz 2) und die Vermutung bei Vereinen
-  (§ 1 Abs 6), Nebenrechte und Gewerbeberechtigungsumfang (§§ 32, 33), Geschäftsführer (§§ 9, 39),
-  Standort und Betriebsanlage, Entziehung (§ 87), weitere Ausschlussgründe (§ 13 Abs 4 bis 8, z. B.
-  Versicherungsvermittlung, Verlust durch Gerichtsurteil) sowie die Fristen der Tilgung und der
+  (§ 1 Abs 6), Standort und Betriebsanlage, Entziehung (§ 87) sowie die Fristen der Tilgung und der
   Einsicht in die Insolvenzdatei (Parameter).
+* Nicht hier, sondern in eigenen Modulen: Nebenrechte und Umfang (§§ 29, 32, 33, `GewO.Nebenrechte32`),
+  Geschäftsführer (§§ 9, 39, `GewO.Voraussetzungen8` und `GewO.Geschaeftsfuehrer39`), die
+  Ausschlussgründe des § 13 Abs 4 bis 7 (`GewO.Nachsicht26`; Abs 8 nur bei der Nachsicht).
 * Die Umrechnung von Tagessätzen in die Ersatzfreiheitsstrafe: Ist die Geldstrafe in Tagessätzen
   bemessen, zählt nur im Zusammentreffen mit einer Freiheitsstrafe auch ihre Ersatzfreiheitsstrafe
   mit (**Lesart** des Satzes „Bei Verhängung einer Freiheitsstrafe und einer Geldstrafe sind
@@ -216,7 +217,8 @@ def einordnung (t : Taetigkeit) (ausnahme : Option Ausnahme) (angefuehrt : Optio
         if reglementiertZiffern.contains z then .reglementiertesGewerbe z else .ziffernichtImModell z
 
 /-- § 5 Abs 2 und § 16 Abs 1: ob ein Befähigungsnachweis nötig ist (`none`: die GewO gilt nicht,
-    die Frage stellt sich nicht oder das Modell weiß es nicht). -/
+    die Frage stellt sich nicht oder das Modell weiß es nicht). Die Befreiung der Industriebetriebe
+    (§ 7 Abs 5) ist hier nicht berücksichtigt; dafür `GewO.Befaehigung17.nachweisNoetig`. -/
 def befaehigungsnachweis : Einordnung → Option Bool
   | .freiesGewerbe => some false
   | .reglementiertesGewerbe _ => some true
