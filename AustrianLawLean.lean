@@ -1794,6 +1794,7 @@ import AustrianLawLean.Fragen.GemeindeSitzung
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
 import AustrianLawLean.Fragen.Gemeindewahl
 import AustrianLawLean.Fragen.GemischterZweck
+import AustrianLawLean.Fragen.Genossenschaften
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
 import AustrianLawLean.Fragen.Gerichtsstand
@@ -2249,7 +2250,10 @@ import AustrianLawLean.GemeindeWahl.Gemeinsam
 import AustrianLawLean.GemVBG.Endtermin
 import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
+import AustrianLawLean.GenG.Errichtung
 import AustrianLawLean.GenG.Genossenschaft
+import AustrianLawLean.GenG.Rechnungswesen
+import AustrianLawLean.GenG.Vorstand
 import AustrianLawLean.GewO.Adressverlag151
 import AustrianLawLean.GewO.Altanlagen376
 import AustrianLawLean.GewO.Altberechtigungen376
