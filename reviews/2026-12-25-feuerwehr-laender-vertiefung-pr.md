@@ -102,3 +102,7 @@ NÖ/OÖ/Vbg: K1-1 bis K1-5 und K2-1, K2-2 behoben (Befundtext, `waehlbar` mit Au
 
 Nachprüfung der Korrekturen: veraltete Modultabelle (neu erzeugt) und ein zu weiter Befundsatz zur NÖ Ausbildung
 (berichtigt); sonst kein offener Fund der Klassen 1 oder 2.
+
+Schlussdurchsicht (Gesetzestexte gegen die Definitionen): Legt ein anderes Gesetz die Kosten fest, gibt `ersatzKosten`
+(OÖ) jetzt `offen` statt `nein`, wie in der Steiermark. Die Köpfe zu Kärnten nennen Art. II Abs 3 und 4 zu LGBl.
+Nr. 53/2025.

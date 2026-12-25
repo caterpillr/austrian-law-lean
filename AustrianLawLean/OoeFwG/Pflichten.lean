@@ -71,9 +71,11 @@ structure Einsatzlage where
   ohneHinreichendenGrund : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1 Satz 1: Ersatz der übrigen Kosten durch den, in dessen Interesse die Feuerwehr tätig wird. -/
+/-- § 6 Abs 1 Satz 1: Ersatz der übrigen Kosten durch den, in dessen Interesse die Feuerwehr tätig wird. Legt ein anderes
+Gesetz etwas fest („soweit gesetzlich nichts anderes festgelegt ist“), sagt § 6 nicht, ob zu zahlen ist: `offen`. -/
 def ersatzKosten (l : Einsatzlage) : Wertung :=
-  Wertung.und (Wertung.ofBool (l.inInteresse && !l.anderesGesetz))
+  if l.anderesGesetz then .offen else
+  Wertung.und (Wertung.ofBool l.inInteresse)
     (Wertung.nicht (Wertung.oder l.brandOderBrandgefahr l.elementarOderRettung))
 
 /-- § 6 Abs 1 Satz 2: verbrauchte Sondereinsatzmittel und Verbrauchsgüter bei Z 1 und 2 sind jedenfalls zu ersetzen,
@@ -163,7 +165,7 @@ theorem sonstiger_einsatz :
     ersatzKosten { brand with brandOderBrandgefahr := .nein } = .ja ∧
     ersatzSondermittel { brand with brandOderBrandgefahr := .nein } .ja = .nein ∧
     ersatzKosten { brand with brandOderBrandgefahr := .nein, inInteresse := false } = .nein ∧
-    ersatzKosten { brand with brandOderBrandgefahr := .nein, anderesGesetz := true } = .nein := by decide
+    ersatzKosten { brand with brandOderBrandgefahr := .nein, anderesGesetz := true } = .offen := by decide
 
 /-- Grob fahrlässig verursachte Einsätze werden auch bei Brand ersetzt. -/
 theorem fahrlaessig_ersetzt (l : Einsatzlage) (h : l.vorsatzOderGrobeFahrlaessigkeit = .ja) :

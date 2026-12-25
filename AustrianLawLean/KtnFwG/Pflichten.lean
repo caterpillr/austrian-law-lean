@@ -12,7 +12,8 @@ Quelle: RIS, Kärntner Feuerwehrgesetz 2021 (LGBl. Nr. 32/2021; Gesetzesnummer 2
 ## Geltungsbeginn
 
 §§ 28 und 31 gelten in der modellierten Fassung seit 1. August 2025 (LGBl. Nr. 53/2025); davor geben die Funktionen mit
-Stichtag `none`, die übrigen haben keinen Stichtag. § 28 wurde
+Stichtag `none`, die übrigen haben keinen Stichtag. Der neue § 28 gilt für Hilfeleistungen nach dem Inkrafttreten (Art. II Abs 4 zu
+LGBl. Nr. 53/2025). § 28 wurde
 dabei wesentlich geändert: bis 31. Juli 2025 war die Hilfeleistung nach § 23 Abs 3 von der betroffenen Gemeinde zu
 ersetzen (außer durch Stützpunktfeuerwehren), und das Ausrücken ohne hinreichenden Grund stand nicht im Text. § 72 gilt
 seit 1. April 2021.

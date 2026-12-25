@@ -17,7 +17,8 @@ abgerufen am 25. Dezember 2026, letzte Änderung LGBl. Nr. 53/2025. Dokumente: �
 der Wahlabschnitt (7. Abschnitt) seit 1. Jänner 2022 (§ 75 Abs 2). Die Funktionen mit Stichtag geben für frühere Tage
 `none` (`jugendAlter` vor dem 1. April 2021 `offen`). Bis 31. Juli 2025 durften Jugendliche erst ab dem vollendeten 10. Lebensjahr in die Jugendgruppe aufgenommen
 werden (die Landesregierung konnte das Alter durch Verordnung senken); § 10 Abs 2 unterschied sich nur im Verweis.
-Wer beim Inkrafttreten Kommandant war, gilt als gewählt (§ 74 Abs 1).
+Wer beim Inkrafttreten Kommandant war, gilt als gewählt (§ 74 Abs 1). Vor dem 1. August 2025 bestellte Führungskräfte der
+Jugendgruppe hatten die Strafregisterbescheinigung binnen sechs Monaten vorzulegen (Art. II Abs 3 zu LGBl. Nr. 53/2025).
 
 Verglichen am 25. Dezember 2026 mit den Fassungen vom 31. Juli 2025: § 10 erhielt nur einen Klammerverweis; die Funktionen
 ohne Stichtag bilden Regeln ab, die seit dem 1. April 2021 unverändert sind, die des Wahlabschnitts seit dem

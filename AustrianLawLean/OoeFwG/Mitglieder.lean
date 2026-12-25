@@ -142,7 +142,8 @@ statt, erstmals 2023. `false` für frühere Jahre sagt nichts über Wahlen vor 2
 def wahljahr (jahr : Nat) : Bool := decide (2023 ≤ jahr) && (jahr - 2023) % 5 == 0
 
 /-- § 24 Abs 1a: rechtzeitig, wenn im Wahljahr bis 30. April gewählt wird; ob ein freier 30. April das Ende
-verschiebt, ist offen. -/
+verschiebt, ist offen. Nur für die Wahlen am Ende der Funktionsperiode; Nachbesetzungen (§ 26 Abs 4) und Wahlen nach
+Abs 1b erfasst die Funktion nicht. -/
 def wahlRechtzeitig (wahltag : Datum) : Option Wertung :=
   if Datum.lt wahltag giltAbNovelle2024 then none
   else some (Wertung.und (Wertung.ofBool (wahljahr wahltag.jahr))
@@ -185,7 +186,8 @@ def waehlbarSchriftOderKasse (aktiv reserve : Bool) (alter : Nat) (geeignet : We
   some (Wertung.und (Wertung.ofBool ((aktiv && decide (18 ≤ alter)) || reserve)) geeignet)
 
 /-- § 24 Abs 5: die Anfechtung durch Gemeinderatsbeschluss ist binnen sechs Wochen nach der Wahl möglich;
-an freien Tagen ist offen, welche Regel verschiebt. Geprüft wird nur das Fristende (kein Stichtag). -/
+an freien Tagen ist offen, welche Regel verschiebt. Geprüft wird nur das Fristende (kein Stichtag); ob die
+Unterbrechung nach dem COVID-19-VwBG 2020 diese Frist erfasst, ist nicht geprüft. -/
 def anfechtungRechtzeitig (wahltag anfechtung : Datum) : Wertung :=
   rechtzeitigAvgOderArt5 (Datum.plusTage wahltag 42) anfechtung
 
