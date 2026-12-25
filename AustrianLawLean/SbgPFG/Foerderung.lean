@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Fassung: RIS, Landesrecht Salzburg, Salzburger Parteienförderungsgesetz (Gesetzesnummer `10000389`), konsolidierte Fassung vom
 21. Dezember 2026, StF LGBl Nr 79/1981, letzte Änderung LGBl Nr 133/2025. Dokumentnummern: § 3 (`LSB40000341`), § 4 (`LSB40030175`,
 in Kraft bis 31. Dezember 2026; ab 1. Jänner 2027 `LSB40030177`, Abs 1 bis 3 wortgleich), § 5 (`LSB40027340`), § 6 (`LSB40017480`),
-§ 16 (`LSB40030174`).
+§ 16 (`LSB40032182`).
 
 Zitate (wörtlich, RIS, CC BY 4.0):
 * **§ 3 Abs 2:** „Die Parteienförderung ist bis längstens 1. September des Jahres zu beantragen, das dem Jahr, für das die Förderung
@@ -35,7 +35,7 @@ für neu vertretene Parteien (Satz 2).
   Geprüft wird nur das Fristende; ein früher eingebrachter Antrag gilt nicht als verspätet.
 * Für welche Förderjahre Satz 2 gilt, sagt der Text nicht; der Aufrufer nennt den Wahltag nur, wenn er den Satz anwendet.
 * § 4 Abs 2 nennt 112 950 Euro, § 4 Abs 4 sichert den Betrag wert. Abs 4 war nach § 16 Abs 7 ab 2019 bis zum Ende der
-  16. Gesetzgebungsperiode und ist nach § 16 Abs 10 für 2026 nicht anzuwenden. Ob Anpassungen aus
+  16. Gesetzgebungsperiode und ist nach § 16 Abs 10 und 11 für 2026 bis 2028 nicht anzuwenden. Ob Anpassungen aus
   den übrigen Jahren in einem solchen Jahr fortwirken, sagt der Text nicht ausdrücklich; das Modell lässt es offen und rechnet keine
   Anpassung nach. Der für das Förderjahr maßgebliche Sockelbetrag ist deshalb eine Eingabe; `grundsockelCent` ist
   nur der Betrag des Gesetzestexts.
@@ -76,10 +76,11 @@ Das Modell folgt dem geltenden Wortlaut; ein eigener Rechtsprechungssatz ist nic
 
 ## Nicht modelliert
 
-* § 1 (Landtagsparteien) und § 2 (Antragsteller, zustellungsbevollmächtigter Vertreter).
-* § 3 Abs 1 (jährliche Leistung), Abs 3 (Vierteljahresraten), Abs 4 (Empfänger).
-* § 4 Abs 2a (Mitglied mehrerer Parteien), Abs 4 (Rechnung der Wertsicherung samt Rundung auf 10 Cent) und Abs 5 (Wahljahr, Anrechnung).
-* § 5 bis § 14 (Entscheidung, Verwendung, Rückzahlung, Prüfung, Offenlegung, Fraktionenförderung, Wahlwerbungskostenbeitrag).
+* § 1 (Landtagsparteien), § 2 (Antragsteller, zustellungsbevollmächtigter Vertreter), § 3 Abs 1 und 4.
+* § 5 Abs 1 (Bescheid), § 6 Abs 2 bis 4 (Inserateverbot, Prüfung), § 7 Abs 1 (Übereinkommen), § 8, § 13 Abs 1 und 3 (Antragsteller,
+  Fälligkeit des Beitrags), § 15.
+* § 3 Abs 3, § 4 Abs 2a, 4 und 5, § 5 Abs 2, §§ 6, 7, 12, 13 Abs 2 und 14 stehen in `SbgPFG/Verwendung.lean`, §§ 9 bis 11 in
+  `SbgPFG/Fraktionen.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
