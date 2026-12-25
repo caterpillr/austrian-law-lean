@@ -437,7 +437,7 @@ theorem psg_einberufung :
     (Einberufender.mitglieder 3).kannEinberufen 4 .ja .nein = some .besteht ∧ (Einberufender.mitglieder 1).kannEinberufen 3 .ja .ja = some .besteht ∧
     Einberufender.stellvertreter.kannEinberufen 3 .ja .nein = some .besteht ∧ Einberufender.vorsitzender.kannEinberufen 3 .nein .nein = some .nichtGeregelt ∧
     Einberufender.vorsitzender.kannEinberufen 3 .offen .nein = some .offen ∧ (Einberufender.mitglieder 4).kannEinberufen 3 .ja .nein = none ∧
-    (Einberufender.mitglieder 0).kannEinberufen 3 .ja .ja = none := by
+    (Einberufender.mitglieder 0).kannEinberufen 3 .ja .ja = none ∧ (Einberufender.mitglieder 3).kannEinberufen 3 .ja .nein = some .besteht := by
   decide
 
 /-- **§ 17 Abs 5:** Ein Mitglied will der Privatstiftung ein Haus verkaufen: Die beiden anderen müssen zustimmen und danach das Gericht. Hat das Gericht vor der

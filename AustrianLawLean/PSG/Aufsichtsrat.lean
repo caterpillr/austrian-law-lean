@@ -388,6 +388,7 @@ theorem psg_aufsichtsrat_einberufung :
     Grund.eigeneArbeitnehmer.einberufungspflicht (kt 2026 3 2) .vorstand 3 true = some .besteht ∧
     Grund.freiwillig.einberufungspflicht (kt 2026 3 2) (.mitglieder 1) 3 true = some .nichtGeregelt ∧
     berichtUndEinsicht (kt 2026 3 2) .aufsichtsrat .angelegenheitDerGesellschaft true false 3 0 .aufsichtsrat = some (.besteht, .besteht) ∧
+    berichtUndEinsicht (kt 2026 3 2) .einzelnesMitglied .angelegenheitDerGesellschaft true false 3 0 .mitgliedOhneAuftrag = some (.besteht, .nichtGeregelt) ∧
     berichtUndEinsicht (kt 2026 3 2) .einzelnesMitglied .angelegenheitDerGesellschaft true true 3 0 .mitgliedOhneAuftrag = some (.ausgeschlossen, .nichtGeregelt) := by
   decide
 

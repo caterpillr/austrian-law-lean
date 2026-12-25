@@ -28,7 +28,7 @@
     ["§ 27", "NOR12037033"],
     ["§ 28", "NOR40124539"]
   ]},
-  {"nr": 2, "titel": "Rechnungslegung, Prüfung, Änderung, Auflösung, Verfahren, Übergangsrecht (§§ 18, 21, 29 bis Ende)", "dokumente": [
+  {"nr": 2, "titel": "Rechnungslegung, Prüfung, Änderung, Auflösung, Verfahren, Übergangsrecht (§§ 18, 21, 29 bis 42, Art. VIII bis XI)", "dokumente": [
     ["§ 18", "NOR12037024"],
     ["§ 21", "NOR12037027"],
     ["§ 29", "NOR12037035"],
@@ -44,6 +44,9 @@
     ["§ 39", "NOR12037045"],
     ["§ 40", "NOR12037046"],
     ["§ 42", "NOR40124541"],
+    ["Art. 8", "NOR12037054"],
+    ["Art. 10", "NOR12037056"],
+    ["Art. 11", "NOR40217655"],
     ["Art. 18 § 1", "NOR40109641"],
     ["Art. 18 § 4", "NOR40109642"]
   ]}

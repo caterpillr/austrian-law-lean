@@ -424,7 +424,8 @@ theorem erklaerung_beispiele :
     let e : Erklaerung := ⟨some 7000000, true, false, false, true, true, true, true⟩
     fehlt e = [.begunstigter] ∧ fehlt { e with zweckAllgemeinheit := true } = [] ∧
     fehlt { e with begunstigterOderStelle := true, stifterAngaben := false, dauer := false,
-                   beurkundet := false } = [.stifter, .dauer, .beurkundung] := by
+                   beurkundet := false } = [.stifter, .dauer, .beurkundung] ∧
+    fehlt { e with zweck := false } = [.zweck, .begunstigter] ∧ fehlt { e with nameUndSitz := false } = [.begunstigter, .nameSitz] := by
   decide
 
 /-- Befund (§ 3): Nur der Stifter hat Stifterrechte; Zustifter, Rechtsnachfolger und Begünstigte
@@ -462,7 +463,7 @@ theorem feststellung_stelle_untaetig :
     feststellung false (.hatFestgestellt .ja) false = .nochNichtFestgestellt ∧
     feststellung false (.hatFestgestellt .nein) true = .durchBerufeneStelle ∧
     feststellung false (.hatFestgestellt .offen) true = .offen ∧
-    feststellung false .nochNichtEntschieden true = .nochNichtFestgestellt ∧
+    feststellung false .nochNichtEntschieden true = .nochNichtFestgestellt ∧ Stelle5.nochNichtEntschieden.vorstandAnDerReihe = .nein ∧
     feststellung false .keineBerufen true = .durchVorstand := by
   decide
 

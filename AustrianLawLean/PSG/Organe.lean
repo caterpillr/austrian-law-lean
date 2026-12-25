@@ -244,7 +244,7 @@ theorem psg_abberufung_mehrheit :
     (Abstimmung.mk 4 3 0 1).reichtFuerAbberufung = .ja ∧ (Abstimmung.mk 7 5 2 0).reichtFuerAbberufung = .nein ∧ (Abstimmung.mk 8 6 2 0).reichtFuerAbberufung = .ja ∧
     (Abstimmung.mk 8 3 1 0).reichtFuerAbberufung = .ja ∧ (Abstimmung.mk 3 2 1 0).reichtFuerAbberufung = .nein ∧ (Abstimmung.mk 3 3 0 0).reichtFuerAbberufung = .ja ∧
     (Abstimmung.mk 3 2 0 1).reichtFuerAbberufung = .offen ∧ (Abstimmung.mk 1 1 0 0).reichtFuerAbberufung = .ja ∧ (Abstimmung.mk 4 0 0 0).reichtFuerAbberufung = .nein ∧
-    (Abstimmung.mk 3 0 0 0).reichtFuerAbberufung = .nein := by
+    (Abstimmung.mk 3 0 0 0).reichtFuerAbberufung = .nein ∧ (Abstimmung.mk 8 3 1 1).reichtFuerAbberufung = .offen := by
   decide
 
 /-- **§ 14 Abs 4:** Zwei von vier Stimmen dürfen Begünstigte haben, drei nicht. Bei grober Pflichtverletzung zählt das nicht. -/
@@ -265,6 +265,8 @@ theorem psg_abberufung_beirat :
     abberufungDurchOrgan (kt 2026 3 2) true .grobePflichtverletzung .ja ⟨4, 2, 2, 0⟩ 0 = some .ausgeschlossen ∧
     abberufungDurchOrgan (kt 2026 3 2) true .grobePflichtverletzung .offen alle 0 = some .offen ∧
     abberufungDurchOrgan (kt 2026 3 2) true .grobePflichtverletzung .ja ⟨4, 4, 1, 0⟩ 0 = none ∧ abberufungDurchOrgan (kt 2026 3 2) true .grobePflichtverletzung .ja alle 5 = none ∧
+    abberufungDurchOrgan (kt 2026 3 2) true .grobePflichtverletzung .ja ⟨4, 3, 0, 2⟩ 0 = none ∧
+    abberufungDurchOrgan (kt 2026 3 2) true .grobePflichtverletzung .ja ⟨1, 1, 0, 0⟩ 0 = some .besteht ∧
     abberufungDurchOrgan (kt 2026 3 2) true .grobePflichtverletzung .ja ⟨0, 0, 0, 0⟩ 0 = none := by
   decide
 
@@ -302,7 +304,8 @@ theorem psg_beschluss :
 
 /-- **§ 28 Z 3:** Widerspricht ein Mitglied, muss es eine Sitzung geben. -/
 theorem psg_beschluss_schriftlich :
-    schriftlichMoeglich 3 0 = some .besteht ∧ schriftlichMoeglich 3 1 = some .ausgeschlossen ∧ schriftlichMoeglich 2 0 = none ∧ schriftlichMoeglich 3 4 = none := by
+    schriftlichMoeglich 3 0 = some .besteht ∧ schriftlichMoeglich 3 1 = some .ausgeschlossen ∧ schriftlichMoeglich 2 0 = none ∧ schriftlichMoeglich 3 4 = none ∧
+    schriftlichMoeglich 3 3 = some .ausgeschlossen := by
   decide
 
 /-- **§ 28 Z 1:** Ein Vorstand aus drei Mitgliedern braucht einen Vorsitz und eine Stellvertretung aus den eigenen Reihen. -/

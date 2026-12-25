@@ -344,7 +344,7 @@ theorem psg_kostenschuldner :
 /-- **§ 8 Abs 5 Satz 3, § 11 Abs 4 Satz 2:** Für beide geht das Rechtsmittel nur bis zur zweiten Instanz. -/
 theorem psg_kosten_rekurs (g : Glaeubiger) :
     rekursGegenKosten g (kt 2026 3 2) .erste = some .besteht ∧ rekursGegenKosten g (kt 2026 3 2) .zweite = some .ausgeschlossen ∧
-    rekursGegenKosten g (kt 1993 8 31) .erste = none := by
+    rekursGegenKosten g (kt 1993 8 31) .erste = none ∧ rekursGegenKosten .stiftungskurator (kt 1993 9 1) .erste = some .besteht := by
   cases g <;> decide
 
 /-- **§ 11 Abs 1:** Mit 70 000 Euro in Geld braucht es keine Prüfung, auch wenn ein Grundstück dazukommt. Mit 69 999,99 Euro schon, und mit 80 000 Dollar auch. -/
@@ -364,6 +364,7 @@ theorem psg_anmeldung :
     { a with bankbestaetigung := some ⟨true, false, true⟩ }.maengel = [.bankbestaetigung] ∧
     { a with bankbestaetigung := some ⟨true, true, false⟩ }.maengel = [.bankbestaetigung] ∧
     { a with erklaerungen := 2 }.maengel = [.erklaerungAllerMitglieder] ∧ { a with mitglieder := 0, erklaerungen := 0 }.maengel = [.erklaerungAllerMitglieder] ∧
+    { a with mitglieder := 1, erklaerungen := 1 }.maengel = [] ∧
     { a with durchErstenVorstand := false, stiftungsurkunde := false }.maengel = [.nichtVomErstenVorstand, .stiftungsurkunde] ∧
     { a with widmung := ⟨0, 9000000⟩, bankbestaetigung := none }.maengel = [.pruefungsbericht] ∧
     { a with widmung := ⟨0, 9000000⟩, bankbestaetigung := none, pruefungsbericht := true }.maengel = [] := by
