@@ -25,7 +25,7 @@ zuständigen Behörde einlangen.“
 sie“ lit a „die Bewilligung von Anträgen nach § 6 Abs. 1 lit. i und j innerhalb von 10 Tagen,“ lit b „[…] innerhalb
 von drei Wochen und“ lit c „[…] innerhalb von sechs Wochen ab Einlangen des Antrages mit Bescheid zu versagen.“
 
-§ 16 Abs 4 (nicht modelliert, ändert den Beginn; Gesamtansicht des Gesetzes im RIS, 14. Dezember 2026): Die Fristen nach
+§ 16 Abs 4 (in `KtnVAG.Verfahren.fristbeginn` modelliert, ändert den Beginn; Gesamtansicht des Gesetzes im RIS, 14. Dezember 2026): Die Fristen nach
 § 15 beginnen erst mit dem rechtzeitigen Einlangen eines mängelfreien und vollständigen Antrags, und ordnet die Behörde
 weitere Unterlagen an (§ 16 Abs 3), erst mit deren Vorlage; die Behörde darf die
 Entscheidungsfrist nach § 15 einmal angemessen verlängern.

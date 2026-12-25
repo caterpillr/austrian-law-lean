@@ -18,7 +18,8 @@ bei Veranstaltungen „auf öffentlichem Gut oder bei Veranstaltungen, bei denen
 
 § 7 Abs 4: Die Verlässlichkeit fehlt jedenfalls bei Verurteilung „zu einer drei Monate übersteigenden Freiheitsstrafe oder zu
 einer Geldstrafe von mehr als 180 Tagsätzen“, noch nicht getilgt, oder wenn „innerhalb der letzten fünf Jahre mindestens drei
-Mal“ rechtskräftig bestraft und „ein Missbrauch bei der Durchführung von Veranstaltungen zu befürchten ist“.
+Mal“ rechtskräftig bestraft „und jeweils nach der Art der strafbaren Handlung ein Missbrauch bei der Durchführung von
+Veranstaltungen zu befürchten ist“.
 § 7 Abs 5: Mit aufrechter Bewilligung eines anderen Bundeslandes „hat die Verlässlichkeitsprüfung zu entfallen“.
 § 8 Abs 5: Bewilligung zur Tanzschulleitung, wenn „volljährig, entscheidungsfähig, verlässlich und Tanzlehrer“ sowie „eine
 mindestens dreijährige berufsmäßige Verwendung in einer Tanzschule“.
@@ -48,17 +49,19 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG NÖ"`, Vwgh u
 * **Nicht jedes „kann“ ist eine Pflicht:** Ein Untersagungsgrund nach § 12 gibt eine Befugnis; ohne Grund darf nicht untersagt
   werden (`untersagung_ohne_grund`, `untersagung_jeder_grund`).
 * **Die Nachreichung rettet nur die Anmeldung:** Sie beseitigt Z 1, keinen anderen Grund (`nachreichung_heilt_nur_z1`).
-* **Lärm- und Geruchspflicht entfällt für nachgewiesene Großstätten:** Die Gefährdungspflicht bleibt
+* **Lärm- und Geruchspflicht entfällt mit Nachweis auf öffentlichem Gut oder über 10 000 Besuchern:** Die Gefährdungspflicht bleibt
   (`ausschluss_nur_z2`).
 * **Genau 10 000 Besucher genügen nicht,** auf privatem Grund braucht es mehr (`abs5_grenze`).
-* **Drei Monate Haft oder 180 Tagsätze nehmen die Verlässlichkeit noch nicht jedenfalls**, mehr schon (`verlaesslich_grenzen`).
+* **Drei Monate Haft oder 180 Tagsätze nehmen die Verlässlichkeit noch nicht jedenfalls;** eine höhere Strafe tut es bei befürchtetem
+  Missbrauch, ohne ihn ist das offen (`verlaesslich_grenzen`).
 
 ## Annahmen und Lesarten
 
 1. Die Verlässlichkeit nach § 3 Abs 2 definiert das Gesetz für die Anmeldung nicht näher; `verlaesslich7` bildet nur § 7 Abs 4
    (Umherziehen) ab.
 2. ‚Mindestens drei Mal und Missbrauch zu befürchten‘: beides nötig; die Zahl ist die der rechtskräftigen Bestrafungen
-   innerhalb der letzten fünf Jahre.
+   innerhalb der letzten fünf Jahre. ‚Jeweils nach der Art der strafbaren Handlung‘ steht am Ende der Z 2; ob es auch die
+   Verurteilung nach Z 1 erfasst, ist **offen gelassen** (Lesart): Z 1 ohne befürchteten Missbrauch ergibt `offen`.
 3. § 3 Abs 5: „überwiegendes Vorliegen“ der fünf Kriterien ist eine Wertung der Behörde.
 4. § 12: „kann“ ist eine Befugnis; das Modell beantwortet nur, ob die Behörde darf, nie, ob sie muss.
 5. § 10 Abs 2 Z 2: „innerhalb der letzten fünf Jahre“ zählt ab dem Tag der früheren Bewilligung bis einschließlich des Jahrestags.
@@ -111,6 +114,7 @@ def veranstalterTauglich (selbst : Person) (vertreter : Option (List Person)) (t
   if gilt inKraft3 tag then
     some (match vertreter with
     | none => erfuellt selbst
+    | some [] => .offen
     | some l => l.foldr (fun p acc => Wertung.und (erfuellt p) acc) .ja)
   else none
 
@@ -119,6 +123,7 @@ theorem ein_vertreter_schadet :
     veranstalterTauglich ⟨true, .ja, .ja⟩ (some [⟨true, .ja, .ja⟩, ⟨false, .ja, .ja⟩]) ⟨2027, 1, 1⟩ = some .nein ∧
       veranstalterTauglich ⟨false, .nein, .nein⟩ (some [⟨true, .ja, .ja⟩]) ⟨2027, 1, 1⟩ = some .ja ∧
       veranstalterTauglich ⟨true, .ja, .offen⟩ none ⟨2027, 1, 1⟩ = some .offen ∧
+      veranstalterTauglich ⟨true, .ja, .ja⟩ (some []) ⟨2027, 1, 1⟩ = some .offen ∧
       veranstalterTauglich ⟨true, .ja, .ja⟩ none ⟨2024, 1, 29⟩ = none := by
   decide
 
@@ -200,18 +205,22 @@ def verlaesslich7 (v : Vorstrafen) (bewilligungAnderesLand : Bool) (tag : Datum)
   if gilt inKraft78 tag then
     some (if bewilligungAnderesLand then .ja
       else Wertung.und
-        (Wertung.ofBool (decide (v.freiheitsstrafeMonate ≤ 3) && decide (v.geldstrafeTagsaetze ≤ 180)))
+        (if decide (v.freiheitsstrafeMonate ≤ 3) && decide (v.geldstrafeTagsaetze ≤ 180) then .ja
+          else if v.missbrauchZuBefuerchten = .ja then .nein else .offen)
         (Wertung.und
           (Wertung.nicht (Wertung.und (Wertung.ofBool (decide (3 ≤ v.bestrafungenFuenfJahre))) v.missbrauchZuBefuerchten))
           v.sonstVerlaesslich))
   else none
 
 /-- § 7 Abs 4: drei Monate und 180 Tagsätze sind nicht „übersteigend“; vier Monate, 181 Tagsätze oder drei Bestrafungen mit
-Missbrauchsgefahr nehmen die Verlässlichkeit jedenfalls. Ohne diese Gründe folgt noch kein Ja. -/
+Missbrauchsgefahr nehmen die Verlässlichkeit jedenfalls (bei der Verurteilung ohne befürchteten Missbrauch offen, Annahme 2).
+Ohne diese Gründe folgt noch kein Ja. -/
 theorem verlaesslich_grenzen :
     verlaesslich7 ⟨3, 180, 2, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .ja ∧
-      verlaesslich7 ⟨4, 0, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
-      verlaesslich7 ⟨0, 181, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
+      verlaesslich7 ⟨4, 0, 0, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
+      verlaesslich7 ⟨4, 0, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .offen ∧
+      verlaesslich7 ⟨0, 181, 0, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
+      verlaesslich7 ⟨0, 181, 0, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .offen ∧
       verlaesslich7 ⟨0, 0, 3, .ja, .ja⟩ false ⟨2027, 1, 1⟩ = some .nein ∧
       verlaesslich7 ⟨0, 0, 3, .nein, .ja⟩ false ⟨2027, 1, 1⟩ = some .ja ∧
       verlaesslich7 ⟨0, 0, 3, .offen, .ja⟩ false ⟨2027, 1, 1⟩ = some .offen ∧
@@ -267,17 +276,23 @@ def pruefungBis (auferlegung : Datum) : Option Datum :=
   if gilt inKraft8a auferlegung then some (Datum.plusMonate auferlegung 6) else none
 
 /-- § 8a Abs 7: Ein Anpassungslehrgang von höchstens sechs Monaten darf vorgeschrieben werden, wenn die Ausbildung wesentlich
-abweicht (Z 1) oder die Tätigkeit im Herkunftsstaat wesentliche Teile nicht umfasst (Z 2). -/
-def anpassungslehrgangZulaessig (unterschiedZ1oderZ2 : Wertung) (monate : Nat) (tag : Datum) : Option Wertung :=
-  if gilt inKraft8a tag then some (Wertung.und unterschiedZ1oderZ2 (Wertung.ofBool (decide (monate ≤ 6)))) else none
+abweicht (Z 1) oder die Tätigkeit im Herkunftsstaat wesentliche Teile nicht umfasst (Z 2). Abs 9: Gleichen anerkannte
+Berufspraxis oder lebenslanges Lernen den Unterschied ganz aus (`ganzAusgeglichen`), entfällt der Lehrgang; bei teilweisem
+Ausgleich bestimmt die Verhältnismäßigkeit den Umfang (nicht modelliert). -/
+def anpassungslehrgangZulaessig (unterschiedZ1oderZ2 ganzAusgeglichen : Wertung) (monate : Nat) (tag : Datum) : Option Wertung :=
+  if gilt inKraft8a tag then
+    some (Wertung.und (Wertung.und unterschiedZ1oderZ2 (Wertung.nicht ganzAusgeglichen)) (Wertung.ofBool (decide (monate ≤ 6))))
+  else none
 
 /-- § 8a: die Fristen am Monatsende (31. Jänner 2027): ein Monat endet am 28. Februar, vier am 31. Mai, sechs am 31. Juli;
 sieben Monate Lehrgang sind nicht zulässig. -/
 theorem anerkennung_fristen :
     empfangsbestaetigungBis ⟨2027, 1, 31⟩ = some ⟨2027, 2, 28⟩ ∧ entscheidungBis ⟨2027, 1, 31⟩ = some ⟨2027, 5, 31⟩ ∧
-      pruefungBis ⟨2027, 1, 31⟩ = some ⟨2027, 7, 31⟩ ∧ anpassungslehrgangZulaessig .ja 6 ⟨2027, 1, 1⟩ = some .ja ∧
-      anpassungslehrgangZulaessig .ja 7 ⟨2027, 1, 1⟩ = some .nein ∧
-      anpassungslehrgangZulaessig .nein 6 ⟨2027, 1, 1⟩ = some .nein ∧ entscheidungBis ⟨2016, 6, 7⟩ = none := by
+      pruefungBis ⟨2027, 1, 31⟩ = some ⟨2027, 7, 31⟩ ∧ anpassungslehrgangZulaessig .ja .nein 6 ⟨2027, 1, 1⟩ = some .ja ∧
+      anpassungslehrgangZulaessig .ja .nein 7 ⟨2027, 1, 1⟩ = some .nein ∧
+      anpassungslehrgangZulaessig .nein .nein 6 ⟨2027, 1, 1⟩ = some .nein ∧
+      anpassungslehrgangZulaessig .ja .ja 6 ⟨2027, 1, 1⟩ = some .nein ∧
+      anpassungslehrgangZulaessig .ja .offen 6 ⟨2027, 1, 1⟩ = some .offen ∧ entscheidungBis ⟨2016, 6, 7⟩ = none := by
   decide +kernel
 
 /-! ## § 10 Abs 2: bewilligungsfreie Betriebsstätten -/
@@ -300,7 +315,7 @@ structure Staette where
 def staetteBewilligungsfrei (s : Staette) (tag : Datum) : Option Bool :=
   if gilt inKraft10 tag then
     let innerhalb : Bool := match s.bewilligtAm with
-      | some d => Datum.le tag (Datum.plusJahre d 5)
+      | some d => Datum.le d tag && Datum.le tag (Datum.plusJahre d 5)
       | none => false
     some (s.baubewilligtMitZweck || innerhalb || s.zertifiziert || s.bestaetigungFuerZeltOderMobil || s.andersLandBewilligt)
   else none
@@ -309,6 +324,7 @@ def staetteBewilligungsfrei (s : Staette) (tag : Datum) : Option Bool :=
 theorem fuenf_jahre_grenze :
     staetteBewilligungsfrei ⟨false, some ⟨2023, 6, 10⟩, false, false, false⟩ ⟨2028, 6, 10⟩ = some true ∧
       staetteBewilligungsfrei ⟨false, some ⟨2023, 6, 10⟩, false, false, false⟩ ⟨2028, 6, 11⟩ = some false ∧
+      staetteBewilligungsfrei ⟨false, some ⟨2027, 6, 10⟩, false, false, false⟩ ⟨2027, 1, 1⟩ = some false ∧
       staetteBewilligungsfrei ⟨true, none, false, false, false⟩ ⟨2027, 1, 1⟩ = some true ∧
       staetteBewilligungsfrei ⟨false, none, true, false, false⟩ ⟨2027, 1, 1⟩ = some true ∧
       staetteBewilligungsfrei ⟨false, none, false, false, true⟩ ⟨2027, 1, 1⟩ = some true ∧
@@ -330,7 +346,8 @@ structure Gruende where
   vorstrafen : Wertung
   /-- Z 3: Betriebsstätte entspricht nicht oder keine Genehmigung. -/
   staetteNichtInOrdnung : Wertung
-  /-- Z 4: nach § 2 verboten (`NOeVAG.Geltung.verboten`). -/
+  /-- Z 4: nach § 2 verboten. `NOeVAG.Geltung.verboten` prüft die Verordnung nach § 2 Abs 2 nicht; sie ist hier mit
+  einzurechnen. -/
   verboten : Wertung
   /-- Z 5: Ansprechperson nicht anwesend, auffindbar oder beeinträchtigt. -/
   ansprechpersonAusfall : Wertung

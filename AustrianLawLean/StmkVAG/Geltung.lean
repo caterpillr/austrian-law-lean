@@ -35,7 +35,8 @@ Nr. 52/2018) ebenfalls `none`. § 2 seit 13. Dezember 2013, §§ 3 und 6 seit 1.
 
 Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, Vwgh und Lvwg). Zu §§ 1, 2, 3, 6 und 13 fand
 sich nur **LVwG Stmk 20. 11. 2023, LVwG 30.19-3518/2023** (Abgrenzung zur Gewerbeordnung): Drift- und Track-Days sind keine
-Tätigkeit der Gewerbeordnung, sondern unterliegen dem Veranstaltungsrecht der Länder. Das betrifft die Kompetenz, keine
+Tätigkeit der Gewerbeordnung, sondern unterliegen dem Veranstaltungsrecht der Länder. LVwG 30.15-3633/2023 (5. 2. 2024)
+streift § 1 Abs 2 Z 11 (nicht entscheidungserheblich) und verneint eine Kleinveranstaltung nach der Größe. Das betrifft die Kompetenz, keine
 Ziffer dieses Gesetzes. VwGH 12. 9. 2017, Ra 2017/02/0173 betrifft § 3 Abs 3 (Auflagen des Bewilligungsinhabers).
 
 ## Befunde
@@ -43,8 +44,9 @@ Ziffer dieses Gesetzes. VwGH 12. 9. 2017, Ra 2017/02/0173 betrifft § 3 Abs 3 (A
 * **Allgemeine Werbung macht öffentlich** (`beworben_oeffentlich`); ob lit a und lit b des § 2 Z 6 zusammen verlangt sind,
   bleibt offen (`zugaenglich_beispiele`).
 * **Verbote sind absolut:** Kein Ausnahmetatbestand in § 13, jeder der vier Gründe genügt (`verboten_jeder_grund`).
-* **Die Zuverlässigkeit zählt nur für §§ 9 und 10:** Eine schwere Vorstrafe schadet bei gemeldeten und angezeigten
-  Veranstaltungen nicht nach § 6 Abs 3 (`vorstrafe_nur_bewilligung`).
+* **Die Zuverlässigkeit zählt nur für §§ 9 und 10:** Außerhalb dieser Bewilligungen schadet eine schwere Vorstrafe nicht nach
+  § 6 Abs 3 (`vorstrafe_nur_bewilligung`). Eine mobile Veranstaltung mit Bewilligung nach § 10 fällt darunter, auch wenn sie
+  nur noch zu melden ist.
 * **Nur Glühwein:** Schenkt man nur warme alkoholische Getränke aus, fehlt der Vergleichspreis; der Text beantwortet das
   nicht (`preisregel_nur_warm`).
 
@@ -178,7 +180,7 @@ inductive Ausnahme where
   | gastgewerbe (vonGenehmigungUmfasst aufEigeneRechnung inDerAnlage : Bool)
   /-- Z 13: Straßenkunst ohne typische Gefährdung. -/
   | strassenkunst (keineGefaehrdungTypisch : Wertung)
-  /-- Z 14: ortsfeste Aktivitätsbetriebe (lit a bis c). -/
+  /-- Z 14: ortsfeste Aktivitätsbetriebe (lit a bis c). Angebrochene Stunden: Beginn abgerundet, Ende aufgerundet. -/
   | aktivitaetsbetrieb (sicherDurchEigenesVerhalten : Wertung) (ohneBesondereBetriebsgefahr imFreien : Bool)
       (beginnStunde endeStunde : Nat)
   /-- Z 15: Kleinveranstaltung im Rahmen eines Betriebes nach Z 14 auf Rechnung der Verfügungsberechtigten. -/
@@ -304,7 +306,7 @@ theorem preisregel_nur_warm :
 structure Person where
   eigenberechtigt : Bool
   volljaehrig : Bool
-  /-- Höchste nicht getilgte gerichtliche Freiheitsstrafe in Monaten (0, wenn keine). -/
+  /-- Höchste nicht getilgte gerichtliche Freiheitsstrafe in Monaten (0, wenn keine); angebrochene Monate aufgerundet. -/
   freiheitsstrafeMonate : Nat
   /-- Höchste nicht getilgte gerichtliche Geldstrafe in Tagessätzen (0, wenn keine). -/
   geldstrafeTagessaetze : Nat
@@ -315,8 +317,8 @@ structure Person where
 def zuverlaessig (p : Person) : Wertung :=
   Wertung.und (Wertung.ofBool (decide (p.freiheitsstrafeMonate ≤ 3) && decide (p.geldstrafeTagessaetze ≤ 180))) p.verlaesslich
 
-/-- § 6 Abs 1, 2 und 4: Die Person erfüllt die Voraussetzungen; `bewilligungspflichtig` heißt Veranstaltung nach § 9 oder
-§ 10. `none` vor dem 1. Jänner 2014. -/
+/-- § 6 Abs 1, 2 und 4: Die Person erfüllt die Voraussetzungen; `bewilligungspflichtig` heißt, die Veranstaltung fällt unter § 9
+oder § 10 (auch wenn sie nur noch zu melden ist). `none` vor dem 1. Jänner 2014. -/
 def erfuellt (p : Person) (bewilligungspflichtig : Bool) (tag : Datum) : Option Wertung :=
   if gilt inKraft36 tag then
     some (Wertung.und (Wertung.ofBool (p.eigenberechtigt && p.volljaehrig))

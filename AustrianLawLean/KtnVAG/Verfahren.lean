@@ -57,7 +57,8 @@ und § 33. Zu §§ 4, 6, 12, 15, 16 wurde keine Entscheidung gefunden.
   `fiktion_nicht_bei_zustellung`).
 * **Ist der letzte Tag frei, ist der erste Tag danach offen:** Ob sich die Entscheidungsfrist der Behörde nach § 33 Abs 2 AVG
   verschiebt, sagt das Gesetz nicht; das Modell rechnet beide Enden (`fiktion_freier_tag`).
-* **Gefährliche Einrichtungen werden doppelt so oft geprüft** (5 statt 10 Jahre), `pruefintervall_gefaehrlich`.
+* **Gefährliche Einrichtungen werden doppelt so oft geprüft** (5 statt 10 Jahre), wenn die Genehmigung nichts anderes festlegt
+  (`pruefintervall_gefaehrlich`).
 
 ## Annahmen und Lesarten
 
@@ -326,18 +327,17 @@ theorem entscheidungsfristen_tage :
 /-! ## § 15 Abs 8: Bescheid über den Eintritt der Berechtigung verlangen -/
 
 /-- § 15 Abs 8: rechtzeitig, wenn binnen vier Wochen ab Zustellung der Bestätigung verlangt; `none` vor dem 1. November 2017.
-Eine Verschiebung des Endes ist offen (Annahme 1). -/
+Frist der Partei: Ein freies Ende verschiebt sich nach § 33 Abs 2 AVG auf den nächsten Werktag. -/
 def bescheidverlangenRechtzeitig (zustellung verlangt : Datum) : Option Wertung :=
   if gilt inKraft2017 zustellung && gilt nachUnterbrechung zustellung then
-    some ((Ende.aus (zustellung.toTag + 28)
-      (Regel.avg33.verschiebe (argKalender .offen) true (zustellung.toTag + 28))).rechtzeitig verlangt.toTag)
+    some ((Ende.am (Regel.avg33.verschiebe (argKalender .offen) true (zustellung.toTag + 28))).rechtzeitig verlangt.toTag)
   else none
 
 /-- Zustellung am Freitag, 26. Februar 2027: Die vier Wochen enden am Karfreitag, 26. März; der verschobene letzte Tag ist
-Dienstag, 30. März (nach Ostermontag). Am 26. März rechtzeitig, am 30. März offen, am 31. März verspätet. -/
+Dienstag, 30. März (nach Ostermontag). Am 30. März noch rechtzeitig, am 31. März verspätet. -/
 theorem bescheidverlangen_grenze :
     bescheidverlangenRechtzeitig ⟨2027, 2, 26⟩ ⟨2027, 3, 26⟩ = some .ja ∧
-      bescheidverlangenRechtzeitig ⟨2027, 2, 26⟩ ⟨2027, 3, 30⟩ = some .offen ∧
+      bescheidverlangenRechtzeitig ⟨2027, 2, 26⟩ ⟨2027, 3, 30⟩ = some .ja ∧
       bescheidverlangenRechtzeitig ⟨2027, 2, 26⟩ ⟨2027, 3, 31⟩ = some .nein ∧
       bescheidverlangenRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 5, 4⟩ = none := by
   decide +kernel

@@ -38,7 +38,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Das NÖ SAG gilt seit 1. Jänner 2020. Für Kostenersatz zu Leistungen für die Zeit davor ist nach § 50 Abs 4 (`LNO40042734`) das NÖ
 Mindestsicherungsgesetz anzuwenden; die Funktionen dieses Moduls rechnen mit Jahreszahlen und prüfen das nicht. Den Leistungstag
-prüft `NOeSHAG.Ansprueche.geltendmachbar`.
+prüft `NOeSHAG.Ansprueche.dreijahresfristLaesstZu`.
 
 ## Rechtsprechung
 

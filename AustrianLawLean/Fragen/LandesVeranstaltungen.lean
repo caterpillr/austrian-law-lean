@@ -153,7 +153,7 @@ theorem frage_stmk_gluehwein :
       ⟨2027, 1, 1⟩ = some .offen := by
   decide
 
-/-- **Frage:** Die Kärntner Behörde hat auf meinen Antrag (Gruppe lit. i oder j, am 1. März 2027 vollständig eingelangt) bis 12.
+/-- **Frage:** Die Kärntner Behörde hat auf meinen Antrag (Gruppe lit. i oder j, am 1. März 2027 vollständig und mängelfrei eingelangt) bis 12.
 März weder versagt noch eine Verlängerung mitgeteilt. Gilt die Bewilligung als erteilt?
     **Antwort:** Ja (§ 15 Abs 7): Die zehn Tage des § 15 Abs 4 lit a sind am 11. März abgelaufen. Annahmen: Der Antrag war
     rechtzeitig, keine weiteren Unterlagen wurden angeordnet, die Zustellung wurde nicht vereitelt. -/

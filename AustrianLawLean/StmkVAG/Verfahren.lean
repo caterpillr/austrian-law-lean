@@ -59,10 +59,11 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
 
 ## Annahmen und Lesarten
 
-1. „Eine Woche“ sind sieben Tage, „vier Tage vor Beginn“ heißt höchstens am vierten Tag davor. Fällt ein Ende auf einen freien Tag,
-   ist die Verschiebung bei rückwärts gerechneten Fristen offen (§ 33 Abs 2 AVG spricht vom Ende einer Frist).
-2. § 11 Abs 3: Eine Verlängerung wirkt nur, wenn sie begründet und vor Ablauf der ursprünglichen Frist mitgeteilt ist; dann endet
-   die Frist mit dem neuen Termin.
+1. „Eine Woche“ sind sieben Tage, „vier Tage vor Beginn“ heißt spätestens am vierten Tag davor. Fällt ein Ende auf einen freien Tag,
+   ist die Verschiebung bei rückwärts gerechneten Fristen und bei den Entscheidungsfristen der Behörde (§ 9 Abs 8, § 11 Abs 1)
+   offen gelassen; die Frist der Partei nach § 11 Abs 5 verschiebt sich (§ 33 Abs 2 AVG).
+2. § 11 Abs 3: Eine vor Ablauf der ursprünglichen Frist mitgeteilte, begründete Verlängerung verschiebt das Ende auf den neuen
+   Termin; später mitgeteilt wirkt sie nicht. Ob eine unbegründete Verlängerung wirkt, sagt das Gesetz nicht (**offen**).
 3. „Erlassen“ heißt zugestellt.
 4. § 23: Die Ausnahmen für Gastgewerbebetriebe (lit cb), mehrere Gemeinden (lit ca, aa) und ortsfeste Betriebe (lit ab) sind
    als Tatsachen geführt.
@@ -71,7 +72,7 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
 
 * Die Unterbrechung der Fristen vom 22. März bis 30. April 2020 (COVID-19): Fristfunktionen mit Anknüpfungstag vor dem
   1. Mai 2020 geben `none`.
-* § 8 Abs 1, 3 bis 6 (Abgrenzung, Inhalt, Auflagen), § 9 Abs 1 bis 5, 7, 9; die Ausnahme des § 9 Abs 1 für von der
+* § 8 Abs 1, 3 bis 6 (Abgrenzung, Inhalt, Auflagen), § 9 Abs 1 bis 7, 9; die Ausnahme des § 9 Abs 1 für von der
   Stättenbewilligung umfasste Großveranstaltungen (`StmkVAG.Anzeige.verfahren` berücksichtigt sie nicht).
 * § 10 Abs 2 bis 4, 6 bis 9; § 11 Abs 2, 6; § 15 Abs 2 bis 10 im Übrigen; § 16 Abs 1, 3, 5; § 17; § 19; § 21; § 22.
 
@@ -130,7 +131,8 @@ theorem verspaetet_ist_anzeige :
       ohneAnzeige .keine true ⟨2027, 1, 1⟩ = some true ∧ ohneAnzeige .keine true ⟨2013, 12, 31⟩ = none := by
   decide
 
-/-- § 8 Abs 8 und 9: Untersagung bzw. Bestätigung spätestens vier Tage vor Beginn zugestellt? `none` vor dem 1. Jänner 2014.
+/-- § 8 Abs 8 und 9: Untersagungsbescheid spätestens vier Tage vor Beginn zugestellt (Abs 8) bzw. Bestätigung ausgestellt
+(Abs 9; dann ist `zugestellt` der Tag der Ausstellung)? `none` vor dem 1. Jänner 2014.
 Rückwärtsfrist mit offener Verschiebung (Annahme 1). -/
 def bescheid8Rechtzeitig (beginn zugestellt : Datum) : Option Wertung :=
   if gilt inKraft2014 zugestellt && gilt nachUnterbrechung zugestellt then
@@ -189,7 +191,8 @@ def grundEnde (antrag : Datum) : Ende :=
     (Regel.avg33.verschiebe (argKalender .offen) true (Datum.plusMonate antrag 3).toTag)
 
 /-- § 11 Abs 3: Das Fristende, mit Verlängerung. Sie wirkt, wenn sie begründet, vor Ablauf der Grundfrist mitgeteilt ist und
-die Frist verlängert (nicht verkürzt). Ist das Ende der Grundfrist selbst offen und die Mitteilung dazwischen zugegangen,
+die Frist verlängert (nicht verkürzt). Eine rechtzeitige Verlängerung ohne Begründung: Abs 3 nennt keine Folge, das Ende liegt
+dann offen zwischen Grundfrist und neuem Termin. Ist das Ende der Grundfrist selbst offen und die Mitteilung dazwischen zugegangen,
 reicht das Ende vom frühesten Ablauf der Grundfrist bis zum neuen Termin (offen). -/
 def fristende (v : Verfahren) : Ende :=
   match v.verlaengert with
@@ -201,6 +204,8 @@ def fristende (v : Verfahren) : Ende :=
         | .ja => neuEnde
         | .offen => Ende.aus g.frueh neuEnde.spaet
         | .nein => g
+      else if decide ((Datum.plusMonate v.antrag 3).toTag ≤ neu.toTag) && g.rechtzeitig mitgeteilt.toTag != .nein then
+        Ende.aus g.frueh neuEnde.spaet
       else g
   | none => grundEnde v.antrag
 
@@ -242,26 +247,29 @@ theorem verlaengerung_grenzfaelle :
   decide +kernel
 
 /-- § 11 Abs 3: Die bis zum 1. Juni mitgeteilte, begründete Verlängerung auf den 2. August verschiebt das Ende; zu spät
-mitgeteilt oder unbegründet wirkt sie nicht. -/
+mitgeteilt wirkt sie nicht, ohne Begründung ist die Wirkung offen. -/
 theorem verlaengerung_wirkt :
     bewilligungsfiktion ⟨⟨2027, 3, 1⟩, some (⟨2027, 8, 2⟩, ⟨2027, 6, 1⟩), true, none, true⟩ ⟨2027, 7, 1⟩ = some .nein ∧
       bewilligungsfiktion ⟨⟨2027, 3, 1⟩, some (⟨2027, 8, 2⟩, ⟨2027, 6, 1⟩), true, none, true⟩ ⟨2027, 8, 3⟩ = some .ja ∧
       bewilligungsfiktion ⟨⟨2027, 3, 1⟩, some (⟨2027, 8, 2⟩, ⟨2027, 6, 2⟩), true, none, true⟩ ⟨2027, 7, 1⟩ = some .ja ∧
-      bewilligungsfiktion ⟨⟨2027, 3, 1⟩, some (⟨2027, 8, 2⟩, ⟨2027, 6, 1⟩), false, none, true⟩ ⟨2027, 7, 1⟩ = some .ja := by
+      bewilligungsfiktion ⟨⟨2027, 3, 1⟩, some (⟨2027, 8, 2⟩, ⟨2027, 6, 1⟩), false, none, true⟩ ⟨2027, 7, 1⟩ = some .offen ∧
+      bewilligungsfiktion ⟨⟨2027, 3, 1⟩, some (⟨2027, 8, 2⟩, ⟨2027, 6, 1⟩), false, none, true⟩ ⟨2027, 8, 3⟩ = some .ja := by
   decide +kernel
 
-/-- § 11 Abs 5: Bescheid über den Eintritt binnen vier Wochen nach Zustellung der Bestätigung begehren; `none` vor dem
-1. November 2012. -/
+/-- § 11 Abs 5: Bescheid über den Eintritt binnen vier Wochen nach Zustellung der Bestätigung begehren. Frist der Partei: Ein
+freies Ende verschiebt sich nach § 33 Abs 2 AVG auf den nächsten Werktag. `none` vor dem 1. November 2012. -/
 def bescheidBegehrenRechtzeitig (zustellung begehrt : Datum) : Option Wertung :=
   if gilt inKraft2012 zustellung && gilt nachUnterbrechung zustellung then
-    some ((Ende.aus (zustellung.toTag + 28)
-      (Regel.avg33.verschiebe (argKalender .offen) true (zustellung.toTag + 28))).rechtzeitig begehrt.toTag)
+    some ((Ende.am (Regel.avg33.verschiebe (argKalender .offen) true (zustellung.toTag + 28))).rechtzeitig begehrt.toTag)
   else none
 
-/-- § 11 Abs 5: Zustellung am 3. Mai 2027: vier Wochen enden am 31. Mai (Montag). -/
+/-- § 11 Abs 5: Zustellung am 3. Mai 2027: vier Wochen enden am 31. Mai (Montag). Zustellung am 8. April: das Ende am 6. Mai
+(Christi Himmelfahrt) rückt auf den 7. Mai. -/
 theorem begehren_grenze :
     bescheidBegehrenRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 31⟩ = some .ja ∧
-      bescheidBegehrenRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ = some .nein := by
+      bescheidBegehrenRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ = some .nein ∧
+      bescheidBegehrenRechtzeitig ⟨2027, 4, 8⟩ ⟨2027, 5, 7⟩ = some .ja ∧
+      bescheidBegehrenRechtzeitig ⟨2027, 4, 8⟩ ⟨2027, 5, 8⟩ = some .nein := by
   decide +kernel
 
 /-! ## § 10 Abs 3 Z 5, § 15 Abs 1, § 18 Abs 2, § 20 Abs 1: Schwellen -/
@@ -332,7 +340,8 @@ structure Laerm where
   /-- Anzahl der Überschreitungen von 99 dB (LAmax) zwischen 6 und 22 Uhr. -/
   ueber99Tags : Nat
 
-/-- § 16 Abs 2: Ist jedenfalls eine unzumutbare Belästigung gegeben? Lesart: Z 4 heißt öfter als 19-mal am Tag über 99 dB.
+/-- § 16 Abs 2, nur für Motorsportanlagen (Voraussetzung, nicht als Eingabe geführt): Ist jedenfalls eine unzumutbare
+Belästigung gegeben? Lesart: Z 4 heißt öfter als 19-mal am Tag über 99 dB.
 `false` heißt nur: keine der vier Schwellen überschritten, nicht „zumutbar“ (Abs 1). `none` vor dem 1. November 2012. -/
 def jedenfallsUnzumutbar (l : Laerm) (tag : Datum) : Option Bool :=
   if gilt inKraft2012 tag then
@@ -350,12 +359,20 @@ theorem laerm_grenzen :
   decide
 
 /-- § 16 Abs 4: Bericht innerhalb von vier Monaten nach Ablauf des Betriebsjahres; rechnerisches Ende, `none` für ein
-Betriebsjahr, das vor dem 1. November 2012 endet. -/
-def berichtBis (betriebsjahrEnde : Datum) : Option Datum :=
-  if gilt inKraft2012 betriebsjahrEnde && gilt nachUnterbrechung betriebsjahrEnde then some (Datum.plusMonate betriebsjahrEnde 4) else none
+Betriebsjahr, das vor dem 1. November 2012 endet. Ob sich ein freies Ende nach § 33 Abs 2 AVG auf den nächsten Werktag
+verschiebt, ist offen gelassen: dann reicht das Ende vom rechnerischen bis zum verschobenen Tag. -/
+def berichtBis (betriebsjahrEnde : Datum) : Option Ende :=
+  if gilt inKraft2012 betriebsjahrEnde && gilt nachUnterbrechung betriebsjahrEnde then
+    some (Ende.aus (Datum.plusMonate betriebsjahrEnde 4).toTag
+      (Regel.avg33.verschiebe (argKalender .offen) true (Datum.plusMonate betriebsjahrEnde 4).toTag))
+  else none
 
+/-- Betriebsjahr bis 31. Oktober 2027: Ende am Dienstag, 29. Februar 2028. Bis 30. Juni 2027: der 30. Oktober ist ein Samstag,
+verschoben Dienstag, 2. November. -/
 theorem bericht_frist :
-    berichtBis ⟨2027, 10, 31⟩ = some ⟨2028, 2, 29⟩ ∧ berichtBis ⟨2012, 10, 31⟩ = none := by decide +kernel
+    berichtBis ⟨2027, 10, 31⟩ = some (.am (⟨2028, 2, 29⟩ : Datum).toTag) ∧
+      berichtBis ⟨2027, 6, 30⟩ = some (.offen (⟨2027, 10, 30⟩ : Datum).toTag (⟨2027, 11, 2⟩ : Datum).toTag) ∧
+      berichtBis ⟨2012, 10, 31⟩ = none := by decide +kernel
 
 /-! ## § 23 Abs 1: zuständige Behörde -/
 

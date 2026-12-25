@@ -77,6 +77,9 @@ benachrichtigt" --gericht Vwgh` (1 Treffer).
 * § 29 Abs 1: Die Zwei-Wochen-Frist läuft ab dem Tag, an dem die Änderung eingetreten und bekannt ist; der Rahmen der Verschiebung
   eines freien letzten Tages (§ 33 Abs 2 AVG oder Art 5 EuFrÜb) ist offen.
 * § 29 Abs 1: Ob ‚länger als zwei Wochen dauernde‘ auch Aufenthalte in Kranken- oder Kuranstalten einschränkt, ist offen.
+* § 36: Dass nur Ansprüche übergehen, die dem Bedarf dienen, wird auch für Schadenersatzansprüche verlangt (`uebergang`).
+* § 38 Abs 1: Dass die Person hilfsbedürftig war und eine der Sozialhilfe entsprechende Hilfe geleistet wurde, ist angenommen;
+  `anspruchDritter` prüft nur Dringlichkeit, Frist und anderweitige Deckung.
 * § 38: Fristen mit dem Rahmen wie oben; die Höhe nach Abs 3 ist eine Eingabe (was Sozialhilfe gekostet hätte).
 
 ## Nicht modelliert
@@ -142,7 +145,8 @@ inductive Abwesenheit where
   deriving DecidableEq, Repr
 
 /-- § 29 Abs 1: Ist die Abwesenheit von `tage` Tagen anzuzeigen? Länger als zwei Wochen: ja. Bis zu zwei Wochen: sonstige Abwesenheiten
-    fallen nicht darunter; bei Anstaltsaufenthalten ist offen, ob die Schwelle für sie gilt (**Lesart offen**).
+    fallen nicht darunter (das `nein` gilt nur für die Abwesenheit als solche; die allgemeine Pflicht zur Anzeige jeder maßgeblichen
+    Änderung bleibt); bei Anstaltsaufenthalten ist offen, ob die Schwelle für sie gilt (**Lesart offen**).
     @key 20001239/p29/abs1 -/
 def abwesenheitAnzuzeigen (a : Abwesenheit) (tage : Nat) : Wertung :=
   if 14 < tage then .ja else
@@ -394,7 +398,7 @@ example : uebertretung .erschlichen true .nein = .ja ∧ uebertretung .anzeige29
 
 /-! ## Sätze -/
 
-/-- **§ 35 Abs 4 (ausgewiesen):** Der Rückerstattung steht die Dreijahresfrist in keinem Jahr entgegen, einem nicht gesicherter Ersatz nach dem dritten
+/-- **§ 35 Abs 4 (ausgewiesen):** Der Rückerstattung steht die Dreijahresfrist in keinem Jahr entgegen, einem nicht gesicherten Ersatz nach dem dritten
     Jahr nach dem Leistungsjahr schon. -/
 theorem rueckerstattung_ohne_frist (g : Bool) (t : Datum) (ht : gilt t = true) (j : Nat) :
     dreijahresfristLaesstZu .rueckerstattung g t j = some .ja ∧
