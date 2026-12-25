@@ -1947,6 +1947,7 @@ import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schischulen
+import AustrianLawLean.Fragen.SchischulenBetrieb
 import AustrianLawLean.Fragen.SchischulenLaender
 import AustrianLawLean.Fragen.SchischulVerband
 import AustrianLawLean.Fragen.Schlechtwetter
@@ -2279,7 +2280,9 @@ import AustrianLawLean.GGG.TarifZivilprozess
 import AustrianLawLean.GGG.Uebergangsrecht
 import AustrianLawLean.GGG.Zahlungspflicht
 import AustrianLawLean.GKTG.Amtshandlungen
+import AustrianLawLean.GKTG.Sonderfaelle
 import AustrianLawLean.GKTG.Tarif
+import AustrianLawLean.GKTG.Zahlung
 import AustrianLawLean.GlBG.Beendigung
 import AustrianLawLean.GlBG.Belaestigung
 import AustrianLawLean.GlBG.Fristen
@@ -2869,7 +2872,11 @@ import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
 import AustrianLawLean.KtnSHG.Verfahren
 import AustrianLawLean.KtnSHG.Zuschlaege
+import AustrianLawLean.KtnSSchG.Befugnis
+import AustrianLawLean.KtnSSchG.Betrieb
+import AustrianLawLean.KtnSSchG.Erloeschen
 import AustrianLawLean.KtnSSchG.Schischulbewilligung
+import AustrianLawLean.KtnSSchG.Strafen
 import AustrianLawLean.KtnStrG.Anrainer
 import AustrianLawLean.KtnStrG.Bauabstand
 import AustrianLawLean.KtnStrG.Enteignung
@@ -3365,7 +3372,11 @@ import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ansprueche
 import AustrianLawLean.SbgSHG.Ersatz
+import AustrianLawLean.SbgSSchG.Befugnis
+import AustrianLawLean.SbgSSchG.Betrieb
+import AustrianLawLean.SbgSSchG.Erloeschen
 import AustrianLawLean.SbgSSchG.Schischulbewilligung
+import AustrianLawLean.SbgSSchG.Strafen
 import AustrianLawLean.SbgStrG.Bauabstand
 import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgVAG.Anmeldung

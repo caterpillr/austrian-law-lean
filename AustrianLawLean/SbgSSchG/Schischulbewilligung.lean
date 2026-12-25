@@ -35,15 +35,15 @@ Modelliert ist der Wortlaut der Gesamtfassung vom 24. Dezember 2026 für §§ 6,
 ## Nicht modelliert
 
 * Die Kriterien des Satzes 2 zu § 8 Abs 5 (Gelände, Aufstiegshilfen, Auslastung) und die Beeinträchtigung selbst: Wertung `beeintraechtigt` des Aufrufers. Die durch Verordnung gebildeten Schischulgebiete (Satz 3) sind nur über die Eingabe `vorhandeneSchulen` erfasst.
-* § 3 Abs 2 und 3: Die dort genannten Fälle von Schiunterricht brauchen keine Schischulbewilligung (etwa Schikurse von Schulen, Vereine ohne Erwerbszweck, nach lit f Dienstleister aus EU/EWR und Schischulen anderer Länder mit Anzeige). `erteilung` setzt voraus, dass eine Bewilligung nötig ist.
+* § 3 Abs 2 und 3: Die dort genannten Fälle von Schiunterricht brauchen keine Schischulbewilligung (etwa Schikurse von Schulen, Vereine ohne Erwerbszweck, nach lit f Dienstleister aus EU/EWR und Schischulen anderer Länder mit Anzeige): siehe `SbgSSchG.Befugnis`. `erteilung` setzt voraus, dass eine Bewilligung nötig ist.
 * § 7 Abs 3 (ärztliches Zeugnis), Abs 4 (Vorlage der Zeugnisse, Fortbildungsbestätigung). Was in den Fällen des § 7 Abs 6 unzumutbar, im öffentlichen Interesse oder eine tatsächliche Befähigung ist, entscheidet der Aufrufer (Wertungen).
 * § 7 Abs 5 Satz 3 und 4 (frühester Abschluss drei Kalenderjahre nach der Prüfung, Überprüfung nach mehr als zehn Jahren): nicht berechnet, Eingabe `praxisZeitregel`.
 * § 7 Abs 2 letzter Satz (Nachweise aus anderen Staaten).
 * § 8 Abs 2 (Lage und Größe von Büro und Sammelplatz): in den Wertungen zur Eignung; § 8 Abs 3 (Bestätigung des Versicherers).
-* § 9 Abs 2a: Erlässt die Behörde nicht binnen drei Monaten den Bescheid, gilt die Bewilligung als erteilt. `erteilung` sagt nur, ob sie nach § 6 Abs 1 zu erteilen ist, nicht ob eine Bewilligung besteht.
+* § 9 Abs 2a: Erlässt die Behörde nicht binnen drei Monaten den Bescheid, gilt die Bewilligung als erteilt. `erteilung` sagt nur, ob sie nach § 6 Abs 1 zu erteilen ist, nicht ob eine Bewilligung besteht (dafür `SbgSSchG.Erloeschen.giltAlsErteilt`).
 * § 35 Abs 1 (Bewilligungen nach den Schischulgesetzen 1955 und 1976 gelten fort): sie zählen bei der Eingabe `keineSchischulbewilligung`. Die übrigen Übergangsbestimmungen (§§ 35 bis 38) sind außer § 37 Abs 9 nicht modelliert; ob eine nach früherem Recht abgelegte Prüfung genügt (§ 35 Abs 3), ist Teil der Eingaben `schilehrerpruefung` und `uebrigeBefaehigung`.
 * § 9 Abs 2 (Auflagen, Bedingungen, Befristung der Bewilligung).
-* Anerkennung ausländischer Ausbildungen (§ 21a) selbst; die Bewilligung für Snowboardschulen (§§ 15a, 15b).
+* Anerkennung ausländischer Ausbildungen (§ 21a) selbst; die Erteilung der Bewilligung für Snowboardschulen (§§ 15a, 15b).
 * Die Vereinbarkeit mit dem Unionsrecht ist nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
