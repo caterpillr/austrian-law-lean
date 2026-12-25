@@ -64,7 +64,7 @@ Gesetze (Burgenland § 12, § 16, § 16a und § 20 im RIS auch zum 1. September 
 
 § 5 COVID-19 Begleitgesetz Vergabe (`NOR40222491`, Bundesverfassungsgesetz, außer Kraft mit Ablauf des 30. Juni 2023, § 7 Abs 3
 `NOR40249127`) nimmt Anträgen die aufschiebende Wirkung, wenn die Vergabe als Notvergabe der COVID-19-Bekämpfung dient
-(`covidNotvergabeAusschluss`). Für Fristen in der Zeit vom 22. März bis 30. April 2020 gibt es kein Ergebnis
+(`covidNotvergabe`). Für Fristen in der Zeit vom 22. März bis 30. April 2020 gibt es kein Ergebnis
 (`LandesVergabe.Nachpruefung.covidBetroffen`).
 
 ## Lesarten
@@ -78,6 +78,9 @@ Gesetze (Burgenland § 12, § 16, § 16a und § 20 im RIS auch zum 1. September 
   verschoben (`innerhalbTage`). **Werktage (Vbg):** Das Gesetz sagt nicht, ob der Samstag ein Werktag ist. Das Modell rechnet Montag
   bis Freitag und Montag bis Samstag (jeweils ohne gesetzliche Feiertage, Karfreitag und 24. Dezember zählen als Werktage) und gibt
   dazwischen `offen`.
+* **Entscheidungsfrist in Vorarlberg:** § 21 Abs 1 sagt „zu entscheiden“ und enthält keine Absendungsregel. Das Modell setzt für
+  `absendung` den Tag, an dem die Entscheidung abgesendet wurde; ob schon die Beschlussfassung genügt, lässt es offen und prüft es
+  nicht.
 * **Ende der Verfügung nach der bestimmten Zeit (Vbg):** § 20 Abs 6 nennt nur das Außerkrafttreten mit der Entscheidung; der Ablauf der
   bestimmten Zeit ist dort nicht ausdrücklich Endgrund, also `offen`.
 
@@ -190,35 +193,51 @@ def waehrendWirkung (zugang entscheidung : Option Datum) (tag : Datum) : Wertung
         else .ja
 
 /-- § 5 COVID-19 Begleitgesetz Vergabe (in Kraft 5. April 2020, außer Kraft mit Ablauf des 30. Juni 2023): Ob am Tag `tag` die
-aufschiebende Wirkung für die Handlung `h` wegen einer Notvergabe ausgeschlossen sein konnte. `notvergabe`: Aus dem Antrag erkennbar
-oder vom Auftraggeber glaubhaft eingewendet, dass die Vergabe nach §§ 35, 36, 37 jeweils Abs 1 Z 4 oder 206 Abs 1 Z 5 BVergG 2018
-(oder § 25 Z 4 BVergGVS 2012) der COVID-19-Bekämpfung dient. Den Widerruf nennt § 5 nicht. -/
-def covidNotvergabeAusschluss (h : Handlung) (tag : Datum) (notvergabe : Wertung) : Wertung :=
-  if h != .widerruf && Datum.le ⟨2020, 4, 5⟩ tag && Datum.le tag ⟨2023, 6, 30⟩ then notvergabe else .nein
+Ausnahme für Notvergaben gilt. `notvergabe`: Aus dem Antrag erkennbar oder vom Auftraggeber glaubhaft eingewendet, dass die Vergabe
+nach §§ 35, 36, 37 jeweils Abs 1 Z 4 oder 206 Abs 1 Z 5 BVergG 2018 (oder § 25 Z 4 BVergGVS 2012) der COVID-19-Bekämpfung dient. -/
+def covidNotvergabe (tag : Datum) (notvergabe : Wertung) : Wertung :=
+  if Datum.le ⟨2020, 4, 5⟩ tag && Datum.le tag ⟨2023, 6, 30⟩ then notvergabe else .nein
+
+/-- Die Folge nach dem Landesgesetz allein, ohne die Ausnahme für Notvergaben. -/
+def folgeNachLandesgesetz (l : Land) (begehrt : List Handlung) (zugang entscheidung : Option Datum) (h : Handlung) (tag : Datum) :
+    Folge :=
+  if !schiebtAuf begehrt then .nichtErfasst
+  else match waehrendWirkung zugang entscheidung tag with
+    | .nein => .nichtErfasst
+    | .offen => .offen
+    | .ja =>
+      if begehrt.contains h then sanktion l h
+      else match l with
+        | .vorarlberg => .nichtErfasst
+        | _ => .offen
+
+/-- Die Folge in einer Notvergabe (§ 5): Die Anträge auf Untersagung der Angebotsöffnung, der Rahmenvereinbarung und des Zuschlages
+haben keine aufschiebende Wirkung, und der Auftraggeber darf diese Handlungen setzen. Nur ein Antrag auf Untersagung des Widerrufs
+behält seine Wirkung. -/
+def folgeBeiNotvergabe (l : Land) (begehrt : List Handlung) (zugang entscheidung : Option Datum) (h : Handlung) (tag : Datum) :
+    Folge :=
+  if h != .widerruf && begehrt.any (· != .widerruf) then .nichtErfasst
+  else folgeNachLandesgesetz l (begehrt.filter (· == .widerruf)) zugang entscheidung h tag
 
 /-- K § 22 Abs 5, S § 20 Abs 5, Vbg § 20 Abs 8, Bgld § 9, Stmk § 14 mit § 5 COVID-19 Begleitgesetz Vergabe: die Folge der Handlung `h`
-des Auftraggebers am Tag `tag`, während der Antrag (`begehrt`) anhängig ist. `notvergabe` siehe `covidNotvergabeAusschluss` (außerhalb
-seiner Zeit ohne Wirkung). Kein Ergebnis für ein früher eingeleitetes Verfahren. -/
+des Auftraggebers am Tag `tag`, während der Antrag (`begehrt`) anhängig ist. `notvergabe` siehe `covidNotvergabe` (außerhalb seiner
+Zeit ohne Wirkung). Kein Ergebnis für ein früher eingeleitetes Verfahren. -/
 def verstossFolge (l : Land) (eingeleitet : Datum) (begehrt : List Handlung) (zugang entscheidung : Option Datum) (h : Handlung)
     (tag : Datum) (notvergabe : Wertung) : Option Folge :=
   abInkraft l.inkraft eingeleitet
-    (if !schiebtAuf begehrt then .nichtErfasst
-     else match waehrendWirkung zugang entscheidung tag, covidNotvergabeAusschluss h tag notvergabe with
-      | .nein, _ => .nichtErfasst
-      | _, .ja => .nichtErfasst
-      | .offen, _ => .offen
-      | .ja, .offen => .offen
-      | .ja, .nein =>
-        if begehrt.contains h then sanktion l h
-        else match l with
-          | .vorarlberg => .nichtErfasst
-          | _ => .offen)
+    (let ohne := folgeNachLandesgesetz l begehrt zugang entscheidung h tag
+     let mit_ := folgeBeiNotvergabe l begehrt zugang entscheidung h tag
+     match covidNotvergabe tag notvergabe with
+     | .nein => ohne
+     | .ja => mit_
+     | .offen => if ohne = mit_ then ohne else .offen)
 
 /-- K § 22 Abs 3, S § 20 Abs 3, Bgld § 8 Abs 3, Stmk § 12 Abs 3, Vbg § 20 Abs 2: Darf der Antrag auf einstweilige Verfügung am Tag
 `antragstag` noch gestellt werden? Ist schon ein Nachprüfungsantrag gestellt (`npGestellt`), steht die Frist dem nicht entgegen;
 sonst nur bis zum Ende der Nachprüfungsfrist (`npFrist`, ein `Ende` aus dem jeweiligen Fristmodul). In Vorarlberg setzt der Antrag
 außerdem voraus, dass die Rechtswidrigkeit durch einen Nichtigerklärungsantrag bekämpft werden könnte (`bekaempfbar`). Ob die übrigen
-Antragsvoraussetzungen offensichtlich fehlen, ist hier nicht geprüft. -/
+Antragsvoraussetzungen offensichtlich fehlen, ist hier nicht geprüft. Angenommen ist, dass noch weder der Zuschlag erteilt noch
+widerrufen wurde (danach gibt es nur die Feststellung); das prüft die Funktion nicht. -/
 def antragNochMoeglich (l : Land) (eingeleitet : Datum) (npGestellt : Bool) (npFrist : Fristende.Ende) (antragstag : Datum)
     (bekaempfbar : Wertung) : Option Wertung :=
   abInkraft l.inkraft eingeleitet
@@ -313,15 +332,18 @@ def mutwillenZulaessig (l : Land) (eingeleitet : Datum) (v : Verfahren) (konzess
 
 /-! ## Sätze -/
 
-/-- COVID-19: Ein Zuschlag am 4. Mai 2020 während eines Antrags ist bei einer Notvergabe nicht erfasst, sonst nichtig; ein Widerruf
-bleibt auch bei Notvergabe gesperrt. -/
+/-- COVID-19: Ein Zuschlag am 4. Mai 2020 während eines Antrags auf Untersagung des Zuschlages ist bei einer Notvergabe nicht erfasst,
+sonst nichtig; der Antrag auf Untersagung des Widerrufs behält seine Wirkung, der auf Untersagung des Zuschlages sperrt den Widerruf
+dann nicht. -/
 theorem vergaberecht_covid_notvergabe :
     verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .ja = some .nichtErfasst ∧
     verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .nein = some .nichtig ∧
     verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .offen = some .offen ∧
     verstossFolge .kaernten ⟨2019, 1, 7⟩ [.widerruf] (some ⟨2020, 5, 2⟩) none .widerruf ⟨2020, 5, 4⟩ .ja = some .unwirksam ∧
-    covidNotvergabeAusschluss .zuschlag ⟨2020, 4, 4⟩ .ja = .nein ∧ covidNotvergabeAusschluss .zuschlag ⟨2020, 4, 5⟩ .ja = .ja ∧
-    covidNotvergabeAusschluss .zuschlag ⟨2023, 6, 30⟩ .ja = .ja ∧ covidNotvergabeAusschluss .zuschlag ⟨2023, 7, 1⟩ .ja = .nein := by
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .widerruf ⟨2020, 5, 4⟩ .ja = some .nichtErfasst ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.widerruf] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .ja = some .offen ∧
+    covidNotvergabe ⟨2020, 4, 4⟩ .ja = .nein ∧ covidNotvergabe ⟨2020, 4, 5⟩ .ja = .ja ∧
+    covidNotvergabe ⟨2023, 6, 30⟩ .ja = .ja ∧ covidNotvergabe ⟨2023, 7, 1⟩ .ja = .nein := by
   decide +kernel
 
 /-- Ein am 2. März 2026 zugegangener Antrag auf Untersagung von Zuschlag und Rahmenvereinbarung: Eine Rahmenvereinbarung am 4. März
@@ -354,7 +376,13 @@ theorem vergaberecht_ohne_zugang_keine_sperre (l : Land) (begehrt : List Handlun
     split at hi
     · assumption
     · contradiction
-  simp [verstossFolge, waehrendWirkung, abInkraft, hi']
+  have ho : ∀ b, folgeNachLandesgesetz l b none e h tag = .nichtErfasst := by
+    intro b
+    simp [folgeNachLandesgesetz, waehrendWirkung]
+  have hm : folgeBeiNotvergabe l begehrt none e h tag = .nichtErfasst := by
+    simp [folgeBeiNotvergabe, ho]
+  simp only [verstossFolge, abInkraft, hi', ho, hm, ite_true]
+  cases covidNotvergabe tag w <;> rfl
 
 /-- Kärnten deckelt Konzessionsvergaben nicht höher: 30 000 Euro Strafe bei einem Auftragswert von 5 Millionen Euro sind dort zu viel,
 in den anderen Ländern bei Konzessionen zulässig. -/
