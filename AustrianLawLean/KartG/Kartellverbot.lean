@@ -76,6 +76,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §2" --gericht Justiz --text` (sechs Re
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20004174/p1/abs2: Beispiele verbotener Kartelle. Ob der Wettbewerb beschränkt ist, ist Eingabe (`beschraenkung`).
+* @nicht-modelliert 20004174/p2/abs2/z2, 20004174/p2/abs2/z3, 20004174/p2/abs2/z5, 20004174/p2/abs2/s1: Ausnahmen für Buch- und Zeitschriftenhandel, Genossenschaften und Landwirtschaft; ob eine vorliegt, ist Eingabe (`sonstigeAusnahme`).
 * Spürbarkeit, relevanter Markt, Marktanteilsberechnung, Handelsbeeinträchtigung (Unionsrecht, Art 101 AEUV), Zurechnung der Anteile
   verbundener Unternehmen, die Beispielliste des § 1 Abs 2 Z 4 und 5 (andere Bedingungen, Kopplung) als eigene Tatbestände,
   die Ausnahmen des § 2 Abs 2 Z 2, 3 und 5 im Einzelnen, die Beweislast, die Rechtsfolgen (Abstellung, Geldbuße: siehe
@@ -116,8 +118,8 @@ structure Kernbeschraenkung where
   marktaufteilung : Bool := false
   deriving DecidableEq, Repr
 
-/-- Ob mindestens eine Kernbeschränkung bezweckt ist. -/
-def Kernbeschraenkung.irgendeine (k : Kernbeschraenkung) : Bool :=
+/-- Ob mindestens eine Kernbeschränkung bezweckt ist.
+    * @key 20004174/p2/abs2/z1 -/def Kernbeschraenkung.irgendeine (k : Kernbeschraenkung) : Bool :=
   k.verkaufspreise || k.erzeugungOderAbsatz || k.marktaufteilung
 
 /-- § 2 Abs 1 KartG: Die vier Voraussetzungen der Freistellung (kumulativ, OGH RS0120921). -/
@@ -133,8 +135,8 @@ structure Freistellung where
   keinAusschluss : Bool
   deriving DecidableEq, Repr
 
-/-- Alle vier Voraussetzungen des § 2 Abs 1 KartG liegen vor. -/
-def Freistellung.alle (f : Freistellung) : Bool :=
+/-- Alle vier Voraussetzungen des § 2 Abs 1 KartG liegen vor.
+    * @key 20004174/p2/abs1 -/def Freistellung.alle (f : Freistellung) : Bool :=
   f.beitrag && f.verbraucherBeteiligt && f.unerlaesslich && f.keinAusschluss
 
 /-- Ein Sachverhalt für das Kartellverbot (§§ 1, 2 KartG). Anteile in Promille. -/
@@ -156,14 +158,14 @@ structure Vereinbarung where
   freistellung : Freistellung
 
 /-- § 2 Abs 2 Z 1 KartG: Bagatellschwelle nach Marktanteilen, ohne die Kernbeschränkungen. Wettbewerber: Summe der Anteile höchstens
-    10 % (100 Promille). Nicht-Wettbewerber: jeder Anteil höchstens 15 % (150 Promille). -/
-def bagatellAnteile (b : Beziehung) (anteile : List Nat) : Bool :=
+    10 % (100 Promille). Nicht-Wettbewerber: jeder Anteil höchstens 15 % (150 Promille).
+    * @key 20004174/p2/abs2/z1 -/def bagatellAnteile (b : Beziehung) (anteile : List Nat) : Bool :=
   match b with
   | .horizontal => decide (anteile.sum ≤ 100)
   | .vertikal => anteile.all (fun a => decide (a ≤ 150))
 
-/-- § 2 Abs 2 Z 1 KartG: Bagatellkartell. Die Schwelle wird eingehalten, und keine der drei Kernbeschränkungen wird bezweckt. -/
-def bagatell (v : Vereinbarung) : Bool :=
+/-- § 2 Abs 2 Z 1 KartG: Bagatellkartell. Die Schwelle wird eingehalten, und keine der drei Kernbeschränkungen wird bezweckt.
+    * @key 20004174/p2/abs2/z1 -/def bagatell (v : Vereinbarung) : Bool :=
   bagatellAnteile v.beziehung v.anteile && !v.kern.irgendeine
 
 /-- OGH RS0120914 (§ 2 Abs 2 Z 1 KartG 2005): Die Schwellen dürfen während der gesamten Dauer des Bestands des Kartells nicht
@@ -184,21 +186,21 @@ inductive Beurteilung where
   deriving DecidableEq, Repr
 
 /-- §§ 1 und 2 KartG: Beurteilung. Keine Beschränkung: kein Kartell. Sonst: eine „jedenfalls“ geltende Ausnahme des § 2 Abs 2
-    (Bagatellkartell oder sonstige Ausnahme) nimmt aus; sonst die Freistellung nach Abs 1; sonst ist das Kartell verboten. -/
-def beurteile (v : Vereinbarung) : Beurteilung :=
+    (Bagatellkartell oder sonstige Ausnahme) nimmt aus; sonst die Freistellung nach Abs 1; sonst ist das Kartell verboten.
+    * @key 20004174/p1/abs1, 20004174/p2/abs1, 20004174/p2/abs2/satz1 -/def beurteile (v : Vereinbarung) : Beurteilung :=
   if !v.beschraenkung then .keinKartell
   else if bagatell v || v.sonstigeAusnahme then .ausgenommen
   else if v.freistellung.alle then .freigestellt
   else .verboten
 
 /-- § 1 Abs 3 KartG: Nichtig sind die nach Abs 1 verbotenen Vereinbarungen und Beschlüsse (nicht die abgestimmten
-    Verhaltensweisen). -/
-def nichtig (v : Vereinbarung) : Bool :=
+    Verhaltensweisen).
+    * @key 20004174/p1/abs3 -/def nichtig (v : Vereinbarung) : Bool :=
   decide (beurteile v = .verboten) && (decide (v.form = .vereinbarung) || decide (v.form = .beschluss))
 
 /-- § 1 Abs 4 KartG: Eine Preisempfehlung steht einem Kartell gleich, wenn sie den Wettbewerb beschränkt (bezweckt oder bewirkt); das gilt nicht, wenn
-    ausdrücklich auf die Unverbindlichkeit hingewiesen wird und Druck weder ausgeübt werden soll noch ausgeübt wird. -/
-def empfehlungskartell (beschraenkung unverbindlichHingewiesen druckBeabsichtigt druckAusgeuebt : Bool) : Bool :=
+    ausdrücklich auf die Unverbindlichkeit hingewiesen wird und Druck weder ausgeübt werden soll noch ausgeübt wird.
+    * @key 20004174/p1/abs4/satz1, 20004174/p1/abs4/satz2 -/def empfehlungskartell (beschraenkung unverbindlichHingewiesen druckBeabsichtigt druckAusgeuebt : Bool) : Bool :=
   beschraenkung && !(unverbindlichHingewiesen && !druckBeabsichtigt && !druckAusgeuebt)
 
 /-- Die Bagatellgrenzen: Wettbewerber mit zusammen 10 % (100 Promille) sind ein Bagatellkartell, mit 10,1 % nicht; Nicht-Wettbewerber mit je

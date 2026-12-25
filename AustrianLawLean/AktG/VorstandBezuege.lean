@@ -178,7 +178,8 @@ structure Massstab78 where
     langfristigen Anreize zu setzen sind, sagt das Wort ‚sinngemäß‘ nicht: Gehen die zwei Lesarten auseinander, `offen`. Gilt für Vereinbarungen nach dem 31. August 2012 (§ 262 Abs 31); ältere
     Vereinbarungen: `none`.
     * @key p78/abs1/satz1
-    * @key p78/abs1/satz2 -/
+    * @key p78/abs1/satz2
+    * @key p262/abs31/satz2 -/
 def angemessen78 (tag vereinbartAm : Datum) (art : Leistung78) (m : Massstab78) : Option Wertung :=
   if !Datum.lt ⟨2012, 8, 31⟩ vereinbartAm then none
   else giltAb beginn78 tag
@@ -294,7 +295,8 @@ def abweichungZulaessig78a (tag : Datum) (boersennotiert : Bool) (vorgehenBeschr
 /-- **§ 78b Abs 1 Satz 1:** Ist im Geschäftsjahr `jahr` (begonnen am `gjBeginn`) abzustimmen? Bei wesentlicher Änderung sofort, sonst spätestens im
     vierten Geschäftsjahr nach der letzten Abstimmung; ohne frühere Abstimmung mit der ersten Anwendung. Vor dem ersten Geschäftsjahr, das nach dem
     10. Juni 2019 beginnt, und bei nicht börsennotierten Gesellschaften `none`.
-    * @key p78b/abs1/satz1 -/
+    * @key p78b/abs1/satz1
+    * @key p262/abs41/satz3 -/
 def abstimmungFaellig78b (boersennotiert : Bool) (gjBeginn : Datum) (letzteAbstimmungJahr : Option Nat) (wesentlicheAenderung : Wertung) : Option Wertung :=
   if !boersennotiert || !Datum.lt beginn78a gjBeginn then none
   else some
@@ -454,7 +456,8 @@ def datenNochOeffentlich78c (tag veroeffentlichtAm : Datum) (boersennotiert : Bo
 /-- **§ 78d Abs 1 Satz 1 und Abs 2 Satz 1:** Ist die Art der Vorlage zulässig? Abstimmung immer; nur Erörterung als eigener Tagesordnungspunkt nur
     bei kleinen und mittleren Unternehmen. Erstanwendung in Geschäftsjahren nach dem 10. Juni 2020. Nicht börsennotiert: `nichtGeregelt`.
     * @key p78d/abs1/satz1
-    * @key p78d/abs2/satz1 -/
+    * @key p78d/abs2/satz1
+    * @key p262/abs41/satz4 -/
 def vorlage78d (gjBeginn : Datum) (boersennotiert kmu : Bool) (nurEroerterung eigenerTagesordnungspunkt : Bool) : Option Ausgang :=
   if !Datum.lt ⟨2020, 6, 10⟩ gjBeginn then none
   else some

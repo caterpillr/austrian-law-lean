@@ -14,7 +14,18 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/StmkStrG/Enteignung.lean"
+        "AustrianLawLean/StmkStrG/Enteignung.lean",
+        "AustrianLawLean/VbgStrG/Enteignung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EisbEG §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Enteignung.lean"
       ]
     }
   ]

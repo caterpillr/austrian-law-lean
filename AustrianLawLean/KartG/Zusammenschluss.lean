@@ -69,6 +69,8 @@ Beteiligte, nicht aber das Gemeinschaftsunternehmen, besteht dieses doch noch ni
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20004174/p7/abs2/satz2: Anmerkung zum aufgehobenen Abs 3.
+* @nicht-modelliert 20004174/p8/abs2: Liste der Medienhilfsunternehmen. Die Art des Beteiligten ist Eingabe (`MedienArt`).
 * Die Bestimmung von „wesentlichem Teil“, „beherrschendem Einfluss“ und „auf Dauer alle Funktionen einer selbständigen wirtschaftlichen
   Einheit“, mittelbarer Erwerb (die Berechnung der Anteile über Stufen), Abs 3 (aufgehoben), die Begriffe des Mediengesetzes und des
   Europäischen Medienfreiheitsgesetzes, die Prüfung im Einzelnen (siehe `KartG.Pruefverfahren`).
@@ -122,16 +124,16 @@ structure Vorgang where
   alleImKonzern : Bool := false
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 1 Z 3 KartG: Die Schwelle `s` (Promille) wird durch den Erwerb erreicht oder überschritten: vorher darunter, nachher mindestens so viel. -/
-def schwelleErreicht (vorher nachher s : Nat) : Bool :=
+/-- § 7 Abs 1 Z 3 KartG: Die Schwelle `s` (Promille) wird durch den Erwerb erreicht oder überschritten: vorher darunter, nachher mindestens so viel.
+    * @key 20004174/p7/abs1/z3 -/def schwelleErreicht (vorher nachher s : Nat) : Bool :=
   decide (vorher < s) && decide (s ≤ nachher)
 
-/-- § 7 Abs 1 Z 4 KartG: Mindestens die Hälfte der Mitglieder des Organs ist personengleich (`2 * gleiche ≥ gesamt`, bei mindestens einem Mitglied). -/
-def haelfteGleich (gleiche gesamt : Nat) : Bool :=
+/-- § 7 Abs 1 Z 4 KartG: Mindestens die Hälfte der Mitglieder des Organs ist personengleich (`2 * gleiche ≥ gesamt`, bei mindestens einem Mitglied).
+    * @key 20004174/p7/abs1/z4 -/def haelfteGleich (gleiche gesamt : Nat) : Bool :=
   decide (0 < gesamt) && decide (gesamt ≤ 2 * gleiche)
 
-/-- § 7 KartG: Die erfüllten Tatbestände eines Vorgangs. Das Konzernprivileg des Abs 4 geht vor: dann ist die Liste leer. -/
-def tatbestaende (v : Vorgang) : List Tatbestand :=
+/-- § 7 KartG: Die erfüllten Tatbestände eines Vorgangs. Das Konzernprivileg des Abs 4 geht vor: dann ist die Liste leer.
+    * @key 20004174/p7/abs1, 20004174/p7/abs2/satz1, 20004174/p7/abs4 -/def tatbestaende (v : Vorgang) : List Tatbestand :=
   if v.alleImKonzern then []
   else
     (if v.unternehmenserwerb then [Tatbestand.unternehmenserwerb] else []) ++
@@ -169,8 +171,8 @@ structure Medienbezug where
   mediendiensteanbieter : Bool := false
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 1 KartG: Der Beteiligte gehört zu einer der Gruppen Z 1 bis 3. -/
-def Medienbezug.inGruppe (m : Medienbezug) : Bool :=
+/-- § 8 Abs 1 KartG: Der Beteiligte gehört zu einer der Gruppen Z 1 bis 3.
+    * @key 20004174/p8/abs1 -/def Medienbezug.inGruppe (m : Medienbezug) : Bool :=
   decide (m.art ≠ .keine) || m.haeltBeteiligung25
 
 /-- Die Art des Medienzusammenschlusses. -/
@@ -185,8 +187,8 @@ inductive Medienzusammenschluss where
 
 /-- § 8 KartG: Die Art des Medienzusammenschlusses. Abs 1: mindestens zwei Beteiligte in den Gruppen Z 1 bis 3. Abs 3: genau einer in den Gruppen
     und ein weiterer Beteiligter, an dem Medienunternehmen zu mindestens 25 % beteiligt sind. Abs 4: sonst, wenn genau ein Beteiligter
-    Mediendiensteanbieter ist. -/
-def klassifiziere (bs : List Medienbezug) : Medienzusammenschluss :=
+    Mediendiensteanbieter ist.
+    * @key 20004174/p8/abs1, 20004174/p8/abs3, 20004174/p8/abs4 -/def klassifiziere (bs : List Medienbezug) : Medienzusammenschluss :=
   let inGruppe := (bs.filter Medienbezug.inGruppe).length
   let weitererMitBeteiligung := bs.any (fun m => !m.inGruppe && m.gehoertZuMindestens25)
   if 2 ≤ inGruppe then .abs1bis3

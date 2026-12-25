@@ -88,7 +88,8 @@ open AustrianLawLean.AktG.Grundzuege (dreiViertelKapital)
 def ab128 : Datum := ⟨2019, 6, 10⟩
 
 /-- **§ 262 Abs 16:** Regeln, die ab dem 1. August 2009 gelten, finden auf vorher einberufene Hauptversammlungen keine Anwendung (`none`: altes Recht,
-    nicht gerechnet). `einberufen`: Tag der Einberufung; `tag`: der Stichtag der Regel. -/
+    nicht gerechnet). `einberufen`: Tag der Einberufung; `tag`: der Stichtag der Regel.
+    * @key p262/abs16 -/
 def seitHV {α : Type} (einberufen tag : Datum) (x : α) : Option α :=
   if Datum.lt einberufen fassung2009 then none else seit fassung2009 tag x
 
@@ -193,7 +194,8 @@ def wegGenuegt128 (versammlung : Datum) (w : Versandweg128) : Option Ausgang :=
     (Satz 1 spricht nur von der börsenotierten). `satzungVeroeffentlicht`: Die Satzung sieht die Veröffentlichung des Stimmverhaltens vor.
     Nach § 262 Abs 41 nur, wenn die Einberufung nach dem 9. Juni 2019 bekannt gemacht wurde (`bekanntgemacht`).
     * @key p128/abs4/satz1
-    * @key p128/abs4/satz2 -/
+    * @key p128/abs4/satz2
+    * @key p262/abs41/satz6 -/
 def bestaetigungsrecht128 (bekanntgemacht versammlung : Datum) (boersennotiert satzungVeroeffentlicht : Bool) : Option Ausgang :=
   if Datum.lt bekanntgemacht ab128 then none
   else seit ab128 versammlung

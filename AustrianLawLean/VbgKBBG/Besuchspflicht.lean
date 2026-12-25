@@ -65,15 +65,11 @@ Abgefragt am 16.12.2026 (Reader, Landesverwaltungsgericht Vorarlberg und VwGH, S
 
 ## Nicht modelliert
 
-* § 26 Abs 3 und 4: Ausnahmen auf Antrag (Behinderung, medizinische Gründe, Praxiskindergarten, häusliche Erziehung)
-  mit Frist Ende Mai.
+* § 26 Abs 1 letzter Halbsatz, Abs 2 (Ferien), Abs 3, 4 und 6 (Ausnahmen, Antrag, Fernbleiben), § 27 Abs 1 Satz 2 und Abs 3
+  und die Strafen nach § 46: in `VbgKBBG.Besuchsausnahmen`.
 * § 27 Abs 1 („jedenfalls aber vormittags bis 12.30 Uhr“) und Abs 2 (soziale Staffelung der Tarife): Die Entgeltfreiheit
-  ist hier als Ja/Nein für den Besuch modelliert, ihr zeitlicher Umfang nicht; die Tarifhöhe ist nicht geregelt.
-* § 27 Abs 1 Satz 2: Informationspflicht der Rechtsträger bis zum 1. April; § 26 Abs 1 lit b Halbsatz 2: Antrag auf Bescheid binnen vierzehn Tagen.
-* § 27 Abs 3: Ein Beitrag zu den Kosten für Mahlzeiten oder Spezialangebote wird nicht ausgeschlossen.
-* § 26 Abs 1 lit b: die Feststellung nach § 25 oder im Zuge des Besuches einer Kleinkindgruppe.
-* § 26 Abs 2: Die Besuchspflicht gilt nicht in den Hauptferien und an schulfreien Tagen; Abs 2 Halbsatz 2 (Näheres bestimmt der Rechtsträger).
-* § 26 Abs 5 und 6: Auskunftspflichten, Fernbleiben bei gerechtfertigter Verhinderung.
+  ist als Ja/Nein für den Besuch modelliert, ihr zeitlicher Umfang nicht; die Tarifhöhe ist nicht geregelt.
+* § 26 Abs 5: Auskunftspflichten.
 * § 21 Abs 2 bis 5: Gruppenführung und Gruppengrößen (Verordnung nach Abs 5).
 
 Keine Rechtsauskunft. Siehe README.
