@@ -110,13 +110,14 @@ theorem frage_haftung_geschwister :
     haftungUebrige 100000 (anteil 100000 1 2) 25000 = ⟨75000, 100000⟩ := by decide
 
 open GKTG.Sonderfaelle in
-/-- **Frage:** Der Notar hat die Verlassenschaft bearbeitet, aber eine Liegenschaft vergessen, und das war sein Fehler. Kommen
-    für die Nachtragsabhandlung Kosten über die Gebühr hinaus dazu, die bei richtigem Vorgehen angefallen wäre? **Antwort:** Nein,
-    jedenfalls nach dem LG Eisenstadt (RES0000064, Landesgericht): Dem Erben dürfen daraus keine Mehrkosten entstehen. Das Modell
-    begrenzt die Nachtragsgebühr auf die Differenz der Gebühren nach § 13 (**Lesart**). -/
+/-- **Frage:** Der Notar hat die Verlassenschaft bearbeitet, aber eine Liegenschaft vergessen, und das war sein Fehler. Darf
+    ihm die Nachtragsabhandlung mehr Gebühr bringen, als beim richtigen Vorgehen angefallen wäre? **Antwort:** Nein, jedenfalls
+    nach dem LG Eisenstadt (RES0000064, Landesgericht): Dem Erben dürfen daraus ‚betreffend den Gebührenanspruch des
+    Gerichtskommissärs‘ keine Mehrkosten entstehen. Barauslagen und Umsatzsteuer (§ 10) sind damit nicht beurteilt. Wie die
+    Mehrkosten zu messen sind, ist eine **Lesart** des Modells. -/
 theorem frage_vergessene_liegenschaft (alt neu : Nat) :
-    GKTG.Tarif.gebuehr13 .vo2023 alt + deckelNachtrag .vo2023 alt neu = GKTG.Tarif.gebuehr13 .vo2023 (alt + neu) :=
-  verschuldeter_nachtrag_deckelt .vo2023 alt neu
+    GKTG.Tarif.gebuehr13 .vo2023 alt + nachtragVerschuldet .vo2023 alt neu ≤ GKTG.Tarif.gebuehr13 .vo2023 (alt + neu) :=
+  (verschuldeter_nachtrag_deckelt .vo2023 alt neu).1
 
 open GKTG.Sonderfaelle in
 /-- **Frage:** Der Notar ist mit dem Inventar nicht fertig geworden, ohne Verschulden. Bekommt er dann nichts? **Antwort:** Nein.

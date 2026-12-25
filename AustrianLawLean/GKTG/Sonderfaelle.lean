@@ -70,7 +70,8 @@ ab den Tätigkeiten nach dem 31. Dezember 2007 in der hier abgebildeten Fassung;
 * **Eine ohne Verschulden unwirksam gebliebene Amtshandlung regelt § 8 nicht** (`unwirksam_ohne_verschulden_nicht_geregelt`):
   Abs 1 nennt nur ‚unvollendet‘, Abs 2 nur den verschuldeten Fall.
 * **§ 19 Satz 2 und § 20 schließen sich aus:** Wo Schätzungen im Rechtshilfeweg mehr als ein Drittel der Masse ergeben, gilt für
-  mehrere Gerichtskommissäre nicht die Deckelung, sondern die Kürzung des § 20 (`mehrere_im_fall_20`).
+  mehrere Gerichtskommissäre nicht die Deckelung, sondern die Kürzung des § 20 (`mehrere_im_fall_20`; ‚Fall des § 20‘
+  als mehr als ein Drittel ist eine **Lesart**).
 
 ## Nicht modelliert
 
@@ -104,7 +105,8 @@ inductive Recht where
 
 /-- § 25 GKTG; *stichtag*: Tag, an dem die Amtshandlung beendet wurde. „nach seinem Inkrafttreten“ zählt den 1. April 1971 mit, an
     dem das Gesetz von Beginn an gilt (**Lesart**). *bestimmt*: Die Gebühr war beim Inkrafttreten schon rechtskräftig
-    bestimmt. -/
+    bestimmt (Zeitbezug: **Lesart**). Dass der 1. September 1970 zum Zeitraum „zwischen“ zählt, ist ebenfalls eine
+    **Lesart**. -/
 def recht25 (stichtag : Datum) (bestimmt : Bool) : Recht :=
   if Datum.le ⟨1971, 4, 1⟩ stichtag then .gktg
   else if Datum.le ⟨1970, 9, 1⟩ stichtag && !bestimmt then .verordnung1947
@@ -119,12 +121,14 @@ theorem uebergang_grenzen :
 
 /-! ## § 1 und § 2: Antrag und Umfang der tarifmäßigen Gebühr -/
 
-/-- § 1 Abs 1 Satz 2 GKTG: Die Gebühren sind auf Antrag des Notars vom Gericht zu bestimmen und im Antrag einzeln zu
-    verzeichnen. `true`: Der Antrag erfüllt beides. Ohne Antrag bestimmt das Gericht nicht (§ 1 sagt „auf ihren Antrag“). -/
-def antragBestimmbar (antragGestellt einzelnVerzeichnet : Bool) : Bool := antragGestellt && einzelnVerzeichnet
+/-- § 1 Abs 1 Satz 2 GKTG: Die Gebühren sind auf Antrag des Notars vom Gericht zu bestimmen. Ohne Antrag: `.nein`. Mit einem
+    Antrag, der die Gebühren einzeln verzeichnet: `.ja`. Fehlt die Einzelverzeichnung, nennt § 1 keine Folge („im Antrag sind
+    die Gebühren einzeln zu verzeichnen“ ist eine Ordnungsvorschrift): `.offen`. -/
+def antragBestimmbar (antragGestellt einzelnVerzeichnet : Bool) : Wertung :=
+  if !antragGestellt then .nein else if einzelnVerzeichnet then .ja else .offen
 
-theorem antrag_einzeln : antragBestimmbar true true = true ∧ antragBestimmbar true false = false ∧
-    antragBestimmbar false true = false := ⟨rfl, rfl, rfl⟩
+theorem antrag_einzeln : antragBestimmbar true true = .ja ∧ antragBestimmbar true false = .offen ∧
+    antragBestimmbar false true = .nein := ⟨rfl, rfl, rfl⟩
 
 /-- § 2 GKTG: Ist eine Verrichtung mit der tarifmäßigen Gebühr abgegolten? Die Voraussetzungen sind Wertungen: gewöhnlich mit
     Amtshandlungen gleicher Art verbunden, und am Amtssitz des Notars einschließlich Kanzlei. `.ja`: abgegolten; `.nein`: § 2
@@ -209,17 +213,27 @@ example : paragraph8 ⟨2026, 12, 25⟩ true .unwirksam .nein = some .nichtGereg
     RES0000064, »keine Mehrkosten«; nach der Differenz der Gebühren nach § 13 Abs 1 bemessen, **Lesart**). -/
 def deckelNachtrag (st : Stand) (alt neu : Nat) : Nat := gebuehr13 st (alt + neu) - gebuehr13 st alt
 
-/-- **Keine Mehrkosten:** Die schon bestimmte Gebühr plus der Deckel ist genau die Gebühr des gemeinsamen Verfahrens, für jeden
-    Stand und alle Werte. -/
+/-- Die höchste Gebühr für die verschuldete Nachtragsabhandlung: die Gebühr auf das neue Vermögen (§ 12 Abs 1), höchstens aber
+    der Deckel aus den Mehrkosten. Der Rechtssatz erging vor der Fassung 2007 des § 12 Abs 1 (**Anwendung**). -/
+def nachtragVerschuldet (st : Stand) (alt neu : Nat) : Nat := min (gebuehr13 st neu) (deckelNachtrag st alt neu)
+
+/-- **Keine Mehrkosten:** Die schon bestimmte Gebühr und die verschuldete Nachtragsgebühr sind zusammen höchstens die Gebühr
+    des gemeinsamen Verfahrens, und die Nachtragsgebühr ist nie höher als die nach § 12 Abs 1; für jeden Stand und alle
+    Werte. -/
 theorem verschuldeter_nachtrag_deckelt (st : Stand) (alt neu : Nat) :
-    gebuehr13 st alt + deckelNachtrag st alt neu = gebuehr13 st (alt + neu) := by
+    gebuehr13 st alt + nachtragVerschuldet st alt neu ≤ gebuehr13 st (alt + neu) ∧
+    nachtragVerschuldet st alt neu ≤ gebuehr13 st neu := by
   have := gebuehr13_monoton st (b := alt) (b' := alt + neu) (by omega)
-  unfold deckelNachtrag; omega
+  unfold nachtragVerschuldet deckelNachtrag; omega
 
-example : deckelNachtrag .vo2023 25000000 0 = 0 := by decide
+/-- Beide Grenzen wirken: Bei 100 000 und 5 000 Euro der Deckel (55,40 statt 585,50 Euro), bei 5 050 und 50 Euro die Gebühr nach
+    § 12 Abs 1 (17,10 statt 202,10 Euro). -/
+theorem nachtrag_verschuldet_beispiele :
+    nachtragVerschuldet .vo2023 10000000 500000 = 5540 ∧ deckelNachtrag .vo2023 505000 5000 = 20210 ∧
+    nachtragVerschuldet .vo2023 505000 5000 = 1710 := by decide
 
-example : gebuehr13 .vo2023 10000000 + deckelNachtrag .vo2023 10000000 15000000 = gebuehr13 .vo2023 25000000 :=
-  verschuldeter_nachtrag_deckelt .vo2023 10000000 15000000
+example : nachtragVerschuldet .vo2023 10000000 15000000 ≤ gebuehr13 .vo2023 15000000 :=
+  (verschuldeter_nachtrag_deckelt .vo2023 10000000 15000000).2
 
 /-! ## § 9: Entlohnung neben den Gebühren -/
 
@@ -277,17 +291,19 @@ inductive Auslage where
   | umsatzsteuer
   deriving DecidableEq, Repr
 
-/-- § 10 Abs 1: Ist der Posten zu ersetzen? Ermittlungskosten nur, soweit angemessen, die Ermittlung notwendig und auf Ersuchen
-    des Notars vorgenommen; die übrigen Posten „stets“. -/
+/-- § 10 Abs 1: Ist der Posten zu ersetzen? Die „angemessenen Kosten notwendiger Ermittlungen, die auf Ersuchen des Notars
+    vorgenommen worden sind“, wenn angemessen und notwendig. Für Ermittlungen ohne Ersuchen des Notars trägt diese
+    Aufzählung nichts; ob sie als „sonstige Barauslagen“ zu ersetzen sind, sagt der Text nicht (`.offen`). Die übrigen Posten
+    „stets“. -/
 def ersatzfaehig : Auslage → Wertung
   | .gebuehren | .barauslage | .umsatzsteuer => .ja
-  | .ermittlung a n e => if e then Wertung.und a n else .nein
+  | .ermittlung a n e => if e then Wertung.und a n else .offen
 
-/-- **Stets ersatzfähig** sind Gebühren, Barauslagen und Umsatzsteuer; Ermittlungen ohne Ersuchen des Notars sind es nach § 10
-    nicht, wie angemessen sie auch wären. -/
+/-- **Stets ersatzfähig** sind Gebühren, Barauslagen und Umsatzsteuer; Ermittlungen ohne Ersuchen des Notars sind offen, nicht
+    ausgeschlossen. -/
 theorem ersatz_ermittlung (a n : Wertung) :
     ersatzfaehig .gebuehren = .ja ∧ ersatzfaehig .barauslage = .ja ∧ ersatzfaehig .umsatzsteuer = .ja ∧
-    ersatzfaehig (.ermittlung a n false) = .nein := ⟨rfl, rfl, rfl, rfl⟩
+    ersatzfaehig (.ermittlung a n false) = .offen := ⟨rfl, rfl, rfl, rfl⟩
 
 example : ersatzfaehig (.ermittlung .ja .ja true) = .ja ∧ ersatzfaehig (.ermittlung .nein .ja true) = .nein ∧
     ersatzfaehig (.ermittlung .offen .ja true) = .offen := by decide
@@ -305,15 +321,20 @@ theorem beschluss_ersatz : beschlussUmfasstErsatz true false = false ∧ beschlu
     erbhoffreien Vermögens und Übernahmspreis zusammen. -/
 def anerbenGrundlage (erbhoffrei uebernahmspreis : Nat) : Nat := erbhoffrei + uebernahmspreis
 
-/-- **Zusammenrechnen verbilligt:** Die Gebühr nach § 13 Abs 1 (nicht Hof) auf die Summe ist nie unter der Gebühr auf einen
-    der beiden Teile; an einem Beispiel ist sie deutlich unter der Summe der beiden getrennten Gebühren. -/
+/-- **Die Gebühr auf die zusammengerechnete Grundlage ist nie unter der Gebühr auf einen der beiden Teile** (§ 13 Abs 1, kein
+    Hof; bei Höfen läge § 13 Abs 2 nahe, dessen Tarif nicht durchwegs steigt, `GKTG.Tarif.landwirtschaft_nicht_monoton`). Ob
+    das Zusammenrechnen gegenüber getrennten Gebühren billiger oder teurer ist, hängt von den Werten ab
+    (`anerben_beide_richtungen`). -/
 theorem anerben_nicht_getrennt (st : Stand) (e u : Nat) :
     gebuehr13 st e ≤ gebuehr13 st (anerbenGrundlage e u) ∧ gebuehr13 st u ≤ gebuehr13 st (anerbenGrundlage e u) :=
   ⟨gebuehr13_monoton st (by unfold anerbenGrundlage; omega), gebuehr13_monoton st (by unfold anerbenGrundlage; omega)⟩
 
-theorem anerben_beispiel : gebuehr13 .vo2023 (anerbenGrundlage 10000000 15000000) = gebuehr13 .vo2023 25000000 ∧
+/-- Billiger als zwei getrennte Gebühren (100 000 und 150 000 Euro), aber auch teurer (5 090 Euro und 1 Cent, wegen des
+    Sprungs des Tarifs bei 5 090 Euro). -/
+theorem anerben_beide_richtungen :
     gebuehr13 .vo2023 (anerbenGrundlage 10000000 15000000) <
-      gebuehr13 .vo2023 10000000 + gebuehr13 .vo2023 15000000 := by decide
+      gebuehr13 .vo2023 10000000 + gebuehr13 .vo2023 15000000 ∧
+    gebuehr13 .vo2023 509000 + gebuehr13 .vo2023 1 < gebuehr13 .vo2023 (anerbenGrundlage 509000 1) := by decide
 
 example : gebuehr13 .vo2023 10000000 ≤ gebuehr13 .vo2023 (anerbenGrundlage 10000000 15000000) :=
   (anerben_nicht_getrennt .vo2023 10000000 15000000).1
@@ -329,41 +350,50 @@ def paragraph20 (stichtag : Datum) (gebuehr masse geschaetzt ersuchte : Nat) : O
   if Datum.lt stichtag ⟨2008, 1, 1⟩ then none
   else some (if masse < 3 * geschaetzt then aufZehnCent (gebuehr - ersuchte / 2) else gebuehr)
 
-/-- **Das Drittel ist die Grenze:** Bei genau einem Drittel bleibt die Gebühr, einen Cent darüber wird gekürzt; für alle
-    Gebühren und Massen. -/
-theorem rechtshilfe_drittel (g m e : Nat) :
-    paragraph20 ⟨2026, 1, 1⟩ g (3 * m) m e = some g ∧
-    paragraph20 ⟨2026, 1, 1⟩ g (3 * m) (m + 1) e = some (aufZehnCent (g - e / 2)) := by
+/-- **Das Drittel ist die Grenze:** Bis einschließlich einem Drittel der Masse bleibt die Gebühr, darüber wird gekürzt; für alle
+    Gebühren, Massen und Schätzwerte (Stichtag 1. Jänner 2026). -/
+theorem rechtshilfe_drittel (g m w e : Nat) :
+    (3 * w ≤ m → paragraph20 ⟨2026, 1, 1⟩ g m w e = some g) ∧
+    (m < 3 * w → paragraph20 ⟨2026, 1, 1⟩ g m w e = some (aufZehnCent (g - e / 2))) := by
   have h : Datum.lt ⟨2026, 1, 1⟩ ⟨2008, 1, 1⟩ = false := by decide
   unfold paragraph20; rw [h]
   constructor
-  · simp
-  · simp [show 3 * m < 3 * (m + 1) by omega]
+  · intro hw; simp [show ¬ m < 3 * w by omega]
+  · intro hw; simp [hw]
 
 example : paragraph20 ⟨2026, 1, 1⟩ 397420 30000000 10000000 60000 = some 397420 ∧
     paragraph20 ⟨2026, 1, 1⟩ 397420 30000000 10000001 60000 = some 367420 ∧
     paragraph20 ⟨2026, 1, 1⟩ 100 3 2 1000 = some 0 ∧ paragraph20 ⟨2007, 12, 31⟩ 397420 3 2 60000 = none ∧
     paragraph20 ⟨2008, 1, 1⟩ 397420 30000000 10000001 60000 = some 367420 := by decide
 
-example : paragraph20 ⟨2026, 1, 1⟩ 1000 300 100 10 = some 1000 := (rechtshilfe_drittel 1000 100 10).1
+example : paragraph20 ⟨2026, 1, 1⟩ 1000 300 100 10 = some 1000 := (rechtshilfe_drittel 1000 300 100 10).1 (by decide)
 
 /-! ## § 19 Satz 2: mehrere Gerichtskommissäre -/
 
-/-- § 19 Satz 2 GKTG: Schreiten mehrere Gerichtskommissäre ein, ist die Summe ihrer Gebühren auf die Gebühr nach § 13 für das
-    gesamte Verfahren (*deckel*) begrenzt, „außer im Fall des § 20“ (*rechtshilfeFall*): Dann sagt § 19 nichts (`none`, die
-    Kürzung des § 20 tritt an seine Stelle). Wie die Kürzung der Summe auf die einzelnen Kommissäre verteilt wird, sagt das
-    Gesetz nicht. Vor dem 1. 1. 2008 enthielt § 19 keinen zweiten Satz (`none`). -/
-def mehrereKommissaere (stichtag : Datum) (rechtshilfeFall : Bool) (gebuehren : List Nat) (deckel : Nat) : Option Nat :=
-  if Datum.lt stichtag ⟨2008, 1, 1⟩ || rechtshilfeFall then none else some (min gebuehren.sum deckel)
+/-- § 19 Satz 2 GKTG: Schreiten mehrere Gerichtskommissäre ein, gilt Satz 1 sinngemäß: Vorbehaltlich des § 5 ist die Summe
+    ihrer Gebühren auf die Gebühr nach § 13 für das gesamte Verfahren (*deckel*) begrenzt, „außer im Fall des § 20“
+    (*rechtshilfeFall*). *erhoeht5*: Mindestens eine Gebühr ist nach § 5 erhöht; wie sich der Vorbehalt dann auswirkt, rechnet
+    das Modell nicht (`none`). Im Fall des § 20 sagt § 19 nichts (`none`). Als ‚Fall des § 20‘ nimmt das Modell die Schätzungen
+    über mehr als ein Drittel der Masse (**Lesart**; der Text könnte jede Rechtshilfeschätzung meinen). Wie eine Kürzung auf die
+    einzelnen Kommissäre verteilt wird, sagt das Gesetz nicht. Vor dem 1. 1. 2008 enthielt § 19 keinen zweiten Satz
+    (`none`). -/
+def mehrereKommissaere (stichtag : Datum) (rechtshilfeFall erhoeht5 : Bool) (gebuehren : List Nat) (deckel : Nat) :
+    Option Nat :=
+  if Datum.lt stichtag ⟨2008, 1, 1⟩ || rechtshilfeFall || erhoeht5 then none else some (min gebuehren.sum deckel)
 
-/-- **Im Fall des § 20 keine Deckelung nach § 19 Satz 2,** für jede Aufteilung. -/
-theorem mehrere_im_fall_20 (t : Datum) (gs : List Nat) (d : Nat) : mehrereKommissaere t true gs d = none := by
+/-- **Im Fall des § 20 und bei einer Erhöhung nach § 5 sagt die Deckelung nichts,** für jede Aufteilung. -/
+theorem mehrere_im_fall_20 (t : Datum) (e : Bool) (gs : List Nat) (d : Nat) :
+    mehrereKommissaere t true e gs d = none ∧ mehrereKommissaere t e true gs d = none := by
   unfold mehrereKommissaere; simp
 
-example : mehrereKommissaere ⟨2026, 1, 1⟩ false [250000, 200000] 397420 = some 397420 ∧
-    mehrereKommissaere ⟨2026, 1, 1⟩ false [100000, 200000] 397420 = some 300000 ∧
-    mehrereKommissaere ⟨2007, 12, 31⟩ false [100000] 397420 = none ∧
-    mehrereKommissaere ⟨2008, 1, 1⟩ false [100000] 397420 = some 100000 := by decide
+example : mehrereKommissaere ⟨2026, 1, 1⟩ false false [250000, 200000] 397420 = some 397420 ∧
+    mehrereKommissaere ⟨2026, 1, 1⟩ false false [100000, 200000] 397420 = some 300000 ∧
+    mehrereKommissaere ⟨2026, 1, 1⟩ false true [500000, 100000] 397420 = none ∧
+    mehrereKommissaere ⟨2007, 12, 31⟩ false false [100000] 397420 = none ∧
+    mehrereKommissaere ⟨2008, 1, 1⟩ false false [100000] 397420 = some 100000 := by decide
+
+example : mehrereKommissaere ⟨2026, 1, 1⟩ true false [100000] 397420 = none :=
+  (mehrere_im_fall_20 ⟨2026, 1, 1⟩ false [100000] 397420).1
 
 /-! ## § 22 Abs 1 Z 1: andere Sachen -/
 
