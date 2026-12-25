@@ -43,10 +43,10 @@ Zu den §§ 5 und 6 ist kein Rechtssatz gefunden. Abgefragt am 25. Dezember 2026
   § 125 Abs 2 Z 1 ist es erst ab 0,5 g/l; nicht gewerbsmäßig ab 0,5 g/l, Anlass nach Z 2 erst ab 0,8 g/l. Umgekehrt setzt jeder
   solche Anlass die Beeinträchtigung voraus (`anlass_nur_bei_beeintraechtigung`). Das heißt nicht, dass darunter nicht ausgesetzt
   wird: Nach § 125 Abs 1 ist auch bei einer offenbaren Beeinträchtigung durch Alkohol auszusetzen (hier nicht modelliert).
-* **Die strenge Grenze von 0,1 g/l trifft nur den Führer der gewerbsmäßigen Schifffahrt (`strenge_grenze_nur_gewerbliche_fuehrung`):**
+* **Die strenge Grenze von 0,1 g/l trifft nur den Führer der gewerbsmäßigen Schifffahrt:**
   Für die übrige diensthabende Besatzung bleibt es auch auf gewerbsmäßigen Fahrzeugen bei 0,5 g/l.
 * **Unterschreiten der Grenze heißt nicht geeignet:** Der Wert nennt nur, wann der Zustand ‚jedenfalls‘ beeinträchtigt ist;
-  darunter ist das Ergebnis offen, nie nein (`unter_der_grenze_offen`).
+  darunter ist das Ergebnis offen, nie nein.
 
 **Annahmen und Lesarten:** (1) Ein gemessener Wert ist in Milligramm je Liter Blut beziehungsweise Mikrogramm je Liter
 Atemluft anzugeben (0,5 g/l = 500, 0,25 mg/l = 250). (2) ‚Mindestens zwei Jahre Inhaber‘ ist am zweiten Jahrestag der
@@ -147,6 +147,7 @@ example := strenge_grenze_nur_gewerbliche_fuehrung ⟨2026, 7, 1⟩ 300 (by deci
 Aussetzung nach Abs 1 bei offenbarer Beeinträchtigung ist davon unabhängig.) Gewerbsmäßig
 ab 0,5 g/l oder 0,25 mg/l, sonst ab 0,8 g/l oder 0,4 mg/l. Vor dem 17. Jänner 2022 und ohne jeden Messwert `none`. Vorausgesetzt ist, dass die Person
 über ein Befähigungszeugnis für Schiffsführer verfügt und das Fahrzeug geführt hat.
+@key 10012703/p125/abs2/satz1
 @key 10012703/p125/abs2/z1
 @key 10012703/p125/abs2/z2 -/
 def alkoholAnlass (stichtag : Datum) (gewerbsmaessig : Bool) (m : Messung) : Option Bool :=
@@ -290,6 +291,8 @@ theorem auskunft_ende :
 * @nicht-modelliert p6/abs7: Offene Lücke: ärztliche Untersuchung, Blutabnahme und Kosten
 * @nicht-modelliert p6/abs8: Verordnungsermächtigung
 * @nicht-modelliert p125/abs1: Offene Lücke: Aussetzung aus Gründen der Sicherheit oder öffentlichen Ordnung, auch unter den Werten des Abs 2
+* @nicht-modelliert p125/abs2/z3: Verwaltungsübertretung nach § 42 Abs 2 Z 2a oder Z 3 als Anlass; nicht gerechnet.
+* @nicht-modelliert p125/abs2/s1: Dauer der Aussetzung; siehe `SchFG/Befaehigung.lean` (`aussetzungDauer`).
 * @nicht-modelliert p125/abs3: Offene Lücke: Aussetzung für die Dauer einer Entziehung nach Eisenbahn-, Luftfahrt- oder Kraftfahrrecht
 * @nicht-modelliert p125/abs4: Offene Lücke: Sicherstellung durch Organe
 * @nicht-modelliert p125/abs5: Übermittlung an die Behörde, Verfahren

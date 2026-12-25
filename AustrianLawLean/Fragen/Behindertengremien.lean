@@ -18,73 +18,76 @@ namespace AustrianLawLean.Fragen.Behindertengremien
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.BBG
 
-/-- **Frage:** Ich habe mich mit meinem Antrag auf Rehabilitation an den falschen Rehabilitationsträger gewandt. Habe ich dadurch Zeit verloren?
-    **Antwort:** Nein. Nach § 4 Abs 2 BBG gilt der Antrag als beim zuständigen Träger am selben Tag eingebracht. -/
-theorem frage_falscher_traeger : Rehabilitation.giltAls ⟨3, 1, ⟨2026, 2, 2⟩⟩ = (1, ⟨2026, 2, 2⟩) := by decide
+/-- **Frage:** Sie haben Ihren Antrag auf Rehabilitation beim falschen Rehabilitationsträger eingebracht. Geht er dadurch
+    verloren? **Antwort:** Nein. Er gilt als beim zuständigen Träger eingebracht. -/
+theorem frage_falscher_traeger : (Rehabilitation.giltAls ⟨3, 1, ⟨2026, 2, 2⟩⟩).1 = 1 := by decide
 
-/-- **Frage:** Der Pensionsversicherungsträger gewährt eine Reha-Maßnahme nur nach Ermessen. Muss er die Kosten trotzdem vor den übrigen
-    Trägern tragen? **Antwort:** Ja. Nach § 7 Abs 2 steht die Gewährung nach pflichtgemäßem Ermessen dem Rechtsanspruch
-    gleich. Besteht auch gegenüber einem anderen Rehabilitationsträger ein Anspruch auf eine gleichartige Maßnahme, tragen sie die
-    Kosten gemeinsam (§ 7 Abs 1). -/
+/-- **Frage:** Sie haben für eine medizinische Rehabilitation gegen die Pensionsversicherung keinen Rechtsanspruch, sie gewährt
+    die Maßnahme nach pflichtgemäßem Ermessen. Muss sie die Kosten trotzdem vor den übrigen Leistungsträgern tragen?
+    **Antwort:** Ja. Dieses Ermessen steht bei den Kosten einem Rechtsanspruch gleich. -/
 theorem frage_ermessen : Rehabilitation.kostentraeger [⟨1, false, false⟩, ⟨2, false, true⟩] = [2] := by decide
 
-/-- **Frage:** Ich soll für die Organisationen der Menschen mit Behinderungen in den Bundesbehindertenbeirat und bin
-    Staatsangehöriger der Schweiz. Ist das möglich? **Antwort:** Ja, sofern ich sonst in den Nationalrat wählbar wäre (§ 11 Abs 1:
-    Vom Erfordernis der Staatsbürgerschaft wird abgesehen). -/
+/-- **Frage:** Sie haben die Schweizer Staatsangehörigkeit und wären sonst in den Nationalrat wählbar. Dürfen Sie für die
+    Organisationen der Menschen mit Behinderungen Mitglied des Bundesbehindertenbeirats sein?
+    **Antwort:** Ja. Auf die österreichische Staatsbürgerschaft kommt es dafür nicht an. -/
 theorem frage_schweiz : Beirat.beiratsfaehig .schweiz .ja = .ja := by decide
 
-/-- **Frage:** Der Beirat tagt, aber nach einer halben Stunde ist noch nicht die Hälfte da. Kann er trotzdem beschließen?
-    **Antwort:** Ja, wenn alle ordnungsgemäß geladen wurden (§ 12 Abs 3); ohne ordnungsgemäße Ladung sagt der Text nichts. -/
-theorem frage_halbe_stunde : Beirat.beschlussfaehig true 49 10 30 = .ja ∧ Beirat.beschlussfaehig false 49 10 30 = .offen := by
-  decide
+/-- **Frage:** Nach einer halben Stunde ist im Bundesbehindertenbeirat noch nicht die Hälfte der Mitglieder anwesend, alle
+    wurden ordnungsgemäß geladen. Kann der Beirat trotzdem beschließen?
+    **Antwort:** Ja. Nach dreißig Minuten Wartezeit ist er beschlussfähig. -/
+theorem frage_halbe_stunde : Beirat.beschlussfaehig true 49 10 30 = .ja := by decide
 
-/-- **Frage:** Wird der Behindertenanwalt, dessen fünf Jahre abgelaufen sind, die Geschäfte weiterführen, bis ein Nachfolger
-    bestellt ist? **Antwort:** Nein. Ohne Weiterbestellung endet die Funktion mit Ablauf der Periode (§ 13d Abs 1 Z 1); anders die
-    Stellvertretung, die weiter vertritt (§ 13e Abs 1). -/
+/-- **Frage:** Sie sind Behindertenanwalt, Ihre fünf Jahre sind abgelaufen und Sie wurden nicht weiterbestellt. Führen Sie die
+    Geschäfte weiter, bis eine neue Person bestellt ist?
+    **Antwort:** Nein. Ihre Funktion endet mit Ablauf der Periode. -/
 theorem frage_weiterfuehrung :
-    Behindertenanwalt.beendet { Behindertenanwalt.muster with geburt := ⟨1990, 1, 1⟩ } ⟨2029, 10, 2⟩ = some .ja ∧
-    Behindertenanwalt.stellvertretungImAmt true false = true := by decide +kernel
+    Behindertenanwalt.beendet { Behindertenanwalt.muster with geburt := ⟨1990, 1, 1⟩ } ⟨2029, 10, 2⟩ = some .ja := by
+  decide +kernel
 
-/-- **Frage:** Ich bin am 1. Juni 1961 geboren und Behindertenanwalt. Endet meine Funktion schon am 31. Mai 2026? **Antwort:**
-    Offen. Das BBG sagt nicht, ob das 65. Lebensjahr am Vortag oder am Geburtstag vollendet wird; die Funktion endet mit Ablauf
-    des 31. Mai oder des 30. Juni 2026. -/
+/-- **Frage:** Sie sind Behindertenanwalt und am 1. Juni 1961 geboren. Endet Ihre Funktion schon mit Ablauf des 31. Mai 2026?
+    **Antwort:** Offen. Das Gesetz sagt nicht, ob man das 65. Lebensjahr am Vortag oder am Geburtstag vollendet. Die Funktion
+    endet daher mit Ablauf des 31. Mai oder des 30. Juni 2026. -/
 theorem frage_altersgrenze : Behindertenanwalt.beendet Behindertenanwalt.muster ⟨2026, 5, 31⟩ = some .nein ∧
     Behindertenanwalt.beendet Behindertenanwalt.muster ⟨2026, 6, 1⟩ = some .offen ∧
     Behindertenanwalt.beendet Behindertenanwalt.muster ⟨2026, 7, 1⟩ = some .ja := by decide +kernel
 
-/-- **Frage:** Der Vorsitzende des Monitoringausschusses soll abgewählt werden. Vier der sechs abgegebenen Stimmen sind dafür, der
-    Ausschuss hat sieben Mitglieder. Reicht das? **Antwort:** Offen. § 13j Abs 4 sagt nicht, ob zwei Drittel der abgegebenen
-    Stimmen oder der Mitglieder gemeint sind: 4 von 6 sind zwei Drittel, 4 von 7 nicht. -/
-theorem frage_abwahl : Monitoring.abgewaehlt 4 6 7 = some .offen := by decide
+/-- **Frage:** Sie führen den Vorsitz im Monitoringausschuss mit sieben Mitgliedern, vier von sechs abgegebenen Stimmen sind für
+    Ihre Abwahl. Sind Sie abgewählt?
+    **Antwort:** Offen. Das Gesetz sagt nicht, ob zwei Drittel der abgegebenen Stimmen oder der Mitglieder nötig sind. Vier sind
+    zwei Drittel von sechs, aber nicht von sieben. -/
+theorem frage_abwahl : Monitoring.abgewaehlt 4 6 7 = some .offen ∧ 2 * 6 ≤ 3 * 4 ∧ 3 * 4 < 2 * 7 := by decide
 
-/-- **Frage:** Ein neuer Monitoringausschuss tritt erst ein halbes Jahr nach Ablauf der alten Periode zusammen. Läuft seine
-    Periode dann vier Jahre ab dem Zusammentritt? **Antwort:** Nein. Die Zeit der Weiterführung zählt auf die neuen vier Jahre
-    (§ 13j Abs 7). -/
+/-- **Frage:** Sie gehören dem neuen Monitoringausschuss an, der erst ein halbes Jahr nach Ablauf der alten Periode
+    zusammentritt. Laufen die vier Jahre erst ab dem Zusammentritt?
+    **Antwort:** Nein. Sie laufen ab dem Ende der alten Periode. -/
 theorem frage_neue_periode : Monitoring.neuePeriodeEnde ⟨2026, 3, 1⟩ = some ⟨2030, 3, 1⟩ := by decide +kernel
 
-/-- **Frage:** Muss vor einer Zuwendung aus dem Unterstützungsfonds von 1 817 Euro der Österreichische Behindertenrat angehört
-    werden? **Antwort:** Nein, erst bei mehr als 1 817 Euro (§ 22 Abs 1). -/
+/-- **Frage:** Sie beantragen beim Unterstützungsfonds eine Zuwendung von 1 817 Euro. Muss vorher der Österreichische
+    Behindertenrat angehört werden? **Antwort:** Nein. Das ist erst bei mehr als 1 817 Euro nötig. -/
 theorem frage_anhoerung : Unterstuetzungsfonds.anhoerungNoetig ⟨2026, 12, 25⟩ 181700 = some false := by decide
 
-/-- **Frage:** Ich habe eine Rückzahlung in Raten bewilligt bekommen und bin mit zwei Raten im Verzug. Muss ich jetzt den ganzen
-    Rest sofort zahlen? **Antwort:** Ja (§ 26 Abs 2 Satz 2). -/
-theorem frage_raten : Unterstuetzungsfonds.faelligCent 2 20000 80000 = 100000 := by decide
+/-- **Frage:** Sie dürfen eine Rückzahlung in Raten abstatten und sind mit zwei Raten im Verzug. Müssen Sie jetzt den ganzen
+    Rest sofort zahlen? **Antwort:** Ja. Alle noch offenen Teilbeträge werden sofort fällig. -/
+theorem bbg_frage_raten : Unterstuetzungsfonds.faelligCent 2 20000 80000 = 100000 := by decide
 
-/-- **Frage:** Mein Hund ist als Therapiebegleithund geprüft. Bekomme ich deshalb die finanzielle Unterstützung für
-    Assistenzhunde? **Antwort:** Nein, deshalb nicht. § 39a Abs 8 knüpft die Unterstützung an die Bezeichnung „Assistenzhund“, zu
-    der der Therapiebegleithund nach Abs 3 nicht gehört; über eine andere Förderung sagt § 39a nichts. -/
+/-- **Frage:** Ihr Hund ist als Therapiebegleithund geprüft. Bekommen Sie deshalb die finanzielle Unterstützung für
+    Assistenzhunde? **Antwort:** Nein. Ein Therapiebegleithund ist kein Assistenzhund. -/
 theorem frage_therapiehund :
     Assistenzhunde.foerdervoraussetzung ⟨2026, 12, 25⟩ .therapiebegleithund Assistenzhunde.muster = some .nein ∧
     Assistenzhunde.istAssistenzhund .therapiebegleithund = false := by decide
 
-/-- **Frage:** Ausbildung und Gutachten sind da, aber im Gutachtergremium saß niemand, der selbst einen solchen Hund nutzt. Darf
-    mein Servicehund „Assistenzhund“ heißen? **Antwort:** Nein (§ 39a Abs 8). Wurde der Hund schon vor dem 19. Juli 2024 beurteilt,
-    lässt das Modell die Antwort offen. -/
-theorem frage_gremium :
-    Assistenzhunde.bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund Assistenzhunde.muster = some .nein := by decide
+/-- **Frage:** Ihr Servicehund und Sie sind ausgebildet und das Gutachten ist positiv, aber im Gremium saß niemand mit
+    Behinderung, der selbst einen solchen Hund nutzt. Darf Ihr Hund Assistenzhund heißen?
+    **Antwort:** Nein. So eine Person muss dem Gremium angehören. Das gilt auch, wenn der Hund schon vor dem 19. Juli 2024
+    beurteilt wurde. -/
+theorem bbg_frage_gremium :
+    Assistenzhunde.bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund Assistenzhunde.muster = some .nein ∧
+    Assistenzhunde.bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund
+      { Assistenzhunde.muster with vorNovelleBeurteilt := true } = some .nein := by decide
 
-/-- **Frage:** Ist die Bestätigung über die Verwendung der Mittel 2028 am Montag, 2. Juli 2029, noch rechtzeitig?
-    **Antwort:** Offen. Der 30. Juni 2029 ist ein Samstag, und § 50 sagt nicht, ob sich die Frist verschiebt. -/
+/-- **Frage:** Sie legen die Bestätigung über die Verwendung der Mittel des Jahres 2028 am Montag, 2. Juli 2029, vor. Ist das
+    noch rechtzeitig? **Antwort:** Offen. Der 30. Juni 2029 ist ein Samstag, und das Gesetz sagt nicht, ob sich die Frist
+    verschiebt. -/
 theorem frage_bestaetigung : Behindertenrat.bestaetigungRechtzeitig 2028 ⟨2029, 7, 2⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.Fragen.Behindertengremien

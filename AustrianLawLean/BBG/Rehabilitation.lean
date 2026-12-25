@@ -31,8 +31,8 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §7"` und `"BBG §4"`, Justiz,
 
 ## Befunde
 
-* **Wer beim falschen Träger beantragt, verliert keine Zeit:** Der Antrag gilt als beim
-  zuständigen eingebracht.
+* **Wer beim falschen Träger beantragt, verliert den Antrag nicht:** Er gilt als beim zuständigen eingebracht (Lesart: mit
+  dem Tag der Einbringung; der Text nennt keinen Tag).
 * **Eine Ermessensleistung nach § 301 Abs 1 ASVG reiht bei der Kostentragung wie ein Anspruch (`ermessen_wie_anspruch`).**
 
 ## Geltungsbeginn
@@ -66,10 +66,12 @@ namespace AustrianLawLean.BBG.Rehabilitation
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
-/-- § 4 Abs 1 Satz 1: Eine Maßnahme setzt Zustimmung und Mitwirkung voraus. @key p4/abs1/satz1 -/
-def massnahmeZulaessig (zustimmung mitwirkung : Bool) : Bool := zustimmung && mitwirkung
+/-- § 4 Abs 1 Satz 1: Liegen Zustimmung und Mitwirkung vor? Ohne sie gibt es keine Maßnahme; mit ihnen ist nur diese
+    Voraussetzung erfüllt. @key p4/abs1/satz1 -/
+def massnahmeVoraussetzung (zustimmung mitwirkung : Bool) : Bool := zustimmung && mitwirkung
 
-example : massnahmeZulaessig true true = true ∧ massnahmeZulaessig true false = false ∧ massnahmeZulaessig false true = false := by
+example : massnahmeVoraussetzung true true = true ∧ massnahmeVoraussetzung true false = false ∧
+    massnahmeVoraussetzung false true = false := by
   decide
 
 /-- Ein Antrag beim Träger `eingebracht` an `tag`; `zustaendig` ist der zuständige Träger. -/
@@ -82,7 +84,8 @@ structure Antrag where
   tag : Datum
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 2 Satz 3: Der Antrag gilt als beim zuständigen Träger am Tag der Einbringung eingebracht. @key p4/abs2/satz3 -/
+/-- § 4 Abs 2 Satz 3: Der Antrag gilt als beim zuständigen Träger eingebracht. Dass dafür der Tag der ursprünglichen
+    Einbringung zählt, ist eine Lesart (der Text nennt keinen Tag). @key p4/abs2/satz3 -/
 def giltAls (a : Antrag) : Nat × Datum := (a.zustaendig, a.tag)
 
 /-- Entfaltet die Definition. (Ausgewiesen: folgt aus der Definition.) -/

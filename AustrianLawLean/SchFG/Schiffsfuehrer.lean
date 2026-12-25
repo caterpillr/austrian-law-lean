@@ -33,7 +33,7 @@ Zu den modellierten Absätzen ist kein einschlägiger Rechtssatz gefunden. Abgef
   unter 4,4 kW nur kein Befähigungszeugnis (`kleiner_motor`).** Die Ausnahme von der Zulassung (§ 101 Abs 1 Z 6) verlangt
   Akkumulatoren und schließt die gewerbliche Personenbeförderung aus; die Befähigungsausnahme (§ 119 Abs 1 Z 6) gilt nur für
   Sport- oder Erholungszwecke und verlangt keine Akkumulatoren.
-* **Ein altes Fährpatent gilt länger als ein altes Patent nach der Richtlinie 96/50/EG (`faehre_laenger`).**
+* **Ein altes Fährpatent gilt länger als ein altes Patent nach der Richtlinie 96/50/EG.**
 
 **Annahmen und Lesarten:** (1) Maße in Zentimetern, das Volumen aus Länge mal Breite mal Tiefgang in Kubikzentimetern (100 m³
 = 100 000 000 cm³). (2) Die Strom-Kilometer-Strecken des § 121 werden in Metern mit eingeschlossenen Endpunkten gelesen. (3)
@@ -46,6 +46,14 @@ Zu den modellierten Absätzen ist kein einschlägiger Rechtssatz gefunden. Abgef
   Entziehung von ausländischen Zeugnissen (§ 126 Abs 3, 4, 6) und die Neuausstellung (Abs 7).
 * § 117 Abs 2 Z 3 (Schlepp- und Schubschiffe) ist eine Eingabe; Abs 1, 4 bis 6 und § 119 Abs 1 Z 1 bis 5, 7 bis 9.
 * Die übrigen Übergangsregeln des § 156 (Abs 2, 4, 5) und die Ersetzung nach Verordnung.
+* @nicht-modelliert p119/abs1/z1: Ausländische Besatzungsmitglieder mit ausländischem Zeugnis; nicht modelliert.
+* @nicht-modelliert p119/abs1/z2: Ausländische Besatzungsmitglieder mit Unionszeugnis-Pflicht; nicht modelliert.
+* @nicht-modelliert p119/abs1/z3: Ausländische Führer von Sportfahrzeugen mit ausländischem Ausweis.
+* @nicht-modelliert p119/abs1/z4: Befähigungsausweis für den Bodensee.
+* @nicht-modelliert p119/abs1/z5: Beiboote im Einsatz für das Fahrzeug.
+* @nicht-modelliert p119/abs1/z7: Besatzungen des Bundesheeres nach Abs 2.
+* @nicht-modelliert p119/abs1/z8: Personen mit ausländischem Ausweis für Tätigkeiten nach § 117 Abs 5.
+* @nicht-modelliert p119/abs1/z9: Besatzung auf Sportfahrzeugen außer Führerin oder Führer.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -110,6 +118,7 @@ theorem unionszeugnis_grenzen :
 
 /-- § 119 Abs 1 Z 6 SchFG: Braucht die Führung eines Motorfahrzeugs für Sport oder Erholung wegen der Antriebsleistung kein
 Befähigungszeugnis? `none` vor dem 17. Jänner 2022. Geprüft ist nur Z 6; die übrigen Fälle des § 119 Abs 1 (etwa Beiboote) nicht.
+@key 10012703/p119/abs1/satz1
 @key 10012703/p119/abs1/z6 -/
 def befaehigungEntbehrlich (stichtag : Datum) (sportErholung : Bool) (leistungW : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2022, 1, 17⟩ then none else some (sportErholung && decide (leistungW < 4400))
@@ -225,7 +234,7 @@ def pruefungBestanden (stichtag : Datum) (theorie : List Bool) (praxis : Bool) :
   if Datum.lt stichtag ⟨2022, 1, 17⟩ || theorie.isEmpty then none else some (theorie.all id && praxis)
 
 /-- Beispiele. -/
-theorem pruefung_beispiele :
+theorem schfg_pruefung_beispiele :
     pruefungBestanden ⟨2026, 7, 1⟩ [true, true] true = some true ∧ pruefungBestanden ⟨2026, 7, 1⟩ [true, false] true = some false ∧
     pruefungBestanden ⟨2026, 7, 1⟩ [true, true] false = some false ∧ pruefungBestanden ⟨2026, 7, 1⟩ [] true = none ∧
     pruefungBestanden ⟨2022, 1, 16⟩ [true] true = none := by decide

@@ -31,12 +31,12 @@ Abgefragt am 25. Dezember 2026 (RIS, Rechtssätze zur Norm ‚SchFG‘): Justiz 
 
 ## Befunde
 
-* **Fünf der sechs Bestimmungen nennen dieselbe Spanne von 72 bis 3 633 Euro (`grundrahmen_gleich`).** Nur § 42 Abs 3
+* **Fünf der sechs Bestimmungen nennen dieselbe Spanne von 72 bis 3 633 Euro.** Nur § 42 Abs 3
   (gefährliche Güter) hat eine höhere Spanne.
-* **Die Subsidiarität ist verschieden formuliert (`strenger_andere_nur_paragraph_42`):** § 42 Abs 1 tritt auch hinter eine
+* **Die Subsidiarität ist verschieden formuliert:** § 42 Abs 1 tritt auch hinter eine
   strengere Strafe nach anderen Verwaltungsvorschriften zurück, § 42 Abs 3 und die §§ 72, 88, 97 und 114 nennen nur die
   Gerichtszuständigkeit; § 155 nennt gar keine Ausnahme. Für die gerichtlich strafbare Tat ist das Ergebnis trotzdem bei allen
-  gleich (`gericht_schliesst_ueberall_aus`), bei § 155 nach § 22 Abs 1 VStG.
+  gleich, bei § 155 nach § 22 Abs 1 VStG.
 
 **Annahmen und Lesarten:** (1) `gerichtlich` heißt: Die Tat bildet den Tatbestand einer gerichtlich strafbaren Handlung. (2)
 Dass § 155 ohne eigene Ausnahme gerichtlich strafbare Taten trotzdem nicht erfasst, folgt aus § 22 Abs 1 VStG (Lesart, weil
@@ -54,7 +54,7 @@ Für frühere Zeiten sagt das Modell nichts.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 42 Abs 1 bis 3, 72, 88, 97, 114, 155 SchFG | `gericht_schliesst_ueberall_aus`, `strenger_andere_nur_paragraph_42`
+-- Modultabelle: §§ 42 Abs 1 bis 3, 72, 88, 97, 114, 155 SchFG | `schfg_rahmen_grenzen`
 
 namespace AustrianLawLean.SchFG.Strafen
 
@@ -120,7 +120,7 @@ theorem grundrahmen_gleich (s : Datum) (t : Tatbereich) (ht : t ≠ .gefaehrlich
 example := grundrahmen_gleich ⟨2026, 7, 1⟩ .anlagen (by decide) ⟨7200, 363300⟩ (by decide)
 
 /-- Beispiele: die höhere Spanne bei gefährlichen Gütern (Untergrenze 726 Euro) und die Fassungsgrenzen. -/
-theorem rahmen_grenzen :
+theorem schfg_rahmen_grenzen :
     rahmen ⟨2026, 1, 1⟩ .gefaehrlicheGueter = some ⟨72600, 5087000⟩ ∧
     rahmen ⟨2025, 12, 31⟩ .gefaehrlicheGueter = none ∧
     rahmen ⟨2026, 1, 1⟩ .polizei = some ⟨7200, 363300⟩ ∧
@@ -181,6 +181,34 @@ example : versuchStrafbar .z2 = true ∧ versuchStrafbar .andere = false := by d
 
 /-! ### Bewusst offen gelassene Stellen
 
+* @nicht-modelliert p42/abs2/satz1: Einleitung: ‚insbesondere‘ begeht eine Übertretung nach Abs 1, wer die folgenden Tatbestände setzt.
+* @nicht-modelliert p42/abs2/z1: Tatbestand ‚Verfügungsberechtigte ohne ausreichende Besatzung‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z3: Tatbestand ‚Verweigerung der Alkoholuntersuchung‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z4: Tatbestand ‚Schiffsführer und die sichere Durchführung des Betriebs‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z5: Tatbestand ‚Sorgfaltspflichten des Schiffsführers‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z6: Tatbestand ‚Besatzung befolgt Anweisungen nicht‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z7: Tatbestand ‚Fahrgäste befolgen Anweisungen nicht‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z8: Tatbestand ‚Auskunft nach § 5 Abs 8 nicht erteilt‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z9: Tatbestand ‚Pflichten bei schwimmenden Anlagen‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z10: Tatbestand ‚Verfügungsberechtigte und Zustand des Fahrzeugs‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z11: Tatbestand ‚fehlende Kennzeichnung‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z12: Tatbestand ‚Veranstaltung ohne Erlaubnis‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z13: Tatbestand ‚Sondertransport ohne Erlaubnis‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z14: Tatbestand ‚Vorrang bevorrechtigter Fahrzeuge‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z15: Tatbestand ‚Maßnahmen gegenüber schutzbedürftigen Fahrzeugen‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z16: Tatbestand ‚Schifffahrtszeichen‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z16a: Tatbestand ‚Ausrüstungspflichten‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z16b: Tatbestand ‚Meldepflichten‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z16c: Tatbestand ‚wiederholter Verstoß gegen § 24 Abs 12‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z17: Tatbestand ‚Sachen neben Wasserstraßen‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z18: Tatbestand ‚Verlagerung oder Entfernung von Sachen‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z19: Tatbestand ‚Zutritt zu Ufergrundstücken‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z20: Tatbestand ‚Havariemeldung auf Wasserstraßen‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z21: Tatbestand ‚Havariemeldung auf anderen Gewässern‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z21a: Tatbestand ‚Verzögerung der Untersuchung einer Havarie‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z22: Tatbestand ‚Benützungsvereinbarungen in Häfen‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z23: Tatbestand ‚Benützung der Treppelwege‘ nicht gerechnet; Strafrahmen in Abs 1.
+* @nicht-modelliert p42/abs2/z24: Tatbestand ‚Anordnungen von Organen‘ nicht gerechnet; Strafrahmen in Abs 1.
 * @nicht-modelliert p42/abs4: Organstrafverfügung, Verfahren
 * @nicht-modelliert p42/abs5: Verordnungsermächtigung für Höchst- und Einheitsbeträge
 * @nicht-modelliert p42/abs6: Widmung der Strafgelder

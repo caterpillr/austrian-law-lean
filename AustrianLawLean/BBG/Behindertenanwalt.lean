@@ -58,7 +58,7 @@ Bestellungen vor dem 1. Juli 2018 antwortet `periodeEnde` mit `none`.
 * @nicht-modelliert p13c/abs9: Inhalt der Veröffentlichung.
 * @nicht-modelliert p13c/abs10: kein Rechtsanspruch auf Bestellung, keine Parteistellung, Verständigung.
 * @nicht-modelliert p13e/abs3: Bezüge der Stellvertretung.
-* Zu § 13e Abs 4 ist nur die volle Handlungsfähigkeit (§ 13c Abs 5) eigens geführt (`stellvertretungBestellbar`); der Vorzug
+* Zu § 13e Abs 4 ist nur die volle Handlungsfähigkeit (§ 13c Abs 5) eigens geführt (`stellvertretungVoraussetzungen`); der Vorzug
   (Abs 6) folgt `vorzug`, die übrigen sinngemäß anzuwendenden Regeln (§ 13b, § 13c Abs 4 und 7 bis 12, Ausschreibung
   ressortintern, Sitz des Anwalts in der Kommission) sind nicht eigens modelliert.
 * §§ 13a und 13b (Einrichtung des Büros, Aufgaben, Auskunftsrechte, Schlichtung, Verbandsklage, Datenverarbeitung).
@@ -110,23 +110,25 @@ structure Bewerbung where
   beiratAngehoert : Bool
   deriving Repr
 
-/-- § 13c Abs 5: Ohne volle Handlungsfähigkeit kann nicht bestellt werden. Fehlt ein Verfahrensschritt (Abs 4, 7, 12), nennt der Text
-    keine Rechtsfolge: `offen`. `none` vor dem 19. 7. 2024. @key p13c/abs5 p13c/abs12 p13c/abs7/satz1 -/
-def bestellbar (stichtag : Datum) (b : Bewerbung) : Option Wertung :=
+/-- § 13c Abs 5: Ohne volle Handlungsfähigkeit kann nicht bestellt werden (`nein`). `ja` heißt nur: Die hier geprüften
+    Voraussetzungen liegen vor, nicht dass bestellt wird oder werden muss (kein Anspruch, Abs 10). Fehlt ein Verfahrensschritt (Abs 4,
+    7, 12), nennt der Text keine Rechtsfolge: `offen`. `none` vor dem 19. 7. 2024. @key p13c/abs5 p13c/abs12 p13c/abs7/satz1 -/
+def bestellungsVoraussetzungen (stichtag : Datum) (b : Bewerbung) : Option Wertung :=
   if Datum.lt stichtag reform then none
   else some (Wertung.und b.handlungsfaehig
     (if b.ausgeschrieben && b.hearing && b.gutachten && b.beiratAngehoert then .ja else .offen))
 
-theorem ohne_anhoerung_offen (hr g a : Bool) : bestellbar ⟨2026, 1, 1⟩ ⟨.ja, a, hr, g, false⟩ = some .offen := by
+theorem ohne_anhoerung_offen (hr g a : Bool) : bestellungsVoraussetzungen ⟨2026, 1, 1⟩ ⟨.ja, a, hr, g, false⟩ = some .offen := by
   cases hr <;> cases g <;> cases a <;> decide
 
-theorem handlungsunfaehig_nie (a hr g ba : Bool) : bestellbar ⟨2026, 1, 1⟩ ⟨.nein, a, hr, g, ba⟩ = some .nein := by
+theorem handlungsunfaehig_nie (a hr g ba : Bool) : bestellungsVoraussetzungen ⟨2026, 1, 1⟩ ⟨.nein, a, hr, g, ba⟩ = some .nein := by
   cases a <;> cases hr <;> cases g <;> cases ba <;> decide
 
-example : bestellbar ⟨2026, 1, 1⟩ ⟨.ja, true, true, true, true⟩ = some .ja := by decide
-example : bestellbar ⟨2026, 1, 1⟩ ⟨.ja, true, true, false, true⟩ = some .offen := by decide
-example : bestellbar ⟨2026, 1, 1⟩ ⟨.offen, true, true, true, true⟩ = some .offen := by decide
-example : bestellbar ⟨2024, 7, 18⟩ ⟨.ja, true, true, true, true⟩ = none := by decide
+example : bestellungsVoraussetzungen ⟨2026, 1, 1⟩ ⟨.ja, true, true, true, true⟩ = some .ja := by decide
+example : bestellungsVoraussetzungen ⟨2026, 1, 1⟩ ⟨.ja, true, true, false, true⟩ = some .offen := by decide
+example : bestellungsVoraussetzungen ⟨2026, 1, 1⟩ ⟨.offen, true, true, true, true⟩ = some .offen := by decide
+example : bestellungsVoraussetzungen ⟨2024, 7, 18⟩ ⟨.ja, true, true, true, true⟩ = none := by decide
+example : bestellungsVoraussetzungen ⟨2024, 7, 19⟩ ⟨.ja, true, true, true, true⟩ = some .ja := by decide
 
 /-- Bewerber mit Rang der Eignung (größer ist besser) und Behinderung. -/
 structure Bewerber where
@@ -261,13 +263,15 @@ example : mussEnthoben true .nein = .ja ∧ mussEnthoben false .offen = .offen �
 example : beendet { muster with ausgeschieden := true } ⟨2025, 1, 1⟩ = some .ja ∧
     beendet { muster with dienstverhaeltnisAufgeloest := true } ⟨2025, 1, 1⟩ = some .ja := by decide +kernel
 
-/-- § 13e Abs 1 Satz 1 und Abs 4 mit § 13c Abs 5: Zur Stellvertretung bestellt wird eine bedienstete Person des Ressorts mit voller
-    Handlungsfähigkeit; `none` vor dem 19. 7. 2024. @key p13e/abs1/satz1 p13e/abs4 -/
-def stellvertretungBestellbar (stichtag : Datum) (bedienstetImRessort : Bool) (handlungsfaehig : Wertung) : Option Wertung :=
+/-- § 13e Abs 1 Satz 1 und Abs 4 mit § 13c Abs 5: Die persönlichen Voraussetzungen (bedienstete Person des Ressorts, volle
+    Handlungsfähigkeit). `ja` heißt nur, dass diese vorliegen; das Verfahren (Ausschreibung, Kommission) ist nicht geprüft.
+    `none` vor dem 19. 7. 2024. @key p13e/abs1/satz1 p13e/abs4 -/
+def stellvertretungVoraussetzungen (stichtag : Datum) (bedienstetImRessort : Bool) (handlungsfaehig : Wertung) : Option Wertung :=
   if Datum.lt stichtag reform then none else some (Wertung.und (Wertung.ofBool bedienstetImRessort) handlungsfaehig)
 
-example : stellvertretungBestellbar ⟨2026, 1, 1⟩ true .ja = some .ja ∧ stellvertretungBestellbar ⟨2026, 1, 1⟩ false .ja = some .nein ∧
-    stellvertretungBestellbar ⟨2024, 7, 18⟩ true .ja = none := by decide
+example : stellvertretungVoraussetzungen ⟨2026, 1, 1⟩ true .ja = some .ja ∧ stellvertretungVoraussetzungen ⟨2026, 1, 1⟩ false .ja = some .nein ∧
+    stellvertretungVoraussetzungen ⟨2024, 7, 18⟩ true .ja = none ∧
+    stellvertretungVoraussetzungen ⟨2024, 7, 19⟩ true .ja = some .ja := by decide
 
 /-- § 13e Abs 1 Satz 1 mit § 55 Abs 7: letzter Tag oder Jahrestag der fünfjährigen Periode. Eine vor dem 19. 7. 2024 auf unbestimmte
     Zeit erfolgte Bestellung (`aufUnbestimmteZeit`) beginnt mit diesem Tag, der mitzählt: Ende mit dem 18. 7. 2029. Für eine spätere

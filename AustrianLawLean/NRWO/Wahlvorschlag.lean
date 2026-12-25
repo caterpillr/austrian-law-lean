@@ -55,11 +55,16 @@ Nach § 123 Abs 1 verschieben Sonn- und Feiertage kein Fristende. Die 17-Uhr-Fri
 ## Befunde
 
 * **Die Zahl der Unterstützer hängt am Land, nicht an der Zahl der Mandate:** Niederösterreich und Wien brauchen das
-  Fünffache von Burgenland und Vorarlberg (`unterstuetzung_stufen`). Drei Abgeordnete ersetzen die Unterstützungen
-  überall (`drei_abgeordnete_genuegen`).
-* **Ob für jemanden, der wegen einer Doppelkandidatur gestrichen wird (§ 48), ein Ergänzungsvorschlag möglich
-  ist, ist offen** (`ergaenzung_nach_doppelkandidatur_offen`): § 47 zählt die Anlässe
-  auf, die Streichung nach § 48 nennt er nicht.
+  Fünffache von Burgenland und Vorarlberg. Drei Abgeordnete ersetzen die Unterstützungen überall.
+* **Ob für jemanden, der wegen einer Doppelkandidatur gestrichen wird (§ 48), bis zum Fristende ein Ergänzungsvorschlag
+  möglich ist, ist offen:** § 47 zählt die Anlässe auf, die Streichung nach § 48 nennt er nicht. Nach dem 55. Tag ist es
+  für keinen Anlass mehr möglich.
+
+## Auslegung
+
+* **§ 43 Abs 4:** Ordnungsgemäß erlegt ist der Kostenbeitrag nur bar und gleichzeitig mit dem Vorschlag (Satz 2). Die Folge
+  ‚gilt als nicht eingebracht‘ knüpft der Text ausdrücklich nur an das Nichterlegen (Satz 3). Dass auch eine unbare oder
+  nachträgliche Zahlung als nicht erlegt gilt, ist eine Lesart (`beitragErlegt`).
 
 ## Spannungen
 
@@ -79,6 +84,15 @@ Nach § 123 Abs 1 verschieben Sonn- und Feiertage kein Fristende. Die 17-Uhr-Fri
   § 106 (Bundeswahlvorschlag).
 * Die Strafregisterauskunft.
 * @nicht-modelliert 10001199/p42/abs4: Pflicht der Gemeinde, die Bestätigung unverzüglich und gebührenfrei auszustellen und Vermerke zu löschen; Verfahren der Gemeinde.
+* @nicht-modelliert 10001199/p42/abs1/satz2: Eingangsvermerk des Landeswahlleiters.
+* @nicht-modelliert 10001199/p42/abs2/satz2: Anschluss der Unterstützungserklärungen nach Muster Anlage 4.
+* @nicht-modelliert 10001199/p43/abs1/satz1: Einleitungssatz der Aufzählung; gerechnet sind die Z 1 und 2.
+* @nicht-modelliert 10001199/p43/abs1/z3: Bezeichnung des zustellungsbevollmächtigten Vertreters.
+* @nicht-modelliert 10001199/p46/abs1/satz1: Prüfpflicht der Behörde; die erforderliche Zahl rechnet `genuegendUnterstuetzt`.
+* @nicht-modelliert 10001199/p46/abs1/satz2: Elektronische Erfassung der Wahlwerber durch den Landeswahlleiter.
+* @nicht-modelliert 10001199/p46/abs3/satz4: Verständigung des Vertreters über die Streichung.
+* @nicht-modelliert 10001199/p49/abs1/satz1: Abschluss der Wahlvorschläge durch die Behörde bis zum 52. Tag.
+* @nicht-modelliert 10001199/p49/abs1/satz3: Veröffentlichung und Kenntnisgabe an die Bundeswahlbehörde.
 * @nicht-modelliert 10001199/p43/abs2: Schriftliche Zustimmung jedes Bewerbers; ihr Fehlen ist Eingabe von `bewerberStreichen`.
 * @nicht-modelliert 10001199/p43/abs3: Übermittlung von Abschriften zwischen den Wahlbehörden.
 * @nicht-modelliert 10001199/p48/abs2: Doppelkandidatur in zwei Landeswahlkreisen: Einvernehmen der Behörden, sonst Entscheidung der Bundeswahlbehörde; keine Regel, nach der sie zu entscheiden ist.
@@ -93,7 +107,7 @@ Nach § 123 Abs 1 verschieben Sonn- und Feiertage kein Fristende. Die 17-Uhr-Fri
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 41 bis 43, 46 bis 50 NRWO 1992: Wählbarkeit und Landeswahlvorschlag | `unterstuetzung_stufen`, `frist_grenzen`, `ausschluss_grenzen`
+-- Modultabelle: §§ 41 bis 43, 46 bis 50 NRWO 1992: Wählbarkeit und Landeswahlvorschlag | `nrwo_frist_grenzen`, `nrwo_ausschluss_grenzen`
 
 namespace AustrianLawLean.NRWO.Wahlvorschlag
 
@@ -244,16 +258,16 @@ def einbringungRechtzeitig (wahltag tag minute : Nat) : Option Bool :=
 /-- § 43 Abs 4: Der Beitrag von 435 Euro, in Cent. -/
 def kostenbeitragCent : Nat := 43500
 
-/-- § 43 Abs 4 Satz 2 und 3: Der Beitrag ist gleichzeitig mit dem Vorschlag bar zu erlegen; sonst gilt er als nicht
-    eingebracht.
+/-- § 43 Abs 4 Satz 2 und 3: Ist der Beitrag gleichzeitig mit dem Vorschlag bar und in voller Höhe erlegt? Ohne Erlag gilt
+    der Vorschlag als nicht eingebracht; dass das auch bei unbarer oder späterer Zahlung gilt, ist eine Lesart (Kopf).
     @key 10001199/p43/abs4 -/
 def beitragErlegt (betragCent : Nat) (bar gleichzeitig : Bool) : Bool :=
   decide (kostenbeitragCent ≤ betragCent) && bar && gleichzeitig
 
-/-- § 43 Abs 1 Z 1: Die Kurzbezeichnung hat höchstens fünf Buchstaben (ob sie „ein Wort ergeben können“, ist nicht
-    geprüft).
+/-- § 43 Abs 1 Z 1: Hat die Kurzbezeichnung höchstens fünf Buchstaben? Nur diese Voraussetzung; ob sie „ein Wort ergeben
+    können“, ist nicht geprüft.
     @key 10001199/p43/abs1/z1 -/
-def kurzbezeichnungZulaessig (buchstaben : Nat) : Bool := decide (buchstaben ≤ 5)
+def kurzbezeichnungHoechstensFuenf (buchstaben : Nat) : Bool := decide (buchstaben ≤ 5)
 
 /-- § 43 Abs 1 Z 2 und § 49 Abs 1 Satz 2: Überzählige Bewerber der Landesparteiliste werden gestrichen (die Liste
     wird nicht zurückgewiesen); Ergebnis: Zahl der verbleibenden Bewerber.
@@ -304,13 +318,14 @@ inductive Anlass where
   deriving DecidableEq, Repr
 
 /-- § 47: ob ein Ergänzungsvorschlag (oder das Nachbringen der Erklärung) möglich ist, rechtzeitig bis zum 55. Tag
-    vor dem Wahltag, 17 Uhr. `none` in der Minute 17:00, vor 2024 und nach einer Streichung wegen Doppelkandidatur,
-    zu der § 47 schweigt.
+    vor dem Wahltag, 17 Uhr. Nach Fristablauf nein, für jeden Anlass. `none` in der Minute 17:00, vor 2024 und, solange die
+    Frist läuft, nach einer Streichung wegen Doppelkandidatur, zu der § 47 schweigt.
     @key 10001199/p47 -/
 def ergaenzung (wahltag : Nat) (anlass : Anlass) (tag minute : Nat) : Option Bool :=
   if wahltag < geltungsbeginn then none
-  else if anlass = .doppelkandidatur then none
-  else bis17 (wahltag - 55) tag minute
+  else match bis17 (wahltag - 55) tag minute with
+    | some false => some false
+    | r => if anlass = .doppelkandidatur then none else r
 
 /-- § 48 Abs 1 Satz 1: Frist für die Erklärung: acht Tage ab der Aufforderung, spätestens am 55. Tag vor dem
     Wahltag.
@@ -349,10 +364,12 @@ def zurueckgezogenDurchVerzicht (wahltag tag : Nat) (schriftlich alleLandesliste
 
 /-! ## Sätze -/
 
+/-- Ausgewiesen: folgt aus der Definition. -/
 theorem unterstuetzung_stufen :
     erforderlich .burgenland = 100 ∧ erforderlich .tirol = 200 ∧ erforderlich .steiermark = 400 ∧
     erforderlich .wien = 500 ∧ erforderlich .wien = 5 * erforderlich .vorarlberg := by decide
 
+/-- Ausgewiesen: folgt aus der Definition. -/
 theorem drei_abgeordnete_genuegen (land : Bundesland) (n u : Nat) (h : 3 ≤ n) :
     genuegendUnterstuetzt land n u = true := by
   unfold genuegendUnterstuetzt
@@ -360,7 +377,7 @@ theorem drei_abgeordnete_genuegen (land : Bundesland) (n u : Nat) (h : 3 ≤ n) 
 
 example : genuegendUnterstuetzt .wien 3 0 = true := drei_abgeordnete_genuegen _ _ _ (by decide)
 
-theorem unterstuetzung_grenze :
+theorem nrwo_unterstuetzung_grenze :
     genuegendUnterstuetzt .wien 2 500 = true ∧ genuegendUnterstuetzt .wien 2 499 = false ∧
     genuegendUnterstuetzt .burgenland 0 100 = true ∧ genuegendUnterstuetzt .burgenland 0 99 = false := by decide
 
@@ -380,7 +397,7 @@ theorem unterstuetzung_erster :
 def beispielWahltag : Nat := AVG.Fristen.tagNr 2024 9 29
 
 /-- § 42 Abs 1, § 47 und § 50 an den Fristgrenzen: 58. Tag bzw. 55. Tag, 17 Uhr. -/
-theorem frist_grenzen :
+theorem nrwo_frist_grenzen :
     einbringungRechtzeitig beispielWahltag (beispielWahltag - 58) 1019 = some true ∧
     einbringungRechtzeitig beispielWahltag (beispielWahltag - 58) 1020 = none ∧
     einbringungRechtzeitig beispielWahltag (beispielWahltag - 57) 0 = some false ∧
@@ -395,13 +412,18 @@ theorem frist_grenzen :
     zurueckziehung beispielWahltag (beispielWahltag - 55) 0 3 0 0 false = some false ∧
     einbringungRechtzeitig (geltungsbeginn - 1) 0 0 = none := by decide
 
-/-- § 47 zählt die Anlässe auf; die Streichung wegen Doppelkandidatur ist nicht darunter, der Text schweigt. -/
-theorem ergaenzung_nach_doppelkandidatur_offen (w t m : Nat) :
-    ergaenzung w .doppelkandidatur t m = none := by
-  unfold ergaenzung
-  split <;> simp
+/-- § 47 zählt die Anlässe auf; die Streichung wegen Doppelkandidatur ist nicht darunter: Bis zum Fristende ist offen, ob
+    ergänzt werden kann, danach steht nein fest. Am 55. Tag, davor und danach. -/
+theorem nrwo_ergaenzung_nach_doppelkandidatur :
+    ergaenzung beispielWahltag .doppelkandidatur (beispielWahltag - 56) 0 = none ∧
+    ergaenzung beispielWahltag .doppelkandidatur (beispielWahltag - 55) 1019 = none ∧
+    ergaenzung beispielWahltag .doppelkandidatur (beispielWahltag - 55) 1021 = some false ∧
+    ergaenzung beispielWahltag .doppelkandidatur (beispielWahltag - 54) 0 = some false ∧
+    ergaenzung beispielWahltag .tod (beispielWahltag - 55) 1019 = some true := by decide
 
-example : ergaenzung beispielWahltag .doppelkandidatur 0 0 = none := ergaenzung_nach_doppelkandidatur_offen _ _ _
+/-- Beispiele: Am ersten Tag des Geltungsbeginns wird gerechnet, für eine Wahl davor nicht. -/
+example : ergaenzung geltungsbeginn .tod (geltungsbeginn - 60) 0 = some true ∧
+    ergaenzung (geltungsbeginn - 1) .tod (geltungsbeginn - 61) 0 = none := by decide +kernel
 
 theorem erklaerungsfrist_faelle :
     erklaerungsfrist 1000 900 = 908 ∧ erklaerungsfrist 1000 940 = 945 := by decide
@@ -411,13 +433,13 @@ theorem beitrag_faelle :
     beitragErlegt 43500 false true = false ∧ beitragErlegt 43500 true false = false := by decide
 
 theorem listen_faelle :
-    kurzbezeichnungZulaessig 5 = true ∧ kurzbezeichnungZulaessig 6 = false ∧
+    kurzbezeichnungHoechstensFuenf 5 = true ∧ kurzbezeichnungHoechstensFuenf 6 = false ∧
     landeslisteNachStreichung 72 36 = 72 ∧ landeslisteNachStreichung 73 36 = 72 ∧
     regionallisteNachStreichung 8 4 = some 8 ∧ regionallisteNachStreichung 9 4 = none ∧
     regionallisteNachStreichung 13 6 = some 12 ∧ regionallisteNachStreichung 13 8 = none ∧
     regionallisteNachStreichung 12 8 = some 12 := by decide
 
-theorem pruefung_faelle :
+theorem nrwo_pruefung_faelle :
     pruefe false true true 1 0 = some .zurueckweisen ∧ pruefe true false true 1 0 = some .zurueckweisen ∧
     pruefe true true false 1 0 = some .nichtEingebracht ∧ pruefe true true true 2 1 = some .zulassenOhneRegionallisten ∧
     pruefe true true true 2 0 = some .zulassen ∧ pruefe true true true 1 1 = none ∧
@@ -442,7 +464,7 @@ def beispielWiderruf : Verurteilung :=
 
 /-- § 41: sechs Monate nach der Vollstreckung endet der Ausschluss; der Tag selbst bleibt offen. Sechs Monate
     Freiheitsstrafe genügen nicht, ebenso zwölf bedingte; sieben Monate teilbedingt ohne Korruption sind offen. -/
-theorem ausschluss_grenzen :
+theorem nrwo_ausschluss_grenzen :
     ausschlussWaehlbarkeit beispielUrteil ⟨2024, 8, 31⟩ = some true ∧
     ausschlussWaehlbarkeit beispielUrteil ⟨2024, 9, 1⟩ = none ∧
     ausschlussWaehlbarkeit beispielUrteil ⟨2024, 9, 2⟩ = some false ∧

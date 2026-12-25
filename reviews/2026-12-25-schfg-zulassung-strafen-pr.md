@@ -103,7 +103,7 @@ Versuchsstrafbarkeit.
 | 3.3 | Antwort nennt die Strafbarkeit nach § 42 Abs 2 Z 2. |
 | 3.4 | `aufnahmefristZulaessig` gibt `.nein` oder `.offen`; Fristende vor der Erteilung `none`. |
 | 3.5 | `gewerbsmaessig` mit Eingabe `angeboten` (§ 75 Abs 3). |
-| 4.1 | Die genannten Sätze sind als ausgewiesen gekennzeichnet; die Modultabelle nennt andere. |
+| 4.1 | Die genannten Sätze sind als ausgewiesen gekennzeichnet. Im Maintainer-Commit nachgeholt: ihre Namen stehen nicht mehr in Befunden und Modultabellen (die erste Meldung dazu traf nicht zu). |
 | 4.2 | Drei Antworten ergänzt. |
 | 4.3, 4.4 | Sperre und Lesart in `mahnungenGenuegen` dokumentiert. |
 | 4.5 bis 4.7 | Docstrings und Befund ergänzt; die Lesart zum Werkverkehr steht schon bei `istWerkverkehr`. |

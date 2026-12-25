@@ -63,12 +63,29 @@ Abfrage im VfGH zu „NRWO §60“: 0 Rechtssätze (25. 12. 2026); zu §§ 38, 3
 * @nicht-modelliert 10001199/p60/abs1: Beschreibt die Briefwahl und dass sie sofort nach Erhalt möglich ist; keine Grenze.
 * @nicht-modelliert 10001199/p60/abs4: Erfassung, Verwahrung und Weitergabe durch die Behörden und die Vereinbarung mit der Post.
 * @nicht-modelliert 10001199/p60/abs5: Weitergabe an die Sprengelwahlbehörden am Wahltag.
+* @nicht-modelliert 10001199/p39/abs1/satz8: Glaubhaftmachung der Identität beim mündlichen Antrag.
+* @nicht-modelliert 10001199/p39/abs1/satz9: Glaubhaftmachung der Identität beim schriftlichen Antrag.
+* @nicht-modelliert 10001199/p39/abs1/satz10: Ermächtigung der Gemeinde zur Prüfung der Ausweisnummer.
+* @nicht-modelliert 10001199/p39/abs1/satz11: Ermächtigung der Gemeinde zur Registerabfrage.
+* @nicht-modelliert 10001199/p39/abs1/satz12: Inhalt des Antrags im Fall des § 38 Abs 2 (Ersuchen um Besuch, Räumlichkeiten).
+* @nicht-modelliert 10001199/p39/abs1/satz13: Behördliche Bestätigung bei Antragstellern in öffentlichem Gewahrsam.
+* @nicht-modelliert 10001199/p39/abs5/satz1: Einleitungssatz zur Ausfolgung; gerechnet sind die Z 2 und 4.
+* @nicht-modelliert 10001199/p39/abs5/z1: Übernahmebestätigung bei persönlicher Ausfolgung: Pflicht ohne Rechenregel.
+* @nicht-modelliert 10001199/p39/abs5/z3: Übernahmebestätigung bei Überbringung durch Boten.
+* @nicht-modelliert 10001199/p39/abs5/z5: Vorgehen nach dem Zustellgesetz bei Boten und Vertretungsbehörden.
+* @nicht-modelliert 10001199/p39/abs5/z6: Übernahmebestätigung beim Abholen und bei Bevollmächtigten.
+* @nicht-modelliert 10001199/p39/abs5/z7: Verbot der sofortigen Mitnahme durch den Boten: Verhaltenspflicht.
+* @nicht-modelliert 10001199/p60/abs2/satz1: Ablauf der Stimmabgabe (Stimmzettel in das Wahlkuvert); die Folgen von Mängeln stehen in `gruende`.
+* @nicht-modelliert 10001199/p60/abs2/satz2: Eidesstattliche Erklärung; ihr Fehlen ist Nichtigkeitsgrund in `gruende`.
+* @nicht-modelliert 10001199/p60/abs2/satz3: Verschließen der Wahlkarte; das Fehlen ist Nichtigkeitsgrund in `gruende`.
+* @nicht-modelliert 10001199/p60/abs2/satz5: Abgabe durch Überbringer ist zulässig: ohne Rechenregel.
+* @nicht-modelliert 10001199/p60/abs2/satz8: Der Bund trägt die Portokosten.
 * @nicht-modelliert 10001199/p60/abs6: Entgegennahme durch die Bezirkswahlbehörde von 8 bis 17 Uhr: Organisation; die Frist selbst steht in Abs 3 Z 5.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 39, 60 NRWO 1992: Wahlkarte und Briefwahl | `antrag_grenzen`
+-- Modultabelle: §§ 38, 39, 60 NRWO 1992: Wahlkarte und Briefwahl | `nrwo_antrag_grenzen`
 
 namespace AustrianLawLean.NRWO.Wahlkarte
 
@@ -161,7 +178,9 @@ structure Briefkarte where
   kuvertBeschriftet : Bool
   deriving DecidableEq, Repr
 
-/-- § 60 Abs 3 Z 5: Einlangen spätestens am Wahltag, 17.00 Uhr. -/
+/-- § 60 Abs 2 Satz 4 und Abs 3 Z 5: Einlangen oder Abgabe spätestens am Wahltag, 17.00 Uhr (die Öffnungszeiten des Wahllokals
+    sind nicht geprüft).
+    @key 10001199/p60/abs2/satz4 -/
 def rechtzeitig (wahltag : Nat) (k : Briefkarte) : Option Bool :=
   if k.vorab then some true else bisUhr ⟨wahltag, 17 * 60⟩ k.eingelangt
 
@@ -207,7 +226,7 @@ def besuchsersuchenRechtzeitig (wahltag : Nat) (t : Zeitpunkt) : Option Bool :=
 def beispielWahltag : Nat := AVG.Fristen.tagNr 2024 9 29
 
 /-- § 39 Abs 1 an beiden Grenzen: schriftlich bis zum vierten Tag, mündlich bis zum zweiten Tag, 12 Uhr. -/
-theorem antrag_grenzen :
+theorem nrwo_antrag_grenzen :
     antragRechtzeitig beispielWahltag 0 .schriftlich ⟨beispielWahltag - 4, 1439⟩ false false = some true ∧
     antragRechtzeitig beispielWahltag 0 .schriftlich ⟨beispielWahltag - 3, 0⟩ false false = some false ∧
     antragRechtzeitig beispielWahltag 0 .schriftlich ⟨beispielWahltag - 2, 719⟩ true false = some true ∧

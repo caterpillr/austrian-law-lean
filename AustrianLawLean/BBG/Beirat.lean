@@ -309,7 +309,7 @@ structure Enthebungsgrund where
 def mussEnthoben (g : Enthebungsgrund) : Wertung :=
   Wertung.oder (Wertung.ofBool (g.eigenerAntrag || g.antragDerStelle)) g.vernachlaessigung
 
-theorem antrag_genuegt (w : Wertung) (b : Bool) : mussEnthoben ⟨true, b, w⟩ = .ja := by cases b <;> cases w <;> rfl
+theorem bbg_antrag_genuegt (w : Wertung) (b : Bool) : mussEnthoben ⟨true, b, w⟩ = .ja := by cases b <;> cases w <;> rfl
 
 example : mussEnthoben ⟨false, true, .nein⟩ = .ja := by decide
 example : mussEnthoben ⟨false, false, .ja⟩ = .ja := by decide

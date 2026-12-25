@@ -162,14 +162,14 @@ example : enthebungZulaessig (mussEnthoben true .nein .nein) true = .ja ∧ muss
 /-- Begonnene Stunden einer Tätigkeit von `min` Minuten. -/
 def begonneneStunden (min : Nat) : Nat := (min + 59) / 60
 
-/-- § 13j Abs 5 Satz 2 und 3: Vergütung in Cent je Monat bei `stunden` begonnenen Stunden, `sitzungstag` die Entschädigung eines
+/-- § 13j Abs 5 Satz 2 und 3: Vergütung des Vorsitzes in Cent je Monat bei `stunden` begonnenen Stunden, `sitzungstag` die Entschädigung eines
     Ersatzmitgliedes des VfGH je Sitzungstag, `ausgang` der Ausgangsbetrag nach § 2 BBezG. Ein Zehntel und der Deckel werden
     abgerundet (*Lesart*). @key p13j/abs5/satz2-3 -/
 def verguetung (stunden sitzungstag ausgang : Nat) : Nat := min (stunden * sitzungstag / 10) (ausgang * 70 / 100)
 
 theorem verguetung_gedeckelt (h s a : Nat) : verguetung h s a ≤ a * 70 / 100 := Nat.min_le_right _ _
 
-theorem verguetung_monoton (h h' s a : Nat) (hh : h ≤ h') : verguetung h s a ≤ verguetung h' s a := by
+theorem bbg_verguetung_monoton (h h' s a : Nat) (hh : h ≤ h') : verguetung h s a ≤ verguetung h' s a := by
   unfold verguetung
   have : h * s / 10 ≤ h' * s / 10 := Nat.div_le_div_right (Nat.mul_le_mul_right s hh)
   omega

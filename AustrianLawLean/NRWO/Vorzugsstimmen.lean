@@ -43,7 +43,7 @@ Datum, die Grenze ist deshalb die erste im RIS geführte Fassung (Lesart).
 
 * **Die Schwellen:** 14 % im Regionalwahlkreis, 10 % im Landeswahlkreis (oder die Wahlzahl), 7 % im Bundesgebiet,
   jeweils der Parteistimmen dieser Ebene.
-* **Im Landeswahlkreis genügt die Wahlzahl auch unter 10 %** (`wahlzahl_genuegt`).
+* **Im Landeswahlkreis genügt die Wahlzahl auch unter 10 %.**
 * **Wer die Schwelle erreicht, steht vor jedem, der sie nicht erreicht**, und die Reihung enthält jeden Listenplatz
   genau einmal (`schwelle_vor_liste`, `reihung_perm`).
 
@@ -69,7 +69,7 @@ Datum, die Grenze ist deshalb die erste im RIS geführte Fassung (Lesart).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 79, 98, 102, 108 NRWO 1992: Vorzugsstimmen | `regional_grenze`, `wahlzahl_genuegt`, `schwelle_vor_liste`
+-- Modultabelle: §§ 79, 98, 102, 108 NRWO 1992: Vorzugsstimmen | `regional_grenze`, `schwelle_vor_liste`
 
 namespace AustrianLawLean.NRWO.Vorzugsstimmen
 
@@ -150,7 +150,7 @@ theorem bund_grenze :
     schwelle geltungsbeginn .bund 1000 70 = some true ∧ schwelle geltungsbeginn .bund 1000 69 = some false := by decide
 
 /-- § 102 Abs 3, für jede Zahl von Parteistimmen: Wer mindestens die Wahlzahl an Vorzugsstimmen hat, erreicht die
-    Schwelle, auch wenn das weniger als 10 % sind. -/
+    Schwelle, auch wenn das weniger als 10 % sind. (Ausgewiesen: folgt aus der Definition.) -/
 theorem wahlzahl_genuegt (w partei vorzug : Nat) (h : w ≤ vorzug) :
     schwelle geltungsbeginn (.land w) partei vorzug = some true := by
   unfold schwelle
@@ -159,11 +159,11 @@ theorem wahlzahl_genuegt (w partei vorzug : Nat) (h : w ≤ vorzug) :
 example : schwelle geltungsbeginn (.land 20000) 500000 20000 = some true ∧ 100 * 20000 < 10 * 500000 := by decide
 
 /-- Der Tag vor `geltungsbeginn` ist offen, der Tag selbst nicht. -/
-theorem vor_geltungsbeginn :
+theorem nrwo_vor_geltungsbeginn_vorzugsstimmen :
     schwelle (geltungsbeginn - 1) .region 1000 500 = none ∧ schwelle geltungsbeginn .region 1000 500 ≠ none := by decide
 
 /-- Einfügen ändert nur die Reihenfolge. -/
-theorem einfuegen_perm (l : List Nat) (x : Nat) (ys : List Nat) : (einfuegen l x ys).Perm (x :: ys) := by
+theorem nrwo_einfuegen_perm (l : List Nat) (x : Nat) (ys : List Nat) : (einfuegen l x ys).Perm (x :: ys) := by
   induction ys with
   | nil => exact List.Perm.refl _
   | cons y ys ih =>
@@ -175,7 +175,7 @@ theorem einfuegen_perm (l : List Nat) (x : Nat) (ys : List Nat) : (einfuegen l x
 theorem sortiert_perm (l xs : List Nat) : (xs.foldr (einfuegen l) []).Perm xs := by
   induction xs with
   | nil => exact List.Perm.refl _
-  | cons x xs ih => exact (einfuegen_perm l x _).trans (ih.cons x)
+  | cons x xs ih => exact (nrwo_einfuegen_perm l x _).trans (ih.cons x)
 
 /-- Für jede Liste enthält die Reihung jeden Listenplatz genau einmal. -/
 theorem reihung_perm (e : Ebene) (partei : Nat) (vorzuege : List Nat) :

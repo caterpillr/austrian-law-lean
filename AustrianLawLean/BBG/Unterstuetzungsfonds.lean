@@ -50,10 +50,10 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §22"` (Justiz), 1 Treffer (RS
 
 ## Befunde
 
-* **Die Anhörung des Behindertenrats ist erst über 1 817 Euro nötig (`anhoerung_grenze`):** Genau 1 817 Euro brauchen sie nicht.
+* **Die Anhörung des Behindertenrats ist erst über 1 817 Euro nötig (`bbg_anhoerung_grenze`):** Genau 1 817 Euro brauchen sie nicht.
 * **Zwei Raten im Verzug machen alle aushaftenden Teilbeträge sofort fällig (`terminsverlust`):** Die Fälligkeit tritt nach dem
   Wortlaut von selbst ein, anders als die Erleichterungen nach Satz 1, die der Fonds bewilligen „kann“.
-* **Die zusätzlichen 50 Millionen nach Abs 3 nennen kein Jahr (`mittelAbs3Cent` hat kein Jahr):** Ob sie einmal oder jährlich zufließen, sagt
+* **Die zusätzlichen 50 Millionen nach Abs 3 nennen kein Jahr:** Ob sie einmal oder jährlich zufließen, sagt
   der Text nicht.
 
 ## Geltungsbeginn
@@ -70,6 +70,7 @@ Fassung seit 1. 1. 2023; §§ 25 und 26 gelten seit 1. 7. 1990. Vor dem 1. 1. 20
 * @nicht-modelliert p27/t1: Einbringung der Ansuchen beim Ministerium, beim Bundesamt oder bei einem Rehabilitationsträger (Stellen).
 * @nicht-modelliert p32/t1: Verwaltungsaufwand trägt der Bund.
 * @nicht-modelliert p26/abs2/satz1: Befugnis („kann“) zu Verzicht, Stundung oder Raten bei berücksichtigungswürdigen Umständen; kein Ergebnis zu rechnen.
+* @nicht-modelliert p28/abs3: Zuweisung von 50 Millionen Euro ohne Jahr und ohne „jährlich“; keine Rechenregel.
 * @nicht-modelliert p28/abs1: Quellen der Mittel (Zuwendungen, Erbschaften, Zinsen), ohne Rechenregel.
 * §§ 23 (aufgehoben), 24 (Richtlinien über Art und Höhe; Zuwendungen nur als Geldleistungen nach Maßgabe der Fondsmittel), 29 bis 31 (Abgabenrecht, Auskunftspflicht,
   Verwaltung).
@@ -82,7 +83,7 @@ Beträge in ganzen Cent. „Verzug“ mit Raten ist eine Zahl; die Umstände der
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 22 bis 33 BBG: Unterstützungsfonds, Zuwendungen und Rückzahlung | `anhoerung_grenze`, `terminsverlust`
+-- Modultabelle: §§ 22 bis 33 BBG: Unterstützungsfonds, Zuwendungen und Rückzahlung | `bbg_anhoerung_grenze`, `terminsverlust`
 
 namespace AustrianLawLean.BBG.Unterstuetzungsfonds
 
@@ -100,7 +101,7 @@ structure Notlage where
   rascheHilfeWirkt : Wertung
   deriving Repr
 
-/-- § 22 Abs 1 Satz 3: Tatbestand erfüllt. Wer Empfänger sein kann, prüft `empfaengerZulaessig` getrennt (Abs 2).
+/-- § 22 Abs 1 Satz 3: Tatbestand erfüllt. Wer Empfänger sein kann, prüft `empfaengerkreis` getrennt (Abs 2).
     @key p22/abs1/satz3 -/
 def tatbestandAbs1 (n : Notlage) : Wertung :=
   Wertung.und n.behindert (Wertung.und n.ereignis (Wertung.und n.sozialeNotlage n.rascheHilfeWirkt))
@@ -122,27 +123,28 @@ inductive Empfaenger where
   /-- Andere. -/
   | sonstige
 
-/-- § 22 Abs 2: „nur“ diese Personen können Empfänger sein. @key p22/abs2 -/
-def empfaengerZulaessig : Empfaenger → Wertung
+/-- § 22 Abs 2: „nur“ diese Personen können Empfänger sein. `ja` heißt nur: Die Person gehört zu diesem Kreis; ob ihr etwas
+    gewährt wird, ist damit nicht gesagt. @key p22/abs2 -/
+def empfaengerkreis : Empfaenger → Wertung
   | .behinderterMensch oe auf => Wertung.ofBool (oe || auf)
   | .nachAbleben b k h => Wertung.und (Wertung.ofBool (b && k)) h
   | .sonstige => .nein
 
-theorem sonstige_nie : empfaengerZulaessig .sonstige = .nein := rfl
+theorem bbg_sonstige_nie : empfaengerkreis .sonstige = .nein := rfl
 
-example : empfaengerZulaessig (.behinderterMensch true false) = .ja := by decide
-example : empfaengerZulaessig (.behinderterMensch false true) = .ja := by decide
-example : empfaengerZulaessig (.behinderterMensch false false) = .nein := by decide
-example : empfaengerZulaessig (.nachAbleben true true .ja) = .ja := by decide
-example : empfaengerZulaessig (.nachAbleben false true .ja) = .nein := by decide
-example : empfaengerZulaessig (.nachAbleben true true .offen) = .offen := by decide
+example : empfaengerkreis (.behinderterMensch true false) = .ja := by decide
+example : empfaengerkreis (.behinderterMensch false true) = .ja := by decide
+example : empfaengerkreis (.behinderterMensch false false) = .nein := by decide
+example : empfaengerkreis (.nachAbleben true true .ja) = .ja := by decide
+example : empfaengerkreis (.nachAbleben false true .ja) = .nein := by decide
+example : empfaengerkreis (.nachAbleben true true .offen) = .offen := by decide
 
 /-- § 22 Abs 1 Satz 4: Anhörung des Österreichischen Behindertenrats vor einer Zuwendung von mehr als 1 817 Euro; `none` vor dem
     1. 1. 2023 (frühere Fassungen nicht gelesen). Bis 18. 7. 2024 war eine andere Vereinigung anzuhören. @key p22/abs1/satz4 -/
 def anhoerungNoetig (stichtag : Datum) (cent : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2023, 1, 1⟩ then none else some (decide (181700 < cent))
 
-theorem anhoerung_grenze : anhoerungNoetig ⟨2026, 12, 25⟩ 181700 = some false ∧
+theorem bbg_anhoerung_grenze : anhoerungNoetig ⟨2026, 12, 25⟩ 181700 = some false ∧
     anhoerungNoetig ⟨2026, 12, 25⟩ 181701 = some true ∧ anhoerungNoetig ⟨2022, 12, 31⟩ 500000 = none := by decide
 
 /-- § 22 Abs 1 Satz 5: Projekte nach § 33 können mit den Mitteln nach § 28 Abs 2 gefördert werden. @key p22/abs1/satz5 -/
@@ -213,11 +215,13 @@ def imBeispielkatalog : Projektart → Wertung
 example : imBeispielkatalog .harmonisierung = .ja ∧ imBeispielkatalog .qualitaetssicherung = .ja ∧
     imBeispielkatalog .oeffentlichkeitsarbeit = .ja ∧ imBeispielkatalog .andere = .offen := by decide
 
-/-- § 25 Abs 2 Satz 1: nur auf Grund eines Vertrages, gebunden an den Verwendungsnachweis. @key p25/abs2/satz1 -/
-def auszahlungZulaessig (vertrag nachweisBindung : Bool) : Bool := vertrag && nachweisBindung
+/-- § 25 Abs 2 Satz 1: Zuwendungen dürfen nur auf Grund eines Vertrages gewährt werden und sind an den Verwendungsnachweis
+    zu binden. Geprüft ist nur diese Voraussetzung: `false` heißt, so darf nicht gewährt werden; `true` gewährt noch nichts.
+    @key p25/abs2/satz1 -/
+def zuwendungVoraussetzung (vertrag nachweisBindung : Bool) : Bool := vertrag && nachweisBindung
 
-example : auszahlungZulaessig true true = true ∧ auszahlungZulaessig true false = false ∧ auszahlungZulaessig false true = false := by
-  decide
+example : zuwendungVoraussetzung true true = true ∧ zuwendungVoraussetzung true false = false ∧
+    zuwendungVoraussetzung false true = false := by decide
 
 /-- § 26 Abs 1 Z 1 bis 4: Gründe der Rückzahlung oder Nichtauszahlung. -/
 structure Verstoss where
@@ -274,12 +278,7 @@ example : sofortFaellig 0 = false ∧ sofortFaellig 2 = true := by decide
 def mittelAbs2 (jahr : Nat) : Option Nat :=
   if jahr = 2023 ∨ jahr = 2024 then some 5000000000 else none
 
-/-- § 28 Abs 3: 50 Millionen Euro „dem Fonds zugewiesen“, ohne Jahr und ohne „jährlich“: welches Jahr, ist offen. @key p28/abs3 -/
-def mittelAbs3Cent : Nat := 5000000000
-
 theorem abs2_zwei_jahre : mittelAbs2 2023 = some 5000000000 ∧ mittelAbs2 2024 = some 5000000000 ∧ mittelAbs2 2025 = none := by
   decide
-
-example : mittelAbs3Cent = 5000000000 := rfl
 
 end AustrianLawLean.BBG.Unterstuetzungsfonds

@@ -6,7 +6,9 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Bundesbehindertengesetz (BBG), Gesetzesnummer `10008713`:
 § 39a (`NOR40263947`, seit 19. 7. 2024). Zum Vergleich gelesen: die Fassung am 18. Juli 2024 (`NOR40198310`): Dort verlangte
-Abs 8 die positive Beurteilung, aber nicht ausdrücklich die Ausbildung von Hund und Halter.
+Abs 8 die positive Beurteilung mit demselben Gremium. Die Ausbildung des Hundes stand schon in Abs 1 (‚nach Absolvierung einer
+speziellen Ausbildung‘), die des Therapiebegleithundes und seiner Halter in Abs 6a und 8a. Neu ist beim Assistenzhund die
+ausdrückliche Ausbildung der Halterin oder des Halters.
 
 Zitate:
 * **§ 39a Abs 3 BBG:** „Als Assistenzhunde gelten Blindenführhunde, Servicehunde und Signalhunde nach Maßgabe der Absätze 4 bis 6
@@ -54,8 +56,10 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §39a"` (Justiz), 0 Treffer.
 
 ## Annahmen
 
-Ob die seit 19. Juli 2024 verlangte Ausbildung auch für früher beurteilte Hunde gilt, bleibt offen (`altbeurteilung_offen`): § 54
-Abs 25 nennt keine Übergangsregel.
+Ob die seit 19. Juli 2024 ausdrücklich verlangte Ausbildung der Halterin oder des Halters auch für früher beurteilte
+Assistenzhunde gilt, bleibt offen (`bbg_altbeurteilung_nur_halterausbildung_offen`): § 54 Abs 25 nennt keine Übergangsregel.
+Alles, was schon vorher galt (positive Beurteilung, Gremium, Ausbildung des Hundes, beim Therapiebegleithund auch die der
+Halter), wird auch bei früherer Beurteilung gerechnet.
 
 Ob Hund und Halter „ausgebildet“ sind und das Gutachten „positiv“ ist, sind Eingaben.
 
@@ -93,8 +97,10 @@ example : istAssistenzhund .blindenfuehrhund = true ∧ istAssistenzhund .servic
 
 /-- Ausbildung und Gutachten. -/
 structure Nachweis where
-  /-- Ausbildung von Hund und Halter. -/
-  ausbildungHundUndHalter : Wertung
+  /-- Ausbildung des Hundes. -/
+  ausbildungHund : Wertung
+  /-- Ausbildung der Halterin oder des Halters. -/
+  ausbildungHalter : Wertung
   /-- Positive Beurteilung. -/
   positivBeurteilt : Wertung
   /-- Gemeinsames Gutachten mit einer Person mit Behinderung, die selbst einen solchen oder ähnlichen Hund nutzt. -/
@@ -104,13 +110,15 @@ structure Nachweis where
   deriving Repr
 
 /-- § 39a Abs 8 Satz 1 und Abs 8a Satz 1: Darf die Bezeichnung geführt werden? `none` vor dem 19. 7. 2024.
-    Wurde der Hund schon vorher beurteilt, ist die Antwort `offen`.
+    Wurde ein Assistenzhund schon vorher beurteilt, ist nur offen, ob es auf die neu genannte Ausbildung der Halter ankommt.
     @key p39a/abs8/satz1 p39a/abs8a/satz1 -/
 def bezeichnungZulaessig (stichtag : Datum) (art : Art) (n : Nachweis) : Option Wertung :=
   if Datum.lt stichtag ⟨2024, 7, 19⟩ then none
-  else if n.vorNovelleBeurteilt then some .offen
-  else some (Wertung.und n.ausbildungHundUndHalter (Wertung.und n.positivBeurteilt
-    (Wertung.ofBool (!istAssistenzhund art || n.gremiumMitNutzer))))
+  else
+    let halter := if n.vorNovelleBeurteilt && istAssistenzhund art then Wertung.oder n.ausbildungHalter .offen
+      else n.ausbildungHalter
+    some (Wertung.und n.ausbildungHund (Wertung.und halter (Wertung.und n.positivBeurteilt
+      (Wertung.ofBool (!istAssistenzhund art || n.gremiumMitNutzer)))))
 
 /-- § 39a Abs 8 Satz 1: Ist die Voraussetzung für die finanzielle Unterstützung zur Anschaffung eines Assistenzhundes erfüllt? Für
     den Therapiebegleithund nein, er ist kein Assistenzhund (Abs 3); über andere Förderungen sagt § 39a nichts. Die Voraussetzung ist
@@ -119,16 +127,22 @@ def foerdervoraussetzung (stichtag : Datum) (art : Art) (n : Nachweis) : Option 
   if Datum.lt stichtag ⟨2024, 7, 19⟩ then none
   else if istAssistenzhund art then bezeichnungZulaessig stichtag art n else some .nein
 
-example : foerdervoraussetzung ⟨2024, 7, 18⟩ .therapiebegleithund ⟨.ja, .ja, true, false⟩ = none ∧
-    foerdervoraussetzung ⟨2026, 1, 1⟩ .therapiebegleithund ⟨.ja, .ja, true, false⟩ = some .nein ∧
-    foerdervoraussetzung ⟨2026, 1, 1⟩ .servicehund ⟨.ja, .ja, true, false⟩ = some .ja := by decide
+example : foerdervoraussetzung ⟨2024, 7, 18⟩ .therapiebegleithund ⟨.ja, .ja, .ja, true, false⟩ = none ∧
+    foerdervoraussetzung ⟨2026, 1, 1⟩ .therapiebegleithund ⟨.ja, .ja, .ja, true, false⟩ = some .nein ∧
+    foerdervoraussetzung ⟨2026, 1, 1⟩ .servicehund ⟨.ja, .ja, .ja, true, false⟩ = some .ja := by decide
 
-def muster : Nachweis := ⟨.ja, .ja, false, false⟩
+/-- Vollständig ausgebildet und positiv beurteilt, aber ohne eine Person mit Behinderung im Gremium, nach der Novelle. -/
+def muster : Nachweis := ⟨.ja, .ja, .ja, false, false⟩
 
-/-- Dieselbe Angabe, aber vor der Novelle beurteilt: offen statt nein. -/
-theorem altbeurteilung_offen :
-    bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund muster = some .nein ∧
-    bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund { muster with vorNovelleBeurteilt := true } = some .offen := by decide
+/-- Früher beurteilt: Nur die Ausbildung der Halter bleibt offen; Gremium, Beurteilung und Hund zählen wie bisher. -/
+theorem bbg_altbeurteilung_nur_halterausbildung_offen :
+    bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund ⟨.ja, .nein, .ja, true, true⟩ = some .offen ∧
+    bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund ⟨.ja, .nein, .ja, true, false⟩ = some .nein ∧
+    bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund ⟨.ja, .ja, .ja, true, true⟩ = some .ja ∧
+    bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund ⟨.nein, .ja, .ja, true, true⟩ = some .nein ∧
+    bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund ⟨.ja, .nein, .nein, true, true⟩ = some .nein ∧
+    bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund { muster with vorNovelleBeurteilt := true } = some .nein ∧
+    bezeichnungZulaessig ⟨2026, 12, 25⟩ .therapiebegleithund ⟨.ja, .nein, .ja, true, true⟩ = some .nein := by decide
 
 theorem gremium_nur_beim_assistenzhund :
     bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund muster = some .nein ∧
@@ -138,15 +152,15 @@ theorem vor_2024_unbekannt (a : Art) (n : Nachweis) : bezeichnungZulaessig ⟨20
   have h : Datum.lt ⟨2024, 7, 18⟩ ⟨2024, 7, 19⟩ = true := by decide
   simp [bezeichnungZulaessig, h]
 
-set_option linter.unusedSimpArgs false in
-theorem ohne_ausbildung_nie (a : Art) (p : Wertung) (g : Bool) :
-    bezeichnungZulaessig ⟨2026, 12, 25⟩ a ⟨.nein, p, g, false⟩ = some .nein := by
-  have h : Datum.lt ⟨2026, 12, 25⟩ ⟨2024, 7, 19⟩ = false := by decide
-  cases a <;> cases p <;> cases g <;> simp [bezeichnungZulaessig, h, istAssistenzhund, Wertung.und, Wertung.ofBool]
+/-- Ohne Ausbildung des Hundes nie, auch nicht bei früherer Beurteilung. -/
+theorem bbg_ohne_hundeausbildung_nie (a : Art) (h p : Wertung) (g v : Bool) :
+    bezeichnungZulaessig ⟨2026, 12, 25⟩ a ⟨.nein, h, p, g, v⟩ = some .nein := by
+  have hd : Datum.lt ⟨2026, 12, 25⟩ ⟨2024, 7, 19⟩ = false := by decide
+  simp [bezeichnungZulaessig, hd, Wertung.und]
 
-example : bezeichnungZulaessig ⟨2026, 12, 25⟩ .blindenfuehrhund ⟨.ja, .ja, true, false⟩ = some .ja := by decide
+example : bezeichnungZulaessig ⟨2026, 12, 25⟩ .blindenfuehrhund ⟨.ja, .ja, .ja, true, false⟩ = some .ja := by decide
 example : foerdervoraussetzung ⟨2026, 12, 25⟩ .therapiebegleithund muster = some .nein ∧
-    foerdervoraussetzung ⟨2026, 12, 25⟩ .servicehund ⟨.ja, .offen, true, false⟩ = some .offen ∧
-    foerdervoraussetzung ⟨2026, 12, 25⟩ .signalhund ⟨.ja, .nein, true, false⟩ = some .nein := by decide
+    foerdervoraussetzung ⟨2026, 12, 25⟩ .servicehund ⟨.ja, .ja, .offen, true, false⟩ = some .offen ∧
+    foerdervoraussetzung ⟨2026, 12, 25⟩ .signalhund ⟨.ja, .ja, .nein, true, false⟩ = some .nein := by decide
 
 end AustrianLawLean.BBG.Assistenzhunde

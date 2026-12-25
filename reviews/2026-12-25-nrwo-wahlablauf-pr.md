@@ -96,7 +96,7 @@ Köpfe der vier Module, `## Befunde`: `antrag_telefon`, `antrag_vertreter`, `dup
 | 2.4 | Grund des Antrags als nicht modelliert genannt. |
 | 3.1 | Leere Liste gibt `none`. |
 | 3.2, 4.1, 4.2 | Im Docstring ausgewiesen. |
-| 3.3 | Sätze als ausgewiesen gekennzeichnet, Namen aus Befunden und Modultabelle genommen. |
+| 3.3 | Im Maintainer-Commit nachgeholt: die noch genannten Sätze sind als ausgewiesen gekennzeichnet und aus Befunden und Modultabelle genommen (die erste Meldung dazu traf nicht zu). |
 | 4.3, 4.4 | Annahme genannt, Beispiel und Antwort ergänzt. |
 | 4.5 | Nicht geändert: Die Lesart ist genannt, das Beispiel `ausschluss_grenzen` mit Korruption vor dem 1. September 2023 zeigt den Unterschied. |
 

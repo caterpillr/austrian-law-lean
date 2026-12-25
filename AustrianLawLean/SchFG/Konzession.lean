@@ -33,9 +33,8 @@ Zu den modellierten Absätzen ist kein einschlägiger Rechtssatz gefunden. Abgef
 
 ## Befunde
 
-* **Ein Kind des Konzessionsinhabers kann die Konzession nur bis zum 24. Geburtstag weiter ausüben
-  (`kind_ab_vierundzwanzig_nein`).**
-* **Eine nicht bezeichnete Verurteilung macht noch nicht verlässlich (`verlaesslichkeit_nie_ja`):** § 79 Abs 1 zählt nur
+* **Ein Kind des Konzessionsinhabers kann die Konzession nur bis zum 24. Geburtstag weiter ausüben.**
+* **Eine nicht bezeichnete Verurteilung macht noch nicht verlässlich:** § 79 Abs 1 zählt nur
   Fälle auf, in denen die Verlässlichkeit fehlt (‚insbesondere‘); sonst bleibt das Ergebnis offen.
 
 **Annahmen und Lesarten:** (1) ‚Drei Monate übersteigend‘ und ‚mehr als 180 Tagessätze‘: Monate und Tagessätze sind
@@ -117,6 +116,7 @@ structure Ausnahmen where
 
 /-- § 76 Abs 1 Z 1, 4, 6, 7: Ist eine Konzession wegen einer dieser Ausnahmen nicht erforderlich? Die Ausnahmen für
 ausländische Unternehmen sind nicht erfasst, `some false` heißt nur: keine dieser vier greift. `none` vor dem 24. Juli 2025.
+@key 10012703/p76/abs1/satz1
 @key 10012703/p76/abs1/z1
 @key 10012703/p76/abs1/z4
 @key 10012703/p76/abs1/z6
@@ -126,7 +126,7 @@ def eigeneAusnahme (stichtag : Datum) (a : Ausnahmen) : Option Bool :=
   else some (istWerkverkehr a.werkverkehr || a.rudergelegenheit || a.schulung || a.rafting)
 
 /-- Beispiele zum Werkverkehr (beide Wege) und zum Rafting. -/
-theorem ausnahmen_beispiele :
+theorem schfg_ausnahmen_beispiele :
     eigeneAusnahme ⟨2026, 7, 1⟩ ⟨⟨true, false, false, false, true⟩, false, false, false⟩ = some true ∧
     eigeneAusnahme ⟨2026, 7, 1⟩ ⟨⟨false, true, true, true, true⟩, false, false, false⟩ = some true ∧
     eigeneAusnahme ⟨2026, 7, 1⟩ ⟨⟨false, true, true, false, true⟩, false, false, false⟩ = some false ∧
@@ -155,7 +155,7 @@ def verlaesslichkeit (stichtag : Datum) (s : Strafen) : Wertung :=
   then .nein else .offen
 
 /-- Das Modell sagt nie ja: § 79 Abs 1 nennt nur, wann die Verlässlichkeit fehlt. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
-theorem verlaesslichkeit_nie_ja (t : Datum) (s : Strafen) : verlaesslichkeit t s ≠ .ja := by
+theorem schfg_verlaesslichkeit_nie_ja (t : Datum) (s : Strafen) : verlaesslichkeit t s ≠ .ja := by
   unfold verlaesslichkeit
   split
   · simp
@@ -171,7 +171,7 @@ theorem verlaesslichkeit_grenzen :
     verlaesslichkeit ⟨2026, 7, 1⟩ ⟨0, 0, false, true⟩ = .nein ∧
     verlaesslichkeit ⟨2021, 12, 30⟩ ⟨12, 0, true, false⟩ = .offen := by decide
 
-example := verlaesslichkeit_nie_ja ⟨2026, 7, 1⟩ ⟨12, 0, true, false⟩
+example := schfg_verlaesslichkeit_nie_ja ⟨2026, 7, 1⟩ ⟨12, 0, true, false⟩
 
 /-- § 81 Abs 1 SchFG: Sind die wirtschaftlichen Mittel als hinreichend ausgeschlossen? Ja, wenn höchstens die Hälfte von
 EWR-Staatsangehörigen stammt oder erhebliche Steuer- oder Beitragsrückstände bestehen; sonst sagt das nichts über die
@@ -206,7 +206,7 @@ def meldungSpaetestens (aufnahme : Datum) : Option Datum :=
   if Datum.lt aufnahme ⟨2022, 1, 17⟩ then none else some (aufnahme.plusMonate 1)
 
 /-- Beispiele: ein Jahr kann zulässig sein, ein Tag mehr nicht; Meldung einen Monat nach der Aufnahme. -/
-theorem aufnahme_grenzen :
+theorem schfg_aufnahme_grenzen :
     aufnahmefristZulaessig ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
     aufnahmefristZulaessig ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
     aufnahmefristZulaessig ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = none ∧
@@ -236,21 +236,31 @@ theorem erloeschen_gruende :
     erloschen ⟨2026, 7, 1⟩ ⟨false, false, false, false⟩ = some false ∧ erloschen ⟨2015, 5, 27⟩ ⟨true, true, true, true⟩ = none := by
   decide
 
-/-- § 85 Abs 2 Z 2: Erlauben zwei Mahnungen den Widerruf am Tag `tag`, weil die Pflicht weiter nicht erfüllt ist? Zwischen den
-Mahnungen und nach der zweiten liegen wenigstens 28 Tage. `none` vor dem 28. Mai 2015. Vor dem 1. Jänner 2000 liegende erste Mahnungen beurteilt das Modell nicht (`none`). Lesart: Am 28. Tag danach ist der Zeitraum erfüllt.
+/-- § 85 Abs 2 Z 2: Ist am Tag `stichtag` wegen der Mahnungen zu widerrufen? Zwischen den Mahnungen und nach der zweiten
+liegen wenigstens 28 Tage, und der Konzessionsinhaber kommt den Pflichten weiter nicht nach (`pflichtWeiterVerletzt`: §§ 83
+oder 84 nicht erfüllt, Auskünfte nach § 87 nicht erteilt oder Mitwirkung nach § 87a Abs 3 verweigert). `none` vor dem
+28. Mai 2015. Vor dem 1. Jänner 2000 liegende erste Mahnungen beurteilt das Modell nicht (`none`). Lesart: Am 28. Tag danach ist
+der Zeitraum erfüllt.
 @key 10012703/p85/abs2/z2 -/
-def mahnungenGenuegen (mahnung1 mahnung2 stichtag : Datum) : Option Bool :=
+def mahnungenGenuegen (mahnung1 mahnung2 stichtag : Datum) (pflichtWeiterVerletzt : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2015, 5, 28⟩ then none
   else if Datum.lt mahnung1 ⟨2000, 1, 1⟩ then none
-  else some (decide (mahnung1.toTag + 28 ≤ mahnung2.toTag) && decide (mahnung2.toTag + 28 ≤ stichtag.toTag))
+  else some (Wertung.und
+    (Wertung.ofBool (decide (mahnung1.toTag + 28 ≤ mahnung2.toTag) && decide (mahnung2.toTag + 28 ≤ stichtag.toTag)))
+    pflichtWeiterVerletzt)
 
-/-- Beispiele: 27 und 28 Tage zwischen und nach den Mahnungen. -/
+/-- Beispiele: 27 und 28 Tage zwischen und nach den Mahnungen, mit und ohne fortdauernde Pflichtverletzung. -/
 theorem mahnungen_grenzen :
-    mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ ⟨2026, 4, 26⟩ = some true ∧
-    mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 28⟩ ⟨2026, 4, 26⟩ = some false ∧
-    mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ ⟨2026, 4, 25⟩ = some false ∧
-    mahnungenGenuegen ⟨2015, 1, 1⟩ ⟨2015, 2, 1⟩ ⟨2015, 5, 27⟩ = none ∧
-    mahnungenGenuegen ⟨1999, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 7, 1⟩ = none := by decide
+    mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ ⟨2026, 4, 26⟩ .ja = some .ja ∧
+    mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ ⟨2026, 4, 26⟩ .nein = some .nein ∧
+    mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ ⟨2026, 4, 26⟩ .offen = some .offen ∧
+    mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 28⟩ ⟨2026, 4, 26⟩ .ja = some .nein ∧
+    mahnungenGenuegen ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ ⟨2026, 4, 25⟩ .offen = some .nein ∧
+    mahnungenGenuegen ⟨2015, 1, 1⟩ ⟨2015, 2, 1⟩ ⟨2015, 5, 27⟩ .ja = none ∧
+    mahnungenGenuegen ⟨1999, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 7, 1⟩ .ja = none ∧
+    mahnungenGenuegen ⟨2015, 1, 1⟩ ⟨2015, 2, 1⟩ ⟨2015, 5, 28⟩ .ja = some .ja ∧
+    mahnungenGenuegen ⟨2000, 1, 1⟩ ⟨2000, 2, 1⟩ ⟨2026, 7, 1⟩ .ja = some .ja ∧
+    mahnungenGenuegen ⟨1999, 12, 31⟩ ⟨2000, 2, 1⟩ ⟨2026, 7, 1⟩ .ja = none := by decide
 
 /-- § 85 Abs 2 Z 3: Wird am Tag `tag` länger als zwei Jahre keine Dienstleistung erbracht? Gerechnet ab der letzten
 Dienstleistung. `none` vor dem 28. Mai 2015.
@@ -259,7 +269,7 @@ def ruhtZuLange (letzteLeistung stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2015, 5, 28⟩ then none else some (Datum.lt (letzteLeistung.plusJahre 2) stichtag)
 
 /-- Beispiele: am zweiten Jahrestag noch nicht, am Tag danach schon. -/
-theorem ruhen_grenzen :
+theorem schfg_ruhen_grenzen :
     ruhtZuLange ⟨2024, 3, 1⟩ ⟨2026, 3, 1⟩ = some false ∧ ruhtZuLange ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = some true ∧
     ruhtZuLange ⟨2012, 1, 1⟩ ⟨2015, 5, 27⟩ = none := by decide
 
@@ -310,7 +320,16 @@ theorem betriebsleiter_grenzen :
 /-! ### Bewusst offen gelassene Stellen
 
 * @nicht-modelliert p75/abs1: Offene Lücke: Konzessionspflicht auf den Gewässern des § 74
-* @nicht-modelliert p75/abs3: Offene Lücke: Anbieten steht der Ausübung gleich
+* @nicht-modelliert p76/abs1/z2: Ausnahme für ausländische Unternehmen; nicht modelliert.
+* @nicht-modelliert p76/abs1/z3: Kabotage nach der Verordnung (EWG) Nr. 3921/91; nicht modelliert.
+* @nicht-modelliert p76/abs1/z5: Ausnahme für ausländische Unternehmen; nicht modelliert.
+* @nicht-modelliert p78/abs2/satz1: Einleitungssatz der weiteren Voraussetzungen.
+* @nicht-modelliert p78/abs2/z2: Finanzielle Leistungsfähigkeit selbst nicht modelliert; `finanziellAusgeschlossen` prüft nur den Ausschluss nach § 81 Abs 1.
+* @nicht-modelliert p78/abs2/z5: Zustimmung des über ein Privatgewässer Verfügungsberechtigten.
+* @nicht-modelliert p83/abs5/satz3: Vorzulegende Nachweise bei der Meldung der Aufnahme.
+* @nicht-modelliert p85/abs2/satz1: Einleitungssatz des Widerrufs; gerechnet sind die Z 2 und 3.
+* @nicht-modelliert p85/abs2/z1: Wegfall eines Erfordernisses nach § 78; diese sind nicht vollständig modelliert.
+* @nicht-modelliert p85/abs2/z4: Fehlen eines nach Abs 4 erforderlichen Betriebsführers.
 * @nicht-modelliert p76/abs3: Offene Lücke: Anzeige des Werkverkehrs
 * @nicht-modelliert p76/abs3a: Offene Lücke: Anzeige der Schulung, Frist von zwei Wochen
 * @nicht-modelliert p76/abs3b: Offene Lücke: Anzeige des Rafting, Frist von zwei Wochen

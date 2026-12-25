@@ -39,10 +39,17 @@ Abfrage im VfGH zu „NRWO §111“: 0 Rechtssätze (25. 12. 2026).
 * **Auf der Bundesparteiliste zählen beim Nachrücken die Vorzugsstimmen nicht** (`bund_nach_liste`): Bei der
   Zuweisung nach der Wahl reiht § 108 Abs 2 nach Vorzugsstimmen, beim Nachrücken gilt nach § 111 Abs 2 (und § 108
   Abs 3 letzter Satz) allein die Liste. Derselbe Bewerber kann nach der Wahl vorne und beim Nachrücken hinten stehen.
-* **Wer ablehnt, bleibt in der Reihe** (`ablehnung_bleibt`), wer die Streichung verlangt, nicht.
+* **Wer ablehnt, bleibt in der Reihe,** wer die Streichung verlangt, nicht.
+
+## Auslegung
+
+* **§ 111 Abs 1 Satz 1** lässt den Ausgeschiedenen auf der Liste. Dass er für das gerade frei gewordene Mandat nicht wieder
+  berufen wird (Parameter `ausscheidend` der Reihe), ist eine Lesart.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001199/p111/abs2/satz5: Verständigung der berührten Wahlbehörden.
+* @nicht-modelliert 10001199/p111/abs2/satz6: Verlautbarung und Bekanntgabe des Berufenen.
 * § 111 Abs 2 Satz 3 und 4 im Verfahren (Aufforderung, Entscheidung der Behörde, Verlautbarung) außer der Frist;
   § 113 (Wahlschein): Vollzug.
 * Welches Amt mit dem Mandat unvereinbar ist (§ 111 Abs 3 Satz 2): Eingabe.
@@ -51,7 +58,7 @@ Abfrage im VfGH zu „NRWO §111“: 0 Rechtssätze (25. 12. 2026).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 111, 112 NRWO 1992: Berufung nicht gewählter Bewerber | `bund_nach_liste`, `ablehnung_bleibt`, `rueckkehr_faelle`
+-- Modultabelle: §§ 111, 112 NRWO 1992: Berufung nicht gewählter Bewerber | `bund_nach_liste`, `rueckkehr_faelle`
 
 namespace AustrianLawLean.NRWO.Nachruecken
 
@@ -121,12 +128,17 @@ def rueckkehr (ausgeschieden verzicht : Option Nat) (heute : Nat) : Rueckkehr :=
 /-- § 111 Abs 1 Satz 4 und 5: Wer wieder nicht gewählter Bewerber wird, wenn das Regierungsmitglied zurückkehrt:
     jener, der das Mandat ausübt, außer ein anderer Abgeordnete der Liste hat vor seiner Berufung erklärt, es für den
     Ausgeschiedenen ausüben zu wollen; bei mehreren Erklärungen zählt die zuletzt abgegebene. `erklaerungen`: Paare
-    aus Tag der Erklärung und Abgeordnetem. Bei zwei Erklärungen am selben Tag entscheidet im Modell die erste der Liste; das Gesetz regelt das nicht.
+    aus Tag der Erklärung und Abgeordnetem. Stammen die zuletzt abgegebenen Erklärungen am selben Tag von verschiedenen
+    Abgeordneten, ist es nicht zu entscheiden (`none`); der Text nennt keine Uhrzeit.
     @key 10001199/p111/abs1/satz4-5 -/
-def weicht (ausuebend : Nat) (erklaerungen : List (Nat × Nat)) : Nat :=
+def weicht (ausuebend : Nat) (erklaerungen : List (Nat × Nat)) : Option Nat :=
   match erklaerungen with
-  | [] => ausuebend
-  | e :: es => (es.foldl (fun b x => if b.1 < x.1 then x else b) e).2
+  | [] => some ausuebend
+  | e :: es =>
+    let spaetester := es.foldl (fun t x => max t x.1) e.1
+    match ((e :: es).filter (fun x => x.1 == spaetester)).map (·.2) with
+    | a :: rest => if rest.all (· == a) then some a else none
+    | [] => none
 
 /-- § 111 Abs 2 Satz 3 und 4: Wer schon anderswo gewählt ist, hat acht Tage für die Erklärung; ohne sie entscheidet
     die Wahlbehörde. `erklaert`: Tag des Einlangens.
@@ -179,13 +191,14 @@ theorem bund_nach_liste :
 example : ∀ i, berufen geltungsbeginn .bund 1000 [0, 0, 500] [] [0] [] [] [] = some (some i) → i ∉ [0] :=
   fun i h => (berufen_nicht _ _ _ _ _ _ _ _ _ i h).2.1
 
-/-- § 111 Abs 3 Satz 1: Lehnt der Erste ab, kommt der Nächste; bei der nächsten Erledigung ist er wieder Erster. -/
-theorem ablehnung_bleibt :
+/-- § 111 Abs 3 Satz 1: Lehnt der Erste ab, kommt der Nächste; bei der nächsten Erledigung ist er wieder Erster.
+    (Ausgewiesen: folgt aus der Definition.) -/
+theorem nrwo_ablehnung_bleibt :
     berufen geltungsbeginn .region 1000 [10, 200, 0] [] [] [1] [] [] = some (some 0) ∧
     berufen geltungsbeginn .region 1000 [10, 200, 0] [0] [] [] [] [] = some (some 1) ∧
     berufen geltungsbeginn .region 1000 [10, 200, 0] [] [] [] [] [1] = some (some 0) := by decide
 
-theorem vor_geltungsbeginn :
+theorem nrwo_vor_geltungsbeginn_nachruecken :
     berufen (geltungsbeginn - 1) .region 1000 [10] [] [] [] [] [] = none := by decide
 
 /-- § 111 Abs 3 Satz 2 beidseitig: Nachweis am achten Tag rettet, am neunten nicht mehr. -/
@@ -200,9 +213,11 @@ theorem rueckkehr_faelle :
     rueckkehr (some 100) none 109 = .mandatZurueck ∧ rueckkehr (some 100) none 108 = .offen ∧
     rueckkehr none none 500 = .offen := by decide
 
-/-- § 111 Abs 1 Satz 5: Ohne Erklärung weicht der Ausübende; bei mehreren zählt die letzte, nicht die erste. -/
+/-- § 111 Abs 1 Satz 5: Ohne Erklärung weicht der Ausübende; bei mehreren zählt die letzte, nicht die erste; zwei am selben
+    Tag bleiben offen, in beiden Reihenfolgen. -/
 theorem weicht_faelle :
-    weicht 7 [] = 7 ∧ weicht 7 [(10, 1)] = 1 ∧ weicht 7 [(10, 1), (20, 2), (15, 3)] = 2 := by decide
+    weicht 7 [] = some 7 ∧ weicht 7 [(10, 1)] = some 1 ∧ weicht 7 [(10, 1), (20, 2), (15, 3)] = some 2 ∧
+    weicht 7 [(20, 1), (20, 2)] = none ∧ weicht 7 [(20, 2), (20, 1)] = none ∧ weicht 7 [(20, 2), (20, 2)] = some 2 := by decide
 
 theorem doppelt_grenze :
     wahlbehoerdeEntscheidet 100 (some 108) 200 = false ∧ wahlbehoerdeEntscheidet 100 (some 109) 200 = true ∧

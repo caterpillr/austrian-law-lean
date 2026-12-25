@@ -41,10 +41,10 @@ Abgefragt am 25. Dezember 2026 (RIS, Rechtssätze zur Norm ‚SchFG‘): Justiz 
 
 ## Befunde
 
-* **Die Ausnahme von der Zulassung entbindet nicht von der Fahrtauglichkeit (`verwendbar_nur_fahrtauglich`, § 101 Abs 7).**
-* **Die Längengrenzen der Segelfahrzeuge hängen an den Aufbauten (`segel_grenzen`):** Bis 10 m sind sie mit und ohne Aufbauten
+* **Die Ausnahme von der Zulassung entbindet nicht von der Fahrtauglichkeit (§ 101 Abs 7).**
+* **Die Längengrenzen der Segelfahrzeuge hängen an den Aufbauten:** Bis 10 m sind sie mit und ohne Aufbauten
   ausgenommen, darüber bis 15 m nur ohne Aufbauten und Wohneinrichtungen.
-* **Beim Erlöschen durch Zeitablauf ist die Urkunde nicht zurückzustellen (`zeitablauf_keine_rueckgabe`).**
+* **Beim Erlöschen durch Zeitablauf ist die Urkunde nicht zurückzustellen.**
 
 **Annahmen und Lesarten:** (0) `.ruder` und `.segel` sind nur Fahrzeuge mit ausschließlich Muskel- bzw. Windantrieb (§ 2 Z 8 und 9); ein Segelboot mit
 mitgeführtem Motor ist ein Motorfahrzeug (Z 7). (1) Die Länge ist die des § 2 Z 15, in Zentimetern; die Antriebsleistung in Watt (‚weniger als 4,4
@@ -65,7 +65,7 @@ das Modell nichts.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 101 Abs 1 Z 3 bis 10, Abs 7, 102 Abs 6, 106 SchFG | `verwendbar_nur_fahrtauglich`, `segel_grenzen`, `zeitablauf_keine_rueckgabe`
+-- Modultabelle: §§ 101 Abs 1 Z 3 bis 10, Abs 7, 102 Abs 6, 106 SchFG | `finanzamt_grenzen`, `widerruf_gruende`
 
 namespace AustrianLawLean.SchFG.Zulassung
 
@@ -108,6 +108,7 @@ structure Fahrzeug where
 
 /-- § 101 Abs 1 Z 3 bis 10 SchFG: Ist eine Zulassung wegen der Art des (inländischen) Fahrzeugs nicht erforderlich? `none` vor
 dem 1. Dezember 2018. Die Ziffern 1 und 2 (ausländisch zugelassene Fahrzeuge) sind nicht erfasst. Geprüft sind nur Z 3 bis 10; die Z 1 und 2 nicht.
+@key 10012703/p101/abs1/satz1
 @key 10012703/p101/abs1/z3
 @key 10012703/p101/abs1/z4
 @key 10012703/p101/abs1/z5
@@ -161,13 +162,15 @@ def ohneZulassungVerwendbar (stichtag : Datum) (f : Fahrzeug) (fahrtauglich : Bo
   | some true => some (if fahrtauglich then .offen else .nein)
   | _ => none
 
-/-- Ausgenommen oder nicht: Was nicht fahrtauglich ist, darf nicht ohne Zulassung verwendet werden. (Ausgewiesen: folgt unmittelbar aus der Definition.) -/
-theorem verwendbar_nur_fahrtauglich (s : Datum) (f : Fahrzeug) : ohneZulassungVerwendbar s f false ≠ some .ja := by
-  unfold ohneZulassungVerwendbar
-  split <;> simp
+/-- § 101 Abs 7: Ein ausgenommenes Fahrzeug, das nicht fahrtauglich ist, darf nicht verwendet werden. (Ausgewiesen: folgt
+unmittelbar aus der Definition.) -/
+theorem schfg_nicht_fahrtauglich_nein (s : Datum) (f : Fahrzeug) (h : ausgenommen s f = some true) :
+    ohneZulassungVerwendbar s f false = some .nein := by
+  simp [ohneZulassungVerwendbar, h]
 
-/-- Beispiel zum Satz und beide Ausgänge. -/
-example := verwendbar_nur_fahrtauglich ⟨2026, 7, 1⟩ { musterFahrzeug with behoerde := true }
+/-- Beispiel zum Satz und der andere Ausgang. -/
+example : ohneZulassungVerwendbar ⟨2026, 7, 1⟩ { musterFahrzeug with behoerde := true } false = some .nein :=
+  schfg_nicht_fahrtauglich_nein _ _ (by decide)
 example : ohneZulassungVerwendbar ⟨2026, 7, 1⟩ { musterFahrzeug with behoerde := true } true = some .offen ∧
     ohneZulassungVerwendbar ⟨2026, 7, 1⟩ musterFahrzeug true = none := by decide
 
@@ -266,6 +269,8 @@ theorem rueckstellung_ende :
 
 /-! ### Bewusst offen gelassene Stellen
 
+* @nicht-modelliert p101/abs1/z1: im Ausland zugelassene Fahrzeuge; die Voraussetzungen (Abs 2) sind nicht modelliert.
+* @nicht-modelliert p101/abs1/z2: im Ausland zugelassene Sportfahrzeuge; die Voraussetzungen (Abs 3) sind nicht modelliert.
 * @nicht-modelliert p101/abs2: Offene Lücke: Zusatzvoraussetzungen für im Ausland zugelassene Fahrzeuge nach Abs 1 Z 1
 * @nicht-modelliert p101/abs3: Offene Lücke: Zusatzvoraussetzungen für ausländische Sportfahrzeuge nach Abs 1 Z 2, mit der Frist von drei Monaten
 * @nicht-modelliert p101/abs5: Offene Lücke: Zulassung auf Antrag trotz Ausnahme, Waterbikes
