@@ -134,9 +134,11 @@ def abfertigungDemGrunde (stichtag dienstbeginn : Datum) (b : Beendigung) (sonde
     | .verhinderung => some .ja
 
 /-- § 120 Abs 3 Z 1 bis 4: Kündigung innerhalb von sechs Monaten nach dem Ereignis; der letzte Tag zählt mit und rückt von
-einem freien Tag auf den nächsten Werktag. -/
+einem freien Tag auf den nächsten Werktag. Ein Ereignis
+vor 2000 rechnet das Modell nicht (`offen`). -/
 def innerhalbSechsMonate (ereignis kuendigung : Datum) : Wertung :=
-  if Datum.lt kuendigung ereignis then .nein
+  if Datum.lt ereignis ⟨2000, 1, 1⟩ then .offen
+  else if Datum.lt kuendigung ereignis then .nein
   else (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate ereignis 6).toTag).rechtzeitig kuendigung.toTag
 
 /-- § 120 Abs 5 Z 1 lit a: Eigenkündigung nach mindestens zehn ununterbrochenen Jahren ab 65 (Männer) bzw. 60 (Frauen), in
