@@ -257,9 +257,12 @@
     {
       "kurz": "SpaltG",
       "gesetzesnummer": "10003416",
-      "art": "Art",
-      "nummer": "11 § 1",
+      "art": "Art. 11 §",
+      "nummer": "1",
       "dokumentnummer": "NOR40098053",
+      "hash": "sha256:81cc2012efa42ab83a3b4d93a31d1088dc2be03066537eddcbd92b12ff3ce7c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/SpaltG/Spaltungsplan.lean"
       ]
@@ -267,9 +270,12 @@
     {
       "kurz": "SpaltG",
       "gesetzesnummer": "10003416",
-      "art": "Art",
-      "nummer": "11 § 2",
+      "art": "Art. 11 §",
+      "nummer": "2",
       "dokumentnummer": "NOR40109024",
+      "hash": "sha256:8d54458442502ffb73f4d349d662270dfaf11d5869285c1e9585800bbb3ffc46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/SpaltG/Spaltungsplan.lean"
       ]
