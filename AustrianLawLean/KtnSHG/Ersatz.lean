@@ -105,29 +105,41 @@ theorem bezug_grenze :
 example : (50000 : Nat) ≤ 100000 ∧ (50000 : Nat) ≤ 50000 :=
   ersatz_hoechstens ⟨2026, 1, 1⟩ false 3 100000 50000 50000 nein (by decide)
 
-/-- § 23 Abs 2: Haftung der Erben eines Beziehers von Dauerleistungen in Cent: höchstens der Nachlass und, „sofern für sie nicht § 24 zur
+/-- § 23 Abs 2 (Fassung seit 1. Mai 2023; `stichtag` wie bei `ersatzBezieher`, vorher `none`, denn die Stammfassung erfasste auch
+    nicht sichergestelltes Vermögen): Haftung der Erben eines Beziehers von Dauerleistungen in Cent: höchstens der Nachlass und, „sofern für sie nicht § 24 zur
     Anwendung gelangt“ (`unter24`), höchstens der Wert des innerhalb der Frist erworbenen Vermögens; nichts bei sozialer Härte. Beruht der
-    Ersatz nur auf nachträglich bekanntem Einkommen (`erworbenCent = none`), gibt das Modell ohne § 24 `none`. -/
-def haftungErben (kostenCent nachlassCent : Nat) (erworbenCent : Option Nat) (unter24 : Bool) (haerte : Wertung) : Option Nat :=
+    Ersatz nur auf nachträglich bekanntem Einkommen (`erworbenCent = none`), gibt das Modell ohne § 24 `some none` (offen). -/
+def haftungErben (stichtag : Datum) (kostenCent nachlassCent : Nat) (erworbenCent : Option Nat) (unter24 : Bool) (haerte : Wertung) :
+    Option (Option Nat) :=
+  if !neueFassung stichtag then none else
   let ohneHaerte := if unter24 then some (min kostenCent nachlassCent) else erworbenCent.map (fun e => min kostenCent (min e nachlassCent))
-  match haerte with
+  some (match haerte with
   | .ja => some 0
   | .nein => ohneHaerte
-  | .offen => if ohneHaerte = some 0 then some 0 else none
+  | .offen => if ohneHaerte = some 0 then some 0 else none)
 
-theorem erben_grenzen (k n e b : Nat) (h : haftungErben k n (some e) false nein = some b) : b ≤ k ∧ b ≤ e ∧ b ≤ n := by
-  simp [haftungErben] at h; omega
+theorem erben_grenzen (t : Datum) (k n e b : Nat) (h : haftungErben t k n (some e) false nein = some (some b)) :
+    b ≤ k ∧ b ≤ e ∧ b ≤ n := by
+  unfold haftungErben at h
+  split at h
+  · simp at h
+  · simp at h; omega
 
 theorem erben_nur_einkommen_offen :
-    haftungErben 100000 50000 none false nein = none ∧ haftungErben 100000 50000 (some 30000) false nein = some 30000 ∧
-    haftungErben 100000 50000 (some 80000) false nein = some 50000 ∧ haftungErben 100000 50000 (some 80000) false ja = some 0 ∧
-    haftungErben 100000 50000 (some 80000) false offen = none := by decide
+    haftungErben ⟨2026, 1, 1⟩ 100000 50000 none false nein = some none ∧
+    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 30000) false nein = some (some 30000) ∧
+    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 80000) false nein = some (some 50000) ∧
+    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 80000) false ja = some (some 0) ∧
+    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 80000) false offen = some none ∧
+    haftungErben ⟨2023, 4, 30⟩ 100000 50000 (some 80000) false nein = none := by decide
 
 /-- Gilt für die Erben § 24, begrenzt nur der Nachlass, nicht das erworbene Vermögen. -/
 theorem erben_unter_24 :
-    haftungErben 100000 50000 (some 30000) true nein = some 50000 ∧ haftungErben 100000 50000 none true nein = some 50000 := by decide
+    haftungErben ⟨2026, 1, 1⟩ 100000 50000 (some 30000) true nein = some (some 50000) ∧
+    haftungErben ⟨2026, 1, 1⟩ 100000 50000 none true nein = some (some 50000) := by decide
 
-example : (30000 : Nat) ≤ 100000 ∧ (30000 : Nat) ≤ 30000 ∧ (30000 : Nat) ≤ 50000 := erben_grenzen 100000 50000 30000 30000 (by decide)
+example : (30000 : Nat) ≤ 100000 ∧ (30000 : Nat) ≤ 30000 ∧ (30000 : Nat) ≤ 50000 :=
+  erben_grenzen ⟨2026, 1, 1⟩ 100000 50000 30000 30000 (by decide)
 
 /-- Der Ersatzpflichtige nach § 24 Abs 1 im Verhältnis zum Bezieher. -/
 inductive Verwandtschaft where
@@ -209,20 +221,22 @@ theorem anzeige_grenze :
 
 /-- § 24 Abs 7: Ist eine beschenkte Person ersatzpflichtig? Schenkung (oder Übertragung in grobem Missverhältnis) innerhalb von drei
     Jahren vor Beginn, während oder innerhalb von drei Jahren nach der Inanspruchnahme; nichts bei Härte oder unverhältnismäßigem Aufwand
-    (Abs 8). -/
-def beschenktePflichtig (beginn ende schenkung : Datum) (unentgeltlichOderMissverhaeltnis : Bool) (haerteOderUnverhaeltnis : Wertung) :
-    Option Wertung :=
+    (Abs 8). Ersetzt werden die Kosten „nach § 23“: `bezugErsatzfaehig` verlangt Dauerleistung oder drei aufeinanderfolgende Leistungen
+    (`ersatzfaehigerBezug`); die Höhe (seit 1. Mai 2023 die Kosten der letzten 36 Monate) rechnet die Funktion nicht. -/
+def beschenktePflichtig (beginn ende schenkung : Datum) (bezugErsatzfaehig unentgeltlichOderMissverhaeltnis : Bool)
+    (haerteOderUnverhaeltnis : Wertung) : Option Wertung :=
   (fassung beginn).map (fun _ =>
-    und (ofBool (unentgeltlichOderMissverhaeltnis && Datum.le (DatumZurueck.monateZurueck beginn 36) schenkung && Datum.le schenkung (ende.plusJahre 3)))
+    und (ofBool (bezugErsatzfaehig && unentgeltlichOderMissverhaeltnis && Datum.le (DatumZurueck.monateZurueck beginn 36) schenkung && Datum.le schenkung (ende.plusJahre 3)))
       (nicht haerteOderUnverhaeltnis))
 
 theorem schenkung_grenzen :
-    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2021, 5, 1⟩ true nein = some ja ∧
-    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2021, 4, 30⟩ true nein = some nein ∧
-    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2027, 10, 31⟩ true nein = some ja ∧
-    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2027, 11, 1⟩ true nein = some nein ∧
-    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2024, 6, 1⟩ false nein = some nein ∧
-    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2024, 6, 1⟩ true offen = some offen := by decide
+    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2021, 5, 1⟩ true true nein = some ja ∧
+    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2021, 4, 30⟩ true true nein = some nein ∧
+    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2027, 10, 31⟩ true true nein = some ja ∧
+    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2027, 11, 1⟩ true true nein = some nein ∧
+    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2024, 6, 1⟩ true false nein = some nein ∧
+    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2024, 6, 1⟩ true true offen = some offen ∧
+    beschenktePflichtig ⟨2024, 5, 1⟩ ⟨2024, 10, 31⟩ ⟨2024, 6, 1⟩ false true nein = some nein := by decide
 
 /-- Die Anspruchsarten des § 25 Abs 1. -/
 inductive Anspruchsart where
@@ -254,12 +268,16 @@ theorem verjaehrung_grenze :
     rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 1, 1⟩ .dritte = some nein := by decide +kernel
 
 /-- § 25 Abs 1 Satz 1 zweiter Halbsatz: Wurde Vermögen verschenkt oder ohne entsprechende Gegenleistung übertragen, endet die Frist drei
-    Jahre danach (§ 24 Abs 7). -/
-def rechtzeitigSchenkung (schenkung geltend : Datum) : Option Wertung :=
-  (fassung schenkung).map (fun _ => rechtzeitigMitOderOhneVerschiebung (schenkung.plusJahre 3) geltend)
+    Jahre danach (§ 24 Abs 7). `leistung` = Tag der Leistung (bestimmt wie bei `rechtzeitig` die Fassung; die Schenkung kann bis drei
+    Jahre vor Beginn und damit vor 2021 liegen). `none` bei Leistung vor 2021. -/
+def rechtzeitigSchenkung (leistung schenkung geltend : Datum) : Option Wertung :=
+  (fassung leistung).map (fun _ => rechtzeitigMitOderOhneVerschiebung (schenkung.plusJahre 3) geltend)
 
 theorem verjaehrung_schenkung :
-    rechtzeitigSchenkung ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ = some ja ∧ rechtzeitigSchenkung ⟨2023, 6, 1⟩ ⟨2026, 6, 2⟩ = some nein := by
+    rechtzeitigSchenkung ⟨2023, 6, 1⟩ ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ = some ja ∧
+    rechtzeitigSchenkung ⟨2023, 6, 1⟩ ⟨2023, 6, 1⟩ ⟨2026, 6, 2⟩ = some nein ∧
+    rechtzeitigSchenkung ⟨2022, 1, 1⟩ ⟨2020, 6, 1⟩ ⟨2023, 6, 1⟩ = some ja ∧
+    rechtzeitigSchenkung ⟨2020, 12, 31⟩ ⟨2020, 6, 1⟩ ⟨2023, 6, 1⟩ = none := by
   decide +kernel
 
 /-- Der Vermögenserwerb ist in der Stammfassung erfasst, in der geltenden nicht. -/

@@ -108,7 +108,8 @@ theorem rahmen_ausnahme :
     rahmen ⟨2026, 1, 1⟩ false ja = some .ueberFuenfzig ∧ rahmen ⟨2026, 1, 1⟩ false offen = some .ausnahmeOffen ∧
     rahmen ⟨2026, 1, 1⟩ true ja = some .erste := by decide
 
-/-- § 11 Abs 3 Satz 2: Ist die Dauer der Kürzung in Monaten mit dem Gesetz vereinbar? Bei Z 3 lit a mindestens drei Monate. -/
+/-- § 11 Abs 3 Satz 2: Hält die Dauer der Kürzung in Monaten die Mindestdauer ein? Bei Z 3 lit a mindestens drei Monate. Nur diese Grenze ist geprüft, nicht
+    die Zulässigkeit der Kürzung im Übrigen. -/
 def dauerZulaessig (stichtag : Datum) (g : Grund) (monate : Nat) : Option Bool :=
   (fassung stichtag).map (fun _ => g != .integrationspflicht || decide (3 ≤ monate))
 

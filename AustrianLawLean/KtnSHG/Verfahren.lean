@@ -28,7 +28,8 @@ Die Verschiebung eines Fristendes auf den nächsten Werktag folgt § 33 Abs 2 AV
 
 ## Geltungsbeginn
 Vor dem 1. Jänner 2021 `none`. Die Überbrückungshilfe (§ 16a) und die rückwirkende Gewährung (§ 21 Abs 2 Satz 3) gibt es seit 1. Mai
-2023; bis dahin sagte § 21 Abs 2: „Der Kalendermonat ist einheitlich mit 30 Tagen anzunehmen.“ Laufende Leistungen: § 44 Abs 3 (Minderung
+2023; bis dahin sagte § 21 Abs 2: „Der Kalendermonat ist einheitlich mit 30 Tagen anzunehmen.“ § 6 (`KtnSHG.Anspruch` bildet die geltende Fassung ab) wendet `anspruchAm`
+in der Fassung des Stichtags an: Abs 5 Z 6 und 7 seit 1. Jänner 2025, Abs 7 seit 1. Mai 2023. Laufende Leistungen: § 44 Abs 3 (Minderung
 erst ab 1. Juni 2021) und Art. IV Abs. 3 LGBl. Nr. 29/2023 (Minderung erst 16 Wochen nach Inkrafttreten).
 
 ## Rechtsprechung
@@ -44,6 +45,8 @@ Keine; `judikatur "K-SHG 2021 §21"`, `§27`, `§34`, `§41` bei `Vwgh` und `Lvw
 * § 21 Abs 6 bis 9 (Sachleistung, Anrechnung, Pfändung, Übertragung).
 * Der Lauf der Fristen bei Zustellmängeln; die Verfolgungsverjährung (§ 31 VStG) und das Verschulden (§ 5 VStG) bei § 41.
 * § 31 Abs 1, 3 und 4 (Mandatsbescheid, Auflagen, Schriftform).
+* Der strafbare Versuch (§ 41 Abs 2); `uebertretung` behandelt nur die vollendete Tat.
+* § 28 Abs 3: Bei verletzter Mitwirkung wird nach dem festgestellten Sachverhalt entschieden, eine Nachzahlung ist ausgeschlossen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -53,20 +56,38 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.KtnSHG.Fassungen AustrianLawLean.KtnSHG.Anspruch
 
-/-- § 44 Abs 7: Anspruch nach den persönlichen Voraussetzungen mit der Übergangsregel. `bezogMindestsicherung` = am 1. Jänner 2021 eine
-    Leistung nach dem Kärntner Mindestsicherungsgesetz bezogen. Die übrigen Voraussetzungen (Wohnsitz, Ausschlüsse der Z 3, 4, 6, 7)
-    bleiben. `none` vor 2021. -/
+/-- § 6 in der Fassung des Stichtags: Die Z 6 und 7 des Abs 5 gibt es erst seit 1. Jänner 2025 (LGBl. Nr. 82/2024), die
+    Einzelfallausnahme des Abs 7 erst seit 1. Mai 2023 (LGBl. Nr. 29/2023; `LKT40015145`, `LKT40018058`). -/
+def personFuer (f : Fassung) (p : Person) : Person :=
+  { p with
+    anderweitigVersorgt := p.anderweitigVersorgt && f == .novelle2025
+    stationaer := p.stationaer && f == .novelle2025
+    haerteAusnahme := if f = .stamm then nein else p.haerteAusnahme }
+
+/-- § 6 am Stichtag samt § 44 Abs 7: Anspruch nach den persönlichen Voraussetzungen. `bezogMindestsicherung` = am 1. Jänner 2021 eine
+    Leistung nach dem Kärntner Mindestsicherungsgesetz bezogen. Ausschlüsse und Ausnahme gelten in der Fassung des Stichtags
+    (`personFuer`). `none` vor 2021. -/
 def anspruchAm (stichtag : Datum) (p : Person) (bezogMindestsicherung : Bool) : Option Wertung :=
-  (fassung stichtag).map (fun _ =>
-    if p.status = .subsidiaer && bezogMindestsicherung && Datum.lt stichtag ⟨2021, 6, 1⟩ then
-      ofBool (p.wohnsitzUndAufenthaltKtn && !ausgeschlossen p)
-    else anspruch p)
+  (fassung stichtag).map (fun f =>
+    let q := personFuer f p
+    if q.status = .subsidiaer && bezogMindestsicherung && Datum.lt stichtag ⟨2021, 6, 1⟩ then
+      ofBool (q.wohnsitzUndAufenthaltKtn && !ausgeschlossen q)
+    else anspruch q)
 
 /-- Bis 31. Mai 2021 ja, ab 1. Juni 2021 nein; ohne früheren Bezug nie. -/
 theorem subsidiaer_uebergang :
     anspruchAm ⟨2021, 5, 31⟩ { musterStaatsbuerger with status := .subsidiaer } true = some ja ∧
     anspruchAm ⟨2021, 6, 1⟩ { musterStaatsbuerger with status := .subsidiaer } true = some nein ∧
     anspruchAm ⟨2021, 5, 31⟩ { musterStaatsbuerger with status := .subsidiaer } false = some nein := by decide
+
+/-- Die Ausschlüsse der Z 6 und 7 wirken ab 1. Jänner 2025, die Härteausnahme ab 1. Mai 2023; je beide Seiten der Grenze. -/
+theorem paragraph6_fassungen :
+    anspruchAm ⟨2024, 12, 31⟩ { musterStaatsbuerger with stationaer := true } false = some ja ∧
+    anspruchAm ⟨2025, 1, 1⟩ { musterStaatsbuerger with stationaer := true } false = some nein ∧
+    anspruchAm ⟨2024, 12, 31⟩ { musterStaatsbuerger with anderweitigVersorgt := true } false = some ja ∧
+    anspruchAm ⟨2025, 1, 1⟩ { musterStaatsbuerger with anderweitigVersorgt := true } false = some nein ∧
+    anspruchAm ⟨2023, 4, 30⟩ { musterFremd 12 with haerteAusnahme := ja } false = some nein ∧
+    anspruchAm ⟨2023, 5, 1⟩ { musterFremd 12 with haerteAusnahme := ja } false = some ja := by decide
 
 /-- § 44 Abs 3 und Art. IV Abs. 3 LGBl. Nr. 29/2023: Ab wann wirkt die Neubemessung einer bei Inkrafttreten laufenden Dauerleistung,
     wenn sie zu einer Minderung oder Einstellung führt? -/
@@ -84,22 +105,25 @@ def minderungAb : Anlass → Datum
 
 theorem minderung_tage : minderungAb .gesetz2021 = ⟨2021, 6, 1⟩ ∧ minderungAb .novelle2023 = ⟨2023, 8, 21⟩ := by decide +kernel
 
-/-- § 16a Abs 1: Überbrückungshilfe: Antrag nach § 27 eingebracht, Umstände erfordern sofortige Unterstützung, höchstens drei Monate.
+/-- § 16a Abs 1: Überbrückungshilfe: Antrag nach § 27 eingebracht, die Umstände werden im Verfahren vor Abschluss der Ermittlungen bekannt
+    (`vorAbschlussBekannt`) und erfordern sofortige Unterstützung, höchstens drei Monate.
     `none` vor dem 1. Mai 2023. -/
-def ueberbrueckung (stichtag : Datum) (antragEingebracht : Bool) (dringend : Wertung) (monate : Nat) : Option Wertung :=
+def ueberbrueckung (stichtag : Datum) (antragEingebracht vorAbschlussBekannt : Bool) (dringend : Wertung) (monate : Nat) : Option Wertung :=
   match fassung stichtag with
   | some .stamm | none => none
-  | some _ => some (und (ofBool (antragEingebracht && decide (monate ≤ 3))) dringend)
+  | some _ => some (und (ofBool (antragEingebracht && vorAbschlussBekannt && decide (monate ≤ 3))) dringend)
 
 theorem ueberbrueckung_grenze :
-    ueberbrueckung ⟨2026, 1, 1⟩ true ja 3 = some ja ∧ ueberbrueckung ⟨2026, 1, 1⟩ true ja 4 = some nein ∧
-    ueberbrueckung ⟨2026, 1, 1⟩ false offen 1 = some nein ∧ ueberbrueckung ⟨2023, 4, 30⟩ true ja 1 = none := by decide
+    ueberbrueckung ⟨2026, 1, 1⟩ true true ja 3 = some ja ∧ ueberbrueckung ⟨2026, 1, 1⟩ true true ja 4 = some nein ∧
+    ueberbrueckung ⟨2026, 1, 1⟩ false true offen 1 = some nein ∧ ueberbrueckung ⟨2026, 1, 1⟩ true false ja 1 = some nein ∧
+    ueberbrueckung ⟨2023, 4, 30⟩ true true ja 1 = none := by decide
 
 /-- § 21 Abs 2 Satz 1 und 3 und § 4: Darf eine Leistung ab dem Tag `beginn` gewährt werden? `anknuepfung` = Antragstellung oder Kenntnis
     der sozialen Notlage von Amts wegen, `erstantrag` = erstmalige Antragstellung. Ab der Anknüpfung immer; früher seit 1. Mai 2023
     höchstens sechs Monate, wenn zur Vermeidung sozialer Härten erforderlich (Befugnis: `ja` heißt „darf“). Vor der erstmaligen
     Antragstellung beginnt der Bedarfszeitraum nach § 4 noch nicht; wie sich das zur Rückwirkung verhält, sagt das Gesetz nicht: `offen`,
-    soweit nicht schon `nein` feststeht. -/
+    soweit nicht schon `nein` feststeht. Ebenso `offen` (**Lesart**: beides vertretbar) bei Anknüpfung seit 1. Mai 2023 für Zeiträume davor,
+    weil es die Befugnis damals noch nicht gab und Art. IV LGBl. Nr. 29/2023 dazu nichts sagt. -/
 def abWannZulaessig (anknuepfung erstantrag beginn : Datum) (haerte : Wertung) : Option Wertung :=
   match fassung anknuepfung with
   | none => none
@@ -107,7 +131,9 @@ def abWannZulaessig (anknuepfung erstantrag beginn : Datum) (haerte : Wertung) :
       let nach21 : Wertung :=
         if Datum.le anknuepfung beginn then ja
         else if f = .stamm then nein
-        else und (ofBool (Datum.le (DatumZurueck.monateZurueck anknuepfung 6) beginn)) haerte
+        else
+          let n := und (ofBool (Datum.le (DatumZurueck.monateZurueck anknuepfung 6) beginn)) haerte
+          if Datum.lt beginn ⟨2023, 5, 1⟩ then und n offen else n
       some (if Datum.lt beginn erstantrag then und nach21 offen else nach21)
 
 theorem rueckwirkung_grenze :
@@ -116,7 +142,9 @@ theorem rueckwirkung_grenze :
     abWannZulaessig ⟨2026, 9, 15⟩ ⟨2025, 1, 1⟩ ⟨2026, 3, 15⟩ offen = some offen ∧
     abWannZulaessig ⟨2023, 4, 30⟩ ⟨2022, 1, 1⟩ ⟨2023, 4, 29⟩ ja = some nein ∧
     abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ nein = some ja ∧
-    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ ⟨2026, 9, 14⟩ ja = some offen := by decide
+    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ ⟨2026, 9, 14⟩ ja = some offen ∧
+    abWannZulaessig ⟨2023, 7, 1⟩ ⟨2022, 1, 1⟩ ⟨2023, 4, 30⟩ ja = some offen ∧
+    abWannZulaessig ⟨2023, 7, 1⟩ ⟨2022, 1, 1⟩ ⟨2023, 5, 1⟩ ja = some ja := by decide
 
 /-- § 21 Abs 2 in der Stammfassung: Tage des Antragsmonats bei einem Monat zu 30 Tagen, ab dem Tag der Antragstellung. `none` ab 1. Mai
     2023 (kein Teiler genannt) und für den 31. (die Stammfassung sagt nicht, was mit ihm ist). -/
@@ -190,7 +218,7 @@ def anzeigeBis (bekannt : Datum) : Option Datum :=
 
 theorem anzeige_frist : anzeigeBis ⟨2026, 3, 2⟩ = some ⟨2026, 3, 30⟩ := by decide +kernel
 
-/-- § 41 Abs 1 und 2: die Taten. -/
+/-- § 41 Abs 1: die vollendeten Taten. -/
 inductive Tat where
   /-- Anzeigepflicht nach § 34 oder Auskunftspflicht nach § 29 Abs 3 nicht oder nicht rechtzeitig erfüllt (Z 1). -/
   | pflichtVerletzt

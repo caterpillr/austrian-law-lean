@@ -56,7 +56,7 @@ namespace AustrianLawLean.KtnSHG.Zuschlaege
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.KtnSHG.Fassungen AustrianLawLean.KtnSHG.Lebensunterhalt
 
-/-- § 12 Abs 2 Z 3: Zählt die minderjährige Person? Sie muss unterhaltsberechtigt sein und in der Haushaltsgemeinschaft leben; bis
+/-- § 12 Abs 2 Z 3: Zählt die minderjährige Person? Sie muss unterhaltsberechtigt sein und in der Haushaltsgemeinschaft leben (hier vorausgesetzt, keine Eingabe); bis
     31. Dezember 2024 außerdem mit Anspruch auf Familienbeihilfe. `none` vor 2021. -/
 def minderjaehrigeZaehlt (stichtag : Datum) (unterhaltsberechtigt familienbeihilfe : Bool) : Option Bool :=
   (fassung stichtag).map (fun f => unterhaltsberechtigt && (f == .novelle2025 || familienbeihilfe))

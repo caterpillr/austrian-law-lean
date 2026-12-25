@@ -141,16 +141,36 @@ theorem sonstige_immer (d : Datum) (w : Wertung) (h : anzurechnen d .sonstige = 
 
 example : anzurechnen ⟨2022, 3, 1⟩ .sonstige = some ja := by decide
 
-/-- § 8 Abs 3 Z 2 der Stammfassung (bis 30. April 2023): Vom Einkommen der im gemeinsamen Haushalt lebenden unterhaltspflichtigen
-    Ehegatten, eingetragenen Partner, Lebensgefährten oder Elternteile zählt der Teil, der den für diese Person nach § 12 vorgesehenen
-    Betrag übersteigt. `none` ab 1. Mai 2023 (die Ziffer ‚entfällt‘; das Modell sagt dann nichts über Partnereinkommen) und vor 2021. -/
-def partnerAnteilStamm (stichtag : Datum) (einkommenCent bedarfCent : Nat) : Option Nat :=
-  if fassung stichtag = some .stamm then some (einkommenCent - bedarfCent) else none
+/-- Wessen Einkommen § 8 Abs 3 Z 2 der Stammfassung nennt. -/
+inductive Angehoerig where
+  /-- Unterhaltspflichtige Ehegatten, eingetragene Partner oder Lebensgefährten. -/
+  | partner
+  /-- Unterhaltspflichtiger Elternteil; zählt nur bei nicht im Sinn des § 24 Abs 2 Z 4 lit b selbsterhaltungsfähigen Hilfesuchenden. -/
+  | elternteil (selbsterhaltungsfaehig : Wertung)
+  deriving DecidableEq, Repr
 
-/-- Bis zum eigenen Bedarf zählt nichts, darüber jeder Cent; ab 1. Mai 2023 keine Aussage. -/
+/-- § 8 Abs 3 Z 2 der Stammfassung (bis 30. April 2023): Vom Einkommen der im gemeinsamen Haushalt lebenden unterhaltspflichtigen
+    Ehegatten, eingetragenen Partner, Lebensgefährten oder Elternteile (Haushalt und Unterhaltspflicht vorausgesetzt) zählt der Teil, der
+    den für diese Person nach § 12 vorgesehenen Betrag übersteigt; bei Elternteilen nur, wenn die Hilfe suchende Person nicht
+    selbsterhaltungsfähig ist. `none` ab 1. Mai 2023 (die Ziffer ‚entfällt‘) und vor 2021; `some none` = offen. -/
+def partnerAnteilStamm (stichtag : Datum) (wer : Angehoerig) (einkommenCent bedarfCent : Nat) : Option (Option Nat) :=
+  if fassung stichtag ≠ some .stamm then none else
+  let anteil := einkommenCent - bedarfCent
+  match wer with
+  | .partner => some (some anteil)
+  | .elternteil .ja => some (some 0)
+  | .elternteil .nein => some (some anteil)
+  | .elternteil .offen => if anteil = 0 then some (some 0) else some none
+
+/-- Bis zum eigenen Bedarf zählt nichts, darüber jeder Cent; beim Elternteil nur ohne Selbsterhaltungsfähigkeit; ab 1. Mai 2023
+    keine Aussage. -/
 theorem partner_grenze :
-    partnerAnteilStamm ⟨2023, 4, 30⟩ 100000 100000 = some 0 ∧ partnerAnteilStamm ⟨2023, 4, 30⟩ 100001 100000 = some 1 ∧
-    partnerAnteilStamm ⟨2023, 5, 1⟩ 100001 100000 = none := by decide
+    partnerAnteilStamm ⟨2023, 4, 30⟩ .partner 100000 100000 = some (some 0) ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ .partner 100001 100000 = some (some 1) ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil nein) 100001 100000 = some (some 1) ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil ja) 100001 100000 = some (some 0) ∧
+    partnerAnteilStamm ⟨2023, 4, 30⟩ (.elternteil offen) 100001 100000 = some none ∧
+    partnerAnteilStamm ⟨2023, 5, 1⟩ .partner 100001 100000 = none := by decide
 
 /-- § 8 Abs 5 Satz 1: 35 v. H. des Nettoeinkommens aus der aufgenommenen Erwerbstätigkeit, höchstens 20 v. H. des Richtsatzes (Cent,
     abgerundet). -/
@@ -262,23 +282,24 @@ structure Drittanspruch where
   aussichtslos : Wertung
   /-- Unzumutbar (Abs 1 Satz 1). -/
   unzumutbar : Wertung
-  /-- Ein Fall des § 24 Abs 2 liegt vor (dann wird die Unzumutbarkeit jedenfalls angenommen, Abs 1 Satz 2). -/
-  fallDes24Abs2 : Bool
+  /-- Ein Fall des § 24 Abs 2 liegt vor (dann wird die Unzumutbarkeit jedenfalls angenommen, Abs 1 Satz 2; Z 1 und 2 sind Wertungen). -/
+  fallDes24Abs2 : Wertung
 
 /-- § 9 Abs 1: Muss die Person den Anspruch verfolgen? -/
 def verfolgungspflicht (stichtag : Datum) (a : Drittanspruch) : Option Wertung :=
   (fassung stichtag).map (fun _ =>
     und (ofBool a.mindertSozialhilfe)
-      (und (nicht a.aussichtslos) (nicht (oder (ofBool a.fallDes24Abs2) a.unzumutbar))))
+      (und (nicht a.aussichtslos) (nicht (oder a.fallDes24Abs2 a.unzumutbar))))
 
 /-- Muster: ein Lohnanspruch, weder aussichtslos noch unzumutbar. -/
 def musterLohn : Drittanspruch :=
-  { mindertSozialhilfe := true, aussichtslos := nein, unzumutbar := nein, fallDes24Abs2 := false }
+  { mindertSozialhilfe := true, aussichtslos := nein, unzumutbar := nein, fallDes24Abs2 := nein }
 
 /-- Ein Fall des § 24 Abs 2 schließt die Pflicht aus, auch wenn die Unzumutbarkeit sonst offen wäre; Aussichtslosigkeit ebenso. -/
 theorem verfolgung_grenzen :
     verfolgungspflicht ⟨2026, 1, 1⟩ musterLohn = some ja ∧
-    verfolgungspflicht ⟨2026, 1, 1⟩ { musterLohn with fallDes24Abs2 := true, unzumutbar := offen } = some nein ∧
+    verfolgungspflicht ⟨2026, 1, 1⟩ { musterLohn with fallDes24Abs2 := ja, unzumutbar := offen } = some nein ∧
+    verfolgungspflicht ⟨2026, 1, 1⟩ { musterLohn with fallDes24Abs2 := offen } = some offen ∧
     verfolgungspflicht ⟨2026, 1, 1⟩ { musterLohn with aussichtslos := ja, unzumutbar := offen } = some nein ∧
     verfolgungspflicht ⟨2026, 1, 1⟩ { musterLohn with unzumutbar := offen } = some offen ∧
     verfolgungspflicht ⟨2026, 1, 1⟩ { musterLohn with mindertSozialhilfe := false } = some nein := by decide
