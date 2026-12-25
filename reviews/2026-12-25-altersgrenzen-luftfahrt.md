@@ -61,3 +61,7 @@ Gelaufen: Seitentest samt Probeänderung je neuer Zeile, Bau der drei geänderte
 Moduls: 74 gültige, 73 getötet; der Überlebende ist gleichwertig (Freiballon und Motorseglerberechtigung haben beide 17).
 
 Nicht gelaufen: Vollbau, Gate, Bau der Webseite (Linkprüfung, Seitengröße).
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `1b5dd1f2f`: alle Spalten 0, Negativkontrollen gelaufen und grün.
