@@ -97,10 +97,10 @@ Gesetz es tut, sagt das Modell nicht. Der Unterschied an einem Tag: `vorsorge_20
 
 * § 2b Abs 1 ab 1. 4. 2027 im Zusammenspiel mit anderen Bestimmungen (§§ 7, 9, 17): Der VfGH nennt Aufklärung, Beratung und
   Altersvoraussetzungen als mögliche begleitende Regeln; welche gelten, sagt das Modell nicht.
-* § 13 Abs 2 (Höchstpersönlichkeit, Widerruf der Spende), § 14 Abs 1 (nur eine Krankenanstalt) und Abs 3 (keine Mischung),
-  § 15 (Aufzeichnungen über Spender, 30 Jahre), § 16 Abs 2 (Vermittlungs- und Werbeverbot), § 17 Abs 2 (Zustimmung zur
-  Überlassung), § 18 bis § 21, § 20 Abs 2 Satz 2 (Auskunft an die Eltern in Ausnahmefällen).
-* §§ 23 bis 25 (Strafen für Ärzte und Krankenanstalten, Versuch, Verfall); von § 22 nur der Strafrahmen.
+* § 13 Abs 2 (Höchstpersönlichkeit, Widerruf der Spende), § 14 Abs 1 (nur eine Krankenanstalt; Abs 3, keine Mischung, in `FMedG/Einrichtung.lean`),
+  § 16 Abs 2 (Vermittlungs- und Werbeverbot), § 17 Abs 2 (Zustimmung zur Überlassung). §§ 15, 18, 20 und 21 stehen in
+  `FMedG/Aufzeichnungen.lean`.
+* §§ 22 bis 25 (Verwaltungsstrafen, Versuch, Verfall) stehen in `FMedG/Strafen.lean`; hier nur der Strafrahmen des § 22.
 * Ob § 2b Abs 1 auf Fälle, die vor dem 1. 4. 2027 verwirklicht wurden, weiter anzuwenden ist (Art 140 Abs 7 B-VG, Anlassfall).
 
 Keine Rechtsauskunft. Siehe README.

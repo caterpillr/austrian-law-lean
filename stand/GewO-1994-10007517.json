@@ -161,9 +161,445 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean",
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
       ],
-      "notiz": "Z 39: Verweise auf die Strafbestimmungen der Gewerbeordnung"
+      "notiz": "Z 39: Verweise auf die Strafbestimmungen der Gewerbeordnung; Z 73: Bestandsgeräte"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40194277",
+      "hash": "sha256:3576129d9f3c7b01302392673649402ea551a8c725bfa385d44dab5bb19d0ff3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR12082334",
+      "hash": "sha256:a10648f56095965aad2f8525183d84f8b43f99854fb60bc4dd839c0b3b9a410e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR12089021",
+      "hash": "sha256:5a79fa0b655776d74d671166f647c34a1f288ca4ba21082618c42882b7527a2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "76b",
+      "dokumentnummer": "NOR40281318",
+      "hash": "sha256:a8bcbdbdde2cbf0b6c2ac0ea51d2f967452532dbd77fe782d601e2e8615569c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "80a",
+      "dokumentnummer": "NOR40281319",
+      "hash": "sha256:7bc1b91acaf112bb67e728d516c69d4f9a93a5733485a7e3e81d6f4096c0033d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40277601",
+      "hash": "sha256:a5c2de970b8cd63085f33e895965a5775ec408e16e84eca371624ddb8fb8f28a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ],
+      "historisch": [
+        "NOR40194279"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "76a",
+      "dokumentnummer": "NOR40263413",
+      "hash": "sha256:9d85e016cd37629b905e293c4608068f50a01399127639932dd19556ee9347fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Gastgarten76a.lean"
+      ],
+      "historisch": [
+        "NOR40164179"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40124685",
+      "hash": "sha256:4288aa42752f603a9fc69ca7e9c71e5e5741beacf0d13bce254262b104e7ae9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigung77.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40150218",
+      "hash": "sha256:d6e8ccf073894f1d6dafa9c70d01baf54dfd7e58e0ccfe1a91d5bc2092960700",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigung77.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40120506",
+      "hash": "sha256:b234a596d2cbbc685f5f7b964e0bcfe8e0e97037b7024dd9897aca899d6198dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nachtraeglich79.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "79a",
+      "dokumentnummer": "NOR40029688",
+      "hash": "sha256:39df10a48e7d38d8de79ff67a5dc8b8c636fbabddfbf0eac1f47a5525b1dfa6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nachtraeglich79.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "79b",
+      "dokumentnummer": "NOR40029689",
+      "hash": "sha256:169a4282a275c4317fde4a9a806753fe534883e6794fdc1309456d5cea5673b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nachtraeglich79.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "79c",
+      "dokumentnummer": "NOR40152931",
+      "hash": "sha256:20e9b5722a049f556fef4b1d00b1b8965de5e98e597584b0840726868277448b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nachtraeglich79.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "79d",
+      "dokumentnummer": "NOR40281310",
+      "hash": "sha256:fafb4d798196f10edae33639a6053bb948421dd54fd185f2c89984ea255ca00f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nachtraeglich79.lean"
+      ],
+      "historisch": [
+        "NOR40150220"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40281311",
+      "hash": "sha256:5c8fdb7860fc2a16e3a04f068cc817f259a5e0addee139b3171635a149fe6d7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Erloeschen80.lean"
+      ],
+      "historisch": [
+        "NOR40029690",
+        "NOR12082341"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR12089030",
+      "hash": "sha256:7b878ab5cc222e2077c3d384e45d7c14e978dbff0daea94910eeec733414417d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Erloeschen80.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR12089019",
+      "hash": "sha256:8be4068ef9e4d041a5349abd28d368091e2927f1675b9184d7bd19d934e8384e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/KundenUndLaerm72.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40117883",
+      "hash": "sha256:73d6e9d79caa1456f7831fcd112ed31461e3a34b33edac8f8765ce87acf4fd61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/KundenUndLaerm72.lean"
+      ],
+      "historisch": [
+        "NOR12082331"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "73a",
+      "dokumentnummer": "NOR12082332",
+      "hash": "sha256:9ff50eda5997c3d518e153bdc75871329c1562b8a582753980e518421598dc8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/KundenUndLaerm72.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "71c",
+      "dokumentnummer": "NOR40152957",
+      "hash": "sha256:3835fa5151d58c3ce1ac7d0db9fc6051e1899002895555956a23419e3efa2aff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/IppcAnlage77a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "NOR40273277",
+      "hash": "sha256:72ac320326c43fe825750da6a4f8877bacd2a26735d21a248929181397b6c318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/IppcAnlage77a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "77b",
+      "dokumentnummer": "NOR40152958",
+      "hash": "sha256:0ed0d47e5d796d783edbe92f0e241164248d22f3b47840fb3ffa5daeb29c408b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/IppcAnlage77a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "81a",
+      "dokumentnummer": "NOR40152933",
+      "hash": "sha256:eddd080158ea34206cddb8aa406d613a83b93d1fc29d8c11de86359cdf7ff6eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/IppcAnlage77a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "81b",
+      "dokumentnummer": "NOR40152934",
+      "hash": "sha256:fec453fd803bca7521f53573e410f7ff4e96d1780a029911efa5e13f1b763000",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/IppcAnlage77a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "81c",
+      "dokumentnummer": "NOR40152935",
+      "hash": "sha256:b9ed734eda0cfe49a812974208d22b6a42ac6826382bb676dc692e97ac7ee0b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/IppcAnlage77a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "81d",
+      "dokumentnummer": "NOR40152936",
+      "hash": "sha256:83a2c82b45af94483f8f291cca00178e110515e957bd767dac98c6e65fb7d2db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/IppcAnlage77a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "NOR40152959",
+      "hash": "sha256:6c362e723d55b45445aa7643edba6b996976237a82e4dbe05a8b402988e95f16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/IppcAnlage77a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "83a",
+      "dokumentnummer": "NOR40152960",
+      "hash": "sha256:cec772142a8427f2bf036e2dda94edf6e87967d7be598fb3ccc08e95290828ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/IppcAnlage77a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40212621",
+      "hash": "sha256:fd1a8e86c15582e8655f673382603520d4328913920ba3a65087a2296ce7f3f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Pruefung82b.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "82b",
+      "dokumentnummer": "NOR40212622",
+      "hash": "sha256:458ae45f049f856e21ee308dec5418dac335c99e57877441deab0ebc2e09b0f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Pruefung82b.lean"
+      ],
+      "historisch": [
+        "NOR40152938"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "82c",
+      "dokumentnummer": "NOR40281320",
+      "hash": "sha256:ca0aa4e38719f8b0a7050c3b47d964427497b2ed6588c9f34690f8ffe6e08a5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Pruefung82b.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12082347",
+      "hash": "sha256:283f606d3b86ed1dfd036e3412b8d203f07f2162ec9d084dbeef8fe5bd7de998",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Pruefung82b.lean"
+      ]
     },
     {
       "kurz": "GewO 1994",
@@ -1415,6 +1851,34 @@
       "dateien": [
         "AustrianLawLean/GewO/Baumeister99.lean"
       ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "382",
+      "dokumentnummer": "NOR40281317",
+      "hash": "sha256:4552c4b381e5b97212ce5149ebfdf91390d8969bd8acec0c6e5e56b1a8cddccc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ],
+      "notiz": "Abs 122 und 123: Inkrafttreten"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "366",
+      "dokumentnummer": "NOR40281314",
+      "hash": "sha256:38dd470d921cacecd0022cd2ec95aa1e1c613cab0561b0aeefd03489bf7f5fa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ],
+      "notiz": "Abs 1 Z 3b: Fehlerseite zum Verweis auf § 382 Abs 122"
     }
   ],
   "judikatur": [
