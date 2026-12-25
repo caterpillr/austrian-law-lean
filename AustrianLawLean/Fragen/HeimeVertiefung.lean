@@ -40,7 +40,7 @@ theorem frage_antrag_zu_spaet :
 
 open TirHPG.Hilfeleistung in
 /-- **Frage:** Ich habe 2025 auf eine Unterhaltszahlung verzichtet, als ich schon pflegebedürftig war. Kann man mir deshalb noch 2030 die Hilfe im Heim versagen?
-    **Antwort:** Nein, nach dem fünften Jahrestag nicht mehr (§ 30 Abs 2 THPG): Bei einem Verzicht am 10. März 2025 wäre am 11. März 2030 Schluss. Für Hilfeleistungen außerhalb der stationären Pflege nennt das Gesetz diese Befristung nicht. -/
+    **Antwort:** Nein, nach dem fünften Jahrestag nicht mehr (§ 30 Abs 2 THPG): Bei einem Verzicht am 10. März 2025 wäre am 11. März 2030 Schluss. Für die stationäre Betreuung nennt das Gesetz diese Befristung nicht; mobile Pflege sperrt ein Verzicht gar nicht. -/
 theorem frage_verzicht :
     versagungErlaubt .stationaerePflege false (some ⟨2025, 3, 10⟩) ⟨2030, 3, 11⟩ = some false := by decide +kernel
 
@@ -48,7 +48,7 @@ open TirHPG.Kostenersatz in
 /-- **Frage:** Mein Vater bekommt in Tirol Hilfe zur Pflege. Muss ich als sein Kind die Kosten ersetzen?
     **Antwort:** Nein. Kinder, Enkelkinder und Großeltern sind nach § 34 Abs 3 THPG nicht zum Kostenersatz verpflichtet. **Annahme:** Es geht um den Kostenersatz nach diesem Gesetz, nicht um Ihren eigenen Vertrag. -/
 theorem frage_kinder :
-    ersatzpflichtDritter .kind .ja ⟨2026, 5, 1⟩ = some .nein := by decide +kernel
+    ersatzpflichtDritter .stationaerePflege .kind .ja ⟨2026, 5, 1⟩ = some .nein := by decide +kernel
 
 open TirHPG.Kostenersatz in
 /-- **Frage:** Bis wann kann das Land Kosten für Leistungen aus dem Jahr 2026 zurückfordern, die nicht im Grundbuch gesichert sind?
@@ -56,6 +56,13 @@ open TirHPG.Kostenersatz in
 theorem frage_verjaehrung :
     durchsetzbar 2026 ⟨2029, 12, 31⟩ false = some .ja ∧ durchsetzbar 2026 ⟨2030, 1, 5⟩ false = some .nein ∧
       durchsetzbar 2026 ⟨2030, 1, 5⟩ true = some .offen := by decide +kernel
+
+open TirHPG.Hilfeleistung in
+/-- **Frage:** Ich habe einmal auf eine Unterhaltszahlung verzichtet. Kann man mir deshalb die mobile Pflege zu Hause in Tirol versagen?
+    **Antwort:** Nein. Für die mobile Pflege gilt § 30 Abs 1 lit b THPG nicht (§ 26 Abs 2). Fehlende Mitwirkung kann aber seit 1. September 2024 zur Versagung führen. -/
+theorem frage_mobile_pflege :
+    versagungErlaubt .ambulant false (some ⟨2025, 3, 10⟩) ⟨2026, 1, 1⟩ = some false ∧
+      versagungErlaubt .ambulant true none ⟨2026, 1, 1⟩ = some true := by decide +kernel
 
 /-! ## Wien -/
 
