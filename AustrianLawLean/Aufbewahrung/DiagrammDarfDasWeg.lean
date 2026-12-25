@@ -223,6 +223,12 @@ theorem jede_antwort_hat_pfeil :
       | .frage f _ _ => [Wertung.ja, Wertung.nein].all fun w => hatKante diagramm f.id (t.kind w).kennung) = true := by
   decide +kernel
 
+/-- Unbekanntes führt am Anfang zu `behalten`, und nur die erste Frage ist als Ausgang gezeichnet. -/
+theorem unbekannt_und_anfang :
+    (baum.kind .offen).kennung = "b-behalten" ∧
+    (diagramm.knoten.filter (fun k => match k.art with | .anfang => true | _ => false)).map (·.id) = ["streit"] := by
+  decide +kernel
+
 /-- Jeder Knoten ist ein Link. -/
 theorem diagramm_verlinkt : alleKnotenVerlinkt diagramm = true := by decide +kernel
 

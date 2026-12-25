@@ -160,6 +160,24 @@ def art : Zeile → Art
   | .arbeitszeit | .urlaub | .bewerbung => .klug
   | _ => .pflicht
 
+/-- Der Tag nach `d`. -/
+def tagDanach (d : Datum) : Datum := Datum.ofTag (d.toTag + 1)
+
+/-- Der Tag nach dem 31. Dezember ist der 1. Jänner. -/
+theorem tag_danach_beispiel : tagDanach ⟨2026, 12, 31⟩ = ⟨2027, 1, 1⟩ := by
+  decide +kernel
+
+/-- Welche Zeilen Pflicht und welche nur klug sind, und wo die Monate null sind (Bewerbung: nur Monate). -/
+theorem art_und_monate :
+    [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
+      .bewerbung].all (fun z => art z == .klug) = true ∧
+    [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .arzt, .spital, .pflege,
+      .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung].all
+      (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
+    [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
+    jahre .bewerbung = 0 := by
+  decide
+
 /-- § 132 BAO und § 212 UGB: sieben Jahre vom Schluss des Kalenderjahres; § 18 Abs 10 UStG: 22 Jahre. -/
 theorem zahl_steuer :
     BAO.AufzeichnungenUndKasse.fristjahr (.baoBuch 2026) = some (2026 + jahre .buecher) ∧
@@ -212,22 +230,22 @@ theorem zahl_gesundheit :
     KAKuG.Krankengeschichte.fristZulaessig .krankengeschichte (jahre .spital - 1) = false ∧
     GuKG.Pflichten.aufbewahrungJahre true = some (jahre .pflege) ∧
     HebG.Pflichten.aufbewahrungspflicht true ⟨2016, 5, 4⟩ (Datum.plusJahre ⟨2016, 5, 4⟩ (jahre .hebamme)) = some true ∧
-    HebG.Pflichten.aufbewahrungspflicht true ⟨2016, 5, 4⟩ ⟨2026, 5, 5⟩ = none ∧
+    HebG.Pflichten.aufbewahrungspflicht true ⟨2016, 5, 4⟩ (tagDanach (Datum.plusJahre ⟨2016, 5, 4⟩ (jahre .hebamme))) = none ∧
     MTDG.Pflichten.aufbewahren true ⟨2025, 3, 1⟩ (Datum.plusJahre ⟨2025, 3, 1⟩ (jahre .medizinischTechnisch)) = some true ∧
-    MTDG.Pflichten.aufbewahren true ⟨2025, 3, 1⟩ ⟨2035, 3, 2⟩ = some false ∧
+    MTDG.Pflichten.aufbewahren true ⟨2025, 3, 1⟩ (tagDanach (Datum.plusJahre ⟨2025, 3, 1⟩ (jahre .medizinischTechnisch))) = some false ∧
     PsychG.Berufspflichten.aufbewahren ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ (Datum.plusJahre ⟨2016, 3, 1⟩ (jahre .psychologie)) = .ja ∧
-    PsychG.Berufspflichten.aufbewahren ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = .nein ∧
+    PsychG.Berufspflichten.aufbewahren ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ (tagDanach (Datum.plusJahre ⟨2016, 3, 1⟩ (jahre .psychologie))) = .nein ∧
     PsychThG.Pflichten.aufbewahren ⟨2025, 6, 30⟩ (Datum.plusJahre ⟨2025, 6, 30⟩ (jahre .psychotherapie)) = some true ∧
-    PsychThG.Pflichten.aufbewahren ⟨2025, 6, 30⟩ ⟨2035, 7, 1⟩ = some false ∧
+    PsychThG.Pflichten.aufbewahren ⟨2025, 6, 30⟩ (tagDanach (Datum.plusJahre ⟨2025, 6, 30⟩ (jahre .psychotherapie))) = some false ∧
     RAO.Aktenaufbewahrung.pflichtBesteht ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .rechtsanwalt)) = true ∧
-    RAO.Aktenaufbewahrung.pflichtBesteht ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false ∧
+    RAO.Aktenaufbewahrung.pflichtBesteht ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .rechtsanwalt))) = false ∧
     ZivMediatG.Pflichten.aufbewahrungsEnde ⟨2026, 3, 10⟩ = Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .mediator) := by
   decide +kernel
 
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/
 theorem zahl_weitere :
     FMedG.Aufzeichnungen.pflichtAm .behandlung ⟨2000, 3, 1⟩ (Datum.plusJahre ⟨2000, 3, 1⟩ (jahre .fortpflanzung)) false = .aufbewahren ∧
-    FMedG.Aufzeichnungen.pflichtAm .behandlung ⟨2000, 3, 1⟩ ⟨2030, 3, 2⟩ false ≠ .aufbewahren ∧
+    FMedG.Aufzeichnungen.pflichtAm .behandlung ⟨2000, 3, 1⟩ (tagDanach (Datum.plusJahre ⟨2000, 3, 1⟩ (jahre .fortpflanzung))) false ≠ .aufbewahren ∧
     GlBG.Bewerbung.klagefristMonate + 1 = monateDazu .bewerbung := by
   decide +kernel
 

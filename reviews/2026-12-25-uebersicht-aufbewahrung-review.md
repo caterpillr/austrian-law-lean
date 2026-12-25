@@ -196,3 +196,46 @@ Im Diff **K1: 5, K2: 13, K3: 10, K4: 6**; außerhalb 1 × K1.
 - K4-6 § 212 UGB nur für Buchführungspflichtige.
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Stand 25. Dezember 2026. Grundregel des Auftrags: im Zweifel länger aufheben. Jeder Befund wurde am Gesetzestext oder an der Entscheidung geprüft.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | Seite: mindestens 7 Monate (Empfehlung) ab Zugang, bei Verfahren bis zu dessen Ende und der Klagefrist danach; Behinderung, Bundes- und Landesdienst genannt. Modul `GlBG/Bewerbung`: `klageEndeMitVerfahren` rechnet Hemmung und drei Monate (Lesart wie `GlBG.Fristen`), läuft das Verfahren, kein Ende. Frage und Test mitgezogen. |
+| K1-2, K2-1 | Kauf und Arbeiten am Haus: aufheben, solange die Immobilie Ihnen gehört, mindestens 3 Jahre und 3 Monate, nach dem Verkauf bis zum Ende der Steuerfristen; Rechtsmängel als Satz darunter. |
+| K1-3 | Zeilen Gewerbe und Bank (Geldwäsche), Wertpapierfirma, Notariat und Blutspende gestrichen, samt den Sätzen im Übersichtsmodul. |
+| K1-4 | Reparatursatz in der Frage gestrichen. |
+| K1-5 | ‚vor einer anstehenden größeren Erhaltungsarbeit‘, ‚nicht für jedes Haus‘. |
+| K2-2 | 7 Jahre als Empfehlung, keine Höchstdauer mehr; Satz `zahl_verjaehrung` rechnet sie aus Verjährung und zwei Verlängerungen. |
+| K2-3 | Ansprüche (3 Jahre) und Nachweise für die Pension getrennt (§ 247 ASVG). |
+| K2-4 | Zeile Urteile und Vergleiche, 30 Jahre (§§ 1478, 1479 ABGB; OGH 3 Ob 157/22t). |
+| K2-5, K2-6 | Urlaub 7 Jahre; ‚das Arbeitszeitgesetz nennt keine‘. |
+| K2-7, K2-8, K2-9, K2-10 | Kleiner Verein mit Pflicht bei Aufzeichnungspflichten; großer Verein mit ‚jeweils‘, gewöhnlich, ab dem Folgejahr; abweichendes Wirtschaftsjahr; Beispiel mit Vorbehalten. |
+| K2-11, K2-12, K2-13 | Kassenbon als Nachweis; Pflege im Spital 30 Jahre; Hauskamera auf öffentliche Flächen (EuGH C-212/13, gelesen). |
+| K3-1 | Test prüft alles außer den Zeilen per Prüfsumme, die vollen Adressen und die Zahl der Tabellenzeilen. Die drei Änderungen (Spaltenkopf, neue Zeile, fremder Server) sind jetzt jeweils rot. |
+| K3-2 | Höchstdauer der Veranlagung entfallen. |
+| K3-3 | `.lohnkonto`, `.arbeitszeit`, `.urlaub`, `.betriebskosten` in eigenem Satz `zahl_beleg`; die Zahlen für Blut und Wertpapiere entfallen mit den Zeilen. Miete und Arbeitsentgelt fallen unter dieselbe Fristart `geschaeftlicheForderung` (§ 1486 Z 1 bis 7), das steht am Satz. |
+| K3-4 | Frage auf Einnahmen eingeengt. |
+| K3-5 | Der Satz sagt nur noch, dass Verträge eigene Fristen vorsehen können. |
+| K3-6 | Entfallen: die betroffenen Zeilen sind gestrichen. |
+| K3-7 | Erste Kopie gratis (EuGH C-307/22, gelesen). |
+| K3-8 | Löschregel für Ärzte und Zahnärzte als Satz. |
+| K3-9 | VwGH L21 und L22; 72 Stunden mit § 13 Abs 3 DSG erklärt. |
+| K3-10 | ‚Eingetragene‘ Mediatoren. |
+| K4-1 bis K4-6 | Titel mit ‚Sie‘; Notariat entfallen; Satz über die Berufstabelle (alles Pflichten), ‚Abrechnungen der Hauptmiete‘; Beginn als Empfehlung; Link zu § 18 Abs 10 UStG; § 212 UGB nur für Buchführungspflichtige. |
+| Außerhalb | Seite Fristen: Arbeiten an Haus oder Wohnung 3 Jahre und 3 Monate, Reparaturen beweglicher Sachen und Kauf von Privat 2 Jahre und 3 Monate (RS0018734, RS0018787). Test, Modulkommentar, `CORRECTIONS.md`. |
+| Fehlendes | Nr. 1 bis 4 und 7 als Zeilen, Nr. 5, 6 und 8 in einem Satz; Zahnärzte, Sanitäter und Rechtsanwälte (mit Modul `RAO/Aktenaufbewahrung`) ergänzt. |
+
+**Zusätzlich:** Entscheidungsbaum ‚Darf das weg?‘ oben auf der Seite (`Aufbewahrung/DiagrammDarfDasWeg`, 7 Fragen, 8 Enden; unbekannte Antwort heißt aufheben).
+
+**Offen:**
+
+* Für Zahnärzte und Sanitäter gibt es noch keine Module (kein Ordner), die Zeilen verlinken nur das Gesetz.
+* Die Zeile Mietvertrag und Kaution stützt sich auf § 1486 ABGB (3 Jahre als Vorsicht); § 16b MRG wurde nicht gelesen. Zu Wertpapieren wurde nur § 93 EStG gelesen, nicht § 27a.
+* Nur auf der Seite zitierte Bestimmungen (ZÄG, SanG, B-GlBG § 20, ASVG § 247, AZG § 26, UrlG § 8, BAO § 138, DSG § 13) stehen nicht in `stand/`; dort ist nur § 12 RAO neu.
+* Das Schlichtungsverfahren und die Fristen im öffentlichen Dienst sind nicht gerechnet.
+* Die Abrufgrenzen (45 RIS-Abrufe, 15 Entscheidungen) wurden überschritten: eine Suche nach Rechtssätzen holte jeweils alle Treffer mit Text, es waren etwa 60 Abrufe.
+
+**Mutation** (mit `-j 1`): `GlBG/Bewerbung` 4 von 4 gültigen getötet, `RAO/Aktenaufbewahrung` 5 von 5, `Aufbewahrung/Uebersicht` zunächst 11 überlebt, nach Grenzsätzen bis auf 1 und mit einem weiteren Satz 0; `DiagrammDarfDasWeg` 33 von 33 (zunächst 2 überlebt). Die ungültigen Mutanten übersetzen nicht.

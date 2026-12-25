@@ -16,7 +16,7 @@ Abgefragt am 25. Dezember 2026, Justiz, Rechtssätze zu ‚VerG §22‘: keine T
 
 ## Befunde
 
-* Für große Vereine gilt sinngemäß § 212 UGB, also sieben Jahre (`grosser_verein_sieben_jahre`). § 21 VerG, der für alle Vereine eine
+* **Befund:** Für große Vereine gilt sinngemäß § 212 UGB, also sieben Jahre (`grosser_verein_sieben_jahre`). § 21 VerG, der für alle Vereine eine
   Einnahmen- und Ausgabenrechnung verlangt, nennt keine Aufbewahrungsdauer.
 
 ## Nicht modelliert

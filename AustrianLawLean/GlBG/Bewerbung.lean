@@ -24,7 +24,7 @@ Abgefragt am 25. Dezember 2026, Justiz, Rechtssätze zu ‚GlBG §15‘ (5 Treff
 
 ## Befunde
 
-* Sechs Monate ab der Ablehnung (`klagefrist_bewerbung_grenze`). Ein Ende an einem freien Tag rückt wie bei Klagefristen im Zivilrecht (Regel als
+* **Befund:** Sechs Monate ab der Ablehnung (`klagefrist_bewerbung_grenze`). Ein Ende an einem freien Tag rückt wie bei Klagefristen im Zivilrecht (Regel als
   Parameter).
 * **Befund:** Sechs Monate sind nicht das Ende: Läuft ein Verfahren vor der Kommission, ist das Ende offen; nach dessen Ende bleiben mindestens drei
   Monate (`klagefrist_mit_verfahren`).
