@@ -40,7 +40,13 @@ Personen mit „ordentlichen Wohnsitz“, eine noch ältere (`LST40032658`) auch
 * **VwGH 2010/17/0122** (21. 12. 2012, ECLI:AT:VWGH:2012:2010170122.X03): »Die Zuzahlung gemäß § 302 Abs. 4 ASVG bzw. § 307d Abs. 6 ASVG hindert nicht die Anwendung des reduzierten Satzes des § 2 Abs. 3 Stmk. KurabgabeG.«
   Dazu X02 (ECLI:AT:VWGH:2012:2010170122.X02): Übernahme der Kosten im Gegensatz zu einer bloßen Zuschussleistung.
 
-RIS-Abfragen vom 25. Dezember 2026 (VwGH, Suchworte ‚Kurabgabe Steiermark‘: 19 Treffer, die ersten zehn gelesen; Norm ‚Stmk KurabgabeG 1980 §2‘ und ‚Kurabgabegesetz‘ je 0 Treffer).
+* **VwGH 2002/17/0346** (ECLI:AT:VWGH:2007:2002170346.X02): »In § 2 Abs. 4 Stmk KurabgabeG ist keine Ausschlussregel derart zu erblicken, dass das Vorliegen des Befreiungstatbestandes bei Versäumung der in § 2 Abs. 4 Stmk KurabgabeG vorgesehenen Frist endgültig nicht mehr nachgewiesen werden könne.«
+  Ebenso X03 (ECLI:AT:VWGH:2007:2002170346.X03): die Befreiung nach lit c besteht unabhängig davon, ob die Bescheinigung nach Abs 4 ausgestellt wurde. Darum ist die Meldung keine Eingabe des Modells.
+* **VwGH 2002/17/0346** (ECLI:AT:VWGH:2007:2002170346.X05 und X08): Der Abgabepflichtige hat am Sachverhalt mitzuwirken; er muss Umstände offenlegen, die geeignet sind, den Anspruch nachzuweisen. Wie der Nachweis im Verfahren geführt wird, ist nicht modelliert (Wertung `nachweisNichtbenuetzung`).
+
+Alle Rechtssätze ergingen vor der Neufassung der lit c und des Abs 4 durch LGBl. Nr. 54/2018; die Übertragung auf die geltende Fassung ist eine **Anwendung**.
+
+RIS-Abfragen vom 25. Dezember 2026 (VwGH, Suchworte ‚Kurabgabe Steiermark‘: 19 Treffer, alle gelesen; Norm ‚Stmk KurabgabeG 1980 §2‘ und ‚Kurabgabegesetz‘ je 0 Treffer).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): Der Halbsatz „sofern sie die Einrichtungen und Anlagen … nicht benützen“ in lit e steht nach den Eigentümern und Pächtern. Ob er auch für
 das Pflegepersonal und die beruflich Beschäftigten gilt, sagt der Satzbau nicht sicher. Im Modell (**Lesart**): Benützen sie die Anlagen nicht, sind sie in beiden Lesarten ausgenommen; benützen sie diese, ist es offen.
@@ -50,15 +56,16 @@ Für Eigentümer und Pächter gilt die Bedingung eindeutig.
 
 (1) Beträge in Hundertstel Cent, damit die 20 % ohne Rundung auskommen (eine Rundungsregel nennt das Gesetz nicht). (2) Alter in vollendeten Jahren am Tag der Nacht; „bis zur Vollendung des 15. Lebensjahres“ gilt für Alter
 unter 15 (**Lesart** wie in `LandesAbg.Sonderabgaben`). (3) lit f: Das 2. Jahr beginnt am ersten Jahrestag der Ankunft (**Lesart**; 29. Februar: `plusJahre`); wer an diesem Tag noch nächtigt, hält sich länger als ein Jahr auf.
-(4) Ob jemand Kurgast ist (Kursaison und Mindestzeitraum der Kurordnung), ob die lit-a- und lit-h-Tatsachen vorliegen, sind Eingaben. (5) Die Meldung binnen 24 Stunden (Abs 4) nennt keine Folge ihrer Versäumnis und ist
-darum keine Voraussetzung (keine Aussage darüber, ob die Behörde die Befreiung ohne Meldung anerkennt).
+(4) Ob jemand Kurgast ist (Kursaison und Mindestzeitraum der Kurordnung), ob die lit-a- und lit-h-Tatsachen vorliegen, sind Eingaben. (5) Die Meldung binnen 24 Stunden (Abs 4) ist keine Voraussetzung der
+Befreiung (VwGH 2002/17/0346, siehe oben).
 
 ## Befunde
 
 * Die Befreiungen lit a, b, f, g, h, i stehen aus den Tatsachen fest und schlagen jede offene Wertung (`feste_befreiung_schlaegt_offen`).
-* Wer die 20 % Ermäßigung erhält, muss beides erfüllen: volle Kostenübernahme durch die Sozialversicherung und Unterbringung in einem Heim; eine Zuzahlung schadet nicht, ein bloßer Zuschuss reicht nicht
-  (`ermaessigung_gdw`).
-* Ohne weitere Befreiung stimmt das Ergebnis mit `Sonderabgaben.kurabgabe` überein (`ohne_weitere_gruende_wie_bisher`).
+* Wer die 20 % Ermäßigung erhält, muss beides erfüllen: volle Kostenübernahme durch die Sozialversicherung und Unterbringung in einem Heim (`ermaessigung_gdw`, ausgewiesen). Dass eine Zuzahlung nach
+  dem ASVG nicht schadet (VwGH 2010/17/0122), steckt in der Eingabe `Kostentraeger.gesamteKosten`, nicht in einem Satz.
+* Für den zahlenden Gast ohne weiteren Ausnahmegrund stimmt das Ergebnis mit `Sonderabgaben.kurabgabe` überein (`ohne_weitere_gruende_wie_bisher`).
+* Ein geführter Nachweis der Nichtbenützung befreit unabhängig von den übrigen Umständen (`nachweis_befreit`).
 
 ## Nicht modelliert
 
@@ -69,7 +76,7 @@ darum keine Voraussetzung (keine Aussage darüber, ob die Behörde die Befreiung
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Steiermark Kurabgabegesetz 1980 § 2 (alle Befreiungen lit a bis i und 20 % Ermäßigung), § 7 Abs 5, VwGH 2002/17/0346, 2010/17/0196, 2010/17/0122 | `feste_befreiung_schlaegt_offen`, `ermaessigung_gdw`, `ohne_weitere_gruende_wie_bisher`, `befreiung_monoton`
+-- Modultabelle: Steiermark Kurabgabegesetz 1980 § 2 (alle Befreiungen lit a bis i und 20 % Ermäßigung), § 7 Abs 5, VwGH 2002/17/0346, 2010/17/0196, 2010/17/0122 | `feste_befreiung_schlaegt_offen`, `ermaessigung_gdw`, `ohne_weitere_gruende_wie_bisher`, `befreiung_monoton`, `nachweis_befreit`
 
 namespace AustrianLawLean.LandesAbg.KurabgabeBefreiung
 
@@ -184,9 +191,33 @@ theorem befreiung_monoton (f : Bool) (n n' p p' : Wertung) (b e : Bool) (u u' : 
   revert hn hp hu
   cases f <;> cases n <;> cases n' <;> cases p <;> cases p' <;> cases b <;> cases e <;> cases u <;> cases u' <;> decide
 
-/-- § 2 Abs 3: Die Ermäßigung genau dann, wenn die Sozialversicherung die gesamten Kosten übernimmt und die Person in einem Heim untergebracht ist. -/
+/-- Ausgewiesen (entfaltet nur die Definition). § 2 Abs 3: Die Ermäßigung genau dann, wenn die Sozialversicherung die gesamten Kosten übernimmt und die Person in einem Heim untergebracht ist. -/
 theorem ermaessigung_gdw (k : Kostentraeger) (h : Bool) : ermaessigt k h = true ↔ k = .gesamteKosten ∧ h = true := by
   cases k <;> cases h <;> decide
+
+/-- § 2 Abs 2 lit c, VwGH 2002/17/0346 (ECLI:AT:VWGH:2007:2002170346.X01): Ist der Nachweis der Nichtbenützung geführt, ist die Person ausgenommen, gleich aus welchem Grund sie die Anlagen nicht benützt und was sonst gilt. -/
+theorem nachweis_befreit (f : Bool) (p : Wertung) (b e : Bool) (u : Wertung) : befreiung f .ja p b e u = .ja := by
+  cases f <;> cases p <;> cases u <;> cases b <;> cases e <;> rfl
+
+/-- Verfeinert man die offenen Wertungen eines Gasts (lit c, lit e), bleibt das Ergebnis der Nacht offen oder gleich (Monotonie im flachen Ergebnistyp). -/
+theorem kurabgabe_monoton (g : Gast) (satz : Nat) (stichtag : Datum) (n p u : Wertung)
+    (hn : g.nachweisNichtbenuetzung = .offen ∨ n = g.nachweisNichtbenuetzung)
+    (hp : g.erforderlichesPflegepersonal = .offen ∨ p = g.erforderlichesPflegepersonal)
+    (hu : g.benuetztAnlagenNicht = .offen ∨ u = g.benuetztAnlagenNicht) :
+    AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert (kurabgabeNacht g satz stichtag)
+      (kurabgabeNacht { g with nachweisNichtbenuetzung := n, erforderlichesPflegepersonal := p, benuetztAnlagenNicht := u } satz stichtag) := by
+  show kurabgabeNacht g satz stichtag = .offen ∨ kurabgabeNacht g satz stichtag = _
+  have h := befreiung_monoton (festBefreit g stichtag) _ n _ p g.beruflichImKurort g.eigentuemerOderPaechterOhneWohnsitz _ u hn hp hu
+  have hf : festBefreit { g with nachweisNichtbenuetzung := n, erforderlichesPflegepersonal := p, benuetztAnlagenNicht := u } stichtag = festBefreit g stichtag := rfl
+  unfold kurabgabeNacht befreiungGast
+  rw [hf]
+  by_cases h1 : abTag.le stichtag = false ∨ 100 < satz
+  · simp [h1]
+  · by_cases h2 : g.istKurgast = true
+    · rcases h with h | h
+      · simp [h1, h2, h]
+      · simp [h1, h2, h]
+    · simp [h1, h2]
 
 /-- Ohne weiteren Ausnahmegrund rechnet das Modul wie `Sonderabgaben.kurabgabe` (für eine Nacht, in Hundertstel Cent): kein lit a zweiter Fall, c, e, f, g, h, i und keine Ermäßigung. -/
 theorem ohne_weitere_gruende_wie_bisher (g : Gast) (satz : Nat) (stichtag : Datum) (hs : satz ≤ 100) (ht : abTag.le stichtag = true)
@@ -254,6 +285,13 @@ theorem beispiel_wertungen :
   decide +kernel
 
 example : befreiung true .offen .offen false false .offen = .ja := feste_befreiung_schlaegt_offen _ _ _ _ _
+
+example : befreiung false .ja .offen true true .offen = .ja := nachweis_befreit _ _ _ _ _
+
+example : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert
+    (kurabgabeNacht { beispielGast with nachweisNichtbenuetzung := .offen } 80 ⟨2026, 7, 2⟩)
+    (kurabgabeNacht { beispielGast with nachweisNichtbenuetzung := .ja, erforderlichesPflegepersonal := .nein, benuetztAnlagenNicht := .nein } 80 ⟨2026, 7, 2⟩) :=
+  kurabgabe_monoton _ _ _ .ja .nein .nein (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)
 
 example : befreiung false .offen .nein false false .nein = .offen ∨
     befreiung false .ja .nein false false .nein = befreiung false .offen .nein false false .nein :=

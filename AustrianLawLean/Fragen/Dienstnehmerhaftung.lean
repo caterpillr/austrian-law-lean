@@ -93,7 +93,7 @@ open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
 open AustrianLawLean.AVG.Fristen (tagNr) in
 open AustrianLawLean.Grundlagen.Fristende (argKalender) in
 /-- **Frage:** Mein Chef kann seinen Schadenersatz seit 3. Jänner 2027 verlangen (leichte Fahrlässigkeit). Die sechs Monate enden an einem Samstag, dem 3. Juli. Kommt seine Klage am Montag, dem 5. Juli, noch rechtzeitig?
-    **Antwort:** Ja: Fällt das Ende auf einen Samstag, rückt es auf den nächsten Werktag (Art 5 des Fristenübereinkommens, nach OGH 1 Ob 55/13i für alle Fristen des Privatrechts; die Anwendung auf § 6 DHG ist nicht eigens entschieden). Am 6. Juli wäre es zu spät. -/
+    **Antwort:** Ja: Fällt das Ende auf einen Samstag, rückt es auf den nächsten Werktag (Art 5 des Fristenübereinkommens, nach OGH 1 Ob 55/13i für alle materiell-rechtlichen Fristen des Privatrechts; die Anwendung auf § 6 DHG ist nicht eigens entschieden). Am 6. Juli wäre es zu spät. -/
 theorem frage_frist_samstag :
     ausgang argKalender .mindererGrad ⟨2027, 1, 3⟩ none (some (tagNr 2027 7 5)) (tagNr 2027 12 1) = .bestehtNachParagraph6 ∧
     ausgang argKalender .mindererGrad ⟨2027, 1, 3⟩ none (some (tagNr 2027 7 6)) (tagNr 2027 12 1) = .erloschen := by
