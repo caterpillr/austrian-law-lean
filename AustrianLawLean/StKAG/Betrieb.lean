@@ -1,0 +1,163 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.SKAG.Betrieb
+
+/-!
+# Steiermärkisches Krankenanstaltengesetz 2012: Erlöschen der Errichtungsbewilligung, Aufnahme, Strafen (§§ 16, 67, 87, 115 StKAG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): § 16 (`LST40033313`, ab 15. November 2024; bis
+25. April 2016 `LST40001615`), § 67 (`LST40014872`, ab 1. Jänner 2014), § 87 (`LST40001686`, ab 7. Dezember 2012), § 115 (`LST40014876`, ab
+1. Jänner 2014). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+* **§ 16 Abs 1:** „nach Erteilung der Errichtungsbewilligung nicht innerhalb von fünf Jahren die Betriebsbewilligung“ erteilt
+  worden ist; „der Anstaltsbetrieb mehr als fünf Jahre unterbrochen worden ist“.
+* **§ 16 Abs 2:** „Die im Abs. 1 gesetzten Fristen können auf Grund eines zumindest drei Monate vor ihrem Ablauf eingebrachten
+  Antrages aus wichtigem Grund einmal um maximal fünf Jahre verlängert werden. Durch den Antrag wird die Frist bis zur
+  rechtskräftigen Entscheidung erstreckt.“
+* **§ 115 Abs 2:** „Verwaltungsübertretungen gemäß Abs. 1 sind von der Bezirksverwaltungsbehörde mit Geldstrafe bis zu 4500 Euro
+  zu bestrafen.“
+* **§ 87:** „Öffentliche Krankenanstalten sind nach Maßgabe der Bestimmungen des § 67 verpflichtet, Personen, für die
+  Leistungsansprüche aus der sozialen Krankenversicherung bestehen, als Patientinnen/Patienten in die allgemeine Gebührenklasse
+  aufzunehmen.“
+
+## Stichtage
+
+* **Erlöschen und Verlängerung:** ab 7. Dezember 2012. Die Frist des Antrags richtet sich nach dem Tag seiner Einbringung: bis
+  14. November 2024 genügt ein Antrag vor Ablauf, ab 15. November 2024 muss er mindestens drei Monate davor eingebracht sein
+  (LGBl. Nr. 123/2024, § 118a; keine Übergangsbestimmung für laufende Fristen gefunden, **Lesart**).
+* **Aufnahme:** ab 1. Jänner 2014. **Strafrahmen:** Tattag ab 7. Dezember 2012.
+
+## Rechtsprechung
+
+Keine Entscheidung zu § 16 StKAG gefunden (RIS am 25. Dezember 2026): Abfrage nach der Norm ‚StKAG § 16‘ (Justiz, VwGH, LVwG)
+ohne Treffer.
+
+## Befunde
+
+* **Drei Monate Vorlauf seit November 2024 (`antrag_alt_neu`):** Ein Antrag, der zwei Monate vor Ablauf gestellt wird, genügte nach
+  der alten Fassung, seit 15. November 2024 nicht mehr.
+
+**Annahmen (Lesarten):** (1) ‚Nicht innerhalb von fünf Jahren‘: eine Betriebsbewilligung am fünften Jahrestag ist noch
+rechtzeitig. (2) ‚Mindestens drei Monate vor Ablauf‘ heißt: Antragstag plus drei Monate liegt nicht nach dem Ablauftag; ob sich
+ein auf einen freien Tag fallender letzter Antragstag verschiebt, sagt der Text nicht, das Modell rechnet den rechnerischen Tag und
+gibt danach bis zum nächsten Werktag `offen`. (3) § 87 gilt für die allgemeine Gebührenklasse.
+
+## Geltungsbeginn
+
+Siehe ‚Stichtage‘.
+
+## Nicht modelliert
+
+Die ‚wichtigen Gründe‘ und die Verlängerung selbst (Wertung beim Aufrufer), die Entscheidung der Behörde und die Erstreckung bis
+dahin, der tagesklinische Eintritt und die Sonderklasse (§ 67 Abs 1 und § 87), die Ersatzfreiheitsstrafe (§ 16 Abs 2 VStG),
+die Verjährung, der Verfall der Werbemittel und die Mitteilung an die Landesregierung (§ 115 Abs 3 bis 5).
+-/
+
+-- Modultabelle: §§ 16, 67, 87 und 115 StKAG (Erlöschen der Errichtungsbewilligung, Aufnahme, Strafrahmen) | `antrag_alt_neu`
+
+namespace AustrianLawLean.StKAG.Betrieb
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.SKAG.Betrieb
+
+def inKraft : Datum := ⟨2012, 12, 7⟩
+
+/-! ## Erlöschen (§ 16) -/
+
+/-- § 16 Abs 1: erlischt die Bewilligung, weil die Betriebsbewilligung nicht innerhalb von fünf Jahren erteilt wurde?
+`betriebsbewilligt`: Tag der Betriebsbewilligung, `none` bis zum `stichtag` keine; `bis`: die geltende (allenfalls verlängerte)
+Frist endet so viele Jahre nach der Errichtungsbewilligung (5 oder, verlängert, höchstens 10).
+@key 20000106/p16/abs1 -/
+def erloschen (errichtet stichtag : Datum) (betriebsbewilligt : Option Datum) (jahre : Nat) : Wertung :=
+  if Datum.lt errichtet inKraft || !(decide (5 ≤ jahre) && decide (jahre ≤ 10)) then .offen
+  else
+    let ende := Datum.plusJahre errichtet jahre
+    match betriebsbewilligt with
+    | some t => .ofBool (Datum.lt ende t)
+    | none => .ofBool (Datum.lt ende stichtag)
+
+theorem erloeschen_grenze :
+    erloschen ⟨2020, 3, 2⟩ ⟨2030, 1, 7⟩ (some ⟨2025, 3, 2⟩) 5 = .nein ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2030, 1, 7⟩ (some ⟨2025, 3, 3⟩) 5 = .ja ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ none 5 = .nein ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 5 = .ja ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 10 = .nein ∧
+      erloschen ⟨2012, 1, 2⟩ ⟨2025, 3, 3⟩ none 5 = .offen ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 11 = .offen := by
+  decide +kernel
+
+/-- § 16 Abs 1 zweiter Fall: Unterbrechung des Betriebs um mehr als fünf Jahre (letzter Betriebstag `zuletzt`).
+@key 20000106/p16/abs1 -/
+def erloschenUnterbrechung (zuletzt tag : Datum) : Wertung :=
+  if Datum.lt zuletzt inKraft then .offen else .ofBool (Datum.lt (Datum.plusJahre zuletzt 5) tag)
+
+theorem unterbrechung_grenze :
+    erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ = .nein ∧
+      erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ = .ja := by
+  decide +kernel
+
+/-- Liegt `n` Tage vor `antrag` noch ein zulässiger Antragstag (plus drei Monate nicht nach `ablauf`), und sind alle Tage von ihm
+bis zum Antrag (ohne den Antragstag) frei? -/
+def folgtAufFreieTage (antrag ablauf : Datum) (k : Fristkalender) (n : Nat) : Bool :=
+  Datum.le (Datum.plusMonate (Datum.ofTag (antrag.toTag - n)) 3) ablauf &&
+    (List.range n).all (fun j => Regel.frei .avg33 k false (antrag.toTag - n + j))
+
+/-- § 16 Abs 2: ist der Verlängerungsantrag rechtzeitig für eine Frist, die am `ablauf` endet? Der wichtige Grund bleibt Eingabe.
+@key 20000106/p16/abs2 -/
+def antragRechtzeitig (antrag ablauf : Datum) (k : Fristkalender) : Wertung :=
+  if Datum.lt antrag inKraft then .offen
+  else if Datum.lt antrag ⟨2024, 11, 15⟩ then .ofBool (Datum.le antrag ablauf)
+  else if Datum.le (Datum.plusMonate antrag 3) ablauf then .ja
+  else if (List.range 6).any (fun n => folgtAufFreieTage antrag ablauf k (n + 1)) then .offen
+  else .nein
+
+/-- Antrag zwei Monate vor Ablauf: nach alter Fassung genügt er, nach neuer nicht. -/
+theorem antrag_alt_neu :
+    antragRechtzeitig ⟨2024, 1, 8⟩ ⟨2024, 3, 8⟩ argKalender = .ja ∧
+      antragRechtzeitig ⟨2025, 1, 8⟩ ⟨2025, 3, 10⟩ argKalender = .nein := by
+  decide +kernel
+
+theorem antrag_grenzen :
+    antragRechtzeitig ⟨2025, 1, 8⟩ ⟨2025, 4, 8⟩ argKalender = .ja ∧
+      antragRechtzeitig ⟨2025, 1, 9⟩ ⟨2025, 4, 8⟩ argKalender = .nein ∧
+      antragRechtzeitig ⟨2025, 4, 8⟩ ⟨2025, 4, 8⟩ argKalender = .nein ∧
+      antragRechtzeitig ⟨2025, 1, 9⟩ ⟨2025, 4, 6⟩ argKalender = .nein ∧
+      antragRechtzeitig ⟨2025, 1, 7⟩ ⟨2025, 4, 6⟩ argKalender = .offen ∧
+      antragRechtzeitig ⟨2012, 1, 9⟩ ⟨2025, 4, 8⟩ argKalender = .offen := by
+  decide +kernel
+
+/-! ## Aufnahme (§§ 67, 87) -/
+
+/-- § 67 Abs 2 und § 87.
+@key 20000106/p67/abs2 -/
+def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
+  if Datum.lt stichtag ⟨2014, 1, 1⟩ then .offen else aufnahmeRegel oeffentlich p
+
+theorem aufnahme_faelle :
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .nein, true⟩ = .darfNicht ∧
+      aufnahme ⟨2013, 1, 7⟩ true ⟨.ja, false, .ja, true⟩ = .offen := by
+  decide +kernel
+
+/-! ## Strafen (§ 115) -/
+
+/-- Höchstbetrag in Euro nach § 115 Abs 2; `none`: Tat vor dem Inkrafttreten.
+@key 20000106/p115/abs2
+@key 20000106/p115/abs1 -/
+def hoechststrafe (tattag : Datum) : Option Nat :=
+  if Datum.lt tattag inKraft then none else some 4500
+
+theorem strafe_grenze : hoechststrafe ⟨2012, 12, 6⟩ = none ∧ hoechststrafe ⟨2012, 12, 7⟩ = some 4500 := by
+  decide +kernel
+
+/-- Vergleich der allgemeinen Rahmen: Salzburg § 93 Abs 2 (2 200 Euro), Steiermark § 115 Abs 2 (4 500 Euro). -/
+theorem strafe_steiermark_salzburg :
+    hoechststrafe ⟨2026, 1, 7⟩ = some 4500 ∧
+      SKAG.Betrieb.strafrahmen ⟨2026, 1, 7⟩ false false = .rahmen ⟨2200, 2⟩ := by
+  decide +kernel
+
+end AustrianLawLean.StKAG.Betrieb
