@@ -199,15 +199,17 @@ theorem anpassung_faelle :
 /-- § 12 Abs 1: Ende der Anpassungsfrist, zehn Jahre nach dem Inkrafttreten (`inkraft` ist Eingabe). -/
 def anpassungsfristEnde (inkraft : Datum) : Datum := Datum.plusJahre inkraft 10
 
-/-- § 12 Abs 2: Nach Ablauf der Frist ohne Anpassung gilt § 10 sinngemäß. -/
-def paragraf10Sinngemaess (inkraft stichtag : Datum) (angepasst : Bool) : Wertung :=
-  (Wertung.ofBool (!angepasst)).und (fristVorbei (anpassungsfristEnde inkraft) stichtag)
+/-- § 12 Abs 2: Nach Ablauf der Frist ohne Anpassung gilt § 10 sinngemäß. `pflichtig`: Anpassungspflicht nach Abs 1
+    (`anpassungspflichtig`). -/
+def paragraf10Sinngemaess (inkraft stichtag : Datum) (pflichtig : Wertung) (angepasst : Bool) : Wertung :=
+  pflichtig.und ((Wertung.ofBool (!angepasst)).und (fristVorbei (anpassungsfristEnde inkraft) stichtag))
 
 theorem anpassung_frist :
     anpassungsfristEnde ⟨2000, 1, 1⟩ = ⟨2010, 1, 1⟩ ∧
-      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2010, 6, 1⟩ false = .nein ∧
-      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2010, 6, 2⟩ false = .ja ∧
-      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2026, 1, 1⟩ true = .nein := by
+      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2010, 6, 1⟩ .ja false = .nein ∧
+      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2010, 6, 2⟩ .ja false = .ja ∧
+      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2026, 1, 1⟩ .ja true = .nein ∧
+      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2026, 1, 1⟩ .nein false = .nein := by
   decide +kernel
 
 end AustrianLawLean.NOeCPG.Strafen

@@ -37,7 +37,7 @@ Keine Entscheidung zu § 6 Abs 2 NÖ CPG gefunden (siehe `NOeCPG.Errichtung`, Ab
 * **Aufrunden ist genau richtig (`achter_genuegt`, `achter_knapp`, `zwanzig_genuegt`, `dreissig_genuegt`):** Die Anzahl deckt jede Zahl von Standplätzen für alle drei Gruppen, und für Waschbecken und Klosette (achter-Gruppe) ist ein Gerät weniger für mehr als null Standplätze zu wenig (`achter_knapp`, für `n ≥ 1`).
 * **Mehr Standplätze verlangen nie weniger Waschbecken und Klosette (`achter_monoton`):** Die Anzahl ist in der Standplatzzahl monoton (für die achter-Gruppe bewiesen).
 
-**Annahmen (Lesarten):** (1) „je angefangene“ = Aufrunden (`(n + 7) / 8` usw.). (2) Die Gruppen von 8, 20 und 30 gelten für die genannten Einrichtungen, die Warm- und Kaltwasserpflicht (§ 6 Abs 2 letzter Satz), die Trennung nach Geschlechtern (§ 6 Abs 3) und den behindertengerechten Klosett-Anteil sind nicht modelliert. (3) Der Abstand von 200 m (§ 6 Abs 4) ist eine Zahl in Metern; die Messart ist nicht modelliert.
+**Annahmen (Lesarten):** (1) „je angefangene“ = Aufrunden (`(n + 7) / 8` usw.). (2) Die Gruppen von 8, 20 und 30 gelten für die genannten Einrichtungen, die Warm- und Kaltwasserpflicht (§ 6 Abs 2 letzter Satz) ist nicht modelliert. (3) Der Abstand von 200 m (§ 6 Abs 4) ist eine Zahl in Metern; die Messart ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -70,7 +70,7 @@ def achterGruppe (standplaetze : Nat) : Nat :=
 def zwanzigerGruppe (standplaetze : Nat) : Nat :=
   (standplaetze + 19) / 20
 
-/-- § 6 Abs 2: ein Geschirrspülbecken bzw. Wäschespülbecken oder eine Waschmaschine je angefangene 30 Standplätze. -/
+/-- § 6 Abs 2: je angefangene 30 Standplätze ein Geschirrspülbecken und dazu ein Wäschespülbecken oder eine Waschmaschine. -/
 def dreissigerGruppe (standplaetze : Nat) : Nat :=
   (standplaetze + 29) / 30
 
@@ -183,7 +183,7 @@ def trennungGenuegt (standplaetze maenner frauen pissstaende : Nat) (einBehinder
   let soll := achterGruppe standplaetze
   if soll = 0 then .ja
   else if einBehindertengerecht = false then .nein
-  else if maenner + pissstaende + frauen < soll then .nein
+  else if maenner + min pissstaende ((soll + 1) / 4) + frauen < soll then .nein
   else if soll % 2 = 0 then
     Wertung.ofBool (decide (soll / 2 ≤ maenner + min pissstaende (soll / 4)) && decide (soll / 2 ≤ frauen))
   else if decide ((soll + 1) / 2 ≤ maenner + min pissstaende ((soll + 1) / 4)) && decide ((soll + 1) / 2 ≤ frauen) then .ja
@@ -199,7 +199,8 @@ theorem pissstand_haelfte :
 /-- Bei 24 Standplätzen (drei Klosette): zwei je Geschlecht genügt sicher, zwei und eines bleiben offen. -/
 theorem trennung_ungerade :
     trennungGenuegt 24 2 2 0 true = .ja ∧ trennungGenuegt 24 2 1 0 true = .offen ∧ trennungGenuegt 24 1 2 0 true = .offen ∧
-      trennungGenuegt 24 3 0 0 true = .nein ∧ trennungGenuegt 24 1 1 0 true = .nein := by
+      trennungGenuegt 24 3 0 0 true = .nein ∧ trennungGenuegt 24 1 1 0 true = .nein ∧
+      trennungGenuegt 8 0 0 1 true = .nein := by
   decide
 
 /-! ## Abwasser (§ 6 Abs 5) -/

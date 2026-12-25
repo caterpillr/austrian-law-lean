@@ -35,6 +35,8 @@ geben die Funktionen dazu `offen`. §§ 35 und 36 gelten in der Fassung ab 25. 5
   der Maßnahme, `nein` erst zehn Jahre nach dem Ende der Behandlung, dazwischen `offen`.
 * **Fünf Jahre Fortbildung (§ 33 Abs 1):** ‚Innerhalb eines Zeitraumes von fünf Jahren‘ rechnet das Modell für ein
   vom Aufrufer gewähltes Fünfjahresfenster; ob rollierend oder in festen Blöcken, sagt der Text nicht.
+* **Nur mit Bild (§ 32a):** Das Modell liest ‚synchron mit Audio und Video‘ als Bedingung und verneint das reine
+  Telefonat. Gegenlesart: § 32a regelt nur die Online-Ausübung mit Audio und Video und sagt über das Telefon nichts.
 
 ## Spannungen
 
@@ -91,7 +93,8 @@ theorem ohne_video_nein_plg (s : Datum) (hs : Datum.lt s inkraft2025 = false) (n
   unfold onlineZulaessig; rw [hs]; cases e <;> cases n <;> cases p <;> rfl
 
 /-- § 33 Abs 1: mindestens 150 Einheiten Fortbildung und Supervision in fünf Jahren, für in die Liste
-Eingetragene. `none`, wenn die Person nicht eingetragen ist (keine Pflicht). -/
+Eingetragene. `einheitenImFenster` zählt ein abgelaufenes Fünfjahresfenster; vorher ist noch nichts verletzt.
+`none`, wenn die Person nicht eingetragen ist (keine Pflicht). -/
 def fortbildungErfuellt (eingetragen : Bool) (einheitenImFenster : Nat) : Option Bool :=
   if eingetragen then some (decide (150 ≤ einheitenImFenster)) else none
 
@@ -150,7 +153,7 @@ example : auskunft .patient .ja = some .ja ∧ auskunft .vertreterOderBenannte .
 
 /-- § 35 Abs 2: Einsicht in die Dokumentation und Abschriften (gegen Kostenersatz) erhalten Patientin und
 gesetzliche Vertretung nur, soweit das Vertrauensverhältnis nicht gefährdet wird, anders als bei der Auskunft nach
-§ 36 Abs 1. `none`: nicht nach § 35 Abs 2. -/
+§ 36 Abs 1. `none`: nicht nach § 35 Abs 2. Ein Auskunftsrecht nach Art 15 DSGVO ist nicht geprüft. -/
 def einsicht (wer : Anfragender) (istGesetzlicheVertretung : Bool) (gefaehrdetVertrauen : Wertung) : Option Wertung :=
   match wer with
   | .patient => some (Wertung.nicht gefaehrdetVertrauen)

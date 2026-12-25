@@ -44,8 +44,8 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
 
 * **Ein Abstellplatz ist erst seit 1. August 2020 strafbar (`abstellplatz_stichtag`):** Vorher nennt lit a nur den Campingplatz ohne
   Bewilligung.
-* **Drei Strafen wegen § 12 Abs 3 sperren (`sperre_dreimal`):** Gleich wie viele Jahre dazwischen liegen; eine Tilgung nennt § 15 nicht,
-  das Modell prüft sie nicht (Eingabe: die Zahl der zählenden Bestrafungen).
+* **Drei Strafen wegen § 12 Abs 3 sperren (`sperre_dreimal`):** § 15 nennt keinen Zeitraum, in dem die Strafen liegen müssen; ob getilgte Strafen zählen, prüft
+  das Modell nicht (Eingabe: die Zahl der zählenden Bestrafungen).
 * **Die Polizei hilft beim Campingplatz, nicht beim Abstellplatz (`polizei`):** § 17 Abs 3.
 * **Der alte Abstellplatz (`altbestand_grenze`):** Drei Monate nach dem 1. August 2020 ist Sonntag, 1. November 2020
   (Allerheiligen); ob eine Anzeige am 2. November genügt, lässt das Modell offen.
@@ -158,7 +158,8 @@ inductive Platzart where
 /-- § 15 Abs 2 Satz 1: Sperre eines ohne Bewilligung bzw. Anzeige betriebenen Platzes. `einordnung` ist die Vorfrage, ob die Fläche
     ein Campingplatz (VwGH 2011/06/0159) bzw. ein Abstellplatz nach § 1 Abs 6 ist. `erlaubtOderNichtPflichtig`: bewilligt bzw.
     angezeigt, oder gar nicht bewilligungs- oder anzeigepflichtig. `altbestand`: Abstellplatz, der am 1. August 2020 schon bestand;
-    bis 2. November 2020 lief die Anzeigefrist (Art II Abs 2), dann offen. `none` vor dem 1. Oktober 2011. -/
+    bis zum Ende der Anzeigefrist nach Art II Abs 2 (rechnerisch 1. November 2020, ein Sonntag; am 2. November
+    offen) ist das Ergebnis nicht fest. `none` vor dem 1. Oktober 2011. -/
 def sperreOhneErlaubnis (platz : Platzart) (stichtag : Datum) (einordnung : Wertung)
     (betrieben erlaubtOderNichtPflichtig altbestand : Bool) : Option Wertung :=
   if Datum.lt stichtag ⟨2011, 10, 1⟩ then none

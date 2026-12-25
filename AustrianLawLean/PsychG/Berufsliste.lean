@@ -117,7 +117,8 @@ ausgeübt. -/
 def praxisangaben (p : Person) : Bool :=
   !p.uebtInOesterreichAus || (p.versicherung && p.arbeitsort)
 
-/-- §§ 19, 28 Abs 1 (Lesart Z 1 bis 6): Anspruch auf Eintragung. -/
+/-- §§ 19, 28 Abs 1 (Lesart Z 1 bis 6): Anspruch auf Eintragung. Nicht mitgeprüft sind die Nachweise bei
+Wiedereintragung (Abs 2, `rueckkehrNachweise`) und die Sperre (`sperreAbgelaufen`). -/
 def eintragungsfaehig (stichtag : Datum) (p : Person) : Wertung :=
   if Datum.lt stichtag inkraft2025 then .offen
   else Wertung.und (persoenlich p) (Wertung.ofBool (praxisangaben p))
@@ -226,7 +227,8 @@ example :
 
 /-- §§ 21b, 30b Abs 11 (bis 31. 12. 2024 § 21 Abs 8 alt): Wiedereintragung nach Entzug mangels
 Vertrauenswürdigkeit frühestens fünf Jahre nach rechtskräftiger Entziehung. Das ist nur die Zeitschranke; der
-Nachweis der Aufarbeitung kommt dazu. Für Anträge vor dem 1. 1. 2025 `offen`. -/
+Nachweis der Aufarbeitung kommt dazu. § 21b Abs 11 nennt die Wiedereintragung; das Modell stellt auf den Tag des
+Antrags ab und sagt damit nichts über eine spätere Entscheidung über einen verfrühten Antrag. Für Anträge vor dem 1. 1. 2025 `offen`. -/
 def sperreAbgelaufen (rechtskraft antrag : Datum) : Wertung :=
   if Datum.lt antrag inkraft2025 then .offen
   else Wertung.ofBool (Datum.lt (rechtskraft.plusJahre 5) antrag)
@@ -248,9 +250,11 @@ structure Ruhensstand where
   massnahme : Bool
 
 /-- §§ 21a, 30a: Die Berechtigung ruht am Tag `t`. Ein vor dem 1. 1. 2025 eingetroffener Verzicht ist `offen`: Er
-führte damals zum Erlöschen (§ 21 Abs 1 Z 3 alt), nicht zum Ruhen. -/
+führte damals zum Erlöschen (§ 21 Abs 1 Z 3 alt), nicht zum Ruhen. Eine geltende Maßnahme führt jedenfalls zum
+Ruhen. -/
 def ruht (t : Datum) (r : Ruhensstand) : Wertung :=
   if Datum.lt t inkraft2025 then .offen
+  else if r.massnahme then .ja
   else if (match r.verzichtEingetroffen with | some a => Datum.lt a inkraft2025 | none => false) then .offen
   else
     let verzicht : Bool :=
@@ -258,7 +262,7 @@ def ruht (t : Datum) (r : Ruhensstand) : Wertung :=
       | none => false
       | some a =>
         Datum.le a t && (match r.verzichtEnde with | none => true | some e => Datum.lt t e)
-    Wertung.ofBool (verzicht || r.massnahme)
+    Wertung.ofBool verzicht
 
 /-- Verzicht eingetroffen am 1. 3., zurückgenommen am 1. 9.: ruht vom 1. 3. bis 31. 8. -/
 example :
@@ -266,7 +270,8 @@ example :
     ruht ⟨2026, 3, 1⟩ ⟨some ⟨2026, 3, 1⟩, some ⟨2026, 9, 1⟩, false⟩ = .ja ∧
     ruht ⟨2026, 8, 31⟩ ⟨some ⟨2026, 3, 1⟩, some ⟨2026, 9, 1⟩, false⟩ = .ja ∧
     ruht ⟨2026, 9, 1⟩ ⟨some ⟨2026, 3, 1⟩, some ⟨2026, 9, 1⟩, false⟩ = .nein ∧
-    ruht ⟨2026, 9, 1⟩ ⟨none, none, true⟩ = .ja := by decide
+    ruht ⟨2026, 9, 1⟩ ⟨none, none, true⟩ = .ja ∧
+    ruht ⟨2026, 9, 1⟩ ⟨some ⟨2020, 3, 1⟩, none, true⟩ = .ja := by decide
 
 /-- Zur selbständigen Ausübung am Tag `t`: die Voraussetzungen der §§ 16, 25 Abs 1 und kein Ruhen (§§ 21a, 30a).
 Eine frühere Entziehung ist hier nicht geprüft; für die Wiedereintragung siehe `sperreAbgelaufen`. -/
@@ -291,7 +296,8 @@ inductive Aenderung where
   deriving DecidableEq, Repr
 
 /-- § 31 Abs 1 Z 4: Die Meldepflicht entsteht. Die Aufzählung ist mit ‚insbesondere‘ offen; die hier genannten sind
-jedenfalls zu melden. -/
+jedenfalls zu melden. `voraussichtlichesEnde` ist der Tag der geplanten Wiederaufnahme (erster Tag nach der
+Unterbrechung). -/
 def meldepflichtig : Aenderung → Bool
   | .unterbrechung b e => Datum.lt (b.plusMonate 3) e
   | _ => true
@@ -351,7 +357,7 @@ example :
 /-- §§ 20, 29 Abs 5: höchstens vier Hinweise auf Spezialisierungen in Klammern. Die Kenntnisse müssen nach der
 Berufsberechtigung erworben sein, ‚insbesondere‘ durch mehrjährige Tätigkeit und ein Curriculum von mindestens
 120 Einheiten; die Methode braucht ein Mindestmaß an Rationalität und das Wissen des Psychologiestudiums. Weil
-‚insbesondere‘ andere Wege nicht ausschließt, ist ein kürzeres Curriculum `offen`, ebenso der Altfall des § 48 Abs 6
+‚insbesondere‘ andere Wege nicht ausschließt, ist ein kürzeres Curriculum `offen` (fehlen die Kenntnisse: `nein`), ebenso der Altfall des § 48 Abs 6
 (am 1. 7. 2014 eingetragen, eigene Voraussetzungen, nicht modelliert). -/
 def spezialisierungenZulaessig (anzahl : Nat) (kenntnisseNachBerechtigung methodeGeeignet : Wertung)
     (curriculumEinheiten : List Nat) (altfall : Bool) : Wertung :=
@@ -359,8 +365,9 @@ def spezialisierungenZulaessig (anzahl : Nat) (kenntnisseNachBerechtigung method
   else if anzahl == 0 then .ja
   else
     let weg : Wertung :=
-      if altfall || curriculumEinheiten.length != anzahl || curriculumEinheiten.any (fun e => decide (e < 120))
-      then .offen else kenntnisseNachBerechtigung
+      if altfall then .offen
+      else if curriculumEinheiten.length != anzahl || curriculumEinheiten.any (fun e => decide (e < 120))
+      then Wertung.und kenntnisseNachBerechtigung .offen else kenntnisseNachBerechtigung
     Wertung.und weg methodeGeeignet
 
 /-- Vier Hinweise gehen, fünf nicht; unter 120 Einheiten und im Altfall ist es offen. -/
@@ -368,6 +375,7 @@ example :
     spezialisierungenZulaessig 4 .ja .ja [120, 120, 130, 200] false = .ja ∧
     spezialisierungenZulaessig 5 .ja .ja [120, 120, 120, 120, 120] false = .nein ∧
     spezialisierungenZulaessig 1 .ja .ja [119] false = .offen ∧
+    spezialisierungenZulaessig 1 .nein .ja [119] false = .nein ∧
     spezialisierungenZulaessig 1 .ja .ja [] true = .offen ∧
     spezialisierungenZulaessig 1 .ja .nein [120] false = .nein := by decide
 

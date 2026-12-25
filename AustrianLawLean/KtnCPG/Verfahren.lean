@@ -57,7 +57,7 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
   wenn alles andere passt; am See braucht es eine Badegelegenheit.
 * **Die Fertigstellungsfrist kann am freien Tag enden (`frist_feiertag`):** Bei Rechtskraft am 26. Oktober 2023 ist der rechnerisch
   letzte Tag der Nationalfeiertag 2025, ein Sonntag; ob eine Anzeige am 27. Oktober genügt, lässt das Modell offen.
-* **Betrieb ohne Anzeige nur, solange die Bewilligung wirkt (`betrieb_haengt_nicht_an_anzeige`, `betrieb_nach_fristablauf`):**
+* **Betrieb ohne Anzeige nur, solange die Bewilligung wirkt (`betrieb_nach_fristablauf`):**
   § 11 Abs 1 knüpft die Aufnahme des Betriebs an die Fertigstellung, nicht an die Überprüfung. Wird die Fertigstellung aber nicht binnen
   der Frist des § 10 angezeigt, wird die Bewilligung unwirksam. Die nicht unverzügliche Anzeige ist außerdem nach § 15 Abs 1 lit d
   strafbar (`KtnCPG.Strafen`).
@@ -344,7 +344,7 @@ structure Fertigstellung where
 def betriebNach (beginn : Datum) (f : Fertigstellung) : Wertung :=
   betriebAufnehmbar beginn f.fertig f.entspricht f.wirksam
 
-/-- § 11 Abs 1: Bei gegebener Wirksamkeit der Bewilligung ändert die Anzeige nichts an der Befugnis zum Betrieb. -/
+/-- § 11 Abs 1: Bei gegebener Wirksamkeit der Bewilligung ändert die Anzeige nichts an der Befugnis zum Betrieb. Ausgewiesen: Der Satz entfaltet nur die Definition. -/
 theorem betrieb_haengt_nicht_an_anzeige (t : Datum) (f : Fertigstellung) (b : Bool) :
     betriebNach t { f with angezeigt := b } = betriebNach t f := rfl
 

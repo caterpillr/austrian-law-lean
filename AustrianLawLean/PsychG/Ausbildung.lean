@@ -36,7 +36,8 @@ Ausbildungen nach neuem Recht.
 * **Drittel:** Gemessen wird je Modul; die Lesart ‚ein Drittel je einzelnem Inhaltsblock‘ rechnet das Modell nicht.
 * **Fünf Jahre:** Der fünfjährige Rahmen (§ 8 Abs 1) endet an dem durch Zahl entsprechenden Tag
   (§ 902 Abs 2 ABGB, analog) und wird um die Tage der berücksichtigungswürdigen Unterbrechung verlängert; eine
-  Verschiebung auf einen Werktag rechnet das Modell nicht (bloßer Zeitablauf).
+  Verschiebung auf einen Werktag rechnet das Modell nicht (bloßer Zeitablauf). § 8 Abs 3 spricht von Gründen für
+  eine ‚mögliche‘ Überschreitung; das Modell verlängert den Rahmen bei einem genannten Grund ohne Ermessen.
 * **Beginn vor dem 1. 7. 2014:** Wer die theoretische Ausbildung davor begonnen hat, kann nach altem oder neuem
   Recht fortsetzen (§ 48 Abs 1). Das Modell prüft nur die neuen Zahlen und gibt für diese Fälle `offen`.
 

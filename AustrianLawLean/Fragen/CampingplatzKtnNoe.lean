@@ -49,8 +49,8 @@ theorem frage_ktn_dritte_verlaengerung :
   decide
 
 /-- **Frage:** Ein Stellplatz für Wohnmobile in Kärnten mit Stromanschluss ist für zwölf Personen gedacht. Müssen wir ihn anzeigen?
-    **Antwort:** Ja, wenn die Fahrzeuge dort in der Regel nur kurz stehen: mehr als zehn Personen und andere Leistungen neben der
-    Stellfläche (§ 1 Abs 5 und 6). Angenommen ist, dass der Stromanschluss als andere infrastrukturelle Leistung genügt; das sagt der
+    **Antwort:** Ja, wenn die Fahrzeuge dort in der Regel nur kurz stehen und die Stellflächen räumlich zusammenhängen: mehr als zehn
+    Personen und andere Leistungen neben der Stellfläche (§ 1 Abs 5 und 6). Angenommen ist, dass der Stromanschluss als andere infrastrukturelle Leistung genügt; das sagt der
     Text nicht ausdrücklich. -/
 theorem frage_ktn_abstellplatz :
     KtnCPG.Betrieb.anzeigepflichtig ⟨2026, 7, 1⟩ KtnCPG.Betrieb.musterFlaeche = some true := by

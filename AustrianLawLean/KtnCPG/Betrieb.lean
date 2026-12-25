@@ -38,8 +38,8 @@ vorher drei Jahre (`pruefIntervall`). Vor dem 1. Oktober 2011 sagt das Modell ni
 Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH, 18 Rechtssätze).
 
 * VwGH 93/06/0228, ECLI:AT:VWGH:1993:1993060228.X01: »Die Vorgangsweise nach § 14 Krnt CampingplatzG ("Überprüfung") setzt nämlich
-  einen bereits bewilligten Campingplatz voraus.« Ein nicht bewilligter Platz ist nach § 15 Abs 2 zu sperren (`massnahme`,
-  `KtnCPG.Strafen.sperreOhneErlaubnis`).
+  einen bereits bewilligten Campingplatz voraus.« Für einen ohne Bewilligung betriebenen, bewilligungspflichtigen Platz gilt stattdessen die Sperre nach
+  § 15 Abs 2 (`massnahme`, `KtnCPG.Strafen.sperreOhneErlaubnis`).
 
 ## Befunde
 
@@ -284,7 +284,7 @@ inductive Massnahme where
   | auftragUndSperre
   /-- Sperre wegen versäumten Auftrags, ohne neue Beanstandung -/
   | sperre
-  /-- § 14 gilt nicht: nicht bewilligter Platz (§ 15 Abs 2) -/
+  /-- § 14 gilt nicht: nicht bewilligter Platz (zur Sperre siehe § 15 Abs 2) -/
   | nichtAnwendbar
   deriving DecidableEq, Repr
 

@@ -45,7 +45,8 @@ open AustrianLawLean.PsychG.Berufsliste in
 /-- **Frage:** Ich habe alle Nachweise, bin aber noch nicht in die Liste der Klinischen Psychologinnen eingetragen. Darf
     ich schon selbständig arbeiten?
     **Antwort:** Nein. Die Eintragung ist selbst eine Voraussetzung (§ 25 Abs 1 Z 7 PlG); die übrigen Ziffern geben
-    nur den Anspruch auf Eintragung. Angenommen ist ein Tag im Jahr 2026 und dass die übrigen Voraussetzungen erfüllt
+    nur den Anspruch auf Eintragung. Die vorübergehende Ausübung ohne Eintragung aus dem Ausland (§§ 12h, 12j) ist
+    hier nicht gemeint. Angenommen ist ein Tag im Jahr 2026 und dass die übrigen Voraussetzungen erfüllt
     sind. -/
 theorem frage_vor_eintragung : berechtigtSelbstaendig ⟨2026, 3, 1⟩ musterNeu = .nein := by decide
 
