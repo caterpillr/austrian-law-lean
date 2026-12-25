@@ -63,8 +63,10 @@ Verordnung gilt seit 1. Oktober 2026); VwGH und VfGH nicht abgefragt.
 
 * @nicht-modelliert 20012320/p10/abs1: Verbot der Benachteiligung bei medizinischer Versorgung und Kosten: ein Verbot ohne
   Zahl, Frist oder Ausnahme.
+* @nicht-modelliert 20013273/p16/abs1/satz1: Inkrafttreten am 1. Oktober 2026 und Anwendung auf Schwangerschaften und Geburten
+  nach dem 30. September 2026; die Geburten rechnet `ekpuvAnwendbar`, die noch andauernden Schwangerschaften nicht.
 * @nicht-modelliert 20013273/p16/abs1/satz3: Außerkrafttreten der Mutter-Kind-Pass-Verordnung 2002.
-* Schwangerschaften, die am Tag der Frage noch andauern (§ 16 Abs 1), und der Inhalt der Mutter-Kind-Pass-Verordnung 2002.
+* Der Inhalt der Mutter-Kind-Pass-Verordnung 2002.
 * Die Verantwortung dafür, dass ein Gesundheitsdiensteanbieter wegen der Sperre einen wesentlichen Umstand nicht kennt
   (§ 10 Abs 2 erster Fall): Haftungsfrage, nicht modelliert.
 
@@ -85,7 +87,8 @@ open AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto (Auslegung)
 
 /-- § 16 Abs 1 Sätze 1 und 2 EKPUV: Ist die Verordnung auf das an `geburt` geborene Kind anzuwenden? Nach dem 30. September
     2026 geboren: `ja`; sonst nach der Wertung, ob das Kind von der Mutter-Kind-Pass-Verordnung 2002 erfasst war.
-    @key 20013273/p16/abs1/satz1-2 -/
+    Satz 1 nennt auch Schwangerschaften; die prüft diese Funktion nicht.
+    @key 20013273/p16/abs1/satz2 -/
 def ekpuvAnwendbar (geburt : Datum) (vonMuKiPassVErfasst : Wertung) : Wertung :=
   if Datum.lt ⟨2026, 9, 30⟩ geburt then .ja else vonMuKiPassVErfasst
 

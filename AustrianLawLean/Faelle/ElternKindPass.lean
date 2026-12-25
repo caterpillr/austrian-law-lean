@@ -60,7 +60,7 @@ def verlauf : Verlauf := { festgestelltInWoche := 24, geburtInWoche := 34, keinA
 /-- Nachweis: dritte und vierte Schwangerenuntersuchung und alle fünf Kindesuntersuchungen rechtzeitig. -/
 def nachweis : Nachweis :=
   { schwangereRechtzeitig := fun u => u == dritte || u == vierte, kindRechtzeitig := fun _ => true,
-    laborErste := true, laborZweite := true }
+    laborErsteRechtzeitig := true, laborZweiteRechtzeitig := true }
 
 /-- Geburtsdatum des Kindes. -/
 def geburtKind : Datum := ⟨2027, 3, 15⟩
@@ -85,8 +85,8 @@ theorem fall_ohne_entscheidung :
     Voraussetzung nicht erfüllt, wenn das zu vertreten ist, und offen, solange das nicht entschieden ist, obwohl sie die erste
     Schwangerenuntersuchung selbst nicht nachholen muss (§ 9 Abs 2 EKPUV). -/
 theorem fall_ohne_labor :
-    kbgErfuellt verlauf { nachweis with laborErste := false } = .offen ∧
-    kbgErfuellt verlauf { nachweis with laborErste := false, laborNichtZuVertreten := .nein } = .nein := by
+    kbgErfuellt verlauf { nachweis with laborErsteRechtzeitig := false } = .offen ∧
+    kbgErfuellt verlauf { nachweis with laborErsteRechtzeitig := false, laborErsteNichtZuVertreten := .nein } = .nein := by
   decide
 
 /-- **Satz (der Maßstab, § 50 Abs 38 KBGG):** Das Kind ist am 15. März 2027 geboren, also nach dem 1. März 2027: Für das

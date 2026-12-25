@@ -9,7 +9,7 @@ Beispielfragen an die Module `EKPG/Untersuchungsprogramm.lean`, `EKPG/Geltung.le
 (siehe Dateikopf der Module, besonders die Lesarten zu Lebenswochen, Lebensmonaten und Schwangerschaftswochen): Die Lebenswoche
 zählt im Modell die Lebenstage ab dem Geburtstag (Tag 0 bis 6); wo es auf einen Tag ankommt (letzter Tag der ersten Lebenswoche,
 Schließungstag des eEKP, siebenter Tag des Zugriffs), steht die Lesart in der Antwort. Die Fristen des § 7 KBGG für den Nachweis
-rechnet `KBGG.ElternKindPass`, nicht diese Fragen. Die Antworten sprechen mit ‚Sie‘. Keine Rechtsauskunft. Siehe README.
+rechnet `KBGG.ElternKindPass`; diese Fragen verwenden sie nur bei der Sperre. Die Antworten sprechen mit ‚Sie‘. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.ElternKindPass
@@ -62,7 +62,8 @@ theorem frage_spaet_festgestellt :
     Fehlt sie und ist das zu vertreten, besteht kein Anspruch in voller Höhe; konnten Sie nichts dafür, schadet es nicht
     (§ 7 Abs 3 Z 1 KBGG). Ob die neue Verordnung für Ihr Kinderbetreuungsgeld gilt, hängt vom Tag der Bestätigung und der
     Geburt ab (`EKPG.Geltung`). -/
-theorem frage_labor_nachholen (n : Nachweis) (h : n.laborErste = false) (hw : n.laborNichtZuVertreten = .nein) :
+theorem frage_labor_nachholen (n : Nachweis) (h : n.laborErsteRechtzeitig = false)
+    (hw : n.laborErsteNichtZuVertreten = .nein) :
     kbgErfuellt { festgestelltInWoche := 24, geburtInWoche := 40, keinAnlassGlaubhaft := .ja } n = .nein :=
   labor_erste_unentbehrlich _ n h hw
 
@@ -76,16 +77,22 @@ theorem frage_alter_fall (v : Verlauf) (n : Nachweis) :
     untersuchungenFuerKbg (.amTag ⟨2026, 9, 30⟩) ⟨2027, 3, 1⟩ v n = kbgErfuellt v n :=
   ⟨untersuchungenFuerKbg_vor_maerz _ _ v n (by decide) (by decide), untersuchungenFuerKbg_ab_maerz _ _ v n (by decide)⟩
 
-/-- **Frage:** Ich habe den Zugriff auf meinen elektronischen Eltern-Kind-Pass gesperrt, deshalb fehlen der Kasse die
-    Nachweise. Kann ich sagen, ich hätte das nicht zu vertreten? **Antwort:** Nein: Die Verantwortung liegt bei Ihnen (§ 10
-    Abs 2 EKPG; dass das „zu vertreten“ im Sinn des § 7 Abs 3 Z 1 KBGG heißt, ist die Lesart des Modells). Die Bestätigungen
-    können Sie aber bis zum 18. Lebensmonat des Kindes nachbringen (§ 7 Abs 3 Z 2 KBGG); bei Ihren medizinischen Leistungen
-    und Kosten dürfen Sie deshalb nicht benachteiligt werden (§ 10 Abs 1 EKPG, nicht modelliert). -/
+/-- **Frage:** Ich habe Ärztinnen und Ärzten den Zugriff auf meine Daten im elektronischen Eltern-Kind-Pass gesperrt, deshalb
+    fehlen der Kasse die Nachweise. Kann ich sagen, ich hätte das nicht zu vertreten? **Antwort:** Nein: Die Verantwortung
+    liegt bei Ihnen (§ 10 Abs 2 EKPG; dass das „zu vertreten“ im Sinn des § 7 Abs 3 Z 1 KBGG heißt, ist die Lesart des
+    Modells). Nachbringen können Sie die Bestätigungen trotzdem (§ 7 Abs 3 Z 2 KBGG, bis zum 18. Lebensmonat des Kindes); bei
+    der medizinischen Versorgung und den Kosten dürfen Sie nicht benachteiligt werden (§ 10 Abs 1 EKPG, nicht modelliert). -/
 theorem frage_sperre (a : AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.Auslegung)
     (n : AustrianLawLean.KBGG.ElternKindPass.Nachweise) :
-    AustrianLawLean.KBGG.ElternKindPass.unverschuldet a (nachSperre n) = .nein := by
-  cases a <;> cases h : n.hinderungInNachweisfrist <;>
-    simp [AustrianLawLean.KBGG.ElternKindPass.unverschuldet, nachSperre, h]
+    AustrianLawLean.KBGG.ElternKindPass.unverschuldet a (nachSperre n) = .nein ∧
+    (AustrianLawLean.KBGG.ElternKindPass.nachbringenGenuegt a n = true →
+      AustrianLawLean.KBGG.ElternKindPass.vollerAnspruch a (nachSperre n) = .ja) := by
+  constructor
+  · cases a <;> cases h : n.hinderungInNachweisfrist <;>
+      simp [AustrianLawLean.KBGG.ElternKindPass.unverschuldet, nachSperre, h]
+  · intro h
+    rw [sperre_nie_offen, h]
+    simp [AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool]
 
 /-- **Frage:** Ist der elektronische Eltern-Kind-Pass meiner Tochter, geboren am 15. März 2027, am 23. Mai 2032 noch offen?
     **Antwort:** Ja, noch bis einschließlich 23. Mai 2032. Er wird zehn Tage nach dem Ende des Zeitraums geschlossen, in dem die neunte

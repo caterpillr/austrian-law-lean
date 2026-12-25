@@ -116,13 +116,14 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
   und „glaubhaft machen, dass für sie kein Anlass zu einer solchen Untersuchung bestand“ (`Verlauf.keinAnlassGlaubhaft`, Wertung). Die Voraussetzung ist das „oder“
   beider (`Verlauf.abs2Voraussetzung`, `abs2_alternativen`).
 * **Labormedizinische Untersuchungen (§ 3 Abs 2 und 4, § 9 Abs 2 EKPUV):** Sie gehören zur ersten und zur dritten
-  Schwangerenuntersuchung, und § 9 Abs 2 nennt sie bei später Feststellung neben den „ab dem Zeitpunkt der Feststellung“
-  vorgesehenen Untersuchungen. Das Modell führt sie deshalb als eigene Tatsachen. Die **erste** verlangt es immer: auch wenn
-  die erste Schwangerenuntersuchung nach § 9 Abs 2 nicht mehr nachzuholen ist (**Lesart**: „die in Anlage A genannten“ sind
-  nicht auf die ab der Feststellung vorgesehenen beschränkt; `labor_bei_spaeter_feststellung`). Die **zweite** verlangt es,
-  soweit die dritte Untersuchung nicht durch die Geburt nach § 9 Abs 3 entfällt (**Lesart**: Abs 3 nennt die Laboruntersuchungen
-  nicht; vor dem Ende der bis zur Geburt vorgesehenen Untersuchungen liegt sie dann nicht). Unterbleibt eine aus Gründen, die
-  nicht zu vertreten sind (§ 7 Abs 3 Z 1, § 24c Abs 2 Z 1 KBGG), schadet das nicht (Wertung, Voreinstellung offen).
+  Schwangerenuntersuchung und sind mit ihnen rechtzeitig vorzunehmen. § 9 Abs 2 nennt sie bei später Feststellung eigens neben
+  den „ab dem Zeitpunkt der Feststellung“ vorgesehenen Untersuchungen. Das Modell führt sie deshalb als eigene Tatsachen. Die
+  **erste** verlangt es immer, auch wenn die erste Schwangerenuntersuchung nach § 9 Abs 2 nicht mehr nachzuholen ist
+  (**Lesart**: „die in Anlage A genannten“ sind nicht auf die ab der Feststellung vorgesehenen beschränkt;
+  `labor_bei_spaeter_feststellung`). Wann eine nachgeholte Laboruntersuchung rechtzeitig ist, sagt die Verordnung nicht; das
+  Modell lässt dann jede Vornahme genügen (**Lesart**). Die **zweite** entfällt nur dort, wo die Geburt nach § 9 Abs 3 die
+  dritte Untersuchung entfallen lässt (**Lesart**: Abs 3 nennt die Laboruntersuchungen nicht). Ein nicht zu vertretender Grund
+  schadet nicht (§ 9 Abs 1 EKPUV, § 7 Abs 3 Z 1, § 24c Abs 2 Z 1 KBGG; Wertung, Voreinstellung offen).
 * **§ 8 (Lesart):** „bis zur Vollendung des ersten Lebensjahres“ endet im Modell am Vortag des ersten Geburtstags; am ersten
   Geburtstag selbst ist es **offen**, ob die Vollendung schon zu Beginn dieses Tages eintritt (Konvention des Repos,
   `Datum.vollendetAmAnfang`) oder erst mit seinem Ablauf (`elternberatung_grenzen`). Vor der Feststellung der Schwangerschaft sieht
@@ -149,9 +150,10 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
   Untersuchung), sind diese nicht erforderlich (der Satz gilt für `g < 24`; für spätere Wochen vor dem Fenster der vierten oder
   fünften Untersuchung deckt ihn nur die Entscheidungsfunktion an Beispielen ab), auch wenn § 9 Abs 2 offen ist (`geburt_vor_fenster_entscheidet`); die Einzelprüfungen sind in der Wertung „nicht zu vertreten“ monoton
   (`schwangereGenuegt_monoton`, `kindGenuegt_monoton`).
-* **Ohne Laboruntersuchung kein „ja“** (`labor_erste_unentbehrlich`, `labor_erste_offen`): Für jeden Verlauf, auch bei später
-  Feststellung, ist die Voraussetzung nicht erfüllt, wenn die erste labormedizinische Untersuchung fehlt und das zu vertreten
-  ist; solange offen ist, ob es zu vertreten ist, ist das Ergebnis nicht „ja“.
+* **Ohne erste Laboruntersuchung kein „ja“** (`labor_erste_unentbehrlich`, `labor_erste_offen`): Für jeden Verlauf, auch bei
+  später Feststellung, ist die Voraussetzung nicht erfüllt, wenn die erste labormedizinische Untersuchung nicht rechtzeitig
+  erfolgte und das zu vertreten ist; solange das offen ist, ist das Ergebnis nicht „ja“. Für die zweite gilt das, soweit sie
+  nicht durch die Geburt entfällt (nur an Beispielen geprüft, `labor_zweite_grenzen`).
 * Ob die Verordnung und das Untersuchungsprogramm überhaupt der Maßstab für das Kinderbetreuungsgeld sind (§ 16 Abs 1 EKPUV,
   § 50 Abs 38 KBGG), rechnet `EKPG/Geltung.lean`; `kbgErfuellt` prüft nur die Untersuchungen der EKPUV.
 * Der dokumentierte Ausgang jeder Entscheidung wird in Beispielen erreicht (`beispiel_ja`, `beispiel_nein`, `beispiel_offen`).
@@ -178,7 +180,7 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
 * Die Nachweisfristen und Rechtsfolgen des § 7 Abs 2 bis 4 und § 24c KBGG: `KBGG.ElternKindPass`, die Kürzung um
   1 300 Euro `KBGG.Kinderbetreuungsgeld`.
 * Welche Einzelleistungen eine labormedizinische Untersuchung nach Anlage A umfassen muss (etwa der oGTT nur bei erhöhtem
-  Risiko): Eingabe ist, ob sie vorgenommen wurde. Ein Zeitfenster für eine nach § 9 Abs 2 nachgeholte Laboruntersuchung nennt
+  Risiko): Eingabe ist, ob sie rechtzeitig vorgenommen wurde. Ein Zeitfenster für eine nach § 9 Abs 2 nachgeholte Laboruntersuchung nennt
   die Verordnung nicht.
 * Der Inhalt der Untersuchungen (Anlage A und B), die Leistungserbringer (§ 2 Abs 3 EKPG), Mehrlingsschwangerschaften,
   Hausgeburten und ausländische Untersuchungssysteme (RS0133136).
@@ -603,13 +605,17 @@ structure Nachweis where
   schwangereRechtzeitig : Schwangerenuntersuchung → Bool
   /-- Wurde die Kindesuntersuchung im Fenster vorgenommen (Tatsache; nur 1 bis 5 gehen ein)? -/
   kindRechtzeitig : Kindesuntersuchung → Bool
-  /-- § 3 Abs 2 EKPUV: Wurde die erste labormedizinische Untersuchung nach Anlage A vorgenommen (Tatsache)? Bei rechtzeitiger
-      Feststellung ist sie Teil der ersten Schwangerenuntersuchung, bei später Feststellung nennt sie § 9 Abs 2. -/
-  laborErste : Bool
-  /-- § 3 Abs 4 EKPUV: Wurde die zweite labormedizinische Untersuchung nach Anlage A vorgenommen (Tatsache)? -/
-  laborZweite : Bool
-  /-- § 7 Abs 3 Z 1, § 24c Abs 2 Z 1 KBGG: Unterbleibt eine Laboruntersuchung nur aus nicht zu vertretenden Gründen (Wertung)? -/
-  laborNichtZuVertreten : Wertung := .offen
+  /-- § 3 Abs 2 EKPUV: Wurde die erste labormedizinische Untersuchung nach Anlage A rechtzeitig vorgenommen, also im Fenster der
+      ersten Schwangerenuntersuchung (Tatsache)? War das Fenster bei der Feststellung schon vorbei (§ 9 Abs 2), zählt, ob sie
+      überhaupt vorgenommen wurde. -/
+  laborErsteRechtzeitig : Bool
+  /-- § 3 Abs 4 EKPUV: dasselbe für die zweite labormedizinische Untersuchung (Fenster der dritten Schwangerenuntersuchung). -/
+  laborZweiteRechtzeitig : Bool
+  /-- § 9 Abs 1 EKPUV, § 7 Abs 3 Z 1, § 24c Abs 2 Z 1 KBGG: Ist es nicht zu vertreten, dass die erste Laboruntersuchung nicht
+      rechtzeitig erfolgte oder unterblieb (Wertung)? -/
+  laborErsteNichtZuVertreten : Wertung := .offen
+  /-- Dasselbe für die zweite Laboruntersuchung. -/
+  laborZweiteNichtZuVertreten : Wertung := .offen
   /-- § 9 Abs 1 EKPUV: Überschreitung der Schwangerenuntersuchung von der Schwangeren nicht zu vertreten (Wertung). -/
   schwangereNichtZuVertreten : Schwangerenuntersuchung → Wertung := fun _ => .offen
   /-- § 11 EKPUV: Überschreitung der Kindesuntersuchung von den Eltern nicht zu vertreten (Wertung). -/
@@ -638,7 +644,7 @@ theorem kindGenuegt_freiwillig (n : Nachweis) (u : Kindesuntersuchung) (h : u = 
     Verlauf (Lesart, siehe Kopf).
     @key 20013273/p3/abs2 -/
 def laborErsteGenuegt (n : Nachweis) : Wertung :=
-  Wertung.oder (Wertung.ofBool n.laborErste) n.laborNichtZuVertreten
+  Wertung.oder (Wertung.ofBool n.laborErsteRechtzeitig) n.laborErsteNichtZuVertreten
 
 /-- § 3 Abs 4 und § 9 Abs 2 EKPUV: Genügt der Stand zur zweiten labormedizinischen Untersuchung? Sie gehört zur dritten
     Schwangerenuntersuchung und entfällt nur mit ihr durch die Geburt nach § 9 Abs 3 (Lesart, siehe Kopf), nicht durch eine späte
@@ -646,7 +652,7 @@ def laborErsteGenuegt (n : Nachweis) : Wertung :=
     @key 20013273/p3/abs4 -/
 def laborZweiteGenuegt (v : Verlauf) (n : Nachweis) : Wertung :=
   Wertung.oder (Wertung.nicht (erforderlichNachAbs3 v dritte))
-    (Wertung.oder (Wertung.ofBool n.laborZweite) n.laborNichtZuVertreten)
+    (Wertung.oder (Wertung.ofBool n.laborZweiteRechtzeitig) n.laborZweiteNichtZuVertreten)
 
 /-- § 2 EKPUV: Sind alle für die Weitergewährung des Kinderbetreuungsgeldes in voller Höhe erforderlichen
     Untersuchungen nachgewiesen (Kleene-Verknüpfung über die zehn Untersuchungen; `offen`, wenn nur eine Wertung
@@ -663,11 +669,12 @@ def musterRegelverlauf : Verlauf := { festgestelltInWoche := 8, geburtInWoche :=
 
 /-- Alle zehn Untersuchungen rechtzeitig (Tatsachen), alle Wertungen offen (Voreinstellung). -/
 def allesRechtzeitig : Nachweis :=
-  { schwangereRechtzeitig := fun _ => true, kindRechtzeitig := fun _ => true, laborErste := true, laborZweite := true }
+  { schwangereRechtzeitig := fun _ => true, kindRechtzeitig := fun _ => true, laborErsteRechtzeitig := true, laborZweiteRechtzeitig := true }
 
 /-- Wie `allesRechtzeitig`, aber die dritte Schwangerenuntersuchung fehlt. -/
 def dritteFehlt : Nachweis :=
-  { schwangereRechtzeitig := fun u => u != dritte, kindRechtzeitig := fun _ => true, laborErste := true, laborZweite := true }
+  { schwangereRechtzeitig := fun u => u != dritte, kindRechtzeitig := fun _ => true,
+    laborErsteRechtzeitig := true, laborZweiteRechtzeitig := true }
 
 /-- *Ausgewiesen* (entfaltet die Definition `dritteFehlt`): Im Beispiel `dritteFehlt` fehlt genau die dritte Schwangerenuntersuchung, alle
     anderen (und alle Kindesuntersuchungen) sind rechtzeitig. -/
@@ -700,8 +707,8 @@ theorem beispiel_entschuldigt :
 
 /-- **Satz (§ 3 Abs 2, § 9 Abs 2 EKPUV):** Fehlt die erste labormedizinische Untersuchung und ist das zu vertreten, ist die
     Voraussetzung bei jedem Verlauf und jedem sonstigen Nachweis nicht erfüllt, auch bei später Feststellung. -/
-theorem labor_erste_unentbehrlich (v : Verlauf) (n : Nachweis) (h : n.laborErste = false)
-    (hw : n.laborNichtZuVertreten = .nein) : kbgErfuellt v n = .nein := by
+theorem labor_erste_unentbehrlich (v : Verlauf) (n : Nachweis) (h : n.laborErsteRechtzeitig = false)
+    (hw : n.laborErsteNichtZuVertreten = .nein) : kbgErfuellt v n = .nein := by
   have h1 : laborErsteGenuegt n = .nein := by simp [laborErsteGenuegt, h, hw, Wertung.ofBool, Wertung.oder]
   have h2 : ∀ a b : Wertung, Wertung.und a (Wertung.und .nein b) = .nein := by
     intro a b; cases a <;> cases b <;> rfl
@@ -710,13 +717,13 @@ theorem labor_erste_unentbehrlich (v : Verlauf) (n : Nachweis) (h : n.laborErste
   exact h2 _ _
 
 example : kbgErfuellt musterRegelverlauf
-    { allesRechtzeitig with laborErste := false, laborNichtZuVertreten := .nein } = .nein :=
+    { allesRechtzeitig with laborErsteRechtzeitig := false, laborErsteNichtZuVertreten := .nein } = .nein :=
   labor_erste_unentbehrlich _ _ rfl rfl
 
 /-- **Satz (offen ist nicht ja):** Fehlt die erste labormedizinische Untersuchung und ist offen, ob das zu vertreten ist, ist
     das Ergebnis bei keinem Verlauf „ja“. -/
-theorem labor_erste_offen (v : Verlauf) (n : Nachweis) (h : n.laborErste = false)
-    (hw : n.laborNichtZuVertreten = .offen) : kbgErfuellt v n ≠ .ja := by
+theorem labor_erste_offen (v : Verlauf) (n : Nachweis) (h : n.laborErsteRechtzeitig = false)
+    (hw : n.laborErsteNichtZuVertreten = .offen) : kbgErfuellt v n ≠ .ja := by
   have h1 : laborErsteGenuegt n = .offen := by simp [laborErsteGenuegt, h, hw, Wertung.ofBool, Wertung.oder]
   have h2 : ∀ a b : Wertung, Wertung.und a (Wertung.und .offen b) ≠ .ja := by
     intro a b; cases a <;> cases b <;> decide
@@ -724,7 +731,7 @@ theorem labor_erste_offen (v : Verlauf) (n : Nachweis) (h : n.laborErste = false
   rw [h1]
   exact h2 _ _
 
-example : kbgErfuellt musterRegelverlauf { allesRechtzeitig with laborErste := false } ≠ .ja :=
+example : kbgErfuellt musterRegelverlauf { allesRechtzeitig with laborErsteRechtzeitig := false } ≠ .ja :=
   labor_erste_offen _ _ rfl rfl
 
 /-- **Beispiel (§ 9 Abs 2 EKPUV, Feststellung in der 24. Woche, Anlassfrage bejaht):** Die erste und zweite Schwangerenuntersuchung
@@ -733,14 +740,23 @@ example : kbgErfuellt musterRegelverlauf { allesRechtzeitig with laborErste := f
 theorem labor_bei_spaeter_feststellung :
     let v : Verlauf := { festgestelltInWoche := 24, geburtInWoche := 40, keinAnlassGlaubhaft := .ja }
     let n : Nachweis := { allesRechtzeitig with schwangereRechtzeitig := fun u => u != erste && u != zweite }
-    erforderlich v erste = .nein ∧ kbgErfuellt v n = .ja ∧ kbgErfuellt v { n with laborErste := false } = .offen := by
+    erforderlich v erste = .nein ∧ kbgErfuellt v n = .ja ∧ kbgErfuellt v { n with laborErsteRechtzeitig := false } = .offen := by
+  decide
+
+/-- **Beispiel (Entschuldigung):** Ist es nicht zu vertreten, dass eine Laboruntersuchung nicht rechtzeitig erfolgte, schadet
+    das nicht. -/
+theorem labor_entschuldigt :
+    kbgErfuellt musterRegelverlauf
+        { allesRechtzeitig with laborErsteRechtzeitig := false, laborErsteNichtZuVertreten := .ja } = .ja ∧
+    kbgErfuellt musterRegelverlauf
+        { allesRechtzeitig with laborZweiteRechtzeitig := false, laborZweiteNichtZuVertreten := .ja } = .ja := by
   decide
 
 /-- **Beispiel (zweite Laboruntersuchung, Grenzen der Geburt):** Fehlt sie und ist das zu vertreten, schadet das bei Geburt in
     der 23. Woche (vor dem Fenster der dritten Untersuchung) nicht, in der 24. und 28. Woche bleibt es offen (wie die dritte
     Untersuchung selbst, § 9 Abs 3), in der 29. Woche ist es ein „nein“. -/
 theorem labor_zweite_grenzen :
-    let n : Nachweis := { allesRechtzeitig with laborZweite := false, laborNichtZuVertreten := .nein }
+    let n : Nachweis := { allesRechtzeitig with laborZweiteRechtzeitig := false, laborZweiteNichtZuVertreten := .nein }
     laborZweiteGenuegt { festgestelltInWoche := 8, geburtInWoche := 23 } n = .ja ∧
     laborZweiteGenuegt { festgestelltInWoche := 8, geburtInWoche := 24 } n = .offen ∧
     laborZweiteGenuegt { festgestelltInWoche := 8, geburtInWoche := 28 } n = .offen ∧
