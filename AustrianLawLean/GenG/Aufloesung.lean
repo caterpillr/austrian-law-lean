@@ -1,14 +1,16 @@
+import AustrianLawLean.GenG.Errichtung
 import AustrianLawLean.GenG.Generalversammlung
 
 /-!
-# Auflösung und Liquidation der Genossenschaft (§§ 36, 40 bis 51 GenG)
+# Auflösung und Liquidation der Genossenschaft (§§ 36, 40 bis 51, 81 GenG)
 
 Fassung: RIS, Genossenschaftsgesetz (Gesetzesnummer `10001680`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 36 (`NOR40078741`), § 40 (`NOR40263650`), § 41 (`NOR12019903`), § 42 (`NOR12019904`), § 43 (`NOR12019905`),
-§ 44 (`NOR12019906`), § 45 (`NOR12019907`), § 46 (`NOR12019908`), § 47 (`NOR12019909`), § 48 (`NOR12019910`), § 49 (`NOR12019911`), § 50 (`NOR12019912`), § 51 (`NOR12019913`), § 94k (`NOR40248539`).
+§ 44 (`NOR12019906`), § 45 (`NOR12019907`), § 46 (`NOR12019908`), § 47 (`NOR12019909`), § 48 (`NOR12019910`), § 49 (`NOR12019911`), § 50 (`NOR12019912`), § 51 (`NOR12019913`), § 81 (`NOR40248538`), § 94k (`NOR40248539`).
 
 * **Aufgelöst** wird die Genossenschaft, wenn ihre Zeit abläuft, wenn sie es beschließt oder wenn der Konkurs eröffnet wird.
 * **Danach wird abgewickelt:** Der Vorstand oder andere Liquidatoren beenden die Geschäfte, zahlen die Schulden und machen das Vermögen zu Geld.
 * **Zuerst kommen die Gläubiger,** dann bekommen die Mitglieder ihre Einzahlungen zurück, und erst dann wird ein Überschuss nach dem Vertrag verteilt.
+* **An die Mitglieder** darf erst Geld fließen, wenn seit der Eintragung der Auflösung ein Jahr vergangen ist.
 * **Reicht das Vermögen nicht,** müssen die Liquidatoren sofort der Generalversammlung berichten.
 
 Zum Vergleich mit früher dienen § 36 (`NOR12019898`), § 38 (`NOR12019900`) und § 40 (`NOR12019902`): Bis 17. August 2006 konnte auch die Verwaltungsbehörde die Genossenschaft nach einem Strafurteil auflösen.
@@ -20,12 +22,12 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 36 bis 51 (Justiz, VwGH, VfGH), g
 * **OGH RS0059409** (4 Ob 89/32): Der Vertrag kann die Mitglieder vom Rest des Vermögens ausschließen (`Restverteilung.ausgeschlossen`).
 * **OGH RS0059795** (6 Ob 173/71): Steht im Vertrag, wie der Rest verteilt wird, kann die Mehrheit das nicht mehr ändern, wenn sie damit Mitglieder ohne sachlichen Grund ungleich behandelt und ihnen erworbene Rechte nimmt. Ein solcher Beschluss ist nichtig (`schluesselAenderungNichtig`).
 * **OGH RS0059831** (2 Rv 164/20): Wer es schuldhaft unterlässt, den Konkurs eröffnen zu lassen, haftet den Gläubigern (`haftetWegenKonkursverschleppung`).
-* **OGH RS0059826** (4 Ob 373/29): Beiträge wie im Konkurs müssen die Mitglieder bei einer bloßen Liquidation nicht leisten (`beitragsverfahren`).
+* **OGH RS0059826** (4 Ob 373/29): Das Beitragsverfahren des Konkurses gibt es bei einer bloßen Liquidation nicht (`beitragsverfahren`). Das betrifft nur das Verfahren. Fehlt Geld für die Gläubiger, müssen die Mitglieder nach §§ 2 und 76 auch in der Liquidation nachzahlen.
 * **OGH RS0006816** (3 Ob 242/48): Mit der Eintragung einer Verschmelzung ist die übertragende Genossenschaft erloschen. Sie wird nicht mehr abgewickelt (`liquidationFolgt`).
 
 ## Befunde
 
-* **Für die Verteilung nennt § 48 keine Wartefrist** (`geng_verteilung`): Die Gläubiger werden aufgerufen, sich zu melden. Wie lange die Liquidatoren danach warten müssen, sagt § 48 nicht. Senkt die Genossenschaft nur die Anteile, sind es drei Monate (§ 33a).
+* **Die Wartezeit steht weit hinten im Gesetz** (`geng_wartejahr`): § 48 regelt die Verteilung, sagt aber nicht, ab wann. Das Jahr steht in § 81. Es gilt auch für Anteile, die beim Beschluss über die Auflösung schon gekündigt waren.
 * **Neue Geschäfte sind den Liquidatoren verboten, gelten nach außen aber trotzdem** (`geng_liquidatoren_geschaefte`): Wer mit ihnen abschließt, muss die Grenze nicht gegen sich gelten lassen (§ 45).
 
 ## Auslegung
@@ -34,23 +36,25 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 36 bis 51 (Justiz, VwGH, VfGH), g
 * **§ 36 Z 3:** Gemeint ist das Konkursverfahren. Ein Sanierungsverfahren steht nicht in der Liste.
 * **§ 43 Abs 2:** Stimmen die übrigen Liquidatoren einem Geschäft vorher oder nachher zu, zählt das wie gemeinsames Handeln.
 * **§ 44 Abs 2 mit § 45:** Ob ein Verkauf von Grund ohne Versteigerung auch gegenüber dem Käufer unwirksam ist, bleibt `offen`: § 45 schützt Dritte vor Grenzen der Befugnisse, § 44 Abs 2 regelt aber, wie der Verkauf „bewirkt“ wird.
+* **§ 81 Abs 1:** Der Tag der Eintragung zählt nicht mit. Bei einer Eintragung am 2. März 2026 darf frühestens am 3. März 2027 ausgezahlt werden.
+* **§ 81 Abs 2:** ‚bereits gekündigt‘ ist auch der Anteil eines Mitglieds, das schon ausgeschieden ist und noch auf sein Geld wartet. Dann müssen beide Fristen vorbei sein, die des § 79 und die des § 81.
 * **§ 48 Z 2 und 3:** Beträge werden auf ganze Cent abgerundet.
 * **§ 48 Z 3** verweist auf „§. 5, Abs. 6“. Gemeint ist die Z 6 des § 5, die Verteilung von Gewinn und Verlust.
 
 ## Zeitlicher Bereich
 
-§§ 41, 45 bis 48 gelten seit 1873, § 49 seit 1983, die übrigen in den gerechneten Teilen seit 1991. § 36 ist seit 1. Juli 1873 gerechnet. Die übrigen Funktionen haben kein Datum: Sie geben nur den heutigen Text wieder. Vor Dezember 2022 stand in § 40 noch, wo die Auflösung zu veröffentlichen ist (`NOR12019902`).
+§§ 41, 45 bis 48 gelten seit 1873, § 49 seit 1983, die übrigen in den gerechneten Teilen seit 1991. § 36 ist seit 1. Juli 1873 gerechnet, § 81 für Auflösungen, die seit 1. Dezember 2022 eingetragen sind; davor lief das Jahr ab der dritten Bekanntmachung (`NOR12019943`), und das Modell gibt kein Ergebnis. Die übrigen Funktionen haben kein Datum: Sie geben nur den heutigen Text wieder. Vor Dezember 2022 stand in § 40 noch, wo die Auflösung zu veröffentlichen ist (`NOR12019902`).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p36/z3/satz2: Anmerkung des RIS zur aufgehobenen Z 4.
 * @nicht-modelliert p43/abs1: aufgehoben seit 1991.
-* Eröffnung und Folgen des Konkurses (Insolvenzordnung), die Haftung der Mitglieder nach §§ 53 ff (Paket 3), die Löschung im Firmenbuch, Verschmelzung und Spaltung.
+* Eröffnung und Folgen des Konkurses (Insolvenzordnung), die Nachschüsse der Mitglieder (§§ 2, 76), die Löschung im Firmenbuch, Verschmelzung und Spaltung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 36, 40 bis 51 und 94k GenG, OGH RS0059409, RS0059795, RS0059831, RS0059826, RS0006816 (Auflösung durch Zeitablauf, Beschluss oder Konkurs, Anmeldung und Gläubigeraufruf, Liquidatoren und ihre Vertretung, erlaubte Geschäfte, Reihenfolge der Verteilung, Bericht bei Überschuldung, Aufbewahrung der Bücher) | `geng_aufloesung`, `geng_aufloesung_anmelden`, `geng_liquidatoren`, `geng_liquidatoren_geschaefte`, `geng_verteilung`, `geng_ueberschuss`, `geng_liquidation_bilanz`, `geng_buecher`
+-- Modultabelle: §§ 36, 40 bis 51, 81 und 94k GenG, OGH RS0059409, RS0059795, RS0059831, RS0059826, RS0006816 (Auflösung durch Zeitablauf, Beschluss oder Konkurs, Anmeldung und Gläubigeraufruf, Liquidatoren und ihre Vertretung, erlaubte Geschäfte, Reihenfolge der Verteilung und Wartejahr, Bericht bei Überschuldung, Aufbewahrung der Bücher) | `geng_aufloesung`, `geng_aufloesung_anmelden`, `geng_liquidatoren`, `geng_liquidatoren_geschaefte`, `geng_verteilung`, `geng_ueberschuss`, `geng_wartejahr`, `geng_liquidation_bilanz`, `geng_buecher`
 
 namespace AustrianLawLean.GenG.Aufloesung
 
@@ -117,7 +121,7 @@ def liquidationFolgt (g : Grund) (verschmelzungEingetragen : Bool) : Ausgang :=
     | .konkurs _ => .ausgeschlossen
     | .zeitablauf _ | .beschluss _ _ | .behoerde _ => .besteht
 
-/-- **OGH RS0059826:** Müssen die Mitglieder im Umlageverfahren des Konkurses Beiträge leisten? In der bloßen Liquidation nicht. -/
+/-- **OGH RS0059826:** Gibt es das Beitragsverfahren des Konkurses? In der bloßen Liquidation nicht. Ob die Mitglieder nachzahlen müssen, sagt die Funktion nicht: Das regeln §§ 2 und 76, auch für die Liquidation. -/
 def beitragsverfahren (konkurs : Bool) : Ausgang := if konkurs then .offen else .ausgeschlossen
 
 /-! ## Die Liquidatoren (§§ 41 bis 43, 46, 47) -/
@@ -249,6 +253,29 @@ def anteilAmUeberschuss (m : Masse) : Restverteilung → Option (List Nat)
 /-- **OGH RS0059795:** Ist ein Beschluss nichtig, der den Schlüssel im Vertrag ändert? Ja, wenn er Mitglieder ohne sachlichen Grund ungleich behandelt und ihnen erworbene Rechte nimmt. -/
 def schluesselAenderungNichtig (ungleichOhneSachlichenGrund nimmtErworbeneRechte : Wertung) : Ausgang := folgeWenn (und ungleichOhneSachlichenGrund nimmtErworbeneRechte)
 
+/-! ## Das Wartejahr (§ 81) -/
+
+/-- **§ 81 Abs 1:** Der letzte Tag, an dem noch nichts an die Mitglieder fließen darf: ein Jahr nach der Eintragung der Auflösung.
+    * @key p81/abs1 -/
+def letzterSperrtag (eintragung : KalenderTag) : Datum := eintragung.1.plusJahre 1
+
+/-- **§ 81 Abs 1 mit § 94k:** Darf die Genossenschaft am Tag `tag` Einzahlungen zurückzahlen oder einen Überschuss verteilen, soweit es auf dieses Jahr ankommt? Vorher müssen auch die Gläubiger gedeckt sein (`rueckzahlung`).
+    Bei Eintragung vor Dezember 2022 kein Ergebnis.
+    * @key p81/abs1
+    * @key p94k/t1/satz1 -/
+def verteilungErlaubt (eintragung tag : KalenderTag) : Option Ausgang :=
+  seit ⟨2022, 12, 1⟩ eintragung (if Datum.le tag.1 (letzterSperrtag eintragung) then .ausgeschlossen else .nichtGeregelt)
+
+/-- **§ 81 Abs 2 mit § 79 Abs 1:** Und wenn der Anteil beim Beschluss über die Auflösung schon gekündigt war? Auch dann gilt das Wartejahr. Ist das Mitglied schon ausgeschieden (`ausgeschieden`: letzter Tag dieses Geschäftsjahrs), muss auch die Sperre des § 79 vorbei sein.
+    * @key p81/abs2 -/
+def gekuendigterAnteilErlaubt (ausgeschieden : Option KalenderTag) (eintragung tag : KalenderTag) : Option Ausgang :=
+  match ausgeschieden with
+  | none => verteilungErlaubt eintragung tag
+  | some ende => do
+    let nach79 ← Errichtung.auszahlungErlaubt ende tag
+    let nach81 ← verteilungErlaubt eintragung tag
+    pure (if nach79 = .ausgeschlossen then nach79 else nach81)
+
 /-! ## Bilanz, Fortgeltung und Bücher (§§ 49 bis 51) -/
 
 /-- **§ 49 Satz 1:** Müssen die Liquidatoren sofort eine Bilanz aufstellen?
@@ -358,6 +385,15 @@ theorem geng_ueberschuss :
 /-- Die Mitglieder bekommen bei der Rückzahlung zusammen nie mehr, als nach den Gläubigern übrig ist, hier an drei Mitgliedern mit Rundung gezeigt: Von 100 Cent gehen 99 an sie. -/
 theorem geng_verteilung_rundung : (rueckzahlung ⟨100, 0, 0, [100, 100, 100]⟩ false).map List.sum = some 99 := by
   decide
+
+/-- **§ 81:** Ist die Auflösung am 2. März 2026 eingetragen, darf frühestens am 3. März 2027 ausgezahlt werden. Das gilt auch für gekündigte Anteile. Wer Ende 2026 ausgeschieden ist, wartet wegen § 79 bis 1. Jänner 2028. -/
+theorem geng_wartejahr :
+    letzterSperrtag (kt 2026 3 2) = ⟨2027, 3, 2⟩ ∧ verteilungErlaubt (kt 2026 3 2) (kt 2027 3 2) = some .ausgeschlossen ∧ verteilungErlaubt (kt 2026 3 2) (kt 2027 3 3) = some .nichtGeregelt ∧
+    verteilungErlaubt (kt 2022 12 1) (kt 2023 12 1) = some .ausgeschlossen ∧ verteilungErlaubt (kt 2022 11 30) (kt 2026 3 2) = none ∧
+    gekuendigterAnteilErlaubt none (kt 2026 3 2) (kt 2027 3 2) = some .ausgeschlossen ∧ gekuendigterAnteilErlaubt none (kt 2026 3 2) (kt 2027 3 3) = some .nichtGeregelt ∧
+    gekuendigterAnteilErlaubt (some (kt 2026 12 31)) (kt 2026 3 2) (kt 2027 12 31) = some .ausgeschlossen ∧ gekuendigterAnteilErlaubt (some (kt 2026 12 31)) (kt 2026 3 2) (kt 2028 1 1) = some .nichtGeregelt ∧
+    gekuendigterAnteilErlaubt (some (kt 2024 12 31)) (kt 2026 3 2) (kt 2027 3 2) = some .ausgeschlossen ∧ gekuendigterAnteilErlaubt (some (kt 2026 12 31)) (kt 2022 11 30) (kt 2027 3 2) = none := by
+  decide +kernel
 
 /-- **§ 49, OGH RS0059831:** Deckt das Vermögen die Schulden nicht, müssen die Liquidatoren sofort berichten. Wer den nötigen Konkurs schuldhaft unterlässt, haftet den Gläubigern. -/
 theorem geng_liquidation_bilanz :
