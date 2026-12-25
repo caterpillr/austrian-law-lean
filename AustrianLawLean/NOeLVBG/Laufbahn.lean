@@ -44,24 +44,26 @@ Abgefragt am 25. 12. 2026 mit ‚NÖ LVBG‘ (Justiz sieben, Vwgh zwei Rechtssä
 ## Befunde
 
 * **Das 30-Jahr-Jubiläum ist ein Drittel der anderen** (`jubilaeum_hoehen`): 300, 100 und 300 v.H.
-* **Die anteilige Belohnung nach Abs 7 erreicht bei 25 Dienstjahren die volle** (`anteil_bei_25`) und bei 20 Jahren vier Fünftel.
+* **Die anteilige Belohnung nach Abs 7** beträgt bei 20 Dienstjahren vier Fünftel der vollen (`anteil_grenzen`).
 * **Der Übernahmetermin ist im Jahr offen.** § 57 Abs 2 nennt den Monat, nicht das Jahr: Nach der Lesart des nächstgelegenen Termins
   liegt er bei Erfüllung im März im abgelaufenen Jänner, nach der des folgenden Termins ein Jahr später (`uebernahme_lesarten`).
 
 ## Lesarten
 
 * § 54 Abs 2: Der Grundbetrag ist die Summe aus Bezügen und dem der Familienbeihilfe entsprechenden Betrag (Eingabe).
-* § 54 Abs 7: ‚Dienstjahr‘ sind vollendete Jahre; über 25 Jahre gilt die volle Belohnung nach Abs 2 (das Ergebnis deckelt).
+* § 54 Abs 7: ‚Dienstjahr‘ sind vollendete Jahre; ab 25 Jahren gilt Abs 2 und nicht Abs 7.
 * § 57 Abs 1 lit a: zehn Jahre als 120 vollendete Monate (Eingabe in Monaten).
 
 ## Nicht modelliert
 
+* § 46 (Umwandlung der Jubiläumsbelohnung in Freistellung) und § 49 Abs 2 (Sonderurlaub kann unberücksichtigt bleiben): Die Jahre
+  sind Eingabe.
 * § 54 Abs 1 (Anerkennung, Ermessen), Abs 3 (welche Zeiten zählen), Abs 4 Satz 1 und 2 (Anwendung des § 49 Abs 5 DPL 1972), Abs 6
   (durchschnittliches Beschäftigungsausmaß).
 * § 57 Abs 1 Satz 2 (welche Zeiten zur Dienstzeit zählen), § 58 (gesundheitlich nicht geeignete Bedienstete).
 -/
 
--- Modultabelle: §§ 54 Abs 2, 5, 7, 8 und 57 NÖ LVBG (Jubiläumsbelohnung, Übernahme) | `jubilaeum_hoehen`, `anteil_bei_25`, `uebernahme_lesarten`, `verlust_abs8`
+-- Modultabelle: §§ 54 Abs 2, 5, 7, 8 und 57 NÖ LVBG (Jubiläumsbelohnung, Übernahme) | `jubilaeum_hoehen`, `anteil_grenzen`, `uebernahme_lesarten`, `verlust_abs8`
 
 namespace AustrianLawLean.NOeLVBG.Laufbahn
 
@@ -141,27 +143,35 @@ theorem verlust_abs8 :
       some .verloren := by decide
 
 /-- § 54 Abs 7: Ende durch § 60 Abs 1 lit d oder f, Abs 2 oder Abs 3 nach 20 Dienstjahren: 1/25 der Belohnung für 25 Jahre je
-Dienstjahr, in Cent abgerundet, höchstens das Ganze. `none`, wenn Abs 7 nicht gilt (Ende aus anderem Grund oder unter 20 Jahren). -/
-def anteilCent (endegrundAbs7 : Bool) (dienstjahre grundCent : Nat) : Option Nat :=
-  if endegrundAbs7 && decide (20 ≤ dienstjahre) then some (grundCent * 3 * min dienstjahre 25 / 25) else none
+Dienstjahr, in Cent abgerundet. `none`, wenn Abs 7 nicht gilt (Ende aus anderem Grund, unter 20 Jahren, oder 25 Jahre schon erreicht,
+dann gilt Abs 2; **Lesart**) und vor dem Fassungsbeginn. `stichtag` ist der Tag des Endes. -/
+def anteilCent (stichtag : Datum) (endegrundAbs7 : Bool) (dienstjahre grundCent : Nat) : Option Nat :=
+  if Datum.lt stichtag fassungsbeginn54 then none
+  else if endegrundAbs7 && decide (20 ≤ dienstjahre) && decide (dienstjahre < 25) then some (grundCent * 3 * dienstjahre / 25)
+  else none
 
-/-- Bei 25 Jahren das Ganze, bei 20 vier Fünftel, bei 19 oder anderem Grund nichts aus Abs 7. -/
-theorem anteil_bei_25 :
-    anteilCent true 25 300000 = some 900000 ∧ anteilCent true 26 300000 = some 900000 ∧
-    anteilCent true 20 300000 = some 720000 ∧ anteilCent true 19 300000 = none ∧ anteilCent false 25 300000 = none := by decide
+/-- Bei 20 Jahren vier Fünftel, bei 24 das 24/25-Fache; bei 19, ab 25, bei anderem Grund und vor der Fassung nichts aus Abs 7. -/
+theorem anteil_grenzen :
+    anteilCent ⟨2026, 3, 2⟩ true 20 300000 = some 720000 ∧ anteilCent ⟨2026, 3, 2⟩ true 24 300000 = some 864000 ∧
+    anteilCent ⟨2026, 3, 2⟩ true 19 300000 = none ∧ anteilCent ⟨2026, 3, 2⟩ true 25 300000 = none ∧
+    anteilCent ⟨2026, 3, 2⟩ false 22 300000 = none ∧ anteilCent ⟨2024, 1, 29⟩ true 22 300000 = none := by decide
 
 /-- Die anteilige Belohnung übersteigt nie die volle. -/
-theorem anteil_hoechstens_voll (j g c : Nat) (h : anteilCent true j g = some c) : c ≤ g * 3 := by
+theorem anteil_hoechstens_voll (t : Datum) (j g c : Nat) (h : anteilCent t true j g = some c) : c ≤ g * 3 := by
   unfold anteilCent at h
   split at h
-  · simp only [Option.some.injEq] at h
-    subst h
-    apply Nat.div_le_of_le_mul
-    rw [Nat.mul_comm 25]
-    exact Nat.mul_le_mul_left _ (Nat.min_le_right _ _)
   · simp at h
+  · split at h
+    · rename_i hj
+      simp only [Bool.true_and, Bool.and_eq_true, decide_eq_true_eq] at hj
+      simp only [Option.some.injEq] at h
+      subst h
+      apply Nat.div_le_of_le_mul
+      rw [Nat.mul_comm 25]
+      exact Nat.mul_le_mul_left _ (by omega)
+    · simp at h
 
-example : (720000 : Nat) ≤ 300000 * 3 := anteil_hoechstens_voll 20 300000 720000 (by decide)
+example : (720000 : Nat) ≤ 300000 * 3 := anteil_hoechstens_voll ⟨2026, 3, 2⟩ 20 300000 720000 (by decide)
 
 /-- § 57 Abs 1: die vier Voraussetzungen. -/
 structure Voraussetzungen where
@@ -192,7 +202,8 @@ def jaennerFenster (d : Datum) : Bool :=
 def terminNaechstgelegen (d : Datum) : Datum :=
   if jaennerFenster d then (if 10 ≤ d.monat then ⟨d.jahr + 1, 1, 1⟩ else ⟨d.jahr, 1, 1⟩) else ⟨d.jahr, 7, 1⟩
 
-/-- § 57 Abs 2, Lesart ‚folgender Termin‘: der erste 1. Jänner bzw. 1. Juli nach dem Tag. -/
+/-- § 57 Abs 2, Lesart ‚folgender Termin‘: der erste 1. Jänner bzw. 1. Juli nach dem Tag (am Termin selbst Erfülltes wirkt erst ein
+Jahr später). -/
 def terminFolgend (d : Datum) : Datum :=
   if jaennerFenster d then ⟨d.jahr + 1, 1, 1⟩
   else if d.monat < 7 then ⟨d.jahr, 7, 1⟩ else ⟨d.jahr + 1, 7, 1⟩
@@ -201,8 +212,8 @@ def terminFolgend (d : Datum) : Datum :=
 def termin (erfuellt : Datum) : Option (Datum × Datum) :=
   if erfuellt.jahr < 2015 then none else some (terminNaechstgelegen erfuellt, terminFolgend erfuellt)
 
-/-- Die Grenzen des Fensters und der Unterschied der Lesarten: Erfüllt im März liegt der nächstgelegene Jänner zurück; erfüllt im
-Juni und im November stimmen die Lesarten überein, im September nicht. -/
+/-- Die Grenzen des Fensters und der Unterschied der Lesarten: Erfüllt am 1. April liegt der nächstgelegene Jänner zurück und die
+Lesarten gehen auseinander, ebenso am 1. Oktober; am 2. April und am 2. Oktober stimmen sie überein. -/
 theorem uebernahme_lesarten :
     termin ⟨2026, 4, 1⟩ = some (⟨2026, 1, 1⟩, ⟨2027, 1, 1⟩) ∧ termin ⟨2026, 4, 2⟩ = some (⟨2026, 7, 1⟩, ⟨2026, 7, 1⟩) ∧
     termin ⟨2026, 10, 1⟩ = some (⟨2026, 7, 1⟩, ⟨2027, 7, 1⟩) ∧ termin ⟨2026, 10, 2⟩ = some (⟨2027, 1, 1⟩, ⟨2027, 1, 1⟩) ∧
