@@ -36,7 +36,8 @@ Tod der Sterbekostenbeitrag, „die Hälfte der Abfertigung“, unter drei Jahre
 ## Geltungsbeginn
 
 §§ 47 und 120 in der seit dem 16. Juli 2026 geltenden Fassung (§ 130 Abs 32 Gem-VBG); die Funktionen nehmen das Ende des
-Dienstverhältnisses als `stichtag` und geben für frühere Tage `none`. § 120 Abs 1a (Ausbildungsverhältnis vor 2003) gilt
+Dienstverhältnisses als `stichtag` und geben für frühere Tage `none`. § 117 steht in der seit dem 1. Jänner 2023 geltenden Fassung (LSB40026972), `endtermin` nimmt den Tag des Zugangs. § 120
+Abs 1a (Ausbildungsverhältnis vor 2003) gilt
 rückwirkend ab 1. Jänner 2003 und ist nicht modelliert.
 
 ## Lesarten
@@ -151,9 +152,10 @@ def sterbekostenbeitragHalbe (stichtag dienstbeginn : Datum) (dienstMonate : Nat
     | none => 2)
 
 /-- § 117: letzter Tag des Dienstverhältnisses bei einer Kündigung, die am Tag `zugang` zugeht (Frist aus
-`SbgGVBG.Dienstverhaeltnis.kuendigungsfrist`). -/
-def endtermin (zugang : Datum) (dienstMonate : Nat) : Datum :=
-  GemVBG.endterminDerFrist zugang (SbgGVBG.Dienstverhaeltnis.kuendigungsfrist dienstMonate)
+`SbgGVBG.Dienstverhaeltnis.kuendigungsfrist`). `none` für einen Zugang vor dem 1. Jänner 2023 (Fassung des § 117). -/
+def endtermin (zugang : Datum) (dienstMonate : Nat) : Option Datum :=
+  if Datum.lt zugang ⟨2023, 1, 1⟩ then none
+  else some (GemVBG.endterminDerFrist zugang (SbgGVBG.Dienstverhaeltnis.kuendigungsfrist dienstMonate))
 
 /-- § 47 Abs 1 und 3: Gibt es eine Urlaubsentschädigung? `none` vor dem Geltungsbeginn. -/
 def entschaedigung (stichtag : Datum) (uebernahmeGemeinde verfallen : Bool) : Option Bool :=
@@ -255,8 +257,8 @@ example : kalendertageAusArbeitstagen 5 = (35, 5) ∧ bemessungSechstelCent 2400
 /-- Grenzen (§ 117): Kündigung am Montag, 4. Jänner 2027, nach drei Monaten (eine Woche): Ende Sonntag, 17. Jänner; nach einem
 Jahr, Zugang 31. Jänner, Ende 28. Februar. -/
 theorem sbg_endtermin :
-    endtermin ⟨2027, 1, 4⟩ 3 = ⟨2027, 1, 17⟩ ∧ endtermin ⟨2027, 1, 31⟩ 12 = ⟨2027, 2, 28⟩ ∧
-    endtermin ⟨2027, 2, 1⟩ 12 = ⟨2027, 3, 31⟩ := by
+    endtermin ⟨2027, 1, 4⟩ 3 = some ⟨2027, 1, 17⟩ ∧ endtermin ⟨2027, 1, 31⟩ 12 = some ⟨2027, 2, 28⟩ ∧
+    endtermin ⟨2027, 2, 1⟩ 12 = some ⟨2027, 3, 31⟩ ∧ endtermin ⟨2022, 12, 31⟩ 12 = none := by
   decide +kernel
 
 end AustrianLawLean.SbgGVBG.Ende

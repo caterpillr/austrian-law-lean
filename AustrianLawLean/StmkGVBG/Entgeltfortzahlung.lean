@@ -56,7 +56,8 @@ sind nicht gelesen.
   Wochenende findet nicht statt, weil es um den Eintritt eines Ereignisses geht, nicht um eine Handlung.
 * **Ein Jahr und drei Monate (Abs 9):** Die Jahresfrist läuft bis zum Vortag des ersten Jahrestags. „Spätestens drei Monate vor
   Ablauf“ ist rechtzeitig, wenn drei Monate nach der Verständigung noch in die Frist fallen, verspätet, wenn sie nach dem Tag
-  nach ihrem Ende liegen; am Tag danach ist die Zählweise offen.
+  nach ihrem Ende liegen; am Tag danach ist die Zählweise offen, ebenso am Montag nach einem Wochenende, auf das der letzte
+  rechtzeitige Tag fällt (offene Lesart zur Verschiebung einer rückwärts gerechneten Frist; Feiertage sind nicht berücksichtigt).
 
 ## Rechtsprechung
 
@@ -188,12 +189,15 @@ def belassung (beginn tag : Datum) (dienstMonate : Nat) (verschuldet : Wertung) 
 /-- § 24 Abs 9 GVBG: letzter Tag der einjährigen Dienstverhinderung (Vortag des ersten Jahrestags). -/
 def jahresablauf (beginn : Datum) : Datum := Datum.vortag (Datum.plusJahre beginn 1)
 
-/-- § 24 Abs 9 Satz 3 GVBG: Ist die Verständigung rechtzeitig (spätestens drei Monate vor Ablauf der Frist)? Am Tag, an dem
-die drei Monate genau am Tag nach dem Ablauf enden, ist die Zählweise offen. -/
+/-- § 24 Abs 9 Satz 3 GVBG: Ist die Verständigung rechtzeitig (spätestens drei Monate vor Ablauf der Frist)? Offen am Tag, an
+dem die drei Monate genau am Tag nach dem Ablauf enden (Zählweise), und an einem Montag (bzw. Sonntag), wenn der letzte
+rechtzeitige Tag ein Samstag oder Sonntag war (ob sich eine rückwärts gerechnete Frist verschiebt, sagt der Text nicht). -/
 def verstaendigungRechtzeitig (beginn verstaendigung : Datum) : Wertung :=
   let ende := Datum.plusMonate verstaendigung 3
   if Datum.le ende (jahresablauf beginn) then .ja
   else if ende = Datum.folgetag (jahresablauf beginn) then .offen
+  else if Datum.wochentag verstaendigung = 0 ∧
+      Datum.le (Datum.plusMonate (Datum.vortag (Datum.vortag verstaendigung)) 3) (jahresablauf beginn) = true then .offen
   else .nein
 
 /-- § 24 Abs 9 GVBG: Ende des Dienstverhältnisses, wenn die Gemeinde nach dieser Bestimmung kündigt. -/
@@ -305,6 +309,12 @@ theorem stmk_verstaendigung_grenze :
     verstaendigungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 12, 1⟩ = .offen ∧
     verstaendigungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 12, 2⟩ = .nein := by
   decide
+
+/-- Beispiel (Rückwärtsfrist): Verhinderung seit 31. Jänner 2027, letzter rechtzeitiger Tag ist Samstag, 30. Oktober 2027; am
+Montag, 1. November, ist offen, am Dienstag verspätet. -/
+example : verstaendigungRechtzeitig ⟨2027, 1, 31⟩ ⟨2027, 10, 30⟩ = .ja ∧
+    verstaendigungRechtzeitig ⟨2027, 1, 31⟩ ⟨2027, 11, 1⟩ = .offen ∧
+    verstaendigungRechtzeitig ⟨2027, 1, 31⟩ ⟨2027, 11, 2⟩ = .nein := by decide +kernel
 
 /-- Beispiel: rechtzeitig endet das Dienstverhältnis mit dem Jahresablauf, verspätet drei Monate nach der Verständigung; ein
 Wiederantritt oder eine Fortsetzungsvereinbarung verhindert das Ende. -/
