@@ -54,7 +54,7 @@ Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚GdO Stmk 1967 §5
   `StmkGO.Gemeinderat.vorlauf`); die Sanktionsfolge nach § 58a nicht.
 * „soweit dieses Gesetz oder andere Gesetze nicht eine erhöhte Stimmenmehrheit vorsehen“ (§ 57 Abs 1): erhöhte Mehrheiten sind
   nicht gerechnet, auch nicht für die Abänderung solcher Beschlüsse. `StmkGO.Gemeinderat.beschluss` ist nur der Regelfall.
-* § 51 Abs 4 Satz 2: die Frist „binnen drei Wochen“ ist nicht als Fristende gerechnet, nur als Text.
+* § 51 Abs 4 Satz 2 (Frist „binnen drei Wochen“) rechnet `StmkGO/Sitzung.lean`.
 * § 51 Abs 2: der Sitzungsplan, seine Genehmigung und die Abweichung davon (letzte Sätze).
 * § 56 Abs 2 Satz 3 (Hinweis auf die zweite Einberufung) und Abs 4 (Beschlüsse nur über Tagesordnungspunkte).
 * § 57 Abs 2 bis 4 (Art der Abstimmung, geheime Abstimmung bei Bescheiden).

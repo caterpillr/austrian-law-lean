@@ -40,15 +40,13 @@ Mit der RIS-Schreibweise ‚GdO Allg Krnt 1998 §35‘ (VwGH, abgefragt am 21. D
 
 ## Nicht modelliert
 
-* § 35 Abs 1 Satz 1 (Sitzungen mindestens viermal im Jahr) und Satz 2 (Verlangen durch ein Mitglied des
-  Gemeindevorstandes): nur das Viertel der Mitglieder des Gemeinderates ist als Schwelle modelliert.
+* § 35 Abs 1 Satz 1 (Sitzungen mindestens viermal im Jahr). Das Verlangen durch ein Mitglied des Gemeindevorstandes steht in `KtnAGO/Sitzung.lean`.
 * § 35 Abs 2 Satz 2 bis 5 (Ausdruck, Ersatzzustellung, Ersatzmitglieder, Kundmachung an Amtstafel und im Internet).
 * § 35 Abs 3 und 4 (Vorsitz bei Befangenheit, Nichtigkeit): nicht Gegenstand dieses Moduls.
 * § 37 Abs 3 und 5 (Befangenheit, Beschlussunfähigkeit wegen Befangenheit; § 40): die Zahl der nicht befangenen Mitglieder
   ist als Eingabe nicht modelliert.
 * § 39 Abs 3 (Verstoß gegen Abs 1 und 2 führt zur Anwendung des § 35 Abs 4).
-* § 35 Abs 1: die Pflicht, nach einem Verlangen „eine Sitzung innerhalb einer Woche einzuberufen“, und die Frist
-  „innerhalb von drei Wochen“ zur Anberaumung; das Modell rechnet kein Fristende aus.
+* Die Fristen nach dem Verlangen (§ 35 Abs 1) und die Änderung der Tagesordnung (§ 35 Abs 5) rechnet `KtnAGO/Sitzung.lean`.
 * „sofern die Gesetze nicht anderes bestimmen“ (§ 37 Abs 1, § 39 Abs 1): Sonderregeln, etwa die zwei Drittel der Stimmen
   für Änderungen der Tagesordnung (§ 35 Abs 5). Gerechnet ist nur der Regelfall.
 

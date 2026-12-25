@@ -38,15 +38,12 @@ Norm ‚GdO Tir 2001 §34‘ und ‚§44‘ (RIS-Schreibweise, VwGH, 21. Dezembe
 
 ## Nicht modelliert
 
-* § 34 Abs 1 Satz 1 (vierteljährliche Mindestsitzung), § 34 Abs 1 Satz 2 (Einberufung „innerhalb einer Woche“ nach dem
-  Verlangen) und Satz 3 (Beginn der Sitzung „innerhalb von zwei Wochen“): die Fristen sind nicht gerechnet, das Modell prüft
-  nur das Drittel (`TirGO.Gemeinderat.verlangenReicht`).
+* § 34 Abs 1 Satz 1 (vierteljährliche Mindestsitzung). Die Fristen der Sätze 2 und 3 rechnet `TirGO/Sitzung.lean`.
 * § 34 Abs 2 Satz 1, 2 und 4 (schriftliche Einladung, Inhalt, Form der Zustellung, Telegrafie und automationsunterstützte
   Übermittlung) und § 34 Abs 3 (Befangenheit und Verhinderung).
 * Die Zählung der Werktage: die Gemeindeordnung definiert „Werktag“ nicht; ob Samstage oder Feiertage zählen, ist offen.
   Das Modell nimmt die Zahl als Eingabe und entscheidet die Zählweise nicht.
-* § 35 Abs 2 (Aufnahme von Verhandlungsgegenständen, die nicht auf der Tagesordnung stehen) und § 35 Abs 3 (Dringlichkeit mit
-  zwei Dritteln): nicht modelliert.
+* § 35 (Tagesordnung, Dringlichkeit) steht in `TirGO/Sitzung.lean`.
 * § 45 Abs 3 bis 5 (Gegenprobe, namentliche und geheime Abstimmung).
 * „soweit gesetzlich nichts anderes bestimmt ist“ (§ 45 Abs 2): abweichende Mehrheiten sind nicht gerechnet; `TirGO.Gemeinderat.beschluss` ist nur
   der Regelfall.

@@ -54,15 +54,14 @@ sechs Treffer, nicht modelliert. Keine Entscheidung zu §§ 30, 31, 35 Sbg. GdO 
 
 ## Nicht modelliert
 
-* § 30 Abs 1 Satz 1 (Zusammentreten nach Notwendigkeit, mindestens vierteljährlich), Satz 2 (Frist „spätestens … für einen Tag in den
-  nächsten zwei Wochen“, nicht gerechnet) und Abs 2 (gesetzwidrige Sitzung ohne Einberufung
-  nach Abs 1 und die Aufhebung der Beschlüsse innerhalb von sechs Monaten).
+* § 30 Abs 1 Satz 1 (Zusammentreten mindestens vierteljährlich) und Abs 2 (gesetzwidrige Sitzung ohne Einberufung nach Abs 1 und die
+  Aufhebung der Beschlüsse innerhalb von sechs Monaten). Die Frist nach dem Verlangen rechnet `SbgGO/Sitzung.lean`.
 * § 30 Abs 3 Z 2 (nachweisliche Zustellung auf Verlangen) und die Berechnung der Rechtzeitigkeit nach § 27 Abs 1.
 * „soweit gesetzlich nicht anderes bestimmt ist“ (§ 35 Abs 1): abweichende Mehrheiten sind nicht gerechnet; `SbgGO.Gemeinderat.beschluss` ist nur
   der Regelfall.
 * § 33 (Öffentlichkeit) und § 35 Abs 2 (Abstimmung durch Stimmzettel auf Verlangen).
 * § 31 Abs 1 Satz 2 (unbesetzte Mandate und Mandate von Mitgliedern, die mehr als drei Monate ferngeblieben sind, bleiben bei der erforderlichen Zahl außer Betracht): Die Zahl der Mitglieder ist als bereinigte Zahl Eingabe des Aufrufers; Annahme: Als anwesend zählt nur, wer auch in dieser Zahl enthalten ist.
-* § 30 Abs 5 bis 8 (Tagesordnung, Aufnahme von Gegenständen, Dringlichkeitsanträge, Änderung der Tagesordnung): nicht modelliert; Abs 7 betrifft die Anträge zur dringlichen Behandlung des Sonderfalls in § 31 Abs 2.
+* § 30 Abs 5 (Festsetzung der Tagesordnung, Fragestunde) und Abs 6 (Amtsberichte); Abs 5a, 7 und 8 stehen in `SbgGO/Sitzung.lean`.
 
 ## Lesarten
 
