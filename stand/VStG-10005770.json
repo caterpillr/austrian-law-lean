@@ -197,6 +197,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BSpG/Strafe.lean",
         "AustrianLawLean/DMSG/Strafen.lean",
         "AustrianLawLean/EAVG/Strafe.lean",
         "AustrianLawLean/EMRK/Doppelbestrafung.lean",
@@ -214,6 +215,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BSpG/Strafe.lean",
         "AustrianLawLean/Faelle/Lebensmittel.lean",
         "AustrianLawLean/Fragen/Lebensmittel.lean",
         "AustrianLawLean/LMSVG/Strafrahmen.lean"

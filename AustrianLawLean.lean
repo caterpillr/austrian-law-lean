@@ -770,7 +770,10 @@ import AustrianLawLean.BSchEG.Rueckerstattung
 import AustrianLawLean.BSG.Spende
 import AustrianLawLean.BSG.Strafen
 import AustrianLawLean.BSpG.Begriffe
+import AustrianLawLean.BSpG.Geschaeft
+import AustrianLawLean.BSpG.Konzession
 import AustrianLawLean.BSpG.Sicherstellung
+import AustrianLawLean.BSpG.Strafe
 import AustrianLawLean.BSpG.Zinsen
 import AustrianLawLean.BStMG.Mautprellerei
 import AustrianLawLean.BStMG.Mautschuldner
@@ -1632,6 +1635,7 @@ import AustrianLawLean.Fragen.Bauernbeitraege
 import AustrianLawLean.Fragen.Baumschutz
 import AustrianLawLean.Fragen.Baurecht
 import AustrianLawLean.Fragen.Bausparen
+import AustrianLawLean.Fragen.BausparkassenAufsicht
 import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenversicherung
@@ -1801,6 +1805,7 @@ import AustrianLawLean.Fragen.JahresausgleichAllaussagen
 import AustrianLawLean.Fragen.Jahresfrist
 import AustrianLawLean.Fragen.JahresfristObergrenze
 import AustrianLawLean.Fragen.Journalisten
+import AustrianLawLean.Fragen.JournalistenVertraege
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzGrenzminute
 import AustrianLawLean.Fragen.JugendschutzLaender
@@ -1909,6 +1914,7 @@ import AustrianLawLean.Fragen.OoeUferschutz
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
 import AustrianLawLean.Fragen.Ortsbild
+import AustrianLawLean.Fragen.OrtsbildVerfahren
 import AustrianLawLean.Fragen.PaedagogischeHochschule
 import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.Fragen.Parken
@@ -2693,7 +2699,9 @@ import AustrianLawLean.JN.ZustaendigkeitErgaenzung
 import AustrianLawLean.JN.Zustaendigkeitsdauer
 import AustrianLawLean.JN.Zustaendigkeitspruefung
 import AustrianLawLean.JN.Zustaendigkeitsstreit
+import AustrianLawLean.JournG.Arbeitsvertrag
 import AustrianLawLean.JournG.FreieMitarbeiter
+import AustrianLawLean.JournG.Gesamtvertraege
 import AustrianLawLean.JournG.Kuendigung
 import AustrianLawLean.JournG.Veraeusserung
 import AustrianLawLean.Jugendschutz
@@ -2875,6 +2883,7 @@ import AustrianLawLean.KtnLWO.Wahlrecht
 import AustrianLawLean.KtnMSchG.Schulgeld
 import AustrianLawLean.KtnOBG.Bewilligung
 import AustrianLawLean.KtnOBG.Strafen
+import AustrianLawLean.KtnOBG.Verfahren
 import AustrianLawLean.KtnPFG.Foerderung
 import AustrianLawLean.KtnProstG.Querschnitt
 import AustrianLawLean.KtnProstG.Verfahren
@@ -3232,6 +3241,7 @@ import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Verfahren
 import AustrianLawLean.Ortsbild.Anzeige
+import AustrianLawLean.Ortsbild.Fristablauf
 import AustrianLawLean.Ortsbild.Verjaehrung
 import AustrianLawLean.OTPG.Grundsaetze
 import AustrianLawLean.OTPG.Lebendspende
@@ -3384,7 +3394,9 @@ import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgLVBG.Kuendigung
 import AustrianLawLean.SbgOBG.Bewilligung
+import AustrianLawLean.SbgOBG.Ensembleschutz
 import AustrianLawLean.SbgOBG.Strafen
+import AustrianLawLean.SbgOBG.Verfahren
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgSG.Pflichten
@@ -3967,6 +3979,7 @@ import AustrianLawLean.TirLTWO.Wahlrecht
 import AustrianLawLean.TirMSchG.Schulgeld
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
+import AustrianLawLean.TirOBG.Verfahren
 import AustrianLawLean.TirSG.Pflichten
 import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Anrainer

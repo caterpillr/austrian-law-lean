@@ -27,7 +27,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BSpG/Konzession.lean",
         "AustrianLawLean/BSpG/Zinsen.lean"
+      ],
+      "historisch": [
+        "NOR12056102"
       ]
     },
     {
@@ -40,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BSpG/Konzession.lean",
         "AustrianLawLean/BSpG/Zinsen.lean"
       ]
     },
@@ -53,7 +58,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BSpG/Geschaeft.lean",
         "AustrianLawLean/BSpG/Sicherstellung.lean"
+      ],
+      "historisch": [
+        "NOR12052576",
+        "NOR40054305"
       ]
     },
     {
@@ -67,6 +77,139 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BSpG/Sicherstellung.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40239136",
+      "hash": "sha256:4b141c7e50f6fd1146e8549ae7a7c53b2b0b8eb8cd15e6abf500e938d4311802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSpG/Geschaeft.lean"
+      ],
+      "historisch": [
+        "NOR12056100",
+        "NOR40068128",
+        "NOR40155590"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40020801",
+      "hash": "sha256:136e9f35f72980779ebf1bca818f50aee30cef00a31d98824323c8b463da9d8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSpG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40020802",
+      "hash": "sha256:cacdd0b64c3620af5ddcac63035ba7e12844576e8c1168359f62fc5366415528",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSpG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40020803",
+      "hash": "sha256:7027b055200a4053ae11c70e764e1d512894e8cdc379fd9f585d73d1f3b4b83b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSpG/Geschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40020805",
+      "hash": "sha256:b007fa6c6f0f7d838443ca35cc68364b1bba1e6585fbde9b47b7589e62a61976",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSpG/Geschaeft.lean"
+      ],
+      "historisch": [
+        "NOR12052577",
+        "NOR12056743"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40020807",
+      "hash": "sha256:30d4649b00e97e5cf2da448519f7cefc7a1e929c4165c2dd59fe4ade67b12678",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSpG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40195146",
+      "hash": "sha256:a099669e7f138b9a3a114ba3a39f1c5092b1ffa7d3e852c85012d2d7582a8df1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSpG/Strafe.lean"
+      ],
+      "historisch": [
+        "NOR12052583",
+        "NOR40020809",
+        "NOR40076180",
+        "NOR40137911"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12052584",
+      "hash": "sha256:8de72e20366693d6b498b368048b2b2d51885cf8639788d694b560735f00892c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSpG/Geschaeft.lean",
+        "AustrianLawLean/BSpG/Konzession.lean"
+      ]
+    },
+    {
+      "kurz": "BSpG",
+      "gesetzesnummer": "10004829",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40239138",
+      "hash": "sha256:abd9514734bf40ae49106e414002a89cf2619735d7f422654e945108d464bf0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSpG/Geschaeft.lean"
       ]
     }
   ],
