@@ -7,8 +7,12 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Wiener Kleingart
 Nr. 57/1996, Gesetzesnummer `20000061`: § 6 (`LWI40001403`, Fassung ab 1. 1. 2014), § 7 (`LWI40001404`, ab 1. 1. 2014),
 § 13 (`LWI40001410`, ab 1. 1. 2014), § 17 (`LWI40001414`, ab 1. 1. 2014), § 22 (`LWI40013215`, ab 1. 1. 2019).
 
-**Geltungsbeginn:** Die Funktionen nehmen den Tag (`stichtag`) und geben für Tage vor der Fassung im RIS (1. 1. 2014, § 22
+## Geltungsbeginn
+
+Die Funktionen nehmen den Tag (`stichtag`) und geben für frühere Tage als die Fassung im RIS (1. 1. 2014, § 22
 ab 1. 1. 2019) `none`. Das Gesetz selbst gilt seit 1. Jänner 1997 (§ 25 Abs 1); Fassungen vor 2014 führt das RIS nicht.
+Die Schlussbestimmung § 25 ist gelesen (Abs 3 betrifft Verfahren, die am 1. Jänner 1997 anhängig waren); Übergangsbestimmungen
+in den Änderungsgesetzen (LGBl.) selbst sind nicht gelesen.
 
 Zitate:
 * **§ 6 Abs 1 (Satz 1 und 2):** „Aufschließungswege sollen mindestens 1,20 m breit sein. Befahrbare Aufschließungswege müssen
