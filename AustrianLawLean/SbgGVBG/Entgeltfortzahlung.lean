@@ -46,6 +46,9 @@ Fassungen sind nicht gelesen.
 ## Lesarten
 
 * **14 Tage:** „frühestens 14 Tage nach Dienstantritt“ heißt: ab dem 14. Tag nach dem Tag des Antritts.
+* **Abs 9, Verständigung:** Ohne Verständigung rechnet das Modell kein Ende; eine Verständigung vor dem 270. Tag wirkt wie eine
+  rechtzeitige. Beides sagt der Text nicht ausdrücklich.
+* **Berufskrankheit:** Ob die 14 Tage auch für sie gelten, bleibt offen.
 * **Staffel:** Die Dauer in vollen Monaten; genau fünf Jahre (60 volle Monate) zählen zur mittleren Zeile. Der Text ist an dieser
   Stelle nicht eindeutig („bis zu fünf Jahren“ und „fünf bis zehn Jahre“).
 * **Zusammenzählen:** Die Folge der Verhinderungen ist die Eingabe in zeitlicher Ordnung; ein Abstand von 183 oder mehr Tagen
@@ -89,17 +92,19 @@ def geltungsbeginn : Datum := ⟨2023, 1, 1⟩
 inductive Ursache where
   /-- Krankheit. -/
   | krankheit
-  /-- Unfall oder Krankheit, die kein Arbeitsunfall und keine Berufskrankheit ist. -/
+  /-- Unfall, der kein Arbeitsunfall ist. -/
   | unfall
-  /-- Arbeitsunfall oder Berufskrankheit. -/
-  | arbeitsunfallOderBerufskrankheit
+  /-- Arbeitsunfall. -/
+  | arbeitsunfall
+  /-- Berufskrankheit. -/
+  | berufskrankheit
   deriving DecidableEq, Repr
 
 /-- Ausgang des § 113 Abs 1. -/
 inductive Anspruch where
   /-- Kein Anspruch. -/
   | keiner
-  /-- Verschulden offen. -/
+  /-- Verschulden offen, oder Berufskrankheit in den ersten 14 Tagen. -/
   | offen
   /-- Fortzahlung für `tage` Kalendertage. -/
   | kalendertage (tage : Nat)
@@ -107,17 +112,19 @@ inductive Anspruch where
 
 /-- § 113 Abs 1: Zeitraum in Kalendertagen nach der Dauer in vollen Monaten. -/
 def zeitraum (u : Ursache) (dienstMonate : Nat) : Nat :=
-  if dienstMonate < 60 then (if u = .arbeitsunfallOderBerufskrankheit then 56 else 42)
+  if dienstMonate < 60 then (if u = .arbeitsunfall ∨ u = .berufskrankheit then 56 else 42)
   else if dienstMonate < 120 then 91
   else 182
 
 /-- § 113 Abs 1: Anspruch auf Monatsentgelt und Kinderzulage. `tageNachAntritt`: Tage nach dem Tag des Dienstantritts.
-Die Wartezeit steht vor der Wertung. `none` vor dem Geltungsbeginn. -/
+Die Wartezeit steht vor der Wertung. Eine Berufskrankheit ist eine Krankheit, die § 113 Abs 1 bei den 56 Tagen neben den
+Arbeitsunfall stellt; ob für sie die Wartezeit gilt, gibt das Modell als `offen` aus. `none` vor dem Geltungsbeginn. -/
 def anspruch (stichtag : Datum) (u : Ursache) (tageNachAntritt dienstMonate : Nat) (verschuldet : Wertung) :
     Option Anspruch :=
   if Datum.lt stichtag geltungsbeginn then none
   else some <|
     if u = .krankheit ∧ tageNachAntritt < 14 then .keiner
+    else if u = .berufskrankheit ∧ tageNachAntritt < 14 then (if verschuldet = .ja then .keiner else .offen)
     else match verschuldet with
       | .ja => .keiner
       | .offen => .offen
@@ -195,8 +202,8 @@ def belassung (stichtag : Datum) (tag dienstMonate : Nat) (verschuldet : Wertung
 
 /-- Grenze beidseitig (§ 113 Abs 1): 42 Tage (56 bei Arbeitsunfall) unter fünf Jahren, 91 ab fünf, 182 ab zehn. -/
 theorem sbg_fortzahlung_grenzen :
-    zeitraum .krankheit 59 = 42 ∧ zeitraum .arbeitsunfallOderBerufskrankheit 59 = 56 ∧ zeitraum .krankheit 60 = 91 ∧
-    zeitraum .arbeitsunfallOderBerufskrankheit 60 = 91 ∧ zeitraum .unfall 119 = 91 ∧ zeitraum .unfall 120 = 182 := by
+    zeitraum .krankheit 59 = 42 ∧ zeitraum .arbeitsunfall 59 = 56 ∧ zeitraum .berufskrankheit 59 = 56 ∧
+    zeitraum .krankheit 60 = 91 ∧ zeitraum .arbeitsunfall 60 = 91 ∧ zeitraum .unfall 119 = 91 ∧ zeitraum .unfall 120 = 182 := by
   decide
 
 /-- Der Zeitraum wird mit der Dauer nie kürzer. -/
@@ -214,6 +221,9 @@ theorem sbg_wartezeit_grenze :
     anspruch ⟨2027, 1, 1⟩ .krankheit 13 0 .nein = some .keiner ∧
     anspruch ⟨2027, 1, 1⟩ .krankheit 14 0 .nein = some (.kalendertage 42) ∧
     anspruch ⟨2027, 1, 1⟩ .unfall 0 0 .nein = some (.kalendertage 42) ∧
+    anspruch ⟨2027, 1, 1⟩ .arbeitsunfall 0 0 .nein = some (.kalendertage 56) ∧
+    anspruch ⟨2027, 1, 1⟩ .berufskrankheit 13 0 .nein = some .offen ∧
+    anspruch ⟨2027, 1, 1⟩ .berufskrankheit 14 0 .nein = some (.kalendertage 56) ∧
     anspruch ⟨2027, 1, 1⟩ .unfall 0 0 .offen = some .offen ∧
     anspruch ⟨2027, 1, 1⟩ .unfall 0 0 .ja = some .keiner ∧
     anspruch ⟨2022, 12, 31⟩ .unfall 0 0 .nein = none := by

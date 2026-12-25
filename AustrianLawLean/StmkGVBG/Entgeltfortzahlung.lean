@@ -50,6 +50,8 @@ sind nicht gelesen.
 
 * **14 Tage Dienstdauer (Lesart):** „nach mindestens 14tägiger Dienstdauer“ heißt: Am Tag der Erkrankung hat der Dienst
   mindestens 14 volle Tage gedauert. Die Eingabe sind diese vollen Tage.
+* **Monatsende:** Die Jahresfrist ab dem 29. Februar endet im Modell am 27. Februar des Folgejahres, der Monat des Abs 6 ab dem
+  31. Jänner vor dem 28. Februar; beides folgt aus der Rechnung mit Monaten und ist eine Annahme.
 * **Dauer in vollen Monaten:** 5 und 10 Jahre sind 60 und 120 volle Monate; die Zurechnung nach Abs 10 ist in der Eingabe
   enthalten.
 * **Frist des Rückfalls (Abs 4):** Der letzte Tag der sechs Monate zählt mit (§ 902 Abs 2 ABGB analog); eine Verschiebung wegen
@@ -78,6 +80,9 @@ AND Dienstverhinderung‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Geme
 
 * § 24 Abs 3 (Ansprüche enden mit dem Ende des Dienstverhältnisses), Abs 5 (freiwillige Weitergewährung bei Dienstunfall),
   Abs 7 (Mutterschutz) und Abs 10 (Zurechnung früherer Dienstzeiten: Eingabe).
+* § 24 Abs 6 letzter Satz (sinngemäße Anwendung des Abs 4: eine neuerliche Verhinderung aus denselben Gründen wird nicht
+  zusammengezählt) und die Zusammenrechnung nach Abs 9 Satz 2; `jahresablauf` setzt eine ununterbrochene Verhinderung voraus.
+* § 1 Abs 7 (subsidiär anwendbare Gesetze nach dem Steiermärkischen L-DBR; nicht gelesen) und § 39 (Sonderverträge).
 * § 24 Abs 4 für den Zuschuss: Der Satz nennt nur den Fortbezug des Monatsentgeltes; ob er auch den Zuschuss zusammenzählt,
   sagt er nicht.
 * § 14 (Anzeige- und Untersuchungspflicht, Verlust des Entgelts bei Säumnis), §§ 24a, 25.
@@ -138,7 +143,8 @@ inductive Fortzahlung where
   | bis (dauer : GemVBG.Frist) (faktorHalbe : Nat) (deckelWochen : Option Nat)
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 1 und 8 GVBG: Anspruch auf Fortzahlung. `dienstTage` sind die vollen Tage seit dem Antritt des Dienstes,
+/-- § 24 Abs 1 und 8 GVBG: Anspruch auf Fortzahlung. Die Verlängerung des Abs 1 gilt nur, „wenn die Krankheit die Folge“ der
+Schädigung ist, also nicht beim Unfall. `dienstTage` sind die vollen Tage seit dem Antritt des Dienstes,
 `verschuldet` die Wertung, ob Vorsatz oder grobe Fahrlässigkeit vorliegt, `beamtenbezuege` ein Anspruch auf Bezüge aus einem
 öffentlich-rechtlichen Dienstverhältnis. `none` vor dem Geltungsbeginn. Der Ausschluss wegen zu kurzer Dienstdauer steht vor
 der Wertung. -/
@@ -150,7 +156,8 @@ def fortzahlung (stichtag : Datum) (ursache : Ursache) (dienstTage dienstMonate 
     else match verschuldet with
       | .ja => .keine
       | .offen => .offen
-      | .nein => .bis (grunddauer dienstMonate) (verlaengerungHalbe b) (if beamtenbezuege then some 4 else none)
+      | .nein => .bis (grunddauer dienstMonate) (if ursache = .krankheit then verlaengerungHalbe b else 2)
+          (if beamtenbezuege then some 4 else none)
 
 /-- § 24 Abs 2 GVBG: Zuschuss je Monat in Hundertstelcent: 49 vom Hundert von Monatsentgelt und Kinderzulage (in Cent) bei
 Eintritt der Dienstverhinderung. Eine Rundung ordnet der Text nicht an. -/
@@ -190,12 +197,14 @@ def belassung (beginn tag : Datum) (dienstMonate : Nat) (verschuldet : Wertung) 
 def jahresablauf (beginn : Datum) : Datum := Datum.vortag (Datum.plusJahre beginn 1)
 
 /-- § 24 Abs 9 Satz 3 GVBG: Ist die Verständigung rechtzeitig (spätestens drei Monate vor Ablauf der Frist)? Offen am Tag, an
-dem die drei Monate genau am Tag nach dem Ablauf enden (Zählweise), und an einem Montag (bzw. Sonntag), wenn der letzte
-rechtzeitige Tag ein Samstag oder Sonntag war (ob sich eine rückwärts gerechnete Frist verschiebt, sagt der Text nicht). -/
+dem die drei Monate genau am Tag nach dem Ablauf enden (Zählweise), und am Sonntag oder Montag, wenn ein Samstag oder Sonntag
+unmittelbar davor noch rechtzeitig war (ob sich eine rückwärts gerechnete Frist verschiebt, sagt der Text nicht). -/
 def verstaendigungRechtzeitig (beginn verstaendigung : Datum) : Wertung :=
   let ende := Datum.plusMonate verstaendigung 3
   if Datum.le ende (jahresablauf beginn) then .ja
   else if ende = Datum.folgetag (jahresablauf beginn) then .offen
+  else if Datum.wochentag verstaendigung = 6 ∧
+      Datum.le (Datum.plusMonate (Datum.vortag verstaendigung) 3) (jahresablauf beginn) = true then .offen
   else if Datum.wochentag verstaendigung = 0 ∧
       Datum.le (Datum.plusMonate (Datum.vortag (Datum.vortag verstaendigung)) 3) (jahresablauf beginn) = true then .offen
   else .nein
@@ -212,13 +221,14 @@ inductive EndeAbs9 where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 9 GVBG. `vereinbart`: die Fortsetzung wurde vor dem Ablauf der maßgeblichen Frist vereinbart; `wiederAngetreten`:
+/-- § 24 Abs 9 GVBG. `einJahrGedauert`: die Verhinderung hat bis zum Ablauf ein Jahr gedauert (Satz 1; ohne das kein Ende).
+`vereinbart`: die Fortsetzung wurde vor dem Ablauf der maßgeblichen Frist vereinbart; `wiederAngetreten`:
 der Dienst wurde vor Ablauf der drei Monate wieder angetreten (nur bei verspäteter Verständigung). `none` vor dem
 Geltungsbeginn. -/
-def endeAbs9 (beginn verstaendigung : Datum) (vereinbart wiederAngetreten : Bool) : Option EndeAbs9 :=
+def endeAbs9 (beginn verstaendigung : Datum) (einJahrGedauert vereinbart wiederAngetreten : Bool) : Option EndeAbs9 :=
   if Datum.lt beginn geltungsbeginn then none
   else some <|
-    if vereinbart then .keines
+    if einJahrGedauert = false ∨ vereinbart = true then .keines
     else match verstaendigungRechtzeitig beginn verstaendigung with
       | .ja => .mitAblauf (jahresablauf beginn)
       | .offen => .offen
@@ -270,7 +280,7 @@ example : fortzahlung ⟨2020, 10, 13⟩ .unfall 400 13 .nein ⟨false, 0, 0⟩ 
 bei verdoppeltem Zeitraum. -/
 theorem stmk_bezuege_deckel (dienstTage dienstMonate : Nat) (b : Beschaedigung) :
     fortzahlung ⟨2027, 1, 1⟩ .unfall dienstTage dienstMonate .nein b true
-      = some (.bis (grunddauer dienstMonate) (verlaengerungHalbe b) (some 4)) := by
+      = some (.bis (grunddauer dienstMonate) 2 (some 4)) := by
   have h : Datum.lt ⟨2027, 1, 1⟩ geltungsbeginn = false := by decide
   simp [fortzahlung, h]
 
@@ -316,15 +326,21 @@ example : verstaendigungRechtzeitig ⟨2027, 1, 31⟩ ⟨2027, 10, 30⟩ = .ja �
     verstaendigungRechtzeitig ⟨2027, 1, 31⟩ ⟨2027, 11, 1⟩ = .offen ∧
     verstaendigungRechtzeitig ⟨2027, 1, 31⟩ ⟨2027, 11, 2⟩ = .nein := by decide +kernel
 
+/-- Beispiel: Samstag, 28. Februar 2026, ist noch rechtzeitig; Sonntag und Montag sind offen. -/
+example : verstaendigungRechtzeitig ⟨2025, 5, 31⟩ ⟨2026, 2, 28⟩ = .ja ∧
+    verstaendigungRechtzeitig ⟨2025, 5, 31⟩ ⟨2026, 3, 1⟩ = .offen ∧
+    verstaendigungRechtzeitig ⟨2025, 5, 31⟩ ⟨2026, 3, 2⟩ = .offen := by decide +kernel
+
 /-- Beispiel: rechtzeitig endet das Dienstverhältnis mit dem Jahresablauf, verspätet drei Monate nach der Verständigung; ein
 Wiederantritt oder eine Fortsetzungsvereinbarung verhindert das Ende. -/
 example :
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ false false = some (.mitAblauf ⟨2028, 2, 29⟩) ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ false false = some (.nachVerstaendigung ⟨2028, 4, 15⟩) ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ false true = some .keines ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false = some .keines ∧
-    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 12, 1⟩ false false = some .offen ∧
-    endeAbs9 ⟨2020, 3, 1⟩ ⟨2020, 10, 1⟩ false false = none := by
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true false false = some (.mitAblauf ⟨2028, 2, 29⟩) ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ false false true = some .keines ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false false = some (.nachVerstaendigung ⟨2028, 4, 15⟩) ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2028, 1, 15⟩ true false true = some .keines ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ true true false = some .keines ∧
+    endeAbs9 ⟨2027, 3, 1⟩ ⟨2027, 12, 1⟩ true false false = some .offen ∧
+    endeAbs9 ⟨2020, 3, 1⟩ ⟨2020, 10, 1⟩ true false false = none := by
   decide
 
 /-- § 24 Abs 9 Satz 4: Ist die Verständigung verspätet, so liegt das Ende drei Monate nach ihr nach dem Ablauf des Jahres (für
@@ -346,10 +362,14 @@ theorem stmk_verspaetet_ende_nach_ablauf (beginn verstaendigung : Datum)
 example : Datum.lt (jahresablauf ⟨2027, 3, 1⟩) (Datum.plusMonate ⟨2028, 1, 15⟩ 3) = true :=
   stmk_verspaetet_ende_nach_ablauf _ _ (by decide)
 
-/-- Beispiel: Anwendung des Deckels auf zehn Jahre Dienst und verdoppelten Zeitraum: höchstens vier Wochen. -/
+/-- Beispiel: Anwendung des Deckels auf zehn Jahre Dienst: höchstens vier Wochen. -/
 example : fortzahlung ⟨2027, 1, 1⟩ .unfall 4000 130 .nein ⟨true, 80, 0⟩ true
-    = some (.bis (.monate 6) 4 (some 4)) :=
+    = some (.bis (.monate 6) 2 (some 4)) :=
   stmk_bezuege_deckel 4000 130 ⟨true, 80, 0⟩
+
+/-- § 24 Abs 1 Satz 3 und 4: Die Verlängerung trifft die Krankheit, nicht den Unfall. -/
+example : fortzahlung ⟨2027, 1, 1⟩ .krankheit 4000 130 .nein ⟨true, 80, 0⟩ false = some (.bis (.monate 6) 4 none) ∧
+    fortzahlung ⟨2027, 1, 1⟩ .unfall 4000 130 .nein ⟨true, 80, 0⟩ false = some (.bis (.monate 6) 2 none) := by decide
 
 /-- Beispiel: Anwendung der Monotonie: nach 130 Monaten nicht kürzer als nach 30. -/
 example : (grunddauer 30).schluessel ≤ (grunddauer 130).schluessel := stmk_grunddauer_monoton 30 130 (by decide)

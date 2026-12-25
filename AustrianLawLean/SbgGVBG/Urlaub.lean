@@ -33,9 +33,14 @@ Inanspruchnahme des Erholungsurlaubes durch die oder den Bediensteten hingewirkt
 **§ 129 Abs 5 Gem-VBG (LSB40017982):** Bei Dienstverhältnissen mit Beginn vor dem 1. Dezember 2006 beträgt das Urlaubsausmaß
 ab der Dienstklasse V (Entlohnungsgruppe d ab Erfahrungsstufe 6 der Dienstklasse IV) 32 Werktage.
 
+**§ 129 Abs 9 Gem-VBG** (letzter Satz): Für Dienstverhältnisse, die vor dem 1. Jänner 2016 begonnen haben, bleibt § 38 Abs 2
+in der früheren Fassung mit der Maßgabe anwendbar, dass 36 Werktage spätestens ab dem Jahr mit dem
+43. Geburtstag (bis 30. Juni) gebühren. Die bisherige Fassung (LSB40016139, Fassung vom 1. Juni 2015): „36 Werktage bei einem
+Dienstalter von 25 Jahren“, erstmals in dem Jahr, in dem dieses bis zum 30. September vollendet wird.
+
 ## Geltungsbeginn
 
-§ 38 seit 2016; §§ 39 und 43 in der seit dem 16. Juli 2026 geltenden Fassung (§ 130 Abs 32 Gem-VBG; LGBl Nr 66/2026). Die
+§ 38 seit 2016; §§ 39 und 43 in der laut RIS seit dem 16. Juli 2026 geltenden Fassung. Die
 Funktionen zum Verfall nehmen den Tag der Frage als `stichtag`; für §§ 39 und 43 geben sie vor dem 16. Juli 2026 `none`,
 das Jahresausmaß gibt es ab dem Urlaubsjahr 2016.
 
@@ -44,33 +49,38 @@ das Jahresausmaß gibt es ab dem Urlaubsjahr 2016.
 * **Anteil (Abs 3):** Kürzung nach Kalendertagen (Diensttage durch die Jahreslänge), aufgerundet auf ganze Werktage.
 * **Fünftagewoche:** Das Ausmaß samt Erhöhung wird zusammen umgerechnet.
 * **Mehrere Verschiebungen (§ 43 Abs 1 bis 3):** Trifft mehr als ein Grund zu, gilt der späteste Tag.
-* **§ 129 Abs 5 ab 43:** Die Übergangsregel nennt 32 Werktage „abweichend von § 38 Abs 2“; was ab dem 43. Lebensjahr gilt, sagt
-  sie nicht, das Modell gibt dort `none`.
+* **§ 129 Abs 5:** Ab 43 gelten 36 Werktage (§ 129 Abs 9). Wie die 32 Werktage zu den 36 nach 25 Jahren Dienstalter vor dem
+  43. Lebensjahr stehen, sagt der Text nicht; das Modell gibt dort `none`.
+* **Dienstalter:** Vollendet sind 25 Jahre mit Ablauf des Vortags des 25. Jahrestags des Beginns der für die Vorrückung
+  maßgebenden Zeit.
+* **§ 43 Abs 5 und früher verfallener Urlaub:** Liegt der Verfallstag vor dem 16. Juli 2026, gab es Abs 5 noch nicht; ob der
+  Urlaub ohne Hinwirken dennoch besteht (Unionsrecht), gibt das Modell als `offen` aus.
 
 ## Rechtsprechung
 
 Abgefragt im RIS am 25. Dezember 2026: Rechtssätze (Justiz, VwGH, LVwG) zu den Suchworten ‚Gemeinde-Vertragsbedienstetengesetz
 AND Urlaub‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
 ‚Gemeindevertragsbedienstetengesetz‘ mit ‚Abfertigung‘, ‚Entgeltfortzahlung‘, ‚Urlaubsentschädigung‘ und
-‚Urlaubsersatzleistung‘: keine Treffer. Zum Verfall siehe auch `StmkGVBG.Urlaub`: § 43 Abs 5 Gem-VBG setzt die dortige Rechtsprechung des EuGH um.
+‚Urlaubsersatzleistung‘: keine Treffer. Zum Verfall ohne Hinwirken in der Steiermark und zur Rechtsprechung des EuGH siehe
+`StmkGVBG.Urlaub`.
 
 ## Befunde
 
 * **Ohne Hinwirken kein Verfall (`sbg_ohne_hinwirken_kein_verfall`):** § 43 Abs 5 sagt ausdrücklich, was für Steiermark nur der
   Rechtsprechung des EuGH zu entnehmen ist (siehe `StmkGVBG.Urlaub`).
 * **32 Werktage für Altverträge (`sbg_altfall_32`):** Wer vor Dezember 2006 eingetreten ist und die Dienstklasse erreicht hat,
-  hat unter 43 zwei Werktage mehr.
+  hat zwei Werktage mehr als die 30, solange weder das 43. Lebensjahr noch 25 Jahre Dienstalter erreicht sind.
+* **Ohne Hinwirken kein Verfall nur für spätere Verfallstage:** Der Satz verlangt einen Verfallstag ab dem 16. Juli 2026.
 
 ## Nicht modelliert
 
 * § 41 (Umrechnung in Stunden), § 42 (Verbrauch), § 44 (Vorgriff), § 45 (Erkrankung), § 46 (Unterbrechung).
 * § 38 Abs 3 Satz 3 (Außerdienststellung und Familienhospiz: aliquote Kürzung) als eigene Eingabe.
-* § 130 Abs 9 letzter Satz (Altfälle vor 2016: 36 Werktage ab dem Jahr mit dem 43. Geburtstag, entspricht dem Grundsatz).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 39, 40, 43, 129 Abs 5 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall`
+-- Modultabelle: §§ 38, 39, 40, 43, 129 Abs 5 und 9 Gem-VBG (Salzburg) | `sbg_urlaub_grenze`, `sbg_altfall_32`, `sbg_ohne_hinwirken_kein_verfall`
 
 namespace AustrianLawLean.SbgGVBG.Urlaub
 
@@ -85,12 +95,31 @@ also „bis spätestens 30. Juni“ auch bei Geburt am 1. Juli. -/
 def jahrMit36 (geburt : Datum) : Nat :=
   if geburt.monat ≤ 6 ∨ (geburt.monat = 7 ∧ geburt.tag = 1) then geburt.jahr + 43 else geburt.jahr + 44
 
-/-- §§ 38 Abs 2 und 129 Abs 5: Ausmaß in Werktagen im Urlaubsjahr. `altfall`: Dienstbeginn vor dem 1. Dezember 2006 und die
-Dienstklasse bzw. Erfahrungsstufe des § 129 Abs 5 ist erreicht. `none` vor 2016 und in der offenen Lage (Altfall ab 43). -/
-def werktage (jahr : Nat) (geburt : Datum) (altfall : Bool) : Option Nat :=
+/-- § 129 Abs 9: Beginn des Dienstverhältnisses. -/
+inductive Eintritt where
+  /-- Ab dem 1. Jänner 2016. -/
+  | ab2016
+  /-- Vor dem 1. Jänner 2016; `dienstalterSeit` ist der Beginn der für die Vorrückung maßgebenden Zeit. -/
+  | vor2016 (dienstalterSeit : Datum)
+  deriving DecidableEq, Repr
+
+/-- § 38 Abs 2 in der Fassung vor 2016: erstes Jahr mit 36 Werktagen wegen 25 Jahren Dienstalter (vollendet bis 30. September,
+sonst das folgende). -/
+def jahrMit25Dienstjahren (dienstalterSeit : Datum) : Nat :=
+  let d := Datum.vortag (Datum.plusJahre dienstalterSeit 25)
+  if Datum.le d ⟨d.jahr, 9, 30⟩ then d.jahr else d.jahr + 1
+
+/-- §§ 38 Abs 2, 129 Abs 5 und 9: Ausmaß in Werktagen im Urlaubsjahr. `altfall`: Dienstbeginn vor dem 1. Dezember 2006 und
+die Dienstklasse bzw. Erfahrungsstufe des § 129 Abs 5 ist erreicht. `none` vor 2016, bei `altfall` mit Eintritt ab 2016
+(unmöglich) und in der offenen Lage (Altfall mit 25 Jahren Dienstalter unter 43). -/
+def werktage (jahr : Nat) (geburt : Datum) (eintritt : Eintritt) (altfall : Bool) : Option Nat :=
   if jahr < 2016 then none
-  else if jahrMit36 geburt ≤ jahr then (if altfall then none else some 36)
-  else some (if altfall then 32 else 30)
+  else match eintritt with
+    | .ab2016 => if altfall then none else some (if jahrMit36 geburt ≤ jahr then 36 else 30)
+    | .vor2016 seit =>
+      if jahrMit36 geburt ≤ jahr then some 36
+      else if jahrMit25Dienstjahren seit ≤ jahr then (if altfall then none else some 36)
+      else some (if altfall then 32 else 30)
 
 /-- § 39 Abs 1 bis 3: Erhöhung in Werktagen. `voraussetzung`: eine Voraussetzung des Abs 1 am 1. Juli; `mde` in vom Hundert.
 `none` vor dem Geltungsbeginn. -/
@@ -103,12 +132,18 @@ def erhoehungWerktage (stichtag : Datum) (voraussetzung : Bool) (mde : Nat) (bli
     else if 40 ≤ mde then 4
     else 2
 
-/-- § 40: Umrechnung von Werktagen in Arbeitstage bei Fünftagewoche (sechs Werktage sind fünf Arbeitstage), aufgerundet. -/
+/-- § 40: Umrechnung eines ganzjährigen Ausmaßes von Werktagen in Arbeitstage bei Fünftagewoche (sechs Werktage sind fünf
+Arbeitstage), aufgerundet. Für einen Anteil siehe `anteilArbeitstage`: § 40 Abs 2 schließt dort das Aufrunden auf Werktage
+aus. -/
 def arbeitstage (werktage : Nat) : Nat := (werktage * 5 + 5) / 6
 
 /-- § 38 Abs 3 und 4: Ausmaß im Eintritts- oder Austrittsjahr, aufgerundet auf ganze Tage; `diensttage` höchstens
 `jahrestage`. -/
 def anteil (ausmass diensttage jahrestage : Nat) : Nat := (ausmass * min diensttage jahrestage + (jahrestage - 1)) / jahrestage
+
+/-- § 38 Abs 3 mit § 40 Abs 2: Anteil bei Fünftagewoche in Arbeitstagen; es wird nur einmal aufgerundet. -/
+def anteilArbeitstage (ausmass diensttage jahrestage : Nat) : Nat :=
+  (ausmass * min diensttage jahrestage * 5 + (6 * jahrestage - 1)) / (6 * jahrestage)
 
 /-- § 43 Abs 1 bis 3: frühester Tag, mit dessen Ablauf der Urlaub des Jahres `jahr` verfallen kann (ohne Abs 5).
 `dienstlich`: Verbrauch aus dienstlichen Gründen nicht möglich; `karenzEnde`: Ende einer Karenz, bei deren Beginn der Urlaub
@@ -124,28 +159,45 @@ def verfallstag (jahr : Nat) (dienstlich : Bool) (karenzEnde krankheitsEnde : Op
   | none => mitKarenz
 
 /-- § 43 Abs 1 bis 5: Ist der Urlaub am `stichtag` verfallen? `hingewirkt` ist, ob der Dienstgeber rechtzeitig,
-unmissverständlich und nachweislich auf den Verbrauch hingewirkt hat. `none` vor dem Geltungsbeginn. -/
+unmissverständlich und nachweislich auf den Verbrauch hingewirkt hat. Ohne Hinwirken `offen`, wenn der Verfallstag vor dem
+16. Juli 2026 liegt. `none` vor dem Geltungsbeginn. -/
 def verfallen (stichtag : Datum) (jahr : Nat) (dienstlich : Bool) (karenzEnde krankheitsEnde : Option Datum)
     (hingewirkt : Wertung) : Option Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
   else some <|
-    if Datum.le stichtag (verfallstag jahr dienstlich karenzEnde krankheitsEnde) then .nein else hingewirkt
+    let ende := verfallstag jahr dienstlich karenzEnde krankheitsEnde
+    if Datum.le stichtag ende then .nein
+    else if Datum.lt ende geltungsbeginn ∧ hingewirkt = .nein then .offen
+    else hingewirkt
 
 /-! ## Sätze -/
 
 /-- Grenze beidseitig (§ 38 Abs 2): wer am 1. Juli 43 wird, hat das 43. Lebensjahr mit Ablauf des 30. Juni vollendet und damit
 36 Werktage schon in diesem Jahr; wer am 2. Juli 43 wird, erst im nächsten. -/
 theorem sbg_urlaub_grenze :
-    werktage 2027 ⟨1984, 6, 30⟩ false = some 36 ∧ werktage 2027 ⟨1984, 7, 1⟩ false = some 36 ∧
-    werktage 2027 ⟨1984, 7, 2⟩ false = some 30 ∧ werktage 2028 ⟨1984, 7, 2⟩ false = some 36 ∧
-    werktage 2015 ⟨1960, 1, 1⟩ false = none := by
+    werktage 2027 ⟨1984, 6, 30⟩ .ab2016 false = some 36 ∧ werktage 2027 ⟨1984, 7, 1⟩ .ab2016 false = some 36 ∧
+    werktage 2027 ⟨1984, 7, 2⟩ .ab2016 false = some 30 ∧ werktage 2028 ⟨1984, 7, 2⟩ .ab2016 false = some 36 ∧
+    werktage 2015 ⟨1960, 1, 1⟩ .ab2016 false = none := by
   decide
 
-/-- § 129 Abs 5: Altfälle haben unter 43 32 Werktage statt 30; ab 43 ist offen, was gilt. -/
+/-- § 129 Abs 9 mit der alten Staffel: 25 Jahre Dienstalter bis 30. September zählen im selben Jahr, danach erst im nächsten;
+bei Eintritt ab 2016 zählt nur das Alter. -/
+theorem sbg_dienstalter_grenze :
+    werktage 2027 ⟨1987, 3, 1⟩ (.vor2016 ⟨2002, 10, 1⟩) false = some 36 ∧
+    werktage 2027 ⟨1987, 3, 1⟩ (.vor2016 ⟨2002, 10, 2⟩) false = some 30 ∧
+    werktage 2028 ⟨1987, 3, 1⟩ (.vor2016 ⟨2002, 10, 2⟩) false = some 36 ∧
+    werktage 2027 ⟨1987, 3, 1⟩ .ab2016 false = some 30 := by
+  decide +kernel
+
+/-- § 129 Abs 5: Altfälle haben ohne 25 Jahre Dienstalter unter 43 32 Werktage statt 30, ab 43 36; mit 25 Jahren Dienstalter
+unter 43 ist es offen. -/
 theorem sbg_altfall_32 :
-    werktage 2027 ⟨1990, 1, 1⟩ true = some 32 ∧ werktage 2027 ⟨1990, 1, 1⟩ false = some 30 ∧
-    werktage 2027 ⟨1970, 1, 1⟩ true = none := by
-  decide
+    werktage 2027 ⟨1990, 1, 1⟩ (.vor2016 ⟨2006, 1, 1⟩) true = some 32 ∧
+    werktage 2027 ⟨1990, 1, 1⟩ (.vor2016 ⟨2006, 1, 1⟩) false = some 30 ∧
+    werktage 2027 ⟨1970, 1, 1⟩ (.vor2016 ⟨1995, 1, 1⟩) true = some 36 ∧
+    werktage 2027 ⟨1990, 1, 1⟩ (.vor2016 ⟨2000, 1, 1⟩) true = none ∧
+    werktage 2027 ⟨1990, 1, 1⟩ .ab2016 true = none := by
+  decide +kernel
 
 /-- Grenze beidseitig (§ 39): 39 % Minderung 2 Werktage, 40 % 4, 50 % 5; vor dem 16. Juli 2026 keine Aussage. -/
 theorem sbg_erhoehung_grenzen :
@@ -156,6 +208,10 @@ theorem sbg_erhoehung_grenzen :
 
 /-- § 40: 30 Werktage sind 25 Arbeitstage, 36 sind 30, 32 sind aufgerundet 27. -/
 theorem sbg_fuenftagewoche : arbeitstage 30 = 25 ∧ arbeitstage 36 = 30 ∧ arbeitstage 32 = 27 ∧ arbeitstage 38 = 32 := by
+  decide
+
+/-- § 40 Abs 2: 30 Werktage an 86 von 365 Tagen sind 5,89 und damit 6 Arbeitstage; doppeltes Aufrunden gäbe 7. -/
+theorem sbg_anteil_einmal_runden : anteilArbeitstage 30 86 365 = 6 ∧ arbeitstage (anteil 30 86 365) = 7 := by
   decide
 
 /-- § 38 Abs 3 und 4: Das anteilige Ausmaß ist nie größer als das volle. -/
@@ -179,10 +235,11 @@ theorem sbg_verfallstag :
     verfallstag 2027 false (some ⟨2027, 1, 1⟩) none = ⟨2028, 12, 31⟩ := by
   decide
 
-/-- § 43 Abs 5: Ohne Hinwirken ist der Urlaub nie verfallen. -/
+/-- § 43 Abs 5: Ohne Hinwirken ist ein Urlaub, dessen Verfallstag nicht vor dem 16. Juli 2026 liegt, nie verfallen. -/
 theorem sbg_ohne_hinwirken_kein_verfall (stichtag : Datum) (jahr : Nat) (d : Bool) (k m : Option Datum)
-    (h : Datum.lt stichtag geltungsbeginn = false) : verfallen stichtag jahr d k m .nein = some .nein := by
-  simp only [verfallen, h]
+    (h : Datum.lt stichtag geltungsbeginn = false)
+    (hv : Datum.lt (verfallstag jahr d k m) geltungsbeginn = false) : verfallen stichtag jahr d k m .nein = some .nein := by
+  simp only [verfallen, h, hv]
   split <;> simp_all
 
 /-- Beispiel: nach dem Verfallstag entscheidet das Hinwirken, am Verfallstag selbst noch nicht. -/
@@ -191,11 +248,13 @@ example :
     verfallen ⟨2029, 1, 1⟩ 2027 false none none .offen = some .offen ∧
     verfallen ⟨2029, 1, 1⟩ 2027 false none none .nein = some .nein ∧
     verfallen ⟨2028, 12, 31⟩ 2027 false none none .ja = some .nein ∧
-    verfallen ⟨2026, 7, 15⟩ 2024 false none none .ja = none := by
+    verfallen ⟨2026, 7, 15⟩ 2024 false none none .ja = none ∧
+    verfallen ⟨2027, 1, 1⟩ 2024 false none none .nein = some .offen ∧
+    verfallen ⟨2027, 1, 1⟩ 2024 false none none .ja = some .ja := by
   decide
 
 /-- Beispiel: Anwendung des Satzes am 1. Jänner 2029. -/
 example : verfallen ⟨2029, 1, 1⟩ 2027 false none none .nein = some .nein :=
-  sbg_ohne_hinwirken_kein_verfall _ _ _ _ _ (by decide)
+  sbg_ohne_hinwirken_kein_verfall _ _ _ _ _ (by decide) (by decide)
 
 end AustrianLawLean.SbgGVBG.Urlaub

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GemVBG.Endtermin
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 
@@ -35,13 +36,17 @@ Tod der Sterbekostenbeitrag, „die Hälfte der Abfertigung“, unter drei Jahre
 
 ## Geltungsbeginn
 
-§§ 47 und 120 in der seit dem 16. Juli 2026 geltenden Fassung (§ 130 Abs 32 Gem-VBG); die Funktionen nehmen das Ende des
+§§ 47 und 120 in der laut RIS seit dem 16. Juli 2026 geltenden Fassung; die Funktionen nehmen das Ende des
 Dienstverhältnisses als `stichtag` und geben für frühere Tage `none`. § 117 steht in der seit dem 1. Jänner 2023 geltenden Fassung (LSB40026972), `endtermin` nimmt den Tag des Zugangs. § 120
 Abs 1a (Ausbildungsverhältnis vor 2003) gilt
 rückwirkend ab 1. Jänner 2003 und ist nicht modelliert.
 
 ## Lesarten
 
+* **Sechs Monate (§ 120 Abs 3):** Die Kündigung ist eine Erklärung innerhalb einer Frist; ihr Ende an einem freien Tag rückt
+  auf den nächsten Werktag (`Grundlagen.Fristende`, `Regel.zivilrecht`; am Karfreitag offen).
+* **Amtsverlust (§ 119 Abs 3 und 4, LSB40026973):** „jeder Anspruch der oder des Vertragsbediensteten aus dem Dienstvertrag“ ist nach dem
+  Wortlaut erloschen; ob das Unionsrecht den Mindesturlaub dennoch abgelten lässt, gibt `entschaedigung` als `offen` aus.
 * **Kalendertage (§ 47 Abs 2):** Die Umrechnung gibt Bruchteile (Zähler und Nenner); eine Rundung ordnet der Text nicht an.
 * **Abs 2a:** Die Grundlage ersetzt nur den Jahresurlaub; Verbrauch und Aliquotierung bleiben Sache des Aufrufers.
 * **Geschlecht (§ 120 Abs 5 lit a):** Das Alter 65 bzw. 60 nach dem Wortlaut; eine Verfassungs- oder Unionsrechtsfrage zur
@@ -64,7 +69,8 @@ AND Abfertigung‘ bzw. ‚Urlaub‘: keine Treffer; Entscheidungstexte (Justiz)
 ## Nicht modelliert
 
 * § 47 Abs 2 Z 1 bis 3 über die Summe hinaus (welche Nebengebühren pauschaliert sind), Abs 4, Abs 5 (Erben).
-* § 120 Abs 4 (ein Anspruch je Kind, Vorrang), Abs 6 bis 8 (Gleitpension), Abs 10 und 11 (Beschäftigungsausmaß, Zurechnung).
+* § 120 Abs 4 (ein Anspruch je Kind, Vorrang; kein Anspruch nach Abs 3 bei einem weiteren Dienstverhältnis zu einer
+  inländischen Gebietskörperschaft: Teil der Eingabe `sonder`), Abs 6 bis 8 (Gleitpension), Abs 10 und 11 (Beschäftigungsausmaß, Zurechnung).
 * § 118 (Sonderurlaub zur Arbeitssuche), § 119 (Entlassungs- und Austrittsgründe: Eingabe), § 120a (BMSVG).
 
 Keine Rechtsauskunft. Siehe README.
@@ -77,6 +83,7 @@ namespace AustrianLawLean.SbgGVBG.Ende
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.GemVBG
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
 /-- Fassung der §§ 47 und 120 seit dem 16. Juli 2026. -/
 def geltungsbeginn : Datum := ⟨2026, 7, 16⟩
@@ -99,6 +106,8 @@ inductive Beendigung where
   | einvernehmlich (abfertigungVereinbart : Bool)
   /-- Ende nach § 114 Abs 1 Z 4 (Richteramt beim Landesverwaltungsgericht). -/
   | richteramt
+  /-- Ende nach § 113 Abs 9 (lange Dienstverhinderung, § 114 Abs 1 Z 3); § 120 Abs 2 schließt es nicht aus. -/
+  | verhinderung
   /-- Tod. -/
   | tod
   deriving DecidableEq, Repr
@@ -106,8 +115,9 @@ inductive Beendigung where
 /-- § 120 Abs 1: Die Abfertigung des § 120 gibt es nur für Dienstverhältnisse, die vor dem 1. Jänner 2003 begonnen haben. -/
 def abfertigungsRegime (dienstbeginn : Datum) : Bool := Datum.lt dienstbeginn ⟨2003, 1, 1⟩
 
-/-- § 120 Abs 1 und 2 und 3: Anspruch dem Grunde nach. `sonder`: ein Tatbestand der Abs 3, 5 oder 6 ist erfüllt (nur bei
-Eigenkündigung maßgeblich). `none` vor dem Geltungsbeginn, beim Tod (Abs 12) und bei Dienstbeginn ab 2003 (§ 120a). -/
+/-- § 120 Abs 1 und 2 und 3: Anspruch dem Grunde nach. `sonder`: ein Tatbestand der Abs 3, 5 oder 6 ist erfüllt und nicht nach
+Abs 4 ausgeschlossen (etwa durch ein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft); nur bei
+Eigenkündigung maßgeblich. `none` vor dem Geltungsbeginn, beim Tod (Abs 12) und bei Dienstbeginn ab 2003 (§ 120a). -/
 def abfertigungDemGrunde (stichtag dienstbeginn : Datum) (b : Beendigung) (sonder : Wertung) : Option Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
   else if abfertigungsRegime dienstbeginn = false then none
@@ -121,10 +131,13 @@ def abfertigungDemGrunde (stichtag dienstbeginn : Datum) (b : Beendigung) (sonde
     | .austritt g => some (if g then .ja else .nein)
     | .einvernehmlich v => some (if v then .ja else .nein)
     | .richteramt => some .nein
+    | .verhinderung => some .ja
 
-/-- § 120 Abs 3 Z 1 bis 4: Kündigung innerhalb von sechs Monaten nach dem Ereignis; der letzte Tag zählt mit. -/
-def innerhalbSechsMonate (ereignis kuendigung : Datum) : Bool :=
-  Datum.le ereignis kuendigung && Datum.le kuendigung (Datum.plusMonate ereignis 6)
+/-- § 120 Abs 3 Z 1 bis 4: Kündigung innerhalb von sechs Monaten nach dem Ereignis; der letzte Tag zählt mit und rückt von
+einem freien Tag auf den nächsten Werktag. -/
+def innerhalbSechsMonate (ereignis kuendigung : Datum) : Wertung :=
+  if Datum.lt kuendigung ereignis then .nein
+  else (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate ereignis 6).toTag).rechtzeitig kuendigung.toTag
 
 /-- § 120 Abs 5 Z 1 lit a: Eigenkündigung nach mindestens zehn ununterbrochenen Jahren ab 65 (Männer) bzw. 60 (Frauen), in
 vollen Monaten. -/
@@ -143,10 +156,12 @@ def vielfaches (dienstMonate : Nat) : Option Nat :=
   else some 12
 
 /-- § 120 Abs 12: Sterbekostenbeitrag in halben Monatsentgelten: die Hälfte der Abfertigung, unter drei Jahren das Einfache.
-`none` vor dem Geltungsbeginn und bei Dienstbeginn ab 2003. -/
-def sterbekostenbeitragHalbe (stichtag dienstbeginn : Datum) (dienstMonate : Nat) : Option Nat :=
+`unterhaltsErbe`: ein gesetzlicher Erbe, zu dessen Unterhalt der Erblasser verpflichtet war; nur ihm gebührt der Beitrag, sonst
+kann er anderen gewährt werden (Ermessen: `none`). `none` auch vor dem Geltungsbeginn und bei Dienstbeginn ab 2003. -/
+def sterbekostenbeitragHalbe (stichtag dienstbeginn : Datum) (dienstMonate : Nat) (unterhaltsErbe : Bool) : Option Nat :=
   if Datum.lt stichtag geltungsbeginn then none
   else if abfertigungsRegime dienstbeginn = false then none
+  else if unterhaltsErbe = false then none
   else some (match vielfaches dienstMonate with
     | some v => v
     | none => 2)
@@ -157,19 +172,29 @@ def endtermin (zugang : Datum) (dienstMonate : Nat) : Option Datum :=
   if Datum.lt zugang ⟨2023, 1, 1⟩ then none
   else some (GemVBG.endterminDerFrist zugang (SbgGVBG.Dienstverhaeltnis.kuendigungsfrist dienstMonate))
 
-/-- § 47 Abs 1 und 3: Gibt es eine Urlaubsentschädigung? `none` vor dem Geltungsbeginn. -/
-def entschaedigung (stichtag : Datum) (uebernahmeGemeinde verfallen : Bool) : Option Bool :=
-  if Datum.lt stichtag geltungsbeginn then none else some (!uebernahmeGemeinde && !verfallen)
+/-- § 47 Abs 1 und 3: Gibt es eine Urlaubsentschädigung? `unverbraucht`: ein entstandener Urlaubsanspruch ist beim Ende noch
+nicht verbraucht; `verfallen`: er ist bereits verfallen. Beim Amtsverlust (§ 119 Abs 3 und 4) `offen` (siehe Lesarten).
+`none` vor dem Geltungsbeginn. -/
+def entschaedigung (stichtag : Datum) (b : Beendigung) (uebernahmeGemeinde unverbraucht verfallen : Bool) :
+    Option Wertung :=
+  if Datum.lt stichtag geltungsbeginn then none
+  else if uebernahmeGemeinde || !unverbraucht || verfallen then some .nein
+  else if b = .verlust then some .offen
+  else some .ja
 
-/-- § 47 Abs 1 Satz 3: Verliert die Person den Anspruch auf den Urlaub (nicht die Entschädigung)? -/
-def urlaubVerloren (b : Beendigung) : Bool :=
-  match b with
-  | .entlassung true => true
-  | .austritt false => true
-  | _ => false
+/-- § 47 Abs 1 Satz 3 und § 119 Abs 3 und 4: Verliert die Person den Anspruch auf den Urlaub selbst? `none` vor dem
+Geltungsbeginn. -/
+def urlaubVerloren (stichtag : Datum) (b : Beendigung) : Option Bool :=
+  if Datum.lt stichtag geltungsbeginn then none
+  else some (match b with
+    | .entlassung true => true
+    | .austritt false => true
+    | .verlust => true
+    | _ => false)
 
 /-- § 47 Abs 2a: Jahresurlaub in Stunden, der in die Bemessung eingeht: beim unberechtigten Austritt das Vierfache der
-Wochendienstzeit, sonst der volle Jahresurlaub. `none` vor dem Geltungsbeginn. -/
+Wochendienstzeit, sonst der volle Jahresurlaub. Ob überhaupt ein Anspruch besteht, sagt `entschaedigung`. `none` vor dem
+Geltungsbeginn. -/
 def grundlageStunden (stichtag : Datum) (b : Beendigung) (jahresurlaubStunden wochendienstStunden : Nat) : Option Nat :=
   if Datum.lt stichtag geltungsbeginn then none
   else some (if b = .austritt false then 4 * wochendienstStunden else jahresurlaubStunden)
@@ -188,7 +213,7 @@ def bemessungSechstelCent (monatsbezugCent nebengebuehrenCent : Nat) : Nat :=
 theorem sbg_abfertigung_nur_vor_2003 :
     abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2002, 12, 31⟩ (.kuendigungGemeinde false) .nein = some .ja ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ (.kuendigungGemeinde false) .nein = none ∧
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ 60 = none := by
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ 60 true = none := by
   decide
 
 /-- Beispiel: § 120 Abs 2 für ein Dienstverhältnis seit 1995. -/
@@ -203,6 +228,7 @@ example :
     abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.austritt true) .nein = some .ja ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.einvernehmlich false) .nein = some .nein ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .richteramt .nein = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .verhinderung .nein = some .ja ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .tod .nein = none ∧
     abfertigungDemGrunde ⟨2026, 7, 15⟩ ⟨1995, 1, 1⟩ .zeitablauf .nein = none := by
   decide
@@ -223,10 +249,18 @@ theorem sbg_vielfaches_grenzen :
   decide
 
 /-- Grenze beidseitig (§ 120 Abs 3): Geburt am 31. August 2027, Kündigung bis 29. Februar 2028 innerhalb der sechs Monate, am
-1. März nicht mehr. -/
+1. März nicht mehr. Geburt am 11. Jänner 2027: die sechs Monate enden an einem Sonntag, Montag, 12. Juli, ist rechtzeitig. -/
 theorem sbg_sechs_monate_grenze :
-    innerhalbSechsMonate ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ = true ∧ innerhalbSechsMonate ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ = false ∧
-    innerhalbSechsMonate ⟨2027, 8, 31⟩ ⟨2027, 8, 30⟩ = false := by
+    innerhalbSechsMonate ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ = .ja ∧ innerhalbSechsMonate ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ = .nein ∧
+    innerhalbSechsMonate ⟨2027, 8, 31⟩ ⟨2027, 8, 30⟩ = .nein ∧ innerhalbSechsMonate ⟨2027, 1, 11⟩ ⟨2027, 7, 12⟩ = .ja ∧
+    innerhalbSechsMonate ⟨2027, 1, 11⟩ ⟨2027, 7, 13⟩ = .nein := by
+  decide +kernel
+
+/-- § 120 Abs 12: Ohne unterhaltsberechtigten gesetzlichen Erben legt das Modell keine Höhe fest. -/
+theorem sbg_sterbekosten :
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 35 true = some 2 ∧
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 60 true = some 3 ∧
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 60 false = none := by
   decide
 
 /-- Grenze beidseitig (§ 120 Abs 5): Männer ab 65 (780 Monate), Frauen ab 60 (720), jeweils mit zehn Dienstjahren. -/
@@ -239,16 +273,21 @@ theorem sbg_alter_grenze :
 /-- § 47: Beim unberechtigten Austritt gehen Urlaub verloren, die Entschädigung aber nicht, und ihre Grundlage sind vier
 Wochendienstzeiten. -/
 theorem sbg_austritt_entschaedigung :
-    urlaubVerloren (.austritt false) = true ∧ entschaedigung ⟨2027, 1, 1⟩ false false = some true ∧
+    urlaubVerloren ⟨2027, 1, 1⟩ (.austritt false) = some true ∧
+    entschaedigung ⟨2027, 1, 1⟩ (.austritt false) false true false = some .ja ∧
     grundlageStunden ⟨2027, 1, 1⟩ (.austritt false) 240 40 = some 160 ∧
     grundlageStunden ⟨2027, 1, 1⟩ (.austritt true) 240 40 = some 240 ∧
-    urlaubVerloren (.austritt true) = false := by
+    urlaubVerloren ⟨2027, 1, 1⟩ (.austritt true) = some false := by
   decide
 
 /-- Beispiel (§ 47 Abs 3): keine Entschädigung bei Übernahme in ein öffentlich-rechtliches Dienstverhältnis oder für verfallenen
-Urlaub. -/
-example : entschaedigung ⟨2027, 1, 1⟩ true false = some false ∧ entschaedigung ⟨2027, 1, 1⟩ false true = some false ∧
-    entschaedigung ⟨2026, 7, 15⟩ false false = none := by decide
+Urlaub, nicht ohne unverbrauchten Urlaub; beim Amtsverlust offen. -/
+example : entschaedigung ⟨2027, 1, 1⟩ .zeitablauf true true false = some .nein ∧
+    entschaedigung ⟨2027, 1, 1⟩ .zeitablauf false true true = some .nein ∧
+    entschaedigung ⟨2027, 1, 1⟩ .zeitablauf false false false = some .nein ∧
+    entschaedigung ⟨2027, 1, 1⟩ .verlust false true false = some .offen ∧
+    urlaubVerloren ⟨2027, 1, 1⟩ .verlust = some true ∧ urlaubVerloren ⟨2026, 7, 15⟩ .verlust = none ∧
+    entschaedigung ⟨2026, 7, 15⟩ .zeitablauf false true false = none := by decide
 
 /-- Beispiel (§ 47 Abs 2): fünf Arbeitstage sind sieben Kalendertage; 2 400 Euro Monatsbezug ergeben mit Sonderzahlungen
 2 800 Euro. -/
