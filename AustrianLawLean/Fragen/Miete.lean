@@ -135,19 +135,22 @@ theorem wertsicherung_2026_hoechstens_ein_prozent :
 /-! ## Heizung und Aufzug -/
 
 /-- **Frage:** Die Heizung in Ihrer Mietwohnung fällt im Winter aus. Dürfen Sie weniger Miete zahlen?
-    **Antwort:** Ja, wenn Sie den Ausfall nicht verschuldet und nicht hingenommen haben. Die Miete sinkt für die Dauer und im
+    **Antwort:** Ja, wenn Sie den Ausfall nicht verschuldet und nicht hingenommen haben. Melden Sie ihn sofort dem Vermieter,
+    sonst gibt es keine Minderung, außer er weiß es schon (§§ 1096, 1097 ABGB). Die Miete sinkt für die Dauer und im
     Ausmaß der Einschränkung (§ 1096 ABGB). Auf dieses Recht können Sie bei einer Wohnung nicht im Voraus verzichten. Wie hoch
     der Abzug ist, hängt vom Einzelfall ab. -/
 theorem frage_heizung_ausgefallen :
-    ABGB.BestandErhaltungZinsbefreiung.befreitDemGrunde false .ja .ja .nein = .ja ∧
+    ABGB.BestandErhaltungZinsbefreiung.befreitDemGrunde false .ja .ja .nein .ja .nein .nein = .ja ∧
+    ABGB.BestandErhaltungZinsbefreiung.befreitDemGrunde false .ja .ja .nein .nein .nein .nein = .nein ∧
     ABGB.BestandErhaltungZinsbefreiung.verzichtWirksam true true true = .nein := by
   decide
 
 /-- **Frage:** Sie dürfen den Aufzug in Ihrem Haus benützen, tun es aber nie. Müssen Sie trotzdem Aufzugkosten zahlen?
-    **Antwort:** Ja. Es kommt auf Ihr Recht zur Benützung an, nicht auf den Gebrauch (§ 24 MRG). Ihr Anteil richtet sich
+    **Antwort:** Ja, in einer Wohnung, für die das MRG voll gilt. Es kommt auf Ihr Recht zur Benützung an, nicht auf den
+    Gebrauch (§ 24 MRG). Ihr Anteil richtet sich
     grundsätzlich nach der Nutzfläche. -/
 theorem frage_aufzug_nie_benuetzt :
-    MRG.Gemeinschaftsanlagen.anteil false true false false 60 600 300000 = some 30000 := by
+    MRG.Gemeinschaftsanlagen.anteil .voll false true false false 60 600 300000 = some 30000 := by
   decide
 
 end AustrianLawLean.Fragen.Miete

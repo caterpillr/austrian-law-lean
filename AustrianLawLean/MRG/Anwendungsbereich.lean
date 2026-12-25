@@ -220,6 +220,8 @@ inductive Vorschrift
   | mietzins16
   /-- § 16b (Kaution). -/
   | kaution16b
+  /-- § 24 (Anteil an besonderen Aufwendungen, Gemeinschaftsanlagen), II. Hauptstück. -/
+  | gemeinschaftsanlagen24
   /-- § 27 (verbotene Vereinbarungen), II. Hauptstück. -/
   | verboteneAbloese27
   /-- §§ 29 bis 36 (Befristung, Kündigung, Verfahren). -/

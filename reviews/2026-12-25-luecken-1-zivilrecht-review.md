@@ -152,3 +152,33 @@ Klasse 1: 4. Klasse 2: 5. Klasse 3: 4. Klasse 4: 4.
 17. K4: Frage ‚Fahrrad‘ ohne Beweislast für den Mangel.
 
 **Urteil: nicht reif.** Befunde 1 bis 5 vor dem Merge beheben; jeder ist örtlich begrenzt, danach kurze Nachprüfung.
+
+## Erledigung
+
+Alle siebzehn Befunde am Normtext geprüft; jeder trägt. Behoben:
+
+1. § 22 EheG: `Fassung22` mit drei Zeiträumen aus dem Tag der Eheschließung (§ 131 Abs 1 Z 2, Abs 2 Z 2), Grenztage 30. 6./1. 7. 2018 und 31. 7./1. 8. 2025 (`fassung22_grenzen`).
+2. § 536: Erbanfall ist der spätere der beiden Tage; wer vor dem Erblasser stirbt, erwirbt nichts, auch bei offener Bedingung (`vor_dem_erblasser_verstorben`). `erwirbt` nimmt zuerst den Todestag.
+3. § 933b Abs 3 und § 28 VGG: Verjährungsende über `Grundlagen.Fristende` (`verjaehrung_am_freien_tag`, `rueckgriff_am_freien_tag`), auch bei `rechtsmangelVerjaehrungEnde` (derselbe Mangel, im Bericht nicht genannt). Die Gewährleistungsfrist selbst und die Vermutungsfrist sind keine Frist mit Handlung und rücken nicht (Lesart im Kopf).
+4. § 24 MRG: `anteil` und `pauschaleEinhebbar` verlangen den Anwendungsbereich (neue Vorschrift `gemeinschaftsanlagen24`), Frage ‚Aufzug‘ mit Halbsatz.
+5. § 1096: Anzeige, Kenntnis des Vermieters (RS0020583) und unverschuldete Unkenntnis (RS0134684) als Eingaben; Frage ‚Heizung‘ ergänzt.
+6. § 924: Beginn bei Annahmeverzug (RS0126586) in Doc und Parametername.
+7. § 933b Abs 1 Satz 2: `Glied` (letzter oder früherer Übergeber), Betrag auch für frühere (`fruehere_uebergeber_betrag`); `kettenanspruch` entfällt.
+8. § 9c: Parameter `schriftlichFuerOekodesignAufgabenBeauftragt`.
+9. § 24 Abs 3: `jahrespauschaleZulaessig` und `anlagenAbrechnungRechtzeitig` mit Grenztagen; der Rest des § 21 Abs 3 bis 5 ist unter ‚Nicht modelliert‘ als Folgepaket genannt.
+10. § 924: Hervorkommen vor dem Beginn ist `vorFristbeginn`; freier Tag als benannte Lesart mit Gegenlesart (`vermutung_freier_tag_lesart`).
+11. § 933b: Lesart an `verjaehrungEndeMitStreit`, Satz mit dem Unterschied (`streitverkuendung_hemmt_auch_fuenf_jahre`).
+12. `form` ist durch `ersatz` (mit Betrag) ersetzt, `istGemeinschaftsanlage` gestrichen, `inAnhangII` ist mit `pflichtAm` verbunden (`fahrrad_nicht_genannt`).
+13. § 1374 Satz 2: Umkehrschluss als Lesart mit Gegenlesart benannt.
+14. Verweise in `BestandZinsErlass`, `BestandGebrauch`, `VGG/Garantie` berichtigt.
+15. RS0030487 und § 1332a in `ABGB/Naturalersatz`.
+16. § 925 genannt, schnurlose Telefone im Doc, Satznamen eindeutig (`gegenbeweis_widerlegt_924`, `heizkg_ohne_anteil`, `verfahren_grenze_49k`).
+17. Frage ‚Fahrrad‘ sagt, dass der Käufer den Mangel selbst beweisen muss.
+
+Zusätzlich (im Bericht außerhalb gezählt): `MRG/Mietvertrag` hat das Feld `abschluss`; für vor 2026 geschlossene Befristungen genügen drei Jahre (`befristung_vor_2026_genuegen_drei_jahre`, § 49k Abs 4). `Uebergang5Milg` importiert dafür die Mietvertragsprüfung nicht mehr; der Vergleichssatz steht jetzt als `abschluss_wie_uebergangsrecht49k` in `Pruefungen/Mietvertragscheck`. `abwaerts_p2_zu_kurz` braucht die Voraussetzung ‚ab 2026‘ nicht mehr.
+
+**Offen:** Folgepaket zu § 21 Abs 3 bis 5 (über § 24 Abs 3); Viehmängelverordnung.
+
+**Mutation** (`-j 1`, nur geänderte Definitionen): `Rueckgriff` 22/22, `BestandErhaltungZinsbefreiung` 7/7, `Gewaehrleistung` 9/9, `Herstellerreparatur` 11/11, `NichtigkeitEhefaehigkeit` 7/8, `ErbanfallSicherheiten` 14/15, `VGG/Frist` 4/5, `Naturalersatz` 3/4, `Gemeinschaftsanlagen` 45/46, `MRG/Mietvertrag` gegen die Sätze der Prüfung 2 40/49. Die Überlebenden sind gleichwertig (symmetrische Argumente in `nichtig`, `ersatz`, `anteil`; `<` gegen `≤` bei gleichen Tagen in `anfallstag` und `rechtsmangelVerjaehrungEnde`) oder liegen in unveränderten Teilen von `klauselMaengel` und `giltAlsUnbefristet`. Für `einredeMoeglich`, `verjaehrungEnde` und `rechtzeitig` erzeugt das Werkzeug keinen gültigen Mutanten.
+
+**Geprüft:** gezielt mit `--wfail` die geänderten Module, ihre direkten Aufrufer und die Fragen; `check_sources.sh --ohne-tests`, `zitate_gate.py`, `hinweise.py --nur-fehler`, `stellen.py --streng`, `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py`, Schnappschüsse der Prüfung Mietvertrag (unverändert). Kein Gate, kein Vollbau.

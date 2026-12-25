@@ -36,7 +36,7 @@ Keine.
 * **§ 9b Abs 2: Ob schon das bloße Herstellen genügt oder auch dafür die Vermarktung unter eigenem Namen verlangt ist, lässt sich lesen (`hersteller_lesarten_weichen_ab`).**
 * **§ 9b Abs 4: Unentgeltlich oder zu angemessenem Preis, und in angemessener Zeit (`unentgeltlich_braucht_nur_zeit`, `unangemessener_preis_ungenuegend`).**
 * **§ 9b Abs 5: Eine überholte Ware darf angeboten werden, wenn die Reparatur unmöglich ist (`ueberholte_ware_nur_wenn_unmoeglich`).**
-* **Anhang II nennt zehn Produktgruppen, darunter ‚Haushaltswaschmaschinen und Haushaltswaschtrockner‘ (`waschmaschine_faellt_darunter`, `fahrrad_nicht_genannt`).**
+* **Anhang II nennt zehn Produktgruppen, darunter ‚Haushaltswaschmaschinen und Haushaltswaschtrockner‘; nur für diese gibt es die Pflicht (`ab_oktober_2026_pflicht`, `fahrrad_nicht_genannt`).**
 
 **Annahmen:** (1) Maßgeblich für das Inkrafttreten ist der Tag, an dem der Verbraucher die Reparatur verlangt; eine Übergangsvorschrift über den Kaufzeitpunkt enthält § 41a Abs 45 nicht. (2) Angemessenheit ist eine Wertung.
 
@@ -48,7 +48,7 @@ Keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9b, 9c, 41a KSchG, Anhang II RL (EU) 2024/1799 (Reparatur ab Oktober 2026, Begriffe, Bedingungen, Produktgruppen) | `ab_oktober_2026_pflicht`, `unangemessener_preis_ungenuegend`, `waschmaschine_faellt_darunter`
+-- Modultabelle: §§ 9b, 9c, 41a KSchG, Anhang II RL (EU) 2024/1799 (Reparatur ab Oktober 2026, Begriffe, Bedingungen, Produktgruppen) | `ab_oktober_2026_pflicht`, `unangemessener_preis_ungenuegend`, `fahrrad_nicht_genannt`
 
 namespace AustrianLawLean.KSchG.Herstellerreparatur
 
@@ -56,10 +56,35 @@ open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertu
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.VGG.Garantie (Reparaturlage Reparaturpflicht reparaturpflicht pflichtLage)
 
+/-! ## Anhang II der Richtlinie (EU) 2024/1799 -/
+
+/-- Eine Ware, nach ihrer Produktgruppe. -/
+inductive Produktgruppe where
+  | waschmaschineOderWaschtrockner
+  | geschirrspueler
+  | kuehlgeraet
+  | elektronischesDisplay
+  | schweissgeraet
+  | staubsauger
+  | serverOderDatenspeicher
+  /-- Mobiltelefone, schnurlose Telefone und Slate-Tablets. -/
+  | mobiltelefonOderSlateTablet
+  | waeschetrockner
+  | batterieLeichtesVerkehrsmittel
+  /-- Alles andere, etwa ein Fahrrad ohne Batterie. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- Ist die Gruppe in Anhang II genannt (Stand der Richtlinie bei Kundmachung)? -/
+def inAnhangII : Produktgruppe → Bool
+  | .sonstige => false
+  | _ => true
+
 /-! ## Inkrafttreten (§ 41a Abs 45) -/
 
 /-- Die Reparaturpflicht für ein Verlangen am Tag `verlangenAm`: `none` vor dem 1. Oktober 2026 (nach dem neuen Recht wird
-    nicht geantwortet; § 41a Abs 45 KSchG).
+    nicht geantwortet; § 41a Abs 45 KSchG). Die Ware muss zu einer Gruppe des Anhangs II gehören (`inAnhangII`): Für andere
+    Waren zählt `rechtsaktMitReparierbarkeit` der Lage nicht (`VGG.Garantie.Ablehnungsgrund.keinRechtsakt`).
     * @nicht-modelliert 10002462/p9b/abs1/satz1: Vertragsschlusspflicht, gerechnet in `VGG.Garantie.reparaturpflicht`.
     * @nicht-modelliert 10002462/p9b/abs1/satz2: Dauer der Reparierbarkeit, in `VGG.Garantie.reparaturpflicht` Eingabe.
     * @nicht-modelliert 10002462/p9b/abs3/satz1: Voraussetzungen, gerechnet in `VGG.Garantie.reparaturpflicht`.
@@ -70,14 +95,20 @@ open AustrianLawLean.VGG.Garantie (Reparaturlage Reparaturpflicht reparaturpflic
     * @nicht-modelliert 10002462/p9c/abs1/satz1: Reihenfolge der Verpflichteten, gerechnet in `VGG.Garantie.verpflichteter`.
     * @nicht-modelliert 10002462/p9c/abs2/satz1: Importeur an nächster Stelle, in `VGG.Garantie.verpflichteter`.
     * @nicht-modelliert 10002462/p9c/abs3/satz1: Vertreiber zuletzt, in `VGG.Garantie.verpflichteter`. -/
-def pflichtAm (verlangenAm : Datum) (l : Reparaturlage) : Option Reparaturpflicht :=
-  if Datum.lt verlangenAm ⟨2026, 10, 1⟩ then none else some (reparaturpflicht l)
+def pflichtAm (verlangenAm : Datum) (g : Produktgruppe) (l : Reparaturlage) : Option Reparaturpflicht :=
+  if Datum.lt verlangenAm ⟨2026, 10, 1⟩ then none
+  else some (reparaturpflicht { l with rechtsaktMitReparierbarkeit := l.rechtsaktMitReparierbarkeit && inAnhangII g })
 
 /-- **Befund:** Am 30. September 2026 gibt es keine Antwort. -/
-theorem vor_oktober_2026_keine_antwort : pflichtAm ⟨2026, 9, 30⟩ pflichtLage = none := by decide
+theorem vor_oktober_2026_keine_antwort : pflichtAm ⟨2026, 9, 30⟩ .waschmaschineOderWaschtrockner pflichtLage = none := by decide
 
-/-- **Befund:** Ab dem 1. Oktober 2026 besteht in der Grundlage die Vertragsschlusspflicht. -/
-theorem ab_oktober_2026_pflicht : pflichtAm ⟨2026, 10, 1⟩ pflichtLage = some .vertragsschlussPflicht := by decide
+/-- **Befund:** Ab dem 1. Oktober 2026 besteht bei einer Waschmaschine die Vertragsschlusspflicht. -/
+theorem ab_oktober_2026_pflicht :
+    pflichtAm ⟨2026, 10, 1⟩ .waschmaschineOderWaschtrockner pflichtLage = some .vertragsschlussPflicht := by decide
+
+/-- **Befund:** Ein Fahrrad ohne Batterie steht nicht im Anhang II: keine Pflicht, mag die Lage sonst passen. -/
+theorem fahrrad_nicht_genannt :
+    pflichtAm ⟨2026, 10, 1⟩ .sonstige pflichtLage = some (.keinePflicht .keinRechtsakt) := by decide
 
 /-! ## Begriffe (§§ 9b Abs 2, 9c) -/
 
@@ -104,9 +135,12 @@ theorem hersteller_lesarten_weichen_ab :
     istHersteller .vermarktenFuerBeide false true true = true ∧ istHersteller .vermarktenNurBeiAuftrag false true false = false := by
   decide
 
-/-- § 9c Abs 1 Satz 2: Bevollmächtigter.
+/-- § 9c Abs 1 Satz 2: Bevollmächtigter. `schriftlichFuerOekodesignAufgabenBeauftragt`: vom Hersteller schriftlich beauftragt,
+    in dessen Namen bestimmte Aufgaben in Erfüllung der Pflichten des Herstellers gemäß der Verordnung (EU) 2024/1781 (Ökodesign)
+    wahrzunehmen; ein anderer schriftlicher Auftrag genügt nicht.
     * @key 10002462/p9c/abs1/satz2 -/
-def istBevollmaechtigter (inDerEU schriftlichBeauftragt : Bool) : Bool := inDerEU && schriftlichBeauftragt
+def istBevollmaechtigter (inDerEU schriftlichFuerOekodesignAufgabenBeauftragt : Bool) : Bool :=
+  inDerEU && schriftlichFuerOekodesignAufgabenBeauftragt
 
 /-- § 9c Abs 2 Satz 2: Importeur.
     * @key 10002462/p9c/abs2/satz2 -/
@@ -117,7 +151,7 @@ def istImporteur (inDerEU bringtAusDrittstaatInVerkehr : Bool) : Bool := inDerEU
 def istVertreiber (inDerLieferkette istHerstellerOderImporteur stelltAufDemMarktBereit : Bool) : Bool :=
   inDerLieferkette && !istHerstellerOderImporteur && stelltAufDemMarktBereit
 
-/-- **Befund:** Ohne schriftlichen Auftrag kein Bevollmächtigter; ein Importeur ist kein Vertreiber. -/
+/-- **Befund:** Ohne schriftlichen Auftrag für diese Aufgaben kein Bevollmächtigter; ein Importeur ist kein Vertreiber. -/
 theorem begriffe_grenzen :
     istBevollmaechtigter true false = false ∧ istBevollmaechtigter true true = true ∧ istImporteur false true = false ∧
     istImporteur true true = true ∧ istVertreiber true true true = false ∧ istVertreiber true false true = true := by
@@ -148,35 +182,6 @@ def ueberholteWareAnbietbar (reparaturUnmoeglich : Bool) : Wertung := if reparat
 /-- **Befund:** Überholte Ware nur bei unmöglicher Reparatur geregelt. -/
 theorem ueberholte_ware_nur_wenn_unmoeglich :
     ueberholteWareAnbietbar true = .ja ∧ ueberholteWareAnbietbar false = .offen := by decide
-
-/-! ## Anhang II der Richtlinie (EU) 2024/1799 -/
-
-/-- Eine Ware, nach ihrer Produktgruppe. -/
-inductive Produktgruppe where
-  | waschmaschineOderWaschtrockner
-  | geschirrspueler
-  | kuehlgeraet
-  | elektronischesDisplay
-  | schweissgeraet
-  | staubsauger
-  | serverOderDatenspeicher
-  | mobiltelefonOderSlateTablet
-  | waeschetrockner
-  | batterieLeichtesVerkehrsmittel
-  /-- Alles andere, etwa ein Fahrrad ohne Batterie. -/
-  | sonstige
-  deriving DecidableEq, Repr
-
-/-- Ist die Gruppe in Anhang II genannt (Stand der Richtlinie bei Kundmachung)? -/
-def inAnhangII : Produktgruppe → Bool
-  | .sonstige => false
-  | _ => true
-
-/-- **Befund:** Die Waschmaschine ist genannt. -/
-theorem waschmaschine_faellt_darunter : inAnhangII .waschmaschineOderWaschtrockner = true := by decide
-
-/-- **Befund:** Ein Fahrrad ohne Batterie ist nicht genannt. -/
-theorem fahrrad_nicht_genannt : inAnhangII .sonstige = false := by decide
 
 /-- **Befund:** Wer weder herstellt noch herstellen lässt, ist in keiner Lesart Hersteller, auch mit eigener Marke; wer
     selbst herstellt und vermarktet, in beiden. -/

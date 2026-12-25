@@ -22,6 +22,9 @@ Abfrage am 25. 12. 2026, Justiz: `ris.py judikatur "ABGB § 1096"` (341 Treffer,
 * **§ 1096, OGH RS0021233:** »Außerhalb zwingender Normen der Mietrechtsgesetzgebung ist die Pflicht des Bestandgebers zur laufenden Instandhaltung abdingbar und auf den Bestandnehmer überwälzbar.«
 * **§ 1096, OGH RS0126571:** Eine generelle Überwälzung der Erhaltungspflicht auf den Mieter in Geschäftsbedingungen oder Vertragsformblättern ohne Äquivalent ist gröblich benachteiligend und nichtig. Die Entscheidung 8 Ob 6/24a (2024, mit Hinweis auf 9 Ob 4/23p) verlangt auch für eine teilweise Überwälzung eine sachliche Rechtfertigung.
 * **§ 1096, OGH RS0124632** (Verhältnis zu § 3 MRG), **RS0107866** (Befreiung vom Beginn der Unbrauchbarkeit bis zur Behebung, auch wenn der Bestandnehmer selbst behebt), **RS0021457** (Wahl zwischen Zuhaltung, Rücktritt nach § 1117 und Zinsbefreiung).
+* **§ 1096 und § 1097, OGH RS0126618:** »Die Mietzinsminderung nach § 1096 ABGB setzt eine Anzeige iSd § 1097 ABGB voraus.«
+* **OGH RS0134684:** »Die zu RS0126618 vertretene Auffassung, die Mietzinsminderung nach § 1096 ABGB setze eine Anzeige im Sinne des § 1097 ABGB voraus, kann für den Fall unverschuldeter Unkenntnis von Mängeln des Bestandobjekts nicht aufrecht erhalten werden.«
+* **OGH RS0020583:** Die Anzeigepflicht sei »gegenstandslos«, wenn der Bestandgeber, »auf welche Weise immer«, ohnehin davon erfahren hat.
 * **§ 1096, OGH RS0021408:** »Ausgeschlossen ist eine Zinsbefreiung beziehungsweise Zinsminderung nur, wenn der Bestandnehmer die Umstände, die seinen Gebrauch behindern, akzeptiert.« Nach 6 Ob 60/25d kann eine vorbehaltlose Zahlung in Kenntnis des Mangels ein schlüssiger Verzicht nach § 863 ABGB sein; das Modell führt die Hinnahme als Eingabe.
 * **§ 1109, OGH RS0110471** (Zurückbehaltungs- und Aufrechnungsverbot, wiederholt in § 1440 Satz 2), **RS0019909** (bei verzögerter Rückstellung ist der Zins weiter zu zahlen), **RS0020737** (dispositiv), **RS0020760** (keine Haftung für die gewöhnliche Abnutzung). RS0019909 und die Abnutzung sind nicht modelliert.
 
@@ -33,11 +36,12 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung, die sich aus den gelesenen 
 
 * **§ 1096 Abs 1: Außerhalb der Vollanwendung des MRG trägt der Vermieter die Erhaltung, wenn nichts anderes vereinbart ist; eine Überwälzung im Formblatt braucht eine sachliche Rechtfertigung (`ohne_abrede_vermieter`, `formblatt_ohne_rechtfertigung_unwirksam`, `individuell_vereinbart_wirksam`).**
 * **§ 1096 Abs 1: Ist die Sache unbrauchbar und hat der Bestandnehmer den Mangel nicht verschuldet und nicht hingenommen, entfällt der Zins im Maß und für die Dauer der Unbrauchbarkeit, nie mehr als der Zins (`bei_uebergabe_ohne_verschulden_egal`, `eigene_schuld_keine_befreiung`, `hinnahme_keine_befreiung`, `befreiung_nie_ueber_zins`, `heizung_beispiel`).**
+* **§ 1096 mit § 1097: Ohne Anzeige an den Vermieter gibt es keine Befreiung, außer der Vermieter weiß es schon oder der Mieter konnte den Mangel unverschuldet nicht kennen (`ohne_anzeige_keine_befreiung`, `ohne_anzeige_wenn_bekannt_oder_unverschuldet`).**
 * **§ 1096 Abs 1 Satz 3: Im Voraus kann bei der Miete unbeweglicher Sachen nicht verzichtet werden (`vorausverzicht_wohnung_unwirksam`).**
 * **§ 1096 Abs 2: Der Pächter trägt gewöhnliche Ausbesserungen der Wirtschaftsgebäude nur so weit, wie Material und Dienste des Gutes reichen (`paechter_nie_mehr_als_gutsmittel`).**
 * **§ 1109: Zurückbehaltungsrecht, Aufrechnung und früheres Eigentum schützen nicht vor der Zurückstellung (`einwaende_schuetzen_nicht`, `zustand_beispiele`).**
 
-**Annahmen:** (1) Unbrauchbarkeit, Verschulden, Hinnahme und sachliche Rechtfertigung sind Wertungen. (2) Das Maß der Unbrauchbarkeit ist eine Eingabe in Prozent, die Dauer in Tagen; der Zins wird nach Tagen des Monats geteilt und auf ganze Cent abgerundet. (3) Bei Vereinbarung im Einzelnen wird die Überwälzung als wirksam behandelt (RS0021233); andere Grenzen (§ 879 Abs 1) sind nicht geprüft.
+**Annahmen:** (1) Unbrauchbarkeit, Verschulden, Hinnahme, Anzeige, Kenntnis des Vermieters, unverschuldete Unkenntnis und sachliche Rechtfertigung sind Wertungen. (2) Das Maß der Unbrauchbarkeit ist eine Eingabe in Prozent, die Dauer in Tagen; der Zins wird nach Tagen des Monats geteilt und auf ganze Cent abgerundet. (3) Bei Vereinbarung im Einzelnen wird die Überwälzung als wirksam behandelt (RS0021233); andere Grenzen (§ 879 Abs 1) sind nicht geprüft.
 
 ## Nicht modelliert
 
@@ -97,19 +101,37 @@ theorem individuell_vereinbart_wirksam (w : Wertung) :
 
 /-- § 1096 Abs 1 Satz 2: Ist der Bestandnehmer dem Grunde nach befreit? Die Sache taugt nicht zum bedungenen Gebrauch; wird
     sie erst während der Bestandzeit mangelhaft, ohne Schuld des Bestandnehmers; nicht, wenn er die Umstände hinnimmt
-    (RS0021408). Bei Mangel schon bei Übergabe kommt es nach dem Wortlaut auf die Schuld nicht an.
+    (RS0021408). Bei Mangel schon bei Übergabe kommt es nach dem Wortlaut auf die Schuld nicht an. Die Anzeige nach § 1097
+    ist nach RS0126618 Voraussetzung (`angezeigt`); sie ist gegenstandslos, wenn der Bestandgeber den Mangel ohnehin kennt
+    (RS0020583, `vermieterKennt`), und entfällt bei unverschuldeter Unkenntnis des Bestandnehmers (RS0134684,
+    `unverschuldeteUnkenntnis`).
     * @key 10001622/p1096/abs1/satz2 -/
-def befreitDemGrunde (schonBeiUebergabe : Bool) (unbrauchbar ohneSchuld hingenommen : Wertung) : Wertung :=
-  unbrauchbar.und ((Wertung.ofBool schonBeiUebergabe).oder ohneSchuld |>.und hingenommen.nicht)
+def befreitDemGrunde (schonBeiUebergabe : Bool)
+    (unbrauchbar ohneSchuld hingenommen angezeigt vermieterKennt unverschuldeteUnkenntnis : Wertung) : Wertung :=
+  (unbrauchbar.und (((Wertung.ofBool schonBeiUebergabe).oder ohneSchuld).und hingenommen.nicht)).und
+    (angezeigt.oder (vermieterKennt.oder unverschuldeteUnkenntnis))
 
 /-- **Befund:** War der Mangel schon bei der Übergabe da, kommt es auf die Schuld nicht an. -/
-theorem bei_uebergabe_ohne_verschulden_egal : befreitDemGrunde true .ja .nein .nein = .ja := by decide
+theorem bei_uebergabe_ohne_verschulden_egal : befreitDemGrunde true .ja .nein .nein .ja .nein .nein = .ja := by decide
 
 /-- **Befund:** Entsteht der Mangel durch eigene Schuld während der Bestandzeit, gibt es keine Befreiung. -/
-theorem eigene_schuld_keine_befreiung : befreitDemGrunde false .ja .nein .nein = .nein := by decide
+theorem eigene_schuld_keine_befreiung : befreitDemGrunde false .ja .nein .nein .ja .nein .nein = .nein := by decide
 
 /-- **Befund (RS0021408):** Nimmt der Bestandnehmer die Umstände hin, gibt es keine Befreiung. -/
-theorem hinnahme_keine_befreiung (b : Bool) : befreitDemGrunde b .ja .ja .ja = .nein := by cases b <;> decide
+theorem hinnahme_keine_befreiung (b : Bool) : befreitDemGrunde b .ja .ja .ja .ja .nein .nein = .nein := by cases b <;> decide
+
+/-- **Befund (RS0126618):** Ohne Anzeige, ohne Kenntnis des Vermieters und ohne unverschuldete Unkenntnis keine Befreiung;
+    mit Anzeige schon. -/
+theorem ohne_anzeige_keine_befreiung :
+    befreitDemGrunde false .ja .ja .nein .nein .nein .nein = .nein ∧
+    befreitDemGrunde false .ja .ja .nein .ja .nein .nein = .ja ∧
+    befreitDemGrunde false .ja .ja .nein .offen .nein .nein = .offen := by decide
+
+/-- **Befund (RS0020583, RS0134684):** Ohne Anzeige genügt es, dass der Vermieter den Mangel kennt oder der Mieter ihn
+    unverschuldet nicht kannte. -/
+theorem ohne_anzeige_wenn_bekannt_oder_unverschuldet :
+    befreitDemGrunde false .ja .ja .nein .nein .ja .nein = .ja ∧
+    befreitDemGrunde false .ja .ja .nein .nein .nein .ja = .ja := by decide
 
 /-- § 1096 Abs 1 Satz 2: Höhe der Befreiung in Cent: Monatszins mal Maß (Prozent, höchstens 100) mal Tage (höchstens die
     Tage des Monats) durch 100 und Tage des Monats. Gilt, wenn der Bestandnehmer dem Grunde nach befreit ist. -/

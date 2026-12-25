@@ -1,5 +1,4 @@
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Pruefungen.Mietvertragscheck
 
 /-!
 # Übergangsrecht des 5. MILG (§ 49k MRG)
@@ -13,7 +12,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Verhältnis zu vorhandenen Modulen
 
-`Pruefungen.Mietvertragscheck` wählt die Fassung des § 29 nach dem Abschlusstag (`Pruefungen.Mietvertragscheck.ab2026`); `neueFassung29` stimmt für den Abschluss damit überein (`abschluss_wie_mietvertragscheck`) und berücksichtigt zusätzlich die Erneuerung. `MRG.Mietvertrag` prüft die Befristung stets nach der neuen Fassung; das gilt nur für Verträge ab 2026.
+`Pruefungen.Mietvertragscheck` wählt die Fassung des § 29 nach dem Abschlusstag (`Pruefungen.Mietvertragscheck.ab2026`); `neueFassung29` stimmt für den Abschluss damit überein (`Pruefungen.Mietvertragscheck.abschluss_wie_uebergangsrecht49k`) und berücksichtigt zusätzlich die Erneuerung. `MRG.Mietvertrag` wählt die Mindestdauer nach dem Tag des Abschlusses oder der letzten Erneuerung mit `neueFassung29` (`MRG.Mietvertrag.mindestbefristungAm`).
 
 ## Rechtsprechung
 
@@ -27,8 +26,8 @@ Keine. Abs 4 nennt eine Erneuerung als Fall der neuen Fassung und zugleich vor 2
 
 * **§ 49k Abs 2: § 2 Abs 1 neu für nach 2025 geschlossene Mietverträge (`paragraph2_grenze`).**
 * **§ 49k Abs 3: § 16 Abs 6 neu für Valorisierungen nach dem 1. Juli 2023 (`valorisierung_grenze`).**
-* **§ 49k Abs 4: § 29 neu für nach 2025 geschlossene oder erneuerte Verträge; die alte Mindestdauer bleibt für die vorher vereinbarte, nicht erneuerte Befristung (`alte_befristung_bleibt`, `erneuerung_bringt_neue_fassung`, `abschluss_wie_mietvertragscheck`).**
-* **§ 49k Abs 5: § 37 Abs 3 Z 17 neu für nach 2025 anhängig gemachte Verfahren (`verfahren_grenze`).**
+* **§ 49k Abs 4: § 29 neu für nach 2025 geschlossene oder erneuerte Verträge; die alte Mindestdauer bleibt für die vorher vereinbarte, nicht erneuerte Befristung (`alte_befristung_bleibt`, `erneuerung_bringt_neue_fassung`).**
+* **§ 49k Abs 5: § 37 Abs 3 Z 17 neu für nach 2025 anhängig gemachte Verfahren (`verfahren_grenze_49k`).**
 
 **Annahmen:** (1) Die Eingaben sind die Tage des Abschlusses, der Erneuerung, der Valorisierung und des Anhängigmachens. (2) Eine Erneuerung ist als Tag eingegeben, ob sie vertraglich oder gesetzlich ist, macht keinen Unterschied.
 
@@ -39,7 +38,7 @@ Keine. Abs 4 nennt eine Erneuerung als Fall der neuen Fassung und zugleich vor 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 49k MRG (Übergangsrecht des 5. MILG) | `alte_befristung_bleibt`, `erneuerung_bringt_neue_fassung`, `verfahren_grenze`
+-- Modultabelle: § 49k MRG (Übergangsrecht des 5. MILG) | `alte_befristung_bleibt`, `erneuerung_bringt_neue_fassung`, `verfahren_grenze_49k`
 
 namespace AustrianLawLean.MRG.Uebergang5Milg
 
@@ -80,14 +79,8 @@ theorem alte_befristung_bleibt : neueFassung29 ⟨2023, 5, 1⟩ none = false := 
 theorem erneuerung_bringt_neue_fassung :
     neueFassung29 ⟨2023, 5, 1⟩ (some ⟨2026, 5, 1⟩) = true ∧ neueFassung29 ⟨2022, 5, 1⟩ (some ⟨2025, 5, 1⟩) = false := by decide
 
-/-- **Befund (Abs 4):** Ohne Erneuerung entscheidet der Abschlusstag wie in der Mietvertragsprüfung. -/
-theorem abschluss_wie_mietvertragscheck (d : Datum) :
-    neueFassung29 d none = AustrianLawLean.Pruefungen.Mietvertragscheck.ab2026 d := by
-  simp [neueFassung29, stichtag, AustrianLawLean.Pruefungen.Mietvertragscheck.ab2026,
-    AustrianLawLean.Pruefungen.Mietvertragscheck.stichtag2026]
-
 /-- **Befund (Abs 5):** Die Grenze für das Verfahren. -/
-theorem verfahren_grenze : neueFassung37 ⟨2025, 12, 31⟩ = false ∧ neueFassung37 ⟨2026, 1, 1⟩ = true := by decide
+theorem verfahren_grenze_49k : neueFassung37 ⟨2025, 12, 31⟩ = false ∧ neueFassung37 ⟨2026, 1, 1⟩ = true := by decide
 
 /-- **Befund (Abs 4):** Eine Erneuerung am 1. Jänner 2026 bringt die neue Fassung, am 31. Dezember 2025 noch nicht. -/
 theorem erneuerung_am_stichtag :

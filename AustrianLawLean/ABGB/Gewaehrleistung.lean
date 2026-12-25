@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.ABGB.MangelSchadenersatz
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.VGG.Frist
 import AustrianLawLean.VGG.Geltungsbereich
 
@@ -28,6 +29,7 @@ Abfrage am 25. 12. 2026, Justiz: `ris.py judikatur` für „ABGB § 922“ (152 
 * **§ 922 Abs 1, OGH RS0018547:** »Eine Leistung ist nur dann mangelhaft im Sinne des § 922 ABGB, wenn sie qualitativ oder quantitativ hinter dem Geschuldeten, das heißt dem Vertragsinhalt, zurückbleibt.« **RS0114333** (gewöhnlich vorausgesetzte Eigenschaften nach der Verkehrsauffassung).
 * **§ 922 Abs 2, OGH RS0127170** (öffentliche Äußerungen des Übergebers, Herstellers, EWR-Importeurs oder Quasi-Herstellers).
 * **§ 924, OGH RS0124354:** »§ 924 Satz 2 ABGB berührt in keiner Weise die Beweislast für das Vorliegen eines Mangels an sich.« Das Modell setzt deshalb einen hervorgekommenen Mangel voraus und vermutet nur, dass er bei der Übergabe vorhanden war.
+* **§ 924, OGH RS0126586:** »Die Frist des § 924 zweiter Satz ABGB beginnt zu laufen, wenn der Käufer oder Werkbesteller in Annahmeverzug gerät; auf die (spätere) tatsächliche Übergabe kommt es in diesem Fall nicht an.«
 * **§ 924, OGH RS0122926** (bleiben Zeitpunkt und Ursache unklar, geht das zu Lasten des Übergebers, wenn ihm der Entlastungsbeweis nicht gelingt), **RS0120550** (bei gebrauchten Sachen ist die Vermutung nicht generell ausgeschlossen), **RS0126728** (tritt nach einem Verbesserungsversuch derselbe Mangel wieder auf, beweist der Übergeber den Erfolg; nicht modelliert).
 * **§ 932 Abs 2, OGH RS0128891** (das Wahlrecht zwischen Verbesserung und Austausch kommt dem Übernehmer zu, die Unverhältnismäßigkeit hat der Übergeber einzuwenden; ergangen zur alten Fassung), **RS0022044** (bei der Unverhältnismäßigkeit zählt auch die Wichtigkeit der Behebung).
 
@@ -39,15 +41,16 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung, die sich aus den gelesenen 
 
 * **§ 922 Abs 1: Die Sache entspricht dem Vertrag nur, wenn die bedungenen und gewöhnlich vorausgesetzten Eigenschaften, die Beschreibung, Probe oder das Muster und die vereinbarte Verwendbarkeit stimmen (`mangelhaft_sobald_eine_fehlt`, `vertragsgemaess_wenn_alles_stimmt`).**
 * **§ 922 Abs 2: Werbeaussagen binden den Übergeber nicht, wenn er sie weder kannte noch kennen konnte, wenn sie berichtigt waren oder den Abschluss nicht beeinflussen konnten (`aeusserung_bindet_ohne_ausnahme`, `jede_ausnahme_entbindet`, `kennen_koennen_genuegt`).**
-* **§ 924: Kommt der Mangel innerhalb von sechs Monaten hervor, wird vermutet, dass er schon bei der Übergabe da war; die Vermutung entfällt, wenn sie mit der Art der Sache oder des Mangels unvereinbar ist, und kann widerlegt werden (`vermutung_am_letzten_tag`, `vermutung_nach_frist_nicht`, `unvereinbar_keine_vermutung`, `gegenbeweis_widerlegt`).**
+* **§ 924: Kommt der Mangel innerhalb von sechs Monaten hervor, wird vermutet, dass er schon bei der Übergabe da war; die Vermutung entfällt, wenn sie mit der Art der Sache oder des Mangels unvereinbar ist, und kann widerlegt werden. Die sechs Monate beginnen mit der Übergabe, bei Annahmeverzug schon mit diesem (`vermutung_am_letzten_tag`, `vermutung_nach_frist_nicht`, `unvereinbar_keine_vermutung`, `gegenbeweis_widerlegt_924`, `vermutung_freier_tag_lesart`).**
 * **§ 932: Zuerst nur Verbesserung oder Austausch; Preisminderung oder Auflösung erst bei Ausfall beider oder einem Grund des Abs 4 Satz 2; bei geringfügigem Mangel keine Auflösung (`zunaechst_keine_preisminderung`, `eine_abhilfe_unmoeglich`, `geringfuegig_nur_preisminderung`, `verweigerung_eroeffnet_behelfe`, `sekundaer_wie_geldersatz`).**
 
-**Annahmen:** (1) Ob eine Eigenschaft fehlt, ob eine Abhilfe unmöglich oder unverhältnismäßig ist, ob der Übergeber sie verweigert oder verzögert und ob der Mangel geringfügig ist, sind Wertungen (`ja`, `nein`, `offen`). (2) Ob die Vermutung mit der Art der Sache oder des Mangels unvereinbar ist und ob der Gegenbeweis erbracht ist, sind Eingaben. (3) Die Unverhältnismäßigkeit ist als Einwand des Übergebers gedacht (RS0128891); sie wird nicht von Amts wegen geprüft. (4) Die Frist des § 924 Satz 2 endet am gleichnamigen Tag des sechsten Monats nach der Übergabe (wie `VGG.Frist.beweislage`); Fristablauf an freien Tagen ist nicht modelliert.
+**Annahmen:** (1) Ob eine Eigenschaft fehlt, ob eine Abhilfe unmöglich oder unverhältnismäßig ist, ob der Übergeber sie verweigert oder verzögert und ob der Mangel geringfügig ist, sind Wertungen (`ja`, `nein`, `offen`). (2) Ob die Vermutung mit der Art der Sache oder des Mangels unvereinbar ist und ob der Gegenbeweis erbracht ist, sind Eingaben. (3) Die Unverhältnismäßigkeit ist als Einwand des Übergebers gedacht (RS0128891); sie wird nicht von Amts wegen geprüft. (4) Die Frist des § 924 Satz 2 endet am gleichnamigen Tag des sechsten Monats nach dem Beginn (wie `VGG.Frist.beweislage`). Sie ist eine Vermutungsfrist ohne Handlung und endet auch an einem freien Tag am rechnerischen Tag (Lesart); nach der Gegenlesart rückt sie nach § 903 Satz 3 ABGB (`vermutung_freier_tag_lesart`). Ein Mangel, der vor dem Beginn hervorkommt, wird nicht gerechnet.
 
 ## Nicht modelliert
 
 * § 922: Die Verpflichtung gegen Entgelt, der Vertragsinhalt im Einzelfall, das Verhältnis zu den §§ 923, 928 bis 931 (`ABGB.GewaehrleistungFaelle`).
 * § 924: Der Beweis, dass überhaupt ein Mangel vorliegt (RS0124354), und die Fälle wiederholter Verbesserung (RS0126728).
+* § 925: Für Tiere bestimmt eine Verordnung (Viehmängelverordnung), inwieweit vermutet wird, dass ein Tier schon vor der Übergabe krank war; sie geht vor und ist nicht gerechnet, die Sechs-Monats-Rechnung gilt für Tiere nicht ohne Weiteres.
 * § 932 Abs 3: Frist, Unannehmlichkeiten und Kostentragung der Verbesserung.
 * Verjährung und Fristen (§ 933), Schadenersatz (`ABGB.MangelSchadenersatz`), Rückgriff (`VGG.Rueckgriff`), die frühere Fassung des § 932 für Verträge vor 2022.
 
@@ -159,15 +162,20 @@ inductive Uebergabelage where
   | widerlegt
   /-- Keine Vermutung: Der Übernehmer muss beweisen, dass der Mangel bei der Übergabe vorhanden war. -/
   | uebernehmerBeweist
+  /-- Der Mangel kommt vor dem Beginn der Frist (Übergabe oder Annahmeverzug) hervor: nicht gerechnet. -/
+  | vorFristbeginn
   deriving DecidableEq, Repr
 
 /-- § 924: Die Vermutung nach den Sechs-Monats-Regeln des ABGB (wie `VGG.Frist.beweislage` ohne Verbrauchergeschäft);
-    setzt einen hervorgekommenen Mangel voraus.
+    setzt einen hervorgekommenen Mangel voraus. `uebergabeOderAnnahmeverzug` ist der Tag der Übergabe, bei Annahmeverzug des
+    Übernehmers der (frühere) Tag des Verzugs (RS0126586).
     * @key 10001622/p924/t1/satz1
     * @key 10001622/p924/t1/satz2
     * @key 10001622/p924/t1/satz3 -/
-def uebergabelage (uebergabe hervorgekommen : Datum) (unvereinbar gegenteilBewiesen : Bool) : Uebergabelage :=
-  if VGG.Frist.beweislage false uebergabe hervorgekommen unvereinbar = .vermutungBeiUebergabe then
+def uebergabelage (uebergabeOderAnnahmeverzug hervorgekommen : Datum) (unvereinbar gegenteilBewiesen : Bool) :
+    Uebergabelage :=
+  if Datum.lt hervorgekommen uebergabeOderAnnahmeverzug then .vorFristbeginn
+  else if VGG.Frist.beweislage false uebergabeOderAnnahmeverzug hervorgekommen unvereinbar = .vermutungBeiUebergabe then
     (if gegenteilBewiesen then .widerlegt else .vermutet)
   else .uebernehmerBeweist
 
@@ -181,7 +189,20 @@ theorem vermutung_nach_frist_nicht : uebergabelage ⟨2026, 3, 10⟩ ⟨2026, 9,
 theorem unvereinbar_keine_vermutung : uebergabelage ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ true false = .uebernehmerBeweist := by decide
 
 /-- **Befund (Satz 2):** Der Gegenbeweis widerlegt die Vermutung. -/
-theorem gegenbeweis_widerlegt : uebergabelage ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ false true = .widerlegt := by decide
+theorem gegenbeweis_widerlegt_924 : uebergabelage ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ false true = .widerlegt := by decide
+
+/-- **Befund:** Vor dem Beginn hervorgekommen, wird nicht gerechnet; am Beginn selbst gilt die Vermutung. -/
+theorem vor_dem_beginn_nicht_gerechnet :
+    uebergabelage ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ false false = .vorFristbeginn ∧
+    uebergabelage ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ false false = .vermutet := by decide
+
+/-- **Befund (Lesart, freier Tag):** Übergabe am 12. März 2026: Die sechs Monate enden am Samstag, 12. September. Kommt der
+    Mangel am Montag, 14. September, hervor, gilt im Modell keine Vermutung mehr; nach der Gegenlesart (Ende rückt auf den
+    Montag) wäre er noch in der Frist. -/
+theorem vermutung_freier_tag_lesart :
+    uebergabelage ⟨2026, 3, 12⟩ ⟨2026, 9, 14⟩ false false = .uebernehmerBeweist ∧
+    (Grundlagen.Fristende.Regel.zivilrecht.ende Grundlagen.Fristende.argKalender
+      (Datum.plusMonate ⟨2026, 3, 12⟩ 6).toTag).rechtzeitig (Datum.toTag ⟨2026, 9, 14⟩) = .ja := by decide +kernel
 
 /-! ## Behelfe (§ 932) -/
 

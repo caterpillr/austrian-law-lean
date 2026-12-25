@@ -91,8 +91,8 @@ theorem frage_garantiekarte_ohne_hinweis :
 /-- **Frage:** Sie haben ein altes Fahrrad von privat gekauft, und nach vier Monaten bricht der Rahmen. Müssen Sie beweisen,
     dass der Schaden schon beim Kauf da war?
     **Antwort:** Nein, solange die Vermutung gilt: Kommt der Mangel binnen sechs Monaten hervor, wird er als schon vorhanden
-    vermutet (§ 924 ABGB). Der Verkäufer kann das Gegenteil beweisen. Die Vermutung entfällt, wenn sie zur Art des Mangels
-    nicht passt, und ein wirksamer Gewährleistungsausschluss kann alles ändern. -/
+    vermutet (§ 924 ABGB). Dass überhaupt ein Mangel vorliegt, müssen Sie aber selbst beweisen. Der Verkäufer kann das Gegenteil
+    beweisen; die Vermutung entfällt, wenn sie zur Art des Mangels nicht passt, und ein wirksamer Ausschluss kann alles ändern. -/
 theorem frage_fahrrad_von_privat :
     ABGB.Gewaehrleistung.regelwerk { verbrauchergeschaeft := false, gegenstand := .ware } ⟨2026, 3, 10⟩ = .abgb ∧
     ABGB.Gewaehrleistung.uebergabelage ⟨2026, 3, 10⟩ ⟨2026, 7, 10⟩ false false = .vermutet := by
@@ -104,7 +104,7 @@ theorem frage_fahrrad_von_privat :
     angemessenen Preis verlangen. -/
 theorem frage_waschmaschine_hersteller :
     KSchG.Herstellerreparatur.inAnhangII .waschmaschineOderWaschtrockner = true ∧
-    KSchG.Herstellerreparatur.pflichtAm ⟨2026, 11, 2⟩ VGG.Garantie.pflichtLage = some .vertragsschlussPflicht := by
+    KSchG.Herstellerreparatur.pflichtAm ⟨2026, 11, 2⟩ .waschmaschineOderWaschtrockner VGG.Garantie.pflichtLage = some .vertragsschlussPflicht := by
   decide
 
 end AustrianLawLean.Fragen.Gewaehrleistung

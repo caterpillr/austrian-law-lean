@@ -27,7 +27,7 @@ Keine neue Spannung; die Spannung zu § 536 Abs 2 beim gleichzeitigen Tod steht 
 
 ## Befunde
 
-* **§ 536 Abs 1 und 2: Der Erbanfall ist der Todestag oder, bei aufschiebender Bedingung, der Tag ihres Eintritts; wer vorher stirbt, erwirbt kein Erbrecht (`anfall_ohne_bedingung`, `anfall_mit_bedingung`, `vorversterben_vor_bedingung`, `bedingung_offen_kein_tag`).**
+* **§ 536 Abs 1 und 2: Der Erbanfall ist der Todestag oder, bei aufschiebender Bedingung, der Tag ihres Eintritts; wer vorher stirbt, erwirbt kein Erbrecht (`anfall_ohne_bedingung`, `anfall_mit_bedingung`, `vorversterben_vor_bedingung`, `vor_dem_erblasser_verstorben`, `bedingung_offen_kein_tag`).**
 * **§ 538: Erbfähig ist nur, wer rechtsfähig und erbwürdig ist (`erbunwuerdig_nicht_erbfaehig`, `erbfaehig_beide`).**
 * **§ 1374 Satz 1: Mehr als den halben Verkehrswert muss niemand als Pfandwert annehmen (`ueber_haelfte_nicht_verpflichtet`, `bis_haelfte_nichts_geregelt`).**
 * **§ 1374 Satz 2: Tauglich ist ein Bürge mit angemessenem Vermögen, der im Inland geklagt werden kann (`buerge_braucht_beides`).**
@@ -59,35 +59,45 @@ inductive Bedingung where
   | nochNichtEingetreten
   deriving DecidableEq, Repr
 
-/-- § 536 Abs 1: Tag des Erbanfalls; `none`, solange die aufschiebende Bedingung nicht eingetreten ist.
+/-- § 536 Abs 1: Tag des Erbanfalls (der spätere von Todestag und Eintritt der Bedingung: vor dem Tod kann nichts anfallen); `none`,
+    solange die aufschiebende Bedingung nicht eingetreten ist.
     * @key 10001622/p536/abs1 -/
 def anfallstag (tod : Datum) : Bedingung → Option Datum
   | .keine => some tod
-  | .eingetreten t => some t
+  | .eingetreten t => some (if Datum.lt t tod then tod else t)
   | .nochNichtEingetreten => none
 
-/-- § 536 Abs 2: Erwirbt der mögliche Erbe, der am Tag `erbeTod` stirbt, ein Erbrecht? Vor dem Erbanfall verstorben:
-    nein; danach: ja (soweit sonst berufen und erbfähig); am selben Tag: `offen`; kein Erbanfall: `offen`.
+/-- § 536 Abs 2: Erwirbt der mögliche Erbe, der am Tag `erbeTod` stirbt, ein Erbrecht? Vor dem Erblasser oder vor dem
+    Erbanfall verstorben: nein (auch bei noch offener Bedingung); nach dem Erbanfall: ja (soweit sonst berufen und
+    erbfähig); am selben Tag: `offen`; kein Erbanfall und nach dem Erblasser gestorben: `offen`.
     * @key 10001622/p536/abs2 -/
-def erwirbt (anfall : Option Datum) (erbeTod : Datum) : Wertung :=
-  match anfall with
-  | none => .offen
-  | some a => if Datum.lt erbeTod a then .nein else if Datum.lt a erbeTod then .ja else .offen
+def erwirbt (tod : Datum) (b : Bedingung) (erbeTod : Datum) : Wertung :=
+  if Datum.lt erbeTod tod then .nein
+  else match anfallstag tod b with
+    | none => .offen
+    | some a => if Datum.lt erbeTod a then .nein else if Datum.lt a erbeTod then .ja else .offen
 
 /-- **Befund (Abs 1):** Ohne Bedingung ist der Erbanfall der Todestag. -/
 theorem anfall_ohne_bedingung (t : Datum) : anfallstag t .keine = some t := rfl
 
-/-- **Befund (Abs 1):** Mit Bedingung zählt der Tag ihres Eintritts. -/
-theorem anfall_mit_bedingung : anfallstag ⟨2026, 3, 1⟩ (.eingetreten ⟨2027, 5, 1⟩) = some ⟨2027, 5, 1⟩ := by decide
+/-- **Befund (Abs 1):** Mit Bedingung zählt der Tag ihres Eintritts, frühestens der Todestag. -/
+theorem anfall_mit_bedingung :
+    anfallstag ⟨2026, 3, 1⟩ (.eingetreten ⟨2027, 5, 1⟩) = some ⟨2027, 5, 1⟩ ∧
+    anfallstag ⟨2026, 3, 1⟩ (.eingetreten ⟨2025, 1, 1⟩) = some ⟨2026, 3, 1⟩ := by decide
 
 /-- **Befund (Abs 2):** Der Erbe, der nach dem Erblasser, aber vor dem Eintritt der Bedingung stirbt, erwirbt nichts. -/
 theorem vorversterben_vor_bedingung :
-    erwirbt (anfallstag ⟨2026, 3, 1⟩ (.eingetreten ⟨2027, 5, 1⟩)) ⟨2026, 8, 1⟩ = .nein ∧
-    erwirbt (anfallstag ⟨2026, 3, 1⟩ .keine) ⟨2026, 8, 1⟩ = .ja := by decide
+    erwirbt ⟨2026, 3, 1⟩ (.eingetreten ⟨2027, 5, 1⟩) ⟨2026, 8, 1⟩ = .nein ∧
+    erwirbt ⟨2026, 3, 1⟩ .keine ⟨2026, 8, 1⟩ = .ja := by decide
 
-/-- **Befund:** Solange die Bedingung nicht eingetreten ist, gibt es keinen Anfallstag und die Frage bleibt offen. -/
-theorem bedingung_offen_kein_tag : erwirbt (anfallstag ⟨2026, 3, 1⟩ .nochNichtEingetreten) ⟨2026, 8, 1⟩ = .offen := by
-  decide
+/-- **Befund (Abs 2):** Wer vor dem Erblasser gestorben ist, erwirbt nichts, auch wenn die Bedingung schon früher
+    eingetreten war oder noch offen ist. -/
+theorem vor_dem_erblasser_verstorben :
+    erwirbt ⟨2026, 3, 1⟩ (.eingetreten ⟨2025, 1, 1⟩) ⟨2025, 6, 1⟩ = .nein ∧
+    erwirbt ⟨2026, 3, 1⟩ .nochNichtEingetreten ⟨2025, 6, 1⟩ = .nein := by decide
+
+/-- **Befund:** Solange die Bedingung nicht eingetreten ist, bleibt für den Überlebenden des Erblassers die Frage offen. -/
+theorem bedingung_offen_kein_tag : erwirbt ⟨2026, 3, 1⟩ .nochNichtEingetreten ⟨2026, 8, 1⟩ = .offen := by decide
 
 /-! ## Erbfähigkeit (§ 538) -/
 
@@ -116,7 +126,9 @@ theorem ueber_haelfte_nicht_verpflichtet : mussAnnehmen 15000001 30000000 = .nei
 /-- **Befund:** Bis zur Hälfte sagt § 1374 nichts. -/
 theorem bis_haelfte_nichts_geregelt : mussAnnehmen 15000000 30000000 = .offen := by decide
 
-/-- § 1374 Satz 2: Taugt der Bürge?
+/-- § 1374 Satz 2: Taugt der Bürge? **Lesart:** ‚ist ein tauglicher Bürge‘ als Definition gelesen, fehlt eines der beiden
+    Merkmale, so ist er nicht tauglich (Umkehrschluss). Nach der Gegenlesart sagt der Satz nur, wer jedenfalls tauglich ist,
+    und `.nein` wäre `.offen`.
     * @key 10001622/p1374/t1/satz2 -/
 def buergeTauglich (angemessenesVermoegen imInlandKlagbar : Wertung) : Wertung :=
   angemessenesVermoegen.und imInlandKlagbar
@@ -126,6 +138,6 @@ theorem buerge_braucht_beides :
     buergeTauglich .ja .ja = .ja ∧ buergeTauglich .ja .nein = .nein ∧ buergeTauglich .nein .ja = .nein := by decide
 
 /-- **Befund (Annahme 3):** Stirbt der mögliche Erbe am Tag des Erbanfalls, bleibt es offen. -/
-theorem selber_tag_offen : erwirbt (some ⟨2026, 3, 1⟩) ⟨2026, 3, 1⟩ = .offen := by decide
+theorem selber_tag_offen : erwirbt ⟨2026, 3, 1⟩ .keine ⟨2026, 3, 1⟩ = .offen := by decide
 
 end AustrianLawLean.ABGB.ErbanfallSicherheiten

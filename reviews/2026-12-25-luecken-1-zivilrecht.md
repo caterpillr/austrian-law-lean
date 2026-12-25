@@ -32,7 +32,7 @@ Die Bestimmungen galten als erfasst, weil ein Modul eines anderen Gesetzes, ein 
 * **§ 933a und § 932:** `sekundaer` benutzt `satz2 .jeweils` und `satz3` aus `ABGB/MangelSchadenersatz`; die Übereinstimmung ist `sekundaer_wie_geldersatz`.
 * **§ 1210:** `aufloesungsklage` benutzt die Funktionen zu § 133 UGB.
 * **§ 24 MRG:** Der Anteil ist `MRG.Hauptmietzinserhoehung.kostenanteil` (§ 17 Abs 1).
-* **§ 49k MRG:** `neueFassung29` stimmt beim Abschluss mit `Pruefungen.Mietvertragscheck.ab2026` überein (Satz). `MRG/Mietvertrag` (Prüfung 2) rechnet die Befristung stets nach neuem Recht, wie dort beschrieben; nicht geändert. `WGG/Mietrecht` und die Fragen zur Mietvertragsprüfung: kein Widerspruch gesehen, nur Fundstellen gelesen.
+* **§ 49k MRG:** `neueFassung29` stimmt beim Abschluss mit `Pruefungen.Mietvertragscheck.ab2026` überein (Satz). `MRG/Mietvertrag` (Prüfung 2) wählt die Mindestdauer jetzt nach dem Abschlusstag (`mindestbefristungAm`). `WGG/Mietrecht` und die Fragen zur Mietvertragsprüfung: kein Widerspruch gesehen, nur Fundstellen gelesen.
 * **§ 22 EheG:** `EMRK/Eheschliessung` und `Praxisfaelle/EheMindestalter` nennen die Nichtigkeit Minderjähriger; kein Widerspruch.
 * **§ 41:** `grad_wie_eheverbot` zeigt die Übereinstimmung mit `EheG/Eheverbote`.
 
@@ -42,7 +42,10 @@ Die Bestimmungen galten als erfasst, weil ein Modul eines anderen Gesetzes, ein 
 * § 933b Abs 3: Streitverkündigung als Fortlaufshemmung um die Dauer des Rechtsstreits, auch für die Grenze von fünf Jahren.
 * § 49k Abs 4: Die Ausnahme schützt die vor 2026 vereinbarte Befristung; eine Erneuerung ab 2026 bringt neues Recht.
 * § 932: Unverhältnismäßigkeit als Einwand des Übergebers; Verbesserung und Austausch bleiben neben einem Grund des Abs 4 Satz 2 wählbar.
-* § 22 EheG: Welche Fassung nach dem 31. 7. 2025 für ältere Ehen gilt, ist nicht geklärt; Eingabe.
+* § 22 EheG: Die Fassung folgt aus dem Tag der Eheschließung (§ 131 Abs 1 Z 2 und Abs 2 Z 2 EheG): bis 30. 6. 2018 alt, bis 31. 7. 2025 die Fassung des 2. ErwSchG, danach neu.
+* § 924 an einem freien Tag: Das Ende der Vermutung rückt nicht (Gegenlesart § 903 Satz 3 ABGB).
+* VGG und § 933b: Die Verjährung rückt an freien Tagen, die Gewährleistungs- und Vermutungsfrist nicht.
+* § 24 Abs 3 MRG mit § 21 Abs 3: Das Ende am 30. Juni rückt an einem freien Tag (wie bei `KlGG.Pachtzins`).
 
 ## Wortvergleich je Funktion
 
@@ -53,14 +56,14 @@ Die Bestimmungen galten als erfasst, weil ein Modul eines anderen Gesetzes, ein 
 | `aeusserungBindet` | § 922 Abs 2 | „weder kannte noch kennen konnte“, „berichtigt“, „nicht beeinflusst haben konnten“ |
 | `uebergabelage` | § 924 | „innerhalb von sechs Monaten“, „bis zum Beweis des Gegenteils“, „unvereinbar“ |
 | `sekundaer`, `stehtZu` | § 932 Abs 2, 4 | „Zunächst“, „unmöglich“, „unverhältnismäßig hohen Aufwand“, „sofern es sich nicht um einen geringfügigen Mangel handelt“, „verweigert“ |
-| `kettenanspruch`, `verjaehrungEndeMitStreit` | § 933b Abs 1 Satz 2, Abs 3 Satz 2 | „ihrem Nachmann Gewähr geleistet haben“, „für die Dauer des Rechtsstreits gehemmt“ |
+| `gliedBerechtigt`, `rueckgriffCent`, `verjaehrungEndeMitStreit` | § 933b Abs 1 Satz 2, Abs 3 Satz 2 | „ihrem Nachmann Gewähr geleistet haben“, „für die Dauer des Rechtsstreits gehemmt“ |
 | `erhaltung` | § 1096 Abs 1 Satz 1 | „auf eigene Kosten in brauchbarem Stande … zu erhalten“; Abweichung nach RS0021233, RS0126571 |
 | `befreitDemGrunde`, `befreiungCent` | § 1096 Abs 1 Satz 2 | „ohne Schuld des Bestandnehmers“, „für die Dauer und in dem Maße“ |
 | `verzichtWirksam` | § 1096 Abs 1 Satz 3 | „Miete unbeweglicher Sachen“, „im voraus“ |
 | `paechterTraegtCent` | § 1096 Abs 2 | „nur insoweit“ |
 | `zustand`, `einwandSchuetzt` | § 1109 | „Inventarium“, „wirtschaftlicher Kultur“, „Weder ein Zurückbehaltungsrecht … Kompensation … Eigentumsrechtes“ |
 | `aufloesungsklage` | § 1210 Abs 1, 2 | „Klage eines Gesellschafters“, „vor dem Ablauf“, „wichtiger Grund“, „insbesondere“ |
-| `form`, `betragCent` | § 1323 | „nicht thunlich“, „entgangenen Gewinn und die Tilgung der verursachten Beleidigung“ |
+| `ersatz`, `betragCent` | § 1323 | „nicht thunlich“, „entgangenen Gewinn und die Tilgung der verursachten Beleidigung“ |
 | `grad`, `schwaegerGrad` | § 41, § 43 Abs 3 EPG | „Zahl der Zeugungen“, „in eben der Linie und in eben dem Grade“ |
 | `vomEhebegriffErfasst` | § 44 | „zwey Personen“ (bis 2018 „verschiedenen Geschlechtes“) |
 | `zulaessig` | § 137 Abs 2 Satz 2 | „unzulässig“ |
@@ -71,18 +74,18 @@ Die Bestimmungen galten als erfasst, weil ein Modul eines anderen Gesetzes, ein 
 | `pflichtAm` | § 41a Abs 45 KSchG | „mit 1. Oktober 2026 in Kraft“ |
 | `istHersteller`, `istBevollmaechtigter`, `istImporteur`, `istVertreiber` | §§ 9b Abs 2, 9c | Begriffsbestimmungen, siehe Zitate im Modul |
 | `reparaturGehoerig`, `ueberholteWareAnbietbar` | § 9b Abs 4, 5 | „unentgeltlich oder zu einem angemessenen Preis“, „angemessenen Zeitraums“, „unmöglich“ |
-| `istGemeinschaftsanlage`, `traegtKosten`, `anteil`, `pauschaleEinhebbar` | § 24 Abs 1 bis 2a | RS0069987; „soweit nicht das Heizkostenabrechnungsgesetz“, „die allen Mietern zur Verfügung stehen“, „pauschalierter Form“ |
+| `traegtKosten`, `anteil`, `pauschaleEinhebbar`, `jahrespauschaleZulaessig`, `anlagenAbrechnungRechtzeitig` | § 24 Abs 1 bis 3, § 21 Abs 3 | RS0069987; „soweit nicht das Heizkostenabrechnungsgesetz“, „die allen Mietern zur Verfügung stehen“, „pauschalierter Form“ |
 | `neueFassung2`, `neueFassung16`, `neueFassung29`, `neueFassung37` | § 49k Abs 2 bis 5 | „nach dem 31. Dezember 2025 geschlossen“, „erneuert“, „anhängig gemacht“ |
-| `geheilt`, `nichtig` | § 22 EheG | „zur Zeit der Eheschließung nicht ehefähig“, „nach Eintritt der Ehefähigkeit zu erkennen gibt“ |
+| `fassung22`, `nichtig` | § 22 EheG | „zur Zeit der Eheschließung nicht ehefähig“, „nach Eintritt der Ehefähigkeit zu erkennen gibt“ |
 
 ## Geänderte veröffentlichte Ergebnisse
 
-Keine. Vorhandene Funktionen wurden nicht geändert. In `VGG/Rueckgriff` ist die Angabe, es gebe zu § 933b keinen Rechtssatz, berichtigt (RS0132537, RS0131099, beide zur Fassung vor 2022). Keine Signatur geändert.
+Nach dem Review, je eine Zeile in CORRECTIONS.md: `VGG/Frist` (Verjährung an freien Tagen; `verjaehrungEnde` und `rechtsmangelVerjaehrungEnde` liefern `Fristende.Ende`, `einredeMoeglich` eine Wertung), `VGG/Rueckgriff` (freie Tage, frühere Übergeber; `rueckgriffCent` nimmt ein `Glied`), `MRG/Mietvertrag` (Befristung vor 2026; Feld `abschluss`). In `VGG/Rueckgriff` ist außerdem die Angabe, es gebe zu § 933b keinen Rechtssatz, berichtigt (RS0132537, RS0131099, beide zur Fassung vor 2022). Aus der Rechtsprechung neu: RS0126618, RS0134684, RS0020583 (§ 1097), RS0126586 (§ 924), RS0030487 (§ 1323).
 
 ## Nicht modelliert
 
-* Fristende an freien Tagen bei § 924 und § 933b (rechnerische Tage).
-* §§ 3 und 8 MRG, § 24 Abs 3 MRG, § 932 Abs 3, die Rechtsakte des Anhangs II im Einzelnen, § 137 Abs 1 und Abs 2 Satz 1 und 3, § 22 EheG in der Fassung bis 30. Juni 2018.
+* Aus § 21 Abs 3 bis 5 MRG (über § 24 Abs 3): Teilbeträge je Zinstermin, Einsicht, Jahresfrist zur Geltendmachung, Nachzahlung und Rückerstattung, Abrechnung ohne Pauschale, Folge nach Abs 5.
+* §§ 3 und 8 MRG, § 932 Abs 3, die Rechtsakte des Anhangs II im Einzelnen, § 137 Abs 1 und Abs 2 Satz 1 und 3, § 925 ABGB (Viehmängelverordnung).
 * Weitere Punkte im Abschnitt ‚Nicht modelliert‘ jedes Moduls.
 
 ## Fragen der Webseite
@@ -96,15 +99,15 @@ Keine. Vorhandene Funktionen wurden nicht geändert. In `VGG/Rueckgriff` ist die
 
 ## Mutation
 
-`tools/mutiere.py -j 1` über die zwölf neuen und geänderten Module, nach Ergänzung von Sätzen erneut über acht davon. Verbleibende Überlebende:
+`tools/mutiere.py -j 1` über die zwölf neuen und geänderten Module, nach Ergänzung von Sätzen erneut über acht davon; nach dem Review erneut über die dort geänderten Definitionen (Zahlen im Review, Abschnitt ‚Erledigung‘). Aus dem ersten Lauf bestehen weiter:
 
-* `schwaegerGrad` (vertauschte Argumente von `grad`), `anteil` (vertauschte Argumente von `traegtKosten`), `nichtig` (vertauschte Argumente von `geheilt`), `betragNachVerschulden` (Gewinn und Beleidigung vertauscht): gleichwertig, die Rechnung ist in diesen Argumenten symmetrisch.
+* `schwaegerGrad` (vertauschte Argumente von `grad`), `betragNachVerschulden` (Gewinn und Beleidigung vertauscht): gleichwertig, die Rechnung ist in diesen Argumenten symmetrisch.
 * `gesetzGiltUnabhaengigVonKenntnis` in `ABGB/EinleitungGeltung`: bestand schon vorher, nicht geändert.
-* Sätze ohne brechenden Mutanten: `schadloshaltung_ohne_gewinn`, `ausschlussklausel_nichtig_gesbr` (rechnet eine Funktion aus `UGB`); die übrigen in `GesbRAufloesung` und `EinleitungGeltung` bestanden schon.
+* Sätze ohne brechenden Mutanten: `ausschlussklausel_nichtig_gesbr` (rechnet eine Funktion aus `UGB`); die übrigen in `GesbRAufloesung` und `EinleitungGeltung` bestanden schon.
 
 ## Nicht geprüft
 
 * VwGH und VfGH wurden nicht abgefragt. Je Hauptthema wurden in der Justiz nur die ersten Treffer gelistet, einzelne Rechtssätze und wenige Entscheidungen (teilweise nur auszugsweise) gelesen; die Zahlen stehen in den Modulen.
 * Keine Judikaturabfrage zu §§ 9, 41, 44, 137, 536, 538, 1374 ABGB, §§ 9a bis 9c KSchG, § 49k MRG.
 * Das Erkenntnis VfGH G 258/2017 wurde nicht gelesen.
-* Kein unabhängiger Review.
+* Der unabhängige Review und seine Erledigung stehen in `reviews/2026-12-25-luecken-1-zivilrecht-review.md`.
