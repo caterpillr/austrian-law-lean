@@ -9,6 +9,18 @@ darunter. Der Bund verlangt überall zusätzlich Chip, Registrierung und seit 1.
 vorschreiben; fragen Sie in Ihrer Gemeinde nach.
 </div>
 
+## Ich will einen Hund anschaffen: Was brauche ich?
+
+Zwei kurze Wege: zuerst der Kurs des Bundes, dann die Regeln Ihres Landes.
+
+<!-- SVG:hund-bundeskurs|Entscheidungsbaum zum Kurs des Bundes: Unter 16 braucht es die Einwilligung der Erziehungsberechtigten. Wer schon einen gemeldeten Hund hält, wer kürzlich mindestens zwei Jahre einen hatte oder wer vom Fach ist, braucht keinen Kurs, alle anderen machen ihn vor der Anschaffung; nach einer behördlichen Abnahme gilt keine Ausnahme. -->
+
+<!-- SVG:hund-land|Entscheidungsbaum je Bundesland: In Wien, Niederösterreich, Oberösterreich und Vorarlberg zählt, ob der Hund auf der Rassenliste steht (in Oberösterreich auch, ob er groß ist). Salzburg, Steiermark und Tirol verlangen Landeskurs, Versicherung und Meldung; Kärnten und Burgenland keinen Kurs für gewöhnliche Hunde. -->
+
+Für alle gilt: Der Hund braucht einen Chip und wird in der Heimtierdatenbank gemeldet. Ein bis 30. Juni 2027 nach Landesrecht erworbener
+Sachkundenachweis ersetzt den passenden Teil des Bundeskurses. Gemeinden können mehr vorschreiben, und einzelne Länder befreien vom
+Landeskurs, etwa wenn Sie vor Kurzem schon einen Hund hatten. Die Bäume stehen auch in Lean ([Modell](AustrianLawLean/Hundehaltung/DiagrammAnschaffung.lean)).
+
 ## Die neun Länder im Vergleich
 
 | Land | Leine oder Maulkorb im Ort | Rassenliste | Sachkunde | Haftpflicht | Meldung |

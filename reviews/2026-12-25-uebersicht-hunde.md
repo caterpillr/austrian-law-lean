@@ -64,3 +64,10 @@ wurde nicht mutiert.
 Nach dem Review: Änderungen, neue Funktionsnamen, Mutation und offene Punkte stehen in
 `2026-12-25-uebersicht-hunde-review.md` unter „Erledigung“; die Angaben zu Prüfungen und Mutation oben gelten für die
 erste Fassung.
+
+## Entscheidungsbaum (25. 12. 2026)
+
+Zwei Bilder oben auf der Seite, Modul `Hundehaltung/DiagrammAnschaffung.lean`: Kurs des Bundes (9 Knoten) und
+Bundesland mit Rasse (15 Knoten). Vereinfacht: ohne Fristen und Befreiungen der Landeskurse, ohne Mindestalter für
+auffällige Hunde, ohne Gemeindeverordnungen; Salzburg, Steiermark und Tirol sowie Kärnten und Burgenland in je einem
+Ende. Für die Ausgabe sind `tools/DotExport.lean` und `tools/dot_export.sh` um die zwei Bilder ergänzt.

@@ -2617,6 +2617,7 @@ import AustrianLawLean.HOG.Rente
 import AustrianLawLean.HOG.Verfahren
 import AustrianLawLean.HSG.Beitrag
 import AustrianLawLean.Hundehaltung
+import AustrianLawLean.Hundehaltung.DiagrammAnschaffung
 import AustrianLawLean.Hundehaltung.Uebersicht
 import AustrianLawLean.IESG.Zuschlag
 import AustrianLawLean.IFG.Geheimhaltung

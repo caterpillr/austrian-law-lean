@@ -20,7 +20,7 @@ KOPF2 = "| Land | Hundeabgabe ab Alter | befreit | Höchstzahl Hunde | Mindestal
 # Prüfsummen (sha256, zehn Zeichen) der Tabellenzeilen und des übrigen Textes. Wer die Seite ändert, ändert sie hier mit.
 ZEILEN1 = ["cd2932d898", "447119f033", "f1c6f4003e", "13d2494b98", "b3e5fd1205", "7fdb28c216", "a03ba30f8a", "06799bedf4", "67fb2b6ba6"]
 ZEILEN2 = ["f9930d4c49", "f8aff4c14b", "e3e73a062b", "c777078303", "24194743a5", "b44810fe53", "1040f7cb92", "f8cd403bb7", "4191c8e8a5"]
-REST = "f85925d3ff"
+REST = "edb080c20b"
 
 fehler: list[str] = []
 

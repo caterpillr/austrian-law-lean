@@ -68,6 +68,9 @@ def kampfhunde : List String :=
    "Mastin Espanol", "Fila Brasileiro", "Argentinischer Mastiff", "Mastiff", "Bullmastiff", "Tosa Inu",
    "Bordeaux Dogge", "Dogo Argentino", "Ridgeback", "Bandog", "Pitbullterrier"]
 
+/-- Verordnung § 1: Das Halten eines Kampfhundes braucht eine Bewilligung. -/
+def kampfhundBewilligungNoetig : Bool := true
+
 /-- Sachkunde: im Landesgesetz nicht geregelt. -/
 def sachkunde : Geregelt Nat := .schweigt "keine Sachkunde im Landes-Sicherheitsgesetz und der Verordnung"
 
@@ -96,5 +99,8 @@ example : kampfhunde.length = 15 := by decide
 /-- Beispiele: die Zahlen des Wortlauts und der erste Tag der gelesenen Fassung. -/
 example :
     spielplatzPflichtErfuellt ⟨2013, 12, 11⟩ false false false = some true := by decide
+
+/-- Beispiel zu § 1 der Verordnung: Bewilligungspflicht. -/
+example : kampfhundBewilligungNoetig = true := rfl
 
 end AustrianLawLean.VbgLSG.Hundehaltung
