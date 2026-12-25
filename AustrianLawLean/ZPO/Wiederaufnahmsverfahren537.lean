@@ -117,7 +117,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 537 (4 Tr
 
 **Rechtsprechung:** OGH RS0044636, Entscheidungen von 1953 bis 2015: »Erst mit der abschlägigen Erledigung eines gestellten Subsidiarantrages durch die Ratskammer ist die Voraussetzung für eine Zurückweisung der Wiederaufnahmsklage nach § 539 Abs 2 ZPO erfüllt.«
 
-**Modell:** Der Rechtssatz stammt aus 1953 und nennt die Ratskammer; ob er heute gilt, ist nicht geprüft. Das Modell führt die Geltung als Eingabe `rechtssatzGiltHeute` ohne Voreinstellung (`tagsatzungAnzuberaumen539`, `zurueckweisungAlsUnzulaessig539`); der Satz `subsidiarantrag539_lesarten` zeigt den Unterschied.
+**Modell:** Der Rechtssatz stammt aus 1953 und nennt die Ratskammer; ob er heute gilt, ist nicht geprüft. Das Modell führt die Geltung als Eingabe ‚gilt der Rechtssatz heute noch‘ ohne Voreinstellung (`tagsatzungAnzuberaumen539`, `zurueckweisungAlsUnzulaessig539`); der Satz `subsidiarantrag539_lesarten` zeigt den Unterschied.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 

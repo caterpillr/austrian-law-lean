@@ -134,7 +134,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 473a (15 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Dies gilt nicht‘ (§ 473a Abs 1 Satz 2):** Der Satz nennt drei Ausnahmen; ob ‚zu rügen gehalten‘ nach § 468 Abs 2 zweiter Satz auch dann vorliegt, wenn der Berufungswerber sich nur mittelbar auf Feststellungen bezieht, sagt der Text nicht; das Modell führt sie als Eingabe `zuRuegenGehalten` ohne Voreinstellung.
+* **‚Dies gilt nicht‘ (§ 473a Abs 1 Satz 2):** Der Satz nennt drei Ausnahmen; ob ‚zu rügen gehalten‘ nach § 468 Abs 2 zweiter Satz auch dann vorliegt, wenn der Berufungswerber sich nur mittelbar auf Feststellungen bezieht, sagt der Text nicht; das Modell führt sie als Eingabe ‚zur Rüge gehalten‘ ohne Voreinstellung.
 * **‚Den Umständen angemessen‘ (§ 473a Abs 2):** Die Frist darf vier Wochen nicht überschreiten und muss den Umständen des Falles angemessen sein; das Modell prüft die Höchstdauer (28 Tage) als Tatsache und die Angemessenheit als Wertung der Eingabe (`mitteilungsfristZulaessig`).
 * **Gleichzeitigkeit der Fristbestimmung (§ 473a Abs 2):** Die Frist ist ‚gleichzeitig mit der Mitteilung‘ zu bestimmen; was bei einer späteren Bestimmung gilt, sagt der Text nicht, das Modell regelt es nicht.
 * **‚Sinngemäß‘ Berufungsbeantwortung (§ 473a Abs 3 Satz 2):** ‚Im übrigen sind die Bestimmungen über die Berufungsbeantwortung anzuwenden‘ ist ohne ‚sinngemäß‘ formuliert; welche Bestimmungen im Einzelnen gelten (Frist, Unterschrift, Verständigung des Berufungswerbers), sagt der Text nicht; das Modell nimmt die Erfordernisse des § 468 Abs 3 (`schriftsatzNach473aErfuellt`) auf und lässt anderes aus.

@@ -90,7 +90,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 555 (12 T
 
 **Rechtsprechung:** OGH RS0044420, Entscheidungen von 1960 bis 1975: »Gegen einen Wechselzahlungsauftrag kann keine Wiederaufnahmsklage erhoben werden.«
 
-**Modell:** Der Rechtssatz schließt die Wiederaufnahmsklage gegen einen Zahlungsauftrag ganz aus, der Wortlaut des § 559 nur unter den dort genannten Voraussetzungen. Der Rechtssatz stammt aus 1975; ob er heute gilt, ist nicht geprüft. `wiederaufnahmsklageGegenZahlungsauftrag559` führt die Geltung als Eingabe `rechtssatzGiltHeute` ohne Voreinstellung; der Satz `urteil558_559_beispiele` zeigt die Wirkung.
+**Modell:** Der Rechtssatz schließt die Wiederaufnahmsklage gegen einen Zahlungsauftrag ganz aus, der Wortlaut des § 559 nur unter den dort genannten Voraussetzungen. Der Rechtssatz stammt aus 1975; ob er heute gilt, ist nicht geprüft. `wiederaufnahmsklageGegenZahlungsauftrag559` führt die Geltung als Eingabe ‚gilt der Rechtssatz heute noch‘ ohne Voreinstellung; der Satz `urteil558_559_beispiele` zeigt die Wirkung.
 
 ### Aufhebung des Zahlungsauftrags bei Verurteilung aus dem Grundgeschäft
 **Art:** Ergänzung
