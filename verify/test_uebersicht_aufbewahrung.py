@@ -274,7 +274,7 @@ SOLL = [
      'AustrianLawLean/FMedG/Aufzeichnungen.lean',
      '·, · · ·'),
 ]
-PRUEFSUMME = "76295036c7c70a335fc40d7cc01df3caa0ef70e5681d27d5b3133291f0e9f1be"
+PRUEFSUMME = "676e128ea99df81d596267811d49e292182954722292a617b9dca4342f7daf6e"
 # Beispiele der Seite: die Daten müssen so auf der Seite und im Modul stehen.
 BEISPIELE = [
     ("10. April 2026", "⟨2026, 4, 10⟩"), ("10. Juli 2028", "tagNr 2028 7 10"), ("12. März 2026", "⟨2026, 3, 12⟩"),

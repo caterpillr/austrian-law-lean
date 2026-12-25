@@ -535,6 +535,7 @@ import AustrianLawLean.AUeG.Grenzueberschreitend
 import AustrianLawLean.AUeG.Haftung
 import AustrianLawLean.AUeG.Pflichten
 import AustrianLawLean.AUeG.Vereinbarung
+import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.Aufbewahrung.Uebersicht
 import AustrianLawLean.AuslBG.Punkte
 import AustrianLawLean.AuslBG.PunkteAllaussagen

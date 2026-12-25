@@ -7,6 +7,12 @@ Rechnungen, Kontoauszüge, Befunde, Bewerbungen: Manches müssen Sie aufheben, a
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
+## Darf das weg?
+
+Folgen Sie den Antworten bis zum Kasten mit doppeltem Rand. Die Einzelheiten stehen in den Tabellen darunter.
+
+<!-- SVG:darf-das-weg|Entscheidungsbaum: Darf diese Unterlage weg? Streit oder Urteil zuerst, dann Betrieb oder privat. -->
+
 ## Für alle
 
 | Unterlage | Wie lange | Ab wann | Pflicht oder klug | Gesetz und Modell |

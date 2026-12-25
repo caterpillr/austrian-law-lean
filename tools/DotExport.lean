@@ -13,6 +13,7 @@ import AustrianLawLean.StPO.DiagrammRechtsmittel
 import AustrianLawLean.StPO.DiagrammVerweise
 import AustrianLawLean.StPO.DiagrammZustaendigkeit
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
+import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.MedienG.DiagrammPflichtexemplare
 
 /-!
@@ -36,6 +37,7 @@ def beispiele : List (String × Diagramm) :=
     ("abgb-verzug", ABGB.Verzug.ablaufBeispiel),
     ("kschg-ruecktritt", KSchG.RuecktrittAblauf.diagrammBeispiel),
     ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
+    ("darf-das-weg", Aufbewahrung.DiagrammDarfDasWeg.diagramm),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),
     ("stufenbau-konflikt", Grundlagen.StufenbauDiagramm.konfliktBeispiel),
     ("stufenbau-fehlerkalkuel", Grundlagen.StufenbauDiagramm.fehlerkalkuelBeispiel),
