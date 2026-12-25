@@ -16,8 +16,9 @@ Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Bienenzucht‘ und ‚Belegs
 Oberösterreich nichts gefunden.
 
 **Annahmen (Lesarten):** (1) Die Liste des § 17 Abs 1 (lit. a bis h) ist abschließend. (2) Bei lit. e ist nur ein
-wiederholter Verstoß gegen Zuchtbedingungen und Betriebsvorschriften erfasst; die Auflagen des Anerkennungsbescheides sind nach
-dem Wortlaut auch ohne Wiederholung erfasst.
+wiederholter Verstoß gegen Zuchtbedingungen und Betriebsvorschriften erfasst; die Auflagen des Anerkennungsbescheides liest das
+Modell ohne dieses Erfordernis (**Lesart**; nach der Gegenlesart wirkt ‚wiederholt‘ auch auf die Auflagen, wie in § 14, und ein
+einmaliger Verstoß wäre straflos).
 
 ## Geltungsbeginn
 

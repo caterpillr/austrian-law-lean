@@ -27,7 +27,8 @@ Jahresfrist auf einem freien Tag rückt, ist offen. (5) Das Kalenderjahr der Fri
 
 ## Geltungsbeginn
 
-§ 16 gilt seit 18. März 1965, § 17 (`LBG40009483`) seit 31. Jänner 1970. Für frühere Tage ist das Ergebnis `none`.
+§ 16 gilt seit 18. März 1965, § 17 (`LBG40009483`) seit 31. Jänner 1970. Die Fristrechnungen antworten für frühere Tage
+`none`; `imSchutzgebiet` hat keinen Tag als Eingabe und beschreibt die Fassung vom 25. Dezember 2026.
 
 ## Nicht modelliert
 

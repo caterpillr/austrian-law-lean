@@ -24,8 +24,8 @@ gefunden.
 **Annahmen (Lesarten):** (1) Ein Stand genau am Radius liegt im Schutzgebiet. (2) Die Bestandsausnahme des § 8 Abs 3 letzter
 Satz betrifft nach dem Wortlaut nur das Verbot des Haltens, nicht das Aufstellen; das Modell führt beides getrennt. (3) Ob der
 Zuflug fremder Drohnen topographisch oder klimatisch ausgeschlossen ist, ist eine Wertung der Behörde. (4) Die Ausnahmebewilligung
-des § 8 Abs 4 lässt das Halten zu; das Aufstellen nennt sie nicht (**Lesart**: sie gilt für den beantragten Bienenstand, wie
-ihn der Antrag beschreibt, das Modell beschränkt sich auf das Halten).
+des § 8 Abs 4 befreit vom Verbot nach Abs 3 zweiter Satz, also vom Aufstellen und vom Halten; sie gilt für den beantragten
+Bienenstand.
 
 ## Geltungsbeginn
 
@@ -71,7 +71,7 @@ structure Lage where
 def verboten (tag : Datum) (l : Lage) (h : Handlung) : Option Bool :=
   if le geltungsbeginn tag then
     some (decide (l.meter ≤ 9000) && !l.zuchtstand &&
-      !(h == .halten && ((l.bestandBeiVerordnung && l.gesichertDurchGelaende) || l.ausnahmebewilligung)))
+      !l.ausnahmebewilligung && !(h == .halten && l.bestandBeiVerordnung && l.gesichertDurchGelaende))
   else none
 
 /-- § 9a Abs 2: Im Erhaltungszuchtgebiet sind Stände und Wanderung mit anderen Rassen verboten, außer eine Verordnung nimmt aus.
@@ -102,7 +102,8 @@ theorem tirol_bestand_nur_halten :
     verboten ⟨2027, 1, 1⟩ { musterLage with bestandBeiVerordnung := true, gesichertDurchGelaende := true } .aufstellen = some true ∧
     verboten ⟨2027, 1, 1⟩ { musterLage with gesichertDurchGelaende := true } .halten = some true ∧
     verboten ⟨2027, 1, 1⟩ { musterLage with bestandBeiVerordnung := true } .halten = some true ∧
-    verboten ⟨2027, 1, 1⟩ { musterLage with ausnahmebewilligung := true } .halten = some false := by decide
+    verboten ⟨2027, 1, 1⟩ { musterLage with ausnahmebewilligung := true } .halten = some false ∧
+    verboten ⟨2027, 1, 1⟩ { musterLage with ausnahmebewilligung := true } .aufstellen = some false := by decide
 
 /-- § 9a Abs 2 und 3, § 14 Abs 5: andere Rassen verboten, zehn Jahre zwischen Evaluierungen, § 9 für alte Belegstellen ab
 1. Februar 2022. -/

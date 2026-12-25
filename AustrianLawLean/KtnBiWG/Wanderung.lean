@@ -40,10 +40,11 @@ Kärntens‘.
 
 §§ 7 und 8 gelten seit 1. Jänner 2008, § 9 (`LKT40009219`) seit 1. Jänner 2014 und § 5 (`LKT40012608`) seit 1. Dezember 2018.
 Die Rechnungen zu § 8 und § 9 antworten ab 1. Jänner 2014, die zu § 5 ab 1. Dezember 2018; für frühere Tage `none`.
+Rechnungen ohne Tag als Eingabe (Untersagungsgründe, Bescheinigung) beschreiben die Fassung vom 25. Dezember 2026.
 
 ## Nicht modelliert
 
-§ 5 Abs 1 (‚unverzüglich‘ melden: keine Frist in Tagen), die Übermittlung der Daten, § 9 Abs 4 (Verordnung über Form und
+§ 5 Abs 1 (‚unverzüglich‘ melden: keine Frist in Tagen), § 5 Abs 3 bis 5 (Kennzeichnung, Aufsicht, Beförderung), die Übermittlung der Daten, § 9 Abs 4 (Verordnung über Form und
 Kennzeichnung), § 10 (Ermächtigung von Ausstellungsstellen), § 6 (Raubbienen, im Kern wie in `VbgBZG.Zucht`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -86,11 +87,11 @@ structure Unterlagen where
   entscheidung11 : Bool
   fremdeBescheinigung : Bool
 
-/-- § 9 Abs 2 und 3: Sind die Voraussetzungen für die Ausstellung im Jahr `jahr` erfüllt? Eine fremde Bescheinigung ersetzt
-die Vorlage der Unterlagen. -/
+/-- § 9 Abs 1 bis 3: Sind die Voraussetzungen für die Ausstellung im Jahr `jahr` erfüllt? Eine fremde Bescheinigung ersetzt
+die Vorlage der Unterlagen; bei anderen Rassen ist die Entscheidung nach § 11 in jedem Fall anzugeben (Abs 1 lit e; **Lesart**:
+ohne sie keine Bescheinigung). -/
 def bescheinigungAuszustellen (jahr : Nat) (u : Unterlagen) : Bool :=
-  u.fremdeBescheinigung ||
-    (u.krankheitsfreiJahr == some jahr && u.versichert && (!u.andereRasse || u.entscheidung11))
+  (u.fremdeBescheinigung || (u.krankheitsfreiJahr == some jahr && u.versichert)) && (!u.andereRasse || u.entscheidung11)
 
 /-- § 9 Abs 1 Satz 2: Gilt eine im Jahr `ausgestellt.jahr` ausgestellte Bescheinigung am Tag `tag`? -/
 def bescheinigungGilt (ausgestellt tag : Datum) : Bool := le ausgestellt tag && tag.jahr == ausgestellt.jahr
@@ -113,14 +114,15 @@ theorem ktn_heimatgemeinde_frei :
     untersagen false false true = true ∧ untersagen true false false = false ∧
     untersagen true true true = false ∧ untersagen true true false = true := by decide
 
-/-- § 9: Die Seuchenbescheinigung muss aus dem laufenden Jahr sein; eine fremde Bescheinigung ersetzt alle Unterlagen; die
+/-- § 9: Die Seuchenbescheinigung muss aus dem laufenden Jahr sein; eine fremde Bescheinigung ersetzt die Vorlage, nicht die Entscheidung nach § 11; die
 Gültigkeit endet mit dem Jahr. -/
 theorem ktn_wanderbescheinigung :
     bescheinigungAuszustellen 2027 ⟨some 2027, true, false, false, false⟩ = true ∧
     bescheinigungAuszustellen 2027 ⟨some 2026, true, false, false, false⟩ = false ∧
     bescheinigungAuszustellen 2027 ⟨some 2027, true, true, false, false⟩ = false ∧
     bescheinigungAuszustellen 2027 ⟨some 2027, true, true, true, false⟩ = true ∧
-    bescheinigungAuszustellen 2027 ⟨none, false, true, false, true⟩ = true ∧
+    bescheinigungAuszustellen 2027 ⟨none, false, false, false, true⟩ = true ∧
+    bescheinigungAuszustellen 2027 ⟨none, false, true, false, true⟩ = false ∧
     bescheinigungGilt ⟨2027, 3, 1⟩ ⟨2027, 12, 31⟩ = true ∧ bescheinigungGilt ⟨2027, 3, 1⟩ ⟨2028, 1, 1⟩ = false := by decide
 
 /-- § 5 Abs 2: bis 15. April (ein Donnerstag 2027). -/

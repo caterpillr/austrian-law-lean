@@ -16,9 +16,10 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 
 ## Rechtsprechung
 
-VwGH 17. 6. 2010, 2008/07/0130 (RIS-Rechtssätze zu §§ 22 und 24 Abs 1): Wer nicht reinrassige Völker hält, verwirklicht das
-Tatbild; nach dem Rechtssatz »ist für die Erfüllung des Tatbildes iSd § 22 iVm § 24 Abs 1 Stmk BienenzuchtG 1998 nicht notwendig«,
-welche Folgen die Verbreitung auf andere Imkereien hatte. Die Zugehörigkeit zur Rasse ist nach den zur Tatzeit maßgeblichen
+VwGH 17. 6. 2010, 2008/07/0130 (RIS-Rechtssätze zu §§ 22 und 24 Abs 1): Gegen § 22 verstößt unter anderem, wer andere
+Rassen verbreitet; im entschiedenen Fall wies schon die Imkerei mit mehreren nicht reinrassigen Völkern darauf hin. Eine
+Feststellung, welche Folgen die Verbreitung auf andere Imkereien hatte, ist nach dem Rechtssatz für das Tatbild nicht
+notwendig. Die Zugehörigkeit zur Rasse ist nach den zur Tatzeit maßgeblichen
 fachlichen Kriterien zu beurteilen (ebenso VwGH 8. 10. 2020, Ra 2020/07/0002).
 
 **Annahmen (Lesarten):** (1) Ob ein Volk der Rasse Carnica angehört, stellt der Aufrufer fest. (2) Die Höchststrafe ist eine
@@ -27,6 +28,7 @@ Wahl zwischen Geld und Arrest.
 ## Geltungsbeginn
 
 § 24 (`LST40012031`) gilt in Euro seit 1. Jänner 2002, § 22 seit 17. März 1998. Für Taten vor 2002 ist das Ergebnis `none`.
+`verbreitungZulaessig` hat keinen Tag als Eingabe und beschreibt die Fassung vom 25. Dezember 2026.
 
 ## Nicht modelliert
 
@@ -73,6 +75,12 @@ theorem stmk_strafe_fremde_rasse :
     strafrahmen ⟨2027, 1, 1⟩ false .uebertretung true = some ⟨750, 2⟩ ∧
     strafrahmen ⟨2027, 1, 1⟩ true .stoerungBienenvolk false = none ∧
     strafrahmen ⟨2001, 12, 31⟩ false .uebertretung false = none := by decide
+
+/-- § 24 Abs 1: Alle drei Fälle haben denselben Rahmen. -/
+theorem stmk_tat_gleich (d : Datum) (g v : Bool) (t t' : Tat) : strafrahmen d g t v = strafrahmen d g t' v := rfl
+
+example : strafrahmen ⟨2027, 1, 1⟩ false .uebertretung false = strafrahmen ⟨2027, 1, 1⟩ false .stoerungBienenvolk false :=
+  stmk_tat_gleich _ _ _ _ _
 
 /-- § 24 Abs 1: Der Versuch ändert für keine Tat und keinen Tag etwas am Rahmen. -/
 theorem stmk_versuch_gleich (d : Datum) (g : Bool) (t : Tat) : strafrahmen d g t true = strafrahmen d g t false := rfl

@@ -37,6 +37,7 @@ eine Höchstfrist; ob sie auf einem freien Tag rückt, ist offen.
 
 §§ 11 und 14 gelten in der geltenden Fassung seit 30. Jänner 2010, §§ 15, 16 und 19 seit 17. März 1998. Die frühere Fassung des
 § 14 verlangte eine staatliche Untersuchungsanstalt und den Nachweis bei der Meldung: Für Meldungen davor ist das Ergebnis `none`.
+Rechnungen ohne Tag als Eingabe beschreiben die Fassung vom 25. Dezember 2026.
 
 ## Nicht modelliert
 

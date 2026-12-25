@@ -57,9 +57,9 @@ def anzeigeRechtzeitig (anzeige zuwanderung : Datum) : Option Wertung :=
   if le geltungsbeginn anzeige then vorlaufW 8 anzeige zuwanderung else none
 
 /-- § 10 Abs 3 lit. a: Darf ein am Tag `gutachten` ausgestelltes Gutachten für die erste Wanderung am Tag `ersteWanderung`
-dienen (höchstens 40 Tage davor)? -/
+dienen (frühestens 40 Tage davor ausgestellt; eine spätere Ausstellung schließt lit. a nicht aus)? -/
 def gutachtenTaugt (gutachten ersteWanderung : Datum) : Bool :=
-  le gutachten ersteWanderung && le ersteWanderung (plusTage gutachten 40)
+  le ersteWanderung (plusTage gutachten 40)
 
 /-- § 10 Abs 3: Die Voraussetzungen der Wanderbescheinigung. `gutachtenDatum`: `none`, wenn kein Gutachten über die
 Seuchenfreiheit vorliegt. -/
@@ -110,11 +110,13 @@ def gruende (l : Lage) : List Grund :=
 def untersagungRechtzeitig (einlangen zustellung : Datum) : Option Wertung :=
   if le geltungsbeginn einlangen && le einlangen zustellung then bisW (plusTage einlangen 8) zustellung else none
 
-/-- § 11 Abs 1: Ist die Aufstellung zulässig, was das Fristverhalten angeht? `untersagt`: Tag der Untersagung, `none`, wenn keine
+/-- § 11 Abs 1: Ist die Aufstellung zulässig, was Anzeige und Fristverhalten angeht? Abs 1 verlangt eine „dem § 10 Abs. 1
+und 2 entsprechenden Anzeige“; ohne sie (`anzeigeEntspricht = false`) ist sie es nicht. `untersagt`: Tag der Untersagung, `none`, wenn keine
 erging; dann zählt, ob die acht Tage am Tag `heute` abgelaufen sind (vorher sagt Abs 1 nur, dass die Zulässigkeit von der
 Untersagung abhängt: `offen`). -/
-def aufstellungZulaessig (einlangen heute : Datum) (untersagt : Option Datum) : Option Wertung :=
-  match untersagt with
+def aufstellungZulaessig (anzeigeEntspricht : Bool) (einlangen heute : Datum) (untersagt : Option Datum) : Option Wertung :=
+  if !anzeigeEntspricht then (if le geltungsbeginn einlangen then some .nein else none)
+  else match untersagt with
   | some z => (untersagungRechtzeitig einlangen z).map Wertung.nicht
   | none => (untersagungRechtzeitig einlangen heute).map fun w => if w = .nein then .ja else .offen
 
@@ -141,9 +143,10 @@ theorem ooe_untersagung_gruende :
 /-- § 11 Abs 1: Nach Ablauf der acht Tage ohne Untersagung ist die Aufstellung zulässig, davor offen; eine rechtzeitige
 Untersagung schließt sie aus. -/
 theorem ooe_aufstellung_frist :
-    aufstellungZulaessig ⟨2027, 5, 3⟩ ⟨2027, 5, 11⟩ none = some .offen ∧
-    aufstellungZulaessig ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .ja ∧
-    aufstellungZulaessig ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ (some ⟨2027, 5, 11⟩) = some .nein ∧
-    aufstellungZulaessig ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ (some ⟨2027, 5, 14⟩) = some .ja := by decide +kernel
+    aufstellungZulaessig true ⟨2027, 5, 3⟩ ⟨2027, 5, 11⟩ none = some .offen ∧
+    aufstellungZulaessig true ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .ja ∧
+    aufstellungZulaessig true ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ (some ⟨2027, 5, 11⟩) = some .nein ∧
+    aufstellungZulaessig true ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ (some ⟨2027, 5, 14⟩) = some .ja ∧
+    aufstellungZulaessig false ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ none = some .nein := by decide +kernel
 
 end AustrianLawLean.OoeBZG.Wanderung

@@ -24,7 +24,8 @@ nichts gefunden.
 ## Geltungsbeginn
 
 §§ 8 und 9 in der geltenden Fassung seit 15. Juni 2018. Für Taten davor ist das Ergebnis `none` (die Strafbestimmungen hatten eine
-andere Gliederung und sind nicht modelliert).
+andere Gliederung und sind nicht modelliert). `herstellungsauftrag` hat keinen Tag als Eingabe und beschreibt die Fassung vom
+25. Dezember 2026.
 
 ## Nicht modelliert
 
