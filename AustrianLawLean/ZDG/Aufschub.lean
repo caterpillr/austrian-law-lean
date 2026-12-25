@@ -154,7 +154,7 @@ def gilt (aufAntrag : Bool) (faellig : Datum) (nachweis : Option Datum) (tag : D
     let frist := rechtzeitigMitOderOhneVerschiebung (plusMonate faellig 1) tag
     if nachweis.any (fun n => rechtzeitigMitOderOhneVerschiebung (plusMonate faellig 1) n != .nein) then frist.oder .offen else frist
 
-/-- Befund: Ohne Antrag folgt die Befreiung nur aus öffentlichen Interessen. -/
+/-- Ausgewiesen (folgt aus der Definition): Ohne Antrag folgt die Befreiung nur aus öffentlichen Interessen. -/
 theorem ohne_antrag_nur_oeffentlich (b : Befreiung) (h : b.antrag = false) : zuBefreien b = b.oeffentlich := by
   cases ho : b.oeffentlich <;> cases hp : b.privat <;> simp [zuBefreien, h, ho, hp, Wertung.ofBool, Wertung.oder, Wertung.und]
 
@@ -231,12 +231,15 @@ structure AufschubEins where
   inAusbildungZumStichtag : Bool
   /-- Erfordernisse des Zivildienstes stehen entgegen (Wertung). -/
   erfordernisseDagegen : Wertung
+  /-- § 14 Abs 1: Die Ausbildung ist am Entscheidungstag bereits abgeschlossen (aufgeschoben wird nur „bis zum Abschluß“). -/
+  abgeschlossen : Bool
 
-/-- § 14 Abs 1: Ist auf Antrag am Tag `tag` aufzuschieben? Nach dem 15. September der Höchstgrenze nicht mehr.
+/-- § 14 Abs 1: Ist auf Antrag am Tag `tag` aufzuschieben? Nach dem 15. September der Höchstgrenze und nach Abschluss der
+    Ausbildung nicht mehr.
     @key 10005603/p14/abs1/satz2 -/
 def aufschubEins (tag geburt : Datum) (a : AufschubEins) : Wertung :=
   if Datum.lt (aufschubHoechstens geburt) tag then .nein
-  else (Wertung.ofBool (a.antrag && a.inAusbildungZumStichtag)).und a.erfordernisseDagegen.nicht
+  else (Wertung.ofBool (a.antrag && a.inAusbildungZumStichtag && !a.abgeschlossen)).und a.erfordernisseDagegen.nicht
 
 /-- § 14 Abs 1 und 3: bis wann der Aufschub reicht: Abschluss der Ausbildung, längstens die Höchstgrenze.
     @key 10005603/p14/abs3
@@ -304,8 +307,9 @@ theorem haerte_vor_ablauf :
 
 /-- Beispiele zu § 14 Abs 1 und 2; vor Ablauf des Jahres bleibt der Weg über den bedeutenden Nachteil offen. -/
 example :
-    aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, true, .nein⟩ = .ja ∧ aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, true, .ja⟩ = .nein ∧ aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨false, true, .nein⟩ = .nein ∧
-    aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, false, .nein⟩ = .nein ∧ aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, true, .offen⟩ = .offen ∧
+    aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, true, .nein, false⟩ = .ja ∧
+    aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, true, .nein, true⟩ = .nein ∧ aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, true, .ja, false⟩ = .nein ∧ aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨false, true, .nein, false⟩ = .nein ∧
+    aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, false, .nein, false⟩ = .nein ∧ aufschubEins ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, true, .offen, false⟩ = .offen ∧
     aufschubZwei ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, .nein, false, false, true, .ja, false, .nein⟩ = .ja ∧
     aufschubZwei ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, .nein, false, true, true, .ja, false, .nein⟩ = .offen ∧
     aufschubZwei ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, .nein, true, false, true, .ja, false, .nein⟩ = .nein ∧
@@ -317,7 +321,7 @@ example :
 
 /-- Beispiele: Am 15. September 2032 noch, am Tag danach nicht mehr (geboren 2. Juni 2004). -/
 example :
-    aufschubEins ⟨2032, 9, 15⟩ ⟨2004, 6, 2⟩ ⟨true, true, .nein⟩ = .ja ∧ aufschubEins ⟨2032, 9, 16⟩ ⟨2004, 6, 2⟩ ⟨true, true, .nein⟩ = .nein ∧
+    aufschubEins ⟨2032, 9, 15⟩ ⟨2004, 6, 2⟩ ⟨true, true, .nein, false⟩ = .ja ∧ aufschubEins ⟨2032, 9, 16⟩ ⟨2004, 6, 2⟩ ⟨true, true, .nein, false⟩ = .nein ∧
     aufschubZwei ⟨2032, 9, 16⟩ ⟨2004, 6, 2⟩ ⟨true, .nein, false, false, true, .ja, false, .nein⟩ = .nein := by
   decide +kernel
 
@@ -401,7 +405,7 @@ def vomVerweisErfasst : Zuweisungsrecht → Wertung
   | .p16 => .nein
   | _ => .ja
 
-/-- Befund: Weder die Sechswochenfrist der Genehmigung (§ 8 Abs 2) noch der Aufschub (§ 14) oder § 16 sind genannt; die Befreiung (§ 13)
+/-- Ausgewiesen (folgt aus der Definition): Weder die Sechswochenfrist der Genehmigung (§ 8 Abs 2) noch der Aufschub (§ 14) oder § 16 sind genannt; die Befreiung (§ 13)
     schon. -/
 theorem verweis_ohne_aufschub :
     vomVerweisErfasst (.p8 2) = .nein ∧ vomVerweisErfasst .p14 = .nein ∧ vomVerweisErfasst .p16 = .nein ∧

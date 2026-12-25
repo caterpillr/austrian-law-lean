@@ -140,22 +140,28 @@ def ungeteilt (w : Dienstwoche) (achtMonateKommission : Bool) : Option Nat :=
 
 /-- § 23a Abs 4: Kommt keine Vereinbarung zustande, so gebührt die erste Hälfte zu Beginn des siebenten Monats. Endet der Dienst vorher,
     gibt es diesen Zeitpunkt nicht (`none`, nicht geregelt).
+    Gezählt wird ab dem Monatsersten des Antrittsmonats (§ 11 Abs 2 Satz 2: bei Antritt nach dem Monatsersten gilt dieser als Beginn).
     @key 10005603/p23a/abs4 -/
 def halbeSiebenterMonat (beginn dienstende : Datum) : Option Datum :=
-  if Datum.le (plusMonate beginn 6) dienstende then some (plusMonate beginn 6) else none
+  let siebter := plusMonate ⟨beginn.jahr, beginn.monat, 1⟩ 6
+  if Datum.le siebter dienstende then some siebter else none
 
 /-- Befund: Eine halbe Freistellung gibt es genau bei acht Monaten durch die Kommission. -/
 theorem ausmass_halb_nur_kommission (w : Dienstwoche) :
     ausmass w true * 2 = ausmass w false ∧ ausmass w true < ausmass w false := by
   cases w <;> decide
 
-/-- Befund: Die Hälfte zu Beginn des siebenten Monats gibt es genau dann nicht, wenn der Dienst vorher endet. -/
-theorem halbeSiebenterMonat_nur_ab_sieben (b e : Datum) : halbeSiebenterMonat b e = none ↔ Datum.le (plusMonate b 6) e = false := by
+/-- Ausgewiesen (folgt aus der Definition): Die Hälfte zu Beginn des siebenten Monats gibt es genau dann nicht, wenn der Dienst vorher endet. -/
+theorem halbeSiebenterMonat_nur_ab_sieben (b e : Datum) :
+    halbeSiebenterMonat b e = none ↔ Datum.le (plusMonate ⟨b.jahr, b.monat, 1⟩ 6) e = false := by
   unfold halbeSiebenterMonat
-  cases Datum.le (plusMonate b 6) e <;> simp
+  dsimp only
+  cases h : Datum.le (plusMonate ⟨b.jahr, b.monat, 1⟩ 6) e <;> simp
+
+example : halbeSiebenterMonat ⟨2027, 3, 3⟩ ⟨2027, 11, 30⟩ = some ⟨2027, 9, 1⟩ := by decide
 
 /-- Beispiele: zwölf bzw. zehn Arbeitstage, bei Kommission sechs bzw. fünf; die Hälfte von fünf ist nicht geregelt; Dienstbeginn 1. März
-    2027: Der siebente Monat beginnt am 1. September; endet der Dienst am 31. August, gibt es ihn nicht. -/
+    2027: Der siebente Monat beginnt am 1. September (auch bei Antritt am 3. März); endet der Dienst am 31. August, gibt es ihn nicht. -/
 example :
     ausmass .sechsTage false = 12 ∧ ausmass .fuenfTage false = 10 ∧ ausmass .sechsTage true = 6 ∧ ausmass .fuenfTage true = 5 ∧
     ungeteilt .sechsTage false = some 6 ∧ ungeteilt .fuenfTage false = some 5 ∧ ungeteilt .sechsTage true = some 3 ∧
@@ -292,6 +298,8 @@ def abSiebterTag : Datum := ⟨2013, 10, 1⟩
 /-- § 23c Abs 2 Z 2 und § 15 Abs 2 Z 3: Wird die Zeit der Abwesenheit nicht in den ordentlichen Zivildienst eingerechnet? Die Bestätigung war
     nicht spätestens am siebten Kalendertag nach Beginn übermittelt, obwohl es zumutbar war. `uebermittelt = none`: noch gar nicht. Vor dem
     1. Oktober 2013 `none`.
+    **Lesart:** Der siebte Kalendertag bleibt auch an einem freien Tag das Ende (der Text sagt „Kalendertag“; die Zumutbarkeit ist Eingabe);
+    nach der Gegenlesart (§ 33 Abs 2 AVG) rückte er auf den nächsten Werktag.
     @key 10005603/p15/abs2/z3 -/
 def nichtEingerechnet (beginn : Datum) (uebermittelt : Option Datum) (zumutbar : Wertung) : Option Wertung :=
   if Datum.lt beginn abSiebterTag then none
@@ -400,7 +408,7 @@ def entlassen (stichtag : Datum) (l : List Krankenstand) : Option Bool :=
 def verlaengerungZulaessig (tag : Datum) (bisher neu : Nat) (verstoss : Bool) : Option Bool :=
   if Datum.lt tag abSonderfrei then none else some (verstoss && decide (bisher + neu ≤ 21))
 
-/-- Befund: Dienstbedingte Dienstunfähigkeit zählt nur mit Zustimmung. -/
+/-- Ausgewiesen (folgt aus der Definition): Dienstbedingte Dienstunfähigkeit zählt nur mit Zustimmung. -/
 theorem dienstbedingt_zaehlt_nur_mit_zustimmung (z : Bool) : zaehltTag true z = z := by simp [zaehltTag]
 
 /-- Beispiele: 23 Tage nicht, 24 Tage entlassen; 20 eigene und 10 dienstbedingte ohne Zustimmung nicht, mit Zustimmung ja. -/

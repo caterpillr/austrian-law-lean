@@ -35,11 +35,12 @@ Die Zeitrechnung teilt das Modul mit `NOeStrG.Enteignung`. Keine Rechtsauskunft.
 ## Geltungsbeginn
 
 § 15a ab 1. 10. 2001 (§ 47 Abs 2), § 15 ab 18. 10. 2002. §§ 13 und 16 laut RIS seit 12. 12. 1972, ein früherer Stand ist nicht gelesen. Die
-Funktionen sagen vor diesen Tagen `none`.
+Funktionen sagen vor diesen Tagen `none`; die beiden Fristen des § 16 Abs 2 auch für Kenntnis oder Zustellung vor dem 1. 1. 2000
+(Grenze der Fristrechnung, keine Rechtsgrenze).
 
 ## Befunde
 
-* **Für vor dem 1. 10. 2001 durchgeführte Enteignungen laufen die Fristen erst ab diesem Tag: Zehn Jahre nach diesem Tag ist der Anspruch erloschen (`alt_erloschen_2011`).**
+* **Für vor dem 1. 10. 2001 durchgeführte Enteignungen laufen die Fristen erst ab diesem Tag: Zum Beispiel ist ein Anspruch aus 1990 im Jahr 2012 erloschen (`alt_erloschen_2011`).**
 * **Aufwand, der nicht zulässig war, erhöht den Rückersatz nicht (`unzulaessiger_aufwand_zaehlt_nicht`).**
 
 ## Nicht modelliert
@@ -113,19 +114,19 @@ def gerichtRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wer
     Text nicht (anders als § 30 Abs 4 Bgld. StrG). -/
 def vollzugNichtHinderbar (rechtskraeftig betragErlegt : Bool) : Bool := rechtskraeftig && betragErlegt
 
-/-- **§ 16 Abs 2 Satz 2**: Ersatzanspruch für Vorarbeiten binnen sechs Monaten ab Kenntnis vom Schaden. -/
+/-- **§ 16 Abs 2 Satz 2**: Ersatzanspruch für Vorarbeiten binnen sechs Monaten ab Kenntnis vom Schaden. `none` bei Kenntnis vor dem 1. 1. 2000: Die Fristrechnung des Moduls zählt erst ab 2000. -/
 def vorarbeitenAnspruchRechtzeitig (k : Fristkalender) (kenntnis tag : Datum) : Option Wertung :=
-  if kenntnis.lt ⟨1972, 12, 12⟩ then none else some (fristWahrt k kenntnis (kenntnis.plusMonate 6) tag)
+  if kenntnis.jahr < 2000 then none else some (fristWahrt k kenntnis (kenntnis.plusMonate 6) tag)
 
-/-- **§ 16 Abs 2 Satz 4**: Gerichtliche Entscheidung binnen sechs Monaten nach Zustellung des Bescheides. -/
+/-- **§ 16 Abs 2 Satz 4**: Gerichtliche Entscheidung binnen sechs Monaten nach Zustellung des Bescheides. `none` bei Zustellung vor dem 1. 1. 2000 (wie oben). -/
 def vorarbeitenGerichtRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wertung :=
-  if zustellung.lt ⟨1972, 12, 12⟩ then none else some (fristWahrt k zustellung (zustellung.plusMonate 6) tag)
+  if zustellung.jahr < 2000 then none else some (fristWahrt k zustellung (zustellung.plusMonate 6) tag)
 
 /-- **§ 13 Abs 1**: Ganzes Grundstück auf Verlangen, wenn der Rest nicht mehr zweckmäßig nutzbar ist. -/
 def restEinzuloesen (verlangt : Bool) (nichtMehrNutzbar : Wertung) : Wertung :=
   AustrianLawLean.NOeStrG.Enteignung.restEinzuloesen verlangt nichtMehrNutzbar
 
-/-- **Unzulässiger Aufwand ändert den Rückersatz nicht.** -/
+/-- **Unzulässiger Aufwand ändert den Rückersatz nicht** (ausgewiesen: folgt aus der Definition). -/
 theorem unzulaessiger_aufwand_zaehlt_nicht (e m h w : Nat) :
     rueckersatzCent e m h .nein w = rueckerstattungCent e m 0 w := rfl
 
@@ -157,7 +158,9 @@ example : gerichtRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ 
     gerichtRechtzeitig beispielKalender ⟨2002, 1, 7⟩ ⟨2002, 2, 8⟩ = none := by decide
 example : vorarbeitenAnspruchRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 7, 7⟩ = some .ja ∧
     vorarbeitenAnspruchRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 7, 8⟩ = some .nein ∧
-    vorarbeitenGerichtRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 7, 8⟩ = some .nein := by decide
+    vorarbeitenGerichtRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 7, 8⟩ = some .nein ∧
+    vorarbeitenAnspruchRechtzeitig beispielKalender ⟨1999, 6, 1⟩ ⟨2000, 6, 1⟩ = none ∧
+    vorarbeitenGerichtRechtzeitig beispielKalender ⟨1973, 1, 1⟩ ⟨1999, 1, 1⟩ = none := by decide
 example : vollzugNichtHinderbar true true = true ∧ vollzugNichtHinderbar true false = false := by decide
 example : ausfuehrungsfristZuBestimmen .ja .ja .ja .ja = .nein ∧ ausfuehrungsfristZuBestimmen .nein .nein .ja .offen = .offen := by decide
 example : restEinzuloesen true .offen = .offen := by decide

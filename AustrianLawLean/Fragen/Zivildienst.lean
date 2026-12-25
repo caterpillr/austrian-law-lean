@@ -41,7 +41,7 @@ theorem frage_aufschub_grenze : aufschubBis ⟨2004, 6, 2⟩ ⟨2035, 7, 1⟩ = 
 open ZDG.Aufschub in
 /-- **Frage:** Ich habe mein Studium erst nach der Stellung begonnen, bin auch ein Jahr nach meiner Erklärung nicht zugewiesen, und eine Unterbrechung wäre ein bedeutender
     Nachteil. Bekomme ich auf Antrag Aufschub? **Antwort:** Ja, wenn keine Erfordernisse des Zivildienstes entgegenstehen und der Nachteil
-    feststeht (§ 14 Abs 2 ZDG); ist der Nachteil noch nicht beurteilt, ist die Antwort offen. -/
+    feststeht, längstens bis zum 15. September des Kalenderjahres, in dem man das 28. Lebensjahr vollendet (§ 14 Abs 2 und 3 ZDG); ist der Nachteil noch nicht beurteilt, ist die Antwort offen. -/
 theorem frage_aufschub_nachteil :
     aufschubZwei ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, .nein, false, false, true, .ja, false, .nein⟩ = .ja ∧
     aufschubZwei ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, .nein, false, false, true, .offen, false, .nein⟩ = .offen := by
@@ -65,8 +65,8 @@ theorem frage_geburt_28_april :
   decide +kernel
 
 open ZDG.Dienstfreistellung in
-/-- **Frage:** Ich bin insgesamt 24 Kalendertage krank. Bin ich damit aus dem Zivildienst entlassen? **Antwort:** Ja, mit Ablauf des 24. Tages
-    (§ 19a Abs 2 ZDG), außer ein Teil der Krankheit ist nachweislich eine Folge des Zivildienstes und ich bin mit seiner Einrechnung nicht
+/-- **Frage:** Ich bin insgesamt 24 Kalendertage aus gesundheitlichen Gründen zu jedem Zivildienst unfähig. Bin ich damit aus dem Zivildienst entlassen? **Antwort:** Ja, mit Ablauf des 24. Tages
+    (§ 19a Abs 2 ZDG), außer ein Teil der Dienstunfähigkeit ist nachweislich eine Folge des Zivildienstes und ich bin mit seiner Einrechnung nicht
     einverstanden. -/
 theorem frage_24_tage_krank :
     entlassen ⟨2027, 3, 1⟩ [⟨24, false, false⟩] = some true ∧ entlassen ⟨2027, 3, 1⟩ [⟨14, false, false⟩, ⟨10, true, false⟩] = some false := by
@@ -75,7 +75,7 @@ theorem frage_24_tage_krank :
 /-! ## Strafen -/
 
 open ZDG.Strafen in
-/-- **Frage:** Ich trete meinen Zivildienst 30 Tage lang nicht an, will mich aber nicht für immer drücken. Ist das schon die Übertretung nach
+/-- **Frage:** Ich trete meinen ordentlichen Zivildienst 30 Tage lang nicht an, will mich aber nicht für immer drücken. Ist das schon die Übertretung nach
     § 60 ZDG? **Antwort:** Nein, § 60 verlangt „länger als 30 Tage“; bei Vorsatz greift aber der Auffangtatbestand des § 63 mit niedrigerem
     Rahmen. -/
 theorem frage_30_tage_nicht_angetreten : nichtfolge ⟨2027, 3, 1⟩ (musterNichtfolge 30) = some .verwaltung63 := by

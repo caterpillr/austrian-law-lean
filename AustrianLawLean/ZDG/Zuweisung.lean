@@ -123,7 +123,8 @@ structure Genehmigung where
   genehmigt : Datum
   /-- Tag des vorgesehenen Dienstantritts. -/
   antritt : Datum
-  /-- Zahl der Werktage zwischen der Genehmigung und dem Dienstantritt. -/
+  /-- Um wie viele Werktage die Genehmigung vor dem Dienstantritt liegt: Werktage vom Tag der Genehmigung (mitgezählt, wenn er ein
+      Werktag ist) bis zum Vortag des Antritts. -/
   werktage : Nat
   /-- § 8 Abs 2 Satz 1 letzter Halbsatz: Die Frist wäre mit dem Zweck des Einsatzes nicht vereinbar (Wertung). -/
   zweckWidersprichtFrist : Wertung
@@ -188,6 +189,13 @@ example :
     genehmigungRechtzeitig kalender2026 ⟨2027, 1, 16⟩ ⟨2027, 2, 28⟩ = .offen ∧
     genehmigungRechtzeitig kalender2026 ⟨2027, 1, 17⟩ ⟨2027, 2, 28⟩ = .offen ∧
     genehmigungRechtzeitig kalender2026 ⟨2027, 1, 18⟩ ⟨2027, 2, 28⟩ = .nein := by
+  decide +kernel
+
+/-- Beispiel zu § 8 Abs 2 Satz 3, Antritt Montag, 1. März 2027: Der Donnerstag, 25. Februar, ist der dritte Werktag davor (Samstag, Freitag,
+    Donnerstag), am Freitag sind es nur noch zwei. -/
+example :
+    genehmigungZulaessig kalender2026 ⟨⟨2027, 2, 25⟩, ⟨2027, 3, 1⟩, 3, .nein, true, true⟩ = some .ja ∧
+    genehmigungZulaessig kalender2026 ⟨⟨2027, 2, 26⟩, ⟨2027, 3, 1⟩, 2, .nein, true, true⟩ = some .nein := by
   decide +kernel
 
 /-! ## Aufstockung: kein Zivildienstgeld (§ 8 Abs 4) -/
@@ -413,7 +421,7 @@ def meldepflichtig (a : Auslandsaufenthalt) : Option Bool :=
 def rueckmeldungRechtzeitig (rueckkehr gemeldet : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (plusTage rueckkehr 21) gemeldet
 
-/-- Befund: Meldepflicht besteht genau dann, wenn der Aufenthalt länger als sechs Monate dauert und keine Ausnahme greift. -/
+/-- Ausgewiesen (folgt aus der Definition): Meldepflicht besteht genau dann, wenn der Aufenthalt länger als sechs Monate dauert und keine Ausnahme greift. -/
 theorem meldepflicht_gdw (a : Auslandsaufenthalt) (h : Datum.lt a.beginn abMeldung = false) :
     meldepflichtig a = some true ↔ (plusMonate a.beginn 6).toTag < a.beginn.toTag + a.tage ∧ meldefrei a = false := by
   simp [meldepflichtig, h]

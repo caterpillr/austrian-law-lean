@@ -58,7 +58,7 @@ Inkrafttreten des Gesetzes anhängige Verfahren nach der bisherigen Rechtslage z
 * Die Höhe der Entschädigung (Abs 4 Satz 1 bis 5) außer der Einlösung des Grundstücksrestes: Verkehrswert und Werterhöhungen sind Gutachtensfragen.
 -/
 
--- Modultabelle: §§ 11, 11a NÖ Straßengesetz 1999 (Neufestsetzung beim Landesgericht, Einverleibung, Rückübereignung nach drei bis zehn Jahren) | `frueheAufforderung_nie_moeglich`, `erloschen_bleibt_nach_zehn`
+-- Modultabelle: §§ 11, 11a NÖ Straßengesetz 1999 (Neufestsetzung beim Landesgericht, Einverleibung, Rückübereignung nach drei bis zehn Jahren) | `frueheAufforderung_nie_moeglich`, `erloschen_im_elften_jahr_2032`
 
 namespace AustrianLawLean.NOeStrG.Enteignung
 
@@ -215,7 +215,7 @@ theorem verschulden_keine_frist (b c : Wertung) : ausfuehrungsfristZuBestimmen .
 def beispielKalender : Fristkalender := {}
 
 /-- Die Höchstfrist von zehn Jahren läuft ab: Ein Antrag im elften Jahr ist erloschen. -/
-theorem erloschen_bleibt_nach_zehn :
+theorem erloschen_im_elften_jahr_2032 :
     rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 0 none ⟨2032, 3, 1⟩ = some .erloschen := by decide
 
 -- Am dritten Jahrestag (1. 3. 2024) zu früh, am Tag danach möglich.

@@ -23,7 +23,7 @@ Die Zeitrechnung teilt das Modul mit `NOeStrG.Enteignung`. Keine Rechtsauskunft.
 VwGH zu § 37 EisbEG (Bahnrecht; die Übertragung auf Vorarlberg ist **Analogie** über den Verweis des § 52 Abs 2 lit f):
 
 * 2. 4. 2020, Ra 2020/03/0037 (ECLI:AT:VWGH:2020:RA2020030037.L04): Der Anspruch entsteht erst mit Ablauf der Frist für die Ausführung.
-  Endet sie erst nach zehn Jahren, ist der Wortlaut „spätestens zehn Jahre“ einschränkend zu lesen; dann erlischt der Anspruch erst nach
+  Endet sie erst nach zehn Jahren, ist der Wortlaut „spätestens aber zehn Jahre“ einschränkend zu lesen; dann erlischt der Anspruch erst nach
   erfolgloser Aufforderung (Rechtssätze L05 und L07).
 * 10. 10. 2018, Ra 2018/03/0108 (ECLI:AT:VWGH:2018:RA2018030108.L14.1): Wer rechtzeitig vor Ablauf der zehn Jahre geltend macht, verliert
   den Anspruch nicht, weil erst danach entschieden wird. Das Modell stellt auf den Tag der Geltendmachung ab.
@@ -35,7 +35,7 @@ VwGH zu § 37 EisbEG (Bahnrecht; die Übertragung auf Vorarlberg ist **Analogie*
   der Maßnahme.
 * Verlängerung der Bausperre „auf die Höchstdauer von zwei Jahren“: höchstens zwei Jahre zusätzlich. Am Tag des Außerkrafttretens
   selbst `offen`.
-* Fristende an freien Tagen wie in `KtnStrG.Enteignung.bisEnde`.
+* Fristende an freien Tagen wie in `KtnStrG.Enteignung.bisEnde`; die zurückberechnete Frist in `verstaendigungRechtzeitig` rechnet rückwärts.
 
 ## Geltungsbeginn
 
@@ -58,8 +58,9 @@ VwGH zu § 37 EisbEG (Bahnrecht; die Übertragung auf Vorarlberg ist **Analogie*
 * § 52 Abs 4: Bewertungszeitpunkt der Entschädigung
 * § 46 Abs 5, § 48 Abs 3, § 49 Abs 1, § 52 Abs 1 und 6: Beseitigungsauftrag, Zuständigkeit, Wirkung der Bausperre, Antrag und Grundbuch
 * § 37 Abs 2 EisbEG (Anrechnung zwischenzeitlich begründeter Rechte, Ratenzahlung), Abs 3 (Nebenberechtigte) und Abs 5 (Veräußerungsverbot)
-* Bei teilweiser Abweisung des Enteignungsantrags: die Aufteilung des vollen Ersatzes und der Pauschale (`offen`)
-* Der Rückersatz bei der Rückübereignung: § 37 Abs 2 EisbEG sagt „angemessener Rückersatz“ ohne Formel, anders als die
+* § 47 Abs 2 Satz 1: außerbücherlich Berechtigte sind nur zu verständigen, wenn sie dem Straßenerhalter bekannt sind
+* Bei teilweiser Abweisung oder Zurückziehung des Enteignungsantrags: die Aufteilung des vollen Ersatzes und der Pauschale (`offen`)
+* Der Rückersatz bei der Rückübereignung: § 37 Abs 2 EisbEG verlangt „einen angemessenen Rückersatz“ ohne Formel, anders als die
   Landesgesetze Niederösterreichs, Burgenlands und Salzburgs.
 -/
 
@@ -78,13 +79,15 @@ def giltAb : Datum := ⟨2014, 1, 1⟩
 
 /-- **§ 52 Abs 3**: Darf die Frist für die Durchführung so lang sein? `grundEnde` ist der letzte Tag der Grundfrist (höchstens sechs Jahre
     ab Rechtskraft), `verlaengertBis` der letzte Tag nach einer Verlängerung (um höchstens drei Jahre, aus wichtigen Gründen auf Antrag der
-    Person, auf deren Antrag enteignet wurde). -/
+    Person, auf deren Antrag enteignet wurde). `none` bei Rechtskraft vor dem 1. 1. 2014 und bei unmöglichen Eingaben (Grundfrist endet vor
+    der Rechtskraft, Verlängerung vor der Grundfrist). -/
 def durchfuehrungsfristZulaessig (rechtskraft grundEnde : Datum) (verlaengertBis : Option Datum) (antrag : Bool)
-    (wichtigeGruende : Wertung) : Wertung :=
-  if !(grundEnde.le (rechtskraft.plusJahre 6)) then .nein
-  else match verlaengertBis with
-    | none => .ja
-    | some v => if v.le (grundEnde.plusJahre 3) && antrag then wichtigeGruende else .nein
+    (wichtigeGruende : Wertung) : Option Wertung :=
+  if rechtskraft.lt giltAb || grundEnde.lt rechtskraft || verlaengertBis.any (fun v => v.lt grundEnde) then none
+  else some (if !(grundEnde.le (rechtskraft.plusJahre 6)) then .nein
+    else match verlaengertBis with
+      | none => .ja
+      | some v => if v.le (grundEnde.plusJahre 3) && antrag then wichtigeGruende else .nein)
 
 /-- **§ 37 Abs 1 EisbEG**: Bis zu diesem Tag kann nicht beantragt werden: Ende der Durchführungsfrist, ohne Frist drei Jahre nach Rechtskraft. -/
 def anspruchAb (rechtskraft : Datum) (fristEnde : Option Datum) : Datum :=
@@ -111,6 +114,8 @@ inductive Erledigung where
   | abgewiesen
   /-- Teils ab- oder zurückgewiesen. -/
   | teilweise
+  /-- Der Antrag wurde zur Gänze zurückgezogen. -/
+  | zurueckgezogen
   deriving DecidableEq, Repr
 
 /-- Kostenersatz des Enteignungsgegners. -/
@@ -119,19 +124,21 @@ inductive Kostenersatz where
   | voll
   /-- Pauschalvergütung in Tausendstel Cent. -/
   | pauschal (milliCent : Nat)
-  /-- Nicht entschieden: teilweise Abweisung oder offene Geringfügigkeit der Zurückziehung. -/
+  /-- Nicht entschieden: teilweise Abweisung, teilweise Zurückziehung in nicht sicher geringfügigem Umfang (Aufteilung). -/
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 52 Abs 5**: `nichtNurGeringfuegig` betrifft eine Zurückziehung (ohne Zurückziehung `.nein`). Sonst 1,5 vH der Entschädigung,
+/-- **§ 52 Abs 5**: `nichtNurGeringfuegig` betrifft eine teilweise Zurückziehung (ohne sie `.nein`). Voller Ersatz gebührt nur, „soweit“
+    abgewiesen oder zurückgezogen wird: ganz also bei zur Gänze erfolgter Ab-, Zurückweisung oder Zurückziehung; bei einem Teil bleibt die
+    Aufteilung offen. Sonst 1,5 vH der Entschädigung,
     mindestens 500, höchstens 7 500 Euro. `none` vor dem 1. 1. 2014 (`tag`) und für vor dem 1. 1. 2013 eingeleitete Verfahren
     (`eingeleitet`, § 64 Abs 8). -/
 def kostenersatz (eingeleitet tag : Datum) (e : Erledigung) (nichtNurGeringfuegig : Wertung) (entschaedigungCent : Nat) :
     Option Kostenersatz :=
   if tag.lt giltAb || eingeleitet.lt ⟨2013, 1, 1⟩ then none
   else some (
-    if e = .abgewiesen ∨ nichtNurGeringfuegig = .ja then .voll
-    else if e = .teilweise ∨ nichtNurGeringfuegig = .offen then .offen
+    if e = .abgewiesen ∨ e = .zurueckgezogen then .voll
+    else if e = .teilweise ∨ nichtNurGeringfuegig ≠ .nein then .offen
     else .pauschal (min (max (50000 * 1000) (entschaedigungCent * 15)) (750000 * 1000)))
 
 /-- **§ 46 Abs 2, § 47 Abs 3, § 48 Abs 2**: Anspruch binnen zwei Jahren nach Kenntnis vom Eintritt des Schadens. `ab` ist das Inkrafttreten
@@ -167,17 +174,19 @@ def bausperreGilt (erlassen : Datum) (verlaengerungMonate : Nat) (aufgehoben : B
     let ende := erlassen.plusMonate (36 + verlaengerungMonate)
     some (if tag.lt ende then .ja else if ende.lt tag then .nein else .offen)
 
-/-- **Eine nach § 52 Abs 3 zulässige Frist (höchstens neun Jahre) hebt die Zehnjahresgrenze nicht auf.** -/
-theorem frist_stets_vor_zehn_jahren (rk : Datum) (n : Nat) (h : n ≤ 9) :
-    zehnEnde rk (some (rk.plusJahre n)) = some (rk.plusJahre 10) := by
+/-- **Eine nach § 52 Abs 3 zulässige Frist (Ende höchstens neun Jahre nach Rechtskraft) hebt die Zehnjahresgrenze nicht auf.** -/
+theorem frist_stets_vor_zehn_jahren (rk ende : Datum) (h : ende.le (rk.plusJahre 9) = true) :
+    zehnEnde rk (some ende) = some (rk.plusJahre 10) := by
   unfold zehnEnde anspruchAb
-  have hn : (rk.plusJahre 10).le (rk.plusJahre n) = false := by
-    have h1 : (rk.plusJahre n).jahr < (rk.plusJahre 10).jahr := by
-      simp only [Datum.plusJahre, Datum.plusMonate]
-      omega
-    have h2 : ¬ (rk.plusJahre 10).jahr < (rk.plusJahre n).jahr := by omega
-    have h3 : (rk.plusJahre 10).jahr ≠ (rk.plusJahre n).jahr := by omega
-    simp [Datum.le, h2, h3]
+  have h9 : (rk.plusJahre 9).jahr < (rk.plusJahre 10).jahr := by
+    simp only [Datum.plusJahre, Datum.plusMonate]
+    omega
+  have hj : ende.jahr ≤ (rk.plusJahre 9).jahr := by
+    simp [Datum.le] at h
+    omega
+  have h1 : ¬ (rk.plusJahre 10).jahr < ende.jahr := by omega
+  have h2 : (rk.plusJahre 10).jahr ≠ ende.jahr := by omega
+  have hn : (rk.plusJahre 10).le ende = false := by simp [Datum.le, h1, h2]
   simp [hn]
 
 /-- **Die Pauschale liegt stets zwischen 500 und 7 500 Euro.** -/
@@ -197,12 +206,15 @@ theorem pauschal_gedeckelt (e : Nat) (h : 50000000 ≤ e) :
   have h' : min (max (50000 * 1000) (e * 15)) (750000 * 1000) = 750000 * 1000 := by omega
   simp [kostenersatz, hd, hv, h']
 
-example : durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ none false .nein = .ja ∧
-    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 2⟩ none true .ja = .nein ∧
-    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2025, 3, 1⟩) true .ja = .ja ∧
-    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2025, 3, 2⟩) true .ja = .nein ∧
-    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2025, 3, 1⟩) false .ja = .nein ∧
-    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2023, 3, 1⟩) true .offen = .offen := by decide
+example : durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ none false .nein = some .ja ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 2⟩ none true .ja = some .nein ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2025, 3, 1⟩) true .ja = some .ja ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2025, 3, 2⟩) true .ja = some .nein ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2025, 3, 1⟩) false .ja = some .nein ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2023, 3, 1⟩) true .offen = some .offen  ∧
+    durchfuehrungsfristZulaessig ⟨2005, 3, 1⟩ ⟨2010, 3, 1⟩ none false .nein = none ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2015, 3, 1⟩ none false .nein = none ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2021, 3, 1⟩) true .ja = none := by decide
 example : zehnEnde ⟨2016, 3, 1⟩ (some ⟨2025, 3, 1⟩) = some ⟨2026, 3, 1⟩ ∧ zehnEnde ⟨2016, 3, 1⟩ (some ⟨2027, 3, 1⟩) = none := by decide
 example : zehnEnde ⟨2016, 3, 1⟩ (some ((⟨2016, 3, 1⟩ : Datum).plusJahre 9)) = some ((⟨2016, 3, 1⟩ : Datum).plusJahre 10) :=
   frist_stets_vor_zehn_jahren _ _ (by decide)
@@ -219,7 +231,8 @@ example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027,
 example : kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .nein 1000000 = some (.pauschal (50000 * 1000)) ∧
     kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .nein 10000000 = some (.pauschal (10000000 * 15)) ∧
     kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .abgewiesen .nein 10000000 = some .voll ∧
-    kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .ja 10000000 = some .voll ∧
+    kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .ja 10000000 = some .offen ∧
+    kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .zurueckgezogen .nein 10000000 = some .voll ∧
     kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .teilweise .nein 10000000 = some .offen ∧
     kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .offen 10000000 = some .offen ∧
     kostenersatz ⟨2013, 6, 1⟩ ⟨2013, 12, 31⟩ .stattgegeben .nein 1 = none ∧

@@ -99,9 +99,11 @@ def entschaedigungMindestens (entzogen : Bool) (schadenCent ersatzCent : Nat) : 
 def restEinzuloesen (verlangt : Bool) (nichtMehrNutzbar : Wertung) : Wertung :=
   AustrianLawLean.NOeStrG.Enteignung.restEinzuloesen verlangt nichtMehrNutzbar
 
+/-- Ausgewiesen: folgt aus der Definition. -/
 theorem ersatz_mindestens (s e : Nat) : e ≤ entschaedigungMindestens true s e ∧ s ≤ entschaedigungMindestens true s e := by
   simp [entschaedigungMindestens]; omega
 
+/-- Ausgewiesen: folgt aus der Definition. -/
 theorem ausfuehrungsfrist_hoechstens_ein_jahr (b e : Datum) (h : ausfuehrungsfristZulaessig b e = some true) :
     e.le (b.plusJahre 1) = true := by
   unfold ausfuehrungsfristZulaessig at h

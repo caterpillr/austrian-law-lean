@@ -76,11 +76,11 @@ abgefragt: Entscheidungstexte der Verwaltungsgerichte.
 
 * **Die Grenze liegt beim 31. Tag (`nichtfolge_grenze`).** Erst „länger als 30 Tage“ (außerordentlich: länger als acht) erfüllt § 60; bis dahin
   bleibt bei Vorsatz der Auffangtatbestand des § 63.
-* **Gerichtlich geht vor Verwaltung (`gericht_verdraengt_verwaltung`).** Wer sich für immer entziehen will, fällt nicht unter § 60.
+* **Gerichtlich geht vor Verwaltung (`gericht_verdraengt_verwaltung`).** Wer sich für immer entziehen will, fällt nicht unter § 60, außer bei tätiger Reue.
 * **Nach dem Wortlaut braucht § 62 Abs 2 keine Absicht (`untauglichkeit_grenze`).** Abs 1 verlangt Absicht und Vorsatz, Abs 2 nur, dass er
   sich durch grobe Täuschung wenigstens fahrlässig länger als 30 Tage entzieht.
-* **Tätige Reue (`reue_fuehrt_zu_60`).** Beim ersten Mal ohne Notstandsbezug und binnen sechs Wochen wird nach § 60 bestraft, nicht vom
-  Gericht.
+* **Tätige Reue (`reue_fuehrt_zu_60`).** Wer sich beim ersten Mal ohne Notstandsbezug freiwillig binnen sechs Wochen stellt und bereit ist, den Dienst zu
+  leisten, wird nach § 60 (im Fall des § 58 Abs 2 nach § 61) bestraft, nicht vom Gericht.
 
 * **Ablehnen ist enger als Straflosigkeit (`straflos_weiter_als_ablehnen`).** § 22 Abs 2 Satz 3 erlaubt das Ablehnen einer Weisung nur
   bei Unzuständigkeit oder Strafgesetzwidrigkeit; § 64 Abs 2 nennt weitere Gründe (etwa die Verletzung der
@@ -398,7 +398,7 @@ def weisungsVerstoss (vorsaetzlich : Bool) (w : Weisung) : Wertung := (Wertung.o
 def musterWeisung : Weisung :=
   { menschenwuerde := .nein, unzustaendig := false, unwirksam := false, ueberholt := .nein, ohneBezug := false, strafbar := false }
 
-/-- Befund: Ohne offene Wertung ist die Weisung genau dann straflos zu missachten, wenn einer der Gründe der Z 1 bis 6 vorliegt. -/
+/-- Ausgewiesen (folgt aus der Definition): Ohne offene Wertung ist die Weisung genau dann straflos zu missachten, wenn einer der Gründe der Z 1 bis 6 vorliegt. -/
 theorem weisung_straflos_gdw (w : Weisung) (h1 : w.menschenwuerde = .nein) (h4 : w.ueberholt = .nein) :
     straflos w = .ja ↔ (w.unzustaendig || w.unwirksam || w.ohneBezug || w.strafbar) = true := by
   unfold straflos
@@ -520,11 +520,11 @@ def rahmenAm (stichtag : Datum) (b : Bestimmung) : Option Rahmen :=
     @key 10005603/p68/abs3 -/
 def vorgesetzteStrafbar (organGebietskoerperschaft pflichtverletzung : Bool) : Bool := pflichtverletzung && !organGebietskoerperschaft
 
-/-- Befund: Eine primäre Freiheitsstrafe haben unter den Verwaltungsübertretungen nur die §§ 60, 61 und 62. -/
+/-- Ausgewiesen (folgt aus der Definition): Eine primäre Freiheitsstrafe haben unter den Verwaltungsübertretungen nur die §§ 60, 61 und 62. -/
 theorem nur_60_bis_62_freiheit (b : Bestimmung) : 0 < (rahmen b).freiheitWochen ↔ b = .p60 ∨ b = .p61 ∨ b = .p62 := by
   cases b <;> decide
 
-/-- Befund: Keine Geldstrafe der §§ 60 bis 68 übersteigt 2 180 Euro. -/
+/-- Ausgewiesen (folgt aus der Definition): Keine Geldstrafe der §§ 60 bis 68 übersteigt 2 180 Euro. -/
 theorem geld_hoechstens (b : Bestimmung) : (rahmen b).geldCent ≤ 218000 := by
   cases b <;> decide
 
