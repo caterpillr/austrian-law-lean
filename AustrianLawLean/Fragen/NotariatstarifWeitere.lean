@@ -22,7 +22,8 @@ das 3,60 Euro?
 **Antwort:** Ja, nach § 25 Abs 1 Z 2 NTG sind es 3,60 Euro, wenn der Wert nicht bestimmbar ist, ohne Umsatzsteuer. -/
 theorem frage_beglaubigung : Sondertarife.beglaubigung ⟨2024, 1, 1⟩ none = some 360 := by decide
 
-/-- **Frage:** Drei Personen lassen gleichzeitig auf einem Schriftstück unterschreiben, der Wert liegt bei 2 000 Euro.
+/-- **Frage:** Drei Personen lassen 2024 gleichzeitig ihre Unterschriften auf einem Schriftstück beglaubigen, der Wert liegt
+bei 2 000 Euro.
 Zahlen sie dreimal die volle Gebühr?
 **Antwort:** Nein, die zweite und dritte Unterschrift kosten nur die Hälfte (§ 25 Abs 2): 6,90 Euro für die erste,
 zusammen 13,80 Euro. Das setzt voraus, dass erst die Summe auf 10 Cent aufgerundet wird. -/

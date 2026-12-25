@@ -111,3 +111,11 @@ Keine Rechtsauskunft.
 | 3 (unmögliche Zeiten) | `zeitgebuehrAus` gibt `none`, `nachtzeit` ab Minute 1440 `offen`. |
 | 3 (Satznamen) | `wertgebuehr_nur_bei_beurkundung` für alle anderen Tätigkeiten bewiesen; Satz umbenannt in `mehrere_geschaefte_ohne_eigene`. |
 | 4 | Doppelter Name, Prozentangabe, Nummer der Novelle und Dokumentationen berichtigt; `pensionierung_kein_verschulden` ausgewiesen. |
+
+## Nachtrag der Schlussprüfung
+
+* Alle Tarifbeträge und Rahmen der §§ 18 Abs 2 bis 25 mit einer unabhängigen Auswertung der Anmerkungen im RIS verglichen: keine
+  Abweichung außer der ausgewiesenen Lesart zu § 20 Abs 2 Z 7 und Z 8.
+* Die zitierten Rechtssätze im RIS gelesen. RS0071102 lässt die an der Tätigkeit teilnehmenden und interessierten Personen haften;
+  das steht jetzt in der Spannung zu § 12 (Ergebnis bleibt `offen`).
+* § 14 Abs 1 Satz 2 und Abs 3 unter „Nicht modelliert“ ergänzt; drei Fragen klarer gefasst.

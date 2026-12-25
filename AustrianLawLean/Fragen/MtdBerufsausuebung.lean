@@ -43,10 +43,10 @@ theorem frage_geheimnis : Ausuebung.verletztVerschwiegenheit ⟨false, .nein, .n
 theorem frage_logopaedie : Ausuebung.logopaedieAusgenommen ⟨2035, 2, 1⟩ Ausuebung.musterLogopaedie = some false := by decide +kernel
 
 /-- **Frage:** Ihre ausländische Ausbildung in Physiotherapie unterscheidet sich wesentlich von der österreichischen. Ihre
-    Qualifikation ist keine nach Art 11 lit b der Richtlinie. Können Sie wählen, ob Sie einen Lehrgang oder eine Prüfung machen?
-    Ihre Qualifikation ist auch keine nach lit a.
+    Qualifikation liegt höher als Art 11 lit a und lit b der Richtlinie 2005/36/EG. Können Sie wählen, ob Sie einen Lehrgang oder
+    eine Prüfung machen?
     **Antwort:** Ja. Außer bei einer Qualifikation nach lit b steht Ihnen die Wahl zu (§ 44 Abs 4 MTD-Gesetz 2024). Bei lit a
-    kann die Behörde auch beides verlangen; angenommen ist hier ein höheres Niveau. -/
+    kann die Behörde auch beides verlangen. -/
 theorem frage_wahl : Anerkennung.ausgleich .ja .hoeher = .bedingung ⟨true, false⟩ := by decide
 
 /-- **Frage:** Sie haben die Eignungsprüfung zweimal nicht bestanden. Dürfen Sie noch einmal antreten?
@@ -55,9 +55,9 @@ theorem frage_wahl : Anerkennung.ausgleich .ja .hoeher = .bedingung ⟨true, fal
 theorem frage_antritt : Anerkennung.antrittZulaessig 2 = true := by decide
 
 /-- **Frage:** Ihre Anerkennung als Biomedizinische Analytikerin vom 2. März 2026 steht unter der Bedingung eines
-    Anpassungslehrgangs. Dürfen Sie noch im April 2028 in der Laborassistenz arbeiten?
+    Anpassungslehrgangs. Dürfen Sie allein deshalb noch im April 2028 in der Laborassistenz arbeiten?
     **Antwort:** Nein. Diese Berechtigung gilt nur zwei Jahre ab dem Anerkennungsbescheid und ist nicht verlängerbar
-    (§ 44 Abs 12 MTD-Gesetz 2024). -/
+    (§ 44 Abs 12 MTD-Gesetz 2024). Eine andere Berechtigung, etwa nach dem MABG, ist nicht geprüft. -/
 theorem frage_laborassistenz :
     Anerkennung.assistenzAm .biomedizinischeAnalytik true ⟨2026, 3, 2⟩ ⟨2028, 4, 1⟩ .labor = some false := by decide +kernel
 

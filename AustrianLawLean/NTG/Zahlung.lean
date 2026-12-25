@@ -51,7 +51,8 @@ Abfrage: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, 
   Verhalten nach § 863 ABGB ein eigener Auftrag abzuleiten ist.
 * **RS0038203** (7 Ob 679/76 u. a., ECLI:AT:OGH0002:1976:RS0038203): »§ 12 NTG fingiert die Erteilung eines Auftrages auf die Teilnehmer des mit ihrem Einverständnis notariell errichteten, beurkundeten oder beglaubigten Geschäftes.«
 * **RS0071102** (4 Ob 599/74 u. a., ECLI:AT:OGH0002:1974:RS0071102): Es kommt nicht darauf an, dass ein Geschäft zustande
-  kommt.
+  kommt. Zur ungeteilten Hand haften die am Geschäft beteiligten Personen:
+  RS0071102: »das sind alle an der vom Notar verrichteten Tätigkeit teilnehmenden und daran interessierten Personen«.
 * **RS0070813** (3 Ob 530/81, ECLI:AT:OGH0002:1981:RS0070813): »§ 12 NTG berührt das Recht der Zahlungspflichtigen, im Verhältnis zueinander eine Vereinbarung über die Entrichtung der Gebühren zu treffen, nicht.«
 * **RS0070820** (6 Ob 636/88, ECLI:AT:OGH0002:1988:RS0070820): Der Notar darf eine Urkunde zurückbehalten, wenn die für ihre
   Verfassung oder Erwirkung aufgelaufenen Gebühren nicht bezahlt sind, nicht aber wegen Gebühren anderer Tätigkeiten.
@@ -67,7 +68,8 @@ Abfrage: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, 
 errichteten, beurkundeten oder beglaubigten Geschäftes“ (`NOR12029178`).
 
 **Rechtsprechung:** OGH RS0111364 (2 Ob 166/97v, 6 Ob 88/23v): »Unter dem Begriff "Teilnehmer" im Sinn des § 12 NTG werden alle jene Personen verstanden, die dem Notar ausdrücklich einen Auftrag erteilt haben«, dazu schlüssige Auftraggeber.
-RS0038203 (7 Ob 679/76 u. a.) spricht dagegen von einem fingierten Auftrag der Teilnehmer.
+RS0038203 (7 Ob 679/76 u. a.) spricht dagegen von einem fingierten Auftrag der Teilnehmer, und RS0071102 (4 Ob 599/74 u. a.)
+lässt alle teilnehmenden und interessierten Personen haften.
 
 **Modell:** Ohne eigenen Auftrag (ausdrücklich oder schlüssig) ist die Haftung eines einverstandenen Teilnehmers
 `offen` (`teilnehmer_ohne_auftrag_offen`).
@@ -77,6 +79,8 @@ RS0038203 (7 Ob 679/76 u. a.) spricht dagegen von einem fingierten Auftrag der T
 * § 15 (Verzeichnis), § 16 Abs 2 (Vorschuss) und § 17 (gütliche Vermittlung): Ordnungs- und Verfahrensvorschriften
   ohne eigene Rechnung. § 16 Abs 1 („Die §§ 8, 9, 11 bis 15 und 17 gelten sinngemäß für den Ersatzanspruch nach § 10“,
   `NOR12029182`) ist nur mit der Aufrundung nach § 11 umgesetzt.
+* § 14 Abs 1 Satz 2 (Empfang noch offener Gebühren für den substituierten Notar) und Abs 3 (sinngemäße Geltung nach dem
+  Ende der Substitution): Befugnisse ohne eigene Rechnung.
 * §§ 35 bis 37 (Verordnungsermächtigung, Übergang, Vollziehung); § 35 zweiter Satz (Aufrundung) steckt in
   `Sondertarife.zuschlag_2023_stimmt`.
 * § 31 außerhalb Wiens (es gilt § 30).
