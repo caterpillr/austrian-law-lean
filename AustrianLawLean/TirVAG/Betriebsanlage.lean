@@ -86,12 +86,16 @@ def naechsteRechtzeitig (letzte : Option Datum) (verkuerzt : Option Nat) (tag : 
   if Datum.le fassung tag then
     match letzte with
     | none => none
-    | some l => some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate l (abstandMonate verkuerzt)) tag)
+    | some l =>
+      let ende := Datum.plusMonate l (abstandMonate verkuerzt)
+      some (if Datum.lt ende fassung then .nein else rechtzeitigMitOderOhneVerschiebung ende tag)
   else none
 
 /-- § 13 Abs 2: Kontrolliert das Prüforgan am Tag `tag` die Behebung eines am Tag `festgestellt` festgestellten Mangels rechtzeitig? -/
 def nachkontrolleRechtzeitig (festgestellt tag : Datum) : Option Wertung :=
-  if Datum.le fassung festgestellt then some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage festgestellt 28) tag) else none
+  if Datum.le fassung festgestellt && Datum.le festgestellt tag then
+    some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage festgestellt 28) tag)
+  else none
 
 /-- § 14 Abs 1: Muss der Veranstalter die Anlage sofort außer Betrieb nehmen? -/
 def ausserBetriebZuNehmen (stichtag : Datum) (erheblichBeeintraechtigt erkanntOderGeprueft : Wertung) : Option Wertung :=
@@ -134,6 +138,7 @@ theorem zwei_jahre_grenzen :
     naechsteRechtzeitig (some { jahr := 2025, monat := 6, tag := 15 }) (some 36) { jahr := 2027, monat := 6, tag := 16 } = some .nein ∧
     naechsteRechtzeitig (some { jahr := 2025, monat := 6, tag := 12 }) none { jahr := 2027, monat := 6, tag := 14 } = some .offen ∧
     naechsteRechtzeitig none none beispielTag = none ∧
+    naechsteRechtzeitig (some { jahr := 1990, monat := 1, tag := 1 }) none beispielTag = some .nein ∧
     naechsteRechtzeitig (some { jahr := 2012, monat := 1, tag := 1 }) none { jahr := 2014, monat := 1, tag := 30 } = none := by
   decide +kernel
 
@@ -141,6 +146,7 @@ theorem zwei_jahre_grenzen :
 theorem nachkontrolle_grenzen :
     nachkontrolleRechtzeitig { jahr := 2027, monat := 5, tag := 18 } beispielTag = some .ja ∧
     nachkontrolleRechtzeitig { jahr := 2027, monat := 5, tag := 18 } { jahr := 2027, monat := 6, tag := 16 } = some .nein ∧
+    nachkontrolleRechtzeitig { jahr := 2027, monat := 5, tag := 18 } { jahr := 1999, monat := 1, tag := 1 } = none ∧
     nachkontrolleRechtzeitig { jahr := 2014, monat := 1, tag := 30 } { jahr := 2014, monat := 2, tag := 1 } = none := by
   decide +kernel
 

@@ -108,7 +108,7 @@ def spielVerboten (stichtag : Datum) (erwerbsmaessig vermoegenswert : Bool) (ger
 /-- § 26a Abs 2: Meldet sich die Person am Tag `meldung` rechtzeitig, damit der Gegenstand nicht verfällt? Läuft der Monat in die
 COVID-19-Fristenunterbrechung 2020 (22. März bis 30. April), ist die Antwort `offen` (Annahme 5). -/
 def meldungRechtzeitig (kundmachung meldung : Datum) : Option Wertung :=
-  if Datum.le fassung26a kundmachung then
+  if Datum.le fassung26a kundmachung && Datum.le kundmachung meldung then
     some (if Datum.le { jahr := 2020, monat := 2, tag := 22 } kundmachung && Datum.le kundmachung { jahr := 2020, monat := 4, tag := 30 }
       then .offen else rechtzeitigAvgOderArt5 (Datum.plusMonate kundmachung 1) meldung)
   else none
@@ -176,6 +176,7 @@ theorem warenausspielung_grenze :
 theorem meldefrist_grenzen :
     meldungRechtzeitig { jahr := 2027, monat := 5, tag := 15 } beispielTag = some .ja ∧
     meldungRechtzeitig { jahr := 2027, monat := 5, tag := 15 } { jahr := 2027, monat := 6, tag := 16 } = some .nein ∧
+    meldungRechtzeitig { jahr := 2027, monat := 5, tag := 15 } { jahr := 1999, monat := 6, tag := 1 } = none ∧
     meldungRechtzeitig { jahr := 2019, monat := 12, tag := 31 } { jahr := 2020, monat := 1, tag := 2 } = none ∧
     meldungRechtzeitig { jahr := 2020, monat := 2, tag := 21 } { jahr := 2020, monat := 3, tag := 20 } = some .ja ∧
     meldungRechtzeitig { jahr := 2020, monat := 2, tag := 22 } { jahr := 2020, monat := 3, tag := 1 } = some .offen ∧
