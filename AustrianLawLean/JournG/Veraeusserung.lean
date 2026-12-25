@@ -112,8 +112,8 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §8"` (6 Treffer) und `"Jour
 * Das „für die Kündigungsfrist entfallenden Entgelt“ (§ 8 Abs 2) und die Berechnung des Jahresentgelts (Bestandteile, Sachbezüge).
 * Die gesamtschuldnerische Haftung von Erwerber und Veräußerer (§ 9), die Rechte nach § 8 Abs 4, die Schädigungsabsicht des
   Veräußerers (RS0063055), die Anrechnung nach RS0028300, Konkurs (RS0063062, RS0063083 nur in `Kuendigung`).
-* Zusammensetzung und Verfahren des Schiedsgerichts (§ 12 Abs 1 bis 3, vier Schiedsrichter und ein Obmann, der Mitglied der
-  Nationalversammlung sein muss) und die ZPO-Verweisung; ob die Wertungen des § 11 vorliegen.
+* Zusammensetzung des Schiedsgerichts und Mutwillensstrafe (§ 12 Abs 1 bis 3): siehe `JournG.Arbeitsvertrag`; nicht die
+  Mitgliedschaft des Obmanns in der Nationalversammlung und die ZPO-Verweisung; ob die Wertungen des § 11 vorliegen.
 * Was „Veräußerung“ und „Zeitungsunternehmung“ im Einzelfall sind (RS0063021, siehe `Kuendigung`), und die Frage der Kenntnis
   des Redakteurs („Kenntnis erlangt haben mußte“): Das Datum der Kenntnis ist Eingabe.
 
