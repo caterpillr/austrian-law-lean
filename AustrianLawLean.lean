@@ -1539,11 +1539,17 @@ import AustrianLawLean.FinStrG.Zusammentreffen
 import AustrianLawLean.FinStrG.Zustaendigkeit
 import AustrianLawLean.Fischerei
 import AustrianLawLean.Fischerei.Altersgrenze
+import AustrianLawLean.FLAG.Anspruchsberechtigte
+import AustrianLawLean.FLAG.Ausland
 import AustrianLawLean.FLAG.BeitragLandwirtschaft
 import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Freiwilligendienst
 import AustrianLawLean.FLAG.Kalender
+import AustrianLawLean.FLAG.Mehrkindzuschlag
+import AustrianLawLean.FLAG.Rueckforderung
+import AustrianLawLean.FLAG.Schulfahrtbeihilfe
+import AustrianLawLean.FLAG.Waisen
 import AustrianLawLean.FlexKapGG.Anteile
 import AustrianLawLean.FlugAbgG.Abgabe
 import AustrianLawLean.FlugAbgG.AbgabeAllaussagen
@@ -1605,6 +1611,7 @@ import AustrianLawLean.Fragen.AStGStellen
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufenthalt
 import AustrianLawLean.Fragen.Aufzuege
+import AustrianLawLean.Fragen.Aufzugsbetrieb
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.Fragen.Auslegungsquellen
@@ -1680,6 +1687,7 @@ import AustrianLawLean.Fragen.Fahrpruefung
 import AustrianLawLean.Fragen.Fahrregeln
 import AustrianLawLean.Fragen.FairesVerfahren
 import AustrianLawLean.Fragen.Familie
+import AustrianLawLean.Fragen.FamilienbeihilfeAnspruch
 import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
@@ -2043,6 +2051,7 @@ import AustrianLawLean.Fragen.WohnbaufoerderungVier
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
+import AustrianLawLean.Fragen.WWFSGMietzins
 import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zeugengebuehr
@@ -2770,7 +2779,9 @@ import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich
 import AustrianLawLean.KSVFG.Anspruch
 import AustrianLawLean.KSVFG.Zuschuss
+import AustrianLawLean.KtnAG.Betrieb
 import AustrianLawLean.KtnAG.Pruefung
+import AustrianLawLean.KtnAG.Sicherheitspruefung
 import AustrianLawLean.KtnAGO.Gemeinderat
 import AustrianLawLean.KtnAGO.Sitzung
 import AustrianLawLean.KtnBiWG.Bienenstand
@@ -3046,7 +3057,9 @@ import AustrianLawLean.NO.VerwahrungUndPflichten
 import AustrianLawLean.NO.VollstreckbarerNotariatsakt
 import AustrianLawLean.NO.Wirkungskreis
 import AustrianLawLean.NO.ZentraleRegister
+import AustrianLawLean.NOeAufzO.Betrieb
 import AustrianLawLean.NOeAufzO.Pruefung
+import AustrianLawLean.NOeAufzO.Sicherheitspruefung
 import AustrianLawLean.NOeBestG.Fristen
 import AustrianLawLean.NOeBO.Querschnitt
 import AustrianLawLean.NOeBuG.Ausschank
@@ -3837,7 +3850,9 @@ import AustrianLawLean.TGVG.Pflichten
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
+import AustrianLawLean.TirAufzHG.Betrieb
 import AustrianLawLean.TirAufzHG.Pruefung
+import AustrianLawLean.TirAufzHG.Sicherheitspruefung
 import AustrianLawLean.TirAWG.Feststellung
 import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirBWG.Bienenstand
@@ -4559,8 +4574,11 @@ import AustrianLawLean.WTBG.Berufsberechtigung
 import AustrianLawLean.WTBG.Disziplinar
 import AustrianLawLean.WWBG.Wohnbeihilfe
 import AustrianLawLean.WWFSG.Beguenstigte
+import AustrianLawLean.WWFSG.Darlehenskuendigung
 import AustrianLawLean.WWFSG.Eigenmittelersatz
 import AustrianLawLean.WWFSG.Finanzierungsbeitrag
+import AustrianLawLean.WWFSG.Mietzins
+import AustrianLawLean.WWFSG.Veraeusserung
 import AustrianLawLean.ZaDiG.NichtAutorisiert
 import AustrianLawLean.ZDG.Aufschub
 import AustrianLawLean.ZDG.Dauer
