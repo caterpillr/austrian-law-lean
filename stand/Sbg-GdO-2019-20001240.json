@@ -26,12 +26,16 @@
       "land": "Salzburg",
       "art": "§",
       "nummer": "30",
-      "dokumentnummer": "LSB40023445",
-      "hash": "sha256:d344d1c84b59d1de055ebb8e639582c6273bdcbd3a7bcdbd3dee75672a51fe68",
+      "dokumentnummer": "LSB40032154",
+      "hash": "sha256:4f0e09a68fbc221fc39ef031b48b9009b68e5f0c01d612ace1ed3d520e7f4c15",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-21",
+      "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/SbgGO/Gemeinderat.lean"
+        "AustrianLawLean/SbgGO/Gemeinderat.lean",
+        "AustrianLawLean/SbgGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LSB40023445"
       ]
     },
     {
@@ -60,6 +64,20 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/SbgGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg GO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40023447",
+      "hash": "sha256:962e504f36631cfd9d35578d4a8356f89c67f24594c02738e31fe29fc84a249d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Sitzung.lean"
       ]
     }
   ]

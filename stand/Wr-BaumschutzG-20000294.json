@@ -16,9 +16,13 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
-        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean",
+        "AustrianLawLean/WrBaumSchG/Ersatz.lean"
       ],
-      "land": "Wien"
+      "land": "Wien",
+      "historisch": [
+        "LWI40005406"
+      ]
     },
     {
       "kurz": "Wr. BaumschutzG",
@@ -28,12 +32,16 @@
       "dokumentnummer": "LWI40016883",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrBaumSchG/Abgabe.lean",
         "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
       ],
       "land": "Wien",
       "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026, Einheitssatz 5.230 Euro) im RIS kundgemacht; in WrBaumSchG/Bewilligung nachgezogen (einheitssatz), GemeindeAbg/Ausgleichsabgaben nimmt den Einheitssatz als Eingabe und zitiert den Wortlaut bis 31. 12. 2026.",
       "bekannt": [
         "LWI40018471"
+      ],
+      "historisch": [
+        "LWI40005409"
       ]
     },
     {
@@ -62,7 +70,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+        "AustrianLawLean/WrBaumSchG/Schutz.lean",
+        "AustrianLawLean/WrBaumSchG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LWI40005401"
       ]
     },
     {
@@ -90,7 +102,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean",
+        "AustrianLawLean/WrBaumSchG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LWI40005404"
       ]
     },
     {
@@ -104,7 +120,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean",
+        "AustrianLawLean/WrBaumSchG/Verfahren.lean"
       ]
     },
     {
@@ -119,7 +136,11 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/WrBaumSchG/Bewilligung.lean",
+        "AustrianLawLean/WrBaumSchG/Ersatz.lean",
         "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ],
+      "historisch": [
+        "LWI40005407"
       ]
     },
     {
@@ -147,8 +168,102 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WrBaumSchG/Strafen.lean"
+        "AustrianLawLean/WrBaumSchG/Strafen.lean",
+        "AustrianLawLean/WrBaumSchG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LWI40013206"
       ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40005408",
+      "hash": "sha256:17242441dab528735042186800abc2916e8aaf39774852dd3e32d036350a08bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Ersatz.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LWI40005410",
+      "hash": "sha256:c050e43a9af3414261da93524cf023db4a6bd4297a46c9e537ea115eeaf58fc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Ersatz.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40005411",
+      "hash": "sha256:af7c249ff01456588896217b0cba2c44d37f8100290af475562f60d0c382f8ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Verfahren.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40016884",
+      "hash": "sha256:2b9c547e9a327a316bd141ad4a1b316b7613a40a204f54403d76853fcf7509c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Abgabe.lean",
+        "AustrianLawLean/WrBaumSchG/Ersatz.lean"
+      ],
+      "land": "Wien",
+      "historisch": [
+        "LWI40005416"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40005417",
+      "hash": "sha256:5e82c08f97d4078dc7bb1db2d4149c9022acd70528f19be2661c9465571fdd1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Verfahren.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40016886",
+      "hash": "sha256:f6c4edfef2b6f922357b21a2c630174d39331dbe51ef2587432df9e7573cb650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Abgabe.lean",
+        "AustrianLawLean/WrBaumSchG/Ersatz.lean",
+        "AustrianLawLean/WrBaumSchG/Verfahren.lean"
+      ],
+      "land": "Wien"
     }
   ]
 }
