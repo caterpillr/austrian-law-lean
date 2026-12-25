@@ -39,7 +39,7 @@ Person, die ein solches Abbruchvorhaben veranlasste, hatte zu melden; das rechne
 
 ## Nicht modelliert
 
-Die Ausnahmen vom Abholbereich (§ 6 Abs 1 Z 1 bis 10, Abs 2), die Inhalte der Abfallordnung, die Genehmigung nach § 6 Abs 5 und 6 (Übergang 2009), die Befristung der Genehmigungen auf höchstens fünf Jahre und der Verlängerungsantrag sechs Monate vor Ablauf (§ 6 Abs 7), die Berechnung der Beiträge
+Die Ausnahmen vom Abholbereich (§ 6 Abs 1 Z 1 bis 10, Abs 2), die Inhalte der Abfallordnung, die Genehmigung nach § 6 Abs 5 und 6 (Übergang 2009), die Befristung der Genehmigungen auf höchstens fünf Jahre und die Regeln zum Verlängerungsantrag (§ 6 Abs 7), die Berechnung der Beiträge
 (§ 18 Abs 2 bis 9), die Meldung der Gemeinde nach § 21 Abs 1 als Frist („unverzüglich“) und die Meldung der Sammlung sperriger Abfälle (§ 5 Abs 6).
 -/
 
