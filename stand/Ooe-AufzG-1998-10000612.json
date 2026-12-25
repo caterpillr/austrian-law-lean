@@ -31,10 +31,71 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/OoeAufzG/Pruefung.lean",
-        "AustrianLawLean/Fragen/Aufzuege.lean"
+        "AustrianLawLean/Fragen/Aufzuege.lean",
+        "AustrianLawLean/OoeAufzG/Betrieb.lean",
+        "AustrianLawLean/OoeAufzG/Pruefung.lean"
       ],
       "notiz": "Abs 1 zitiert (Verordnungsvorbehalt, Betrauung des Aufzugsprüfers, kürzere Zeiträume im Einzelfall); Fassung gültig ab 01.01.1999"
+    },
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40023729",
+      "hash": "sha256:3c4b5641cd41b8a30fffc6b65236d0466dca1e26b9ade1fd9fbce461c78bee18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 1, 2, 4"
+    },
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO12009082",
+      "hash": "sha256:80fdbb3ef22aa4cc45bb04d164d2b2ae5943fd542efdb9cc73310dac120423fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 1 und 4"
+    },
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO12009086",
+      "hash": "sha256:b802772d7b974fafac98105ff6f7737f0fc2ebc5e46876608f6f57151b1f2d1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Betrieb.lean"
+      ],
+      "notiz": "Übertragung der Verantwortlichkeit"
+    },
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40009924",
+      "hash": "sha256:c1bc2a7d8ddb243ad23cae6045b824e00746d6446ad19a71fbac2c841a474a60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 1 bis 3"
     }
   ]
 }

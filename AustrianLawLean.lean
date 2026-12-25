@@ -2662,9 +2662,13 @@ import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.KommStG.Kommunalsteuer
 import AustrianLawLean.KommStG.SteuerAllaussagen
 import AustrianLawLean.KOVG.Anspruch
+import AustrianLawLean.KOVG.Leistungsbetrag
 import AustrianLawLean.KOVG.Minderung
+import AustrianLawLean.KOVG.Pflegezulage
 import AustrianLawLean.KOVG.Rente
 import AustrianLawLean.KOVG.RenteAllaussagen
+import AustrianLawLean.KOVG.Schwerstbeschaedigt
+import AustrianLawLean.KOVG.Zusatzrente
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
@@ -3013,7 +3017,9 @@ import AustrianLawLean.OeZG.Landesverbund
 import AustrianLawLean.OeZG.Offenhaltezeiten
 import AustrianLawLean.OFG.Anspruch
 import AustrianLawLean.OFG.Leistungen
+import AustrianLawLean.OoeAufzG.Betrieb
 import AustrianLawLean.OoeAufzG.Pruefung
+import AustrianLawLean.OoeAufzG.Sicherheitspruefung
 import AustrianLawLean.OoeAWG.Anzeige
 import AustrianLawLean.OoeAWG.Sammlung
 import AustrianLawLean.OoeAWG.Strafen
@@ -4392,7 +4398,9 @@ import AustrianLawLean.WMG.Mietbeihilfe
 import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WMG.MindeststandardsAllaussagen
 import AustrianLawLean.WMG.Zeitreihe
+import AustrianLawLean.WrAufzG.Betrieb
 import AustrianLawLean.WrAufzG.Pruefung
+import AustrianLawLean.WrAufzG.Sicherheitspruefung
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
