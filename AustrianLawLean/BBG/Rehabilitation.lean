@@ -47,18 +47,20 @@ beantworten keinen Fall vor dem 1. 1. 2003 (§ 7).
 * @nicht-modelliert p4/abs2/satz1: Vorsorge für unverzügliche Einleitung.
 * @nicht-modelliert p4/abs2/satz2: Mitteilungspflicht des unzuständigen Trägers.
 * @nicht-modelliert p4/abs3: Prüfpflichten des zuständigen Trägers (berufliche und soziale Rehabilitation).
-* @nicht-modelliert p6/t1/satz2: „Im übrigen ist nach § 4 Abs. 2 vorzugehen.“ (Verweis, hier `traegerFuer`).
+* @nicht-modelliert p6/t1/satz2: „Im übrigen ist nach § 4 Abs. 2 vorzugehen.“ (Verweis; § 4 Abs 2 steht in `giltAls` und `dringlich`).
 * @nicht-modelliert p7/abs3: Zusammenwirken von Sozialversicherung, Bundesamt und AMS; das Ausmaß folgt aus Vereinbarungen.
 * §§ 2, 3 und 5 (Koordinierungspflicht, Liste der Träger, Gesamtplan und Teamberatung).
 
 ## Annahmen
 
-Die Zuständigkeit selbst richtet sich nach den Fachgesetzen (§ 3 Abs 2) und ist Eingabe.
+Die Zuständigkeit selbst richtet sich nach den Fachgesetzen (§ 3 Abs 2) und ist Eingabe. Die Einträge einer Liste von Trägern
+betreffen dieselbe, also gleichartige Maßnahme oder Leistung (§ 7 Abs 1 Satz 2). Erfasst ist Ermessen nach § 301 Abs 1 ASVG
+(Pensionsversicherung); ob anderes Ermessen (etwa § 154a ASVG) ebenso zählt, ist offen und nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 6 und 7 BBG: Rehabilitationsträger, Zuständigkeit und Kostentragung | `antrag_beim_falschen_traeger`
+-- Modultabelle: §§ 4, 6 und 7 BBG: Rehabilitationsträger, Zuständigkeit und Kostentragung | `mit_anspruch_dabei`
 
 namespace AustrianLawLean.BBG.Rehabilitation
 
@@ -83,6 +85,7 @@ structure Antrag where
 /-- § 4 Abs 2 Satz 3: Der Antrag gilt als beim zuständigen Träger am Tag der Einbringung eingebracht. @key p4/abs2/satz3 -/
 def giltAls (a : Antrag) : Nat × Datum := (a.zustaendig, a.tag)
 
+/-- Entfaltet die Definition. -/
 theorem antrag_beim_falschen_traeger (e z : Nat) (t : Datum) : giltAls ⟨e, z, t⟩ = giltAls ⟨z, z, t⟩ := rfl
 
 example : giltAls ⟨3, 1, ⟨2026, 2, 2⟩⟩ = (1, ⟨2026, 2, 2⟩) := by decide
@@ -112,7 +115,7 @@ structure Traeger where
 def gleichAnspruch (t : Traeger) : Bool := t.anspruch || t.ermessen
 
 /-- § 7 Abs 1 Satz 1 und 2: Die zur Kostentragung vorrangigen Träger; mehrere tragen die Kosten einvernehmlich. Eine leere Liste
-    heißt: § 7 Abs 1 bestimmt keinen. @key p7/abs1/satz1 p7/abs1/satz2 -/
+    heißt: § 7 Abs 1 bestimmt keinen. Alle Einträge betreffen dieselbe Maßnahme (Annahme). @key p7/abs1/satz1 p7/abs1/satz2 -/
 def kostentraeger (ts : List Traeger) : List Nat := (ts.filter gleichAnspruch).map (·.id)
 
 theorem ermessen_wie_anspruch : kostentraeger [⟨1, false, false⟩, ⟨2, false, true⟩] = [2] := by decide

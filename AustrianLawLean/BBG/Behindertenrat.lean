@@ -35,13 +35,15 @@ Abgefragt am 25. 12. 2026: zu § 50 BBG (Zuwendung an den Verein) keine Entschei
 ## Befunde
 
 * **Die Bestätigung des Wirtschaftsprüfers ist bis zum 30. Juni fällig; fällt er auf einen freien Tag, ist offen, ob sich die
-  Frist verschiebt (`bestaetigung_sonntag`).**
+  Frist verschiebt (`bestaetigung_samstag`).**
 * **Zinsen laufen mit drei Prozentpunkten über dem Basiszinssatz (`zinssatz_ueber_basis`).**
 
 ## Geltungsbeginn
 
 § 50 Abs 1 rückwirkend seit 1. Jänner 2024 (§ 54 Abs 26 BBG), die übrigen Absätze seit 19. Juli 2024 (§ 54 Abs 25). Vor 2024
-antwortet `betrag` mit `none`; die Frist 30. Juni ist ab dem Mittelverwendungsjahr 2024 modelliert.
+antwortet `betrag` mit `none`; die Frist 30. Juni ist ab dem Mittelverwendungsjahr 2024 modelliert. `rueckzahlungCent` und
+`zinssatzBp` geben nur die Fassung seit 19. Juli 2024 wieder; bis dahin war nach § 50 Abs 2 auch bei verletzten übernommenen
+Verpflichtungen zurückzuzahlen (`NOR40263951`).
 
 ## Nicht modelliert
 
@@ -58,7 +60,7 @@ Der Basiszinssatz steht in Basispunkten und kann negativ sein. Der Anpassungsfak
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 50 BBG: Mittel für den Österreichischen Behindertenrat | `bestaetigung_sonntag`, `zinssatz_ueber_basis`
+-- Modultabelle: § 50 BBG: Mittel für den Österreichischen Behindertenrat | `bestaetigung_samstag`, `zinssatz_ueber_basis`
 
 namespace AustrianLawLean.BBG.Behindertenrat
 
@@ -78,7 +80,7 @@ def bestaetigungRechtzeitig (mittelJahr : Nat) (vorlage : Datum) : Option Wertun
   else some (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ⟨mittelJahr + 1, 6, 30⟩ vorlage)
 
 /-- Der 30. Juni 2029 ist ein Samstag: der Montag danach ist offen. -/
-theorem bestaetigung_sonntag : bestaetigungRechtzeitig 2028 ⟨2029, 6, 30⟩ = some .ja ∧
+theorem bestaetigung_samstag : bestaetigungRechtzeitig 2028 ⟨2029, 6, 30⟩ = some .ja ∧
     bestaetigungRechtzeitig 2028 ⟨2029, 7, 2⟩ = some .offen ∧ bestaetigungRechtzeitig 2028 ⟨2029, 7, 3⟩ = some .nein ∧
     bestaetigungRechtzeitig 2023 ⟨2024, 6, 30⟩ = none := by decide +kernel
 

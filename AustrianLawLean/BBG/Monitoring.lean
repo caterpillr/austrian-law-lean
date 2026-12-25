@@ -111,17 +111,24 @@ def stellvertreterGenug (n : Nat) : Bool := decide (1 ≤ n)
 example : gewaehlt 4 3 = true ∧ gewaehlt 3 3 = false ∧ stellvertreterGenug 0 = false ∧ stellvertreterGenug 1 = true := by decide
 
 /-- § 13j Abs 4 Satz 2: Abwahl mit Zweidrittelmehrheit. Ob der Anteil von den abgegebenen Stimmen oder allen stimmberechtigten
-    Mitgliedern zählt, sagt der Text nicht: `ja`, wenn beide Zählweisen erreicht sind, `nein`, wenn keine, sonst `offen`.
-    @key p13j/abs4/satz2 -/
-def abgewaehlt (dafuer abgegeben mitglieder : Nat) : Wertung :=
-  if 2 * mitglieder ≤ 3 * dafuer then .ja else if 2 * abgegeben ≤ 3 * dafuer then .offen else .nein
+    Mitgliedern zählt, sagt der Text nicht: `ja`, wenn beide Zählweisen erreicht sind, `nein`, wenn keine oder gar keine Stimme dafür
+    ist, sonst `offen`. `none` bei unmöglichen Zahlen. @key p13j/abs4/satz2 -/
+def abgewaehlt (dafuer abgegeben mitglieder : Nat) : Option Wertung :=
+  if abgegeben < dafuer ∨ mitglieder < abgegeben then none
+  else some (if dafuer = 0 then .nein
+    else if 2 * mitglieder ≤ 3 * dafuer then .ja else if 2 * abgegeben ≤ 3 * dafuer then .offen else .nein)
 
-theorem abwahl_offen_band : abgewaehlt 4 6 7 = .offen ∧ abgewaehlt 5 6 7 = .ja ∧ abgewaehlt 3 6 7 = .nein := by decide
+theorem abwahl_offen_band : abgewaehlt 4 6 7 = some .offen ∧ abgewaehlt 5 6 7 = some .ja ∧ abgewaehlt 3 6 7 = some .nein ∧
+    abgewaehlt 0 0 7 = some .nein ∧ abgewaehlt 5 4 7 = none := by decide
 
-/-- Wer zwei Drittel aller Mitglieder hat, hat auch zwei Drittel der abgegebenen (wenn höchstens alle abstimmen). -/
-theorem abwahl_ja_auch_abgegeben (d a m : Nat) (h : 2 * m ≤ 3 * d) (ha : a ≤ m) :
-    abgewaehlt d a m = .ja ∧ 2 * a ≤ 3 * d := by
-  refine ⟨by simp [abgewaehlt, h], by omega⟩
+/-- Wer zwei Drittel aller Mitglieder hat, hat auch zwei Drittel der abgegebenen. -/
+theorem abwahl_ja_auch_abgegeben (d a m : Nat) (h : 2 * m ≤ 3 * d) (h0 : 0 < d) (hd : d ≤ a) (ha : a ≤ m) :
+    abgewaehlt d a m = some .ja ∧ 2 * a ≤ 3 * d := by
+  have h1 : ¬ (a < d ∨ m < a) := by omega
+  have h2 : d ≠ 0 := by omega
+  refine ⟨by simp [abgewaehlt, h1, h2, h], by omega⟩
+
+example : abgewaehlt 5 7 7 = some .ja := (abwahl_ja_auch_abgegeben 5 7 7 (by omega) (by omega) (by omega) (by omega)).1
 
 /-- § 13j Abs 7 Satz 1 und 3: Ende der neuen Periode: vier Jahre ab dem Ende der alten, wann immer der neue Ausschuss zusammentritt;
     `none` für Perioden vor dem 1. 1. 2018. @key p13j/abs7/satz1 p13j/abs7/satz3 -/
@@ -142,10 +149,12 @@ example : geschaeftsfuehrung true false = true ∧ geschaeftsfuehrung true true 
 def mussEnthoben (antrag : Bool) (laengerVerhindert vernachlaessigt : Wertung) : Wertung :=
   Wertung.oder (Wertung.ofBool antrag) (Wertung.oder laengerVerhindert vernachlaessigt)
 
-/-- § 13j Abs 8 Schlussteil: Die Enthebung setzt die Anhörung des Ausschusses voraus. @key p13j/abs8/s1 -/
-def enthebungZulaessig (grund : Wertung) (angehoert : Bool) : Wertung := Wertung.und grund (Wertung.ofBool angehoert)
+/-- § 13j Abs 8 Schlussteil: Vor der Enthebung ist der Ausschuss anzuhören. Die Folge eines Verstoßes nennt der Text nicht: ohne
+    Anhörung höchstens `offen`. @key p13j/abs8/s1 -/
+def enthebungZulaessig (grund : Wertung) (angehoert : Bool) : Wertung :=
+  Wertung.und grund (if angehoert then .ja else .offen)
 
-theorem ohne_anhoerung_keine_enthebung (g : Wertung) : enthebungZulaessig g false = .nein := by cases g <;> rfl
+theorem ohne_anhoerung_nicht_gesichert (g : Wertung) : enthebungZulaessig g false ≠ .ja := by cases g <;> decide
 
 example : enthebungZulaessig (mussEnthoben true .nein .nein) true = .ja ∧ mussEnthoben false .nein .offen = .offen ∧
     mussEnthoben false .ja .nein = .ja ∧ mussEnthoben false .nein .nein = .nein := by decide
