@@ -1,11 +1,15 @@
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Baumeister99
+import AustrianLawLean.GewO.Entziehung87
 import AustrianLawLean.GewO.Erloeschen80
+import AustrianLawLean.GewO.Nichtausuebung90a
+import AustrianLawLean.GewO.RuhenUndVersicherung93
+import AustrianLawLean.GewO.Voraussetzungen8
 import AustrianLawLean.GewO.Fortbetrieb41
 import AustrianLawLean.GewO.Gastgarten76a
 import AustrianLawLean.GewO.Genehmigungspflicht74
 import AustrianLawLean.GewO.Nachtraeglich79
 import AustrianLawLean.GewO.Nebenrechte32
-import AustrianLawLean.GewO.Voraussetzungen8
 import AustrianLawLean.UStG.Kleinunternehmer
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.Maengelruege
@@ -240,6 +244,58 @@ theorem frage_tischler_malt_aus :
       ⟨.ja, 3000000, 10000000, true, 150001, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .nein ∧
     ergaenzungZulaessig ⟨2026, 12, 25⟩
       ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 12, 2⟩⟩ = some .nein := by
+  decide
+
+open GewO.Entziehung87 in
+/-- **Frage:** Sie wurden wegen Betrugs verurteilt. Verlieren Sie Ihre Gewerbeberechtigung automatisch?
+    **Antwort:** Nein. Die Verurteilung allein genügt nicht: Sie muss Sie vom Gewerbe ausschließen, und es muss zu befürchten sein, dass Sie bei der Arbeit wieder so eine Tat begehen. Trifft beides zu,
+    hat die Behörde Ihnen die Berechtigung in der Regel zu entziehen. -/
+theorem frage_verurteilung_betrug :
+    grundZ1 ⟨2026, 12, 25⟩ .ja .nein = some .nein ∧ grundZ1 ⟨2026, 12, 25⟩ .nein .ja = some .nein ∧
+    grundZ1 ⟨2026, 12, 25⟩ .ja .ja = some .ja ∧
+    entziehungFolge ⟨2026, 12, 25⟩ .z1 .nein ⟨false, false, .nein⟩ none = some .nichtAusDieserZiffer ∧
+    entziehungFolge ⟨2026, 12, 25⟩ .z1 .ja ⟨false, false, .nein⟩ none = some .muss := by
+  decide
+
+open GewO.RuhenUndVersicherung93 in
+/-- **Frage:** Sie wollen mit Ihrem Betrieb ein Jahr pausieren. Müssen Sie das melden?
+    **Antwort:** Ja. Als Versicherungsvermittler, Immobilientreuhänder, Baumeister (auch mit Teilgewerbe daraus) oder Vermögensberater zeigen Sie es vorher der Behörde an, nachträglich ist das unwirksam.
+    Alle anderen melden es binnen drei Wochen der Wirtschaftskammer. Für den Wiederbeginn gilt dasselbe. -/
+theorem frage_pause_melden :
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .versicherungsvermittler = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .immobilientreuhaender = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .vermoegensberater = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .sonstige = some .landeskammer ∧
+    -- Ruhen ab 4. Jänner 2027
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ = some .nein ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 1, 4⟩ ⟨2027, 1, 25⟩ = some .ja ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 1, 4⟩ ⟨2027, 1, 26⟩ = some .nein ∧
+    -- Wiederaufnahme am 1. Juli 2027
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 7, 1⟩ ⟨2027, 6, 30⟩ = some .ja ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 7, 1⟩ ⟨2027, 7, 2⟩ = some .nein ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 7, 1⟩ ⟨2027, 7, 22⟩ = some .ja := by
+  decide +kernel
+
+open GewO.Nichtausuebung90a in
+/-- **Frage:** In dem Lokal, das Sie vermieten wollen, ist noch der frühere Mieter mit seinem Gewerbe eingetragen. Können Sie das ändern lassen?
+    **Antwort:** Ja, als Eigentümer können Sie bei der Behörde feststellen lassen, dass dort kein Gewerbe mehr ausgeübt wird. Sie sieht vor Ort nach, und Sie müssen sie hineinlassen. Läuft ein
+    Gerichtsverfahren über die gewerbliche Nutzung des Lokals, geht der Antrag nicht. -/
+theorem frage_alter_mieter_eingetragen :
+    antragZulaessig ⟨2026, 12, 25⟩ ⟨.dinglichVerfuegungsberechtigt, true, true, false⟩ = some .zulaessig ∧
+    antragZulaessig ⟨2026, 12, 25⟩ ⟨.dinglichVerfuegungsberechtigt, true, true, true⟩ = some .gesperrt ∧
+    antragZurueckweisen ⟨2026, 12, 25⟩ .verweigert = some true := by
+  decide
+
+open GewO.Baumeister99 GewO.Nebenrechte32 in
+/-- **Frage:** Sie sind Baumeister. Dürfen Sie auch die Elektroleitungen selbst verlegen?
+    **Antwort:** Nein. Sie dürfen diese Arbeiten bei Ihrem Bau übernehmen, planen und leiten, verlegen muss sie aber ein befugter Elektrobetrieb. Kleine Ergänzungen zu Ihrer eigenen Leistung können als
+    Nebenrecht erlaubt sein. -/
+theorem frage_baumeister_elektro :
+    uebernehmenPlanenLeiten ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
+    ausfuehrungsrecht ⟨2026, 12, 25⟩ .anderes true = some .ueberBefugte ∧
+    ergaenzungZulaessig ⟨2026, 12, 25⟩
+      ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .ja := by
   decide
 
 /-! ## Gastgewerbe, Sperrstunde, Rauchfangkehrer und Inkasso -/

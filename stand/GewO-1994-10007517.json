@@ -1434,6 +1434,428 @@
       "kurz": "GewO 1994",
       "gesetzesnummer": "10007517",
       "art": "§",
+      "nummer": "84a",
+      "dokumentnummer": "NOR40172607",
+      "hash": "sha256:6ffce2f6b263f318d3f9d44d1c728adba444acd94c5af9dca1929402277386eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Unfallbetrieb84b.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84b",
+      "dokumentnummer": "NOR40177489",
+      "hash": "sha256:ddb6204ff83e6e3f4962b93ad687017f59ad4127abfecce4236d99bebe6014ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Unfallbetrieb84b.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84o",
+      "dokumentnummer": "NOR40172626",
+      "hash": "sha256:41cccc8dbd8026c8a01a1219ee62e54f846d235900b2a2a43a2642761308b138",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Unfallbetrieb84b.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84c",
+      "dokumentnummer": "NOR40172610",
+      "hash": "sha256:4016697bdc1175fc9bf1ae6dd15f1e87385ef90d6fa7718b55c237fdbd169db6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallPflichten84d.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84d",
+      "dokumentnummer": "NOR40273278",
+      "hash": "sha256:912d6954a53e99e186c4c09744e682bd893c6e0d909d6826ab21fd94175c6249",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallPflichten84d.lean"
+      ],
+      "historisch": [
+        "NOR40172611"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84e",
+      "dokumentnummer": "NOR40172612",
+      "hash": "sha256:e537a66244124f0894a6bb47b7519c861ca4e1e6b5c52bc54db235a83b69f20b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallPflichten84d.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84f",
+      "dokumentnummer": "NOR40172613",
+      "hash": "sha256:801af82ea785f9af51682369a7915533abbf987181b473e223b84383e1d22bac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallPflichten84d.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84g",
+      "dokumentnummer": "NOR40273279",
+      "hash": "sha256:fcc34c4bea636d7ef6d0f7438e610bdc937fe1168b48212488d9c7c1e8d34de9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallPflichten84d.lean"
+      ],
+      "historisch": [
+        "NOR40172615"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84h",
+      "dokumentnummer": "NOR40172619",
+      "hash": "sha256:012498f03d2ced25d37d1ea2553bb0dce3638c26b8f0705fdfd7a58826b5618b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallPflichten84d.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84i",
+      "dokumentnummer": "NOR40172620",
+      "hash": "sha256:1632888e473a4b3c2d4e55ec011b10bcf07d8ee9c12728726d011748d9dd8fb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallPflichten84d.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84j",
+      "dokumentnummer": "NOR40172621",
+      "hash": "sha256:3b99944e1db8b0b5da3a991e953b8a3df63a0f2dbab4eabc9773b277f4d5907e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallPflichten84d.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84m",
+      "dokumentnummer": "NOR40172624",
+      "hash": "sha256:c01917808c8cfe6daecb8002a058456919f26d460d9eb45c12f36aa97bf5df35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallPflichten84d.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84k",
+      "dokumentnummer": "NOR40172622",
+      "hash": "sha256:3478385331b0808a6d9ccbf82f2b8103e24a8fdae048d7e36482a7b8cf5a8c21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallInspektion84k.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84l",
+      "dokumentnummer": "NOR40194280",
+      "hash": "sha256:1c098c4fa542d8e93b52fca37184b6e4b0a59c8a03dd61339d9537485a3a7639",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallInspektion84k.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84n",
+      "dokumentnummer": "NOR40172625",
+      "hash": "sha256:2cbad49f097ae6ad6af933f7842dec1ed34fbd27e3ee70f4008a07527f9c659c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/UnfallInspektion84k.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84p",
+      "dokumentnummer": "NOR40172616",
+      "hash": "sha256:333686732b9a02dc62f7de26b9108b40eada87d73755d0700f37ac9439b13d11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/LaermUndBaustelle84q.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84q",
+      "dokumentnummer": "NOR40172617",
+      "hash": "sha256:8a7a00dc39c0fd7c566fc7acf0f6f15b3866172b72b2d5977633e990b721aa0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/LaermUndBaustelle84q.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "84r",
+      "dokumentnummer": "NOR40172618",
+      "hash": "sha256:1eaf0a02d77459cbcb6a29cf4b2716de58b032e4e024bd6f4bae04d94c445a20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/LaermUndBaustelle84q.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40140947",
+      "hash": "sha256:1424f208cd51b5d2535847b7a4546437e691eab51677451aa4e2224ed278622a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Endigung85.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40120002",
+      "hash": "sha256:c808ade6c6d64379fc267e10dae595762b952a6907aa8ed784bf85de1e58b632",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Endigung85.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR12082353",
+      "hash": "sha256:ce8e60ab367015992513b18a28fbfc0a9aa42947fd5a25685aa20ed4791a72ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Endigung85.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40032603",
+      "hash": "sha256:41d97ab7b9f95d5804af9196ed081703870ba6d2d32df1a70e893c19007870da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Endigung85.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40263414",
+      "hash": "sha256:0acac4db08f0dee3d0ec2e8c2bb19e1d8fb9aa42b6222c04d4acc5706b841c05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Entziehung87.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40150223",
+      "hash": "sha256:e02e2b37435265b1c2888826e9db605804ab94f8dc409fc94e49c8b78ae92cda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Entziehung87.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40224718",
+      "hash": "sha256:e340b8c991f6ce07840aff59a1606ec8e6d69e2e9056176039f21ba1a3308195",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Entziehung87.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40263415",
+      "hash": "sha256:dd7e89cecd5df2521cdca4f332382380c60ebda755a87cf8bec662cb0018953f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Entziehung87.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "90a",
+      "dokumentnummer": "NOR40281321",
+      "hash": "sha256:57af0e955c313d3145efdc20bb2178bc8896daf84332cd51439985b62eb4746c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nichtausuebung90a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40150224",
+      "hash": "sha256:fb8c680a54c37191dec018365335a60fab2f59daef2bc86445d5c057e5700e81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/RuhenUndVersicherung93.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40224719",
+      "hash": "sha256:50dc27b92580623eb8e35eaa00f79e15502f324ac49ee61191a615336de13bb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/RuhenUndVersicherung93.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40084840",
+      "hash": "sha256:7d3436f0fc61c006d048295abef193eb0d43cd2c6571d8dedd4be835e15c1a8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Baumeister99.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40032605",
+      "hash": "sha256:e7437e2f5406ef2002312f56c1bb25b80030f26c384aa9c37266ed40cdf80a82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Baumeister99.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40194283",
+      "hash": "sha256:2013a2bbb24c57afa3cf9109a9b70bd588fed78489efe96a866c235aadcd377a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Baumeister99.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
       "nummer": "100",
       "dokumentnummer": "NOR40263416",
       "hash": "sha256:1859efc81f3002d2501cd0df7858f789b8ae6a6a152c71a2d154b1652c121daf",
@@ -1896,6 +2318,70 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GewO/Nebenrechte32.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §86",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Endigung85.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §87",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Entziehung87.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §88",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Entziehung87.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §91",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Entziehung87.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §93",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/RuhenUndVersicherung93.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §95",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Baumeister99.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §98",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Baumeister99.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §99",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Baumeister99.lean"
       ]
     }
   ]
