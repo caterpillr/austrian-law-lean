@@ -57,6 +57,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "FamLAG 1967 §2 Abs1 litd" --geric
 ## Nicht modelliert
 
 * Die Verlängerung nach § 2 Abs 9 lit c und d (COVID-19) außer der offenen Antwort bei überschrittener Altersgrenze.
+* § 6 (Vollwaisen): § 6 Abs 2 regelt die Ansprüche volljähriger Vollwaisen mit eigenen Buchstaben.
 * Die Volljährigkeit prüfen die Funktionen nicht: Sie ist vorausgesetzt (vorher lit a).
 * Was eine Schulausbildung, Berufsausbildung oder der frühestmögliche Zeitpunkt ist (VwGH Ra 2025/16/0072: Eingabe `fruehestmoeglich`).
 * Lit l (`FLAG/Freiwilligendienst.lean`), die Lücke nach einem Lehrabschluss und die Haushaltszugehörigkeit.

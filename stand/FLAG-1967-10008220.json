@@ -53,6 +53,23 @@
       "kurz": "FLAG 1967",
       "gesetzesnummer": "10008220",
       "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40280893",
+      "hash": "sha256:9c428bb894bd3c319dd15b94748db7f84639e51e9812a405657eb0beb1b4fde4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Ausschluss.lean"
+      ],
+      "historisch": [
+        "NOR40280892"
+      ],
+      "notiz": "NOR40280892: Fassung mit der Voraussetzung ohne Grundversorgung in Abs 4 und 6, außer Kraft mit Ablauf des 16. 10. 2026; im Modell nur genannt"
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
       "nummer": "5",
       "dokumentnummer": "NOR40269644",
       "hash": "sha256:1b98f7db62364d3771c7dc7ca06cea687c1cdd20f5d823164ad15159f1fc72c1",

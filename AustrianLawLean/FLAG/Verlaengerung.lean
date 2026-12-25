@@ -52,8 +52,9 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "FamLAG 1967 §2 Abs1 litg" --geric
 * **VwGH Ro 2023/16/0020, 1. 2. 2024** (`ECLI:AT:VWGH:2024:RO2023160020.J03`): Ein Masterstudium ist gegenüber dem Bachelorstudium
   ein eigenständiges Studium; die zehn Semester der lit j zählen für dieses Studium.
 * **VwGH Ra 2023/16/0077, 28. 8. 2025** (`ECLI:AT:VWGH:2025:RA2023160077.L02`): Bei lit c ist der Zeitpunkt maßgeblich, zu dem die
-  Behinderung eintritt, die die Erwerbsunfähigkeit bewirkt, nicht der Beginn der Krankheit; an die Gutachten sind Behörde und
-  Bundesfinanzgericht nach dem Rechtssatz L01 gebunden.
+  Behinderung eintritt, die die Erwerbsunfähigkeit bewirkt, nicht der Beginn der Krankheit. Nach dem Rechtssatz L01 (Stammrechtssatz
+  zu § 6 Abs 2 lit d) sind Behörde und Bundesfinanzgericht an die Gutachten gebunden »und dürfen diese nur insoweit prüfen, ob sie
+  schlüssig und vollständig sind und im Falle mehrerer Gutachten nicht einander widersprechen«.
 
 * **VwGH Ra 2018/16/0105, 30. 1. 2020** (`ECLI:AT:VWGH:2020:RA2018160105.L01`): Die »gesetzliche Studiendauer« der lit j meint nach
   dem Rechtssatz »nicht die in § 2 Abs. 1 lit. b FLAG 1967 vorgesehene Studiendauer (einschließlich der dort normierten Toleranz- und
@@ -80,6 +81,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "FamLAG 1967 §2 Abs1 litg" --geric
 
 * Die Verlängerung wegen COVID-19 (§ 2 Abs 9), Verfahren und Bescheinigung (§ 8 Abs 6, `FLAG/Ausschluss.lean` prüft die
   erhebliche Behinderung), die Anspruchsberechtigung des Elternteils (§ 2 Abs 2, `FLAG/Familienbeihilfe.lean`).
+* § 6 (Vollwaisen): § 6 Abs 2 regelt die Ansprüche volljähriger Vollwaisen mit eigenen Buchstaben.
 * Lit d und e (`FLAG/Ueberbrueckung.lean`), lit b und h (`FLAG/Familienbeihilfe.lean`, `FLAG/Studienzeit.lean`), lit l
   (`FLAG/Freiwilligendienst.lean`).
 
@@ -138,7 +140,8 @@ structure Dienstfall where
 
 /-- § 2 Abs 1 lit g FLAG: Dienst im Monat der Vollendung des 24. Lebensjahres oder davor, im abgefragten Monat nicht im Dienst,
     Berufsausbildung nach dem Dienst, bei Studierenden in der Studiendauer; nicht für Kinder mit lit-l-Bezug vor 24, die nach § 12c ZDG
-    nicht zum Zivildienst herangezogen werden. Vor Vollendung des 24. Lebensjahres sagt lit g nichts, dann gilt lit b. -/
+    nicht zum Zivildienst herangezogen werden. Vor Vollendung des 24. Lebensjahres sagt lit g nichts, dann gilt lit b.
+    `nein` heißt nur ‚aus diesem Buchstaben nicht‘. -/
 def litG (l : Lage) (f : Dienstfall) : Option Wertung :=
   let vorher := match f.dienstBeginn with
     | none => false
@@ -160,7 +163,7 @@ structure Elternfall where
   inStudiendauer : Wertung
 
 /-- § 2 Abs 1 lit i FLAG: Berufsausbildung im Monat der Vollendung des 24. Lebensjahres, Kind bis zum Vollendungstag geboren oder an
-    diesem Tag schwanger; bei Studierenden in der Studiendauer. -/
+    diesem Tag schwanger; bei Studierenden in der Studiendauer. `nein` heißt nur ‚aus diesem Buchstaben nicht‘. -/
 def litI (l : Lage) (f : Elternfall) : Option Wertung :=
   let kind := f.schwangerAm24Geburtstag || (match f.selbstGeborenAm with
     | none => false
@@ -182,7 +185,8 @@ structure Langstudium where
 
 /-- § 2 Abs 1 lit j sublit aa bis cc FLAG: nach Vollendung des 24. Lebensjahres bis zur Vollendung des 25., längstens bis zum Monat
     des erstmöglichen Abschlusses; Studienbeginn spätestens in dem Kalenderjahr, in dem das 19. Lebensjahr vollendet wurde. Ist die
-    Studiendauer überschritten und kommt § 2 Abs 9 lit b in Betracht (ein weiteres Semester), ist das Ergebnis `offen`. -/
+    Studiendauer überschritten und kommt § 2 Abs 9 lit b in Betracht (ein weiteres Semester), ist das Ergebnis `offen`.
+    `nein` heißt nur ‚aus diesem Buchstaben nicht‘. -/
 def litJ (l : Lage) (f : Langstudium) : Option Wertung :=
   let inDerDauer := if !f.dauerUeberschritten && decide (l.monat ≤ monatVon f.erstmoeglicherAbschluss) then Wertung.ja
     else if l.covidMoeglich then .offen else .nein
@@ -202,7 +206,8 @@ structure Hilfsfall where
   inStudiendauer : Wertung
 
 /-- § 2 Abs 1 lit k FLAG: einmalig acht bis zwölf Monate vor Vollendung des 24. Lebensjahres beendet, gemeinnützige Einsatzstelle im
-    Inland, danach in Berufsausbildung; bei Studierenden in der Studiendauer. § 2 Abs 9 nennt lit k nicht. -/
+    Inland, danach in Berufsausbildung; bei Studierenden in der Studiendauer. § 2 Abs 9 nennt lit k nicht.
+    `nein` heißt nur ‚aus diesem Buchstaben nicht‘. -/
 def litK (l : Lage) (f : Hilfsfall) : Option Wertung :=
   if !(f.einmalig && f.gemeinnuetzigeEinsatzstelleImInland && decide (8 ≤ f.dauerMonate) && decide (f.dauerMonate ≤ 12) &&
       f.ende.lt (vollendungstag l.r l.geb 24) && l.ab 24) then mitAltersgrenze { l with covidMoeglich := false } 25 .nein

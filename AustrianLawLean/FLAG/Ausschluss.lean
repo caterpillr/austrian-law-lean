@@ -65,17 +65,24 @@ gezeigt).
 * § 8 Abs 6a spricht von »einem Einkommen« über der Grenze des § 5 Abs 1; das Modell nimmt den Betrag als Eingabe und entscheidet
   nicht, wie er zu ermitteln ist.
 * „gilt nicht als aufgehoben“ (§ 2 Abs 5) setzt eine vorher bestehende Haushaltszugehörigkeit voraus.
-
+* Anstaltspflege: Den Beitrag verlangt nur lit c („nicht nur vorübergehend“). Eine nur vorübergehende Anstaltspflege ist ein
+  vorübergehender Aufenthalt außerhalb der Wohnung (lit a): kein Beitrag, aber die einheitliche Wirtschaftsführung und die vorherige
+  Zugehörigkeit. Steht nicht fest, ob sie vorübergehend ist, und gehen lit a und lit c verschieden aus, ist das Ergebnis `offen`.
+* Schlussteil („Ein Kind gilt bei beiden Elternteilen als haushaltszugehörig“): `bei_beiden_eltern_zugehoerig` sagt nur etwas zu diesem
+  Satz; `nein` heißt nicht, dass das Kind zu keinem Elternteil gehört.
 * „Familienbeihilfe für ein Kind“ in Abs 5 lit c und Abs 6 ist der Betrag nach § 8 Abs 2 für das Alter dieses Kindes, ohne
   Geschwisterzuschlag und ohne den Zuschlag im August (§ 8 Abs 8).
-* Abs 10 Satz 3 nimmt „Personen“ aus; das Modell liest die Ausnahme für beide Ausschlüsse (Person und Kind).
+* Abs 10 Satz 3 nimmt „Personen“ aus, deren Kind erheblich behindert ist: Der Ausschluss der Person (Satz 1) greift dann nicht. Ob er
+  auch den Ausschluss für das Kind (Satz 2) aufhebt, sagt der Text nicht; erhält das Kind Leistungen aus der Grundversorgung, ist das
+  Ergebnis `offen`.
 * „mehr als sechs Monaten“: Die Dauer ist in vollen Monaten anzugeben, ein angefangener siebenter zählt als sieben.
 
 ## Befunde
 
 * **Allgemeiner Ausschluss erst ab Oktober 2026 (`abs10_schliesst_erst_ab_oktober_2026_aus`):** Für frühere Monate schließt § 2 Abs 10
   nicht aus. Das heißt nicht, dass Grundversorgung davor nie schadete: Für subsidiär Schutzberechtigte verlangte schon § 3 Abs 4
-  (bis 16. Oktober 2026), dass sie keine Leistungen daraus erhalten.
+  (bis 16. Oktober 2026), dass sie keine Leistungen daraus erhalten, und § 3 Abs 6 in der rückwirkend ab 1. Juli 2026 geltenden
+  Fassung (ebenfalls bis 16. Oktober 2026) verlangte das auch von Vertriebenen (`NOR40280892`).
 * **Ausgenommenes Einkommen kürzt nie (`ausgenommene_einkuenfte_kuerzen_nie`):** Einkommen außerhalb der Anspruchszeiträume,
   Lehrlingsentschädigung, Waisenpension, Ausgleichs- und Ergänzungszulage zählen nicht zur Grenze.
 
@@ -86,8 +93,9 @@ internationalem Schutz oder aus der Ukraine Vertriebene), ist nicht geprüft; ei
 
 ## Nicht modelliert
 
-* § 3 (Anspruch von Personen ohne österreichische Staatsbürgerschaft), auch die frühere Voraussetzung in § 3 Abs 4, keine Grundversorgung zu
-  erhalten.
+* § 3 (Anspruch von Personen ohne österreichische Staatsbürgerschaft), auch die früheren Voraussetzungen in § 3 Abs 4 und 6, keine
+  Grundversorgung zu erhalten.
+* § 6 (Vollwaisen): § 6 Abs 2 regelt die Ansprüche volljähriger Vollwaisen mit eigenen Buchstaben.
 * Die Feststellung des Grades der Behinderung (Einschätzungsverordnung, Bescheinigung, § 8 Abs 6), die Neufeststellung alle fünf Jahre.
 * § 2 Abs 3, 3a, 4, 7, 8 (Kindbegriff, Krisenpflege, Kosten, Ausgedinge, Mittelpunkt der Lebensinteressen), die Aufteilung bei
   gemeinsamem Haushalt (§ 2a) und die Ausschlüsse nach § 5 Abs 2 bis 4.
@@ -96,7 +104,7 @@ internationalem Schutz oder aus der Ukraine Vertriebene), ist nicht geprüft; ei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 Abs 5, 6, 10, 5 Abs 1, 8 Abs 5, 6a FLAG 1967: Haushalt, Grundversorgung, Einkommensausnahmen, erhebliche Behinderung | `abs10_schliesst_erst_ab_oktober_2026_aus`, `ausgenommene_einkuenfte_kuerzen_nie`, `anstaltspflege_grenze`
+-- Modultabelle: §§ 2 Abs 5, 6, 10, 5 Abs 1, 8 Abs 5, 6a FLAG 1967: Haushalt, Grundversorgung, Einkommensausnahmen, erhebliche Behinderung | `abs10_schliesst_erst_ab_oktober_2026_aus`, `ausgenommene_einkuenfte_kuerzen_nie`, `anstaltspflege_grenze`, `voruebergehende_anstaltspflege_ohne_beitrag`
 
 namespace AustrianLawLean.FLAG.Ausschluss
 
@@ -121,7 +129,8 @@ inductive Aufenthalt where
   | voruebergehendAuswaerts (voruebergehend : Wertung)
   /-- § 2 Abs 5 lit b: nur für die Berufsausübung, nicht für die Berufsausbildung. -/
   | zweitunterkunftBerufsausuebung (notwendig : Wertung)
-  /-- § 2 Abs 5 lit c: Anstaltspflege wegen eines Leidens oder Gebrechens, nicht nur vorübergehend; Beitrag in Cent im Monat. -/
+  /-- Anstaltspflege wegen eines Leidens oder Gebrechens: nicht nur vorübergehend nach lit c (mit Beitrag in Cent im Monat), sonst
+  ein vorübergehender Aufenthalt nach lit a (ohne Beitrag). -/
   | anstaltspflege (vorherImHaushalt leidenNichtNurVoruebergehend : Wertung) (beitragCent : Nat)
   | sonst
 
@@ -134,13 +143,25 @@ def haushaltszugehoerig (stichtag : Datum) (k : Kind) (gemeinsameWirtschaft : We
     | .voruebergehendAuswaerts w => some (gemeinsameWirtschaft.und w)
     | .zweitunterkunftBerufsausuebung w => some (gemeinsameWirtschaft.und w)
     | .anstaltspflege v g b =>
-      if stichtag.lt abBetraege then none
-      else some ((v.und g).und (Wertung.ofBool (decide (beihilfeFuerEinKindCent k ≤ b))))
+      let litA := gemeinsameWirtschaft.und v
+      let litC := v.und (Wertung.ofBool (decide (beihilfeFuerEinKindCent k ≤ b)))
+      match g with
+      | .nein => some litA
+      | .ja => if stichtag.lt abBetraege then none else some litC
+      | .offen =>
+        if stichtag.lt abBetraege then none
+        else some (if litA = litC then litA else .offen)
     | .sonst => some .nein
 
-/-- § 2 Abs 6 FLAG: Trägt die Person bei steuerfreien Einkünften des Kindes die Unterhaltskosten überwiegend? `kosten`, `steuerfrei`
-    und `beitrag` in Cent im Monat: mehr als die Hälfte der um die Einkünfte geminderten Kosten (Lesart von „überwiegend“, hier
-    Eingabe `ueberwiegtMinderbetrag`) und mindestens die Familienbeihilfe für ein Kind. -/
+/-- § 2 Abs 5 letzter Satz FLAG (Schlussteil): Gilt das Kind bei beiden Elternteilen als haushaltszugehörig? `gemeinsamerHaushalt`:
+    Die Eltern führen einen gemeinsamen Haushalt; `gehoertDazu`: das Kind gehört ihm an. `nein` heißt nur ‚nicht aus diesem Satz‘.
+    `none` vor dem 1. Juni 2022. -/
+def bei_beiden_eltern_zugehoerig (stichtag : Datum) (gemeinsamerHaushalt gehoertDazu : Wertung) : Option Wertung :=
+  if stichtag.lt abFassung then none else some (gemeinsamerHaushalt.und gehoertDazu)
+
+/-- § 2 Abs 6 FLAG: Trägt die Person bei steuerfreien Einkünften des Kindes die Unterhaltskosten überwiegend? Zwei Voraussetzungen:
+    Sie trägt mehr als die Hälfte der um die Einkünfte geminderten Kosten (Lesart von „überwiegend“, Eingabe `ueberwiegtMinderbetrag`)
+    und trägt monatlich mindestens die Familienbeihilfe für ein Kind bei (`beitragCent`, in Cent). -/
 def traegtUeberwiegend (stichtag : Datum) (k : Kind) (ueberwiegtMinderbetrag : Wertung) (beitragCent : Nat) : Option Wertung :=
   if stichtag.lt abBetraege then none
   else some (ueberwiegtMinderbetrag.und (Wertung.ofBool (decide (beihilfeFuerEinKindCent k ≤ beitragCent))))
@@ -169,10 +190,12 @@ def bezugSchliesstAus (stichtag : Datum) (anspruchVorher : Bool) : Option Datum 
     else .ja
 
 /-- § 2 Abs 10 FLAG mit § 10 Abs 2, nur nach dem Wortlaut (ohne § 3 und Unionsrecht): Schließt die Grundversorgung die Familienbeihilfe
-    im Kalendermonat des `stichtag` aus? Nicht, wenn
-    das Kind erheblich behindert ist; bei einem weiteren erheblich behinderten Kind der Person ist die Reichweite von Satz 3 `offen`. -/
+    im Kalendermonat des `stichtag` aus? Ist das Kind erheblich behindert, ist der Ausschluss der Person ausgenommen (Satz 3); ob dann
+    der Ausschluss für das Kind (Satz 2) greift, ist `offen`. Bei einem weiteren erheblich behinderten Kind der Person ist die
+    Reichweite von Satz 3 `offen`. -/
 def grundversorgungSchliesstAus (stichtag : Datum) (f : Grundversorgung) : Wertung :=
-  if f.kindErheblichBehindert then .nein
+  if f.kindErheblichBehindert then
+    (if bezugSchliesstAus stichtag f.anspruchVorher f.kindSeit = .nein then .nein else .offen)
   else
     let w := (bezugSchliesstAus stichtag f.anspruchVorher f.personSeit).oder
       (bezugSchliesstAus stichtag f.anspruchVorher f.kindSeit)
@@ -230,7 +253,7 @@ theorem abs10_schliesst_erst_ab_oktober_2026_aus (s : Datum) (f : Grundversorgun
       simp [bezugSchliesstAus, hm]
   unfold grundversorgungSchliesstAus
   split
-  · rfl
+  · simp [key]
   · simp only [key]
     split <;> rfl
 
@@ -250,6 +273,35 @@ theorem anstaltspflege_grenze (s : Datum) (k : Kind) (w : Wertung) (b : Nat) (hf
     haushaltszugehoerig s k w (.anstaltspflege .ja .ja b) = some .ja ↔ beihilfeFuerEinKindCent k ≤ b := by
   simp only [haushaltszugehoerig, hf, h, Bool.false_eq_true, ite_false, Option.some.injEq]
   by_cases hb : beihilfeFuerEinKindCent k ≤ b <;> simp [hb, Wertung.ofBool, Wertung.und]
+
+/-- **Befund (lit a):** Bei nur vorübergehender Anstaltspflege kommt es auf den Beitrag nicht an. -/
+theorem voruebergehende_anstaltspflege_ohne_beitrag (s : Datum) (k : Kind) (w v : Wertung) (b c : Nat) (hf : s.lt abFassung = false) :
+    haushaltszugehoerig s k w (.anstaltspflege v .nein b) = haushaltszugehoerig s k w (.anstaltspflege v .nein c) := by
+  simp [haushaltszugehoerig, hf]
+
+/-- Grenzbeispiele je Buchstabe: lit a (vorübergehend, auch ohne Beitrag, bei Anstalt und sonst), lit b (notwendige
+    Zweitunterkunft), lit c (Beitrag 171,80 € gegen 171,79 €), offene Dauer und der Schlussteil. -/
+example :
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .ja (.voruebergehendAuswaerts .ja) = some .ja ∧
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .ja (.voruebergehendAuswaerts .nein) = some .nein ∧
+    haushaltszugehoerig ⟨2025, 3, 1⟩ ⟨14, false⟩ .ja (.anstaltspflege .ja .nein 0) = some .ja ∧
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .nein (.anstaltspflege .ja .nein 0) = some .nein ∧
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .ja (.anstaltspflege .nein .nein 0) = some .nein ∧
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .ja (.zweitunterkunftBerufsausuebung .ja) = some .ja ∧
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .ja (.zweitunterkunftBerufsausuebung .nein) = some .nein ∧
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .nein (.anstaltspflege .ja .ja 17180) = some .ja ∧
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .ja (.anstaltspflege .ja .offen 17180) = some .ja ∧
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .ja (.anstaltspflege .ja .offen 17179) = some .offen ∧
+    haushaltszugehoerig ⟨2025, 3, 1⟩ ⟨14, false⟩ .ja (.anstaltspflege .ja .offen 0) = none ∧
+    bei_beiden_eltern_zugehoerig ⟨2026, 3, 1⟩ .ja .ja = some .ja ∧
+    bei_beiden_eltern_zugehoerig ⟨2026, 3, 1⟩ .nein .ja = some .nein ∧
+    bei_beiden_eltern_zugehoerig ⟨2026, 3, 1⟩ .ja .offen = some .offen ∧
+    bei_beiden_eltern_zugehoerig ⟨2022, 5, 31⟩ .ja .ja = none ∧ bei_beiden_eltern_zugehoerig ⟨2022, 6, 1⟩ .ja .ja = some .ja ∧
+    haushaltszugehoerig ⟨2026, 3, 1⟩ ⟨14, false⟩ .ja .sonst = some .nein ∧
+    grundversorgungSchliesstAus ⟨2026, 11, 1⟩ ⟨some ⟨2025, 1, 1⟩, some ⟨2025, 1, 1⟩, true, false, true⟩ = .offen ∧
+    grundversorgungSchliesstAus ⟨2026, 10, 31⟩ ⟨none, some ⟨2025, 1, 1⟩, true, false, true⟩ = .nein ∧
+    grundversorgungSchliesstAus ⟨2026, 10, 31⟩ ⟨none, some ⟨2026, 10, 20⟩, true, false, false⟩ = .offen := by
+  decide
 
 /-- Beispiele an den Grenzen: 14 Jahre, 171,80 €; behindert 361,00 €; Grundversorgung frühestens ab Oktober 2026; 6 Monate Dauer reichen
     nicht, 7 schon; Grad 49 nur bei Erwerbsunfähigkeit; Einkommen 17 212 € lässt die Erhöhung, 17 213 € nicht. -/

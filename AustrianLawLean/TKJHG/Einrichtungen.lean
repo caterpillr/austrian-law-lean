@@ -32,6 +32,9 @@ darüber hinaus der weitere Betrieb der Einrichtung bis zur Behebung dieses Mang
   Feiertag, ist offen, ob die Anzeige schon am vorangehenden Werktag einlangen muss: `ja` bis zu diesem, `nein` nach dem
   rechnerischen Tag, dazwischen `offen`; auf den nächsten Werktag rückt eine zurückgerechnete Frist nicht. Für Anzeigen vor
   dem Jahr 2000 gibt `anzeigeRechtzeitig` `offen` (Tageszählung des Modells).
+* **Vorläufiger Betrieb.** § 12a Abs 1 und § 22c Abs 1 sagen „kann im Einzelfall“: Bei erfüllten Voraussetzungen ist das Ergebnis
+  `imEinzelfallMoeglich`, nie eine Zusage. Die einstweilige Überprüfung des Antrags geht in die Eingabe `aussichtAufBewilligung`
+  ein; die Kenntnisnahme nach Abs 2 ist eine Bescheinigung und wird nicht geprüft.
 * **COVID-19.** Während der behördlichen Einschränkungen durften nach § 12 Abs 10 und § 22 Abs 14 auch bloß persönlich
   geeignete Personen herangezogen werden; ob das die Eingabe `personal` erfüllt, beurteilt der Anwender.
 * **Zwei Jahre.** ‚Länger als zwei Jahre‘: Die Bewilligung erlischt nach dem Tag mit derselben Zahl zwei Jahre nach dem letzten
@@ -68,20 +71,23 @@ structure Antrag where
   konzept : Wertung
   /-- lit b: geeignetes und qualifiziertes Personal in ausreichender Zahl. -/
   personal : Wertung
-  /-- lit c: geeignete Räume (bei § 12 nur im Fall stationärer Betreuung). -/
+  /-- lit c: geeignete Räume (bei § 12 nur im Fall stationärer Betreuung; die Versagungsprognose des § 12 Abs 4 ist eine eigene
+  Eingabe). -/
   raeume : Wertung
   /-- lit d: wirtschaftliche Voraussetzungen. -/
   wirtschaft : Wertung
   /-- § 12: Die Betreuung ist stationär (bei § 22 stets erheblich). -/
   stationaer : Bool
 
-/-- § 12 Abs 1 und 4: Ist die private Kinder- und Jugendhilfeeinrichtung zu bewilligen? Fehlt eine Voraussetzung oder
-widerspricht die Einrichtung sonst kinder- und jugendhilferechtlichen Vorschriften (`widersprichtSonst`), ist sie nach Abs 4 zu
-versagen. -/
-def bewilligungPrivat (stichtag : Datum) (a : Antrag) (widersprichtSonst : Wertung) : Wertung :=
+/-- § 12 Abs 1 und 4: Ist die private Kinder- und Jugendhilfeeinrichtung zu bewilligen? Sie ist nach Abs 4 zu versagen, wenn eine
+Voraussetzung fehlt, wenn aufgrund von Konzeption, Wirtschaft, räumlicher und personeller Ausstattung oder Qualifikation eine
+ordnungsgemäße Besorgung der Aufgaben nicht zu erwarten ist (`ordnungsgemaessZuErwarten`, Wertung, für jede Betreuungsart) oder
+die Einrichtung sonst kinder- und jugendhilferechtlichen Vorschriften widerspricht (`widersprichtSonst`). -/
+def bewilligungPrivat (stichtag : Datum) (a : Antrag) (ordnungsgemaessZuErwarten widersprichtSonst : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2021, 2, 1⟩ then .offen
   else Wertung.und a.konzept (Wertung.und a.personal
-    (Wertung.und (if a.stationaer then a.raeume else .ja) (Wertung.und a.wirtschaft (Wertung.nicht widersprichtSonst))))
+    (Wertung.und (if a.stationaer then a.raeume else .ja) (Wertung.und a.wirtschaft
+      (Wertung.und ordnungsgemaessZuErwarten (Wertung.nicht widersprichtSonst)))))
 
 /-- § 22 Abs 1: Ist die sozialpädagogische Einrichtung zu bewilligen (außer betreutes und Innen- und Außenwohnen, §§ 22a, 22b)?
 Fehlt eine Voraussetzung, gibt § 22 keine Grundlage (Lesart aus Abs 10 lit a). -/
@@ -89,19 +95,37 @@ def bewilligungSozialpaedagogisch (stichtag : Datum) (a : Antrag) : Wertung :=
   if Datum.lt stichtag ⟨2021, 2, 1⟩ then .offen
   else Wertung.und a.konzept (Wertung.und a.personal (Wertung.und a.raeume a.wirtschaft))
 
-/-- § 12a Abs 1: Darf die private Einrichtung vorläufig in Betrieb gehen (abgesehen von der Anzeige)? Geeignete Räume verlangt
-§ 12a „im Fall einer stationären Betreuung“. -/
+/-- Ergebnis zur vorläufigen Inbetriebnahme. Die Bestimmung sagt nur „kann im Einzelfall“: Ein sicheres ‚ja‘ gibt es nicht. -/
+inductive Vorlaeufig where
+  /-- Eine Voraussetzung fehlt. -/
+  | ausgeschlossen
+  /-- Die Voraussetzungen liegen vor: Die vorläufige Inbetriebnahme ist im Einzelfall möglich (‚kann‘), nicht zugesagt. -/
+  | imEinzelfallMoeglich
+  /-- Ob die Voraussetzungen vorliegen, ist offen (auch: Stand vor dem 1. 2. 2021). -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Voraussetzungen als `Vorlaeufig`. -/
+def ausVoraussetzungen : Wertung → Vorlaeufig
+  | .ja => .imEinzelfallMoeglich
+  | .nein => .ausgeschlossen
+  | .offen => .offen
+
+/-- § 12a Abs 1: Kann die private Einrichtung vorläufig in Betrieb gehen (abgesehen von der Anzeige nach Abs 2)? Vorausgesetzt
+sind ein dringender Betreuungsbedarf und eine einstweilige Überprüfung des Antrags, die eine begründete Aussicht auf die
+Bewilligung ergeben hat (`aussichtAufBewilligung`); geeignete Räume verlangt § 12a „im Fall einer stationären Betreuung“. -/
 def vorlaeufigPrivat (stichtag : Datum) (dringenderBedarf aussichtAufBewilligung raeumeGeeignet : Wertung) (stationaer : Bool) :
-    Wertung :=
+    Vorlaeufig :=
   if Datum.lt stichtag ⟨2021, 2, 1⟩ then .offen
-  else Wertung.und dringenderBedarf (Wertung.und aussichtAufBewilligung (if stationaer then raeumeGeeignet else .ja))
+  else ausVoraussetzungen
+    (Wertung.und dringenderBedarf (Wertung.und aussichtAufBewilligung (if stationaer then raeumeGeeignet else .ja)))
 
 /-- § 22c Abs 1: Dasselbe für sozialpädagogische Einrichtungen; die für die Unterbringung vorgesehenen Räume müssen stets
 geeignet sein. -/
 def vorlaeufigSozialpaedagogisch (stichtag : Datum) (dringenderBedarf aussichtAufBewilligung raeumeGeeignet : Wertung) :
-    Wertung :=
+    Vorlaeufig :=
   if Datum.lt stichtag ⟨2021, 2, 1⟩ then .offen
-  else Wertung.und dringenderBedarf (Wertung.und aussichtAufBewilligung raeumeGeeignet)
+  else ausVoraussetzungen (Wertung.und dringenderBedarf (Wertung.und aussichtAufBewilligung raeumeGeeignet))
 
 /-- § 12a Abs 2 und § 22c Abs 2: Ist die Anzeige am Tag `anzeige` rechtzeitig für die beabsichtigte Aufnahme des Betriebs am
 Tag `stichtag`? Die vier Wochen werden zurückgerechnet (`Fristende.Fristfunktion.rueckwaerts`). -/
@@ -155,12 +179,12 @@ def entzugPflicht (stichtag : Datum) (e : Entzug) : Wertung :=
 
 /-- Fehlen die wirtschaftlichen Voraussetzungen, ist weder die private noch die sozialpädagogische Einrichtung zu bewilligen. -/
 theorem tkjhg_einrichtung_ohne_voraussetzung (stichtag : Datum) (h : Datum.lt stichtag ⟨2021, 2, 1⟩ = false) (a : Antrag)
-    (hw : a.wirtschaft = .nein) (s' : Wertung) :
-    bewilligungPrivat stichtag a s' = .nein ∧ bewilligungSozialpaedagogisch stichtag a = .nein := by
+    (hw : a.wirtschaft = .nein) (z s' : Wertung) :
+    bewilligungPrivat stichtag a z s' = .nein ∧ bewilligungSozialpaedagogisch stichtag a = .nein := by
   obtain ⟨k, p, r, w, s⟩ := a
   subst hw
   constructor
-  · cases k <;> cases p <;> cases r <;> cases s <;> cases s' <;> simp [bewilligungPrivat, h, Wertung.und]
+  · cases k <;> cases p <;> cases r <;> cases s <;> cases z <;> cases s' <;> simp [bewilligungPrivat, h, Wertung.und]
   · cases k <;> cases p <;> cases r <;> simp [bewilligungSozialpaedagogisch, h, Wertung.und]
 
 /-- Am Tag zwei Jahre nach dem letzten Betrieb besteht die Bewilligung noch, am Tag danach nicht mehr. -/
@@ -179,16 +203,25 @@ example :
     anzeigeRechtzeitig ⟨2021, 1, 31⟩ ⟨2020, 1, 1⟩ = .offen := by decide +kernel
 
 example :
-    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .ja, .nein, .ja, false⟩ .nein = .ja ∧
-    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .ja, .nein, .ja, true⟩ .nein = .nein ∧
+    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .ja, .nein, .ja, false⟩ .ja .nein = .ja ∧
+    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .ja, .nein, .ja, false⟩ .nein .nein = .nein ∧
+    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .ja, .nein, .ja, false⟩ .offen .nein = .offen ∧
+    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .ja, .nein, .ja, true⟩ .ja .nein = .nein ∧
     bewilligungSozialpaedagogisch ⟨2026, 1, 1⟩ ⟨.ja, .ja, .nein, .ja, false⟩ = .nein ∧
     bewilligungSozialpaedagogisch ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .ja, false⟩ = .ja ∧
-    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .offen, .ja, .ja, true⟩ .nein = .offen ∧
-    bewilligungPrivat ⟨2021, 1, 31⟩ ⟨.ja, .ja, .ja, .ja, true⟩ .nein = .offen ∧
-    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .ja, true⟩ .ja = .nein ∧
-    vorlaeufigPrivat ⟨2026, 1, 1⟩ .ja .ja .nein false = .ja ∧ vorlaeufigPrivat ⟨2026, 1, 1⟩ .ja .ja .nein true = .nein ∧
-    vorlaeufigPrivat ⟨2026, 1, 1⟩ .nein .ja .ja true = .nein ∧ vorlaeufigSozialpaedagogisch ⟨2026, 1, 1⟩ .ja .ja .nein = .nein ∧
-    vorlaeufigSozialpaedagogisch ⟨2026, 1, 1⟩ .ja .ja .ja = .ja ∧ vorlaeufigSozialpaedagogisch ⟨2021, 1, 31⟩ .ja .ja .ja = .offen := by decide +kernel
+    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .offen, .ja, .ja, true⟩ .ja .nein = .offen ∧
+    bewilligungPrivat ⟨2021, 1, 31⟩ ⟨.ja, .ja, .ja, .ja, true⟩ .ja .nein = .offen ∧
+    bewilligungPrivat ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .ja, true⟩ .ja .ja = .nein ∧
+    vorlaeufigPrivat ⟨2026, 1, 1⟩ .ja .ja .nein false = .imEinzelfallMoeglich ∧
+    vorlaeufigPrivat ⟨2026, 1, 1⟩ .ja .ja .nein true = .ausgeschlossen ∧
+    vorlaeufigPrivat ⟨2026, 1, 1⟩ .nein .ja .ja true = .ausgeschlossen ∧
+    vorlaeufigPrivat ⟨2026, 1, 1⟩ .ja .offen .ja true = .offen ∧
+    vorlaeufigSozialpaedagogisch ⟨2026, 1, 1⟩ .ja .ja .nein = .ausgeschlossen ∧
+    vorlaeufigSozialpaedagogisch ⟨2026, 1, 1⟩ .ja .ja .ja = .imEinzelfallMoeglich ∧
+    vorlaeufigSozialpaedagogisch ⟨2021, 1, 31⟩ .ja .ja .ja = .offen ∧
+    vorlaeufigSozialpaedagogisch ⟨2021, 2, 1⟩ .ja .ja .ja = .imEinzelfallMoeglich ∧
+    vorlaeufigPrivat ⟨2021, 1, 31⟩ .ja .ja .ja true = .offen ∧
+    vorlaeufigPrivat ⟨2021, 2, 1⟩ .ja .ja .ja true = .imEinzelfallMoeglich := by decide +kernel
 
 example :
     mangelfolge ⟨2026, 1, 1⟩ .ja = some .behebungsauftragUndUntersagung ∧

@@ -84,9 +84,12 @@ structure PflegeLage where
   /-- § 31 Abs 1 Satz 2: Das Gericht hat den Pflegepersonen die Obsorge in Pflege und Erziehung übertragen. -/
   obsorgeUebertragen : Bool
 
-/-- § 2 Abs 10: Ist das Kind ein Pflegekind? -/
-def pflegekind (l : PflegeLage) : Wertung :=
-  if l.elternOderBetraut || l.obsorgeUebertragen || (l.naheAngehoerige && !l.volleErziehung) then .nein else l.dauerhaft
+/-- § 2 Abs 10: Ist das Kind am Tag `stichtag` ein Pflegekind? „Pflegekinder sind Minderjährige“: ab dem 18. Geburtstag nicht
+mehr. -/
+def pflegekind (stichtag : Datum) (l : PflegeLage) : Wertung :=
+  if Datum.vollendetAmAnfang l.geburt stichtag 18 || l.elternOderBetraut || l.obsorgeUebertragen ||
+      (l.naheAngehoerige && !l.volleErziehung) then .nein
+  else l.dauerhaft
 
 /-- § 31 Abs 1: Braucht das private Pflegeverhältnis am Tag `stichtag` eine Bewilligung? Nicht im öffentlichen
 Pflegeverhältnis, ab vollendetem 14. Lebensjahr nicht und nicht, wenn das Gericht die Obsorge übertragen hat; sonst nur für ein
@@ -94,7 +97,7 @@ Pflegekind. -/
 def bewilligungNoetig (stichtag : Datum) (l : PflegeLage) : Wertung :=
   if Datum.lt stichtag ⟨2021, 2, 1⟩ then .offen
   else if l.volleErziehung || l.obsorgeUebertragen || Datum.vollendetAmAnfang l.geburt stichtag 14 then .nein
-  else pflegekind l
+  else pflegekind stichtag l
 
 /-- Voraussetzungen der Bewilligung (§ 31 Abs 2). -/
 structure Bewerbung where
@@ -151,7 +154,7 @@ def aufnahmeInAusbildungZulaessig (stichtag : Datum) (eignungFestgestellt : Bool
 angemessenen Abständen, mindestens einmal jährlich, zu prüfen. -/
 def aufsichtPflicht (stichtag : Datum) (l : PflegeLage) : Wertung :=
   if Datum.lt stichtag ⟨2013, 12, 20⟩ then .offen
-  else if Datum.vollendetAmAnfang l.geburt stichtag 14 then .nein else pflegekind l
+  else if Datum.vollendetAmAnfang l.geburt stichtag 14 then .nein else pflegekind stichtag l
 
 /-- § 36: Ist auf Antrag die befristete Pflegebewilligung während des Adoptionsverfahrens zu erteilen? Ohne Antrag und nach dem
 rechtskräftigen Abschluss nicht. -/
@@ -187,7 +190,8 @@ example :
     bewilligungNoetig ⟨2026, 6, 14⟩ { l with elternOderBetraut := true } = .nein ∧
     bewilligungNoetig ⟨2026, 6, 14⟩ { l with volleErziehung := true } = .nein ∧
     bewilligungNoetig ⟨2026, 6, 14⟩ { l with dauerhaft := .nein } = .nein ∧
-    pflegekind { l with naheAngehoerige := true, volleErziehung := true } = .ja ∧
+    pflegekind ⟨2026, 6, 14⟩ { l with naheAngehoerige := true, volleErziehung := true } = .ja ∧
+    pflegekind ⟨2030, 6, 14⟩ l = .ja ∧ pflegekind ⟨2030, 6, 15⟩ l = .nein ∧
     aufsichtPflicht ⟨2026, 6, 14⟩ l = .ja ∧ aufsichtPflicht ⟨2026, 6, 15⟩ l = .nein ∧
     aufsichtPflicht ⟨2013, 12, 19⟩ l = .offen ∧
     aufsichtPflicht ⟨2026, 6, 14⟩ { l with naheAngehoerige := true } = .nein := by decide +kernel

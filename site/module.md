@@ -1538,7 +1538,7 @@
 | [`Fischerei/Altersgrenze.lean`](AustrianLawLean/Fischerei/Altersgrenze.lean) | Altersgrenzen der Fischereigesetze von fünf Ländern, offener Geburtstag | `unterBisVollendet_offen_gdw`, `unterBisVollendet_ja_lebensalter` |
 | [`FLAG/Anspruchsberechtigte.lean`](AustrianLawLean/FLAG/Anspruchsberechtigte.lean) | § 2a FLAG 1967: Vorrang bei gemeinsamem Haushalt, Verzicht | `ohne_nachweis_mutter`, `verzicht_dreht` |
 | [`FLAG/Ausland.lean`](AustrianLawLean/FLAG/Ausland.lean) | §§ 4, 5 Abs 2 bis 4 FLAG 1967: ausländische Beihilfe, Ausgleichszahlung, Ausschlüsse | `summe_nie_weniger`, `gleiche_hoehe_nichts` |
-| [`FLAG/Ausschluss.lean`](AustrianLawLean/FLAG/Ausschluss.lean) | §§ 2 Abs 5, 6, 10, 5 Abs 1, 8 Abs 5, 6a FLAG 1967: Haushalt, Grundversorgung, Einkommensausnahmen, erhebliche Behinderung | `abs10_schliesst_erst_ab_oktober_2026_aus`, `ausgenommene_einkuenfte_kuerzen_nie`, `anstaltspflege_grenze` |
+| [`FLAG/Ausschluss.lean`](AustrianLawLean/FLAG/Ausschluss.lean) | §§ 2 Abs 5, 6, 10, 5 Abs 1, 8 Abs 5, 6a FLAG 1967: Haushalt, Grundversorgung, Einkommensausnahmen, erhebliche Behinderung | `abs10_schliesst_erst_ab_oktober_2026_aus`, `ausgenommene_einkuenfte_kuerzen_nie`, `anstaltspflege_grenze`, `voruebergehende_anstaltspflege_ohne_beitrag` |
 | [`FLAG/BeitragLandwirtschaft.lean`](AustrianLawLean/FLAG/BeitragLandwirtschaft.lean) | § 44 FLAG 1967 (Beitrag von land- und forstwirtschaftlichen Betrieben, 125 v. H. des Grundsteuermessbetrags) | `beitrag_ist_125`, `beitrag_monoton`, `gleicher_satz` |
 | [`FLAG/Dienstgeberbeitrag.lean`](AustrianLawLean/FLAG/Dienstgeberbeitrag.lean) | § 41 FLAG 1967 | `satz_sinkt`, `beitrag_monoton`, `ab_60_kein_beitrag`, `wesentlich_beteiligt_beitragspflichtig` |
 | [`FLAG/Familienbeihilfe.lean`](AustrianLawLean/FLAG/Familienbeihilfe.lean) | §§ 2, 5, 8, 10 FLAG 1967, VwGH Ra 2023/16/0067, 2011/16/0086, Ro 2021/16/0003 | `studium_ein_semester_toleranz`, `studium_leistungsnachweis`, `studium_anspruch_genau_wenn`, `monatsbetrag_monoton`, `rueckwirkend_hoechstens_60_monate`, `euro_fuer_euro`, `wegfall_genau_ab_grenze`, `monatsbetrag_weiteres_kind`, `weiteres_kind_zu_geschwistern`, `zuwachs_nicht_gleichmaessig` |
@@ -3115,7 +3115,7 @@
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
 | [`StKJHG/Auskunft.lean`](AustrianLawLean/StKJHG/Auskunft.lean) | §§ 10, 12, 36 Abs 6 StKJHG | `stkjhg_volljaehrig_ohne_zumutbarkeit` |
 | [`StKJHG/JungeErwachsene.lean`](AustrianLawLean/StKJHG/JungeErwachsene.lean) | §§ 3 Z 2, 31, 44 StKJHG | `stkjhg_grenze_21`, `stmk_tirol_grosseltern_unterschied` |
-| [`StKJHG/Pflege.lean`](AustrianLawLean/StKJHG/Pflege.lean) | §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung` |
+| [`StKJHG/Pflege.lean`](AustrianLawLean/StKJHG/Pflege.lean) | §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung`, `stkjhg_junge_erwachsene_wie_volle_erziehung`, `stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja` |
 | [`StKJHG/Strafen.lean`](AustrianLawLean/StKJHG/Strafen.lean) | § 48 StKJHG | `stkjhg_hoechststrafe`, `stkjhg_gerichtliche_straftat` |
 | [`StLSG/Strafrahmen.lean`](AustrianLawLean/StLSG/Strafrahmen.lean) | § 4 Abs 1 bis 4, § 4a Abs 3 StLSG (Steiermark) | `stmk_ess_nur_vstg`, `stmk_jugend_keine_ersatzfreiheit`, `jugend_219` |
 | [`StmkAWG/Strafen.lean`](AustrianLawLean/StmkAWG/Strafen.lean) | § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `stmk_strafe_grenze` |

@@ -22,6 +22,12 @@ geschieht“
 § 33 Abs 3 (Auszug): „Der Kinder- und Jugendhilfeträger kann von dieser Verpflichtung zugunsten von nahen Angehörigen
 ausnahmsweise absehen, wenn unter Berücksichtigung der spezifischen Situation fachliche Gründe nicht entgegenstehen.“
 
+§ 35 Abs 3 Satz 1: „Bei der Bewilligung ist zu prüfen, ob die Pflegepersonen die nach § 33 Abs. 2 geforderte Eignung vorweisen
+können.“
+
+§ 35 Abs 5 Satz 3: „Wird die Bewilligung versagt, so hat der Kinder- und Jugendhilfeträger die Abnahme des Pflegekindes anzuordnen
+und bei Gefahr im Verzug sofort zu vollziehen.“
+
 § 33 Abs 5: „Für die Vermittlung darf ein Entgelt weder gegeben noch angenommen werden.“
 
 § 34 Abs 2 Z 2: „auf Antrag im Einzelfall ein Beitrag für zusätzlichen Sonderbedarf, sofern die Sonderbedarfspauschale gemäß Z 1
@@ -42,14 +48,24 @@ längstens binnen drei Tagen nach der Aufnahme einzubringen.“
 
 ## Rechtsprechung
 
-* VwGH Ra 2024/11/0149 (22. 10. 2025), ECLI:AT:VWGH:2025:RA2024110149.L01, zu § 34 Abs 2 Z 2: Der Anspruch auf den Beitrag für
-  zusätzlichen Sonderbedarf besteht nur, wenn ein Sachaufwand vorliegt, der durch Pflegekindergeld und Erstausstattungspauschale
-  nicht gedeckt ist, und die Sonderbedarfspauschale verbraucht ist, was im Antrag nachzuweisen ist (`zusatzbeitrag`).
+* VwGH Ra 2024/11/0149 (22. 10. 2025), ECLI:AT:VWGH:2025:RA2024110149.L00, Entscheidungstext: Die Revision gegen LVwG
+  Steiermark 47.5-1248/2024 wurde abgewiesen. Rz 27: Auf die Leistungen des § 34 Abs 2 besteht ein Rechtsanspruch. Rz 28: Der
+  Beitrag für zusätzlichen Sonderbedarf setzt einen Sachaufwand voraus, der durch Pflegekindergeld und Erstausstattungspauschale
+  nicht gedeckt ist, und eine verbrauchte Sonderbedarfspauschale. Rz 32 und 33: Werden Hilfen für junge Erwachsene durch
+  Betreuung bei Pflegepersonen gewährt, stehen Pflegekindergeld und Sonderbedarfsleistungen bis längstens zum 21. Geburtstag zu
+  (`pflegekindergeld`, `pauschalen`, `zusatzbeitrag`). Rz 39 bis 41: Ohne Nachweis des Verbrauchs durfte der Beitrag für den Teil
+  zuerkannt werden, der die Pauschale übersteigt.
+* LVwG Steiermark 47.5-1248/2024 (10. 7. 2024), ECLI:AT:LVWGST:2024:LVwG.47.5.1248.2024 (Rechtssatz): Rechtsanspruch auf die
+  Sonderbedarfspauschale und den zusätzlichen Sonderbedarf, auch bei Betreuung junger Erwachsener; vom VwGH im Ergebnis bestätigt.
+* LVwG Steiermark 47.31-2979/2023 (30. 1. 2024), ECLI:AT:LVWGST:2024:LVwG.47.31.2979.2023 (Rechtssatz, zu einem Antrag vom
+  11. 5. 2023 und damit vor LGBl. Nr. 88/2023): Sonderbedarf ist der den Regelbedarf übersteigende, individuelle und
+  außergewöhnliche Bedarf; »Die gesonderte Abgeltung von Sonderbedarf hat stets Ausnahmecharakter.« Maßstab für die Eingabe
+  `sonderbedarf` (Wertung).
 * LVwG Steiermark 47.31-2562/2016 (17. 10. 2016), ECLI:AT:LVWGST:2016:LVwG.47.31.2562.2016 (Rechtssatz): Pflegekindergeld setzt
   voraus, dass die Pflegeperson das Kind im Rahmen der vollen Erziehung betreut; geht die Pflege und Erziehung auf sie über,
   liegen die Voraussetzungen nicht mehr vor (`pflegekindergeld`).
-* Abfragen `StKJHG §35`, `StKJHG §34` (Vwgh, Lvwg, Justiz): 0 Treffer in den Rechtssätzen. Die Treffer oben stammen aus der
-  Suche nach den Wörtern Pflegekindergeld Steiermark.
+* Abfragen nach der Norm (`StKJHG §35`, `StKJHG §34`; Vwgh, Lvwg, Justiz): 0 Treffer in den Rechtssätzen. Die Treffer oben
+  stammen aus den Suchen nach den Wörtern Pflegekindergeld Steiermark und StKJHG Pflegekind (25. 12. 2026).
 
 ## Lesarten
 
@@ -60,6 +76,11 @@ längstens binnen drei Tagen nach der Aufnahme einzubringen.“
   COVID-19-Verwaltungsverfahrensgesetzes, BGBl. I Nr. 16/2020 in der Fassung BGBl. I Nr. 24/2020; hier nicht gelesen) diese
   Frist erfasst, prüft das Modell nicht: Endet die (verschobene) Frist am oder nach dem 22. 3. 2020 und lag die Aufnahme bis
   zum 30. 4. 2020, ist die Antwort für einen Antrag nach der Aufnahme `offen`.
+* **Versagung bei fehlender Eignung.** § 35 Abs 3 Satz 1 ordnet nur die Prüfung an. Dass die Bewilligung ohne Eignung nicht zu
+  erteilen ist, liest das Modell aus Abs 6 (Widerruf, wenn die Eignungsvoraussetzungen nicht mehr vorliegen). Mit Eignung ist die
+  Erteilung `offen`: Der Text sagt nicht, dass sie dann zu erteilen ist.
+* **Junge Erwachsene und Erstaufnahme.** Der VwGH nennt für junge Erwachsene Pflegekindergeld und Sonderbedarfsleistungen, nicht
+  die Erstausstattungspauschale: Bei einer Erstaufnahme im Rahmen der Hilfe für junge Erwachsene gibt `pauschalen` `none`.
 * **Härte.** `kann abgesehen werden` ist Ermessen: Das Ergebnis `nachsichtMoeglich` heißt nicht, dass abgesehen wird.
 * **Nachweis (§ 34 Abs 2).** Ist die Pauschale verbraucht, aber der Nachweis fehlt, ist die Antwort `offen` (Verbesserung des
   Antrags ist möglich).
@@ -69,6 +90,26 @@ längstens binnen drei Tagen nach der Aufnahme einzubringen.“
 * § 34 Abs 4 nennt den gutgläubigen Verbrauch nur für Pflegekindergeld und Sonderbedarfspauschale, nicht für die
   Erstausstattungspauschale und nicht für den Zusatzbeitrag: Dort bleibt nur die erhebliche Härte
   (`stkjhg_erstausstattung_gutglaeubig_kein_grund`, nach dem Wortlaut).
+
+## Spannungen
+
+### Pflegekindergeld und Sonderbedarf auch für junge Erwachsene
+**Art:** Ergänzung
+
+**Wortlaut:** § 34 Abs 2 StKJHG: „Pflegepersonen, die ein Pflegekind im Rahmen der vollen Erziehung aufnehmen, gebührt“ (`LST40031266`)
+
+**Rechtsprechung:** VwGH Ra 2024/11/0149, 22. 10. 2025, ECLI:AT:VWGH:2025:RA2024110149.L00, Rz 32: »die in § 34 StKJHG vorgesehenen finanziellen Leistungen des Pflegekindergeldes und der Leistungen für Sonderbedarf über das vollendete 18. Lebensjahr hinaus (längstens bis zur Vollendung des 21. Lebensjahres) zu gewähren sind, auch wenn diese Leistungen als Anspruchsvoraussetzung vorsehen, dass Pflegepersonen ein Pflegekind im Rahmen der vollen Erziehung betreuen, was bei jungen Erwachsenen von vornherein nicht (mehr) in Betracht kommt.«
+
+**Modell:** folgt dem VwGH: `pflegekindergeld`, `pauschalen` und `zusatzbeitrag` behandeln die Hilfe für junge Erwachsene bei Pflegepersonen wie die volle Erziehung, außer bei der Erstausstattungspauschale (`stkjhg_junge_erwachsene_wie_volle_erziehung`).
+
+### Zusatzbeitrag ohne nachgewiesenen Verbrauch der Pauschale
+**Art:** Einschränkung
+
+**Wortlaut:** § 34 Abs 2 Z 2 StKJHG: „auf Antrag im Einzelfall ein Beitrag für zusätzlichen Sonderbedarf, sofern die Sonderbedarfspauschale gemäß Z 1 bereits verbraucht wurde.“ (`LST40031266`)
+
+**Rechtsprechung:** VwGH Ra 2024/11/0149, 22. 10. 2025, ECLI:AT:VWGH:2025:RA2024110149.L00, Rz 40: »Es ist dann aber nicht rechtswidrig, wenn das Verwaltungsgericht im vorliegenden Fall den Antrag nicht mangels Vorliegens eines Nachweises über den Verbrauch der Pauschale zur Gänze abgewiesen hat, sondern vielmehr einen Beitrag für zusätzlichen Sonderbedarf nur in jenem Umfang zuerkannte, in dem dieser Betrag die zuerkannte Sonderbedarfspauschale übersteigt.«
+
+**Modell:** Ohne Verbrauch gibt `zusatzbeitrag` bei bestehendem Sonderbedarf `offen`, nicht `nein` und nie `ja` (`stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja`).
 
 ## Geltungsbeginn
 
@@ -82,10 +123,10 @@ Abs 4). Frühere Fassungen wurden nicht gelesen: Vor diesen Tagen geben die Funk
 * § 33 Abs 1, 2, 4 und 6: Eignungsfeststellung und ihre Kriterien (Verordnung), jährliche Aufsicht, Werbeverbot (Strafe in `Strafen`).
 * § 34 Abs 3 und 5: Höhe durch Verordnung, sozialversicherungsrechtliche Absicherung.
 * § 35 Abs 2 (Anzeigen), Abs 4 Satz 1 (Parteistellung), Abs 6 Satz 1 und 2 (Aufsicht, Mängelbehebung), Abs 7 (Mitwirkung), Zahl der
-  Pflegekinder (Verordnung).
+  Pflegekinder (Verordnung nach Abs 3 Satz 2).
 -/
 
--- Modultabelle: §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung`
+-- Modultabelle: §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung`, `stkjhg_junge_erwachsene_wie_volle_erziehung`, `stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja`
 
 namespace AustrianLawLean.StKJHG.Pflege
 
@@ -108,17 +149,39 @@ structure PflegeLage where
   Elternteils). -/
   naheAngehoerige : Bool
 
-/-- § 3 Z 6: Ist das Kind ein Pflegekind? Nicht bei Eltern oder mit Pflege und Erziehung Betrauten; bei nahen Angehörigen nur
-im Rahmen der vollen Erziehung; sonst entscheidet, ob die Pflege nicht nur vorübergehend ist. -/
-def pflegekind (l : PflegeLage) : Wertung :=
-  if l.elternOderBetraut || (l.naheAngehoerige && !l.volleErziehung) then .nein else l.dauerhaft
+/-- § 3 Z 6 (mit Z 1): Ist das Kind am Tag `stichtag` ein Pflegekind? „Kinder und Jugendliche“ sind unter 18: Ab dem 18.
+Geburtstag nach dieser Bestimmung nicht mehr (die Leistungen für junge Erwachsene nach §§ 31, 34 sind davon getrennt). Nicht bei
+Eltern oder mit Pflege und Erziehung Betrauten; bei nahen Angehörigen nur im Rahmen der vollen Erziehung; sonst entscheidet, ob die
+Pflege nicht nur vorübergehend ist. -/
+def pflegekind (stichtag : Datum) (l : PflegeLage) : Wertung :=
+  if Datum.vollendetAmAnfang l.geburt stichtag 18 || l.elternOderBetraut || (l.naheAngehoerige && !l.volleErziehung) then .nein
+  else l.dauerhaft
 
 /-- § 35 Abs 1: Bedarf die Pflege am Tag `stichtag` einer Bewilligung? Volle Erziehung und vollendetes 14. Lebensjahr stehen fest
 („nein“), sonst entscheidet, ob das Kind ein Pflegekind ist (§ 3 Z 6). Vor dem 31. 1. 2018 `offen`. -/
 def bewilligungNoetig (stichtag : Datum) (l : PflegeLage) : Wertung :=
   if Datum.lt stichtag ⟨2018, 1, 31⟩ then .offen
   else if l.volleErziehung || Datum.vollendetAmAnfang l.geburt stichtag 14 then .nein
-  else pflegekind l
+  else pflegekind stichtag l
+
+/-- § 35 Abs 3 Satz 1: Ist die Bewilligung zu erteilen, soweit es auf die Eignung nach § 33 Abs 2 ankommt? Ohne Eignung nein
+(Lesart aus Abs 6), sonst `offen` (weitere Voraussetzungen nennt der Text nicht abschließend). Vor dem 31. 1. 2018 `offen`. -/
+def bewilligungZuErteilen (stichtag : Datum) (geeignet : Wertung) : Wertung :=
+  if Datum.lt stichtag ⟨2018, 1, 31⟩ then .offen else Wertung.und geeignet .offen
+
+/-- Folge des § 35 Abs 5 Satz 3. -/
+inductive Abnahme where
+  /-- Dieser Satz ordnet nichts an (keine Versagung oder kein übernommenes Kind). -/
+  | nichtAusDiesemSatz
+  /-- Die Abnahme ist anzuordnen; `sofortVollziehen`: bei Gefahr im Verzug sofort. -/
+  | anordnen (sofortVollziehen : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 35 Abs 5 Satz 3: Wird die Bewilligung versagt, ist die Abnahme des (übernommenen) Pflegekindes anzuordnen und bei Gefahr
+im Verzug sofort zu vollziehen. `none` vor dem 31. 1. 2018. -/
+def abnahme (stichtag : Datum) (versagt uebernommen : Bool) (gefahrImVerzug : Wertung) : Option Abnahme :=
+  if Datum.lt stichtag ⟨2018, 1, 31⟩ then none
+  else some (if versagt && uebernommen then .anordnen gefahrImVerzug else .nichtAusDiesemSatz)
 
 /-- § 35 Abs 6 letzter Satz: Die Bewilligung „ist zu widerrufen“, wenn die Eignungsvoraussetzungen nicht mehr vorliegen. -/
 def widerrufPflicht (stichtag : Datum) (nochGeeignet : Wertung) : Wertung :=
@@ -173,10 +236,24 @@ def vermittlungsEntgeltZulaessig (entgeltCent : Nat) : Bool := entgeltCent == 0
 
 /-! ## § 34: Pflegekindergeld, Pauschalen, Rückerstattung -/
 
-/-- § 34 Abs 1: Pflegekindergeld gebührt Pflegepersonen, die das Kind im Rahmen der vollen Erziehung betreuen. Bei besonderen Formen der
-Unterbringung (§ 3 Z 7 lit. a bis c) kann die Verordnung nach § 34 Abs 3 Z 3 anderes vorsehen: `offen`. -/
-def pflegekindergeld (stichtag : Datum) (volleErziehung besondereForm : Bool) : Wertung :=
-  if Datum.lt stichtag ⟨2023, 8, 1⟩ || (volleErziehung && besondereForm) then .offen else Wertung.ofBool volleErziehung
+/-- In welchem Rahmen die Pflegeperson betreut (§ 34). -/
+inductive Betreuung where
+  /-- Volle Erziehung (§ 28). -/
+  | volleErziehung
+  /-- Hilfe für junge Erwachsene durch Betreuung bei Pflegepersonen (§ 31; VwGH Ra 2024/11/0149). -/
+  | jungeErwachsene
+  /-- Keines von beiden (etwa privates Pflegeverhältnis). -/
+  | sonst
+  deriving DecidableEq, Repr
+
+/-- § 34 Abs 1: Pflegekindergeld gebührt Pflegepersonen, die das Kind im Rahmen der vollen Erziehung betreuen, nach dem VwGH auch
+bei der Hilfe für junge Erwachsene. Bei besonderen Formen der Unterbringung (§ 3 Z 7 lit. a bis c) kann die Verordnung nach § 34
+Abs 3 Z 3 anderes vorsehen: `offen`. -/
+def pflegekindergeld (stichtag : Datum) (b : Betreuung) (besondereForm : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2023, 8, 1⟩ then .offen
+  else match b with
+    | .sonst => .nein
+    | _ => if besondereForm then .offen else .ja
 
 /-- Leistungen nach § 34 Abs 2 Z 1. -/
 structure Pauschalen where
@@ -187,21 +264,27 @@ structure Pauschalen where
   deriving DecidableEq, Repr
 
 /-- § 34 Abs 2 Z 1: von Amts wegen bei der Erstaufnahme beide Pauschalen, in der Folge jährlich die Sonderbedarfspauschale.
-`none` vor dem 1. 8. 2023, ohne volle Erziehung (die Regel nennt nur Pflegepersonen, die ein Kind im Rahmen der vollen
-Erziehung aufnehmen) oder bei besonderen Formen der Unterbringung (§ 3 Z 7 lit. a bis c), für die die Verordnung nach § 34
-Abs 3 Z 3 andere Leistungen oder Ausnahmen vorsehen kann. -/
-def pauschalen (stichtag : Datum) (volleErziehung erstaufnahme besondereForm : Bool) : Option Pauschalen :=
-  if Datum.lt stichtag ⟨2023, 8, 1⟩ || !volleErziehung || besondereForm then none
-  else some { erstausstattung := erstaufnahme, sonderbedarf := true }
+Bei der Hilfe für junge Erwachsene gebührt nach dem VwGH die Sonderbedarfspauschale.
+`none` vor dem 1. 8. 2023, ohne volle Erziehung oder Hilfe für junge Erwachsene (die Regel regelt andere Verhältnisse nicht), bei einer
+Erstaufnahme als junger Erwachsener (die Erstausstattung ist nicht entschieden) oder bei besonderen Formen der Unterbringung
+(§ 3 Z 7 lit. a bis c), für die die Verordnung nach § 34 Abs 3 Z 3 andere Leistungen oder Ausnahmen vorsehen kann. -/
+def pauschalen (stichtag : Datum) (b : Betreuung) (erstaufnahme besondereForm : Bool) : Option Pauschalen :=
+  if Datum.lt stichtag ⟨2023, 8, 1⟩ || besondereForm then none
+  else match b with
+    | .volleErziehung => some { erstausstattung := erstaufnahme, sonderbedarf := true }
+    | .jungeErwachsene => if erstaufnahme then none else some { erstausstattung := false, sonderbedarf := true }
+    | .sonst => none
 
 /-- § 34 Abs 2 Z 2 mit VwGH Ra 2024/11/0149: Beitrag für zusätzlichen Sonderbedarf auf Antrag. Er setzt ungedeckten
-Sonderbedarf und die verbrauchte Sonderbedarfspauschale voraus; fehlt nur der Nachweis, ist es `offen`, ebenso bei besonderen Formen der
-Unterbringung (§ 34 Abs 3 Z 3). -/
-def zusatzbeitrag (stichtag : Datum) (volleErziehung besondereForm : Bool) (sonderbedarf : Wertung) (verbraucht nachgewiesen : Bool) : Wertung :=
+Sonderbedarf und die verbrauchte Sonderbedarfspauschale voraus; fehlt der Nachweis, ist es `offen`, ebenso bei besonderen Formen der
+Unterbringung (§ 34 Abs 3 Z 3). Ist die Pauschale nicht verbraucht, bleibt nach Rz 40 ein Teil über der Pauschale möglich:
+bei Sonderbedarf `offen`, nie `ja`. -/
+def zusatzbeitrag (stichtag : Datum) (b : Betreuung) (besondereForm : Bool) (sonderbedarf : Wertung) (verbraucht nachgewiesen : Bool) :
+    Wertung :=
   if Datum.lt stichtag ⟨2023, 8, 1⟩ then .offen
-  else if !volleErziehung || !verbraucht then .nein
+  else if b = .sonst then .nein
   else if besondereForm then .offen
-  else Wertung.und sonderbedarf (if nachgewiesen then .ja else .offen)
+  else Wertung.und sonderbedarf (if verbraucht && nachgewiesen then .ja else .offen)
 
 /-- Welche Leistung zu Unrecht empfangen wurde (§ 34 Abs 4). -/
 inductive Leistung where
@@ -255,8 +338,22 @@ example :
     bewilligungNoetig ⟨2018, 1, 31⟩ ⟨⟨2012, 6, 15⟩, .ja, false, false, false⟩ = .ja ∧
     bewilligungNoetig ⟨2026, 6, 14⟩ ⟨⟨2012, 6, 15⟩, .ja, false, true, false⟩ = .nein ∧
     bewilligungNoetig ⟨2026, 6, 14⟩ ⟨⟨2012, 6, 15⟩, .ja, false, false, true⟩ = .nein ∧
-    pflegekind ⟨⟨2012, 6, 15⟩, .ja, true, false, true⟩ = .ja ∧
-    pauschalen ⟨2026, 1, 1⟩ true true true = none := by decide +kernel
+    pflegekind ⟨2026, 6, 14⟩ ⟨⟨2012, 6, 15⟩, .ja, true, false, true⟩ = .ja ∧
+    pflegekind ⟨2030, 6, 14⟩ ⟨⟨2012, 6, 15⟩, .ja, false, false, false⟩ = .ja ∧
+    pflegekind ⟨2030, 6, 15⟩ ⟨⟨2012, 6, 15⟩, .ja, false, false, false⟩ = .nein ∧
+    pauschalen ⟨2026, 1, 1⟩ .volleErziehung true true = none := by decide +kernel
+
+/-- Eignung und Abnahme (§ 35 Abs 3, 5). -/
+example :
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .nein = .nein ∧ bewilligungZuErteilen ⟨2026, 1, 1⟩ .ja = .offen ∧
+    bewilligungZuErteilen ⟨2026, 1, 1⟩ .offen = .offen ∧ bewilligungZuErteilen ⟨2018, 1, 30⟩ .nein = .offen ∧
+    abnahme ⟨2026, 1, 1⟩ true true .nein = some (.anordnen .nein) ∧ abnahme ⟨2026, 1, 1⟩ true true .ja = some (.anordnen .ja) ∧
+    abnahme ⟨2026, 1, 1⟩ true false .ja = some .nichtAusDiesemSatz ∧
+    abnahme ⟨2026, 1, 1⟩ false true .ja = some .nichtAusDiesemSatz ∧ abnahme ⟨2018, 1, 30⟩ true true .ja = none ∧
+    abnahme ⟨2018, 1, 31⟩ true true .ja = some (.anordnen .ja) ∧ bewilligungZuErteilen ⟨2018, 1, 31⟩ .nein = .nein ∧
+    pauschalen ⟨2023, 8, 1⟩ .volleErziehung true false = some ⟨true, true⟩ ∧
+    zusatzbeitrag ⟨2023, 8, 1⟩ .volleErziehung false .ja true true = .ja := by
+  decide +kernel
 
 example :
     anhoerung ⟨2022, 6, 14⟩ ⟨2012, 6, 15⟩ = some .altersgerecht ∧
@@ -298,27 +395,47 @@ example :
 example : vermittlungsEntgeltZulaessig 0 = true ∧ vermittlungsEntgeltZulaessig 1 = false := by decide +kernel
 
 example :
-    pflegekindergeld ⟨2026, 1, 1⟩ true false = .ja ∧ pflegekindergeld ⟨2026, 1, 1⟩ false false = .nein ∧
-    pflegekindergeld ⟨2023, 7, 31⟩ true false = .offen ∧ pflegekindergeld ⟨2023, 8, 1⟩ true false = .ja ∧
-    pflegekindergeld ⟨2026, 1, 1⟩ true true = .offen ∧
-    pauschalen ⟨2026, 1, 1⟩ true true false = some ⟨true, true⟩ ∧
-    pauschalen ⟨2026, 1, 1⟩ true false false = some ⟨false, true⟩ ∧
-    pauschalen ⟨2026, 1, 1⟩ false true false = none ∧
-    pauschalen ⟨2023, 7, 31⟩ true true false = none := by decide +kernel
+    pflegekindergeld ⟨2026, 1, 1⟩ .volleErziehung false = .ja ∧ pflegekindergeld ⟨2026, 1, 1⟩ .sonst false = .nein ∧
+    pflegekindergeld ⟨2023, 7, 31⟩ .volleErziehung false = .offen ∧ pflegekindergeld ⟨2023, 8, 1⟩ .volleErziehung false = .ja ∧
+    pflegekindergeld ⟨2026, 1, 1⟩ .volleErziehung true = .offen ∧ pflegekindergeld ⟨2026, 1, 1⟩ .jungeErwachsene false = .ja ∧
+    pauschalen ⟨2026, 1, 1⟩ .volleErziehung true false = some ⟨true, true⟩ ∧
+    pauschalen ⟨2026, 1, 1⟩ .volleErziehung false false = some ⟨false, true⟩ ∧
+    pauschalen ⟨2026, 1, 1⟩ .jungeErwachsene false false = some ⟨false, true⟩ ∧
+    pauschalen ⟨2026, 1, 1⟩ .jungeErwachsene true false = none ∧
+    pauschalen ⟨2026, 1, 1⟩ .sonst true false = none ∧
+    pauschalen ⟨2023, 7, 31⟩ .volleErziehung true false = none := by decide +kernel
 
-/-- Vor dem Verbrauch der Sonderbedarfspauschale gibt es keinen Zusatzbeitrag, gleich wie der Sonderbedarf bewertet wird. -/
-theorem stkjhg_zusatzbeitrag_erst_nach_verbrauch (stichtag : Datum) (h : Datum.lt stichtag ⟨2023, 8, 1⟩ = false) (v f n : Bool)
-    (s : Wertung) : zusatzbeitrag stichtag v f s false n = .nein := by
-  simp [zusatzbeitrag, h]
+/-- **VwGH Ra 2024/11/0149:** Ab 1. 8. 2023 behandeln Pflegekindergeld und Zusatzbeitrag die Hilfe für junge Erwachsene wie die
+volle Erziehung. -/
+theorem stkjhg_junge_erwachsene_wie_volle_erziehung (stichtag : Datum) (f v n : Bool) (s : Wertung) :
+    pflegekindergeld stichtag .jungeErwachsene f = pflegekindergeld stichtag .volleErziehung f ∧
+    zusatzbeitrag stichtag .jungeErwachsene f s v n = zusatzbeitrag stichtag .volleErziehung f s v n := by
+  constructor
+  · rfl
+  · simp [zusatzbeitrag]
+
+/-- Ohne Verbrauch der Sonderbedarfspauschale ist der Zusatzbeitrag nie sicher `ja`. -/
+theorem stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja (stichtag : Datum) (b : Betreuung) (f n : Bool) (s : Wertung) :
+    zusatzbeitrag stichtag b f s false n ≠ .ja := by
+  unfold zusatzbeitrag
+  split
+  · simp
+  · split
+    · simp
+    · split
+      · simp
+      · cases s <;> simp [Wertung.und]
 
 example :
-    zusatzbeitrag ⟨2026, 1, 1⟩ true false .ja true true = .ja ∧
-    zusatzbeitrag ⟨2026, 1, 1⟩ true false .ja true false = .offen ∧
-    zusatzbeitrag ⟨2026, 1, 1⟩ true false .nein true false = .nein ∧
-    zusatzbeitrag ⟨2026, 1, 1⟩ true false .ja false true = .nein ∧
-    zusatzbeitrag ⟨2026, 1, 1⟩ false false .ja true true = .nein ∧
-    zusatzbeitrag ⟨2026, 1, 1⟩ true true .ja true true = .offen ∧
-    zusatzbeitrag ⟨2023, 7, 31⟩ true false .ja true true = .offen := by decide +kernel
+    zusatzbeitrag ⟨2026, 1, 1⟩ .volleErziehung false .ja true true = .ja ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ .jungeErwachsene false .ja true true = .ja ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ .volleErziehung false .ja true false = .offen ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ .volleErziehung false .nein true false = .nein ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ .volleErziehung false .ja false true = .offen ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ .volleErziehung false .nein false false = .nein ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ .sonst false .ja true true = .nein ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ .volleErziehung true .ja true true = .offen ∧
+    zusatzbeitrag ⟨2023, 7, 31⟩ .volleErziehung false .ja true true = .offen := by decide +kernel
 
 /-- **Befund:** Bei der Erstausstattungspauschale und beim Zusatzbeitrag hilft der gutgläubige Verbrauch nicht; ohne
 erhebliche Härte ist zurückzuerstatten. -/
