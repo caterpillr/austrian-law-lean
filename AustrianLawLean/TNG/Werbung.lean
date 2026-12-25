@@ -82,11 +82,14 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.TNG.Begriffe
 open AustrianLawLean.TNG.Zahlung
 
-/-- Ist das TNG 2011 an diesem Tag in Geltung (§ 19 Abs 1 Satz 1)? -/
-def inGeltung (tag : Datum) : Bool := decide (inkrafttreten.toTag ≤ tag.toTag)
+/-- Ist das TNG 2011 am `stichtag` in Geltung (§ 19 Abs 1 Satz 1)? Die Schranke 2000 gehört zur Tageszählung
+    (`Datum.toTag`), alle früheren Tage liegen vor dem Inkrafttreten. -/
+def inGeltung (stichtag : Datum) : Bool :=
+  decide (2000 ≤ stichtag.jahr) && decide (inkrafttreten.toTag ≤ stichtag.toTag)
 
 /-- Der erste Tag der Geltung ist der 23. Februar 2011. -/
-theorem geltung_grenze : inGeltung ⟨2011, 2, 22⟩ = false ∧ inGeltung ⟨2011, 2, 23⟩ = true := by decide
+theorem geltung_grenze : inGeltung ⟨2011, 2, 22⟩ = false ∧ inGeltung ⟨2011, 2, 23⟩ = true ∧
+    inGeltung ⟨1999, 12, 31⟩ = false := by decide
 
 /-! ## Angaben in der Werbung (§ 3 Abs 1) -/
 
