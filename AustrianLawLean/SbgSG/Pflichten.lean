@@ -67,7 +67,7 @@ Rechtssätze und Entscheidungstexte von VwGH, VfGH und Landesverwaltungsgerichte
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 3, 6, 8 bis 10 Sbg. Sammlungsgesetz (Ausnahmen, Formen, Ausweise, Abrechnung, Strafen) | `sbg_ausnahme_keine_abrechnung`, `sbg_bewilligungsfrei_unerheblich`
+-- Modultabelle: §§ 2, 3, 5, 6, 8 bis 10 Sbg. Sammlungsgesetz (Ausnahmen, Formen, Ausweise, Abrechnung, Strafen) | `sbg_ausnahme_keine_abrechnung`, `sbg_bewilligungsfrei_unerheblich`
 
 namespace AustrianLawLean.SbgSG.Pflichten
 

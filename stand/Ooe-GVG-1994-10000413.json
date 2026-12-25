@@ -131,6 +131,21 @@
       "land": "Oberösterreich",
       "gesetzesnummer": "10000413",
       "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40025108",
+      "hash": "sha256:c5d10a8777d6f58ab2a1363ee21c7f2005360a807c1f4fd9842d6524971532cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 Z 3 (Erklärung)"
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
       "nummer": "17",
       "dokumentnummer": "LOO40018984",
       "hash": "sha256:ef10978e5c766eb9ef5c00e5864813c0a64b5527d09257ad5336f189365fd2e9",
@@ -142,6 +157,21 @@
       "historisch": [
         "LOO40003929"
       ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000413",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO12005644",
+      "hash": "sha256:8c3eedfbf145327a7b714e3ed2feb267307eb36969eb716102116ca8c960bd54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 2 (Verweigerung der Rückabwicklung)"
     },
     {
       "kurz": "Oö. GVG 1994",

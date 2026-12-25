@@ -1,20 +1,24 @@
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.FristendeWerktag
+import AustrianLawLean.AHG.Haftung
 
 /-!
-# Antragsfristen im Grundverkehr: Verschiebung und Unterbrechung im Frühjahr 2020
+# Antragsfristen im Grundverkehr: Verschiebung, freier 24. Dezember und Verlängerung im Frühjahr 2020
 
 Gemeinsamer Baustein der Module `Verfahren` zu den Grundverkehrsgesetzen. Eine Frist, in der bei der Behörde ein Antrag
 oder eine Erklärung einzubringen ist, rechnet das Modell mit beiden Regeln für ein Ende am freien Tag (§ 33 Abs 2 AVG,
-Art 5 EuFrÜb; `Grundlagen.Fristende.rechtzeitigAvgOderArt5`), weil die Landesgesetze dazu schweigen (**Lesart**).
+Art 5 EuFrÜb), weil die Landesgesetze dazu schweigen (**Lesart**). Nach dem AVG ist der 24. Dezember erst seit dem
+1. März 2013 frei (`Grundlagen.Fristende.werktagAvg`).
 
-**Frühjahr 2020:** Das COVID-19-Verwaltungsrechtliche Begleitgesetz hat die Zeit vom 22. März bis 30. April 2020 aus
-bestimmten Fristen ausgenommen, nach § 2 Abs 1 Z 1 aus der Zeit für verfahrenseinleitende Anträge (§ 13 Abs 8 AVG). Das
-verlängerte Ende rechnet das Modell nicht: Überschneidet sich die Frist mit diesem Zeitraum und wäre die Handlung sonst
-verspätet oder zweifelhaft, sagt es `offen` (nie `nein`).
+**Frühjahr 2020** (COVID-19-Verwaltungsrechtliches Begleitgesetz, `NOR40222502`, `NOR40222503`, `NOR40221452`): § 2 Abs 1
+nimmt die Zeit vom 22. März bis 30. April 2020 aus der Zeit für verfahrenseinleitende Anträge (Z 1) aus und verlängert
+Entscheidungsfristen um sechs Wochen, kürzere um ihre eigene Dauer (Z 2 und Schlusssatz). § 1 Abs 1 unterbricht in
+anhängigen Verfahren laufende Fristen bis zum 30. April 2020; sie beginnen am 1. Mai 2020 neu. Nach § 6 gilt das
+sinngemäß für Verwaltungsgerichte. Die Nichteinrechnung nach Z 1 zählt `AHG.Haftung.covidTage`.
 
-Entscheidungsfristen verlängern sich nach § 2 Abs 1 (Z 2 und Schlusssatz) desselben Gesetzes um sechs Wochen, kürzere um
-ihre eigene Dauer: Berührt eine Behördenfrist den
-Zeitraum, sagt das Modell nach dem Ende nicht, dass sie abgelaufen ist (`behoerdenfrist`).
+Ob eine Frist des Grundverkehrs ein verfahrenseinleitender Antrag, eine Entscheidungsfrist oder eine Frist in einem
+anhängigen Verfahren ist, entscheidet das Modell nicht: Berührt die Frist den Zeitraum und wäre die Handlung sonst
+verspätet oder zweifelhaft, sagt es bis zum spätesten so verlängerten Ende `offen`, danach wie ohne das Gesetz. Eine
+behördliche Verkürzung oder Festsetzung nach § 1 Abs 2 ist nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -23,7 +27,7 @@ namespace AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5 rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender werktagAvg)
 
 /-- Erster Tag des im Frühjahr 2020 ausgenommenen Zeitraums. -/
 def covidBeginn : Datum := ⟨2020, 3, 22⟩
@@ -31,56 +35,133 @@ def covidBeginn : Datum := ⟨2020, 3, 22⟩
 /-- Letzter Tag des im Frühjahr 2020 ausgenommenen Zeitraums. -/
 def covidEnde : Datum := ⟨2020, 4, 30⟩
 
+/-- Tag, an dem nach § 1 Abs 1 COVID-19-VwBG unterbrochene Fristen neu beginnen. -/
+def covidNeubeginn : Datum := ⟨2020, 5, 1⟩
+
 /-- Berührt die Frist vom Ereignistag bis zum rechnerischen Ende den Zeitraum vom 22. März bis 30. April 2020? -/
 def beruehrt2020 (ereignis ende : Datum) : Bool :=
   Datum.le ereignis covidEnde && Datum.le covidBeginn ende
 
-/-- Ist die Handlung am Tag `tag` in der Frist, die am `ereignis` beginnt und rechnerisch am `ende` abläuft, rechtzeitig? -/
-def antragsfrist (ereignis ende tag : Datum) : Wertung :=
-  match rechtzeitigAvgOderArt5 ende tag with
+/-- Ende bei offener Regel für den freien Tag (§ 33 Abs 2 AVG oder Art 5 EuFrÜb); der 24. Dezember erst seit 1. März 2013. -/
+def endeAvgOderArt5 (rechnerisch : Datum) : Ende :=
+  let a := werktagAvg rechnerisch.toTag
+  let b := Regel.art5.ende (argKalender .offen) rechnerisch.toTag
+  Ende.aus (min a b.frueh) (max a b.spaet)
+
+/-- Ende, wenn offen ist, ob ein Fristende an einem freien Tag überhaupt rückt (Frist der Behörde). -/
+def endeMitOderOhne (rechnerisch : Datum) : Ende :=
+  Ende.aus rechnerisch.toTag (werktagAvg rechnerisch.toTag)
+
+/-- Der späteste Tag, auf den ein Ende an einem freien Tag rücken kann (§ 33 Abs 2 AVG). -/
+def spaetestesEnde (rechnerisch : Datum) : Datum := Datum.ofTag (werktagAvg rechnerisch.toTag)
+
+/-- § 2 Abs 1 Z 1 COVID-19-VwBG: das rechnerische Ende, verlängert um die nicht eingerechneten Tage. -/
+def verlaengertAntrag (ereignis ende : Datum) : Datum :=
+  Datum.plusTage ende
+    (AHG.Haftung.covidTage .zivilrecht (argKalender .offen) true true ereignis.toTag ende.toTag)
+
+/-- § 2 Abs 1 Z 2 und Schlusssatz COVID-19-VwBG: sechs Wochen (42 Tage) später, eine kürzere Frist um ihre eigene Dauer. -/
+def verlaengertEntscheidung (ereignis ende : Datum) : Datum :=
+  Datum.plusTage ende (min 42 (ende.toTag - ereignis.toTag))
+
+/-- Die spätere zweier Daten. -/
+def spaeter (a b : Datum) : Datum := if Datum.le a b then b else a
+
+/-- Ergänzt `x` um die Unsicherheit aus dem Frühjahr 2020: Wäre die Handlung sonst nicht rechtzeitig und liegt sie noch bis
+    zum verlängerten Ende `spaet`, ist sie `offen`. -/
+def offenBis (x : Wertung) (beruehrt : Bool) (spaet : Ende) (tag : Datum) : Wertung :=
+  match x with
   | .ja => .ja
-  | x => if beruehrt2020 ereignis ende then .offen else x
+  | x => if beruehrt && spaet.rechtzeitig tag.toTag != .nein then .offen else x
+
+/-- Verfahrenseinleitender Antrag: Ist die Handlung am Tag `tag` in der Frist, die am `ereignis` beginnt und rechnerisch am
+    `ende` abläuft, rechtzeitig? -/
+def antragsfrist (ereignis ende tag : Datum) : Wertung :=
+  offenBis ((endeAvgOderArt5 ende).rechtzeitig tag.toTag) (beruehrt2020 ereignis ende)
+    (endeAvgOderArt5 (verlaengertAntrag ereignis ende)) tag
+
+/-- Frist in einem anhängigen Verfahren (etwa nach einer Aufforderung): wie `antragsfrist`, aber das späteste verlängerte
+    Ende ist auch der Neubeginn nach § 1 Abs 1 COVID-19-VwBG; `neuesEnde` ist das ab dem 1. Mai 2020 neu gerechnete Ende. -/
+def antragsfristAnhaengig (ereignis ende neuesEnde tag : Datum) : Wertung :=
+  offenBis ((endeAvgOderArt5 ende).rechtzeitig tag.toTag) (beruehrt2020 ereignis ende)
+    (endeAvgOderArt5 (spaeter (verlaengertAntrag ereignis ende) neuesEnde)) tag
 
 /-- Frist, die der Behörde, dem Gericht oder einer Kammer läuft: Ist die Frist am Tag `tag` noch offen (`ja`)? Verschiebung am
-    freien Tag offen; berührt die Frist das Frühjahr 2020 (§ 2 Abs 1 Z 2 COVID-19-Verwaltungsrechtliches Begleitgesetz:
-    Entscheidungsfristen um sechs Wochen verlängert), ist ein `nein` nicht gesichert (`offen`). -/
+    freien Tag offen; Frühjahr 2020 nach § 2 Abs 1 Z 2. -/
 def behoerdenfrist (ereignis ende tag : Datum) : Wertung :=
-  match rechtzeitigMitOderOhneVerschiebung ende tag with
-  | .ja => .ja
-  | x => if beruehrt2020 ereignis ende then .offen else x
+  offenBis ((endeMitOderOhne ende).rechtzeitig tag.toTag) (beruehrt2020 ereignis ende)
+    (endeMitOderOhne (verlaengertEntscheidung ereignis ende)) tag
 
-/-- Der späteste Tag, auf den ein Ende an einem freien Tag rücken kann (höchstens eine Woche nach dem rechnerischen). -/
-def spaetestesEnde (rechnerisch : Datum) : Datum :=
-  (((List.range 8).map (Datum.plusTage rechnerisch)).filter
-    (fun d => rechtzeitigMitOderOhneVerschiebung rechnerisch d != .nein)).getLastD rechnerisch
+/-- Frist einer Partei oder Kammer in einem anhängigen Verfahren ohne Antrag (Verschiebung offen): wie `behoerdenfrist`,
+    dazu der Neubeginn nach § 1 Abs 1. -/
+def leistungsfristAnhaengig (ereignis ende neuesEnde tag : Datum) : Wertung :=
+  offenBis ((endeMitOderOhne ende).rechtzeitig tag.toTag) (beruehrt2020 ereignis ende)
+    (endeMitOderOhne (spaeter (verlaengertEntscheidung ereignis ende) neuesEnde)) tag
 
-/-- Berührt die Frist das Frühjahr 2020, sagt auch die Behördenfrist nie `nein`. -/
-theorem behoerdenfrist_2020_nie_nein (ereignis ende tag : Datum) (h : beruehrt2020 ereignis ende = true) :
+/-- Außerhalb des Frühjahrs 2020 ist `antragsfrist` die Rechnung mit den beiden Verschiebungsregeln. -/
+theorem antragsfrist_ohne_2020 (ereignis ende tag : Datum) (h : beruehrt2020 ereignis ende = false) :
+    antragsfrist ereignis ende tag = (endeAvgOderArt5 ende).rechtzeitig tag.toTag := by
+  unfold antragsfrist offenBis
+  cases (endeAvgOderArt5 ende).rechtzeitig tag.toTag <;> simp [h]
+
+/-- Bis zum verlängerten Ende ist das Ergebnis im Frühjahr 2020 nie `nein`. -/
+theorem antragsfrist_2020_nicht_nein_bis (ereignis ende tag : Datum) (h : beruehrt2020 ereignis ende = true)
+    (hb : (endeAvgOderArt5 (verlaengertAntrag ereignis ende)).rechtzeitig tag.toTag ≠ .nein) :
+    antragsfrist ereignis ende tag ≠ .nein := by
+  unfold antragsfrist offenBis
+  cases hw : (endeAvgOderArt5 ende).rechtzeitig tag.toTag <;> simp [h, hb]
+
+/-- Dasselbe für die Frist der Behörde. -/
+theorem behoerdenfrist_2020_nicht_nein_bis (ereignis ende tag : Datum) (h : beruehrt2020 ereignis ende = true)
+    (hb : (endeMitOderOhne (verlaengertEntscheidung ereignis ende)).rechtzeitig tag.toTag ≠ .nein) :
     behoerdenfrist ereignis ende tag ≠ .nein := by
-  unfold behoerdenfrist
-  cases rechtzeitigMitOderOhneVerschiebung ende tag <;> simp [h]
+  unfold behoerdenfrist offenBis
+  cases hw : (endeMitOderOhne ende).rechtzeitig tag.toTag <;> simp [h, hb]
 
+/-- Frist vom 10. März bis 10. April 2020: am 15. April `offen`, am 21. Mai `nein` (das späteste verlängerte Ende ist der
+    20. Mai), auch 2021; dieselbe Lage 2026 ist am 15. April verspätet. -/
+example : antragsfrist ⟨2020, 3, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 4, 15⟩ = .offen
+    ∧ antragsfrist ⟨2020, 3, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 5, 20⟩ = .offen
+    ∧ antragsfrist ⟨2020, 3, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 5, 21⟩ = .nein
+    ∧ antragsfrist ⟨2020, 3, 10⟩ ⟨2020, 4, 10⟩ ⟨2021, 1, 4⟩ = .nein
+    ∧ antragsfrist ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ ⟨2026, 4, 15⟩ = .nein := by
+  decide +kernel
+
+/-- Behördenfrist vom 2. Dezember 2019 bis 2. Juni 2020: bis zum 14. Juli 2020 `offen`, am 15. Juli abgelaufen. -/
 example : behoerdenfrist ⟨2019, 12, 2⟩ ⟨2020, 6, 2⟩ ⟨2020, 6, 3⟩ = .offen
+    ∧ behoerdenfrist ⟨2019, 12, 2⟩ ⟨2020, 6, 2⟩ ⟨2020, 7, 14⟩ = .offen
+    ∧ behoerdenfrist ⟨2019, 12, 2⟩ ⟨2020, 6, 2⟩ ⟨2020, 7, 15⟩ = .nein
     ∧ behoerdenfrist ⟨2026, 2, 2⟩ ⟨2026, 6, 2⟩ ⟨2026, 6, 3⟩ = .nein
     ∧ spaetestesEnde ⟨2026, 6, 29⟩ = ⟨2026, 6, 29⟩ ∧ spaetestesEnde ⟨2024, 6, 29⟩ = ⟨2024, 7, 1⟩ := by
   decide +kernel
 
-/-- Außerhalb des Frühjahrs 2020 ist `antragsfrist` die Rechnung mit den beiden Verschiebungsregeln. -/
-theorem antragsfrist_ohne_2020 (ereignis ende tag : Datum) (h : beruehrt2020 ereignis ende = false) :
-    antragsfrist ereignis ende tag = rechtzeitigAvgOderArt5 ende tag := by
-  unfold antragsfrist
-  cases hw : rechtzeitigAvgOderArt5 ende tag <;> simp [h]
+/-- Der 24. Dezember 2012 (ein Montag) ist noch kein freier Tag, der 24. Dezember 2013 schon. -/
+example : antragsfrist ⟨2012, 11, 26⟩ ⟨2012, 12, 24⟩ ⟨2012, 12, 27⟩ = .nein
+    ∧ antragsfrist ⟨2013, 11, 26⟩ ⟨2013, 12, 24⟩ ⟨2013, 12, 27⟩ = .offen := by
+  decide +kernel
 
-/-- Berührt die Frist das Frühjahr 2020, ist das Ergebnis nie `nein`. -/
-theorem antragsfrist_2020_nie_nein (ereignis ende tag : Datum) (h : beruehrt2020 ereignis ende = true) :
-    antragsfrist ereignis ende tag ≠ .nein := by
-  unfold antragsfrist
-  cases rechtzeitigAvgOderArt5 ende tag <;> simp [h]
+/-- Neubeginn nach § 1 Abs 1, wenn er später ist als das nach § 2 verlängerte Ende: bis zu ihm `offen`, danach `nein`. -/
+example : antragsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 3, 31⟩ ⟨2020, 5, 22⟩ ⟨2020, 5, 22⟩ = .offen
+    ∧ antragsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 3, 31⟩ ⟨2020, 5, 22⟩ ⟨2020, 5, 25⟩ = .nein
+    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 6, 5⟩ ⟨2020, 6, 5⟩ = .offen
+    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 6, 5⟩ ⟨2020, 6, 8⟩ = .nein := by
+  decide +kernel
 
-/-- Frist ab 10. März 2020 bis 10. April 2020: eine Handlung am 15. April ist nicht `nein`, sondern `offen`; dieselbe Lage
-    im Jahr 2026 ist verspätet. -/
-example : antragsfrist ⟨2020, 3, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 4, 15⟩ = .offen
-    ∧ antragsfrist ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ ⟨2026, 4, 15⟩ = .nein := by
+/-- Liegt der Neubeginn früher, zählt das nach § 2 verlängerte Ende; eine Entscheidungsfrist von 14 Tagen wird nur um 14 Tage verlängert. -/
+example : antragsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 5, 1⟩ ⟨2020, 5, 20⟩ = .offen
+    ∧ leistungsfristAnhaengig ⟨2020, 3, 10⟩ ⟨2020, 4, 14⟩ ⟨2020, 5, 1⟩ ⟨2020, 5, 19⟩ = .offen
+    ∧ behoerdenfrist ⟨2020, 3, 20⟩ ⟨2020, 4, 3⟩ ⟨2020, 4, 17⟩ = .offen
+    ∧ behoerdenfrist ⟨2020, 3, 20⟩ ⟨2020, 4, 3⟩ ⟨2020, 4, 20⟩ = .nein := by
+  decide +kernel
+
+/-- Ränder des Zeitraums: eine Frist, die am 30. April 2020 beginnt oder am 22. März 2020 rechnerisch endet, ist berührt. -/
+example : beruehrt2020 ⟨2020, 4, 30⟩ ⟨2020, 5, 28⟩ = true ∧ beruehrt2020 ⟨2020, 5, 1⟩ ⟨2020, 5, 29⟩ = false
+    ∧ beruehrt2020 ⟨2020, 2, 22⟩ ⟨2020, 3, 22⟩ = true ∧ beruehrt2020 ⟨2020, 2, 21⟩ ⟨2020, 3, 21⟩ = false := by
+  decide +kernel
+
+/-- Ende an einem Samstag (27. Juni 2026): beim Antrag ist der Montag rechtzeitig, bei der Leistungsfrist offen. -/
+example : antragsfristAnhaengig ⟨2026, 6, 1⟩ ⟨2026, 6, 27⟩ ⟨2020, 5, 29⟩ ⟨2026, 6, 29⟩ = .ja
+    ∧ leistungsfristAnhaengig ⟨2026, 6, 1⟩ ⟨2026, 6, 27⟩ ⟨2020, 5, 29⟩ ⟨2026, 6, 29⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.Grundlagen.GrundverkehrFrist

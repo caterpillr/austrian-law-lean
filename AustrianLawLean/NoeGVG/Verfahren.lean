@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 # NÖ GVG 2007: Antrag, Interessentenverfahren, ausländische Personen, Unwirksamkeit, Versteigerung und Strafen (§§ 10 bis 40)
 
 Fassung: RIS, NÖ Grundverkehrsgesetz 2007, Gesetzesnummer 20001061 (Landesrecht Niederösterreich), Fassung vom
-25. Dezember 2026, CC BY 4.0. Dokumentnummern: § 10 (`LNO40088270`), § 11 (`LNO40041035`), § 18 (`LNO40041042`),
+25. Dezember 2026, CC BY 4.0. Dokumentnummern: § 10 (`LNO40088270`), § 11 (`LNO40041035`), § 17 (`LNO40012347`), § 18 (`LNO40041042`),
 § 19 (`LNO40012349`), § 22 (`LNO40012352`), § 24 (`LNO40082581`), § 25 (`LNO40012355`), § 27 (`LNO40012357`),
 § 30 (`LNO40041054`), § 31 (`LNO40012361`), § 32 (`LNO40041056`), § 38 (`LNO40041062`), § 39 (`LNO40041063`),
 § 40 (`LNO40082597`); zum Vergleich die frühere Fassung des § 10 (`LNO40012340`).
@@ -46,9 +46,11 @@ nur deren Datum und setzen einen Vertrag ab dem 7. Mai 2019 voraus.
 * Antragsfristen: `Grundlagen.GrundverkehrFrist.antragsfrist` (Ende am freien Tag nach § 33 Abs 2 AVG oder Art 5
   EuFrÜb, sonst `offen`).
 * Behördenfristen (§§ 11, 24, 30 bis 32): ob ein Ende am freien Tag verschoben wird, ist offen.
+* Frühjahr 2020 (§§ 1, 2 und 6 COVID-19-VwBG): Berührt eine Frist den Zeitraum, ist das Ergebnis bis zum spätesten
+  verlängerten Ende `offen` (Kopf von `Grundlagen.GrundverkehrFrist`).
 * § 24 gilt nur, wenn mit dem Erwerb ein beruflicher Zweck verfolgt wird.
-* `stellungnahmeNachAnmeldefrist` rechnet die 35 Tage am Stück: Endet die Anmeldefrist erst an einem späteren Werktag
-  (Feiertag am 21. Tag), beginnen die zwei Wochen entsprechend später; das ist nicht erfasst.
+* `stellungnahmeNachAnmeldefrist` rechnet die 35 Tage am Stück. Endet die Anmeldefrist erst an einem späteren Werktag
+  (Feiertag am 21. Tag), beginnen die zwei Wochen entsprechend später; dazwischen gibt die Funktion `offen`.
 
 ## Nicht modelliert
 
@@ -58,6 +60,7 @@ nur deren Datum und setzen einen Vertrag ab dem 7. Mai 2019 voraus.
   gelten § 6 Abs 2 Z 1 und 4 nicht).
 * § 31 Abs 5 bis 7 (geringstes Gebot, Ausfall des neuen Termins), § 38 Abs 3 (Versuch) und Abs 5 (Nutzungsverbot),
   Verschulden.
+* Der Vorrang gerichtlich strafbarer Handlungen nach § 38 Abs 4.
 * Rechtsprechung: VwGH-Rechtssätze zu §§ 11 und 38 abgefragt (erste Trefferseite); LVwG und OGH nicht.
 
 Keine Rechtsauskunft. Siehe README.
@@ -69,7 +72,8 @@ namespace AustrianLawLean.NoeGVG.Verfahren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist behoerdenfrist spaetestesEnde)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist antragsfristAnhaengig behoerdenfrist leistungsfristAnhaengig
+  spaetestesEnde covidNeubeginn)
 
 /-- Verträge ab diesem Tag unterliegen der Fassung der Novelle LGBl. Nr. 38/2019 (§ 39 Abs 3). -/
 def novelle2019 : Datum := ⟨2019, 5, 7⟩
@@ -120,7 +124,7 @@ example : antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some .nein
 /-- § 11 Abs 3: Anmeldefrist drei Wochen (21 Tage) ab der Übermittlung der Kundmachung an die Bezirksbauernkammer. -/
 def anmeldungRechtzeitig (uebermittlung tag : Datum) : Option Wertung :=
   if Datum.lt uebermittlung novelle2019 then none
-  else some (antragsfrist uebermittlung (Datum.plusTage uebermittlung 21) tag)
+  else some (antragsfristAnhaengig uebermittlung (Datum.plusTage uebermittlung 21) (Datum.plusTage covidNeubeginn 21) tag)
 
 /-- Übermittlung am 3. August 2026: der 24. August ist der 21. Tag, der 25. August zu spät. -/
 example : anmeldungRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 8, 24⟩ = some .ja
@@ -133,9 +137,10 @@ def stellungnahmeNachAnmeldefrist (uebermittlung tag : Datum) : Option Wertung :
   else
     let rechnerisch := Datum.plusTage uebermittlung 35
     let spaet := Datum.plusTage (spaetestesEnde (Datum.plusTage uebermittlung 21)) 14
-    some (match behoerdenfrist uebermittlung rechnerisch tag with
+    let neu := Datum.plusTage covidNeubeginn 35
+    some (match leistungsfristAnhaengig uebermittlung rechnerisch neu tag with
       | .ja => .ja
-      | x => if behoerdenfrist uebermittlung spaet tag = .nein then x else .offen)
+      | x => if leistungsfristAnhaengig uebermittlung spaet neu tag = .nein then x else .offen)
 
 example : stellungnahmeNachAnmeldefrist ⟨2026, 8, 3⟩ ⟨2026, 9, 7⟩ = some .ja
     ∧ stellungnahmeNachAnmeldefrist ⟨2026, 8, 3⟩ ⟨2026, 9, 8⟩ = some .nein := by decide +kernel
@@ -236,7 +241,8 @@ example : keinHindernisParagraph19 ⟨.nein, 6, false, .nein, 10⟩ = .ja ∧ ke
     ∧ keinHindernisParagraph19 ⟨.nein, 0, false, .nein, 9⟩ = .nein ∧ keinHindernisParagraph19 ⟨.nein, 0, false, .ja, 0⟩ = .ja := by
   decide
 
-/-- § 24: Entscheidung bei beruflichem Zweck binnen drei Monaten ab Einlangen; `none`: keine Frist des § 24 (kein
+/-- § 24: Entscheidung bei beruflichem Zweck binnen drei Monaten ab Einlangen; die Bestimmung nennt als Behörde die
+    Landesregierung und steht bei den Regeln für ausländische Personen (§§ 17 ff, **Lesart**: nur dort gerechnet). `none`: keine Frist des § 24 (kein
     beruflicher Zweck oder Einlangen vor dem 1. Jänner 2026). -/
 def entscheidungBeruflich (einlangen tag : Datum) (beruflich : Bool) : Option Wertung :=
   if !beruflich || Datum.lt einlangen paragraph24Ab then none
@@ -254,7 +260,7 @@ example : entscheidungBeruflich ⟨2026, 2, 2⟩ ⟨2026, 5, 4⟩ true = some .o
 /-- § 25 und § 27 Abs 1: Frist von vier Wochen nach Aufforderung durch die Behörde. -/
 def nachAufforderung (aufforderung tag : Datum) : Option Wertung :=
   if Datum.lt aufforderung novelle2019 then none
-  else some (antragsfrist aufforderung (Datum.plusTage aufforderung 28) tag)
+  else some (antragsfristAnhaengig aufforderung (Datum.plusTage aufforderung 28) (Datum.plusTage covidNeubeginn 28) tag)
 
 /-- § 27 Abs 4: Löschung, wenn die Genehmigung rechtskräftig versagt wird oder der Antrag nicht fristgerecht kommt. -/
 def loeschung (versagtRechtskraeftig antragNichtFristgerecht : Bool) : Bool :=
@@ -311,7 +317,8 @@ inductive Uebertretung where
   | auflagen
   deriving DecidableEq, Repr
 
-/-- § 38 Abs 4: Höchstbetrag der Geldstrafe in Euro (für alle Fälle gleich). -/
+/-- § 38 Abs 4: Höchstbetrag der Geldstrafe in Euro (für alle Fälle gleich). Abs 4 gilt nur, „sofern die Tat nicht den
+    Tatbestand“ einer gerichtlich strafbaren Handlung bildet; das prüft die Konstante nicht. -/
 def hoechststrafeEuro : Nat := 21800
 
 /-- § 38 Abs 4: Ersatzfreiheitsstrafe bis zu drei Wochen. -/
@@ -330,5 +337,20 @@ theorem zustand_vor_antrag (u : Uebertretung) (h : u ≠ .antragVersaeumt) (a : 
 
 example : verjaehrungsBeginn .antragVersaeumt (some ⟨2026, 4, 1⟩) none = some ⟨2026, 4, 1⟩
     ∧ hoechststrafeEuro = 21800 ∧ ersatzfreiheitsstrafeTage = 21 := by decide
+
+/-- Fristende unter der Woche und Neubeginn 2020; 21. Tag an einem Samstag: am Ende der Stellungnahmefrist `offen`. -/
+example : nachAufforderung ⟨2026, 6, 10⟩ ⟨2026, 7, 8⟩ = some .ja ∧ nachAufforderung ⟨2026, 6, 10⟩ ⟨2026, 7, 9⟩ = some .nein
+    ∧ nachAufforderung ⟨2020, 3, 10⟩ ⟨2020, 5, 29⟩ = some .offen ∧ nachAufforderung ⟨2020, 3, 10⟩ ⟨2020, 6, 1⟩ = some .nein
+    ∧ anmeldungRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 5, 22⟩ = some .offen ∧ anmeldungRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 5, 25⟩ = some .nein
+    ∧ stellungnahmeNachAnmeldefrist ⟨2020, 3, 10⟩ ⟨2020, 6, 5⟩ = some .offen
+    ∧ stellungnahmeNachAnmeldefrist ⟨2020, 3, 10⟩ ⟨2020, 6, 8⟩ = some .nein
+    ∧ stellungnahmeNachAnmeldefrist ⟨2026, 8, 1⟩ ⟨2026, 9, 7⟩ = some .offen := by
+  decide +kernel
+
+/-- 21. Tag unter der Woche (Mittwoch); fällt er auf Fronleichnam 2026, ist die Stellungnahme noch am 19. Juni `offen`. -/
+example : anmeldungRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 7, 1⟩ = some .ja ∧ anmeldungRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 7, 2⟩ = some .nein
+    ∧ stellungnahmeNachAnmeldefrist ⟨2026, 5, 14⟩ ⟨2026, 6, 19⟩ = some .offen
+    ∧ stellungnahmeNachAnmeldefrist ⟨2026, 5, 14⟩ ⟨2026, 6, 22⟩ = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.NoeGVG.Verfahren

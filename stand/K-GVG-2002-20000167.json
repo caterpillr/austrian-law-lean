@@ -103,6 +103,21 @@
       "land": "Kärnten",
       "gesetzesnummer": "20000167",
       "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40016623",
+      "hash": "sha256:8bdc3d5a565cfd9badc79986b2abdd3ff070b47c3eaabf9c2550818a6d7871d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 2 bis 5 (Verwendungszweck, Auflagen)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
       "nummer": "17",
       "dokumentnummer": "LKT40004076",
       "hash": "sha256:25fdd8e0b56455b17605060938b24c1f737f3c28efa3a6be2e589dcefa063589",

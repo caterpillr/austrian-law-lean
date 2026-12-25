@@ -148,6 +148,7 @@ example : unterlagenErfuellt ⟨true, false, false, false, false, false⟩ = fal
 inductive Zurueckweisung where
   /-- Das Ansuchen kann ohne weiteres Verfahren zurückgewiesen werden (Ermessen). -/
   | ermessen
+  /-- Kein Grund nach § 6 Abs 4; andere Bestimmungen sind damit nicht geprüft. -/
   | keinGrund
   deriving DecidableEq, Repr
 

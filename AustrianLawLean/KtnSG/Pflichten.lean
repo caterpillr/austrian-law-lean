@@ -185,6 +185,7 @@ example : behoerde ⟨2014, 1, 1⟩ true true false true = some .buergermeister 
 inductive Aberkennung where
   /-- Die Behörde kann aberkennen (Ermessen). -/
   | ermessen
+  /-- Kein Grund nach § 6 Abs 3; andere Bestimmungen sind damit nicht geprüft. -/
   | keinGrund
   deriving DecidableEq, Repr
 

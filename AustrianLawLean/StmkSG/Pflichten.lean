@@ -66,8 +66,10 @@ Rechtssätze und Entscheidungstexte von VwGH, VfGH und Landesverwaltungsgerichte
 
 * § 5 Abs 1 (Formen), Abs 2 (Inhalt der Bewilligung und Auflagen) und Abs 3 (wer die Legitimationen ausstellt).
 * § 8 Abs 1 (Einsicht und Auskunft) als Befugnis ohne Voraussetzung.
+* § 8 Abs 2 (Rechnungslegung auf Verlangen in der von der Behörde gesetzten Frist): keine eigene Rechenregel.
 * § 10 Abs 3 (Widmung der Strafgelder), § 10a (Übergang 2005), § 10b (Bezeichnungen), § 12 (Inkrafttreten der Novellen).
-* Der Vorrang gerichtlich strafbarer Handlungen nach § 22 Abs 1 VStG ist nicht modelliert.
+* Der Vorrang gerichtlich strafbarer Handlungen nach § 22 Abs 1 VStG ist für § 10 Abs 1 nicht modelliert; § 10 Abs 2
+  gilt nach seinem Wortlaut unbeschadet einer strafgerichtlichen Ahndung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -189,7 +191,7 @@ example : behoerde ⟨1969, 10, 10⟩ .eineGemeinde = some .buergermeister ∧ b
     eigenerWirkungsbereich .eineGemeinde true false = false ∧ eigenerWirkungsbereich .ganzesLand true true = false := by
   decide
 
-/-! ## Unterlagen (§ 5 Abs 5) und Rechnungslegung (§ 8 Abs 2) -/
+/-! ## Unterlagen (§ 5 Abs 5) -/
 
 /-- Was eine Sammelliste tragen muss, und ob die Büchsen gesichert sind. -/
 structure Unterlagen where
@@ -232,15 +234,6 @@ def sammlerZulaessig (vertrauenswuerdig : Wertung) (verlangt vorgewiesen : Bool)
 theorem stmk_legitimation_verlangt (w : Wertung) : sammlerZulaessig w true false = .nein := by cases w <;> rfl
 
 example : sammlerZulaessig .ja true true = .ja ∧ sammlerZulaessig .offen false false = .offen := by decide
-
-/-- § 8 Abs 2: Rechnung ist nur auf Verlangen zu legen, in der von der Behörde festgesetzten Frist (Tage als Eingabe). `none`: kein
-    Verlangen, keine Pflicht. -/
-def rechnungsFristTage (verlangt : Bool) (fristTage : Nat) : Option Nat := if verlangt then some fristTage else none
-
-/-- Ohne Verlangen läuft keine Frist. -/
-theorem stmk_ohne_verlangen_keine_rechnung (n : Nat) : rechnungsFristTage false n = none := rfl
-
-example : rechnungsFristTage true 30 = some 30 := by decide
 
 /-! ## Widerruf (§ 8 Abs 3) -/
 

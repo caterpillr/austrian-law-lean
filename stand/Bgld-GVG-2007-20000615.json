@@ -140,6 +140,21 @@
       "land": "Burgenland",
       "gesetzesnummer": "20000615",
       "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40015597",
+      "hash": "sha256:38a3582e61fc73d4050e9d7dbdfcf8e53bf6d05e8205254668476a2f2c0cb320",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BglGVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 2 (Bescheid als Bieternachweis)"
+    },
+    {
+      "kurz": "Bgld. GVG 2007",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000615",
+      "art": "§",
       "nummer": "14",
       "dokumentnummer": "LBG40007707",
       "hash": "sha256:69d77dbc409c1ed076dcabd06abe67e82a96a17ad88168ccc307089e74ee21af",

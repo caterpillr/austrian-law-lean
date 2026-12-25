@@ -76,6 +76,8 @@ betrifft die Briefwahl und die Anfechtung, keine der hier modellierten Regeln zu
 * § 5a Abs 10 erlaubt ein Duplikat bei einer unbrauchbaren Karte, die noch nicht zugeklebt und nicht
   unterschrieben ist; für eine unbrauchbare zugeklebte oder unterschriebene Karte sagt er nichts. Das Modell gibt
   `.nichtGeregelt`.
+* § 5a Abs 4 letzter Satz nennt für die längere schriftliche Frist die Übergabe an eine bevollmächtigte Person;
+  ob die Selbstabholung genügt, sagt er nicht. Das Modell gibt `.offen`.
 
 ## Nicht modelliert
 
@@ -164,97 +166,107 @@ structure Antrag where
   selbst : Bool
   /-- Abs 4: eine persönliche Übergabe der Wahlkarte an eine bevollmächtigte Person ist möglich. -/
   uebergabeAnBevollmaechtigte : Bool
+  /-- Die Person kann die Wahlkarte selbst abholen. -/
+  selbstabholung : Bool
   deriving DecidableEq, Repr
 
 /-- Bis zum zweiten Tag vor dem Wahltag, 12.00 Uhr (12.00 eingeschlossen, Lesart). -/
 def bisZweiterTagMittag (wahltag tag minute : Nat) : Bool :=
   decide (tag + 2 < wahltag) || (decide (tag + 2 = wahltag) && decide (minute ≤ 12 * 60))
 
-/-- § 5a Abs 4: rechtzeitig nach der Form. Die längere schriftliche Frist gilt nach dem Wortlaut bei möglicher
-    Übergabe an eine bevollmächtigte Person; zur Selbstabholung schweigt er, das Modell wendet sie dort nicht an
-    (Lesart). -/
-def rechtzeitig (wahltag : Nat) (a : Antrag) : Bool :=
+/-- § 5a Abs 4: rechtzeitig nach der Form. Die längere schriftliche Frist gilt nach dem Wortlaut, „wenn eine persönliche
+    Übergabe der Wahlkarte an eine vom Antragsteller bevollmächtigte Person möglich ist“. Ob es genügt, dass die Person die
+    Karte selbst abholen kann, sagt der Text nicht: dann `offen`. -/
+def rechtzeitig (wahltag : Nat) (a : Antrag) : Wertung :=
   match a.form with
   | .schriftlich =>
-      decide (a.tag + 4 ≤ wahltag) ||
-        (a.uebergabeAnBevollmaechtigte && bisZweiterTagMittag wahltag a.tag a.minute)
-  | .muendlich => bisZweiterTagMittag wahltag a.tag a.minute
-  | .telefonisch => false
+      if a.tag + 4 ≤ wahltag then .ja
+      else if bisZweiterTagMittag wahltag a.tag a.minute then
+        (if a.uebergabeAnBevollmaechtigte then .ja else if a.selbstabholung then .offen else .nein)
+      else .nein
+  | .muendlich => ofBool (bisZweiterTagMittag wahltag a.tag a.minute)
+  | .telefonisch => .nein
 
 /-- § 5a Abs 4: Ist der Antrag zulässig und rechtzeitig? `ausschreibung` ist der Tag der Wahlausschreibung. `none`
     für einen Wahltag vor dem 1. Jänner 2024. -/
-def antragZulaessig (wahltag ausschreibung : Nat) (a : Antrag) : Option Bool :=
+def antragZulaessig (wahltag ausschreibung : Nat) (a : Antrag) : Option Wertung :=
   if wahltag < inkrafttreten then none
-  else some (a.grundAngegeben && a.selbst && decide (ausschreibung ≤ a.tag) && rechtzeitig wahltag a)
+  else some (und (ofBool (a.grundAngegeben && a.selbst && decide (ausschreibung ≤ a.tag))) (rechtzeitig wahltag a))
 
 /-- **Satz (§ 5a Abs 4 Satz 4):** Ein schriftlicher Antrag ohne mögliche Übergabe an Bevollmächtigte ist genau
-    dann zulässig, wenn der Grund angegeben ist, er von der Person selbst stammt und zwischen Ausschreibung und
+    dann sicher zulässig, wenn der Grund angegeben ist, er von der Person selbst stammt und zwischen Ausschreibung und
     dem vierten Tag vor dem Wahltag einlangt. -/
 theorem schriftlich_ohne_uebergabe_gdw (w au : Nat) (a : Antrag) (hw : inkrafttreten ≤ w)
     (hf : a.form = .schriftlich) (hu : a.uebergabeAnBevollmaechtigte = false) :
-    antragZulaessig w au a = some true ↔
+    antragZulaessig w au a = some .ja ↔
       a.grundAngegeben = true ∧ a.selbst = true ∧ au ≤ a.tag ∧ a.tag + 4 ≤ w := by
   have hn : ¬ w < inkrafttreten := by omega
-  simp [antragZulaessig, hn, rechtzeitig, hf, hu, and_assoc]
+  unfold antragZulaessig rechtzeitig
+  simp only [hn, ite_false, hf, hu, Option.some.injEq]
+  cases a.grundAngegeben <;> cases a.selbst <;> cases a.selbstabholung <;> by_cases h1 : au ≤ a.tag <;>
+    by_cases h2 : a.tag + 4 ≤ w <;> cases bisZweiterTagMittag w a.tag a.minute <;> simp [h1, h2, und, ofBool]
 
 /-- **Satz (§ 5a Abs 4 Sätze 4 und 5):** Was schriftlich bis zum vierten Tag vor dem Wahltag geht, geht auch
     mündlich. -/
 theorem muendlich_weiter (w au : Nat) (a : Antrag) (hf : a.form = .schriftlich)
-    (hu : a.uebergabeAnBevollmaechtigte = false) (h : antragZulaessig w au a = some true) :
-    antragZulaessig w au { a with form := .muendlich } = some true := by
-  unfold antragZulaessig at h ⊢
-  split at h
-  · cases h
-  · rename_i hn
-    simp [rechtzeitig, hf, hu] at h
-    have : bisZweiterTagMittag w a.tag a.minute = true := by
-      have : a.tag + 2 < w := by omega
-      simp [bisZweiterTagMittag, this]
-    simp [hn, rechtzeitig, this, h]
+    (hu : a.uebergabeAnBevollmaechtigte = false) (h : antragZulaessig w au a = some .ja) :
+    antragZulaessig w au { a with form := .muendlich } = some .ja := by
+  have hn : ¬ w < inkrafttreten := by
+    intro hc; simp [antragZulaessig, hc] at h
+  obtain ⟨hg, hs, hau, ht⟩ := (schriftlich_ohne_uebergabe_gdw w au a (by omega) hf hu).1 h
+  have : bisZweiterTagMittag w a.tag a.minute = true := by
+    have : a.tag + 2 < w := by omega
+    simp [bisZweiterTagMittag, this]
+  simp [antragZulaessig, hn, rechtzeitig, this, hg, hs, hau, und, ofBool]
 
 /-- **Satz (§ 5a Abs 4 Sätze 2 und 3):** Telefonisch oder durch einen Vertreter geht es nie. -/
 theorem telefon_oder_vertreter_nie (w au : Nat) (a : Antrag) (h : a.form = .telefonisch ∨ a.selbst = false) :
-    antragZulaessig w au a ≠ some true := by
+    antragZulaessig w au a ≠ some .ja := by
   unfold antragZulaessig
   split
   · simp
-  · rcases h with h | h <;> simp [rechtzeitig, h]
+  · rcases h with h | h
+    · cases hb : a.grundAngegeben && a.selbst && decide (au ≤ a.tag) <;> simp [rechtzeitig, h, und, ofBool]
+    · cases hr : rechtzeitig w a <;> simp [h, und, ofBool]
 
 /-- Schriftlich, am Mittwoch vor dem Wahlsonntag 23. April 2028 (vierter Tag davor) eingelangt. -/
 def beispielAntrag : Antrag :=
   { form := .schriftlich, tag := AVG.Fristen.tagNr 2028 4 19, minute := 15 * 60, grundAngegeben := true,
-    selbst := true, uebergabeAnBevollmaechtigte := false }
+    selbst := true, uebergabeAnBevollmaechtigte := false, selbstabholung := false }
 
 /-- Ausschreibung zum Beispiel: 14. Februar 2028. -/
 def beispielAusschreibung : Nat := AVG.Fristen.tagNr 2028 2 14
 
-example : antragZulaessig beispielWahltag beispielAusschreibung beispielAntrag = some true ∧
+example : antragZulaessig beispielWahltag beispielAusschreibung beispielAntrag = some .ja ∧
     antragZulaessig beispielWahltag beispielAusschreibung
-      { beispielAntrag with tag := AVG.Fristen.tagNr 2028 4 20 } = some false ∧
+      { beispielAntrag with tag := AVG.Fristen.tagNr 2028 4 20 } = some .nein ∧
     antragZulaessig beispielWahltag beispielAusschreibung
       { beispielAntrag with tag := AVG.Fristen.tagNr 2028 4 21, minute := 720, uebergabeAnBevollmaechtigte := true }
-      = some true ∧
+      = some .ja ∧
     antragZulaessig beispielWahltag beispielAusschreibung
-      { beispielAntrag with form := .muendlich, tag := AVG.Fristen.tagNr 2028 4 21, minute := 720 } = some true ∧
+      { beispielAntrag with tag := AVG.Fristen.tagNr 2028 4 21, minute := 720, selbstabholung := true }
+      = some .offen ∧
     antragZulaessig beispielWahltag beispielAusschreibung
-      { beispielAntrag with form := .muendlich, tag := AVG.Fristen.tagNr 2028 4 21, minute := 721 } = some false ∧
+      { beispielAntrag with form := .muendlich, tag := AVG.Fristen.tagNr 2028 4 21, minute := 720 } = some .ja ∧
     antragZulaessig beispielWahltag beispielAusschreibung
-      { beispielAntrag with form := .muendlich, tag := AVG.Fristen.tagNr 2028 4 22, minute := 0 } = some false := by
+      { beispielAntrag with form := .muendlich, tag := AVG.Fristen.tagNr 2028 4 21, minute := 721 } = some .nein ∧
+    antragZulaessig beispielWahltag beispielAusschreibung
+      { beispielAntrag with form := .muendlich, tag := AVG.Fristen.tagNr 2028 4 22, minute := 0 } = some .nein := by
   decide
 
 example : antragZulaessig beispielWahltag beispielAusschreibung
-      { beispielAntrag with tag := AVG.Fristen.tagNr 2028 2 13 } = some false ∧
+      { beispielAntrag with tag := AVG.Fristen.tagNr 2028 2 13 } = some .nein ∧
     antragZulaessig beispielWahltag beispielAusschreibung
-      { beispielAntrag with tag := AVG.Fristen.tagNr 2028 2 14 } = some true ∧
+      { beispielAntrag with tag := AVG.Fristen.tagNr 2028 2 14 } = some .ja ∧
     antragZulaessig beispielWahltag beispielAusschreibung
-      { beispielAntrag with grundAngegeben := false } = some false ∧
-    antragZulaessig beispielWahltag beispielAusschreibung { beispielAntrag with selbst := false } = some false ∧
+      { beispielAntrag with grundAngegeben := false } = some .nein ∧
+    antragZulaessig beispielWahltag beispielAusschreibung { beispielAntrag with selbst := false } = some .nein ∧
     antragZulaessig beispielWahltag beispielAusschreibung
-      { beispielAntrag with form := .telefonisch } = some false ∧
+      { beispielAntrag with form := .telefonisch } = some .nein ∧
     antragZulaessig (AVG.Fristen.tagNr 2023 12 31) 0 beispielAntrag = none := by decide
 
 example : antragZulaessig beispielWahltag beispielAusschreibung { beispielAntrag with form := .muendlich } =
-    some true :=
+    some .ja :=
   muendlich_weiter _ _ _ rfl rfl (by decide)
 
 /-! ## Wahlkarte für den zweiten Wahlgang (§ 5a Abs 7) -/
@@ -382,5 +394,10 @@ example : auskunftPflicht beispielWahltag (AVG.Fristen.tagNr 2028 5 22) = some t
 
 example : auskunftPflicht beispielWahltag (AVG.Fristen.tagNr 2028 5 23) = some false :=
   auskunft_vor_loeschung _ _ true (by decide)
+
+/-- Am Tag vor dem Wahltag ist der schriftliche Antrag auch bei Selbstabholung zu spät. -/
+example : antragZulaessig beispielWahltag beispielAusschreibung
+    { beispielAntrag with tag := AVG.Fristen.tagNr 2028 4 22, selbstabholung := true } = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.BPraesWG.Wahlkarte

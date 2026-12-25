@@ -75,6 +75,8 @@ darunter ist eine gültige Stimme für diese Partei. Die Übertragung auf § 13 
 
 * Ein Stimmzettel, der zwei verschiedene Wahlwerber anzeichnet, ist auch dann ungültig, wenn die Deutlichkeit
   des Zeichens offen ist (`zwei_werber_ungueltig`).
+* Solange ein Urteil offen ist, nennt das Modell keine Summe und damit keinen Gewählten, auch wenn die sicheren
+  Stimmen allein schon reichen würden (`bpraeswg_offene_stimme_keine_summe`).
 
 ## Spannungen
 
@@ -103,7 +105,7 @@ darunter ist eine gültige Stimme für diese Partei. Die Übertragung auf § 13 
 * § 14 Abs 3 (örtliche und überörtliche Feststellung nach der NRWO), § 14a (Bezirkswahlbehörde).
 -/
 
--- Modultabelle: §§ 10 Abs 5 Z 12, 11 bis 14 und 20 BPräsWG (gültige und ungültige Stimmzettel, Kuvert, Stimmenzählung) | `zwei_werber_ungueltig`, `gueltig_gdw`, `ausgeschieden_ungueltig`, `abgegeben_eq`
+-- Modultabelle: §§ 10 Abs 5 Z 12, 11 bis 14 und 20 BPräsWG (gültige und ungültige Stimmzettel, Kuvert, Stimmenzählung) | `zwei_werber_ungueltig`, `bpraeswg_gueltig_gdw`, `ausgeschieden_ungueltig`, `abgegeben_eq`
 
 namespace AustrianLawLean.BPraesWG.Stimmzettel
 
@@ -219,7 +221,7 @@ theorem ungueltig_of_grund (a : Art) (z : Zettel) (h : gruende a z ≠ []) : urt
 
 /-- **Satz (§§ 12, 13):** Gültig für `s` ist ein Stimmzettel genau dann, wenn kein Grund vorliegt, kein Abriss die
     Wahl verdunkelt, der Wille eindeutig ist und er `s` trägt. -/
-theorem gueltig_gdw (a : Art) (z : Zettel) (s : Stimme) :
+theorem bpraeswg_gueltig_gdw (a : Art) (z : Zettel) (s : Stimme) :
     urteil a z = .gueltig s ↔
       gruende a z = [] ∧ z.abrissUneindeutig = .nein ∧ z.eindeutig = .ja ∧ stimme a z = some s := by
   unfold urteil
@@ -463,43 +465,57 @@ example : kuvertUrteil .erster .namen ⟨false, false, []⟩ = .ungueltig ∧
 
 /-! ## Stimmenzählung (§ 14 Abs 1 und 2) -/
 
-/-- Zahl der gültigen Stimmen (§ 14 Abs 1 lit c). -/
-def gueltige (l : List Urteil) : Nat := l.countP fun u => match u with | .gueltig _ => true | _ => false
+/-- Ist ein Urteil noch offen? Dann hängt jede Zählung davon ab, wie es entschieden wird. -/
+def offene (l : List Urteil) : Bool := l.any (· == .offen)
 
-/-- Zahl der ungültigen Stimmen (§ 14 Abs 1 lit b). -/
-def ungueltige (l : List Urteil) : Nat := l.countP (· == .ungueltig)
+/-- Zahl der gültigen Stimmen (§ 14 Abs 1 lit c); `none`, solange ein Urteil offen ist. -/
+def gueltige (l : List Urteil) : Option Nat :=
+  if offene l then none else some (l.countP fun u => match u with | .gueltig _ => true | _ => false)
 
-/-- Abgegebene gültige und ungültige Stimmen (§ 14 Abs 1 lit a): nichtige Stimmabgaben zählen nicht. -/
-def abgegebene (l : List Urteil) : Nat := l.countP (· != .nichtig)
+/-- Zahl der ungültigen Stimmen (§ 14 Abs 1 lit b); `none`, solange ein Urteil offen ist. -/
+def ungueltige (l : List Urteil) : Option Nat := if offene l then none else some (l.countP (· == .ungueltig))
 
-/-- Stimmen für `s`. -/
-def stimmenFuer (s : Stimme) (l : List Urteil) : Nat := l.countP (· == .gueltig s)
+/-- Abgegebene gültige und ungültige Stimmen (§ 14 Abs 1 lit a): nichtige Stimmabgaben zählen nicht; `none`, solange ein
+    Urteil offen ist. -/
+def abgegebene (l : List Urteil) : Option Nat := if offene l then none else some (l.countP (· != .nichtig))
 
-/-- Wahlwerbersummen (§ 14 Abs 1 lit d) bei `n` Wahlwerbern. -/
-def wahlwerberSummen (n : Nat) (l : List Urteil) : List Nat :=
-  (List.range n).map fun i => stimmenFuer (.werber i) l
+/-- Stimmen für `s`; `none`, solange ein Urteil offen ist. -/
+def stimmenFuer (s : Stimme) (l : List Urteil) : Option Nat :=
+  if offene l then none else some (l.countP (· == .gueltig s))
+
+/-- Wahlwerbersummen (§ 14 Abs 1 lit d) bei `n` Wahlwerbern; `none`, solange ein Urteil offen ist. -/
+def wahlwerberSummen (n : Nat) (l : List Urteil) : Option (List Nat) :=
+  if offene l then none else some ((List.range n).map fun i => l.countP (· == .gueltig (.werber i)))
 
 /-- **Satz (§ 14 Abs 1 lit a bis c):** Ist kein Urteil offen, sind die abgegebenen Stimmen die Summe der gültigen
     und der ungültigen. -/
-theorem abgegeben_eq (l : List Urteil) (h : ∀ u ∈ l, u ≠ .offen) : abgegebene l = gueltige l + ungueltige l := by
-  induction l with
-  | nil => rfl
-  | cons u l ih =>
-      have ih' := ih (fun v hv => h v (List.mem_cons_of_mem _ hv))
-      have hu := h u (List.mem_cons_self ..)
-      cases u with
-      | gueltig s => simp [abgegebene, gueltige, ungueltige] at ih' ⊢; omega
-      | ungueltig => simp [abgegebene, gueltige, ungueltige] at ih' ⊢; omega
-      | nichtig => simpa [abgegebene, gueltige, ungueltige] using ih'
-      | offen => exact absurd rfl hu
+theorem abgegeben_eq (l : List Urteil) (h : ∀ u ∈ l, u ≠ .offen) :
+    abgegebene l = (gueltige l).bind (fun g => (ungueltige l).map (g + ·)) := by
+  have ho : offene l = false := by
+    simp only [offene, List.any_eq_false, beq_iff_eq]
+    exact h
+  have hz : l.countP (· != .nichtig) =
+      l.countP (fun u => match u with | .gueltig _ => true | _ => false) + l.countP (· == .ungueltig) := by
+    clear ho
+    induction l with
+    | nil => rfl
+    | cons u l ih =>
+        have ih' := ih (fun v hv => h v (List.mem_cons_of_mem _ hv))
+        have hu := h u (List.mem_cons_self ..)
+        cases u with
+        | gueltig s => simp at ih' ⊢; omega
+        | ungueltig => simp at ih' ⊢; omega
+        | nichtig => simpa using ih'
+        | offen => exact absurd rfl hu
+  simp [abgegebene, gueltige, ungueltige, ho, hz]
 
 /-- **Satz (§ 14 Abs 1 lit d, § 17):** Eine zusätzliche ungültige Stimme ändert weder die Wahlwerbersummen noch,
     wer gewählt ist. Folgt unmittelbar aus der Definition. -/
 theorem ungueltige_aendern_wahl_nicht (n : Nat) (l : List Urteil) :
     wahlwerberSummen n (.ungueltig :: l) = wahlwerberSummen n l ∧
-    Ergebnis.gewaehlt (wahlwerberSummen n (.ungueltig :: l)) = Ergebnis.gewaehlt (wahlwerberSummen n l) := by
+    (wahlwerberSummen n (.ungueltig :: l)).map Ergebnis.gewaehlt = (wahlwerberSummen n l).map Ergebnis.gewaehlt := by
   have h : wahlwerberSummen n (.ungueltig :: l) = wahlwerberSummen n l := by
-    simp [wahlwerberSummen, stimmenFuer]
+    simp [wahlwerberSummen, offene]
   exact ⟨h, by rw [h]⟩
 
 /-- Sechs Kuverts: drei für den ersten, zwei für den zweiten Wahlwerber, ein ungültiges. -/
@@ -507,13 +523,25 @@ def beispielUrteile : List Urteil :=
   [.gueltig (.werber 0), .gueltig (.werber 0), .gueltig (.werber 0), .gueltig (.werber 1),
    .gueltig (.werber 1), .ungueltig]
 
-example : gueltige beispielUrteile = 5 ∧ ungueltige beispielUrteile = 1 ∧
-    wahlwerberSummen 2 beispielUrteile = [3, 2] ∧ Ergebnis.gewaehlt (wahlwerberSummen 2 beispielUrteile) = some 0 := by
+example : gueltige beispielUrteile = some 5 ∧ ungueltige beispielUrteile = some 1 ∧
+    wahlwerberSummen 2 beispielUrteile = some [3, 2] ∧
+    (wahlwerberSummen 2 beispielUrteile).map Ergebnis.gewaehlt = some (some 0) := by
   decide
 
-example : abgegebene (.nichtig :: beispielUrteile) = 6 ∧ ungueltige (.nichtig :: beispielUrteile) = 1 := by decide
+example : abgegebene (.nichtig :: beispielUrteile) = some 6 ∧ ungueltige (.nichtig :: beispielUrteile) = some 1 := by decide
 
-example : abgegebene beispielUrteile = gueltige beispielUrteile + ungueltige beispielUrteile :=
+/-- Eine offene Stimme neben einer gültigen kann einen Gleichstand bedeuten: Es wird keine Summe und kein Gewählter
+    genannt. -/
+theorem bpraeswg_offene_stimme_keine_summe :
+    wahlwerberSummen 2 [.gueltig (.werber 0), .offen] = none ∧ gueltige [.gueltig (.werber 0), .offen] = none := by
+  decide
+
+example : abgegebene beispielUrteile = (gueltige beispielUrteile).bind (fun g => (ungueltige beispielUrteile).map (g + ·)) :=
   abgegeben_eq _ (by decide)
+
+/-- Stimmen je Wahlwerber werden ohne offenes Urteil gezählt, mit offenem Urteil nicht. -/
+example : stimmenFuer (.werber 0) [.gueltig (.werber 0), .gueltig (.werber 1), .ungueltig] = some 1
+    ∧ stimmenFuer (.werber 0) [.gueltig (.werber 0), .offen] = none := by
+  decide +kernel
 
 end AustrianLawLean.BPraesWG.Stimmzettel
