@@ -33,8 +33,9 @@ Zitate:
 
 § 26 Abs 5 (`NOR40204958`): Die §§ 22 bis 25 in der Fassung 2015 „sind auf strafbare Handlungen anzuwenden, die nach dem
 Inkrafttreten begangen werden“; Inkrafttreten ist der Tag nach der Kundmachung, der 24. 2. 2015. `rahmen` und `ahndung`
-nehmen den Tag der Tat (`verfall` hat keinen): ab 24. 2. 2015 die Fassung 2015, vom 1. 1. 2002 bis 23. 2. 2015 die Euro-Fassung davor, für frühere Taten
-(Schilling) `nichtModelliert`. Dass der 24. 2. 2015 selbst schon zur neuen Fassung zählt, ist **Lesart**. Eine Tat, die
+nehmen den Tag der Tat: ab 24. 2. 2015 die Fassung 2015, vom 1. 1. 2002 bis 23. 2. 2015 die Euro-Fassung davor, für frühere Taten
+(Schilling) `nichtModelliert`. `verfall` kennt keine Beträge in Schilling oder Euro und rechnet § 25 Abs 3, der seit dem
+1. Juli 1992 gleich lautet (`NOR12036072` bis 23. 2. 2015, dann `NOR40168511`); für frühere Taten `none`. Dass der 24. 2. 2015 selbst schon zur neuen Fassung zählt, ist **Lesart**. Eine Tat, die
 sich über den Stichtag erstreckt, ist kein einzelner Tag; das Modell beurteilt sie nicht.
 
 ## Rechtsprechung
@@ -58,6 +59,10 @@ sich über den Stichtag erstreckt, ist kein einzelner Tag; das Modell beurteilt 
 
 ## Nicht modelliert
 
+* Die Günstigkeit nach § 1 Abs 2 VStG: „Die Strafe richtet sich nach dem zur Zeit der Tat geltenden Recht, es sei denn, dass das
+  zur Zeit der Entscheidung geltende Recht in seiner Gesamtauswirkung für den Täter günstiger wäre.“ (NOR40147705). `rahmen`
+  wählt allein nach dem Tag der Tat. Ist eine Handlung heute erlaubt oder milder bedroht (etwa Behandlungen mit Spendersamen bei
+  zwei Frauen vor 2015), gibt das Modell trotzdem den alten Rahmen.
 * Die Verjährung nach § 31 VStG (ein Jahr Verfolgung, drei Jahre Strafbarkeit ab Abschluss der Tat; dazu
   `VStG.Verjaehrung`) und die Strafbemessung nach § 19 VStG. Für Taten vor 2015 ist die Strafbarkeit in aller Regel
   verjährt.
@@ -154,7 +159,8 @@ def rahmenAlt : Tatbestand → Option Strafe
 
 /-- §§ 22 bis 24 mit § 26 Abs 5: der Strafrahmen nach dem Tag der Tat. Die alten Tatbestände sind enger (etwa nur Samen,
     in § 22 Abs 1 Z 3 nur § 9 ohne Überlassen, keine Präimplantationsdiagnostik): Ob der damalige Wortlaut das Verhalten
-    erfasst, gibt `altErfasst` an; die Wertung wird nur für Taten vor dem 24. 2. 2015 gelesen. -/
+    erfasst, gibt `altErfasst` an; die Wertung wird nur für Taten vor dem 24. 2. 2015 gelesen. Die Günstigkeit nach § 1 Abs 2
+    VStG prüft die Funktion nicht: Sie nennt das Recht zur Tatzeit. -/
 def rahmen (t : Tatbestand) (tat : Datum) (altErfasst : Wertung) : Rahmen :=
   if Datum.le inkrafttreten2015 tat then .strafe (rahmenNeu t)
   else if Datum.le ⟨2002, 1, 1⟩ tat then
@@ -213,10 +219,9 @@ inductive Ahndung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 1 und 2: die Ahndung. `versuch` ändert nichts, weil der Versuch strafbar ist (`versuch_wie_vollendung`). Ein
-    fehlender Tatbestand steht fest, auch wenn die gerichtliche Strafbarkeit offen ist. -/
-def ahndung (t : Tatbestand) (tat : Datum) (altErfasst : Wertung) (gerichtlichStrafbar : Wertung) (versuch : Bool) : Ahndung :=
-  let _ := versuch
+/-- § 25 Abs 1 und 2: die Ahndung. Sie gilt für die Vollendung wie für den Versuch, weil „Der Versuch ist strafbar.“ (Abs 2).
+    Ein fehlender Tatbestand steht fest, auch wenn die gerichtliche Strafbarkeit offen ist. -/
+def ahndung (t : Tatbestand) (tat : Datum) (altErfasst : Wertung) (gerichtlichStrafbar : Wertung) : Ahndung :=
   match rahmen t tat altErfasst with
   | .keinTatbestand => .keinTatbestand
   | .nichtModelliert => .nichtModelliert
@@ -227,22 +232,18 @@ def ahndung (t : Tatbestand) (tat : Datum) (altErfasst : Wertung) (gerichtlichSt
     | .nein => .verwaltungsstrafe s
     | .offen => .offen
 
-/-- **Satz (§ 25 Abs 2):** Der Versuch wird gleich behandelt wie die Vollendung, bei allen Eingaben. -/
-theorem versuch_wie_vollendung (t : Tatbestand) (tat : Datum) (e g : Wertung) :
-    ahndung t tat e g true = ahndung t tat e g false := rfl
-
 /-- **Satz (§ 25 Abs 1):** Ist die Tat gerichtlich strafbar, gibt es nie eine Verwaltungsstrafe. -/
-theorem gerichtlich_nie_verwaltungsstrafe (t : Tatbestand) (tat : Datum) (e : Wertung) (v : Bool) (s : Strafe) :
-    ahndung t tat e .ja v ≠ .verwaltungsstrafe s := by
+theorem gerichtlich_nie_verwaltungsstrafe (t : Tatbestand) (tat : Datum) (e : Wertung) (s : Strafe) :
+    ahndung t tat e .ja ≠ .verwaltungsstrafe s := by
   unfold ahndung; cases rahmen t tat e <;> simp
 
 /-- Nicht-Leerheit: alle Ausgänge. -/
 theorem ahndung_beispiele :
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .ja false = .gerichtlich ∧
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .offen false = .offen ∧
-    ahndung .p24Auskunft ⟨2014, 5, 4⟩ .ja .offen false = .keinTatbestand ∧
-    ahndung .p22OhneArzt ⟨1999, 5, 4⟩ .ja .nein false = .nichtModelliert := by
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .nein = .verwaltungsstrafe ⟨50000, 14⟩ ∧
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .ja = .gerichtlich ∧
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .offen = .offen ∧
+    ahndung .p24Auskunft ⟨2014, 5, 4⟩ .ja .offen = .keinTatbestand ∧
+    ahndung .p22OhneArzt ⟨1999, 5, 4⟩ .ja .nein = .nichtModelliert := by
   decide
 
 /-! ## Verfall (§ 25 Abs 3) -/
@@ -258,37 +259,54 @@ inductive Verfall where
   | offen
   deriving DecidableEq, Repr
 
+/-- Inkrafttreten des FMedG (BGBl Nr 275/1992) und damit des § 25 Abs 3. -/
+def verfallSeit : Datum := ⟨1992, 7, 1⟩
+
 /-- § 25 Abs 3: zuerst der Verfall, ist er unmöglich, die Ersatzstrafe in Höhe des Entgelts, außer sie stünde außer
-    Verhältnis. -/
-def verfall (entgeltCent : Nat) (moeglich ausserVerhaeltnis : Wertung) : Verfall :=
-  if entgeltCent = 0 then .keinEntgelt
-  else
-    match moeglich with
-    | .ja => .fuerVerfallenErklaeren entgeltCent
-    | .offen => .offen
-    | .nein =>
-      match ausserVerhaeltnis with
-      | .ja => .absehenGanzOderTeilweise entgeltCent
-      | .nein => .ersatzstrafe entgeltCent
+    Verhältnis. `tat` ist der Tag der Tat; `none` vor dem 1. Juli 1992. -/
+def verfall (tat : Datum) (entgeltCent : Nat) (moeglich ausserVerhaeltnis : Wertung) : Option Verfall :=
+  if Datum.lt tat verfallSeit then none
+  else some <|
+    if entgeltCent = 0 then .keinEntgelt
+    else
+      match moeglich with
+      | .ja => .fuerVerfallenErklaeren entgeltCent
       | .offen => .offen
+      | .nein =>
+        match ausserVerhaeltnis with
+        | .ja => .absehenGanzOderTeilweise entgeltCent
+        | .nein => .ersatzstrafe entgeltCent
+        | .offen => .offen
 
 /-- **Satz:** Eine Ersatzstrafe ist genau das Entgelt, nie mehr. -/
-theorem ersatzstrafe_nie_ueber_entgelt (e c : Nat) (m a : Wertung) (h : verfall e m a = .ersatzstrafe c) : c = e := by
+theorem ersatzstrafe_nie_ueber_entgelt (d : Datum) (e c : Nat) (m a : Wertung)
+    (h : verfall d e m a = some (.ersatzstrafe c)) : c = e := by
   unfold verfall at h
   split at h
   · simp at h
-  · cases m <;> cases a <;> simp at h <;> exact h.symm
+  · split at h
+    · simp at h
+    · cases m <;> cases a <;> simp at h <;> exact h.symm
 
 /-- **Satz (§ 25 Abs 3 Satz 2):** Ist der Verfall möglich, gibt es weder Ersatzstrafe noch Absehen, wie immer das
     Verhältnis beurteilt wird. -/
-theorem verfall_vor_ersatz (e : Nat) (a : Wertung) (h : e ≠ 0) : verfall e .ja a = .fuerVerfallenErklaeren e := by
-  simp [verfall, h]
+theorem verfall_vor_ersatz (d : Datum) (e : Nat) (a : Wertung) (hd : Datum.lt d verfallSeit = false) (h : e ≠ 0) :
+    verfall d e .ja a = some (.fuerVerfallenErklaeren e) := by
+  simp [verfall, hd, h]
 
 /-- Nicht-Leerheit: alle Ausgänge (500 Euro Entgelt). -/
-theorem verfall_beispiele :
-    verfall 0 .offen .offen = .keinEntgelt ∧ verfall 50000 .ja .offen = .fuerVerfallenErklaeren 50000 ∧
-    verfall 50000 .nein .nein = .ersatzstrafe 50000 ∧ verfall 50000 .nein .ja = .absehenGanzOderTeilweise 50000 ∧
-    verfall 50000 .offen .nein = .offen ∧ verfall 50000 .nein .offen = .offen := by
+theorem fmedg_verfall_beispiele :
+    verfall ⟨2026, 5, 4⟩ 0 .offen .offen = some .keinEntgelt ∧
+    verfall ⟨2026, 5, 4⟩ 50000 .ja .offen = some (.fuerVerfallenErklaeren 50000) ∧
+    verfall ⟨2026, 5, 4⟩ 50000 .nein .nein = some (.ersatzstrafe 50000) ∧
+    verfall ⟨2026, 5, 4⟩ 50000 .nein .ja = some (.absehenGanzOderTeilweise 50000) ∧
+    verfall ⟨2026, 5, 4⟩ 50000 .offen .nein = some .offen ∧ verfall ⟨2026, 5, 4⟩ 50000 .nein .offen = some .offen := by
+  decide
+
+/-- Grenze beidseitig: am 30. Juni 1992 keine Aussage, am 1. Juli 1992 Verfall. -/
+theorem verfall_stichtag_1992 :
+    verfall ⟨1992, 6, 30⟩ 50000 .ja .nein = none ∧
+    verfall ⟨1992, 7, 1⟩ 50000 .ja .nein = some (.fuerVerfallenErklaeren 50000) := by
   decide
 
 end AustrianLawLean.FMedG.Strafen

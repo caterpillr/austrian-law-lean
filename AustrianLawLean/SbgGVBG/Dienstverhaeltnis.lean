@@ -71,6 +71,7 @@ Vertragsbedienstetenrecht (RS0105940, RS0117960, RS0106298, RS0029652). Zwei dav
 einer Kündigung nach § 116 Abs 2 Z 1 Gem-VBG Salzburg; RS0117960 betrifft das NÖ Gemeinde-Vertragsbedienstetengesetz 1976,
 RS0106298 das Steiermärkische Gesetz. Sie sind nicht als Rechtssätze zu den hier modellierten Bestimmungen verwendet. Zur
 Probezeit keine Treffer; VwGH und LVwG zur Kündigung: keine Treffer. Dieses Modul stützt sich deshalb auf den Wortlaut.
+Entscheidungstexte: zur nachträglichen Genehmigung einer Kündigung (OGH 9ObA88/14b) siehe `SbgGVBG.Ende`.
 
 ## Befunde
 

@@ -42,7 +42,8 @@ Dienstalter von 25 Jahren“, erstmals in dem Jahr, in dem dieses bis zum 30. Se
 
 § 38 seit 2016; §§ 39 und 43 in der laut RIS seit dem 16. Juli 2026 geltenden Fassung. Die
 Funktionen zum Verfall nehmen den Tag der Frage als `stichtag`; für §§ 39 und 43 geben sie vor dem 16. Juli 2026 `none`,
-das Jahresausmaß gibt es ab dem Urlaubsjahr 2016.
+das Jahresausmaß gibt es ab dem Urlaubsjahr 2016. Die Abs 1 bis 3 des § 43 sind erst in der Fassung seit dem 1. Jänner 2012
+(LSB40013217, bis 15. Juli 2026) gelesen: Für Urlaubsjahre vor 2012 geben `verfallstag` und `verfallen` `none`.
 
 ## Lesarten
 
@@ -60,11 +61,11 @@ das Jahresausmaß gibt es ab dem Urlaubsjahr 2016.
 
 ## Rechtsprechung
 
-Abgefragt im RIS am 25. Dezember 2026: Rechtssätze (Justiz, VwGH, LVwG) zu den Suchworten ‚Gemeinde-Vertragsbedienstetengesetz
-AND Urlaub‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
-‚Gemeindevertragsbedienstetengesetz‘ mit ‚Abfertigung‘, ‚Entgeltfortzahlung‘, ‚Urlaubsentschädigung‘ und
-‚Urlaubsersatzleistung‘: keine Treffer. Zum Verfall ohne Hinwirken in der Steiermark und zur Rechtsprechung des EuGH siehe
-`StmkGVBG.Urlaub`.
+Abfrage (RIS, 25. 12. 2026), Entscheidungstexte der Justiz zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
+‚Gemeindevertragsbedienstetengesetz‘ mit ‚Urlaub‘ (4 und 6 Treffer), ‚Urlaubsentschädigung‘ (2 und 3) und
+‚Urlaubsersatzleistung‘ (3 und 1). Die Treffer betreffen auch Gesetze anderer Länder und wurden nur zum Teil gelesen; eine zu
+den hier modellierten Bestimmungen wurde dabei nicht gefunden. Rechtssätze der Justiz, des VwGH und des VfGH zu ‚Urlaub‘:
+keine Treffer. Zum Verfall ohne Hinwirken in der Steiermark und zur Rechtsprechung des EuGH siehe `StmkGVBG.Urlaub`.
 
 ## Befunde
 
@@ -149,25 +150,26 @@ def anteilArbeitstage (ausmass diensttage jahrestage : Nat) : Nat :=
 
 /-- § 43 Abs 1 bis 3: frühester Tag, mit dessen Ablauf der Urlaub des Jahres `jahr` verfallen kann (ohne Abs 5).
 `dienstlich`: Verbrauch aus dienstlichen Gründen nicht möglich; `karenzEnde`: Ende einer Karenz, bei deren Beginn der Urlaub
-gebührte; `krankheitsEnde`: Ende einer längeren Verhinderung durch Unfall oder Krankheit, die den Verbrauch unmöglich machte. -/
-def verfallstag (jahr : Nat) (dienstlich : Bool) (karenzEnde krankheitsEnde : Option Datum) : Datum :=
+gebührte; `krankheitsEnde`: Ende einer längeren Verhinderung durch Unfall oder Krankheit, die den Verbrauch unmöglich machte.
+`none` für Urlaubsjahre vor 2012 (siehe Geltungsbeginn). -/
+def verfallstag (jahr : Nat) (dienstlich : Bool) (karenzEnde krankheitsEnde : Option Datum) : Option Datum :=
+  if jahr < 2012 then none else
   let grund : Datum := ⟨jahr + (if dienstlich then 2 else 1), 12, 31⟩
   let spaeter := fun (a b : Datum) => if Datum.le a b then b else a
   let mitKarenz := match karenzEnde with
     | some k => spaeter grund (Datum.plusMonate k 18)
     | none => grund
-  match krankheitsEnde with
-  | some k => spaeter mitKarenz (Datum.plusJahre k 1)
-  | none => mitKarenz
+  some <| match krankheitsEnde with
+    | some k => spaeter mitKarenz (Datum.plusJahre k 1)
+    | none => mitKarenz
 
 /-- § 43 Abs 1 bis 5: Ist der Urlaub am `stichtag` verfallen? `hingewirkt` ist, ob der Dienstgeber rechtzeitig,
 unmissverständlich und nachweislich auf den Verbrauch hingewirkt hat. Ohne Hinwirken `offen`, wenn der Verfallstag vor dem
-16. Juli 2026 liegt. `none` vor dem Geltungsbeginn. -/
+16. Juli 2026 liegt. `none` vor dem Geltungsbeginn und für Urlaubsjahre vor 2012. -/
 def verfallen (stichtag : Datum) (jahr : Nat) (dienstlich : Bool) (karenzEnde krankheitsEnde : Option Datum)
     (hingewirkt : Wertung) : Option Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
-  else some <|
-    let ende := verfallstag jahr dienstlich karenzEnde krankheitsEnde
+  else (verfallstag jahr dienstlich karenzEnde krankheitsEnde).map fun ende =>
     if Datum.le stichtag ende then .nein
     else if Datum.lt ende geltungsbeginn ∧ hingewirkt = .nein then .offen
     else hingewirkt
@@ -231,17 +233,24 @@ example : anteil 30 181 365 ≤ 30 ∧ anteil 30 181 365 = 15 := ⟨sbg_anteil_h
 /-- Grenze beidseitig (§ 43 Abs 1 bis 3): Urlaub 2027: ohne Gründe 31. Dezember 2028, dienstlich 2029; nach Karenzende am
 30. Juni 2028 18 Monate später (30. Dezember 2029); nach Krankheit bis 1. März 2029 ein Jahr später. -/
 theorem sbg_verfallstag :
-    verfallstag 2027 false none none = ⟨2028, 12, 31⟩ ∧ verfallstag 2027 true none none = ⟨2029, 12, 31⟩ ∧
-    verfallstag 2027 false (some ⟨2028, 6, 30⟩) none = ⟨2029, 12, 30⟩ ∧
-    verfallstag 2027 false none (some ⟨2029, 3, 1⟩) = ⟨2030, 3, 1⟩ ∧
-    verfallstag 2027 false (some ⟨2027, 1, 1⟩) none = ⟨2028, 12, 31⟩ := by
+    verfallstag 2027 false none none = some ⟨2028, 12, 31⟩ ∧ verfallstag 2027 true none none = some ⟨2029, 12, 31⟩ ∧
+    verfallstag 2027 false (some ⟨2028, 6, 30⟩) none = some ⟨2029, 12, 30⟩ ∧
+    verfallstag 2027 false none (some ⟨2029, 3, 1⟩) = some ⟨2030, 3, 1⟩ ∧
+    verfallstag 2027 false (some ⟨2027, 1, 1⟩) none = some ⟨2028, 12, 31⟩ := by
+  decide
+
+/-- Grenze beidseitig: Für das Urlaubsjahr 2011 sagt das Modell nichts, ab 2012 schon. -/
+theorem sbg_verfall_urlaubsjahr_grenze :
+    verfallstag 2011 false none none = none ∧ verfallstag 2012 false none none = some ⟨2013, 12, 31⟩ ∧
+    verfallen ⟨2027, 1, 1⟩ 2011 false none none .ja = none ∧
+    verfallen ⟨2027, 1, 1⟩ 2012 false none none .ja = some .ja := by
   decide
 
 /-- § 43 Abs 5: Ohne Hinwirken ist ein Urlaub, dessen Verfallstag nicht vor dem 16. Juli 2026 liegt, nie verfallen. -/
-theorem sbg_ohne_hinwirken_kein_verfall (stichtag : Datum) (jahr : Nat) (d : Bool) (k m : Option Datum)
-    (h : Datum.lt stichtag geltungsbeginn = false)
-    (hv : Datum.lt (verfallstag jahr d k m) geltungsbeginn = false) : verfallen stichtag jahr d k m .nein = some .nein := by
-  simp only [verfallen, h, hv]
+theorem sbg_ohne_hinwirken_kein_verfall (stichtag : Datum) (jahr : Nat) (d : Bool) (k m : Option Datum) (ende : Datum)
+    (h : Datum.lt stichtag geltungsbeginn = false) (he : verfallstag jahr d k m = some ende)
+    (hv : Datum.lt ende geltungsbeginn = false) : verfallen stichtag jahr d k m .nein = some .nein := by
+  simp only [verfallen, h, he, hv, Option.map]
   split <;> simp_all
 
 /-- Beispiel: nach dem Verfallstag entscheidet das Hinwirken, am Verfallstag selbst noch nicht. -/
@@ -257,6 +266,6 @@ example :
 
 /-- Beispiel: Anwendung des Satzes am 1. Jänner 2029. -/
 example : verfallen ⟨2029, 1, 1⟩ 2027 false none none .nein = some .nein :=
-  sbg_ohne_hinwirken_kein_verfall _ _ _ _ _ (by decide) (by decide)
+  sbg_ohne_hinwirken_kein_verfall _ _ _ _ _ ⟨2028, 12, 31⟩ (by decide) (by decide) (by decide)
 
 end AustrianLawLean.SbgGVBG.Urlaub

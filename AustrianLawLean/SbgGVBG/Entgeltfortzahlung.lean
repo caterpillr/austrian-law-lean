@@ -58,10 +58,10 @@ Fassungen sind nicht gelesen.
 
 ## Rechtsprechung
 
-Abgefragt im RIS am 25. Dezember 2026: Rechtssätze (Justiz, VwGH, LVwG) zu den Suchworten ‚Gemeinde-Vertragsbedienstetengesetz
-AND Dienstverhinderung‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
-‚Gemeindevertragsbedienstetengesetz‘ mit ‚Abfertigung‘, ‚Entgeltfortzahlung‘, ‚Urlaubsentschädigung‘ und
-‚Urlaubsersatzleistung‘: keine Treffer. Das Modul stützt sich auf den Wortlaut.
+Abfrage (RIS, 25. 12. 2026), Entscheidungstexte der Justiz zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
+‚Gemeindevertragsbedienstetengesetz‘ mit ‚Entgeltfortzahlung‘ (keine Treffer) und ‚Dienstverhinderung‘ (1 und 4 Treffer). Die
+Treffer betreffen auch Gesetze anderer Länder und wurden nur zum Teil gelesen; eine zu § 113 wurde dabei nicht gefunden.
+Rechtssätze der Justiz zu ‚Dienstverhinderung‘: keine Treffer. Das Modul stützt sich auf den Wortlaut.
 
 ## Befunde
 

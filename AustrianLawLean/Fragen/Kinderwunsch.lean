@@ -107,50 +107,49 @@ theorem frage_nach_eileiterschwangerschaft :
   decide
 
 open FMedG.Strafen in
-/-- **Frage:** Ein Arzt hat 2026 eine Behandlung ohne die vorgeschriebene Zustimmung durchgeführt. Drohen ihm mehr als
-    36 000 Euro? **Antwort:** Ja, bis zu 50 000 Euro (§ 23 Abs 1 Z 1, Abs 2 Z 1 FMedG), wenn die Tat nicht gerichtlich
-    strafbar ist (§ 25 Abs 1). Für eine Tat vom 1. Jänner 2002 bis 23. Februar 2015 wäre das Höchstmaß 36 000 Euro gewesen (§ 26 Abs 5).
-    Zuständig ist der Landeshauptmann (§ 25 Abs 4), nicht die Bezirkshauptmannschaft. -/
+/-- **Frage:** Sie sind Ärztin oder Arzt und haben 2026 eine Kinderwunschbehandlung ohne die vorgeschriebene Zustimmung
+    durchgeführt. Drohen Ihnen mehr als 36 000 Euro Strafe? **Antwort:** Ja, bis zu 50 000 Euro, sofern die Tat nicht vor Gericht
+    strafbar ist. Für eine Tat von 2002 bis zum 23. Februar 2015 wären es höchstens 36 000 Euro gewesen. Über die Strafe
+    entscheidet der Landeshauptmann, nicht die Bezirkshauptmannschaft. -/
 theorem frage_strafe_arzt :
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja .nein = .verwaltungsstrafe ⟨50000, 14⟩ ∧
     rahmen .p23Behandlung ⟨2015, 2, 23⟩ .ja = .strafe ⟨36000, 14⟩ := by
   decide
 
 open FMedG.Uebergang in
-/-- **Frage:** Wir sind zwei Frauen in Lebensgemeinschaft. War die Insemination mit Spendersamen im Jänner 2015 schon nach
-    den §§ 2 und 3 FMedG möglich? **Antwort:** Ja nach diesen beiden Paragraphen: Der VfGH hatte die Schranke
-    „verschiedenen Geschlechts“ und die Samenschranke mit Ablauf des 31. Dezember 2014 aufgehoben (G16/2013). Die übrigen
-    Voraussetzungen (Meldung oder Zulassung, Beratung, Zustimmung) sind damit nicht geprüft. Am 31. Dezember 2014 war es
-    unzulässig. -/
+/-- **Frage:** Sie sind zwei Frauen in Lebensgemeinschaft und hatten im Jänner 2015 eine Insemination mit Spendersamen. War
+    das damals schon erlaubt? **Antwort:** Ja, was Geschlecht und Spendersamen betrifft: Der Verfassungsgerichtshof hat diese
+    Verbote mit Ende 2014 aufgehoben. Die übrigen Voraussetzungen wie Beratung und Zustimmung sind dabei nicht geprüft. Am
+    31. Dezember 2014 war die Behandlung noch verboten. -/
 theorem frage_jaenner_2015 :
     pruefenAm musterFrauen musterKeimzellen ⟨2015, 1, 15⟩ = .altErfuellt ∧
     pruefenAm musterFrauen musterKeimzellen ⟨2014, 12, 31⟩ = .altUnzulaessig .gleichesGeschlecht := by
   decide
 
 open FMedG.Aufzeichnungen in
-/-- **Frage:** Unser Kind wurde 2012 mit einer Samenspende gezeugt. Aus medizinischen Gründen möchte ich als
-    obsorgeberechtigte Person Auskunft über den Spender. Genügt ein Antrag bei der Klinik? **Antwort:** Nein. Für
-    Fortpflanzungen vor dem 24. Februar 2015 verlangt § 20 Abs 2 in der alten Fassung zusätzlich die
-    pflegschaftsgerichtliche Genehmigung (§ 26 Abs 3 FMedG, **Lesart**). Vorausgesetzt ist eine zum Wohl des Kindes medizinisch begründete
-    Ausnahme. -/
+/-- **Frage:** Ihr Kind wurde 2012 mit einer Samenspende gezeugt, und Sie haben die Obsorge. Aus medizinischen Gründen
+    möchten Sie Auskunft über den Spender. Genügt ein Antrag bei der Klinik? **Antwort:** Nein. Für Behandlungen vor dem
+    24. Februar 2015 muss auch das Pflegschaftsgericht zustimmen, so liest das Modell die Übergangsregel. Voraussetzung ist ein
+    medizinisch begründeter Ausnahmefall zum Wohl des Kindes. Stellen Sie den Antrag beim Bezirksgericht und legen Sie die
+    ärztliche Begründung bei. -/
 theorem frage_auskunft_altfall :
     ausnahmeAuskunft ⟨2012, 6, 1⟩ .ja false = .nurMitPflegschaftsgericht ∧
     ausnahmeAuskunft ⟨2012, 6, 1⟩ .ja true = .erteilen := by
   decide
 
 open FMedG.Aufzeichnungen in
-/-- **Frage:** Die Klinik hat Unterlagen über eine Behandlung vom 1. März 2000. Darf sie diese jetzt, am 25. Dezember 2026,
-    vernichten? **Antwort:** Nein. Die 30 Jahre laufen noch (Beginn der Frist: hier der Behandlungstag, **Annahme**), und
-    danach sind die Unterlagen dem Landeshauptmann zu übermitteln, nicht zu vernichten (§ 18 Abs 3 FMedG). -/
+/-- **Frage:** Sie führen eine Kinderwunschklinik und haben Unterlagen über eine Behandlung vom 1. März 2000. Dürfen Sie
+    diese am 25. Dezember 2026 vernichten? **Antwort:** Nein. Die 30 Jahre laufen noch; das Modell rechnet sie ab dem
+    Behandlungstag. Danach müssen Sie die Unterlagen an den Landeshauptmann übermitteln, nicht vernichten. -/
 theorem frage_unterlagen_2000 :
     pflichtAm .behandlung ⟨2000, 3, 1⟩ ⟨2026, 12, 25⟩ false = .aufbewahren ∧
     pflichtAm .behandlung ⟨2000, 3, 1⟩ ⟨2030, 3, 2⟩ false = .anLandeshauptmannUebermitteln := by
   decide
 
 open FMedG.Einrichtung FMedG.Zulaessigkeit in
-/-- **Frage:** Reicht es, wenn ein Frauenarzt dem Landeshauptmann seine Absicht meldet, um eine In-vitro-Fertilisation in der
-    Ordination durchzuführen? **Antwort:** Nein. Die Meldung genügt nur für die Insemination mit dem Samen des Partners
-    (§ 5 Abs 1 FMedG); für die In-vitro-Fertilisation braucht es die Zulassung einer Krankenanstalt (§ 5 Abs 2). -/
+/-- **Frage:** Sie sind Frauenärztin oder Frauenarzt und melden dem Landeshauptmann, dass Sie In-vitro-Fertilisationen in
+    Ihrer Ordination durchführen wollen. Reicht das? **Antwort:** Nein. Eine Meldung genügt nur für die Insemination mit dem Samen
+    des Partners. Für die In-vitro-Fertilisation braucht es eine zugelassene Krankenanstalt. -/
 theorem frage_meldung_ivf :
     erforderlich .vereinigungAusserhalb .desPaares = .zulassung ∧
     erforderlich .samenEinbringen .desPaares = .meldung := by

@@ -111,7 +111,7 @@ theorem ohne_beratung_keine_zulassung (a : Wertung) : zulassungEntscheidung a .n
   cases a <;> rfl
 
 /-- Nicht-Leerheit: alle Ausgänge. -/
-theorem zulassung_beispiele :
+theorem fmedg_zulassung_beispiele :
     zulassungEntscheidung .ja .ja = .erteilen ∧ zulassungEntscheidung .nein .offen = .versagen ∧
     zulassungEntscheidung .offen .ja = .offen ∧ zulassungEntscheidung .ja .offen = .offen := by
   decide
@@ -157,7 +157,7 @@ theorem wiederholt_ohne_ermahnung (a : Wertung) (w : Bool) : einschreiten .meldu
   cases w <;> rfl
 
 /-- Nicht-Leerheit: alle Ausgänge. -/
-theorem einschreiten_beispiele :
+theorem fmedg_einschreiten_beispiele :
     einschreiten .zulassung .ja .nein false false = .widerrufen ∧ einschreiten .meldung .ja .nein false false = .keinGrund ∧
     einschreiten .meldung .nein .nein true true = .untersagen ∧ einschreiten .meldung .nein .ja false false = .untersagen ∧
     einschreiten .zulassung .offen .nein false false = .offen ∧ einschreiten .meldung .nein .offen false false = .offen := by
@@ -213,7 +213,7 @@ theorem keimbahn_nie (d : Datum) (h : Datum.le ⟨2015, 2, 24⟩ d = true) :
   simp [verwendung, h]
 
 /-- Nicht-Leerheit und Grenze: am 23. 2. 2015 nicht modelliert, am 24. 2. 2015 alle Ausgänge. -/
-theorem verwendung_beispiele :
+theorem fmedg_verwendung_beispiele :
     verwendung .keimbahneingriff ⟨2015, 2, 23⟩ = .nichtModelliert ∧
     verwendung (.verwenden false false) ⟨2015, 2, 24⟩ = .verboten ∧
     verwendung (.verwenden false true) ⟨2015, 2, 24⟩ = .nichtVerboten ∧

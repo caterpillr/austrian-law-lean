@@ -120,6 +120,9 @@
       "hash": "sha256:f6ae51a7fcc12f9d55664354151934a356eacc66bb4b5a89a7fa787e549563db",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
+      "historisch": [
+        "LSB40013217"
+      ],
       "dateien": [
         "AustrianLawLean/SbgGVBG/Urlaub.lean"
       ]

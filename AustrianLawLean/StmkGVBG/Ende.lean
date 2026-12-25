@@ -52,7 +52,13 @@ RIS die Ersterlassung 1962.
 * **Kein Stichtag für die Abfertigung:** § 38 gilt nach seinem Wortlaut auch für Dienstverhältnisse, die ab 2003 begonnen haben
   (anders § 120 Gem-VBG in Salzburg); § 1 Abs 2 Z 1 BMSVG nimmt Arbeitsverhältnisse zu Gemeinden von der betrieblichen
   Vorsorge aus.
-* **Abfertigung unter drei Jahren:** Abs 4 bestimmt keine Höhe; das Modell gibt `none` und nicht null.
+* **Abfertigung unter drei Jahren (Lesart):** Abs 1 gibt die Abfertigung nur „nach Maßgabe der folgenden Bestimmungen“, und die
+  Staffel des Abs 4 beginnt „nach einer Dauer des Dienstverhältnisses von 3 Jahren“. Das Modell sagt darum unter 36 Monaten
+  `nein`, auch bei den Fällen des Abs 3, die keine eigene Mindestdauer nennen. Der Sterbekostenbeitrag (Abs 6) ist davon nicht
+  berührt: Er beträgt unter drei Jahren das Einfache.
+* **Konkreter Unterhaltsanspruch (Abs 6):** Der Sterbekostenbeitrag gebührt nur den gesetzlichen Erben, „zu deren Erhaltung der
+  Erblasser gesetzlich verpflichtet war“. Die Eingabe ist der konkrete Unterhaltsanspruch im Zeitpunkt des Todes (OGH
+  9ObA23/21d), nicht die bloße Stellung als Ehegatte oder Kind.
 * **Zwei Jahre (§ 38 Abs 3 Z 1):** Die Kündigung ist eine Erklärung innerhalb einer Frist; ihr Ende an einem freien Tag rückt
   auf den nächsten Werktag (`Grundlagen.Fristende`, `Regel.zivilrecht`).
 * **Anteil nach Tagen:** § 26 Abs 5 bemisst beim befristeten Dienstverhältnis Zwölftel je begonnenem Monat; wie sich das zum
@@ -80,17 +86,30 @@ GVBG ist eine **Analogie**. `stmk_austritt_mindest` zeigt die Rechnung an einem 
 
 ## Rechtsprechung
 
-Abgefragt im RIS am 25. Dezember 2026: Rechtssätze (Justiz, VwGH, LVwG) zu den Suchworten ‚Gemeinde-Vertragsbedienstetengesetz
-AND Abfertigung‘ bzw. ‚Urlaub‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
-‚Gemeindevertragsbedienstetengesetz‘ mit ‚Abfertigung‘, ‚Entgeltfortzahlung‘, ‚Urlaubsentschädigung‘ und
-‚Urlaubsersatzleistung‘: keine Treffer. Außerdem Justiz-Rechtssätze zu ‚C-233/20‘: RS0133974 und RS0133122 (zum UrlG,
-siehe Spannungen).
+* **OGH 29. 4. 2021, 9ObA23/21d** (außerordentliche Revision zurückgewiesen, `ECLI:AT:OGH0002:2021:009OBA00023.21D.0429.000`),
+  zu § 38 Abs 6: Nach der zur vergleichbaren Bestimmung des § 23 Abs 6 AngG ergangenen Rechtsprechung (RS0028716) hat der
+  gesetzliche Erbe den Anspruch nur, »wenn er tatsächlich einen konkreten Unterhaltsanspruch im Zeitpunkt des Todes des
+  Erblassers hatte«. Die allgemeine Beitragspflicht der Ehegatten nach § 94 Abs 1 ABGB genügt nicht.
+* **OLG Graz 3. 6. 2026, 6Ra21/26v** (Berufungsurteil, `ECLI:AT:OLG0639:2026:0060RA00021.26V.0603.000`; Rechtskraft nicht
+  geprüft), zu § 38 Abs 2 Z 7: Bei einvernehmlicher Auflösung braucht es eine Vereinbarung über die Abfertigung, die nach dem
+  Urteil vor dem vereinbarten Ende des Dienstverhältnisses zustande kommen muss. Die Eingabe `abfertigungVereinbart` meint eine
+  solche Vereinbarung.
+* **OGH 27. 2. 2019, 9ObA121/18m** (außerordentliche Revision zurückgewiesen,
+  `ECLI:AT:OGH0002:2019:009OBA00121.18M.0227.000`, zu einem 2016 beendeten Dienstverhältnis): § 38 gilt zwingend; eine
+  betriebliche Übung erweitert die Bemessungsgrundlage der Abfertigung nicht.
+* Abfrage (RIS, 25. 12. 2026), Entscheidungstexte der Justiz zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
+  ‚Gemeindevertragsbedienstetengesetz‘, jeweils mit ‚Abfertigung‘ (je 10 Treffer), ‚Urlaub‘ (4 und 6), ‚Urlaubsentschädigung‘
+  (2 und 3), ‚Urlaubsersatzleistung‘ (3 und 1), ‚Dienstverhinderung‘ (1 und 4) und ‚Entgeltfortzahlung‘ (keine). Die Treffer
+  betreffen auch Gesetze anderer Länder; gelesen wurden nur einzelne (die oben genannten und jene in den Nachbarmodulen).
+  Rechtssätze der Justiz, des VwGH und des VfGH zu ‚Abfertigung‘ und ‚Urlaub‘: keine Treffer. Zum unberechtigten Austritt
+  Justiz-Rechtssätze zu ‚C-233/20‘: RS0133974 und RS0133122 (zum UrlG, siehe Spannungen).
 
 ## Befunde
 
 * **Endtermin (`stmk_endtermin_nach_frist_beispiele`):** In den Beispielen endet die Kündigung am Ende der Kalenderwoche bzw.
   des Kalendermonats nach Ablauf der Frist.
 * **Abfertigung nie kleiner mit der Dauer (`stmk_abfertigung_monoton`):** Die Vielfachen steigen mit der Dauer.
+* **Drei Jahre (`stmk_abfertigung_drei_jahre`):** Unter 36 Monaten gibt das Modell keine Abfertigung (Lesart).
 * **Übernahme schließt aus (`stmk_abfertigung_uebernahme`):** Wer unmittelbar in ein anderes öffentliches Dienstverhältnis
   übernommen wird, hat keinen Anspruch, außer bei Eigenkündigung mit einem Tatbestand des Abs 3 (dieser gilt „Abweichend vom
   Abs. 2“) und beim Tod (Abs 6).
@@ -98,10 +117,14 @@ siehe Spannungen).
 ## Nicht modelliert
 
 * § 38 Abs 5 und 5a (Zurechnung früherer Dienstzeiten: Eingabe als zugerechnete Dauer) und die Gewährung des
-  Sterbekostenbeitrags an andere Personen (Abs 6 letzter Satz, Ermessen).
+  Sterbekostenbeitrags an andere Personen (Abs 6 letzter Satz, Ermessen). Ob ein konkreter Unterhaltsanspruch besteht
+  (§ 94 Abs 2 ABGB und die übrigen familienrechtlichen Vorschriften), ist Eingabe.
 * § 27 Abs 5 (Ersatzleistung für Vorjahre; ob Abs 3 sie ausschließt, sagt der Text nicht).
-* § 1b (eingetragene Partnerinnen und Partner bei § 38 Abs 3 Z 1: Teil der Eingabe), § 1 Abs 7 (subsidiär anwendbare Gesetze,
-  nicht gelesen) und § 39 (Sonderverträge).
+* § 1b (eingetragene Partnerinnen und Partner bei § 38 Abs 3 Z 1: Teil der Eingabe) und § 39 (Sonderverträge).
+* § 1 Abs 7: Sinngemäß gelten die in § 305 Abs 1 Z 6 und 7 Stmk L-DBR genannten Gesetze, das Steiermärkische
+  Landesvertragsbedienstetengesetz 1974 (LGBl Nr 125, idF LGBl Nr 22/2002) und das als Landesgesetz geltende
+  Vertragsbedienstetengesetz 1948 (idF LGBl Nr 52/2002). Ob sich daraus für die modellierten Regeln etwas ergibt, ist nicht
+  geprüft.
 * § 27 Abs 2 letzter Satz und Abs 6 (maßgebliches Beschäftigungsausmaß) und Abs 7 (Erben).
 * Ob eine Kündigung wirksam ist (§ 35 mit § 33 Abs 3 GVBG: Form und Grund) und der besondere Kündigungsschutz
   (Mutter- und Väterschutz, Arbeitsplatz-Sicherungsgesetz, Behinderteneinstellungsgesetz, Personalvertretung).
@@ -168,10 +191,14 @@ def rechtzeitigVorKarenzEnde (kuendigung karenzEnde : Datum) : Wertung :=
 /-- § 38 Abs 2 und 3: Besteht der Anspruch auf Abfertigung dem Grunde nach? `sonder` ist, ob ein Tatbestand des Abs 3 erfüllt
 ist (nur bei Eigenkündigung maßgeblich), `uebernahme` die unmittelbare Übernahme in ein anderes öffentliches Dienstverhältnis
 nach Abs 2 Z 7 letzter Halbsatz. Abs 3 gilt „Abweichend vom Abs. 2“, also auch gegen Z 7: bei Eigenkündigung entscheidet
-`sonder`. Der Tod ist Fall des Abs 6 (Sterbekostenbeitrag, `sterbekostenbeitragHalbe`). `none` vor dem Geltungsbeginn
-und beim Tod. -/
-def abfertigungDemGrunde (stichtag : Datum) (b : Beendigung) (sonder : Wertung) (uebernahme : Bool) : Option Wertung :=
+`sonder`. `dienstMonate` ist die (nach Abs 5 zugerechnete) Dauer in vollen Monaten: Unter drei Jahren besteht kein Anspruch
+(Lesart zu Abs 1 und 4, siehe Lesarten). Der Tod ist Fall des Abs 6 (Sterbekostenbeitrag, `sterbekostenbeitragHalbe`). `none`
+vor dem Geltungsbeginn und beim Tod. -/
+def abfertigungDemGrunde (stichtag : Datum) (dienstMonate : Nat) (b : Beendigung) (sonder : Wertung) (uebernahme : Bool) :
+    Option Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
+  else if b = .tod then none
+  else if dienstMonate < 36 then some .nein
   else match b with
     | .tod => none
     | .kuendigungDienstnehmer => some sonder
@@ -202,11 +229,12 @@ def abfertigungCent (dienstMonate entgeltCent kinderzulageCent : Nat) : Option N
   (vielfaches dienstMonate).map (· * (entgeltCent + kinderzulageCent))
 
 /-- § 38 Abs 6: Sterbekostenbeitrag in halben Monatsentgelten (mit Kinderzulage): die Hälfte der Abfertigung, unter drei Jahren
-das Einfache. `unterhaltsErbe`: ein gesetzlicher Erbe, zu dessen Erhaltung der Erblasser verpflichtet war; nur ihm gebührt der
-Beitrag, sonst kann er anderen gewährt werden (Ermessen: `none`). `none` auch vor dem Geltungsbeginn. -/
-def sterbekostenbeitragHalbe (stichtag : Datum) (dienstMonate : Nat) (unterhaltsErbe : Bool) : Option Nat :=
+das Einfache. `konkreterUnterhaltsanspruch`: Ein gesetzlicher Erbe hatte im Zeitpunkt des Todes tatsächlich einen konkreten
+Unterhaltsanspruch gegen den Erblasser (OGH 9ObA23/21d; die allgemeine Beitragspflicht nach § 94 Abs 1 ABGB genügt nicht).
+Nur ihm gebührt der Beitrag, sonst kann er anderen gewährt werden (Ermessen: `none`). `none` auch vor dem Geltungsbeginn. -/
+def sterbekostenbeitragHalbe (stichtag : Datum) (dienstMonate : Nat) (konkreterUnterhaltsanspruch : Bool) : Option Nat :=
   if Datum.lt stichtag geltungsbeginn then none
-  else if unterhaltsErbe = false then none
+  else if konkreterUnterhaltsanspruch = false then none
   else some (match vielfaches dienstMonate with
     | some v => v
     | none => 2)
@@ -276,40 +304,61 @@ theorem stmk_abfertigung_monoton (a b : Nat) (h : a ≤ b) : (vielfaches a).getD
 /-- Beispiel: Anwendung der Monotonie. -/
 example : (vielfaches 40).getD 0 ≤ (vielfaches 200).getD 0 := stmk_abfertigung_monoton 40 200 (by decide)
 
-/-- § 38 Abs 3 gegen Abs 2 Z 3: Bei Eigenkündigung ohne Übernahme entscheidet allein der Tatbestand des Abs 3. -/
-theorem stmk_abfertigung_eigenkuendigung (s : Wertung) :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ .kuendigungDienstnehmer s false = some s := by
+/-- § 38 Abs 3 gegen Abs 2 Z 3: Bei Eigenkündigung nach mindestens drei Jahren ohne Übernahme entscheidet allein der
+Tatbestand des Abs 3. -/
+theorem stmk_abfertigung_eigenkuendigung (m : Nat) (hm : 36 ≤ m) (s : Wertung) :
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ m .kuendigungDienstnehmer s false = some s := by
   have h : Datum.lt ⟨2027, 1, 1⟩ geltungsbeginn = false := by decide
-  simp [abfertigungDemGrunde, h]
+  have hm' : ¬ m < 36 := by omega
+  simp [abfertigungDemGrunde, h, hm']
 
 /-- § 38 Abs 2 Z 7: Die unmittelbare Übernahme schließt bei jeder Art der Beendigung außer dem Tod und der Eigenkündigung
 (Abs 3) aus. -/
-theorem stmk_abfertigung_uebernahme (b : Beendigung) (s : Wertung) (hb : b ≠ .tod) (hk : b ≠ .kuendigungDienstnehmer) :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ b s true = some .nein := by
+theorem stmk_abfertigung_uebernahme (m : Nat) (b : Beendigung) (s : Wertung) (hb : b ≠ .tod) (hk : b ≠ .kuendigungDienstnehmer) :
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ m b s true = some .nein := by
   have h : Datum.lt ⟨2027, 1, 1⟩ geltungsbeginn = false := by decide
-  cases b <;> simp_all [abfertigungDemGrunde]
+  by_cases hm : m < 36
+  · simp [abfertigungDemGrunde, h, hb, hm]
+  · cases b <;> simp_all [abfertigungDemGrunde]
 
 /-- Beispiel: § 38 Abs 2: Zeitablauf, lit. a/c/e, verschuldete Entlassung, unbegründeter Austritt und einvernehmliche
 Auflösung ohne Vereinbarung schließen aus; andere Gründe nicht; beim Tod gilt Abs 6. -/
 example :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ .zeitablauf .ja false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.kuendigungDienstgeber true) .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.kuendigungDienstgeber false) .nein false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.entlassung true) .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.entlassung false) .nein false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ .verlust .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.austritt true) .nein false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.austritt false) .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.einvernehmlich true) .nein false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.einvernehmlich true) .nein true = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.kuendigungDienstgeber false) .nein true = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.einvernehmlich false) .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ .kuendigungDienstnehmer .ja true = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ .kuendigungDienstnehmer .nein true = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ .verhinderung .nein false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ .tod .nein false = none ∧
-    abfertigungDemGrunde ⟨2020, 10, 13⟩ .zeitablauf .nein false = none := by
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 .zeitablauf .ja false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.kuendigungDienstgeber true) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.kuendigungDienstgeber false) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.entlassung true) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.entlassung false) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 .verlust .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.austritt true) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.austritt false) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.einvernehmlich true) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.einvernehmlich true) .nein true = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.kuendigungDienstgeber false) .nein true = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 (.einvernehmlich false) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 .kuendigungDienstnehmer .ja true = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 .kuendigungDienstnehmer .nein true = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 .verhinderung .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 .tod .nein false = none ∧
+    abfertigungDemGrunde ⟨2020, 10, 13⟩ 120 .zeitablauf .nein false = none := by
   decide
+
+/-- Grenze beidseitig (§ 38 Abs 1 und 4): Nach 35 Monaten kein Anspruch, auch wenn die Art der Beendigung ihn zuließe; nach
+36 Monaten besteht er. Beim Tod bleibt es beim Sterbekostenbeitrag. -/
+theorem stmk_abfertigung_drei_jahre :
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 35 (.kuendigungDienstgeber false) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 36 (.kuendigungDienstgeber false) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 35 .kuendigungDienstnehmer .ja false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 36 .kuendigungDienstnehmer .ja false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 35 .verhinderung .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 35 .tod .nein false = none := by
+  decide
+
+/-- Beispiel: Anwendung beider Sätze nach zehn Jahren. -/
+example : abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 .kuendigungDienstnehmer .ja false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ 120 .zeitablauf .nein true = some .nein :=
+  ⟨stmk_abfertigung_eigenkuendigung 120 (by decide) .ja,
+   stmk_abfertigung_uebernahme 120 .zeitablauf .nein (by decide) (by decide)⟩
 
 /-- Beispiel: 2 500 Euro Entgelt und 100 Euro Kinderzulage nach zehn Jahren: 10 400 Euro. -/
 example : abfertigungCent 120 250000 10000 = some 1040000 := by decide
@@ -337,7 +386,8 @@ theorem stmk_karenz_grenze :
 theorem stmk_sterbekosten :
     sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 35 true = some 2 ∧ sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 36 true = some 2 ∧
     sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 60 true = some 3 ∧ sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 300 true = some 12 ∧
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 60 false = none := by
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 60 false = none ∧
+    sterbekostenbeitragHalbe ⟨2020, 10, 14⟩ 60 true = some 3 ∧ sterbekostenbeitragHalbe ⟨2020, 10, 13⟩ 60 true = none := by
   decide
 
 /-- Beispiel (§ 27): 200 Stunden, Ende am 30. Juni 2027 (181 Diensttage), 40 Stunden verbraucht: 200·181 − 40·365 von

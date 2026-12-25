@@ -113,7 +113,9 @@ inductive Am where
 def inkrafttreten2015 : Datum := ⟨2015, 2, 24⟩
 
 /-- §§ 2 und 3 in der Fassung bis 31. 12. 2014: verschiedene Geschlechter, Indikation, nur eigene Zellen, Samen eines Dritten
-    nur bei der Insemination und nicht fortpflanzungsfähigem Samen des Partners. Feststehende Mängel zuerst. -/
+    nur bei der Insemination und nicht fortpflanzungsfähigem Samen des Partners. Feststehende Mängel zuerst. Die Eingabe
+    lässt auch zwei verschiedene Geschlechter in eingetragener Partnerschaft zu; eine solche gab es in diesem Zeitraum nicht,
+    das Ergebnis ist `keineBeziehung`. -/
 def altBis2014 (l : Lage) (k : Keimzellen) : Am :=
   if l.beziehung = .keine ∨ !l.beziehungAufrecht then .altUnzulaessig .keineBeziehung
   else if l.paarung = .zweiFrauen then .altUnzulaessig .gleichesGeschlecht
@@ -239,7 +241,7 @@ theorem notariatsakt_unveraendert (b : Beziehung) (k : Bool) (hb : b = .ehe ∨ 
   rcases hb with rfl | rfl <;> cases k <;> decide
 
 /-- Nicht-Leerheit: alle Ausgänge, mit der Grenze 30. 4. und 1. 5. 2011. -/
-theorem form_beispiele :
+theorem fmedg_form_beispiele :
     formAm .ehe false ⟨2026, 1, 1⟩ = .keineBesondereForm ∧ formAm .lebensgemeinschaft false ⟨2014, 1, 1⟩ = .notariatsakt ∧
     formAm .eingetragenePartnerschaft true ⟨2014, 1, 1⟩ = .nichtGeregelt ∧
     formAm .ehe true ⟨2011, 4, 30⟩ = .nichtModelliert ∧ formAm .ehe true ⟨2011, 5, 1⟩ = .notariatsakt ∧

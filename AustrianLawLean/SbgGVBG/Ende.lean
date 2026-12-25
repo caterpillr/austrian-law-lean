@@ -47,22 +47,51 @@ Abs 1a (Ausbildungsverhältnis vor 2003) ist die Eingabe `ausbildungAnschluss`.
 * **Amtsverlust (§ 119 Abs 3 und 4, LSB40026973):** „jeder Anspruch der oder des Vertragsbediensteten aus dem Dienstvertrag“ ist nach dem
   Wortlaut erloschen; ob das Unionsrecht den Mindesturlaub dennoch abgelten lässt, gibt `entschaedigung` als `offen` aus.
 * **Kalendertage (§ 47 Abs 2):** Die Umrechnung gibt Bruchteile (Zähler und Nenner); eine Rundung ordnet der Text nicht an.
-* **Abs 2a:** Die Grundlage ersetzt nur den Jahresurlaub; Verbrauch und Aliquotierung bleiben Sache des Aufrufers.
+* **Abs 2a:** Das Vierfache der Wochendienstzeit tritt an die Stelle des für das Kalenderjahr gebührenden gesamten
+  Erholungsurlaubs; Verbrauch und Aliquotierung bleiben Sache des Aufrufers.
 * **Geschlecht (§ 120 Abs 5 lit a):** Das Alter 65 bzw. 60 nach dem Wortlaut; eine Verfassungs- oder Unionsrechtsfrage zur
   ungleichen Altersgrenze wird nicht geprüft.
-* **Abfertigung unter drei Jahren:** Abs 9 bestimmt keine Höhe; das Modell gibt `none` und nicht null.
+* **Abfertigung unter drei Jahren (Lesart):** Abs 1 gibt die Abfertigung nur „nach Maßgabe der folgenden Bestimmungen“, und die
+  Staffel des Abs 9 beginnt bei „3 Jahren“. Das Modell sagt darum unter 36 Monaten `nein`, auch bei den Fällen der Abs 3 und 5,
+  die keine eigene Mindestdauer unter drei Jahren kennen (Abs 5 Z 1 verlangt zehn Jahre, Abs 5 Z 2 keine, die Höhe richtet
+  sich aber nach Abs 9). Der Sterbekostenbeitrag (Abs 12) ist davon nicht berührt.
+* **Konkreter Unterhaltsanspruch (Abs 12, Analogie):** Der Sterbekostenbeitrag gebührt nur den gesetzlichen Erben, „zu deren
+  Unterhalt der Erblasser gesetzlich verpflichtet war“. Die Eingabe ist der konkrete Anspruch im Zeitpunkt des Todes (siehe
+  Spannungen).
+
+## Spannungen
+
+### Sterbekostenbeitrag: konkreter Unterhaltsanspruch
+**Art:** Analogie
+
+**Wortlaut:** § 120 Abs 12 Gem-VBG „Der Sterbekostenbeitrag gebührt nur den gesetzlichen Erben, zu deren Unterhalt der Erblasser
+gesetzlich verpflichtet war.“ (LSB40031491)
+
+**Rechtsprechung:** OGH 29. 4. 2021, 9ObA23/21d (außerordentliche Revision zurückgewiesen,
+`ECLI:AT:OGH0002:2021:009OBA00023.21D.0429.000`), zum gleichartigen § 38 Abs 6 des steirischen Gesetzes („zu deren
+Erhaltung“): Der gesetzliche Erbe hat den Anspruch nur, »wenn er tatsächlich einen konkreten Unterhaltsanspruch im Zeitpunkt
+des Todes des Erblassers hatte«. Der Wortlaut in Salzburg sagt das nicht ausdrücklich; eine Entscheidung zu § 120 Abs 12 wurde
+nicht gefunden.
+
+**Modell:** `sterbekostenbeitragHalbe` verlangt den konkreten Anspruch; die Übertragung auf Salzburg ist eine **Analogie**.
 
 ## Rechtsprechung
 
-Abgefragt im RIS am 25. Dezember 2026: Rechtssätze (Justiz, VwGH, LVwG) zu den Suchworten ‚Gemeinde-Vertragsbedienstetengesetz
-AND Abfertigung‘ bzw. ‚Urlaub‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
-‚Gemeindevertragsbedienstetengesetz‘ mit ‚Abfertigung‘, ‚Entgeltfortzahlung‘, ‚Urlaubsentschädigung‘ und
-‚Urlaubsersatzleistung‘: keine Treffer. Zum unberechtigten Austritt vgl. RS0133974 (`StmkGVBG.Ende`, Spannungen).
+* **OGH 29. 10. 2014, 9ObA88/14b** (`ECLI:AT:OGH0002:2014:009OBA00088.14B.1029.000`), zu einem Salzburger
+  Gemeindedienstverhältnis: Eine Kündigung, die der Bürgermeister ohne den nötigen Beschluss der Gemeindevorstehung ausspricht,
+  wird durch die nachträgliche Genehmigung nur wirksam, wenn die Kündigungsfrist des § 117 zum beabsichtigten Termin gewahrt
+  bleibt; sonst ist neuerlich zu kündigen. `endtermin` setzt eine wirksame Kündigung voraus.
+* Zum Sterbekostenbeitrag siehe Spannungen.
+* Abfrage (RIS, 25. 12. 2026): Entscheidungstexte der Justiz zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
+  ‚Gemeindevertragsbedienstetengesetz‘ mit ‚Abfertigung‘ (je 10 Treffer), ‚Urlaubsentschädigung‘ (2 und 3) und
+  ‚Urlaubsersatzleistung‘ (3 und 1); gelesen wurden nur einzelne, darunter keine weitere zu §§ 47 und 120. Rechtssätze der
+  Justiz, des VwGH und des VfGH: keine Treffer. Zum unberechtigten Austritt vgl. RS0133974 (`StmkGVBG.Ende`, Spannungen).
 
 ## Befunde
 
 * **Unbegründeter Austritt kostet nicht die Entschädigung (`sbg_austritt_entschaedigung`):** Anders als in der Steiermark
   (§ 27 Abs 3 GVBG) bleibt der Anspruch, wird aber auf vier Wochendienstzeiten bemessen.
+* **Drei Jahre (`sbg_abfertigung_drei_jahre`):** Unter 36 Monaten gibt das Modell keine Abfertigung (Lesart).
 * **Abfertigung für Altverträge (`sbg_abfertigung_beginn_ab_2003`):** Bei Beginn ab 2003 gilt die Mitarbeitervorsorge,
   außer beim unmittelbaren Anschluss an ein vor 2003 begonnenes Ausbildungsverhältnis (§ 120 Abs 1a).
 
@@ -122,12 +151,15 @@ def abfertigungsRegime (dienstbeginn : Datum) (ausbildungAnschluss : Bool) : Boo
 
 /-- § 120 Abs 1 und 2 und 3: Anspruch dem Grunde nach. `sonder`: ein Tatbestand der Abs 3, 5 oder 6 ist erfüllt und nicht nach
 Abs 4 ausgeschlossen (etwa durch ein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft); nur bei
-Eigenkündigung maßgeblich. `ausbildungAnschluss`: Fall des Abs 1a. `none` vor dem Geltungsbeginn, beim Tod (Abs 12) und bei
-Dienstbeginn ab 2003 ohne Fall des Abs 1a (§ 120a). -/
-def abfertigungDemGrunde (stichtag dienstbeginn : Datum) (b : Beendigung) (sonder : Wertung)
+Eigenkündigung maßgeblich. `ausbildungAnschluss`: Fall des Abs 1a. `dienstMonate` ist die (nach Abs 11 zugerechnete) Dauer in
+vollen Monaten: Unter drei Jahren besteht kein Anspruch (Lesart zu Abs 1 und 9, siehe Lesarten). `none` vor dem
+Geltungsbeginn, beim Tod (Abs 12) und bei Dienstbeginn ab 2003 ohne Fall des Abs 1a (§ 120a). -/
+def abfertigungDemGrunde (stichtag dienstbeginn : Datum) (dienstMonate : Nat) (b : Beendigung) (sonder : Wertung)
     (ausbildungAnschluss : Bool) : Option Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
   else if abfertigungsRegime dienstbeginn ausbildungAnschluss = false then none
+  else if b = .tod then none
+  else if dienstMonate < 36 then some .nein
   else match b with
     | .tod => none
     | .zeitablauf => some .nein
@@ -165,14 +197,15 @@ def vielfaches (dienstMonate : Nat) : Option Nat :=
   else some 12
 
 /-- § 120 Abs 12: Sterbekostenbeitrag in halben Monatsentgelten: die Hälfte der Abfertigung, unter drei Jahren das Einfache.
-`unterhaltsErbe`: ein gesetzlicher Erbe, zu dessen Unterhalt der Erblasser verpflichtet war; nur ihm gebührt der Beitrag, sonst
+`konkreterUnterhaltsanspruch`: Ein gesetzlicher Erbe hatte im Zeitpunkt des Todes tatsächlich einen konkreten
+Unterhaltsanspruch gegen den Erblasser (Analogie zu OGH 9ObA23/21d, siehe Spannungen); nur ihm gebührt der Beitrag, sonst
 kann er anderen gewährt werden (Ermessen: `none`). `none` auch vor dem Geltungsbeginn und bei Dienstbeginn ab 2003 ohne
 Fall des Abs 1a. -/
-def sterbekostenbeitragHalbe (stichtag dienstbeginn : Datum) (dienstMonate : Nat) (unterhaltsErbe ausbildungAnschluss : Bool) :
+def sterbekostenbeitragHalbe (stichtag dienstbeginn : Datum) (dienstMonate : Nat) (konkreterUnterhaltsanspruch ausbildungAnschluss : Bool) :
     Option Nat :=
   if Datum.lt stichtag geltungsbeginn then none
   else if abfertigungsRegime dienstbeginn ausbildungAnschluss = false then none
-  else if unterhaltsErbe = false then none
+  else if konkreterUnterhaltsanspruch = false then none
   else some (match vielfaches dienstMonate with
     | some v => v
     | none => 2)
@@ -205,11 +238,13 @@ def urlaubVerloren (stichtag : Datum) (b : Beendigung) : Option Bool :=
     | _ => false)
 
 /-- § 47 Abs 2a: Jahresurlaub in Stunden, der in die Bemessung eingeht: beim unberechtigten Austritt das Vierfache der
-Wochendienstzeit, sonst der volle Jahresurlaub. Ob überhaupt ein Anspruch besteht, sagt `entschaedigung`. `none` vor dem
-Geltungsbeginn. -/
-def grundlageStunden (stichtag : Datum) (b : Beendigung) (jahresurlaubStunden wochendienstStunden : Nat) : Option Nat :=
+Wochendienstzeit, sonst der „im Zeitpunkt des Ausscheidens aus dem Dienstverhältnis bestehende Anspruch“ (§ 47 Abs 2).
+`offenerUrlaubStunden` ist der gebührende, beim Ausscheiden noch nicht verbrauchte Urlaub des Jahres, im Austrittsjahr also
+nach § 38 Abs 3 anteilig, nicht der volle Jahresurlaub. Ob überhaupt ein Anspruch besteht, sagt `entschaedigung`. `none` vor
+dem Geltungsbeginn. -/
+def grundlageStunden (stichtag : Datum) (b : Beendigung) (offenerUrlaubStunden wochendienstStunden : Nat) : Option Nat :=
   if Datum.lt stichtag geltungsbeginn then none
-  else some (if b = .austritt false then 4 * wochendienstStunden else jahresurlaubStunden)
+  else some (if b = .austritt false then 4 * wochendienstStunden else offenerUrlaubStunden)
 
 /-- § 47 Abs 2 Satz 4 und 5: Kalendertage zu einem Urlaubsanspruch in Arbeitstagen (Zähler, Nenner 5). -/
 def kalendertageAusArbeitstagen (arbeitstage : Nat) : Nat × Nat := (arbeitstage * 7, 5)
@@ -224,28 +259,51 @@ def bemessungSechstelCent (monatsbezugCent nebengebuehrenCent : Nat) : Nat :=
 /-- § 120 Abs 1 und 1a: Bei Dienstbeginn ab 1. Jänner 2003 gibt das Modell für § 120 keine Aussage, am 31. Dezember 2002
 schon; mit einem Ausbildungsverhältnis nach Abs 1a auch bei späterem Beginn. -/
 theorem sbg_abfertigung_beginn_ab_2003 :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2002, 12, 31⟩ (.kuendigungGemeinde false) .nein false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ (.kuendigungGemeinde false) .nein false = none ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2002, 12, 31⟩ 120 (.kuendigungGemeinde false) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ 120 (.kuendigungGemeinde false) .nein false = none ∧
     sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2003, 1, 1⟩ 60 true false = none ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2005, 1, 1⟩ (.kuendigungGemeinde false) .nein true = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2005, 1, 1⟩ 120 (.kuendigungGemeinde false) .nein true = some .ja ∧
     sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2005, 1, 1⟩ 60 true true = some 3 := by
   decide
 
 /-- Beispiel: § 120 Abs 2 für ein Dienstverhältnis seit 1995. -/
 example :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .zeitablauf .ja false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.kuendigungGemeinde true) .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .kuendigungDienstnehmer .ja false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .kuendigungDienstnehmer .offen false = some .offen ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.entlassung true) .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.entlassung false) .nein false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .verlust .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.austritt true) .nein false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ (.einvernehmlich false) .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .richteramt .nein false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .verhinderung .nein false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ .tod .nein false = none ∧
-    abfertigungDemGrunde ⟨2026, 7, 15⟩ ⟨1995, 1, 1⟩ .zeitablauf .nein false = none := by
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 .zeitablauf .ja false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 (.kuendigungGemeinde true) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 .kuendigungDienstnehmer .ja false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 .kuendigungDienstnehmer .offen false = some .offen ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 (.entlassung true) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 (.entlassung false) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 .verlust .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 (.austritt true) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 (.einvernehmlich false) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 .richteramt .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 .verhinderung .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 120 .tod .nein false = none ∧
+    abfertigungDemGrunde ⟨2026, 7, 15⟩ ⟨1995, 1, 1⟩ 120 .zeitablauf .nein false = none := by
+  decide
+
+/-- Grenze beidseitig (§ 120 Abs 1 und 9): Nach 35 Monaten kein Anspruch, auch wenn die Art der Beendigung ihn zuließe; nach
+36 Monaten besteht er. -/
+theorem sbg_abfertigung_drei_jahre :
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 35 (.kuendigungGemeinde false) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 36 (.kuendigungGemeinde false) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 35 .kuendigungDienstnehmer .ja false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 36 .kuendigungDienstnehmer .ja false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 35 .verhinderung .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨1995, 1, 1⟩ 35 .tod .nein false = none := by
+  decide
+
+/-- Grenze beidseitig (Geltungsbeginn 16. Juli 2026): am 15. Juli keine Aussage, am 16. Juli schon. Unbegründeter Austritt
+schließt die Abfertigung aus, die einvernehmliche Auflösung mit Vereinbarung nicht. -/
+theorem sbg_ende_stichtag_grenze :
+    abfertigungDemGrunde ⟨2026, 7, 16⟩ ⟨1995, 1, 1⟩ 120 (.austritt false) .nein false = some .nein ∧
+    abfertigungDemGrunde ⟨2026, 7, 16⟩ ⟨1995, 1, 1⟩ 120 (.einvernehmlich true) .nein false = some .ja ∧
+    abfertigungDemGrunde ⟨2026, 7, 15⟩ ⟨1995, 1, 1⟩ 120 (.einvernehmlich true) .nein false = none ∧
+    sterbekostenbeitragHalbe ⟨2026, 7, 16⟩ ⟨1995, 1, 1⟩ 60 true false = some 3 ∧
+    sterbekostenbeitragHalbe ⟨2026, 7, 15⟩ ⟨1995, 1, 1⟩ 60 true false = none ∧
+    grundlageStunden ⟨2026, 7, 16⟩ (.austritt false) 240 40 = some 160 ∧
+    grundlageStunden ⟨2026, 7, 15⟩ (.austritt false) 240 40 = none := by
   decide
 
 /-- Die Vielfachen der Abfertigung werden mit der Dauer nie kleiner (ohne Höhe zählt als null). -/

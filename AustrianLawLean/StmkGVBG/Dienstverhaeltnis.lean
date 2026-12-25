@@ -56,7 +56,9 @@ Abgefragt im RIS (Stand 21. Dezember 2026): Suchbegriff ‚Gemeinde-Vertragsbedi
 allgemeine Justiz-Rechtssätze (siehe Modul SbgGVBG). Ein Beisatz betrifft das Steiermärkische Gesetz (Vertrauensunwürdigkeit);
 er ist nicht als Rechtssatz zu den hier modellierten Bestimmungen verwendet. Abfragen nach ‚Steiermärkisches
 Gemeinde-Vertragsbedienstetengesetz‘ und ‚GVBG Steiermark Kündigung‘ ergaben keine Entscheidung zu § 35 oder § 36 GVBG; Lvwg
-Steiermark: keine Treffer. Das Modul stützt sich auf den Wortlaut.
+Steiermark: keine Treffer. Das Modul stützt sich auf den Wortlaut. Nachtrag (25. Dezember 2026, Entscheidungstexte): OGH
+30. 6. 2022, 9ObA47/22k (außerordentliche Revision zurückgewiesen) nennt die Wochenfrist des § 36 Abs 1 bei der Frage, ob eine
+in einem befristeten Dienstverhältnis vereinbarte Kündigungsmöglichkeit zulässig ist.
 
 ## Befunde
 

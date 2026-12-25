@@ -156,7 +156,7 @@ theorem ausnahme_alt_braucht_gericht :
   decide
 
 /-- Nicht-Leerheit: übrige Ausgänge. -/
-theorem ausnahme_beispiele :
+theorem fmedg_ausnahme_beispiele :
     ausnahmeAuskunft ⟨2020, 1, 1⟩ .nein false = .keineAuskunft ∧ ausnahmeAuskunft ⟨2020, 1, 1⟩ .offen true = .offen ∧
     ausnahmeAuskunft ⟨1992, 6, 30⟩ .ja true = .nichtModelliert ∧
     ausnahmeAuskunft ⟨1992, 7, 1⟩ .ja true = .erteilen := by

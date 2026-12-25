@@ -72,11 +72,11 @@ Aufklärung `ja`, sonst `offen`; für den darüber hinausgehenden Urlaub `ja` wi
 
 ## Rechtsprechung
 
-Abgefragt im RIS am 25. Dezember 2026: Rechtssätze (Justiz, VwGH, LVwG) zu den Suchworten ‚Gemeinde-Vertragsbedienstetengesetz
-AND Urlaub‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
-‚Gemeindevertragsbedienstetengesetz‘ mit ‚Abfertigung‘, ‚Entgeltfortzahlung‘, ‚Urlaubsentschädigung‘ und
-‚Urlaubsersatzleistung‘: keine Treffer. Außerdem VwGH-Rechtssätze zu ‚C-684/16‘ (Ro 2020/12/0013, zum BDG 1979).
-Unionsrecht: siehe Spannungen.
+Abfrage (RIS, 25. 12. 2026), Entscheidungstexte der Justiz zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
+‚Gemeindevertragsbedienstetengesetz‘ mit ‚Urlaub‘ (4 und 6 Treffer) und ‚Urlaubsersatzleistung‘ (3 und 1). Die Treffer
+betreffen auch Gesetze anderer Länder und wurden nur zum Teil gelesen; eine zu den §§ 26 bis 26h wurde dabei nicht
+gefunden. Rechtssätze der Justiz, des VwGH und des VfGH zu ‚Urlaub‘: keine Treffer. Außerdem VwGH-Rechtssätze zu ‚C-684/16‘
+(Ro 2020/12/0013, zum BDG 1979). Unionsrecht: siehe Spannungen.
 
 ## Befunde
 

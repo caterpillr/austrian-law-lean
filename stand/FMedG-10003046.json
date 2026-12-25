@@ -291,6 +291,9 @@
       "hash": "sha256:991dbfec8138d27876fffb646a77d3c8f462ec5dd45baee42721f7c117fb7c55",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
+      "historisch": [
+        "NOR12036072"
+      ],
       "dateien": [
         "AustrianLawLean/FMedG/Strafen.lean"
       ]

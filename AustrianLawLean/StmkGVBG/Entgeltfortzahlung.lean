@@ -63,10 +63,15 @@ sind nicht gelesen.
 
 ## Rechtsprechung
 
-Abgefragt im RIS am 25. Dezember 2026: Rechtssätze (Justiz, VwGH, LVwG) zu den Suchworten ‚Gemeinde-Vertragsbedienstetengesetz
-AND Dienstverhinderung‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
-‚Gemeindevertragsbedienstetengesetz‘ mit ‚Abfertigung‘, ‚Entgeltfortzahlung‘, ‚Urlaubsentschädigung‘ und
-‚Urlaubsersatzleistung‘: keine Treffer. Das Modul stützt sich auf den Wortlaut.
+* **OGH 27. 5. 2026, 9ObA16/26g** (`ECLI:AT:OGH0002:2026:009OBA00016.26G.0527.000`), zu § 24 Abs 9: Die Bestimmung sei
+  »nur schwer verständlich«. Ob das Dienstverhältnis durch Kündigung oder von selbst endet, ließ der OGH offen. Ein Schreiben,
+  das als Kündigung bezeichnet ist und von einer Kündigung spricht, ist eine Kündigung; bei begünstigten Behinderten braucht
+  sie die vorherige Zustimmung des Behindertenausschusses (§ 8 Abs 2 BEinstG), ohne die sie unwirksam ist. Selbst bei
+  einem Ende von selbst verschiebt sich das Ende, wenn nicht drei Monate davor verständigt wurde. `endeAbs9` rechnet die
+  Lesart, dass bei rechtzeitiger Verständigung gekündigt werden muss; sie setzt eine wirksame Kündigung voraus.
+* Abfrage (RIS, 25. 12. 2026), Entscheidungstexte der Justiz zu ‚Gemeinde-Vertragsbedienstetengesetz‘ und
+  ‚Gemeindevertragsbedienstetengesetz‘ mit ‚Entgeltfortzahlung‘ (keine Treffer) und ‚Dienstverhinderung‘ (1 und 4 Treffer),
+  nur zum Teil gelesen. Rechtssätze der Justiz zu ‚Dienstverhinderung‘: keine Treffer.
 
 ## Befunde
 
@@ -85,7 +90,12 @@ AND Dienstverhinderung‘: keine Treffer; Entscheidungstexte (Justiz) zu ‚Geme
   Abs 7 (Mutterschutz) und Abs 10 (Zurechnung früherer Dienstzeiten: Eingabe).
 * § 24 Abs 6 letzter Satz (sinngemäße Anwendung des Abs 4: eine neuerliche Verhinderung aus denselben Gründen wird nicht
   zusammengezählt) und die Zusammenrechnung nach Abs 9 Satz 2; `jahresablauf` setzt eine ununterbrochene Verhinderung voraus.
-* § 1 Abs 7 (subsidiär anwendbare Gesetze nach dem Steiermärkischen L-DBR; nicht gelesen) und § 39 (Sonderverträge).
+* § 39 (Sonderverträge). § 1 Abs 7: Sinngemäß gelten die in § 305 Abs 1 Z 6 und 7 Stmk L-DBR genannten Gesetze, das
+  Steiermärkische Landesvertragsbedienstetengesetz 1974 (LGBl Nr 125, idF LGBl Nr 22/2002) und das als Landesgesetz geltende
+  Vertragsbedienstetengesetz 1948 (idF LGBl Nr 52/2002). Ob sich daraus für die modellierten Regeln etwas ergibt, ist nicht
+  geprüft.
+* Der Kündigungsschutz begünstigter Behinderter (§§ 8 und 8a BEinstG: Zustimmung bzw. Verständigung des
+  Behindertenausschusses, Ende frühestens drei Monate nach deren Einlangen).
 * § 24 Abs 4 für den Zuschuss: Der Satz nennt nur den Fortbezug des Monatsentgeltes; ob er auch den Zuschuss zusammenzählt,
   sagt er nicht.
 * § 14 (Anzeige- und Untersuchungspflicht, Verlust des Entgelts bei Säumnis), §§ 24a, 25.
