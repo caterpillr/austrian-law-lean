@@ -21,19 +21,15 @@ Seite `site/jagd-fischerei.md`, Modul `AustrianLawLean/JagdFischerei/Uebersicht.
 
 ## Zeilen der Tabellen (je neun Länder)
 
-| Tabelle | Spalte | Funktion |
+| Tabelle | Spalte | Bindung in `JagdFischerei/Uebersicht` |
 |---|---|---|
-| Fischen | Alter der Karte | `fischKarteAb`, Sätze `karte_*` |
-| Fischen | Kinder ohne eigene Karte | `kindOhneKarte`, Sätze `kind_*` |
-| Fischen | Gastkarte | `fischGastTage`, `fischGastMonate` |
-| Jagen | Mindestalter | `jagdAlter` |
-| Jagen | Gastkarte | `jagdGastTage`, `jagdGastMonate` |
-| Grundbesitz | Eigenjagd | `eigenjagdHa` |
-| Grundbesitz | Ruhen (Hausgarten, Zaun) | `ruhenIn`, Satz `jagdfrei_tabelle` |
-| Grundbesitz | Meldefrist | `meldefrist`, Sätze `wildschaden_*` |
+| Fischen | Alter, Kinder, Gastkartendauer | `fisch_werte`, `karte_*`, `kind_*`, `aufsicht_*` |
+| Jagen | Mindestalter, Gastkartendauer, Bedingungen | `jagd_werte`, `jagdGastBedingung`, `gast_*` |
+| Grundbesitz | Eigenjagd, Ruhen | `eigenjagd_werte`, `jagdfrei_tabelle`, `nahe_haus_ruht` |
+| Wildschaden melden | erste und zweite Frist | `fristen_werte`, `wildschaden_*` |
 
-Die Textspalten (Kartenart, Prüfung, Bedingungen der Gastkarte) sind nicht aus dem Modul gerechnet; sie stehen mit RIS-Link
-und sind im Test je Zeile mit Prüfsumme festgehalten.
+Die übrigen Texte (Kartenart, Prüfung, Empfänger, Einzelheiten) stehen mit RIS-Link und sind im Test je Zeile mit Prüfsumme
+festgehalten.
 
 ## Auslegungen
 
@@ -42,7 +38,7 @@ und sind im Test je Zeile mit Prüfsumme festgehalten.
 * Steiermark: Das Ruhen nach § 55 Abs 3 gilt nur im Gemeindejagdgebiet.
 * Vorarlberg: kein Ruhen der Jagd im Gesetz gefunden; § 28 Abs 3 verlangt die Zustimmung zum Betreten eingefriedeter Flächen.
 * Ein Antrag auf Jagdfreistellung allein aus Überzeugung wurde in den neun Jagdgesetzen nicht gefunden.
-* „Unverzüglich, spätestens“ (Oberösterreich, Steiermark): Gerechnet ist die Höchstfrist.
+* „Unverzüglich, spätestens“ (Oberösterreich) und „sofort, spätestens“ (Steiermark): Gerechnet ist die Höchstfrist; die Seite nennt beide Teile.
 
 ## Rechtsprechung
 
@@ -51,9 +47,9 @@ Jagdfreistellung; die übrigen Treffer sind nicht ausgewertet.
 
 ## Offen
 
-* Schonzeiten nur als Links auf die Verordnungsermächtigungen.
-* Wien: Lizenzpflicht (§ 55 Wr. FischereiG) steht im Einleitungssatz ohne Modell.
-* Seite und `tools/dot_export.sh --pruefen` brauchen den Vollbau und sind nicht geprüft.
+* Schonzeit-Verordnungen nur, soweit eine Suche sie fand (Kärnten, Salzburg, Steiermark, Wien).
+* Die Seite und `tools/dot_export.sh --pruefen` brauchen den Vollbau und sind nicht geprüft; nur das Bild zum Fischen wurde neu erzeugt.
+* Der Test prüft nicht jede Textspalte am Modul (siehe ‚Erledigung‘ im Review).
 
 ## Korrekturen
 

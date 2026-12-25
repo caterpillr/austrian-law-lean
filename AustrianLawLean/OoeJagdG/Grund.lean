@@ -26,6 +26,8 @@ Landesverwaltungsgerichte.
 ## Befunde
 
 * **Zaun statt Antrag (`dicht_ruht_von_selbst`):** Ein dichter Zaun um eine nicht forstlich genutzte Fläche lässt die Jagd kraft Gesetzes ruhen.
+* **Wald und Weidezaun nicht (`ooe_wald_ruht_nicht`, `ooe_weidezaun_ruht_nicht`):** Forstlich genutzter Grund und bloße Weidezäune lösen
+  das nicht aus.
 
 ## Nicht modelliert
 
@@ -54,5 +56,17 @@ def ruhen (g : Grundstueck) : Ruhen :=
 def meldefristTage : Nat := 21
 
 theorem dicht_ruht_von_selbst : ruhen { leer with fest := true, schalenwilddicht := true, hasendicht := true } = .vonSelbst := by decide
+
+theorem ooe_wald_ruht_nicht (g : Grundstueck) (hh : g.hausgarten = false) (hf : g.forstlich = true) : ruhen g = .keines := by
+  simp [ruhen, hh, hf]
+
+theorem ooe_weidezaun_ruht_nicht (g : Grundstueck) (hh : g.hausgarten = false) (hw : g.nurWeidezaun = true) : ruhen g = .keines := by
+  simp [ruhen, hh, hw]
+
+/-- § 9 Abs 1: die Eigenjagd ab 115 Hektar (ausgewiesen: entfaltet die Definition). -/
+theorem ooe_eigenjagd_ab : mindestEigenjagdHa = 115 := rfl
+
+/-- § 67 Abs 2: höchstens drei Wochen (ausgewiesen: entfaltet die Definition). -/
+theorem ooe_meldefrist_wochen : meldefristTage = 3 * 7 := rfl
 
 end AustrianLawLean.OoeJagdG.Grund

@@ -18,7 +18,8 @@ Abgefragt am 25. 12. 2026 (VwGH und Landesverwaltungsgerichte, Norm „JagdG Tir
 
 ## Befunde
 
-* **Kein Antrag (`wilddicht_ruht_von_selbst`):** Es kommt nur darauf an, dass Wild nicht hineinkommt.
+* **Kein Antrag (`wilddicht_ruht_von_selbst`):** Es kommt nur darauf an, dass Wild nicht hineinkommt; ein durchlässiger Zaun bringt
+  nichts (`durchlaessig_ruht_nicht`).
 
 ## Nicht modelliert
 
@@ -38,5 +39,11 @@ def ruhen (g : Grundstueck) : Ruhen :=
   if g.hausgarten || g.wildKannNichtHinein then .vonSelbst else .keines
 
 theorem wilddicht_ruht_von_selbst : ruhen { leer with wildKannNichtHinein := true } = .vonSelbst := by decide
+
+/-- Ein Zaun, durch den Wild kommt, bewirkt ohne Haus und Garten nichts. -/
+theorem durchlaessig_ruht_nicht (g : Grundstueck) (hh : g.hausgarten = false) (hw : g.wildKannNichtHinein = false) :
+    ruhen g = .keines := by simp [ruhen, hh, hw]
+
+theorem tir_hausgarten_ruht : ruhen nurHausgarten = .vonSelbst := by decide
 
 end AustrianLawLean.TirJagdG.Grund

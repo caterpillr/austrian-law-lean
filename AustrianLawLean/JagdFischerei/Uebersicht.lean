@@ -49,6 +49,7 @@ Zahl der Tabellen ist hier an die Funktion des Landesmoduls gebunden. Die Quelle
 Landesmodulen.
 
 Fassung: keine eigene Norm; siehe die Landesmodule.
+Nur auf der Seite verlinkt: § 27 K-FG (`LKT40001754`) und § 55 Wiener Fischereigesetz (`LWI40008688`).
 
 ## Rechtsprechung
 
@@ -58,6 +59,9 @@ Keine eigene; siehe die Module der Länder.
 
 * **Ein Kind fischt nicht überall ohne eigene Karte (`kind_niederoesterreich`):** In Niederösterreich braucht es Dokumente, Lizenz und
   Aufsicht (Lesart, siehe `NOeFischG.Fischerkarte`).
+* **Antrag wirkt nicht sofort (`antragWirktAb`, Sätze in den Modulen):** Burgenland ab dem folgenden Jagdjahr, Niederösterreich erst zur
+  nächsten Jagdperiode.
+* **Nah am Haus (`nahe_haus_ruht`):** Ohne Zaun ruht die Jagd dort nur in Kärnten und Salzburg.
 
 ## Nicht modelliert
 
@@ -66,7 +70,7 @@ Keine eigene; siehe die Module der Länder.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Jagen und Fischen aller neun Länder im Überblick (Übersichtsseite) | `kind_niederoesterreich`, `wildschaden_salzburg`
+-- Modultabelle: Jagen und Fischen aller neun Länder im Überblick (Übersichtsseite) | `kind_niederoesterreich`, `fristen_werte`, `nahe_haus_ruht`
 
 namespace AustrianLawLean.JagdFischerei.Uebersicht
 
@@ -75,23 +79,27 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.JagdFischerei.Grundstueck
 
+/-- Kleinstes Alter (bis 99), für das die Prüfung zutrifft. -/
+def ersteAlter (p : Nat → Bool) : Option Nat := (List.range 100).find? p
+
 /-! ## Fischen -/
 
 /-- Ab welchem Alter es eine eigene Jahreskarte gibt; `none`: das Gesetz nennt keines (Niederösterreich) oder verlangt keine
     Landeskarte (Vorarlberg). -/
 def fischKarteAb : Bundesland → Option Nat
-  | .burgenland => some BgldFischG.Karte.mindestalter
-  | .kaernten => some 10
+  | .burgenland => ersteAlter fun a => !BgldFischG.Karte.jahreskarteAusgeschlossen a true true
+  | .kaernten => ersteAlter fun a => KtnFischG.kartePruefungLitAB a true != .verweigert
   | .niederoesterreich => none
   | .oberoesterreich => some OoeFischG.Legitimation.mindestalter
-  | .salzburg => some 12
+  | .salzburg => ersteAlter fun a => SbgFischG.jahresKarteVoraussetzungen a true ja true == ja
   | .steiermark => some 14
-  | .tirol => some 14
+  | .tirol => ersteAlter fun a => TirFischG.tirolKarteVoraussetzungen a true false false nein nein == ja
   | .vorarlberg => none
-  | .wien => some 14
+  | .wien => ersteAlter fun a => !WrFischG.karteVerweigertLitA a
 
-theorem karte_burgenland (alter : Nat) : BgldFischG.Karte.jahreskarteMoeglich alter true true = decide (14 ≤ alter) := by
-  simp [BgldFischG.Karte.jahreskarteMoeglich, BgldFischG.Karte.mindestalter] <;> rfl
+/-- Steiermark hat keine Alterszahl im Modul; der Satz `karte_steiermark` bindet die 14 an `unter14`. -/
+theorem karte_burgenland (alter : Nat) : BgldFischG.Karte.jahreskarteAusgeschlossen alter true true = !decide (14 ≤ alter) := by
+  simp [BgldFischG.Karte.jahreskarteAusgeschlossen, BgldFischG.Karte.mindestalter] <;> rfl
 
 theorem karte_kaernten (alter : Nat) :
     KtnFischG.kartePruefungLitAB alter true = if alter < 10 then .verweigert else .litABVerweigernNicht := by
@@ -125,7 +133,17 @@ def kindOhneKarte : Bundesland → Option (Nat × Nat)
   | .vorarlberg => none
   | .wien => some (6, 14)
 
-theorem kind_burgenland : BgldFischG.Karte.ohneKarteUnterAufsicht true true = true := rfl
+theorem kind_burgenland : BgldFischG.Karte.ohneKarteUnterAufsicht true true true = true := rfl
+
+/-- Die Aufsichtsperson braucht im Burgenland Volljährigkeit, eigene Karte und die Möglichkeit einzugreifen. -/
+theorem aufsicht_burgenland : BgldFischG.Karte.ohneKarteUnterAufsicht false true true = false ∧
+    BgldFischG.Karte.ohneKarteUnterAufsicht true false true = false := by decide
+
+/-- Kärnten, 10 bis 13 Jahre: Das Kind hat eine eigene Karte, die Aufsichtsperson braucht keine. -/
+theorem aufsicht_kaernten_aeltere : KtnFischG.aufsichtAbs2Abs2aErfuellt 12 true false true true = some true := by decide
+
+/-- Wien: Ohne Gestattung des Fischereiausübungsberechtigten kein Fischen unter Aufsicht. -/
+theorem aufsicht_wien : WrFischG.unmuendigFischenGestattet 10 false true = false := by decide
 
 theorem kind_kaernten (alter : Nat) :
     KtnFischG.aufsichtAbs2Abs2aErfuellt alter true true true false = some true ↔ 7 ≤ alter ∧ alter < 10 := by
@@ -226,6 +244,61 @@ theorem jagdgast_burgenland :
       BgldJagdG.Jagdkarte.gastkarteGiltNoch .einMonat 0 = true ∧ BgldJagdG.Jagdkarte.gastkarteGiltNoch .einMonat 1 = false := by
   decide
 
+/-- Was eine Jagdgastkarte zusätzlich verlangt, soweit die Seite es nennt. -/
+structure GastBedingung where
+  /-- Eine Jagdkarte oder Berechtigung von anderswo ist nötig. -/
+  andereKarte : Bool
+  /-- Der Gast braucht (zumindest auf einem Weg) eine eigene Haftpflichtversicherung. -/
+  versicherung : Bool
+  /-- Der Weg über eine ausländische Karte verlangt einen Wohnsitz im Ausland. -/
+  auslandswohnsitz : Bool
+  /-- Zumindest in manchen Fällen nur in Begleitung. -/
+  begleitung : Bool
+  /-- Erst ab 18 Jahren. -/
+  ab18 : Bool
+  deriving DecidableEq
+
+/-- Die Bedingungen je Land (Belege in den Sätzen `gast_*`). -/
+def jagdGastBedingung : Bundesland → GastBedingung
+  | .burgenland => ⟨true, true, true, false, false⟩
+  | .kaernten => ⟨true, true, true, false, false⟩
+  | .niederoesterreich => ⟨true, true, true, false, false⟩
+  | .oberoesterreich => ⟨true, true, false, true, false⟩
+  | .salzburg => ⟨true, true, false, true, true⟩
+  | .steiermark => ⟨true, true, false, false, false⟩
+  | .tirol => ⟨true, false, false, false, true⟩
+  | .vorarlberg => ⟨false, true, false, true, false⟩
+  | .wien => ⟨true, true, true, false, false⟩
+
+theorem gast_ktn_ohne_weg : KtnJG.Jagdkarte.gastberechtigt ⟨false, false, false⟩ = none := by decide
+
+theorem gast_noe_inland_nur_bundesland :
+    NOeJagdG.Jagdkarte.gastkarteZulaessig { staat := .euEwrCh, wohnsitzNurAusland := false, jagdkarteEuEwrCh := true } = false ∧
+      NOeJagdG.Jagdkarte.gastkarteZulaessig
+        { staat := .anderer, wohnsitzNurAusland := true, nachweisWohnsitzstaat := true, versicherung := false } = false := by
+  decide
+
+theorem gast_ooe_begleitung :
+    OoeJagdG.Jagdkarte.begleitungErforderlich .andererStaat false = true ∧
+      OoeJagdG.Jagdkarte.begleitungErforderlich .anderesBundesland false = false := by decide
+
+theorem gast_salzburg_erst_achtzehn :
+    SbgJagdG.Jagdkarte.gastkarte (SbgJagdG.Jagdkarte.gastBeispiel 17 false) nein = nein := by decide
+
+theorem gast_steiermark_andere_karte (g : StmkJagdG.Jagdkarte.Geltung) (n : Nat) :
+    StmkJagdG.Jagdkarte.gastGilt false g n = false := by simp [StmkJagdG.Jagdkarte.gastGilt]
+
+theorem gast_tirol_jagd :
+    TirJagdG.Jagdkarte.gastkarte { lebensjahre := 17, jagdkarteAnderesLand := true, auslaendischeBerechtigung := false } = false ∧
+      TirJagdG.Jagdkarte.gastkarte { lebensjahre := 30, jagdkarteAnderesLand := false, auslaendischeBerechtigung := false } = false := by
+  decide
+
+theorem gast_wien_jagd : WrJagdG.Jagdkarte.gastberechtigt ⟨false, false⟩ = none := by decide
+
+theorem gast_burgenland_versicherung (b : BgldJagdG.Jagdkarte.Bewerber) (h : b.haftpflichtNachgewiesen = false) :
+    BgldJagdG.Jagdkarte.gastkarteFestgestellt b = false := by
+  simp [BgldJagdG.Jagdkarte.gastkarteFestgestellt, h]
+
 /-! ## Grundbesitz -/
 
 /-- Mindestfläche einer Eigenjagd in Hektar (Regelfall). -/
@@ -244,6 +317,12 @@ theorem eigenjagd_burgenland :
     BgldJagdG.Jagdgebiet.eigenjagd ⟨2026, 12, 25⟩ ⟨3000000, true, ja, false, nein, true, false⟩ = some ja ∧
       BgldJagdG.Jagdgebiet.eigenjagd ⟨2026, 12, 25⟩ ⟨2999999, true, ja, false, nein, true, false⟩ = some nein := by decide +kernel
 
+/-- Ab wann ein Antrag auf Ruhen wirkt; `none`: das Gesetz sagt dazu nichts. -/
+def antragWirktAb : Bundesland → Option Wirkungsbeginn
+  | .burgenland => some BgldJagdG.Grund.antragWirktAb
+  | .niederoesterreich => some NOeJagdG.Grund.antragWirktAb
+  | _ => none
+
 /-- Wie ruht die Jagd auf einem Grundstück dieser Art. In der Steiermark nur auf Grundstücken eines Gemeindejagdgebiets. -/
 def ruhenIn (land : Bundesland) (g : Grundstueck) : Ruhen :=
   match land with
@@ -256,6 +335,13 @@ def ruhenIn (land : Bundesland) (g : Grundstueck) : Ruhen :=
   | .tirol => TirJagdG.Grund.ruhen g
   | .vorarlberg => VbgJagdG.Grund.ruhen g
   | .wien => WrJagdG.Grund.ruhen g
+
+/-- Ruht die Jagd in der nächsten Umgebung bewohnter Häuser ohne Zaun? -/
+theorem nahe_haus_ruht (land : Bundesland) :
+    ruhenIn land { leer with naheGebaeude := true } = (match land with
+      | .kaernten | .salzburg => .vonSelbst
+      | _ => .keines) := by
+  cases land <;> decide
 
 /-- Haus mit umzäuntem Garten. -/
 def hausMitGarten : Grundstueck :=
@@ -283,6 +369,46 @@ theorem jagdfrei_tabelle (land : Bundesland) :
       | .vorarlberg => .keines) ∧
     ruhenIn land weide = .keines := by
   cases land <;> decide
+
+/-- Die Werte der Fischereitabelle, ausgeschrieben; der Test der Seite liest sie hier. -/
+theorem fisch_werte (land : Bundesland) :
+    fischKarteAb land = (match land with
+      | .burgenland => some 14 | .kaernten => some 10 | .niederoesterreich => none | .oberoesterreich => some 12
+      | .salzburg => some 12 | .steiermark => some 14 | .tirol => some 14 | .vorarlberg => none | .wien => some 14) ∧
+    kindOhneKarte land = (match land with
+      | .burgenland => some (0, 150) | .kaernten => some (7, 10) | .niederoesterreich => none | .oberoesterreich => some (0, 12)
+      | .salzburg => some (0, 15) | .steiermark => some (0, 14) | .tirol => some (0, 14) | .vorarlberg => none
+      | .wien => some (6, 14)) ∧
+    fischGastTage land = (match land with
+      | .burgenland => [] | .kaernten => [7, 28] | .niederoesterreich => [30] | .oberoesterreich => [21]
+      | .salzburg => [1, 7, 14] | .steiermark => [28] | .tirol => [14] | .vorarlberg => [] | .wien => [30]) ∧
+    fischGastMonate land = (match land with
+      | .burgenland => some 2 | .kaernten => none | .niederoesterreich => none | .oberoesterreich => none | .salzburg => none
+      | .steiermark => none | .tirol => none | .vorarlberg => none | .wien => none) := by
+  cases land <;> decide +kernel
+
+/-- Die Werte der Jagdtabelle. -/
+theorem jagd_werte (land : Bundesland) :
+    jagdAlter land = (match land with
+      | .burgenland => 16 | .kaernten => 16 | .niederoesterreich => 16 | .oberoesterreich => 16 | .salzburg => 16
+      | .steiermark => 16 | .tirol => 18 | .vorarlberg => 18 | .wien => 16) ∧
+    jagdGastTage land = (match land with
+      | .burgenland => [1] | .kaernten => [3, 14] | .niederoesterreich => [3, 14] | .oberoesterreich => [28]
+      | .salzburg => [1, 14] | .steiermark => [3, 28] | .tirol => [14] | .vorarlberg => [7] | .wien => [14]) ∧
+    jagdGastMonate land = (match land with
+      | .burgenland => some 1 | .kaernten => none | .niederoesterreich => none | .oberoesterreich => none | .salzburg => none
+      | .steiermark => none | .tirol => none | .vorarlberg => none | .wien => none) := by
+  cases land <;> decide +kernel
+
+theorem jagdalter_salzburg (b : SbgJagdG.Jagdkarte.Bewerber) (h : b.lebensjahre < 16) :
+    SbgJagdG.Jagdkarte.voraussetzungen42 b = nein := SbgJagdG.Jagdkarte.unter_sechzehn_nein b h
+
+/-- Die Werte der Eigenjagd. -/
+theorem eigenjagd_werte (land : Bundesland) :
+    eigenjagdHa land = (match land with
+      | .burgenland => 300 | .kaernten => 115 | .niederoesterreich => 115 | .oberoesterreich => 115 | .salzburg => 115
+      | .steiermark => 115 | .tirol => 300 | .vorarlberg => 115 | .wien => 115) := by
+  cases land <;> decide +kernel
 
 /-- Fristen zum Melden eines Wild- oder Jagdschadens. -/
 inductive Frist where
@@ -314,8 +440,75 @@ theorem wildschaden_salzburg :
       SbgJagdG.Wildschaden.anmeldungRechtzeitig .wald ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ true = some ja ∧
       SbgJagdG.Wildschaden.anmeldungRechtzeitig .wald ⟨2026, 6, 1⟩ ⟨2026, 12, 2⟩ true = some nein := by decide +kernel
 
+/-- Eine zweite Frist, nach der der Anspruch sonst verloren ist, wenn keine Einigung gelingt; `none`: das Gesetz nennt keine
+    (oder keine in dieser Form). -/
+def zweiteFrist : Bundesland → Option Frist
+  | .burgenland => some (.tage 14)
+  | .kaernten => none
+  | .niederoesterreich => some (.tage NOeJagdG.Grund.anmeldungBehoerdeTage)
+  | .oberoesterreich => none
+  | .salzburg => some (.tage 7)
+  | .steiermark => some (.tage 14)
+  | .tirol => none
+  | .vorarlberg => some (.monate 4)
+  | .wien => none
+
+theorem fristen_werte (land : Bundesland) :
+    meldefrist land = (match land with
+      | .burgenland => some (.tage 14, .tage 28) | .kaernten => some (.tage 14, .monate 6)
+      | .niederoesterreich => some (.tage 14, .tage 28) | .oberoesterreich => some (.tage 21, .tage 21)
+      | .salzburg => some (.tage 7, .monate 6) | .steiermark => some (.tage 14, .tage 14) | .tirol => none
+      | .vorarlberg => some (.monate 3, .monate 3) | .wien => none) ∧
+    zweiteFrist land = (match land with
+      | .burgenland => some (.tage 14) | .kaernten => none | .niederoesterreich => some (.tage 14) | .oberoesterreich => none
+      | .salzburg => some (.tage 7) | .steiermark => some (.tage 14) | .tirol => none | .vorarlberg => some (.monate 4)
+      | .wien => none) := by
+  cases land <;> decide +kernel
+
+theorem wildschaden_burgenland :
+    BgldJagdG.Wildschaden.schlichterRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = ja ∧
+      BgldJagdG.Wildschaden.schlichterRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = nein := by decide +kernel
+
+theorem wildschaden_steiermark :
+    StmkJagdG.Wildschaden.schiedsrichterRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = ja ∧
+      StmkJagdG.Wildschaden.schiedsrichterRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = nein := by decide +kernel
+
+theorem wildschaden_salzburg_kommission :
+    SbgJagdG.Wildschaden.kommissionRechtzeitig .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ true false nein = some ja ∧
+      SbgJagdG.Wildschaden.kommissionRechtzeitig .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 23⟩ true false nein = some nein := by decide +kernel
+
+theorem wildschaden_vorarlberg_schlichtung :
+    VbgJagdG.Wildschaden.antragRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 10, 1⟩ = some ja ∧
+      VbgJagdG.Wildschaden.antragRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 10, 2⟩ = some nein := by decide +kernel
+
 theorem wildschaden_vorarlberg :
     VbgJagdG.Wildschaden.meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ true = some ja ∧
       VbgJagdG.Wildschaden.meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 2⟩ true = some nein := by decide +kernel
+
+/-- Die Tafel der Gastkarten ausgeschrieben (ausgewiesen: wiederholt `jagdGastBedingung`; was davon ein Modul belegt, sagen die Sätze
+    `gast_*`). -/
+theorem gast_bedingung_werte (land : Bundesland) :
+    jagdGastBedingung land = (match land with
+      | .burgenland | .kaernten | .niederoesterreich | .wien => ⟨true, true, true, false, false⟩
+      | .oberoesterreich => ⟨true, true, false, true, false⟩
+      | .salzburg => ⟨true, true, false, true, true⟩
+      | .steiermark => ⟨true, true, false, false, false⟩
+      | .tirol => ⟨true, false, false, false, true⟩
+      | .vorarlberg => ⟨false, true, false, true, false⟩) := by
+  cases land <;> rfl
+
+/-- Einen Wirkungsbeginn nennen nur Burgenland und Niederösterreich. -/
+theorem antrag_wirkt (land : Bundesland) :
+    antragWirktAb land = (match land with
+      | .burgenland => some .folgendesJagdjahr
+      | .niederoesterreich => some .naechsteJagdperiode
+      | _ => none) := by
+  cases land <;> rfl
+
+/-- Die drei Beispielgrundstücke sind eingefriedet, nur die Weide bloß mit Weidezaun. -/
+theorem beispielgrundstuecke :
+    hausMitGarten.eingefriedet = true ∧ dichtUmzaeunteWiese.eingefriedet = true ∧ weide.eingefriedet = true ∧
+      weide.nurWeidezaun = true ∧ hausMitGarten.nurWeidezaun = false ∧ dichtUmzaeunteWiese.nurWeidezaun = false := by
+  decide
 
 end AustrianLawLean.JagdFischerei.Uebersicht

@@ -21,7 +21,8 @@ Abgefragt am 25. 12. 2026 (VwGH und Landesverwaltungsgerichte, Norm „JagdG Wr 
 
 ## Befunde
 
-* **Antrag beim Magistrat (`fest_auf_antrag`).**
+* **Antrag beim Magistrat (`fest_auf_antrag`):** Haus und Garten ruhen von selbst (`wr_hausgarten_ruht`), ein Weidezaun genügt nicht
+  (`wr_weidezaun_kein_antrag`).
 
 ## Nicht modelliert
 
@@ -47,5 +48,13 @@ def ruhen (g : Grundstueck) : Ruhen :=
   else .keines
 
 theorem fest_auf_antrag : ruhen { leer with fest := true, nurDurchTore := true } = .aufAntrag := by decide
+
+theorem wr_weidezaun_kein_antrag (g : Grundstueck) (hh : g.hausgarten = false) (hw : g.nurWeidezaun = true) : ruhen g = .keines := by
+  simp [ruhen, hh, hw]
+
+theorem wr_hausgarten_ruht : ruhen nurHausgarten = .vonSelbst := by decide
+
+/-- § 5: die Eigenjagd ab 115 Hektar (ausgewiesen: entfaltet die Definition). -/
+theorem wr_eigenjagd_ab : mindestEigenjagdHa = 115 := rfl
 
 end AustrianLawLean.WrJagdG.Grund

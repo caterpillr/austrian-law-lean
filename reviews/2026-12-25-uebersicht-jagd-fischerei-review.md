@@ -168,3 +168,66 @@ Alle mit Rückgabe 0: stellen.py --streng (0 Fehler), hinweise.py --nur-fehler (
 - K4-1 bis K4-7 siehe oben
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Jeder Befund wurde am Normtext nachgelesen (Gesamtfassungen vom 25. 12. 2026). Kein Befund wurde zur Gänze verworfen; wo der
+Text einen Vorschlag nicht trägt, steht es dabei. Stand 26. 12. 2026.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | Einleitung, Baum und Zellen: ‚Erlaubnis dessen, der dort fischen und Erlaubnisse vergeben darf (oft der Pächter)‘. |
+| K1-2 | Der Baum endet nie mit einem glatten Ja (`kein_uneingeschraenktes_ja`); vor dem letzten Ende wird die bezahlte Abgabe gefragt. |
+| K1-3 | Burgenland: ausländische Karte, Wohnsitz und Haftpflicht stehen in der Zelle; `jagdGastBedingung`, `gast_burgenland_versicherung`. |
+| K1-4 | NÖ: Karte eines Bundeslandes, sonst nur bei Wohnsitz im Ausland (`gast_noe_inland_nur_bundesland`). |
+| K1-5 | Neu gefasst: Das Jagdrecht hat, wem der Grund gehört; die Eigenjagd erlaubt, selbst zu jagen oder zu verpachten. |
+| K2-1 | Abgabe steht über beiden Tabellen und als Frage im Baum. |
+| K2-2 | Haftpflicht steht über der Jagdtabelle. |
+| K2-3 | Waffengesetz § 11 über der Jagdtabelle mit Link auf `WaffG/Dokumente`; Waffen-Ausnahme zusätzlich bei NÖ, Stmk, Wien. |
+| K2-4 | Oberösterreich: Ausnahme in der Zelle. |
+| K2-5 | Kärnten und Wien: Wohnsitz im Ausland in der Zelle. |
+| K2-6 | Aufsicht je Land in der Zelle; Sätze `aufsicht_burgenland`, `aufsicht_kaernten_aeltere`, `aufsicht_wien`. |
+| K2-7 | Tirol: Zustimmung des Fischereiausübungsberechtigten und rechtmäßig fischende Begleitung. |
+| K2-8 | Kinder haben im Baum einen eigenen Ast ohne die Lizenzfrage; die Zelle Wien sagt ‚ohne eigene Lizenz‘. |
+| K2-9 | Eigene Tabelle ‚Wildschaden melden‘ mit Fristbeginn, Empfänger und Folge. |
+| K2-10 | ‚Unverzüglich‘ (OÖ) und ‚sofort‘ samt Schriftform (Stmk) stehen in der Tabelle. |
+| K2-11 | Spalte ‚danach‘ mit den zweiten Fristen; `zweiteFrist`, `fristen_werte`, `wildschaden_*`. Kärnten: § 76 nennt keine zweite Meldefrist. |
+| K2-12 | Wien: Kommission; Tirol: keine Frist im Jagdgesetz, Hinweis auf § 1489 ABGB (allgemeines Recht; keine Tiroler Entscheidung gefunden). |
+| K2-13 | `antragWirktAb` (Bgld, NÖ) mit Sätzen; Zellen und NÖ-Frage. Für Kärnten und Wien nennt das Gesetz keinen Beginn. |
+| K2-14 | Kärnten aus der Aufzählung genommen, Ersatz nach ABGB genannt. |
+| K2-15 | Kurze Liste je Land. Salzburg nicht in den Satz zu geschonten Tieren eingereiht: Nach § 91 Abs 5 kann das Land zahlen. |
+| K2-16 | ‚zusammenhängend‘ im Spaltenkopf; OÖ und Salzburg: Feststellung. |
+| K2-17 | Frage neu: ‚unverzüglich‘ und Bürgermeister; der Satz prüft nur drei plus eine Woche gegen vier. |
+| K2-18 | Steiermark: Meldung über das Gemeindeamt. |
+| K2-19 | G 7/2016 und E 2446/2015 auf Seite und in `KtnJG/Grund`; zu Oberösterreich nur, was der VwGH berichtet. |
+| K2-20 | Frage Burgenland: volljährige Person mit Karte, Eingreifen, Lizenz. |
+| K3-1 | Altersgrenzen kommen über `ersteAlter` aus den Fachfunktionen, die Tabellenwerte sind in `*_werte` ausgeschrieben und bewiesen. Offen: Steiermark 14 (nur `unter14`, Satz `karte_steiermark`), Jagdalter 16 bei Kärnten, Salzburg, Wien (Sätze, keine Konstante). |
+| K3-2 | Voraussetzungen der Gastkarte als `jagdGastBedingung` mit Sätzen `gast_*`; der Test verlangt die Stichwörter in der Zelle. Prüfungs- und Aufsichtstexte sind weiter nur durch Prüfsummen gehalten. |
+| K3-3 | `ooe_wald_ruht_nicht`, `ooe_weidezaun_ruht_nicht`, `noe_weidezaun_kein_antrag`, `noe_ohne_tore_kein_antrag`. |
+| K3-4 | Grenzsätze ergänzt; unmögliche Kombinationen in `Grundstueck` unter ‚Nicht modelliert‘. |
+| K3-5 | `jahreskarteAusgeschlossen`, `gastkarteAusgeschlossen` (nur Ausschlüsse), Aufsicht mit Eingreifmöglichkeit, mindestens eine beaufsichtigte Person, Lizenz unter ‚Nicht modelliert‘. |
+| K3-6 | Neues Feld `naheGebaeude` (Salzburg § 10 Abs 1, Kärnten § 15 Abs 1); Zweck des Zauns in Salzburg unter ‚Nicht modelliert‘; `nurHausgarten` ist umfriedet. |
+| K3-7 | Links auf Ktn § 27, Wien §§ 28a, 55, OÖ § 30, Sbg § 41; Wien § 28b bleibt unverlinkt (§ 28a genannt). |
+| K3-8 | Geschäftszahlen auf Seite und im Modul. |
+| K3-9 | Baum mit `Baum`, `auswerten` und Pfeilsatz; Zahlen in den Kästen aus `karteSpanne`, `vorarlbergAb`; `vorarlberg_grenzen`. Die übrigen Kastentexte sind von Hand gesetzt. |
+| K4-1 bis K4-3 | Spaltenname in ‚…‘; Tore nur noch als Zusatzforderung mancher Länder; Kärnten: Fischereiausübungsberechtigte. |
+| K4-4 bis K4-6 | Kärnten ‚Jagdprüfung‘; Vorarlberg nennt Karten anderer Länder; Kärnten-Gast klarer; Werkstattsatz gestrichen. |
+| K4-7 | Höchstens fünf Spalten, kurze Linktexte. Einige Zellen bleiben zweizeilig lang. |
+
+Schonzeiten: Eine Suche je Land nach ‚Schonzeit*‘ fand Verordnungen für Kärnten (Fische), Salzburg (Wild), Steiermark
+(Wassertiere) und Wien (Wild, Fische); sie sind verlinkt. Für die übrigen Länder bleibt es bei den Ermächtigungen.
+
+Ausgewertet: LVwG Burgenland E 025/15/2025.003/018 (Meldung nach § 112 muss nachweislich und rechtzeitig sein) und LVwG Kärnten
+KLVwG-1969/3/2021 (§ 76 ist eine materiellrechtliche Fallfrist); beide stützen die Tabelle. Zum Wildschaden in Tirol beim OGH
+nichts zur Frist gefunden.
+
+Korrekturen: keine Zeile in `CORRECTIONS.md`, alle geänderten Module sind noch nicht veröffentlicht.
+
+### Mutation (`tools/mutiere.py -j 1`, 26. 12. 2026)
+
+Alle geänderten und neuen Module der Länder, `Grundstueck` und `BgldFischG/Karte`: kein Überlebender, nachdem Grenzsätze ergänzt
+waren. `Uebersicht` und `DiagrammFischen`: nach den Sätzen `gast_bedingung_werte`, `antrag_wirkt`, `beispielgrundstuecke` und
+`kaesten_mit_zahlen` bleiben nur Änderungen ohne Wirkung auf das Ergebnis: Suchgrenze von `ersteAlter` (99, 101), Startwerte
+der Minimum- und Maximumsuche in `karteSpanne`, Teiler 9999 statt 10000 bei den Eigenjagdflächen, `7 / 1` statt `7 * 1`,
+`14 / 6` statt `14 / 7` sowie ein Wertungsargument der Tiroler Kartenprüfung, das die erste Altersgrenze nicht ändert.
+`gast_bedingung_werte` wiederholt die Tafel; die Belege sind die Sätze `gast_*`, die nicht jedes Feld jedes Landes abdecken.

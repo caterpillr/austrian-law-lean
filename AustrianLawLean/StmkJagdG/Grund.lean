@@ -24,6 +24,7 @@ ausgewertet).
 ## Befunde
 
 * **Nur im Gemeindejagdgebiet (`eigenjagd_nicht`):** Abs 3 nennt nur Grundstücke eines Gemeindejagdgebiets.
+* **Zaun mit Toren reicht (`gemeindejagd_reicht`):** Ein Weidezaun genügt nicht (`stmk_weidezaun_ruht_nicht`).
 
 ## Nicht modelliert
 
@@ -45,5 +46,17 @@ def ruhen (g : Grundstueck) (gemeindejagd : Bool) : Ruhen :=
   else .keines
 
 theorem eigenjagd_nicht (g : Grundstueck) : ruhen g false = .keines := by simp [ruhen]
+
+/-- § 55 Abs 4: Ein Weidezaun genügt nicht. -/
+theorem stmk_weidezaun_ruht_nicht (g : Grundstueck) (j : Bool) (hw : g.nurWeidezaun = true) : ruhen g j = .keines := by
+  simp [ruhen, hw]
+
+/-- Gegenprobe: Ohne Tore (nurDurchTore fehlt) kein Ruhen. -/
+theorem ohne_tore_ruht_nicht (g : Grundstueck) (j : Bool) (ht : g.nurDurchTore = false) : ruhen g j = .keines := by
+  simp [ruhen, ht]
+
+/-- Im Gemeindejagdgebiet reicht ein fester Zaun mit Toren. -/
+theorem gemeindejagd_reicht :
+    ruhen { leer with fest := true, nurDurchTore := true } true = .nachVerstaendigung := by decide
 
 end AustrianLawLean.StmkJagdG.Grund

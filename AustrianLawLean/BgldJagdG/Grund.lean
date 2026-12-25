@@ -12,6 +12,7 @@ Zitate (wörtlich, gekürzt mit „[…]“):
   solcher Grundflächen zu verfügen, die durch eine feste Einfriedung (Gitter, Zaun, Mauer usw.) dauernd derart umschlossen sind, dass der
   Zutritt fremden Personen ohne Beschädigung oder Übersetzung der Einfriedung auf einem anderen Weg als durch die an der Einfriedung
   angebrachten schließbaren Türen und Tore unmöglich ist.“
+* **§ 20 Abs 2 (Satz 2, Auszug):** „Die Verfügung wird ab dem folgenden Jagdjahr wirksam […]“
 * **§ 20 Abs 3:** „Auf Grundflächen, die durch landesübliche Zäune gegen den Eintritt oder Austritt des Weideviehes verhagt sind, findet § 20 keine
   Anwendung.“
 
@@ -23,7 +24,9 @@ Abgefragt am 25. 12. 2026 (VwGH und Landesverwaltungsgerichte, Norm „Bgld Jagd
 
 ## Befunde
 
-* **Der Weidezaun reicht nicht (`weidezaun_kein_antrag`).**
+* **Der Weidezaun reicht nicht (`bgld_weidezaun_kein_antrag`):** Auf Flächen, die nur ein landesüblicher Weidezaun gegen das Weidevieh
+  umschließt, ruht die Jagd nicht auf Antrag.
+* **Nicht sofort (`bgld_antrag_wirkt_spaeter`):** Was die Behörde auf Antrag verfügt, wirkt erst ab dem folgenden Jagdjahr.
 
 ## Nicht modelliert
 
@@ -32,11 +35,14 @@ Abgefragt am 25. 12. 2026 (VwGH und Landesverwaltungsgerichte, Norm „Bgld Jagd
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 20 Burgenländisches Jagdgesetz 2017: Ruhen der Jagd auf Hausgärten und auf Antrag für fest eingefriedete Grundstücke | `weidezaun_kein_antrag`
+-- Modultabelle: § 20 Burgenländisches Jagdgesetz 2017: Ruhen der Jagd auf Hausgärten und auf Antrag für fest eingefriedete Grundstücke | `bgld_weidezaun_kein_antrag`
 
 namespace AustrianLawLean.BgldJagdG.Grund
 
 open AustrianLawLean.JagdFischerei.Grundstueck
+
+/-- § 20 Abs 2 Satz 2: Die Verfügung wird ab dem folgenden Jagdjahr wirksam. -/
+def antragWirktAb : Wirkungsbeginn := .folgendesJagdjahr
 
 /-- § 20 Abs 1 bis 3. Ein Haus mit umfriedetem Hof oder Garten ruht von selbst; sonst verfügt die Behörde (von Amts wegen oder auf Antrag)
     das Ruhen für fest so eingefriedete Flächen, dass Fremde nur durch die Tore hinein können. Weidezäune zählen nicht. -/
@@ -45,7 +51,9 @@ def ruhen (g : Grundstueck) : Ruhen :=
   else if g.fest && g.nurDurchTore && !g.nurWeidezaun then .aufAntrag
   else .keines
 
-theorem weidezaun_kein_antrag (g : Grundstueck) (hh : g.hausgarten = false) (hw : g.nurWeidezaun = true) : ruhen g = .keines := by
+theorem bgld_antrag_wirkt_spaeter : antragWirktAb = .folgendesJagdjahr := rfl
+
+theorem bgld_weidezaun_kein_antrag (g : Grundstueck) (hh : g.hausgarten = false) (hw : g.nurWeidezaun = true) : ruhen g = .keines := by
   simp [ruhen, hh, hw]
 
 end AustrianLawLean.BgldJagdG.Grund

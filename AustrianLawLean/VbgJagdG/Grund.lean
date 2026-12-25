@@ -47,4 +47,14 @@ def nichtAnrechenbar (g : Grundstueck) : Bool := g.wildKannNichtHinein
 
 theorem kein_ruhen (g : Grundstueck) : ruhen g = .keines := rfl
 
+/-- § 28 Abs 3: Hausgarten oder Einfriedung genügt; sonst nicht. -/
+theorem betreten_beispiele :
+    betretenNurMitZustimmung nurHausgarten = true ∧ betretenNurMitZustimmung { leer with eingefriedet := true } = true ∧
+      betretenNurMitZustimmung { leer with hausgarten := true } = true ∧ betretenNurMitZustimmung leer = false := by decide
+
+/-- § 6 Abs 4 lit d: Es zählt nur, ob Wild hineinkann. -/
+theorem anrechenbar_beispiele :
+    nichtAnrechenbar { leer with wildKannNichtHinein := true } = true ∧ nichtAnrechenbar { leer with eingefriedet := true } = false := by
+  decide
+
 end AustrianLawLean.VbgJagdG.Grund

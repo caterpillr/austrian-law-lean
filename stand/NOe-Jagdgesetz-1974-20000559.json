@@ -171,6 +171,20 @@
         "AustrianLawLean/NOeJagdG/Grund.lean"
       ],
       "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Jagdgesetz 1974",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "LNO40082473",
+      "hash": "sha256:9ec03f04ff40d865fcc0726555c63db4de8661ccf67886773a006797eae1bac0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeJagdG/Grund.lean"
+      ],
+      "land": "Niederösterreich"
     }
   ],
   "judikatur": [

@@ -17,6 +17,8 @@ Keine.
 ## Nicht modelliert
 
 * Friedhöfe, öffentliche Anlagen, Verkehrswege, Sportplätze und Gehege: Sie sind nicht Teil dieser Eingaben.
+* Unmögliche Kombinationen sind nicht ausgeschlossen, etwa ein Weidezaun, der schalenwilddicht ist, oder eine feste Einfriedung
+  oder Tore ohne irgendeine Einfriedung; dafür liefern die Landesfunktionen kein sinnvolles Ergebnis.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -27,8 +29,11 @@ namespace AustrianLawLean.JagdFischerei.Grundstueck
 
 /-- Ein privates Grundstück, so weit es die Jagdgesetze für das Ruhen der Jagd unterscheiden. -/
 structure Grundstueck where
-  /-- Gebäude samt dem dazugehörigen, umfriedeten Hof oder Hausgarten. -/
+  /-- Gebäude samt dem dazugehörigen, umfriedeten Hof oder Hausgarten (die Umfriedung gehört dazu). -/
   hausgarten : Bool
+  /-- In unmittelbarer Nähe eines bewohnten Hauses, Gehöfts oder Gebäudes, ob umzäunt oder nicht (nur Salzburg und Kärnten
+      lassen die Jagd deshalb ruhen). -/
+  naheGebaeude : Bool
   /-- Irgendeine Einfriedung (auch ohne besondere Festigkeit). -/
   eingefriedet : Bool
   /-- Feste, dauernde Einfriedung. -/
@@ -60,11 +65,27 @@ inductive Ruhen where
 
 /-- Ausgangspunkt: nichts davon trifft zu. Beispiele setzen mit `{ leer with … }` nur das, was zutrifft. -/
 def leer : Grundstueck :=
-  ⟨false, false, false, false, false, false, false, false, false⟩
+  ⟨false, false, false, false, false, false, false, false, false, false⟩
 
-/-- Ein Haus mit Hausgarten ohne weiteren Zaun. -/
-def nurHausgarten : Grundstueck := { leer with hausgarten := true }
+/-- Ein Haus mit umfriedetem Hausgarten ohne weiteren Zaun. -/
+def nurHausgarten : Grundstueck := { leer with hausgarten := true, eingefriedet := true }
+
+/-- Ab wann eine Verfügung über das Ruhen auf Antrag wirkt, soweit das Gesetz es sagt. -/
+inductive Wirkungsbeginn where
+  /-- Ab dem folgenden Jagdjahr. -/
+  | folgendesJagdjahr
+  /-- Erst für die nächstfolgende Jagdperiode. -/
+  | naechsteJagdperiode
+  deriving DecidableEq
 
 theorem hausgarten_ist_kein_weidezaun : nurHausgarten.nurWeidezaun = false := rfl
+
+/-- `leer` trifft nichts zu; Beispiele setzen nur, was zutrifft. -/
+theorem leer_hat_nichts : leer.hausgarten = false ∧ leer.naheGebaeude = false ∧ leer.eingefriedet = false ∧ leer.fest = false ∧
+    leer.nurDurchTore = false ∧ leer.schalenwilddicht = false ∧ leer.hasendicht = false ∧ leer.wildKannNichtHinein = false ∧
+    leer.nurWeidezaun = false ∧ leer.forstlich = false := by decide
+
+/-- Der Hausgarten ist umfriedet. -/
+theorem hausgarten_umfriedet : nurHausgarten.hausgarten = true ∧ nurHausgarten.eingefriedet = true := by decide
 
 end AustrianLawLean.JagdFischerei.Grundstueck
