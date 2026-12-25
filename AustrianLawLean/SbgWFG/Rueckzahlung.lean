@@ -89,9 +89,17 @@ def nichtRueckzahlbar (eigentum mietkauf : Bool) (zuschuss dauer monate : Nat) :
   else if mietkauf then (anteilCent zuschuss dauer monate, anteilCent zuschuss dauer monate)
   else (anteilCent zuschuss dauer monate * 3 / 2, anteilCent zuschuss dauer monate * 3 / 2)
 
-/-- § 19 Abs 1: Der Betrag bei Auflösung am Tag `stichtag`; vor 2025 `none`. -/
-def betrag (stichtag : Datum) (eigentum mietkauf : Bool) (zuschuss dauer monate : Nat) : Option (Nat × Nat) :=
-  if gilt stichtag then some (nichtRueckzahlbar eigentum mietkauf zuschuss dauer monate) else none
+/-- § 3 Abs 1 Z 15: die vollendeten Monate von der Auszahlung bis zum Tag `stichtag` (`Datum.plusMonate`; davor 0). -/
+def abgelaufeneMonate (auszahlung stichtag : Datum) : Nat :=
+  let k := stichtag.jahr * 12 + stichtag.monat - (auszahlung.jahr * 12 + auszahlung.monat)
+  if Datum.lt stichtag (auszahlung.plusMonate k) then k - 1 else k
+
+/-- § 19 Abs 1: Der Betrag bei Auflösung am Tag `stichtag` eines am Tag `auszahlung` ausgezahlten Zuschusses; vor 2025
+    `none`. -/
+def betrag (auszahlung stichtag : Datum) (eigentum mietkauf : Bool) (zuschuss dauer : Nat) : Option (Nat × Nat) :=
+  if gilt stichtag then
+    some (nichtRueckzahlbar eigentum mietkauf zuschuss dauer (abgelaufeneMonate auszahlung stichtag))
+  else none
 
 /-! ### Übertragung (§§ 18, 19 Abs 2) -/
 
@@ -248,7 +256,8 @@ theorem pfand_und_uebernahme :
 
 /-- Vor 2025 keine Aussage, danach der Betrag. -/
 theorem betrag_ab_2025 :
-    betrag ⟨2024, 12, 31⟩ true false 3000000 300 60 = none ∧
-    betrag ⟨2025, 1, 1⟩ true false 3000000 300 60 = some (2400000, 2400000) := by decide
+    betrag ⟨2019, 12, 31⟩ ⟨2024, 12, 31⟩ true false 3000000 300 = none ∧
+    betrag ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ true false 3000000 300 = some (2400000, 2400000) ∧
+    betrag ⟨2020, 1, 2⟩ ⟨2025, 1, 1⟩ true false 3000000 300 = some (2410000, 3000000) := by decide
 
 end AustrianLawLean.SbgWFG.Rueckzahlung

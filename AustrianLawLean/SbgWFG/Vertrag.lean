@@ -111,13 +111,19 @@ def ergebnisAm (ansuchen : Datum) (f : Foerderungswerber.Fall) : Option Wertung 
 
 /-! ### Förderungsvertrag (§ 37 Abs 3) -/
 
-/-- § 37 Abs 3: Letzter Tag der schriftlichen Annahme: zwölf Monate ab Ausstellung, mit der Verschiebung des Zivilrechts. -/
-def annahmeEnde (ausstellung : Datum) : Ende :=
-  Regel.zivilrecht.ende (argKalender .offen) (ausstellung.plusMonate 12).toTag
+/-- Liegt der Tag in der Zählung von `Datum.toTag` (ab 2000)? Für frühere Tage macht das Modell keine Aussage. -/
+def ab2000 (d : Datum) : Bool := decide (2000 ≤ d.jahr)
+
+/-- § 37 Abs 3: Letzter Tag der schriftlichen Annahme: zwölf Monate ab Ausstellung, mit der Verschiebung des Zivilrechts;
+    vor 2000 `none`. -/
+def annahmeEnde (ausstellung : Datum) : Option Ende :=
+  if ab2000 ausstellung then some (Regel.zivilrecht.ende (argKalender .offen) (ausstellung.plusMonate 12).toTag) else none
 
 /-- § 37 Abs 3: Ist die Annahme am Tag `annahme` rechtzeitig? -/
 def annahmeRechtzeitig (ausstellung annahme : Datum) : Wertung :=
-  (annahmeEnde ausstellung).rechtzeitig annahme.toTag
+  match annahmeEnde ausstellung with
+  | some e => if ab2000 annahme then e.rechtzeitig annahme.toTag else .offen
+  | none => .offen
 
 /-! ### Kündigung (§ 39) -/
 
@@ -137,9 +143,11 @@ inductive Grund where
   deriving Repr
 
 /-- Ist eine Frist, an der eine Handlung hängt, am Tag `stichtag` abgelaufen? Das rechnerische Ende wird nach dem Zivilrecht
-    verschoben (`Regel.zivilrecht`); bei offener Verschiebung ist die Antwort dazwischen `offen`. -/
+    verschoben (`Regel.zivilrecht`); bei offener Verschiebung ist die Antwort dazwischen `offen`, ebenso für Tage vor 2000. -/
 def abgelaufen (ende stichtag : Datum) : Wertung :=
-  Wertung.nicht ((Regel.zivilrecht.ende (argKalender .offen) ende.toTag).rechtzeitig stichtag.toTag)
+  if ab2000 ende && ab2000 stichtag then
+    Wertung.nicht ((Regel.zivilrecht.ende (argKalender .offen) ende.toTag).rechtzeitig stichtag.toTag)
+  else .offen
 
 /-- § 39 Abs 1 Z 4: Die Rechte an der alten Wohnung werden entgegen § 8 Abs 1 Z 5 und Abs 3 nicht aufgegeben: nicht aufgegeben, kein
     Absehen nach Abs 3, und die Frist ab Bezug (ein Jahr, erstreckt auf insgesamt höchstens drei) ist abgelaufen. Bei Mietwohnungen
@@ -188,7 +196,8 @@ def kuendigungsanteil (betragCent flaecheM2 gesamtFlaecheM2 : Nat) (wohnungseige
   if wohnungseigentum then betragCent else betragCent * flaecheM2 / gesamtFlaecheM2
 
 /-- § 39 Abs 3: Ende der Kündigungsfrist von sechs Monaten, innerhalb derer der vertragskonforme Zustand hergestellt werden kann. -/
-def kuendigungsfristEnde (kuendigung : Datum) : Ende := Regel.zivilrecht.ende (argKalender .offen) (kuendigung.plusMonate 6).toTag
+def kuendigungsfristEnde (kuendigung : Datum) : Option Ende :=
+  if ab2000 kuendigung then some (Regel.zivilrecht.ende (argKalender .offen) (kuendigung.plusMonate 6).toTag) else none
 
 /-! ## Sätze -/
 
@@ -272,6 +281,6 @@ theorem nachfrist_samstag :
     28. Februar 2027 (Sonntag), also am 1. März. -/
 theorem kuendigung_folgen :
     kuendigungsanteil 1000000 50 200 false = 250000 ∧ kuendigungsanteil 1000000 50 200 true = 1000000 ∧
-    kuendigungsfristEnde ⟨2026, 8, 31⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) := by decide +kernel
+    kuendigungsfristEnde ⟨2026, 8, 31⟩ = some (.am (Datum.toTag ⟨2027, 3, 1⟩)) := by decide +kernel
 
 end AustrianLawLean.SbgWFG.Vertrag

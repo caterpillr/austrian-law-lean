@@ -108,18 +108,20 @@ def vermietungZulaessig (m : Mieter) (nahestehendOderEinfluss : Bool) : Bool :=
 def hausstandBefristungJahre (stichtag : Datum) : Option Nat :=
   if !gilt stichtag then none else some (if Datum.lt stichtag novelle2026 then 4 else 5)
 
-/-- § 25 Abs 3 Z 3: Befristung sonstiger Wohnungen (in Monaten). Zehn Jahre oder die Restlaufzeit sind zulässig; kürzer nur mit
+/-- § 25 Abs 3 Z 3: Befristung sonstiger Wohnungen, vom ersten Miettag `beginn` bis zum letzten `letzterTag`. Zehn Jahre (bis
+    zum Vortag des zehnten Jahrestags; Lesart) oder bis zum Ende der Förderung (`foerderungsende`) sind zulässig; kürzer nur mit
     Verlangen der Landesregierung zur Erreichung des Förderungszwecks oder in begründeten Ausnahmefällen mit ihrer Zustimmung
     (`ausnahme`); zu anderen längeren Dauern schweigt der Text. -/
-def befristungZulaessig (monate restlaufzeitMonate : Nat) (ausnahme : Wertung) : Wertung :=
-  if monate = 120 || monate = restlaufzeitMonate then .ja
-  else if monate < 120 then ausnahme
+def befristungZulaessig (beginn letzterTag foerderungsende : Datum) (ausnahme : Wertung) : Wertung :=
+  let zehn := (beginn.plusJahre 10).vortag
+  if letzterTag = zehn || letzterTag = foerderungsende then .ja
+  else if Datum.lt letzterTag zehn then ausnahme
   else .offen
 
 /-- § 25 Abs 5: Kaution in Cent. Mit Finanzierungsbeitrag liest das Modell ‚nicht vereinbar‘ (Lesart: der Satz erlaubt die
     Kaution, „wenn kein Finanzierungsbeitrag“ eingehoben wird). -/
-def kautionZulaessig (monatsmietenCent monatsmieteCent : Nat) (finanzierungsbeitrag : Bool) : Bool :=
-  !finanzierungsbeitrag && decide (monatsmietenCent ≤ 3 * monatsmieteCent)
+def kautionZulaessig (kautionCent mieteCent : Nat) (finanzierungsbeitrag : Bool) : Bool :=
+  !finanzierungsbeitrag && decide (kautionCent ≤ 3 * mieteCent)
 
 /-! ### Miet-Kauf (§ 26) -/
 
@@ -253,9 +255,11 @@ theorem vermietung_an_wen :
 
 /-- § 25 Abs 3 Z 3: zehn Jahre und Restlaufzeit ja, kürzer nur mit Zustimmung, länger ungeregelt. -/
 theorem befristung_beispiele :
-    befristungZulaessig 120 200 .nein = .ja ∧ befristungZulaessig 200 200 .nein = .ja ∧
-    befristungZulaessig 60 200 .nein = .nein ∧ befristungZulaessig 60 200 .ja = .ja ∧
-    befristungZulaessig 180 200 .ja = .offen := by decide
+    befristungZulaessig ⟨2026, 1, 1⟩ ⟨2035, 12, 31⟩ ⟨2050, 6, 30⟩ .nein = .ja ∧
+    befristungZulaessig ⟨2026, 1, 1⟩ ⟨2050, 6, 30⟩ ⟨2050, 6, 30⟩ .nein = .ja ∧
+    befristungZulaessig ⟨2026, 1, 1⟩ ⟨2035, 12, 30⟩ ⟨2050, 6, 30⟩ .nein = .nein ∧
+    befristungZulaessig ⟨2026, 1, 1⟩ ⟨2030, 12, 31⟩ ⟨2050, 6, 30⟩ .ja = .ja ∧
+    befristungZulaessig ⟨2026, 1, 1⟩ ⟨2036, 1, 1⟩ ⟨2050, 6, 30⟩ .ja = .offen := by decide
 
 /-- § 25 Abs 5: Genau drei Monatsmieten sind zulässig, ein Cent mehr nicht; mit Finanzierungsbeitrag keine Kaution. -/
 theorem kaution_grenze :

@@ -75,7 +75,7 @@ theorem frage_eigenanteil :
 /-- **Frage:** Ich habe das Ansuchen um Wohnbeihilfe erst spät gestellt. Bekomme ich sie rückwirkend für ein Jahr?
     **Antwort:** Nein, rückwirkend höchstens sechs Monate, und nur wenn ein unvorhergesehenes oder unabwendbares Ereignis ohne
     Verschulden glaubhaft gemacht wird (§ 34 Abs 1). -/
-theorem frage_rueckwirkend : Wohnbeihilfe.rueckwirkendZulaessig 12 .ja = .nein := by decide
+theorem frage_rueckwirkend : Wohnbeihilfe.rueckwirkendZulaessig ⟨2025, 9, 1⟩ ⟨2026, 9, 1⟩ .ja = .nein := by decide
 
 /-! ## Vertrag und Kündigung -/
 
