@@ -127,11 +127,13 @@ def bildungskarenz (beginn : Datum) (dienstMonate dauerMonate : Nat) (letzterAnt
         | some a => Datum.le (Datum.plusJahre a 4) beginn)))
     (Wertung.und zusammenhang (Wertung.nicht interessen)))
 
-/-- § 85 Abs 5: Zulässige Monate Bildungsteilzeit nach `verbraucht` Monaten Bildungskarenz als (mindestens, höchstens);
-`none`: kein Wechsel möglich (nichts übrig oder das Doppelte des Rests unter vier Monaten). Die Grenze ist einmalig und
-innerhalb der Frist des Abs 1 vierter Satz (Eingabe des Aufrufers). -/
-def bildungsteilzeit (verbraucht : Nat) : Option (Nat × Nat) :=
-  if 12 ≤ verbraucht ∨ 2 * (12 - verbraucht) < 4 then none else some (4, 2 * (12 - verbraucht))
+/-- § 85 Abs 5: Mögliche Monate Bildungsteilzeit nach `verbraucht` Monaten Bildungskarenz als (mindestens, höchstens).
+`restMonate`: verbleibende Monate der vierjährigen Frist des Abs 1. Der Wechsel ist einmalig und braucht eine Vereinbarung.
+`none`: vor dem 1. September 2026, ohne begonnene Bildungskarenz oder wenn keine vier Monate möglich sind.
+**Lesart**: Die restliche Dauer der Frist begrenzt auch die Länge der Teilzeit. -/
+def bildungsteilzeit (stichtag : Datum) (verbraucht restMonate : Nat) : Option (Nat × Nat) :=
+  if Datum.lt stichtag ⟨2026, 9, 1⟩ ∨ verbraucht = 0 ∨ 12 ≤ verbraucht ∨ min (2 * (12 - verbraucht)) restMonate < 4 then none
+  else some (4, min (2 * (12 - verbraucht)) restMonate)
 
 /-! ## § 86: Anrechnung -/
 
@@ -147,13 +149,13 @@ inductive Anrechnungsart where
   | partnerschaft
   /-- Abs 4 lit b Z 3: EU- oder zwischenstaatliche Einrichtung. -/
   | zwischenstaatlich
-  /-- Abs 1: alle übrigen. -/
+  /-- Abs 1: alle übrigen. Karenzurlaube kraft Gesetzes (Abs 4 lit a) sind nicht erfasst. -/
   | sonst
   deriving DecidableEq, Repr
 
 /-- § 86: Für die Vorrückung wirksame Tage, hier in halben Tagen (Abs 3: Hälfte). `schonAngerechnet`: bereits berücksichtigte
-Tage früherer Karenzen derselben Gruppe (Abs 5); Jahre mit 365 Tagen (**Annahme**, das Gesetz sagt Jahre). **Lesart** zu Abs 5: angerechnet werden nur frühere Zeiten
-derselben Ziffer des Abs 4 lit b.
+Tage früherer Karenzen derselben Gruppe (Abs 5); Jahre mit 365 Tagen (**Annahme**, das Gesetz sagt Jahre). `schonAngerechnet` (Abs 5): alle berücksichtigten Zeiten
+früherer Karenzurlaube, außer solchen, die kraft Gesetzes eintraten oder auf die ein Rechtsanspruch bestand.
 `none` vor dem 1. Jänner 2021. -/
 def vorrueckungHalbeTage (stichtag : Datum) (art : Anrechnungsart) (tage schonAngerechnet : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨2021, 1, 1⟩ then none
@@ -168,7 +170,7 @@ def vorrueckungHalbeTage (stichtag : Datum) (art : Anrechnungsart) (tage schonAn
 /-! ## § 87: Arbeitsplatz -/
 
 /-- § 87 Abs 1: Abberufung vom Arbeitsplatz. `monate`: Dauer dieser Karenz, `vorherMonate`: Karenzzeiten der letzten zwölf
-Monate vor Antritt (zusammenzuzählen). `anderes`: gesetzlich ist anderes bestimmt. `none` vor dem 1. Jänner 2021. -/
+Monate vor Antritt (zusammenzuzählen). Beide in angefangenen Monaten: sechs Monate und ein Tag sind 7. `anderes`: gesetzlich ist anderes bestimmt. `none` vor dem 1. Jänner 2021. -/
 def abberufung (stichtag : Datum) (monate vorherMonate : Nat) (anderes : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2021, 1, 1⟩ then none
   else some (decide (6 < monate + vorherMonate) && !anderes)
@@ -206,8 +208,11 @@ theorem bildungskarenz_grenzen :
 
 /-- Nicht verbrauchte Monate werden in höchstens doppelt so viele Teilzeitmonate getauscht, sofern das mindestens vier sind. -/
 theorem bildungsteilzeit_grenze :
-    bildungsteilzeit 8 = some (4, 8) ∧ bildungsteilzeit 10 = some (4, 4) ∧ bildungsteilzeit 11 = none ∧
-      bildungsteilzeit 12 = none ∧ bildungsteilzeit 3 = some (4, 18) := by decide
+    bildungsteilzeit ⟨2027, 6, 1⟩ 8 36 = some (4, 8) ∧ bildungsteilzeit ⟨2027, 6, 1⟩ 10 36 = some (4, 4) ∧
+      bildungsteilzeit ⟨2027, 6, 1⟩ 11 36 = none ∧ bildungsteilzeit ⟨2027, 6, 1⟩ 12 36 = none ∧
+      bildungsteilzeit ⟨2027, 6, 1⟩ 3 36 = some (4, 18) ∧ bildungsteilzeit ⟨2027, 6, 1⟩ 3 6 = some (4, 6) ∧
+      bildungsteilzeit ⟨2027, 6, 1⟩ 3 3 = none ∧ bildungsteilzeit ⟨2027, 6, 1⟩ 0 48 = none ∧
+      bildungsteilzeit ⟨2026, 8, 31⟩ 8 36 = none := by decide
 
 /-- Was angerechnet wird, ist nie mehr als die Dauer des Urlaubs. -/
 theorem anrechnung_hoechstens_dauer (stichtag : Datum) (art : Anrechnungsart) (tage v r : Nat)

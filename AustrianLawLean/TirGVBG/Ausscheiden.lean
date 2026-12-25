@@ -61,7 +61,7 @@ dort `offen`.
 * § 97 Abs 4 und 5: nicht zu berücksichtigende Karenzzeiten und Kostenbestandteile (Eingabe in `monate` und `kostenCent`).
 * § 69 Abs 3 bis 5 (keine Rückforderung des verjährt Geleisteten; Hemmung und Unterbrechung; Klagefrist von drei
   Monaten). `rechtzeitigGeltend` sagt nicht, ob eine Unterbrechung Bestand hat.
-* § 97a Abs 2 lit a und c (Unbilligkeit, Verschulden des Dienstgebers: Wertung `unbillig`).
+* § 97a Abs 2 lit a und c im Einzelnen (Wertungen `unbillig` und `verschulden`).
 -/
 
 -- Modultabelle: §§ 69 Abs 1 und 2, 96 Abs 4, 97, 97a G-VBG 2012 (Tirol) | `ersatz_faellt`, `verbot_nur_ueber_schwelle`, `verjaehrung_bis_ende`
@@ -122,7 +122,7 @@ def demGrunde (spezial grund vereinbart : Bool) (kostenCent gehaltV2Cent : Nat) 
 
 /-- § 97 Abs 2 und 3: Ersatz in Sechzigstel-Cent (durch 60 ergibt Cent; das Gesetz sagt nichts zur Rundung). `monate`:
 volle Monate seit Ende der Ausbildung (ohne Karenzzeiten des Abs 4); `ueber5Jahre`: Ende mehr als fünf Jahre nach der
-Ausbildung. -/
+Ausbildung (auch ohne die Karenzzeiten des Abs 4). -/
 def ersatzSechzigstel (e : Ende) (grunde : Bool) (kostenCent monate : Nat) (ueber5Jahre : Bool) : Nat :=
   if !grunde || !e.erfasst || e.befreit || ueber5Jahre then 0 else kostenCent * (60 - monate)
 
@@ -133,16 +133,17 @@ e oder g (`dgKuendigungBDEG`) oder Zeitablauf. -/
 def befreitVomVerbot (dgKuendigungBDEG zeitablauf : Bool) : Bool := dgKuendigungBDEG || zeitablauf
 
 /-- § 97a: Ist die Tätigkeit in den sechs Monaten untersagt? `tag`: Tag der Tätigkeit, `ende`: Ende des Dienstverhältnisses;
-`rhKontrolle`: der Rechtsträger unterliegt der Rechnungshofkontrolle; `einfluss`: maßgeblicher Einfluss in den zwölf Monaten
-davor; `vertrauen`: geeignet, das Vertrauen zu beeinträchtigen (Wertung); `unbillig`: Abs 2 lit a oder c (Wertung);
+`rhKontrolle`: der Rechtsträger unterliegt der Kontrolle des Rechnungshofes, eines Landesrechnungshofes oder einer
+vergleichbaren internationalen oder ausländischen Einrichtung; `einfluss`: maßgeblicher Einfluss in den zwölf Monaten
+davor; `vertrauen`: geeignet, das Vertrauen zu beeinträchtigen (Wertung); `unbillig`: Abs 2 lit a, `verschulden`: Abs 2 lit c (Wertungen);
 `entgeltCent`: Entgelt für den letzten Monat, `hbgTagCent`: tägliche Höchstbeitragsgrundlage; `befreit`: Abs 2 lit d. `none` vor dem 1. Jänner 2014.
 **Lesart**: Die sechs Monate enden mit dem Tag, der durch seine Zahl dem Ende entspricht. -/
-def verbot (tag ende : Datum) (rhKontrolle einfluss : Bool) (vertrauen unbillig : Wertung) (entgeltCent hbgTagCent : Nat)
+def verbot (tag ende : Datum) (rhKontrolle einfluss : Bool) (vertrauen unbillig verschulden : Wertung) (entgeltCent hbgTagCent : Nat)
     (befreit : Bool) : Option Wertung :=
   if Datum.lt ende ⟨2014, 1, 1⟩ then none
   else some (Wertung.und (Wertung.ofBool (Datum.lt ende tag && Datum.le tag (Datum.plusMonate ende 6) && !rhKontrolle && einfluss
       && decide (17 * hbgTagCent < entgeltCent) && !befreit))
-    (Wertung.und vertrauen (Wertung.nicht unbillig)))
+    (Wertung.und vertrauen (Wertung.und (Wertung.nicht unbillig) (Wertung.nicht verschulden))))
 
 /-- § 97a Abs 1: Konventionalstrafe, das Dreifache des letzten Monatsentgelts. -/
 def konventionalstrafe (letztesMonatsentgeltCent : Nat) : Nat := 3 * letztesMonatsentgeltCent
@@ -151,11 +152,14 @@ def konventionalstrafe (letztesMonatsentgeltCent : Nat) : Nat := 3 * letztesMona
 
 /-- § 69 Abs 1 und 2: Ist die Geltendmachung am Tag `tag` rechtzeitig, wenn der Anspruch am Tag `entstehung` entstand (bei
 der Rückforderung: Tag der Entrichtung)? Drei Jahre; ein Ende am freien Tag ist offen (`inFristVerschiebungOffen`).
-Vor dem 1. Mai 2020 entstandene Ansprüche: `offen` (COVID-Hemmung). `none` vor dem 1. Jänner 2012. -/
-def rechtzeitigGeltend (entstehung tag : Datum) : Option Wertung :=
+Vor dem 1. Mai 2020 entstandene Ansprüche: `offen` (COVID-Hemmung). `hemmung`: eine Hemmung oder Unterbrechung nach Abs 4
+kommt in Betracht; dann wird aus `nein` ein `offen`. `none` vor dem 1. Jänner 2012. -/
+def rechtzeitigGeltend (entstehung tag : Datum) (hemmung : Bool) : Option Wertung :=
   if Datum.lt entstehung ⟨2012, 1, 1⟩ then none
   else if Datum.lt entstehung ⟨2020, 5, 1⟩ then some .offen
-  else some (inFristVerschiebungOffen (argKalender .offen) (Datum.plusJahre entstehung 3) tag)
+  else
+    let r := inFristVerschiebungOffen (argKalender .offen) (Datum.plusJahre entstehung 3) tag
+    some (if hemmung ∧ r = .nein then .offen else r)
 
 /-! ## Sätze -/
 
@@ -197,8 +201,8 @@ theorem verlust_grenzen :
       aufgeloestDurchVerlust ⟨2026, 8, 31⟩ false false true false false = none := by decide
 
 /-- § 97a Abs 2 lit b: Bis zum Siebzehnfachen der Höchstbeitragsgrundlage gibt es das Verbot nicht. -/
-theorem verbot_nur_ueber_schwelle (tag ende : Datum) (rh e : Bool) (v u : Wertung) (m h : Nat) (b : Bool)
-    (hm : m ≤ 17 * h) (w : Wertung) (hw : verbot tag ende rh e v u m h b = some w) : w = .nein := by
+theorem verbot_nur_ueber_schwelle (tag ende : Datum) (rh e : Bool) (v u d : Wertung) (m h : Nat) (b : Bool)
+    (hm : m ≤ 17 * h) (w : Wertung) (hw : verbot tag ende rh e v u d m h b = some w) : w = .nein := by
   unfold verbot at hw
   split at hw
   · simp at hw
@@ -208,29 +212,32 @@ theorem verbot_nur_ueber_schwelle (tag ende : Datum) (rh e : Bool) (v u : Wertun
     exact hw.symm
 
 example : (Wertung.nein : Wertung) = .nein :=
-  verbot_nur_ueber_schwelle ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein 100 10 false (by decide) .nein (by decide)
+  verbot_nur_ueber_schwelle ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein .nein 100 10 false (by decide) .nein (by decide)
 
 /-- § 97a: Das Verbot läuft sechs Monate und endet am entsprechenden Tag. -/
 theorem verbot_dauer :
-    verbot ⟨2026, 7, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein 500000 20000 false = some .ja ∧
-      verbot ⟨2026, 7, 2⟩ ⟨2026, 1, 1⟩ false true .ja .nein 500000 20000 false = some .nein ∧
-      verbot ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein 500000 20000 false = some .nein ∧
-      verbot ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .offen .nein 500000 20000 false = some .offen ∧
-      verbot ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .ja .ja 500000 20000 false = some .nein ∧
-      verbot ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein 500000 20000 true = some .nein := by decide
+    verbot ⟨2026, 7, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein .nein 500000 20000 false = some .ja ∧
+      verbot ⟨2026, 7, 2⟩ ⟨2026, 1, 1⟩ false true .ja .nein .nein 500000 20000 false = some .nein ∧
+      verbot ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein .nein 500000 20000 false = some .nein ∧
+      verbot ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .offen .nein .nein 500000 20000 false = some .offen ∧
+      verbot ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .ja .ja .nein 500000 20000 false = some .nein ∧
+      verbot ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein .ja 500000 20000 false = some .nein ∧
+      verbot ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein .nein 500000 20000 true = some .nein := by decide
 
 example : konventionalstrafe 350000 = 1050000 ∧ befreitVomVerbot false true = true ∧
     befreitVomVerbot false false = false := by decide
 
 /-- § 69: Bis zum dritten Jahrestag der Entstehung ist die Geltendmachung rechtzeitig. -/
 theorem verjaehrung_bis_ende (e t : Datum) (h1 : Datum.lt e ⟨2012, 1, 1⟩ = false) (h2 : Datum.lt e ⟨2020, 5, 1⟩ = false)
-    (h : Datum.le t (Datum.plusJahre e 3) = true) : rechtzeitigGeltend e t = some .ja := by
+    (h : Datum.le t (Datum.plusJahre e 3) = true) (b : Bool) : rechtzeitigGeltend e t b = some .ja := by
   simp [rechtzeitigGeltend, h1, h2, inFristVerschiebungOffen, h]
 
-example : rechtzeitigGeltend ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ = some .ja :=
-  verjaehrung_bis_ende _ _ (by decide) (by decide) (by decide)
+example : rechtzeitigGeltend ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ false = some .ja :=
+  verjaehrung_bis_ende _ _ (by decide) (by decide) (by decide) _
 
-example : rechtzeitigGeltend ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein ∧ rechtzeitigGeltend ⟨2020, 4, 30⟩ ⟨2023, 1, 1⟩ = some .offen ∧
-    rechtzeitigGeltend ⟨2011, 12, 31⟩ ⟨2012, 1, 1⟩ = none := by decide
+example : rechtzeitigGeltend ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ false = some .nein ∧
+    rechtzeitigGeltend ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ true = some .offen ∧
+    rechtzeitigGeltend ⟨2020, 4, 30⟩ ⟨2023, 1, 1⟩ false = some .offen ∧
+    rechtzeitigGeltend ⟨2011, 12, 31⟩ ⟨2012, 1, 1⟩ false = none := by decide
 
 end AustrianLawLean.TirGVBG.Ausscheiden
