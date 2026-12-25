@@ -1,4 +1,5 @@
 import AustrianLawLean.AktG.EinberufungFristen
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aktiengesellschaft: Schädigender Einfluss zum eigenen Vorteil (§§ 100 und 101 AktG)
@@ -163,13 +164,14 @@ def ausuebung101 (tag : Datum) (insolvenzverfahrenEroeffnetUndOffen : Bool) : Op
 /-- **§ 101 Abs 2:** Ist die Geltendmachung am Tag `geltend` noch rechtzeitig? Den Beginn nennt der Text nicht; angenommen ist der Tag der Kenntnis von Schaden und
     Schädiger (so zum gleich gebauten § 84 Abs 6 die Rechtsprechung, siehe Spannungen). Ohne Kenntnis: offen. Bis zum fünften Jahrestag (freie Tage nach § 903 ABGB
     verschoben) rechtzeitig. Danach: nein, außer eine Straftat im Sinn des § 1489 Satz 2 ABGB kommt in Frage (`straftat1489`), dann offen: ob die dreißigjährige Frist
-    neben § 101 Abs 2 gilt, hat für § 101 keine gelesene Entscheidung gesagt.
-    * @key p101/abs2 -/
+    neben § 101 Abs 2 gilt, hat für § 101 keine gelesene Entscheidung gesagt. Die Tage vom 22. März bis 30. April 2020 zählen nach § 2 1. COVID-19-JuBG nicht mit.
+    * @key p101/abs2
+    * @key 20011087/p2/t1 -/
 def verjaehrungRechtzeitig101 (k : Fristkalender) (tag : Datum) (kenntnis : Option Datum) (geltend : Datum) (straftat1489 : Wertung) : Option Wertung :=
   seitTag fassung101 tag (match kenntnis with
     | none => .offen
     | some b =>
-      match (Regel.zivilrecht.ende k (Datum.plusJahre b 5).toTag).rechtzeitig geltend.toTag with
+      match (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k b (fun d => Datum.plusJahre d 5)).rechtzeitig geltend.toTag with
       | .ja => .ja
       | w => if straftat1489 = .nein then w else .offen)
 
@@ -247,5 +249,10 @@ theorem grenzen101 :
 
 /-- **Erster Tag der Fassung von § 100:** 1. Jänner 1966. -/
 theorem erster_tag100 : ersatzpflicht100 ⟨1966, 1, 1⟩ true true true true .nein false = some .besteht := by decide
+
+/-- Frühjahr 2020: Kenntnis am 1. April 2015: die fünf Jahre enden rechnerisch am 1. April 2020, mit den 40 Tagen am 11. Mai. -/
+theorem verjaehrung101_fruehjahr2020 :
+    verjaehrungRechtzeitig101 (argKalender .offen) fassung101 (some ⟨2015, 4, 1⟩) ⟨2020, 5, 11⟩ .nein = some .ja ∧
+    verjaehrungRechtzeitig101 (argKalender .offen) fassung101 (some ⟨2015, 4, 1⟩) ⟨2020, 5, 12⟩ .nein = some .nein := by decide +kernel
 
 end AustrianLawLean.AktG.SchaedlicherEinfluss

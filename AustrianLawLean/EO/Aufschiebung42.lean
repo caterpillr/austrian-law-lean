@@ -7,6 +7,7 @@ import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Vollzug16
 import AustrianLawLean.EO.Einstellung39
 import AustrianLawLean.EO.Fristart78
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aufschiebung der Exekution (§§ 42, 43, 44, 45 EO)
@@ -386,10 +387,14 @@ def unterhaltSichergestellt44 (einkuenfte ausgleichszulagenrichtsatz : Nat) : We
 def z1_44 (einwendungen3536 : Bool) (unbedenklicheUrkunden : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool einwendungen3536) (Wertung.nicht unbedenklicheUrkunden)
 
-/-- **§ 44 Abs 2 Z 2 (Ende der 14 Tage):** 14 Tage nach dem Exekutionsvollzug; ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist, `Fristart78.ende78`).
-    * @key p44/abs2/z2 -/
+/-- **§ 44 Abs 2 Z 2 (Ende der 14 Tage):** 14 Tage nach dem Exekutionsvollzug; ein Ende an einem freien Tag rückt nach § 126 Abs 2 ZPO (Verfahrensfrist, `Fristart78.ende78`). Die Tage vom 22. März bis 30. April 2020 zählen nach § 2 1. COVID-19-JuBG
+    nicht mit, denn die Frist ist für eine Klage.
+    * @key p44/abs2/z2
+    * @key 20011087/p2/t1 -/
 def klagefristEnde44 (k : Fristkalender) (vollzug : KalenderTag) : Ende :=
-  Fristart78.ende78 .verfahren k (vollzug.val.toTag + 14)
+  let e := vollzug.val.toTag + 14
+  let t := fun guenstig => AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zpo126 k false guenstig vollzug.val.toTag e
+  Ende.aus (Fristart78.ende78 .verfahren k (e + t false)).frueh (Fristart78.ende78 .verfahren k (e + t true)).spaet
 
 /-- **§ 44 Abs 2 Z 2:** Erhebt ein naher Angehöriger des Verpflichteten (§ 32 IO) oder eine Person in Hausgemeinschaft mit ihm (Tatsache) die Widerspruchsklage nach § 37 ‚später als 14 Tage nach dem Exekutionsvollzuge‘ (`klagefristEnde44`), ohne zu bescheinigen, dass er erst kurz vor oder nach Ablauf davon erfahren konnte und ohne unnötigen Aufschub geklagt hat (Wertung)? Klage vor dem Vollzug: `none`.
     * @key p44/abs2/z2 -/
@@ -677,5 +682,8 @@ theorem einvernehmung45_beispiele :
     nichtigOhneEinvernehmung45 (einvernehmung45 false false false .nein) true = .nichtGeregelt ∧
     nichtigOhneEinvernehmung45 (einvernehmung45 true false false .nein) false = .nichtGeregelt ∧
     nichtigOhneEinvernehmung45 .offen false = .offen := by decide
+
+/-- Frühjahr 2020: Vollzug am 10. März 2020, die 14 Tage enden rechnerisch am 24. März, mit den 40 Tagen am 4. Mai (der 3. ist ein Sonntag). -/
+theorem klagefrist44_fruehjahr2020 : klagefristEnde44 (argKalender .offen) (kt 2020 3 10) = .am (kt 2020 5 4).val.toTag := by decide +kernel
 
 end AustrianLawLean.EO.Aufschiebung42

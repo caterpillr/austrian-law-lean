@@ -419,4 +419,9 @@ theorem sondervorteil_schutzwuerdig195 :
 /-- Ohne Grundkapital rechnet das Quorum nichts. -/
 theorem quorum_ohne_grundkapital196 : quorum196 ⟨2026, 1, 2⟩ true 1 0 = none ∧ quorum196 ⟨2026, 1, 2⟩ false 0 0 = none := by decide
 
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    klageRechtzeitig197 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 5, 12⟩ = some .ja ∧
+    klageRechtzeitig197 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 5, 13⟩ = some .nein := by decide +kernel
+
 end AustrianLawLean.AktG.Anfechtung195

@@ -453,16 +453,18 @@ def verschuldensklageRechtzeitig (k : Fristkalender) (kenntnis : Datum) (stillst
   EheG.Scheidung.verschuldensklageZulaessig k kenntnis stillstandTage aufforderung eintritt klage hemmungBehauptet
 
 /-- Befund (§ 16 Abs 2): Zehn Jahre nach Eintritt des Auflösungsgrundes (und einer Verschiebung an einem freien Tag) ist die
-    Verschuldensklage nie mehr zulässig, wie lange die Frist auch ruht, ob aufgefordert wurde und ob eine Hemmung behauptet ist. -/
+    Verschuldensklage nie mehr zulässig, wie lange die Frist auch ruht, ob aufgefordert wurde und ob eine Hemmung behauptet ist. `hc`: Die zehn Jahre reichen nicht in
+    das Frühjahr 2020. -/
 theorem verschuldensklage_nach_zehn_jahren_nie (k : Fristkalender) (n : Datum) (s : Nat) (a : Option Datum) (e t : Datum) (b : Bool)
     (h2000 : 2000 ≤ (e.plusJahre 10).jahr) (hr : Datum.lt (e.plusJahre 10) t = true)
-    (hs : (Regel.zivilrecht.ende k (e.plusJahre 10).toTag).spaet < t.toTag) :
+    (hs : (Regel.zivilrecht.ende k (e.plusJahre 10).toTag).spaet < t.toTag)
+    (hc : EheG.Scheidung.zehnJahresEnden57 k e = (e.plusJahre 10, e.plusJahre 10)) :
     verschuldensklageRechtzeitig k n s a e t b = .nein :=
-  EheG.Scheidung.verschuldensklage_nach_zehn_jahren_nie k n s a e t b h2000 hr hs
+  EheG.Scheidung.verschuldensklage_nach_zehn_jahren_nie k n s a e t b h2000 hr hs hc
 
 /-- Beispiele: Kenntnis am 12. Jänner 2027: Klage am Montag, 12. Juli, `ja`, am 13. `nein`. Kenntnis am 10. Jänner, Ende am Samstag,
     10. Juli: am Montag, 12. Juli, `ja`, am 13. `nein`, mit behaupteter Hemmung `offen`. Aufforderung am 1. Februar 2028: bis 1. August
-    2028. Eintritt am 5. Mai 2017: am 5. Mai 2027 `ja`, am 7. Mai `nein`, obwohl die Sechsmonatsfrist noch ruht. -/
+    2028. Eintritt am 5. Mai 2017: am 5. Mai 2027 `ja`; die zehn Jahre reichen über das Frühjahr 2020, darum ist der 7. Mai `offen` und erst der 15. Juni `nein`, obwohl die Sechsmonatsfrist noch ruht. -/
 theorem fristen_beispiele :
     verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 12⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 12⟩ false = .ja ∧
     verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 12⟩ 0 none ⟨2027, 1, 1⟩ ⟨2027, 7, 13⟩ false = .nein ∧
@@ -472,7 +474,8 @@ theorem fristen_beispiele :
     verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 (some ⟨2028, 2, 1⟩) ⟨2027, 1, 1⟩ ⟨2028, 8, 1⟩ false = .ja ∧
     verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 (some ⟨2028, 2, 1⟩) ⟨2027, 1, 1⟩ ⟨2028, 8, 2⟩ false = .nein ∧
     verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 5⟩ false = .ja ∧
-    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 7⟩ false = .nein := by
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 7⟩ false = .offen ∧
+    verschuldensklageRechtzeitig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 6, 15⟩ false = .nein := by
   decide +kernel
 
 /-! ## Schuldausspruch (§ 17) -/

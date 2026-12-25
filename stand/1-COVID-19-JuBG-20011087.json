@@ -18,6 +18,8 @@
         "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/AHG/Haftung.lean",
         "AustrianLawLean/EPG/Pflichten.lean",
+        "AustrianLawLean/Flurverfassung/Fristen.lean",
+        "AustrianLawLean/Grundlagen/HemmungFruehjahr2020.lean",
         "AustrianLawLean/KartG/Gerichtsgebuehren.lean",
         "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean",
         "AustrianLawLean/KartG/Verjaehrung.lean",
@@ -40,6 +42,7 @@
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungKlage.lean",
         "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Grundlagen/HemmungFruehjahr2020.lean",
         "AustrianLawLean/KartG/Fruehjahr2020.lean",
         "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean",
         "AustrianLawLean/KartG/Verjaehrung.lean"
@@ -56,6 +59,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2020-05-01",
       "dateien": [
+        "AustrianLawLean/Grundlagen/GerichtsfristFruehjahr2020.lean",
         "AustrianLawLean/KartG/Fruehjahr2020.lean",
         "AustrianLawLean/KartG/Gerichtsgebuehren.lean",
         "AustrianLawLean/KartG/Gerichtsverfahren.lean"
