@@ -81,7 +81,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.HeimarbG.Gesamtvertrag
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
-open AustrianLawLean.HeimarbG.Nachweise (gilt seit2009 seit2017)
+open AustrianLawLean.HeimarbG.Nachweise (gilt seit2009 seit2017 zaehlbar)
 
 /-! ## Abschluss (§ 43) -/
 
@@ -174,7 +174,7 @@ theorem tarifbestimmung_faellt_weg :
 /-- § 46 Abs 1: Ist die Hinterlegung am Tag `tag` binnen 14 Tagen nach dem Abschluss rechtzeitig (Ende nach der Regel `r`, Lesart)? `none` vor
     dem 1. 8. 2009. -/
 def hinterlegungRechtzeitig (r : Regel) (k : Fristkalender) (abschluss tag : Datum) : Option Wertung :=
-  if !gilt seit2009 abschluss then none
+  if !gilt seit2009 abschluss || !zaehlbar tag then none
   else some ((r.ende k (Datum.toTag (Datum.plusTage abschluss 14))).rechtzeitig (Datum.toTag tag))
 
 /-- § 46 Abs 1: Wer hinterlegen muss oder darf. -/
@@ -206,7 +206,7 @@ theorem hinterlegung_frist_grenze :
 /-- § 46 Abs 3 Satz 2: Ist die Kundmachung binnen einer Woche nach Vorlage veranlasst? Auch für § 49 Abs 5 (nach Einlangen der Anzeige oder
     dem Tag der Abs 3 und 4; § 46 Abs 3 gilt sinngemäß). `none` vor dem 1. 8. 2009. -/
 def kundmachungRechtzeitig (r : Regel) (k : Fristkalender) (ab veranlasst : Datum) : Option Wertung :=
-  if !gilt seit2009 ab then none
+  if !gilt seit2009 ab || !zaehlbar veranlasst then none
   else some ((r.ende k (Datum.toTag (Datum.plusTage ab 7))).rechtzeitig (Datum.toTag veranlasst))
 
 /-- § 46 Abs 3 Satz 3: Anteil jeder Partei an den Kosten in Cent (Lesart 4). -/
@@ -282,7 +282,7 @@ theorem kuendigung_drei_monate :
 
 /-- § 49 Abs 2: Ist die Anzeige des Erlöschens binnen drei Tagen nach Ablauf der Kündigungsfrist erstattet? `none` vor dem 1. 8. 2009. -/
 def anzeigeRechtzeitig (r : Regel) (k : Fristkalender) (erloschen anzeige : Datum) : Option Wertung :=
-  if !gilt seit2009 erloschen then none
+  if !gilt seit2009 erloschen || !zaehlbar anzeige then none
   else some ((r.ende k (Datum.toTag (Datum.plusTage erloschen 3))).rechtzeitig (Datum.toTag anzeige))
 
 /-- § 49 Abs 2 und 5 am Beispiel: Ende am 31. 12. 2027: Anzeige bis 3. 1. 2028; Kundmachung bei Einlangen an diesem Tag bis 10. 1. -/
