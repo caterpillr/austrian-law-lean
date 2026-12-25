@@ -3,13 +3,14 @@ import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.RechnungslegungFristen
 import AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung
+import AustrianLawLean.UGB.JahresabschlussPandemie
 
 /-!
 # Offenlegung des Jahresabschlusses beim Firmenbuch (§§ 277, 278 UGB)
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 277 (`NOR40275593`), § 278 (`NOR40214165`).
 
-Vierter Abschnitt, Zweiter Titel. Modelliert sind die Neunmonatsfrist des § 277 Abs 1 mit den Fristregeln je Unterlage, die Pflicht und ihr Ende, die Einheit der Angaben, die Erklärung der gesetzlichen Vertreter, die Form der Einreichung und die Erleichterungen
+Vierter Abschnitt, Zweiter Titel. Modelliert sind die Neunmonatsfrist des § 277 Abs 1 (für Bilanzstichtage der Pandemiezeit mit der längeren Frist aus `UGB.JahresabschlussPandemie`) mit den Fristregeln je Unterlage, die Pflicht und ihr Ende, die Einheit der Angaben, die Erklärung der gesetzlichen Vertreter, die Form der Einreichung und die Erleichterungen
 der kleinen Gesellschaft mit beschränkter Haftung nach § 278. Wiederverwendet sind `RechnungslegungFristen.rechtzeitigBis`, `Rechnungslegung.Klasse` und `AbschlusspruefungPflichtBestellung.abschlussPruefungspflicht`; keine eigene Rückrechnung.
 Die Zwangsstrafen nach § 283 und die lauterkeitsrechtlichen Folgen (UWG) sind nicht Gegenstand dieses Moduls.
 
@@ -80,7 +81,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 277 (18 T
 
 ## Befunde
 
-* **Frist (`einreichungRechtzeitig`, `offenlegung_einreichung_grenzen`, `frist`, `offenlegung_frist_beispiele`, `fristwahrung`, `offenlegung_vorlaeufig`):** Neun Monate, beidseitig am Fristende und an den freien Tagen; ein vorläufiger Abschluss wahrt die Frist.
+* **Frist (`einreichungRechtzeitig`, `offenlegung_einreichung_grenzen`, `offenlegung_pandemie`, `frist`, `offenlegung_frist_beispiele`, `fristwahrung`, `offenlegung_vorlaeufig`):** Neun Monate, beidseitig am Fristende und an den freien Tagen; für Bilanzstichtage der Pandemiezeit länger (Sonderregeln in `UGB.JahresabschlussPandemie`); ein vorläufiger Abschluss wahrt die Frist.
 * **Pflicht (`einreichungspflicht`, `offenlegung_pflicht_beispiele`, `verantwortlicher`, `offenlegung_konkurs`):** Nur die Löschung beendet die Pflicht; im Konkurs ist der Masseverwalter verantwortlich.
 * **Einheit, Erklärung, Form (`einheitZulaessig`, `offenlegung_einheit_monoton`, `offenlegung_einheit_grenzen`, `erklaerungsinhalt`, `offenlegung_erklaerung_beispiele`, `erklaerungRechtzeitig`, `erklaererGenuegt`, `offenlegung_erklaerer_beispiele`, `formZulaessig`, `umsatzBekanntzugeben`, `uebereinstimmungBestaetigen`, `datumsangabenPflicht`, `offenlegung_form_beispiele`):** Grenzen bei 1 000 Euro Einheit und bei 70 000 Euro Umsatz; die Erklärung nach Z 2 bis 4 hängt von Größenklasse und öffentlichem Interesse ab.
 * **Kleine Gesellschaft (`kleineEinzureichen`, `offenlegung_kleine_beispiele`, `postenMussEnthaltenSein`, `gesondertAnzugeben`, `offenlegung_posten_beispiele`):** Für mittelgroße und große Gesellschaften sagt § 278 nichts (`kleineEinzureichen` ist `none`: es gilt § 277 ohne die Maßgabe). Kleinstgesellschaften reichen nur die Bilanz ein; der Bestätigungsvermerk nur bei Prüfungspflicht (gesetzlicher Aufsichtsrat).
@@ -123,9 +124,10 @@ open AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung (abschlussPruefungsp
 /-! ## § 277 Abs 1: Die Einreichungsfrist -/
 
 /-- § 277 Abs 1 Satz 1: Die Einreichung hat spätestens neun Monate nach dem Abschlussstichtag zu erfolgen: Die Frist endet neun Monate nach dem Stichtag (Klemmregel des § 902 ABGB, `Datum.plusMonate`). Ist das rechnerische
-    Fristende ein freier Tag, ist die Einreichung am nächsten Werktag noch rechtzeitig (`rechtzeitigBis`, Art 5 EuFrÜb; `offen` nur am Karfreitag). Die Pflicht trifft Kapitalgesellschaften, die den Aufstellungspflichten unterliegen.
+    Fristende ein freier Tag, ist die Einreichung am nächsten Werktag noch rechtzeitig (`rechtzeitigBis`, Art 5 EuFrÜb; `offen` nur am Karfreitag). Für Bilanzstichtage der Pandemie und die Hemmung im Frühjahr 2020 gilt die längere
+    Frist (`JahresabschlussPandemie.offenlegungRechtzeitig`). Ein Tag am oder vor dem Stichtag kann keine Einreichung sein: `offen`. Die Pflicht trifft Kapitalgesellschaften, die den Aufstellungspflichten unterliegen.
     @key 10001702/p277/abs1/satz1 -/
-def einreichungRechtzeitig (stichtag einreichung : Datum) : Wertung := rechtzeitigBis (stichtag.plusMonate 9) einreichung
+def einreichungRechtzeitig (stichtag einreichung : Datum) : Wertung := JahresabschlussPandemie.offenlegungRechtzeitig stichtag einreichung
 
 /-- Die Pflicht zur Einreichung (§ 277 Abs 1 Satz 1): Kapitalgesellschaften, die den entsprechenden Aufstellungspflichten unterliegen; sie endet erst mit der Löschung im Firmenbuch (RW0001020), nicht schon mit der
     Einstellung der Tätigkeit oder dem Fehlen von Vermögen (RS0127629).
@@ -201,6 +203,13 @@ theorem offenlegung_einreichung_grenzen :
     einreichungRechtzeitig ⟨2027, 6, 30⟩ ⟨2028, 3, 30⟩ = .ja ∧ einreichungRechtzeitig ⟨2027, 6, 30⟩ ⟨2028, 3, 31⟩ = .nein ∧
     einreichungRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 9, 30⟩ = .ja ∧ einreichungRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 10, 2⟩ = .ja ∧
     einreichungRechtzeitig ⟨2027, 12, 31⟩ ⟨2028, 10, 3⟩ = .nein ∧ einreichungRechtzeitig ⟨2027, 5, 31⟩ ⟨2028, 2, 29⟩ = .ja := by decide +kernel
+
+/-- Bilanzstichtag 31. 12. 2019: zwölf statt neun Monate (bis 31. 12. 2020); Stichtag 30. 9. 2019: neun Monate und die 40 Tage Hemmung (bis 9. 8. 2020, ein Sonntag, also noch am Montag); ab dem Stichtag 31. 10. 2022 wieder neun Monate. -/
+theorem offenlegung_pandemie :
+    einreichungRechtzeitig ⟨2019, 12, 31⟩ ⟨2020, 12, 31⟩ = .ja ∧ einreichungRechtzeitig ⟨2019, 12, 31⟩ ⟨2021, 1, 1⟩ = .nein ∧
+    einreichungRechtzeitig ⟨2019, 9, 30⟩ ⟨2020, 8, 10⟩ = .ja ∧ einreichungRechtzeitig ⟨2019, 9, 30⟩ ⟨2020, 8, 11⟩ = .nein ∧
+    einreichungRechtzeitig ⟨2022, 10, 31⟩ ⟨2023, 7, 31⟩ = .ja ∧ einreichungRechtzeitig ⟨2022, 10, 31⟩ ⟨2023, 8, 1⟩ = .nein ∧
+    einreichungRechtzeitig ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = .offen := by decide +kernel
 
 /-- RS0127129: Zur Wahrung der Frist des § 277 reicht die Einreichung eines vorläufigen Jahresabschlusses aus. Die Rechtzeitigkeit hängt nicht davon ab, ob der Abschluss vorläufig ist. -/
 def fristwahrung (stichtag einreichung : Datum) (_vorlaeufigerJahresabschluss : Bool) : Wertung := einreichungRechtzeitig stichtag einreichung
