@@ -165,12 +165,13 @@ def Hemmung.ende (h : Hemmung) (klage : KalenderTag) : Nat :=
   | some b => (b.val.plusJahre 1).toTag
   | none => klage.val.toTag
 
-/-- Frist mit Hemmungen: das früheste und das späteste mögliche Ende nach den zwei Lesarten (siehe Auslegung), dazu der Tag, bis zu dem Hemmungen schon gezählt sind. Eine Hemmung, die erst nach dem Ablauf beginnt, wirkt nicht. -/
-def spanne (hs : List Hemmung) (beginn : Datum) (jahre : Nat) (klage : KalenderTag) : Nat × Nat × Nat :=
+/-- Frist mit Hemmungen: das früheste und das späteste mögliche Ende nach den zwei Lesarten (siehe Auslegung), dazu der Tag, bis zu dem Hemmungen schon gezählt sind. Eine Hemmung, die erst nach dem Ablauf beginnt, wirkt nicht; endet die Frist an einem freien Tag, läuft sie erst am nächsten Werktag ab. -/
+def spanne (k : Fristkalender) (hs : List Hemmung) (beginn : Datum) (jahre : Nat) (klage : KalenderTag) : Nat × Nat × Nat :=
   hs.foldl (fun (frueh, spaet, gezaehlt) h =>
     let von := h.von.val.toTag
     let bis := h.ende klage
-    (if von ≤ frueh then max frueh bis else frueh, if von ≤ spaet then spaet + (bis - max von gezaehlt) else spaet, if von ≤ spaet then max gezaehlt bis else gezaehlt))
+    let trifft := inFrist k (Grundlagen.Datum.ofTag spaet) h.von.val
+    (if inFrist k (Grundlagen.Datum.ofTag frueh) h.von.val = .ja then max frueh bis else frueh, if trifft = .nein then spaet else spaet + (bis - max von gezaehlt), if trifft = .nein then gezaehlt else max gezaehlt bis))
     ((beginn.plusJahre jahre).toTag, (beginn.plusJahre jahre).toTag, beginn.toTag)
 
 /-- § 37h Abs 1: Ist die Klage in der Frist von `jahre` Jahren ab `beginn`, aber nie vor dem Ende des Verstoßes? `beginn = none`: Die Frist hat noch nicht begonnen.
@@ -180,7 +181,7 @@ def Fall.inFristAb (f : Fall) (k : Fristkalender) (beginn : Option KalenderTag) 
   | some b, some e =>
     let start := if b.val.le e.val then e.val else b.val
     let hs := f.hemmungen.filter fun h => h.grund != .gegenAndereBeteiligte || f.fremderKundeGegenKronzeugen
-    let (frueh, spaet, _) := spanne hs start jahre klage
+    let (frueh, spaet, _) := spanne k hs start jahre klage
     if inFrist k (Grundlagen.Datum.ofTag frueh) klage.val = .ja then .ja else if inFrist k (Grundlagen.Datum.ofTag spaet) klage.val = .nein then .nein else .offen
   | _, _ => .ja
 
@@ -207,15 +208,15 @@ theorem kartg_verjaehrung_zehn_jahre :
 /-- Ein Bußgeldverfahren vom 3. Juni 2019 bis 29. September 2023. -/
 def verfahren : Hemmung := ⟨.behoerdenverfahren, kt 2019 6 3, some (kt 2023 9 29)⟩
 
-/-- Läuft inzwischen ein Bußgeldverfahren, kann der Kunde jedenfalls bis ein Jahr nach dessen Ende klagen, hier bis Montag, 30. September 2024. Ob er danach noch Zeit hat, ist nicht geklärt: Hängt man die Hemmung an, reicht die Frist bis 8. Juni 2029. Beginnt das Verfahren erst nach Ablauf der Frist, hilft es nicht. Dauert es noch an, ist die Klage rechtzeitig. -/
+/-- Läuft inzwischen ein Bußgeldverfahren, kann der Kunde jedenfalls bis ein Jahr nach dessen Ende klagen, hier bis Montag, 30. September 2024. Ob er danach noch Zeit hat, ist nicht geklärt: Hängt man die Hemmung an, reicht die Frist bis 8. Juni 2029. Beginnt das Verfahren am letzten Tag der Frist, hilft es noch, danach nicht mehr. Dauert es noch an, ist die Klage rechtzeitig. -/
 theorem kartg_verjaehrung_hemmung :
     { kunde with hemmungen := [verfahren] }.rechtzeitig (argKalender .nein) (kt 2024 9 30) = .ja ∧ { kunde with hemmungen := [verfahren] }.rechtzeitig (argKalender .nein) (kt 2024 10 1) = .offen ∧ { kunde with hemmungen := [verfahren] }.rechtzeitig (argKalender .nein) (kt 2029 6 7) = .offen ∧ { kunde with hemmungen := [verfahren] }.rechtzeitig (argKalender .nein) (kt 2029 6 11) = .nein ∧
-    { kunde with hemmungen := [⟨.untersuchung, kt 2024 2 12, some (kt 2024 6 3)⟩] }.rechtzeitig (argKalender .nein) (kt 2024 7 1) = .nein ∧ { kunde with hemmungen := [⟨.untersuchung, kt 2023 6 5, none⟩] }.rechtzeitig (argKalender .nein) (kt 2027 6 7) = .ja := by
+    { kunde with hemmungen := [⟨.untersuchung, kt 2024 2 12, some (kt 2024 6 3)⟩] }.rechtzeitig (argKalender .nein) (kt 2025 6 3) = .ja ∧ { kunde with hemmungen := [⟨.untersuchung, kt 2024 2 13, some (kt 2024 6 3)⟩] }.rechtzeitig (argKalender .nein) (kt 2024 7 1) = .nein ∧ { kunde with hemmungen := [⟨.untersuchung, kt 2023 6 5, none⟩] }.rechtzeitig (argKalender .nein) (kt 2027 6 7) = .ja := by
   decide +kernel
 
 /-- Zuerst eine Hausdurchsuchung, dann das Verfahren: Die Zeit, in der sich beide Hemmungen überschneiden, wird nur einmal gezählt. -/
 theorem kartg_verjaehrung_zwei_hemmungen :
-    spanne [⟨.untersuchung, kt 2019 3 4, some (kt 2019 3 5)⟩, verfahren] (kt 2019 2 10).val 5 (kt 2030 1 2) = ((kt 2024 9 29).val.toTag, (kt 2024 2 10).val.toTag + ((kt 2024 9 29).val.toTag - (kt 2019 3 4).val.toTag), (kt 2024 9 29).val.toTag) := by
+    spanne (argKalender .nein) [⟨.untersuchung, kt 2019 3 4, some (kt 2019 3 5)⟩, verfahren] (kt 2019 2 10).val 5 (kt 2030 1 2) = ((kt 2024 9 29).val.toTag, (kt 2024 2 10).val.toTag + ((kt 2024 9 29).val.toTag - (kt 2019 3 4).val.toTag), (kt 2024 9 29).val.toTag) := by
   decide +kernel
 
 /-- Eine Kundin eines anderen Kartellmitglieds klagt zuerst dieses; die Exekution bleibt am 14. Mai 2025 erfolglos. Gegen den Kronzeugen kann sie noch ein Jahr danach klagen. Wer beim Kronzeugen selbst gekauft hat, hat diesen Aufschub nicht. -/

@@ -260,9 +260,9 @@ theorem kartg_kosten_mutwillig :
 def barauslagenErsatzCent (antrag : KalenderTag) (gezahltCent gewonnen gesamt : Nat) (gegnerZahltGebuehren : Bool) : Option Nat :=
   if antrag.val.lt (kt 2017 5 1).val || gesamt == 0 || decide (gesamt < gewonnen) then none else some (if gegnerZahltGebuehren then gezahltCent * gewonnen / gesamt else 0)
 
-/-- Ein Händler hat 12.000 Euro für das Gutachten vorgeschossen. Gewinnt er zur Hälfte, ersetzt ihm der Lieferant 6.000 Euro, bei vollem Erfolg alles. Ist der Gegner eine Amtspartei, bekommt er nichts. -/
+/-- Ein Händler hat 12.000 Euro für das Gutachten vorgeschossen. Gewinnt er zur Hälfte, ersetzt ihm der Lieferant 6.000 Euro, bei drei Vierteln 9.000 Euro, bei vollem Erfolg alles. Ist der Gegner eine Amtspartei, bekommt er nichts. -/
 theorem kartg_kosten_barauslagen :
-    barauslagenErsatzCent (kt 2017 5 1) 1200000 1 2 true = some 600000 ∧ barauslagenErsatzCent (kt 2026 3 2) 1200000 1 1 true = some 1200000 ∧ barauslagenErsatzCent (kt 2026 3 2) 1200000 0 1 true = some 0 ∧ barauslagenErsatzCent (kt 2026 3 2) 1200000 1 1 false = some 0 ∧
+    barauslagenErsatzCent (kt 2017 5 1) 1200000 1 2 true = some 600000 ∧ barauslagenErsatzCent (kt 2017 5 1) 1200000 3 4 true = some 900000 ∧ barauslagenErsatzCent (kt 2026 3 2) 1200000 1 1 true = some 1200000 ∧ barauslagenErsatzCent (kt 2026 3 2) 1200000 0 1 true = some 0 ∧ barauslagenErsatzCent (kt 2026 3 2) 1200000 1 1 false = some 0 ∧
     barauslagenErsatzCent (kt 2017 4 30) 1200000 1 2 true = none ∧ barauslagenErsatzCent (kt 2026 3 2) 1200000 2 1 true = none ∧ barauslagenErsatzCent (kt 2026 3 2) 1200000 0 0 true = none := by
   decide
 
@@ -409,14 +409,14 @@ theorem kartg_rekursfrist :
     [Beschluss.endentscheidung, .rahmengebuehr].map (·.rechtzeitig (argKalender .nein) (kt 2025 3 3) (kt 2026 9 1) (kt 2026 9 7) (kt 2026 10 5)) = [.ja, .ja] ∧ [Beschluss.endentscheidung, .rahmengebuehr].map (·.rechtzeitig (argKalender .nein) (kt 2025 3 3) (kt 2026 9 1) (kt 2026 9 7) (kt 2026 10 6)) = [.nein, .nein] ∧
     [Beschluss.einstweiligeVerfuegung, .verfuegungAbgelehnt, .veroeffentlichung, .zwischenerledigung].map (·.rechtzeitig (argKalender .nein) (kt 2025 3 3) (kt 2026 9 1) (kt 2026 9 7) (kt 2026 9 21)) = [.ja, .ja, .ja, .ja] ∧
     [Beschluss.einstweiligeVerfuegung, .verfuegungAbgelehnt, .veroeffentlichung, .zwischenerledigung].map (·.rechtzeitig (argKalender .nein) (kt 2025 3 3) (kt 2026 9 1) (kt 2026 9 7) (kt 2026 9 22)) = [.nein, .nein, .nein, .nein] ∧
-    Beschluss.einstweiligeVerfuegung.rekursTage (kt 2013 2 28) (kt 2013 6 3) = (28, 28) ∧ Beschluss.einstweiligeVerfuegung.rekursTage (kt 2013 3 1) (kt 2013 6 3) = (14, 14) := by
+    Beschluss.endentscheidung.rekursTage (kt 2025 3 3) (kt 2026 9 1) = (28, 28) ∧ Beschluss.einstweiligeVerfuegung.rekursTage (kt 2013 2 28) (kt 2013 6 3) = (28, 28) ∧ Beschluss.einstweiligeVerfuegung.rekursTage (kt 2013 3 1) (kt 2013 6 3) = (14, 14) := by
   decide +kernel
 
 /-- Wird ein Antrag auf einstweilige Verfügung abgelehnt, sind es seit 10. September 2021 sicher 14 Tage. Davor war unklar, ob 14 Tage oder vier Wochen gelten. -/
 theorem kartg_rekurs_abweisung :
     Beschluss.verfuegungAbgelehnt.rekursTage (kt 2021 3 1) (kt 2021 9 10) = (14, 14) ∧ Beschluss.verfuegungAbgelehnt.rekursTage (kt 2021 3 1) (kt 2021 9 9) = (14, 28) ∧
     Beschluss.verfuegungAbgelehnt.rechtzeitig (argKalender .nein) (kt 2021 3 1) (kt 2021 5 31) (kt 2021 6 7) (kt 2021 6 21) = .ja ∧ Beschluss.verfuegungAbgelehnt.rechtzeitig (argKalender .nein) (kt 2021 3 1) (kt 2021 5 31) (kt 2021 6 7) (kt 2021 6 22) = .offen ∧
-    Beschluss.verfuegungAbgelehnt.rechtzeitig (argKalender .nein) (kt 2021 3 1) (kt 2021 5 31) (kt 2021 6 7) (kt 2021 7 5) = .offen ∧ Beschluss.verfuegungAbgelehnt.rechtzeitig (argKalender .nein) (kt 2021 3 1) (kt 2021 5 31) (kt 2021 6 7) (kt 2021 7 6) = .nein := by
+    Beschluss.verfuegungAbgelehnt.rechtzeitig (argKalender .nein) (kt 2021 3 1) (kt 2021 9 10) (kt 2021 9 13) (kt 2021 9 28) = .nein ∧ Beschluss.verfuegungAbgelehnt.rechtzeitig (argKalender .nein) (kt 2021 3 1) (kt 2021 5 31) (kt 2021 6 7) (kt 2021 7 5) = .offen ∧ Beschluss.verfuegungAbgelehnt.rechtzeitig (argKalender .nein) (kt 2021 3 1) (kt 2021 5 31) (kt 2021 6 7) (kt 2021 7 6) = .nein := by
   decide +kernel
 
 /-- § 49 Abs 2a: Kann eine Partei verlangen, dass bestimmte Stellen in der veröffentlichten Entscheidung des Kartellobergerichts fehlen? Sie kann sie im Rekurs oder in der Rekursbeantwortung bezeichnen, seit 10. September 2021.

@@ -179,7 +179,7 @@ def Verfahren.zahlung (v : Verfahren) (betragCent gewonnen gesamt : Nat) (antrag
 
 /-- Setzt das Gericht 12.000 Euro fest, zahlt sie der Verlierer; bei halbem Erfolg zahlt jeder 6.000 Euro. Für eine Feststellung nach § 28 Abs 2 zahlt der Antragsteller auch, wenn er recht bekommt. Bei einem Zusammenschluss zahlt der Anmelder, egal wie die Prüfung ausgeht. -/
 theorem kartg_gebuehr_wer_zahlt :
-    Verfahren.verstoss.zahlung 1200000 1 1 false = some ⟨0, 0, 1200000⟩ ∧ Verfahren.verstoss.zahlung 1200000 0 1 false = some ⟨0, 1200000, 0⟩ ∧ Verfahren.verstoss.zahlung 1200000 1 2 false = some ⟨0, 600000, 600000⟩ ∧
+    Verfahren.verstoss.zahlung 1200000 1 1 false = some ⟨0, 0, 1200000⟩ ∧ Verfahren.verstoss.zahlung 1200000 0 1 false = some ⟨0, 1200000, 0⟩ ∧ Verfahren.verstoss.zahlung 1200000 1 2 false = some ⟨0, 600000, 600000⟩ ∧ Verfahren.verstoss.zahlung 1200000 3 4 false = some ⟨0, 300000, 900000⟩ ∧
     Verfahren.feststellung.zahlung 1200000 1 1 false = some ⟨0, 1200000, 0⟩ ∧ Verfahren.zusammenschluss.zahlung 1200000 0 1 true = some ⟨1200000, 0, 0⟩ ∧ Verfahren.zusammenschluss.zahlung 1200000 1 1 true = some ⟨1200000, 0, 0⟩ ∧
     Verfahren.verstoss.zahlung 1200000 2 1 false = none ∧ Verfahren.verstoss.zahlung 1200000 0 0 false = none := by
   decide
@@ -232,7 +232,7 @@ theorem kartg_gebuehr_ruhen :
     (Stand.ruht (kt 2024 3 4) (some (kt 2026 3 4))).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 6 1) = .ausgeschlossen ∧ (Stand.ruht (kt 2024 3 4) (some (kt 2026 3 5))).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 6 1) = .besteht ∧
     (Stand.ruht (kt 2024 3 7) none).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 3 9) = .offen ∧ (Stand.ruht (kt 2024 3 7) none).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 3 10) = .besteht ∧
     (Stand.ruht (kt 2024 3 7) (some (kt 2026 3 9))).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 6 1) = .offen ∧
-    (Stand.ruht (kt 2024 3 4) (some (kt 2026 3 4))).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 3 3) = .ausgeschlossen ∧ (Stand.ruht (kt 2017 3 6) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 4 30) (kt 2020 3 9) = .offen := by
+    (Stand.ruht (kt 2024 3 4) (some (kt 2026 3 4))).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 3 3) = .ausgeschlossen ∧ (Stand.ruht (kt 2017 6 6) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 4 30) (kt 2020 3 9) = .offen ∧ (Stand.ruht (kt 2017 6 6) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 1) (kt 2020 3 9) = .besteht := by
   decide +kernel
 
 end AustrianLawLean.KartG.Gerichtsgebuehren
