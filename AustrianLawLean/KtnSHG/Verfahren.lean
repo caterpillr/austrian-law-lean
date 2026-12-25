@@ -1,6 +1,7 @@
 import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Fassungen
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.DatumZurueck
 /-!
 # K-SHG 2021: Erbringung, Fristen des Verfahrens, Anzeige, Strafen, Übergang (§§ 16a, 21, 31, 33, 34, 41, 44)
 
@@ -103,7 +104,7 @@ def abWannZulaessig (antrag beginn : Datum) (haerte : Wertung) : Option Wertung 
   | some f => some (
       if Datum.le antrag beginn then ja
       else if f = .stamm then nein
-      else und (ofBool (Datum.le antrag (beginn.plusMonate 6))) haerte)
+      else und (ofBool (Datum.le (DatumZurueck.monateZurueck antrag 6) beginn)) haerte)
 
 theorem rueckwirkung_grenze :
     abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 3, 15⟩ ja = some ja ∧ abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 3, 14⟩ ja = some nein ∧
