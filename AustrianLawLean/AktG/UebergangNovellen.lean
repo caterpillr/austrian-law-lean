@@ -11,9 +11,9 @@ import AustrianLawLean.UGB.KonzernabschlussPflicht
 /-!
 # Übergangsbestimmungen der Novellen zum Aktiengesetz (BGBl. Nr. 371/1982 bis BGBl. I Nr. 105/2017)
 
-Zwölf Novellen haben in Art. 10 bis 96 AktG eigene Übergangsregeln. Das Modul rechnet, ab wann die neuen Vorschriften gelten, welche Frist läuft und wann altes Recht noch gewählt werden durfte: Art. 5 (1982, Betragsgrenzen der Aufsichtsratszustimmung), Art. 8 (1994), Art. 10 und 11 (1990, Rechnungslegung), Art. 12 (1997), Art. 17 (1996, EU-GesRÄG), Art. 23 (1991, Firmenbuch auf EDV), Art. 31 (2003), Art. 96 (2001), Art. 5 (1998 und 1999) und Art. 6 (2017, Mitarbeiterbeteiligung). Wo dieselbe Novelle den Wortlaut auch im GmbHG oder UGB hat, sind die dort gerechneten Funktionen benützt (`GmbHG.Uebergang1982`, `GmbHG.Uebergang1990`, `GmbHG.Uebergang1991`, `GmbHG.Uebergang1994`, `GmbHG.Uebergang1997`, `GmbHG.Uebergang2001`). Jeder Block sagt, ab wann er gilt. Reine Hinweise auf Unionsrecht: `AktG/Umsetzungshinweise`; Euro-Umstellung: `AktG/EuroUmstellung`.
+Zwölf Novellen haben in Art. 10 bis 96 AktG eigene Übergangsregeln. Das Modul rechnet, ab wann die neuen Vorschriften gelten, welche Frist läuft und wann altes Recht noch gewählt werden durfte: Art. 5 (1982, Betragsgrenzen der Aufsichtsratszustimmung), Art. 8 (1994), Art. 10 und 11 (1990, Rechnungslegung), Art. 12 (1997), Art. 17 (1996, EU-GesRÄG), Art. 23 (1991, Firmenbuch auf EDV), Art. 31 (2003), Art. 96 (2001), Art. 5 (1998 und 1999) und Art. 6 (2017, Mitarbeiterbeteiligung). Wo dieselbe Novelle die Regel auch im GmbHG oder UGB hat, sind die dort gerechneten Funktionen benützt (bei Art. 23 mit den eigenen Teilen des AktG-Wortlauts, `anwendung23_91AktG`) (`GmbHG.Uebergang1982`, `GmbHG.Uebergang1990`, `GmbHG.Uebergang1991`, `GmbHG.Uebergang1994`, `GmbHG.Uebergang1997`, `GmbHG.Uebergang2001`). Jeder Block sagt, ab wann er gilt. Reine Hinweise auf Unionsrecht: `AktG/Umsetzungshinweise`; Euro-Umstellung: `AktG/EuroUmstellung`.
 
-Heute wirkt noch: Art. 5 Abs 3 (ohne Betragsgrenzen sind die betroffenen Geschäfte zustimmungspflichtig), Art. 6/2017, die alten Grenzen der erledigten Übergangsfristen sind abgelaufen.
+Heute wirkt noch: Art. 6/2017. Ob Art. 5 Abs 3 (1982) für den heutigen § 95 Abs 5 noch wirkt, ist offen. Die Fristen der übrigen Übergangsregeln sind abgelaufen.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): Art. 5 (`NOR12160207`), Art. 5 (`NOR12160368`), Art. 5 (`NOR12160374`), Art. 6 (`NOR40195367`), Art. 8 (`NOR12160298`), Art. 10 (`NOR12160206`), Art. 11 (`NOR12160208`), Art. 12 (`NOR12160335`), Art. 17 (`NOR12160319`), Art. 23 (`NOR12160209`), Art. 31 (`NOR40047053`), Art. 96 (`NOR40021383`).
 
@@ -101,15 +101,18 @@ Abgefragt am 25. Dezember 2026, Justiz (Rechtssätze und Entscheidungstexte), Vw
 
 ## Befunde
 
-* **Ohne Betragsgrenzen gilt seit 1984 für die betroffenen Geschäfte Zustimmungspflicht** (nicht für jedes Geschäft): die der Z 1, 2 und 4 bis 6, nach dem Wortlaut ab 1. Jänner 1984, nach der Rechtsprechung schon am 31. Dezember 1983 (`betragsgrenzen_fehlen_a5_1982`).
+* **Fehlten Ende 1983 Betragsgrenzen, waren ab 1. Jänner 1984 bestimmte Geschäfte zustimmungspflichtig:** Beteiligungen und Unternehmen, Liegenschaften, Investitionen, Anleihen und Kredite sowie die Gewährung von Krediten (`betragsgrenzen_fehlen_a5_1982`). Ob das für den heutigen § 95 Abs 5 noch wirkt, ist offen.
 * **Eigene Aktien von früher:** Der Teil über zehn Prozent war bis 1. Juli 1999 zu veräußern (`eigene_aktien_frist_a17_1996`).
-* **Altes Recht wählen:** Für Sacheinlagen, Verschmelzungen, Spaltungen und Umwandlungen durfte das alte Recht nur insgesamt und nur bei Anmeldung vor dem 1. Oktober 1996 gewählt werden (`altes_recht_a17_1996`).
+* **Altes Recht wählen:** Für Sacheinlagen, Verschmelzungen, Spaltungen und Umwandlungen durfte das alte Recht nur insgesamt und nur bei einer Anmeldung vom 1. Juli bis 30. September 1996 gewählt werden. Eine Umwandlung nach § 2 UmwG, die vor dem 1. Juli 1996 beschlossen wurde, folgt nach der Rechtsprechung ohnehin dem alten Recht (`altes_recht_a17_1996`).
+* **Firmenbuch auf EDV:** Art. 23 nennt für das AktG auch die Zuständigkeitsregeln des § 120 Abs 2 und 3 der Jurisdiktionsnorm; sie gelten für eine Gesellschaft erst sicher ab dem Tag, an dem ihre Eintragungen ganz in die Datenbank übertragen sind (`firmenbuch_a23_1991`).
 * **Mitarbeiterbeteiligung:** Die bloße verbindliche Vorgabe, Aktien planmäßig an Begünstigte abzugeben, macht die Arbeitgeberin seit 27. Juli 2017 nicht zum beherrschenden Unternehmen der Stiftung (`mitarbeiterprogramm_a6_2017`).
 
 **Annahmen:**
 
 * Kodierung: ‚darf‘ und ‚ist anzuwenden‘ = `besteht`; fehlende Voraussetzung eines Wahlrechts = `ausgeschlossen`; Schweigen = ‚nicht geregelt‘.
 * Zeiten vor 2000: nur Datumsvergleiche; die festen Fristen (31. Dezember 1997, 1. Juli 1999) fallen auf Werktage (Mittwoch und Donnerstag).
+* Art 17 Abs 9 und 12: Die Dreijahresfrist ab dem 1. Juli 1996 endet mit dem 1. Juli 1999 (Tag mit derselben Zahl wie das Inkrafttreten, § 902 Abs 2 ABGB).
+* Art 17 Abs 8 und 11: Für Anmeldungen vor dem Inkrafttreten am 1. Juli 1996 sagt das Modell nichts (‚nicht geregelt‘): Damals galt das alte Recht ohne Wahl und ohne Erklärung.
 * Kundmachung von BGBl. Nr. 304/1996 am 28. Juni 1996, von BGBl. I Nr. 112/2003 am 12. Dezember 2003 (RIS, Bundesgesetzblatt).
 
 ## Nicht modelliert
@@ -171,12 +174,12 @@ def erwerbAltbeschluss5_1999 (beschluss : KalenderTag) (veroeffentlicht : Option
 
 /-! ## Art 6 (2017): Mitarbeiterbeteiligung ist kein beherrschender Einfluss -/
 
-/-- **Art 6 (BGBl. I Nr. 105/2017), ab 27. Juli 2017:** Beherrschung nach § 244 Abs 2 UGB (`UGB.KonzernabschlussPflicht.beherrschung`), wobei die verbindliche Vorgabe der planmäßigen Abgabe von Aktien durch die Arbeitgebergesellschaften (`verbindlicheVorgabe`) keinen beherrschenden Einfluss nach Z 3 begründet. `ausVorgabe`: ob die Vorgabe sonst Einfluss begründen würde; `sonst`: Einfluss aus anderen Gründen nach Z 3. Vor dem 27. Juli 2017 gilt Art 6 nicht, der Einfluss aus der Vorgabe zählt dann wie jeder andere.
+/-- **Art 6 (BGBl. I Nr. 105/2017), ab 27. Juli 2017:** Beherrschung nach § 244 Abs 2 UGB (`UGB.KonzernabschlussPflicht.beherrschung`), wobei die verbindliche Vorgabe der planmäßigen Abgabe von Aktien durch die Arbeitgebergesellschaften (`verbindlicheVorgabe`) keinen beherrschenden Einfluss nach Z 3 begründet. `sonst`: Einfluss aus anderen Gründen nach Z 3; `verbindlicheVorgabe`: ob eine solche Vorgabe besteht; `ausVorgabe`: ob die Vorgabe ohne Art 6 Einfluss begründen würde (nur gelesen, wenn es eine Vorgabe gibt). Vor dem 27. Juli 2017 gilt Art 6 nicht, der Einfluss aus der Vorgabe zählt dann wie jeder andere.
     * @key art6/t1 -/
 def beherrschung6_2017 (tag : KalenderTag) (stimmrechte : UGB.KonzernabschlussPflicht.Stimmrechte) (z2 sonst ausVorgabe z4 : Wertung)
     (verbindlicheVorgabe : Bool) : Wertung :=
   UGB.KonzernabschlussPflicht.beherrschung stimmrechte z2
-    (if verbindlicheVorgabe && !Datum.lt tag.val ⟨2017, 7, 27⟩ then sonst else Wertung.oder sonst ausVorgabe) z4
+    (if verbindlicheVorgabe && Datum.lt tag.val ⟨2017, 7, 27⟩ then Wertung.oder sonst ausVorgabe else sonst) z4
 
 /-! ## Art 12 (1997): Inkrafttreten und erstes Geschäftsjahr der AktG-Paragraphen -/
 
@@ -254,20 +257,21 @@ inductive Vorgang17 where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- **Art 17 Abs 8 Satz 1 und Abs 11 Satz 1:** Darf das alte Recht angewendet werden? Für die genannten Vorgänge, angemeldet vor dem 1. Oktober 1996: `besteht`, wenn es insgesamt angewendet wird, sonst `ausgeschlossen` (‚aber nur insgesamt‘). Für sonstige Vorgänge und spätere Anmeldungen sagen die Absätze nichts.
+/-- **Art 17 Abs 8 Satz 1 und Abs 11 Satz 1:** Darf das alte Recht angewendet werden? Für die genannten Vorgänge, angemeldet vom Inkrafttreten am 1. Juli 1996 bis zum 30. September 1996: `besteht`, wenn es insgesamt angewendet wird, sonst `ausgeschlossen` (‚aber nur insgesamt‘). Für sonstige Vorgänge, frühere Anmeldungen (damals galt das alte Recht ohne Wahl) und spätere sagen die Absätze nichts.
     * @key art17/abs8/satz1
     * @key art17/abs11/satz1 -/
 def altesRecht17_1996 (v : Vorgang17) (anmeldung : KalenderTag) (insgesamt : Wertung) : Ausgang :=
   if v = .sonstiges then .nichtGeregelt
+  else if Datum.lt anmeldung.val inKraft17_1996 then .nichtGeregelt
   else if Datum.lt anmeldung.val ⟨1996, 10, 1⟩ then
     (match insgesamt with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
   else .nichtGeregelt
 
-/-- **Art 17 Abs 8 Satz 2 und Abs 11 Satz 2:** Ist die Wahl des alten Rechts in der Anmeldung zu erklären? `besteht`, wenn es für einen erfassten Vorgang vor dem 1. Oktober 1996 gewählt wird.
+/-- **Art 17 Abs 8 Satz 2 und Abs 11 Satz 2:** Ist die Wahl des alten Rechts in der Anmeldung zu erklären? `besteht`, wenn es für einen erfassten Vorgang gewählt wird, der vom 1. Juli bis 30. September 1996 angemeldet wird.
     * @key art17/abs8/satz2
     * @key art17/abs11/satz2 -/
 def erklaerung17_1996 (v : Vorgang17) (anmeldung : KalenderTag) (gewaehlt : Bool) : Ausgang :=
-  if v ≠ .sonstiges ∧ gewaehlt = true ∧ Datum.lt anmeldung.val ⟨1996, 10, 1⟩ = true then .besteht else .nichtGeregelt
+  if v ≠ .sonstiges ∧ gewaehlt = true ∧ Datum.lt anmeldung.val inKraft17_1996 = false ∧ Datum.lt anmeldung.val ⟨1996, 10, 1⟩ = true then .besteht else .nichtGeregelt
 
 /-- **OGH RS0116189 (Umwandlung nach § 2 UmwG):** Beschluss vor dem 1. Juli 1996: altes Umwandlungsrecht, ohne Erklärung; sonst wie `altesRecht17_1996`.
     * @key art17/abs11/satz1 -/
@@ -280,7 +284,7 @@ inductive Frist65a_1996 where
   | nichtErfasst
   /-- Nicht mehr als zehn Prozent: nichts zu veräußern. -/
   | nichtsZuVeraeussern
-  /-- Dieser Betrag (in Cent Nennbetrag) ist bis zu diesem Tag zu veräußern. -/
+  /-- Dieser Betrag (Nennbetrag in der Einheit der Eingabe; 1996: Groschen) ist bis zu diesem Tag zu veräußern. -/
   | bis (betrag : Nat) (ende : Datum)
   deriving DecidableEq, Repr
 
@@ -311,6 +315,29 @@ def bestellung17_1996 (tag : Datum) : Ausgang :=
 /-- **Art 17 Abs 14 Satz 2:** Ist die erste einheitliche Funktionsperiode (bis 31. Dezember 2001) am Tag `tag` beendet?
     * @key art17/abs14/satz2 -/
 def periodeBeendet17_1996 (tag : Datum) : Bool := Datum.lt ⟨2001, 12, 31⟩ tag
+
+/-! ## Art 23 (1991): Firmenbuch auf EDV, die Teile nur im AktG -/
+
+/-- Eine Bestimmung des Art 23 Abs 11 AktG. Der AktG-Wortlaut nennt gegenüber dem GmbHG-Text im RIS zusätzlich § 120 Abs 2 und 3 der Jurisdiktionsnorm und schränkt Art. 6 Nr. 7 der Vierten Einführungsverordnung auf Abs 2 ein. -/
+inductive Vorschrift23_91AktG where
+  /-- Eine Bestimmung, die der GmbHG-Text ebenso nennt (`GmbHG.Uebergang1991.abs11_23_91`); Art. 6 Nr. 7 hier über `art6Nr7`. -/
+  | wieGmbHG (v : GmbHG.Uebergang1991.Vorschrift23_91)
+  /-- Art. 6 Nr. 7 der Vierten Einführungsverordnung, Absatz `absatz`. -/
+  | art6Nr7 (absatz : Nat)
+  /-- § 120 der Jurisdiktionsnorm, Absatz `absatz`. -/
+  | jn120 (absatz : Nat)
+  deriving DecidableEq, Repr
+
+/-- **Art 23 Abs 11 AktG (BGBl. Nr. 10/1991):** Ist die Bestimmung am Tag `tag` auf einen Rechtsträger anzuwenden, dessen Eintragungen am Tag `uebertragung` vollständig übertragen wurden? Wie `GmbHG.Uebergang1991.anwendung23_91`; dazu § 120 Abs 2 und 3 JN. Andere Absätze des § 120 JN und des Art. 6 Nr. 7 regelt Abs 11 nicht.
+    * @key art23/abs11/satz1 -/
+def anwendung23_91AktG (l : GmbHG.Uebergang1991.Lesart23_91) (v : Vorschrift23_91AktG) (uebertragung : Option KalenderTag)
+    (tag : KalenderTag) : Ausgang :=
+  GmbHG.Uebergang1991.anwendung23_91 l
+    (match v with
+     | .wieGmbHG w => w
+     | .art6Nr7 a => if a = 2 then .sonstigeGenannte else .andere
+     | .jn120 a => if a = 2 ∨ a = 3 then .sonstigeGenannte else .andere)
+    uebertragung tag
 
 /-! ## Art 31 (2003): Verordnungen und Maßnahmen vorab -/
 
@@ -346,11 +373,14 @@ theorem altbeschluss_a5_1999 :
     erwerbAltbeschluss5_1999 (kt 1999 8 1) none (kt 1999 7 1) = none := by
   decide
 
-/-- **Art 6 (2017):** Ohne Stimmrechtsmehrheit und ohne andere Gründe macht die Vorgabe seit 27. Juli 2017 nicht zum Mutterunternehmen (vorher zählt sie); andere Gründe bleiben; die Mehrheit der Stimmrechte genügt immer. -/
+/-- **Art 6 (2017):** Ohne Stimmrechtsmehrheit und ohne andere Gründe macht die Vorgabe seit 27. Juli 2017 nicht zum Mutterunternehmen (vorher zählt sie); ohne Vorgabe wird `ausVorgabe` nicht gelesen; andere Gründe bleiben; die Mehrheit der Stimmrechte genügt immer. -/
 theorem mitarbeiterprogramm_a6_2017 :
     beherrschung6_2017 (kt 2017 7 27) ⟨0, 0, 0, 0, 100, 0⟩ .nein .nein .ja .nein true = .nein ∧
     beherrschung6_2017 (kt 2017 7 26) ⟨0, 0, 0, 0, 100, 0⟩ .nein .nein .ja .nein true = .ja ∧
-    beherrschung6_2017 (kt 2026 12 25) ⟨0, 0, 0, 0, 100, 0⟩ .nein .nein .ja .nein false = .ja ∧
+    beherrschung6_2017 (kt 2026 12 25) ⟨0, 0, 0, 0, 100, 0⟩ .nein .nein .ja .nein false = .nein ∧
+    beherrschung6_2017 (kt 2017 7 26) ⟨0, 0, 0, 0, 100, 0⟩ .nein .nein .ja .nein false = .nein ∧
+    beherrschung6_2017 (kt 2017 7 26) ⟨0, 0, 0, 0, 100, 0⟩ .nein .ja .nein .nein true = .ja ∧
+    beherrschung6_2017 (kt 2017 7 26) ⟨0, 0, 0, 0, 100, 0⟩ .nein .nein .offen .nein true = .offen ∧
     beherrschung6_2017 (kt 2026 12 25) ⟨0, 0, 0, 0, 100, 0⟩ .nein .ja .ja .nein true = .ja ∧
     beherrschung6_2017 (kt 2026 12 25) ⟨60, 0, 0, 0, 100, 0⟩ .nein .nein .nein .nein true = .ja ∧
     beherrschung6_2017 (kt 2026 12 25) ⟨0, 0, 0, 0, 100, 0⟩ .ja .nein .nein .nein true = .ja ∧
@@ -370,11 +400,13 @@ theorem anzuwenden_a12_1997 :
     anzuwenden12AktG .p125 (kt 1997 10 1) (kt 1997 1 1) = .besteht := by
   decide
 
-/-- **Art 12 Abs 3 und 11:** Die Ziffern des Art. VI zu den acht Paragraphen, wie in den Klammern aufgezählt. -/
+/-- **Art 12 Abs 3 und 11:** Die Ziffern des Art. VI zu den acht Paragraphen, wie in den Klammern aufgezählt; jeder Paragraph steht in genau einem der beiden Absätze, nur §§ 82 und 86 in Abs 3. -/
 theorem ziffern_a12_1997 :
     [ParagraphAktG12.p81, .p82, .p86, .p92, .p93, .p94, .p95, .p125].map ziffer12AktG =
-      [⟨.vi, 1⟩, ⟨.vi, 2⟩, ⟨.vi, 3⟩, ⟨.vi, 4⟩, ⟨.vi, 5⟩, ⟨.vi, 6⟩, ⟨.vi, 7⟩, ⟨.vi, 9⟩] := by
-  decide
+      [⟨.vi, 1⟩, ⟨.vi, 2⟩, ⟨.vi, 3⟩, ⟨.vi, 4⟩, ⟨.vi, 5⟩, ⟨.vi, 6⟩, ⟨.vi, 7⟩, ⟨.vi, 9⟩] ∧
+    (∀ p : ParagraphAktG12, (GmbHG.Uebergang1997.abs3_12 (ziffer12AktG p) = true ↔ p = .p82 ∨ p = .p86) ∧
+      GmbHG.Uebergang1997.abs11_12 (ziffer12AktG p) = !GmbHG.Uebergang1997.abs3_12 (ziffer12AktG p)) :=
+  ⟨by decide, fun p => by cases p <;> decide⟩
 
 /-- **Art 17 Abs 7:** Anmeldung am 31. Dezember 1997 rechtzeitig, am 1. Jänner 1998 versäumt; ohne Anmeldung läuft die Frist am 31. Dezember noch. Die erforderliche Anpassung gilt als Fassungsänderung. -/
 theorem anmeldung_a17_1996 :
@@ -388,13 +420,18 @@ theorem anmeldung_a17_1996 :
     alsFassung17_1996 .paragraf17 .nein = .nichtGeregelt := by
   decide
 
-/-- **Art 17 Abs 8 und 11 mit RS0116189:** Am 30. September 1996 angemeldet: insgesamt erlaubt, teilweise ausgeschlossen; am 1. Oktober nicht geregelt; erklärungspflichtig nur bei Wahl. Ein Umwandlungsbeschluss vom 30. Juni 1996 folgt nach der Rechtsprechung altem Recht, auch wenn erst später angemeldet. -/
+/-- **Art 17 Abs 8 und 11 mit RS0116189:** Am 30. September 1996 angemeldet: insgesamt erlaubt, teilweise ausgeschlossen; am 1. Oktober nicht geregelt; am 30. Juni 1996 angemeldet nicht geregelt und ohne Erklärung, am 1. Juli erfasst; erklärungspflichtig nur bei Wahl. Ein Umwandlungsbeschluss vom 30. Juni 1996 folgt nach der Rechtsprechung altem Recht, auch wenn erst später angemeldet. -/
 theorem altes_recht_a17_1996 :
     altesRecht17_1996 .verschmelzung (kt 1996 9 30) .ja = .besteht ∧
     altesRecht17_1996 .spaltung (kt 1996 9 30) .nein = .ausgeschlossen ∧
     altesRecht17_1996 .gruendungSacheinlage (kt 1996 9 30) .offen = .offen ∧
     altesRecht17_1996 .kapitalerhoehungSacheinlage (kt 1996 10 1) .ja = .nichtGeregelt ∧
     altesRecht17_1996 .sonstiges (kt 1996 9 1) .ja = .nichtGeregelt ∧
+    altesRecht17_1996 .verschmelzung (kt 1996 6 30) .nein = .nichtGeregelt ∧
+    altesRecht17_1996 .verschmelzung (kt 1996 6 30) .ja = .nichtGeregelt ∧
+    altesRecht17_1996 .verschmelzung (kt 1996 7 1) .nein = .ausgeschlossen ∧
+    erklaerung17_1996 .umwandlung (kt 1996 6 30) true = .nichtGeregelt ∧
+    erklaerung17_1996 .umwandlung (kt 1996 7 1) true = .besteht ∧
     erklaerung17_1996 .umwandlung (kt 1996 9 30) true = .besteht ∧
     erklaerung17_1996 .umwandlung (kt 1996 9 30) false = .nichtGeregelt ∧
     erklaerung17_1996 .umwandlung (kt 1996 10 1) true = .nichtGeregelt ∧
@@ -444,7 +481,7 @@ theorem vorab_a31_2003 :
 
 /-! ## Sätze: mit den Modulen zu GmbHG, UGB und AktG -/
 
-/-- **Art 5 Abs 1 bis 3 (1982):** In Kraft ab 1. Jänner 1983; widersprechende Satzungsklauseln fallen weg; ohne Betragsgrenzen sind die Geschäfte der Z 1, 2 und 4 bis 6 ab 1984 zustimmungspflichtig (Z 3 nicht). Für Investitionen ohne Grenze gibt `AktG.AufsichtsratAufgaben.zustimmungspflichtig95` `offen`, die Übergangsregel `besteht`; bei Krediten an Dritte außerhalb des gewöhnlichen Geschäfts (Z 6) sind beide `besteht`.
+/-- **Art 5 Abs 1 bis 3 (1982):** In Kraft ab 1. Jänner 1983; widersprechende Satzungsklauseln fallen weg; ohne Betragsgrenzen sind die Geschäfte der Z 1, 2 und 4 bis 6 ab 1984 zustimmungspflichtig (Z 3 nicht). Für Investitionen ohne Grenze gibt `AktG.AufsichtsratAufgaben.zustimmungspflichtig95` `offen`, die Übergangsregel `besteht`; für die Gewährung von Krediten außerhalb des gewöhnlichen Geschäfts (Z 6) ohne Grenze sind beide `besteht`.
     * @key art5@NOR12160207/abs1
     * @key art5@NOR12160207/abs2
     * @key art5@NOR12160207/abs3 -/
@@ -452,11 +489,16 @@ theorem betragsgrenzen_fehlen_a5_1982 :
     GmbHG.Uebergang1982.inKraftA5 (kt 1982 12 31) = .ausgeschlossen ∧
     GmbHG.Uebergang1982.inKraftA5 (kt 1983 1 1) = .besteht ∧
     GmbHG.Uebergang1982.vertragsbestimmungA5 .ja (kt 1983 1 1) = .ausgeschlossen ∧
+    GmbHG.Uebergang1982.zustimmungA5 .z1 none (kt 1984 1 1) = .besteht ∧
+    GmbHG.Uebergang1982.zustimmungA5 .z2 none (kt 1984 1 1) = .besteht ∧
     GmbHG.Uebergang1982.zustimmungA5 .z4 none (kt 1984 1 1) = .besteht ∧
+    GmbHG.Uebergang1982.zustimmungA5 .z5 none (kt 1984 1 1) = .besteht ∧
     GmbHG.Uebergang1982.zustimmungA5 .z6 none (kt 2026 12 25) = .besteht ∧
     GmbHG.Uebergang1982.zustimmungA5 .z3 none (kt 2026 12 25) = .nichtGeregelt ∧
     AufsichtsratAufgaben.zustimmungspflichtig95 ⟨2026, 12, 25⟩ ⟨none, none, none, none, none, none, none⟩
-      (.wieGmbH (.investition 1 1)) = some .offen := by
+      (.wieGmbH (.investition 1 1)) = some .offen ∧
+    AufsichtsratAufgaben.zustimmungspflichtig95 ⟨2026, 12, 25⟩ ⟨none, none, none, none, none, none, none⟩
+      (.wieGmbH (.kreditgewaehrung .nein 1)) = some .besteht := by
   decide +kernel
 
 /-- **Art 8 (1994):** Die Rechenregeln stehen in `GmbHG.Uebergang1994` (gleicher Wortlaut): Inkrafttreten 1. März 1994 und 1. Jänner 1995, Verfahren nach dem 28. Februar 1994 mit Tag des Wiederaufnahmebeschlusses, Zwangsausgleich im anhängigen Konkurs, §§ 104 bis 258 AktG ab Geschäftsjahren, die 1994 beginnen, § 31a GGG, Art. VII.
@@ -491,7 +533,7 @@ theorem geschaeftsjahre_a10_1990 :
     GmbHG.Uebergang1990.frueher11_10_90 (kt 1991 1 1) .nein = .ausgeschlossen := by
   decide
 
-/-- **Art 23 Abs 5 und 11 (1991):** Abschluss der alten Blätter nach vollständiger Übertragung, Einsicht weiterhin, die AktG-Paragraphen des Abs 11 ab der Übertragung des Rechtsträgers (`GmbHG.Uebergang1991`, gleicher Wortlaut).
+/-- **Art 23 Abs 5 und 11 (1991):** Abschluss der alten Blätter nach vollständiger Übertragung, Einsicht weiterhin (Abs 5 wie `GmbHG.Uebergang1991`); die Bestimmungen des Abs 11 ab der Übertragung des Rechtsträgers, auch § 120 Abs 2 und 3 JN und Art. 6 Nr. 7 Abs 2, die nur der AktG-Text so nennt.
     * @key art23/abs5/satz1
     * @key art23/abs5/satz2
     * @key art23/abs11/satz1 -/
@@ -500,7 +542,16 @@ theorem firmenbuch_a23_1991 :
     GmbHG.Uebergang1991.abschlussvermerk23_91 false = .nichtGeregelt ∧
     GmbHG.Uebergang1991.einsicht23_91 .handelsregister = .besteht ∧
     GmbHG.Uebergang1991.anwendung23_91 .wortlaut .aktgGenannt (some (kt 1993 1 1)) (kt 1993 1 1) = .besteht ∧
-    GmbHG.Uebergang1991.anwendung23_91 .wortlaut .aktgGenannt (some (kt 1993 1 1)) (kt 1992 12 31) = .nichtGeregelt := by
+    GmbHG.Uebergang1991.anwendung23_91 .wortlaut .aktgGenannt (some (kt 1993 1 1)) (kt 1992 12 31) = .nichtGeregelt ∧
+    anwendung23_91AktG .wortlaut (.wieGmbHG .aktgGenannt) (some (kt 1993 1 1)) (kt 1993 1 1) = .besteht ∧
+    anwendung23_91AktG .wortlaut (.jn120 1) (some (kt 1993 1 1)) (kt 1993 1 1) = .nichtGeregelt ∧
+    anwendung23_91AktG .wortlaut (.jn120 2) (some (kt 1993 1 1)) (kt 1993 1 1) = .besteht ∧
+    anwendung23_91AktG .wortlaut (.jn120 3) (some (kt 1993 1 1)) (kt 1993 1 1) = .besteht ∧
+    anwendung23_91AktG .wortlaut (.jn120 4) (some (kt 1993 1 1)) (kt 1993 1 1) = .nichtGeregelt ∧
+    anwendung23_91AktG .wortlaut (.jn120 2) (some (kt 1993 1 1)) (kt 1992 12 31) = .nichtGeregelt ∧
+    anwendung23_91AktG .erstAbUebertragung (.jn120 2) (some (kt 1993 1 1)) (kt 1992 12 31) = .ausgeschlossen ∧
+    anwendung23_91AktG .wortlaut (.art6Nr7 2) (some (kt 1993 1 1)) (kt 1993 1 1) = .besteht ∧
+    anwendung23_91AktG .wortlaut (.art6Nr7 1) (some (kt 1993 1 1)) (kt 1993 1 1) = .nichtGeregelt := by
   decide
 
 /-- **Art 96 Z 1 und 4 (2001):** In Kraft ab 1. Jänner 2002; § 258 Abs 1 AktG (Art 36 Z 2) auf Handlungen nach dem 31. Dezember 2001 (`GmbHG.Uebergang2001`, gleicher Wortlaut).

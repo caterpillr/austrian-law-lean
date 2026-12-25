@@ -5,7 +5,7 @@ import AustrianLawLean.UGB.UebergangSchillingKapital
 
 Vor dem Euro lauteten Grundkapital und Aktien auf Schilling. Art. 10 §§ 3, 4 und 8 AktG (BGBl. I Nr. 125/1998) regeln, was für solche Aktiengesellschaften seit 1999 gilt. § 3 erfasst die vor dem 1. Jänner 1999 eingetragenen oder angemeldeten, § 4 die danach angemeldeten und spätestens am 31. Dezember 2001 eingetragenen mit Nennbetragsaktien (Aktien, die auf einen Geldbetrag lauten; Gegenstück: Stückaktien ohne Nennbetrag). Die §§ 3 und 4 stehen wortgleich im UGB und sind dort gerechnet (`UGB.UebergangSchillingKapital`: Zuordnung, Schilling, Beträge, Eintragungssperren, Anpassungsfrist, Aufsichtsrat). Dieses Modul zeigt das für die AG und rechnet dazu, was die alten Fassungen der §§ 7 und 8 verlangen (Mindestgrundkapital, zulässige Nennbeträge) und die Pflichten des § 8. Gilt ab dem 1. Jänner 1999.
 
-Heute wirkt noch: Eine AG aus der Zeit davor darf weiter auf Schilling lauten; wer ihr Kapital erhöhen oder herabsetzen will, braucht seit 2002 eine angepasste Satzung, bei einer 1999 bis 2001 angemeldeten AG gilt die Sperre seit 2003 für jede Eintragung auf Anmeldung.
+Heute wirkt noch: Eine AG aus der Zeit davor darf weiter auf Schilling lauten; wer ihr Kapital erhöhen oder herabsetzen will, braucht seit 2002 eine angepasste Satzung (ihr Regelwerk). Bei einer nach 1998 angemeldeten, bis 31. Dezember 2001 eingetragenen AG mit Nennbetragsaktien gilt die Sperre seit 2003 für jede Eintragung auf Anmeldung.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): Art. 10 § 3 (`NOR40161190`), Art. 10 § 4 (`NOR40161193`), Art. 10 § 8 (`NOR40161204`).
 
@@ -57,15 +57,17 @@ Abgefragt am 25. Dezember 2026. Justiz, Rechtssätze und Entscheidungstexte: ‚
 
 ## Befunde
 
-* **Alte Aktien in Schilling bleiben gültig:** Eine AG, die vor 1999 eingetragen oder angemeldet war, darf weiter auf Schilling lauten, ohne Endtag (`ag_schilling_weiter_a10`); ihre Nennbeträge bleiben nach der alten Fassung des § 8 zu beurteilen, bis sie anpasst oder auf Stückaktien umstellt: 100 S, 500 S, 1 000 S oder ein Vielfaches von 1 000 S; 200 S wäre nichtig (`nennbetrag_schilling_grenzen`).
-* **Kapitalmaßnahmen brauchen seit 2002 eine angepasste Satzung** (`ag_kapitalbeschluss_nach_2001_a10`); bei einer 1999 bis 2001 angemeldeten AG sperrt das Gericht seit 2003 jede Eintragung auf Anmeldung, wenn die Satzung nicht angepasst ist (`ag_p4_sperre_a10`).
+* **Schilling bleibt erlaubt:** Eine AG, die vor 1999 eingetragen oder angemeldet war, darf weiter auf Schilling lauten, ohne Endtag (`ag_schilling_weiter_a10`); ihre Nennbeträge bleiben nach der alten Fassung des § 8 zu beurteilen, bis sie anpasst oder auf Stückaktien umstellt: 100 S, 500 S, 1 000 S oder ein Vielfaches von 1 000 S; 200 S wäre nichtig (`nennbetrag_schilling_grenzen`). Nach dem Schillingeröffnungsbilanzengesetz waren 200 S festgesetzt oder genehmigt möglich; solche Aktien waren nach § 263 Abs 2 AktG bis 31. Dezember 1997 anzupassen und andernfalls für kraftlos zu erklären. Am Ergebnis ab 1999 ändert das nichts.
+* **Kapitalmaßnahmen brauchen seit 2002 eine angepasste Satzung** (`ag_kapitalbeschluss_nach_2001_a10`); bei einer nach 1998 angemeldeten, bis 31. Dezember 2001 eingetragenen AG mit Nennbetragsaktien sperrt das Gericht seit 2003 jede Eintragung auf Anmeldung, wenn die Satzung nicht angepasst ist (`ag_p4_sperre_a10`).
+* **Aufsichtsrat in alter Größe:** Wer die Aktien bis Ende 2000 umstellte, durfte die bisherige Zahl der Aufsichtsratsmitglieder bis Ende 2001 behalten. Ob eine Umstellung am 1. oder 2. Jänner 2001 noch rechtzeitig war, ist offen, weil der 31. Dezember 2000 ein Sonntag war (`ag_aufsichtsrat_a10`).
 * **Nebenpflichten:** Der Vorstand holt die Angaben nach § 5 Z 2 FBG mit der nächsten Anmeldung nach, ihre Eintragung ist gebührenfrei; wer bei Nennbetragsaktien bleibt, muss die Satzung dafür nicht an § 17 anpassen (`p8_pflichten_a10`).
 
 **Annahmen:**
 
 * Kodierung wie `UGB.UebergangSchillingKapital`: ‚dürfen‘ = `besteht`, fehlende notwendige Bedingung = `ausgeschlossen`, Schweigen = ‚nicht geregelt‘. Beträge in Groschen.
 * ‚bereits bestehend‘ (§ 8 Abs 1) heißt: vor dem 1. Jänner 1999 eingetragen. ‚nächste Anmeldung‘ ist die erste seit dem 1. Jänner 1999.
-* Die Vorfassungen der §§ 7 und 8 sind die bisher geltende Fassung im Sinn der Z 2 (in Kraft bis 31. Dezember 1998).
+* Die Vorfassungen der §§ 7 und 8 sind die bisher geltende Fassung im Sinn der Z 2 (in Kraft bis 31. Dezember 1998). Die Sonderlage nach § 263 Abs 2 AktG (200-S-Aktien bis 1997) rechnet das Modell nicht.
+* § 3 Z 4: Der 31. Dezember 2000 war ein Sonntag, der 1. Jänner ein Feiertag. Die Umstellung ist kein Schritt in einem Behördenverfahren; ob sich die Frist nach § 903 ABGB bis 2. Jänner 2001 verschiebt, sagt der Text nicht: `offen` (`aufsichtsratBeibehalten10p3z4`).
 
 ## Nicht modelliert
 
@@ -83,7 +85,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.GmbHG.Uebergang1980 (Schilling1980)
-open AustrianLawLean.UGB.UebergangSchillingKapital (fall schilling betraegeAG eintragung anpassungsfrist aufsichtsratBeibehalten)
+open AustrianLawLean.UGB.UebergangSchillingKapital (Fall fall schilling betraegeAG eintragung anpassungsfrist aufsichtsratBeibehalten)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
 /-! ## Die bisherigen Beträge der §§ 7 und 8 -/
 
@@ -130,6 +133,18 @@ def gebuehrenfrei10p8 (eingetragen : KalenderTag) (dieseAngaben : Bool) : Ausgan
 def anpassung17Pflicht10p8 (nennbetragsaktienBeibehalten : Bool) : Ausgang :=
   if nennbetragsaktienBeibehalten then .ausgeschlossen else .nichtGeregelt
 
+/-! ## Aufsichtsrat nach § 3 Z 4 mit dem Fristende -/
+
+/-- **Art 10 § 3 Z 4:** wie `UGB.UebergangSchillingKapital.aufsichtsratBeibehalten`, aber für eine Umstellung an den Tagen nach dem 31. Dezember 2000 (Sonntag), auf die § 903 ABGB die Frist verschieben könnte (bis 2. Jänner 2001), ist das Ergebnis `offen`, soweit die übrigen Voraussetzungen erfüllt sind.
+    * @key art10p3/z4 -/
+def aufsichtsratBeibehalten10p3z4 (f : Fall) (umstellung : Option KalenderTag) (aendertZahl : Bool) (tag : KalenderTag) : Ausgang :=
+  match umstellung with
+  | some u =>
+    if f = .p3 ∧ aendertZahl = true ∧ Datum.lt ⟨2000, 12, 31⟩ u.val = true ∧
+        Datum.toTag u.val ≤ (Regel.abgb903.ende argKalender (Datum.toTag ⟨2000, 12, 31⟩)).spaet ∧ Datum.lt tag.val u.val = false then .offen
+    else aufsichtsratBeibehalten f umstellung aendertZahl tag
+  | none => aufsichtsratBeibehalten f umstellung aendertZahl tag
+
 /-! ## Sätze -/
 
 /-- **§ 3 Z 1 und Z 2, AG vor 1999:** Am Stichtag der Anmeldung 31. Dezember 1998 gehört die AG zu § 3, Schilling ist erlaubt, die alten Beträge gelten bis zur Anpassung oder Umstellung; ab dem Tag der Umstellung nicht mehr.
@@ -156,13 +171,19 @@ theorem ag_kapitalbeschluss_nach_2001_a10 :
     eintragung .p3 .andereAnmeldung (kt 2026 12 25) .nein = .nichtGeregelt := by
   decide
 
-/-- **§ 3 Z 4:** Bei Anpassung bis 31. Dezember 2000 darf die Zahl der Aufsichtsratsmitglieder bis 31. Dezember 2001 beibehalten werden, ab 2002 nicht mehr; bei späterer Umstellung sagt Z 4 nichts.
+/-- **§ 3 Z 4:** Bei Anpassung bis 31. Dezember 2000 darf die Zahl der Aufsichtsratsmitglieder bis 31. Dezember 2001 beibehalten werden, ab 2002 nicht mehr; am 1. und 2. Jänner 2001 ist die Rechtzeitigkeit offen, ab dem 3. Jänner sagt Z 4 nichts.
     * @key art10p3/z4 -/
 theorem ag_aufsichtsrat_a10 :
-    aufsichtsratBeibehalten .p3 (some (kt 2000 12 31)) true (kt 2001 12 31) = .besteht ∧
-    aufsichtsratBeibehalten .p3 (some (kt 2000 12 31)) true (kt 2002 1 1) = .ausgeschlossen ∧
-    aufsichtsratBeibehalten .p3 (some (kt 2001 1 1)) true (kt 2001 6 1) = .nichtGeregelt := by
-  decide
+    aufsichtsratBeibehalten10p3z4 .p3 (some (kt 2000 12 31)) true (kt 2001 12 31) = .besteht ∧
+    aufsichtsratBeibehalten10p3z4 .p3 (some (kt 2000 12 31)) true (kt 2002 1 1) = .ausgeschlossen ∧
+    aufsichtsratBeibehalten10p3z4 .p3 (some (kt 2001 1 1)) true (kt 2001 6 1) = .offen ∧
+    aufsichtsratBeibehalten10p3z4 .p3 (some (kt 2001 1 2)) true (kt 2001 1 2) = .offen ∧
+    aufsichtsratBeibehalten10p3z4 .p3 (some (kt 2001 1 3)) true (kt 2001 6 1) = .nichtGeregelt ∧
+    aufsichtsratBeibehalten10p3z4 .p3 (some (kt 2001 1 2)) true (kt 2001 1 1) = .nichtGeregelt ∧
+    aufsichtsratBeibehalten10p3z4 .p3 (some (kt 2001 1 1)) false (kt 2001 6 1) = .nichtGeregelt ∧
+    aufsichtsratBeibehalten10p3z4 .p4 (some (kt 2001 1 1)) true (kt 2001 6 1) = .nichtGeregelt ∧
+    aufsichtsratBeibehalten10p3z4 .p3 none true (kt 2001 6 1) = .nichtGeregelt := by
+  decide +kernel
 
 /-- **§ 4 Satz 1, Z 1 und Z 2:** Nennbetragsaktien, angemeldet am 1. Jänner 1999, eingetragen am 31. Dezember 2001: § 4; Schilling erlaubt; alte Beträge bis zur Anpassung.
     * @key art10p4/t1/satz1
@@ -176,13 +197,14 @@ theorem ag_p4_a10 :
     betraegeAG .p4 .aktg7 (some (kt 2001 6 1)) (kt 2001 6 1) = .ohneRegelA10 := by
   decide
 
-/-- **§ 4 Z 3:** Die Satzung ist bis 31. Dezember 2002 anzupassen; Kapitalbeschlüsse ohne Anpassung sind schon ab 2002 gesperrt, jede Eintragung auf Anmeldung erst nach Ablauf der Frist.
+/-- **§ 4 Z 3:** Die Satzung ist bis 31. Dezember 2002 anzupassen; ein Kapitalbeschluss am 31. Dezember 2001 ist noch nicht gesperrt, ohne Anpassung schon ab 2002, jede Eintragung auf Anmeldung erst nach Ablauf der Frist.
     * @key art10p4/z3/satz1
     * @key art10p4/z3/satz2
     * @key art10p4/z3/satz3 -/
 theorem ag_p4_sperre_a10 :
     anpassungsfrist .p4 (some (kt 2002 12 31)) (kt 2026 12 25) = .erfuellt ∧
     anpassungsfrist .p4 none (kt 2002 12 31) = .laeuft ∧ anpassungsfrist .p4 none (kt 2003 1 1) = .versaeumt ∧
+    eintragung .p4 .kapitalbeschluss (kt 2001 12 31) .nein = .nichtGeregelt ∧
     eintragung .p4 .kapitalbeschluss (kt 2002 1 1) .nein = .ausgeschlossen ∧
     eintragung .p4 .andereAnmeldung (kt 2002 12 31) .nein = .nichtGeregelt ∧
     eintragung .p4 .andereAnmeldung (kt 2003 1 1) .nein = .ausgeschlossen := by

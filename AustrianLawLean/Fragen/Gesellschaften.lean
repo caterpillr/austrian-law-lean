@@ -19,6 +19,7 @@ import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.AktG.EuroUmstellung
+import AustrianLawLean.AktG.Inhaberaktien
 import AustrianLawLean.AktG.Fortsetzung215
 import AustrianLawLean.AktG.UmwandlungGmbH239
 import AustrianLawLean.AktG.VerschmelzungEintragung223
@@ -435,13 +436,14 @@ theorem frage_klage_gegen_vorstand_ag134 :
     haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .nein = some .nichtGeregelt := by
   decide +kernel
 
-open AktG.EuroUmstellung UGB.UebergangSchillingKapital ZPO.UebergangRegel in
-/-- **Frage:** Die Aktien Ihrer Firma lauten noch auf Schilling. Sind sie noch gültig?
-    **Antwort:** Ja, wenn die Aktiengesellschaft schon vor 1999 eingetragen oder angemeldet war. Sie dürfen ohne Ablaufdatum auf Schilling lauten. Erlaubt sind aber nur Beträge wie 100, 500 oder 1 000 Schilling. Will die Firma ihr Kapital erhöhen oder senken, muss sie ihre Satzung (die Gründungsurkunde) spätestens dabei auf das neue Recht umstellen (Art. 10 § 3 AktG). -/
+open UGB.UebergangSchillingKapital ZPO.UebergangRegel AktG.Inhaberaktien in
+/-- **Frage:** Die Aktien Ihrer Firma lauten noch auf Schilling. Darf das so bleiben, und gilt Ihr altes Papier noch?
+    **Antwort:** Die Aktien dürfen auf Schilling bleiben, wenn die Aktiengesellschaft vor 1999 eingetragen oder angemeldet war. Auch manche, die von 1999 bis 2001 eingetragen wurde, darf das. Ein altes Inhaberpapier kann trotzdem seit Oktober 2014 ungültig sein, wenn das Gesetz solche Papiere dort nicht mehr zulässt. Ihren Anteil verlieren Sie dadurch nicht: Er läuft als Aktie auf Ihren Namen weiter. Will die Firma ihr Kapital erhöhen oder senken, muss spätestens dann ihre Satzung, also ihr Regelwerk, an das neue Recht angepasst sein (Art. 10 §§ 3 und 4, § 262 Abs 28 und 33 AktG). -/
 theorem frage_aktien_in_schilling_ag_a10 :
     fall (.ag true) (kt 1998 12 31) none = some .p3 ∧ schilling .p3 = .besteht ∧
-    nennbetragZulaessig8 .p3 none (kt 2026 12 25) ⟨100000⟩ = some true ∧
-    nennbetragZulaessig8 .p3 none (kt 2026 12 25) ⟨20000⟩ = some false ∧
+    fall (.ag true) (kt 1999 1 1) (some (kt 2001 12 31)) = some .p4 ∧ schilling .p4 = .besteht ∧
+    urkundeKraftlos262 ⟨2026, 12, 25⟩ .ja = some .besteht ∧
+    giltAlsNamensaktie262 ⟨2026, 12, 25⟩ false true .nein = some .besteht ∧
     eintragung .p3 .kapitalbeschluss (kt 2026 12 25) .nein = .ausgeschlossen := by
   decide +kernel
 
