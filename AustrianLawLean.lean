@@ -2714,6 +2714,8 @@ import AustrianLawLean.KtnStrG.Bauabstand
 import AustrianLawLean.KtnStrG.Enteignung
 import AustrianLawLean.KtnStrG.Strafen
 import AustrianLawLean.KtnVAG.Anzeige
+import AustrianLawLean.KtnVAG.Geltung
+import AustrianLawLean.KtnVAG.Verfahren
 import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
 import AustrianLawLean.KtnWBFG.Foerderungswerber
@@ -2971,6 +2973,8 @@ import AustrianLawLean.NOeSHAG.Ersatz
 import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
 import AustrianLawLean.NOeVAG.Anzeige
+import AustrianLawLean.NOeVAG.Geltung
+import AustrianLawLean.NOeVAG.Verfahren
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
@@ -3424,6 +3428,8 @@ import AustrianLawLean.StmkStrG.Enteignung
 import AustrianLawLean.StmkStrG.Strafen
 import AustrianLawLean.StmkTanzG.Bewilligung
 import AustrianLawLean.StmkVAG.Anzeige
+import AustrianLawLean.StmkVAG.Geltung
+import AustrianLawLean.StmkVAG.Verfahren
 import AustrianLawLean.StmkVergRSG.Nachpruefung
 import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
