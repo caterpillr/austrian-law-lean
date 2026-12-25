@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20006629",
+  "indizes": [
+    "41/04 Sprengmittel, Waffen, Munition"
+  ],
+  "normen": [
+    {
+      "kurz": "PyroTG 2010",
+      "gesetzesnummer": "20006629",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40113770",
+      "hash": "sha256:6c4632f9dde12db40b0064383448dd36806844ac0fee8c343f99c40650ed1e1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PyroTG/Altersgrenzen.lean"
+      ]
+    }
+  ]
+}
