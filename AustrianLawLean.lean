@@ -356,6 +356,7 @@ import AustrianLawLean.AktG.ErwerbEigenerAktien65
 import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.AktG.FormKonzern
 import AustrianLawLean.AktG.GenehmigtesKapital169
+import AustrianLawLean.AktG.Gewinngemeinschaft238
 import AustrianLawLean.AktG.GruenderFirma
 import AustrianLawLean.AktG.Gruendungshaftung39
 import AustrianLawLean.AktG.Grundzuege
@@ -375,11 +376,16 @@ import AustrianLawLean.AktG.Schuldverschreibungen174
 import AustrianLawLean.AktG.Sonderpruefung130
 import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.AktG.TeilnahmeVertretung
+import AustrianLawLean.AktG.UmwandlungAG245
+import AustrianLawLean.AktG.UmwandlungGmbH239
 import AustrianLawLean.AktG.VereinfachteHerabsetzung182
+import AustrianLawLean.AktG.Vermoegensuebertragung235
+import AustrianLawLean.AktG.VerschmelzungGmbH234a
 import AustrianLawLean.AktG.VorstandBezuege
 import AustrianLawLean.AktG.VorstandPflichten
 import AustrianLawLean.AktG.VorstandVertretung
 import AustrianLawLean.AktG.ZugangsportalVorstand
+import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.ALSAG.Befreiungen
