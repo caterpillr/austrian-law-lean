@@ -76,14 +76,12 @@ keine Entdeckung.
 * **§ 5 Abs 1 bis 2a, 3 bis 12 (Anerkennung, Rettungskonkurrenz, Flugrettungs- und Bereichsbeauftragter, Anerkennungen per Gesetz):** Nur der
   Ausschluss durch die Verurteilung nach Abs 2 lit c ist modelliert. Die Bedenken nach lit c im Übrigen sind eine Wertung und bleiben offen.
 * **§ 4, § 4a, § 4b, § 4c (Aufgaben, Flugrettung, Notarzt, Leitstelle):** Aufgabenbeschreibung ohne eigene Zahl oder Frist.
-* **§ 6, § 7 (Pflichten und Entschädigung für Schäden bei Einsätzen):** Der Anspruch hängt an Schadenersatzansprüchen gegen Dritte und an
-  einer Wertung („angemessen“); nicht modelliert.
-* **§ 9 Abs 2 bis 4 (Vorschüsse, Valorisierung nach Verbraucherpreisindex und Kollektivvertrag):** Die Valorisierung ist Verordnung; siehe oben.
+* **§ 6 (Pflichten der Rettungsorganisationen):** nicht modelliert; § 7 steht in `KtnRDG.Beitraege`.
+* **§ 9 Abs 2 und 3 (Vorschüsse, Beitrag des Landes):** nicht modelliert; die Valorisierung nach Abs 4 steht in `KtnRDG.Beitraege`.
 * **§ 9 Abs 5 Z 1 (Vorhaltungsbeitrag für den 24-Stunden-Dienst) und Abs 7 (Aufteilung nach gefahrenen Kilometern, Personen und Einsätzen):**
   Die Aufteilung innerhalb des allgemeinen Dienstes ist eine Wertung nach drei Parametern; nicht modelliert.
-* **§ 9a Abs 2 bis 5 und § 9b Abs 2 bis 5 (gewichtete Volkszahl, Finanzkraftfaktor, Vorschüsse):** Die Aufteilung auf die Gemeinden ist
-  eine Rechenregel mit Bezug auf das FAG 2024; nicht modelliert. Nur der 50-Prozent-Satz ist gemodelt.
-* **§ 10 (Aufsicht, Rechnungslegung bis 30. Juni):** Nur Organisationspflichten; keine Rechtsfolge im Modell.
+* **§ 9a Abs 3 und 4, § 9b Abs 3 und 4 (Finanzkraft, Vorschüsse):** Die gewichtete Volkszahl und die Endabrechnung stehen in `KtnRDG.Beitraege`.
+* **§ 10 (Aufsicht):** Abs 1 und 2 sind Aufsichtsrechte; der Nachweis bis 30. Juni (Abs 3) steht in `KtnRDG.Beitraege`.
 * **§ 11 (Zurechnung als Hilfsorgan der Gemeinde) und § 8 (Verständigungspflicht):** Keine Zahl oder Frist.
 * **§ 12 Abs 1 (Tatbestände) und Abs 3 (Zufluss an die Gemeinde):** Die Tatbestände sind nicht als Rechenregel modelliert; ob ein
   Verhalten „mutwillig“ oder „mißbräuchlich“ ist, ist eine Wertung.
