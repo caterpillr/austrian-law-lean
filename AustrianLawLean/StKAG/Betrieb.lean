@@ -8,7 +8,8 @@ import AustrianLawLean.SKAG.Betrieb
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): § 16 (`LST40033313`, ab 15. November 2024; bis
-25. April 2016 `LST40001615`), § 67 (`LST40014872`, ab 1. Jänner 2014), § 87 (`LST40001686`, ab 7. Dezember 2012), § 115 (`LST40014876`, ab
+25. April 2016 `LST40001615`), § 67 (`LST40014872`, ab 1. Jänner 2014), § 82
+(`LST40022193`, ab 9. Jänner 2018), § 87 (`LST40001686`, ab 7. Dezember 2012), § 115 (`LST40014876`, ab
 1. Jänner 2014). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **§ 16 Abs 1:** „nach Erteilung der Errichtungsbewilligung nicht innerhalb von fünf Jahren die Betriebsbewilligung“ erteilt
@@ -31,7 +32,8 @@ abgelehnt werden“.
   aufrecht und sind nach diesem Gesetz zu beurteilen, ab wann ihre Frist läuft, sagt er nicht). Die Frist des Antrags richtet sich nach dem Tag seiner Einbringung: bis
   14. November 2024 genügt ein Antrag vor Ablauf, ab 15. November 2024 muss er mindestens drei Monate davor eingebracht sein
   (LGBl. Nr. 123/2024, § 118a; keine Übergangsbestimmung für laufende Fristen gefunden, **Lesart**).
-* **Aufnahme:** ab 1. Jänner 2014. **Strafrahmen:** Tattag ab 7. Dezember 2012.
+* **Aufnahme:** ab 9. Jänner 2018; davor beschränkte § 82 Abs 1 (`LST40001681`) die Aufnahme ohne Sicherstellung auf die Fälle der
+  Unabweisbarkeit, das rechnet `aufnahme` nicht (`offen`). **Strafrahmen:** Tattag ab 7. Dezember 2012.
 
 ## Rechtsprechung
 
@@ -151,12 +153,12 @@ theorem antrag_grenzen :
 /-- § 67 Abs 2 und § 87.
 @key 20000106/p67/abs2 -/
 def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
-  if Datum.lt stichtag ⟨2014, 1, 1⟩ then .offen else aufnahmeRegel oeffentlich p
+  if Datum.lt stichtag ⟨2018, 1, 9⟩ then .offen else aufnahmeRegel oeffentlich p
 
 theorem aufnahme_faelle :
     aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss ∧
       aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .nein, true, .nein⟩ = .darfNicht ∧
-      aufnahme ⟨2013, 1, 7⟩ true ⟨.ja, false, .ja, true, .nein⟩ = .offen := by
+      aufnahme ⟨2018, 1, 8⟩ true ⟨.ja, false, .ja, true, .nein⟩ = .offen := by
   decide +kernel
 
 /-! ## Strafen (§ 115) -/
