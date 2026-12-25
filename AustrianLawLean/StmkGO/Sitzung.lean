@@ -52,6 +52,7 @@ Gemeinderat bei der Vergabe der Gemeindejagd selbst entscheidungsbefugtes Organ 
 ## Lesarten
 
 * Angehörige nach § 58 Abs 2a: wie `AVG.Angehoerige.istAngehoeriger`, mit der beendeten Lebensgemeinschaft als `offen`.
+  Gegenlesart: „Personen, die miteinander in Lebensgemeinschaft leben“ spricht in der Gegenwart, dann wäre die Antwort „nein“.
 * „binnen drei Wochen“: 21 Tage ab dem Einlangen; „binnen eines Monats“: ein Kalendermonat.
 * „24 Stunden vor Beginn“: Abstand in ganzen Stunden.
 * Abs 5 nennt die Reihenfolge der Vizebürgermeister; das Modell führt die Befangenheit des Bürgermeisters und aller
@@ -59,6 +60,8 @@ Gemeinderat bei der Vergabe der Gemeindejagd selbst entscheidungsbefugtes Organ 
 
 ## Nicht modelliert
 
+* § 51 Abs 4 Satz 3 (Verkürzung auf 48 Stunden), § 54 Abs 1, 4a und 5.
+* `Anlass.misstrauensvotum` steht für die in § 58 Abs 4 Z 3 genannten Voten (Bürgermeister und Prüfungsausschussobmann).
 * § 51 Abs 1 bis 3, 6 bis 8 (Sitzungsplan, Ausschussverlangen, Kundmachung; Vorlauf in `StmkGO/Gemeinderat.lean`).
 * § 58 Abs 7 und 8 (Aufgaben ohne kollegiale Beratung, Vertretung des Kassiers); § 58a (Sanktionen).
 * § 60 Abs 1, 2, 4, 5, 7, 8 (Inhalt, Übermittlung der vorläufigen Verhandlungsschrift, Einsicht).
@@ -122,9 +125,10 @@ def aufzunehmen (schriftlich imWirkungsbereich : Bool) (verlangende mitglieder :
 def dringlichkeit (ja anwesend : Nat) (stichtag : Datum) : Option Ergebnis :=
   seit beginn54 stichtag (einfacheMehrheit ja anwesend)
 
-/-- § 54 Abs 4: Fragestunde höchstens 60 Minuten und höchstens zwei Anfragen je Mitglied, nur in öffentlichen Sitzungen. -/
+/-- § 54 Abs 4: Fragestunde höchstens 60 Minuten und höchstens zwei Anfragen je Mitglied. Der Satz spricht nur von öffentlichen
+Sitzungen; für nicht öffentliche regelt er nichts (`none`). -/
 def fragestundeZulaessig (oeffentlich : Bool) (minuten anfragenEinesMitglieds : Nat) (stichtag : Datum) : Option Bool :=
-  seit beginn54 stichtag (oeffentlich && decide (minuten ≤ 60) && decide (anfragenEinesMitglieds ≤ 2))
+  if oeffentlich then seit beginn54 stichtag (decide (minuten ≤ 60) && decide (anfragenEinesMitglieds ≤ 2)) else none
 
 /-! ## § 58: Befangenheit -/
 
@@ -163,9 +167,10 @@ def befangen (l : Lage) (stichtag : Datum) : Option Wertung :=
   | .wahl | .misstrauensvotum | .abstimmungUeberBefangenheit => seit beginn51 stichtag .nein
   | .sachentscheidung =>
       seit beginn51 stichtag <|
-        Wertung.und (Wertung.nicht l.nurGruppeninteresse)
-          (Wertung.oder (Wertung.ofBool (l.selbstOderPflegebefohlen || l.bevollmaechtigt))
-            (Wertung.oder l.angehoerigerBeteiligt l.wichtigeGruende))
+        Wertung.oder (Wertung.ofBool l.bevollmaechtigt)
+          (Wertung.und (Wertung.nicht l.nurGruppeninteresse)
+            (Wertung.oder (Wertung.ofBool l.selbstOderPflegebefohlen)
+              (Wertung.oder l.angehoerigerBeteiligt l.wichtigeGruende)))
 
 /-- Organe, an die die Zuständigkeit nach § 58 Abs 5 gehen kann. -/
 inductive Organ where
@@ -190,9 +195,11 @@ def zustaendigNach (o : Organ) (buergermeisterBefangen vizeBefangen : Bool) (sti
 def reinschriftRechtzeitig (sitzung reinschrift : Datum) : Option Wertung :=
   seit beginn60 sitzung (binnenMonaten sitzung reinschrift 1)
 
-/-- § 60 Abs 6: Übermittlung an die Fraktionsvorsitzenden binnen zwei Wochen nach der genehmigenden Sitzung. -/
-def ausfertigungRechtzeitig (genehmigendeSitzung uebermittelt : Datum) : Option Wertung :=
-  seit beginn60 genehmigendeSitzung (binnenTagen genehmigendeSitzung uebermittelt 14)
+/-- § 60 Abs 6: Übermittlung der Verhandlungsschrift der öffentlichen Sitzung an die Fraktionsvorsitzenden längstens binnen zwei
+Wochen nach der genehmigenden Sitzung (geprüft ist nur die Höchstfrist, nicht „ohne unnötigen Aufschub“). Für nicht öffentliche
+Sitzungen gilt der Satz nicht (`none`). -/
+def ausfertigungRechtzeitig (oeffentlich : Bool) (genehmigendeSitzung uebermittelt : Datum) : Option Wertung :=
+  if oeffentlich then seit beginn60 genehmigendeSitzung (binnenTagen genehmigendeSitzung uebermittelt 14) else none
 
 /-! ## Sätze und Beispiele -/
 
@@ -238,7 +245,11 @@ example : reinschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 4, 16⟩ = some .ja 
     reinschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 4, 17⟩ = some .nein ∧
     reinschriftRechtzeitig ⟨2027, 3, 17⟩ ⟨2027, 4, 19⟩ = some .offen ∧
     reinschriftRechtzeitig ⟨2027, 3, 17⟩ ⟨2027, 4, 20⟩ = some .nein ∧
-    ausfertigungRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 3, 30⟩ = some .ja ∧
-    ausfertigungRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 3, 31⟩ = some .nein := by decide +kernel
+    ausfertigungRechtzeitig true ⟨2027, 3, 16⟩ ⟨2027, 3, 30⟩ = some .ja ∧
+    ausfertigungRechtzeitig true ⟨2027, 3, 16⟩ ⟨2027, 3, 31⟩ = some .nein ∧
+    ausfertigungRechtzeitig false ⟨2027, 3, 16⟩ ⟨2027, 3, 30⟩ = none ∧
+    reinschriftRechtzeitig ⟨2020, 12, 17⟩ ⟨2020, 12, 30⟩ = none ∧
+    sitzungRechtzeitig ⟨2024, 4, 17⟩ ⟨2024, 4, 30⟩ = none ∧
+    fragestundeZulaessig false 30 1 ⟨2027, 3, 16⟩ = none := by decide +kernel
 
 end AustrianLawLean.StmkGO.Sitzung

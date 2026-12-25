@@ -43,22 +43,22 @@ ist deshalb im Modell die Tatsache `aufDerTagesordnung`. Abfrage „GdO Bgld 200
 
 ## Befunde
 
-* Seit dem 12. Dezember 2025 darf die Einberufung beliebig spät innerhalb der 16 Tage liegen; davor war nach acht Tagen Schluss
-  (`neue_frist_weiter`). Wegen des Vorlaufs nach § 36 Abs 3 (am achten Tag vor der Sitzung) bleibt bei einer Sitzung am 16.
-  Tag für die Einberufung in beiden Fassungen höchstens der achte Tag.
+* Seit dem 12. Dezember 2025 darf nach früher Einberufung die Sitzung bis zum 16. Tag liegen; davor höchstens acht Tage nach der
+  Einberufung (`neue_frist_weiter`). Der Vorlauf nach § 36 Abs 3 (am achten Tag vor der Sitzung) gilt in beiden Fassungen.
 * Ein nicht angekündigter Gegenstand braucht Einstimmigkeit, anders als in anderen Ländern (`eine_gegenstimme_reicht`).
 
 ## Lesarten
 
-* „einstimmig“: alle anwesenden Mitglieder stimmen zu (Stimmenthaltung gibt es nach § 42 nicht); eine Zählung ohne Anwesende ist
-  `offen`.
+* „einstimmig“: alle anwesenden Mitglieder stimmen zu (Stimmenthaltung gilt nach § 42 Abs 1 als Ablehnung); eine Zählung ohne
+  Anwesende ist `offen`. Die Beschlussfähigkeit (§ 41) wird vorausgesetzt.
+* Alte Fassung des § 36 Abs 2: „weitere acht Tage“ zählen ab der Einberufung (nicht ab dem Ende der ersten Frist).
 * „je Sitzung“: jede Gemeinderatspartei höchstens einen Punkt je Sitzung.
 * Die Frist in § 36 Abs 2: Tage nach dem Einlangen; „binnen weiterer acht Tage nach Übertragung“ ab dem Tag der Übertragung.
 
 ## Nicht modelliert
 
 * § 36 Abs 1, 3a, 4 bis 6 (Zustellung, Hinterlegung, Festsetzung von Tag und Stunde).
-* § 38 Abs 1a und 3 (Ankündigung, Kundmachung); die Aufzählung der unabsetzbaren Fälle wird als Tatsache geführt.
+* § 38 Abs 1a und 3 (Ankündigung, Kundmachung); das Absetzen nach § 38 Abs 1 ist nicht modelliert.
 * § 45 Abs 1 bis 3, 6 bis 9 (Inhalt, Schriftführer, Einwendungen, Einsicht, Vorstand und Ausschüsse).
 * Die Befangenheit (andere Paragraphen, nicht gelesen).
 -/
@@ -87,14 +87,17 @@ def verlangenGueltig (schriftlich mitTagesordnungspunkt aufsichtsbehoerde : Bool
       (Wertung.oder (Wertung.ofBool aufsichtsbehoerde)
         (AustrianLawLean.BgldGO.Gemeinderat.verlangenReicht verlangende mitglieder))
 
-/-- § 36 Abs 2 Satz 2: Einberufung und Sitzung nach dem Einlangen. Die alte Fassung: Einberufung binnen acht Tagen, Sitzung binnen
-weiterer acht Tage nach der Einberufung. Die neue: beides binnen 16 Tagen. -/
-def fristGewahrt (einlangen einberufen sitzung : Datum) : Option Wertung :=
+/-- § 36 Abs 2 Satz 2 mit Abs 3: Einberufung und Sitzung nach dem Einlangen, und die Einberufung kommt spätestens am achten Tag
+vor der Sitzung zu (ein Mangel ist nach § 41 Abs 1 bei rechtzeitigem Erscheinen behoben, `erschienen`). Die alte Fassung:
+Einberufung binnen acht Tagen, Sitzung binnen weiterer acht Tage nach der Einberufung. Die neue: beides binnen 16 Tagen.
+`einberufen` ist der Tag, an dem die Einberufung zukommt. -/
+def fristGewahrt (einlangen einberufen sitzung : Datum) (erschienen : Bool) : Option Wertung :=
   seit beginnAlt einlangen <|
-    if Datum.le beginnNeu einlangen then
-      Wertung.und (binnenTagen einlangen einberufen 16) (binnenTagen einlangen sitzung 16)
-    else
-      Wertung.und (binnenTagen einlangen einberufen 8) (binnenTagen einberufen sitzung 8)
+    Wertung.und (Wertung.ofBool (erschienen || Datum.le (einberufen.plusTage 8) sitzung)) <|
+      if Datum.le beginnNeu einlangen then
+        Wertung.und (binnenTagen einlangen einberufen 16) (binnenTagen einlangen sitzung 16)
+      else
+        Wertung.und (binnenTagen einlangen einberufen 8) (binnenTagen einberufen sitzung 8)
 
 /-! ## § 38: Tagesordnung -/
 
@@ -114,13 +117,14 @@ inductive Antragsteller where
   /-- Eine Gemeinderatspartei; `alleZugestimmt` schriftlich; `bisherInDerSitzung` verlangte Punkte vor diesem. -/
   | partei (alleZugestimmt : Bool) (bisherInDerSitzung : Nat)
 
-/-- § 38 Abs 4: Der Gegenstand ist in die nächste Sitzung aufzunehmen. -/
+/-- § 38 Abs 4: Der Gegenstand ist in die nächste Sitzung aufzunehmen. `schriftlich` gilt für Mitglieder und Ortsvorsteher; bei
+der Partei verlangt der Text die schriftliche Zustimmung aller Mitglieder (`alleZugestimmt`). -/
 def aufzunehmen (a : Antragsteller) (schriftlich imWirkungsbereich : Bool) (stichtag : Datum) : Option Wertung :=
   seit beginnAlt stichtag <|
-    Wertung.und (Wertung.ofBool (schriftlich && imWirkungsbereich)) <|
+    Wertung.und (Wertung.ofBool imWirkungsbereich) <|
       match a with
-      | .mitglieder v m => pruefeZahl v m (mindestensEinTeil 4 v m)
-      | .ortsvorsteher b => Wertung.ofBool b
+      | .mitglieder v m => Wertung.und (Wertung.ofBool schriftlich) (pruefeZahl v m (mindestensEinTeil 4 v m))
+      | .ortsvorsteher b => Wertung.ofBool (schriftlich && b)
       | .partei alle bisher => Wertung.ofBool (alle && bisher == 0)
 
 /-! ## § 45: Verhandlungsschrift -/
@@ -129,9 +133,10 @@ def aufzunehmen (a : Antragsteller) (schriftlich imWirkungsbereich : Bool) (stic
 def reinschriftRechtzeitig (sitzung reinschrift : Datum) : Option Wertung :=
   seit beginnAlt sitzung (binnenTagen sitzung reinschrift 8)
 
-/-- § 45 Abs 4 Satz 2: Ausfertigung an jede Partei binnen weiterer acht Tage nach der Übertragung. -/
-def zusendungRechtzeitig (reinschrift zugesandt : Datum) : Option Wertung :=
-  seit beginnAlt reinschrift (binnenTagen reinschrift zugesandt 8)
+/-- § 45 Abs 4 Satz 2: Ausfertigung an jede Partei binnen weiterer acht Tage nach der Übertragung. Für die Verhandlungsschrift
+über nicht öffentliche Verhandlungen gilt der Satz nach Abs 8 nicht (`none`). -/
+def zusendungRechtzeitig (oeffentlich : Bool) (reinschrift zugesandt : Datum) : Option Wertung :=
+  if oeffentlich then seit beginnAlt reinschrift (binnenTagen reinschrift zugesandt 8) else none
 
 /-- § 45 Abs 5: Auflegen mindestens acht Tage vor der nächsten Sitzung. -/
 def auflegungRechtzeitig (auflegen naechsteSitzung : Datum) : Option Wertung :=
@@ -139,15 +144,18 @@ def auflegungRechtzeitig (auflegen naechsteSitzung : Datum) : Option Wertung :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- Am neunten Tag einberufen und am sechzehnten getagt (Montag, 1. März 2027): jetzt gewahrt, nach der alten Fassung nicht. -/
+/-- Früh einberufen und am sechzehnten Tag getagt (Montag, 1. März 2027): jetzt gewahrt; nach der alten Fassung lagen zwischen
+Einberufung und Sitzung höchstens acht Tage. -/
 theorem neue_frist_weiter :
-    fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 17⟩ = some .ja ∧
-    fristGewahrt ⟨2025, 3, 3⟩ ⟨2025, 3, 12⟩ ⟨2025, 3, 19⟩ = some .nein := by decide +kernel
+    fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 17⟩ false = some .ja ∧
+    fristGewahrt ⟨2025, 3, 3⟩ ⟨2025, 3, 4⟩ ⟨2025, 3, 19⟩ false = some .nein := by decide +kernel
 
-/-- Die 16 Tage am Wort: am 17. Tag nicht mehr; vor der ersten modellierten Fassung `none`. -/
-example : fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ ⟨2027, 3, 18⟩ = some .nein ∧
-    fristGewahrt ⟨2025, 3, 3⟩ ⟨2025, 3, 11⟩ ⟨2025, 3, 19⟩ = some .ja ∧
-    fristGewahrt ⟨2017, 10, 1⟩ ⟨2017, 10, 2⟩ ⟨2017, 10, 3⟩ = none := by decide +kernel
+/-- Der Vorlauf bindet: sieben Tage vor der Sitzung zugekommen reicht ohne Erscheinen nicht; am 17. Tag zu spät. -/
+example : fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 17⟩ false = some .nein ∧
+    fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 17⟩ true = some .ja ∧
+    fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ ⟨2027, 3, 18⟩ false = some .nein ∧
+    fristGewahrt ⟨2025, 3, 3⟩ ⟨2025, 3, 11⟩ ⟨2025, 3, 19⟩ false = some .ja ∧
+    fristGewahrt ⟨2017, 10, 1⟩ ⟨2017, 10, 2⟩ ⟨2017, 10, 12⟩ false = none := by decide +kernel
 
 /-- Eine Gegenstimme reicht. -/
 theorem eine_gegenstimme_reicht :
@@ -166,7 +174,8 @@ example : verlangenGueltig true true false 6 23 ⟨2027, 3, 1⟩ = some .ja ∧
 
 example : reinschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 3, 24⟩ = some .ja ∧
     reinschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 3, 25⟩ = some .nein ∧
-    zusendungRechtzeitig ⟨2027, 3, 24⟩ ⟨2027, 4, 1⟩ = some .ja ∧
+    zusendungRechtzeitig true ⟨2027, 3, 24⟩ ⟨2027, 4, 1⟩ = some .ja ∧
+    zusendungRechtzeitig false ⟨2027, 3, 24⟩ ⟨2027, 4, 1⟩ = none ∧
     auflegungRechtzeitig ⟨2027, 4, 19⟩ ⟨2027, 4, 27⟩ = some .ja ∧
     auflegungRechtzeitig ⟨2027, 4, 20⟩ ⟨2027, 4, 27⟩ = some .nein := by decide +kernel
 

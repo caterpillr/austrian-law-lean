@@ -87,7 +87,7 @@ def beschlussfaehigZweiteSitzung (anwesend mitglieder : Nat) (vorsitzAnwesend : 
   pruefeZahl anwesend mitglieder (vorsitzAnwesend && mindestensHaelfte anwesend mitglieder)
 
 /-- § 35 Abs 1: das Verlangen eines Viertels der Mitglieder des Gemeinderates (Schwelle; das Verlangen durch ein
-Mitglied des Gemeindevorstandes ist nicht modelliert). -/
+Mitglied des Gemeindevorstandes steht in `KtnAGO/Sitzung.lean`). -/
 def viertelErreicht (verlangende mitglieder : Nat) : Wertung :=
   pruefeZahl verlangende mitglieder (mindestensEinTeil 4 verlangende mitglieder)
 

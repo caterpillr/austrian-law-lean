@@ -35,6 +35,10 @@ Modelliert ist je Paragraph die heute geltende Fassung: §§ 35, 40 und 45 ab 1.
 Frist für die Niederschrift), § 42 ab 6. Oktober 1998. Jede Funktion nimmt den Stichtag und antwortet für einen früheren Tag mit
 `none`.
 
+## Rechtsprechung
+
+Abfrage „AGO Krnt 1998 §40“ (VwGH, 25. Dezember 2026): 0 Rechtssätze. Zu den übrigen Paragraphen nicht gesondert gesucht.
+
 ## Befunde
 
 * Ein Dringlichkeitsantrag mit finanzieller Belastung wird ohne Abstimmung dem Vorstand oder einem Ausschuss zugewiesen, auch
@@ -55,6 +59,7 @@ Frist für die Niederschrift), § 42 ab 6. Oktober 1998. Jede Funktion nimmt den
 * § 35 Abs 2 bis 5c im Übrigen (Zustellung, Vorsitz, Vorberatung, Berichterstattung); der Vorlauf steht in `KtnAGO/Gemeinderat.lean`.
 * § 40 Abs 4 (Entscheidung im Zweifelsfall) und Abs 5 (Auskunft); § 41 (Anträge).
 * § 42 Abs 1 und 3 (Bezeichnung, Zuweisung nach Ablehnung).
+* § 40 Abs 5 (Verlassen des Sitzungssaals) und die Sollfrist von zwei Wochen in § 45 Abs 4 („nach Möglichkeit“).
 * § 45 Abs 1 bis 3 und 6 (Führung, Inhalt, Einsicht).
 -/
 
@@ -92,7 +97,7 @@ def einberufungRechtzeitig (verlangen einberufen : Datum) : Option Wertung :=
 def sitzungRechtzeitig (verlangen sitzung : Datum) : Option Wertung :=
   seit beginn35 verlangen (binnenTagen verlangen sitzung 21)
 
-/-- § 35 Abs 5: Aufnahme oder Umstellung der Tagesordnung braucht zwei Drittel der Stimmen der beschlussfähig Anwesenden
+/-- § 35 Abs 5 (nur Aufnahme und Umstellung, nicht das Absetzen): Aufnahme oder Umstellung der Tagesordnung braucht zwei Drittel der Stimmen der beschlussfähig Anwesenden
 (Sonderfälle der §§ 36, 37 und 67 nicht modelliert). -/
 def tagesordnungAendern (beschlussfaehig : Bool) (dafuer anwesend : Nat) (stichtag : Datum) : Option Wertung :=
   seit beginn35 stichtag <|
@@ -197,7 +202,7 @@ example : verlangenGueltig true true 1 23 ⟨2027, 3, 1⟩ = some .ja ∧
     einberufungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .ja ∧
     sitzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = some .nein := by decide +kernel
 
-/-- Die Wahl kennt keine Befangenheit; in der Sache befangen ist, wer als Lebensgefährtin beteiligt ist, auch nach dem Ende. -/
+/-- Die Wahl kennt keine Befangenheit; in der Sache befangen ist das Mitglied, dessen frühere Lebensgefährtin beteiligt ist. -/
 def beispielEx : Lage := ⟨.sachentscheidung, false, angehoerig .lebensgemeinschaft false, false, .nein, false⟩
 
 example : befangen beispielEx ⟨2027, 3, 16⟩ = some .ja ∧ befangen { beispielEx with anlass := .wahl } ⟨2027, 3, 16⟩ = some .nein ∧
@@ -205,7 +210,8 @@ example : befangen beispielEx ⟨2027, 3, 16⟩ = some .ja ∧ befangen { beispi
     befangen { beispielEx with angehoerigerBeteiligt := .nein, mitgewirktAmBescheid := true } ⟨2027, 3, 16⟩ = some .ja ∧
     befangen beispielEx ⟨2022, 12, 31⟩ = none := by decide
 
-/-- Niederschrift: Sitzung 16. März 2027, nächste Sitzung 20. April: bis 13. April rechtzeitig, danach bis 16. Mai offen. -/
+/-- Niederschrift: Sitzung 16. März 2027, nächste Sitzung 20. April: bis 13. April rechtzeitig, danach offen; die zwei Monate enden
+rechnerisch am Pfingstsonntag, 16. Mai, verschoben am 18. Mai. -/
 example : niederschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 4, 13⟩ (some ⟨2027, 4, 20⟩) = some .ja ∧
     niederschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 4, 14⟩ (some ⟨2027, 4, 20⟩) = some .offen ∧
     niederschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 5, 19⟩ (some ⟨2027, 4, 20⟩) = some .nein ∧

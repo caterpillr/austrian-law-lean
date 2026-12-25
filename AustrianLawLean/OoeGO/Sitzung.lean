@@ -146,7 +146,8 @@ def absetzbar (gesetzlichAufzunehmen vorEintritt : Bool) (stichtag : Datum) : Op
 
 /-! ## § 54 Abs 3: Verhandlungsschrift -/
 
-/-- § 54 Abs 3: Reinschrift längstens binnen vier Wochen nach der Sitzung. -/
+/-- § 54 Abs 3: Reinschrift längstens binnen vier Wochen nach der Sitzung. Geprüft ist nur die Höchstfrist, nicht
+„unverzüglich“. -/
 def reinschriftRechtzeitig (sitzung reinschrift : Datum) : Option Wertung :=
   seit beginn54 sitzung (binnenTagen sitzung reinschrift 28)
 
@@ -163,11 +164,11 @@ structure Lage where
   /-- Abs 6: nur als Angehöriger einer Berufs- oder Bevölkerungsgruppe beteiligt. -/
   nurGruppeninteresse : Wertung
 
-/-- § 64 Abs 1 und 6. -/
+/-- § 64 Abs 1 und 6. Die Ausnahme des Abs 6 greift nicht für die Bevollmächtigung nach Z 2 (Lesart). -/
 def befangen (l : Lage) (stichtag : Datum) : Option Wertung :=
   seit beginn64 stichtag <|
-    Wertung.und (Wertung.nicht l.nurGruppeninteresse)
-      (Wertung.oder l.beteiligt (Wertung.oder (Wertung.ofBool l.bevollmaechtigt) l.wichtigeGruende))
+    Wertung.oder (Wertung.ofBool l.bevollmaechtigt)
+      (Wertung.und (Wertung.nicht l.nurGruppeninteresse) (Wertung.oder l.beteiligt l.wichtigeGruende))
 
 /-- § 64 Abs 3: Ist ein anderes Kollegialorgan als der Gemeinderat wegen Befangenheit beschlussunfähig, entscheidet der
 Gemeinderat. Für den Gemeinderat selbst sagt § 64 nichts (`none`). -/
@@ -216,5 +217,11 @@ example : aufzunehmen true true ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ = some .ja �
     gemeinderatEntscheidet false true ⟨2027, 3, 16⟩ = some true ∧
     gemeinderatEntscheidet true true ⟨2027, 3, 16⟩ = none ∧
     befangen ⟨.ja, false, .nein, .nein⟩ ⟨2018, 12, 31⟩ = none := by decide +kernel
+
+/-- Grenztage: der 84. Tag nach dem Beschluss und der Tag danach; vor dem Inkrafttreten der Fassungen keine Antwort. -/
+example : abstimmungstagZulaessig true ⟨2027, 3, 1⟩ ⟨2027, 5, 24⟩ = some .ja ∧
+    abstimmungstagZulaessig true ⟨2027, 3, 1⟩ ⟨2027, 5, 25⟩ = some .nein ∧
+    abstimmungstagZulaessig true ⟨2025, 6, 30⟩ ⟨2025, 8, 15⟩ = none ∧
+    reinschriftRechtzeitig ⟨2025, 8, 31⟩ ⟨2025, 9, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.OoeGO.Sitzung

@@ -42,7 +42,7 @@ Jede Funktion nimmt den Stichtag und antwortet für einen früheren Tag mit `non
 ## Rechtsprechung
 
 VwGH 21. Mai 2015, Ra 2014/06/0024 (ECLI:AT:VWGH:2015:RA2014060024.L03): »Die Zuständigkeit zur Beschlussfassung ging daher gemäß § 29 Abs. 7 Tir GdO 2001 auf den Gemeinderat über.«
-Ebenso VwGH 8. September 2014, 2013/06/0001 (ECLI:AT:VWGH:2014:2013060001.X02), zum Gemeindevorstand. Abfrage
+Zum Fall, dass mehr als die Hälfte befangen ist, VwGH 8. September 2014, 2013/06/0001 (ECLI:AT:VWGH:2014:2013060001.X02). Abfrage
 „GdO Tir 2001 §29“ (VwGH): 10 Rechtssätze (25. Dezember 2026).
 
 ## Spannungen
@@ -71,6 +71,9 @@ mehr als die Hälfte stimmberechtigt anwesend); `vorstand_hälfte_befangen` zeig
 
 ## Nicht modelliert
 
+* § 36 Abs 3 Satz 1 (Ausschluss der Öffentlichkeit bei behördlichen Maßnahmen gegen anzeigepflichtige Krankheiten).
+* „unter Angabe der Tagesordnung“ (§ 34 Abs 1) ist Voraussetzung des Verlangens und nicht geprüft; § 46 Abs 4 Unterfertigung
+  und Übermittlung.
 * § 29 Abs 3 bis 6 (Wahrnehmung, Zweifel, Auskünfte, Bürgermeister, Gefahr im Verzug, Verfahrensrecht).
 * § 36 Abs 1 und 2 (Aufnahmen, Kundmachung) und die Beschlüsse, die entgegen § 36 nichtig sind.
 * § 46 Abs 1 bis 3 und 5 (Inhalt, Einsicht, Veröffentlichung).
@@ -112,7 +115,8 @@ def sitzungRechtzeitig (einlangen sitzung : Datum) : Option Wertung :=
 def aufzunehmen (gemeinderaete mitglieder ausschuss ausschussGroesse : Nat) (stichtag : Datum) : Option Wertung :=
   seit beginn35 stichtag <|
     Wertung.oder (pruefeZahl gemeinderaete mitglieder (mindestensEinTeil 3 gemeinderaete mitglieder))
-      (pruefeZahl ausschuss ausschussGroesse (mehrAlsHaelfte ausschuss ausschussGroesse))
+      (if ausschuss = 0 ∧ ausschussGroesse = 0 then .nein
+        else pruefeZahl ausschuss ausschussGroesse (mehrAlsHaelfte ausschuss ausschussGroesse))
 
 /-- § 35 Abs 3: Über einen nicht angekündigten Gegenstand darf nur abgestimmt werden, wenn zwei Drittel der Anwesenden die
 Dringlichkeit zuerkennen; ein Antrag auf Selbstauflösung muss in der bekannt gegebenen Tagesordnung stehen. -/
@@ -143,16 +147,17 @@ structure Lage where
   /-- Abs 2: nur als Angehöriger einer Bevölkerungs- oder Berufsgruppe berührt. -/
   nurGruppeninteresse : Wertung
 
-/-- § 29 Abs 1 und 2: ausgeschlossen von Beratung und Beschlussfassung. -/
+/-- § 29 Abs 1 und 2: ausgeschlossen von Beratung und Beschlussfassung. Die Ausnahme des Abs 2 greift nicht für die
+Bevollmächtigung nach lit b (Lesart). -/
 def befangen (l : Lage) (stichtag : Datum) : Option Wertung :=
   seit beginn29 stichtag <|
     match l.gegenstand with
     | .verordnung => .nein
     | .wahl => .nein
     | .sonstiger =>
-        Wertung.und (Wertung.nicht l.nurGruppeninteresse)
-          (Wertung.oder (Wertung.ofBool (l.selbstBeteiligt || l.bevollmaechtigt))
-            (Wertung.oder l.angehoerigerBeteiligt l.wichtigeGruende))
+        Wertung.oder (Wertung.ofBool l.bevollmaechtigt)
+          (Wertung.und (Wertung.nicht l.nurGruppeninteresse)
+            (Wertung.oder (Wertung.ofBool l.selbstBeteiligt) (Wertung.oder l.angehoerigerBeteiligt l.wichtigeGruende)))
 
 /-- § 29 Abs 7 nach dem Wortlaut: beschlussunfähig wegen Befangenheit der Mehrheit der Mitglieder. -/
 def vorstandUnfaehigWortlaut (befangene mitglieder : Nat) (stichtag : Datum) : Option Wertung :=
@@ -202,7 +207,8 @@ example : einberufungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .ja �
 
 /-- Drei von neun Gemeinderäten oder drei von fünf Ausschussmitgliedern genügen; zwei und zwei nicht. -/
 example : aufzunehmen 3 9 0 5 ⟨2027, 3, 16⟩ = some .ja ∧ aufzunehmen 2 9 3 5 ⟨2027, 3, 16⟩ = some .ja ∧
-    aufzunehmen 2 9 2 5 ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+    aufzunehmen 2 9 2 5 ⟨2027, 3, 16⟩ = some .nein ∧
+    aufzunehmen 2 9 0 0 ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
 
 /-- Zwei Drittel der Anwesenden: 10 von 15, nicht 9; Selbstauflösung nie ohne Tagesordnungspunkt. -/
 example : abstimmbar false false 10 15 ⟨2027, 3, 16⟩ = some .ja ∧ abstimmbar false false 9 15 ⟨2027, 3, 16⟩ = some .nein ∧
@@ -225,5 +231,11 @@ example : oeffentlichkeitAusschliessbar .voranschlag .ja 15 15 ⟨2027, 3, 16⟩
     niederschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 5, 14⟩ = some .ja ∧
     niederschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 5, 19⟩ = some .nein ∧
     niederschriftRechtzeitig ⟨2026, 11, 13⟩ ⟨2027, 1, 13⟩ = none := by decide +kernel
+
+/-- Grenztage: zwei Monate enden am Pfingstsonntag, dem 16. Mai 2027; vor dem Inkrafttreten der Fassung keine Antwort. -/
+example : niederschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 5, 16⟩ = some .ja ∧
+    niederschriftRechtzeitig ⟨2027, 3, 16⟩ ⟨2027, 5, 18⟩ = some .offen ∧
+    vorstandUnfaehig 2 4 ⟨2019, 7, 11⟩ = none ∧
+    einberufungRechtzeitig ⟨2012, 2, 1⟩ ⟨2012, 2, 8⟩ = none := by decide +kernel
 
 end AustrianLawLean.TirGO.Sitzung

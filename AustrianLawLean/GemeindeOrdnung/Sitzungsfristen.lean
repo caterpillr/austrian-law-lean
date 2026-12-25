@@ -22,6 +22,7 @@ Stichtag antworten die Funktionen mit `none`.
 * **Wochen und Tage.** Eine Woche zählt sieben Tage nach dem auslösenden Tag, ein Monat bis zum Tag mit derselben Zahl
   (`Datum.plusMonate`).
 * Tage vor dem Jahr 2000 rechnet das Modell nicht (`offen`).
+* Eine Handlung vor dem auslösenden Ereignis beurteilt das Modell nicht (`offen`).
 -/
 
 namespace AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
@@ -36,11 +37,11 @@ def seit {α : Type} (beginn stichtag : Datum) (x : α) : Option α :=
 
 /-- Frist in Tagen nach einem Ereignis: rechtzeitig bis zum rechnerischen Ende, verspätet nach dem verschobenen Ende. -/
 def binnenTagen (ereignis handlung : Datum) (n : Nat) : Wertung :=
-  if ereignis.jahr < 2000 then .offen else rechtzeitigMitOderOhneVerschiebung (ereignis.plusTage n) handlung
+  if ereignis.jahr < 2000 ∨ Datum.lt handlung ereignis then .offen else rechtzeitigMitOderOhneVerschiebung (ereignis.plusTage n) handlung
 
 /-- Frist in Monaten nach einem Ereignis, sonst wie `binnenTagen`. -/
 def binnenMonaten (ereignis handlung : Datum) (n : Nat) : Wertung :=
-  if ereignis.jahr < 2000 then .offen else rechtzeitigMitOderOhneVerschiebung (ereignis.plusMonate n) handlung
+  if ereignis.jahr < 2000 ∨ Datum.lt handlung ereignis then .offen else rechtzeitigMitOderOhneVerschiebung (ereignis.plusMonate n) handlung
 
 /-- „Spätestens `n` Tage vor dem Tag der Sitzung“: ja bis zum vorangehenden Werktag des rechnerischen Tages, nein nach dem
 rechnerischen Tag, dazwischen offen. -/
