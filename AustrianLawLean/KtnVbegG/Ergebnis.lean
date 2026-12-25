@@ -100,16 +100,17 @@ def landesanteilDrittel : Kostenart → Nat
 example : landesanteilDrittel .papierUndAnwendung = 3 ∧ landesanteilDrittel .sonstige = 1 := by decide
 
 /-- § 19 Abs 3 Satz 1: Ersatz binnen acht Wochen nach Durchführung. Rechnerisch der 56. Tag; fällt er auf einen freien Tag, bleibt es bis zum
-    nächsten Werktag offen (Lesart, ob § 33 Abs 2 AVG gilt). -/
+    nächsten Werktag offen (Lesart, ob § 33 Abs 2 AVG gilt). Vor dem 1. Juli 2025 (altes Gesetz) `offen`. -/
 def ersatzRechtzeitig (durchfuehrung zahlung : Datum) : Wertung :=
-  Fristende.rechtzeitigMitOderOhneVerschiebung (durchfuehrung.plusTage 56) zahlung
+  if Datum.le geltungsbeginn durchfuehrung then Fristende.rechtzeitigMitOderOhneVerschiebung (durchfuehrung.plusTage 56) zahlung
+  else .offen
 
 /-- Durchführung am 1. März 2027: letzter Tag 26. April (Montag); eine Zahlung danach ist verspätet. Ende am Samstag (Durchführung 6. März,
     Ende 1. Mai 2027): bis Montag offen. Ende am Feiertag (Durchführung 11. März, Ende 6. Mai 2027, Christi Himmelfahrt): am 7. Mai offen. -/
 theorem ersatz_grenze :
     ersatzRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ ersatzRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein ∧
     ersatzRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ = .offen ∧ ersatzRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 5, 4⟩ = .nein ∧
-    ersatzRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 5, 7⟩ = .offen ∧ ersatzRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 5, 8⟩ = .nein := by
+    ersatzRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 5, 7⟩ = .offen ∧ ersatzRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 5, 8⟩ = .nein ∧ ersatzRechtzeitig ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.KtnVbegG.Ergebnis

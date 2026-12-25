@@ -124,16 +124,18 @@ theorem mindestoeffnung_grenzen :
   decide
 
 /-- § 11 Abs 1: Die Kundmachung der Orte und Stunden erfolgt spätestens sechs Wochen vor Beginn des Eintragungszeitraums. Zurückgerechnete
-    Frist: Fällt der rechnerische Tag auf einen Sonn- oder Feiertag, ist zwischen ihm und dem vorangehenden Werktag `offen`. -/
+    Frist: Fällt der rechnerische Tag auf einen Sonn- oder Feiertag, ist zwischen ihm und dem vorangehenden Werktag `offen`; vor dem 1. Juli 2025 (altes Gesetz) ist alles `offen`. -/
 def kundmachungRechtzeitig (kundmachung beginn : Datum) : Wertung :=
-  (Fristfunktion.rueckwaerts.ende argKalender (beginn.toTag - 42)).rechtzeitig kundmachung.toTag
+  if Datum.le geltungsbeginn beginn then
+    (Fristfunktion.rueckwaerts.ende argKalender (beginn.toTag - 42)).rechtzeitig kundmachung.toTag
+  else .offen
 
 /-- Beginn Freitag, 15. Oktober 2027: spätestens am 3. September. Beginn Donnerstag, 8. Juli 2027: der 42. Tag davor ist Fronleichnam
     (27. Mai); am 26. ja, am 27. offen, am 28. nein. -/
 theorem kundmachung_grenze :
     kundmachungRechtzeitig ⟨2027, 9, 3⟩ ⟨2027, 10, 15⟩ = .ja ∧ kundmachungRechtzeitig ⟨2027, 9, 4⟩ ⟨2027, 10, 15⟩ = .nein ∧
     kundmachungRechtzeitig ⟨2027, 5, 26⟩ ⟨2027, 7, 8⟩ = .ja ∧ kundmachungRechtzeitig ⟨2027, 5, 27⟩ ⟨2027, 7, 8⟩ = .offen ∧
-    kundmachungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 7, 8⟩ = .nein := by
+    kundmachungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 7, 8⟩ = .nein ∧ kundmachungRechtzeitig ⟨2025, 5, 1⟩ ⟨2025, 6, 30⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.KtnVbegG.Eintragung
