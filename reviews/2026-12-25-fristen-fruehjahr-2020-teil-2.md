@@ -145,3 +145,7 @@ Abgefragt am 25. Dezember 2026, Justiz, Volltexte: »2. COVID-19-JuBG Insolvenzv
 * Module mit „nein, offen“ in der Tabelle: ihre Fristen aus dem Frühjahr 2020 sind weiterhin ohne Hemmung gerechnet.
 * Die Verordnungsermächtigung des § 8 1. JuBG (keine verlängernde Verordnung gefunden, aus dem ersten Bericht übernommen).
 * Sondervorschriften für das Disziplinarverfahren der NO.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `b92d8fc64`: alle Spalten 0, Negativkontrollen nicht gelaufen (kein Prüfcode geändert).
