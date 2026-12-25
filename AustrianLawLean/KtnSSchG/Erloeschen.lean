@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Kärntner Schischulgesetz: Zurücknahme und Erlöschen der Bewilligung (§§ 7 Abs 5 und 6, 13)
+# Kärntner Schischulgesetz: Zurücknahme und Erlöschen der Bewilligung (§§ 7 Abs 5, 13)
 
 Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 25. Dezember 2026, Gesetzesnummer 10000216. Dokumentnummern: § 7
 `LKT40016792` (ab 9. 8. 2022), § 13 `LKT12004192` (ab 11. 6. 2010).
@@ -17,6 +17,11 @@ Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 25. Dezember 2026, Geset
 
 `zuruecknahme`, `verzichtWirksam` und `absehen` geben für einen Tag vor dem 11. Juni 2010 (§ 13) `none` aus, `todErlischt`
 vor dem 9. August 2022 (§ 7). Die früheren Fassungen sind nicht gelesen.
+
+## Rechtsprechung
+
+Abfrage im RIS am 25. Dezember 2026 (Normsuche ‚SchischulG Krnt‘ bei Vwgh, Lvwg und Justiz): keine Entscheidung zu den hier
+modellierten Bestimmungen in der geltenden Fassung.
 
 ## Befunde
 
@@ -55,25 +60,32 @@ structure Gruende where
   maengelNichtBehoben : Bool
   /-- lit e: wiederholt wegen Übertretung bestraft. -/
   wiederholtBestraft : Wertung
-  /-- lit f: Tag der Erteilung, wenn der Betrieb noch nie aufgenommen wurde; `none`, wenn er aufgenommen ist. -/
-  nieAufgenommenSeit : Option Datum
+  /-- lit f: Tag der Erteilung der Bewilligung. -/
+  erteilt : Datum
+  /-- lit f: Tag der Aufnahme des Betriebs; `none`: noch nicht aufgenommen. -/
+  aufgenommen : Option Datum
   /-- lit f: aufeinanderfolgende volle Jahre der Aussetzung. -/
   ausgesetzteJahre : Nat
 
 /-- § 13 Abs 1 lit f: nicht innerhalb eines Jahres ab der Erteilung aufgenommen (**Lesart:** das Jahr endet am Jahrestag) oder
-    durch zwei aufeinanderfolgende Jahre ausgesetzt. -/
-def betriebRuht (tag : Datum) (g : Gruende) : Bool :=
-  (match g.nieAufgenommenSeit with
-    | some erteilt => Datum.lt (erteilt.plusJahre 1) tag
-    | none => false) || decide (2 ≤ g.ausgesetzteJahre)
+    durch zwei aufeinanderfolgende Jahre ausgesetzt. Wurde erst nach dem Jahr aufgenommen, ist offen, ob das noch zur
+    Zurücknahme führt. -/
+def betriebRuht (tag : Datum) (g : Gruende) : Wertung :=
+  let aufnahme : Wertung :=
+    match g.aufgenommen with
+    | some a => if Datum.le a (g.erteilt.plusJahre 1) then nein else offen
+    | none => if Datum.lt (g.erteilt.plusJahre 1) tag then ja else nein
+  oder aufnahme (ofBool (decide (2 ≤ g.ausgesetzteJahre)))
 
 /-- § 13 Abs 1: Ist die Bewilligung zurückzunehmen? `voraussetzungFehlt` umfasst nicht den Eignungsverlust, von dem nach Abs 2
-    abzusehen ist (`absehen`). `none` vor dem 11. 6. 2010. -/
+    abzusehen ist (`absehen`). Bewilligungen, die bei Inkrafttreten der Novelle LGBl Nr 34/2010 in Gebieten bestanden, die
+    kein Schigebiet sind, bleiben aufrecht, solange die sonstigen Voraussetzungen vorliegen (Art II Abs 6): Dann ist das
+    Fehlen des Schigebiets keine fehlende Voraussetzung. `none` vor dem 11. 6. 2010. -/
 def zuruecknahme (tag : Datum) (g : Gruende) : Option Wertung :=
   if Datum.lt tag ⟨2010, 6, 11⟩ then none
   else some <|
     oder g.voraussetzungFehlt (oder (ofBool g.keinNachfolger) (oder g.schwererVerstoss (oder g.nichtPersoenlich
-      (oder (ofBool g.fortbildungFehlt) (oder (ofBool g.maengelNichtBehoben) (oder g.wiederholtBestraft (ofBool (betriebRuht tag g))))))))
+      (oder (ofBool g.fortbildungFehlt) (oder (ofBool g.maengelNichtBehoben) (oder g.wiederholtBestraft (betriebRuht tag g)))))))
 
 /-- § 13 Abs 2: Ist trotz fehlender körperlicher oder gesundheitlicher Eignung von der Zurücknahme abzusehen? Nur unter 65 und
     wenn die Leitung ohne Nachteile möglich ist. `none` vor dem 11. 6. 2010. -/
@@ -96,7 +108,7 @@ def todErlischt (tag : Datum) : Option Bool :=
 /-! ## Sätze und Beispiele -/
 
 /-- Muster: kein Grund. -/
-def musterGruende : Gruende := ⟨nein, false, nein, nein, false, false, nein, none, 0⟩
+def musterGruende : Gruende := ⟨nein, false, nein, nein, false, false, nein, ⟨2015, 1, 1⟩, some ⟨2015, 12, 1⟩, 0⟩
 
 /-- Unter 65 ist abzusehen, ab dem 65. Geburtstag nicht. -/
 theorem ktn_absehen_grenze :
@@ -109,8 +121,10 @@ theorem ktn_aussetzen_grenze :
     zuruecknahme ⟨2026, 1, 1⟩ musterGruende = some nein ∧
     zuruecknahme ⟨2026, 1, 1⟩ { musterGruende with ausgesetzteJahre := 1 } = some nein ∧
     zuruecknahme ⟨2026, 1, 1⟩ { musterGruende with ausgesetzteJahre := 2 } = some ja ∧
-    zuruecknahme ⟨2026, 1, 1⟩ { musterGruende with nieAufgenommenSeit := some ⟨2025, 1, 1⟩ } = some nein ∧
-    zuruecknahme ⟨2026, 1, 2⟩ { musterGruende with nieAufgenommenSeit := some ⟨2025, 1, 1⟩ } = some ja ∧
+    zuruecknahme ⟨2026, 1, 1⟩ { musterGruende with erteilt := ⟨2025, 1, 1⟩, aufgenommen := none } = some nein ∧
+    zuruecknahme ⟨2026, 1, 2⟩ { musterGruende with erteilt := ⟨2025, 1, 1⟩, aufgenommen := none } = some ja ∧
+    zuruecknahme ⟨2026, 1, 1⟩ { musterGruende with aufgenommen := some ⟨2016, 1, 1⟩ } = some nein ∧
+    zuruecknahme ⟨2026, 1, 1⟩ { musterGruende with aufgenommen := some ⟨2016, 1, 2⟩ } = some offen ∧
     zuruecknahme ⟨2026, 1, 1⟩ { musterGruende with maengelNichtBehoben := true } = some ja ∧
     zuruecknahme ⟨2026, 1, 1⟩ { musterGruende with fortbildungFehlt := true } = some ja ∧
     zuruecknahme ⟨2026, 1, 1⟩ { musterGruende with schwererVerstoss := offen } = some offen ∧

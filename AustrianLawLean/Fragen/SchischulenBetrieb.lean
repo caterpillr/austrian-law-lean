@@ -50,12 +50,13 @@ theorem frage_kaernten_eignung :
   decide +kernel
 
 open AustrianLawLean.SbgSSchG.Befugnis in
-/-- **Frage:** Ein Salzburger Jugendverein lässt ein Mitglied, das am Tag des Unterrichts 19 wird, gegen Entgelt andere
-    Mitglieder unterrichten. Ist das als Jugendorganisation ausgenommen?
-    **Antwort:** Nein. Ausgenommen sind nur Mitglieder unter neunzehn Jahren (§ 3 Abs 2 lit d SSchG). Andere Ausnahmen sind
-    damit nicht geprüft. -/
+/-- **Frage:** Ein Salzburger Jugendverein unterrichtet gegen Entgelt eines seiner Mitglieder, das an diesem Tag 19 wird. Ist
+    das noch als Jugendorganisation ausgenommen?
+    **Antwort:** Nein. Ausgenommen ist der Unterricht für Mitglieder bis zum vollendeten 19. Lebensjahr (§ 3 Abs 2 lit d
+    SSchG); am 19. Geburtstag ist es vollendet. Andere Ausnahmen sind damit nicht geprüft. -/
 theorem frage_salzburg_jugend :
-    ausnahmeErfuellt ⟨2026, 12, 25⟩ (.jugendorganisation true ⟨2007, 12, 25⟩) = AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
+    ausnahmeErfuellt ⟨2026, 12, 25⟩ (.jugendorganisation true true ⟨2007, 12, 25⟩) =
+      AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
   decide +kernel
 
 open AustrianLawLean.SbgSSchG.Betrieb in

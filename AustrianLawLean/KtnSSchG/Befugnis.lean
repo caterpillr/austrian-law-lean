@@ -19,21 +19,26 @@ früheren Fassungen sind nicht gelesen.
 
 ## Rechtsprechung
 
-Abfrage im RIS am 25. Dezember 2026 (Normsuche ‚Kärntner Schischulgesetz‘ §§ 2, 13 und 15 bei Vwgh, Vfgh, Lvwg): keine Treffer.
+Abfrage im RIS am 25. Dezember 2026 (Normsuche ‚SchischulG Krnt‘ bei Vwgh, Lvwg und Justiz).
+
+* LVwG Kärnten KUVS-1926/8/2013, 17. 7. 2014 (ECLI:AT:LVWGKA:2014:KUVS.1926.8.2013), zum Verein nach § 2 Abs 1 lit d: Eine
+  Aufwandsentschädigung von 10 Euro je Tag war dort kein den Aufwand übersteigendes Entgelt. Im Modell ist das die Eingabe
+  `keinUeberschuss`; ein allgemeiner Betrag folgt daraus nicht.
+* Die Rechtssätze des VwGH betreffen ältere Fassungen oder andere Gesetze (etwa 2004/09/0135 zur Ausländerbeschäftigung).
 Zu § 1 siehe `KtnSSchG.Schischulbewilligung`.
 
 ## Befunde
 
 * **Eine Spende für Unterricht ist Entgelt (`ktn_entgelt_grenze`):** auch freiwillige Leistungen; der Ersatz echter Auslagen
   nicht, außer wenn er die Unterweisung selbst abgilt.
-* **Die 14 und 28 Tage sind nur eine Vermutung (`ktn_dienstleistung_grenze`):** Werden sie eingehalten, liegt die
+* **Die 14 und 28 Tage sind ein hinreichendes Regelbeispiel (`ktn_dienstleistung_grenze`):** Werden sie eingehalten, liegt die
   Dienstleistungsfreiheit vor; wird eine überschritten, ist das Ergebnis `offen`, nicht `nein`.
 
 ## Nicht modelliert
 
 * § 1 Abs 2 bis 5 (Anspruch auf Bewilligung in `KtnSSchG.Schischulbewilligung`; Standorte und Schigebiet, Interessenverband),
-  § 1a Abs 1 und 2 (Gleichstellung), § 2 Abs 3 bis 4 (Auskunftspflicht und Pflichten der Ausgenommenen; die Auskunftspflicht
-  ist als Eingabe `angezeigt` in `KtnSSchG.Strafen` mittelbar), § 2a (Dienstleistungsfreiheit im Einzelnen).
+  § 1a Abs 1 und 2 (Gleichstellung), § 2 Abs 3 bis 4 (Auskunftspflicht und Pflichten der Ausgenommenen; den Strafrahmen nennt
+  `KtnSSchG.Strafen`), § 2a (Dienstleistungsfreiheit im Einzelnen).
 * Ob eine ausländische Schule mit inländischen Einrichtungen vergleichbar ist (§ 2 Abs 1 lit b): Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
@@ -71,8 +76,8 @@ inductive Ausnahme where
   | schuleOderUni
   /-- lit c: Ausbildung einer Körperschaft öffentlichen Rechts in ihrem Aufgabenbereich. -/
   | koerperschaft
-  /-- lit d: Verein im satzungsgemäßen Zweck, `nurMitglieder` (Lehrende und Lernende) und kein den Aufwand übersteigendes Entgelt. -/
-  | verein (satzungsgemaess nurMitglieder keinUeberschuss : Bool)
+  /-- lit d: Jugendorganisation, Sportverein oder alpiner Verein (`jugendSportOderAlpin`) im satzungsgemäßen Zweck, `nurMitglieder` (Lehrende und Lernende) und kein den Aufwand übersteigendes Entgelt. -/
+  | verein (jugendSportOderAlpin satzungsgemaess nurMitglieder keinUeberschuss : Bool)
   /-- lit e: Trainingskurse von Nationalmannschaften, Kadern und wettkampfmäßige Kurse von Schivereinen. -/
   | training
   /-- § 2a: Ausübung im Rahmen der Dienstleistungsfreiheit (nach dem K-BQAG, hier nicht modelliert). -/
@@ -84,7 +89,7 @@ inductive Ausnahme where
 /-- § 2 Abs 1: Gilt das Gesetz für diese Schilehrtätigkeit nicht? -/
 def ausgenommen : Ausnahme → Bool
   | .dienst | .schuleOderUni | .koerperschaft | .training => true
-  | .verein satzung mitglieder keinUeberschuss => satzung && mitglieder && keinUeberschuss
+  | .verein art satzung mitglieder keinUeberschuss => art && satzung && mitglieder && keinUeberschuss
   | .dienstleistungsfreiheit | .keine => false
 
 /-- §§ 1, 2: Braucht die selbständige Schilehrtätigkeit eine Bewilligung? `none` vor dem 9. 8. 2022 und für
@@ -112,12 +117,13 @@ theorem ktn_entgelt_grenze :
     bewilligungNoetig ⟨2022, 8, 9⟩ .geldOderSache .keine = some true := by
   decide
 
-/-- Der Verein ist nur mit allen drei Voraussetzungen ausgenommen. -/
+/-- Der Verein ist nur mit allen vier Voraussetzungen ausgenommen. -/
 theorem ktn_verein_beispiele :
-    bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache (.verein true true true) = some false ∧
-    bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache (.verein true false true) = some true ∧
-    bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache (.verein true true false) = some true ∧
-    bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache (.verein false true true) = some true ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache (.verein true true true true) = some false ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache (.verein true true false true) = some true ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache (.verein true true true false) = some true ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache (.verein true false true true) = some true ∧
+    bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache (.verein false true true true) = some true ∧
     bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache .dienst = some false ∧
     bewilligungNoetig ⟨2026, 1, 1⟩ .geldOderSache .dienstleistungsfreiheit = none := by
   decide

@@ -15,15 +15,21 @@ Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 25. Dezember 2026, Geset
 `strafrahmen` gibt für eine Tat vor dem 1. Jänner 2014 `none` aus (§ 1 Abs 2 VStG). Die früheren Fassungen und die
 Übergangsbestimmungen der Anlage 1 zu § 15 (LGBl Nr 4/2007) betreffen Taten davor.
 
+## Rechtsprechung
+
+Abfrage im RIS am 25. Dezember 2026 (Normsuche ‚SchischulG Krnt‘ bei Vwgh, Lvwg und Justiz): keine Entscheidung zu den hier
+modellierten Bestimmungen in der geltenden Fassung.
+
 ## Befunde
 
 * **Drei Höchststrafen (`ktn_strafe_hoehe`):** 10.000 Euro für unbefugten Unterricht, 5.000 für die Auskunfts- und
-  Aufforderungsfälle, 3.000 für die Pflichten des Inhabers und der Lehrkräfte. Jeder Tatbestand tritt hinter eine strengere
+  Aufforderungsfälle, 3.000 für die Pflichten der Ausgenommenen, des Inhabers und der Lehrkräfte und für unbefugt geführte Bezeichnungen. Jeder Tatbestand tritt hinter eine strengere
   andere Verwaltungsstrafe zurück.
 
 ## Nicht modelliert
 
-* Verjährung nach § 31 VStG (ein Jahr), Strafbemessung, Aufsichtsorgane (§§ 16 bis 20).
+* Verjährung nach § 31 VStG (ein Jahr), Strafbemessung, Aufsichtsorgane (§§ 16 bis 20; die Auskunft binnen zwei Wochen nach
+  § 19 Abs 2 steht nur als Tatbestand in Abs 1 lit c).
 
 Keine Rechtsauskunft. Siehe README.
 -/
