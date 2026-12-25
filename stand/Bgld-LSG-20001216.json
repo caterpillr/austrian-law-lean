@@ -1,0 +1,65 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001216",
+  "indizes": [
+    "4020 Sicherheitspolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. LSG",
+      "gesetzesnummer": "20001216",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40020807",
+      "hash": "sha256:0c5afc321667042657dab1319cf6ba8a99ef16a477fc3fb09a61d0496ab533ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLSG/Hundehaltung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LSG",
+      "gesetzesnummer": "20001216",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40020810",
+      "hash": "sha256:2e1ee6d4f8da68d56800b474622821221a8a2792759e0bfc4b52ca70011df17b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLSG/Hundehaltung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LSG",
+      "gesetzesnummer": "20001216",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40020813",
+      "hash": "sha256:28c7d750a253a40eb24f48142f81cc6137fd26c95a243abde8cdd180c9b0f33a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLSG/Hundehaltung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LSG",
+      "gesetzesnummer": "20001216",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40020817",
+      "hash": "sha256:5d65d7d2d139bbb545961570de2482caecdd84b1d3db8888a94985d3c28597b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldLSG/Hundehaltung.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

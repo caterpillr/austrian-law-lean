@@ -2,12 +2,14 @@
 # NÖ Hundehaltegesetz: Sachkunde, Haftpflicht, Führen von Hunden und Strafen (§§ 4, 8, 10)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Landesrecht Niederösterreich, Gesetzesnummer
-20000995). § 4 (`LNO40062823`), § 8 (`LNO40043939`), § 10 (`LNO40062832`).
+`20000995`). § 4 (`LNO40062823`), § 8 (`LNO40043939`), § 10 (`LNO40062832`).
 
 Zitate:
 * **§ 4 Abs 1 Z 5 und 6:** „Nachweis der erforderlichen Sachkunde: a) für alle Hunde die allgemeine
   Sachkunde gemäß Abs. 4 und b) zusätzlich für Hunde gemäß § 2 und § 3 die erweiterte Sachkunde gemäß
   Abs. 6 zur Haltung dieser Hunde 6. Nachweis einer ausreichenden Haftpflichtversicherung“.
+* **§ 4 Abs 1 Satz 1:** „Das Halten von Hunden ist vom Hundehalter oder der Hundehalterin bei der
+  Gemeinde, in der der Hund gehalten wird oder gehalten werden soll, unverzüglich zu melden.“
 * **§ 4 Abs 3 und 5:** „Wenn der Nachweis der allgemeinen Sachkunde (Abs. 1 Z 5 lit. a) nicht bereits bei
   der Meldung erbracht werden kann, ist er binnen sechs Monaten ab diesem Zeitpunkt der Gemeinde
   vorzulegen.“ und „Wenn der Nachweis der erweiterten Sachkunde (Abs. 1 Z 5 lit. b) nicht bereits bei
@@ -113,6 +115,15 @@ def mindestsumme : Nat := 72500000
 /-- § 4 Abs 8: Der Nachweis ist gegeben, wenn die Versicherungssumme mindestens 725 000 Euro pro Hund
     beträgt. -/
 def haftpflichtGenuegt (summeCent : Nat) : Bool := mindestsumme ≤ summeCent
+
+/-- § 4 Abs 1: Wann das Halten zu melden ist. -/
+inductive Meldefrist where
+  /-- Ohne schuldhaftes Zögern, ohne Frist in Tagen. -/
+  | unverzueglich
+  deriving DecidableEq, Repr
+
+/-- § 4 Abs 1 Satz 1: Die Meldung ist unverzüglich zu machen (kein Mindestalter des Hundes im Wortlaut). -/
+def meldefrist : Meldefrist := .unverzueglich
 
 /-- § 4 Abs 4: Stunden der allgemeinen Sachkunde (eine Stunde Tierarzt, zwei Stunden fachkundige
     Person). -/

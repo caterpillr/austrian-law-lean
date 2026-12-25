@@ -68,7 +68,7 @@ Zitate (Wortlaut RIS):
 
 ## Nicht modelliert
 
-* Mindestalter des Hundes (Burgenland: unter 6 Wochen befreit; Kärnten, Niederösterreich, Steiermark und Tirol: über drei Monate alt), Halter und Gesamtschuld, Fälligkeitstage (Burgenland Jänner, Kärnten 15. Februar, Niederösterreich 15. Februar, Oberösterreich 31. März, Steiermark 15. April), Anmeldefristen (Burgenland zwei Wochen, Kärnten ein Monat, Steiermark vier Wochen), Anrechnung bei Ersatzhunden, Hundemarke, Strafen.
+* Halter und Gesamtschuld, Fälligkeitstage (Burgenland Jänner, Kärnten 15. Februar, Niederösterreich 15. Februar, Oberösterreich 31. März, Steiermark 15. April), die Anmeldefrist im Burgenland (zwei Wochen, siehe `BgldLSG.Hundehaltung`), Anrechnung bei Ersatzhunden, Hundemarke, Strafen.
 * Die Verordnungen der Gemeinden, die Befreiungen durch Verordnung (Kärnten § 6), die Halbierung für Wachhunde im Burgenland (§ 2 Abs 4), Zuchtbegünstigung (Steiermark § 5 Abs 1 und 2), Aliquotierung nach Verordnung (Oberösterreich § 17 Abs 3), die Unterscheidung der einzelnen Nutzhundearten (in der Steiermark gilt der Jagdhund als Nutzhund, siehe `Art.nutzhund`).
 * Wien ist ein eigenes Modul (`HAG.Hundeabgabe`).
 
@@ -81,6 +81,30 @@ namespace AustrianLawLean.GemeindeAbg.Hundeabgabe
 
 /-- Das Land (wie beim Wohnbauförderungsbeitrag, `WFBG.Wohnbaufoerderungsbeitrag.Land`). -/
 abbrev Land := WFBG.Wohnbaufoerderungsbeitrag.Land
+
+/-- Ab welchem Alter des Hundes die Abgabe anfällt. -/
+inductive Alter where
+  /-- Ab so vielen Wochen (jüngere Hunde sind befreit). -/
+  | abWochen (n : Nat)
+  /-- Erst bei mehr als so vielen Monaten. -/
+  | ueberMonate (n : Nat)
+  /-- Im gelesenen Landesgesetz kein Alter genannt. -/
+  | nichtGenannt
+  deriving DecidableEq, Repr
+
+/-- Das Alter des Hundes je Land (Burgenland § 3 Z 1: befreit „Hunde unter 6 Wochen“; Kärnten,
+    Niederösterreich, Steiermark und Tirol: über drei Monate; Oberösterreich §§ 15 bis 17 nennen keines;
+    Wien: `HAG.Hundeabgabe`; Salzburg und Vorarlberg: kein Landesgesetz gefunden). -/
+def alterAbgabe : Land → Alter
+  | .burgenland => .abWochen 6
+  | .kaernten | .niederoesterreich | .steiermark | .tirol => .ueberMonate 3
+  | .oberoesterreich | .salzburg | .vorarlberg | .wien => .nichtGenannt
+
+/-- Steiermark § 11: Meldefrist zur Abgabe in Wochen. -/
+def steiermarkMeldefristWochen : Nat := 4
+
+/-- Kärnten § 9 Abs 1 K-HAG: Meldefrist zur Abgabe in Monaten. -/
+def kaerntenMeldefristMonate : Nat := 1
 
 /-- Die Art des Hundes für den Rahmen der Abgabe. -/
 inductive Art where

@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000064",
+  "indizes": [
+    "27 Bundespolizei und Bundesgendarmerie"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LSiG",
+      "gesetzesnummer": "10000064",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40004491",
+      "hash": "sha256:0de4c677c2adeef5c171dcaf74d1d2960d25cca8a79cee42421121c586100d91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnLSiG/Hundehaltung.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

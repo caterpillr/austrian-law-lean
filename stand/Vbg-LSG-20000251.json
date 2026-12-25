@@ -1,0 +1,23 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000251",
+  "indizes": [
+    "20 Sicherheitspolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. LSG",
+      "gesetzesnummer": "20000251",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40003455",
+      "hash": "sha256:b064e379ab3ed16363ebd8d39378859a111b9c1455ded2ccd3b46365ab26cbe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgLSG/Hundehaltung.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}
