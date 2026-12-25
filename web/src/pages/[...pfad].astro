@@ -21,7 +21,7 @@ export const getStaticPaths = (async () => {
 
 const { seite } = Astro.props;
 ---
-<Seite titel={seite.titel} aktuell={seite.aktuell}>{seite.teile
+<Seite titel={seite.titel} aktuell={seite.aktuell} seite={seite.pfad}>{seite.teile
   ? seite.teile.map((t) => ('html' in t ? <Fragment set:html={t.html} />
     : 'tabelle' in t ? <Tabelle {...t.tabelle} />
     : 'karten' in t ? <Karten {...t.karten} />
