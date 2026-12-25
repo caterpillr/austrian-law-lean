@@ -28,9 +28,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 254 (0); Suchworte ‚Zweigniederlassung ausländische Gesellschaft ständiger Vertreter‘ in Rechtssätzen (0) und Entscheidungstexten (6). VwGH und VfGH: nicht abgefragt.
+Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 254 (0); Suchworte ‚Zweigniederlassung ausländische Gesellschaft ständiger Vertreter‘ in Rechtssätzen (0) und Entscheidungstexten (6). VwGH (25. Dezember 2026): ein Rechtssatz zu § 254 Abs 2; VfGH: keine Treffer.
 
-* OGH 6 Ob 232/24x (28. Jänner 2026, gelesen) betrifft die inländische Zweigniederlassung einer ausländischen GmbH (§ 107 GmbHG, §§ 11 und 12 UGB): Anmeldung und Musterzeichnungen sind nach österreichischem Recht öffentlich zu beglaubigen. Zu § 254 AktG selbst wurde nichts gefunden.
+* OGH 6 Ob 232/24x (28. Jänner 2026, gelesen) betrifft die inländische Zweigniederlassung einer ausländischen GmbH (§ 107 GmbHG, §§ 11 und 12 UGB): Anmeldung und Musterzeichnungen sind nach österreichischem Recht öffentlich zu beglaubigen. Zu § 254 AktG selbst wurde beim OGH nichts gefunden.
+* VwGH Ra 2014/05/0002 (16. März 2016) zu § 254 Abs 2: Der ständige Vertreter entspricht inhaltlich einer Filialprokura mit Liegenschaftsklausel und ist kein Organ (Inhalt nach dem Review vom 25. Dezember 2026). Ändert kein gerechnetes Ergebnis.
 
 ## Spannungen
 
@@ -43,7 +44,7 @@ Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 254 (0); Suchworte �
 
 * **Anmeldung (`anmeldepflicht254`):** Hat eine Gesellschaft mit Sitz im Ausland eine Zweigniederlassung in Österreich (eine Filiale ohne eigene Rechtspersönlichkeit), muss der Vorstand sie zum Firmenbuch anmelden.
 * **Vertreter im Inland (`bestellpflicht254`):** Nur Gesellschaften, deren Personalstatut (das Recht, nach dem sich die Gesellschaft als solche richtet) **nicht** aus der EU oder dem EWR stammt, **müssen** eine Person mit gewöhnlichem Aufenthalt in Österreich als ständigen Vertreter bestellen. Gesellschaften aus der EU und dem EWR **können** das.
-* **Wie bei der GmbH:** Abs 2 ist wortgleich mit § 107 Abs 2 GmbHG; das Ergebnis ist dasselbe (`bestellpflicht254_wie_107`).
+* **Wie bei der GmbH:** Abs 2 ist inhaltsgleich mit § 107 Abs 2 GmbHG (er nennt zusätzlich das IPR-Gesetz beim Personalstatut); das Ergebnis ist dasselbe (`bestellpflicht254_wie_107`). Anmelden darf der Vertreter wie dort, nur nicht die erste Anmeldung (`anmeldebefugt254_wie_107`).
 * **Beschränkung (`beschraenkung254`):** Dritten gegenüber wirkt eine Beschränkung der Vertretungsmacht nicht.
 
 **Annahmen:** (1) Die Rechtsprechung des EuGH zur Niederlassungsfreiheit trifft keine konkrete Stelle dieses Paragraphen und ist nicht gerechnet. (2) Das Personalstatut ist Eingabe (§ 10 IPRG).
@@ -52,14 +53,13 @@ Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 254 (0); Suchworte �
 
 * @nicht-modelliert p254/abs4/satz1: Verweis auf § 12 Abs 2 UGB für die Anmeldung; die Firmenbuchführung steht in den Modulen zum UGB.
 * @nicht-modelliert p254/abs4/satz2: Aufnahme der Festsetzungen nach § 10 Abs 4, §§ 17 und 18 zweiter Satz; Verweis ohne eigene Voraussetzung.
-* @nicht-modelliert p254/abs5/satz1: Eintragung der Angaben nach § 12 Abs 3 UGB, § 32 und §§ 3, 5 FBG; Aufzählung durch Verweis.
 * @nicht-modelliert p254/abs7/satz2: Verweis auf § 12 Abs 4 UGB.
 * @nicht-modelliert p254/abs8: Abwicklung der Geschäfte der Zweigniederlassung sinngemäß wie bei Aktiengesellschaften; Verweis ohne eigene Voraussetzung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 254 AktG | `bestellpflicht254_wie_107`, `anmeldebefugnis254_beispiele`, `vertreterangaben254_beispiele`
+-- Modultabelle: § 254 AktG | `bestellpflicht254_wie_107`, `anmeldebefugt254_wie_107`, `anmeldebefugnis254_beispiele`, `vertreterangaben254_beispiele`
 
 namespace AustrianLawLean.AktG.Zweigniederlassung254
 
@@ -69,7 +69,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (notwendigeBedingung)
 open AustrianLawLean.AktG.GruenderFirma (seit)
 open AustrianLawLean.GmbHG.AuslaendischeGesellschaften107 (Personalstatut107 Vertretung107 Beschraenkung107 LesartGesamt107 bestellpflichtNach107
-  bestellpflicht107 beschraenkung107)
+  bestellpflicht107 beschraenkung107 Ereignis107 anmeldepflicht107Abs6 anmeldebefugt107)
 
 /-- Inkrafttreten der heutigen Fassung. -/
 def ab254 : Datum := ⟨2011, 8, 1⟩
@@ -125,11 +125,22 @@ def fehlendeVertreterangaben254 (tag : Datum) (bestellt : Bool) (eingetragen : L
   seit ab254 tag (if bestellt then
     [Vertreterangabe254.name, .geburtsdatum, .zustellanschrift, .beginn, .art].filter (fun a => !eingetragen.contains a) else [])
 
-/-- **§ 254 Abs 6 Satz 1:** Ist das Ereignis anzumelden? Eröffnung oder Abweisung eines Insolvenz- oder ähnlichen Verfahrens (`insolvenzOderAehnlich`)
-    und Satzungsänderungen.
+/-- Angaben, die § 254 Abs 5 Satz 1 nennt oder nicht nennt. -/
+inductive Eintragungsangabe254 where
+  | ugb12abs3
+  | aktg32
+  | fbg3
+  | fbg5
+  | aufsichtsratsmitglieder
+  | andere
+  deriving DecidableEq, Repr
+
+/-- **§ 254 Abs 6 Satz 1:** Ist das Ereignis anzumelden? Eröffnung oder Abweisung eines Insolvenz- oder ähnlichen Verfahrens (Wertung) und
+    Satzungsänderungen; für andere Ereignisse ‚nicht geregelt‘. Dieselbe Rechnung wie nach § 107 Abs 6 GmbHG (`anmeldepflicht107Abs6`;
+    `Ereignis107.aenderungDesVertrags` steht für die Satzungsänderung).
     * @key p254/abs6/satz1 -/
-def anmeldepflichtAbs6_254 (tag : Datum) (insolvenzEreignisOderAehnlich : Wertung) (satzungsaenderung : Bool) : Option Wertung :=
-  seit ab254 tag (if satzungsaenderung then .ja else insolvenzEreignisOderAehnlich)
+def anmeldepflichtAbs6_254 (tag : Datum) (e : Ereignis107) (insolvenzOderAehnlich : Wertung) : Option Ausgang :=
+  seit ab254 tag (anmeldepflicht107Abs6 e insolvenzOderAehnlich)
 
 /-- **§ 254 Abs 6 Satz 2:** Gilt § 148 Abs 1 und 2 für die Anmeldung der Satzungsänderung? Sinngemäß, soweit nicht das ausländische Recht Abweichungen
     notwendig macht (Wertung).
@@ -144,14 +155,22 @@ inductive Anmelder254 where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 254 Abs 7 Satz 1:** Wer darf anmelden? Bei anderen Anmeldungen als der nach Abs 1 neben dem Vorstand auch der ständige Vertreter; bei der nach
-    Abs 1 nennt Abs 1 nur den Vorstand.
+/-- **§ 254 Abs 7 Satz 1:** Wer darf anmelden? Der Vorstand immer; der ständige Vertreter für Anmeldungen ‚ausgenommen die Anmeldung gemäß Abs. 1‘, für diese
+    also `ausgeschlossen` (Abs 1 nennt nur den Vorstand). Über andere Personen sagt der Satz nichts. Wie § 107 Abs 1 und 7 GmbHG
+    (`anmeldebefugt254_wie_107`).
     * @key p254/abs1
     * @key p254/abs7/satz1 -/
 def anmeldebefugt254 (tag : Datum) (nachAbs1 : Bool) (a : Anmelder254) : Option Ausgang :=
+  seit ab254 tag (anmeldebefugt107 (if nachAbs1 then .nachAbs1 else .andere)
+    (match a with | .vorstand => .geschaeftsfuehrer | .staendigerVertreter => .staendigerVertreter | .andere => .andere))
+
+/-- **§ 254 Abs 5 Satz 1:** Was ist neben den Angaben nach § 12 Abs 3 UGB einzutragen? Die Angaben nach § 32 und nach §§ 3 und 5 FBG, ‚mit Ausnahme
+    der Angaben über die Aufsichtsratsmitglieder‘ (`ausgeschlossen`); anderes nennt der Satz nicht.
+    * @key p254/abs5/satz1 -/
+def eintragungsangabe254 (tag : Datum) (a : Eintragungsangabe254) : Option Ausgang :=
   seit ab254 tag (match a with
-    | .vorstand => .besteht
-    | .staendigerVertreter => if nachAbs1 then .nichtGeregelt else .besteht
+    | .ugb12abs3 | .aktg32 | .fbg3 | .fbg5 => .besteht
+    | .aufsichtsratsmitglieder => .ausgeschlossen
     | .andere => .nichtGeregelt)
 
 /-! ## Sätze -/
@@ -175,7 +194,7 @@ theorem bestellpflicht254_beispiele :
 
 /-- Zeichnung, Satzung mit Übersetzung, Anmelder. -/
 theorem anmeldebefugnis254_beispiele :
-    anmeldebefugt254 ⟨2026, 1, 1⟩ true .vorstand = some .besteht ∧ anmeldebefugt254 ⟨2026, 1, 1⟩ true .staendigerVertreter = some .nichtGeregelt ∧
+    anmeldebefugt254 ⟨2026, 1, 1⟩ true .vorstand = some .besteht ∧ anmeldebefugt254 ⟨2026, 1, 1⟩ true .staendigerVertreter = some .ausgeschlossen ∧
       anmeldebefugt254 ⟨2026, 1, 1⟩ false .staendigerVertreter = some .besteht ∧ anmeldebefugt254 ⟨2026, 1, 1⟩ false .andere = some .nichtGeregelt ∧
       zeichnung254 ⟨2026, 1, 1⟩ false = some ⟨.besteht, .nichtGeregelt⟩ ∧ zeichnung254 ⟨2026, 1, 1⟩ true = some ⟨.besteht, .besteht⟩ ∧
       satzungBeigefuegt254 ⟨2026, 1, 1⟩ true true false = some .nichtGeregelt ∧ satzungBeigefuegt254 ⟨2026, 1, 1⟩ true false false = some .ausgeschlossen ∧
@@ -185,10 +204,28 @@ theorem anmeldebefugnis254_beispiele :
 theorem vertreterangaben254_beispiele :
     fehlendeVertreterangaben254 ⟨2026, 1, 1⟩ true [.name, .geburtsdatum, .beginn] = some [.zustellanschrift, .art] ∧
       fehlendeVertreterangaben254 ⟨2026, 1, 1⟩ false [] = some [] ∧
-      anmeldepflichtAbs6_254 ⟨2026, 1, 1⟩ .nein false = some .nein ∧ anmeldepflichtAbs6_254 ⟨2026, 1, 1⟩ .nein true = some .ja ∧
-      anmeldepflichtAbs6_254 ⟨2026, 1, 1⟩ .offen false = some .offen ∧ verweis148_254 ⟨2026, 1, 1⟩ .nein = some .besteht ∧
+      anmeldepflichtAbs6_254 ⟨2026, 1, 1⟩ .eroeffnungOderAbweisung .ja = some .besteht ∧
+      anmeldepflichtAbs6_254 ⟨2026, 1, 1⟩ .eroeffnungOderAbweisung .nein = some .nichtGeregelt ∧
+      anmeldepflichtAbs6_254 ⟨2026, 1, 1⟩ .eroeffnungOderAbweisung .offen = some .offen ∧
+      anmeldepflichtAbs6_254 ⟨2026, 1, 1⟩ .aenderungDesVertrags .nein = some .besteht ∧
+      anmeldepflichtAbs6_254 ⟨2026, 1, 1⟩ .anderes .ja = some .nichtGeregelt ∧ verweis148_254 ⟨2026, 1, 1⟩ .nein = some .besteht ∧
       verweis148_254 ⟨2026, 1, 1⟩ .ja = some .nichtGeregelt ∧ verweis148_254 ⟨2026, 1, 1⟩ .offen = some .offen ∧
       beschraenkung254 ⟨2026, 1, 1⟩ .drittstaat .umfang = some .ausgeschlossen := by decide
+
+/-- Gleich wie § 107 GmbHG: Vorstand statt Geschäftsführer. -/
+theorem anmeldebefugt254_wie_107 (nachAbs1 : Bool) :
+    anmeldebefugt254 ⟨2026, 1, 1⟩ nachAbs1 .vorstand =
+        some (GmbHG.AuslaendischeGesellschaften107.anmeldebefugt107 (if nachAbs1 then .nachAbs1 else .andere) .geschaeftsfuehrer) ∧
+      anmeldebefugt254 ⟨2026, 1, 1⟩ nachAbs1 .staendigerVertreter =
+        some (GmbHG.AuslaendischeGesellschaften107.anmeldebefugt107 (if nachAbs1 then .nachAbs1 else .andere) .staendigerVertreter) := by
+  cases nachAbs1 <;> decide
+
+/-- Die Eintragungsangaben: die Aufsichtsratsmitglieder ausgenommen. -/
+theorem eintragungsangaben254_beispiele :
+    eintragungsangabe254 ⟨2026, 1, 1⟩ .ugb12abs3 = some .besteht ∧ eintragungsangabe254 ⟨2026, 1, 1⟩ .aktg32 = some .besteht ∧
+      eintragungsangabe254 ⟨2026, 1, 1⟩ .fbg3 = some .besteht ∧ eintragungsangabe254 ⟨2026, 1, 1⟩ .fbg5 = some .besteht ∧
+      eintragungsangabe254 ⟨2026, 1, 1⟩ .aufsichtsratsmitglieder = some .ausgeschlossen ∧
+      eintragungsangabe254 ⟨2026, 1, 1⟩ .andere = some .nichtGeregelt ∧ eintragungsangabe254 ⟨2011, 7, 31⟩ .fbg3 = none := by decide
 
 /-- Die heutige Fassung gilt ab 1. August 2011; ohne jede Angabe fehlen alle fünf zum Vertreter. -/
 theorem stichtag254_grenzen :

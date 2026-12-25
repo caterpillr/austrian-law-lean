@@ -49,28 +49,34 @@ Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 234a (0 Treffer) und 
 
 ## Spannungen
 
-### Antrag auf Überprüfung: Anteilsinhaber bis zur Antragstellung (abweichende-auslegung)
+### Bis wann muss man die Anteile halten, um die Barabfindung überprüfen zu lassen?
+**Art:** Einschränkung
 
-§ 234b Abs 5 Satz 2 verlangt, dass die Antragsteller glaubhaft machen, ‚dass sie vom Zeitpunkt der Beschlussfassung ... bis zur Antragstellung Anteilsinhaber waren‘. Der OGH (6 Ob 83/13v) knüpft die Antragslegitimation nur an die Annahme und lässt die frühere Aktionärsstellung genügen. `antrag234b` rechnet beide Sichten (`Sicht234b`); ein Satz zeigt den Unterschied (`antrag234b_sichten`).
+**Wortlaut:** § 234b Abs 5 Satz 2 AktG „Anteilsinhaber, die das Barabfindungsangebot angenommen haben, können bei Gericht den Antrag stellen, dass die angebotene Barabfindung überprüft und eine höhere Barabfindung festgelegt wird; sie haben glaubhaft zu machen, dass sie vom Zeitpunkt der Beschlussfassung der Gesellschafterversammlung der übertragenden Gesellschaft bis zur Antragstellung Anteilsinhaber waren.“ (`NOR40091667`)
+
+**Rechtsprechung:** OGH 6 Ob 83/13v: »Die Antragslegitimation nach § 234b Abs 5 Satz 2 AktG knüpft aber nicht an die Gesellschafterstellung im Zeitpunkt der Antragstellung, sondern an die Annahme des Barabfindungsangebots«
+
+**Modell:** `antrag234b` führt beide Sichten als Eingabe (`Sicht234b`): nach dem Wortlaut müssen die Anteile bis zum Antrag gehalten sein, nach der Rechtsprechung genügt die Annahme (`antrag234b_sichten`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Verjährung (Abs 3 Satz 3):** ‚Die Zahlung ist binnen zwei Monaten ab Zugang der Annahmeerklärung fällig und verjährt in drei Jahren.‘ Ob die drei Jahre ab Fälligkeit oder ab Zugang laufen, sagt der Satz nicht: zwischen beiden `offen` (`verjaehrungEnde234b`).
 * **Ausschluss des Rechts (Abs 4):** Der Satz spricht vom Gesellschaftsvertrag einer GmbH. Ein ‚nur‘ steht nicht da: Für die Satzung einer Aktiengesellschaft antwortet `ausschlussImVertrag234b` ‚nicht geregelt‘.
 * **Änderung des Vertrags (Abs 4 Satz 2):** ‚wenn alle Gesellschafter der Änderung zustimmen‘: Ohne Zustimmung aller tritt nach der Lesart dieses Moduls kein Ausschluss durch Änderung ein (sonst wäre der Satz leer); bis 31. Dezember 2008 gelten nach § 262 Abs 13 die Mehrheiten der Verschmelzung.
-* **Verweis (Abs 2):** Welche Seite der Verschmelzung die Abweichungen der §§ 97 bis 101 GmbHG treffen, ordnet der Satz nicht ausdrücklich an; gerechnet ist: für die übertragende Aktiengesellschaft gelten die §§ 220 ff (Abs 3), für die übernehmende GmbH die §§ 220 bis 233 ‚nach Maßgabe des § 96 Abs. 2 GmbHG‘ (`GmbHG.Verschmelzung96.verweisung96`). § 240 gilt nach Abs 2 sinngemäß (Modul zur Umwandlung in die GmbH).
+* **Verweis (Abs 2):** Welche Seite der Verschmelzung die Abweichungen der §§ 97 bis 101 GmbHG treffen, ordnet der Satz nicht ausdrücklich an; gerechnet ist: für die übertragende Aktiengesellschaft gelten die §§ 220 ff (Abs 3), für die übernehmende GmbH die §§ 220 bis 233 ‚nach Maßgabe des § 96 Abs. 2 GmbHG‘ (`GmbHG.Verschmelzung96.verweisung96`). § 240 gilt nach Abs 2 sinngemäß; gerechnet ist davon die Angebotsunterlage des Abs 3 (`UmwandlungGmbH239.angebotsunterlage234a`), Abs 1 und 2 nicht gesondert.
 
 ## Befunde
 
 * **Wer kann verschmelzen (`verschmelzbar234a`):** Eine Aktiengesellschaft kann ihr ganzes Vermögen auf eine GmbH übertragen und die Aktionäre bekommen Geschäftsanteile. Die Übertragung geschieht als Gesamtrechtsnachfolge: Alles geht auf einmal über, ohne Einzelübertragung.
 * **Barabfindung:** Wer nicht in der GmbH bleiben will, kann seine Anteile gegen Geld hergeben. Dafür muss er in der Versammlung Widerspruch zur Niederschrift erklärt haben (den Einspruch ins Protokoll) und bis zur Geltendmachung Gesellschafter geblieben sein (`anspruch234b`).
-* **Zwei Monate (`annahmefrist234b`):** Das Angebot muss binnen zwei Monaten nach der Bekanntmachung der Eintragung angenommen sein; die Eintragung gilt mit dem Beginn des Vollzugstags als bekannt gemacht (§ 10 UGB). Wird die Höhe gerichtlich überprüft, endet die Frist erst einen Monat nach der letzten Bekanntmachung nach § 225k.
+* **Zwei Monate (`annahmefrist234b`):** Das Angebot muss binnen zwei Monaten nach der Bekanntmachung der Eintragung angenommen sein. Seit 1. Dezember 2022 gilt die Eintragung am Tag des Vollzugs als bekannt gemacht; davor zählt der Tag der Bekanntmachung in der Ediktsdatei, den man angeben muss (`annahme234b_vor2022`). Wird die Höhe gerichtlich überprüft, endet die Frist erst einen Monat nach der letzten Bekanntmachung nach § 225k.
 * **Verzicht:** Die Angaben im Vertrag fallen nur weg, wenn alle schriftlich und gesondert verzichten; die Prüfung auch dann, wenn alle Anteile in einer Hand sind (`angaben234b_beispiele`, `pruefung234b_beispiele`).
 
-**Annahmen:** (1) Die Tage der Fristen sind die des Rahmens Art 5 EuFrÜb (`Grundlagen.Fristende.Regel.zivilrecht`), mit offenem Karfreitag im Kalender. (2) ‚Eintragung ... gemäß § 10 UGB bekanntgemacht gilt‘ ist der Vollzugstag (`UGB.FirmenbuchFuehrung.alsBekanntGemacht`). (3) Die Angemessenheit selbst ist eine Wertung des Prüfers und des Gerichts und wird nicht gerechnet.
+**Annahmen:** (1) Die Tage der Fristen sind die des Rahmens Art 5 EuFrÜb (`Grundlagen.Fristende.Regel.zivilrecht`), mit offenem Karfreitag im Kalender. (2) ‚Eintragung ... gemäß § 10 UGB bekanntgemacht gilt‘ ist ab dem 1. Dezember 2022 der Vollzugstag, davor der Tag der Bekanntmachung in der Ediktsdatei (`UGB.FirmenbuchFuehrung.bekanntmachungstag10`). (3) Die Angemessenheit selbst ist eine Wertung des Prüfers und des Gerichts und wird nicht gerechnet.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p234a/abs2/satz2: Vorstand und Hauptversammlung treten an die Stelle der Geschäftsführer und der Generalversammlung; reine Textanpassung.
 * @nicht-modelliert p234b/abs3/satz4: Kostentragung durch den Erwerber; reine Zuweisung ohne Voraussetzung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -117,26 +123,6 @@ def verweisung234a (beschluss : Datum) (seite : Seite234a) (z : ZielAktG96) : Op
   nachStichtag234 beschluss (match seite with
     | .uebertragendeAG => .besteht
     | .uebernehmendeGmbH => verweisung96 z)
-
-/-- Organe der übertragenden GmbH, die die sinngemäß anwendbaren Vorschriften nennen. -/
-inductive OrganGmbH234a where
-  | geschaeftsfuehrer
-  | generalversammlung
-  deriving DecidableEq, Repr
-
-/-- Organe der Aktiengesellschaft, die an ihre Stelle treten. -/
-inductive OrganAG234a where
-  | vorstand
-  | hauptversammlung
-  deriving DecidableEq, Repr
-
-/-- **§ 234a Abs 2 Satz 2:** An die Stelle der Geschäftsführer und der Generalversammlung der übertragenden GmbH treten Vorstand und Hauptversammlung
-    der Aktiengesellschaft.
-    * @key p234a/abs2/satz2 -/
-def ersatzorgan234a (beschluss : Datum) (o : OrganGmbH234a) : Option OrganAG234a :=
-  nachStichtag234 beschluss (match o with
-    | .geschaeftsfuehrer => .vorstand
-    | .generalversammlung => .hauptversammlung)
 
 /-! ## Angaben im Vertrag und Prüfung (§ 234b Abs 1 und 2) -/
 
@@ -240,39 +226,47 @@ inductive Annahmefrist234b where
   | laeuftNoch
   deriving DecidableEq, Repr
 
-/-- **§ 234b Abs 3 Satz 2 und Abs 5 Satz 4:** Ende der Annahmefrist: zwei Monate nach dem Tag, an dem die Eintragung als bekanntgemacht gilt
-    (Vollzugstag, § 10 Abs 1 UGB); ist die gerichtliche Überprüfung begehrt, einen Monat nach dem Tag der letzten Bekanntmachung nach § 225k Abs 1. Ein
-    freier letzter Tag rückt nach Art 5 EuFrÜb (materiellrechtliche Frist, RS0129030).
+/-- **§ 234b Abs 3 Satz 2 und Abs 5 Satz 4:** Ende der Annahmefrist: zwei Monate nach dem Tag, an dem die Eintragung als bekanntgemacht gilt. Für
+    Eintragungen ab dem 1. Dezember 2022 ist das der Vollzugstag, davor der Tag der Bekanntmachung in der Ediktsdatei (`bekanntmachung`, § 10 Abs 1 UGB
+    `NOR40069782`; ohne ihn keine Antwort, `UGB.FirmenbuchFuehrung.bekanntmachungstag10`). Ist die gerichtliche Überprüfung begehrt, endet die Frist einen
+    Monat nach der letzten Bekanntmachung nach § 225k Abs 1. Ein freier letzter Tag rückt nach Art 5 EuFrÜb (materiellrechtliche Frist, RS0129030).
+    Für Verschmelzungsbeschlüsse bis 15. Dezember 2007 keine Antwort.
     * @key p234b/abs3/satz2
     * @key p234b/abs5/satz4 -/
-def annahmefrist234b (k : Fristkalender) (vollzug : Datum) (pruefungBegehrt : Bool) (letzteBekanntmachung : Option Datum) : Annahmefrist234b :=
+def annahmefrist234b (k : Fristkalender) (beschluss vollzug : Datum) (bekanntmachung : Option Datum) (pruefungBegehrt : Bool)
+    (letzteBekanntmachung : Option Datum) : Option Annahmefrist234b :=
   if pruefungBegehrt then
-    match letzteBekanntmachung with
-    | none => .laeuftNoch
-    | some b => .endet (Regel.zivilrecht.ende k (Datum.plusMonate b 1).toTag)
-  else .endet (Regel.zivilrecht.ende k (Datum.plusMonate vollzug 2).toTag)
+    nachStichtag234 beschluss (match letzteBekanntmachung with
+      | none => .laeuftNoch
+      | some b => .endet (Regel.zivilrecht.ende k (Datum.plusMonate b 1).toTag))
+  else (UGB.FirmenbuchFuehrung.bekanntmachungstag10 vollzug bekanntmachung).bind (fun t =>
+    nachStichtag234 beschluss (.endet (Regel.zivilrecht.ende k (Datum.plusMonate t 2).toTag)))
 
-/-- **§ 234b Abs 3 Satz 2:** Ist die Annahme rechtzeitig? Maßgeblich ist der Zugang (RS0129030). Ein Zugang vor dem Vollzug der Eintragung liegt nicht
-    ‚nach dem Tag‘: `offen`.
+/-- **§ 234b Abs 3 Satz 2:** Ist die Annahme rechtzeitig? Maßgeblich ist der Zugang (RS0129030). Ein Zugang vor dem Vollzug oder, wenn die Frist erst mit
+    der Bekanntmachung beginnt, vor dieser liegt nicht ‚nach dem Tag‘: `offen`.
     * @key p234b/abs3/satz2 -/
-def annahmeRechtzeitig234b (k : Fristkalender) (vollzug zugang : Datum) (pruefungBegehrt : Bool) (letzteBekanntmachung : Option Datum) : Wertung :=
-  if Datum.lt zugang vollzug then .offen
-  else match annahmefrist234b k vollzug pruefungBegehrt letzteBekanntmachung with
-    | .laeuftNoch => .ja
-    | .endet e => e.rechtzeitig zugang.toTag
+def annahmeRechtzeitig234b (k : Fristkalender) (beschluss vollzug : Datum) (bekanntmachung : Option Datum) (zugang : Datum) (pruefungBegehrt : Bool)
+    (letzteBekanntmachung : Option Datum) : Option Wertung :=
+  (annahmefrist234b k beschluss vollzug bekanntmachung pruefungBegehrt letzteBekanntmachung).map (fun f =>
+    if Datum.lt zugang vollzug
+        || (!pruefungBegehrt && Datum.lt zugang ((UGB.FirmenbuchFuehrung.bekanntmachungstag10 vollzug bekanntmachung).getD vollzug)) then .offen
+    else match f with
+      | .laeuftNoch => .ja
+      | .endet e => e.rechtzeitig zugang.toTag)
 
-/-- **§ 234b Abs 3 Satz 3 erster Halbsatz:** Letzter Zahlungstag: zwei Monate ab Zugang der Annahme (Art 5 EuFrÜb).
+/-- **§ 234b Abs 3 Satz 3 erster Halbsatz:** Letzter Zahlungstag: zwei Monate ab Zugang der Annahme (Art 5 EuFrÜb). Für Verschmelzungsbeschlüsse bis
+    15. Dezember 2007 keine Antwort.
     * @key p234b/abs3/satz3 -/
-def zahlungFaellig234b (k : Fristkalender) (zugang : Datum) : Ende :=
-  Regel.zivilrecht.ende k (Datum.plusMonate zugang 2).toTag
+def zahlungFaellig234b (k : Fristkalender) (beschluss zugang : Datum) : Option Ende :=
+  nachStichtag234 beschluss (Regel.zivilrecht.ende k (Datum.plusMonate zugang 2).toTag)
 
 /-- **§ 234b Abs 3 Satz 3 zweiter Halbsatz:** Verjährung in drei Jahren. Ab wann, sagt der Satz nicht: frühestens drei Jahre ab Zugang, spätestens drei
-    Jahre ab dem spätesten Fälligkeitstag; dazwischen offen.
+    Jahre ab dem spätesten Fälligkeitstag; dazwischen offen. Für Verschmelzungsbeschlüsse bis 15. Dezember 2007 keine Antwort.
     * @key p234b/abs3/satz3 -/
-def verjaehrungEnde234b (k : Fristkalender) (zugang : Datum) : Ende :=
-  let abZugang := Regel.zivilrecht.ende k (Datum.plusJahre zugang 3).toTag
-  let abFaelligkeit := Regel.zivilrecht.ende k (Datum.plusJahre (Datum.ofTag (zahlungFaellig234b k zugang).spaet) 3).toTag
-  Ende.aus abZugang.frueh abFaelligkeit.spaet
+def verjaehrungEnde234b (k : Fristkalender) (beschluss zugang : Datum) : Option Ende :=
+  (zahlungFaellig234b k beschluss zugang).map (fun z =>
+    Ende.aus (Regel.zivilrecht.ende k (Datum.plusJahre zugang 3).toTag).frueh
+      (Regel.zivilrecht.ende k (Datum.plusJahre (Datum.ofTag z.spaet) 3).toTag).spaet)
 
 /-- **§ 234b Abs 3 Satz 5:** Sicherheit ist für die angebotene Barabfindung **einschließlich** der Übertragungskosten zu leisten (in Cent).
     * @key p234b/abs3/satz5 -/
@@ -351,14 +345,11 @@ theorem verschmelzbar234a_grenzen :
       verschmelzbar234a ⟨2026, 6, 1⟩ false true true = some .nichtGeregelt ∧ verschmelzbar234a ⟨2026, 6, 1⟩ true false true = some .nichtGeregelt ∧
       verschmelzbar234a ⟨2026, 6, 1⟩ true true false = some .nichtGeregelt := by decide
 
-/-- Die beiden Seiten: für die übertragende AG gilt auch die Mehrheit des § 221 Abs 2, für die übernehmende GmbH ersetzt sie § 98 GmbHG; die Organe
-    der GmbH werden durch Vorstand und Hauptversammlung ersetzt. -/
+/-- Die beiden Seiten: für die übertragende AG gilt auch die Mehrheit des § 221 Abs 2, für die übernehmende GmbH ersetzt sie § 98 GmbHG. -/
 theorem verweisung234a_beide_seiten :
     verweisung234a ⟨2026, 6, 1⟩ .uebertragendeAG .p221abs2 = some .besteht ∧
       verweisung234a ⟨2026, 6, 1⟩ .uebernehmendeGmbH .p221abs2 = some .ausgeschlossen ∧
-      verweisung234a ⟨2026, 6, 1⟩ .uebernehmendeGmbH .p220 = some .besteht ∧
-      ersatzorgan234a ⟨2026, 6, 1⟩ .geschaeftsfuehrer = some .vorstand ∧
-      ersatzorgan234a ⟨2026, 6, 1⟩ .generalversammlung = some .hauptversammlung := by decide
+      verweisung234a ⟨2026, 6, 1⟩ .uebernehmendeGmbH .p220 = some .besteht := by decide
 
 /-- Verzicht auf die Angaben: alle, schriftlich und gesondert; fehlt eines, bleiben sie nötig; gleiche Rechtsform ‚nicht geregelt‘. -/
 theorem angaben234b_beispiele :
@@ -398,20 +389,33 @@ theorem ausschlussAenderung234b_uebergang :
 /-- Vollzug am 10. August 2026: Die zwei Monate enden rechnerisch am Samstag, 10. Oktober, also am Montag, 12. Oktober. Ist die Überprüfung begehrt, läuft
     die Frist bis einen Monat nach der letzten Bekanntmachung weiter. -/
 theorem annahmefrist234b_beispiele :
-    annahmefrist234b k26 ⟨2026, 8, 10⟩ false none = .endet (.am (tagNr 2026 10 12)) ∧
-      annahmeRechtzeitig234b k26 ⟨2026, 8, 10⟩ ⟨2026, 10, 12⟩ false none = .ja ∧
-      annahmeRechtzeitig234b k26 ⟨2026, 8, 10⟩ ⟨2026, 10, 13⟩ false none = .nein ∧
-      annahmeRechtzeitig234b k26 ⟨2026, 8, 10⟩ ⟨2026, 8, 9⟩ false none = .offen ∧
-      annahmefrist234b k26 ⟨2026, 8, 10⟩ true none = .laeuftNoch ∧
-      annahmeRechtzeitig234b k26 ⟨2026, 8, 10⟩ ⟨2027, 2, 1⟩ true none = .ja ∧
-      annahmefrist234b k26 ⟨2026, 8, 10⟩ true (some ⟨2027, 1, 4⟩) = .endet (.am (tagNr 2027 2 4)) ∧
-      annahmeRechtzeitig234b k26 ⟨2026, 8, 10⟩ ⟨2027, 2, 5⟩ true (some ⟨2027, 1, 4⟩) = .nein := by decide +kernel
+    annahmefrist234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none false none = some (.endet (.am (tagNr 2026 10 12))) ∧
+      annahmeRechtzeitig234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none ⟨2026, 10, 12⟩ false none = some .ja ∧
+      annahmeRechtzeitig234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none ⟨2026, 10, 13⟩ false none = some .nein ∧
+      annahmeRechtzeitig234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none ⟨2026, 8, 9⟩ false none = some .offen ∧
+      annahmefrist234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none true none = some .laeuftNoch ∧
+      annahmeRechtzeitig234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none ⟨2027, 2, 1⟩ true none = some .ja ∧
+      annahmefrist234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none true (some ⟨2027, 1, 4⟩) = some (.endet (.am (tagNr 2027 2 4))) ∧
+      annahmeRechtzeitig234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none ⟨2027, 2, 5⟩ true (some ⟨2027, 1, 4⟩) = some .nein := by decide +kernel
+
+/-- Der Fall OGH 6 Ob 83/13v: Eintragung am 5. Juli 2012, bekannt gemacht am 20. Juli, Annahme zugegangen am 7. September: rechtzeitig (Ende 20. September).
+    Ohne den Tag der Bekanntmachung keine Antwort; vor ihr zugegangen: `offen`. -/
+theorem annahme234b_vor2022 :
+    annahmeRechtzeitig234b k26 ⟨2012, 6, 1⟩ ⟨2012, 7, 5⟩ (some ⟨2012, 7, 20⟩) ⟨2012, 9, 7⟩ false none = some .ja ∧
+      annahmeRechtzeitig234b k26 ⟨2012, 6, 1⟩ ⟨2012, 7, 5⟩ (some ⟨2012, 7, 20⟩) ⟨2012, 9, 21⟩ false none = some .nein ∧
+      annahmeRechtzeitig234b k26 ⟨2012, 6, 1⟩ ⟨2012, 7, 5⟩ (some ⟨2012, 7, 20⟩) ⟨2012, 7, 19⟩ false none = some .offen ∧
+      annahmeRechtzeitig234b k26 ⟨2012, 6, 1⟩ ⟨2012, 7, 5⟩ (some ⟨2012, 7, 20⟩) ⟨2012, 7, 20⟩ false none = some .ja ∧
+      annahmeRechtzeitig234b k26 ⟨2012, 6, 1⟩ ⟨2012, 7, 5⟩ none ⟨2012, 9, 7⟩ false none = none ∧
+      annahmefrist234b k26 ⟨2012, 6, 1⟩ ⟨2012, 7, 5⟩ none true none = some .laeuftNoch ∧
+      annahmefrist234b k26 ⟨2007, 12, 15⟩ ⟨2026, 8, 10⟩ none false none = none ∧
+      annahmefrist234b k26 ⟨2007, 12, 15⟩ ⟨2026, 8, 10⟩ none true none = none := by decide +kernel
 
 /-- Zugang am 10. August 2026: zahlbar bis 12. Oktober 2026 (Samstag verschoben); verjährt zwischen dem 10. August 2029 und dem 12. Oktober 2029.
     Sicherheit umfasst auch die Übertragungskosten. -/
 theorem zahlung234b_beispiele :
-    zahlungFaellig234b k26 ⟨2026, 8, 10⟩ = .am (tagNr 2026 10 12) ∧
-      verjaehrungEnde234b k26 ⟨2026, 8, 10⟩ = .offen (tagNr 2029 8 10) (tagNr 2029 10 12) ∧
+    zahlungFaellig234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ = some (.am (tagNr 2026 10 12)) ∧
+      verjaehrungEnde234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ = some (.offen (tagNr 2029 8 10) (tagNr 2029 10 12)) ∧
+      zahlungFaellig234b k26 ⟨2007, 12, 15⟩ ⟨2026, 8, 10⟩ = none ∧ verjaehrungEnde234b k26 ⟨2007, 12, 15⟩ ⟨2026, 8, 10⟩ = none ∧
       sicherheitsbetrag234b ⟨2026, 6, 1⟩ 100000 2500 = some 102500 := by decide +kernel
 
 /-- Nur die Angemessenheit und die Erläuterungen sind als Klagegrund ausgeschlossen. -/
@@ -443,6 +447,6 @@ theorem stichtage234b_grenzen :
         some [.erklaerungAngemessenheit, .methoden, .angemessenheitDerMethoden, .ergebnisJeMethode, .gewichtung, .bewertungsschwierigkeiten] ∧
       pruefangaben234b ⟨2026, 1, 1⟩ false = some [.erklaerungAngemessenheit, .methoden, .angemessenheitDerMethoden, .gewichtung, .bewertungsschwierigkeiten] ∧
       ausschlussDurchAenderung234b ⟨2007, 12, 15⟩ 3 3 .ja = some .besteht ∧ ausschlussDurchAenderung234b ⟨2007, 12, 14⟩ 3 3 .ja = none ∧
-      annahmeRechtzeitig234b k26 ⟨2026, 8, 10⟩ ⟨2026, 8, 10⟩ false none = .ja := by decide +kernel
+      annahmeRechtzeitig234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none ⟨2026, 8, 10⟩ false none = some .ja := by decide +kernel
 
 end AustrianLawLean.AktG.VerschmelzungGmbH234a

@@ -44,7 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 239 (4), § 240 (1), § 241 (4), § 244 (1), alle gesichtet; § 242 und § 243 ohne Treffer. Suchworte ‚formwechselnde Umwandlung‘ (Rechtssätze 3, Entscheidungstexte 11) und ‚Barabfindung Umwandlung‘ (2 / 38). VwGH und VfGH: nicht abgefragt.
 
-* § 239, § 241, OGH **RS0049496** (`ECLI:AT:OGH0002:1989:RS0049496`, 6Ob702/88): »Durch formwechselnde Umwandlung einer Aktiengesellschaft in eine GmbH gemäß § 239 AktG wird die Identität der Gesellschaft nicht berührt.« Gerechnet (`wirkung241`, Position Fortbestand).
+* § 239, § 241, OGH **RS0049496** (`ECLI:AT:OGH0002:1989:RS0049496`, 6Ob702/88): »Durch formwechselnde Umwandlung einer Aktiengesellschaft in eine GmbH gemäß § 239 AktG wird die Identität der Gesellschaft nicht berührt.« Gerechnet (`wirkung241`).
 * § 239, OGH **RS0122411** (`ECLI:AT:OGH0002:2007:RS0122411`, 2Ob105/07s): »werden beim Formwechsel die Rechtsverhältnisse, wie zum Beispiel aufrechte Arbeitsverhältnisse, als ident fortgesetzt.« Entspricht dem Fortbestand.
 * § 239 Abs 1, OGH **RS0117065** (`ECLI:AT:OGH0002:2002:RS0117065`, 6Ob164/02i): »Die formwechselnde Umwandlung einer aufgelösten (in Liquidation befindlichen) Aktiengesellschaft in eine Gesellschaft mit beschränkter Haftung in Liquidation ist nicht zulässig.« Gerechnet (`umwandlung239`).
 * § 244, OGH **RS0129030** (`ECLI:AT:OGH0002:2013:RS0129030`, 6Ob83/13v), »materiell-rechtliche Frist«: gerechnet im Modul zu § 234b.
@@ -56,7 +56,8 @@ Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 239 (4), § 240 (1), 
 
 * **Sechs Monate vor der Anmeldung (§ 240 Abs 3):** Die Rückrechnung an einem freien Tag regelt der Satz nicht; zwischen dem rechnerischen Tag und dem vorangehenden Werktag `offen` (`angebotsunterlage240`). Am Tag der Anmeldung selbst veröffentlicht: ob ‚nachdem‘ erfüllt ist, `offen`.
 * **Ausnahmen von der Prüfung (§ 244 Abs 3 und 4):** Ob die Ausnahmen des § 234b Abs 2 (Alleingesellschafter, Verzicht) über Abs 4 auch die eigene Prüfungspflicht des Abs 3 aufheben, sagt der Text nicht: `offen` (`pruefungNoetig244`).
-* **Übergang (§ 243):** Eine Regel für Umwandlungen, die vor dem 1. Dezember 2022 eingetragen und danach veröffentlicht wurden, wurde nicht gefunden: `offen` (`sicherheit243`).
+* **Übergang (§ 243):** § 262 Abs 44 regelt nur das Inkrafttreten, keine Übergangsregel. Für Eintragungen vor dem 1. Dezember 2022 rechnet `sicherheit243` wie zu § 226 mit der Veröffentlichung, auch wenn sie erst danach erfolgte.
+* **Ausschluss im neuen Gesellschaftsvertrag (§ 244 Abs 4):** Nach § 244 Abs 4 gilt § 234b sinngemäß, dessen Abs 4 den Ausschluss im Vertrag einer GmbH erlaubt (Lesart: er wirkt). Der Vertrag der GmbH entsteht aber erst mit dem Mehrheitsbeschluss, und Abs 4 Satz 2 verlangt für Änderungen alle Gesellschafter; § 262 Abs 13 nennt die Klausel nur zu § 234b Abs 4 und § 253, nicht zu § 244 (Lesart: er nimmt nichts). `anspruch244` gibt darum `offen`.
 * **Aufsichtsrat (§ 241 Satz 3):** Der Satz spricht nur vom Fall, dass der Gesellschaftsvertrag einen Aufsichtsrat vorsieht.
 
 ## Befunde
@@ -64,7 +65,8 @@ Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 239 (4), § 240 (1), 
 * **Formwechsel:** Aus der Aktiengesellschaft wird eine GmbH, **dieselbe** Gesellschaft. Das Grundkapital wird zum Stammkapital, Aktien werden zu Geschäftsanteilen, Rechte Dritter (etwa ein Pfandrecht) hängen dann am Anteil (`wirkung241`).
 * **Mehrheit (`beschluss239`):** Drei Viertel des vertretenen Kapitals, die Satzung darf nur mehr verlangen. Weicht der Nennbetrag der Anteile ab, muss jeder Aktionär zustimmen, der dadurch nicht mit allem mitkommt.
 * **Gläubiger (`sicherheit243`):** Wer vor der Eintragung eine Forderung hatte und sich binnen sechs Monaten meldet, bekommt Sicherheit, soweit er noch nicht Zahlung verlangen kann. Anders als bei der Verschmelzung (§ 226) muss er keine Gefährdung glaubhaft machen (`sicherheit243_ohne_gefaehrdung`).
-* **Barabfindung (`anspruch244`):** Wer Widerspruch zur Niederschrift erklärt hat und bis zur Geltendmachung Aktionär war, kann die Anteile gegen angemessenes Geld hergeben; dafür gelten die Regeln zu § 234b.
+* **Barabfindung (`anspruch244`):** Wer Widerspruch zur Niederschrift erklärt hat und bis zur Geltendmachung Aktionär war, kann die Anteile gegen angemessenes Geld hergeben; dafür gelten die Regeln zu § 234b. Ob der neue Gesellschaftsvertrag das einschränken kann, ist offen.
+* **Verschmelzung mit einer GmbH (`angebotsunterlage234a`):** Auch dort muss eine börsenotierte AG vorher eine Angebotsunterlage veröffentlichen (`sinngemaess239_beispiele`).
 
 **Annahmen:** (1) Die Meldefrist nach § 243 läuft wie die nach § 226 (`GmbHG.Verschmelzung96.meldefristEnde96`). (2) ‚Im Inland börsenotiert‘ ist eine Eingabe.
 
@@ -72,7 +74,6 @@ Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 239 (4), § 240 (1), 
 
 * @nicht-modelliert p239/abs4/satz1: Gestattung, den Nennbetrag abweichend festzusetzen; die Folge (Zustimmung) rechnet `nennbetragZustimmung239`.
 * @nicht-modelliert p243/t1/satz2: Hinweis in der Veröffentlichung; Ordnungspflicht ohne genannte Rechtsfolge.
-* @nicht-modelliert p244/abs3/satz2: Vorlage des Prüfungsberichts an die Hauptversammlung; Ordnungspflicht ohne genannte Rechtsfolge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,7 +91,7 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (notwendigeBedingung)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.AktG.GruenderFirma (seit)
 open AustrianLawLean.AktG.Kapitalerhoehung149 (Kapitalmehrheit)
-open AustrianLawLean.AktG.VerschmelzungGmbH234a (anspruch234b Ausschluss234b)
+open AustrianLawLean.AktG.VerschmelzungGmbH234a (anspruch234b Ausschluss234b nachStichtag234)
 open AustrianLawLean.AktG.Vermoegensuebertragung235 (ab236 beschluss237)
 
 /-- Inkrafttreten der heutigen Fassungen der §§ 239, 241, 242 (und 244). -/
@@ -203,16 +204,46 @@ def angebotsunterlage240 (k : Fristkalender) (boersenotiert : Bool) (unterlage :
       | none => .ausgeschlossen
       | some (h, d) => notwendigeBedingung (veroeffentlichungPasst240 k h d anmeldung))
 
+/-- **§ 234a Abs 2 Satz 1 mit § 240 Abs 3 (sinngemäß):** Darf die Verschmelzung der Aktiengesellschaft mit einer GmbH angemeldet werden? Ist die
+    übertragende AG im Inland börsenotiert, braucht es zuvor die Angebotsunterlage: unter Hinweis auf die geplante Verschmelzung innerhalb der letzten sechs
+    Monate oder auf den gefassten Verschmelzungsbeschluss (`Hinweis240.geplanteUmwandlung` steht hier für die geplante Verschmelzung). Für Beschlüsse bis
+    15. Dezember 2007 und Anmeldungen vor dem 3. Jänner 2018 keine Antwort.
+    * @key p234a/abs2/satz1 -/
+def angebotsunterlage234a (k : Fristkalender) (beschluss : Datum) (boersenotiert : Bool) (unterlage : Option (Hinweis240 × Datum)) (anmeldung : Datum) :
+    Option Ausgang :=
+  (angebotsunterlage240 k boersenotiert unterlage anmeldung).bind (nachStichtag234 beschluss)
+
 /-! ## Wirkung der Eintragung (§ 241) und Umtausch (§ 242) -/
 
-/-- **§ 241 Satz 1 und 2:** Von der Eintragung an besteht dieselbe Gesellschaft als GmbH weiter; Grundkapital, Aktien und Rechte Dritter gehen in den neuen
-    Formen auf. Davor sagt der Satz nichts.
-    * @key p241/t1/satz1
-    * @key p241/t1/satz2 -/
+/-- **§ 241 Satz 1:** Von der Eintragung an besteht dieselbe Gesellschaft als GmbH weiter. Davor sagt der Satz nichts.
+    * @key p241/t1/satz1 -/
 def wirkung241 (eintragung : Option Datum) (tag : Datum) : Option Ausgang :=
   seit ab239 tag (match eintragung with
     | none => .nichtGeregelt
     | some e => if Datum.lt tag e then .nichtGeregelt else .besteht)
+
+/-- Was bei einem Formwechsel zwischen AG und GmbH an die Stelle von etwas anderem tritt. -/
+inductive Stueck241 where
+  | grundkapital
+  | stammkapital
+  | aktie
+  | geschaeftsanteil
+  | rechtDritterAnAktie
+  | rechtDritterAmGeschaeftsanteil
+  deriving DecidableEq, Repr
+
+/-- **§ 241 Satz 2:** Was tritt am Tag `tag` an die Stelle? Ab der Eintragung wird das Grundkapital zum Stammkapital, die Aktie zum Geschäftsanteil, und
+    das Recht eines Dritten an der Aktie besteht am Anteil weiter. Vor der Eintragung und für anderes sagt der Satz nichts (`none` innen).
+    * @key p241/t1/satz2 -/
+def nachfolger241 (eintragung : Option Datum) (tag : Datum) (s : Stueck241) : Option (Option Stueck241) :=
+  (wirkung241 eintragung tag).map (fun w =>
+    if w = .besteht then
+      match s with
+      | .grundkapital => some .stammkapital
+      | .aktie => some .geschaeftsanteil
+      | .rechtDritterAnAktie => some .rechtDritterAmGeschaeftsanteil
+      | _ => none
+    else none)
 
 /-- **§ 241 Satz 3:** Bleiben die Mitglieder des bisherigen Aufsichtsrats im Amt? Nur wenn der Gesellschaftsvertrag einen vorsieht und die
     Hauptversammlung nichts anderes beschließt; ohne Aufsichtsrat im Vertrag und bei abweichendem Beschluss ‚nicht geregelt‘.
@@ -250,45 +281,44 @@ inductive Sicherheit243 where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 243 Satz 1:** Sicherheit für die Forderung, ‚soweit sie nicht Befriedigung verlangen können‘. Ab 1. Dezember 2022 zählen Begründung vor der
-    **Eintragung** und Meldung binnen sechs Monaten nach ihr; davor (beide Tage vor dem 1. Dezember 2022) die **Veröffentlichung** der Eintragung. Kein
-    Erfordernis einer Gefährdung. Gleicher Tag von Begründung und Stichtag, Meldung vor dem Stichtag oder Eintragung vor, Veröffentlichung ab dem
-    1. Dezember 2022: `offen`.
+/-- **§ 243 Satz 1:** Sicherheit für die Forderung, ‚soweit sie nicht Befriedigung verlangen können‘. Für Eintragungen ab dem 1. Dezember 2022 zählen
+    Begründung vor der **Eintragung** und Meldung binnen sechs Monaten nach ihr; für Eintragungen davor (§ 262 Abs 44 regelt nur das Inkrafttreten) die
+    **Veröffentlichung** der Eintragung (`NOR40109404`), deren Tag man angeben muss, sonst keine Antwort (wie `GmbHG.Verschmelzung96.sicherheit96`).
+    Kein Erfordernis einer Gefährdung. Gleicher Tag von Begründung und Stichtag oder Meldung vor dem Stichtag: `offen`.
     * @key p243/t1/satz1 -/
 def sicherheit243 (k : Fristkalender) (begruendet eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (meldung : KalenderTag)
     (forderungCent befriedigungVerlangbarCent : Nat) : Option Sicherheit243 :=
   if Datum.lt eintragung.val ab239 then none
-  else
-    let stichtag : Option KalenderTag :=
-      if Datum.le ab243 eintragung.val then some eintragung
-      else match veroeffentlichung with
-        | some v => if Datum.lt v.val ab243 then some v else none
-        | none => none
-    match stichtag with
-    | none => some .offen
-    | some s => some (
-      if Datum.lt s.val begruendet.val then .keine
-      else match (GmbHG.Verschmelzung96.meldefristEnde96 k s).rechtzeitig meldung.val.toTag with
-        | .nein => .keine
-        | z =>
-          if forderungCent - befriedigungVerlangbarCent = 0 then .keine
-          else if z = .offen || begruendet.val = s.val || Datum.lt meldung.val s.val then .offen
-          else .sicherheit (forderungCent - befriedigungVerlangbarCent))
+  else (if Datum.le ab243 eintragung.val then some eintragung else veroeffentlichung).map (fun s =>
+    if Datum.lt s.val begruendet.val then .keine
+    else match (GmbHG.Verschmelzung96.meldefristEnde96 k s).rechtzeitig meldung.val.toTag with
+      | .nein => .keine
+      | z =>
+        if forderungCent - befriedigungVerlangbarCent = 0 then .keine
+        else if z = .offen || begruendet.val = s.val || Datum.lt meldung.val s.val then .offen
+        else .sicherheit (forderungCent - befriedigungVerlangbarCent))
 
 /-! ## Barabfindung (§ 244) -/
 
 /-- **§ 244 Abs 1 mit Abs 4 und § 234b Abs 3:** Barabfindung gegen Hingabe der Anteile nach Widerspruch zur Niederschrift und durchgehender
-    Gesellschafterstellung bis zur Geltendmachung (`VerschmelzungGmbH234a.anspruch234b`, die andere Rechtsform liegt vor).
+    Gesellschafterstellung bis zur Geltendmachung (`VerschmelzungGmbH234a.anspruch234b`, die andere Rechtsform liegt vor). Sieht der neue
+    Gesellschaftsvertrag einen Ausschluss oder eine Einschränkung vor, ist offen, ob das wirkt (siehe Wortlautfragen).
     * @key p244/abs1
     * @key p244/abs4 -/
 def anspruch244 (beschluss : Datum) (widerspruch durchgehend : Bool) (a : Ausschluss234b) : Option Ausgang :=
-  anspruch234b beschluss true widerspruch durchgehend a
+  (anspruch234b beschluss true widerspruch durchgehend .keiner).map (fun x => if x = .besteht ∧ a ≠ .keiner then .offen else x)
 
 /-- **§ 244 Abs 2:** Ist der Bericht zur Barabfindung da? Schriftlich und mit Begründung der Höhe, vorzulegen an die Hauptversammlung; bei Einberufung vor
     dem 1. August 2009 keine Antwort.
     * @key p244/abs2 -/
 def bericht244 (einberufen : Datum) (schriftlich begruendet vorgelegt : Bool) : Option Ausgang :=
   seit ab239 einberufen (notwendigeBedingung (Wertung.ofBool (schriftlich && begruendet && vorgelegt)))
+
+/-- **§ 244 Abs 3 Satz 2:** Hat der Vorstand den Prüfungsbericht der Hauptversammlung vorgelegt? ‚Hat vorzulegen‘: ohne Vorlage `ausgeschlossen`
+    (Pflicht nicht erfüllt), mit ihr ‚nicht geregelt‘; bei Einberufung vor dem 1. August 2009 keine Antwort.
+    * @key p244/abs3/satz2 -/
+def pruefberichtVorgelegt244 (einberufen : Datum) (vorgelegt : Bool) : Option Ausgang :=
+  seit ab239 einberufen (notwendigeBedingung (Wertung.ofBool vorgelegt))
 
 /-- **§ 244 Abs 3 Satz 1:** Ist die Angemessenheit durch einen sachverständigen Prüfer zu prüfen? Ja (`besteht`); liegen die Ausnahmen des § 234b Abs 2
     vor, ist offen, ob sie über Abs 4 auch hier gelten.
@@ -358,25 +388,45 @@ theorem sicherheit243_grenzen :
       sicherheit243 k26 (kt 2026 4 1) (kt 2026 5 4) none (kt 2026 4 30) 1000 0 = some .offen ∧
       sicherheit243 k26 (kt 2022 1 1) (kt 2022 5 4) (some (kt 2022 6 1)) (kt 2022 12 1) 1000 0 = some (.sicherheit 1000) ∧
       sicherheit243 k26 (kt 2022 5 10) (kt 2022 5 4) (some (kt 2022 6 1)) (kt 2022 7 1) 1000 0 = some (.sicherheit 1000) ∧
-      sicherheit243 k26 (kt 2022 1 1) (kt 2022 11 30) (some (kt 2022 12 5)) (kt 2023 1 9) 1000 0 = some .offen ∧
+      sicherheit243 k26 (kt 2022 1 1) (kt 2022 11 30) (some (kt 2022 12 5)) (kt 2023 1 9) 1000 0 = some (.sicherheit 1000) ∧
+      sicherheit243 k26 (kt 2022 1 1) (kt 2022 11 30) none (kt 2023 1 9) 1000 0 = none ∧
       sicherheit243 k26 (kt 2009 1 1) (kt 2009 7 31) none (kt 2009 9 1) 1000 0 = none := by decide +kernel
 
 /-- Anders als bei der Verschmelzung (§ 226 über § 96 Abs 2 GmbHG) braucht es keine glaubhafte Gefährdung: dieselbe Forderung, fristgerecht gemeldet. -/
 theorem sicherheit243_ohne_gefaehrdung :
-    GmbHG.Verschmelzung96.sicherheit96 k26 (kt 2026 5 4) (kt 2026 9 1) false .nein .nein = some .ausgeschlossen ∧
+    GmbHG.Verschmelzung96.sicherheit96 k26 (kt 2026 5 4) none (kt 2026 9 1) false .nein .nein = some .ausgeschlossen ∧
       sicherheit243 k26 (kt 2026 4 1) (kt 2026 5 4) none (kt 2026 9 1) 1000 0 = some (.sicherheit 1000) := by decide +kernel
 
 /-- Die Barabfindung bei der Umwandlung ist die des § 234b mit anderer Rechtsform. -/
-theorem anspruch244_wie_234b (b : Datum) (w d : Bool) (a : Ausschluss234b) :
-    anspruch244 b w d a = anspruch234b b true w d a ∧ anspruch244 ⟨2026, 1, 1⟩ true true .keiner = some .besteht ∧
-      anspruch244 ⟨2026, 1, 1⟩ false true .keiner = some .ausgeschlossen ∧ anspruch244 ⟨2007, 12, 15⟩ true true .keiner = none :=
-  ⟨rfl, by decide, by decide, by decide⟩
+theorem anspruch244_wie_234b (b : Datum) (w d : Bool) :
+    anspruch244 b w d .keiner = anspruch234b b true w d .keiner ∧ anspruch244 ⟨2026, 1, 1⟩ true true .keiner = some .besteht ∧
+      anspruch244 ⟨2026, 1, 1⟩ false true .keiner = some .ausgeschlossen ∧ anspruch244 ⟨2026, 1, 1⟩ true false .keiner = some .ausgeschlossen ∧
+      anspruch244 ⟨2026, 1, 1⟩ true true .ausgeschlossen = some .offen ∧ anspruch244 ⟨2026, 1, 1⟩ true true .eingeschraenkt = some .offen ∧
+      anspruch244 ⟨2026, 1, 1⟩ false true .ausgeschlossen = some .ausgeschlossen ∧ anspruch244 ⟨2007, 12, 15⟩ true true .keiner = none := by
+  refine ⟨?_, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  unfold anspruch244
+  cases anspruch234b b true w d .keiner <;> simp
 
 /-- Bericht schriftlich, begründet und vorgelegt; die Prüfung ist nötig, die Ausnahmen des § 234b Abs 2 lassen sie offen. -/
 theorem bericht244_beispiele :
     bericht244 ⟨2026, 1, 1⟩ true true true = some .nichtGeregelt ∧ bericht244 ⟨2026, 1, 1⟩ true false true = some .ausgeschlossen ∧
       bericht244 ⟨2026, 1, 1⟩ false true true = some .ausgeschlossen ∧ bericht244 ⟨2009, 7, 31⟩ true true true = none ∧
       pruefungNoetig244 ⟨2026, 1, 1⟩ false = some .besteht ∧ pruefungNoetig244 ⟨2026, 1, 1⟩ true = some .offen := by decide
+
+/-- Vorlage des Prüfungsberichts; die Angebotsunterlage gilt auch bei der Verschmelzung mit der GmbH; Kapital, Aktien und Rechte Dritter gehen ab der
+    Eintragung in den neuen Formen auf. -/
+theorem sinngemaess239_beispiele :
+    pruefberichtVorgelegt244 ⟨2026, 1, 1⟩ false = some .ausgeschlossen ∧ pruefberichtVorgelegt244 ⟨2026, 1, 1⟩ true = some .nichtGeregelt ∧
+      pruefberichtVorgelegt244 ⟨2009, 7, 31⟩ true = none ∧
+      angebotsunterlage234a k26 ⟨2026, 6, 1⟩ true none ⟨2027, 4, 25⟩ = some .ausgeschlossen ∧
+      angebotsunterlage234a k26 ⟨2026, 6, 1⟩ false none ⟨2027, 4, 25⟩ = some .nichtGeregelt ∧
+      angebotsunterlage234a k26 ⟨2007, 12, 15⟩ true none ⟨2027, 4, 25⟩ = none ∧
+      angebotsunterlage234a k26 ⟨2026, 6, 1⟩ true (some (.gefassterBeschluss, ⟨2027, 4, 1⟩)) ⟨2027, 4, 25⟩ = some .nichtGeregelt ∧
+      nachfolger241 (some ⟨2026, 5, 4⟩) ⟨2026, 5, 4⟩ .grundkapital = some (some .stammkapital) ∧
+      nachfolger241 (some ⟨2026, 5, 4⟩) ⟨2026, 5, 4⟩ .aktie = some (some .geschaeftsanteil) ∧
+      nachfolger241 (some ⟨2026, 5, 4⟩) ⟨2026, 5, 4⟩ .rechtDritterAnAktie = some (some .rechtDritterAmGeschaeftsanteil) ∧
+      nachfolger241 (some ⟨2026, 5, 4⟩) ⟨2026, 5, 4⟩ .stammkapital = some none ∧
+      nachfolger241 (some ⟨2026, 5, 4⟩) ⟨2026, 5, 3⟩ .aktie = some none ∧ nachfolger241 none ⟨2009, 7, 31⟩ .aktie = none := by decide +kernel
 
 /-- Die Fassungen ab 1. August 2009: je der erste Tag und der Vortag. -/
 theorem stichtage239_grenzen :
@@ -397,7 +447,7 @@ theorem stichtag240_grenzen :
 theorem sicherheit243_stichtage :
     sicherheit243 k26 (kt 2009 1 1) (kt 2009 8 1) (some (kt 2009 8 5)) (kt 2009 9 1) 1000 0 = some (.sicherheit 1000) ∧
       sicherheit243 k26 (kt 2022 1 1) (kt 2022 12 1) none (kt 2023 1 9) 1000 0 = some (.sicherheit 1000) ∧
-      sicherheit243 k26 (kt 2022 1 1) (kt 2022 5 4) (some (kt 2022 12 1)) (kt 2022 12 9) 1000 0 = some .offen ∧
+      sicherheit243 k26 (kt 2022 1 1) (kt 2022 5 4) (some (kt 2022 12 1)) (kt 2022 12 9) 1000 0 = some (.sicherheit 1000) ∧
       sicherheit243 k26 (kt 2026 4 1) (kt 2026 5 4) none (kt 2026 5 4) 1000 0 = some (.sicherheit 1000) := by decide +kernel
 
 end AustrianLawLean.AktG.UmwandlungGmbH239

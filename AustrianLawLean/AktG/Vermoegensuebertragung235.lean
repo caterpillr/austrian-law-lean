@@ -59,16 +59,16 @@ Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 235 (2), § 236 (1), 
 * **Auf einen Versicherungsverein (`uebertragung236`):** Nur eine Versicherungs-AG, als Ganzes und nicht auf einen kleinen Verein. Die Mitglieder beschließen mit drei Vierteln der **abgegebenen Stimmen** (`beschluss236`); ein Treuhänder muss das Entgelt haben, bevor eingetragen wird (`eintragbar236`).
 * **In anderer Weise (§ 237):** Wer das ganze Vermögen verkauft (nach der Rechtsprechung auch den wesentlichen Teil), braucht den Beschluss der Hauptversammlung mit drei Vierteln des vertretenen Kapitals und einen notariell beurkundeten Vertrag.
 
+**Zum Inhalt des Übertragungsvertrags (§ 235 Abs 2 Satz 2):** Gerechnet wird nur, dass § 220 Abs 2 sinngemäß gilt (`verweisung235`); den Inhalt selbst rechnet das Modul zum Verschmelzungsvertrag.
+
 **Annahmen:** (1) Die Stimmenmehrheit des § 121 Abs 2 kommt beim Beschluss nach § 237 zur Kapitalmehrheit hinzu (wie bei `AktG.Kapitalerhoehung149`). (2) Was ‚wesentlich‘ ist, ist eine Wertung.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p235/abs2/satz2: Inhalt des Übertragungsvertrags nach § 220 Abs 2 mit dem Entgelt statt der Aktien; gerechnet wird nur der Verweis (`verweisung235`), der Inhalt selbst beim Verschmelzungsvertrag.
 * @nicht-modelliert p235/abs3/satz2: Anmeldepflicht des Vorstands beim Gericht des Sitzes; Ordnungsvorschrift ohne Rechtsfolge.
 * @nicht-modelliert p235/abs4/satz3: Ersetzung der übernehmenden Gesellschaft durch die Gebietskörperschaft; reine Textanpassung.
 * @nicht-modelliert p236/abs2/satz3: Ersetzung der Hauptversammlung durch das oberste Organ; reine Textanpassung.
 * @nicht-modelliert p236/abs2/satz4: Ersetzung des Umtauschverhältnisses durch das Entgelt; reine Textanpassung.
-* @nicht-modelliert p236/abs5: Einreichung des Aufsichtsbescheids; Pflicht ohne Voraussetzung und ohne genannte Rechtsfolge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -110,10 +110,11 @@ def uebertragung235 (tag : Datum) (e : Empfaenger235) : Option Ausgang :=
     | .bund | .bundesland | .gemeinde => .besteht
     | .gemeindeverband | .andere => .nichtGeregelt)
 
-/-- **§ 235 Abs 2 Satz 1:** Liegt die Grundlage vor? Übertragungsvertrag abgeschlossen **oder** schriftlicher Entwurf aufgestellt.
+/-- **§ 235 Abs 2 Satz 1:** Liegt die Grundlage vor? Der Vorstand ‚hat‘ einen Übertragungsvertrag abzuschließen **oder** einen schriftlichen Entwurf
+    aufzustellen: ohne beides `ausgeschlossen` (Pflicht nicht erfüllt), sonst ‚nicht geregelt‘.
     * @key p235/abs2/satz1 -/
-def grundlage235 (tag : Datum) (vertragAbgeschlossen schriftlicherEntwurf : Bool) : Option Bool :=
-  seit ab235 tag (vertragAbgeschlossen || schriftlicherEntwurf)
+def grundlage235 (tag : Datum) (vertragAbgeschlossen schriftlicherEntwurf : Bool) : Option Ausgang :=
+  seit ab235 tag (notwendigeBedingung (Wertung.ofBool (vertragAbgeschlossen || schriftlicherEntwurf)))
 
 /-- Die Vorschriften, die § 235 und § 236 Abs 2 nennen oder nicht nennen (§§ 220 bis 233, ohne die Wirkungen der Eintragung). -/
 inductive Vorschrift235 where
@@ -181,10 +182,11 @@ def wirkung236 (eintragung : Option Datum) (tag : Datum) (w : Wirkung225a235) : 
 
 /-- **§ 236 Abs 3:** Ist der Beschluss der obersten Vertretung des Vereins gefasst? Mindestens drei Viertel der **abgegebenen Stimmen**; die Satzung kann
     nur eine größere Mehrheit festsetzen (eine kleinere oder unmögliche ist unbeachtlich) und weitere Erfordernisse aufstellen.
+    Mehr Ja-Stimmen als abgegebene: `none`.
     * @key p236/abs3/satz1
     * @key p236/abs3/satz2 -/
 def beschluss236 (tag : Datum) (satzung : Option (Nat × Nat)) (ja abgegeben : Nat) (weitereErfordernisse : Wertung) : Option Wertung :=
-  seit ab236 tag (
+  if abgegeben < ja then none else seit ab236 tag (
     let groesser := match satzung with
       | some (z, n) => if n ≠ 0 && z ≤ n && 3 * n ≤ 4 * z then some (z, n) else none
       | none => none
@@ -197,6 +199,12 @@ def beschluss236 (tag : Datum) (satzung : Option (Nat × Nat)) (ja abgegeben : N
     * @key p236/abs4/satz2 -/
 def eintragbar236 (tag : Datum) (treuhaenderBestellt besitzAngezeigt : Bool) : Option Ausgang :=
   seit ab236 tag (notwendigeBedingung (Wertung.ofBool (treuhaenderBestellt && besitzAngezeigt)))
+
+/-- **§ 236 Abs 5:** Ist der genehmigende Bescheid der Versicherungsaufsichtsbehörde zum Firmenbuch eingereicht? Er ‚ist einzureichen‘: ohne Einreichung
+    `ausgeschlossen` (Pflicht nicht erfüllt), sonst ‚nicht geregelt‘.
+    * @key p236/abs5 -/
+def bescheidEingereicht236 (tag : Datum) (eingereicht : Bool) : Option Ausgang :=
+  seit ab236 tag (notwendigeBedingung (Wertung.ofBool eingereicht))
 
 /-! ## In anderer Weise (§ 237) -/
 
@@ -217,10 +225,12 @@ def erfasst237 (tag : Datum) (s : Sicht237) (unterSonderregel ganzesVermoegen : 
       | .rechtsprechung => (match wesentlicherTeil with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen))
 
 /-- **§ 237 Abs 1 Satz 2:** Ist der Beschluss gefasst? Drei Viertel des vertretenen Kapitals, die Satzung kann nur eine größere Kapitalmehrheit und
-    weitere Erfordernisse festsetzen; dazu die einfache Stimmenmehrheit (wie `Kapitalerhoehung149.mehrheit149`).
+    weitere Erfordernisse festsetzen; dazu die einfache Stimmenmehrheit (wie `Kapitalerhoehung149.mehrheit149`). Mehr Ja-Kapital als vertreten: innen
+    `none`.
     * @key p237/abs1/satz2 -/
 def beschluss237 (tag : Datum) (satzung : Kapitalmehrheit) (ja nein jaKapital vertreten : Nat) (weitereErfordernisse : Wertung) : Option (Option Wertung) :=
-  seit ab236 tag ((mehrheit149 (nurGroesser satzung) ja nein jaKapital vertreten).map (Wertung.und weitereErfordernisse))
+  seit ab236 tag (if vertreten < jaKapital then none
+    else (mehrheit149 (nurGroesser satzung) ja nein jaKapital vertreten).map (Wertung.und weitereErfordernisse))
 
 /-- **§ 237 Abs 2:** Bedarf der Verpflichtungsvertrag der notariellen Beurkundung? Ohne sie `ausgeschlossen` (nicht formgerecht), mit ihr ‚nicht
     geregelt‘.
@@ -250,10 +260,11 @@ structure Auflage237 where
 def aufloesungsFolge237 (tag : Datum) (aufloesungBeschlossen : Bool) : Option Auflage237 :=
   seit ab236 tag (if aufloesungBeschlossen then ⟨.besteht, .besteht⟩ else ⟨.nichtGeregelt, .nichtGeregelt⟩)
 
-/-- **§ 237 Abs 3 Satz 2:** Ist der Anmeldung der Auflösung der Vertrag richtig beigefügt? In Ausfertigung **oder** öffentlich beglaubigter Abschrift.
+/-- **§ 237 Abs 3 Satz 2:** Ist der Anmeldung der Auflösung der Vertrag richtig beigefügt? In Ausfertigung **oder** öffentlich beglaubigter Abschrift;
+    ohne beides `ausgeschlossen`, sonst ‚nicht geregelt‘.
     * @key p237/abs3/satz2 -/
-def vertragBeigefuegt237 (tag : Datum) (ausfertigung beglaubigteAbschrift : Bool) : Option Bool :=
-  seit ab236 tag (ausfertigung || beglaubigteAbschrift)
+def vertragBeigefuegt237 (tag : Datum) (ausfertigung beglaubigteAbschrift : Bool) : Option Ausgang :=
+  seit ab236 tag (notwendigeBedingung (Wertung.ofBool (ausfertigung || beglaubigteAbschrift)))
 
 /-! ## Sätze -/
 
@@ -262,8 +273,8 @@ theorem uebertragung235_beispiele :
     uebertragung235 ⟨2026, 1, 1⟩ .bund = some .besteht ∧ uebertragung235 ⟨2026, 1, 1⟩ .bundesland = some .besteht ∧
       uebertragung235 ⟨2026, 1, 1⟩ .gemeinde = some .besteht ∧ uebertragung235 ⟨2026, 1, 1⟩ .gemeindeverband = some .nichtGeregelt ∧
       uebertragung235 ⟨1996, 6, 30⟩ .bund = none ∧ uebertragung235 ⟨1996, 7, 1⟩ .bund = some .besteht ∧
-      grundlage235 ⟨2026, 1, 1⟩ false false = some false ∧ grundlage235 ⟨2026, 1, 1⟩ false true = some true ∧
-      grundlage235 ⟨2026, 1, 1⟩ true false = some true := by decide
+      grundlage235 ⟨2026, 1, 1⟩ false false = some .ausgeschlossen ∧ grundlage235 ⟨2026, 1, 1⟩ false true = some .nichtGeregelt ∧
+      grundlage235 ⟨2026, 1, 1⟩ true false = some .nichtGeregelt := by decide
 
 /-- Verweisliste: § 225a Abs 1 zweiter Satz ja, erster Satz nicht; § 227 und § 228 ja, § 229 und § 231 nicht; der ausgenommene Satz des § 225e. -/
 theorem verweisung235_beispiele :
@@ -319,11 +330,12 @@ theorem beschluss237_beispiele :
       beschluss237 ⟨2026, 1, 1⟩ .einfach 2 1 74 100 .ja = some (some .nein) ∧ beschluss237 ⟨2026, 1, 1⟩ .gesetzlich 1 2 75 100 .ja = some (some .nein) ∧
       (aufloesungsFolge237 ⟨2026, 1, 1⟩ true).map Auflage237.abwicklung = some .besteht ∧
       (aufloesungsFolge237 ⟨2026, 1, 1⟩ false).map Auflage237.abwicklung = some .nichtGeregelt ∧
-      vertragBeigefuegt237 ⟨2026, 1, 1⟩ false false = some false ∧ vertragBeigefuegt237 ⟨2026, 1, 1⟩ false true = some true := by decide
+      vertragBeigefuegt237 ⟨2026, 1, 1⟩ false false = some .ausgeschlossen ∧ vertragBeigefuegt237 ⟨2026, 1, 1⟩ false true = some .nichtGeregelt ∧
+      vertragBeigefuegt237 ⟨2026, 1, 1⟩ true false = some .nichtGeregelt := by decide
 
 /-- § 235 antwortet ab 1. Juli 1996, die §§ 236 und 237 ab 1. August 2009; je der erste Tag und der Vortag. -/
 theorem stichtage235_grenzen :
-    grundlage235 ⟨1996, 7, 1⟩ true false = some true ∧ grundlage235 ⟨1996, 6, 30⟩ true false = none ∧
+    grundlage235 ⟨1996, 7, 1⟩ true false = some .nichtGeregelt ∧ grundlage235 ⟨1996, 6, 30⟩ true false = none ∧
       (verweisung235 ⟨1996, 7, 1⟩ .p222).isSome = true ∧ verweisung235 ⟨1996, 6, 30⟩ .p222 = none ∧
       (wirkung235 none ⟨1996, 7, 1⟩ .erloeschen).isSome = true ∧ wirkung235 none ⟨1996, 6, 30⟩ .erloeschen = none ∧
       verweisung236 ⟨2009, 8, 1⟩ .p222 = some .besteht ∧ verweisung236 ⟨2009, 7, 31⟩ .p222 = none ∧
@@ -334,6 +346,14 @@ theorem stichtage235_grenzen :
       wirksam237 ⟨2009, 7, 31⟩ .wortlaut true = none ∧ aufloesungsFolge237 ⟨2009, 7, 31⟩ true = none ∧
       vertragBeigefuegt237 ⟨2009, 7, 31⟩ true true = none ∧ eintragbar236 ⟨2009, 7, 31⟩ true true = none ∧
       erfasst237 ⟨2009, 7, 31⟩ .wortlaut false true .ja = none := by decide
+
+/-- Unmögliche Zahlen (mehr Ja als abgegeben bzw. vertreten) ergeben keine Antwort; ohne eingereichten Bescheid ist die Pflicht nicht erfüllt. -/
+theorem unmoeglich235_grenzen :
+    beschluss236 ⟨2026, 1, 1⟩ none 101 100 .ja = none ∧ beschluss236 ⟨2026, 1, 1⟩ none 100 100 .ja = some .ja ∧
+      beschluss237 ⟨2026, 1, 1⟩ .gesetzlich 2 1 101 100 .ja = some none ∧ beschluss237 ⟨2026, 1, 1⟩ .gesetzlich 2 1 100 100 .ja = some (some .ja) ∧
+      beschluss237 ⟨2026, 1, 1⟩ .gesetzlich 2 1 200 100 .ja = some none ∧
+      bescheidEingereicht236 ⟨2026, 1, 1⟩ false = some .ausgeschlossen ∧ bescheidEingereicht236 ⟨2026, 1, 1⟩ true = some .nichtGeregelt ∧
+      bescheidEingereicht236 ⟨2009, 7, 31⟩ true = none := by decide
 
 /-- Nur eine größere Mehrheit zählt: Einstimmigkeit bindet, zwei Drittel sind unbeachtlich; eine einzige abgegebene Stimme genügt. -/
 theorem satzungsmehrheit236_grenzen :
