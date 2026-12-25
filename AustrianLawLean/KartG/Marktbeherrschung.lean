@@ -79,9 +79,10 @@ Abgefragt: `ris.py judikatur "KartG 2005 §4" --gericht Justiz --text` (zehn Rec
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20004174/p4/abs1a: Wann mehrere Unternehmer gemeinsam marktbeherrschend sind, hängt vom Wettbewerb zwischen ihnen ab; gerechnet ist nur die Vermutung des Abs 2a.
 * Abgrenzung des relevanten Marktes, Marktanteilsberechnung, die Kriterien des § 4 Abs 1 im Einzelnen (Finanzkraft, Zugang zu
   Daten, Netzwerkeffekte), kollektive Marktbeherrschung (Abs 1a) im Inhalt, Abs 3 (aufgehoben), die Inhalte der Beispiele § 5 Abs 1
-  Z 1 bis 4, die sachliche Rechtfertigung im Einzelnen, das Verbot von Vergeltungsmaßnahmen (§ 6), Rechtsfolgen (siehe `KartG.Geldbusse`).
+  Z 1 bis 4, die sachliche Rechtfertigung im Einzelnen, Rechtsfolgen (siehe `KartG.Geldbusse` und `KartG.Abstellung`, dort auch § 6).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -112,16 +113,16 @@ inductive Vermutungsgrund where
   | z3
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 2 KartG: Die Gründe, aus denen den Unternehmer die Beweislast trifft, dass keine Marktbeherrschung vorliegt. -/
-def vermutung (s : Stellung) : List Vermutungsgrund :=
+/-- § 4 Abs 2 KartG: Die Gründe, aus denen den Unternehmer die Beweislast trifft, dass keine Marktbeherrschung vorliegt.
+    * @key 20004174/p4/abs2 -/def vermutung (s : Stellung) : List Vermutungsgrund :=
   (if 300 ≤ s.anteil then [Vermutungsgrund.z1] else []) ++
   (if 50 < s.anteil ∧ s.wettbewerber ≤ 2 then [Vermutungsgrund.z2] else []) ++
   (if 50 < s.anteil ∧ s.gehoertZuVierGroessten = true ∧ 800 ≤ s.anteilVierGroesste then [Vermutungsgrund.z3] else [])
 
 /-- § 4 Abs 2a KartG: Eine Gesamtheit von Unternehmern (Zahl `n`, zusammen `summe` Promille): mindestens 50 % bei höchstens drei oder
     mindestens zwei Drittel bei höchstens fünf Unternehmern. Dann trifft die Beteiligten die Beweislast, dass die Voraussetzungen des Abs 1a
-    nicht bestehen. -/
-def vermutungGesamtheit (n summe : Nat) : Bool :=
+    nicht bestehen.
+    * @key 20004174/p4/abs2a -/def vermutungGesamtheit (n summe : Nat) : Bool :=
   (decide (500 ≤ summe) && decide (n ≤ 3)) || (decide (2000 ≤ 3 * summe) && decide (n ≤ 5))
 
 /-- Das Ergebnis der Beweiswürdigung zur Marktbeherrschung nach § 4 Abs 1 KartG. -/
@@ -143,8 +144,8 @@ inductive Marktstellung where
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 1, 2 und § 4a KartG: Marktstellung. Erwiesen: marktbeherrschend; widerlegt: nicht; unklar: die Vermutung entscheidet (Beweislast
-    beim Unternehmer). Relative Marktmacht nach § 4a gilt zusätzlich als Marktbeherrschung (Schalter `relativ`). -/
-def beurteile (s : Stellung) (relativ : Bool) (b : Beweislage) : Marktstellung :=
+    beim Unternehmer). Relative Marktmacht nach § 4a gilt zusätzlich als Marktbeherrschung (Schalter `relativ`).
+    * @key 20004174/p4/abs1, 20004174/p4a -/def beurteile (s : Stellung) (relativ : Bool) (b : Beweislage) : Marktstellung :=
   if relativ then .marktbeherrschend
   else match b with
     | .erwiesen => .marktbeherrschend
@@ -165,26 +166,26 @@ inductive Beispiel where
   | unterEinstand
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 2 KartG: Nur bei Z 5 trifft den Marktbeherrscher die Beweislast (für die Widerlegung des Anscheins und die Rechtfertigung). -/
-def beweislastMarktbeherrscher : Beispiel → Bool
+/-- § 5 Abs 2 KartG: Nur bei Z 5 trifft den Marktbeherrscher die Beweislast (für die Widerlegung des Anscheins und die Rechtfertigung).
+    * @key 20004174/p5/abs2 -/def beweislastMarktbeherrscher : Beispiel → Bool
   | .unterEinstand => true
   | _ => false
 
-/-- § 5 Abs 1 Z 5 KartG: Der Anschein eines Verkaufs unter dem Einstandspreis: Verkaufspreis kleiner als Einstandspreis (Cent). -/
-def unterEinstandspreis (verkaufspreisCent einstandspreisCent : Nat) : Bool :=
+/-- § 5 Abs 1 Z 5 KartG: Der Anschein eines Verkaufs unter dem Einstandspreis: Verkaufspreis kleiner als Einstandspreis (Cent).
+    * @key 20004174/p5/abs1/z5 -/def unterEinstandspreis (verkaufspreisCent einstandspreisCent : Nat) : Bool :=
   decide (verkaufspreisCent < einstandspreisCent)
 
 /-- § 5 Abs 1 Z 5 und Abs 2 KartG: Der Verkauf unter Einstandspreis ist verboten, wenn der Verkäufer marktbeherrschend ist, der Anschein
     besteht, er den Anschein nicht widerlegt und den Verkauf nicht sachlich rechtfertigt. Widerlegung und Rechtfertigung liegen in der
-    Beweislast des Marktbeherrschers. -/
-def unterEinstandVerboten (m : Marktstellung) (verkaufspreisCent einstandspreisCent : Nat)
+    Beweislast des Marktbeherrschers.
+    * @key 20004174/p5/abs1/z5, 20004174/p5/abs2 -/def unterEinstandVerboten (m : Marktstellung) (verkaufspreisCent einstandspreisCent : Nat)
     (anscheinWiderlegt sachlichGerechtfertigt : Bool) : Bool :=
   decide (m = .marktbeherrschend) && unterEinstandspreis verkaufspreisCent einstandspreisCent &&
     !anscheinWiderlegt && !sachlichGerechtfertigt
 
 /-- § 5 Abs 1 KartG: Der Missbrauch einer marktbeherrschenden Stellung ist verboten. beispielErfuellt sagt, ob ein Beispiel der Z 1 bis 4 nach dem
-    Urteil des Aufrufers erfüllt ist, sonstigerMissbrauch, ob ein anderer Missbrauch vorliegt (die Aufzählung ist nicht abschließend). -/
-def missbrauchVerboten (m : Marktstellung) (beispielErfuellt sonstigerMissbrauch : Bool) : Bool :=
+    Urteil des Aufrufers erfüllt ist, sonstigerMissbrauch, ob ein anderer Missbrauch vorliegt (die Aufzählung ist nicht abschließend).
+    * @key 20004174/p5/abs1 -/def missbrauchVerboten (m : Marktstellung) (beispielErfuellt sonstigerMissbrauch : Bool) : Bool :=
   decide (m = .marktbeherrschend) && (beispielErfuellt || sonstigerMissbrauch)
 
 /-- 30 % genügen für die Vermutung, 29,9 % allein nicht (ohne die Ziffern 2 und 3 bei zehn Wettbewerbern und ohne Zugehörigkeit zu den
