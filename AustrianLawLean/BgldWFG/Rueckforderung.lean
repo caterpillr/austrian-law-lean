@@ -56,6 +56,8 @@ Wohnbauförderungsgesetz Kündigung‘ bei `Justiz` und `Vwgh`: keine Treffer. E
 
 ## Befunde
 
+Die genannten Sätze folgen unmittelbar aus den Definitionen (ausgewiesen).
+
 * **Die Mahnung steht vor allen dreizehn Gründen** (`ohne_mahnung_kein_grund`): Anders als in der Steiermark, wo nur die Zahlungen eine Mahnung
   brauchen, verlangt Burgenland sie nach dem Satzbau für jede Ziffer des § 6 Abs 2.
 * **Das Gesetz von 1954 fehlt in § 24 Abs 4** (`altrecht_1954_ungeregelt`): Für Zusicherungen nach dem WBFG 1954 sagt § 24 Abs 4 nichts zu den
@@ -70,6 +72,11 @@ Wohnbauförderungsgesetz Kündigung‘ bei `Justiz` und `Vwgh`: keine Treffer. E
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20001187/p6/abs5/satz2: Der Anspruch kann nicht von Dritten in Exekution gezogen werden.
+* @nicht-modelliert 20001187/p24/abs1/satz1: Weitergeltung der alten Vorschriften für die Darlehenskonditionen.
+* @nicht-modelliert 20001187/p24/abs1/satz3: Übergang für bestimmte Bauvorhaben mit Zusicherung nach § 11 Abs 4; nicht Teil dieses Pakets.
+* Darlehen nach den Bestimmungen des Burgenländischen Wohnbauförderungsfonds (§ 17 Abs 5) haben kein eigenes `Recht`.
+* § 6 Abs 2 Z 5: Das Modell bezieht „ohne Zustimmung des Landes“ auch auf die wertmindernden Änderungen (**Lesart**).
 * @nicht-modelliert 20001187/p17/abs2-4: Konditionen, Aussetzung der Annuität und Änderung der Tilgungspläne; nicht Teil dieses Pakets.
 * @nicht-modelliert 20001187/p24/abs2-3: Übergang für Wohnbeihilfen und Weitergeltung der Höchstverzinsungsverordnung; nicht Teil dieses Pakets.
 * @nicht-modelliert 20001187/p24/abs6: Umsetzungshinweis auf Richtlinien der Union, ohne eigene Rechtsfolge.
@@ -121,7 +128,7 @@ def neuesRechtAnwendbar : Recht → Option Bool
 /-- § 24 Abs 1 Satz 2, Abs 4 und 5: Gelten Kündigung, Fälligstellung und Tilgung dieses Gesetzes? Zusicherungen nach diesem Gesetz immer;
     ältere nur, wenn das Darlehen zur Gänze zugezählt ist (`vollZugezaehlt`), denn noch nicht zur Gänze zugezählte Darlehen sind nach den
     bisherigen Bestimmungen weiter zu bearbeiten (**Lesart** zum Verhältnis von Abs 4 und 5; die alten Gesetze sind nicht modelliert).
-    @key p24/abs1
+    @key p24/abs1/satz2
     @key p24/abs5 -/
 def anwendbar (recht : Recht) (vollZugezaehlt : Bool) : Bool :=
   recht = .bgldWfg2018 || ((neuesRechtAnwendbar recht).isSome && vollZugezaehlt)
@@ -220,7 +227,7 @@ def sofortFaelligWegenErschleichens (recht : Recht) (stichtag : Datum) (vollZuge
 
 /-- § 6 Abs 5: Eine Verfügung unter Lebenden über den Anspruch aus der Zusicherung oder auf Wohnbeihilfe ist nicht möglich. `vonTodesWegen`
     regelt der Text nicht (`none`).
-    @key p6/abs5 -/
+    @key p6/abs5/satz1 -/
 def verfuegungMoeglich (stichtag : Datum) (unterLebenden : Bool) : Option Bool :=
   if Datum.lt stichtag fassung then none else if unterLebenden then some false else none
 
@@ -281,15 +288,17 @@ def zuschussEinzustellen (stichtag : Datum) (l : Zuschusslage) : Option Bool :=
   else some (l.gekuendigtOderGetilgt || l.zahlungsverzug || l.zweckwidrigOderPflichtverletzung || l.uebertragenOhneZustimmung)
 
 /-- § 19 Abs 5: vorübergehende anteilige Einstellung für eine Wohnung. Die Beginntage sind die Benützungsfreigabe (`leerSeitFreigabe`, Leerstand
-    seit der Freigabe), der Beginn der Vermietung an nicht Begünstigte und der Beginn eines späteren Leerstands. „Länger als“ und „übersteigt“: nach
+    seit der Freigabe), der Beginn der Vermietung an nicht Begünstigte und der Beginn eines späteren Leerstands (zählt nur
+    während der Darlehenslaufzeit, `inDarlehenslaufzeit`). „Länger als“ und „übersteigt“: nach
     dem Jahrestag bzw. Monatstag; ein bloßer Zeitablauf ohne Verschiebung (Lesart).
     @key p19/abs5 -/
-def anteiligEinzustellen (stichtag : Datum) (leerSeitFreigabe nichtBeguenstigtSeit leerSeit : Option Datum) : Option Bool :=
+def anteiligEinzustellen (stichtag : Datum) (leerSeitFreigabe nichtBeguenstigtSeit leerSeit : Option Datum)
+    (inDarlehenslaufzeit : Bool) : Option Bool :=
   if Datum.lt stichtag fassung then none
   else some (
     (leerSeitFreigabe.map (fun d => Datum.lt (Datum.plusMonate d 6) stichtag)).getD false
     || (nichtBeguenstigtSeit.map (fun d => Datum.lt (Datum.plusMonate d 12) stichtag)).getD false
-    || (leerSeit.map (fun d => Datum.lt (Datum.plusMonate d 6) stichtag)).getD false)
+    || (inDarlehenslaufzeit && (leerSeit.map (fun d => Datum.lt (Datum.plusMonate d 6) stichtag)).getD false))
 
 /-! ## Sätze -/
 
@@ -383,11 +392,12 @@ example : zuschussEinzustellen ⟨2026, 3, 2⟩ ⟨false, false, false, false⟩
     ∧ zuschussEinzustellen ⟨2026, 3, 2⟩ ⟨false, false, true, false⟩ = some true
     ∧ zuschussEinzustellen ⟨2026, 3, 2⟩ ⟨false, false, false, true⟩ = some true := by decide
 /-- Sechs Monate Leerstand genügen nicht, erst länger. -/
-example : anteiligEinzustellen ⟨2026, 3, 2⟩ (some ⟨2025, 9, 2⟩) none none = some false
-    ∧ anteiligEinzustellen ⟨2026, 3, 3⟩ (some ⟨2025, 9, 2⟩) none none = some true
-    ∧ anteiligEinzustellen ⟨2026, 3, 2⟩ none (some ⟨2025, 3, 2⟩) none = some false
-    ∧ anteiligEinzustellen ⟨2026, 3, 3⟩ none (some ⟨2025, 3, 2⟩) none = some true
-    ∧ anteiligEinzustellen ⟨2026, 3, 3⟩ none none (some ⟨2025, 9, 2⟩) = some true
-    ∧ anteiligEinzustellen ⟨2026, 3, 2⟩ none none none = some false := by decide
+example : anteiligEinzustellen ⟨2026, 3, 2⟩ (some ⟨2025, 9, 2⟩) none none true = some false
+    ∧ anteiligEinzustellen ⟨2026, 3, 3⟩ (some ⟨2025, 9, 2⟩) none none true = some true
+    ∧ anteiligEinzustellen ⟨2026, 3, 2⟩ none (some ⟨2025, 3, 2⟩) none true = some false
+    ∧ anteiligEinzustellen ⟨2026, 3, 3⟩ none (some ⟨2025, 3, 2⟩) none true = some true
+    ∧ anteiligEinzustellen ⟨2026, 3, 3⟩ none none (some ⟨2025, 9, 2⟩) true = some true
+    ∧ anteiligEinzustellen ⟨2026, 3, 2⟩ none none none true = some false
+    ∧ anteiligEinzustellen ⟨2026, 3, 3⟩ none none (some ⟨2025, 9, 2⟩) false = some false := by decide
 
 end AustrianLawLean.BgldWFG.Rueckforderung

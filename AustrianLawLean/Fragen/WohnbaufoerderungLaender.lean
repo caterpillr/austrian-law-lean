@@ -131,7 +131,7 @@ theorem frage_bgld_drittes_darlehen :
 /-! ## Kündigung, Beihilfe und Veräußerung -/
 
 open AustrianLawLean.StmkWFG.Kuendigung AustrianLawLean.Grundlagen.Fristende in
-/-- **Frage:** Ich habe in der Steiermark ein Förderungsdarlehen nach dem Gesetz von 1993 und mein Haus seit Jahren nicht gegen Brand
+/-- **Frage:** Ich habe in der Steiermark ein Förderungsdarlehen nach dem Gesetz von 1993 für die Errichtung meines Eigenheims und das Haus seit Jahren nicht gegen Brand
     versichert, ohne dass mich je jemand gemahnt hat. Muss das Land kündigen (Stand 2. März 2026)?
     **Antwort:** Ja, der Darlehensvertrag hat die Kündigung mit mindestens sechs Monaten Frist vorzusehen (§ 13 Abs 1 Z 6 Stmk. WFG
     1993); eine Mahnung verlangt nur Z 1 bei Zahlungsrückständen. -/

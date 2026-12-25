@@ -148,9 +148,11 @@ def preisregelErfuellt (stichtag : Datum) (alkoholfrei alkoholisch : List Getrae
 /-- Höchststrafe in Cent. -/
 def hoechststrafeCent : Nat := 140000
 
-/-- § 12 Abs 1: Die aufgezählten Bestimmungen; `absatz` als Zeichenkette, weil § 4 Buchstabenabsätze hat. Die
-    Verordnungen und Bescheide auf Grund des Gesetzes gehören dazu, sind aber kein Paragraph. -/
+/-- § 12 Abs 1: Die aufgezählten Bestimmungen; `absatz` als Zeichenkette, weil § 4 Buchstabenabsätze hat. Strafbar ist
+    auch, wer den auf Grund des Gesetzes ergangenen Verordnungen und Bescheiden zuwiderhandelt: Für § 7 Abs 4 (Ausschankzeit
+    durch Bescheid) und § 9 Abs 2 und 3 entscheidet der Paragraph allein daher nicht (`none`). -/
 def strafbar (stichtag : Datum) (paragraph : Nat) (absatz : String) : Option Bool :=
+  if decide (paragraph = 7 ∧ absatz = "4") || decide (paragraph = 9 ∧ absatz ∈ ["2", "3"]) then none else
   abFassung ⟨2023, 4, 1⟩ stichtag
     (decide (paragraph = 2 ∧ absatz ∈ ["1", "2"]) || decide (paragraph = 3) || decide (paragraph = 8) ||
       decide (paragraph = 10) || decide (paragraph = 4 ∧ absatz ∈ ["1", "3", "3c", "3e", "3f", "3g"]) ||
@@ -230,7 +232,8 @@ example : alkoholAusschankVerboten ⟨2026, 1, 1⟩ true = some true ∧
 /-- § 12: § 4 Abs 3a selbst steht nicht in der Strafbestimmung, Abs 3c schon; § 11 Abs 4 ja, Abs 1 nein. -/
 theorem strafe_grenze : strafbar ⟨2026, 1, 1⟩ 4 "3c" = some true ∧ strafbar ⟨2026, 1, 1⟩ 4 "3a" = some false ∧
     strafbar ⟨2026, 1, 1⟩ 11 "4" = some true ∧ strafbar ⟨2026, 1, 1⟩ 11 "1" = some false ∧
-    strafbar ⟨2026, 1, 1⟩ 2 "3" = some false ∧ strafbar ⟨2026, 1, 1⟩ 7 "4" = some false ∧
+    strafbar ⟨2026, 1, 1⟩ 2 "3" = some false ∧ strafbar ⟨2026, 1, 1⟩ 7 "4" = none ∧
+    strafbar ⟨2026, 1, 1⟩ 9 "2" = none ∧
     strafbar ⟨2023, 3, 31⟩ 3 "2" = none ∧
     geldstrafeZulaessig ⟨2026, 1, 1⟩ 140000 = some true ∧ geldstrafeZulaessig ⟨2026, 1, 1⟩ 140001 = some false ∧
     folgeNachStrafe ⟨2026, 1, 1⟩ 1 = some .androhung ∧ folgeNachStrafe ⟨2026, 1, 1⟩ 2 = some .untersagung ∧

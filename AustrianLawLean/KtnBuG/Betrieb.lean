@@ -168,7 +168,9 @@ inductive Arbeitskraft where
   | familie
   /-- Üblicherweise im landwirtschaftlichen Betrieb beschäftigt. -/
   | betrieb
-  /-- Schülerin oder Schüler einer landwirtschaftlichen Schule im lehrplanmäßigen Pflichtpraktikum. -/
+  /-- Schülerin oder Schüler einer landwirtschaftlichen Fachschule oder berufsbildenden höheren Schule, die oder der
+      das im Lehrplan vorgesehene Pflichtpraktikum im landwirtschaftlichen Betrieb der oder des Buschenschankberechtigten
+      absolviert. -/
   | pflichtpraktikum
   | fremd
   deriving Repr, DecidableEq
@@ -186,7 +188,8 @@ inductive Angebot where
   | anderes
   deriving Repr, DecidableEq
 
-/-- § 5 Abs 3: Was der Satz nennt, ist verboten; zu anderem sagt er nichts (`none`). -/
+/-- § 5 Abs 3: Was der Satz nennt, ist in den Ausschankräumen oder allfälligen sonstigen Betriebsflächen verboten (der
+    Ort ist vorausgesetzt); zu anderem sagt er nichts (`none`). -/
 def angebotVerboten (stichtag : Datum) (a : Angebot) : Option Bool :=
   match a with
   | .anderes => none

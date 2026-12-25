@@ -60,7 +60,7 @@ Abfragen in `FreiwG/Dienste.lean`. Keine Rechtsprechung gefunden.
 ## Befunde
 
 * **Seit 1. 9. 2023 steht bei den Förderbedingungen kein „nur“ mehr (`eine_bedingung_lesarten`).** Wer die
-  Freiwilligen aufklärt, aber keinen Freiwilligenpass ausstellt, war nach der alten Fassung nicht förderbar; nach
+  Freiwilligen aufklärt, aber keinen Freiwilligenpass ausstellt, obwohl er rechtzeitig verlangt wird, war nach der alten Fassung nicht förderbar; nach
   der geltenden hängt es im Modell an der offenen Lesart.
 * **Staatspreis ohne „jährlich“ (`staatspreis_nicht_mehr_jaehrlich`).** Bis 30. 9. 2026 ordnete § 4 Abs 4 eine
   jährliche Verleihung an; die Fassung ab 1. 10. 2026 nennt keinen Abstand.
@@ -261,7 +261,8 @@ inductive Posten where
   | freiwilligenzentren
   /-- § 21: Freiwilliges Sozialjahr, jährlich. -/
   | sozialjahr
-  /-- § 27a Abs 1: Gedenk-, Friedens- und Sozialdienst im Ausland, jährlich. -/
+  /-- § 27a Abs 1: Gedenk-, Friedens- und Sozialdienst im Ausland, jährlich (2016 und 2017: § 27a Abs 2 Z 1 der damaligen
+      Fassung, an einen Förderverein). -/
   | auslandsdienst
   /-- § 27a Abs 2: Höchstbetrag für Informations- und Aufklärungsarbeit, jährlich zusätzlich. -/
   | aufklaerungHoechstens

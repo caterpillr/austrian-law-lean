@@ -29,6 +29,9 @@ Zitate:
 * **„Notwendigen Fahrtkosten“:** Ob eine Fahrt notwendig ist, ist eine Wertung.
 * **Netzkarte:** Ist eine bundesweit gültige Netzkarte zur Verfügung gestellt, gilt der Ersatz als abgegolten:
   `bar` (ein weiterer Geldersatz) ist dann ausgeschlossen.
+* **Private Fahrt mit der Netzkarte:** § 13a Abs 4 nennt nur den »hierfür geleisteten Fahrpreis«. Ob für eine Fahrt mit
+  der zur Verfügung gestellten Netzkarte etwas zu ersetzen ist, sagt der Text nicht; das Modell entscheidet es nicht
+  (`aufKostenDesBundes` meint einen je Fahrt geleisteten Fahrpreis).
 * **Vor dem 1. 10. 2023** gab es § 13a in diesem Gesetz nicht: `none`.
 
 ## Rechtsprechung
@@ -88,7 +91,7 @@ structure Fahrt where
   berechtigt : Wertung := .offen
   /-- Abs 1: Die Fahrtkosten sind »notwendig« (Wertung). -/
   notwendig : Wertung := .offen
-  /-- Die Fahrt wurde auf Kosten des Bundes benützt (Ersatz geleistet oder Karte bezahlt). -/
+  /-- Der Bund hat für diese Fahrt den Fahrpreis geleistet (»hierfür geleisteten Fahrpreis«, Abs 4). -/
   aufKostenDesBundes : Bool
   /-- Verkehrsmittel. -/
   verkehrsmittel : Verkehrsmittel

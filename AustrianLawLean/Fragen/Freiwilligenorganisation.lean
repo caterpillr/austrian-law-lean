@@ -18,7 +18,7 @@ open Grundlagen Grundlagen.Wertung Grundlagen.Fristende
 open FreiwG.Organisation
 
 /-- **Frage:** Unser Verein klärt die Freiwilligen über die Rahmenbedingungen auf, stellt aber keinen Freiwilligenpass
-    aus. Können wir trotzdem gefördert werden?
+    aus, obwohl er rechtzeitig verlangt wird. Können wir trotzdem gefördert werden?
     **Antwort:** Offen nach der seit 1. September 2023 geltenden Fassung (§ 3 Abs 3 FreiwG), weil sie nicht sagt, ob
     beide Ziffern zugleich nötig sind; bis 31. August 2023 lautete die Antwort Nein („nur dann“). Ein Anspruch auf
     Förderung besteht in keinem Fall (§ 2 Abs 3). -/

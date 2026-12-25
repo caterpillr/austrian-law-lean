@@ -196,7 +196,8 @@ def zuschussEinzustellen (recht : Recht) (stichtag : Datum) (l : Zuschusslage) :
   else some (l.gekuendigt || l.uebertragenOhneZustimmung || l.zurueckgezahlt || l.auflagenVerletzt)
 
 /-- § 29 Abs 4: Bauzuschüsse (§ 16a) sind nur wegen nicht eingehaltener Bedingungen und Auflagen zurückzufordern; die anderen Gründe des Abs 3
-    nennt Abs 4 nicht.
+    nennt Abs 4 nicht. Für frühere Förderungen nennt § 34 Abs 2 nur die Kündigungs- und Einstellungsgründe des § 29; dass die
+    Rückforderung nach Abs 4 auch für sie gilt, ist eine **Lesart**.
     @key p29/abs4 -/
 def bauzuschussZurueck (recht : Recht) (stichtag : Datum) (l : Zuschusslage) : Option Bool :=
   if Datum.lt stichtag fassung2021 || (paragraph29Anwendbar recht).isNone then none else some l.auflagenVerletzt

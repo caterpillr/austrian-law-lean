@@ -53,10 +53,11 @@ Rechtsprechung gefunden.
   auch die Verringerung der Mitgliederzahl, wenn Vorschläge ausbleiben.
 * **Ein Beschluss braucht mehr als ein Viertel aller Mitglieder (`beschluss_mehr_als_ein_viertel`).** Aus
   ‚mindestens die Hälfte anwesend‘ und ‚Mehrheit der Anwesenden‘ folgt das; bei 20 Mitgliedern genügen sechs
-  Stimmen, wenn 10 oder 11 anwesend sind; fünf genügen nie (`viertel_scharf`).
+  Stimmen, wenn 10 anwesend sind; fünf genügen dann nicht (`viertel_scharf`).
 
 ## Nicht modelliert
 
+* § 32 Abs 3 geltende Fassung (keine Bestellung ohne ausgeübtes Vorschlagsrecht): keine eigene Funktion.
 * Ziele und Aufgaben (§§ 29, 30), die Sitzzahl (§ 31 nennt „je eine Vertretung aller Bundesministerien“ und
   Vertretungen aus den Bereichen der Z 3 ohne Zahl), die Repräsentativität der vorschlagenden Organisationen
   (§ 31 Z 3 Satz 2 und 3), Ersatzmitglieder, Unentgeltlichkeit, die Vorschlagsberechtigten (§ 32 Abs 2), Sitzungen
@@ -132,14 +133,10 @@ theorem funktionsdauer_entfallen :
     funktionsdauerJahre ⟨2012, 6, 1⟩ = some 5 ∧ funktionsdauerJahre ⟨2023, 8, 31⟩ = some 5 ∧
     funktionsdauerJahre ⟨2023, 9, 1⟩ = none ∧ funktionsdauerJahre ⟨2012, 5, 31⟩ = none := by decide
 
-/-- § 32 Abs 3 (geltende Fassung): Darf bestellt werden? Ohne ausgeübtes Vorschlagsrecht nein. `true` heißt nur:
-    Abs 3 steht nicht entgegen. -/
-def keinHindernisAbs3 (vorschlagsrechtAusgeuebt : Bool) : Bool := vorschlagsrechtAusgeuebt
-
 /-- § 32 Abs 3 in der Fassung bis 31. 8. 2023: Mitgliederzahl, solange nach zwei Monaten nicht vorgeschlagen ist. -/
 def mitgliederzahlBis2023 (soll nichtVorgeschlagen : Nat) : Nat := soll - nichtVorgeschlagen
 
-example : keinHindernisAbs3 false = false ∧ keinHindernisAbs3 true = true ∧ mitgliederzahlBis2023 30 2 = 28 := by
+example : mitgliederzahlBis2023 30 2 = 28 := by
   decide
 
 /-- Ab diesem Tag gilt die geltende Fassung des § 32 (§ 46 Abs 16). -/

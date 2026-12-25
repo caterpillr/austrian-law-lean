@@ -181,7 +181,8 @@ inductive Angebot where
   | anderes
   deriving Repr, DecidableEq
 
-/-- § 10 Abs 4: Spiele und Tanzveranstaltungen sind verboten; zu anderem sagt der Absatz nichts (`none`). -/
+/-- § 10 Abs 4: Spiele und Tanzveranstaltungen sind in den Ausschankräumen oder allfälligen sonstigen Betriebsflächen
+    verboten (der Ort ist vorausgesetzt); zu anderem sagt der Absatz nichts (`none`). -/
 def spielUndTanzVerboten (stichtag : Datum) (a : Angebot) : Option Bool :=
   if a = .anderes then none else abFassung fassungAb stichtag true
 

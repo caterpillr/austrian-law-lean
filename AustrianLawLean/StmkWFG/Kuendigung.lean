@@ -62,6 +62,8 @@ Rechtsprechungssatz in dieser Datei.
 
 ## Befunde
 
+Die genannten Sätze folgen unmittelbar aus den Definitionen (ausgewiesen).
+
 * **Die Mahnung steht in der Steiermark nur bei den Zahlungen** (`auflagen_ohne_mahnung`, `zahlung_ohne_mahnung`): § 13 Abs 1 Z 1 verlangt
   Mahnung und Frist im Wortlaut der Z 1, die Z 2 bis 6 verlangen sie nicht.
 * **Die Vorwohnung eines Mieters führt erst nach schriftlicher Androhung und sechs Monaten zur Kündigung** (`vorwohnung_miete_ohne_androhung`),
@@ -77,6 +79,11 @@ Rechtsprechungssatz in dieser Datei.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000948/p47/abs8/satz2-4: Verzinsung ab der widmungswidrigen Verwendung und Absehen davon.
+* **Annahme zum Anwendungsbereich:** § 13 gilt hier für Förderungsdarlehen zur Errichtung (und nach § 27 Abs 2 sinngemäß für die
+  Sanierung), § 14 Abs 4 nur für Zuschüsse nach § 14. Nicht modelliert sind die eigenen Einstellungsgründe für
+  Sanierungsförderungen (§ 28 Abs 2) und § 42 Abs 2, der nur §§ 11 Abs 2 und 12 sinngemäß anwendet (nicht § 13).
+* § 13 Abs 1 Z 5: Das Modell bezieht „ohne Zustimmung des Landes“ auch auf die wertmindernden Änderungen (**Lesart**).
 * @nicht-modelliert 20000948/p14/abs5: Verordnungsermächtigung.
 * @nicht-modelliert 20000948/p47/abs1-4: Inhalt der Zusicherung, vorzuschreibende Bedingungen (Fernwärme, Bankkonto, Skonti, Überlassung der
   Wohnung); nicht Teil dieses Pakets.
@@ -139,7 +146,8 @@ inductive Grund where
   | leerstand (krankheit kurOderUnterricht : Bool) (zwingendBeruflichOderFamiliaer voruebergehend sozialeHaerteDienstnehmer : Wertung)
   /-- Abs 3 Z 3: Recht an der bisherigen Wohnung nicht binnen sechs Monaten nach Bezug aufgegeben (§ 2 Z 12 lit d). -/
   | vorwohnung (mietwohnung : Bool) (bezugAm : Datum) (ausnahme : Wertung) (androhung aufgegeben vermieterKuendigt : Option Datum)
-  /-- Abs 3 Z 4: Anträge zur Einverleibung des Eigentums nicht binnen sechs Monaten gestellt. -/
+  /-- Abs 3 Z 4: Anträge zur Einverleibung des Eigentums nicht binnen sechs Monaten gestellt und die Urkunden nicht errichtet
+      (`erledigtAm`: Tag, an dem beides erledigt war). -/
   | eigentumsantrag (voraussetzungenAm : Datum) (erledigtAm : Option Datum)
   /-- Abs 3 Z 5: nicht binnen sechs Monaten nach Benützungsbewilligung oder Räumung bezogen; `erstreckt`: Ende der erstreckten Frist. -/
   | nichtBezogen (bewilligungOderRaeumungAm : Datum) (bezogenAm erstreckt : Option Datum)
@@ -185,7 +193,7 @@ inductive Ergebnis where
   | altesRecht
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 1 und 3 samt dem Absehen nach Abs 2 (nur für Z 1; `interessenGefaehrdet`: schutzwürdige Interessen von Wohnungsinhabern würden
+/-- § 13 Abs 1 und 3 (Förderungsdarlehen zur Errichtung, nach § 27 Abs 2 auch Sanierung) samt dem Absehen nach Abs 2 (nur für Z 1; `interessenGefaehrdet`: schutzwürdige Interessen von Wohnungsinhabern würden
     gefährdet). `none` vor dem 1. Jänner 1999.
     @key p13/abs1
     @key p13/abs2
@@ -243,7 +251,7 @@ def faelligstellungBeiKonkurs (recht : Recht) (stichtag : Datum) (eroeffnet : Bo
     @key p14/abs1 -/
 def zuschussDauerZulaessig (jahre : Nat) : Bool := decide (5 ≤ jahre) && decide (jahre ≤ 25)
 
-/-- § 14 Abs 4: Liegt ein Kündigungsgrund nach § 13 Abs 1 oder 3 vor, sind die Zuschüsse einzustellen und zurückzuzahlen. § 13 Abs 7 lässt
+/-- § 14 Abs 4 (nur Zuschüsse nach § 14): Liegt ein Kündigungsgrund nach § 13 Abs 1 oder 3 vor, sind die Zuschüsse einzustellen und zurückzuzahlen. § 13 Abs 7 lässt
     Abs 1 bis 6 für Zuschüsse sinngemäß gelten, also auch das Absehen nach Abs 2 (nur Z 1): Bei gefährdeten Interessen stehen die Lesarten
     „einzustellen“ (§ 14 Abs 4) und „Absehen möglich“ nebeneinander, das Modell gibt `offen`. `none` wie bei `kuendigung`.
     @key p14/abs4 -/
@@ -266,7 +274,7 @@ def widerrufMoeglich (stichtag : Datum) (vorZuzaehlung alleVoraussetzungenErfuel
   if Datum.lt stichtag fassung47 then none else some (vorZuzaehlung && !alleVoraussetzungenErfuellt)
 
 /-- § 47 Abs 8: Bei widmungswidriger Verwendung sind Förderungen zurückzuzahlen (auch die früheren, § 55 Abs 4).
-    @key p47/abs8 -/
+    @key p47/abs8/satz1 -/
 def rueckzahlungPflicht (stichtag : Datum) (widmungswidrig : Bool) : Option Bool :=
   if Datum.lt stichtag fassung47 then none else some widmungswidrig
 

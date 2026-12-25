@@ -228,7 +228,7 @@ theorem verlaengerung_grenze :
     verlaengerungNutzbar ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ true = some .nein ∧
     verlaengerungNutzbar ⟨2001, 7, 1⟩ ⟨2001, 8, 9⟩ false = none := by decide +kernel
 
-/-- § 5: Edelkastanien sind erlaubt, andere warme Speisen nicht. -/
+/-- § 5: Edelkastanien sind erlaubt, andere warme Speisen nicht (ausgewiesen: folgt aus der Definition). -/
 theorem kastanien_und_warm : speiseZulaessig ⟨2026, 10, 1⟩ .edelkastanien = some true ∧
     speiseZulaessig ⟨2026, 10, 1⟩ .warm = some false ∧ speiseZulaessig ⟨2026, 10, 1⟩ .herkoemmlichKalt = some true ∧
     speiseZulaessig ⟨2026, 10, 1⟩ .andereKalt = some false ∧ speiseZulaessig ⟨2026, 10, 1⟩ .obst = some true ∧
@@ -257,7 +257,8 @@ example : voraussetzungenFehlenNachAbs2 ⟨2026, 1, 1⟩ ⟨.finanzvergehen, tru
     voraussetzungenFehlenNachAbs2 ⟨2026, 1, 1⟩ ⟨.gewinnsuchtOderSittlichkeit, false, .offen⟩ = some .offen ∧
     voraussetzungenFehlenNachAbs2 ⟨2026, 1, 1⟩ ⟨.andere, false, .ja⟩ = some .nein := by decide
 
-/-- § 7: 2 000 Euro zulässig, 2 000,01 nicht; Androhung, sechs Monate, ein Jahr. -/
+/-- § 7: 2 000 Euro zulässig, 2 000,01 nicht; Androhung, sechs Monate, ein Jahr (ausgewiesen: folgt aus der
+    Definition). -/
 theorem untersagung_stufen : geldstrafeZulaessig ⟨2026, 1, 1⟩ 200000 = some true ∧
     geldstrafeZulaessig ⟨2026, 1, 1⟩ 200001 = some false ∧
     folgeNachStrafe ⟨2026, 1, 1⟩ true 1 = some .androhung ∧

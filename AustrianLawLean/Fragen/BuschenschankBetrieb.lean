@@ -55,8 +55,8 @@ open AustrianLawLean.NOeBuG in
 theorem frage_noe_limonade : erfrischungsSortenZulaessig ⟨2026, 7, 1⟩ 3 = some false := by decide
 
 open AustrianLawLean.NOeBuG in
-/-- **Frage:** Ein niederösterreichischer Betrieb bewirtschaftet seit 1966 einen Weingarten 5 km jenseits der
-    Landesgrenze, gerechnet von der Gemeinde der Hauptbetriebsstätte. Darf dessen Wein ausgeschenkt werden?
+/-- **Frage:** Ein niederösterreichischer Betrieb bewirtschaftet seit 1966 einen Weingarten außerhalb
+    Niederösterreichs, 5 km Luftlinie von der Grenze der Gemeinde der Hauptbetriebsstätte. Darf dessen Wein ausgeschenkt werden?
     **Antwort:** Nein, die Fläche muss spätestens seit 1965 von der Hauptbetriebsstätte aus bewirtschaftet werden
     (§ 4 Abs 2). -/
 theorem frage_noe_weingarten_1966 :
@@ -82,7 +82,8 @@ theorem frage_stmk_zweite_uebertretung :
 open AustrianLawLean.WrBuG in
 /-- **Frage:** In meinem Wiener Buschenschank kostet das billigste Achtel Wein 3,00 Euro. Genügt ein Viertel Traubensaft
     um 6,00 Euro als günstiges alkoholfreies Getränk?
-    **Antwort:** Ja, beim Preis: beides sind 24 Euro je Liter, und der Saft darf je Liter nicht teurer sein (§ 10 Abs 1).
+    **Antwort:** Ja, beim Preis, wenn außer Obstwein kein anderes kaltes alkoholisches Getränk je Liter billiger ist: Wein
+    und Saft kosten 24 Euro je Liter, und der Saft darf je Liter nicht teurer sein (§ 10 Abs 1).
     Er ist außerdem besonders zu kennzeichnen. -/
 theorem frage_wien_saft : preisregelErfuellt ⟨2026, 1, 1⟩ [⟨600, 250⟩] [⟨300, 125⟩] = some true := by decide
 
@@ -93,7 +94,7 @@ open AustrianLawLean.WrBuG in
 theorem frage_wien_zukauf : gesperrtWegenZukauf ⟨2026, 10, 1⟩ ⟨2028, 4, 1⟩ = some .ja := by decide
 
 open AustrianLawLean.WrBuG in
-/-- **Frage:** Ich will in der Woche ab dem 8. Juni 2026 in meinem Weingarten von Montag bis Freitag ausschenken. Geht
+/-- **Frage:** Ich will in der Woche ab dem 8. Juni 2026 in meinem Wiener Weingarten von Montag bis Freitag ausschenken. Geht
     das?
     **Antwort:** Nein, im Weingarten außerhalb des Betriebsstandortes und der sonstigen Betriebsflächen sind es vier Tage
     je Kalenderwoche, zusätzlich Feiertage (§ 4 Abs 3e). -/
@@ -102,7 +103,7 @@ theorem frage_wien_fuenf_tage :
       = some false := by decide +kernel
 
 open AustrianLawLean.WrBuG in
-/-- **Frage:** Nur ein einziger Nachbar wird wiederholt unzumutbar belästigt. Kann der Magistrat die Ausschankzeit
+/-- **Frage:** Bei einem Buschenschank in Wien: Nur ein einziger Nachbar wird wiederholt unzumutbar belästigt. Kann der Magistrat die Ausschankzeit
     verkürzen?
     **Antwort:** Ja, die Belästigung eines Nachbarn genügt (VwGH 95/01/0233, zur damaligen Fassung des § 7 Abs 4).
     Vorausgesetzt ist, dass sie unzumutbar ist und der Nachbar nicht erst nach Errichtung des Buschenschankes zugezogen ist
