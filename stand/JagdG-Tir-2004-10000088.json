@@ -60,6 +60,51 @@
       "dateien": [
         "AustrianLawLean/TirJagdG/Jagdkarte.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LTI40047319",
+      "hash": "sha256:a65643ad571e76fe6975fc6a333676f2a0d48033f2eed78e7b430b9c6b5e2fd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Wildschaden.lean"
+      ],
+      "historisch": [
+        "LTI40037588"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LTI40037589",
+      "hash": "sha256:2843465c33fe6cd0cb3db832cb37a8b380398758202c48d3a163126aafcdbb57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LTI40028281",
+      "hash": "sha256:b16c9d67394da1cba7fd239b682443ee40fad879d068ea3431672e3e1c18c190",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Wildschaden.lean"
+      ]
     }
   ]
 }

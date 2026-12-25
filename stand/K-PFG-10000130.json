@@ -30,7 +30,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/KtnPFG/Foerderung.lean"
+        "AustrianLawLean/KtnPFG/Foerderung.lean",
+        "AustrianLawLean/KtnPFG/Raten.lean"
       ]
     },
     {
@@ -44,7 +45,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/KtnPFG/Foerderung.lean"
+        "AustrianLawLean/KtnPFG/Foerderung.lean",
+        "AustrianLawLean/KtnPFG/Raten.lean"
+      ],
+      "historisch": [
+        "LKT40010429"
       ]
     },
     {
@@ -58,7 +63,37 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/KtnPFG/Foerderung.lean"
+        "AustrianLawLean/KtnPFG/Foerderung.lean",
+        "AustrianLawLean/KtnPFG/Raten.lean"
+      ]
+    },
+    {
+      "kurz": "K-PFG",
+      "gesetzesnummer": "10000130",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40021308",
+      "hash": "sha256:c50e2ce0666e17fede5e5fa7be96c86cfa0a4c91d9787b2f280f9337e7aab4e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnPFG/Wahlwerbung.lean"
+      ],
+      "historisch": [
+        "LKT40008425",
+        "LKT40008809"
+      ]
+    },
+    {
+      "kurz": "K-PFG",
+      "gesetzesnummer": "10000130",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40005609",
+      "dateien": [
+        "AustrianLawLean/KtnPFG/Raten.lean"
       ]
     }
   ]

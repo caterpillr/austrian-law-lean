@@ -76,6 +76,90 @@
       "dateien": [
         "AustrianLawLean/KtnFLG/Verfahren.lean"
       ]
+    },
+    {
+      "kurz": "K-FLG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000074",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40009030",
+      "hash": "sha256:18ff4275e553ba23fa94869b8797f5e8de2d775bc4d9ad64e2864b1a0ba9f726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000074",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT12000573",
+      "hash": "sha256:33b64ee6316651063ed981236c51e55337b68d9405799dd2a04bbd41f9984b0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000074",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "LKT40009034",
+      "hash": "sha256:ad037e1197a8d5bc1927998acb2d6862cf1808ff39e415ce9afe86cc5cf80c0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000074",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40009035",
+      "hash": "sha256:db7c9fc0e46a61ab4395cfe1a688663726717e73b666cf93d25f78e06e6ad086",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000074",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LKT12000581",
+      "hash": "sha256:368dabc0b5aa39ecc42d6c15cc7fc6cb12e223afbde25ba7daebb99ab57a6ec3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000074",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40009036",
+      "hash": "sha256:dfcd97b822613cf9cb73a99a98f253b9a9e14acbee4fc4e038143955b2ba929e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Abfindung.lean"
+      ]
     }
   ]
 }

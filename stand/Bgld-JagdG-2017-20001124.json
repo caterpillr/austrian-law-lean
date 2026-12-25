@@ -77,6 +77,90 @@
       "dateien": [
         "AustrianLawLean/BgldJagdG/Jagdkarte.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "LBG40018993",
+      "hash": "sha256:0f4d72a405c9b90476e615757881ab5ba4d89fafd2c4bfbf0abc261901d910ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "LBG40018997",
+      "hash": "sha256:56863224a7201fe52a74fef47247c110c61f205904689f87247f8bdbb6b22b08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "LBG40018998",
+      "hash": "sha256:df9e9324326d8f6edc9babc518095deac55569f6ccb5e0d2668a682618dcea1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "LBG40019000",
+      "hash": "sha256:afea95a7e6c4f263160d3a1e99936cbe8d5a516b43b11610078862826e382fb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "LBG40026699",
+      "hash": "sha256:3f3e80677281036e7a96cbd1fa17eb797c322eff0603145d0bd063030e0e28b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "LBG40026698",
+      "hash": "sha256:f99aa68aebfb60ec11c7a0dd3abd0b695c91a7c6f8c95f1ad88acb3a33961c71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Wildschaden.lean"
+      ]
     }
   ]
 }

@@ -46,6 +46,37 @@
       "dateien": [
         "AustrianLawLean/VbgJagdG/Jagdkarte.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "gesetzesnummer": "20000567",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LVB40007420",
+      "hash": "sha256:c90b28a96c3366120fce57a9ceada56d5061e5ab89664eea999d7090e30bccbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "gesetzesnummer": "20000567",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LVB40007421",
+      "hash": "sha256:61fa97794baa2700deab73d03c47168fdd12f118577af3e39324c18d090f9c22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Wildschaden.lean"
+      ],
+      "historisch": [
+        "LVB40024793"
+      ]
     }
   ]
 }

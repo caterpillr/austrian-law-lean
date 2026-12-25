@@ -16,9 +16,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean",
+        "AustrianLawLean/StKJHG/Pflege.lean",
+        "AustrianLawLean/StKJHG/Strafen.lean"
       ],
-      "notiz": "nur Z 2 (junge Erwachsene) modelliert"
+      "notiz": "Z 2 (junge Erwachsene), Z 3, 5, 6, 8 (Pflegekind) modelliert"
     },
     {
       "kurz": "StKJHG",
@@ -88,6 +90,119 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40022782",
+      "hash": "sha256:97bd8fcc60b063dae92e36f04352b86cc3f6b760dd5cacd5b8a3c49bbddafc6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Auskunft.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40014798",
+      "hash": "sha256:4895a1ac6e9d8f7fb8b24c80f239919b75888970a73ebeb7005db72328e31a5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Auskunft.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40014819",
+      "hash": "sha256:542e867f32a8f643b58f4ff8e2c9f621d1056e0c84da8a1a8b0839d5ce02573d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40031266",
+      "hash": "sha256:a13fab4d4d643630b0f2c122cad2230aa2e980e01ee50a3860dafba57bd92b13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40022293",
+      "hash": "sha256:8b60fe486bb883e2e5daa9cc6dc548c0dab0532a63af2429ffb72ddf212ad6bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Pflege.lean",
+        "AustrianLawLean/StKJHG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LST40014822",
+      "hash": "sha256:11d13e1d2ea88b9cc769fb11431bda018116584070d2775613024b2f7fd35988",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Auskunft.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LST40022785",
+      "hash": "sha256:c693ff114fa599349bc91d32b971c872f893af71fcf51b022a66db662e23bdb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LST40014836",
+      "hash": "sha256:c8d09f7cef5c067d3ded20155c1167db4c579cb64b56e2969f15e731a222cea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StKJHG/Pflege.lean"
       ]
     }
   ],

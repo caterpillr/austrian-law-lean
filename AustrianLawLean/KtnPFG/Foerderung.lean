@@ -66,12 +66,13 @@ Keine Aussage dieses Moduls stützt sich auf eine Entscheidung.
 
 ## Nicht modelliert
 
-* § 1 (Landtagsparteien), § 2 (Antrag, Vierteljahresüberweisungen, Ruhen der Überweisungen bei Verletzung der Pflichten nach § 4 Abs 4).
-* § 3 Abs 1 (Verwendungszwecke im Einzelnen), Abs 6a (aliquote Kürzung), Abs 7 (Mitgliederzahl im Wahljahr) und Abs 8 (keine weiteren
-  Raten nach dem Ausscheiden aus dem Landtag).
-* § 4 Abs 1 bis 3, Abs 5 und Abs 6 (Aufzeichnungen, Wirtschaftsprüfer, Erlöschen des Anspruchs, Veröffentlichung).
-* § 5 (Wahlwerbung: Höchstsumme samt Valorisierung nach Abs 1a, Bericht, Verlust des Antragsrechts).
-* § 6 (Inkrafttreten) und die Übergangsbestimmungen (Art II, Art III und Art V des Änderungsgesetzes).
+* § 1 (Landtagsparteien), § 2 Abs 1 bis 3 (Antrag, erstmalige Förderung außerhalb des Falls der neu vertretenen Partei,
+  Vierteljahresüberweisungen).
+* § 3 Abs 1 (Verwendungszwecke im Einzelnen).
+* § 4 Abs 1 und 2 (Aufzeichnungen, Inhalt des Berichts außer der Schwelle für sonstige Aufwände), Abs 6 (Veröffentlichung).
+* § 5 Abs 2 (welche Ausgaben Wahlwerbung sind) und Abs 6 (Übereinkommen).
+* § 6 (Inkrafttreten) und die übrigen Übergangsbestimmungen der Anlage.
+* §§ 2 Abs 2 Satz 2 und Abs 4, 3 Abs 6a bis 8, 4 Abs 3 bis 5 stehen in `KtnPFG/Raten.lean`, § 5 in `KtnPFG/Wahlwerbung.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
