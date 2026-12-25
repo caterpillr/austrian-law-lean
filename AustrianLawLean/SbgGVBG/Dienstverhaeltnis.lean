@@ -71,6 +71,7 @@ Vertragsbedienstetenrecht (RS0105940, RS0117960, RS0106298, RS0029652). Zwei dav
 einer Kündigung nach § 116 Abs 2 Z 1 Gem-VBG Salzburg; RS0117960 betrifft das NÖ Gemeinde-Vertragsbedienstetengesetz 1976,
 RS0106298 das Steiermärkische Gesetz. Sie sind nicht als Rechtssätze zu den hier modellierten Bestimmungen verwendet. Zur
 Probezeit keine Treffer; VwGH und LVwG zur Kündigung: keine Treffer. Dieses Modul stützt sich deshalb auf den Wortlaut.
+Entscheidungstexte: zur nachträglichen Genehmigung einer Kündigung (OGH 9ObA88/14b) siehe `SbgGVBG.Ende`.
 
 ## Befunde
 
@@ -101,9 +102,9 @@ Probezeit keine Treffer; VwGH und LVwG zur Kündigung: keine Treffer. Dieses Mod
   rechtsunwirksam): nicht modelliert.
 * § 10a Satz 3 (bei Vertragsverlängerung für dieselbe Funktion und dieselben Aufgaben keine neue Probezeit): nicht modelliert.
 * § 11 Abs 1 Satz 1 (Begriff der Befristung): nicht modelliert.
-* § 117 Satz 2 (Ende der Frist mit Ablauf einer Kalenderwoche bzw. eines Kalendermonats): nicht modelliert; die Frist
-  gibt nur die Länge an, nicht den Endtermin.
-* Entlassung, Auflösung, Dienstfreistellung, Karenz: nicht modelliert.
+* § 117 Satz 2 (Endtermin der Frist) steht in `SbgGVBG.Ende`.
+* Entlassung, Auflösung (Gründe), Dienstfreistellung, Karenz: nicht modelliert; die Folgen für Urlaubsentschädigung und
+  Abfertigung stehen in `SbgGVBG.Ende`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -118,8 +119,8 @@ open AustrianLawLean.GemVBG
 
 /-- § 117 Gem-VBG: Kündigungsfrist nach der zugerechneten Dauer des Dienstverhältnisses in vollen Monaten (inklusive der
 Zurechnung nach § 113 Abs 10, die nicht modelliert ist). Staffel: weniger als 6 Monate 1 Woche; 6 Monate 2 Wochen; 1 Jahr
-1 Monat; 2 Jahre 2 Monate; 5 Jahre 3 Monate; 10 Jahre 4 Monate; 15 Jahre 5 Monate. Der Endtermin der Frist (§ 117 Satz 2) ist
-nicht modelliert. -/
+1 Monat; 2 Jahre 2 Monate; 5 Jahre 3 Monate; 10 Jahre 4 Monate; 15 Jahre 5 Monate. Den Endtermin der Frist (§ 117 Satz 2)
+rechnet `SbgGVBG.Ende`. -/
 def kuendigungsfrist (zugerechneteMonate : Nat) : Frist :=
   if zugerechneteMonate < 6 then .wochen 1
   else if zugerechneteMonate < 12 then .wochen 2
