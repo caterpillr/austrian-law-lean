@@ -28,7 +28,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Stichtage
 
 Alle Funktionen rechnen Fassungen ab 7. Dezember 2012 (Inkrafttreten, § 118) und geben davor `offen`. Die Aufbewahrungsfristen
-(§ 36 Abs 7 und 11), die Entlassungsgründe (§ 70 Abs 1 und 3) und die Obduktion (§ 71 Abs 1 und 2) lauten seit 2012 gleich;
+(§ 36 Abs 7 und 11), die Entlassungsgründe (§ 70 Abs 1 und 3) und die Obduktion (§ 71 Abs 1 und 2) haben seit 2012 dieselben Rechtsfolgen (§ 36 Abs 7 nennt Videoaufnahmen erst in späterer Fassung, vorher fielen sie
+unter die anderen Bestandteile);
 spätere Änderungen betreffen Verweise, Befunde und die Übermittlung des Entlassungsbriefs.
 
 ## Rechtsprechung
