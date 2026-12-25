@@ -1742,6 +1742,7 @@ import AustrianLawLean.Fragen.FinanzstrafrechtVollzug
 import AustrianLawLean.Fragen.FirmenbuchGericht
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
+import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.Flurverfassung
@@ -2070,6 +2071,7 @@ import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
+import AustrianLawLean.Fragen.VolksrechteLaender
 import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
@@ -2962,6 +2964,9 @@ import AustrianLawLean.KtnStrG.Strafen
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVAG.Geltung
 import AustrianLawLean.KtnVAG.Verfahren
+import AustrianLawLean.KtnVbegG.Anmeldung
+import AustrianLawLean.KtnVbegG.Eintragung
+import AustrianLawLean.KtnVbegG.Ergebnis
 import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
 import AustrianLawLean.KtnWBFG.Foerderungswerber
@@ -3476,6 +3481,8 @@ import AustrianLawLean.SbgSSchG.Strafen
 import AustrianLawLean.SbgStrG.Bauabstand
 import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgVAG.Anmeldung
+import AustrianLawLean.SbgVAVbG.Antrag
+import AustrianLawLean.SbgVAVbG.Volksabstimmung
 import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
 import AustrianLawLean.SbgWFG.Foerderungswerber
@@ -4433,7 +4440,9 @@ import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgBZG.Bienenstand
 import AustrianLawLean.VbgCampG.Begriff
 import AustrianLawLean.VbgCampG.Bewilligung
+import AustrianLawLean.VbgFischG.Aufsicht
 import AustrianLawLean.VbgFischG.Fischkarte
+import AustrianLawLean.VbgFischG.Revier
 import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgFwG.Mitglieder
@@ -4732,7 +4741,9 @@ import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrBuG.Betrieb
 import AustrianLawLean.WrBuG.Standort
+import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.WrFischG.Fischkarte
+import AustrianLawLean.WrFischG.Pacht
 import AustrianLawLean.WrFwG.Betrieb
 import AustrianLawLean.WrFwG.Mitglieder
 import AustrianLawLean.WRG.Anlagen
@@ -4770,6 +4781,7 @@ import AustrianLawLean.WrTHG.Leinenpflicht
 import AustrianLawLean.WrTHG.Pflichthunde
 import AustrianLawLean.WrTHG.Pruefung
 import AustrianLawLean.WrTHG.Strafen
+import AustrianLawLean.WrVbegG.Antrag
 import AustrianLawLean.WrVbegG.Volksbegehren
 import AustrianLawLean.WrVG.Anmeldung
 import AustrianLawLean.WrVG.Betrieb

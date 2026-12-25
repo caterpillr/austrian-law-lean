@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/KtnVbegG/Anmeldung.lean",
         "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
       ]
     },
@@ -44,6 +45,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/KtnVbegG/Anmeldung.lean",
         "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
       ]
     },
@@ -58,6 +60,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/KtnVbegG/Anmeldung.lean",
         "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
       ]
     },
@@ -72,6 +75,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/KtnVbegG/Anmeldung.lean",
         "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
       ]
     },
@@ -100,6 +104,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/KtnVbegG/Ergebnis.lean",
         "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
       ]
     },
@@ -114,9 +119,110 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/KtnVbegG/Anmeldung.lean",
+        "AustrianLawLean/KtnVbegG/Eintragung.lean",
+        "AustrianLawLean/KtnVbegG/Ergebnis.lean",
         "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
       ],
       "notiz": "§ 22 Abs 1 (Inkrafttreten 1. 7. 2025) und Abs 3 (Übergang)"
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40017746",
+      "hash": "sha256:44702efa3f12cc9ca6aa4963248983bbde6f7932097996054a32db200905b2b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40017750",
+      "hash": "sha256:b0bcae69ff2e6f37dc5d25059cb752c92671644b148fcceb4f2e142f453e89c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40017751",
+      "hash": "sha256:e94a69ebcd3fa8c49485c49ff6b45f3d8fba3d9689c10a34580d3fe2f7ff80dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40017752",
+      "hash": "sha256:980ac5ffd2dc6fd963a226079e255434de13508bc0bfa76223b9497d565dd5f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40017754",
+      "hash": "sha256:ad1520b9fd361042dfbe48139863a68ff3dceacfee155a6fe4eadb3f9147dd59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40017757",
+      "hash": "sha256:f3fd355b7d2e980369eaf0f2aef5572722a15b431cb8256e279e8b92d46daff6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40017759",
+      "hash": "sha256:a716ff1ad9d90bf83f5b9db122a048d372bd8c89dd8ca26816f7a34bbec43b94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Ergebnis.lean"
+      ]
     }
   ]
 }

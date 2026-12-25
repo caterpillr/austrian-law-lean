@@ -111,3 +111,7 @@ Nach dem Review, je eine Zeile in CORRECTIONS.md: `VGG/Frist` (Verjährung an fr
 * Keine Judikaturabfrage zu §§ 9, 41, 44, 137, 536, 538, 1374 ABGB, §§ 9a bis 9c KSchG, § 49k MRG.
 * Das Erkenntnis VfGH G 258/2017 wurde nicht gelesen.
 * Der unabhängige Review und seine Erledigung stehen in `reviews/2026-12-25-luecken-1-zivilrecht-review.md`.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `4287239d8`: alle Spalten 0, Negativkontrollen nicht gelaufen (kein Prüfcode geändert).

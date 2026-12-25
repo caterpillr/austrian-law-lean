@@ -114,8 +114,8 @@ Quoren der Landesverfassungen gelesen, daher keine zitiert.
   10 000 Stimmberechtigten muss „in einer Volksabstimmung angenommen“ sein, bevor die Landesregierung ihn dem Landtag vorlegt (Art 21 Abs 2).
 * **Zwei Länder lassen eine Volksabstimmung nur bei hoher Beteiligung scheitern:** In Wien (Beteiligung von wenigstens der Hälfte) und Tirol
   (mehr als die Hälfte) entscheidet ein Beteiligungsquorum über die Ablehnung; sonst kommt es nur auf die Mehrheit an
-  (`abstimmung_wien_tirol_beteiligungsquorum`). Im Burgenland gilt der Beschluss nur, wenn die Mehrheit dafür stimmt; die Steiermark nennt
-  keine Regel im Verfassungstext.
+  (`abstimmung_wien_tirol_beteiligungsquorum`). Im Burgenland und in Salzburg (Art 5 Abs 4: „unbedingte Mehrheit der gültig abgegebenen Stimmen“) gilt
+  der Beschluss nur, wenn die Mehrheit dafür stimmt; die Steiermark nennt keine Regel im Verfassungstext.
 * **Wien und Tirol im Grenzfall:** Bei genau der Hälfte Beteiligung kann ein Gesetzesbeschluss in Wien abgelehnt werden, in Tirol nicht
   (`wien_tirol_grenzfall`). Das ist der Unterschied zwischen „wenigstens der Hälfte“ und „mehr als 50 v.H.“.
 * **Wo ein Verlangen der Volksabstimmung möglich ist, ist es in vier von sechs Ländern befristet:** sechs Wochen (Niederösterreich, Steiermark, Tirol),
@@ -372,10 +372,11 @@ structure Ergebnis where
 
 /-- Wie der Verfassungstext das Ergebnis bestimmt. -/
 inductive Abstimmungsregel where
-  /-- Die Mehrheit der abgegebenen (gültigen) Stimmen entscheidet (Kärnten, Niederösterreich, Oberösterreich, Salzburg: „gültigen“; Vorarlberg sagt nur „abgegebenen
+  /-- Die Mehrheit der abgegebenen (gültigen) Stimmen entscheidet (Kärnten, Niederösterreich, Oberösterreich: „gültigen“; Vorarlberg sagt nur „abgegebenen
       Stimmen“, das Modell zählt auch dort die gültigen: Annahme 4). -/
   | mehrheitEntscheidet
-  /-- Der Gesetzesbeschluss ist nur angenommen, wenn die Mehrheit dafür stimmt (Burgenland). -/
+  /-- Der Gesetzesbeschluss ist nur angenommen, wenn die Mehrheit dafür stimmt (Burgenland; Salzburg: Art 5 Abs 4 „unbedingte Mehrheit“, bei
+      Gleichstand also nicht angenommen). -/
   | zustimmungNoetig
   /-- Abgelehnt ist er nur bei Beteiligung von wenigstens der Hälfte (`strikt = false`, Wien) beziehungsweise mehr als der Hälfte
       (`strikt = true`, Tirol) der Stimmberechtigten und Mehrheit der Stimmen dagegen. -/
@@ -390,7 +391,7 @@ def abstimmungsregel : Land → Zelle Abstimmungsregel
   | .kaernten => zelle (some .mehrheitEntscheidet) "Art 34 Abs 2 K-LVG" "LKT40007630" 2012 8 14
   | .niederoesterreich => zelle (some .mehrheitEntscheidet) "Art 28 Abs 1 NÖ LV 1979" "LNO40029400" 2018 8 1
   | .oberoesterreich => zelle (some .mehrheitEntscheidet) "Art 60 Abs 4 Oö. L-VG" "LOO40013489" 2013 2 16
-  | .salzburg => zelle (some .mehrheitEntscheidet) "Art 5 Abs 4 Sbg. L-VG 1999" "LSB40018519" 2016 4 8
+  | .salzburg => zelle (some .zustimmungNoetig) "Art 5 Abs 4 Sbg. L-VG 1999" "LSB40018519" 2016 4 8
   | .steiermark => zelle (some .keineRegelImText) "Art 72 Abs 7 Stmk. L-VG 2010" "LST40017342" 2015 1 1
   | .tirol => zelle (some (.ablehnungBeiBeteiligung true)) "Art 39 Abs 4 Tiroler Landesordnung 1989" "LTI40047248" 2022 3 26
   | .vorarlberg => zelle (some .mehrheitEntscheidet) "Art 35 Abs 3 Vlbg. LV" "LVB40000019" 1999 2 26
@@ -561,6 +562,10 @@ theorem stufe2urteil_vier_ausgaenge :
 /-- Burgenland: Zustimmung nötig. 51 000 dafür, 50 000 dagegen: angenommen; Gleichstand: abgelehnt. -/
 example : abstimmungsfolge .burgenland ⟨300000, 101000, 51000, 50000⟩ = .angenommen := by decide
 example : abstimmungsfolge .burgenland ⟨300000, 100000, 50000, 50000⟩ = .abgelehnt := by decide
+
+/-- Salzburg: unbedingte Mehrheit nötig; Gleichstand: abgelehnt, eine Stimme mehr: angenommen. -/
+example : abstimmungsfolge .salzburg ⟨300000, 100000, 50000, 50000⟩ = .abgelehnt := by decide
+example : abstimmungsfolge .salzburg ⟨300000, 101000, 50001, 50000⟩ = .angenommen := by decide
 
 /-- Kärnten: Mehrheit entscheidet; Gleichstand ist nicht geregelt. -/
 example : abstimmungsfolge .kaernten ⟨300000, 100000, 50000, 50000⟩ = .gleichstandNichtGeregelt := by decide
