@@ -105,6 +105,164 @@
       "dateien": [
         "AustrianLawLean/TirJagdG/Wildschaden.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40051026",
+      "hash": "sha256:7227db1ef5e51e2b9f13051237d0a226a1f25492ff14d20bc4651fb5f9de2cbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40039527",
+      "hash": "sha256:1564df9eabb4809ef1f7d671ec1ecd5255d78dfc320435a640fc8b3e91a6d55a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40047294",
+      "hash": "sha256:5086d2acebbf4e3ce88eb17332788d4b18006c7b5a1aab4be9aace20bf31e9b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40037534",
+      "hash": "sha256:baf8a2cb13834702502ab11b9d847d2ae69371f1c801b1e1928a1c63783aa25b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LTI40053960",
+      "hash": "sha256:dc783c823eb92ca4eaeeb860e97cd01d263c52b9cc82cd97b8409f52220b357c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40053950",
+      "hash": "sha256:5052b57e519704ab73731e44e92cd1e66cde7b8a4af3301f53886bf6c8b9a2c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40047300",
+      "hash": "sha256:fa8e32a045dcd9cbce202ecd69762435428fedc44e27aceb090a58e306b32091",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40028239",
+      "hash": "sha256:4462fc2ab16fe015279b27bf46f03f8f37b614b4a5e9cab8509b160442fbe726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40053951",
+      "hash": "sha256:72475b00fb0ddc54d4fb981304e24d49b14c4abf95e643d3bb5373a2a5a7365f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40028241",
+      "hash": "sha256:cef250b06a2ed8c36385e58b33a1816db495e19a13277909ef19cb78b368c7cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Pacht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "JagdG Tir 2004 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Tir 2004 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Pacht.lean"
+      ]
     }
   ]
 }
