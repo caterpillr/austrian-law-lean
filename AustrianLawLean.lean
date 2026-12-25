@@ -2964,7 +2964,9 @@ import AustrianLawLean.OeZG.Landesverbund
 import AustrianLawLean.OeZG.Offenhaltezeiten
 import AustrianLawLean.OFG.Anspruch
 import AustrianLawLean.OFG.Leistungen
+import AustrianLawLean.OoeAufzG.Betrieb
 import AustrianLawLean.OoeAufzG.Pruefung
+import AustrianLawLean.OoeAufzG.Sicherheitspruefung
 import AustrianLawLean.OoeAWG.Anzeige
 import AustrianLawLean.OoeAWG.Sammlung
 import AustrianLawLean.OoeAWG.Strafen
@@ -4326,7 +4328,9 @@ import AustrianLawLean.WMG.Mietbeihilfe
 import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WMG.MindeststandardsAllaussagen
 import AustrianLawLean.WMG.Zeitreihe
+import AustrianLawLean.WrAufzG.Betrieb
 import AustrianLawLean.WrAufzG.Pruefung
+import AustrianLawLean.WrAufzG.Sicherheitspruefung
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
