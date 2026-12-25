@@ -196,6 +196,7 @@ structure Werber where
 nachgeholt werden. Vor 2016 erstmals Gewählte: `offen`. -/
 def ausbildungErfuellt (w : Werber) (tag : Datum) : Wertung :=
   if w.ausbildungAbgeschlossen then .ja else
+  if tag.jahr < 2000 then .offen else
   match w.ersteWahl with
   | none => .ja
   | some e => if Datum.lt e ⟨2016, 1, 1⟩ then .offen
