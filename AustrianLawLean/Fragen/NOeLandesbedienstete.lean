@@ -21,7 +21,7 @@ open AustrianLawLean.NOeLVBG
 sechs Wochen das volle Entgelt? **Antwort:** Nein. Unter fünf Jahren sind es 42 Kalendertage voll (angerechnet werden auch frühere
 Krankenstände), danach 40 v.H. -/
 theorem frage_krankenstand :
-    Dienstverhinderung.hoeheAmTag 36 0 42 = .voll ∧ Dienstverhinderung.hoeheAmTag 36 0 43 = .vierzig := by decide
+    Dienstverhinderung.hoeheAmTag 36 0 6 42 = .voll ∧ Dienstverhinderung.hoeheAmTag 36 0 6 43 = .vierzig := by decide
 
 /-- **Frage:** Habe ich als Vertragsbediensteter des Landes Niederösterreich im Jahr 2027 schon 240 Urlaubsstunden, wenn ich 1984
 geboren bin und erst im Dezember 43 werde? **Antwort:** Ja. Maßgeblich ist, dass die Voraussetzung im Urlaubsjahr eintritt (bei
@@ -30,17 +30,20 @@ theorem frage_urlaub_43 : Urlaub.jahresstunden Urlaub.beispielPerson 2027 = some
 
 /-- **Frage:** Darf mein Dienst beim Land Niederösterreich 14 Stunden dauern, wenn es weder um Kontinuität des Dienstes noch um eine
 auswärtige Tätigkeit geht und nichts Außergewöhnliches passiert? **Antwort:** Nein. Die Grenze sind 13 Stunden (nicht für Betriebe
-nach Art 21 Abs 2 B-VG). -/
+nach Art 21 Abs 2 B-VG und soweit nicht Besonderheiten des Katastrophenschutzes nach § 14g Abs 1 entgegenstehen). -/
 theorem frage_vierzehn_stunden :
     Arbeitszeit.tagesgrenze ⟨2026, 3, 2⟩ Arbeitszeit.beispielRahmen ⟨false, .nein⟩ 840 720 = some .verletzt := by decide
 
 /-- **Frage:** Ist das Umziehen im Krankenhaus Dienstzeit, wenn ich die Dienstkleidung nur dort wechseln darf? **Antwort:** Offen.
-Ja, soweit dadurch die nötige Fremdbestimmung entsteht (RS0132154); ob das so ist, beurteilt das Gericht im Einzelfall. -/
+Ja, wenn dadurch die nötige Fremdbestimmung entsteht (RS0132154); ob das so ist, beurteilt das Gericht im Einzelfall (nicht für
+Betriebe nach Art 21 Abs 2 B-VG). -/
 theorem frage_umkleiden :
-    Arbeitszeit.umkleidezeitDienstzeit true .offen = .offen ∧ Arbeitszeit.umkleidezeitDienstzeit true .ja = .ja := by decide
+    Arbeitszeit.umkleidezeitDienstzeit false true .offen = .offen ∧
+    Arbeitszeit.umkleidezeitDienstzeit false true .ja = .ja := by decide
 
 /-- **Frage:** Gibt es nach 25 Dienstjahren beim Land Niederösterreich drei Monatsentgelte als Jubiläumsbelohnung? **Antwort:** Ja,
-300 v.H. der Bezüge samt Familienbeihilfebetrag, außer bei unbegründetem Austritt oder verschuldeter Entlassung. -/
+300 v.H. der Bezüge samt Familienbeihilfebetrag, außer bei unbegründetem Austritt oder verschuldeter Entlassung (bei
+durchgehender Vollbeschäftigung in den letzten fünf Jahren; sonst kürzt § 54 Abs 6). -/
 theorem frage_jubilaeum :
     Laufbahn.jubilaeum ⟨2026, 11, 1⟩ Laufbahn.beispielStand = some (.betrag 900000) := by decide
 
@@ -49,10 +52,14 @@ theorem frage_jubilaeum :
 theorem frage_freigrenze :
     Ausbildungskosten.ersatz ⟨2026, 1, 20⟩ ⟨2026, 2, 15⟩ 250000 Ausbildungskosten.beispielLage = some .keiner := by decide
 
-/-- **Frage:** Muss ich bei einer Ausbildung um 6 000 Euro ein Jahr nach ihrem Ende noch alles ersetzen, wenn ich kündige?
-**Antwort:** Nein. Nach zwölf vollendeten Monaten sind es 48 Sechzigstel, also 4 800 Euro (ohne die Ausnahmen des § 60a Abs 3). -/
+/-- **Frage:** Muss ich bei einer im Jänner 2025 abgeschlossenen Ausbildung um 6 000 Euro noch alles ersetzen, wenn mein
+Dienstverhältnis durch Kündigung am 31. Jänner 2026 endet? **Antwort:** Nein. Nach zwölf vollendeten Kalendermonaten sind es
+48 Sechzigstel, also 4 800 Euro (ohne die Ausnahmen des § 60a Abs 3). Endet es schon am 20. Jänner 2026, sind es elf Monate und
+4 900 Euro. -/
 theorem frage_ausbildung_ein_jahr :
     Ausbildungskosten.ersatz ⟨2025, 1, 20⟩ ⟨2026, 1, 31⟩ 600000 Ausbildungskosten.beispielLage =
-      some (.ersatz (480000 * 60)) := by decide
+      some (.ersatz (480000 * 60)) ∧
+    Ausbildungskosten.ersatz ⟨2025, 1, 20⟩ ⟨2026, 1, 20⟩ 600000 Ausbildungskosten.beispielLage =
+      some (.ersatz (490000 * 60)) := by decide
 
 end AustrianLawLean.Fragen.NOeLandesbedienstete

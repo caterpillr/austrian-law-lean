@@ -64,6 +64,8 @@ aufweisen, dass eine arbeitsleistungsspezifische Tätigkeit oder Aufgabenerfüll
 
 ## Nicht modelliert
 
+* § 14c Satz 2 (Teilung in höchstens drei Pausen bei Interesse oder Notwendigkeit): `pause` prüft nur die Summe. § 14e Abs 1
+  Satz 2 (die Wochenruhezeit schließt grundsätzlich den Sonntag ein).
 * § 14a Abs 2 bis 7 (Durchrechnung, Turnus- und Wechseldienst, Feiertage, Kindergärten, Saisonverwendung).
 * Die Verordnung nach § 14f Abs 2; § 14f Abs 3 (zumutbarer Arbeitsplatz); welche anderen Gesetze für Betriebe nach Art 21 Abs 2
   B-VG gelten.
@@ -142,6 +144,10 @@ theorem ruhezeit_mindestens (m : Nat) : 660 ≤ mindestRuheMinuten m ∧ (780 �
   unfold mindestRuheMinuten
   omega
 
+/-- § 14d mit § 14b Abs 2 Satz 2: Reicht die Ruhezeit nach einem Dienst von `minuten`? `tagesgrenze` prüft nur den Dienst. -/
+def ruhezeit (stichtag : Datum) (r : Rahmen) (minuten ruheMinuten : Nat) : Option Ergebnis :=
+  pruefe stichtag r (decide (mindestRuheMinuten minuten ≤ ruheMinuten))
+
 /-- Ein Regelfall ohne Betrieb und ohne Besonderheit. -/
 def beispielRahmen : Rahmen := ⟨false, .nein⟩
 
@@ -153,6 +159,12 @@ theorem tagesgrenze_beispiele :
     tagesgrenze ⟨2026, 3, 2⟩ beispielRahmen ⟨true, .nein⟩ 840 719 = some .verletzt ∧
     tagesgrenze ⟨2026, 3, 2⟩ beispielRahmen ⟨false, .offen⟩ 840 720 = some .offen ∧
     tagesgrenze ⟨2014, 12, 31⟩ beispielRahmen ⟨false, .nein⟩ 600 660 = none := by decide
+
+/-- Elf Stunden Ruhe nach jedem Dienst; nach 14 Stunden Dienst zwölf. -/
+theorem ruhezeit_beispiele :
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen 780 660 = some .eingehalten ∧
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen 480 659 = some .verletzt ∧
+    ruhezeit ⟨2026, 3, 2⟩ beispielRahmen 840 719 = some .verletzt := by decide
 
 /-- § 14g: Betriebe sind nicht geregelt, nicht erlaubt; beim Katastrophenschutz hängt das Ergebnis an der Wertung. -/
 theorem betrieb_nicht_geregelt :
@@ -197,25 +209,27 @@ theorem wochenruhe_beispiele :
     wochenruhe ⟨2026, 3, 2⟩ beispielRahmen 2220 120 = some .eingehalten := by decide
 
 /-- § 14f Abs 1 und 2: `minuten14` Dienstzeit der Nachtarbeit in 14 Kalendertagen (Durchschnitt), `maxTag` der längste
-24-Stunden-Zeitraum mit Nachtarbeit, `schwer` Nachtschwerarbeit. -/
+24-Stunden-Zeitraum mit Nachtarbeit, `schwer` Nachtschwerarbeit (Abs 2 tritt zu Abs 1 hinzu). -/
 def nachtarbeit (stichtag : Datum) (r : Rahmen) (schwer : Bool) (minuten14 maxTag : Nat) : Option Ergebnis :=
-  pruefe stichtag r (if schwer then decide (maxTag ≤ 480) else decide (minuten14 ≤ 14 * 480))
+  pruefe stichtag r (decide (minuten14 ≤ 14 * 480) && (!schwer || decide (maxTag ≤ 480)))
 
-/-- Bei Nachtarbeit zählt der Schnitt, bei Nachtschwerarbeit jeder einzelne 24-Stunden-Zeitraum. -/
+/-- Bei Nachtarbeit zählt der Schnitt; bei Nachtschwerarbeit zusätzlich jeder einzelne 24-Stunden-Zeitraum. -/
 theorem nachtarbeit_unterschied :
     nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen false 6720 600 = some .eingehalten ∧
     nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen false 6721 600 = some .verletzt ∧
     nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen true 6720 481 = some .verletzt ∧
-    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen true 6720 480 = some .eingehalten := by decide
+    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen true 6720 480 = some .eingehalten ∧
+    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen true 9000 480 = some .verletzt := by decide
 
-/-- § 14 Abs 1 mit RS0132154: Ist die Umkleidezeit Dienstzeit? Maßgeblich ist, ob die Kleidung nur im Betrieb gewechselt werden
-darf und dadurch die nötige Fremdbestimmung entsteht. Ohne diesen Zwang sagt der Rechtssatz nichts. -/
-def umkleidezeitDienstzeit (nurImBetrieb : Bool) (fremdbestimmt : Wertung) : Wertung :=
-  if nurImBetrieb then fremdbestimmt else .offen
+/-- § 14 Abs 1 mit RS0132154: Ist die Umkleidezeit Dienstzeit? Der Rechtssatz nennt eine hinreichende Bedingung: Wechsel nur im
+Betrieb und dadurch die nötige Fremdbestimmung. Fehlt sie, sagt er nicht nein. In Betrieben nach § 14g Abs 2 gilt § 14 Abs 1
+nicht: offen. -/
+def umkleidezeitDienstzeit (betrieb nurImBetrieb : Bool) (fremdbestimmt : Wertung) : Wertung :=
+  if !betrieb && nurImBetrieb && fremdbestimmt = .ja then .ja else .offen
 
-/-- Mit Zwang zum Wechsel im Betrieb und der nötigen Fremdbestimmung ja; ohne den Zwang offen, nicht nein. -/
+/-- Mit Zwang zum Wechsel im Betrieb und der nötigen Fremdbestimmung ja; sonst offen, nie nein. -/
 theorem umkleiden_beispiele :
-    umkleidezeitDienstzeit true .ja = .ja ∧ umkleidezeitDienstzeit true .nein = .nein ∧
-    umkleidezeitDienstzeit false .nein = .offen := by decide
+    umkleidezeitDienstzeit false true .ja = .ja ∧ umkleidezeitDienstzeit false true .nein = .offen ∧
+    umkleidezeitDienstzeit false false .ja = .offen ∧ umkleidezeitDienstzeit true true .ja = .offen := by decide
 
 end AustrianLawLean.NOeLVBG.Arbeitszeit

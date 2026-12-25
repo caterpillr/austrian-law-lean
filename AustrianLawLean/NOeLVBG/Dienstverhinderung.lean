@@ -62,6 +62,7 @@ nicht auf das Auslaufen der Frist nach § 60 Abs 2 NÖ LVBG berufen.« Zu § 40 
   (`anspruchstage_grenzen`), sie sinkt mit längerer Dienstzeit nie (`anspruchstage_monoton`).
 * **Frühere Krankenstände verbrauchen den Anspruch** (`abs1_und_abs3_beispiel`): 42 Tage voll, 42 Tage mit 40 v.H., danach nichts;
   nach 40 verbrauchten Tagen sind nur noch zwei volle Tage übrig.
+* **Kriegs- und Opferrenten verlängern** die Zeiträume: Bei 70 v.H. zählt ein Tag der Schädigung nur halb (`abs1_und_abs3_beispiel`).
 * **Der Dienstunfall verbraucht nichts.** Tage eines Dienstunfalls zählen für spätere Verhinderungen nicht (`verbraucht`).
 * **Mutterschutz und Zuschuss sind gedeckelt**: höchstens 49 v.H. (`ergaenzung_gedeckelt`) und 20 v.H. (`zuschuss_gedeckelt`).
 
@@ -76,6 +77,8 @@ nicht auf das Auslaufen der Frist nach § 60 Abs 2 NÖ LVBG berufen.« Zu § 40 
 
 ## Nicht modelliert
 
+* In `Frueher` gehören nur Verhinderungen nach Abs 1 bis 3; Zeiten eines Beschäftigungsverbots nach Abs 8 sind keine
+  Dienstverhinderung. § 49 Abs 2 (Sonderurlaub kann für dienstzeitabhängige Rechte unberücksichtigt bleiben): Die Monate sind Eingabe.
 * Die Zulagen, aus denen sich die Leistungen zusammensetzen (Eingabe als Betrag); § 40 Abs 4 (Ende mit dem Dienstverhältnis) als
   eigene Prüfung; § 40 Abs 10 (Anrechnung von Dienstzeiten, siehe `NOeLVBG.Kuendigung`; die Monate sind Eingabe).
 * § 16 Abs 3 (Verlust der Geldleistungen bei versäumter Meldung), § 41 (Legalzession).
@@ -131,19 +134,22 @@ structure Frueher where
   inLetztenFuenfJahren : Bool
   /-- Unfall im Dienst (§ 40 Abs 6 letzter Satz)? -/
   dienstunfall : Bool
+  /-- Gewicht der Tage nach Abs 2 in Sechsteln (`gewichtSechstel`). -/
+  gewicht : Nat
 
-/-- § 40 Abs 5 und Abs 6 letzter Satz: die auf den Anspruch anzurechnenden Kalendertage früherer Verhinderungen, jüngste zuerst
-(Lesart Kette, siehe Kopf). -/
+/-- § 40 Abs 2, 5 und 6 letzter Satz: die auf den Anspruch anzurechnenden Tage früherer Verhinderungen nach Abs 1 bis 3, in
+Sechsteltagen, jüngste zuerst (Lesart Kette, siehe Kopf). -/
 def verbraucht : List Frueher → Nat
   | [] => 0
   | f :: rest =>
     if f.unterbrechungMonate < 6 && f.inLetztenFuenfJahren then
-      (if f.dienstunfall then 0 else f.tage) + verbraucht rest
+      (if f.dienstunfall then 0 else f.tage * f.gewicht) + verbraucht rest
     else 0
 
 /-- Kette: eine Unterbrechung von sechs Monaten beendet die Zusammenrechnung, auch für ältere Zeiten; ein Dienstunfall zählt nicht. -/
 theorem verbraucht_beispiel :
-    verbraucht [⟨10, 5, true, false⟩, ⟨7, 2, true, true⟩, ⟨20, 6, true, false⟩, ⟨99, 0, true, false⟩] = 10 := by decide
+    verbraucht [⟨10, 5, true, false, 6⟩, ⟨7, 2, true, true, 6⟩, ⟨20, 6, true, false, 6⟩, ⟨99, 0, true, false, 6⟩] = 60 ∧
+    verbraucht [⟨10, 5, true, false, 3⟩] = 30 := by decide
 
 /-- Wie viel von den Leistungen nach Abs 1 gebührt. -/
 inductive Hoehe where
@@ -157,17 +163,19 @@ inductive Hoehe where
   | nichts
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 1 und 3: die Höhe am `tag` (1 ist der erste Kalendertag) der jetzigen Verhinderung. `angerechnet` sind die nach Abs 5
-schon verbrauchten Tage. -/
-def hoeheAmTag (dienstMonate angerechnet tag : Nat) : Hoehe :=
-  if tag + angerechnet ≤ anspruchstage dienstMonate then .voll
-  else if tag + angerechnet ≤ 2 * anspruchstage dienstMonate then .vierzig
+/-- § 40 Abs 1 bis 3: die Höhe am `tag` (1 ist der erste Kalendertag) der jetzigen Verhinderung. `angerechnet` sind die nach Abs 5
+schon verbrauchten Sechsteltage (`verbraucht`), `gewicht` das der jetzigen Verhinderung nach Abs 2. -/
+def hoeheAmTag (dienstMonate angerechnet gewicht tag : Nat) : Hoehe :=
+  if tag * gewicht + angerechnet ≤ 6 * anspruchstage dienstMonate then .voll
+  else if tag * gewicht + angerechnet ≤ 12 * anspruchstage dienstMonate then .vierzig
   else .nichts
 
-/-- Unter fünf Jahren Dienst: Tag 42 voll, Tag 43 und 84 mit 40 v.H., Tag 85 nichts; mit 40 verbrauchten Tagen nur noch zwei volle. -/
+/-- Unter fünf Jahren Dienst: Tag 42 voll, Tag 43 und 84 mit 40 v.H., Tag 85 nichts; mit 40 verbrauchten Tagen nur noch zwei volle.
+Bei Rente und 70 v.H. (Gewicht 3) sind 84 Tage voll. -/
 theorem abs1_und_abs3_beispiel :
-    hoeheAmTag 12 0 42 = .voll ∧ hoeheAmTag 12 0 43 = .vierzig ∧ hoeheAmTag 12 0 84 = .vierzig ∧ hoeheAmTag 12 0 85 = .nichts ∧
-    hoeheAmTag 12 40 2 = .voll ∧ hoeheAmTag 12 40 3 = .vierzig := by decide
+    hoeheAmTag 12 0 6 42 = .voll ∧ hoeheAmTag 12 0 6 43 = .vierzig ∧ hoeheAmTag 12 0 6 84 = .vierzig ∧
+    hoeheAmTag 12 0 6 85 = .nichts ∧ hoeheAmTag 12 240 6 2 = .voll ∧ hoeheAmTag 12 240 6 3 = .vierzig ∧
+    hoeheAmTag 12 0 3 84 = .voll ∧ hoeheAmTag 12 0 3 85 = .vierzig := by decide
 
 /-- Art der jetzigen Verhinderung. -/
 inductive Grund where
@@ -189,8 +197,10 @@ structure Lage where
   tageSeitAntritt : Nat
   /-- Vollendete Monate des Dienstverhältnisses am Beginn (mit Anrechnung nach § 40 Abs 10). -/
   dienstMonate : Nat
-  /-- Nach § 40 Abs 5 schon verbrauchte Tage. -/
+  /-- Nach § 40 Abs 5 schon verbrauchte Sechsteltage (`verbraucht`). -/
   angerechnet : Nat
+  /-- Gewicht der jetzigen Verhinderung nach Abs 2 (`gewichtSechstel`, ohne Schädigung 6). -/
+  gewicht : Nat
   /-- Vorsätzlich oder grob fahrlässig herbeigeführt (Abs 7: verschuldet). -/
   verschuldet : Wertung
 
@@ -209,7 +219,7 @@ Abs 7 ohne einmonatige Dienstleistung) `nichtErfasst`, nicht „nichts“. `none
 def anspruch (beginn : Datum) (l : Lage) (tag : Nat) : Option Ergebnis :=
   if imZeitraum beginn = false then none else
   some <|
-    let regulaer : Ergebnis := .hoehe (hoeheAmTag l.dienstMonate l.angerechnet tag)
+    let regulaer : Ergebnis := .hoehe (hoeheAmTag l.dienstMonate l.angerechnet l.gewicht tag)
     let ohneSchuld (e : Ergebnis) : Ergebnis :=
       match l.verschuldet with
       | .ja => .nichtErfasst
@@ -219,7 +229,7 @@ def anspruch (beginn : Datum) (l : Lage) (tag : Nat) : Option Ergebnis :=
     | .unfall => ohneSchuld regulaer
     | .krankheit => if l.tageSeitAntritt < 14 then .nichtErfasst else ohneSchuld regulaer
     | .dienstunfall =>
-      -- bei Verschulden gilt Abs 6 nicht; dann bleibt die Prüfung nach Abs 1
+      -- bei Verschulden gilt weder Abs 6 noch Abs 1
       match l.verschuldet with
       | .ja => .nichtErfasst
       | .offen => .offen
@@ -229,7 +239,7 @@ def anspruch (beginn : Datum) (l : Lage) (tag : Nat) : Option Ergebnis :=
       else ohneSchuld (.hoehe (if tag ≤ 15 then .voll else if tag ≤ 30 then .haelfte else .nichts))
 
 /-- Ein unverschuldeter Krankenstand ab dem 14. Tag: Tag 42 voll. -/
-def beispielKrank : Lage := ⟨.krankheit, 14, 12, 0, .nein⟩
+def beispielKrank : Lage := ⟨.krankheit, 14, 12, 0, 6, .nein⟩
 
 /-- Beide Seiten der 14-Tage-Grenze, das Verschulden und der Geltungsbeginn. -/
 theorem anspruch_beispiele :
@@ -242,12 +252,12 @@ theorem anspruch_beispiele :
 
 /-- Dienstunfall und sonstiger Grund: ein Jahr voll (der 366. Tag offen); 15 Tage voll, 15 Tage halb. -/
 theorem dienstunfall_und_sonstiger_beispiele :
-    anspruch ⟨2026, 3, 2⟩ ⟨.dienstunfall, 0, 0, 0, .nein⟩ 365 = some (.hoehe .voll) ∧
-    anspruch ⟨2026, 3, 2⟩ ⟨.dienstunfall, 0, 0, 0, .nein⟩ 366 = some .offen ∧
-    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, .nein⟩ 15 = some (.hoehe .voll) ∧
-    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, .nein⟩ 16 = some (.hoehe .haelfte) ∧
-    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, .nein⟩ 31 = some (.hoehe .nichts) ∧
-    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 20, 0, 0, .nein⟩ 1 = some .nichtErfasst := by decide
+    anspruch ⟨2026, 3, 2⟩ ⟨.dienstunfall, 0, 0, 0, 6, .nein⟩ 365 = some (.hoehe .voll) ∧
+    anspruch ⟨2026, 3, 2⟩ ⟨.dienstunfall, 0, 0, 0, 6, .nein⟩ 366 = some .offen ∧
+    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, 6, .nein⟩ 15 = some (.hoehe .voll) ∧
+    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, 6, .nein⟩ 16 = some (.hoehe .haelfte) ∧
+    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, 6, .nein⟩ 31 = some (.hoehe .nichts) ∧
+    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 20, 0, 0, 6, .nein⟩ 1 = some .nichtErfasst := by decide
 
 /-- § 40 Abs 8 (Mutterschutz): Ergänzungsbetrag in Cent auf die Barleistung der Sozialversicherung, höchstens 49 v.H. der Leistungen
 `bezugCent` (abgerundet; die Rundung regelt der Text nicht). -/

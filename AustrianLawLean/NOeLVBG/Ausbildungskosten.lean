@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, Landes-Vertragsbedienstetengesetz, Gesetzesnummer 20000667, abgerufen am
 25. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 60a (`LNO40074335`, seit
-10. Dezember 2024; bis auf das Wort „(Freigrenze)“ gleich der Fassung seit 30. Jänner 2024, `LNO40071307`), § 42 (`LNO40006140`),
+10. Dezember 2024), § 42 (`LNO40006140`),
 § 71 Abs 16 (`LNO40085439`).
 
 Zitate:
@@ -34,25 +34,32 @@ Zitate:
 
 ## Geltungsbeginn
 
-`ersatz` nimmt den Tag des Endes des Dienstverhältnisses und gibt vor dem 30. Jänner 2024 `none`: Die frühere Fassung nimmt die
-einverständliche Lösung nach § 60 Abs 3 nicht aus und kennt in Abs 3 Z 3 keine eingetragenen Partner; § 71 Abs 16 wendet auf
+`ersatz` nimmt den Tag des Endes des Dienstverhältnisses und gibt vor dem 10. Dezember 2024 `none`: Die Fassung davor sagt nur
+‚den Betrag von € 2.500,– übersteigen‘, ohne ‚(Freigrenze)‘, und ist nach dem Rechtssatz unten anders zu rechnen (Freibetrag); noch
+frühere Fassungen kennen die Ausnahme der einverständlichen Lösung nach § 60 Abs 3 nicht, und § 71 Abs 16 wendet auf
 Dienstverhältnisse, die vor 2015 endeten, eine noch ältere Fassung an. Die Verjährung nimmt den Tag, ab dem sie läuft, und gibt
 vor 2015 `none`.
 
 ## Rechtsprechung
 
-Abgefragt am 25. 12. 2026 mit ‚NÖ LVBG‘ (Justiz sieben, Vwgh zwei Rechtssätze): keiner zu §§ 42 oder 60a.
+Abgefragt am 25. 12. 2026 mit ‚NÖ LVBG‘ (Justiz sieben, Vwgh zwei Rechtssätze): keiner zu §§ 42 oder 60a. Zum gleichlautenden
+§ 94 Abs 1 NÖ Landes-Bedienstetengesetz in der früheren Fassung ohne ‚(Freigrenze)‘: OGH 8 ObA 57/15p, RS0131212
+(ECLI:AT:OGH0002:2016:RS0131212): »Beim Grenzbetrag von 2.500 EUR handelt es sich um einen Freibetrag, der durch Abzug von den
+aufgewendeten Ausbildungskosten zu berücksichtigen ist.« Ob das Gleiche für den § 60a in der damaligen Fassung gilt, ist eine
+**Analogie**; deshalb rechnet das Modell vor dem 10. Dezember 2024 nicht.
 
 ## Befunde
 
-* **Die Freigrenze ist keine Freibetragsregel** (`freigrenze_grenze`): 2 500 Euro sind frei, 2 500,01 Euro sind ganz zu ersetzen.
+* **Seit dem 10. Dezember 2024 ist es eine Freigrenze** (`freigrenze_grenze`): 2 500 Euro sind frei, 2 500,01 Euro sind ganz zu ersetzen.
 * **Nach 60 vollendeten Monaten ist nichts mehr zu ersetzen** (`ersatz_null_nach_60`), auch ohne die Fünfjahresregel des Abs 3 Z 1.
 * **Der Ersatz sinkt mit jedem vollendeten Monat nie wieder** (`rest_monoton`).
-* **Die unbillige Härte gibt kein Recht auf Nachsicht**: Das Ergebnis ist offen, nicht null (`haerte_offen`).
+* **Die unbillige Härte lässt die Höhe offen**: Das Modell gibt eine Obergrenze, nicht null (`haerte_offen`).
 
 ## Lesarten
 
 * Die Freigrenze wird an den bis zum Ende aufgewendeten Kosten vor der Sechzigstel-Kürzung gemessen.
+* Z 4: Der Einleitungssatz sagt ‚entfällt insoweit, als‘, Z 4 fügt ‚kann … nachsehen‘ an. Ob bei feststehender Härte ein Anspruch
+  auf Entfall besteht, lässt das Modell offen (Obergrenze).
 * Vollendete Kalendermonate nach dem Monat der Ausbildungsbeendigung: Der Monat des Endes des Dienstverhältnisses zählt nur, wenn
   dieses am Monatsletzten endet.
 * ‚Innerhalb von sechs Jahren nach der Geburt‘ reicht bis einschließlich zum sechsten Geburtstag (§ 902 Abs 2 ABGB analog).
@@ -61,10 +68,14 @@ Abgefragt am 25. 12. 2026 mit ‚NÖ LVBG‘ (Justiz sieben, Vwgh zwei Rechtssä
 
 ## Nicht modelliert
 
-* § 60a Abs 2 Satz 2 (vom Bediensteten zu vertretende Erfolglosigkeit: wie Abbruch), Abs 4 (Zusammensetzung der Kosten: Eingabe als
-  Summe), Abs 5 (Karenzzeiten in der Fünfjahresfrist des Abs 3 Z 1: Das Ende der Ausbildung ist Eingabe).
+* § 60a Abs 2 (Abbruch ohne wichtigen Grund, vom Bediensteten zu vertretende Erfolglosigkeit), Abs 4 (Zusammensetzung der
+  Kosten: Eingabe als Summe), Abs 5 (Zeiten ohne Bezüge verlängern die Fünfjahresfrist: Die Funktion rechnet fünf Kalenderjahre
+  und ist für Fälle mit solchen Zeiten nicht verwendbar).
+* Mehrere Ausbildungen mit verschiedenen Enden: Die Funktion nimmt eine abgeschlossene Ausbildung (mehrere sachlich
+  zusammenhängende Teile zählen als eine); die Freigrenze gilt für die Kosten insgesamt.
 * Ob die Voraussetzungen des § 61 Abs 2 lit d und f oder des § 63 Abs 5 vorliegen (Eingaben).
-* Hemmung und Unterbrechung der Verjährung (§ 42 Satz 2): Steht eine fest, gibt `verjaehrt` `none`.
+* Hemmung und Unterbrechung der Verjährung (§ 42 Satz 2): Steht eine fest, gibt `verjaehrt` `none`. Ob die
+  COVID-19-Fristenunterbrechung 2020 auf § 42 wirkt, ist nicht geprüft; wer das bejaht, gibt sie als Hemmung ein.
 -/
 
 -- Modultabelle: §§ 42, 60a NÖ LVBG (Ersatz der Ausbildungskosten, Verjährung) | `freigrenze_grenze`, `ersatz_null_nach_60`, `rest_monoton`, `haerte_offen`
@@ -76,7 +87,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
 
 /-- Beginn der modellierten Fassung. -/
-def fassungsbeginn : Datum := ⟨2024, 1, 30⟩
+def fassungsbeginn : Datum := ⟨2024, 12, 10⟩
 
 /-- Die Freigrenze des Abs 1 in Cent. -/
 def freigrenzeCent : Nat := 250000
@@ -181,13 +192,14 @@ def ersatz (ausbildungsende stichtag : Datum) (kostenCent : Nat) (l : Lage) : Op
 def beispielLage : Lage := ⟨.kuendigung, false, false, none, .nein⟩
 
 /-- 6 000 Euro, Ausbildung im Jänner 2025, Ende am 31. Jänner 2026 (12 Monate): 48/60 = 4 800 Euro. Pensionslösung, Zeitablauf und
-Z 2: nichts; vor dem 30. Jänner 2024 `none`. -/
+Z 2: nichts; vor dem 10. Dezember 2024 `none`. -/
 theorem ersatz_beispiele :
     ersatz ⟨2025, 1, 20⟩ ⟨2026, 1, 31⟩ 600000 beispielLage = some (.ersatz (600000 * 48)) ∧
     ersatz ⟨2025, 1, 20⟩ ⟨2026, 1, 31⟩ 600000 { beispielLage with art := .einvernehmlichPension } = some .keiner ∧
     ersatz ⟨2025, 1, 20⟩ ⟨2026, 1, 31⟩ 600000 { beispielLage with art := .sonstiges } = some .keiner ∧
     ersatz ⟨2025, 1, 20⟩ ⟨2026, 1, 31⟩ 600000 { beispielLage with grundZ2 := true } = some .keiner ∧
-    ersatz ⟨2025, 1, 20⟩ ⟨2024, 1, 29⟩ 600000 beispielLage = none := by decide
+    ersatz ⟨2024, 1, 20⟩ ⟨2024, 12, 9⟩ 600000 beispielLage = none ∧
+    ersatz ⟨2024, 1, 20⟩ ⟨2024, 12, 10⟩ 600000 beispielLage = some (.ersatz (600000 * 50)) := by decide
 
 /-- Abs 3 Z 3 an der Grenze: Am sechsten Geburtstag noch frei, am Tag danach nicht. Ohne freiwilliges Ausscheiden gilt die
 Ausnahme nicht. -/

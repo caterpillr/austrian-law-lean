@@ -42,20 +42,24 @@ Abgefragt am 25. 12. 2026 mit ‚NÖ LVBG‘ (Justiz sieben, Vwgh zwei Rechtssä
 
 * **Der höhere Urlaub gilt schon im Jahr des 43. Geburtstags** (`hoehe_grenze_43`), auch wenn dieser am 31. Dezember liegt.
 * **Im Eintrittsjahr wird aufgerundet**: ein begonnener Monat gibt bei 200 Stunden 17 Stunden (`eintrittsjahr_beispiel`).
-* **Die Kürzung trifft nur den unverbrauchten Urlaub**: Was schon genommen ist, bleibt (`kuerzung_nie_unter_verbraucht`).
+* **Was schon genommen ist, bleibt** (`kuerzung_nie_unter_verbraucht`); wie der Rest gekürzt wird, ist bei teilweise verbrauchtem
+  Urlaub offen (`kuerzung_beispiele`).
 
 ## Lesarten
 
 * ‚Vollendetes 43. Lebensjahr im Urlaubsjahr‘ heißt: Der 43. Geburtstag fällt in das Urlaubsjahr oder davor; bei Geburtstag am
   1. Jänner ist das Jahr davor offen.
 * Die Aufrundung gilt auch für das Zwölftel des Eintrittsjahres und wird am Ergebnis, nicht an der Kürzung, vorgenommen.
+* Ob der ganze Jahresanspruch oder nur der unverbrauchte Teil gekürzt wird, ist offen (`nachKuerzung`).
 * Die Kürzung wird nach Kalendertagen gerechnet (Tage der Zeit zu den Tagen des Kalenderjahres).
 * Treffen Eintrittsjahr und Kürzung zusammen, wird die Kürzung nicht gerechnet (`none`).
 
 ## Nicht modelliert
 
 * § 43 Abs 2 (Mindestteil 80 Stunden; er verweist für Teilbeschäftigte auf § 44 Abs 9, den es im geltenden § 44 nicht gibt), Abs 3
-  bis 6 (Vorgriff, Krankheit, Festlegung, Rückberufung).
+  bis 6 (Vorgriff, Krankheit, Festlegung, Rückberufung), Abs 7 (Verfall zum 31. Dezember des zweiten Folgejahres,
+  Verschiebung bei Karenz) und Abs 8.
+* § 46 (sinngemäße Anwendung des 10. Abschnitts NÖ LBG, etwa Erwerb zusätzlichen Urlaubs): Das Ausmaß ist ohne solche Zusätze.
 * § 44 Abs 5 (Kindergartendienst: Verweis auf § 47 Abs 5 NÖ LBG), Abs 6 (Teilbeschäftigte: ‚der ihrer Arbeitszeit entsprechende
   Teil‘, ohne Rundungsregel), § 45 (Urlaubsabgeltung nach § 93 NÖ LBG).
 -/
@@ -151,20 +155,29 @@ theorem kurzfristig_grenze :
     kuerzendeTage .kurzfristigeEinberufung 30 = 0 ∧ kuerzendeTage .kurzfristigeEinberufung 31 = 31 ∧
     kuerzendeTage .freistellung 1 = 1 := by decide
 
-/-- § 44 Abs 4: verbleibender Anspruch nach der Kürzung. `anspruch` Stunden im Jahr, `verbraucht` schon genommen,
-`tage` kürzende Tage, `jahrestage` 365 oder 366. Gekürzt wird nur der unverbrauchte Teil, der Rest aufgerundet. -/
-def nachKuerzung (anspruch verbraucht tage jahrestage : Nat) : Nat :=
-  let gekuerzt := (anspruch * (jahrestage - tage) + (jahrestage - 1)) / jahrestage
-  max verbraucht gekuerzt
+/-- § 44 Abs 4, erste Lesart: Der Jahresanspruch wird anteilig gekürzt und aufgerundet, das Verbrauchte bleibt. `anspruch`
+Stunden im Jahr, `verbraucht` schon genommen, `tage` kürzende Tage, `jahrestage` 365 oder 366. -/
+def kuerzungGesamt (anspruch verbraucht tage jahrestage : Nat) : Nat :=
+  max verbraucht ((anspruch * (jahrestage - tage) + (jahrestage - 1)) / jahrestage)
 
-/-- Schon verbrauchter Urlaub bleibt: Die Kürzung geht nie unter das Verbrauchte. -/
-theorem kuerzung_nie_unter_verbraucht (a v t j : Nat) : v ≤ nachKuerzung a v t j :=
-  Nat.le_max_left _ _
+/-- § 44 Abs 4, zweite Lesart: Nur der unverbrauchte Teil wird anteilig gekürzt und aufgerundet. -/
+def kuerzungRest (anspruch verbraucht tage jahrestage : Nat) : Nat :=
+  verbraucht + ((anspruch - verbraucht) * (jahrestage - tage) + (jahrestage - 1)) / jahrestage
 
-/-- 200 Stunden, 73 von 365 Tagen Freistellung: 160 Stunden. Bei 170 verbrauchten bleiben 170. Ein Tag Freistellung kostet 200
-Stunden nichts (Aufrundung). -/
+/-- Verbleibender Anspruch nach der Kürzung. Der Wortlaut („soweit er noch nicht verbraucht worden ist“) trägt beide Lesarten:
+Stimmen sie überein, steht das Ergebnis fest, sonst ist es offen (`none`). -/
+def nachKuerzung (anspruch verbraucht tage jahrestage : Nat) : Option Nat :=
+  let a := kuerzungGesamt anspruch verbraucht tage jahrestage
+  if a = kuerzungRest anspruch verbraucht tage jahrestage then some a else none
+
+/-- Schon verbrauchter Urlaub bleibt: Keine der beiden Lesarten geht unter das Verbrauchte. -/
+theorem kuerzung_nie_unter_verbraucht (a v t j : Nat) : v ≤ kuerzungGesamt a v t j ∧ v ≤ kuerzungRest a v t j :=
+  ⟨Nat.le_max_left _ _, Nat.le_add_right _ _⟩
+
+/-- 200 Stunden, 73 von 365 Tagen Freistellung, nichts verbraucht: 160 Stunden. Mit 100 verbrauchten gehen die Lesarten auseinander
+(160 oder 180). Ein Tag Freistellung kostet 200 Stunden nichts (Aufrundung). -/
 theorem kuerzung_beispiele :
-    nachKuerzung 200 0 73 365 = 160 ∧ nachKuerzung 200 170 73 365 = 170 ∧ nachKuerzung 200 0 1 365 = 200 ∧
-    nachKuerzung 240 0 365 365 = 0 := by decide
+    nachKuerzung 200 0 73 365 = some 160 ∧ nachKuerzung 200 100 73 365 = none ∧ kuerzungGesamt 200 100 73 365 = 160 ∧
+    kuerzungRest 200 100 73 365 = 180 ∧ nachKuerzung 200 0 1 365 = some 200 ∧ nachKuerzung 240 0 365 365 = some 0 := by decide
 
 end AustrianLawLean.NOeLVBG.Urlaub
