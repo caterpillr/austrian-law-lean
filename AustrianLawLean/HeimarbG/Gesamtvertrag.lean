@@ -1,4 +1,5 @@
 import AustrianLawLean.HeimarbG.Nachweise
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Heimarbeitsgesetz 1960: Heimarbeitsgesamtvertrag (§§ 43 bis 50 HeimarbG)
@@ -33,19 +34,21 @@ Zitate:
 
 § 74 Abs 5 (Fassung BGBl. I Nr. 74/2009) lässt §§ 43 Abs 1, 2 und 4, 44 Abs 1 und 2, 45, 46 und 47 am 1. August 2009 in Kraft treten; §§ 47
 und 49 in der geltenden Fassung gelten seit 1. 1. 2017 (§ 74 Abs 7). § 74 Abs 6: am 31. 7. 2009 anhängige Hinterlegungsverfahren führt der
-Bundesminister fort. Frühere Fassungen geben `none`. Die Kundmachung „im Amtsblatt zur Wiener Zeitung“ (§§ 45, 46, 49) erfolgt seit 1. 7. 2023
+Bundesminister fort. Die Funktionen mit Stichtag geben vor dem Beginn `none` (§ 49 Abs 1 bis 5 ab 1. 8. 2009; 2017 änderte sich nur Abs 6). Die Kundmachung „im Amtsblatt zur Wiener Zeitung“ (§§ 45, 46, 49) erfolgt seit 1. 7. 2023
 auf EVI (§ 12 Abs 2 WZEVI-Gesetz); für das Modell zählt nur der Tag der Kundmachung.
 
 ## Annahmen und Lesarten
 
 1. **„Nach Ablauf eines Jahres“ (§ 49 Abs 1):** Der Text sagt nicht, ab wann. Gerechnet wird ab Abschluss und ab Wirksamkeitsbeginn; gehen beide
-   gleich aus, steht das Ergebnis fest, sonst `offen`. Das Jahr ist mit dem Jahrestag abgelaufen (§ 902 Abs 2 ABGB, analog): gekündigt werden
-   kann erst danach.
+   gleich aus, steht das Ergebnis fest, sonst `offen`. Am Jahrestag selbst ist es offen (ob das Jahr mit dessen Beginn oder Ende abläuft),
+   danach abgelaufen, davor nicht.
 2. **„Frist von drei Monaten zum Letzten“:** Der Vertrag erlischt am ersten Monatsletzten, der nicht vor dem Tag drei Monate nach dem Zugang der
    Kündigung liegt. Ein Ende an einem Samstag oder Sonntag wird nicht verschoben (Lesart: Zeitablauf).
 3. **§ 44 Abs 1:** Wer beim Abschluss Mitglied war, bleibt Vertragsangehöriger, auch nach dem Austritt („waren“; Lesart).
 4. **§ 46 Abs 3:** Geteilt wird die Summe in Cent durch die Zahl der Parteien; geht das nicht auf, ist die Verteilung des Restes nicht geregelt
    (`none`).
+
+5. **Anwendungsbereich (§ 1):** vorausgesetzt wird Heimarbeit außerhalb der land- und forstwirtschaftlichen Produktion.
 
 ## Rechtsprechung
 
@@ -60,24 +63,24 @@ Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechn
 
 * **Ein Gesamtvertrag kann auch günstigere Abreden ausschließen (`ausschluss_sperrt_guenstigeres`):** Beim Tarif geht das nicht
   (`HeimarbG.Tarif.guenstiger_gilt_immer`).
-* **Ein ungeschriebener Vertrag wirkt nicht (`ohne_schriftform`).**
+* **Ein ungeschriebener Vertrag wirkt nicht (`gesamtvertrag_ohne_schriftform`).**
 * **Außenseiter sind mitgebunden (`aussenseiter_gebunden`):** Ein Heimarbeiter ohne Mitgliedschaft, der für einen vertragsangehörigen
   Auftraggeber arbeitet, fällt darunter.
 * **§ 50 Nachwirkung: nur für Verhältnisse, die unmittelbar vorher erfasst waren (`nachwirkung_nur_fuer_erfasste`).**
 
 ## Nicht modelliert
 
-* § 43 Abs 1 (die Regelungsgegenstände), § 46 Abs 2 (Rückstellung der Ausfertigung, Kataster), § 49 Abs 6 (Vormerkung und Verständigung),
+* § 43 Abs 1 (die Regelungsgegenstände), § 44 Abs 2 (bei Betriebsübergang gilt der Vertrag auch für den Dritten), § 46 Abs 2 (Rückstellung der Ausfertigung, Kataster), § 49 Abs 6 (Vormerkung und Verständigung),
   § 48 (die §§ 45 bis 47 gelten sinngemäß für Änderungen und Verlängerungen: dieselben Funktionen), der Inhalt eines Gesamtvertrags.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 43 bis 50 HeimarbG | `ohne_schriftform`, `ausschluss_sperrt_guenstigeres`, `aussenseiter_gebunden`, `kuendigung_beispiele`, `nachwirkung_nur_fuer_erfasste`
+-- Modultabelle: §§ 43 bis 50 HeimarbG | `gesamtvertrag_ohne_schriftform`, `ausschluss_sperrt_guenstigeres`, `aussenseiter_gebunden`, `kuendigung_drei_monate`, `nachwirkung_nur_fuer_erfasste`
 
 namespace AustrianLawLean.HeimarbG.Gesamtvertrag
 
-open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.HeimarbG.Nachweise (gilt seit2009 seit2017)
 
 /-! ## Abschluss (§ 43) -/
@@ -88,11 +91,11 @@ def abschlussWirksam (stichtag : Datum) (schriftlich arbeitgeberKvf arbeitnehmer
   if !gilt seit2009 stichtag then none else some (schriftlich && arbeitgeberKvf && arbeitnehmerKvf)
 
 /-- § 43 Abs 1 Satz 2: ohne Schriftform nie wirksam. -/
-theorem ohne_schriftform (s : Datum) (h : gilt seit2009 s = true) (a b : Bool) : abschlussWirksam s false a b = some false := by
+theorem gesamtvertrag_ohne_schriftform (s : Datum) (h : gilt seit2009 s = true) (a b : Bool) : abschlussWirksam s false a b = some false := by
   simp [abschlussWirksam, h]
 
 /-- § 43 am Beispiel. -/
-theorem abschluss_beispiele :
+theorem abschluss_schriftform_und_parteien :
     abschlussWirksam ⟨2027, 1, 1⟩ true true true = some true ∧ abschlussWirksam ⟨2027, 1, 1⟩ true true false = some false ∧
     abschlussWirksam ⟨2009, 7, 31⟩ true true true = none := by decide
 
@@ -102,7 +105,7 @@ def kammerDarfAbschliessen (fuerMitgliederDerVereinigung vereinigungsvertragGilt
   !(fuerMitgliederDerVereinigung && vereinigungsvertragGilt)
 
 /-- § 43 Abs 3: beides ist nötig, damit die Kammer die Fähigkeit verliert. -/
-theorem kammer_beispiele :
+theorem kammer_verliert_nur_bei_beidem :
     kammerDarfAbschliessen true true = false ∧ kammerDarfAbschliessen true false = true ∧
     kammerDarfAbschliessen false true = true := by decide
 
@@ -127,15 +130,9 @@ def vertragsangehoerig (beiAbschluss spaeter : Bool) (abweichend : Option Bool) 
   abweichend.getD (beiAbschluss || spaeter)
 
 /-- § 44 Abs 1: späterer Beitritt genügt; der Vertrag kann anderes bestimmen. -/
-theorem angehoerige_beispiele :
+theorem angehoerige_beitritt :
     vertragsangehoerig false true none = true ∧ vertragsangehoerig true false none = true ∧
     vertragsangehoerig false false none = false ∧ vertragsangehoerig true false (some false) = false := by decide
-
-/-- § 44 Abs 2: Geht der Betrieb eines gebundenen Auftraggebers auf einen Dritten über, erstreckt sich der Vertrag auch auf diesen. -/
-def nachBetriebsuebergang (vorgaengerGebunden : Bool) : Bool := vorgaengerGebunden
-
-/-- § 44 Abs 2 am Beispiel. -/
-theorem uebergang_beispiele : nachBetriebsuebergang true = true ∧ nachBetriebsuebergang false = false := by decide
 
 /-- § 45 Abs 1 und 3: Wirken die Bestimmungen als Teil des Heimarbeitsvertrags? Der schuldrechtliche Teil (zwischen den Vertragsparteien) nie;
     zwischen Vertragsangehörigen ja; für Heimarbeiter ohne Mitgliedschaft bei einem vertragsangehörigen Auftraggeber ja, solange für sie kein
@@ -160,7 +157,7 @@ def wirkungsbeginn (kundmachung : Datum) (vertraglich : Option Datum) : Option D
   if !gilt seit2009 kundmachung then none else some (vertraglich.getD (Datum.folgetag kundmachung))
 
 /-- § 45 Abs 2 am Beispiel. -/
-theorem beginn_beispiele :
+theorem wirkungsbeginn_folgetag :
     wirkungsbeginn ⟨2027, 2, 28⟩ none = some ⟨2027, 3, 1⟩ ∧ wirkungsbeginn ⟨2028, 2, 28⟩ none = some ⟨2028, 2, 29⟩ ∧
     wirkungsbeginn ⟨2027, 2, 28⟩ (some ⟨2027, 1, 1⟩) = some ⟨2027, 1, 1⟩ := by decide +kernel
 
@@ -169,14 +166,16 @@ theorem beginn_beispiele :
 def tarifbestimmungWeg (regeltGegenstand ausdruecklichAufgehoben : Bool) : Bool := regeltGegenstand || ausdruecklichAufgehoben
 
 /-- § 45 Abs 4 lit a und b: auch eine nicht geregelte Bestimmung kann ausdrücklich aufgehoben werden. -/
-theorem tarif_weg_beispiele :
+theorem tarifbestimmung_faellt_weg :
     tarifbestimmungWeg true false = true ∧ tarifbestimmungWeg false true = true ∧ tarifbestimmungWeg false false = false := by decide
 
 /-! ## Hinterlegung und Kundmachung (§§ 46 und 47) -/
 
-/-- § 46 Abs 1: die Hinterlegung binnen 14 Tagen nach dem Abschluss (rechnerisches Ende; eine Verschiebung ist nicht angeordnet, siehe
-    `frist14Ende`). -/
-def frist14Ende (abschluss : Datum) : Datum := Datum.plusTage abschluss 14
+/-- § 46 Abs 1: Ist die Hinterlegung am Tag `tag` binnen 14 Tagen nach dem Abschluss rechtzeitig (Ende nach der Regel `r`, Lesart)? `none` vor
+    dem 1. 8. 2009. -/
+def hinterlegungRechtzeitig (r : Regel) (k : Fristkalender) (abschluss tag : Datum) : Option Wertung :=
+  if !gilt seit2009 abschluss then none
+  else some ((r.ende k (Datum.toTag (Datum.plusTage abschluss 14))).rechtzeitig (Datum.toTag tag))
 
 /-- § 46 Abs 1: Wer hinterlegen muss oder darf. -/
 inductive Hinterleger where
@@ -193,24 +192,33 @@ def hinterlegung : Hinterleger → Hinterlegung
   | .interessenvertretungHeimarbeiter => .pflicht
   | .interessenvertretungAuftraggeber => .berechtigt
 
-/-- § 46: nur die Heimarbeiterseite muss. 14 Tage nach dem 18. Dezember 2026 ist der 1. Jänner 2027. -/
-theorem hinterlegung_beispiele :
-    hinterlegung .interessenvertretungHeimarbeiter = .pflicht ∧ hinterlegung .interessenvertretungAuftraggeber = .berechtigt ∧
-    frist14Ende ⟨2026, 12, 18⟩ = ⟨2027, 1, 1⟩ := by decide +kernel
+/-- § 46: nur die Heimarbeiterseite muss. -/
+theorem hinterlegung_pflicht_nur_heimarbeiter :
+    hinterlegung .interessenvertretungHeimarbeiter = .pflicht ∧ hinterlegung .interessenvertretungAuftraggeber = .berechtigt := by decide
 
-/-- § 46 Abs 3 Satz 2: bis wann die Kundmachung zu veranlassen ist (eine Woche nach Vorlage). -/
-def kundmachungVeranlassenBis (vorlage : Datum) : Datum := Datum.plusTage vorlage 7
+/-- 14 Tage ab dem 18. Dezember 2026 enden am 1. Jänner 2027 (Freitag, Feiertag): mit Art 5 EuFrÜb genügt der 4. Jänner. -/
+theorem hinterlegung_frist_grenze :
+    hinterlegungRechtzeitig .keine (argKalender .offen) ⟨2026, 12, 18⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+    hinterlegungRechtzeitig .keine (argKalender .offen) ⟨2026, 12, 18⟩ ⟨2027, 1, 2⟩ = some .nein ∧
+    hinterlegungRechtzeitig Regel.zivilrecht (argKalender .offen) ⟨2026, 12, 18⟩ ⟨2027, 1, 4⟩ = some .ja ∧
+    hinterlegungRechtzeitig .keine (argKalender .offen) ⟨2009, 7, 31⟩ ⟨2009, 8, 1⟩ = none := by decide +kernel
+
+/-- § 46 Abs 3 Satz 2: Ist die Kundmachung binnen einer Woche nach Vorlage veranlasst? Auch für § 49 Abs 5 (nach Einlangen der Anzeige oder
+    dem Tag der Abs 3 und 4; § 46 Abs 3 gilt sinngemäß). `none` vor dem 1. 8. 2009. -/
+def kundmachungRechtzeitig (r : Regel) (k : Fristkalender) (ab veranlasst : Datum) : Option Wertung :=
+  if !gilt seit2009 ab then none
+  else some ((r.ende k (Datum.toTag (Datum.plusTage ab 7))).rechtzeitig (Datum.toTag veranlasst))
 
 /-- § 46 Abs 3 Satz 3: Anteil jeder Partei an den Kosten in Cent (Lesart 4). -/
 def kostenAnteilCent (gesamt parteien : Nat) : Option Nat :=
   if parteien = 0 ∨ gesamt % parteien ≠ 0 then none else some (gesamt / parteien)
 
 /-- Zwei Parteien teilen 300 € je zur Hälfte; ein ungerader Rest ist nicht geregelt. -/
-theorem kosten_beispiele :
+theorem kosten_haelften :
     kostenAnteilCent 30000 2 = some 15000 ∧ kostenAnteilCent 30001 2 = none ∧ kostenAnteilCent 100 0 = none := by decide
 
 /-- § 46 Abs 3: Wo gleich geteilt wird, geht nichts verloren. -/
-theorem kosten_summe (g p a : Nat) (h : kostenAnteilCent g p = some a) : a * p = g := by
+theorem kundmachungskosten_gehen_auf (g p a : Nat) (h : kostenAnteilCent g p = some a) : a * p = g := by
   unfold kostenAnteilCent at h
   split at h
   · simp at h
@@ -220,28 +228,35 @@ theorem kosten_summe (g p a : Nat) (h : kostenAnteilCent g p = some a) : a * p =
     subst h
     exact Nat.div_mul_cancel (Nat.dvd_of_mod_eq_zero hp.2)
 
-/-- § 47: die Empfänger je einer Ausfertigung. Die Interessenvertretungen nur, soweit sie nicht selbst Partei sind. -/
+/-- § 47: die Empfänger je einer Ausfertigung. Die Interessenvertretungen der Auftraggeber und der Heimarbeiter nur, soweit sie nicht selbst
+    Vertragsparteien sind. -/
 inductive Empfaenger where
-  | statistikAustria | krankenversicherungstraeger | interessenvertretungen
+  | statistikAustria | krankenversicherungstraeger | vertretungAuftraggeber | vertretungHeimarbeiter
   deriving DecidableEq, Repr
 
-/-- § 47 Z 1 bis 3. -/
-def empfaenger (vertretungSelbstPartei : Bool) : List Empfaenger :=
-  [.statistikAustria, .krankenversicherungstraeger] ++ (if vertretungSelbstPartei then [] else [.interessenvertretungen])
+/-- § 47 Z 1 bis 3; je Seite gesondert, ob die Interessenvertretung selbst Partei ist. `none` vor dem 1. 1. 2017. -/
+def empfaenger (stichtag : Datum) (auftraggeberVertretungPartei heimarbeiterVertretungPartei : Bool) : Option (List Empfaenger) :=
+  if !gilt seit2017 stichtag then none
+  else some ([.statistikAustria, .krankenversicherungstraeger] ++
+    (if auftraggeberVertretungPartei then [] else [.vertretungAuftraggeber]) ++
+    (if heimarbeiterVertretungPartei then [] else [.vertretungHeimarbeiter]))
 
-/-- § 47 Z 3: Wer selbst Partei ist, bekommt keine Ausfertigung nach Z 3. -/
-theorem empfaenger_beispiele :
-    empfaenger true = [.statistikAustria, .krankenversicherungstraeger] ∧
-    Empfaenger.interessenvertretungen ∈ empfaenger false := by decide
+/-- § 47 Z 3: Nur die Vertretung, die selbst Partei ist, fällt weg; die der anderen Seite bekommt ihre Ausfertigung. -/
+theorem empfaenger_nur_nichtparteien :
+    empfaenger ⟨2027, 1, 1⟩ false true = some [.statistikAustria, .krankenversicherungstraeger, .vertretungAuftraggeber] ∧
+    empfaenger ⟨2027, 1, 1⟩ true false = some [.statistikAustria, .krankenversicherungstraeger, .vertretungHeimarbeiter] ∧
+    empfaenger ⟨2027, 1, 1⟩ true true = some [.statistikAustria, .krankenversicherungstraeger] := by decide
 
 /-! ## Geltungsdauer (§ 49) -/
 
-/-- § 49 Abs 1: Ist die Kündigung am Tag `zugang` schon möglich (Lesart 1)? `ja`, wenn das Jahr ab Abschluss und ab Wirksamkeitsbeginn
-    abgelaufen ist, `nein`, wenn keines, sonst `offen`. -/
+/-- § 49 Abs 1, ein Beginn: Ist am Tag `zugang` das Jahr seit `ab` abgelaufen? Am Jahrestag `offen` (Lesart 1). -/
+def jahrSeit (ab zugang : Datum) : Wertung :=
+  if Datum.lt (Datum.plusJahre ab 1) zugang then .ja else if zugang == Datum.plusJahre ab 1 then .offen else .nein
+
+/-- § 49 Abs 1: Ist die Kündigung am Tag `zugang` schon möglich (Lesart 1)? `ja` bzw. `nein`, wenn Abschluss und Wirksamkeitsbeginn gleich
+    ausgehen, sonst `offen`. -/
 def jahrAbgelaufen (abschluss wirksam zugang : Datum) : Wertung :=
-  let a := Datum.lt (Datum.plusJahre abschluss 1) zugang
-  let w := Datum.lt (Datum.plusJahre wirksam 1) zugang
-  if a && w then .ja else if a || w then .offen else .nein
+  if jahrSeit abschluss zugang = jahrSeit wirksam zugang then jahrSeit abschluss zugang else .offen
 
 /-- § 49 Abs 1: der erste Monatsletzte, der nicht vor dem Tag drei Monate nach dem Zugang liegt (Lesart 2). -/
 def ende (zugang : Datum) : Datum :=
@@ -249,31 +264,33 @@ def ende (zugang : Datum) : Datum :=
   ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
 
 /-- § 49 Abs 1: Wirkt die Kündigung? `dauerGeregelt`: der Vertrag enthält Vorschriften über seine Geltungsdauer (dann gilt Abs 1 nicht, `none`);
-    ohne eingeschriebenen Brief unwirksam. `none` auch vor dem 1. 1. 2017. -/
+    ohne eingeschriebenen Brief unwirksam. `none` auch vor dem 1. 8. 2009. -/
 def kuendigung (dauerGeregelt eingeschrieben : Bool) (abschluss wirksam zugang : Datum) : Option (Wertung × Datum) :=
-  if !gilt seit2017 zugang || dauerGeregelt then none
+  if !gilt seit2009 zugang || dauerGeregelt then none
   else some (if eingeschrieben then jahrAbgelaufen abschluss wirksam zugang else .nein, ende zugang)
 
-/-- Vertrag von 1. 1. 2027: am 1. 1. 2028 noch zu früh, am 2. 1. 2028 möglich, Ende am 30. 4. 2028. Ohne Einschreiben unwirksam. Bei späterem
+/-- Vertrag von 1. 1. 2027: am 31. 12. 2027 noch zu früh, am Jahrestag offen, am 2. 1. 2028 möglich, Ende am 30. 4. 2028. Ohne Einschreiben unwirksam. Bei späterem
     Wirksamkeitsbeginn ist es zwischendurch offen. Zugang am 31. 3. 2028: Ende am 30. 6.; am 1. 4.: Ende am 31. 7. -/
-theorem kuendigung_beispiele :
-    jahrAbgelaufen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = .nein ∧
+theorem kuendigung_drei_monate :
+    jahrAbgelaufen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = .nein ∧
+    jahrAbgelaufen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = .offen ∧
     jahrAbgelaufen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 2⟩ = .ja ∧
     jahrAbgelaufen ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 1, 2⟩ = .offen ∧
     ende ⟨2028, 1, 2⟩ = ⟨2028, 4, 30⟩ ∧ ende ⟨2028, 3, 31⟩ = ⟨2028, 6, 30⟩ ∧ ende ⟨2028, 4, 1⟩ = ⟨2028, 7, 31⟩ ∧
     kuendigung false false ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 2⟩ = some (.nein, ⟨2028, 4, 30⟩) ∧
     kuendigung true true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 2⟩ = none := by decide +kernel
 
-/-- § 49 Abs 2: Anzeige des Erlöschens binnen drei Tagen nach Ablauf der Kündigungsfrist; rechnerisches Ende. -/
-def anzeigeBis (erloschen : Datum) : Datum := Datum.plusTage erloschen 3
+/-- § 49 Abs 2: Ist die Anzeige des Erlöschens binnen drei Tagen nach Ablauf der Kündigungsfrist erstattet? `none` vor dem 1. 8. 2009. -/
+def anzeigeRechtzeitig (r : Regel) (k : Fristkalender) (erloschen anzeige : Datum) : Option Wertung :=
+  if !gilt seit2009 erloschen then none
+  else some ((r.ende k (Datum.toTag (Datum.plusTage erloschen 3))).rechtzeitig (Datum.toTag anzeige))
 
-/-- § 49 Abs 5: die Kundmachung des Erlöschens binnen einer Woche nach Einlangen der Anzeige oder nach dem Tag der Abs 3 und 4. -/
-def erloeschenKundmachenBis (ab : Datum) : Datum := Datum.plusTage ab 7
-
-/-- § 49 Abs 2 und 5 am Beispiel: Ende am 31. 12. 2027: Anzeige bis 3. 1. 2028, Kundmachung bei Einlangen an diesem Tag bis 10. 1. -/
+/-- § 49 Abs 2 und 5 am Beispiel: Ende am 31. 12. 2027: Anzeige bis 3. 1. 2028; Kundmachung bei Einlangen an diesem Tag bis 10. 1. -/
 theorem erloeschen_fristen :
-    anzeigeBis ⟨2027, 12, 31⟩ = ⟨2028, 1, 3⟩ ∧ erloeschenKundmachenBis ⟨2028, 1, 3⟩ = ⟨2028, 1, 10⟩ ∧
-    kundmachungVeranlassenBis ⟨2027, 12, 28⟩ = ⟨2028, 1, 4⟩ := by decide +kernel
+    anzeigeRechtzeitig .keine (argKalender .offen) ⟨2027, 12, 31⟩ ⟨2028, 1, 3⟩ = some .ja ∧
+    anzeigeRechtzeitig .keine (argKalender .offen) ⟨2027, 12, 31⟩ ⟨2028, 1, 4⟩ = some .nein ∧
+    kundmachungRechtzeitig .keine (argKalender .offen) ⟨2028, 1, 3⟩ ⟨2028, 1, 10⟩ = some .ja ∧
+    kundmachungRechtzeitig .keine (argKalender .offen) ⟨2028, 1, 3⟩ ⟨2028, 1, 11⟩ = some .nein := by decide +kernel
 
 /-- § 49 Abs 3 und 4: Erlöschen wegen Verlusts der Kollektivvertragsfähigkeit (Tag der Kundmachung der Entscheidung) bzw. für Mitglieder einer
     Berufsvereinigung (Tag, an dem deren Vertrag wirksam wird). -/
@@ -288,7 +305,7 @@ def erloschenAm : Erloeschensgrund → Option Datum
   | .vertragDerVereinigung w m => if m then some w else none
 
 /-- § 49 Abs 3 und 4 am Beispiel. -/
-theorem erloeschensgrund_beispiele :
+theorem erloeschensgrund_tag :
     erloschenAm (.verlustKvFaehigkeit ⟨2027, 5, 3⟩) = some ⟨2027, 5, 3⟩ ∧
     erloschenAm (.vertragDerVereinigung ⟨2027, 6, 1⟩ true) = some ⟨2027, 6, 1⟩ ∧
     erloschenAm (.vertragDerVereinigung ⟨2027, 6, 1⟩ false) = none := by decide
@@ -301,12 +318,13 @@ def vorNeu (t : Datum) : Option Datum → Bool
   | some n => Datum.lt t n
 
 /-- § 50: Wirken die Bestimmungen am Tag `tag` nach dem Erlöschen (`erloschen`) weiter? Nur für unmittelbar vorher erfasste Verhältnisse und bis
-    ein neuer Gesamtvertrag oder Tarif wirksam oder ein neuer Einzelvertrag abgeschlossen ist. Vor dem Erlöschen ist es die unmittelbare
+    ein neuer Gesamtvertrag oder Tarif wirksam oder ein neuer Einzelvertrag (nicht ein vor dem Erlöschen geschlossener) abgeschlossen ist. Vor dem Erlöschen ist es die unmittelbare
     Wirkung, die Funktion sagt dann `none`. -/
 def nachwirkung (erfasstVorher : Bool) (erloschen tag : Datum) (neuerGesamtvertrag neuerTarif neuerEinzelvertrag : Option Datum) :
     Option Bool :=
   if Datum.lt tag erloschen then none
-  else some (erfasstVorher && vorNeu tag neuerGesamtvertrag && vorNeu tag neuerTarif && vorNeu tag neuerEinzelvertrag)
+  else some (erfasstVorher && vorNeu tag neuerGesamtvertrag && vorNeu tag neuerTarif &&
+    vorNeu tag (neuerEinzelvertrag.filter fun n => Datum.le erloschen n))
 
 /-- § 50: Wer nicht erfasst war (etwa ein später aufgenommenes Verhältnis), bekommt nichts. -/
 theorem nachwirkung_nur_fuer_erfasste (e t : Datum) (a b c : Option Datum) (h : Datum.lt t e = false) :
@@ -314,12 +332,13 @@ theorem nachwirkung_nur_fuer_erfasste (e t : Datum) (a b c : Option Datum) (h : 
   simp [nachwirkung, h]
 
 /-- § 50 am Beispiel: nach dem Erlöschen weiter, bis zum Tag vor dem neuen Tarif; vom Tag seiner Wirksamkeit an nicht mehr. -/
-theorem nachwirkung_beispiele :
+theorem nachwirkung_bis_neuregelung :
     nachwirkung true ⟨2028, 1, 1⟩ ⟨2029, 1, 1⟩ none none none = some true ∧
     nachwirkung true ⟨2028, 1, 1⟩ ⟨2028, 5, 31⟩ none (some ⟨2028, 6, 1⟩) none = some true ∧
     nachwirkung true ⟨2028, 1, 1⟩ ⟨2028, 6, 1⟩ none (some ⟨2028, 6, 1⟩) none = some false ∧
     nachwirkung true ⟨2028, 1, 1⟩ ⟨2028, 6, 1⟩ (some ⟨2028, 6, 1⟩) none none = some false ∧
     nachwirkung true ⟨2028, 1, 1⟩ ⟨2028, 6, 1⟩ none none (some ⟨2028, 3, 1⟩) = some false ∧
-    nachwirkung true ⟨2028, 1, 1⟩ ⟨2027, 12, 31⟩ none none none = none := by decide
+    nachwirkung true ⟨2028, 1, 1⟩ ⟨2027, 12, 31⟩ none none none = none ∧
+    nachwirkung true ⟨2028, 1, 1⟩ ⟨2028, 6, 1⟩ none none (some ⟨2027, 3, 1⟩) = some true := by decide
 
 end AustrianLawLean.HeimarbG.Gesamtvertrag
