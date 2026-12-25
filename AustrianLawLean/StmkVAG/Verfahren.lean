@@ -174,7 +174,7 @@ theorem bescheid9_fruehere_grenze :
 
 /-- Verfahren nach § 10. -/
 structure Verfahren where
-  /-- Einlangen des mängelfreien Antrags (§ 11 Abs 4). -/
+  /-- Rechtzeitiges Einlangen des mängelfreien Antrags (§ 11 Abs 4). -/
   antrag : Datum
   /-- § 11 Abs 3: neues Fristende und Tag der Mitteilung; `none`, wenn nicht verlängert. -/
   verlaengert : Option (Datum × Datum)

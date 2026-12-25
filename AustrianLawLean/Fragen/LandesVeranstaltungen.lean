@@ -138,7 +138,7 @@ theorem frage_stmk_verspaetet :
 
 /-- **Frage:** Ich habe in der Steiermark die Bewilligung einer mobilen Veranstaltung am 1. März 2027 mängelfrei beantragt; bis
 zum 2. Juni ist kein Bescheid gekommen. Ist die Bewilligung erteilt?
-    **Antwort:** Ja (§ 11 Abs 1): Die Entscheidungsfrist von drei Monaten endete am 1. Juni. Annahmen: keine Verlängerung
+    **Antwort:** Ja (§ 11 Abs 1): Die Entscheidungsfrist von drei Monaten endete am 1. Juni. Annahmen: Der Antrag war rechtzeitig, keine Verlängerung
     mitgeteilt, eine Zustellung im Inland ist möglich (§ 11 Abs 2). -/
 theorem frage_stmk_fiktion :
     StmkVAG.Verfahren.bewilligungsfiktion ⟨⟨2027, 3, 1⟩, none, false, none, true⟩ ⟨2027, 6, 2⟩ = some .ja := by
