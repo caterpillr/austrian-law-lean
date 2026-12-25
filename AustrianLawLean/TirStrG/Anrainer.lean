@@ -33,8 +33,7 @@ Die Fristrechnung (`anzeigeRechtzeitig`) zählt Tage ab dem Jahr 2000.
 
 ## Nicht modelliert
 
-* § 50 Abs 2 Satz 2 (Gefahr im Verzug), § 51 Abs 2 lit a (Auflagen), Abs 3 Satz 2 (Einstellung durch Zwangsgewalt).
-* § 52 bis § 57 (Wasserableitungen, Anliegerpflichten, Schutzanlagen, Beiträge, Maut) und § 58 (Vorarbeiten auf fremden Grundstücken).
+* §§ 52 bis 58 sowie § 50 Abs 2 Satz 2, § 51 Abs 2 lit a und Abs 3 Satz 2 stehen in `AustrianLawLean.TirStrG.Pflichten`.
 -/
 
 -- Modultabelle: §§ 50, 51 Tiroler Straßengesetz (Ablagerungen und Bäume bis 5 m, Anzeige von Arbeiten zwei Wochen vorher, Untersagung) | `anzeige_zu_spaet`, `ohne_bewilligung_und_anzeige`, `ausserhalb_fuenf_meter`
