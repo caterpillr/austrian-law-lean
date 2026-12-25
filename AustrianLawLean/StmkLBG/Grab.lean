@@ -323,6 +323,11 @@ def bescheidbegehrenRechtzeitig (zustellung begehren : Datum) : Option Wertung :
 
 /-! ## Sätze und Beispiele -/
 
+/-- Grenztage: Prüfung, Übergabe und Bescheidbegehren am selben Tag. -/
+example : pruefungRechtzeitig ⟨2025, 3, 3⟩ ⟨2025, 3, 3⟩ = some .ja ∧
+    verwahrungEndet ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ true = some .ja ∧
+    bescheidbegehrenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja := by decide +kernel
+
 /-- § 21 Abs 1: 120 cm im Grab, 180 cm im Tiefgrab, jeweils an der Grenze. -/
 theorem erddeckung_grenzen :
     erddeckungGenuegt ⟨2026, 12, 25⟩ false 119 = some false ∧ erddeckungGenuegt ⟨2026, 12, 25⟩ false 120 = some true ∧

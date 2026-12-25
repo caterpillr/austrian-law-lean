@@ -296,6 +296,12 @@ def entschaedigungsantragRechtzeitig (zustellung antrag : Datum) : Option Wertun
 
 /-! ## Sätze und Beispiele -/
 
+/-- Grenztage: Übergabe am Tag der Auflassung und davor; Antrag am Tag der Zustellung. -/
+example : verwahrungEndet ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ true = some .ja ∧
+    verwahrungEndet ⟨2027, 1, 3⟩ ⟨2027, 1, 4⟩ true = none ∧
+    verwahrungEndet ⟨2027, 1, 3⟩ ⟨2027, 1, 4⟩ false = some .nein ∧
+    entschaedigungsantragRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some .ja := by decide +kernel
+
 /-- § 25 Abs 2: Ohne ausgeschlossene Gesundheitsgefährdung wird nie bewilligt. -/
 theorem gefahr_versagt (d : Datum) (i : Wertung) (z : Zweck) (h : Datum.le inKraft25 d = true) :
     exhumierung d false i z .nein = some .versagen := by

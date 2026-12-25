@@ -331,6 +331,10 @@ example : aufbahrungZulaessig ⟨2026, 3, 1⟩ .halle true true .nein .nein .ja 
     aufbahrungZulaessig ⟨2026, 3, 1⟩ (.haus false) true true .ja .offen .ja = some .offen ∧
     aufbahrungZulaessig ⟨2026, 3, 1⟩ .andererOrt true true .ja .ja .ja = some .ja := by decide
 
+/-- Grenztage: erster Tag der Fassung des § 3 und des Gesetzes. -/
+example : entfernungZulaessig ⟨2019, 7, 6⟩ false false true false .ja .ja .ja .nein .nein = some .ja ∧
+    ueberfuehrung ⟨2010, 9, 17⟩ .leiche false false = some ⟨true, false, false, false⟩ := by decide
+
 /-- § 25 und § 30 Abs 2. -/
 example : ueberfuehrung ⟨2026, 3, 1⟩ .leiche false false = some ⟨true, false, false, false⟩ ∧
     ueberfuehrung ⟨2026, 3, 1⟩ .leiche true false = some ⟨false, true, false, true⟩ ∧
