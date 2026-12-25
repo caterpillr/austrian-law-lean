@@ -53,27 +53,27 @@ open AustrianLawLean.UmwG.Umwandlung in
 /-- **Frage:** Eine Gesellschafterin hält 89 000 von 100 000 Anteilen an einer GmbH. Kann die Generalversammlung die Umwandlung durch Übertragung des Unternehmens auf sie beschließen? **Antwort:** Nein, der
     Hauptgesellschafter muss Anteilsrechte an mindestens neun Zehnteln halten (§ 2 Abs 1 UmwG); 90 000 Anteile genügen, 89 000 nicht. -/
 theorem frage_hauptgesellschafter :
-    pruefe 89000 100000 true false = .nichtMoeglich .wenigerAlsNeunZehntel ∧ pruefe 90000 100000 true false = .moeglich := by
+    pruefe false 89000 0 100000 true false = some (.nichtMoeglich .wenigerAlsNeunZehntel) ∧ pruefe false 90000 0 100000 true false = some .moeglich := by
   decide
 
 open AustrianLawLean.UmwG.Ablauf AustrianLawLean.Grundlagen.Fristende AustrianLawLean.ZPO.UebergangRegel in
-/-- **Frage:** Unsere GmbH wurde auf den Mehrheitsgesellschafter umgewandelt, und ich habe dafür gestimmt. Jetzt finde ich meine Abfindung zu niedrig. Kann ich sie noch prüfen lassen? **Antwort:** Ja, auch wer zugestimmt hat, kann das Gericht
-    anrufen (§ 2 Abs 3 Z 3 UmwG). Dafür haben Sie einen Monat ab der Eintragung im Firmenbuch. Wurde am 2. März 2026 eingetragen, reicht ein Antrag bis 2. April 2026. Haben Sie schriftlich verzichtet, geht es nicht mehr. -/
+/-- **Frage:** Unsere GmbH wurde auf den Mehrheitsgesellschafter umgewandelt, und ich habe dafür gestimmt. Jetzt finde ich meine Abfindung zu niedrig. Kann ich sie noch prüfen lassen? **Antwort:** Ja, wenn die Frist noch läuft. Auch wer zugestimmt hat, kann das Gericht
+    anrufen (§ 2 Abs 3 Z 3 UmwG), aber nur einen Monat lang ab der Eintragung im Firmenbuch. Wurde am 2. März 2026 eingetragen, muss der Antrag am 2. April 2026 bei Gericht sein. Haben Sie schriftlich verzichtet, geht es nicht mehr. -/
 theorem frage_umwandlung_abfindung_pruefen :
     antragUeberpruefung (.gesellschafter true) false = .besteht ∧ antragUeberpruefung (.gesellschafter true) true = .ausgeschlossen ∧
-    ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none true (kt 2026 4 2) (kt 2026 4 2) true = some .ja := by
+    ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none (kt 2026 4 2) (kt 2026 4 2) true = some .ja ∧ ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none (kt 2026 4 3) (kt 2026 4 3) true = some .nein := by
   decide +kernel
 
 open AustrianLawLean.UmwG.Ablauf in
 /-- **Frage:** Die Umwandlung unserer GmbH ist schon im Firmenbuch eingetragen. Der Beschluss war aber fehlerhaft. Kann ich sie noch rückgängig machen lassen? **Antwort:** Nein, nach der Eintragung ist das ausgeschlossen, auch bei schweren Fehlern
-    (OGH 6 Ob 210/19d). Möglich bleiben Schadenersatz und die Überprüfung Ihrer Abfindung. -/
+    (OGH 6 Ob 210/19d). Schadenersatz bleibt möglich. Die Abfindung können Sie nur binnen eines Monats prüfen lassen. Offen lässt der OGH, was bei einem Beschluss gilt, der auf einer Straftat beruht. -/
 theorem frage_umwandlung_rueckgaengig :
     klageNachEintragung ⟨2026, 3, 3⟩ .rechtsprechung true = some .ausgeschlossen ∧ antragUeberpruefung (.gesellschafter false) false = .besteht ∧ verweisung .aktg226bis232 = .besteht := by
   decide
 
 open AustrianLawLean.UmwG.Umwandlung AustrianLawLean.Grundlagen.Fristende in
-/-- **Frage:** Die Umwandlung wurde am 2. März 2026 ins Firmenbuch eingetragen. Wann bekomme ich meine Abfindung, und wie lange kann ich sie einklagen? **Antwort:** Fällig ist sie zwei Monate später, am 2. Mai 2026 (§ 2 Abs 2 Z 3 UmwG). Bis dahin gibt es
-    Zinsen. Einklagen können Sie sie bis 2. Mai 2029, danach ist sie verjährt. -/
+/-- **Frage:** Die Umwandlung wurde am 2. März 2026 ins Firmenbuch eingetragen. Wann bekomme ich meine Abfindung, und wie lange kann ich sie einklagen? **Antwort:** Fällig ist sie zwei Monate später, am 2. Mai 2026 (§ 2 Abs 2 Z 3 UmwG). Zinsen gibt es
+    ab dem Tag nach dem Beschluss. Einklagen können Sie sie in der Regel bis 2. Mai 2029, danach ist sie verjährt. -/
 theorem frage_umwandlung_abfindung_faellig :
     faelligkeit ⟨2026, 3, 2⟩ = ⟨2026, 5, 2⟩ ∧ 0 < zinsen 1000000 153 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ ∧
     abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 2⟩ false = some .nein ∧
@@ -84,7 +84,7 @@ open AustrianLawLean.UmwG.Errichtung AustrianLawLean.Grundlagen.Fristende Austri
 /-- **Frage:** Uns gehört eine GmbH zu 60 und 40 Prozent. Ich will sie in eine KG umwandeln, mein Partner war bei der Abstimmung nicht dabei. Geht das ohne ihn? **Antwort:** Nein, weil niemand neun Zehntel hält, müssen alle zustimmen
     (§ 5 Abs 2 UmwG). Er kann das drei Monate lang nachholen, mit beglaubigter Unterschrift. -/
 theorem frage_umwandlung_kg_zustimmung :
-    genugZustimmung 60 100 60 = false ∧ genugZustimmung 60 100 100 = true ∧
+    genugZustimmung 60 0 100 60 = some false ∧ genugZustimmung 60 0 100 100 = some true ∧
     zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 4 30) (kt 2026 4 30) true = some .ja ∧
     zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 4 30) (kt 2026 4 30) false = some .nein ∧
     zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 5 5) (kt 2026 5 5) true = some .nein := by
@@ -95,8 +95,8 @@ open AustrianLawLean.UmwG.Errichtung in
     das Stammkapital (OGH 6 Ob 235/07p). Die Erläuterungen zum Gesetz sehen das anders. Außerdem brauchen Sie mindestens einen weiteren Gesellschafter; er darf höchstens ein Zehntel bekommen. -/
 theorem frage_umwandlung_kg_einlage :
     einlagenGenuegen .rechtsprechung 3500000 1000000 = .nein ∧ einlagenGenuegen .materialien 3500000 1000000 = .ja ∧
-    besetzungMoeglich 1 0 = false ∧ besetzungMoeglich 1 1 = true ∧
-    UmwG.Umwandlung.personengesellschaftZulaessig 100 90 10 = true ∧ UmwG.Umwandlung.personengesellschaftZulaessig 100 89 11 = false := by
+    personenzahlGenuegt 1 0 = false ∧ personenzahlGenuegt 1 1 = true ∧
+    UmwG.Umwandlung.personengesellschaftZulaessig 100 90 10 = some true ∧ UmwG.Umwandlung.personengesellschaftZulaessig 100 89 11 = some false := by
   decide
 
 end AustrianLawLean.Fragen.Umgruendung

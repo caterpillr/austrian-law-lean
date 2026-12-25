@@ -9,7 +9,7 @@ Das Umwandlungsgesetz wurde seit 1996 fünfmal geändert. Welche Fassung für ei
 Fassung: RIS, Umwandlungsgesetz (Gesetzesnummer `10003417`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 6 (`NOR40254321`).
 
 * **Seit 2006** gibt es Umwandlungsvertrag, Zinsen auf die Barabfindung und den Treuhänder: für Beschlüsse ab 20. Mai 2006.
-* **Seit 2007** kann man nicht mehr auf eine Kapitalgesellschaft aus der EU umwandeln: für Anmeldungen nach dem 1. Dezember 2007.
+* **Seit 2007** kann man nicht mehr auf eine Kapitalgesellschaft mit Sitz in Österreich oder einem anderen Staat der EU oder des EWR umwandeln: für Anmeldungen nach dem 1. Dezember 2007.
 * **Seit 2009** gelten die Verweise auf das neue Aktienrecht: für Versammlungen, zu denen nach dem 31. Juli 2009 eingeladen wurde.
 
 Zum Vergleich mit früher dient § 5 (`NOR12038594`, in Geltung bis 19. Mai 2006, und `NOR40078505`, bis 31. Dezember 2006).
@@ -34,7 +34,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu § 6 UmwG (Justiz und VwGH): kein Rech
 
 ## Nicht modelliert
 
-* Für §§ 1, 2 und 5 Abs 1 änderte sich 2007 der Name der Gesellschaftsformen, etwa von der offenen Handelsgesellschaft zur offenen Gesellschaft. Eine Übergangsregel gibt es nur für § 4.
+* @nicht-modelliert p6/abs1/satz1: Für §§ 1, 2 und 5 Abs 1 änderte sich 2007 der Name der Gesellschaftsformen, etwa von der offenen Handelsgesellschaft zur offenen Gesellschaft. Eine Übergangsregel gibt es nur für § 4.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -53,7 +53,7 @@ inductive Aenderung where
   | firma2007
   /-- §§ 2, 3 und 5, BGBl. I Nr. 75/2006: Barabfindung, Vertrag, Treuhänder, Personengesellschaft (Abs 2). -/
   | abfindung2006
-  /-- § 2, BGBl. I Nr. 72/2007: keine Umwandlung auf EU-Kapitalgesellschaften (Abs 3). -/
+  /-- § 2, BGBl. I Nr. 72/2007: keine Umwandlung auf Kapitalgesellschaften mit Sitz in Österreich, der EU oder dem EWR (Abs 3). -/
   | euGesellschaften2007
   /-- § 2 Abs 3, BGBl. I Nr. 71/2009: Verweise auf das Aktiengesetz (Abs 4). -/
   | aktienrecht2009
@@ -76,7 +76,6 @@ def Tage.geordnet (t : Tage) : Bool :=
   Datum.le t.einberufung.val t.beschluss.val && Datum.le t.beschluss.val t.anmeldung.val && Datum.le t.anmeldung.val t.eintragung.val
 
 /-- **§ 6:** Gilt für diese Umwandlung schon die geänderte Fassung? `none` bei falscher Reihenfolge der Tage und bei Beschlüssen vor dem 1. Juli 1996.
-    * @key p6/abs1/satz1
     * @key p6/abs1/satz2
     * @key p6/abs2/satz1
     * @key p6/abs2/satz2

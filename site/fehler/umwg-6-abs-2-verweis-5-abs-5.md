@@ -17,7 +17,7 @@ Der Hinweis in der Klammer stammt vom RIS, nicht vom Gesetzgeber.
 
 ## Was ungereimt ist
 
-Eine Fassung des § 5 Abs 5 aus dem Jahr 2006 gibt es nicht. Geändert wurden in § 5 nur die Absätze 1 und 2.
+Eine Fassung des § 5 Abs 5 aus dem Jahr 2006 gibt es nicht. Geändert wurden in § 5 nur die Absätze 1 und 2. Vielleicht ist Abs 5 mitgenannt, weil er auf die §§ 2 bis 4 verweist und §§ 2 und 3 damals geändert wurden.
 
 ## Folge
 

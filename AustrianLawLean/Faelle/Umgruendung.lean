@@ -101,7 +101,7 @@ theorem paul_zusammenschluss :
 /-- Teil 5 (Annas Umwandlung): 95 000 von 100 000 Anteilen genügen für die Umwandlung auf den Hauptgesellschafter; die Sondersteuer beträgt bei Stichtag 31. Dezember 2027 345 000 Euro, ab 1. Jänner 2028 350 000 Euro; die Zinsen der Barabfindung
     von 200 000 Euro bei 3 % Basiszinssatz und 100 Tagen betragen abgerundet 2 739,72 Euro. -/
 theorem anna_umwandlung :
-    UmwG.Umwandlung.pruefe 95000 100000 true false = .moeglich ∧
+    UmwG.Umwandlung.pruefe false 95000 0 100000 true false = some .moeglich ∧
     Umwandlung.massgeblich ⟨2027, 12, 31⟩ 150000000 = 34500000 ∧
     Umwandlung.massgeblich ⟨2028, 1, 1⟩ 150000000 = 35000000 ∧
     UmwG.Umwandlung.zinsen 20000000 300 ⟨2026, 1, 1⟩ ⟨2026, 2, 11⟩ = 273972 := by

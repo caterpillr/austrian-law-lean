@@ -33,10 +33,23 @@ Kein Rechenergebnis. Der Kopf von `UmwG/Umwandlung.lean` sagte, der Beginn der V
 
 ## Zweifel
 
-* **Zweite Runde bei der Überprüfung (§ 225e Abs 2 AktG):** Die Regel verweist auf § 225c Abs 3 AktG, den § 2 Abs 3 UmwG ausnimmt. Wer durchgehend beteiligt war, darf im Modell nachziehen, sonst `offen`.
+* **Zweite Runde bei der Überprüfung (§ 225e Abs 2 AktG):** Die Regel verweist auf § 225c Abs 3 AktG, den § 2 Abs 3 UmwG ausnimmt. Außerdem ist die Gesellschaft beim Antrag schon erloschen. Das Modell sagt für alle `offen`.
 * **Prüfer bei der GmbH ohne Aufsichtsrat:** aus § 100 Abs 2 GmbHG geschlossen.
 * **20. Mai 2006** (§ 6 Abs 2): Ein Beschluss an diesem Tag folgt im Modell dem neuen Recht.
-* **Gesellschafter-Ausschlussgesetz (GesAusG):** § 2 Abs 3 Z 7 und § 5 Abs 2 verweisen darauf. Es ist nicht im Repo. Beschrieben sind nur die zwei gebrauchten Regeln, ohne Zitat und ohne Dokumentnummer. Es wäre ein eigenes kleines Paket.
+* **Gesellschafter-Ausschlussgesetz (GesAusG):** § 2 Abs 3 Z 7 und § 5 Abs 2 verweisen darauf. Gebraucht sind § 1 Abs 3, § 2 Abs 3 und § 3 Abs 10; die Nummern stehen im Kopf und in `stand/`. Das ganze Gesetz kommt als eigenes Paket.
+
+## Nach dem Review (`2026-12-26-pr-1415-review.md`)
+
+Alle 18 Befunde tragen und sind umgesetzt.
+
+* **K1-1:** `genugZustimmung` kennt eigene Anteile. Bei der Zustimmung aller fehlen sie nicht, beim „gesamten Grundkapital“ bleibt der Nenner.
+* **K2-1:** `pruefe` rechnet über `neunZehntelErreicht`. Neuer Ausgang `offen` für die GmbH mit eigenen Anteilen (CORRECTIONS.md).
+* **K2-2:** Die zweite Antragsrunde ist für alle `offen`. Die Lesart ‚beteiligt bis zur Eintragung‘ steht nur unter ‚Auslegung‘.
+* **K2-3:** Eine zurückgenommene Klage erspart das Warten auf das Monatsende nicht. Behoben in `AktG.VerschmelzungEintragung223` (CORRECTIONS.md). Beide Gesetze rufen jetzt `klagefreiStand225` auf; `erklaerungMoeglich225` selbst hätte erst ab 2018 ein Ergebnis. Andere Aufrufer gibt es nicht.
+* **K2-4:** `berichtFehlt` nennt auch die Punkte des § 220a AktG. `alleAngemeldet` verlangt zwei Gesellschafter, `personenzahlGenuegt` ersetzt `besetzungMoeglich`. Ohne jede Einlage ist `einlagenGenuegen` nach den Erläuterungen `offen`.
+* **K3:** Hinweis in der Einberufung, Form der Beilagen und Hinterlegung vor der Einberufung werden gerechnet; § 1, § 2 Abs 3 Z 2 und § 6 Abs 1 Satz 1 stehen unter ‚Nicht modelliert‘. Die Beispiele zum 2. und 4. Mai 2026 sind ergänzt.
+* **K4:** wie vorgeschlagen. Die Frage zur Verjährung ist keine Spannung mehr, sondern eine Wortlautfrage.
+* **Selbst gefunden:** `personengesellschaftZulaessig` nahm mehr Anteile als das Kapital an; jetzt kein Ergebnis.
 
 ## Gesucht
 
