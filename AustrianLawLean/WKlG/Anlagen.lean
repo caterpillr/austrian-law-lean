@@ -109,8 +109,9 @@ inductive Zurechnung
   | nichts
   /-- Zugerechnet wird diese Fläche. -/
   | flaeche (cm2 : Nat)
-  /-- Die Überdachung ist in dieser Größe nicht zulässig (§ 12 Abs 5: „bis zu“ sind sie zulässig). -/
-  | unzulaessig
+  /-- Offen: Über den Maßen ist die Überdachung nach Satz 1 nicht mehr „zulässig“, Satz 2 rechnet die Überschreitung aber
+      der bebauten Fläche zu. -/
+  | offen
   /-- Der Text nennt kein Maß. -/
   | ungeregelt
   /-- Das Modell hat keine Eingabe, mit der das Maß zu rechnen wäre. -/
@@ -151,13 +152,12 @@ structure Dach where
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 5 Satz 1 zweiter Halbsatz: zulässig bis 1,20 m Ausladung und 7 m² Fläche; nicht zugerechnet, wenn höchstens die
-    Hälfte des Umfangs von Wänden umschlossen ist. Mehr als die Hälfte: keine Regel zum Maß (`ungeregelt`). Die Grenzen 1,20 m
-    und 7 m² sind hier als Grenzen der Zulässigkeit gelesen („sind bis zu … zulässig“); § 12 Abs 5 Satz 2 („im Ausmaß der
-    Überschreitung … zuzurechnen“) spricht von den Maßen insgesamt, sodass die Gegenlesart die Überschreitung nur zurechnet
-    (offen, `dach_ueber_maß_lesarten`). -/
+    Hälfte des Umfangs von Wänden umschlossen ist. Mehr als die Hälfte: keine Regel zum Maß (`ungeregelt`). Über 1,20 m oder
+    7 m²: `offen`, denn „sind bis zu … zulässig“ spricht für die Unzulässigkeit, Satz 2 („im Ausmaß der Überschreitung …
+    zuzurechnen“) für die bloße Zurechnung (`dachNachSatz2`, `dach_ueber_maß_lesarten`). -/
 def dach (stichtag : Datum) (d : Dach) : Option Zurechnung :=
   if le abPar12 stichtag then
-    some (if 120 < d.ausladung || quadratmeter 7 < d.flaeche then .unzulaessig
+    some (if 120 < d.ausladung || quadratmeter 7 < d.flaeche then .offen
           else if 2 * d.wand ≤ d.umfang then .nichts else .ungeregelt)
   else none
 
@@ -193,18 +193,18 @@ theorem kellerabgang_grenzen :
     erker ⟨2027, 3, 1⟩ (quadratmeter 1) = some (.flaeche 10000) ∧
     erker ⟨2023, 12, 13⟩ (quadratmeter 1) = none := by decide
 
-/-- **Grenzen der Überdachung:** 1,20 m Ausladung und 7 m² gehen, je 1 cm bzw. 1 cm² mehr sind nach dieser Lesart unzulässig;
+/-- **Grenzen der Überdachung:** 1,20 m Ausladung und 7 m² gehen, je 1 cm bzw. 1 cm² mehr sind offen;
     Wände genau bis zur Hälfte des Umfangs zählen nicht, 1 cm mehr ist ungeregelt. -/
 theorem dach_waende_grenzen :
     dach ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7, 1000, 500⟩ = some .nichts ∧
-    dach ⟨2027, 3, 1⟩ ⟨121, quadratmeter 7, 1000, 500⟩ = some .unzulaessig ∧
-    dach ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7 + 1, 1000, 500⟩ = some .unzulaessig ∧
+    dach ⟨2027, 3, 1⟩ ⟨121, quadratmeter 7, 1000, 500⟩ = some .offen ∧
+    dach ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7 + 1, 1000, 500⟩ = some .offen ∧
     dach ⟨2027, 3, 1⟩ ⟨120, quadratmeter 7, 1000, 501⟩ = some .ungeregelt ∧
     dach ⟨2023, 12, 13⟩ ⟨100, 100, 100, 0⟩ = none := by decide
 
-/-- Bei 7,5 m² Überdachung gehen die zwei Lesarten auseinander: unzulässig oder nur 0,5 m² zugerechnet. -/
+/-- Bei 7,5 m² Überdachung ist das Ergebnis offen; nach der Lesart zu Satz 2 wären 0,5 m² zugerechnet. -/
 theorem dach_ueber_maß_lesarten :
-    dach ⟨2027, 3, 1⟩ ⟨120, 75000, 1000, 500⟩ = some .unzulaessig ∧
+    dach ⟨2027, 3, 1⟩ ⟨120, 75000, 1000, 500⟩ = some .offen ∧
     dachNachSatz2 ⟨2027, 3, 1⟩ ⟨120, 75000, 1000, 500⟩ = some (.flaeche 5000) ∧
     dachNachSatz2 ⟨2027, 3, 1⟩ ⟨200, 70000, 1000, 500⟩ = some .nichtBerechnet := by decide
 
@@ -234,7 +234,7 @@ theorem keller_grenzen :
 /-! ## Abstände zu Verkehrsflächen und Wegen (§ 14 Abs 1 und 2) -/
 
 /-- § 14 Abs 1: mindestens 2 m zu öffentlichen Verkehrsflächen (Abstand in cm). `baufluchtlinie`: der Bebauungsplan setzt
-    durch Baufluchtlinien anderes fest; dann entscheidet der Plan (`offen`). -/
+    durch Baufluchtlinien anderes fest; dann entscheidet der Plan (`offen`). Befreiungen für den Altbestand (§ 23) sind nicht berücksichtigt, siehe `WKlG.Altbestand`. -/
 def abstandStrasse (stichtag : Datum) (baufluchtlinie : Bool) (abstand : Nat) : Option Wertung :=
   if le abPar14 stichtag then
     some (if baufluchtlinie then .offen else Wertung.ofBool (decide (200 ≤ abstand)))
@@ -246,7 +246,7 @@ def achsabstand (befahrbar : Bool) : Nat := if befahrbar then 350 else 250
 /-- § 14 Abs 2: Abstand des Hauses zur Wegachse (`zurAchse`, cm) bei Wegbreite `breite` (cm). Bis 3 m Breite gilt Satz 1.
     Darüber sagt Satz 2 „vom Aufschließungsweg mindestens 1 m“; offen ist, ob das Satz 1 ersetzt (**Lesart** A) oder dazutritt
     (**Lesart** B). Der Abstand zum Weg ist der Abstand zur Achse weniger die halbe Breite (**Lesart**: Weg symmetrisch zur
-    Achse). `ja`/`nein`, wo beide Lesarten dasselbe sagen. -/
+    Achse). `ja`/`nein`, wo beide Lesarten dasselbe sagen. Befreiungen für den Altbestand (§ 23) sind nicht berücksichtigt, siehe `WKlG.Altbestand`. -/
 def abstandWeg (stichtag : Datum) (baufluchtlinie befahrbar : Bool) (breite zurAchse : Nat) : Option Wertung :=
   if le abPar14 stichtag then
     some (if baufluchtlinie then .offen
@@ -277,12 +277,12 @@ theorem wegabstand_breit_lesarten :
 
 /-! ## Balkone, Wände an der Grenze, Toilette, Heizung, Senkgrube (§ 15) -/
 
-/-- § 15 Abs 1 Satz 3: Balkone an höchstens einer Front. -/
-def balkoneZulaessig (stichtag : Datum) (frontenMitBalkon : Nat) : Option Bool :=
+/-- § 15 Abs 1 Satz 3: Balkone an höchstens einer Front. `true` heißt nur, dass diese Grenze eingehalten ist. -/
+def balkoneEingehalten (stichtag : Datum) (frontenMitBalkon : Nat) : Option Bool :=
   if le abPar15 stichtag then some (decide (frontenMitBalkon ≤ 1)) else none
 
-/-- § 15 Abs 2: eine an die Nachbargrenze angebaute Wand: keine Öffnungen, und feuerhemmend außer bei Nebengebäuden. -/
-def grenzwandZulaessig (stichtag : Datum) (nebengebaeude hatOeffnung feuerhemmend : Bool) : Option Bool :=
+/-- § 15 Abs 2: eine an die Nachbargrenze angebaute Wand: keine Öffnungen, und feuerhemmend außer bei Nebengebäuden. `true` heißt nur, dass die Anforderungen an die Wand eingehalten sind; ob an der Grenze gebaut werden darf, sagt die Funktion nicht. -/
+def grenzwandEingehalten (stichtag : Datum) (nebengebaeude hatOeffnung feuerhemmend : Bool) : Option Bool :=
   if le abPar15 stichtag then some (!hatOeffnung && (nebengebaeude || feuerhemmend)) else none
 
 /-- Brennstoffart einer Abgasanlage. -/
@@ -301,29 +301,29 @@ def toiletteErfuellt (stichtag : Datum) (hatToilette : Bool) : Option Bool :=
   if le abPar15 stichtag then some hatToilette else none
 
 /-- § 15 Abs 9: Senkgrube mit Fassungsraum in dm³ (3 m³, beim Kleingartenwohnhaus 6 m³) und Entfernung zum Aufstellplatz der
-    Räumfahrzeuge in cm, ortsfeste Saugleitungen schon abgezogen (höchstens 35 m). -/
-def senkgrubeZulaessig (stichtag : Datum) (wohnhaus : Bool) (fassung entfernung : Nat) : Option Bool :=
+    Räumfahrzeuge in cm, ortsfeste Saugleitungen schon abgezogen (höchstens 35 m). `true` heißt nur: Fassung und Entfernung halten die Grenzen ein; ob eine Senkgrube überhaupt zulässig ist (§ 6 Abs 4), sagt die Funktion nicht. -/
+def senkgrubeEingehalten (stichtag : Datum) (wohnhaus : Bool) (fassung entfernung : Nat) : Option Bool :=
   if le abPar15 stichtag then
     some (decide ((if wohnhaus then 6000 else 3000) ≤ fassung) && decide (entfernung ≤ 3500))
   else none
 
 theorem senkgrube_grenzen :
-    senkgrubeZulaessig ⟨2027, 3, 1⟩ false 3000 3500 = some true ∧
-    senkgrubeZulaessig ⟨2027, 3, 1⟩ false 2999 3500 = some false ∧
-    senkgrubeZulaessig ⟨2027, 3, 1⟩ false 3000 3501 = some false ∧
-    senkgrubeZulaessig ⟨2027, 3, 1⟩ true 6000 100 = some true ∧
-    senkgrubeZulaessig ⟨2027, 3, 1⟩ true 5999 100 = some false ∧
-    senkgrubeZulaessig ⟨2018, 12, 21⟩ true 6000 100 = none := by decide
+    senkgrubeEingehalten ⟨2027, 3, 1⟩ false 3000 3500 = some true ∧
+    senkgrubeEingehalten ⟨2027, 3, 1⟩ false 2999 3500 = some false ∧
+    senkgrubeEingehalten ⟨2027, 3, 1⟩ false 3000 3501 = some false ∧
+    senkgrubeEingehalten ⟨2027, 3, 1⟩ true 6000 100 = some true ∧
+    senkgrubeEingehalten ⟨2027, 3, 1⟩ true 5999 100 = some false ∧
+    senkgrubeEingehalten ⟨2018, 12, 21⟩ true 6000 100 = none := by decide
 
 theorem ausstattung_beispiele :
-    balkoneZulaessig ⟨2027, 3, 1⟩ 1 = some true ∧ balkoneZulaessig ⟨2027, 3, 1⟩ 2 = some false ∧
-    grenzwandZulaessig ⟨2027, 3, 1⟩ false false true = some true ∧
-    grenzwandZulaessig ⟨2027, 3, 1⟩ false true true = some false ∧
-    grenzwandZulaessig ⟨2027, 3, 1⟩ false false false = some false ∧
-    grenzwandZulaessig ⟨2027, 3, 1⟩ true false false = some true ∧
+    balkoneEingehalten ⟨2027, 3, 1⟩ 1 = some true ∧ balkoneEingehalten ⟨2027, 3, 1⟩ 2 = some false ∧
+    grenzwandEingehalten ⟨2027, 3, 1⟩ false false true = some true ∧
+    grenzwandEingehalten ⟨2027, 3, 1⟩ false true true = some false ∧
+    grenzwandEingehalten ⟨2027, 3, 1⟩ false false false = some false ∧
+    grenzwandEingehalten ⟨2027, 3, 1⟩ true false false = some true ∧
     abgasanlageZulaessig ⟨2027, 3, 1⟩ .fest = some false ∧ abgasanlageZulaessig ⟨2027, 3, 1⟩ .fluessig = some false ∧
     abgasanlageZulaessig ⟨2027, 3, 1⟩ .gasfoermig = some true ∧
     toiletteErfuellt ⟨2027, 3, 1⟩ false = some false ∧ toiletteErfuellt ⟨2027, 3, 1⟩ true = some true ∧
-    balkoneZulaessig ⟨2018, 12, 21⟩ 1 = none := by decide
+    balkoneEingehalten ⟨2018, 12, 21⟩ 1 = none := by decide
 
 end AustrianLawLean.WKlG.Anlagen

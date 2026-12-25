@@ -70,7 +70,7 @@ open AustrianLawLean.WKlG.Verfahren (einwendungsfristEnde untersagungsfristEnde 
 /-- § 8 Abs 8 Satz 1 und 5: Bei einer nachträglichen Bewilligung läuft die Dreimonatsfrist der Nachbarn ab ihrer
     nachweislichen Kenntnis von der Einreichung; erheben können sie Einwendungen „ab Einreichung“ und „bis längstens“ zum
     Fristende, also auch vor der Kenntnis. `ja`/`nein` nach § 33 Abs 2 AVG und Art 5 EuFrÜb übereinstimmend, sonst `offen`.
-    `none`: nicht modelliert. -/
+    `none`: nicht modelliert. `einwendung` ist der Tag des Einlangens, bei Postaufgabe der Tag der Aufgabe (§ 33 Abs 3 AVG). -/
 def einwendungNachtraeglich (einreichung kenntnis einwendung : Datum) : Option Wertung :=
   if le einreichung kenntnis then Verfahren.einwendungRechtzeitigW einreichung kenntnis einwendung else none
 

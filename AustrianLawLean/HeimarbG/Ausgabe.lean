@@ -58,11 +58,12 @@ Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechn
 
 ## Befunde
 
-* **Nur die Verpackung, die die Ware berührt, ist verboten (`umkarton_nicht_verboten`):** Ein Schokoriegel darf in Heimarbeit in den Versandkarton
-  gepackt werden, aber nicht in seine Folie; mehr als § 17 Abs 1 Satz 1 sagt das Modell nicht (Verordnungen und das Arbeitsinspektorat sind
-  möglich).
+* **Nur die Verpackung, die die Ware berührt, ist verboten (`umkarton_nicht_verboten`):** Beim Verpacken trifft das Verbot des § 17 Abs 1 Satz 1
+  nur die berührende Hülle; ob der Versandkarton erlaubt ist, sagt das Modell nicht (Verordnungen nach Satz 2 und das Arbeitsinspektorat
+  nach Abs 4 können verbieten).
 * **§ 14 Abs 2 misst an der Betriebsarbeit, erst ersatzweise an der Heimarbeit (`menge_vorrang_betriebsarbeit`).**
-* **§ 65 setzt mehr als eine Bestrafung voraus (`verbot_braucht_zwei`).**
+* **§ 65 braucht mehr als einen Fall (`verbot_braucht_zwei`):** zwei Bestrafungen oder zwei Fälle, in denen wegen strengerer Strafbarkeit
+  nicht nach § 64 bestraft wurde.
 
 ## Nicht modelliert
 
@@ -86,9 +87,10 @@ open AustrianLawLean.HeimarbG.Nachweise (gilt seit2009 seit2017 zaehlbar)
     des vollbeschäftigten durchschnittlichen Heimarbeiters. -/
 def vergleichsmenge (betrieb : Option Nat) (durchschnittHeim : Nat) : Nat := betrieb.getD durchschnittHeim
 
-/-- § 14 Abs 2 Satz 1: Darf `menge` für den Zeitraum `von` bis `bis` (einschließlich) ausgegeben werden? `none` vor dem 1. 8. 2009
+/-- § 14 Abs 2 Satz 1: Hält `menge` für den Zeitraum `von` bis `bis` (einschließlich) die Mengengrenze ein? Andere
+    Verbote (§§ 17, 57) bleiben. `none` vor dem 1. 8. 2009
     (Lesart 1). -/
-def mengeZulaessig (stichtag von bis_ : Datum) (menge : Nat) (betrieb : Option Nat) (durchschnittHeim : Nat) : Option Wertung :=
+def mengeEingehalten (stichtag von bis_ : Datum) (menge : Nat) (betrieb : Option Nat) (durchschnittHeim : Nat) : Option Wertung :=
   if !gilt seit2009 stichtag then none
   else some (
     if Datum.lt (Datum.plusMonate von 1) (Datum.folgetag bis_) then .offen
@@ -97,11 +99,11 @@ def mengeZulaessig (stichtag von bis_ : Datum) (menge : Nat) (betrieb : Option N
 /-- Vergleichbare Betriebsarbeit geht vor: Schafft die Betriebskraft 100, darf nicht mehr als 100 ausgegeben werden, auch wenn der
     durchschnittliche Heimarbeiter 120 schafft; ohne Betriebsarbeit gilt dessen Wert. -/
 theorem menge_vorrang_betriebsarbeit :
-    mengeZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ 100 (some 100) 120 = some .ja ∧
-    mengeZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ 101 (some 100) 120 = some .nein ∧
-    mengeZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ 120 none 120 = some .ja ∧
-    mengeZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ 101 (some 100) 120 = some .offen ∧
-    mengeZulaessig ⟨2009, 7, 31⟩ ⟨2009, 7, 1⟩ ⟨2009, 7, 31⟩ 1 none 1 = none := by decide +kernel
+    mengeEingehalten ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ 100 (some 100) 120 = some .ja ∧
+    mengeEingehalten ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ 101 (some 100) 120 = some .nein ∧
+    mengeEingehalten ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 31⟩ 120 none 120 = some .ja ∧
+    mengeEingehalten ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ 101 (some 100) 120 = some .offen ∧
+    mengeEingehalten ⟨2009, 7, 31⟩ ⟨2009, 7, 1⟩ ⟨2009, 7, 31⟩ 1 none 1 = none := by decide +kernel
 
 /-- § 14 Abs 2 Satz 2: Wie viel ist fertigzustellen, wenn das Verhältnis gelöst wird? `durchHeimarbeiter`: nur das Stück in Arbeit; bei Lösung
     durch den Auftraggeber sagt der Satz nichts (`none`, ebenso vor dem 1. 8. 2009). -/
@@ -141,15 +143,16 @@ theorem nachtarbeit_nur_fuer_frauen_und_jugendliche :
 
 /-! ## Heimarbeit an Betriebsangehörige (§ 15) -/
 
-/-- § 15: Darf der Auftraggeber an eigene Dienstnehmer (Lehrlinge) ausgeben? Heimarbeitszeit plus Betriebsarbeitszeit (in Minuten) höchstens
+/-- § 15: Ist die Grenze für die Ausgabe an eigene Dienstnehmer (Lehrlinge) eingehalten? „nur insoweit“ ist eine
+    notwendige Bedingung. Heimarbeitszeit plus Betriebsarbeitszeit (in Minuten) höchstens
     die Normalarbeitszeit. `none` vor dem 1. 8. 2009. -/
-def betriebsangehoerige (stichtag : Datum) (heimMin betriebMin normalMin : Nat) : Option Bool :=
+def betriebszeitEingehalten (stichtag : Datum) (heimMin betriebMin normalMin : Nat) : Option Bool :=
   if !gilt seit2009 stichtag then none else some (decide (heimMin + betriebMin ≤ normalMin))
 
 /-- Bei 40 Stunden Normalarbeitszeit und 38 Stunden im Betrieb sind zwei Stunden Heimarbeit möglich, eine Minute mehr nicht. -/
 theorem betriebsangehoerige_grenze :
-    betriebsangehoerige ⟨2027, 1, 1⟩ 120 2280 2400 = some true ∧
-    betriebsangehoerige ⟨2027, 1, 1⟩ 121 2280 2400 = some false := by decide
+    betriebszeitEingehalten ⟨2027, 1, 1⟩ 120 2280 2400 = some true ∧
+    betriebszeitEingehalten ⟨2027, 1, 1⟩ 121 2280 2400 = some false := by decide
 
 /-! ## Verbote und Anzeigen (§ 17) -/
 

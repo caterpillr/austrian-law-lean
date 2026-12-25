@@ -62,7 +62,7 @@ Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechn
 ## Befunde
 
 * **Ein Gesamtvertrag kann auch günstigere Abreden ausschließen (`ausschluss_sperrt_guenstigeres`):** Beim Tarif geht das nicht
-  (`HeimarbG.Tarif.guenstiger_gilt_immer`).
+  (`HeimarbG.Tarif.sondervereinbarung_geregelt`).
 * **Ein ungeschriebener Vertrag wirkt nicht (`gesamtvertrag_ohne_schriftform`).**
 * **Außenseiter sind mitgebunden (`aussenseiter_gebunden`):** Ein Heimarbeiter ohne Mitgliedschaft, der für einen vertragsangehörigen
   Auftraggeber arbeitet, fällt darunter.
@@ -85,33 +85,35 @@ open AustrianLawLean.HeimarbG.Nachweise (gilt seit2009 seit2017 zaehlbar)
 
 /-! ## Abschluss (§ 43) -/
 
-/-- § 43 Abs 1 und 2: Ein Gesamtvertrag braucht Schriftform und auf beiden Seiten eine kollektivvertragsfähige Körperschaft. `none` vor dem
+/-- § 43 Abs 1 und 2: Ein Gesamtvertrag braucht Schriftform und auf beiden Seiten eine kollektivvertragsfähige Körperschaft. `true` heißt nur, dass diese
+    Voraussetzungen erfüllt sind; die Sperre nach § 43 Abs 3 prüft `kammerNichtGesperrt`. `none` vor dem
     1. 8. 2009. -/
-def abschlussWirksam (stichtag : Datum) (schriftlich arbeitgeberKvf arbeitnehmerKvf : Bool) : Option Bool :=
+def abschlussFormUndParteien (stichtag : Datum) (schriftlich arbeitgeberKvf arbeitnehmerKvf : Bool) : Option Bool :=
   if !gilt seit2009 stichtag then none else some (schriftlich && arbeitgeberKvf && arbeitnehmerKvf)
 
 /-- § 43 Abs 1 Satz 2: ohne Schriftform nie wirksam. -/
-theorem gesamtvertrag_ohne_schriftform (s : Datum) (h : gilt seit2009 s = true) (a b : Bool) : abschlussWirksam s false a b = some false := by
-  simp [abschlussWirksam, h]
+theorem gesamtvertrag_ohne_schriftform (s : Datum) (h : gilt seit2009 s = true) (a b : Bool) : abschlussFormUndParteien s false a b = some false := by
+  simp [abschlussFormUndParteien, h]
 
 /-- § 43 am Beispiel. -/
 theorem abschluss_schriftform_und_parteien :
-    abschlussWirksam ⟨2027, 1, 1⟩ true true true = some true ∧ abschlussWirksam ⟨2027, 1, 1⟩ true true false = some false ∧
-    abschlussWirksam ⟨2009, 7, 31⟩ true true true = none := by decide
+    abschlussFormUndParteien ⟨2027, 1, 1⟩ true true true = some true ∧ abschlussFormUndParteien ⟨2027, 1, 1⟩ true true false = some false ∧
+    abschlussFormUndParteien ⟨2009, 7, 31⟩ true true true = none := by decide
 
-/-- § 43 Abs 3: Darf die gesetzliche Interessenvertretung abschließen? Nein hinsichtlich der Mitglieder einer freiwilligen Berufsvereinigung,
+/-- § 43 Abs 3: Steht die Sperre der gesetzlichen Interessenvertretung entgegen? Gesperrt ist sie hinsichtlich der Mitglieder einer freiwilligen Berufsvereinigung,
     solange deren Gesamtvertrag gilt. -/
-def kammerDarfAbschliessen (fuerMitgliederDerVereinigung vereinigungsvertragGilt : Bool) : Bool :=
+def kammerNichtGesperrt (fuerMitgliederDerVereinigung vereinigungsvertragGilt : Bool) : Bool :=
   !(fuerMitgliederDerVereinigung && vereinigungsvertragGilt)
 
 /-- § 43 Abs 3: beides ist nötig, damit die Kammer die Fähigkeit verliert. -/
 theorem kammer_verliert_nur_bei_beidem :
-    kammerDarfAbschliessen true true = false ∧ kammerDarfAbschliessen true false = true ∧
-    kammerDarfAbschliessen false true = true := by decide
+    kammerNichtGesperrt true true = false ∧ kammerNichtGesperrt true false = true ∧
+    kammerNichtGesperrt false true = true := by decide
 
-/-- § 43 Abs 4: Gilt eine Sondervereinbarung neben dem Gesamtvertrag? `ausschluss`: der Vertrag schließt Sondervereinbarungen aus. -/
+/-- § 43 Abs 4: Gilt eine Sondervereinbarung neben dem Gesamtvertrag? `ausschluss`: der Vertrag schließt Sondervereinbarungen aus. Ist der Anspruch nicht
+    geregelt, ist die Voraussetzung („nur gültig, soweit“) nur nicht verletzt: `offen` (§ 58 und andere Vorschriften bleiben). -/
 def sondervereinbarungGilt (ausschluss geregelt : Bool) (guenstiger : Wertung) : Wertung :=
-  if ausschluss then .nein else if geregelt then guenstiger else .ja
+  if ausschluss then .nein else if geregelt then guenstiger else .offen
 
 /-- § 43 Abs 4: Bei Ausschluss gilt auch eine günstigere Abrede nicht. -/
 theorem ausschluss_sperrt_guenstigeres (g : Bool) (w : Wertung) : sondervereinbarungGilt true g w = .nein := by
@@ -120,7 +122,7 @@ theorem ausschluss_sperrt_guenstigeres (g : Bool) (w : Wertung) : sondervereinba
 /-- § 43 Abs 4 ohne Ausschluss: wie beim Tarif. -/
 theorem sondervereinbarung_ohne_ausschluss :
     sondervereinbarungGilt false true .ja = .ja ∧ sondervereinbarungGilt false true .nein = .nein ∧
-    sondervereinbarungGilt false false .nein = .ja := by decide
+    sondervereinbarungGilt false false .nein = .offen := by decide
 
 /-! ## Geltungsbereich (§ 44 und § 45) -/
 
@@ -264,7 +266,7 @@ def ende (zugang : Datum) : Datum :=
   ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
 
 /-- § 49 Abs 1: Wirkt die Kündigung? `dauerGeregelt`: der Vertrag enthält Vorschriften über seine Geltungsdauer (dann gilt Abs 1 nicht, `none`);
-    ohne eingeschriebenen Brief unwirksam. `none` auch vor dem 1. 8. 2009. -/
+    ohne eingeschriebenen Brief unwirksam. `none` auch vor dem 1. 8. 2009. Das Datum ist das Ende, das eine wirksame Kündigung hätte; bei `nein` gilt es nicht. -/
 def kuendigung (dauerGeregelt eingeschrieben : Bool) (abschluss wirksam zugang : Datum) : Option (Wertung × Datum) :=
   if !gilt seit2009 zugang || dauerGeregelt then none
   else some (if eingeschrieben then jahrAbgelaufen abschluss wirksam zugang else .nein, ende zugang)

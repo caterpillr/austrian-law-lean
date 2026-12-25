@@ -57,7 +57,7 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Normen „KlGG Wr 1996 §6“ (3 T
   Stellplatzbewilligung nicht über `Verfahren`.
 * **VwGH 13. 4. 2010, 2008/05/0133** (`ECLI:AT:VWGH:2010:2008050133.X02`): Aus § 7 Abs 3 und 4 »kann nicht der Schluss
   gezogen werden, dass alle Überdachungen ("Flugdächer") in der genannten Größenordnung in Kleingärten zulässig und in die
-  maximal bebaubare Fläche des § 12 Abs. 1 dieses Gesetzes nicht einzuberechnen wären.« Darum beurteilt `flugdachZulaessig`
+  maximal bebaubare Fläche des § 12 Abs. 1 dieses Gesetzes nicht einzuberechnen wären.« Darum beurteilt `flugdachEingehalten`
   nur ein Flugdach über einem bewilligten oder zulässigen Stellplatz.
 
 ## Befunde
@@ -100,16 +100,16 @@ def abPar22 : Datum := ⟨2019, 1, 1⟩
 /-! ## Wege (§ 6 Abs 1) -/
 
 /-- § 6 Abs 1 Satz 2: Ein befahrbarer Aufschließungsweg muss mindestens 3 m breit sein und einen äußeren Radius von 10 m
-    zulassen (cm). Für sonstige Wege sagt Satz 1 nur „sollen“ (1,20 m): kein Muss, `none`. -/
-def befahrbarZulaessig (stichtag : Datum) (befahrbar : Bool) (breite radius : Nat) : Option Bool :=
+    zulassen (cm). Für sonstige Wege sagt Satz 1 nur „sollen“ (1,20 m): kein Muss, `none`. `true` heißt nur, dass Breite und Radius eingehalten sind. -/
+def befahrbarEingehalten (stichtag : Datum) (befahrbar : Bool) (breite radius : Nat) : Option Bool :=
   if le ab2014 stichtag && befahrbar then some (decide (300 ≤ breite) && decide (1000 ≤ radius)) else none
 
 theorem wege_grenzen :
-    befahrbarZulaessig ⟨2027, 3, 1⟩ true 300 1000 = some true ∧
-    befahrbarZulaessig ⟨2027, 3, 1⟩ true 299 1000 = some false ∧
-    befahrbarZulaessig ⟨2027, 3, 1⟩ true 300 999 = some false ∧
-    befahrbarZulaessig ⟨2027, 3, 1⟩ false 100 0 = none ∧
-    befahrbarZulaessig ⟨2013, 12, 31⟩ true 400 2000 = none := by decide
+    befahrbarEingehalten ⟨2027, 3, 1⟩ true 300 1000 = some true ∧
+    befahrbarEingehalten ⟨2027, 3, 1⟩ true 299 1000 = some false ∧
+    befahrbarEingehalten ⟨2027, 3, 1⟩ true 300 999 = some false ∧
+    befahrbarEingehalten ⟨2027, 3, 1⟩ false 100 0 = none ∧
+    befahrbarEingehalten ⟨2013, 12, 31⟩ true 400 2000 = none := by decide
 
 /-! ## Schmutzwasser (§ 6 Abs 2 bis 4) -/
 
@@ -198,15 +198,15 @@ theorem stellplatz_beispiele :
     stellplatzBewilligbar ⟨2027, 3, 1⟩ ⟨true, .nein, true, true⟩ = some .nein := by decide
 
 /-- § 7 Abs 4: ein Flugdach über einem (zulässigen) Stellplatz: nur im Gebiet für ganzjähriges Wohnen und bis 2,50 m Höhe
-    (cm). -/
-def flugdachZulaessig (stichtag : Datum) (g : Gebiet) (hoehe : Nat) : Option Bool :=
+    (cm). `true` heißt nur: Gebiet und Höhe passen; dass der Stellplatz selbst zulässig ist (§ 7 Abs 3), ist vorausgesetzt. -/
+def flugdachEingehalten (stichtag : Datum) (g : Gebiet) (hoehe : Nat) : Option Bool :=
   if le ab2014 stichtag then some (g == .ganzjaehrigesWohnen && decide (hoehe ≤ 250)) else none
 
 theorem flugdach_grenzen :
-    flugdachZulaessig ⟨2027, 3, 1⟩ .ganzjaehrigesWohnen 250 = some true ∧
-    flugdachZulaessig ⟨2027, 3, 1⟩ .ganzjaehrigesWohnen 251 = some false ∧
-    flugdachZulaessig ⟨2027, 3, 1⟩ .kleingartengebiet 200 = some false ∧
-    flugdachZulaessig ⟨2013, 12, 31⟩ .ganzjaehrigesWohnen 200 = none := by decide
+    flugdachEingehalten ⟨2027, 3, 1⟩ .ganzjaehrigesWohnen 250 = some true ∧
+    flugdachEingehalten ⟨2027, 3, 1⟩ .ganzjaehrigesWohnen 251 = some false ∧
+    flugdachEingehalten ⟨2027, 3, 1⟩ .kleingartengebiet 200 = some false ∧
+    flugdachEingehalten ⟨2013, 12, 31⟩ .ganzjaehrigesWohnen 200 = none := by decide
 
 /-! ## Gebäude auf Gemeinschaftsflächen (§ 13 Abs 4) -/
 

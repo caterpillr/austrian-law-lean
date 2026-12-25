@@ -28,7 +28,7 @@ berücksichtigt werden, „als sie zehn Prozent“ dieser Indexzahl „nicht üb
 
 §§ 4, 5 Abs 2, 7 Abs 1 und 3, 9, 9a Abs 4 Z 2 und 85 Abs 1 und 2 gelten in der Fassung des Wahlrechtsänderungsgesetzes 2023 seit 1. Jänner 2024
 (§ 91 Abs 17). Alle Funktionen mit Wahltag liefern für frühere Wahltage `none`; die früheren Fassungen sind nicht
-modelliert.
+modelliert. Funktionen ohne Wahltag geben die geltende Fassung wieder und sind nur für Wahltage ab 2024 gedacht.
 
 ## Lesarten
 
@@ -78,14 +78,14 @@ open AustrianLawLean.BPraesWG.Briefwahl (inkrafttreten)
 /-- § 5 Abs 3: Darf die Bundeswahlbehörde eine Entscheidung einer nachgeordneten Wahlbehörde aufheben oder abändern?
     Rechtswidrige darf sie („insbesondere“): `ja`. Für andere sagt der Text nichts Abschließendes: `offen`.
     Entscheidungen im Berichtigungs- und Beschwerdeverfahren gegen die Wählerverzeichnisse können „nicht abgeändert
-    werden“: `nein` (*Lesart*: auch nicht aufgehoben).
+    werden“: Abändern `nein`; ob auch das Aufheben (`aufheben`) ausgeschlossen ist, sagt der Satz nicht: `offen`.
     @key 10001436/p5/abs3
     @nicht-modelliert 10001436/p4: Wer den Wahlbehörden angehört, regelt die NRWO.
     @nicht-modelliert 10001436/p5/abs1: Zuständigkeit für Durchführung und Leitung, ohne eigene Bedingung.
     @nicht-modelliert 10001436/p5/abs2: Zuweisung von Hilfskräften und Kostentragung. -/
-def aufhebungMoeglich (wahltag : Nat) (rechtswidrig berichtigungOderBeschwerde : Bool) : Option Wertung :=
+def aufhebungMoeglich (wahltag : Nat) (aufheben rechtswidrig berichtigungOderBeschwerde : Bool) : Option Wertung :=
   if wahltag < inkrafttreten then none
-  else if berichtigungOderBeschwerde then some .nein
+  else if berichtigungOderBeschwerde then some (if aufheben then .offen else .nein)
   else if rechtswidrig then some .ja
   else some .offen
 
@@ -113,9 +113,10 @@ example : terminUeberschreitung (AVG.Fristen.tagNr 2029 6 10) 27 .ja = some .ja 
     terminUeberschreitung (AVG.Fristen.tagNr 2029 6 10) 85 .offen = some .offen ∧
     terminUeberschreitung (AVG.Fristen.tagNr 2019 5 26) 27 .ja = none := by decide
 
-example : aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) true false = some .ja ∧
-    aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) true true = some .nein ∧
-    aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) false false = some .offen := by decide
+example : aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) true true false = some .ja ∧
+    aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) false true true = some .nein ∧
+    aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) true true true = some .offen ∧
+    aufhebungMoeglich (AVG.Fristen.tagNr 2029 6 10) true false false = some .offen := by decide
 
 /-! ## Vertrauenspersonen (§ 6 Abs 2 und 3) -/
 
@@ -169,7 +170,7 @@ inductive Art where
     (Ersatzbeisitzer nur nach Abs 3, siehe `ersatzZaehlt`).
     @key 10001436/p7/abs1 -/
 def beschlussfaehig (wahltag : Nat) (art : Art) (vorsitz : Bool) (bestellt anwesend : Nat) : Option Bool :=
-  if wahltag < inkrafttreten then none
+  if wahltag < inkrafttreten ∨ bestellt = 0 then none
   else some (vorsitz && match art with
     | .sprengelOderBesondere => decide (2 ≤ anwesend)
     | .uebrige => decide (bestellt ≤ 2 * anwesend))
@@ -181,9 +182,10 @@ theorem beschlussfaehig_grenzen (w : Nat) (h : inkrafttreten ≤ w) :
     beschlussfaehig w .sprengelOderBesondere true 9 1 = some false ∧
     beschlussfaehig w .uebrige true 9 5 = some true ∧ beschlussfaehig w .uebrige true 9 4 = some false ∧
     beschlussfaehig w .uebrige true 8 4 = some true ∧ beschlussfaehig w .uebrige true 8 3 = some false ∧
-    (∀ a b n, beschlussfaehig w a false b n = some false) := by
+    (∀ a b n, 0 < b → beschlussfaehig w a false b n = some false) := by
   have h' : ¬ w < inkrafttreten := by omega
-  simp [beschlussfaehig, h']
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, fun a b n hb => ?_⟩
+  all_goals (try have hb0 : b ≠ 0 := Nat.ne_of_gt hb) <;> simp [beschlussfaehig, *]
 
 example : beschlussfaehig (AVG.Fristen.tagNr 2029 6 10) .uebrige true 9 5 = some true := by decide
 

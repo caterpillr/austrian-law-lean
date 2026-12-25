@@ -207,7 +207,7 @@ def untersagungRechtzeitigW (vorlage zustellung : Datum) : Option Grundlagen.Wer
 
 /-- § 8 Abs 8 Satz 1: Die Einwendung ist rechtzeitig, wenn sie ab der Einreichung und bis drei Monate nach dem Baubeginn (auf den nächsten Werktag gerückt) erhoben wird.
     `einreichung`: Tag der Einreichung des Bauvorhabens (er kann vor der vollständigen Vorlage nach Abs 6 liegen; in den Beispielen fallen beide zusammen). `none`: nicht
-    modelliert (Einreichung vor dem 14. 12. 2023, Baubeginn oder Einwendung vor 2000). -/
+    modelliert (Einreichung vor dem 14. 12. 2023, Baubeginn oder Einwendung vor 2000). `einwendung` ist der Tag des Einlangens, bei Postaufgabe der Tag der Aufgabe (§ 33 Abs 3 AVG). -/
 def einwendungRechtzeitigW (einreichung baubeginn einwendung : Datum) : Option Grundlagen.Wertung.Wertung :=
   if modelliert einreichung einwendung && decide (2000 ≤ baubeginn.jahr) then
     some (if le einreichung einwendung then

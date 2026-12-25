@@ -119,7 +119,7 @@ def zustimmungNoetig (a : Altbau) : Bool :=
 
 /-- § 23 Abs 4. Erfasst sind nur Gebäude in den beiden Kleingartengebieten im Stand von 1991, die einen der genannten Mängel
     haben. **Lesart:** Ohne Abweichung bei Abständen oder Fläche ist Abs 4 nicht einschlägig, auch wenn der Bau über 250 m³
-    misst. -/
+    misst. `zulaessig` gilt nur für die genannten Abweichungen; den Straßenabstand (§ 14 Abs 1) erfasst Abs 4 nicht. -/
 def bestandsschutz (stichtag : Datum) (g : Gebiet) (a : Altbau) : Option Bestandsschutz :=
   if le abPar23 stichtag then
     some (if !(g.istKleingarten && a.stand1991 &&

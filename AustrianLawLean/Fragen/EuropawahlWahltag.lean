@@ -24,8 +24,8 @@ theorem frage_verbotszone :
     strafrahmen (AVG.Fristen.tagNr 2029 6 10) .verbotszone false = some ⟨21800, 14⟩ := by decide
 
 open EuWO.Wahlhandlung in
-/-- **Frage:** Ich habe meinen Ausweis vergessen, aber fast alle in der Wahlbehörde kennen mich. Darf ich trotzdem
-    wählen?
+/-- **Frage:** Ich besitze weder einen Ausweis noch eine andere Bescheinigung meiner Identität, aber fast alle in der
+    Wahlbehörde kennen mich. Darf ich bei der Europawahl trotzdem wählen?
     **Antwort:** Ja, wenn die Mehrheit der Mitglieder mich persönlich kennt und niemand Einspruch erhebt (§ 53 Abs 3
     EuWO; das gilt für Wähler ohne Wahlkarte). -/
 theorem frage_ohne_ausweis :
@@ -48,8 +48,10 @@ theorem frage_neuer_stimmzettel :
 open EuWO.Wahlhandlung in
 /-- **Frage:** Meine Partei will mich zehn Tage vor dem Wahltag als Wahlzeugin namhaft machen; ihr Wahlvorschlag ist
     veröffentlicht. Geht das noch?
-    **Antwort:** Ja, der zehnte Tag vor dem Wahltag ist der letzte, sofern für diese Behörde nicht schon zwei
-    Wahlzeugen der Partei genannt sind (§ 47 Abs 1 EuWO). -/
+    **Antwort:** Ja, der zehnte Tag vor dem Wahltag ist der letzte, sofern ich wahlberechtigt bin, der
+    zustellungsbevollmächtigte Vertreter der Partei (oder eine bevollmächtigte Person) mich schriftlich bei der
+    Bezirkswahlbehörde namhaft macht und für diese Behörde nicht schon zwei Wahlzeugen der Partei genannt sind
+    (§ 47 Abs 1 EuWO). -/
 theorem frage_wahlzeuge :
     zeugeNamhaft (AVG.Fristen.tagNr 2029 6 10) (AVG.Fristen.tagNr 2029 5 31) 1 true true = some .zulaessig ∧
     zeugeNamhaft (AVG.Fristen.tagNr 2029 6 10) (AVG.Fristen.tagNr 2029 6 1) 1 true true = some .verspaetet := by

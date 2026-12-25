@@ -50,7 +50,7 @@ Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechn
 
 * **Nur die Arbeitnehmerseite kann einen Tarif beantragen (`kein_antrag_der_arbeitgeber`).**
 * **Ein Gesamtvertrag geht vor (`gesamtvertrag_sperrt_tarif`).**
-* **Gegenüber dem Tarif ist eine günstigere Abrede gültig (`guenstiger_gilt_immer`):** Anders als der Gesamtvertrag (§ 43 Abs 4,
+* **Gegenüber dem Tarif ist eine günstigere Abrede gültig (`sondervereinbarung_geregelt`):** Anders als der Gesamtvertrag (§ 43 Abs 4,
   `HeimarbG.Gesamtvertrag`) kann der Tarif das nicht ausschließen; andere Vorschriften (etwa §§ 14 Abs 1, 22a, 58) bleiben davon unberührt.
 
 ## Nicht modelliert
@@ -62,7 +62,7 @@ Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechn
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29, 34, 35, 36, 58 HeimarbG, OGH RS0062887 | `kein_antrag_der_arbeitgeber`, `gesamtvertrag_sperrt_tarif`, `guenstiger_gilt_immer`, `kundmachung_und_folgetag`
+-- Modultabelle: §§ 29, 34, 35, 36, 58 HeimarbG, OGH RS0062887 | `kein_antrag_der_arbeitgeber`, `gesamtvertrag_sperrt_tarif`, `sondervereinbarung_geregelt`, `kundmachung_und_folgetag`
 
 namespace AustrianLawLean.HeimarbG.Tarif
 
@@ -184,19 +184,19 @@ theorem kundmachung_und_folgetag :
     wirksamAb ⟨2009, 7, 31⟩ none = none := by decide +kernel
 
 /-- § 35 Abs 2 HeimarbG: Gilt eine Sondervereinbarung neben dem Tarif? `geregelt`: der Anspruch ist im Tarif geregelt; `guenstiger`: sie ist
-    für den, der Heimarbeit übernimmt, günstiger. `none` außerhalb des Wirkungsbereiches (Lesart 3) und vor dem 1. 8. 2009. -/
+    für den, der Heimarbeit übernimmt, günstiger. Ist der Anspruch nicht geregelt, steht der Tarif nicht entgegen; ob die
+    Abrede sonst gültig ist (§ 58), sagt die Funktion nicht: `offen`. `none` außerhalb des Wirkungsbereiches (Lesart 3) und vor dem 1. 8. 2009. -/
 def sondervereinbarungGilt (stichtag : Datum) (imWirkungsbereich geregelt : Bool) (guenstiger : Wertung) : Option Wertung :=
-  if !gilt seit2009 stichtag || !imWirkungsbereich then none else some (if geregelt then guenstiger else .ja)
+  if !gilt seit2009 stichtag || !imWirkungsbereich then none else some (if geregelt then guenstiger else .offen)
 
-/-- § 35 Abs 2: Eine günstigere Vereinbarung ist gegenüber dem Tarif gültig; eine ungünstigere über einen geregelten Anspruch nie. -/
-theorem guenstiger_gilt_immer (g : Bool) :
-    sondervereinbarungGilt ⟨2027, 1, 1⟩ true g .ja = some .ja ∧ sondervereinbarungGilt ⟨2027, 1, 1⟩ true true .nein = some .nein := by
-  have h : gilt seit2009 ⟨2027, 1, 1⟩ = true := by decide
-  cases g <;> simp [sondervereinbarungGilt, h]
+/-- § 35 Abs 2, geregelter Anspruch: Eine günstigere Vereinbarung ist gegenüber dem Tarif gültig, eine ungünstigere nicht. -/
+theorem sondervereinbarung_geregelt :
+    sondervereinbarungGilt ⟨2027, 1, 1⟩ true true .ja = some .ja ∧ sondervereinbarungGilt ⟨2027, 1, 1⟩ true true .nein = some .nein := by
+  decide
 
-/-- § 35 Abs 2 am Beispiel: nicht geregelter Anspruch gilt auch, wenn er nicht günstiger ist; außerhalb des Bereichs keine Aussage. -/
+/-- § 35 Abs 2 am Beispiel: bei nicht geregeltem Anspruch scheitert die Abrede nicht am Tarif (`offen`); außerhalb des Bereichs keine Aussage. -/
 theorem sondervereinbarung_tarif_bereich :
-    sondervereinbarungGilt ⟨2027, 1, 1⟩ true false .nein = some .ja ∧ sondervereinbarungGilt ⟨2027, 1, 1⟩ true true .offen = some .offen ∧
+    sondervereinbarungGilt ⟨2027, 1, 1⟩ true false .nein = some .offen ∧ sondervereinbarungGilt ⟨2027, 1, 1⟩ true true .offen = some .offen ∧
     sondervereinbarungGilt ⟨2027, 1, 1⟩ false true .nein = none := by decide
 
 /-! ## Unabdingbarkeit (§ 58) -/

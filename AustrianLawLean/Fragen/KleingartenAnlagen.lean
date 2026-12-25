@@ -25,7 +25,7 @@ theorem frage_kellerabgang :
   decide
 
 open WKlG.Anlagen in
-/-- **Frage:** Vor meinem Haus läuft ein 4 m breiter befahrbarer Weg. Reichen 3,20 m Abstand zur Wegmitte?
+/-- **Frage:** Vor meinem Haus in einem Wiener Kleingarten läuft ein 4 m breiter befahrbarer Weg. Reichen 3,20 m Abstand zur Wegmitte?
     **Antwort:** Offen. Bis zum Wegrand sind es 1,20 m, das genügt dem Satz „vom Aufschließungsweg mindestens 1 m“ (§ 14 Abs 2
     Wiener Kleingartengesetz 1996); ob daneben noch 3,50 m zur Achse verlangt sind, sagt der Text nicht. Ein Bebauungsplan
     mit Baufluchtlinien geht vor. -/
@@ -33,10 +33,11 @@ theorem frage_weg :
     abstandWeg ⟨2027, 4, 1⟩ false true 400 320 = some .offen := by decide
 
 open WKlG.Altbestand in
-/-- **Frage:** Unser Häuschen stand schon am 1. März 1991 so da, hat 200 m³, ist aber näher als erlaubt an der Grenze zum
+/-- **Frage:** Unser Häuschen in einem Wiener Kleingartengebiet stand schon am 1. März 1991 so da, hat 200 m³, ist aber näher als erlaubt an der Grenze zum
     Nachbarn. Darf es ohne dessen Zustimmung bleiben?
-    **Antwort:** Nein. Fehlt der Abstand zur Nachbargrenze, braucht es nach § 23 Abs 4 die Zustimmung des Nachbarn, auch wenn
-    das Haus klein ist. Fehlt nur der Abstand zum Weg, braucht es sie bis 250 m³ und 5,50 m Höhe nicht. Was nach 1991 dazugebaut wurde, ist nicht
+    **Antwort:** Nein, nach der Übergangsregel nicht: Fehlt der Abstand zur Nachbargrenze, braucht es nach § 23 Abs 4 die
+    Zustimmung des Nachbarn, auch wenn das Haus klein ist. Ob das Haus aus einem anderen Grund bewilligt ist, prüft das Modell
+    nicht. Fehlt nur der Abstand zum Weg, braucht es sie bis 250 m³ und 5,50 m Höhe nicht. Was nach 1991 dazugebaut wurde, ist nicht
     erfasst. -/
 theorem frage_altbau :
     bestandsschutz ⟨2027, 4, 1⟩ .kleingartengebiet
@@ -45,9 +46,9 @@ theorem frage_altbau :
       ⟨true, kubikmeter 200, 500, false, true, false, false⟩ = some .zulaessig := by decide
 
 open WKlG.Gemeinschaft in
-/-- **Frage:** Die Stadt legt jetzt einen Kanal, 25 m von meinem alten Kleingartenhaus. Muss ich anschließen, obwohl das Haus
+/-- **Frage:** Die Stadt Wien legt jetzt einen Kanal, 25 m von meinem alten Haus im Kleingartengebiet. Muss ich anschließen, obwohl das Haus
     seit Jahrzehnten eine Senkgrube hat?
-    **Antwort:** Ja, wenn die Verbindung nicht über eine andere Liegenschaft außerhalb der Kleingartenanlage läuft: bis 30 m
+    **Antwort:** Ja, in den beiden Kleingartengebieten, wenn die Verbindung nicht über eine andere Liegenschaft außerhalb der Kleingartenanlage läuft: bis 30 m
     Entfernung gilt die Pflicht auch für später errichtete Kanäle (§ 6 Abs 2 Wiener Kleingartengesetz 1996; VwGH
     2011/05/0086). -/
 theorem frage_kanal :
@@ -55,7 +56,7 @@ theorem frage_kanal :
     entsorgung ⟨2027, 4, 1⟩ .kleingartengebiet ⟨some 2500, true, true, false⟩ = some .senkgrube := by decide
 
 open WKlG.Fristen in
-/-- **Frage:** Die Behörde wollte mir den Untersagungsbescheid am letzten Tag der Frist zustellen, er kam als unzustellbar
+/-- **Frage:** Bei meinem Bauvorhaben in einem Wiener Kleingarten wollte mir die Behörde den Untersagungsbescheid am letzten Tag der Frist zustellen, er kam als unzustellbar
     zurück. Habe ich damit gewonnen, weil er nicht rechtzeitig ankam?
     **Antwort:** Nein. Er gilt trotzdem als rechtzeitig zugestellt (§ 8 Abs 7 Wiener Kleingartengesetz 1996). Angenommen ist
     dabei, dass es auf den Tag des Zustellversuchs ankommt; das sagt der Text nicht ausdrücklich. Im Beispiel: Unterlagen am

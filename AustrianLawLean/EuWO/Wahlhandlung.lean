@@ -39,7 +39,8 @@ bekannt ist und kein Einspruch gemäß § 57 Abs. 1 erhoben wird“.
 Fassung des Wahlrechtsänderungsgesetzes 2023 seit 1. Jänner 2024 (§ 91 Abs 17). § 47 Abs 2 hat seine Fassung durch
 das Informationsfreiheits-Anpassungsgesetz seit 1. September 2025 (§ 91 Abs 21). Die Funktionen mit Wahltag liefern
 für Wahltage vor 2024 `none`, `geheimhaltungspflichtWahlzeugen` für Wahltage vor dem 1. September 2025; die früheren
-Fassungen sind nicht modelliert. § 39 Abs 7 in der ab 1. Jänner 2028 geltenden Fassung (§ 91
+Fassungen sind nicht modelliert. Funktionen ohne Wahltag geben die geltende Fassung wieder und sind nur für
+Wahltage ab 2024 gedacht. § 39 Abs 7 in der ab 1. Jänner 2028 geltenden Fassung (§ 91
 Abs 18) kennt `barrierefreiheit` über das Datum.
 
 ## Lesarten
@@ -123,7 +124,7 @@ inductive Barrierefrei where
     @nicht-modelliert 10001436/p39/abs7/satz1: Soll-Vorschrift „nach Maßgabe der technischen Möglichkeiten“.
     @nicht-modelliert 10001436/p39/abs7/satz3: Leitsysteme „oder gleichwertige Lösungen“ als Sachfrage. -/
 def barrierefreiheit (wahltag lokale frei : Nat) : Option Barrierefrei :=
-  if wahltag < inkrafttreten ∨ lokale = 0 then none
+  if wahltag < inkrafttreten ∨ lokale = 0 ∨ lokale < frei then none
   else if wahltag < AVG.Fristen.tagNr 2028 1 1 then some (if 1 ≤ frei then .erfuellt else .verletzt)
   else some (if lokale ≤ frei then .erfuellt else .verletzt)
 
@@ -166,13 +167,16 @@ def zustimmungGewahrt (waehler : Nat) (zustimmung : Bool) (geheimnisGewahrt : We
 example : zustimmungGewahrt 30 false .nein = .ja ∧ zustimmungGewahrt 29 false .ja = .nein ∧
     zustimmungGewahrt 29 true .ja = .ja ∧ zustimmungGewahrt 29 true .offen = .offen := by decide
 
-/-- § 43: Wahlkartenwähler können in jedem Wahllokal wählen.
+/-- § 43: Wahlkartenwähler können in jedem Wahllokal wählen, wenn sie die Wahlkarte der Behörde übergeben (§ 56
+    Abs 2). Wem eine Wahlkarte ausgestellt ist, der kann ohne sie auch im eigenen Sprengel nicht wählen.
     @key 10001436/p43
     @nicht-modelliert 10001436/p41: Ausstattung des Wahllokals.
     @nicht-modelliert 10001436/p42: Lage der Wahllokale, „ohne besondere Schwierigkeiten“. -/
-def wahlkartenwaehlerDarfHier (mitWahlkarte eingetragenHier : Bool) : Bool := mitWahlkarte || eingetragenHier
+def wahlkartenwaehlerDarfHier (karteAusgestellt karteUebergeben eingetragenHier : Bool) : Bool :=
+  if karteAusgestellt then karteUebergeben else eingetragenHier
 
-example : wahlkartenwaehlerDarfHier true false = true ∧ wahlkartenwaehlerDarfHier false false = false := by decide
+example : wahlkartenwaehlerDarfHier true true false = true ∧ wahlkartenwaehlerDarfHier true false true = false ∧
+    wahlkartenwaehlerDarfHier false false false = false := by decide
 
 /-- § 44 Abs 1: Mindestzahl der Wahlzellen.
     @key 10001436/p44/abs1

@@ -46,6 +46,9 @@ Dienstzettelangaben) sind nicht modelliert.
 
 5. **Anwendungsbereich (§ 1):** vorausgesetzt wird Heimarbeit außerhalb der land- und forstwirtschaftlichen Produktion.
 
+6. **Fristfunktionen** (auch in den anderen HeimarbG-Modulen): Sie setzen voraus, dass die Handlung nicht vor dem
+   auslösenden Tag liegt.
+
 ## Rechtsprechung
 
 Abgefragt am 25. 12. 2026: `ris.py judikatur "HeimarbG" --gericht Justiz` (23 Rechtssätze) und `--gericht Vwgh` (0). Zu den §§ 5, 8, 10 keine; zu
@@ -78,7 +81,7 @@ namespace AustrianLawLean.HeimarbG.Nachweise
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
-/-- Beginn der Fassungen (§ 74 Abs 5, 7 und 10): § 5 und § 10 seit 1. 1. 2017, § 9 seit 1. 8. 2009, § 8 seit 28. 3. 2024. -/
+/-- Beginn der Fassungen (§ 74 Abs 5, 7 und 10): § 5 Abs 5 seit 1. 1. 2017 (§§ 5 Abs 2 und 3 sowie 10 im Wortlaut seit 1. 8. 2009), § 9 seit 1. 8. 2009, § 8 seit 28. 3. 2024. -/
 def seit2017 : Datum := ⟨2017, 1, 1⟩
 
 /-- Siehe `seit2017`. -/
@@ -209,7 +212,7 @@ theorem dienstzettel_frist_grenze :
 
 /-- § 8 Abs 1a: die Änderung ist unverzüglich, spätestens am Tag ihres Wirksamwerdens schriftlich mitzuteilen. `durchGesetz`: keine Pflicht.
     Ob eine frühere Mitteilung „unverzüglich“ war, sagt das Modell nicht: Vor oder am Wirksamkeitstag ist sie nicht verspätet (`offen`),
-    danach `nein`. `neu`: Verhältnis ab dem 28. 3. 2024 abgeschlossen; für ältere gilt Abs 1a nicht (§ 74 Abs 10, `none`). -/
+    danach `nein`. `mitteilung` ist die schriftliche Mitteilung. `neu`: Verhältnis ab dem 28. 3. 2024 abgeschlossen; für ältere gilt Abs 1a nicht (§ 74 Abs 10, `none`). -/
 def aenderungRechtzeitig (stichtag wirksam mitteilung : Datum) (neu durchGesetz : Bool) : Option Wertung :=
   if !gilt seit2024 stichtag || !neu then none
   else some (if durchGesetz then .ja else if Datum.lt wirksam mitteilung then .nein else .offen)

@@ -27,7 +27,8 @@ dem Format DIN A4 zu entsprechen.“ Abs 4: „zuzüglich einer Reserve von 15 P
 
 §§ 54 Abs 1 und 2, 55, 56 Abs 1, 57 Abs 1, 58, 59, 60 und 61 Abs 2 gelten in der Fassung des
 Wahlrechtsänderungsgesetzes 2023 seit 1. Jänner 2024 (§ 91 Abs 17). Die Funktionen mit Wahltag liefern für
-Wahltage davor `none`; die früheren Fassungen sind nicht modelliert.
+Wahltage davor `none`; die früheren Fassungen sind nicht modelliert. Funktionen ohne Wahltag geben die geltende
+Fassung wieder und sind nur für Wahltage ab 2024 gedacht.
 
 ## Lesarten
 
@@ -138,17 +139,15 @@ theorem ohne_urkunde (w : Nat) (h : inkrafttreten ≤ w) :
 structure Vermerk where
   /-- Name am Schluss des Wählerverzeichnisses nachtragen. -/
   amSchlussNachtragen : Bool
-  /-- Wahlkarte an die Behörde übergeben, mit dem Stimmzettel aus der Wahlkarte wählen. -/
-  karteUebergeben : Bool
   deriving DecidableEq, Repr
 
 /-- § 56 Abs 1 Satz 2 und Abs 2: In der eigenen Wahlbehörde (Abs 2) kein Nachtrag am Schluss; sonst Nachtrag.
     @key 10001436/p56/abs1/satz2
     @key 10001436/p56/abs2 -/
-def vermerk (eigeneBehoerde : Bool) : Vermerk := ⟨!eigeneBehoerde, true⟩
+def vermerk (eigeneBehoerde : Bool) : Vermerk := ⟨!eigeneBehoerde⟩
 
 example : (vermerk true).amSchlussNachtragen = false ∧ (vermerk false).amSchlussNachtragen = true ∧
-    (vermerk true).karteUebergeben = true ∧ wahlkartenZulassung (AVG.Fristen.tagNr 2029 6 10) true true false =
+    wahlkartenZulassung (AVG.Fristen.tagNr 2029 6 10) true true false =
       some .ja := by decide
 
 /-! ## Zweifel über die Identität (§ 57) -/
@@ -276,7 +275,8 @@ inductive Stimmzetteltat where
   deriving DecidableEq, Repr
 
 /-- § 61 Abs 5 und 6: Strafrahmen; `none`, wenn befugt oder die Tat strenger strafbar ist (Abs 5 ist subsidiär, Abs 6
-    verweist auf „Strafe nach Abs. 5“).
+    verweist auf „Strafe nach Abs. 5“). *Lesart:* „unbefugt“ wird auch bei gleichen oder ähnlichen Stimmzetteln
+    verlangt.
     @key 10001436/p61/abs5/satz1
     @key 10001436/p61/abs6 -/
 def stimmzettelStrafe (wahltag : Nat) (unbefugt strengerStrafbar : Bool) : Option Rahmen :=
@@ -285,10 +285,15 @@ def stimmzettelStrafe (wahltag : Nat) (unbefugt strengerStrafbar : Bool) : Optio
 /-- § 61 Abs 5 Satz 2: Kann ein Verfall ausgesprochen werden? Nur bei unbefugt hergestellten oder gleichenden
     Stimmzetteln (Abs 5), nicht beim Kennzeichnen; es ist eine Befugnis („können“).
     @key 10001436/p61/abs5/satz2 -/
-def verfallMoeglich (t : Stimmzetteltat) : Bool := t == .herstellenOderVerbreiten
+def verfallMoeglich (t : Stimmzetteltat) (unbefugtHergestellt gleichtOderAehnelt : Bool) : Bool :=
+  t == .herstellenOderVerbreiten && (unbefugtHergestellt || gleichtOderAehnelt)
 
-theorem verfall_nur_bei_abs5 : verfallMoeglich .kennzeichnen = false ∧ verfallMoeglich .herstellenOderVerbreiten = true := by
-  decide
+theorem verfall_nur_bei_abs5 :
+    (∀ h g, verfallMoeglich .kennzeichnen h g = false) ∧
+    (∀ t, verfallMoeglich t false false = false) ∧
+    verfallMoeglich .herstellenOderVerbreiten true false = true ∧
+    verfallMoeglich .herstellenOderVerbreiten false true = true := by
+  refine ⟨fun h g => by cases h <;> cases g <;> decide, fun t => by cases t <;> decide, by decide, by decide⟩
 
 example : stimmzettelStrafe (AVG.Fristen.tagNr 2029 6 10) true false = some ⟨21800, 14⟩ ∧
     stimmzettelStrafe (AVG.Fristen.tagNr 2029 6 10) true true = none ∧

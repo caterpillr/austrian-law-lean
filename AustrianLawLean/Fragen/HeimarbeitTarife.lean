@@ -16,7 +16,7 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.HeimarbG.Nachweise in
 /-- **Frage:** Ich nähe seit 2020 für eine Firma zu Hause und habe nie einen Dienstzettel bekommen. Muss die Firma mir jetzt von sich aus einen geben? **Antwort:** Nein. Für Verhältnisse, die schon vor dem
     28. März 2024 bestanden, gibt es den Dienstzettel nur auf Verlangen, dann binnen zwei Monaten (§ 8 Abs 1c HeimarbG). Ein schriftlicher Vertrag oder eine frühere Aufzeichnung mit allen Angaben
-    genügt. Haben Sie heute begonnen (neues Verhältnis), ist er unverzüglich auszuhändigen. -/
+    genügt. Haben Sie heute begonnen (neues Verhältnis), ist er unverzüglich auszuhändigen, außer Sie haben einen schriftlichen Vertrag mit allen Angaben bekommen (§ 8 Abs 1b). -/
 theorem frage_dienstzettel_alt :
     dienstzettel ⟨2026, 12, 25⟩ false false false = some .nurAufVerlangen ∧
     dienstzettel ⟨2026, 12, 25⟩ false false true = some .binnenZweiMonatenAbVerlangen := by decide
@@ -37,11 +37,11 @@ theorem frage_schokoriegel :
     verbotNachAbs1 ⟨2026, 12, 25⟩ .genussmittel (.verpackung false) = some .nichtGeregelt := by decide
 
 open AustrianLawLean.HeimarbG.Ausgabe in
-/-- **Frage:** Ich arbeite 38 Stunden in der Firma (Normalarbeitszeit 40). Darf mir die Firma zusätzlich drei Stunden Heimarbeit mitgeben? **Antwort:** Nein. Betriebszeit und Heimarbeitszeit dürfen zusammen die
-    Normalarbeitszeit nicht übersteigen; zwei Stunden gehen, drei nicht (§ 15 HeimarbG). -/
+/-- **Frage:** Ich arbeite 38 Stunden in der Firma (Normalarbeitszeit 40). Darf mir die Firma zusätzlich drei Stunden Heimarbeit mitgeben? **Antwort:** Nein, nicht in derselben Woche. Betriebszeit und Heimarbeitszeit dürfen zusammen die
+    Normalarbeitszeit nicht übersteigen; zwei Stunden pro Woche halten die Grenze ein, drei nicht (§ 15 HeimarbG). -/
 theorem frage_zusatzheimarbeit :
-    betriebsangehoerige ⟨2026, 12, 25⟩ 120 2280 2400 = some true ∧
-    betriebsangehoerige ⟨2026, 12, 25⟩ 180 2280 2400 = some false := by decide
+    betriebszeitEingehalten ⟨2026, 12, 25⟩ 120 2280 2400 = some true ∧
+    betriebszeitEingehalten ⟨2026, 12, 25⟩ 180 2280 2400 = some false := by decide
 
 open AustrianLawLean.HeimarbG.Ausgabe in
 /-- **Frage:** Ein Auftraggeber wurde einmal wegen Verstößen gegen das Heimarbeitsgesetz bestraft. Kann ihm die Behörde schon die Vergabe von Heimarbeit verbieten? **Antwort:** Nein. Nötig ist mehr als
@@ -61,7 +61,7 @@ theorem frage_tarifantrag :
     tarifErlass ⟨2026, 12, 25⟩ .kollektivvertragsfaehigArbeitgeber .nichts = some .nichtAntragsberechtigt := by decide
 
 open AustrianLawLean.HeimarbG.Gesamtvertrag in
-/-- **Frage:** Ich bin in keiner Interessenvertretung, mein Auftraggeber schon, und er ist durch einen Heimarbeitsgesamtvertrag gebunden. Gilt der für mich? **Antwort:** Ja, soweit Ihre Arbeit in seinen Geltungsbereich fällt und solange für Sie kein anderer
+/-- **Frage:** Ich bin in keiner Interessenvertretung, mein Auftraggeber schon, und er ist durch einen Heimarbeitsgesamtvertrag gebunden. Gilt der für mich? **Antwort:** Ja, während seiner Geltung, soweit Ihre Arbeit in seinen Geltungsbereich fällt und solange für Sie kein anderer
     Heimarbeitsgesamtvertrag abgeschlossen ist (§ 45 Abs 3 HeimarbG). -/
 theorem frage_aussenseiter : inhaltsWirkung ⟨2026, 12, 25⟩ false true true false false = some true := by decide
 
