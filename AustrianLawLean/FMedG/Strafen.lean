@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Medizinisch unterstützte Fortpflanzung: Verwaltungsstrafen (§§ 22 bis 25 FMedG)
 
-Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Fortpflanzungsmedizingesetz, Gesetzesnummer 10003046). § 22
+Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Fortpflanzungsmedizingesetz, Gesetzesnummer `10003046`). § 22
 (`NOR40168508`), § 23 (`NOR40168509`), § 24 (`NOR40168510`), § 25 (`NOR40168511`), alle seit 24. 2. 2015. Frühere
 Fassungen: § 22 (`NOR40021424`), § 23 (`NOR40021425`), § 24 (`NOR40021426`), jeweils 1. 1. 2002 bis 23. 2. 2015. Quelle: RIS,
 CC BY 4.0.

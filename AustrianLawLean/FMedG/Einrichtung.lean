@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Medizinisch unterstützte Fortpflanzung: Meldung, Zulassung und Verwendung der Zellen (§§ 5, 9, 14 Abs 3 FMedG)
 
-Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Fortpflanzungsmedizingesetz, Gesetzesnummer 10003046). § 5
+Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Fortpflanzungsmedizingesetz, Gesetzesnummer `10003046`). § 5
 (`NOR40096658`, seit 20. 3. 2008), § 9 (`NOR40168496`), § 14 (`NOR40168501`), beide seit 24. 2. 2015. Quelle: RIS, CC BY 4.0.
 
 Zitate:
