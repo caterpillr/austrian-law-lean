@@ -217,8 +217,8 @@ structure Formblatt where
     Tatsachen; ein feststehender Mangel schlägt offene Wertungen. `none` vor dem 23. Februar 2011.
 
     @key 20007145/p5/abs1 -/
-def formblattGenuegt (abschluss : Datum) (art : Vertragsart) (f : Formblatt) : Option Wertung :=
-  if inGeltung abschluss then
+def formblattGenuegt (stichtag : Datum) (art : Vertragsart) (f : Formblatt) : Option Wertung :=
+  if inGeltung stichtag then
     some (und (ofBool (decide (f.anhang = formblattAnhang art) && f.kostenfrei))
       (und f.vollstaendig (und f.rechtzeitig (und f.traeger f.deutlich))))
   else none
@@ -255,9 +255,9 @@ def zweifel (w : Wertung) : Wertung := if w = .ja then .nein else .offen
     Entgelt nennt die Ziffer nicht eigens; dort bleibt er offen.
 
     @key 20007145/p18/abs1/z3 -/
-def tatbestandZ3 (abschluss : Datum) (art : Vertragsart) (ausgehaendigt spracheEingehalten : Bool) (f : Formblatt) :
+def tatbestandZ3 (stichtag : Datum) (art : Vertragsart) (ausgehaendigt spracheEingehalten : Bool) (f : Formblatt) :
     Option Wertung :=
-  if inGeltung abschluss then
+  if inGeltung stichtag then
     some (oder (ofBool (!ausgehaendigt || decide (f.anhang ≠ formblattAnhang art) || !spracheEingehalten))
       (oder (nicht f.vollstaendig) (oder (nicht f.rechtzeitig) (oder (nicht f.traeger)
         (oder (zweifel f.deutlich) (zweifel (ofBool f.kostenfrei)))))))
@@ -305,8 +305,8 @@ structure Dokument where
     Vertrag fehlt die Voraussetzung seiner Rechtswirksamkeit.
 
     @key 20007145/p6/abs1 -/
-def unterschriftenFormGewahrt (abschluss : Datum) (d : Dokument) : Option Bool :=
-  if inGeltung abschluss then some (d.unterschriftUnternehmer && d.unterschriftVerbraucher) else none
+def unterschriftenFormGewahrt (stichtag : Datum) (d : Dokument) : Option Bool :=
+  if inGeltung stichtag then some (d.unterschriftUnternehmer && d.unterschriftVerbraucher) else none
 
 /-- **Beide Unterschriften:** Ab dem 23. Februar 2011 ist die Form genau dann gewahrt, wenn beide Parteien
     unterschrieben haben. -/
@@ -345,8 +345,8 @@ inductive Mangel where
     @key 20007145/p6/abs3
     @key 20007145/p6/abs4
     @key 20007145/p6/abs5 -/
-def maengel (abschluss : Datum) (d : Dokument) : Option (List Mangel) :=
-  if inGeltung abschluss then some (
+def maengel (stichtag : Datum) (d : Dokument) : Option (List Mangel) :=
+  if inGeltung stichtag then some (
   (if d.unterschriftUnternehmer && d.unterschriftVerbraucher then [] else [.unterschriftFehlt]) ++
   (if d.parteienAngegeben then [] else [.parteienFehlen]) ++
   (if d.datumAngegeben then [] else [.datumFehlt]) ++
@@ -400,8 +400,8 @@ example : (strafziffer .datumFehlt).isSome ∧ strafziffer .unterschriftFehlt = 
 /-- § 18 Abs 1 Z 4: Wurde es unterlassen, ein Vertragsdokument mit den Inhalten des § 6 in der gewählten Sprache zur
     Verfügung zu stellen? Fehlt das Dokument, die Sprache oder ein Inhalt, ist er erfüllt. Datenträger, unverzügliche
     Ausfertigung und gesonderte Unterzeichnung nennt die Ziffer nicht sicher; dort bleibt er offen. -/
-def tatbestandZ4 (abschluss : Datum) (ausgehaendigt spracheEingehalten : Bool) (d : Dokument) : Option Wertung :=
-  (maengel abschluss d).map fun ms =>
+def tatbestandZ4 (stichtag : Datum) (ausgehaendigt spracheEingehalten : Bool) (d : Dokument) : Option Wertung :=
+  (maengel stichtag d).map fun ms =>
     oder (ofBool (!ausgehaendigt || !spracheEingehalten || ms.any (fun m => strafziffer m == some 4)))
       (oder (zweifel d.dauerhaft) (oder (zweifel d.ausfertigung) (zweifel (ofBool d.gesondertUnterzeichnet))))
 
@@ -449,9 +449,9 @@ def Notwendigkeit.gegeben (n : Notwendigkeit) : Wertung :=
     23. Februar 2011.
 
     @key 20007145/p6/abs2 -/
-def aenderungWirksam (abschluss : Datum) (hinweisImVertrag : Bool) (vereinbart : Wertung) (n : Notwendigkeit)
+def aenderungWirksam (stichtag : Datum) (hinweisImVertrag : Bool) (vereinbart : Wertung) (n : Notwendigkeit)
     (gesondertMitgeteilt : Bool) : Option Wertung :=
-  if inGeltung abschluss then
+  if inGeltung stichtag then
     some (und (ofBool (hinweisImVertrag && gesondertMitgeteilt)) (oder vereinbart n.gegeben))
   else none
 
@@ -506,10 +506,10 @@ inductive Uebersetzung where
     keinem Mitgliedstaat); `bestimmtesUnbewegliches`: Der Vertrag betrifft ein bestimmtes unbewegliches Objekt.
 
     @key 20007145/p7/abs2 -/
-def uebersetzungNach7 (abschluss : Datum) (amtssprache : String → Bool)
+def uebersetzungNach7 (stichtag : Datum) (amtssprache : String → Bool)
     (bestimmtesUnbewegliches wohnsitzOesterreich : Bool) (objekt : Option (List String)) (dokument : List String) :
     Uebersetzung :=
-  if inGeltung abschluss then
+  if inGeltung stichtag then
     match objekt with
     | none => .nichtAusAbs2
     | some sprachen =>

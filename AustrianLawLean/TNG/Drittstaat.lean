@@ -3,8 +3,8 @@ import AustrianLawLean.TNG.Werbung
 /-!
 # Teilzeitnutzungsgesetz 2011: Recht eines Drittstaats (§ 17)
 
-Fassung: RIS, TNG 2011 (Gesetzesnummer `20007145`), Fassung vom 25. Dezember 2026, CC BY 4.0: § 17 (`NOR40126630`,
-in Geltung seit 23. Februar 2011; der RIS-Abruf führt keine spätere Fassung).
+Fassung: RIS, TNG 2011 (Gesetzesnummer `20007145`), Fassung vom 25. Dezember 2026, CC BY 4.0: § 17 (`NOR40126630`). Er gilt
+seit 23. Februar 2011; der RIS-Abruf führt keine spätere Fassung.
 
 **§ 17 TNG 2011:** „Ist für einen in § 1 genannten Vertrag das Recht eines Staates maßgebend, der nicht der Europäischen
 Union angehört, so hat der Verbraucher dennoch die in diesem Bundesgesetz festgelegten Rechte, wenn 1. das Nutzungsobjekt
@@ -95,9 +95,11 @@ def taetigkeitsfall (l : Lage) : Wertung :=
 
 /-- § 17.
 
+    `stichtag`: Tag des Vertragsabschlusses.
+
     @key 20007145/p17 -/
-def schutz (abschluss : Datum) (l : Lage) : Schutz :=
-  if inGeltung abschluss then
+def schutz (stichtag : Datum) (l : Lage) : Schutz :=
+  if inGeltung stichtag then
     if l.rechtEinesMitgliedstaats then .rechtDerUnion
     else .ausParagraph17 (oder (ofBool (objektInUnion l.objekte)) (taetigkeitsfall l))
   else .vorGeltung
