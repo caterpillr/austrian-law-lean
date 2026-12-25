@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/KtnSG/Pflichten.lean",
         "AustrianLawLean/KtnSG/Sammlung.lean"
       ]
     },
@@ -58,6 +59,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/KtnSG/Pflichten.lean",
         "AustrianLawLean/KtnSG/Sammlung.lean"
       ]
     },
@@ -72,6 +74,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/KtnSG/Pflichten.lean",
         "AustrianLawLean/KtnSG/Sammlung.lean"
       ]
     },
@@ -86,7 +89,22 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/KtnSG/Pflichten.lean",
         "AustrianLawLean/KtnSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SG",
+      "gesetzesnummer": "10000095",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40008264",
+      "hash": "sha256:0c1ba692556f16f75aa14990ea2fdbb65638e8c6b7c84a66ba73a7f890e794d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Pflichten.lean"
       ]
     }
   ]

@@ -669,7 +669,7 @@ def hoechstBefristet (u : Umfang) (z : Untermietzins) : Nat :=
 /-- § 26 Abs 3 Satz 2: Wird der befristete Vertrag in einen unbefristeten umgewandelt, gilt die Minderung ab der
     Umwandlung nicht mehr, wenn sie im Untermietvertrag ziffernmäßig schriftlich ausgewiesen wurde. Ohne Ausweis
     sagt der Satz nichts (`offen`); ohne Umwandlung gilt die Minderung (`ja`).
-    @key p26/abs3/satz2 -/
+    @key p26/abs3 -/
 def minderungGilt (umgewandelt ausgewiesen : Bool) : Wertung :=
   if umgewandelt then (if ausgewiesen then .nein else .offen) else .ja
 

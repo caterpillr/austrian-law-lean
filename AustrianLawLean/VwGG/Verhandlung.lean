@@ -103,7 +103,7 @@ Gelesen und nicht übernommen: RS0120814 (§ 39: Vorbehalt zu Art 6 EMRK beim Ag
 * @nicht-modelliert p40/abs3: Organisationsnorm (Verhandlung vor dem Senat) ohne Zahl; die Zahl der Mitglieder des Senats steht im Text zum ersten Teil des Gesetzes
 * @nicht-modelliert p40/abs4/satz1: Grundsatz der Öffentlichkeit; die Ausnahmen stehen in `ausschlussZulaessig`
 * @nicht-modelliert p40/abs4a: Organisationsnorm (Beschluss des Senates von Amts wegen oder auf Antrag einer Partei oder eines Zeugen) ohne Voraussetzung außer den Gründen des Abs 4
-* @nicht-modelliert p40/abs4b/t1: Hier nur der Zeitpunkt der Entfernung der Zuhörer „unmittelbar nach der Verkündung“ (unbestimmt); die Zahl der Vertrauenspersonen steht in `anspruchAufVertrauenspersonen`
+* @nicht-modelliert p40/abs4b: Hier nur der Zeitpunkt der Entfernung der Zuhörer „unmittelbar nach der Verkündung“ (unbestimmt); die Zahl der Vertrauenspersonen steht in `anspruchAufVertrauenspersonen`
 * @nicht-modelliert p40/abs5/satz1: Organisationsnorm (Vorsitzender eröffnet, leitet, schließt die Verhandlung, Sitzungspolizei)
 * @nicht-modelliert p40/abs5/satz2: Ablaufregel (Verhandlung beginnt mit dem Vortrag des Berichters) ohne prüfbare Voraussetzung
 * @nicht-modelliert p40/abs5/satz3: Amtspflicht des Vorsitzenden zur vollständigen Erörterung: unbestimmter Rechtsbegriff ohne Maßstab
