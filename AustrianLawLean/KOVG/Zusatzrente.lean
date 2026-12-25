@@ -1,19 +1,22 @@
 import AustrianLawLean.KOVG.Pflegezulage
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Zusatzrente, Einkommen, Diätzuschuss und Familienzulage (§§ 12, 13, 14, 16, 17 KOVG 1957)
 
 Fassung: RIS, geltende Fassung, abgerufen am 25. Dezember 2026. Kriegsopferversorgungsgesetz 1957 (KOVG), BGBl.
 Nr. 152/1957, Gesetzesnummer `10008166`: § 12 (`NOR40170121`, seit 1. 7. 2015), § 13 (`NOR40019695`), § 14
-(`NOR40019696`), § 16 (`NOR40170122`, seit 1. 7. 2015), § 17 (`NOR12109876`), § 41 (`NOR12113138`). Quelle aller
+(`NOR40019696`), § 16 (`NOR40170122`, seit 1. 7. 2015), § 17 (`NOR12109876`), § 41 (`NOR12113138`), § 111 Abs 2
+(`NOR40170123`). Quelle aller
 Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
 §§ 12 und 16 in dieser Fassung seit 1. 7. 2015 (§ 115 Abs 16 Z 1). Seit 1. 2. 2017 keine Neubemessung der
 einkommensabhängigen Renten (§ 113j Abs 1 Z 3) und für Beschädigte mit schon geltend gemachten Ansprüchen kein neuer
-Antrag auf Zusatzrente oder Familienzulage (Z 5); die Bestimmungen gelten daher für Erstanträge (Z 6) und für den
-Diätzuschuss (Z 5). Die Funktion `zusatzrenteCent` gibt für einen Antrag, den § 113j ausschließt, `none`. Beträge nur 2025
+Antrag auf Zusatzrente oder Familienzulage (Z 5); auf Antrag gelten die Bestimmungen daher für Erstanträge (Z 6) und für
+den Diätzuschuss (Z 5). Ob eine Entscheidung von Amts wegen nach § 12 Abs 3 noch ergeht, ist offen und nicht modelliert.
+Die Funktion `zusatzrenteCent` gibt für einen Antrag, den § 113j ausschließt, `none`. Beträge nur 2025
 und 2026 (Anmerkungen des RIS zu §§ 12 und 14).
 
 Zitate:
@@ -38,7 +41,11 @@ Zitate:
   eine Familienzulage in doppelter Höhe des gemäß § 12 Abs. 2 zweiter Satz jeweils festgesetzten Betrages.“
 * **§ 17 Abs 1 KOVG:** „Für Kinder gebührt die Familienzulage bis zum vollendeten 18. Lebensjahr. Die Bestimmungen des
   § 41 haben sinngemäß Anwendung zu finden.“
-* **§ 41 Abs 1 Z 1 KOVG:** „längstens jedoch bis zur Vollendung des 27. Lebensjahres.“
+* **§ 41 Abs 1 Z 1 KOVG:** „wegen wissenschaftlicher oder sonstiger regelmäßiger Schul- oder Berufsausbildung sich noch
+  nicht selbst erhalten kann, bis zur ordnungsmäßigen Beendigung der Ausbildung, längstens jedoch bis zur Vollendung des
+  27. Lebensjahres.“
+* **§ 111 Abs 2 KOVG:** die für Ehegatten maßgebenden Bestimmungen, darunter §§ 13 und 16, gelten sinngemäß für
+  eingetragene Partner (`Angehoeriger.ehegatte` und `einkommenMonatCent` schließen sie ein).
 
 ## Rechtsprechung
 
@@ -48,7 +55,8 @@ heutigen Höhe der Zusatzrente.
 
 ## Befunde
 
-* **Die Zusatzrente ist die Differenz zur Grenze (`zusatzrente_differenz`):** Seit 2015 gibt es nur eine Zusatzrente;
+* **Mehr Einkommen gibt nie mehr Zusatzrente (`zusatzrente_faellt`; Differenz zur Grenze, Beispiele in
+  `zusatzrente_differenz`):** Seit 2015 gibt es nur eine Zusatzrente;
   je Euro Einkommen sinkt sie um einen Euro, bis sie beim Richtsatz (plus Erhöhung je Familienzulage) null ist
   (ErläutRV 527 BlgNR XXV. GP, Zu §§ 12 Abs 2 und 3).
 * **Jede Familienzulage hebt die Grenze um 62,00 € und gibt 124,00 € (`familienzulage_2026`):** 2026.
@@ -57,15 +65,27 @@ heutigen Höhe der Zusatzrente.
 **Annahmen:** (1) Der Richtsatz nach § 293 Abs 1 lit b ASVG ist Eingabe. (2) `familienzulagen` ist die Zahl der
 gebührenden Familienzulagen. (3) „insoweit zu leisten, als“ wird als Differenz Grenze minus Einkommen gelesen.
 (4) Die Voraussetzungen des § 41 „sinngemäß“: Ausbildung bis zum Ende der Ausbildung, längstens bis zum vollendeten 27.
-Lebensjahr; dauernde Unfähigkeit, sich selbst zu erhalten, wenn sie vor 18 oder während der Ausbildung eingetreten ist.
-(5) Das Erlöschen mit der Verehelichung (§ 41 Abs 2) wird auf die Familienzulage nicht übertragen: ob es „sinngemäß“
-gilt, ist offen (`Wertung`).
+Lebensjahr, nur solange sich das Kind deswegen nicht selbst erhalten kann und, an einer Einrichtung nach § 3 StudFG, bei
+ernsthaftem und zielstrebigem Studium (alles in der Eingabe `ausbildung`); dauernde Unfähigkeit, sich selbst zu erhalten, wenn sie vor 18 oder während der Ausbildung eingetreten ist.
+(5) Ob das Erlöschen mit der Verehelichung (§ 41 Abs 2) „sinngemäß“ auch für die Familienzulage gilt, ist offen
+(`Wertung`).
 
 ## Nicht modelliert
 
 * § 13 Abs 1 (Begriff des Einkommens, Sonderzahlungen), Abs 4 bis 6 (Land- und Forstwirtschaft, Sachbezüge, Umrechnung).
 * § 12 Abs 3 (Entscheidung von Amts wegen ab 50 vH), § 17 Abs 2 (Zahlung an einen anderen).
-* Die Übergangsregeln bis 2015 (zwei Zusatzrenten) und § 113i.
+* Die Übergangsregeln bis 2015 (zwei Zusatzrenten), § 113a Abs 2 und § 113i.
+* § 64a Abs 1 Satz 2: Beim Zusammentreffen mit einer Witwen(Witwer)rente zählt deren Zusatzrente als Einkommen der
+  Beschädigtenzusatzrente, wenn das günstiger ist; das Ruhen nach § 61.
+
+@nicht-modelliert 10008166/p12/abs3: Entscheidung von Amts wegen ab 50 vH; Verfahren, Verhältnis zu § 113j offen.
+@nicht-modelliert 10008166/p13/abs1: Begriff des Einkommens (dauernde Ertragsquellen, Familienleistungen, Sonderzahlungen); Eingabe.
+@nicht-modelliert 10008166/p13/abs4: Einkommen aus Land- und Forstwirtschaft nach § 292 ASVG.
+@nicht-modelliert 10008166/p13/abs5: Bewertung von Sachbezügen.
+@nicht-modelliert 10008166/p13/abs6: Umrechnung fremder Währungen.
+@nicht-modelliert 10008166/p17/abs2: Zahlung an einen anderen Empfänger bei zweckwidriger Verwendung.
+@nicht-modelliert 10008166/p41/abs1: Waisenrente; nur die Altersregeln sinngemäß in `familienzulageKind`.
+@nicht-modelliert 10008166/p41/abs2: Erlöschen der Waisenrente; für die Familienzulage offen (`familienzulageKind`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,8 +101,8 @@ open AustrianLawLean.KOVG.Pflegezulage
 
 /-- § 12 Abs 2 Satz 2 KOVG mit den Anmerkungen des RIS: Erhöhung der Einkommensgrenze je Familienzulage in Cent.
 @key 10008166/p12/abs2 -/
-def erhoehungJeZulageCent (jahr : Nat) : Option Nat :=
-  if jahr = 2025 then some 6040 else if jahr = 2026 then some 6200 else none
+def erhoehungJeZulageCent (stichtag : Datum) : Option Nat :=
+  if stichtag.jahr = 2025 then some 6040 else if stichtag.jahr = 2026 then some 6200 else none
 
 /-- § 13 Abs 2 und 3 KOVG: monatliches Einkommen in Cent. `eigenesJahr` ist das Jahreseinkommen ohne Grundrente und
 Schwerstbeschädigtenzulage, `ehegatte` das monatliche Einkommen des im gemeinsamen Haushalt lebenden Ehegatten ohne
@@ -97,17 +117,17 @@ theorem einkommen_beispiel : einkommenMonatCent 1200000 100000 = 130000 ∧ eink
   decide
 
 /-- § 12 Abs 2 KOVG: die Einkommensgrenze in Cent: Richtsatz plus je gebührende Familienzulage die Erhöhung. -/
-def grenzeCent (jahr richtsatz familienzulagen : Nat) : Option Nat :=
-  (erhoehungJeZulageCent jahr).map fun e => richtsatz + familienzulagen * e
+def grenzeCent (stichtag : Datum) (richtsatz familienzulagen : Nat) : Option Nat :=
+  (erhoehungJeZulageCent stichtag).map fun e => richtsatz + familienzulagen * e
 
 /-- § 12 Abs 1 und 2 KOVG mit § 113j Abs 1 Z 5 und 6: die monatliche Zusatzrente in Cent auf einen Antrag am `tag`.
 `none`: die Person hat keinen Anspruch dem Grunde nach (nicht schwerbeschädigt oder noch keine 18), der Antrag ist nach
 § 113j ausgeschlossen, oder das Jahr ist nicht erfasst. `some 0`: Einkommen erreicht die Grenze.
 @key 10008166/p12/abs1 -/
-def zusatzrenteCent (schwer volljaehrig schonGeltendGemacht : Bool) (tag : Datum)
+def zusatzrenteCent (schwer volljaehrig schonGeltendGemacht : Bool) (stichtag : Datum)
     (richtsatz familienzulagen einkommen : Nat) : Option Nat :=
-  if !(schwer && volljaehrig && antragMoeglich .zusatzrente schonGeltendGemacht tag) then none
-  else (grenzeCent tag.jahr richtsatz familienzulagen).map fun g => g - einkommen
+  if !(schwer && volljaehrig && antragMoeglich .zusatzrente schonGeltendGemacht stichtag) then none
+  else (grenzeCent stichtag richtsatz familienzulagen).map fun g => g - einkommen
 
 /-- § 12 Abs 2: Im Erstantrag am 25. 12. 2026 mit angenommenem Richtsatz 1 300 €, einer Familienzulage und 1 000 €
 Einkommen sind 362 € zu leisten; wer schon Ansprüche geltend gemacht hat, bekommt nichts Neues. -/
@@ -127,7 +147,7 @@ theorem zusatzrente_faellt (s v g : Bool) (tag : Datum) (r f a b : Nat) (h : a �
   · cases hx
   · split at hy
     · cases hy
-    cases hg : grenzeCent tag.jahr r f with
+    cases hg : grenzeCent tag r f with
     | none => simp [hg] at hx
     | some w =>
       simp [hg] at hx hy; omega
@@ -140,11 +160,12 @@ example : (26200 : Nat) ≤ 36200 :=
 
 /-- § 16 Abs 1 KOVG: Familienzulage je Familienangehörigen und Monat in Cent.
 @key 10008166/p16/abs1 -/
-def familienzulageCent (jahr : Nat) : Option Nat := (erhoehungJeZulageCent jahr).map (2 * ·)
+def familienzulageCent (stichtag : Datum) : Option Nat := (erhoehungJeZulageCent stichtag).map (2 * ·)
 
 /-- § 16 Abs 1: 124,00 € im Jahr 2026, 120,80 € 2025, sonst unbekannt. -/
 theorem familienzulage_2026 :
-    familienzulageCent 2026 = some 12400 ∧ familienzulageCent 2025 = some 12080 ∧ familienzulageCent 2024 = none := by
+    familienzulageCent ⟨2026, 1, 1⟩ = some 12400 ∧ familienzulageCent ⟨2025, 1, 1⟩ = some 12080 ∧
+    familienzulageCent ⟨2024, 1, 1⟩ = none := by
   decide
 
 /-- § 16 Abs 2 KOVG: die Familienangehörigen. -/
@@ -173,22 +194,30 @@ theorem angehoerige :
     istAngehoeriger (.pflegeOderStiefkind true) = true ∧ istAngehoeriger (.pflegeOderStiefkind false) = false := by
   decide
 
-/-- § 17 Abs 1 mit § 41 KOVG: Gebührt die Familienzulage für ein Kind am Stichtag? `alter`: vollendete Lebensjahre.
-`ausbildung`: Schul- oder Berufsausbildung, wegen der sich das Kind noch nicht selbst erhalten kann. `gebrechenFrueh`:
-dauernd außerstande, sich selbst zu erhalten, mit Eintritt vor 18 oder während der Ausbildung. `verheiratet`: mit
-Unterhaltsanspruch gegen den Ehegatten (§ 41 Abs 2; ob sinngemäß auch hier, offen).
+/-- § 17 Abs 1 mit § 41 KOVG: Gebührt die Familienzulage für ein Kind am Stichtag? Die Vollendung der Lebensjahre nach
+`Datum.vollendetAmAnfang` (Lesart wie in `KOVG/Rente.lean`; Beginn und Ende der Zahlung nach Monaten sind nicht
+modelliert). `ausbildung`: die Voraussetzungen des § 41 Abs 1 Z 1 (Annahme 4). `gebrechenFrueh`: dauernd außerstande, sich
+selbst zu erhalten, mit Eintritt vor 18 oder während der Ausbildung. `verheiratet`: mit Unterhaltsanspruch gegen den
+Ehegatten (§ 41 Abs 2; ob sinngemäß, offen). `none` vor dem 1. 7. 1994.
 @key 10008166/p17/abs1 -/
-def familienzulageKind (alter : Nat) (ausbildung gebrechenFrueh verheiratet : Bool) : Wertung :=
-  if alter < 18 then .ja
-  else if (ausbildung && decide (alter < 27)) || gebrechenFrueh then (if verheiratet then .offen else .ja)
-  else .nein
+def familienzulageKind (geburt stichtag : Datum) (ausbildung gebrechenFrueh verheiratet : Bool) : Option Wertung :=
+  if Datum.lt stichtag ⟨1994, 7, 1⟩ then none
+  else some (
+    if !Datum.vollendetAmAnfang geburt stichtag 18 ||
+        (ausbildung && !Datum.vollendetAmAnfang geburt stichtag 27) || gebrechenFrueh
+    then (if verheiratet then .offen else .ja)
+    else .nein)
 
-/-- § 17 Abs 1: beide Seiten der Grenzen 18 und 27. -/
+/-- § 17 Abs 1: beide Seiten der Grenzen 18 und 27 (Geburt am 15. 5.; das Lebensjahr ist mit Ablauf des 14. 5. vollendet). -/
 theorem kind_alter :
-    familienzulageKind 17 false false false = .ja ∧ familienzulageKind 18 false false false = .nein ∧
-    familienzulageKind 18 true false false = .ja ∧ familienzulageKind 26 true false false = .ja ∧
-    familienzulageKind 27 true false false = .nein ∧ familienzulageKind 40 false true false = .ja ∧
-    familienzulageKind 20 true false true = .offen := by decide
+    familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 14⟩ false false false = some .ja ∧
+    familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 15⟩ false false false = some .nein ∧
+    familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 15⟩ true false false = some .ja ∧
+    familienzulageKind ⟨1999, 5, 15⟩ ⟨2026, 5, 14⟩ true false false = some .ja ∧
+    familienzulageKind ⟨1999, 5, 15⟩ ⟨2026, 5, 15⟩ true false false = some .nein ∧
+    familienzulageKind ⟨1980, 1, 1⟩ ⟨2026, 1, 1⟩ false true false = some .ja ∧
+    familienzulageKind ⟨2010, 1, 1⟩ ⟨2026, 1, 1⟩ false false true = some .offen ∧
+    familienzulageKind ⟨1990, 1, 1⟩ ⟨1994, 6, 30⟩ false false false = none := by decide
 
 /-- § 17 Abs 3 KOVG: Für ein Kind wird die Familienzulage nur einmal geleistet: Unter mehreren Anspruchsberechtigten steht
 sie dem zu, der ausschließlich oder überwiegend sorgt. `sorgt` je Anspruch. Sorgt keiner oder mehr als einer, `none`.
@@ -218,10 +247,10 @@ inductive Erkrankung where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 1 KOVG: die drei Betragsgruppen (Anm. 1, 2, 3 des RIS) in Cent. -/
-def diaetBetragCent (jahr gruppe : Nat) : Option Nat :=
-  if jahr = 2025 then
+def diaetBetragCent (stichtag : Datum) (gruppe : Nat) : Option Nat :=
+  if stichtag.jahr = 2025 then
     if gruppe = 1 then some 4770 else if gruppe = 2 then some 9550 else if gruppe = 3 then some 14320 else none
-  else if jahr = 2026 then
+  else if stichtag.jahr = 2026 then
     if gruppe = 1 then some 4900 else if gruppe = 2 then some 9810 else if gruppe = 3 then some 14710 else none
   else none
 
@@ -235,19 +264,19 @@ def diaetGruppe : Erkrankung → Option Nat
 /-- § 14 Abs 1 KOVG: monatlicher Zuschuss in Cent. Er gebührt Schwerbeschädigten auf Antrag zur Zusatzrente. `none`: kein
 Anspruch nach diesen Voraussetzungen oder Jahr nicht erfasst.
 @key 10008166/p14/abs1 -/
-def diaetCent (jahr : Nat) (schwer beziehtZusatzrente : Bool) (e : Erkrankung) : Option Nat :=
-  if !(schwer && beziehtZusatzrente) then none else (diaetGruppe e).bind (diaetBetragCent jahr)
+def diaetCent (stichtag : Datum) (schwer beziehtZusatzrente : Bool) (e : Erkrankung) : Option Nat :=
+  if !(schwer && beziehtZusatzrente) then none else (diaetGruppe e).bind (diaetBetragCent stichtag)
 
 /-- § 14 Abs 1: die Gruppen an den Grenzen. -/
 theorem diaet_stufen :
-    diaetCent 2026 true true (.zuckerkrankheit 40) = some 4900 ∧
-    diaetCent 2026 true true (.zuckerkrankheit 45) = some 9810 ∧
-    diaetCent 2026 true true (.zuckerkrankheit 60) = some 9810 ∧
-    diaetCent 2026 true true (.zuckerkrankheit 70) = some 14710 ∧
-    diaetCent 2026 true true (.magenDarmLeberNieren 40) = none ∧
-    diaetCent 2026 true true (.magenDarmLeberNieren 50) = some 4900 ∧
-    diaetCent 2026 true true .nierenMitDialyse = some 14710 ∧
-    diaetCent 2026 true false .nierenMitDialyse = none ∧ diaetCent 2026 false true .nierenMitDialyse = none := by decide
+    diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 40) = some 4900 ∧
+    diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 45) = some 9810 ∧
+    diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 60) = some 9810 ∧
+    diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 70) = some 14710 ∧
+    diaetCent ⟨2026, 1, 1⟩ true true (.magenDarmLeberNieren 40) = none ∧
+    diaetCent ⟨2026, 1, 1⟩ true true (.magenDarmLeberNieren 50) = some 4900 ∧
+    diaetCent ⟨2026, 1, 1⟩ true true .nierenMitDialyse = some 14710 ∧
+    diaetCent ⟨2026, 1, 1⟩ true false .nierenMitDialyse = none ∧ diaetCent ⟨2026, 1, 1⟩ false true .nierenMitDialyse = none := by decide
 
 /-- § 14 Abs 2 KOVG: Bei Ansprüchen aus mehreren Versorgungsleistungen gebührt der Zuschuss nur zu einer: nicht die Summe.
 Welche, sagt das Gesetz nicht; das Modell gibt die Zahl der Auszahlungen.

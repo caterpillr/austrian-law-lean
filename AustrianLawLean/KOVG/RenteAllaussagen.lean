@@ -19,7 +19,7 @@ Zitate:
 
 ## Geltungsbeginn
 
-§ 11 Abs 2 gilt seit 1. 1. 2008; seit 1. 2. 2017 erfolgen keine Erhöhungen mehr (§ 113j Abs 1 Z 4). Die Sätze dieses Moduls
+§ 11 gilt in dieser Fassung seit 1. 1. 2008; seit 1. 2. 2017 erfolgen keine Erhöhungen mehr (§ 113j Abs 1 Z 4). Die Sätze dieses Moduls
 über `erhoeht` betreffen nur die Voraussetzungen des § 11 Abs 2; ob die Erhöhung gebührt, steht in
 `KOVG/Leistungsbetrag.lean`.
 
