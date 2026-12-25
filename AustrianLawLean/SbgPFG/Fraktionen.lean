@@ -25,8 +25,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 9 in der modellierten Fassung seit 13. Juni 2018 (§ 16 Abs 6: §§ 4 Abs 3, 9 Abs 3, 10 Abs 2 und 3 mit Beginn der 16. Gesetzgebungsperiode).
 § 10 Abs 2 nennt 2 553,80 € seit 1. Jänner 2025 (§ 16 Abs 9); bis dahin 2 190 € wertgesichert. Die Wertsicherung (§ 10 Abs 2 Satz 2)
-ist nach § 16 Abs 10 für 2026 und nach Abs 11 für 2027 und 2028 nicht anzuwenden. Für 2025 (Wertsicherungssatz im Text) und ab 2029
-gibt das Modell daher keinen Betrag, für 2024 und früher auch nicht.
+ist nach § 16 Abs 10 für 2026 und nach Abs 11 für 2027 und 2028 nicht anzuwenden. Ob eine Anpassung aus den übrigen Jahren in
+diesen Jahren fortwirkt, sagt der Text nicht ausdrücklich (wie beim Sockelbetrag in `SbgPFG.Foerderung`). Der für ein Jahr
+maßgebliche Betrag ist deshalb eine Eingabe; `gesetzestextBetragCent` ist der Betrag des Gesetzestexts ohne frühere
+Anpassungen. Für Jahre vor 2025 rechnet das Modell nicht.
 
 **Lesarten und Annahmen:**
 * § 9 Abs 2: Der „darauffolgende Monat“ ist der Monat nach dem Monat, in dem der Antrag gestellt wird (die Frist ist dann schon
@@ -91,13 +93,13 @@ def nachzahlungNoetig (monat : Nat) : Bool :=
 
 /-! ## § 10 Abs 2: Monatsbetrag -/
 
-/-- § 10 Abs 2: Monatsbetrag je Mitglied in Cent. Nur 2026 bis 2028 feststehend (Wertsicherung ausgesetzt). -/
-def monatsbetragJeMitgliedCent (jahr : Nat) : Option Nat :=
-  if jahr = 2026 ∨ jahr = 2027 ∨ jahr = 2028 then some 255380 else none
+/-- § 10 Abs 2: Betrag je Mitglied in Cent nach dem Gesetzestext, ohne frühere Anpassungen (Wertsicherung). -/
+def gesetzestextBetragCent : Nat := 255380
 
-/-- § 10 Abs 2: Monatsbetrag einer Landtagspartei oder eines Klubs mit `mitglieder` Mitgliedern, davon `aufgenommene`. -/
-def monatsbetragCent (jahr mitglieder aufgenommene : Nat) : Option Nat :=
-  (monatsbetragJeMitgliedCent jahr).map (· * (mitglieder - aufgenommene))
+/-- § 10 Abs 2: Monatsbetrag einer Landtagspartei oder eines Klubs mit `mitglieder` Mitgliedern, davon `aufgenommene`, beim
+für das `jahr` maßgeblichen Betrag je Mitglied `jeMitgliedCent`. `none`: Jahr vor 2025 oder mehr aufgenommene als Mitglieder. -/
+def monatsbetragCent (jahr jeMitgliedCent mitglieder aufgenommene : Nat) : Option Nat :=
+  if jahr < 2025 ∨ mitglieder < aufgenommene then none else some (jeMitgliedCent * (mitglieder - aufgenommene))
 
 /-! ## § 10 Abs 3 und 4: Staffel der Personalkosten -/
 
@@ -169,9 +171,11 @@ theorem sbgEnde_vormonat : endeMonat ⟨2028, 6, 14⟩ = monatIndex ⟨2028, 5, 
 /-- § 9 Abs 4: ein Beginn im Juni verlangt die Nachzahlung zum nächsten Fälligkeitsmonat, ein Beginn im Juli nicht. -/
 theorem sbgNachzahlung : nachzahlungNoetig 6 = true ∧ nachzahlungNoetig 7 = false := by decide
 
-/-- § 10 Abs 2: aufgenommene Mitglieder zählen nicht; 2025 und 2029 gibt das Modell keinen Betrag. -/
+/-- § 10 Abs 2: aufgenommene Mitglieder zählen nicht; mehr aufgenommene als Mitglieder und Jahre vor 2025 sind `none`. -/
 theorem sbgMonatsbetrag :
-    monatsbetragCent 2026 5 1 = some 1021520 ∧ monatsbetragCent 2025 5 1 = none ∧ monatsbetragCent 2029 5 1 = none := by
+    monatsbetragCent 2026 gesetzestextBetragCent 5 1 = some 1021520 ∧ monatsbetragCent 2025 260000 5 0 = some 1300000 ∧
+    monatsbetragCent 2024 gesetzestextBetragCent 5 1 = none ∧ monatsbetragCent 2026 gesetzestextBetragCent 2 2 = some 0 ∧
+    monatsbetragCent 2026 gesetzestextBetragCent 2 3 = none := by
   decide
 
 /-- § 10 Abs 3: die Grenzen der Staffel. -/

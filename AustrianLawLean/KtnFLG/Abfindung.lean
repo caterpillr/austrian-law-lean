@@ -61,8 +61,8 @@ Abfrage gemacht.
 * **Vollständige Umstellung:** Ob eine Grundabfindung eine vollständige Umstellung zur Folge hätte, ist eine Wertung.
 * **Beschwerde vor Rechtskraft:** Sie gibt `offen`.
 
-* **COVID-19 2020:** Berührt eine Frist die Zeit vom 22. März bis 30. April 2020, rechnet das Modell sie nicht (`none` oder
-  `offen`).
+* **COVID-19 2020 (Lesart):** Berührt eine Frist die Zeit vom 22. März bis 30. April 2020, rechnet das Modell zwei Enden
+  (ungehemmt und neu ab 1. Mai 2020) und antwortet dazwischen `offen` (Grundlagen im Kopf von `Flurverfassung.Fristen`).
 
 ## Befunde
 
@@ -161,14 +161,13 @@ def musterUebernahme : Uebernahme :=
 /-! ## § 19 Abs 3, § 32: Anträge und Begehren -/
 
 /-- § 19 Abs 3: Antrag auf Neubewertung binnen zwei Monaten nach der Übernahme (bei der Agrarbehörde). -/
-def neubewertungRechtzeitig (uebernahme antrag : Datum) : Option Bool :=
-  if gilt ⟨2014, 1, 1⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
-    antragRechtzeitig uebernahme antrag else none
+def neubewertungRechtzeitig (uebernahme antrag : Datum) : Option Wertung :=
+  if gilt ⟨2014, 1, 1⟩ uebernahme then antragRechtzeitig uebernahme antrag else none
 
 /-- § 32 Abs 1 und 2: Begehren an den früheren Eigentümer binnen zwei Monaten (Wertausgleichung wegen Wertverminderung oder
 Vergütung wegen Nichterfüllung der Übergangsverfügungen). -/
 def begehrenFrist (uebernahme tag : Datum) : Option Wertung :=
-  if gilt ⟨1979, 8, 8⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
+  if gilt ⟨1979, 8, 8⟩ uebernahme then
     some (begehrenRechtzeitig uebernahme tag) else none
 
 /-! ## § 28a: Schadenersatz -/
@@ -177,17 +176,13 @@ def begehrenFrist (uebernahme tag : Datum) : Option Wertung :=
 def schadenersatz (gesetzwidrig : Wertung) (rechtskraft beschwerde : Datum) : Option Wertung :=
   if !gilt ⟨2014, 1, 1⟩ rechtskraft then none
   else if gesetzwidrig == .nein then some .nein
-  else if aussetzung2020 rechtskraft (vierWochenEnde rechtskraft) then some .offen
-  else if Datum.lt beschwerde rechtskraft then some .offen
-  else if Datum.le beschwerde (vierWochenEnde rechtskraft) then some gesetzwidrig
-  else some .nein
+  else some (gesetzwidrig.und (if Datum.lt beschwerde rechtskraft then .offen else vierWochenRechtzeitig rechtskraft beschwerde))
 
 /-! ## § 35: Pacht und Miete -/
 
 /-- § 35 Abs 2 und 4: Frist zur Kündigung ab Rechtskraft (Pacht drei Monate, Miete ein Monat). -/
 def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option Wertung :=
-  if gilt ⟨2014, 1, 1⟩ rechtskraft && !aussetzung2020 rechtskraft
-      (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 (rechtskraft.plusMonate (if miete then 1 else 3))) then
+  if gilt ⟨2014, 1, 1⟩ rechtskraft then
     some (if Datum.lt kuendigung rechtskraft then .offen
       else kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
 
@@ -202,8 +197,8 @@ def vertragsende (miete : Bool) (kuendigung laufendEnde : Datum) (vereinbart : O
 example : uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with planErlassen := false } = .nein ∧
     uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with vorRechtskraftDesPlanes := false } = .nein := by decide
 
-/-- Rechtskraft 21. 12. 2019: das Ende rückt in die Aussetzung 2020, die nicht gerechnet wird. -/
-example : kuendigungsfrist false ⟨2019, 12, 21⟩ ⟨2020, 3, 24⟩ = none := by decide +kernel
+/-- Rechtskraft 21. 12. 2019: das Ende rückt in die Aussetzung 2020; ob der 24. März noch reicht, ist offen. -/
+example : kuendigungsfrist false ⟨2019, 12, 21⟩ ⟨2020, 3, 24⟩ = some .offen := by decide +kernel
 
 
 /-- Eine vollständige Umstellung braucht die Zustimmung; ohne Umstellung ist die Zuteilung nach diesem Satz frei; bei offener
@@ -229,7 +224,7 @@ example : unterschiedOk ⟨2026, 12, 25⟩ 800000 840000 = .ja ∧ unterschiedOk
 
 /-- Zwei Monate nach dem 5. Juli 2026 enden rechnerisch am Samstag: am Montag ist es nach beiden Regeln noch rechtzeitig. -/
 example : begehrenFrist ⟨2026, 7, 5⟩ ⟨2026, 9, 7⟩ = some .ja ∧ begehrenFrist ⟨2026, 7, 5⟩ ⟨2026, 9, 8⟩ = some .nein ∧
-    neubewertungRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 7⟩ = some true := by decide +kernel
+    neubewertungRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 7⟩ = some .ja := by decide +kernel
 
 example : schadenersatz .ja ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = some .ja ∧ schadenersatz .offen ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = some .offen ∧
     schadenersatz .ja ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧ kuendigungsfrist false ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja ∧
@@ -237,9 +232,33 @@ example : schadenersatz .ja ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = some .ja ∧ sc
 
 /-- Kündigt man am 1. Oktober 2026 bei Pachtjahr bis 30. Juni 2027, endet die Pacht mit dem 30. Juni 2027. -/
 example : vertragsende false ⟨2026, 10, 1⟩ ⟨2027, 6, 30⟩ none = some (.am (Datum.toTag ⟨2027, 6, 30⟩)) := by decide +kernel
-/-- Fristen, die in die Aussetzung 2020 fallen, werden nicht beantwortet; die nächste nach dem 30. April 2020 schon. -/
-example : schadenersatz .ja ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ = some .offen ∧ neubewertungRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 4, 30⟩ = none ∧
-    begehrenFrist ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ = none ∧ kuendigungsfrist false ⟨2020, 2, 3⟩ ⟨2020, 3, 3⟩ = none ∧
-    neubewertungRechtzeitig ⟨2020, 5, 4⟩ ⟨2020, 7, 6⟩ = some true := by decide +kernel
+/-- Fristen, die in die Aussetzung 2020 fallen, werden nur dazwischen offengelassen. -/
+example : schadenersatz .ja ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ = some .offen ∧ schadenersatz .ja ⟨2020, 3, 2⟩ ⟨2020, 3, 30⟩ = some .ja ∧
+    schadenersatz .ja ⟨2020, 3, 2⟩ ⟨2021, 3, 1⟩ = some .nein ∧ neubewertungRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 2, 10⟩ = some .ja ∧
+    neubewertungRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 4, 30⟩ = some .offen ∧ begehrenFrist ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ = some .ja ∧
+    begehrenFrist ⟨2020, 3, 2⟩ ⟨2020, 6, 1⟩ = some .offen ∧ kuendigungsfrist false ⟨2020, 2, 3⟩ ⟨2020, 3, 3⟩ = some .ja ∧
+    neubewertungRechtzeitig ⟨2020, 5, 4⟩ ⟨2020, 7, 6⟩ = some .ja := by decide +kernel
+
+/-! Grenztage und Zweige. -/
+
+example : aufzuteilen ⟨1979, 8, 8⟩ .ja 1 = .ja ∧ aufzuteilen ⟨1979, 8, 7⟩ .ja 1 = .offen := by decide
+example :
+    uebernahmeZulaessig ⟨2014, 1, 1⟩ musterUebernahme = .ja ∧
+      uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with abgestecktUndGehoert := false } = .nein ∧
+      uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with ohneBesondereAufwendungen := .nein } = .nein ∧
+      uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with erforderlich := .nein } = .nein := by decide
+example : neubewertungRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ = some .ja ∧ neubewertungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = none := by
+  decide +kernel
+example : begehrenFrist ⟨1979, 8, 8⟩ ⟨1979, 8, 8⟩ = some .offen ∧ begehrenFrist ⟨1979, 8, 7⟩ ⟨1979, 8, 8⟩ = none := by decide +kernel
+
+example :
+    schadenersatz .ja ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ = some .ja ∧ schadenersatz .ja ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = none ∧
+      schadenersatz .ja ⟨2026, 6, 1⟩ ⟨2026, 5, 29⟩ = some .offen ∧ schadenersatz .nein ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = some .nein ∧
+      schadenersatz .offen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = some .offen := by decide +kernel
+
+example :
+    kuendigungsfrist false ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ = some .ja ∧ kuendigungsfrist false ⟨2013, 12, 31⟩ ⟨2014, 1, 1⟩ = none ∧
+      kuendigungsfrist false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧ kuendigungsfrist false ⟨2026, 3, 2⟩ ⟨2026, 2, 27⟩ = some .offen ∧
+      kuendigungsfrist true ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.KtnFLG.Abfindung

@@ -129,7 +129,7 @@ structure Wahljahr where
 
 /-- § 3 Abs 7 und 8: Zahl der Mitglieder, die der am `faellig` fälligen Vierteljahresrate zugrunde liegt; `some 0` heißt, die Rate
 wird nicht ausgezahlt. `none`: für diesen Wahltag (vor 2019) oder diese Rate nicht geregelt (die Partei ist weder vorher noch
-nachher vertreten, oder die Rate ist am Wahltag fällig und die Partei scheidet aus). Ebenso `none`: eine neu einziehende Partei bei einer vor dem Wahltag fälligen Rate (kein Anspruch). -/
+nachher vertreten, oder die Rate ist am Wahltag fällig und die Partei scheidet aus). Ebenso `none`: eine neu einziehende Partei bei einer vor dem Wahltag fälligen Rate (§ 3 Abs 7 und 8 regeln sie nicht). -/
 def mitgliederFuerRate (w : Wahljahr) (faellig : Datum) : Option Nat :=
   if Datum.lt w.wahltag ⟨2019, 1, 1⟩ then none
   else if w.vorherVertreten then
@@ -144,9 +144,10 @@ def mitgliederFuerRate (w : Wahljahr) (faellig : Datum) : Option Nat :=
 /-- § 4 gilt in der gerechneten Fassung seit dem 1. September 2013. -/
 def beginnRechenschaft : Datum := ⟨2013, 9, 1⟩
 
-/-- § 4 Abs 3 Satz 2: darf derselbe Wirtschaftsprüfer prüfen, wenn er die Partei bisher `bisher` mal hintereinander geprüft hat? -/
-def prueferZulaessig (stichtag : Datum) (bisher : Nat) : Option Bool :=
-  if Datum.lt stichtag beginnRechenschaft then none else some (decide (bisher < 5))
+/-- § 4 Abs 3: darf derselbe Wirtschaftsprüfer prüfen, wenn er die Partei bisher `bisher` mal hintereinander geprüft hat?
+`unvereinbar`: Satz 1 mit den Unvereinbarkeitsbestimmungen des § 9 PartG („sinngemäß“), eine Wertung. -/
+def prueferZulaessig (stichtag : Datum) (unvereinbar : Wertung) (bisher : Nat) : Option Wertung :=
+  if Datum.lt stichtag beginnRechenschaft then none else some (unvereinbar.nicht.und (.ofBool (decide (bisher < 5))))
 
 /-- § 4 Abs 2 lit b Z 10: „sonstige Aufwandsarten, wobei solche über 10.000 Euro gesondert auszuweisen sind“ (Betrag in Cent). -/
 def sonstigeGesondert (stichtag : Datum) (betragCent : Nat) : Option Bool :=
@@ -243,7 +244,7 @@ theorem ktnRate_am_wahltag :
   decide +kernel
 
 /-- § 3 Abs 8: wer ausscheidet, bekommt die vor der Wahl fällige Rate und danach keine; am Wahltag selbst ist es nicht geregelt.
-Eine neu einziehende Partei hat vor der Wahl keinen Anspruch. -/
+Für eine neu einziehende Partei vor der Wahl ist es nicht geregelt. -/
 theorem ktnRate_ausscheiden :
     mitgliederFuerRate ⟨⟨2023, 3, 5⟩, true, false, 2, 0⟩ ⟨2023, 1, 1⟩ = some 2 ∧
     mitgliederFuerRate ⟨⟨2023, 3, 5⟩, true, false, 2, 0⟩ ⟨2023, 4, 1⟩ = some 0 ∧
@@ -258,8 +259,9 @@ theorem ktnRate_vor_2019 : mitgliederFuerRate ⟨⟨2018, 3, 4⟩, true, true, 4
 
 /-- § 4 Abs 3: höchstens fünfmal hintereinander. -/
 theorem ktnPruefer_grenze :
-    prueferZulaessig ⟨2026, 1, 1⟩ 4 = some true ∧ prueferZulaessig ⟨2026, 1, 1⟩ 5 = some false ∧
-    prueferZulaessig ⟨2013, 1, 1⟩ 1 = none := by
+    prueferZulaessig ⟨2026, 1, 1⟩ .nein 4 = some .ja ∧ prueferZulaessig ⟨2026, 1, 1⟩ .nein 5 = some .nein ∧
+    prueferZulaessig ⟨2026, 1, 1⟩ .ja 0 = some .nein ∧ prueferZulaessig ⟨2026, 1, 1⟩ .offen 4 = some .offen ∧
+    prueferZulaessig ⟨2026, 1, 1⟩ .offen 5 = some .nein ∧ prueferZulaessig ⟨2013, 1, 1⟩ .nein 1 = none := by
   decide +kernel
 
 /-- § 4 Abs 2 lit b Z 10: über 10 000 Euro gesondert, genau 10 000 Euro nicht. -/
@@ -279,5 +281,9 @@ theorem ktnErloeschen_grenze :
     anspruchErlischt 2026 (some ⟨2027, 6, 1⟩) ⟨2027, 7, 1⟩ true = some .ja ∧
     anspruchErlischt 2012 none ⟨2015, 1, 1⟩ false = none := by
   decide +kernel
+
+/-! Grenztage und Zweige. -/
+
+example : prueferZulaessig ⟨2013, 9, 1⟩ .nein 0 = some .ja ∧ prueferZulaessig ⟨2013, 8, 31⟩ .nein 0 = none := by decide +kernel
 
 end AustrianLawLean.KtnPFG.Raten

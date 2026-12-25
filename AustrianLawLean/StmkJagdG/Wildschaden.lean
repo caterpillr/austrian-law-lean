@@ -41,6 +41,9 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §64"`: 1 Treffer; `"Jag
 
 * **100 Euro genügen nicht:** Seit dem 6. Februar 2024 muss der Schaden 100 Euro übersteigen; ein Schaden von genau 100 Euro
   wird nach § 71 nicht ersetzt, davor gab es keine Grenze.
+* **Neuere Zäune zwischen 1 m und 1,50 m offen:** § 63 Abs 1 Satz 4 verlangt für den Anspruch 1 m hasendichte Einfriedung,
+  Satz 6 für neu errichtete Einfriedungen ein Geflecht von 1,50 m Höhe, ohne eine Folge zu nennen. **Lesart:** nach Satz 4
+  genügt 1 m; die Gegenlesart verlangt die Höhe des Satzes 6. `zaunGenuegt` gibt dort `offen`.
 * **Kein Nein über das Jagdgesetz hinaus:** Wo § 64 nicht greift, sagt das Modell `nichtNachJagdgesetz`; die
   Verschuldenshaftung nach dem ABGB bleibt möglich (RS0126981).
 
@@ -129,13 +132,15 @@ def baumschutzGenuegt (tag : Datum) (hoeheCm : Nat) (wildKommtAnDenStamm : Bool)
 
 /-- § 63 Abs 1 Satz 4 und 6: Baumschulen und Buschobst brauchen eine hasendichte Einfriedung von mindestens 1 m; wird sie „nach dem
     Inkrafttreten dieses Gesetzes“ errichtet, ist Zaungeflecht von 1,50 m Höhe zu verwenden. `errichtetNachInkrafttreten` ist eine
-    Wertung, weil der Satz nicht sagt, welches Inkrafttreten (Wiederverlautbarung 1986 oder das Stammgesetz) er meint. `none` vor
+    Wertung, weil der Satz nicht sagt, welches Inkrafttreten (Wiederverlautbarung 1986 oder das Stammgesetz) er meint. Satz 6
+    nennt keine Folge: Ein neuerer Zaun ab 1 m und unter 1,50 m ist `offen` (**Lesart** mit Gegenlesart: nach Satz 4 genügt 1 m
+    für den Anspruch; die andere verlangt von neuen Einfriedungen die Höhe des Satzes 6). `none` vor
     dem 6. Februar 2024 (frühere Fassung: ‚Breite‘ statt Höhe des Geflechts). -/
 def zaunGenuegt (tag : Datum) (hasendicht : Bool) (hoeheCm : Nat) (errichtetNachInkrafttreten : Wertung) : Option Wertung :=
   if Datum.lt tag beginn2024 then none
   else some <|
     if !hasendicht || decide (hoeheCm < 100) then .nein
-    else if 150 ≤ hoeheCm then .ja else errichtetNachInkrafttreten.nicht
+    else if 150 ≤ hoeheCm then .ja else errichtetNachInkrafttreten.nicht.oder .offen
 
 /-! ## Geltendmachung (§ 71) -/
 
@@ -181,10 +186,11 @@ structure Meldung where
   schadenCent : Nat
   deriving DecidableEq, Repr
 
-/-- § 71 Abs 1: Ist der Anspruch mit dieser Meldung gewahrt? `none` vor dem 6. Februar 2015. „sofort, spätestens binnen 2 Wochen“:
+/-- § 71 Abs 1: Ist der Anspruch mit dieser Meldung gewahrt? `none` vor dem 6. Februar 2015 und bei unmöglichen Daten (Kenntnis
+    vor dem Schadenstag, Meldung vor der Kenntnis). „sofort, spätestens binnen 2 Wochen“:
     gerechnet ist die Höchstfrist (**Lesart**; „sofort“ hat keine eigene Rechtsfolge). -/
 def gewahrt (m : Meldung) : Option Wertung :=
-  if Datum.lt m.schadenstag beginn2015 then none
+  if Datum.lt m.schadenstag beginn2015 || Datum.lt m.kenntnis m.schadenstag || Datum.lt m.gemeldet m.kenntnis then none
   else some <|
     if !ueberUntergrenze m.schadenstag m.schadenCent || !formGenuegt m.schadenstag m.form then .nein
     else bis (m.kenntnis.plusTage 14) m.gemeldet
@@ -207,7 +213,8 @@ def vergleich (verstaendigt : Datum) (jaegerAnerkannt geschaedigteAnerkannt : Op
   | some a, some b => (bis (verstaendigt.plusTage 14) a).und (bis (verstaendigt.plusTage 14) b)
   | _, _ => .nein
 
-/-- § 71 Abs 5: Steht der ordentliche Rechtsweg offen? Weil eine Seite nicht binnen 14 Tagen anerkannt hat, oder weil der
+/-- § 71 Abs 5: Steht der ordentliche Rechtsweg für den Anspruch nach dem Jagdgesetz offen? (Ein Anspruch nach dem ABGB wegen
+    Verschuldens ist hier nicht gemeint.) Weil eine Seite nicht binnen 14 Tagen anerkannt hat, oder weil der
     Schiedsrichter sechs Monate ab Zugehen der Verständigung untätig geblieben ist. -/
 def rechtsweg (ablehnungOderFristUngenutzt : Bool) (verstaendigt heute : Datum) (schiedsrichterUntaetig : Bool) : Wertung :=
   if ablehnungOderFristUngenutzt then .ja
@@ -223,18 +230,20 @@ def verjaehrt (kenntnis heute : Datum) : Wertung := (bisHoechst (kenntnis.plusJa
 /-- Ab dem 6. Februar 2024 wahrt auch die beste Meldung keinen Anspruch auf einen Schaden von höchstens 100 Euro (ausgewiesen:
     entfaltet die Definition). -/
 theorem bagatellgrenze (m : Meldung) (h : Datum.lt m.schadenstag beginn2015 = false)
+    (hk : Datum.lt m.kenntnis m.schadenstag = false) (hg : Datum.lt m.gemeldet m.kenntnis = false)
     (hu : Datum.lt m.schadenstag beginn2024 = false) (hs : m.schadenCent ≤ 10000) :
     gewahrt m = some .nein := by
   have : ueberUntergrenze m.schadenstag m.schadenCent = false := by
     simp [ueberUntergrenze, hu, Nat.not_lt.mpr hs]
-  simp [gewahrt, h, this]
+  simp [gewahrt, h, hk, hg, this]
 
 /-- Wer die zwei Wochen versäumt, verliert den Anspruch; eine Entschuldigung kennt § 71 nicht (ausgewiesen: entfaltet die
     Definition). -/
 theorem ohne_meldung_in_zwei_wochen (m : Meldung) (h : Datum.lt m.schadenstag beginn2015 = false)
+    (hk : Datum.lt m.kenntnis m.schadenstag = false) (hg : Datum.lt m.gemeldet m.kenntnis = false)
     (hs : bis (m.kenntnis.plusTage 14) m.gemeldet = .nein) : gewahrt m = some .nein := by
   unfold gewahrt
-  simp only [h, hs, Bool.false_eq_true, ↓reduceIte, ite_self]
+  simp only [h, hk, hg, hs, Bool.false_eq_true, ↓reduceIte, Bool.or_self, ite_self]
 
 /-- Ein Schaden durch Wild ohne Jagdzeit, auf dem Golfplatz oder während des Ruhens der Jagd fällt nicht unter § 64; das ist
     Aussage nur über das Jagdgesetz, nicht über das ABGB. (ausgewiesen: entfaltet die Definition) -/
@@ -270,7 +279,7 @@ example :
     baumschutzGenuegt ⟨2026, 6, 1⟩ 120 false = some true ∧ baumschutzGenuegt ⟨2026, 6, 1⟩ 119 false = some false ∧
     baumschutzGenuegt ⟨2026, 6, 1⟩ 130 true = some false ∧ baumschutzGenuegt ⟨2024, 2, 5⟩ 130 false = none ∧
     zaunGenuegt ⟨2026, 6, 1⟩ true 150 .offen = some .ja ∧ zaunGenuegt ⟨2026, 6, 1⟩ true 149 .offen = some .offen ∧
-    zaunGenuegt ⟨2026, 6, 1⟩ true 149 .ja = some .nein ∧ zaunGenuegt ⟨2026, 6, 1⟩ true 100 .nein = some .ja ∧
+    zaunGenuegt ⟨2026, 6, 1⟩ true 149 .ja = some .offen ∧ zaunGenuegt ⟨2026, 6, 1⟩ true 100 .ja = some .offen ∧ zaunGenuegt ⟨2026, 6, 1⟩ true 100 .nein = some .ja ∧
     zaunGenuegt ⟨2026, 6, 1⟩ true 99 .nein = some .nein ∧ zaunGenuegt ⟨2026, 6, 1⟩ false 200 .nein = some .nein ∧
     zaunGenuegt ⟨2024, 2, 5⟩ true 200 .nein = none := by
   decide
@@ -286,7 +295,10 @@ example :
     gewahrt { musterMeldung with schadenCent := 10000 } = some .nein ∧
     gewahrt { musterMeldung with form := .ohneNachweis } = some .nein ∧
     gewahrt { musterMeldung with form := .einschreiben } = some .ja ∧
-    gewahrt { musterMeldung with form := .empfangsbestaetigung } = some .ja := by
+    gewahrt { musterMeldung with form := .empfangsbestaetigung } = some .ja ∧
+    gewahrt { musterMeldung with gemeldet := ⟨2026, 6, 1⟩ } = some .ja ∧
+    gewahrt { musterMeldung with gemeldet := ⟨2026, 5, 31⟩ } = none ∧
+    gewahrt { musterMeldung with kenntnis := ⟨2026, 5, 31⟩ } = none := by
   decide +kernel
 
 /-- Die Fassungen: Untergrenze und sonstiger Nachweis erst ab dem 6. Februar 2024. -/
@@ -304,9 +316,9 @@ example :
 
 /-- Anwendung der beiden Meldesätze. -/
 example : gewahrt { musterMeldung with schadenCent := 10000 } = some .nein :=
-  bagatellgrenze _ (by decide) (by decide) (by decide)
+  bagatellgrenze _ (by decide) (by decide) (by decide) (by decide) (by decide)
 example : gewahrt { musterMeldung with gemeldet := ⟨2026, 6, 16⟩ } = some .nein :=
-  ohne_meldung_in_zwei_wochen _ (by decide) (by decide +kernel)
+  ohne_meldung_in_zwei_wochen _ (by decide) (by decide) (by decide) (by decide +kernel)
 
 /-- Schiedsrichter, Anerkennung und Rechtsweg. Sechs Monate nach dem 1. Juni 2026 enden am Dienstag, 1. Dezember. -/
 example :
@@ -326,5 +338,9 @@ example : verjaehrt ⟨2026, 6, 1⟩ ⟨2029, 6, 1⟩ = .nein ∧ verjaehrt ⟨2
     verjaehrt ⟨2026, 6, 2⟩ ⟨2029, 6, 2⟩ = .nein ∧ verjaehrt ⟨2026, 6, 2⟩ ⟨2029, 6, 4⟩ = .offen ∧
     verjaehrt ⟨2026, 6, 2⟩ ⟨2029, 6, 5⟩ = .ja := by
   decide +kernel
+
+/-! Grenztage und Zweige. -/
+
+example : zaunGenuegt beginn2024 true 150 .ja = some .ja := by decide +kernel
 
 end AustrianLawLean.StmkJagdG.Wildschaden

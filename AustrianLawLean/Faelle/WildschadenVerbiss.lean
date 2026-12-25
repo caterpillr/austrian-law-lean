@@ -39,12 +39,12 @@ theorem haftung_in_allen_vier :
 /-- Dieselbe Meldung nach sechs Wochen: zu spät in Burgenland und der Steiermark, rechtzeitig in Vorarlberg. -/
 theorem nach_sechs_wochen :
     BgldJagdG.Wildschaden.gewahrt
-      { wald := false, eintritt := schaden, bekannt := schaden, gemeldet := meldung, angabenUndNachweis := true,
-        entschuldigt := .nein } = some .nein ∧
+      { wald := false, eintritt := schaden, bekannt := schaden, gemeldet := meldung, nachweislich := true,
+        angaben := true, entschuldigt := .nein } = some .nein ∧
     StmkJagdG.Wildschaden.gewahrt
       { schadenstag := schaden, kenntnis := schaden, gemeldet := meldung, form := .sonstigerNachweis,
         schadenCent := 200000 } = some .nein ∧
-    VbgJagdG.Wildschaden.meldungRechtzeitig schaden meldung true = .ja := by
+    VbgJagdG.Wildschaden.meldungRechtzeitig schaden meldung true = some .ja := by
   decide +kernel
 
 end AustrianLawLean.Faelle.WildschadenVerbiss

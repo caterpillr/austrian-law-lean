@@ -121,7 +121,8 @@ def wertgesichertCent (bisher alt neu : Nat) : Option Nat :=
 
 /-! ## § 4 Abs 5: Wahljahr -/
 
-/-- Fassungen der §§ 4 Abs 5, 6, 7, 14 in der hier gerechneten Gestalt: seit dem 1. Jänner 2013. -/
+/-- §§ 6, 7 und 14 in der hier gerechneten Gestalt: seit dem 1. Jänner 2013 (§ 16 Abs 1). § 4 Abs 5 nennt § 16 nicht; die
+Grenze 2013 ist für ihn eine vorsichtige Annahme. -/
 def geltungsbeginn : Datum := ⟨2013, 1, 1⟩
 
 /-- § 3 Abs 3 mit § 4 Abs 5: der Mandatsstand, der der am `faellig` fälligen Rate zugrunde liegt. -/

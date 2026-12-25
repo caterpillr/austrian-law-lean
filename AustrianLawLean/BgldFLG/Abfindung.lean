@@ -69,8 +69,8 @@ Abweichung. Zu §§ 15, 20, 22, 26 Abs 5 und 6, 27b und 29 ist keine eigene Abfr
 * **Zehn Jahre:** Die Umwidmung liegt „innerhalb von zehn Jahren“, wenn sie spätestens am zehnten Jahrestag der Anordnung
   in Kraft ist.
 
-* **COVID-19 2020:** Berührt eine Frist die Zeit vom 22. März bis 30. April 2020, rechnet das Modell sie nicht (`none` oder
-  `offen`).
+* **COVID-19 2020 (Lesart):** Berührt eine Frist die Zeit vom 22. März bis 30. April 2020, rechnet das Modell zwei Enden
+  (ungehemmt und neu ab 1. Mai 2020) und antwortet dazwischen `offen` (Grundlagen im Kopf von `Flurverfassung.Fristen`).
 
 ## Befunde
 
@@ -150,15 +150,13 @@ def verhaeltnisOk (stichtag : Datum) (flaecheAlt wertAlt flaecheNeu wertNeu : Na
 /-! ## § 15 und § 22: Anträge binnen zwei Monaten -/
 
 /-- § 15 Abs 2: Antrag auf Neubewertung wegen Elementarereignissen binnen zwei Monaten nach der Übernahme. -/
-def neubewertungRechtzeitig (uebernahme antrag : Datum) : Option Bool :=
-  if gilt ⟨1970, 10, 22⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
-    antragRechtzeitig uebernahme antrag else none
+def neubewertungRechtzeitig (uebernahme antrag : Datum) : Option Wertung :=
+  if gilt ⟨1970, 10, 22⟩ uebernahme then antragRechtzeitig uebernahme antrag else none
 
 /-- § 22 Abs 4: Parteianträge auf Geldausgleich (Gegenstände) binnen zwei Monaten nach dem angeordneten Zeitpunkt der
 Übernahme. -/
-def parteiantragRechtzeitig (uebernahme antrag : Datum) : Option Bool :=
-  if gilt ⟨1996, 7, 9⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
-    antragRechtzeitig uebernahme antrag else none
+def parteiantragRechtzeitig (uebernahme antrag : Datum) : Option Wertung :=
+  if gilt ⟨1996, 7, 9⟩ uebernahme then antragRechtzeitig uebernahme antrag else none
 
 /-! ## § 26: vorläufige Übernahme und Wertausgleich -/
 
@@ -213,14 +211,15 @@ def umwidmungImZeitraum (beginn umwidmung : Datum) : Bool :=
 
 /-- § 26 Abs 5 und 6: Wertausgleich in Cent: Werterhöhung je Quadratmeter mal der umgewidmeten Fläche, auf der die
 Alteigentümerin oder der Alteigentümer nicht abgefunden wurde; bei verspätetem Antrag oder Umwidmung außerhalb der zehn Jahre
-null. `none` für eine Umwidmung vor dem 1. Jänner 2014. Ein Antrag vor der Umwidmung ergibt `none`, ebenso ein nach dem rechnerischen Ende gestellter, wenn die Frist die Aussetzung
-2020 berührt. -/
+null. `none` für eine Umwidmung vor dem 1. Jänner 2014, für einen Antrag vor der Umwidmung und dann, wenn wegen der Regeln des
+Jahres 2020 offen ist, ob der Antrag rechtzeitig war. -/
 def wertausgleich (beginn umwidmung antrag : Datum) (erhoehungJeM2 flaeche dortAbgefunden : Nat) : Option Nat :=
   if !gilt ⟨2014, 1, 1⟩ umwidmung || Datum.lt antrag umwidmung then none
-  else if umwidmungImZeitraum beginn umwidmung && Datum.le antrag (fristendeAvg33 (umwidmung.plusJahre 3)) then
-    some (erhoehungJeM2 * (flaeche - dortAbgefunden))
-  else if umwidmungImZeitraum beginn umwidmung && aussetzung2020 umwidmung (fristendeAvg33 (umwidmung.plusJahre 3)) then none
-  else some 0
+  else if !umwidmungImZeitraum beginn umwidmung then some 0
+  else match (mitCovid2020 umwidmung fun u => .am (fristendeAvg33 (u.plusJahre 3)).toTag).rechtzeitig antrag.toTag with
+    | .ja => some (erhoehungJeM2 * (flaeche - dortAbgefunden))
+    | .nein => some 0
+    | .offen => none
 
 /-- Wurde die Alteigentümerin oder der Alteigentümer auf der ganzen umgewidmeten Fläche abgefunden, gibt es keinen
 Wertausgleich: nie ein positiver Betrag, für alle Tage und Beträge. -/
@@ -230,10 +229,11 @@ theorem abgefunden_kein_ausgleich (b u a : Datum) (j f d x : Nat) (h : f ≤ d) 
   split at hx
   · simp at hx
   · split at hx
-    · simp [Nat.sub_eq_zero_of_le h] at hx; exact hx.symm
+    · simpa using hx.symm
     · split at hx
-      · simp at hx
+      · simp [Nat.sub_eq_zero_of_le h] at hx; exact hx.symm
       · simpa using hx.symm
+      · simp at hx
 
 example : wertausgleich ⟨2016, 3, 1⟩ ⟨2024, 1, 15⟩ ⟨2025, 1, 15⟩ 500 1000 1000 = some 0 := by decide +kernel
 
@@ -243,7 +243,9 @@ example :
     wertausgleich ⟨2016, 3, 1⟩ ⟨2024, 1, 15⟩ ⟨2027, 1, 15⟩ 500 1000 400 = some 300000 ∧
     wertausgleich ⟨2016, 3, 1⟩ ⟨2024, 1, 15⟩ ⟨2027, 1, 16⟩ 500 1000 400 = some 0 ∧
     wertausgleich ⟨2010, 1, 4⟩ ⟨2013, 12, 31⟩ ⟨2016, 1, 4⟩ 500 1000 400 = none ∧
-    wertausgleich ⟨2016, 3, 1⟩ ⟨2017, 4, 18⟩ ⟨2020, 6, 1⟩ 500 1000 400 = none := by decide +kernel
+    wertausgleich ⟨2016, 3, 1⟩ ⟨2017, 4, 18⟩ ⟨2020, 4, 20⟩ 500 1000 400 = some 300000 ∧
+    wertausgleich ⟨2016, 3, 1⟩ ⟨2017, 4, 18⟩ ⟨2020, 6, 1⟩ 500 1000 400 = none ∧
+    wertausgleich ⟨2016, 3, 1⟩ ⟨2017, 4, 18⟩ ⟨2023, 5, 3⟩ 500 1000 400 = some 0 := by decide +kernel
 
 /-! ## § 27b: Schadenersatz -/
 
@@ -252,10 +254,7 @@ Zusammenlegungsplanes. `none` bei Rechtskraft vor dem 1. Jänner 2014. -/
 def schadenersatz (gesetzwidrig : Wertung) (rechtskraft beschwerde : Datum) : Option Wertung :=
   if !gilt ⟨2014, 1, 1⟩ rechtskraft then none
   else if gesetzwidrig == .nein then some .nein
-  else if aussetzung2020 rechtskraft (vierWochenEnde rechtskraft) then some .offen
-  else if Datum.lt beschwerde rechtskraft then some .offen
-  else if Datum.le beschwerde (vierWochenEnde rechtskraft) then some gesetzwidrig
-  else some .nein
+  else some (gesetzwidrig.und (if Datum.lt beschwerde rechtskraft then .offen else vierWochenRechtzeitig rechtskraft beschwerde))
 
 /-- Nach der Frist kein Ersatz, auch wenn die Abfindung sicher gesetzwidrig war: Rechtskraft 1. Juni 2026 (Montag), Ende am
 29. Juni 2026. -/
@@ -269,8 +268,7 @@ theorem schadenersatz_nach_frist :
 /-- § 29 Abs 2 und 4: Frist zur Kündigung ab Rechtskraft des Bescheides (Pacht drei Monate, Miete ein Monat). `none` vor dem
 8. September 1979. -/
 def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option Wertung :=
-  if gilt ⟨1979, 9, 8⟩ rechtskraft && !aussetzung2020 rechtskraft
-      (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 (rechtskraft.plusMonate (if miete then 1 else 3))) then
+  if gilt ⟨1979, 9, 8⟩ rechtskraft then
     some (if Datum.lt kuendigung rechtskraft then .offen
       else kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
 
@@ -292,8 +290,10 @@ theorem kuendigung_frist_unterschied :
 example : uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with planErlassen := false } = .nein ∧
     uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with vorRechtskraftDesPlanes := false } = .nein := by decide
 
-/-- Rechtskraft 21. 12. 2019: das Ende rückt in die Aussetzung 2020, die nicht gerechnet wird. -/
-example : kuendigungsfrist false ⟨2019, 12, 21⟩ ⟨2020, 3, 24⟩ = none := by decide +kernel
+/-- Rechtskraft 21. 12. 2019: das Ende rückt in die Aussetzung 2020; ob der 24. März noch reicht, ist offen. -/
+example : kuendigungsfrist false ⟨2019, 12, 21⟩ ⟨2020, 3, 23⟩ = some .ja ∧
+    kuendigungsfrist false ⟨2019, 12, 21⟩ ⟨2020, 3, 24⟩ = some .offen ∧
+    kuendigungsfrist false ⟨2019, 12, 21⟩ ⟨2020, 8, 4⟩ = some .nein := by decide +kernel
 
 /-- Eine einzige Miteigentümerin genügt für die Aufteilung (§ 20 Abs 5). -/
 theorem aufteilung_ein_antrag_bgld : aufzuteilen ⟨2026, 12, 25⟩ .ja 1 = .ja ∧ aufzuteilen ⟨2026, 12, 25⟩ .ja 0 = .nein ∧
@@ -316,7 +316,27 @@ example : unterschiedOk ⟨2026, 12, 25⟩ 1000000 1050000 = .ja ∧ unterschied
     verhaeltnisOk ⟨2026, 12, 25⟩ 1000 100 1200 100 .ja = some .ja ∧ verhaeltnisOk ⟨1996, 7, 8⟩ 1000 100 1200 100 .ja = none := by
   decide
 
-example : neubewertungRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 7⟩ = some true ∧ parteiantragRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 8⟩ = some false := by
+example : neubewertungRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 7⟩ = some .ja ∧ parteiantragRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 8⟩ = some .nein := by
   decide +kernel
+
+/-! Grenztage und Zweige. -/
+
+example : aufzuteilen ⟨2014, 1, 1⟩ .ja 1 = .ja ∧ aufzuteilen ⟨2013, 12, 31⟩ .ja 1 = .offen := by decide
+example : uebernahmeZulaessig ⟨2014, 1, 1⟩ musterUebernahme = .ja ∧ uebernahmeZulaessig ⟨2013, 12, 31⟩ musterUebernahme = .offen := by
+  decide
+example : neubewertungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = some .nein := by decide +kernel
+example :
+    wertausgleich ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ 500 1000 400 = some 300000 ∧
+      wertausgleich ⟨2013, 1, 1⟩ ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ 500 1000 400 = none := by decide +kernel
+
+example :
+    schadenersatz .ja ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ = some .ja ∧ schadenersatz .ja ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = none ∧
+      schadenersatz .ja ⟨2026, 6, 1⟩ ⟨2026, 5, 29⟩ = some .offen ∧ schadenersatz .nein ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = some .nein ∧
+      schadenersatz .offen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = some .offen := by decide +kernel
+
+example :
+    kuendigungsfrist false ⟨1979, 9, 8⟩ ⟨1979, 9, 8⟩ = some .offen ∧ kuendigungsfrist false ⟨1979, 9, 7⟩ ⟨1979, 9, 8⟩ = none ∧
+      kuendigungsfrist false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧ kuendigungsfrist false ⟨2026, 3, 2⟩ ⟨2026, 2, 27⟩ = some .offen ∧
+      kuendigungsfrist true ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.BgldFLG.Abfindung

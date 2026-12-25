@@ -43,10 +43,17 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Bgld §105"` und `§112`, Jus
 * LVwG Burgenland E 025/10/2021.012/009 vom 24. März 2022 (`ECLI:AT:LVWGBU:2022:E.025.10.2021.012.009`): »Die im Bgld. JagdG
   vorgesehenen Fristen zur Geltendmachung von Jagd- und Wildschäden sind keine Ordnungsfristen«.
 * LVwG Burgenland E 025/15/2024.003/002 vom 29. Mai 2024 (`ECLI:AT:LVWGBU:2024:E.025.15.2024.003.002`): Eine Eingabe an die Behörde binnen
-  sechs Monaten ohne die Angaben und den Nachweis des § 112 Abs 1 wahrte den Anspruch nicht (nur im Entscheidungstext).
+  sechs Monaten ohne die Angaben und den Nachweis des § 112 Abs 1 wahrte den Anspruch nicht (nur im Entscheidungstext). Dort fehlten
+  beides, die Angaben und der Nachweis.
+* LVwG Burgenland E 025/10/2021.012/009 und E 025/15/2025.003/018 (21. Mai 2026) zählen im Entscheidungstext die Grundstücksnummern
+  und das Schadensausmaß zu den ‚Mindestvoraussetzungen einer Wildschadensmeldung‘, ‚soll der Anspruch nicht verlustig gehen‘.
 
 ## Befunde
 
+* **Fehlen nur die Angaben, bleibt es offen:** § 112 Abs 1 Satz 2 verlangt die Angaben, nennt aber keine Rechtsfolge; die
+  Verlustfolge des Abs 3 knüpft an die Geltendmachung ‚nach Abs. 1 und 2‘. **Lesart:** Das LVwG Burgenland zählt die Angaben zu den
+  Mindestvoraussetzungen (siehe Rechtsprechung); das Modell gibt `offen`. Fehlt der Nachweis (Satz 1), ist die Meldung nicht
+  wirksam, außer bei Verhinderung.
 * **Nach zwei Wochen, bei Wald nach vier, ist der Anspruch weg, außer bei Verhinderung:** Die Meldefrist ist eine
   Ausschlussfrist. Ohne unvorhergesehenes oder unabwendbares Ereignis ohne eigenes Verschulden erlischt der Anspruch.
 * **Sechs oder zwölf Monate ohne Nachsicht:** Nach der Höchstfrist hilft auch eine Verhinderung nicht.
@@ -237,21 +244,24 @@ structure Meldung where
   bekannt : Datum
   /-- Tag der Geltendmachung. -/
   gemeldet : Datum
-  /-- § 112 Abs 1: nachweislich, mit Grundstücksnummern, Verursacher und Schadensausmaß. -/
-  angabenUndNachweis : Bool
+  /-- § 112 Abs 1 Satz 1: nachweislich geltend gemacht. -/
+  nachweislich : Bool
+  /-- § 112 Abs 1 Satz 2: mit Grundstücksnummern, Verursacher und Schadensausmaß. -/
+  angaben : Bool
   /-- § 112 Abs 3 Satz 1: durch ein unvorhergesehenes oder unabwendbares Ereignis ohne eigenes Verschulden gehindert. -/
   entschuldigt : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 112 Abs 1 und 3: Bleibt der Anspruch trotz des Zeitpunkts der Meldung erhalten? `none` vor dem 1. Mai 2017. Eine Meldung
-    ohne die Angaben oder den Nachweis wahrt nichts; nach der Höchstfrist hilft keine Entschuldigung; dazwischen entscheidet die
-    Meldefrist oder die Verhinderung. -/
+/-- § 112 Abs 1 und 3: Bleibt der Anspruch trotz des Zeitpunkts der Meldung erhalten? `none` vor dem 1. Mai 2017 und bei
+    unmöglichen Daten (bekannt vor Eintritt, gemeldet vor Kenntnis). Nach der Höchstfrist hilft keine Entschuldigung; dazwischen
+    entscheidet die nachweisliche Meldung in der Meldefrist oder die Verhinderung. Fehlen nur die Angaben (Abs 1 Satz 2), ist
+    ein sonst gewahrter Anspruch `offen`. -/
 def gewahrt (m : Meldung) : Option Wertung :=
-  if Datum.lt m.eintritt geltungsbeginn then none
+  if Datum.lt m.eintritt geltungsbeginn || Datum.lt m.bekannt m.eintritt || Datum.lt m.gemeldet m.bekannt then none
   else some <|
-    if !m.angabenUndNachweis then .nein
-    else (bisHoechst (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet).und
-      ((bis (m.bekannt.plusTage (meldefristTage m.wald)) m.gemeldet).oder m.entschuldigt)
+    ((bisHoechst (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet).und
+      (((Wertung.ofBool m.nachweislich).und (bis (m.bekannt.plusTage (meldefristTage m.wald)) m.gemeldet)).oder m.entschuldigt)).und
+      (if m.angaben then .ja else .offen)
 
 /-- § 112 Abs 2 Satz 1: Besteht kein Einvernehmen, ist binnen zwei Wochen ein Schlichtungsorgan zu verständigen. Auch hier erlischt nach § 112 Abs 3 Satz 1 bei Versäumung der Anspruch, außer die Frist wurde unverschuldet versäumt; das prüft die Funktion nicht. -/
 def schlichterRechtzeitig (keinEinvernehmenSeit verstaendigt : Datum) : Wertung :=
@@ -267,21 +277,22 @@ def ernteanzeigeRechtzeitig (ernte verstaendigt : Datum) : Wertung :=
 
 /-- Eine verspätete Meldung ohne Entschuldigung wahrt den Anspruch nicht (ausgewiesen: entfaltet die Definition). -/
 theorem versaeumte_meldung_ohne_entschuldigung (m : Meldung) (h : Datum.lt m.eintritt geltungsbeginn = false)
+    (hb : Datum.lt m.bekannt m.eintritt = false) (hg : Datum.lt m.gemeldet m.bekannt = false)
     (hs : bis (m.bekannt.plusTage (meldefristTage m.wald)) m.gemeldet = .nein) (he : m.entschuldigt = .nein) :
     gewahrt m = some .nein := by
   unfold gewahrt
-  simp only [h, hs, he, Bool.false_eq_true, ↓reduceIte, Option.some.injEq]
-  split
-  · rfl
-  · cases bisHoechst (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet <;> rfl
+  simp only [h, hb, hg, hs, he, Bool.false_eq_true, ↓reduceIte, Bool.or_self, Option.some.injEq]
+  cases bisHoechst (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet <;> cases m.nachweislich <;>
+    cases m.angaben <;> rfl
 
 /-- Nach Ablauf der Höchstfrist ist der Anspruch verloren, auch bei Verhinderung (ausgewiesen: entfaltet die Definition). -/
 theorem nach_hoechstfrist_nie (m : Meldung) (h : Datum.lt m.eintritt geltungsbeginn = false)
+    (hb : Datum.lt m.bekannt m.eintritt = false) (hg : Datum.lt m.gemeldet m.bekannt = false)
     (hh : bisHoechst (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet = .nein) :
     gewahrt m = some .nein := by
   unfold gewahrt
-  simp only [h, hh, Bool.false_eq_true, ↓reduceIte, Option.some.injEq]
-  split <;> rfl
+  simp only [h, hb, hg, hh, Bool.false_eq_true, ↓reduceIte, Bool.or_self, Option.some.injEq]
+  cases m.angaben <;> rfl
 
 /-- Die Kürzung erhöht keinen Anspruch. -/
 theorem aliquot_le_eigen (grenze summe eigen : Nat) : aliquot grenze summe eigen ≤ eigen := by
@@ -401,8 +412,8 @@ example : aliquot 1500000 2000000 1000000 ≤ 1000000 := aliquot_le_eigen _ _ _
 
 /-- Feldschaden, eingetreten und bekannt am Montag, 1. Juni 2026: Die zwei Wochen enden am Montag, 15. Juni. -/
 def musterMeldung : Meldung :=
-  { wald := false, eintritt := ⟨2026, 6, 1⟩, bekannt := ⟨2026, 6, 1⟩, gemeldet := ⟨2026, 6, 15⟩, angabenUndNachweis := true,
-    entschuldigt := .nein }
+  { wald := false, eintritt := ⟨2026, 6, 1⟩, bekannt := ⟨2026, 6, 1⟩, gemeldet := ⟨2026, 6, 15⟩, nachweislich := true,
+    angaben := true, entschuldigt := .nein }
 
 example :
     gewahrt musterMeldung = some .ja ∧
@@ -411,7 +422,14 @@ example :
     gewahrt { musterMeldung with gemeldet := ⟨2026, 6, 16⟩, entschuldigt := .offen } = some .offen ∧
     gewahrt { musterMeldung with wald := true, gemeldet := ⟨2026, 6, 29⟩ } = some .ja ∧
     gewahrt { musterMeldung with wald := true, gemeldet := ⟨2026, 6, 30⟩ } = some .nein ∧
-    gewahrt { musterMeldung with angabenUndNachweis := false } = some .nein ∧
+    gewahrt { musterMeldung with angaben := false } = some .offen ∧
+    gewahrt { musterMeldung with nachweislich := false } = some .nein ∧
+    gewahrt { musterMeldung with nachweislich := false, entschuldigt := .offen } = some .offen ∧
+    gewahrt { musterMeldung with nachweislich := false, angaben := false } = some .nein ∧
+    gewahrt { musterMeldung with angaben := false, gemeldet := ⟨2026, 6, 16⟩ } = some .nein ∧
+    gewahrt { musterMeldung with gemeldet := ⟨2026, 6, 1⟩ } = some .ja ∧
+    gewahrt { musterMeldung with gemeldet := ⟨2026, 5, 31⟩ } = none ∧
+    gewahrt { musterMeldung with bekannt := ⟨2026, 5, 31⟩ } = none ∧
     gewahrt { musterMeldung with eintritt := ⟨2017, 4, 30⟩ } = none := by
   decide +kernel
 
@@ -426,9 +444,9 @@ example :
 
 /-- Anwendung der beiden Fristsätze. -/
 example : gewahrt { musterMeldung with gemeldet := ⟨2026, 6, 16⟩ } = some .nein :=
-  versaeumte_meldung_ohne_entschuldigung _ (by decide) (by decide +kernel) rfl
+  versaeumte_meldung_ohne_entschuldigung _ (by decide) (by decide) (by decide) (by decide +kernel) rfl
 example : gewahrt { spaeteKenntnis with gemeldet := ⟨2026, 12, 2⟩, entschuldigt := .ja } = some .nein :=
-  nach_hoechstfrist_nie _ (by decide) (by decide +kernel)
+  nach_hoechstfrist_nie _ (by decide) (by decide) (by decide) (by decide +kernel)
 
 /-- Schaden am Freitag, 29. Mai 2026: Sechs Monate enden am Sonntag, 29. November; ob bis Montag, 30. November, ist offen. -/
 example :

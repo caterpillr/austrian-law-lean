@@ -38,8 +38,11 @@ Jagdgesetz Schalenwild‘: 0 Treffer), 25. Dezember 2026. Keine zitiert.
   durch Hasen und Dachse an Feldfrüchten.
 * **Folge der versäumten drei Monate offen:** § 60 Abs 1 nennt eine Frist, aber keine Rechtsfolge; `meldungRechtzeitig` sagt nur,
   ob sie eingehalten ist.
+* **Antrag auf Schlichtung bei der Behörde (`vbg_antrag_weihnachten`):** Ob ein Ende an einem freien Tag nach § 33 Abs 2 AVG
+  oder nach Art 5 EuFrÜb rückt, ist offen (**Lesart**); am 24. Dezember gehen die beiden auseinander.
 * **Schweigen ist Zustimmung:** Teilt niemand binnen eines Monats nach seinem Erhalt des Gutachtens mit, dass
-  er mit der Schadenshöhe nicht einverstanden ist, gilt der Vergleich als geschlossen.
+  er mit der Schadenshöhe nicht einverstanden ist, gilt der Vergleich als geschlossen. Vor Ablauf der Monate ohne Widerspruch
+  bleibt es offen.
 
 ## Nicht modelliert
 
@@ -63,7 +66,7 @@ namespace AustrianLawLean.VbgJagdG.Wildschaden
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion Ende)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion Ende rechtzeitigAvgOderArt5)
 
 /-- Beginn der modellierten Fassung. -/
 def geltungsbeginn : Datum := ⟨2008, 10, 1⟩
@@ -146,12 +149,17 @@ def bisHoechst (ende tag : Datum) : Wertung :=
   if ende.jahr < 2000 || tag.jahr < 2000 then .offen
   else (Ende.aus ende.toTag (Fristfunktion.zivilrecht.ende argKalender ende.toTag).spaet).rechtzeitig tag.toTag
 
-/-- § 60 Abs 1: schriftlich binnen drei Monaten ab Kenntnis. Die Rechtsfolge einer Versäumung nennt der Text nicht. -/
-def meldungRechtzeitig (kenntnis gemeldet : Datum) (schriftlich : Bool) : Wertung :=
-  if !schriftlich then .nein else bis (kenntnis.plusMonate 3) gemeldet
+/-- § 60 Abs 1: schriftlich binnen drei Monaten ab Kenntnis. Die Rechtsfolge einer Versäumung nennt der Text nicht. `none`:
+    Meldung vor der Kenntnis. -/
+def meldungRechtzeitig (kenntnis gemeldet : Datum) (schriftlich : Bool) : Option Wertung :=
+  if Datum.lt gemeldet kenntnis then none
+  else some (if !schriftlich then .nein else bis (kenntnis.plusMonate 3) gemeldet)
 
-/-- § 60 Abs 3 Satz 1: Antrag auf Schlichtung bei der Behörde binnen vier Monaten ab Kenntnis. -/
-def antragRechtzeitig (kenntnis beantragt : Datum) : Wertung := bis (kenntnis.plusMonate 4) beantragt
+/-- § 60 Abs 3 Satz 1: Antrag auf Schlichtung bei der Behörde binnen vier Monaten ab Kenntnis. Ob das Ende nach § 33 Abs 2 AVG
+    oder Art 5 EuFrÜb rückt, ist offen (dazwischen `offen`). `none`: Antrag vor der Kenntnis. -/
+def antragRechtzeitig (kenntnis beantragt : Datum) : Option Wertung :=
+  if Datum.lt beantragt kenntnis then none
+  else some (if kenntnis.jahr < 2000 then .offen else rechtzeitigAvgOderArt5 (kenntnis.plusMonate 4) beantragt)
 
 /-- § 60 Abs 3 vorletzter Satz: den Schlichter spätestens eine Woche vor dem Erntetag verständigen (rückwärts; fällt das Ende auf
     einen freien Tag, offen). -/
@@ -160,10 +168,11 @@ def ernteanzeigeRechtzeitig (ernte verstaendigt : Datum) : Wertung :=
   else (Fristfunktion.rueckwaerts.ende argKalender (ernte.toTag - 7)).rechtzeitig verstaendigt.toTag
 
 /-- § 60 Abs 4: Gilt eine Seite am Tag `heute` durch Schweigen als zustimmend? `erhalten`: ihr Empfang des Gutachtens;
-    `widerspruch`: der Tag, an dem sie dem Schlichter mitgeteilt hat, nicht einverstanden zu sein (`none`: keine Mitteilung). Vor
-    Ablauf ihres Monats ist das `nein`. -/
+    `widerspruch`: der Tag, an dem sie dem Schlichter mitgeteilt hat, nicht einverstanden zu sein (`none`: keine Mitteilung). Ein
+    Widerspruch im Monat schließt die Zustimmung aus. Vor Ablauf des Monats ohne Widerspruch ist es `offen`: Der Text regelt
+    nur das Schweigen, nicht eine ausdrückliche Zustimmung. -/
 def zugestimmt (erhalten heute : Datum) (widerspruch : Option Datum) : Wertung :=
-  let abgelaufen := (bis (erhalten.plusMonate 1) heute).nicht
+  let abgelaufen := (bis (erhalten.plusMonate 1) heute).nicht.oder .offen
   match widerspruch with
   | none => abgelaufen
   | some w => abgelaufen.und (bis (erhalten.plusMonate 1) w).nicht
@@ -243,11 +252,20 @@ example :
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gartenOderBaumschule := true } = some .offen := by
   decide
 
+/-- Kenntnis am 24. August 2026: vier Monate enden am Donnerstag, 24. Dezember. Nach Art 5 EuFrÜb ist der 28. zu spät, nach
+    § 33 Abs 2 AVG noch rechtzeitig: offen; am 29. Dezember verspätet. -/
+theorem vbg_antrag_weihnachten :
+    antragRechtzeitig ⟨2026, 8, 24⟩ ⟨2026, 12, 24⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 8, 24⟩ ⟨2026, 12, 28⟩ = some .offen ∧
+    antragRechtzeitig ⟨2026, 8, 24⟩ ⟨2026, 12, 29⟩ = some .nein := by
+  decide +kernel
+
 /-- Kenntnis am Montag, 1. Juni 2026: drei Monate bis Dienstag, 1. September, vier Monate bis Donnerstag, 1. Oktober. -/
 example :
-    meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ true = .ja ∧ meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 2⟩ true = .nein ∧
-    meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false = .nein ∧
-    antragRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 10, 1⟩ = .ja ∧ antragRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 10, 2⟩ = .nein ∧
+    meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ true = some .ja ∧ meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 2⟩ true = some .nein ∧
+    meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false = some .nein ∧
+    meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ true = some .ja ∧ meldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ true = none ∧
+    antragRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 10, 1⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 10, 2⟩ = some .nein ∧
+    antragRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = none ∧
     ernteanzeigeRechtzeitig ⟨2026, 9, 20⟩ ⟨2026, 9, 12⟩ = .ja ∧
     ernteanzeigeRechtzeitig ⟨2026, 9, 20⟩ ⟨2026, 9, 13⟩ = .offen := by
   decide +kernel
@@ -255,9 +273,10 @@ example :
 /-- Beide erhalten das Gutachten am 1. Juni 2026: Der Monat endet am Mittwoch, 1. Juli. Erhält die Jagdseite es erst am
     10. Juni, läuft ihr Monat bis Freitag, 10. Juli. -/
 example :
-    vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none none = .nein ∧
+    vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none none = .offen ∧
+    vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ (some ⟨2026, 6, 10⟩) none = .nein ∧
     vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none none = .ja ∧
-    vergleich ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none none = .nein ∧
+    vergleich ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none none = .offen ∧
     vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ (some ⟨2026, 7, 1⟩) none = .nein ∧
     vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none (some ⟨2026, 7, 1⟩) = .nein ∧
     vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none (some ⟨2026, 7, 2⟩) = .ja := by
@@ -289,5 +308,15 @@ example :
 
 example : rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2029, 6, 2⟩ .verneint = .nein :=
   rechtsweg_nie_nach_drei_jahren _ _ _ _ (by decide +kernel)
+
+/-! Grenztage und Zweige. -/
+
+example : antragRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = some .offen ∧ antragRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 3⟩ = some .ja := by
+  decide +kernel
+
+/-! Ende an einem Samstag: Meldung und Widerspruch am folgenden Montag sind noch in der Frist. -/
+
+example : meldungRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 8, 3⟩ true = some .ja ∧
+    zugestimmt ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 8, 3⟩) = .nein := by decide +kernel
 
 end AustrianLawLean.VbgJagdG.Wildschaden

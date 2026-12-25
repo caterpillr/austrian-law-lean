@@ -114,9 +114,9 @@ def abrechnung (erhalten neu : Nat) (weiterGefoerdert : Bool) : Uebergenuss :=
   else .keiner
 
 /-- § 6 Abs 1: Abgeordnete, die im Monat `monat` noch für den Sockelbetrag zählen; `austritte` sind die Austrittsmonate
-(`m < monat` heißt, der Austritt wirkt: ab dem folgenden Monat). -/
-def sockelAbgeordnete (mandate : Nat) (austritte : List Nat) (monat : Nat) : Nat :=
-  mandate - (austritte.filter (fun m => decide (m < monat))).length
+(`m < monat` heißt, der Austritt wirkt: ab dem folgenden Monat). `none`: mehr Austritte als Mandate. -/
+def sockelAbgeordnete (mandate : Nat) (austritte : List Nat) (monat : Nat) : Option Nat :=
+  if mandate < austritte.length then none else some (mandate - (austritte.filter (fun m => decide (m < monat))).length)
 
 /-! ## § 7 Abs 2 Fraktionenförderung -/
 
@@ -196,7 +196,8 @@ theorem vbgAbrechnung :
 
 /-- § 6 Abs 1: ein Austritt im März zählt bis einschließlich März, ab April nicht mehr (Sockel ab drei Abgeordneten). -/
 theorem vbgSockelmonat :
-    sockelAbgeordnete 3 [3] 3 = 3 ∧ sockelAbgeordnete 3 [3] 4 = 2 := by
+    sockelAbgeordnete 3 [3] 3 = some 3 ∧ sockelAbgeordnete 3 [3] 4 = some 2 ∧
+    sockelAbgeordnete 1 [3] 4 = some 0 ∧ sockelAbgeordnete 1 [3, 5] 4 = none := by
   decide
 
 /-- § 7 Abs 2: Sprung von zwei auf drei Mitglieder (54 % auf 360 % in der Regierung). -/

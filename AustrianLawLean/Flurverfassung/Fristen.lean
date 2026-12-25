@@ -14,6 +14,20 @@ Wortlaut und die Fassungsdaten stehen in den Modulen der Länder (`AustrianLawLe
 
 Dieser Baustein hat keinen eigenen Geltungsbeginn; die Module der Länder prüfen den Stichtag, bevor sie ihn aufrufen.
 
+## COVID-19 2020
+
+Gelesen am 25. Dezember 2026 (RIS, Fassung vom 1. Mai 2020): § 1 Abs 1, § 2 Abs 1 und § 6 Abs 1 COVID-19-VwBG (`NOR40222502`,
+`NOR40222503`, `NOR40221452`) und § 2 1. COVID-19-JuBG (`NOR40221458`).
+
+* **§ 1 Abs 1 COVID-19-VwBG:** In anhängigen Verwaltungsverfahren werden Fristen „bis zum Ablauf des 30. April 2020
+  unterbrochen. Sie beginnen neu zu laufen.“ § 6 Abs 1 wendet das auf die Verwaltungsgerichte an, soweit auch das AVG gilt.
+* **§ 2 Abs 1 COVID-19-VwBG:** Die Zeit vom 22. März bis 30. April 2020 wird in Fristen für verfahrenseinleitende Anträge und in
+  Verjährungsfristen nicht eingerechnet. § 2 1. COVID-19-JuBG hemmt nur, was bei einem Gericht zu erheben ist.
+
+**Lesart:** Welche Regel eine der Fristen hier trifft, ist offen (auch, ob ein Begehren zwischen Privaten überhaupt gehemmt ist).
+Das Modell rechnet darum beide Enden: das ungehemmte (frühestes denkbares Ende) und die neu ab dem 1. Mai 2020 laufende Frist
+(spätestes). Davor `ja`, danach `nein`, dazwischen `offen`.
+
 ## Lesarten
 
 * **Anträge bei der Agrarbehörde und Beschwerde (Lesart):** Das Ende rückt nach § 33 Abs 2 AVG auf den nächsten Werktag. Die
@@ -26,8 +40,8 @@ Dieser Baustein hat keinen eigenen Geltungsbeginn; die Module der Länder prüfe
 * **„Binnen“ Monaten und Wochen:** Die Monatsfrist endet am Tag mit derselben Zahl (§ 32 Abs 2 AVG), bei fehlendem Tag am
   Monatsletzten; die Frist von vier Wochen am selben Wochentag.
 
-* **Handlung vor dem Fristbeginn (Lesart):** Ein Antrag oder Begehren vor der Übernahme gilt als rechtzeitig; „binnen zwei
-  Monaten nach“ wird nur als Ende der Frist gelesen.
+* **Handlung vor dem Fristbeginn (Lesart):** Ein Antrag oder Begehren vor der Übernahme gilt als rechtzeitig; ‚binnen zwei
+  Monaten nach‘ wird nur als Ende der Frist gelesen.
 
 ## Befunde
 
@@ -38,8 +52,7 @@ Dieser Baustein hat keinen eigenen Geltungsbeginn; die Module der Länder prüfe
 
 ## Nicht modelliert
 
-* Die Zustellung und die Hemmung von Fristen. Die Aussetzung wegen COVID-19 (22. März bis 30. April 2020) wird nur erkannt
-  (`aussetzung2020`), nicht gerechnet; ihre Rechtsgrundlagen sind nicht gelesen.
+* Die Zustellung und andere Hemmungen. Eine Verlängerung durch Verordnung nach § 5 COVID-19-VwBG ist nicht geprüft.
 * Fristen, die vor dem Jahr 2000 beginnen: Die Tageszählung gilt erst ab 2000 (`zaehlbar`), davor antwortet das Modell nicht.
 * Der Postlauf: Die Eingabe ist der maßgebliche Tag (§ 33 Abs 3 AVG).
 -/
@@ -49,7 +62,7 @@ namespace AustrianLawLean.Flurverfassung.Fristen
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Fristende AustrianLawLean.Grundlagen.Wertung
 
 /-- Ob eine Frist von `beginn` bis `ende` die Zeit vom 22. März bis 30. April 2020 berührt, in der Fristen wegen COVID-19
-unterbrochen oder gehemmt waren. Das Modell rechnet diese Unterbrechung nicht; die Module der Länder antworten dann nicht. -/
+unterbrochen oder gehemmt waren. -/
 def aussetzung2020 (beginn ende : Datum) : Bool := Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
 
 /-- Grenztage der Aussetzung 2020: eine Frist, die am 21. März 2020 endet oder am 1. Mai 2020 beginnt, ist nicht berührt. -/
@@ -60,25 +73,40 @@ theorem flurAussetzung_grenzen :
 /-- Ob die Tageszählung für dieses Datum gilt: ab dem Jahr 2000. Davor rechnet dieser Baustein keine Frist. -/
 def zaehlbar (d : Datum) : Bool := decide (2000 ≤ d.jahr)
 
+/-- Das Ende einer mit `beginn` ausgelösten Frist, deren ungehemmtes Ende `f beginn` ist, mit den COVID-19-Regeln 2020: Berührt
+sie die Aussetzung, liegt das Ende zwischen dem ungehemmten und dem der ab dem 1. Mai 2020 neu laufenden Frist. -/
+def mitCovid2020 (beginn : Datum) (f : Datum → Ende) : Ende :=
+  let e := f beginn
+  if aussetzung2020 beginn (Datum.ofTag e.spaet) then Ende.aus e.frueh (Nat.max e.spaet (f ⟨2020, 5, 1⟩).spaet) else e
+
 /-- Ende der Frist von vier Wochen ab `beginn` (Beschwerde wegen gesetzwidriger Abfindung). -/
 def vierWochenEnde (beginn : Datum) : Datum := fristendeAvg33 (beginn.plusTage 28)
 
 /-- Ende der Frist von zwei Monaten für einen Antrag an die Agrarbehörde (§ 33 Abs 2 AVG). -/
 def antragsfristEnde (uebernahme : Datum) : Datum := fristendeAvg33 (uebernahme.plusMonate 2)
 
-/-- Ob ein am Tag `tag` gestellter Antrag an die Agrarbehörde rechtzeitig ist; `none` für eine Übernahme vor 2000. -/
-def antragRechtzeitig (uebernahme tag : Datum) : Option Bool :=
-  if zaehlbar uebernahme then some (Datum.le tag (antragsfristEnde uebernahme)) else none
+/-- Ob ein am Tag `tag` gestellter Antrag an die Agrarbehörde rechtzeitig ist (2020 siehe `mitCovid2020`); `none` für eine
+Übernahme vor 2000. -/
+def antragRechtzeitig (uebernahme tag : Datum) : Option Wertung :=
+  if zaehlbar uebernahme then
+    some ((mitCovid2020 uebernahme fun b => .am (antragsfristEnde b).toTag).rechtzeitig tag.toTag) else none
+
+/-- Ob eine Beschwerde am Tag `tag` innerhalb der vier Wochen ab der Rechtskraft liegt. -/
+def vierWochenRechtzeitig (rechtskraft tag : Datum) : Wertung :=
+  (mitCovid2020 rechtskraft fun b => .am (vierWochenEnde b).toTag).rechtzeitig tag.toTag
 
 /-- Ob ein Begehren an die frühere Eigentümerin oder den früheren Eigentümer binnen zwei Monaten nach der Übernahme rechtzeitig
 ist: `offen`, wo § 33 Abs 2 AVG und Art 5 EuFrÜb auseinandergehen, und für Tage vor 2000. -/
 def begehrenRechtzeitig (uebernahme tag : Datum) : Wertung :=
-  if zaehlbar uebernahme && zaehlbar tag then rechtzeitigAvgOderArt5 (uebernahme.plusMonate 2) tag else .offen
+  if zaehlbar uebernahme && zaehlbar tag then
+    (mitCovid2020 uebernahme fun b => endeAvgOderArt5 (b.plusMonate 2)).rechtzeitig tag.toTag
+  else .offen
 
 /-- Ob eine Kündigung am Tag `tag` innerhalb der Frist von `monate` Monaten ab der Rechtskraft liegt; `offen` für Tage vor 2000. -/
 def kuendigungRechtzeitig (monate : Nat) (rechtskraft tag : Datum) : Wertung :=
   if zaehlbar rechtskraft && zaehlbar tag then
-    (Regel.zivilrecht.ende (argKalender .offen) (rechtskraft.plusMonate monate).toTag).rechtzeitig tag.toTag
+    (mitCovid2020 rechtskraft fun b => Regel.zivilrecht.ende (argKalender .offen) (b.plusMonate monate).toTag).rechtzeitig
+      tag.toTag
   else .offen
 
 /-- Ende des Vertrages nach der Kündigung: mit dem laufenden Pachtjahr (oder dem sonst maßgebenden Zeitraum) `laufendEnde`,
@@ -114,7 +142,7 @@ theorem ende_naechstes_jahr_offen :
       some (.offen (Datum.toTag ⟨2027, 1, 1⟩) (Datum.toTag ⟨2027, 12, 31⟩)) := by decide +kernel
 
 /-- Vor 2000 wird keine Frist gerechnet. -/
-example : antragRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = none ∧ antragRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 4⟩ = some true ∧
+example : antragRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = none ∧ antragRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 4⟩ = some .ja ∧
     kuendigungRechtzeitig 3 ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = .offen ∧
     vertragsEnde 3 ⟨1999, 12, 31⟩ ⟨2000, 12, 31⟩ none = none ∧ vertragsEnde 3 ⟨2026, 10, 1⟩ ⟨2025, 6, 30⟩ none = none := by decide +kernel
 
@@ -124,10 +152,29 @@ example : antragsfristEnde ⟨2026, 8, 5⟩ = ⟨2026, 10, 5⟩ := by decide +ke
 /-- Zwei Monate nach dem 5. Juli 2026 enden rechnerisch am Samstag, 5. September 2026: Montag, der 7., ist rechtzeitig,
 der 8. nicht. -/
 theorem antragsfrist_wochenende :
-    antragRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 7⟩ = some true ∧ antragRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 8⟩ = some false := by
+    antragRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 7⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 9, 8⟩ = some .nein := by
+  decide +kernel
+
+/-- Übernahme am 3. Februar 2020: Ungehemmt enden die zwei Monate am 3. April, neu ab 1. Mai gerechnet am 1. Juli. Bis
+3. April steht es fest, ab 2. Juli ist es zu spät, dazwischen offen. Wer am 22. März 2020 noch nicht begonnen hatte, ist
+auch bei später Beschwerde beantwortet. -/
+theorem flur_covid2020_beide_enden :
+    antragRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 2, 10⟩ = some .ja ∧ antragRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 4, 3⟩ = some .ja ∧
+    antragRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 4, 6⟩ = some .offen ∧ antragRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 7, 1⟩ = some .offen ∧
+    antragRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 7, 2⟩ = some .nein ∧
+    vierWochenRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 3, 30⟩ = .ja ∧ vierWochenRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 5, 29⟩ = .offen ∧
+    vierWochenRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 5, 30⟩ = .nein ∧ vierWochenRechtzeitig ⟨2020, 3, 2⟩ ⟨2023, 1, 2⟩ = .nein ∧
+    antragRechtzeitig ⟨2020, 1, 13⟩ ⟨2020, 3, 13⟩ = some .ja ∧ antragRechtzeitig ⟨2020, 1, 13⟩ ⟨2020, 3, 16⟩ = some .nein := by
   decide +kernel
 
 /-- Vier Wochen ab Freitag, 6. März 2026, enden rechnerisch am 3. April 2026 (Karfreitag): das Ende rückt auf Dienstag, den 7. April. -/
 example : vierWochenEnde ⟨2026, 3, 6⟩ = ⟨2026, 4, 7⟩ := by decide +kernel
+
+/-! Grenztage und Zweige. -/
+
+example :
+    begehrenRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 3, 16⟩ = .ja ∧ begehrenRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 3, 17⟩ = .nein ∧
+      begehrenRechtzeitig ⟨1999, 12, 15⟩ ⟨2000, 1, 17⟩ = .offen ∧
+      kuendigungRechtzeitig 1 ⟨2026, 3, 3⟩ ⟨2026, 4, 7⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.Flurverfassung.Fristen
