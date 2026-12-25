@@ -77,7 +77,8 @@ structure EigeneAuskunft where
   interessenGefaehrdet : Wertung
 
 /-- § 12 Abs 1 bis 3: Ist die Auskunft über diese Tatsache der betreuten Person zu erteilen? Ab der Volljährigkeit (§ 21 Abs 2
-ABGB: 18) entfällt die Zumutbarkeit. -/
+ABGB: 18) entfällt die Zumutbarkeit. **Annahme:** Es geht um eine dem Träger oder der Einrichtung bekannte Tatsache des eigenen
+Privat- und Familienlebens; andere Tatsachen erfasst § 12 nicht. -/
 def auskunftKind (stichtag : Datum) (l : EigeneAuskunft) : Wertung :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
   else if Datum.vollendetAmAnfang l.geburt stichtag 18 then Wertung.nicht l.interessenGefaehrdet
@@ -86,15 +87,17 @@ def auskunftKind (stichtag : Datum) (l : EigeneAuskunft) : Wertung :=
     Wertung.und faehig (Wertung.und l.zumutbar (Wertung.nicht l.interessenGefaehrdet))
 
 /-- § 12 Abs 4: Auskunft an Eltern oder sonst mit Pflege und Erziehung Betraute über ihr Privat- und Familienleben (auch wenn
-ihnen die Pflege wegen einer Erziehungshilfe nicht mehr zukommt, Satz 2). -/
+ihnen die Pflege wegen einer Erziehungshilfe nicht mehr zukommt, Satz 2). **Annahme:** Es geht um eine bekannte Tatsache
+ihres Privat- und Familienlebens. -/
 def auskunftEltern (stichtag : Datum) (kinderInteressenGefaehrdet andereUeberwiegendGefaehrdet : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
   else Wertung.und (Wertung.nicht kinderInteressenGefaehrdet) (Wertung.nicht andereUeberwiegendGefaehrdet)
 
 /-- § 10 Abs 6 Satz 1: Muss die Dokumentation am Tag `stichtag` noch aufbewahrt werden? Bei Adoption (§ 36 Abs 6 bleibt unberührt)
-`offen`, wenn die 30 Jahre abgelaufen sind. -/
+`offen`, wenn die 30 Jahre abgelaufen sind. Endete die Leistung vor dem 31. 12. 2013 (vor dem StKJHG), sagt der Text nichts zu
+diesen Akten: `offen`. -/
 def aufzubewahren (ende stichtag : Datum) (adoption : Bool) : Wertung :=
-  if Datum.lt stichtag ⟨2018, 7, 10⟩ then .offen
+  if Datum.lt stichtag ⟨2018, 7, 10⟩ || Datum.lt ende ⟨2013, 12, 31⟩ then .offen
   else if Datum.le stichtag (Datum.plusJahre ende 30) then .ja
   else if adoption then .offen else .nein
 
@@ -175,7 +178,8 @@ example :
 example :
     aufzubewahren ⟨2020, 8, 31⟩ ⟨2050, 8, 31⟩ false = .ja ∧ aufzubewahren ⟨2020, 8, 31⟩ ⟨2050, 9, 1⟩ false = .nein ∧
     aufzubewahren ⟨2020, 8, 31⟩ ⟨2050, 9, 1⟩ true = .offen ∧ aufzubewahren ⟨2020, 8, 31⟩ ⟨2050, 8, 31⟩ true = .ja ∧
-    aufzubewahren ⟨2010, 1, 1⟩ ⟨2018, 7, 9⟩ false = .offen := by decide +kernel
+    aufzubewahren ⟨2014, 1, 1⟩ ⟨2018, 7, 9⟩ false = .offen ∧
+    aufzubewahren ⟨2005, 1, 1⟩ ⟨2026, 1, 1⟩ false = .offen ∧ aufzubewahren ⟨2013, 12, 31⟩ ⟨2026, 1, 1⟩ false = .ja := by decide +kernel
 
 example :
     zugangNachEnde ⟨2026, 1, 1⟩ .auskunft = .ja ∧ zugangNachEnde ⟨2026, 1, 1⟩ .sonstiger = .nein ∧

@@ -101,7 +101,7 @@ def aufnahmeOhneBewilligung (l : Pflege.PflegeLage) (aufnahme : Datum) (bewillig
 
 /-! ## Sätze und Beispiele -/
 
-/-- Keine Drohung unter 1 500 Euro und keine über 36 500 Euro. -/
+/-- Entfaltet die Tabelle `hoechstbetragCent`. Keine Drohung unter 1 500 Euro und keine über 36 500 Euro. -/
 theorem tkjhg_hoechststrafe (t : Tatbestand) : 150000 ≤ hoechstbetragCent t ∧ hoechstbetragCent t ≤ 3650000 := by
   cases t <;> decide
 

@@ -72,7 +72,7 @@ längstens binnen drei Tagen nach der Aufnahme einzubringen.“
 
 ## Geltungsbeginn
 
-Das RIS nennt: § 33 seit 31. 12. 2013, § 35 seit 31. 1. 2018 (LGBl. Nr. 12/2018, § 51a Abs 2 Z 1), § 34 seit 1. 8. 2023 (§ 51a
+Das RIS nennt: § 33 seit 31. 12. 2013, § 35 seit 31. 1. 2018 (RIS; § 51a Abs 2 Z 1 setzt mit LGBl. Nr. 12/2018 nur § 35 Abs 3 in Kraft), § 34 seit 1. 8. 2023 (§ 51a
 Abs 4). Frühere Fassungen wurden nicht gelesen: Vor diesen Tagen geben die Funktionen `offen`. § 50 Abs 2: Bewilligungen nach
 § 23 Abs 1 StJWG 1991 gelten als Bewilligungen nach § 35; sie zählen zur Eingabe `bewilligt`.
 
@@ -146,19 +146,24 @@ def uebernahmeZulaessig (stichtag : Datum) (rechtskraeftig : Bool) (kindeswohlEr
 /-- § 35 Abs 5 Satz 2: Wurde nach einer Aufnahme ohne Bewilligung der Antrag rechtzeitig gestellt? Ein Antrag bis zum Tag
 der Aufnahme genügt („wenn dies nicht schon geschehen ist“); sonst binnen drei Tagen. Reicht die (nach § 33 Abs 2 AVG
 verschobene) Frist in die Zeit ab 22. 3. 2020 und liegt die Aufnahme nicht nach dem 30. 4. 2020 (COVID-19-Fristenunterbrechung),
-ist die Antwort `offen`. -/
+ist ein danach gestellter Antrag nicht nach dieser Frist zu beurteilen: `offen`. Ein in der Frist gestellter Antrag ist immer
+rechtzeitig. -/
 def antragRechtzeitig (aufnahme antrag : Datum) : Wertung :=
   if Datum.lt aufnahme ⟨2018, 1, 31⟩ then .offen
   else if Datum.le antrag aufnahme then .ja
-  else if Datum.le ⟨2020, 3, 22⟩ (Fristende.fristendeAvg33 (Datum.plusTage aufnahme 3)) && Datum.le aufnahme ⟨2020, 4, 30⟩ then .offen
-  else Fristende.rechtzeitigAvgOderArt5 (Datum.plusTage aufnahme 3) antrag
+  else
+    let r := Fristende.rechtzeitigAvgOderArt5 (Datum.plusTage aufnahme 3) antrag
+    if r = .ja then .ja
+    else if Datum.le ⟨2020, 3, 22⟩ (Fristende.fristendeAvg33 (Datum.plusTage aufnahme 3)) && Datum.le aufnahme ⟨2020, 4, 30⟩ then .offen
+    else r
 
 /-! ## § 33 Abs 3 und 5: Qualifizierung und Entgeltverbot -/
 
-/-- § 33 Abs 3: Muss die Pflegeperson an der Qualifizierungsmaßnahme teilnehmen? Nicht, wenn keine angeboten wird; der Träger
+/-- § 33 Abs 3: Muss die Pflegeperson an der Qualifizierungsmaßnahme teilnehmen? § 33 regelt nur Pflegeverhältnisse im Rahmen
+der vollen Erziehung; sonst `offen` (hier nicht geregelt). In der vollen Erziehung: Nicht, wenn keine angeboten wird; der Träger
 kann nur „zugunsten von nahen Angehörigen“ absehen, und nur, wenn fachliche Gründe nicht entgegenstehen. -/
-def qualifizierungPflicht (stichtag : Datum) (angeboten naheAngehoerige traegerSiehtAb : Bool) (gruendeEntgegen : Wertung) : Wertung :=
-  if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
+def qualifizierungPflicht (stichtag : Datum) (volleErziehung angeboten naheAngehoerige traegerSiehtAb : Bool) (gruendeEntgegen : Wertung) : Wertung :=
+  if Datum.lt stichtag ⟨2013, 12, 31⟩ || !volleErziehung then .offen
   else if !angeboten then .nein
   else if !(naheAngehoerige && traegerSiehtAb) then .ja
   else gruendeEntgegen
@@ -168,9 +173,10 @@ def vermittlungsEntgeltZulaessig (entgeltCent : Nat) : Bool := entgeltCent == 0
 
 /-! ## § 34: Pflegekindergeld, Pauschalen, Rückerstattung -/
 
-/-- § 34 Abs 1: Pflegekindergeld gebührt Pflegepersonen, die das Kind im Rahmen der vollen Erziehung betreuen. -/
-def pflegekindergeld (stichtag : Datum) (volleErziehung : Bool) : Wertung :=
-  if Datum.lt stichtag ⟨2023, 8, 1⟩ then .offen else Wertung.ofBool volleErziehung
+/-- § 34 Abs 1: Pflegekindergeld gebührt Pflegepersonen, die das Kind im Rahmen der vollen Erziehung betreuen. Bei besonderen Formen der
+Unterbringung (§ 3 Z 7 lit. a bis c) kann die Verordnung nach § 34 Abs 3 Z 3 anderes vorsehen: `offen`. -/
+def pflegekindergeld (stichtag : Datum) (volleErziehung besondereForm : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2023, 8, 1⟩ || (volleErziehung && besondereForm) then .offen else Wertung.ofBool volleErziehung
 
 /-- Leistungen nach § 34 Abs 2 Z 1. -/
 structure Pauschalen where
@@ -189,10 +195,12 @@ def pauschalen (stichtag : Datum) (volleErziehung erstaufnahme besondereForm : B
   else some { erstausstattung := erstaufnahme, sonderbedarf := true }
 
 /-- § 34 Abs 2 Z 2 mit VwGH Ra 2024/11/0149: Beitrag für zusätzlichen Sonderbedarf auf Antrag. Er setzt ungedeckten
-Sonderbedarf und die verbrauchte Sonderbedarfspauschale voraus; fehlt nur der Nachweis, ist es `offen`. -/
-def zusatzbeitrag (stichtag : Datum) (volleErziehung : Bool) (sonderbedarf : Wertung) (verbraucht nachgewiesen : Bool) : Wertung :=
+Sonderbedarf und die verbrauchte Sonderbedarfspauschale voraus; fehlt nur der Nachweis, ist es `offen`, ebenso bei besonderen Formen der
+Unterbringung (§ 34 Abs 3 Z 3). -/
+def zusatzbeitrag (stichtag : Datum) (volleErziehung besondereForm : Bool) (sonderbedarf : Wertung) (verbraucht nachgewiesen : Bool) : Wertung :=
   if Datum.lt stichtag ⟨2023, 8, 1⟩ then .offen
   else if !volleErziehung || !verbraucht then .nein
+  else if besondereForm then .offen
   else Wertung.und sonderbedarf (if nachgewiesen then .ja else .offen)
 
 /-- Welche Leistung zu Unrecht empfangen wurde (§ 34 Abs 4). -/
@@ -272,41 +280,45 @@ example :
     antragRechtzeitig ⟨2026, 3, 4⟩ ⟨2026, 3, 10⟩ = .nein ∧
     antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 2, 27⟩ = .ja ∧
     antragRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 3, 19⟩ = .ja ∧
+    antragRechtzeitig ⟨2020, 4, 1⟩ ⟨2020, 4, 3⟩ = .ja ∧
     antragRechtzeitig ⟨2020, 3, 18⟩ ⟨2020, 5, 4⟩ = .offen ∧
     antragRechtzeitig ⟨2020, 3, 19⟩ ⟨2020, 5, 4⟩ = .offen ∧
     antragRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 5, 20⟩ = .offen ∧
     antragRechtzeitig ⟨2017, 3, 2⟩ ⟨2017, 3, 3⟩ = .offen := by decide +kernel
 
 example :
-    qualifizierungPflicht ⟨2026, 1, 1⟩ false false false .nein = .nein ∧
-    qualifizierungPflicht ⟨2026, 1, 1⟩ true false true .nein = .ja ∧
-    qualifizierungPflicht ⟨2026, 1, 1⟩ true true false .nein = .ja ∧
-    qualifizierungPflicht ⟨2026, 1, 1⟩ true true true .nein = .nein ∧
-    qualifizierungPflicht ⟨2026, 1, 1⟩ true true true .ja = .ja ∧
-    qualifizierungPflicht ⟨2013, 12, 30⟩ true true true .ja = .offen := by decide +kernel
+    qualifizierungPflicht ⟨2026, 1, 1⟩ true false false false .nein = .nein ∧
+    qualifizierungPflicht ⟨2026, 1, 1⟩ true true false true .nein = .ja ∧
+    qualifizierungPflicht ⟨2026, 1, 1⟩ true true true false .nein = .ja ∧
+    qualifizierungPflicht ⟨2026, 1, 1⟩ true true true true .nein = .nein ∧
+    qualifizierungPflicht ⟨2026, 1, 1⟩ true true true true .ja = .ja ∧
+    qualifizierungPflicht ⟨2026, 1, 1⟩ false true false false .nein = .offen ∧
+    qualifizierungPflicht ⟨2013, 12, 30⟩ true true true true .ja = .offen := by decide +kernel
 
 example : vermittlungsEntgeltZulaessig 0 = true ∧ vermittlungsEntgeltZulaessig 1 = false := by decide +kernel
 
 example :
-    pflegekindergeld ⟨2026, 1, 1⟩ true = .ja ∧ pflegekindergeld ⟨2026, 1, 1⟩ false = .nein ∧
-    pflegekindergeld ⟨2023, 7, 31⟩ true = .offen ∧ pflegekindergeld ⟨2023, 8, 1⟩ true = .ja ∧
+    pflegekindergeld ⟨2026, 1, 1⟩ true false = .ja ∧ pflegekindergeld ⟨2026, 1, 1⟩ false false = .nein ∧
+    pflegekindergeld ⟨2023, 7, 31⟩ true false = .offen ∧ pflegekindergeld ⟨2023, 8, 1⟩ true false = .ja ∧
+    pflegekindergeld ⟨2026, 1, 1⟩ true true = .offen ∧
     pauschalen ⟨2026, 1, 1⟩ true true false = some ⟨true, true⟩ ∧
     pauschalen ⟨2026, 1, 1⟩ true false false = some ⟨false, true⟩ ∧
     pauschalen ⟨2026, 1, 1⟩ false true false = none ∧
     pauschalen ⟨2023, 7, 31⟩ true true false = none := by decide +kernel
 
 /-- Vor dem Verbrauch der Sonderbedarfspauschale gibt es keinen Zusatzbeitrag, gleich wie der Sonderbedarf bewertet wird. -/
-theorem stkjhg_zusatzbeitrag_erst_nach_verbrauch (stichtag : Datum) (h : Datum.lt stichtag ⟨2023, 8, 1⟩ = false) (v n : Bool)
-    (s : Wertung) : zusatzbeitrag stichtag v s false n = .nein := by
+theorem stkjhg_zusatzbeitrag_erst_nach_verbrauch (stichtag : Datum) (h : Datum.lt stichtag ⟨2023, 8, 1⟩ = false) (v f n : Bool)
+    (s : Wertung) : zusatzbeitrag stichtag v f s false n = .nein := by
   simp [zusatzbeitrag, h]
 
 example :
-    zusatzbeitrag ⟨2026, 1, 1⟩ true .ja true true = .ja ∧
-    zusatzbeitrag ⟨2026, 1, 1⟩ true .ja true false = .offen ∧
-    zusatzbeitrag ⟨2026, 1, 1⟩ true .nein true false = .nein ∧
-    zusatzbeitrag ⟨2026, 1, 1⟩ true .ja false true = .nein ∧
-    zusatzbeitrag ⟨2026, 1, 1⟩ false .ja true true = .nein ∧
-    zusatzbeitrag ⟨2023, 7, 31⟩ true .ja true true = .offen := by decide +kernel
+    zusatzbeitrag ⟨2026, 1, 1⟩ true false .ja true true = .ja ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ true false .ja true false = .offen ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ true false .nein true false = .nein ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ true false .ja false true = .nein ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ false false .ja true true = .nein ∧
+    zusatzbeitrag ⟨2026, 1, 1⟩ true true .ja true true = .offen ∧
+    zusatzbeitrag ⟨2023, 7, 31⟩ true false .ja true true = .offen := by decide +kernel
 
 /-- **Befund:** Bei der Erstausstattungspauschale und beim Zusatzbeitrag hilft der gutgläubige Verbrauch nicht; ohne
 erhebliche Härte ist zurückzuerstatten. -/

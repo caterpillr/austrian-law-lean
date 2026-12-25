@@ -127,7 +127,7 @@ def aufnahmeOhneBewilligung (l : Pflege.PflegeLage) (aufnahme : Datum) (bewillig
 
 /-! ## Sätze und Beispiele -/
 
-/-- Höchstbeträge: keine Drohung liegt über 20 000 Euro, und unter 750 Euro gibt es keine. -/
+/-- Entfaltet die Tabelle `hoechstbetragCent`. Höchstbeträge: keine Drohung liegt über 20 000 Euro, und unter 750 Euro gibt es keine. -/
 theorem stkjhg_hoechststrafe (t : Tatbestand) : 75000 ≤ hoechstbetragCent t ∧ hoechstbetragCent t ≤ 2000000 := by
   cases t <;> decide
 

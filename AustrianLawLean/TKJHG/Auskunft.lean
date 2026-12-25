@@ -68,7 +68,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 14 Abs 2 Satz 1 und 2: Auskunft an Eltern, Pflegepersonen und mit der Obsorge in Pflege und Erziehung betraute Personen
-(auch ehemals Betraute, Pflegepersonen schon bei der Begründung des Pflegeverhältnisses). -/
+(auch ehemals Betraute, Pflegepersonen schon bei der Begründung des Pflegeverhältnisses). **Annahme:** Es geht um eine
+Tatsache, die § 14 erfasst. -/
 def auskunftEltern (stichtag : Datum) (schutzwuerdigeInteressenGefaehrdet : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2025, 9, 1⟩ then .offen else Wertung.nicht schutzwuerdigeInteressenGefaehrdet
 
@@ -85,7 +86,9 @@ structure Einsicht where
   berechtigte Interessen Dritter. -/
   ausnahmeGrund : Wertung
 
-/-- § 14 Abs 3 und 4: Ist in diesen Aktenteil Einsicht zu gewähren? -/
+/-- § 14 Abs 3 und 4: Ist in diesen Aktenteil Einsicht zu gewähren? **Annahme:** Es geht um Akten über Tatsachen, die § 14
+erfasst. Das `nein` für Erwachsene ohne gewährte Erziehungshilfe sagt nur, dass § 14 Abs 3 ihnen keine Einsicht gibt, nicht,
+dass andere Vorschriften sie ausschließen. -/
 def akteneinsicht (stichtag : Datum) (e : Einsicht) : Wertung :=
   if Datum.lt stichtag ⟨2025, 9, 1⟩ then .offen
   else if Datum.vollendetAmAnfang e.geburt stichtag 18 then
@@ -112,7 +115,8 @@ inductive Stelle where
   | beauftragt
   deriving DecidableEq, Repr
 
-/-- § 17 Abs 5 und 6: Aufbewahrungsdauer in Jahren ab dem vollendeten 18. Lebensjahr. `none`: nicht geregelt. -/
+/-- § 17 Abs 5 und 6 (**Annahme:** auch für Akten aus der Zeit vor dem TKJHG wird nach dieser Fassung gerechnet, § 45 bleibt
+unberücksichtigt): Aufbewahrungsdauer in Jahren ab dem vollendeten 18. Lebensjahr. `none`: nicht geregelt. -/
 def jahre : Stelle → Gegenstand → Option Nat
   | .traeger, .pflegeOderAdoptivkind => some 50
   | .traeger, .volleErziehung => some 50
@@ -166,7 +170,7 @@ example :
     adoptionsInformationAufzubewahren ⟨2020, 3, 1⟩ ⟨2025, 8, 31⟩ = .offen := by decide +kernel
 
 
-/-- **Befund:** Träger und beauftragte Einrichtung haben bei sozialen Diensten und bei Gefährdungsmeldungen verschiedene
+/-- **Befund** (entfaltet die Tabelle `jahre`): Träger und beauftragte Einrichtung haben bei sozialen Diensten und bei Gefährdungsmeldungen verschiedene
 Regeln; je eine der beiden Stellen schweigt. -/
 theorem tkjhg_aufbewahrung_nicht_deckungsgleich :
     jahre .traeger .sozialerDienst = none ∧ jahre .beauftragt .sozialerDienst = some 10 ∧

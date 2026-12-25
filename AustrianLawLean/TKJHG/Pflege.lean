@@ -49,12 +49,6 @@ Ausbildung abzusehen; nach § 2 Abs 10 Satz 2 sind Kinder bei nahen Angehörigen
 § 31 private Pflegeverhältnisse regelt. Das Modell verneint für nahe Angehörige die Bewilligungspflicht (Wortlaut des § 2) und
 führt das Absehen nach § 31 Abs 2 gesondert.
 
-## Befunde
-
-* Anders als bei Einrichtungen (§ 22 Abs 10 lit d) nennt § 31 Abs 4 für private Pflegeverhältnisse keinen Widerrufsgrund für
-  wiederholt nicht fristgerecht behobene Mängel, die das Kind nicht erheblich und unmittelbar gefährden
-  (`tkjhg_leichte_maengel_kein_widerrufsgrund`, nach dem Wortlaut; Abs 4 lit a bleibt).
-
 ## Geltungsbeginn
 
 § 31 in dieser Fassung seit 1. 2. 2021, § 29 seit 30. 12. 2015, § 32 seit 20. 12. 2013 (RIS). Frühere Fassungen wurden nicht
@@ -69,7 +63,7 @@ bleiben aufrecht; sie zählen zur Eingabe `bewilligt`.
 * § 31 Abs 3 (Mitteilungen) und Abs 5 (Parteistellung); § 32 Abs 2 und 3 (Duldungspflichten: Strafe in `Strafen`).
 -/
 
--- Modultabelle: §§ 29, 31, 32, 36 TKJHG | `tkjhg_obsorge_keine_bewilligung`, `tkjhg_leichte_maengel_kein_widerrufsgrund`
+-- Modultabelle: §§ 29, 31, 32, 36 TKJHG | `tkjhg_obsorge_keine_bewilligung`
 
 namespace AustrianLawLean.TKJHG.Pflege
 
@@ -178,8 +172,8 @@ theorem tkjhg_obsorge_keine_bewilligung (stichtag : Datum) (l : PflegeLage) (h :
     (ho : l.obsorgeUebertragen = true) : bewilligungNoetig stichtag l = .nein := by
   simp [bewilligungNoetig, h, ho]
 
-/-- **Befund:** Bleiben nur nicht erheblich gefährdende Mängel wiederholt unbehoben, nennt § 31 Abs 4 keinen Widerrufsgrund
-(Voraussetzungen erfüllt, Aufsicht ermöglicht). -/
+/-- Entfaltet `widerrufPflicht`: Ohne einen Grund der lit a bis c besteht keine Widerrufspflicht. Leichte Mängel sind keine
+Eingabe des Modells; ob sie die Voraussetzungen (lit a) berühren, ist Sache der Wertung. -/
 theorem tkjhg_leichte_maengel_kein_widerrufsgrund (stichtag : Datum) (h : Datum.lt stichtag ⟨2021, 2, 1⟩ = false) :
     widerrufPflicht stichtag ⟨.nein, false, false⟩ = .nein := by
   simp [widerrufPflicht, h, Wertung.oder, Wertung.ofBool]

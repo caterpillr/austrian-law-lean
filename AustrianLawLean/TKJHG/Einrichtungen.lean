@@ -40,8 +40,7 @@ darüber hinaus der weitere Betrieb der Einrichtung bis zur Behebung dieses Mang
 
 ## Befunde
 
-* Die Bewilligung erlischt bei Nichtbetrieb über zwei Jahre; der Wortlaut knüpft das an keinen Antrag und keinen Bescheid
-  (`erloschen`).
+* Die Bewilligung erlischt bei Nichtbetrieb über zwei Jahre (§ 22 Abs 12, `erloschen`).
 
 ## Geltungsbeginn
 
