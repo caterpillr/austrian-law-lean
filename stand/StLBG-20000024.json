@@ -80,8 +80,7 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/StmkLBG/Grab.lean",
-        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean",
-        "AustrianLawLean/StmkLBG/Urne.lean"
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
       ],
       "notiz": "Abs 3 und 5: Urne außerhalb, Vergraben und Verstreuen"
     },
@@ -112,6 +111,7 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/StmkLBG/Grab.lean",
+        "AustrianLawLean/StmkLBG/Totenbeschau.lean",
         "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
       ]
     },

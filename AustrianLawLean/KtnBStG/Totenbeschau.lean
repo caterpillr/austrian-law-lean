@@ -206,8 +206,8 @@ inductive Aufbahrung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2 Satz 2 und 3: `halleVorhanden`: in der Gemeinde gibt es eine Aufbahrungshalle; `bedenkenfrei`: keine sanitären
-Bedenken (Wertung); `ortsueblich`: Hausaufbahrungen sind ortsüblich (Wertung). -/
+/-- § 15 Abs 2 Satz 2 bis 4: `halleVorhanden`: in der Gemeinde gibt es eine Aufbahrungshalle; `bedenkenfrei`: keine sanitären
+Bedenken, auch nicht nach den nötigen Auflagen (Satz 4) (Wertung); `ortsueblich`: Hausaufbahrungen sind ortsüblich (Wertung). -/
 def aufbahrungAusserhalb (stichtag : Datum) (halleVorhanden : Bool) (bedenkenfrei ortsueblich : Wertung) : Option Aufbahrung :=
   ab inKraft15 stichtag <|
     match bedenkenfrei with

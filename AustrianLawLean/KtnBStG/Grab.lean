@@ -1,4 +1,5 @@
 import AustrianLawLean.BgldLBG.Grab
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Kärntner Bestattungsgesetz: Exhumierung, Benützungsrecht an Grabstätten, Aufsicht und Auflassung (K-BStG)
@@ -48,6 +49,11 @@ Bürgermeister mindestens 20 Jahre lang aufzubewahren.“
 **§ 27a Abs 1** (Auszug): „doch kann jeder der beiden Teile, wenn er sich durch den Bescheid über die Entschädigung
 benachteiligt erachtet, innerhalb eines Jahres nach Zustellung des Bescheides der Landesregierung die Entscheidung über die
 Höhe der Entschädigung beim Landesgericht beantragen.“
+
+**§ 2 1. COVID-19-JuBG** (`NOR40221458`): „Die Zeit vom Inkrafttreten dieses Bundesgesetzes bis zum Ablauf des 30. April 2020
+wird in die Zeit, in der bei einem Gericht eine Klage oder ein Antrag zu erheben oder eine Erklärung abzugeben ist, nicht
+eingerechnet.“ Das Modell liest den Antrag beim Landesgericht nach § 27a Abs 1 als solchen Antrag (Inkrafttreten am 22. März
+2020).
 
 ## Geltungsbeginn
 
@@ -99,6 +105,7 @@ namespace AustrianLawLean.KtnBStG.Grab
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.BgldLBG.Grab (nachFristende mindestensMonateVor zaehlbar)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (beruehrt2020 verlaengertAntrag)
 
 /-- Inkrafttreten der Fassung des § 25. -/
 def inKraft25 : Datum := ⟨1972, 1, 1⟩
@@ -266,9 +273,10 @@ def weiterbetriebImRahmen (stichtag : Datum) (monate : Nat) : Option Bool :=
 
 /-- § 26a Abs 5: Ist am Tag `stichtag` die Mindestzeit um, für die der Rechtsträger Verzeichnis und Plan nach der Auflassung am Tag
 `auflassung` verwahren muss? `uebergeben`: nach der Auflassung der Gemeinde zur Verwahrung übergeben; dann trifft ihn die Pflicht nicht mehr.
-Auflassung vor dem 1. Dezember 2018: vor Ablauf der 30 Jahre `offen` (keine Übergangsregel). -/
+Auflassung vor dem 1. Dezember 2018: vor Ablauf der 30 Jahre `offen` (keine Übergangsregel). Eine Übergabe an einem Tag vor der
+Auflassung: `none`. -/
 def verwahrungEndet (stichtag auflassung : Datum) (uebergeben : Bool) : Option Wertung :=
-  ab inKraft26a stichtag
+  if uebergeben && Datum.lt stichtag auflassung then none else ab inKraft26a stichtag
     (if uebergeben then .ja
       else Wertung.oder (nachFristende (auflassung.plusJahre 30) stichtag)
         (if Datum.lt auflassung inKraft26a then .offen else .nein))
@@ -277,11 +285,14 @@ def verwahrungEndet (stichtag auflassung : Datum) (uebergeben : Bool) : Option W
 def scheinAufbewahrungEndet (stichtag ausstellung : Datum) : Option Wertung :=
   ab inKraft2019 stichtag (nachFristende (ausstellung.plusJahre 20) stichtag)
 
-/-- § 27a Abs 1: Antrag beim Landesgericht zur Höhe der Entschädigung, binnen einem Jahr nach Zustellung. -/
+/-- § 27a Abs 1: Antrag beim Landesgericht zur Höhe der Entschädigung, binnen einem Jahr nach Zustellung. Berührt die Frist den
+22. März bis 30. April 2020, zählt diese Zeit nicht mit (§ 2 1. COVID-19-JuBG). -/
 def entschaedigungsantragRechtzeitig (zustellung antrag : Datum) : Option Wertung :=
-  ab inKraft27a zustellung
-    (Wertung.und (Wertung.ofBool (Datum.le zustellung antrag))
-      (Fristende.rechtzeitigMitOderOhneVerschiebung (zustellung.plusJahre 1) antrag))
+  ab inKraft27a zustellung <|
+    let jahr := zustellung.plusJahre 1
+    let ende := if beruehrt2020 zustellung jahr then verlaengertAntrag zustellung jahr else jahr
+    Wertung.und (Wertung.ofBool (Datum.le zustellung antrag))
+      (Fristende.rechtzeitigMitOderOhneVerschiebung ende antrag)
 
 /-! ## Sätze und Beispiele -/
 
@@ -374,5 +385,14 @@ example : verwahrungEndet ⟨2057, 1, 4⟩ ⟨2027, 1, 4⟩ false = some .nein �
 example : entschaedigungsantragRechtzeitig ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     entschaedigungsantragRechtzeitig ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
     entschaedigungsantragRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = some .nein := by decide +kernel
+
+/-- § 2 1. COVID-19-JuBG: vor, in und nach dem Zeitraum. -/
+example : entschaedigungsantragRechtzeitig ⟨2019, 3, 1⟩ ⟨2020, 3, 1⟩ = some .ja ∧
+    entschaedigungsantragRechtzeitig ⟨2019, 3, 1⟩ ⟨2020, 3, 2⟩ = some .offen ∧
+    entschaedigungsantragRechtzeitig ⟨2019, 3, 1⟩ ⟨2020, 3, 3⟩ = some .nein ∧
+    entschaedigungsantragRechtzeitig ⟨2019, 4, 1⟩ ⟨2020, 5, 11⟩ = some .ja ∧
+    entschaedigungsantragRechtzeitig ⟨2019, 4, 1⟩ ⟨2020, 5, 12⟩ = some .nein ∧
+    entschaedigungsantragRechtzeitig ⟨2020, 5, 4⟩ ⟨2021, 5, 4⟩ = some .ja ∧
+    entschaedigungsantragRechtzeitig ⟨2020, 5, 4⟩ ⟨2021, 5, 5⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.KtnBStG.Grab

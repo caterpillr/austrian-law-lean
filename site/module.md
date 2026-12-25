@@ -3385,10 +3385,9 @@
 | [`StmkJagdG/Wildschaden.lean`](AustrianLawLean/StmkJagdG/Wildschaden.lean) | §§ 63, 64, 71, 72 Steiermärkisches Jagdgesetz 1986 | `ausschluss_nach_jagdgesetz` (ausgewiesen) |
 | [`StmkLBG/Angehoerige.lean`](AustrianLawLean/StmkLBG/Angehoerige.lean) | § 17 Abs 1 StLBG (Steiermark) | `ehegatte_vor_kindern`, `eltern_nur_ohne_vorrang`, `keiner_da_erdbestattung` |
 | [`StmkLBG/Fristen.lean`](AustrianLawLean/StmkLBG/Fristen.lean) | § 23 StLBG (Steiermark), §§ 902, 903 ABGB | `rechtzeitig_plusTage`, `sonntag_offen`, `erlaubt_fruehere_bestattung`, `ohne_schein_nie` |
-| [`StmkLBG/Grab.lean`](AustrianLawLean/StmkLBG/Grab.lean) | §§ 16, 21, 24, 29, 30, 32, 33, 35, 38, 41 StLBG (Steiermark) | `pruefintervall_verlaengert`, `halle_seit_2026_keine_fiktion`, `erddeckung_grenzen` |
+| [`StmkLBG/Grab.lean`](AustrianLawLean/StmkLBG/Grab.lean) | §§ 16, 21, 24, 29, 30, 32, 33, 35, 38, 41 StLBG (Steiermark) | `pruefintervall_verlaengert`, `halle_seit_2026_keine_fiktion`, `erddeckung_grenzen`, `stmk_urne_voraussetzungen` |
 | [`StmkLBG/Strafen.lean`](AustrianLawLean/StmkLBG/Strafen.lean) | § 43 StLBG (Steiermark), § 22 VStG | `ausserhalb_ohne_bewilligung_offen` (ausgewiesen), `frist_nicht_im_katalog` (ausgewiesen), `subsidiaer` (ausgewiesen) |
 | [`StmkLBG/Totenbeschau.lean`](AustrianLawLean/StmkLBG/Totenbeschau.lean) | §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen) |
-| [`StmkLBG/Urne.lean`](AustrianLawLean/StmkLBG/Urne.lean) | § 24 Abs 3 und 5 Steiermärkisches Leichenbestattungsgesetz (Urne außerhalb, Verstreuen) | `verstreuen_nur_genehmigt` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
 | [`StmkOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/StmkOeffnV/Offenhaltezeiten.lean) | §§ 1 bis 7 und 9 Steiermärkische Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `stmk_verordnung_nie_nein` |

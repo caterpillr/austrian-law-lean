@@ -1,5 +1,6 @@
 import AustrianLawLean.StudHG.Ausnahmen
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Studentenheim: Schlichtungsverfahren und kirchliche Heime (§§ 18, 20 StudHG)
@@ -62,6 +63,10 @@ Entscheidungstexte (Justiz) nach ‚Studentenheim UND Schlichtung‘ 0 Treffer. 
 * **Ablauf der gehemmten Frist:** Wie der Tag der Einleitung und der Tag der Bestätigung zählen, ordnet das Gesetz nicht an. Das
   Modell gibt eine Spanne: unten das rechnerische Ende plus Zahl der Tage zwischen beiden, unverschoben; oben ein Tag mehr und
   nach `Regel.zivilrecht` (§ 903 ABGB, Art. 5 EuFrÜb) verschoben. Ob verschoben wird, hängt von der Art der Frist ab, daher offen.
+* **Frühjahr 2020:** Ob die gehemmte Frist dem § 2 1. COVID-19-JuBG (`NOR40221458`, „bei einem Gericht eine Klage oder ein
+  Antrag“) oder einem anderen Gesetz zum Frühjahr 2020 unterliegt, hängt von der Frist ab. Berührt sie den 22. März bis
+  30. April 2020, rückt die obere Grenze um die nicht eingerechneten Tage (§ 2 1. COVID-19-JuBG). `ende` ist das Ende ohne diese
+  Verlängerung.
 * **Zulässige Anrufung (Abs 2 und 9):** Die Spanne setzt voraus, dass die Anrufung zulässig war (mit Heimvertretung: gescheiterte
   Einigung, `anrufungZulaessig`). Ob ein unzulässiges Ersuchen hemmt, sagt das Gesetz nicht.
 * **Ende des Verfahrens (Abs 8):** Satz 1 nennt die Gründe, Satz 2 lässt das Verfahren mit der Bestätigung „als beendet“ gelten.
@@ -215,13 +220,15 @@ theorem beendet_beispiele_studhg : beendet (some .einigung) true = true ∧ been
 /-- § 18 Abs 9: Ende einer laufenden Frist nach einem Schlichtungsverfahren, als Spanne. Unten: rechnerisches Ende plus die Tage
     zwischen `einleitung` (`einleitungstag`) und `bestaetigung` (Bestätigung der Beendigung), unverschoben; oben: ein Tag mehr und
     nach `Regel.zivilrecht` mit dem Kalender `k` verschoben. `beginn` und `ende`: rechnerischer Beginn und Ende der Frist ohne
-    das Verfahren; `gehoerig`: Das Verfahren wurde gehörig fortgesetzt. Vorausgesetzt ist eine zulässige Anrufung. `none` („weiß
+    das Verfahren und ohne eine Verlängerung wegen des Frühjahrs 2020 (dann rückt die obere Grenze); `gehoerig`: Das Verfahren wurde gehörig fortgesetzt. Vorausgesetzt ist eine zulässige Anrufung. `none` („weiß
     das Modell nicht“): Einleitung nach dem rechnerischen Ende oder vor dem Beginn, unmögliche Daten, nicht gehörig
     fortgesetzt oder Beginn vor dem Jahr 2000 (die Tageszählung reicht nicht weiter zurück). -/
 def gehemmtesEnde (k : Fristkalender) (beginn ende einleitung bestaetigung : Datum) (gehoerig : Bool) : Option (Datum × Datum) :=
   if beginn.gueltig && ende.gueltig && einleitung.gueltig && bestaetigung.gueltig && gehoerig && decide (2000 ≤ beginn.jahr) && Datum.le beginn einleitung && Datum.le einleitung ende && Datum.le einleitung bestaetigung then
     let roh := Datum.toTag ende + (Datum.toTag bestaetigung - Datum.toTag einleitung)
-    some (Datum.ofTag roh, Datum.ofTag (Regel.zivilrecht.ende k (roh + 1)).spaet)
+    let oben := Datum.ofTag (roh + 1)
+    let oben := if GrundverkehrFrist.beruehrt2020 beginn oben then GrundverkehrFrist.verlaengertAntrag beginn oben else oben
+    some (Datum.ofTag roh, Datum.ofTag (Regel.zivilrecht.ende k oben.toTag).spaet)
   else none
 
 /-- **Satz:** Liegt die Einleitung nach dem rechnerischen Fristende, gibt das Modell kein gehemmtes Ende an. Ausgewiesen. -/
@@ -244,6 +251,12 @@ theorem hemmung_spanne :
       = some (⟨2027, 5, 30⟩, ⟨2027, 5, 31⟩) ∧
     gehemmtesEnde { karfreitagNotifiziert := .nein } ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ true
       = some (⟨2027, 5, 29⟩, ⟨2027, 5, 31⟩) := by decide +kernel
+
+/-- Frist bis 30. April 2020, Ersuchen am 2. März, Bestätigung am 31. März 2020: die obere Grenze rückt um die 40 Tage des
+    Frühjahrs 2020 (bis 9. Juli), die untere bleibt am 29. Mai. -/
+theorem hemmung_fruehjahr_2020 :
+    gehemmtesEnde { karfreitagNotifiziert := .nein } ⟨2017, 4, 30⟩ ⟨2020, 4, 30⟩ ⟨2020, 3, 2⟩ ⟨2020, 3, 31⟩ true
+      = some (⟨2020, 5, 29⟩, ⟨2020, 7, 9⟩) := by decide +kernel
 
 /-- Beide Seiten: am rechnerisch letzten Tag eingelangt gibt es ein Ergebnis, einen Tag später keines. -/
 theorem hemmung_grenze_studhg :

@@ -284,7 +284,7 @@
       "dateien": [
         "AustrianLawLean/KtnBStG/Totenbeschau.lean",
         "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean",
-        "AustrianLawLean/KtnBStG/Bestimmung.lean"
+        "AustrianLawLean/Fragen/BestattungUebersicht.lean"
       ],
       "notiz": "Abs 2a: Teilasche"
     }

@@ -15,86 +15,87 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.BestattungGrabStmkKtn
 
-/-- **Frage:** Sie wollen in Kärnten eine verstorbene Person vom Friedhof in eine andere Gemeinde umbetten lassen. Genügt es,
-dass Ihnen das wichtig ist und keine Gefahr für die Gesundheit besteht?
-**Antwort:** Offen. Sie brauchen dafür die Bewilligung des Bürgermeisters. Voraussetzung ist, dass Sie ein Interesse an der
-Umbettung glaubhaft machen und eine Gesundheitsgefahr ausgeschlossen ist. Das Gesetz sagt aber nicht, dass dann bewilligt
-werden muss. -/
+/-- **Frage:** Genügt es in Kärnten für eine Umbettung, dass sie Ihnen wichtig ist und die Gesundheit nicht gefährdet?
+**Antwort:** Offen, auch in Kärnten. Sie brauchen die Bewilligung des Bürgermeisters. Dafür müssen Sie Ihr Interesse glaubhaft machen, und
+eine Gefahr für die Gesundheit muss ausgeschlossen sein. Dass dann bewilligt werden muss, steht im Gesetz nicht. -/
 theorem frage_ktn_umbettung :
     AustrianLawLean.KtnBStG.Grab.exhumierung ⟨2026, 3, 1⟩ false .ja .umbettung .ja = some .moeglich := by decide
 
-/-- **Frage:** Ihr Grab in Kärnten läuft am 1. März 2027 ab. Muss Ihnen der Friedhof das schon bis Anfang September 2026 sagen?
-**Antwort:** Ja. Die Mitteilung muss mindestens sechs Monate vorher kommen, also spätestens am 1. September 2026. Eine
-Mitteilung am 2. September 2026 ist zu spät. -/
+/-- **Frage:** Ihr Grab in Kärnten läuft am 1. März 2027 ab. Muss Ihnen das bis Anfang September 2026 mitgeteilt werden?
+**Antwort:** Ja, in Kärnten muss die Mitteilung mindestens sechs Monate vorher kommen. Sie müssen sie also spätestens am 1. September 2026
+bekommen. Am 2. September 2026 ist es zu spät. -/
 theorem frage_ktn_mitteilung :
     AustrianLawLean.KtnBStG.Grab.mitteilungRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     AustrianLawLean.KtnBStG.Grab.mitteilungRechtzeitig ⟨2026, 9, 2⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Werden Sie in Kärnten nach dem Bestattungsgesetz bestraft, wenn Sie die Asche Ihrer Eltern vermischen?
-**Antwort:** Offen. Das Vermischen ist verboten (außer bei einem tot- oder neugeborenen Kind mit der Mutter und beim
-Verstreuen), das Verbot selbst steht aber nicht im Strafkatalog. Strafbar kann es trotzdem sein, etwa wenn eine Urne nicht mehr
-erkennen lässt, von wem die Asche stammt, oder wenn ein Bescheid oder eine Verordnung verletzt wird. -/
+**Antwort:** Offen, denn das Vermischen ist in Kärnten verboten, steht aber nicht bei den Strafen. Erlaubt ist es nur beim Verstreuen bei
+einer Naturbestattung in einer Bestattungsanlage und bei einem tot- oder neugeborenen Kind mit seiner Mutter. Strafbar kann es
+trotzdem sein, etwa wenn an der Urne nicht mehr erkennbar ist, von wem die Asche stammt. -/
 theorem frage_ktn_vermischen :
     AustrianLawLean.KtnBStG.Strafen.folge ⟨2026, 3, 1⟩ .ascheVermischen false false = some .nichtImKatalog := by decide
 
-/-- **Frage:** Dürfen Sie in Kärnten eine kleine Menge Asche Ihres verstorbenen Vaters für ein Schmuckstück bekommen?
-**Antwort:** Ja, wenn er sich nicht dagegen erklärt hat, kein in der Reihenfolge vorgehender Verwandter Widersprechendes
-verlangt, Sie es verlangen, es eine kleine Menge unter der Hälfte ist und sie
-beim Füllen der Urne entnommen wird. Aus einer schon verschlossenen oder beigesetzten Urne erlaubt das Gesetz es nicht. -/
+/-- **Frage:** Dürfen Sie in Kärnten etwas Asche Ihres verstorbenen Vaters für ein Schmuckstück bekommen?
+**Antwort:** Ja, in Kärnten, wenn es eine kleine Menge unter der Hälfte ist und Sie sie verlangen. Ihr Vater darf sich nicht dagegen erklärt
+haben. Kein Angehöriger, der vor Ihnen kommt, darf etwas anderes verlangen. Die Asche wird nur beim Füllen der Urne entnommen,
+später nicht mehr. -/
 theorem frage_ktn_schmuckstueck :
     AustrianLawLean.KtnBStG.Totenbeschau.entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 5 100 false = some .ja ∧
     AustrianLawLean.KtnBStG.Totenbeschau.entnahmeZulaessig ⟨2026, 3, 1⟩ false true false .ja 5 100 false = some .nein ∧
     AustrianLawLean.KtnBStG.Totenbeschau.entnahmeZulaessig ⟨2026, 3, 1⟩ true true true .ja 5 100 false = some .nein := by decide
 
-/-- **Frage:** Darf die Aufbahrung in Kärnten in Ihrer Kirche stattfinden, ohne dass Sie jemanden fragen?
-**Antwort:** Nein. Außerhalb der Aufbahrungshalle braucht es die Bewilligung des Bürgermeisters. Hat die Gemeinde eine Halle,
-darf er sie erteilen, wenn Hausaufbahrungen ortsüblich sind und keine sanitären Bedenken bestehen; ob er sie sonst erteilen
-darf, sagt das Gesetz nicht deutlich. -/
+/-- **Frage:** Dürfen Sie in Kärnten eine Aufbahrung in Ihrer Kirche abhalten, ohne jemanden zu fragen?
+**Antwort:** Nein, in Kärnten brauchen Sie dafür die Bewilligung des Bürgermeisters. Gibt es in der Gemeinde keine Aufbahrungshalle und
+spricht nichts Gesundheitliches dagegen, muss er sie erteilen. Gibt es eine Halle, darf er ohne solche Bedenken bewilligen, wenn
+Aufbahrungen zu Hause ortsüblich sind. Ob er es sonst darf, sagt das Gesetz nicht. -/
 theorem frage_ktn_kirche :
-    AustrianLawLean.KtnBStG.Totenbeschau.aufbahrungAusserhalb ⟨2026, 3, 1⟩ true .ja .nein = some .offen ∧
-    AustrianLawLean.KtnBStG.Totenbeschau.aufbahrungAusserhalb ⟨2026, 3, 1⟩ true .ja .ja = some .darfErteiltWerden := by decide
+    AustrianLawLean.KtnBStG.Totenbeschau.aufbahrungAusserhalb ⟨2026, 3, 1⟩ false .ja .nein = some .zuErteilen ∧
+    AustrianLawLean.KtnBStG.Totenbeschau.aufbahrungAusserhalb ⟨2026, 3, 1⟩ true .ja .ja = some .darfErteiltWerden ∧
+    AustrianLawLean.KtnBStG.Totenbeschau.aufbahrungAusserhalb ⟨2026, 3, 1⟩ true .ja .nein = some .offen := by decide
 
-/-- **Frage:** Sie wollen in der Steiermark die Urne zu Hause aufbewahren. Geht das?
-**Antwort:** Ja, mit Bewilligung der Gemeinde, und die ist zu erteilen, wenn mit Sicherheit kein Missbrauch zu erwarten ist,
-es nicht gegen Anstand und gute Sitten verstößt und es dem Willen der verstorbenen Person (sonst der Berechtigten)
-entspricht. -/
+/-- **Frage:** Dürfen Sie in der Steiermark die Urne Ihres Angehörigen zu Hause aufbewahren?
+**Antwort:** Ja, in der Steiermark mit Bewilligung der Gemeinde. Sie muss bewilligen, wenn sicher kein Missbrauch zu erwarten ist und
+Anstand und gute Sitten gewahrt bleiben. Steht der Wille der verstorbenen Person dagegen, haben Sie diesen Anspruch nach unserer Lesart nicht. -/
 theorem frage_stmk_urne :
     AustrianLawLean.StmkLBG.Grab.urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja .ja = some .zuErteilen ∧
     AustrianLawLean.StmkLBG.Grab.urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja .nein = some .keinAnspruch := by decide
 
-/-- **Frage:** Sie haben in der Steiermark eine Urne außerhalb eines Friedhofs beantragt und seit drei Monaten nichts gehört.
-Gilt der Antrag als bewilligt?
-**Antwort:** Ja, nach Ablauf von drei Monaten ab Einlangen eines mängelfreien schriftlichen Antrags, wenn die Behörde die Frist nicht
-verlängert hat und Sie im Inland zustellbar sind oder eine der Alternativen erfüllen. -/
+/-- **Frage:** Sie haben in der Steiermark eine Urne zu Hause beantragt und drei Monate nichts gehört. Ist sie bewilligt?
+**Antwort:** Ja, in der Steiermark gilt der Antrag nach Ablauf der drei Monate als bewilligt. Die Zeit läuft erst, wenn Ihr schriftlicher
+Antrag vollständig ist, und die Behörde darf sie einmal verlängern. Haben Sie keine Zustelladresse in Österreich, gilt das nur,
+wenn die Behörde Ihnen auf einem der gesetzlichen Wege zustellen kann. -/
 theorem frage_stmk_urnenfiktion :
     AustrianLawLean.StmkLBG.Grab.genehmigt .urneAusserhalb ⟨2026, 6, 2⟩ ⟨2026, 3, 2⟩ false true none = some .nein ∧
     AustrianLawLean.StmkLBG.Grab.genehmigt .urneAusserhalb ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ false true none = some .ja := by
   decide +kernel
 
-/-- **Frage:** Ihre Mutter ist in einem Haus in einem geschlossenen Siedlungsgebiet in der Steiermark gestorben. Dürfen Sie sie dort
-aufbahren?
-**Antwort:** Nein. Sie dürfen sie aber bis zu zwölf Stunden zur Verabschiedung im Sterbehaus lassen, wenn der Totenbeschauer
-zustimmt. -/
+/-- **Frage:** Dürfen Sie in der Steiermark Ihre Mutter im Haus in einem geschlossenen Siedlungsgebiet aufbahren?
+**Antwort:** Nein, in der Steiermark ist das dort nicht erlaubt. Bis zu zwölf Stunden dürfen Sie sie zum Abschiednehmen im Sterbehaus
+lassen, wenn die Totenbeschauerin oder der Totenbeschauer zustimmt. -/
 theorem frage_stmk_aufbahrung :
     AustrianLawLean.StmkLBG.Totenbeschau.aufbahrungZulaessig ⟨2026, 3, 1⟩ (.haus true) true true .ja .ja .ja = some .nein ∧
     AustrianLawLean.StmkLBG.Totenbeschau.aufbahrungZulaessig ⟨2026, 3, 1⟩ (.sterbehausAbschied 12 true) true true .ja .ja .ja =
       some .ja := by
   decide
 
-/-- **Frage:** Wird in der Steiermark bestraft, wer ohne die nötige Bewilligung eine Enterdigung vornimmt?
-**Antwort:** Ja, mit bis zu 5.000 Euro, bei Uneinbringlichkeit bis zu vier Wochen Ersatzfreiheitsstrafe, sofern die Tat nicht
-schon gerichtlich strafbar ist. Behördlich angeordnete Enterdigungen brauchen keine Bewilligung. -/
+/-- **Frage:** Werden Sie in der Steiermark bestraft, wenn Sie ohne die nötige Bewilligung eine Enterdigung vornehmen?
+**Antwort:** Ja, in der Steiermark mit bis zu 5.000 Euro, sonst ersatzweise bis zu vier Wochen Haft. Ist die Tat schon gerichtlich strafbar,
+wird nicht noch einmal nach diesem Gesetz bestraft. Für behördlich angeordnete Enterdigungen braucht man keine Bewilligung. -/
 theorem frage_stmk_enterdigung :
     AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .enterdigungOhneBewilligung false = some (.uebertretung 500000 4) ∧
     AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .enterdigungOhneBewilligung true = some .subsidiaer := by decide
 
-/-- **Frage:** Werden Sie in der Steiermark nach dem Bestattungsgesetz bestraft, wenn Sie einen Leichnam ohne Bewilligung auf dem
-eigenen Grundstück begraben?
-**Antwort:** Offen. Die Bewilligung braucht man. Die Strafbestimmung nennt aber den Absatz, der die Auflassung privater
-Grabstätten regelt, nicht den über die Beisetzung außerhalb des Friedhofs. Wer dagegen eine Urne ohne die nötige Bewilligung
-zu Hause beisetzt oder verwahrt, begeht eine Übertretung, sofern die Tat nicht gerichtlich strafbar ist. -/
+/-- **Frage:** Werden Sie in der Steiermark bestraft, wenn Sie jemanden ohne Bewilligung auf Ihrem eigenen Grundstück begraben?
+**Antwort:** Offen, ob das Bestattungsgesetz der Steiermark dafür eine Strafe vorsieht. Ohne Bewilligung dürfen Sie es jedenfalls nicht, und
+ein eigenes Grab wird nur ausnahmsweise bewilligt. Die Strafbestimmung nennt nämlich die Regel über das Auflassen privater
+Gräber und nicht die Regel über das Begraben außerhalb eines Friedhofs. -/
 theorem frage_stmk_eigengrund :
-    AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .bestattungAusserhalbOhneBewilligung false = some .offen ∧
+    AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .bestattungAusserhalbOhneBewilligung false = some .offen := by decide
+
+/-- **Frage:** Werden Sie in der Steiermark bestraft, wenn Sie eine Urne ohne die nötige Bewilligung zu Hause aufbewahren?
+**Antwort:** Ja, in der Steiermark ist das eine Verwaltungsübertretung mit bis zu 5.000 Euro Strafe. Ist die Tat schon gerichtlich
+strafbar, wird nicht noch einmal nach diesem Gesetz bestraft. -/
+theorem frage_stmk_urne_strafe :
     AustrianLawLean.StmkLBG.Strafen.folge ⟨2026, 3, 1⟩ .aschenwidrig false = some (.uebertretung 500000 4) := by decide
 
 end AustrianLawLean.Fragen.BestattungGrabStmkKtn
