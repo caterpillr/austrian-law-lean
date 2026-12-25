@@ -1,0 +1,65 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000481",
+  "indizes": [
+    "06 Wahlen, Direkte Demokratie"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. KWO",
+      "gesetzesnummer": "10000481",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40021607",
+      "hash": "sha256:87247118a856202eea5758c4a2e827089f5d61993332024cdc91767f0684d289",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KWO",
+      "gesetzesnummer": "10000481",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO12006822",
+      "hash": "sha256:32e4d93c256bd6ddedfbec928a8f5951fafb426f7a32407e7735fd25867abd26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KWO",
+      "gesetzesnummer": "10000481",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40021611",
+      "hash": "sha256:baf4450d7ab261bc5f08240e39340430eb8bec1d0e1d75c23480f8528093eba3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeKWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. KWO",
+      "gesetzesnummer": "10000481",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40026965",
+      "hash": "sha256:d8c22c8f1bb2315b0db7b63081d1513145ba62bce92bf6265afb89cceb73cf0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeKWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

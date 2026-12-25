@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000539",
+  "indizes": [
+    "0350 Gemeindewahl"
+  ],
+  "normen": [
+    {
+      "kurz": "Graz GWO",
+      "gesetzesnummer": "20000539",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40008763",
+      "hash": "sha256:6d93ba69ecca12c04b94ba321d46ecd70df2e63aa326e0660326b873bb1f6ba6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/GrazGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Graz GWO",
+      "gesetzesnummer": "20000539",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40031894",
+      "hash": "sha256:bc55d16ed8a4a7cc163d44cf13030b472f79ed769053863373fc331ea40cc56f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/GrazGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Graz GWO",
+      "gesetzesnummer": "20000539",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LST40031912",
+      "hash": "sha256:9a1a7ace3f2e8344e0d356e4430c2ebbe88f044bbe4d93c1ec286467132313d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/GrazGWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

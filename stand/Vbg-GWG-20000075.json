@@ -1,0 +1,65 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000075",
+  "indizes": [
+    "07 Wahlen, Volksabstimmungen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. GWG",
+      "gesetzesnummer": "20000075",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40035795",
+      "hash": "sha256:381e6e2f0e664a128f39fd793f2019ef6574270b91d65af87da3557bbd0dc113",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgGWG/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. GWG",
+      "gesetzesnummer": "20000075",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40000973",
+      "hash": "sha256:380cbd027387e675345196e45ec7e4a96292859407c69d1bf0f46cbdc18b1a3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgGWG/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. GWG",
+      "gesetzesnummer": "20000075",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40035797",
+      "hash": "sha256:fb464534a69623d22f917ff02097767ec47e271213009283fda616a80304745f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgGWG/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. GWG",
+      "gesetzesnummer": "20000075",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40035798",
+      "hash": "sha256:485766b08c40492468c5bee235a9c96aa943cf7b1b7f8f6047577c1916646177",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgGWG/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

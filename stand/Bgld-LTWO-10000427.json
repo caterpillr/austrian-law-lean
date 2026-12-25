@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000427",
+  "indizes": [
+    "0300 Landtagswahl, Wählerevidenz"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40024369",
+      "hash": "sha256:26889ae7f4dd1352907e4c4ae1b8c405f90a78113010e3e02d97125549cd39d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40024371",
+      "hash": "sha256:ab6a7c8a633a54564641abce92f7fb3d51f3dd0616fdccae33ed042ea09cec21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40005517",
+      "hash": "sha256:a8f91154cfb713f011051ea05b60ad269bbcf0b6904600f085a26e59174a1889",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldLTWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

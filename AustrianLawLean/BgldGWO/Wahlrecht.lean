@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeWahl.Gemeinsam
+import AustrianLawLean.Wahlen.Waehler
 
 /-!
 # Burgenländische Gemeindewahlordnung 1992: Wahlrecht, Wohnsitz, Ausschluss und Wählbarkeit (§§ 16 bis 19a GWO Bgld)
@@ -56,6 +57,8 @@ Zitate:
   nicht bedingt nachgesehenen sechs Monate übersteigenden Freiheitsstrafe verurteilt wurde, 2. zu einer bedingt nachgesehenen ein
   Jahr übersteigenden Freiheitsstrafe verurteilt wurde oder 3. zu einer sechs Monate übersteigenden Freiheitsstrafe verurteilt
   wurde, sofern diese Verurteilung auch oder ausschließlich wegen §§ 304 bis 307b StGB erfolgt ist.“
+* **§ 1 Abs 3 GWO Bgld (`LBG40028842`):** „Der Bürgermeister wird außer in den Fällen der Abs. 4 und 5 von der Gesamtheit der Wahlberechtigten der Gemeinde auf Grund des gleichen, unmittelbaren, geheimen und persönlichen Mehrheitswahlrechtes gewählt.“
+* **§ 3 Abs 2 Z 1 GWO Bgld (`LBG40018466`):** „Der Wahltag für die allgemeinen Gemeinderatswahlen darf nicht mehr als vier Wochen vor oder nach dem Ablauf von fünf Jahren nach den letzten allgemeinen Gemeinderatswahlen liegen“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -303,5 +306,16 @@ example : wahlberechtigt beispielWaehlbar ⟨2025, 2, 18⟩ = .offen ∧ wahlber
 example : wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2011, 3, 14⟩ } ⟨2027, 3, 14⟩ = .ja ∧
     wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2011, 3, 15⟩ } ⟨2027, 3, 14⟩ = .offen ∧
     wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2011, 3, 16⟩ } ⟨2027, 3, 14⟩ = .nein := by decide
+
+/-! ## Wahlperiode und Wahl des Bürgermeisters -/
+
+/-- § 3 Abs 2 Z 1: Wahlabstand. -/
+def wahlperiodeJahre : Nat := 5
+
+/-- § 1 Abs 3 (mit Ausnahmen). -/
+def buergermeisterWahl : AustrianLawLean.Wahlen.Wahlorgan := .volk
+
+/-- **Satz (Periode und Bürgermeister).** -/
+theorem bgld_periode_buergermeister : wahlperiodeJahre = 5 ∧ buergermeisterWahl = .volk := ⟨rfl, rfl⟩
 
 end AustrianLawLean.BgldGWO.Wahlrecht

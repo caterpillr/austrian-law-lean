@@ -1,0 +1,37 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000768",
+  "indizes": [
+    "0300 Landtagswahl"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. LTWO",
+      "gesetzesnummer": "20000768",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40024623",
+      "hash": "sha256:e4fd07d303d50da1a21dab222090dc5376483b4f361cc4bb1fd64860634b8f3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkLTWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. LTWO",
+      "gesetzesnummer": "20000768",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40031769",
+      "hash": "sha256:1ff4eb9628e115c3a645f4577f6442e90ee53da053f98eb484ab09a5b5209ba0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkLTWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

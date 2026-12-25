@@ -142,6 +142,20 @@
       "dateien": [
         "AustrianLawLean/TirGO/Sitzung.lean"
       ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40016992",
+      "hash": "sha256:b68900b4f22308d190ec9295b8b3cdd66119f4f3fe0e79573836f50fee7f6b00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGWO/Wahlrecht.lean"
+      ]
     }
   ]
 }

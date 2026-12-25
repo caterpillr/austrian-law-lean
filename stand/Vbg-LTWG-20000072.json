@@ -1,0 +1,37 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000072",
+  "indizes": [
+    "07 Wahlen, Volksabstimmungen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. LTWG",
+      "gesetzesnummer": "20000072",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40000881",
+      "hash": "sha256:ae3e892e73924f9d91ea5bba231f32665004e130463743fbc2abb8ec78fff513",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgLTWG/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. LTWG",
+      "gesetzesnummer": "20000072",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40044098",
+      "hash": "sha256:7c98932ad9bbf7907fdcc1547609a457b1b54f0c5021bc400349d8446025b737",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgLTWG/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

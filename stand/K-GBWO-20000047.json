@@ -1,0 +1,37 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000047",
+  "indizes": [
+    "04 Direkte Demokratie"
+  ],
+  "normen": [
+    {
+      "kurz": "K-GBWO",
+      "gesetzesnummer": "20000047",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40014970",
+      "hash": "sha256:a6b4d1b8bbe2705792caf763119fe05bba9eac230c9f1fbaa759b1644e93025e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnGBWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-GBWO",
+      "gesetzesnummer": "20000047",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LKT40018450",
+      "hash": "sha256:df0dc2f795d87f10e8fe99c14ec23eed99256ed0be89defdb8093e1e20838827",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnGBWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

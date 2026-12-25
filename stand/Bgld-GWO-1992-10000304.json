@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean",
         "AustrianLawLean/BgldGWO/Wahlvorschlag.lean"
       ]
     },
@@ -145,6 +146,20 @@
       "dateien": [
         "AustrianLawLean/BgldGWO/Wahlrecht.lean",
         "AustrianLawLean/BgldGWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40028842",
+      "hash": "sha256:c9657d9ebd6748df751b490907075d17540d56187407633ec56d70fd471a381e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
       ]
     }
   ]

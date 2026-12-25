@@ -1,0 +1,51 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000186",
+  "indizes": [
+    "0350 Gemeindewahl, Bürgermeisterwahl"
+  ],
+  "normen": [
+    {
+      "kurz": "TGWO 1994",
+      "gesetzesnummer": "20000186",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40055530",
+      "hash": "sha256:108f78f6ac3d866c94eb7922441d68fd530bb7721a56fbaa11aea45ebe4965d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "TGWO 1994",
+      "gesetzesnummer": "20000186",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40040064",
+      "hash": "sha256:555a5bd454e9655ec09f19c9ad8cec076a18433b9af3e2f5965e061e57a62ad7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "TGWO 1994",
+      "gesetzesnummer": "20000186",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40033487",
+      "hash": "sha256:0a40dc6f11427ac34e7e60591828241b05a237ac18d08c6a80db1a8f482a9515",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000320",
+  "indizes": [
+    "70 Verfassungs- und Organisationsrecht (V)",
+    "70/10 Verfassungs-, Organisations- und Gebietsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. GWO 1996",
+      "gesetzesnummer": "20000320",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40005972",
+      "hash": "sha256:e7cd4b85da6ee0d5d94a1085f48ed755700c8d73b145967548dd7912239cebd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GWO 1996",
+      "gesetzesnummer": "20000320",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LWI40017253",
+      "hash": "sha256:1faf6a4f5d7958c0b032dbed26d543f7781d3ff35e52b86cfd115344c0a93d55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrGWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

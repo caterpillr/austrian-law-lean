@@ -1,0 +1,37 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000067",
+  "indizes": [
+    "03 Wahlrecht - allgemeine Vertretungskörper"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LWO",
+      "gesetzesnummer": "20000067",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40060718",
+      "hash": "sha256:42e563f3b3a044bf26d9b6d6c0dfbe8c2ba8dd08287fe9ea3fd0ee7a8be90b4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeLTWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO",
+      "gesetzesnummer": "20000067",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LNO40023342",
+      "hash": "sha256:d72347686f428d9c15bd24ea77a2d3912be17b2026348efc4dea8f8b78ccfe10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeLTWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}
