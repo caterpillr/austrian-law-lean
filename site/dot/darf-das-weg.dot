@@ -1,0 +1,35 @@
+digraph "Darf das weg?\nUnsicher bei einer Frage? Dann aufheben." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Darf das weg?\nUnsicher bei einer Frage? Dann aufheben."; labelloc=t; fontname="Helvetica";
+  "streit" [label="Läuft dazu ein Streit\noder ein Verfahren?", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Läuft dazu ein Streit oder ein Verfahren?", fillcolor="#dbe9f7"];
+  "urteil" [label="Ist es ein Urteil oder\nein Vergleich vor Gericht?", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Ist es ein Urteil oder ein Vergleich vor Gericht?", fillcolor="#f2f2f2"];
+  "betrieb" [label="Gehört es zu einem Betrieb,\neiner Vermietung\noder einem Verein?", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Gehört es zu einem Betrieb, einer Vermietung oder einem Verein?", fillcolor="#f2f2f2"];
+  "grund" [label="Geht es um ein\nGrundstück oder Gebäude?", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Geht es um ein Grundstück oder Gebäude?", fillcolor="#f2f2f2"];
+  "haus" [label="Geht es um Ihr Haus\noder Ihre Wohnung?", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Geht es um Ihr Haus oder Ihre Wohnung?", fillcolor="#f2f2f2"];
+  "lohn" [label="Ist es ein Lohnzettel\noder Dienstzeugnis?", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Ist es ein Lohnzettel oder Dienstzeugnis?", fillcolor="#f2f2f2"];
+  "kauf" [label="Rechnung für ein\ngekauftes Ding, die Sie\nnicht für die Steuer brauchen?", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Rechnung für ein gekauftes Ding, die Sie nicht für die Steuer brauchen?", fillcolor="#f2f2f2"];
+  "b-streit" [label="Nichts wegwerfen,\nbis alles erledigt ist.", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Nichts wegwerfen, bis alles erledigt ist.", fillcolor="#d0d0d0", peripheries=2];
+  "b-urteil" [label="30 Jahre aufheben.", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="30 Jahre aufheben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019224/NOR12019224.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-grund" [label="22 Jahre aufheben.", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="22 Jahre aufheben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263529/NOR40263529.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-betrieb" [label="7 Jahre ab Jahresende.\nBewerbungen: siehe Tabelle.", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="7 Jahre ab Jahresende. Bewerbungen: siehe Tabelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12057374/NOR12057374.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-haus" [label="Aufheben, solange es\nIhnen gehört, nach dem\nVerkauf noch 7 Jahre.", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Aufheben, solange es Ihnen gehört, nach dem Verkauf noch 7 Jahre.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279891/NOR40279891.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-pension" [label="Aufheben, bis Ihre\nPension zuerkannt ist.", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Aufheben, bis Ihre Pension zuerkannt ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40196110/NOR40196110.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-kauf" [label="Mindestens 2 Jahre und\n3 Monate aufheben.", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Mindestens 2 Jahre und 3 Monate aufheben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279639/NOR40279639.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-rest" [label="Im Zweifel 7 Jahre\naufheben, bei Verträgen\nab deren Ende.", URL="docs/AustrianLawLean/Aufbewahrung/Uebersicht.html#AustrianLawLean.Aufbewahrung.Uebersicht.jahre", tooltip="Im Zweifel 7 Jahre aufheben, bei Verträgen ab deren Ende.", fillcolor="#d0d0d0", peripheries=2];
+  "streit" -> "b-streit" [label="ja"];
+  "streit" -> "urteil" [label="nein"];
+  "urteil" -> "b-urteil" [label="ja"];
+  "urteil" -> "betrieb" [label="nein"];
+  "betrieb" -> "grund" [label="ja"];
+  "betrieb" -> "haus" [label="nein"];
+  "grund" -> "b-grund" [label="ja"];
+  "grund" -> "b-betrieb" [label="nein"];
+  "haus" -> "b-haus" [label="ja"];
+  "haus" -> "lohn" [label="nein"];
+  "lohn" -> "b-pension" [label="ja"];
+  "lohn" -> "kauf" [label="nein"];
+  "kauf" -> "b-kauf" [label="ja"];
+  "kauf" -> "b-rest" [label="nein"];
+}
