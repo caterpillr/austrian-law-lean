@@ -68,7 +68,7 @@ das Übergangsrecht sind nicht modelliert.
 
 ## Nicht modelliert
 
-* § 88 Abs 4 (vorzeitiges Ende bei Aufhebung des Haushalts), Abs 5 (Mindestbetrag Familienzeitbonus) und Abs 6.
+* § 88 Abs 3 (Meldefrist vor dem Antritt), Abs 4 (vorzeitiges Ende bei Aufhebung des Haushalts), Abs 5 (Mindestbetrag Familienzeitbonus) und Abs 6.
 * § 89 Abs 2 (nahe Angehörige: Eingabe `naheAngehoerige` als Tatsache in `Grund`), Abs 7 (Anrechnung der Urlaubsunterbrechung).
 * § 89a Abs 4, 5 und 7, § 90 Abs 2 (Unterbringung in der Krankenanstalt, gleiche Folge wie Abs 1).
 * § 92 Abs 2, 3, 5, 6 und 7; die Glaubhaftmachung; die Fristen von fünf und zehn Arbeitstagen (Arbeitstage des Dienstplans).
