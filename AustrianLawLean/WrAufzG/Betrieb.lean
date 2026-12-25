@@ -70,8 +70,8 @@ Betriebskontrolle und zum Alter der Wärter wurde in den Suchwortabfragen nichts
 
 ## Befunde
 
-* Die Höchstabstände der Betriebskontrolle fallen nie unter einen Betriebstag und nie über vier Monate
-  (`hoechstabstand`); vier Monate gibt es nur, wenn alle fünf Voraussetzungen zusammentreffen.
+* Den Höchstabstand der Betriebskontrolle von vier Monaten gibt es nur, wenn alle fünf Voraussetzungen zusammentreffen
+  (`vier_monate_nur_mit_allen`).
 * Die Sperre ist nach dem Wortlaut verpflichtend; das Ermessen des Abs 3a betrifft nur den Zeitpunkt.
 
 ## Nicht modelliert
@@ -181,7 +181,9 @@ def ausserBetriebZuSetzen (stichtag : Datum) (nichtBetriebssicherErkannt notrufD
   if stichtag.lt fassungAb then none
   else some (nichtBetriebssicherErkannt || notrufDefekt || kontrollenUnterlassen)
 
-/-- § 13 Abs 1 letzter Satz: wieder benützt werden darf er erst nach Behebung **und** neuerlicher Betriebskontrolle. -/
+/-- § 13 Abs 1 letzter Satz: wieder benützt werden darf er erst nach Behebung **und** neuerlicher Betriebskontrolle. `some true`
+    heißt nur, dass diese zwei Voraussetzungen des Abs 1 erfüllt sind; die Überprüfung vor der Wiederinbetriebnahme nach
+    § 13 Abs 4 (`pruefungVorWiederinbetriebnahme`) kann dazukommen. -/
 def wiederbenuetzbarNachAusserBetrieb (stichtag : Datum) (behoben neueKontrolle : Bool) : Option Bool :=
   if stichtag.lt fassungAb then none else some (behoben && neueKontrolle)
 
@@ -248,7 +250,8 @@ inductive Ereignis where
   | wiederinbetriebnahme
   deriving Repr
 
-/-- `none` für Ereignisse vor dem 14. November 2023 (tag des Ereignisses): § 13 Abs 4 stand davor nicht im Gesetz. -/
+/-- `none` für Ereignisse vor dem 14. November 2023 (tag des Ereignisses): § 13 Abs 4 stand davor nicht im Gesetz. Ob jede Wiederinbetriebnahme gemeint ist, ist wie bei `pruefungVorWiederinbetriebnahme` offen; die
+    Funktion folgt dem weiten Wortlaut. -/
 def meldepflichtig (tag stichtagPruefung : Datum) (e : Ereignis) : Option Bool :=
   if tag.lt fassungAb then none
   else some (match e with
@@ -277,8 +280,8 @@ def waerterzahlZulaessig (rundUmDieUhr : Bool) (waerterFuerBefreiung : Nat) : Op
 
 /-- § 15 Abs 1: mit Betriebskontrollen oder Notbefreiung darf ein Betreuungsunternehmen nur beauftragt werden, wenn der
     Personenaufzug an ein Fernnotrufsystem angeschlossen ist (Z 1), Nachweis und letzter Prüfbericht im Aufzugsbuch liegen (Z 2) und
-    das Unternehmen bestellt ist (Z 3). Z 1 nennt Personenaufzüge und Hebeeinrichtungen für Personen (die Hebeeinrichtungen erst
-    seit der Fassung ab 14. November 2023; davor `none`). Notwendige Bedingungen, nicht die Bestellungsvoraussetzungen des Abs 3. -/
+    das Unternehmen bestellt ist (Z 3). Z 1 nennt Personenaufzüge und Hebeeinrichtungen für Personen; die frühere Fassung nannte jeden
+    Aufzug. Vor dem 14. November 2023: `none`. Notwendige Bedingungen, nicht die Bestellungsvoraussetzungen des Abs 3. -/
 def betreuungZulaessig (stichtag : Datum) (fuerPersonen fernnotruf aufzugsbuchNachweis bestellt : Bool) : Option Bool :=
   if stichtag.lt fassungAb then none else some ((!fuerPersonen || fernnotruf) && aufzugsbuchNachweis && bestellt)
 
@@ -397,6 +400,7 @@ example : systempruefungRechtzeitig ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ false = .n
 /-- Fünf Jahre nach dem 2. Jänner 2022 ist Samstag, der 2. Jänner 2027: der Montag danach ist offen. -/
 example : systempruefungRechtzeitig ⟨2022, 1, 2⟩ ⟨2027, 1, 4⟩ false = .offen := by decide +kernel
 example : systempruefungRechtzeitig ⟨2022, 1, 2⟩ ⟨2027, 1, 5⟩ false = .nein := by decide +kernel
+/- Liegt vor der gelesenen Fassung, daher offen. -/
 example : systempruefungRechtzeitig ⟨2016, 1, 2⟩ ⟨2021, 1, 4⟩ false = .offen := by decide +kernel
 
 example : systempruefungRechtzeitig ⟨2022, 3, 1⟩ ⟨2027, 3, 1⟩ true = .offen := by decide +kernel

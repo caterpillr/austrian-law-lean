@@ -48,8 +48,8 @@ Abfrage im RIS (Vwgh und Lvwg, Entscheidungstexte, Suchworte zu Aufzug, Sicherhe
 
 ## Befunde
 
-* Für ungeänderte Aufzüge mit Baujahr bis 1976 ist eine Prüfung nach jeder Lesart ab dem 4. August 2026 verspätet (der 3. August
-  ist offen). Für geänderte Aufzüge gilt das nicht (`nach_der_spaeteren_frist_zu_spaet`).
+* Zum Beispiel ist für einen ungeänderten Aufzug mit Baujahr 1976 eine Prüfung am 4. August 2026 nach jeder Lesart verspätet
+  (`nach_der_spaeteren_frist_zu_spaet`).
 
 ## Nicht modelliert
 

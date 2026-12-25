@@ -48,7 +48,8 @@ Zitate (wörtlich):
 § 7 gilt in der gelesenen Fassung ab 1. Jänner 2023 (LGBl. Nr. 111/2022), § 15 ab 29. Dezember 2009 (LGBl. Nr. 91/2009), die
 Regeln der Verordnung zur Betriebskontrolle ab 1. Juli 2017 (LGBl. Nr. 45/2017). § 16 Abs 1 des Gesetzes lässt ältere Bewilligungen
 und Anzeigen gelten (nachträgliche Vorschreibungen nur zur Gefahrenabwehr); § 16 Abs 3 und Art. II betreffen Prüfer, Wärter und
-die Novelle 2009. Diese Übergänge ändern die hier modellierten Regeln nicht. §§ 8, 10 und 14 stehen seit dem 1. Jänner 1999
+die Novelle 2009. Diese Übergänge ändern die hier modellierten Regeln nicht; für vor 1999 errichtete Aufzüge richtet sich nach § 16 Abs 1,
+was vorschriftsgemäß ist (Eingabe `nichtVorschriftsgemaess`), nach ihrer Bewilligung oder Anzeige. §§ 8, 10 und 14 stehen seit dem 1. Jänner 1999
 unverändert; die Funktionen dazu haben keinen Stichtag und gelten nicht für die Zeit davor. Die Werte der §§ 8 und 9 der
 Verordnung (Alter 18, 30 Minuten) stimmen mit der Fassung von 2010 überein.
 
@@ -59,8 +60,9 @@ Mängeln und Aufzugsprüfer (Entscheidungstexte): keine Entscheidung zu §§ 7, 
 
 ## Befunde
 
-* Oberösterreich ist beim Wiederbetrieb strenger als Wien: Nach einer Betriebseinstellung verlangt § 10 Abs 1 Oö. Aufzugsgesetz
-  eine neue Abnahmeprüfung durch den Aufzugsprüfer, § 13 Abs 1 Wiener Aufzugsgesetz eine neuerliche Betriebskontrolle.
+* Nach einer Betriebseinstellung verlangt § 10 Abs 1 Oö. Aufzugsgesetz eine neue Abnahmeprüfung durch den Aufzugsprüfer;
+  in Wien verlangt § 13 Abs 1 eine neuerliche Betriebskontrolle, daneben regelt § 13 Abs 4 eine Überprüfung vor der
+  Wiederinbetriebnahme.
 * Die Sperre nach § 10 Abs 4 kennt kein Ermessen und kein Absehen wie § 13 Abs 3a in Wien.
 
 ## Nicht modelliert
@@ -135,7 +137,8 @@ def behoerdeBetrautPruefer (prueferAngezeigt : Bool) : Bool := !prueferAngezeigt
     betriebssicher bezeichnet wird. -/
 def betriebEinzustellen (scheintUnsicher prueferUnsicher : Bool) : Bool := scheintUnsicher || prueferUnsicher
 
-/-- § 10 Abs 1 Satz 2: wieder betrieben werden darf erst nach Behebung **und** erfolgter Abnahmeprüfung. -/
+/-- § 10 Abs 1 Satz 2: wieder betrieben werden darf erst nach Behebung **und** erfolgter Abnahmeprüfung. `true` heißt nur, dass
+    diese zwei Voraussetzungen erfüllt sind. -/
 def wiederbetreibbar (behoben abnahmepruefung : Bool) : Bool := behoben && abnahmepruefung
 
 /-- § 10 Abs 4: die Gründe einer Sperre. -/
@@ -172,7 +175,8 @@ inductive Taeter where
 
 /-- §§ 14 und 15 Abs 3: Wer selbst den Tatbestand verwirklicht und nicht Aufzugseigentümer ist, wird selbst bestraft. An die Stelle
     des Eigentümers tritt die betraute Person nur, wenn sie nachweislich zugestimmt hat, der Behörde bekannt gegeben und im
-    Aufzugsbuch eingetragen ist; ihre Verantwortlichkeit endet mit der Mitteilung an die Behörde. -/
+    Aufzugsbuch eingetragen ist; ihre Verantwortlichkeit endet mit der Mitteilung an die Behörde. `beendigungMitgeteilt` heißt:
+    die Beendigung war der Behörde schon vor der Tat mitgeteilt. -/
 def strafadressat (t : Taeter) (zugestimmt bekanntgegeben eingetragen beendigungMitgeteilt : Bool) : Adressat :=
   match t with
   | .andere => .taeterSelbst

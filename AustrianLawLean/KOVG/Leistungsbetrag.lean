@@ -1,7 +1,7 @@
 import AustrianLawLean.KOVG.Rente
 
 /-!
-# Der Leistungsbetrag seit 1. Februar 2017: keine Neubemessung, keine Alterserhöhung (§§ 113j, 113k KOVG 1957)
+# Der Leistungsbetrag seit 1. Februar 2017: keine Neubemessung, keine neue Alterserhöhung (§§ 113j, 113k KOVG 1957)
 
 Fassung: RIS, geltende Fassung, abgerufen am 25. Dezember 2026. Kriegsopferversorgungsgesetz 1957 (KOVG), BGBl.
 Nr. 152/1957, Gesetzesnummer `10008166`: § 113j (`NOR40170125`), § 113k (`NOR40170126`), § 115 Abs 16 (`NOR40278463`).
@@ -113,7 +113,7 @@ theorem beginnNach_abs2 (geburt : Datum) (maennlich : Bool) :
 /-- § 113j Abs 1 Z 4 und Z 6 KOVG: Gebührt eine altersbedingte Erhöhung, die ab `beginn` vorgesehen ist, am `stichtag`,
 wenn die Grundrente erstmals ab `zuerkanntAb` zuerkannt ist? Ja, wenn der Beginn erreicht ist und entweder vor dem
 1. 2. 2017 lag (dann gehört sie zum Leistungsbetrag, Z 1) oder schon bei der erstmaligen Zuerkennung bestand (Z 6,
-Lesart).
+Lesart). Vorausgesetzt ist, dass die Grundrente am `stichtag` schon zuerkannt ist (`zuerkanntAb ≤ stichtag`).
 @key 10008166/p113j/abs1/z4 -/
 def gebuehrt (beginn zuerkanntAb stichtag : Datum) : Bool :=
   Datum.le beginn stichtag && (Datum.lt beginn zeitpunkt || Datum.le beginn zuerkanntAb)
@@ -124,7 +124,8 @@ def spaeter (a b : Datum) : Datum := if Datum.le a b then b else a
 /-- § 11 Abs 2 mit § 113j Abs 1 Z 4 KOVG: Die Erhöhung nach § 11 Abs 2 gebührt Schwerbeschädigten. `schwerAb` ist der Tag,
 ab dem die Schwerbeschädigung (§ 9 Abs 2) festgestellt ist, `none` ohne sie: Wird jemand erst nach dem 1. 2. 2017
 schwerbeschädigt, ist auch das eine neue Erhöhung einer schon zuerkannten Grundrente. `zuerkanntAb` ist der Tag, ab dem die
-Grundrente **erstmals** zuerkannt ist. -/
+Grundrente **erstmals** zuerkannt ist. Lesart: Die spätere Schwerbeschädigung zählt als neue Erhöhung (Z 4); Gegenlesart:
+Die Feststellung ist eine weiterhin mögliche Entscheidung (Z 5 Satz 1, Z 8), dann gebührte die Erhöhung. -/
 def erhoehtAbs2 (geburt zuerkanntAb stichtag : Datum) (maennlich : Bool) (schwerAb : Option Datum) : Bool :=
   match schwerAb with
   | none => false

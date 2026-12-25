@@ -111,10 +111,11 @@ def satzNachPflege : Pflegebezug → Nat
   | .stufe5 => 70
   | .stufe5erhoeht => 80
 
-/-- § 11a Abs 4 und 5 KOVG: Der Hundertsatz der Zulage mit der Summe `s` (nach Abs 1 bis 3): der höhere aus Abs 4 und 5.
-`none`, wenn das Ergebnis davon abhängt, ob die Summe nach § 9 Abs 1 um fünf hinaufgerechnet wird. -/
-def satz (s : Nat) (p : Pflegebezug) : Option Nat :=
-  if max (satzNachSumme s) (satzNachPflege p) = max (satzNachSumme (s + 5)) (satzNachPflege p)
+/-- § 11a Abs 4 und 5 KOVG: Der Hundertsatz der Zulage mit der Summe `s` (nach Abs 1 bis 3): der höhere aus Abs 4 und 5;
+ohne Erwerbsunfähigkeit zählt nur Abs 5 (Abs 1). `none`, wenn das Ergebnis davon abhängt, ob die Summe nach § 9 Abs 1 um fünf hinaufgerechnet wird. -/
+def satz (erwerbsunfaehig : Bool) (s : Nat) (p : Pflegebezug) : Option Nat :=
+  if !erwerbsunfaehig then some (satzNachPflege p)
+  else if max (satzNachSumme s) (satzNachPflege p) = max (satzNachSumme (s + 5)) (satzNachPflege p)
   then some (max (satzNachSumme s) (satzNachPflege p)) else none
 
 /-- § 11a Abs 1 und 5 KOVG: Besteht Anspruch? Empfänger einer Pflege- oder Blindenzulage nach Abs 5 immer; sonst nur
@@ -129,21 +130,25 @@ def anspruch (stichtag : Datum) (erwerbsunfaehig : Bool) (saetze : List Nat) (ge
     else if 125 ≤ summe saetze gesamtKlein then .offen
     else .nein)
 
-/-- § 11a Abs 5 KOVG: Ist der Satz bestimmt, ist er nie niedriger als die Untergrenze nach Abs 5 und als Abs 4. -/
-theorem pflege_nie_weniger (s : Nat) (p : Pflegebezug) (x : Nat) (h : satz s p = some x) :
-    satzNachSumme s ≤ x ∧ satzNachPflege p ≤ x := by
-  unfold satz at h
-  split at h
-  · cases h; exact ⟨Nat.le_max_left _ _, Nat.le_max_right _ _⟩
-  · cases h
+/-- Ausgewiesen (folgt aus der Definition). § 11a Abs 5 KOVG: Ist der Satz bestimmt, ist er nie niedriger als die Untergrenze nach Abs 5 und als Abs 4. -/
+theorem pflege_nie_weniger (e : Bool) (s : Nat) (p : Pflegebezug) (x : Nat) (h : satz e s p = some x) :
+    satzNachPflege p ≤ x ∧ (e = true → satzNachSumme s ≤ x) := by
+  cases e
+  · simp [satz] at h; subst h; exact ⟨Nat.le_refl _, fun h => absurd h (by decide)⟩
+  · unfold satz at h
+    simp only [Bool.not_true, Bool.false_eq_true, ite_false] at h
+    split at h
+    · cases h; exact ⟨Nat.le_max_right _ _, fun _ => Nat.le_max_left _ _⟩
+    · cases h
 
 /-- Zu `pflege_nie_weniger`: Stufe III ohne Summe. -/
-example : satzNachSumme 0 ≤ 50 ∧ satzNachPflege .stufe3 ≤ 50 := pflege_nie_weniger 0 .stufe3 50 (by decide)
+example : satzNachPflege .stufe3 ≤ 50 ∧ (true = true → satzNachSumme 0 ≤ 50) := pflege_nie_weniger true 0 .stufe3 50 (by decide)
 
 /-- § 11a: Bei 125 ist der Satz offen, mit Pflegezulage der Stufe III entschieden; 280 gibt 80 vH. -/
 theorem satz_offen :
-    satz 125 .keiner = none ∧ satz 155 .keiner = none ∧ satz 130 .keiner = some 30 ∧ satz 124 .keiner = some 0 ∧
-    satz 125 .stufe3 = some 50 ∧ satz 280 .ziffer8bis12 = some 80 := by decide
+    satz true 125 .keiner = none ∧ satz true 155 .keiner = none ∧ satz true 130 .keiner = some 30 ∧
+    satz true 124 .keiner = some 0 ∧ satz true 125 .stufe3 = some 50 ∧ satz true 280 .ziffer8bis12 = some 80 ∧
+    satz false 280 .ziffer8bis12 = some 30 := by decide
 
 /-- § 11a Abs 4 KOVG: Die Grenzen 130, 160, 190, 220, 250 und 280 auf beiden Seiten. -/
 theorem staffel_grenzen :

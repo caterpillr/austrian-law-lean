@@ -42,13 +42,13 @@ Keine eigene. Die Abfrage `KOVG §11` (VwGH) findet keine Entscheidung zu den Hu
 * **Voller Satz ab 85 vH (`voll_genau`, `erwerbsunfaehig_gdw_hundert`; ausgewiesen: `decide` über die Tabelle):** Unter den Rohwerten in Fünferschritten gilt der Satz 100 genau ab dem Rohwert 85 (Stufe 90,
   erwerbsunfähig nach § 9 Abs 2) und stimmt mit `Minderung.erwerbsunfaehig` überein.
 * **Die Erhöhung hängt an der Vollendung des Lebensjahres am Monatsersten (`erhoeht_iff`):** Für jedes gültige
-  Geburts- und Stichtagsdatum gilt: Die Erhöhung nach Abs 2 gilt am Stichtag genau dann, wenn der Beschädigte
+  Geburts- und Stichtagsdatum gilt: Die Voraussetzungen des Abs 2 sind am Stichtag genau dann erfüllt, wenn der Beschädigte
   schwerbeschädigt ist und das 60. (Männer) bzw. 55. (Frauen) Lebensjahr am Ersten des Stichtagsmonats vollendet ist (Lesart:
   Vollendung mit Ablauf des Vortags des Geburtstags; bei Geburt am Monatsersten beginnt die Erhöhung am Geburtstag selbst). Das gilt auch für den 29. Februar.
 * **Folgerungen:** Die Bedingung der Erhöhung nach Abs 2 bleibt an jedem späteren Stichtag erfüllt (`erhoeht_mono_stichtag`; ab 65 tritt
-  nach Abs 3 ein anderer Betrag an die Stelle des Betrags nach Abs 2, das ist nicht modelliert); wer früher geboren ist, bekommt die Erhöhung nie später
-  (`beginn_mono_geburt`); Frauen bekommen sie bei gleichem Geburtsdatum genau fünf Jahre früher
-  (`beginn_frau_fuenf_frueher`); die Erhöhung gilt nie vor der Vollendung (`erhoeht_nach_vollendung`) und für Schwerbeschädigte
+  nach Abs 3 ein anderer Betrag an die Stelle des Betrags nach Abs 2, `Leistungsbetrag.stufeAbs3`); wer früher geboren ist, erfüllt die Voraussetzungen nie später
+  (`beginn_mono_geburt`); Frauen erfüllen sie bei gleichem Geburtsdatum genau fünf Jahre früher
+  (`beginn_frau_fuenf_frueher`); die Voraussetzungen sind nie vor der Vollendung erfüllt (`erhoeht_nach_vollendung`) und für Schwerbeschädigte
   spätestens vom Ersten des Monats nach dem Tag der Vollendung (`erhoehung_spaetestens_naechster_monat`).
 * **Lesart am Monatsersten (`lesarten_geburt_monatserster`):** Bei Geburt am 1. 12. 1966 beginnt die Erhöhung im Modell am
   1. 12. 2026; mit Vollendung erst nach Ablauf des Geburtstags (`Datum.vollendetNachAblauf`) wäre sie an diesem Tag noch nicht
@@ -127,7 +127,7 @@ theorem sprung_stellen : ∀ m, m ≤ 95 → 20 ≤ m → m % 5 = 0 →
     (satz (m + 5) = satz m + 20 ↔ (m = 70 ∨ m = 80))) := by decide
 
 /-- § 11 Abs 2 KOVG (Lesart: Vollendung des Lebensjahres mit Ablauf des Vortags des Geburtstags, im Modell `Datum.vollendetAmAnfang` am Ersten des Stichtagsmonats; bei Geburt am Monatsersten beginnt die Erhöhung am Geburtstag selbst): Für jedes gültige
-Geburtsdatum und jeden gültigen Stichtag gilt die Erhöhung genau dann, wenn der Beschädigte schwerbeschädigt ist und das
+Geburtsdatum und jeden gültigen Stichtag sind die Voraussetzungen des Abs 2 genau dann erfüllt, wenn der Beschädigte schwerbeschädigt ist und das
 60. (männlich) bzw. 55. (weiblich) Lebensjahr am Ersten des Stichtagsmonats vollendet ist („vom Ersten des Monates an, der … auf
 die Vollendung … folgt“). Das schließt den 29. Februar ein. -/
 theorem erhoeht_iff (geb d : Datum) (maennlich schwer : Bool)
@@ -165,7 +165,7 @@ theorem erhoeht_iff (geb d : Datum) (maennlich schwer : Bool)
 
 /-- § 11 Abs 2 KOVG: Ist die Bedingung der Erhöhung nach Abs 2 (Alter und Schwerbeschädigung) an einem Stichtag erfüllt, ist sie an jedem
 späteren erfüllt (im Modell; Wegfall der Schwerbeschädigung ist als Tatsache eingegeben, nicht modelliert). Ab dem 65. Lebensjahr tritt nach
-§ 11 Abs 3 an die Stelle des Betrags nach Abs 2 ein anderer Betrag (nicht modelliert); der Satz sagt nur etwas über die Bedingung von Abs 2. -/
+§ 11 Abs 3 an die Stelle des Betrags nach Abs 2 ein anderer Betrag (`Leistungsbetrag.stufeAbs3`); der Satz sagt nur etwas über die Bedingung von Abs 2. -/
 theorem erhoeht_mono_stichtag (geb d1 d2 : Datum) (m s : Bool) (h : erhoeht geb d1 m s = true)
     (h12 : Datum.le d1 d2 = true) : erhoeht geb d2 m s = true := by
   simp only [erhoeht, Bool.and_eq_true] at h ⊢
@@ -174,7 +174,7 @@ theorem erhoeht_mono_stichtag (geb d1 d2 : Datum) (m s : Bool) (h : erhoeht geb 
   simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at this h12 ⊢
   omega
 
-/-- § 11 Abs 2 KOVG: Wer früher (oder am selben Tag) geboren ist, bekommt die Erhöhung nie später (gleiches Geschlecht). -/
+/-- § 11 Abs 2 KOVG: Wer früher (oder am selben Tag) geboren ist, erfüllt die Voraussetzungen des Abs 2 nie später (gleiches Geschlecht). -/
 theorem beginn_mono_geburt (a b : Datum) (m : Bool) (ha : a.gueltig = true) (hb : b.gueltig = true)
     (hab : Datum.le a b = true) :
     Datum.le (erhoehungBeginn a m) (erhoehungBeginn b m) = true := by
@@ -192,7 +192,7 @@ theorem beginn_frau_fuenf_frueher (geb : Datum) :
     (erhoehungBeginn geb false).tag = (erhoehungBeginn geb true).tag := by
   by_cases h1 : geb.tag = 1 <;> by_cases h2 : geb.monat = 12 <;> simp [erhoehungBeginn, h1, h2] <;> omega
 
-/-- § 11 Abs 2 KOVG: Die Erhöhung gilt nie vor der Vollendung des Lebensjahres (Lesart wie bei `erhoeht_iff`). -/
+/-- § 11 Abs 2 KOVG: Die Voraussetzungen sind nie vor der Vollendung erfüllt; das gilt für den Beginn vor der Vollendung des Lebensjahres (Lesart wie bei `erhoeht_iff`). -/
 theorem erhoeht_nach_vollendung (geb d : Datum) (m s : Bool) (hg : geb.gueltig = true) (hd : d.gueltig = true)
     (h : erhoeht geb d m s = true) :
     Datum.vollendetAmAnfang geb d (if m then 60 else 55) = true := by
@@ -203,8 +203,8 @@ theorem erhoeht_nach_vollendung (geb d : Datum) (m s : Bool) (hg : geb.gueltig =
   simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
   omega
 
-/-- § 11 Abs 2 KOVG: Ist das Lebensjahr an einem Tag `d` vollendet, gilt die Erhöhung für Schwerbeschädigte (`s = true`) spätestens
-ab dem Ersten des folgenden Monats (im Modell, Lesart wie bei `erhoeht_iff`; gerechnet ab dem Tag der Vollendung, nicht ab dem
+/-- § 11 Abs 2 KOVG: Ist das Lebensjahr an einem Tag `d` vollendet, sind die Voraussetzungen des Abs 2 für Schwerbeschädigte (`s = true`) spätestens
+ab dem Ersten des folgenden Monats erfüllt (im Modell, Lesart wie bei `erhoeht_iff`; gerechnet ab dem Tag der Vollendung, nicht ab dem
 Geburtstag). -/
 theorem erhoehung_spaetestens_naechster_monat (geb d : Datum) (m s : Bool) (hg : geb.gueltig = true)
     (hd : d.gueltig = true) (hs : s = true)
@@ -273,9 +273,9 @@ theorem rente_ohne_grundrentenstufe :
     AustrianLawLean.KOVG.Minderung.rentenAnspruch 22 = true ∧ grundrentenProzent 22 = none := by decide
 
 /-- Beispiele zu `erhoeht_mono_stichtag`, `beginn_mono_geburt`, `beginn_frau_fuenf_frueher`, `erhoeht_nach_vollendung` und
-`erhoehung_spaetestens_naechster_monat`: Wer am 1. 12. 1966 geboren ist, bekommt die Erhöhung (Mann) vom 1. 12. 2026, wer am
+`erhoehung_spaetestens_naechster_monat`: Wer am 1. 12. 1966 geboren ist, erfüllt die Voraussetzungen (Mann) ab 1. 12. 2026, wer am
 14. 12. 1966 geboren ist, vom 1. 1. 2027; dieselbe Geburt als Frau ergibt dieselben Monatsersten fünf Jahre früher.
-Geburt am 29. 2. 1968: Erhöhung für den Mann vom 1. 3. 2028, für die Frau vom 1. 3. 2023 (Geburtstag 28. 2. 2023). -/
+Geburt am 29. 2. 1968: Voraussetzungen für den Mann ab 1. 3. 2028, für die Frau ab 1. 3. 2023 (Geburtstag 28. 2. 2023). -/
 theorem beispiele_erhoehung :
     erhoehungBeginn ⟨1966, 12, 1⟩ true = ⟨2026, 12, 1⟩ ∧ erhoehungBeginn ⟨1966, 12, 14⟩ true = ⟨2027, 1, 1⟩ ∧
     Datum.le (erhoehungBeginn ⟨1966, 12, 1⟩ true) (erhoehungBeginn ⟨1966, 12, 14⟩ true) = true ∧

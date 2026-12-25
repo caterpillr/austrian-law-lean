@@ -77,6 +77,7 @@ ernsthaftem und zielstrebigem Studium (alles in der Eingabe `ausbildung`); dauer
 * Die Übergangsregeln bis 2015 (zwei Zusatzrenten), § 113a Abs 2 und § 113i.
 * § 64a Abs 1 Satz 2: Beim Zusammentreffen mit einer Witwen(Witwer)rente zählt deren Zusatzrente als Einkommen der
   Beschädigtenzusatzrente, wenn das günstiger ist; das Ruhen nach § 61.
+* § 29 Abs 2: Diätzuschuss und Zusatzrente während einer stationären Behandlung.
 
 @nicht-modelliert 10008166/p12/abs3: Entscheidung von Amts wegen ab 50 vH; Verfahren, Verhältnis zu § 113j offen.
 @nicht-modelliert 10008166/p13/abs1: Begriff des Einkommens (dauernde Ertragsquellen, Familienleistungen, Sonderzahlungen); Eingabe.
@@ -142,7 +143,7 @@ theorem zusatzrente_differenz :
     zusatzrenteCent false true false ⟨2026, 12, 25⟩ 130000 0 0 = none ∧
     zusatzrenteCent true false false ⟨2026, 12, 25⟩ 130000 0 0 = none := by decide
 
-/-- § 12 Abs 2: Mehr Einkommen gibt nie mehr Zusatzrente. -/
+/-- Ausgewiesen (folgt aus der Definition als Differenz). § 12 Abs 2: Mehr Einkommen gibt nie mehr Zusatzrente. -/
 theorem zusatzrente_faellt (s v g : Bool) (tag : Datum) (r f a b : Nat) (h : a ≤ b) (x y : Nat)
     (hx : zusatzrenteCent s v g tag r f a = some x) (hy : zusatzrenteCent s v g tag r f b = some y) : y ≤ x := by
   unfold zusatzrenteCent at hx hy
@@ -211,7 +212,7 @@ def familienzulageKind (geburt stichtag : Datum) (ausbildung gebrechenFrueh verh
     then (if verheiratet then .offen else .ja)
     else .nein)
 
-/-- § 17 Abs 1: beide Seiten der Grenzen 18 und 27 (Geburt am 15. 5.; das Lebensjahr ist mit Ablauf des 14. 5. vollendet). -/
+/-- Ausgewiesen (Beispiele). § 17 Abs 1: beide Seiten der Grenzen 18 und 27 (Geburt am 15. 5.; das Lebensjahr ist mit Ablauf des 14. 5. vollendet). -/
 theorem kind_alter :
     familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 14⟩ false false false = some .ja ∧
     familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 15⟩ false false false = some .nein ∧
@@ -258,7 +259,7 @@ def diaetBetragCent (stichtag : Datum) (gruppe : Nat) : Option Nat :=
   else none
 
 /-- § 14 Abs 1 KOVG: die Betragsgruppe der Erkrankung; `none`, wenn § 14 dafür keinen Betrag nennt. Die Minderung bei der
-Zuckerkrankheit: ab 70 vH Gruppe 3, „50/60 vH“ Gruppe 2 (Lesart: 45 bis 69 über § 9 Abs 1), darunter Gruppe 1. -/
+Zuckerkrankheit: ab 70 vH Gruppe 3, „50/60 vH“ Gruppe 2 (Lesart: 45 bis 64 über § 9 Abs 1, ab 65 Gruppe 3), darunter Gruppe 1. -/
 def diaetGruppe : Erkrankung → Option Nat
   | .zuckerkrankheit m => some (if 65 ≤ m then 3 else if 45 ≤ m then 2 else 1)
   | .magenDarmLeberNieren m => if 45 ≤ m then some 1 else none
@@ -275,6 +276,8 @@ theorem diaet_stufen :
     diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 40) = some 4900 ∧
     diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 45) = some 9810 ∧
     diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 60) = some 9810 ∧
+    diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 64) = some 9810 ∧
+    diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 65) = some 14710 ∧
     diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 70) = some 14710 ∧
     diaetCent ⟨2026, 1, 1⟩ true true (.magenDarmLeberNieren 40) = none ∧
     diaetCent ⟨2026, 1, 1⟩ true true (.magenDarmLeberNieren 50) = some 4900 ∧

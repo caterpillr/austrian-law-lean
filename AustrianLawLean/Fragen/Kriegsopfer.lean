@@ -69,9 +69,10 @@ theorem frage_sechzig_dezember : erhoehtAbs2 ⟨1966, 12, 14⟩ ⟨2000, 1, 1⟩
 
 open AustrianLawLean.KOVG.Leistungsbetrag in
 /-- **Frage:** Ich bin eine schwerbeschädigte Frau, geboren am 29. 2. 1968, und habe die Grundrente seit 2000. Bekomme ich
-die Erhöhung nach § 11 Abs 2 KOVG, deren Voraussetzungen mit 55 (im Modell ab 1. 3. 2023) erfüllt wären?
-**Antwort:** Nein (§ 113j Abs 1 Z 4: keine Erhöhungen mehr seit 1. 2. 2017). Wird die Grundrente dagegen erstmals ab einem
-Tag nach dem 1. 3. 2023 zuerkannt, gebührt die Erhöhung im Modell (§ 113j Abs 1 Z 6, Lesart). -/
+die Erhöhung nach § 11 Abs 2 KOVG, deren Voraussetzungen mit 55 (ab 1. 3. 2023) erfüllt wären?
+**Antwort:** Nein (§ 113j Abs 1 Z 4: keine Erhöhungen mehr seit 1. 2. 2017). Anders, wenn Ihnen die Grundrente erstmals
+ab dem 1. 3. 2023 oder später zuerkannt wird und die Erhöhung bei Ihnen noch nie angewendet wurde: Dann gebührt sie
+(§ 113j Abs 1 Z 6). -/
 theorem frage_frau_schalttag : erhoehtAbs2 ⟨1968, 2, 29⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ false (some ⟨2000, 1, 1⟩) = false ∧
     erhoehtAbs2 ⟨1968, 2, 29⟩ ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ false (some ⟨2024, 1, 1⟩) = true := by decide
 
@@ -97,7 +98,8 @@ Z 5 Satz 1); ob die Voraussetzungen des § 18 vorliegen, ist damit nicht gesagt.
 theorem frage_pflege_noch : antragMoeglich .pflegeOderBlindenzulage true ⟨2026, 12, 25⟩ = true := by decide
 
 open AustrianLawLean.KOVG.Pflegezulage in
-/-- **Frage:** Mir fehlen beide Oberarme (Exartikulation). Muss für die Pflegezulage noch geprüft werden, ob ich hilflos
+/-- **Frage:** Mir fehlen beide Oberarme (Exartikulation). Die Verluste stammen von der
+Dienstbeschädigung, ein weiteres Leiden gibt es nicht. Muss für die Pflegezulage noch geprüft werden, ob ich hilflos
 bin, und wie hoch ist sie 2026 bei neuer Zuerkennung?
 **Antwort:** Nein. Die Aufzählung des § 18 Abs 3 gilt ohne Rücksicht auf die Auswirkungen auf die Hilflosigkeit (VwGH
 95/09/0120): Stufe IV, 2 575,30 € monatlich (BGBl. II Nr. 247/2025). -/
@@ -106,7 +108,8 @@ theorem frage_pflege_drei :
     pflegezulageCent ⟨2026, 1, 1⟩ .IV = some 257530 := by decide
 
 open AustrianLawLean.KOVG.Schwerstbeschaedigt in
-/-- **Frage:** Meine Dienstbeschädigungen ergeben zusammen die Summe 125. Bekomme ich die Schwerstbeschädigtenzulage?
+/-- **Frage:** Ich beantrage erstmals Leistungen, bin erwerbsunfähig und beziehe weder Pflege- noch Blindenzulage; meine
+    Dienstbeschädigungen ergeben zusammen die Summe 125. Bekomme ich die Schwerstbeschädigtenzulage?
 **Antwort:** Offen. Das Gesetz verlangt, dass die Summe 130 erreicht, erklärt aber § 9 Abs 1 (Mitumfassung des um fünf
 geringeren Werts) für entsprechend anwendbar, ohne zu sagen, ob auf die Summe. -/
 theorem frage_summe_125 : anspruch ⟨2026, 1, 1⟩ true [100, 25] 0 .keiner = some .offen := by decide
@@ -114,8 +117,8 @@ theorem frage_summe_125 : anspruch ⟨2026, 1, 1⟩ true [100, 25] 0 .keiner = s
 open AustrianLawLean.KOVG.Zusatzrente in
 /-- **Frage:** Mein Sohn ist 20, kann sich wegen seines ernsthaft betriebenen Studiums noch nicht selbst erhalten und ist
 nicht verheiratet. Gibt es für ihn im Erstantrag noch eine Familienzulage?
-**Antwort:** Ja. Für Kinder gebührt sie bis 18, mit Ausbildung sinngemäß nach § 41 Abs 1 Z 1 bis längstens 27 (§ 17
-Abs 1 KOVG); die weiteren Voraussetzungen (Zusatzrente, § 16) sind gesondert. -/
+**Antwort:** Ja, wenn Sie schwerbeschädigt sind und Anspruch auf eine Zusatzrente haben. Für Kinder gebührt sie bis 18, mit Ausbildung sinngemäß nach § 41 Abs 1 Z 1 bis längstens 27 (§ 17
+Abs 1 KOVG). -/
 theorem frage_student_zwanzig : familienzulageKind ⟨2006, 3, 1⟩ ⟨2026, 12, 25⟩ true false false = some .ja := by decide
 
 end AustrianLawLean.Fragen.Kriegsopfer

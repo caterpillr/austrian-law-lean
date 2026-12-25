@@ -53,7 +53,8 @@ Treffer), 25. 12. 2026; die übrigen betreffen die Einstufung im Einzelfall, kei
 * **Erhöhte Stufe V: ein Drittel mehr (`erhoehte_stufe_V`).** Die Rundung regelt das Gesetz nicht; das Modell rechnet in
   Dritteln von Cent.
 
-**Annahmen:** (1) Die Hilflosigkeit (Abs 1) und die außergewöhnliche Pflege (Abs 2 Satz 2) sind Wertungen; die
+**Annahmen:** (1) Die Hilflosigkeit (Abs 1), die außergewöhnliche Pflege (Abs 2 Satz 2) und die der Stufe entsprechende
+Schwere (`schwereDerStufe`) sind Wertungen; die
 Einstufung nach Abs 3 ist eine Tatsache (Ziffer 1 bis 12, oder ihr in Funktion gleichgehalten). (2) Liegt eine
 Stufe III wegen Krankenlager vor, ist außergewöhnliche Pflege nach dem Satzbau mitgeregelt: Abs 2 Satz 2 Halbsatz 2 gilt
 ohne die weitere Voraussetzung (Lesart). (3) Dass § 19 Abs 5 Satz 2 die erhöhte Blindenzulage als Stufe V plus ein Drittel
@@ -118,7 +119,7 @@ theorem stufen_nach_ziffer :
 def mitKrankenlager (s : Stufe) (dauerndesKrankenlager : Bool) : Stufe :=
   if dauerndesKrankenlager && decide (s.nr < 3) then .III else s
 
-/-- § 18 Abs 2: Dauerndes Krankenlager gibt mindestens Stufe III und senkt keine Stufe. -/
+/-- Ausgewiesen (folgt aus der Definition). § 18 Abs 2: Dauerndes Krankenlager gibt mindestens Stufe III und senkt keine Stufe. -/
 theorem krankenlager_mindestens_III (s : Stufe) :
     3 ≤ (mitKrankenlager s true).nr ∧ s.nr ≤ (mitKrankenlager s true).nr ∧ mitKrankenlager s false = s := by
   cases s <;> decide
@@ -131,21 +132,22 @@ def pflegeGliedmassen (stichtag : Datum) (ziffer : Nat) (dauerndesKrankenlager :
   if Datum.lt stichtag ⟨2002, 1, 1⟩ then none
   else (stufeGliedmassen ziffer).map (mitKrankenlager · dauerndesKrankenlager)
 
-/-- § 18 Abs 3: beide Oberarme exartikuliert (Z 3) gibt Stufe IV ohne Hilflosigkeitsfrage; vor 2002 keine Auskunft. -/
+/-- Ausgewiesen (Beispiele). § 18 Abs 3: beide Oberarme exartikuliert (Z 3) gibt Stufe IV ohne Hilflosigkeitsfrage; vor 2002 keine Auskunft. -/
 theorem gliedmassen_ohne_hilflosigkeit :
     pflegeGliedmassen ⟨2026, 1, 1⟩ 3 false = some .IV ∧ pflegeGliedmassen ⟨2026, 1, 1⟩ 8 true = some .III ∧
     pflegeGliedmassen ⟨2001, 12, 31⟩ 3 false = none := by decide
 
 /-- § 18 Abs 1 und 2 KOVG: Gebührt außerhalb der Aufzählung des Abs 3 eine Pflegezulage der Stufe `s`? Stufe I braucht
-Hilflosigkeit, die Stufen II bis V zusätzlich außergewöhnliche Pflege und Wartung; bei dauerndem Krankenlager gibt es
-Stufe III auch ohne diese Wertung (Annahme 2). `none` vor dem 1. 1. 2002.
+Hilflosigkeit. Für die Stufen II bis V ist außergewöhnliche Pflege und Wartung nur notwendig (Abs 2: ‚setzt voraus‘);
+dazu muss die Schwere der Stufe entsprechen (`schwereDerStufe`, bei V auch Abs 2 letzter Satz; Einstufung im Einzelfall).
+Bei dauerndem Krankenlager gibt es Stufe II und III ohne diese Wertungen (Annahme 2). `none` vor dem 1. 1. 2002.
 @key 10008166/p18/abs1 -/
 def stufeGebuehrt (stichtag : Datum) (s : Stufe) (hilflos ungewoehnlichePflege : Wertung)
-    (dauerndesKrankenlager : Bool) : Option Wertung :=
+    (dauerndesKrankenlager : Bool) (schwereDerStufe : Wertung := .offen) : Option Wertung :=
   if Datum.lt stichtag ⟨2002, 1, 1⟩ then none
   else some (if s = .I then hilflos
     else if dauerndesKrankenlager && decide (s.nr ≤ 3) then hilflos
-    else hilflos.und ungewoehnlichePflege)
+    else hilflos.und (ungewoehnlichePflege.und schwereDerStufe))
 
 /-- § 18 Abs 1 und 2: Ohne Hilflosigkeit keine Stufe; ohne außergewöhnliche Pflege keine Stufe über I, außer bis III bei
 Krankenlager; offen bleibt offen. -/
@@ -156,8 +158,10 @@ theorem voraussetzungen :
     stufeGebuehrt ⟨2026, 1, 1⟩ .III .ja .nein true = some .ja ∧
     stufeGebuehrt ⟨2026, 1, 1⟩ .IV .ja .nein true = some .nein ∧
     stufeGebuehrt ⟨2026, 1, 1⟩ .IV .ja .offen false = some .offen ∧
+    stufeGebuehrt ⟨2026, 1, 1⟩ .V .ja .ja false = some .offen ∧
+    stufeGebuehrt ⟨2026, 1, 1⟩ .V .ja .ja false .ja = some .ja ∧
     stufeGebuehrt ⟨2001, 12, 31⟩ .I .ja .ja false = none := by
-  refine ⟨?_, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  refine ⟨?_, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
   intro s k; cases s <;> cases k <;> decide
 
 /-! ## Blindenzulage (§ 19) -/
@@ -203,7 +207,7 @@ nichts zur Rundung).
 @key 10008166/p19/abs5 -/
 def erhoehteStufeVDrittelcent (stichtag : Datum) : Option Nat := (pflegezulageCent stichtag .V).map (· * 4)
 
-/-- § 18 Abs 5 und 4: 2026 sind es 4 × 3 089,50 € in Dritteln, also 4 119,33… €; 2024 weiß das Modell nicht. -/
+/-- Ausgewiesen (Rechenbeispiel). § 18 Abs 5 und 4: 2026 sind es 4 × 3 089,50 € in Dritteln, also 4 119,33… €; 2024 weiß das Modell nicht. -/
 theorem erhoehte_stufe_V :
     erhoehteStufeVDrittelcent ⟨2026, 1, 1⟩ = some (3 * 308950 + 308950) ∧ erhoehteStufeVDrittelcent ⟨2024, 1, 1⟩ = none := by decide
 

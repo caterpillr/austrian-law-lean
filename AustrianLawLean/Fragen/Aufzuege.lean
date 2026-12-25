@@ -93,7 +93,7 @@ theorem frage_wien_befreiung_nach_vierzig_minuten :
     befreiungRechtzeitig ⟨2026, 12, 25⟩ 40 .offen = some .nein := by decide
 
 open AustrianLawLean.WrAufzG.Betrieb in
-/-- **Frage:** In unserem Wiener Haus ist der Aufzugswärter abhandengekommen; eine Gefahr sieht niemand. Muss die Behörde den
+/-- **Frage:** In unserem Wiener Haus ist der Aufzugswärter abhandengekommen; ein Betreuungsunternehmen gibt es nicht; eine Gefahr sieht niemand. Muss die Behörde den
     Aufzug auf der Stelle sperren?
     **Antwort:** Nein, sie kann von der sofortigen Verhängung absehen, wenn augenscheinlich keine Gefahr für Leben oder
     Gesundheit besteht (§ 13 Abs 3a). Die Sperre selbst sieht das Gesetz bei einem Betrieb ohne Wärter oder Betreuungsunternehmen
@@ -120,8 +120,9 @@ theorem frage_ooe_wiederbetrieb_braucht_abnahme : wiederbetreibbar true false = 
 open AustrianLawLean.OoeAufzG.Betrieb in
 /-- **Frage:** Die Anzeige der Fertigstellung unseres neuen Aufzugs in Oberösterreich liegt vollständig bei der Gemeinde, der
     Abnahmebefund ist mängelfrei. Dürfen wir schon fahren, bevor die acht Wochen um sind?
-    **Antwort:** Ja, provisorisch, solange kein Untersagungsbescheid erlassen ist (§ 7 Abs 4). Das gilt für einen eigens angezeigten
-    Aufzug, nicht für einen, der mit dem Gebäude nach der Bauordnung bewilligt wurde (Abs 2). -/
+    **Antwort:** Ja, provisorisch, solange kein Untersagungsbescheid erlassen ist (§ 7 Abs 4). Gefragt ist ein eigens angezeigter
+    Aufzug. Bei einem Aufzug, der mit dem Gebäude errichtet wurde, richtet sich die Benützung nach der Bauordnung (Abs 2); das ist
+    hier nicht beantwortet. -/
 theorem frage_ooe_provisorische_benuetzung :
     benuetzung ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ false none false true = some .provisorisch := by decide +kernel
 
