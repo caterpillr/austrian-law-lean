@@ -70,6 +70,7 @@ VwGH, § 78 (35 Treffer, 10 gelesen):
 * **Ein Gewerbetreibender darf schon bauen und betreiben, bevor der Bescheid rechtskräftig ist, aber längstens drei Jahre ab Zustellung (`drei_jahre_ab_zustellung`).**
 * **35 Überschreitungstage bei Feinstaub sind noch kein Problemgebiet, 36 schon (`feinstaub_35_36`).**
 * **Zwei verschiedene Maßstäbe (`gefaehrdung_und_belaestigung`).**
+* **Wer die Luftschadstoffregel, die Abfallregel oder (bei Industrieanlagen) § 77a nicht erfüllt, bekommt keine Genehmigung (`ohne_abs3_keine_genehmigung`).**
 
 ## Annahmen
 
@@ -85,13 +86,13 @@ VwGH, § 78 (35 Treffer, 10 gelesen):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 77, 78 GewO | `drei_jahre_ab_zustellung`, `feinstaub_35_36`, `gefaehrdung_und_belaestigung`
+-- Modultabelle: §§ 77, 78 GewO | `drei_jahre_ab_zustellung`, `feinstaub_35_36`, `gefaehrdung_und_belaestigung`, `ohne_abs3_keine_genehmigung`
 
 namespace AustrianLawLean.GewO.Genehmigung77
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.GewO.Genehmigungspflicht74 (abFassung)
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 
 /-- Beginn der gelesenen Fassung des § 77. -/
 def fassung77 : Datum := ⟨2011, 1, 1⟩
@@ -118,29 +119,36 @@ inductive Genehmigung where
 /-- Sind beide Ziele erreicht? -/
 def Ziele.erreicht (z : Ziele) : Wertung := Wertung.und z.gefaehrdungenVermieden z.uebrigesZumutbar
 
-/-- **§ 77 Abs 1 Satz 1:** Zu genehmigen, wenn überhaupt oder bei Einhaltung geeigneter Auflagen die Gefährdungen vermieden und das Übrige auf ein zumutbares Maß beschränkt wird.
+/-- **§ 77 Abs 1 Satz 1, 3 und 4, § 77a:** Zu genehmigen, wenn überhaupt oder bei Einhaltung geeigneter Auflagen die Gefährdungen vermieden und das Übrige auf ein zumutbares Maß beschränkt wird. Außerdem
+    müssen erfüllt sein: die Luftschadstoffregel (Abs 3, Ergebnis von `emissionenNachStandDerTechnik` und `immissionsschranke`), die Abfallvoraussetzung (Abs 4, `abfallVoraussetzung`) und bei
+    IPPC-Anlagen die Anforderungen des § 77a (Modul `IppcAnlage77a`; sonst `.ja`). Ist davon etwas nicht erfüllt, ist zu versagen.
     * @key 10007517/p77/abs1/satz1 -/
-def genehmigen (tag : Datum) (ohne mitAuflagen : Ziele) : Option Genehmigung :=
-  abFassung fassung77 tag
-    (match ohne.erreicht, mitAuflagen.erreicht with
-     | .ja, _ => .ohneAuflagen
-     | .nein, .ja => .mitAuflagen
-     | .nein, .nein => .versagen
-     | _, _ => .offen)
+def genehmigen (tag : Datum) (ohne mitAuflagen : Ziele) (luftschadstoffeAbs3 abfaelleAbs4 ippcAnforderungen77a : Wertung) : Option Genehmigung :=
+  seit fassung77 tag
+    (let nachAbs1 : Genehmigung := match ohne.erreicht, mitAuflagen.erreicht with
+       | .ja, _ => .ohneAuflagen
+       | .nein, .ja => .mitAuflagen
+       | .nein, .nein => .versagen
+       | _, _ => .offen
+     match Wertung.und luftschadstoffeAbs3 (Wertung.und abfaelleAbs4 ippcAnforderungen77a) with
+     | .ja => nachAbs1
+     | .nein => .versagen
+     | .offen => if nachAbs1 == .versagen then .versagen else .offen)
 
 /-- **§ 77 Abs 1 Satz 2:** Auflagen umfassen erforderlichenfalls Maßnahmen für Unterbrechung und Auflassung.
     * @key 10007517/p77/abs1/satz2 -/
 def auflagenFuerUnterbrechung (tag : Datum) (auflagenVorgeschrieben : Bool) (erforderlichFuerUnterbrechungOderAuflassung : Wertung) : Option Wertung :=
-  abFassung fassung77 tag (Wertung.und (Wertung.ofBool auflagenVorgeschrieben) erforderlichFuerUnterbrechungOderAuflassung)
+  seit fassung77 tag (Wertung.und (Wertung.ofBool auflagenVorgeschrieben) erforderlichFuerUnterbrechungOderAuflassung)
 
-/-- **§ 77 Abs 1 Satz 2:** Die Behörde kann zulassen, Auflagen erst ab einem späteren Zeitpunkt nach Inbetriebnahme einzuhalten, wenn keine Bedenken für die Interessen des § 74 Abs 2 bestehen. -/
-def spaetereEinhaltungZulaessig (tag : Datum) (bedenken : Wertung) : Option Wertung :=
-  abFassung fassung77 tag (Wertung.nicht bedenken)
+/-- **§ 77 Abs 1 Satz 2:** Die Behörde kann zulassen, Auflagen erst ab einem dem Zeitaufwand der Maßnahmen entsprechend festgelegten Zeitpunkt nach Inbetriebnahme einzuhalten, wenn keine Bedenken für die
+    Interessen des § 74 Abs 2 bestehen. -/
+def spaetereEinhaltungZulaessig (tag : Datum) (bedenken zeitpunktEntsprichtZeitaufwand : Wertung) : Option Wertung :=
+  seit fassung77 tag (Wertung.und (Wertung.nicht bedenken) zeitpunktEntsprichtZeitaufwand)
 
 /-- **§ 77 Abs 2:** Zumutbarkeit nach Z 2: Die Änderung der örtlichen Verhältnisse muss sich auf ein gesundes, normal empfindendes Kind und auf einen solchen Erwachsenen zumutbar auswirken.
     * @key 10007517/p77/abs2 -/
 def belaestigungZumutbar (tag : Datum) (fuerKindZumutbar fuerErwachsenenZumutbar : Wertung) : Option Wertung :=
-  abFassung fassung77 tag (Wertung.und fuerKindZumutbar fuerErwachsenenZumutbar)
+  seit fassung77 tag (Wertung.und fuerKindZumutbar fuerErwachsenenZumutbar)
 
 /-! ## § 77 Abs 3: Luftschadstoffe -/
 
@@ -177,12 +185,12 @@ def belastetesGebiet (tagesueberschreitungenPm10 : Nat) (ueberschritten : List G
 /-- **§ 77 Abs 3 Satz 1:** Emissionen von Luftschadstoffen sind jedenfalls nach dem Stand der Technik zu begrenzen.
     * @key 10007517/p77/abs3/satz1 -/
 def emissionenNachStandDerTechnik (tag : Datum) (stoesstLuftschadstoffeAus : Bool) (nachStandDerTechnikBegrenzt : Wertung) : Option Wertung :=
-  abFassung fassung77 tag (if stoesstLuftschadstoffeAus then nachStandDerTechnikBegrenzt else .ja)
+  seit fassung77 tag (if stoesstLuftschadstoffeAus then nachStandDerTechnikBegrenzt else .ja)
 
 /-- **§ 77 Abs 3 Satz 2:** Die Bestimmungen einer Verordnung nach § 10 IG-L, die für die Anlage in Betracht kommen, sind anzuwenden.
     * @key 10007517/p77/abs3/satz2 -/
 def iglVerordnungAnzuwenden (tag : Datum) (verordnungNachParagraph10Erlassen bestimmungenBetreffenDieAnlage : Bool) : Option Bool :=
-  abFassung fassung77 tag (verordnungNachParagraph10Erlassen && bestimmungenBetreffenDieAnlage)
+  seit fassung77 tag (verordnungNachParagraph10Erlassen && bestimmungenBetreffenDieAnlage)
 
 /-- **§ 77 Abs 3 Satz 3 mit Z 1 und Z 2:** Im belasteten Gebiet ist eine neue Anlage oder emissionserhöhende Erweiterung nur zu genehmigen, wenn die Emissionen keinen relevanten Beitrag leisten
     (Z 1) oder (Z 2) der zusätzliche Beitrag begrenzt und erforderlichenfalls so kompensiert wird, dass langfristig keine weiteren Überschreitungen anzunehmen sind. Sonst rechnet der Absatz nichts.
@@ -190,7 +198,7 @@ def iglVerordnungAnzuwenden (tag : Datum) (verordnungNachParagraph10Erlassen bes
     * @key 10007517/p77/abs3/z2 -/
 def immissionsschranke (tag : Datum) (neuOderEmissionserhoehend : Bool) (tagesueberschreitungenPm10 : Nat) (ueberschritten : List Grenzwert)
     (keinRelevanterBeitrag begrenzt kompensiert : Wertung) : Option Wertung :=
-  abFassung fassung77 tag
+  seit fassung77 tag
     (if neuOderEmissionserhoehend && belastetesGebiet tagesueberschreitungenPm10 ueberschritten then
        Wertung.oder keinRelevanterBeitrag (Wertung.und begrenzt kompensiert)
      else .ja)
@@ -202,7 +210,7 @@ def immissionsschranke (tag : Datum) (neuOderEmissionserhoehend : Bool) (tagesue
     * @key 10007517/p77/abs4/satz1
     * @key 10007517/p77/abs4/satz2 -/
 def abfallVoraussetzung (tag : Datum) (wieHaushaltsabfall vermiedenOderVerwertet vermeidenNichtVertretbar ordnungsgemaessEntsorgt : Wertung) : Option Wertung :=
-  abFassung fassung77 tag
+  seit fassung77 tag
     (Wertung.oder wieHaushaltsabfall
       (Wertung.oder vermiedenOderVerwertet (Wertung.und vermeidenNichtVertretbar ordnungsgemaessEntsorgt)))
 
@@ -216,7 +224,7 @@ def dreiJahresEnde (zustellung : Datum) : Datum := Datum.plusJahre zustellung 3
     * @key 10007517/p78/abs1/satz1
     * @key 10007517/p78/abs1/satz2 -/
 def darfVorRechtskraft (tag zustellung : Datum) (auflagenEingehalten ausgeschlossen : Bool) (erkenntnisErlassen : Option Datum) : Option Wertung :=
-  abFassung fassung78 tag
+  seit fassung78 tag
     (if !auflagenEingehalten || ausgeschlossen || Datum.lt tag zustellung || Datum.lt (dreiJahresEnde zustellung) tag then .nein
      else match erkenntnisErlassen with
        | none => .ja
@@ -225,7 +233,7 @@ def darfVorRechtskraft (tag zustellung : Datum) (auflagenEingehalten ausgeschlos
 /-- **§ 78 Abs 1 Satz 3:** Die Behörde hat das Recht auszuschließen, wenn die Begründung der Beschwerde zeigt, dass trotz Einhaltung der Auflagen eine Gefährdung von Leben oder Gesundheit zu erwarten ist.
     * @key 10007517/p78/abs1/satz3 -/
 def ausschlussPflicht (tag : Datum) (beschwerdeErhoben : Bool) (ausBegruendungGefahrZuErwarten : Wertung) : Option Wertung :=
-  abFassung fassung78 tag (Wertung.und (Wertung.ofBool beschwerdeErhoben) ausBegruendungGefahrZuErwarten)
+  seit fassung78 tag (Wertung.und (Wertung.ofBool beschwerdeErhoben) ausBegruendungGefahrZuErwarten)
 
 /-! ## § 78 Abs 3: Haftpflichtversicherung für Rohrleitungen -/
 
@@ -242,7 +250,7 @@ inductive Foerdergut where
     * @key 10007517/p78/abs3/satz1
     * @key 10007517/p78/abs3/satz2 -/
 def versicherungVorschreibbar (tag : Datum) (gut : Foerdergut) (nurVerteilungInGebaeudenOderGrundstuecken : Bool) (ersatzSonstNichtGesichert : Wertung) : Option Wertung :=
-  abFassung fassung78 tag
+  seit fassung78 tag
     (let erfasst := match gut with
        | .brennbaresGas d => decide (1000 < d)
        | .erdoelOderProdukte => true
@@ -267,9 +275,13 @@ theorem feinstaub_35_36 : belastetesGebiet 35 [] = false ∧ belastetesGebiet 36
 
 /-- Sind Gefährdungen nicht vermieden, hilft die zumutbare Belästigung nicht, und umgekehrt. -/
 theorem gefaehrdung_und_belaestigung :
-    genehmigen ⟨2026, 1, 1⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = some .versagen ∧
-    genehmigen ⟨2026, 1, 1⟩ ⟨.ja, .nein⟩ ⟨.ja, .nein⟩ = some .versagen ∧
-    genehmigen ⟨2026, 1, 1⟩ ⟨.nein, .ja⟩ ⟨.ja, .ja⟩ = some .mitAuflagen := by decide
+    genehmigen ⟨2026, 1, 1⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ .ja .ja .ja = some .versagen ∧
+    genehmigen ⟨2026, 1, 1⟩ ⟨.ja, .nein⟩ ⟨.ja, .nein⟩ .ja .ja .ja = some .versagen ∧
+    genehmigen ⟨2026, 1, 1⟩ ⟨.nein, .ja⟩ ⟨.ja, .ja⟩ .ja .ja .ja = some .mitAuflagen := by decide
+
+/-- Gefährdungen vermieden, aber im belasteten Gebiet ohne Ausgleich: keine Genehmigung. -/
+theorem ohne_abs3_keine_genehmigung :
+    genehmigen ⟨2026, 1, 1⟩ ⟨.ja, .ja⟩ ⟨.ja, .ja⟩ .nein .ja .ja = some .versagen := by decide
 
 /-- Haftpflicht nur bei mehr als 1 bar Überdruck. -/
 theorem ein_bar_grenze :
@@ -285,18 +297,24 @@ theorem grenze_genehmigen :
     let gut : Ziele := ⟨.ja, .ja⟩
     let schlecht : Ziele := ⟨.nein, .ja⟩
     let unklar : Ziele := ⟨.offen, .ja⟩
-    genehmigen t gut schlecht = some .ohneAuflagen ∧
-    genehmigen t schlecht gut = some .mitAuflagen ∧
-    genehmigen t schlecht ⟨.ja, .nein⟩ = some .versagen ∧
-    genehmigen t unklar gut = some .offen ∧
-    genehmigen v gut gut = none ∧
+    genehmigen t gut schlecht .ja .ja .ja = some .ohneAuflagen ∧
+    genehmigen t schlecht gut .ja .ja .ja = some .mitAuflagen ∧
+    genehmigen t schlecht ⟨.ja, .nein⟩ .ja .ja .ja = some .versagen ∧
+    genehmigen t unklar gut .ja .ja .ja = some .offen ∧
+    genehmigen v gut gut .ja .ja .ja = none ∧
     auflagenFuerUnterbrechung t true .ja = some .ja ∧
     auflagenFuerUnterbrechung t false .ja = some .nein ∧
     auflagenFuerUnterbrechung t true .nein = some .nein ∧
     auflagenFuerUnterbrechung v true .ja = none ∧
-    spaetereEinhaltungZulaessig t .nein = some .ja ∧
-    spaetereEinhaltungZulaessig t .ja = some .nein ∧
-    spaetereEinhaltungZulaessig v .nein = none ∧
+    spaetereEinhaltungZulaessig t .nein .ja = some .ja ∧
+    spaetereEinhaltungZulaessig t .ja .ja = some .nein ∧
+    spaetereEinhaltungZulaessig t .nein .nein = some .nein ∧
+    spaetereEinhaltungZulaessig v .nein .ja = none ∧
+    genehmigen t gut gut .nein .ja .ja = some .versagen ∧
+    genehmigen t gut gut .ja .nein .ja = some .versagen ∧
+    genehmigen t gut gut .ja .ja .nein = some .versagen ∧
+    genehmigen t gut gut .offen .ja .ja = some .offen ∧
+    genehmigen t schlecht ⟨.ja, .nein⟩ .offen .ja .ja = some .versagen ∧
     belaestigungZumutbar t .ja .ja = some .ja ∧
     belaestigungZumutbar t .nein .ja = some .nein ∧
     belaestigungZumutbar t .ja .nein = some .nein ∧

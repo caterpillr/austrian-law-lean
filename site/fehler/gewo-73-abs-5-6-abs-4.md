@@ -33,4 +33,4 @@ Nicht durchgesehen. Rechtsprechung dazu wurde nicht gesucht.
 
 ## Was das Modell tut
 
-`GewO.KundenUndLaerm72` rechnet die alten Regeln als weiterhin in Geltung, solange keine Verordnung nach Abs 4 und 5 in Kraft ist (`GewO.KundenUndLaerm72.alteRegelnGelten`). Ihren Inhalt rechnet es nicht.
+`GewO.KundenUndLaerm72` rechnet die alten Regeln nicht: Ob sie weitergelten, hängt nach dem Wortlaut an einer Verordnung, die es nicht geben kann, und ihren Inhalt haben wir nicht gelesen.

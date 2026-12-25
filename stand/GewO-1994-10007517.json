@@ -161,9 +161,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean",
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
       ],
-      "notiz": "Z 39: Verweise auf die Strafbestimmungen der Gewerbeordnung"
+      "notiz": "Z 39: Verweise auf die Strafbestimmungen der Gewerbeordnung; Z 73: Bestandsgeräte"
     },
     {
       "kurz": "GewO 1994",
@@ -1428,6 +1429,34 @@
       "dateien": [
         "AustrianLawLean/GewO/Fortbetrieb41.lean"
       ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "382",
+      "dokumentnummer": "NOR40281317",
+      "hash": "sha256:4552c4b381e5b97212ce5149ebfdf91390d8969bd8acec0c6e5e56b1a8cddccc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ],
+      "notiz": "Abs 122 und 123: Inkrafttreten"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "366",
+      "dokumentnummer": "NOR40281314",
+      "hash": "sha256:38dd470d921cacecd0022cd2ec95aa1e1c613cab0561b0aeefd03489bf7f5fa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
+      ],
+      "notiz": "Abs 1 Z 3b: Fehlerseite zum Verweis auf § 382 Abs 122"
     }
   ],
   "judikatur": [

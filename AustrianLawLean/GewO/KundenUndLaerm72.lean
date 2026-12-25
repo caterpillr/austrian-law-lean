@@ -38,13 +38,13 @@ Für die §§ 72, 73 und 73a wurde keine Rechtsprechung abgefragt.
 **Wortlautfragen:**
 
 * § 73 Abs 5 und 6 nennen ‚Verordnungen gemäß Abs. 4‘; Abs 4 wurde mit BGBl. I Nr. 28/2010 aufgehoben. Eine solche Verordnung kann nicht mehr erlassen werden; die alten Regeln (Gewerberechtsnovelle 1988) gelten
-  bis zu ihrem ‚Inkrafttreten‘ weiter. Das Modell behandelt sie als weiterhin in Geltung (ihr Inhalt ist nicht gelesen).
+  nach dem Wortlaut bis zu ihrem ‚Inkrafttreten‘ weiter. Gerechnet wird das nicht (ihr Inhalt ist nicht gelesen).
 * § 72 Abs 1 nennt ‚größeren ... als 80 dB‘: Genau 80 dB lösen keine Kennzeichnung aus. Das Modell rechnet in Zehntel Dezibel.
 
 ## Befunde
 
 * **Erst über 80 dB braucht eine Maschine die Lärmaufschrift (`achtzig_db_grenze`).**
-* **§ 73 Abs 5 und 6 verweisen auf den aufgehobenen Abs 4 (`alte_regeln_weiter`).**
+* **Wer seine Geschäftsbedingungen schon verwendet, wenn eine Verordnung dazu in Kraft tritt, hat bis zu deren Termin Zeit zum Übermitteln (`altverwender_haben_bis_zum_verordnungstermin`).**
 
 ## Annahmen
 
@@ -56,21 +56,21 @@ Für die §§ 72, 73 und 73a wurde keine Rechtsprechung abgefragt.
 * Die Verordnungen nach § 72 Abs 2 und § 73 Abs 3 (nicht gelesen).
 * @nicht-modelliert 10007517/p72/abs2: Ermächtigung und Auftrag zur Verordnung; rechnet nichts.
 * @nicht-modelliert 10007517/p73/abs3/satz1: Auftrag zur Verordnung (Bezeichnung der Tätigkeiten); Eingabe in der Funktion zu Abs 2.
-* @nicht-modelliert 10007517/p73/abs3/satz2: Auftrag an die Verordnung, einen Übermittlungszeitpunkt festzulegen.
 * @nicht-modelliert 10007517/p73/abs3/satz3: Nur ein Anmerkungstext des RIS.
 * @nicht-modelliert 10007517/p73/abs5/satz1: Ermächtigung für Verordnungen nach dem aufgehobenen Abs 4.
 * @nicht-modelliert 10007517/p73/abs5/satz2: Ebenso.
+* @nicht-modelliert 10007517/p73/abs6: Ordnet an, dass die alten Abs 6 und 7 (Gewerberechtsnovelle 1988) bis zum Inkrafttreten einer Verordnung nach Abs 4 und 5 weitergelten; ihr Inhalt ist nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 72, 73, 73a GewO | `achtzig_db_grenze`, `alte_regeln_weiter`
+-- Modultabelle: §§ 72, 73, 73a GewO | `achtzig_db_grenze`, `altverwender_haben_bis_zum_verordnungstermin`
 
 namespace AustrianLawLean.GewO.KundenUndLaerm72
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.GewO.Genehmigungspflicht74 (abFassung)
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Beginn der gelesenen Fassung des § 72. -/
@@ -103,43 +103,53 @@ structure Aufschrift where
 /-- **§ 72 Abs 1:** Darf die Maschine in den inländischen Verkehr gebracht werden?
     * @key 10007517/p72/abs1 -/
 def inverkehrbringenZulaessig (tag : Datum) (inlaendischerVerkehr : Bool) (m : Maschine) (a : Option Aufschrift) : Option Bool :=
-  abFassung fassung72 tag
+  seit fassung72 tag
     (!inlaendischerVerkehr || !ueber80Dezibel m ||
       (match a with
        | some x => x.deutlichSichtbar && x.gutLesbar && x.dauerhaft && x.pegelNachVerordnungBestimmt
        | none => false))
 
-/-- **§ 72 Abs 3:** Trägt eine nicht unter Abs 1 fallende Maschine eine Aufschrift über die Geräuschentwicklung und besteht für die Art eine Verordnung, muss sie den nach der Verordnung ermittelten Pegel enthalten.
+/-- **§ 72 Abs 3:** Trägt eine nicht unter Abs 1 fallende Maschine eine Aufschrift über die Geräuschentwicklung und besteht für die Art eine Verordnung, muss sie den nach der Verordnung ermittelten Pegel enthalten. Für Maschinen
+    über 80 dB sagt Abs 3 nichts (`offen`; dort gilt Abs 1).
     * @key 10007517/p72/abs3 -/
-def freiwilligeAufschriftZulaessig (tag : Datum) (m : Maschine) (a : Aufschrift) (verordnungFuerArtBesteht : Bool) : Option Bool :=
-  abFassung fassung72 tag (ueber80Dezibel m || !verordnungFuerArtBesteht || a.pegelNachVerordnungBestimmt)
+def freiwilligeAufschriftZulaessig (tag : Datum) (m : Maschine) (a : Aufschrift) (verordnungFuerArtBesteht : Bool) : Option Wertung :=
+  seit fassung72 tag
+    (if ueber80Dezibel m then .offen else Wertung.ofBool (!verordnungFuerArtBesteht || a.pegelNachVerordnungBestimmt))
 
 /-! ## § 73: Geschäftsbedingungen -/
 
 /-- **§ 73 Abs 1:** Regelmäßig verwendete Geschäftsbedingungen sind in den Geschäftsräumen für Kunden ersichtlich zu machen.
     * @key 10007517/p73/abs1 -/
 def ersichtlichmachungErfuellt (tag : Datum) (regelmaessigVerwendet inKundenraeumenErsichtlich : Bool) : Option Bool :=
-  abFassung fassung73 tag (!regelmaessigVerwendet || inKundenraeumenErsichtlich)
+  seit fassung73 tag (!regelmaessigVerwendet || inKundenraeumenErsichtlich)
 
-/-- **§ 73 Abs 2 Satz 1:** Für in der Verordnung bezeichnete Tätigkeiten ist spätestens mit Beginn der Verwendung eine Ausfertigung dem Verein für Konsumenteninformation zu übermitteln, auch bei Änderungen.
-    * @key 10007517/p73/abs2/satz1 -/
-def uebermittlungAnVkiErfuellt (tag : Datum) (inVerordnungBezeichnet verwendet : Bool) (beginnDerVerwendung : Datum) (uebermittelt : Option Datum) : Option Wertung :=
-  abFassung fassung73 tag
+/-- Seit wann die Geschäftsbedingungen verwendet werden. -/
+inductive Verwendungsbeginn where
+  /-- Beginn der Verwendung (auch einer Änderung). -/
+  | neu (beginn : Datum)
+  /-- Schon im Zeitpunkt des Inkrafttretens der Verordnung verwendet; die Verordnung legt den Termin fest (`none`: nicht bekannt). -/
+  | beiInkrafttretenVerwendet (terminDerVerordnung : Option Datum)
+
+/-- **§ 73 Abs 2 Satz 1 und Abs 3 Satz 2:** Für in der Verordnung bezeichnete Tätigkeiten ist spätestens mit Beginn der Verwendung eine Ausfertigung dem Verein für Konsumenteninformation zu übermitteln, auch bei Änderungen. Wer die
+    Bedingungen schon beim Inkrafttreten der Verordnung verwendet, hat bis zu dem dort festgelegten Zeitpunkt Zeit.
+    * @key 10007517/p73/abs2/satz1
+    * @key 10007517/p73/abs3/satz2 -/
+def uebermittlungAnVkiErfuellt (tag : Datum) (inVerordnungBezeichnet verwendet : Bool) (beginn : Verwendungsbeginn) (uebermittelt : Option Datum) : Option Wertung :=
+  seit fassung73 tag
     (if !(inVerordnungBezeichnet && verwendet) then .ja
-     else match uebermittelt with
-       | some u => Wertung.ofBool (Datum.le u beginnDerVerwendung)
-       | none => .nein)
+     else match beginn with
+       | .neu b => match uebermittelt with
+         | some u => Wertung.ofBool (Datum.le u b)
+         | none => .nein
+       | .beiInkrafttretenVerwendet none => .offen
+       | .beiInkrafttretenVerwendet (some t) => match uebermittelt with
+         | some u => Wertung.ofBool (Datum.le u t)
+         | none => Wertung.ofBool (Datum.le tag t))
 
 /-- **§ 73 Abs 2 Satz 2:** Die Einstellung der Verwendung ist innerhalb eines Monats mitzuteilen.
     * @key 10007517/p73/abs2/satz2 -/
 def einstellungMitgeteilt (tag : Datum) (verwendungEingestellt mitteilung : Datum) : Option Wertung :=
-  abFassung fassung73 tag (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate verwendungEingestellt 1) mitteilung)
-
-/-- **§ 73 Abs 6:** Die alten Regeln des § 73 Abs 6 und 7 (Gewerberechtsnovelle 1988) gelten bis zum Inkrafttreten einer Verordnung nach Abs 4 und 5 weiter; Abs 4 ist aufgehoben, eine solche Verordnung kann also nicht
-    in Kraft treten.
-    * @key 10007517/p73/abs6 -/
-def alteRegelnGelten (tag : Datum) (verordnungNachAbs4Und5InKraft : Bool) : Option Bool :=
-  abFassung fassung73 tag (!verordnungNachAbs4Und5InKraft)
+  seit fassung73 tag (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate verwendungEingestellt 1) mitteilung)
 
 /-! ## § 73a: Waage -/
 
@@ -156,7 +166,7 @@ inductive Angebot where
     * @key 10007517/p73a/t1/satz1
     * @key 10007517/p73a/t1/satz2 -/
 def waageErforderlich (tag : Datum) (a : Angebot) (mitMasseangabe vorverpacktUndOriginalverschlossen : Bool) : Option Bool :=
-  abFassung fassung73a tag
+  seit fassung73a tag
     ((match a with
       | .preisNachMasse | .entnahmeMitMasseangabe => true
       | .sonst => false) && !(mitMasseangabe && vorverpacktUndOriginalverschlossen))
@@ -169,8 +179,11 @@ theorem achtzig_db_grenze :
     inverkehrbringenZulaessig ⟨2026, 1, 1⟩ true ⟨801, 700⟩ none = some false ∧
     inverkehrbringenZulaessig ⟨2026, 1, 1⟩ true ⟨700, 801⟩ none = some false := by decide
 
-/-- Ohne (nicht mehr mögliche) Verordnung gelten die alten Regeln weiter. -/
-theorem alte_regeln_weiter : alteRegelnGelten ⟨2026, 1, 1⟩ false = some true := by decide
+/-- Wer die Bedingungen schon beim Inkrafttreten der Verordnung verwendet, hat bis zu deren Termin Zeit; wer später beginnt, nicht. -/
+theorem altverwender_haben_bis_zum_verordnungstermin :
+    uebermittlungAnVkiErfuellt ⟨2026, 3, 2⟩ true true (.beiInkrafttretenVerwendet (some ⟨2026, 3, 2⟩)) none = some .ja ∧
+    uebermittlungAnVkiErfuellt ⟨2026, 3, 3⟩ true true (.beiInkrafttretenVerwendet (some ⟨2026, 3, 2⟩)) none = some .nein ∧
+    uebermittlungAnVkiErfuellt ⟨2026, 3, 3⟩ true true (.neu ⟨2026, 3, 2⟩) (some ⟨2026, 3, 3⟩) = some .nein := by decide
 
 /-- Vorverpackte, originalverschlossene Ware braucht keine Waage. -/
 theorem vorverpackt_ohne_waage :
@@ -196,10 +209,10 @@ set_option maxRecDepth 4000 in
 theorem grenze_freiwillige_aufschrift :
     let t : Datum := ⟨1997, 7, 1⟩
     let ohne : Aufschrift := ⟨true, true, true, false⟩
-    freiwilligeAufschriftZulaessig t ⟨800, 800⟩ ohne true = some false ∧
-    freiwilligeAufschriftZulaessig t ⟨800, 800⟩ ohne false = some true ∧
-    freiwilligeAufschriftZulaessig t ⟨800, 800⟩ { ohne with pegelNachVerordnungBestimmt := true } true = some true ∧
-    freiwilligeAufschriftZulaessig t ⟨801, 800⟩ ohne true = some true ∧
+    freiwilligeAufschriftZulaessig t ⟨800, 800⟩ ohne true = some .nein ∧
+    freiwilligeAufschriftZulaessig t ⟨800, 800⟩ ohne false = some .ja ∧
+    freiwilligeAufschriftZulaessig t ⟨800, 800⟩ { ohne with pegelNachVerordnungBestimmt := true } true = some .ja ∧
+    freiwilligeAufschriftZulaessig t ⟨801, 800⟩ ohne true = some .offen ∧
     freiwilligeAufschriftZulaessig ⟨1997, 6, 30⟩ ⟨800, 800⟩ ohne true = none := by decide
 
 set_option maxRecDepth 4000 in
@@ -210,17 +223,18 @@ theorem grenze_geschaeftsbedingungen :
     ersichtlichmachungErfuellt t true true = some true ∧
     ersichtlichmachungErfuellt t false false = some true ∧
     ersichtlichmachungErfuellt ⟨2010, 5, 20⟩ true true = none ∧
-    uebermittlungAnVkiErfuellt t true true b (some b) = some .ja ∧
-    uebermittlungAnVkiErfuellt t true true b (some ⟨2026, 3, 3⟩) = some .nein ∧
-    uebermittlungAnVkiErfuellt t true true b none = some .nein ∧
-    uebermittlungAnVkiErfuellt t false true b none = some .ja ∧
-    uebermittlungAnVkiErfuellt t true false b none = some .ja ∧
-    uebermittlungAnVkiErfuellt ⟨2010, 5, 20⟩ true true b none = none ∧
+    uebermittlungAnVkiErfuellt t true true (.neu b) (some b) = some .ja ∧
+    uebermittlungAnVkiErfuellt t true true (.neu b) (some ⟨2026, 3, 3⟩) = some .nein ∧
+    uebermittlungAnVkiErfuellt t true true (.neu b) none = some .nein ∧
+    uebermittlungAnVkiErfuellt t false true (.neu b) none = some .ja ∧
+    uebermittlungAnVkiErfuellt t true false (.neu b) none = some .ja ∧
+    uebermittlungAnVkiErfuellt t true true (.beiInkrafttretenVerwendet none) none = some .offen ∧
+    uebermittlungAnVkiErfuellt ⟨2026, 3, 9⟩ true true (.beiInkrafttretenVerwendet (some b)) (some b) = some .ja ∧
+    uebermittlungAnVkiErfuellt ⟨2026, 3, 9⟩ true true (.beiInkrafttretenVerwendet (some b)) (some ⟨2026, 3, 3⟩) = some .nein ∧
+    uebermittlungAnVkiErfuellt ⟨2010, 5, 20⟩ true true (.neu b) none = none ∧
     einstellungMitgeteilt t ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
     einstellungMitgeteilt t ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
-    einstellungMitgeteilt ⟨2010, 5, 20⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = none ∧
-    alteRegelnGelten t true = some false ∧
-    alteRegelnGelten ⟨2010, 5, 20⟩ false = none := by decide
+    einstellungMitgeteilt ⟨2010, 5, 20⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = none := by decide
 
 set_option maxRecDepth 4000 in
 theorem grenze_waage :

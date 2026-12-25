@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
 # Gewerbeordnung: Braucht die Betriebsanlage eine Genehmigung? (§§ 74 bis 76, 76b, 80a und 81 GewO 1994)
@@ -9,6 +11,8 @@ eine Genehmigung, wenn sie geeignet ist, jemanden zu gefährden oder zu stören.
 (Ladestationen, Photovoltaik) und wann eine Änderung neu genehmigt werden muss.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 74 (`NOR40194277`) seit 18. Juli 2017, § 75 (`NOR12082334`) seit 19. März 1994, § 76 (`NOR12089021`) seit 1. Juli 1997, § 76b (`NOR40281318`) seit 30. Oktober 2026, § 80a (`NOR40281319`) seit 30. Oktober 2026, § 81 (`NOR40277601`) seit 20. Mai 2026. Vorfassung: § 81 (`NOR40194279`, 18. Juli 2017 bis 19. Mai 2026).
+
+Die Freistellungen der §§ 76a, 76b und 80a und der Bestandsschutz des § 376 Z 73 (`NOR40281316`, seit 30. Oktober 2026) gehen in die Gesamtfragen ein; § 376 gehört sonst zum Übergangsrecht (§ 382: `NOR40281317`).
 Vor dem jeweiligen Beginn gibt das Modul keine Antwort.
 
 Zitate:
@@ -69,6 +73,12 @@ Zitate:
   * § 81 Abs 3: „Änderungen gemäß Abs. 2 Z 7 sind der zur Genehmigung der Anlage zuständigen Behörde vorher anzuzeigen.“
   * § 81 Abs 4 Satz 1: „Im Fall einer genehmigungspflichtigen Änderung nach Abs. 1, jedoch mindestens alle sieben Jahre, ist das Abfallwirtschaftskonzept fortzuschreiben.“
   * § 81 Abs 4 Satz 2: „Die Fortschreibung einer gültigen Umwelterklärung gemäß der Verordnung (EG) Nr. 1221/2009 über die freiwillige Teilnahme von Organisationen an einem Gemeinschaftssystem für Umweltmanagement und Umweltbetriebsprüfung (EMAS), ABl. Nr. L 342 vom 22. 12. 2009, S. 1, gilt als Fortschreibung im Sinne dieses Bundesgesetzes.“
+* **§ 376 GewO** (`NOR40281316`):
+  * § 376 Z 73 Satz 1: „E-Ladestationen für elektrisch betriebene Kraftfahrzeuge, Photovoltaikanlagen und elektrische Batteriespeicher im Sinne des Anhangs 1 Z 16 lit. c oder Z 17 lit. c EABG, die Gegenstand oder Bestandteil einer gewerblichen Betriebsanlage sind und bis zum Tag vor dem Inkrafttreten dieses Bundesgesetzes errichtet und betrieben worden sind, bedürfen keiner Genehmigung im Sinne des Ersten Hauptstücks, 8. Kapitel.“
+  * § 376 Z 73 Satz 2: „Sofern für solche Geräte und Ausstattungen nicht entweder a) eine höchstens fünf Jahre alte Ausführungsbestätigung durch einen uneingeschränkt im Sinne der §§ 76b Abs. 2 und 80a Abs. 2 zur Ausübung des Gewerbes der Elektrotechnik oder uneingeschränkt zur Ausübung des Gewerbes der Baumeister befugten Gewerbetreibenden, oder b) ein höchstens fünf Jahre, bei außergewöhnlicher Beanspruchung (beispielsweise explosionsgefährdete Bereiche oder Verwendung explosionsgefährlicher Arbeitsstoffe) ein höchstens drei Jahre, alter Prüfbericht und die Dokumentation zur Überprüfung der elektrotechnischen Betriebssicherheit gemäß der ESV 2012 und den dem Stand der Technik entsprechenden Regeln der Technik, erstellt worden ist und im Sinne der §§ 76b Abs. 4 oder 80a Abs. 4 zur jederzeitigen Einsicht durch die Behörde bereit gehalten wird, muss für solche Geräte und Ausstattungen bis spätestens sechs Monate nach dem im § 382 Abs. 122 bestimmten Zeitpunkt eine Überprüfung der elektrotechnischen Betriebssicherheit gemäß den dem Stand der Technik entsprechenden Regeln der Technik durchgeführt und der Prüfbericht und die Dokumentation im Sinne der §§ 76b Abs. 4 oder §80a Abs. 4 zur jederzeitigen Einsicht durch die Behörde bereitgehalten werden.“
+* **§ 382 GewO** (`NOR40281317`):
+  * § 382 Abs 122: „§ 81 Abs. 2 Z 11 in der Fassung des Bundesgesetzes BGBl. I Nr. 33/2026 tritt mit Ablauf des Tages seiner Kundmachung in Kraft.“
+  * § 382 Abs 123: „§ 2 Abs. 1 Z 14 und Abs. 4 Z 10, § 57 Abs. 5, § 76b, § 79d Abs. 2 Z 2, § 80 Abs. 1 und 3, § 80a, § 82c, § 90a, § 114, § 144 Abs. 2 Z 4, § 333b, § 358a, § 366 Abs. 1 Z 3b und 11, § 367 Z 24b bis 24d und § 376 Z 73 in der Fassung des Bundesgesetzes BGBl. I Nr. 100/2026 treten mit Ablauf des Tages der Kundmachung in Kraft; gleichzeitig tritt § 54 Abs. 3 außer Kraft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -98,6 +108,9 @@ VfGH, § 74 (9 Treffer, nur Leitsätze und Rechtssätze): die Treffer betreffen 
 
 * § 80a Abs 1 spricht von ‚Änderungen gewerblicher Betriebsanlagen‘, nicht von genehmigten. Ob er auch für eine noch nicht genehmigte Anlage gilt, sagt er nicht; das Modell gibt dort ‚offen‘.
 * § 74 Abs 6 verweist auf den ‚vorletzten und letzten Satz‘ von Abs 4: das sind die Sätze 2 und 3 (Anzeige und Fortgeltung). Abs 4 hat drei Sätze, der Verweis passt.
+* § 376 Z 73 knüpft die Sechsmonatsfrist an den ‚im § 382 Abs. 122 bestimmten Zeitpunkt‘ (ebenso § 366 Abs 1 Z 3b). Abs 122 betrifft § 81 Abs 2 Z 11 (BGBl. I Nr. 33/2026), das Inkrafttreten der Novelle steht in Abs 123.
+  So steht es auch im BGBl. I Nr. 100/2026 (Seite unter `site/fehler/`). Das Modell rechnet beide Lesarten und gibt `offen`, wo sie verschieden ausgehen.
+* § 376 Z 73 sagt nicht, an welchem Tag die Ausführungsbestätigung bzw. der Prüfbericht höchstens fünf oder drei Jahre alt sein muss; das Alter ist daher eine Eingabe (Wertung).
 * § 76 Abs 3 und § 81 Abs 2 Z 6 gehören zusammen: Eine freigestellte Maschine ist nur dann unbeachtlich, wenn Verbindung oder Zahl keine Gefährdung bewirken können.
 
 ## Befunde
@@ -105,6 +118,8 @@ VfGH, § 74 (9 Treffer, nur Leitsätze und Rechtssätze): die Treffer betreffen 
 * **Es genügt die Eignung, nicht der Schaden (`eignung_genuegt`).**
 * **Gast im Hotel ist kein Nachbar, der Hotelinhaber für seine Gäste schon (`gast_kein_nachbar`, `hotel_fuer_gaeste`).**
 * **Ein bloß geringerer Verkaufswert des Hauses ist keine Gefährdung des Eigentums (`wertminderung_keine_gefaehrdung`).**
+* **Seit 30. Oktober 2026 brauchen reine Ladestationsanlagen und Photovoltaik an genehmigten Anlagen keine Genehmigung, auch Bestandsgeräte nicht (`freistellung_in_beiden_fragen`).**
+* **Bestandsgeräte ohne frische Bestätigung sind binnen sechs Monaten zu überprüfen, wann die Frist endet, ist wegen eines Verweisfehlers offen (`bestandsgeraet_frist_je_lesart`).**
 * **Seit 20. Mai 2026 dürfen vorübergehende Veranstaltungsänderungen sechs statt vier Wochen dauern (`veranstaltung_laenger`).**
 
 ## Annahmen
@@ -119,20 +134,19 @@ VfGH, § 74 (9 Treffer, nur Leitsätze und Rechtssätze): die Treffer betreffen 
 * @nicht-modelliert 10007517/p74/abs7: Verordnungsermächtigung des Bundesministers; die Freistellung nach einer solchen Verordnung ist Eingabe von `genehmigungspflichtig`.
 * @nicht-modelliert 10007517/p76/abs1: Verordnungsermächtigung; die Freistellung durch eine Verordnung ist Eingabe von `freigestellteMaschineBeachtlich`.
 * Die Gewerbeordnung 1994 selbst rechnet das Modul nur für die genannten Stellen; das Verfahren (§§ 353 bis 360) gehört zu späteren Paketen.
+* Die Strafen nach § 366 Abs 1 Z 3b und § 367 Z 24b und das übrige Übergangsrecht (§§ 376, 382) gehören zu einem späteren Paket.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 74, 75, 76, 76b, 80a, 81 Abs 1 bis 4 GewO | `eignung_genuegt`, `gast_kein_nachbar`, `hotel_fuer_gaeste`, `wertminderung_keine_gefaehrdung`, `veranstaltung_laenger`
+-- Modultabelle: §§ 74, 75, 76, 76b, 80a, 81 Abs 1 bis 4, 376 Z 73 GewO | `eignung_genuegt`, `gast_kein_nachbar`, `hotel_fuer_gaeste`, `wertminderung_keine_gefaehrdung`, `veranstaltung_laenger`, `freistellung_in_beiden_fragen`, `bestandsgeraet_frist_je_lesart`
 
 namespace AustrianLawLean.GewO.Genehmigungspflicht74
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- Die Antwort nur ab dem Beginn der gelesenen Fassung. -/
-def abFassung {α : Type} (beginn tag : Datum) (x : α) : Option α :=
-  if Datum.le beginn tag then some x else none
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Beginn der gelesenen Fassung des § 74. -/
 def fassung74 : Datum := ⟨2017, 7, 18⟩
@@ -152,7 +166,7 @@ def fassung81neu : Datum := ⟨2026, 5, 20⟩
 /-- **§ 74 Abs 1:** Eine gewerbliche Betriebsanlage ist eine örtlich gebundene Einrichtung, die nicht bloß vorübergehend einer gewerblichen Tätigkeit dienen soll.
     * @key 10007517/p74/abs1 -/
 def betriebsanlage (tag : Datum) (oertlichGebunden gewerblicheTaetigkeit : Bool) (nichtBlossVoruebergehendBestimmt : Wertung) : Option Wertung :=
-  abFassung fassung74 tag
+  seit fassung74 tag
     (Wertung.und (Wertung.ofBool (oertlichGebunden && gewerblicheTaetigkeit)) nichtBlossVoruebergehendBestimmt)
 
 /-! ## § 74 Abs 2: die Eignung und ihre fünf Richtungen -/
@@ -253,21 +267,13 @@ def urheberZaehlt : Urheber → Wertung
   | .nutzerArtGemaess => .ja
   | .nutzerNichtArtGemaess => .offen
 
-/-- **§ 74 Abs 2 und 3:** Genehmigungspflicht einer Betriebsanlage: Eignung durch einen zählenden Urheber, und keine Freistellung durch eine Verordnung nach Abs 7.
-    Vor Abs 4 bis 6 zu lesen.
-    * @key 10007517/p74/abs2/satz1 -/
-def genehmigungspflichtig (tag : Datum) (anlage : Wertung) (e : Eignung) (urheber : Urheber) (freigestelltDurchVerordnung : Wertung) : Option Wertung :=
-  abFassung fassung74 tag
-    (Wertung.und (Wertung.nicht freigestelltDurchVerordnung)
-      (Wertung.und anlage (Wertung.und (geeignet e) (urheberZaehlt urheber))))
-
 /-! ## § 74 Abs 4 bis 6: andere Bewilligungen -/
 
 /-- **§ 74 Abs 4 Satz 1:** Eine Bergbauanlage, in der auch gewerblich gearbeitet wird, braucht keine Genehmigung, wenn sie bergrechtlich bewilligt ist, die gewerblichen Tätigkeiten
     in wirtschaftlichem und fachlichem Zusammenhang mit Tätigkeiten des § 2 Abs 1 GewO oder § 107 MinroG stehen und der Bergbaucharakter gewahrt bleibt.
     * @key 10007517/p74/abs4/satz1 -/
 def bergbauAnlageFrei (tag : Datum) (bergrechtlichBewilligt : Bool) (zusammenhang charakterGewahrt : Wertung) : Option Wertung :=
-  abFassung fassung74 tag
+  seit fassung74 tag
     (Wertung.und (Wertung.ofBool bergrechtlichBewilligt) (Wertung.und zusammenhang charakterGewahrt))
 
 /-- **§ 74 Abs 4 Satz 2 und Abs 6:** Verliert eine nach anderen Vorschriften bewilligte Anlage ihren Charakter und hat sie den einer gewerblichen Betriebsanlage, ist das unverzüglich
@@ -275,17 +281,17 @@ def bergbauAnlageFrei (tag : Datum) (bergrechtlichBewilligt : Bool) (zusammenhan
     * @key 10007517/p74/abs4/satz2
     * @key 10007517/p74/abs6 -/
 def anzeigepflichtCharakterwechsel (tag : Datum) (andererCharakterVerloren jetztGewerblicheAnlage : Wertung) : Option Wertung :=
-  abFassung fassung74 tag (Wertung.und andererCharakterVerloren jetztGewerblicheAnlage)
+  seit fassung74 tag (Wertung.und andererCharakterVerloren jetztGewerblicheAnlage)
 
 /-- **§ 74 Abs 4 Satz 3 und Abs 6:** Ab dem Einlangen der Anzeige bei der Gewerbebehörde gilt die bisherige Anlagenbewilligung als Genehmigung; davor nicht. Der Tag des Einlangens zählt.
     * @key 10007517/p74/abs4/satz3 -/
 def giltAlsGenehmigt (tag anzeigeEingelangt : Datum) (bisherBewilligt : Bool) : Option Bool :=
-  abFassung fassung74 tag (bisherBewilligt && Datum.le anzeigeEingelangt tag)
+  seit fassung74 tag (bisherBewilligt && Datum.le anzeigeEingelangt tag)
 
 /-- **§ 74 Abs 5:** Eine Stromerzeugungsanlage, die auch Wärme gewinnt und abgibt, braucht keine Genehmigung, wenn sie nach anderen Bundesvorschriften bewilligt ist und ihr Charakter gewahrt bleibt.
     * @key 10007517/p74/abs5 -/
 def stromanlageFrei (tag : Datum) (dientAuchDerWaerme : Bool) (zusammenhang nachAnderemBundesrechtBewilligt charakterGewahrt : Wertung) : Option Wertung :=
-  abFassung fassung74 tag (Wertung.und (Wertung.ofBool dientAuchDerWaerme)
+  seit fassung74 tag (Wertung.und (Wertung.ofBool dientAuchDerWaerme)
     (Wertung.und zusammenhang (Wertung.und nachAnderemBundesrechtBewilligt charakterGewahrt)))
 
 /-! ## § 75: Eigentum und Nachbarn -/
@@ -293,14 +299,14 @@ def stromanlageFrei (tag : Datum) (dientAuchDerWaerme : Bool) (zusammenhang nach
 /-- **§ 75 Abs 1:** Die bloße Möglichkeit, dass der Verkehrswert sinkt, ist keine Gefährdung des Eigentums.
     * @key 10007517/p75/abs1 -/
 def eigentumGefaehrdet (tag : Datum) (nurVerkehrswertKannSinken : Bool) (andereGefaehrdung : Wertung) : Option Wertung :=
-  abFassung fassung75 tag (if nurVerkehrswertKannSinken then .nein else andereGefaehrdung)
+  seit fassung75 tag (if nurVerkehrswertKannSinken then .nein else andereGefaehrdung)
 
 /-- **§ 75 Abs 2 Satz 1 und 2:** Nachbar ist, wer gefährdet oder belästigt werden könnte oder dessen Eigentum oder dingliches Recht gefährdet werden könnte; wer sich nur
     vorübergehend in der Nähe aufhält und nicht dinglich berechtigt ist, ist keiner.
     * @key 10007517/p75/abs2/satz1
     * @key 10007517/p75/abs2/satz2 -/
 def nachbar (tag : Datum) (koennteBetroffenSein : Wertung) (nurVoruebergehend dinglichBerechtigt : Bool) : Option Wertung :=
-  abFassung fassung75 tag (if nurVoruebergehend && !dinglichBerechtigt then .nein else koennteBetroffenSein)
+  seit fassung75 tag (if nurVoruebergehend && !dinglichBerechtigt then .nein else koennteBetroffenSein)
 
 /-- Einrichtungen, deren Inhaber für die dort Verweilenden als Nachbar gilt. -/
 inductive Einrichtung where
@@ -314,43 +320,43 @@ inductive Einrichtung where
 /-- **§ 75 Abs 2 Satz 3 erster Teil:** Der Inhaber einer Einrichtung, in der sich regelmäßig Personen vorübergehend aufhalten, ist Nachbar, soweit es um den Schutz dieser Personen geht.
     * @key 10007517/p75/abs2/satz3 -/
 def inhaberAlsNachbar (tag : Datum) (e : Einrichtung) (personenKoennenBetroffenSein : Wertung) : Option Wertung :=
-  abFassung fassung75 tag (Wertung.und
+  seit fassung75 tag (Wertung.und
     (match e with
       | .andere w => w
       | _ => .ja) personenKoennenBetroffenSein)
 
 /-- **§ 75 Abs 2 Satz 3 zweiter Teil:** Der Schulerhalter ist Nachbar hinsichtlich der Schüler, Lehrer und ständig Beschäftigten der Schule. -/
 def schulerhalterAlsNachbar (tag : Datum) (schutzPersonImSinneDesSatzes : Bool) (koenntenBetroffenSein : Wertung) : Option Wertung :=
-  abFassung fassung75 tag (Wertung.und (Wertung.ofBool schutzPersonImSinneDesSatzes) koenntenBetroffenSein)
+  seit fassung75 tag (Wertung.und (Wertung.ofBool schutzPersonImSinneDesSatzes) koenntenBetroffenSein)
 
 /-- **§ 75 Abs 3:** Wer auf einem grenznahen Grundstück im Ausland wohnt, ist als Nachbar zu behandeln, wenn österreichische Nachbarn dort rechtlich oder tatsächlich gleich geschützt sind.
     * @key 10007517/p75/abs3 -/
 def nachbarAusland (tag : Datum) (erfuelltAbs2Satz1 : Wertung) (wohntAufGrenznahemGrundstueck : Bool) (gleicherSchutzRechtlichOderTatsaechlich : Wertung) : Option Wertung :=
-  abFassung fassung75 tag (if wohntAufGrenznahemGrundstueck then Wertung.und erfuelltAbs2Satz1 gleicherSchutzRechtlichOderTatsaechlich else .offen)
+  seit fassung75 tag (if wohntAufGrenznahemGrundstueck then Wertung.und erfuelltAbs2Satz1 gleicherSchutzRechtlichOderTatsaechlich else .offen)
 
 /-! ## § 76: freigestellte Maschinen -/
 
 /-- **§ 76 Abs 2 Satz 1:** Ohne Verordnung zu dieser Bauart oder Maschine stellt der Minister auf Antrag mit Bescheid fest, ob sie allein keine Genehmigungspflicht begründet.
     * @key 10007517/p76/abs2/satz1 -/
 def feststellungsbescheidMoeglich (tag : Datum) (verordnungRegeltEsSchon antragGestellt : Bool) : Option Bool :=
-  abFassung fassung76 tag (!verordnungRegeltEsSchon && antragGestellt)
+  seit fassung76 tag (!verordnungRegeltEsSchon && antragGestellt)
 
 /-- **§ 76 Abs 2 Satz 2:** Antragsberechtigt sind der Erzeuger und andere Personen, die ein sachliches Interesse nachweisen.
     * @key 10007517/p76/abs2/satz2 -/
 def antragsberechtigt (tag : Datum) (erzeuger : Bool) (sachlichesInteresseNachgewiesen : Wertung) : Option Wertung :=
-  abFassung fassung76 tag (Wertung.oder (Wertung.ofBool erzeuger) sachlichesInteresseNachgewiesen)
+  seit fassung76 tag (Wertung.oder (Wertung.ofBool erzeuger) sachlichesInteresseNachgewiesen)
 
 /-- **§ 76 Abs 3:** Eine nach Abs 1 oder 2 freigestellte Maschine zählt im Verfahren nur, wenn durch ihre Verbindung mit anderen Teilen oder ihre Anzahl Gefährdungen bewirkt werden können.
     * @key 10007517/p76/abs3 -/
 def freigestellteMaschineBeachtlich (tag : Datum) (durchVerbindung durchAnzahl : Wertung) : Option Wertung :=
-  abFassung fassung76 tag (Wertung.oder durchVerbindung durchAnzahl)
+  seit fassung76 tag (Wertung.oder durchVerbindung durchAnzahl)
 
 /-! ## §§ 76b und 80a: Ladestationen, Photovoltaik, Batterien -/
 
 /-- **§ 76b Abs 1:** Eine Anlage, die ausschließlich E-Ladestationen betreibt, braucht keine Genehmigung. Trifft das nicht zu, sagt der Absatz dazu nichts.
     * @key 10007517/p76b/abs1 -/
 def ladestationAnlageFrei (tag : Datum) (ausschliesslichLadestationen : Bool) : Option Wertung :=
-  abFassung fassung2026 tag (if ausschliesslichLadestationen then .ja else .offen)
+  seit fassung2026 tag (if ausschliesslichLadestationen then .ja else .offen)
 
 /-- Der Gegenstand einer Änderung nach § 80a Abs 1. -/
 inductive Errichtung where
@@ -366,7 +372,7 @@ inductive Errichtung where
 /-- **§ 80a Abs 1:** Solche Änderungen brauchen keine Genehmigung. Für eine noch nicht genehmigte Anlage lässt der Wortlaut es offen; bei anderen Änderungen sagt der Absatz nichts.
     * @key 10007517/p80a/abs1 -/
 def aenderungFrei80a (tag : Datum) (anlageGenehmigt : Bool) (e : Errichtung) : Option Wertung :=
-  abFassung fassung2026 tag
+  seit fassung2026 tag
     (let erfasst := match e with
       | .photovoltaik z d => z && d
       | .ladestationen z => z
@@ -390,7 +396,7 @@ inductive Befugnis where
     * @key 10007517/p80a/abs2/satz1
     * @key 10007517/p80a/abs2/satz2 -/
 def darfPlanenUndErrichten (tag : Datum) (b : Befugnis) : Option Bool :=
-  abFassung fassung2026 tag
+  seit fassung2026 tag
     (match b with
       | .elektrotechnikUneingeschraenkt | .elektrotechnikOhneAlarmanlagen | .baumeisterUneingeschraenkt => true
       | .elektrotechnikSonstEingeschraenkt | .andere => false)
@@ -406,7 +412,7 @@ def pruefabstandJahre : Wertung → Option Nat
     * @key 10007517/p76b/abs3
     * @key 10007517/p80a/abs3 -/
 def pruefungRechtzeitig (tag : Datum) (aussergewoehnlich : Wertung) (letzte pruefung : Datum) : Option Wertung :=
-  abFassung fassung2026 tag
+  seit fassung2026 tag
     (match pruefabstandJahre aussergewoehnlich with
       | some j => Wertung.ofBool (Datum.le pruefung (Datum.plusJahre letzte j))
       | none =>
@@ -425,14 +431,14 @@ inductive Aufbewahrungsort where
     * @key 10007517/p76b/abs4/satz1
     * @key 10007517/p76b/abs4/satz2 -/
 def aufbewahrung76b (tag : Datum) (anlageIstStandortOderBetriebsstaette aufErsuchenUebermittelt : Bool) : Option Aufbewahrungsort :=
-  abFassung fassung2026 tag
+  seit fassung2026 tag
     (if aufErsuchenUebermittelt then .nichtVorOrtNoetig
      else if anlageIstStandortOderBetriebsstaette then .inDerBetriebsanlage else .amStandortDerGewerbeberechtigung)
 
 /-- **§ 80a Abs 4:** Die Unterlagen sind in der Betriebsanlage aufzubewahren (einen Ausweichort nennt der Absatz nicht); hat die Behörde sie auf Ersuchen erhalten, nimmt § 82c die Pflicht weg.
     * @key 10007517/p80a/abs4 -/
 def aufbewahrung80a (tag : Datum) (aufErsuchenUebermittelt : Bool) : Option Aufbewahrungsort :=
-  abFassung fassung2026 tag (if aufErsuchenUebermittelt then .nichtVorOrtNoetig else .inDerBetriebsanlage)
+  seit fassung2026 tag (if aufErsuchenUebermittelt then .nichtVorOrtNoetig else .inDerBetriebsanlage)
 
 /-! ## § 81: Änderungen genehmigter Anlagen -/
 
@@ -440,12 +446,12 @@ def aufbewahrung80a (tag : Datum) (aufErsuchenUebermittelt : Bool) : Option Aufb
     Anlage sagt der Satz nichts.
     * @key 10007517/p81/abs1/satz1 -/
 def aenderungNachAbs1 (tag : Datum) (anlageGenehmigt : Bool) (erforderlich : Wertung) : Option Wertung :=
-  abFassung fassung81alt tag (if anlageGenehmigt then erforderlich else .offen)
+  seit fassung81alt tag (if anlageGenehmigt then erforderlich else .offen)
 
 /-- **§ 81 Abs 1 Satz 2:** Wie weit die bereits genehmigte Anlage mit genehmigt werden muss: so weit es wegen der Änderung erforderlich ist.
     * @key 10007517/p81/abs1/satz2 -/
 def altbestandMitgenehmigen (tag : Datum) (aenderungGenehmigungspflichtig altbestandWegenAenderungBetroffen : Wertung) : Option Wertung :=
-  abFassung fassung81alt tag (Wertung.und aenderungGenehmigungspflichtig altbestandWegenAenderungBetroffen)
+  seit fassung81alt tag (Wertung.und aenderungGenehmigungspflichtig altbestandWegenAenderungBetroffen)
 
 /-- Die elf Ausnahmen des § 81 Abs 2. -/
 inductive Ausnahme81 where
@@ -490,7 +496,7 @@ def hoechstdauerVeranstaltungTage (tag : Datum) : Nat :=
     * @key 10007517/p81/abs2/z10
     * @key 10007517/p81/abs2/z11 -/
 def ausgenommen (tag : Datum) : Ausnahme81 → Option Wertung
-  | a => abFassung fassung81alt tag
+  | a => seit fassung81alt tag
     (match a with
       | .zugelassen79c b => Wertung.ofBool b
       | .einhaltungNachtraeglicherAuflagen b => Wertung.ofBool b
@@ -505,27 +511,87 @@ def ausgenommen (tag : Datum) : Ausnahme81 → Option Wertung
       | .veranstaltung d g u =>
         Wertung.und (Wertung.ofBool (decide (d ≤ hoechstdauerVeranstaltungTage tag))) (Wertung.und g u))
 
-/-- **§ 81 Abs 1 und 2:** Braucht die Änderung eine Genehmigung? Die Ausnahme geht vor. -/
-def aenderungGenehmigungspflichtig (tag : Datum) (anlageGenehmigt : Bool) (erforderlich : Wertung) (ausnahme : Ausnahme81) : Option Wertung :=
-  match aenderungNachAbs1 tag anlageGenehmigt erforderlich, ausgenommen tag ausnahme with
-  | some r, some a => some (Wertung.und (Wertung.nicht a) r)
-  | _, _ => none
-
 /-- **§ 81 Abs 3:** Eine Änderung nach Abs 2 Z 7 ist vorher anzuzeigen; eine Anzeige am Tag der Änderung bleibt offen.
     * @key 10007517/p81/abs3 -/
 def anzeigeZ7Rechtzeitig (tag anzeige aenderung : Datum) : Option Wertung :=
-  abFassung fassung81alt tag
+  seit fassung81alt tag
     (if Datum.lt anzeige aenderung then .ja else if anzeige == aenderung then .offen else .nein)
 
 /-- **§ 81 Abs 4 Satz 1:** Das Abfallwirtschaftskonzept ist bei jeder genehmigungspflichtigen Änderung, spätestens aber sieben Jahre nach der letzten Fassung fortzuschreiben.
     * @key 10007517/p81/abs4/satz1 -/
 def konzeptFortschreibungFaellig (tag letzteFassung : Datum) (genehmigungspflichtigeAenderung : Bool) : Option Bool :=
-  abFassung fassung81alt tag (genehmigungspflichtigeAenderung || Datum.lt (Datum.plusJahre letzteFassung 7) tag)
+  seit fassung81alt tag (genehmigungspflichtigeAenderung || Datum.lt (Datum.plusJahre letzteFassung 7) tag)
 
 /-- **§ 81 Abs 4 Satz 2:** Die Fortschreibung einer gültigen EMAS-Umwelterklärung gilt als Fortschreibung.
     * @key 10007517/p81/abs4/satz2 -/
 def emasErsetzt (tag : Datum) (umwelterklaerungGueltig fortgeschrieben : Bool) : Option Bool :=
-  abFassung fassung81alt tag (umwelterklaerungGueltig && fortgeschrieben)
+  seit fassung81alt tag (umwelterklaerungGueltig && fortgeschrieben)
+
+/-! ## § 376 Z 73: Bestandsgeräte -/
+
+/-- **§ 376 Z 73:** Ein Bestandsgerät (Ladestation, Photovoltaikanlage, Batteriespeicher) ist bis zum Tag vor dem Inkrafttreten der Novelle errichtet und betrieben worden. -/
+def istBestandsgeraet (errichtet : Datum) (betriebenBisDahin : Bool) : Bool := Datum.lt errichtet fassung2026 && betriebenBisDahin
+
+/-- Die Kundmachung, an die der Wortlaut (‚§ 382 Abs. 122‘) die Frist knüpft: BGBl. I Nr. 33/2026, ausgegeben am 19. Mai 2026. -/
+def kundmachung382Abs122 : Datum := ⟨2026, 5, 19⟩
+/-- Die Kundmachung, von der § 382 Abs 123 handelt: BGBl. I Nr. 100/2026, ausgegeben am 29. Oktober 2026. -/
+def kundmachung382Abs123 : Datum := ⟨2026, 10, 29⟩
+
+/-- Sechs Monate nach dem Ablauf des Tages der Kundmachung. -/
+def fristEnde376 (kundmachung : Datum) : Datum := Datum.plusMonate kundmachung 6
+
+/-- **§ 376 Z 73:** Ist die Überprüfung am Tag `durchgefuehrt` rechtzeitig? Der Verweis auf ‚§ 382 Abs. 122‘ steht so im Bundesgesetzblatt, meint aber der Sache nach wohl Abs 123. Gehen die
+    Lesarten auseinander, ist das Ergebnis `offen`. -/
+def ueberpruefungRechtzeitig376 (tag durchgefuehrt : Datum) : Option Wertung :=
+  seit fassung2026 tag
+    (match rechtzeitigMitOderOhneVerschiebung (fristEnde376 kundmachung382Abs122) durchgefuehrt,
+        rechtzeitigMitOderOhneVerschiebung (fristEnde376 kundmachung382Abs123) durchgefuehrt with
+     | .ja, .ja => .ja
+     | .nein, .nein => .nein
+     | _, _ => .offen)
+
+/-- **§ 376 Z 73:** Muss ein Bestandsgerät überprüft werden? Nicht, wenn eine höchstens fünf Jahre alte Ausführungsbestätigung eines befugten Gewerbetreibenden (lit. a) oder ein höchstens fünf
+    (bei außergewöhnlicher Beanspruchung drei) Jahre alter Prüfbericht samt Dokumentation (lit. b) erstellt ist und bereitgehalten wird (oder der Behörde übermittelt wurde). -/
+def ueberpruefungNoetig376 (tag : Datum) (bestandsgeraet : Bool) (bestaetigungHoechstensFuenfJahreAlt pruefberichtNichtZuAlt : Wertung) (bereitgehaltenOderUebermittelt : Bool) : Option Wertung :=
+  seit fassung2026 tag
+    (Wertung.und (Wertung.ofBool bestandsgeraet)
+      (Wertung.nicht (Wertung.und (Wertung.oder bestaetigungHoechstensFuenfJahreAlt pruefberichtNichtZuAlt) (Wertung.ofBool bereitgehaltenOderUebermittelt))))
+
+/-! ## Die Gesamtfragen: braucht die Anlage, braucht die Änderung eine Genehmigung? -/
+
+/-- Freistellungen, die eine Genehmigung ersetzen. -/
+structure Freistellungen where
+  /-- § 76a: Es geht nur um einen Gastgarten, der ohne Genehmigung betrieben werden darf (`Gastgarten76a.betrieb`). -/
+  nurFreierGastgarten : Bool
+  /-- § 76b Abs 1: Die Anlage betreibt ausschließlich E-Ladestationen. -/
+  ausschliesslichLadestationen : Bool
+  /-- § 80a Abs 1: Gegenstand der Änderung, sonst `sonstiges`. -/
+  errichtung : Errichtung
+  /-- § 376 Z 73: Es geht um ein Bestandsgerät (`istBestandsgeraet`). -/
+  bestandsgeraet : Bool
+
+/-- Keine Freistellung liegt vor. -/
+def keineFreistellung : Freistellungen := ⟨false, false, .sonstiges, false⟩
+
+/-- Ist die Genehmigung am Tag ersetzt? §§ 76b, 80a und 376 Z 73 gelten erst seit dem 30. Oktober 2026; davor entscheiden die allgemeinen Regeln. -/
+def freigestellt (tag : Datum) (anlageGenehmigt : Bool) (f : Freistellungen) : Bool :=
+  f.nurFreierGastgarten || (Datum.le fassung2026 tag &&
+    (f.ausschliesslichLadestationen || f.bestandsgeraet || aenderungFrei80a tag anlageGenehmigt f.errichtung == some .ja))
+
+/-- **§ 74 Abs 2 und 3:** Genehmigungspflicht einer Betriebsanlage: Eignung durch einen zählenden Urheber, keine Freistellung durch eine Verordnung nach Abs 7 und keine nach §§ 76a, 76b oder 376 Z 73.
+    Vor Abs 4 bis 6 zu lesen.
+    * @key 10007517/p74/abs2/satz1 -/
+def genehmigungspflichtig (tag : Datum) (anlage : Wertung) (e : Eignung) (urheber : Urheber) (freigestelltDurchVerordnung : Wertung) (f : Freistellungen) : Option Wertung :=
+  seit fassung74 tag
+    (if freigestellt tag false f then .nein
+     else Wertung.und (Wertung.nicht freigestelltDurchVerordnung)
+      (Wertung.und anlage (Wertung.und (geeignet e) (urheberZaehlt urheber))))
+
+/-- **§ 81 Abs 1 und 2:** Braucht die Änderung eine Genehmigung? Die Freistellung und die Ausnahme gehen vor. -/
+def aenderungGenehmigungspflichtig (tag : Datum) (anlageGenehmigt : Bool) (erforderlich : Wertung) (ausnahme : Ausnahme81) (f : Freistellungen) : Option Wertung :=
+  match aenderungNachAbs1 tag anlageGenehmigt erforderlich, ausgenommen tag ausnahme with
+  | some r, some a => some (if freigestellt tag anlageGenehmigt f then .nein else Wertung.und (Wertung.nicht a) r)
+  | _, _ => none
 
 /-! ## Sätze -/
 
@@ -548,12 +614,35 @@ theorem hotel_fuer_gaeste : inhaberAlsNachbar ⟨2026, 1, 1⟩ .beherbergungsbet
 /-- Sinkt nur der Verkehrswert, liegt keine Gefährdung des Eigentums vor, was immer sonst offen ist. -/
 theorem wertminderung_keine_gefaehrdung (tag : Datum) (w : Wertung) (h : Datum.le fassung75 tag = true) :
     eigentumGefaehrdet tag true w = some .nein := by
-  simp [eigentumGefaehrdet, abFassung, h]
+  simp [eigentumGefaehrdet, seit, h]
 
 /-- Fünf Wochen Veranstaltungsänderung: am 19. Mai 2026 zu lang, am 20. Mai 2026 ausgenommen. -/
 theorem veranstaltung_laenger :
     ausgenommen ⟨2026, 5, 19⟩ (.veranstaltung 35 .ja .ja) = some .nein ∧
     ausgenommen ⟨2026, 5, 20⟩ (.veranstaltung 35 .ja .ja) = some .ja := by decide
+
+/-- Derselbe Fall bekommt überall dieselbe Antwort: Photovoltaik an genehmigter Anlage und reine Ladestationsanlage sind seit 30. Oktober 2026 frei, davor nicht. -/
+theorem freistellung_in_beiden_fragen :
+    let pv : Freistellungen := { keineFreistellung with errichtung := .photovoltaik true true }
+    let lade : Freistellungen := { keineFreistellung with ausschliesslichLadestationen := true }
+    aenderungGenehmigungspflichtig ⟨2026, 10, 30⟩ true .ja (.abfallkonzept false) pv = some .nein ∧
+    aenderungGenehmigungspflichtig ⟨2026, 10, 29⟩ true .ja (.abfallkonzept false) pv = some .ja ∧
+    aenderungGenehmigungspflichtig ⟨2026, 10, 30⟩ false .ja (.abfallkonzept false) pv = some .offen ∧
+    aenderungGenehmigungspflichtig ⟨2026, 10, 30⟩ true .ja (.abfallkonzept false) lade = some .nein ∧
+    genehmigungspflichtig ⟨2026, 10, 30⟩ .ja musterEignung .inhaberOderGehilfe .nein lade = some .nein ∧
+    genehmigungspflichtig ⟨2026, 10, 29⟩ .ja musterEignung .inhaberOderGehilfe .nein lade = some .ja ∧
+    genehmigungspflichtig ⟨2026, 10, 29⟩ .ja musterEignung .inhaberOderGehilfe .nein { keineFreistellung with nurFreierGastgarten := true } = some .nein ∧
+    genehmigungspflichtig ⟨2026, 12, 25⟩ .ja musterEignung .inhaberOderGehilfe .nein { keineFreistellung with bestandsgeraet := true } = some .nein ∧
+    genehmigungspflichtig ⟨2026, 12, 25⟩ .ja musterEignung .inhaberOderGehilfe .nein { keineFreistellung with errichtung := .photovoltaik true true } = some .ja := by decide
+
+/-- Bestandsgeräte ohne frische Bestätigung sind zu überprüfen; die Sechsmonatsfrist läuft je nach Lesart bis 19. November 2026 oder bis 29. April 2027. -/
+theorem bestandsgeraet_frist_je_lesart :
+    fristEnde376 kundmachung382Abs122 = ⟨2026, 11, 19⟩ ∧ fristEnde376 kundmachung382Abs123 = ⟨2027, 4, 29⟩ ∧
+    ueberpruefungNoetig376 ⟨2026, 12, 25⟩ true .nein .nein true = some .ja ∧
+    ueberpruefungRechtzeitig376 ⟨2026, 12, 25⟩ ⟨2026, 11, 19⟩ = some .ja ∧
+    ueberpruefungRechtzeitig376 ⟨2026, 12, 25⟩ ⟨2026, 11, 20⟩ = some .offen ∧
+    ueberpruefungRechtzeitig376 ⟨2027, 5, 3⟩ ⟨2027, 4, 29⟩ = some .offen ∧
+    ueberpruefungRechtzeitig376 ⟨2027, 5, 3⟩ ⟨2027, 4, 30⟩ = some .nein := by decide
 
 /-- Personenkreis der Z 1: Arbeitnehmer und dem Arbeitnehmerschutz unterliegende Angehörige zählen nicht. -/
 theorem z1_personenkreis :
@@ -606,13 +695,13 @@ set_option maxRecDepth 4000 in
 theorem grenze_genehmigungspflicht :
     let t : Datum := ⟨2017, 7, 18⟩
     let e : Eignung := { musterEignungLeer with belaestigtNachbarn := .ja }
-    genehmigungspflichtig t .ja e .inhaberOderGehilfe .nein = some .ja ∧
-    genehmigungspflichtig t .ja e .nutzerArtGemaess .nein = some .ja ∧
-    genehmigungspflichtig t .ja e .nutzerNichtArtGemaess .nein = some .offen ∧
-    genehmigungspflichtig t .ja e .inhaberOderGehilfe .ja = some .nein ∧
-    genehmigungspflichtig t .nein e .inhaberOderGehilfe .nein = some .nein ∧
-    genehmigungspflichtig t .ja musterEignungLeer .inhaberOderGehilfe .nein = some .nein ∧
-    genehmigungspflichtig ⟨2017, 7, 17⟩ .ja e .inhaberOderGehilfe .nein = none := by decide
+    genehmigungspflichtig t .ja e .inhaberOderGehilfe .nein keineFreistellung = some .ja ∧
+    genehmigungspflichtig t .ja e .nutzerArtGemaess .nein keineFreistellung = some .ja ∧
+    genehmigungspflichtig t .ja e .nutzerNichtArtGemaess .nein keineFreistellung = some .offen ∧
+    genehmigungspflichtig t .ja e .inhaberOderGehilfe .ja keineFreistellung = some .nein ∧
+    genehmigungspflichtig t .nein e .inhaberOderGehilfe .nein keineFreistellung = some .nein ∧
+    genehmigungspflichtig t .ja musterEignungLeer .inhaberOderGehilfe .nein keineFreistellung = some .nein ∧
+    genehmigungspflichtig ⟨2017, 7, 17⟩ .ja e .inhaberOderGehilfe .nein keineFreistellung = none := by decide
 
 set_option maxRecDepth 4000 in
 theorem grenze_bergbau_und_strom :
@@ -682,7 +771,7 @@ theorem grenze_feststellung :
     freigestellteMaschineBeachtlich v .ja .ja = none := by decide
 
 set_option maxRecDepth 4000 in
-theorem grenze_2026 :
+theorem grenze_76b_80a_2026 :
     let t : Datum := ⟨2026, 10, 30⟩
     let v : Datum := ⟨2026, 10, 29⟩
     ladestationAnlageFrei t true = some .ja ∧
@@ -788,11 +877,26 @@ theorem grenze_ausnahmen81 :
     ausgenommen ⟨2026, 5, 19⟩ (.veranstaltung 28 .ja .ja) = some .ja ∧
     ausgenommen ⟨2026, 5, 19⟩ (.veranstaltung 29 .ja .ja) = some .nein ∧
     ausgenommen ⟨2017, 7, 17⟩ (.zugelassen79c true) = none ∧
-    aenderungGenehmigungspflichtig t true .ja (.abfallkonzept false) = some .ja ∧
-    aenderungGenehmigungspflichtig t true .ja (.abfallkonzept true) = some .nein ∧
-    aenderungGenehmigungspflichtig t true .nein (.abfallkonzept false) = some .nein ∧
-    aenderungGenehmigungspflichtig t false .ja (.abfallkonzept false) = some .offen ∧
-    aenderungGenehmigungspflichtig ⟨2017, 7, 17⟩ true .ja (.abfallkonzept true) = none := by decide
+    aenderungGenehmigungspflichtig t true .ja (.abfallkonzept false) keineFreistellung = some .ja ∧
+    aenderungGenehmigungspflichtig t true .ja (.abfallkonzept true) keineFreistellung = some .nein ∧
+    aenderungGenehmigungspflichtig t true .nein (.abfallkonzept false) keineFreistellung = some .nein ∧
+    aenderungGenehmigungspflichtig t false .ja (.abfallkonzept false) keineFreistellung = some .offen ∧
+    aenderungGenehmigungspflichtig ⟨2017, 7, 17⟩ true .ja (.abfallkonzept true) keineFreistellung = none := by decide
+
+theorem grenze_376 :
+    let t : Datum := ⟨2026, 10, 30⟩
+    let v : Datum := ⟨2026, 10, 29⟩
+    istBestandsgeraet v true = true ∧ istBestandsgeraet t true = false ∧ istBestandsgeraet v false = false ∧
+    ueberpruefungNoetig376 t true .ja .nein true = some .nein ∧
+    ueberpruefungNoetig376 t true .nein .ja true = some .nein ∧
+    ueberpruefungNoetig376 t true .ja .ja false = some .ja ∧
+    ueberpruefungNoetig376 t false .nein .nein false = some .nein ∧
+    ueberpruefungNoetig376 t true .offen .nein true = some .offen ∧
+    ueberpruefungNoetig376 v true .nein .nein false = none ∧
+    ueberpruefungRechtzeitig376 v v = none ∧
+    freigestellt t true { keineFreistellung with bestandsgeraet := true } = true ∧
+    freigestellt v true { keineFreistellung with bestandsgeraet := true } = false ∧
+    freigestellt t true keineFreistellung = false := by decide
 
 theorem grenze_schuldrecht :
     geeignet { musterEignungLeer with eigentumOderRecht := (.schuldrechtlich, .ja) } = .nein := by decide

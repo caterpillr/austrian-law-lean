@@ -139,6 +139,11 @@ Für die §§ 71c, 77a, 77b, 81a bis 81d, 82a und 83a wurde keine Rechtsprechung
 * @nicht-modelliert 10007517/p71c/abs2: Veröffentlichung der Fundstellen auf der Homepage des Ministeriums; Behördenpflicht ohne Rechtsfolge.
 * @nicht-modelliert 10007517/p77b/abs1/satz3: Vorbehalt, dass das Wasserrecht unberührt bleibt; rechnet nichts.
 * @nicht-modelliert 10007517/p81b/abs1/satz4: Vorbehalt zu § 81a.
+* @nicht-modelliert 10007517/p77a/abs7/satz3: Pflicht, den Inhalt der Entscheidung auch im Internet zugänglich zu machen; ohne Bedingung, nichts zu rechnen.
+* @nicht-modelliert 10007517/p77a/abs7/satz4: Vorbehalt, dass Betriebs- und Geschäftsgeheimnisse gewahrt bleiben; welche Angaben das sind, rechnet nichts.
+* @nicht-modelliert 10007517/p77b/abs1/satz2: Ziel (die emittierte Fracht ist zu minimieren), ohne Schwelle; nichts zu rechnen.
+* @nicht-modelliert 10007517/p81b/abs3/satz4: Arbeitsauftrag an die Behörde, Informationen aus Überwachung und Inspektionen heranzuziehen.
+* @nicht-modelliert 10007517/p82a/abs5/satz3: Vorbehalt der Betriebs- und Geschäftsgeheimnisse.
 * @nicht-modelliert 10007517/p82a/abs2/satz1: Planungspflicht des Landeshauptmanns (Inspektionsprogramm) ohne Rechtsfolge für die Anlage.
 
 Keine Rechtsauskunft. Siehe README.
@@ -150,7 +155,7 @@ namespace AustrianLawLean.GewO.IppcAnlage77a
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.GewO.Genehmigungspflicht74 (abFassung)
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung Fristfunktion argKalender)
 
 /-- Beginn der gelesenen Fassungen der §§ 71c, 77b, 81a bis 81d, 82a und 83a (BGBl. I Nr. 125/2013). -/
@@ -172,13 +177,13 @@ inductive Zweck where
 /-- **§ 71c Abs 1 Satz 1:** BVT-Schlussfolgerungen sind für Genehmigung, wesentliche Änderung und Anpassung von IPPC-Anlagen ab dem Tag der Veröffentlichung im Amtsblatt anzuwenden.
     * @key 10007517/p71c/abs1/satz1 -/
 def bvtSchlussfolgerungenAnzuwenden (tag veroeffentlicht : Datum) : Option Bool :=
-  abFassung fassung2013 tag (Datum.le veroeffentlicht tag)
+  seit fassung2013 tag (Datum.le veroeffentlicht tag)
 
 /-- **§ 71c Abs 1 Satz 2:** Solange keine Schlussfolgerungen vorliegen, gelten die vor dem 6. Jänner 2011 von der Kommission angenommenen BVT-Merkblätter für Genehmigung oder wesentliche Änderung, nicht für die
     Festlegung von Emissionsgrenzwerten nach § 77b Abs 2 und 3.
     * @key 10007517/p71c/abs1/satz2 -/
 def merkblattAlsReferenz (tag merkblattAngenommen : Datum) (schlussfolgerungenLiegenVor : Bool) (z : Zweck) : Option Bool :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     (!schlussfolgerungenLiegenVor && Datum.lt merkblattAngenommen ⟨2011, 1, 6⟩ &&
       (match z with
        | .genehmigung | .wesentlicheAenderung => true
@@ -198,7 +203,7 @@ structure Vorsorge where
     * @key 10007517/p77a/abs1/z2
     * @key 10007517/p77a/abs1/z3 -/
 def zieleSichergestellt (tag : Datum) (v : Vorsorge) : Option Wertung :=
-  abFassung fassung77a tag (Wertung.und v.vorsorgeGegenVerschmutzung (Wertung.und v.unfallverhuetung v.auflassungsvorsorge))
+  seit fassung77a tag (Wertung.und v.vorsorgeGegenVerschmutzung (Wertung.und v.unfallverhuetung v.auflassungsvorsorge))
 
 /-- Was der Bescheid nach Abs 2 enthält. -/
 structure Bescheidinhalt where
@@ -232,27 +237,31 @@ def abstaendeZulaessig (b : Bescheidinhalt) : Bool :=
     * @key 10007517/p77a/abs2/z4
     * @key 10007517/p77a/abs2/z6 -/
 def bescheidVollstaendig (tag : Datum) (b : Bescheidinhalt) : Option Bool :=
-  abFassung fassung77a tag
+  seit fassung77a tag
     (b.emissionsgrenzwerte && b.ueberwachung && b.berichtMindestensJaehrlich && b.bodenUndGrundwasser && abstaendeZulaessig b && b.andereBetriebsbedingungen)
 
-/-- **§ 77a Abs 3 und 4:** Beruht der Bescheid auf einem Stand der Technik, den keine Schlussfolgerung beschreibt, muss die Technik nach den Kriterien der Anlage 6 bestimmt und die Anforderungen des § 77b erfüllt werden;
-    ohne Emissionswerte in den Schlussfolgerungen muss das Schutzniveau gleichwertig sein.
+/-- **§ 77a Abs 3 und 4:** Beruht der Bescheid auf einem Stand der Technik, den keine Schlussfolgerung beschreibt, muss die Technik nach den Kriterien der Anlage 6 bestimmt werden und die Anforderungen des § 77b erfüllen;
+    für diese ‚gemäß Abs. 3 festgelegte Technik‘ muss zusätzlich das Schutzniveau gleichwertig sein, wenn die Schlussfolgerungen keine Emissionswerte nennen. Zu einer beschriebenen Technik sagen beide Absätze nichts.
     * @key 10007517/p77a/abs3
     * @key 10007517/p77a/abs4 -/
 def andereTechnikZulaessig (tag : Datum) (schlussfolgerungNenntTechnik schlussfolgerungNenntEmissionswerte : Bool) (nachAnlage6Bestimmt erfuellt77b gleichwertig : Wertung) : Option Wertung :=
-  abFassung fassung77a tag
-    (Wertung.und (if schlussfolgerungNenntTechnik then .ja else Wertung.und nachAnlage6Bestimmt erfuellt77b)
-      (if schlussfolgerungNenntEmissionswerte then .ja else gleichwertig))
+  seit fassung77a tag
+    (if schlussfolgerungNenntTechnik then .ja
+     else Wertung.und (Wertung.und nachAnlage6Bestimmt erfuellt77b) (if schlussfolgerungNenntEmissionswerte then .ja else gleichwertig))
 
-/-- **§ 77a Abs 5:** Fehlen Schlussfolgerungen oder decken sie nicht alle Umweltwirkungen ab, sind die Auflagen nach Anhörung des Antragstellers nach dem Stand der Technik vorzuschreiben.
+/-- **§ 77a Abs 5:** Fehlen Schlussfolgerungen oder decken sie nicht alle Umweltwirkungen ab, hat die Behörde Auflagen nach dem Stand der Technik vorzuschreiben. Diese Pflicht hängt nicht an der Konsultation.
     * @key 10007517/p77a/abs5 -/
-def auflagenNachStandDerTechnik (tag : Datum) (schlussfolgerungenDeckenAb : Bool) (antragstellerKonsultiert : Bool) : Option Bool :=
-  abFassung fassung77a tag (!schlussfolgerungenDeckenAb && antragstellerKonsultiert)
+def auflagenNachStandDerTechnik (tag : Datum) (schlussfolgerungenDeckenAb : Bool) : Option Bool :=
+  seit fassung77a tag (!schlussfolgerungenDeckenAb)
+
+/-- **§ 77a Abs 5, Art des Vorgehens:** Die Auflagen sind ‚nach Konsultation des Genehmigungswerbers‘ vorzuschreiben. Wo der Absatz nicht greift, gibt es nichts zu konsultieren. -/
+def konsultationEingehalten (tag : Datum) (schlussfolgerungenDeckenAb antragstellerKonsultiert : Bool) : Option Bool :=
+  seit fassung77a tag (schlussfolgerungenDeckenAb || antragstellerKonsultiert)
 
 /-- **§ 77a Abs 6:** Weitergehende Auflagen sind vorzuschreiben, wenn und soweit sie nötig sind, um einen unionsrechtlichen Immissionsgrenzwert nicht zu überschreiten.
     * @key 10007517/p77a/abs6 -/
 def mehrAlsStandDerTechnik (tag : Datum) (unionsrechtlicherImmissionsgrenzwertBesteht : Bool) (zurVerhinderungDerUeberschreitungErforderlich : Wertung) : Option Wertung :=
-  abFassung fassung77a tag (Wertung.und (Wertung.ofBool unionsrechtlicherImmissionsgrenzwertBesteht) zurVerhinderungDerUeberschreitungErforderlich)
+  seit fassung77a tag (Wertung.und (Wertung.ofBool unionsrechtlicherImmissionsgrenzwertBesteht) zurVerhinderungDerUeberschreitungErforderlich)
 
 /-! ## § 77a Abs 7 bis 9: Öffentlichkeit und Rechtsmittel -/
 
@@ -260,39 +269,33 @@ def mehrAlsStandDerTechnik (tag : Datum) (unionsrechtlicherImmissionsgrenzwertBe
     * @key 10007517/p77a/abs7/satz1
     * @key 10007517/p77a/abs7/satz2 -/
 def bekanntgabeOrdnungsgemaess (tag : Datum) (zeitung internet angabenZurBeteiligung : Bool) (auflageTage : Nat) : Option Bool :=
-  abFassung fassung77a tag (zeitung && internet && angabenZurBeteiligung && decide (42 ≤ auflageTage))
-
-/-- **§ 77a Abs 7 Satz 3 und 4:** Der Inhalt ist jedenfalls auch im Internet zugänglich zu machen (auch für Bescheide nach § 81b); Geschäftsgeheimnisse bleiben gewahrt.
-    * @key 10007517/p77a/abs7/satz3
-    * @key 10007517/p77a/abs7/satz4 -/
-def internetVeroeffentlichung (tag : Datum) (istGeschaeftsgeheimnis : Bool) : Option Bool :=
-  abFassung fassung77a tag (!istGeschaeftsgeheimnis)
+  seit fassung77a tag (zeitung && internet && angabenZurBeteiligung && decide (42 ≤ auflageTage))
 
 /-- **§ 77a Abs 8 Satz 1:** Zwei Wochen nach der Bekanntgabe gilt der Bescheid auch Personen als zugestellt, die sich nicht oder nicht rechtzeitig beteiligt und darum keine Parteistellung erlangt haben.
     * @key 10007517/p77a/abs8/satz1 -/
 def zustellfiktion (tag bekanntgabe : Datum) (beteiligtUndPartei : Bool) : Option Wertung :=
-  abFassung fassung77a tag
+  seit fassung77a tag
     (if beteiligtUndPartei then .nein
      else Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage bekanntgabe 14) tag))
 
 /-- **§ 77a Abs 8 Satz 2:** Ab der Kundmachung im Internet ist Personen Akteneinsicht zu gewähren, die glaubhaft machen, ein Beschwerderecht zu haben.
     * @key 10007517/p77a/abs8/satz2 -/
 def akteneinsicht (tag kundmachungImInternet : Datum) (beschwerderechtGlaubhaft : Wertung) : Option Wertung :=
-  abFassung fassung77a tag (Wertung.und (Wertung.ofBool (Datum.le kundmachungImInternet tag)) beschwerderechtGlaubhaft)
+  seit fassung77a tag (Wertung.und (Wertung.ofBool (Datum.le kundmachungImInternet tag)) beschwerderechtGlaubhaft)
 
-/-- **§ 77a Abs 9:** Erstmals in der Beschwerde vorgebrachte Einwendungen einer beteiligten anerkannten Umweltorganisation sind nur unzulässig, wenn das erstmalige Vorbringen missbräuchlich oder unredlich ist.
+/-- **§ 77a Abs 9:** Erstmals in der Beschwerde vorgebrachte Einwendungen einer am Verfahren als Partei beteiligten anerkannten Umweltorganisation sind unzulässig, wenn das erstmalige Vorbringen missbräuchlich
+    oder unredlich ist. Zu anderen Beschwerdeführern und früherem Vorbringen sagt der Absatz nichts (etwa die Präklusion nach § 42 AVG bleibt möglich).
     * @key 10007517/p77a/abs9 -/
 def vorbringenZulaessig (tag : Datum) (anerkannteOrganisationAlsPartei erstmalsInDerBeschwerde : Bool) (missbraeuchlichOderUnredlich : Wertung) : Option Wertung :=
-  abFassung fassung77a tag
-    (if anerkannteOrganisationAlsPartei && erstmalsInDerBeschwerde then Wertung.nicht missbraeuchlichOderUnredlich else .ja)
+  seit fassung77a tag
+    (if anerkannteOrganisationAlsPartei && erstmalsInDerBeschwerde then Wertung.nicht missbraeuchlichOderUnredlich else .offen)
 
 /-! ## § 77b: Emissionsgrenzwerte -/
 
-/-- **§ 77b Abs 1 Satz 1 und 2:** Die Grenzwerte gelten an dem Punkt, an dem die Emissionen die Anlagenteile verlassen; eine Verdünnung davor zählt nicht. Maßgeblich ist die emittierte Fracht.
-    * @key 10007517/p77b/abs1/satz1
-    * @key 10007517/p77b/abs1/satz2 -/
+/-- **§ 77b Abs 1 Satz 1:** Die Grenzwerte gelten an dem Punkt, an dem die Emissionen die Anlagenteile verlassen; eine Verdünnung davor zählt nicht.
+    * @key 10007517/p77b/abs1/satz1 -/
 def grenzwertGiltAmAustritt (tag : Datum) (messpunktIstAustritt verduennungBeruecksichtigt : Bool) : Option Bool :=
-  abFassung fassung2013 tag (messpunktIstAustritt && !verduennungBeruecksichtigt)
+  seit fassung2013 tag (messpunktIstAustritt && !verduennungBeruecksichtigt)
 
 /-- Die Wahl der Grenzwerte nach Abs 2. -/
 inductive Grenzwertwahl where
@@ -307,7 +310,7 @@ inductive Grenzwertwahl where
     * @key 10007517/p77b/abs2/z1
     * @key 10007517/p77b/abs2/z2 -/
 def emissionswerteEingehalten (tag : Datum) (w : Grenzwertwahl) : Option Wertung :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     (match w with
      | .nachBvtAssoziiert n z r => Wertung.ofBool (n && z && r)
      | .abweichend j g => Wertung.und (Wertung.ofBool j) g)
@@ -318,14 +321,14 @@ def emissionswerteEingehalten (tag : Datum) (w : Grenzwertwahl) : Option Wertung
     * @key 10007517/p77b/abs3/satz2
     * @key 10007517/p77b/abs3/satz3 -/
 def wenigerStrengZulaessig (tag : Datum) (unverhaeltnismaessigeKosten erheblicheVerschmutzung hohesSchutzniveau : Wertung) (imBescheidBegruendet : Bool) : Option Wertung :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     (Wertung.und unverhaeltnismaessigeKosten (Wertung.und (Wertung.nicht erheblicheVerschmutzung)
       (Wertung.und hohesSchutzniveau (Wertung.ofBool imBescheidBegruendet))))
 
 /-- **§ 77b Abs 4:** Abweichungen zur Erprobung von Zukunftstechniken: insgesamt höchstens neun Monate, und danach wird die Technik beendet oder die Emissionswerte werden erreicht.
     * @key 10007517/p77b/abs4 -/
 def erprobungZulaessig (tag : Datum) (gesamtMonate : Nat) (nachherBeendetOderWerteErreicht : Bool) : Option Bool :=
-  abFassung fassung2013 tag (decide (gesamtMonate ≤ 9) && nachherBeendetOderWerteErreicht)
+  seit fassung2013 tag (decide (gesamtMonate ≤ 9) && nachherBeendetOderWerteErreicht)
 
 /-! ## § 81a: Änderung einer IPPC-Anlage -/
 
@@ -347,7 +350,7 @@ inductive Verfahren where
     * @key 10007517/p81a/z2
     * @key 10007517/p81a/z3 -/
 def verfahrenFuerAenderung (tag : Datum) (erheblicheNachteiligeWirkung : Wertung) (erreichtSchwellenwertAnlage3 nurUmweltwirkungMoeglich : Bool) : Option Verfahren :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     (if erreichtSchwellenwertAnlage3 then .aenderungsgenehmigung
      else match erheblicheNachteiligeWirkung with
        | .ja => .aenderungsgenehmigung
@@ -356,7 +359,7 @@ def verfahrenFuerAenderung (tag : Datum) (erheblicheNachteiligeWirkung : Wertung
 
 /-- **§ 81a Z 2:** Die Anzeige muss vier Wochen vor der Änderung eingelangt sein; bei freiem Tag am rechnerischen Ende bleibt es offen. -/
 def anzeigeRechtzeitig81a (tag anzeige aenderung : Datum) : Option Wertung :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     ((Fristfunktion.ende .rueckwaertsBehoerde argKalender (aenderung.toTag - 28)).rechtzeitig anzeige.toTag)
 
 /-! ## § 81b: Anpassung an neue BVT-Schlussfolgerungen -/
@@ -365,37 +368,32 @@ def anzeigeRechtzeitig81a (tag anzeige aenderung : Datum) : Option Wertung :=
     * @key 10007517/p81b/abs1/satz1
     * @key 10007517/p81b/abs1/satz3 -/
 def mitteilungRechtzeitig (tag veroeffentlicht mitteilung : Datum) : Option Wertung :=
-  abFassung fassung2013 tag (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre veroeffentlicht 1) mitteilung)
+  seit fassung2013 tag (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre veroeffentlicht 1) mitteilung)
 
 /-- **§ 81b Abs 1 Satz 2:** Gegebenenfalls sind umgehend Anpassungsmaßnahmen zu treffen.
     * @key 10007517/p81b/abs1/satz2 -/
 def anpassungUmgehend (tag : Datum) (standDerTechnikGeaendert anpassungErforderlich : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.und standDerTechnikGeaendert anpassungErforderlich)
+  seit fassung2013 tag (Wertung.und standDerTechnikGeaendert anpassungErforderlich)
 
 /-- **§ 81b Abs 2:** Auf Aufforderung sind die Informationen für die Überprüfung zu übermitteln.
     * @key 10007517/p81b/abs2 -/
 def informationenZuUebermitteln (tag : Datum) (aufgefordert erforderlichFuerUeberpruefung : Bool) : Option Bool :=
-  abFassung fassung2013 tag (aufgefordert && erforderlichFuerUeberpruefung)
+  seit fassung2013 tag (aufgefordert && erforderlichFuerUeberpruefung)
 
 /-- **§ 81b Abs 3 Satz 1:** Hat der Inhaber nicht genug getan oder ist es wegen der Grenzwerte nötig, ordnet die Behörde Maßnahmen an.
     * @key 10007517/p81b/abs3/satz1 -/
 def massnahmenAnzuordnen (tag : Datum) (nichtAusreichendGetroffen fuerGrenzwerteErforderlich : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.oder nichtAusreichendGetroffen fuerGrenzwerteErforderlich)
+  seit fassung2013 tag (Wertung.oder nichtAusreichendGetroffen fuerGrenzwerteErforderlich)
 
 /-- **§ 81b Abs 3 Satz 2:** § 81a gilt nicht für die angeordneten Maßnahmen; sonst gilt die Antwort nach § 81a.
     * @key 10007517/p81b/abs3/satz2 -/
 def verfahrenFuerDurchfuehrung (tag : Datum) (behoerdlichAngeordnet : Bool) (nach81a : Verfahren) : Option (Option Verfahren) :=
-  abFassung fassung2013 tag (if behoerdlichAngeordnet then none else some nach81a)
+  seit fassung2013 tag (if behoerdlichAngeordnet then none else some nach81a)
 
 /-- **§ 81b Abs 3 Satz 3:** Auf Antrag dürfen weniger strenge Grenzwerte unter den Voraussetzungen des § 77b Abs 3 festgelegt werden; bei der nächsten Anpassung neu zu beurteilen.
     * @key 10007517/p81b/abs3/satz3 -/
 def wenigerStrengBeiAnpassung (tag : Datum) (antragInDerMitteilung : Bool) (voraussetzungen77bAbs3 : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.und (Wertung.ofBool antragInDerMitteilung) voraussetzungen77bAbs3)
-
-/-- **§ 81b Abs 3 Satz 4:** Für die Überprüfung zieht die Behörde die Informationen aus Überwachung und Umweltinspektionen heran.
-    * @key 10007517/p81b/abs3/satz4 -/
-def informationHeranzuziehen (tag : Datum) (ausUeberwachungOderInspektion ueberpruefungDerAnlage : Bool) : Option Bool :=
-  abFassung fassung2013 tag (ausUeberwachungOderInspektion && ueberpruefungDerAnlage)
+  seit fassung2013 tag (Wertung.und (Wertung.ofBool antragInDerMitteilung) voraussetzungen77bAbs3)
 
 /-- **§ 81b Abs 4:** Binnen vier Jahren nach der Veröffentlichung muss die Anlage entsprechen (Abs 5: in begründeten Fällen länger). -/
 def anpassungsfristEnde (veroeffentlicht : Datum) : Datum := Datum.plusJahre veroeffentlicht 4
@@ -404,15 +402,17 @@ def anpassungsfristEnde (veroeffentlicht : Datum) : Datum := Datum.plusJahre ver
     * @key 10007517/p81b/abs4
     * @key 10007517/p81b/abs5/satz1 -/
 def anpassungRechtzeitig (tag veroeffentlicht fertig : Datum) (laengereFristFestgelegt : Option Datum) : Option Wertung :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     (match laengereFristFestgelegt with
      | some l => rechtzeitigMitOderOhneVerschiebung l fertig
      | none => rechtzeitigMitOderOhneVerschiebung (anpassungsfristEnde veroeffentlicht) fertig)
 
-/-- **§ 81b Abs 5 Satz 2:** Bei der längeren Frist ist auf die Ziele des § 77a Abs 1 Bedacht zu nehmen; die Frist muss begründet sein.
+/-- **§ 81b Abs 5:** Einen längeren Zeitraum kann die Behörde nur in begründeten Fällen festlegen, wenn mehr als vier Jahre notwendig sind, im Einklang mit § 77b Abs 3 und unter Bedachtnahme auf die Ziele
+    des § 77a Abs 1.
     * @key 10007517/p81b/abs5/satz2 -/
-def laengereFristZulaessig (tag : Datum) (begruendet aufZieleDes77aBedachtgenommen : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.und begruendet aufZieleDes77aBedachtgenommen)
+def laengereFristZulaessig (tag : Datum) (begruendet mehrAlsVierJahreNotwendig einklangMit77bAbs3 aufZieleDes77aBedachtgenommen : Wertung) : Option Wertung :=
+  seit fassung2013 tag
+    (Wertung.und begruendet (Wertung.und mehrAlsVierJahreNotwendig (Wertung.und einklangMit77bAbs3 aufZieleDes77aBedachtgenommen)))
 
 /-- Die Anlässe des Abs 6. -/
 structure Anlaesse81b where
@@ -426,20 +426,20 @@ structure Anlaesse81b where
     * @key 10007517/p81b/abs6/z2
     * @key 10007517/p81b/abs6/z3 -/
 def ueberpruefungsAnlass (tag : Datum) (a : Anlaesse81b) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.oder a.betriebssicherheitVerlangtAndereTechniken
+  seit fassung2013 tag (Wertung.oder a.betriebssicherheitVerlangtAndereTechniken
     (Wertung.oder a.neuerOderGeaenderterImmissionsgrenzwert a.keineSchlussfolgerungenAberNeueTechnikMindertErheblich))
 
 /-- **§ 81b Abs 7:** Würden die Maßnahmen die Anlage im Wesen verändern, ist § 79 Abs 3 sinngemäß anzuwenden (Sanierungskonzept).
     * @key 10007517/p81b/abs7 -/
 def sanierungskonzeptStattMassnahmen (tag : Datum) (massnahmenNoetig anlageImWesenVeraendert : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.und massnahmenNoetig anlageImWesenVeraendert)
+  seit fassung2013 tag (Wertung.und massnahmenNoetig anlageImWesenVeraendert)
 
 /-- **§ 81b Abs 8:** Ist die Verschmutzung so stark, dass neue Grenzwerte festgelegt werden müssen, fordert die Behörde ein Konzept; dessen Vorlage gilt als Antrag auf wesentliche Änderung; der Bescheid legt eine
     angemessene Frist fest.
     * @key 10007517/p81b/abs8/satz1
     * @key 10007517/p81b/abs8/satz2 -/
 def konzeptVorlageGiltAlsAntrag (tag : Datum) (neueGrenzwerteNoetig konzeptVorgelegt : Bool) : Option Bool :=
-  abFassung fassung2013 tag (neueGrenzwerteNoetig && konzeptVorgelegt)
+  seit fassung2013 tag (neueGrenzwerteNoetig && konzeptVorgelegt)
 
 /-! ## §§ 81c und 81d: Unfälle und Nichteinhaltung -/
 
@@ -447,24 +447,24 @@ def konzeptVorlageGiltAlsAntrag (tag : Datum) (neueGrenzwerteNoetig konzeptVorge
     * @key 10007517/p81c/t1/satz1
     * @key 10007517/p81c/t1/satz2 -/
 def unfallMeldepflicht (tag : Datum) (unterAbschnitt8a : Bool) (erheblicheUmweltauswirkung : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (if unterAbschnitt8a then .nein else erheblicheUmweltauswirkung)
+  seit fassung2013 tag (if unterAbschnitt8a then .nein else erheblicheUmweltauswirkung)
 
 /-- **§ 81c Satz 3:** Die Behörde ordnet erforderlichenfalls weitergehende Maßnahmen an.
     * @key 10007517/p81c/t1/satz3 -/
 def weitereMassnahmenAnzuordnen (tag : Datum) (weitergehendeErforderlich : Wertung) (unfallMeldepflichtig : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.und unfallMeldepflichtig weitergehendeErforderlich)
+  seit fassung2013 tag (Wertung.und unfallMeldepflichtig weitergehendeErforderlich)
 
 /-- **§ 81d Abs 1:** Bei Nichteinhaltung des Genehmigungsstands sofort informieren und Maßnahmen ergreifen; die Behörde trägt gegebenenfalls weitere auf.
     * @key 10007517/p81d/abs1/satz1
     * @key 10007517/p81d/abs1/satz2 -/
 def informationBeiNichteinhaltung (tag : Datum) (ippcAnlage : Bool) (konsensNichtEingehalten : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.und (Wertung.ofBool ippcAnlage) konsensNichtEingehalten)
+  seit fassung2013 tag (Wertung.und (Wertung.ofBool ippcAnlage) konsensNichtEingehalten)
 
 /-- **§ 81d Abs 2:** Die angezeigten Mängel sind keine Verwaltungsübertretung nach § 366 Abs 1 Z 3 oder § 367 Z 25, wenn Vorschläge zur unverzüglichen Behebung enthalten sind, die Voraussetzungen für eine Maßnahme
     nach § 360 Abs 4 nicht vorliegen und die Behebung unverzüglich nachgewiesen wird.
     * @key 10007517/p81d/abs2 -/
 def straffreiNach81d (tag : Datum) (nachAbs1Angezeigt mitVorschlaegen : Bool) (voraussetzungen360Abs4 : Wertung) (behebungUnverzueglichNachgewiesen : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     (Wertung.und (Wertung.ofBool (nachAbs1Angezeigt && mitVorschlaegen))
       (Wertung.und (Wertung.nicht voraussetzungen360Abs4) behebungUnverzueglichNachgewiesen))
 
@@ -473,7 +473,7 @@ def straffreiNach81d (tag : Datum) (nachAbs1Angezeigt mitVorschlaegen : Bool) (v
 /-- **§ 82a Abs 1:** IPPC-Anlagen sind regelmäßig zu inspizieren (eine aufgelassene nicht mehr, Lesart); für Sachverständige gelten §§ 52 bis 53a AVG.
     * @key 10007517/p82a/abs1 -/
 def inspektionspflichtig (tag : Datum) (istIppcAnlage aufgelassen : Bool) : Option Bool :=
-  abFassung fassung2013 tag (istIppcAnlage && !aufgelassen)
+  seit fassung2013 tag (istIppcAnlage && !aufgelassen)
 
 /-- Die Risikostufe der Anlage. -/
 inductive Risikostufe where
@@ -485,7 +485,7 @@ inductive Risikostufe where
 /-- **§ 82a Abs 2 Satz 2:** Ist ein Abstand von `monate` Monaten zwischen zwei Besichtigungen zulässig? Höchstens ein Jahr bei höchstem, drei bei niedrigstem Risiko; dazwischen nennt der Text nur die Grenzen.
     * @key 10007517/p82a/abs2/satz2 -/
 def besichtigungsabstandZulaessig (tag : Datum) (stufe : Risikostufe) (monate : Nat) : Option Wertung :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     (match stufe with
      | .hoechste => Wertung.ofBool (decide (monate ≤ 12))
      | .niedrigste => Wertung.ofBool (decide (monate ≤ 36))
@@ -494,13 +494,13 @@ def besichtigungsabstandZulaessig (tag : Datum) (stufe : Risikostufe) (monate : 
 /-- **§ 82a Abs 2 Satz 3:** Nach einem schwerwiegenden Verstoß folgt innerhalb von sechs Monaten eine zusätzliche Besichtigung.
     * @key 10007517/p82a/abs2/satz3 -/
 def zusatzbesichtigungRechtzeitig (tag inspektion besichtigung : Datum) : Option Wertung :=
-  abFassung fassung2013 tag (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate inspektion 6) besichtigung)
+  seit fassung2013 tag (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate inspektion 6) besichtigung)
 
 /-- Die Kriterien der Risikobeurteilung nach Abs 3. -/
 structure Risikokriterien where
-  auswirkungenAufGesundheitUndUmwelt : Bool
-  bisherigeEinhaltung : Bool
-  teilnahmeAnUmweltbetriebspruefung : Bool
+  auswirkungenBeruecksichtigt : Bool
+  bisherigeEinhaltungBeruecksichtigt : Bool
+  teilnahmeAnUmweltbetriebspruefungBeruecksichtigt : Bool
 
 /-- **§ 82a Abs 3:** Die Beurteilung stützt sich mindestens auf diese drei Kriterien.
     * @key 10007517/p82a/abs3/satz1
@@ -508,26 +508,25 @@ structure Risikokriterien where
     * @key 10007517/p82a/abs3/z2
     * @key 10007517/p82a/abs3/z3 -/
 def beurteilungVollstaendig (tag : Datum) (k : Risikokriterien) : Option Bool :=
-  abFassung fassung2013 tag (k.auswirkungenAufGesundheitUndUmwelt && k.bisherigeEinhaltung && k.teilnahmeAnUmweltbetriebspruefung)
+  seit fassung2013 tag (k.auswirkungenBeruecksichtigt && k.bisherigeEinhaltungBeruecksichtigt && k.teilnahmeAnUmweltbetriebspruefungBeruecksichtigt)
 
 /-- **§ 82a Abs 4:** Nicht routinemäßige Inspektionen bei Beschwerden wegen ernsthafter Umweltbeeinträchtigungen, bei ernsthaften Unfällen und Vorfällen und bei Verstößen.
     * @key 10007517/p82a/abs4 -/
 def sonderinspektionNoetig (tag : Datum) (beschwerdeErnsthaft ernsthafterUnfallOderVorfall verstoss : Bool) : Option Bool :=
-  abFassung fassung2013 tag (beschwerdeErnsthaft || ernsthafterUnfallOderVorfall || verstoss)
+  seit fassung2013 tag (beschwerdeErnsthaft || ernsthafterUnfallOderVorfall || verstoss)
 
 /-- **§ 82a Abs 5 Satz 1 und 2:** Nach jeder Besichtigung ein Bericht; an den Inhaber binnen zwei, im Internet binnen vier Monaten, mit Zusammenfassung und Hinweis auf weitere Informationen.
     * @key 10007517/p82a/abs5/satz1
     * @key 10007517/p82a/abs5/satz2 -/
 def berichtRechtzeitig (tag besichtigung andenInhaber imInternet : Datum) (zusammenfassungUndHinweis : Bool) : Option Wertung :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     (Wertung.und (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate besichtigung 2) andenInhaber)
       (Wertung.und (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate besichtigung 4) imInternet) (Wertung.ofBool zusammenfassungUndHinweis)))
 
-/-- **§ 82a Abs 5 Satz 3 und 4:** Geheimnisse sind zu wahren; die Behörde stellt sicher, dass die Maßnahmen des Berichts in angemessener Frist ergriffen werden.
-    * @key 10007517/p82a/abs5/satz3
+/-- **§ 82a Abs 5 Satz 4:** Die Behörde stellt sicher, dass die Maßnahmen des Berichts in angemessener Frist ergriffen werden.
     * @key 10007517/p82a/abs5/satz4 -/
 def massnahmenInAngemessenerFrist (tag : Datum) (ergriffen : Bool) (fristAngemessen : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.und (Wertung.ofBool ergriffen) fristAngemessen)
+  seit fassung2013 tag (Wertung.und (Wertung.ofBool ergriffen) fristAngemessen)
 
 /-! ## § 83a: Auflassung einer IPPC-Anlage -/
 
@@ -545,7 +544,7 @@ structure Auflassungsanzeige where
     * @key 10007517/p83a/abs1/z2/satz1
     * @key 10007517/p83a/abs1/z2/satz2 -/
 def auflassungsanzeigeVollstaendig (tag : Datum) (a : Auflassungsanzeige) (verschmutzungOderGefaehrdung : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag
+  seit fassung2013 tag
     (Wertung.und (Wertung.ofBool a.bewertung) (if a.massnahmenDargestellt then .ja else Wertung.nicht verschmutzungOderGefaehrdung))
 
 /-- **§ 83a Abs 2 und 3:** Fehlen Bewertung oder Maßnahmen, trägt die Behörde bei erheblicher Verschmutzung bzw. ernsthafter Gefährdung Maßnahmen auf (bei Abs 2 kann die technische Durchführbarkeit berücksichtigt werden).
@@ -553,12 +552,12 @@ def auflassungsanzeigeVollstaendig (tag : Datum) (a : Auflassungsanzeige) (versc
     * @key 10007517/p83a/abs2/satz2
     * @key 10007517/p83a/abs3 -/
 def massnahmenAufzutragen (tag : Datum) (nichtAngezeigtOderDurchgefuehrt : Bool) (erheblicheVerschmutzungOderErnsteGefaehrdung : Wertung) : Option Wertung :=
-  abFassung fassung2013 tag (Wertung.und (Wertung.ofBool nichtAngezeigtOderDurchgefuehrt) erheblicheVerschmutzungOderErnsteGefaehrdung)
+  seit fassung2013 tag (Wertung.und (Wertung.ofBool nichtAngezeigtOderDurchgefuehrt) erheblicheVerschmutzungOderErnsteGefaehrdung)
 
 /-- **§ 83a Abs 4:** Die bei der Auflassung getroffenen Maßnahmen sind im Internet bekannt zu geben.
     * @key 10007517/p83a/abs4 -/
 def massnahmenImInternet (tag : Datum) (ippcAnlage massnahmenGetroffen : Bool) : Option Bool :=
-  abFassung fassung2013 tag (ippcAnlage && massnahmenGetroffen)
+  seit fassung2013 tag (ippcAnlage && massnahmenGetroffen)
 
 /-! ## Sätze -/
 
@@ -588,6 +587,11 @@ theorem zustellfiktion_nach_zwei_wochen :
 theorem sechs_wochen_auflage :
     bekanntgabeOrdnungsgemaess ⟨2026, 1, 1⟩ true true true 42 = some true ∧
     bekanntgabeOrdnungsgemaess ⟨2026, 1, 1⟩ true true true 41 = some false := by decide
+
+/-- Ohne Konsultation sind die Auflagen trotzdem vorzuschreiben; die Konsultation ist die Art des Vorgehens. -/
+theorem auflagen_auch_ohne_konsultation :
+    auflagenNachStandDerTechnik ⟨2026, 12, 25⟩ false = some true ∧
+    konsultationEingehalten ⟨2026, 12, 25⟩ false false = some false := by decide
 
 /-! ## Grenzfälle: jede Bedingung einzeln, beide Seiten der Schwellen -/
 
@@ -638,13 +642,17 @@ theorem grenze_technik :
     andereTechnikZulaessig t false true .ja .ja .nein = some .ja ∧
     andereTechnikZulaessig t false true .nein .ja .ja = some .nein ∧
     andereTechnikZulaessig t false true .ja .nein .ja = some .nein ∧
-    andereTechnikZulaessig t true false .ja .ja .ja = some .ja ∧
-    andereTechnikZulaessig t true false .ja .ja .nein = some .nein ∧
+    andereTechnikZulaessig t true false .ja .ja .nein = some .ja ∧
+    andereTechnikZulaessig t false false .ja .ja .ja = some .ja ∧
+    andereTechnikZulaessig t false false .ja .ja .nein = some .nein ∧
     andereTechnikZulaessig v true true .ja .ja .ja = none ∧
-    auflagenNachStandDerTechnik t false true = some true ∧
-    auflagenNachStandDerTechnik t true true = some false ∧
-    auflagenNachStandDerTechnik t false false = some false ∧
-    auflagenNachStandDerTechnik v false true = none ∧
+    auflagenNachStandDerTechnik t false = some true ∧
+    auflagenNachStandDerTechnik t true = some false ∧
+    auflagenNachStandDerTechnik v false = none ∧
+    konsultationEingehalten t false false = some false ∧
+    konsultationEingehalten t false true = some true ∧
+    konsultationEingehalten t true false = some true ∧
+    konsultationEingehalten v false true = none ∧
     mehrAlsStandDerTechnik t true .ja = some .ja ∧
     mehrAlsStandDerTechnik t false .ja = some .nein ∧
     mehrAlsStandDerTechnik t true .nein = some .nein ∧
@@ -658,9 +666,6 @@ theorem grenze_oeffentlichkeit :
     bekanntgabeOrdnungsgemaess t true false true 42 = some false ∧
     bekanntgabeOrdnungsgemaess t true true false 42 = some false ∧
     bekanntgabeOrdnungsgemaess v true true true 42 = none ∧
-    internetVeroeffentlichung t false = some true ∧
-    internetVeroeffentlichung t true = some false ∧
-    internetVeroeffentlichung v false = none ∧
     zustellfiktion v ⟨2025, 1, 1⟩ false = none ∧
     akteneinsicht t t .ja = some .ja ∧
     akteneinsicht t ⟨2025, 12, 25⟩ .ja = some .nein ∧
@@ -668,8 +673,8 @@ theorem grenze_oeffentlichkeit :
     akteneinsicht v v .ja = none ∧
     vorbringenZulaessig t true true .nein = some .ja ∧
     vorbringenZulaessig t true true .ja = some .nein ∧
-    vorbringenZulaessig t false true .ja = some .ja ∧
-    vorbringenZulaessig t true false .ja = some .ja ∧
+    vorbringenZulaessig t false true .ja = some .offen ∧
+    vorbringenZulaessig t true false .ja = some .offen ∧
     vorbringenZulaessig v true true .nein = none := by decide
 
 set_option maxRecDepth 4000 in
@@ -734,17 +739,15 @@ theorem grenze_anpassung :
     wenigerStrengBeiAnpassung t false .ja = some .nein ∧
     wenigerStrengBeiAnpassung t true .nein = some .nein ∧
     wenigerStrengBeiAnpassung v true .ja = none ∧
-    informationHeranzuziehen t true true = some true ∧
-    informationHeranzuziehen t false true = some false ∧
-    informationHeranzuziehen t true false = some false ∧
-    informationHeranzuziehen v true true = none ∧
     anpassungRechtzeitig t a ⟨2028, 3, 2⟩ (some ⟨2028, 3, 2⟩) = some .ja ∧
     anpassungRechtzeitig t a ⟨2028, 3, 3⟩ (some ⟨2028, 3, 2⟩) = some .nein ∧
     anpassungRechtzeitig v a a none = none ∧
-    laengereFristZulaessig t .ja .ja = some .ja ∧
-    laengereFristZulaessig t .nein .ja = some .nein ∧
-    laengereFristZulaessig t .ja .nein = some .nein ∧
-    laengereFristZulaessig v .ja .ja = none := by decide
+    laengereFristZulaessig t .ja .ja .ja .ja = some .ja ∧
+    laengereFristZulaessig t .nein .ja .ja .ja = some .nein ∧
+    laengereFristZulaessig t .ja .nein .ja .ja = some .nein ∧
+    laengereFristZulaessig t .ja .ja .nein .ja = some .nein ∧
+    laengereFristZulaessig t .ja .ja .ja .nein = some .nein ∧
+    laengereFristZulaessig v .ja .ja .ja .ja = none := by decide
 
 set_option maxRecDepth 4000 in
 theorem grenze_anlaesse_unfall :

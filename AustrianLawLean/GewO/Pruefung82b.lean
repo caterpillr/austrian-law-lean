@@ -92,7 +92,7 @@ namespace AustrianLawLean.GewO.Pruefung82b
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.GewO.Genehmigungspflicht74 (abFassung)
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Beginn der gelesenen Fassungen der §§ 82 und 82b. -/
@@ -108,18 +108,18 @@ def fassung84 : Datum := ⟨1994, 3, 19⟩
     Satzes 3, und bei IPPC-Anlagen nur im Rahmen der §§ 77b und 81b Abs 4.
     * @key 10007517/p82/abs1/satz2 -/
 def abweichungFuerBestehendeFestzulegen (tag : Datum) (unverhaeltnismaessig : Wertung) (gefahrenbestimmungNachSatz3 ippcAnlage entspricht77bUnd81bAbs4 : Bool) : Option Wertung :=
-  abFassung fassung2018 tag
+  seit fassung2018 tag
     (if gefahrenbestimmungNachSatz3 || (ippcAnlage && !entspricht77bUnd81bAbs4) then .nein else unverhaeltnismaessig)
 
 /-- **§ 82 Abs 1 Satz 3:** Von Bestimmungen zur Vermeidung einer Gefahr für Leben oder Gesundheit, die sonst mit Bescheid nach § 79 vorzuschreiben wären (entsprechend bezeichnet), darf die Verordnung nicht abweichen.
     * @key 10007517/p82/abs1/satz3 -/
 def abweichungInVerordnungVerboten (tag : Datum) (gefahrLebenGesundheit sonstNach79vorzuschreiben bezeichnet : Bool) : Option Bool :=
-  abFassung fassung2018 tag (gefahrLebenGesundheit && sonstNach79vorzuschreiben && bezeichnet)
+  seit fassung2018 tag (gefahrLebenGesundheit && sonstNach79vorzuschreiben && bezeichnet)
 
 /-- **§ 82 Abs 2:** Weist der Inhaber nach, dass die allgemeinen Abweichungen für seine Anlage nicht greifen, ist die Anpassung mit Bescheid aufzutragen und die Abweichung unter Abs 1 Satz 2 festzulegen.
     * @key 10007517/p82/abs2 -/
 def anpassungMitBescheid (tag : Datum) (bestehendeAnlage : Bool) (vonAllgemeinenAbweichungenNichtErfasst : Wertung) : Option Wertung :=
-  abFassung fassung2018 tag (Wertung.und (Wertung.ofBool bestehendeAnlage) vonAllgemeinenAbweichungenNichtErfasst)
+  seit fassung2018 tag (Wertung.und (Wertung.ofBool bestehendeAnlage) vonAllgemeinenAbweichungenNichtErfasst)
 
 /-- Wer die Abweichung nach Abs 3 veranlasst. -/
 inductive Veranlasser where
@@ -131,7 +131,7 @@ inductive Veranlasser where
     * @key 10007517/p82/abs3/satz1
     * @key 10007517/p82/abs3/satz2 -/
 def abweichungImEinzelfall (tag : Datum) (v : Veranlasser) (gleicherSchutz : Wertung) (durchGeeigneteMassnahmenGleicherSchutz : Wertung) : Option Wertung :=
-  abFassung fassung2018 tag
+  seit fassung2018 tag
     (match v with
      | .vonAmtsWegen => gleicherSchutz
      | .aufAntrag => Wertung.oder gleicherSchutz durchGeeigneteMassnahmenGleicherSchutz)
@@ -139,19 +139,19 @@ def abweichungImEinzelfall (tag : Datum) (v : Veranlasser) (gleicherSchutz : Wer
 /-- **§ 82 Abs 3a:** Ein Reduktionsplan an Stelle der Verordnungsanforderungen wirkt nur, wenn die Verordnung ihn vorsieht, die Behörde ihn genehmigt hat und er eine gleichwertige Verringerung erreicht.
     * @key 10007517/p82/abs3a/satz1 -/
 def reduktionsplanErsetzt (tag : Datum) (verordnungSiehtVor behoerdlichGenehmigt : Bool) (gleichwertigeVerringerung : Wertung) : Option Wertung :=
-  abFassung fassung2018 tag (Wertung.und (Wertung.ofBool (verordnungSiehtVor && behoerdlichGenehmigt)) gleichwertigeVerringerung)
+  seit fassung2018 tag (Wertung.und (Wertung.ofBool (verordnungSiehtVor && behoerdlichGenehmigt)) gleichwertigeVerringerung)
 
 /-- **§ 82 Abs 4:** Wird der Schutz im Einzelfall nicht erreicht, sind weitergehende Auflagen vorzuschreiben.
     * @key 10007517/p82/abs4 -/
 def weitergehendeAuflagenVorzuschreiben (tag : Datum) (verordnungEingehalten : Bool) (schutzGewaehrleistet : Wertung) : Option Wertung :=
-  abFassung fassung2018 tag (Wertung.und (Wertung.ofBool verordnungEingehalten) (Wertung.nicht schutzGewaehrleistet))
+  seit fassung2018 tag (Wertung.und (Wertung.ofBool verordnungEingehalten) (Wertung.nicht schutzGewaehrleistet))
 
 /-- **§ 82 Abs 5:** Auf Antrag eine angemessene Frist von höchstens fünf Jahren, nicht für Gefahrenbestimmungen nach Abs 1 Satz 3 und nur, wenn die Erfüllung erst innerhalb der Frist wirtschaftlich zumutbar ist. Bei
     IPPC-Anlagen gilt § 77b Abs 3 sinngemäß.
     * @key 10007517/p82/abs5/satz1
     * @key 10007517/p82/abs5/satz2 -/
 def erfuellungsfristZulaessig (tag : Datum) (antrag gefahrenbestimmung : Bool) (jahre : Nat) (erstInDerFristZumutbar : Wertung) (ippcAnlage : Bool) (voraussetzungen77bAbs3 : Wertung) : Option Wertung :=
-  abFassung fassung2018 tag
+  seit fassung2018 tag
     (Wertung.und (Wertung.ofBool (antrag && !gefahrenbestimmung && decide (jahre ≤ 5)))
       (Wertung.und erstInDerFristZumutbar (if ippcAnlage then voraussetzungen77bAbs3 else .ja)))
 
@@ -167,7 +167,7 @@ inductive Anlagenart where
 /-- **§ 82b Abs 1 Satz 2:** Ohne abweichende Bestimmung im Bescheid oder in den Vorschriften: sechs Jahre für § 359b-Anlagen, sonst fünf.
     * @key 10007517/p82b/abs1/satz2 -/
 def pruefabstandJahre (tag : Datum) (a : Anlagenart) (abweichendBestimmt : Option Nat) : Option Nat :=
-  abFassung fassung2018 tag
+  seit fassung2018 tag
     (match abweichendBestimmt with
      | some j => j
      | none => match a with
@@ -179,11 +179,11 @@ def pruefabstandJahre (tag : Datum) (a : Anlagenart) (abweichendBestimmt : Optio
     * @key 10007517/p82b/abs1/satz1
     * @key 10007517/p82b/abs6 -/
 def pruefpflichtig (tag : Datum) (genehmigt imUmgRegisterEingetragen : Bool) : Option Bool :=
-  abFassung fassung2018 tag (genehmigt && !imUmgRegisterEingetragen)
+  seit fassung2018 tag (genehmigt && !imUmgRegisterEingetragen)
 
 /-- **§ 82b Abs 1:** Ist die nächste Prüfung am Tag `naechste` rechtzeitig? Gerechnet ab der letzten Bescheinigung; ohne frühere Bescheinigung ist der Beginn nicht geregelt. -/
 def naechstePruefungRechtzeitig (tag : Datum) (letzteBescheinigung : Option Datum) (naechste : Datum) (a : Anlagenart) (abweichend : Option Nat) : Option Wertung :=
-  abFassung fassung2018 tag
+  seit fassung2018 tag
     (match letzteBescheinigung, pruefabstandJahre tag a abweichend with
      | some l, some j => rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre l j) naechste
      | _, _ => .offen)
@@ -191,7 +191,7 @@ def naechstePruefungRechtzeitig (tag : Datum) (letzteBescheinigung : Option Datu
 /-- **§ 82b Abs 1 Satz 3:** Zur Prüfbescheinigung gehört die vollständige Dokumentation (Umfang und Inhalt); ohne sie ist sie unvollständig.
     * @key 10007517/p82b/abs1/satz3 -/
 def bescheinigungVollstaendig (tag : Datum) (erstellt dokumentationUmfangUndInhalt : Bool) : Option Bool :=
-  abFassung fassung2018 tag (erstellt && dokumentationUmfangUndInhalt)
+  seit fassung2018 tag (erstellt && dokumentationUmfangUndInhalt)
 
 /-- Wer prüft. -/
 inductive Pruefer where
@@ -216,7 +216,7 @@ def geeignetUndFachkundig (kenntnisse gewaehrGewissenhaft : Wertung) : Wertung :
     * @key 10007517/p82b/abs2/z5
     * @key 10007517/p82b/abs2/s1/satz1 -/
 def darfPruefen (tag : Datum) (p : Pruefer) : Option Wertung :=
-  abFassung fassung2018 tag
+  seit fassung2018 tag
     (match p with
      | .akkreditierteStelle u => Wertung.ofBool u
      | .staatlichAutorisierteAnstalt => .ja
@@ -224,42 +224,42 @@ def darfPruefen (tag : Datum) (p : Pruefer) : Option Wertung :=
      | .inhaber g => g
      | .betriebsangehoeriger g => g)
 
+/-- **§ 82c:** Die Pflicht, Unterlagen vor Ort zur Einsicht bereitzuhalten, entfällt, wenn die Behörde sie auf amtswegiges Ersuchen schriftlich vom Inhaber übermittelt bekommen hat.
+    * @key 10007517/p82c/t1 -/
+def bereithaltungVorOrtNoetig (tag : Datum) (pflichtZurBereithaltung aufAmtswegigesErsuchenSchriftlichUebermittelt : Bool) : Bool :=
+  pflichtZurBereithaltung && !(Datum.le fassung82c tag && aufAmtswegigesErsuchenSchriftlichUebermittelt)
+
 /-- **§ 82b Abs 3:** Die Bescheinigung ist in der Anlage bis zur nächsten zur jederzeitigen Einsicht aufzubewahren, sofern nichts anderes bestimmt ist; bloßes Vorhandensein, ohne dass sie der Behörde zur Verfügung
-    steht, genügt nicht (VwGH).
+    steht, genügt nicht (VwGH). Ist anderes bestimmt, ist offen, ob das eingehalten ist. Nach § 82c muss eine auf Ersuchen übermittelte Bescheinigung nicht mehr in der Anlage liegen.
     * @key 10007517/p82b/abs3 -/
-def aufbewahrungOrdnungsgemaess (tag : Datum) (inDerAnlage fuerBehoerdeVerfuegbar : Bool) (naechsteBescheinigungLiegtVor anderesBestimmt : Bool) : Option Bool :=
-  abFassung fassung2018 tag (anderesBestimmt || naechsteBescheinigungLiegtVor || (inDerAnlage && fuerBehoerdeVerfuegbar))
+def aufbewahrungOrdnungsgemaess (tag : Datum) (inDerAnlage fuerBehoerdeVerfuegbar naechsteBescheinigungLiegtVor anderesBestimmt aufAmtswegigesErsuchenSchriftlichUebermittelt : Bool) : Option Wertung :=
+  seit fassung2018 tag
+    (if anderesBestimmt then .offen
+     else Wertung.ofBool (naechsteBescheinigungLiegtVor || !bereithaltungVorOrtNoetig tag true aufAmtswegigesErsuchenSchriftlichUebermittelt || (inDerAnlage && fuerBehoerdeVerfuegbar)))
 
 /-- **§ 82b Abs 3 zweiter Halbsatz:** Auf Aufforderung innerhalb der von der Behörde bestimmten angemessenen Frist übermitteln. -/
 def uebermittlungRechtzeitig (tag : Datum) (aufgefordert : Bool) (fristEnde uebermittelt : Datum) : Option Wertung :=
-  abFassung fassung2018 tag (if aufgefordert then rechtzeitigMitOderOhneVerschiebung fristEnde uebermittelt else .ja)
+  seit fassung2018 tag (if aufgefordert then rechtzeitigMitOderOhneVerschiebung fristEnde uebermittelt else .ja)
 
 /-- **§ 82b Abs 4:** Bei Mängeln oder Abweichungen: Vorschläge samt angemessenen Fristen in der Bescheinigung, unverzüglich eine Ausfertigung mit Darstellung der Maßnahmen an die Behörde.
     * @key 10007517/p82b/abs4/satz1
     * @key 10007517/p82b/abs4/satz2 -/
 def maengelUebermittlungOrdnungsgemaess (tag : Datum) (maengelFestgestellt vorschlaegeMitFrist darstellungDerMassnahmen : Bool) (unverzueglich : Wertung) : Option Wertung :=
-  abFassung fassung2018 tag
+  seit fassung2018 tag
     (if maengelFestgestellt then Wertung.und (Wertung.ofBool (vorschlaegeMitFrist && darstellungDerMassnahmen)) unverzueglich else .ja)
 
 /-- **§ 82b Abs 5:** Die angezeigten Mängel sind keine Verwaltungsübertretung nach § 366 Abs 1 Z 3 oder § 367 Z 25, wenn die Voraussetzungen des § 360 Abs 4 nicht vorliegen und die Behebung in der Frist nachgewiesen wird.
     * @key 10007517/p82b/abs5 -/
 def straffreiNach82b (tag : Datum) (angezeigtMitVorschlaegenUndFrist : Bool) (voraussetzungen360Abs4 behebungInDerFristNachgewiesen : Wertung) : Option Wertung :=
-  abFassung fassung2018 tag
+  seit fassung2018 tag
     (Wertung.und (Wertung.ofBool angezeigtMitVorschlaegenUndFrist) (Wertung.und (Wertung.nicht voraussetzungen360Abs4) behebungInDerFristNachgewiesen))
-
-/-! ## § 82c: Unterlagen vor Ort -/
-
-/-- **§ 82c:** Die Pflicht, Unterlagen vor Ort zur Einsicht bereitzuhalten, entfällt, wenn die Behörde sie auf amtswegiges Ersuchen schriftlich vom Inhaber übermittelt bekommen hat.
-    * @key 10007517/p82c/t1 -/
-def bereithaltungVorOrtNoetig (tag : Datum) (pflichtZurBereithaltung aufAmtswegigesErsuchenSchriftlichUebermittelt : Bool) : Bool :=
-  pflichtZurBereithaltung && !(Datum.le fassung82c tag && aufAmtswegigesErsuchenSchriftlichUebermittelt)
 
 /-! ## § 84: Arbeiten außerhalb der Anlage -/
 
 /-- **§ 84:** Werden Arbeiten außerhalb der Betriebsanlage ausgeführt, trägt die Behörde erforderlichenfalls von Amts wegen die nötigen Vorkehrungen gegen Gefährdungen oder unzumutbare Belästigungen auf.
     * @key 10007517/p84/t1 -/
 def vorkehrungenAufzutragen (tag : Datum) (ausserhalbDerBetriebsanlage : Bool) (erforderlichGegenGefaehrdungOderBelaestigung : Wertung) : Option Wertung :=
-  abFassung fassung84 tag (Wertung.und (Wertung.ofBool ausserhalbDerBetriebsanlage) erforderlichGegenGefaehrdungOderBelaestigung)
+  seit fassung84 tag (Wertung.und (Wertung.ofBool ausserhalbDerBetriebsanlage) erforderlichGegenGefaehrdungOderBelaestigung)
 
 /-! ## Sätze -/
 
@@ -279,6 +279,13 @@ theorem register_befreit : pruefpflichtig ⟨2026, 1, 1⟩ true true = some fals
 /-- Übermittelte Unterlagen ersetzen die Bereithaltung vor Ort erst seit dem 30. Oktober 2026. -/
 theorem uebermittelt_statt_vor_ort :
     bereithaltungVorOrtNoetig ⟨2026, 10, 30⟩ true true = false ∧ bereithaltungVorOrtNoetig ⟨2026, 10, 29⟩ true true = true := by decide
+
+/-- Wo § 82c die Bereithaltung vor Ort aufhebt, sagt die Aufbewahrungsfrage nie ‚nicht ordnungsgemäß‘. -/
+theorem aufbewahrung_widerspricht_nicht_82c (tag : Datum) (a v n o u : Bool) (h : bereithaltungVorOrtNoetig tag true u = false) :
+    aufbewahrungOrdnungsgemaess tag a v n o u ≠ some .nein := by
+  unfold aufbewahrungOrdnungsgemaess seit
+  rw [h]
+  cases n <;> cases o <;> split <;> simp [Wertung.ofBool]
 
 /-! ## Grenzfälle: jede Bedingung einzeln, beide Seiten der Schwellen -/
 
@@ -355,12 +362,14 @@ theorem grenze_bescheinigung :
     bescheinigungVollstaendig t false true = some false ∧
     bescheinigungVollstaendig t true false = some false ∧
     bescheinigungVollstaendig v true true = none ∧
-    aufbewahrungOrdnungsgemaess t true true false false = some true ∧
-    aufbewahrungOrdnungsgemaess t false true false false = some false ∧
-    aufbewahrungOrdnungsgemaess t true false false false = some false ∧
-    aufbewahrungOrdnungsgemaess t false false true false = some true ∧
-    aufbewahrungOrdnungsgemaess t false false false true = some true ∧
-    aufbewahrungOrdnungsgemaess v true true false false = none ∧
+    aufbewahrungOrdnungsgemaess t true true false false false = some .ja ∧
+    aufbewahrungOrdnungsgemaess t false true false false false = some .nein ∧
+    aufbewahrungOrdnungsgemaess t true false false false false = some .nein ∧
+    aufbewahrungOrdnungsgemaess t false false true false false = some .ja ∧
+    aufbewahrungOrdnungsgemaess t false false false true false = some .offen ∧
+    aufbewahrungOrdnungsgemaess ⟨2026, 10, 30⟩ false false false false true = some .ja ∧
+    aufbewahrungOrdnungsgemaess ⟨2026, 10, 29⟩ false false false false true = some .nein ∧
+    aufbewahrungOrdnungsgemaess v true true false false false = none ∧
     uebermittlungRechtzeitig t true e e = some .ja ∧
     uebermittlungRechtzeitig t true e ⟨2026, 3, 3⟩ = some .nein ∧
     uebermittlungRechtzeitig t false e ⟨2026, 3, 3⟩ = some .ja ∧

@@ -354,3 +354,34 @@ Klasse 1: 7, Klasse 2: 7, Klasse 3: 3, Klasse 4: 4.
 | 19 | 4 | Feldnamen Risikokriterien |
 | 20 | 4 | Prosa in zwei Köpfen |
 | 21 | 4 | „§ 382 Abs. 122“ steht im BGBl. selbst |
+
+## Erledigung
+
+Alle 21 Befunde am Normtext geprüft; alle tragen. Kein Mensch hat die rechtliche Richtigkeit geprüft.
+
+1. `erloschenWegenNichtaufnahme` und `erloschenWegenUnterbrechung` nehmen den Stand der Verlängerung (`Verlaengerungsstand`): bewilligtes Ende, Antrag, Entscheidung. Lief die Frist während des Verfahrens ab, ist für die Restzeit nach der Entscheidung `offen`.
+2. Die Monatsanzeige entfällt nur, wenn Abs 2 greift; ist das offen, ist das Ergebnis offen.
+3. Die Frage zu Zugezogenen nennt Genehmigung und Änderung und die Pflicht der Behörde, von Amts wegen einzuschreiten; dazu `nachbarImZeitpunkt`.
+4. `aufbewahrungOrdnungsgemaess` gibt bei ‚anderes bestimmt‘ `offen` und rechnet § 82c ein (`aufbewahrung_widerspricht_nicht_82c`).
+5. Zwei Ergebnisse: `auflagenNachStandDerTechnik` und `konsultationEingehalten`.
+6. Gleichwertigkeit wird nur für eine nicht beschriebene Technik verlangt.
+7. Die Antwort zum Gastgarten nennt Anzeige, Genehmigung und Verordnung; der Satz trägt das.
+8. `massnahme` gibt bei offener Nichteinhaltung `offen`.
+9. `vorbringenZulaessig` sagt zu allen außer anerkannten Umweltorganisationen als Partei `offen`.
+10. `laengereFristZulaessig` verlangt auch die Notwendigkeit von mehr als vier Jahren und den Einklang mit § 77b Abs 3.
+11. `uebermittlungAnVkiErfuellt` kennt Altverwender mit dem Termin der Verordnung (`Verwendungsbeginn`).
+12. Die Freistellungen der §§ 76a, 76b, 80a und 376 Z 73 gehen in `genehmigungspflichtig` und `aenderungGenehmigungspflichtig` ein (`Freistellungen`); §§ 76b, 80a, 376 erst ab dem 30. Oktober 2026.
+13. § 376 Z 73 ist gerechnet (Bestandsgerät, Überprüfung, Frist), ohne `@key`, weil die Stellen zu Paket 11 gehören.
+14. `genehmigen` verbindet § 77 Abs 1 mit Abs 3 und 4 und nimmt § 77a als Eingabe.
+15. `freiwilligeAufschriftZulaessig` sagt über 80 dB `offen`.
+16. `spaetereEinhaltungZulaessig` verlangt den dem Zeitaufwand entsprechenden Zeitpunkt.
+17. Gestrichen: `informationHeranzuziehen`, `mitanzuwendendeRegelnGelten`, `internetVeroeffentlichung`, `alteRegelnGelten`; die Stellen und die drei Schlüssel ohne Rechnung stehen unter `@nicht-modelliert`.
+18. Alle vier Fragen in der Sie-Form, mit klarer Antwort am Anfang.
+19. Die Felder heißen `…Beruecksichtigt`.
+20. Beide Köpfe berichtigt.
+21. Fehlerseite `site/fehler/gewo-376-z-73-verweis-382-abs-122.md`, am BGBl. I Nr. 100/2026 geprüft; gerechnet werden beide Lesarten.
+
+Offen: Materialien zur falschen Verweiszahl nicht gelesen; die Strafbestimmung § 366 Abs 1 Z 3b ist nicht gerechnet; die alten Abs 6 und 7 des § 73 (Fassung 1988) sind nicht gelesen. Kein volles Gate, kein Vollbau, keine Linkprüfung der Webseite.
+
+Mutation: Zahlen und Urteil zu den Überlebenden im Paketbericht. Neu ist `grenze_antrag` in Erloeschen80.
+

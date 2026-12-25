@@ -67,6 +67,7 @@ VfGH, § 76a (3 Treffer, G17/11, G139/11, G94/2013; nur die Kopfdaten und der Re
 
 * Die §§ 79 und 79a selbst (Modul zu §§ 79 bis 79d); hier nur ihre Einschränkung nach Abs 8.
 * Die Verfahren nach § 360 Abs 4 und 5 (Schließung, späteres Paket) und die Strafen nach §§ 366 ff.
+* @nicht-modelliert 10007517/p76a/abs5/satz3: Verweist sinngemäß auf § 360 Abs 4 und 5 (Verfahren, späteres Paket); hier wird nichts gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -77,7 +78,7 @@ namespace AustrianLawLean.GewO.Gastgarten76a
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.GewO.Genehmigungspflicht74 (abFassung)
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 
 /-- Beginn der gelesenen Fassung des § 76a. -/
 def fassung76a : Datum := ⟨2024, 7, 23⟩
@@ -139,7 +140,7 @@ def inDerZeit (fenster : Nat × Nat) (von bis_ : Nat) : Bool :=
     * @key 10007517/p76a/abs2
     * @key 10007517/p76a/abs7 -/
 def betrieb (tag : Datum) (g : Garten) (verordnungsZeit : Option (Nat × Nat)) (von bis_ : Nat) (genehmigungErforderlich : Wertung) : Option Ergebnis :=
-  abFassung fassung76a tag
+  seit fassung76a tag
     (match voraussetzungen g with
      | .nein => .keineBefreiungNach76a
      | v =>
@@ -158,7 +159,7 @@ def betrieb (tag : Datum) (g : Garten) (verordnungsZeit : Option (Nat × Nat)) (
     * @key 10007517/p76a/abs9/satz1
     * @key 10007517/p76a/abs9/satz2 -/
 def verordnungGerechtfertigt (tag : Datum) (tourismusgebiet : Bool) (endeMinute : Nat) (gebietRechtfertigtSonderregelung : Wertung) : Option Wertung :=
-  abFassung fassung76a tag
+  seit fassung76a tag
     (if tourismusgebiet && decide (endeMinute ≤ 1440) then Wertung.oder gebietRechtfertigtSonderregelung .offen
      else gebietRechtfertigtSonderregelung)
 
@@ -167,13 +168,13 @@ def verordnungGerechtfertigt (tag : Datum) (tourismusgebiet : Bool) (endeMinute 
 /-- **§ 76a Abs 3 Satz 1:** Der Betrieb ist der Behörde vorher anzuzeigen; die Anzeige am Tag der Eröffnung bleibt offen.
     * @key 10007517/p76a/abs3/satz1 -/
 def anzeigeVorher (tag anzeige eroeffnung : Datum) : Option Wertung :=
-  abFassung fassung76a tag
+  seit fassung76a tag
     (if Datum.lt anzeige eroeffnung then .ja else if anzeige == eroeffnung then .offen else .nein)
 
 /-- **§ 76a Abs 3 Satz 2:** Unterlagen in vierfacher Ausfertigung, elektronisch in einfacher.
     * @key 10007517/p76a/abs3/satz2 -/
 def unterlagenReichen (tag : Datum) (elektronisch : Bool) (ausfertigungen : Nat) : Option Bool :=
-  abFassung fassung76a tag (decide ((if elektronisch then 1 else 4) ≤ ausfertigungen))
+  seit fassung76a tag (decide ((if elektronisch then 1 else 4) ≤ ausfertigungen))
 
 /-- Der letzte Tag der drei Monate ab dem Einlangen der Anzeige samt Unterlagen (rechnerisch, § 76a Abs 4 Satz 2). -/
 def untersagungsfristEnde (einlangenMitUnterlagen : Datum) : Datum :=
@@ -184,12 +185,12 @@ def untersagungsfristEnde (einlangenMitUnterlagen : Datum) : Datum :=
     * @key 10007517/p76a/abs4/satz1
     * @key 10007517/p76a/abs4/satz2 -/
 def untersagung (tag : Datum) (voraussetzungenErfuellt : Wertung) : Option Wertung :=
-  abFassung fassung76a tag (Wertung.nicht voraussetzungenErfuellt)
+  seit fassung76a tag (Wertung.nicht voraussetzungenErfuellt)
 
 /-- Ist der Gastgarten erlaubt, auch wenn die Behörde (etwa nach den drei Monaten) nichts untersagt hat? Nach dem VwGH entsteht die Erlaubnis nur bei erfüllten Voraussetzungen.
     Keine Aussage über eine erlassene Untersagung (dann gilt der Bescheid). -/
 def erlaubtOhneUntersagung (tag : Datum) (angezeigt : Bool) (voraussetzungenErfuellt : Wertung) : Option Wertung :=
-  abFassung fassung76a tag (Wertung.und (Wertung.ofBool angezeigt) voraussetzungenErfuellt)
+  seit fassung76a tag (Wertung.und (Wertung.ofBool angezeigt) voraussetzungenErfuellt)
 
 /-- Der Stand bei wiederholter Nichteinhaltung. -/
 inductive Massnahme where
@@ -198,29 +199,31 @@ inductive Massnahme where
   | aufforderung
   /-- Bescheid über die Schließung. -/
   | schliessung
+  /-- Ob die Voraussetzungen wiederholt nicht eingehalten wurden, ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- **§ 76a Abs 5:** Erst die Aufforderung, dann die Schließung; Schließung nur, wenn der Aufforderung nicht gefolgt wird.
     * @key 10007517/p76a/abs5/satz1
-    * @key 10007517/p76a/abs5/satz2
-    * @key 10007517/p76a/abs5/satz3 -/
+    * @key 10007517/p76a/abs5/satz2 -/
 def massnahme (tag : Datum) (wiederholtNichtEingehalten : Wertung) (aufgefordert aufforderungBefolgt : Bool) : Option Massnahme :=
-  abFassung fassung76a tag
+  seit fassung76a tag
     (if aufgefordert && !aufforderungBefolgt then .schliessung
      else if aufgefordert then .keine
      else match wiederholtNichtEingehalten with
        | .ja => .aufforderung
-       | _ => .keine)
+       | .nein => .keine
+       | .offen => .offen)
 
 /-- **§ 76a Abs 6:** Mit der Genehmigung nach § 81 treten die Untersagungs- und Schließungsbescheide außer Kraft.
     * @key 10007517/p76a/abs6 -/
 def bescheideAusserKraft (tag : Datum) (bescheidNachAbs4OderAbs5 genehmigungNach81Erteilt : Bool) : Option Bool :=
-  abFassung fassung76a tag (bescheidNachAbs4OderAbs5 && genehmigungNach81Erteilt)
+  seit fassung76a tag (bescheidNachAbs4OderAbs5 && genehmigungNach81Erteilt)
 
 /-- **§ 76a Abs 8:** Auf die Gastgärten sind §§ 79 und 79a anzuwenden, aber Auflagen und Einschränkungen der Betriebszeit zugunsten von Nachbarn nur, soweit notwendig.
     * @key 10007517/p76a/abs8 -/
 def nachtraeglicheAuflageZulaessig (tag : Datum) (zugunstenVonNachbarn : Bool) (notwendig : Wertung) : Option Wertung :=
-  abFassung fassung76a tag (if zugunstenVonNachbarn then notwendig else .offen)
+  seit fassung76a tag (if zugunstenVonNachbarn then notwendig else .offen)
 
 /-! ## Sätze -/
 
@@ -255,7 +258,8 @@ theorem ohne_voraussetzungen_keine_erlaubnis :
 
 /-- Ohne Aufforderung keine Schließung. -/
 theorem schliessung_erst_nach_aufforderung :
-    massnahme ⟨2026, 6, 1⟩ .ja false false = some .aufforderung ∧ massnahme ⟨2026, 6, 1⟩ .ja true false = some .schliessung := by
+    massnahme ⟨2026, 6, 1⟩ .ja false false = some .aufforderung ∧ massnahme ⟨2026, 6, 1⟩ .ja true false = some .schliessung ∧
+    massnahme ⟨2026, 6, 1⟩ .offen false false = some .offen := by
   decide
 
 /-! ## Grenzfälle: jede Bedingung einzeln, beide Seiten der Schwellen -/
@@ -309,6 +313,7 @@ theorem grenze_gastgarten_massnahmen :
     let v : Datum := ⟨2024, 7, 22⟩
     massnahme t .ja false false = some .aufforderung ∧
     massnahme t .nein false false = some .keine ∧
+    massnahme t .offen false false = some .offen ∧
     massnahme t .ja true true = some .keine ∧
     massnahme t .ja true false = some .schliessung ∧
     massnahme v .ja true false = none ∧

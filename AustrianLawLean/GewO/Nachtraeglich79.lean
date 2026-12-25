@@ -79,7 +79,8 @@ VwGH, § 79a (21 Treffer, 10 gelesen):
 
 ## Befunde
 
-* **Wer erst nach der Genehmigung zugezogen ist, kann nachträgliche Auflagen nur zur Vermeidung von Gefahren für Leben oder Gesundheit verlangen (`zugezogene_nur_gefahr`) und selbst keinen Antrag stellen (`zugezogene_kein_antrag`).**
+* **Zugunsten Zugezogener schreibt die Behörde nur vor, was Leben und Gesundheit schützt, oder verhältnismäßige Auflagen gegen weit reichende Belastungen (`zugezogene_nur_gefahr`).**
+* **Selbst beantragen kann nur, wer im Zeitpunkt der Genehmigung oder der betreffenden Änderung schon Nachbar war (`zugezogene_kein_antrag`).**
 * **Seit 30. Oktober 2026 kann ein Übernehmer die Umsetzung bis zu fünf statt drei Jahre aufschieben lassen (`uebernahme_fuenf_statt_drei`).**
 * **Eine Fristverlängerung nach § 79d und eine nach § 79 zusammen höchstens fünf Jahre (`zusammen_hoechstens_fuenf`).**
 
@@ -90,7 +91,8 @@ VwGH, § 79a (21 Treffer, 10 gelesen):
 
 ## Nicht modelliert
 
-* Die Verordnung nach § 10 IG-L selbst (Eingabe) und die mitanzuwendenden Vorschriften nach § 79c Abs 4 (hier nur, dass sie anzuwenden sind).
+* Die Verordnung nach § 10 IG-L selbst (Eingabe).
+* @nicht-modelliert 10007517/p79c/abs4: Ordnet an, dass die mitanzuwendenden Genehmigungsregeln des Bundes auch in diesen Verfahren gelten; welche das sind, steht anderswo, hier ist nichts zu rechnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -101,7 +103,7 @@ namespace AustrianLawLean.GewO.Nachtraeglich79
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.GewO.Genehmigungspflicht74 (abFassung)
+open AustrianLawLean.GewO.Ausnahmen3 (seit)
 
 /-- Beginn der gelesenen Fassung des § 79. -/
 def fassung79 : Datum := ⟨2010, 8, 19⟩
@@ -123,7 +125,7 @@ def fassung79dNeu : Datum := ⟨2026, 10, 30⟩
     Nur der konsensgemäße Betrieb ist so regelbar (VwGH Ra 2024/04/0009); eine konsenslose Änderung ist nach § 360 zu behandeln.
     * @key 10007517/p79/abs1/satz3 -/
 def auflagenVorzuschreiben (tag : Datum) (trotzAuflagenNichtGeschuetzt unverhaeltnismaessig : Wertung) (konsensgemaesserBetrieb : Bool) : Option Wertung :=
-  abFassung fassung79 tag (Wertung.und (Wertung.ofBool konsensgemaesserBetrieb) (Wertung.und trotzAuflagenNichtGeschuetzt (Wertung.nicht unverhaeltnismaessig)))
+  seit fassung79 tag (Wertung.und (Wertung.ofBool konsensgemaesserBetrieb) (Wertung.und trotzAuflagenNichtGeschuetzt (Wertung.nicht unverhaeltnismaessig)))
 
 /-- **§ 79 Abs 1 Satz 1:** Die höchstens zulässige Frist zur Einhaltung in Monaten: drei Jahre, in besonders berücksichtigungswürdigen Fällen (etwa Betriebsübernahmen) fünf. -/
 def hoechstfristMonate (besondersBeruecksichtigungswuerdig : Wertung) : Option Nat :=
@@ -134,7 +136,7 @@ def hoechstfristMonate (besondersBeruecksichtigungswuerdig : Wertung) : Option N
 
 /-- **§ 79 Abs 1 Satz 1:** Ist eine Frist zur Einhaltung in Monaten zulässig? Der Inhaber muss die wirtschaftliche Unzumutbarkeit früherer Einhaltung nachweisen, und es dürfen keine Bedenken bestehen. -/
 def einhaltungsfristZulaessig (tag : Datum) (monate : Nat) (besonders : Wertung) (zumutbarErstInFristNachgewiesen bedenken : Wertung) : Option Wertung :=
-  abFassung fassung79 tag
+  seit fassung79 tag
     (Wertung.und (Wertung.und zumutbarErstInFristNachgewiesen (Wertung.nicht bedenken))
       (match hoechstfristMonate besonders with
        | some m => Wertung.ofBool (decide (monate ≤ m))
@@ -145,7 +147,7 @@ def einhaltungsfristZulaessig (tag : Datum) (monate : Nat) (besonders : Wertung)
     * @key 10007517/p79/abs2/satz1
     * @key 10007517/p79/abs2/satz2 -/
 def zugunstenZugezogener (tag : Datum) (noetigZurAbwehrVonLebensUndGesundheitsgefahr gegenWeitreichendeBelastung verhaeltnismaessig : Wertung) : Option Wertung :=
-  abFassung fassung79 tag
+  seit fassung79 tag
     (Wertung.oder noetigZurAbwehrVonLebensUndGesundheitsgefahr (Wertung.und gegenWeitreichendeBelastung verhaeltnismaessig))
 
 /-! ## § 79 Abs 3 und 4: Sanierungskonzept -/
@@ -153,28 +155,28 @@ def zugunstenZugezogener (tag : Datum) (noetigZurAbwehrVonLebensUndGesundheitsge
 /-- **§ 79 Abs 3 Satz 1:** Würde die genehmigte Anlage durch die Auflagen in ihrem Wesen verändert, hat die Behörde statt der Auflagen ein Sanierungskonzept aufzutragen; dafür gilt die Verhältnismäßigkeit.
     * @key 10007517/p79/abs3/satz1 -/
 def sanierungskonzeptAuftragen (tag : Datum) (schutzNurDurchWesensaendernde unverhaeltnismaessig : Wertung) : Option Wertung :=
-  abFassung fassung79 tag (Wertung.und schutzNurDurchWesensaendernde (Wertung.nicht unverhaeltnismaessig))
+  seit fassung79 tag (Wertung.und schutzNurDurchWesensaendernde (Wertung.nicht unverhaeltnismaessig))
 
 /-- **§ 79 Abs 3 Satz 2:** Der Sanierungsbescheid legt eine dem Zeitaufwand entsprechende Frist fest.
     * @key 10007517/p79/abs3/satz2 -/
 def sanierungsfristImBescheid (tag : Datum) (bescheidNenntFrist : Bool) (fristEntsprichtZeitaufwand : Wertung) : Option Wertung :=
-  abFassung fassung79 tag (Wertung.und (Wertung.ofBool bescheidNenntFrist) fristEntsprichtZeitaufwand)
+  seit fassung79 tag (Wertung.und (Wertung.ofBool bescheidNenntFrist) fristEntsprichtZeitaufwand)
 
 /-- **§ 79 Abs 3 Satz 3 und Abs 4 Satz 3:** Auf die genehmigte Sanierung ist § 81 Abs 1 nicht anzuwenden; sonst gilt die Antwort nach § 81 Abs 1.
     * @key 10007517/p79/abs3/satz3
     * @key 10007517/p79/abs4/satz3 -/
 def aenderungNach81NachSanierung (tag : Datum) (istGenehmigteSanierung : Bool) (nach81Abs1 : Wertung) : Option Wertung :=
-  abFassung fassung79 tag (if istGenehmigteSanierung then .nein else nach81Abs1)
+  seit fassung79 tag (if istGenehmigteSanierung then .nein else nach81Abs1)
 
 /-- **§ 79 Abs 4 Satz 1:** Bei Anlagen in einem Sanierungsgebiet, die von einer Verordnung nach § 10 IG-L betroffen sind, ist erforderlichenfalls ein Sanierungskonzept aufzutragen.
     * @key 10007517/p79/abs4/satz1 -/
 def sanierungskonzeptNachIgl (tag : Datum) (imSanierungsgebiet vonVerordnungBetroffen : Bool) (erforderlich : Wertung) : Option Wertung :=
-  abFassung fassung79 tag (Wertung.und (Wertung.ofBool (imSanierungsgebiet && vonVerordnungBetroffen)) erforderlich)
+  seit fassung79 tag (Wertung.und (Wertung.ofBool (imSanierungsgebiet && vonVerordnungBetroffen)) erforderlich)
 
 /-- **§ 79 Abs 4 Satz 2:** Die Sanierungsfrist in Monaten ergibt sich aus der Verordnung nach § 10 IG-L oder aus dem Programm nach § 9a IG-L; nennen beide Verschiedenes, bleibt es offen.
     * @key 10007517/p79/abs4/satz2 -/
 def iglSanierungsfrist (tag : Datum) (ausVerordnung ausProgramm : Option Nat) : Option (Option Nat) :=
-  abFassung fassung79 tag
+  seit fassung79 tag
     (match ausVerordnung, ausProgramm with
      | some v, some p => if v = p then some v else none
      | some v, none => some v
@@ -186,12 +188,15 @@ def iglSanierungsfrist (tag : Datum) (ausVerordnung ausProgramm : Option Nat) : 
     beträchtlich belastet.
     * @key 10007517/p79a/abs2 -/
 def ministerDarfBeantragen (tag : Datum) (beschwerdenOderMessergebnisseVorliegen : Bool) (annahmeWeitreichenderBelastung : Wertung) : Option Wertung :=
-  abFassung fassung79ab tag (Wertung.und (Wertung.ofBool beschwerdenOderMessergebnisseVorliegen) annahmeWeitreichenderBelastung)
+  seit fassung79ab tag (Wertung.und (Wertung.ofBool beschwerdenOderMessergebnisseVorliegen) annahmeWeitreichenderBelastung)
 
-/-- **§ 79a Abs 3:** Der Nachbar macht glaubhaft, nicht hinreichend geschützt zu sein, und weist nach, schon bei der Genehmigung (oder Änderung) Nachbar gewesen zu sein.
+/-- War die Person schon im Zeitpunkt der Genehmigung (der Anlage oder der betreffenden Änderung) Nachbar? Der Tag selbst zählt. -/
+def nachbarImZeitpunkt (nachbarSeit zeitpunktGenehmigungOderAenderung : Datum) : Bool := Datum.le nachbarSeit zeitpunktGenehmigungOderAenderung
+
+/-- **§ 79a Abs 3:** Der Nachbar macht glaubhaft, nicht hinreichend geschützt zu sein, und weist nach, schon im Zeitpunkt der Genehmigung der Anlage oder der betreffenden Änderung Nachbar gewesen zu sein.
     * @key 10007517/p79a/abs3 -/
-def nachbarAntragZulaessig (tag : Datum) (glaubhaftNichtGeschuetzt : Wertung) (nachbarSchonBeiGenehmigungNachgewiesen : Bool) : Option Wertung :=
-  abFassung fassung79ab tag (Wertung.und glaubhaftNichtGeschuetzt (Wertung.ofBool nachbarSchonBeiGenehmigungNachgewiesen))
+def nachbarAntragZulaessig (tag : Datum) (glaubhaftNichtGeschuetzt : Wertung) (nachbarImZeitpunktDerBetreffendenGenehmigungNachgewiesen : Bool) : Option Wertung :=
+  seit fassung79ab tag (Wertung.und glaubhaftNichtGeschuetzt (Wertung.ofBool nachbarImZeitpunktDerBetreffendenGenehmigungNachgewiesen))
 
 /-- Wer ein Verfahren nach § 79 Abs 1 auslösen kann. -/
 inductive Einleitung where
@@ -203,7 +208,7 @@ inductive Einleitung where
 /-- **§ 79a Abs 1:** Die Behörde hat das Verfahren von Amts wegen oder auf zulässigen Antrag einzuleiten.
     * @key 10007517/p79a/abs1 -/
 def verfahrenEinzuleiten (tag : Datum) : Einleitung → Option Wertung
-  | e => abFassung fassung79ab tag
+  | e => seit fassung79ab tag
     (match e with
      | .vonAmtsWegen => .ja
      | .ministerantrag w => w
@@ -212,12 +217,12 @@ def verfahrenEinzuleiten (tag : Datum) : Einleitung → Option Wertung
 /-- **§ 79a Abs 4 Satz 1:** Mit dem dem Abs 3 entsprechenden Antrag erlangt der Nachbar Parteistellung.
     * @key 10007517/p79a/abs4/satz1 -/
 def parteistellungDurchAntrag (tag : Datum) (antragEingebracht : Bool) (antragZulaessig : Wertung) : Option Wertung :=
-  abFassung fassung79ab tag (Wertung.und (Wertung.ofBool antragEingebracht) antragZulaessig)
+  seit fassung79ab tag (Wertung.und (Wertung.ofBool antragEingebracht) antragZulaessig)
 
 /-- **§ 79a Abs 4 Satz 2:** Wurden auf seinen Antrag andere oder zusätzliche Auflagen vorgeschrieben, trägt der Nachbar die Kosten nach § 76 Abs 1 AVG nicht. Sonst sagt der Satz nichts.
     * @key 10007517/p79a/abs4/satz2 -/
 def nachbarKostenfrei (tag : Datum) (aufSeinenAntragAuflagen : Bool) : Option Wertung :=
-  abFassung fassung79ab tag (if aufSeinenAntragAuflagen then .ja else .offen)
+  seit fassung79ab tag (if aufSeinenAntragAuflagen then .ja else .offen)
 
 /-! ## § 79b: Abfälle -/
 
@@ -225,36 +230,31 @@ def nachbarKostenfrei (tag : Datum) (aufSeinenAntragAuflagen : Bool) : Option We
     * @key 10007517/p79b/t1/satz1
     * @key 10007517/p79b/t1/satz2 -/
 def abfallAuflagenVorzuschreiben (tag : Datum) (trotzKonzeptNichtGewahrt unverhaeltnismaessig : Wertung) : Option Wertung :=
-  abFassung fassung79ab tag (Wertung.und trotzKonzeptNichtGewahrt (Wertung.nicht unverhaeltnismaessig))
+  seit fassung79ab tag (Wertung.und trotzKonzeptNichtGewahrt (Wertung.nicht unverhaeltnismaessig))
 
 /-! ## § 79c: Auflagen aufheben, Abweichungen zulassen -/
 
 /-- **§ 79c Abs 1 Satz 1:** Auflagen sind aufzuheben oder abzuändern, wenn sie nicht erforderlich sind oder weniger belastende genügen.
     * @key 10007517/p79c/abs1/satz1 -/
 def auflageAufheben (tag : Datum) (nichtErforderlich wenigerBelastendeGenuegen : Wertung) : Option Wertung :=
-  abFassung fassung79c tag (Wertung.oder nichtErforderlich wenigerBelastendeGenuegen)
+  seit fassung79c tag (Wertung.oder nichtErforderlich wenigerBelastendeGenuegen)
 
 /-- **§ 79c Abs 2 Satz 1:** Abweichungen vom Genehmigungsbescheid sind zuzulassen, soweit die Interessen des § 74 Abs 2 nicht entgegenstehen.
     * @key 10007517/p79c/abs2/satz1 -/
 def abweichungZuzulassen (tag : Datum) (schutzinteressenStehenEntgegen : Wertung) : Option Wertung :=
-  abFassung fassung79c tag (Wertung.nicht schutzinteressenStehenEntgegen)
+  seit fassung79c tag (Wertung.nicht schutzinteressenStehenEntgegen)
 
 /-- **§ 79c Abs 1 Satz 2 und Abs 2 Satz 2:** § 77 ist sinngemäß anzuwenden, bei IPPC-Anlagen auch § 77a: Die neue Auflage oder Abweichung muss die Genehmigungsziele erfüllen.
     * @key 10007517/p79c/abs1/satz2
     * @key 10007517/p79c/abs2/satz2 -/
 def neuregelungErfuellt77 (tag : Datum) (ziele : AustrianLawLean.GewO.Genehmigung77.Ziele) (ippcAnlage : Bool) (ippcAnforderungenErfuellt : Wertung) : Option Wertung :=
-  abFassung fassung79c tag (Wertung.und ziele.erreicht (if ippcAnlage then ippcAnforderungenErfuellt else .ja))
+  seit fassung79c tag (Wertung.und ziele.erreicht (if ippcAnlage then ippcAnforderungenErfuellt else .ja))
 
 /-- **§ 79c Abs 3 Satz 1 und 2:** Auf Antrag des Inhabers ist das Verfahren einzuleiten; ohne glaubhaft gemachte Voraussetzungen ist der Antrag zurückzuweisen.
     * @key 10007517/p79c/abs3/satz1
     * @key 10007517/p79c/abs3/satz2 -/
 def antragNach79cEinleiten (tag : Datum) (antragDesInhabers : Bool) (voraussetzungenGlaubhaft : Wertung) : Option Wertung :=
-  abFassung fassung79c tag (Wertung.und (Wertung.ofBool antragDesInhabers) voraussetzungenGlaubhaft)
-
-/-- **§ 79c Abs 4:** Die mitanzuwendenden materiellen Genehmigungsregeln des Bundes gelten auch in den Verfahren nach Abs 1 und 2.
-    * @key 10007517/p79c/abs4 -/
-def mitanzuwendendeRegelnGelten (tag : Datum) (regelBeiGenehmigungMitanzuwenden verfahrenNachAbs1OderAbs2 : Bool) : Option Bool :=
-  abFassung fassung79c tag (regelBeiGenehmigungMitanzuwenden && verfahrenNachAbs1OderAbs2)
+  seit fassung79c tag (Wertung.und (Wertung.ofBool antragDesInhabers) voraussetzungenGlaubhaft)
 
 /-! ## § 79d: Betriebsübernahme -/
 
@@ -265,20 +265,20 @@ def sechsWochenEnde (ab : Datum) : Datum := Datum.plusTage ab 42
     * @key 10007517/p79d/abs1/satz1
     * @key 10007517/p79d/abs1/satz3 -/
 def zusammenstellungsantragRechtzeitig (tag uebernahme antrag : Datum) : Option Wertung :=
-  abFassung fassung79dAlt tag
+  seit fassung79dAlt tag
     (AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (sechsWochenEnde uebernahme) antrag)
 
 /-- **§ 79d Abs 1 Satz 2:** Auf Verlangen sind Kopien oder Ausdrucke der Bescheide auf Kosten des Übernehmers zu übermitteln.
     * @key 10007517/p79d/abs1/satz2 -/
 def kopienAufKosten (tag : Datum) (zusammenstellungBeantragt verlangt : Bool) : Option Bool :=
-  abFassung fassung79dAlt tag (zusammenstellungBeantragt && verlangt)
+  seit fassung79dAlt tag (zusammenstellungBeantragt && verlangt)
 
 /-- **§ 79d Abs 2:** Der Antrag ist binnen sechs Wochen nach Übermittlung der Zusammenstellung oder binnen sechs Wochen nach der Betriebsübernahme möglich: eine der beiden Fristen genügt. Ohne
     Zusammenstellung zählt nur die Übernahme.
     * @key 10007517/p79d/abs2/satz1
     * @key 10007517/p79d/abs2/z1 -/
 def antragNachAbs2Rechtzeitig (tag uebernahme antrag : Datum) (zusammenstellungUebermittelt : Option Datum) : Option Wertung :=
-  abFassung fassung79dAlt tag
+  seit fassung79dAlt tag
     (Wertung.oder
       (AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (sechsWochenEnde uebernahme) antrag)
       (match zusammenstellungUebermittelt with
@@ -292,25 +292,25 @@ def hoechstfristUebernahmeMonate (tag : Datum) : Nat := if Datum.le fassung79dNe
     Bedenken bestehen.
     * @key 10007517/p79d/abs2/z2 -/
 def aufschubZulaessig (tag : Datum) (monate : Nat) (auflageNach77_79_81 : Bool) (zumutbarErstInFrist bedenken : Wertung) : Option Wertung :=
-  abFassung fassung79dAlt tag
+  seit fassung79dAlt tag
     (Wertung.und (Wertung.ofBool (auflageNach77_79_81 && decide (monate ≤ hoechstfristUebernahmeMonate tag)))
       (Wertung.und zumutbarErstInFrist (Wertung.nicht bedenken)))
 
 /-- **§ 79d Abs 3:** Fristen nach Abs 2 Z 2 und § 79 Abs 1 zusammen höchstens fünf Jahre.
     * @key 10007517/p79d/abs3 -/
 def fristenZusammenZulaessig (tag : Datum) (monate79d monate79 : Nat) : Option Bool :=
-  abFassung fassung79dAlt tag (decide (monate79d + monate79 ≤ 60))
+  seit fassung79dAlt tag (decide (monate79d + monate79 ≤ 60))
 
 /-- **§ 79d Abs 4:** Ohne glaubhaft gemachte Voraussetzungen ist der Antrag zurückzuweisen.
     * @key 10007517/p79d/abs4 -/
 def antragNachAbs2Zurueckzuweisen (tag : Datum) (voraussetzungenGlaubhaft : Wertung) : Option Wertung :=
-  abFassung fassung79dAlt tag (Wertung.nicht voraussetzungenGlaubhaft)
+  seit fassung79dAlt tag (Wertung.nicht voraussetzungenGlaubhaft)
 
 /-- **§ 79d Abs 5:** Ist ein Antrag nach Abs 2 gestellt und noch nicht rechtskräftig erledigt, werden andere Verfahren, die dieselben Auflagen betreffen, nur so weit weitergeführt, als es zur Vermeidung einer
     Gefahr für Leben oder Gesundheit nötig ist.
     * @key 10007517/p79d/abs5 -/
 def anderesVerfahrenWeiterfuehren (tag : Datum) (antragAnhaengig betrifftDieselbenAuflagen : Bool) (noetigZurGefahrenabwehr : Wertung) : Option Wertung :=
-  abFassung fassung79dAlt tag
+  seit fassung79dAlt tag
     (if antragAnhaengig && betrifftDieselbenAuflagen then noetigZurGefahrenabwehr else .ja)
 
 /-! ## Sätze -/
@@ -321,8 +321,11 @@ theorem zugezogene_nur_gefahr :
     zugunstenZugezogener ⟨2026, 1, 1⟩ .ja .nein .nein = some .ja ∧
     zugunstenZugezogener ⟨2026, 1, 1⟩ .nein .ja .ja = some .ja := by decide
 
-/-- Wer erst später Nachbar wurde, kann den Antrag nicht stellen, auch wenn er glaubhaft betroffen ist. -/
-theorem zugezogene_kein_antrag : nachbarAntragZulaessig ⟨2026, 1, 1⟩ .ja false = some .nein := by decide
+/-- Am 1. Juni 2025 zugezogen: zur Genehmigung von 2019 kein Antrag, zur Änderung von 2026 schon. -/
+theorem zugezogene_kein_antrag :
+    nachbarAntragZulaessig ⟨2026, 12, 25⟩ .ja (nachbarImZeitpunkt ⟨2025, 6, 1⟩ ⟨2019, 3, 4⟩) = some .nein ∧
+    nachbarAntragZulaessig ⟨2026, 12, 25⟩ .ja (nachbarImZeitpunkt ⟨2025, 6, 1⟩ ⟨2026, 3, 2⟩) = some .ja ∧
+    nachbarImZeitpunkt ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = true ∧ nachbarImZeitpunkt ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ = false := by decide
 
 /-- 48 Monate Aufschub: am 29. Oktober 2026 unzulässig, am 30. Oktober 2026 zulässig. -/
 theorem uebernahme_fuenf_statt_drei :
@@ -438,11 +441,7 @@ theorem grenze_aufhebung :
     antragNach79cEinleiten t true .ja = some .ja ∧
     antragNach79cEinleiten t false .ja = some .nein ∧
     antragNach79cEinleiten t true .nein = some .nein ∧
-    antragNach79cEinleiten v true .ja = none ∧
-    mitanzuwendendeRegelnGelten t true true = some true ∧
-    mitanzuwendendeRegelnGelten t false true = some false ∧
-    mitanzuwendendeRegelnGelten t true false = some false ∧
-    mitanzuwendendeRegelnGelten v true true = none := by decide
+    antragNach79cEinleiten v true .ja = none := by decide
 
 set_option maxRecDepth 10000 in
 theorem grenze_uebernahme :
