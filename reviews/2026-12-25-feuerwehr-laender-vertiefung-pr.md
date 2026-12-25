@@ -97,7 +97,8 @@ Doc-Kommentaren und `aktivAb` behoben.
 
 NÖ/OÖ/Vbg: K1-1 bis K1-5 und K2-1, K2-2 behoben (Befundtext, `waehlbar` mit Ausbildungsfrist, Stichtag bei
 `provisorischHoechstens`, `ersatzwahlRechtzeitig`, `anfechtungsfristEnde`). Klasse 3: 1, 4, 5, 6, 7, 8, 9, 11, 12, 13,
-14 in Code oder Text behoben. 2 (Unterabschnitt mit Erstwahl vor 2016) und 3 (Zählung in vollen Monaten) bleiben offen;
+14 in Code oder Text behoben. 2 (Unterabschnitt mit Erstwahl vor 2016 und
+Wiederwahl) ist jetzt `offen`, 3 zählt angefangene Monate (drei Jahre und ein Tag sind 37);
 10: `hoechststrafe` behält Tatbestand und Versuch als Eingaben, der Satz sagt, dass der Rahmen derselbe ist.
 
 Nachprüfung der Korrekturen: veraltete Modultabelle (neu erzeugt) und ein zu weiter Befundsatz zur NÖ Ausbildung

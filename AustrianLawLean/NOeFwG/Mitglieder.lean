@@ -45,6 +45,7 @@ restliche Laufzeit der Wahlperiode auszuschreiben und binnen weiterer zwei Woche
 * **Wiederwahl (§ 72 Abs 8):** Der Satz „Für den Unterabschnittsfeuerwehrkommandanten gilt dies auch im Fall der
   Wiederwahl“ lässt für die anderen Funktionen offen, ob eine Wiederwahl innerhalb der fünf Jahre erfasst ist; beim
   Unterabschnittskommandanten ist offen, ob die Folge nach einer Wiederwahl auch nach den fünf Jahren eintritt.
+  Bei einer Erstwahl vor 2016 mit späterer Wiederwahl ist offen, ob § 87 Abs 5 noch gilt.
 * **Fünf Jahre ab der Erstwahl:** Der fünfte Jahrestag zählt noch zur Frist (§ 902 Abs 2 ABGB analog).
 * **§ 65 Abs 2 und § 68 Abs 4:** Die Ersatzwahl ist „binnen weiterer zwei Wochen“ durchzuführen, Wahlen sind aber
   spätestens vier Wochen vor dem Wahltermin auszuschreiben. Wie beides zusammengeht, sagt der Text nicht;
@@ -315,7 +316,7 @@ def ueberoertlichErlischt (u : Ueberoertlich) (g : Endgrund) (ende : Datum) : Op
   some <|
     if !grund || u.vorherAndereFunktion then .nein
     else if !innerhalb then (if u.unterabschnitt && u.wiedergewaehlt then .offen else .nein)
-    else if u.unterabschnitt && Datum.lt u.erstwahl ⟨2016, 1, 1⟩ then .nein
+    else if u.unterabschnitt && Datum.lt u.erstwahl ⟨2016, 1, 1⟩ then (if u.wiedergewaehlt then .offen else .nein)
     else if u.wiedergewaehlt && !u.unterabschnitt then .offen
     else .ja
 
@@ -327,7 +328,8 @@ structure Ausschlussgruende where
   /-- Z 2: keine Teilnahme über Monate, ohne wichtige persönliche oder berufliche Gründe (Wertung). -/
   monateOhneTeilnahme : Nat
   wichtigeGruende : Wertung := .offen
-  /-- Z 3: Vorsatzstrafe in Monaten (rechtskräftig, gerichtlich). -/
+  /-- Z 3: Vorsatzstrafe in angefangenen Monaten (rechtskräftig, gerichtlich): drei Jahre sind 36, drei Jahre und ein
+  Tag schon 37. -/
   vorsatzstrafeMonate : Nat
   brandstiftungVerurteilt : Bool
   eignungFehlt : Wertung := .offen
@@ -464,6 +466,9 @@ theorem ablauf_beendet_nicht :
     ueberoertlichErlischt { u with wiedergewaehlt := true } .enthebung ⟨2027, 1, 1⟩ = some .offen ∧
     ueberoertlichErlischt { u with wiedergewaehlt := true, unterabschnitt := true } .enthebung ⟨2027, 1, 1⟩ = some .ja ∧
     ueberoertlichErlischt { u with erstwahl := ⟨2015, 3, 1⟩, unterabschnitt := true } .enthebung ⟨2020, 11, 1⟩ = some .nein ∧
+    ueberoertlichErlischt { u with erstwahl := ⟨2015, 12, 1⟩, unterabschnitt := true } .enthebung ⟨2020, 11, 1⟩ = some .nein ∧
+    ueberoertlichErlischt { u with erstwahl := ⟨2015, 12, 1⟩, unterabschnitt := true, wiedergewaehlt := true } .enthebung
+      ⟨2020, 11, 1⟩ = some .offen ∧
     ueberoertlichErlischt u .enthebung ⟨2020, 10, 15⟩ = none := by decide
 
 private def a : Ausschlussgruende := ⟨false, 0, .nein, 0, false, .nein, .nein, false, false⟩
