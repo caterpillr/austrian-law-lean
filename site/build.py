@@ -1796,7 +1796,7 @@ FRAGEN_GRUPPE = {
     "LandesVolksbegehren": 7,  # AustrianLawLean/Fragen/LandesVolksbegehren.lean (Kärnten, Salzburg, Wien)
     "VolksrechteLaender": 7,  # AustrianLawLean/Fragen/VolksrechteLaender.lean (Kärnten, Salzburg, Wien)
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
-    "Bergfuehrer": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "Krankenanstalten": 1,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
+    "Bergfuehrer": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Krankenanstalten": 1,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)
     "Haftentschaedigung": 6,
@@ -1822,6 +1822,7 @@ FRAGEN_GRUPPE = {
     "KaerntnerJugendschutz": 2,  # AustrianLawLean/Fragen/KaerntnerJugendschutz.lean
     "LandesVeranstaltungen": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungen.lean
     "LandesVeranstaltungenRest": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungenRest.lean
+    "SbgVeranstaltungsrecht": 6,  # AustrianLawLean/Fragen/SbgVeranstaltungsrecht.lean
     "VeranstaltungenTirolVorarlberg": 6,  # AustrianLawLean/Fragen/VeranstaltungenTirolVorarlberg.lean
     "LandesProstitution": 7,  # AustrianLawLean/Fragen/LandesProstitution.lean
     "ProstitutionLaender": 7,  # AustrianLawLean/Fragen/ProstitutionLaender.lean
