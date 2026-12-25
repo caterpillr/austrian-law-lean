@@ -69,7 +69,7 @@ und ‚… Veranstaltungsstätte‘): keine Rechtssätze. Rechtsprechung zum Ges
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 6 bis 8, 10 und 12 Salzburger Veranstaltungsgesetz 2026 | `zuverlaessigkeit_grenzen`, `fuenf_jahre_grenze`, `beginn_erst_nach_rechtskraft`
+-- Modultabelle: §§ 4, 6 bis 8, 10 und 12 Salzburger Veranstaltungsgesetz 2026 | `zuverlaessigkeit_grenzen`, `sbgvag_fuenf_jahre_grenze`, `beginn_erst_nach_rechtskraft`
 
 namespace AustrianLawLean.SbgVAG.Bewilligung
 
@@ -154,7 +154,7 @@ structure Person where
   sonstZuverlaessig : Wertung := .offen
   deriving Repr
 
-/-- § 6 Abs 1 und 6: Ist die natürliche Person zu bewilligen (persönliche Voraussetzungen)? -/
+/-- § 6 Abs 1 und 6: Erfüllt die natürliche Person die persönlichen Voraussetzungen? `.ja` heißt nur das; § 7 ist gesondert. -/
 def persoenlich (heute : Datum) (p : Person) : Option Wertung :=
   if Datum.le geltungsbeginn heute then
     some (if !p.eigenberechtigt || !(p.wohnsitzEwrOderSchweiz || p.zustellungGesichert) then .nein
@@ -168,17 +168,20 @@ def juristisch (heute : Datum) (vertreter : List Person) : Option Wertung :=
   if vertreter.isEmpty || !Datum.le geltungsbeginn heute then none
   else some (vertreter.foldr (fun p w => Wertung.und ((persoenlich heute p).getD .offen) w) .ja)
 
-/-- § 6 Abs 5: Ist neben einer vorhandenen Bewilligung eine eigene Salzburger Bewilligung erforderlich? `anderesBundesland`:
-Bewilligung eines anderen österreichischen Landes; `ewr`: Bewilligung eines EU- oder EWR-Staates, `gleichwertig` die Wertung dazu. -/
-def gesonderteBewilligungNoetig (tag : Datum) (anderesBundesland ewr : Bool) (gleichwertig : Wertung) : Option Wertung :=
+/-- § 6 Abs 5: Ist neben einer vorhandenen Bewilligung eine eigene Salzburger Bewilligung erforderlich? Voraussetzung ist, dass die
+Veranstaltung nach § 4 Abs 1 bewilligungspflichtig ist (`bewilligungspflichtig`, das Ergebnis von `bewilligungspflichtig`); sonst
+ist keine erforderlich. `anderesBundesland`: Bewilligung eines anderen österreichischen Landes; `ewr`: Bewilligung eines EU- oder EWR-Staates, `gleichwertig` die Wertung dazu. -/
+def gesonderteBewilligungNoetig (tag : Datum) (bewilligungspflichtig : Wertung) (anderesBundesland ewr : Bool)
+    (gleichwertig : Wertung) : Option Wertung :=
   if Datum.le geltungsbeginn tag then
-    some (if anderesBundesland then .nein else if ewr then Wertung.nicht gleichwertig else .ja)
+    some (Wertung.und bewilligungspflichtig
+      (if anderesBundesland then .nein else if ewr then Wertung.nicht gleichwertig else .ja))
   else none
 
 /-- Ergebnis der besonderen Voraussetzungen (§ 7). -/
 structure Auflagen where
-  /-- Darf die Bewilligung verliehen werden (Abs 1)? -/
-  verleihbar : Wertung
+  /-- Steht Abs 1 der Verleihung nicht entgegen? `.ja` heißt nur das; die übrigen Voraussetzungen (§§ 6, 8) sind nicht geprüft. -/
+  nichtNachAbs1Gehindert : Wertung
   /-- Ist eine Haftpflichtversicherung vorzuschreiben (Abs 3 Satz 1)? -/
   versicherungVorzuschreiben : Wertung
   deriving DecidableEq, Repr
@@ -187,7 +190,7 @@ structure Auflagen where
 § 21); Versicherung bei besonderer Unfallgefahr. -/
 def besondere (tag : Datum) (bedenken verboten unfallgefahr : Wertung) : Option Auflagen :=
   if Datum.le geltungsbeginn tag then
-    some { verleihbar := Wertung.und (Wertung.nicht bedenken) (Wertung.nicht verboten),
+    some { nichtNachAbs1Gehindert := Wertung.und (Wertung.nicht bedenken) (Wertung.nicht verboten),
            versicherungVorzuschreiben := unfallgefahr }
   else none
 
@@ -230,10 +233,10 @@ def entziehungNachParagraf10 (e : Entzug) : Wertung :=
   Wertung.oder (Wertung.oder e.voraussetzungWeggefallen e.auflageNachFristNichtErfuellt)
     (Wertung.oder e.missbrauch (Wertung.und (Wertung.und e.maengel e.verschulden) e.nichtBehoben))
 
-/-- § 12: Darf mit der Veranstaltung begonnen werden? `rechtskraftTag` ist der Tag der rechtskräftigen Verleihung. Vorausgesetzt ist, dass die Veranstaltung nach § 4
+/-- § 12: Steht § 12 dem Beginn nicht entgegen? `rechtskraftTag` ist der Tag der rechtskräftigen Verleihung. Vorausgesetzt ist, dass die Veranstaltung nach § 4
 bewilligungspflichtig ist und keine nach § 6 Abs 5 anerkannte Bewilligung vorliegt. `false` heißt:
 verboten; `true` heißt nur: nicht wegen § 12 verboten. -/
-def beginnDarf (beginn : Datum) (rechtskraftTag : Option Datum) : Option Bool :=
+def beginnNichtGehindert (beginn : Datum) (rechtskraftTag : Option Datum) : Option Bool :=
   if Datum.le geltungsbeginn beginn then
     some (match rechtskraftTag with
       | some r => Datum.le r beginn
@@ -251,7 +254,7 @@ def beispielPerson : Person :=
     verurteilungen := [], bestrafungen := [], auslaender := false, sonstZuverlaessig := .ja }
 
 /-- § 4: nur Umherziehen mit betriebstechnischen Einrichtungen und Gefahr braucht die Bewilligung. -/
-theorem bewilligungspflicht_faelle :
+theorem sbgvag_bewilligungspflicht_faelle :
     bewilligungspflichtig heute true true .ja = some .ja ∧
     bewilligungspflichtig heute false true .ja = some .nein ∧
     bewilligungspflichtig heute true false .ja = some .nein ∧
@@ -269,7 +272,7 @@ theorem zuverlaessigkeit_grenzen :
 
 /-- § 6 Abs 3 lit b: eine Bestrafung genügt nicht, zwei schon; genau fünf Jahre zurück ist offen, ein Tag länger zählt nicht;
 Tierschutz zählt nur beim Zirkus. -/
-theorem fuenf_jahre_grenze :
+theorem sbgvag_fuenf_jahre_grenze :
     mehrAlsEinmalBestraft heute false [⟨.jugendschutz, ⟨2025, 1, 10⟩⟩] = .nein ∧
     mehrAlsEinmalBestraft heute false [⟨.jugendschutz, ⟨2025, 1, 10⟩⟩, ⟨.veranstaltungsrecht, ⟨2022, 6, 16⟩⟩] = .ja ∧
     mehrAlsEinmalBestraft heute false [⟨.jugendschutz, ⟨2025, 1, 10⟩⟩, ⟨.veranstaltungsrecht, ⟨2022, 6, 15⟩⟩] = .offen ∧
@@ -281,7 +284,7 @@ theorem fuenf_jahre_grenze :
 
 /-- § 6 Abs 1 und 2: die Muster-Person wird bewilligt; ohne Eigenberechtigung, ohne Wohnsitz und Zustellung oder mit einer
 schädlichen Verurteilung nicht; für eine juristische Person zählt jeder Vertreter. -/
-theorem persoenliche_voraussetzungen :
+theorem sbgvag_persoenliche_voraussetzungen :
     persoenlich heute beispielPerson = some .ja ∧
     persoenlich heute { beispielPerson with eigenberechtigt := false } = some .nein ∧
     persoenlich heute { beispielPerson with wohnsitzEwrOderSchweiz := false } = some .nein ∧
@@ -293,15 +296,19 @@ theorem persoenliche_voraussetzungen :
     juristisch heute [] = none := by
   decide +kernel
 
-/-- § 6 Abs 5: Bewilligung eines anderen Landes befreit; eine EWR-Bewilligung nur, wenn gleichwertig. -/
+/-- § 6 Abs 5: Bewilligung eines anderen Landes befreit; eine EWR-Bewilligung nur, wenn gleichwertig; ohne Bewilligungspflicht
+nach § 4 ist keine nötig. -/
 theorem fremde_bewilligung :
-    gesonderteBewilligungNoetig heute true false .nein = some .nein ∧
-    gesonderteBewilligungNoetig heute false true .ja = some .nein ∧
-    gesonderteBewilligungNoetig heute false true .nein = some .ja ∧
-    gesonderteBewilligungNoetig heute false false .ja = some .ja := by
+    gesonderteBewilligungNoetig heute .ja true false .nein = some .nein ∧
+    gesonderteBewilligungNoetig heute .ja false true .ja = some .nein ∧
+    gesonderteBewilligungNoetig heute .ja false true .nein = some .ja ∧
+    gesonderteBewilligungNoetig heute .ja false false .ja = some .ja ∧
+    gesonderteBewilligungNoetig heute .nein false false .ja = some .nein ∧
+    gesonderteBewilligungNoetig heute .offen false false .ja = some .offen ∧
+    gesonderteBewilligungNoetig heute .offen true false .ja = some .nein := by
   decide +kernel
 
-/-- § 7: Bedenken oder Verbot schließen die Verleihung aus; die Versicherung sperrt nur, wenn sie vorgeschrieben ist und fehlt. -/
+/-- § 7: Bedenken oder Verbot stehen der Verleihung entgegen; die Versicherung sperrt nur, wenn sie vorgeschrieben ist und fehlt. -/
 theorem besondere_voraussetzungen :
     besondere heute .nein .nein .ja = some ⟨.ja, .ja⟩ ∧ besondere heute .ja .nein .nein = some ⟨.nein, .nein⟩ ∧
     besondere heute .nein .ja .nein = some ⟨.nein, .nein⟩ ∧ besondere heute .offen .nein .nein = some ⟨.offen, .nein⟩ ∧
@@ -320,12 +327,12 @@ theorem nachweise_grenze :
 
 /-- § 6 Abs 4: Antrag am 15. März 2027, Fristende 15. Juni 2027 (Dienstag); Antrag am 12. März 2027, das rechnerische Ende
 12. Juni ist ein Samstag und rückt auf Montag, den 14. Juni. -/
-theorem entscheidungsfrist_beispiele :
+theorem sbgvag_entscheidungsfrist_beispiele :
     entscheidungBis ⟨2027, 3, 15⟩ = some ⟨2027, 6, 15⟩ ∧ entscheidungBis ⟨2027, 3, 12⟩ = some ⟨2027, 6, 14⟩ := by
   decide +kernel
 
 /-- § 10: Mängel führen nur mit Verschulden und unterbliebener Behebung zur Entziehung; ein offenes Verschulden bleibt offen. -/
-theorem entzug_faelle :
+theorem sbgvag_entzug_faelle :
     entziehungNachParagraf10 ⟨.nein, .nein, .nein, .ja, .ja, .ja⟩ = .ja ∧
     entziehungNachParagraf10 ⟨.nein, .nein, .nein, .ja, .nein, .ja⟩ = .nein ∧
     entziehungNachParagraf10 ⟨.nein, .nein, .nein, .ja, .offen, .ja⟩ = .offen ∧
@@ -338,8 +345,13 @@ theorem entzug_faelle :
 
 /-- § 12 am Tag der Rechtskraft und davor. -/
 theorem beginn_erst_nach_rechtskraft :
-    beginnDarf heute (some heute) = some true ∧ beginnDarf heute (some ⟨2027, 6, 16⟩) = some false ∧
-    beginnDarf heute none = some false ∧ beginnDarf ⟨2026, 4, 30⟩ (some ⟨2026, 1, 1⟩) = none := by
+    beginnNichtGehindert heute (some heute) = some true ∧ beginnNichtGehindert heute (some ⟨2027, 6, 16⟩) = some false ∧
+    beginnNichtGehindert heute none = some false ∧ beginnNichtGehindert ⟨2026, 4, 30⟩ (some ⟨2026, 1, 1⟩) = none := by
+  decide +kernel
+
+/-- Am ersten Tag der Geltung, dem 1. Mai 2026, wird schon geantwortet. -/
+example : gesonderteBewilligungNoetig geltungsbeginn .ja false false .ja = some .ja ∧
+    besondere geltungsbeginn .nein .nein .nein = some ⟨.ja, .nein⟩ ∧ beginnNichtGehindert geltungsbeginn none = some false := by
   decide +kernel
 
 end AustrianLawLean.SbgVAG.Bewilligung

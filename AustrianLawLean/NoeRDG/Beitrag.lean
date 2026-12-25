@@ -113,27 +113,44 @@ inductive Rolle where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 3 Satz 2: Empfängerin oder Unterhaltspflichtige; der Ersatz nach § 11 Abs 4 (Drittzahlung, Tod) steht in
-`Rettungsdienst.ersatzBetrag`. -/
-def ersatzpflichtig (tag : Datum) (r : Rolle) : Option Bool :=
-  geltend tag (match r with
+/-- § 11 Abs 3 Satz 2 mit den Ausnahmen des Abs 4: Empfängerin oder Unterhaltspflichtige, nicht, wenn Dritte den ganzen Betrag
+ersetzen (`vollVonDrittenErsetzt`) oder der Patient auf dem Weg zum Krankenhaus verstorben ist. Ersetzen Dritte nur einen Teil,
+bleibt die Pflicht für den Rest (Betrag: `Rettungsdienst.ersatzBetrag`). -/
+def ersatzpflichtig (tag : Datum) (r : Rolle) (vollVonDrittenErsetzt aufDemWegVerstorben : Bool) : Option Bool :=
+  geltend tag (!vollVonDrittenErsetzt && !aufDemWegVerstorben && (match r with
     | .empfaenger => true
     | .unterhaltspflichtig => true
-    | .andere => false)
+    | .andere => false))
 
 /-- Ausgewiesen (entfaltet die Definition). -/
 theorem ersatzpflichtig_grenze :
-    ersatzpflichtig ⟨2026, 6, 1⟩ .unterhaltspflichtig = some true ∧ ersatzpflichtig ⟨2026, 6, 1⟩ .andere = some false ∧
-      ersatzpflichtig ⟨2020, 12, 31⟩ .empfaenger = none ∧ ersatzpflichtig ⟨2021, 1, 1⟩ .empfaenger = some true := by decide
+    ersatzpflichtig ⟨2026, 6, 1⟩ .unterhaltspflichtig false false = some true ∧
+      ersatzpflichtig ⟨2026, 6, 1⟩ .andere false false = some false ∧
+      ersatzpflichtig ⟨2026, 6, 1⟩ .empfaenger true false = some false ∧
+      ersatzpflichtig ⟨2026, 6, 1⟩ .empfaenger false true = some false ∧
+      ersatzpflichtig ⟨2020, 12, 31⟩ .empfaenger false false = none ∧
+      ersatzpflichtig ⟨2021, 1, 1⟩ .empfaenger false false = some true := by decide
+
+/-- Kein Widerspruch zum Betrag (§ 11 Abs 4): Wo die Pflicht wegen voller Drittzahlung oder Tod entfällt, ist der Betrag null. -/
+theorem keine_pflicht_ohne_betrag (tag : Datum) (hg : Datum.le geltungsbeginn tag = true) (r : Rolle) (k d : Nat) (v : Bool)
+    (h : k ≤ d ∨ v = true) :
+    ersatzBetrag tag k d v = some 0 ∧ ersatzpflichtig tag r (decide (k ≤ d)) v = some false := by
+  rcases h with h | h
+  · refine ⟨?_, by simp [ersatzpflichtig, geltend, hg, h]⟩
+    cases v
+    · exact ersatz_drittzahlung_voll tag hg k d h
+    · simp [ersatzBetrag, geltend, hg]
+  · subst h
+    exact ⟨by simp [ersatzBetrag, geltend, hg], by simp [ersatzpflichtig, geltend, hg]⟩
 
 /-- § 11 Abs 3 Satz 1: das Ende der vier Wochen (28 Tage) ab dem Tag der Aufforderung; der freie Tag am Ende rückt nach dem Text
 nicht ausdrücklich. -/
 def fristEnde (aufforderung : Datum) : Datum := aufforderung.plusTage 28
 
 /-- § 11 Abs 3 Satz 1: Ist mit Bescheid vorzuschreiben? `aufforderung` ist der Tag, an dem die Frist beginnt (Eingabe), `zahltag` der Tag
-der Zahlung (`none`: nicht gezahlt). Geprüft wird die Zahlung innerhalb der vier Wochen: `ja`, wenn bis zum späteren Ende nicht oder
-erst danach gezahlt wurde; `offen`, wenn die Zahlung zwischen den beiden Enden liegt. Wer nach Ablauf zahlt, hat die Frist versäumt; ob
-dann noch ein Bescheid ergeht, sagt der Text nicht (`offen`). § 11 Abs 4 (Drittzahlung, Tod) prüft die Funktion nicht. -/
+der Zahlung (`none`: nicht gezahlt). Geprüft wird die Zahlung innerhalb der vier Wochen: `ja`, wenn die Frist abgelaufen und bis `heute` nicht
+gezahlt ist; `offen`, wenn die Zahlung zwischen den beiden Enden liegt und nach verspäteter Zahlung: Ob dann noch ein Bescheid ergeht,
+sagt der Text nicht. § 11 Abs 4 (Drittzahlung, Tod) prüft die Funktion nicht. -/
 def bescheidFaellig (aufforderung heute : Datum) (zahltag : Option Datum) : Option Wertung :=
   geltend aufforderung <|
     let ende := fristEnde aufforderung
@@ -163,22 +180,26 @@ theorem bescheid_ende_samstag :
 /-! ## Übergang (§ 14 Abs 3 und 4) -/
 
 /-- § 14 Abs 3: Organisationen mit Vertrag mit dem Land (überregionaler Dienst oder Flugrettung) am 31. Dezember 2016 gelten als
-anerkannt. Ab dem Inkrafttreten am 1. Jänner 2017. -/
+anerkannt. Ab dem Inkrafttreten am 1. Jänner 2017. `false` heißt nur: nicht kraft § 14 Abs 3 anerkannt. -/
 def giltAlsAnerkannt (tag : Datum) (vertragMitLand31122016 : Bool) : Option Bool :=
   if Datum.le ⟨2017, 1, 1⟩ tag then some vertragMitLand31122016 else none
 
-/-- § 14 Abs 4: Organisationen mit Vertrag nur mit einer Gemeinde dürfen die Tätigkeit bis 31. Dezember 2017 weiter ausüben, danach
-nur mit Anerkennung (§ 7). -/
-def darfTaetigBleiben (tag : Datum) (vertragMitGemeinde31122016 anerkannt : Bool) : Option Bool :=
+/-- § 7 Abs 1 und § 14 Abs 4: Steht das Fehlen der Anerkennung der Tätigkeit nicht entgegen? Organisationen mit Vertrag nur mit
+einer Gemeinde dürfen die Tätigkeit bis 31. Dezember 2017 weiter ausüben, danach braucht es die Anerkennung (§ 7). `true` heißt
+nur das; ob Bedingungen, Auflagen oder der Sprengelvertrag entgegenstehen, ist nicht geprüft. -/
+def taetigkeitNichtGehindert (tag : Datum) (vertragMitGemeinde31122016 anerkannt : Bool) : Option Bool :=
   if Datum.le ⟨2017, 1, 1⟩ tag then
     some (anerkannt || (vertragMitGemeinde31122016 && Datum.le tag ⟨2017, 12, 31⟩))
   else none
 
 theorem vertragsorganisation_grenze :
-    darfTaetigBleiben ⟨2017, 12, 31⟩ true false = some true ∧ darfTaetigBleiben ⟨2018, 1, 1⟩ true false = some false ∧
-      darfTaetigBleiben ⟨2018, 1, 1⟩ false true = some true ∧ darfTaetigBleiben ⟨2016, 12, 31⟩ true true = none := by decide
+    taetigkeitNichtGehindert ⟨2017, 12, 31⟩ true false = some true ∧ taetigkeitNichtGehindert ⟨2018, 1, 1⟩ true false = some false ∧
+      taetigkeitNichtGehindert ⟨2018, 1, 1⟩ false true = some true ∧ taetigkeitNichtGehindert ⟨2016, 12, 31⟩ true true = none := by decide
 
 example : giltAlsAnerkannt ⟨2026, 1, 1⟩ true = some true ∧ giltAlsAnerkannt ⟨2026, 1, 1⟩ false = some false ∧
     giltAlsAnerkannt ⟨2016, 12, 31⟩ true = none := by decide
+
+/-- Am Tag des Inkrafttretens wird schon geantwortet. -/
+example : taetigkeitNichtGehindert ⟨2017, 1, 1⟩ true false = some true := by decide
 
 end AustrianLawLean.NoeRDG.Beitrag

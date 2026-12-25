@@ -65,7 +65,7 @@ Rechtssätze aus Ro 2021/08/0011 zu § 3 (Sozialversicherung der Helfer), die di
   einer eigenen Anordnung des Textes (Lesart).
 * § 12 Abs 2 und 3 (Sachförderung, Richtlinien), § 13 bis § 16, § 17 (siehe `TRDG.Strafen`), § 18 (siehe `TRDG.Kosten`).
 -/
--- Modultabelle: §§ 9 bis 12 TRDG (Kosten, Vergütung, Finanzkraftbeitrag, Fälligkeit, Wertsicherung) | `kostentraeger`, `finanzkraft_anteil_monoton`, `rate_summe`, `wertgesichert_monoton`
+-- Modultabelle: §§ 9 bis 12 TRDG (Kosten, Vergütung, Finanzkraftbeitrag, Fälligkeit, Wertsicherung) | `vorrang_verdraengt_abs1`, `finanzkraft_anteil_monoton`, `rate_summe`, `wertgesichert_monoton`
 
 namespace AustrianLawLean.TRDG.Finanzierung
 

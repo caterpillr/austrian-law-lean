@@ -80,7 +80,7 @@ und ‚Zuverlässigkeit‘): keine Rechtssätze.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 16, 25 bis 27 und 30 Salzburger Veranstaltungsgesetz 2026 | `erstauffuehrung_nur_lit_b_und_d`, `strafrahmen_faelle`
+-- Modultabelle: §§ 15, 16, 25 bis 27 und 30 Salzburger Veranstaltungsgesetz 2026 | `erstauffuehrung_nur_lit_b_und_d`, `sbgvag_strafrahmen_faelle`
 
 namespace AustrianLawLean.SbgVAG.Strafen
 
@@ -115,7 +115,8 @@ def untersagen (tag : Datum) (v : Vorhaben) : Option Wertung :=
   else none
 
 /-- § 16 Satz 4: Die Vidierung ist zu verweigern und die Veranstaltung im Umherziehen zu untersagen, wenn Tatsachen die Annahme
-einer Gefährdung rechtfertigen, die auch durch Auflagen nicht hintangehalten werden kann. -/
+einer Gefährdung rechtfertigen, die auch durch Auflagen nicht hintangehalten werden kann. `.nein` heißt nur: nicht nach Satz 4;
+nach § 17 Abs 6 Satz 2 kann bei der Vidierung auch untersagt werden, wenn der Veranstaltungsort gänzlich ungeeignet erscheint. -/
 def vidierungVerweigern (tag : Datum) (gefaehrdung durchAuflagenAbwendbar : Wertung) : Option Wertung :=
   if Datum.le geltungsbeginn tag then some (Wertung.und gefaehrdung (Wertung.nicht durchAuflagenAbwendbar)) else none
 
@@ -161,7 +162,8 @@ def beendigung (tag : Datum) (ohneBewilligungOderAnmeldung trotzUntersagungOderV
         | .nein => .nichtNachAbs1)
   else none
 
-/-- § 26 Abs 3: letzter Tag für die schriftliche Mitteilung der Gründe. -/
+/-- § 26 Abs 3 Satz 2: letzter Tag für die schriftliche Mitteilung der Gründe. Die Frist gilt für die sofortige Beendigung oder
+Untersagung zur Gefahrenabwehr nach Abs 3 Satz 1, nicht für die Beendigung nach § 26 Abs 1. -/
 def gruendeBis (beendet : Datum) : Option Datum :=
   if Datum.le geltungsbeginn beendet then some (fristendeAvg33 (Datum.plusTage beendet 14)) else none
 
@@ -182,9 +184,11 @@ inductive Schicksal where
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 2 und 3: `bekannt` (der Behörde bekannt), `meldung` der Tag der Meldung, `nachweis` (mit Nachweis des Eigentums),
-`heute` der Tag der Beurteilung. Eine rechtzeitige Meldung ohne Nachweis ist offen. -/
+`heute` der Tag der Beurteilung. Eine rechtzeitige Meldung ohne Nachweis ist offen. Wer sich vor dem Anschlag gemeldet hat, ist
+der Behörde bekannt: eine solche Meldung bei `bekannt = false` ist eine widersprüchliche Eingabe (`none`). -/
 def schicksal (anschlag heute : Datum) (bekannt : Bool) (meldung : Option Datum) (nachweis : Bool) : Option Schicksal :=
-  (meldefristBis anschlag).map fun ende =>
+  if !bekannt && meldung.any (fun m => Datum.lt m anschlag) then none
+  else (meldefristBis anschlag).map fun ende =>
     if bekannt then .beschlagnahmeWennErforderlich
     else match meldung with
       | some m => if Datum.le m ende then (if nachweis then .beschlagnahmeWennErforderlich else .offen) else .verfall
@@ -232,7 +236,7 @@ def beispielVorhaben : Vorhaben :=
     staetteUngeeignet := .nein, erstauffuehrung := false }
 
 /-- § 15: jeder Grund allein; eine abwendbare Gefährdung genügt nicht. -/
-theorem untersagung_faelle :
+theorem sbgvag_untersagung_faelle :
     untersagen heute beispielVorhaben = some .nein ∧
     untersagen heute { beispielVorhaben with bewilligungOderAnmeldungFehlt := .ja } = some .ja ∧
     untersagen heute { beispielVorhaben with verboten := .ja } = some .ja ∧
@@ -280,7 +284,7 @@ theorem beendigung_faelle :
 
 /-- § 26 Abs 3 und § 27 Abs 2: 14 Tage ab 15. Juni 2027 enden am 29. Juni (Dienstag); ein Monat ab 15. Juni am 15. Juli
 (Donnerstag); ein rechnerisches Ende am Sonntag, dem 11. Juli 2027, rückt auf den Montag. -/
-theorem fristen_faelle :
+theorem sbgvag_fristen_faelle :
     gruendeBis heute = some ⟨2027, 6, 29⟩ ∧ meldefristBis heute = some ⟨2027, 7, 15⟩ ∧
     meldefristBis ⟨2027, 6, 11⟩ = some ⟨2027, 7, 12⟩ ∧ gruendeBis ⟨2027, 6, 27⟩ = some ⟨2027, 7, 12⟩ ∧
     gruendeBis ⟨2026, 4, 30⟩ = none := by
@@ -294,18 +298,20 @@ theorem schicksal_faelle :
     schicksal heute ⟨2027, 8, 1⟩ false (some ⟨2027, 7, 15⟩) true = some .beschlagnahmeWennErforderlich ∧
     schicksal heute ⟨2027, 8, 1⟩ false (some ⟨2027, 7, 15⟩) false = some .offen ∧
     schicksal heute ⟨2027, 8, 1⟩ false (some ⟨2027, 7, 16⟩) true = some .verfall ∧
-    schicksal heute ⟨2027, 8, 1⟩ true none false = some .beschlagnahmeWennErforderlich := by
+    schicksal heute ⟨2027, 8, 1⟩ true none false = some .beschlagnahmeWennErforderlich ∧
+    schicksal heute ⟨2027, 8, 1⟩ false (some ⟨2027, 6, 14⟩) true = none ∧
+    schicksal heute ⟨2027, 8, 1⟩ false (some heute) true = some .beschlagnahmeWennErforderlich := by
   decide +kernel
 
 /-- § 30 Abs 2: genau lit f und j tragen die Freiheitsstrafe und das Mindestmaß. -/
-theorem strafrahmen_faelle (x : Buchstabe) :
+theorem sbgvag_strafrahmen_faelle (x : Buchstabe) :
     rahmen heute x = some (if x.schwer then ⟨(some 150000, 2200000), 6⟩ else ⟨(none, 370000), 0⟩) := by
   have h : Datum.le geltungsbeginn heute = true := by decide
   cases x <;> simp [rahmen, geldstrafeCent, Buchstabe.schwer, h]
 
-example : rahmen heute .j = some ⟨(some 150000, 2200000), 6⟩ := by rw [strafrahmen_faelle]; rfl
+example : rahmen heute .j = some ⟨(some 150000, 2200000), 6⟩ := by rw [sbgvag_strafrahmen_faelle]; rfl
 
-example : rahmen heute .o = some ⟨(none, 370000), 0⟩ := by rw [strafrahmen_faelle]; rfl
+example : rahmen heute .o = some ⟨(none, 370000), 0⟩ := by rw [sbgvag_strafrahmen_faelle]; rfl
 
 example : rahmen ⟨2026, 4, 30⟩ .a = none := by decide +kernel
 

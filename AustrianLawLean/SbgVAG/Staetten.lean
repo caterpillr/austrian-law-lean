@@ -91,7 +91,7 @@ Am 25. Dezember 2026 im RIS gesucht (VwGH, LVwG, VfGH; ‚Salzburger Veranstaltu
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17 bis 19 und 33 Salzburger Veranstaltungsgesetz 2026 | `spielapparate_grenze`, `zustaendig_faelle`, `rollstuhlplaetze_mono`
+-- Modultabelle: §§ 17 bis 19 und 33 Salzburger Veranstaltungsgesetz 2026 | `spielapparate_grenze`, `sbgvag_zustaendig_faelle`, `rollstuhlplaetze_mono`
 
 namespace AustrianLawLean.SbgVAG.Staetten
 
@@ -137,9 +137,10 @@ inductive Behoerde where
   deriving DecidableEq, Repr
 
 /-- § 17 Abs 4: `nurKlein` (nur für Kleinveranstaltungen bestimmt), `umherzieherTechnik` (betriebstechnische Einrichtungen für
-Veranstaltungen im Umherziehen; von lit a ausgenommen). -/
+Veranstaltungen im Umherziehen; von lit a ausgenommen). Liegt die Stätte in mehreren Bezirken, liegt sie auch auf dem Gebiet
+mehrerer Gemeinden; `mehrereBezirke` ohne `mehrereGemeinden` ist eine unmögliche Eingabe (`none`). -/
 def zustaendig (tag : Datum) (nurKlein umherzieherTechnik mehrereGemeinden mehrereBezirke : Bool) : Option Behoerde :=
-  if Datum.le geltungsbeginn tag then
+  if Datum.le geltungsbeginn tag && !(mehrereBezirke && !mehrereGemeinden) then
     some (
       if nurKlein && !umherzieherTechnik then
         if mehrereGemeinden || mehrereBezirke then .offen else .buergermeister
@@ -216,10 +217,11 @@ def nachtraeglicheAuflage (tag : Datum) (unzureichend lebensgefahr zumutbar : We
 def genehmigungEntziehen (tag : Datum) (abs1Erfuellt : Wertung) : Option Wertung :=
   if Datum.le geltungsbeginn tag then some (Wertung.nicht abs1Erfuellt) else none
 
-/-- § 19 Abs 1: Darf die verfügungsberechtigte Person die Veranstaltung zulassen? Der Nachweis ist der Bewilligungsbescheid oder die
+/-- § 19 Abs 1: Steht Abs 1 der Zulassung durch die verfügungsberechtigte Person nicht entgegen? `.ja` heißt nur das; ob die
+Veranstaltung untersagt oder verboten ist, ist nicht geprüft. Der Nachweis ist der Bewilligungsbescheid oder die
 Anmeldebescheinigung; die Stätte ist genehmigt oder braucht keine Genehmigung (§ 17 Abs 2). Ohne Nachweis bei einer
 anmeldefreien Veranstaltung `offen` (Annahme 5). -/
-def zulassenDarf (tag : Datum) (nachweisVorgelegt anmeldefrei : Bool) (genehmigt genehmigungsfrei : Bool) : Option Wertung :=
+def zulassenNichtGehindert (tag : Datum) (nachweisVorgelegt anmeldefrei : Bool) (genehmigt genehmigungsfrei : Bool) : Option Wertung :=
   if Datum.le geltungsbeginn tag then
     some (Wertung.und (if nachweisVorgelegt then .ja else if anmeldefrei then .offen else .nein)
       (Wertung.ofBool (genehmigt || genehmigungsfrei)))
@@ -268,12 +270,13 @@ theorem genehmigungspflicht_faelle :
   decide +kernel
 
 /-- § 17 Abs 4: die vier Behörden und der offene Vorrang. -/
-theorem zustaendig_faelle :
+theorem sbgvag_zustaendig_faelle :
     zustaendig heute true false false false = some .buergermeister ∧
     zustaendig heute true true false false = some .oertlicheBezirksbehoerde ∧
     zustaendig heute true false true false = some .offen ∧
     zustaendig heute false false true false = some .bezirkshauptmannschaft ∧
     zustaendig heute false false true true = some .bezirksbehoerdeMitUeberwiegendemTeil ∧
+    zustaendig heute false false false true = none ∧
     zustaendig heute false false false false = some .oertlicheBezirksbehoerde := by
   decide +kernel
 
@@ -292,7 +295,7 @@ theorem spielhalle_grenzen :
   decide +kernel
 
 /-- § 18 Abs 4: Grenzen 3.000 (einschließlich) und 10.000 (ausschließlich), Sektoren nur für Stadien. -/
-theorem ausstattung_grenzen :
+theorem sbgvag_ausstattung_grenzen :
     pflichtAusstattung heute true 2999 = some ⟨false, false⟩ ∧ pflichtAusstattung heute true 3000 = some ⟨false, true⟩ ∧
     pflichtAusstattung heute true 10000 = some ⟨false, true⟩ ∧ pflichtAusstattung heute true 10001 = some ⟨true, true⟩ ∧
     pflichtAusstattung heute false 20000 = some ⟨false, true⟩ := by
@@ -322,9 +325,9 @@ theorem auflagen_und_entzug :
 /-- § 19: ohne Nachweis keine Zulassung (anmeldefrei: offen); die Prüfung alle drei Jahre; bestehende Stätten unter der
 Bedingung des § 18 Abs 1. -/
 theorem obliegenheiten :
-    zulassenDarf heute true false true false = some .ja ∧ zulassenDarf heute false false true true = some .nein ∧
-    zulassenDarf heute false true true false = some .offen ∧ zulassenDarf heute false true false false = some .nein ∧
-    zulassenDarf heute true false false false = some .nein ∧ zulassenDarf heute true false false true = some .ja ∧
+    zulassenNichtGehindert heute true false true false = some .ja ∧ zulassenNichtGehindert heute false false true true = some .nein ∧
+    zulassenNichtGehindert heute false true true false = some .offen ∧ zulassenNichtGehindert heute false true false false = some .nein ∧
+    zulassenNichtGehindert heute true false false false = some .nein ∧ zulassenNichtGehindert heute true false false true = some .ja ∧
     naechstePruefung true ⟨2026, 9, 30⟩ = .bis ⟨2029, 9, 30⟩ ⟨2029, 10, 1⟩ ∧
     naechstePruefung true ⟨2028, 2, 29⟩ = .bis ⟨2031, 2, 28⟩ ⟨2031, 2, 28⟩ ∧
     naechstePruefung false ⟨2027, 1, 1⟩ = .keinePflicht ∧ naechstePruefung true ⟨2026, 4, 30⟩ = .altfall ∧
@@ -340,5 +343,9 @@ theorem ersatzgenehmigung :
     genehmigungVorhanden heute false false true .ja = some .ja ∧
     genehmigungVorhanden heute false false false .ja = some .nein := by
   decide +kernel
+
+/-- Am ersten Tag der Geltung wird schon geantwortet. -/
+example : zustaendig geltungsbeginn true false false false = some .buergermeister ∧
+    zulassenNichtGehindert geltungsbeginn true false true false = some .ja := by decide +kernel
 
 end AustrianLawLean.SbgVAG.Staetten

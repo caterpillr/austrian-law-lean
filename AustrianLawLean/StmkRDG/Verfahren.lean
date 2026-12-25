@@ -96,15 +96,17 @@ def covidBeruehrt (zustellung : Datum) : Bool :=
   Datum.le ⟨2020, 3, 22⟩ (fristendeAvg33 (zustellung.plusTage 42)) && Datum.le zustellung ⟨2020, 4, 30⟩
 
 /-- Ob der Antrag der Gemeinde rechtzeitig ist. `antrag` ist der Tag, der für die Frist zählt (bei Versand durch einen Zustelldienst der
-Tag der Übergabe, § 33 Abs 3 AVG; Eingabe, das Modell prüft die Art der Einbringung nicht). -/
+Tag der Übergabe, § 33 Abs 3 AVG; Eingabe, das Modell prüft die Art der Einbringung nicht). Ein Antrag vor der Zustellung ist
+eine unmögliche Eingabe (`none`). -/
 def gemeindeantragRechtzeitig (zustellung antrag : Datum) : Option Wertung :=
-  if covidBeruehrt zustellung then none
+  if covidBeruehrt zustellung || Datum.lt antrag zustellung then none
   else geltend zustellung ((antragsfristEnde zustellung).rechtzeitig antrag.toTag)
 
 /-- § 11 Abs 4 Satz 2: Die Organisation kann beantragen, wenn die Gemeinde die Leistung verweigert und innerhalb der Frist keinen
-Antrag eingebracht hat. `gemeindeAntrag` ist der Tag des Antrags der Gemeinde (`none`: keiner). -/
+Antrag eingebracht hat. `gemeindeAntrag` ist der Tag des Antrags der Gemeinde (`none`: keiner); ein Antrag vor der Zustellung
+ist eine unmögliche Eingabe (`none`). -/
 def organisationsantrag (zustellung heute : Datum) (verweigert : Bool) (gemeindeAntrag : Option Datum) : Option Wertung :=
-  if covidBeruehrt zustellung then none
+  if covidBeruehrt zustellung || gemeindeAntrag.any (fun a => Datum.lt a zustellung) then none
   else geltend zustellung <|
     if !verweigert then .nein
     else
@@ -117,7 +119,9 @@ def organisationsantrag (zustellung heute : Datum) (verweigert : Bool) (gemeinde
 theorem gemeindeantrag_grenze :
     gemeindeantragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some .ja ∧
       gemeindeantragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = some .nein ∧
-      gemeindeantragRechtzeitig ⟨2015, 12, 31⟩ ⟨2016, 1, 5⟩ = none := by decide +kernel
+      gemeindeantragRechtzeitig ⟨2015, 12, 31⟩ ⟨2016, 1, 5⟩ = none ∧
+      gemeindeantragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
+      organisationsantrag ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ true (some ⟨2026, 3, 1⟩) = none := by decide +kernel
 
 /-- Zustellung am 1. März 2020: Die Frist fällt in die Unterbrechung; das Modell antwortet nicht. Davor und danach schon. -/
 theorem covid_grenze :
@@ -137,6 +141,10 @@ theorem organisationsantrag_nach_frist :
       organisationsantrag ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ true (some ⟨2026, 4, 13⟩) = some .nein ∧
       organisationsantrag ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ true (some ⟨2026, 4, 14⟩) = some .ja ∧
       organisationsantrag ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ false none = some .nein := by decide +kernel
+
+/-- Ein Antrag am Tag der Zustellung ist möglich und rechtzeitig. -/
+example : gemeindeantragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    organisationsantrag ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ true (some ⟨2026, 3, 2⟩) = some .nein := by decide +kernel
 
 /-! ## Anerkennung der Berg- und besonderen Rettungsdienste (§ 6, § 9) -/
 
