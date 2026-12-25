@@ -52,6 +52,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FLAG/Ausland.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
         "AustrianLawLean/FLAG/Kalender.lean"
       ]
@@ -141,6 +142,202 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/BAO/Abgabentermine.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR12095458",
+      "hash": "sha256:05b61fd9cbb4ce402533d194e90b9d7176e10e3175eb6510fd26d556f31c46db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Anspruchsberechtigte.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40249599",
+      "hash": "sha256:6aeb73d163080d88f4aaed3bdd47d4eafa70ef962519bcd80215f6ed00827dda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Ausland.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40269645",
+      "hash": "sha256:19ecbfa661b1866109cf83d6ec6a8176abd3cc9202066704f7ac4a3d484c2187",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Waisen.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40272263",
+      "hash": "sha256:7b42065434f6e557055711dad39bf6d88cd7fae90128a01d761cb046fe4a4e23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Mehrkindzuschlag.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40092590",
+      "hash": "sha256:a5e0e02512b59e44250b0458e75f7befe5a3ef7c910047a387a14ee4933924d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Mehrkindzuschlag.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "9b",
+      "dokumentnummer": "NOR12114293",
+      "hash": "sha256:f7277ba82ce4e192aee7988757f1662d611b588b035673d9fc8c9baec5efa052",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Mehrkindzuschlag.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "9c",
+      "dokumentnummer": "NOR40093953",
+      "hash": "sha256:28a8ed34b5ed334d4094ee74b7eb9c4858a3ed4f84cc28a9e2ead23c73d9b56a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Mehrkindzuschlag.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40217811",
+      "hash": "sha256:308d7f860befad021e74bffad168231365c472148d66ff3f54d67624c6d9bec1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40217812",
+      "hash": "sha256:1c732e5d20bc6a3721922688f229a438f0e7a35e1b98c70b27087a1dd6240a2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40143521",
+      "hash": "sha256:b51dbeb5e932f16edefc3e8b3a1b97bc3af0ca45ffa0501c4e95747a4a9f3ad7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40036147",
+      "hash": "sha256:63faee512143a166ab404e429b31f27586cfb15311daf3f4945faa1c9b5840d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "NOR40269648",
+      "hash": "sha256:6cff216ded774893cc66dfee0cdce1e4be33f83d2356e16da42872de8a0e3d09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30d",
+      "dokumentnummer": "NOR40269649",
+      "hash": "sha256:40c5fce0e1613b6b543508f185e3acdc85b1f21f6201f7cfeec5e3f774142d30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30e",
+      "dokumentnummer": "NOR40217813",
+      "hash": "sha256:4f7ad3ea17bc318f3814857e864f5dbf5e812ae00b9e7dddde3e07a3ba25ade7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40246368",
+      "hash": "sha256:16138d0319f98c18cdde826acd0f9d296652c847322b79e055307ba68ab6b505",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FLAG/Ausland.lean",
+        "AustrianLawLean/FLAG/Mehrkindzuschlag.lean"
       ]
     }
   ],

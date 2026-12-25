@@ -1,0 +1,51 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000606",
+  "indizes": [
+    "8220 Aufzug"
+  ],
+  "normen": [
+    {
+      "kurz": "TAHV 2015",
+      "gesetzesnummer": "20000606",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40037483",
+      "hash": "sha256:fb570478359b7ec9280483089a07085ec44044bcc7b330f30b7a4ad235ed1a2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Sicherheitspruefung.lean"
+      ]
+    },
+    {
+      "kurz": "TAHV 2015",
+      "gesetzesnummer": "20000606",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40037485",
+      "hash": "sha256:ffb61c97fe645563e175a9c8739275e191726cc4db10c95edc5ba0da16c84999",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Sicherheitspruefung.lean"
+      ]
+    },
+    {
+      "kurz": "TAHV 2015",
+      "gesetzesnummer": "20000606",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40055237",
+      "hash": "sha256:c7ece3eda8c924cb074ac54f521b9351ae2e6e9762f80fd447372364c7cc383c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Sicherheitspruefung.lean"
+      ]
+    }
+  ]
+}

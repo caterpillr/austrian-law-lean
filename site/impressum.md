@@ -16,7 +16,7 @@ Angaben nach § 25 Mediengesetz:
 | | |
 | --- | --- |
 | **Website** | lean-hat-recht.at |
-| **Medieninhaber** | Harald Schilly |
+| **Medieninhaber** | [Harald Schilly](https://harald.schil.ly) |
 | **Wohnort** | Wien, Österreich |
 | **Kontakt** | [harald@schil.ly](mailto:harald@schil.ly) |
 | **Inhalt** | Offenes, nicht kommerzielles Gemeinschaftsprojekt: österreichisches Recht als Programm in Lean 4, mit bewiesenen Sätzen, Beispielen und Befunden. |
