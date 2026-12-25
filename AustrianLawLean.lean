@@ -1761,6 +1761,7 @@ import AustrianLawLean.Fragen.GerichtsstandBesonders
 import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.Fragen.Gesundheitsberufe
+import AustrianLawLean.Fragen.GesundheitsberufePflichten
 import AustrianLawLean.Fragen.Gewaehrleistung
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewerbe
@@ -2032,6 +2033,7 @@ import AustrianLawLean.Fragen.Urlaubskarenz
 import AustrianLawLean.Fragen.UStGSonderregelungenAllaussagen
 import AustrianLawLean.Fragen.VeranlagungAllaussagen
 import AustrianLawLean.Fragen.Veranstaltungen
+import AustrianLawLean.Fragen.VeranstaltungenTirolVorarlberg
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.VerbrechensopferAntrag
@@ -2517,6 +2519,7 @@ import AustrianLawLean.HbG.Geltung
 import AustrianLawLean.HbG.Pflichten
 import AustrianLawLean.HbG.Raeumung
 import AustrianLawLean.HebG.Berechtigung
+import AustrianLawLean.HebG.Pflichten
 import AustrianLawLean.HeimarbG.Aufloesung
 import AustrianLawLean.HeimarbG.Entgelt
 import AustrianLawLean.HeimarbG.Pflichten
@@ -3078,6 +3081,7 @@ import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.MSchG.SchutzfristenAllgemein
 import AustrianLawLean.MTDG.Berechtigung
+import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
 import AustrianLawLean.NAG.RWRKarte
@@ -3360,6 +3364,7 @@ import AustrianLawLean.PStG.Vornamen
 import AustrianLawLean.PStG.Zustaendigkeit
 import AustrianLawLean.PsychG.Berechtigung
 import AustrianLawLean.PsychThG.Berechtigung
+import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.RAO.Eintragung
 import AustrianLawLean.RAO.Fassung2028
@@ -4012,6 +4017,10 @@ import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.TirStrG.Strafen
 import AustrianLawLean.TirVAG.Anmeldung
+import AustrianLawLean.TirVAG.Betriebsanlage
+import AustrianLawLean.TirVAG.Filmalter
+import AustrianLawLean.TirVAG.Untersagung
+import AustrianLawLean.TirVAG.Veranstalter
 import AustrianLawLean.TirWFG.Beihilfe
 import AustrianLawLean.TirWFG.Eigentum
 import AustrianLawLean.TirWFG.Foerderungswerber
@@ -4389,6 +4398,7 @@ import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgStrG.Bauabstand
 import AustrianLawLean.VbgStrG.Enteignung
 import AustrianLawLean.VbgVAG.Bewilligung
+import AustrianLawLean.VbgVAG.Pflichten
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbgWBFG.Rueckforderung
