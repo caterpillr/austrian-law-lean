@@ -100,9 +100,11 @@ def verdienstAntragBis (beginn : Datum) : Datum := Datum.plusJahre beginn 1
 def sachschadenAnspruch (ohneVerschulden imDienst : Bool) : Bool := ohneVerschulden && imDienst
 
 /-- § 21 Abs 2 Satz 2: Antrag längstens 14 Tage nach Beendigung; rechtzeitig nach der Lesart, ob das Ende an einem
-freien Tag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb rückt. -/
-def sachschadenRechtzeitig (ende antrag : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (Datum.plusTage ende 14) antrag
+freien Tag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb rückt.
+Vor dem 1. Dezember 2024 (Fassung des § 21) `none`. -/
+def sachschadenRechtzeitig (ende antrag : Datum) : Option Wertung :=
+  if Datum.lt ende giltAbNovelle2024 then none else
+  some (rechtzeitigAvgOderArt5 (Datum.plusTage ende 14) antrag)
 
 /-- § 21 Abs 3: Mindestversicherungssumme der Haftpflichtversicherung in Cent. -/
 def mindestversicherungCent : Nat := 300000000
@@ -177,10 +179,11 @@ example : verdienstentgangMoeglich true false = true ∧ verdienstentgangMoeglic
 /-- **14 Tage:** Einsatzende am 11. Dezember 2026, rechnerisches Ende 25. Dezember (Christtag, Freitag): bis zum 28.
 rechtzeitig, am 29. verspätet. -/
 theorem sachschaden_frist :
-    sachschadenRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 28⟩ = .ja ∧
-    sachschadenRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 29⟩ = .nein ∧
-    sachschadenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
-    sachschadenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
+    sachschadenRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 28⟩ = some .ja ∧
+    sachschadenRechtzeitig ⟨2026, 12, 11⟩ ⟨2026, 12, 29⟩ = some .nein ∧
+    sachschadenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    sachschadenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein ∧
+    sachschadenRechtzeitig ⟨2024, 11, 30⟩ ⟨2024, 12, 2⟩ = none := by decide +kernel
 
 /-- **Wahlrechtsentzug** gibt es als Dienststrafe seit 1. Juli 2026, nur in Freiwilligen Feuerwehren. -/
 theorem wahlrecht_neu_alt :

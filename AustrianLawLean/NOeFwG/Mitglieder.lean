@@ -307,8 +307,10 @@ def ausschlussMoeglich (a : Ausschlussgruende) (tag : Datum) : Option Wertung :=
       (Wertung.und (Wertung.ofBool (decide (12 ≤ a.monateOhneTeilnahme))) (Wertung.nicht a.wichtigeGruende))
       (Wertung.oder a.eignungFehlt a.zusammenhaltGefaehrdet))
 
-/-- § 76 Abs 7: Anfechtung des Bescheides binnen vier Wochen beim Landesverwaltungsgericht (§§ 32, 33 AVG). -/
-def anfechtungsfristEnde (zustellung : Datum) : Datum := fristendeAvg33 (Datum.plusTage zustellung 28)
+/-- § 76 Abs 7: Anfechtung des Bescheides binnen vier Wochen beim Landesverwaltungsgericht (§§ 32, 33 AVG). Vor dem 16. Oktober 2020 (dabei auch die Fristenunterbrechung des
+COVID-19-VwBG vom 22. März bis 30. April 2020) `none`. -/
+def anfechtungsfristEnde (zustellung : Datum) : Option Datum :=
+  if Datum.lt zustellung giltAb2020 then none else some (fristendeAvg33 (Datum.plusTage zustellung 28))
 
 /-! ## Sätze -/
 
@@ -419,6 +421,7 @@ theorem ausschluss_grenzen :
     ausschlussMoeglich { a with eignungFehlt := .offen } ⟨2027, 1, 1⟩ = some .offen ∧
     ausschlussMoeglich a ⟨2020, 10, 15⟩ = none := by decide
 
-example : anfechtungsfristEnde ⟨2027, 3, 1⟩ = ⟨2027, 3, 30⟩ := by decide +kernel
+example : anfechtungsfristEnde ⟨2027, 3, 1⟩ = some ⟨2027, 3, 30⟩ ∧ anfechtungsfristEnde ⟨2020, 10, 15⟩ = none := by
+  decide +kernel
 
 end AustrianLawLean.NOeFwG.Mitglieder

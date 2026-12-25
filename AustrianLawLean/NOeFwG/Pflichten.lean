@@ -149,10 +149,13 @@ def anfechtungsbefugt (wahlwerber behauptetPassivVerletzt : Bool) : Bool := wahl
 /-- § 66 Abs 2: schriftlich, mit begründetem Antrag auf Nichtigerklärung. -/
 def beschwerdeForm (schriftlich begruendeterAntrag : Bool) : Bool := schriftlich && begruendeterAntrag
 
-/-- § 66 Abs 2 mit §§ 32, 33 AVG: letzter Tag der zwei Wochen. Vor dem 5. April 2016 `none`. -/
+/-- § 66 Abs 2 mit §§ 32, 33 AVG: letzter Tag der zwei Wochen. Vor dem 5. April 2016 `none`.
+Berührt die Frist die Zeit vom 22. März bis 30. April 2020 (Fristenunterbrechung nach dem COVID-19-VwBG, nicht
+modelliert), `none`. -/
 def anfechtungsfristEnde (bekanntgabe : Datum) : Option Datum :=
-  if Datum.lt bekanntgabe giltAbAnfechtung then none else
-  some (fristendeAvg33 (Datum.plusTage bekanntgabe 14))
+  if Datum.lt bekanntgabe giltAbAnfechtung then none
+  else if Datum.le bekanntgabe ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Datum.plusTage bekanntgabe 14) then none
+  else some (fristendeAvg33 (Datum.plusTage bekanntgabe 14))
 
 inductive Wahlorgan where
   | feuerwehr
@@ -227,7 +230,8 @@ example : festsetzungBegehrbar ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ false = some .
 theorem anfechtung_grenzen :
     anfechtungsfristEnde ⟨2027, 2, 12⟩ = some ⟨2027, 2, 26⟩ ∧
     anfechtungsfristEnde ⟨2027, 2, 13⟩ = some ⟨2027, 3, 1⟩ ∧
-    anfechtungsfristEnde ⟨2016, 4, 4⟩ = none ∧
+    anfechtungsfristEnde ⟨2016, 4, 4⟩ = none ∧ anfechtungsfristEnde ⟨2020, 3, 8⟩ = none ∧
+    anfechtungsfristEnde ⟨2020, 4, 30⟩ = none ∧
     anfechtungsbefugt true true = true ∧ anfechtungsbefugt false true = false ∧
     anfechtungsbefugt true false = false ∧ beschwerdeForm true true = true ∧ beschwerdeForm true false = false ∧
     beschwerdeForm false true = false := by decide +kernel
