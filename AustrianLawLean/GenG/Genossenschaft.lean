@@ -113,12 +113,11 @@ Nein-Stimmen. (3) Das Größenmerkmal des § 221 Abs 1 UGB (zwei von drei Schwel
 
 ## Nicht modelliert
 
-* Gründung im Einzelnen (Genossenschaftsvertrag, Inhalt nach § 5, Firmenbuch, Revisionsverband, Beitritt
-  nach § 3 Abs 2), Geschäftsanteile und Geschäftsguthaben, Ausscheiden und Auszahlung, Förderauftrag und
-  Geschäfte mit Nichtmitgliedern (§ 5a Abs 1), Sockelbetrag, Haftung bei Erhöhung (§ 33 Abs 4), Umlageverfahren
+* Gründung, Vertrag, Beitritt, Geschäfte mit Nichtmitgliedern und Sockelbetrag stehen in `GenG.Errichtung`, der Vorstand in
+  `GenG.Vorstand`, die Rechnungslegung in `GenG.Rechnungswesen`.
+* Geschäftsanteile und Geschäftsguthaben, Ausscheiden und Auszahlung, Haftung bei Erhöhung (§ 33 Abs 4), Umlageverfahren
   nach der Genossenschaftskonkursverordnung.
-* Vorstand (Bestellung, Vertretung, Haftung), Rechte des Aufsichtsrats, Abgeordnetenversammlung (§ 27 Abs 3),
-  Einberufung (§ 28), Anfechtung von Beschlüssen (RS0111884), Rechnungslegung (§ 22).
+* Rechte des Aufsichtsrats, Abgeordnetenversammlung (§ 27 Abs 3), Einberufung (§ 28), Anfechtung von Beschlüssen (RS0111884).
 * Revision im Einzelnen: Revisionsverband, Bestellung und Auswahl des Revisors (GenRevG §§ 2, 3), Revisionsbericht,
   Folgen; Schwellen des § 221 UGB.
 

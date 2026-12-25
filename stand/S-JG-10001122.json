@@ -38,6 +38,62 @@
       "land": "Salzburg",
       "gesetzesnummer": "10001122",
       "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB12014032",
+      "hash": "sha256:19499acc060b3b1aba6a97df87e9fe466748341ccb384a392fa0d2cf3cf8bae0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SJG/Aufenthalt.lean"
+      ]
+    },
+    {
+      "kurz": "S.JG",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001122",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB12014033",
+      "hash": "sha256:d354cf752a8e5b9951cf4969f63198c919a4bf47b1c14a74c2fcbf06902e9db7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SJG/Aufenthalt.lean"
+      ]
+    },
+    {
+      "kurz": "S.JG",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001122",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40022317",
+      "hash": "sha256:affbf9ad290c200cb90f7781ace8f64e9490ac2118941ed25200c326cb066b03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SJG/Aufenthalt.lean"
+      ]
+    },
+    {
+      "kurz": "S.JG",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001122",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LSB40022321",
+      "hash": "sha256:8d9783ff477e4f9c009736d87d7792c94d80e054cb53df41aa36ebfb3d1b2e52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SJG/Aufenthalt.lean"
+      ]
+    },
+    {
+      "kurz": "S.JG",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001122",
+      "art": "§",
       "nummer": "36",
       "dokumentnummer": "LSB40028159",
       "hash": "sha256:cbd434100dec2d250fcff5f2af2905fcec07eeed1db80da8d3c9858d38bbccb1",
@@ -45,6 +101,20 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/SJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "S.JG",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001122",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40022328",
+      "hash": "sha256:e17f225d7bee3d528d46e93b79e39539248f68f9b68bdb8cf1aee4db968534b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SJG/Aufenthalt.lean"
       ]
     }
   ],

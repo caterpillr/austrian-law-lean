@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.WrJSchG.Begriffe
 
 /-!
@@ -292,5 +293,10 @@ theorem stoff_aelter_nie_strenger {a b : Nat} (hab : a ≤ b) (s : Stoff) (h : H
   generalize o.schule = sc
   generalize decide (h = .konsumieren) = k
   cases s <;> revert ja jb ka kb oe sc k m <;> decide
+
+/-- § 11 Abs 1 Z 1 nennt „Nikotinprodukte“; dazu zählen Nikotinbeutel (allgemein zugängliche Orte, öffentliche Einrichtungen,
+    öffentliche Veranstaltungen). -/
+def nikotinbeutelVerboten (alter : Nat) : Grundlagen.Wertung.Wertung :=
+  if jung alter then .ja else .nein
 
 end AustrianLawLean.WrJSchG

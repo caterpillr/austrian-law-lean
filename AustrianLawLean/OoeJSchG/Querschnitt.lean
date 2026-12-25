@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Jugendschutz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Oö. Jugendschutzgesetz 2001 (Querschnitt: Ausgehzeiten, Alkohol, Tabak)
@@ -82,6 +83,24 @@ def jung (alter : Nat) : Bool := alter < 18
 def istAufsichtsperson (b : Begleitung) : Bool :=
   b.erziehungsberechtigt || (18 ≤ b.alter && b.aufsichtAnvertraut)
 
+/-- § 5 Abs 1 Z 2 und Abs 1a: Zählt die Aufsichtsperson für die Ausgehzeit? Wem die Eltern die Aufsicht anvertraut haben
+    (§ 2 Z 4 lit b, `vonElternAnvertraut`), braucht eine schriftliche Einverständniserklärung (`erklaerungMitgefuehrt`), außer bei
+    internen Aktivitäten einer Jugendorganisation im Landesjugendbeirat (`internJugendorganisation`). -/
+def begleitungMitErklaerung (b : Begleitung) (vonElternAnvertraut erklaerungMitgefuehrt internJugendorganisation : Bool) : Bool :=
+  istAufsichtsperson b &&
+    (b.erziehungsberechtigt || !vonElternAnvertraut || erklaerungMitgefuehrt || internJugendorganisation)
+
+/-- Ohne Erklärung zählt die von den Eltern betraute Person nicht; Eltern, andere Aufsichtspersonen und interne
+    Jugendorganisations-Aktivitäten brauchen keine. -/
+theorem erklaerung_noetig :
+    begleitungMitErklaerung ⟨20, false, true, false⟩ true false false = false ∧
+    begleitungMitErklaerung ⟨20, false, true, false⟩ true true false = true ∧
+    begleitungMitErklaerung ⟨20, false, true, false⟩ true false true = true ∧
+    begleitungMitErklaerung ⟨20, false, true, false⟩ false false false = true ∧
+    begleitungMitErklaerung ⟨40, true, false, false⟩ true false false = true ∧
+    begleitungMitErklaerung ⟨17, false, true, false⟩ true true true = false := by
+  decide
+
 /-- § 5 Abs 1 Z 1: 5:00 bis 22:00 (unter 14), 5:00 bis 24:00 inkl. 0:00 (14–15), ab 16 frei. -/
 def erlaubteZeit (alter : Nat) (t : Uhrzeit) : Bool :=
   if alter < 14 then Uhrzeit.zwischen (Uhrzeit.um 5 0) (Uhrzeit.um 22 0) t
@@ -141,5 +160,9 @@ theorem ab_16_keine_ausgehzeit (a : Aufenthalt) (h16 : 16 ≤ a.alter)
   have h14 : ¬ a.alter < 14 := by omega
   have h16' : ¬ a.alter < 16 := by omega
   simp [aufenthaltErlaubt, erlaubteZeit, h14, h16', hb]
+
+/-- § 8 Abs 1a: „und von tabakfreien Nikotinbeuteln verboten“ (Berufsausnahme nach Abs 3 nicht berücksichtigt). -/
+def nikotinbeutelVerboten (alter : Nat) : Grundlagen.Wertung.Wertung :=
+  if jung alter then .ja else .nein
 
 end AustrianLawLean.OoeJSchG

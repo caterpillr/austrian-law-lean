@@ -162,8 +162,8 @@ Nach [§ 16 Abs 6 APG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274
 
 ## Jugendschutz: Alkohol und Tabak
 
-An öffentlichen Orten gilt in allen neun Ländern: unter 16 kein Alkohol, unter 18 kein Schnaps und kein Tabak oder Nikotin
-(weder kaufen noch besitzen noch konsumieren). Zu Hause und bei Ausgehzeiten unterscheiden sich die Gesetze:
+An öffentlichen Orten gilt in allen neun Ländern: unter 16 kein Alkohol, unter 18 kein Schnaps, kein Tabak und keine E-Zigarette
+(weder kaufen noch besitzen noch konsumieren). Nikotinbeutel nennen vier Landesgesetze nicht eigens; verkauft werden dürfen sie erst ab 18. Zu Hause und bei Ausgehzeiten unterscheiden sich die Gesetze:
 [Burgenland](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020469/LBG40020469.html),
 [Kärnten](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40012420/LKT40012420.html),
 [Niederösterreich](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40037054/LNO40037054.html),

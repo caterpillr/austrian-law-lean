@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Jugendschutz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # NÖ Jugendgesetz (Querschnitt: Ausgehzeiten, Alkohol, Tabak)
@@ -124,5 +125,10 @@ theorem ab_16_keine_ausgehzeit (a : Aufenthalt) (h16 : 16 ≤ a.alter) :
   have h14 : ¬ a.alter < 14 := by omega
   have h16' : ¬ a.alter < 16 := by omega
   simp [aufenthaltErlaubt, erlaubteZeit, h14, h16']
+
+/-- § 18 Abs 2 verweist auf das TNRSG in der Fassung BGBl. I Nr. 37/2018, die keine tabakfreien Nikotinerzeugnisse kennt; ob
+    § 18 Abs 4 (Stoffe, die Süchtigkeit hervorrufen können) Nikotinbeutel erfasst, ist offen. -/
+def nikotinbeutelVerboten (alter : Nat) : Grundlagen.Wertung.Wertung :=
+  if jung alter then .offen else .nein
 
 end AustrianLawLean.NOeJG
