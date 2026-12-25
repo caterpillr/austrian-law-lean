@@ -71,7 +71,7 @@ Keine belegten Spannungen: Zu diesen Artikeln liegt im Zwischenspeicher keine Re
 
 * @nicht-modelliert art135/abs1/satz3: Verweis auf das Gesetz über die Organisation des Verwaltungsgerichtes für die Größe der Senate; der Inhalt steht nicht im B-VG
 * @nicht-modelliert art135/abs4: Verweis auf die sinngemäße Anwendung des Art 89 auf Verwaltungsgerichte und Verwaltungsgerichtshof; die Rechenregel steht im verwiesenen Artikel (B-VG Art 82 bis 120c, anderes Paket)
-* @nicht-modelliert art135a/abs3/satz2: Verweis auf Art 20 Abs 1 dritter Satz (anderes Paket); die Rechenregel steht im verwiesenen Artikel
+* @nicht-modelliert art135a/abs3: Verweis auf Art 20 Abs 1 dritter Satz (anderes Paket); die Rechenregel steht im verwiesenen Artikel
 * @nicht-modelliert art136/abs2/satz2: Pflicht des Bundes, den Ländern Gelegenheit zur Mitwirkung an der Vorbereitung zu geben, ohne Frist, Zahl oder Ausnahme
 * @nicht-modelliert art136/abs3a: Ermächtigung des Geschäftsordnungsgesetzes für das Verfahren des Bundesverwaltungsgerichtes nach Art 130 Abs 1a, ohne Voraussetzung; der verwiesene Artikel liegt außerhalb dieses Pakets
 * @nicht-modelliert art136/abs3b: Ermächtigung für besondere Bestimmungen in den Fällen des Art 130 Abs 2 Z 4, ohne Voraussetzung; der verwiesene Artikel liegt außerhalb dieses Pakets

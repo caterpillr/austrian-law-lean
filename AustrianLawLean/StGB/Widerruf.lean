@@ -126,7 +126,7 @@ def widerruf (a : Anlass) : Wertung := Wertung.oder (widerrufAbs1 a) (widerrufAb
 
 /-- § 53 Abs 1 Satz 2 (Abs 2 Satz 2): Für eine abermalige bedingte Entlassung gilt der Strafrest nach Widerruf aus einer
     lebenslangen Freiheitsstrafe als Freiheitsstrafe von zehn Jahren (in Monaten).
-    @key p53/abs1/satz2, p53/abs2/satz2 -/
+    @key p53/abs1/satz2, p53/abs2 -/
 def strafrestFuerEntlassung (lebenslang : Bool) (strafrestMonate : Nat) : Nat :=
   if lebenslang then 120 else strafrestMonate
 

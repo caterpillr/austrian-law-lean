@@ -39,6 +39,18 @@ import AustrianLawLean.GewO.Handwerk131
 import AustrianLawLean.GewO.Sorgfalt365o
 import AustrianLawLean.GewO.Vereinfacht359b
 import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
+import AustrianLawLean.GewO.Altanlagen376
+import AustrianLawLean.GewO.Altberechtigungen376
+import AustrianLawLean.GewO.BeratungStattStrafe371b
+import AustrianLawLean.GewO.Dienstleistung373a
+import AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
+import AustrianLawLean.GewO.Meisterpruefung20
+import AustrianLawLean.GewO.Neuregelungen376
+import AustrianLawLean.GewO.Strafen366
+import AustrianLawLean.GewO.UnfallPflichten84d
+import AustrianLawLean.GewO.Unfallbetrieb84b
+import AustrianLawLean.GewO.Verantwortung370
+import AustrianLawLean.GewO.Verdachtsmeldung365t
 import AustrianLawLean.GewO.Versicherungsvermittlung137
 import AustrianLawLean.GewO.Zwangsmassnahmen360
 
@@ -503,6 +515,102 @@ theorem frage_inkassobuero_klage :
     inkassoDarf ⟨2026, 12, 25⟩ .abtretenLassen = some .verboten ∧
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen false .nein) = some .gestattet ∧
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen true .nein) = some .verboten := by
+  decide
+
+open GewO.Strafen366 in
+/-- **Frage:** Ein Elektriker ohne Gewerbeberechtigung installiert bei Ihnen. Droht eine Strafe?
+    **Antwort:** Ja. Ihm droht eine Geldstrafe bis zu 3 600 Euro. Auch Sie können bis zu 2 180 Euro zahlen, wenn Sie es wissen mussten und keinen triftigen Grund hatten. -/
+theorem frage_elektriker_ohne_gewerbeschein :
+    unbefugt ⟨2026, 12, 25⟩ ⟨.reglementiert, false, false, .nein⟩ = some (.nach366 .z1) ∧
+    strafrahmen ⟨2026, 12, 25⟩ .p366 = some ⟨0, 360000⟩ ∧
+    z54Erfuellt ⟨2026, 12, 25⟩ ⟨true, .nein, .ja, .nein⟩ = some .ja ∧
+    z54Erfuellt ⟨2026, 12, 25⟩ ⟨true, .ja, .ja, .nein⟩ = some .nein ∧
+    z54Erfuellt ⟨2026, 12, 25⟩ ⟨true, .nein, .nein, .nein⟩ = some .nein ∧
+    strafrahmen ⟨2026, 12, 25⟩ .p367 = some ⟨0, 218000⟩ := by
+  decide
+
+open GewO.Verantwortung370 in
+/-- **Frage:** Ihr angemeldeter Geschäftsführer verstößt gegen die Gewerbeordnung. Werden auch Sie bestraft?
+    **Antwort:** Nein, grundsätzlich trifft die Geldstrafe den Geschäftsführer. Sie zahlen aber zusätzlich, wenn Sie den Verstoß wissentlich dulden. Dasselbe gilt, wenn Sie ihn nicht sorgfältig ausgewählt haben. -/
+theorem frage_geschaeftsfuehrer_fehler :
+    strafadressat ⟨2026, 12, 25⟩ true true true false = some .geschaeftsfuehrer ∧
+    inhaberNebenGf ⟨2026, 12, 25⟩ .nein .nein = some .nein ∧
+    inhaberNebenGf ⟨2026, 12, 25⟩ .ja .nein = some .ja ∧
+    inhaberNebenGf ⟨2026, 12, 25⟩ .nein .ja = some .ja := by
+  decide
+
+open GewO.BeratungStattStrafe371b in
+/-- **Frage:** Sie halten in Ihrer Betriebsanlage eine Auflage knapp nicht ein. Muss die Behörde sofort strafen?
+    **Antwort:** Nein, zuerst muss sie beraten, wenn die Sache wenig wiegt und Ihre Schuld leicht ist. Halten Sie dann die gesetzte Frist zur Behebung ein, wird das Behobene nicht mehr verfolgt. Das gilt nicht, wenn Menschen oder Sachen geschädigt wurden. Es gilt auch nicht bei einer einschlägigen Vorstrafe oder einer Beratung dazu in den letzten drei Jahren. Es gibt weitere Ausnahmen. -/
+theorem frage_kleiner_verstoss_beraten :
+    beratungNoetig ⟨2026, 12, 25⟩ (.nach367 .z25) .ja .ja .ja ohneAusschluss = some .ja ∧
+    verfolgungUnzulaessig .ja true = .ja ∧
+    intensitaetGering .ja true .ja = .nein ∧
+    beratungNoetig ⟨2026, 12, 25⟩ (.nach367 .z25) .ja .ja .ja ⟨false, some ⟨2025, 1, 1⟩, false, false, false⟩ = some .nein ∧
+    beratungNoetig ⟨2026, 12, 25⟩ (.nach367 .z25) .ja .ja .ja ⟨false, none, true, false, false⟩ = some .nein ∧
+    beratungNoetig ⟨2026, 12, 25⟩ (.nach367 .z25) .ja .ja .ja ⟨false, none, false, true, false⟩ = some .nein := by
+  decide +kernel
+
+open GewO.Dienstleistung373a in
+/-- **Frage:** Darf ein Handwerker aus Bayern gelegentlich in Salzburg arbeiten?
+    **Antwort:** Ja, vorübergehend und gelegentlich. Den österreichischen Befähigungsnachweis braucht er nicht, wenn sein Beruf in Deutschland reglementiert ist. Sonst reicht ein Jahr Ausübung in den letzten zehn Jahren. Bei reglementierten Gewerben muss er die Tätigkeit vorher beim Ministerium anzeigen. Bei manchen davon muss er erst die Antwort abwarten; kommt zwei Monate nach den vollständigen Unterlagen keine, darf er anfangen. -/
+theorem frage_handwerker_aus_bayern :
+    darfDienstleisten ⟨2026, 12, 25⟩ ⟨.ewrStaatsangehoeriger, true, .ja, 20⟩ = some .ja ∧
+    befaehigungsnachweisEntfaellt ⟨2026, 12, 25⟩ true 0 = some (.gilt true) ∧
+    befaehigungsnachweisEntfaellt ⟨2026, 12, 25⟩ false 12 = some (.gilt true) ∧
+    anzeigeNoetig ⟨2026, 12, 25⟩ true false = some true ∧
+    pruefpflichtig ⟨2026, 12, 25⟩ ⟨62, false, false, true, false⟩ = some true ∧
+    darfBeginnen ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ .keine = some .nein ∧
+    darfBeginnen ⟨2027, 3, 1⟩ ⟨2027, 5, 4⟩ .keine = some .ja := by
+  decide +kernel
+
+open GewO.Verdachtsmeldung365t in
+/-- **Frage:** Darf Ihr Goldhändler Ihnen sagen, dass er Sie wegen Geldwäscheverdachts gemeldet hat?
+    **Antwort:** Nein. Ein Händler, der zur Geldwäschevorsorge verpflichtet ist, darf weder Ihnen noch Dritten davon erzählen. Die Behörde darf er informieren. Wer in gutem Glauben meldet, haftet dafür nicht. -/
+theorem frage_meldung_verraten :
+    weitergabe ⟨2026, 12, 25⟩ .andererGewerbetreibender .kunde = some .verboten ∧
+    weitergabe ⟨2026, 12, 25⟩ .andererGewerbetreibender .dritter = some .verboten ∧
+    weitergabe ⟨2026, 12, 25⟩ .andererGewerbetreibender .behoerde = some .erlaubt ∧
+    haftungGutglaeubig ⟨2026, 12, 25⟩ true .ja false false = some .keineHaftungKeinVerstoss := by
+  decide
+
+open GewO.Altanlagen376 in
+/-- **Frage:** Ihre Werkstatt stand schon am 1. August 1974 und brauchte damals keine Genehmigung als Betriebsanlage. Brauchen Sie nachträglich eine, weil erst die neue Gewerbeordnung sie verlangt?
+    **Antwort:** Nein. Die Behörde darf Ihnen trotzdem nachträglich Auflagen erteilen. Spätere Änderungen können eine Genehmigung brauchen. -/
+theorem frage_alte_werkstatt_genehmigung :
+    altErrichteteAnlage ⟨2026, 12, 25⟩ true false true = some .ohneGenehmigungMit79und81 ∧
+    GewO.Nachtraeglich79.auflagenVorzuschreiben ⟨2026, 12, 25⟩ .ja .nein true = some .ja ∧
+    GewO.Genehmigungspflicht74.aenderungNachAbs1 ⟨2026, 12, 25⟩ true .ja = some .ja := by
+  decide
+
+open GewO.Neuregelungen376 in
+/-- **Frage:** Sie haben die Meisterprüfung in einem Gewerbe, das inzwischen kein Handwerk mehr ist. Dürfen Sie „Meister“ vor Ihren Namen setzen?
+    **Antwort:** Ja. Das Gesetz nennt diesen Fall ausdrücklich. Sie dürfen den Titel vor dem Namen führen und in amtliche Urkunden eintragen lassen. -/
+theorem frage_meistertitel_alte_pruefung :
+    meisterRechte ⟨2026, 12, 25⟩ false true = some .ja ∧
+    GewO.Meisterpruefung20.meisterBezeichnung ⟨2026, 12, 25⟩ true = some .berechtigt := by
+  decide
+
+open GewO.Altberechtigungen376 in
+/-- **Frage:** Dürfen Sie die Ausübung Ihrer Gewerbeberechtigung heute an einen neuen Pächter übertragen?
+    **Antwort:** Nein. Seit 1. August 2002 darf kein Pächter neu bestellt werden. Eine damals schon laufende Pacht läuft weiter. Ihr Lokal dürfen Sie verpachten.
+    Wer dort ein Gewerbe ausübt, muss es aber selbst anmelden. -/
+theorem frage_neuer_paechter :
+    neuerPaechter ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ = some .verletzt ∧
+    bestehendePacht ⟨2026, 12, 25⟩ true = some .bisherigeVorschriftenWeiter ∧
+    GewO.Gewerbe.ausuebung .freiesGewerbe {} false false = .anmeldungFehlt := by
+  decide
+
+open GewO.GefaehrlicheStoffeAnlage5 GewO.Unfallbetrieb84b GewO.UnfallPflichten84d in
+/-- **Frage:** Ab wie viel Flüssiggas gelten für Ihren Betrieb die Regeln gegen schwere Unfälle?
+    **Antwort:** Ab 50 Tonnen. Ab 200 Tonnen brauchen Sie zusätzlich einen Sicherheitsbericht und einen internen Notfallplan. Lagern Sie auch andere gefährliche Stoffe, kann schon weniger Flüssiggas genügen. -/
+theorem frage_fluessiggas_schwelle :
+    schwellen ⟨2026, 12, 25⟩ (some .fluessiggasUndErdgas) [.p2] = some (some ⟨50000, 200000⟩) ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 49999 ⟨50000, 200000⟩ []).bind (klasse ⟨2026, 12, 25⟩)) = some .keine ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 50000 ⟨50000, 200000⟩ []).bind (klasse ⟨2026, 12, 25⟩)) = some .untere ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 200000 ⟨50000, 200000⟩ []).bind (klasse ⟨2026, 12, 25⟩)) = some .obere ∧
+    nurObere .bericht = true ∧ nurObere .notfallplan = true ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 40000 ⟨50000, 200000⟩ [⟨.physikalisch, 40000, ⟨50000, 200000⟩⟩, ⟨.physikalisch, 10000, ⟨50000, 200000⟩⟩]).bind (klasse ⟨2026, 12, 25⟩)) = some .untere := by
   decide
 
 open GewO.Anmeldung339 in

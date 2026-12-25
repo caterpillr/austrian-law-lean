@@ -72,6 +72,9 @@ ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitie
 
 ## Nicht modelliert
 
+Ein Teil der folgenden Punkte (Ausnahmen im Einzelnen, Aufsicht, Strafen, Übergang) ist in `VbgSG.Pflichten` ergänzt; was dort
+fehlt, steht in dessen Kopf.
+
 * § 2 lit a und b im Einzelnen (Begriffe „Verpflichtung“, „unmittelbare Einwirkung“): als Tatsache „öffentlich“ zusammengefasst.
 * § 3 Abs 1 lit a bis k im Einzelnen (mit ihren Bedingungen, etwa Schulgebäude in lit c, Eintrittsgeld in lit h, Allgemeinheit des Aufrufs in lit j): als Tatsache
   „ausgenommen“ zusammengefasst.

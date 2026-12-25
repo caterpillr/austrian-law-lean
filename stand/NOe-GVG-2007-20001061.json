@@ -94,6 +94,238 @@
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
       "notiz": "Begriffe (Kopf, nur Eingabe)"
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40088270",
+      "hash": "sha256:9cd1d20285aeeedbea86a5ac8042ccf883b8002e6d04dfdd7b2a99dd75322695",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LNO40012340"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40041035",
+      "hash": "sha256:1e44a88905b21a72971d707a6de9a97d4b355b38ab31dfeb366a916e5aaa7777",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40012347",
+      "hash": "sha256:c751853d4e04d2a35618c8b62e11919c7ed29da975286af88682f6085ea4fc57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ],
+      "notiz": "Genehmigungspflicht beim Erwerb durch ausländische Personen"
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40041042",
+      "hash": "sha256:05835b8036ae442e9f0f7da7fc4e821f6cc5e6d224baf281e8d07cf0d8872b21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40012349",
+      "hash": "sha256:1c5861353bdaecc9ac672b78b7545c8aecc4d7973cb95fd38abe01d30d6faccd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40012352",
+      "hash": "sha256:a9c9461c5a286c21940d7b8ae0c58c653c2703a073ebd32f70db3481c147d2ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40082581",
+      "hash": "sha256:6a8ac863ecaa9fa3eca0b852e8dfb7e0c12fff6e1cecc6f29e43ca478269acf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LNO40012355",
+      "hash": "sha256:1e8c68e5bcd7d338386be6c4ccde4b539d422c6d0c0f4f13ed97d91c5a80a02d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40012357",
+      "hash": "sha256:78ae46eaa229402872f48a3f8aee562c2a73fdf0364cb1e0e8e6f20f86ba5e7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40041054",
+      "hash": "sha256:2e61f9740fb13197781a54ef078adeecb88796acfc3d03f20b207f205841daa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40012361",
+      "hash": "sha256:8b14b0c223a76dae24ac1a5dd97978879f913f54e8c427eb67a49e9c7091585c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LNO40041056",
+      "hash": "sha256:dbdb6d1dc22b982dcd956f920462cc870106cb184d549f7d5197819a6e2dcc82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LNO40041062",
+      "hash": "sha256:31b898533abe8b63a1c5d9b9c6e8b100fa52439ff7edc453c47a19473bf4e95d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LNO40041063",
+      "hash": "sha256:1337f68fb0a4c3f8ac9e97a45af37e4fed8c333ae7b0e833ecc3db1315a3e720",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LNO40082597",
+      "hash": "sha256:23736bd3f315e2449c75ed4149df33de20df7101c9a9249a8fc4c41f113d5d58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ GVG 2007 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ GVG 2007 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
     }
   ]
 }

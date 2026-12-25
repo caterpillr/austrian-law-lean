@@ -61,7 +61,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/KGVG/Genehmigung.lean"
+        "AustrianLawLean/KGVG/Genehmigung.lean",
+        "AustrianLawLean/KGVG/Verfahren.lean"
       ],
       "notiz": "Abs 1 Satz 1, Abs 2 lit a, b, c, k (Auszug)"
     },
@@ -79,6 +80,184 @@
         "AustrianLawLean/KGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 (Begriff, nur erwähnt; Grundstücksbegriff als Eingabe)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40016620",
+      "hash": "sha256:96f9f84cce3800fe0388d19e05921968eef9a89340b585ab1534f92858f748ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LKT40004068"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40016623",
+      "hash": "sha256:8bdc3d5a565cfd9badc79986b2abdd3ff070b47c3eaabf9c2550818a6d7871d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 2 bis 5 (Verwendungszweck, Auflagen)"
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40004076",
+      "hash": "sha256:25fdd8e0b56455b17605060938b24c1f737f3c28efa3a6be2e589dcefa063589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40004078",
+      "hash": "sha256:8af24bb30a9493ddb21a3f9d9243d418ac45719cb92105e06b017c2f373096b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40009293",
+      "hash": "sha256:59b17f941e1f0fc6182727f7215de6e23bdd2d2d0380416c2bf9bd31e0f2d68d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40009294",
+      "hash": "sha256:4d72356f04adee3db2550593cd4752ee37ba3c1d24a655ebf3979f571f147cc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40009295",
+      "hash": "sha256:0d514533d6975b56444448c9eae75e70cfddb78ea40cf43c5b08825d266ff3f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40016624",
+      "hash": "sha256:9b6a76353edb8611d6ff108de5c8a0c5afcbd79d2b1e96506fbf54142a75ad72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LKT40009296"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40004085",
+      "hash": "sha256:2e56e2dae9cca7a219ba0369d663669db35b2f47860cadb57896eca4c64e6a08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40009299",
+      "hash": "sha256:488a65b916a9989f9f3b61a195e4fc1428f1ae7353d6ad357200f517698edfe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40009300",
+      "hash": "sha256:bbe67747e4d9fc3932b608f9e5deb74da54a0b0dab460450e3ea67d150603575",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LKT40004093"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40004096",
+      "hash": "sha256:ca5d19ae65ecc498592b966806340d13560f93b0be25b558e0ebdffaa1ab2d45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
     }
   ]
 }

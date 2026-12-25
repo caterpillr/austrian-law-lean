@@ -371,7 +371,7 @@ def hauptverhandlungAnzuordnen (k : Fristkalender) (w : Einspruchswerber) (zuste
   | _ => einspruchErhoben w absichtDeutlich
 
 /-- § 491 Abs 8 Satz 2: § 43 Abs 2 gilt sinngemäß: Der Richter ist von der Hauptverhandlung ausgeschlossen, wenn er die Strafverfügung erlassen hat (RS0133590) oder eine der Vortätigkeiten des § 43 Abs 2 vorliegt (Brücke `AusschliessungBefangenheit.ausschlussAbs2`).
-    @key p491/abs8/satz2 -/
+    @key p491/abs8 -/
 def richterAusgeschlossen (hatStrafverfuegungErlassen : Bool) (andereVortaetigkeiten : List Vortaetigkeit) : Wertung :=
   Wertung.oder (Wertung.ofBool hatStrafverfuegungErlassen) (ausschlussAbs2 andereVortaetigkeiten)
 

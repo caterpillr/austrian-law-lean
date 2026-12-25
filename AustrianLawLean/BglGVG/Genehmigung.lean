@@ -80,7 +80,7 @@ mit Baugrundstücken und den Erwerb durch ausländische Staatsangehörige regelt
   Eigentum, Fruchtnießung, Baurecht und Bestandnahme (Z 1 bis 4 als Art).
 * § 4 Abs 3 Z 3 (Großbetrieb und Eigenjagd mit Verkehrswertprüfung), § 5 Abs 1 Z 5 bis 7 im Einzelnen (Agrarverfahren,
   Liegenschaftsteilungsgesetz, Bergbau), § 5 Abs 2 (Feststellungsbescheid als Verfahren).
-* § 6 (Unabwendbarkeit der Übertragung, Verkehrswert, Gemeinde und Landwirtschaftskammer), das Verfahren und die Fristen.
+* § 6 (Unabwendbarkeit der Übertragung, Interessenten), die Fristen und die Versteigerung: siehe `BglGVG.Verfahren`.
 * § 3 (Gleichstellung mit inländischen Staatsangehörigen nach dem Unionsrecht) und § 2 (Begriffe im Einzelnen).
 
 Keine Rechtsauskunft. Siehe README.
