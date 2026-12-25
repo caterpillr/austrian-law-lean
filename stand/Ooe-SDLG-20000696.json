@@ -114,7 +114,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+        "AustrianLawLean/OoeProstG/Querschnitt.lean",
+        "AustrianLawLean/OoeProstG/Verfahren.lean"
       ]
     },
     {
@@ -142,7 +143,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+        "AustrianLawLean/OoeProstG/Querschnitt.lean",
+        "AustrianLawLean/OoeProstG/Verfahren.lean"
       ]
     },
     {
@@ -156,7 +158,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+        "AustrianLawLean/OoeProstG/Querschnitt.lean",
+        "AustrianLawLean/OoeProstG/Verfahren.lean"
       ]
     },
     {
@@ -170,7 +173,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+        "AustrianLawLean/OoeProstG/Querschnitt.lean",
+        "AustrianLawLean/OoeProstG/Verfahren.lean"
       ]
     },
     {
@@ -184,7 +188,22 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+        "AustrianLawLean/OoeProstG/Querschnitt.lean",
+        "AustrianLawLean/OoeProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40012558",
+      "hash": "sha256:c3141583cb4492fccbaecfbd78ecfc47333d5e85dce62ee6753efd2ab9254671",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Verfahren.lean"
       ]
     }
   ]
