@@ -220,3 +220,56 @@ nicht gemacht.
 ## Nicht geprüft
 
 Build, Mutation, Gate, die Mutationszahlen des Paketberichts, §§ 376 ff, die Texte der Entscheidungen zu 6 Ob 19/23x und § 336a, frühere Fassungen auf der Fehlerseite außer 2002.
+
+## Erledigung
+
+35 Befunde umgesetzt, Befund 8 nicht: er trägt nicht. Die Module bauen mit `--wfail`; kein Gate, kein Vollbau.
+
+| Nr. | Erledigung |
+|---|---|
+| 1 | Tischler erhalten bei Parkettböden `ja`. |
+| 2 | `mehrereVerkaeufer` gestrichen; die fehlende Mindestzahl ist eine Wortlautfrage. Ein einzelner Verkäufer fällt damit unter das Verbot, wenn die übrigen Merkmale vorliegen. |
+| 3 | Bei medizinischen Umständen rechnet Abs 2 wie Abs 3 Z 1: § 3b GuKG, im Einzelfall, nicht überwiegend. |
+| 4 | Besondere und strafrechtliche Daten trotz Untersagung: `offen`, bei fehlenden Voraussetzungen des Abs 4 verletzt; Wortlautfrage. |
+| 5 | Neuer Ergebniswert `Schranke.stehtNichtEntgegen` statt `ja`; ebenso bei den übrigen ‚nur‘-Funktionen zu § 151. |
+| 6 | Verspätet, aber bezahlt: kein Versteigern mehr; Teilzahlung bleibt Verzug (`Zahlung`). |
+| 7 | `bezeichnung149` rechnet über `Baumeister99.bezeichnung`: nur Satz 1 ist vor dem 14. 9. 2012 offen. |
+| 8 | Nicht geändert. Der Rechtssatz VwGH 98/01/0257 (X07) endet mit: „ob nicht die Begrenzung seiner Höhe nach dem letzten Satz dieser Bestimmung einem privaten Erwerbsinteresse im Sinn des § 5a SPG 1991 entgegensteht“. Die Wiedergabe im Modul stimmt. |
+| 9 | `strafdaten` und `besondereDaten` geben bei erfüllter Bedingung nur ‚steht nicht entgegen‘. |
+| 10 | Keramiker ergänzt. |
+| 11 | Untergrund als eigener Zusatz (`untergrundFuerBelag`). |
+| 12 | Dachdecker beim Bauwerksabdichten `offen`. |
+| 13 | `baeckerImbisseVerabreichen` verlangt eigene Erzeugnisse. |
+| 14 | Speisen und Getränke getrennt: `konditorSpeisen`, `konditorGetraenke`, `imbissSpeisen`, `imbissGetraenke`. |
+| 15 | `loeschungErfuellt` verlangt Kostenlosigkeit. |
+| 16 | Verbandzeug nur in Behältern nach § 102 Abs 10 KFG. |
+| 17 | Bauernmarkt, Wohltätigkeit (kurze Dauer, herkömmlich, Zweck) und Messe getrennt; offene Merkmale des Abs 4 geben `offen`. |
+| 18 | Markt-Bezug und Vorweisen auf Verlangen ergänzt. |
+| 19 | Als Grenze im Kopf: die Funktionen fragen nicht nach Gewerblichkeit und gelten so auch für ausgenommene Tätigkeiten. |
+| 20 | Befugnis nach anderer Vorschrift ist ein eigener Ausgang (`Berechtigungserfordernis.ueberAndereVorschrift`). |
+| 21 | „im Einzelfall“ ist Eingabe. |
+| 22 | `untersagungBeruehrtVertrag`. |
+| 23 | Vorbehalt DSGVO und § 174 TKG 2021 im Kopf und in den Doc-Texten; ein Modul zu § 174 TKG gibt es nicht. |
+| 24 | Beide Funktionen zu § 333b fragen, ob es eine Beilage zu einer Eingabe auf Schriften nach der GewO ist. |
+| 25 | `datenErmaechtigung` rechnet § 336a Abs 2. |
+| 26 | `regelwerk` und `drittbetrauungZulaessig` gestrichen (mit Grund als nicht modelliert), die anderen an die Bedingung der Stelle gebunden. |
+| 27 | Satz `ueberwacht_nur_vermittler` für jeden Rechtsakt. |
+| 28 | `grenze_groesster_grundflaechenteil`. |
+| 29 | Die vier Fragen geändert; jede Aussage der Antwort steht im Satz, die Insulin-Frage mit `uebertragungErfuellt`. |
+| 30 | Grenztests ergänzt. |
+| 31 | Die Stellen stehen unter ‚Wortlautfragen ohne eigenen Rechtssatz‘. |
+| 32 | Doc-Texte zu §§ 286 Abs 3 bis 5 berichtigt. |
+| 33 | Flohmarkt-Frage nennt Bauernmärkte und Wohltätigkeit, ohne ‚mehrere Personen‘. |
+| 34 | Insulin-Frage nennt, wer überträgt und die Kernbedingungen. |
+| 35 | ‚Werbung ohne Ihre Anschrift ist davon nicht erfasst.‘ |
+| 36 | VwGH Ra 2025/04/0169 eingearbeitet: nachgelagerte Tätigkeiten sind keine Arbeitsvermittlung. |
+
+### Mutation
+
+Die neun Module vollständig: 872 Mutanten, 787 gültig, 751 getötet, 36 überlebt (26 symmetrische Vertauschungen, 10 äquivalente oder folgenlose Änderungen; Liste im Paketbericht). `Schranke.nur` hatte zunächst keinen Killer und ist jetzt durch `schranke_nur_ist_keine_erlaubnis` gebunden.
+
+### Offen
+
+* Der Beginn der Fassungen von § 50b ÄrzteG und § 3b, § 15 GuKG ist nicht nachgeprüft; `uebertragungErfuellt` antwortet deshalb erst ab dem 25. 12. 2026.
+* `uebertragungErfuellt` rechnet Dokumentation, Widerruf und die Ausnahme für zwei Haushalte nicht.
+* Die Vorgabe von höchstens 30 RIS-Abrufen ist ungefähr ausgeschöpft, zum Teil durch eine zu weite Entscheidungssuche.

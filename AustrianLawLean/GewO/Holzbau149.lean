@@ -120,6 +120,11 @@ def Schranke.nur : Wertung → Schranke
   | .nein => .verletzt
   | .offen => .offen
 
+/-- Eine ‚nur, wenn‘-Bedingung ergibt nie eine Erlaubnis: erfüllt steht sie nicht entgegen, fehlt sie, ist sie verletzt. -/
+theorem schranke_nur_ist_keine_erlaubnis :
+    Schranke.nur .ja = .stehtNichtEntgegen ∧ Schranke.nur .nein = .verletzt ∧ Schranke.nur .offen = .offen := by
+  decide
+
 /-! ## § 149 Abs 1, 2, 5 und 6: was der Holzbau-Meister ausführt -/
 
 /-- Die Arbeiten und Befugnisse der Abs 1, 2, 5 und 6. -/
