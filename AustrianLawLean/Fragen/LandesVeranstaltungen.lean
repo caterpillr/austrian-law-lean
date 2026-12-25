@@ -1,11 +1,17 @@
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.KtnVAG.Anzeige
+import AustrianLawLean.KtnVAG.Geltung
+import AustrianLawLean.KtnVAG.Verfahren
+import AustrianLawLean.NOeVAG.Geltung
+import AustrianLawLean.NOeVAG.Verfahren
+import AustrianLawLean.StmkVAG.Geltung
+import AustrianLawLean.StmkVAG.Verfahren
 
 /-!
 # Fragen: Landes-Veranstaltungsgesetze (Niederösterreich, Steiermark, Kärnten)
 
-Beispielfragen an `NOeVAG.Anzeige`, `StmkVAG.Anzeige` und `KtnVAG.Anzeige`. Die Antworten gelten im Modell
+Beispielfragen an die Module `Anzeige`, `Geltung` und `Verfahren` in `NOeVAG`, `StmkVAG` und `KtnVAG`. Die Antworten gelten im Modell
 (siehe Dateikopf der Module: Lesarten für „oder“-Bedingungen, Wochen mit sieben Tagen, Monate mit ihrer kürzesten
 Länge). Alle drei Gesetze gelten nur für öffentliche Veranstaltungen und nehmen manche Arten aus; die Fragen setzen eine
 öffentliche Veranstaltung ohne Ausnahme voraus. Eine Geburtstagsfeier mit geladenen Gästen ist nicht gemeint.
@@ -82,10 +88,77 @@ mit Bescheid zu versagen?
     **Antwort:** Sechs Wochen: Sind die Voraussetzungen zur Versagung gegeben, hat die Behörde innerhalb von sechs
     Wochen ab Einlangen des Antrages mit Bescheid zu versagen (§ 15 Abs 4 lit c Kärntner Veranstaltungsgesetz). Die
     Frist beginnt erst mit dem Einlangen eines vollständigen und mängelfreien Antrags, und die Behörde darf sie einmal
-    angemessen verlängern (§ 16 Abs 4, nicht modelliert). Versagt die Behörde in dieser Zeit nicht und teilt sie auch keine
-    Verlängerung mit, gilt die Bewilligung grundsätzlich als erteilt (§ 15 Abs 7, nicht modelliert). -/
+    angemessen verlängern (§ 16 Abs 4, `KtnVAG.Verfahren.fristbeginn`). Versagt die Behörde in dieser Zeit nicht und teilt sie auch keine
+    Verlängerung mit, gilt die Bewilligung grundsätzlich als erteilt (§ 15 Abs 7, `KtnVAG.Verfahren.genehmigungsfiktion`). -/
 theorem frage_ktn_versagung_sechs_wochen :
     KtnVAG.Anzeige.versagungsfrist .abc = KtnVAG.Anzeige.Frist.wochen 6 := by
   decide
+
+/-! ## Geltung, Verbote, Verfahren -/
+
+/-- **Frage:** Darf ich in Kärnten am Heiligen Abend 2027 eine öffentliche Tanzveranstaltung durchführen?
+    **Antwort:** Nein: § 8 Abs 1 lit c Kärntner Veranstaltungsgesetz verbietet öffentliche Veranstaltungen am 24. Dezember
+    (`KtnVAG.Geltung.heiligabend_verboten`). Annahme: Es ist kein Fall, der vom Gesetz ausgenommen ist. -/
+theorem frage_ktn_heiligabend :
+    KtnVAG.Geltung.verbot ⟨⟨2027, 12, 24⟩, 1200, .nein, .nein⟩ = some .verbotenHeiligabend := by
+  decide +kernel
+
+/-- **Frage:** Ich lade in Niederösterreich nur persönlich und namentlich eingeladene Gäste ein und lasse niemand sonst ein.
+Ist meine Feier eine öffentliche Veranstaltung?
+    **Antwort:** Nein nach der Lesart des LVwG Niederösterreich (LVwG-AV-1260/001-2022), sofern niemand Mitglied eines
+    Vereins nur zum Zweck der Teilnahme wird. Es ist eine Entscheidung eines Verwaltungsgerichts, nicht eines
+    Höchstgerichts. -/
+theorem frage_noe_private_feier :
+    NOeVAG.Geltung.oeffentlich ⟨true, true, false⟩ ⟨2027, 6, 1⟩ = some false := by
+  decide
+
+/-- **Frage:** In Niederösterreich: Darf meine zehnjährige Tochter, die ich als Erziehungsberechtigter begleite, einen Film
+mit Altersfreigabe 14 sehen?
+    **Antwort:** Nein: Kinder dürfen in Begleitung Filme sehen, deren Stufe um höchstens drei Jahre höher ist (§ 13 Abs 4
+    NÖ Veranstaltungsgesetz); 14 sind vier Jahre mehr. Annahme: Sie ist ein Kind im Sinne der Bestimmung. -/
+theorem frage_noe_film_begleitung :
+    NOeVAG.Geltung.filmbesuch ⟨⟨2017, 1, 1⟩, some 14, true, .ja, ⟨2027, 6, 1⟩⟩ = some .nein := by
+  decide +kernel
+
+/-- **Frage:** Mein Gartenfest in der Steiermark soll ein Maibaum-Aufstellen mit 200 Gästen am 1. Mai 2027 sein, das ich nach
+seiner Art als Volksbrauch betrachte; eine Gefährdung ist nicht zu erwarten. Gilt das Veranstaltungsgesetz?
+    **Antwort:** Nein: Seit 27. Februar 2026 sind Kleinveranstaltungen, die nach ihrer Art im Volksbrauchtum begründet sind,
+    ausgenommen (§ 1 Abs 2 Z 16). Annahme: Es ist tatsächlich im Volksbrauchtum begründet und klein (höchstens 300,
+    Zeit 8 bis 23 Uhr, höchstens drei Tage, keine Gefährdung). -/
+theorem frage_stmk_maibaum :
+    StmkVAG.Geltung.ausnahme (.brauchtumKlein .ja ⟨200, 200, 10, 22, 1, .nein⟩ false) ⟨2027, 5, 1⟩ = some .ja := by
+  decide
+
+/-- **Frage:** Ich habe meine Anzeige in der Steiermark verspätet eingereicht, die Behörde hat sie nicht zurückgewiesen. Habe
+ich die Veranstaltung damit „ohne vorherige Anzeige“ durchgeführt?
+    **Antwort:** Nein: Erst die Zurückweisung beseitigt die Anzeige (VwGH 13. 8. 2024, Ra 2022/02/0217). -/
+theorem frage_stmk_verspaetet :
+    StmkVAG.Verfahren.ohneAnzeige .anhaengig ⟨2027, 1, 1⟩ = some false := by
+  decide
+
+/-- **Frage:** Ich habe in der Steiermark die Bewilligung einer mobilen Veranstaltung am 1. März 2027 mängelfrei beantragt; bis
+zum 2. Juni ist kein Bescheid gekommen. Ist die Bewilligung erteilt?
+    **Antwort:** Ja (§ 11 Abs 1): Die Entscheidungsfrist von drei Monaten endete am 1. Juni. Annahmen: keine Verlängerung
+    mitgeteilt, eine Zustellung im Inland ist möglich (§ 11 Abs 2). -/
+theorem frage_stmk_fiktion :
+    StmkVAG.Verfahren.bewilligungsfiktion ⟨⟨2027, 3, 1⟩, none, false, none, true⟩ ⟨2027, 6, 2⟩ = some .ja := by
+  decide +kernel
+
+/-- **Frage:** Ich schenke bei meinem Fest in der Steiermark nur Glühwein aus und biete zwei alkoholfreie Sorten an. Erfüllt das
+die Preisregel?
+    **Antwort:** Offen: § 3 Abs 2 vergleicht mit dem billigsten **kalten** alkoholischen Getränk; gibt es keines, beantwortet
+    der Text die Frage nicht (`StmkVAG.Geltung.preisregel_nur_warm`). -/
+theorem frage_stmk_gluehwein :
+    StmkVAG.Geltung.preisregel [⟨true, false, 400, 200, false⟩, ⟨false, true, 200, 250, true⟩, ⟨false, true, 300, 500, true⟩]
+      ⟨2027, 1, 1⟩ = some .offen := by
+  decide
+
+/-- **Frage:** Die Kärntner Behörde hat auf meinen Antrag (Gruppe lit. i oder j, am 1. März 2027 vollständig eingelangt) bis 12.
+März weder versagt noch eine Verlängerung mitgeteilt. Gilt die Bewilligung als erteilt?
+    **Antwort:** Ja (§ 15 Abs 7): Die zehn Tage des § 15 Abs 4 lit a sind am 11. März abgelaufen. Annahme: Die Zustellung wurde
+    nicht vereitelt. -/
+theorem frage_ktn_fiktion :
+    KtnVAG.Verfahren.genehmigungsfiktion .veranstaltungIJ ⟨2027, 3, 1⟩ none false ⟨2027, 3, 12⟩ = some .ja := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.LandesVeranstaltungen
