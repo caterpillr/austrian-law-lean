@@ -134,7 +134,8 @@ def mindestZaunCm (vor2005 : Bool) : Nat := if vor2005 then 120 else 150
 
 /-- §§ 74 und 75: Ist der Schaden nach dem Jagdgesetz zu ersetzen? Eine Mitverursachung lässt den Anspruch nur in ihrem Umfang
     entfallen, den das Modell nicht kennt (`offen`). `none` vor dem 18. März 2025, bei anderer Vereinbarung, im Eigenjagdgebiet und
-    bei ruhender Jagd für Jagdschäden (§ 75 Abs 6: Ersatz nach dem ABGB). -/
+    bei ruhender Jagd, auch für Tiere (§ 75 Abs 6: Ersatz nach dem ABGB; ein Schaden an Tieren durch die Jagdausübung selbst
+    ist davon unabhängig nicht ersetzbar). -/
 def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
   if Datum.lt tag geltungsbeginn || s.vereinbarung || s.eigenjagd then none
   else
@@ -147,7 +148,7 @@ def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
     | .baerLuchsWolfBiberOtter => some .nein
     | .geschontOhneBejagung => some .nein
     | .wild =>
-      if s.jagdRuht then (if s.gegenstand == .tier then some .nein else none)
+      if s.jagdRuht then none
       else if s.massnahmeVereitelt then some .nein
       else some <| Wertung.und teil <| match s.gegenstand with
         | .grundOderErzeugnis => .ja
@@ -241,7 +242,7 @@ example :
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .jagd, gegenstand := .tier } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .jagd, jagdRuht := true } = none ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true } = none ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true, gegenstand := .tier } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true, gegenstand := .tier } = none ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with massnahmeVereitelt := true } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with eigenjagd := true } = none ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with mitverursacht := .ja } = some .offen ∧

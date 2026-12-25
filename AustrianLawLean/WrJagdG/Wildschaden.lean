@@ -40,9 +40,11 @@ Stichtag.
 Abfrage der Rechtssätze (`ris.py judikatur "JagdG Wr §106"`: 1 LVwG-Treffer, Justiz und VwGH 0; `"JagdG Wr §99"`: 0),
 25. Dezember 2026.
 
-* **LVwG Wien VGW-101/014/6465/2020, 1. Juli 2020** (ECLI:AT:LVWGWI:2020:VGW.101.014.6465.2020, zur gleichlautenden
-  Bestimmung): Die Kommission kann nur der Geschädigte anrufen; die Weiterleitung eines an den Jagdausübungsberechtigten
+* **LVwG Wien VGW-101/014/6465/2020, 1. Juli 2020** (ECLI:AT:LVWGWI:2020:VGW.101.014.6465.2020, zu § 106 Wiener
+  Jagdgesetz): Die Kommission kann nur der Geschädigte anrufen; die Weiterleitung eines an den Jagdausübungsberechtigten
   gerichteten Anspruchs ist keine Anrufung, und ohne rechtzeitige Anmeldung beim Vorsitzenden erlischt der Anspruch.
+
+Ob eine Verordnung nach § 97 Abs 2 weitere Arten erfasst, wurde nicht gesucht.
 
 ## Befunde
 
@@ -218,9 +220,11 @@ structure Anmeldung where
   wahrnehmbar : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 106 Abs 1: Darf die Kommission angerufen werden und ist der Anspruch rechtzeitig angemeldet? -/
+/-- § 106 Abs 1: Darf die Kommission angerufen werden und ist der Anspruch rechtzeitig angemeldet? Ohne Mitteilung, aber bei
+    gefährdeter Beurteilung, sagt der letzte Satz nicht, ob die Mitteilung nachgeholt werden kann: höchstens `offen`. -/
 def anmeldungZulaessig (a : Anmeldung) : Wertung :=
-  if !a.mitgeteilt || !a.beziffert || !a.vomGeschaedigten then .nein
+  if !a.beziffert || !a.vomGeschaedigten then .nein
+  else if !a.mitgeteilt then a.wahrnehmbar.und (a.gefaehrdet.und .offen)
   else a.wahrnehmbar.und ((Wertung.ofBool a.keineEinigung).oder a.gefaehrdet)
 
 /-- § 106 Abs 2: Ist der Anspruch gewahrt? Es kommt nur auf die rechtzeitige Anmeldung beim Vorsitzenden an (durch den
@@ -340,7 +344,8 @@ def musterAnmeldung : Anmeldung :=
 
 example :
     anmeldungZulaessig musterAnmeldung = .ja ∧
-    anmeldungZulaessig { musterAnmeldung with mitgeteilt := false } = .nein ∧
+    anmeldungZulaessig { musterAnmeldung with mitgeteilt := false, gefaehrdet := .nein } = .nein ∧
+    anmeldungZulaessig { musterAnmeldung with mitgeteilt := false, gefaehrdet := .ja } = .offen ∧
     anmeldungZulaessig { musterAnmeldung with beziffert := false } = .nein ∧
     anmeldungZulaessig { musterAnmeldung with keineEinigung := false, gefaehrdet := .nein } = .nein ∧
     anmeldungZulaessig { musterAnmeldung with keineEinigung := false, gefaehrdet := .ja } = .ja ∧

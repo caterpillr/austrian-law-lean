@@ -17,7 +17,7 @@ open SbgJagdG.Wildschaden in
 /-- **Frage:** Ich habe in Salzburg am Montag, 1. Juni 2026, Verbiss auf meiner Wiese bemerkt und melde ihn dem Jagdinhaber mit
     Ort, Art und Ausmaß erst am Dienstag, 9. Juni. Ist mein Anspruch sicher weg?
     **Antwort:** Offen: Die Woche endete am 8. Juni, der Anspruch erlischt aber nicht, wenn mich nachweisbar ein unvorhergesehenes
-    oder unabwendbares Ereignis ohne mein Verschulden gehindert hat (§ 94 Abs 2 und 4). Ohne solches Ereignis: ja. -/
+    oder unabwendbares Ereignis ohne mein Verschulden gehindert hat (§ 94 Abs 2 und 4). Ohne solches Ereignis: ja. Das gilt, wenn nichts anderes vereinbart ist. -/
 theorem frage_sbg_woche :
     gewahrt .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ true = .offen ∧
     gewahrt .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ true .nein = .nein := by
@@ -45,7 +45,7 @@ open KtnJG.Wildschaden in
 /-- **Frage:** Meine Baumschule in Kärnten ist von einem 1,20 m hohen Zaun umgeben, den ich 2004 errichtet habe. Ich habe alle
     üblichen Vorkehrungen getroffen. Bekomme ich Ersatz für Verbiss im Juni 2026?
     **Antwort:** Ja: Für Einfriedungen von vor 2005 genügen 1,20 m (Anlage 1 Art VI Abs 14); ein neuer Zaun müsste 1,50 m hoch
-    sein. -/
+    sein. Voraussetzung: Die Jagd ruht dort nicht, und Sie zeigen den Schaden binnen 14 Tagen an (§ 76). -/
 theorem frage_ktn_zaun :
     ersatz ⟨2026, 6, 1⟩ (musterBaumschule 120 true) = some .ja ∧
     ersatz ⟨2026, 6, 1⟩ (musterBaumschule 120 false) = some .nein := by
@@ -65,7 +65,8 @@ open WrJagdG.Wildschaden in
 /-- **Frage:** Hasen haben im Juni 2026 in Wien meinen Gemüsegarten mit einjährigen Pflanzen geschädigt, der von einem
     hasensicheren, 80 cm hohen Zaun umgeben ist; der Pächter hat keine Vorkehrungen getroffen, und das Grundstück gehört zu
     keiner Eigenjagd. Muss Ersatz geleistet werden?
-    **Antwort:** Ja, der Zaun gilt nach § 99 Abs 2 als Vorkehrung. Ein 79 cm hoher Zaun allein genügt nicht. -/
+    **Antwort:** Ja, der Zaun gilt nach § 99 Abs 2 als Vorkehrung. Ein 79 cm hoher Zaun allein genügt nicht. Voraussetzung: Die Jagd
+    ruht dort nicht (in einem Hausgarten beim Haus ruht sie, § 9 Abs 1) und der Schaden wird rechtzeitig angemeldet. -/
 theorem frage_wien_garten :
     ersatz ⟨2026, 6, 1⟩ { musterGarten .einjaehrig 80 with verursacher := .wild .feldhase } = some .ja ∧
     ersatz ⟨2026, 6, 1⟩ { musterGarten .einjaehrig 79 with verursacher := .wild .feldhase } = some .nein := by

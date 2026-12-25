@@ -44,14 +44,14 @@ Eine Übergangsregel zum Schadenersatz enthält § 164 nicht; `ersatz` gibt für
 
 ## Rechtsprechung
 
-Abfrage der Rechtssätze (`ris.py judikatur "JagdG Sbg §91"`, `"JagdG Sbg §94"`, `"Jagdgesetz Slbg §94"`; Justiz, VwGH und
-LVwG je 0 Treffer), 25. Dezember 2026. Keine zitiert.
+Abfrage der Rechtssätze (`ris.py judikatur`, auch unter der RIS-Abkürzung „Sbg JagdG“; Rechtssätze des OGH gefunden, keiner zu
+§§ 91 bis 94 oder zu Wild- und Jagdschäden), 25. Dezember 2026. Keine zitiert.
 
 ## Befunde
 
 * **Beutegreifer (`beutegreifer_nie`):** Für Schäden durch Beutegreifer haftet der Jagdinhaber nicht nach § 91 Abs 1.
 * **Zwei Fristenpaare (`fristen_wald_laenger`):** Am Wald gelten sechs Monate, ein Monat und drei Jahre statt einer Woche, einer
-  Woche und sechs Monaten.
+  Woche und sechs Monaten (der Satz rechnet als Beispiel die Erstanmeldung).
 
 ## Nicht modelliert
 
@@ -115,10 +115,14 @@ structure Schaden where
   landHatErsetzt : Bool
   /-- Erntereife oder schon geerntete, noch nicht eingebrachte Erzeugnisse (§ 93 Abs 4). -/
   erntereif : Bool
-  /-- Nur bei jungen Bäumen zu setzen: Grundstück eingefriedet und Stämme bis mindestens 150 cm umkleidet (§ 92 Abs 1 Satz 2). -/
+  /-- Nur bei jungen Bäumen zu setzen: Grundstück eingefriedet und Stämme bis mindestens 150 cm umkleidet (§ 92 Abs 1 Satz 2; ob
+      schon eines von beidem genügt, ist nicht entschieden: das Feld sagt dann nicht „nein“). -/
   jungeBaeumeGeschuetzt : Bool
-  /-- Erwiesen, dass die bei einem ordentlichen Land- oder Forstwirt üblichen Vorkehrungen getroffen waren. -/
+  /-- § 92 Abs 1: erwiesen, dass die bei einem ordentlichen Land- oder Forstwirt üblichen Vorkehrungen zum Schutz der Anpflanzung
+      getroffen waren. -/
   vorkehrungErwiesen : Wertung := .offen
+  /-- § 93 Abs 4: erwiesen, dass die im Freien aufbewahrten Erzeugnisse entsprechend geschützt waren. -/
+  ernteGesichert : Wertung := .offen
   /-- Der Jagdinhaber beweist, dass der Geschädigte den Zweck der Vorkehrungen schuldhaft vereitelt hat (§ 92 Abs 2). -/
   vereitelt : Wertung := .offen
   deriving DecidableEq, Repr
@@ -128,7 +132,8 @@ def geschuetzt (s : Schaden) : Wertung := if s.jungeBaeumeGeschuetzt then .ja el
 
 /-- §§ 91 bis 93: Ist der Schaden nach dem Jagdgesetz zu ersetzen? `none` vor dem 1. Jänner 2026 und bei besonderer
     Vereinbarung. Hat das Land Schäden durch geschontes Wild ersetzt, ist der Anspruch gegen den Jagdinhaber weg (§ 91
-    Abs 5). -/
+    Abs 5). Ob die Vereitelung nach § 92 Abs 2 auch bei anderen Kulturen als denen des Abs 1 befreit, lässt das Modell `offen`
+    (**Lesart**). -/
 def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
   if Datum.lt tag geltungsbeginn || s.vereinbarung then none
   else some <|
@@ -140,8 +145,9 @@ def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
     | .wild, g =>
       if s.jagdRuht then .nein
       else
-        let garten := if g == .gartenOderWertkultur then (geschuetzt s).und s.vereitelt.nicht else .ja
-        let ernte := if s.erntereif then s.vorkehrungErwiesen else .ja
+        let garten := if g == .gartenOderWertkultur then (geschuetzt s).und s.vereitelt.nicht
+          else if s.vereitelt == .ja then .offen else .ja
+        let ernte := if s.erntereif then s.ernteGesichert else .ja
         garten.und ernte
 
 /-! ## Geltendmachung (§ 94) -/
@@ -204,7 +210,8 @@ def hoechstfrist (k : Kultur) (entstanden geltend : Datum) (ernteAbwarten : Bool
     | .wald => bisHoechst (entstanden.plusJahre 3) geltend
   if ernteAbwarten then f.oder .offen else f
 
-/-- § 94 Abs 2 bis 4: Erstanmeldung rechtzeitig (oder entschuldigt) und Höchstfrist ab Entstehen eingehalten. -/
+/-- § 94 Abs 2 bis 4: Erstanmeldung rechtzeitig (oder entschuldigt) und Höchstfrist ab Entstehen eingehalten. Die Fristen vor der
+    Kommission prüft diese Funktion nicht (`kommissionRechtzeitig`, dort ohne die Entschuldigung nach Abs 4). -/
 def nichtVerfristet (k : Kultur) (entstanden kenntnis geltend : Datum) (angaben : Bool) (ernteAbwarten : Bool)
     (entschuldigt : Wertung := .offen) : Wertung :=
   (gewahrt k kenntnis geltend angaben entschuldigt).und (hoechstfrist k entstanden geltend ernteAbwarten)
@@ -289,9 +296,10 @@ example :
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .gartenOderWertkultur, vorkehrungErwiesen := .nein } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .gartenOderWertkultur, vorkehrungErwiesen := .ja, vereitelt := .ja } =
       some .nein ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true, vorkehrungErwiesen := .nein } = some .nein ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true, vorkehrungErwiesen := .ja } = some .ja ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true } = some .offen := by
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true, ernteGesichert := .nein } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true, ernteGesichert := .ja } = some .ja ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true } = some .offen ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with vereitelt := .ja } = some .offen := by
   decide
 
 /-- Kenntnis am Montag, 1. Juni 2026: eine Woche bis Montag, 8. Juni, sechs Monate (Wald) bis Dienstag, 1. Dezember. -/
