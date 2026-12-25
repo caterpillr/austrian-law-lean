@@ -163,9 +163,10 @@ inductive Beendigung where
 
 /-- § 151 Abs 3 lit a und b: Kündigung innerhalb von sechs Monaten nach dem Ereignis (Eheschließung, Geburt, Annahme,
 Übernahme in Pflege). Der letzte Tag zählt mit und rückt von einem freien Tag auf den nächsten Werktag (Lesart nach § 903
-ABGB). Ein Kündigungstag vor dem Ereignis ist `nein`. -/
+ABGB). Ein Kündigungstag vor dem Ereignis ist `nein`; ein Ereignis vor 2000 rechnet das Modell nicht (`offen`). -/
 def innerhalbSechsMonate (ereignis kuendigung : Datum) : Wertung :=
-  if Datum.lt kuendigung ereignis then .nein
+  if Datum.lt ereignis ⟨2000, 1, 1⟩ then .offen
+  else if Datum.lt kuendigung ereignis then .nein
   else (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate ereignis 6).toTag).rechtzeitig kuendigung.toTag
 
 /-- § 151 Abs 3 lit c: Kündigung spätestens drei Monate vor dem Ablauf des Karenzurlaubes (`karenzEnde`: letzter Tag). Liegen
@@ -395,6 +396,9 @@ theorem tir_sechs_monate_grenze :
     innerhalbSechsMonate ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ = .ja ∧ innerhalbSechsMonate ⟨2027, 3, 2⟩ ⟨2027, 9, 3⟩ = .nein ∧
     innerhalbSechsMonate ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .nein := by
   decide +kernel
+
+/-- Ereignisse vor 2000 rechnet die Funktion nicht. -/
+example : innerhalbSechsMonate ⟨1999, 12, 31⟩ ⟨2000, 3, 1⟩ = .offen := by decide
 
 /-- § 151 Abs 3 lit c: Karenz bis 30. September 2027: Kündigung am 30. Juni rechtzeitig, am 2. Juli nicht. -/
 theorem tir_karenz_grenze :
