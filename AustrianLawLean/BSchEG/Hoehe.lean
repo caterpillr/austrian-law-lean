@@ -72,18 +72,19 @@ der von ihm hiefür ausgelegten Beträge.« (Strafsache, ohne Aussage zur Höhe;
   jeweils in vollen halben Stunden anzugeben“ lässt offen, ob auf- oder abgerundet wird; das Modell entscheidet das nicht.
 * Akkord (§ 6 Abs 1 Satz 4), die Umlegung von Prämien auf Stunden, Lohnzahlungstag und Ausweis in den Lohnunterlagen (§ 6 Abs 1
   Satz 5, Abs 2), Auskunftspflichten (§ 6 Abs 3).
-* Sozialversicherung während des Ausfalls (§ 7), Verfahren der Rückerstattung (§ 9, § 10 Abs 2 bis 4, § 11: Prüfung, Rückforderung)
+* Sozialversicherung während des Ausfalls (§ 7, siehe `BSchEG/Beitragspflicht.lean`), Verfahren der Rückerstattung (§ 10 Abs 2
+  und 3, § 11, siehe `BSchEG/Rueckerstattung.lean`; § 9 und § 10 Abs 4 nicht modelliert)
   und die Folgen eines verspäteten Antrags: das Gesetz nennt sie in § 10 Abs 1 nicht, das Modell stellt nur fest, ob der Antrag
   innerhalb der Frist liegt (`antragRechtzeitig`).
 * Der Beitragssatz kann nach § 12 Abs 6 durch Verordnung des für Arbeit zuständigen Bundesministers geändert werden. Eine solche
   Verordnung wurde im RIS nicht gefunden (Abfragen nach `Schlechtwetterentschädigungsbeitrag` und `Schlechtwetterentschädigungsverordnung`
   ergaben nichts); der Satz ist deshalb ein Parameter in Promille, und `satzGesetz` hält nur den Wert des Gesetzestextes fest.
-  Sonderzahlungen (§ 12 Abs 2 Satz 3, mit den Vielfachen der Höchstbeitragsgrundlage), die Beitragsschuldner nach Abs 4 und die
-  Aufbringung aus der Gebarung Arbeitsmarktpolitik (Abs 3) sind nicht modelliert.
+  Sonderzahlungen (§ 12 Abs 2 Satz 3) und die Beitragspflicht nach Abs 4 stehen in `BSchEG/Beitragspflicht.lean`; die
+  Aufbringung aus der Gebarung Arbeitsmarktpolitik (Abs 3) ist nicht modelliert.
 * Auslandsbaustellen bei Rückerstattung und Antragsfrist: Nach § 4 Abs 4 sind § 8 und § 10 Abs 1 und 2 dort nicht anzuwenden;
   `pauschbetrag`, `erstattung`, `antragFristEnde` und `antragRechtzeitig` gelten daher nur für Baustellen im Inland, ohne dass das
   Modell einen Inlandsparameter führt (nur `kappung` hat ihn).
-* Der Entsendungsabschnitt (§§ 12a und 12b: mindestens 60 vH nach dem Entgelt nach dem LSD-BG).
+* Der Entsendungsabschnitt (§§ 12a und 12b) steht in `BSchEG/Entsendung.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
