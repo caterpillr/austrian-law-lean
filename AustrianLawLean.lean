@@ -2215,7 +2215,9 @@ import AustrianLawLean.GGG.TarifZivilprozess
 import AustrianLawLean.GGG.Uebergangsrecht
 import AustrianLawLean.GGG.Zahlungspflicht
 import AustrianLawLean.GKTG.Amtshandlungen
+import AustrianLawLean.GKTG.Sonderfaelle
 import AustrianLawLean.GKTG.Tarif
+import AustrianLawLean.GKTG.Zahlung
 import AustrianLawLean.GlBG.Beendigung
 import AustrianLawLean.GlBG.Belaestigung
 import AustrianLawLean.GlBG.Fristen
