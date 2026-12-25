@@ -162,7 +162,8 @@ Kalendermonat dieser Ausbildung“ (§ 5 Abs 3), nicht für jeden Monat der Frei
 * Das Einsatzmonatsgeld (§ 3 Abs 2, nicht für Grundwehrdiener), die Anerkennungsprämie (§ 4a, Ermessen), die Besoldung
   länger dienender Soldaten (§ 6), Milizprämie und Milizausbildungsvergütung (§§ 9a, 9b), die Hundertsätze der
   Dienstgradzulage (sie stehen in einer eigenen Verordnung, die hier nicht gelesen wurde; nur ihre Eurobeträge aus der
-  Feststellungsverordnung), Sachleistungen und Entschädigung (3., 4. und 6. Hauptstück).
+  Feststellungsverordnung), Entschädigung (6. Hauptstück). Die Sachleistungen und Leistungen bei Erkrankung (3. und 4. Hauptstück) stehen in
+  `HGG.Sachleistungen` und `HGG.Gesundheit`.
 * Wann jemand „in Betracht kommt“ (§ 5 Abs 2 und 3): eine Wertung der Behörde, im Modell `Wertung`.
 * Vorausgesetzt und nicht geprüft: der Anwendungsbereich (§ 1: Soldaten im Präsenz- oder Ausbildungsdienst) und § 2 Abs 1
   und 2 (Ansprüche nur für Zeiten, die in die Dienstzeit einzurechnen sind, mit Maßgaben etwa bei Desertion); die Beispiele
