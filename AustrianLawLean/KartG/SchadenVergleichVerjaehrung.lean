@@ -54,11 +54,11 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37g, 37h und 37i 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 37g bis 37i KartG, OGH RS0135537, RS0135538, 16 Ok 1/22s, 4 Ob 24/24v, LG für ZRS Wien 34 R 23/25x (Vergleich mit einem Beteiligten, Verjährung und Hemmung, Unterbrechung, Bindung an die Kartellentscheidung) | `kartg_vergleich_restanspruch`, `kartg_vergleich_haftung`, `kartg_vergleich_rueckersatz`, `kartg_vergleich_innehalten`, `kartg_verjaehrung_beginn`, `kartg_verjaehrung_zehn_jahre`, `kartg_verjaehrung_hemmung`, `kartg_verjaehrung_kronzeuge`, `kartg_verjaehrung_vergleich`, `kartg_verjaehrung_alter_schaden`, `kartg_bindung`
+-- Modultabelle: §§ 37g bis 37i KartG, OGH RS0135537, RS0135538, 16 Ok 1/22s, 4 Ob 24/24v, LG für ZRS Wien 34 R 23/25x (Vergleich mit einem Beteiligten, Verjährung und Hemmung, Unterbrechung, Bindung an die Kartellentscheidung) | `kartg_vergleich_restanspruch`, `kartg_vergleich_haftung`, `kartg_vergleich_rueckersatz`, `kartg_vergleich_innehalten`, `kartg_verjaehrung_beginn`, `kartg_verjaehrung_zehn_jahre`, `kartg_verjaehrung_hemmung`, `kartg_verjaehrung_zwei_hemmungen`, `kartg_verjaehrung_kronzeuge`, `kartg_verjaehrung_vergleich`, `kartg_verjaehrung_alter_schaden`, `kartg_verjaehrung_altes_recht_guenstiger`, `kartg_bindung`
 
 namespace AustrianLawLean.KartG.SchadenVergleichVerjaehrung
 
-open AustrianLawLean.Grundlagen (Datum Tag)
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
@@ -76,7 +76,7 @@ def restanspruchCent (schaden : KalenderTag) (schadenCent anteil : Nat) : Option
 
 /-- Das Beispiel der Erläuterungen: A verantwortet 50 %. X hat 200 Euro Schaden und vergleicht sich mit A um 80 Euro. Von B und C kann X noch 100 Euro verlangen, nicht 120. Zahlt A im Vergleich mehr, ändert das am Rest nichts. -/
 theorem kartg_vergleich_restanspruch :
-    restanspruchCent (kt 2020 5 4) 20000 50 = some 10000 ∧ 8000 + 10000 = 18000 ∧ restanspruchCent (kt 2016 12 27) 20000 100 = some 0 ∧ restanspruchCent (kt 2020 5 4) 20000 0 = some 20000 ∧ restanspruchCent (kt 2020 5 4) 20000 101 = none ∧ restanspruchCent (kt 2016 12 26) 20000 50 = none := by
+    restanspruchCent (kt 2020 5 4) 20000 50 = some 10000 ∧ restanspruchCent (kt 2016 12 27) 20000 100 = some 0 ∧ restanspruchCent (kt 2020 5 4) 20000 0 = some 20000 ∧ restanspruchCent (kt 2020 5 4) 20000 101 = none ∧ restanspruchCent (kt 2016 12 26) 20000 50 = none := by
   decide
 
 /-- § 37g Abs 2 Satz 2 und 3: Wie viel derjenige, der sich verglichen hat, dem Geschädigten noch schuldet. `uneinbringlichCent`: was bei den anderen nicht zu holen ist. `abbedungen`: Der Vergleich schließt diese Haftung aus.
@@ -160,13 +160,13 @@ structure Fall where
 
 /-- § 37h Abs 2 Schlussteil Satz 1 und Abs 3 Satz 2: Die Hemmung endet ein Jahr nach dem Ende des Verfahrens. Dauert sie bei der Klage noch an, reicht sie bis dahin.
     * @key p37h/abs2/z1, p37h/abs2/z2, p37h/abs2/schlussteil/satz1, p37h/abs3/satz1, p37h/abs3/satz2 -/
-def Hemmung.ende (h : Hemmung) (klage : KalenderTag) : Tag :=
+def Hemmung.ende (h : Hemmung) (klage : KalenderTag) : Nat :=
   match h.bis with
   | some b => (b.val.plusJahre 1).toTag
   | none => klage.val.toTag
 
 /-- Frist mit Hemmungen: das früheste und das späteste mögliche Ende nach den zwei Lesarten (siehe Auslegung), dazu der Tag, bis zu dem Hemmungen schon gezählt sind. Eine Hemmung, die erst nach dem Ablauf beginnt, wirkt nicht. -/
-def spanne (hs : List Hemmung) (beginn : Datum) (jahre : Nat) (klage : KalenderTag) : Tag × Tag × Tag :=
+def spanne (hs : List Hemmung) (beginn : Datum) (jahre : Nat) (klage : KalenderTag) : Nat × Nat × Nat :=
   hs.foldl (fun (frueh, spaet, gezaehlt) h =>
     let von := h.von.val.toTag
     let bis := h.ende klage
@@ -181,7 +181,7 @@ def Fall.inFristAb (f : Fall) (k : Fristkalender) (beginn : Option KalenderTag) 
     let start := if b.val.le e.val then e.val else b.val
     let hs := f.hemmungen.filter fun h => h.grund != .gegenAndereBeteiligte || f.fremderKundeGegenKronzeugen
     let (frueh, spaet, _) := spanne hs start jahre klage
-    if inFrist k (Datum.ofTag frueh) klage.val = .ja then .ja else if inFrist k (Datum.ofTag spaet) klage.val = .nein then .nein else .offen
+    if inFrist k (Grundlagen.Datum.ofTag frueh) klage.val = .ja then .ja else if inFrist k (Grundlagen.Datum.ofTag spaet) klage.val = .nein then .nein else .offen
   | _, _ => .ja
 
 /-- § 37h Abs 1 bis 3: Ist die Klage rechtzeitig? Beide Fristen müssen eingehalten sein: fünf Jahre ab Kenntnis und zehn Jahre ab dem Schaden. Gilt für Schäden ab 27. Dezember 2016 unmittelbar, für ältere nur über `verjaehrungAlterSchaden`.
@@ -207,7 +207,7 @@ theorem kartg_verjaehrung_zehn_jahre :
 /-- Ein Bußgeldverfahren vom 3. Juni 2019 bis 29. September 2023. -/
 def verfahren : Hemmung := ⟨.behoerdenverfahren, kt 2019 6 3, some (kt 2023 9 29)⟩
 
-/-- Läuft inzwischen ein Bußgeldverfahren, kann der Kunde jedenfalls bis ein Jahr nach dessen Ende klagen, hier bis Montag, 30. September 2024. Ob er danach noch Zeit hat, ist nicht geklärt; Ende 2028 ist es jedenfalls zu spät, wenn man die Hemmung anhängt aber erst 2029. Beginnt das Verfahren erst nach Ablauf der Frist, hilft es nicht. Dauert es noch an, ist die Klage rechtzeitig. -/
+/-- Läuft inzwischen ein Bußgeldverfahren, kann der Kunde jedenfalls bis ein Jahr nach dessen Ende klagen, hier bis Montag, 30. September 2024. Ob er danach noch Zeit hat, ist nicht geklärt: Hängt man die Hemmung an, reicht die Frist bis 8. Juni 2029. Beginnt das Verfahren erst nach Ablauf der Frist, hilft es nicht. Dauert es noch an, ist die Klage rechtzeitig. -/
 theorem kartg_verjaehrung_hemmung :
     { kunde with hemmungen := [verfahren] }.rechtzeitig (argKalender .nein) (kt 2024 9 30) = .ja ∧ { kunde with hemmungen := [verfahren] }.rechtzeitig (argKalender .nein) (kt 2024 10 1) = .offen ∧ { kunde with hemmungen := [verfahren] }.rechtzeitig (argKalender .nein) (kt 2029 6 7) = .offen ∧ { kunde with hemmungen := [verfahren] }.rechtzeitig (argKalender .nein) (kt 2029 6 11) = .nein ∧
     { kunde with hemmungen := [⟨.untersuchung, kt 2024 2 12, some (kt 2024 6 3)⟩] }.rechtzeitig (argKalender .nein) (kt 2024 7 1) = .nein ∧ { kunde with hemmungen := [⟨.untersuchung, kt 2023 6 5, none⟩] }.rechtzeitig (argKalender .nein) (kt 2027 6 7) = .ja := by
