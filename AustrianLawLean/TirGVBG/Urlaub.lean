@@ -6,6 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
+Vertraglich Abweichendes (§ 101; günstigere Altvertragsregelungen nach § 157 Abs 2) ist nicht modelliert.
+
 Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20000488), Gesamtfassung vom
 25. Dezember 2026. Gilt für Gemeinden außer der Stadt Innsbruck und für Gemeindeverbände. Für pädagogische Fachkräfte,
 Assistenz-, Schulassistenz- und Freizeitpädagogik-Kräfte gelten die §§ 73 bis 81 mit Abweichungen (§§ 104, 111, 113, 114),
@@ -69,6 +71,7 @@ Dienstverhältnisse ab 2022, § 78 ab 2014, § 79 ab dem Urlaubsjahr 2012; die V
 * **Kürzung nach Abs 3:** nach Kalendertagen des Urlaubsjahres.
 * **Art. 12 Abs 2 der Novelle 2026:** Dass die dort genannte Bestimmung (Art. 4 Z 13 der Novelle) die Ergänzung des § 74 Abs 3
   ist, ist aus dem Zusammenhang geschlossen; der Wortlaut der Novelle wurde nicht gelesen.
+* **Geburt am 1. Jänner:** Das 43. Lebensjahr ist dann am 31. Dezember des Vorjahres vollendet.
 * **§ 75:** Die Erhöhung auf 32 und 40 Stunden setzt die Voraussetzungen des Abs 1 voraus; die Blindheit braucht sie nicht.
 
 ## Spannungen
@@ -130,17 +133,17 @@ def behindertenErhoehung (voraussetzung : Bool) (mde : Nat) (blind : Bool) : Nat
   else if 30 ≤ mde then 32
   else 16
 
-/-- §§ 74 Abs 1, 75: jährliches Ausmaß in Stunden. `none` für Urlaubsjahre vor 2025. Für §-75-Stunden gilt die Fassung ab
-2020. Der Altfall nach § 150 ist `altfall`. -/
-def jahresausmass (jahr : Nat) (geburt : Datum) (erhoehung : Nat) : Option Nat :=
-  if jahr < 2025 then none
-  else some ((if jahrMit240 geburt ≤ jahr then 240 else 200) + erhoehung)
-
 /-- § 150: Gilt für ein Dienstverhältnis das alte Urlaubsrecht des § 55 LVBG? `altAnspruch`: Nach dem alten Recht gebührten die
-240 Stunden schon vor Vollendung des 43. Lebensjahres. `ja` heißt: weiter anzuwenden, das Ausmaß rechnet `jahresausmass`
-dann nicht. -/
+240 Stunden schon vor Vollendung des 43. Lebensjahres. `ja` heißt: weiter anzuwenden. -/
 def altfall (beginn : Datum) (altAnspruch : Wertung) : Wertung :=
   if Datum.lt beginn ⟨2007, 1, 1⟩ then altAnspruch else .nein
+
+/-- §§ 74 Abs 1, 75: jährliches Ausmaß in Stunden. `alt` ist `altfall` (§ 150): Nur wenn er feststehend nicht vorliegt, rechnet
+diese Funktion (das alte Recht ist nicht gelesen). `none` für Urlaubsjahre vor 2025. Für §-75-Stunden gilt die Fassung ab
+2020. -/
+def jahresausmass (jahr : Nat) (geburt : Datum) (erhoehung : Nat) (alt : Wertung) : Option Nat :=
+  if jahr < 2025 ∨ alt ≠ .nein then none
+  else some ((if jahrMit240 geburt ≤ jahr then 240 else 200) + erhoehung)
 
 /-- § 74 Abs 2 mit Abs 4: Ausmaß im Eintrittsjahr für `monate` begonnene Monate (höchstens zwölf), auf ganze Stunden
 aufgerundet. `sechsMonate`: ununterbrochen mindestens sechs Monate im Kalenderjahr. -/
@@ -150,9 +153,9 @@ def anteil (jahresStunden monate : Nat) (sechsMonate : Bool) : Nat :=
 /-- § 74 Abs 2: ununterbrochen mindestens sechs Monate vom Beginn bis zum letzten Tag `ende` im Kalenderjahr. -/
 def sechsMonateImJahr (beginn ende : Datum) : Bool := Datum.le (Datum.plusMonate beginn 6) (Datum.folgetag ende)
 
-/-- § 74 Abs 2: Eintrittsjahr, wenn das Dienstverhältnis über den 31. Dezember läuft. -/
+/-- § 74 Abs 2: Eintrittsjahr, wenn das Dienstverhältnis über den 31. Dezember läuft (Beginn ab 2025, also kein Altfall). -/
 def eintrittsjahr (beginn geburt : Datum) (erhoehung : Nat) : Option Nat :=
-  (jahresausmass beginn.jahr geburt erhoehung).map
+  (jahresausmass beginn.jahr geburt erhoehung (altfall beginn .nein)).map
     (anteil · (13 - beginn.monat) (sechsMonateImJahr beginn ⟨beginn.jahr, 12, 31⟩))
 
 /-- § 74 Abs 3 mit Art. 12 Abs 2 LGBl. Nr. 66/2026: Zählen Zeiten mit voll bezogener Alterspension im Urlaubsjahr `jahr` als
@@ -168,10 +171,12 @@ def gekuerzt (jahresStunden tage jahrestage : Nat) : Nat :=
 /-- § 74 Abs 5 mit Abs 4: Ausmaß nach dem durchschnittlichen Beschäftigungsausmaß in vom Hundert, aufgerundet. -/
 def nachBeschaeftigung (vollStunden durchschnittProzent : Nat) : Nat := (vollStunden * durchschnittProzent + 99) / 100
 
-/-- § 76 Abs 2: Höchstverbrauch in den ersten sechs Monaten, nach `begonnen` begonnenen Monaten (Zähler, Nenner). `none` für
-Dienstverhältnisse, die vor 2022 begonnen haben. -/
-def hoechstverbrauch (beginn : Datum) (jahresStunden begonnen : Nat) : Option (Nat × Nat) :=
-  if Datum.lt beginn ⟨2022, 1, 1⟩ then none else some (jahresStunden * min begonnen 6, 12)
+/-- § 76 Abs 2: Höchstverbrauch nach `begonnen` begonnenen Monaten als (Zähler, Nenner); `some none`: nach den ersten sechs
+Monaten beschränkt Abs 2 nicht. `none` für Dienstverhältnisse, die vor 2022 begonnen haben. -/
+def hoechstverbrauch (beginn : Datum) (jahresStunden begonnen : Nat) : Option (Option (Nat × Nat)) :=
+  if Datum.lt beginn ⟨2022, 1, 1⟩ then none
+  else if 6 < begonnen then some none
+  else some (some (jahresStunden * begonnen, 12))
 
 /-- § 78 Abs 1 bis 3: Werden die Stunden mit Dienstunfähigkeit nicht angerechnet? `krankTage` Kalendertage Erkrankung,
 `schuldhaft` (vorsätzlich oder grob fahrlässig herbeigeführt), `meldungUndNachweis` nach Abs 2 erfüllt,
@@ -211,9 +216,9 @@ def verfallen (jahr : Nat) (verhindert : Bool) (karenzTage : Nat) (mindesturlaub
 /-- Grenze beidseitig (§ 74 Abs 1): Wer am 31. Dezember 1983 geboren ist, hat 240 Stunden schon 2026; wer am 2. Jänner 1984
 geboren ist, erst 2027; bei Geburt am 1. Jänner 1984 liegt die Vollendung am 31. Dezember 2026, also 240 schon 2026. -/
 theorem tir_urlaub_grenze :
-    jahresausmass 2026 ⟨1983, 12, 31⟩ 0 = some 240 ∧ jahresausmass 2026 ⟨1984, 1, 2⟩ 0 = some 200 ∧
-    jahresausmass 2027 ⟨1984, 1, 2⟩ 0 = some 240 ∧ jahresausmass 2026 ⟨1984, 1, 1⟩ 0 = some 240 ∧
-    jahresausmass 2024 ⟨1960, 1, 1⟩ 0 = none := by
+    jahresausmass 2026 ⟨1983, 12, 31⟩ 0 .nein = some 240 ∧ jahresausmass 2026 ⟨1984, 1, 2⟩ 0 .nein = some 200 ∧
+    jahresausmass 2027 ⟨1984, 1, 2⟩ 0 .nein = some 240 ∧ jahresausmass 2026 ⟨1984, 1, 1⟩ 0 .nein = some 240 ∧
+    jahresausmass 2024 ⟨1960, 1, 1⟩ 0 .nein = none := by
   decide
 
 /-- Grenze beidseitig (§ 75): 29 v. H. ergeben 16 Stunden, 30 v. H. 32, 49 v. H. 32, 50 v. H. 40; ohne Voraussetzung nichts,
@@ -255,11 +260,13 @@ theorem tir_alterspension_uebergang :
 
 /-- Beispiel (§ 74 Abs 5 und § 76 Abs 2): 200 Stunden bei 60 v. H. sind 120; nach drei begonnenen Monaten dürfen 50 Stunden
 verbraucht werden. -/
-example : nachBeschaeftigung 200 60 = 120 ∧ hoechstverbrauch ⟨2027, 1, 1⟩ 200 3 = some (600, 12) ∧
+example : nachBeschaeftigung 200 60 = 120 ∧ hoechstverbrauch ⟨2027, 1, 1⟩ 200 3 = some (some (600, 12)) ∧
+    hoechstverbrauch ⟨2027, 1, 1⟩ 200 7 = some none ∧
     hoechstverbrauch ⟨2021, 12, 31⟩ 200 3 = none := by decide
 
-/-- § 150: Altfall nur vor 2007. -/
-example : altfall ⟨2006, 12, 31⟩ .ja = .ja ∧ altfall ⟨2007, 1, 1⟩ .ja = .nein := by decide
+/-- § 150: Altfall nur vor 2007; im Altfall oder solange er offen ist, rechnet `jahresausmass` nicht. -/
+example : altfall ⟨2006, 12, 31⟩ .ja = .ja ∧ altfall ⟨2007, 1, 1⟩ .ja = .nein ∧
+    jahresausmass 2027 ⟨1970, 1, 2⟩ 0 .ja = none ∧ jahresausmass 2027 ⟨1970, 1, 2⟩ 0 .offen = none := by decide
 
 /-- Grenze beidseitig (§ 78 Abs 1): drei Tage zählen an, vier nicht; ohne Meldung oder mit ursächlicher Erwerbstätigkeit
 keine Gutschrift. -/

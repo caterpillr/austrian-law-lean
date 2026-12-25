@@ -31,7 +31,7 @@ Dienstverhältnis endet. Endet es dann trotzdem am Ablauftag?
     zumutbare andere Aufgabe möglich war, Sie den Dienst nicht wieder antreten und keine Verlängerung vereinbart wird).
     Beispiel: Ablauf 29. Februar 2028, Verständigung am 10. Jänner 2028, Ende am 10. April 2028. -/
 theorem frage_tir_spaete_verstaendigung :
-    endeAbs8 ⟨2028, 2, 29⟩ false false .ja .nein (some ⟨2028, 1, 10⟩) none = .nachVerstaendigung ⟨2028, 4, 10⟩ := by
+    endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein (some ⟨2028, 1, 10⟩) .nichtBeguenstigt = .nachVerstaendigung ⟨2028, 4, 10⟩ := by
   decide +kernel
 
 /-! ## Urlaub -/
@@ -41,7 +41,7 @@ open AustrianLawLean.TirGVBG.Urlaub in
     **Antwort:** Ja. Es zählt das Kalenderjahr, in dem das 43. Lebensjahr vollendet wird, auch wenn das erst im Dezember ist
     (Vollzeit, Dienstverhältnis das ganze Jahr, kein Altfall nach § 150). -/
 theorem frage_tir_urlaub_dezember :
-    jahresausmass 2027 ⟨1984, 12, 20⟩ 0 = some 240 := by
+    jahresausmass 2027 ⟨1984, 12, 20⟩ 0 .nein = some 240 := by
   decide
 
 open AustrianLawLean.TirGVBG.Urlaub in
@@ -65,12 +65,12 @@ theorem frage_tir_austritt :
   decide
 
 open AustrianLawLean.TirGVBG.Ende in
-/-- **Frage:** Ihr Dienstverhältnis hat im Jahr 2000 begonnen, und Sie kündigen 2027 selbst, ohne Kind, Heirat, Karenz,
+/-- **Frage:** Ihr Dienstverhältnis hat im Jahr 2000 begonnen, und Sie kündigen 2027 selbst, ohne Kind, Heirat oder eingetragene Partnerschaft, Karenz,
 Teilzeit nach Mutterschutz oder Elternkarenzrecht, Pension und ohne das Alter nach § 151 Abs 5 erreicht zu haben. Bekommen
 Sie eine Abfertigung?
     **Antwort:** Nein. -/
 theorem frage_tir_abfertigung_eigenkuendigung :
-    abfertigungDemGrunde ⟨2027, 3, 31⟩ ⟨2000, 1, 1⟩ 326 .kuendigungDienstnehmer .nein false false = some .nein := by
+    abfertigungDemGrunde ⟨2027, 3, 31⟩ ⟨2000, 1, 1⟩ 326 .kuendigungDienstnehmer .nein false false false = some .nein := by
   decide
 
 open AustrianLawLean.TirGVBG.Ende in
@@ -79,7 +79,7 @@ G-VBG?
     **Antwort:** Nein. Für Dienstverhältnisse, die ab dem 1. Juli 2003 begonnen haben, gilt das BMSVG (Betriebliche
     Vorsorgekasse); § 151 ist dafür nicht anzuwenden (das Modell gibt `none`). -/
 theorem frage_tir_abfertigung_neu :
-    abfertigungDemGrunde ⟨2027, 3, 31⟩ ⟨2010, 1, 1⟩ 200 (.entlassung false) .nein false false = none := by
+    abfertigungDemGrunde ⟨2027, 3, 31⟩ ⟨2010, 1, 1⟩ 200 (.entlassung false) .nein false false false = none := by
   decide
 
 end AustrianLawLean.Fragen.GemeindeBediensteteTirol

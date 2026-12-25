@@ -26,10 +26,13 @@ für weitere 15 Kalendertage in halber Höhe.“ Abs 8: Hat eine Verhinderung �
 mit dem Ablauf dieser Frist, es sei denn, dass vorher seine Fortsetzung vereinbart wurde.“ Zu verständigen ist
 „spätestens drei Monate vor dem Ablauf der Frist“; bei späterer Verständigung „endet das Dienstverhältnis drei Monate nach
 dieser Verständigung, sofern der Vertragsbedienstete bis dahin den Dienst nicht wieder angetreten hat und vor dem Ablauf
-dieser Frist auch keine Verlängerung des Dienstverhältnisses vereinbart worden ist.“
+dieser Frist auch keine Verlängerung des Dienstverhältnisses vereinbart worden ist.“ Satz 2 rechnet jede Verhinderung binnen sechs Monaten nach dem
+Wiederantritt zur Jahresfrist (anders als Abs 5 nicht nur dieselbe Ursache).
 
 **Frühere Fassung (LTI40032257, bis 31. Dezember 2013):** Krankheit erst „frühestens 14 Kalendertage nach dem Antritt des
 Dienstes“; Abs 7 erst „nach wenigstens einmonatiger Dienstleistung“.
+
+Vertraglich Abweichendes (§ 101; günstigere Altvertragsregelungen nach § 157 Abs 2) ist nicht modelliert.
 
 **§ 71 G-VBG (LTI40032258).** Während eines Beschäftigungsverbots gebühren „keine Bezüge, wenn die laufenden Barleistungen des
 Sozialversicherungsträgers für diese Zeit die Höhe der vollen Bezüge erreichen. Ist dies nicht der Fall, so gebührt ihnen
@@ -145,6 +148,8 @@ inductive Hoehe where
   | keine
   /-- Der Dienstgeber kann über die Zeiträume hinaus gewähren (Abs 6, Ermessen). -/
   | ermessen
+  /-- Eine Voraussetzung ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 70 Abs 1, 3, 4 und 6: Bezug am `n`-ten angerechneten Tag (`n` ab 1) bei einem Anspruch von `tage` Tagen. `beendet`: das
@@ -162,15 +167,16 @@ def fortsetzung (beginn wiederantritt : Datum) (krankheit desselbenUnfalls : Boo
   if Datum.lt beginn geltungsbeginn then none
   else some ((krankheit || desselbenUnfalls) && Datum.le beginn (Datum.plusMonate wiederantritt 6))
 
-/-- § 70 Abs 7: Bezug am `n`-ten Tag einer Verhinderung durch einen anderen wichtigen, die Person betreffenden Grund ohne
-Verschulden. `dienstMonate`: volle Monate der Dienstleistung davor (vor 2014 mindestens einer). `none` vor 2012. -/
-def andererGrund (stichtag : Datum) (dienstMonate n : Nat) : Option Hoehe :=
+/-- § 70 Abs 7: Bezug am `n`-ten Tag einer Verhinderung durch einen anderen Grund. `wichtig`: ein wichtiger, die Person
+betreffender Grund; `verschuldet`: ein Verschulden trifft die Person. `dienstMonate`: volle Monate der Dienstleistung davor
+(vor 2014 mindestens einer). Feststehende Ausschlüsse stehen vor den offenen Wertungen. `none` vor 2012. -/
+def andererGrund (stichtag : Datum) (dienstMonate n : Nat) (wichtig verschuldet : Wertung) : Option Hoehe :=
   if Datum.lt stichtag geltungsbeginn then none
   else some <|
-    if Datum.lt stichtag fassung2014 = true ∧ dienstMonate < 1 then .keine
+    if (Datum.lt stichtag fassung2014 = true ∧ dienstMonate < 1) ∨ 30 < n ∨ wichtig = .nein ∨ verschuldet = .ja then .keine
+    else if wichtig = .offen ∨ verschuldet = .offen then .offen
     else if n ≤ 15 then .voll
-    else if n ≤ 30 then .halb
-    else .keine
+    else .halb
 
 /-- § 70 Abs 8 Satz 1: letzter Tag der einjährigen Dienstverhinderung bei ununterbrochener Verhinderung ab `beginn`. -/
 def jahresablauf (beginn : Datum) : Datum := Datum.vortag (Datum.plusJahre beginn 1)
@@ -201,25 +207,37 @@ inductive EndeAbs8 where
   | offen
   deriving DecidableEq, Repr
 
+/-- § 8a BEinstG (laut 9 ObA 12/24s): Stand beim Behindertenausschuss. -/
+inductive Behindert where
+  /-- Kein begünstigter Behinderter. -/
+  | nichtBeguenstigt
+  /-- Begünstigt behindert, die Verständigung langte am `tag` beim Behindertenausschuss ein. -/
+  | verstaendigt (tag : Datum)
+  /-- Begünstigt behindert, der Ausschuss wurde nicht verständigt. -/
+  | nichtVerstaendigt
+  deriving DecidableEq, Repr
+
 /-- § 70 Abs 8 mit OGH 9 ObA 12/24s und § 8a BEinstG (laut der Entscheidung). `ablauf`: letzter Tag der einjährigen
-Verhinderung. `fortsetzungVereinbart`: Die Fortsetzung wurde vor dem Ende vereinbart. `wiederAngetreten`: Der Dienst wurde
-vor dem Ende wieder angetreten. `dienstunfaehig` und `ersatzarbeit` (ein zumutbarer Ersatzarbeitsplatz ist tatsächlich
-vorhanden und wurde nicht angeboten) sind Wertungen. `verstaendigung`: Tag der nachweislichen Verständigung (`none`: noch keine,
-dann endet das Verhältnis nach dieser Bestimmung noch nicht). `ausschuss`: bei begünstigten Behinderten der Tag, an dem die
-Verständigung beim Behindertenausschuss einlangte (`none`: nicht begünstigt behindert). Feststehende Ausschlüsse stehen vor den
-Wertungen; die Folge verspäteter Verständigung ist zugleich die frühestmögliche nach § 8a BEinstG. -/
-def endeAbs8 (ablauf : Datum) (fortsetzungVereinbart wiederAngetreten : Bool) (dienstunfaehig ersatzarbeit : Wertung)
-    (verstaendigung : Option Datum) (ausschuss : Option Datum) : EndeAbs8 :=
-  if fortsetzungVereinbart ∨ wiederAngetreten ∨ dienstunfaehig = .nein ∨ ersatzarbeit = .ja then .keines
+Verhinderung. `krankheitOderUnfall`: die Verhinderung beruht auf Unfall oder Krankheit (bei einem Grund nach Abs 7 gelten die
+beiden folgenden Voraussetzungen der Entscheidung nicht). `dienstunfaehig` und `ersatzarbeit` (ein zumutbarer
+Ersatzarbeitsplatz ist tatsächlich vorhanden, wurde nicht angeboten, und bei ihm wäre kein Krankenstand angefallen) sind
+Wertungen. `fortsetzungVereinbart`, `wiederAngetreten`: vor dem Ende. `verstaendigung`: Tag der nachweislichen Verständigung
+(`none`: noch keine, dann kein Ende). `behindert`: siehe `Behindert`; ohne Verständigung des Ausschusses wird das Ende nicht
+wirksam. Ein Ergebnis `mitAblauf` oder `nachVerstaendigung` trägt den gegebenenfalls nach § 8a BEinstG späteren Tag. -/
+def endeAbs8 (ablauf : Datum) (krankheitOderUnfall fortsetzungVereinbart wiederAngetreten : Bool)
+    (dienstunfaehig ersatzarbeit : Wertung) (verstaendigung : Option Datum) (behindert : Behindert) : EndeAbs8 :=
+  let unfaehig : Wertung := if krankheitOderUnfall then dienstunfaehig else .ja
+  let ersatz : Wertung := if krankheitOderUnfall then ersatzarbeit else .nein
+  if fortsetzungVereinbart ∨ wiederAngetreten ∨ unfaehig = .nein ∨ ersatz = .ja ∨ behindert = .nichtVerstaendigt then .keines
   else match verstaendigung with
     | none => .keines
     | some v =>
-      if dienstunfaehig = .offen ∨ ersatzarbeit = .offen then .offen
+      if unfaehig = .offen ∨ ersatz = .offen then .offen
       else
         let fruehestens : Datum → Datum := fun t =>
-          match ausschuss with
-          | none => t
-          | some a => if Datum.lt t (Datum.plusMonate a 3) then Datum.plusMonate a 3 else t
+          match behindert with
+          | .verstaendigt a => if Datum.lt t (Datum.plusMonate a 3) then Datum.plusMonate a 3 else t
+          | _ => t
         match verstaendigungRechtzeitig ablauf v with
         | .ja => .mitAblauf (fruehestens ablauf)
         | .offen => .offen
@@ -281,35 +299,44 @@ theorem tir_fortsetzung_grenze :
 
 /-- Grenze beidseitig (§ 70 Abs 7): Tag 15 voll, 16 halb, 30 halb, 31 nichts; vor 2014 ohne einen Monat Dienst nichts. -/
 theorem tir_anderer_grund_grenzen :
-    andererGrund ⟨2027, 1, 1⟩ 0 15 = some .voll ∧ andererGrund ⟨2027, 1, 1⟩ 0 16 = some .halb ∧
-    andererGrund ⟨2027, 1, 1⟩ 0 30 = some .halb ∧ andererGrund ⟨2027, 1, 1⟩ 0 31 = some .keine ∧
-    andererGrund ⟨2013, 1, 1⟩ 0 1 = some .keine ∧ andererGrund ⟨2013, 1, 1⟩ 1 1 = some .voll := by
+    andererGrund ⟨2027, 1, 1⟩ 0 15 .ja .nein = some .voll ∧ andererGrund ⟨2027, 1, 1⟩ 0 16 .ja .nein = some .halb ∧
+    andererGrund ⟨2027, 1, 1⟩ 0 30 .ja .nein = some .halb ∧ andererGrund ⟨2027, 1, 1⟩ 0 31 .offen .nein = some .keine ∧
+    andererGrund ⟨2027, 1, 1⟩ 0 1 .offen .nein = some .offen ∧ andererGrund ⟨2027, 1, 1⟩ 0 1 .offen .ja = some .keine ∧
+    andererGrund ⟨2013, 1, 1⟩ 0 1 .ja .nein = some .keine ∧ andererGrund ⟨2013, 1, 1⟩ 1 1 .ja .nein = some .voll := by
   decide
 
 /-- § 70 Abs 8: Verhinderung ab 1. März 2027, Ablauf am 29. Februar 2028. Verständigung am 30. November 2027 rechtzeitig:
 Ende mit Ablauf. Verständigung am 10. Jänner 2028: Ende am 10. April 2028. Ohne Verständigung kein Ende. -/
 theorem tir_jahr_ende :
     jahresablauf ⟨2027, 3, 1⟩ = ⟨2028, 2, 29⟩ ∧
-    endeAbs8 ⟨2028, 2, 29⟩ false false .ja .nein (some ⟨2027, 11, 29⟩) none = .mitAblauf ⟨2028, 2, 29⟩ ∧
-    endeAbs8 ⟨2028, 2, 29⟩ false false .ja .nein (some ⟨2028, 1, 10⟩) none = .nachVerstaendigung ⟨2028, 4, 10⟩ ∧
-    endeAbs8 ⟨2028, 2, 29⟩ false false .ja .nein none none = .keines := by
+    endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein (some ⟨2027, 11, 29⟩) .nichtBeguenstigt = .mitAblauf ⟨2028, 2, 29⟩ ∧
+    endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein (some ⟨2028, 1, 10⟩) .nichtBeguenstigt = .nachVerstaendigung ⟨2028, 4, 10⟩ ∧
+    endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein none .nichtBeguenstigt = .keines := by
   decide +kernel
 
-/-- § 70 Abs 8: Wer wieder angetreten ist, die Fortsetzung vereinbart hat, nicht dienstunfähig ist oder dem ein zumutbarer
-Ersatzarbeitsplatz zu Unrecht nicht angeboten wurde, scheidet nicht aus, auch wenn die übrigen Wertungen offen sind. -/
-theorem tir_kein_ende (ablauf : Datum) (d e : Wertung) (v a : Option Datum) :
-    endeAbs8 ablauf true false d e v a = .keines ∧ endeAbs8 ablauf false true d e v a = .keines ∧
-    endeAbs8 ablauf false false .nein e v a = .keines ∧ endeAbs8 ablauf false false d .ja v a = .keines := by
+/-- § 70 Abs 8: Wer wieder angetreten ist, die Fortsetzung vereinbart hat, bei Unfall oder Krankheit nicht dienstunfähig ist oder
+dem ein zumutbarer Ersatzarbeitsplatz zu Unrecht nicht angeboten wurde, scheidet nicht aus, auch wenn die übrigen Wertungen
+offen sind. -/
+theorem tir_kein_ende (ablauf : Datum) (d e : Wertung) (v : Option Datum) (b : Behindert) :
+    endeAbs8 ablauf true true false d e v b = .keines ∧ endeAbs8 ablauf true false true d e v b = .keines ∧
+    endeAbs8 ablauf true false false .nein e v b = .keines ∧ endeAbs8 ablauf true false false d .ja v b = .keines := by
   simp [endeAbs8]
 
 /-- Beispiel: Anwendung auf den Ablauf 29. Februar 2028. -/
-example : endeAbs8 ⟨2028, 2, 29⟩ false false .offen .ja (some ⟨2027, 11, 1⟩) none = .keines :=
-  (tir_kein_ende ⟨2028, 2, 29⟩ .offen .offen (some ⟨2027, 11, 1⟩) none).2.2.2
+example : endeAbs8 ⟨2028, 2, 29⟩ true false false .offen .ja (some ⟨2027, 11, 1⟩) .nichtBeguenstigt = .keines :=
+  (tir_kein_ende ⟨2028, 2, 29⟩ .offen .offen (some ⟨2027, 11, 1⟩) .nichtBeguenstigt).2.2.2
+
+/-- Bei einem Grund nach Abs 7 spielen Dienstunfähigkeit und Ersatzarbeit keine Rolle; ohne Verständigung des
+Behindertenausschusses kein Ende. -/
+theorem tir_abs7_und_ausschuss :
+    endeAbs8 ⟨2028, 2, 29⟩ false false false .nein .ja (some ⟨2027, 11, 29⟩) .nichtBeguenstigt = .mitAblauf ⟨2028, 2, 29⟩ ∧
+    endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein (some ⟨2027, 11, 29⟩) .nichtVerstaendigt = .keines := by
+  decide +kernel
 
 /-- § 8a BEinstG (laut 9 ObA 12/24s): Der Behindertenausschuss wird erst am 15. Februar 2028 verständigt, das Ende tritt
 frühestens am 15. Mai 2028 ein. -/
 theorem tir_behindertenausschuss :
-    endeAbs8 ⟨2028, 2, 29⟩ false false .ja .nein (some ⟨2027, 11, 29⟩) (some ⟨2028, 2, 15⟩) =
+    endeAbs8 ⟨2028, 2, 29⟩ true false false .ja .nein (some ⟨2027, 11, 29⟩) (.verstaendigt ⟨2028, 2, 15⟩) =
       .mitAblauf ⟨2028, 5, 15⟩ := by
   decide +kernel
 

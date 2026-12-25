@@ -28,8 +28,11 @@ den Bestimmungen des § 94 ausgesprochene Kündigung ist rechtsunwirksam. Eine e
 Entlassung gilt als Kündigung, wenn der angeführte Auflösungsgrund einen Kündigungsgrund im Sinn des § 94 Abs. 2 bildet. Liegt
 auch kein Kündigungsgrund vor, so ist die Entlassung rechtsunwirksam.“
 
+**Sonderverträge:** Vertraglich Abweichendes (§ 101; für Altverträge günstigere Regelungen nach § 157 Abs 2) geht vor und ist
+nicht modelliert.
+
 **§ 94 Abs 2 lit g bis i G-VBG (LTI40049691, in Kraft seit 18. November 2023; ebenso LTI40049117 davor).** lit g: Änderung des
-Arbeitsumfanges oder der Organisation, wenn eine Weiterverwendung nicht möglich ist, „es sei denn, dass das Dienstverhältnis
+Arbeitsumfanges, der Organisation des Dienstes oder der Arbeitsbedingungen, wenn eine Weiterverwendung nicht möglich ist, „es sei denn, dass das Dienstverhältnis
 des Vertragsbediensteten durch die Kündigung in einem Zeitpunkt enden würde, in dem er das 50. Lebensjahr vollendet und das
 Dienstverhältnis bereits zehn Jahre gedauert hat“.
 
@@ -45,14 +48,18 @@ Eheschließung, Geburt, Annahme oder Pflegeübernahme (Kind unter zwei Jahren), 
 Karenzurlaubes“ oder während einer Teilzeit nach MSchG, TirMSchG oder EKUG. Abs 4: nicht, wenn „im Zeitpunkt des Ausscheidens
 ein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft besteht.“ Abs 5: auch bei Kündigung oder einvernehmlicher
 Auflösung, wenn das Verhältnis „mindestens drei Jahre ununterbrochen gedauert hat“ und das 65. (Männer) bzw. 60. (Frauen)
-Lebensjahr vollendet ist, oder wegen einer Pension aus der gesetzlichen Pensionsversicherung. Abs 6: „3 Jahren das Zweifache,
+Lebensjahr vollendet ist (lit a), oder wegen der „Inanspruchnahme einer Pension aus einer gesetzlichen Pensionsversicherung durch
+den Vertragsbediensteten“ (lit b). **§ 7:** Für eingetragene Partner gelten § 151 Abs 3 (außer lit b Z 2) und Abs 4 bis 11
+sinngemäß; die Begründung der Partnerschaft steht also der Eheschließung gleich. Abs 6: „3 Jahren das Zweifache,
 5 Jahren das Dreifache, 10 Jahren das Vierfache, 15 Jahren das Sechsfache, 20 Jahren das Neunfache, 25 Jahren das Zwölffache“.
 Abs 12: Beim Tod statt der Abfertigung ein Sterbekostenbeitrag, „Dieser beträgt die Hälfte der Abfertigung.“
 
 ## Geltungsbeginn
 
 Die Funktionen nehmen das Ende des Dienstverhältnisses bzw. den Zugang als `stichtag`: § 151 ab dem 1. Jänner 2026 (die
-Vorgängerbestimmung wurde nicht gelesen), § 81 ab dem 1. Jänner 2022 (frühere Fassungen nicht gelesen), § 94 und § 95 ab 2012.
+Vorgängerbestimmung wurde nicht gelesen), § 81 ab dem 1. Jänner 2022 (frühere Fassungen nicht gelesen). § 93 Abs 3, § 94
+Abs 2 lit g bis i und § 95 Abs 2 haben keinen `stichtag`: Die gelesenen Fassungen (seit 2012 bzw. 2023) stimmen in diesen
+Teilen überein.
 
 ## Lesarten
 
@@ -61,6 +68,10 @@ Vorgängerbestimmung wurde nicht gelesen), § 81 ab dem 1. Jänner 2022 (früher
 * **Unter drei Jahren:** Abs 6 nennt keine Höhe; das Modell gibt für die Abfertigung dem Grunde nach `nein`.
 * **§ 95 Abs 2, Wochenfrist:** „mit dem Ablauf einer Woche“ kann das Ende der Frist selbst oder das Ende der Kalenderwoche
   meinen; die Funktion gibt beide Tage.
+* **§ 151 Abs 5:** Abs 5 steht „abweichend vom Abs. 2“. Ob er auch eine Kündigung durch den Dienstgeber nach § 94 Abs 2
+  lit a, c oder f überwindet (lit b nennt nur die Pension „durch den Vertragsbediensteten“) und ob lit a (Alter) eine
+  einvernehmliche Auflösung ohne Vereinbarung überwindet (Abs 2 lit g nennt nur Abs 5 lit b), ist offen; das Modell gibt
+  `offen`.
 * **§ 94 Abs 2 lit g, Alter 50:** Vollendet ist das 50. Lebensjahr ab dem Tag vor dem 50. Geburtstag.
 
 ## Spannungen
@@ -78,18 +89,29 @@ Charta stehen dem Verlust der Urlaubsersatzleistung bei unberechtigtem vorzeitig
 
 **Modell:** Vor dem 1. August 2022 gibt `ersatzJahr` für diesen Austritt `unionsrechtOffen`; danach den Anteil.
 
+### Erlöschen der Ansprüche beim Amtsverlust
+**Art:** Unionsrecht
+
+**Wortlaut:** § 96 Abs 3 G-VBG: „Ansprüche des Vertragsbediensteten, die mit der Beendigung des Dienstverhältnisses entstehen,
+gelten als erloschen.“ (Abs 4: ebenso beim Verlust der Staatsbürgerschaft oder des Zugangs zum Arbeitsmarkt.)
+
+**Rechtsprechung:** EuGH C-233/20 (job-medium), ECLI:EU:C:2021:960, zum Verlust der Urlaubsersatzleistung; die Übertragung auf
+§ 96 ist **Anwendung**.
+
+**Modell:** `ersatzJahr` und `ersatzVorjahr` geben für `.verlust` `unionsrechtOffen` bzw. `offen`.
+
 ## Rechtsprechung
 
 Abfrage (RIS, 25. 12. 2026), Entscheidungstexte der Justiz zu ‚G-VBG 2012‘ und ‚Gemeinde-Vertragsbedienstetengesetz 2012‘.
 OGH 23. März 2023, 9 ObA 5/23k (ECLI:AT:OGH0002:2023:009OBA00005.23K.0323.000), zu § 81: Eine Assistenzkraft mit Ferien bekam
 bei Ausscheiden im Laufe des Jahres keine zusätzliche Ersatzleistung für die Ferienzeit; die Entscheidung sieht darin keinen
-Verstoß gegen Art. 31 Abs 2 GRC und Art. 7 der Richtlinie. Zu § 151 und zu § 94 Abs 2 lit g bis i nichts gefunden.
+Verstoß gegen Art. 31 Abs 2 GRC und Art. 7 der Richtlinie. OGH 27. Mai 2020, 8 ObA 29/20b (ECLI:AT:OGH0002:2020:008OBA00029.20B.0527.000), zu § 93 Abs 3: Die Kündigung eines
+befristeten Dienstverhältnisses war unwirksam, weil § 94 eine solche nicht vorsieht. Zu § 151 und zu § 94 Abs 2 lit g bis i
+nichts gefunden.
 
 ## Befunde
 
 * **Austritt ohne wichtigen Grund (`tir_austritt_grenze`):** Seit August 2022 gibt es auch dann die anteilige Ersatzleistung.
-* **Sterbekostenbeitrag unter drei Jahren (`tir_abfertigung_kurz`):** Anders als in der Steiermark gibt es unter drei Jahren
-  nichts.
 
 ## Nicht modelliert
 
@@ -141,7 +163,7 @@ inductive Beendigung where
 
 /-- § 151 Abs 3 lit a und b: Kündigung innerhalb von sechs Monaten nach dem Ereignis (Eheschließung, Geburt, Annahme,
 Übernahme in Pflege). Der letzte Tag zählt mit und rückt von einem freien Tag auf den nächsten Werktag (Lesart nach § 903
-ABGB). `none` nicht nötig: ein Kündigungstag vor dem Ereignis ist `nein`. -/
+ABGB). Ein Kündigungstag vor dem Ereignis ist `nein`. -/
 def innerhalbSechsMonate (ereignis kuendigung : Datum) : Wertung :=
   if Datum.lt kuendigung ereignis then .nein
   else (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate ereignis 6).toTag).rechtzeitig kuendigung.toTag
@@ -158,17 +180,18 @@ def rechtzeitigVorKarenzEnde (kuendigung karenzEnde : Datum) : Wertung :=
       Datum.le (Datum.plusMonate (Datum.vortag (Datum.vortag kuendigung)) 3) karenzEnde = true then .offen
   else .nein
 
-/-- § 151 Abs 5: Trotz Kündigung oder einvernehmlicher Auflösung, weil das Verhältnis drei Jahre (36 Monate) ununterbrochen
-gedauert hat und das Alter erreicht ist (`altersgrenze`: Männer 65, Frauen 60 vollendet), oder wegen der Inanspruchnahme einer
-Pension aus der gesetzlichen Pensionsversicherung. -/
-def abs5 (dienstMonate : Nat) (altersgrenze pension : Bool) : Bool := (decide (36 ≤ dienstMonate) && altersgrenze) || pension
+/-- § 151 Abs 5 lit a: mindestens drei Jahre (36 Monate) ununterbrochen und Alter erreicht (`altersgrenze`: Männer 65, Frauen
+60 vollendet). -/
+def abs5a (dienstMonate : Nat) (altersgrenze : Bool) : Bool := decide (36 ≤ dienstMonate) && altersgrenze
 
 /-- § 151 Abs 2 bis 5: Besteht der Anspruch auf Abfertigung dem Grunde nach? `sonder`: ein Tatbestand des Abs 3 ist erfüllt
-(Eheschließung, Geburt, Karenz, Teilzeit); `weiteresDienstverhaeltnis`: nach Abs 4 ein weiteres Verhältnis zu einer
-inländischen Gebietskörperschaft; `abs5`: siehe `abs5`. `dienstMonate` ist die (nach Abs 11 zugerechnete) Dauer. `none` vor dem
-Geltungsbeginn, bei Beginn ab dem 1. Juli 2003 (BMSVG) und beim Tod (Sterbekostenbeitrag). -/
+(Eheschließung oder eingetragene Partnerschaft, Geburt, Annahme, Karenz, Teilzeit); `weiteresDienstverhaeltnis`: nach Abs 4 ein
+weiteres Verhältnis zu einer inländischen Gebietskörperschaft; `alter`: `abs5a`; `pension`: Inanspruchnahme einer Pension aus
+der gesetzlichen Pensionsversicherung (Abs 5 lit b). `dienstMonate` ist die (nach Abs 11 zugerechnete) Dauer. Offen, wo der
+Wortlaut zwei Lesarten lässt (siehe Lesarten). `none` vor dem Geltungsbeginn, bei Beginn ab dem 1. Juli 2003 (BMSVG) und beim
+Tod (Sterbekostenbeitrag). -/
 def abfertigungDemGrunde (stichtag beginn : Datum) (dienstMonate : Nat) (b : Beendigung) (sonder : Wertung)
-    (weiteresDienstverhaeltnis abs5 : Bool) : Option Wertung :=
+    (weiteresDienstverhaeltnis alter pension : Bool) : Option Wertung :=
   if Datum.lt stichtag beginn151 then none
   else if Datum.le ⟨2003, 7, 1⟩ beginn then none
   else if b = .tod then none
@@ -176,13 +199,13 @@ def abfertigungDemGrunde (stichtag beginn : Datum) (dienstMonate : Nat) (b : Bee
   else match b with
     | .tod => none
     | .zeitablauf vertretung => some (if vertretung then .ja else .nein)
-    | .kuendigungDienstgeber litACF => some (if abs5 || !litACF then .ja else .nein)
+    | .kuendigungDienstgeber litACF => some (if !litACF then .ja else if alter || pension then .offen else .nein)
     | .kuendigungDienstnehmer =>
-      some (if abs5 then .ja else if weiteresDienstverhaeltnis then .nein else sonder)
+      some (if alter || pension then .ja else if weiteresDienstverhaeltnis then .nein else sonder)
     | .entlassung v => some (if v then .nein else .ja)
     | .verlust => some .nein
     | .austritt g => some (if g then .ja else .nein)
-    | .einvernehmlich v => some (if v || abs5 then .ja else .nein)
+    | .einvernehmlich v => some (if v || pension then .ja else if alter then .offen else .nein)
     | .uebernahme => some .nein
     | .verhinderung => some .ja
 
@@ -200,13 +223,15 @@ def vielfaches (dienstMonate : Nat) : Option Nat :=
 def abfertigungCent (dienstMonate entgeltCent kinderzulageCent : Nat) : Option Nat :=
   (vielfaches dienstMonate).map (· * (entgeltCent + kinderzulageCent))
 
-/-- § 151 Abs 12: Sterbekostenbeitrag in halben Monatsentgelten (mit Kinderzulage): die Hälfte der Abfertigung, unter drei
-Jahren null. `unterhaltsberechtigteErben`: gesetzliche Erben, denen der Erblasser zum Unterhalt verpflichtet war; ohne sie
-kann anderen gewährt werden (Ermessen: `none`). `none` auch vor dem Geltungsbeginn. -/
-def sterbekostenbeitragHalbe (stichtag : Datum) (dienstMonate : Nat) (unterhaltsberechtigteErben : Bool) : Option Nat :=
+/-- § 151 Abs 12: Sterbekostenbeitrag in halben Monatsentgelten (mit Kinderzulage): die Hälfte der Abfertigung. Er tritt an die
+Stelle der Abfertigung und setzt daher den Beginn vor dem 1. Juli 2003 voraus (Abs 1). `unterhaltsberechtigteErben`:
+gesetzliche Erben, denen der Erblasser zum Unterhalt verpflichtet war; ohne sie kann anderen gewährt werden (Ermessen:
+`none`). `none` auch vor dem Geltungsbeginn und unter drei Jahren (dort nennt Abs 6 keine Höhe). -/
+def sterbekostenbeitragHalbe (stichtag beginn : Datum) (dienstMonate : Nat) (unterhaltsberechtigteErben : Bool) : Option Nat :=
   if Datum.lt stichtag beginn151 then none
+  else if Datum.le ⟨2003, 7, 1⟩ beginn then none
   else if unterhaltsberechtigteErben = false then none
-  else some ((vielfaches dienstMonate).getD 0)
+  else vielfaches dienstMonate
 
 /-- § 151 Abs 13: Muss die Abfertigung zurückgezahlt werden? Wer nach Abs 3 gekündigt hat und `aufnahme` (Tag der Aufnahme in
 ein öffentlich-rechtliches Verhältnis zu einer inländischen Gebietskörperschaft) innerhalb von sechs Monaten nach `ende`
@@ -245,13 +270,17 @@ def rueckzahlung (b : Beendigung) : Bool :=
   | .entlassung true => true
   | _ => false
 
-/-- § 81 Abs 5: Gebührt Ersatz für Urlaub aus einem Vorjahr? `verfallen`: ob er schon verfallen ist (etwa nach
-`TirGVBG.Urlaub.verfallen`). -/
-def ersatzVorjahr (verfallen : Wertung) : Wertung :=
-  match verfallen with
-  | .ja => .nein
-  | .nein => .ja
-  | .offen => .offen
+/-- § 81 Abs 5 mit Abs 3 und § 96 Abs 3: Gebührt Ersatz für Urlaub aus einem Vorjahr? `verfallen`: ob er schon verfallen ist
+(etwa nach `TirGVBG.Urlaub.verfallen`). Die Ausschlüsse (Übernahme; Erlöschen beim Amtsverlust und der alte Austritt,
+unionsrechtlich offen) gelten auch für Vorjahre. `none` vor 2022. -/
+def ersatzVorjahr (stichtag : Datum) (b : Beendigung) (verfallen : Wertung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2022, 1, 1⟩ then none
+  else some <|
+    if b = .uebernahme ∨ verfallen = .ja then .nein
+    else if b = .verlust ∨ (b = .austritt false ∧ Datum.lt stichtag ⟨2022, 8, 1⟩ = true) then .offen
+    else match verfallen with
+      | .nein => .ja
+      | _ => .offen
 
 /-- § 93 Abs 3: Wirkung einer ausgesprochenen Entlassung. -/
 inductive Entlassungsfolge where
@@ -329,33 +358,36 @@ example : (vielfaches 40).getD 0 ≤ (vielfaches 130).getD 0 := tir_abfertigung_
 /-- § 151 Abs 6 und 12: Fünf Jahre bei 2 000 Euro Entgelt und 100 Euro Kinderzulage sind 6 300 Euro, der Sterbekostenbeitrag
 drei halbe Monatsentgelte. -/
 example : abfertigungCent 60 200000 10000 = some 630000 ∧
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 60 true = some 3 := by decide
-
-/-- Unter drei Jahren weder Abfertigung noch Sterbekostenbeitrag. -/
-theorem tir_abfertigung_kurz :
-    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ 35 true = some 0 ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 35 (.entlassung false) .nein false false = some .nein := by
-  decide
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 60 true = some 3 ∧
+    sterbekostenbeitragHalbe ⟨2027, 1, 1⟩ ⟨2010, 1, 1⟩ 200 true = none := by decide
 
 /-- § 151 Abs 1 und 2: Beginn am 30. Juni 2003 fällt darunter, am 1. Juli nicht; Eigenkündigung ohne Sondertatbestand,
 Kündigung nach lit a, c oder f und unberechtigter Austritt geben nichts, Kündigung aus anderem Grund gibt Abfertigung. -/
 theorem tir_abfertigung_ausschluss :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 6, 30⟩ 280 .kuendigungDienstnehmer .nein false false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 7, 1⟩ 280 (.entlassung false) .nein false false = none ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.kuendigungDienstgeber true) .nein false false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.kuendigungDienstgeber false) .nein false false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.austritt false) .nein false false = some .nein ∧
-    abfertigungDemGrunde ⟨2025, 12, 31⟩ ⟨2000, 1, 1⟩ 320 (.austritt true) .nein false false = none := by
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 6, 30⟩ 280 .kuendigungDienstnehmer .nein false false false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2003, 7, 1⟩ 280 (.entlassung false) .nein false false false = none ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.kuendigungDienstgeber true) .nein false false false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.kuendigungDienstgeber false) .nein false false false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.austritt false) .nein false false false = some .nein ∧
+    abfertigungDemGrunde ⟨2025, 12, 31⟩ ⟨2000, 1, 1⟩ 320 (.austritt true) .nein false false false = none := by
   decide
 
 /-- § 151 Abs 3 bis 5: Eigenkündigung mit Sondertatbestand gibt Abfertigung, aber nicht bei einem weiteren Dienstverhältnis
 (Abs 4); wegen Pension oder Alter auch bei Eigenkündigung. -/
 theorem tir_abfertigung_eigenkuendigung :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 .kuendigungDienstnehmer .ja false false = some .ja ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 .kuendigungDienstnehmer .ja true false = some .nein ∧
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 .kuendigungDienstnehmer .nein true
-      (abs5 320 true false) = some .ja ∧
-    abs5 35 true false = false ∧ abs5 36 true false = true ∧ abs5 1 false true = true := by
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 .kuendigungDienstnehmer .ja false false false = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 .kuendigungDienstnehmer .ja true false false = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 .kuendigungDienstnehmer .nein true (abs5a 320 true) false = some .ja ∧
+    abs5a 35 true = false ∧ abs5a 36 true = true := by
+  decide
+
+/-- § 151 Abs 5 bei Kündigung durch den Dienstgeber nach lit a, c oder f und bei einvernehmlicher Auflösung ohne Vereinbarung:
+Pension öffnet beim Dienstgeber die Frage, bei der Auflösung gibt sie den Anspruch; das Alter allein bleibt offen. -/
+theorem tir_abfertigung_abs5_offen :
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.kuendigungDienstgeber true) .nein false false true = some .offen ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.einvernehmlich false) .nein false false true = some .ja ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.einvernehmlich false) .nein false true false = some .offen ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ 320 (.einvernehmlich false) .nein false false false = some .nein := by
   decide
 
 /-- Grenze beidseitig (§ 151 Abs 3): Geburt am 2. März 2027: Kündigung bis 2. September 2027 rechtzeitig, am 3. nicht. -/
@@ -391,6 +423,16 @@ theorem tir_austritt_grenze :
     ersatzJahr ⟨2022, 8, 1⟩ (.austritt false) 200 0 213 365 = some (.anteil (200 * 213) (200 * 365)) ∧
     ersatzJahr ⟨2021, 12, 31⟩ (.austritt false) 200 0 365 365 = none ∧
     rueckzahlung (.austritt false) = true ∧ rueckzahlung (.entlassung false) = false := by
+  decide
+
+/-- § 81 Abs 5: Vorjahresurlaub wird bei Übernahme nicht ersetzt, sonst, solange er nicht verfallen ist. -/
+theorem tir_vorjahr :
+    ersatzVorjahr ⟨2027, 7, 1⟩ .uebernahme .nein = some .nein ∧
+    ersatzVorjahr ⟨2027, 7, 1⟩ .kuendigungDienstnehmer .nein = some .ja ∧
+    ersatzVorjahr ⟨2027, 7, 1⟩ .kuendigungDienstnehmer .ja = some .nein ∧
+    ersatzVorjahr ⟨2027, 7, 1⟩ .verlust .nein = some .offen ∧
+    ersatzVorjahr ⟨2022, 7, 31⟩ (.austritt false) .nein = some .offen ∧
+    ersatzVorjahr ⟨2022, 8, 1⟩ (.austritt false) .nein = some .ja := by
   decide
 
 /-- § 93 Abs 3: ohne wichtigen Grund gilt die Entlassung als Kündigung, wenn ein Kündigungsgrund vorliegt, sonst ist sie
