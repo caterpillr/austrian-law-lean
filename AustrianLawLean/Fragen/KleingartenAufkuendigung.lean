@@ -18,7 +18,7 @@ open AustrianLawLean.KlGG.Aufkuendigung
     31. März 2027. Ist damit wirksam gekündigt? **Antwort:** Nein. Auch wenn ein wichtiger Grund besteht: Unterpachtverträge
     können nur gerichtlich gekündigt werden (§ 12 Abs 5 mit § 7 Abs 1 KlGG). -/
 theorem frage_brief :
-    unterpachtKuendigungW Kuendigung.beispielKalender false ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ .ja = .nein := by
+    unterpachtKuendigungW Kuendigung.beispielKalender false ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ true .ja = .nein := by
   decide +kernel
 
 /-- **Frage:** Ein Freund, der mich im Kleingarten besucht, streitet laut mit den Nachbarn. Zählt das gegen mich als grob
