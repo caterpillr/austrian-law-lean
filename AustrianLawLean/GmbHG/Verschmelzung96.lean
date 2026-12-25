@@ -3,6 +3,7 @@ import AustrianLawLean.GmbHG.Generalversammlung34
 import AustrianLawLean.GmbHG.Geschaeftsanteile75
 import AustrianLawLean.GmbHG.Beschlussanfechtung41
 import AustrianLawLean.UmgrStG.Gesellschaftsrecht
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Verschmelzung (§§ 96 bis 101 GmbHG)
@@ -140,7 +141,7 @@ Das Modul `Verschmelzung96` bildet §§ 96 bis 101 in Definitionen und Sätzen a
 * **Abgleich mit `GmbHG.Geschaeftsanteile75` (`ersetzung99_wie_77`, `vinkulierung99_beispiele`):** Die Ersetzung der Zustimmung rechnet für alle Anträge und Sichten wie die Gestattung nach § 77 Satz 1; § 77 Satz 3 ist nicht verwiesen.
 * **Abgleich mit `GmbHG.Kapitalerhoehung52` (`vorrecht101_wie_52`, `kapitalerhoehung101_beispiele`):** Ohne Erhöhung zur Durchführung der Verschmelzung rechnet das Vorrecht für alle Eingaben wie § 52 Abs 3; bei der Erhöhung zur Durchführung entfallen Vorrecht und Form der Übernahmserklärung.
 * **Abgleich mit `GmbHG.Beschlussanfechtung41` (`pruefung100_beispiele`):** Die Erklärung nach § 100 Abs 2 Satz 4 macht den erschienenen Gesellschafter klageberechtigt, auch ohne sonstigen Widerspruch und auch nach der Rechtsprechung zum Zeitpunkt des Widerspruchs.
-* **Fristen (`sicherheit96_beispiele`, `zustimmung99_fristen`, `frist97_samstag`, `frist97_feiertag`):** Eintragung am 8. 6. 2026: Meldung der Gläubiger bis 9. 12. 2026; Eintragung am 5. 6. 2026: am 7. 12. `offen`. Beschluss am 8. 9. 2026: Zustimmung außerhalb der Versammlung bis 9. 12. 2026; am 5. 9. 2026: am 7. 12. `offen`. Aufgabe zur Post am Samstag, 21. 11. 2026: Beschluss am 4. 12. zu früh, 5. bis 7. 12. `offen`, ab 8. 12. rechtzeitig.
+* **Fristen (`sicherheit96_beispiele`, `zustimmung99_fristen`, `frist97_samstag`, `frist97_feiertag`):** Eintragung am 8. 6. 2026: Meldung der Gläubiger bis 9. 12. 2026; Eintragung am 5. 6. 2026: am 7. 12. `offen` (Eintragungen vor dem 1. Dezember 2022: ab der Veröffentlichung). Beschluss am 8. 9. 2026: Zustimmung außerhalb der Versammlung bis 9. 12. 2026; am 5. 9. 2026: am 7. 12. `offen`. Aufgabe zur Post am Samstag, 21. 11. 2026: Beschluss am 4. 12. zu früh, 5. bis 7. 12. `offen`, ab 8. 12. rechtzeitig.
 
 **Annahmen:**
 
@@ -155,7 +156,7 @@ Das Modul `Verschmelzung96` bildet §§ 96 bis 101 in Definitionen und Sätzen a
 
 Gleichwertig und deshalb überlebend (25 im vollen Lauf):
 * Zwölf Tausche des Verweisziels zwischen Zielen mit gleichem Ergebnis von `verweisung96` (alle `besteht`) in `schlussbilanzFrist96`, `formVertrag96` (2), `wirkung96`, `auskunft97`, `berichtNach100`, `pruefungDurchAufsichtsrat100`, `pruefungNach100`; zwischen den beiden `offen`-Zielen in `handlung97`; zwischen § 77 Satz 1 und 2 (beide `besteht`) in `ersetzung99`; zwischen § 52 Abs 3, 4 und 5 (alle ‚nicht anwendbar‘) in `vorrecht101` und `formUebernahme101`. Der Umfang ist durch `verweisung96_umfang` und `vinkulierung99_beispiele` gebunden.
-* Neun vertauschte Argumente kommutativer Verknüpfungen (Kleene-‚und‘ und ‚oder‘, `kombiniere`, `Vertragsaenderung49.beide49`) in `sicherheit96`, `eintragungDownstreamNach96`, `eintragungDownstream96`, `beschluss98`, `zustimmungRechte99`, `mehrheit99`, `bericht100`, `pruefung100`, `anwendbar101`.
+* Neun vertauschte Argumente kommutativer Verknüpfungen (Kleene-‚und‘ und ‚oder‘, `kombiniere`, `Vertragsaenderung49.beide49`) in `sicherheit96` (seit der Aufteilung `sicherheitKern96`), `eintragungDownstreamNach96`, `eintragungDownstream96`, `beschluss98`, `zustimmungRechte99`, `mehrheit99`, `bericht100`, `pruefung100`, `anwendbar101`.
 * Drei vertauschte Argumente von `Nachschuesse72.anwenden73` in `uebersendung97`, `auskunft97` und `anhoerung99`: Mit dem Verweis `besteht` und einem Ziel aus `besteht`, ‚nicht geregelt‘ oder (bei `folgeWenn`) `offen` ist `anwenden73` dort symmetrisch.
 * `pruefung100` mit verneintem Verlangen in der Lesart `LesartPruefung100.stetsNach220b`, die das Verlangen nicht liest.
 
@@ -341,15 +342,23 @@ def meldefristEnde96 (k : Fristkalender) (eintragung : KalenderTag) : Ende :=
 def gefaehrdung96 (glaubhaftGemacht : Wertung) (bilanzenNegativ : Bool) : Wertung :=
   if bilanzenNegativ then .ja else glaubhaftGemacht
 
-/-- **§ 96 Abs 2 mit § 226 Abs 1 Satz 1 AktG:** Ist dem Gläubiger Sicherheit zu leisten? Meldung binnen sechs Monaten nach der Eintragung (`meldefristEnde96`) und glaubhaft gemachte Gefährdung (‚nur, wenn‘; `gefaehrdung96`): `besteht`; fehlt eines, `ausgeschlossen`; offen bleibt `offen`. Kann er Befriedigung verlangen, ist keine Sicherheit zu leisten (‚soweit sie nicht‘; ‚nicht geregelt‘, er hat den Anspruch auf Befriedigung). Hat er im Insolvenzverfahren ein Recht auf vorzugsweise Befriedigung aus einer gesetzlichen, behördlich überwachten Deckungsmasse, ‚steht‘ ihm das Recht ‚nicht zu‘ (§ 226 Abs 2 AktG): `ausgeschlossen`, über den Verweis (`verweisung96 .p226abs2`). Meldung vor der Eintragung: `none`. Inhaber von Schuldverschreibungen und Genussrechten: `rechteInhaber96` (§ 226 Abs 3 AktG); der Text nimmt sie vom Recht auf Sicherheit nicht aus.
+/-- **§ 96 Abs 2 mit § 226 Abs 1 Satz 1 AktG (Rechenkern ohne Datumsgrenze):** Ist dem Gläubiger Sicherheit zu leisten? Meldung binnen sechs Monaten ab `fristbeginn` (`meldefristEnde96`) und glaubhaft gemachte Gefährdung (‚nur, wenn‘; `gefaehrdung96`): `besteht`; fehlt eines, `ausgeschlossen`; offen bleibt `offen`. ‚Soweit‘ er Befriedigung verlangen kann, ist keine Sicherheit zu leisten (`ausgeschlossen`; bei Teilansprüchen je Anspruch). Hat er im Insolvenzverfahren ein Recht auf vorzugsweise Befriedigung aus einer gesetzlichen, behördlich überwachten Deckungsmasse, ‚steht‘ ihm das Recht ‚nicht zu‘ (§ 226 Abs 2 AktG): `ausgeschlossen`, über den Verweis (`verweisung96 .p226abs2`). Meldung vor dem Fristbeginn: `none`. Inhaber von Schuldverschreibungen und Genussrechten: `rechteInhaber96` (§ 226 Abs 3 AktG); der Text nimmt sie vom Recht auf Sicherheit nicht aus.
     * @key 10001720/p96/abs2 -/
-def sicherheit96 (k : Fristkalender) (eintragung meldung : KalenderTag) (deckungsmasse : Bool) (gefaehrdung befriedigungVerlangbar : Wertung) : Option Ausgang :=
-  if meldung.val.toTag < eintragung.val.toTag then none
+def sicherheitKern96 (k : Fristkalender) (fristbeginn meldung : KalenderTag) (deckungsmasse : Bool) (gefaehrdung befriedigungVerlangbar : Wertung) :
+    Option Ausgang :=
+  if meldung.val.toTag < fristbeginn.val.toTag then none
   else if deckungsmasse then some (anwenden73 (verweisung96 .p226abs2) .ausgeschlossen)
-  else if befriedigungVerlangbar = .ja then some .nichtGeregelt
   else some (anwenden73 (verweisung96 .p226abs1)
-    (ausWertung61 (Wertung.und ((meldefristEnde96 k eintragung).rechtzeitig meldung.val.toTag)
+    (ausWertung61 (Wertung.und ((meldefristEnde96 k fristbeginn).rechtzeitig meldung.val.toTag)
       (Wertung.und gefaehrdung (Wertung.nicht befriedigungVerlangbar)))))
+
+/-- **§ 96 Abs 2 mit § 226 Abs 1 Satz 1 AktG:** Sicherheit nach `sicherheitKern96`. Für Eintragungen vor dem 1. Dezember 2022 (§ 262 Abs 44 AktG) laufen die sechs Monate ‚nach der Veröffentlichung der Eintragung‘ (`NOR40119932`); dann ist deren Tag anzugeben, ohne ihn keine Antwort. Seither zählt die Eintragung.
+    * @key 10001720/p96/abs2 -/
+def sicherheit96 (k : Fristkalender) (eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (meldung : KalenderTag) (deckungsmasse : Bool)
+    (gefaehrdung befriedigungVerlangbar : Wertung) : Option Ausgang :=
+  if Datum.lt eintragung.val ⟨2022, 12, 1⟩ then
+    veroeffentlichung.bind (fun v => sicherheitKern96 k v meldung deckungsmasse gefaehrdung befriedigungVerlangbar)
+  else sicherheitKern96 k eintragung meldung deckungsmasse gefaehrdung befriedigungVerlangbar
 
 /-- **§ 96 Abs 2 mit § 226 Abs 3 AktG:** Den Inhabern von Schuldverschreibungen und Genussrechten ‚sind gleichwertige Rechte zu gewähren oder die Änderung der Rechte oder das Recht selbst angemessen abzugelten‘. Für einen solchen Inhaber `besteht` die Pflicht (über den Verweis `verweisung96 .p226abs3`); für andere Gläubiger sagt Abs 3 nichts. Was gleichwertig oder angemessen ist, rechnet das Modell nicht.
     * @key 10001720/p96/abs2 -/
@@ -412,10 +421,10 @@ inductive Unterlage97 where
   | aufsichtsratsbericht
   deriving DecidableEq, Repr
 
-/-- **§ 97 Abs 1 Satz 1 mit § 221a Abs 2 Z 3 AktG:** Ist eine Zwischenbilanz nötig? Wenn das letzte Geschäftsjahr ‚mehr als sechs Monate vor dem Abschluß des Verschmelzungsvertrages oder der Aufstellung des Entwurfs abgelaufen ist‘ (`Datum.plusMonate`).
+/-- **§ 97 Abs 1 Satz 1 mit § 221a Abs 2 Z 3 AktG:** Ist eine Zwischenbilanz nötig? Wenn das letzte Geschäftsjahr ‚mehr als sechs Monate vor dem Abschluß des Verschmelzungsvertrages oder der Aufstellung des Entwurfs abgelaufen ist‘. Zurückgerechnet vom Abschluss (OGH RS0116195, 5Ob137/01k: Rückberechnungsfrist; fehlt der entsprechende Tag, gilt der letzte Tag des Monats; `Grundlagen.DatumZurueck.monateZurueck`): nötig, wenn das Geschäftsjahr vor diesem Tag endet. Vorwärts vom Geschäftsjahresende zu rechnen, gäbe am Monatsende ein anderes Ergebnis (31. August mit Ende 28. Februar).
     * @key 10001720/p97/abs1/satz1 -/
 def zwischenbilanzNoetig97 (geschaeftsjahrEnde abschluss : KalenderTag) : Bool :=
-  decide ((Datum.plusMonate geschaeftsjahrEnde.val 6).toTag < abschluss.val.toTag)
+  decide (geschaeftsjahrEnde.val.toTag < (AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck abschluss.val 6).toTag)
 
 /-- **§ 97 Abs 1 Satz 1 (‚unbeschadet von § 100‘):** Die ‚gemäß § 221a Abs. 2 AktG erforderlichen Unterlagen‘: Vertrag und Jahresabschlüsse stets, die Zwischenbilanz, wenn nötig (`zwischenbilanzNoetig97`), Verschmelzungsbericht, Prüfungsbericht und Bericht des Aufsichtsrats nur, wenn sie zu erstatten sind (nach § 100 entfallen sie bei Verzicht oder ohne Verlangen; Eingabe).
     * @key 10001720/p97/abs1/satz1 -/
@@ -852,23 +861,28 @@ theorem wirkung96_beispiele :
     wirkung96 (some (kt 2026 12 9)) (kt 2026 12 9) .kuendigungNach70VersVG = .ausgeschlossen ∧
     wirkung96 none (kt 2026 12 9) .vermoegenUndSchulden = .nichtGeregelt := by decide +kernel
 
-/-- **§ 96 Abs 2 mit § 226 Abs 1 AktG, Feiertag und Samstag:** Eintragung am 8. 6. 2026: Die sechs Monate enden am Feiertag 8. 12., in beiden Rahmen am 9. 12.; Meldung am 9. 12. mit glaubhafter Gefährdung: Sicherheit; am 10. 12. ausgeschlossen. Ohne Gefährdung ausgeschlossen, bei negativen Bilanzen evident (`gefaehrdung96`). Kann der Gläubiger Befriedigung verlangen, ‚nicht geregelt‘. Eintragung am 5. 6. 2026 (Ende am Samstag, 5. 12.): Meldung am 7. 12. `offen`. Meldung am Tag der Eintragung rechtzeitig, vor ihr `none`. Gläubiger mit Vorrecht aus einer Deckungsmasse (§ 226 Abs 2 AktG): ausgeschlossen. Inhaber von Schuldverschreibungen oder Genussrechten: Pflicht nach § 226 Abs 3 AktG. -/
+/-- **§ 96 Abs 2 mit § 226 Abs 1 AktG, Feiertag und Samstag:** Eintragung am 8. 6. 2026: Die sechs Monate enden am Feiertag 8. 12., in beiden Rahmen am 9. 12.; Meldung am 9. 12. mit glaubhafter Gefährdung: Sicherheit; am 10. 12. ausgeschlossen. Ohne Gefährdung ausgeschlossen, bei negativen Bilanzen evident (`gefaehrdung96`). Kann der Gläubiger Befriedigung verlangen, ausgeschlossen (‚soweit sie nicht‘). Für Eintragungen vor dem 1. Dezember 2022 zählt die Veröffentlichung (Eintragung 1. 6. 2022, Veröffentlichung 1. 7.: Meldung am 2. 1. 2023 noch rechtzeitig), ohne ihren Tag keine Antwort. Eintragung am 5. 6. 2026 (Ende am Samstag, 5. 12.): Meldung am 7. 12. `offen`. Meldung am Tag der Eintragung rechtzeitig, vor ihr `none`. Gläubiger mit Vorrecht aus einer Deckungsmasse (§ 226 Abs 2 AktG): ausgeschlossen. Inhaber von Schuldverschreibungen oder Genussrechten: Pflicht nach § 226 Abs 3 AktG. -/
 theorem sicherheit96_beispiele :
     meldefristEnde96 (argKalender .offen) (kt 2026 6 8) = .am (tagNr 2026 12 9) ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false .ja .nein = some .besteht ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 10) false .ja .nein = some .ausgeschlossen ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false .nein .nein = some .ausgeschlossen ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false (gefaehrdung96 .nein true) .nein = some .besteht ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false .ja .ja = some .nichtGeregelt ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) false .ja .offen = some .offen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 9) false .ja .nein = some .besteht ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 10) false .ja .nein = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 9) false .nein .nein = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 9) false (gefaehrdung96 .nein true) .nein = some .besteht ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 9) false .ja .ja = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 9) false .ja .offen = some .offen ∧
     meldefristEnde96 (argKalender .offen) (kt 2026 6 5) = .offen (tagNr 2026 12 5) (tagNr 2026 12 7) ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 5) (kt 2026 12 7) false .ja .nein = some .offen ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 5) (kt 2026 12 8) false .ja .nein = some .ausgeschlossen ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 8) false .ja .nein = some .besteht ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 7) false .ja .nein = none ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 12 9) true .ja .nein = some .ausgeschlossen ∧
-    sicherheit96 (argKalender .offen) (kt 2026 6 8) (kt 2026 6 7) true .ja .nein = none ∧
-    rechteInhaber96 true = .besteht ∧ rechteInhaber96 false = .nichtGeregelt := by
+    sicherheit96 (argKalender .offen) (kt 2026 6 5) none (kt 2026 12 7) false .ja .nein = some .offen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 5) none (kt 2026 12 8) false .ja .nein = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 6 8) false .ja .nein = some .besteht ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 6 7) false .ja .nein = none ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 9) true .ja .nein = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2026 6 8) none (kt 2026 6 7) true .ja .nein = none ∧
+    rechteInhaber96 true = .besteht ∧ sicherheit96 (argKalender .offen) (kt 2022 6 1) (some (kt 2022 7 1)) (kt 2023 1 2) false .ja .nein = some .besteht ∧
+    sicherheit96 (argKalender .offen) (kt 2022 6 1) (some (kt 2022 7 1)) (kt 2023 1 3) false .ja .nein = some .ausgeschlossen ∧
+    sicherheit96 (argKalender .offen) (kt 2022 6 1) none (kt 2022 12 30) false .ja .nein = none ∧
+    sicherheit96 (argKalender .offen) (kt 2022 11 30) none (kt 2022 12 30) false .ja .nein = none ∧
+    sicherheit96 (argKalender .offen) (kt 2022 12 1) none (kt 2022 12 30) false .ja .nein = some .besteht ∧
+    rechteInhaber96 false = .nichtGeregelt := by
   decide +kernel
 
 /-- **Spannung (RS0112744, RS0112745, RS0112786):** Mutter mit 100 000 Euro auf Tochter mit 35 000 Euro Stammkapital, positiver Verkehrswert, Auskehrung festgelegt, aber keine Kapitalherabsetzung und kein Gläubigerschutz: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung ausgeschlossen, zusammen `offen`. Mit Gläubigerschutz in beiden Sichten erfüllt. Ohne Auskehrung oder ohne positiven Verkehrswert ausgeschlossen; ist die Mutter nicht höher ausgestattet, zählt die Herabsetzung nicht. Ein Stammkapital null `none`. -/
@@ -887,6 +901,7 @@ theorem downstream96_wortlaut_und_rechtsprechung :
 /-- **§ 97 Abs 1 Satz 1 und 3:** Geschäftsjahr bis 31. 12. 2025, Vertrag am 1. 7. 2026: Zwischenbilanz nötig, am 30. 6. 2026 nicht. Ohne Bericht und Prüfung nur Vertrag und Jahresabschlüsse; den Bericht zu übersenden ist dann ‚nicht geregelt‘. Einreichung und Veröffentlichung nicht erforderlich, Bereitstellung und Auflegung `offen`. -/
 theorem unterlagen97_beispiele :
     zwischenbilanzNoetig97 (kt 2025 12 31) (kt 2026 7 1) = true ∧ zwischenbilanzNoetig97 (kt 2025 12 31) (kt 2026 6 30) = false ∧
+    zwischenbilanzNoetig97 (kt 2026 2 28) (kt 2026 8 31) = false ∧ zwischenbilanzNoetig97 (kt 2026 2 27) (kt 2026 8 31) = true ∧
     erforderlicheUnterlagen97 false false false false = [.vertrag, .jahresabschluesse] ∧
     erforderlicheUnterlagen97 true true false true = [.vertrag, .jahresabschluesse, .zwischenbilanz, .verschmelzungsbericht, .aufsichtsratsbericht] ∧
     erforderlicheUnterlagen97 false false true false = [.vertrag, .jahresabschluesse, .pruefungsbericht] ∧
