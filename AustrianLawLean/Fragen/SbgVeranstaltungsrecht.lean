@@ -35,15 +35,15 @@ theorem frage_zweimal_bestraft :
       { Bewilligung.beispielPerson with bestrafungen := [⟨.veranstaltungsrecht, ⟨2022, 7, 1⟩⟩, ⟨.veranstaltungsrecht, ⟨2025, 3, 1⟩⟩] } =
       some .nein := by decide +kernel
 
-/-- **Frage:** Ich habe eine Bewilligung für diese Veranstaltung aus der Schweiz. Die Veranstaltung ist in Salzburg bewilligungspflichtig. Brauche ich trotzdem
+/-- **Frage:** Sie haben für Ihre Veranstaltung eine Bewilligung aus der Schweiz. In Salzburg ist sie bewilligungspflichtig. Brauchen Sie trotzdem
 eine Salzburger Bewilligung?
     **Antwort:** Ja, § 6 Abs 5 nennt in Salzburg nur Bewilligungen anderer Bundesländer und gleichwertige Bewilligungen aus der EU oder dem EWR,
     nicht solche aus der Schweiz. -/
 theorem frage_schweizer_bewilligung :
     Bewilligung.gesonderteBewilligungNoetig Bewilligung.heute false false .ja = some .ja := by decide +kernel
 
-/-- **Frage:** Ich stelle vier Spielautomaten nebeneinander in einem Raum auf, der weder zu einem Gastgewerbe noch zu einer anderen
-Betriebsstätte gehört, fest und nicht im Umherziehen. Brauche ich in Salzburg dafür eine genehmigte Veranstaltungsstätte?
+/-- **Frage:** Sie stellen vier Spielautomaten nebeneinander in einem Raum auf, der weder zu einem Gastgewerbe noch zu einer anderen
+Betriebsstätte gehört, fest und nicht im Umherziehen. Brauchen Sie in Salzburg dafür eine genehmigte Veranstaltungsstätte?
     **Antwort:** Ja, in Salzburg sind nur bis zu drei Spielapparate in räumlichem Zusammenhang oder die im Umherziehen übliche
     Aufstellung genehmigungsfrei (§ 17 Abs 2 lit c). Ob das Lokal
     zudem eine Spielhalle in der Verbotszone ist, richtet sich nach § 18 Abs 3. -/
@@ -63,14 +63,14 @@ theorem frage_spielhalle_500m :
     keine öffentliche Veranstaltung im Sinn des § 1 und wird hier nicht beurteilt. -/
 theorem frage_schaumparty : Verbote.darbietungVerboten Verbote.heute .schaumparty = some .ja := by decide +kernel
 
-/-- **Frage:** Darf ich einen Automaten aufstellen, an dem man Geld gewinnen oder verlieren kann und der nicht unter das
+/-- **Frage:** Dürfen Sie in Salzburg einen Automaten aufstellen, an dem man Geld gewinnen oder verlieren kann und der nicht unter das
 Glücksspielrecht fällt?
     **Antwort:** Nein, in Salzburg ist er als Geldspielapparat verboten (§ 22 Abs 1 lit b, Abs 2). Ausgenommen wären nur
     Warenausspielungen nach § 4 Abs 3 GSpG. -/
 theorem frage_geldspielautomat :
     Verbote.apparatVerboten Verbote.heute { Verbote.beispielFlipper with vermoegenswert := true } = some .ja := by decide +kernel
 
-/-- **Frage:** Darf ich mein Konzert im Juli 2027 als Teil der Salzburger Festspiele bewerben, ohne Mitwirkung des Festspielfonds?
+/-- **Frage:** Dürfen Sie Ihr Konzert im Juli 2027 als Teil der Salzburger Festspiele bewerben, ohne Mitwirkung des Festspielfonds?
     **Antwort:** Nein, in Salzburg ist die Bezeichnung verboten, und zwischen 15. Juni und 15. September scheidet auch eine Ausnahme der
     Landesregierung aus (§ 24 Abs 1). -/
 theorem frage_festspiele_juli :
@@ -84,7 +84,7 @@ theorem frage_erstauffuehrung :
     Strafen.untersagen Strafen.heute { Strafen.beispielVorhaben with erstauffuehrung := true, gefaehrdung := .ja } = some .nein := by
   decide +kernel
 
-/-- **Frage:** Droht mir in Salzburg beim Aufstellen eines verbotenen Spielapparats eine Freiheitsstrafe?
+/-- **Frage:** Droht Ihnen in Salzburg beim Aufstellen eines verbotenen Spielapparats eine Freiheitsstrafe?
     **Antwort:** Ja, in Salzburg kann statt der Geldstrafe von 1.500 bis 22.000 Euro eine Freiheitsstrafe bis zu sechs Wochen verhängt werden,
     bei erschwerenden Umständen auch beides (§ 30 Abs 1 lit j, Abs 2). Unter welchen Voraussetzungen eine Freiheitsstrafe verhängt
     oder die Mindeststrafe unterschritten werden darf, regelt das Verwaltungsstrafgesetz (§§ 11, 20 VStG). -/
