@@ -91,6 +91,146 @@
       "dateien": [
         "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
       ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40012403",
+      "hash": "sha256:a2fc17a60eac9f9e42dffc0df3bf4bd30cf20145c9f4f2aa7f35320ea87f3cd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40012404",
+      "hash": "sha256:f918e12265062b94081342aabece3f82383f69571c1da171d9f2a5013d33a07a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40012405",
+      "hash": "sha256:319079e4414cd6bfc96caf0ed7d301b0fa309c9d731c6d4c75acc90e4bc1af2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40012406",
+      "hash": "sha256:097327d8501a926faacf0b224f833d0958ec59ab8b2ba0bbde558baaca638f75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40012407",
+      "hash": "sha256:bb27ffac095191d66fe64d2e6254a63080a4216ca8c9dadd14073a413a6c9c0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40012408",
+      "hash": "sha256:a1b3248dc9ef6c4f146d22c8e31e0f4238776d32c364b06cdfba51a73c76c496",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40012409",
+      "hash": "sha256:c1922478cdec9226513142f3271e4c02eb8ab85a06e3b256d59a88380b70a011",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40012395",
+      "hash": "sha256:90071afd152e98e5a97b1b337dd62b4b76f71d0507cfb336170c5f5327e92c6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40012410",
+      "hash": "sha256:a07a7c3606791c7ded6dc7fd96c9281c0c57106b5a687d0294c3f35d5f1dbff6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40012411",
+      "hash": "sha256:edf001e20a287163948f3a55c7147d032bb33123931c2e1b12f4c441a1b9bc2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
     }
   ]
 }

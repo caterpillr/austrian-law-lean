@@ -15,11 +15,11 @@ Zählung zusammengerechnet, also 12, 21, 27, 30 …; nur für alleinerziehende P
 bei `alleinerziehend_gegen_paar` (die zu Z 3 wird nicht gezeigt). Dass der Anteil ‚je Person‘ der Prozentsatz geteilt durch die Zahl der volljährigen
 leistungsberechtigten Personen ist, folgt aus § 12 Abs 4 Satz 1 (gleichmäßige Aufteilung der Summe nach Abs 2 Z 2; hier nur auf die Zahl der
 Erwachsenen bezogen, ohne die Frage, wer ‚leistungsberechtigt‘ ist). Die Deckelung nach § 13 Abs 1 (`LKT40018062`, Stand 22. Dezember 2026: 175 v. H. des Richtsatzes je
-Haushaltsgemeinschaft für die Geldleistungen der volljährigen Personen) ist nicht modelliert; bei drei und mehr Erwachsenen (185 v. H. und mehr) greift sie, soweit keine Ausnahme des § 13 gilt.
+Haushaltsgemeinschaft für die Geldleistungen der volljährigen Personen) steht in `KtnSHG.Zuschlaege` und ist hier nicht eingerechnet; bei drei und mehr Erwachsenen (185 v. H. und mehr) greift sie, soweit keine Ausnahme des § 13 gilt.
 
 ## Rechtsprechung
 
-Keine; das Grundmodul nennt die Abfrage vom 17. 12. 2026 (0 Treffer beim Vwgh und beim Lvwg). Hier nicht erneut abgefragt.
+Siehe das Grundmodul (`KtnSHG.Lebensunterhalt`). Hier nicht erneut abgefragt.
 
 ## Befunde
 
@@ -34,7 +34,7 @@ Keine; das Grundmodul nennt die Abfrage vom 17. 12. 2026 (0 Treffer beim Vwgh un
 * **Folge der Lesart, kein Wortlaut (`alleinerziehend_gegen_paar`):** Eine alleinerziehende Person mit `k` Kindern erhält höchstens so
   viel wie zwei volljährige Personen mit denselben `k` Kindern (140 + 21 · k v. H.) genau dann, wenn `k ≤ 7`; ab acht Kindern liegt der
   Prozentsatz der Alleinerziehenden darüber (Zuschlag 42 v. H. gegen den Unterschied von 40 v. H. zwischen 140 und 100). Das Gesetz vergleicht beide
-  Haushaltstypen nicht (die Zuschläge der Z 4 gibt es nur für Alleinerziehende, nicht für Paare); der Satz zeigt nur, wo die Rechenwege der Z 1 bis 4 sich im Modell kreuzen. Nicht modelliert: Deckelung nach § 13.
+  Haushaltstypen nicht (die Zuschläge der Z 4 gibt es nur für Alleinerziehende, nicht für Paare); der Satz zeigt nur, wo die Rechenwege der Z 1 bis 4 sich im Modell kreuzen. Ohne Deckelung nach § 13 (siehe `KtnSHG.Zuschlaege`).
 * **Rundung (`summe_abgerundet`, `summe_zerlegung`):** Die Summe in Cent ist abgerundet und weicht um weniger als einen Cent vom exakten
   Wert ab. Setzt man die Summe aus Teilsummen zusammen (Erwachsene, Kinder), ist das Ergebnis aus zwei Teilsummen höchstens um einen Cent
   kleiner als die Summe der Gesamtrechnung (ausgewiesen: Rechenregel der Abrundung). Das Gesetz sagt nichts zur Rundung; für Richtsätze in vollen Euro geht die Rechnung ohne Rest auf
@@ -42,7 +42,8 @@ Keine; das Grundmodul nennt die Abfrage vom 17. 12. 2026 (0 Treffer beim Vwgh un
 
 ## Nicht modelliert
 
-Wie im Grundmodul (Richtsatz, Zuschläge Z 5 bis 7, Deckelung, Haushaltsgemeinschaft, Wohnbeihilfe, stationäre Abdeckung).
+Wie im Grundmodul (Richtsatz, Haushaltsgemeinschaft). Zuschläge Z 5 bis 7, Deckelung, Wohnbeihilfe und stationäre Abdeckung stehen
+in `KtnSHG.Zuschlaege`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
