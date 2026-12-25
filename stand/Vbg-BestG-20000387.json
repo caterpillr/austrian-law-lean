@@ -35,6 +35,162 @@
         "AustrianLawLean/Fragen/BestattungRest.lean"
       ],
       "notiz": "Abs 1: Bestattung spätestens 72 Stunden, mit Kühlung zehn Tage; Genehmigung; keine Genehmigung bei offener Klärung (gültig ab 1. 1. 2018)"
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40005468",
+      "hash": "sha256:b3cfc66ab3191cfaa0165970fe322748966b0029cae6bcb581905af8d239b128",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ],
+      "historisch": [
+        "LVB40024487"
+      ]
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LVB40005472",
+      "hash": "sha256:5efdcc4f5d3673589bbd0926d849756cde01b0c4bfede2364801d68a592e60d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LVB40005481",
+      "hash": "sha256:e5b6682b948606b4a62b4c6ed6db9063b122a7af642a32351e66cbb272b62ba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LVB40005434",
+      "hash": "sha256:006c3a9a74c9341b2ca4b4c95a910ea03638f87f0a173d068db422c14b7855ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LVB40005435",
+      "hash": "sha256:0578033f6cb27dad8297628887d88ec35449ffef348d52cff8e98148629309f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LVB40005436",
+      "hash": "sha256:3ae0b5487205e8c4da2f14056d5a1b9cc63ed70a53579b6fe485f3d3a6579256",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LVB40005440",
+      "hash": "sha256:1f431fb404f852a37bbfad4914d942153c5e99c434a05c90c5ee9f5b07170231",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LVB40033030",
+      "hash": "sha256:47f63800c14e9a07b0658e1cf36f56520369f0395b06ee85c276c3c84ebf114d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LVB40005490",
+      "hash": "sha256:14f1a2cadf776c3cdad538360c03b28a9bf7a1f388982587ba486877f3df45f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg-BestG",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LVB40033029",
+      "hash": "sha256:6842afbeb78f375aee1398f2dbe51b2dd4169eb439e815144c69c88af6cff7dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Strafen.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ],
+      "historisch": [
+        "LVB40005489"
+      ]
     }
   ]
 }
