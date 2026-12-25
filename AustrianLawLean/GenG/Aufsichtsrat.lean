@@ -40,7 +40,14 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 24 bis 25 (Justiz, VwGH, VfGH). 6
 
 ## Spannungen
 
-* **Freiwilliger Aufsichtsrat, Abberufung seit 2018:** Nach dem Wortlaut des § 24 Abs 3 gilt die jederzeitige Abberufung nicht mehr. Dass der Gesetzgeber das wollte, ist nicht zu erkennen. Der OGH hat den Verweis 2005 wörtlich gelesen (6 Ob 3/05t), aber zu einer anderen Frage. Das Modell antwortet mit `offen`.
+### Freiwilliger Aufsichtsrat: Abberufung seit 2018
+**Art:** Novelle
+
+**Wortlaut:** § 24 Abs 3 GenG verweist für den freiwilligen Aufsichtsrat auf „Abs. 1 dritter und vierter Satz entsprechend“ (`NOR40194119`). Seit 2018 sind das die Quote und die Wahl, nicht mehr die Abberufung.
+
+**Rechtsprechung:** Der OGH hat den Verweis 2005 wörtlich gelesen (6 Ob 3/05t, RS0120042), aber zu einer anderen Frage und zur früheren Fassung.
+
+**Modell:** Dass der Gesetzgeber die jederzeitige Abberufung streichen wollte, ist nicht zu erkennen. `jederzeitAbberufbar` antwortet seit 2018 mit `offen`.
 
 ## Auslegung
 
@@ -53,24 +60,24 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 24 bis 25 (Justiz, VwGH, VfGH). 6
 * **§ 24c Abs 6 Z 3:** Der kleine Aufsichtsrat ersetzt den Prüfungsausschuss nur bei „fünffach großen“ Genossenschaften. Ist eine solche zugleich von öffentlichem Interesse, bleibt es `offen`.
 * **§ 24d Abs 3:** Wie bei der GmbH ist offen, ob „vierteljährlich“ jedes Quartal meint oder höchstens drei Monate Abstand.
 * **§ 24e Abs 3:** Die Liste sagt, was in einer Genossenschaft mit Pflicht-Aufsichtsrat seine Zustimmung braucht. Fehlt eine Betragsgrenze, die festzusetzen wäre, sind nach der Rechtsprechung zur GmbH alle diese Geschäfte zustimmungspflichtig (RS0059893, hier übertragen).
-* **§ 24e Abs 6:** Das Gesetz nennt das Verschulden nicht. Das Modell verlangt es, wie beim Vorstand (RS0059529).
+* **§ 24e Abs 6:** Das Gesetz nennt das Verschulden nicht. Das Modell verlangt es wie beim Vorstand: Ein Vorstandsmitglied haftet nach RS0023923 »auch nur für sein Verschulden«. Für den Aufsichtsrat ist das hier übertragen.
 
 ## Zeitlicher Bereich
 
 § 24 ist ab 1991 gerechnet, die Wählbarkeit in der heutigen Form ab Oktober 2008, die Quote ab 2018. §§ 24c bis 24e gelten seit 1. Oktober 2008. Ein Datum haben daraus `oftGenugGetagt`, `vorlaeufigEntbunden` und `zustimmungNoetig` (davor kein Ergebnis); die übrigen Funktionen geben nur den heutigen Text wieder und sagen nichts über die Zeit davor. §§ 24a, 24b und 25 sind ohne Datum gerechnet, sie gelten seit 1991 oder länger. Der Prüfungsausschuss ist für Abschlussstichtage ab 31. Dezember 2024 gerechnet, weil die Beträge des § 221 UGB seither gelten.
-**Pandemie:** Waren Sitzungen bis 30. April 2020 nicht möglich, verletzte das § 24d Abs 3 nicht (§ 2 Abs 5 des Gesellschaftsrechtlichen COVID-19-Gesetzes). Für Geschäftsjahre, in die der März oder April 2020 fällt, ist ein Verstoß daher `offen`.
+**Pandemie:** Waren Sitzungen bis 30. April 2020 nicht möglich, verletzte das § 24d Abs 3 nicht (§ 2 Abs 5 des Gesellschaftsrechtlichen COVID-19-Gesetzes). Das entschuldigt nur Sitzungen, die zwischen 1. März und 30. April 2020 fällig waren; ob sie wegen COVID-19 nicht möglich waren, ist eine Wertung (`oftGenugGetagt`). Frühere und spätere Lücken bleiben ein Verstoß.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p24c/abs6/z2/satz1: Zusätzlicher Bericht des Prüfers; welche Teile der Verordnung (EU) 537/2014 gelten, rechnet `GenG.Rechnungswesen.verordnungGilt`.
-* @nicht-modelliert p94f/t1/satz2: Übergang für Geschäftsjahre vor 2016.
+* @nicht-modelliert p94f/t1/satz1, p94f/t1/satz2: Übergang auf die Fassung 2015, die erst für Geschäftsjahre ab 2016 gilt; `zustimmungNoetig` kennt nur den Tag des Geschäfts.
 * @nicht-modelliert p94h/t1/satz1, p94h/t1/satz2, p94h/t1/satz3: Übergang zur Fassung 2016 (Prüfungsausschuss, Prüfer).
 * Die Arbeitnehmervertreter im Aufsichtsrat (§ 110 ArbVG), Zustimmungen nach § 28 BWG, die Vergütung des Aufsichtsrats (sagt das GenG nicht).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24 bis 25, 94f, 94h und 94i GenG, OGH RS0120042, RS0059472, RS0059545, RS0059550, RS0059553, RS0059570, RS0036495 (Aufsichtsratspflicht, Zählung, Wahl, Quote, Gericht, Sitzungen, Beschlüsse, Prüfungsausschuss, zustimmungspflichtige Geschäfte, Prozesse, Haftung) | `geng_feststellung`, `geng_aufsichtsrat_zahl`, `geng_aufsichtsrat_waehlbar`, `geng_freiwillig_verweis`, `geng_gericht_bestellt`, `geng_aufsichtsrat_beschluss`, `geng_pruefungsausschuss`, `geng_zustimmung`, `geng_prozesse`
+-- Modultabelle: §§ 24 bis 25, 94h und 94i GenG, OGH RS0120042, RS0059472, RS0059545, RS0059550, RS0059553, RS0059570, RS0036495, RS0023923 (Aufsichtsratspflicht, Zählung, Wahl, Quote, Gericht, Sitzungen, Beschlüsse, Prüfungsausschuss, zustimmungspflichtige Geschäfte, Prozesse, Haftung) | `geng_feststellung`, `geng_aufsichtsrat_zahl`, `geng_aufsichtsrat_waehlbar`, `geng_freiwillig_verweis`, `geng_gericht_bestellt`, `geng_aufsichtsrat_beschluss`, `geng_pruefungsausschuss`, `geng_zustimmung`, `geng_prozesse`
 
 namespace AustrianLawLean.GenG.Aufsichtsrat
 
@@ -378,12 +385,33 @@ def sitzungRechtzeitig (einberufung sitzung : KalenderTag) : Option Wertung := s
 def selbstEinberufen (v : Verlangende30i) (mitglieder vorstandsmitglieder : Nat) (nichtEntsprochen : Wertung) (sachverhaltMitgeteilt : Bool) : Option Ausgang :=
   selbsteinberufungWortlaut30i v mitglieder vorstandsmitglieder nichtEntsprochen sachverhaltMitgeteilt
 
-/-- **§ 24d Abs 3:** Hat der Aufsichtsrat im Geschäftsjahr, das am Tag `beginn` beginnt, oft genug getagt? Mindestens vierteljährlich, aber nur beim Pflicht-Aufsichtsrat (sonst `nichtGeregelt`). Vor Oktober 2008 kein Ergebnis. Fallen März oder April 2020 ins Geschäftsjahr, bleibt ein Verstoß offen.
+/-- **§ 2 Abs 5 des Gesellschaftsrechtlichen COVID-19-Gesetzes:** War eine Sitzung, die spätestens am Tag `faellig` stattfinden musste, in der Zeit fällig, für die das Gesetz eine Lücke entschuldigt? Es nennt den 30. April 2020 als Ende. Vor März 2020 kann COVID-19 keine Sitzung verhindert haben. -/
+def pandemieZeit (faellig : Datum) : Bool := Datum.le ⟨2020, 3, 1⟩ faellig && Datum.le faellig ⟨2020, 4, 30⟩
+
+/-- Liegt zwischen zwei Tagen höchstens ein Vierteljahr? War die Sitzung dazwischen in der Pandemiezeit fällig, zählt sie, als hätte sie am letzten möglichen Tag stattgefunden. -/
+def abstandEntschuldigt (vorher nachher : Datum) : Bool :=
+  let faellig := vorher.plusMonate 3
+  Datum.le nachher faellig || (pandemieZeit faellig && Datum.le nachher (faellig.plusMonate 3))
+
+/-- **§ 24d Abs 3 mit § 2 Abs 5 des Gesellschaftsrechtlichen COVID-19-Gesetzes:** Wurde vierteljährlich getagt, wenn die Sitzungen von März und April 2020 entschuldigt sind? Beide Lesarten von ‚vierteljährlich‘ wie bei `vierteljaehrlich30i`: `ja`, wenn beide erfüllt sind, `nein`, wenn keine, sonst `offen`. -/
+def vierteljaehrlichEntschuldigt (beginn : Datum) (sitzungen : List Zusammenkunft30i) : Wertung :=
+  let tage := sitzungstage30i beginn sitzungen
+  let jedesQuartal := [0, 1, 2, 3].all fun k => tage.any (imVierteljahr30i beginn k) || pandemieZeit (beginn.plusMonate (3 * k + 3)).vortag
+  let abstaende := ((beginn :: tage).zip (tage ++ [beginn.plusMonate 12])).all fun p => abstandEntschuldigt p.1 p.2
+  if jedesQuartal && abstaende then .ja else if jedesQuartal || abstaende then .offen else .nein
+
+/-- **§ 24d Abs 3:** Hat der Aufsichtsrat im Geschäftsjahr, das am Tag `beginn` beginnt, oft genug getagt? Mindestens vierteljährlich, aber nur beim Pflicht-Aufsichtsrat (sonst `nichtGeregelt`). Vor Oktober 2008 kein Ergebnis.
+    `unmoeglich`: Sitzungen waren wegen COVID-19 bis 30. April 2020 nicht möglich. Das entschuldigt nur Sitzungen, die im März oder April 2020 fällig waren.
     * @key p24d/abs3 -/
-def oftGenugGetagt (a : Art) (beginn : KalenderTag) (sitzungen : List Zusammenkunft30i) : Option Ausgang :=
+def oftGenugGetagt (a : Art) (beginn : KalenderTag) (sitzungen : List Zusammenkunft30i) (unmoeglich : Wertung) : Option Ausgang :=
   if Datum.lt beginn.1 neufassungAb then none
   else if a = .freiwillig then some .nichtGeregelt
-  else (vierteljaehrlich30i beginn.1 sitzungen).map fun w => erlaubtWenn (if w = .nein ∧ Datum.le beginn.1 ⟨2020, 4, 30⟩ = true ∧ Datum.lt ⟨2020, 3, 1⟩ (beginn.1.plusMonate 12) = true then .offen else w)
+  else (vierteljaehrlich30i beginn.1 sitzungen).map fun streng =>
+    let entschuldigt := vierteljaehrlichEntschuldigt beginn.1 sitzungen
+    erlaubtWenn (match unmoeglich with
+      | .ja => entschuldigt
+      | .nein => streng
+      | .offen => if streng = entschuldigt then streng else .offen)
 
 /-! ## Aufgaben und Rechte (§ 24e Abs 1, 2, 4 und 5) -/
 
@@ -508,8 +536,7 @@ def aufDerListe (g : Grenzen) : Geschaeft → Ausgang
 /-- **§ 24e Abs 3:** Braucht das Geschäft die Zustimmung des Aufsichtsrats? `angeordnet`: Vertrag, Generalversammlung oder Aufsichtsrat verlangen sie für diese Art von Geschäft. Sonst gilt die Liste, aber nur beim Pflicht-Aufsichtsrat. Vor Oktober 2008 kein Ergebnis.
     Die Regel wirkt nur intern (`GenG.Vorstand.internGrenzeWirkt`).
     * @key p24e/abs3/satz1
-    * @key p24e/abs3/satz2
-    * @key p94f/t1/satz1 -/
+    * @key p24e/abs3/satz2 -/
 def zustimmungNoetig (tag : KalenderTag) (a : Art) (angeordnet : Bool) (g : Grenzen) (x : Geschaeft) : Option Ausgang :=
   seit neufassungAb tag (if angeordnet then .besteht else if a = .freiwillig then .nichtGeregelt else aufDerListe g x)
 
@@ -688,13 +715,24 @@ theorem geng_einberufung :
     sitzungRechtzeitig (kt 2026 3 2) (kt 2026 3 16) = some .ja ∧ sitzungRechtzeitig (kt 2026 3 2) (kt 2026 3 17) = some .nein ∧ sitzungRechtzeitig (kt 2026 3 2) (kt 2026 3 1) = none ∧ sitzungRechtzeitig (kt 2026 3 20) (kt 2026 4 7) = some .offen := by
   decide +kernel
 
-/-- **§ 24d Abs 3:** Eine Sitzung in jedem Quartal genügt. Zwei im Jahr genügen nicht, außer in einem Geschäftsjahr, in das der März oder April 2020 fällt: Dort bleibt es offen. -/
+/-- **§ 24d Abs 3:** Eine Sitzung in jedem Quartal genügt. Zwei im Jahr genügen nicht. -/
 theorem geng_sitzungen :
-    oftGenugGetagt .pflicht (kt 2026 1 1) [⟨⟨2026, 3, 10⟩, .sitzung⟩, ⟨⟨2026, 6, 9⟩, .sitzung⟩, ⟨⟨2026, 9, 8⟩, .sitzung⟩, ⟨⟨2026, 12, 7⟩, .sitzung⟩] = some .besteht ∧
-    oftGenugGetagt .pflicht (kt 2026 1 1) [⟨⟨2026, 3, 10⟩, .sitzung⟩, ⟨⟨2026, 9, 8⟩, .sitzung⟩] = some .ausgeschlossen ∧ oftGenugGetagt .freiwillig (kt 2026 1 1) [] = some .nichtGeregelt ∧ oftGenugGetagt .freiwillig (kt 2008 9 30) [] = none ∧
-    oftGenugGetagt .pflicht (kt 2020 1 1) [⟨⟨2020, 9, 8⟩, .sitzung⟩] = some .offen ∧ oftGenugGetagt .pflicht (kt 2020 4 30) [] = some .offen ∧ oftGenugGetagt .pflicht (kt 2020 5 1) [] = some .ausgeschlossen ∧
-    oftGenugGetagt .pflicht (kt 2019 3 1) [] = some .ausgeschlossen ∧ oftGenugGetagt .pflicht (kt 2019 3 2) [] = some .offen ∧
-    oftGenugGetagt .pflicht (kt 2008 9 30) [] = none ∧ oftGenugGetagt .pflicht (kt 2008 10 1) [] = some .ausgeschlossen := by
+    oftGenugGetagt .pflicht (kt 2026 1 1) [⟨⟨2026, 3, 10⟩, .sitzung⟩, ⟨⟨2026, 6, 9⟩, .sitzung⟩, ⟨⟨2026, 9, 8⟩, .sitzung⟩, ⟨⟨2026, 12, 7⟩, .sitzung⟩] .nein = some .besteht ∧
+    oftGenugGetagt .pflicht (kt 2026 1 1) [⟨⟨2026, 3, 10⟩, .sitzung⟩, ⟨⟨2026, 9, 8⟩, .sitzung⟩] .nein = some .ausgeschlossen ∧ oftGenugGetagt .pflicht (kt 2026 1 1) [⟨⟨2026, 3, 10⟩, .sitzung⟩, ⟨⟨2026, 9, 8⟩, .sitzung⟩] .ja = some .ausgeschlossen ∧
+    oftGenugGetagt .freiwillig (kt 2026 1 1) [] .nein = some .nichtGeregelt ∧ oftGenugGetagt .freiwillig (kt 2008 9 30) [] .nein = none ∧
+    oftGenugGetagt .pflicht (kt 2008 9 30) [] .nein = none ∧ oftGenugGetagt .pflicht (kt 2008 10 1) [] .nein = some .ausgeschlossen := by
+  decide +kernel
+
+/-- **§ 2 Abs 5 des Gesellschaftsrechtlichen COVID-19-Gesetzes:** Fiel im Jahr 2020 nur die Sitzung des ersten Quartals aus, ist das kein Verstoß, wenn sie wegen COVID-19 nicht möglich war. Fehlen auch frühere oder spätere Sitzungen, bleibt es ein Verstoß. -/
+theorem geng_sitzungen_pandemie :
+    (let ab2 : List Zusammenkunft30i := [⟨⟨2020, 6, 9⟩, .sitzung⟩, ⟨⟨2020, 9, 8⟩, .sitzung⟩, ⟨⟨2020, 12, 7⟩, .sitzung⟩]
+     oftGenugGetagt .pflicht (kt 2020 1 1) ab2 .ja = some .besteht ∧ oftGenugGetagt .pflicht (kt 2020 1 1) ab2 .nein = some .ausgeschlossen ∧ oftGenugGetagt .pflicht (kt 2020 1 1) ab2 .offen = some .offen) ∧
+    oftGenugGetagt .pflicht (kt 2020 1 1) [⟨⟨2020, 9, 8⟩, .sitzung⟩] .ja = some .ausgeschlossen ∧ oftGenugGetagt .pflicht (kt 2020 1 1) [⟨⟨2020, 9, 8⟩, .sitzung⟩] .offen = some .ausgeschlossen ∧
+    oftGenugGetagt .pflicht (kt 2019 3 2) [] .ja = some .ausgeschlossen ∧ oftGenugGetagt .pflicht (kt 2020 4 30) [] .ja = some .ausgeschlossen ∧
+    oftGenugGetagt .pflicht (kt 2020 1 1) [⟨⟨2020, 7, 2⟩, .sitzung⟩, ⟨⟨2020, 10, 1⟩, .sitzung⟩] .ja = some .ausgeschlossen ∧
+    oftGenugGetagt .pflicht (kt 2020 1 1) [⟨⟨2020, 6, 9⟩, .sitzung⟩, ⟨⟨2020, 9, 30⟩, .sitzung⟩, ⟨⟨2020, 12, 7⟩, .sitzung⟩] .ja = some .offen ∧
+    pandemieZeit ⟨2020, 2, 29⟩ = false ∧ pandemieZeit ⟨2020, 3, 1⟩ = true ∧ pandemieZeit ⟨2020, 4, 30⟩ = true ∧ pandemieZeit ⟨2020, 5, 1⟩ = false ∧
+    abstandEntschuldigt ⟨2020, 1, 1⟩ ⟨2020, 7, 1⟩ = true ∧ abstandEntschuldigt ⟨2020, 1, 1⟩ ⟨2020, 7, 2⟩ = false ∧ abstandEntschuldigt ⟨2020, 5, 5⟩ ⟨2020, 8, 5⟩ = true ∧ abstandEntschuldigt ⟨2020, 5, 5⟩ ⟨2020, 8, 6⟩ = false := by
   decide +kernel
 
 /-- **§ 24e Abs 1, 2, 4 und 5:** Lehnt der Vorstand den Bericht ab, braucht ein einzelnes Mitglied Unterstützung, der Vorsitz nicht. Bücher prüfen zwei beauftragte Mitglieder. Eine vorläufige Entbindung gilt, bis die Generalversammlung entscheidet. -/

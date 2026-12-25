@@ -92,7 +92,7 @@ theorem frage_genossenschaft_aufsichtsrat_drei_jahre :
 
 open GenG.Aufsichtsrat in
 /-- **Frage:** Der Aufsichtsrat Ihrer Genossenschaft hat sechs Mitglieder. Drei kommen, eines lässt sich vertreten. Kann er entscheiden?
-    **Antwort:** Ja, wenn der Vertrag nicht mehr verlangt. Die Hälfte der Mitglieder muss teilnehmen, und wer vertreten wird, zählt dabei nicht mit. Mit nur zwei Anwesenden und einer Vertretung ginge es nicht. (§ 24c Abs 4 und 7 GenG) -/
+    **Antwort:** Ja, wenn nicht Vertrag, Generalversammlung oder Aufsichtsrat eine höhere Zahl verlangen. Die Hälfte der Mitglieder muss teilnehmen, und wer vertreten wird, zählt dabei nicht mit. Mit nur zwei Anwesenden und einer Vertretung ginge es nicht. (§ 24c Abs 4 und 7 GenG) -/
 theorem frage_genossenschaft_aufsichtsrat_sitzung :
     beschlussfaehig 6 3 1 none = some true ∧ beschlussfaehig 6 2 1 none = some false := by
   decide
@@ -128,18 +128,18 @@ theorem frage_genossenschaft_zu_wenige_da :
   decide
 
 open GenG.Generalversammlung ZPO.UebergangRegel in
-/-- **Frage:** Die Versammlung hat beschlossen, dass alle Mitglieder höher haften. Sie haben dagegen gestimmt. Kommen Sie davon los?
-    **Antwort:** Vielleicht. Sie müssen noch in der Versammlung zu Protokoll widersprochen haben und spätestens 14 Tage nach der Eintragung ins Protokollbuch kündigen. Nur dagegen zu stimmen reicht nicht. Waren Sie nicht dort, genügt die Kündigung. (§ 33 Abs 4 GenG) -/
+/-- **Frage:** Die Versammlung hat beschlossen, dass alle Mitglieder höher haften oder höhere Geschäftsanteile zeichnen. Sie haben dagegen gestimmt. Kommen Sie davon los?
+    **Antwort:** Ja, wenn Sie noch in der Versammlung zu Protokoll widersprochen haben, spätestens 14 Tage nach der Eintragung ins Protokollbuch kündigen und dann auch ausscheiden. Nur dagegen zu stimmen reicht nicht. Waren Sie weder dort noch vertreten, brauchen Sie keinen Widerspruch. (§ 33 Abs 4 GenG) -/
 theorem frage_genossenschaft_hoehere_haftung :
-    erhoehungGiltNicht (.dagegen true) (kt 2026 3 2) (some (kt 2026 3 16)) true = some .ja ∧ erhoehungGiltNicht (.dagegen false) (kt 2026 3 2) (some (kt 2026 3 16)) true = some .nein ∧
+    erhoehungGiltNicht (.dagegen true) (kt 2026 3 2) (some (kt 2026 3 16)) true = some .ja ∧ erhoehungGiltNicht (.dagegen false) (kt 2026 3 2) (some (kt 2026 3 16)) true = some .nein ∧ erhoehungGiltNicht (.dagegen true) (kt 2026 3 2) (some (kt 2026 3 16)) false = some .nein ∧
     erhoehungGiltNicht .abwesend (kt 2026 3 2) (some (kt 2026 3 16)) true = some .ja := by
   decide +kernel
 
 open GenG.Generalversammlung in
 /-- **Frage:** Nach dem Vertrag schließt die Generalversammlung Mitglieder aus. Jetzt hat Sie der Vorstand ausgeschlossen. Gilt das?
-    **Antwort:** Nein. Ausschließen kann nur das Organ, das der Vertrag dafür nennt, und nur aus einem Grund, der im Vertrag steht. Sieht der Vertrag eine Berufung vor, müssen Sie in der Regel zuerst berufen, bevor Sie klagen. (OGH RS0059729, RS0045598) -/
+    **Antwort:** Nein. Der Vertrag nennt hier die Generalversammlung, der Vorstand darf Sie deshalb nicht ausschließen. Sieht der Vertrag eine Berufung vor, müssen Sie in der Regel zuerst berufen, bevor Sie klagen. (OGH RS0059729, RS0045598) -/
 theorem frage_genossenschaft_ausschluss_durch_vorstand :
-    ausschlussWirksam (ausschlussDurch .generalversammlung .vorstand) .ja false false = .ausgeschlossen ∧ gerichtPrueft true false = .ausgeschlossen ∧ gerichtPrueft true true = .besteht := by
+    ausschlussWirksam (ausschlussDurch false .generalversammlung .vorstand) .ja false false = .ausgeschlossen ∧ gerichtPrueft true false .nein = .ausgeschlossen ∧ gerichtPrueft true true .nein = .besteht := by
   decide
 
 open GenG.Generalversammlung in
