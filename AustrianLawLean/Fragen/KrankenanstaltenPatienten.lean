@@ -53,7 +53,7 @@ theorem salzburger_begleitung :
 /-- Frage: Kann ein Salzburger Spital jemanden entlassen, der wiederholt gegen die Hausordnung verstößt, obwohl er noch
 Spitalspflege braucht, wenn er nicht unabweisbar ist?
 
-Ja. § 56 Abs 2 SKAG sagt, dass er dann zu entlassen ist. -/
+Ja. § 56 Abs 1 SKAG sagt, dass er dann zu entlassen ist. -/
 theorem hausordnung_salzburg :
     SKAG.Patient.zuEntlassen ⟨2026, 3, 9⟩ ⟨.nein, false, .ja, .nein⟩ = .ja := by decide +kernel
 
@@ -75,7 +75,7 @@ theorem obduktion_ohne_zustimmung :
 /-- Frage: Wird in der Steiermark durch ein Ansuchen um Ratenzahlung die Frist für den Einspruch gegen die Spitalsrechnung
 gewahrt?
 
-Nein. Ansuchen um Zahlungsaufschub oder Teilzahlung gelten nicht als Einspruch (§ 85 Abs 5 StKAG). -/
+Nein. Ansuchen um Zahlungsaufschub oder Teilzahlung gelten nicht als Einspruch (§ 85 Abs 3 StKAG). -/
 theorem raten_kein_einspruch :
     StKAG.Gebuehren.wirksamerEinspruch ⟨2026, 3, 9⟩ ⟨⟨2026, 3, 10⟩, true, true, true, true⟩ none argKalender = .nein := by
   decide +kernel

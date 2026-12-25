@@ -15,14 +15,14 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): �
   entrichten.“
 * **§ 85 Abs 1:** „Sie sind mit dem Tage der Vorschreibung fällig und innerhalb von zwei Wochen zu bezahlen. Nach Ablauf von sechs
   Wochen ab dem Fälligkeitstag sind die gesetzlichen Verzugszinsen zu verrechnen.“
-* **§ 85 Abs 5:** „Gegen die Gebührenrechnung kann die/der Verpflichtete binnen zwei Wochen nach Zustellung schriftlich bei der
+* **§ 85 Abs 3:** „Gegen die Gebührenrechnung kann die/der Verpflichtete binnen zwei Wochen nach Zustellung schriftlich bei der
   Stelle einen begründeten Einspruch erheben, welche die Gebührenrechnung ausgestellt hat. Wird innerhalb dieser Frist kein
   begründeter Einspruch erhoben, so gilt die in der Gebührenrechnung ausgewiesene Zahlungsverpflichtung als endgültig. Ansuchen um
   Gewährung eines Zahlungsaufschubes oder von Teilzahlung gelten nicht als Einspruch.“
-* **§ 85 Abs 6:** „Die Gebührenrechnung ist vollstreckbar und gilt als Rückstandsausweis entweder nach Ablauf der zweiwöchigen
-  Zahlungsfrist (Abs. 1) oder nach Ablauf von zwei Wochen, gerechnet vom Tage des Ablaufes der erstreckten Zahlungsfrist (Abs. 1)
-  oder bei Nichtbezahlung von Teilbeträgen bezüglich des gesamten aushaftenden Betrages nach Ablauf von zwei Wochen nach
-  Fälligkeit eines Teilbetrages oder nach Ablauf von zwei Wochen nach rechtskräftiger Entscheidung.“
+* **§ 85 Abs 4:** „Die Gebührenrechnung ist vollstreckbar und gilt als Rückstandsausweis entweder 1. nach Ablauf der zweiwöchigen
+  Zahlungsfrist (Abs. 1) oder 2. nach Ablauf von zwei Wochen, gerechnet vom Tage des Ablaufes der erstreckten Zahlungsfrist (Abs. 1)
+  oder 3. bei Nichtbezahlung von Teilbeträgen bezüglich des gesamten aushaftenden Betrages nach Ablauf von zwei Wochen nach
+  Fälligkeit eines Teilbetrages oder 4. nach Ablauf von zwei Wochen nach rechtskräftiger Entscheidung.“
 
 ## Stichtage
 
@@ -63,8 +63,8 @@ Siehe ‚Stichtage‘.
 ## Nicht modelliert
 
 Die Erhebungen bei der Aufnahme und die Einbringung durch die Hauptanstalt (§ 83 Abs 1 und 3 bis 4), die Teilbeträge und Stundung
-(§ 85 Abs 2), die Blutabnahme (§ 85 Abs 3), der Inhalt der Rechnung (§ 85 Abs 4), die Vollstreckbarkeitsbestätigung und die
-Vollstreckung im Verwaltungsweg (§ 85 Abs 7).
+und die Blutabnahme (§ 85 Abs 1 im Übrigen), der Inhalt der Rechnung (§ 85 Abs 2), die Vollstreckbarkeitsbestätigung und die
+Vollstreckung im Verwaltungsweg (§ 85 Abs 5).
 -/
 
 -- Modultabelle: §§ 83 bis 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `dritte_nicht_gebunden`
@@ -141,7 +141,7 @@ theorem zinsen_steiermark_salzburg :
       SKAG.Gebuehren.verzugszinsenZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja := by
   decide +kernel
 
-/-! ## Einspruch (§ 85 Abs 5) -/
+/-! ## Einspruch (§ 85 Abs 3) -/
 
 /-- Eine Eingabe gegen die Gebührenrechnung. -/
 structure Eingabe where
@@ -154,7 +154,7 @@ structure Eingabe where
   nurAufschubOderRaten : Bool
 
 /-- Ist die Eingabe ein wirksamer Einspruch gegen die am `zustellung` zugestellte Rechnung?
-@key 20000106/p85/abs5 -/
+@key 20000106/p85/abs3 -/
 def wirksamerEinspruch (zustellung : Datum) (e : Eingabe) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
   if Datum.lt zustellung inKraft then .offen
   else if !(e.schriftlich && e.begruendet && e.beiRechnungsstelle && !e.nurAufschubOderRaten) then .nein
@@ -183,7 +183,7 @@ inductive Wirkung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 85 Abs 5 Satz 2 nach Ablauf der Frist, `gegenueberDritten`: die Frage betrifft eine andere Person als den, dem die Rechnung
+/-- § 85 Abs 3 Satz 2 nach Ablauf der Frist, `gegenueberDritten`: die Frage betrifft eine andere Person als den, dem die Rechnung
 zugestellt wurde (VwGH 2006/11/0157, Analogie). -/
 def wirkung (einspruch : Wertung) (gegenueberDritten : Bool) : Wirkung :=
   if gegenueberDritten then .keineGegenueberDritten
@@ -200,8 +200,8 @@ theorem wirkung_faelle :
 /-! ## Zuständigkeit der Bezirksverwaltungsbehörde (VwGH Ra 2017/11/0151) -/
 
 /-- Die Behörde entscheidet erst nach Zustellung, fristgerechtem begründetem Einspruch, Nichterledigung durch die Krankenanstalt
-und Vorlage.
-@key 20000106/p85/abs6 -/
+und Vorlage (§ 85 Abs 3 letzte Sätze).
+@key 20000106/p85/abs3 -/
 def behoerdeZustaendig (zugestellt : Bool) (einspruch : Wertung) (vollRechnungGetragen vorgelegt : Bool) : Wertung :=
   if !zugestellt || vollRechnungGetragen || !vorgelegt then .nein else einspruch
 
@@ -211,7 +211,7 @@ theorem behoerde_faelle :
     behoerdeZustaendig true .ja false true = .ja ∧ behoerdeZustaendig true .ja true true = .nein ∧
       behoerdeZustaendig true .ja false false = .nein ∧ behoerdeZustaendig true .nein false true = .nein := by decide
 
-/-! ## Vollstreckbarkeit (§ 85 Abs 6) -/
+/-! ## Vollstreckbarkeit (§ 85 Abs 4) -/
 
 /-- Ab welchem Ereignis die zwei Wochen laufen. -/
 inductive Ereignis where
@@ -233,7 +233,7 @@ def Ereignis.sperrtag : Ereignis → Datum
   | .entscheidung r => Datum.plusTage r 14
 
 /-- Vollstreckbar am `tag`?
-@key 20000106/p85/abs6 -/
+@key 20000106/p85/abs4 -/
 def vollstreckbar (e : Ereignis) (tag : Datum) : Wertung :=
   if Datum.lt e.sperrtag inKraft then .offen else .ofBool (Datum.lt e.sperrtag tag)
 
