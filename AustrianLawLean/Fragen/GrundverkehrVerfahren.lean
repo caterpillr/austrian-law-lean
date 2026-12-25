@@ -34,14 +34,14 @@ theorem bgld_versagung_zu_spaet : versagungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 8
 /-! ## Kärnten -/
 
 open AustrianLawLean.KGVG.Verfahren in
-/-- **Frage:** Für einen Acker in Kärnten biete ich als Nachkomme des Eigentümers eines Nachbarbetriebs mit. Der
+/-- **Frage:** Für einen Acker in Kärnten biete ich als Pächter eines aufstockungsbedürftigen Nachbarbetriebs mit. Der
     Verkehrswert ist 100 000 Euro, der vereinbarte Kaufpreis 130 000 Euro. Muss ich den vollen Kaufpreis bieten?
     **Nein.** Es genügt der um 10 vH erhöhte Verkehrswert, also 110 000 Euro (§ 10 Abs 2 lit l Z 1 K-GVG). -/
 theorem ktn_preisgrenze : anbotPreisCent 10000000 13000000 = 11000000 := by decide
 
 open AustrianLawLean.KGVG.Verfahren in
 /-- **Frage:** Die Kärntner Grundverkehrsbehörde hat auf meinen Antrag zur neuen Versteigerung (eingelangt am 1. September
-    2026) bis 28. Oktober 2026 nicht entschieden. Gilt die Genehmigung als erteilt?
+    2026, innerhalb der vier Wochen nach der Bekanntmachung eingebracht) bis 28. Oktober 2026 nicht entschieden. Gilt die Genehmigung als erteilt?
     **Ja.** Die acht Wochen sind abgelaufen, die Genehmigung gilt als erteilt (§ 25 Abs 2). -/
 theorem ktn_schweigen : giltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 10, 28⟩ = some .ja := by decide +kernel
 
@@ -58,7 +58,7 @@ open AustrianLawLean.NoeGVG.Verfahren in
     Wohnung in Niederösterreich. Ist das nach § 18 Abs 1 Z 2 genehmigungsfrei? (Angenommen: keiner der anderen Fälle des
     § 18 Abs 1 liegt vor.)
     **Nein.** Verlangt sind mindestens zehn Jahre Ehe. -/
-theorem noe_ehe_neun_jahre : genehmigungsfrei18 ⟨false, some 9, false, none, false, false, false⟩ = false := by decide
+theorem noe_ehe_neun_jahre : genehmigungsfrei18 ⟨false, some 9, false, none, ⟨2026, 6, 1⟩, false, false, false⟩ = false := by decide
 
 open AustrianLawLean.NoeGVG.Verfahren in
 /-- **Frage:** Niemand hat sich auf die Kundmachung als Interessent gemeldet, die Bezirksbauernkammer hat nicht Stellung

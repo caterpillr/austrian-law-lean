@@ -37,6 +37,8 @@ Nr. 32/2001, anzuwenden.“ Das RIS führt die Bestimmungen ab dem 6. April 2007
 Verträge `none`. §§ 18, 19, 21, 23 und 32 wurden mit 1. Jänner 2014 neu gefasst (LGBl. Nr. 79/2013); die Fassungen der
 §§ 21 und 32 von 2008 unterscheiden sich in den hier gerechneten Zahlen und Fristen nicht. §§ 18, 19 und 23 sind in der
 früheren Fassung nicht gelesen.
+§ 33 knüpft an den Vertragsabschluss: Die Funktionen für Aufforderung, Benachrichtigung, Einlangen oder Bekanntmachung
+prüfen nur deren Datum und setzen voraus, dass das Rechtsgeschäft seit dem 6. April 2007 abgeschlossen wurde.
 
 ## Lesarten
 
@@ -174,13 +176,26 @@ theorem interessenten_nur_bei_eintritt (k : Kauf) (h : k.eintrittsbereit = false
 example : zulassung ⟨.ja, false, .nein⟩ = .nichtWegenPreis ∧ zulassung ⟨.nein, true, .ja⟩ = .nichtWegenInteressent
     ∧ zulassung ⟨.nein, true, .nein⟩ = .keinHindernis ∧ zulassung ⟨.offen, true, .ja⟩ = .offen := by decide
 
-/-- § 6 Abs 1: Der Kauf ist trotz § 4 zu genehmigen, wenn die Übertragung aus berücksichtigungswürdigen Gründen auf
-    Seiten der Veräußerin oder des Veräußerers erforderlich ist; sonst sagt § 6 Abs 1 nichts (`offen`). -/
-def genehmigungWegenUnabwendbarkeit (kauf : Bool) (erforderlich : Wertung) : Wertung :=
-  if kauf then (if erforderlich = .ja then .ja else .offen) else .offen
+/-- § 6 Abs 1 mit Abs 2 und 4: Der Kauf ist trotz § 4 zu genehmigen (`ja`), wenn die Übertragung aus
+    berücksichtigungswürdigen Gründen auf Seiten der Veräußerin oder des Veräußerers erforderlich ist und weder der Preis
+    noch eine eintretende Person entgegensteht; steht eines davon entgegen, `nein`. Sonst sagt § 6 nichts (`offen`). -/
+def genehmigungWegenUnabwendbarkeit (kauf : Bool) (erforderlich : Wertung) (k : Kauf) : Wertung :=
+  if kauf then
+    match zulassung k with
+    | .nichtWegenPreis => .nein
+    | .nichtWegenInteressent => .nein
+    | .keinHindernis => if erforderlich = .ja then .ja else .offen
+    | .offen => .offen
+  else .offen
 
-example : genehmigungWegenUnabwendbarkeit true .ja = .ja ∧ genehmigungWegenUnabwendbarkeit false .ja = .offen
-    ∧ genehmigungWegenUnabwendbarkeit true .nein = .offen := by decide
+/-- Ein erheblich überhöhter Preis schließt die Genehmigung auch bei Unabwendbarkeit aus. -/
+theorem preis_sperrt_unabwendbarkeit (w : Wertung) (i : Bool) (u : Wertung) :
+    genehmigungWegenUnabwendbarkeit true w ⟨.ja, i, u⟩ = .nein := rfl
+
+example : genehmigungWegenUnabwendbarkeit true .ja ⟨.nein, false, .nein⟩ = .ja
+    ∧ genehmigungWegenUnabwendbarkeit false .ja ⟨.nein, false, .nein⟩ = .offen
+    ∧ genehmigungWegenUnabwendbarkeit true .nein ⟨.nein, false, .nein⟩ = .offen
+    ∧ genehmigungWegenUnabwendbarkeit true .ja ⟨.nein, true, .ja⟩ = .nein := by decide
 
 /-- § 6 Abs 2: Frist von sechs Wochen (42 Tage) zum Namhaftmachen ab der Benachrichtigung. -/
 def interessentRechtzeitig (benachrichtigung tag : Datum) : Option Wertung :=
