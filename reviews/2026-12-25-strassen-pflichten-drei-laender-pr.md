@@ -80,3 +80,14 @@ Ausnahme für die modellierten Bestimmungen.
 | 7 | Schlüssel `p71/abs3/satz1` entfernt und als nicht modelliert geführt. |
 | 8 | Schlüssel je Satz; `ohneVerfahrenVeranlassen` trägt § 52 Abs 2 Satz 2. |
 | 9, 10, 12 | Docstring, Frage und ‚Nicht modelliert‘ (§ 75a) berichtigt. |
+
+## Nachtrag: Endkontrolle vor dem Beitrag
+
+Dritter Durchgang durch einen KI-Agenten: Gesetzestexte und Rechtssätze im RIS neu gelesen, jeder Satz gegen seinen Docstring.
+
+| Fund | Klasse | Erledigung |
+|---|---|---|
+| `OoeStrG/Pflichten.lean`, `behoerdeEntscheidet`: VwGH 2011/06/0091 war als Beleg dafür angeführt, dass kein Antrag nötig sei. Der Rechtssatz verlangt einen eigenen Antrag an die Behörde. | 2 | Eingabe `antragAnBehoerde`, Satz `anschluss_braucht_eigenen_antrag`, Kopf berichtigt; ebenso die Anführung in `OoeStrG/Anrainer.lean`. |
+| `TirStrG/Enteignungsverfahren.lean`, `uebereinkommenNichtAusgeschlossen`: § 69 Abs 2 lit b nennt anders als lit a nicht das Eigentum; bei anderen Rechten an einem Teil kam ein sicheres ‚nicht ausgeschlossen‘ heraus. | 3 | Ergebnis ist eine `Wertung`, dieser Fall ist `offen`. |
+| Schlüssel zu weit: Oö. § 37 Abs 2 Satz 2 (Bestandnehmer), Tirol § 57 Abs 6, 7 und 10 sowie § 71 Abs 2 und 4 galten ganz als modelliert. | 3 | Schlüssel je Satz, der Rest steht unter ‚Nicht modelliert‘ oder ist zugeordnet. |
+| ECLI fehlte bei vier Entscheidungen, falscher Docstring bei `Behoerde`. | 4 | Ergänzt und berichtigt. |

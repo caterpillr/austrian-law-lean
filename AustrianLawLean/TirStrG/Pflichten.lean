@@ -52,6 +52,10 @@ Berufung an den unabhängigen Verwaltungssenat). §§ 57 und 57b gelten in diese
 * @nicht-modelliert 20000250/p56/abs6: Eintreibung im Verwaltungsweg
 * @nicht-modelliert 20000250/p57/abs2: Verbot der Diskriminierung des internationalen Verkehrs und der Wettbewerbsverzerrung, unionsrechtliche Wertung
 * @nicht-modelliert 20000250/p57/abs5: Verhältnis zur Dauer ohne Maßstab außer den Grenzen der Abs 6 und 7
+* @nicht-modelliert 20000250/p57/abs6/satz1: Aufzählung der Zeiträume, die für schwere Nutzfahrzeuge mindestens anzubieten sind
+* @nicht-modelliert 20000250/p57/abs7/satz1: Aufzählung der Zeiträume, die für Pkw und leichte Fahrzeuge mindestens anzubieten sind
+* @nicht-modelliert 20000250/p57/abs10/satz1-2: Entstehen und Fälligkeit mit dem Beginn der Benutzung, ohne weitere Bedingung
+* @nicht-modelliert 20000250/p57/abs10/satz5: Hinweis auf die spätere Einhebung, ohne genannte Rechtsfolge
 * @nicht-modelliert 20000250/p57b/abs1: Genehmigungsvorbehalt, die Voraussetzungen stehen in Abs 2 und 3
 * @nicht-modelliert 20000250/p57b/abs4: Bekanntmachung durch den Straßenverwalter ohne Frist und Form
 * @nicht-modelliert 20000250/p58/abs3: Duldungspflicht und Entscheidung der Behörde über einzelne Vorarbeiten auf Antrag
@@ -176,8 +180,8 @@ inductive Klasse where
 
 /-- **§ 57 Abs 6 und 7**: Höchstanteil des Tarifs am Jahrestarif in Prozent; `none`, wo der Wortlaut keine Grenze nennt (schwer: kein
     Zehn-Tages- und Zweimonatstarif vorgesehen).
-    @key 20000250/p57/abs6
-    @key 20000250/p57/abs7 -/
+    @key 20000250/p57/abs6/satz2
+    @key 20000250/p57/abs7/satz2 -/
 def hoechstProzent : Klasse → Zeitraum → Option Nat
   | .schwer, .tag => some 2
   | .schwer, .woche => some 5
@@ -192,8 +196,8 @@ def hoechstProzent : Klasse → Zeitraum → Option Nat
 /-- Hält der Tarif (Cent) die Grenze gegenüber dem Jahrestarif (Cent) ein? `ja` heißt nur: Diese Grenze ist eingehalten, nicht, dass die
     Gebühr sonst zulässig ist. `offen`, wo der Wortlaut keine Grenze nennt.
     Kreuzmultiplikation, die Grenze selbst ist zulässig („nicht mehr als“).
-    @key 20000250/p57/abs6
-    @key 20000250/p57/abs7 -/
+    @key 20000250/p57/abs6/satz2
+    @key 20000250/p57/abs7/satz2 -/
 def tarifGrenzeEingehalten (k : Klasse) (z : Zeitraum) (tarifCent vollTarifCent : Nat) : Wertung :=
   match hoechstProzent k z with
   | none => .offen
@@ -229,7 +233,7 @@ def befreit : Fahrzeugeinsatz → Wertung
 
 /-- **§ 57 Abs 10 Satz 3 und 4**: Schuldner ist der Lenker oder der Zulassungsbesitzer; mehrere haften zur ungeteilten Hand.
     Liefert, ob jemand in dieser Stellung schuldet.
-    @key 20000250/p57/abs10 -/
+    @key 20000250/p57/abs10/satz3-4 -/
 def schuldet (lenker zulassungsbesitzer : Bool) : Bool := lenker || zulassungsbesitzer
 
 /-- **§ 57b Abs 5**: Die Genehmigung ist zu widerrufen, wenn die Voraussetzungen nicht mehr vorliegen oder die Einnahmen die Aufwendungen

@@ -29,8 +29,8 @@ gesehen. OGH, VfGH und Entscheidungstexte nicht abgefragt.
 * VwGH 30. 10. 1980, 1320/78 (ECLI:AT:VWGH:1980:1978001320.X01), zum Verbot der Ableitung auf Interessentenwege ohne Zustimmung
   (heute § 26 Abs 2): es »bezieht sich auf Maßnahmen zur Veränderung der natürlichen Abflußverhältnisse, welche nach der Einrichtung des Weges und
   nach dem Inkrafttreten der Novelle LGBl. Nr. 202/63 - also ab dem 26.8.1963 - vorgenommen wurden«. Daher die Eingabe `veraenderungNach1963`
-  in `ableitung`; die Übertragung auf andere Straßen ist eine **Analogie**.
-* VwGH 17. 2. 2004, 2001/06/0051: Das Kotfängerverbot gibt keine Ermächtigung für einen Entfernungsauftrag; `ableitung` sagt nur, ob die
+  in `ableitungZulaessig`; die Übertragung auf andere Straßen ist eine **Analogie**.
+* VwGH 17. 2. 2004, 2001/06/0051 (ECLI:AT:VWGH:2004:2001060051.X01): Das Kotfängerverbot gibt keine Ermächtigung für einen Entfernungsauftrag; `ableitungZulaessig` sagt nur, ob die
   Ableitung erlaubt ist.
 
 ## Geltungsbeginn
@@ -98,7 +98,7 @@ def ersatzAntraegbar (eingelangt heute : Datum) (erteilt abgelehnt : Bool) : Opt
             && decide (heute.toTag ≤ (eingelangt.plusTage 42).toTag + 44) then .offen else .ja
       | .offen => .offen
 
-/-- Art der Straße nach § 7 Abs 1: `ziffer1bis3` (Landes-, Eisenbahnzufahrt- und Konkurrenzstraßen) oder andere. -/
+/-- Die zuständige Behörde. -/
 inductive Behoerde where
   | landesregierung | gemeinde
   deriving DecidableEq, Repr
@@ -223,7 +223,7 @@ def ableitungZulaessigAm (tag : Datum) (f : Fluessigkeit) (veraenderungNach1963 
 
 /-! ## § 27: Entscheidung, Entschädigung, Schadenersatz -/
 
-/-- **§ 27 Abs 1 Satz 1** (`false` = Landes-, Eisenbahn-Zufahrt- und Konkurrenzstraßen):: Über Notwendigkeit und Umfang der Maßnahmen nach § 26 entscheidet bei Landes-, Eisenbahnzufahrt- und
+/-- **§ 27 Abs 1 Satz 1** (`false` = Landes-, Eisenbahn-Zufahrt- und Konkurrenzstraßen): Über Notwendigkeit und Umfang der Maßnahmen nach § 26 entscheidet bei Landes-, Eisenbahnzufahrt- und
     Konkurrenzstraßen die Landesregierung, bei Gemeindestraßen und Interessentenwegen die Gemeinde.
     @key 20000068/p27/abs1/satz1 -/
 def behoerde27 (gemeindeOderInteressentenweg : Bool) : Behoerde :=

@@ -18,7 +18,7 @@ Keine Rechtsauskunft. Siehe README.
 
 VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStG OÖ 1991`): § 19 3 Treffer, § 20 6 Treffer, alle gesehen. OGH, VfGH und Entscheidungstexte nicht abgefragt.
 * VwGH 2001/10/0134, ECLI:AT:VWGH:2004:2001100134.X02: § 19 Abs 1 »betrifft lediglich die Pflanzung einzelner Bäume, Baumreihen und Sträucher (also nicht Wald iSd Forstgesetzes 1975)«. So trennt auch das Modell `pflanzen` (Abs 1) von `waldAnordnung` (Abs 2).
-* VwGH 2011/06/0091, ECLI:AT:VWGH:2011:2011060091.X01: »Im gesamten § 20 OÖ LStG 1991 ist von einem Antrag nicht die Rede«; `anschlussZustimmung` verlangt keinen Antrag als Eingabe.
+* VwGH 2011/06/0091, ECLI:AT:VWGH:2011:2011060091.X01: »Im gesamten § 20 OÖ LStG 1991 ist von einem Antrag nicht die Rede«; der Rechtssatz setzt den Antrag aber »als selbstverständlich« voraus. `anschlussZustimmung` prüft nur die sachlichen Voraussetzungen; zum weiteren Antrag an die Behörde siehe `OoeStrG.Pflichten.behoerdeEntscheidet`.
 * Die übrigen Treffer betreffen Vollstreckung, Waldeigenschaft und die Parteistellung nach § 31 und ändern keine Funktion.
 
 ## Geltungsbeginn

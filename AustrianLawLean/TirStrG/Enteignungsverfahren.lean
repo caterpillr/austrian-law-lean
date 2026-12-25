@@ -23,7 +23,7 @@ Keine Rechtsauskunft. Siehe README.
 VwGH-Rechtssätze, RIS-Normsuche vom 25. 12. 2026 (`LStG Tir`): § 62 36 Treffer (die zehn jüngsten gesehen), § 65 4 (alle gesehen).
 OGH, VfGH und Entscheidungstexte nicht abgefragt.
 
-* VwGH 27. 2. 2015, 2012/06/0207 (ECLI in der Trefferliste): Im Enteignungsverfahren ist nicht mehr die Notwendigkeit der Straße,
+* VwGH 27. 2. 2015, 2012/06/0207 (ECLI:AT:VWGH:2015:2012060207.X01): Im Enteignungsverfahren ist nicht mehr die Notwendigkeit der Straße,
   sondern im Wesentlichen nur mehr die Frage zu prüfen, ob die Enteignung der Grundstücke im beantragten Umfang erforderlich ist. Daher gilt
   in `bedarfNachgewiesen` der Bedarf mit der rechtskräftigen Straßenbaubewilligung als nachgewiesen (§ 62 Abs 2), was der Text selbst sagt.
 * VwGH 20. 8. 2024, Ra 2021/06/0164 (ECLI:AT:VWGH:2024:RA2021060164.L01): »Allfällige mittelbare Enteignungsfolgen, wie vorliegend
@@ -58,6 +58,7 @@ zum privaten Rechtsträger hinzugekommen, die Fristen gleich); §§ 63, 65, 66, 
 * @nicht-modelliert 20000250/p69/abs5: Exekutionstitel, Verweis auf die Exekutionsordnung
 * @nicht-modelliert 20000250/p70/abs1: Schriftform des Bescheides
 * @nicht-modelliert 20000250/p70/abs2: Inhalt des Bescheides als Aufzählung
+* @nicht-modelliert 20000250/p71/abs2/s1: Verteilung des hinterlegten Betrags nach der Exekutionsordnung, Verweis
 * @nicht-modelliert 20000250/p71/abs8: Verwaltungsvollstreckung, Verfahren
 * @nicht-modelliert 20000250/p71/abs9: Abweichende Verträge bleiben möglich, ohne eigene Rechtsfolge
 * § 61 Abs 1 (Zwecke lit a bis h als Liste), § 63 Abs 1 (einräumbare Rechte), Abs 4 (Umfang ‚erforderlich‘), Abs 7 außer dem Vergleich.
@@ -212,11 +213,15 @@ def ausgleichCent (nachAbs4Cent nachAbs3Cent : Nat) : Nat := nachAbs4Cent - nach
 /-! ## §§ 69 bis 72: Übereinkommen, Frist, Vollzug -/
 
 /-- **§ 69 Abs 2**: Bei Einräumung des Eigentums an einem mit Hypothek belasteten Grundstück nur mit Zustimmung des Gläubigers (lit a);
-    wird nur ein Teil enteignet, braucht es sie nur, wenn der Rest die Sicherstellung nicht mehr bietet (lit b, § 1374 ABGB). Andere
-    Enteignungen erfasst der Absatz nicht. Liefert, ob der Absatz dem Übereinkommen nicht entgegensteht.
+    wird nur ein Teil enteignet, braucht es sie nur, wenn der Rest die Sicherstellung nicht mehr bietet (lit b, § 1374 ABGB). Lit b
+    nennt anders als lit a nicht das Eigentum: Werden an einem Teil nur andere Rechte eingeräumt und sichert der Rest nicht mehr, ist es `offen`.
+    Sonstige Enteignungen erfasst der Absatz nicht (`ja`). Liefert, ob der Absatz dem Übereinkommen nicht entgegensteht.
     @key 20000250/p69/abs2 -/
-def uebereinkommenNichtAusgeschlossen (eigentumEnteignet hypothekBelastet teilEnteignet restSichert zustimmungGlaeubiger : Bool) : Bool :=
-  !(eigentumEnteignet && hypothekBelastet) || zustimmungGlaeubiger || (teilEnteignet && restSichert)
+def uebereinkommenNichtAusgeschlossen (eigentumEnteignet hypothekBelastet teilEnteignet restSichert zustimmungGlaeubiger : Bool) : Wertung :=
+  if !hypothekBelastet || zustimmungGlaeubiger || (teilEnteignet && restSichert) then .ja
+  else if eigentumEnteignet then .nein
+  else if teilEnteignet then .offen
+  else .ja
 
 /-- **§ 69 Abs 4**: Nach dem Enteignungsbescheid ist ein Übereinkommen nur noch bis zur Zahlung bzw. Hinterlegung möglich, spätestens drei
     Monate nach dem rechtskräftigen Ausspruch. `none` vor dem 1. 1. 2014. Lief die Frist über die COVID-19-Unterbrechung (22. 3. bis
@@ -255,18 +260,23 @@ def ausgleichRechtzeitig (leistung zahltag : Datum) : Option Wertung :=
 
 /-- **§ 71 Abs 2**: Statt Zahlung ist der Betrag beim Bezirksgericht zu hinterlegen: Fälle des § 1425 ABGB, Hypothek ohne
     Freistellungserklärung, Annahmeverweigerung.
-    @key 20000250/p71/abs2 -/
+    @key 20000250/p71/abs2/satz1
+    @key 20000250/p71/abs2/lita
+    @key 20000250/p71/abs2/litb
+    @key 20000250/p71/abs2/litc -/
 def hinterlegen (faellUnter1425 hypothekOhneFreistellung annahmeVerweigert : Bool) : Bool :=
   faellUnter1425 || hypothekOhneFreistellung || annahmeVerweigert
 
 /-- **§ 71 Abs 4 Satz 1**: Bei Einräumung des Eigentums erlöschen alle privaten dinglichen und obligatorischen Rechte am Grundstück,
     soweit sie dem Zweck der Enteignung entgegenstehen.
-    @key 20000250/p71/abs4 -/
+    @key 20000250/p71/abs4/satz1 -/
 def rechtErlischt (eigentumEnteignet rechtPrivatrechtlich stehtZweckEntgegen : Bool) : Bool :=
   eigentumEnteignet && rechtPrivatrechtlich && stehtZweckEntgegen
 
-/-- **§ 71 Abs 3, 5 und 6**: Der Enteigner erwirbt mit dem rechtskräftigen Ausspruch; ausüben (Abs 5) darf er eingeräumte Nutzungsrechte,
-    und eingeschränkt ausüben muss der Enteignete (Abs 6), erst nach Zahlung oder Hinterlegung.
+/-- **§ 71 Abs 3, 4 Satz 2, 5 und 6**: Der Enteigner erwirbt mit dem rechtskräftigen Ausspruch; ausüben (Abs 5) darf er eingeräumte Nutzungsrechte,
+    und eingeschränkt ausüben muss der Enteignete (Abs 6), erst nach Zahlung oder Hinterlegung;
+    ebenso ist ein enteignetes Grundstück erst dann zu überlassen (Abs 4 Satz 2).
+    @key 20000250/p71/abs4/satz2
     @key 20000250/p71/abs5
     @key 20000250/p71/abs6 -/
 def ausuebungMoeglich (rechtskraeftig gezahltOderHinterlegt : Bool) : Bool := rechtskraeftig && gezahltOderHinterlegt
@@ -304,7 +314,7 @@ theorem keine_verlaengerung_bei_verschulden (a : Bool) (e n : Datum) : verlaenge
   cases a <;> rfl
 
 /-- **Belastetes Grundstück, kein ausreichender Rest: ohne Zustimmung steht § 69 Abs 2 dem Übereinkommen entgegen.** -/
-theorem hypothek_braucht_zustimmung (t r : Bool) (h : (t && r) = false) : uebereinkommenNichtAusgeschlossen true true t r false = false := by
+theorem hypothek_braucht_zustimmung (t r : Bool) (h : (t && r) = false) : uebereinkommenNichtAusgeschlossen true true t r false = .nein := by
   simp [uebereinkommenNichtAusgeschlossen, h]
 
 /-! ## Beispiele -/
@@ -331,10 +341,11 @@ example : endgueltigSpaetestens ⟨2027, 5, 1⟩ ⟨2026, 1, 1⟩ = ⟨2028, 5, 
 example : alsBebaubarBewertet true true true = some true ∧ alsBebaubarBewertet true false true = some false ∧
     alsBebaubarBewertet true true false = some false ∧ alsBebaubarBewertet false true true = none := by decide
 example : ausgleichCent 900 300 = 600 := by decide
-example : uebereinkommenNichtAusgeschlossen true true false false false = false ∧ uebereinkommenNichtAusgeschlossen true true false false true = true ∧
-    uebereinkommenNichtAusgeschlossen true true true true false = true ∧ uebereinkommenNichtAusgeschlossen false true false false false = true ∧
-    uebereinkommenNichtAusgeschlossen true false false false false = true := by decide
-example : uebereinkommenNichtAusgeschlossen true true true false false = false := hypothek_braucht_zustimmung true false rfl
+example : uebereinkommenNichtAusgeschlossen true true false false false = .nein ∧ uebereinkommenNichtAusgeschlossen true true false false true = .ja ∧
+    uebereinkommenNichtAusgeschlossen true true true true false = .ja ∧ uebereinkommenNichtAusgeschlossen false true false false false = .ja ∧
+    uebereinkommenNichtAusgeschlossen true false false false false = .ja := by decide
+example : uebereinkommenNichtAusgeschlossen false true true false false = .offen ∧ uebereinkommenNichtAusgeschlossen false true true true false = .ja := by decide
+example : uebereinkommenNichtAusgeschlossen true true true false false = .nein := hypothek_braucht_zustimmung true false rfl
 example : uebereinkommenNochMoeglich false ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja ∧ uebereinkommenNochMoeglich false ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some .nein ∧
     uebereinkommenNochMoeglich true ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein ∧ uebereinkommenNochMoeglich false ⟨2013, 6, 1⟩ ⟨2013, 7, 1⟩ = none := by decide +kernel
 example : uebereinkommenNochMoeglich false ⟨2020, 1, 15⟩ ⟨2020, 5, 1⟩ = some .offen ∧

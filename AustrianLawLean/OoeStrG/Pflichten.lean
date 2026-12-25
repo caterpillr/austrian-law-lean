@@ -25,10 +25,10 @@ Keine Rechtsauskunft. Siehe README.
 VwGH-Rechtssätze, RIS-Normsuche vom 25. 12. 2026 (`LStG OÖ 1991`): § 20 6 Treffer, § 21 2, § 37 3 (alle gesehen), § 35 83 und § 36 130 (nicht
 durchgesehen; die jüngsten betreffen Bewilligung und Parteistellung). OGH, VfGH und Entscheidungstexte nicht abgefragt.
 
-* VwGH 7. 8. 2013, 2013/06/0108: »Ein Antragsrecht für Anrainer hinsichtlich der Unterlassung der Ableitung von Oberflächenwässern ist weder
+* VwGH 7. 8. 2013, 2013/06/0108 (ECLI:AT:VWGH:2013:2013060108.X04): »Ein Antragsrecht für Anrainer hinsichtlich der Unterlassung der Ableitung von Oberflächenwässern ist weder
   dieser noch einer anderen Bestimmung des OÖ LStG 1991 zu entnehmen.« Daher hat `ableitungsauftrag` nur den Antrag der Straßenverwaltung.
-* VwGH 24. 8. 2011, 2011/06/0091: § 20 nennt keinen Antrag, er wird »vielmehr als selbstverständlich vorausgesetzt«; die Funktionen
-  zur Entscheidung verlangen daher keine eigene Eingabe dafür.
+* VwGH 24. 8. 2011, 2011/06/0091 (ECLI:AT:VWGH:2011:2011060091.X01): § 20 nennt keinen Antrag, setzt ihn aber voraus: »Jedenfalls bedarf es über den Antrag an die Straßenverwaltung hinaus eines weiteren Antrages an die Straßenbehörde, um das Verfahren gemäß § 20 Abs. 4 leg. cit. in Gang zu bringen.«
+  Daher die Eingabe `antragAnBehoerde` in `behoerdeEntscheidet` (`anschluss_braucht_eigenen_antrag`).
 
 ## Geltungsbeginn
 
@@ -52,6 +52,8 @@ abzuschließen (Art II Abs 3 LGBl. Nr. 82/1997); der Stichtag in `entschaedigung
 * @nicht-modelliert 10000313/p35/abs4: Bestimmung des Enteignungsgegners, Tatsachenfrage nach Rechten am Gegenstand
 * @nicht-modelliert 10000313/p36/abs2: Verfahren unter sinngemäßer Anwendung des EisbEG, dessen Regeln nicht modelliert sind
 * @nicht-modelliert 10000313/p36/abs4: Höhe der Entschädigung nach Gutachten und §§ 4 bis 8 EisbEG
+* @nicht-modelliert 10000313/p37/abs2/satz2: Rücksicht auf die Wohnversorgung der Bestandnehmer und sonstigen Nutzungsberechtigten, Wertung ohne Maß
+* @nicht-modelliert 10000313/p37/abs2/satz3-4: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 * @nicht-modelliert 10000313/p38a/abs3: Beschwerde gegen den Bescheid nach Abs 2 ohne aufschiebende Wirkung, Verfahrensregel zu Abs 2
 * § 20 Abs 4 Sätze 1 und 2 (Auflagen, Parteistellung), Abs 5 außer dem Kostenträger.
 * Die Reichweite des § 7-Vorbehalts in § 21 Abs 1, § 35 Abs 2 (Einwand des fehlenden öffentlichen Interesses),
@@ -79,9 +81,10 @@ def giltAb38a : Datum := ⟨2014, 1, 1⟩
 /-! ## § 20: Anschlüsse -/
 
 /-- **§ 20 Abs 4 Satz 1**: Wird die Zustimmung nach den Abs 1 bis 3 nicht erteilt, entscheidet über die Zulässigkeit die Behörde.
-    Das Modell sagt nur, ob dieser Weg offensteht.
+    Das Modell sagt nur, ob das Verfahren in Gang kommt. Dazu braucht es nach VwGH 2011/06/0091 einen eigenen Antrag an die Behörde
+    (`antragAnBehoerde`); der Antrag an die Straßenverwaltung genügt nicht.
     @key 10000313/p20/abs4 -/
-def behoerdeEntscheidet (zustimmungErteilt : Bool) : Bool := !zustimmungErteilt
+def behoerdeEntscheidet (zustimmungErteilt antragAnBehoerde : Bool) : Bool := !zustimmungErteilt && antragAnBehoerde
 
 /-- **§ 20 Abs 4 Satz 3**: Beseitigungsauftrag für vorschriftswidrige Anschlüsse, auf Antrag der Straßenverwaltung.
     @key 10000313/p20/abs4 -/
@@ -183,7 +186,7 @@ def schadloshaltungCent (b : Bemessung) : Nat := b.nachteileCent + b.restWertmin
 /-- **§ 37 Abs 2 Satz 1**: Bei Entzug des Hauptwohnsitzes mindestens so viel, dass eine ausreichend vergleichbare Wohngelegenheit erworben
     werden kann (`wohnungCent`); Abs 1 bleibt berücksichtigt. Das Höhere der beiden ist eine **Lesart**; die Gegenlesart, die beide Posten
     addiert, gäbe nie weniger (`additive_lesart_nie_niedriger`).
-    @key 10000313/p37/abs2 -/
+    @key 10000313/p37/abs2/satz1 -/
 def entschaedigungCent (b : Bemessung) (hauptwohnsitzEntzogen : Bool) (wohnungCent : Nat) : Nat :=
   if hauptwohnsitzEntzogen then max (schadloshaltungCent b) wohnungCent else schadloshaltungCent b
 
@@ -215,6 +218,11 @@ def aufschiebendeWirkung (antrag : Bool) (zwingendeInteressen unverhaeltnismaess
 
 /-! ## Sätze -/
 
+/-- **Ohne eigenen Antrag an die Behörde kommt das Verfahren nach § 20 Abs 4 nicht in Gang**, auch wenn die Straßenverwaltung nicht zustimmt
+    (VwGH 2011/06/0091, ECLI:AT:VWGH:2011:2011060091.X01; das Gesetz nennt den Antrag nicht). -/
+theorem anschluss_braucht_eigenen_antrag (zustimmungErteilt : Bool) : behoerdeEntscheidet zustimmungErteilt false = false := by
+  cases zustimmungErteilt <;> rfl
+
 /-- **Ohne eine Zustimmung nach § 7 ist die Ableitung verboten; mit ihr sagt § 21 allein nicht „erlaubt“.** -/
 theorem ableitung_verboten : ableitungZulaessig .nein = .nein ∧ ableitungZulaessig .ja ≠ .ja := by decide
 
@@ -240,7 +248,8 @@ theorem ausserhalb_vier_meter (a : Nat) (h : 400 < a) (art : Pflug) (w : Wertung
 
 /-! ## Beispiele -/
 
-example : behoerdeEntscheidet false = true ∧ behoerdeEntscheidet true = false := by decide
+example : behoerdeEntscheidet false true = true ∧ behoerdeEntscheidet true true = false := by decide
+example : behoerdeEntscheidet false false = false := anschluss_braucht_eigenen_antrag false
 example : beseitigungsauftrag true true = true ∧ beseitigungsauftrag true false = false ∧ beseitigungsauftrag false true = false := by decide
 example : anschlussKosten true = .gemeinde ∧ anschlussKosten false = .grundeigentuemer := by decide
 example : ableitungZulaessig .offen = .offen := by decide

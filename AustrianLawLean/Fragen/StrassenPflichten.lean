@@ -67,8 +67,8 @@ theorem frage_tir_umsatz :
 Straßenverwalter allein über die Vergütung einigen?
 **Antwort:** Nein, nicht ohne Zustimmung des Hypothekargläubigers. -/
 theorem frage_tir_hypothek :
-    AustrianLawLean.TirStrG.Enteignungsverfahren.uebereinkommenNichtAusgeschlossen true true false false false = false ∧
-    AustrianLawLean.TirStrG.Enteignungsverfahren.uebereinkommenNichtAusgeschlossen true true false false true = true :=
+    AustrianLawLean.TirStrG.Enteignungsverfahren.uebereinkommenNichtAusgeschlossen true true false false false = .nein ∧
+    AustrianLawLean.TirStrG.Enteignungsverfahren.uebereinkommenNichtAusgeschlossen true true false false true = .ja :=
   by decide
 
 end AustrianLawLean.Fragen.StrassenPflichten
