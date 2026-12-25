@@ -711,6 +711,8 @@ import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
+import AustrianLawLean.BgldLBG.Grab
+import AustrianLawLean.BgldLBG.Strafen
 import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldStrG.Bauabstand
@@ -1669,6 +1671,7 @@ import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.Bestattung
+import AustrianLawLean.Fragen.BestattungGrabStrafen
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.Betriebsrat
@@ -2085,6 +2088,7 @@ import AustrianLawLean.Fragen.Wertpapiere
 import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
+import AustrianLawLean.Fragen.WettenBewilligung
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.WildschadenWest
@@ -3199,6 +3203,8 @@ import AustrianLawLean.NOeAufzO.Betrieb
 import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeAufzO.Sicherheitspruefung
 import AustrianLawLean.NOeBestG.Fristen
+import AustrianLawLean.NOeBestG.Grab
+import AustrianLawLean.NOeBestG.Strafen
 import AustrianLawLean.NOeBO.Querschnitt
 import AustrianLawLean.NOeBuG.Ausschank
 import AustrianLawLean.NOeBuG.Betrieb
@@ -3282,6 +3288,8 @@ import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
 import AustrianLawLean.OoeLBG.Fristen
+import AustrianLawLean.OoeLBG.Grab
+import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLVBG.Kuendigung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoePolStG.Strafrahmen
@@ -3452,6 +3460,8 @@ import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgJagdG.Jagdkarte
 import AustrianLawLean.SbgJagdG.Wildschaden
 import AustrianLawLean.SbgLBG.Fristen
+import AustrianLawLean.SbgLBG.Grab
+import AustrianLawLean.SbgLBG.Strafen
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgLVBG.Kuendigung
 import AustrianLawLean.SbgOBG.Bewilligung
@@ -4428,6 +4438,8 @@ import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBergfG.Befugnis
 import AustrianLawLean.VbgBergfG.Bergfuehrer
 import AustrianLawLean.VbgBestG.Fristen
+import AustrianLawLean.VbgBestG.Grab
+import AustrianLawLean.VbgBestG.Strafen
 import AustrianLawLean.VbgBZG.Bienenstand
 import AustrianLawLean.VbgCampG.Begriff
 import AustrianLawLean.VbgCampG.Bewilligung
@@ -4775,8 +4787,12 @@ import AustrianLawLean.WrVG.Geltung
 import AustrianLawLean.WrVG.Spielapparate
 import AustrianLawLean.WrVG.Verfahren
 import AustrianLawLean.WrVG.Zuverlaessigkeit
+import AustrianLawLean.WrWettG.Betrieb
 import AustrianLawLean.WrWettG.Bewilligung
+import AustrianLawLean.WrWettG.Erloeschen
 import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.WrWettG.Uebergang
+import AustrianLawLean.WrWettG.Voraussetzungen
 import AustrianLawLean.WrWWPG.Anwendungsbereich
 import AustrianLawLean.WrWWPG.Anzeige
 import AustrianLawLean.WTBG.Berufsberechtigung
