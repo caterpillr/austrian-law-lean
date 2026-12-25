@@ -1,0 +1,43 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001217",
+  "indizes": [
+    "12 Sozialwesen und Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40030582",
+      "hash": "sha256:ddbf2d5d3e6fcde200fc3eaecad928ccd12942971fb04795ab052306de80df56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "historisch": [
+        "LSB40026082",
+        "LSB40030208"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Besuchspflicht.lean",
+        "AustrianLawLean/Fragen/Kinderbetreuung.lean"
+      ]
+    },
+    {
+      "kurz": "S. KBBG",
+      "gesetzesnummer": "20001217",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LSB40032048",
+      "hash": "sha256:454e36ad2fa565ec7993e83ddee9fcead3100ad3d1316f6e2f53cd3a9e8124c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "notiz": "Inkrafttreten der Fassung LGBl. Nr. 109/2026 (§ 21 Abs 3 und 4, § 26 Abs 5); für die Besuchspflicht ohne Wirkung, im Kopf genannt",
+      "dateien": [
+        "AustrianLawLean/SbgKBBG/Besuchspflicht.lean"
+      ]
+    }
+  ]
+}
