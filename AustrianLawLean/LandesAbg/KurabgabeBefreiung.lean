@@ -119,10 +119,10 @@ structure Gast where
   /-- § 2 Abs 3: in einem Heim untergebracht. -/
   imHeim : Bool
 
-/-- § 2 Abs 2 lit a, b, f, g, h, i für die Nacht `nacht`: Befreiungen, die allein aus den Tatsachen feststehen. -/
-def festBefreit (g : Gast) (nacht : Datum) : Bool :=
+/-- § 2 Abs 2 lit a, b, f, g, h, i für die Nacht `stichtag`: Befreiungen, die allein aus den Tatsachen feststehen. -/
+def festBefreit (g : Gast) (stichtag : Datum) : Bool :=
   g.hauptwohnsitzImKurort || g.angehoerigerEinesEinwohners || decide (g.alter < 15) ||
-    decide ((plusJahre g.ankunft 1).toTag ≤ nacht.toTag) || decide (50 ≤ g.kriegsbeschaedigungProzent) ||
+    (plusJahre g.ankunft 1).le stichtag || decide (50 ≤ g.kriegsbeschaedigungProzent) ||
     g.opferausweisOderAmtsbescheinigung || decide (50 ≤ g.heeresversorgungProzent)
 
 /-- § 2 Abs 2 lit e, erste Gruppe (Pflegepersonal, beruflich Beschäftigte): ausgenommen, wenn die Anlagen nicht benützt werden; sonst offen (**Lesart**, siehe Kopf). -/
@@ -135,8 +135,8 @@ def befreiung (fest : Bool) (nachweis pflege : Wertung) (beruflich eigentum : Bo
     (Wertung.oder (litEDienst pflege beruflich nichtBenuetzt) (Wertung.und (Wertung.ofBool eigentum) nichtBenuetzt))
 
 /-- Die Ausnahmen nach § 2 Abs 2 für eine Person und Nacht. -/
-def befreiungGast (g : Gast) (nacht : Datum) : Wertung :=
-  befreiung (festBefreit g nacht) g.nachweisNichtbenuetzung g.erforderlichesPflegepersonal g.beruflichImKurort
+def befreiungGast (g : Gast) (stichtag : Datum) : Wertung :=
+  befreiung (festBefreit g stichtag) g.nachweisNichtbenuetzung g.erforderlichesPflegepersonal g.beruflichImKurort
     g.eigentuemerOderPaechterOhneWohnsitz g.benuetztAnlagenNicht
 
 /-- § 2 Abs 3: Die Ermäßigung steht bei voller Kostenübernahme und Unterbringung in einem Heim zu. -/
@@ -163,10 +163,10 @@ instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis
 def abTag : Datum := ⟨2018, 7, 1⟩
 
 /-- Die Kurabgabe für eine Nacht bei einem Satz `satz` in Cent (§ 2 Abs 1 bis 3, § 3 Abs 1). -/
-def kurabgabeNacht (g : Gast) (satz : Nat) (nacht : Datum) : Ergebnis :=
-  if nacht.toTag < abTag.toTag ∨ 100 < satz then .nichtErfasst
+def kurabgabeNacht (g : Gast) (satz : Nat) (stichtag : Datum) : Ergebnis :=
+  if abTag.le stichtag = false ∨ 100 < satz then .nichtErfasst
   else if !g.istKurgast then .keinKurgast
-  else match befreiungGast g nacht with
+  else match befreiungGast g stichtag with
     | .ja => .befreit
     | .offen => .offen
     | .nein => .abgabe (satz * (if ermaessigt g.kostentraeger g.imHeim then 80 else 100))
@@ -189,21 +189,21 @@ theorem ermaessigung_gdw (k : Kostentraeger) (h : Bool) : ermaessigt k h = true 
   cases k <;> cases h <;> decide
 
 /-- Ohne weiteren Ausnahmegrund rechnet das Modul wie `Sonderabgaben.kurabgabe` (für eine Nacht, in Hundertstel Cent): kein lit a zweiter Fall, c, e, f, g, h, i und keine Ermäßigung. -/
-theorem ohne_weitere_gruende_wie_bisher (g : Gast) (satz : Nat) (nacht : Datum) (hs : satz ≤ 100) (ht : abTag.toTag ≤ nacht.toTag)
-    (hk : g.istKurgast = true) (ha : g.angehoerigerEinesEinwohners = false) (hf : ¬ (plusJahre g.ankunft 1).toTag ≤ nacht.toTag)
+theorem ohne_weitere_gruende_wie_bisher (g : Gast) (satz : Nat) (stichtag : Datum) (hs : satz ≤ 100) (ht : abTag.le stichtag = true)
+    (hk : g.istKurgast = true) (ha : g.angehoerigerEinesEinwohners = false) (hf : (plusJahre g.ankunft 1).le stichtag = false)
     (hg : g.kriegsbeschaedigungProzent < 50) (hh : g.opferausweisOderAmtsbescheinigung = false) (hi : g.heeresversorgungProzent < 50)
     (hn : g.nachweisNichtbenuetzung = .nein) (hp : g.erforderlichesPflegepersonal = .nein) (hb : g.beruflichImKurort = false)
     (he : g.eigentuemerOderPaechterOhneWohnsitz = false) (hz : ermaessigt g.kostentraeger g.imHeim = false)
     (hw : g.hauptwohnsitzImKurort = false) (hal : 15 ≤ g.alter) :
-    kurabgabeNacht g satz nacht = .abgabe (100 * satz) ∧ Sonderabgaben.kurabgabe satz 1 g.alter g.hauptwohnsitzImKurort = some satz := by
-  have h1 : ¬ (nacht.toTag < abTag.toTag ∨ 100 < satz) :=
-    fun h => h.elim (Nat.not_lt.mpr ht) (Nat.not_lt.mpr hs)
+    kurabgabeNacht g satz stichtag = .abgabe (100 * satz) ∧ Sonderabgaben.kurabgabe satz 1 g.alter g.hauptwohnsitzImKurort = some satz := by
+  have h1 : ¬ (abTag.le stichtag = false ∨ 100 < satz) :=
+    fun h => h.elim (fun h => by rw [ht] at h; cases h) (Nat.not_lt.mpr hs)
   have h2 : ¬ g.alter < 15 := by omega
-  have hfest : festBefreit g nacht = false := by
+  have hfest : festBefreit g stichtag = false := by
     have : ¬ 50 ≤ g.kriegsbeschaedigungProzent := by omega
     have : ¬ 50 ≤ g.heeresversorgungProzent := by omega
     simp [festBefreit, *]
-  have hbef : befreiungGast g nacht = .nein := by
+  have hbef : befreiungGast g stichtag = .nein := by
     unfold befreiungGast befreiung litEDienst
     rw [hfest, hn, hp, hb, he]
     cases g.benuetztAnlagenNicht <;> rfl
@@ -249,7 +249,8 @@ theorem beispiel_wertungen :
     kurabgabeNacht { beispielGast with istKurgast := false } 80 ⟨2026, 7, 2⟩ = .keinKurgast ∧
     kurabgabeNacht beispielGast 101 ⟨2026, 7, 2⟩ = .nichtErfasst ∧
     kurabgabeNacht beispielGast 80 ⟨2018, 6, 30⟩ = .nichtErfasst ∧
-    kurabgabeNacht { beispielGast with ankunft := ⟨2018, 7, 1⟩ } 80 ⟨2018, 7, 1⟩ = .abgabe 8000 := by
+    kurabgabeNacht { beispielGast with ankunft := ⟨2018, 7, 1⟩ } 80 ⟨2018, 7, 1⟩ = .abgabe 8000 ∧
+    kurabgabeNacht { beispielGast with ankunft := ⟨1999, 5, 1⟩ } 80 ⟨2026, 7, 2⟩ = .befreit := by
   decide +kernel
 
 example : befreiung true .offen .offen false false .offen = .ja := feste_befreiung_schlaegt_offen _ _ _ _ _
@@ -259,7 +260,7 @@ example : befreiung false .offen .nein false false .nein = .offen ∨
   befreiung_monoton _ _ _ _ _ _ _ _ _ (Or.inl rfl) (Or.inr rfl) (Or.inr rfl)
 
 example : kurabgabeNacht beispielGast 80 ⟨2026, 7, 2⟩ = .abgabe (100 * 80) :=
-  (ohne_weitere_gruende_wie_bisher beispielGast 80 ⟨2026, 7, 2⟩ (by decide) (by decide +kernel) rfl rfl (by decide +kernel)
+  (ohne_weitere_gruende_wie_bisher beispielGast 80 ⟨2026, 7, 2⟩ (by decide) (by decide) rfl rfl (by decide)
     (by decide) rfl (by decide) rfl rfl rfl rfl (by decide) rfl (by decide)).1
 
 end AustrianLawLean.LandesAbg.KurabgabeBefreiung
