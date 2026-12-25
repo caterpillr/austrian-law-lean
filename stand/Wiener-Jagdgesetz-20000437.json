@@ -61,6 +61,160 @@
       "dateien": [
         "AustrianLawLean/WrJagdG/Jagdkarte.lean"
       ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LWI40008281",
+      "hash": "sha256:5b20bd23535b9bc4e8b3ff7eb7e2e78ace19bb5777e4d3b282f91679aa685802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "LWI40008282",
+      "hash": "sha256:5091a0cd1ba075fdca96378332715c5a7c9a72fcc8143d630ec7766de05c31c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "LWI40008283",
+      "hash": "sha256:330d7446d5a3f8c9399d94142e532b984b208844a3a947d30d876a03cb4f3316",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "LWI40008285",
+      "hash": "sha256:a0fe4c08e02a7bb777fa9b1af343fb22b479fbb4cb91e142bd71f7e9671b14ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "LWI40008286",
+      "hash": "sha256:c98daf8db8858b42da9ac3182abd3228354c1d25584b46b5300754e8afacdc74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "LWI40008287",
+      "hash": "sha256:2b4a363b499273d4045881a028500e1059c76acf41b3184cd6b55c76814d4d08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "LWI40008291",
+      "hash": "sha256:a25c7d5da3475c366559b2d0fbcd75c55485e792e81d67a167103f7d9fc4d85d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "LWI40008292",
+      "hash": "sha256:f6fb216b03b9338db14ad062439d0e336d0763541a13eeb402b174a6b98d11af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "LWI40008293",
+      "hash": "sha256:b5e8f766e48aa48517f09d4c94ee99fb26c11981edd696dd15a43526e4255d0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "LWI40008296",
+      "hash": "sha256:2a4ca722ca399cca6403ff9f5d53f397bbbc98f4070dc82726d89b83397b2dbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "LWI40008298",
+      "hash": "sha256:ecc21953c740da23bbb88f9b4b633da406e2877fb44ba46107ebcce2b7380715",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Wildschaden.lean"
+      ]
     }
   ]
 }
