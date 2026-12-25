@@ -47,7 +47,8 @@ Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Bgld 2017“ insgesamt 
 * **Wie weitere 115 ha gezählt werden, lässt der Text offen (`hoechstzahl_offen`):** Bei 200 ha sind zwei Gesellschafter sicher zulässig,
   vier sicher nicht; bei drei hängt es daran, ob eine angefangene Stufe zählt.
 * **Schweigen des Jagdausschusses führt zur Versteigerung (`ohne_beschluss_versteigerung`).**
-* **Kaution bei Wertsicherung (`kaution_wertsicherung`):** Zwischen 95 % und 100 % des Pachtbetrags ist nicht nachzuschießen.
+* **Kaution bei Wertsicherung (`kaution_wertsicherung`):** Zwischen 95 % und 100 % des Pachtbetrags ist nicht nachzuschießen; dass das auch nach einer Verwendung der
+  Kaution gilt, ist eine Lesart.
 
 ## Nicht modelliert
 
@@ -77,10 +78,10 @@ inductive Form where
   deriving DecidableEq, Repr
 
 /-- § 32 Abs 1: Die Form folgt dem Beschluss für `vorschlag` mit `dafuer` von `abgegeben` Stimmen; ohne Zweidrittelmehrheit wird
-    versteigert. `none` vor der Fassung vom 4. Juli 2024. -/
+    versteigert. `none` vor der Fassung vom 4. Juli 2024 und bei mehr Ja-Stimmen als abgegebenen (unmögliche Eingabe). -/
 def verpachtungsform (am : Datum) (vorschlag : Form) (dafuer abgegeben : Nat) : Option Form :=
-  if Datum.lt am giltAb32 then none
-  else if decide (0 < abgegeben) && decide (dafuer ≤ abgegeben) && decide (2 * abgegeben ≤ 3 * dafuer) then some vorschlag
+  if Datum.lt am giltAb32 || decide (abgegeben < dafuer) then none
+  else if decide (0 < abgegeben) && decide (2 * abgegeben ≤ 3 * dafuer) then some vorschlag
   else some .versteigerung
 
 /-- § 34 Abs 1: die Angaben über eine Einzelperson als Pächterin oder Pächter. -/
@@ -132,7 +133,8 @@ def terminZulaessig (kundmachung termin : Datum) : Bool := Datum.le (kundmachung
 /-- § 40 Abs 2: Das Vadium muss mindestens 10 % des Ausrufpreises sein (Cent). -/
 def vadiumReicht (vadium ausrufpreis : Nat) : Bool := decide (ausrufpreis ≤ 10 * vadium)
 
-/-- § 47 Abs 5 und 6: Ist die Kaution (Cent) zu ergänzen? Ohne Wertsicherung unter dem Jahrespachtbetrag, mit Wertsicherung erst unter 95 %. -/
+/-- § 47 Abs 5 und 6: Ist die Kaution (Cent) zu ergänzen? Ohne Wertsicherung unter dem Jahrespachtbetrag, mit Wertsicherung erst unter 95 %.
+    Dass die 95-%-Grenze bei wertgesicherten Verträgen auch gilt, wenn die Kaution durch Verwendung gesunken ist, ist eine Lesart. -/
 def kautionZuErgaenzen (kaution pacht : Nat) (wertsicherung : Bool) : Bool :=
   if wertsicherung then decide (100 * kaution < 95 * pacht) else decide (kaution < pacht)
 
@@ -150,7 +152,7 @@ def teilverpachtungFlaechen (verpachtet rest : Nat) : Bool := decide (3000000 �
 /-! ## Sätze -/
 
 /-- § 32 Abs 1: Genau zwei Drittel tragen die gewählte Form, eine Stimme weniger führt zur Versteigerung. -/
-theorem zweidrittel_grenze :
+theorem bgld_verpachtung_zweidrittel :
     verpachtungsform ⟨2030, 3, 1⟩ .freiesUebereinkommen 4 6 = some .freiesUebereinkommen ∧
     verpachtungsform ⟨2030, 3, 1⟩ .freiesUebereinkommen 3 6 = some .versteigerung ∧
     verpachtungsform ⟨2024, 7, 3⟩ .freiesUebereinkommen 6 6 = none := by decide

@@ -398,10 +398,10 @@ example : umfasst9a .z8 = true ∧ umfasst9a .z7a = false ∧ umfasst9d .z7a = t
 
 /-- Eine inländische Behörde hat ab dem Geltungsbeginn dem Grunde nach Anspruch auf Auskunft; den Inhalt begrenzen § 6 TilgG
     und § 11. -/
-theorem inland_immer (s : Datum) (h : Datum.lt s ⟨2020, 1, 1⟩ = false) : auskunft9 s .inlandBehoerde = some true := by
+theorem auskunft_inland_immer (s : Datum) (h : Datum.lt s ⟨2020, 1, 1⟩ = false) : auskunft9 s .inlandBehoerde = some true := by
   simp [auskunft9, h]
 
-example : auskunft9 ⟨2026, 12, 25⟩ .inlandBehoerde = some true := inland_immer _ (by decide)
+example : auskunft9 ⟨2026, 12, 25⟩ .inlandBehoerde = some true := auskunft_inland_immer _ (by decide)
 
 -- EU-Behörde: Sicherheitsverwaltung ohne Gegenseitigkeit, sonstige Zwecke nur mit ihr.
 example : auskunft9 ⟨2026, 12, 25⟩ (.euBehoerde true false) = some true ∧

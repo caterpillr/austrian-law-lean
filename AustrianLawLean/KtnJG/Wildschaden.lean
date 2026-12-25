@@ -216,7 +216,7 @@ theorem geschuetzte_arten_nie (tag : Datum) (s : Schaden)
   · rcases h with h | h <;> rw [h] at hw <;> exact (Option.some.inj hw).symm
 
 /-- Ein rechtzeitig gemeldeter Schaden ist gewahrt, ohne dass es auf eine Entschuldigung ankommt. -/
-theorem rechtzeitig_gewahrt (wald : Bool) (a b c : Datum) (e : Wertung) (h : anmeldungRechtzeitig wald a b c = .ja) :
+theorem ktn_rechtzeitig_gewahrt (wald : Bool) (a b c : Datum) (e : Wertung) (h : anmeldungRechtzeitig wald a b c = .ja) :
     gewahrt wald a b c e = .ja := by
   unfold gewahrt
   rw [h]
@@ -283,7 +283,7 @@ example :
   decide +kernel
 
 example : gewahrt false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ .nein = .ja :=
-  rechtzeitig_gewahrt false _ _ _ _ (by decide +kernel)
+  ktn_rechtzeitig_gewahrt false _ _ _ _ (by decide +kernel)
 
 example :
     gemeindejagd true = .gemeinde ∧ gemeindejagd false = .paechter ∧

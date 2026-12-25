@@ -292,12 +292,12 @@ example : aufnahmeNachWortlaut { musterFall with rechtskraeftig := false } = .ke
 
 /-- Im Modell wird jede rechtskräftige inländische Verurteilung nach § 1a Z 1, die nicht nach § 2 Abs 2 als getilgt gilt, aufgenommen,
     auch bei Ausländern. -/
-theorem inland_immer (f : Fall) (hr : f.rechtskraeftig = true) (hg : f.gericht = .inland)
+theorem aufnahme_inland_immer (f : Fall) (hr : f.rechtskraeftig = true) (hg : f.gericht = .inland)
     (hv : f.istVerurteilung = .ja) (ha : f.altGetilgt = false) : aufnahmeNachWortlaut f = .ordentlich := by
   simp [aufnahmeNachWortlaut, ziffer1bis3, hr, hg, hv, ha]
 
 example : aufnahmeNachWortlaut { musterFall with oesterreicher := false, wohnsitzOderAufenthalt := false } =
-    .ordentlich := inland_immer _ rfl rfl rfl rfl
+    .ordentlich := aufnahme_inland_immer _ rfl rfl rfl rfl
 
 -- Z 9: Österreicher, EU-Urteil, Handlung in Österreich nicht gerichtlich strafbar (§ 1a: nein): nur für den Anhang.
 example : aufnahmeNachWortlaut { musterFall with gericht := .euOderVk, istVerurteilung := .nein } = .nurAnhang := by

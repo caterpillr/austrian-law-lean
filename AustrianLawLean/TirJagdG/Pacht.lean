@@ -47,7 +47,7 @@ Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Tir 2004 §11“ (14 Tr
 ## Befunde
 
 * **Zehn Jahre sind das Minimum des ersten Vertrags, nicht der Verlängerung (`verlaengerung_kurz`).**
-* **Die Frist zur Anzeige endet bei einem Sonntag erst am Montag oder später (`anzeige_beispiel`); die Bestätigungsfiktion braucht
+* **Die Frist zur Anzeige endet bei einem Sonntag erst am Montag oder später (`tir_anzeige_beispiel`); die Bestätigungsfiktion braucht
   volle vier Wochen (`fiktion_grenze`).**
 * **Die Auflösung ist auch bei einem Grund nur eine Befugnis und muss verhältnismäßig sein (`aufloesung_nie_ja`).**
 
@@ -60,7 +60,7 @@ Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Tir 2004 §11“ (14 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 18, 20, 21 Tiroler Jagdgesetz 2004: Höchstzahl der Ausübenden, Pachtdauer mindestens zehn Jahre, Anzeige in drei Wochen, Bestätigung nach vier Wochen, Auflösungsgründe mit Dreimonatsverzug, Beschränkung der Pachtwerber | `verlaengerung_kurz`, `fiktion_grenze`, `verzug_grenze`
+-- Modultabelle: §§ 11, 18, 20, 21 Tiroler Jagdgesetz 2004: Höchstzahl der Ausübenden, Pachtdauer mindestens zehn Jahre, Anzeige in drei Wochen, Bestätigung nach vier Wochen, Auflösungsgründe mit Dreimonatsverzug, Beschränkung der Pachtwerber | `verlaengerung_kurz`, `fiktion_grenze`, `tir_verzug_grenze`
 
 namespace AustrianLawLean.TirJagdG.Pacht
 
@@ -111,10 +111,16 @@ def anzeigeRechtzeitig (abschluss tag : Datum) : Option Wertung :=
 
 /-- § 18 Abs 4 letzter Satz: Gilt die Vorlage als bestätigt? Ab dem Tag nach dem Ablauf von vier Wochen seit dem Einlangen, wenn bis
     dahin keine Versagung erging. Bei freiem letzten Tag der Frist (Behördenfrist) offen zwischen dem rechnerischen und dem verschobenen
-    Ende (Lesart). -/
-def alsBestaetigt (einlangen am : Datum) (versagt : Bool) : Wertung :=
-  if versagt then nein
-  else nicht (rechtzeitigMitOderOhneVerschiebung (einlangen.plusTage 28) am)
+    Ende (Lesart). `versagtAm` ist der Tag der Versagung (`none`: keine); eine Versagung nach Ablauf der Frist hindert die Bestätigung
+    nicht. `none` für ein Einlangen vor der gelesenen Fassung des § 18. -/
+def alsBestaetigt (einlangen am : Datum) (versagtAm : Option Datum) : Option Wertung :=
+  if Datum.lt einlangen giltAb18 then none
+  else
+    let ende := einlangen.plusTage 28
+    let versagtRechtzeitig := match versagtAm with
+      | none => nein
+      | some v => rechtzeitigMitOderOhneVerschiebung ende v
+    some (und (nicht versagtRechtzeitig) (nicht (rechtzeitigMitOderOhneVerschiebung ende am)))
 
 /-- § 11 Abs 8 Satz 1: wie viele Personen die Jagd auf `flaeche` Quadratmetern ausüben dürfen: zwei bis 250 ha, für je weitere begonnene
     150 ha eine weitere. Die nach Satz 2 nicht eingerechneten Personen zählt der Aufrufer nicht mit. `none` vor dem 1. April 2026. -/
@@ -161,8 +167,12 @@ def aufloesungsgrund (stand : Datum) (v : Verstoss) : Option Wertung :=
 def aufloesungMoeglich (stand : Datum) (v : Verstoss) (verhaeltnismaessig : Wertung) : Option Wertung :=
   (aufloesungsgrund stand v).map (fun g => und g (und verhaeltnismaessig offen))
 
-/-- § 20 Abs 2: Trifft der Grund nur einen Mitpächter, wird nur ihm gegenüber aufgelöst und die anderen treten ein. -/
-def aufzuloesenGegenueber (paechter betroffen : Nat) : Nat := if 1 < paechter ∧ betroffen < paechter then betroffen else paechter
+/-- § 20 Abs 2: Trifft der Grund nur einen Mitpächter, wird nur ihm gegenüber aufgelöst und die anderen treten ein; trifft er alle, wird
+    gegenüber allen aufgelöst. Gegenüber wie vielen Personen? Für mehrere, aber nicht alle Mitpächter sagt der Text nichts (`none`). -/
+def aufzuloesenGegenueber (paechter betroffen : Nat) : Option Nat :=
+  if betroffen = 0 ∨ paechter < betroffen then none
+  else if betroffen = 1 ∨ betroffen = paechter then some betroffen
+  else none
 
 /-- § 21 Abs 1 Satz 2: Die Pachtwerber bei beschränkter Versteigerung. -/
 inductive Beschraenkung where
@@ -198,15 +208,17 @@ theorem verlaengerung_kurz :
 theorem mitpaechter_bleibt : tod false = .ueberlebendeTretenEin ∧ tod true = .erlischt := by decide
 
 /-- § 18 Abs 4: Vertrag am 10. Mai 2026 (Sonntag): drei Wochen enden am Sonntag, dem 31. Mai, die Frist läuft bis Montag, 1. Juni. -/
-theorem anzeige_beispiel :
+theorem tir_anzeige_beispiel :
     anzeigeRechtzeitig ⟨2026, 5, 10⟩ ⟨2026, 6, 1⟩ = some ja ∧ anzeigeRechtzeitig ⟨2026, 5, 10⟩ ⟨2026, 6, 2⟩ = some nein ∧
     anzeigeRechtzeitig ⟨2022, 3, 31⟩ ⟨2022, 4, 5⟩ = none := by decide +kernel
 
 /-- § 18 Abs 4: Einlangen am 3. März 2027 (Mittwoch): bis 31. März gilt nichts, ab 1. April gilt die Vorlage als bestätigt, außer bei
     Versagung. -/
 theorem fiktion_grenze :
-    alsBestaetigt ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ false = nein ∧ alsBestaetigt ⟨2027, 3, 3⟩ ⟨2027, 4, 1⟩ false = ja ∧
-    alsBestaetigt ⟨2027, 3, 3⟩ ⟨2027, 4, 1⟩ true = nein := by decide +kernel
+    alsBestaetigt ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ none = some nein ∧ alsBestaetigt ⟨2027, 3, 3⟩ ⟨2027, 4, 1⟩ none = some ja ∧
+    alsBestaetigt ⟨2027, 3, 3⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 31⟩) = some nein ∧
+    alsBestaetigt ⟨2027, 3, 3⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 5, 3⟩) = some ja ∧
+    alsBestaetigt ⟨2000, 3, 3⟩ ⟨2000, 6, 1⟩ none = none := by decide +kernel
 
 /-- § 11 Abs 8: 250 ha tragen zwei Personen, ein Quadratmeter mehr drei, ab 400 ha und einem Quadratmeter vier. -/
 theorem ausuebende_grenzen :
@@ -218,14 +230,14 @@ theorem ausuebende_grenzen :
 def beispielRein : Verstoss := ⟨nein, false, false, false, false, none, none, 0⟩
 
 /-- § 20 Abs 1 lit f und g: Fälligkeit am 1. Juni 2026: am 1. September noch nicht „länger als drei Monate“, am 2. September schon. -/
-theorem verzug_grenze :
+theorem tir_verzug_grenze :
     aufloesungsgrund ⟨2026, 9, 1⟩ { beispielRein with pachtzinsFaellig := some ⟨2026, 6, 1⟩ } = some nein ∧
     aufloesungsgrund ⟨2026, 9, 2⟩ { beispielRein with pachtzinsFaellig := some ⟨2026, 6, 1⟩ } = some ja ∧
     aufloesungsgrund ⟨2026, 9, 2⟩ { beispielRein with wildschadenFaellig := some ⟨2026, 6, 1⟩ } = some ja := by
   decide
 
 /-- § 20 Abs 1 lit h: zwei Jagdjahre genügen nicht, drei schon; vor dem 1. April 2026 gibt das Modell keine Antwort. -/
-theorem plan_grenze :
+theorem tir_plan_grenze :
     aufloesungsgrund ⟨2026, 12, 25⟩ { beispielRein with planJahreNichtErfuellt := 2 } = some nein ∧
     aufloesungsgrund ⟨2026, 12, 25⟩ { beispielRein with planJahreNichtErfuellt := 3 } = some ja ∧
     aufloesungsgrund ⟨2026, 3, 31⟩ { beispielRein with planJahreNichtErfuellt := 3 } = none := by decide
@@ -242,7 +254,8 @@ theorem unverhaeltnismaessig_nein :
     aufloesungMoeglich ⟨2026, 12, 25⟩ { beispielRein with uebertretung := ja } nein = some nein := by decide
 
 /-- § 20 Abs 2: Trifft der Grund einen von drei Mitpächtern, wird nur gegenüber einem aufgelöst. -/
-theorem nur_gegen_einen : aufzuloesenGegenueber 3 1 = 1 ∧ aufzuloesenGegenueber 1 1 = 1 ∧ aufzuloesenGegenueber 3 3 = 3 := by decide
+theorem nur_gegen_einen : aufzuloesenGegenueber 3 1 = some 1 ∧ aufzuloesenGegenueber 1 1 = some 1 ∧ aufzuloesenGegenueber 3 3 = some 3 ∧
+    aufzuloesenGegenueber 3 2 = none := by decide
 
 /-- § 21 Abs 1: genau ein Jahr Hauptwohnsitz genügt, ein Tag weniger nicht. -/
 theorem wohnsitz_grenze :

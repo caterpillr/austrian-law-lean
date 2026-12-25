@@ -259,7 +259,7 @@ theorem beutegreifer_nie (tag : Datum) (s : Schaden) (h : s.verursacher = .beute
       exact hw.symm
 
 /-- Ein rechtzeitig gemeldeter Schaden ist gewahrt, ohne dass es auf eine Entschuldigung ankommt. -/
-theorem rechtzeitig_gewahrt (k : Kultur) (a b : Datum) (e : Wertung) (h : anmeldungRechtzeitig k a b true = .ja) :
+theorem sbg_rechtzeitig_gewahrt (k : Kultur) (a b : Datum) (e : Wertung) (h : anmeldungRechtzeitig k a b true = .ja) :
     gewahrt k a b true e = .ja := by
   unfold gewahrt
   rw [h]
@@ -307,7 +307,7 @@ example :
   decide +kernel
 
 example : gewahrt .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ true .nein = .ja :=
-  rechtzeitig_gewahrt .feld _ _ _ (by decide +kernel)
+  sbg_rechtzeitig_gewahrt .feld _ _ _ (by decide +kernel)
 
 /-- Geltendmachung am Montag, 1. Juni 2026: Die Kommission spätestens am 22. Juni (Feld). Beim Wald endet die kürzeste Lesart
     am 8. Juli, die längste (1. August, ein Samstag) am 3. August. -/

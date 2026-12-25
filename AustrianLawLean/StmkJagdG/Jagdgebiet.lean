@@ -46,6 +46,9 @@ und 12 (seit 6. Februar 2015) und des § 11 (seit 6. Februar 2024) und sagen nic
 
 Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Stmk 1986 §3“ (6 Treffer), „§6“ (3), „§7“ (1), „§8“ (6), „§12“ (15, zehn
 gezeigt).
+* **VwGH Ro 2014/03/0048** (24. 5. 2016, ECLI:AT:VWGH:2016:RO2014030048.J01): Die Befugnis zur Eigenjagd steht »nicht schon für
+  sich genommen zu«; die Grundeigentümer müssen sie fristgerecht geltend machen, und die Jagdbehörde muss die Eigenjagd feststellen
+  (Eingabe `festgestellt`).
 * **VwGH 98/03/0115** (8. 9. 1998, ECLI:AT:VWGH:1998:1998030115.X01): § 3 Abs 2 lit a räumt dem Eigentümer eines Eigenjagdgebietes im
   Burgenland die Befugnis zur Eigenjagd an der zusammenhängenden steirischen Grundfläche unter 115 ha ein. Entspricht `dortEigenjagd`.
 * **VwGH 2007/03/0032** (25. 6. 2008, ECLI:AT:VWGH:2008:2007030032.X04, ebenso 2012/03/0066): Die Längenzug-Regel des § 6 Abs 3 ist
@@ -58,7 +61,7 @@ gezeigt).
 
 ## Befunde
 
-* **Ein Punkt genügt (`punkt_genuegt`):** Zusammenhang braucht nach § 6 Abs 1 keine gemeinsame Grenzlinie.
+* **Ein Punkt genügt (`zusammenhang_ein_punkt`):** Zusammenhang braucht nach § 6 Abs 1 keine gemeinsame Grenzlinie.
 * **An der Landesgrenze kann eine kleine Fläche Eigenjagd sein (`grenzlage_beispiele`):** entweder weil die fremde Fläche selbst reicht
   oder weil beide zusammen reichen, und nur, wenn das Nachbarland aus demselben Grund feststellt.
 * **Ein Einschluss ist höchstens knapp unter 115 ha (`einschluss_grenze`).**
@@ -66,7 +69,8 @@ gezeigt).
 ## Nicht modelliert
 
 * § 6 Abs 1 Satz 1 und Abs 2 (Zugänglichkeit; Wege und Gewässer unterbrechen nicht) außer als Tatsache „zusammenhängend“, § 6 Abs 3
-  (Längenzüge eigener Grundstücke durch fremdes Eigentum) und Abs 4 Satz 2.
+  (Längenzüge eigener Grundstücke durch fremdes Eigentum), Abs 4 Satz 2 und Abs 5 (Eisenbahngrund, öffentliche Straßen und Wege begründen
+  kein Eigenjagdrecht; nach Abs 2 unterbrechen sie den Zusammenhang nicht, wenn sie die Fläche durchschneiden).
 * § 8 Abs 1, 2 und 4 (Zusammensetzung, Vereinigung während der Pachtzeit), § 10 und § 11a (Verfahren der Feststellung), § 11 Abs 2
   und 3 (Gemeindeänderungen), § 12 Abs 1 (Vorpachtrecht; nur in `StmkJagdG.Pacht` die Zulassung), Abs 3 bis 7 (Abrundung, Pachtzins).
 
@@ -104,7 +108,8 @@ structure Grenzlage where
 
 /-- § 3 Abs 1 und 2: die Befugnis zur Eigenjagd am Tag `am`, für eine Fläche von `flaeche` m², zusammenhängend nach § 6, mit oder ohne
     Grenzlage, und ob sie nach § 10 angemeldet und festgestellt ist (VwGH Ro 2014/03/0048: die Flächen allein geben die Befugnis nicht).
-    `none` vor dem 6. Februar 2024. Der Zusammenhang gilt nach § 3 Abs 1 auch für die steirische Fläche allein. -/
+    `none` vor dem 6. Februar 2024. Dass „aus dem gleichen Grunde“ auch für lit a verlangt wird, ist eine Lesart (nach dem Satzbau
+    kann es sich auch nur auf lit b beziehen). Der Zusammenhang gilt nach § 3 Abs 1 auch für die steirische Fläche allein. -/
 def eigenjagdbefugnis (am : Datum) (flaeche : Nat) (zusammenhaengend : Bool) (grenze : Option Grenzlage)
     (festgestellt : Bool) : Option Bool :=
   if Datum.lt am giltAb then none
@@ -115,18 +120,16 @@ def eigenjagdbefugnis (am : Datum) (flaeche : Nat) (zusammenhaengend : Bool) (gr
       | some g => g.grenztAnEigene && g.dortAusGleichemGrund &&
           (g.dortEigenjagd || decide (mindestEigenjagd ≤ flaeche + g.nachbarflaeche))))
 
-/-- § 6 Abs 1, 4 und 5: wie zwei Grundstücke verbunden sind. -/
+/-- § 6 Abs 1 und 4: wie zwei Grundstücke verbunden sind. -/
 inductive Verbindung where
   /-- gemeinsame Grenze oder nur ein gemeinsamer Punkt. -/
   | stossenZusammen
   /-- nur durch den Längenzug einer fremden Straße, eines fremden Weges oder fließenden Gewässers (§ 6 Abs 4). -/
   | nurLaengenzugFremd
-  /-- Eisenbahn, öffentliche Straße oder öffentlicher Weg allein (§ 6 Abs 5). -/
-  | nurVerkehrsflaeche
   | getrennt
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1, 4 Satz 1 und 5: stellt die Verbindung den für die Eigenjagd erforderlichen Zusammenhang her? Ohne die Ausnahme des
+/-- § 6 Abs 1 und 4 Satz 1: stellt die Verbindung den für die Eigenjagd erforderlichen Zusammenhang her? Ohne die Ausnahme des
     § 6 Abs 4 Satz 2 für beantragte Vorpachtrechte. -/
 def stelltZusammenhangHer : Verbindung → Bool
   | .stossenZusammen => true
@@ -176,9 +179,9 @@ theorem grenzlage_beispiele :
     eigenjagdbefugnis ⟨2026, 12, 25⟩ 600000 true (some ⟨false, 900000, false, true⟩) true = some false := by decide
 
 /-- § 6 Abs 1: Ein gemeinsamer Punkt genügt, ein bloßer fremder Längenzug oder eine öffentliche Straße nicht. -/
-theorem punkt_genuegt :
+theorem zusammenhang_ein_punkt :
     stelltZusammenhangHer .stossenZusammen = true ∧ stelltZusammenhangHer .nurLaengenzugFremd = false ∧
-    stelltZusammenhangHer .nurVerkehrsflaeche = false ∧ stelltZusammenhangHer .getrennt = false := by decide
+    stelltZusammenhangHer .getrennt = false := by decide
 
 /-- § 8 Abs 3: Ab 300 ha, ohne Ansuchen oder ohne Zustimmung gibt es keine Vereinigung; sonst ist es Ermessen. -/
 theorem vereinigung_grenzen :
@@ -192,7 +195,7 @@ theorem vereinigung_nie_ja (f : Nat) (a z : Bool) (w : Wertung) : vereinigungMoe
   cases (decide (f < mindestGemeindejagd) && a && z) <;> cases w <;> decide
 
 /-- § 11 Abs 1: Ein Teil von 114,9999 ha genügt, die ganze Teilung zu hindern. -/
-theorem teilung_grenze :
+theorem stmk_teilung_grenze :
     teilungFlaechenZulaessig [1150000, 2000000] = true ∧ teilungFlaechenZulaessig [1149999, 9000000] = false := by decide
 
 /-- VwGH Ra 2019/03/0067: Ein hinführender Weg oder eine Straße ändert am Einschluss nichts (ausgewiesen: entfaltet die Definition). -/

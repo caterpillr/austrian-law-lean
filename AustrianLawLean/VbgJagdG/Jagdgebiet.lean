@@ -141,7 +141,8 @@ inductive Empfaenger where
   | jagdgenossenschaft
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 4 Satz 2: Der Eigenjagdberechtigte bekommt es nur für Flächen, die nach Abs 2 oder 3 aus seinem Eigenjagdgebiet zugeordnet wurden. -/
+/-- § 9 Abs 4 Satz 2: Der Eigenjagdberechtigte bekommt es nur für Flächen, die nach Abs 2 oder 3 aus seinem Eigenjagdgebiet zugeordnet wurden.
+    Geschuldet ist es nur, soweit die Flächen anrechenbar sind (§ 6); das prüft der Aufrufer. -/
 def entgeltAn (nachAbs2oder3 ausEigenjagd : Bool) : Empfaenger :=
   if nachAbs2oder3 && ausEigenjagd then .eigenjagdberechtigter else .jagdgenossenschaft
 
@@ -204,7 +205,7 @@ theorem schmalstelle_mit_anordnung :
   decide
 
 /-- § 70 Abs 1: Am Tag vor dem Inkrafttreten gibt das Modell keine Antwort, am Tag selbst schon. -/
-theorem vor_inkrafttreten :
+theorem vbg_gebiet_vor_inkrafttreten :
     gebietZulaessig ⟨1988, 9, 30⟩ ⟨.eigenjagd, true, ja, ⟨2000000, 0, 0, 0⟩, [], false⟩ = none ∧
     gebietZulaessig ⟨1988, 10, 1⟩ ⟨.eigenjagd, true, offen, ⟨2000000, 0, 0, 0⟩, [], false⟩ = some offen := by
   decide
@@ -217,13 +218,13 @@ theorem eigenjagd_beispiele :
   decide
 
 /-- § 7 Abs 2: Die beiden Hälften ergeben zusammen die ganze Fläche. -/
-theorem haelften_summe (n : Nat) : (haelften n).1 + (haelften n).2 = n := by
+theorem vbg_haelften_summe (n : Nat) : (haelften n).1 + (haelften n).2 = n := by
   simp [haelften]; omega
 
 example : haelften 1001 = (500, 501) := by decide
 
 /-- § 9 Abs 4: Nur die Zuordnung nach Abs 2 oder 3 aus einer anderen Eigenjagd führt zum Eigenjagdberechtigten. -/
-theorem entgelt_beispiele :
+theorem vbg_entgelt_beispiele :
     entgeltAn true true = .eigenjagdberechtigter ∧ entgeltAn false true = .jagdgenossenschaft ∧
     entgeltAn true false = .jagdgenossenschaft := by decide
 
@@ -251,7 +252,7 @@ theorem aenderung_nie_vor_jagdjahr (v : Datum) (e : Option Datum) (z : Bool) :
 
 /-- § 10 Abs 3 mit § 5: am 31. März verfügt wirkt es am nächsten Tag, am 1. April erst ein Jahr später; die Pacht bis 31. März 2030
     verschiebt ohne Zustimmung auf den 1. April 2030, endet sie früher als das nächste Jagdjahr, bleibt es dabei. -/
-theorem wirksam_beispiele :
+theorem vbg_wirksam_beispiele :
     wirksamAb ⟨2027, 3, 31⟩ none false = ⟨2027, 4, 1⟩ ∧ wirksamAb ⟨2027, 4, 1⟩ none false = ⟨2028, 4, 1⟩ ∧
     wirksamAb ⟨2027, 1, 10⟩ (some ⟨2030, 3, 31⟩) false = ⟨2030, 4, 1⟩ ∧
     wirksamAb ⟨2027, 1, 10⟩ (some ⟨2030, 3, 31⟩) true = ⟨2027, 4, 1⟩ ∧

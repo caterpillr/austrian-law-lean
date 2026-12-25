@@ -48,7 +48,8 @@ Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Bgld 2017“ insgesamt 
 
 * **Die alte Eigenjagd überlebt bis 115 ha (`bestandsschutz_grenze`):** Neu braucht es 300 ha, wer in der abgelaufenen Jagdperiode
   anerkannt war, behält die Befugnis ab 115 ha, wenn keine wesentlichen Teile veräußert wurden.
-* **Ein Punkt genügt (`punkt_genuegt`), eine durchschneidende Straße nie (`strasse_verbindet_nie`).**
+* **Ein Punkt genügt (`punkt_genuegt`), eine durchschneidende Straße unterbricht nicht; ihr Längenzug durch fremde Gründe
+  verbindet dagegen nie (`fremder_strassenzug_verbindet_nicht`).**
 * **Die Bewegungsjagd im umfriedeten Gebiet läuft leer (`bewegungsjagd_grenzen`):** § 10 Abs 5 regelt sie, § 170 Abs 3a hat die Gebiete
   seit 1. Februar 2023 aufgelassen.
 * **Zählung der sechs Wochen (`anmeldung_grenzen`):** Für die Jagdperiode bis Ende 2031 ist die Anmeldung bis 12. Februar 2030 sicher
@@ -57,14 +58,15 @@ Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Bgld 2017“ insgesamt 
 ## Nicht modelliert
 
 * § 4 Abs 4 (Gegenseitigkeit mit Niederösterreich und Steiermark, nur als `offen`), § 10 Abs 3, § 13 Abs 5, § 18 Abs 4, § 19, § 4 Abs 1 Satz 4 (ungeteilter Besitz), § 5 Abs 3 letzte Sätze (Inseln,
-  Fallwild), § 6 Abs 2 Sätze 1 bis 3 (Antrag des Jagdausschusses, Pachtbetrag), § 7 Abs 3 Satz 2 (Prüfung der Pachtzinsminderung).
+  Fallwild), § 6 Abs 2 Sätze 1 bis 3 (Antrag des Jagdausschusses, Pachtbetrag), § 7 Abs 3 Satz 2 (Prüfung der Pachtzinsminderung), § 11 Abs 3 (aufgelassenes Wildgehege), § 15 Abs 2 (Pflicht zur
+  Vereinigung unter 115 ha).
 * § 10 Abs 1, 2, 4 und 6 bis 11 (Wildgehege, Aufzeichnungen, Zugänge, Auflassung), § 13 außer der Anmeldefrist, § 15 Abs 1 (Ermessen),
   § 16 Abs 5 bis 8, § 18 Abs 1 und 3.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 bis 18 Burgenländisches Jagdgesetz 2017: Eigenjagd ab 300 ha mit Bestandsschutz ab 115 ha, Zusammenhang, Anmeldefrist, Bewegungsjagden im Gatter, Grenzen für Zerlegung, Vorpacht und Abrundung | `bestandsschutz_grenze`, `strasse_verbindet_nie`, `anmeldung_grenzen`
+-- Modultabelle: §§ 4 bis 18 Burgenländisches Jagdgesetz 2017: Eigenjagd ab 300 ha mit Bestandsschutz ab 115 ha, Zusammenhang, Anmeldefrist, Bewegungsjagden im Gatter, Grenzen für Zerlegung, Vorpacht und Abrundung | `bestandsschutz_grenze`, `fremder_strassenzug_verbindet_nicht`, `anmeldung_grenzen`
 
 namespace AustrianLawLean.BgldJagdG.Jagdgebiet
 
@@ -76,13 +78,14 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-- § 170 Abs 1: Inkrafttreten. -/
 def inKraft : Datum := ⟨2017, 5, 1⟩
 
-/-- Ein Eigenjagdanspruch (§ 4 Abs 1 und 2). Die Fläche ist die Jagdfläche, also ohne ruhende Flächen (§ 4 Abs 5), in Quadratmetern. -/
+/-- Ein Eigenjagdanspruch (§ 4 Abs 1 und 2). Die Fläche ist die Jagdfläche, also ohne ruhende Flächen (§ 4 Abs 5), in Quadratmetern,
+    wie sie für die Feststellung der laufenden Periode maßgeblich ist; eine Verkleinerung danach behandelt `teilung`. -/
 structure Anspruch where
   jagdflaeche : Nat
   zusammenhaengend : Bool
   /-- § 4 Abs 1: für die zweckmäßige Jagdausübung geeignete Gestaltung und Breite (Wertung). -/
   gestaltungGeeignet : Wertung
-  /-- § 4 Abs 2: In der abgelaufenen Jagdperiode war das Eigenjagdrecht trotz weniger als 300 ha anerkannt. -/
+  /-- § 4 Abs 2: In der abgelaufenen Jagdperiode war das Eigenjagdrecht anerkannt (die Fläche kann damals größer gewesen sein). -/
   warAnerkannt : Bool
   /-- § 4 Abs 2: seither wesentliche Teile veräußert (Wertung; Zusammenlegung und Flurbereinigung zählen nach Abs 3 nicht). -/
   wesentlichVeraeussert : Wertung
@@ -93,7 +96,8 @@ structure Anspruch where
 
 /-- § 4 Abs 1, 2 und 4 mit § 7 Abs 1 und § 13 Abs 4: besteht die Befugnis zur Eigenjagd am Tag `am`? Ohne Feststellung für die laufende
     Jagdperiode nicht. Reicht die Fläche nicht, hängt sie aber an der Landesgrenze an einer Eigenjagd, bleibt es `offen` (§ 4 Abs 4
-    hängt am Recht des Nachbarlandes, nicht modelliert). `none` vor Inkrafttreten. -/
+    hängt am Recht des Nachbarlandes, nicht modelliert). Vor dem 1. Februar 2023 bestanden umfriedete Eigenjagdgebiete ohne
+    Mindestfläche (§ 10 Abs 3): Dort ist ein Nein wegen der Fläche nur `offen`. `none` vor Inkrafttreten. -/
 def eigenjagd (am : Datum) (a : Anspruch) : Option Wertung :=
   if Datum.lt am inKraft then none
   else if !a.zusammenhaengend || !a.festgestellt then some nein
@@ -101,7 +105,8 @@ def eigenjagd (am : Datum) (a : Anspruch) : Option Wertung :=
   else
     let alt := if a.warAnerkannt && decide (1150000 ≤ a.jagdflaeche) then
       und (nicht a.wesentlichVeraeussert) a.gestaltungGeeignet else nein
-    some (if a.anDerLandesgrenze then oder alt offen else alt)
+    let ergebnis := if a.anDerLandesgrenze then oder alt offen else alt
+    some (if Datum.lt am ⟨2023, 2, 1⟩ then oder ergebnis offen else ergebnis)
 
 /-- § 5: wie zwei Teile einer Fläche verbunden sind. -/
 inductive Verbindung where
@@ -111,6 +116,8 @@ inductive Verbindung where
   | laengenzug (ruht : Bool)
   /-- Abs 3: nur durch den durch fremde Grundstücke führenden Längenzug von Weg, Straße, Bahn oder Wasserlauf. -/
   | strasseOderGewaesser
+  /-- Abs 3: Weg, Straße, Bahn oder Wasserlauf durchschneidet die Grundfläche. -/
+  | durchschnitten
   deriving DecidableEq, Repr
 
 /-- § 5: stellt die Verbindung den Zusammenhang für ein Eigenjagdgebiet her? -/
@@ -118,6 +125,7 @@ def stelltZusammenhangHer : Verbindung → Bool
   | .punkt => true
   | .laengenzug ruht => !ruht
   | .strasseOderGewaesser => false
+  | .durchschnitten => true
 
 /-- § 6 Abs 1 und 2 Satz 4: Schicksal eines Teils bei Teilung im Lauf der Jagdperiode. -/
 inductive Teilschicksal where
@@ -190,20 +198,22 @@ theorem ohne_zusammenhang_nie (am : Datum) (a : Anspruch) (h : a.zusammenhaengen
   simp [eigenjagd, h, hd]
 
 /-- § 170 Abs 1: Am 30. April 2017 keine Antwort, am 1. Mai schon. -/
-theorem vor_inkrafttreten :
+theorem bgld_gebiet_vor_inkrafttreten :
     eigenjagd ⟨2017, 4, 30⟩ ⟨3000000, true, ja, false, nein, true, false⟩ = none ∧
-    eigenjagd ⟨2017, 5, 1⟩ ⟨3000000, true, offen, false, nein, true, false⟩ = some offen := by decide
+    eigenjagd ⟨2017, 5, 1⟩ ⟨3000000, true, offen, false, nein, true, false⟩ = some offen ∧
+    eigenjagd ⟨2023, 1, 31⟩ ⟨1000000, true, ja, false, nein, true, false⟩ = some offen ∧
+    eigenjagd ⟨2023, 2, 1⟩ ⟨1000000, true, ja, false, nein, true, false⟩ = some nein := by decide
 
 /-- § 5 Abs 1: Ein Punkt stellt den Zusammenhang her; der Längenzug nur, wenn dort die Jagd nicht ruht. -/
 theorem punkt_genuegt :
     stelltZusammenhangHer .punkt = true ∧ stelltZusammenhangHer (.laengenzug false) = true ∧
-    stelltZusammenhangHer (.laengenzug true) = false := by decide
+    stelltZusammenhangHer (.laengenzug true) = false ∧ stelltZusammenhangHer .durchschnitten = true := by decide
 
 /-- § 5 Abs 3: Der Längenzug einer Straße oder eines Gewässers stellt den Zusammenhang nicht her (ausgewiesen: entfaltet die Definition). -/
-theorem strasse_verbindet_nie : stelltZusammenhangHer .strasseOderGewaesser = false := rfl
+theorem fremder_strassenzug_verbindet_nicht : stelltZusammenhangHer .strasseOderGewaesser = false := rfl
 
 /-- § 6: die vier Fälle; 115 ha ist die Grenze für das Zufallen. -/
-theorem teilung_faelle :
+theorem bgld_teilung_faelle :
     teilung true false 100 = .bleibtEigenjagd ∧ teilung false true 2000000 = .aufAntrag ∧
     teilung false false 1149999 = .faelltZu ∧ teilung false false 1150000 = .nichtGeregelt := by decide
 

@@ -25,7 +25,7 @@ open VbgJagdG.Jagdgebiet in
 /-- **Frage:** Mir gehören in Vorarlberg zusammenhängend 116 Hektar, davon 4 Hektar Straße und eingezäunte Fläche. Reicht das nach dem
     Vorarlberger Jagdgesetz für eine Eigenjagd?
     **Antwort:** Nein. Gemeinde-, Landes- und Bundesstraßen und Flächen, die wegen eines Zauns vom Schalenwild nicht erreicht
-    werden, zählen hier nicht (§ 6 Abs 4), es bleiben 112 Hektar statt der nötigen
+    werden (außer Waldflächen, die nur vorübergehend gegen Wildschäden eingezäunt sind), zählen hier nicht (§ 6 Abs 4), es bleiben 112 Hektar statt der nötigen
     115 Hektar (§ 6 Abs 2). -/
 theorem frage_vbg_eigenjagd_flaeche :
     flaecheReicht .eigenjagd ⟨1120000, 40000, 0, 0⟩ = false := by decide
@@ -33,8 +33,8 @@ theorem frage_vbg_eigenjagd_flaeche :
 open VbgJagdG.Pacht in
 /-- **Frage:** Wir wollen in Vorarlberg eine Eigenjagd auf zwölf Jahre pachten. Lässt das Vorarlberger Jagdgesetz das zu, und gilt das
     auch für eine Genossenschaftsjagd?
-    **Antwort:** Ja, bei der Eigenjagd sind sechs oder zwölf Jahre möglich (§ 20 Abs 2 Vorarlberger Jagdgesetz). Eine Genossenschaftsjagd wird nur
-    auf sechs Jahre verpachtet. -/
+    **Antwort:** Ja, bei der Eigenjagd sind sechs oder zwölf Jahre möglich (§ 20 Abs 2 Vorarlberger Jagdgesetz). Eine neue Genossenschaftsjagd wird auf
+    sechs Jahre verpachtet; endet sie vorzeitig, nur für den Rest dieser Zeit. -/
 theorem frage_vbg_pachtzeit_zwoelf :
     pachtzeitZulaessig ⟨2026, 12, 25⟩ .eigenjagd 12 = some true ∧ pachtzeitZulaessig ⟨2026, 12, 25⟩ .genossenschaft 12 = some false := by decide
 
@@ -43,15 +43,16 @@ theorem frage_vbg_pachtzeit_zwoelf :
 open BgldJagdG.Pacht in
 /-- **Frage:** Ich bin 19, hatte in zwei der letzten zehn Jagdjahre eine burgenländische Jagdkarte und will eine Genossenschaftsjagd im
     Burgenland pachten. Geht das nach dem Burgenländischen Jagdgesetz 2017?
-    **Antwort:** Nein, nötig sind mindestens drei Jahre mit Jagdkarte (§ 34 Abs 1 Z 2). Mit drei Jahren ginge es, wenn auch sonst
-    kein Hindernis besteht. -/
+    **Antwort:** Nein, nicht allein, wenn Sie auch keine Jagdkarte eines anderen Bundeslandes hatten: Nötig sind drei Jahre mit Jagdkarte
+    (§ 34 Abs 1 Z 2). Als weiteres Mitglied einer Jagdgesellschaft, deren Leitung die Voraussetzungen erfüllt, kann es gehen (§ 35 Abs 2). -/
 theorem frage_bgld_paechter_kartenjahre :
     zulassbar ⟨false, 2, 19⟩ false = false ∧ zulassbar ⟨false, 3, 19⟩ false = true := by decide
 
 open BgldJagdG.Jagdgebiet in
 /-- **Frage:** Meine Familie hatte im Burgenland in der letzten Jagdperiode eine Eigenjagd mit 150 Hektar, sie ist für diese Periode rechtzeitig angemeldet und festgestellt, nichts wurde verkauft.
     Behalten wir sie nach dem Burgenländischen Jagdgesetz 2017, obwohl neu 300 Hektar nötig sind?
-    **Antwort:** Ja, wenn die Fläche zusammenhängt und für die Jagd geeignet gestaltet ist: Die früher anerkannte Eigenjagd bleibt ab
+    **Antwort:** Ja, wenn die Fläche zusammenhängt, für die Jagd geeignet gestaltet ist und bei mehreren Eigentümern räumlich
+    ungeteilt besessen wird: Die früher anerkannte Eigenjagd bleibt ab
     115 Hektar erhalten (§ 4 Abs 2). -/
 theorem frage_bgld_alte_eigenjagd :
     eigenjagd ⟨2026, 12, 25⟩ ⟨1500000, true, ja, true, nein, true, false⟩ = some ja ∧

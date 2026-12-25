@@ -89,12 +89,13 @@ def giltVierundzwanzig (am : Datum) : Bool :=
 
 /-- § 7 Abs 1 und 2: Die Teilverpachtung ist zu bewilligen, wenn der verpachtete und der verbleibende Teil (falls einer bleibt, `none`
     für keinen) je mindestens 115 ha Eigenjagdgebietsfläche umfassen (Quadratmeter; Vorpachtflächen gehören nach § 8 Abs 2 nicht dazu),
-    ab Beginn eines Jagdjahres für ganze Jagdjahre bis zur Höchstdauer der Pachtperiode gepachtet wird und die pachtende Person ihre
-    Pächterfähigkeit nachweist. `none` vor der Fassung. -/
-def teilverpachtungZuBewilligen (am : Datum) (verpachtet : Nat) (verbleibend : Option Nat) (ganzeJagdjahre paechterFaehig : Bool) :
+    für eine Dauer nach Abs 2 gepachtet wird (`dauerNachAbs2`: ab Beginn eines Jagdjahres, für ganze Jagdjahre und höchstens für die
+    Dauer der Pachtperiode; alle drei zusammen prüft der Aufrufer) und die pachtende Person ihre Pächterfähigkeit nachweist. `none` vor
+    der Fassung. -/
+def teilverpachtungZuBewilligen (am : Datum) (verpachtet : Nat) (verbleibend : Option Nat) (dauerNachAbs2 paechterFaehig : Bool) :
     Option Bool :=
   if Datum.lt am inKraftSieben then none
-  else some (ganzeJagdjahre && paechterFaehig && decide (1150000 ≤ verpachtet) &&
+  else some (dauerNachAbs2 && paechterFaehig && decide (1150000 ≤ verpachtet) &&
     match verbleibend with
     | none => true
     | some r => decide (1150000 ≤ r))
@@ -143,9 +144,10 @@ def beschlussZulaessig (art : Beschlussart) (periodenende : Nat) (am : Datum) (d
     decide (0 < anwesend) && decide (dafuer ≤ anwesend) && decide (2 * anwesend ≤ 3 * dafuer))
 
 /-- § 24 Abs 3 Satz 1: Pächtervorschlag innerhalb der 3 Monate vor Beginn des vorletzten Jagdjahres, also vom 1. Jänner bis 31. März
-    des Jahres `periodenende - 2` (Lesart zur Zählung der Monate). -/
-def vorschlagImFenster (periodenende : Nat) (tag : Datum) : Bool :=
-  Datum.le ⟨periodenende - 2, 1, 1⟩ tag && Datum.le tag ⟨periodenende - 2, 3, 31⟩
+    des Jahres `periodenende - 2` (Lesart zur Zählung der Monate). `none`, wenn der Tag außerhalb der gelesenen Fassung des § 24 liegt. -/
+def vorschlagImFenster (periodenende : Nat) (tag : Datum) : Option Bool :=
+  if !giltVierundzwanzig tag then none
+  else some (Datum.le ⟨periodenende - 2, 1, 1⟩ tag && Datum.le tag ⟨periodenende - 2, 3, 31⟩)
 
 /-- § 24 Abs 4: die Grundeigentümer mit mindestens 1 ha im Jagdgebiet und deren Flächen (Quadratmeter). -/
 structure Einwendungen where
@@ -166,14 +168,18 @@ def einwendungRechtzeitig (kundmachung tag : Datum) : Wertung :=
   rechtzeitigAvgOderArt5 (kundmachung.plusTage 56) tag
 
 /-- § 24 Abs 3 letzter Satz und Abs 4: Der Beschluss tritt außer Kraft, wenn rechtzeitige Einwendungen beider Mehrheiten vorliegen;
-    über den dem Pächtervorschlag entsprechenden Beschluss gibt es kein Einspruchsverfahren. -/
+    über den dem Pächtervorschlag entsprechenden Beschluss gibt es kein Einspruchsverfahren. Ob gegen einen Beschluss nach Abs 5 oder 7
+    nochmals Einwendungen möglich sind, sagt der Text nicht: dort höchstens offen. -/
 def beschlussAusserKraft (art : Beschlussart) (e : Einwendungen) (rechtzeitig : Wertung) : Wertung :=
-  und (ofBool (art != .pachtvorschlag && doppelmehrheit e)) rechtzeitig
+  match art with
+  | .absatzZwei => und (ofBool (doppelmehrheit e)) rechtzeitig
+  | .pachtvorschlag => nein
+  | .folgebeschluss => und (ofBool (doppelmehrheit e)) (und rechtzeitig offen)
 
 /-- § 24 Abs 7 Satz 1: Der neuerliche Beschluss innerhalb von 3 Monaten nach der Versagung (Monatsfrist: derselbe Tag drei Monate
-    später, § 32 Abs 2 AVG, mit Verschiebung am freien Tag; Lesart). -/
+    später, § 32 Abs 2 AVG; ob sich ein Ende am freien Tag verschiebt, ist offen; Lesart). -/
 def neuerlicherBeschlussRechtzeitig (versagung tag : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (versagung.plusMonate 3) tag
+  rechtzeitigMitOderOhneVerschiebung (versagung.plusMonate 3) tag
 
 /-! ## Sätze -/
 
@@ -219,8 +225,9 @@ theorem zwei_drittel (d a : Nat) (h : 0 < a) (hd : d ≤ a) :
   have h3 : Datum.le ⟨2026, 6, 1⟩ (vorletztesJagdjahr 2028).2 = true := by decide
   simp [beschlussZulaessig, h1, h2, h3, h, hd]
 
-example : vorschlagImFenster 2028 ⟨2026, 1, 1⟩ = true ∧ vorschlagImFenster 2028 ⟨2026, 3, 31⟩ = true ∧
-    vorschlagImFenster 2028 ⟨2025, 12, 31⟩ = false ∧ vorschlagImFenster 2028 ⟨2026, 4, 1⟩ = false := by decide
+example : vorschlagImFenster 2028 ⟨2026, 1, 1⟩ = some true ∧ vorschlagImFenster 2028 ⟨2026, 3, 31⟩ = some true ∧
+    vorschlagImFenster 2028 ⟨2025, 12, 31⟩ = some false ∧ vorschlagImFenster 2028 ⟨2026, 4, 1⟩ = some false ∧
+    vorschlagImFenster 2038 ⟨2036, 2, 1⟩ = none := by decide
 
 /-- § 24 Abs 4: Nur die Köpfe oder nur die Fläche genügen nicht. -/
 theorem einspruch_beide_mehrheiten :
@@ -240,14 +247,15 @@ theorem einwendungen_frist :
 /-- § 24 Abs 4: Ohne Doppelmehrheit bleibt der Beschluss in Kraft, auch bei rechtzeitigen Einwendungen. -/
 theorem ohne_mehrheit_bleibt (art : Beschlussart) (e : Einwendungen) (w : Wertung) (h : doppelmehrheit e = false) :
     beschlussAusserKraft art e w = nein := by
-  simp [beschlussAusserKraft, h, ofBool, und]
+  cases art <;> simp [beschlussAusserKraft, h, ofBool, und]
 
 example : beschlussAusserKraft .absatzZwei ⟨10, 6, 1000000, 600000⟩ ja = ja ∧
     beschlussAusserKraft .pachtvorschlag ⟨10, 6, 1000000, 600000⟩ ja = nein := by decide
 
-/-- § 24 Abs 7: Versagung am 30. November 2026; der 28. Februar 2027 ist ein Sonntag, die Frist läuft erst am Montag, dem 1. März, ab. -/
+/-- § 24 Abs 7: Versagung am 30. November 2026; der 28. Februar 2027 ist ein Sonntag, für Montag, den 1. März, bleibt es offen. -/
 theorem neuerlicher_beschluss :
-    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = ja ∧
+    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = ja ∧
+    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = offen ∧
     neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = nein := by decide +kernel
 
 end AustrianLawLean.StmkJagdG.Pacht

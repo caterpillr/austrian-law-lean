@@ -52,10 +52,10 @@ Pachtvertrag: 94/17/0137, 2000/17/0156), „§22“ (keiner).
 
 ## Befunde
 
-* **Die Jagdgesellschaft ist nach Fläche begrenzt, je angefangene 100 ha eine Person (`hoechstzahl_grenzen`):** 115 ha erlauben zwei
+* **Die Jagdgesellschaft ist nach Fläche begrenzt, je angefangene 100 ha eine Person (`vbg_gesellschaft_hoechstzahl`):** 115 ha erlauben zwei
   Gesellschafter, 100 ha nur einen.
 * **Zwölf Jagdjahre nur für Eigenjagden (`zwoelf_nur_eigenjagd`).**
-* **Die Vorlage hat ein Fenster von elf Monaten (`fenster_beispiel`):** Fällt der letzte Tag auf einen freien Tag, ist zwischen ihm
+* **Die Vorlage hat ein Fenster von elf Monaten (`vbg_vorlage_fenster`):** Fällt der letzte Tag auf einen freien Tag, ist zwischen ihm
   und dem vorangehenden Werktag offen (zurückberechnete Frist, Lesart).
 
 ## Nicht modelliert
@@ -68,7 +68,7 @@ Pachtvertrag: 94/17/0137, 2000/17/0156), „§22“ (keiner).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17 bis 22 Vorarlberger Jagdgesetz: Höchstzahl der Gesellschafter, Ausschluss höchstens fünf Jahre, Pachtzeit sechs oder zwölf Jagdjahre, Vorlage des Pachtvertrags, Erlöschen | `hoechstzahl_grenzen`, `zwoelf_nur_eigenjagd`, `fenster_beispiel`
+-- Modultabelle: §§ 17 bis 22 Vorarlberger Jagdgesetz: Höchstzahl der Gesellschafter, Ausschluss höchstens fünf Jahre, Pachtzeit sechs oder zwölf Jagdjahre, Vorlage des Pachtvertrags, Erlöschen | `vbg_gesellschaft_hoechstzahl`, `zwoelf_nur_eigenjagd`, `vbg_vorlage_fenster`
 
 namespace AustrianLawLean.VbgJagdG.Pacht
 
@@ -184,7 +184,7 @@ def erlischt : Ereignis → Bool
 /-! ## Sätze -/
 
 /-- § 17 Abs 3: je angefangene 100 ha: 100 ha erlauben eine Person, einen Quadratmeter mehr zwei; 115 ha zwei. -/
-theorem hoechstzahl_grenzen :
+theorem vbg_gesellschaft_hoechstzahl :
     hoechstzahlGesellschafter 1000000 = 1 ∧ hoechstzahlGesellschafter 1000001 = 2 ∧ hoechstzahlGesellschafter 1150000 = 2 := by
   decide
 
@@ -202,7 +202,7 @@ example : zulassbar false (.gesellschaft 2 1150000 true) = true ∧ zulassbar fa
 theorem ausgeschlossen_nie (n : Nutzer) : zulassbar true n = false := by cases n <;> simp [zulassbar]
 
 /-- § 17 Abs 4: Einmal Unterschreiten und einmal Bestraftwerden reicht nicht, zweimal schon, und die missachtete Aufforderung allein. -/
-theorem ausschluss_grenzen :
+theorem vbg_ausschluss_grenzen :
     auszuschliessen ⟨1, 1, false⟩ = false ∧ auszuschliessen ⟨2, 0, false⟩ = true ∧ auszuschliessen ⟨0, 2, false⟩ = true ∧
     auszuschliessen ⟨0, 0, true⟩ = true := by decide
 
@@ -221,11 +221,11 @@ theorem pachtzeit_grenzen :
 example : nachverpachtungZulaessig 4 4 = ja ∧ nachverpachtungZulaessig 4 6 = nein ∧ nachverpachtungZulaessig 4 2 = offen := by decide
 
 /-- § 20 Abs 4: genau 10 ha reichen nicht („mehr als“). -/
-theorem anhoerung_grenze : anhoerungNoetig 100000 = false ∧ anhoerungNoetig 100001 = true := by decide
+theorem vbg_anhoerung_grenze : anhoerungNoetig 100000 = false ∧ anhoerungNoetig 100001 = true := by decide
 
 /-- § 20 Abs 5: Beginn 1. April 2027: Vorlage vom 1. April 2026 bis 1. März 2027 (Montag) ist rechtzeitig, am Tag davor oder danach
     nicht. Beginn 1. April 2026: der späteste Tag ist Sonntag, der 1. März 2026; bis Freitag, 27. Februar, ja, am Sonntag offen. -/
-theorem fenster_beispiel :
+theorem vbg_vorlage_fenster :
     vorlageRechtzeitig ⟨2027, 4, 1⟩ ⟨2026, 3, 31⟩ = nein ∧ vorlageRechtzeitig ⟨2027, 4, 1⟩ ⟨2026, 4, 1⟩ = ja ∧
     vorlageRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ = ja ∧ vorlageRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ = nein ∧
     vorlageRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 2, 27⟩ = ja ∧ vorlageRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 3, 1⟩ = offen ∧
