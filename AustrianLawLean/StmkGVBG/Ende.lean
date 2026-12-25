@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Endtermin
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
@@ -49,7 +50,10 @@ RIS die Ersterlassung 1962.
   Ende des Dienstverhältnisses ist keine Handlung.
 * **Jahreslänge:** Der Anteil des Kalenderjahres wird nach Tagen gerechnet (Tage der Dienstzeit durch 365 oder 366).
 * **Abfertigung unter drei Jahren:** Abs 4 bestimmt keine Höhe; das Modell gibt `none` und nicht null.
-* **Abs 3 und 5:** Ob Abs 3 auch die Ersatzleistung für Vorjahre ausschließt, sagt der Text nicht; das Modell gibt dort `offen`.
+* **Zwei Jahre (§ 38 Abs 3 Z 1):** Die Kündigung ist eine Erklärung innerhalb einer Frist; ihr Ende an einem freien Tag rückt
+  auf den nächsten Werktag (`Grundlagen.Fristende`, `Regel.zivilrecht`).
+* **Anteil nach Tagen:** § 26 Abs 5 bemisst beim befristeten Dienstverhältnis Zwölftel je begonnenem Monat; wie sich das zum
+  Anteil des § 27 verhält, ist nicht geklärt.
 
 ## Spannungen
 
@@ -69,7 +73,7 @@ unionsrechtlichen Mindesturlaubs von vier Wochen gebührt (RS0133974, OGH 8 ObA 
 
 **Modell:** `ersatzJahr` gibt beim Austritt ohne wichtigen Grund den Ausgang `unionsrechtOffen`, nicht `keine`. Die Lesart
 nach RS0133974 rechnet `ersatzAustrittMindest` (vier Wochendienstzeiten, anteilig); die Übertragung vom UrlG auf § 27 Abs 3
-GVBG ist eine **Analogie**. `stmk_austritt_mindest` zeigt den Unterschied zum Wortlaut an einem Beispiel.
+GVBG ist eine **Analogie**. `stmk_austritt_mindest` zeigt die Rechnung an einem Beispiel; nach dem Wortlaut wäre es nichts.
 
 ## Rechtsprechung
 
@@ -81,29 +85,33 @@ siehe Spannungen).
 
 ## Befunde
 
-* **Endtermin nie vor der Frist (`stmk_endtermin_nach_frist_beispiele`):** Die Kündigung endet am Ende der Kalenderwoche bzw.
+* **Endtermin (`stmk_endtermin_nach_frist_beispiele`):** In den Beispielen endet die Kündigung am Ende der Kalenderwoche bzw.
   des Kalendermonats nach Ablauf der Frist.
 * **Abfertigung nie kleiner mit der Dauer (`stmk_abfertigung_monoton`):** Die Vielfachen steigen mit der Dauer.
-* **Eigenkündigung in besonderen Lagen (`stmk_abfertigung_eigenkuendigung`):** Wer innerhalb von zwei Jahren nach Geburt oder
-  Eheschließung kündigt, behält die Abfertigung.
+* **Übernahme schließt aus (`stmk_abfertigung_uebernahme`):** Wer unmittelbar in ein anderes öffentliches Dienstverhältnis
+  übernommen wird, hat unabhängig von der Art der Beendigung keinen Anspruch.
 
 ## Nicht modelliert
 
 * § 38 Abs 5 und 5a (Zurechnung früherer Dienstzeiten: Eingabe als zugerechnete Dauer) und die Gewährung des
   Sterbekostenbeitrags an andere Personen (Abs 6 letzter Satz, Ermessen).
+* § 27 Abs 5 (Ersatzleistung für Vorjahre; ob Abs 3 sie ausschließt, sagt der Text nicht).
+* § 1b (eingetragene Partnerinnen und Partner bei § 38 Abs 3 Z 1: Teil der Eingabe), § 1 Abs 7 (subsidiär anwendbare Gesetze,
+  nicht gelesen) und § 39 (Sonderverträge).
 * § 27 Abs 2 letzter Satz und Abs 6 (maßgebliches Beschäftigungsausmaß) und Abs 7 (Erben).
 * § 36 Abs 3 (Freizeit während der Frist), § 37 (vorzeitige Auflösung: die Gründe sind Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27, 36 Abs 2, 38 GVBG (Steiermark) | `stmk_abfertigung_monoton`, `stmk_abfertigung_eigenkuendigung`, `stmk_austritt_mindest`
+-- Modultabelle: §§ 27, 36 Abs 2, 38 GVBG (Steiermark) | `stmk_abfertigung_monoton`, `stmk_abfertigung_uebernahme`, `stmk_zwei_jahre_grenze`
 
 namespace AustrianLawLean.StmkGVBG.Ende
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.GemVBG
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
 /-- Erster Tag, für den die §§ 27 und 38 in der gelesenen Fassung gelten. -/
 def geltungsbeginn : Datum := ⟨2020, 10, 14⟩
@@ -129,36 +137,40 @@ inductive Beendigung where
   deriving DecidableEq, Repr
 
 /-- § 38 Abs 3 Z 1: Kündigung innerhalb von zwei Jahren nach dem Ereignis (Eheschließung, Geburt, Annahme, Übernahme in
-Pflege), der letzte Tag der zwei Jahre zählt mit. -/
-def innerhalbZweiJahre (ereignis kuendigung : Datum) : Bool :=
-  Datum.le ereignis kuendigung && Datum.le kuendigung (Datum.plusJahre ereignis 2)
+Pflege), der letzte Tag der zwei Jahre zählt mit und rückt von einem freien Tag auf den nächsten Werktag. -/
+def innerhalbZweiJahre (ereignis kuendigung : Datum) : Wertung :=
+  if Datum.lt kuendigung ereignis then .nein
+  else (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusJahre ereignis 2).toTag).rechtzeitig kuendigung.toTag
 
 /-- § 38 Abs 3 Z 2: Kündigung spätestens drei Monate vor Ablauf des Karenzurlaubes (`karenzEnde`: letzter Tag). Liegen die drei
-Monate genau einen Tag über dem Ende, ist die Zählweise offen; ebenso an einem Montag, wenn der letzte rechtzeitige Tag auf das
-Wochenende davor fiel (offene Lesart zur Verschiebung einer rückwärts gerechneten Frist). -/
+Monate genau einen Tag über dem Ende, ist die Zählweise offen; ebenso am Sonntag oder Montag, wenn ein Samstag oder Sonntag
+unmittelbar davor noch rechtzeitig war (offene Lesart zur Verschiebung einer rückwärts gerechneten Frist). -/
 def rechtzeitigVorKarenzEnde (kuendigung karenzEnde : Datum) : Wertung :=
   let e := Datum.plusMonate kuendigung 3
   if Datum.le e karenzEnde then .ja
   else if e = Datum.folgetag karenzEnde then .offen
+  else if Datum.wochentag kuendigung = 6 ∧ Datum.le (Datum.plusMonate (Datum.vortag kuendigung) 3) karenzEnde = true then .offen
   else if Datum.wochentag kuendigung = 0 ∧
       Datum.le (Datum.plusMonate (Datum.vortag (Datum.vortag kuendigung)) 3) karenzEnde = true then .offen
   else .nein
 
 /-- § 38 Abs 2 und 3: Besteht der Anspruch auf Abfertigung dem Grunde nach? `sonder` ist, ob ein Tatbestand des Abs 3 erfüllt
 ist (nur bei Eigenkündigung maßgeblich), `uebernahme` die unmittelbare Übernahme in ein anderes öffentliches Dienstverhältnis
-nach Abs 2 Z 7. Der Tod ist Fall des Abs 6 (Sterbekostenbeitrag, `sterbekostenbeitragHalbe`). `none` vor dem Geltungsbeginn
+nach Abs 2 Z 7 letzter Halbsatz; sie ist ein eigener Ausschlussgrund für jede Art der Beendigung. Der Tod ist Fall des Abs 6 (Sterbekostenbeitrag, `sterbekostenbeitragHalbe`). `none` vor dem Geltungsbeginn
 und beim Tod. -/
 def abfertigungDemGrunde (stichtag : Datum) (b : Beendigung) (sonder : Wertung) (uebernahme : Bool) : Option Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
   else match b with
     | .tod => none
-    | .zeitablauf => some .nein
-    | .kuendigungDienstgeber litACE => some (if litACE then .nein else .ja)
-    | .kuendigungDienstnehmer => some sonder
-    | .entlassung v => some (if v then .nein else .ja)
-    | .verlust => some .nein
-    | .austritt g => some (if g then .ja else .nein)
-    | .einvernehmlich v => some (if v && !uebernahme then .ja else .nein)
+    | b => if uebernahme then some .nein else match b with
+      | .tod => none
+      | .zeitablauf => some .nein
+      | .kuendigungDienstgeber litACE => some (if litACE then .nein else .ja)
+      | .kuendigungDienstnehmer => some sonder
+      | .entlassung v => some (if v then .nein else .ja)
+      | .verlust => some .nein
+      | .austritt g => some (if g then .ja else .nein)
+      | .einvernehmlich v => some (if v then .ja else .nein)
 
 /-- § 38 Abs 4: Vielfaches des letzten Monatsentgelts samt Kinderzulage nach der (zugerechneten) Dauer in vollen Monaten.
 Unter drei Jahren bestimmt der Text keine Höhe (`none`). -/
@@ -188,7 +200,8 @@ def sterbekostenbeitragHalbe (stichtag : Datum) (dienstMonate : Nat) : Option Na
 inductive Ersatz where
   /-- Keine Ersatzleistung (Übernahme in ein öffentlich-rechtliches Dienstverhältnis zur Gemeinde). -/
   | keine
-  /-- Austritt ohne wichtigen Grund: nach dem Wortlaut keine, unionsrechtlich offen. -/
+  /-- Austritt ohne wichtigen Grund (§ 27 Abs 3) oder Amtsverlust (§ 37 Abs 3, 4): nach dem Wortlaut keine, unionsrechtlich
+  offen. -/
   | unionsrechtOffen
   /-- Anteil am Urlaub des Jahres: Stunden mal `zaehler`/`nenner` der Bemessungsbasis. -/
   | anteil (zaehler nenner : Nat)
@@ -197,7 +210,8 @@ inductive Ersatz where
 /-- § 27 Abs 1 bis 3: Ersatzleistung für das laufende Jahr. `diensttage` sind die Tage der Dienstzeit im Kalenderjahr,
 `jahrestage` 365 oder 366, `jahresStunden` das volle Ausmaß, `verbraucht` die verbrauchten Stunden. Der Anteil an der
 Bemessungsbasis (Abs 2) ist das aliquote Ausmaß minus Verbrauch durch das volle Ausmaß, nie unter null. `none` vor dem
-Geltungsbeginn. -/
+Geltungsbeginn. Beim Amtsverlust und Staatsbürgerschaftsverlust ist „jeder Anspruch des Vertragsbediensteten aus dem
+Dienstvertrag als erloschen“ (§ 37 Abs 3, 4; LST40027540). -/
 def ersatzJahr (stichtag : Datum) (b : Beendigung) (uebernahmeGemeinde : Bool)
     (jahresStunden verbraucht diensttage jahrestage : Nat) : Option Ersatz :=
   if Datum.lt stichtag geltungsbeginn then none
@@ -205,6 +219,7 @@ def ersatzJahr (stichtag : Datum) (b : Beendigung) (uebernahmeGemeinde : Bool)
     if uebernahmeGemeinde then .keine
     else match b with
       | .austritt false => .unionsrechtOffen
+      | .verlust => .unionsrechtOffen
       | _ => .anteil (jahresStunden * diensttage - verbraucht * jahrestage) (jahresStunden * jahrestage)
 
 /-- Lesart nach RS0133974 (Analogie, zum UrlG ergangen): Ersatz beim Austritt ohne wichtigen Grund für den anteiligen
@@ -245,11 +260,17 @@ theorem stmk_abfertigung_monoton (a b : Nat) (h : a ≤ b) : (vielfaches a).getD
 /-- Beispiel: Anwendung der Monotonie. -/
 example : (vielfaches 40).getD 0 ≤ (vielfaches 200).getD 0 := stmk_abfertigung_monoton 40 200 (by decide)
 
-/-- § 38 Abs 3 gegen Abs 2 Z 3: Bei Eigenkündigung entscheidet allein der Tatbestand des Abs 3. -/
-theorem stmk_abfertigung_eigenkuendigung (s : Wertung) (u : Bool) :
-    abfertigungDemGrunde ⟨2027, 1, 1⟩ .kuendigungDienstnehmer s u = some s := by
+/-- § 38 Abs 3 gegen Abs 2 Z 3: Bei Eigenkündigung ohne Übernahme entscheidet allein der Tatbestand des Abs 3. -/
+theorem stmk_abfertigung_eigenkuendigung (s : Wertung) :
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ .kuendigungDienstnehmer s false = some s := by
   have h : Datum.lt ⟨2027, 1, 1⟩ geltungsbeginn = false := by decide
   simp [abfertigungDemGrunde, h]
+
+/-- § 38 Abs 2 Z 7: Die unmittelbare Übernahme schließt bei jeder Art der Beendigung außer dem Tod aus. -/
+theorem stmk_abfertigung_uebernahme (b : Beendigung) (s : Wertung) (hb : b ≠ .tod) :
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ b s true = some .nein := by
+  have h : Datum.lt ⟨2027, 1, 1⟩ geltungsbeginn = false := by decide
+  cases b <;> simp_all [abfertigungDemGrunde]
 
 /-- Beispiel: § 38 Abs 2: Zeitablauf, lit. a/c/e, verschuldete Entlassung, unbegründeter Austritt und einvernehmliche
 Auflösung ohne Vereinbarung schließen aus; andere Gründe nicht; beim Tod gilt Abs 6. -/
@@ -264,6 +285,7 @@ example :
     abfertigungDemGrunde ⟨2027, 1, 1⟩ (.austritt false) .nein false = some .nein ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ (.einvernehmlich true) .nein false = some .ja ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ (.einvernehmlich true) .nein true = some .nein ∧
+    abfertigungDemGrunde ⟨2027, 1, 1⟩ (.kuendigungDienstgeber false) .nein true = some .nein ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ (.einvernehmlich false) .nein false = some .nein ∧
     abfertigungDemGrunde ⟨2027, 1, 1⟩ .tod .nein false = none ∧
     abfertigungDemGrunde ⟨2020, 10, 13⟩ .zeitablauf .nein false = none := by
@@ -273,11 +295,13 @@ example :
 example : abfertigungCent 120 250000 10000 = some 1040000 := by decide
 
 /-- Grenze beidseitig (§ 38 Abs 3 Z 1): Geburt am 29. Februar 2028, Kündigung am 28. Februar 2030 noch innerhalb der zwei
-Jahre, am 1. März 2030 nicht mehr; vor dem Ereignis nie. -/
+Jahre, am 1. März 2030 nicht mehr; vor dem Ereignis nie. Ereignis am 8. Jänner 2026: der zweite Jahrestag ist ein Samstag,
+Montag, 10. Jänner 2028, ist rechtzeitig. -/
 theorem stmk_zwei_jahre_grenze :
-    innerhalbZweiJahre ⟨2028, 2, 29⟩ ⟨2030, 2, 28⟩ = true ∧ innerhalbZweiJahre ⟨2028, 2, 29⟩ ⟨2030, 3, 1⟩ = false ∧
-    innerhalbZweiJahre ⟨2028, 2, 29⟩ ⟨2028, 2, 28⟩ = false := by
-  decide
+    innerhalbZweiJahre ⟨2028, 2, 29⟩ ⟨2030, 2, 28⟩ = .ja ∧ innerhalbZweiJahre ⟨2028, 2, 29⟩ ⟨2030, 3, 1⟩ = .nein ∧
+    innerhalbZweiJahre ⟨2028, 2, 29⟩ ⟨2028, 2, 28⟩ = .nein ∧ innerhalbZweiJahre ⟨2026, 1, 8⟩ ⟨2028, 1, 10⟩ = .ja ∧
+    innerhalbZweiJahre ⟨2026, 1, 8⟩ ⟨2028, 1, 11⟩ = .nein := by
+  decide +kernel
 
 /-- Grenze beidseitig (§ 38 Abs 3 Z 2): Karenz endet am 31. Oktober 2027: Kündigung am 31. Juli (ein Samstag) rechtzeitig, am
 1. August offen (drei Monate danach ist der 1. November), am Montag, 2. August, offen (Verschiebung vom Wochenende), am
@@ -301,6 +325,7 @@ example :
     ersatzJahr ⟨2027, 6, 30⟩ (.kuendigungDienstgeber false) false 200 40 181 365 = some (.anteil 21600 73000) ∧
     ersatzJahr ⟨2027, 6, 30⟩ .kuendigungDienstnehmer false 200 150 181 365 = some (.anteil 0 73000) ∧
     ersatzJahr ⟨2027, 6, 30⟩ (.austritt false) false 200 0 181 365 = some .unionsrechtOffen ∧
+    ersatzJahr ⟨2027, 6, 30⟩ .verlust false 200 0 181 365 = some .unionsrechtOffen ∧
     ersatzJahr ⟨2027, 6, 30⟩ (.austritt true) true 200 0 181 365 = some .keine ∧
     ersatzJahr ⟨2020, 1, 1⟩ .zeitablauf false 200 0 1 366 = none := by
   decide

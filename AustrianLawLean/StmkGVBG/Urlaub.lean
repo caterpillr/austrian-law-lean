@@ -18,8 +18,9 @@ dem ein befristetes Dienstverhältnis beendet wird. Abs 6: „Ergeben sich bei d
 5 Teile von Stunden, so sind diese auf ganze Stunden aufzurunden.“ Abs 9: Fällt während des Urlaubs bei Fünftagewoche „ein
 gesetzlicher Feiertag auf einen Samstag, so hat sie/er Anspruch auf einen zusätzlichen Urlaub von acht Stunden.“
 
-**§ 26a Abs 2 GVBG (LST40027514, in Kraft seit 1. März 2015):** Bei einer Änderung des Beschäftigungsausmaßes sind die nicht
-verbrauchten Stunden „mit demselben Faktor vervielfacht werden, um den sich das Beschäftigungsausmaß ändert.“
+**§ 26a Abs 2 GVBG (LST40027514, in Kraft seit 1. März 2015):** Bei einer Änderung des Beschäftigungsausmaßes werden die nicht verbrauchten Stunden angepasst, „indem die noch nicht verbrauchten Urlaubsstunden mit demselben Faktor
+vervielfacht werden, um den sich das Beschäftigungsausmaß ändert.“ Satz 2: „Nicht verfallene Ansprüche auf Erholungsurlaub aus
+vorangegangenen Kalenderjahren bleiben davon unberührt.“
 
 **§ 26b GVBG (LST40027515, in Kraft seit 1. März 2015):** „Die/Der Vertragsbedienstete hat Anspruch auf Erhöhung des ihr/ihm
 gemäß § 26 Abs. 2 gebührenden Urlaubsausmaßes um 16 Stunden, wenn am 1. Juli des jeweiligen Kalenderjahres eine der folgenden
@@ -65,8 +66,9 @@ Urlaub zu nehmen. VwGH 11. Oktober 2021, Ro 2020/12/0013 (ECLI:AT:VWGH:2021:RO20
 Beamtendienstrecht, den Bediensteten aufzufordern und auf den Verfall hinzuweisen; die Übertragung auf § 26h ist
 **Anwendung**.
 
-**Modell:** `verfallen` gibt nach dem Verfallstag nur bei festgestellter Aufklärung `ja`, sonst `offen`; der unionsrechtliche
-Mindesturlaub ist dabei nicht vom darüber hinausgehenden Urlaub getrennt (siehe `stmk_verfall_ohne_aufklaerung_offen`).
+**Modell:** `verfallen` gibt nach dem Verfallstag für den unionsrechtlichen Mindesturlaub von vier Wochen nur bei festgestellter
+Aufklärung `ja`, sonst `offen`; für den darüber hinausgehenden Urlaub `ja` wie der Wortlaut (siehe
+`stmk_verfall_ohne_aufklaerung_offen`).
 
 ## Rechtsprechung
 
@@ -125,7 +127,8 @@ def jahresausmass (jahr : Nat) (geburt : Datum) (erhoehung : Nat) : Option Nat :
 /-- § 26 Abs 3 und 5 mit Abs 6: Ausmaß für `monate` begonnene Monate (höchstens zwölf zählen), auf ganze Stunden aufgerundet. -/
 def anteil (jahresStunden monate : Nat) : Nat := (jahresStunden * min monate 12 + 11) / 12
 
-/-- § 26 Abs 3: Ausmaß im Eintrittsjahr. Begonnene Dienstmonate vom Beginn bis Jahresende: 13 minus Monat des Beginns. `none`
+/-- § 26 Abs 3: Ausmaß im Eintrittsjahr, wenn das Dienstverhältnis über den 31. Dezember läuft (endet ein befristetes im selben
+Jahr, ist `anteil` mit den begonnenen Monaten zu rechnen). Begonnene Dienstmonate vom Beginn bis Jahresende: 13 minus Monat des Beginns. `none`
 vor dem ersten modellierten Jahr. -/
 def eintrittsjahr (beginn geburt : Datum) (erhoehung : Nat) : Option Nat :=
   (jahresausmass beginn.jahr geburt erhoehung).map (anteil · (13 - beginn.monat))
@@ -135,7 +138,7 @@ Fünftagewoche gilt. -/
 def samstagFeiertag (fuenftagewoche feiertagSamstagImUrlaub : Bool) : Nat :=
   if fuenftagewoche && feiertagSamstagImUrlaub then 8 else 0
 
-/-- § 26a Abs 2: nicht verbrauchte Stunden nach einer Änderung des Beschäftigungsausmaßes von `alt` auf `neu` (vom Hundert),
+/-- § 26a Abs 2: nicht verbrauchte Stunden des laufenden Jahres (Übertrag aus Vorjahren bleibt nach Satz 2 unberührt) nach einer Änderung des Beschäftigungsausmaßes von `alt` auf `neu` (vom Hundert),
 als Zähler und Nenner (der Text ordnet keine Rundung an). -/
 def anpassung (rest alt neu : Nat) : Nat × Nat := (rest * neu, alt)
 
@@ -147,10 +150,13 @@ def verfallstag (jahr : Nat) (verhindert : Bool) (karenzTage : Nat) : Option Dat
   else some (Datum.plusTage ⟨jahr + (if verhindert then 2 else 1), 12, 31⟩ karenzTage)
 
 /-- § 26h Abs 1 mit EuGH C-684/16: Ist der Urlaub am `tag` verfallen? Bis zum Verfallstag nein. Danach ja, wenn die Gemeinde
-die Aufklärung und Gelegenheit zum Verbrauch nachweislich gegeben hat, sonst offen (Unionsrecht). -/
-def verfallen (jahr : Nat) (verhindert : Bool) (karenzTage : Nat) (aufgeklaert : Wertung) (tag : Datum) : Option Wertung :=
+die Aufklärung und Gelegenheit zum Verbrauch nachweislich gegeben hat, sonst offen (Unionsrecht). `mindesturlaub`: der
+gefragte Teil gehört zu den ersten vier Wochen; der darüber hinausgehende Teil verfällt nach dem Wortlaut. -/
+def verfallen (jahr : Nat) (verhindert : Bool) (karenzTage : Nat) (mindesturlaub : Bool) (aufgeklaert : Wertung) (tag : Datum) :
+    Option Wertung :=
   (verfallstag jahr verhindert karenzTage).map fun ende =>
     if Datum.le tag ende then .nein
+    else if mindesturlaub = false then .ja
     else match aufgeklaert with
       | .ja => .ja
       | _ => .offen
@@ -208,10 +214,11 @@ theorem stmk_verfall_grenze :
 /-- Nach dem Verfallstag bleibt der Urlaub ohne festgestellte Aufklärung offen; mit ihr ist er verfallen; am Verfallstag selbst
 nicht. -/
 theorem stmk_verfall_ohne_aufklaerung_offen :
-    verfallen 2027 false 0 .offen ⟨2029, 1, 1⟩ = some .offen ∧
-    verfallen 2027 false 0 .nein ⟨2029, 1, 1⟩ = some .offen ∧
-    verfallen 2027 false 0 .ja ⟨2029, 1, 1⟩ = some .ja ∧
-    verfallen 2027 false 0 .ja ⟨2028, 12, 31⟩ = some .nein := by
+    verfallen 2027 false 0 true .offen ⟨2029, 1, 1⟩ = some .offen ∧
+    verfallen 2027 false 0 true .nein ⟨2029, 1, 1⟩ = some .offen ∧
+    verfallen 2027 false 0 true .ja ⟨2029, 1, 1⟩ = some .ja ∧
+    verfallen 2027 false 0 false .nein ⟨2029, 1, 1⟩ = some .ja ∧
+    verfallen 2027 false 0 true .ja ⟨2028, 12, 31⟩ = some .nein := by
   decide +kernel
 
 end AustrianLawLean.StmkGVBG.Urlaub

@@ -61,10 +61,11 @@ theorem frage_sbg_kein_verfall_ohne_hinweis :
 open AustrianLawLean.StmkGVBG.Urlaub in
 /-- **Frage:** Und in der Steiermark: Urlaub 2027, Ende 2028 nicht verbraucht, keine Aufklärung durch die Gemeinde. Ist er
 2029 verfallen?
-    **Antwort:** Offen. Nach dem Wortlaut des § 26h GVBG ja; nach EuGH C-684/16 verfällt der unionsrechtliche Mindesturlaub ohne
-    Aufklärung nicht. -/
+    **Antwort:** Offen für den Mindesturlaub von vier Wochen: Nach dem Wortlaut des § 26h GVBG ja, nach EuGH C-684/16 verfällt er
+    ohne Aufklärung nicht. Der Urlaub darüber hinaus ist nach dem Wortlaut verfallen. -/
 theorem frage_stmk_verfall_ohne_aufklaerung :
-    verfallen 2027 false 0 .nein ⟨2029, 1, 15⟩ = some .offen := by decide +kernel
+    verfallen 2027 false 0 true .nein ⟨2029, 1, 15⟩ = some .offen ∧
+    verfallen 2027 false 0 false .nein ⟨2029, 1, 15⟩ = some .ja := by decide +kernel
 
 /-! ## Ende des Dienstverhältnisses -/
 
@@ -82,9 +83,9 @@ Geburt. Hat sie Anspruch auf Abfertigung?
     **Antwort:** Ja. Die Kündigung liegt innerhalb der sechs Monate nach der Geburt (§ 120 Abs 3 Z 2); im Modell ist das die
     Eingabe `sonder`, und `innerhalbSechsMonate` rechnet die Frist. -/
 theorem frage_sbg_abfertigung_nach_geburt :
-    innerhalbSechsMonate ⟨2027, 1, 10⟩ ⟨2027, 4, 10⟩ = true ∧
+    innerhalbSechsMonate ⟨2027, 1, 10⟩ ⟨2027, 4, 10⟩ = .ja ∧
     abfertigungDemGrunde ⟨2027, 5, 31⟩ ⟨1998, 4, 1⟩ .kuendigungDienstnehmer .ja = some .ja := by
-  decide
+  decide +kernel
 
 open AustrianLawLean.SbgGVBG.Ende in
 /-- **Frage:** Gibt es diese Abfertigung auch, wenn das Dienstverhältnis erst 2005 begonnen hat?
