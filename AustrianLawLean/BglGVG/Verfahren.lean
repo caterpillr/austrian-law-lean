@@ -123,12 +123,14 @@ def freizeitAnteilErfuellt (mitFreizeitwohnsitz gebaeude : Nat) : Wertung :=
 example : freizeitAnteilErfuellt 15 100 = .offen ∧ freizeitAnteilErfuellt 16 100 = .ja := by decide
 
 /-- § 7 Z 4: Bestandnahme oder Überlassung zu Wohnzwecken ist erfasst, wenn sie der Begründung eines
-    Freizeitwohnsitzes auf eine Dauer von über drei Jahren dient (Dauer in Monaten). -/
-def bestandErfasst (freizeitwohnsitz : Bool) (dauerMonate : Nat) : Bool :=
-  freizeitwohnsitz && decide (36 < dauerMonate)
+    Freizeitwohnsitzes auf eine Dauer von über drei Jahren dient. `beginn` ist der erste, `letzterTag` der letzte Tag
+    der Überlassung. -/
+def bestandErfasst (freizeitwohnsitz : Bool) (beginn letzterTag : Datum) : Bool :=
+  freizeitwohnsitz && Datum.le (Datum.plusJahre beginn 3) letzterTag
 
-example : bestandErfasst true 36 = false ∧ bestandErfasst true 37 = true ∧ bestandErfasst false 120 = false := by
-  decide
+/-- Vom 1. Jänner 2023 bis 31. Dezember 2025 sind es genau drei Jahre, bis 1. Jänner 2026 mehr. -/
+example : bestandErfasst true ⟨2023, 1, 1⟩ ⟨2025, 12, 31⟩ = false ∧ bestandErfasst true ⟨2023, 1, 1⟩ ⟨2026, 1, 1⟩ = true
+    ∧ bestandErfasst false ⟨2016, 1, 1⟩ ⟨2026, 1, 1⟩ = false := by decide +kernel
 
 /-! ## Unabwendbarkeit und Interessenten (§ 6) -/
 

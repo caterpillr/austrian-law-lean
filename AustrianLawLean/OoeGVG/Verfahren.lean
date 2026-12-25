@@ -26,7 +26,7 @@ Zitate:
 
 § 36 Abs 1 und 3: Das Gesetz gilt seit 1. Dezember 1994 nicht für Rechtstitel, die früher entstanden sind. Die hier
 modellierten Regeln folgen der Fassung seit der Novelle LGBl. Nr. 85/2002 (Artikel II Abs 1: „Dieses Landesgesetz tritt
-am 1. Jänner 2003 in Kraft.“); Funktionen mit Datum geben für frühere Ereignisse `none`. Die Fristen und Beträge der
+am 1. Jänner 2003 in Kraft.“); Funktionen mit Datum geben für frühere Ereignisse `none`; Funktionen ohne Datum geben die geltende Fassung wieder. Die Fristen und Beträge der
 §§ 10, 12, 20 und 21 stimmen in den gelesenen Fassungen von 2004 bzw. 2010 und heute in den gerechneten Zahlen und
 Fristen überein. §§ 15 und 35 wurden mit 30. Mai 2006 geändert (LGBl. Nr. 59/2006): Davor wurde der Rechtstitel erst
 unwirksam, wenn nicht binnen zwei Jahren nach Ablauf der Antragsfrist die Genehmigung beantragt wurde
@@ -60,8 +60,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
-/-- Inkrafttreten der Fassung der Novelle LGBl. Nr. 85/2002. -/
-def fassungAb : Datum := ⟨2003, 1, 1⟩
+/-- Geltungsbeginn der modellierten Fassung: Inkrafttreten der Novelle LGBl. Nr. 85/2002. -/
+def inKraft : Datum := ⟨2003, 1, 1⟩
 
 /-- Inkrafttreten der Änderung der §§ 15 und 35 durch die Novelle LGBl. Nr. 59/2006. -/
 def novelle2006 : Datum := ⟨2006, 5, 30⟩
@@ -101,7 +101,7 @@ example : ausgenommen ⟨false, true, true, 9, false⟩ = false ∧ ausgenommen 
 /-- § 10 Abs 1: Antrag binnen vier Wochen (28 Tage) nach dem Entstehen des Rechtstitels oder der Rechtskraft des
     Feststellungsbescheids nach § 11; `beginn` ist der maßgebende Tag. -/
 def antragRechtzeitig (beginn tag : Datum) : Option Wertung :=
-  if Datum.lt beginn fassungAb then none
+  if Datum.lt beginn inKraft then none
   else some (antragsfrist beginn (Datum.plusTage beginn 28) tag)
 
 /-- Titel am 1. Juli 2026: der 29. Juli ist der 28. Tag, der 30. Juli zu spät. -/
@@ -122,7 +122,7 @@ example : sicherheitHoechstCent none = 7200000 ∧ sicherheitHoechstCent (some 1
 
 /-- § 12 Abs 2: Die Sicherheit ist innerhalb von drei Monaten nach behördlicher Aufforderung zu leisten. -/
 def sicherheitRechtzeitig (aufforderung tag : Datum) : Option Wertung :=
-  if Datum.lt aufforderung fassungAb then none
+  if Datum.lt aufforderung inKraft then none
   else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate aufforderung 3) tag)
 
 example : sicherheitRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ = some .ja
@@ -164,7 +164,7 @@ def nachAufforderung (aufforderung tag : Datum) : Option Wertung :=
 /-- § 17 Abs 1 (Eintragung ohne Genehmigung): Antrag in der von der Behörde gesetzten Frist, „längstens mit vier
     Wochen“; `none`, wenn die gesetzte Frist länger ist. -/
 def nachAufforderungEintragung (aufforderung tag : Datum) (fristTage : Nat) : Option Wertung :=
-  if Datum.lt aufforderung fassungAb || decide (28 < fristTage) then none
+  if Datum.lt aufforderung inKraft || decide (28 < fristTage) then none
   else some (antragsfrist aufforderung (Datum.plusTage aufforderung fristTage) tag)
 
 /-- Bei einer Frist von zwei Wochen ist der 21. Tag zu spät; mehr als vier Wochen darf die Behörde nicht setzen. -/
@@ -209,7 +209,7 @@ theorem saeumnis_macht_wirksam : zuschlagWirksam true .keinBescheid = true := by
 
 /-- § 20 Abs 2: die vier Monate. -/
 def bescheidInDerFrist (einlangen tag : Datum) : Option Wertung :=
-  if Datum.lt einlangen fassungAb then none
+  if Datum.lt einlangen inKraft then none
   else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 4) tag)
 
 example : bescheidInDerFrist ⟨2026, 4, 1⟩ ⟨2026, 8, 3⟩ = some .offen
@@ -220,7 +220,7 @@ def antragNeuerTermin (bekanntmachung tag : Datum) : Option Wertung := antragRec
 
 /-- § 21 Abs 2: Entscheidet die Behörde nicht binnen acht Wochen (56 Tage), gilt die Genehmigung als erteilt. -/
 def giltAlsErteilt (einlangen tag : Datum) : Option Wertung :=
-  if Datum.lt einlangen fassungAb then none
+  if Datum.lt einlangen inKraft then none
   else some (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage einlangen 56) tag))
 
 /-- Am 57. Tag ohne Entscheidung gilt die Genehmigung als erteilt. -/
