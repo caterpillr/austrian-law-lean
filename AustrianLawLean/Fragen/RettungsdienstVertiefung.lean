@@ -34,14 +34,14 @@ theorem frage_tirol_verguetung :
 open AustrianLawLean.KtnRDG.Beitraege in
 /-- **Frage:** Ein Rettungseinsatz in Kärnten beschädigt den Zaun eines Nachbarn, der den Einsatz dulden muss. Der Einsatz galt
 ausschließlich dem Schutz seines eigenen Hauses vor Schaden. Bekommt er eine Entschädigung?
-**Antwort:** Nein. Nach § 7 Abs 2 lit a K-RDG besteht kein Anspruch, wenn die Maßnahme ausschließlich oder überwiegend in seinem
-Interesse lag. -/
+**Antwort:** Nein. Nach § 7 Abs 2 lit a K-RDG besteht kein Anspruch, wenn die Maßnahme ausschließlich oder
+überwiegend der Abwehr von Schäden von ihm diente oder sonst in seinem Interesse lag. -/
 theorem frage_ktn_eigenes_haus :
     entschaedigung ⟨2026, 6, 1⟩ .rettung { musterfall with imEigenenInteresse := true } = some .ausgeschlossen := by decide
 
 open AustrianLawLean.KtnRDG.Beitraege in
-/-- **Frage:** Bei einem ordnungsgemäßen Einsatz eines Notarztdienstes in Kärnten, der weder überwiegend im Interesse des Betroffenen
-liegt noch mit seiner Zustimmung erfolgt, entsteht einem Duldungspflichtigen ein Schaden, den kein Dritter
+/-- **Frage:** Bei einem ordnungsgemäßen Einsatz eines Notarztdienstes in Kärnten, der weder im Interesse des Betroffenen
+oder seines Haushalts liegt noch mit seiner Zustimmung erfolgt, entsteht einem Duldungspflichtigen ein Schaden, den kein Dritter
 ersetzen muss. Muss das Land die Entschädigung leisten (und nicht die Gemeinde)?
 **Antwort:** Ja. Nach § 7 Abs 1 K-RDG leistet bei Flugrettungseinsätzen und Einsätzen der bodengebundenen Notarztdienste das
 Land, sonst die Gemeinde. Die Höhe ist ‚angemessen‘, entgangener Gewinn wird nicht ersetzt. -/

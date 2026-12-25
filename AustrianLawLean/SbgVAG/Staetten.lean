@@ -66,7 +66,7 @@ Am 25. Dezember 2026 im RIS gesucht (VwGH, LVwG, VfGH; ‚Salzburger Veranstaltu
 5. **Anmeldefreie Veranstaltungen (§ 19 Abs 1):** Der Text verlangt den Bewilligungsbescheid „bzw“ die Anmeldebescheinigung.
    Bei Veranstaltungen, die nach § 13 Abs 2 oder 3 nicht anzumelden sind, gibt es keine Bescheinigung; ob die Zulassung dann
    verboten ist, sagt der Text nicht: `offen`.
-6. **Jugendeinrichtungen (§ 18 Abs 3):** „vornehmlich von Kindern oder Jugendlichen besucht“ wird nur auf die anderen
+6. **Jugendeinrichtungen (§ 18 Abs 3):** ‚vornehmlich von Kindern oder Jugendlichen besucht‘ wird nur auf die anderen
    Jugendeinrichtungen bezogen, nicht auf Schulen (**Lesart**). Für § 17 Abs 2 lit b ist vorausgesetzt, dass die Betriebsstätte
    nach Bauweise und Ausstattung Veranstaltungen ermöglicht.
    **§ 17 Abs 3:** Der Relativsatz über die betriebstechnischen Einrichtungen für das Umherziehen steht nach der Genehmigung des
