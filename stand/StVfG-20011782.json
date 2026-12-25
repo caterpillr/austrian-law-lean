@@ -28,7 +28,9 @@
       "hash_stand": "2026-12-22",
       "notiz": "nur Z 8 zitiert",
       "dateien": [
-        "AustrianLawLean/StVfG/Errichtung.lean"
+        "AustrianLawLean/StVfG/Dokumentation.lean",
+        "AustrianLawLean/StVfG/Errichtung.lean",
+        "AustrianLawLean/StVfG/Praeparat.lean"
       ]
     },
     {
@@ -41,7 +43,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/StVfG/Dokumentation.lean",
         "AustrianLawLean/StVfG/Errichtung.lean"
+      ],
+      "historisch": [
+        "NOR40240924"
       ]
     },
     {
@@ -55,8 +61,9 @@
       "hash_stand": "2026-12-22",
       "notiz": "Abs 1 und Auszug Abs 2 zitiert",
       "dateien": [
-        "AustrianLawLean/StVfG/Errichtung.lean",
-        "AustrianLawLean/Fragen/Sterbeverfuegung.lean"
+        "AustrianLawLean/Fragen/Sterbeverfuegung.lean",
+        "AustrianLawLean/StVfG/Dokumentation.lean",
+        "AustrianLawLean/StVfG/Errichtung.lean"
       ]
     },
     {
@@ -73,7 +80,9 @@
       ],
       "notiz": "Abs 1 zitiert; Altfassung NOR40240926 (bis 2026-07-29) als Vergleich",
       "dateien": [
-        "AustrianLawLean/StVfG/Errichtung.lean"
+        "AustrianLawLean/StVfG/Dokumentation.lean",
+        "AustrianLawLean/StVfG/Errichtung.lean",
+        "AustrianLawLean/StVfG/Praeparat.lean"
       ]
     },
     {
@@ -105,6 +114,8 @@
       ],
       "notiz": "Abs 2 zitiert; Stammfassung NOR40240928 und Fassung nach VfGH G 229/2023 NOR40267600 als Vergleich",
       "dateien": [
+        "AustrianLawLean/StVfG/Aufbewahrung.lean",
+        "AustrianLawLean/StVfG/Praeparat.lean",
         "AustrianLawLean/StVfG/Wirksamkeit.lean"
       ]
     },
@@ -119,8 +130,114 @@
       "hash_stand": "2026-12-22",
       "notiz": "Abs 2 (Auszug) zitiert",
       "dateien": [
+        "AustrianLawLean/StVfG/Aufbewahrung.lean",
         "AustrianLawLean/StVfG/Errichtung.lean",
         "AustrianLawLean/StVfG/Wirksamkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40240920",
+      "hash": "sha256:6402f776cd340c994dee835562d0defb53563feae5d617b6c633786cbd656891",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVfG/Dokumentation.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40240922",
+      "hash": "sha256:c978b4b1d3e54ae7afc22acc7cddeb6f61cd61590ac5662d68bc1cd096defcdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVfG/Dokumentation.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40240923",
+      "hash": "sha256:ccbe12103cb2b043ac1d05b40d658296b5bf8340e32189c5a98809878457eb8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVfG/Dokumentation.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40279542",
+      "hash": "sha256:41428a2faf36f6eec4a16f347f2add31e2a25f6d264d0472c5394a251df78f15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVfG/Dokumentation.lean",
+        "AustrianLawLean/StVfG/Aufbewahrung.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40240929",
+      "hash": "sha256:e6d2acfb2485739d59558d91cf4e84c32adbeaab7d43d5e9add46c56dda11d8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVfG/Praeparat.lean"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40267601",
+      "hash": "sha256:420b90f2b43f4ea3756af963e204e2055f15d8c7523700be73764cc860d29217",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVfG/Verbote.lean"
+      ],
+      "historisch": [
+        "NOR40240930"
+      ]
+    },
+    {
+      "kurz": "StVfG",
+      "gesetzesnummer": "20011782",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40240931",
+      "hash": "sha256:fac177d81fb1269d9172d65a14072bc50fbe0f495029b5e79f7da660a29c83f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVfG/Verbote.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StVfG §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVfG/Verbote.lean"
       ]
     }
   ]

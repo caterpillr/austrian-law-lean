@@ -3964,7 +3964,11 @@ import AustrianLawLean.StudHG.Ausnahmen
 import AustrianLawLean.StudHG.Heimbetrieb
 import AustrianLawLean.StudHG.Verlaengerung
 import AustrianLawLean.StudHG.Vertrag
+import AustrianLawLean.StVfG.Aufbewahrung
+import AustrianLawLean.StVfG.Dokumentation
 import AustrianLawLean.StVfG.Errichtung
+import AustrianLawLean.StVfG.Praeparat
+import AustrianLawLean.StVfG.Verbote
 import AustrianLawLean.StVfG.Wirksamkeit
 import AustrianLawLean.StVG.AbsehenAusreise
 import AustrianLawLean.StVG.Anhoerung

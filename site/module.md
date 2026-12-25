@@ -3451,7 +3451,11 @@
 | [`StudHG/Heimbetrieb.lean`](AustrianLawLean/StudHG/Heimbetrieb.lean) | §§ 6, 7, 8, 14, 15, 17a StudHG | `sprecher_hoechstens_einer`, `kaution_monoton`, `zutritt_frueher_genuegt` |
 | [`StudHG/Verlaengerung.lean`](AustrianLawLean/StudHG/Verlaengerung.lean) | § 5a Abs 6 bis 8 StudHG | `anspruch_ueberschritten`, `anspruch_bund_nein`, `anspruch_monoton` |
 | [`StudHG/Vertrag.lean`](AustrianLawLean/StudHG/Vertrag.lean) | §§ 5a, 5b, 12 StudHG, OGH RS0133964 | `kuendigungsende_dauer`, `semesterfrist_frueher_auch`, `wirksamesEnde_le_vereinbart`, `betreiberkuendigung_monoton` |
+| [`StVfG/Aufbewahrung.lean`](AustrianLawLean/StVfG/Aufbewahrung.lean) | §§ 9 Abs 1, 10 Abs 3 bis 5 StVfG (Aufbewahrung, Vernichtung, Auskunft) | `erneuerung_verlaengert`, `widerruf_offen_ohne_original` |
+| [`StVfG/Dokumentation.lean`](AustrianLawLean/StVfG/Dokumentation.lean) | §§ 2 bis 9 StVfG (Freiwilligkeit, Form, Hilfsperson, Register) | `alte_gueltig_sperrt`, `abklaerung_bei_hinweis` |
 | [`StVfG/Errichtung.lean`](AustrianLawLean/StVfG/Errichtung.lean) | §§ 1, 6, 7, 8 Abs 1, 14 StVfG, VfGH G 229/2023 | `wartefrist_grenze_regel`, `zwei_alternativen_offen`, `fristende_frei` |
+| [`StVfG/Praeparat.lean`](AustrianLawLean/StVfG/Praeparat.lean) | §§ 8 Abs 4, 11 StVfG (Abgabe, Vermerk, Rückgabe) | `zweite_abgabe_nur_mit_rueckgabe_oder_vermerk`, `abgabe_nach_ablauf_verboten` |
+| [`StVfG/Verbote.lean`](AustrianLawLean/StVfG/Verbote.lean) | §§ 12, 13 StVfG (Werbeverbot, wirtschaftliche Vorteile, Strafen), VfGH G 229/2023 | `sachlicher_hinweis_nach_aufhebung`, `gericht_geht_vor` |
 | [`StVfG/Wirksamkeit.lean`](AustrianLawLean/StVfG/Wirksamkeit.lean) | §§ 8a, 10 Abs 2 (drei Fassungen), 14 StVfG, Art 140 Abs 7 B-VG, VfGH G 229/2023 | `fruehe_erneuerung_nie_laenger`, `rechtzeitig_lueckenlos`, `altverfuegung_uebergang` |
 | [`StVG/AbsehenAusreise.lean`](AustrianLawLean/StVG/AbsehenAusreise.lean) | §§ 133, 133b StVG (nachträglicher Aufschub, vorläufiges Absehen bei Ausreisepflicht), OGH RS0088473, RS0087459 | `stvgNachtraeglicherAufschub`, `stvgAbsehenAusreiseVoraussetzungen`, `stvgAbsehenAusreiseFolgen` |
 | [`StVG/Anhoerung.lean`](AustrianLawLean/StVG/Anhoerung.lean) | §§ 152a, 152b StVG (Anhörung, Anmeldung der Beschwerde, Neufestsetzung), OGH RS0111874, RS0131225 | `stvgAnhoerungErsterAntrag`, `stvgAnmeldefristGrenzen`, `stvgNeufestsetzung` |
