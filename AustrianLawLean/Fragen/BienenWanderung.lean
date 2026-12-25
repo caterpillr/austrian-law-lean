@@ -31,129 +31,104 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Burgenland -/
 
-/-- **Frage:** Ich habe meine Zuwanderung am 3. Mai 2027 beim Bürgermeister angemeldet, bis 12. Mai kam nichts. Darf ich im
-Burgenland aufstellen?
-**Antwort:** Ja. Im Burgenland gilt, was die Frist angeht: Eine Untersagung hätte binnen 8 Tagen zugestellt werden müssen (§ 11 Abs 3). Das
-ersetzt weder die Zustimmung des Grundbesitzers noch die übrigen Pflichten. -/
+/-- **Frage:** Sie haben Ihre Zuwanderung im Burgenland am 3. Mai 2027 vollständig angemeldet, der Platz liegt in keinem Schutzgebiet, und bis 12. Mai kam keine Untersagung. Dürfen Sie aufstellen?
+**Antwort:** Ja. Eine Untersagung hätte Ihnen binnen 8 Tagen zugestellt werden müssen. Die Zustimmung des Grundbesitzers und Ihre übrigen Pflichten ersetzt das nicht. -/
 theorem frage_bgld_keine_untersagung :
-    AustrianLawLean.BgldBZG.Wanderung.rechtAusFristablauf ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .ja := by decide +kernel
+    AustrianLawLean.BgldBZG.Wanderung.rechtAusFristablauf true false ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .ja := by decide +kernel
 
-/-- **Frage:** Mein Bienenstand liegt 4,5 km von einer anerkannten Belegstelle mit 4-km-Schutzgebiet im Burgenland. Muss ich ihn
-wegbringen?
-**Antwort:** Nein. Im Burgenland ordnet § 17 außerhalb des festgelegten Radius nichts an. Die Landesregierung legt den Radius zwischen 4 und 5 km
-fest; bei 5 km läge der Stand darin. -/
+/-- **Frage:** Ihr Bienenstand im Burgenland liegt 4,5 km von einer anerkannten Belegstelle, deren Schutzgebiet 4 km weit reicht. Müssen Sie ihn wegbringen?
+**Antwort:** Nein. Außerhalb des festgelegten Radius ist nichts angeordnet. Die Landesregierung legt den Radius zwischen 4 und 5 km fest; bei 5 km läge Ihr Stand im Schutzgebiet. -/
 theorem frage_bgld_radius :
     AustrianLawLean.BgldBZG.Zucht.imSchutzgebiet 4000 4500 = some false ∧
     AustrianLawLean.BgldBZG.Zucht.imSchutzgebiet 5000 4500 = some true := by decide
 
-/-- **Frage:** Kann man im Burgenland bestraft werden, wenn man ohne Vereinbarung näher als 600 m an einen fremden
-Hausbienenstand wandert?
-**Antwort:** Ja. Im Burgenland steht § 9 Abs 2 im Strafkatalog: Geldstrafe bis 220 Euro, bei Uneinbringlichkeit Arrest bis zwei Wochen
-(§ 19 Abs 1). Annahme: Weder eine Vereinbarung (§ 9 Abs 3) noch eine Zulassung des Bürgermeisters (Abs 4) noch der fünfjährige
-Bestandsschutz eines alten Wanderplatzes (Abs 2 Satz 2) greift. -/
+/-- **Frage:** Sie wandern im Burgenland ohne Vereinbarung und ohne Zulassung des Bürgermeisters näher als 600 m an einen fremden Hausbienenstand, an einen Platz ohne Bestandsschutz. Kann man Sie dafür bestrafen?
+**Antwort:** Ja. Es droht eine Geldstrafe bis 220 Euro, bei Uneinbringlichkeit Arrest bis zwei Wochen. -/
 theorem frage_bgld_strafe :
     AustrianLawLean.BgldBZG.Strafen.strafrahmen ⟨2027, 6, 1⟩ ⟨9, 2⟩ = some ⟨220, 2⟩ := by decide
 
 /-! ## Oberösterreich -/
 
-/-- **Frage:** Ich will in Oberösterreich ab 10. Mai 2027 wandern und zeige das am 3. Mai an. Ist das früh genug?
-**Antwort:** Nein. In Oberösterreich muss die Anzeige mindestens acht Tage vorher erfolgen (§ 10 Abs 1); für eine Zuwanderung ab
-11. Mai wäre sie früh genug. Untersagen darf die Gemeinde dann noch bis einschließlich 11. Mai (§ 11 Abs 1). -/
+/-- **Frage:** Sie wollen in Oberösterreich ab 10. Mai 2027 wandern und zeigen das am 3. Mai an. Ist das früh genug?
+**Antwort:** Nein. Die Anzeige muss mindestens acht Tage vorher erfolgen. Für eine Zuwanderung ab 11. Mai wäre sie früh genug. -/
 theorem frage_ooe_anzeige :
     AustrianLawLean.OoeBZG.Wanderung.anzeigeRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ = some .nein ∧
     AustrianLawLean.OoeBZG.Wanderung.anzeigeRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 11⟩ = some .ja := by decide +kernel
 
-/-- **Frage:** Darf ich in Oberösterreich im Schutzgebiet einer Belegstelle einen neuen Heimbienenstand aufstellen, ohne den
-Halter zu fragen?
-**Antwort:** Nein. In Oberösterreich braucht es dafür die Zustimmung des Halters oder die Zulässigerklärung der Bezirksverwaltungsbehörde
-(§ 13 Abs 3). -/
+/-- **Frage:** Dürfen Sie in Oberösterreich im Schutzgebiet einer Belegstelle einen neuen Heimbienenstand aufstellen, ohne den Halter der Belegstelle oder die Bezirksverwaltungsbehörde zu fragen?
+**Antwort:** Nein. Sie brauchen die Zustimmung des Halters oder die Zulässigerklärung der Behörde. -/
 theorem frage_ooe_heimstand_im_schutzgebiet :
     AustrianLawLean.OoeBZG.Zucht.zulaessig true false false .neuAufstellen = false := by decide
 
-/-- **Frage:** Wird in Oberösterreich eine einmalige Verletzung der Zuchtbedingungen bestraft?
-**Antwort:** Nein. In Oberösterreich verlangt § 17 Abs 1 lit. e bei Zuchtbedingungen und Betriebsvorschriften einen wiederholten Verstoß; die
-Auflagen des Anerkennungsbescheides liest das Modell ohne dieses Erfordernis. -/
+/-- **Frage:** Wird in Oberösterreich schon ein einmaliger Verstoß gegen die Zuchtbedingungen einer Belegstelle bestraft?
+**Antwort:** Nein. Für Zuchtbedingungen und Betriebsvorschriften wird erst ein wiederholter Verstoß bestraft. -/
 theorem frage_ooe_zuchtbedingungen :
     AustrianLawLean.OoeBZG.Strafen.hoechststrafe ⟨2027, 1, 1⟩ (.zuchtbedingungen false) = none ∧
     AustrianLawLean.OoeBZG.Strafen.hoechststrafe ⟨2027, 1, 1⟩ .auflagenAnerkennung = some 720 := by decide
 
 /-! ## Steiermark -/
 
-/-- **Frage:** Darf ich in der Steiermark mit meinen Völkern ohne Zustimmung 2 km neben ein 1,5 ha großes, eigens angesätes
-Trachtfeld ziehen?
-**Antwort:** Nein. In der Steiermark braucht es dafür die Zustimmung der über das Feld Verfügungsberechtigten (§ 16 Abs 3). Annahme: Keine
-Ausnahme des Abs 4 (etwa Raps während der Blüte). -/
+/-- **Frage:** Dürfen Sie in der Steiermark mit Ihren Völkern ohne Zustimmung 2 km neben ein 1,5 ha großes, eigens angesätes Trachtfeld ziehen, wenn keine gesetzliche Ausnahme greift?
+**Antwort:** Nein. Sie brauchen die Zustimmung derjenigen, die über das Feld verfügen dürfen. -/
 theorem frage_stmk_trachtfeld :
     AustrianLawLean.StmkBZG.Wanderung.trachtschutzZustimmungNoetig true 15000 2000 false = true := by decide
 
-/-- **Frage:** Darf ich in der Steiermark Bienen halten, die nicht zur Rasse Carnica gehören?
-**Antwort:** Offen. In der Steiermark ist nur die Verbreitung der Carnica-Rasse zulässig (§ 22); ob schon das Halten eine
-Verbreitung ist, sagt der Wortlaut nicht. Im Fall VwGH 2008/07/0130 wies die Imkerei mit mehreren nicht reinrassigen Völkern
-darauf hin. Wer § 22 übertritt: Geldstrafe bis 750 Euro oder Arrest bis zwei Monate (§ 24 Abs 1). -/
+/-- **Frage:** Dürfen Sie in der Steiermark Bienen halten, die nicht zur Rasse Carnica gehören?
+**Antwort:** Nein. Verboten ist zwar nur das Verbreiten anderer Rassen, doch die Gerichte sehen schon das Halten so. Ein Landesverwaltungsgericht hat das 2017 ausdrücklich gesagt, der Verwaltungsgerichtshof hatte 2010 das Imkern mit solchen Völkern als Zeichen dafür gewertet. Es droht eine Geldstrafe bis 750 Euro oder Arrest bis zwei Monate. -/
 theorem frage_stmk_andere_rasse :
     AustrianLawLean.StmkBZG.Strafen.verbreitungZulaessig false = false ∧
     AustrianLawLean.StmkBZG.Strafen.strafrahmen ⟨2027, 1, 1⟩ false .uebertretung false = some ⟨750, 2⟩ := by decide
 
-/-- **Frage:** Muss ich in der Steiermark die Imker vorher verständigen, wenn ich Pflanzen großflächig vom Flugzeug aus
-behandeln lasse?
-**Antwort:** Ja. In der Steiermark sind die Eigentümer der Bienenstöcke im Gebiet und im Umkreis von 3 km mindestens vier Tage vorher zu verständigen
-(§ 23 Abs 1 Z 4). -/
+/-- **Frage:** Sie lassen in der Steiermark Pflanzen großflächig vom Flugzeug aus behandeln. Müssen Sie die Imker vorher verständigen?
+**Antwort:** Ja. Die Eigentümer der Bienenstöcke im Gebiet und im Umkreis von 3 km müssen Sie mindestens vier Tage vorher verständigen. -/
 theorem frage_stmk_grossbekaempfung :
     AustrianLawLean.StmkBZG.Zucht.verstaendigungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 7⟩ = some .ja ∧
     AustrianLawLean.StmkBZG.Zucht.verstaendigungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 6⟩ = some .nein := by decide +kernel
 
 /-! ## Tirol -/
 
-/-- **Frage:** Mein Stand liegt 6 km von einer neuen Reinzuchtbelegstelle in Tirol und war schon vorher da. Darf ich ihn
-behalten?
-**Antwort:** Offen. In Tirol hängt es vom Gelände ab: Das Verbot des Haltens gilt für bestehende Stände nicht, wenn der Zuflug fremder Drohnen
-topographisch oder klimatisch ausgeschlossen ist (§ 8 Abs 3 letzter Satz); sonst ist er verboten, außer die Bezirksverwaltungsbehörde bewilligt eine Ausnahme (Abs 4). -/
+/-- **Frage:** Ihr Bienenstand in Tirol liegt 6 km von einer neuen Reinzuchtbelegstelle und war schon vorher da. Dürfen Sie ihn ohne Ausnahmebewilligung behalten?
+**Antwort:** Offen, es hängt vom Gelände ab. Sie dürfen ihn behalten, wenn Berge oder Klima den Zuflug fremder Drohnen ausschließen. Sonst ist das verboten. -/
 theorem frage_tirol_alter_stand :
     AustrianLawLean.TirBWG.Zucht.verboten ⟨2027, 1, 1⟩ ⟨6000, false, true, true, false⟩ .halten = some false ∧
     AustrianLawLean.TirBWG.Zucht.verboten ⟨2027, 1, 1⟩ ⟨6000, false, true, false, false⟩ .halten = some true := by decide
 
-/-- **Frage:** Kann ich in Tirol bestraft werden, wenn ich meinen Bienenstand nicht mit Name, Adresse und Telefonnummer
-kennzeichne?
-**Antwort:** Ja. In Tirol reicht die Strafe dafür bis 500 Euro (§ 12 Abs 2 lit a in Verbindung mit § 6 Abs 1); die 2 000 Euro
-gelten für Abstände und Verbote. -/
+/-- **Frage:** Kann man Sie in Tirol bestrafen, wenn Sie Ihren Bienenstand nicht mit Name, Adresse und Telefonnummer kennzeichnen?
+**Antwort:** Ja. Dafür droht eine Geldstrafe bis 500 Euro. -/
 theorem frage_tirol_kennzeichnung :
     AustrianLawLean.TirBWG.Wanderung.maengel ⟨2027, 1, 1⟩ ⟨true, true, false, true, true, true, false, true⟩ = some [.kennzeichnung] ∧
     AustrianLawLean.TirBWG.Strafen.hoechststrafe ⟨2027, 1, 1⟩ .pflicht6 = some 500 := by decide
 
 /-! ## Vorarlberg -/
 
-/-- **Frage:** Darf ich in Vorarlberg einen Wanderbienenstand 2 km von einer anerkannten Reinzuchtbelegstelle aufstellen?
-**Antwort:** Nein. In Vorarlberg dürfen im Umkreis von 4 km andere Bienenstände nicht aufgestellt werden (§ 6 Abs 4); die Bewilligung nach
-Abs 5 gibt es nur für Heimbienenstände. -/
+/-- **Frage:** Dürfen Sie in Vorarlberg einen Wanderbienenstand 2 km von einer anerkannten Reinzuchtbelegstelle aufstellen?
+**Antwort:** Nein. Im Umkreis von 4 km dürfen andere Bienenstände nicht aufgestellt werden. Eine Bewilligung gibt es nur für Heimbienenstände. -/
 theorem frage_vbg_wanderstand :
     AustrianLawLean.VbgBZG.Zucht.aufstellung ⟨2027, 1, 1⟩ 2000 false true = some .nein := by decide
 
-/-- **Frage:** Ist schon der Versuch strafbar, in Vorarlberg einen Stand im Schutzgebiet aufzustellen?
-**Antwort:** Ja. In Vorarlberg ist auch der Versuch strafbar (§ 8 Abs 2), mit demselben Rahmen bis 2 000 Euro. -/
+/-- **Frage:** Ist es in Vorarlberg schon strafbar, wenn Sie nur versuchen, einen Bienenstand im Schutzgebiet aufzustellen?
+**Antwort:** Ja. Auch der Versuch ist strafbar, mit bis zu 2 000 Euro. -/
 theorem frage_vbg_versuch :
     AustrianLawLean.VbgBZG.Strafen.hoechststrafe ⟨2027, 1, 1⟩ .aufstellung true = some 2000 := by decide
 
 /-! ## Kärnten -/
 
-/-- **Frage:** Ich wandere in Kärnten nur innerhalb der Gemeinde meines Heimbienenstandes. Brauche ich eine Anzeige beim
-Bürgermeister?
-**Antwort:** Nein. In Kärnten gelten die Vorschriften des III. Abschnitts dort nicht (§ 7 Abs 2). Die Pflichten zur Kennzeichnung und zur
-jährlichen Meldung (§ 5) bleiben. -/
+/-- **Frage:** Sie wandern in Kärnten nur innerhalb der Gemeinde Ihres Heimbienenstandes. Brauchen Sie dafür eine Anzeige beim Bürgermeister?
+**Antwort:** Nein. Innerhalb dieser Gemeinde gelten die Wandervorschriften nicht. Ihre Pflichten zur Kennzeichnung und zur jährlichen Meldung bleiben. -/
 theorem frage_ktn_heimatgemeinde :
     AustrianLawLean.KtnBiWG.Wanderung.unterliegtAbschnitt true = false := by decide
 
-/-- **Frage:** Reicht es in Kärnten, meine Bienenvölker am 16. April 2027 zu melden?
-**Antwort:** Nein. In Kärnten ist bis längstens 15. April jeden Jahres zu melden (§ 5 Abs 2). -/
+/-- **Frage:** Reicht es in Kärnten, wenn Sie Ihre Bienenvölker am 16. April 2027 melden?
+**Antwort:** Nein. Sie müssen jedes Jahr bis längstens 15. April melden. -/
 theorem frage_ktn_jahresmeldung :
     AustrianLawLean.KtnBiWG.Wanderung.jahresmeldungRechtzeitig ⟨2027, 4, 15⟩ = some .ja ∧
     AustrianLawLean.KtnBiWG.Wanderung.jahresmeldungRechtzeitig ⟨2027, 4, 16⟩ = some .nein := by decide +kernel
 
-/-- **Frage:** Darf ich in Kärnten ohne Bewilligung Buckfast-Bienen halten?
-**Antwort:** Nein. In Kärnten brauchen alle Bienen außer der Rasse Carnica eine Bewilligung der Landesregierung (§ 11 Abs 1); welcher
-Rasse sie sonst angehören, muss nicht festgestellt werden (VwGH Ra 2024/07/0145). Ohne Bewilligung: Geldstrafe bis 5 000 Euro
-(§ 17). Annahme: Die Bienen gehören nicht der Rasse Carnica an. -/
+/-- **Frage:** Dürfen Sie in Kärnten ohne Bewilligung Buckfast-Bienen halten?
+**Antwort:** Nein. Für alle Bienen außer der Rasse Carnica brauchen Sie eine Bewilligung. Für Buckfast hat das Landesverwaltungsgericht Kärnten 2017 die Bewilligung ausgeschlossen, weil Buckfast keine Rasse sei. Ohne Bewilligung droht eine Geldstrafe bis 5 000 Euro. -/
 theorem frage_ktn_buckfast :
     AustrianLawLean.KtnBiWG.Strafen.bewilligungNoetig false = true ∧
-    AustrianLawLean.KtnBiWG.Strafen.strafrahmen ⟨2027, 1, 1⟩ true false false = some ⟨5000, false⟩ := by decide
+    AustrianLawLean.KtnBiWG.Strafen.strafrahmen ⟨2027, 1, 1⟩ true false false = some ⟨5000, false⟩ ∧
+    AustrianLawLean.KtnBiWG.Strafen.bewilligbar false .ja .ja .ja = .nein := by decide
 
 end AustrianLawLean.Fragen.BienenWanderung

@@ -105,22 +105,35 @@ example : ohneKarteZ2Z3 false false true = false := by decide
 nicht geprüft, ebenso wenig die Sperre während einer Entziehung (§ 20 Abs 1, `gastErwerbSbg`). -/
 def gastAlterErfuellt (geb tag : Datum) : Bool := Datum.vollendetAmAnfang geb tag 12
 
-/-- § 16 Abs 5, § 20 Abs 1: Kann die Person am Tag `tag` eine gültige Gastfischerkarte erwerben? `entziehungLaeuft` sagt, ob
-die Dauer einer Entziehung der Jahresfischerkarte läuft. `ja` heißt nur, dass Alter und Entziehung nicht entgegenstehen. Vor
-dem 24. März 2020 `offen`. -/
-def gastErwerbSbg (geb tag : Datum) (entziehungLaeuft : Wertung) : Wertung :=
+/-- §§ 16 Abs 5, 20 Abs 1 und 2 lit c: Darf für die Person am Tag `tag` eine Gastfischerkarte ausgegeben werden? Die
+Ausgabe ist nur „im Rahmen der ordnungsgemäßen Bewirtschaftung des Fischwassers“ zulässig (`bewirtschaftungZulaesst`,
+Wertung), nur ab dem 12. Lebensjahr, nicht während der Entziehung einer Jahresfischerkarte (`entziehungLaeuft`) und nicht,
+wenn das Ehrengericht das Recht auf Ausstellung einer Fischerkarte aberkannt hat (`aberkannt`; die Gastfischerkarte ist eine
+Fischerkarte, § 16 Abs 1). Vor dem 24. März 2020 `offen`. -/
+def gastErwerbSbg (geb tag : Datum) (bewirtschaftungZulaesst entziehungLaeuft : Wertung) (aberkannt : Bool) : Wertung :=
   if sbgVorStand tag then offen
-  else und (ofBool (gastAlterErfuellt geb tag)) (nicht entziehungLaeuft)
+  else und (ofBool (gastAlterErfuellt geb tag && !aberkannt)) (und bewirtschaftungZulaesst (nicht entziehungLaeuft))
 
 /-- § 20 Abs 1: Während der Entziehung kann man auch keine Gastfischerkarte erwerben. -/
-theorem gastErwerbSbg_entzogen (geb tag : Datum) (h : sbgVorStand tag = false) : gastErwerbSbg geb tag ja = nein := by
+theorem gastErwerbSbg_entzogen (geb tag : Datum) (w : Wertung) (a : Bool) (h : sbgVorStand tag = false) :
+    gastErwerbSbg geb tag w ja a = nein := by
   simp only [gastErwerbSbg, h, Bool.false_eq_true, ↓reduceIte]
-  cases gastAlterErfuellt geb tag <;> rfl
+  cases gastAlterErfuellt geb tag <;> cases a <;> cases w <;> rfl
 
-example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ ja = nein := gastErwerbSbg_entzogen _ _ (by decide)
-example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ nein = ja := by decide
-example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ offen = offen := by decide
-example : gastErwerbSbg ⟨2020, 1, 1⟩ ⟨2026, 5, 15⟩ nein = nein := by decide
+/-- § 20 Abs 2 lit c: Nach der Aberkennung durch das Ehrengericht wird keine Gastfischerkarte ausgegeben. -/
+theorem gastErwerbSbg_aberkannt (geb tag : Datum) (w e : Wertung) (h : sbgVorStand tag = false) :
+    gastErwerbSbg geb tag w e true = nein := by
+  simp only [gastErwerbSbg, h, Bool.false_eq_true, ↓reduceIte, Bool.not_true, Bool.and_false, ofBool]
+  cases w <;> cases e <;> rfl
+
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ ja ja false = nein := gastErwerbSbg_entzogen _ _ _ _ (by decide)
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ ja nein false = ja := by decide
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ ja offen false = offen := by decide
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ offen nein false = offen := by decide
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ nein nein false = nein := by decide
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ ja nein true = nein := gastErwerbSbg_aberkannt _ _ _ _ (by decide)
+example : gastErwerbSbg ⟨2020, 1, 1⟩ ⟨2026, 5, 15⟩ ja nein false = nein := by decide
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2020, 3, 23⟩ ja nein false = offen := by decide
 
 /-- § 18 Abs 4: Kann die Prüfung am Tag `tag` abgelegt werden? -/
 def pruefungsalterErfuellt (geb tag : Datum) : Bool := Datum.vollendetAmAnfang geb tag 11
@@ -217,10 +230,11 @@ inductive Zeugnis where
 
 /-- § 17 Abs 1 letzter Satz: Ist es eine erstmalige Bewerbung? `kartenjahre` sind die nachgewiesenen Jahre mit gültiger
 Jahresfischerkarte, `schonAusgestellt` eine frühere Ausstellung nach diesem Gesetz. Mit Karte aus den fünf Jahren 1998 bis
-2002 `nein`; sonst `ja`, nach früherer Ausstellung `offen` (Lesart im Kopf). -/
+2002 `nein`; sonst `ja`, nach früherer Ausstellung `offen` (Lesart im Kopf). Eine Karte ab 2003 ohne Ausstellung nach diesem
+Gesetz ist eine widersprüchliche Eingabe: `offen`. -/
 def erstmalig (schonAusgestellt : Bool) (kartenjahre : List Nat) : Wertung :=
   if kartenjahre.any (fun j => decide (1998 ≤ j ∧ j ≤ 2002)) then nein
-  else if schonAusgestellt then offen else ja
+  else if schonAusgestellt || kartenjahre.any (fun j => decide (2003 ≤ j)) then offen else ja
 
 /-- § 17 Abs 1, 2 und § 55 Abs 4: Gilt die Eignung als nachgewiesen (oder ist kein Nachweis verlangt)? `erst` ist die
 erstmalige Bewerbung, `altesZeugnis` ein Prüfungszeugnis des Landesfischereiverbandes aus der Zeit vor dem Gesetz,
@@ -243,7 +257,7 @@ example : erstmalig false [] = ja := by decide
 example : erstmalig false [1997] = ja := by decide
 example : erstmalig false [1998] = nein := by decide
 example : erstmalig false [2002] = nein := by decide
-example : erstmalig false [2003] = ja := by decide
+example : erstmalig false [2003] = offen := by decide
 example : erstmalig true [] = offen := by decide
 example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig false []) (some .hochschulstudium) false false = ja := by decide
 example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig true []) none false false = offen := by decide
@@ -256,8 +270,10 @@ example : eignungSbg ⟨2026, 5, 1⟩ ja none true false = ja := eignungSbg_alte
 
 /-- Eine Jahresfischerkarte mit ihrer Geschichte. -/
 structure Jahreskarte where
-  /-- Kalenderjahr der Ausstellung. -/
-  ausgestellt : Nat
+  /-- Tag der Ausstellung. Die Karte kann für das folgende Jahr schon im Vorjahr ausgestellt werden (§ 16 Abs 4). -/
+  ausgestellt : Datum
+  /-- Erstes Kalenderjahr, für das die Karte ausgestellt wurde (§ 16 Abs 3 lit d: Umlage gezahlt). -/
+  erstesJahr : Nat
   /-- Die Zahlungen der Fischereiumlage: das Jahr, für das gezahlt wurde, und der Zahltag. -/
   umlagen : List (Nat × Datum)
   /-- § 20 Abs 2 lit b: Eintragungen unkenntlich, Lichtbild fehlt oder Beschädigungen. -/
@@ -271,41 +287,60 @@ structure Jahreskarte where
 def umlageGezahlt (umlagen : List (Nat × Datum)) (tag : Datum) : Bool :=
   umlagen.any (fun z => z.1 == tag.jahr && Datum.le z.2 tag)
 
-/-- §§ 16 Abs 1, 19, 20: Ist die Jahresfischerkarte am Tag `tag` gültig? Das Ausstellungsjahr setzt die Umlage voraus
-(§ 16 Abs 3 lit d), jedes weitere Jahr ihre Zahlung. -/
-def jahreskarteGueltig (k : Jahreskarte) (tag : Datum) : Option Bool :=
+/-- Liegt zwischen dem ersten Jahr der Karte und dem Jahr von `tag` ein Jahr ohne rechtzeitige Zahlung (im Jahr selbst oder
+davor)? -/
+def jahrAusgelassen (k : Jahreskarte) (jahr : Nat) : Bool :=
+  (List.range' k.erstesJahr (jahr - k.erstesJahr)).any (fun y => !k.umlagen.any (fun z => z.1 == y && decide (z.2.jahr ≤ y)))
+
+/-- §§ 16 Abs 1, 19, 20: Ist die Jahresfischerkarte am Tag `tag` gültig? Vor dem Ausstellungstag und vor dem ersten Jahr
+nicht; das Jahr setzt die bis zum Tag gezahlte Umlage voraus (§§ 16 Abs 3 lit d, 19 Abs 1). Ob eine Karte, für die ein ganzes
+Jahr nichts gezahlt wurde, durch eine spätere Zahlung wieder gilt, lassen § 19 Abs 1 („verlängert sich jeweils“) und § 20
+Abs 2 lit a („durch Ablauf des Jahres“) offen. `none` vor 2003. -/
+def jahreskarteGueltig (k : Jahreskarte) (tag : Datum) : Option Wertung :=
   if Datum.lt tag ⟨2003, 1, 1⟩ then none
-  else some (decide (k.ausgestellt ≤ tag.jahr) && umlageGezahlt k.umlagen tag && !k.beschaedigt && !k.aberkannt && !k.entzogen)
+  else if !(Datum.le k.ausgestellt tag && decide (k.erstesJahr ≤ tag.jahr) && umlageGezahlt k.umlagen tag && !k.beschaedigt
+      && !k.aberkannt && !k.entzogen) then some nein
+  else if jahrAusgelassen k tag.jahr then some offen
+  else some ja
 
 /-- § 19 Abs 1: Ohne gezahlte Umlage für das Jahr ist die Karte nie gültig. -/
 theorem jahreskarte_ohne_umlage (k : Jahreskarte) (tag : Datum) (h0 : Datum.lt tag ⟨2003, 1, 1⟩ = false)
-    (h : umlageGezahlt k.umlagen tag = false) : jahreskarteGueltig k tag = some false := by
+    (h : umlageGezahlt k.umlagen tag = false) : jahreskarteGueltig k tag = some nein := by
   simp [jahreskarteGueltig, h0, h]
 
 /-- § 20 Abs 1 und 2: Beschädigung, Aberkennung und Entziehung schließen die Gültigkeit an jedem Tag aus. -/
 theorem jahreskarte_ungueltig (k : Jahreskarte) (tag : Datum) (h0 : Datum.lt tag ⟨2003, 1, 1⟩ = false)
-    (h : (k.beschaedigt || k.aberkannt || k.entzogen) = true) : jahreskarteGueltig k tag = some false := by
-  rcases Bool.or_eq_true .. ▸ h with h' | h'
-  · rcases Bool.or_eq_true .. ▸ h' with h'' | h''
-    · simp [jahreskarteGueltig, h0, h'']
-    · simp [jahreskarteGueltig, h0, h'']
-  · simp [jahreskarteGueltig, h0, h']
+    (h : (k.beschaedigt || k.aberkannt || k.entzogen) = true) : jahreskarteGueltig k tag = some nein := by
+  have : (Datum.le k.ausgestellt tag && decide (k.erstesJahr ≤ tag.jahr) && umlageGezahlt k.umlagen tag && !k.beschaedigt
+      && !k.aberkannt && !k.entzogen) = false := by
+    revert h
+    cases k.beschaedigt <;> cases k.aberkannt <;> cases k.entzogen <;> simp
+  simp [jahreskarteGueltig, h0, this]
 
-/-- Karte von 2026, Umlage für 2026 im Dezember 2025 gezahlt, für 2027 am 15. März 2027. -/
+/-- Am 2. Mai 2026 ausgestellte Karte für 2026, Umlage für 2026 im Dezember 2025 gezahlt, für 2027 am 15. März 2027. -/
 def musterKarte : Jahreskarte :=
-  { ausgestellt := 2026, umlagen := [(2026, ⟨2025, 12, 10⟩), (2027, ⟨2027, 3, 15⟩)], beschaedigt := false, aberkannt := false,
-    entzogen := false }
+  { ausgestellt := ⟨2026, 5, 2⟩, erstesJahr := 2026,
+    umlagen := [(2026, ⟨2025, 12, 10⟩), (2027, ⟨2027, 3, 15⟩), (2029, ⟨2029, 1, 10⟩)], beschaedigt := false,
+    aberkannt := false, entzogen := false }
 
-example : jahreskarteGueltig musterKarte ⟨2026, 6, 1⟩ = some true := by decide
-example : jahreskarteGueltig musterKarte ⟨2025, 12, 20⟩ = some false := by decide
-example : jahreskarteGueltig musterKarte ⟨2028, 6, 1⟩ = some false := jahreskarte_ohne_umlage _ _ (by decide) (by decide)
-example : jahreskarteGueltig { musterKarte with aberkannt := true } ⟨2026, 6, 1⟩ = some false :=
+example : jahreskarteGueltig musterKarte ⟨2026, 6, 1⟩ = some ja := by decide
+example : jahreskarteGueltig musterKarte ⟨2026, 2, 1⟩ = some nein := by decide
+example : jahreskarteGueltig musterKarte ⟨2026, 5, 1⟩ = some nein := by decide
+example : jahreskarteGueltig musterKarte ⟨2026, 5, 2⟩ = some ja := by decide
+example : jahreskarteGueltig musterKarte ⟨2025, 12, 20⟩ = some nein := by decide
+example : jahreskarteGueltig musterKarte ⟨2028, 6, 1⟩ = some nein := jahreskarte_ohne_umlage _ _ (by decide) (by decide)
+example : jahreskarteGueltig { musterKarte with aberkannt := true } ⟨2026, 6, 1⟩ = some nein :=
   jahreskarte_ungueltig _ _ (by decide) (by decide)
-example : jahreskarteGueltig musterKarte ⟨2026, 12, 31⟩ = some true := by decide
-example : jahreskarteGueltig musterKarte ⟨2027, 3, 14⟩ = some false := by decide
-example : jahreskarteGueltig musterKarte ⟨2027, 3, 15⟩ = some true := by decide
-example : jahreskarteGueltig musterKarte ⟨2028, 6, 1⟩ = some false := by decide
-example : jahreskarteGueltig { musterKarte with entzogen := true } ⟨2027, 6, 1⟩ = some false := by decide
+example : jahreskarteGueltig musterKarte ⟨2026, 12, 31⟩ = some ja := by decide
+example : jahreskarteGueltig musterKarte ⟨2027, 3, 14⟩ = some nein := by decide
+example : jahreskarteGueltig musterKarte ⟨2027, 3, 15⟩ = some ja := by decide
+-- Eine Zahlung im Jahr selbst füllt das Jahr.
+example : jahreskarteGueltig { musterKarte with umlagen := [(2026, ⟨2026, 1, 10⟩), (2027, ⟨2027, 3, 15⟩)] } ⟨2027, 6, 1⟩ = some ja := by
+  decide
+-- 2028 wurde nichts gezahlt: die Zahlung für 2029 lässt die Geltung offen.
+example : jahreskarteGueltig musterKarte ⟨2029, 6, 1⟩ = some offen := by decide
+example : jahreskarteGueltig { musterKarte with entzogen := true } ⟨2027, 6, 1⟩ = some nein := by decide
+example : jahreskarteGueltig { musterKarte with beschaedigt := true } ⟨2027, 6, 1⟩ = some nein := by decide
 example : jahreskarteGueltig musterKarte ⟨2002, 6, 1⟩ = none := by decide
 
 /-- § 20 Abs 1: Ist eine Entziehung für `jahre` Kalenderjahre unterschritten? `nein` unter zwei Jahren; ab zwei hängt die

@@ -21,6 +21,8 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 im RIS (Norm ‚Stmk BienenzuchtG‘ beim Vwgh): zu §§ 20, 21 und 23 nichts gefunden.
+Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘: die Treffer zum Stmk. Bienenzuchtgesetz betreffen §§ 22 und 24
+(siehe `StmkBZG/Strafen.lean`).
 
 **Annahmen (Lesarten):** (1) Entfernungen an der Grenze (4 km, 30 m, 3 km) liegen darin. (2) Ob eine Pflanze ‚kurz vor‘ oder
 ‚kurz nach‘ der Blüte steht und ob Flugzeit ist, sind Tatsachen. (3) ‚Bienenschädlich‘, ‚bienengefährlich‘ und ‚minder
@@ -41,7 +43,7 @@ Landesregierung (als Eingabe `ausnahmeBewilligt`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 21, 23 Stmk. Bienenzuchtgesetz (Schutzgebiet, Spritzen) | `stmk_schutzgebiet`, `stmk_spritzverbot`
+-- Modultabelle: §§ 21, 23 Stmk. Bienenzuchtgesetz (Schutzgebiet, Spritzen) | `stmk_schutzgebiet`, `stmk_erweiterung_und_umweiselung`, `stmk_spritzverbot`
 
 namespace AustrianLawLean.StmkBZG.Zucht
 
@@ -82,6 +84,20 @@ def anordnung (im wandervolk schonDa : Bool) : Anordnung :=
   else if wandervolk then (if schonDa then .nachTrachtAbziehen else .wanderungUnzulaessig)
   else if schonDa then .verbringenOderUmweiseln
   else .zustimmungNoetig
+
+/-- § 21 Abs 4 Satz 1: „Jede Neuaufstellung von Standvölkern und jede Erweiterung bestehender Bestände im Schutzgebiete“ bedarf
+der Zustimmung des Belegstelleninhabers, also auch bei einem schon bestehenden Stand. -/
+def zustimmungPflichtig (im neuaufstellung erweiterung : Bool) : Bool := im && (neuaufstellung || erweiterung)
+
+/-- § 21 Abs 3 Satz 3: „Auch jede nachträgliche Umweiselung bedarf der Zustimmung der Belegstelle.“ Ohne sie `nein`; mit ihr
+sagt der Satz nicht, dass nichts weiter nötig ist (`offen`). -/
+def nachtraeglicheUmweiselungZulaessig (zustimmung : Bool) : Wertung := if zustimmung then .offen else .nein
+
+/-- § 21 Abs 3 Satz 3 und Abs 4: Erweitern und nachträgliches Umweiseln brauchen die Zustimmung. -/
+theorem stmk_erweiterung_und_umweiselung :
+    zustimmungPflichtig true false true = true ∧ zustimmungPflichtig true true false = true ∧
+    zustimmungPflichtig true false false = false ∧ zustimmungPflichtig false true true = false ∧
+    nachtraeglicheUmweiselungZulaessig false = .nein ∧ nachtraeglicheUmweiselungZulaessig true = .offen := by decide
 
 /-- § 21 Abs 3 Satz 1: Ist am Tag `umgesetzt` verbracht oder umgeweiselt rechtzeitig? -/
 def umsetzungRechtzeitig (festlegung umgesetzt : Datum) : Option Wertung :=

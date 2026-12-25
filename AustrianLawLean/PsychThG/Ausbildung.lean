@@ -53,6 +53,9 @@ Ausbildung gelten erst seit 1. Oktober 2026.
 * §§ 11, 12, 15, 19: Studieninhalte, Fachgesellschaften und Verordnung (Kataloge und Organisation).
 * @nicht-modelliert 20012578/p10/abs1/z3: Die Fachausbildung selbst (Inhalt in §§ 13, 14, 17); hier nicht als Abschluss geprüft.
 * @nicht-modelliert 20012578/p10/abs1/z4: Bestehen der Approbationsprüfung: als Qualifikationsnachweis in `Eintragung.qualifikationsnachweis`.
+* @nicht-modelliert 20012578/p10/abs1/satz1: Einleitungssatz („Wer die selbständige Berufsausübung … beabsichtigt, hat“); die Abschnitte stehen in Z 1 bis 4.
+* @nicht-modelliert 20012578/p10/abs1/s1: Schlussteil des Abs 1; die Worte „sowie“ und die Aufzählung tragen keine eigene Regel.
+* @nicht-modelliert 20012578/p13/abs2/satz1: Einleitungssatz der Fachausbildung; die Zahlen stehen in Z 3 (`mindestSupervision`).
 * @nicht-modelliert 20012578/p13/abs2/z1: Theoretische Ausbildung; ohne Zahl.
 * @nicht-modelliert 20012578/p13/abs2/z2: Tätigkeit unter Lehrsupervision und Anteil in Versorgungseinrichtungen; ohne Zahl.
 * @nicht-modelliert 20012578/p13/abs2/z4: Selbsterfahrung; ohne Zahl.
@@ -81,7 +84,7 @@ Ausbildung gelten erst seit 1. Oktober 2026.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 13, 14, 16, 17, 18, 20, 21 PThG 2024 | `vor_oktober_2026_keine_antwort`, `niedergelassen_strenger`, `vierter_antritt_letzter`, `abs2_ersetzt_master_nicht`
+-- Modultabelle: §§ 10, 13, 14, 16, 17, 18, 20, 21 PThG 2024 | `pthg_vor_oktober_2026_keine_antwort`, `niedergelassen_strenger`, `vierter_antritt_letzter`, `abs2_ersetzt_master_nicht`
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
@@ -102,11 +105,17 @@ structure Vorbildung where
   humanmedizin : Bool
   /-- Abs 2 Z 2: Bachelor Psychologie (ECTS). -/
   bachelorPsychologie : Nat
+  /-- Abs 2 Z 2: „an einer anerkannten inländischen oder ausländischen postsekundären Bildungseinrichtung“. -/
+  psychologieAnerkannt : Bool
   /-- Abs 2 Z 3: Bachelor Soziale Arbeit (ECTS). -/
   bachelorSozialeArbeit : Nat
+  /-- Abs 2 Z 3: an einer anerkannten Einrichtung. -/
+  sozialeArbeitAnerkannt : Bool
   /-- Abs 2 Z 4, 5: Master Soziale Arbeit oder Sozialpädagogik (ECTS) und Grundstudium-Inhalte Soziale Arbeit (ECTS). -/
   masterSozialesOderPaedagogik : Nat
   grundkenntnisseSozialeArbeit : Nat
+  /-- Abs 2 Z 4, 5: an einer anerkannten Einrichtung. -/
+  masterAnerkannt : Bool
   /-- Abs 2 Z 6 bis 10: Musiktherapeutenliste, gehobener MTD-Dienst, gehobene Pflege, Hebamme oder Zeugnis der
       Lebens- und Sozialberatung. -/
   gleichgestellteBerechtigung : Bool
@@ -117,8 +126,10 @@ structure Vorbildung where
 /-- § 10 Abs 2: dem ersten Abschnitt gleichgestellt (Z 4 und 5 mit 120 ECTS und 60 ECTS Grundkenntnissen).
     @key 20012578/p10/abs2 -/
 def abschnittEinsGleichgestellt (v : Vorbildung) : Bool :=
-  v.humanmedizin || v.bachelorPsychologie ≥ 180 || v.bachelorSozialeArbeit ≥ 180 ||
-    (v.masterSozialesOderPaedagogik ≥ 120 && v.grundkenntnisseSozialeArbeit ≥ 60) || v.gleichgestellteBerechtigung
+  v.humanmedizin || (v.psychologieAnerkannt && v.bachelorPsychologie ≥ 180) ||
+    (v.sozialeArbeitAnerkannt && v.bachelorSozialeArbeit ≥ 180) ||
+    (v.masterAnerkannt && v.masterSozialesOderPaedagogik ≥ 120 && v.grundkenntnisseSozialeArbeit ≥ 60) ||
+    v.gleichgestellteBerechtigung
 
 /-- Erster Abschnitt erledigt: Abs 1 Z 1, Abs 2 oder Abs 3.
     @key 20012578/p10/abs1/z1 -/
@@ -159,6 +170,8 @@ structure FachausbildungsLage where
   bestaetigung : Bool
   /-- § 60 Abs 8: Studium der Psychotherapiewissenschaften in ECTS (0: keines). -/
   studiumPsychotherapiewissenschaftenEcts : Nat
+  /-- § 60 Abs 8: an einer anerkannten inländischen oder ausländischen postsekundären Bildungseinrichtung. -/
+  studiumAnerkannt : Bool
   /-- § 60 Abs 7: Die Kriterien zum 1. Oktober 2026 sind erfüllt (`AusbildungUebergang.meldungNach60Abs7`). -/
   meldefallNach60Abs7 : Bool
 
@@ -172,7 +185,7 @@ def eintragungFachausbildung (l : FachausbildungsLage) (tag : Datum) : Option Bo
   if Datum.lt tag inkraft then none
   else some (l.meldefallNach60Abs7 ||
     (((abschnittEins l.vorbildung && abschnittZwei l.vorbildung) ||
-        AusbildungUebergang.studiumErsetzt l.studiumPsychotherapiewissenschaftenEcts tag) &&
+        AusbildungUebergang.studiumErsetzt l.studiumPsychotherapiewissenschaftenEcts l.studiumAnerkannt tag) &&
       l.aufgenommen && l.stundenAbsolviert && l.bestaetigung))
 
 /-- § 17 Abs 3 und 5: Während der Eintragung darf unter Anleitung, Aufsicht und Lehrsupervision ausgeübt werden; wer
@@ -220,7 +233,7 @@ inductive Arztgruppe where
 def medizinIstPruefungsstoff (a : Arztgruppe) : Wertung := if a == .andere then .offen else .nein
 
 /-- § 18 Abs 4 Einleitung: eine Vorsitzende und zwei Beisitzende; Z 2: höchstens eine Beisitzende aus der Fachgesellschaft
-    der zu prüfenden Person; wer befangen ist (§ 7 AVG), ist zu vertreten.
+    der zu prüfenden Person; wer befangen ist (§ 7 AVG), ist zu vertreten. `true` heißt nur, dass Zahl und Befangenheit stimmen.
     @key 20012578/p18/abs4 -/
 def kommissionZulaessig (vorsitz beisitz ausEigenerGesellschaft befangenOhneVertretung : Nat) : Bool :=
   vorsitz == 1 && beisitz == 2 && ausEigenerGesellschaft ≤ 1 && befangenOhneVertretung == 0
@@ -260,7 +273,8 @@ def fortbildungVoraussetzungErfuellt (ausbildungAbgeschlossen inBerufsliste : Bo
     @key 20012578/p21/abs3 -/
 def weiterbildungVoraussetzungErfuellt (abschnittZweiErfolgreich inBerufsliste : Bool) : Bool := abschnittZweiErfolgreich || inBerufsliste
 
-/-- § 21 Abs 1: eine Weiterbildung hat mindestens zehn ECTS und wissenschaftlichen Kontext.
+/-- § 21 Abs 1: eine Weiterbildung hat mindestens zehn ECTS und wissenschaftlichen Kontext. `true` heißt nur, dass diese
+    Mindestanforderungen erfüllt sind.
     @key 20012578/p21/abs1 -/
 def weiterbildungGenuegt (ects : Nat) (wissenschaftlicherKontext : Bool) : Bool := ects ≥ 10 && wissenschaftlicherKontext
 
@@ -272,7 +286,7 @@ def weiterbildungsbezeichnung (erfolgreich ausbildungAbgeschlossen eingetragen :
 /-! ## Sätze -/
 
 /-- Vor dem 1. Oktober 2026 gibt das Modell keine Antwort zur neuen Fachausbildung. -/
-theorem vor_oktober_2026_keine_antwort (l : FachausbildungsLage) (n a : Bool) :
+theorem pthg_vor_oktober_2026_keine_antwort (l : FachausbildungsLage) (n a : Bool) :
     eintragungFachausbildung l ⟨2026, 9, 30⟩ = none ∧ antrittsVoraussetzungen n a ⟨2026, 9, 30⟩ = none := by
   have h : Datum.lt ⟨2026, 9, 30⟩ inkraft = true := by decide
   simp [eintragungFachausbildung, antrittsVoraussetzungen, h]
@@ -310,16 +324,23 @@ theorem abs3_beide_abschnitte (v : Vorbildung) (h : v.abschnittZweiGleichgestell
 def musterVorbildung : Vorbildung :=
   { bachelorPsychotherapie := 0, masterPsychotherapie := 0, humanmedizin := false, bachelorPsychologie := 0,
     bachelorSozialeArbeit := 0, masterSozialesOderPaedagogik := 0, grundkenntnisseSozialeArbeit := 0,
+    psychologieAnerkannt := true, sozialeArbeitAnerkannt := true, masterAnerkannt := true,
     gleichgestellteBerechtigung := false, abschnittZweiGleichgestellt := false }
 
 example : abschnittEins { musterVorbildung with bachelorPsychotherapie := 180 } = true ∧
     abschnittEins { musterVorbildung with bachelorPsychotherapie := 179 } = false := by decide
 example : abschnittEins { musterVorbildung with bachelorPsychologie := 180 } = true ∧
     abschnittEins { musterVorbildung with bachelorSozialeArbeit := 179 } = false := by decide
+example : abschnittEins { musterVorbildung with bachelorPsychologie := 180, psychologieAnerkannt := false } = false ∧
+    abschnittEins { musterVorbildung with bachelorSozialeArbeit := 180 } = true ∧
+    abschnittEins { musterVorbildung with bachelorSozialeArbeit := 180, sozialeArbeitAnerkannt := false } = false ∧
+    abschnittEins { musterVorbildung with
+      masterSozialesOderPaedagogik := 120, grundkenntnisseSozialeArbeit := 60, masterAnerkannt := false } = false := by decide
 example : abschnittEins { musterVorbildung with masterSozialesOderPaedagogik := 120, grundkenntnisseSozialeArbeit := 60 } = true ∧
     abschnittEins { musterVorbildung with masterSozialesOderPaedagogik := 120, grundkenntnisseSozialeArbeit := 59 } = false ∧
     abschnittEins { musterVorbildung with masterSozialesOderPaedagogik := 119, grundkenntnisseSozialeArbeit := 60 } = false := by
   decide
+example : abschnittEins { musterVorbildung with bachelorPsychologie := 179 } = false := by decide
 example : abschnittZwei { musterVorbildung with masterPsychotherapie := 120 } = true ∧
     abschnittZwei { musterVorbildung with masterPsychotherapie := 119 } = false := by decide
 example : abschnittZwei { musterVorbildung with humanmedizin := true } = false :=
@@ -337,17 +358,18 @@ example : mindestSupervision .versorgungseinrichtung 100 30 = true := mehr_super
 def musterLage : FachausbildungsLage :=
   { vorbildung := { musterVorbildung with bachelorPsychotherapie := 180, masterPsychotherapie := 120 },
     aufgenommen := true, stundenAbsolviert := true, bestaetigung := true, studiumPsychotherapiewissenschaftenEcts := 0,
-    meldefallNach60Abs7 := false }
+    studiumAnerkannt := true, meldefallNach60Abs7 := false }
 
 example : eintragungFachausbildung musterLage ⟨2026, 10, 1⟩ = some true := by decide
 example : eintragungFachausbildung { musterLage with aufgenommen := false } ⟨2026, 10, 1⟩ = some false := by decide
 /-- Muster: ohne Vorbildung nach § 10, aber mit 300 ECTS Psychotherapiewissenschaften (§ 60 Abs 8). -/
 def musterLage300 : FachausbildungsLage :=
   { vorbildung := musterVorbildung, aufgenommen := true, stundenAbsolviert := true, bestaetigung := true,
-    studiumPsychotherapiewissenschaftenEcts := 300, meldefallNach60Abs7 := false }
+    studiumPsychotherapiewissenschaftenEcts := 300, studiumAnerkannt := true, meldefallNach60Abs7 := false }
 
 example : eintragungFachausbildung musterLage300 ⟨2030, 9, 30⟩ = some true := by decide
 example : eintragungFachausbildung musterLage300 ⟨2030, 10, 1⟩ = some false := by decide
+example : eintragungFachausbildung { musterLage300 with studiumAnerkannt := false } ⟨2030, 9, 30⟩ = some false := by decide
 example : eintragungFachausbildung { musterLage300 with aufgenommen := false, meldefallNach60Abs7 := true } ⟨2026, 10, 1⟩ =
     some true := by decide
 example : ausuebungInFachausbildung true false true ⟨2027, 1, 1⟩ = some true ∧
@@ -379,6 +401,6 @@ example : weiterbildungVoraussetzungErfuellt true false = true ∧ weiterbildung
 example : weiterbildungGenuegt 10 true = true ∧ weiterbildungGenuegt 9 true = false ∧ weiterbildungGenuegt 30 false = false := by
   decide
 example : weiterbildungsbezeichnung true true true = true ∧ weiterbildungsbezeichnung true false true = false := by decide
-example : eintragungFachausbildung musterLage ⟨2026, 9, 30⟩ = none := (vor_oktober_2026_keine_antwort musterLage true true).1
+example : eintragungFachausbildung musterLage ⟨2026, 9, 30⟩ = none := (pthg_vor_oktober_2026_keine_antwort musterLage true true).1
 
 end AustrianLawLean.PsychThG.Ausbildung

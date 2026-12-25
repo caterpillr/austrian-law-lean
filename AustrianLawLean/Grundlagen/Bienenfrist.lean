@@ -40,7 +40,7 @@ def vorlaufW (n : Nat) (meldung ankunft : Datum) : Option Wertung :=
 /-- Ein Vorlauf von 8 Tagen auf beiden Seiten: Meldung am Montag, 3. Mai 2027, Ankunft am Dienstag, 11. Mai 2027, genügt; Ankunft
 am 10. Mai nicht. Ist der letzte Tag ein Sonntag (9. Mai 2027, Ankunft am 17. Mai), ist eine Meldung bis Freitag, 7. Mai,
 sicher rechtzeitig und eine am Sonntag `offen`. -/
-theorem vorlauf_grenzen :
+theorem bienenfrist_vorlauf_grenzen :
     vorlaufW 8 ⟨2027, 5, 3⟩ ⟨2027, 5, 11⟩ = some .ja ∧ vorlaufW 8 ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ = some .nein ∧
     vorlaufW 8 ⟨2027, 5, 7⟩ ⟨2027, 5, 17⟩ = some .ja ∧ vorlaufW 8 ⟨2027, 5, 9⟩ ⟨2027, 5, 17⟩ = some .offen ∧
     vorlaufW 8 ⟨1999, 5, 3⟩ ⟨1999, 5, 11⟩ = none := by decide +kernel

@@ -22,6 +22,14 @@ Feststellung, welche Folgen die Verbreitung auf andere Imkereien hatte, ist nach
 notwendig. Die Zugehörigkeit zur Rasse ist nach den zur Tatzeit maßgeblichen
 fachlichen Kriterien zu beurteilen (ebenso VwGH 8. 10. 2020, Ra 2020/07/0002).
 
+LVwG Steiermark 16. 5. 2017, LVwG 30.28-573/2017 (ECLI:AT:LVWGST:2017:LVwG.30.28.573.2017, Entscheidung eines
+Landesverwaltungsgerichts): Wer andere Bienen als die Carnica hält, verbreitet sie; Verbreitung meine nach § 22 »das
+Vorhandensein von Bienen dieser Rasse auf dem Gebiet der Steiermark« (ECLI:AT:LVWGST:2017:LVwG.30.28.573.2017). Ebenso in der
+Sache LVwG Steiermark 28. 10. 2015, LVwG 30.27-4606/2014 (Schuldspruch bestätigt, Ermahnung). Dagegen stellte LVwG Steiermark
+28. 11. 2018, LVwG 30.6-2234/2018, ein Verfahren ein, weil die fremde Rasse nicht einwandfrei erwiesen war.
+
+Abgefragt am 25. Dezember 2026 im RIS beim VwGH (Rechtssätze zu § 22 und § 24); Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘ und ‚Carnica‘.
+
 **Annahmen (Lesarten):** (1) Ob ein Volk der Rasse Carnica angehört, stellt der Aufrufer fest. (2) Die Höchststrafe ist eine
 Wahl zwischen Geld und Arrest.
 
@@ -67,8 +75,9 @@ structure Rahmen where
 def strafrahmen (tattag : Datum) (gerichtlichStrafbar : Bool) (_t : Tat) (_versuch : Bool) : Option Rahmen :=
   if le geltungsbeginn tattag && !gerichtlichStrafbar then some ⟨750, 2⟩ else none
 
-/-- § 22 und § 24 Abs 1: Die Verbreitung anderer Rassen ist unzulässig (§ 22 sagt nichts über das bloße Halten); der Rahmen gilt
-für jede Übertretung, auch im Versuch; die gerichtliche Strafbarkeit verdrängt. -/
+/-- § 22 und § 24 Abs 1: Die Verbreitung anderer Rassen ist unzulässig; als Verbreitung wertet die Rechtsprechung schon das
+Halten solcher Völker (VwGH 2008/07/0130; LVwG Steiermark 30.28-573/2017, siehe Kopf). Der Rahmen gilt für jede Übertretung,
+auch im Versuch; die gerichtliche Strafbarkeit verdrängt. -/
 theorem stmk_strafe_fremde_rasse :
     verbreitungZulaessig false = false ∧ verbreitungZulaessig true = true ∧
     strafrahmen ⟨2027, 1, 1⟩ false .uebertretung false = some ⟨750, 2⟩ ∧

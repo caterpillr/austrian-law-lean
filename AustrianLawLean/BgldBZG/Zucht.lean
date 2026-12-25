@@ -17,8 +17,19 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Belegstelle‘ und ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zum
-Burgenland nichts gefunden.
+VwGH 12. 12. 2002, 2002/07/0109 (Anerkennung einer Belegstelle; RIS-Rechtssätze):
+* Standimker zeigen mit dem Hinweis, dass § 17 sie zur Verbringung zwinge, keine Rechtswidrigkeit des Anerkennungsbescheides auf
+  (ECLI:AT:VWGH:2002:2002070109.X07).
+* In das Eigentum an einem Grundstück greift die Verbringungspflicht nach § 17 Abs 3 nur insoweit ein, als Imker ihre
+  Standvölker von eigenen Liegenschaften verbringen müssen (X08).
+* Die Verbringungspflicht entsteht erst mit einem weiteren normativen Verwaltungsakt, der Festlegung des Schutzgebiets. Erginge er
+  als Verordnung, reichte er gegenüber allen Imkern, »die im betroffenen Gebiet bereits Bienenstände errichtet haben oder in
+  Zukunft erst errichten wollen« (ECLI:AT:VWGH:2002:2002070109.X10). Die Stelle steht im Zusammenhang mit der Anfechtbarkeit
+  der Festlegung; über erst später aufgestellte Stände hat der VwGH nicht entschieden. `anordnung` bleibt dafür
+  `.nichtGeregelt`; der Tag der Festlegung ist die Eingabe `festlegung`.
+
+Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Belegstelle‘ und ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh).
+Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘: zum Burgenländischen Bienenzuchtgesetz nichts gefunden.
 
 **Annahmen (Lesarten):** (1) Der Radius der Verordnung ist eine Eingabe; liegt er außerhalb von 4 bis 5 km, ist das Ergebnis
 `none` (unmögliche Festlegung). (2) Eine Entfernung genau am Radius liegt im Schutzgebiet. (3) Grenzlage und Umweiselung

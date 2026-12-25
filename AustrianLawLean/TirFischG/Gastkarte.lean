@@ -271,13 +271,13 @@ def hoechststrafeCent (u : Uebertretung) (tattag : Datum) : Option Nat :=
   if vorInkrafttreten tattag then none else some u.hoechststrafeCent
 
 /-- § 62: Kein Höchstbetrag übersteigt 5 000 Euro, und jeder ist 2 000 oder 5 000 Euro. -/
-theorem hoechststrafe_zwei_stufen (u : Uebertretung) :
+theorem tirfg_hoechststrafe_zwei_stufen (u : Uebertretung) :
     u.hoechststrafeCent = 200000 ∨ u.hoechststrafeCent = 500000 := by
   cases u <;> simp [Uebertretung.hoechststrafeCent]
 
 example : hoechststrafeCent .ohneKarte ⟨2026, 6, 1⟩ = some 500000 := by decide
 example : Uebertretung.hoechststrafeCent .schonzeit = 200000 ∨ Uebertretung.hoechststrafeCent .schonzeit = 500000 :=
-  hoechststrafe_zwei_stufen _
+  tirfg_hoechststrafe_zwei_stufen _
 example : hoechststrafeCent .vorweisen ⟨2026, 6, 1⟩ = some 200000 := by decide
 example : hoechststrafeCent .ohneKarte ⟨2020, 12, 31⟩ = none := by decide
 

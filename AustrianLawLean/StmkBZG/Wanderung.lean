@@ -26,7 +26,8 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Bienenwanderung‘ und ‚Wanderbienenstand‘, dazu die Norm ‚Stmk
-BienenzuchtG‘ beim Vwgh): zu §§ 14 bis 16 und 19 nichts gefunden.
+BienenzuchtG‘ beim Vwgh): zu §§ 14 bis 16 und 19 nichts gefunden. Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘:
+die Treffer zum Stmk. Bienenzuchtgesetz betreffen §§ 22 und 24 (siehe `StmkBZG/Strafen.lean`).
 
 **Annahmen (Lesarten):** (1) Ob die Bescheinigung nach Abs 2 den Bedingungen entspricht und ob eine Seuche seit ihrer
 Ausstellung festgestellt wurde, sind Tatsachen; die 3 km messen vom Herkunftsbestand. (2) ‚Mindestens 1 ha‘ ist inklusive; ‚im

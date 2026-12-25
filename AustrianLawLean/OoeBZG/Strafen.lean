@@ -13,7 +13,8 @@ Zitat (wörtlich, Fassung vom 25. Dezember 2026):
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Bienenzucht‘ und ‚Belegstelle‘; Vwgh, Lvwg, Justiz, Vfgh): zu
-Oberösterreich nichts gefunden.
+Oberösterreich nichts gefunden. Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘: keine Entscheidung zum
+Oö. Bienenzuchtgesetz gefunden.
 
 **Annahmen (Lesarten):** (1) Die Liste des § 17 Abs 1 (lit. a bis h) ist abschließend. (2) Bei lit. e ist nur ein
 wiederholter Verstoß gegen Zuchtbedingungen und Betriebsvorschriften erfasst; die Auflagen des Anerkennungsbescheides liest das

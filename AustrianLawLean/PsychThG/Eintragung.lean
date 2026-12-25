@@ -42,6 +42,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 seither in der Stammfassung. Die Funktionen mit einem Tag geben vorher `none`. Wer am Tag des Inkrafttretens in der alten
 Psychotherapeutenliste stand, ist nach § 59 Abs 1 eingetragen und berechtigt (`Person.altListe`).
 
+## Lesart zur alten Liste
+
+§ 59 Abs 1 befreit von keiner Berufspflicht. Wer aus der alten Liste eingetragen ist, ist „gemäß diesem Bundesgesetz“ berechtigt.
+Fehlt eine Voraussetzung des § 22 Abs 1 Z 1, 2, 4 oder 5, ist die Berechtigung nach § 54 Abs 1 bescheidmäßig zu entziehen. Ob sie
+bis dahin zur Ausübung berechtigt, sagt das Gesetz nicht ausdrücklich: Das Modell antwortet `offen` (`altliste_ohne_versicherung_offen`).
+Ob die Entziehung zu erfolgen hat, rechnet `PsychThG.Pflichten.zuEntziehen`.
+
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
@@ -84,7 +91,7 @@ Tätigkeit des Betreffenden nicht bestehen muss«). Im Modell bleibt sie eine We
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 22, 24, 25, 27 PThG 2024 | `ohne_eintragung_nein`, `ohne_versicherung_nein`, `altliste_berechtigt`, `wiedereintragung_vor_jahr_ohne_fortbildung`
+-- Modultabelle: §§ 22, 24, 25, 27 PThG 2024 | `ohne_eintragung_nein`, `ohne_versicherung_nein`, `altliste_berechtigt`, `altliste_ohne_versicherung_offen`, `wiedereintragung_vor_jahr_ohne_fortbildung`
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
@@ -117,15 +124,19 @@ structure Person where
   altListe : Bool
 
 /-- § 22 Abs 1: berechtigt zur selbständigen Ausübung. `none` vor dem Inkrafttreten. Ein feststehender Mangel schlägt offene
-    Wertungen. § 59 Abs 1 lässt die Personen der alten Liste ohne neue Prüfung gelten; ruht die Berechtigung (§ 53 Abs 1),
-    ist das Ergebnis „nein“. Entzogene sind gestrichen (§ 54, `eingetragen`, `altListe`).
+    Wertungen. § 59 Abs 1 lässt die Personen der alten Liste ohne neuen Qualifikationsnachweis und ohne neue Eintragung
+    berechtigt sein („gemäß diesem Bundesgesetz“). Sind Handlungsfähigkeit, Sprachkenntnisse und Versicherung da und steht weder
+    Eignung noch Vertrauenswürdigkeit entgegen, ist das Ergebnis `ja`; sonst `offen` (§ 54 Abs 1: zu entziehen, Lesart im Kopf).
+    Ruht die Berechtigung (§ 53 Abs 1), ist das Ergebnis „nein“. Entzogene sind gestrichen (§ 54, `eingetragen`, `altListe`).
     @key 20012578/p22/abs1
     @key 20012578/p53/abs1
     @key 20012578/p59/abs1 -/
 def berechtigt (p : Person) (tag : Datum) : Option Wertung :=
   if Datum.lt tag inkraft then none
   else if p.ruht then some .nein
-  else if p.altListe then some .ja
+  else if p.altListe then
+    some (if p.handlungsfaehig && p.sprache && p.versichert && p.eignung != .nein && p.vertrauenswuerdig != .nein then .ja
+      else .offen)
   else some <|
     Wertung.und (Wertung.ofBool (p.handlungsfaehig && p.sprache && p.versichert && p.eingetragen))
       (Wertung.und (if p.qualifikation then .ja else if p.ohneNachweisEingetragen then .offen else .nein)
@@ -159,11 +170,13 @@ def psychischZulaessig (a : Aussteller) : Bool :=
   a == .facharztPsychiatrie || a == .klinischePsychologie || a == .psychotherapie
 
 /-- § 24 Abs 3 Satz 3, Abs 4 Satz 2: nicht älter als drei Monate im Zeitpunkt des Antrags (Lesart im Kopf: `offen`, wenn nur
-    die Verschiebung eines freien letzten Tages den Antrag noch erfasst).
+    die Verschiebung eines freien letzten Tages den Antrag noch erfasst). Ein Nachweis mit Datum nach dem Antragstag ist eine
+    unmögliche Eingabe: `offen`.
     @key 20012578/p24/abs3/satz3
     @key 20012578/p24/abs4/satz2 -/
 def nichtAelterAlsDreiMonate (nachweisTag antragTag : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (nachweisTag.plusMonate 3) antragTag
+  if Datum.lt antragTag nachweisTag then .offen
+  else rechtzeitigMitOderOhneVerschiebung (nachweisTag.plusMonate 3) antragTag
 
 /-- Dauer eines Aufenthalts in den letzten fünf Jahren: volle Monate und Resttage. -/
 structure Aufenthalt where
@@ -251,11 +264,13 @@ def fortbildungFuerWiedereintragung (streichung antrag : Datum) (l : List Besuch
 /-- § 25 Abs 2: Nachzuweisen sind § 22 Abs 1 Z 1, 2, 3 und 5 (nicht die Sprachkenntnisse der Z 4) und die Fortbildung.
     Satz 2: Statt des Qualifikationsnachweises genügen die Ausbildungsnachweise nach dem alten § 17 Abs 2. Fehlt die
     Versicherung und ist die Nichtausübung gemeldet, bleibt offen, ob § 24 Abs 2 auch hier den Verzicht zulässt.
+    `sperreNach54Abs11`: Die fünfjährige Sperre nach einer Entziehung mangels Vertrauenswürdigkeit läuft noch (oder die
+    Aufarbeitung ist nicht nachgewiesen; `PsychThG.Pflichten.wiedereintragungNach54Abs11`): `nein`.
     @key 20012578/p25/abs2/satz2 -/
-def wiedereintragung (p : Person) (altAusbildungsnachweise nichtausuebungGemeldet : Bool) (streichung antrag : Datum)
-    (l : List Besuch) : Option Wertung :=
+def wiedereintragung (p : Person) (altAusbildungsnachweise nichtausuebungGemeldet sperreNach54Abs11 : Bool)
+    (streichung antrag : Datum) (l : List Besuch) : Option Wertung :=
   (fortbildungFuerWiedereintragung streichung antrag l).map fun f =>
-    Wertung.und (Wertung.ofBool (p.handlungsfaehig && (p.qualifikation || altAusbildungsnachweise)))
+    Wertung.und (Wertung.ofBool (!sperreNach54Abs11 && p.handlungsfaehig && (p.qualifikation || altAusbildungsnachweise)))
       (Wertung.und (if p.versichert then .ja else if nichtausuebungGemeldet then .offen else .nein)
         (Wertung.und (Wertung.und p.eignung p.vertrauenswuerdig) f))
 
@@ -295,7 +310,8 @@ def drittland (berechtigtImEwr : Bool) (bescheinigteMonate : Nat) : Bool := bere
 
 /-- § 27 Abs 4: Die Bedingung ist ein Anpassungslehrgang von höchstens drei Jahren oder eine Eignungsprüfung; die Wahl steht der
     Antragstellerin bei Niveau nach Art 11 lit c, d oder e zu.
-    Hier nur die Höchstdauer; wann die Bedingung zu stellen ist (wesentliche Unterschiede), ist Wertung. -/
+    Hier nur die Höchstdauer: `true` heißt nicht, dass der Lehrgang zulässig ist, sondern dass die Höchstdauer eingehalten ist.
+    Wann die Bedingung zu stellen ist (wesentliche Unterschiede), ist Wertung. -/
 def lehrgangZulaessig (monate : Nat) : Bool := monate ≤ 36
 
 /-- § 27 Abs 7: Aus einem Staat ohne Reglementierung zählt der Nachweis, wenn die Ausbildung reglementiert war oder der Beruf in den
@@ -322,10 +338,17 @@ theorem ruhen_nein (p : Person) (tag : Datum) (h : p.ruht = true) (ht : Datum.lt
     berechtigt p tag = some .nein := by
   simp [berechtigt, ht, h]
 
-/-- Wer in der alten Liste stand, ist ab Inkrafttreten berechtigt (§ 59 Abs 1). -/
+/-- Wer in der alten Liste stand, handlungsfähig, versichert und der Sprache mächtig ist und gegen wen weder Eignung noch
+    Vertrauenswürdigkeit spricht, ist ab Inkrafttreten berechtigt (§ 59 Abs 1). -/
 theorem altliste_berechtigt (p : Person) (tag : Datum) (h : p.altListe = true) (hr : p.ruht = false)
-    (ht : Datum.lt tag inkraft = false) : berechtigt p tag = some .ja := by
-  simp [berechtigt, ht, h, hr]
+    (hh : p.handlungsfaehig = true) (hs : p.sprache = true) (hv : p.versichert = true) (he : p.eignung ≠ .nein)
+    (hw : p.vertrauenswuerdig ≠ .nein) (ht : Datum.lt tag inkraft = false) : berechtigt p tag = some .ja := by
+  simp [berechtigt, ht, h, hr, hh, hs, hv, he, hw]
+
+/-- Ohne Versicherung ist bei der alten Liste offen, ob bis zur Entziehung (§ 54 Abs 1) ausgeübt werden darf (§ 59 Abs 1). -/
+theorem altliste_ohne_versicherung_offen (p : Person) (tag : Datum) (h : p.altListe = true) (hr : p.ruht = false)
+    (hv : p.versichert = false) (ht : Datum.lt tag inkraft = false) : berechtigt p tag = some .offen := by
+  simp [berechtigt, ht, h, hr, hv]
 
 /-- Vor dem Inkrafttreten gibt das Modell keine Antwort. -/
 theorem vor_inkrafttreten_keine_antwort (p : Person) : berechtigt p ⟨2024, 12, 31⟩ = none := by
@@ -344,8 +367,8 @@ theorem wiedereintragung_vor_jahr_ohne_fortbildung (streichung antrag : Datum) (
 
 /-- Ausgewiesen (entfaltet die Definition): Bei der Wiedereintragung verlangt § 25 Abs 2 keinen neuen Sprachnachweis (Lesart); die
     Berechtigung setzt die Kenntnisse weiter voraus (`berechtigt`). -/
-theorem sprache_unerheblich (p : Person) (a n : Bool) (s t : Datum) (l : List Besuch) :
-    wiedereintragung { p with sprache := false } a n s t l = wiedereintragung { p with sprache := true } a n s t l := rfl
+theorem sprache_unerheblich (p : Person) (a n g : Bool) (s t : Datum) (l : List Besuch) :
+    wiedereintragung { p with sprache := false } a n g s t l = wiedereintragung { p with sprache := true } a n g s t l := rfl
 
 /-- Unterbrechung bis einschließlich fünf Jahre verlangt nichts. -/
 theorem fuenf_jahre_nichts (b a : Datum) (l : List Besuch) (h0 : Datum.lt a inkraft = false)
@@ -369,7 +392,15 @@ example : berechtigt { musterPerson with eingetragen := false } ⟨2026, 10, 1�
 example : berechtigt { musterPerson with versichert := false, eignung := .offen } ⟨2026, 10, 1⟩ = some .nein :=
   ohne_versicherung_nein _ _ rfl rfl (by decide)
 example : berechtigt { musterPerson with altListe := true, eingetragen := false } ⟨2025, 1, 1⟩ = some .ja :=
-  altliste_berechtigt _ _ rfl rfl (by decide)
+  altliste_berechtigt _ _ rfl rfl rfl rfl rfl (by decide) (by decide) (by decide)
+example : berechtigt { musterPerson with altListe := true, versichert := false } ⟨2026, 11, 2⟩ = some .offen :=
+  altliste_ohne_versicherung_offen _ _ rfl rfl rfl (by decide)
+example : berechtigt { musterPerson with altListe := true, handlungsfaehig := false } ⟨2026, 11, 2⟩ = some .offen := by decide
+example : berechtigt { musterPerson with altListe := true, sprache := false } ⟨2026, 11, 2⟩ = some .offen := by decide
+example : berechtigt { musterPerson with altListe := true, eignung := .nein } ⟨2026, 11, 2⟩ = some .offen := by decide
+example : berechtigt { musterPerson with altListe := true, vertrauenswuerdig := .nein } ⟨2026, 11, 2⟩ = some .offen := by decide
+example : berechtigt { musterPerson with altListe := true, eignung := .offen, qualifikation := false } ⟨2026, 11, 2⟩ = some .ja := by
+  decide
 example : berechtigt { musterPerson with ruht := true, altListe := true } ⟨2026, 1, 1⟩ = some .nein :=
   ruhen_nein _ _ rfl (by decide)
 example : berechtigt musterPerson ⟨2024, 12, 31⟩ = none := vor_inkrafttreten_keine_antwort _
@@ -381,6 +412,8 @@ example : psychischZulaessig .klinischePsychologie = true ∧ psychischZulaessig
 example : nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
     nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2027, 1, 4⟩ = .offen ∧
     nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2027, 1, 5⟩ = .nein := by decide +kernel
+example : nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2026, 9, 1⟩ = .offen ∧
+    nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = .ja := by decide +kernel
 -- Monatsende: 30. November plus drei Monate ist der 28. Februar 2027, ein Sonntag.
 example : nichtAelterAlsDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .ja ∧
     nichtAelterAlsDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = .offen ∧
@@ -406,11 +439,13 @@ example : fortbildungFuerWiedereintragung ⟨2025, 3, 1⟩ ⟨2026, 2, 28⟩ [] 
 example : fortbildungFuerWiedereintragung ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ [] = some .offen := by decide
 example : fortbildungFuerWiedereintragung ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ [] = some .nein := by decide
 example : fortbildungFuerWiedereintragung ⟨2023, 3, 1⟩ ⟨2024, 12, 31⟩ [] = none := by decide
-example : wiedereintragung { musterPerson with qualifikation := false, sprache := false } true false ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] =
+example : wiedereintragung { musterPerson with qualifikation := false, sprache := false } true false false ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] =
     some .ja := by decide
-example : wiedereintragung musterPerson false false ⟨2025, 3, 1⟩ ⟨2026, 6, 1⟩ [] = some .nein := by decide
-example : wiedereintragung { musterPerson with versichert := false } false true ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] = some .offen ∧
-    wiedereintragung { musterPerson with versichert := false } false false ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] = some .nein := by decide
+example : wiedereintragung musterPerson false false true ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] = some .nein := by decide
+example : wiedereintragung { musterPerson with eignung := .nein } false false false ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] = some .nein := by decide
+example : wiedereintragung musterPerson false false false ⟨2025, 3, 1⟩ ⟨2026, 6, 1⟩ [] = some .nein := by decide
+example : wiedereintragung { musterPerson with versichert := false } false true false ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] = some .offen ∧
+    wiedereintragung { musterPerson with versichert := false } false false false ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] = some .nein := by decide
 -- Wiederaufnahme nach Unterbrechung seit 1. 6. 2021.
 example : wiederaufnahme ⟨2021, 6, 1⟩ ⟨2026, 6, 1⟩ [] = some .ja := fuenf_jahre_nichts _ _ _ (by decide) (by decide)
 example : wiederaufnahme ⟨2021, 6, 1⟩ ⟨2026, 6, 2⟩ [] = some .nein := by decide

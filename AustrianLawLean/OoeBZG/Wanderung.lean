@@ -21,7 +21,8 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Bienenwanderung‘ und ‚Wanderbienenstand‘; Vwgh, Lvwg, Justiz, Vfgh): zu
-Oberösterreich nichts gefunden.
+Oberösterreich nichts gefunden. Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘: keine Entscheidung zum
+Oö. Bienenzuchtgesetz gefunden.
 
 **Annahmen (Lesarten):** (1) ‚Mindestens acht Tage vor der Zuwanderung‘: zwischen Anzeige und Zuwanderung liegen wenigstens
 acht Tage (`Bienenfrist.vorlaufW`). (2) Die Frist von acht Tagen nach § 11 Abs 1 beginnt mit dem Einlangen der vollständigen

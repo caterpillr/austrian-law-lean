@@ -154,10 +154,11 @@ structure Stand where
 def meldungNach60Abs7 (s : Stand) : Bool :=
   0 < s.praktikumSoll && 0 < s.selbsterfahrungSoll && 0 < s.theorieSoll && s.praktikum * 3 ≥ s.praktikumSoll * 2 && s.selbsterfahrung * 2 ≥ s.selbsterfahrungSoll && s.theorie * 2 ≥ s.theorieSoll
 
-/-- § 60 Abs 8: Bei 300 ECTS Studium der Psychotherapiewissenschaften entfallen § 10 Abs 1 Z 1 und 2 bis 30. September 2030.
+/-- § 60 Abs 8: Bei 300 ECTS Studium der Psychotherapiewissenschaften „an einer anerkannten inländischen oder ausländischen
+    postsekundären Bildungseinrichtung“ (`anerkannteEinrichtung`) entfallen § 10 Abs 1 Z 1 und 2 bis 30. September 2030.
     @key 20012578/p60/abs8 -/
-def studiumErsetzt (ects : Nat) (tag : Datum) : Bool :=
-  ects ≥ 300 && Datum.le inkraft tag && Datum.le tag ⟨2030, 9, 30⟩
+def studiumErsetzt (ects : Nat) (anerkannteEinrichtung : Bool) (tag : Datum) : Bool :=
+  anerkannteEinrichtung && ects ≥ 300 && Datum.le inkraft tag && Datum.le tag ⟨2030, 9, 30⟩
 
 /-- § 61 Abs 1: Anbieten des Propädeutikums bis 30. September 2030, Abs 2: des Fachspezifikums bis 30. September 2038.
     `anerkannt` heißt: nach Z 1 anerkannt, oder nach Z 2 im Verfahren und binnen sechs Monaten ab der Anerkennung mit der
@@ -241,8 +242,9 @@ example : fachspezifikumVoraussetzungenErfuellt true true = true ∧ fachspezifi
 example : meldungNach60Abs7 ⟨200, 300, 100, 200, 300, 600⟩ = true ∧ meldungNach60Abs7 ⟨199, 300, 100, 200, 300, 600⟩ = false ∧
     meldungNach60Abs7 ⟨200, 300, 99, 200, 300, 600⟩ = false ∧ meldungNach60Abs7 ⟨200, 300, 100, 200, 299, 600⟩ = false := by
   decide
-example : studiumErsetzt 300 ⟨2030, 9, 30⟩ = true ∧ studiumErsetzt 300 ⟨2030, 10, 1⟩ = false ∧
-    studiumErsetzt 299 ⟨2026, 1, 1⟩ = false := by decide
+example : studiumErsetzt 300 true ⟨2030, 9, 30⟩ = true ∧ studiumErsetzt 300 true ⟨2030, 10, 1⟩ = false ∧
+    studiumErsetzt 299 true ⟨2026, 1, 1⟩ = false ∧ studiumErsetzt 300 false ⟨2030, 9, 30⟩ = false := by decide
+example : studiumErsetzt 300 true ⟨2025, 1, 1⟩ = true ∧ studiumErsetzt 300 true ⟨2024, 12, 31⟩ = false := by decide
 example : angebotZulaessig false true ⟨2030, 9, 30⟩ = some true ∧ angebotZulaessig false true ⟨2030, 10, 1⟩ = some false ∧
     angebotZulaessig true true ⟨2038, 9, 30⟩ = some true ∧ angebotZulaessig true false ⟨2030, 1, 1⟩ = some false ∧
     angebotZulaessig true true ⟨2024, 12, 31⟩ = none := by decide

@@ -20,9 +20,14 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Belegstelle‘ und ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zum
-Reinzuchtschutzgebiet nichts gefunden. Der VfGH hat einen Individualantrag gegen §§ 2 und 8 (alte Zählung) des Gesetzes
-behandelt (VfGH 25. 11. 1991, G205/91); die Fassung ist seither geändert, der Rechtssatz trägt diese Regeln nicht.
+LVwG Vorarlberg 24. 6. 2022, LVwG-320-1/2020-R14 (ECLI:AT:LVWGVO:2022:LVwG.320.1.2020.R14), zur Anerkennung einer zweiten
+Reinzuchtbelegstelle nach § 6 Abs 1 und 2: Schutzgebiete dürfen sich überschneiden; § 6 Abs 4 verbietet nur das Aufstellen
+anderer Bienenstände im Umkreis von 4 km, auch anderer Belegstellen (daraus folgt nach der Entscheidung ein Mindestabstand von
+4 km, nicht von 8 km, zwischen zwei Belegstellen).
+
+Der VfGH hat einen Individualantrag gegen §§ 2 und 8 (alte Zählung) des Gesetzes behandelt (VfGH 25. 11. 1991, G205/91); die
+Fassung ist seither geändert, der Rechtssatz trägt diese Regeln nicht. Abgefragt am 25. Dezember 2026 im RIS (Suchworte
+‚Belegstelle‘ und ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh). Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘.
 
 **Annahmen (Lesarten):** (1) Ein Stand genau am Radius liegt im Schutzgebiet. (2) § 6 Abs 4 gilt für das Aufstellen; das Halten
 eines bestehenden Heimbienenstandes nennt er nicht. (3) ‚Nach Möglichkeit‘ in § 4 Abs 2 ist eine Sollregel, keine Pflicht, die

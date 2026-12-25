@@ -14,7 +14,9 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 im RIS (Suchwort ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zu Tirol nichts gefunden.
+Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zum TBWG 2019
+nichts gefunden. Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘.
+Die LVwG-Suche findet LVwG Tirol 9. 12. 2019, 2019/41/2276-4; sie betrifft § 3 Abs 1 des Tiroler Bienenzuchtgesetzes 1980, also altes Recht.
 
 **Annahmen (Lesarten):** Die Liste des § 12 ist abschließend; ein Versuch ist nicht genannt und darum nicht modelliert.
 

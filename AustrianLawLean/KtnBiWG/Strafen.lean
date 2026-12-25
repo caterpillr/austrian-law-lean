@@ -23,6 +23,14 @@ Beurteilung, dass die Bienen nicht der Rasse Carnica angehören; nach dem Rechts
 (anderen) Rasse diese Bienen allenfalls angehören, nicht erforderlich«. VwGH 8. 10. 2020, Ra 2020/07/0002: Die Zugehörigkeit zur
 Rasse ist nach den zur Tatzeit maßgeblichen Kriterien der Fachleute festzustellen.
 
+LVwG Kärnten 26. 9. 2017, KLVwG-2265/17/2016 (ECLI:AT:LVWGKA:2017:KLVwG.2265.17.2016): Die Buckfast-Biene ist als Produkt
+bewusster Einkreuzungen »keinesfalls als Bienenrasse im Sinne des K-BiWG« anzusehen (ECLI:AT:LVWGKA:2017:KLVwG.2265.17.2016);
+die Bewilligung nach § 11 Abs 2 wurde abgewiesen. Der VwGH hat die Revision zurückgewiesen (14. 12. 2017, Ra 2017/07/0127).
+`bewilligbar` rechnet `eineRasse` als Eingabe; wer Buckfast hält, gibt `false` ein.
+
+Ebenso zum Kärntner Recht: LVwG Kärnten 26. 9. 2016, KLVwG-749/2/2016 (Absehen von der Strafe nach § 19 Abs 6 Satz 1,
+nicht modelliert). Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘, ‚Bienenrasse‘, ‚Bienenwirtschaftsgesetz‘ und ‚Buckfast‘.
+
 **Annahmen (Lesarten):** (1) Ob ein Volk der Rasse Carnica angehört und ob eine andere Strafbestimmung strenger ist, stellt der
 Aufrufer fest. (2) Die Voraussetzungen des § 11 Abs 2 lit a bis d sind kumulativ; lit. b bis d sind Wertungen. (3) Bei der
 Straffreiheit des § 19 Abs 6 Satz 2 müssen die drei Bedingungen lit. a bis c alle erfüllt sein. (4) ‚Innerhalb von fünf Jahren … von einer Bestrafung abzusehen‘ bezieht das Modell auf

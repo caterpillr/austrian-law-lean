@@ -18,8 +18,9 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Belegstelle‘ und ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zu Tirol nichts
-gefunden.
+Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Belegstelle‘ und ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zum TBWG 2019
+nichts gefunden. Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘.
+Die LVwG-Suche findet LVwG Tirol 9. 12. 2019, 2019/41/2276-4; sie betrifft § 3 Abs 1 des Tiroler Bienenzuchtgesetzes 1980, also altes Recht.
 
 **Annahmen (Lesarten):** (1) Ein Stand genau am Radius liegt im Schutzgebiet. (2) Die Bestandsausnahme des § 8 Abs 3 letzter
 Satz betrifft nach dem Wortlaut nur das Verbot des Haltens, nicht das Aufstellen; das Modell führt beides getrennt. (3) Ob der

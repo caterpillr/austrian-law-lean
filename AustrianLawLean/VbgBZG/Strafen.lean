@@ -17,7 +17,8 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 im RIS (Suchwort ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zu § 8 in der geltenden Fassung
-nichts gefunden.
+nichts gefunden. Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘: eine Entscheidung zu § 6 (siehe
+`VbgBZG/Zucht.lean`), keine zu § 8.
 
 **Annahmen (Lesarten):** Die Liste des § 8 Abs 1 ist abschließend.
 

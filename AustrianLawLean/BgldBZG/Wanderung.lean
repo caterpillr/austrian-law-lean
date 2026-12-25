@@ -23,7 +23,9 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Bienenzucht‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Belegstelle‘;
-Vwgh, Lvwg, Justiz, Vfgh; nur Rechtssätze bzw. Trefferlisten): zum Burgenland nichts gefunden.
+Vwgh, Lvwg, Justiz, Vfgh): zu §§ 8 bis 15 nichts gefunden. Die VwGH-Suche ‚Belegstelle‘ findet 12. 12. 2002, 2002/07/0109, zu den
+§§ 16 und 17 (siehe `BgldBZG/Zucht.lean`). Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘: zum Burgenländischen
+Bienenzuchtgesetz nichts gefunden.
 
 **Annahmen (Lesarten):** (1) Das Alter der Bescheinigung wird am Tag der Anmeldung gemessen; ‚nicht älter als 9 Monate‘
 heißt bis einschließlich desselben Tages neun Monate später. (2) ‚Ausstellungsjahr‘ ist das Kalenderjahr der Ausstellung und
@@ -95,12 +97,17 @@ def untersagbar (a : Anmeldung) : Option Bool :=
 def untersagungRechtzeitig (meldung zustellung : Datum) : Option Wertung :=
   if le geltungsbeginn meldung && le meldung zustellung then bisW (plusTage meldung 8) zustellung else none
 
-/-- § 11 Abs 3: Hat die Partei das Recht, die Wandervölker aufzustellen, weil keine Untersagung rechtzeitig zugestellt wurde?
-Vorausgesetzt ist eine Anmeldung nach Abs 1. `zustellung = none`: bis heute keine Untersagung (nach Ablauf der Frist). Für die Zeit vor Ablauf sagt Abs 3 nichts. -/
-def rechtAusFristablauf (meldung heute : Datum) (zustellung : Option Datum) : Option Wertung :=
-  match zustellung with
-  | some z => (untersagungRechtzeitig meldung z).map Wertung.nicht
-  | none => (untersagungRechtzeitig meldung heute).map Wertung.nicht
+/-- § 11 Abs 3 und § 17 Abs 2: Darf die Partei die Wandervölker aufstellen, weil keine Untersagung rechtzeitig zugestellt wurde?
+`anmeldungNachAbs1`: schriftlich, mit Seuchenbescheinigung und Zustimmung angemeldet (§ 11 Abs 1); sonst ist nicht gesagt,
+ob die Frist läuft (`offen`). `imSchutzgebiet`: Der Platz liegt im Schutzgebiet einer anerkannten Belegstelle; dort sind neue
+Wanderungen unzulässig (§ 17 Abs 2), der Fristablauf hilft nicht (`nein`). `zustellung = none`: bis heute keine Untersagung
+(nach Ablauf der Frist). Für die Zeit vor Ablauf sagt Abs 3 nichts. -/
+def rechtAusFristablauf (anmeldungNachAbs1 imSchutzgebiet : Bool) (meldung heute : Datum) (zustellung : Option Datum) :
+    Option Wertung :=
+  let frist := match zustellung with
+    | some z => (untersagungRechtzeitig meldung z).map Wertung.nicht
+    | none => (untersagungRechtzeitig meldung heute).map Wertung.nicht
+  frist.map fun f => if imSchutzgebiet then .nein else if anmeldungNachAbs1 then f else .offen
 
 /-- § 15 Abs 1: Die Frist zum Entfernen endet eine Woche nach Zustellung der Aufforderung; `ja` heißt: Die Entfernung am
 Tag `entfernt` ist rechtzeitig. -/
@@ -140,9 +147,13 @@ Recht erst danach. -/
 theorem bgld_recht_nach_acht_tagen :
     untersagungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 11⟩ = some .ja ∧
     untersagungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ = some .nein ∧
-    rechtAusFristablauf ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .ja ∧
-    rechtAusFristablauf ⟨2027, 5, 3⟩ ⟨2027, 5, 11⟩ none = some .nein ∧
+    rechtAusFristablauf true false ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .ja ∧
+    rechtAusFristablauf true false ⟨2027, 5, 3⟩ ⟨2027, 5, 11⟩ none = some .nein ∧
+    rechtAusFristablauf false false ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .offen ∧
+    rechtAusFristablauf true true ⟨2027, 5, 3⟩ ⟨2027, 5, 12⟩ none = some .nein ∧
     untersagungRechtzeitig ⟨1964, 5, 3⟩ ⟨1964, 5, 4⟩ = none := by decide +kernel
+example : rechtAusFristablauf true false ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ (some ⟨2027, 5, 5⟩) = some .nein ∧
+    rechtAusFristablauf true false ⟨2027, 5, 3⟩ ⟨2027, 5, 20⟩ (some ⟨2027, 5, 15⟩) = some .ja := by decide +kernel
 
 /-- § 11 Abs 3: Fällt der achte Tag auf einen Sonntag (Anmeldung am 8. Mai 2027, Ende 16. Mai 2027), ist eine Zustellung am
 Dienstag, 18. Mai (nach dem Pfingstmontag) offen (der Wortlaut sagt nicht, ob die Frist rückt). -/

@@ -14,7 +14,9 @@ Zitat (wörtlich, Fassung vom 25. Dezember 2026):
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 im RIS (Suchwort ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zum Burgenland nichts gefunden.
+Abgefragt am 25. Dezember 2026 im RIS (Suchwort ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zu § 19 nichts gefunden.
+Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘: zum Burgenländischen
+Bienenzuchtgesetz nichts gefunden.
 
 **Annahmen (Lesarten):** (1) Die Liste des § 19 ist abschließend; eine Bestimmung außerhalb davon ist nach diesem Gesetz nicht
 strafbar (andere Vorschriften bleiben außer Betracht). (2) ‚Arrest‘ ist die Ersatzstrafe bei Uneinbringlichkeit, keine

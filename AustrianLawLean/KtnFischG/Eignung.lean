@@ -58,6 +58,11 @@ Abfragen am 25. Dezember 2026 (Norm ‚Kärntner FischereiG 2000‘ §§ 26, 29,
 ‚Fischergastkarte‘, ‚Jahresfischerkarte UND Verläßlichkeit‘, ‚Fischerkarte UND Entziehung‘): keine Entscheidung zu den hier
 modellierten Regeln.
 
+**Zu einem anderen Gesetz** (Oö. Jagdgesetz, **Folgerung**, keine Entscheidung zum K-FG): VwGH 23. 10. 2013, 2011/03/0099,
+ECLI:AT:VWGH:2013:2011030099.X06, führt aus, dass dem Oö. Jagdgesetz 1964 nicht unterstellt werden könne, die Nebenstrafe des
+‚dauernden‘ Verlusts der Fähigkeit, eine Jagdkarte zu erlangen, sei einer Tilgung nicht zugänglich; das Gesetz stehe einer
+Tilgung nach fünf Jahren nicht entgegen. Ob die Überlegung auf § 26 Abs 3 lit b und c K-FG zu übertragen ist, ist offen.
+
 ## Befunde
 
 * **Die Abgaben stehen nicht mehr im Gesetz (`abgaben_verordnung`, ausgewiesen):** §§ 28 und 31 nennen 39, 7 und 15 Euro, seit 2024 gelten nach
@@ -83,7 +88,7 @@ Tagen trägt (`Grundlagen.Fristende.endeAvgOderArt5`).
   Fischgewässer im Geltungsbereich voraus.
 * § 26 Abs 1 Lichtbild und Abs 2 Zuständigkeit; Abs 4 (Kenntnisse), die Anerkennung nach Abs 6 und 6a (als Tatsache),
   Abs 7 bis 8b (Verordnung, Fernunterricht), Abs 9 (Gültigkeit mit Abgabennachweis, hier Tatsache).
-* § 28 Abs 2 und 4, § 31 Abs 1 und 3 (Zahlung, Abfuhr), § 30 Abs 3 im Einzelnen (nur als Tatsache `entsprichtAbs3`) und Abs 4, Abs 6 Einziehung von Formularen.
+* § 28 Abs 2 und 4, § 31 Abs 1 und 3 Satz 2 (Schuldner, Abfuhr an das Land), § 30 Abs 3 im Einzelnen (nur als Tatsache `entsprichtAbs3`) und Abs 4, Abs 6 Einziehung von Formularen.
 * Die Tatbestände des § 63 außer den in `Uebertretung` genannten, Verfall (§ 64), Verwaltungsstrafrecht (VStG, etwa
   Verfolgungsverjährung und Strafmündigkeit) und anhängige Verfahren nach Art II LGBl Nr 55/2010.
 -/
@@ -363,34 +368,52 @@ example : gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ true = ne
 
 example : gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false = nein := by decide +kernel
 
-/-- § 30 Abs 1: Darf die Gastkarte weitergegeben werden? Das Gesetz verweist auf die Verweigerungsgründe des § 27 lit a und b
-(Alter und Zustimmung des gesetzlichen Vertreters); nach § 29 Satz 2 kann während einer Entziehung keine gültige Gastkarte
-erworben werden. Ist eine Entziehung eingegeben und der Tag vor dem 23. September 2022 (Fassung nicht verglichen), bleibt die
-Sperre `offen`. -/
-def gastWeitergabeW (geb tag : Datum) (zustimmung : Bool) (e : Entziehung) : Wertung :=
-  und
-    (match erwerbGesperrt e tag with
-      | some true => nein
-      | some false => ja
-      | none => if e = .keine then ja else offen)
-    (nicht (litABVerweigernW geb tag zustimmung))
+/-- §§ 30 Abs 1 und 6, 31 Abs 3: Darf die Gastkarte weitergegeben werden? Das Gesetz verweist auf die Verweigerungsgründe des
+§ 27 lit a und b (Alter und Zustimmung des gesetzlichen Vertreters); nach § 29 Satz 2 kann während einer Entziehung keine
+gültige Gastkarte erworben werden. `untersagt`: Die Bezirksverwaltungsbehörde hat die Weitergabe nach § 30 Abs 6 mit Bescheid
+untersagt und der Zeitraum läuft. `abgabeEntrichtet`: die Fischergastkartenabgabe ist entrichtet, sie ist „vor der Weitergabe“
+zu entrichten (§ 31 Abs 3). Ist eine Entziehung eingegeben und der Tag vor dem 23. September 2022 (Fassung nicht verglichen),
+bleibt die Sperre `offen`. -/
+def gastWeitergabeW (geb tag : Datum) (zustimmung : Bool) (e : Entziehung) (untersagt abgabeEntrichtet : Bool) : Wertung :=
+  und (ofBool (!untersagt && abgabeEntrichtet))
+    (und
+      (match erwerbGesperrt e tag with
+        | some true => nein
+        | some false => ja
+        | none => if e = .keine then ja else offen)
+      (nicht (litABVerweigernW geb tag zustimmung)))
 
-/-- § 30 Abs 1 und § 27 lit a, b: Ohne Entziehung darf die Gastkarte genau dann weitergegeben werden, wenn die Jahreskarte aus
-diesen Gründen nicht zu verweigern wäre. -/
+/-- § 30 Abs 1 und § 27 lit a, b: Ohne Entziehung und Untersagung und mit entrichteter Abgabe darf die Gastkarte genau dann
+weitergegeben werden, wenn die Jahreskarte aus diesen Gründen nicht zu verweigern wäre. -/
 theorem gastWeitergabeW_ja_gdw (geb tag : Datum) (z : Bool) :
-    gastWeitergabeW geb tag z .keine = ja ↔ litABVerweigernW geb tag z = nein := by
+    gastWeitergabeW geb tag z .keine false true = ja ↔ litABVerweigernW geb tag z = nein := by
   by_cases h : Datum.lt tag ⟨2022, 9, 23⟩ = true <;>
-    simp [gastWeitergabeW, erwerbGesperrt, h] <;>
+    simp [gastWeitergabeW, erwerbGesperrt, h, ofBool] <;>
     cases litABVerweigernW geb tag z <;> simp [nicht, und]
 
-example : gastWeitergabeW ⟨2017, 5, 15⟩ ⟨2026, 6, 1⟩ true .keine = nein := by decide
-example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ true .keine = ja := by decide
-example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ false .keine = nein := by decide
-example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false (.bis ⟨2027, 3, 31⟩) = nein := by decide
-example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ true .ohneEnde = nein := by decide
-example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2022, 9, 22⟩ true .ohneEnde = offen := by decide
-example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false .keine = ja :=
+/-- § 30 Abs 6, § 31 Abs 3: Ist die Weitergabe untersagt oder die Abgabe nicht entrichtet, darf nicht weitergegeben werden. -/
+theorem gastWeitergabeW_hindernis (geb tag : Datum) (z : Bool) (e : Entziehung) (u a : Bool) (h : u = true ∨ a = false) :
+    gastWeitergabeW geb tag z e u a = nein := by
+  have hf : (!u && a) = false := by rcases h with h | h <;> simp [h]
+  simp only [gastWeitergabeW, hf, ofBool]
+  cases (match erwerbGesperrt e tag with
+    | some true => nein
+    | some false => ja
+    | none => if e = Entziehung.keine then ja else offen) <;>
+    cases nicht (litABVerweigernW geb tag z) <;> rfl
+
+example : gastWeitergabeW ⟨2017, 5, 15⟩ ⟨2026, 6, 1⟩ true .keine false true = nein := by decide
+example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ true .keine false true = ja := by decide
+example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ false .keine false true = nein := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false (.bis ⟨2027, 3, 31⟩) false true = nein := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ true .ohneEnde false true = nein := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2022, 9, 22⟩ true .ohneEnde false true = offen := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false .keine false true = ja :=
   (gastWeitergabeW_ja_gdw _ _ _).2 (by decide)
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ true .keine true true = nein :=
+  gastWeitergabeW_hindernis _ _ _ _ _ _ (Or.inl rfl)
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ true .keine false false = nein :=
+  gastWeitergabeW_hindernis _ _ _ _ _ _ (Or.inr rfl)
 
 /-- § 30 Abs 6: Ist eine Untersagung von `monate` Monaten zulässig? Sie setzt eine rechtskräftige Bestrafung wegen
 Übertretung der Vorschriften über die Gastkarten voraus und darf drei Jahre nicht übersteigen (sie ist Ermessen, „kann“). -/

@@ -20,7 +20,8 @@ Zitate (wörtlich, Fassung vom 25. Dezember 2026):
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Belegstelle‘ und ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zu
-Oberösterreich nichts gefunden.
+Oberösterreich nichts gefunden. Beim LVwG zusätzlich im Entscheidungstext (25. Dezember 2026, alle Treffer angesehen) nach ‚Bienenstand‘, ‚Bienenzucht‘, ‚Bienenzuchtgesetz‘, ‚Bienenhaltung‘, ‚Bienenwanderung‘, ‚Wanderbienenstand‘, ‚Heimbienenstand‘ und ‚Belegstelle‘: keine Entscheidung zum
+Oö. Bienenzuchtgesetz gefunden.
 
 **Annahmen (Lesarten):** (1) Eine Entfernung genau am Radius liegt im Schutzgebiet. (2) ‚Verbringen‘ und ‚umweiseln‘ sind
 zwei Wege, der Halter wählt. (3) Ob das Ende der Jahresfrist auf einem freien Tag rückt, ist offen; die Frist läuft ab dem Tag,
