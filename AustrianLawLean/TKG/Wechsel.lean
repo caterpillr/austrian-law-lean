@@ -63,14 +63,15 @@ Modell nicht verwendet.
   einen Arbeitstag nach der Vereinbarung zu erfolgen (`aktivierung_hoechstens_ein_arbeitstag`).
 * **Antragsfrist und Rückübertragung greifen ineinander (`nummer_grenztage`):** Wer binnen eines Monats nach Vertragsende die Mitnahme beantragt,
   dessen Nummer wird übertragen; wer das unterlässt, dessen Nummer ist spätestens einen Monat nach
-  Ablauf dieser Frist (also zwei Monate nach Vertragsende) rückzuübertragen
-  (`nummer_grenztage`).
+  Ablauf dieser Frist rückzuübertragen. Fällt das Ende der Antragsfrist auf einen freien Tag, zählt der
+  Monat vom verschobenen Ende an (`nummer_grenztage`).
 * **Der alte Vertrag endet mit der Übertragung (`vertrag_endet_mit_uebertragung`):** Der Vertrag mit
   dem abgebenden Anbieter endet automatisch, es sei denn, der Endnutzer verlangt ausdrücklich die
   Fortsetzung. Die Mindestvertragsdauer (§ 135 TKG, Modul `TKG.Vertrag`) kommt in dieser Regel nicht
   vor; wie sich das zu einer noch laufenden Bindung verhält, sagt der Wortlaut nicht (offen).
 
-**Annahmen:** (1) Zeiten sind Arbeitstage bzw. ganze Monate. (2) Ein Antrag nach Ablauf der
+**Annahmen:** (1) Die Unterbrechung zählt in Arbeitstagen; die Monatsfristen werden aus Daten gerechnet, ein freier
+letzter Tag rückt sie (materielle Frist, `inFrist`). (2) Ein Antrag nach Ablauf der
 Monatsfrist des Abs 4 gilt für Abs 5 als nicht rechtzeitig gestellt (Abs 5 sagt „keinen Antrag“;
 ob ein verspäteter Antrag zählt, ist eine Lehrfrage, keine Rechtsprechung gefunden).
 
@@ -91,8 +92,8 @@ namespace AustrianLawLean.TKG.Wechsel
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
-open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist spaetestens)
 
 /-- § 118 Abs 3 Satz 2 und § 119 Abs 3 Z 4: Der Dienst darf höchstens einen Arbeitstag unterbrochen
     sein. -/
@@ -144,10 +145,23 @@ def schicksal (k : Fristkalender) (ende heute : Datum) (antragAm : Option Datum)
   | .nein, _ => .rueckuebertragung
   | .offen, _ => .offen
 
-/-- § 119 Abs 5 Satz 1: Die Rückübertragung hat „innerhalb von einem Monat nach Ablauf der Frist gemäß Abs. 4“ zu erfolgen; rechtzeitig ist sie
-    also bis zum Ende des zweiten Monats nach Vertragsende (`ende`, ein Monat nach dem Ende der Antragsfrist). -/
+/-- Das Ende der Antragsfrist des § 119 Abs 4 nach der Verschiebung an freien Tagen: frühester und spätester Tag (verschieden nur
+    bei offener Verschiebung, etwa am Karfreitag oder vor 2000). -/
+def antragsfristEnde (k : Fristkalender) (ende : Datum) : Datum × Datum :=
+  let a := ende.plusMonate 1
+  if a.jahr < 2000 then (a, spaetestens a)
+  else
+    let e := Regel.zivilrecht.ende k a.toTag
+    (Datum.ofTag e.frueh, Datum.ofTag e.spaet)
+
+/-- § 119 Abs 5 Satz 1: Die Rückübertragung hat „innerhalb von einem Monat nach Ablauf der Frist gemäß Abs. 4“ zu erfolgen. Der
+    Monat zählt darum vom verschobenen Ende der Antragsfrist (`antragsfristEnde`) an. Ist dieses Ende offen und hängt das Ergebnis
+    davon ab, ist es `offen`. -/
 def rueckuebertragungRechtzeitig (k : Fristkalender) (ende rueckuebertragung : Datum) : Wertung :=
-  inFrist k ((ende.plusMonate 1).plusMonate 1) rueckuebertragung
+  let frist := antragsfristEnde k ende
+  let frueh := inFrist k (frist.1.plusMonate 1) rueckuebertragung
+  let spaet := inFrist k (frist.2.plusMonate 1) rueckuebertragung
+  if frueh = spaet then frueh else .offen
 
 /-! ## Sätze -/
 
@@ -174,14 +188,16 @@ theorem nummernuebertragung_braucht_elektronische_form (z : Bool) :
 
 /-- Grenztage (§ 119 Abs 4 und 5), Vertragsende am 10. März 2027: Antrag am 12. April (der 10. April ist ein Samstag) führt zur Übertragung, am
     13. April zur Rückübertragung; ohne Antrag läuft die Frist am 12. April noch, am 13. April nicht mehr. Die Rückübertragung ist bis 12. Mai
-    rechtzeitig. -/
+    rechtzeitig, weil der Monat ab dem verschobenen Ende (12. April) zählt. Endet die Antragsfrist am Karfreitag (Vertragsende
+    26. Februar 2027), ist die Rückübertragung am 28. April `offen`. -/
 theorem nummer_grenztage :
     schicksal argKalender ⟨2027, 3, 10⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 4, 12⟩) = .uebertragungDurchzufuehren ∧
     schicksal argKalender ⟨2027, 3, 10⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 4, 13⟩) = .rueckuebertragung ∧
     schicksal argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ none = .nochOffen ∧
     schicksal argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ none = .rueckuebertragung ∧
-    rueckuebertragungRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ = .ja ∧
-    rueckuebertragungRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 5, 11⟩ = .nein := by
+    rueckuebertragungRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 5, 12⟩ = .ja ∧
+    rueckuebertragungRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 5, 13⟩ = .nein ∧
+    rueckuebertragungRechtzeitig argKalender ⟨2027, 2, 26⟩ ⟨2027, 4, 28⟩ = .offen := by
   decide +kernel
 
 /-- Wer verzichtet, hat keinen Anspruch auf Mitnahme (§ 119 Abs 4 letzter Halbsatz); ohne Verzicht gilt die Antragsfrist. -/

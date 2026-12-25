@@ -89,12 +89,12 @@ Abfrage: `ris.py judikatur "ABGB §1175" --gericht Justiz` (4. Dezember 2026). Z
   außergewöhnlichen Geschäft hilft weder ein fehlender Widerspruch noch Gefahr im Verzug; es braucht alle
   Gesellschafter. Ein gewöhnliches Geschäft stoppt der Widerspruch eines geschäftsführenden
   Gesellschafters (`widerspruch_stoppt_gewoehnliches`).
-* **Fünf Jahre Nachhaftung (`nachhaftung_endet`, `nachhaftung_monoton`):** Wer ausscheidet und nicht aus der
-  Haftung entlassen wird, haftet nur für die binnen fünf Jahren (im Modell 60 Monate) fälligen
-  Schulden. Je später die Schuld fällig wird, desto weniger haftet er, nie mehr.
+* **Fünf Jahre Nachhaftung (`nachhaftung_endet`, `nachhaftung_grenztage`):** Wer ausscheidet und nicht aus der
+  Haftung entlassen wird, haftet nur für die Schulden, die bis zum fünften Jahrestag des Ausscheidens fällig
+  werden; am Tag danach nicht mehr.
 
-**Annahmen:** (1) Fristen in ganzen Monaten; „innerhalb von fünf Jahren“ heißt „höchstens 60 Monate nach
-dem Ausscheiden“. (2) Die Tatbestandsmerkmale des § 1175 Abs 1 sind Parameter; ihre Würdigung im Einzelfall
+**Annahmen:** (1) „innerhalb von fünf Jahren“ endet am Tag, der dem Tag des Ausscheidens fünf Jahre später nach
+Benennung entspricht (§ 902 Abs 2 ABGB); die Fälligkeit ist keine Handlung, ein freier Tag verschiebt nichts. (2) Die Tatbestandsmerkmale des § 1175 Abs 1 sind Parameter; ihre Würdigung im Einzelfall
 bleibt dem Aufrufer (OGH RS0110698).
 
 ## Nicht modelliert
@@ -112,7 +112,7 @@ bleibt dem Aufrufer (OGH RS0110698).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1175, 1176, 1189 bis 1191, 1197, 1199, 1202 ABGB, OGH RS0022210, RS0014571 | `ohne_vertrag_keine_gesbr`, `gesbr_nie_rechtsfaehig`, `ausserordentlich_braucht_einstimmigkeit`, `nachhaftung_monoton`
+-- Modultabelle: §§ 1175, 1176, 1189 bis 1191, 1197, 1199, 1202 ABGB, OGH RS0022210, RS0014571 | `ohne_vertrag_keine_gesbr`, `gesbr_nie_rechtsfaehig`, `ausserordentlich_braucht_einstimmigkeit`, `nachhaftung_grenztage`
 
 namespace AustrianLawLean.ABGB.Gesellschaft
 

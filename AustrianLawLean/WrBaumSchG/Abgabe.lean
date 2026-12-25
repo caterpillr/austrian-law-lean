@@ -199,7 +199,7 @@ inductive Erstattung where
 /-- Die freien Tage des § 108 Abs 3 BAO ab dem Tag `t` (zwei Wochen) als Kalender für `BAO.Fristen`. -/
 def baoKalender (t : AVG.Fristen.Tag) : AVG.Fristen.Kalender :=
   { freieTage := ((List.range 15).map (t + ·)).filter
-      (Grundlagen.Fristende.Regel.avg33.frei Grundlagen.Fristende.argKalender true) }
+      (Grundlagen.Fristende.Regel.bao108.frei Grundlagen.Fristende.argKalender true) }
 
 /-- § 9 Abs 5 mit § 108 Abs 3 BAO (Annahme im Kopf): `verzichtAm` ist der Tag des Verzichts, `geltend` der maßgebende Tag der
     Geltendmachung. Fällt der 31. Dezember des Folgejahres auf einen freien Tag, ist der nächste Werktag der letzte Tag. Eine

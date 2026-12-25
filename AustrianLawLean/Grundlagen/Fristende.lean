@@ -179,12 +179,12 @@ entnehmen. Ob die Notifikation für den Karfreitag weiter gilt, ist **offen** (I
 
 **Modell:** `Fristkalender.karfreitagNotifiziert` ist eine `Wertung` mit der Voreinstellung `offen`. Ein Fristende, das auf einen Karfreitag
 fällt, ist bei `Regel.art5` dann `Ende.offen` (frühestens der Karfreitag selbst, spätestens der Werktag nach Ostermontag), sonst `Ende.am`
-(`ende_offen_nur_am_karfreitag`, `karfreitag_ende_beispiele`). Für `Regel.avg33` und `Regel.zpo126` steht der Karfreitag im Wortlaut und ist nie offen.
+(`ende_offen_nur_am_karfreitag`, `karfreitag_ende_beispiele`). Für `Regel.avg33`, `Regel.bao108` und `Regel.zpo126` steht der Karfreitag im Wortlaut und ist nie offen.
 
 ## Befunde
 
-* **Fünf Regeln, ein Kalender (`Regel`, `Fristkalender`):** `keine` (keine Verschiebung: Abbedingung oder gesetzliche Abweichung), `abgb903` (Sonntag, anerkannter Feiertag), `art5` (dazu Samstag und der
-  notifizierte Karfreitag), `avg33` (Samstag, Sonntag, Feiertag, Karfreitag, seit 1. März 2013 auch der 24. Dezember) und `zpo126` (wie `avg33` ohne 24. Dezember; die
+* **Sechs Regeln, ein Kalender (`Regel`, `Fristkalender`):** `keine` (keine Verschiebung: Abbedingung oder gesetzliche Abweichung), `abgb903` (Sonntag, anerkannter Feiertag), `art5` (dazu Samstag und der
+  notifizierte Karfreitag), `avg33` (Samstag, Sonntag, Feiertag, Karfreitag, seit 1. März 2013 auch der 24. Dezember), `bao108` (§ 108 Abs 3 BAO: wie `avg33`, der 24. Dezember aber ohne Stichtag, `heiligabend_bao108_ohne_stichtag`) und `zpo126` (wie `avg33` ohne 24. Dezember; die
   Regel, die `GlBG.Fristen` schon führte). Die Menge der freien Tage wird nach der Reihe größer
   (`ende_keine_le_abgb903`, `ende_abgb903_le_art5`, `ende_art5_le_avg33`): Kein Fristende rückt unter § 903 Satz 3 weniger weit als ohne Verschiebung, keines unter Art 5 weniger weit als unter § 903 Satz 3, und keines unter
   § 33 Abs 2 AVG weniger weit als unter Art 5.
@@ -192,7 +192,8 @@ fällt, ist bei `Regel.art5` dann `Ende.offen` (frühestens der Karfreitag selbs
   Fassung BGBl. I Nr. 33/2013 „mit Ablauf des Monats der Kundmachung dieses Bundesgesetzes“ in Kraft (Kundmachung 13. Februar 2013, `NOR40148217`).
   Davor nannte § 33 Abs 2 „Samstag, Sonntag, gesetzlichen Feiertag oder den Karfreitag“ (`NOR12063020`, `NOR40050265`, `NOR40095824`). Maßgebend ist im
   Modell der geprüfte Tag selbst, nicht das Ereignis, das die Frist auslöst: Eine eigene Übergangsregel für laufende Fristen nennt § 82 Abs 20 nicht
-  (Annahme). Bis 2012 bleibt ein Fristende am 24. Dezember daher dort.
+  (Annahme). Bis 2012 bleibt ein Fristende am 24. Dezember daher dort. Für Fristen der BAO gilt das nicht: § 108 Abs 3 BAO nennt den 24. Dezember
+  schon in der Fassung ab 19. April 1980 (`NOR12043881`), siehe `Regel.bao108`.
 * **Fristfunktion (`Fristfunktion.ende`, `fristfunktion_beispiele`):** Der Aufrufer sagt, ob bis zum Ende eine **Handlung** vorzunehmen ist (Verjährung, Klage, Zugang einer Erklärung, Zahlung: das Ende rückt nach der gewählten Regel,
   im Zivilrecht `Regel.zivilrecht`), ob nur der **Zeitablauf** wirkt (das Ende rückt nicht: `zeitablauf_ende`) oder ob die Frist **zurückberechnet** ist („mindestens … vor“: `rueckwaerts`). Rückwärts ist das Ende offen zwischen dem
   rechnerischen Ende und dem **vorangehenden** Werktag; der nächste Werktag ist keine Lesart des Modells (per Konstruktion, `rueckwaerts_spaet` ist nur die ausgewiesene Entfaltung; den Beleg liefern 10 ObS 90/20p und Art 1 Abs 1 letzter Satz EuFrÜb; `rueckwaerts_nie_spaeter`): Wer nach dem rechnerischen Ende handelt, ist verspätet
@@ -230,7 +231,7 @@ Frist („spätestens zum 30. Juni“) wird wie eine Handlungsfrist gerechnet: R
 (8) ‚Werktag‘ der Rückwärtsrechnung ist wie in § 903 Satz 3 ABGB jeder Tag außer Sonntag und anerkanntem Feiertag (der Samstag zählt mit; ohne den Karfreitag). 10 ObS 90/20p entscheidet die
 Samstagsfrage nicht; beide Lesarten (spiegelbildliches § 903, ohne Wirkung des freien Tages) lassen aber ein Ende am Samstag auf dem Samstag, darum liefert das Modell dort `Ende.am` (`samstag_rueckwaerts`). Eine dritte Lesart, die den Samstag
 rückwärts wie nach Art 5 als frei behandelt (Ende am Freitag), setzt Art 5 rückwärts voraus und ist wegen Art 1 Abs 1 letzter Satz (RS0116194) keine Lesart des Modells. Die Wahl der Fristfunktion (Handlung, Zeitablauf, rückwärts) und der Regel
-(Abbedingung, gesetzliche Abweichung) trifft der Aufrufer nach der Art der Frist; die Grundlage rät sie nicht. (9) Bei Verfahrensfristen und Fristen des Verwaltungsrechts wählt der Aufrufer `avg33`, `zpo126` oder `art5` (VwGH 95/18/0786).
+(Abbedingung, gesetzliche Abweichung) trifft der Aufrufer nach der Art der Frist; die Grundlage rät sie nicht. (9) Bei Verfahrensfristen und Fristen des Verwaltungsrechts wählt der Aufrufer `avg33`, `bao108` (BAO und FinStrG), `zpo126` oder `art5` (VwGH 95/18/0786).
 (10) Ob ein ‚Rückblickfenster‘ (zum Beispiel „innerhalb von 24 Monaten vor“, „höchstens neun Monate vor“, „letzten drei Monate vor“) und die Einreichung von Rechnungslegungsunterlagen an der Verjährungs- und Handlungsfristlinie hängen, ist eine Analogie zu den
 privatrechtlichen Handlungs- und Rückwärtsfristen: 10 ObS 90/20p betraf eine Erklärungsfrist (§ 5a Abs 2 KBGG), keine Rechnungslegungsfrist; die Fachmodule weisen sie bei ihren Fristen aus.
 
@@ -260,7 +261,7 @@ und `endeAvgOderArt5` mit `argKalender .ja` statt `.offen` (`Regel.avg33` kennt 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fristende an einem freien Tag: Art 5 EuFrÜb, § 903 Satz 3 ABGB, § 33 Abs 2 AVG, § 126 ZPO in einer Regel; Fristfunktion (Handlung, Zeitablauf, rückwärts); Karfreitag als offene Wertung | `ende_keine_le_abgb903`, `samstag_rueckwaerts`, `rueckwaerts_nach_rechnerisch_verspaetet`, `fristfunktion_beispiele`, `ende_abgb903_le_art5`, `ende_art5_le_avg33`, `ende_mono`, `verschiebe_idempotent`, `ende_monoton`, `ende_exakt`, `rechtzeitig_monoton`, `rechtzeitig_exakt`, `ende_beispiele_dezember_2026`, `karfreitag_ende_beispiele`, `samstag_regeln_unterscheiden`
+-- Modultabelle: Fristende an einem freien Tag: Art 5 EuFrÜb, § 903 Satz 3 ABGB, § 33 Abs 2 AVG, § 108 Abs 3 BAO, § 126 ZPO in einer Regel; Fristfunktion (Handlung, Zeitablauf, rückwärts); Karfreitag als offene Wertung | `ende_keine_le_abgb903`, `samstag_rueckwaerts`, `rueckwaerts_nach_rechnerisch_verspaetet`, `fristfunktion_beispiele`, `ende_abgb903_le_art5`, `ende_art5_le_avg33`, `heiligabend_bao108_ohne_stichtag`, `ende_mono`, `verschiebe_idempotent`, `ende_monoton`, `ende_exakt`, `rechtzeitig_monoton`, `rechtzeitig_exakt`, `ende_beispiele_dezember_2026`, `karfreitag_ende_beispiele`, `samstag_regeln_unterscheiden`
 
 namespace AustrianLawLean.Grundlagen.Fristende
 
@@ -316,6 +317,9 @@ inductive Regel where
   /-- § 33 Abs 2 AVG: Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag oder 24. Dezember; der 24. Dezember erst seit 1. März 2013
       (`heiligabendAvgFreiAb`). -/
   | avg33
+  /-- § 108 Abs 3 BAO (auch für Fristen nach § 56 Abs 2 FinStrG): Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag oder 24. Dezember. Anders
+      als § 33 Abs 2 AVG kennt die BAO den 24. Dezember ohne Stichtag: Die Fassung ab 19. April 1980 (`NOR12043881`) nennt ihn schon. -/
+  | bao108
   /-- § 126 Abs 2 ZPO: Samstag, Sonntag, Feiertag oder Karfreitag (anders als § 33 Abs 2 AVG nicht der 24. Dezember). -/
   | zpo126
   deriving DecidableEq, Repr
@@ -333,6 +337,8 @@ def Regel.frei (r : Regel) (k : Fristkalender) (karfreitagFrei : Bool) (t : Tag)
   | .art5 => decide (5 ≤ wtNr t) || anerkannterFeiertag k t || (istKarfreitag t && karfreitagFrei)
   | .avg33 => decide (5 ≤ wtNr t) || anerkannterFeiertag k t || istKarfreitag t || (k.freieTage.contains t && !istHeiligerAbend t)
       || (istHeiligerAbend t && decide (heiligabendAvgFreiAb ≤ t))
+  | .bao108 => decide (5 ≤ wtNr t) || anerkannterFeiertag k t || istKarfreitag t || (k.freieTage.contains t && !istHeiligerAbend t)
+      || istHeiligerAbend t
   | .zpo126 => decide (5 ≤ wtNr t) || k.feiertagPraedikat t || (k.freieTage.contains t && !istHeiligerAbend t) || istKarfreitag t
 
 /-- Der nächste Tag ab `t` (einschließlich), für den `fr` nicht gilt; höchstens `n` Schritte (Termination). -/
@@ -472,6 +478,11 @@ def argKalender (w : Wertung := .offen) : Fristkalender :=
 def fristendeAvg33 (rechnerisch : Datum) : Datum :=
   Datum.ofTag (Regel.avg33.verschiebe (argKalender .offen) true rechnerisch.toTag)
 
+/-- Das nach § 108 Abs 3 BAO verschobene Ende einer Frist: fällt der rechnerische letzte Tag auf einen Samstag, Sonntag, Feiertag (ARG), Karfreitag
+    oder 24. Dezember, endet die Frist am nächsten Werktag (`Regel.bao108`). Für Fristen der BAO und die Fristen nach § 56 Abs 2 FinStrG. -/
+def fristendeBao108 (rechnerisch : Datum) : Datum :=
+  Datum.ofTag (Regel.bao108.verschiebe (argKalender .offen) true rechnerisch.toTag)
+
 /-- Das Fristende, wenn offen ist, ob § 33 Abs 2 AVG (Verfahrensfrist) oder Art 5 EuFrÜb (materiellrechtliche Frist, VwGH 95/18/0786) gilt: der frühere
     Tag ist das Ende nach der strengeren der beiden Regeln, der spätere das nach der großzügigeren. Die Regeln gehen am 24. Dezember (nur `avg33` rückt, seit 1. März 2013)
     und am Karfreitag (unter `art5` offen) auseinander. -/
@@ -489,6 +500,26 @@ def rechtzeitigAvgOderArt5 (rechnerisch tag : Datum) : Wertung :=
     oder nicht (Lesart ohne Verschiebung, etwa bei einer Höchstfrist der Behörde): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
 def rechtzeitigMitOderOhneVerschiebung (rechnerisch tag : Datum) : Wertung :=
   (Ende.aus rechnerisch.toTag (fristendeAvg33 rechnerisch).toTag).rechtzeitig tag.toTag
+
+/-- Wie `rechtzeitigMitOderOhneVerschiebung`, mit § 108 Abs 3 BAO statt § 33 Abs 2 AVG. -/
+def rechtzeitigMitOderOhneVerschiebungBao (rechnerisch tag : Datum) : Wertung :=
+  (Ende.aus rechnerisch.toTag (fristendeBao108 rechnerisch).toTag).rechtzeitig tag.toTag
+
+/-- § 108 Abs 3 BAO: Der 24. Dezember ist in jedem Jahr frei, auch vor 2013 (anders als bei § 33 Abs 2 AVG, `heiligabend_avg33_stichtag`):
+    14 Tage nach dem 10. Dezember 2012 enden am 27. Dezember 2012. -/
+theorem heiligabend_bao108_ohne_stichtag :
+    fristendeBao108 ⟨2012, 12, 24⟩ = ⟨2012, 12, 27⟩ ∧
+    fristendeBao108 (Datum.plusTage ⟨2012, 12, 10⟩ 14) = ⟨2012, 12, 27⟩ ∧
+    fristendeAvg33 (Datum.plusTage ⟨2012, 12, 10⟩ 14) = ⟨2012, 12, 24⟩ ∧
+    fristendeBao108 ⟨2013, 12, 24⟩ = ⟨2013, 12, 27⟩ ∧
+    fristendeBao108 ⟨2012, 12, 21⟩ = ⟨2012, 12, 21⟩ ∧
+    rechtzeitigMitOderOhneVerschiebungBao ⟨2012, 12, 24⟩ ⟨2012, 12, 24⟩ = .ja ∧
+    rechtzeitigMitOderOhneVerschiebungBao ⟨2012, 12, 24⟩ ⟨2012, 12, 27⟩ = .offen ∧
+    rechtzeitigMitOderOhneVerschiebungBao ⟨2012, 12, 24⟩ ⟨2012, 12, 28⟩ = .nein ∧
+    fristendeBao108 ⟨2027, 3, 6⟩ = ⟨2027, 3, 8⟩ ∧
+    (let d := AustrianLawLean.AVG.Fristen.tagNr 2027 3 3
+     Regel.bao108.frei ({ freieTage := [d], keineFeiertage := [d] } : Fristkalender) true d = true) := by
+  decide +kernel
 
 /-! ## Sätze: Verschieben -/
 
@@ -1444,6 +1475,20 @@ private theorem frei_kalender2026_eq_argKalender (r : Regel) (w : Wertung) (kf :
       exact Bool.or_eq_true _ _ |>.mp (List.all_eq_true.mp hW.2.2.1 t hmem)
     simp only [Regel.frei, anerkannterFeiertag, kalender2026Mit, argKalender, List.contains_nil, Bool.false_and,
       Bool.or_false, Bool.false_or, hF, hh, decide_true, Bool.and_true]
+    cases h3 : AVG.Fristen.kalender2026.freieTage.contains t <;>
+      cases h4 : AVG.Fristen.kalender2026.keineFeiertage.contains t <;>
+      cases h5 : istKarfreitag t <;> cases h6 : istHeiligerAbend t <;> simp_all
+  | bao108 =>
+    have hsonder : AVG.Fristen.kalender2026.keineFeiertage.contains t = true →
+        istKarfreitag t = true ∨ istHeiligerAbend t = true := by
+      intro hc
+      have hmem : t ∈ AVG.Fristen.kalender2026.keineFeiertage := by
+        have ⟨x, hx, heq⟩ := List.contains_iff_exists_mem_beq.mp hc
+        have hxt : t = x := beq_iff_eq.mp heq
+        rwa [hxt]
+      exact Bool.or_eq_true _ _ |>.mp (List.all_eq_true.mp hW.2.2.1 t hmem)
+    simp only [Regel.frei, anerkannterFeiertag, kalender2026Mit, argKalender, List.contains_nil, Bool.false_and,
+      Bool.or_false, Bool.false_or, hF]
     cases h3 : AVG.Fristen.kalender2026.freieTage.contains t <;>
       cases h4 : AVG.Fristen.kalender2026.keineFeiertage.contains t <;>
       cases h5 : istKarfreitag t <;> cases h6 : istHeiligerAbend t <;> simp_all

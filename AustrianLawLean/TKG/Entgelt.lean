@@ -83,14 +83,14 @@ braucht eine Vertragsgrundlage (Parameter `vertragsgrundlage` in `sperreZulaessi
 * **Bearbeitungsentgelt nur bei gänzlicher Sperre (`bearbeitungsentgelt_nur_gaenzlich`):** Bei
   teilweiser Unterbrechung darf kein gesondertes Entgelt vereinbart werden.
 * **Einspruch schiebt die Fälligkeit nur teilweise auf (`faellig_nie_ueber_bestritten`,
-  `aufschub_endet_ohne_antrag`):** Der Anbieter kann trotz Einspruch höchstens den Durchschnitt der
+  `aufschub_grenztage`):** Der Anbieter kann trotz Einspruch höchstens den Durchschnitt der
   letzten drei Abrechnungsperioden sofort fällig stellen, nie mehr als den bestrittenen Betrag. Der
   Aufschub endet, wenn nicht binnen drei Monaten ab Antwort ein Schlichtungsantrag nach § 205 Abs 1
   gestellt wird.
 * **Sperre für Drittanbieter nach zwei bestrittenen Rechnungen (`drittanbietersperre_zwei_perioden`).**
 
-**Annahmen:** (1) Fristen werden in ganzen Tagen (Mahnung) bzw. ganzen Monaten (Antrag, Aufschub)
-gezählt. (2) Der bestrittene Betrag ist die ganze Rechnung; unbestrittene Teile sind fällig und werden
+**Annahmen:** (1) Die Mahnfrist wird in ganzen Tagen gezählt, die Fristen für Antrag und Aufschub (je drei Monate)
+aus Daten; ob sie an einem freien Tag rücken, sagt das Gesetz nicht (`offen` bis zum spätesten Ende). (2) Der bestrittene Betrag ist die ganze Rechnung; unbestrittene Teile sind fällig und werden
 nicht modelliert. (3) Der Durchschnitt der letzten drei Abrechnungsperioden ist ein Parameter in Cent.
 
 ## Nicht modelliert
@@ -105,7 +105,7 @@ nicht modelliert. (3) Der Durchschnitt der letzten drei Abrechnungsperioden ist 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 138, 142, 143, 145 TKG 2021 (Rechnung, Einspruch, Zahlungsverzug, Sperre); Vergleich mit § 34 ElWG, OGH RS0123618 (Vorgänger, Analogie) | `tkg_eine_mahnung_elwg_zwei`, `notruf_nie_gesperrt`, `faellig_nie_ueber_bestritten`, `aufschub_endet_ohne_antrag`
+-- Modultabelle: §§ 138, 142, 143, 145 TKG 2021 (Rechnung, Einspruch, Zahlungsverzug, Sperre); Vergleich mit § 34 ElWG, OGH RS0123618 (Vorgänger, Analogie) | `tkg_eine_mahnung_elwg_zwei`, `notruf_nie_gesperrt`, `faellig_nie_ueber_bestritten`, `aufschub_grenztage`
 
 namespace AustrianLawLean.TKG.Entgelt
 

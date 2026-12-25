@@ -139,14 +139,14 @@ theorem lena_nach_anzeige :
     haftung { lena with zustimmung := true } = .autorisiert := by
   decide
 
-/-- Teil 6: Hat die Bank die Angaben mitgeteilt, kann Lena die Berichtigung 13 Monate nach der
-    Belastung (Monat 0) noch verlangen, im Monat 14 nicht mehr. Sie ist Verbraucherin, also bleibt es
+/-- Teil 6: Hat die Bank die Angaben mitgeteilt und wurde am 4. Jänner 2027 abgebucht, kann Lena die Berichtigung bis
+    4. Februar 2028 verlangen, am 5. Februar nicht mehr. Sie ist Verbraucherin, also bleibt es
     bei der gesetzlichen Frist, auch wenn die AGB eine kürzere nennen. -/
 theorem lena_ruege :
     ruegefristMonate true (some 6) = 13 ∧
-    ruegeVersaeumt true (ruegefristMonate true (some 6)) 0 13 = false ∧
-    ruegeVersaeumt true (ruegefristMonate true (some 6)) 0 14 = true := by
-  decide
+    ruegeVersaeumt true (ruegefristMonate true (some 6)) ⟨2027, 1, 4⟩ ⟨2028, 2, 4⟩ = .nein ∧
+    ruegeVersaeumt true (ruegefristMonate true (some 6)) ⟨2027, 1, 4⟩ ⟨2028, 2, 5⟩ = .ja := by
+  decide +kernel
 
 /-- Teil 7: Für den Täter nur als Annahme: Bei Betrug (§ 146 StGB) mit 4 800 Euro Schaden bis zu
     sechs Monate; ab 5 000,01 Euro bis zu drei Jahre (§ 147); mit ausgespähten Daten eines unbaren

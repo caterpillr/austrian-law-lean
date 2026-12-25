@@ -37,6 +37,7 @@ Abfrage am 25. 12. 2026, Justiz: `ris.py judikatur "MRG § 24"`, 40 Treffer, die
 
 Zu § 21 Abs 3 bis 5, Abfrage am 25. 12. 2026, Justiz: `ris.py judikatur "MRG § 21"`, 115 Treffer, die Rechtssätze der ersten 100 gelesen; die Entscheidungstexte zu RS0070107 (5Ob43/91) und RS0108925 (5Ob419/97x) und 5Ob75/24a im Volltext. Nicht abgefragt: VwGH und VfGH.
 * **OGH RS0070107** (Pauschalraten sind keine Akontozahlungen: Schuldner oder Gläubiger von Fehlbetrag und Überschuss ist, wer zum zweiten Zinstermin nach der Abrechnung Mieter ist) und **RS0069893** (ebenso für den Fehlbetrag).
+* **OGH RS0070049** (ECLI:AT:OGH0002:1991:RS0070049, 5Ob101/91): »Unter "Geltendmachung" von Bewirtschaftungskosten ist deren Bekanntgabe und Nachweis zu verstehen. Im Falle der Einzelvorschreibung hat dies durch die in § 21 Abs 4 MRG näher beschriebene Vorlage der einzelnen Rechnungsbelege zu geschehen, im Falle der Pauschalvorschreibung dadurch, daß der Vermieter bis zum 30.06. die das vorausgegangene Kalenderjahr umfassende Abrechnung beim Hausbesorger oder an einer sonst geeigneten Stelle im Haus zur Einsicht durch die Hauptmieter auflegt und den Hauptmietern in geeigneter Weise Einsicht in die Belege gewährt.«
 * **OGH RS0112097** und **RS0108925** (bei der Jahrespauschalverrechnung hat der Vermieter ein Jahr ab Ende des Jahres der Fälligkeit, die Kosten durch Legung oder Ergänzung der Abrechnung geltend zu machen).
 * **OGH RS0107090** (ohne Pauschale läuft die Präklusivfrist ab Fälligkeit gegenüber dem Vermieter; was nicht rechtzeitig unter Vorlage der Rechnungen fällig gestellt wird, kann nicht mehr verlangt werden).
 * **OGH RS0070085** (nach Ablauf der Abrechnungsfrist schuldet der Mieter nicht entrichtete Pauschalraten nicht mehr, nur die tatsächlichen Kosten); hier nicht gerechnet.
@@ -47,6 +48,8 @@ Zu § 21 Abs 3 bis 5, Abfrage am 25. 12. 2026, Justiz: `ris.py judikatur "MRG §
 
 Der Wortlaut des Abs 1 verweist nur auf die Grundsätze des § 17, dessen Abs 1 alle vermieteten, vom Vermieter benützten oder trotz Vermietbarkeit nicht vermieteten Gegenstände zählt. RS0143705 beschränkt die Gesamtfläche auf die Gegenstände mit objektiver Nutzungsmöglichkeit. Das Modell verlangt die Gesamtfläche als Eingabe; sie ist nach RS0143705 zu bilden.
 
+RS0070049 nennt für die Geltendmachung mit Pauschale die Auflage »bis zum 30.06.«, RS0108925 lässt die Legung oder Ergänzung der Abrechnung binnen der Jahresfrist genügen. Das Modell rechnet die Frist mit dem Ende des Folgejahres (RS0108925) und verlangt wie RS0070049 Auflage und Belegeinsicht.
+
 ## Befunde
 
 * **§ 24 gilt nur, wenn das MRG voll anwendbar ist; sonst gibt das Modell keinen Anteil an (`ausserhalb_vollanwendung_kein_anteil`).**
@@ -54,12 +57,14 @@ Der Wortlaut des Abs 1 verweist nur auf die Grundsätze des § 17, dessen Abs 1 
 * **§ 24 Abs 3: Die Jahrespauschale darf die Kosten des Vorjahres nur bei einer zwischenzeitlichen Erhöhung und höchstens um 10 vH übersteigen; abzurechnen ist bis 30. Juni des Folgejahres (`pauschale_hoechstens_zehn_prozent`, `anlagen_abrechnung_grenzen`).**
 * **§ 24 Abs 2: Grünanlagen und Anlagen, die allen Mietern zur Verfügung stehen, gehören auch ohne eigene Vereinbarung dazu (`fuer_alle_ohne_vereinbarung`).**
 * **§ 21 Abs 3 und 4: Die Jahresfrist läuft mit Pauschale ab Ende des Fälligkeitsjahres, ohne Pauschale ab der Fälligkeit selbst (`praeklusion_grenztage`).**
+* **RS0070049: Die Abrechnung bloß zu schreiben macht die Kosten nicht geltend; sie muss aufliegen und die Belege müssen einsehbar sein (`praeklusion_grenztage`).**
+* **Verfallene Kosten ergeben nie einen Fehlbetrag, und der Vermieter kann sie auch nicht mehr einzeln fällig stellen (`verfallene_kosten_kein_fehlbetrag`, `einzelverrechnung_grenztage`).**
 * **§ 21 Abs 3: Fehlbetrag und Überschuss treffen, wer am übernächsten Zinstermin nach der Abrechnung Mieter ist (`saldo_termin_beispiel`, `saldo_mieterwechsel`).**
 * **§ 21 Abs 4: Ohne Pauschale wird der Anteil frühestens am 1. eines Monats fällig, der mindestens drei Tage nach dem Nachweis liegt (`einzelverrechnung_grenztage`).**
 * **§ 21 Abs 5: Das Gericht verhält den Vermieter erst, wenn die Abrechnungsfrist abgelaufen ist und ein Hauptmieter es beantragt (`erzwingbar_grenzen`).**
 * **§ 24 Abs 2a: Zuordenbare Energiekosten dürfen pauschal eingehoben werden (`muenzautomat_zulaessig`).**
 
-**Annahmen:** (1) Ob die Anlage der gemeinsamen Benützung dient und jedem Mieter rechtlich freisteht, sind Eingaben. (2) Die Gesamtfläche wird als Eingabe vorgegeben. (3) Der Anteil wird auf den Cent abgerundet. (4) Die Jahrespauschale ist die Summe der gleichbleibenden Teilbeträge eines Kalenderjahres. (5) Der 30. Juni ist das Ende einer Frist, in der eine Handlung vorzunehmen ist; ein freier Tag rückt es nach der Regel `r` (Lesart wie bei `KlGG.Pachtzins`). (6) „Wenigstens drei Tage vorher“ heißt: zwischen Nachweis und Fälligkeitstag liegen mindestens drei Kalendertage Abstand (Nachweis am 28. April genügt für den 1. Mai). (7) Die Jahresfrist ist eine materielle Frist; ein freier letzter Tag rückt sie auf den nächsten Werktag.
+**Annahmen:** (1) Ob die Anlage der gemeinsamen Benützung dient und jedem Mieter rechtlich freisteht, sind Eingaben. (2) Die Gesamtfläche wird als Eingabe vorgegeben. (3) Der Anteil wird auf den Cent abgerundet. (4) Die Jahrespauschale ist die Summe der gleichbleibenden Teilbeträge eines Kalenderjahres. (5) Der 30. Juni ist das Ende einer Frist, in der eine Handlung vorzunehmen ist; ein freier Tag rückt es nach der Regel `r` (Lesart wie bei `KlGG.Pachtzins`). (6) „Wenigstens drei Tage vorher“ heißt: zwischen Nachweis und Fälligkeitstag liegen mindestens drei Kalendertage Abstand (Nachweis am 28. April genügt für den 1. Mai). (7) Die Jahresfrist ist eine materielle Frist; ein freier letzter Tag rückt sie auf den nächsten Werktag. (8) `saldo` rechnet mit den rechtzeitig geltend gemachten Kosten; was verfallen ist, gibt `anrechenbareKosten` mit 0 an.
 
 ## Nicht modelliert
 
@@ -71,7 +76,7 @@ Der Wortlaut des Abs 1 verweist nur auf die Grundsätze des § 17, dessen Abs 1 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 24 und § 21 Abs 3 bis 5 MRG (Gemeinschaftsanlagen, Betriebskostenabrechnung, Präklusion), OGH RS0070107, RS0108925, RS0143705 | `ausserhalb_vollanwendung_kein_anteil`, `aufzug_beispiel`, `praeklusion_grenztage`, `saldo_mieterwechsel`, `einzelverrechnung_grenztage`
+-- Modultabelle: § 24 und § 21 Abs 3 bis 5 MRG (Gemeinschaftsanlagen, Betriebskostenabrechnung, Präklusion), OGH RS0070107, RS0108925, RS0143705 | `ausserhalb_vollanwendung_kein_anteil`, `aufzug_beispiel`, `praeklusion_grenztage`, `verfallene_kosten_kein_fehlbetrag`, `saldo_mieterwechsel`, `einzelverrechnung_grenztage`
 
 namespace AustrianLawLean.MRG.Gemeinschaftsanlagen
 
@@ -205,15 +210,18 @@ theorem erzwingbar_grenzen :
 
 /-- § 21 Abs 3 Satz 4: Macht der Vermieter Kosten, die ihm gegenüber an `faellig` fällig wurden, mit der am `geltend`
     gelegten Abrechnung rechtzeitig geltend? Bei Jahrespauschalverrechnung läuft die Jahresfrist ab dem Ende des
-    Kalenderjahres der Fälligkeit (RS0108925). Außerhalb der Vollanwendung `offen`.
+    Kalenderjahres der Fälligkeit (RS0108925). Geltend gemacht ist nur, was aufliegt und zu dem die Belege einsehbar
+    sind (RS0070049; `gelegtUndAufgelegt` und `einsichtGewaehrt` wie bei `abrechnungErzwingbar`). Außerhalb der
+    Vollanwendung `offen`.
     * @key 10002531/p21/abs3/satz4 -/
-def geltendMitPauschale (bereich : Bereich) (faellig geltend : Datum)
+def geltendMitPauschale (bereich : Bereich) (faellig geltend : Datum) (gelegtUndAufgelegt einsichtGewaehrt : Wertung)
     (k : Fristende.Fristkalender := Fristende.argKalender) : Wertung :=
   if gilt bereich .gemeinschaftsanlagen24 != some true then .offen
-  else inFrist k ⟨faellig.jahr + 1, 12, 31⟩ geltend
+  else Wertung.und (inFrist k ⟨faellig.jahr + 1, 12, 31⟩ geltend) (Wertung.und gelegtUndAufgelegt einsichtGewaehrt)
 
 /-- § 21 Abs 4 Satz 3: Ohne Jahrespauschale verfallen Kosten, deren Fälligkeit vor mehr als einem Jahr eingetreten ist
-    (RS0107090). Außerhalb der Vollanwendung `offen`.
+    (RS0107090). `geltend` ist der Tag, an dem die Höhe unter Vorlage der Rechnungsbelege nachgewiesen wird (RS0070049).
+    Außerhalb der Vollanwendung `offen`.
     * @key 10002531/p21/abs4/satz3 -/
 def geltendOhnePauschale (bereich : Bereich) (faellig geltend : Datum)
     (k : Fristende.Fristkalender := Fristende.argKalender) : Wertung :=
@@ -223,11 +231,13 @@ def geltendOhnePauschale (bereich : Bereich) (faellig geltend : Datum)
 /-- **Befund (Grenztage):** Fällig am 10. März 2028: mit Pauschale bis 31. Dezember 2029 (Montag), ohne Pauschale bis zum
     Jahrestag; der 10. März 2029 ist ein Samstag, also noch Montag, der 12. März. -/
 theorem praeklusion_grenztage :
-    geltendMitPauschale .voll ⟨2028, 3, 10⟩ ⟨2029, 12, 31⟩ = .ja ∧ geltendMitPauschale .voll ⟨2028, 3, 10⟩ ⟨2030, 1, 2⟩ = .nein ∧
+    geltendMitPauschale .voll ⟨2028, 3, 10⟩ ⟨2029, 12, 31⟩ .ja .ja = .ja ∧ geltendMitPauschale .voll ⟨2028, 3, 10⟩ ⟨2030, 1, 2⟩ .ja .ja = .nein ∧
+    geltendMitPauschale .voll ⟨2028, 3, 10⟩ ⟨2029, 6, 1⟩ .nein .ja = .nein ∧ geltendMitPauschale .voll ⟨2028, 3, 10⟩ ⟨2029, 6, 1⟩ .ja .nein = .nein ∧
+    geltendMitPauschale .voll ⟨2028, 3, 10⟩ ⟨2029, 6, 1⟩ .offen .ja = .offen ∧ geltendMitPauschale .voll ⟨2028, 3, 10⟩ ⟨2030, 1, 2⟩ .offen .offen = .nein ∧
     geltendOhnePauschale .voll ⟨2028, 3, 10⟩ ⟨2029, 3, 12⟩ = .ja ∧ geltendOhnePauschale .voll ⟨2028, 3, 10⟩ ⟨2029, 3, 13⟩ = .nein ∧
     geltendOhnePauschale .teil ⟨2028, 3, 10⟩ ⟨2028, 4, 1⟩ = .offen ∧
-    geltendMitPauschale .voll ⟨2026, 3, 10⟩ ⟨2027, 12, 31⟩ = .ja ∧
-    geltendMitPauschale .teil ⟨2028, 3, 10⟩ ⟨2028, 4, 1⟩ = .offen := by decide +kernel
+    geltendMitPauschale .voll ⟨2026, 3, 10⟩ ⟨2027, 12, 31⟩ .ja .ja = .ja ∧
+    geltendMitPauschale .teil ⟨2028, 3, 10⟩ ⟨2028, 4, 1⟩ .ja .ja = .offen := by decide +kernel
 
 /-- § 21 Abs 3 Satz 5 und 6: der übernächste Zinstermin nach der am `abrechnung` gelegten Abrechnung (`zinstag`: nach
     § 15 Abs 3 der Fünfte, soweit nichts anderes vereinbart ist). -/
@@ -242,15 +252,35 @@ theorem saldo_termin_beispiel : saldoTermin ⟨2029, 6, 30⟩ 5 = ⟨2029, 8, 5�
 inductive Saldo | fehlbetrag (cent : Nat) | ueberschuss (cent : Nat) | ausgeglichen
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 3 Satz 5 und 6: Saldo aus den anteiligen Kosten des Jahres und den angerechneten Teilbeträgen (in Cent). -/
-def saldo (kostenCent pauschaleCent : Nat) : Saldo :=
-  if pauschaleCent < kostenCent then .fehlbetrag (kostenCent - pauschaleCent)
-  else if kostenCent < pauschaleCent then .ueberschuss (pauschaleCent - kostenCent)
+/-- § 21 Abs 3 Satz 4: Mit welchem Betrag gehen Kosten von `cent` in die Abrechnung ein, wenn die Geltendmachung
+    `rechtzeitig` ist (`geltendMitPauschale`)? Rechtzeitig geltend gemachte voll, verfallene mit 0; offen bleibt offen. -/
+def anrechenbareKosten (rechtzeitig : Wertung) (cent : Nat) : Option Nat :=
+  match rechtzeitig with
+  | .ja => some cent
+  | .nein => some 0
+  | .offen => none
+
+/-- § 21 Abs 3 Satz 5 und 6: Saldo aus den rechtzeitig geltend gemachten anteiligen Kosten des Jahres und den
+    angerechneten Teilbeträgen (in Cent). -/
+def saldo (geltendeKostenCent pauschaleCent : Nat) : Saldo :=
+  if pauschaleCent < geltendeKostenCent then .fehlbetrag (geltendeKostenCent - pauschaleCent)
+  else if geltendeKostenCent < pauschaleCent then .ueberschuss (pauschaleCent - geltendeKostenCent)
   else .ausgeglichen
 
 /-- **Befund (Grenzfälle):** Kosten über den Teilbeträgen geben einen Fehlbetrag, darunter einen Überschuss, gleich hoch keinen. -/
 theorem saldo_grenzfaelle :
     saldo 1200 1000 = .fehlbetrag 200 ∧ saldo 1000 1200 = .ueberschuss 200 ∧ saldo 1000 1000 = .ausgeglichen := by decide
+
+/-- **Befund:** Kosten, die verfallen sind, ergeben nie einen Fehlbetrag, gleich wie hoch die Teilbeträge waren. -/
+theorem verfallene_kosten_kein_fehlbetrag (cent pauschale fehlbetrag : Nat) :
+    (anrechenbareKosten .nein cent).map (saldo · pauschale) ≠ some (.fehlbetrag fehlbetrag) := by
+  by_cases h : 0 < pauschale <;> simp [anrechenbareKosten, saldo, h]
+
+/-- Beispiele: rechtzeitig 1200 gegen 1000 Teilbeträge gibt 200 Fehlbetrag, verfallen 1000 Überschuss, offen kein Ergebnis. -/
+example :
+    (anrechenbareKosten .ja 1200).map (saldo · 1000) = some (.fehlbetrag 200) ∧
+    (anrechenbareKosten .nein 1200).map (saldo · 1000) = some (.ueberschuss 1000) ∧
+    anrechenbareKosten .offen 1200 = none := by decide
 
 /-- § 21 Abs 3 Satz 5 und 6 nach RS0070107: Trifft der Saldo (Zahlung oder Rückerstattung) diesen Hauptmieter? Er ist es,
     wenn er zum übernächsten Zinstermin Mieter ist; `mietende = none` heißt aufrecht. Außerhalb der Vollanwendung `offen`.
@@ -275,11 +305,13 @@ theorem saldo_mieterwechsel :
 
 /-- § 21 Abs 4 Satz 1 und 2: Der Monatserste, an dem der Anteil ohne Jahrespauschale fällig wird: der erste 1., der
     mindestens drei Tage nach dem Nachweis (`nachweis`, mit Rechnungsbelegen) und nicht vor der Fälligkeit beim
-    Vermieter (`kostenFaellig`) liegt. Außerhalb der Vollanwendung `none`.
+    Vermieter (`kostenFaellig`) liegt. `none`: außerhalb der Vollanwendung, oder wenn die Kosten beim Nachweis nach
+    `geltendOhnePauschale` verfallen sind oder die Rechtzeitigkeit offen ist.
     * @key 10002531/p21/abs4/satz1
     * @key 10002531/p21/abs4/satz2 -/
-def einzelFaelligAm (bereich : Bereich) (kostenFaellig nachweis : Datum) : Option Datum :=
-  if gilt bereich .gemeinschaftsanlagen24 != some true then none
+def einzelFaelligAm (bereich : Bereich) (kostenFaellig nachweis : Datum)
+    (k : Fristende.Fristkalender := Fristende.argKalender) : Option Datum :=
+  if gilt bereich .gemeinschaftsanlagen24 != some true || geltendOhnePauschale bereich kostenFaellig nachweis k != .ja then none
   else
     let frueh := Datum.ofTag (nachweis.toTag + 3)
     let ab := if Datum.le kostenFaellig frueh then frueh else kostenFaellig
@@ -291,6 +323,9 @@ theorem einzelverrechnung_grenztage :
     einzelFaelligAm .voll ⟨2029, 4, 1⟩ ⟨2029, 4, 28⟩ = some ⟨2029, 5, 1⟩ ∧
     einzelFaelligAm .voll ⟨2029, 4, 1⟩ ⟨2029, 4, 29⟩ = some ⟨2029, 6, 1⟩ ∧
     einzelFaelligAm .voll ⟨2029, 5, 2⟩ ⟨2029, 4, 28⟩ = some ⟨2029, 6, 1⟩ ∧
-    einzelFaelligAm .teil ⟨2029, 4, 1⟩ ⟨2029, 4, 28⟩ = none := by decide +kernel
+    einzelFaelligAm .teil ⟨2029, 4, 1⟩ ⟨2029, 4, 28⟩ = none ∧
+    einzelFaelligAm .voll ⟨2027, 1, 10⟩ ⟨2029, 4, 28⟩ = none ∧
+    einzelFaelligAm .voll ⟨2028, 4, 28⟩ ⟨2029, 4, 28⟩ = some ⟨2029, 5, 1⟩ ∧
+    einzelFaelligAm .voll ⟨2028, 4, 27⟩ ⟨2029, 4, 28⟩ = none := by decide +kernel
 
 end AustrianLawLean.MRG.Gemeinschaftsanlagen

@@ -109,9 +109,12 @@ zur Kommanditistenhaftung großteils unter der Vorgängernorm läuft, `"HGB §17
   ein Kommanditist beteiligt sind, ist es eine KG; sonst bei lauter unbeschränkt Haftenden eine OG, bei
   lauter Kommanditisten weder noch.
 
+* **Die Nachhaftung läuft ab der Eintragung ins Firmenbuch, nicht ab dem Ausscheiden (`nachhaftung_grenztage`):** Wer am 1. Jänner 2027
+  ausscheidet und erst am 1. Juni 2027 eingetragen wird, haftet noch für eine am 1. Mai 2032 fällige Schuld.
+
 **Annahmen:** (1) Beträge in Cent. Die Einlage, die auf die Haftsumme anzurechnen ist, steht in
 `eingezahlt` (nach Abzug von `zurueckgezahlt`; mehr Rückzahlung als Einzahlung wird mit null bewertet).
-(2) Frist von fünf Jahren in ganzen Monaten, „innerhalb von fünf Jahren“ heißt „höchstens 60 Monate“.
+(2) „innerhalb von fünf Jahren“ (§ 160 Abs 1) endet fünf Jahre nach dem Tag, an dem das Ausscheiden in das Firmenbuch eingetragen wird, am nach Benennung entsprechenden Tag (§ 902 Abs 2 ABGB; die Fälligkeit ist keine Handlung, ein freier Tag verschiebt nichts).
 
 ## Nicht modelliert
 
@@ -120,8 +123,6 @@ zur Kommanditistenhaftung großteils unter der Vorgängernorm läuft, `"HGB §17
   (§ 172 Abs 2: gegenüber Gläubigern wirkungslos; im Modell zählt dann einfach keine Leistung),
   Gewinnentnahme trotz Verlust (§ 172 Abs 3 Satz 2), gutgläubiger Gewinnbezug (§ 172 Abs 4).
 * Rechte der Gläubiger im Insolvenzverfahren (§ 171 Abs 2: der Masseverwalter übt das Recht aus).
-* Beginn der Nachhaftungsfrist: Sie beginnt mit dem Ende des Tages, an dem das Ausscheiden in das
-  Firmenbuch eingetragen wird (§ 160 Abs 2); das Modell zählt ab dem Ausscheiden in ganzen Monaten.
 * Ausnahmen der Nachhaftung (§ 160 Abs 3, 4), Verjährung, Eintritt in eine bestehende Gesellschaft als
   Komplementär, Geschäftsführung der Komplementäre, Gewinn und Verlust (§ 167), Auflösung und
   Ausscheiden, Anmeldung und Inhalt der Eintragung (§§ 106, 162), GmbH und Co KG, stille Gesellschaft.
@@ -240,12 +241,13 @@ theorem zwischen_eintritt_und_eintragung_wie_nach_eintragung (g : Gesellschafter
   have : g.haftsumme - wirksamGeleistet g = 0 := by omega
   simp [haftungZwischenEintrittUndEintragung, haftung, h, inanspruchnahme, this]
 
-/-- § 160 Abs 1: Der ausgeschiedene Gesellschafter haftet nur für Schulden, die „vor Ablauf von fünf Jahren nach dem
-    Ausscheiden fällig sind“: bis zum Tag, der dem Tag des Ausscheidens nach Benennung entspricht, einschließlich
-    (§ 902 Abs 2 ABGB; die Fälligkeit ist keine Handlung, ein freier Tag verschiebt nichts). Eingaben sind der Tag des
-    Ausscheidens (§ 160 Abs 2: nicht modelliert, wann er sich aus der Firmenbucheintragung ergibt) und der Tag der
-    Fälligkeit; Abs 3 und 4 sind nicht modelliert. -/
-def ausgeschiedenerHaftet (ausscheiden faellig : Datum) : Bool := Datum.le faellig (ausscheiden.plusJahre 5)
+/-- § 160 Abs 1 und 2: Der ausgeschiedene Gesellschafter haftet nur für Schulden, die „vor Ablauf von fünf Jahren nach dem
+    Ausscheiden fällig sind“; die Frist „beginnt mit dem Ende des Tages, an dem das Ausscheiden des Gesellschafters in das
+    Firmenbuch eingetragen wird“ (Abs 2). Eingaben sind der Tag der Eintragung (`eintragung`) und der Tag der Fälligkeit.
+    Gerechnet bis zum nach Benennung entsprechenden Tag, einschließlich (§ 902 Abs 2 ABGB; die Fälligkeit ist keine
+    Handlung, ein freier Tag verschiebt nichts). Eine Fälligkeit vor der Eintragung liegt in der Frist; die Haftung davor
+    wird nicht verneint. Abs 3 und 4 sind nicht modelliert. -/
+def ausgeschiedenerHaftet (eintragung faellig : Datum) : Bool := Datum.le faellig (eintragung.plusJahre 5)
 
 /-- § 125 Abs 1, § 170: Zur Vertretung ist jeder unbeschränkt haftende Gesellschafter befugt, wenn ihn der
     Gesellschaftsvertrag nicht ausschließt; der Kommanditist als solcher nie. -/
@@ -316,9 +318,12 @@ theorem kommanditist_nie_vertretungsbefugt (g : Gesellschafter) (h : g.art = .ko
 theorem nachhaftung_endet (a f : Datum) (h : Datum.lt (a.plusJahre 5) f = true) : ausgeschiedenerHaftet a f = false := by
   simp [ausgeschiedenerHaftet, Datum.le_eq_false_of_lt _ _ h]
 
-/-- § 160 Abs 1, Grenztage: Ausscheiden am 10. März 2027; fällig am 10. März 2032 haftet er noch, am 11. März nicht. -/
+/-- § 160 Abs 1 und 2, Grenztage: Eintragung am 10. März 2027; fällig am 10. März 2032 haftet er noch, am 11. März nicht. Ein
+    am 1. Jänner 2027 Ausgeschiedener, der erst am 1. Juni eingetragen wird, haftet für eine am 1. Mai 2032 fällige Schuld; eine
+    vor der Eintragung fällige Schuld fällt ebenfalls darunter. -/
 theorem nachhaftung_grenztage :
-    ausgeschiedenerHaftet ⟨2027, 3, 10⟩ ⟨2032, 3, 10⟩ = true ∧ ausgeschiedenerHaftet ⟨2027, 3, 10⟩ ⟨2032, 3, 11⟩ = false := by
+    ausgeschiedenerHaftet ⟨2027, 3, 10⟩ ⟨2032, 3, 10⟩ = true ∧ ausgeschiedenerHaftet ⟨2027, 3, 10⟩ ⟨2032, 3, 11⟩ = false ∧
+    ausgeschiedenerHaftet ⟨2027, 6, 1⟩ ⟨2032, 5, 1⟩ = true ∧ ausgeschiedenerHaftet ⟨2027, 6, 1⟩ ⟨2027, 2, 1⟩ = true := by
   decide
 
 /-- Ein Gesellschafter mit Haftsumme 50 000 Euro, davon 20 000 Euro eingezahlt, 5 000 Euro zurückgezahlt. -/

@@ -112,13 +112,12 @@ OGH, Abfrage `ris.py judikatur "AVRAG §3" --gericht Justiz` (71 Treffer, die er
   (`veraeusserer_haftung_hoechstens_fiktiv`, `veraeusserer_haftung_nach_fuenf_jahren_null`,
   `veraeusserer_haftung_antitoner`):** Höchstens der fiktive Anspruch im Zeitpunkt des Übergangs, und nur
   bis 60 Monate nach dem Betriebsübergang.
-* **Lösungsrecht bei Verschlechterung (`loesung_nur_binnen_eines_monats`):** Binnen eines Monats ab
+* **Lösungsrecht bei Verschlechterung (`loesung_nur_bei_verschlechterung`):** Binnen eines Monats ab
   Erkennen, mit den Ansprüchen wie bei Arbeitgeberkündigung (§ 3 Abs 5).
 
-**Annahmen:** (1) Fristen „innerhalb eines Monats“ sind die auf ganze, begonnene Monate **aufgerundeten**
-Monate seit dem Ereignis (höchstens 1; mit abgerundeten Monaten ließe `≤ 1` bis unter zwei Monate zu);
-tagesgenaue Fristenberechnung und Fristbeginn (Ablehnung, Erkennenmüssen, Fristsetzung) sind
-Eingabewerte. (2) Beträge in Cent. (3) Ob wesentlich verschlechtert wurde, ist ein unbestimmter
+**Annahmen:** (1) Fristen „innerhalb eines Monats“ werden aus Daten gerechnet: Sie enden am Tag, der dem Fristbeginn
+(Ablehnung, Erkennen, Ablauf der gesetzten Frist) nach der Zahl entspricht, ein freier letzter Tag rückt ihn
+(materielle Frist, `inFrist`). Der Fristbeginn ist Eingabe. (2) Beträge in Cent. (3) Ob wesentlich verschlechtert wurde, ist ein unbestimmter
 Begriff und Parameter. (4) Fehlt bei § 5 Abs 1 der Vorbehalt, nimmt das Modell die Übernahme an
 (Eintritt in die bestehenden Arbeitsverhältnisse nach § 3 Abs 1; **Schluss aus § 3 Abs 1, nicht aus dem
 Wortlaut von § 5**).

@@ -41,7 +41,7 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
 * **Ebenda, Rechtssatz L04 (GRS wie 2003/07/0131):** „Von einer ununterbrochenen Wasserbenutzung im Sinne des § 27 Abs 1 lit g WRG 1959 kann nur solange gesprochen werden, als die Berechtigten
   bzw. ihre Rechtsnachfolger in der Lage sind, die Wasserbenutzung in der bewilligten Weise mit Hilfe der bewilligten Anlage auszuüben“, und **L05:** „[…] die Renovierung einer betriebsunfähig
   gewordenen Wasserbenutzungsanlage [kann] nicht als deren „Nutzung“ angesehen werden“. Daraus folgt für das Modell: Die Betriebsunfähigkeit der Anlage zählt als Unterbrechung; eine
-  Renovierung unterbricht die Zeit nicht (`betriebsunfaehigkeit_beispiel`, Anwendung der Rechtssätze auf die Eingabe ‚Monate der Betriebsunfähigkeit‘).
+  Renovierung unterbricht die Zeit nicht (`betriebsunfaehigkeit_beispiel`, Anwendung der Rechtssätze auf die Eingabe `beginn` der Betriebsunfähigkeit).
 * **VwGH Ro 2016/07/0013 (14. 12. 2017), Rechtssatz J01:** „Im WRG 1959 ist keine Bestimmung vorgesehen, nach der die gemäß § 27 Abs. 3 WRG 1959 gesetzte Frist zur Wiederaufnahme des ordnungsgemäßen Betriebs einer Anlage verlängert werden kann.
   § 27 Abs. 2 WRG 1959 bezieht sich ausdrücklich nur auf die Möglichkeit der Verlängerung der gesetzlich bestimmten dreijährigen Erlöschensfrist nach § 27 Abs. 1 lit. g WRG 1959“. Im Modell: `fristMonate` betrifft nur lit g; die Frist nach Abs 3 ist nicht verlängerbar
   (nicht modelliert). Der Satz nennt die Verlängerung der dreijährigen Frist, entscheidet aber nicht, ob „bis zu fünf Jahren“ die Gesamtdauer oder die Verlängerung meint.
@@ -61,8 +61,8 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
   des Gesetzes, ob die Verschiebung gilt, wurde nicht geprüft.
 * **Ergänzung (§ 21 Abs 2):** „binnen drei Monaten ab Erlassung“ wird als Monatsfrist nach dem Muster des § 32 Abs 2 AVG gerechnet (Monat endet mit Ablauf des Tages gleicher Zahl, Klemmregel);
   ob das AVG auf diese Frist der Behörde anzuwenden ist, wurde nicht geprüft (Annahme).
-* **Eingabe `monate` (§ 27 Abs 1 lit g):** die Monate, in denen die zur Wasserbenutzung nötigen Vorrichtungen weggefallen, zerstört oder (wesentliche Teile) betriebsunfähig sind (Rechtssatz L03); wer eine betriebsfähige Anlage bloß nicht benutzt, erfüllt
-  lit g nicht (dafür § 27 Abs 3: Fristsetzung zur Wiederaufnahme, `wiederaufnahmefristZulaessig`).
+* **Eingaben `beginn` und `stichtag` (§ 27 Abs 1 lit g):** `beginn` ist der Tag, seit dem die zur Wasserbenutzung nötigen Vorrichtungen weggefallen, zerstört oder (wesentliche Teile) betriebsunfähig sind (Rechtssatz L03); wer eine betriebsfähige Anlage bloß nicht benutzt, erfüllt
+  lit g nicht (dafür § 27 Abs 3: Fristsetzung zur Wiederaufnahme, `wiederaufnahmefristZulaessig`). Die Frist (`fristMonate`) läuft bis zum nach Benennung entsprechenden Tag.
 * **Abs 2 des § 27:** „bis zu fünf Jahren verlängern“ meint die Gesamtdauer der Erlöschensfrist (VwGH 87/07/0079, Entscheidungstext, siehe oben; Issue #137 gelöst, mit Vorbehalt: eine einzelne Entscheidung von 1988 zur Fassung vor 1988, die im RIS nicht konsolidiert ist (älteste Fassung dort Stand 1. 1. 1991, wortgleich); eine spätere Bestätigung wurde nicht gefunden). `verlaengerteFrist` begrenzt die geltende Frist deshalb auf 60 Monate (`hoechstfristMonate`);
   die Behörde entscheidet im Einzelfall, wie weit sie verlängert (Eingabe `gewuenscht`, Ermessen und die außerordentliche oder wirtschaftliche Schwierigkeiten sind nicht modelliert). Bleibt die Verlängerung aus, gilt die Frist von 36 Monaten.
 
@@ -73,7 +73,7 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
 * **Das Fenster für die Wiederverleihung (`antragszeitpunkt_drei_ausgaenge`):** Der Antrag auf Wiederverleihung ist nur im Fenster von fünf Jahren bis sechs Monaten vor Ablauf rechtzeitig;
   `rechtzeitig_hemmt_ablauf` verbindet die Rechtzeitigkeit mit der Hemmung des Ablaufs: Nur der rechtzeitige Antrag hemmt, ein zu früher oder verspäteter nicht (Modell: Der Wortlaut des Satzes 3 knüpft die Hemmung an „in diesem Fall“);
   `verspaetet_hemmt_nicht` ist das Beispiel zum verspäteten Antrag.
-* **Drei Jahre über (`erloschen_ueber_drei_jahre`):** Ist die Anlage (wesentliche Teile weggefallen, zerstört, betriebsunfähig) über drei Jahre nicht nutzbar, erlischt das Recht, also erst im 37. Monat (`nicht_erloschen_genau_drei_jahre`). Wer eine
+* **Drei Jahre über (`erloschen_ueber_drei_jahre`):** Ist die Anlage (wesentliche Teile weggefallen, zerstört, betriebsunfähig) über drei Jahre nicht nutzbar, erlischt das Recht, also erst am Tag nach dem dritten Jahrestag des Beginns (`nicht_erloschen_genau_drei_jahre`). Wer eine
   betriebsfähige Anlage nur nicht benutzt, erfüllt § 27 Abs 1 lit g nicht. Die Verlängerung der Frist verschiebt das Erlöschen (`verlaengerung_verschiebt`).
 
 ## Nicht modelliert

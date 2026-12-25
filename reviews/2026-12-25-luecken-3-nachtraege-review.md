@@ -93,3 +93,41 @@ Kein Bau, kein Gate; die bewiesenen Sätze sind nur gelesen. Vollständigkeit de
 Klasse 1: 3 (Befunde 1–3). Klasse 2: 3 (4–6). Klasse 3: 1 (7). Klasse 4: 5 (8–12).
 
 **Urteil: nach kleinem Fix.**
+
+## Erledigung
+
+| Befund | Erledigung |
+| --- | --- |
+| 1 | Eigene Regel `Regel.bao108` (§ 108 Abs 3 BAO, 24. Dezember ohne Stichtag; `NOR12043881`, in Kraft seit 19. April 1980), `fristendeBao108`, `rechtzeitigMitOderOhneVerschiebungBao`, Satz `heiligabend_bao108_ohne_stichtag`. Umgestellt: FinStrG (acht Module über `…Bao`, Verkürzungszuschlag mit `zustimmungsfrist_heiligabend_2012`), `WrBaumSchG.Abgabe`, `VbgFischG.Revier` (Beitrag), `NOeBestG.Grab` (Gebühr), `UStG.Meldepflicht`. |
+| 2 | `einzelFaelligAm` gibt für verfallene Kosten `none`. |
+| 3 | Neue Funktion `antragsfristEnde`; der Monat der Rückübertragung läuft ab dem verschobenen Ende. Weichen die Lesarten ab, ist das Ergebnis `offen`. |
+| 4 | Eingabe von `ausgeschiedenerHaftet` ist der Tag der Eintragung im Firmenbuch; davor wird die Haftung nicht verneint. |
+| 5 | RS0070049 aufgenommen; `geltendMitPauschale` verlangt Auflage und Belegeinsicht als Wertungen. Die Abweichung zum 30. Juni steht unter den Spannungen. |
+| 6 | `anrechenbareKosten` und der Satz `verfallene_kosten_kein_fehlbetrag` verbinden Verfall und Saldo. |
+| 7 | § 1213 Abs 1 Satz 2 und Abs 2 `@nicht-modelliert`; `bekanntgabePflicht` rechnet jetzt mit der Möglichkeit der Bekanntgabe; der `@key` zu § 2 ABGB liegt auf `vorwerfbar`. |
+| 8, 9 | Kopftexte auf Daten und Kalendertage umgeschrieben, entfallene Satznamen ersetzt, `site/module.md` neu erzeugt. |
+| 10 | Beide Fragen in `Fragen.Miete` neu: Auflage und Belegeinsicht genannt, Frist „bis 2. Jänner 2029“. |
+| 11 | `Faelle.Handyvertrag` berichtigt, `AsylG` in `CORRECTIONS.md` genannt, Angabe zu `AussStrG` § 158 im Paketbericht gestrichen. |
+| 12 | `NSchG.Monat` unter den Wortlautfragen; `UbG.MinderjaehrigeDaten` mit Art „Materialien“. `StVG.Vollzugsgericht` unverändert: Die Erläuterungen schweigen zur Auslassung, eine belegte Abweichung gibt es nicht. |
+
+Zusätzlich aus Antwort 9 umgestellt: `ZaDiG.ruegeVersaeumt`, `UStG.Rechnung.fristEingehalten`, `WGG.Eigentum` (Kalendertage). Die Fragen in `Telekom` und `AVRAG` stehen in Sie-Form. `SbgCampG` nicht angefasst.
+
+**Mutation** (`tools/mutiere.py`, `-j 1`) über die geänderten Definitionen. Neue Grenzfälle für den Samstag und Listentage bei `bao108`, den offenen Fall der Rückübertragung und `antragZulaessig` im alten Fenster. Es überleben nur gleichwertige Mutanten:
+
+| Überlebender | Grund |
+| --- | --- |
+| `Regel.frei`: `<` statt `≤` bei `heiligabendAvgFreiAb` | verglichen wird nur mit 24. Dezember |
+| `Regel.frei` (`bao108`): `istKarfreitag` statt `istHeiligerAbend` in der Listenbedingung | beide Tage sind durch eigene Glieder ohnehin frei |
+| `fristendeBao108`: Karfreitagsflag und -wertung | `bao108` liest sie nicht |
+| `geltendMitPauschale`: Argumente von `Wertung.und` getauscht | `und` ist vertauschbar |
+| `einzelFaelligAm`: `Datum.lt` statt `Datum.le` | bei Gleichheit dasselbe Datum |
+| `antragsfristEnde`: Jahresgrenze 2000 verschoben | das TKG 2021 kennt keine Frist vor 2000 |
+
+`FinStrG.Verkuerzungszuschlag.monatsende` hat keinen gültigen Mutanten.
+
+**Offen:**
+
+* `FinStrG.Entschaedigung` rechnet weiter wie nach § 33 Abs 2 AVG bzw. Art 5 EuFrÜb: Es geht um den Zivilanspruch der §§ 190, 191 FinStrG, nicht um eine BAO-Frist.
+* `WGG.Eigentum.einwendungRechtzeitig` und `erklaerungRechtzeitig` zählen noch in Monaten.
+* `zitate_gate.py` meldet ein Zitat in `VbgCampG/Bewilligung.lean` (außerhalb des Pakets).
+* Kein Gate, kein Vollbau, keine Webseite gebaut.

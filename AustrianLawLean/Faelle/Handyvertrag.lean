@@ -70,7 +70,7 @@ ElWG § 24 und § 34 (Module `ElWG.Lieferung`, `ElWG.Versorgung`) und KSchG § 1
 
 * Die Lehrfrage, ob die Erhöhung angemessen ist, und ob eine vertragliche Preisanpassungsklausel nach
   § 6 KSchG wirksam wäre; Wertsicherung, Rundung des Kaufpreises, UVP-Veröffentlichung (§ 135 Abs 16).
-* Tagesgenaue Fristen (der Fall rechnet in vollen Monaten und Tagen), das Ende der Schlichtung, das
+* Die Restlaufzeit für den Abschlag in Tagen (der Fall rechnet sie in vollen Monaten), das Ende der Schlichtung, das
   Verhältnis der Rufnummernübertragung zur Mindestvertragsdauer.
 * Die Rechtsfolgen der Verstöße (Teilnichtigkeit, Schadenersatz, Aufsichtsverfahren nach § 184).
 

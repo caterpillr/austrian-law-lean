@@ -61,12 +61,12 @@ theorem frage_sperre_sieben_tage :
   decide
 
 open TKG.Entgelt in
-/-- **Frage:** Ich bestreite eine Rechnung von 120 Euro und habe dem Regulierer den Einspruch gemeldet.
-    Muss ich trotzdem zahlen?
-    **Antwort:** Teilweise: Nach § 145 Abs 2 TKG 2021 wird die Fälligkeit des bestrittenen Betrags bis zur
-    Schlichtung aufgeschoben, der Anbieter kann aber den Durchschnitt der letzten drei Abrechnungsperioden
-    sofort fällig stellen (im Modell bei 80 Euro Durchschnitt 80 Euro). Der Aufschub endet, wenn ich nicht
-    binnen drei Monaten nach der Antwort des Anbieters den Schlichtungsantrag stelle. -/
+/-- **Frage:** Sie bestreiten eine Rechnung von 120 Euro und haben dem Regulierer den Einspruch gemeldet. Müssen Sie trotzdem
+    zahlen?
+    **Antwort:** Teilweise: Nach § 145 Abs 2 TKG 2021 wird die Fälligkeit des bestrittenen Betrags bis zur Schlichtung
+    aufgeschoben, der Anbieter kann aber den Durchschnitt der letzten drei Abrechnungsperioden sofort fällig stellen (im
+    Modell bei 80 Euro Durchschnitt 80 Euro). Der Aufschub endet, wenn Sie nicht binnen drei Monaten nach der Antwort des
+    Anbieters den Schlichtungsantrag stellen. -/
 theorem frage_rechnung_bestritten :
     sofortFaelligCent true 12000 8000 = 8000 ∧
     aufschubBesteht (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 7, 12⟩ none = .nein ∧
@@ -74,12 +74,11 @@ theorem frage_rechnung_bestritten :
   decide +kernel
 
 open TKG.Wechsel in
-/-- **Frage:** Ich habe meinen Vertrag gekündigt und will meine Handynummer zu einem anderen Anbieter
-    mitnehmen, beantrage das aber erst zwei Monate nach Vertragsende. Geht das noch?
-    **Antwort:** Nein, im Modell nicht: Nach § 119 Abs 4 TKG 2021 ist die Nummer zu übertragen, wenn sie
-    innerhalb von einem Monat nach Vertragsende beantragt wird. Bei einem Antrag nach zwei Monaten ist die
-    Frist abgelaufen; die Nummer ist dann rückzuübertragen (Abs 5, Annahme des Modells: auch bei einem
-    verspäteten Antrag). -/
+/-- **Frage:** Sie haben Ihren Vertrag gekündigt und wollen Ihre Handynummer zu einem anderen Anbieter mitnehmen, beantragen
+    das aber erst zwei Monate nach Vertragsende. Geht das noch?
+    **Antwort:** Nein, im Modell nicht: Nach § 119 Abs 4 TKG 2021 ist die Nummer zu übertragen, wenn das innerhalb von einem
+    Monat nach Vertragsende beantragt wird. Nach zwei Monaten ist die Frist abgelaufen; die Nummer ist dann
+    rückzuübertragen (Abs 5, Annahme des Modells: auch bei einem verspäteten Antrag). -/
 theorem frage_nummer_mitnehmen :
     mitnahmeAnspruch (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 4, 9⟩ false = .ja ∧
     mitnahmeAnspruch (AustrianLawLean.Grundlagen.Fristende.argKalender) ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ false = .nein ∧

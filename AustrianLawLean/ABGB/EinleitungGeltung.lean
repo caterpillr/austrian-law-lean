@@ -92,12 +92,12 @@ inductive LesartKenntnis where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- § 2 und RS0008652: Das gehörig kundgemachte Gesetz gilt ohne Rücksicht auf die Kenntnis des Betroffenen.
-    * @key 10001622/p2/t1 -/
+/-- § 2 und RS0008652: Das gehörig kundgemachte Gesetz gilt ohne Rücksicht auf die Kenntnis des Betroffenen. -/
 def gesetzGiltUnabhaengigVonKenntnis (kundgemacht : Bool) (_kenntnis : Bool) : Bool := kundgemacht
 
 /-- Ist dem Betroffenen die Unkenntnis des gehörig kundgemachten Gesetzes vorzuwerfen? `erkennbar`: Die Gesetzeslage war ihm trotz
-    zumutbarer Aufmerksamkeit erkennbar. -/
+    zumutbarer Aufmerksamkeit erkennbar. Vorausgesetzt ist, dass das Gesetz gehörig kundgemacht wurde.
+    * @key 10001622/p2/t1 -/
 def vorwerfbar (l : LesartKenntnis) (erkennbar : Wertung) : Wertung :=
   match l with
   | .wortlaut => ja

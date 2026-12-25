@@ -46,7 +46,7 @@ namespace AustrianLawLean.FinStrG.Vollstreckungsverjaehrung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebungBao)
 open AustrianLawLean.StGB.AllgemeinerTeil (Verjaehrung)
 open Geltung (seit)
 
@@ -106,7 +106,7 @@ structure NeueStrafe where
   deriving DecidableEq, Repr
 
 /-- § 32 Abs 2: Ist die neue Strafe „in der Verjährungsfrist“ erkannt, die mit der Rechtskraft beginnt und rechnerisch am Tag `ende` endet? -/
-def inDerFrist (rechtskraft ende erkanntAm : Datum) : Wertung := Wertung.und (Wertung.ofBool (Datum.le rechtskraft erkanntAm)) (rechtzeitigMitOderOhneVerschiebung ende erkanntAm)
+def inDerFrist (rechtskraft ende erkanntAm : Datum) : Wertung := Wertung.und (Wertung.ofBool (Datum.le rechtskraft erkanntAm)) (rechtzeitigMitOderOhneVerschiebungBao ende erkanntAm)
 
 /-- § 32 Abs 1 bis 4: Rechnerisch letzter Tag, an dem die Strafe vollstreckt werden kann. `none`: Es hängt davon ab, ob sich das Fristende von einem freien Tag auf den nächsten Werktag verschiebt. -/
 def vollstreckbarBis (recht rechtskraft : Datum) (s : Strafe) (z : Zeiten) (neue : Option NeueStrafe) : Option Datum :=
@@ -125,7 +125,7 @@ def haftungVollstreckbarBis (recht rechtskraft : Datum) (z : Zeiten) : Datum := 
 def vollstreckbar (ende : Option Datum) (heute : Datum) : Wertung :=
   match ende with
   | none => .offen
-  | some e => rechtzeitigMitOderOhneVerschiebung e heute
+  | some e => rechtzeitigMitOderOhneVerschiebungBao e heute
 
 /-- Rechtskraft am 10. März 2021: vollstreckbar bis 10. März 2026 (Dienstag). Eine neue Strafe vom Tag der Rechtskraft bis zum letzten Tag verlängert bis zu deren Ende, eine frühere oder spätere nicht; eine kürzer laufende auch nicht. Nach abgebrochenem Vollzug der
     Freiheitsstrafe fünf neue Jahre. -/

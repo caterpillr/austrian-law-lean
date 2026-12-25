@@ -81,12 +81,11 @@ theorem frage_betriebsuebergang_im_konkurs :
   decide
 
 open AustrianLawLean.AVRAG.Betriebsuebergang in
-/-- **Frage:** Der Erwerber meiner Firma übernimmt den Kollektivvertrag-Bestandschutz, lehnt aber meine
-    betriebliche Pensionszusage ab. Ich erfahre das am 10. März 2027 und widerspreche am 20. März. Kann ich dem
-    Übergang meines Arbeitsverhältnisses widersprechen?
-    **Antwort:** Ja, wenn der Erwerber die betrieblichen Pensionszusagen nicht übernimmt, kann der Arbeitnehmer
-    binnen eines Monats ab Ablehnung widersprechen (§ 3 Abs 4 AVRAG); sein Arbeitsverhältnis bleibt dann beim
-    Veräußerer. -/
+/-- **Frage:** Der Erwerber Ihrer Firma übernimmt den Bestandschutz des Kollektivvertrags, lehnt aber Ihre betriebliche
+    Pensionszusage ab. Sie erfahren das am 10. März 2027 und widersprechen am 20. März. Können Sie dem Übergang Ihres
+    Arbeitsverhältnisses widersprechen?
+    **Antwort:** Ja. Übernimmt der Erwerber die betrieblichen Pensionszusagen nicht, können Sie binnen eines Monats ab der
+    Ablehnung widersprechen (§ 3 Abs 4 AVRAG); Ihr Arbeitsverhältnis bleibt dann beim Veräußerer. -/
 theorem frage_widerspruch_pensionszusage :
     widerspruchMoeglich (AustrianLawLean.Grundlagen.Fristende.argKalender) true false ⟨2027, 3, 10⟩ ⟨2027, 3, 20⟩ = .ja := by
   decide +kernel

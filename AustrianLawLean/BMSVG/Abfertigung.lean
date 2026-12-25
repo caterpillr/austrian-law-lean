@@ -96,8 +96,8 @@ um.
 
 **Annahmen:** Beträge in Cent, der Beitrag wird ganzzahlig abgerundet (Rundungsregeln der
 Sozialversicherung nicht modelliert). Die Zahl der Beitragsmonate ist ein Parameter, ebenso ob die
-Tatbestände von Abs 4 vorliegen. „Binnen sechs Monaten“ heißt im Modell: höchstens sechs ganze
-Monate nach dem Ende.
+Tatbestände von Abs 4 vorliegen. „Binnen sechs Monaten“ wird aus Daten gerechnet: bis zum Tag, der dem
+Fristbeginn sechs Monate später entspricht, ein freier letzter Tag rückt ihn (materielle Frist, `inFrist`).
 
 ## Nicht modelliert
 

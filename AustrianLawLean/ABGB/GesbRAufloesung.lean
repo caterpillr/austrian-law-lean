@@ -48,7 +48,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<nr>" --text
   `ausschluss_unabhaengig_von_verbleibenden`, `stichtag_klageerhebung`).**
 * **§ 1214 Abs 2 und 3: Der Zeitpunkt des Ausscheidens hängt vom Anlass ab: Geschäftsjahresende, Konkurseröffnung oder Wirksamwerden des Beschlusses (`ausscheiden_pfaendungskuendigung`, `ausscheiden_konkurs`, `ausscheiden_beschluss`).**
 * **§ 1215 Abs 1: Bleibt nur ein Gesellschafter, erlischt die Gesellschaft ohne Liquidation, bei zwei oder mehr nicht (`erlischt_nur_bei_einem_verbleibenden`).**
-* **§ 1216: Die Auflösung einer Außengesellschaft ist bekanntzugeben, die der Innengesellschaft nicht (`bekanntgabe_nur_aussengesellschaft`).**
+* **§ 1216: Die Auflösung einer Außengesellschaft ist, soweit möglich, bekanntzugeben, die der Innengesellschaft nicht (`bekanntgabe_nur_aussengesellschaft`).**
 
 **Annahmen:** (1) Die Aufzählung des § 1208 wird als Aufzählung der Auflösungsgründe geführt; die Kündigung der Gesellschaft nach § 339 Abs 1 EO (Pfändungskündigung) steht in § 1214 und § 1216a Abs 2 als Auflösungsanlass und wird als eigener Grund geführt. (2) Die Kündigungsfrist des § 1209 Abs 1 wird rückwärts vom Geschäftsjahresende gerechnet
 (sechs Monate vor dem Ende, am gleichnamigen Tag; fehlt der Tag im früheren Monat, am Monatsletzten); der Zugang am letzten Tag genügt. Der Fristablauf an einem Samstag, Sonntag oder Feiertag ist nicht modelliert (§ 902 ABGB, siehe `Grundlagen.Fristende`). (3) Ob eine Verlängerung der Kündigungsfrist „angemessen“ ist und ob ein Grund
@@ -266,12 +266,12 @@ theorem bestimmte_dauer_kein_kuendigungsrecht : kuendigungsrechtNach1209 .bestim
 /-- § 1213 Abs 1: Tritt in der Person eines Gesellschafters ein Umstand ein, der nach § 1210 für jeden der übrigen das Recht begründet, die Auflösung zu verlangen, kann das Gericht auf Klage aller übrigen statt der Auflösung den Ausschluss aussprechen.
 Der Klage steht nicht entgegen, dass nur ein Gesellschafter verbleibt. Ergebnis: Ist der Ausschluss nach diesen Voraussetzungen möglich?
     * @key 10001622/p1213/abs1/satz1
-    * @key 10001622/p1213/abs1/satz2 -/
+    * @nicht-modelliert 10001622/p1213/abs1/satz2: Die Zahl der Verbleibenden ist kein Hindernis; sie ändert nichts an der Rechnung. -/
 def ausschlussMoeglich (klageAllerUebrigen : Bool) (grundNach1210 : Wertung) (_verbleibende : Nat) : Wertung :=
   (ofBool klageAllerUebrigen).und grundNach1210
 
 /-- § 1213 Abs 2: Für die Auseinandersetzung ist die Vermögenslage in dem Zeitpunkt maßgeblich, in dem die Ausschließungsklage erhoben wird.
-    * @key 10001622/p1213/abs2 -/
+    * @nicht-modelliert 10001622/p1213/abs2: Stichtagsanordnung; der Tag ist die Eingabe selbst, eine Rechnung gibt es nicht. -/
 def auseinandersetzungsstichtag (klageErhobenAm : Datum) : Datum := klageErhobenAm
 
 /-- **Befund (§ 1213 Abs 1):** Ohne Klage aller übrigen Gesellschafter ist der Ausschluss nach diesen Voraussetzungen nicht möglich. -/
@@ -331,11 +331,14 @@ def erlischtOhneLiquidation (verbleibende : Nat) : Bool := verbleibende == 1
 theorem erlischt_nur_bei_einem_verbleibenden (n : Nat) : erlischtOhneLiquidation n = true ↔ n = 1 := by
   simp [erlischtOhneLiquidation]
 
-/-- § 1216: Die Auflösung einer Außengesellschaft ist, soweit möglich, den Vertragspartnern, Gläubigern und Schuldnern mitzuteilen und auf verkehrsübliche Weise bekannt zu machen. Ergebnis: Besteht diese Pflicht?
+/-- § 1216: Die Auflösung einer Außengesellschaft ist, soweit möglich, den Vertragspartnern, Gläubigern und Schuldnern mitzuteilen und auf verkehrsübliche Weise bekannt zu machen. `moeglich`: Ob Mitteilung und Bekanntmachung möglich sind (Wertung). Ergebnis: Besteht diese Pflicht?
     * @key 10001622/p1216/t1 -/
-def bekanntgabePflicht (aussengesellschaft : Bool) : Bool := aussengesellschaft
+def bekanntgabePflicht (aussengesellschaft : Bool) (moeglich : Wertung) : Wertung :=
+  if aussengesellschaft then moeglich else .nein
 
-/-- **Befund (§ 1216):** Die Bekanntgabepflicht besteht nur bei der Außengesellschaft. -/
-theorem bekanntgabe_nur_aussengesellschaft : bekanntgabePflicht true = true ∧ bekanntgabePflicht false = false := by decide
+/-- **Befund (§ 1216):** Die Bekanntgabepflicht besteht nur bei der Außengesellschaft und nur, soweit die Mitteilung möglich ist. -/
+theorem bekanntgabe_nur_aussengesellschaft :
+    bekanntgabePflicht true .ja = .ja ∧ bekanntgabePflicht true .nein = .nein ∧ bekanntgabePflicht true .offen = .offen ∧
+    bekanntgabePflicht false .ja = .nein ∧ bekanntgabePflicht false .offen = .nein := by decide
 
 end AustrianLawLean.ABGB.GesbRAufloesung

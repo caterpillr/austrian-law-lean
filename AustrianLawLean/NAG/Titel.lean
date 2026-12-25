@@ -98,8 +98,8 @@ Abgefragt: `ris.py judikatur "NAG §11" --gericht Vwgh` (für die Kernbestimmung
   24 aufeinander folgenden Monaten außerhalb des EWR; mehr Abwesenheit hilft nie
   (`abwesenheit_nie_besser`).
 
-**Annahmen:** (1) Zeiträume sind ganze Monate beziehungsweise (bei Anträgen) die Lage des Antrags
-(`Lage`); die tagesgenaue Berechnung von „drei Monate vor Ablauf“ und „zwei Wochen nach Wegfall“ ist
+**Annahmen:** (1) Regeldauern und Abwesenheiten sind ganze Monate; die sechs Monate des § 20 Abs 2 werden aus Daten
+gerechnet; bei Anträgen zählt die Lage des Antrags (`Lage`); die tagesgenaue Berechnung von „drei Monate vor Ablauf“ und „zwei Wochen nach Wegfall“ ist
 nicht modelliert. (2) Die Regeldauer nach § 20 Abs 1 und 1a wird nur für Titel angegeben, für die dieses
 Modul keine eigene Dauerregel kennt; Titel mit Sonderdauer (Blaue Karte EU, Forscher, Aufenthaltsbewilligung,
 Art 50 EUV) liefern `none`. Die Dauer der „Rot-Weiß-Rot – Karte“ (zwei Jahre, § 41 Abs 5) steht in
