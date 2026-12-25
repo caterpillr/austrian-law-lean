@@ -1,4 +1,5 @@
 import AustrianLawLean.AktG.Ueberpruefung225c
+import AustrianLawLean.AktG.Inkrafttreten262
 
 /-!
 # Aktiengesellschaft: gemeinsamer Vertreter und Gremium (§§ 225f bis 225h und 225m AktG)
@@ -441,7 +442,7 @@ inductive Rolle225m where
 def satz225m (sitzungstag antragstag : Datum) (rolle : Rolle225m) : Option Nat :=
   if Datum.le ⟨2022, 12, 1⟩ sitzungstag then
     some (match rolle with | .vorsitzOderBerichterstatter => 20000 | .uebriges => 10000)
-  else if Datum.lt ⟨2010, 7, 31⟩ antragstag ∧ Datum.le ⟨2010, 8, 1⟩ sitzungstag then
+  else if Inkrafttreten262.anwendbarNach262 .abs21Satz3 antragstag = .besteht ∧ Datum.le ⟨2010, 8, 1⟩ sitzungstag then
     some (match rolle with | .vorsitzOderBerichterstatter => 16000 | .uebriges => 8000)
   else none
 
@@ -453,7 +454,7 @@ def sitzungsverguetung225m (sitzungstag antragstag : Datum) (rolle : Rolle225m) 
 /-- **§ 225m Abs 6 Satz 2:** Für den Bericht (alt: Gutachten) insgesamt 2500 Euro, bei börsenotierter Gesellschaft 4000 Euro, wenn er nach dem 31. Juli 2010 erstattet wurde (§ 262 Abs 21; anders als bei den Sitzungssätzen zählt nicht der Tag des Antrags). Der Verteilungsvorschlag des Vorsitzenden darf den Gesamtbetrag nicht übersteigen; schöpft er ihn aus, ist er in Ordnung, ein kleinerer Teil ist nicht geregelt.
     * @key 10002070/p225m/abs6/satz2 -/
 def berichtsverguetung225m (erstattet : Datum) (boersenotiert : Bool) (vorschlag : List Nat) : Option (Nat × Ausgang) :=
-  if Datum.le erstattet ⟨2010, 7, 31⟩ then none else
+  if Inkrafttreten262.anwendbarNach262 .abs21Satz4 erstattet ≠ .besteht then none else
     let gesamt := if boersenotiert then 400000 else 250000
     some (gesamt, if gesamt < vorschlag.foldl (· + ·) 0 then .ausgeschlossen
       else if vorschlag.foldl (· + ·) 0 = gesamt then .besteht else .nichtGeregelt)

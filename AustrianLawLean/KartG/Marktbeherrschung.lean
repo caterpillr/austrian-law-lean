@@ -58,7 +58,7 @@ Abgefragt: `ris.py judikatur "KartG 2005 §4" --gericht Justiz --text` (zehn Rec
 * Abs 2 Z 2 („dem Wettbewerb von höchstens zwei Unternehmern ausgesetzt“) ist als Zahl der Wettbewerber des Unternehmers gelesen.
   Abs 2 Z 3 braucht, dass der Unternehmer zu den vier größten gehört und diese vier zusammen mindestens 80 % haben.
 * § 4a gilt „auch“: Wer die relative Marktmacht hat, gilt als marktbeherrschend; die Frage, ob der Abnehmer „angewiesen“ ist,
-  entscheidet der Aufrufer (Schalter).
+  entscheidet der Aufrufer (`Marktmacht.relativ`). Satz 2 erfasst Vermittler auf mehrseitigen digitalen Märkten; er gilt seit 10. September 2021.
 * § 5 Abs 1 zählt Beispiele „insbesondere“ auf; ein Missbrauch außerhalb der Liste ist möglich (Eingabe sonstigerMissbrauch). Die Beispiele
   Z 1 bis Z 4 prüft das Modell nicht im Inhalt (Preisvergleich, Bedingungen), sie sind Eingaben des Aufrufers. Z 5 ist gerechnet: Verkaufspreis
   unter Einstandspreis (in Cent).
@@ -87,7 +87,7 @@ Abgefragt: `ris.py judikatur "KartG 2005 §4" --gericht Justiz --text` (zehn Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 4a, 5 KartG, OGH RS0110205, RS0063539, RS0123263 | `vermutung_30_prozent`, `beweislast_nicht_erwiesen`, `gegenbeweis_widerlegt`, `relative_marktmacht_genuegt`, `unter_einstand_beweislast`, `ohne_beherrschung_kein_missbrauch`
+-- Modultabelle: §§ 4, 4a, 5 KartG, OGH RS0110205, RS0063539, RS0123263 | `vermutung_30_prozent`, `beweislast_nicht_erwiesen`, `gegenbeweis_widerlegt`, `relative_marktmacht_genuegt`, `kartg_relative_marktmacht`, `unter_einstand_beweislast`, `ohne_beherrschung_kein_missbrauch`
 
 namespace AustrianLawLean.KartG.Marktbeherrschung
 
@@ -143,9 +143,23 @@ inductive Marktstellung where
   | nichtMarktbeherrschend
   deriving DecidableEq, Repr
 
+/-- § 4a KartG: Woraus sich die Marktmacht im Verhältnis zu bestimmten Partnern ergeben soll. -/
+inductive Marktmacht where
+  /-- Satz 1: im Verhältnis zu Abnehmern oder Lieferanten. `ueberragend`: Die Marktstellung ihnen gegenüber ist überragend, insbesondere weil sie auf die Geschäftsbeziehung angewiesen sind. -/
+  | gegenueberPartnern (ueberragend : Bool)
+  /-- Satz 2: Vermittler auf einem digitalen Markt. `mehrseitigDigital`: Der Markt ist mehrseitig und digital. `nachfragerAngewiesen`: Die Nachfrager der Vermittlung müssen mit ihm ins Geschäft kommen, um schwerwiegende betriebswirtschaftliche Nachteile zu vermeiden. -/
+  | vermittler (mehrseitigDigital nachfragerAngewiesen : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 4a KartG: Gilt der Unternehmer deshalb als marktbeherrschend? Satz 2 verlangt keine schon bestehende Geschäftsbeziehung.
+    * @key 20004174/p4a/t1/satz1, 20004174/p4a/t1/satz2 -/
+def Marktmacht.relativ : Marktmacht → Bool
+  | .gegenueberPartnern ueberragend => ueberragend
+  | .vermittler digital angewiesen => digital && angewiesen
+
 /-- § 4 Abs 1, 2 und § 4a KartG: Marktstellung. Erwiesen: marktbeherrschend; widerlegt: nicht; unklar: die Vermutung entscheidet (Beweislast
-    beim Unternehmer). Relative Marktmacht nach § 4a gilt zusätzlich als Marktbeherrschung (Schalter `relativ`).
-    * @key 20004174/p4/abs1, 20004174/p4a -/def beurteile (s : Stellung) (relativ : Bool) (b : Beweislage) : Marktstellung :=
+    beim Unternehmer). Relative Marktmacht nach § 4a gilt zusätzlich als Marktbeherrschung (`relativ`, siehe `Marktmacht.relativ`).
+    * @key 20004174/p4/abs1 -/def beurteile (s : Stellung) (relativ : Bool) (b : Beweislage) : Marktstellung :=
   if relativ then .marktbeherrschend
   else match b with
     | .erwiesen => .marktbeherrschend
@@ -233,6 +247,12 @@ theorem gegenbeweis_widerlegt (s : Stellung) : beurteile s false .widerlegt = .n
 /-- § 4a KartG: Relative Marktmacht begründet Marktbeherrschung auch bei erwiesenem Gegenteil nach Abs 1 (denn § 4a gilt „auch“). -/
 theorem relative_marktmacht_genuegt (s : Stellung) (b : Beweislage) : beurteile s true b = .marktbeherrschend := by
   simp [beurteile]
+
+/-- Eine Buchungsplattform mit 12 % Marktanteil gilt als marktbeherrschend, wenn Hotels auf sie angewiesen sind, auch wenn sie dort noch nicht vertreten sind. Ist niemand auf sie angewiesen oder ist der Markt nicht mehrseitig und digital, gilt das nicht. -/
+theorem kartg_relative_marktmacht :
+    beurteile ⟨120, 6, false, 600⟩ (Marktmacht.vermittler true true).relativ .nichtErwiesen = .marktbeherrschend ∧ beurteile ⟨120, 6, false, 600⟩ (Marktmacht.vermittler true false).relativ .nichtErwiesen = .nichtMarktbeherrschend ∧ (Marktmacht.vermittler false true).relativ = false ∧
+    (Marktmacht.gegenueberPartnern true).relativ = true ∧ (Marktmacht.gegenueberPartnern false).relativ = false := by
+  decide
 
 /-- Nicht-Leerheit der Ausgänge: Ein Verkauf zu 8,90 Euro bei einem Einstandspreis von 9,40 Euro (Cent 890 gegen 940) ist unter Einstandspreis; verboten,
     wenn der Verkäufer marktbeherrschend ist und weder den Anschein widerlegt noch rechtfertigt, nicht verboten bei sachlicher Rechtfertigung, bei erwiesener Widerlegung

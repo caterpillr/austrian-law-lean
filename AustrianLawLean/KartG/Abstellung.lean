@@ -17,8 +17,8 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 6, 26, 27, 28 und 28a (Justiz, Vw
 
 * **OGH RS0116044** (zu § 25 Abs 1 KartG 1988): »Nur ein aktuelles, im Zeitpunkt der Entscheidung noch andauerndes kartellrechtswidriges Verhalten« kann untersagt werden.
 * **OGH RS0124464** (16 Ok 13/08): Ein Missbrauch kann auch dann noch abgestellt werden, wenn er selbst vorbei ist, seine Wirkungen aber »aufgrund des langfristigen Charakters der mit den Kunden des marktbeherrschenden Unternehmens abgeschlossenen Verträge noch andauern«.
-* **OGH RS0124467:** Ein Interesse an der Feststellung besteht, »wenn die ernste Gefahr einer Wiederaufnahme der wettbewerbswidrigen Praxis besteht«.
-* **OGH RS0122739:** Es kann bei einer Amtspartei angenommen werden, »wenn die Verhängung einer Geldbuße« noch in Betracht kommt.
+* **OGH RS0124467:** Ein Interesse an der Feststellung besteht, »wenn die ernste Gefahr einer Wiederaufnahme der wettbewerbswidrigen Praxis besteht und deshalb eine Klarstellung der Rechtslage geboten erscheint«. Das Modell verlangt beides.
+* **OGH RS0122739:** Das Interesse »kann bei einer Amtspartei angenommen werden«, wenn eine Geldbuße noch in Betracht kommt. Andere Antragsteller können sich darauf nicht berufen.
 * **OGH RS0124142** (16 Ok 8/08, zur Fassung bis 28. Februar 2013): Mögliche zivilrechtliche Ansprüche allein genügten nicht.
 * **OGH RS0130875** (16 Ok 2/16): »Auch für Feststellungen nach § 28 Abs 2 KartG ist ein rechtliches Interesse erforderlich.«
 * **OGH RS0130405:** § 28 Abs 2 »bezieht sich nur auf den Bereich des KartellG«. Ob Art. 101 AEUV verletzt ist, kann danach nicht festgestellt werden.
@@ -39,6 +39,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 6, 26, 27, 28 und 28a (Justiz, Vw
 * **§ 28 Abs 1a „auch“:** Die Liste nennt nur Beispiele (so auch 16 Ok 2/16). Andere Interessen sind Eingabe.
 * **§ 28 Abs 1a Z 2:** Die Ausnahme „es sei denn“ bezieht das Modell nur auf den Schadenersatz, wie die Erläuterungen (ErläutRV 1804). Der Fall des Kronzeugen bleibt davon unberührt.
 * **Kronzeuge vor dem 1. März 2013:** Ob ein Interesse auch ohne Abs 1a bestand, ist nicht belegt, daher `offen`.
+* **§ 27, Ende und Wiederaufnahme:** Mit der Entscheidung über die Zusagen endet das Verfahren. Nimmt das Gericht es nach § 27 Abs 2 wieder auf, geht es weiter (`nachZusage`).
 * **§ 28a:** Die Feststellung verlangt mehrere Voraussetzungen; dass der Markt mehrseitig und digital ist, ist Eingabe.
 
 ## Zeitlicher Bereich
@@ -55,12 +56,12 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 6, 26, 27, 28 und 28a (Justiz, Vw
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 26, 27, 28, 28a KartG, OGH RS0116044, RS0124464, RS0124467, RS0122739, RS0124142, RS0130875, RS0130405 (Verbot von Vergeltung, Abstellung, Zusagen, Feststellungen) | `kartg_vergeltung`, `kartg_abstellung_nur_laufend`, `kartg_strukturauftrag`, `kartg_zusage`, `kartg_zusage_wiederaufnahme`, `kartg_feststellung_schadenersatz`, `kartg_feststellung_interesse`, `kartg_feststellung_sachverhalt`, `kartg_digitale_marktmacht`
+-- Modultabelle: §§ 6, 26, 27, 28, 28a KartG, OGH RS0116044, RS0124464, RS0124467, RS0122739, RS0124142, RS0130875, RS0130405 (Verbot von Vergeltung, Abstellung, Zusagen, Feststellungen) | `kartg_vergeltung`, `kartg_abstellung_nur_laufend`, `kartg_strukturauftrag`, `kartg_zusage`, `kartg_zusage_wiederaufnahme`, `kartg_zusage_beendet`, `kartg_feststellung_schadenersatz`, `kartg_feststellung_interesse`, `kartg_feststellung_sachverhalt`, `kartg_digitale_marktmacht`
 
 namespace AustrianLawLean.KartG.Abstellung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
+open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
@@ -147,8 +148,8 @@ theorem kartg_strukturauftrag :
 
 /-! ## Verpflichtungszusagen (§ 27) -/
 
-/-- § 27 Abs 1: Kann das Gericht Zusagen für bindend erklären, statt den Verstoß abzustellen? `schliesstKuenftigeAus`: Es ist zu erwarten, dass die Zusagen künftige Verstöße ausschließen, auch nach den Stellungnahmen der Marktteilnehmer. Mit der Entscheidung ist das Verfahren beendet.
-    * @key p27/abs1/satz1, p27/abs1/satz2 -/
+/-- § 27 Abs 1: Kann das Gericht Zusagen für bindend erklären, statt den Verstoß abzustellen? `schliesstKuenftigeAus`: Es ist zu erwarten, dass die Zusagen künftige Verstöße ausschließen, auch nach den Stellungnahmen der Marktteilnehmer. Was danach mit dem Verfahren geschieht, rechnet `nachZusage`.
+    * @key p27/abs1/satz1 -/
 def zusageBindend (abstellen : Ausgang) (schliesstKuenftigeAus : Wertung) : Ausgang :=
   match abstellen with
   | .besteht => folgeWenn schliesstKuenftigeAus
@@ -171,6 +172,31 @@ theorem kartg_zusage_wiederaufnahme :
     wiederaufnahme .ja .nein .nein = .besteht ∧ wiederaufnahme .nein .ja .nein = .besteht ∧ wiederaufnahme .nein .nein .ja = .besteht ∧ wiederaufnahme .nein .nein .nein = .nichtGeregelt ∧ wiederaufnahme .nein .offen .nein = .offen := by
   decide
 
+/-- Wie es mit dem Verfahren über den Verstoß steht. -/
+inductive Verfahren where
+  /-- Es läuft. -/
+  | laeuft
+  /-- Es ist beendet. -/
+  | beendet
+  /-- Das Gericht muss es wieder aufnehmen. -/
+  | wiederaufzunehmen
+  /-- Ob es wieder aufzunehmen ist, ist offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 27 Abs 1 Satz 2, Abs 2: Wie steht es um das Verfahren? `fuerBindendErklaert`: Das Gericht hat Zusagen für bindend erklärt. Damit ist das Verfahren beendet, solange kein Grund für die Wiederaufnahme besteht.
+    * @key p27/abs1/satz2 -/
+def nachZusage (fuerBindendErklaert : Bool) (wiederaufnahmegrund : Ausgang) : Verfahren :=
+  if !fuerBindendErklaert then .laeuft else match wiederaufnahmegrund with
+  | .besteht => .wiederaufzunehmen
+  | .offen => .offen
+  | _ => .beendet
+
+/-- Erklärt das Gericht Zusagen für bindend, ist das Verfahren zu Ende. Hält das Unternehmen seine Zusage nicht ein, muss das Gericht es wieder aufnehmen. -/
+theorem kartg_zusage_beendet :
+    nachZusage true (wiederaufnahme .nein .nein .nein) = .beendet ∧ nachZusage true (wiederaufnahme .nein .ja .nein) = .wiederaufzunehmen ∧ nachZusage true (wiederaufnahme .nein .offen .nein) = .offen ∧ nachZusage false (wiederaufnahme .nein .nein .nein) = .laeuft := by
+  decide
+
 /-! ## Feststellungen (§ 28) -/
 
 /-- Warum jemand den beendeten Verstoß feststellen lassen will. -/
@@ -179,10 +205,10 @@ inductive Interesse where
   | kronzeuge
   /-- Abs 1a Z 2: um Schadenersatz geltend zu machen. `entschiedenOderAnhaengig`: Das Kartellgericht hat den Verstoß schon abgestellt, mit Geldbuße belegt oder festgestellt, oder ein solches Verfahren läuft. -/
   | schadenersatz (entschiedenOderAnhaengig : Bool)
-  /-- Es besteht die ernste Gefahr, dass der Verstoß wieder beginnt. -/
-  | wiederholungsgefahr
-  /-- Eine Amtspartei beantragt die Feststellung, und eine Geldbuße ist noch möglich. -/
-  | geldbusseMoeglich
+  /-- Der Verstoß könnte wieder beginnen (RS0124467). `ernsteGefahr`: Die Gefahr ist ernst. `klarstellungGeboten`: Deshalb erscheint eine Klarstellung der Rechtslage geboten. -/
+  | wiederholungsgefahr (ernsteGefahr klarstellungGeboten : Wertung)
+  /-- Eine Geldbuße kommt noch in Betracht (RS0122739). `amtspartei`: Eine Amtspartei beantragt die Feststellung. `nochMoeglich`: Die Geldbuße ist noch möglich. -/
+  | geldbusse (amtspartei : Bool) (nochMoeglich : Wertung)
   /-- Ein anderes Interesse. `berechtigt`: Ist es berechtigt? -/
   | anderes (berechtigt : Wertung)
   deriving DecidableEq, Repr
@@ -194,7 +220,8 @@ def Interesse.berechtigt (i : Interesse) (antrag : KalenderTag) : Wertung :=
   match i with
   | .kronzeuge => if abs1a then .ja else .offen
   | .schadenersatz entschieden => if abs1a && !entschieden then .ja else .nein
-  | .wiederholungsgefahr | .geldbusseMoeglich => .ja
+  | .wiederholungsgefahr gefahr geboten => und gefahr geboten
+  | .geldbusse amtspartei moeglich => und (ofBool amtspartei) moeglich
   | .anderes w => w
 
 /-- § 28 Abs 1: Muss das Kartellgericht den Verstoß feststellen? Nur, wenn er beendet ist und ein berechtigtes Interesse besteht. `none`: Der Antrag wäre vor dem Inkrafttreten des Gesetzes am 1. Jänner 2006.
@@ -207,10 +234,11 @@ theorem kartg_feststellung_schadenersatz :
     feststellung .ja (.schadenersatz false) (kt 2013 3 1) = some .besteht ∧ feststellung .ja (.schadenersatz false) (kt 2013 2 28) = some .nichtGeregelt ∧ feststellung .ja (.schadenersatz true) (kt 2026 12 25) = some .nichtGeregelt ∧ feststellung .nein (.schadenersatz false) (kt 2026 12 25) = some .nichtGeregelt ∧ feststellung .ja (.schadenersatz false) (kt 2005 12 31) = none := by
   decide
 
-/-- Beim Kronzeugen, bei Wiederholungsgefahr und solange eine Geldbuße möglich ist, wird festgestellt. Jedes andere Interesse muss für sich berechtigt sein. -/
+/-- Beim Kronzeugen wird festgestellt, bei ernster Wiederholungsgefahr nur, wenn deshalb eine Klarstellung geboten ist. Dass noch eine Geldbuße möglich ist, hilft nur einer Amtspartei. Jedes andere Interesse muss für sich berechtigt sein. -/
 theorem kartg_feststellung_interesse :
-    feststellung .ja .kronzeuge (kt 2013 3 1) = some .besteht ∧ feststellung .ja .kronzeuge (kt 2013 2 28) = some .offen ∧ feststellung .ja .wiederholungsgefahr (kt 2006 1 1) = some .besteht ∧ feststellung .ja .geldbusseMoeglich (kt 2026 12 25) = some .besteht ∧
-    feststellung .ja (.anderes .nein) (kt 2026 12 25) = some .nichtGeregelt ∧ feststellung .ja (.anderes .offen) (kt 2026 12 25) = some .offen ∧ feststellung .offen .wiederholungsgefahr (kt 2026 12 25) = some .offen := by
+    feststellung .ja .kronzeuge (kt 2013 3 1) = some .besteht ∧ feststellung .ja .kronzeuge (kt 2013 2 28) = some .offen ∧ feststellung .ja (.wiederholungsgefahr .ja .ja) (kt 2006 1 1) = some .besteht ∧ feststellung .ja (.wiederholungsgefahr .ja .nein) (kt 2026 12 25) = some .nichtGeregelt ∧ feststellung .ja (.wiederholungsgefahr .nein .ja) (kt 2026 12 25) = some .nichtGeregelt ∧
+    feststellung .ja (.geldbusse true .ja) (kt 2026 12 25) = some .besteht ∧ feststellung .ja (.geldbusse false .ja) (kt 2026 12 25) = some .nichtGeregelt ∧ feststellung .ja (.geldbusse true .nein) (kt 2026 12 25) = some .nichtGeregelt ∧
+    feststellung .ja (.anderes .nein) (kt 2026 12 25) = some .nichtGeregelt ∧ feststellung .ja (.anderes .offen) (kt 2026 12 25) = some .offen ∧ feststellung .offen (.wiederholungsgefahr .ja .ja) (kt 2026 12 25) = some .offen := by
   decide
 
 /-- § 28 Abs 2: Muss das Gericht feststellen, ob ein Sachverhalt diesem Gesetz unterliegt? `nurUnionsrecht`: Gefragt ist nur, ob Art. 101 AEUV oder eine Gruppenfreistellung der EU eingehalten ist. `konkret`: Es geht um einen konkreten Sachverhalt.
@@ -230,15 +258,16 @@ theorem kartg_feststellung_sachverhalt :
 def feststellungDigital (tag : KalenderTag) (mehrseitigDigital marktbeherrschend berechtigtesInteresse : Wertung) : Option Ausgang :=
   if tag.val.lt (kt 2021 9 10).val then none else some (folgeWenn (und mehrseitigDigital (und marktbeherrschend berechtigtesInteresse)))
 
-/-- § 28a Satz 2: Muss das Gericht später feststellen, dass die Marktbeherrschung nicht mehr besteht? Den Antrag stellt der betroffene Unternehmer.
+/-- § 28a Satz 2: Muss das Gericht später feststellen, dass die Marktbeherrschung nicht mehr besteht? Den Antrag stellt der betroffene Unternehmer. `fruehereFeststellung`: Das Gericht hat die Marktbeherrschung nach Satz 1 festgestellt; die Umstände müssen sich danach geändert haben. `none`: § 28a gilt erst seit 10. September 2021.
     * @key p28a/t1/satz2 -/
-def feststellungBeendet (antragDesBetroffenen : Bool) (umstaendeGeaendert nochMarktbeherrschend : Wertung) : Ausgang :=
-  if antragDesBetroffenen then folgeWenn (und umstaendeGeaendert (nicht nochMarktbeherrschend)) else .nichtGeregelt
+def feststellungBeendet (tag : KalenderTag) (fruehereFeststellung antragDesBetroffenen : Bool) (umstaendeGeaendert nochMarktbeherrschend : Wertung) : Option Ausgang :=
+  if tag.val.lt (kt 2021 9 10).val then none else some (folgeWenn (und (ofBool (fruehereFeststellung && antragDesBetroffenen)) (und umstaendeGeaendert (nicht nochMarktbeherrschend))))
 
-/-- Eine große Plattform kann als marktbeherrschend festgestellt werden, ohne dass sie etwas Verbotenes getan hat. Verliert sie ihre Stellung, kann sie das feststellen lassen. -/
+/-- Eine große Plattform kann als marktbeherrschend festgestellt werden, ohne dass sie etwas Verbotenes getan hat. Verliert sie danach ihre Stellung, kann sie das feststellen lassen. Ohne frühere Feststellung geht das nicht. -/
 theorem kartg_digitale_marktmacht :
     feststellungDigital (kt 2021 9 10) .ja .ja .ja = some .besteht ∧ feststellungDigital (kt 2021 9 9) .ja .ja .ja = none ∧ feststellungDigital (kt 2026 12 25) .nein .ja .ja = some .nichtGeregelt ∧ feststellungDigital (kt 2026 12 25) .ja .nein .ja = some .nichtGeregelt ∧ feststellungDigital (kt 2026 12 25) .ja .ja .nein = some .nichtGeregelt ∧
-    feststellungBeendet true .ja .nein = .besteht ∧ feststellungBeendet true .ja .ja = .nichtGeregelt ∧ feststellungBeendet true .nein .nein = .nichtGeregelt ∧ feststellungBeendet true .ja .offen = .offen ∧ feststellungBeendet false .ja .nein = .nichtGeregelt := by
+    feststellungBeendet (kt 2026 12 25) true true .ja .nein = some .besteht ∧ feststellungBeendet (kt 2026 12 25) false true .ja .nein = some .nichtGeregelt ∧ feststellungBeendet (kt 2026 12 25) true false .ja .nein = some .nichtGeregelt ∧ feststellungBeendet (kt 2026 12 25) true true .ja .ja = some .nichtGeregelt ∧ feststellungBeendet (kt 2026 12 25) true true .nein .nein = some .nichtGeregelt ∧ feststellungBeendet (kt 2026 12 25) true true .ja .offen = some .offen ∧
+    feststellungBeendet (kt 2021 9 10) true true .ja .nein = some .besteht ∧ feststellungBeendet (kt 2021 9 9) true true .ja .nein = none := by
   decide
 
 end AustrianLawLean.KartG.Abstellung

@@ -98,8 +98,8 @@ inductive Beziehung where
   | vertikal
   deriving DecidableEq, Repr
 
-/-- § 1 Abs 1 und 3 KartG: Die drei Formen eines Kartells. Nichtig sind nur Vereinbarungen und Beschlüsse.
-    * @key 20004174/p1/abs1 -/inductive Form where
+/-- § 1 Abs 1 und 3 KartG: Die drei Formen eines Kartells. Nichtig sind nur Vereinbarungen und Beschlüsse. -/
+inductive Form where
   /-- Vereinbarung zwischen Unternehmern. -/
   | vereinbarung
   /-- Beschluss einer Unternehmervereinigung. -/

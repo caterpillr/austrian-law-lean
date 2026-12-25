@@ -29,6 +29,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 3, 18, 20, 21, 23, 24 und 25 (Jus
 * **Der Ort der Absprache ist gleichgültig** (`kartg_wirkung_im_inland`).
 * **Bei der Kfz-Haftpflicht ist die Prämie nicht ausgenommen** (`kartg_ausnahmen`): Absprachen über die Prämienbeträge des Unternehmenstarifs fallen unter das Gesetz, obwohl die Finanzmarktaufsicht zuständig ist.
 * **Zwei Töchter eines Konzerns werden zusammengezählt** (`kartg_marktanteil`). So kann ein Unternehmen mit 18 % über die Grenze von 30 % kommen, ab der es beweisen muss, dass es nicht marktbeherrschend ist.
+* **Knapp über 5 % ist mehr als 5 %** (`kartg_marktanteil_genau`): Der Anteil wird nicht gerundet. Mit 5,05 % und nur zwei Wettbewerbern greift die Vermutung schon.
 * **Eine Verordnung kann Umsätze auf kleinen Märkten vervielfachen** (`kartg_umsatzfaktor`), damit auch kleinere Zusammenschlüsse angemeldet werden müssen.
 
 ## Auslegung
@@ -48,12 +49,12 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 3, 18, 20, 21, 23, 24 und 25 (Jus
 * @nicht-modelliert p25: Vorschriften über Preise bleiben unberührt; welche es gibt, steht in anderen Gesetzen.
 * @nicht-modelliert p3/abs1/satz2: Eine Verordnung kann auf die jeweils geltende Verordnung der EU verweisen.
 * @nicht-modelliert p18/abs2/satz2, p18/abs2/z1-3: Umstände, die vor einer Verordnung zu berücksichtigen sind; die Liste ist nur beispielhaft.
-* Ob es Verordnungen nach §§ 3 oder 18 gibt, ist nicht abgefragt.
+* Ob es Verordnungen nach §§ 3 oder 18 gibt, ist nicht geklärt. Gesucht am 25. Dezember 2026 im RIS: Im Bundesgesetzblatt seit 2004 nennen nur Gesetze das Kartellgesetz, keine Verordnung. Auch im geltenden Bundesrecht ist keine gefunden. Die Suche geht nur nach Wörtern, nicht nach der gesetzlichen Grundlage; ältere Verordnungen sind damit nicht ausgeschlossen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 18, 20, 21, 23, 24, 25 KartG, OGH RS0124671, RS0124421, RS0120555, RS0123878 (Wirkung im Inland, Ausnahmen, Berechnung von Marktanteilen, Verordnungen) | `kartg_wirkung_im_inland`, `kartg_ausnahmen`, `kartg_marktanteil`, `kartg_mindestens_promille`, `kartg_verordnung_wer`, `kartg_umsatzfaktor`
+-- Modultabelle: §§ 3, 18, 20, 21, 23, 24, 25 KartG, OGH RS0124671, RS0124421, RS0120555, RS0123878 (Wirkung im Inland, Ausnahmen, Berechnung von Marktanteilen, Verordnungen) | `kartg_wirkung_im_inland`, `kartg_ausnahmen`, `kartg_marktanteil`, `kartg_marktanteil_genau`, `kartg_vermutung_ganze_promille`, `kartg_verordnung_wer`, `kartg_umsatzfaktor`
 
 namespace AustrianLawLean.KartG.Geltung
 
@@ -122,27 +123,55 @@ structure Anbieter where
     * @key p23 -/
 def gesamtmarkt (bs : List Anbieter) : Nat := ((bs.filter (·.selberBedarf)).map (·.inland)).sum
 
-/-- § 21: Der Marktanteil einer Gruppe in Promille, abgerundet. Verbundene Unternehmen gelten als eines (Z 2). `none`: Es gibt keinen Absatz auf diesem Markt.
+/-- Ein Marktanteil als Bruch, ohne Rundung. -/
+structure Anteil where
+  /-- Was die Gruppe im Inland absetzt. -/
+  teil : Nat
+  /-- Was alle zusammen im Inland absetzen. -/
+  gesamt : Nat
+  deriving DecidableEq, Repr
+
+/-- § 21: Der Marktanteil einer Gruppe. Verbundene Unternehmen gelten als eines (Z 2). `none`: Es gibt keinen Absatz auf diesem Markt.
     * @key p21/z2 -/
-def anteilPromille (bs : List Anbieter) (gruppe : Nat) : Option Nat :=
-  if gesamtmarkt bs = 0 then none else some (1000 * gesamtmarkt (bs.filter (·.gruppe = gruppe)) / gesamtmarkt bs)
+def anteil (bs : List Anbieter) (gruppe : Nat) : Option Anteil :=
+  if gesamtmarkt bs = 0 then none else some ⟨gesamtmarkt (bs.filter (·.gruppe = gruppe)), gesamtmarkt bs⟩
+
+/-- Beträgt der Anteil mindestens so viele Promille? -/
+def Anteil.mindestens (a : Anteil) (promille : Nat) : Bool := promille * a.gesamt ≤ 1000 * a.teil
+
+/-- Beträgt der Anteil mehr als so viele Promille? -/
+def Anteil.mehrAls (a : Anteil) (promille : Nat) : Bool := promille * a.gesamt < 1000 * a.teil
+
+/-- § 4 Abs 2 mit dem genauen Anteil: Aus welchen Gründen muss der Unternehmer beweisen, dass er nicht marktbeherrschend ist? `wettbewerber`: Zahl der Unternehmer, deren Wettbewerb er ausgesetzt ist. `vierGroesste`: gemeinsamer Anteil der vier größten Unternehmer, wenn er zu ihnen gehört, sonst `none`. Bei ganzen Promille ergibt das dasselbe wie `Marktbeherrschung.vermutung` (`kartg_vermutung_ganze_promille`).
+    * @key p4/abs2 -/
+def Anteil.vermutung (a : Anteil) (wettbewerber : Nat) (vierGroesste : Option Anteil) : List Marktbeherrschung.Vermutungsgrund :=
+  (if a.mindestens 300 then [.z1] else []) ++ (if a.mehrAls 50 && decide (wettbewerber ≤ 2) then [.z2] else []) ++ (if a.mehrAls 50 && vierGroesste.any (·.mindestens 800) then [.z3] else [])
 
 /-- Der Markt für Mineralwasser: Zwei Töchter desselben Konzerns (Gruppe 1) haben 18 und 13, ein ausländischer Anbieter 40, ein weiterer 29. Dazu kommt ein Limonadenhersteller, dessen Ware einen anderen Bedarf deckt. -/
 def mineralwasser : List Anbieter := [⟨1, 18, true, false⟩, ⟨1, 13, true, false⟩, ⟨2, 40, true, true⟩, ⟨3, 29, true, false⟩, ⟨4, 500, false, false⟩]
 
 /-- Die zwei Töchter haben zusammen 31 %. Damit gilt die Vermutung des § 4 Abs 2 Z 1. Jede für sich läge darunter. Ohne den ausländischen Anbieter wäre der Anteil viel höher. -/
 theorem kartg_marktanteil :
-    gesamtmarkt mineralwasser = 100 ∧ anteilPromille mineralwasser 1 = some 310 ∧ anteilPromille mineralwasser 2 = some 400 ∧ anteilPromille mineralwasser 4 = some 0 ∧ anteilPromille [] 1 = none ∧
-    (anteilPromille mineralwasser 1).map (fun a => Marktbeherrschung.vermutung ⟨a, 10, false, 0⟩) = some [.z1] ∧
-    (anteilPromille [⟨1, 18, true, false⟩, ⟨5, 13, true, false⟩, ⟨2, 40, true, true⟩, ⟨3, 29, true, false⟩] 1).map (fun a => Marktbeherrschung.vermutung ⟨a, 10, false, 0⟩) = some [] ∧
-    anteilPromille (mineralwasser.filter fun b => !b.auslaendisch) 1 = some 516 := by
+    gesamtmarkt mineralwasser = 100 ∧ anteil mineralwasser 1 = some ⟨31, 100⟩ ∧ anteil mineralwasser 2 = some ⟨40, 100⟩ ∧ anteil mineralwasser 4 = some ⟨0, 100⟩ ∧ anteil [] 1 = none ∧
+    (anteil mineralwasser 1).map (·.vermutung 10 none) = some [.z1] ∧
+    (anteil [⟨1, 18, true, false⟩, ⟨5, 13, true, false⟩, ⟨2, 40, true, true⟩, ⟨3, 29, true, false⟩] 1).map (·.vermutung 10 none) = some [] ∧
+    anteil (mineralwasser.filter fun b => !b.auslaendisch) 1 = some ⟨31, 60⟩ := by
   decide
 
-/-- Das Abrunden schadet bei Grenzen mit „mindestens“ nicht: Der gerundete Anteil erreicht `p` Promille genau dann, wenn es der genaue Anteil tut. Bei „mehr als 5 %“ kann es abweichen, etwa bei 5,05 %. -/
-theorem kartg_mindestens_promille (bs : List Anbieter) (g p : Nat) (h : gesamtmarkt bs ≠ 0) :
-    ∃ a, anteilPromille bs g = some a ∧ (p ≤ a ↔ p * gesamtmarkt bs ≤ 1000 * gesamtmarkt (bs.filter (·.gruppe = g))) := by
-  refine ⟨_, ite_eq_right h, ?_⟩
-  exact Nat.le_div_iff_mul_le (Nat.pos_of_ne_zero h)
+/-- Ein Anbieter hat 5,05 % und nur zwei Wettbewerber oder gehört zu den vier größten mit zusammen 80 %: Die Vermutung greift, weil das mehr als 5 % sind. Bei genau 5 % greift sie nicht. 29,99 % sind weniger als 30 %, 79,99 % weniger als 80 %. -/
+theorem kartg_marktanteil_genau :
+    (anteil [⟨1, 505, true, false⟩, ⟨2, 9495, true, false⟩] 1).map (·.vermutung 2 none) = some [.z2] ∧ (⟨505, 10000⟩ : Anteil).vermutung 8 (some ⟨80, 100⟩) = [.z3] ∧ (⟨500, 10000⟩ : Anteil).vermutung 2 (some ⟨80, 100⟩) = [] ∧
+    (⟨505, 10000⟩ : Anteil).vermutung 3 none = [] ∧ (⟨505, 10000⟩ : Anteil).vermutung 3 (some ⟨7999, 10000⟩) = [] ∧ (⟨3000, 10000⟩ : Anteil).vermutung 3 none = [.z1] ∧ (⟨2999, 10000⟩ : Anteil).vermutung 3 none = [] := by
+  decide
+
+/-- Hat ein Unternehmen genau `t` Promille, kommt dasselbe heraus wie in `KartG.Marktbeherrschung`, für jeden Anteil und jede Zahl der Wettbewerber. -/
+theorem kartg_vermutung_ganze_promille (t w v : Nat) :
+    (⟨t, 1000⟩ : Anteil).vermutung w (some ⟨v, 1000⟩) = Marktbeherrschung.vermutung ⟨t, w, true, v⟩ ∧ (⟨t, 1000⟩ : Anteil).vermutung w none = Marktbeherrschung.vermutung ⟨t, w, false, v⟩ := by
+  have h1 : 300 * 1000 ≤ 1000 * t ↔ 300 ≤ t := by omega
+  have h2 : 50 * 1000 < 1000 * t ↔ 50 < t := by omega
+  have h3 : 800 * 1000 ≤ 1000 * v ↔ 800 ≤ v := by omega
+  simp only [Anteil.vermutung, Anteil.mindestens, Anteil.mehrAls, Marktbeherrschung.vermutung, Option.any, h1, h2, h3]
+  simp
 
 /-! ## Verordnungen (§§ 3, 18) -/
 

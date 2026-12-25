@@ -160,7 +160,7 @@ inductive Vorschrift23_91 where
   | fbg13Abs2
   /-- § 9, § 13 oder § 13a HGB in der Fassung des Art. II. -/
   | hgb9_13_13a
-  /-- §§ 29 Abs 2 Z 3, 33 Abs 1 Z 3, 91, 233 Abs 7, 240 Abs 1 zweiter Satz und 249 AktG in der Fassung des Art. II. -/
+  /-- §§ 29 Abs 2 Z 3, 33 Abs 1 Z 3, 91, 233 Abs 7, 240 Abs 1 zweiter Satz und 249 AktG in der Fassung des Art. III (so BGBl. Nr. 10/1991 und der Art. 23 AktG; der RIS-Text des Art. 23 GmbHG schreibt ‚Art. II‘). -/
   | aktgGenannt
   /-- § 9 Abs 2 GmbHG, Ziffer `z`, in der Fassung des Art. IV. -/
   | gmbhg9Abs2 (z : Nat)

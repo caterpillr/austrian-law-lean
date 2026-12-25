@@ -20,7 +20,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 36 und 37 (Justiz, VwGH, VfGH). 1
 * **OGH RS0120556** (16 Ok 1/06): Das Interesse besteht, wenn das Verhalten »eine unmittelbare rechtliche Wirkung auf die Rechtsstellung des Antragstellers besitzt« oder seine wirtschaftlichen Verhältnisse unmittelbar beeinflussen kann.
 * **OGH RS0128248** (16 Ok 3/12, zur Fassung bis 28. Februar 2013): Maßnahmen nach § 16 Z 1 konnte damals jeder Unternehmer mit Interesse beantragen.
 * **OGH RS0123090:** Eine Amtspartei muss keine »bestimmte Strafhöhe« fordern.
-* **VwGH Ra 2015/03/0038:** Ein Beschluss, der wegen eines Rekurses »nicht in Rechtskraft erwachsen ist«, wird nicht in der Ediktsdatei veröffentlicht.
+* **VwGH Ra 2015/03/0038** (zu einem Auskunftsbegehren, zu § 37 nur in der Begründung): Ein Beschluss, der wegen eines Rekurses »nicht in Rechtskraft erwachsen ist«, wird nicht in der Ediktsdatei veröffentlicht.
 
 **Materialien** (Auslegungshilfe): ErläutRV 1804 BlgNR XXIV. GP zu §§ 36 und 37; ErläutRV 1522 BlgNR XXV. GP zu § 37; ErläutRV 951 BlgNR XXVII. GP zu §§ 28a, 36 und 37.
 
@@ -35,7 +35,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 36 und 37 (Justiz, VwGH, VfGH). 1
 ## Befunde
 
 * **Ein Mitbewerber kann ein Kartell abstellen lassen, aber keine Geldbuße beantragen** (`kartg_antrag_wer`).
-* **Hat die Wettbewerbsbehörde einen Kronzeugen,** kann der Bundeskartellanwalt gegen diesen keine Geldbuße mehr beantragen (`kartg_antrag_kronzeuge`).
+* **Hat die Wettbewerbsbehörde einen Kronzeugen,** kann der Bundeskartellanwalt gegen diesen wegen desselben Verstoßes keine Geldbuße mehr beantragen (`kartg_antrag_kronzeuge`). Wegen anderer Verstöße kann er es.
 * **Wer den Antrag zurücknimmt, beendet das Verfahren noch nicht** (`kartg_ruecknahme_frist`): Beide Amtsparteien haben 14 Tage, um es fortzusetzen.
 * **Zwangsgelder und Aufträge an Banken** nennt § 37 nicht (`kartg_veroeffentlichung`).
 
@@ -44,6 +44,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 36 und 37 (Justiz, VwGH, VfGH). 1
 * **§ 36 Abs 5:** Die 14 Tage laufen für jede Amtspartei ab der Zustellung an sie. Es ist eine Frist im Verfahren, daher zählt der nächste Werktag, wenn sie an einem freien Tag endet.
 * **§ 36 Abs 5, nach der Entscheidung ohne Rekurs:** Der Antrag kann nur „bis zur Entscheidung“ zurückgenommen werden, danach ist es `ausgeschlossen`.
 * **§ 37 in der Fassung bis 30. April 2017:** Ob auch abweisende Entscheidungen über Verstöße und Geldbußen zu veröffentlichen waren, war nicht ausdrücklich geregelt (`offen`). Die Erläuterungen (ErläutRV 1522) sahen darin eine Änderung.
+* **§ 37, Auftrag nach § 19 Abs 3:** Das Gericht trägt einer Bank auf, ein Verhalten „abzustellen“. Ob das eine Entscheidung „über die Abstellung einer Zuwiderhandlung“ ist, die zu veröffentlichen ist, sagt das Gesetz nicht. Eine Entscheidung dazu ist nicht gefunden (`offen`).
 * **Alte Verfahren mit Entscheidung ab 10. September 2021:** Für einen Antrag vor dem 1. März 2013 ist nicht geregelt, ob die neue Fassung des § 37 gilt; das Modell antwortet `offen`.
 
 ## Zeitlicher Bereich
@@ -54,12 +55,14 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 36 und 37 (Justiz, VwGH, VfGH). 1
 ## Nicht modelliert
 
 * @nicht-modelliert p36/abs1: Der Grundsatz ist Hintergrund. Ausnahmen stehen bei der jeweiligen Regel, zum Beispiel in § 35d Abs 7.
-* @nicht-modelliert p37/abs1/satz2, p37/abs1/satz3, p37/abs2/satz1, p37/abs2/satz2: Welche Teile einer Entscheidung wegen Geschäftsgeheimnissen wegbleiben, bestimmt das Gericht im Einzelfall.
+* @nicht-modelliert p37/abs1/satz3: Welche Teile einer Entscheidung wegen Geschäftsgeheimnissen wegbleiben, bestimmt das Gericht im Einzelfall.
+* @nicht-modelliert p37/abs2/satz1: Die Parteien dürfen vorher sagen, welche Teile nicht veröffentlicht werden sollen. Eine Frist nennt das Gesetz nicht, und ob das Gericht ihnen folgt, ist eine Einzelfrage.
+* @nicht-modelliert p37/abs2/satz2: Über die Fassung, die veröffentlicht wird, entscheidet der Vorsitzende des Kartellgerichts mit Beschluss; das ist eine Regel über die Besetzung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 36, 37 KartG, OGH RS0120556, RS0128248, RS0123090, VwGH Ra 2015/03/0038 (Antragsrecht, Inhalt des Geldbußenantrags, Höhe, Zurücknahme, Veröffentlichung) | `kartg_antrag_wer`, `kartg_antrag_kronzeuge`, `kartg_antrag_uebergang`, `kartg_antrag_digital`, `kartg_geldbussenantrag_inhalt`, `kartg_nie_mehr_als_beantragt`, `kartg_ruecknahme`, `kartg_ruecknahme_frist`, `kartg_veroeffentlichung`, `kartg_veroeffentlichung_frueher`, `kartg_veroeffentlichung_abgeaendert`
+-- Modultabelle: §§ 36, 37 KartG, OGH RS0120556, RS0128248, RS0123090, VwGH Ra 2015/03/0038 (Antragsrecht, Inhalt des Geldbußenantrags, Höhe, Zurücknahme, Veröffentlichung) | `kartg_antrag_wer`, `kartg_antrag_kronzeuge`, `kartg_antrag_uebergang`, `kartg_antrag_digital`, `kartg_geldbussenantrag_inhalt`, `kartg_nie_mehr_als_beantragt`, `kartg_ruecknahme`, `kartg_ruecknahme_frist`, `kartg_veroeffentlichung`, `kartg_veroeffentlichung_frueher`, `kartg_veroeffentlichung_inhalt`, `kartg_veroeffentlichung_abgeaendert`
 
 namespace AustrianLawLean.KartG.AntragUndVeroeffentlichung
 
@@ -77,7 +80,7 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 inductive Antragsteller where
   /-- Die Bundeswettbewerbsbehörde (Amtspartei). -/
   | bundeswettbewerbsbehoerde
-  /-- Der Bundeskartellanwalt (Amtspartei). `wegenKronzeugenBenachrichtigt`: Die Bundeswettbewerbsbehörde hat ihm mitgeteilt, dass sie diesen Unternehmer als Kronzeugen behandelt (Abs 3). -/
+  /-- Der Bundeskartellanwalt (Amtspartei). `wegenKronzeugenBenachrichtigt`: Die Bundeswettbewerbsbehörde hat ihm mitgeteilt, dass sie diesen Unternehmer wegen des Verstoßes, um den es im Antrag geht, als Kronzeugen behandelt (Abs 3). -/
   | bundeskartellanwalt (wegenKronzeugenBenachrichtigt : Bool)
   /-- Eine Behörde, die einen Wirtschaftszweig reguliert, zum Beispiel die E-Control. -/
   | regulator
@@ -129,7 +132,10 @@ def Antragsteller.antragsrecht (a : Antragsteller) (g : Antrag) (eingebracht : K
   | .massnahmeFalscheAngaben | .feststellungKronzeuge => some (if eingebracht.val.lt (kt 2013 3 1).val then a.allgemein else nurAmtsparteien)
   | .digitaleMarktmacht => if vor2021 then none else some (if a = .regulator then .besteht else nurAmtsparteien)
   | .digitaleMarktmachtVorbei => if vor2021 then none else some (match a with
-    | .unternehmer betroffen => folgeWenn betroffen
+    | .unternehmer betroffen => match betroffen with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen
     | .bundeswettbewerbsbehoerde | .bundeskartellanwalt _ | .regulator => .offen
     | .kammer | .anderer => .ausgeschlossen)
   | .sonstiger => some a.allgemein
@@ -141,7 +147,7 @@ theorem kartg_antrag_wer :
     ([.regulator, .kammer, .bundeswettbewerbsbehoerde, .bundeskartellanwalt true] : List Antragsteller).all (fun a => a.antragsrecht .sonstiger (kt 2006 1 1) = some .besteht) = true ∧ Antragsteller.kammer.antragsrecht .sonstiger (kt 2005 12 31) = none := by
   decide
 
-/-- Behandelt die Bundeswettbewerbsbehörde einen Unternehmer als Kronzeugen und hat sie das mitgeteilt, kann der Bundeskartellanwalt gegen ihn keine Geldbuße beantragen. Andere Anträge bleiben ihm. -/
+/-- Behandelt die Bundeswettbewerbsbehörde einen Unternehmer als Kronzeugen und hat sie das mitgeteilt, kann der Bundeskartellanwalt gegen ihn wegen dieses Verstoßes keine Geldbuße beantragen. Andere Anträge bleiben ihm, auch eine Geldbuße wegen eines anderen Verstoßes, den die Mitteilung nicht betrifft. -/
 theorem kartg_antrag_kronzeuge :
     (Antragsteller.bundeskartellanwalt true).antragsrecht .geldbusse (kt 2026 12 25) = some .ausgeschlossen ∧ (Antragsteller.bundeskartellanwalt false).antragsrecht .geldbusse (kt 2026 12 25) = some .besteht ∧ (Antragsteller.bundeskartellanwalt true).antragsrecht .feststellungKronzeuge (kt 2026 12 25) = some .besteht ∧ (Antragsteller.bundeskartellanwalt true).antragsrecht .zwangsgeld (kt 2026 12 25) = some .besteht := by
   decide
@@ -151,16 +157,18 @@ theorem kartg_antrag_uebergang :
     (Antragsteller.unternehmer .ja).antragsrecht .massnahmeFalscheAngaben (kt 2013 2 28) = some .besteht ∧ (Antragsteller.unternehmer .ja).antragsrecht .massnahmeFalscheAngaben (kt 2013 3 1) = some .ausgeschlossen ∧ (Antragsteller.unternehmer .ja).antragsrecht .feststellungKronzeuge (kt 2013 3 1) = some .ausgeschlossen ∧ Antragsteller.bundeswettbewerbsbehoerde.antragsrecht .massnahmeFalscheAngaben (kt 2013 3 1) = some .besteht := by
   decide
 
-/-- Dass eine Plattform marktbeherrschend ist, können nur die Amtsparteien und die Regulatoren feststellen lassen. Dass sie es nicht mehr ist, kann die Plattform selbst beantragen. -/
+/-- Dass eine Plattform marktbeherrschend ist, können nur die Amtsparteien und die Regulatoren feststellen lassen. Dass sie es nicht mehr ist, kann die Plattform selbst beantragen, ein anderer Unternehmer nicht. -/
 theorem kartg_antrag_digital :
     Antragsteller.regulator.antragsrecht .digitaleMarktmacht (kt 2021 9 10) = some .besteht ∧ Antragsteller.regulator.antragsrecht .digitaleMarktmacht (kt 2021 9 9) = none ∧ Antragsteller.bundeswettbewerbsbehoerde.antragsrecht .digitaleMarktmacht (kt 2026 12 25) = some .besteht ∧ (Antragsteller.unternehmer .ja).antragsrecht .digitaleMarktmacht (kt 2026 12 25) = some .ausgeschlossen ∧ Antragsteller.kammer.antragsrecht .digitaleMarktmacht (kt 2026 12 25) = some .ausgeschlossen ∧
-    (Antragsteller.unternehmer .ja).antragsrecht .digitaleMarktmachtVorbei (kt 2021 9 10) = some .besteht ∧ (Antragsteller.unternehmer .ja).antragsrecht .digitaleMarktmachtVorbei (kt 2021 9 9) = none ∧ (Antragsteller.unternehmer .nein).antragsrecht .digitaleMarktmachtVorbei (kt 2026 12 25) = some .nichtGeregelt ∧ Antragsteller.regulator.antragsrecht .digitaleMarktmachtVorbei (kt 2026 12 25) = some .offen ∧ Antragsteller.kammer.antragsrecht .digitaleMarktmachtVorbei (kt 2026 12 25) = some .ausgeschlossen := by
+    (Antragsteller.unternehmer .ja).antragsrecht .digitaleMarktmachtVorbei (kt 2021 9 10) = some .besteht ∧ (Antragsteller.unternehmer .ja).antragsrecht .digitaleMarktmachtVorbei (kt 2021 9 9) = none ∧ (Antragsteller.unternehmer .nein).antragsrecht .digitaleMarktmachtVorbei (kt 2026 12 25) = some .ausgeschlossen ∧ (Antragsteller.unternehmer .offen).antragsrecht .digitaleMarktmachtVorbei (kt 2026 12 25) = some .offen ∧ Antragsteller.regulator.antragsrecht .digitaleMarktmachtVorbei (kt 2026 12 25) = some .offen ∧ Antragsteller.kammer.antragsrecht .digitaleMarktmachtVorbei (kt 2026 12 25) = some .ausgeschlossen := by
   decide
 
 /-! ## Der Antrag auf eine Geldbuße (§ 36 Abs 1a, Abs 2 Satz 2) -/
 
 /-- Was im Antrag stehen muss. -/
 inductive Inhalt where
+  /-- Ein bestimmtes Begehren: was das Gericht aussprechen soll. -/
+  | begehren
   /-- Gegen wen er sich richtet. -/
   | belangte
   /-- Die näheren Umstände des Verstoßes. -/
@@ -176,11 +184,11 @@ inductive Inhalt where
 /-- § 36 Abs 1a: Was muss ein Antrag auf eine Geldbuße enthalten? `bestimmteHoehe`: Es wird ein bestimmter Betrag beantragt. Für Anträge vor dem 1. März 2013 stand dazu nichts im Gesetz.
     * @key p36/abs1a/satz1, p36/abs1a/satz2, p36/abs1a/satz3 -/
 def geldbussenantragInhalt (eingebracht : KalenderTag) (bestimmteHoehe : Bool) : List Inhalt :=
-  if eingebracht.val.lt (kt 2013 3 1).val then [] else [.belangte, .umstaende, .ermittlungsergebnisse, .beweise] ++ if bestimmteHoehe then [.begruendungDerHoehe] else []
+  if eingebracht.val.lt (kt 2013 3 1).val then [] else [.begehren, .belangte, .umstaende, .ermittlungsergebnisse, .beweise] ++ if bestimmteHoehe then [.begruendungDerHoehe] else []
 
-/-- Der Antrag muss sagen, wer was getan hat, was ermittelt wurde und welche Beweise es gibt. Einen bestimmten Betrag muss er nicht nennen; nennt er einen, muss er ihn begründen. -/
+/-- Der Antrag muss ein bestimmtes Begehren enthalten und sagen, wer was getan hat, was ermittelt wurde und welche Beweise es gibt. Einen bestimmten Betrag muss er nicht nennen; nennt er einen, muss er ihn begründen. -/
 theorem kartg_geldbussenantrag_inhalt :
-    geldbussenantragInhalt (kt 2013 3 1) false = [.belangte, .umstaende, .ermittlungsergebnisse, .beweise] ∧ geldbussenantragInhalt (kt 2013 3 1) true = [.belangte, .umstaende, .ermittlungsergebnisse, .beweise, .begruendungDerHoehe] ∧ geldbussenantragInhalt (kt 2013 2 28) true = [] := by
+    geldbussenantragInhalt (kt 2013 3 1) false = [.begehren, .belangte, .umstaende, .ermittlungsergebnisse, .beweise] ∧ geldbussenantragInhalt (kt 2013 3 1) true = [.begehren, .belangte, .umstaende, .ermittlungsergebnisse, .beweise, .begruendungDerHoehe] ∧ geldbussenantragInhalt (kt 2013 2 28) true = [] := by
   decide
 
 /-- § 36 Abs 2 Satz 2: Der höchste Betrag in Cent, den das Gericht verhängen darf. `beantragtCent = none`: Es ist kein bestimmter Betrag beantragt. `gesetzlichCent`: Höchstbetrag nach § 29 oder § 35.
@@ -258,7 +266,9 @@ inductive Entscheidung where
   | zusage
   /-- Änderung oder Aufhebung von Auflagen oder Beschränkungen (§ 12 Abs 3 Satz 2). -/
   | auflagenGeaendert
-  /-- Anderes, zum Beispiel ein Zwangsgeld, ein Auftrag nach § 19 Abs 3 oder eine Feststellung nach § 28 Abs 2. -/
+  /-- Auftrag an den Erwerber von Anteilen, ein Verhalten abzustellen (§ 19 Abs 3). -/
+  | auftragAnErwerber
+  /-- Anderes, zum Beispiel ein Zwangsgeld oder eine Feststellung nach § 28 Abs 2. -/
   | andere
   deriving DecidableEq, Repr
 
@@ -282,6 +292,8 @@ def Entscheidung.veroeffentlichung (e : Entscheidung) (eingeleitet erlassen : Ka
   if erlassen.val.lt eingeleitet.val || erlassen.val.lt (kt 2006 1 1).val then none
   else some (
     if e = .andere then .nichtVorgesehen
+    else if e = .auftragAnErwerber then
+      if !rechtskraeftig && (kt 2013 3 1).val.le eingeleitet.val then .nichtVorgesehen else .offen
     else if eingeleitet.val.lt (kt 2013 3 1).val then
       if (kt 2021 9 10).val.le erlassen.val then .offen else if verstoss then .durchObsiegendePartei else .nichtVorgesehen
     else if !rechtskraeftig then .nichtVorgesehen
@@ -291,11 +303,12 @@ def Entscheidung.veroeffentlichung (e : Entscheidung) (eingeleitet erlassen : Ka
       if e = .einstweiligeVerfuegung then .nichtVorgesehen else if verstoss && !stattgebend then .offen else .ediktsdatei
     else .ediktsdatei)
 
-/-- Heute kommt jede rechtskräftige Entscheidung über einen Verstoß, eine Geldbuße oder einen Zusammenschluss in die Ediktsdatei, auch wenn der Antrag abgewiesen wurde. Vor der Rechtskraft geschieht das nicht. Ein Zwangsgeld nennt § 37 nicht. -/
+/-- Heute kommt jede rechtskräftige Entscheidung über einen Verstoß, eine Geldbuße oder einen Zusammenschluss in die Ediktsdatei, auch wenn der Antrag abgewiesen wurde. Vor der Rechtskraft geschieht das nicht. Ein Zwangsgeld nennt § 37 nicht. Bei einem Auftrag an eine Bank nach § 19 ist es offen. -/
 theorem kartg_veroeffentlichung :
     ([.abstellung, .feststellung, .geldbusse, .pruefung, .massnahme, .einstweiligeVerfuegung, .marktmacht] : List Entscheidung).all (fun e => e.veroeffentlichung (kt 2025 3 3) (kt 2026 3 2) true true = some .ediktsdatei && e.veroeffentlichung (kt 2025 3 3) (kt 2026 3 2) true false = some .ediktsdatei && e.veroeffentlichung (kt 2025 3 3) (kt 2026 3 2) false true = some .nichtVorgesehen) = true ∧
     ([.zusage, .auflagenGeaendert] : List Entscheidung).all (fun e => e.veroeffentlichung (kt 2025 3 3) (kt 2026 3 2) true true = some .ediktsdatei && e.veroeffentlichung (kt 2025 3 3) (kt 2026 3 2) true false = some .offen) = true ∧
-    Entscheidung.andere.veroeffentlichung (kt 2025 3 3) (kt 2026 3 2) true true = some .nichtVorgesehen ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2026 3 3) (kt 2026 3 2) true true = none := by
+    Entscheidung.andere.veroeffentlichung (kt 2025 3 3) (kt 2026 3 2) true true = some .nichtVorgesehen ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2026 3 3) (kt 2026 3 2) true true = none ∧
+    Entscheidung.auftragAnErwerber.veroeffentlichung (kt 2025 3 3) (kt 2026 3 2) true true = some .offen ∧ Entscheidung.auftragAnErwerber.veroeffentlichung (kt 2025 3 3) (kt 2026 3 2) false true = some .nichtVorgesehen ∧ Entscheidung.auftragAnErwerber.veroeffentlichung (kt 2013 3 1) (kt 2014 3 3) false true = some .nichtVorgesehen ∧ Entscheidung.auftragAnErwerber.veroeffentlichung (kt 2013 2 28) (kt 2014 3 3) false true = some .offen := by
   decide
 
 /-- Bei Anträgen bis 28. Februar 2013 konnte nur die obsiegende Partei die Veröffentlichung verlangen. Danach kam die Ediktsdatei, zuerst nicht für einstweilige Verfügungen, und für Zusagen erst ab 10. September 2021. -/
@@ -304,6 +317,26 @@ theorem kartg_veroeffentlichung_frueher :
     Entscheidung.geldbusse.veroeffentlichung (kt 2013 2 28) (kt 2014 3 3) true true = some .durchObsiegendePartei ∧ Entscheidung.pruefung.veroeffentlichung (kt 2013 2 28) (kt 2014 3 3) true true = some .nichtVorgesehen ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2013 3 1) (kt 2014 3 3) true true = some .ediktsdatei ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2013 2 28) (kt 2021 9 10) true true = some .offen ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2013 2 28) (kt 2021 9 9) true true = some .durchObsiegendePartei ∧
     Entscheidung.geldbusse.veroeffentlichung (kt 2015 3 2) (kt 2017 4 30) true false = some .offen ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2015 3 2) (kt 2017 5 1) true false = some .ediktsdatei ∧ Entscheidung.pruefung.veroeffentlichung (kt 2015 3 2) (kt 2017 4 30) true false = some .ediktsdatei ∧ Entscheidung.einstweiligeVerfuegung.veroeffentlichung (kt 2015 3 2) (kt 2017 4 30) true true = some .nichtVorgesehen ∧ Entscheidung.einstweiligeVerfuegung.veroeffentlichung (kt 2015 3 2) (kt 2017 5 1) true true = some .ediktsdatei ∧
     Entscheidung.zusage.veroeffentlichung (kt 2020 3 2) (kt 2021 9 9) true true = some .nichtVorgesehen ∧ Entscheidung.zusage.veroeffentlichung (kt 2020 3 2) (kt 2021 9 10) true true = some .ediktsdatei ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2005 3 1) (kt 2005 12 31) true true = none ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2006 1 1) (kt 2006 1 1) true true = some .durchObsiegendePartei := by
+  decide
+
+/-- Was in der Ediktsdatei stehen muss. -/
+inductive Angabe where
+  /-- Die Beteiligten. -/
+  | beteiligte
+  /-- Der wesentliche Inhalt der Entscheidung. -/
+  | wesentlicherInhalt
+  /-- Die verhängten Sanktionen, zum Beispiel die Höhe der Geldbuße. -/
+  | sanktionen
+  deriving DecidableEq, Repr
+
+/-- § 37 Abs 1 Satz 2: Was die Veröffentlichung angeben muss. `sanktionVerhaengt`: Die Entscheidung verhängt eine Sanktion.
+    * @key p37/abs1/satz2 -/
+def veroeffentlichungInhalt (sanktionVerhaengt : Bool) : List Angabe :=
+  [.beteiligte, .wesentlicherInhalt] ++ if sanktionVerhaengt then [.sanktionen] else []
+
+/-- Die Ediktsdatei nennt die beteiligten Unternehmen und bei einer Geldbuße auch deren Höhe. -/
+theorem kartg_veroeffentlichung_inhalt :
+    veroeffentlichungInhalt true = [.beteiligte, .wesentlicherInhalt, .sanktionen] ∧ veroeffentlichungInhalt false = [.beteiligte, .wesentlicherInhalt] := by
   decide
 
 /-- Welches Gericht die veröffentlichte Entscheidung getroffen hat. -/

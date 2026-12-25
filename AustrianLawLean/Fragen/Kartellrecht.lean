@@ -90,10 +90,11 @@ theorem frage_kartell_selbst_beantragen :
     (Antragsteller.unternehmer .ja).antragsrecht .geldbusse (kt 2026 12 25) = some .ausgeschlossen ∧ Antragsteller.bundeswettbewerbsbehoerde.antragsrecht .geldbusse (kt 2026 12 25) = some .besteht ∧ (Antragsteller.bundeskartellanwalt false).antragsrecht .geldbusse (kt 2026 12 25) = some .besteht := by
   decide
 
-open KartG.Abstellung ZPO.UebergangRegel in
+open KartG.Abstellung KartG.AntragUndVeroeffentlichung ZPO.UebergangRegel in
 /-- **Frage:** Ein Kartell ist schon beendet, und Sie wollen Schadenersatz. Können Sie das Kartell vorher vom Kartellgericht feststellen lassen?
-    **Antwort:** Ja, der Wunsch nach Schadenersatz genügt dafür als Interesse. Nein, wenn das Kartellgericht das Kartell schon abgestellt, festgestellt oder mit einer Geldbuße belegt hat oder ein solches Verfahren läuft; dann bräuchten Sie ein anderes berechtigtes Interesse. (§ 28 Abs 1 und 1a KartG) -/
+    **Antwort:** Zum Teil. Als Unternehmer können Sie es beantragen; der Wunsch nach Schadenersatz genügt dafür als Interesse. Als Privatperson können Sie den Antrag nicht stellen. Hat das Kartellgericht das Kartell schon abgestellt, festgestellt oder mit einer Geldbuße belegt oder läuft ein solches Verfahren, brauchen Sie ein anderes berechtigtes Interesse. (§ 28 Abs 1 und 1a, § 36 Abs 4 KartG) -/
 theorem frage_kartell_feststellen_schadenersatz :
+    (Antragsteller.unternehmer .ja).antragsrecht .sonstiger (kt 2026 12 25) = some .besteht ∧ Antragsteller.anderer.antragsrecht .sonstiger (kt 2026 12 25) = some .nichtGeregelt ∧
     feststellung .ja (.schadenersatz false) (kt 2026 12 25) = some .besteht ∧ feststellung .ja (.schadenersatz true) (kt 2026 12 25) = some .nichtGeregelt ∧ feststellung .ja (.anderes .ja) (kt 2026 12 25) = some .besteht := by
   decide
 
@@ -114,26 +115,28 @@ theorem frage_geldbusse_nachfolger :
   decide
 
 open KartG.GeldbusseSchuldner ZPO.UebergangRegel in
-/-- **Frage:** Ihr Branchenverband kann eine Geldbuße wegen eines Verstoßes gegen das EU-Kartellrecht nicht zahlen, die nach den Umsätzen der Mitglieder bemessen ist. Ihr Betrieb mit 10 Millionen Euro Umsatz war beim Verstoß im Vorstand vertreten. Müssen Sie einspringen?
+/-- **Frage:** Ihr Branchenverband kann eine Geldbuße wegen eines Verstoßes gegen das EU-Kartellrecht aus dem Jahr 2025 nicht zahlen, die nach den Umsätzen der Mitglieder bemessen ist. Ihr Betrieb mit 10 Millionen Euro Umsatz war beim Verstoß im Vorstand vertreten. Müssen Sie einspringen?
     **Antwort:** Ja, wenn die Beiträge der Mitglieder nicht reichen und eine Amtspartei es beantragt. Sie zahlen höchstens 10 % Ihres Umsatzes, also 1 Million Euro. Ausgenommen sind Sie, wenn Sie den Beschluss des Verbands nicht umgesetzt haben und außerdem nichts davon wussten oder sich vor dem Verfahren aktiv distanziert haben. (§ 31 KartG) -/
 theorem frage_geldbusse_verband :
-    Stufe.beitraegeReichenNicht.folge ⟨1000000000, true, true⟩ (kt 2026 3 2) true true = .zahlungspflicht ∧ Stufe.beitraegeReichenNicht.folge ⟨1000000000, true, true⟩ (kt 2026 3 2) true false = .nichts ∧
-    (⟨1000000000, true, true⟩ : Mitglied).hoechstensCent 900000000 = 100000000 ∧ ausgenommen .ja .ja .nein = .ja ∧ ausgenommen .ja .nein .ja = .ja ∧ ausgenommen .nein .ja .ja = .nein := by
+    Stufe.beitraegeReichenNicht.folge ⟨1000000000, true, true, true⟩ (kt 2025 3 3) true true = .zahlungspflicht ∧ Stufe.beitraegeReichenNicht.folge ⟨1000000000, true, true, true⟩ (kt 2025 3 3) true false = .nichts ∧
+    (⟨1000000000, true, true, true⟩ : Mitglied).hoechstensCent 900000000 = 100000000 ∧ ausgenommen .ja .ja .nein = .ja ∧ ausgenommen .ja .nein .ja = .ja ∧ ausgenommen .nein .ja .ja = .nein := by
   decide
 
 open KartG.Vollstreckung KartG.Geldbusse ZPO.UebergangRegel ZPO.Prozessfaehigkeit in
 /-- **Frage:** Das Kartellgericht hat Ihrem Unternehmen aufgetragen, einen Vertrag zu ändern. Sie tun das erst 30 Tage zu spät. Müssen Sie Zwangsgeld zahlen?
-    **Antwort:** Ja, wenn eine Amtspartei es beantragt. Bei 73 Millionen Euro Jahresumsatz sind es höchstens 10 000 Euro am Tag, zusammen 300 000 Euro. Weil Sie den Auftrag inzwischen erfüllt haben, kann das Gericht am Ende weniger festsetzen, sogar null. (§ 35 KartG) -/
+    **Antwort:** Zum Teil: Hat das Gericht auf Antrag einer Amtspartei ein Zwangsgeld festgesetzt, während Sie noch säumig waren, müssen Sie damit rechnen. Bei 73 Millionen Euro Jahresumsatz sind es höchstens 10 000 Euro am Tag, zusammen 300 000 Euro. Weil Sie den Auftrag inzwischen erfüllt haben, kann das Gericht am Ende weniger festsetzen, sogar null. War noch kein Zwangsgeld festgesetzt, gibt es nach der Erfüllung nichts mehr zu erzwingen. (§ 35 KartG) -/
 theorem frage_zwangsgeld_verspaetet :
-    Pflicht.abstellung.zwangsgeld (kt 2026 12 25) true = some .besteht ∧ zwangsgeldProTagCent 7300000000 365 = 1000000 ∧ zwangsgeldHoechstCent 7300000000 365 30 = 30000000 ∧ endgueltigMoeglich 30000000 true 0 = .besteht := by
+    Pflicht.abstellung.zwangsgeld (kt 2026 12 25) true .nein = some .besteht ∧ Pflicht.abstellung.zwangsgeld (kt 2026 12 25) true .ja = some .nichtGeregelt ∧ Pflicht.abstellung.zwangsgeld (kt 2026 12 25) false .nein = some .nichtGeregelt ∧ zwangsgeldProTagCent 7300000000 365 = 1000000 ∧ zwangsgeldHoechstCent 7300000000 365 30 = 30000000 ∧ endgueltigMoeglich 30000000 true 0 = .besteht := by
   decide
 
 open KartG.Amtshilfe Grundlagen.Fristende ZPO.UebergangRegel in
 /-- **Frage:** Eine ausländische Wettbewerbsbehörde lässt eine Geldbuße bei Ihnen in Österreich eintreiben. Sie halten die Geldbuße für falsch. Können Sie das hier einwenden?
-    **Antwort:** Nein, das müssen Sie in dem anderen Staat vorbringen. Hier können Sie nur Mängel des Ersuchens geltend machen, zum Beispiel fehlende Angaben. Dafür haben Sie acht Wochen: Bei Zustellung am 2. März 2026 ist der 27. April 2026 der letzte Tag. (§ 35d Abs 6 und 7 KartG, § 418 EO) -/
+    **Antwort:** Nein, das müssen Sie in dem anderen Staat vorbringen. Tun Sie das, können Sie hier beantragen, dass die Eintreibung aufgeschoben wird. Hier können Sie außerdem einwenden, dass im Ersuchen etwas fehlt oder dass die Eintreibung offensichtlich der öffentlichen Ordnung widerspricht. Dafür haben Sie acht Wochen ab Zustellung der Exekutionsbewilligung: Kam sie am 2. März 2026, ist der 27. April 2026 der letzte Tag. Bei Gründen, die erst später entstanden sind, beginnt die Frist später. (§ 35d Abs 4, 6 und 7 KartG, § 418 EO) -/
 theorem frage_auslaendische_geldbusse :
     Einwand.entscheidungNichtVollstreckbar.inOesterreich = false ∧ Einwand.titelRechtswidrig.inOesterreich = false ∧ Einwand.mangelDesErsuchens.inOesterreich = true ∧
-    EO.Versagung418.rechtzeitig418 kalender2026 (kt 2026 3 2) (kt 2026 4 27) .schonBekannt = some .nichtGeregelt ∧ EO.Versagung418.rechtzeitig418 kalender2026 (kt 2026 3 2) (kt 2026 4 28) .schonBekannt = some .ausgeschlossen := by
+    EO.Versagung418.rechtzeitig418 kalender2026 (kt 2026 3 2) (kt 2026 4 27) .schonBekannt = some .nichtGeregelt ∧ EO.Versagung418.rechtzeitig418 kalender2026 (kt 2026 3 2) (kt 2026 4 28) .schonBekannt = some .ausgeschlossen ∧
+    EO.Versagung418.rechtzeitig418 kalender2026 (kt 2026 3 2) (kt 2026 4 28) (.entstanden (kt 2026 3 10) (kt 2026 3 10)) = some .nichtGeregelt ∧ Lage.einwendungErhoben.exekution true true = .aufschubMoeglich ∧
+    (Ersuchen.einbringung true).schritt true [] true .nein false = some .ablehnen ∧ (Ersuchen.einbringung true).schritt true (Ersuchen.einbringung true).erforderlich false .ja true = some .ablehnen := by
   decide
 
 /-! ## Kronzeuge -/

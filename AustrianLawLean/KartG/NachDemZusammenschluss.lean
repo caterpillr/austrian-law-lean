@@ -27,7 +27,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15, 16 und 19 (Justiz, VwGH, VfGH
 
 * **Ohne Verschulden der Beteiligten kein Auftrag wegen falscher Angaben** (`kartg_nachtraeglich`): Sie müssen die Angaben zu vertreten haben.
 * **§ 16 Z 2 nennt nur Auflagen, nicht Beschränkungen** (`kartg_nachtraeglich`). Wer sich nicht an eine Beschränkung hält, verstößt aber gegen das Durchführungsverbot (§ 17 Abs 2), und das kann das Gericht nach § 26 abstellen.
-* **Die Bank hat ein Jahr zum Weiterverkauf** (`kartg_bank_weiterverkauf`). Ist der Verkauf in dieser Zeit unzumutbar, muss das Gericht die Frist verlängern. Bei Sanierung und Sicherung läuft keine feste Frist.
+* **Die Bank hat ein Jahr zum Weiterverkauf** (`kartg_bank_weiterverkauf`), aber nur, wenn der Erwerb ohne die Ausnahme anzumelden gewesen wäre. Kleine Erwerbe unterliegen keiner Frist (`kartg_bank_ohne_beschraenkung`). Ist der Verkauf in dieser Zeit unzumutbar, muss das Gericht die Frist verlängern. Bei Sanierung und Sicherung läuft keine feste Frist.
 * **Stimmen ja, aber nicht um das Geschäft zu lenken** (`kartg_bank_stimmrecht`).
 
 ## Auslegung
@@ -44,7 +44,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15, 16 und 19 (Justiz, VwGH, VfGH
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 16, 19 KartG, OGH RS0128250, RS0128248 (Bekanntmachung von Auflagen, nachträgliche Maßnahmen, Erwerb von Anteilen durch Banken, Weiterverkauf, Stimmrechte) | `kartg_auflagen_bekannt`, `kartg_nachtraeglich`, `kartg_bank_ausnahme`, `kartg_bank_stimmrecht`, `kartg_bank_weiterverkauf`, `kartg_bank_freier_tag`, `kartg_bank_auftrag`
+-- Modultabelle: §§ 15, 16, 19 KartG, OGH RS0128250, RS0128248 (Bekanntmachung von Auflagen, nachträgliche Maßnahmen, Erwerb von Anteilen durch Banken, Weiterverkauf, Stimmrechte) | `kartg_auflagen_bekannt`, `kartg_nachtraeglich`, `kartg_bank_ausnahme`, `kartg_bank_stimmrecht`, `kartg_bank_weiterverkauf`, `kartg_bank_ohne_beschraenkung`, `kartg_bank_freier_tag`, `kartg_bank_auftrag`
 
 namespace AustrianLawLean.KartG.NachDemZusammenschluss
 
@@ -136,44 +136,59 @@ inductive Stimmzweck where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 2 Z 1: Darf der Erwerber dazu abstimmen? `sonstAnmeldebeduerftig`: Ohne die Ausnahme wäre der Erwerb ein anmeldebedürftiger Zusammenschluss. Nur dann gelten die Beschränkungen.
-    * @key p19/abs2/satz1, p19/abs2/z1 -/
-def Stimmzweck.erlaubt (s : Stimmzweck) (sonstAnmeldebeduerftig : Bool) : Ausgang :=
-  if !sonstAnmeldebeduerftig then .nichtGeregelt else match s with
+/-- § 19 Abs 2 Einleitungssatz: Gelten für den Erwerber die Beschränkungen des Abs 2? Nur, wenn der Erwerb nach Abs 1 ausgenommen ist und ohne die Ausnahme ein anmeldebedürftiger Zusammenschluss wäre (`sonstAnmeldebeduerftig`).
+    * @key p19/abs2/satz1 -/
+def Zweck.beschraenkt (z : Zweck) (kreditinstitut sonstAnmeldebeduerftig : Bool) : Bool :=
+  z.ausgenommen kreditinstitut && sonstAnmeldebeduerftig
+
+/-- § 19 Abs 2 Z 1: Darf der Erwerber dazu abstimmen? `beschraenkt`: Die Beschränkungen des Abs 2 gelten für ihn (`Zweck.beschraenkt`).
+    * @key p19/abs2/z1 -/
+def Stimmzweck.erlaubt (s : Stimmzweck) (beschraenkt : Bool) : Ausgang :=
+  if !beschraenkt then .nichtGeregelt else match s with
   | .wettbewerbsverhalten => .ausgeschlossen
   | .werterhalt | .verkaufVorbereiten => .besteht
   | .anderer => .nichtGeregelt
 
 /-- Die Bank darf mit ihren Stimmen verhindern, dass der Betrieb an Wert verliert, und den Verkauf vorbereiten. Die Preise des Betriebs darf sie damit nicht festlegen. -/
 theorem kartg_bank_stimmrecht :
-    Stimmzweck.wettbewerbsverhalten.erlaubt true = .ausgeschlossen ∧ Stimmzweck.werterhalt.erlaubt true = .besteht ∧ Stimmzweck.verkaufVorbereiten.erlaubt true = .besteht ∧ Stimmzweck.anderer.erlaubt true = .nichtGeregelt ∧ Stimmzweck.wettbewerbsverhalten.erlaubt false = .nichtGeregelt := by
+    Stimmzweck.wettbewerbsverhalten.erlaubt true = .ausgeschlossen ∧ Stimmzweck.werterhalt.erlaubt (Zweck.veraeusserung.beschraenkt true true) = .besteht ∧ Stimmzweck.verkaufVorbereiten.erlaubt true = .besteht ∧ Stimmzweck.anderer.erlaubt true = .nichtGeregelt ∧ Stimmzweck.wettbewerbsverhalten.erlaubt false = .nichtGeregelt := by
   decide
 
-/-- § 19 Abs 2 Z 2, Abs 3 Satz 2: Hält der Erwerber am Tag `heute` die Anteile noch zu Recht? `verlaengertBis`: Das Gericht hat die Jahresfrist bis zu diesem Tag verlängert. `zweckBeendet`: Sanierung oder Sicherung sind erledigt. `none`: Der Tag liegt vor dem Erwerb.
+/-- § 19 Abs 2 Z 2, Abs 3 Satz 2: Darf der Erwerber am Tag `heute` die Anteile noch halten? `verlaengertBis`: Das Gericht hat die Jahresfrist bis zu diesem Tag verlängert. `zweckBeendet`: Sanierung oder Sicherung sind erledigt. `nichtGeregelt`: Die Beschränkungen des Abs 2 gelten für ihn nicht; ob der Erwerb nach §§ 7 bis 18 erlaubt ist, prüfen `KartG.Anmeldeschwellen` und `KartG.Pruefverfahren`. `none`: Der Tag liegt vor dem Erwerb.
     * @key p19/abs2/z2 -/
-def Zweck.haltenErlaubt (z : Zweck) (erwerb heute : KalenderTag) (verlaengertBis : Option KalenderTag) (zweckBeendet : Wertung) : Option Wertung :=
-  if heute.val.lt erwerb.val then none else some (match z with
+def Zweck.haltenErlaubt (z : Zweck) (kreditinstitut sonstAnmeldebeduerftig : Bool) (erwerb heute : KalenderTag) (verlaengertBis : Option KalenderTag) (zweckBeendet : Wertung) : Option Ausgang :=
+  if heute.val.lt erwerb.val then none
+  else if !z.beschraenkt kreditinstitut sonstAnmeldebeduerftig then some .nichtGeregelt
+  else some (match z with
   | .veraeusserung =>
-    oder (inFristVerschiebungOffen (argKalender .offen) (erwerb.val.plusJahre 1) heute.val)
+    match oder (inFristVerschiebungOffen (argKalender .offen) (erwerb.val.plusJahre 1) heute.val)
       (match verlaengertBis with
        | some b => ofBool (heute.val.le b.val)
-       | none => .nein)
+       | none => .nein) with
+    | .ja => .besteht
+    | .nein => .ausgeschlossen
+    | .offen => .offen
   | .sanierungOderSicherung => match zweckBeendet with
-    | .nein => .ja
+    | .nein => .besteht
     | _ => .offen
-  | .beteiligungsgeschaeft | .anderer => .ja)
+  | .beteiligungsgeschaeft | .anderer => .besteht)
 
-/-- Die Bank kauft Anteile zum Weiterverkauf am 10. März 2026. Am 10. März 2027 darf sie die Anteile noch halten, am 11. März nicht mehr, außer das Gericht hat die Frist verlängert. Bei einer Sanierung zählt nur, ob der Zweck erledigt ist. Eine Beteiligungsgesellschaft muss nicht verkaufen. -/
+/-- Die Bank kauft Anteile zum Weiterverkauf am 10. März 2026, der Erwerb wäre sonst anzumelden. Am 10. März 2027 darf sie die Anteile noch halten, am 11. März nicht mehr, außer das Gericht hat die Frist verlängert. Bei einer Sanierung zählt nur, ob der Zweck erledigt ist. Eine Beteiligungsgesellschaft muss nicht verkaufen. -/
 theorem kartg_bank_weiterverkauf :
-    Zweck.veraeusserung.haltenErlaubt (kt 2026 3 10) (kt 2027 3 10) none .nein = some .ja ∧ Zweck.veraeusserung.haltenErlaubt (kt 2026 3 10) (kt 2027 3 11) none .nein = some .nein ∧
-    Zweck.veraeusserung.haltenErlaubt (kt 2026 3 10) (kt 2027 6 30) (some (kt 2027 6 30)) .nein = some .ja ∧ Zweck.veraeusserung.haltenErlaubt (kt 2026 3 10) (kt 2027 7 1) (some (kt 2027 6 30)) .nein = some .nein ∧
-    Zweck.sanierungOderSicherung.haltenErlaubt (kt 2020 3 10) (kt 2027 3 11) none .nein = some .ja ∧ Zweck.sanierungOderSicherung.haltenErlaubt (kt 2020 3 10) (kt 2027 3 11) none .ja = some .offen ∧
-    Zweck.beteiligungsgeschaeft.haltenErlaubt (kt 2020 3 10) (kt 2027 3 11) none .ja = some .ja ∧ Zweck.veraeusserung.haltenErlaubt (kt 2026 3 10) (kt 2026 3 9) none .nein = none := by
+    Zweck.veraeusserung.haltenErlaubt true true (kt 2026 3 10) (kt 2027 3 10) none .nein = some .besteht ∧ Zweck.veraeusserung.haltenErlaubt true true (kt 2026 3 10) (kt 2027 3 11) none .nein = some .ausgeschlossen ∧
+    Zweck.veraeusserung.haltenErlaubt true true (kt 2026 3 10) (kt 2027 6 30) (some (kt 2027 6 30)) .nein = some .besteht ∧ Zweck.veraeusserung.haltenErlaubt true true (kt 2026 3 10) (kt 2027 7 1) (some (kt 2027 6 30)) .nein = some .ausgeschlossen ∧
+    Zweck.sanierungOderSicherung.haltenErlaubt true true (kt 2020 3 10) (kt 2027 3 11) none .nein = some .besteht ∧ Zweck.sanierungOderSicherung.haltenErlaubt true true (kt 2020 3 10) (kt 2027 3 11) none .ja = some .offen ∧
+    Zweck.beteiligungsgeschaeft.haltenErlaubt false true (kt 2020 3 10) (kt 2027 3 11) none .ja = some .besteht ∧ Zweck.veraeusserung.haltenErlaubt true true (kt 2026 3 10) (kt 2026 3 9) none .nein = none ∧ Zweck.veraeusserung.haltenErlaubt true true (kt 2026 3 10) (kt 2026 3 10) none .nein = some .besteht := by
+  decide
+
+/-- Wäre der Erwerb auch ohne die Ausnahme nicht anzumelden, muss die Bank nach einem Jahr nicht verkaufen und das Gericht trägt ihr nichts auf. Dasselbe gilt für einen Käufer, der keine Bank ist oder einen anderen Zweck verfolgt; für ihn gelten die §§ 7 bis 18. -/
+theorem kartg_bank_ohne_beschraenkung :
+    Zweck.veraeusserung.haltenErlaubt true false (kt 2026 3 10) (kt 2027 3 11) none .nein = some .nichtGeregelt ∧ Zweck.veraeusserung.haltenErlaubt false true (kt 2026 3 10) (kt 2027 3 11) none .nein = some .nichtGeregelt ∧ Zweck.anderer.haltenErlaubt true true (kt 2026 3 10) (kt 2027 3 11) none .nein = some .nichtGeregelt := by
   decide
 
 /-- Der 13. März 2027 ist ein Samstag. Endet das Jahr an diesem Tag, ist bis Montag nicht geklärt, ob ein Verkauf noch rechtzeitig ist, am Dienstag ist er zu spät. -/
 theorem kartg_bank_freier_tag :
-    Zweck.veraeusserung.haltenErlaubt (kt 2026 3 13) (kt 2027 3 13) none .nein = some .ja ∧ Zweck.veraeusserung.haltenErlaubt (kt 2026 3 13) (kt 2027 3 15) none .nein = some .offen ∧ Zweck.veraeusserung.haltenErlaubt (kt 2026 3 13) (kt 2027 3 16) none .nein = some .nein := by
+    Zweck.veraeusserung.haltenErlaubt true true (kt 2026 3 13) (kt 2027 3 13) none .nein = some .besteht ∧ Zweck.veraeusserung.haltenErlaubt true true (kt 2026 3 13) (kt 2027 3 15) none .nein = some .offen ∧ Zweck.veraeusserung.haltenErlaubt true true (kt 2026 3 13) (kt 2027 3 16) none .nein = some .ausgeschlossen := by
   decide
 
 /-- § 19 Abs 3: Was das Gericht tun muss, wenn der Erwerber die Anteile länger hält als erlaubt oder falsch abstimmt. -/
@@ -184,16 +199,20 @@ inductive Auftrag where
   | fristVerlaengern
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 3: Wozu ist das Gericht verpflichtet? `verstossStimmen`: gegen Abs 2 Z 1. `verstossHalten`: gegen Abs 2 Z 2. `verkaufUnzumutbar`: innerhalb des Jahres; das zählt nur beim Erwerb zum Weiterverkauf.
+/-- § 19 Abs 3: Wozu ist das Gericht verpflichtet? Nur, wenn die Beschränkungen des Abs 2 gelten (`Zweck.beschraenkt`). `verstossStimmen`: gegen Abs 2 Z 1. `verstossHalten`: Die Anteile sind entgegen Abs 2 Z 2 nicht verkauft; das betrifft nur Banken nach Abs 1 Z 1 und 2. `verkaufUnzumutbar`: innerhalb des Jahres; das zählt nur beim Erwerb zum Weiterverkauf.
     * @key p19/abs3/satz1, p19/abs3/satz2 -/
-def Zweck.auftraege (z : Zweck) (verstossStimmen verstossHalten verkaufUnzumutbar : Wertung) : List (Auftrag × Ausgang) :=
+def Zweck.auftraege (z : Zweck) (kreditinstitut sonstAnmeldebeduerftig : Bool) (verstossStimmen verstossHalten verkaufUnzumutbar : Wertung) : List (Auftrag × Ausgang) :=
+  let gilt := ofBool (z.beschraenkt kreditinstitut sonstAnmeldebeduerftig)
   let laenger : Wertung := if z = .veraeusserung then verkaufUnzumutbar else .nein
-  [(.abstellen, folgeWenn (oder verstossStimmen (und verstossHalten (nicht laenger)))), (.fristVerlaengern, folgeWenn laenger)]
+  let halten : Wertung := if z = .beteiligungsgeschaeft then .nein else und verstossHalten (nicht laenger)
+  [(.abstellen, folgeWenn (und gilt (oder verstossStimmen halten))), (.fristVerlaengern, folgeWenn (und gilt laenger))]
 
-/-- Hält die Bank die Anteile nach einem Jahr noch, muss das Gericht ihr den Verkauf auftragen. War der Verkauf unzumutbar, muss es stattdessen die Frist verlängern. Für den Verkauf nach einer Sanierung gibt es diese Verlängerung nicht. Verbotenes Abstimmen ist immer abzustellen. -/
+/-- Hält die Bank die Anteile nach einem Jahr noch, muss das Gericht ihr den Verkauf auftragen. War der Verkauf unzumutbar, muss es stattdessen die Frist verlängern. Für den Verkauf nach einer Sanierung gibt es diese Verlängerung nicht. Verbotenes Abstimmen ist immer abzustellen, auch bei einer Beteiligungsgesellschaft. Wäre der Erwerb nicht anzumelden gewesen, trägt das Gericht nichts auf. -/
 theorem kartg_bank_auftrag :
-    Zweck.veraeusserung.auftraege .nein .ja .nein = [(.abstellen, .besteht), (.fristVerlaengern, .nichtGeregelt)] ∧ Zweck.veraeusserung.auftraege .nein .ja .ja = [(.abstellen, .nichtGeregelt), (.fristVerlaengern, .besteht)] ∧
-    Zweck.sanierungOderSicherung.auftraege .nein .ja .ja = [(.abstellen, .besteht), (.fristVerlaengern, .nichtGeregelt)] ∧ Zweck.veraeusserung.auftraege .ja .nein .ja = [(.abstellen, .besteht), (.fristVerlaengern, .besteht)] ∧ Zweck.veraeusserung.auftraege .nein .ja .offen = [(.abstellen, .offen), (.fristVerlaengern, .offen)] ∧ Zweck.veraeusserung.auftraege .nein .nein .nein = [(.abstellen, .nichtGeregelt), (.fristVerlaengern, .nichtGeregelt)] := by
+    Zweck.veraeusserung.auftraege true true .nein .ja .nein = [(.abstellen, .besteht), (.fristVerlaengern, .nichtGeregelt)] ∧ Zweck.veraeusserung.auftraege true true .nein .ja .ja = [(.abstellen, .nichtGeregelt), (.fristVerlaengern, .besteht)] ∧
+    Zweck.sanierungOderSicherung.auftraege true true .nein .ja .ja = [(.abstellen, .besteht), (.fristVerlaengern, .nichtGeregelt)] ∧ Zweck.veraeusserung.auftraege true true .ja .nein .ja = [(.abstellen, .besteht), (.fristVerlaengern, .besteht)] ∧ Zweck.veraeusserung.auftraege true true .nein .ja .offen = [(.abstellen, .offen), (.fristVerlaengern, .offen)] ∧ Zweck.veraeusserung.auftraege true true .nein .nein .nein = [(.abstellen, .nichtGeregelt), (.fristVerlaengern, .nichtGeregelt)] ∧
+    Zweck.beteiligungsgeschaeft.auftraege false true .ja .nein .nein = [(.abstellen, .besteht), (.fristVerlaengern, .nichtGeregelt)] ∧ Zweck.beteiligungsgeschaeft.auftraege false true .nein .ja .nein = [(.abstellen, .nichtGeregelt), (.fristVerlaengern, .nichtGeregelt)] ∧
+    Zweck.veraeusserung.auftraege true false .ja .ja .ja = [(.abstellen, .nichtGeregelt), (.fristVerlaengern, .nichtGeregelt)] ∧ Zweck.veraeusserung.auftraege false true .ja .ja .ja = [(.abstellen, .nichtGeregelt), (.fristVerlaengern, .nichtGeregelt)] := by
   decide
 
 end AustrianLawLean.KartG.NachDemZusammenschluss
