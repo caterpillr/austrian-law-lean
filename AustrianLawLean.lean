@@ -698,7 +698,9 @@ import AustrianLawLean.BgldGO.Gemeinderat
 import AustrianLawLean.BgldGO.Sitzung
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
+import AustrianLawLean.BgldJagdG.Jagdgebiet
 import AustrianLawLean.BgldJagdG.Jagdkarte
+import AustrianLawLean.BgldJagdG.Pacht
 import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
@@ -1808,6 +1810,7 @@ import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdLaender
+import AustrianLawLean.Fragen.Jagdpacht
 import AustrianLawLean.Fragen.JahresausgleichAllaussagen
 import AustrianLawLean.Fragen.Jahresfrist
 import AustrianLawLean.Fragen.JahresfristObergrenze
@@ -1986,6 +1989,7 @@ import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.Strafprozess
+import AustrianLawLean.Fragen.StrafregisterAuskunft
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
 import AustrianLawLean.Fragen.StrassenEnteignung
@@ -2062,6 +2066,7 @@ import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.WildschadenWest
 import AustrianLawLean.Fragen.Windkraftabgabe
 import AustrianLawLean.Fragen.WMGMindeststandards
@@ -2886,6 +2891,7 @@ import AustrianLawLean.KtnHG.Aenderungen
 import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Bewilligung
 import AustrianLawLean.KtnJG.Jagdkarte
+import AustrianLawLean.KtnJG.Wildschaden
 import AustrianLawLean.KtnLWO.Wahlrecht
 import AustrianLawLean.KtnMSchG.Schulgeld
 import AustrianLawLean.KtnOBG.Bewilligung
@@ -3398,6 +3404,7 @@ import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgJagdG.Jagdkarte
+import AustrianLawLean.SbgJagdG.Wildschaden
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLTWO.Wahlrecht
 import AustrianLawLean.SbgLVBG.Kuendigung
@@ -3665,7 +3672,9 @@ import AustrianLawLean.StmkGVBG.Urlaub
 import AustrianLawLean.StmkGVG.Genehmigung
 import AustrianLawLean.StmkGWO.Wahlrecht
 import AustrianLawLean.StmkGWO.Wahlvorschlag
+import AustrianLawLean.StmkJagdG.Jagdgebiet
 import AustrianLawLean.StmkJagdG.Jagdkarte
+import AustrianLawLean.StmkJagdG.Pacht
 import AustrianLawLean.StmkJagdG.Wildschaden
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
@@ -3861,6 +3870,9 @@ import AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft
 import AustrianLawLean.StPO.ZustellungUndVernehmungSoldaten
 import AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
 import AustrianLawLean.StPO.ZwischenfaelleHauptverhandlung
+import AustrianLawLean.StRegG.Aufnahme
+import AustrianLawLean.StRegG.Auskunft
+import AustrianLawLean.StRegG.Loeschung
 import AustrianLawLean.StRegG.Mitteilungen
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
@@ -3983,7 +3995,9 @@ import AustrianLawLean.TirGO.Sitzung
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirHPG.Anwendungsbereich
 import AustrianLawLean.TirHPG.Anzeige
+import AustrianLawLean.TirJagdG.Jagdgebiet
 import AustrianLawLean.TirJagdG.Jagdkarte
+import AustrianLawLean.TirJagdG.Pacht
 import AustrianLawLean.TirJagdG.Wildschaden
 import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirLFG.Kosten
@@ -4362,7 +4376,9 @@ import AustrianLawLean.VbgCampG.Bewilligung
 import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
+import AustrianLawLean.VbgJagdG.Jagdgebiet
 import AustrianLawLean.VbgJagdG.Jagdkarte
+import AustrianLawLean.VbgJagdG.Pacht
 import AustrianLawLean.VbgJagdG.Wildschaden
 import AustrianLawLean.VbgKBBG.Besuchsausnahmen
 import AustrianLawLean.VbgKBBG.Besuchspflicht
@@ -4665,6 +4681,7 @@ import AustrianLawLean.WrGarG.Gebaeudearten
 import AustrianLawLean.WrGarG.Ladeinfrastruktur
 import AustrianLawLean.WrGarG.Stellplatzverpflichtung
 import AustrianLawLean.WrJagdG.Jagdkarte
+import AustrianLawLean.WrJagdG.Wildschaden
 import AustrianLawLean.WrJSchG.Ausgehzeiten
 import AustrianLawLean.WrJSchG.Begriffe
 import AustrianLawLean.WrJSchG.Strafen
