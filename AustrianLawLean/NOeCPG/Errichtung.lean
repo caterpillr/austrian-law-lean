@@ -26,7 +26,9 @@ Keine Entscheidung zu § 3, § 5 Abs 3, § 7 Abs 2 oder § 11 Abs 2 NÖ CPG gefu
 
 ## Nicht modelliert
 
-Die Verkehrserschließung nach § 5 Abs 1 und Abs 2, die Zu- und Abfahrt, die Standplatz-Anlage nach § 5 Abs 2, die Überprüfung nach § 4 und § 10 (Behörde, Sachverständige), die Beleuchtung (§ 7 Abs 1), der Brandschutz (§ 8), die Hinweistafel (§ 9), die Tatbestände des § 11 Abs 1 (Z 1 bis 4) und die Ersatzfreiheitsstrafe nach § 11 Abs 2, die Übergangsbestimmungen (§ 12 Abs 1, zehn Jahre Anpassungsfrist). Die Sanitär-Anzahl und der 200-m-Abstand zu den Sanitäranlagen (§ 6 Abs 2 und 4) stehen in `NOeCPG.Ausstattung`.
+`anzeigeRechtzeitig` hier gibt nur die Sechswochenfrist der Fassung seit 1. Jänner 2026 wieder; vorher galten acht Wochen
+(`NOeCPG.Verfahren.anzeigeRechtzeitig` rechnet nach Stichtag). §§ 5 bis 9 stehen in `NOeCPG.Ausstattung`, §§ 2 bis 4 in
+`NOeCPG.Verfahren`, §§ 10 bis 12 in `NOeCPG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

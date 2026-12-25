@@ -57,8 +57,9 @@ gleichartig sind). Die früheren Anlässe sind vollständig (nicht geprüft) und
 
 ## Nicht modelliert
 
-* Die Anlässe selbst (Alkoholgehalt, Verwaltungsübertretungen), die Unterscheidung nach gewerbsmäßiger und nicht
-  gewerbsmäßiger Schifffahrt und die Verfahrensschritte (§ 125 Abs 4 bis 10).
+* In diesem Modul nicht: die Anlässe selbst. Die Alkoholgrenzen der Z 1 und 2 samt der Unterscheidung nach gewerbsmäßiger und
+  nicht gewerbsmäßiger Schifffahrt stehen in `SchFG/Verkehr.lean`; die Anlässe nach Z 3 (Verwaltungsübertretungen) und die
+  Verfahrensschritte (§ 125 Abs 4 bis 10) sind nicht modelliert.
 * **Beginn und Ende der Aussetzung:** Nach § 125 Abs 7 gilt die Sicherstellung des Zeugnisses bis zur Entscheidung der Behörde
   zugleich als Aussetzung, und nach § 125 Abs 10 ist vor der Wiederausfolgung das selbstständige Führen nicht zulässig. Die
   Dauer allein sagt also nicht, ob man wieder fahren darf.

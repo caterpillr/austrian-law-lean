@@ -413,6 +413,7 @@ import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
+import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.ALSAG.Befreiungen
 import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen
@@ -665,8 +666,15 @@ import AustrianLawLean.BauRG.Regime
 import AustrianLawLean.BauRG.Uebergang1990
 import AustrianLawLean.BauRG.Verfahren
 import AustrianLawLean.BauRG.Wert
+import AustrianLawLean.BBG.Assistenzhunde
+import AustrianLawLean.BBG.Behindertenanwalt
 import AustrianLawLean.BBG.Behindertenpass
+import AustrianLawLean.BBG.Behindertenrat
+import AustrianLawLean.BBG.Beirat
 import AustrianLawLean.BBG.Einschaetzung
+import AustrianLawLean.BBG.Monitoring
+import AustrianLawLean.BBG.Rehabilitation
+import AustrianLawLean.BBG.Unterstuetzungsfonds
 import AustrianLawLean.BBG.Verfahren
 import AustrianLawLean.BBG.Zusatzeintragungen
 import AustrianLawLean.BDG.Aufloesung
@@ -1485,6 +1493,7 @@ import AustrianLawLean.Faelle.ZugangZumAmt
 import AustrianLawLean.Faelle.Zugbegleiterin
 import AustrianLawLean.Faelle.ZweiFuenfer
 import AustrianLawLean.FAGG.OnlineRuecktritt
+import AustrianLawLean.FAGG.Ruecktrittsfrist
 import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.FamZeitbG.Anspruch
 import AustrianLawLean.FamZeitbG.Hoehe
@@ -1631,6 +1640,7 @@ import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.Alleinerziehende
+import AustrianLawLean.Fragen.Alltagsfristen
 import AustrianLawLean.Fragen.AlterAbWann
 import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.AltersteilzeitUebergang
@@ -1670,6 +1680,7 @@ import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Fragen.Beglaubigung
+import AustrianLawLean.Fragen.Behindertengremien
 import AustrianLawLean.Fragen.Behindertenpass
 import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
@@ -1695,6 +1706,7 @@ import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.BuschenschankBetrieb
 import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.Fragen.CampingplatzKtnNoe
 import AustrianLawLean.Fragen.CampingplatzVerfahren
 import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.Datenschutz
@@ -1940,6 +1952,7 @@ import AustrianLawLean.Fragen.Nachbarn
 import AustrianLawLean.Fragen.Nachtschwerarbeit
 import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.Fragen.Nationalrat
+import AustrianLawLean.Fragen.NationalratAblauf
 import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NotarAmt
@@ -1986,6 +1999,7 @@ import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionLaender
 import AustrianLawLean.Fragen.ProstitutionVerfahren
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
+import AustrianLawLean.Fragen.Psychologenberuf
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
@@ -2000,6 +2014,7 @@ import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
+import AustrianLawLean.Fragen.Schifffahrt
 import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.SchischulenBetrieb
 import AustrianLawLean.Fragen.SchischulenLaender
@@ -2946,7 +2961,10 @@ import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnBuG.Betrieb
+import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
+import AustrianLawLean.KtnCPG.Strafen
+import AustrianLawLean.KtnCPG.Verfahren
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Verfahren
@@ -3246,6 +3264,8 @@ import AustrianLawLean.NOeBuG.Ausschank
 import AustrianLawLean.NOeBuG.Betrieb
 import AustrianLawLean.NOeCPG.Ausstattung
 import AustrianLawLean.NOeCPG.Errichtung
+import AustrianLawLean.NOeCPG.Strafen
+import AustrianLawLean.NOeCPG.Verfahren
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.NOeFwG.Dienstpflicht
@@ -3283,7 +3303,11 @@ import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
 import AustrianLawLean.NRWO.Mandatsverteilung
+import AustrianLawLean.NRWO.Nachruecken
+import AustrianLawLean.NRWO.Vorzugsstimmen
+import AustrianLawLean.NRWO.Wahlkarte
 import AustrianLawLean.NRWO.Wahlrecht
+import AustrianLawLean.NRWO.Wahlvorschlag
 import AustrianLawLean.NSchG.Begriffe
 import AustrianLawLean.NSchG.Monat
 import AustrianLawLean.NSchG.Sonderruhegeld
@@ -3463,7 +3487,11 @@ import AustrianLawLean.PStG.Eheschliessung
 import AustrianLawLean.PStG.Urkunden
 import AustrianLawLean.PStG.Vornamen
 import AustrianLawLean.PStG.Zustaendigkeit
+import AustrianLawLean.PsychG.Ausbildung
 import AustrianLawLean.PsychG.Berechtigung
+import AustrianLawLean.PsychG.Berufsliste
+import AustrianLawLean.PsychG.Berufspflichten
+import AustrianLawLean.PsychG.Strafen
 import AustrianLawLean.PsychThG.Berechtigung
 import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.PunzG.Gebuehren
@@ -3561,6 +3589,11 @@ import AustrianLawLean.SchBG.Rueckzahlung
 import AustrianLawLean.SchBG.Verfahren
 import AustrianLawLean.SchBG.Verminderung
 import AustrianLawLean.SchFG.Befaehigung
+import AustrianLawLean.SchFG.Konzession
+import AustrianLawLean.SchFG.Schiffsfuehrer
+import AustrianLawLean.SchFG.Strafen
+import AustrianLawLean.SchFG.Verkehr
+import AustrianLawLean.SchFG.Zulassung
 import AustrianLawLean.SchOG.Berufsschule
 import AustrianLawLean.SchOG.Erwachsene
 import AustrianLawLean.SchOG.Fassung2027
