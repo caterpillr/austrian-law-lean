@@ -149,7 +149,8 @@ structure AnspruchLage where
   mutter : Mutter
   elternLeistenUeberwiegend : Bool
   /-- Die öffentliche Hand trägt den typischen Unterhalt zur Gänze. Trägt das Kind selbst zum Unterhalt bei, ist das nicht der
-      Fall (VwGH Ra 2024/16/0082): dann `false`. -/
+      Fall (VwGH Ra 2024/16/0082): dann `false`. Spenden Dritter an die Einrichtung ändern dagegen nichts, wenn die öffentliche
+      Hand zur vollen Tragung verpflichtet ist (VwGH Ro 2020/16/0048, `ECLI:AT:VWGH:2023:RO2020160048.J01`): dann `true`. -/
   unterhaltGanzOeffentlich : Bool
   wohnsitzOderAufenthaltInland : Bool
   /-- Österreichisch oder gleichgestellt (§ 53 Abs 1), oder die Voraussetzungen des § 3 für Fremde sind erfüllt. -/
