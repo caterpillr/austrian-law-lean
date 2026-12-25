@@ -77,16 +77,13 @@ Stammfassung (2011) und anhängige Verfahren; § 6, § 15 und § 30 stehen in de
 ## Nicht modelliert
 
 * Die Tatbestände des § 6 Abs 1 lit a bis j im Einzelnen (Tourneebetrieb, Motorsport, Peep-Shows, Tierschauen,
-  Pratermäßige Veranstaltungen, freie Veranstaltungen nach § 7).
-* § 1 (Öffentlichkeit, Ausnahmen), § 7 (freie Veranstaltungen, ohne Bewilligung) und § 8 (verbotene Veranstaltungen, etwa am
-  24. Dezember).
-* § 6 Abs 2 bis § 6 Abs 8 (Bewilligungsvoraussetzungen, Genehmigungsfiktion nach § 15 Abs 7 und Abs 8),
-  § 9 bis § 14 (Veranstaltungsstätten und -einrichtungen), § 15 Abs 2 und Abs 5 (Genehmigung der Stätten).
-* § 19 bis § 26 (Behördenzuständigkeit, Organbefugnisse, Register).
-* § 15 Abs 1 letzter Satz (die Behörde darf einen verspäteten Antrag zurückweisen oder trotzdem behandeln), § 15 Abs 6 und
-  § 16 Abs 4 (Beginn der Entscheidungsfristen), § 15 Abs 7 (Genehmigungsfiktion; Mitteilung, dass die
-  Entscheidungsfrist verlängert wird): das Modell zählt die Versagungsfrist ab Einlangen, wie § 15 Abs 4
-  es sagt; verschiebt § 16 Abs 4 den Beginn, ändert sich der Befund zur Versagungsfrist.
+  Pratermäßige Veranstaltungen).
+* §§ 1, 2, 3, 7 und 8 (Geltung, Ausnahmen, freie Veranstaltungen, Verbotstage) stehen in `KtnVAG.Geltung`; §§ 4, 6 Abs 4, 12,
+  15 Abs 2 und 4 bis 8 und § 16 Abs 4 (Verlässlichkeit, Bewilligung, Stätten, Entscheidungsfristen, Genehmigungsfiktion) in
+  `KtnVAG.Verfahren`. Dieses Modul zählt die Versagungsfrist ab Einlangen; verschiebt § 16 Abs 4 den Beginn, gilt
+  `KtnVAG.Verfahren.fristbeginn`.
+* § 9 bis § 11, § 13, § 14, § 19 bis § 26 (Stätten im Übrigen, Behörden, Organbefugnisse, Register).
+* § 15 Abs 1 letzter Satz (die Behörde darf einen verspäteten Antrag zurückweisen oder trotzdem behandeln).
 * § 30 Abs 1 lit b bis n und Abs 3 (Versuch strafbar). Der Strafrahmen wird nur als Zahl festgehalten (`hoechstStrafeEuro`).
 
 Keine Rechtsauskunft. Siehe README.

@@ -94,17 +94,17 @@ Altbewilligungen von 2012.
 
 ## Nicht modelliert
 
-* § 1 Abs 1 (Öffentlichkeit, siehe oben) und die Ausnahmen des § 1 Abs 2 (etwa Schulen, Gastgewerbebetriebe auf eigene
-  Rechnung, andere Landesgesetze). Nach Z 15 und Z 16 sind auch manche Kleinveranstaltungen ganz ausgenommen, etwa
-  Laternenfeste und Maibaum-Aufstellen: Dort ist nichts zu melden, auch wenn das Modell `.melden` ausgibt.
+* §§ 1, 2 Z 5 und 6, 3 Abs 2, 6 und 13 (Öffentlichkeit, Ausnahmen, Veranstalter, Verbote) stehen in `StmkVAG.Geltung`. Trifft
+  eine Ausnahme des § 1 Abs 2 zu (etwa Z 15 und Z 16, Laternenfeste und Maibaum-Aufstellen), ist nichts zu melden, auch wenn
+  dieses Modul `.melden` ausgibt.
 * § 7 Abs 1 Z 1 bis Z 3 (Gastgewerbebetrieb, mobile Veranstaltungen, Veranstaltung in einer Veranstaltungsstätte mit Bewilligung): hier
   nicht eingeordnet; die Einordnung nach Größe gilt nur für die Fälle ohne diese Zusatzmerkmale.
-* § 8 Abs 3 bis § 8 Abs 9 (Inhalt der Anzeige, Auflagen, Untersagung, Bestätigung vier Tage vor Beginn).
-* § 9 Abs 3 bis § 9 Abs 9 (Verfahren der Großveranstaltung), § 15 bis § 22 (Veranstaltungsstätten), § 29 Abs 1.
+* § 8 Abs 7 bis 9, § 9 Abs 8, §§ 10, 11, 15, 16, 18, 20 und 23 (Entscheidungsfristen, Fiktion, Stätten, Behörden) stehen in
+  `StmkVAG.Verfahren`. Nicht modelliert sind § 8 Abs 3 bis 6, § 9 Abs 3 bis 5 und 7, § 29 Abs 1.
 * § 2 Z 9 lit b, zweite Alternative: In Gastgewerbebetrieben genügen die gewerberechtlich zulässigen Betriebszeiten
   statt der Zeit zwischen 8 und 23 Uhr. Das Modell kennt nur die Zeit zwischen 8 und 23 Uhr (`kleinveranstaltung`);
   eine Veranstaltung in einem Gastgewerbebetrieb außerhalb dieser Zeit wird daher als nicht klein gewertet, obwohl
-  das Gesetz sie als klein zuließe. Das Ergebnis `.anzeigen` ist dort nicht belastbar.
+  das Gesetz sie als klein zuließe (`StmkVAG.Geltung.klein` führt beide Alternativen). Das Ergebnis `.anzeigen` ist dort nicht belastbar.
 * Die Strafhöhe wird nur als Zahl festgehalten (`hoechstStrafeEuro`).
 
 Keine Rechtsauskunft. Siehe README.
