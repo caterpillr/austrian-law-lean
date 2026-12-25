@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Strafen
@@ -71,7 +72,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
   darunter fiel, ist offen.
 * **Verjährung beginnt spät (`verjaehrung_ab_behebung`):** Bei Eingriffen und Entfernungen ab dem 16. 4. 2024 läuft sie erst mit
   der Behebung oder Ersatzpflanzung; beim unterlassenen Ersatzpflanzen galt das schon nach der Rechtsprechung.
-* **Der Nachbar ist nie Partei (`nachbar_nie_partei`).**
+* **Der bloße Nachbar ist nie Partei (`blosser_nachbar_nie_partei`).**
 
 **Annahmen und Lesarten:**
 * *Lesart (§ 4 Abs 2 mit 2003/10/0283):* Die Bewilligung geht nie über den Antrag hinaus und nie über das Notwendige.
@@ -88,7 +89,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 4, 5, 10, 13, 15 Wiener Baumschutzgesetz | `strafrahmen_wechsel`, `verjaehrung_ab_behebung`, `nachbar_nie_partei`
+-- Modultabelle: §§ 1, 4, 5, 10, 13, 15 Wiener Baumschutzgesetz | `strafrahmen_wechsel`, `verjaehrung_ab_behebung`, `blosser_nachbar_nie_partei`
 
 namespace AustrianLawLean.WrBaumSchG.Verfahren
 
@@ -97,21 +98,20 @@ open Grundlagen.Wertung Grundlagen
 /-! ## § 1 früher: Obstbäume -/
 
 /-- § 1 Abs 2 Z 3 nach der am Stichtag geltenden Fassung: Ist der Baum als Obstbaum ausgenommen? Ab dem 15. 1. 2024 nach der
-    Liste (`Schutz.Art.obstbaum`); davor stand nur „Obstbäume“: Die Arten der heutigen Liste waren Obstbäume, die
-    Vogelkirsche ist `offen`, andere Arten sind es nicht. Vor 2014 `offen`. -/
+    Liste (`Schutz.Art.obstbaum`); davor stand nur „Obstbäume“: Für die Arten der heutigen Liste `ja` (*Lesart* nach dem
+    Wortsinn), für die Vogelkirsche und alle nicht einzeln geführten Arten `offen`. Vor 2014 `offen`. -/
 def obstbaumAm (stichtag : Datum) (art : Schutz.Art) : Wertung :=
   if Datum.lt stichtag ⟨2014, 1, 1⟩ then .offen
   else if Datum.lt stichtag ⟨2024, 1, 15⟩ then
     match art with
-    | .vogelkirsche => .offen
-    | a => Wertung.ofBool a.obstbaum
+    | a => if a.obstbaum then .ja else .offen
   else Wertung.ofBool art.obstbaum
 
 /-- Befund: Die Vogelkirsche ist heute kein Obstbaum; für die alte Fassung sagt das Modell weder ja noch nein. -/
 theorem vogelkirsche_alt_offen :
     obstbaumAm ⟨2024, 1, 14⟩ .vogelkirsche = .offen ∧ obstbaumAm ⟨2024, 1, 15⟩ .vogelkirsche = .nein ∧
     obstbaumAm ⟨2020, 1, 1⟩ .walnuss = .ja ∧ obstbaumAm ⟨2026, 1, 1⟩ .walnuss = .ja ∧
-    obstbaumAm ⟨2020, 1, 1⟩ .andere = .nein ∧ obstbaumAm ⟨2000, 1, 1⟩ .walnuss = .offen := by
+    obstbaumAm ⟨2020, 1, 1⟩ .andere = .offen ∧ obstbaumAm ⟨2000, 1, 1⟩ .walnuss = .offen := by
   decide
 
 /-! ## § 4 Abs 2 und § 5: Umfang, Antrag, Partei -/
@@ -160,8 +160,9 @@ def partei (stichtag : Datum) (s : Stellung) (hatAntragGestellt : Bool) : Bool :
   (hatAntragGestellt && antragsberechtigt s) ||
   (s == .zustimmenderEigentuemer && !Datum.lt stichtag ⟨2024, 1, 15⟩)
 
-/-- Befund: Der Nachbar ist nie Partei, auch nicht, wenn er einen Antrag einbringt. -/
-theorem nachbar_nie_partei (d : Datum) (a : Bool) : partei d .nachbar a = false ∧ partei d .bezirksvorsteher a = false := by
+/-- Befund: Als bloßer Nachbar ist niemand Partei, auch nicht mit eigenem Antrag. Wer der Ersatzpflanzung auf seinem Grund zustimmt,
+    ist mit der Stellung `zustimmenderEigentuemer` einzugeben, auch wenn er zugleich Nachbar ist. -/
+theorem blosser_nachbar_nie_partei (d : Datum) (a : Bool) : partei d .nachbar a = false ∧ partei d .bezirksvorsteher a = false := by
   cases a <;> simp [partei, antragsberechtigt]
 
 /-- Befund: Wer antragsberechtigt ist und beantragt, ist Partei, ohne Antrag nicht; der zustimmende Eigentümer erst seit 2024. -/
@@ -180,40 +181,61 @@ theorem pflicht_uebergang_faelle :
     pflichtGehtUeber true true = true ∧ pflichtGehtUeber false true = false ∧ pflichtGehtUeber true false = false := by decide
 
 /-- § 15: Darf der Bescheid am `bescheid` ergehen, wenn dem Bezirksvorsteher am `gelegenheit` Gelegenheit zur Stellungnahme mit
-    zwei Wochen Frist gegeben wurde und `stellungnahme` sagt, ob sie schon eingelangt ist? Nach Ablauf `ja`; vorher ohne
-    Stellungnahme `nein`, mit Stellungnahme `offen`. Die Verschiebung eines Fristendes ist nicht gerechnet. -/
+    zwei Wochen Frist gegeben wurde und `stellungnahme` sagt, ob sie schon eingelangt ist? Das Fristende verschiebt sich nach § 33
+    Abs 2 AVG (*Lesart*: Verfahrensfrist). Nach Ablauf `ja`; vorher ohne Stellungnahme `nein`, mit Stellungnahme `offen`. -/
 def bescheidNachAnhoerung (gelegenheit bescheid : Datum) (stellungnahme : Bool) : Wertung :=
-  if Datum.lt (gelegenheit.plusTage 14) bescheid then .ja
+  let ende := Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender (Datum.toTag (gelegenheit.plusTage 14))
+  if ende.spaet < Datum.toTag bescheid then .ja
   else if stellungnahme then .offen
   else .nein
 
-/-- Befund: Am 14. Tag noch nicht, am 15. Tag ja; mit früher Stellungnahme offen. -/
+/-- Befund: Am 14. Tag (Montag) noch nicht, am Tag danach ja; endet die Frist rechnerisch an einem Samstag (21. 3. 2026), darf erst
+    nach dem Montag entschieden werden; mit früher Stellungnahme offen. -/
 theorem anhoerung_grenze :
     bescheidNachAnhoerung ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ false = .nein ∧
     bescheidNachAnhoerung ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false = .ja ∧
+    bescheidNachAnhoerung ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ false = .nein ∧
+    bescheidNachAnhoerung ⟨2026, 3, 7⟩ ⟨2026, 3, 24⟩ false = .ja ∧
     bescheidNachAnhoerung ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ true = .offen := by
-  decide
+  decide +kernel
 
 /-! ## § 4 Abs 3 und § 10 -/
 
-/-- § 4 Abs 3: Was bei einer Entfernung wegen Pflanzenschutz oder invasiver Arten nötig ist. -/
+/-- Weshalb der Baum entfernt werden muss. -/
+inductive Entfernungsgrund where
+  /-- Maßnahmen nach dem Pflanzenschutzrecht (früher: Kulturpflanzenschutzgesetz). -/
+  | pflanzenschutz
+  /-- Unionsliste invasiver Arten in Verbindung mit dem IAG. -/
+  | invasiveArt
+  deriving DecidableEq, Repr
+
+/-- § 4 Abs 3: Folge für Bewilligung und Anzeige. -/
 inductive Pflanzenschutzverfahren where
   /-- Keine Bewilligung, aber Anzeige mindestens zwei Wochen vorher (rechtzeitig oder nicht). -/
   | anzeige (rechtzeitig : Bool)
-  /-- Vor dem 15. 1. 2024: keine Bewilligung (Kulturpflanzenschutzgesetz), keine Anzeige nach diesem Gesetz. -/
+  /-- Keine Bewilligung (Kulturpflanzenschutzgesetz), keine Anzeige nach diesem Gesetz. -/
   | ohneAnzeige
+  /-- § 4 Abs 3 nahm diesen Fall damals nicht aus. -/
+  | nichtAusgenommen
+  /-- Vor 2014: nicht belegt. -/
+  | nichtBelegt
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 3, mit Vorfassung. -/
-def pflanzenschutzVerfahren (anzeigeAm entfernung : Datum) : Pflanzenschutzverfahren :=
-  if Datum.lt entfernung ⟨2024, 1, 15⟩ then .ohneAnzeige
+/-- § 4 Abs 3, mit Vorfassung: Bis 14. 1. 2024 waren nur Maßnahmen nach dem Kulturpflanzenschutzgesetz ausgenommen, ohne Anzeige. -/
+def pflanzenschutzVerfahren (grund : Entfernungsgrund) (anzeigeAm entfernung : Datum) : Pflanzenschutzverfahren :=
+  if Datum.lt entfernung ⟨2014, 1, 1⟩ then .nichtBelegt
+  else if Datum.lt entfernung ⟨2024, 1, 15⟩ then
+    match grund with
+    | .pflanzenschutz => .ohneAnzeige
+    | .invasiveArt => .nichtAusgenommen
   else .anzeige (Bewilligung.anzeigeRechtzeitig anzeigeAm entfernung)
 
-/-- Befund: Seit dem 15. 1. 2024 ist anzuzeigen, davor nicht. -/
+/-- Befund: Seit dem 15. 1. 2024 ist anzuzeigen; davor war nur der Pflanzenschutz ausgenommen, und ohne Anzeige. -/
 theorem pflanzenschutz_faelle :
-    pflanzenschutzVerfahren ⟨2026, 5, 1⟩ ⟨2026, 5, 15⟩ = .anzeige true ∧
-    pflanzenschutzVerfahren ⟨2026, 5, 2⟩ ⟨2026, 5, 15⟩ = .anzeige false ∧
-    pflanzenschutzVerfahren ⟨2023, 5, 2⟩ ⟨2023, 5, 3⟩ = .ohneAnzeige := by
+    pflanzenschutzVerfahren .pflanzenschutz ⟨2026, 5, 1⟩ ⟨2026, 5, 15⟩ = .anzeige true ∧
+    pflanzenschutzVerfahren .invasiveArt ⟨2026, 5, 2⟩ ⟨2026, 5, 15⟩ = .anzeige false ∧
+    pflanzenschutzVerfahren .pflanzenschutz ⟨2023, 5, 2⟩ ⟨2023, 5, 3⟩ = .ohneAnzeige ∧
+    pflanzenschutzVerfahren .invasiveArt ⟨2023, 5, 2⟩ ⟨2023, 5, 3⟩ = .nichtAusgenommen := by
   decide
 
 /-- § 10: Ist die sofortige Einstellung der Arbeiten mit Bescheid zu verfügen? `eingriff`: ein Eingriff im Sinne des § 3 wird
@@ -228,23 +250,32 @@ theorem einstellen_faelle :
 
 /-! ## § 13: Bauführer, Strafrahmen und Verjährung -/
 
-/-- § 13 Abs 4 mit VwGH 98/10/0203: Ist der Bauführer (oder ein Betriebsleiter mit Anordnungsbefugnis) strafbar, wenn im Zuge
-    einer Bauführung eine Übertretung nach Abs 2 begangen wird? Ja bei Wissen oder bei fehlender Sorgfalt bei Auswahl oder
-    Überwachung; auf die Bestrafbarkeit des Täters kommt es nicht an. -/
-def bauleitungStrafbar (imZugeBauarbeiten anordnungsbefugt : Bool) (sorgfaltsmangel wissen : Wertung) : Wertung :=
-  if imZugeBauarbeiten && anordnungsbefugt then Wertung.oder sorgfaltsmangel wissen else .nein
+/-- Die Person nach § 13 Abs 4. -/
+inductive Bauleitung where
+  /-- Der Bauführer. -/
+  | baufuehrer
+  /-- Der Betriebsleiter; die Angabe sagt, ob er auf der Baustelle Anordnungen treffen und durchsetzen kann (VwGH 98/10/0203). -/
+  | betriebsleiter (anordnungsbefugt : Bool)
+  deriving DecidableEq, Repr
 
-/-- Befund: Wissen genügt, auch wenn die Sorgfalt offen ist; ohne Anordnungsbefugnis haftet niemand nach Abs 4. -/
+/-- § 13 Abs 4: Ist die Person strafbar, wenn im Zuge einer Bauführung eine Übertretung nach Abs 2 begangen wird? Ja bei Wissen oder
+    bei fehlender Sorgfalt bei Auswahl oder Überwachung; auf die Bestrafbarkeit des Täters kommt es nicht an. `nein` heißt nur:
+    nicht nach Abs 4. -/
+def bauleitungStrafbar (imZugeBauarbeiten : Bool) (wer : Bauleitung) (sorgfaltsmangel wissen : Wertung) : Wertung :=
+  if !imZugeBauarbeiten || wer == .betriebsleiter false then .nein else Wertung.oder sorgfaltsmangel wissen
+
+/-- Befund: Wissen genügt, auch wenn die Sorgfalt offen ist; die Anordnungsbefugnis wird nur beim Betriebsleiter verlangt. -/
 theorem bauleitung_faelle :
-    bauleitungStrafbar true true .offen .ja = .ja ∧ bauleitungStrafbar true true .nein .nein = .nein ∧
-    bauleitungStrafbar true true .offen .nein = .offen ∧ bauleitungStrafbar true false .ja .ja = .nein ∧
-    bauleitungStrafbar false true .ja .ja = .nein := by
+    bauleitungStrafbar true .baufuehrer .nein .ja = .ja ∧ bauleitungStrafbar true .baufuehrer .nein .nein = .nein ∧
+    bauleitungStrafbar true (.betriebsleiter true) .offen .nein = .offen ∧
+    bauleitungStrafbar true (.betriebsleiter false) .ja .ja = .nein ∧
+    bauleitungStrafbar false .baufuehrer .ja .ja = .nein := by
   decide
 
 /-- Der Tag, seit dem die neue Fassung des § 13 gilt. -/
 def strafenNeu : Datum := ⟨2024, 4, 16⟩
 
-/-- § 13 Abs 3 nach der zur Tatzeit geltenden Fassung (*Lesart*, § 1 Abs 2 VStG): ab dem 16. 4. 2024 `Strafen.rahmen`; davor
+/-- § 13 Abs 3 nach der zur Tatzeit geltenden Fassung (*Lesart*, § 1 Abs 2 VStG; nur der Rahmen, nicht, ob das Verhalten damals schon tatbestandsmäßig war): ab dem 16. 4. 2024 `Strafen.rahmen`; davor
     700 bis 42.000 Euro (Z 1 bis 4) bzw. bis 7.000 Euro (Z 5 bis 7). Die Z 8 gab es davor nicht; vor 2014 nicht belegt: `none`. -/
 def rahmenAm (tatEnde : Datum) (u : Strafen.Uebertretung) : Option Strafen.Rahmen :=
   if Datum.lt tatEnde ⟨2014, 1, 1⟩ then none
@@ -267,32 +298,49 @@ theorem alter_rahmen_milder (u : Strafen.Uebertretung) (h : u ≠ .wiederherstel
       r.mindest ≤ (Strafen.rahmen u).mindest ∧ r.hoechst ≤ (Strafen.rahmen u).hoechst := by
   cases u <;> first | exact absurd rfl h | decide
 
+/-- Beginn der Verjährungsfristen. -/
+inductive Verjaehrungsbeginn where
+  /-- Die Fristen laufen ab dieser Tat. -/
+  | ab (tat : VStG.Verjaehrung.Tat)
+  /-- Die Fristen laufen noch nicht: Die Behebung oder Pflanzung steht aus. -/
+  | nochNicht
+  /-- Das Modell entscheidet es nicht. -/
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 13 Abs 6a, 6b und VwGH 99/10/0278: Beginn der Verjährungsfristen. `tatEnde`: Ende der Handlung; `behoben`: Tag der
-    Erhaltungsmaßnahme, Beseitigung oder Ersatzpflanzung, falls erfolgt. Für die unterlassene Ersatzpflanzung dauert das
-    strafbare Verhalten ohnehin bis zur Pflanzung; für Erhaltungspflicht, Eingriffe und Entfernen ohne Bewilligung gilt der
-    späte Beginn erst für Taten ab dem 16. 4. 2024. `none`: die Frist läuft noch nicht. -/
-def verjaehrungsTat (u : Strafen.Uebertretung) (tatEnde : Datum) (behoben : Option Datum) :
-    Option VStG.Verjaehrung.Tat :=
+    Erhaltungsmaßnahme, Beseitigung oder Ersatzpflanzung, falls erfolgt; `ersatzErforderlich`: ob beim Entfernen ohne Bewilligung eine
+    Ersatzpflanzung erforderlich ist (sonst sagt Abs 6b nichts: `offen`). Für die unterlassene Ersatzpflanzung dauert das
+    strafbare Verhalten bis zur Pflanzung. Der späte Beginn nach Abs 6a und 6b gilt für Taten ab dem 16. 4. 2024 (*Lesart*,
+    § 19 Abs 4). Ob das Fällen vor der Baubeginnsanzeige eine „unzulässige Durchführung einer Maßnahme“ im Sinn des Abs 6a ist,
+    ist offen. Das Verhindern der Ersatzpflanzung (Z 4 zweiter Fall) ist nicht erfasst. -/
+def verjaehrungsTat (u : Strafen.Uebertretung) (tatEnde : Datum) (behoben : Option Datum) (ersatzErforderlich : Bool) :
+    Verjaehrungsbeginn :=
+  let spaet : Verjaehrungsbeginn := (behoben.map fun d => Verjaehrungsbeginn.ab ⟨d, none⟩).getD .nochNicht
+  let ab : Verjaehrungsbeginn := .ab ⟨tatEnde, none⟩
   match u with
-  | .ersatzpflanzungUnterlassen => behoben.map fun d => ⟨d, none⟩
-  | .erhaltungspflicht | .verbotenerEingriff | .entfernungOhneBewilligung =>
-    if Datum.lt tatEnde strafenNeu then some ⟨tatEnde, none⟩ else behoben.map fun d => ⟨d, none⟩
-  | _ => some ⟨tatEnde, none⟩
+  | .ersatzpflanzungUnterlassen => spaet
+  | .erhaltungspflicht | .verbotenerEingriff => if Datum.lt tatEnde strafenNeu then ab else spaet
+  | .entfernungOhneBewilligung =>
+    if Datum.lt tatEnde strafenNeu then ab else if ersatzErforderlich then spaet else .offen
+  | .vorBaubeginnsanzeige => if Datum.lt tatEnde strafenNeu then ab else .offen
+  | _ => ab
 
 /-- Befund: Bei einer Fällung nach neuem Recht beginnt die Frist erst mit der Ersatzpflanzung; ohne Pflanzung läuft sie nicht.
     Nach altem Recht zählt das Fällen. Die unterlassene Ersatzpflanzung verjährt unabhängig vom Datum erst ab der Pflanzung. -/
 theorem verjaehrung_ab_behebung :
-    verjaehrungsTat .entfernungOhneBewilligung ⟨2025, 3, 1⟩ none = none ∧
-    verjaehrungsTat .entfernungOhneBewilligung ⟨2025, 3, 1⟩ (some ⟨2027, 1, 4⟩) = some ⟨⟨2027, 1, 4⟩, none⟩ ∧
-    verjaehrungsTat .entfernungOhneBewilligung ⟨2023, 3, 1⟩ none = some ⟨⟨2023, 3, 1⟩, none⟩ ∧
-    verjaehrungsTat .ersatzpflanzungUnterlassen ⟨2016, 3, 1⟩ none = none ∧
-    verjaehrungsTat .anzeigepflicht ⟨2025, 3, 1⟩ none = some ⟨⟨2025, 3, 1⟩, none⟩ := by
+    verjaehrungsTat .entfernungOhneBewilligung ⟨2025, 3, 1⟩ none true = .nochNicht ∧
+    verjaehrungsTat .entfernungOhneBewilligung ⟨2025, 3, 1⟩ (some ⟨2027, 1, 4⟩) true = .ab ⟨⟨2027, 1, 4⟩, none⟩ ∧
+    verjaehrungsTat .entfernungOhneBewilligung ⟨2025, 3, 1⟩ none false = .offen ∧
+    verjaehrungsTat .entfernungOhneBewilligung ⟨2023, 3, 1⟩ none true = .ab ⟨⟨2023, 3, 1⟩, none⟩ ∧
+    verjaehrungsTat .ersatzpflanzungUnterlassen ⟨2016, 3, 1⟩ none true = .nochNicht ∧
+    verjaehrungsTat .vorBaubeginnsanzeige ⟨2025, 3, 1⟩ none true = .offen ∧
+    verjaehrungsTat .anzeigepflicht ⟨2025, 3, 1⟩ none true = .ab ⟨⟨2025, 3, 1⟩, none⟩ := by
   decide
 
 /-- Anwendung: Aus der Tat folgt mit `VStG.Verjaehrung` das Ende der Jahresfrist; ein Jahr nach der Pflanzung am 4. 1. 2027 ist
     der 4. 1. 2028. -/
-example : (verjaehrungsTat .entfernungOhneBewilligung ⟨2025, 3, 1⟩ (some ⟨2027, 1, 4⟩)).map
-    (VStG.Verjaehrung.verfolgungsfristEnde none) = some (Datum.toTag ⟨2028, 1, 4⟩) := by
+example : VStG.Verjaehrung.verfolgungsfristEnde none ⟨⟨2027, 1, 4⟩, none⟩ = Datum.toTag ⟨2028, 1, 4⟩ := by
   decide +kernel
 
 end AustrianLawLean.WrBaumSchG.Verfahren

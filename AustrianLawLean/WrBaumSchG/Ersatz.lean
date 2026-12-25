@@ -63,8 +63,8 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh` (76 Tr
 
 * **Die Prüfdauer alter Ersatzpflanzungen ist offen (`alte_pflanzung_zwischen_fuenf_und_zehn`):** Für eine Pflanzung zwischen
   2014 und dem 14. 1. 2024 nannte das Gesetz fünf Jahre, die geltende Fassung nennt zehn. Das Übergangsrecht ordnet nichts an.
-  Innerhalb der ersten fünf Jahre und nach zehn Jahren geben beide Zahlen dasselbe, dazwischen ist das Ergebnis `offen`.
-* **Die Abänderung berührt die Fällungsbewilligung nicht (`bewilligung_nie_nach_abs7`).**
+  War die Pflanzung schon vor dem 15. 1. 2024 fünf Jahre ohne Anzeichen, bleibt sie erfüllt (*Lesart*). Sonst gilt, wo fünf
+  und zehn Jahre dasselbe ergeben, dieses Ergebnis, andernfalls `offen`.
 * **Kein Nachweis des Nichtwissens (`dritter_wissen_offen`):** Steht nicht fest, ob der Eigentümer vom Fällen durch einen Dritten
   wusste und es wollte, ist die Vorschreibung `offen`; das Modell vermutet weder das eine noch das andere.
 * **Der Kreis von 300 m ist eine Grenze (`umkreis_grenze`)**, und er ist erst die zweite Stufe (`vorrang_grundflaeche`).
@@ -107,16 +107,17 @@ def ersatzbaumUmfang (stichtag : Datum) : Option (Nat × Nat) :=
   else if Datum.lt stichtag neufassung then some (8, 15)
   else some (16, 18)
 
-/-- Hat ein Baum mit `umfangCm` die am Stichtag verlangte Qualität? `none`: nicht belegt. -/
-def ersatzbaumPasst (stichtag : Datum) (umfangCm : Nat) : Option Bool :=
+/-- Hat ein Baum mit `umfangCm` die Regelgröße des § 6 Abs 2 Satz 1? (Der größere Baum des Abs 2a ist nicht die Regelgröße.)
+    `none`: nicht belegt. -/
+def istRegelgroesse (stichtag : Datum) (umfangCm : Nat) : Option Bool :=
   (ersatzbaumUmfang stichtag).map fun (von, bis_) => decide (von ≤ umfangCm) && decide (umfangCm ≤ bis_)
 
 /-- Befund: Ein Ersatzbaum mit 15 cm genügte bis zum 14. 1. 2024, seit dem 15. 1. 2024 genügt er nicht mehr; 16 und 18 cm passen
     heute, 19 cm liegt über dem genannten Bereich. -/
 theorem ersatzbaum_grenze :
-    ersatzbaumPasst ⟨2024, 1, 14⟩ 15 = some true ∧ ersatzbaumPasst ⟨2024, 1, 15⟩ 15 = some false ∧
-    ersatzbaumPasst ⟨2026, 5, 1⟩ 16 = some true ∧ ersatzbaumPasst ⟨2026, 5, 1⟩ 18 = some true ∧
-    ersatzbaumPasst ⟨2026, 5, 1⟩ 19 = some false ∧ ersatzbaumPasst ⟨2013, 12, 31⟩ 10 = none := by
+    istRegelgroesse ⟨2024, 1, 14⟩ 15 = some true ∧ istRegelgroesse ⟨2024, 1, 15⟩ 15 = some false ∧
+    istRegelgroesse ⟨2026, 5, 1⟩ 16 = some true ∧ istRegelgroesse ⟨2026, 5, 1⟩ 18 = some true ∧
+    istRegelgroesse ⟨2026, 5, 1⟩ 19 = some false ∧ istRegelgroesse ⟨2013, 12, 31⟩ 10 = none := by
   decide
 
 /-! ## § 6 Abs 3, 5 und 6: Wo gepflanzt wird -/
@@ -185,24 +186,25 @@ inductive Pflichtiger where
   | ohneZustimmungNicht
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 3 Satz 1 bis 3, geltende Fassung (ab 15. 1. 2024; für frühere Tage `none`, denn der Übergang der Pflicht auf den
-    zustimmenden Eigentümer stand dort nicht im Gesetz). -/
+/-- § 6 Abs 3: Wer pflanzt. Seit 15. 1. 2024 geht die Durchführung auf fremdem Grund auf den zustimmenden Eigentümer über; davor
+    blieb sie beim Träger (Zustimmung war auch dort vorzulegen). Vor 2014 `none`. -/
 def pflichtiger (stichtag : Datum) (fremderGrund zustimmung : Bool) : Option Pflichtiger :=
-  if Datum.lt stichtag neufassung then none
-  else some (if !fremderGrund then .traeger else if zustimmung then .zustimmenderEigentuemer else .ohneZustimmungNicht)
+  if Datum.lt stichtag belegtAb then none
+  else some (if !fremderGrund then .traeger
+    else if !zustimmung then .ohneZustimmungNicht
+    else if Datum.lt stichtag neufassung then .traeger else .zustimmenderEigentuemer)
 
-/-- Befund: Auf fremdem Grund mit Zustimmung geht die Durchführung auf den Eigentümer dieses Grundes über, auf eigenem Grund
-    bleibt sie beim Träger. -/
+/-- Befund: Auf fremdem Grund mit Zustimmung pflanzt heute dessen Eigentümer, früher der Träger; auf eigenem Grund stets der Träger. -/
 theorem pflichtiger_faelle :
     pflichtiger ⟨2026, 6, 1⟩ true true = some .zustimmenderEigentuemer ∧ pflichtiger ⟨2026, 6, 1⟩ false true = some .traeger ∧
-    pflichtiger ⟨2026, 6, 1⟩ true false = some .ohneZustimmungNicht ∧ pflichtiger ⟨2023, 6, 1⟩ true true = none := by
+    pflichtiger ⟨2026, 6, 1⟩ true false = some .ohneZustimmungNicht ∧ pflichtiger ⟨2023, 6, 1⟩ true true = some .traeger ∧
+    pflichtiger ⟨2013, 6, 1⟩ true true = none := by
   decide
 
 /-- § 6 Abs 5: Um wie viele Ersatzbäume kann der Ersatzpflanzung nicht entsprochen werden (im Bescheid auszuweisen)? -/
 def nichtErfuellbar (gefordert moeglich : Nat) : Nat := gefordert - moeglich
 
-/-- Befund: Ist auf keiner Stufe Platz für alle, bleibt der Rest als Fehlzahl; die Abgabe nach § 9 Abs 3 rechnet mit genau dieser
-    Zahl. -/
+/-- Ausgewiesen (entfaltet die Definitionen): Die Abgabe nach § 9 Abs 3 rechnet mit der Fehlzahl. -/
 theorem abgabe_mit_fehlzahl (satz gefordert moeglich : Nat) :
     Bewilligung.abgabe satz gefordert moeglich = satz * nichtErfuellbar gefordert moeglich := rfl
 
@@ -238,7 +240,7 @@ def abaenderung (teil : Bescheidteil) (neueGruende : Wertung) : Abaenderung :=
     | .nein => .keine
     | .offen => .offen
 
-/-- Befund: Über die Bewilligung der Entfernung entscheidet § 6 Abs 7 nie, gleich welche Gründe hervorkommen. -/
+/-- Ausgewiesen (entfaltet die Definition, die VwGH 2003/10/0283 umsetzt): Die Bewilligung der Entfernung erfasst § 6 Abs 7 nicht. -/
 theorem bewilligung_nie_nach_abs7 (g : Wertung) : abaenderung .entfernung g = .nichtNachAbs7 := rfl
 
 /-- § 9a: Ist der Bemessungsbescheid von Amts wegen zu ändern? Nur wenn der Abänderungsbescheid nach § 6 Abs 7 nach der
@@ -274,13 +276,15 @@ def standMit (jahre : Nat) (pflanzung heute : Datum) (anzeichen : Option Datum) 
   else .laeuft
 
 /-- § 7 Abs 3: Stand am Tag `heute`. Pflanzungen ab dem 15. 1. 2024: zehn Jahre. Pflanzungen von 2014 bis 14. 1. 2024: damals
-    fünf, heute zehn Jahre, ohne Übergangsregel; wo beide Zahlen dasselbe ergeben, gilt das, sonst `offen`. Vor 2014 `none`. -/
+    fünf, heute zehn Jahre, ohne Übergangsregel. War die Pflicht vor dem 15. 1. 2024 nach fünf Jahren schon erfüllt, bleibt sie es
+    (*Lesart*); sonst gilt, wo beide Zahlen dasselbe ergeben, das, andernfalls `offen`. Vor 2014 `none`. -/
 def standAm (pflanzung heute : Datum) (anzeichen : Option Datum) : Option Stand :=
   if Datum.lt pflanzung belegtAb then none
   else if Datum.lt pflanzung neufassung then
     let alt := standMit 5 pflanzung heute anzeichen
     let neu := standMit 10 pflanzung heute anzeichen
-    some (if alt = neu then alt else .offen)
+    let schonErfuellt := standMit 5 pflanzung neufassung anzeichen = .erfuellt ∧ Datum.le neufassung heute = true
+    some (if alt = neu then alt else if schonErfuellt then .erfuellt else .offen)
   else some (standMit 10 pflanzung heute anzeichen)
 
 /-- Befund: Zeigt eine Pflanzung aus 2020 nach sieben Jahren Schäden, hängt alles an der Zahl: `offen`. Vor Ablauf von fünf
@@ -290,7 +294,8 @@ theorem alte_pflanzung_zwischen_fuenf_und_zehn :
     standAm ⟨2020, 4, 1⟩ ⟨2027, 5, 1⟩ (some ⟨2024, 4, 1⟩) = some .nochmalig ∧
     standAm ⟨2020, 4, 1⟩ ⟨2024, 4, 1⟩ none = some .laeuft ∧
     standAm ⟨2020, 4, 1⟩ ⟨2025, 4, 2⟩ none = some .offen ∧
-    standAm ⟨2020, 4, 1⟩ ⟨2030, 4, 2⟩ none = some .erfuellt := by
+    standAm ⟨2020, 4, 1⟩ ⟨2030, 4, 2⟩ none = some .erfuellt ∧
+    standAm ⟨2017, 4, 1⟩ ⟨2026, 1, 1⟩ none = some .erfuellt := by
   decide
 
 /-- Befund: Die Grenze der zehn Jahre bei einer Pflanzung nach neuem Recht: Ein Anzeichen am zehnten Jahrestag zählt, am Tag
@@ -314,7 +319,8 @@ inductive Taeter where
 /-- § 14 Abs 1 mit VfGH B2528/94: Ist dem Eigentümer (Abs 2: sinngemäß dem Nutzungsberechtigten, der dann als `eigentuemer`
     eingegeben wird) eine Ersatzpflanzung oder Ausgleichsabgabe vorzuschreiben? `bewilligungspflichtig` sagt, ob das Gesetz für das
     Entfernen eine baumschutzbehördliche Bewilligung verlangt; `mitBewilligung`, ob sie vorlag. Nur für die Entfernung oder
-    Pflichtverletzung, die ohne Bewilligung geschah. -/
+    Pflichtverletzung, die ohne Bewilligung geschah. `nein` heißt nur: nicht nach Abs 1; für Entfernungen nach Pflanzenschutzrecht
+    siehe `nachPflanzenschutz` (Abs 3). -/
 def vorzuschreiben (bewilligungspflichtig mitBewilligung : Bool) (t : Taeter) : Wertung :=
   if !bewilligungspflichtig || mitBewilligung then .nein
   else match t with

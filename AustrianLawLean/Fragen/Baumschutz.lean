@@ -37,12 +37,12 @@ theorem frage_walnuss :
 /-! ## Ersatzpflanzung und Ausgleichsabgabe -/
 
 open WrBaumSchG.Bewilligung in
-/-- **Frage:** Meine Linde mit 100 cm Stammumfang muss einem Neubau weichen (§ 4 Abs 1 Z 4). Muss ich mindestens sieben
-    Ersatzbäume pflanzen, und wie viele wären es, wenn sie stattdessen wegen Gefahr für das Haus weg muss (Z 3)?
-    **Antwort:** Ja, bei einem Neubau je angefangene 15 cm einen, bei 100 cm also sieben (§ 6 Abs 2 Satz 1); bei Gefahr
-    (Z 3) im Verhältnis 1:1 nur einen (Satz 2). -/
+/-- **Frage:** Meine Linde mit 100 cm Stammumfang muss einem Neubau weichen (§ 4 Abs 1 Z 4). Muss ich in jedem Fall sieben Bäume
+    pflanzen, und wie viele wären es, wenn sie stattdessen wegen Gefahr für das Haus weg muss (Z 3)?
+    **Antwort:** Nein. Je angefangene 15 cm sind es sieben Ersatzbäume (§ 6 Abs 2 Satz 1), der Magistrat kann aber statt je zweier
+    einen größeren vorschreiben (Abs 2a), dann vier. Bei Gefahr (Z 3) ist es einer (Satz 2). -/
 theorem frage_linde_ersatz :
-    ersatz .z4 100 = .genau 7 ∧ ersatz .z3 100 = .genau 1 := by
+    ersatz .z4 100 = .genau 7 ∧ nachAbs2a 7 = 4 ∧ ersatz .z3 100 = .genau 1 := by
   decide
 
 open WrBaumSchG.Bewilligung in
@@ -116,7 +116,7 @@ theorem frage_alte_tat :
     rahmenAm ⟨2023, 6, 1⟩ .entfernungOhneBewilligung = some ⟨70000, 4200000, 6⟩ := by decide
 
 open WrBaumSchG.Verfahren in
-/-- **Frage:** Mein Nachbar will einen Baum fällen. Habe ich im Bewilligungsverfahren Parteistellung?
+/-- **Frage:** Mein Nachbar will einen Baum fällen, und auf meinem Grund soll nichts nachgepflanzt werden. Habe ich Parteistellung?
     **Antwort:** Nein, das Gesetz gibt Nachbarn kein Recht auf den Baumbestand und auf Teilnahme (VwGH 97/10/0209). -/
 theorem frage_nachbar : partei ⟨2026, 6, 1⟩ .nachbar false = false := by decide
 
