@@ -56,7 +56,9 @@ Abgefragt im RIS (Stand 21. Dezember 2026): Suchbegriff ‚Gemeinde-Vertragsbedi
 allgemeine Justiz-Rechtssätze (siehe Modul SbgGVBG). Ein Beisatz betrifft das Steiermärkische Gesetz (Vertrauensunwürdigkeit);
 er ist nicht als Rechtssatz zu den hier modellierten Bestimmungen verwendet. Abfragen nach ‚Steiermärkisches
 Gemeinde-Vertragsbedienstetengesetz‘ und ‚GVBG Steiermark Kündigung‘ ergaben keine Entscheidung zu § 35 oder § 36 GVBG; Lvwg
-Steiermark: keine Treffer. Das Modul stützt sich auf den Wortlaut.
+Steiermark: keine Treffer. Das Modul stützt sich auf den Wortlaut. Nachtrag (25. Dezember 2026, Entscheidungstexte): OGH
+30. 6. 2022, 9ObA47/22k (außerordentliche Revision zurückgewiesen) nennt die Wochenfrist des § 36 Abs 1 bei der Frage, ob eine
+in einem befristeten Dienstverhältnis vereinbarte Kündigungsmöglichkeit zulässig ist.
 
 ## Befunde
 
@@ -78,8 +80,8 @@ Steiermark: keine Treffer. Das Modul stützt sich auf den Wortlaut.
   Eingabe abgebildet, die Sätze 5 und 6 nicht.
 * § 8 Abs 6 (Rechtsfolge der Fortsetzung über die Zeiträume hinaus): nicht modelliert.
 * § 35 Abs 2 (Gründe der Kündigung) und Abs 3 (Kündigungsbeschränkungen bei Mutterschaft): nicht modelliert.
-* § 36 Abs 2 (Endtermin der Frist: Ablauf einer Kalenderwoche bzw. eines Kalendermonates; Verweis auf § 24 Abs 10: Zurechnung früherer Dienstzeiten bei Gebietskörperschaften zur Dauer des
-  Dienstverhältnisses) und Abs 3 (Freizeit von mindestens acht Wochenstunden während der Frist): nicht modelliert.
+* § 36 Abs 2 (Endtermin der Frist) steht in `StmkGVBG.Ende`; die Zurechnung früherer Dienstzeiten nach § 24 Abs 10 und
+  § 36 Abs 3 (Freizeit von mindestens acht Wochenstunden während der Frist) sind nicht modelliert.
 * § 33 Abs 2 (Dienstverhältnis auf Probe jederzeit lösbar) und Abs 3 (Kündigung entgegen § 35 rechtsunwirksam): nicht modelliert.
 * § 37 (vorzeitige Auflösung): nicht modelliert.
 
@@ -96,8 +98,8 @@ open AustrianLawLean.GemVBG
 
 /-- § 36 Abs 1 GVBG: Kündigungsfrist nach der zugerechneten Dauer des Dienstverhältnisses in vollen Monaten (inklusive der
 Zurechnung nach § 24 Abs 10, die nicht modelliert ist). Staffel: weniger als 6 Monate 1 Woche; 6 Monate 2 Wochen; 1 Jahr 1 Monat;
-2 Jahre 2 Monate; 5 Jahre 3 Monate; 10 Jahre 4 Monate; 15 Jahre 5 Monate. Der Endtermin der Frist (Abs 2) und die Freizeit
-während der Frist (Abs 3) sind nicht modelliert. -/
+2 Jahre 2 Monate; 5 Jahre 3 Monate; 10 Jahre 4 Monate; 15 Jahre 5 Monate. Den Endtermin der Frist (Abs 2) rechnet `StmkGVBG.Ende`; die Freizeit
+während der Frist (Abs 3) ist nicht modelliert. -/
 def kuendigungsfrist (zugerechneteMonate : Nat) : Frist :=
   if zugerechneteMonate < 6 then .wochen 1
   else if zugerechneteMonate < 12 then .wochen 2

@@ -118,11 +118,11 @@ Zitate:
 * § 2 Abs 3 und § 2a Abs 3 (Vorrang der schonenderen Methode, Kindeswohl), § 2a Abs 2, 4 und 5 (Begriff der Erbkrankheit,
   Umfang der Untersuchung, Geschlechtsbestimmung, Zulassung der Einrichtung): Wertungen und Verfahren.
 * Ob die Samen oder Eizellen „fortpflanzungsfähig“ sind (§ 3 Abs 2 und 3): ärztliche Feststellung, im Modell eine Tatsache.
-* § 4 Abs 1 und 3 (Facharzt, PID-Einrichtung), § 5 (Meldung und Zulassung durch den Landeshauptmann), § 6
-  (Mitwirkungsfreiheit), §§ 9, 10, 12 (Verwendung, Untersuchung, Zahl der befruchteten Eizellen).
+* § 4 Abs 1 und 3 (Facharzt, PID-Einrichtung), § 6 (Mitwirkungsfreiheit), §§ 10, 12 (Zahl der befruchteten Eizellen,
+  Untersuchung). §§ 5 und 9 stehen in `FMedG/Einrichtung.lean`.
 * Paare zweier Männer und Leihmutterschaft: Das FMedG lässt die Eizellen einer dritten Person nur für die Frau zu, „bei der
   die Schwangerschaft herbeigeführt werden soll“ (§ 3 Abs 3); das Modell kennt nur Paarungen mit dieser Frau.
-* Die Strafbestimmungen (§§ 22 bis 25), soweit nicht in `FMedG/Spende.lean`.
+* Die Strafbestimmungen (§§ 22 bis 25) stehen in `FMedG/Strafen.lean`, die Fassungen vor 2015 in `FMedG/Uebergang.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
