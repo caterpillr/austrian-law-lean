@@ -1695,6 +1695,7 @@ import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.BuschenschankBetrieb
 import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.Fragen.CampingplatzKtnNoe
 import AustrianLawLean.Fragen.CampingplatzVerfahren
 import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.Datenschutz
@@ -1985,6 +1986,7 @@ import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionLaender
 import AustrianLawLean.Fragen.ProstitutionVerfahren
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
+import AustrianLawLean.Fragen.Psychologenberuf
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
@@ -2942,7 +2944,10 @@ import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnBuG.Betrieb
+import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
+import AustrianLawLean.KtnCPG.Strafen
+import AustrianLawLean.KtnCPG.Verfahren
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Verfahren
@@ -3242,6 +3247,8 @@ import AustrianLawLean.NOeBuG.Ausschank
 import AustrianLawLean.NOeBuG.Betrieb
 import AustrianLawLean.NOeCPG.Ausstattung
 import AustrianLawLean.NOeCPG.Errichtung
+import AustrianLawLean.NOeCPG.Strafen
+import AustrianLawLean.NOeCPG.Verfahren
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.NOeFwG.Dienstpflicht
@@ -3459,7 +3466,11 @@ import AustrianLawLean.PStG.Eheschliessung
 import AustrianLawLean.PStG.Urkunden
 import AustrianLawLean.PStG.Vornamen
 import AustrianLawLean.PStG.Zustaendigkeit
+import AustrianLawLean.PsychG.Ausbildung
 import AustrianLawLean.PsychG.Berechtigung
+import AustrianLawLean.PsychG.Berufsliste
+import AustrianLawLean.PsychG.Berufspflichten
+import AustrianLawLean.PsychG.Strafen
 import AustrianLawLean.PsychThG.Berechtigung
 import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.PunzG.Gebuehren
