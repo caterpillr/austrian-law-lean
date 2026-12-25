@@ -30,8 +30,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§§ 7, 9, 10 und 11 gelten in der hier gelesenen Fassung seit 1. Oktober 2011 (LGBl Nr 77/2011). Funktionen mit Stichtag sagen für
-frühere Tage nichts (`none` oder `.offen`). Art II Abs 2 und 3 LGBl Nr 77/2011 (im RIS-Kopf, § 0) regeln die damals anhängigen
+§§ 7, 9, 10 und 11 gelten in der hier gelesenen Fassung seit 1. Oktober 2011 (LGBl Nr 77/2011). Die Funktionen dazu nehmen einen
+Stichtag (beim Betrieb den Tag der Aufnahme) oder die Rechtskraft und sagen für frühere Tage nichts (`none` oder `.offen`,
+`vor_2011`). Die Funktionen zu §§ 2, 3, 6 und 8 haben keinen Stichtag. Art II Abs 2 und 3 LGBl Nr 77/2011 (im RIS-Kopf, § 0) regeln die damals anhängigen
 Verfahren nach § 11 (`verfahren2011`).
 
 ## Rechtsprechung
@@ -192,12 +193,16 @@ theorem ansuchen_beispiele :
       ansuchenVollstaendig { musterAnsuchen with eigentuemer := true, eigentumsnachweis := true, zustimmung := false } = true := by
   decide
 
-/-- § 7 Abs 1: Die mündliche Verhandlung ordnet das Gesetz für die erstmalige Bewilligung an; für eine Änderung sagt es nichts. -/
-def verhandlungAngeordnet : Vorhaben → Option Bool
-  | .errichtung => some true
-  | .aenderung => none
+/-- § 7 Abs 1: Die mündliche Verhandlung ordnet das Gesetz für die erstmalige Bewilligung an; für eine Änderung sagt es nichts.
+    `none` auch vor dem 1. Oktober 2011. -/
+def verhandlungAngeordnet (stichtag : Datum) (vorhaben : Vorhaben) : Option Bool :=
+  if Datum.lt stichtag ⟨2011, 10, 1⟩ then none
+  else match vorhaben with
+    | .errichtung => some true
+    | .aenderung => none
 
-theorem verhandlung : verhandlungAngeordnet .errichtung = some true ∧ verhandlungAngeordnet .aenderung = none := by
+theorem verhandlung :
+    verhandlungAngeordnet ⟨2011, 10, 1⟩ .errichtung = some true ∧ verhandlungAngeordnet ⟨2026, 3, 1⟩ .aenderung = none := by
   decide
 
 /-! ## Bewilligung (§§ 8 und 9) -/
@@ -237,13 +242,15 @@ inductive Bescheidpunkt where
 def pflichtpunkte : List Bescheidpunkt :=
   [.hoechstzahl, .wasserUndWaschanlagen, .abfallUndKlosette, .loeschgeraete, .gesperrteFlaechen]
 
-/-- § 9 Abs 1 und 2: Was fehlt im Bescheid? -/
-def fehlendImBescheid (enthalten : List Bescheidpunkt) : List Bescheidpunkt :=
-  pflichtpunkte.filter (fun p => !enthalten.contains p)
+/-- § 9 Abs 1 und 2: Was fehlt in einem Bescheid vom Tag `stichtag`? `none` vor dem 1. Oktober 2011. -/
+def fehlendImBescheid (stichtag : Datum) (enthalten : List Bescheidpunkt) : Option (List Bescheidpunkt) :=
+  if Datum.lt stichtag ⟨2011, 10, 1⟩ then none
+  else some (pflichtpunkte.filter (fun p => !enthalten.contains p))
 
 theorem bescheid_beispiele :
-    fehlendImBescheid pflichtpunkte = [] ∧ fehlendImBescheid [] = pflichtpunkte ∧
-      fehlendImBescheid [.hoechstzahl, .wasserUndWaschanlagen, .abfallUndKlosette, .loeschgeraete] = [.gesperrteFlaechen] := by
+    fehlendImBescheid ⟨2026, 3, 1⟩ pflichtpunkte = some [] ∧ fehlendImBescheid ⟨2011, 10, 1⟩ [] = some pflichtpunkte ∧
+      fehlendImBescheid ⟨2026, 3, 1⟩ [.hoechstzahl, .wasserUndWaschanlagen, .abfallUndKlosette, .loeschgeraete] =
+        some [.gesperrteFlaechen] := by
   decide
 
 /-! ## Fertigstellungsfrist und Verlängerung (§ 10) -/
@@ -255,11 +262,13 @@ def rechnerischesEnde (rechtskraft : Datum) (verlaengerungen : Nat) : Option Dat
   else if verlaengerungen ≤ 2 then some (Datum.plusJahre rechtskraft (2 + 2 * verlaengerungen)) else none
 
 /-- § 10 Abs 1: Wurde die Fertigstellung rechtzeitig angezeigt, sodass die Bewilligung nicht unwirksam wird? Bis zum rechnerischen
-    Ende `ja`; an den Tagen, bis zu denen § 33 Abs 2 AVG oder Art 5 EuFrÜb verschieben könnte, `offen`; danach `nein`. -/
+    Ende `ja`; an den Tagen, bis zu denen § 33 Abs 2 AVG oder Art 5 EuFrÜb verschieben könnte, `offen`; danach `nein`. Eine Anzeige
+    vor der Rechtskraft regelt der Text nicht (`offen`). -/
 def anzeigeInFrist (rechtskraft anzeige : Datum) (verlaengerungen : Nat) : Wertung :=
   match rechnerischesEnde rechtskraft verlaengerungen with
   | none => .offen
   | some e =>
+    if Datum.lt anzeige rechtskraft then .offen else
     let frueh := Datum.plusJahre (Datum.plusJahre rechtskraft 2) (2 * verlaengerungen)
     (Ende.aus frueh.toTag
       (Nat.max (Regel.ende .avg33 (argKalender .offen) e.toTag).spaet
@@ -285,34 +294,40 @@ theorem frist_schalttag :
   decide +kernel
 
 /-- § 10 Abs 2: Hat der Inhaber Anspruch auf eine (weitere) Verlängerung um zwei Jahre? „höchstens zwei Mal“, schriftlicher Antrag,
-    kein Versagungsgrund in der Zwischenzeit. Ein Antrag nach Ablauf der Frist ist im Text nicht geregelt (`offen`). -/
-def verlaengerungsAnspruch (bisherige : Nat) (schriftlich : Bool) (versagungsgrund nochWirksam : Wertung) : Wertung :=
-  if 2 ≤ bisherige ∨ schriftlich = false then .nein
+    kein Versagungsgrund in der Zwischenzeit. Ein Antrag nach Ablauf der Frist ist im Text nicht geregelt (`offen`), ebenso ein
+    Antrag vor dem 1. Oktober 2011 (`stichtag`: Tag des Antrags). -/
+def verlaengerungsAnspruch (stichtag : Datum) (bisherige : Nat) (schriftlich : Bool)
+    (versagungsgrund nochWirksam : Wertung) : Wertung :=
+  if Datum.lt stichtag ⟨2011, 10, 1⟩ then .offen
+  else if 2 ≤ bisherige ∨ schriftlich = false then .nein
   else match versagungsgrund with
     | .ja => .nein
     | .nein => (match nochWirksam with | .ja => .ja | _ => .offen)
     | .offen => .offen
 
 /-- § 10 Abs 2: Nach zwei Verlängerungen gibt es keine dritte. -/
-theorem verlaengerung_dritte (n : Nat) (h : 2 ≤ n) (s : Bool) (v w : Wertung) :
-    verlaengerungsAnspruch n s v w = .nein := by
+theorem verlaengerung_dritte (t : Datum) (ht : Datum.lt t ⟨2011, 10, 1⟩ = false) (n : Nat) (h : 2 ≤ n) (s : Bool)
+    (v w : Wertung) : verlaengerungsAnspruch t n s v w = .nein := by
   unfold verlaengerungsAnspruch
-  simp [h]
+  simp [ht, h]
 
-example : verlaengerungsAnspruch 2 true .nein .ja = .nein := verlaengerung_dritte 2 (by decide) _ _ _
+example : verlaengerungsAnspruch ⟨2026, 3, 1⟩ 2 true .nein .ja = .nein :=
+  verlaengerung_dritte _ (by decide) 2 (by decide) _ _ _
 
 theorem verlaengerung_beispiele :
-    verlaengerungsAnspruch 0 true .nein .ja = .ja ∧ verlaengerungsAnspruch 1 true .nein .ja = .ja ∧
-      verlaengerungsAnspruch 0 false .nein .ja = .nein ∧ verlaengerungsAnspruch 0 true .ja .ja = .nein ∧
-      verlaengerungsAnspruch 0 true .offen .ja = .offen ∧ verlaengerungsAnspruch 0 true .nein .nein = .offen := by
+    verlaengerungsAnspruch ⟨2026, 3, 1⟩ 0 true .nein .ja = .ja ∧ verlaengerungsAnspruch ⟨2026, 3, 1⟩ 1 true .nein .ja = .ja ∧
+      verlaengerungsAnspruch ⟨2026, 3, 1⟩ 0 false .nein .ja = .nein ∧ verlaengerungsAnspruch ⟨2026, 3, 1⟩ 0 true .ja .ja = .nein ∧
+      verlaengerungsAnspruch ⟨2026, 3, 1⟩ 0 true .offen .ja = .offen ∧
+      verlaengerungsAnspruch ⟨2026, 3, 1⟩ 0 true .nein .nein = .offen := by
   decide
 
 /-! ## Fertigstellung, Anzeige, Betrieb (§ 11) -/
 
 /-- § 11 Abs 1 mit § 10 Abs 1: Der Betrieb kann aufgenommen werden, wenn die Errichtung fertiggestellt ist, der Platz Gesetz und
-    Bewilligung entspricht und die Bewilligung noch wirkt. -/
-def betriebAufnehmbar (fertiggestellt : Bool) (entspricht wirksam : Wertung) : Wertung :=
-  (Wertung.ofBool fertiggestellt).und (entspricht.und wirksam)
+    Bewilligung entspricht und die Bewilligung noch wirkt. `beginn` ist der Tag der Aufnahme; vor dem 1. Oktober 2011 `offen`. -/
+def betriebAufnehmbar (beginn : Datum) (fertiggestellt : Bool) (entspricht wirksam : Wertung) : Wertung :=
+  if Datum.lt beginn ⟨2011, 10, 1⟩ then .offen
+  else (Wertung.ofBool fertiggestellt).und (entspricht.und wirksam)
 
 /-- Stand einer Fertigstellung. -/
 structure Fertigstellung where
@@ -326,24 +341,25 @@ structure Fertigstellung where
   angezeigt : Bool
 
 /-- § 11 Abs 1 angewendet auf den Stand einer Fertigstellung. -/
-def betriebNach (f : Fertigstellung) : Wertung := betriebAufnehmbar f.fertig f.entspricht f.wirksam
+def betriebNach (beginn : Datum) (f : Fertigstellung) : Wertung :=
+  betriebAufnehmbar beginn f.fertig f.entspricht f.wirksam
 
 /-- § 11 Abs 1: Bei gegebener Wirksamkeit der Bewilligung ändert die Anzeige nichts an der Befugnis zum Betrieb. -/
-theorem betrieb_haengt_nicht_an_anzeige (f : Fertigstellung) (b : Bool) :
-    betriebNach { f with angezeigt := b } = betriebNach f := rfl
+theorem betrieb_haengt_nicht_an_anzeige (t : Datum) (f : Fertigstellung) (b : Bool) :
+    betriebNach t { f with angezeigt := b } = betriebNach t f := rfl
 
 theorem betrieb_beispiele :
-    betriebNach { fertig := true, entspricht := .ja, wirksam := .ja, angezeigt := false } = .ja ∧
-      betriebNach { fertig := false, entspricht := .ja, wirksam := .ja, angezeigt := true } = .nein ∧
-      betriebNach { fertig := true, wirksam := .ja, angezeigt := true } = .offen ∧
-      betriebNach { fertig := true, entspricht := .ja, angezeigt := true } = .offen := by
+    betriebNach ⟨2026, 7, 1⟩ { fertig := true, entspricht := .ja, wirksam := .ja, angezeigt := false } = .ja ∧
+      betriebNach ⟨2026, 7, 1⟩ { fertig := false, entspricht := .ja, wirksam := .ja, angezeigt := true } = .nein ∧
+      betriebNach ⟨2026, 7, 1⟩ { fertig := true, wirksam := .ja, angezeigt := true } = .offen ∧
+      betriebNach ⟨2026, 7, 1⟩ { fertig := true, entspricht := .ja, angezeigt := true } = .offen := by
   decide
 
 /-- Rechtskraft 4. März 2020, nie angezeigt: Am 1. Juli 2026 wirkt die Bewilligung nicht mehr, und der Betrieb darf nicht
     aufgenommen werden. -/
 theorem betrieb_nach_fristablauf :
-    betriebNach { fertig := true, entspricht := .ja, wirksam := anzeigeInFrist ⟨2020, 3, 4⟩ ⟨2026, 7, 1⟩ 0,
-                  angezeigt := false } = .nein := by
+    betriebNach ⟨2026, 7, 1⟩ { fertig := true, entspricht := .ja, wirksam := anzeigeInFrist ⟨2020, 3, 4⟩ ⟨2026, 7, 1⟩ 0,
+                               angezeigt := false } = .nein := by
   decide +kernel
 
 /-- Was mit einem am 1. Oktober 2011 anhängigen Verfahren nach § 11 alter Fassung geschieht (Art II Abs 2 und 3 LGBl Nr 77/2011). -/
@@ -357,6 +373,13 @@ inductive Altverfahren where
 /-- Art II Abs 2 und 3 LGBl Nr 77/2011: Es kommt darauf an, ob die örtliche mündliche Verhandlung schon durchgeführt war. -/
 def verfahren2011 (verhandlungVorher : Bool) : Altverfahren :=
   if verhandlungVorher then .altesRecht else .einstellenAnsuchenGiltAlsAnzeige
+
+/-- Vor dem 1. Oktober 2011 sagen die Funktionen zu §§ 7, 9, 10 und 11 nichts. -/
+theorem vor_2011 :
+    verhandlungAngeordnet ⟨2011, 9, 30⟩ .errichtung = none ∧ fehlendImBescheid ⟨2011, 9, 30⟩ [] = none ∧
+      verlaengerungsAnspruch ⟨2011, 9, 30⟩ 0 true .nein .ja = .offen ∧ betriebAufnehmbar ⟨2011, 9, 30⟩ true .ja .ja = .offen ∧
+      anzeigeInFrist ⟨2012, 3, 4⟩ ⟨2012, 3, 3⟩ 0 = .offen := by
+  decide
 
 theorem verfahren2011_faelle :
     verfahren2011 false = .einstellenAnsuchenGiltAlsAnzeige ∧ verfahren2011 true = .altesRecht := by

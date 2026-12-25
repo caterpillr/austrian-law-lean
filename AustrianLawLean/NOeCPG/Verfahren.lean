@@ -41,15 +41,16 @@ BauO und zum Naturschutz, keine zum Campingplatzgesetz).
 ## Befunde
 
 * **Acht Wochen vor 2026, sechs seither (`anzeige_stichtag`):** Eine Anzeige 45 Tage vor Beginn genügt 2026, 2025 genügte sie nicht.
-* **Ein freier Tag am Ende der Rückwärtsfrist bleibt offen (`anzeige_sonntag`):** Ist der letzte Anzeigetag ein Sonntag und wird am
-  Montag danach angezeigt, lässt das Modell offen, ob das genügt.
+* **Ein freier Tag am Ende der Rückwärtsfrist bleibt offen (`anzeige_sonntag`):** Ist der rechnerisch letzte Anzeigetag ein Sonntag,
+  lässt das Modell offen, ob eine Anzeige nach dem letzten Werktag davor noch genügt; später genügt sie nicht.
 * **Elektronisch genügt eine Ausfertigung erst seit 2026 (`unterlagen_faelle`):** Für frühere elektronische Anzeigen regelt der Text
   nichts.
 * **Kein Betrieb vor der Feststellung (`betrieb_vor_feststellung`):** Die Fertigstellungsanzeige allein erlaubt den Betrieb nicht
   (§ 11 Abs 1 Z 2), anders als in Kärnten (`KtnCPG.Verfahren`).
 
-**Annahmen (Lesarten):** (1) Eine Woche sind sieben Tage. (2) Ob der letzte Tag einer Rückwärtsfrist auf den nächsten Werktag rückt,
-ordnet der Text nicht an; zwischen rechnerischem Tag und Verschiebung nach § 33 Abs 2 AVG ist das Ergebnis offen. (3) Das Feststellen
+**Annahmen (Lesarten):** (1) Eine Woche sind sieben Tage. (2) Die Frist ist zurückberechnet und rückt nie nach
+hinten; ob sie bei einem freien Tag auf den Werktag davor rückt (spiegelbildlich zu § 33 Abs 2 AVG), ordnet der Text nicht an:
+dazwischen ist das Ergebnis offen. (3) Das Feststellen
 nach § 4 (§ 11 Abs 1 Z 2: „vor Feststellung nach § 4“) ist eine Eingabe.
 
 ## Nicht modelliert
@@ -65,7 +66,7 @@ namespace AustrianLawLean.NOeCPG.Verfahren
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (fristendeAvg33)
+open AustrianLawLean.Grundlagen.Fristende (Ende argKalender vorangehenderTagAvg)
 
 /-! ## Errichtungsanzeige (§ 3) -/
 
@@ -81,16 +82,16 @@ theorem vorlauf_faelle :
       vorlaufWochen ⟨2026, 1, 1⟩ = some 6 := by
   decide
 
-/-- § 3 Abs 1: War die Anzeige rechtzeitig vor dem Beginn der Errichtung? Bis zum rechnerisch letzten Tag `ja`; danach, soweit § 33
-    Abs 2 AVG den Tag noch verschieben könnte, `offen`; sonst `nein`. -/
+/-- § 3 Abs 1: War die Anzeige rechtzeitig vor dem Beginn der Errichtung? Eine zurückberechnete Frist: Nach dem rechnerisch letzten
+    Tag `nein`; bis zum letzten Werktag davor (spiegelbildlich zu § 33 Abs 2 AVG) `ja`; dazwischen `offen`. Ein Beginn vor 2000
+    ist `offen`. -/
 def anzeigeRechtzeitig (anzeige beginn : Datum) : Wertung :=
   match vorlaufWochen anzeige with
   | none => .offen
   | some w =>
-    let letzter := Datum.ofTag (beginn.toTag - 7 * w)
-    if anzeige.toTag ≤ letzter.toTag then .ja
-    else if anzeige.toTag ≤ (fristendeAvg33 letzter).toTag then .offen
-    else .nein
+    if Datum.lt beginn ⟨2000, 1, 1⟩ then .offen else
+    let letzter := beginn.toTag - 7 * w
+    (Ende.aus (vorangehenderTagAvg (argKalender .offen) letzter) letzter).rechtzeitig anzeige.toTag
 
 theorem anzeige_grenze :
     anzeigeRechtzeitig ⟨2026, 4, 20⟩ ⟨2026, 6, 1⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 4, 21⟩ ⟨2026, 6, 1⟩ = .nein := by
@@ -99,13 +100,14 @@ theorem anzeige_grenze :
 /-- Dieselben 45 Tage Vorlauf: 2026 rechtzeitig, 2025 zu spät. -/
 theorem anzeige_stichtag :
     anzeigeRechtzeitig ⟨2026, 4, 17⟩ ⟨2026, 6, 1⟩ = .ja ∧ anzeigeRechtzeitig ⟨2025, 4, 17⟩ ⟨2025, 6, 1⟩ = .nein ∧
-      anzeigeRechtzeitig ⟨2025, 4, 6⟩ ⟨2025, 6, 1⟩ = .ja := by
+      anzeigeRechtzeitig ⟨2025, 4, 4⟩ ⟨2025, 6, 1⟩ = .ja := by
   decide +kernel
 
-/-- Beginn 14. Juni 2026: der 42. Tag davor ist Sonntag, 3. Mai; Montag, 4. Mai, bleibt offen, Dienstag, 5. Mai, ist zu spät. -/
+/-- Beginn 14. Juni 2026: der 42. Tag davor ist Sonntag, 3. Mai; der letzte Werktag davor ist Donnerstag, 30. April (1. Mai
+    Feiertag). Bis dahin `ja`, vom 1. bis 3. Mai offen, Montag, 4. Mai, ist zu spät. -/
 theorem anzeige_sonntag :
-    anzeigeRechtzeitig ⟨2026, 5, 3⟩ ⟨2026, 6, 14⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 6, 14⟩ = .offen ∧
-      anzeigeRechtzeitig ⟨2026, 5, 5⟩ ⟨2026, 6, 14⟩ = .nein := by
+    anzeigeRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 6, 14⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 6, 14⟩ = .offen ∧
+      anzeigeRechtzeitig ⟨2026, 5, 3⟩ ⟨2026, 6, 14⟩ = .offen ∧ anzeigeRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 6, 14⟩ = .nein := by
   decide +kernel
 
 /-- § 3 Abs 1: Genügen die Ausfertigungen von Plan und Beschreibung? Seit 2026 reicht bei elektronischer Einbringung eine. Davor

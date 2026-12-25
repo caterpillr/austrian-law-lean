@@ -38,14 +38,14 @@ theorem frage_noe_betrieb :
     Anzeige ist aber unverzüglich zu erstatten, sonst droht eine Strafe (§ 15 Abs 1 lit d), und ohne sie erlischt die Wirkung der
     Bewilligung nach zwei Jahren (§ 10 Abs 1). -/
 theorem frage_ktn_aufsperren :
-    KtnCPG.Verfahren.betriebAufnehmbar true .ja (KtnCPG.Verfahren.anzeigeInFrist ⟨2025, 3, 4⟩ ⟨2026, 7, 1⟩ 0) = .ja ∧
+    KtnCPG.Verfahren.betriebAufnehmbar ⟨2026, 7, 1⟩ true .ja (KtnCPG.Verfahren.anzeigeInFrist ⟨2025, 3, 4⟩ ⟨2026, 7, 1⟩ 0) = .ja ∧
       KtnCPG.Strafen.strafbar ⟨2026, 7, 1⟩ .fertigstellungNichtAngezeigt = some true := by
   decide +kernel
 
 /-- **Frage:** Unsere Bewilligung in Kärnten wurde schon zweimal verlängert. Geht eine dritte Verlängerung?
     **Antwort:** Nein, höchstens zwei Verlängerungen um je zwei Jahre (§ 10 Abs 2). -/
 theorem frage_ktn_dritte_verlaengerung :
-    KtnCPG.Verfahren.verlaengerungsAnspruch 2 true .nein .ja = .nein := by
+    KtnCPG.Verfahren.verlaengerungsAnspruch ⟨2026, 3, 1⟩ 2 true .nein .ja = .nein := by
   decide
 
 /-- **Frage:** Ein Stellplatz für Wohnmobile in Kärnten mit Stromanschluss ist für zwölf Personen gedacht. Müssen wir ihn anzeigen?

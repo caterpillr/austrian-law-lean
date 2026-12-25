@@ -115,3 +115,11 @@ und weitere Bewilligungen (§ 1 Abs 2) sind nicht geprüft. Vorschlag: „Die Fr
 | 16 | Prüfblatt berichtigt. |
 | 17 | `eigentumsnachweisNoetig` entfernt. |
 | 18 | „Nicht modelliert“ berichtigt. |
+
+## Nachtrag aus dem Gate (25. 12. 2026)
+
+* `KtnCPG.Verfahren`: §§ 7, 9, 10 Abs 2 und 11 nehmen jetzt einen Stichtag und sagen vor dem 1. Oktober 2011 nichts (`vor_2011`).
+* `NOeCPG.Verfahren.anzeigeRechtzeitig`: Die zurückberechnete Frist rückte nach hinten. Jetzt `ja` bis zum letzten Werktag davor,
+  `offen` bis zum rechnerischen Tag, danach `nein`.
+* Tage vor 2000 und vor der Rechtskraft bzw. dem Inkrafttreten ergeben `offen`.
+* In `stand/` fehlten zitierte ältere Fassungen, § 0 und Anlage 1 des K-CPG und § 20 VStG.

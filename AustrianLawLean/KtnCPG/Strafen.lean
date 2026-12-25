@@ -214,14 +214,15 @@ theorem polizei :
 /-! ## Übergang 2020 (Art II Abs 2 LGBl Nr 68/2020) -/
 
 /-- Art II Abs 2: Wurde ein am 1. August 2020 bestehender Abstellplatz rechtzeitig angezeigt? Drei Monate: bis 1. November 2020,
-    offen am 2. November (Sonntag und Feiertag am Ende). -/
+    offen am 2. November (Sonntag und Feiertag am Ende). Eine Anzeige vor dem 1. August 2020 regelt der Text nicht (`offen`). -/
 def altbestandAngezeigt (anzeige : Datum) : Wertung :=
+  if Datum.lt anzeige ⟨2020, 8, 1⟩ then .offen else
   (Ende.aus (Datum.toTag ⟨2020, 11, 1⟩)
     (Regel.ende .avg33 (argKalender .offen) (Datum.toTag ⟨2020, 11, 1⟩)).spaet).rechtzeitig anzeige.toTag
 
 theorem altbestand_grenze :
     altbestandAngezeigt ⟨2020, 11, 1⟩ = .ja ∧ altbestandAngezeigt ⟨2020, 11, 2⟩ = .offen ∧
-      altbestandAngezeigt ⟨2020, 11, 3⟩ = .nein := by
+      altbestandAngezeigt ⟨2020, 11, 3⟩ = .nein ∧ altbestandAngezeigt ⟨2020, 7, 31⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.KtnCPG.Strafen

@@ -67,8 +67,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (argKalender Ende Regel)
 
 /-- Ist die Frist mit dem rechnerisch letzten Tag `ende` am Tag `stichtag` sicher vorbei? An den Tagen, bis zu denen § 33 Abs 2 AVG
-    oder Art 5 EuFrÜb das Ende verschieben könnten, `offen`. -/
+    oder Art 5 EuFrÜb das Ende verschieben könnten, `offen`; ebenso, wenn eines der Daten vor 2000 liegt (so weit rechnet die
+    Tageszählung nicht; das Gesetz gilt seit 1999). -/
 def fristVorbei (ende stichtag : Datum) : Wertung :=
+  if Datum.lt ende ⟨2000, 1, 1⟩ || Datum.lt stichtag ⟨2000, 1, 1⟩ then .offen else
   ((Ende.aus ende.toTag
     (Nat.max (Regel.ende .avg33 (argKalender .offen) ende.toTag).spaet
       (Regel.ende .art5 (argKalender .offen) ende.toTag).spaet)).rechtzeitig stichtag.toTag).nicht
