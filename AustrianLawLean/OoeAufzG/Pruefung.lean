@@ -67,11 +67,10 @@ Das Gesetz nennt selbst keinen Abstand; die Verordnung nennt ein, zwei und drei 
 
 * Eine Fristenhemmung oder Fristverlängerung im Frühjahr 2020 (COVID-19): nicht geprüft; für Fristen in dieser Zeit ist „nein“ nur
   ohne sie gemeint.
-* Die Vorverlegung des Stichtags als eigene Rechnung (§ 6 Abs 1 letzter Satz).
-* Die erste Überprüfung von Anlagen, die erst durch die Novelle 2009 Aufzüge wurden (§ 11 Abs 3 VO).
-* § 8 Abs 2 bis 4 des Gesetzes (Anzeige, Befund, Mängelfrist), § 9 (außerordentliche Überprüfung), § 5 Abs 1.
-* Die sicherheitstechnische Prüfung (§ 6a VO), Betriebskontrolle (§§ 9, 10 Abs 3 VO), die Sperre (§ 10 Abs 4 des Gesetzes).
-* Verwaltungsstrafen.
+* Die Vorverlegung wirkt nicht auf `rechtzeitig` (die Regel selbst steht in `OoeAufzG.Betrieb.vorverlegungZulaessig`); die erste
+  Überprüfung nach § 11 Abs 3 VO, § 8 Abs 2 bis 5 des Gesetzes, die Sperre und die Strafe stehen ebenfalls in `OoeAufzG.Betrieb`.
+* Die sicherheitstechnische Prüfung (§ 6a VO): `OoeAufzG.Sicherheitspruefung`.
+* § 9 (außerordentliche Überprüfung), § 5 Abs 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/

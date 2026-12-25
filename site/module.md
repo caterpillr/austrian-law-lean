@@ -2222,9 +2222,13 @@
 | [`KommStG/Kommunalsteuer.lean`](AustrianLawLean/KommStG/Kommunalsteuer.lean) | §§ 1, 2, 5, 6, 9, 11 KommStG 1993 | `wesentlich_beteiligte_ist_dienstnehmerin`, `steuer_monoton`, `sprung_bei_1460` |
 | [`KommStG/SteuerAllaussagen.lean`](AustrianLawLean/KommStG/SteuerAllaussagen.lean) | § 9 KommStG 1993 für alle Bemessungsgrundlagen | `steuer_null_gdw`, `steuer_luecke`, `aufteilung` |
 | [`KOVG/Anspruch.lean`](AustrianLawLean/KOVG/Anspruch.lean) | §§ 1, 3, 4, 5 KOVG, VwGH 2012/11/0001 (Analogie) | `feststehend_schlaegt_offen`, `ausnahme_hebt_ausschluss`, `offen_bleibt_offen` |
+| [`KOVG/Leistungsbetrag.lean`](AustrianLawLean/KOVG/Leistungsbetrag.lean) | §§ 113j, 113k KOVG | `keine_neue_erhoehung`, `erstzuerkennung_dann_eingefroren`, `weitere_antraege` |
 | [`KOVG/Minderung.lean`](AustrianLawLean/KOVG/Minderung.lean) | §§ 7, 9 KOVG, VwGH 2001/09/0097 | `mitumfasst`, `grundrente_nicht_mitumfasst`, `rente_grenze`, `rentenAnspruch_mono` |
+| [`KOVG/Pflegezulage.lean`](AustrianLawLean/KOVG/Pflegezulage.lean) | §§ 18 bis 20a KOVG, VwGH 95/09/0120 | `gliedmassen_ohne_hilflosigkeit`, `krankenlager_mindestens_III`, `erhoehte_stufe_V`, `angaben_2026_aus_2025` |
 | [`KOVG/Rente.lean`](AustrianLawLean/KOVG/Rente.lean) | §§ 10, 11 KOVG | `prozent_tabelle_sprung`, `prozent_mono_tabelle`, `grundrente_15_keine`, `erhoehung_nach_monat` |
-| [`KOVG/RenteAllaussagen.lean`](AustrianLawLean/KOVG/RenteAllaussagen.lean) | § 11 Abs 1 und 2 KOVG | `satz_mono`, `erhoeht_iff` |
+| [`KOVG/RenteAllaussagen.lean`](AustrianLawLean/KOVG/RenteAllaussagen.lean) | § 11 Abs 1 und 2 KOVG | `satz_mono`, `voraussetzungenAbs2_iff` |
+| [`KOVG/Schwerstbeschaedigt.lean`](AustrianLawLean/KOVG/Schwerstbeschaedigt.lean) | § 11a KOVG, VwGH 99/09/0122 | `summe_125_offen`, `eine_kleine_offen`, `zwei_kleine_zusammen`, `pflege_nie_weniger` |
+| [`KOVG/Zusatzrente.lean`](AustrianLawLean/KOVG/Zusatzrente.lean) | §§ 12, 13, 14, 16, 17 KOVG | `zusatzrente_differenz`, `familienzulage_2026`, `kind_alter` |
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
 | [`KryptowaehrungsVO/Anschaffungskosten.lean`](AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean) | §§ 1 bis 7 KryptowährungsVO, § 27a Abs 4 Z 3a EStG | `verkauf_erhaelt_kosten`, `verkauf_alles_verbraucht_alles`, `beispiel_durchschnitt` |
 | [`KSchG/Angeld.lean`](AustrianLawLean/KSchG/Angeld.lean) | § 7 KSchG, §§ 908, 909, 1336 ABGB, OGH RS0118732, RS0120185, RS0125848, RS0127531 | `erwiesen_nie_ueber_vereinbart`, `ganz_erlassen_moeglich`, `massstab_reugeld_werkvertrag`, `reurecht_unternehmer_keine_analogie` |
@@ -2574,7 +2578,9 @@
 | [`OeZG/Offenhaltezeiten.lean`](AustrianLawLean/OeZG/Offenhaltezeiten.lean) | §§ 3 bis 6, 8 bis 11 ÖZG, § 27 ARG; keine Rechtsprechung | `ohne_verordnung_ruhetage_geschlossen`, `verordnung_nie_strenger`, `hoechstmass_mindestens_72`, `gesamtOk_mit_verordnung`, `voller_rahmen_ueberschreitet`, `bedienung_nach_ende` |
 | [`OFG/Anspruch.lean`](AustrianLawLean/OFG/Anspruch.lean) | § 1 OFG, VwGH 2013/09/0136, 2009/09/0062 | `haft_ohne_schwere_12`, `schwere_leiden_offen`, `zeitraum_zwingend`, `verfolgung_ohne_kampf` |
 | [`OFG/Leistungen.lean`](AustrianLawLean/OFG/Leistungen.lean) | §§ 4, 11 Abs 2 OFG | `ausweis_nach_buchstabe`, `vermutung_ab_75`, `vermutetMde_mono` |
+| [`OoeAufzG/Betrieb.lean`](AustrianLawLean/OoeAufzG/Betrieb.lean) | §§ 7, 8, 10, 14, 15 Oö. Aufzugsgesetz 1998, §§ 6, 8 bis 11 Oö. Aufzugsverordnung 2010 (Benützung, Mängel, Sperre, Kontrolle, Strafe) | `untersagt_in_der_frist`, `sperre_bei_jedem_grund`, `vier_monate_nur_mit_abs3` |
 | [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | §§ 6, 10 Oö. Aufzugsverordnung 2010, § 8 Oö. Aufzugsgesetz 1998 (Abstände, Anordnung, Toleranz) | `intervall`, `rechtzeitig`, `anordnung_nur_strenger` |
+| [`OoeAufzG/Sicherheitspruefung.lean`](AustrianLawLean/OoeAufzG/Sicherheitspruefung.lean) | § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `sicherheitspruefung_lesarten_weichen_ab` |
 | [`OoeAWG/Anzeige.lean`](AustrianLawLean/OoeAWG/Anzeige.lean) | § 23 Abs 3, 4, 6 Oö AWG 2009 | `fristEnde`, `untersagungRechtzeitig`, `beginnDarf`, `wirksamkeitEnde` |
 | [`OoeAWG/Sammlung.lean`](AustrianLawLean/OoeAWG/Sammlung.lean) | § 5 Abs 2, 3 und 5 Oö AWG 2009 | `hausabfallAbstand`, `biotonneAbstand`, `gewerbeAbstand` |
 | [`OoeAWG/Strafen.lean`](AustrianLawLean/OoeAWG/Strafen.lean) | § 25 Abs 1, 2, 3, 3a Oö AWG 2009 | `hoechstbetrag`, `hoechstbetragAm`, `ooe_strafe_grenze` |
@@ -3951,7 +3957,9 @@
 | [`WMG/Mindeststandards.lean`](AustrianLawLean/WMG/Mindeststandards.lean) | §§ 4, 8 WMG, WMG-VO 2026 (Mindeststandards Wien) | `vo2026_stimmt_mit_prozentsaetzen`, `grundbetrag_ist_ein_viertel`, `unter_fuenf_euro_nichts` |
 | [`WMG/MindeststandardsAllaussagen.lean`](AustrianLawLean/WMG/MindeststandardsAllaussagen.lean) | § 4 Abs 2, § 8 Abs 2 WMG, WMG-VO 2026 | `monatsleistung_pos_gdw`, `monatsleistung_klippe`, `gesamteinkommen_sprung_an_der_klippe`, `rund_scharf`, `vo2026_monoton_im_promillesatz` |
 | [`WMG/Zeitreihe.lean`](AustrianLawLean/WMG/Zeitreihe.lean) | WMG-VO 2017 bis 2026 (Mindeststandards Wien, Zeitreihe), Vergleich mit Ausgleichszulagenrichtsatz (§ 293 ASVG) und Höchstsatz (§ 5 SH-GG), VfGH G 270/2022 | `alleinstehend_streng_monoton`, `aufwertung_2026_unter_richtsatz`, `wg_2026_unter_2025`, `paar_2024_2025_nur_rundung`, `abzug_nahe_bei_satz`, `rundungsfenster` |
+| [`WrAufzG/Betrieb.lean`](AustrianLawLean/WrAufzG/Betrieb.lean) | §§ 12 bis 15, 20 Wiener Aufzugsgesetz 2006 (Betriebskontrolle, Notbefreiung, Sperre, Strafe) | `hoechstabstand`, `vier_monate_nur_mit_allen`, `sperre_immer_bei_grund` |
 | [`WrAufzG/Pruefung.lean`](AustrianLawLean/WrAufzG/Pruefung.lean) | § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `nie_nein_in_der_toleranz`, `ausser_betrieb_nie_nein` |
+| [`WrAufzG/Sicherheitspruefung.lean`](AustrianLawLean/WrAufzG/Sicherheitspruefung.lean) | § 22 Wiener Aufzugsgesetz 2006 (Sicherheitsprüfung, Maßnahmenfristen, Verständigung) | `fristAbs4_monoton`, `massnahmenFrist_nie_spaeter`, `verstaendigung_nur_mit_mangel` |
 | [`WrBaumSchG/Abgabe.lean`](AustrianLawLean/WrBaumSchG/Abgabe.lean) | § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `baum_festsetzung_faelle`, `baum_kundmachung_grenze` |
 | [`WrBaumSchG/Bewilligung.lean`](AustrianLawLean/WrBaumSchG/Bewilligung.lean) | §§ 4 bis 7, 9, 11a Wiener Baumschutzgesetz | `ersatz_angefangene_15`, `ersatz_z4_wie_gemeindeabg`, `einheitssatz_wechsel`, `anspruch_monoton` |
 | [`WrBaumSchG/Ersatz.lean`](AustrianLawLean/WrBaumSchG/Ersatz.lean) | §§ 6, 7, 9a, 14 Wiener Baumschutzgesetz | `alte_pflanzung_zwischen_fuenf_und_zehn`, `neue_pflanzung_grenze`, `nachtrag_faelle` |

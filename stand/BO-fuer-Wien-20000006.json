@@ -158,6 +158,21 @@
         "AustrianLawLean/WrBO/KurzfristigeVermietung.lean",
         "AustrianLawLean/Pruefungen/Wohnungseigentumsvertrag.lean"
       ]
+    },
+    {
+      "kurz": "BO für Wien",
+      "gesetzesnummer": "20000006",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "LWI40018422",
+      "hash": "sha256:8289205884133acf74be534787b57db4ac74ba2a2c3b74089be5351e69bb68c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 1 (Strafrahmen über § 20 Abs 1 WAZG)"
     }
   ]
 }

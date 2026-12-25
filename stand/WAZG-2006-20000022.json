@@ -47,9 +47,85 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/WrAufzG/Betrieb.lean",
         "AustrianLawLean/WrAufzG/Pruefung.lean"
       ],
       "notiz": "Abs 4 Außerbetriebnahme über den Stichtag"
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40016316",
+      "hash": "sha256:a27aee982976824e0790ec0e9e9b659c830fa3aefa6da669f90820532f88b1b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 8 bis 10"
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40016318",
+      "hash": "sha256:8667a976328d5ac96cf6eb9673daa148935d6df4a402d229681c557fa048b1c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40016319",
+      "hash": "sha256:5e046f48030ef7e7e534256157a09ccbcba24806b1836a3d5f72a89743215526",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Betrieb.lean"
+      ],
+      "notiz": "Abs 1, 3 Z 2, 6 Z 3"
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40013217",
+      "hash": "sha256:e20b40f1c22f5f3939dd052c7c3feeaed74e88a415481e517666c0bf9f50021d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Betrieb.lean"
+      ],
+      "notiz": "Strafbestimmungen"
+    },
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LWI40000554",
+      "hash": "sha256:870cf6974e98ad461002e8ed028df3235148babcc7b272c6df4d05270f6c4e59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Sicherheitspruefung.lean"
+      ],
+      "notiz": "Abs 2 bis 6 und 9"
     }
   ]
 }
