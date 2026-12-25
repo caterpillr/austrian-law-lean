@@ -1842,6 +1842,7 @@ FRAGEN_GRUPPE = {
     "WaldBegriff": 4, "WaldFlaechen": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "Kriegsopfer": 2, "Heimopfer": 2, "HeimopferVerfahren": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean
+    "PolizeistrafTatbestaende": 6,  # AustrianLawLean/Fragen/PolizeistrafTatbestaende.lean
     "Strassen": 3,  # AustrianLawLean/Fragen/Strassen.lean (Bauen neben Landesstraßen)
     "StrassenRest": 3,  # AustrianLawLean/Fragen/StrassenRest.lean (Bauen neben Landesstraßen, vier weitere Länder)
     "StrassenEnteignung": 3,  # AustrianLawLean/Fragen/StrassenEnteignung.lean (Enteignung für Landesstraßen)

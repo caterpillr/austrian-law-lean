@@ -1950,6 +1950,7 @@ import AustrianLawLean.Fragen.PflegeverhaeltnisseStmkTirol
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pflichtexemplare
 import AustrianLawLean.Fragen.Pickerl
+import AustrianLawLean.Fragen.PolizeistrafTatbestaende
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionLaender
@@ -2971,6 +2972,7 @@ import AustrianLawLean.LandesAbg.Windkraft
 import AustrianLawLean.LandesAbg.WindkraftAllaussagen
 import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 import AustrianLawLean.Landespolizeistrafrecht.Rahmen
+import AustrianLawLean.Landespolizeistrafrecht.Tatbestaende
 import AustrianLawLean.Landespolizeistrafrecht.Vergleich
 import AustrianLawLean.LandesProstitution
 import AustrianLawLean.LandesProstitution.Gemeinsam
@@ -3257,6 +3259,8 @@ import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoeLVBG.Kuendigung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoePolStG.Strafrahmen
+import AustrianLawLean.OoePolStG.Tatbestaende
+import AustrianLawLean.OoePolStG.Tierhaltung
 import AustrianLawLean.OoeProstG.Querschnitt
 import AustrianLawLean.OoeProstG.Verfahren
 import AustrianLawLean.OoeSHG.Anspruch
@@ -3674,6 +3678,8 @@ import AustrianLawLean.StKJHG.JungeErwachsene
 import AustrianLawLean.StKJHG.Pflege
 import AustrianLawLean.StKJHG.Strafen
 import AustrianLawLean.StLSG.Strafrahmen
+import AustrianLawLean.StLSG.Tatbestaende
+import AustrianLawLean.StLSG.Tierhaltung
 import AustrianLawLean.StmkAWG.Strafen
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
@@ -4672,6 +4678,7 @@ import AustrianLawLean.WKJHG.JungeErwachsene
 import AustrianLawLean.WKlG.Bebauung
 import AustrianLawLean.WKlG.Verfahren
 import AustrianLawLean.WLSG.Strafrahmen
+import AustrianLawLean.WLSG.Tatbestaende
 import AustrianLawLean.WMG.Anrechnung
 import AustrianLawLean.WMG.Gesamtleistung
 import AustrianLawLean.WMG.Mietbeihilfe
