@@ -14,6 +14,10 @@ import AustrianLawLean.UStG.Kleinunternehmer
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.EStG.Gewinnermittlung
+import AustrianLawLean.GewO.Adressverlag151
+import AustrianLawLean.GewO.Handwerksrechte150
+import AustrianLawLean.GewO.Markt286
+import AustrianLawLean.GewO.Personenbetreuung159
 import AustrianLawLean.GewO.AusserHaus50
 import AustrianLawLean.GewO.Feilbieten53
 import AustrianLawLean.GewO.Bestellungen54
@@ -313,6 +317,67 @@ theorem frage_steinmetz_nach_todesfall :
     bestellungEntgegennehmen ⟨2026, 12, 25⟩ true .betriebsstaette = some .gestattet ∧
     bestellungEntgegennehmen ⟨2026, 12, 25⟩ true .beimZulaessigenBesuch = some .gestattet ∧
     bestellungEntgegennehmen ⟨2026, 12, 25⟩ true .anderswo = some .verboten := by
+  decide
+
+open GewO.Adressverlag151 in
+/-- **Frage:** Sie stehen in der Robinson-Liste. Darf ein Adressverlag Ihnen trotzdem adressierte Werbung schicken?
+    **Antwort:** Nein. Wer als Adressverlag arbeitet, darf Eingetragenen keine adressierte Werbung schicken. Er darf Ihre Daten dafür auch nicht weitervermitteln. Werbung ohne Ihre Anschrift ist davon nicht erfasst.
+    Die Eintragung kostet nichts. -/
+theorem frage_robinson_liste :
+    werbungAnEingetragene ⟨2026, 12, 25⟩ true true = some .nein ∧ werbungAnEingetragene ⟨2026, 12, 25⟩ true false = some .offen ∧
+    eintragungOrdnungsgemaess ⟨2026, 12, 25⟩ true false = some (.gilt true) ∧ eintragungOrdnungsgemaess ⟨2026, 12, 25⟩ true true = some (.gilt false) := by
+  decide
+
+open GewO.Personenbetreuung159 in
+/-- **Frage:** Darf Ihre 24-Stunden-Betreuung Ihnen Insulin unter die Haut spritzen?
+    **Antwort:** Ja, aber nur im Einzelfall, wenn ein Arzt oder nach ärztlicher Anordnung eine diplomierte Pflegekraft ihr die Aufgabe übertragen hat. Dafür muss sie dauernd oder regelmäßig in Ihrem
+    Haushalt sein, dort höchstens drei Menschen betreuen und angeleitet werden. Die Übertragung ist befristet und in der Regel schriftlich. Sie darf solche Aufgaben außerdem nicht überwiegend erledigen. -/
+theorem frage_betreuung_insulin :
+    let t : Grundlagen.Datum := ⟨2026, 12, 25⟩
+    let u := uebertragenUndUntergeordnet
+    let a := alleBedingungen
+    darf t (.aerztlich .subkutaneInjektion) u = some .ja ∧
+    darf t (.aerztlich .subkutaneInjektion) { u with uebertragen := .nein } = some .ausDieserStelleNicht ∧
+    darf t (.aerztlich .subkutaneInjektion) { u with imEinzelfall := .nein } = some .ausDieserStelleNicht ∧
+    darf t (.aerztlich .subkutaneInjektion) { u with nichtUeberwiegend := .nein } = some .ausDieserStelleNicht ∧
+    uebertragungErfuellt t .arzt a = some .ja ∧ uebertragungErfuellt t (.gehobenerDienst true) a = some .ja ∧
+    uebertragungErfuellt t (.gehobenerDienst false) a = some .nein ∧ uebertragungErfuellt t .andere a = some .nein ∧
+    uebertragungErfuellt t .arzt { a with regelmaessigAnwesend := false } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with privathaushalt := false } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with betreuteImHaushalt := 4 } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with anleitungUndFaehigkeit := false } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with befristet := false } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with schriftlichOderBegruendeteAusnahme := .nein } = some .nein := by
+  decide
+
+open GewO.Markt286 in
+/-- **Frage:** Dürfen auf Ihrer Wiese jeden Samstag mehrere Leute einen Flohmarkt abhalten?
+    **Antwort:** Nein, nicht ohne Verordnung der Gemeinde. Ein regelmäßiger Verkauf zu bestimmten Zeiten auf Ihrer Wiese ist ein Markt, auch wenn er Flohmarkt heißt. Anders ist es bei Bauernmärkten, auf
+    denen Land- oder Forstwirte ihre eigenen Erzeugnisse verkaufen. Keine Märkte sind auch herkömmliche Wohltätigkeitsveranstaltungen von kurzer Dauer. -/
+theorem frage_flohmarkt_wiese :
+    einordnung ⟨2026, 12, 25⟩ wiese = some .markt ∧ einordnung ⟨2026, 12, 25⟩ { wiese with bezeichnungFlohmarkt := false } = some .markt ∧
+    untersagt ⟨2026, 12, 25⟩ .markt false false = some .ja ∧
+    einordnung ⟨2026, 12, 25⟩ { wiese with landForstwirteEigeneProduktion := true } = some .bauernmarkt ∧
+    einordnung ⟨2026, 12, 25⟩ { wiese with kurzeDauer := .ja, herkoemmlich := .ja, wohltaetig := true } = some .wohltaetigkeit := by
+  decide
+
+open GewO.Handwerksrechte150 in
+/-- **Frage:** Brauchen Sie für ein Nagelstudio eine Meisterprüfung?
+    **Antwort:** Nein. Das Modellieren von Fingernägeln ist kein reglementiertes Gewerbe. Sie brauchen dafür also keinen Befähigungsnachweis. Kosmetikerinnen
+    dürfen es ohnehin ausüben. -/
+theorem frage_nagelstudio :
+    keinReglementiertesGewerbe ⟨2026, 12, 25⟩ (.liste162 .fingernaegelModellieren) = some (.gilt true) ∧
+    jedenfallsAuch ⟨2026, 12, 25⟩ .kosmetik .fingernaegelModellieren = some .ja := by
+  decide
+
+open GewO.Handwerksrechte150 in
+/-- **Frage:** Darf Ihr Bäcker belegte Brote zum gleich Essen und eine Flasche Bier verkaufen?
+    **Antwort:** Ja, in seinen Verkaufsräumen, solange der Betrieb eine Bäckerei bleibt. Er darf seine Erzeugnisse auch als Imbiss anrichten. Getränke ohne Alkohol und Bier gibt es dort nur in
+    verschlossenen Gefäßen. Offenen Kaffee erlaubt ihm diese Regel nicht. -/
+theorem frage_baecker_imbiss :
+    darfAuch ⟨2026, 12, 25⟩ .baecker (.baeckerImbisseVerabreichen true .ja .ja) false false = some .ja ∧
+    darfAuch ⟨2026, 12, 25⟩ .baecker (.verschlosseneGetraenkeUndBier .ja .ja .ja) false false = some .ja ∧
+    darfAuch ⟨2026, 12, 25⟩ .baecker (.verschlosseneGetraenkeUndBier .ja .nein .ja) false false = some .ausDieserStelleNicht := by
   decide
 
 open GewO.Entziehung87 in

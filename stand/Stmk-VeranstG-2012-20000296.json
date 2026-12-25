@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/StmkVAG/Anzeige.lean"
+        "AustrianLawLean/StmkVAG/Anzeige.lean",
+        "AustrianLawLean/StmkVAG/Geltung.lean"
       ]
     },
     {
@@ -44,7 +45,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/StmkVAG/Anzeige.lean"
+        "AustrianLawLean/StmkVAG/Anzeige.lean",
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
       ]
     },
     {
@@ -58,7 +60,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/StmkVAG/Anzeige.lean"
+        "AustrianLawLean/StmkVAG/Anzeige.lean",
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
       ]
     },
     {
@@ -73,6 +76,163 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40035704",
+      "hash": "sha256:6cdd7dd7f3e182bfa049e0a5c852719e94409b5473c857a229388075a4376e1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Geltung.lean"
+      ],
+      "historisch": [
+        "LST40022621"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40013083",
+      "hash": "sha256:b8971987b44dfab4668a36b2b225b059161c737dd788e1035137da22387c1730",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40013084",
+      "hash": "sha256:e4f5872e126d12b8a2532538380126af458d009dcebdb6a8a6c7247ffa2177f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40004496",
+      "hash": "sha256:da1c1d45aa4e334a285795bb785dab8c138a26430067efc66fa3a7ddfe749c52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40004497",
+      "hash": "sha256:e3b3fa4bc33cfbe2d20308509ece9a01cb1e2a652504c52e1b472fb8312ac8ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40004499",
+      "hash": "sha256:e7377f983b83d5e29a0b4ba3e1ae46820a5ee58bf03bd6d1327416b52ebcda0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40022622",
+      "hash": "sha256:45527f433ea53576347cb20528ce2d5b0f3dde230c5c01631680a789fbbb69e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40004502",
+      "hash": "sha256:b0ea4b2e94ff62bb0ac20f52a3a61f8740e1f97fa9f59bb301e3c0cf748c7c16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40004504",
+      "hash": "sha256:c4c4b8a8316491707bd8850c5939299481bcf15bcae5e4ba1d96dbee349bbe72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40013090",
+      "hash": "sha256:d769535958cbcab1b96f88977eb8ed51391fb7801356ae2546e878c86ba06e0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40013092",
+      "hash": "sha256:e6cffd1335003119ede497c576299ef607cd67e7f0a538ef54031cee28115acc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
       ]
     }
   ]
