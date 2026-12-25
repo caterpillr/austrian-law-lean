@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.EheG.Geltung
+import AustrianLawLean.ABGB.VerjaehrungKlage
 
 /-!
 # Aufteilung des ehelichen Vermögens (§§ 81, 82, 83, 91, 95 EheG)
@@ -321,7 +322,7 @@ def jahresEnde95 (rechtskraft : Datum) : Datum := rechtskraft.plusJahre 1
     Vergleichsverhandlungen, OGH 1 Ob 536/92)? Dann ist nach dem Ende `offen`, was sonst `nein` wäre; die Dauer rechnet das
     Modell nicht. -/
 def inJahresfrist95 (k : Fristkalender) (rechtskraft tag : Datum) (hemmungBehauptet : Bool) : Wertung :=
-  Grundlagen.MaterielleFrist.inFristMitHemmung k (jahresEnde95 rechtskraft) tag hemmungBehauptet
+  AustrianLawLean.Grundlagen.MaterielleFrist.neinWirdOffen (AustrianLawLean.ABGB.VerjaehrungKlage.inKlagefrist k rechtskraft (jahresEnde95 rechtskraft) tag) hemmungBehauptet
 
 /-- **§ 95 EheG:** Bleibt der Anspruch bestehen? Nur, wenn er binnen einem Jahr nach Eintritt der Rechtskraft durch Vertrag oder
     Vergleich anerkannt oder gerichtlich geltend gemacht wird (`inJahresfrist95`). `tag`: der Tag der Anerkennung oder der Tag,
@@ -332,23 +333,29 @@ def anspruchBleibt (k : Fristkalender) (rechtskraft tag : Datum) (anerkanntOderG
   if anerkanntOderGeltendGemacht then inJahresfrist95 k rechtskraft tag hemmungBehauptet else .nein
 
 /-- Befund: Nach Ablauf des Jahres bleibt der Anspruch ohne behauptete Hemmung oder Unterbrechung nie bestehen, für jeden Kalender und jede Rechtskraft: `tag` liegt nach
-    dem rechnerischen Ende (`hr`) und nach dem spätesten Ende der Verschiebung (`hs`); das Jahr endet 2000 oder später. -/
+    dem rechnerischen Ende (`hr`) und nach dem spätesten Ende der Verschiebung (`hs`); das Jahr endet 2000 oder später. Die Voraussetzung `hc`: Die Rechtskraft liegt am
+    30. April 2020 oder später, oder das Jahr ist samt Verschiebung vor dem 22. März 2020 abgelaufen. Sonst kann die Hemmung nach § 2 1. COVID-19-JuBG mitzählen. -/
 theorem aufteilung_nach_einem_jahr_erloschen (k : Fristkalender) (r t : Datum) (b : Bool)
     (h2000 : 2000 ≤ (jahresEnde95 r).jahr) (hr : Datum.lt (jahresEnde95 r) t = true)
-    (hs : (Regel.zivilrecht.ende k (jahresEnde95 r).toTag).spaet < t.toTag) :
+    (hs : (Regel.zivilrecht.ende k (jahresEnde95 r).toTag).spaet < t.toTag) (hc : AustrianLawLean.AHG.Haftung.covidBis ≤ r.toTag ∨
+      (Regel.zivilrecht.ende k (jahresEnde95 r).toTag).spaet < AustrianLawLean.AHG.Haftung.covidVon) :
     anspruchBleibt k r t b false = .nein := by
-  cases b <;> simp [anspruchBleibt, inJahresfrist95, Grundlagen.MaterielleFrist.inFristMitHemmung, Grundlagen.MaterielleFrist.neinWirdOffen, Grundlagen.MaterielleFrist.nach_verschiebung_abgelaufen k _ t h2000 hr hs]
+  have hk : ABGB.VerjaehrungKlage.inKlagefrist k r (jahresEnde95 r) t = Grundlagen.MaterielleFrist.inFrist k (jahresEnde95 r) t := by
+    cases hc with
+    | inl h => exact ABGB.VerjaehrungKlage.covid_ohne_bedeutung k r (jahresEnde95 r) t h
+    | inr h => exact ABGB.VerjaehrungKlage.covid_ohne_bedeutung_davor k r (jahresEnde95 r) t h
+  cases b <;> simp [anspruchBleibt, inJahresfrist95, hk, Grundlagen.MaterielleFrist.neinWirdOffen, Grundlagen.MaterielleFrist.nach_verschiebung_abgelaufen k _ t h2000 hr hs]
 
 /-- Befund (§ 1497 ABGB analog, OGH RS0034613): Ist eine Hemmung oder Unterbrechung behauptet, sagt das Modell bei einem
     anerkannten oder geltend gemachten Anspruch nie, er sei erloschen, für jeden Kalender und jeden Tag. -/
 theorem hemmung_behauptet_nie_erloschen (k : Fristkalender) (r t : Datum) : anspruchBleibt k r t true true ≠ .nein := by
-  cases h : Grundlagen.MaterielleFrist.inFrist k (jahresEnde95 r) t <;> simp [anspruchBleibt, inJahresfrist95, Grundlagen.MaterielleFrist.inFristMitHemmung, Grundlagen.MaterielleFrist.neinWirdOffen, h]
+  cases h : ABGB.VerjaehrungKlage.inKlagefrist k r (jahresEnde95 r) t <;> simp [anspruchBleibt, inJahresfrist95, Grundlagen.MaterielleFrist.neinWirdOffen, h]
 
 /-- Befund: Bis zum rechnerischen Ende wahrt jede Anerkennung oder Geltendmachung den Anspruch, für jeden Kalender und jedes
     Jahr. -/
 theorem bis_zum_jahrestag_gewahrt (k : Fristkalender) (r t : Datum) (b : Bool) (h : Datum.le t (jahresEnde95 r) = true) :
     anspruchBleibt k r t true b = .ja := by
-  simp [anspruchBleibt, inJahresfrist95, Grundlagen.MaterielleFrist.inFristMitHemmung, Grundlagen.MaterielleFrist.neinWirdOffen, Grundlagen.MaterielleFrist.bis_zum_ende_in_frist k _ t h]
+  simp [anspruchBleibt, inJahresfrist95, ABGB.VerjaehrungKlage.inKlagefrist, h, Grundlagen.MaterielleFrist.neinWirdOffen]
 
 /-- **Ende an einem Sonntag, der Fall aus OGH 2 Ob 636/90 auf andere Jahre übertragen:** Gerechnet sind die Rechtskraft am
     22. Jänner 2016 und das Ende am Sonntag, 22. Jänner 2017, nicht die Daten der Entscheidung. Dort trat die Rechtskraft am

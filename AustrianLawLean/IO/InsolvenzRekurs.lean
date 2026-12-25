@@ -1,5 +1,6 @@
 import AustrianLawLean.IO.Bekanntmachung
 import AustrianLawLean.IO.Entlohnungsverfahren
+import AustrianLawLean.IO.FristenFruehjahr2020
 
 /-!
 # Versäumte Termine, Rekurs und Strafanzeige (§§ 259 bis 261 IO)
@@ -66,6 +67,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 259 1/4, § 260 4/78,
 
 * §§ 259 und 260 gelten auch für Verfahren, die am 30. Juni 2010 schon liefen (§ 273 Abs 8, `NOR40118062`). Die späteren Änderungen (Rekurs zu Protokoll, Verweise in § 261) ändern die Ergebnisse nicht.
 
+**Frühjahr 2020:** Die Äußerung auf eine Aufforderung und die Beantwortung des Rekurses rechnen über `IO.FristenFruehjahr2020.tagesfristEnde`: In Insolvenzverfahren gilt die Unterbrechung des § 1 1. COVID-19-JuBG nicht; eine davon erfasste Frist läuft ab der Kundmachung des 2. COVID-19-JuBG am 4. April 2020 neu (§ 7 Abs 1 2. COVID-19-JuBG, `NOR40222511`).
+
 ## Nicht modelliert
 
 * Rekurse nach den besonderen Regeln für Pläne und Entlohnung, Formfehler des Rekurses, aufschiebende Wirkung, Wertgrenzen für den Weg zum Obersten Gerichtshof (§ 528 ZPO).
@@ -81,7 +84,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Bekanntmachung (rekursRechtzeitig)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.IO.FristenFruehjahr2020 (tagesfristEnde)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)

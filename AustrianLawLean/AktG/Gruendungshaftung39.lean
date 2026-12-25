@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.UGB.PruefungsberichtBestaetigungsvermerkHaftung
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aktiengesellschaft: Haftung bei der Gründung, Verzicht und Verjährung (§§ 39 bis 44, 47 AktG)
@@ -288,7 +289,7 @@ def verzichtErlaubt43 (v : Verzicht43) : Option Ausgang :=
     der Eintragung, ohne Rücksicht auf die Kenntnis. Ein freies Ende rückt. Klage vor der Eintragung: rechtzeitig.
     @key 10002070/p44/t1 -/
 def klageRechtzeitig44 (k : Fristkalender) (eintragung klage : Datum) : Option Wertung :=
-  gelesen ab39 klage ((Regel.zivilrecht.ende k (Datum.plusJahre eintragung 5).toTag).rechtzeitig klage.toTag)
+  gelesen ab39 klage ((AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k eintragung (fun d => Datum.plusJahre d 5)).rechtzeitig klage.toTag)
 
 /-! ## Nachgründung (§ 47) -/
 
@@ -463,5 +464,10 @@ theorem verzicht_ohne_kapital_ag43 :
       tag := ⟨2026, 1, 1⟩, eintragung := ⟨2010, 1, 1⟩, zustimmung := true, grundkapital := 0, widerspruch := 0,
       zahlungsunfaehig := false, ueberschuldet := false, vergleichtSichMitGlaeubigern := false } = none := by
   decide
+
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    klageRechtzeitig44 argKalender ⟨2015, 4, 1⟩ ⟨2020, 5, 11⟩ = some .ja ∧
+    klageRechtzeitig44 argKalender ⟨2015, 4, 1⟩ ⟨2020, 5, 12⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.AktG.Gruendungshaftung39

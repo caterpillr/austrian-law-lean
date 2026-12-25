@@ -1,6 +1,7 @@
 import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ZPO.UebergangRegel
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aktiengesellschaft: Nichtigkeit der Gesellschaft (§§ 216 bis 218 AktG)
@@ -173,7 +174,7 @@ def abhilfeEnde216 (k : Fristkalender) (aufforderung : KalenderTag) : Ende :=
 
 /-- **§ 216 Abs 3 Satz 1:** Ende der Jahresfrist nach der Eintragung. -/
 def klagefristEnde216 (k : Fristkalender) (eintragung : KalenderTag) : Ende :=
-  Regel.zivilrecht.ende k (Datum.plusJahre eintragung.val 1).toTag
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k eintragung.val (fun d => Datum.plusJahre d 1)
 
 /-- Ist die Abhilfefrist am Tag `tag` verstrichen, ohne dass es auf die Erfüllung ankommt? `ja` nach dem spätesten Ende, `nein` bis zum frühesten, dazwischen offen; ohne Aufforderung `nein`. -/
 def abhilfeVerstrichen216 (k : Fristkalender) (aufforderung : Option KalenderTag) (tag : KalenderTag) : Wertung :=
@@ -360,5 +361,9 @@ theorem klage216_randfaelle :
     klage216 argKalender .firmaFehlt .ja (kt 2026 2 10) (some (kt 2026 11 10)) none (kt 2027 6 1) = some .offen ∧
     klage216 argKalender .firmaFehlt .ja (kt 2026 2 10) (some (kt 2027 2 10)) none (kt 2027 6 1) = some .offen ∧
     klage216 argKalender .grundkapitalFehlt .ja (kt 2026 2 10) (some (kt 2026 12 1)) none (kt 2027 3 3) = some .ausgeschlossen := by decide +kernel
+
+/-- Frühjahr 2020: Eintragung am 25. März 2019, das Jahr endet am 25. März 2020, 40 Tage später ist Samstag, 2. Mai, also 4. Mai. -/
+example :
+    klagefristEnde216 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨⟨2019, 3, 25⟩, by decide⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) := by decide +kernel
 
 end AustrianLawLean.AktG.Nichtigkeit216

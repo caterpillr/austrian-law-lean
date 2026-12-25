@@ -64,8 +64,9 @@ enthalten; lit e fragt die Kausalität `kausal` nicht eigens ab. Bei lit d steht
 
 ## Nicht modelliert
 
-* Die Tatbestände des § 1 Abs 1 lit a bis c (Tod im Kampf, Hinrichtung, Tod an den Folgen) und Abs 2 lit a und d bis j;
-  die Hinterbliebenen (Abs 3) und die Staatsbürgerschaft und den Wohnsitz (Abs 4 und 5).
+* In diesem Modul nicht: § 1 Abs 1 lit a bis c, Abs 2 lit d bis j, die Hinterbliebenen (Abs 3) und die Staatsbürgerschaft
+  (Abs 4 lit a und b): siehe `AustrianLawLean.OFG.Tatbestaende`. Abs 2 lit a (Verlust des Lebens) ist dort nur als
+  Voraussetzung der Hinterbliebenen genannt.
 * Die Nachsicht nach § 1 Abs 6 und die Ausweise nach § 4 (siehe `OFG/Leistungen.lean`, dort nur die Auswahl der Ausweise).
 
 Keine Rechtsauskunft. Siehe README.

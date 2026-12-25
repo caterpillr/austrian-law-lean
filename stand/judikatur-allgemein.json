@@ -1315,7 +1315,9 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/WrWettG/Bewilligung.lean",
-        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+        "AustrianLawLean/WrWettG/Spielerschutz.lean",
+        "AustrianLawLean/WrWettG/Uebergang.lean",
+        "AustrianLawLean/WrWettG/Voraussetzungen.lean"
       ]
     },
     {

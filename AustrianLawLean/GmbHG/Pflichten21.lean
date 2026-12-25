@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GmbHG.Geschaeftsfuehrer15
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.AktG.VerkehrsunternehmenBauvereinigungen259
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Geschäftsführung, Rechnungswesen, Wettbewerbsverbot und Auskunft (§§ 21 bis 24a GmbHG)
@@ -449,11 +450,11 @@ def massgeblicheKenntnis24 (aufsichtsratBesteht : Bool) (mitgliederDesAufsichtsr
 /-- **§ 24 Abs 4 (ein Rahmen):** Das Ende der Frist, in der die Rechte erlöschen, nach dem Rahmen `r` der Verschiebung: drei Monate ab dem Tag der Kenntnis (`Datum.plusMonate`, Klemmregel), jedenfalls aber fünf Jahre ab dem Entstehen (`Datum.plusJahre`); maßgeblich ist das frühere Ende. Ohne Kenntnis nur die fünf Jahre.
     * @key 10001720/p24/abs4 -/
 def erloeschensfristNach24 (r : Regel) (k : Fristkalender) (entstehen : Datum) (kenntnis : Option Datum) : Ende :=
-  let fuenf := r.ende k (Datum.plusJahre entstehen 5).toTag
+  let fuenf := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate r k entstehen (fun d => Datum.plusJahre d 5)
   match kenntnis with
   | none => fuenf
   | some d =>
-    let drei := r.ende k (Datum.plusMonate d 3).toTag
+    let drei := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate r k d (fun x => Datum.plusMonate x 3)
     Ende.aus (min drei.frueh fuenf.frueh) (min drei.spaet fuenf.spaet)
 
 /-- **§ 24 Abs 4 (offene Lesart des Rahmens):** Ob ein Ende auf einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt der Text nicht. RS0088260 nennt die Frist eine ‚kurze Verjährungsfrist‘; für Verjährungsfristen dehnt OGH RS0017550 § 903 Satz 3 ABGB aus (Sonntag und Feiertag verschieben), ob auch ein Samstag verschiebt (Art 5 EuFrÜb), entscheidet kein gelesener Rechtssatz. Das Modell rechnet deshalb wie bei den fünf Jahren des § 25 Abs 6 (`Haftung25.fuenfJahreAb25`) die Rahmen `Regel.abgb903` und `Regel.art5` und gibt dazwischen `offen`. Eine Kenntnis vor dem Entstehen ist eine unmögliche Eingabe (die Kenntnis betrifft die begründende Tatsache): `none`.
@@ -752,5 +753,9 @@ theorem auskunft24a_schaltjahr :
     auskunftspflicht24a (some ⟨2028, 2, 29⟩) ⟨2033, 2, 27⟩ .ja = .besteht ∧
     auskunftspflicht24a (some ⟨2028, 2, 29⟩) ⟨2033, 2, 28⟩ .ja = .offen ∧
     auskunftspflicht24a (some ⟨2028, 2, 29⟩) ⟨2033, 3, 1⟩ .ja = .nichtGeregelt := by decide
+
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG): Kenntnis am 2. Jänner 2020: die drei Monate enden rechnerisch am 2. April, mit den 40 Tagen am 12. Mai. -/
+theorem erloeschensfrist24_fruehjahr2020 :
+    erloeschensfrist24 (argKalender) ⟨2019, 6, 1⟩ (some ⟨2020, 1, 2⟩) = some (.am (tagNr 2020 5 12)) := by decide +kernel
 
 end AustrianLawLean.GmbHG.Pflichten21

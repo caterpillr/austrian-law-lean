@@ -1,5 +1,6 @@
 import AustrianLawLean.IO.Insolvenzgericht
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.IO.FristenFruehjahr2020
 
 /-!
 # Edikt, Zustellung, Anmerkung und Firmenbuch (§§ 74 bis 77a, 79 IO)
@@ -59,6 +60,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 74 0/2, § 75 0/3, §
 * **§ 77a Abs 2 letzter Satz:** Der Ausschluss der Einsicht zählt nur, wenn er nach dem 30. Juni 2010 beantragt wurde (§ 273 Abs 6).
 * Die übrigen Regeln gelten so für Verfahren ab 1. Juli 2010; davor galt die Konkursordnung. Die Funktionen kennen diesen Stichtag nicht.
 
+**Frühjahr 2020:** Rekurs und Äußerung rechnen über `IO.FristenFruehjahr2020.tagesfristEnde`: In Insolvenzverfahren gilt die Unterbrechung des § 1 1. COVID-19-JuBG nicht; eine davon erfasste Frist läuft ab der Kundmachung des 2. COVID-19-JuBG am 4. April 2020 neu (§ 7 Abs 1 2. COVID-19-JuBG, `NOR40222511`).
+
 ## Nicht modelliert
 
 * Inhalt der Äußerungen (§ 76), Verfahren vor dem Firmenbuchgericht, Einsicht in die Insolvenzdatei (§ 256), Beginn der Wirkungen der Eröffnung (§ 2, `IO.WirkungEroeffnung`).
@@ -75,7 +78,7 @@ open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Eroeffnungsantrag (Rechtsform)
 open AustrianLawLean.IO.Insolvenzgericht (Gericht)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.IO.FristenFruehjahr2020 (tagesfristEnde)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
