@@ -16,6 +16,9 @@ Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlun
 strafbar erklärt, unterliegt der Strafe, wer vorsätzlich eine zur wirklichen Ausübung führende Handlung unternimmt.“ § 40
 erklärt den Versuch nicht für strafbar.
 
+**§ 40 Abs 1 Z 12:** „eine Bestattungsanlage (§ 20 Abs. 1) oder ein Krematorium (§ 20a Abs. 1) ohne Bewilligung nach § 21
+betreibt oder die in solchen Bewilligungen vorgeschriebenen Auflagen nicht oder nicht fristgerecht erfüllt,“
+
 ## Geltungsbeginn
 
 Diese Fassung gilt seit 11. Februar 2020. Die Fassung davor (`LNO40014753`) kannte Z 4a (Bestattungspflicht) nicht und sah
@@ -29,7 +32,11 @@ für die übrigen Übertretungen höchstens 500 Euro vor. `strafbarkeit` sagt f�
 ## Rechtsprechung
 
 * LVwG Niederösterreich, 5. 9. 2023, LVwG-S-1482/001-2023 (ECLI:AT:LVWGNI:2023:LVwG.S.1482.001.2023): Verfahren zu § 40 Abs 1
-  Z 12 (Bestattungsanlage ohne Bewilligung), eingestellt; die Einzelfallbeurteilung ist nicht modelliert.
+  Z 12 (Bestattungsanlage ohne Bewilligung), eingestellt.
+* **VwGH 23. 9. 2026, Ro 2023/11/0017** (ECLI:AT:VWGH:2026:RO2023110017.J00): Die Amtsrevision dagegen wurde abgewiesen. Ob
+  eine Naturbestattungsanlage vorliegt, ergibt sich aus einer Gesamtbetrachtung (bewegliches System); eine einzelne Urne macht
+  noch keine. Bestehende Einzelbewilligungen (§ 17 Abs 2) können für das Verschulden zählen. Ob eine Anlage vorliegt, ist
+  Eingabe (`Uebertretung`) und nicht modelliert.
 
 ## Nicht modelliert
 
@@ -38,7 +45,7 @@ für die übrigen Übertretungen höchstens 500 Euro vor. `strafbarkeit` sagt f�
 * Die Tatbestandsmerkmale der einzelnen Ziffern, § 40 in früheren Fassungen, VStG im Übrigen.
 -/
 
--- Modultabelle: § 40 NÖ Bestattungsgesetz 2007, Strafrahmen | `anlage_fuenffach`, `versuch_nicht_strafbar`
+-- Modultabelle: § 40 NÖ Bestattungsgesetz 2007, Strafrahmen | `anlage_fuenffach`, `versuch_nicht_strafbar_noe`
 
 namespace AustrianLawLean.NOeBestG.Strafen
 
@@ -63,6 +70,8 @@ inductive Uebertretung where
   | ueberfuehrung
   | enterdigung
   | anlageOhneBewilligung
+  /-- Z 12 zweiter Fall: vorgeschriebene Auflagen der Bewilligung nicht oder nicht fristgerecht erfüllt. -/
+  | auflagenVerletzt
   | anzeigepflichtAnlage
   | anzeigeBestattung
   | anzeigeGrabdenkmal
@@ -71,6 +80,7 @@ inductive Uebertretung where
 /-- § 40 Abs 2: Höchstbetrag in Cent. -/
 def hoechstCent : Uebertretung → Nat
   | .anlageOhneBewilligung => 500000
+  | .auflagenVerletzt => 500000
   | _ => 100000
 
 /-- Die Tat. -/
@@ -87,9 +97,9 @@ def strafbarkeit (tattag : Datum) (t : Tat) : Option Strafbarkeit :=
     else if t.gerichtlich then .verdraengt
     else .uebertretung (hoechstCent t.ziffer)
 
-/-- Nur der Betrieb ohne Bewilligung hat den fünffachen Rahmen. -/
+/-- Nur die beiden Fälle der Z 12 (Betrieb ohne Bewilligung, verletzte Auflagen) haben den fünffachen Rahmen. -/
 theorem anlage_fuenffach (z : Uebertretung) :
-    hoechstCent z = 500000 ↔ z = .anlageOhneBewilligung := by
+    hoechstCent z = 500000 ↔ z = .anlageOhneBewilligung ∨ z = .auflagenVerletzt := by
   cases z <;> decide
 
 /-- Anwendung: die Enterdigung ohne Bewilligung bleibt bei 1 000 Euro. -/
@@ -97,20 +107,21 @@ example : hoechstCent .enterdigung ≠ 500000 := fun h => by
   simpa using (anlage_fuenffach .enterdigung).mp h
 
 /-- Der Versuch ist nie strafbar. -/
-theorem versuch_nicht_strafbar (d : Datum) (t : Tat) (h : t.versuch = true) (n : Nat) :
+theorem versuch_nicht_strafbar_noe (d : Datum) (t : Tat) (h : t.versuch = true) (n : Nat) :
     strafbarkeit d t ≠ some (.uebertretung n) := by
   unfold strafbarkeit
   simp [h]
 
 /-- Anwendung: versuchte Enterdigung. -/
 example : strafbarkeit ⟨2026, 1, 1⟩ ⟨.enterdigung, true, false⟩ ≠ some (.uebertretung 100000) :=
-  versuch_nicht_strafbar _ _ rfl _
+  versuch_nicht_strafbar_noe _ _ rfl _
 
 /-- Fälle: die Grenze des Inkrafttretens, Gericht und die beiden Rahmen. -/
-theorem straf_faelle :
+theorem straf_faelle_noe :
     strafbarkeit ⟨2020, 2, 11⟩ ⟨.bestattungspflicht, false, false⟩ = some (.uebertretung 100000) ∧
     strafbarkeit ⟨2020, 2, 10⟩ ⟨.bestattungspflicht, false, false⟩ = none ∧
     strafbarkeit ⟨2026, 1, 1⟩ ⟨.anlageOhneBewilligung, false, false⟩ = some (.uebertretung 500000) ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨.auflagenVerletzt, false, false⟩ = some (.uebertretung 500000) ∧
     strafbarkeit ⟨2026, 1, 1⟩ ⟨.anzeigeGrabdenkmal, false, false⟩ = some (.uebertretung 100000) ∧
     strafbarkeit ⟨2026, 1, 1⟩ ⟨.enterdigung, false, true⟩ = some .verdraengt := by decide
 

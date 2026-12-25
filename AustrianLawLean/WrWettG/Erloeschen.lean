@@ -57,7 +57,7 @@ Abgefragt (VwGH): `ris.py judikatur "WettenG Wr §7"`, `"… §8"`, `"… §9"`:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8, 9 Wiener Wettengesetz | `bonitaet_ohne_erneuerung`, `untersagung_nur_bei_personen`, `erloschen_bleibt`, `wiederaufnahme_braucht_beide`
+-- Modultabelle: §§ 7, 8, 9 Wiener Wettengesetz | `bonitaet_ohne_erneuerung`, `untersagung_nur_bei_personen`, `zuruecklegung_bleibt_erloschen`, `wiederaufnahme_braucht_beide`
 
 namespace AustrianLawLean.WrWettG.Erloeschen
 
@@ -115,7 +115,8 @@ structure Bewilligungsstand where
   /-- lit e: Tag der Rechtskraft der Entziehung. -/
   entzogenAm : Option Datum
   /-- Tag, an dem die Bewilligung nach der Stammfassung erloschen ist (dort § 8 Abs 1 lit f und g: zwei Bestrafungen,
-  versäumte Anzeige; 14. Mai 2016 bis 6. Juli 2018). Eine so erloschene Bewilligung bleibt erloschen. -/
+  versäumte Anzeige; 14. Mai 2016 bis 6. Juli 2018). Eine so erloschene Bewilligung bleibt erloschen. Tage außerhalb dieses
+  Zeitraums sind unmöglich (`erloschen` gibt dann `none`). -/
   frueherErloschenAm : Option Datum
 
 /-- § 8 Abs 1 in der geltenden Fassung (LGBl. Nr. 40/2018, § 30 Abs 6). -/
@@ -131,13 +132,17 @@ def bonitaetAbgelaufen (b : Bewilligungsstand) (stichtag : Datum) : Bool :=
   b.bonitaetBis.any (fun ende => Datum.lt ende stichtag &&
     (!(b.neuerNachweisAm.any (fun n => Datum.le n ende)) || b.neuerNachweisBis.any (fun neu => Datum.lt neu stichtag)))
 
-/-- § 8 Abs 1: Ist die Bewilligung am Stichtag erloschen? `none` vor dem 7. Juli 2018. Am letzten Tag der Befristung besteht sie noch;
+/-- Liegt ein angegebener Tag des früheren Erlöschens außerhalb der Stammfassung (14. Mai 2016 bis 6. Juli 2018)? -/
+def frueherUnmoeglich (b : Bewilligungsstand) : Bool :=
+  b.frueherErloschenAm.any (fun e => Datum.lt e ⟨2016, 5, 14⟩ || !Datum.lt e erloeschenGeltungAb)
+
+/-- § 8 Abs 1: Ist die Bewilligung am Stichtag erloschen? `none` vor dem 7. Juli 2018 und bei unmöglichem `frueherErloschenAm`. Am letzten Tag der Befristung besteht sie noch;
     Zurücklegung, Untergang und Entziehung wirken **in diesem Modell** ab dem Ereignistag (Lesart, der Text nennt keine Uhrzeit). -/
 def erloschen (b : Bewilligungsstand) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag erloeschenGeltungAb then none
+  if Datum.lt stichtag erloeschenGeltungAb || frueherUnmoeglich b then none
   else some (Datum.lt b.befristetBis stichtag || eingetreten b.zurueckgelegtAm stichtag || eingetreten b.untergangAm stichtag
     || bonitaetAbgelaufen b stichtag || eingetreten b.entzogenAm stichtag
-    || b.frueherErloschenAm.any (fun e => Datum.lt e erloeschenGeltungAb))
+    || b.frueherErloschenAm.isSome)
 
 /-- § 8 Abs 2 lit a, b, c und f: die Entziehungsgründe (lit d und e stehen in `Bewilligung`). -/
 structure Entziehungslage where
@@ -193,16 +198,16 @@ theorem untersagung_nur_bei_personen (d : Datum) (g : Anzeigegrund) (w : Wertung
 
 /-- Ist der befristete Nachweis abgelaufen und keiner nachgereicht, so ist die Bewilligung erloschen. -/
 theorem bonitaet_ohne_erneuerung (b : Bewilligungsstand) (s ende : Datum) (hs : Datum.lt s erloeschenGeltungAb = false)
-    (h : b.bonitaetBis = some ende) (hn : b.neuerNachweisAm = none) (ha : Datum.lt ende s = true) :
+    (hf : frueherUnmoeglich b = false) (h : b.bonitaetBis = some ende) (hn : b.neuerNachweisAm = none) (ha : Datum.lt ende s = true) :
     erloschen b s = some true := by
   unfold erloschen bonitaetAbgelaufen
-  simp [hs, h, hn, ha]
+  simp [hs, hf, h, hn, ha]
 
 /-- Eine zurückgelegte Bewilligung ist ab dem Tag der Zurücklegung erloschen, gleich wie die übrigen Tatsachen liegen. -/
-theorem erloschen_bleibt (b : Bewilligungsstand) (z s : Datum) (hs : Datum.lt s erloeschenGeltungAb = false)
-    (h : b.zurueckgelegtAm = some z) (hz : Datum.le z s = true) : erloschen b s = some true := by
+theorem zuruecklegung_bleibt_erloschen (b : Bewilligungsstand) (z s : Datum) (hs : Datum.lt s erloeschenGeltungAb = false)
+    (hf : frueherUnmoeglich b = false) (h : b.zurueckgelegtAm = some z) (hz : Datum.le z s = true) : erloschen b s = some true := by
   unfold erloschen eingetreten
-  simp [hs, h, hz]
+  simp [hs, hf, h, hz]
 
 /-- Fehlt eine der beiden Mitteilungen, darf nicht wieder begonnen werden. -/
 theorem wiederaufnahme_braucht_beide (k : Option Datum) (a t : Datum) :
@@ -248,8 +253,12 @@ example : erloschen musterStand ⟨2026, 6, 30⟩ = some false ∧ erloschen mus
     erloschen { musterStand with entzogenAm := some ⟨2026, 5, 1⟩ } ⟨2026, 5, 2⟩ = some true ∧
     erloschen musterStand ⟨2018, 7, 6⟩ = none ∧ erloschen musterStand ⟨2018, 7, 7⟩ = some false := by decide
 
-/-- Nach der Stammfassung erloschen bleibt erloschen. -/
-example : erloschen { musterStand with frueherErloschenAm := some ⟨2017, 3, 1⟩ } ⟨2026, 1, 1⟩ = some true := by decide
+/-- Nach der Stammfassung erloschen bleibt erloschen; ein Tag vor dem Gesetz oder ab der neuen Fassung ist unmöglich. -/
+example : erloschen { musterStand with frueherErloschenAm := some ⟨2017, 3, 1⟩ } ⟨2026, 1, 1⟩ = some true ∧
+    erloschen { musterStand with frueherErloschenAm := some ⟨2016, 5, 14⟩ } ⟨2026, 1, 1⟩ = some true ∧
+    erloschen { musterStand with frueherErloschenAm := some ⟨2016, 5, 13⟩ } ⟨2026, 1, 1⟩ = none ∧
+    erloschen { musterStand with frueherErloschenAm := some ⟨2018, 7, 6⟩ } ⟨2026, 1, 1⟩ = some true ∧
+    erloschen { musterStand with frueherErloschenAm := some ⟨2018, 7, 7⟩ } ⟨2026, 1, 1⟩ = none := by decide
 
 /-- Auch der neue Nachweis läuft ab: bis 31. Dezember 2026 bewilligt, am 1. Jänner 2027 erloschen. -/
 example : erloschen { musterStand with neuerNachweisAm := some ⟨2026, 6, 1⟩, neuerNachweisBis := some ⟨2026, 12, 31⟩ }

@@ -30,7 +30,8 @@ Die §§ 4, 5 und 10 gelten in dieser Gliederung erst seit dem 7. Jänner 2019 (
 14. Mai 2016) hatte andere Voraussetzungen (dort § 5) und eine eigene Standortbewilligung (dort § 4). Für einen Stichtag vor dem
 7. Jänner 2019 geben die Funktionen mit Stichtag und `Option`-Ergebnis `none`; die Bausteine ohne Stichtag (`persoenlich`,
 `staettenAbgedeckt`, `antragZiffern`, `neuerlicheEignungNoetig`) geben den geltenden Text wieder. Die Trafik-Ausnahme des § 6 Abs 6
-kam erst mit der Fassung ab 7. August 2019 dazu.
+kam erst mit der Fassung ab 7. August 2019 dazu. Die Trafik-Ausnahme und die Eignungsfeststellung gelten je Betriebsstätte; ohne
+Betriebsstätte (leere Liste) geben die Funktionen `none`.
 
 ## Rechtsprechung
 
@@ -87,28 +88,40 @@ def persoenlich (p : Person) : Wertung :=
   Wertung.und (Wertung.ofBool (p.eigenberechtigt && (p.staatsbuergerschaftGleichgestellt || p.aufenthaltstitelMitZweck)))
     p.zuverlaessig
 
-/-- § 4 Abs 1 lit d bis h, die Unterlagen und Konzepte. -/
+/-- § 4 Abs 1 lit d, e, g und h: die Unterlagen und Konzepte. Lit f (Eignung der Betriebsstätte) steht je Betriebsstätte in
+`Feststellung`. -/
 structure Unterlagen where
   bonitaetsnachweis : Bool
   wettreglement : Bool
-  /-- lit f: die Eignung der Betriebsstätte wird gleichzeitig festgestellt. -/
-  eignungFestgestellt : Wertung
   schulungskonzept : Bool
   warnsystemkonzept : Bool
 
 /-- § 6 Abs 6 steht erst seit der Fassung ab 7. August 2019 im Gesetz. -/
 def trafikAusnahmeAb : Datum := ⟨2019, 8, 7⟩
 
-/-- § 6 Abs 6: Betriebsstätte, die unter das Tabakmonopolgesetz fällt und § 19 Abs 8 erfüllt (`Spielerschutz.ausnahmeGilt`). `trafikAusnahme` ist nur `ja`, wenn
-    beides zutrifft; sie gilt je Betriebsstätte. -/
-def unterlagenErfuellt (stichtag : Datum) (u : Unterlagen) (trafikAusnahme : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (u.bonitaetsnachweis && u.wettreglement && u.schulungskonzept && u.warnsystemkonzept))
-    (Wertung.oder (if Datum.lt stichtag trafikAusnahmeAb then .nein else trafikAusnahme) u.eignungFestgestellt)
+/-- Die Angaben zu einer Betriebsstätte für § 4 Abs 1 lit f und § 6 Abs 6. `trafikAusnahme` ist nur `ja`, wenn sie unter das
+    Tabakmonopolgesetz fällt **und** § 19 Abs 8 erfüllt (`Spielerschutz.ausnahmeGilt`). -/
+structure Feststellung where
+  trafikAusnahme : Wertung
+  eignungFestgestellt : Wertung
 
-/-- § 4 Abs 1: Voraussetzungen für eine natürliche Person am Stichtag; `none` vor dem 7. Jänner 2019. -/
-def natuerlichePerson (stichtag : Datum) (p : Person) (u : Unterlagen) (trafikAusnahme : Wertung) : Option Wertung :=
+/-- § 4 Abs 1 lit f mit § 6 Abs 6: Jede Betriebsstätte braucht die Eignungsfeststellung oder die Trafik-Ausnahme. `none` ohne
+    Betriebsstätte. -/
+def staettenErfuellt (stichtag : Datum) (staetten : List Feststellung) : Option Wertung :=
+  if staetten.isEmpty then none
+  else some (staetten.foldr (fun s w => Wertung.und
+    (Wertung.oder (if Datum.lt stichtag trafikAusnahmeAb then .nein else s.trafikAusnahme) s.eignungFestgestellt) w) .ja)
+
+/-- § 4 Abs 1 lit d bis h: alle Unterlagen und je Betriebsstätte die Eignung (oder die Trafik-Ausnahme). `none` ohne
+    Betriebsstätte. -/
+def unterlagenErfuellt (stichtag : Datum) (u : Unterlagen) (staetten : List Feststellung) : Option Wertung :=
+  (staettenErfuellt stichtag staetten).map
+    (Wertung.und (Wertung.ofBool (u.bonitaetsnachweis && u.wettreglement && u.schulungskonzept && u.warnsystemkonzept)))
+
+/-- § 4 Abs 1: Voraussetzungen für eine natürliche Person am Stichtag; `none` vor dem 7. Jänner 2019 und ohne Betriebsstätte. -/
+def natuerlichePerson (stichtag : Datum) (p : Person) (u : Unterlagen) (staetten : List Feststellung) : Option Wertung :=
   if Datum.lt stichtag geltungAb then none
-  else some (Wertung.und (persoenlich p) (unterlagenErfuellt stichtag u trafikAusnahme))
+  else (unterlagenErfuellt stichtag u staetten).map (Wertung.und (persoenlich p))
 
 /-- Eine Geschäftsführerin oder ein Geschäftsführer (§ 4 Abs 2 lit b). -/
 structure Geschaeftsfuehrung where
@@ -119,13 +132,13 @@ structure Geschaeftsfuehrung where
     Schweiz oder in einem gleichzustellenden Drittstaat (lit a). `gesellschaftZuverlaessig`: § 11 spricht auch von der
     Zuverlässigkeit der Bewilligungswerberin selbst (Abs 3: Insolvenz); bei einer Gesellschaft ist das eine Eingabe. Es genügt eine Geschäftsführung, die alles erfüllt (lit b). -/
 def juristischePerson (stichtag : Datum) (sitz : Bool) (gesellschaftZuverlaessig : Wertung)
-    (gf : List Geschaeftsfuehrung) (u : Unterlagen)
-    (trafikAusnahme : Wertung) : Option Wertung :=
+    (gf : List Geschaeftsfuehrung) (u : Unterlagen) (staetten : List Feststellung) : Option Wertung :=
   if Datum.lt stichtag geltungAb then none
-  else some (Wertung.und (Wertung.und (Wertung.ofBool sitz) gesellschaftZuverlaessig)
-    (Wertung.und (gf.foldr (fun g w => Wertung.oder
-        (Wertung.und (Wertung.ofBool g.anordnungsbefugnis) (persoenlich g.person)) w) .nein)
-      (unterlagenErfuellt stichtag u trafikAusnahme)))
+  else (unterlagenErfuellt stichtag u staetten).map fun unterlagen =>
+    Wertung.und (Wertung.und (Wertung.ofBool sitz) gesellschaftZuverlaessig)
+      (Wertung.und (gf.foldr (fun g w => Wertung.oder
+          (Wertung.und (Wertung.ofBool g.anordnungsbefugnis) (persoenlich g.person)) w) .nein)
+        unterlagen)
 
 /-- § 4 Abs 3: Eine Vermittlerbewilligung darf nur erteilt werden, wenn an jemanden mit aufrechter Bewilligung für diese Tätigkeit in
     der jeweiligen Betriebsstätte vermittelt wird. `ja` heißt hier nur: die Bedingung steht nicht entgegen. -/
@@ -138,15 +151,24 @@ def vermittlungsbedingung (stichtag : Datum) (abnehmerBewilligtInBetriebsstaette
 def staettenAbgedeckt (benannteBezirke staettenBezirke : List Nat) : Bool :=
   staettenBezirke.all benannteBezirke.contains
 
-/-- § 5 Abs 1 und 2: Eignung der Betriebsstätten. `ungefaehrlich` und `spielerschutz19` sind die Wertungen der lit b (keine Gefahr,
-    keine unzumutbare Belästigung; § 19 eingehalten), `terminal` die Voraussetzungen des Abs 2 (`none`: keine Wettterminals;
-    `some (v, e)`: Verfügungsberechtigung, Eigenschaften nach § 13). -/
-def eignung (stichtag : Datum) (benannte staetten : List Nat) (personErfuellt ungefaehrlich spielerschutz19 : Wertung)
-    (terminal : Option (Bool × Bool)) : Option Wertung :=
-  if Datum.lt stichtag geltungAb then none
-  else some (Wertung.und
-    (Wertung.ofBool (staettenAbgedeckt benannte staetten && terminal.all (fun t => t.1 && t.2)))
-    (Wertung.und personErfuellt (Wertung.und ungefaehrlich spielerschutz19)))
+/-- Eine Betriebsstätte für § 5 Abs 1 und 2. `personErfuellt`, `ungefaehrlich` und `spielerschutz19` sind die Wertungen zu dieser
+    Betriebsstätte, `terminal` die Voraussetzungen des Abs 2 (`none`: keine Wettterminals; `some (v, e)`: Verfügungsberechtigung,
+    Eigenschaften nach § 13). -/
+structure Betriebsstaette where
+  bezirk : Nat
+  personErfuellt : Wertung
+  /-- § 5 Abs 1 lit b: keine Gefahr, keine unzumutbare Belästigung. -/
+  ungefaehrlich : Wertung
+  /-- § 5 Abs 1 lit b: § 19 eingehalten. -/
+  spielerschutz19 : Wertung
+  terminal : Option (Bool × Bool)
+
+/-- § 5 Abs 1 und 2: Eignung aller Betriebsstätten. `none` vor dem 7. Jänner 2019 und ohne Betriebsstätte. -/
+def eignung (stichtag : Datum) (benannte : List Nat) (staetten : List Betriebsstaette) : Option Wertung :=
+  if Datum.lt stichtag geltungAb || staetten.isEmpty then none
+  else some (staetten.foldr (fun s w => Wertung.und
+    (Wertung.und (Wertung.ofBool (staettenAbgedeckt benannte [s.bezirk] && s.terminal.all (fun t => t.1 && t.2)))
+      (Wertung.und s.personErfuellt (Wertung.und s.ungefaehrlich s.spielerschutz19))) w) .ja)
 
 /-- § 6 Abs 5: Ist nach einer Änderung der Betriebsstätte neuerlich um die Eignungsfeststellung anzusuchen? -/
 def neuerlicheEignungNoetig (geaendert : Bool) (interessenBeruehrt : Wertung) : Wertung :=
@@ -169,19 +191,26 @@ def antragVollstaendig (stichtag : Datum) (schriftlich juristisch vermittlung te
 /-! ## Sätze -/
 
 /-- Fehlt ein Tatsachenmerkmal (Eigenberechtigung), steht `nein` fest, auch wenn die Zuverlässigkeit offen ist. -/
-theorem fehlend_schlaegt_offen (s : Datum) (p : Person) (u : Unterlagen) (t : Wertung)
-    (hs : Datum.lt s geltungAb = false) (h : p.eigenberechtigt = false) :
-    natuerlichePerson s p u t = some .nein := by
-  unfold natuerlichePerson persoenlich
-  rw [hs]
-  cases p.zuverlaessig <;> cases unterlagenErfuellt s u t <;> simp [h, Wertung.ofBool, Wertung.und]
+theorem fehlend_schlaegt_offen (s : Datum) (p : Person) (u : Unterlagen) (t : List Feststellung) (w : Wertung)
+    (hs : Datum.lt s geltungAb = false) (h : p.eigenberechtigt = false) (hw : natuerlichePerson s p u t = some w) :
+    w = .nein := by
+  unfold natuerlichePerson persoenlich at hw
+  rw [hs] at hw
+  simp only [Bool.false_eq_true, ite_false] at hw
+  cases ht : unterlagenErfuellt s u t with
+  | none => simp [ht] at hw
+  | some v =>
+    rw [ht] at hw
+    simp only [Option.map_some, Option.some.injEq] at hw
+    rw [← hw]
+    cases p.zuverlaessig <;> cases v <;> simp [h, Wertung.ofBool, Wertung.und]
 
 /-- § 6 Abs 6: Bei der Trafik-Ausnahme kommt es auf die Eignungsfeststellung nicht an. -/
-theorem trafik_ohne_eignung (s : Datum) (u : Unterlagen) (w : Wertung) (hs : Datum.lt s trafikAusnahmeAb = false) :
-    unterlagenErfuellt s u .ja = unterlagenErfuellt s { u with eignungFestgestellt := w } .ja := by
-  unfold unterlagenErfuellt
+theorem trafik_ohne_eignung (s : Datum) (u : Unterlagen) (e w : Wertung) (hs : Datum.lt s trafikAusnahmeAb = false) :
+    unterlagenErfuellt s u [⟨.ja, e⟩] = unterlagenErfuellt s u [⟨.ja, w⟩] := by
+  unfold unterlagenErfuellt staettenErfuellt
   rw [hs]
-  cases u.eignungFestgestellt <;> cases w <;> rfl
+  cases e <;> cases w <;> rfl
 
 /-- § 4 Abs 3: Ohne bewilligten Abnehmer ist die Bedingung für die Vermittlerbewilligung nie erfüllt. -/
 theorem vermittler_braucht_bewilligten_abnehmer (s : Datum) :
@@ -203,39 +232,52 @@ theorem ohne_zustimmung_unvollstaendig (s : Datum) (a b c d e f : Bool) (v : Lis
 
 /-! ## Beispiele -/
 
-/-- Die Trafik-Ausnahme zählt am 6. August 2019 noch nicht, am 7. August 2019 schon. -/
-example : unterlagenErfuellt ⟨2019, 8, 6⟩ ⟨true, true, .nein, true, true⟩ .ja = .nein ∧
-    unterlagenErfuellt ⟨2019, 8, 7⟩ ⟨true, true, .nein, true, true⟩ .ja = .ja := by decide
-
 /-- Musterperson: Österreicherin, eigenberechtigt, Zuverlässigkeit festgestellt. -/
 def musterPerson : Person := ⟨true, true, false, .ja⟩
-/-- Musterunterlagen: alles vorgelegt, Eignung festgestellt. -/
-def musterUnterlagen : Unterlagen := ⟨true, true, .ja, true, true⟩
+/-- Musterunterlagen: alle vorgelegt. -/
+def musterUnterlagen : Unterlagen := ⟨true, true, true, true⟩
+/-- Eine Betriebsstätte mit festgestellter Eignung, keine Trafik. -/
+def musterStaetten : List Feststellung := [⟨.nein, .ja⟩]
 
-example : natuerlichePerson ⟨2026, 3, 1⟩ musterPerson musterUnterlagen .nein = some .ja ∧
-    natuerlichePerson ⟨2019, 1, 6⟩ musterPerson musterUnterlagen .nein = none ∧
-    natuerlichePerson ⟨2019, 1, 7⟩ musterPerson musterUnterlagen .nein = some .ja ∧
+/-- Die Trafik-Ausnahme zählt am 6. August 2019 noch nicht, am 7. August 2019 schon. Zwei Lokale: Die Ausnahme des einen hilft
+dem anderen nicht. -/
+example : unterlagenErfuellt ⟨2019, 8, 6⟩ musterUnterlagen [⟨.ja, .nein⟩] = some .nein ∧
+    unterlagenErfuellt ⟨2019, 8, 7⟩ musterUnterlagen [⟨.ja, .nein⟩] = some .ja ∧
+    unterlagenErfuellt ⟨2026, 3, 1⟩ musterUnterlagen [⟨.ja, .nein⟩, ⟨.nein, .nein⟩] = some .nein ∧
+    unterlagenErfuellt ⟨2026, 3, 1⟩ musterUnterlagen [⟨.ja, .nein⟩, ⟨.nein, .ja⟩] = some .ja ∧
+    unterlagenErfuellt ⟨2026, 3, 1⟩ musterUnterlagen [] = none := by decide
+
+example : natuerlichePerson ⟨2026, 3, 1⟩ musterPerson musterUnterlagen musterStaetten = some .ja ∧
+    natuerlichePerson ⟨2019, 1, 6⟩ musterPerson musterUnterlagen musterStaetten = none ∧
+    natuerlichePerson ⟨2019, 1, 7⟩ musterPerson musterUnterlagen musterStaetten = some .ja ∧
     natuerlichePerson ⟨2026, 3, 1⟩ { musterPerson with eigenberechtigt := false, zuverlaessig := .offen }
-      musterUnterlagen .nein = some .nein ∧
-    natuerlichePerson ⟨2026, 3, 1⟩ { musterPerson with zuverlaessig := .offen } musterUnterlagen .nein = some .offen := by
-  decide
+      musterUnterlagen musterStaetten = some .nein ∧
+    natuerlichePerson ⟨2026, 3, 1⟩ { musterPerson with zuverlaessig := .offen } musterUnterlagen musterStaetten = some .offen ∧
+    natuerlichePerson ⟨2026, 3, 1⟩ musterPerson musterUnterlagen [] = none := by decide
 
 /-- Drittstaatsangehörige mit passendem Aufenthaltstitel erfüllen lit b, ohne ihn nicht. -/
 example : persoenlich ⟨true, false, true, .ja⟩ = .ja ∧ persoenlich ⟨true, false, false, .ja⟩ = .nein := by decide
 
 /-- Juristische Person: eine passende Geschäftsführung genügt neben einer unpassenden. -/
-example : juristischePerson ⟨2026, 3, 1⟩ true .ja [⟨musterPerson, false⟩, ⟨musterPerson, true⟩] musterUnterlagen .nein = some .ja ∧
-    juristischePerson ⟨2026, 3, 1⟩ true .ja [⟨musterPerson, false⟩] musterUnterlagen .nein = some .nein ∧
-    juristischePerson ⟨2026, 3, 1⟩ false .ja [⟨musterPerson, true⟩] musterUnterlagen .nein = some .nein ∧
-    juristischePerson ⟨2026, 3, 1⟩ true .ja [] musterUnterlagen .nein = some .nein ∧
-    juristischePerson ⟨2026, 3, 1⟩ true .nein [⟨musterPerson, true⟩] musterUnterlagen .nein = some .nein := by decide
+example : juristischePerson ⟨2026, 3, 1⟩ true .ja [⟨musterPerson, false⟩, ⟨musterPerson, true⟩] musterUnterlagen musterStaetten
+      = some .ja ∧
+    juristischePerson ⟨2026, 3, 1⟩ true .ja [⟨musterPerson, false⟩] musterUnterlagen musterStaetten = some .nein ∧
+    juristischePerson ⟨2026, 3, 1⟩ false .ja [⟨musterPerson, true⟩] musterUnterlagen musterStaetten = some .nein ∧
+    juristischePerson ⟨2026, 3, 1⟩ true .ja [] musterUnterlagen musterStaetten = some .nein ∧
+    juristischePerson ⟨2026, 3, 1⟩ true .nein [⟨musterPerson, true⟩] musterUnterlagen musterStaetten = some .nein := by decide
 
 /-- Zwei Lokale im 10. und eines im 3. Bezirk: je eine Benennung in beiden Bezirken genügt; der 3. allein nicht. -/
 example : staettenAbgedeckt [10, 3] [10, 10, 3] = true ∧ staettenAbgedeckt [3] [10, 10, 3] = false := by decide
 
-example : eignung ⟨2026, 3, 1⟩ [10] [10] .ja .ja .ja none = some .ja ∧
-    eignung ⟨2026, 3, 1⟩ [10] [10] .ja .ja .ja (some (true, false)) = some .nein ∧
-    eignung ⟨2026, 3, 1⟩ [10] [10] .ja .offen .ja (some (true, true)) = some .offen := by decide
+/-- Ein Lokal ohne Mängel im 10. Bezirk. -/
+def musterStaette : Betriebsstaette := ⟨10, .ja, .ja, .ja, none⟩
+
+example : eignung ⟨2026, 3, 1⟩ [10] [musterStaette] = some .ja ∧
+    eignung ⟨2026, 3, 1⟩ [10] [{ musterStaette with terminal := some (true, false) }] = some .nein ∧
+    eignung ⟨2026, 3, 1⟩ [10] [{ musterStaette with ungefaehrlich := .offen, terminal := some (true, true) }] = some .offen ∧
+    eignung ⟨2026, 3, 1⟩ [10] [musterStaette, { musterStaette with personErfuellt := .nein }] = some .nein ∧
+    eignung ⟨2026, 3, 1⟩ [3] [musterStaette] = some .nein ∧ eignung ⟨2026, 3, 1⟩ [10] [] = none ∧
+    eignung ⟨2019, 1, 6⟩ [10] [musterStaette] = none := by decide
 
 example : neuerlicheEignungNoetig true .ja = .ja ∧ neuerlicheEignungNoetig false .offen = .nein ∧
     neuerlicheEignungNoetig true .offen = .offen := by decide
@@ -248,5 +290,16 @@ example : antragVollstaendig ⟨2026, 3, 1⟩ true false false false false true 
     antragVollstaendig ⟨2026, 3, 1⟩ true false true false false true [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false ∧
     antragVollstaendig ⟨2026, 3, 1⟩ true false false true true false [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false ∧
     antragVollstaendig ⟨2026, 3, 1⟩ false false false false false true [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false := by decide
+
+/-- Jede der vier Unterlagen ist nötig. -/
+example : unterlagenErfuellt ⟨2026, 1, 1⟩ { musterUnterlagen with bonitaetsnachweis := false } musterStaetten = some .nein ∧
+    unterlagenErfuellt ⟨2026, 1, 1⟩ { musterUnterlagen with wettreglement := false } musterStaetten = some .nein ∧
+    unterlagenErfuellt ⟨2026, 1, 1⟩ { musterUnterlagen with schulungskonzept := false } musterStaetten = some .nein ∧
+    unterlagenErfuellt ⟨2026, 1, 1⟩ { musterUnterlagen with warnsystemkonzept := false } musterStaetten = some .nein := by decide
+
+/-- Grenztage 6. und 7. Jänner 2019. -/
+example : juristischePerson ⟨2019, 1, 6⟩ true .ja [⟨musterPerson, true⟩] musterUnterlagen musterStaetten = none ∧
+    juristischePerson ⟨2019, 1, 7⟩ true .ja [⟨musterPerson, true⟩] musterUnterlagen musterStaetten = some .ja ∧
+    eignung ⟨2019, 1, 7⟩ [10] [musterStaette] = some .ja := by decide
 
 end AustrianLawLean.WrWettG.Voraussetzungen

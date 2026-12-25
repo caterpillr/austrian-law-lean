@@ -81,7 +81,7 @@ example : strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, false, false, fal
   ordnung_nur_groeblich _ (by decide)
 
 /-- Fälle: Grenze des Inkrafttretens, jede Variante, Versuch. -/
-theorem straf_faelle :
+theorem straf_faelle_vbg :
     strafbarkeit ⟨2018, 1, 1⟩ ⟨true, false, false, false, false, false⟩ = some (.uebertretung 200000) ∧
     strafbarkeit ⟨2017, 12, 31⟩ ⟨true, false, false, false, false, false⟩ = none ∧
     strafbarkeit ⟨2026, 1, 1⟩ ⟨false, true, false, false, false, false⟩ = some (.uebertretung 200000) ∧

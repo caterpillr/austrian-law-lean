@@ -124,35 +124,49 @@ structure Gewaesser where
   /-- Urne aus rasch wasserlöslichem Material. -/
   wasserloeslich : Bool
 
-/-- § 21 Abs 4: Beisetzung der Urne in einem Gewässer (alle Voraussetzungen zusammen). -/
-def urneImGewaesser (stichtag : Datum) (g : Gewaesser) : Option Bool :=
+/-- § 21 Abs 4: Steht das Gesetz der Beisetzung der Urne im Gewässer nicht entgegen (alle Voraussetzungen zusammen)? `false`:
+unzulässig. `true` sagt nur, dass dieses Verbot nicht greift. -/
+def wasserStehtNichtEntgegen (stichtag : Datum) (g : Gewaesser) : Option Bool :=
   ab inKraft stichtag (g.amUfer && g.fliessend && g.sinkt && g.wasserloeslich)
 
-/-- § 21 Abs 5: Verstreuen der Asche nur auf einer dafür vorgesehenen Wiese eines Friedhofs oder Urnenhains. -/
-def verstreuen (stichtag : Datum) (vorgeseheneWieseAufAnlage : Bool) : Option Bool :=
+/-- § 21 Abs 5: Verstreuen der Asche ist nur auf einer dafür vorgesehenen Wiese eines Friedhofs oder Urnenhains zulässig.
+`false`: unzulässig; `true` sagt nur, dass dieses Verbot nicht greift. -/
+def wieseStehtNichtEntgegen (stichtag : Datum) (vorgeseheneWieseAufAnlage : Bool) : Option Bool :=
   ab inKraft stichtag vorgeseheneWieseAufAnlage
 
 /-- Ergebnis für die Urne außerhalb einer Bestattungsanlage (§ 21a Abs 1). -/
 inductive Aussen where
+  /-- Die Bewilligung liegt schon vor. -/
+  | bewilligt
   | bewilligungZuErteilen
   | ohneBewilligungUnzulaessig
   | zuVersagen
   | offen
   deriving DecidableEq, Repr
 
-/-- § 21a Abs 1: `allgemeinZugaenglich` schließt die Bewilligung aus, auch bei offener Pietätsprognose; `beantragt`: ob eine
-Bewilligung vorliegt oder beantragt wird. -/
-def urneAussen (stichtag : Datum) (beantragt allgemeinZugaenglich : Bool) (pietaetvoll : Wertung) : Option Aussen :=
-  ab inKraft stichtag <|
-    if !beantragt then .ohneBewilligungUnzulaessig
-    else if allgemeinZugaenglich then .zuVersagen
-    else match pietaetvoll with
-      | .ja => .bewilligungZuErteilen
-      | .nein => .zuVersagen
-      | .offen => .offen
+/-- Stand des Antrags nach § 21a Abs 1. -/
+inductive Antragsstand where
+  | keine
+  | beantragt
+  | erteilt
+  deriving DecidableEq, Repr
 
-/-- § 21a Abs 4: Außerhalb einer Bestattungsanlage darf weder versenkt noch verstreut werden, auch nicht mit Bewilligung. -/
-def versenkenOderVerstreuenAussen (stichtag : Datum) (_bewilligt : Bool) : Option Bool :=
+/-- § 21a Abs 1: `allgemeinZugaenglich` schließt die Bewilligung aus, auch bei offener Pietätsprognose; eine erteilte Bewilligung
+gilt (die Behörde hat beides geprüft). -/
+def urneAussen (stichtag : Datum) (stand : Antragsstand) (allgemeinZugaenglich : Bool) (pietaetvoll : Wertung) : Option Aussen :=
+  ab inKraft stichtag <|
+    match stand with
+    | .keine => .ohneBewilligungUnzulaessig
+    | .erteilt => .bewilligt
+    | .beantragt =>
+      if allgemeinZugaenglich then .zuVersagen
+      else match pietaetvoll with
+        | .ja => .bewilligungZuErteilen
+        | .nein => .zuVersagen
+        | .offen => .offen
+
+/-- § 21a Abs 4: Außerhalb einer Bestattungsanlage darf weder versenkt noch verstreut werden. -/
+def versenkenOderVerstreuenAussen (stichtag : Datum) : Option Bool :=
   ab inKraft stichtag false
 
 /-- Wer eine Teilmenge der Asche verlangen kann (§ 20 Abs 5). -/
@@ -195,9 +209,9 @@ def enterdigung (stichtag : Datum) (behoerdlich : Bool) (bedenken : Wertung) : O
 /-! ## Sätze -/
 
 /-- Am Gewässer: Fehlt eine einzige Voraussetzung des § 21 Abs 4, ist die Beisetzung unzulässig. -/
-theorem wasser_nur_am_ufer (stichtag : Datum) (g : Gewaesser) (h : urneImGewaesser stichtag g = some true) :
+theorem wasser_nur_am_ufer (stichtag : Datum) (g : Gewaesser) (h : wasserStehtNichtEntgegen stichtag g = some true) :
     g.amUfer = true ∧ g.fliessend = true ∧ g.sinkt = true ∧ g.wasserloeslich = true := by
-  unfold urneImGewaesser ab at h
+  unfold wasserStehtNichtEntgegen ab at h
   split at h
   · simp only [Option.some.injEq, Bool.and_eq_true] at h
     exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
@@ -208,13 +222,13 @@ example : (⟨true, true, true, true⟩ : Gewaesser).amUfer = true :=
   (wasser_nur_am_ufer ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ (by decide)).1
 
 /-- Jede der vier Voraussetzungen fehlt einmal. -/
-theorem wasser_faelle :
-    urneImGewaesser ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ = some true ∧
-    urneImGewaesser ⟨2026, 1, 1⟩ ⟨false, true, true, true⟩ = some false ∧
-    urneImGewaesser ⟨2026, 1, 1⟩ ⟨true, false, true, true⟩ = some false ∧
-    urneImGewaesser ⟨2026, 1, 1⟩ ⟨true, true, false, true⟩ = some false ∧
-    urneImGewaesser ⟨2026, 1, 1⟩ ⟨true, true, true, false⟩ = some false ∧
-    urneImGewaesser ⟨2024, 4, 18⟩ ⟨true, true, true, true⟩ = none := by decide
+theorem wasser_faelle_ooe :
+    wasserStehtNichtEntgegen ⟨2026, 1, 1⟩ ⟨true, true, true, true⟩ = some true ∧
+    wasserStehtNichtEntgegen ⟨2026, 1, 1⟩ ⟨false, true, true, true⟩ = some false ∧
+    wasserStehtNichtEntgegen ⟨2026, 1, 1⟩ ⟨true, false, true, true⟩ = some false ∧
+    wasserStehtNichtEntgegen ⟨2026, 1, 1⟩ ⟨true, true, false, true⟩ = some false ∧
+    wasserStehtNichtEntgegen ⟨2026, 1, 1⟩ ⟨true, true, true, false⟩ = some false ∧
+    wasserStehtNichtEntgegen ⟨2024, 4, 18⟩ ⟨true, true, true, true⟩ = none := by decide
 
 /-- Bestimmung der Art: der Wille, sonst (auch wenn er nicht durchführbar ist) die besorgende Person. -/
 theorem festlegung_faelle :
@@ -231,24 +245,25 @@ theorem enterdigung_gebunden (stichtag : Datum) (h : Datum.le inKraft26 stichtag
 /-- Anwendung des Satzes, dazu die offene Wertung, die behördliche Anordnung und ein Tag vor dem Gesetz. -/
 example : enterdigung ⟨2000, 1, 1⟩ false .nein = some .zuBewilligen := (enterdigung_gebunden _ (by decide)).1
 
-theorem enterdigung_faelle :
+theorem enterdigung_faelle_ooe :
     enterdigung ⟨2026, 1, 1⟩ false .offen = some .offen ∧ enterdigung ⟨2026, 1, 1⟩ true .ja = some .behoerdlich ∧
     enterdigung ⟨1985, 4, 19⟩ false .nein = none := by decide
 
 /-- Urne außerhalb der Anlage: ohne Bewilligung unzulässig; an allgemein zugänglichem Ort zu versagen, auch bei offener
 Prognose. -/
 theorem urne_aussen :
-    urneAussen ⟨2026, 1, 1⟩ false false .ja = some .ohneBewilligungUnzulaessig ∧
-    urneAussen ⟨2026, 1, 1⟩ true true .offen = some .zuVersagen ∧
-    urneAussen ⟨2026, 1, 1⟩ true false .ja = some .bewilligungZuErteilen ∧
-    urneAussen ⟨2026, 1, 1⟩ true false .nein = some .zuVersagen ∧
-    urneAussen ⟨2026, 1, 1⟩ true false .offen = some .offen := by decide
+    urneAussen ⟨2026, 1, 1⟩ .keine false .ja = some .ohneBewilligungUnzulaessig ∧
+    urneAussen ⟨2026, 1, 1⟩ .erteilt false .offen = some .bewilligt ∧
+    urneAussen ⟨2026, 1, 1⟩ .beantragt true .offen = some .zuVersagen ∧
+    urneAussen ⟨2026, 1, 1⟩ .beantragt false .ja = some .bewilligungZuErteilen ∧
+    urneAussen ⟨2026, 1, 1⟩ .beantragt false .nein = some .zuVersagen ∧
+    urneAussen ⟨2026, 1, 1⟩ .beantragt false .offen = some .offen := by decide
 
 /-- Asche: Verstreuen nur auf der dafür vorgesehenen Wiese, außerhalb der Anlage weder Versenken noch Verstreuen; die
 Teilmenge für nahe Angehörige nur ohne gegenteilige Anordnung. -/
 theorem asche_faelle :
-    verstreuen ⟨2026, 1, 1⟩ true = some true ∧ verstreuen ⟨2026, 1, 1⟩ false = some false ∧
-    versenkenOderVerstreuenAussen ⟨2026, 1, 1⟩ true = some false ∧
+    wieseStehtNichtEntgegen ⟨2026, 1, 1⟩ true = some true ∧ wieseStehtNichtEntgegen ⟨2026, 1, 1⟩ false = some false ∧
+    versenkenOderVerstreuenAussen ⟨2026, 1, 1⟩ = some false ∧
     teilascheZulaessig ⟨2026, 1, 1⟩ false .kind = some true ∧ teilascheZulaessig ⟨2026, 1, 1⟩ true .kind = some false ∧
     teilascheZulaessig ⟨2026, 1, 1⟩ false .andere = some false ∧
     teilascheOrtVerboten ⟨2026, 1, 1⟩ true = some true ∧ teilascheOrtVerboten ⟨2026, 1, 1⟩ false = some false ∧
@@ -257,12 +272,8 @@ theorem asche_faelle :
     gemeinsamMitAndererLeiche ⟨2026, 1, 1⟩ .koerperteil true = some false ∧
     gemeinsamMitAndererLeiche ⟨2026, 1, 1⟩ .leiche false = none := by decide
 
-/-- Eine Bewilligung der Urne ändert am Verbot außerhalb der Anlage nichts (§ 21a Abs 4). -/
-theorem bewilligung_unerheblich (d : Datum) :
-    versenkenOderVerstreuenAussen d true = versenkenOderVerstreuenAussen d false := rfl
-
-/-- Anwendung: 2026. -/
-example : versenkenOderVerstreuenAussen ⟨2026, 1, 1⟩ true = versenkenOderVerstreuenAussen ⟨2026, 1, 1⟩ false :=
-  bewilligung_unerheblich _
+/-- Vor dem 19. April 2024 keine Antwort. -/
+example : wieseStehtNichtEntgegen ⟨2024, 4, 18⟩ true = none ∧ urneAussen ⟨2024, 4, 18⟩ .keine false .ja = none ∧
+    versenkenOderVerstreuenAussen ⟨2024, 4, 18⟩ = none := by decide
 
 end AustrianLawLean.OoeLBG.Grab

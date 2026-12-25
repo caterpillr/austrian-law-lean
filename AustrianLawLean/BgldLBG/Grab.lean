@@ -48,17 +48,25 @@ darf früher liegen.
 * „Mindestens sechs Monate vor Ablauf“ wird von beiden Enden gezählt (`mindestensMonateVor`): Stimmen die Rechnungen an
   Monatsenden nicht überein, ist das Ergebnis `offen`. Ob das zurückgerechnete Ende nach § 33 Abs 2 AVG auf den nächsten Werktag
   rückt, sagt das Gesetz nicht: Zwischen beiden Enden ist das Ergebnis ebenfalls `offen`.
-* „Binnen drei Monaten“: Ende nach § 33 Abs 2 AVG verschoben (Verfahren nach dem AVG, § 35 Abs 1).
+* „Binnen drei Monaten“ (§ 37 Abs 2): § 35 Abs 1 nennt das AVG nur für das Verfahren zur Verleihung des Benützungsrechts. Ob
+  das Ende für die Erneuerung nach § 33 Abs 2 AVG auf den nächsten Werktag rückt, sagt das Gesetz nicht: Zwischen dem
+  rechnerischen und dem verschobenen Ende ist das Ergebnis `offen`.
 * § 38 Abs 2 sagt wörtlich „sofern nicht eine nachweisliche Übergabe an eine oder einen neuen Benützungsberechtigten erfolgt
-  oder es sich nicht um erhaltungswürdige Grabstellen handelt“. Die zweite Verneinung würde beim Wort genommen die Pflicht
-  auf erhaltungswürdige Grabstellen beschränken. Das Modell liest: Die Gemeinde darf nur entfernen, wenn weder übergeben
-  wurde noch die Grabstelle erhaltungswürdig ist.
+  oder es sich nicht um erhaltungswürdige Grabstellen handelt“. Zwei Lesarten: (a) Die Gemeinde darf nur entfernen, wenn weder
+  übergeben wurde noch die Grabstelle erhaltungswürdig ist. (b) Beim Wort genommen beschränkt die zweite Verneinung das
+  Entfernen auf erhaltungswürdige Grabstellen. Für (a) spricht Abs 3, der erhaltungswürdige Grabstellen einer eigenen
+  Übertragung vorbehält. Ohne Übergabe ist bei erhaltungswürdigen Grabstellen nach Fristablauf das Ergebnis `offen`; bei
+  anderen folgt das Modell (a).
 * § 11 Abs 3 nennt „die Eltern und Geschwister“ in einem Glied; das Modell stellt die Eltern vor die Geschwister (Lesart nach
   „in der Reihenfolge später Genannte“).
 
 ## Rechtsprechung
 
-Keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
+* **LVwG Burgenland, 2. 7. 2026, E 202/15/2026.001/008** (ECLI:AT:LVWGBU:2026:E.202.15.2026.001.008): § 41 iVm § 33 Abs 5 Z 4.
+  Adressat ist nur, wer die gewerblichen Arbeiten durchführt; wer sie bloß beauftragt, begeht diese Übertretung nicht. Das
+  Verfahren wurde eingestellt, die Revision für unzulässig erklärt. § 33 ist nicht modelliert.
+
+Sonst zu den modellierten Bestimmungen keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
 ‚Enterdigung‘ (Vwgh mit Entscheidungstexten, Lvwg, Justiz) und ‚Benützungsrecht AND Grabstelle‘; in den gesichteten Treffern keine Entscheidung zu
 diesem Gesetz; die Justiz-Entscheidungstexte sind nicht vollständig gelesen.
 
@@ -151,7 +159,7 @@ Verfügbarkeit kundzumachen. -/
 def erneuerungBinnenFrist (stichtag anzeige erneuerung : Datum) : Option Wertung :=
   abInKraft stichtag
     (if zaehlbar anzeige && zaehlbar erneuerung then
-      (Regel.avg33.ende (argKalender .offen) (anzeige.plusMonate 3).toTag).rechtzeitig erneuerung.toTag
+      Fristende.rechtzeitigMitOderOhneVerschiebung (anzeige.plusMonate 3) erneuerung
      else .offen)
 
 /-- Ist die Frist, die rechnerisch am Tag `ende` endet, am Tag `tag` abgelaufen? `offen`, solange offen ist, ob das Ende nach
@@ -165,10 +173,10 @@ def gemeinschaftsgrabZulaessig (stichtag erloschen : Datum) (andersBeigesetzt : 
   abInKraft stichtag (Wertung.und (Wertung.ofBool (!andersBeigesetzt)) (nachFristende (erloschen.plusMonate 6) stichtag))
 
 /-- § 38 Abs 2 Satz 2: Darf die Gemeinde Denkmäler und andere Gegenstände entfernen? Nach den sechs Monaten, wenn sie nicht
-nachweislich an eine neue berechtigte Person übergeben sind und die Grabstelle nicht erhaltungswürdig ist (Lesart, siehe
-Kopf). -/
+nachweislich an eine neue berechtigte Person übergeben sind. Ist die Grabstelle erhaltungswürdig, ist das Ergebnis `offen`
+(zwei Lesarten, siehe Kopf). -/
 def gemeindeDarfEntfernen (stichtag erloschen : Datum) (uebergeben erhaltungswuerdig : Bool) : Option Wertung :=
-  abInKraft stichtag (Wertung.und (Wertung.ofBool (!uebergeben && !erhaltungswuerdig))
+  abInKraft stichtag (Wertung.und (if uebergeben then .nein else if erhaltungswuerdig then .offen else .ja)
     (nachFristende (erloschen.plusMonate 6) stichtag))
 
 /-- § 38 Abs 2 letzter Satz: Gelagerte Gegenstände verfallen nach sechs Monaten Lagerung, wenn die bisher berechtigte Person sie
@@ -283,27 +291,29 @@ theorem erneuerung_vielfache :
 
 /-- Sechs Monate vorher: Ablauf am 31. Dezember 2026, Anzeige am 30. Juni rechtzeitig, am 1. Juli nicht. An Monatsenden
 bleibt es offen: Ablauf am 28. Februar 2027, Anzeige am 31. August 2026. -/
-theorem anzeige_grenze :
+theorem anzeige_grenze_bgld :
     anzeigeRechtzeitig ⟨2026, 6, 30⟩ ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = some .ja ∧
     anzeigeRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = some .nein ∧
     anzeigeRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = some .offen := by decide
 
-/-- Drei Monate ab der Anzeige: Anzeige am 27. September 2026, das rechnerische Ende ist Sonntag, der 27. Dezember 2026; die
-Erneuerung ist bis Montag, den 28. Dezember, rechtzeitig, am 29. nicht. -/
+/-- Drei Monate ab der Anzeige: Anzeige am 27. September 2026, das rechnerische Ende ist Sonntag, der 27. Dezember 2026. Bis
+dahin ist die Erneuerung rechtzeitig, am Montag, dem 28., offen, am 29. nicht mehr. -/
 theorem erneuerung_grenze :
-    erneuerungBinnenFrist ⟨2026, 12, 28⟩ ⟨2026, 9, 27⟩ ⟨2026, 12, 28⟩ = some .ja ∧
+    erneuerungBinnenFrist ⟨2026, 12, 27⟩ ⟨2026, 9, 27⟩ ⟨2026, 12, 27⟩ = some .ja ∧
+    erneuerungBinnenFrist ⟨2026, 12, 28⟩ ⟨2026, 9, 27⟩ ⟨2026, 12, 28⟩ = some .offen ∧
     erneuerungBinnenFrist ⟨2026, 12, 29⟩ ⟨2026, 9, 27⟩ ⟨2026, 12, 29⟩ = some .nein := by decide +kernel
 
 /-- Sechs Monate nach dem Erlöschen (§ 38), sechs Monate Lagerung mit Aufforderung ohne Abholung, zwölf Monate für Urnen: am letzten Tag noch
 nicht, am Tag danach schon. -/
-theorem raeumung_grenzen :
+theorem raeumung_grenzen_bgld :
     gemeinschaftsgrabZulaessig ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ false = some .nein ∧
     gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false = some .ja ∧
     gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true = some .nein ∧
     gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false false = some .ja ∧
     gemeindeDarfEntfernen ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ false false = some .nein ∧
     gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true false = some .nein ∧
-    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false true = some .nein ∧
+    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false true = some .offen ∧
+    gemeindeDarfEntfernen ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ false true = some .nein ∧
     verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true false = some .ja ∧
     verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false false = some .nein ∧
     verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true true = some .nein ∧
@@ -336,5 +346,8 @@ theorem rangfolge :
     berufen [⟨.ehegatte, true, false, true⟩, ⟨.geschwister, true, false, false⟩] = some .geschwister ∧
     berufen [⟨.ehegatte, true, true, false⟩] = none ∧
     berufen [⟨.lebensgefaehrte, true, false, false⟩, ⟨.partner, true, false, false⟩] = some .partner := by decide
+
+/-- Ein Datum vor dem Jahr 2000 liegt außerhalb der Zählung: offen. -/
+example : erneuerungBinnenFrist ⟨2026, 3, 1⟩ ⟨1999, 12, 1⟩ ⟨2026, 3, 1⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.BgldLBG.Grab

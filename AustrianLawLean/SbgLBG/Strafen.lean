@@ -33,7 +33,7 @@ Fällen oder bei wiederholter Übertretung daneben Arrest bis zu zwei Wochen. `s
 * Strafbemessung, Verjährung, die einzelnen Gebote und Verbote.
 -/
 
--- Modultabelle: § 46 Salzburger Leichen- und Bestattungsgesetz 1986, Verwaltungsstrafen | `versuch_nicht_strafbar`
+-- Modultabelle: § 46 Salzburger Leichen- und Bestattungsgesetz 1986, Verwaltungsstrafen | `versuch_nicht_strafbar_sbg`
 
 namespace AustrianLawLean.SbgLBG.Strafen
 
@@ -59,17 +59,17 @@ def strafbarkeit (tattag : Datum) (t : Tat) : Option Strafbarkeit :=
     else .uebertretung 300000
 
 /-- Der Versuch ist nie strafbar. -/
-theorem versuch_nicht_strafbar (d : Datum) (t : Tat) (h : t.versuch = true) (n : Nat) :
+theorem versuch_nicht_strafbar_sbg (d : Datum) (t : Tat) (h : t.versuch = true) (n : Nat) :
     strafbarkeit d t ≠ some (.uebertretung n) := by
   unfold strafbarkeit
   split <;> simp [h]
 
 /-- Anwendung: ein bloßer Versuch. -/
 example : strafbarkeit ⟨2026, 1, 1⟩ ⟨true, true, false, false⟩ ≠ some (.uebertretung 300000) :=
-  versuch_nicht_strafbar _ _ rfl _
+  versuch_nicht_strafbar_sbg _ _ rfl _
 
 /-- Fälle: Grenze des Inkrafttretens, Verdrängung, Versuch. -/
-theorem straf_faelle :
+theorem straf_faelle_sbg :
     strafbarkeit ⟨2004, 1, 1⟩ ⟨true, false, false, false⟩ = some (.uebertretung 300000) ∧
     strafbarkeit ⟨2003, 12, 31⟩ ⟨true, false, false, false⟩ = none ∧
     strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, false, false⟩ = some .nichtErfasst ∧

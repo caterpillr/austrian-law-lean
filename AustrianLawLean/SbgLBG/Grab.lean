@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Salzburger Leichen- und Bestattungsgesetz 1986, Gesetzesnummer 10000519, Fassung vom 25. Dezember 2026,
 CC BY 4.0. § 23 (`LSB12005884`), § 29 (`LSB12005890`), § 33 (`LSB12005894`), §§ 39 und 40 (`LSB12005900`,
-`LSB12005901`), alle in Kraft seit 1. Oktober 1986; § 31 (`LSB40012691`, in Kraft seit 1. Juni 2011);
+`LSB12005901`), alle in Kraft seit 1. Oktober 1986; § 28 (`LSB12009302`); § 31 (`LSB40012691`, in Kraft seit 1. Juni 2011);
 § 32 (`LSB12005893`, in Kraft seit 1. April 1989).
 
 **§ 29 Abs 3:** „Das Benutzungsrecht wird auf die Dauer von zehn Jahren oder ein Vielfaches von zehn Jahren verliehen und kann
@@ -23,6 +23,17 @@ kommt, nach der tatsächlichen Erbfolge.“
 
 §§ 28 bis 40 stehen im IV. Abschnitt, ‚Sonderbestimmungen für Bestattungsanlagen der Gemeinden‘: Die Regeln zum
 Benutzungsrecht und zu den Gebühren gelten nur für gemeindliche Anlagen (§ 28 Abs 1).
+
+**§ 31 Abs 2 Satz 4 und 5:** „Bis dahin gilt der bekannte überlebende Ehegatte oder eingetragene Partner und sodann der bekannte
+nächste Verwandte (Verschwägerte) des verstorbenen Benutzungsberechtigten als Vertreter des (der) Rechtsnachfolger(s) im
+Benutzungsrecht. Unter gleichen nahen Verwandten (Verschwägerten) gilt hiebei derjenige als vertretungsbefugt, der in der
+Gemeinde, in der sich die Bestattungsanlage befindet, seinen Wohnsitz hat, unter mehreren hienach Berufenen der älteste.“
+
+**§ 32 Abs 2:** „Die gemäß Abs. 1 lit. a im Lauf eines Kalenderjahres erlöschenden Benutzungsrechte sind jeweils im Monat
+Dezember des vorhergehenden Jahres öffentlich durch einen das ganze Kalenderjahr währenden Anschlag an der Kundmachungstafel
+des betreffenden Friedhofes unter Hinweis auf das Erlöschen des Benutzungsrechtes und die Säumnisfolgen zu verlautbaren.“ Satz 3:
+„Auf die Verlautbarung an der Kundmachungstafel des Friedhofes ist von der Gemeinde auf die Art hinzuweisen, die für die
+Kundmachung der Anordnungen ihrer Gemeindeorgane, die die Allgemeinheit betreffen, vorgesehen ist.“
 
 **§ 33 Abs 2:** „Werden die Gegenstände trotz schriftlicher Aufforderung der Gemeinde vom bisherigen Benutzungsberechtigten
 nicht an sich genommen, so verfallen sie nach dreijähriger Lagerung zugunsten der Gemeinde.“
@@ -48,19 +59,26 @@ Die §§ 23, 29, 33 und 38 bis 40 gelten seit 1. Oktober 1986, § 32 seit 1. Apr
 * §§ 39 und 40 sind Sollvorschriften: Die Funktionen heißen `…ImRahmen` und sagen nur, ob der Betrag die genannte Grenze
   einhält, nicht ob eine höhere Gebühr rechtswidrig wäre. Beträge in Cent.
 * § 33 Abs 1: „innerhalb einer Frist von 6 Monaten“, am letzten Tag noch nicht.
-* § 31 Abs 2: Wohnt unter gleich nahen Verwandten niemand in der Gemeinde, sagt der Text nicht ausdrücklich, wer vertritt; das
-  Modell nimmt auch dann den ältesten.
+* § 31 Abs 2: Der nächste Verwandte vertritt auch ohne Wohnsitz in der Gemeinde. Der Satz 5 wählt nur „unter gleichen nahen
+  Verwandten“ aus: Wohnt unter mehreren gleich nahen niemand in der Gemeinde, sagt der Text nicht, wer vertritt
+  (`nichtGeregelt`); ebenso bei gleichem Alter.
 
 ## Rechtsprechung
 
-Keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
+* **VwGH 25. 2. 2003, 2001/11/0129** (ECLI:AT:VWGH:2003:2001110129.X00): Enteignung nach § 27 für eine Friedhofserweiterung; die
+  Gemeinde muss keinen zweiten Friedhof errichten. § 27 ist nicht modelliert.
+* **VwGH 21. 11. 2006, 2003/11/0191** (ECLI:AT:VWGH:2006:2003110191.X00): Kostenersatz in dieser Enteignung (§ 27 in Verbindung
+  mit § 44 EisbEG). Nicht modelliert.
+
+Sonst zu den modellierten Bestimmungen keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
 ‚Enterdigung‘ und ‚Benützungsrecht AND Grabstelle‘; in den gesichteten Treffern keine Entscheidung zu
 diesem Gesetz; die Justiz-Entscheidungstexte sind nicht vollständig gelesen.
 
 ## Nicht modelliert
 
 * §§ 1 bis 18, §§ 19 bis 22 (Totenbeschau, Obduktion, Bestattungsarten; Fristen in `SbgLBG/Fristen.lean`), § 23 Abs 2 bis 4,
-  §§ 24 bis 28 (Bestattungsanlagen), § 29 Abs 1, 2 und 5, § 30 (Arten der Grabstellen).
+  §§ 24 bis 27 und § 28 Abs 1 und 3 (Bestattungsanlagen), § 29 Abs 1, 2 und 5, § 30 (Arten der Grabstellen).
+* § 33 Abs 2 Sätze 1 bis 4 (Aufforderung und Lagerung der Gegenstände im Übrigen).
 * § 23 Abs 4 (Ausnahmen für die staatliche Kriegsgräberfürsorge), § 34 (ältere Benutzungsrechte: unbestimmte gelten bis zur
   Schließung oder Auflassung).
 * § 32 Abs 3 und § 33 Abs 3 (Schließung und Auflassung), §§ 34 bis 37, 41 bis 45a (Gebühren), §§ 47 bis 49.
@@ -159,32 +177,44 @@ structure Verwandter where
   alter : Nat
   deriving DecidableEq, Repr
 
-/-- § 31 Abs 2: Geht `a` dem `b` als Vertreter vor? Ehegatte, dann der nähere Grad, unter Gleichen der mit Wohnsitz in der
-Gemeinde, unter mehreren der älteste. -/
-def vorrangig (a b : Verwandter) : Bool :=
-  (a.ehegatte && !b.ehegatte) ||
-  (a.ehegatte == b.ehegatte &&
-    (a.grad < b.grad ||
-      (a.grad == b.grad &&
-        ((a.imGemeindeWohnsitz && !b.imGemeindeWohnsitz) ||
-          (a.imGemeindeWohnsitz == b.imGemeindeWohnsitz && b.alter < a.alter)))))
+/-- Wer nach § 31 Abs 2 Satz 4 und 5 die Rechtsnachfolger vertritt, bis ein gemeinsamer Vertreter bestellt ist. -/
+inductive Vertretung where
+  | person (v : Verwandter)
+  /-- Mehrere gleich nahe, und keiner wohnt in der Gemeinde oder die ältesten sind gleich alt. -/
+  | nichtGeregelt
+  | niemandBekannt
+  deriving DecidableEq, Repr
 
-/-- § 31 Abs 2: Der Vertreter unter den bekannten Personen. -/
-def vertreter : List Verwandter → Option Verwandter
-  | [] => none
-  | x :: xs =>
-    match vertreter xs with
-    | none => some x
-    | some y => some (if vorrangig x y then x else y)
+/-- Ist `a` näher als `b`? Der Ehegatte zuerst, dann der kleinere Grad. -/
+def naeher (a b : Verwandter) : Bool := (a.ehegatte && !b.ehegatte) || (!a.ehegatte && !b.ehegatte && a.grad < b.grad)
+
+/-- Die nächsten bekannten Personen. -/
+def naechste (l : List Verwandter) : List Verwandter := l.filter fun x => !l.any (fun y => naeher y x)
+
+/-- § 31 Abs 2: Eine einzige nächste Person vertritt; unter mehreren gleich nahen die mit Wohnsitz in der Gemeinde, unter diesen
+die älteste. `none` vor dem 1. Juni 2011. -/
+def vertreter (stichtag : Datum) (l : List Verwandter) : Option Vertretung :=
+  ab inKraft31 stichtag <|
+    match naechste l with
+    | [] => .niemandBekannt
+    | [x] => .person x
+    | nah =>
+      let ortsansaessig := nah.filter (·.imGemeindeWohnsitz)
+      match ortsansaessig.filter (fun x => !ortsansaessig.any (fun y => x.alter < y.alter)) with
+      | [x] => .person x
+      | _ => .nichtGeregelt
 
 /-- § 32 Abs 2 Satz 2: Bekannte Berechtigte sind mindestens sechs Monate vorher schriftlich zu benachrichtigen. -/
 def benachrichtigungRechtzeitig (stichtag zustellung ablauf : Datum) : Option Wertung :=
   ab inKraft32 stichtag (BgldLBG.Grab.mindestensMonateVor 6 zustellung ablauf)
 
-/-- § 32 Abs 2 Satz 1: Der Anschlag erfolgt im Dezember des Jahres vor dem Erlöschen und währt das ganze Kalenderjahr
-(`ganzjaehrig`). -/
-def anschlagRichtig (stichtag anschlag : Datum) (ablaufjahr : Nat) (ganzjaehrig : Bool) : Option Bool :=
-  ab inKraft32 stichtag (anschlag.jahr + 1 == ablaufjahr && anschlag.monat == 12 && ganzjaehrig)
+/-- § 32 Abs 2 Satz 1 und 3: Der Anschlag erfolgt im Dezember des Jahres vor dem Erlöschen, währt das ganze Kalenderjahr
+(`ganzjaehrig`) und weist auf das Erlöschen und die Säumnisfolgen hin (`hinweisFolgen`); die Gemeinde weist auf die
+Verlautbarung hin (`gemeindeHinweis`). -/
+def anschlagRichtig (stichtag anschlag : Datum) (ablaufjahr : Nat) (ganzjaehrig hinweisFolgen gemeindeHinweis : Bool) :
+    Option Bool :=
+  ab inKraft32 stichtag
+    (anschlag.jahr + 1 == ablaufjahr && anschlag.monat == 12 && ganzjaehrig && hinweisFolgen && gemeindeHinweis)
 
 /-- § 33 Abs 1: Leichenreste und Urnen können in ein Gemeinschaftsgrab, „sofern sie der bisher Benutzungsberechtigte nicht
 innerhalb einer Frist von 6 Monaten anderweitig beisetzen läßt“ (`andersBeigesetzt`). -/
@@ -225,7 +255,7 @@ theorem ruhefrist_verlaengern :
 
 /-- Enterdigung und Übertragung: ohne Zustimmung oder Neuverleihung unwirksam; die Pflicht zur Zustimmung braucht beides und
 einen offenen Friedhof. -/
-theorem uebertragung_faelle :
+theorem uebertragung_faelle_sbg :
     enterdigung ⟨2026, 1, 1⟩ false .nein = some .bewilligungMoeglich ∧
     enterdigung ⟨2026, 1, 1⟩ false .ja = some .zuVersagen ∧ enterdigung ⟨2026, 1, 1⟩ false .offen = some .offen ∧
     enterdigung ⟨2026, 1, 1⟩ true .ja = some .behoerdlich ∧
@@ -240,20 +270,26 @@ theorem nachfolge_reihenfolge :
     nachfolge ⟨2026, 1, 1⟩ true true = some .verfuegung ∧ nachfolge ⟨2026, 1, 1⟩ false true = some .einigungDerErben ∧
     nachfolge ⟨2026, 1, 1⟩ false false = some .tatsaechlicheErbfolge ∧ nachfolge ⟨2011, 5, 31⟩ true true = none := by decide
 
-/-- Der Ehegatte geht einem Kind vor; unter gleich Nahen der mit Wohnsitz in der Gemeinde, dann der ältere. -/
+/-- Der Ehegatte geht einem Kind vor; unter gleich Nahen der mit Wohnsitz in der Gemeinde, dann der ältere. Ein einziger
+Nächster vertritt auch ohne Wohnsitz; bei zwei gleich Nahen ohne Wohnsitz ist nichts geregelt. -/
 theorem vertreter_aeltester :
-    vertreter [⟨false, 1, true, 20000⟩, ⟨true, 0, false, 10000⟩] = some ⟨true, 0, false, 10000⟩ ∧
-    vertreter [⟨false, 1, false, 20000⟩, ⟨false, 1, true, 10000⟩] = some ⟨false, 1, true, 10000⟩ ∧
-    vertreter [⟨false, 1, true, 10000⟩, ⟨false, 1, true, 12000⟩] = some ⟨false, 1, true, 12000⟩ ∧
-    vertreter [⟨false, 2, true, 30000⟩, ⟨false, 1, false, 5000⟩] = some ⟨false, 1, false, 5000⟩ ∧
-    vertreter [] = none := by decide
+    vertreter ⟨2026, 1, 1⟩ [⟨false, 1, true, 20000⟩, ⟨true, 0, false, 10000⟩] = some (.person ⟨true, 0, false, 10000⟩) ∧
+    vertreter ⟨2026, 1, 1⟩ [⟨false, 1, false, 20000⟩, ⟨false, 1, true, 10000⟩] = some (.person ⟨false, 1, true, 10000⟩) ∧
+    vertreter ⟨2026, 1, 1⟩ [⟨false, 1, true, 10000⟩, ⟨false, 1, true, 12000⟩] = some (.person ⟨false, 1, true, 12000⟩) ∧
+    vertreter ⟨2026, 1, 1⟩ [⟨false, 2, true, 30000⟩, ⟨false, 1, false, 5000⟩] = some (.person ⟨false, 1, false, 5000⟩) ∧
+    vertreter ⟨2026, 1, 1⟩ [⟨false, 1, false, 20000⟩, ⟨false, 1, false, 10000⟩] = some .nichtGeregelt ∧
+    vertreter ⟨2026, 1, 1⟩ [⟨false, 1, true, 10000⟩, ⟨false, 1, true, 10000⟩] = some .nichtGeregelt ∧
+    vertreter ⟨2026, 1, 1⟩ [] = some .niemandBekannt ∧
+    vertreter ⟨2011, 5, 31⟩ [⟨true, 0, false, 10000⟩] = none := by decide
 
 /-- Verfahren nach Ablauf: Anschlag im Dezember davor; sechs Monate für das Gemeinschaftsgrab; drei Jahre Lagerung. -/
 theorem fristen_nach_ablauf :
-    anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 true = some true ∧
-    anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 false = some false ∧
-    anschlagRichtig ⟨2026, 11, 30⟩ ⟨2026, 11, 30⟩ 2027 true = some false ∧
-    anschlagRichtig ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ 2027 true = some false ∧
+    anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 true true true = some true ∧
+    anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 false true true = some false ∧
+    anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 true false true = some false ∧
+    anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 true true false = some false ∧
+    anschlagRichtig ⟨2026, 11, 30⟩ ⟨2026, 11, 30⟩ 2027 true true true = some false ∧
+    anschlagRichtig ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ 2027 true true true = some false ∧
     gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 31⟩ false = some .ja ∧
     gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 31⟩ true = some .nein ∧
     gemeinschaftsgrabZulaessig ⟨2027, 6, 30⟩ ⟨2026, 12, 31⟩ false = some .nein ∧
@@ -274,5 +310,8 @@ theorem gebuehren_grenzen :
     enterdigungsgebuehrImRahmen ⟨2026, 1, 1⟩ false 20000 50001 = some false ∧
     enterdigungsgebuehrImRahmen ⟨2026, 1, 1⟩ true 20000 1 = some false ∧
     enterdigungsgebuehrImRahmen ⟨2026, 1, 1⟩ true 20000 0 = some true := by decide
+
+/-- Vor dem 1. April 1989 keine Antwort zum Anschlag. -/
+example : anschlagRichtig ⟨1989, 3, 31⟩ ⟨1988, 12, 1⟩ 1989 true true true = none := by decide
 
 end AustrianLawLean.SbgLBG.Grab

@@ -717,7 +717,7 @@
 | [`BgldKFBG/Kulturfoerderungsbeitrag.lean`](AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean) | §§ 1 bis 3 Bgld. KFBG 2024, VwGH Ra 2025/15/0014 | `rundung_hoechstens_fuenf_cent`, `abgabe_privat`, `monatsrundung_vs_jahr` |
 | [`BgldLBG/Fristen.lean`](AustrianLawLean/BgldLBG/Fristen.lean) | § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau`, `achter_tag_offen` |
 | [`BgldLBG/Grab.lean`](AustrianLawLean/BgldLBG/Grab.lean) | §§ 20 Abs 2, 27, 31 Abs 2, 35, 37, 38 BgldLBG (Burgenland) | `ruhefrist_grenze`, `freigabe_grenze`, `bedenken_schliessen_aus` |
-| [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor`, `versuch_strafbar` |
+| [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar` |
 | [`BgldSHG/Ansprueche.lean`](AustrianLawLean/BgldSHG/Ansprueche.lean) | §§ 8, 20, 23, 24, 26, 47 Bgld. SHG 2024 (Kostenbeitrag, Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) | `uebergang_hoechstens_sechs_monate` |
 | [`BgldSHG/Ersatz.lean`](AustrianLawLean/BgldSHG/Ersatz.lean) | §§ 22, 23 Bgld. SHG 2024 (Ersatz durch Hilfeempfangende, Erben und Dritte, Fristen) | `dreijahresfrist_grenze`, `erbenfrist_grenze`, `erbe_frist_laenger`, `kind_ausgenommen_nur_im_pflegebereich` |
 | [`BgldStrG/Bauabstand.lean`](AustrianLawLean/BgldStrG/Bauabstand.lean) | § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `bgld_pflicht_ja_gdw`, `bgld_pflicht_nein_gdw`, `bgld_zone_15m` |
@@ -2701,7 +2701,7 @@
 | [`NOeAufzO/Sicherheitspruefung.lean`](AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean) | § 9 NÖ Aufzugsordnung 2016, § 13 NÖ ATV 2017 (Fristen nach Baujahr) | `baujahrTermin`, `pruefungRechtzeitig` |
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
 | [`NOeBestG/Grab.lean`](AustrianLawLean/NOeBestG/Grab.lean) | §§ 19, 27, 28, 29, 30, 33 NÖ Bestattungsgesetz 2007 (Grabrecht) | `erdgrab_ende`, `eintritt_frist`, `mahnung_jahreswechsel` |
-| [`NOeBestG/Strafen.lean`](AustrianLawLean/NOeBestG/Strafen.lean) | § 40 NÖ Bestattungsgesetz 2007, Strafrahmen | `anlage_fuenffach`, `versuch_nicht_strafbar` |
+| [`NOeBestG/Strafen.lean`](AustrianLawLean/NOeBestG/Strafen.lean) | § 40 NÖ Bestattungsgesetz 2007, Strafrahmen | `anlage_fuenffach`, `versuch_nicht_strafbar_noe` |
 | [`NOeBO/Querschnitt.lean`](AustrianLawLean/NOeBO/Querschnitt.lean) | §§ 14, 15, 17 NÖ BO 2014, VwGH Ra 2026/05/0083 | `gartenhaus_randfaelle`, `pv_nie_bewilligung`, `einfriedung_nie_frei` |
 | [`NOeBuG/Ausschank.lean`](AustrianLawLean/NOeBuG/Ausschank.lean) | §§ 7 bis 10 NÖ BuG | `zeit_grenzen`, `pause_grenzen`, `beginn_grenze` |
 | [`NOeBuG/Betrieb.lean`](AustrianLawLean/NOeBuG/Betrieb.lean) | §§ 3, 4, 5, 10, 11, 13 NÖ BuG | `zukauf_haltbar_grenze`, `standort_erzeugung` |
@@ -2956,7 +2956,7 @@
 | [`SbgJagdG/Wildschaden.lean`](AustrianLawLean/SbgJagdG/Wildschaden.lean) | §§ 91 bis 94, 98 bis 100 Salzburger Jagdgesetz 1993 | `beutegreifer_nie` |
 | [`SbgLBG/Fristen.lean`](AustrianLawLean/SbgLBG/Fristen.lean) | §§ 6 Abs 1, 19 Abs 3 und 4, 20 Abs 2 Sbg. LBG 1986: Totenbeschau, Erdbestattung in der Regel, Kühlraum | `inRegel_iff`, `erdbestattungW_ausserhalb`, `kuehlraum_verlaengert` |
 | [`SbgLBG/Grab.lean`](AustrianLawLean/SbgLBG/Grab.lean) | §§ 23, 29, 31, 32, 33, 39, 40 Salzburger Leichen- und Bestattungsgesetz 1986 | `ruhefrist_verlaengern`, `nachfolge`, `vertreter_aeltester` |
-| [`SbgLBG/Strafen.lean`](AustrianLawLean/SbgLBG/Strafen.lean) | § 46 Salzburger Leichen- und Bestattungsgesetz 1986, Verwaltungsstrafen | `versuch_nicht_strafbar` |
+| [`SbgLBG/Strafen.lean`](AustrianLawLean/SbgLBG/Strafen.lean) | § 46 Salzburger Leichen- und Bestattungsgesetz 1986, Verwaltungsstrafen | `versuch_nicht_strafbar_sbg` |
 | [`SbgLTWO/Wahlrecht.lean`](AustrianLawLean/SbgLTWO/Wahlrecht.lean) | §§ 20, 37 Salzburger Landtagswahlordnung 1998, Art 6 L-VG: Wahlrecht und Wählbarkeit | `sbg_ohne_wohnsitz_nicht_waehlbar`, `sbg_zuzug_nach_stichtag`, `sbg_waehlbar_ja_wahlberechtigt` |
 | [`SbgLVBG/Kuendigung.lean`](AustrianLawLean/SbgLVBG/Kuendigung.lean) | §§ 11 Abs 1a, 60 Abs 10, 64, 66, 67, 69 Abs 5 L-VBG 2000 (Probe, Kündigung, Frist, Austritt; Geltung bis 30. 6. 2027) | `nichtGeregelt_vor_schutzfrist`, `formfehler_unwirksam`, `arzt_erstes_jahr_ein_monat` |
 | [`SbgOBG/Bewilligung.lean`](AustrianLawLean/SbgOBG/Bewilligung.lean) | §§ 4 bis 7, 9, 10, 11, 12, 15 Salzburger Ortsbildschutzgesetz 1999 | `berechtigung_hoechstens_fuenf_jahre`, `mehr_abstand_schadet_nie` |
@@ -4275,9 +4275,9 @@
 | [`WrVG/Spielapparate.lean`](AustrianLawLean/WrVG/Spielapparate.lean) | § 15 Wr. VG, VwGH Ra 2021/02/0172 | `grenzenEingehalten`, `anzahlZulaessig`, `mehr_als_drei_braucht_alle`, `tickets_statt_ware` |
 | [`WrVG/Verfahren.lean`](AustrianLawLean/WrVG/Verfahren.lean) | §§ 14 bis 17, 21, 23 Abs 8 Wr. VG | `entscheidungsEnde`, `vereinfacht_nie_spaeter`, `rechtzeitigVorher`, `gross_offen` |
 | [`WrVG/Zuverlaessigkeit.lean`](AustrianLawLean/WrVG/Zuverlaessigkeit.lean) | §§ 6, 7, 9 Wr. VG | `strafenGrund`, `ausschlussgrundW`, `nachsicht`, `verbrechen_keine_nachsicht` |
-| [`WrWettG/Betrieb.lean`](AustrianLawLean/WrWettG/Betrieb.lean) | §§ 14, 15, 16, 17, 18, 19 Abs 3 und 9, 20, 23 Abs 4, 24 Abs 5 bis 9 Wiener Wettengesetz | `terminal_erst_nach_kenntnisnahme`, `z14_offen_zwischen_den_deckeln`, `bescheid_zu_spaet` |
+| [`WrWettG/Betrieb.lean`](AustrianLawLean/WrWettG/Betrieb.lean) | §§ 14, 15, 16, 17, 18, 19 Abs 3 und 9, 20, 23 Abs 4, 24 Abs 5 bis 9 Wiener Wettengesetz, VwGH Ra 2020/02/0085 | `terminal_erst_nach_kenntnisnahme`, `z14_offen_zwischen_den_deckeln`, `bescheid_zu_spaet` |
 | [`WrWettG/Bewilligung.lean`](AustrianLawLean/WrWettG/Bewilligung.lean) | §§ 2, 3, 6, 8, 11, 12 Wiener Wettengesetz, VwGH Ro 2023/02/0004, Ra 2020/02/0227 | `feststehend_schlaegt_offen`, `grundgarantie_gleichmaessig`, `dauer_schranken`, `lesart_a_impliziert_b` |
-| [`WrWettG/Erloeschen.lean`](AustrianLawLean/WrWettG/Erloeschen.lean) | §§ 7, 8, 9 Wiener Wettengesetz | `bonitaet_ohne_erneuerung`, `untersagung_nur_bei_personen`, `erloschen_bleibt`, `wiederaufnahme_braucht_beide` |
+| [`WrWettG/Erloeschen.lean`](AustrianLawLean/WrWettG/Erloeschen.lean) | §§ 7, 8, 9 Wiener Wettengesetz | `bonitaet_ohne_erneuerung`, `untersagung_nur_bei_personen`, `zuruecklegung_bleibt_erloschen`, `wiederaufnahme_braucht_beide` |
 | [`WrWettG/Spielerschutz.lean`](AustrianLawLean/WrWettG/Spielerschutz.lean) | §§ 13, 16a, 18, 19, 21d, 24, 25 Wiener Wettengesetz, VwGH Ro 2022/02/0003, Ra 2022/02/0141 | `livewette_zulaessig_gdw`, `ausnahmeGilt_monoton`, `einzelbetrag_loest_aus`, `summe_unter_schwelle` |
 | [`WrWettG/Uebergang.lean`](AustrianLawLean/WrWettG/Uebergang.lean) | §§ 27, 30 Wiener Wettengesetz, VwGH Ra 2018/02/0304, Ra 2018/02/0087, Ra 2019/02/0131 | `alt_seit_2021_aus`, `ohne_vorlage_erloschen`, `pflicht_vor_frist_nicht` |
 | [`WrWettG/Voraussetzungen.lean`](AustrianLawLean/WrWettG/Voraussetzungen.lean) | §§ 4, 5, 6 Abs 5 und 6, 10 Wiener Wettengesetz, VwGH Ro 2023/02/0004 | `fehlend_schlaegt_offen`, `trafik_ohne_eignung`, `vermittler_braucht_bewilligten_abnehmer` |

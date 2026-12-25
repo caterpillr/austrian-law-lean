@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Datum
 # Wiener Wettengesetz: Übergang von den alten Berechtigungen (§§ 27 und 30)
 
 Fassung: RIS, Wiener Landesrecht, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000511): § 27 (`LWI40012684`), § 30
-(`LWI40013323`).
+(`LWI40013323`). § 27 Abs 1 bis 4 gelten im selben Wortlaut seit dem 14. Mai 2016 (`LWI40011152`, `LWI40011328`); Abs 6 steht erst
+seit dem 7. Juli 2018 im Gesetz.
 
 Zitate (wörtlich, teils mit […] gekürzt):
 * **§ 27 Abs 1:** „Aufgrund von Berechtigungen, die vor dem Zeitpunkt des Inkrafttretens dieses Gesetzes gemäß den Bestimmungen des
@@ -28,7 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit dem 14. Mai 2016 (RIS; Kundmachung also am 13. Mai 2016). § 27 Abs 1 bis 4 regelt alte Berechtigungen nach dem
-Gesetz von 1919, Abs 6 die Bewilligungen nach der Fassung von 2016. Vor dem 14. Mai 2016 geben die Funktionen `none`. VwGH 16. 3. 2018,
+Gesetz von 1919, Abs 6 die Bewilligungen nach der Fassung von 2016. Vor dem 14. Mai 2016 geben die Funktionen `none`,
+`bewilligung2016Nach27` (Abs 6) vor dem 7. Juli 2018. VwGH 16. 3. 2018,
 Ro 2018/02/0001 (ECLI:AT:VWGH:2018:RO2018020001.J02) nennt als Tag des Inkrafttretens den 13. Mai 2016 (den Kundmachungstag, mit
 dessen Ablauf das Gesetz nach § 30 Abs 1 in Kraft tritt).
 
@@ -43,7 +45,7 @@ dessen Ablauf das Gesetz nach § 30 Abs 1 in Kraft tritt).
   Übergangszeit auch für Inhaber alter Berechtigungen; nur die in den Abs 2 bis 4 genannten haben Fristen (dort: die Hinweispflicht
   nach § 19 war nicht befreit).
 * **VwGH 22. 7. 2020, Ra 2020/02/0085** (ECLI:AT:VWGH:2020:RA2020020085.L02): Die Bestellung eines verantwortlichen Beauftragten
-  nach § 9 Abs 2 VStG bleibt mit der weitergeltenden Berechtigung wirksam (nicht eigens modelliert).
+  nach § 9 Abs 2 VStG bleibt mit der weitergeltenden Berechtigung wirksam (siehe `WrWettG.Betrieb.beauftragteAbs5`).
 
 Abgefragt: `ris.py judikatur "WettenG Wr §27" --gericht Vwgh` (6 Treffer, alle gesehen).
 
@@ -111,12 +113,12 @@ def altNach27 (a : Altberechtigung) (tag : Datum) : Option Wertung :=
   else some (Wertung.und (vorlage a.reglementVorgelegt) (vorlage a.bonitaetVorgelegt))
 
 /-- § 27 Abs 6: Bewilligung nach der Fassung von 2016: § 27 steht bis zum Ende ihrer Befristung nicht entgegen (Obergrenze; § 8 prüft
-    die Funktion nicht). `none` vor dem Inkrafttreten. -/
+    die Funktion nicht). `none` vor dem 7. Juli 2018, weil es Abs 6 davor nicht gab. -/
 def bewilligung2016Nach27 (befristetBis tag : Datum) : Option Bool :=
-  if Datum.lt tag inKraft then none else some (Datum.le tag befristetBis)
+  if Datum.lt tag ⟨2018, 7, 7⟩ then none else some (Datum.le tag befristetBis)
 
 /-- § 27 Abs 4: Ab wann binden Livewetten-Verbot und Identifizierung die Inhaber alter Berechtigungen? `nein` (noch nicht) bis
-    13. Mai 2017, `offen` an den Tagen, an denen der Jahrestag auf das Wochenende fällt (13. bis 15. Mai 2017, Lesart), danach `ja`. -/
+    12. Mai 2017, `offen` an den Tagen, an denen der Jahrestag auf das Wochenende fällt (13. bis 15. Mai 2017, Lesart), danach `ja`. -/
 def altPflichtAbs4Gilt (tag : Datum) : Option Wertung :=
   if Datum.lt tag inKraft then none
   else if Datum.lt tag ⟨2017, 5, 13⟩ then some .nein
@@ -178,7 +180,9 @@ example : altNach27 { musterAlt with bonitaetVorgelegt := some ⟨2016, 11, 13�
     altNach27 { musterAlt with reglementVorgelegt := none } ⟨2016, 11, 15⟩ = some .nein := by decide
 
 example : bewilligung2016Nach27 ⟨2019, 3, 31⟩ ⟨2019, 3, 31⟩ = some true ∧
-    bewilligung2016Nach27 ⟨2019, 3, 31⟩ ⟨2019, 4, 1⟩ = some false := by decide
+    bewilligung2016Nach27 ⟨2019, 3, 31⟩ ⟨2019, 4, 1⟩ = some false ∧
+    bewilligung2016Nach27 ⟨2019, 3, 31⟩ ⟨2018, 7, 6⟩ = none ∧
+    bewilligung2016Nach27 ⟨2019, 3, 31⟩ ⟨2018, 7, 7⟩ = some true := by decide
 
 example : altPflichtAbs4Gilt ⟨2017, 5, 12⟩ = some .nein ∧ altPflichtAbs4Gilt ⟨2017, 5, 13⟩ = some .offen ∧
     altPflichtAbs4Gilt ⟨2017, 5, 15⟩ = some .offen ∧ altPflichtAbs4Gilt ⟨2017, 5, 16⟩ = some .ja := by decide

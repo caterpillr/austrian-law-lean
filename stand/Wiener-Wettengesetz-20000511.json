@@ -188,7 +188,11 @@
         "AustrianLawLean/WrWettG/Betrieb.lean",
         "AustrianLawLean/WrWettG/Spielerschutz.lean"
       ],
-      "notiz": "Abs 1 Satz 1 und Abs 3 zitiert"
+      "notiz": "Abs 1 Satz 1 und Abs 3 zitiert",
+      "historisch": [
+        "LWI40011327",
+        "LWI40012682"
+      ]
     },
     {
       "kurz": "Wiener Wettengesetz",
@@ -301,6 +305,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/WrWettG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LWI40012679"
       ]
     },
     {
@@ -357,6 +364,10 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/WrWettG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LWI40011148",
+        "LWI40011326"
       ]
     },
     {
@@ -371,6 +382,10 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/WrWettG/Uebergang.lean"
+      ],
+      "historisch": [
+        "LWI40011152",
+        "LWI40011328"
       ]
     },
     {

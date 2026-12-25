@@ -15,13 +15,17 @@ Enterdigung zum Zwecke der Umbettung der Leiche in eine andere Grabstätte, zur 
 der Aschenreste in einem Sondergrab nach Abs. 4 oder aus sonstigen wichtigen Gründen vorgenommen werden soll und durch die
 Enterdigung weder die Gesundheit noch die Pietät verletzt wird.“
 
+**§ 26 Abs 3:** „Enterdigungen, die von der Friedhofverwaltung zum Zwecke der Umbettung der Leiche in eine andere innerhalb des
+Friedhofes befindliche Grabstätte vorgenommen werden, bedürfen keiner Genehmigung nach Abs. 1.“
+
 **§ 35 Abs 2:** „Liegt die letzte Bestattung weniger als 20 Jahre, im Falle einer Urnenbestattung in einem Erdgrab weniger als
 fünf Jahre zurück, so darf die Auflassung erst nach Umbettung der Leichen durchgeführt werden, die innerhalb dieser Frist
 bestattet wurden.“
 
 **§ 38 Abs 3:** „so hat der Bürgermeister einem Ansuchen um Verlängerung stattzugeben, wenn bei gewöhnlicher Sterblichkeit
 ausreichend Grabstätten zur Verfügung stehen.“ Abs 5: „Das Benützungsrecht muss vom Zeitpunkt der Vornahme einer Bestattung an
-jeweils mindestens bis zum Ablauf der in der Friedhofsordnung festgelegten Mindestruhezeit aufrecht bleiben.“
+jeweils mindestens bis zum Ablauf der in der Friedhofsordnung festgelegten Mindestruhezeit aufrecht bleiben. Endet das
+Benützungsrecht vor Ablauf der Mindestruhezeit, so ist es bis zum Ablauf derselben zu verlängern.“
 
 §§ 38 bis 40 stehen im 2. Abschnitt ‚Benützungsrechte an gemeindlichen Bestattungsanlagen‘; § 35 (Auflassung durch
 Beschluss der Gemeindevertretung) und die Friedhofsgebühren der §§ 43 bis 45 betreffen ebenfalls gemeindliche Anlagen. Die
@@ -53,6 +57,8 @@ davor nichts (`none`).
   einen Werktag rücken könnte.
 * § 35 Abs 2 Satz 1 nennt „wenn die letzte Bestattung mindestens 20 Jahre zurückliegt, für die Aufrechterhaltung der Anlage
   kein Bedarf mehr besteht oder die Anlage den Anforderungen nach § 29 Abs. 2 nicht mehr entspricht“: Ein Grund genügt.
+* § 26 Abs 2 und 3 nennen die Umbettung „der Leiche“. Für eine Urne gilt Abs 3 nicht, und ob die Umbettung einer Urne ein
+  tragender Grund ist, ist `offen`.
 * § 38 Abs 5: Die Dauer wird bis zum Ablauf der Mindestruhezeit verlängert, nie verkürzt.
 * § 66 Abs 3 betrifft Grabstätten in Friedhöfen von Gemeinden (bei Übernahme eines konfessionellen Friedhofs sinngemäß, Abs 4,
   nicht modelliert). Unbegrenzte Altrechte erlöschen spätestens mit dem 31. Dezember 1999 (30 Jahre nach dem 31. Dezember 1969);
@@ -126,26 +132,36 @@ inductive Enterdigung where
   | offen
   deriving DecidableEq, Repr
 
+/-- Was enterdigt wird (§ 26 Abs 1 Satz 2: Entnahme eines Sarges oder einer Urne). -/
+inductive Gegenstand where
+  | leiche
+  | urne
+  deriving DecidableEq, Repr
+
 /-- § 26. `zustimmung`: die Angehörigen nach § 3 Abs 2 stimmen zu; `verletzt`: Gesundheit oder Pietät würden verletzt;
 `verwaltungsUmbettung`: Umbettung durch die Friedhofsverwaltung innerhalb des Friedhofs; `vorRuhezeit`. -/
-def enterdigung (stichtag : Datum) (behoerdlich verwaltungsUmbettung vorRuhezeit zustimmung : Bool) (zweck : Zweck)
-    (verletzt : Wertung) : Option Enterdigung :=
+def enterdigung (stichtag : Datum) (g : Gegenstand) (behoerdlich verwaltungsUmbettung vorRuhezeit zustimmung : Bool)
+    (zweck : Zweck) (verletzt : Wertung) : Option Enterdigung :=
   ab inKraft2009 stichtag <|
+    let traegt := match g, zweck with
+      | .urne, .umbettung => Wertung.offen
+      | _, _ => zweck.traegt
     if behoerdlich then .behoerdlich
-    else if verwaltungsUmbettung then .ohneGenehmigung vorRuhezeit
-    else if !zustimmung || (vorRuhezeit && zweck.nurNachRuhezeit) || zweck.traegt = .nein || verletzt = .ja then
+    else if verwaltungsUmbettung && g == .leiche then .ohneGenehmigung vorRuhezeit
+    else if !zustimmung || (vorRuhezeit && zweck.nurNachRuhezeit) || traegt = .nein || verletzt = .ja then
       .keinAnspruch
-    else if zweck.traegt = .offen || verletzt = .offen then .offen
+    else if traegt = .offen || verletzt = .offen then .offen
     else .zuGenehmigen
 
 /-- § 26 Abs 4: Asche ohne Urne in ein Sondergrab nur nach Ablauf der festgelegten Mindestruhezeit. -/
 def ascheOhneUrneImSondergrab (stichtag : Datum) (mindestruhezeitAbgelaufen : Bool) : Option Bool :=
   ab inKraft2009 stichtag mindestruhezeitAbgelaufen
 
-/-- § 38 Abs 3: Muss die Verlängerung bewilligt werden? Lässt die Friedhofsordnung sie zu, gibt es genug Grabstätten? Ein
-`false` sagt nur, dass keine Pflicht besteht. -/
-def verlaengerungPflicht (stichtag : Datum) (ordnungLaesstZu genugGrabstaetten : Bool) : Option Bool :=
-  ab inKraft stichtag (ordnungLaesstZu && genugGrabstaetten)
+/-- § 38 Abs 3 Satz 2 und Abs 5 Satz 2: Muss verlängert werden? Entweder endet das Recht vor Ablauf der Mindestruhezeit, oder
+es liegt ein Ansuchen vor, die Friedhofsordnung lässt die Verlängerung zu und es gibt genug Grabstätten. `false` sagt nur, dass
+keine Pflicht besteht. -/
+def verlaengerungPflicht (stichtag : Datum) (ansuchen ordnungLaesstZu genugGrabstaetten endetVorRuhezeit : Bool) : Option Bool :=
+  ab inKraft stichtag (endetVorRuhezeit || (ansuchen && ordnungLaesstZu && genugGrabstaetten))
 
 /-- § 38 Abs 5: Das Recht muss mindestens bis zum Ablauf der Mindestruhezeit ab der Bestattung aufrecht bleiben. -/
 def aufrechtBis (bisherigesEnde bestattung : Datum) (ruhezeitJahre : Nat) : Option Datum :=
@@ -173,10 +189,15 @@ def eigentumDerGemeinde (stichtag entfernt : Datum) (uebernommen : Bool) : Optio
   ab inKraft stichtag (Wertung.und (Wertung.ofBool (!uebernommen))
     (BgldLBG.Grab.nachFristende (entfernt.plusMonate 1) stichtag))
 
-/-- § 40 Abs 4 Satz 1 und 2: Darf die Gemeinde Grabgegenstände entfernen? Erst nach den drei Monaten ab dem Erlöschen und nicht
-bei Gegenständen, die sie selbst beigestellt hat (für diese greift die Vorschrift nicht). -/
-def gemeindeDarfEntfernen (stichtag erloschen : Datum) (vonGemeindeBeigestellt : Bool) : Option Wertung :=
-  ab inKraft stichtag (Wertung.und (Wertung.ofBool (!vonGemeindeBeigestellt))
+/-- § 40 Abs 4 Satz 1: Muss die bisher berechtigte Person die Gegenstände entfernen (binnen drei Monaten ab dem Erlöschen)?
+Nicht, wenn die Gemeinde sie beigestellt hat. -/
+def berechtigterMussEntfernen (stichtag : Datum) (vonGemeindeBeigestellt : Bool) : Option Bool :=
+  ab inKraft stichtag (!vonGemeindeBeigestellt)
+
+/-- § 40 Abs 4 Satz 2: Muss die Gemeinde entfernen? Erst nach den drei Monaten, wenn die Gegenstände weder von ihr beigestellt
+noch schon entfernt sind. -/
+def gemeindeMussEntfernen (stichtag erloschen : Datum) (vonGemeindeBeigestellt bereitsEntfernt : Bool) : Option Wertung :=
+  ab inKraft stichtag (Wertung.und (Wertung.ofBool (!vonGemeindeBeigestellt && !bereitsEntfernt))
     (BgldLBG.Grab.nachFristende (erloschen.plusMonate 3) stichtag))
 
 /-- § 45 Abs 1 (die anteilige Gebühr nach Abs 2 ist nicht modelliert): Verlängerungsgebühr nicht höher als die Grabstättengebühr (Cent). -/
@@ -205,21 +226,23 @@ def altrechtErloschen (stichtag : Datum) (verlaengert spaeterUebernommen : Bool)
 
 /-- Zustimmung, tragender Zweck und keine Verletzung: Dann ist zu genehmigen. Ohne Zustimmung nie, auch bei offenem Rest. -/
 theorem genehmigung_gebunden :
-    enterdigung ⟨2026, 1, 1⟩ false false false true .umbettung .nein = some .zuGenehmigen ∧
-    enterdigung ⟨2026, 1, 1⟩ false false false false (.sonstige .offen) .offen = some .keinAnspruch ∧
-    enterdigung ⟨2026, 1, 1⟩ false false false true (.sonstige .nein) .nein = some .keinAnspruch ∧
-    enterdigung ⟨2026, 1, 1⟩ false false false true .todesursache .ja = some .keinAnspruch ∧
-    enterdigung ⟨2026, 1, 1⟩ false false false true .sondergrabAsche .offen = some .offen ∧
-    enterdigung ⟨2026, 1, 1⟩ false false true true .sondergrabAsche .nein = some .keinAnspruch ∧
-    enterdigung ⟨2026, 1, 1⟩ false false false true (.sonstige .offen) .nein = some .offen := by decide
+    enterdigung ⟨2026, 1, 1⟩ .leiche false false false true .umbettung .nein = some .zuGenehmigen ∧
+    enterdigung ⟨2026, 1, 1⟩ .leiche false false false false (.sonstige .offen) .offen = some .keinAnspruch ∧
+    enterdigung ⟨2026, 1, 1⟩ .leiche false false false true (.sonstige .nein) .nein = some .keinAnspruch ∧
+    enterdigung ⟨2026, 1, 1⟩ .leiche false false false true .todesursache .ja = some .keinAnspruch ∧
+    enterdigung ⟨2026, 1, 1⟩ .leiche false false false true .sondergrabAsche .offen = some .offen ∧
+    enterdigung ⟨2026, 1, 1⟩ .leiche false false true true .sondergrabAsche .nein = some .keinAnspruch ∧
+    enterdigung ⟨2026, 1, 1⟩ .leiche false false false true (.sonstige .offen) .nein = some .offen := by decide
 
-/-- Ohne Genehmigung: die behördliche Anordnung und die Umbettung durch die Verwaltung, die vor Ablauf der Mindestruhezeit
+/-- Ohne Genehmigung: die behördliche Anordnung und die Umbettung einer Leiche durch die Verwaltung, die vor Ablauf der Mindestruhezeit
 anzuzeigen ist. Vor dem 14. August 2009 sagt das Modell nichts. -/
 theorem ohne_genehmigung :
-    enterdigung ⟨2026, 1, 1⟩ true false false false .umbettung .ja = some .behoerdlich ∧
-    enterdigung ⟨2026, 1, 1⟩ false true true false .umbettung .offen = some (.ohneGenehmigung true) ∧
-    enterdigung ⟨2026, 1, 1⟩ false true false false .umbettung .offen = some (.ohneGenehmigung false) ∧
-    enterdigung ⟨2009, 8, 13⟩ false false false true .umbettung .nein = none ∧
+    enterdigung ⟨2026, 1, 1⟩ .leiche true false false false .umbettung .ja = some .behoerdlich ∧
+    enterdigung ⟨2026, 1, 1⟩ .leiche false true true false .umbettung .offen = some (.ohneGenehmigung true) ∧
+    enterdigung ⟨2026, 1, 1⟩ .leiche false true false false .umbettung .offen = some (.ohneGenehmigung false) ∧
+    enterdigung ⟨2009, 8, 13⟩ .leiche false false false true .umbettung .nein = none ∧
+    enterdigung ⟨2026, 1, 1⟩ .urne false true false true .umbettung .nein = some .offen ∧
+    enterdigung ⟨2026, 1, 1⟩ .urne false true false false .todesursache .nein = some .keinAnspruch ∧
     ascheOhneUrneImSondergrab ⟨2026, 1, 1⟩ false = some false := by decide
 
 /-- Bestattung am 2. März 2026, Mindestruhezeit zehn Jahre: Ein 2030 endendes Recht reicht bis 2. März 2036, ein bis 2040
@@ -227,17 +250,22 @@ laufendes bleibt. -/
 theorem ruhezeit_haelt :
     aufrechtBis ⟨2030, 1, 1⟩ ⟨2026, 3, 2⟩ 10 = some ⟨2036, 3, 2⟩ ∧
     aufrechtBis ⟨2040, 1, 1⟩ ⟨2026, 3, 2⟩ 10 = some ⟨2040, 1, 1⟩ ∧
-    verlaengerungPflicht ⟨2026, 1, 1⟩ true true = some true ∧ verlaengerungPflicht ⟨2026, 1, 1⟩ true false = some false ∧
-    verlaengerungPflicht ⟨2026, 1, 1⟩ false true = some false := by decide
+    verlaengerungPflicht ⟨2026, 1, 1⟩ true true true false = some true ∧
+    verlaengerungPflicht ⟨2026, 1, 1⟩ true true false false = some false ∧
+    verlaengerungPflicht ⟨2026, 1, 1⟩ true false true false = some false ∧
+    verlaengerungPflicht ⟨2026, 1, 1⟩ false true true false = some false ∧
+    verlaengerungPflicht ⟨2026, 1, 1⟩ false false false true = some true := by decide
 
 /-- Nachfolge, Mitteilung, Entfernung, Eigentum der Gemeinde und Gebühr an den Grenzen. -/
 theorem erloeschen_und_gebuehr :
     uebergangNachTod ⟨2026, 1, 1⟩ true = some .anordnung ∧ uebergangNachTod ⟨2026, 1, 1⟩ false = some .gesetzlicheErben ∧
     mitteilungRechtzeitig ⟨2026, 6, 30⟩ ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = some .ja ∧
     mitteilungRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = some .nein ∧
-    gemeindeDarfEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false = some .ja ∧
-    gemeindeDarfEntfernen ⟨2027, 3, 31⟩ ⟨2026, 12, 31⟩ false = some .nein ∧
-    gemeindeDarfEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ true = some .nein ∧
+    berechtigterMussEntfernen ⟨2027, 4, 1⟩ false = some true ∧ berechtigterMussEntfernen ⟨2027, 4, 1⟩ true = some false ∧
+    gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false false = some .ja ∧
+    gemeindeMussEntfernen ⟨2027, 3, 31⟩ ⟨2026, 12, 31⟩ false false = some .nein ∧
+    gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ true false = some .nein ∧
+    gemeindeMussEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false true = some .nein ∧
     eigentumDerGemeinde ⟨2027, 5, 2⟩ ⟨2027, 4, 1⟩ false = some .offen ∧
     eigentumDerGemeinde ⟨2027, 5, 4⟩ ⟨2027, 4, 1⟩ false = some .ja ∧
     eigentumDerGemeinde ⟨2027, 5, 1⟩ ⟨2027, 4, 1⟩ false = some .nein ∧
@@ -261,5 +289,10 @@ theorem auflassung_faelle :
 theorem altrecht_erloschen :
     altrechtErloschen ⟨2000, 1, 1⟩ false false = some true ∧ altrechtErloschen ⟨1999, 12, 31⟩ false false = none ∧
     altrechtErloschen ⟨2026, 1, 1⟩ true false = none ∧ altrechtErloschen ⟨2026, 1, 1⟩ false true = none := by decide
+
+/-- Die §§ 38 und 40 gelten schon vor 2009. -/
+example : verlaengerungPflicht ⟨1980, 1, 1⟩ true true true false = some true ∧
+    berechtigterMussEntfernen ⟨1980, 1, 1⟩ false = some true ∧
+    gemeindeMussEntfernen ⟨1980, 5, 1⟩ ⟨1980, 1, 1⟩ false false = some .ja := by decide +kernel
 
 end AustrianLawLean.VbgBestG.Grab

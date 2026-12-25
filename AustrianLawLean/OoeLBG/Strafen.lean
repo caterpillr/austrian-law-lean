@@ -99,7 +99,7 @@ theorem versuch_faelle :
     strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, true, true, false, false⟩ = some .nichtErfasst := by decide
 
 /-- Fälle: jede der drei Tatvarianten, die Grenze des Inkrafttretens, die Verdrängung. -/
-theorem straf_faelle :
+theorem straf_faelle_ooe :
     strafbarkeit ⟨2024, 4, 19⟩ ⟨false, true, false, false, false, false, false, false, false⟩ = some (.uebertretung 300000) ∧
     strafbarkeit ⟨2024, 4, 18⟩ ⟨false, true, false, false, false, false, false, false, false⟩ = none ∧
     strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, true, false, false, false⟩ = some (.uebertretung 300000) ∧

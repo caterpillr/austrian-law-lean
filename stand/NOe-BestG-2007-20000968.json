@@ -151,6 +151,21 @@
       "historisch": [
         "LNO40014753"
       ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40014737",
+      "hash": "sha256:2db7746fc3540ef3b69bb7dd3a1a8d9331c658f1ddfb2245a6ba112838b0a273",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grab.lean"
+      ],
+      "notiz": "Abs 3: Verlängerung der Mindestruhefrist in der Friedhofsordnung"
     }
   ]
 }

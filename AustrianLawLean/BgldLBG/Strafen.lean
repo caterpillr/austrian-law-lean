@@ -28,6 +28,12 @@ zählen.
 * Der Höchstbetrag ist der Strafrahmen, nicht die verhängte Strafe; die Strafbemessung (§ 19 VStG), die Verjährung (§ 31
   VStG) und Ausnahmen wie § 33a VStG sind nicht modelliert.
 
+## Rechtsprechung
+
+* **LVwG Burgenland, 2. 7. 2026, E 202/15/2026.001/008** (ECLI:AT:LVWGBU:2026:E.202.15.2026.001.008): § 41 in Verbindung mit
+  § 33 Abs 5 Z 4. Adressat ist nur, wer die gewerblichen Arbeiten durchführt; wer sie bloß beauftragt, begeht diese Übertretung
+  nicht. Das Verfahren wurde eingestellt, die Revision für unzulässig erklärt. Ob eine Handlung zuwiderläuft, ist Eingabe.
+
 ## Nicht modelliert
 
 * Verschulden und Zurechnungsfähigkeit (§§ 3 bis 6 VStG): `uebertretung` setzt voraus, dass beides vorliegt und kein
@@ -35,7 +41,7 @@ zählen.
 * § 41 Abs 3 (Herstellung des gesetzmäßigen Zustands), Verfall, Verjährung, Strafbemessung.
 -/
 
--- Modultabelle: § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor`, `versuch_strafbar`
+-- Modultabelle: § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar`
 
 namespace AustrianLawLean.BgldLBG.Strafen
 
@@ -77,7 +83,7 @@ def ersatzfreiheitsstrafeZulaessig (tattag : Datum) (tage : Nat) : Option Bool :
   abInKraft tattag (decide (tage ≤ 14))
 
 /-- Ein von einem Gericht zu ahndender Sachverhalt ist nie eine Verwaltungsübertretung nach § 41. -/
-theorem gericht_geht_vor (d : Datum) (t : Tat) (h : t.gerichtlich = true) (n : Nat) :
+theorem gericht_geht_vor_bgld (d : Datum) (t : Tat) (h : t.gerichtlich = true) (n : Nat) :
     strafbarkeit d t ≠ some (.uebertretung n) := by
   unfold strafbarkeit abInKraft
   rw [h]
@@ -85,7 +91,7 @@ theorem gericht_geht_vor (d : Datum) (t : Tat) (h : t.gerichtlich = true) (n : N
 
 /-- Anwendung: eine Störung der Totenruhe, die auch vor Gericht gehört. -/
 example : strafbarkeit ⟨2026, 1, 1⟩ ⟨true, true, false, true, false, true⟩ ≠ some (.uebertretung 100000) :=
-  gericht_geht_vor _ _ rfl _
+  gericht_geht_vor_bgld _ _ rfl _
 
 /-- Der vorsätzliche Versuch ohne Rücktritt wird wie die Vollendung behandelt (§ 41 Abs 2, § 8 VStG). -/
 theorem versuch_strafbar (d : Datum) (t : Tat) (hv : t.vorsatz = true) (hr : t.ruecktritt = false) :
@@ -98,7 +104,7 @@ example : strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, true, true, false, false
   versuch_strafbar _ ⟨true, false, false, true, false, false⟩ rfl rfl
 
 /-- Anwendung: Pietätsverletzung allein reicht; ohne beides nicht; vor 2019 keine Antwort; 14 Tage ja, 15 nein. -/
-theorem straf_faelle :
+theorem straf_faelle_bgld :
     strafbarkeit ⟨2026, 1, 1⟩ ⟨false, true, false, false, false, false⟩ = some (.uebertretung 100000) ∧
     strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, true, true, false, false⟩ = some (.uebertretung 100000) ∧
     strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, true, false, false, false⟩ = some .nichtErfasst ∧

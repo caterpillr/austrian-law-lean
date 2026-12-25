@@ -176,6 +176,21 @@
       "historisch": [
         "LSB40002484"
       ]
+    },
+    {
+      "kurz": "Sbg-LBG-1986",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB12009302",
+      "hash": "sha256:f9ec52a015e484674420196ec35e598a9708215d593914df87485e0842a7febf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Grab.lean"
+      ],
+      "notiz": "Abs 1 und 2: gemeindliche Anlagen, Schließung und Auflassung"
     }
   ]
 }
