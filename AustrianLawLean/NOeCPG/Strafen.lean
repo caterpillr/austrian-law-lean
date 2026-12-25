@@ -1,0 +1,192 @@
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.VStG.Verjaehrung
+
+/-!
+# NÖ Campingplatzgesetz 1999: Instandhaltung, Beseitigungsauftrag, Verwaltungsübertretungen, Altbestand (§§ 10, 11, 12 Abs 1 NÖ CPG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Niederösterreich, Fassung vom 25. Dezember 2026, CC BY 4.0 (Gesetzesnummer `20000657`). Dokumentnummern:
+§ 10 `LNO40005920`, § 11 `LNO40005921` (beide seit 1. Jänner 2015), § 12 `LNO40082296`.
+
+Zitate:
+* **§ 10 Abs 1:** „Der Betreiber hat dafür zu sorgen, daß der Campingplatz in einem der Anzeige und den Bestimmungen dieses Gesetzes
+  entsprechenden Zustand erhalten wird.“
+* **§ 10 Abs 4 Satz 1:** „Den Organen der Behörde und den beauftragten Sachverständigen ist der Zutritt zu allen Teilen des
+  Campingplatzes während der Betriebszeiten zu gestatten.“
+* **§ 11 Abs 2:** „Übertretungen nach Abs. 1 sind von der Bezirksverwaltungsbehörde mit einer Geldstrafe von € 220,– bis zu € 7.300,–,
+  zugleich für den Fall ihrer Uneinbringlichkeit mit einer Ersatzfreiheitsstrafe bis zu 2 Wochen zu bestrafen.“
+* **§ 12 Abs 1:** „sind innerhalb von 10 Jahren nach Inkrafttreten dieses Gesetzes an diese Bestimmungen anzupassen.“
+* **§ 12 Abs 2:** „Wird der Verpflichtung nach Abs. 1 nicht entsprochen, gilt § 10 sinngemäß.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+§§ 10 und 11 gelten in der gelesenen Fassung seit 1. Jänner 2015; für frühere Taten sagt das Modell nichts. Für die Verjährung gilt
+§ 31 Abs 1 VStG mit einer Jahresfrist seit 1. Juli 2013. Der Tag des Inkrafttretens des Gesetzes (§ 13: Monatserster nach der
+Kundmachung) ist in den gelesenen Texten nicht genannt und darum eine Eingabe (`anpassungsfristEnde`).
+
+## Rechtsprechung
+
+Keine Entscheidung zu §§ 10 bis 12 NÖ CPG gefunden. Abgefragt am 25. Dezember 2026 im RIS: VwGH, Norm und Suchworte ‚CampingplatzG NÖ
+1999‘ (0 Treffer); Landesverwaltungsgerichte, Suchworte ‚NÖ Campingplatzgesetz‘ (7 Treffer, keine zum Campingplatzgesetz).
+
+## Befunde
+
+* **Ein unzulässiger Schwarzbau ist wegzuräumen, ohne auf eine Anzeige zu warten (`unzulaessig_reicht`):** § 10 Abs 3 Z 1 lit a und b
+  sind Alternativen.
+* **Nach der Betriebseinstellung ein Jahr (`einstellung_jahr`):** Erst wenn der Betreiber die Herstellung nicht innerhalb eines Jahres
+  ausführt, ist sie anzuordnen.
+* **Mindeststrafe 220 Euro (`strafrahmen_grenzen`):** Anders als in Kärnten gibt es eine Untergrenze und eine Ersatzfreiheitsstrafe.
+* **Verjährung nach einem Jahr ohne Verfolgungshandlung (`verjaehrung_beispiele`).**
+
+**Annahmen (Lesarten):** (1) Ein Jahr nach der Einstellung endet am gleichen Tag (`Datum.plusJahre`); am Tag selbst läuft die Frist noch.
+(2) Die Entscheidung, ob ein Platz unzulässig ist, ist eine Wertung. (3) Der Betrieb ohne Feststellung ist ein fortgesetztes Verhalten;
+die Verjährung beginnt mit seinem Ende (Eingabe `beendet`).
+
+## Nicht modelliert
+
+§ 10 Abs 2 Satz 2 (Sachverständige, Untersuchungen, Gutachten: Ermessen); die Überprüfung selbst; die Bemessung (§ 19 VStG), Kumulation
+(§ 22 VStG) und Tilgung; § 13 (Außerkrafttreten des Camping- und Jugendlagerplatzgesetzes).
+-/
+
+-- Modultabelle: §§ 10, 11, 12 Abs 1 NÖ CPG | `unzulaessig_reicht`, `einstellung_jahr`, `strafrahmen_grenzen`, `anpassung_frist`, `verjaehrung_beispiele`
+
+namespace AustrianLawLean.NOeCPG.Strafen
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
+
+/-! ## Instandhaltung und Auftrag (§ 10 Abs 1 und 2) -/
+
+/-- § 10 Abs 2: Hat die Behörde (nach Überprüfung) die Herstellung zu verfügen? Ja, wenn der Betreiber den Zustand nicht erhält. -/
+def instandhaltungsauftrag (zustandEntspricht : Wertung) : Wertung := zustandEntspricht.nicht
+
+theorem instandhaltung_faelle :
+    instandhaltungsauftrag .nein = .ja ∧ instandhaltungsauftrag .ja = .nein ∧ instandhaltungsauftrag .offen = .offen := by
+  decide
+
+/-! ## Beseitigungsauftrag (§ 10 Abs 3) -/
+
+/-- § 10 Abs 3 Z 1: ein ohne Anzeige errichteter oder erweiterter Platz. -/
+structure Schwarzbau where
+  /-- ohne Anzeige errichtet oder erweitert. -/
+  ohneAnzeige : Bool
+  /-- der Platz ist unzulässig (lit a). -/
+  unzulaessig : Wertung := .offen
+  /-- die Behörde hat eine Frist zur Anzeige bestimmt und sie ist ohne Anzeige abgelaufen (lit b). -/
+  fristVersaeumt : Bool
+
+/-- § 10 Abs 3 Z 1: Ist die Herstellung des früheren Zustandes anzuordnen? -/
+def beseitigungZ1 (s : Schwarzbau) : Wertung :=
+  (Wertung.ofBool s.ohneAnzeige).und (s.unzulaessig.oder (Wertung.ofBool s.fristVersaeumt))
+
+/-- Lit a genügt allein. -/
+theorem unzulaessig_reicht (s : Schwarzbau) (h : s.ohneAnzeige = true) (u : s.unzulaessig = .ja) :
+    beseitigungZ1 s = .ja := by
+  unfold beseitigungZ1
+  rw [h, u]
+  cases s.fristVersaeumt <;> decide
+
+example : beseitigungZ1 { ohneAnzeige := true, unzulaessig := .ja, fristVersaeumt := false } = .ja :=
+  unzulaessig_reicht _ rfl rfl
+
+theorem z1_faelle :
+    beseitigungZ1 { ohneAnzeige := true, unzulaessig := .nein, fristVersaeumt := true } = .ja ∧
+      beseitigungZ1 { ohneAnzeige := true, unzulaessig := .nein, fristVersaeumt := false } = .nein ∧
+      beseitigungZ1 { ohneAnzeige := true, fristVersaeumt := false } = .offen ∧
+      beseitigungZ1 { ohneAnzeige := false, unzulaessig := .ja, fristVersaeumt := true } = .nein := by
+  decide
+
+/-- § 10 Abs 3 Z 2: Ist nach dauernder Einstellung des Betriebs die Herstellung anzuordnen? Erst nach Ablauf eines Jahres ab der
+    Einstellung, wenn der Betreiber sie nicht ausgeführt hat. -/
+def beseitigungZ2 (einstellung stichtag : Datum) (hergestellt : Bool) : Bool :=
+  !hergestellt && Datum.lt (Datum.plusJahre einstellung 1) stichtag
+
+theorem einstellung_jahr :
+    beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2027, 3, 4⟩ false = false ∧ beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2027, 3, 5⟩ false = true ∧
+      beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2028, 1, 1⟩ true = false := by
+  decide +kernel
+
+/-! ## Verwaltungsübertretungen (§ 11) -/
+
+/-- § 11 Abs 1 Z 1 bis 4. -/
+inductive Tat where
+  /-- Z 1: ohne Anzeige oder trotz Untersagung errichtet oder erweitert (§ 3) -/
+  | errichtetOhneAnzeige (angezeigt untersagt : Bool)
+  /-- Z 2: vor Feststellung nach § 4 betrieben -/
+  | betriebVorFeststellung
+  /-- Z 3: Auftrag nach § 10 Abs 2 oder 3 nicht befolgt -/
+  | auftragNichtBefolgt
+  /-- Z 4: Zutritt nicht ermöglicht oder Auskunft nicht erteilt (§ 10 Abs 4) -/
+  | zutrittOderAuskunftVerweigert
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 1: Ist die Handlung am Tattag strafbar? `none` vor dem 1. Jänner 2015. -/
+def strafbar (tattag : Datum) (t : Tat) : Option Bool :=
+  if Datum.lt tattag ⟨2015, 1, 1⟩ then none
+  else some <| match t with
+    | .errichtetOhneAnzeige a u => !a || u
+    | _ => true
+
+theorem tat_faelle :
+    strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige false false) = some true ∧
+      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige true true) = some true ∧
+      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige true false) = some false ∧
+      strafbar ⟨2026, 7, 1⟩ .betriebVorFeststellung = some true ∧ strafbar ⟨2026, 7, 1⟩ .auftragNichtBefolgt = some true ∧
+      strafbar ⟨2026, 7, 1⟩ .zutrittOderAuskunftVerweigert = some true ∧ strafbar ⟨2014, 12, 31⟩ .auftragNichtBefolgt = none ∧
+      strafbar ⟨2015, 1, 1⟩ .auftragNichtBefolgt = some true := by
+  decide
+
+/-- § 11 Abs 2: Geldstrafe 220 bis 7.300 Euro, Ersatzfreiheitsstrafe bis zu zwei Wochen (in Tagen). -/
+def strafeZulaessig (euro ersatzTage : Nat) : Bool :=
+  decide (220 ≤ euro) && decide (euro ≤ 7300) && decide (ersatzTage ≤ 14)
+
+theorem strafrahmen_grenzen :
+    strafeZulaessig 220 14 = true ∧ strafeZulaessig 7300 1 = true ∧ strafeZulaessig 219 1 = false ∧
+      strafeZulaessig 7301 1 = false ∧ strafeZulaessig 500 15 = false := by
+  decide
+
+/-- § 31 Abs 1 und 2 VStG für eine Tat nach § 11; `none` für Taten vor dem 1. Jänner 2015. -/
+def verjaehrung (beendet : Datum) (verfolgungshandlungen : List Nat) (nichtEingerechnet erlassen : Nat) :
+    Option VStG.Verjaehrung.Ausgang :=
+  if Datum.lt beendet ⟨2015, 1, 1⟩ then none
+  else some (VStG.Verjaehrung.pruefe (some (argKalender .offen).toKalender) { abgeschlossen := beendet } nichtEingerechnet
+    verfolgungshandlungen erlassen)
+
+theorem verjaehrung_beispiele :
+    verjaehrung ⟨2024, 3, 4⟩ [(Datum.toTag ⟨2025, 3, 4⟩)] 0 (Datum.toTag ⟨2025, 6, 2⟩) = some .nichtVerjaehrt ∧
+      verjaehrung ⟨2024, 3, 4⟩ [] 0 (Datum.toTag ⟨2025, 6, 2⟩) = some .verfolgungsverjaehrt ∧
+      verjaehrung ⟨2024, 3, 4⟩ [(Datum.toTag ⟨2024, 4, 2⟩)] 0 (Datum.toTag ⟨2027, 3, 5⟩) = some .strafbarkeitsverjaehrt ∧
+      verjaehrung ⟨2014, 3, 4⟩ [] 0 0 = none := by
+  decide +kernel
+
+/-! ## Altbestand (§ 12 Abs 1 und 2) -/
+
+/-- § 12 Abs 1: Muss ein nach dem früheren Gesetz errichteter Platz angepasst werden? `entspricht`: diesem Gesetz und dem NÖ
+    Raumordnungsgesetz 1976. -/
+def anpassungspflichtig (nachAltemGesetzErrichtet : Bool) (entspricht : Wertung) : Wertung :=
+  (Wertung.ofBool nachAltemGesetzErrichtet).und entspricht.nicht
+
+theorem anpassung_faelle :
+    anpassungspflichtig true .nein = .ja ∧ anpassungspflichtig true .ja = .nein ∧ anpassungspflichtig false .nein = .nein ∧
+      anpassungspflichtig true .offen = .offen := by
+  decide
+
+/-- § 12 Abs 1: Ende der Anpassungsfrist, zehn Jahre nach dem Inkrafttreten (`inkraft` ist Eingabe). -/
+def anpassungsfristEnde (inkraft : Datum) : Datum := Datum.plusJahre inkraft 10
+
+/-- § 12 Abs 2: Nach Ablauf der Frist ohne Anpassung gilt § 10 sinngemäß. -/
+def paragraf10Sinngemaess (inkraft stichtag : Datum) (angepasst : Bool) : Bool :=
+  !angepasst && Datum.lt (anpassungsfristEnde inkraft) stichtag
+
+theorem anpassung_frist :
+    anpassungsfristEnde ⟨2000, 1, 1⟩ = ⟨2010, 1, 1⟩ ∧
+      paragraf10Sinngemaess ⟨2000, 1, 1⟩ ⟨2010, 1, 1⟩ false = false ∧
+      paragraf10Sinngemaess ⟨2000, 1, 1⟩ ⟨2010, 1, 2⟩ false = true ∧
+      paragraf10Sinngemaess ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true = false := by
+  decide +kernel
+
+end AustrianLawLean.NOeCPG.Strafen
