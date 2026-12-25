@@ -1,10 +1,13 @@
 import AustrianLawLean.GKTG.Tarif
 import AustrianLawLean.GKTG.Amtshandlungen
+import AustrianLawLean.GKTG.Zahlung
+import AustrianLawLean.GKTG.Sonderfaelle
 
 /-!
 # Fragen: Gebühren des Notars als Gerichtskommissär
 
-Beispielfragen an die Module zum Gerichtskommissionstarifgesetz (`GKTG/Tarif.lean`, `GKTG/Amtshandlungen.lean`). Beträge für
+Beispielfragen an die Module zum Gerichtskommissionstarifgesetz (`GKTG/Tarif.lean`, `GKTG/Amtshandlungen.lean`,
+`GKTG/Zahlung.lean`, `GKTG/Sonderfaelle.lean`). Beträge für
 Amtshandlungen, die nach dem 30. April 2023 beendet werden (Verordnung BGBl. II Nr. 133/2023). Umsatzsteuer und Barauslagen
 kommen nach § 10 GKTG dazu und sind in keiner Antwort enthalten. Die Antworten gelten im Modell (siehe Dateikopf der
 Module). Keine Rechtsauskunft. Siehe README.
@@ -31,7 +34,8 @@ open GKTG.Tarif GKTG.Amtshandlungen in
     keine Schulden. Ist das Vermögen schwer belastet und wäre die Gebühr für einen Zahlungspflichtigen eine besondere Härte,
     hat sie das Gericht nach § 6 für ihn auf Antrag oder von amtswegen niedriger festzusetzen, höchstens bis auf die Hälfte (bei mir als einzigem Erben bis auf 697,20 Euro, die
     aufgerundete Hälfte, *wenn* beide Wertungen, schwere Belastung und besondere Härte, zu bejahen sind); ob das zutrifft, sind
-    Wertungen. -/
+    Wertungen. Das gilt für einen volljährigen, nicht schutzberechtigten Erben; für die anderen erlaubt § 11 GKG mehr
+    (`frage_kind_ueberschuldet`). -/
 theorem frage_ueberschuldet :
     gebuehr13 .vo2023 (bemessungsgrundlage ⟨2000000, [], 5000000⟩) = 139430 ∧
     ermaessigung6 139430 .ja .ja = .spielraum ⟨69720, 139430⟩ := by decide
@@ -87,5 +91,50 @@ theorem frage_hoechstgebuehr (b : Nat) : gebuehr13 .vo2023 b ≤ 3027520 := by
   rw [gebuehr13_ab_obergrenze .vo2023 (Nat.le_max_right b obergrenze13)] at h
   have : gebuehr13 .vo2023 obergrenze13 = 3027520 := by decide
   omega
+
+open GKTG.Zahlung GKTG.Amtshandlungen in
+/-- **Frage:** Mein Kind ist Alleinerbe einer überschuldeten Verlassenschaft, und die Gebühr wäre eine besondere Härte. Muss es
+    mindestens die Hälfte der Gebühr zahlen? **Antwort:** Nein. Für minderjährige und sonst schutzberechtigte Erben oder
+    Pflichtteilsberechtigte darf das Gericht nach § 11 Abs 1 Z 1 GKG auch ganz von der Zahlung absehen; § 24 Abs 3 GKTG lässt
+    das neben § 6 GKTG stehen. Vorausgesetzt ist, dass die schwere Belastung und die besondere Härte bejaht werden; wie viel das
+    Gericht festsetzt, ist offen. -/
+theorem frage_kind_ueberschuldet :
+    spielraumPerson ⟨2026, 3, 2⟩ 139430 .ja true ⟨.ja, true⟩ = some (.spielraum ⟨0, 139430⟩) := by decide
+
+open GKTG.Zahlung in
+/-- **Frage:** Meine Schwester bekommt wegen besonderer Härte die Hälfte ihres Anteils erlassen. Zahle ich dann trotzdem die
+    ganze Gebühr? **Antwort:** Offen. § 6 Abs 2 Z 2 GKTG lässt die nicht Begünstigten „für die gesamte Gebühr“ haften. Als volle
+    tarifmäßige Gebühr gelesen, haften Sie bei einer Gebühr von 1 000 Euro für 1 000 Euro; als Summe der festgesetzten Beträge
+    gelesen, für 750 Euro (beides **Lesarten**, Anteile je die Hälfte). -/
+theorem frage_haftung_geschwister :
+    haftungUebrige 100000 (anteil 100000 1 2) 25000 = ⟨75000, 100000⟩ := by decide
+
+open GKTG.Sonderfaelle in
+/-- **Frage:** Der Notar hat die Verlassenschaft bearbeitet, aber eine Liegenschaft vergessen, und das war sein Fehler. Kommen
+    für die Nachtragsabhandlung Kosten über die Gebühr hinaus dazu, die bei richtigem Vorgehen angefallen wäre? **Antwort:** Nein,
+    jedenfalls nach dem LG Eisenstadt (RES0000064, Landesgericht): Dem Erben dürfen daraus keine Mehrkosten entstehen. Das Modell
+    begrenzt die Nachtragsgebühr auf die Differenz der Gebühren nach § 13 (**Lesart**). -/
+theorem frage_vergessene_liegenschaft (alt neu : Nat) :
+    GKTG.Tarif.gebuehr13 .vo2023 alt + deckelNachtrag .vo2023 alt neu = GKTG.Tarif.gebuehr13 .vo2023 (alt + neu) :=
+  verschuldeter_nachtrag_deckelt .vo2023 alt neu
+
+open GKTG.Sonderfaelle in
+/-- **Frage:** Der Notar ist mit dem Inventar nicht fertig geworden, ohne Verschulden. Bekommt er dann nichts? **Antwort:** Nein.
+    § 8 Abs 1 GKTG gibt ihm eine seiner Tätigkeit und dem Wert entsprechende Gebühr; wie hoch sie ist, sagt das Gesetz nicht
+    (Tätigkeit im Jahr 2026). -/
+theorem frage_unvollendet :
+    paragraph8 ⟨2026, 3, 2⟩ true .unvollendet .nein = some .entsprechend := by decide
+
+open GKTG.Sonderfaelle in
+/-- **Frage:** Der Gerichtskommissär hat die Liegenschaften von anderen Notaren im Rechtshilfeweg schätzen lassen, ihre Werte
+    machen genau ein Drittel der Masse aus. Wird seine Gebühr gekürzt? **Antwort:** Nein. § 20 GKTG kürzt erst bei „mehr als ein
+    Drittel“ (Tätigkeit seit 2008). -/
+theorem frage_rechtshilfe_drittel :
+    paragraph20 ⟨2026, 3, 2⟩ 397420 30000000 10000000 60000 = some 397420 := by decide
+
+open GKTG.Sonderfaelle in
+/-- **Frage:** Eine Amtshandlung wurde am 31. März 1971 beendet, die Gebühr war damals noch nicht bestimmt. Gilt dafür schon das
+    GKTG? **Antwort:** Nein, nach § 25 Abs 2 GKTG gilt der Tarif der Verordnung von 1947. -/
+theorem frage_uebergang_1971 : recht25 ⟨1971, 3, 31⟩ false = .verordnung1947 := by decide
 
 end AustrianLawLean.Fragen.Notargebuehren

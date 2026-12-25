@@ -110,8 +110,8 @@ Zitate:
   nicht mehr durch das Gesetz gedeckt.« Satz: `differenzmethode_beide_richtungen`.
 * **LG Eisenstadt 21. 1. 2005, 13 R 7/05k** (RES0000064, `ECLI:AT:LG00309:2005:RES0000064`; Landesgericht): »Ist dem
   Gerichtskommissär vorzuwerfen, dass eine Liegenschaft in der ursprünglichen Verlassenschaftsabhandlung nicht einbezogen
-  wurde, dürfen dem Erben daraus keine Mehrkosten betreffend den Gebührenanspruch des Gerichtskommissärs entstehen.« Nicht
-  modelliert (siehe unten); die Fragen zur Nachtragsabhandlung nehmen an, dass den Notar kein Verschulden trifft.
+  wurde, dürfen dem Erben daraus keine Mehrkosten betreffend den Gebührenanspruch des Gerichtskommissärs entstehen.« In
+  diesem Modul nicht modelliert (Deckel: `GKTG/Sonderfaelle.lean`); die Fragen zur Nachtragsabhandlung nehmen an, dass den Notar kein Verschulden trifft.
 * Abgefragt (OGD-Schnittstelle des RIS, 12. 12. 2026): Justiz, Normen GKTG § 3, § 5, § 6, § 19 und Suchwort ‚GKTG‘
   (12 Rechtssätze, alle gelesen). Zu § 5 und § 19 fand sich nichts; RES0000086 (LG Eisenstadt, § 6: »Die Gebühren des
   Gerichtskommissärs fallen nicht unter § 64 Abs. 1 ZPO.«) betrifft die Verfahrenshilfe und ist nicht modelliert.
@@ -133,7 +133,8 @@ Zitate:
   und gleich hohen Schulden ergeben genau 69,995 Euro, also Z 1, nicht Z 2 (`bemessung_summe_beispiel`); aufgerundet je Unternehmen
   läge die Grundlage bei 70,01 Euro (`bemessungsgrundlage_hoechstens_einzeln`: nie niedriger als die jetzige, und `bemessungsgrundlage_einzeln_abstand`: höchstens drei Viertel Cent je Unternehmen mehr; bei höchstens einem Unternehmen gibt es keinen Unterschied, `bemessungsgrundlage_hoechstens_ein_unternehmen`). Die Bemessungsgrundlage
   des ganzen Verfahrens nach § 13 mindert nur dieser Unternehmensabzug; beim Betrag entlastet § 6 (besondere Härte, höchstens
-  auf die Hälfte; Wertung, im Modell offen), und wird die Verlassenschaft an nur einen Gläubiger an Zahlungs statt überlassen,
+  auf die Hälfte; Wertung, im Modell offen; für minderjährige und schutzberechtigte Erben und Pflichtteilsberechtigte erlaubt
+  § 11 GKG bei einer Verlassenschaft mehr, `GKTG/Zahlung.lean`), und wird die Verlassenschaft an nur einen Gläubiger an Zahlungs statt überlassen,
   gilt nach § 18 ein Satz von 30 vH (`ein_glaeubiger_beispiel`). Dass Schulden nicht mindern, ist der Wortlaut
   von § 3 Abs 1 Satz 2, abgebildet in der Definition; `schulden_mindern_nicht` ist kein Rechenergebnis.
 * **Ein Teilakt nach §§ 17, 18 oder 22 allein kostet nie mehr als das ganze Verfahren** (`teilakt_nie_teurer_als_verfahren`):
@@ -164,10 +165,10 @@ Art. XVII § 17 BGBl. I Nr. 111/2007: ‚§§ 3 Abs. 1, 4, 8 Abs. 1, 9, 12 bis 1
 * Wie Gegenstände bewertet werden (Verkehrswert, Liegenschaftsbewertungsgesetz, Inventar oder Vermögenserklärung nach § 12
   Abs 1): Das Modell nimmt die Werte als Eingabe.
 * Die Wertungen des § 5 Abs 1 (ungewöhnlicher Umfang usw.) und des § 6 (besondere Härte) entscheidet das Modell nicht; es
-  liefert nur den Rahmen, in dem das Gericht festsetzt. § 6 Abs 2 (Aufteilung bei mehreren Zahlungspflichtigen) fehlt.
-* § 8 (unvollendete Amtshandlungen), § 9 (Entlohnung nach Notariats- und Rechtsanwaltstarif), § 10 (Barauslagen,
-  Umsatzsteuer: nur als Hinweis), § 12 Abs 3 (Anerbenrecht), § 20 (Rechtshilfe), § 22 Abs 2 Satz 2 (Wert der zu sichernden
-  Verlassenschaft); die §§ 23 bis 26 außer der Rundung.
+  liefert nur den Rahmen, in dem das Gericht festsetzt. § 6 Abs 2 und § 11 GKG stehen in `GKTG/Zahlung.lean`.
+* §§ 8 bis 10, § 12 Abs 3, § 19 Satz 2, § 20 und § 25 stehen in `GKTG/Sonderfaelle.lean`. § 22 Abs 2 Satz 2 (Wert der zu
+  sichernden Verlassenschaft): Der Aufrufer gibt diesen Wert als Bemessungsgrundlage ein. Die §§ 23, 24 und 26 außer der
+  Rundung sind nicht modelliert.
 * Die Bewertung des Hofs selbst (ob die Tätigkeit „hauptsächlich“ solche Liegenschaften betrifft): Eingabe *hof*. Bei einem
   Hof rechnet das Modell die Hundertsätze der §§ 17, 18 und 22, die Grenze des § 19 und die Kürzung des § 14 Abs 3 mit der
   Gebühr nach § 13 Abs 2 und die der §§ 15, 16 und 21 mit der nach § 14 Abs 2 (**Lesart**: „der sich nach § 13 ergebenden
@@ -470,8 +471,8 @@ def erhoehung5 (tarif : Nat) (antrag : Bool) (aussergewoehnlich : Wertung) : Fes
 /-- § 6 Abs 1 GKTG: Bei einem mit Schulden schwer belasteten Vermögen und besonderer Härte (Wertung) „ist“ die Gebühr auf
     Antrag des Zahlungspflichtigen oder von amtswegen in einem niedrigeren Ausmaß festzusetzen, jedoch nicht unter der Hälfte:
     Die Herabsetzung ist dann Pflicht, offen ist nur die Höhe. Die Hälfte nach § 11 auf volle 10 Cent aufgerundet (**Lesart**). *tarif* ist die
-    tarifmäßige Gebühr des Zahlungspflichtigen (§ 6 Abs 1: „der auf ihn entfallenden“; die Aufteilung nach Abs 2 ist nicht
-    modelliert); nach dem Wortlaut ist die Hälfte vom „sonst zu bestimmenden Ausmaß“ zu nehmen, das auch eine Erhöhung nach § 5
+    tarifmäßige Gebühr des Zahlungspflichtigen (§ 6 Abs 1: „der auf ihn entfallenden“; die Aufteilung nach Abs 2 und die
+    weitergehende Ermäßigung für schutzberechtigte Erben nach § 11 GKG stehen in `GKTG/Zahlung.lean`); nach dem Wortlaut ist die Hälfte vom „sonst zu bestimmenden Ausmaß“ zu nehmen, das auch eine Erhöhung nach § 5
     enthalten kann: Die Funktion rechnet nur mit dem nicht erhöhten Tarif (Grenze des Modells). Der Tatbestand hat zwei
     Teile: die schwere Belastung (*schwerBelastet*) und die besondere Härte (*haerte*); steht einer fest nicht vor, gilt der
     Tarif. -/
