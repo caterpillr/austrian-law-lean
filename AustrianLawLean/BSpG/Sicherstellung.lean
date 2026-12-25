@@ -84,8 +84,7 @@ einzelnen Bausparer nur mittelbar.
 * Wie hoch ein vorrangiges Pfandrecht anzusetzen ist (Höchstbetrag, eingetragenes Kapital oder offene Schuld, Nebengebühren): `vorlasten` ist eine Eingabe.
 * Wie viel Vorsorge nach § 8 Abs 1 Satz 3 „geboten“ ist und welche Mittel „verfügbar“ sind: Die Beträge sind Eingaben.
 * Die Prüfung, ob ein Pfandrecht tatsächlich einverleibt ist, die Bewertung des Verkehrswertes und der „Beleihungswert“
-  (§ 3 Abs 2 Z 4); die Eigenmittelgrenze des § 2 Abs 1 Z 2 lit. b, die Regelung des § 8 Abs 3 (Anlageformen
-  der Vorsorge) sowie die Verordnungsermächtigung des § 11 (Höchstbeträge, Großbausparverträge).
+  (§ 3 Abs 2 Z 4); die Eigenmittelgrenze des § 2 Abs 1 Z 2 lit. b und die Anlageformen des § 8 Abs 3 (siehe `BSpG.Geschaeft`) sowie die Verordnungsermächtigung des § 11 (Höchstbeträge, Großbausparverträge).
 * Was „gering“ in Abs 4 Z 2 heißt (die Grenze setzt die FMA durch Verordnung nach § 11 Abs 2 Z 5; hier nicht abgefragt).
 * Rundung bei Prozentwerten: Das Gesetz regelt sie nicht. Die Grenzen (80 vH, 60 vH, 40 vH, 20 vH, 3 vH) vergleicht das Modell
   ganzzahlig ohne Rundung; nur bei der Zuführung von 70 vH (§ 8 Abs 4 Satz 2) liest es „zu 70 vH“ als auf einen Cent genau
@@ -93,7 +92,7 @@ einzelnen Bausparer nur mittelbar.
 * Die Berechnung des „Mehrertrags“ „im Vergleich zu Bauspardarlehen“ (§ 8 Abs 4
   Satz 2) und der „Bilanzstichtag“ in § 8 Abs 4 Satz 3: Mehrertrag, Fonds, Bauspareinlagen und Entnahme sind Eingaben, der Zeitpunkt
   der Messung ist nicht Teil des Modells.
-* Die Rechtsfolgen eines Verstoßes (Aufsichtsmaßnahmen der FMA, Strafbestimmung des § 15).
+* Die Rechtsfolgen eines Verstoßes (Aufsichtsmaßnahmen der FMA; zur Strafbestimmung des § 15 siehe `BSpG.Strafe`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

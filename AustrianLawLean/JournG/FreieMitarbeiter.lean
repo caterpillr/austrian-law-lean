@@ -86,10 +86,8 @@ Abgefragt: `ris.py judikatur "JournG §16"` bei der Justiz (ein Treffer) und bei
   nicht einzurechnen sind (dann zählt die Postaufgabe) oder das Einlangen beim Bundesministerium zählt, entscheidet das Modul nicht.
   Wer nur das Einlangen kennt und eine frühere Postaufgabe nicht ausschließen kann, darf aus `nein` nicht auf Verspätung schließen.
 
-* Die Gesamtverträge selbst (§ 17: Inhalt, Kollektivvertragsfähigkeit, Günstigkeit), ihr Geltungsbereich (§ 18), ihre Nachwirkung
-  (§ 23) und die Kosten der Kundmachung; ob eine Berufsvereinigung die Fähigkeit zum Abschluss hat.
-* Das Erlöschen bei Verlust der Kollektivvertragsfähigkeit (§ 22 Abs 3), bei Abschluss eines anderen Gesamtvertrags (Abs 4) und die
-  Kundmachung des Erlöschens (Abs 5, 6); Schriftform und eingeschriebener Brief der Kündigung (§ 22 Abs 1 Satz 2).
+* Abschluss, Geltungsbereich, Erlöschen (§ 22 Abs 3 bis 5) und Nachwirkung der Gesamtverträge (§§ 17, 18, 19 Abs 1 und 3, 23): siehe
+  `JournG.Gesamtvertraege`; nicht ihr Inhalt, ob eine Berufsvereinigung die Fähigkeit zum Abschluss hat und § 22 Abs 6; Schriftform und eingeschriebener Brief der Kündigung (§ 22 Abs 1 Satz 2).
 * Ob die Fristen der §§ 20 und 22 Verfahrensfristen nach § 33 Abs 2 AVG sind: Die Voreinstellung rechnet Art 5 EuFrÜb (**Lesart**),
   der Parameter `regel` erlaubt die andere Sicht. Die Jahresfrist und die Kündigungsfrist des § 22 Abs 1 werden nicht verschoben (an ihrem Ende hängt keine Handlung; **Lesart**).
 * § 21 (§ 20 gilt sinngemäß für Abänderungen und Verlängerungen von Gesamtverträgen): Das Modell rechnet die Fristen des § 20 nur für den
