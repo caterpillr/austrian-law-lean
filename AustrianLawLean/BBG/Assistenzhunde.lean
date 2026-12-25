@@ -54,12 +54,15 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §39a"` (Justiz), 0 Treffer.
 
 ## Annahmen
 
+Die seit 19. Juli 2024 verlangte Ausbildung wird auch bei früher beurteilten Hunden verlangt (*Lesart*; § 54 Abs 25 nennt keine
+Übergangsregel).
+
 Ob Hund und Halter „ausgebildet“ sind und das Gutachten „positiv“ ist, sind Eingaben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 39a BBG: Assistenzhunde und Therapiebegleithunde | `therapiehund_kein_assistenzhund`
+-- Modultabelle: § 39a BBG: Assistenzhunde und Therapiebegleithunde | `gremium_nur_beim_assistenzhund`
 
 namespace AustrianLawLean.BBG.Assistenzhunde
 
@@ -82,6 +85,7 @@ def istAssistenzhund : Art → Bool
   | .therapiebegleithund => false
   | _ => true
 
+/-- Entfaltet die Definition. -/
 theorem therapiehund_kein_assistenzhund : istAssistenzhund .therapiebegleithund = false := rfl
 
 example : istAssistenzhund .blindenfuehrhund = true ∧ istAssistenzhund .servicehund = true ∧
@@ -104,11 +108,16 @@ def bezeichnungZulaessig (stichtag : Datum) (art : Art) (n : Nachweis) : Option 
   else some (Wertung.und n.ausbildungHundUndHalter (Wertung.und n.positivBeurteilt
     (Wertung.ofBool (!istAssistenzhund art || n.gremiumMitNutzer))))
 
-/-- § 39a Abs 8 Satz 1: finanzielle Unterstützung aus öffentlichen Mitteln zur Anschaffung, für Assistenzhunde an dieselben
-    Voraussetzungen geknüpft; für den Therapiebegleithund nennt § 39a keine (`nein` aus Abs 8 nicht ableitbar: `offen`).
-    Sie ist Voraussetzung, kein Anspruch. @key p39a/abs8/satz1 -/
+/-- § 39a Abs 8 Satz 1: Ist die Voraussetzung für die finanzielle Unterstützung zur Anschaffung eines Assistenzhundes erfüllt? Für
+    den Therapiebegleithund nein, er ist kein Assistenzhund (Abs 3); über andere Förderungen sagt § 39a nichts. Die Voraussetzung ist
+    kein Anspruch. `none` vor dem 19. 7. 2024. @key p39a/abs8/satz1 -/
 def foerdervoraussetzung (stichtag : Datum) (art : Art) (n : Nachweis) : Option Wertung :=
-  if istAssistenzhund art then bezeichnungZulaessig stichtag art n else some .offen
+  if Datum.lt stichtag ⟨2024, 7, 19⟩ then none
+  else if istAssistenzhund art then bezeichnungZulaessig stichtag art n else some .nein
+
+example : foerdervoraussetzung ⟨2024, 7, 18⟩ .therapiebegleithund ⟨.ja, .ja, true⟩ = none ∧
+    foerdervoraussetzung ⟨2026, 1, 1⟩ .therapiebegleithund ⟨.ja, .ja, true⟩ = some .nein ∧
+    foerdervoraussetzung ⟨2026, 1, 1⟩ .servicehund ⟨.ja, .ja, true⟩ = some .ja := by decide
 
 def muster : Nachweis := ⟨.ja, .ja, false⟩
 
@@ -127,7 +136,7 @@ theorem ohne_ausbildung_nie (a : Art) (p : Wertung) (g : Bool) :
   cases a <;> cases p <;> cases g <;> simp [bezeichnungZulaessig, h, istAssistenzhund, Wertung.und, Wertung.ofBool]
 
 example : bezeichnungZulaessig ⟨2026, 12, 25⟩ .blindenfuehrhund ⟨.ja, .ja, true⟩ = some .ja := by decide
-example : foerdervoraussetzung ⟨2026, 12, 25⟩ .therapiebegleithund muster = some .offen ∧
+example : foerdervoraussetzung ⟨2026, 12, 25⟩ .therapiebegleithund muster = some .nein ∧
     foerdervoraussetzung ⟨2026, 12, 25⟩ .servicehund ⟨.ja, .offen, true⟩ = some .offen ∧
     foerdervoraussetzung ⟨2026, 12, 25⟩ .signalhund ⟨.ja, .nein, true⟩ = some .nein := by decide
 

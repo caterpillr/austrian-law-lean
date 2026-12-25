@@ -22,7 +22,7 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
     **Antwort:** Nein. Nach § 4 Abs 2 BBG gilt der Antrag als beim zuständigen Träger am selben Tag eingebracht. -/
 theorem frage_falscher_traeger : Rehabilitation.giltAls ⟨3, 1, ⟨2026, 2, 2⟩⟩ = (1, ⟨2026, 2, 2⟩) := by decide
 
-/-- **Frage:** Die Krankenkasse gewährt eine Reha-Maßnahme nur nach Ermessen. Kann sie trotzdem die Kosten vor den übrigen
+/-- **Frage:** Der Pensionsversicherungsträger gewährt eine Reha-Maßnahme nur nach Ermessen. Kann sie trotzdem die Kosten vor den übrigen
     Trägern tragen müssen? **Antwort:** Ja. Nach § 7 Abs 2 steht die Gewährung nach pflichtgemäßem Ermessen dem Rechtsanspruch
     gleich. -/
 theorem frage_ermessen : Rehabilitation.kostentraeger [⟨1, false, false⟩, ⟨2, false, true⟩] = [2] := by decide
@@ -38,21 +38,23 @@ theorem frage_halbe_stunde : Beirat.beschlussfaehig true 49 10 30 = .ja ∧ Beir
   decide
 
 /-- **Frage:** Wird der Behindertenanwalt, dessen fünf Jahre abgelaufen sind, die Geschäfte weiterführen, bis ein Nachfolger
-    bestellt ist? **Antwort:** Nein. Ohne Weiterbestellung endet die Funktion mit Ablauf der Periode (§ 13d Abs 1 Z 1); anders als
-    die Stellvertretung und die Gremien führt er nicht weiter. -/
+    bestellt ist? **Antwort:** Nein. Ohne Weiterbestellung endet die Funktion mit Ablauf der Periode (§ 13d Abs 1 Z 1); anders die
+    Stellvertretung, die weiter vertritt (§ 13e Abs 1). -/
 theorem frage_weiterfuehrung :
     Behindertenanwalt.beendet { Behindertenanwalt.muster with geburt := ⟨1990, 1, 1⟩ } ⟨2029, 10, 2⟩ = some .ja ∧
     Behindertenanwalt.stellvertretungImAmt true false = true := by decide +kernel
 
 /-- **Frage:** Ich bin am 1. Juni 1961 geboren und Behindertenanwalt. Endet meine Funktion schon am 31. Mai 2026? **Antwort:**
-    Offen. Das BBG sagt nicht, ob das 65. Lebensjahr am Vortag oder am Geburtstag vollendet wird; das Ende liegt am 31. Mai oder
-    am 30. Juni 2026. -/
-theorem frage_altersgrenze : Behindertenanwalt.beendet Behindertenanwalt.muster ⟨2026, 6, 30⟩ = some .offen := by decide +kernel
+    Offen. Das BBG sagt nicht, ob das 65. Lebensjahr am Vortag oder am Geburtstag vollendet wird; die Funktion endet mit Ablauf
+    des 31. Mai oder des 30. Juni 2026. -/
+theorem frage_altersgrenze : Behindertenanwalt.beendet Behindertenanwalt.muster ⟨2026, 5, 31⟩ = some .nein ∧
+    Behindertenanwalt.beendet Behindertenanwalt.muster ⟨2026, 6, 1⟩ = some .offen ∧
+    Behindertenanwalt.beendet Behindertenanwalt.muster ⟨2026, 7, 1⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Der Vorsitzende des Monitoringausschusses soll abgewählt werden. Vier der sechs abgegebenen Stimmen sind dafür, der
     Ausschuss hat sieben Mitglieder. Reicht das? **Antwort:** Offen. § 13j Abs 4 sagt nicht, ob zwei Drittel der abgegebenen
     Stimmen oder der Mitglieder gemeint sind: 4 von 6 sind zwei Drittel, 4 von 7 nicht. -/
-theorem frage_abwahl : Monitoring.abgewaehlt 4 6 7 = .offen := by decide
+theorem frage_abwahl : Monitoring.abgewaehlt 4 6 7 = some .offen := by decide
 
 /-- **Frage:** Ein neuer Monitoringausschuss tritt erst ein halbes Jahr nach Ablauf der alten Periode zusammen. Läuft seine
     Periode dann vier Jahre ab dem Zusammentritt? **Antwort:** Nein. Die Zeit der Weiterführung zählt auf die neuen vier Jahre
@@ -68,10 +70,10 @@ theorem frage_anhoerung : Unterstuetzungsfonds.anhoerungNoetig ⟨2026, 12, 25�
 theorem frage_raten : Unterstuetzungsfonds.faelligCent 2 20000 80000 = 100000 := by decide
 
 /-- **Frage:** Mein Hund ist als Therapiebegleithund geprüft. Bekomme ich deshalb die finanzielle Unterstützung für
-    Assistenzhunde? **Antwort:** Offen. § 39a Abs 8 knüpft die Unterstützung an die Bezeichnung „Assistenzhund“, zu der der
-    Therapiebegleithund nach Abs 3 nicht gehört; über eine andere Förderung sagt § 39a nichts. -/
+    Assistenzhunde? **Antwort:** Nein, deshalb nicht. § 39a Abs 8 knüpft die Unterstützung an die Bezeichnung „Assistenzhund“, zu
+    der der Therapiebegleithund nach Abs 3 nicht gehört; über eine andere Förderung sagt § 39a nichts. -/
 theorem frage_therapiehund :
-    Assistenzhunde.foerdervoraussetzung ⟨2026, 12, 25⟩ .therapiebegleithund Assistenzhunde.muster = some .offen ∧
+    Assistenzhunde.foerdervoraussetzung ⟨2026, 12, 25⟩ .therapiebegleithund Assistenzhunde.muster = some .nein ∧
     Assistenzhunde.istAssistenzhund .therapiebegleithund = false := by decide
 
 /-- **Frage:** Ausbildung und Gutachten sind da, aber im Gutachtergremium saß niemand, der selbst einen solchen Hund nutzt. Darf

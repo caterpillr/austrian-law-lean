@@ -85,7 +85,8 @@ Modell `none`.
 * @nicht-modelliert p55/abs4: anhängige Verfahren zu § 41 im Jahr 2010.
 * @nicht-modelliert p55/abs5: Neufestsetzung des Grades nach dem 31. 8. 2013, siehe `BBG.Behindertenpass`.
 * @nicht-modelliert p55/abs6: am 31. 12. 2010 anhängige Verfahren nach § 36.
-* Die Aufgaben nach §§ 8 und 13 BBG.
+* Die Aufgaben nach §§ 8 und 13 BBG; auch die Pflicht der Bundesregierung, den Beirat zu hören (§ 8 Abs 3 Satz 1), und die
+  Einladung zur erstmaligen Sitzung der Kommission binnen sechs Monaten (§ 8 Abs 3 Satz 6).
 
 ## Annahmen
 
@@ -112,10 +113,12 @@ def periodeJahre (stichtag : Datum) : Option Nat :=
   else none
 
 /-- § 9 Abs 4 Satz 1 mit § 55 Abs 7: Jahre einer Periode, die am Tag `beginn` (ab 1. 1. 2020) begann. Lief sie bei Inkrafttreten der
-    Novelle noch (Ende nach vier Jahren nicht vor dem 19. 7. 2024), gilt die neue Länge und die Zeit wird angerechnet (*Lesart*).
+    Novelle noch (Ende nach vier Jahren nach dem 19. 7. 2024), gilt die neue Länge und die Zeit wird angerechnet (*Lesart*). Fällt der
+    vierte Jahrestag genau auf diesen Tag, ist offen, ob sie noch lief (`none`).
     @key p9/abs4/satz1 p55/abs7/satz1 -/
 def periodeEnde (beginn : Datum) : Option Datum :=
   if Datum.lt beginn ⟨2020, 1, 1⟩ then none
+  else if Datum.plusJahre beginn 4 = reform then none
   else if Datum.le reform (Datum.plusJahre beginn 4) then some (Datum.plusJahre beginn 5)
   else some (Datum.plusJahre beginn 4)
 
@@ -181,20 +184,26 @@ def vorschlagRechtzeitig (einladung vorschlag : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einladung 2) vorschlag
 
 /-- § 10 Abs 4: Mitgliederzahl des Beirates, wenn `nichtVorgeschlagen` Mitglieder wegen eines nicht erstatteten Vorschlags fehlen;
-    solange der Vorschlag nicht erstattet ist. Die Kürzung endet mit der Ausübung des Vorschlagsrechts (hier `0`). @key p10/abs4 -/
+    solange der Vorschlag nicht erstattet ist. Die Kürzung endet mit der Ausübung des Vorschlagsrechts (hier `0`). Vorsitz, Anwalt und
+    Monitoringvorsitz hängen an keinem Vorschlag, mehr als die übrigen können also nicht fehlen (`none`). Ob Z 7 bei fehlenden
+    Ministerienvertretern mitschrumpft, entscheidet die Eingabe (*nicht geregelt*). @key p10/abs4 -/
 def mitgliederzahl (stichtag : Datum) (parteien ministerien nichtVorgeschlagen : Nat) : Option Nat :=
-  (sitzeAm stichtag parteien ministerien).map fun s => mitglieder s - nichtVorgeschlagen
+  (sitzeAm stichtag parteien ministerien).bind fun s =>
+    if mitglieder s < nichtVorgeschlagen + 3 then none else some (mitglieder s - nichtVorgeschlagen)
 
 /-- Jedes nicht vorgeschlagene Mitglied mindert die Zahl um eins. -/
-theorem mitgliederzahl_kuerzung (p m n : Nat) (h : n ≤ mitglieder (sitze p m)) :
+theorem mitgliederzahl_kuerzung (p m n : Nat) (h : n + 3 ≤ mitglieder (sitze p m)) :
     (mitgliederzahl ⟨2026, 1, 1⟩ p m n).map (· + n) = some (mitglieder (sitze p m)) := by
   have hs : sitzeAm ⟨2026, 1, 1⟩ p m = some (sitze p m) := by
     have : Datum.lt ⟨2026, 1, 1⟩ reform = false := by decide
     simp [sitzeAm, this]
-  simp [mitgliederzahl, hs]; omega
+  have hn : ¬ mitglieder (sitze p m) < n + 3 := by omega
+  simp [mitgliederzahl, hs, hn]; omega
 
 example : mitgliederzahl ⟨2026, 1, 1⟩ 5 13 6 = some 43 := by decide
+example : mitgliederzahl ⟨2026, 1, 1⟩ 5 13 49 = none := by decide
 example : mitgliederzahl ⟨2024, 1, 1⟩ 5 13 6 = none := by decide
+
 example : vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = .ja := by decide +kernel
 example : vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = .offen := by decide +kernel
 example : vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = .nein := by decide +kernel
