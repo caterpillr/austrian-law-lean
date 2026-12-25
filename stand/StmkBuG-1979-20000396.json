@@ -27,7 +27,8 @@
       "nummer": "3",
       "dokumentnummer": "LST40006518",
       "dateien": [
-        "AustrianLawLean/StmkBuG/Ausschank.lean"
+        "AustrianLawLean/StmkBuG/Ausschank.lean",
+        "AustrianLawLean/StmkBuG/Betrieb.lean"
       ],
       "hash": "sha256:bafb27a4022ce5e6e52f2cc17f54d7c4dab459f15c2243b76fac170ef053e804",
       "hash_art": "norm-text-v1",
@@ -41,11 +42,82 @@
       "nummer": "4",
       "dokumentnummer": "LST40006519",
       "dateien": [
-        "AustrianLawLean/StmkBuG/Ausschank.lean"
+        "AustrianLawLean/StmkBuG/Ausschank.lean",
+        "AustrianLawLean/StmkBuG/Betrieb.lean"
       ],
       "hash": "sha256:1b5da21775bd988921c70b0d72ef87816fd0d9bb3d744e9f0b9a6fa382b1126b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "StmkBuG 1979",
+      "gesetzesnummer": "20000396",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40020218",
+      "hash": "sha256:ed12faf12d8f71ff989b163b8744ef7d08eec6adb25c10cafad69f15f4c6ff53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "StmkBuG 1979",
+      "gesetzesnummer": "20000396",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40006520",
+      "hash": "sha256:9039e23df7e8bd9267dff40468438808113f210a8dcc6f7e40d83ae5929d8d72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "StmkBuG 1979",
+      "gesetzesnummer": "20000396",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40013487",
+      "hash": "sha256:62d793e185ab63d26c59e1ae06a26eb12ebac3278927739cd96a06d00bfe13e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "StmkBuG 1979",
+      "gesetzesnummer": "20000396",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40013488",
+      "hash": "sha256:733041a98e75673a4b64cec6b1f003884b665a766b0beb4c14550b76792d4960",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "StmkBuG 1979",
+      "gesetzesnummer": "20000396",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40020217",
+      "hash": "sha256:021ecd6e46497fe2c2f7fbacbaee2e0935ced013cf15dda9de955389460792f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBuG/Betrieb.lean"
+      ]
     }
   ]
 }
