@@ -1,0 +1,209 @@
+import AustrianLawLean.SbgWFG.Personen
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Salzburger Wohnbauförderungsgesetz 2025: Wohnbeihilfe und erweiterte Wohnbeihilfe (§§ 31 bis 34 SWFG 2025)
+
+Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20001522, geltende Fassung am 25. Dezember 2026. § 31 (`LSB40028972`), § 32
+(`LSB40028973`), § 33 (`LSB40028974`), § 34 (`LSB40028975`), alle in Kraft seit 1. Jänner 2025. Quelle aller Zitate: RIS, CC BY 4.0.
+
+Zitate (wörtlich, Auszüge in „…“):
+* **§ 31 Abs 2 (`LSB40028972`, Auszug):** „Keine Wohnbeihilfe wird in den Fällen des § 25 Abs 2 Z 2 bis 4 gewährt, wobei hinsichtlich der Z 4 bei Überlassung im Rahmen eines „Housing First“ eine einmalige Gewährung bis zur Dauer eines Jahres zulässig ist.“
+* **§ 32 Abs 1 (`LSB40028973`, Auszug):** „Die Wohnbeihilfe wird in Höhe der Differenz des maßgeblichen Wohnungsaufwandes zum zumutbaren Wohnungsaufwand gewährt“, „der auf die förderbare Wohnnutzfläche (§ 11) entfällt“.
+* **§ 32 Abs 2 (`LSB40028973`, Auszug):** „Der maßgebliche Wohnungsaufwand vermindert sich um anderweitige Zuschüsse, die zur Minderung der Belastung durch den Wohnungsaufwand gewährt werden.“
+* **§ 32 Abs 3 (`LSB40028973`, Auszug):** „Der Hundertsatz darf 25 % des Haushaltseinkommens nicht übersteigen.“
+* **§ 32 Abs 4 (`LSB40028973`, Auszug):** Die Landesregierung kann „einen Mindestbetrag festsetzen, bei dessen Unterschreitung keine Auszahlung erfolgt.“
+* **§ 33 Abs 1 (`LSB40028974`, Auszug):** „die Wohnung, ausgenommen die Wohnnutzfläche, der Ausstattungskategorie A (§ 15a MRG) entspricht“.
+* **§ 34 Abs 1 (`LSB40028975`, Auszug):** „Die (erweiterte) Wohnbeihilfe darf jeweils höchstens auf die Dauer von drei Jahren, frühestens ab Beginn des Monats gewährt werden, in dem das Ansuchen gestellt wird und die Hauptwohnsitzmeldung für die betreffende Wohnung vorliegt.“
+  „Die rückwirkende Gewährung einer (erweiterten) Wohnbeihilfe für die Zeit von längstens sechs Monaten vor Antragstellung ist zulässig“.
+* **§ 34 Abs 3 (`LSB40028975`, Auszug):** „Die Einstellung wird mit Beginn des auf die Änderung folgenden Kalendermonats wirksam.“
+* **§ 34 Abs 5 (`LSB40028975`, Auszug):** „unverzüglich, längstens jedoch innerhalb eines Monats nach Bekanntwerden zu melden“.
+* **§ 34 Abs 6 (`LSB40028975`, Auszug):** „innerhalb einer Frist von vier Wochen zu erfolgen.“ „kann Ratenzahlung verteilt auf höchstens drei Jahre gewährt werden.“
+
+Keine Rechtsauskunft. Siehe README.
+
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. Jänner 2025; §§ 31 bis 34 sind seither unverändert. Nach § 50 Abs 1 Z 2 hat für laufende Wohnbeihilfen
+keine neue Berechnung zu erfolgen, und für Zeiträume, die vor 2025 begonnen haben, gilt das S.WFG 2015; § 34 gilt nach § 50 Abs 1
+Z 1 auch für die Auszahlung, Einstellung und Rückzahlung von Altfällen. `hoehe` nimmt den Beginn des Gewährungszeitraums als
+`stichtag` und gibt davor `none`.
+
+## Rechtsprechung
+
+Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen Bestimmungen.
+
+## Befunde
+
+* **Wer die Wohnbeihilfe in voller Höhe erhält, trägt höchstens ein Viertel des Haushaltseinkommens selbst** (`eigenanteil_hoechstens_viertel`):
+  Weil der Hundertsatz 25 % nicht übersteigt, deckt die Beihilfe den maßgeblichen Aufwand bis auf höchstens ein Viertel des
+  Einkommens; ein Mindestbetrag nach Abs 4 kann das nur bei kleinen Beträgen durchbrechen.
+* **Eine Meldefrist von einem Monat endet je nach Regel verschieden** (`meldefrist_samstag`).
+
+## Nicht modelliert
+
+* Die Verordnungen (Hundertsatz, Mindest- und Höchstbeträge, Obergrenze des Mietzinses); § 31 Abs 2 Satz 1 (Subsidiarität gegenüber
+  anderen Ansprüchen) als eigene Prüfung.
+* § 34 Abs 2 (Zahlungsempfänger), Abs 4 (Umstellung mit Ende der Förderdauer), Abs 7 und 8 (Absehen von der Klage, Abschreibung).
+* Die Fristberechnung der Rückzahlung: § 34 Abs 6 nennt keinen Beginn der vier Wochen; `rueckzahlungsEnde` nimmt ihn als Eingabe.
+
+## Lesarten
+
+* **Lesart: ‚auf die förderbare Wohnnutzfläche entfällt‘ ist der Flächenanteil** des Aufwandes (Aufwand mal förderbare durch
+  tatsächliche Fläche, höchstens der ganze Aufwand), ohne Rundungsregel (Cent abgerundet).
+* **Lesart: Die anderen Zuschüsse werden vor der Differenz abgezogen**, und die Differenz ist nie negativ.
+* **Lesart: Die Meldefrist ist eine offene Lesart der Verschiebung** (§ 33 Abs 2 AVG oder Art 5 EuFrÜb).
+-/
+
+-- Modultabelle: §§ 31, 32, 33, 34 SWFG 2025 | `eigenanteil_hoechstens_viertel`, `rueckwirkend_sechs_monate`
+
+namespace AustrianLawLean.SbgWFG.Wohnbeihilfe
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Ende endeAvgOderArt5)
+open AustrianLawLean.SbgWFG.Personen (gilt)
+
+/-- § 31 Abs 2 Satz 2: Die Vermietung nach § 25 Abs 2 Z 2 bis 4. -/
+inductive Ueberlassung where
+  /-- § 25 Abs 2 Z 1: an begünstigte Personen. -/
+  | beguenstigt
+  /-- § 25 Abs 2 Z 2: zur Weitergabe an Dienstnehmer. -/
+  | weitergabeDienstnehmer
+  /-- § 25 Abs 2 Z 3: an Dienstnehmer des Förderungswerbers. -/
+  | dienstnehmer
+  /-- § 25 Abs 2 Z 4: Überlassung über eine gemeinnützige Betreuungsorganisation; `housingFirst` sagt, ob im Rahmen „Housing First“. -/
+  | betreuung (housingFirst : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 2 Satz 2: Ist Wohnbeihilfe für diese Überlassung möglich? Bei Housing First einmalig bis zu einem Jahr
+    (`monate`, bisher gewährte `schonGewaehrt`). -/
+def wohnbeihilfeMoeglich : Ueberlassung → Bool → Nat → Bool
+  | .beguenstigt, _, _ => true
+  | .betreuung true, schonGewaehrt, monate => !schonGewaehrt && decide (monate ≤ 12)
+  | _, _, _ => false
+
+/-- § 32 Abs 1: der auf die förderbare Fläche entfallende Aufwand. -/
+def massgeblich (aufwandCent flaecheM2 foerderbarM2 : Nat) : Nat :=
+  if flaecheM2 ≤ foerderbarM2 then aufwandCent else aufwandCent * foerderbarM2 / flaecheM2
+
+/-- § 32 Abs 3: der zumutbare Wohnungsaufwand: `satz` Prozent des Haushaltseinkommens, höchstens 25. Ein höherer Satz ist
+    kein zulässiger Verordnungswert (`none`). -/
+def zumutbar (einkommenCent satz : Nat) : Option Nat :=
+  if 25 < satz then none else some (einkommenCent * satz / 100)
+
+/-- § 32 Abs 1, 2 und 4: die Wohnbeihilfe in Cent. `zuschuesse` sind andere Zuschüsse, `mindestbetrag` der Mindestbetrag der
+    Verordnung (`none`: keiner festgesetzt). Vor 2025 oder bei einem Satz über 25 gibt es keine Aussage. -/
+def hoehe (stichtag : Datum) (aufwandCent flaecheM2 foerderbarM2 zuschuesse einkommenCent satz : Nat)
+    (mindestbetrag : Option Nat) : Option Nat :=
+  if !gilt stichtag then none
+  else (zumutbar einkommenCent satz).map fun z =>
+    let d := massgeblich aufwandCent flaecheM2 foerderbarM2 - zuschuesse - z
+    if mindestbetrag.any (fun m => decide (d < m)) then 0 else d
+
+/-- § 33 Abs 1 Z 1 bis 4: die Voraussetzungen der erweiterten Wohnbeihilfe. `mietvertrag25` ist der Fall des § 25 Abs 2
+    letzter Satz (Vermietung an Nahestehende). -/
+def erweiterteVoraussetzungen (kategorieA hauptwohnsitz schriftlicherVertrag nahestehend25 aufgeschluesselt : Bool)
+    (mietzinsInObergrenze : Wertung) : Wertung :=
+  if !kategorieA || !hauptwohnsitz || !schriftlicherVertrag || nahestehend25 || !aufgeschluesselt then .nein
+  else mietzinsInObergrenze
+
+/-! ### Zeiträume (§ 34) -/
+
+/-- § 34 Abs 1: Frühester Beginn ist der Erste des Monats, in dem beides vorliegt (Ansuchen und Hauptwohnsitzmeldung). -/
+def fruehesterBeginn (ansuchen meldung : Datum) : Datum :=
+  let spaeter := if Datum.lt ansuchen meldung then meldung else ansuchen
+  ⟨spaeter.jahr, spaeter.monat, 1⟩
+
+/-- § 34 Abs 1 Satz 2: Rückwirkung bis zu sechs Monate vor der Antragstellung, wenn glaubhaft gemacht wird, dass ein
+    unvorhergesehenes oder unabwendbares Ereignis ohne Verschulden hinderte. `monate` sind die begehrten Monate vor dem Antrag. -/
+def rueckwirkendZulaessig (monate : Nat) (glaubhaft : Wertung) : Wertung :=
+  if monate = 0 then .ja else if 6 < monate then .nein else glaubhaft
+
+/-- § 34 Abs 1: Höchstdauer je Gewährung: drei Jahre. -/
+def dauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 36)
+
+/-- § 34 Abs 3: Einstellung mit Beginn des auf die Änderung folgenden Kalendermonats. -/
+def einstellungAb (aenderung : Datum) : Datum :=
+  let n := aenderung.plusMonate 1
+  ⟨n.jahr, n.monat, 1⟩
+
+/-- § 34 Abs 5: Ende der Meldefrist von einem Monat nach Bekanntwerden; ob Sa, So oder Feiertag verschieben, ist offen. -/
+def meldefristEnde (bekannt : Datum) : Ende := endeAvgOderArt5 (bekannt.plusMonate 1)
+
+/-- § 34 Abs 6: Ende der Rückzahlungsfrist von vier Wochen; ohne bekannten Beginn keine Aussage. -/
+def rueckzahlungsEnde (beginn : Option Datum) : Option Ende :=
+  beginn.map fun d => endeAvgOderArt5 (d.plusTage 28)
+
+/-- § 34 Abs 6: Raten höchstens auf drei Jahre, wenn die Unmöglichkeit glaubhaft gemacht wird. -/
+def ratenZulaessig (monate : Nat) (glaubhaft : Wertung) : Wertung :=
+  if 36 < monate then .nein else glaubhaft
+
+/-! ## Sätze -/
+
+/-- § 32 Abs 3: Weil der Satz höchstens 25 % ist, deckt eine nicht durch den Mindestbetrag gekürzte Beihilfe den maßgeblichen
+    Aufwand (nach Zuschüssen) bis auf höchstens ein Viertel des Einkommens. -/
+theorem eigenanteil_hoechstens_viertel (a f ff z e s h : Nat) (t : Datum)
+    (hh : hoehe t a f ff z e s none = some h) : massgeblich a f ff - z ≤ h + e * 25 / 100 := by
+  unfold hoehe zumutbar at hh
+  by_cases ht : gilt t = true
+  · by_cases hs : 25 < s
+    · simp [ht, hs] at hh
+    · simp [ht, hs] at hh
+      have : e * s / 100 ≤ e * 25 / 100 :=
+        Nat.div_le_div_right (Nat.mul_le_mul_left e (by omega))
+      omega
+  · simp [ht] at hh
+
+/-- Aufwand 600 €, förderbar 65 von 80 m², 1.500 € Einkommen mit 20 %: 187,50 € Beihilfe. Ein Mindestbetrag von 200 €
+    nimmt sie weg; über 25 % keine Aussage; vor 2025 keine Aussage. -/
+theorem hoehe_beispiele :
+    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 none = some 18750 ∧
+    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 (some 20000) = some 0 ∧
+    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 (some 18750) = some 18750 ∧
+    hoehe ⟨2026, 1, 1⟩ 60000 60 65 5000 150000 20 none = some 25000 ∧
+    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 26 none = none ∧
+    hoehe ⟨2024, 12, 1⟩ 60000 80 65 0 150000 20 none = none := by decide
+
+/-- § 31 Abs 2: Dienstnehmerwohnungen und Betreuung ohne Housing First nie; Housing First einmal bis zwölf Monate. -/
+theorem wohnbeihilfe_ueberlassung :
+    wohnbeihilfeMoeglich .beguenstigt false 36 = true ∧ wohnbeihilfeMoeglich .dienstnehmer false 1 = false ∧
+    wohnbeihilfeMoeglich .weitergabeDienstnehmer false 1 = false ∧
+    wohnbeihilfeMoeglich (.betreuung false) false 6 = false ∧ wohnbeihilfeMoeglich (.betreuung true) false 12 = true ∧
+    wohnbeihilfeMoeglich (.betreuung true) false 13 = false ∧ wohnbeihilfeMoeglich (.betreuung true) true 6 = false := by
+  decide
+
+/-- § 33 Abs 1: Jede der Voraussetzungen wirkt einzeln; die Obergrenze bleibt offen, wenn sie nicht entschieden ist. -/
+theorem erweiterte_je_voraussetzung :
+    erweiterteVoraussetzungen true true true false true .ja = .ja ∧
+    erweiterteVoraussetzungen false true true false true .ja = .nein ∧
+    erweiterteVoraussetzungen true false true false true .ja = .nein ∧
+    erweiterteVoraussetzungen true true false false true .ja = .nein ∧
+    erweiterteVoraussetzungen true true true true true .ja = .nein ∧
+    erweiterteVoraussetzungen true true true false false .ja = .nein ∧
+    erweiterteVoraussetzungen true true true false true .offen = .offen := by decide
+
+/-- § 34 Abs 1: Erster des späteren der beiden Monate; rückwirkend bis sechs Monate nur mit Glaubhaftmachung, sieben nie; höchstens
+    drei Jahre je Gewährung. -/
+theorem rueckwirkend_sechs_monate :
+    fruehesterBeginn ⟨2026, 3, 20⟩ ⟨2026, 3, 5⟩ = ⟨2026, 3, 1⟩ ∧
+    fruehesterBeginn ⟨2026, 3, 20⟩ ⟨2026, 4, 5⟩ = ⟨2026, 4, 1⟩ ∧
+    rueckwirkendZulaessig 0 .nein = .ja ∧ rueckwirkendZulaessig 6 .ja = .ja ∧ rueckwirkendZulaessig 6 .offen = .offen ∧
+    rueckwirkendZulaessig 7 .ja = .nein ∧ dauerZulaessig 36 = true ∧ dauerZulaessig 37 = false := by decide
+
+/-- § 34 Abs 3: Auch eine Änderung am Monatsersten wirkt erst ab dem nächsten Monat. -/
+theorem einstellung_folgemonat :
+    einstellungAb ⟨2026, 3, 1⟩ = ⟨2026, 4, 1⟩ ∧ einstellungAb ⟨2026, 12, 31⟩ = ⟨2027, 1, 1⟩ := by decide
+
+/-- § 34 Abs 5: Bekanntwerden am 3. Mai 2026, ein Monat später ist Mittwoch, 3. Juni 2026: ein Werktag, das Ende steht fest. -/
+theorem meldefrist_werktag : meldefristEnde ⟨2026, 5, 3⟩ = .am (Datum.toTag ⟨2026, 6, 3⟩) := by decide +kernel
+
+/-- § 34 Abs 5: Bekanntwerden am 6. Mai 2026: der rechnerische letzte Tag ist Samstag, 6. Juni; beide Regeln rücken auf Montag, 8. -/
+theorem meldefrist_samstag : meldefristEnde ⟨2026, 5, 6⟩ = .am (Datum.toTag ⟨2026, 6, 8⟩) := by decide +kernel
+
+/-- § 34 Abs 6: Ohne Beginn keine Aussage; Raten bis 36 Monate nach der Glaubhaftmachung, darüber nie. -/
+theorem rueckzahlung_frist_raten :
+    rueckzahlungsEnde none = none ∧ ratenZulaessig 36 .ja = .ja ∧ ratenZulaessig 37 .ja = .nein ∧
+    ratenZulaessig 12 .offen = .offen := by decide
+
+end AustrianLawLean.SbgWFG.Wohnbeihilfe

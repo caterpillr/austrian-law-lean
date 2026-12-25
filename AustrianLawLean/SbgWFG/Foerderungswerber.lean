@@ -52,6 +52,11 @@ Zitate (wörtlich, Auszüge in „…“):
 
 Keine Rechtsauskunft. Siehe README.
 
+## Geltungsbeginn
+
+Seit 1. Jänner 2025 (§ 49 Abs 1). Für früher beantragte Förderungen gilt nach § 50 Abs 1 das S.WFG 2015; `ergebnis` selbst kennt
+kein Datum, `SbgWFG.Vertrag.ergebnisAm` gibt für frühere Ansuchen `none`.
+
 ## Rechtsprechung
 
 Abgefragt (14. 12. 2026): `ris.py judikatur --suchworte "Wohnbauförderungsgesetz 2025 Salzburg" --gericht Lvwg` (0 Treffer)
@@ -82,7 +87,7 @@ Rechtsprechungssatz zu den modellierten Bestimmungen. Ein Treffer aus einer ande
   Voraussetzungen, ist das Ergebnis `nein`.
 * **`ja` heißt nur: die modellierten Voraussetzungen sind erfüllt** (`beispiele_erreichen_alle_ausgaenge`): Die Mindestfremdmittel
   (§ 21 Abs 2 Z 2 lit a) und das Einkommen stehen als Wertungen im Eingang, die Höhe und Art der Förderung (§ 22), die Förderarten
-  Abs 1 Z 2 bis 6 und die Erhöhungen der Nutzfläche nach § 11 Abs 2 und 3 sind nicht modelliert.
+  Abs 1 Z 2 bis 6 sind nicht modelliert; die Flächen nach § 11 Abs 2 und 3 stehen in `SbgWFG.Personen`.
 * **Ohne Staatsbürgerschaft oder Gleichstellung nach § 9 gibt es keine Förderung** (`ohne_staatsbuerger_nein`): Das ist ein
   feststehender Ausschluss (§ 8 Abs 1 Z 1), der die offene Einkommensfrage überlagert (`feststehend schlägt offen`).
 
@@ -93,13 +98,12 @@ Rechtsprechungssatz zu den modellierten Bestimmungen. Ein Treffer aus einer ande
 * § 10 (Wohnbedarf) im Einzelnen und die Wohnraumzahl nach § 10 Abs 2: nicht modelliert.
 * Die Mindestfremdmittel nach § 21 Abs 2 Z 2 lit a (Verordnung der Landesregierung): als Wertung `mindestfremdmittel` eingegeben, nicht berechnet.
 * Die Erstmieter-Regel ist nur als Ausnahme bei der Übergabe (Abs 2 Z 3 lit a) und bei Abs 3 Z 1 als Tatsache modelliert.
-* § 11 Abs 2 (wachsende Familien mit 90 m² zuzüglich 10 m² je weiterem Kind, Alleinerzieher mit 80 m²) und Abs 3 (Erhöhung auf
-  Ansuchen bei Pflegegeld oder Behinderung): nicht modelliert; `wohnnutzflaecheM2` rechnet nur Abs 1 und die Obergrenze Abs 4.
 * § 21 Abs 1 Z 2 bis 6 (Miet-Kauf, Baulandsicherungsmodell, Nachverdichtung, Bauernhäuser, unbebaute Grundstücke) und § 21 Abs 2
   Z 2 (Mindestfremdmittel und Investitionssummen nach Verordnung): nicht modelliert.
 * § 22 (Art und Höhe des Zuschusses, Kaufpreisgrenze nach Verordnung): nicht modelliert.
-* § 14 Abs 1 Z 2 lit b und Abs 2 (Sozialunterstützung), § 15 bis 20 (Nachweis, Grundpfand, Veräußerungsverbot, Rückzahlung):
-  nicht modelliert.
+* § 14 Abs 1 Z 2 lit b und Abs 2 (Sozialunterstützung), §§ 15, 16, 20 (Nachweis, Bankgeheimnis, Baubeginn): nicht modelliert.
+* Die Erhöhungen der Wohnnutzfläche stehen in `SbgWFG.Personen`, Grundpfand, Veräußerungsverbot und Rückzahlung in
+  `SbgWFG.Rueckzahlung`. Der Übergang nach § 50 steht in `SbgWFG.Vertrag` (`ergebnisAm` für ein Ansuchen ab 2025).
 
 ## Lesarten
 
