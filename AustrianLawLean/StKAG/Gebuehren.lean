@@ -6,7 +6,7 @@ import AustrianLawLean.SKAG.Gebuehren
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): § 83 (`LST40001682`, ab 7. Dezember 2012),
-§ 84 (`LST40001683`, ab 7. Dezember 2012), § 85 (`LST40014873`, ab 1. Jänner 2014). Quelle: Rechtsinformationssystem des Bundes
+§ 84 nicht modelliert; § 85 (`LST40014873`, ab 1. Jänner 2014). Quelle: Rechtsinformationssystem des Bundes
 (RIS), CC BY 4.0.
 
 * **§ 83 Abs 2:** „Von zahlungsfähigen Patientinnen/Patienten, die zur Tragung der Kosten verpflichtet sind, kann verlangt werden,
