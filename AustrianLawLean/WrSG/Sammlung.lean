@@ -90,6 +90,9 @@ ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitie
 
 ## Nicht modelliert
 
+Ein Teil der folgenden Punkte (Ausnahmen im Einzelnen, Aufsicht, Strafen, Übergang) ist in `WrSG.Pflichten` ergänzt; was dort
+fehlt, steht in dessen Kopf.
+
 * § 1 Abs 2 letzter Halbsatz (Vorbehalt bundesgesetzlich zu regelnder Angelegenheiten, etwa der Gewerbeordnung): nicht geprüft;
   er steckt in der Tatsache `oeffentlich`. Nach § 1 Abs 3 sind Versand, Zeitungen und elektronische Kommunikationsmöglichkeiten
   kein öffentliches Sammeln, auch mit Überweisungsträger.

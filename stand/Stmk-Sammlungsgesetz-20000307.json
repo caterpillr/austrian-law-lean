@@ -44,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/StmkSG/Pflichten.lean",
         "AustrianLawLean/StmkSG/Sammlung.lean"
       ]
     },
@@ -72,6 +73,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/StmkSG/Pflichten.lean",
         "AustrianLawLean/StmkSG/Sammlung.lean"
       ]
     },
@@ -114,6 +116,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/StmkSG/Pflichten.lean",
         "AustrianLawLean/StmkSG/Sammlung.lean"
       ]
     },
@@ -128,6 +131,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/StmkSG/Pflichten.lean",
         "AustrianLawLean/StmkSG/Sammlung.lean"
       ]
     },
@@ -143,6 +147,34 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/StmkSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40004925",
+      "hash": "sha256:0b400e64480401acf8370589a7aa4f351d4275a9c42869b7e7dcb8fc99d2b66a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. Sammlungsgesetz",
+      "gesetzesnummer": "20000307",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40004926",
+      "hash": "sha256:ef51783be259b0cb5bb82ae564d5dd11ff184ce715cb07539bac17f8a4cbdb85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkSG/Pflichten.lean"
       ]
     }
   ]

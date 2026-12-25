@@ -131,7 +131,7 @@ def baumschutzGenuegt (tag : Datum) (hoeheCm : Nat) (wildKommtAnDenStamm : Bool)
   if Datum.lt tag beginn2024 then none else some (decide (120 ≤ hoeheCm) && !wildKommtAnDenStamm)
 
 /-- § 63 Abs 1 Satz 4 und 6: Baumschulen und Buschobst brauchen eine hasendichte Einfriedung von mindestens 1 m; wird sie „nach dem
-    Inkrafttreten dieses Gesetzes“ errichtet, ist Zaungeflecht von 1,50 m Höhe zu verwenden. `errichtetNachInkrafttreten` ist eine
+    Inkrafttreten dieses Gesetzes“ errichtet, ist Zaungeflecht von 1,50 m Breite zu verwenden. `errichtetNachInkrafttreten` ist eine
     Wertung, weil der Satz nicht sagt, welches Inkrafttreten (Wiederverlautbarung 1986 oder das Stammgesetz) er meint. Satz 6
     nennt keine Folge: Ein neuerer Zaun ab 1 m und unter 1,50 m ist `offen` (**Lesart** mit Gegenlesart: nach Satz 4 genügt 1 m
     für den Anspruch; die andere verlangt von neuen Einfriedungen die 1,50 m des Satzes 6). `none` vor

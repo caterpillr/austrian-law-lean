@@ -91,7 +91,8 @@ nach § 4 keine Genehmigung nötig.
 * § 4 Abs 3 und 4 (Kriterien der ordnungsgemäßen Bewirtschaftung: Hauptwohnsitz, Ausbildung, zweijährige Tätigkeit),
   § 4 Abs 4a (juristische Personen), § 4 Abs 8 (Anteilserwerb an Gesellschaften mit Grundbesitz).
 * § 5 (Nicht-Selbstbewirtschafter, Anbotsverfahren, Mitteilung an den Siedlungsfonds), § 6 Abs 1 bis 3 (Verordnung
-  über Vorbehaltsgebiete: Voraussetzungen als Tatsache, nur als Parameter), das Verfahren und die Fristen.
+  über Vorbehaltsgebiete: Voraussetzungen als Tatsache, nur als Parameter). Freizeitwohnsitze, Fristen, Versteigerung
+  und Strafen: siehe `OoeGVG.Verfahren`.
 * Die Verordnungen nach § 4 Abs 7 (Freigebiete) und § 6 Abs 1 (Vorbehaltsgebiete): ob ein Gebiet darunter fällt, ist
   Eingabe; das Modell kennt den Inhalt der Verordnung nicht.
 * Die Frage, ob das Gesetz mit dem Unionsrecht vereinbar ist (§ 1 Abs 1 Z 7 verweist auf gemeinschaftsrechtliche
