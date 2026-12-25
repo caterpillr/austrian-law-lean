@@ -53,7 +53,8 @@ Abgefragt (14. 12. 2026): `ris.py judikatur "Wohnbauförderungsgesetz"` bei `Lvw
 * Die Barrierefreiheit (Z 2), die Qualitätsstandards und Mindeststandards (Z 3 und 4), die Mängel gemeinnütziger
   Bauvereinigungen (Z 8), die Erfüllungsgarantie der Bauträger (Z 9) und die Zuschüsse und Sonderförderaktionen, die Z 6 ausnimmt.
 * Die Richtlinien nach § 16, in denen die Förderkriterien weiter festgelegt sind.
-* Die Förderungshöhe und die Darlehenskonditionen.
+* Die Förderungshöhe und die Darlehenskonditionen. Kündigung, Fälligstellung, Tilgungsnachlass und Zinsenzuschüsse
+  (§§ 6, 17, 19, 24 Abs 4): `BgldWFG.Rueckforderung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

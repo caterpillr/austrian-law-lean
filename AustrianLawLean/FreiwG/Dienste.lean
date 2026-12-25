@@ -113,15 +113,13 @@ Höchstgerichtliche Rechtsprechung zum FreiwG wurde nicht gefunden. Gelesen und 
 
 ## Nicht modelliert
 
-* Die Förderungen nach §§ 2 bis 4b, 21, 24 Z 6 und 27a (Mittel des Bundes, kein Rechtsanspruch), der Freiwilligenpass
-  (§ 3 Abs 3 Z 2 ist eine Bedingung der Förderung einer Freiwilligenorganisation, keine Pflicht gegenüber jedem
-  Freiwilligen), der Freiwilligenbericht und das Freiwilligenweb (§ 4), der Österreichische Freiwilligenrat (§§ 28
-  bis 35) und der Anerkennungsfonds (§§ 36 bis 44).
-* Der Ersatz der Fahrtkosten im Einzelnen: wer „anspruchsberechtigt“ ist, welche Fahrten ersetzt werden (Hauptwohnsitz
-  und Einsatzort, Fahrten im Auftrag), dass auf Flugzeuge kein Anspruch besteht (§ 13a Abs 1), und § 13a Abs 2 bis 5
-  (Begriff des öffentlichen Personenverkehrs, Netzkarte, Rückersatz, Krankheit). `freifahrt` beantwortet nur, ob der
-  Dienst an seinem Ort unter § 13a fällt (an einem unzulässigen Ort `false`), die Einsatzbereiche der §§ 9 Abs 1, 24 Z 3 und 27 Z 3 bis 5 als Liste und die
-  zusätzlichen Pflichten des Trägers bei Einsatzstellen im Ausland (§ 27 Z 6, 9 und 10).
+* Förderungen, Freiwilligenpass, Berichte und Beträge (§§ 2 bis 4b, 21, 27a): `FreiwG.Organisation`; der Freiwilligenrat
+  (§§ 31 bis 34): `FreiwG.Rat`; der Anerkennungsfonds (§§ 36 bis 39): `FreiwG.Fonds`. Die Förderung nach § 24 Z 6 (ohne Betrag)
+  bleibt offen.
+* Der Ersatz der Fahrtkosten im Einzelnen (§ 13a) steht in `FreiwG.Fahrtkosten`. `freifahrt` hier beantwortet nur, ob
+  der Dienst an seinem Ort unter § 13a fällt (an einem unzulässigen Ort `false`), ohne Stichtag: § 13a gilt seit
+  1. 10. 2023 (`FreiwG.Geltung`). Nicht modelliert sind die Einsatzbereiche der §§ 9 Abs 1, 24 Z 3 und 27 Z 3 bis 5 als
+  Liste und die zusätzlichen Pflichten des Trägers bei Einsatzstellen im Ausland (§ 27 Z 6, 9 und 10).
 * Das Europäische Solidaritätskorps über den Begriff hinaus (§ 2 Abs 2 letzter Satz) und die Aus- und Fortbildung, die
   ebenfalls als freiwilliges Engagement gilt (§ 2 Abs 2 Satz 2).
 * Welcher Monatsbetrag nach § 5 Abs 2 ASVG in anderen Jahren als 2026 gilt.

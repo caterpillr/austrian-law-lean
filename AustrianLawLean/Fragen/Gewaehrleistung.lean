@@ -3,6 +3,8 @@ import AustrianLawLean.VGG.Behelfe
 import AustrianLawLean.VGG.Zwingend
 import AustrianLawLean.VGG.Garantie
 
+import AustrianLawLean.ABGB.Gewaehrleistung
+import AustrianLawLean.KSchG.Herstellerreparatur
 /-!
 # Fragen: Gewährleistung und Garantie beim Konsumentenkauf
 
@@ -82,6 +84,27 @@ theorem frage_garantiekarte_ohne_hinweis :
     (folge { vollstaendig with hinweisAufGewaehrleistung := false, hinweisKeineEinschraenkung := false }).verbindlich = true ∧
     (folge { vollstaendig with hinweisAufGewaehrleistung := false, hinweisKeineEinschraenkung := false }).haftungWegenVerstoss =
       true := by
+  decide
+
+/-! ## Kauf von privat und Reparatur durch den Hersteller -/
+
+/-- **Frage:** Sie haben ein altes Fahrrad von privat gekauft, und nach vier Monaten bricht der Rahmen. Müssen Sie beweisen,
+    dass der Schaden schon beim Kauf da war?
+    **Antwort:** Nein, solange die Vermutung gilt: Kommt der Mangel binnen sechs Monaten hervor, wird er als schon vorhanden
+    vermutet (§ 924 ABGB). Dass überhaupt ein Mangel vorliegt, müssen Sie aber selbst beweisen. Der Verkäufer kann das Gegenteil
+    beweisen; die Vermutung entfällt, wenn sie zur Art des Mangels nicht passt, und ein wirksamer Ausschluss kann alles ändern. -/
+theorem frage_fahrrad_von_privat :
+    ABGB.Gewaehrleistung.regelwerk { verbrauchergeschaeft := false, gegenstand := .ware } ⟨2026, 3, 10⟩ = .abgb ∧
+    ABGB.Gewaehrleistung.uebergabelage ⟨2026, 3, 10⟩ ⟨2026, 7, 10⟩ false false = .vermutet := by
+  decide
+
+/-- **Frage:** Ihre Waschmaschine geht nach Ablauf der Gewährleistung kaputt. Muss der Hersteller sie reparieren?
+    **Antwort:** Ja, grundsätzlich, wenn Sie die Reparatur seit 1. Oktober 2026 verlangen. Das gilt für Waschmaschinen, solange
+    der Hersteller die Reparierbarkeit sicherstellen muss und die Reparatur möglich ist (§ 9b KSchG). Er darf dafür einen
+    angemessenen Preis verlangen. -/
+theorem frage_waschmaschine_hersteller :
+    KSchG.Herstellerreparatur.inAnhangII .waschmaschineOderWaschtrockner = true ∧
+    KSchG.Herstellerreparatur.pflichtAm ⟨2026, 11, 2⟩ .waschmaschineOderWaschtrockner VGG.Garantie.pflichtLage = some .vertragsschlussPflicht := by
   decide
 
 end AustrianLawLean.Fragen.Gewaehrleistung

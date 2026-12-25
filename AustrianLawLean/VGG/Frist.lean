@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.VGG.Mangel
 
 /-!
@@ -70,8 +71,8 @@ Zu § 10 und § 28 VGG kein Rechtssatz.
 * **Verkürzte Frist bei Gebrauchtwagen (`gebrauchtwagen_verkuerzung_nur_nach_einem_jahr`):** Auf ein Jahr verkürzen
   darf man nur im Einzelnen Ausgehandeltes und beim Kfz nur, wenn die Erstzulassung länger als ein Jahr zurückliegt.
 * **Verjährung drei Monate nach der Frist (`verjaehrung_nach_frist`, an Beispielen):** Die Rechte verjähren erst drei
-  Monate nach dem Ende der Gewährleistungsfrist; wer den Mangel angezeigt hat, kann ihn danach noch einredeweise
-  geltend machen (`einrede_nach_anzeige`).
+  Monate nach dem Ende der Gewährleistungsfrist, an einem freien Tag erst am nächsten Werktag; wer den Mangel angezeigt
+  hat, kann ihn danach noch einredeweise geltend machen (`einrede_nach_anzeige`, `verjaehrung_am_freien_tag`).
 * **Ausgewiesen:** `verbesserung_verlaengert_einmalig`, `alter_vertrag_keine_verlaengerung`, `verlaengerung_nie_kuerzer`
   und `vermutung_vgg_laenger_als_abgb` entfalten nur `fristMonate` und `vermutungsMonate`; die Rechtsaussage steckt in den
   Definitionen und im Stichtag der Fassung (`fassung`).
@@ -81,6 +82,11 @@ Zu § 10 und § 28 VGG kein Rechtssatz.
 * **Monatsrechnung:** Fristen nach Monaten und Jahren enden nach § 902 Abs 2 ABGB (`Grundlagen.Datum.plusMonate`, mit
   Klemmregel). Die drei Monate des § 28 Abs 1 werden an das Ende der Gewährleistungsfrist angehängt (Datum plus
   Monate, zweimal gerechnet), nicht auf den Übergabetag.
+* **Freie Tage:** Die Gewährleistungsfrist (§ 10) und die Vermutungsfrist sind Zeiträume, in denen ein Mangel hervorkommen muss;
+  eine Handlung hängt nicht am Ende, sie enden am rechnerischen Tag (Lesart; Gegenlesart: auch sie rücken nach § 903 Satz 3
+  ABGB). Die Verjährung (§ 28 Abs 1 und 2) endet bei einem freien Tag nach der Regel `r` (Voreinstellung
+  `Grundlagen.Fristende.Regel.zivilrecht`, § 903 Satz 3 ABGB und Art 5 EuFrÜb, OGH 1 Ob 55/13i und RS0017550, siehe
+  `Grundlagen.Fristende`); am Karfreitag kann das Ende `offen` sein.
 * **Kfz-Frist:** „seit dem Tag der ersten Zulassung mehr als ein Jahr verstrichen“: Das Gesetz nennt keinen
   Bezugszeitpunkt (Vertragsabschluss, Übergabe); das Modell nimmt den Vertragsabschluss (Lesart, nicht durch
   Rechtsprechung belegt). Das Modell rechnet mit Tagen: Es muss nach `Datum.plusJahre` der Tag der ersten Zulassung
@@ -118,6 +124,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VGG.Frist
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.AVG.Fristen (tagNr)
 
 /-- Fassung des VGG, die für einen Vertrag gilt (§ 29 Abs 4 VGG). -/
 inductive Fassung where
@@ -152,9 +159,11 @@ def verkuerzungWirksam (gebraucht ausgehandelt : Bool) (erstzulassung : Option D
 /-- Ende der Gewährleistungsfrist: Tag, der monate Monate nach der Übergabe liegt (§ 902 Abs 2 ABGB). -/
 def fristEnde (uebergabe : Datum) (monate : Nat) : Datum := Datum.plusMonate uebergabe monate
 
-/-- Ende der Verjährung nach § 28 Abs 1: drei Monate nach dem Ablauf der Gewährleistungsfrist. -/
-def verjaehrungEnde (uebergabe : Datum) (monate : Nat) : Datum :=
-  Datum.plusMonate (fristEnde uebergabe monate) 3
+/-- Ende der Verjährung nach § 28 Abs 1: drei Monate nach dem Ablauf der Gewährleistungsfrist; fällt es auf einen freien
+    Tag, rückt es nach der Regel `r` im Kalender `k`. -/
+def verjaehrungEnde (uebergabe : Datum) (monate : Nat) (r : Fristende.Regel := .zivilrecht)
+    (k : Fristende.Fristkalender := Fristende.argKalender) : Fristende.Ende :=
+  r.ende k (Datum.plusMonate (fristEnde uebergabe monate) 3).toTag
 
 /-- Kommt der Mangel (zum Datum hervorgekommen) innerhalb der Gewährleistungsfrist hervor? -/
 def innerhalbFrist (uebergabe : Datum) (monate : Nat) (hervorgekommen : Datum) : Bool :=
@@ -194,12 +203,15 @@ def beweislageDigitalesElement (b : Mangel.Bereitstellung) (monateSeitUebergabe 
 
 /-- § 28 Abs 3: Eine Mangelanzeige innerhalb der Verjährungsfrist erhält die Einrede gegen die Entgeltforderung
     zeitlich unbeschränkt. -/
-def einredeMoeglich (anzeige : Datum) (uebergabe : Datum) (monate : Nat) : Bool :=
-  decide (anzeige.toTag ≤ (verjaehrungEnde uebergabe monate).toTag)
+def einredeMoeglich (anzeige : Datum) (uebergabe : Datum) (monate : Nat) (r : Fristende.Regel := .zivilrecht)
+    (k : Fristende.Fristkalender := Fristende.argKalender) : Wertung.Wertung :=
+  (verjaehrungEnde uebergabe monate r k).rechtzeitig anzeige.toTag
 
-/-- § 28 Abs 2 Satz 1: Verjährung von Rechtsmängeln zwei Jahre nach Kenntnis, frühestens ab Übergabe. -/
-def rechtsmangelVerjaehrungEnde (kenntnis uebergabe : Datum) : Datum :=
-  Datum.plusJahre (if kenntnis.toTag < uebergabe.toTag then uebergabe else kenntnis) 2
+/-- § 28 Abs 2 Satz 1: Verjährung von Rechtsmängeln zwei Jahre nach Kenntnis, frühestens ab Übergabe; ein Ende an einem
+    freien Tag rückt nach der Regel `r`. -/
+def rechtsmangelVerjaehrungEnde (kenntnis uebergabe : Datum) (r : Fristende.Regel := .zivilrecht)
+    (k : Fristende.Fristkalender := Fristende.argKalender) : Fristende.Ende :=
+  r.ende k (Datum.plusJahre (if kenntnis.toTag < uebergabe.toTag then uebergabe else kenntnis) 2).toTag
 
 /-! ## Sätze -/
 
@@ -242,16 +254,27 @@ theorem gebrauchtwagen_verkuerzung_nur_nach_einem_jahr :
     20. Februar 2030. -/
 theorem verjaehrung_nach_frist :
     fristEnde ⟨2026, 11, 20⟩ 24 = ⟨2028, 11, 20⟩ ∧
-    verjaehrungEnde ⟨2026, 11, 20⟩ 24 = ⟨2029, 2, 20⟩ ∧
-    verjaehrungEnde ⟨2026, 11, 20⟩ 36 = ⟨2030, 2, 20⟩ := by
-  decide
+    verjaehrungEnde ⟨2026, 11, 20⟩ 24 = .am (tagNr 2029 2 20) ∧
+    verjaehrungEnde ⟨2026, 11, 20⟩ 36 = .am (tagNr 2030 2 20) := by
+  decide +kernel
+
+/-- Befund (§ 28 Abs 1, freier Tag): Übergabe am 24. November 2026: Das rechnerische Ende der Verjährung, der 24. Februar 2029,
+    ist ein Samstag; die Verjährung endet erst am Montag, 26. Februar. Die Gewährleistungsfrist selbst bleibt am rechnerischen Tag. -/
+theorem verjaehrung_am_freien_tag :
+    fristEnde ⟨2026, 11, 24⟩ 24 = ⟨2028, 11, 24⟩ ∧
+    verjaehrungEnde ⟨2026, 11, 24⟩ 24 = .am (tagNr 2029 2 26) ∧
+    einredeMoeglich ⟨2029, 2, 26⟩ ⟨2026, 11, 24⟩ 24 = .ja ∧
+    einredeMoeglich ⟨2029, 2, 27⟩ ⟨2026, 11, 24⟩ 24 = .nein ∧
+    verjaehrungEnde ⟨2026, 11, 24⟩ 24 .keine = .am (tagNr 2029 2 24) ∧
+    rechtsmangelVerjaehrungEnde ⟨2027, 2, 24⟩ ⟨2026, 11, 20⟩ = .am (tagNr 2029 2 26) := by
+  decide +kernel
 
 /-- Befund (§ 28 Abs 3): Wer den Mangel am letzten Tag der Verjährungsfrist anzeigt, behält die Einrede; einen Tag
     später nicht. -/
 theorem einrede_nach_anzeige :
-    einredeMoeglich ⟨2029, 2, 20⟩ ⟨2026, 11, 20⟩ 24 = true ∧
-    einredeMoeglich ⟨2029, 2, 21⟩ ⟨2026, 11, 20⟩ 24 = false := by
-  decide
+    einredeMoeglich ⟨2029, 2, 20⟩ ⟨2026, 11, 20⟩ 24 = .ja ∧
+    einredeMoeglich ⟨2029, 2, 21⟩ ⟨2026, 11, 20⟩ 24 = .nein := by
+  decide +kernel
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -279,7 +302,7 @@ theorem beispiele_beweislage :
     beweislage true ⟨2027, 1, 10⟩ ⟨2027, 6, 10⟩ true = .verbraucherBeweist ∧
     beweislageDigitalesElement (.fortlaufendBefristet 36) 30 = .unternehmerBeweistVertragsmaessigkeit ∧
     beweislageDigitalesElement (.fortlaufendBefristet 36) 37 = .verbraucherBeweist ∧
-    rechtsmangelVerjaehrungEnde ⟨2026, 11, 1⟩ ⟨2026, 11, 20⟩ = ⟨2028, 11, 20⟩ := by
-  decide
+    rechtsmangelVerjaehrungEnde ⟨2026, 11, 1⟩ ⟨2026, 11, 20⟩ = .am (tagNr 2028 11 20) := by
+  decide +kernel
 
 end AustrianLawLean.VGG.Frist

@@ -3,6 +3,7 @@ import AustrianLawLean.EMRK.Eheschliessung
 import AustrianLawLean.BVG.Kinderrechte
 import AustrianLawLean.BVG.KinderrechteAnspruch
 
+import AustrianLawLean.ABGB.VerwandtschaftGrade
 /-!
 # Fragen: Ehe, Familie und Kinderrechte (Art 8 und 12 EMRK, BVG über die Rechte von Kindern)
 
@@ -73,5 +74,12 @@ theorem frage_ohrfeige :
     BVG.KinderrechteAnspruch.Handlung.wirtschaftlicheAusbeutung.wirkung = .schutzrecht ∧
     BVG.Kinderrechte.Artikel.art5.inArt7Genannt = false := by
   decide
+
+/-! ## Grade der Verwandtschaft -/
+
+/-- **Frage:** In welchem Grad sind Sie mit Ihrer Cousine verwandt?
+    **Antwort:** Im vierten Grad der Seitenlinie. Man zählt die Zeugungen von Ihnen und von der Cousine bis zu den
+    gemeinsamen Großeltern: je zwei (§ 41 ABGB). -/
+theorem frage_cousine_grad : ABGB.VerwandtschaftGrade.grad 2 2 = .seite 4 := by decide
 
 end AustrianLawLean.Fragen.FamilieUndEhe
