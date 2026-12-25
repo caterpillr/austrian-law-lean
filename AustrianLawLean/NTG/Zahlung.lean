@@ -53,6 +53,11 @@ Abfrage: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, 
 * **RS0071102** (4 Ob 599/74 u. a., ECLI:AT:OGH0002:1974:RS0071102): Es kommt nicht darauf an, dass ein Geschäft zustande
   kommt. Zur ungeteilten Hand haften die am Geschäft beteiligten Personen:
   RS0071102: »das sind alle an der vom Notar verrichteten Tätigkeit teilnehmenden und daran interessierten Personen«.
+  RS0071102: »Diese Haftung tritt nur dann nicht ein, wenn mit dem Notar eine von der Regelung des § 175 NO abweichende Vereinbarung ("besondere Verabredung") getroffen wird.«
+* **OGH 28. 6. 2023, 6 Ob 88/23v** (Volltext gelesen, ECLI:AT:OGH0002:2023:0060OB00088.23V.0628.000): Gesellschafter, die
+  an der Generalversammlung teilgenommen, für die Kapitalerhöhungen gestimmt und unterschrieben, den Notar aber nicht
+  unabhängig vom Auftrag der GmbH selbst beauftragt hatten, sind keine Teilnehmer und haften nicht (Rn 19, tragend).
+  Anders nur für die eigene Übernahmserklärung: Insoweit durfte der Notar einen eigenen Auftrag annehmen (Rn 20).
 * **RS0070813** (3 Ob 530/81, ECLI:AT:OGH0002:1981:RS0070813): »§ 12 NTG berührt das Recht der Zahlungspflichtigen, im Verhältnis zueinander eine Vereinbarung über die Entrichtung der Gebühren zu treffen, nicht.«
 * **RS0070820** (6 Ob 636/88, ECLI:AT:OGH0002:1988:RS0070820): Der Notar darf eine Urkunde zurückbehalten, wenn die für ihre
   Verfassung oder Erwirkung aufgelaufenen Gebühren nicht bezahlt sind, nicht aber wegen Gebühren anderer Tätigkeiten.
@@ -68,11 +73,13 @@ Abfrage: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, 
 errichteten, beurkundeten oder beglaubigten Geschäftes“ (`NOR12029178`).
 
 **Rechtsprechung:** OGH RS0111364 (2 Ob 166/97v, 6 Ob 88/23v): »Unter dem Begriff "Teilnehmer" im Sinn des § 12 NTG werden alle jene Personen verstanden, die dem Notar ausdrücklich einen Auftrag erteilt haben«, dazu schlüssige Auftraggeber.
+Zuletzt 6 Ob 88/23v vom 28. 6. 2023 (Rn 19): Gesellschafter ohne eigenen Auftrag sind keine Teilnehmer und haften nicht.
 RS0038203 (7 Ob 679/76 u. a.) spricht dagegen von einem fingierten Auftrag der Teilnehmer, und RS0071102 (4 Ob 599/74 u. a.)
 lässt alle teilnehmenden und interessierten Personen haften.
 
-**Modell:** Ohne eigenen Auftrag (ausdrücklich oder schlüssig) ist die Haftung eines einverstandenen Teilnehmers
-`offen` (`teilnehmer_ohne_auftrag_offen`).
+**Modell:** *Lesart nach der jüngsten Entscheidung:* Ohne eigenen Auftrag (ausdrücklich oder schlüssig) haftet ein
+einverstandener Teilnehmer nicht (`teilnehmer_ohne_auftrag_nein`); der Wortlaut allein ergäbe das Gegenteil
+(`zahlungspflichtigNachWortlaut`).
 
 ## Nicht modelliert
 
@@ -88,7 +95,7 @@ lässt alle teilnehmenden und interessierten Personen haften.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 12, 13, 14, 29 bis 34 NTG (Barauslagen, Zahlungspflicht, Zurückbehaltung, Schreib- und Abschriftengebühr, Fahrtkosten, Entfernungsgebühr Wien) | `teilnehmer_ohne_auftrag_offen`, `zurueckbehaltung_nur_eigene`, `entfernung_wien_nichtangrenzend`
+-- Modultabelle: §§ 10, 12, 13, 14, 29 bis 34 NTG (Barauslagen, Zahlungspflicht, Zurückbehaltung, Schreib- und Abschriftengebühr, Fahrtkosten, Entfernungsgebühr Wien) | `teilnehmer_ohne_auftrag_nein`, `zurueckbehaltung_nur_eigene`, `entfernung_wien_nichtangrenzend`
 
 namespace AustrianLawLean.NTG.Zahlung
 
@@ -117,17 +124,28 @@ def gesamtbetrag (gebuehr : Nat) (a : Auslagen) : Nat :=
 
 /-- Eine Person im Verhältnis zur Tätigkeit des Notars. -/
 structure Person where
-  /-- Hat dem Notar die Tätigkeit aufgetragen (ausdrücklich oder schlüssig, § 863 ABGB, RS0111364). -/
-  auftraggeber : Bool
+  /-- Hat dem Notar die Tätigkeit ausdrücklich aufgetragen. -/
+  ausdruecklichBeauftragt : Bool
+  /-- Aus dem Verhalten folgt nach § 863 ABGB ein eigener Auftrag (RS0111364). Frage des Einzelfalls mit strengem
+  Maßstab; bei der eigenen Übernahmserklärung eines Gesellschafters nach 6 Ob 88/23v Rn 20 `ja`. -/
+  schluessigBeauftragt : Wertung
   /-- Teilnehmer des notariell errichteten, beurkundeten oder beglaubigten Geschäfts. -/
   teilnehmer : Bool
   /-- Das Geschäft wurde mit ihrem Einverständnis errichtet. -/
   einverstaendnis : Bool
+  /-- Eine „besondere Verabredung“ mit dem Notar nimmt diese Person von der Haftung aus (RS0071102, *Lesart*). -/
+  besondereVerabredungBefreit : Bool
 
-/-- § 12 Satz 1 mit RS0111364 und RS0038203: Wer den Auftrag erteilt hat (auch schlüssig), zahlt. Wer nur als
-Teilnehmer einverstanden war, ist nach dem Wortlaut pflichtig, nach RS0111364 nicht: offen. -/
+/-- § 12 Satz 1 nach dem Wortlaut allein: Auftraggeber (auch schlüssig) oder einverstandener Teilnehmer. -/
+def zahlungspflichtigNachWortlaut (p : Person) : Wertung :=
+  Wertung.oder (Wertung.ofBool (p.ausdruecklichBeauftragt || (p.teilnehmer && p.einverstaendnis))) p.schluessigBeauftragt
+
+/-- § 12 Satz 1 nach der jüngsten Entscheidung, 6 Ob 88/23v (*Lesart*; dazu RS0111364, für die Verabredung RS0071102): Pflichtig ist, wer
+ausdrücklich oder durch sein Verhalten selbst beauftragt hat; die bloße Teilnahme mit Einverständnis genügt nicht. Eine
+befreiende „besondere Verabredung“ mit dem Notar schließt die Haftung aus. -/
 def zahlungspflichtig (p : Person) : Wertung :=
-  if p.auftraggeber then .ja else if p.teilnehmer && p.einverstaendnis then .offen else .nein
+  if p.besondereVerabredungBefreit then .nein
+  else Wertung.oder (Wertung.ofBool p.ausdruecklichBeauftragt) p.schluessigBeauftragt
 
 /-- § 12 Satz 2: Mehrere Zahlungspflichtige haften zur ungeteilten Hand: Der Notar kann von jedem Pflichtigen die
 ganze Gebühr verlangen; ist die Pflicht offen, ist der Betrag offen (`none`). -/
@@ -237,11 +255,14 @@ def entfernungWien (l : WienerLage) (tarif : Nat) (kraftwagenGeboten : Bool) (au
 /-- § 10: Summe. -/
 example : gesamtbetrag 17430 ⟨100, 200, 30, 0, 40, 0, 3486⟩ = 21290 := by decide
 
-/-- § 12: Auftraggeber, einverstandener Teilnehmer, Teilnehmer ohne Einverständnis, Fremder. -/
-example : zahlungspflichtig ⟨true, false, false⟩ = .ja ∧ zahlungspflichtig ⟨false, true, true⟩ = .offen ∧
-    zahlungspflichtig ⟨false, true, false⟩ = .nein ∧ zahlungspflichtig ⟨false, false, true⟩ = .nein ∧
-    vonPersonVerlangbar 5000 ⟨true, false, false⟩ = some 5000 ∧ vonPersonVerlangbar 5000 ⟨false, false, false⟩ = some 0 := by
-  decide
+/-- § 12: ausdrücklicher und schlüssiger Auftrag, offene Schlüssigkeit, bloße Teilnahme, besondere Verabredung. -/
+example : zahlungspflichtig ⟨true, .nein, false, false, false⟩ = .ja ∧ zahlungspflichtig ⟨false, .ja, false, false, false⟩ = .ja ∧
+    zahlungspflichtig ⟨false, .offen, true, true, false⟩ = .offen ∧ zahlungspflichtig ⟨false, .nein, true, true, false⟩ = .nein ∧
+    zahlungspflichtig ⟨true, .ja, true, true, true⟩ = .nein ∧
+    zahlungspflichtigNachWortlaut ⟨false, .nein, true, false, false⟩ = .nein ∧
+    vonPersonVerlangbar 5000 ⟨true, .nein, false, false, false⟩ = some 5000 ∧
+    vonPersonVerlangbar 5000 ⟨false, .nein, false, false, false⟩ = some 0 ∧
+    vonPersonVerlangbar 5000 ⟨false, .offen, false, false, false⟩ = none := by decide
 
 /-- § 13 und § 14. -/
 example : faellig true = .ja ∧ faellig false = .offen ∧ anteilDesSuspendierten 3000 true = 0 ∧
@@ -266,15 +287,22 @@ example : fahrtkosten ⟨2024, 1, 1⟩ ⟨.ja, true, 500, 900, 0⟩ = some 500 �
 
 /-! ## Sätze -/
 
-/-- § 12 Satz 2: Wer den Auftrag erteilt hat, schuldet die ganze Gebühr, auch wenn andere mithaften. -/
-theorem auftraggeber_haftet_ganz (g : Nat) (p : Person) (h : p.auftraggeber = true) :
-    vonPersonVerlangbar g p = some g := by
-  simp [vonPersonVerlangbar, zahlungspflichtig, h]
+/-- § 12 Satz 2: Wer den Auftrag ausdrücklich erteilt hat und keine befreiende Verabredung hat, schuldet die ganze
+Gebühr, auch wenn andere mithaften. -/
+theorem auftraggeber_haftet_ganz (g : Nat) (p : Person) (h : p.ausdruecklichBeauftragt = true)
+    (hv : p.besondereVerabredungBefreit = false) : vonPersonVerlangbar g p = some g := by
+  have : zahlungspflichtig p = .ja := by
+    simp only [zahlungspflichtig, h, hv]
+    cases p.schluessigBeauftragt <;> rfl
+  simp [vonPersonVerlangbar, this]
 
-example : vonPersonVerlangbar 17430 ⟨true, true, true⟩ = some 17430 := by decide
+example : vonPersonVerlangbar 17430 ⟨true, .nein, true, true, false⟩ = some 17430 := by decide
 
-/-- Der Teilnehmer ohne eigenen Auftrag: Wortlaut und RS0111364 gehen auseinander. -/
-theorem teilnehmer_ohne_auftrag_offen (g : Nat) : vonPersonVerlangbar g ⟨false, true, true⟩ = none := rfl
+/-- Der einverstandene Teilnehmer ohne eigenen Auftrag: nach der Rechtsprechung (Lesart) haftet er nicht, nach dem
+Wortlaut allein schon. -/
+theorem teilnehmer_ohne_auftrag_nein (g : Nat) :
+    vonPersonVerlangbar g ⟨false, .nein, true, true, false⟩ = some 0 ∧
+    zahlungspflichtigNachWortlaut ⟨false, .nein, true, true, false⟩ = .ja := ⟨rfl, rfl⟩
 
 /-- RS0070820: Offene Gebühren für andere Tätigkeiten ändern nichts am Zurückbehaltungsrecht an dieser Urkunde. -/
 theorem zurueckbehaltung_nur_eigene (d a b : Nat) : darfZurueckbehalten d a = darfZurueckbehalten d b := rfl

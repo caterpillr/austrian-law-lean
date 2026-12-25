@@ -17,70 +17,77 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.NTG
 
-/-- **Frage:** Ich lasse 2024 beim Notar meine Unterschrift für eine Sache ohne bestimmbaren Wert beglaubigen. Kostet
-das 3,60 Euro?
-**Antwort:** Ja, nach § 25 Abs 1 Z 2 NTG sind es 3,60 Euro, wenn der Wert nicht bestimmbar ist, ohne Umsatzsteuer. -/
+/-- **Frage:** Sie lassen 2024 Ihre Unterschrift unter einem Schreiben ohne bestimmbaren Wert beglaubigen. Kostet das
+3,60 Euro?
+**Antwort:** Ja. Ist der Wert nicht bestimmbar, beträgt die Gebühr des Notars 3,60 Euro. Umsatzsteuer und Auslagen kommen
+dazu. -/
 theorem frage_beglaubigung : Sondertarife.beglaubigung ⟨2024, 1, 1⟩ none = some 360 := by decide
 
-/-- **Frage:** Drei Personen lassen 2024 gleichzeitig ihre Unterschriften auf einem Schriftstück beglaubigen, der Wert liegt
-bei 2 000 Euro.
-Zahlen sie dreimal die volle Gebühr?
-**Antwort:** Nein, die zweite und dritte Unterschrift kosten nur die Hälfte (§ 25 Abs 2): 6,90 Euro für die erste,
-zusammen 13,80 Euro. Das setzt voraus, dass erst die Summe auf 10 Cent aufgerundet wird. -/
+/-- **Frage:** Sie und zwei weitere Personen lassen 2024 gleichzeitig Ihre Unterschriften auf einem Schriftstück mit einem
+Wert von 2 000 Euro beglaubigen. Kostet das dreimal die volle Gebühr?
+**Antwort:** Nein. Die zweite und jede weitere Unterschrift kostet nur die Hälfte. Nach dem Runden der Summe sind das
+zusammen 13,80 Euro. -/
 theorem frage_drei_unterschriften :
     Sondertarife.beglaubigung ⟨2024, 1, 1⟩ (some 200000) = some 690 ∧ Sondertarife.beglaubigungMehrere 690 3 = 1380 := by
   decide
 
-/-- **Frage:** Ich gründe allein eine GmbH mit 10 000 Euro Stammkapital und der Vertrag enthält nur den Mindestinhalt.
-Wird die Notargebühr 2024 vom Stammkapital berechnet?
-**Antwort:** Nein. Nach § 5 Abs 8a NTG ist der Gegenstand mit 500 Euro zu bewerten (ohne Regelung zur
-Gründungsprivilegierung). -/
+/-- **Frage:** Sie gründen 2024 allein eine GmbH mit 10 000 Euro Stammkapital, und Ihre Erklärung enthält nur den
+gesetzlichen Mindestinhalt. Rechnet der Notar seine Gebühr vom Stammkapital?
+**Antwort:** Nein. Dann zählt ein fester Wert von 500 Euro, wie hoch das Stammkapital auch ist. Anders ist es, wenn die
+Erklärung auch die Gründungsprivilegierung regelt. -/
 theorem frage_ein_personen_gmbh :
     Bemessung.gruendungsGrundlage ⟨2024, 6, 1⟩ Bemessung.beispielGmbH = some 50000 := by decide
 
-/-- **Frage:** Der Notar errichtet mein Testament in 90 Minuten. Kostet das nach der Zeit das Dreifache einer normalen
-Zeitgebühr?
-**Antwort:** Ja, § 28 Z 1 NTG: bei 90 Minuten sind das 116,10 Euro (dreimal drei halbe Stunden zu 12,90 Euro). Das gilt
-nur, wenn eine Zeitgebühr zu entrichten ist. -/
+/-- **Frage:** Sie lassen 2024 an einem Werktagvormittag vom Notar ein Testament errichten, wofür eine Zeitgebühr zu zahlen
+ist, und das dauert 90 Minuten. Kostet es 116,10 Euro?
+**Antwort:** Ja. Für letztwillige Anordnungen ist die Zeitgebühr dreifach. 90 Minuten sind drei halbe Stunden zu je
+12,90 Euro, dreifach also 116,10 Euro. -/
 theorem frage_testament_zeitgebuehr : Zeitgebuehr.vervielfacht ⟨2024, 1, 1⟩ .letztwillig 90 none = some 11610 := by decide
 
-/-- **Frage:** Der Notar kommt auf meinen Wunsch am Samstag, dem 26. Dezember 2026, um 10 Uhr. Darf er mehr verlangen?
-**Antwort:** Ja. Die tarifmäßige Wert- oder Zeitgebühr erhöht sich um die Hälfte (§ 3 Abs 2 NTG). -/
+/-- **Frage:** Sie bitten den Notar, am Samstag, dem 26. Dezember 2026, um 10 Uhr zu Ihnen zu kommen. Darf er mehr
+verlangen?
+**Antwort:** Ja. Die tarifmäßige Wert- oder Zeitgebühr erhöht sich um die Hälfte, wenn Sie den Termin an diesem Tag
+verlangen. -/
 theorem frage_samstag : Zuschlaege.zeitzuschlag ⟨2026, 12, 26⟩ (10 * 60) ⟨.nein, true⟩ = .ja := by decide
 
-/-- **Frage:** Gilt der Aufschlag auch um Punkt 18 Uhr an einem Montag?
-**Antwort:** Offen. Der Text nennt die Zeit „von 18 Uhr bis 8 Uhr“; ob Punkt 18 Uhr dazugehört, ist nicht sicher. -/
+/-- **Frage:** Sie verlangen, dass der Notar am Montag, dem 28. Dezember 2026, Punkt 18 Uhr beurkundet. Fällt dafür der
+Zuschlag an?
+**Antwort:** Offen. Das Gesetz nennt die Zeit von 18 Uhr bis 8 Uhr. Ob Punkt 18 Uhr dazugehört, sagt es nicht. -/
 theorem frage_punkt_achtzehn : Zuschlaege.zeitzuschlag ⟨2026, 12, 28⟩ (18 * 60) ⟨.nein, true⟩ = .offen := by decide
 
-/-- **Frage:** Ein Teilnehmer an meinem Vertrag hat den Notar nicht beauftragt, war aber einverstanden, dass er ihn
-errichtet. Muss er die ganze Gebühr zahlen, wenn der Notar sie von ihm verlangt?
-**Antwort:** Offen. Nach dem Wortlaut des § 12 NTG ja, nach einem Rechtssatz des Obersten Gerichtshofs (RS0111364)
-nur, wer den Notar ausdrücklich oder durch sein Verhalten beauftragt hat. -/
-theorem frage_teilnehmer : Zahlung.zahlungspflichtig ⟨false, true, true⟩ = .offen := by decide
+/-- **Frage:** Sie waren einverstanden, dass ein Notar Ihren Vertrag errichtet, haben ihn aber weder selbst noch durch Ihr
+Verhalten beauftragt. Müssen Sie die Gebühr zahlen, wenn er sie von Ihnen verlangt?
+**Antwort:** Nein. Der Oberste Gerichtshof verlangt, dass Sie den Notar selbst beauftragt haben. 2023 hat er so
+Gesellschafter entlastet, die nur mitgestimmt und unterschrieben hatten. Für eine eigene Erklärung, die Sie selbst brauchen,
+kann der Notar aber von Ihnen Geld verlangen. -/
+theorem frage_teilnehmer : Zahlung.zahlungspflichtig ⟨false, .nein, true, true, false⟩ = .nein ∧
+    Zahlung.zahlungspflichtig ⟨false, .ja, true, true, false⟩ = .ja := by decide
 
-/-- **Frage:** Darf der Notar meine Urkunde zurückhalten, weil ich noch die Rechnung für etwas anderes nicht bezahlt
-habe?
-**Antwort:** Nein. Nur offene Gebühren für diese Urkunde rechtfertigen das (§ 13 Abs 2 NTG, RS0070820). -/
+/-- **Frage:** Die Gebühren für Ihre Urkunde sind bezahlt, eine Rechnung für eine andere Sache noch nicht. Darf der Notar
+die Urkunde zurückhalten?
+**Antwort:** Nein. Er darf sie nur wegen offener Gebühren für diese Urkunde zurückhalten. -/
 theorem frage_zurueckbehaltung : Zahlung.darfZurueckbehalten 0 50000 = false := by decide
 
-/-- **Frage:** Der Notar wird pensioniert, bevor er meinen Vertrag fertig hat. Hat er trotzdem Anspruch auf einen Teil
-der Gebühr?
-**Antwort:** Ja, der Anteil für die erbrachte Leistung; die Pensionierung ist kein Verschulden (§ 8 NTG, RS0038401). -/
-theorem frage_pensionierung : Zuschlaege.unvollendet 100000 40 false false = 40000 := by decide
+/-- **Frage:** Der Notar geht in Pension, bevor Ihr Vertrag fertig ist. Müssen Sie trotzdem einen Teil der Gebühr zahlen?
+**Antwort:** Ja. Er hat Anspruch auf den Teil, der seiner schon erbrachten Leistung entspricht. Die Pensionierung gilt
+nicht als sein Verschulden. -/
+theorem frage_pensionierung : Zuschlaege.unvollendet 100000 40 false 0 = some 40000 := by decide
 
-/-- **Frage:** Kostet ein Darlehensvertrag über 100 000 Euro beim Notar dasselbe wie ein Kaufvertrag?
-**Antwort:** Nein. Für Darlehen gilt der niedrigere Tarif des § 19 Abs 1 statt jenes des § 18 Abs 1. -/
+/-- **Frage:** Sie lassen 2024 einen Darlehensvertrag über 100 000 Euro beim Notar errichten. Kostet das so viel wie ein
+Kaufvertrag über denselben Betrag?
+**Antwort:** Nein. Für Darlehen gilt ein eigener, niedrigerer Tarif. -/
 theorem frage_darlehen :
     Sondertarife.t19_1.betrag 10000000 < Tarif.wertgebuehrBetrag 10000000 := by decide
 
-/-- **Frage:** Ich lasse eine Empfangsbestätigung schreiben. Zahle ich eine Schreibgebühr?
-**Antwort:** Nein, außer ich verlange eine Abschrift (§ 33 NTG). -/
+/-- **Frage:** Sie lassen 2024 vom Notar eine Empfangsbestätigung schreiben. Zahlen Sie dafür eine Schreibgebühr?
+**Antwort:** Nein. Für Empfangsbestätigungen ist keine zu entrichten. Anders ist es, wenn Sie selbst eine Abschrift
+verlangen. -/
 theorem frage_empfangsbestaetigung :
     Zahlung.schreibgebuehr ⟨2024, 1, 1⟩ .empfangsbestaetigung false false 2 = some 0 := by decide
 
-/-- **Frage:** Wird die Notargebühr höher, weil die Behinderung eines Beteiligten zusätzliche Förmlichkeiten verlangt?
-**Antwort:** Nein, soweit es um die Gebühr des Notars geht: Solche zusätzlichen Erfordernisse bleiben dabei außer
-Acht (§ 4a NTG). Über Barauslagen (§ 10) sagt § 4a nichts. -/
+/-- **Frage:** Wegen Ihrer Behinderung braucht Ihr Notariatsakt zusätzliche Förmlichkeiten. Wird deshalb die Gebühr des
+Notars höher?
+**Antwort:** Nein. Was allein wegen Ihrer Behinderung dazukommt, bleibt bei der Gebühr außer Betracht. -/
 theorem frage_behinderung : Zuschlaege.gebuehrBeiBehinderung 5000 9000 = 5000 := by decide
 
 end AustrianLawLean.Fragen.NotariatstarifWeitere

@@ -48,9 +48,10 @@ gelten in der heutigen Fassung; frühere Fassungen der Feiertagsliste sind nicht
   sagt der Text nicht. Das Modell rechnet jede Erhöhung für sich und gibt die Summe nicht an (`kombiniert` nennt drei
   Lesarten).
 * **§ 3 Abs 1:** Die konkrete Höhe zwischen der einfachen und der doppelten Gebühr ist Ermessen; das Modell prüft nur
-  die Grenzen.
+  die Grenzen. Ob weniger als die tarifmäßige Gebühr verlangt werden darf, sagt § 3 nicht: offen.
 * **§ 8:** „soweit ihn kein Verschulden … trifft oder die erbrachte Leistung … verwertbar ist“: Es genügt eine der
-  beiden Voraussetzungen. Der Teil ist eine Eingabe in Hundertsteln.
+  beiden Voraussetzungen. Das „soweit“ gilt auch für die Verwertbarkeit: Bei Verschulden gebührt nur der verwertbare
+  Teil. Erbrachter und verwertbarer Teil sind Eingaben in Hundertsteln der Gebühr.
 * **§ 9:** „wegen Formgebrechen oder sonst aus Verschulden“: auch das Formgebrechen setzt Verschulden des Notars
   voraus („sonst“; so auch die Formulierung ‚verschuldetes Formgebrechen‘ in RS0070811).
 
@@ -74,6 +75,7 @@ Abfrage: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, 
 * Ob eine Tätigkeit „ungewöhnlich“ umfangreich, schwierig, verantwortlich oder zeitaufwendig ist und ob ein Grund
   „gerechtfertigt“ ist: Wertungen.
 * § 2: welche Verrichtungen „gewöhnlich“ verbunden sind (RS0070769, RS0070781).
+* § 8: ein nur teilweises Verschulden an der Nichtvollendung; das Verschulden ist eine Tatsache mit ja oder nein.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -89,11 +91,12 @@ open AustrianLawLean.NTG.Tarif
 /-! ## § 3 Abs 1: höhere Wertgebühr bis zum Doppelten -/
 
 /-- § 3 Abs 1 (nur Wertgebühr): Ist die verlangte Gebühr zulässig? `merkmal` ist die Wertung, ob die Tätigkeit
-ungewöhnlich umfangreich, schwierig, verantwortlich oder zeitaufwendig ist. Bis zur tarifmäßigen Gebühr ja, mit
-Merkmal bis zum Doppelten, darüber nie. Ob weniger als die tarifmäßige Gebühr verlangt werden darf, prüft das
-Modell nicht. -/
+ungewöhnlich umfangreich, schwierig, verantwortlich oder zeitaufwendig ist. Die tarifmäßige Gebühr ja, mit Merkmal
+bis zum Doppelten, darüber nie. Ob weniger als die tarifmäßige Gebühr verlangt werden darf, sagt § 3 Abs 1 nicht:
+offen. -/
 def erhoehungZulaessig (merkmal : Wertung) (tarif verlangt : Nat) : Wertung :=
-  if verlangt ≤ tarif then .ja
+  if verlangt < tarif then .offen
+  else if verlangt = tarif then .ja
   else if 2 * tarif < verlangt then .nein
   else merkmal
 
@@ -124,10 +127,10 @@ offen. -/
 def freierTagW (d : Datum) : Wertung :=
   if Datum.lt d ⟨2000, 1, 1⟩ then .offen else Wertung.ofBool (freierTag d)
 
-/-- § 3 Abs 2: Ob der Zuschlag um die Hälfte anfällt. `stichtag` ist der Tag der Vornahme; bei ungültigem Datum
-und vor dem Geltungsbeginn des NTG am 1. Jänner 1974 (§ 36) offen. Vor 2000 ist nur die Uhrzeit entscheidbar. -/
+/-- § 3 Abs 2: Ob der Zuschlag um die Hälfte anfällt. `stichtag` ist der Tag der Vornahme; bei ungültigem Datum,
+bei einer Uhrzeit, die keine Minute eines Tages ist, und vor dem Geltungsbeginn des NTG am 1. Jänner 1974 (§ 36) offen. Vor 2000 ist nur die Uhrzeit entscheidbar. -/
 def zeitzuschlag (stichtag : Datum) (minute : Nat) (a : Anlass) : Wertung :=
-  if ¬ stichtag.gueltig ∨ Datum.lt stichtag ⟨1974, 1, 1⟩ then .offen
+  if ¬ stichtag.gueltig ∨ Datum.lt stichtag ⟨1974, 1, 1⟩ ∨ 1440 ≤ minute then .offen
   else Wertung.und (Wertung.oder (freierTagW stichtag) (nachtzeit minute)) a.liegtVor
 
 /-- § 3 Abs 2 mit § 11: Wert- oder Zeitgebühr um die Hälfte erhöht, auf volle 10 Cent aufgerundet. -/
@@ -155,7 +158,9 @@ structure Geschaeft where
   /-- Nebengeschäft oder Nebenverabredung zur Sicherung oder Erfüllung des Hauptgeschäfts, zwischen denselben
   Parteien, in der Urkunde über das Hauptgeschäft (Satz 2). -/
   sicherungOderErfuellung : Bool
-  /-- Zweiter, inhaltsgleicher Abschluss desselben Geschäfts (RS0070807: kein eigener Anspruch; § 3). -/
+  /-- Zweiter, inhaltsgleicher Abschluss desselben Geschäfts. *Lesart:* RS0070807 betrifft einen zweimal abgeschlossenen
+  inhaltsgleichen Kaufvertrag (§ 7 Satz 2 analog, dafür Erhöhung nach § 3); die Übertragung auf dieses Merkmal ist eine
+  Auslegung des Modells. -/
   inhaltsgleicheWiederholung : Bool
 
 /-- § 7: Für dieses weitere Geschäft ist eine eigene Gebühr zu entrichten. -/
@@ -169,9 +174,12 @@ def urkundeGebuehr (haupt : Nat) (weitere : List Geschaeft) : Nat :=
 /-! ## § 8: nicht vollendete Tätigkeiten, § 9: unwirksame Urkunden -/
 
 /-- § 8: Anspruch bei unvollendeter Tätigkeit: Teil der Gebühr entsprechend der erbrachten Leistung (in
-Hundertsteln), wenn den Notar kein Verschulden trifft oder die Leistung verwertbar ist. -/
-def unvollendet (gebuehr erbrachtProzent : Nat) (verschuldet verwertbar : Bool) : Nat :=
-  if !verschuldet || verwertbar then aufrunden10 ((gebuehr * min erbrachtProzent 100 + 99) / 100) else 0
+Hundertsteln), soweit den Notar kein Verschulden trifft oder die Leistung verwertbar ist. Bei Verschulden zählt nur
+`verwertbarProzent`, der verwertbare Teil der erbrachten Leistung. `none`: mehr als die ganze Leistung erbracht oder
+mehr verwertbar als erbracht (unmögliche Eingaben). -/
+def unvollendet (gebuehr erbrachtProzent : Nat) (verschuldet : Bool) (verwertbarProzent : Nat) : Option Nat :=
+  if 100 < erbrachtProzent ∨ erbrachtProzent < verwertbarProzent then none
+  else some (aufrunden10 ((gebuehr * (if verschuldet then verwertbarProzent else erbrachtProzent) + 99) / 100))
 
 /-- § 9 Fall 1: Die Urkunde ist unwirksam, und das liegt am Verschulden des Notars (auch Formgebrechen). -/
 def keineGebuehrUnwirksam (unwirksam verschuldenNotar : Bool) : Bool := unwirksam && verschuldenNotar
@@ -189,8 +197,8 @@ def nachParagraph9 (gebuehr : Nat) (urkunde unwirksam verschuldenNotar unbrauchb
 
 /-! ## Beispiele -/
 
-/-- § 3 Abs 1: einfache Gebühr immer, bis zum Doppelten nur mit Merkmal, darüber nie. -/
-example : erhoehungZulaessig .nein 10000 10000 = .ja ∧ erhoehungZulaessig .nein 10000 10001 = .nein ∧
+/-- § 3 Abs 1: die tarifmäßige Gebühr ja, darunter offen, bis zum Doppelten nur mit Merkmal, darüber nie. -/
+example : erhoehungZulaessig .nein 10000 9999 = .offen ∧ erhoehungZulaessig .nein 10000 10000 = .ja ∧ erhoehungZulaessig .nein 10000 10001 = .nein ∧
     erhoehungZulaessig .ja 10000 20000 = .ja ∧ erhoehungZulaessig .ja 10000 20001 = .nein ∧
     erhoehungZulaessig .offen 10000 15000 = .offen := by decide
 
@@ -207,11 +215,12 @@ example : nachtzeit (18 * 60) = .offen ∧ nachtzeit (18 * 60 + 1) = .ja ∧ nac
 example : kombiniert 10000 18000 = (20000, 27000, 23000) := by decide
 
 /-- § 8: der Teilbetrag wird nach § 11 aufgerundet. -/
-example : unvollendet 17430 33 false false = 5760 := by decide
+example : unvollendet 17430 33 false 0 = some 5760 := by decide
 
-/-- § 8: kein Verschulden oder verwertbar genügt. -/
-example : unvollendet 10000 40 false false = 4000 ∧ unvollendet 10000 40 true true = 4000 ∧
-    unvollendet 10000 40 true false = 0 ∧ unvollendet 10000 150 false false = 10000 := by decide
+/-- § 8: ohne Verschulden der erbrachte Teil, mit Verschulden nur der verwertbare; unmögliche Anteile. -/
+example : unvollendet 10000 40 false 0 = some 4000 ∧ unvollendet 10000 40 true 40 = some 4000 ∧
+    unvollendet 10000 40 true 25 = some 2500 ∧ unvollendet 10000 40 true 0 = some 0 ∧
+    unvollendet 10000 150 false 0 = none ∧ unvollendet 10000 40 true 41 = none := by decide
 
 /-- § 9: ohne Verschulden bleibt die unwirksame Urkunde gebührenpflichtig; die unbrauchbare Abschrift nie. -/
 example : nachParagraph9 500 true true false false = 500 ∧ nachParagraph9 500 true true true false = 0 ∧
@@ -225,20 +234,32 @@ example : urkundeGebuehr 17430 [⟨1000, false, true, false⟩, ⟨860, false, f
 /-- § 3 Abs 2: Werktags zwischen 8 und 18 Uhr fällt kein Zuschlag an, egal aus welchem Anlass. -/
 theorem zuschlag_zeitfenster (d : Datum) (m : Nat) (a : Anlass)
     (hd : ¬ (¬ d.gueltig ∨ Datum.lt d ⟨1974, 1, 1⟩)) (h : freierTagW d = .nein) (h1 : 8 * 60 < m) (h2 : m < 18 * 60) : zeitzuschlag d m a = .nein := by
+  have hd' : ¬ (¬ d.gueltig ∨ Datum.lt d ⟨1974, 1, 1⟩ ∨ 1440 ≤ m) := by
+    intro x
+    rcases x with x | x | x
+    · exact hd (Or.inl x)
+    · exact hd (Or.inr x)
+    · omega
   have hn : nachtzeit m = .nein := by
     unfold nachtzeit
     rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   unfold zeitzuschlag
-  rw [ite_eq_right hd, h, hn]
+  rw [ite_eq_right hd', h, hn]
   cases a.liegtVor <;> rfl
 
 example : zeitzuschlag ⟨2026, 12, 28⟩ (10 * 60) ⟨.ja, true⟩ = .nein := by decide
 
 /-- § 3 Abs 2: Am freien Tag fällt der Zuschlag an, wenn die Partei die Zeit verlangt, zu jeder Uhrzeit. -/
 theorem zuschlag_freier_tag (d : Datum) (m : Nat) (g : Wertung) (hd : ¬ (¬ d.gueltig ∨ Datum.lt d ⟨1974, 1, 1⟩))
-    (h : freierTagW d = .ja) : zeitzuschlag d m ⟨g, true⟩ = .ja := by
+    (hm : m < 1440) (h : freierTagW d = .ja) : zeitzuschlag d m ⟨g, true⟩ = .ja := by
+  have hd' : ¬ (¬ d.gueltig ∨ Datum.lt d ⟨1974, 1, 1⟩ ∨ 1440 ≤ m) := by
+    intro x
+    rcases x with x | x | x
+    · exact hd (Or.inl x)
+    · exact hd (Or.inr x)
+    · omega
   unfold zeitzuschlag Anlass.liegtVor
-  rw [ite_eq_right hd, h]
+  rw [ite_eq_right hd', h]
   cases g <;> cases hn : nachtzeit m <;> rfl
 
 example : zeitzuschlag ⟨2026, 12, 26⟩ (10 * 60) ⟨.nein, true⟩ = .ja ∧
@@ -249,7 +270,9 @@ example : zeitzuschlag ⟨1973, 12, 31⟩ (20 * 60) ⟨.nein, true⟩ = .offen �
     zeitzuschlag ⟨1974, 1, 1⟩ (20 * 60) ⟨.nein, true⟩ = .ja ∧
     zeitzuschlag ⟨1980, 4, 9⟩ (10 * 60) ⟨.nein, true⟩ = .offen ∧
     zeitzuschlag ⟨2000, 1, 1⟩ (10 * 60) ⟨.nein, true⟩ = .ja ∧
-    zeitzuschlag ⟨2026, 2, 30⟩ (20 * 60) ⟨.nein, true⟩ = .offen := by decide
+    zeitzuschlag ⟨2026, 2, 30⟩ (20 * 60) ⟨.nein, true⟩ = .offen ∧
+    zeitzuschlag ⟨2026, 12, 26⟩ 1440 ⟨.nein, true⟩ = .offen ∧
+    zeitzuschlag ⟨2026, 12, 26⟩ 1439 ⟨.nein, true⟩ = .ja := by decide
 
 /-- § 3 Abs 2 erhöht nie weniger als um die Hälfte (nach § 11 aufgerundet). -/
 theorem zeitzuschlag_mindestens_haelfte (g : Nat) : g + g / 2 ≤ mitZeitzuschlag g := by
@@ -275,10 +298,11 @@ example : urkundeGebuehr 100 [⟨9, true, false, false⟩, ⟨7, false, true, fa
 
 /-- § 8 (RS0038401): Die Pensionierung ist kein Verschulden: Der Anspruch besteht nach dem erbrachten Teil.
 Ausgewiesen: entfaltet nur `unvollendet`. -/
-theorem pensionierung_kein_verschulden (g p : Nat) (v : Bool) :
-    unvollendet g p false v = aufrunden10 ((g * min p 100 + 99) / 100) := by
-  simp [unvollendet]
+theorem pensionierung_kein_verschulden (g p q : Nat) (hp : p ≤ 100) (hq : q ≤ p) :
+    unvollendet g p false q = some (aufrunden10 ((g * p + 99) / 100)) := by
+  have : ¬ (100 < p ∨ p < q) := by omega
+  simp [unvollendet, this]
 
-example : unvollendet 100000 75 false false = 75000 := by decide
+example : unvollendet 100000 75 false 0 = some 75000 := by decide
 
 end AustrianLawLean.NTG.Zuschlaege

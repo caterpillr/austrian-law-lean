@@ -54,6 +54,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/MTDG/Anerkennung.lean",
         "AustrianLawLean/MTDG/Ausuebung.lean",
         "AustrianLawLean/MTDG/Berechtigung.lean",
         "AustrianLawLean/MTDG/Pflichten.lean"

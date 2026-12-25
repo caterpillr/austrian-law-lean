@@ -78,6 +78,9 @@ betrifft die Stufen der §§ 19 bis 25.
 * § 20a Abs 3 Satz 1 (was die Gebühr der Feilbietung umfasst) und die Feilbietungen, die die Übergangsbestimmungen
   ausnehmen.
 * Die Beträge für Tätigkeiten bis 30. April 2023.
+* § 4 (Halbierung der Wertgebühr: beigestellter Entwurf, Bekräftigung einer Privaturkunde bei Geschäften nach den §§ 18
+  bis 20 und 22, Formblatt): nur in `AustrianLawLean.NTG.Tarif` bei § 18 Abs 1 umgesetzt, nicht für die Tarife dieses
+  Moduls.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -270,8 +273,9 @@ def durchfuehrung (b entlohnung : Nat) : Nat :=
   if b ≤ 727000 then aufrunden10 (entlohnung * 2 / 3 + (if entlohnung * 2 % 3 = 0 then 0 else 1))
   else aufrunden10 ((entlohnung + 1) / 2)
 
-/-- § 21 Satz 2: Werden sämtliche Urkunden im elektronischen Rechtsverkehr übermittelt, kommen 9,10 Euro dazu. Nur für die Fälle des § 21; bei
-der Feilbietung (§ 20a Abs 3) gibt es diesen Zuschlag nicht, der Aufrufer nimmt dort `durchfuehrung`. -/
+/-- § 21 Satz 2: Werden sämtliche Urkunden im elektronischen Rechtsverkehr übermittelt, kommen 9,10 Euro dazu. *Lesart:* Die
+Erhöhung steht nur in § 21; § 20a Abs 3 nennt sie für die Feilbietung nicht und verweist nicht darauf, darum nimmt der
+Aufrufer dort `durchfuehrung`. -/
 def durchfuehrungMitErv (bewirkt : Datum) (b entlohnung : Nat) (alleImErv : Bool) : Option Nat :=
   abStichtag bewirkt (durchfuehrung b entlohnung + (if alleImErv then 910 else 0))
 

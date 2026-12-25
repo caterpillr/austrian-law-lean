@@ -80,13 +80,15 @@ def zeitgebuehrAus (stichtag : Datum) (z : Zeitaufwand) : Option Nat :=
   if z.verfassen + z.besprechungen + z.vorarbeiten + z.wege < z.mitFesterGebuehr then none
   else zeitgebuehr stichtag z.minuten
 
-/-- § 6 Abs 4: Wertgebühr (oder feste Gebühr) samt Wegzeit, wenn die gewöhnlich in der Kanzlei vorgenommene Tätigkeit
-auf Verlangen der Partei auswärts vorgenommen wird. -/
-def mitWegen (stichtag : Datum) (wertOderFest wegMinuten : Nat) (gewoehnlichInKanzlei aufVerlangenAuswaerts : Bool) :
-    Option Nat :=
+/-- § 6 Abs 4: Wertgebühr (oder feste Gebühr) samt Wegzeit, wenn die gewöhnlich in der Kanzlei vorgenommene Tätigkeit,
+„für die eine Wertgebühr zu entrichten ist“, auf Verlangen der Partei auswärts vorgenommen wird. Sonst bleibt der
+Betrag, ohne Wegzeit nach diesem Absatz (bei einer Zeitgebühr zählt der Weg nach Abs 2). -/
+def mitWegen (stichtag : Datum) (gebuehr wegMinuten : Nat)
+    (gewoehnlichInKanzlei wertgebuehrGeschuldet aufVerlangenAuswaerts : Bool) : Option Nat :=
   if geltend stichtag then
-    some (if gewoehnlichInKanzlei && aufVerlangenAuswaerts then wertOderFest + zeitgebuehrBetrag wegMinuten
-      else wertOderFest)
+    some (if gewoehnlichInKanzlei && wertgebuehrGeschuldet && aufVerlangenAuswaerts then
+      gebuehr + zeitgebuehrBetrag wegMinuten
+      else gebuehr)
   else none
 
 /-- § 6 Abs 5: Für Proteste kann die Zeitgebühr angesprochen werden, wenn sie außerhalb des Amtssitzortes (in Wien
@@ -142,9 +144,12 @@ example : Zeitaufwand.minuten ⟨30, 20, 0, 15, 10⟩ = 55 ∧
     zeitgebuehrAus ⟨2024, 1, 1⟩ ⟨30, 20, 0, 15, 10⟩ = some 2580 ∧
     zeitgebuehrAus ⟨2023, 4, 30⟩ ⟨30, 20, 0, 15, 10⟩ = none := by decide
 
-/-- § 6 Abs 4: Wertgebühr und Wege nur, wenn beide Voraussetzungen vorliegen. -/
-example : mitWegen ⟨2024, 1, 1⟩ 17430 40 true true = some 20010 ∧ mitWegen ⟨2024, 1, 1⟩ 17430 40 true false = some 17430 ∧
-    mitWegen ⟨2024, 1, 1⟩ 17430 40 false true = some 17430 ∧ mitWegen ⟨2023, 4, 30⟩ 17430 40 true true = none := by
+/-- § 6 Abs 4: Wertgebühr und Wege nur, wenn alle drei Voraussetzungen vorliegen. -/
+example : mitWegen ⟨2024, 1, 1⟩ 17430 40 true true true = some 20010 ∧
+    mitWegen ⟨2024, 1, 1⟩ 17430 40 true true false = some 17430 ∧
+    mitWegen ⟨2024, 1, 1⟩ 17430 40 true false true = some 17430 ∧
+    mitWegen ⟨2024, 1, 1⟩ 17430 40 false true true = some 17430 ∧
+    mitWegen ⟨2023, 4, 30⟩ 17430 40 true true true = none := by
   decide
 
 /-- § 6 Abs 5. -/

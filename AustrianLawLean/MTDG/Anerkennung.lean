@@ -20,13 +20,16 @@ Zitate (am 25. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 49 Abs 1 Z 5 MTD-Gesetz 2024:** „dem partiellen Zugang stehen keine zwingenden Gründe des Allgemeininteresses entgegen.“
 * **§ 53 Abs 1 MTD-Gesetz 2024:** „mit einer Bewilligung der Landeshauptfrau / des Landeshauptmannes bis zur Höchstdauer von zwei Jahren ausüben.“
 * **§ 53 Abs 2 MTD-Gesetz 2024:** „Fehlendes Wissen in grundlegenden berufsspezifischen Fächern oder mangelnde Kenntnisse der deutschen Sprache schließen eine Tätigkeit zu Fortbildungszwecken aus.“
+* **§ 59 Abs 3 MTD-Gesetz 2024** (`NOR40264064`): „Die zum Zeitpunkt des Inkrafttretens des Bundesgesetzes BGBl. I Nr. 100/2024 anhängigen Verfahren gemäß §§ 6b, 6f, 6g, 8a, 8b und 9 MTD-Gesetz, BGBl. Nr. 460/1992, sind nach den Bestimmungen des Bundesgesetzes BGBl. I Nr. 100/2024 fortzusetzen und abzuschließen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. September 2024 (§ 60 Abs 1). Verfahren nach §§ 6b ff. MTD-Gesetz 1992, die damals anhängig waren, sind nach dem
-neuen Gesetz fortzusetzen (§ 59 Abs 3); das alte Recht ist nicht gelesen. Die Funktionen mit `Option`-Ergebnis geben für frühere Verfahren `none`; die übrigen formulieren nur die Regel der gelesenen Fassung.
+Das Gesetz gilt seit 1. September 2024 (§ 60 Abs 1). Die am 1. September 2024 anhängigen Verfahren nach §§ 6b, 6f, 6g, 8a, 8b
+und 9 MTD-Gesetz 1992 sind nach dem neuen Gesetz fortzusetzen (§ 59 Abs 3); das alte Recht ist nicht gelesen. Die
+Fristfunktionen nehmen dafür die Eingabe `anhaengig`; ohne sie geben sie für frühere Tage `none`. Die übrigen Funktionen
+formulieren nur die Regel der gelesenen Fassung.
 
 ## Rechtsprechung
 
@@ -44,7 +47,9 @@ Abgefragt am 25. Dezember 2026: `ris.py judikatur "MTDG 2024 §44"` und `"§49"`
 
 ## Annahmen
 
-Die Aussetzung des § 44 Abs 7 zählt ab dem Aussetzungsantrag (*Lesart*). ‚Drei Jahre‘ Berufsausübung (§ 44 Abs 3) wird als Summe der Monate eingegeben (Unterbrechungen kennt das Modell nicht);
+Die Aussetzung des § 44 Abs 7 zählt ab dem Aussetzungsantrag (*Lesart*). Ob bei einem anhängigen Verfahren die Frist ab dem alten
+Tag oder ab dem 1. September 2024 zählt, sagt § 59 Abs 3 nicht: Das Ergebnis ist nur dort offen,
+wo die beiden Zählweisen auseinandergehen. ‚Drei Jahre‘ Berufsausübung (§ 44 Abs 3) wird als Summe der Monate eingegeben (Unterbrechungen kennt das Modell nicht);
 die Höchstdauern des Lehrgangs und der Fortbildungstätigkeit rechnen vom ersten bis zum letzten Tag. Behördenfristen (§ 44 Abs 6, Abs 7) enden nach § 33 Abs 2 AVG
 am nächsten Werktag, wenn sie auf einen freien Tag fallen (*Lesart*; die AVG-Anwendung folgt aus dem Verwaltungsverfahren). Die
 Zweijahresfrist des § 44 Abs 11 und 12 ist ein bloßer Zeitablauf ohne Handlung und bleibt am rechnerischen Tag stehen (*Lesart*;
@@ -137,11 +142,15 @@ theorem wahlrecht_ausgenommen_litb :
     ausgleich .ja .hoeher = .bedingung ⟨true, false⟩ := by decide
 
 /-- § 44 Abs 4: der Anpassungslehrgang dauert höchstens drei Jahre. `erster` und `letzter` sind der erste und der letzte Tag des
-Lehrgangs (beide zählen mit, *Lesart*).
+Lehrgangs (beide zählen mit, *Lesart*). `some true` heißt nur, dass die Höchstdauer eingehalten ist; `none`: der letzte Tag
+liegt vor dem ersten.
 @key 20012653/p44/abs4/satz1 -/
-def lehrgangsDauerZulaessig (erster letzter : Datum) : Bool := Datum.lt letzter (erster.plusJahre 3)
+def lehrgangsDauerZulaessig (erster letzter : Datum) : Option Bool :=
+  if Datum.lt letzter erster then none else some (Datum.lt letzter (erster.plusJahre 3))
 
-example : lehrgangsDauerZulaessig ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = true ∧ lehrgangsDauerZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = false := by
+example : lehrgangsDauerZulaessig ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = some true ∧
+    lehrgangsDauerZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = some false ∧
+    lehrgangsDauerZulaessig ⟨2026, 1, 1⟩ ⟨2025, 12, 31⟩ = none := by
   decide +kernel
 
 /-! ## § 44 Abs 6 und 7: Verfahrensfristen -/
@@ -150,57 +159,98 @@ example : lehrgangsDauerZulaessig ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = true ∧
 def behoerdenfristEnde (beginn : Datum) (monate : Nat) : Fristende.Ende :=
   Fristende.Regel.avg33.ende Fristende.argKalender (beginn.plusMonate monate).toTag
 
+/-- Ist eine Frist von `monate` Monaten ab `beginn` am Tag `tag` noch offen? `massgeblich` ist der Tag, an den die Geltung
+anknüpft. Liegt er vor dem 1. September 2024, gilt das neue Recht nur für ein damals anhängiges Verfahren (§ 59 Abs 3,
+`anhaengig`; nur für die dort genannten Verfahren), sonst `none`. Für ein solches Verfahren sagt das Gesetz nicht, ob die
+Frist ab `beginn` oder ab dem 1. September 2024 zählt: offen, wo die beiden Lesarten auseinandergehen (*Lesart*). -/
+def fristNochOffen (anhaengig : Bool) (massgeblich beginn : Datum) (monate : Nat) (tag : Datum) : Option Wertung :=
+  let alt := (behoerdenfristEnde beginn monate).rechtzeitig tag.toTag
+  if Datum.lt massgeblich ⟨2024, 9, 1⟩ then
+    if anhaengig then
+      some (match alt, (behoerdenfristEnde ⟨2024, 9, 1⟩ monate).rechtzeitig tag.toTag with
+        | .ja, _ => .ja
+        | _, .nein => .nein
+        | _, _ => .offen)
+    else none
+  else some alt
+
 /-- § 44 Abs 6 Satz 1 und 2: ist die Behörde am Tag `tag` noch innerhalb der Frist? Empfangsbestätigung binnen eines Monats ab Einlangen,
-Entscheidung binnen vier Monaten ab vollständiger Vorlage. `none` vor dem 1. September 2024.
+Entscheidung binnen vier Monaten ab vollständiger Vorlage. `anhaengig`: das Verfahren war am 1. September 2024 anhängig
+(§ 59 Abs 3). `none` für frühere Unterlagen ohne anhängiges Verfahren und für einen Tag vor dem Einlangen.
 @key 20012653/p44/abs6/satz1 -/
-def bestaetigungsfristOffen (einlangen tag : Datum) : Option Wertung :=
-  abStichtag ⟨2024, 9, 1⟩ einlangen ((behoerdenfristEnde einlangen 1).rechtzeitig tag.toTag)
+def bestaetigungsfristOffen (anhaengig : Bool) (einlangen tag : Datum) : Option Wertung :=
+  if Datum.lt tag einlangen then none else fristNochOffen anhaengig einlangen einlangen 1 tag
 
 /-- § 44 Abs 6 Satz 2 und 3 mit § 6 Abs 4 Satz 3 DLG (`NOR40202675`): Entscheidung binnen vier Monaten ab vollständiger Vorlage. Wurde
 beim Einheitlichen Ansprechpartner eingebracht, beginnt die Frist „erst mit dem dritten Werktag nach der Einbringung“; diesen Tag gibt
-der Aufrufer als `eapBeginn` an (ob der Samstag als Werktag zählt, ist offen).
+der Aufrufer als `eapBeginn` an (ob der Samstag als Werktag zählt, ist offen). `anhaengig` wie oben; `none` für einen Tag vor
+der vollständigen Vorlage.
 @key 20012653/p44/abs6/satz2
 @key 20012653/p44/abs6/satz3 -/
-def entscheidungsfristOffen (vollstaendig : Datum) (eapBeginn : Option Datum) (tag : Datum) : Option Wertung :=
+def entscheidungsfristOffen (anhaengig : Bool) (vollstaendig : Datum) (eapBeginn : Option Datum) (tag : Datum) :
+    Option Wertung :=
   -- Die Frist läuft ab vollständiger Vorlage, beim Einheitlichen Ansprechpartner nicht vor `eapBeginn`.
   let beginn := match eapBeginn with
     | some e => if Datum.lt vollstaendig e then e else vollstaendig
     | none => vollstaendig
-  abStichtag ⟨2024, 9, 1⟩ vollstaendig ((behoerdenfristEnde beginn 4).rechtzeitig tag.toTag)
+  if Datum.lt tag vollstaendig then none else fristNochOffen anhaengig vollstaendig beginn 4 tag
 
 /-- § 44 Abs 7: Nach einer Aussetzung von länger als sechs Monaten sind mit dem Fortsetzungsantrag neue Nachweise vorzulegen.
+`none`: der Fortsetzungsantrag liegt vor dem Aussetzungsantrag (unmögliche Eingabe).
 @key 20012653/p44/abs7/satz1-3
 @key 20012653/p44/abs7/z1
 @key 20012653/p44/abs7/z2
 @key 20012653/p44/abs7/s1/satz1 -/
-def neueNachweise (aussetzungsantrag fortsetzung : Datum) : Bool := Datum.lt (aussetzungsantrag.plusMonate 6) fortsetzung
+def neueNachweise (aussetzungsantrag fortsetzung : Datum) : Option Bool :=
+  if Datum.lt fortsetzung aussetzungsantrag then none
+  else some (Datum.lt (aussetzungsantrag.plusMonate 6) fortsetzung)
 
 /-- § 44 Abs 7 letzter Satz: ohne rechtzeitigen Fortsetzungsantrag wird das Verfahren ein Jahr nach dem Aussetzungsantrag eingestellt.
-`ja`: einzustellen (Stand am Tag `tag`). `fortsetzung = none`: kein Antrag. `none`: Aussetzungsantrag vor dem 1. September 2024.
+`ja`: einzustellen (Stand am Tag `tag`). `fortsetzung = none`: kein Antrag. `anhaengig` wie oben (§ 59 Abs 3). `none`:
+Aussetzungsantrag vor dem 1. September 2024 ohne anhängiges Verfahren, oder Fortsetzung oder Tag vor dem Aussetzungsantrag.
 @key 20012653/p44/abs7/s1/satz2 -/
-def einzustellen (aussetzungsantrag : Datum) (fortsetzung : Option Datum) (tag : Datum) : Option Wertung :=
-  let ende := behoerdenfristEnde aussetzungsantrag 12
-  abStichtag ⟨2024, 9, 1⟩ aussetzungsantrag <|
+def einzustellen (anhaengig : Bool) (aussetzungsantrag : Datum) (fortsetzung : Option Datum) (tag : Datum) : Option Wertung :=
+  let offenAm (d : Datum) := fristNochOffen anhaengig aussetzungsantrag aussetzungsantrag 12 d
+  if Datum.lt tag aussetzungsantrag then none else
     match fortsetzung with
-    | some f => Wertung.und (Wertung.nicht (ende.rechtzeitig f.toTag)) (Wertung.nicht (ende.rechtzeitig tag.toTag))
-    | none => Wertung.nicht (ende.rechtzeitig tag.toTag)
+    | some f =>
+      if Datum.lt f aussetzungsantrag then none
+      else (offenAm f).bind fun rf => (offenAm tag).map fun rt => Wertung.und (Wertung.nicht rf) (Wertung.nicht rt)
+    | none => (offenAm tag).map Wertung.nicht
 
 /-- Die Sechsmonatsgrenze: am Tag sechs Monate nach dem Antrag genügt der alte Nachweis, am Tag danach nicht mehr (Beispieldatum). -/
 theorem anerkennung_sechs_monate_grenze :
-    neueNachweise ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = false ∧ neueNachweise ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = true := by decide +kernel
+    neueNachweise ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some false ∧ neueNachweise ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some true ∧
+    neueNachweise ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by decide +kernel
 
 /-- Fällt der Jahrestag auf einen Sonntag (1. November 2026), läuft die Frist erst am Montag ab. -/
 theorem einstellung_an_wochenende :
-    einzustellen ⟨2025, 11, 1⟩ none ⟨2026, 11, 2⟩ = some .nein ∧ einzustellen ⟨2025, 11, 1⟩ none ⟨2026, 11, 3⟩ = some .ja := by
+    einzustellen false ⟨2025, 11, 1⟩ none ⟨2026, 11, 2⟩ = some .nein ∧
+    einzustellen false ⟨2025, 11, 1⟩ none ⟨2026, 11, 3⟩ = some .ja := by
   decide +kernel
 
-example : einzustellen ⟨2025, 11, 1⟩ (some ⟨2026, 5, 1⟩) ⟨2027, 1, 1⟩ = some .nein ∧
-    einzustellen ⟨2024, 8, 31⟩ none ⟨2026, 1, 1⟩ = none ∧
-    bestaetigungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧ bestaetigungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
-    entscheidungsfristOffen ⟨2026, 3, 2⟩ none ⟨2026, 7, 2⟩ = some .ja ∧ entscheidungsfristOffen ⟨2026, 3, 2⟩ none ⟨2026, 7, 3⟩ = some .nein ∧
-    entscheidungsfristOffen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 7, 3⟩ = some .ja ∧
-    entscheidungsfristOffen ⟨2026, 6, 1⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 9, 1⟩ = some .ja ∧
-    entscheidungsfristOffen ⟨2024, 8, 1⟩ none ⟨2024, 9, 2⟩ = none := by decide +kernel
+example : einzustellen false ⟨2025, 11, 1⟩ (some ⟨2026, 5, 1⟩) ⟨2027, 1, 1⟩ = some .nein ∧
+    einzustellen false ⟨2024, 8, 31⟩ none ⟨2026, 1, 1⟩ = none ∧
+    einzustellen false ⟨2025, 11, 1⟩ (some ⟨2025, 10, 1⟩) ⟨2027, 1, 1⟩ = none ∧
+    einzustellen false ⟨2025, 11, 1⟩ none ⟨2025, 10, 1⟩ = none ∧
+    bestaetigungsfristOffen false ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
+    bestaetigungsfristOffen false ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
+    bestaetigungsfristOffen false ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧
+    entscheidungsfristOffen false ⟨2026, 3, 2⟩ none ⟨2026, 7, 2⟩ = some .ja ∧
+    entscheidungsfristOffen false ⟨2026, 3, 2⟩ none ⟨2026, 7, 3⟩ = some .nein ∧
+    entscheidungsfristOffen false ⟨2026, 3, 2⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 7, 3⟩ = some .ja ∧
+    entscheidungsfristOffen false ⟨2026, 6, 1⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 9, 1⟩ = some .ja ∧
+    entscheidungsfristOffen false ⟨2024, 8, 1⟩ none ⟨2024, 9, 2⟩ = none ∧
+    entscheidungsfristOffen false ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = none := by decide +kernel
+
+/-- § 59 Abs 3: ein am 1. September 2024 anhängiges Verfahren. Läuft die Frist auch ab dem alten Tag noch, ist sie nicht abgelaufen;
+ist sie ab dem 1. September 2024 abgelaufen, ist sie es jedenfalls; dazwischen ist offen. -/
+theorem anhaengiges_verfahren_fristen :
+    entscheidungsfristOffen true ⟨2024, 8, 1⟩ none ⟨2024, 9, 2⟩ = some .ja ∧
+    entscheidungsfristOffen true ⟨2024, 8, 1⟩ none ⟨2024, 12, 20⟩ = some .offen ∧
+    entscheidungsfristOffen true ⟨2024, 8, 1⟩ none ⟨2025, 2, 1⟩ = some .nein ∧
+    einzustellen true ⟨2024, 8, 1⟩ none ⟨2025, 8, 15⟩ = some .offen ∧
+    einzustellen true ⟨2024, 8, 1⟩ none ⟨2025, 9, 10⟩ = some .ja := by decide +kernel
 
 /-! ## § 44 Abs 11 und 12, § 52 Abs 2 und 3: vorläufige Assistenztätigkeit -/
 
@@ -308,11 +358,15 @@ example : bewilligungMoeglich .ja .nein .nein = .offen ∧ bewilligungMoeglich .
     bewilligungMoeglich .nein .nein .nein = .nein := by decide
 
 /-- § 53 Abs 1: „bis zur Höchstdauer von zwei Jahren“.
-Erster und letzter Tag der Tätigkeit zählen mit (*Lesart*).
+Erster und letzter Tag der Tätigkeit zählen mit (*Lesart*). `some true` heißt nur, dass die Höchstdauer eingehalten ist;
+`none`: der letzte Tag liegt vor dem ersten.
 @key 20012653/p53/abs1/satz1 -/
-def bewilligungsDauerZulaessig (erster letzter : Datum) : Bool := Datum.lt letzter (erster.plusJahre 2)
+def bewilligungsDauerZulaessig (erster letzter : Datum) : Option Bool :=
+  if Datum.lt letzter erster then none else some (Datum.lt letzter (erster.plusJahre 2))
 
-example : bewilligungsDauerZulaessig ⟨2026, 3, 2⟩ ⟨2028, 3, 1⟩ = true ∧ bewilligungsDauerZulaessig ⟨2026, 3, 2⟩ ⟨2028, 3, 2⟩ = false := by
+example : bewilligungsDauerZulaessig ⟨2026, 3, 2⟩ ⟨2028, 3, 1⟩ = some true ∧
+    bewilligungsDauerZulaessig ⟨2026, 3, 2⟩ ⟨2028, 3, 2⟩ = some false ∧
+    bewilligungsDauerZulaessig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.MTDG.Anerkennung

@@ -177,12 +177,14 @@ def Gruendung.mindestinhaltFall (g : Gruendung) (f : Fassung) : Bool :=
 
 /-- § 5 Abs 8 und 8a: Bemessungsgrundlage für die Beurkundung oder Beglaubigung am Tag `tag`. Die Grundregel
 (Nennbetrag, Ausgabebetrag) nennt nur die Beurkundung; das Modell wendet sie auch auf die Beglaubigung an (Lesart).
-`none`: Tag nicht erfasst, oder Juli 2013 bis Februar 2014 mit mindestens 35 000 Euro Stammkapital (Kopf, Lesarten). -/
+`none`: Tag nicht erfasst, Juli 2013 bis Februar 2014 mit mindestens 35 000 Euro Stammkapital (Kopf, Lesarten), oder
+widersprüchliche Eingabe (Ein-Personen-Erklärung, die nicht unter die GmbH-Gruppe des Abs 8 Satz 3 fällt). -/
 def gruendungsGrundlage (tag : Datum) (g : Gruendung) : Option Nat :=
   match fassung tag with
   | none => none
   | some f =>
-    if g.mindestinhaltFall f then some 50000
+    if g.einPersonenErklaerung && !g.gmbhBisVierNatuerliche then none
+    else if g.mindestinhaltFall f then some 50000
     else match f with
       | .nennbetrag => some g.kapitalGrundlage
       | .neugruendung2013 =>
@@ -233,6 +235,9 @@ example : gruendungsGrundlage ⟨2014, 2, 28⟩ (beispielNeu 3499999) = some 100
 /-- Ohne Ein-Personen-Erklärung und ohne GmbH-Fall: Ausgabebetrag vor Nennbetrag. -/
 example : gruendungsGrundlage ⟨2024, 5, 1⟩ ⟨100000, some 150000, false, false, 100000, false, false, false, false⟩ =
     some 150000 := by decide
+
+/-- Eine Ein-Personen-Erklärung ist immer ein Fall des Abs 8 Satz 3; beides verneint ist widersprüchlich. -/
+example : gruendungsGrundlage ⟨2024, 5, 1⟩ { beispielGmbH with gmbhBisVierNatuerliche := false } = none := by decide
 
 /-! ## Sätze -/
 

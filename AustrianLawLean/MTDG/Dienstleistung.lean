@@ -117,12 +117,17 @@ def abgelaufen (vollstaendig tag : Datum) (monate : Nat) : Wertung :=
     | _ => .offen
 
 /-- § 50 Abs 7 mit Abs 5 und 6: Darf die Dienstleistung am Tag `tag` aufgenommen werden? `vollstaendig` ist der Tag der vollständigen
-Meldung. Nach einem gefährlichen wesentlichen Unterschied gilt während der Monatsfrist des Abs 6 `nein`; ist sie um und weder bestanden
+Meldung. `none` auch, wenn eine Entscheidung vor der vollständigen Meldung ergangen sein soll, oder wenn die Entscheidung am Tag
+noch nicht zugestellt war (unmögliche Eingaben). Nach einem gefährlichen wesentlichen Unterschied gilt während der Monatsfrist des Abs 6 `nein`; ist sie um und weder bestanden
 noch untersagt, ist es offen (*Lesart*: Abs 7 nennt die „in Abs. 5 und 6 angeführten Fristen“). `none` vor dem 1. September 2024.
 @key 20012653/p50/abs5
 @key 20012653/p50/abs6/satz1
 @key 20012653/p50/abs7 -/
 def darfAufgenommenWerden (vollstaendig tag : Datum) (e : Entscheidung) : Option Wertung :=
+  if (e != .keine && Datum.lt tag vollstaendig) ||
+      (match e with
+        | .unterschied z => Datum.lt z vollstaendig || Datum.lt tag z
+        | _ => false) then none else
   abStichtag ⟨2024, 9, 1⟩ vollstaendig <|
     match e with
     | .positiv => .ja
@@ -154,9 +159,9 @@ theorem vor_einem_monat_nie (v t : Datum) (hv : Datum.lt v ⟨2024, 9, 1⟩ = fa
   · simp [darfAufgenommenWerden, abStichtag, hv, h1, hz]
 
 /-- Eine Untersagung sperrt, auch lange nach Fristablauf. -/
-theorem untersagung_sperrt (v t : Datum) (hv : Datum.lt v ⟨2024, 9, 1⟩ = false) :
+theorem untersagung_sperrt (v t : Datum) (hv : Datum.lt v ⟨2024, 9, 1⟩ = false) (ht : Datum.lt t v = false) :
     darfAufgenommenWerden v t .untersagt = some .nein := by
-  simp [darfAufgenommenWerden, abStichtag, hv]
+  simp [darfAufgenommenWerden, abStichtag, hv, ht]
 
 /-- Beispiel: vollständige Meldung am Montag, 2. März 2026. Die Zweimonatsfrist endet rechnerisch am Samstag, 2. Mai, nach § 33 Abs 2 AVG
 am Montag, 4. Mai; die Monatsfrist am Donnerstag, 2. April. -/
@@ -171,10 +176,15 @@ theorem dienstleistung_beispiel_fristen :
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 17⟩ (.unterschied ⟨2026, 3, 16⟩) = some .offen ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .untersagt = some .nein ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 6, 20⟩ (.unterschied ⟨2026, 6, 10⟩) = some .offen ∧
-    darfAufgenommenWerden ⟨2024, 8, 1⟩ ⟨2025, 1, 1⟩ .keine = none := by decide +kernel
+    darfAufgenommenWerden ⟨2024, 8, 1⟩ ⟨2025, 1, 1⟩ .keine = none ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ .positiv = none ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ (.unterschied ⟨2026, 3, 1⟩) = none ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ (.unterschied ⟨2026, 3, 16⟩) = none := by decide +kernel
 
-/-- § 50 Abs 6 Satz 1: Die Monatsfrist für die Eignungsprüfung läuft ab Zustellung der Entscheidung; `ja`: sie ist noch nicht abgelaufen. -/
+/-- § 50 Abs 6 Satz 1: Die Monatsfrist für die Eignungsprüfung läuft ab Zustellung der Entscheidung; `ja`: sie ist noch nicht abgelaufen.
+`none` vor dem 1. September 2024 und vor der Zustellung. -/
 def pruefungsfristOffen (zustellung tag : Datum) : Option Wertung :=
+  if Datum.lt tag zustellung then none else
   abStichtag ⟨2024, 9, 1⟩ zustellung ((Anerkennung.behoerdenfristEnde zustellung 1).rechtzeitig tag.toTag)
 
 /-- § 50 Abs 6 Satz 1 und 2: Zu untersagen ist, wenn ein wesentlicher Unterschied besteht, **der die Gesundheit gefährden könnte**, und
@@ -185,6 +195,7 @@ def zuUntersagen (wesentlicherUnterschied gesundheitsgefaehrdend nachweisErbrach
 
 example : pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧ pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
     zuUntersagen .ja .ja .nein = .ja ∧ zuUntersagen .ja .nein .nein = .nein ∧ zuUntersagen .ja .ja .ja = .nein ∧
-    zuUntersagen .ja .offen .nein = .offen ∧ zuUntersagen .ja .ja .offen = .offen := by decide +kernel
+    zuUntersagen .ja .offen .nein = .offen ∧ zuUntersagen .ja .ja .offen = .offen ∧
+    pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.MTDG.Dienstleistung

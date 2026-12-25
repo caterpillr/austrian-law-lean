@@ -56,14 +56,20 @@ Eignung, die Sprachkenntnisse und die Handlungsfähigkeit sind Eingaben. Beim Be
 * @nicht-modelliert 20012653/p28/abs1: Umschreibung der Berufsausübung durch Verweis auf die Berufsbilder (§§ 4 bis 24): Katalog.
 * @nicht-modelliert 20012653/p28/abs3: Telemedizin: „kann erfolgen“ unter der Bedingung der Vertretbarkeit, Aufklärung; keine Zahl und keine Frist.
 * @nicht-modelliert 20012653/p30/abs1: Begriff des Berufssitzes (Ort); Tatsachenfrage, Eingabe.
+* @nicht-modelliert 20012653/p30/abs5/satz1: Pflicht, den Berufssitz hygienisch zu halten; die Folge eines Mangels steht in `massnahme`.
+* @nicht-modelliert 20012653/p30/abs5/satz2: Regelmäßige Überprüfung durch die Amtsärztin oder den Amtsarzt: Vollzug.
+* @nicht-modelliert 20012653/p30/abs5/satz3: Anlass für eine Überprüfung: Vollzug.
 * @nicht-modelliert 20012653/p35/abs3: Informationen über die Berufshaftpflichtversicherung bereitstellen: Informationspflicht ohne Voraussetzung.
 * @nicht-modelliert 20012653/p39/abs3: Aufklärung über Behandlungsablauf, Kosten und Versicherungsschutz: Inhalte ohne Schwelle.
 * @nicht-modelliert 20012653/p57/abs2: Versuch.
 * @nicht-modelliert 20012653/p45/abs1: Beschreibung des Anpassungslehrgangs (Ort, Zusatzausbildung, Bewertung).
 * @nicht-modelliert 20012653/p45/abs2/satz2: Aufzeichnungen über die Tätigkeiten und ihre Abzeichnung.
+* @nicht-modelliert 20012653/p45/abs2/z1: Abzeichnung der Aufzeichnungen mit Kurzbeurteilung: Aufzeichnungspflicht.
+* @nicht-modelliert 20012653/p45/abs2/z2: Vorlage der Aufzeichnungen zur Bewertung: Aufzeichnungspflicht.
+* @nicht-modelliert 20012653/p45/abs2/s1: Schlusswort ‚sind‘ der Aufzeichnungspflicht.
 * @nicht-modelliert 20012653/p59/abs1: Fortbestand alter Berufsberechtigungen: Eingabe `altberechtigt` in `berechtigt`.
 * @nicht-modelliert 20012653/p59/abs2: Fortbestand alter Bescheide.
-* @nicht-modelliert 20012653/p59/abs3: Anhängige Verfahren.
+* @nicht-modelliert 20012653/p59/abs3: Anhängige Verfahren: Eingabe `anhaengig` in `MTDG/Anerkennung.lean`.
 * @nicht-modelliert 20012653/p59/abs5: in `MTDG/Pflichten.lean`.
 * @nicht-modelliert 20012653/p60/abs1: Inkrafttreten am 1. September 2024: als `inkrafttreten` geführt.
 * @nicht-modelliert 20012653/p60/abs2: §§ 4 ff Z 4 (Verordnung von Arzneimitteln) erst ab 1. September 2025: Berufsbilder, nicht modelliert.
@@ -204,7 +210,7 @@ structure Anpassungseinsatz where
   /-- § 45 Abs 2: unmittelbarer Zusammenhang mit den zu erlernenden Fähigkeiten und Fertigkeiten. -/
   unmittelbarerZusammenhang : Bool
 
-/-- § 29 Abs 1 mit § 45 Abs 2 Satz 1.
+/-- § 29 Abs 1 mit § 45 Abs 2 Satz 1. Alle dort genannten Bedingungen sind Eingaben; `false` heißt, dass eine fehlt.
 @key 20012653/p29/abs1
 @key 20012653/p45/abs2/satz1 -/
 def anpassungsEinsatzZulaessig (e : Anpassungseinsatz) : Bool :=
@@ -235,7 +241,8 @@ def hilfspersonZulaessig (freiberuflich nachGenauenAnordnungen unterAufsicht : B
 example : hilfspersonZulaessig true true true = some true ∧ hilfspersonZulaessig true true false = some false ∧
     hilfspersonZulaessig false true true = none := by decide
 
-/-- § 28 Abs 4: Mit partiellem Berufszugang ist der Tätigkeitsbereich auf die anerkannten Tätigkeiten beschränkt.
+/-- § 28 Abs 4: Mit partiellem Berufszugang ist der Tätigkeitsbereich auf die anerkannten Tätigkeiten beschränkt. `true` heißt
+nur, dass diese Beschränkung nicht entgegensteht (die übrigen Berufspflichten sind damit nicht geprüft).
 @key 20012653/p28/abs4 -/
 def partiellErlaubt (imHerkunftsstaatBefaehigt anerkanntNach49 : Bool) : Bool := imHerkunftsstaatBefaehigt && anerkanntNach49
 
@@ -254,14 +261,16 @@ structure Sitze where
   /-- Nur vorübergehende Dienstleistung nach § 50. -/
   nurDienstleistung50 : Bool
 
-/-- § 30 Abs 2 bis 4 mit § 59 Abs 4 (Lesart: der Bestandsschutz gilt für „diese“ Sitze, nicht für neue). `none` vor dem 1. September 2024
-oder wenn mehr behalten würden, als es gab (unmögliche Eingabe).
+/-- § 30 Abs 2 bis 4 mit § 59 Abs 4 (Lesart: der Bestandsschutz gilt für „diese“ Sitze, nicht für neue). `none` vor dem 1. September 2024,
+wenn mehr behalten würden, als es gab, oder wenn jemand nur vorübergehende Dienstleistungen erbringt (§ 30 Abs 4) und doch
+Sitze in Österreich führt (unmögliche Eingaben).
 @key 20012653/p30/abs2
 @key 20012653/p30/abs3
 @key 20012653/p30/abs4
 @key 20012653/p59/abs4 -/
 def sitzeZulaessig (tag : Datum) (s : Sitze) : Option Bool :=
-  if Datum.lt tag inkrafttreten || decide (s.am31August2024 < s.behalten) then none
+  if Datum.lt tag inkrafttreten || decide (s.am31August2024 < s.behalten) ||
+      (s.nurDienstleistung50 && decide (0 < s.behalten + s.neu)) then none
   else if s.nurDienstleistung50 then some true
   else if s.neu == 0 && decide (2 < s.am31August2024) then some (decide (0 < s.behalten))
   else some (decide (0 < s.behalten + s.neu) && decide (s.behalten + s.neu ≤ 2))
@@ -285,7 +294,8 @@ theorem neuer_sitz_nur_bis_zwei (tag : Datum) (s : Sitze) (hn : 0 < s.neu) (h : 
 example : sitzeZulaessig ⟨2026, 1, 1⟩ ⟨3, 3, 0, false⟩ = some true ∧ sitzeZulaessig ⟨2026, 1, 1⟩ ⟨3, 2, 1, false⟩ = some false ∧
     sitzeZulaessig ⟨2026, 1, 1⟩ ⟨0, 0, 2, false⟩ = some true ∧ sitzeZulaessig ⟨2026, 1, 1⟩ ⟨0, 0, 3, false⟩ = some false ∧
     sitzeZulaessig ⟨2026, 1, 1⟩ ⟨0, 0, 0, false⟩ = some false ∧ sitzeZulaessig ⟨2026, 1, 1⟩ ⟨0, 0, 0, true⟩ = some true ∧
-    sitzeZulaessig ⟨2024, 8, 31⟩ ⟨0, 0, 1, false⟩ = none ∧ sitzeZulaessig ⟨2026, 1, 1⟩ ⟨1, 2, 0, false⟩ = none := by
+    sitzeZulaessig ⟨2024, 8, 31⟩ ⟨0, 0, 1, false⟩ = none ∧ sitzeZulaessig ⟨2026, 1, 1⟩ ⟨1, 2, 0, false⟩ = none ∧
+    sitzeZulaessig ⟨2026, 1, 1⟩ ⟨0, 0, 1, true⟩ = none ∧ sitzeZulaessig ⟨2026, 1, 1⟩ ⟨1, 1, 0, true⟩ = none := by
   decide +kernel
 
 /-! ## § 30 Abs 5 und 6: Überprüfung des Berufssitzes -/
@@ -299,7 +309,7 @@ structure Massnahmen where
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 5 Satz 4 und Abs 6.
-@key 20012653/p30/abs5
+@key 20012653/p30/abs5/satz4
 @key 20012653/p30/abs6 -/
 def massnahme (hygienisch gefahrDurchMissstaende : Wertung) : Massnahmen :=
   ⟨gefahrDurchMissstaende, Wertung.nicht hygienisch⟩
@@ -426,6 +436,7 @@ structure Logopaedieausnahme where
   taetigkeitDerLogopaedie : Bool
   /-- Beginn des Dienstverhältnisses zu einer Krankenanstalt in Österreich (`none`: keines). -/
   dienstverhaeltnisSeit : Option Datum
+  /-- Besteht das Dienstverhältnis am geprüften Tag? -/
   besteht : Bool
   konkreteAnordnung : Bool
   aufsicht : Bool
@@ -433,19 +444,25 @@ structure Logopaedieausnahme where
   klinischeLinguistik : Bool
 
 /-- § 57 Abs 3 mit § 60 Abs 5: ausgenommen von § 57 Abs 1 Z 1 ist, wer alle Voraussetzungen erfüllt; das Dienstverhältnis besteht
-„spätestens seit dem 1. Jänner 2025“. `none` vor dem 1. September 2024; nach dem 1. Jänner 2035 ist die Ausnahme außer Kraft.
+„spätestens seit dem 1. Jänner 2025“. `none` vor dem 1. September 2024 und bei einem angeblich bestehenden Dienstverhältnis,
+das keinen Beginn hat oder erst nach dem geprüften Tag beginnt (unmögliche Eingabe); nach dem 1. Jänner 2035 ist die
+Ausnahme außer Kraft.
 @key 20012653/p57/abs3
 @key 20012653/p60/abs5 -/
 def logopaedieAusgenommen (tag : Datum) (a : Logopaedieausnahme) : Option Bool :=
-  if Datum.lt tag inkrafttreten then none
+  if Datum.lt tag inkrafttreten ||
+      (a.besteht && (match a.dienstverhaeltnisSeit with | none => true | some d => Datum.lt tag d)) then none
   else some (Datum.le tag ⟨2035, 1, 1⟩ && a.taetigkeitDerLogopaedie && a.besteht &&
     (match a.dienstverhaeltnisSeit with | none => false | some d => Datum.le d ⟨2025, 1, 1⟩) &&
     a.konkreteAnordnung && a.aufsicht && a.klinischeLinguistik)
 
 /-- Nach dem 1. Jänner 2035 gibt es die Ausnahme nicht mehr. -/
-theorem logopaedie_nach_2035_nicht (a : Logopaedieausnahme) (tag : Datum) (h : Datum.le tag ⟨2035, 1, 1⟩ = false)
-    (h0 : Datum.lt tag inkrafttreten = false) : logopaedieAusgenommen tag a = some false := by
-  simp [logopaedieAusgenommen, h, h0]
+theorem logopaedie_nach_2035_nicht (a : Logopaedieausnahme) (tag : Datum) (h : Datum.le tag ⟨2035, 1, 1⟩ = false) :
+    logopaedieAusgenommen tag a ≠ some true := by
+  unfold logopaedieAusgenommen
+  split
+  · simp
+  · simp [h]
 
 /-- Beispiel: alle Voraussetzungen. -/
 def musterLogopaedie : Logopaedieausnahme := ⟨true, some ⟨2025, 1, 1⟩, true, true, true, true⟩
@@ -456,6 +473,9 @@ theorem logopaedie_grenzen :
     logopaedieAusgenommen ⟨2035, 1, 2⟩ musterLogopaedie = some false ∧
     logopaedieAusgenommen ⟨2026, 1, 1⟩ { musterLogopaedie with dienstverhaeltnisSeit := some ⟨2025, 1, 2⟩ } = some false ∧
     logopaedieAusgenommen ⟨2024, 8, 31⟩ musterLogopaedie = none ∧
+    logopaedieAusgenommen ⟨2026, 1, 1⟩ { musterLogopaedie with dienstverhaeltnisSeit := some ⟨2027, 1, 1⟩ } = none ∧
+    logopaedieAusgenommen ⟨2026, 1, 1⟩ { musterLogopaedie with dienstverhaeltnisSeit := none } = none ∧
+    logopaedieAusgenommen ⟨2026, 1, 1⟩ { musterLogopaedie with dienstverhaeltnisSeit := some ⟨2026, 1, 1⟩ } = some false ∧
     logopaedieAusgenommen ⟨2026, 1, 1⟩ { musterLogopaedie with aufsicht := false } = some false := by
   decide +kernel
 
