@@ -162,7 +162,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/GewO/Altanlagen376.lean",
+        "AustrianLawLean/GewO/Altberechtigungen376.lean",
+        "AustrianLawLean/GewO/Altberufe376.lean",
         "AustrianLawLean/GewO/Genehmigungspflicht74.lean",
+        "AustrianLawLean/GewO/Neuregelungen376.lean",
+        "AustrianLawLean/GewO/Vermittler376.lean",
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
       ],
       "notiz": "Z 39: Verweise auf die Strafbestimmungen der Gewerbeordnung; Z 73: Bestandsgeräte"
@@ -2705,6 +2710,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/GewO/AnhaengigeVerfahren379.lean",
         "AustrianLawLean/GewO/Genehmigungspflicht74.lean"
       ],
       "notiz": "Abs 122 und 123: Inkrafttreten"
@@ -3961,6 +3967,183 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/GewO/Markt286.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "373j",
+      "dokumentnummer": "NOR40177519",
+      "hash": "sha256:cca0ee70f2795933e5341dfbc2c6ea394cb2a8d2b500fad8a48818866c1794fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Vorwarnung373j.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "373k",
+      "dokumentnummer": "NOR40177520",
+      "hash": "sha256:2e4db2273a8b91bc17d73d2fc8f297b14daab85be9bd0065981047bf0b03b94e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Vorwarnung373j.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "373l",
+      "dokumentnummer": "NOR40177521",
+      "hash": "sha256:dcd0ca6cbe79affe50759685206339c52fa94f77589a31e92743b3c4c0deaf9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Vorwarnung373j.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "374",
+      "dokumentnummer": "NOR12082655",
+      "hash": "sha256:b03dadf61b39ced7bab0f96276d58eb82d6b6281a1f1bc64178d6f0532c0a822",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Weitergeltung375.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "375",
+      "dokumentnummer": "NOR40032714",
+      "hash": "sha256:41326f54308ebaea8eda262fcef5118cf64080bcffd2eae80cb20715cbebb5f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Weitergeltung375.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "380",
+      "dokumentnummer": "NOR12082661",
+      "hash": "sha256:ad09cb537d28dcefbe5e712cd70200038e72fbcd322e74f08f55f8da6ee1aba9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Weitergeltung375.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "377",
+      "dokumentnummer": "NOR40023876",
+      "hash": "sha256:00196917f94197aac99ac98fa7120ecaa70a3ecdc86992fd968ccfb80b8900e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Altberechtigungen376.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "378",
+      "dokumentnummer": "NOR12082659",
+      "hash": "sha256:4ef9cdd7eec6da65fe5b1777c515378a5a4c30054b1ef67f8377294d32f69297",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Altberechtigungen376.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "379",
+      "dokumentnummer": "NOR40212636",
+      "hash": "sha256:5c29c647c98255a8adb1c45196cdcdb7a2e72cc912574bcb17a3c563861ddcbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Altberechtigungen376.lean",
+        "AustrianLawLean/GewO/AnhaengigeVerfahren379.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40152952",
+      "dateien": [
+        "AustrianLawLean/GewO/IndustrieanlagenAnlage3.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Anl.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40177523",
+      "dateien": [
+        "AustrianLawLean/GewO/GefaehrlicheStoffeAnlage5.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "373i3",
+      "dokumentnummer": "NOR40212641",
+      "hash": "sha256:ea0dccd06425a4fe1163252c7fd5be60dd3e974030d1a174cd19b4f45f013a38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Vorwarnung373j.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160914",
+      "hash": "sha256:31bd216f73973c2a6ff3563e457d6673ae8db544fd5ac17d6c0c67f73e3f7f49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/AnhaengigeVerfahren379.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40113056",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/AnhaengigeVerfahren379.lean"
       ]
     }
   ],

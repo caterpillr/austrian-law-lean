@@ -39,6 +39,13 @@ import AustrianLawLean.GewO.Handwerk131
 import AustrianLawLean.GewO.Sorgfalt365o
 import AustrianLawLean.GewO.Vereinfacht359b
 import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
+import AustrianLawLean.GewO.Altanlagen376
+import AustrianLawLean.GewO.Altberechtigungen376
+import AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
+import AustrianLawLean.GewO.Neuregelungen376
+import AustrianLawLean.GewO.Meisterpruefung20
+import AustrianLawLean.GewO.Unfallbetrieb84b
+import AustrianLawLean.GewO.UnfallPflichten84d
 import AustrianLawLean.GewO.Versicherungsvermittlung137
 import AustrianLawLean.GewO.Zwangsmassnahmen360
 
@@ -503,6 +510,45 @@ theorem frage_inkassobuero_klage :
     inkassoDarf ⟨2026, 12, 25⟩ .abtretenLassen = some .verboten ∧
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen false .nein) = some .gestattet ∧
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen true .nein) = some .verboten := by
+  decide
+
+open GewO.Altanlagen376 in
+/-- **Frage:** Ihre Werkstatt stand schon am 1. August 1974 und brauchte damals keine Genehmigung als Betriebsanlage. Brauchen Sie nachträglich eine, weil erst die neue Gewerbeordnung sie verlangt?
+    **Antwort:** Nein. Die Behörde darf Ihnen trotzdem nachträglich Auflagen erteilen. Spätere Änderungen können eine Genehmigung brauchen. -/
+theorem frage_alte_werkstatt_genehmigung :
+    altErrichteteAnlage ⟨2026, 12, 25⟩ true false true = some .ohneGenehmigungMit79und81 ∧
+    GewO.Nachtraeglich79.auflagenVorzuschreiben ⟨2026, 12, 25⟩ .ja .nein true = some .ja ∧
+    GewO.Genehmigungspflicht74.aenderungNachAbs1 ⟨2026, 12, 25⟩ true .ja = some .ja := by
+  decide
+
+open GewO.Neuregelungen376 in
+/-- **Frage:** Sie haben die Meisterprüfung in einem Gewerbe, das inzwischen kein Handwerk mehr ist. Dürfen Sie „Meister“ vor Ihren Namen setzen?
+    **Antwort:** Ja. Das Gesetz nennt diesen Fall ausdrücklich. Sie dürfen den Titel vor dem Namen führen und in amtliche Urkunden eintragen lassen. -/
+theorem frage_meistertitel_alte_pruefung :
+    meisterRechte ⟨2026, 12, 25⟩ false true = some .ja ∧
+    GewO.Meisterpruefung20.meisterBezeichnung ⟨2026, 12, 25⟩ true = some .berechtigt := by
+  decide
+
+open GewO.Altberechtigungen376 in
+/-- **Frage:** Dürfen Sie die Ausübung Ihrer Gewerbeberechtigung heute an einen neuen Pächter übertragen?
+    **Antwort:** Nein. Seit 1. August 2002 darf kein Pächter neu bestellt werden. Eine damals schon laufende Pacht läuft weiter. Ihr Lokal dürfen Sie verpachten.
+    Wer dort ein Gewerbe ausübt, muss es aber selbst anmelden. -/
+theorem frage_neuer_paechter :
+    neuerPaechter ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ = some .verletzt ∧
+    bestehendePacht ⟨2026, 12, 25⟩ true = some .bisherigeVorschriftenWeiter ∧
+    GewO.Gewerbe.ausuebung .freiesGewerbe {} false false = .anmeldungFehlt := by
+  decide
+
+open GewO.GefaehrlicheStoffeAnlage5 GewO.Unfallbetrieb84b GewO.UnfallPflichten84d in
+/-- **Frage:** Ab wie viel Flüssiggas gelten für Ihren Betrieb die Regeln gegen schwere Unfälle?
+    **Antwort:** Ab 50 Tonnen. Ab 200 Tonnen brauchen Sie zusätzlich einen Sicherheitsbericht und einen internen Notfallplan. Lagern Sie auch andere gefährliche Stoffe, kann schon weniger Flüssiggas genügen. -/
+theorem frage_fluessiggas_schwelle :
+    schwellen ⟨2026, 12, 25⟩ (some .fluessiggasUndErdgas) [.p2] = some (some ⟨50000, 200000⟩) ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 49999 ⟨50000, 200000⟩ []).bind (klasse ⟨2026, 12, 25⟩)) = some .keine ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 50000 ⟨50000, 200000⟩ []).bind (klasse ⟨2026, 12, 25⟩)) = some .untere ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 200000 ⟨50000, 200000⟩ []).bind (klasse ⟨2026, 12, 25⟩)) = some .obere ∧
+    nurObere .bericht = true ∧ nurObere .notfallplan = true ∧
+    ((mengenlage ⟨2026, 12, 25⟩ 40000 ⟨50000, 200000⟩ [⟨.physikalisch, 40000, ⟨50000, 200000⟩⟩, ⟨.physikalisch, 10000, ⟨50000, 200000⟩⟩]).bind (klasse ⟨2026, 12, 25⟩)) = some .untere := by
   decide
 
 open GewO.Anmeldung339 in
