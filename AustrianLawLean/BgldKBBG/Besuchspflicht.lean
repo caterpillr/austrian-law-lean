@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 Keine Rechtsauskunft. Siehe README.
 
 Wortlaut aus dem RIS, Gesetzesnummer 20000713, Fassung ab 1. 10. 2024 (LBG40026986 zu § 24; LGBl. Nr. 7/2009, zuletzt
-geändert durch LGBl. Nr. 60/2024 bzw. 99/2025), abgerufen am 25. 12. 2026, CC BY 4.0. Gekürzte Stellen sind mit „[…]“
+geändert durch LGBl. Nr. 60/2024), abgerufen am 25. 12. 2026, CC BY 4.0. Gekürzte Stellen sind mit „[…]“
 markiert.
 
 § 24 Abs 4, Dokumentnummer LBG40026986: „Zum Besuch von Kinderbildungs- und -betreuungseinrichtungen sind jene Kinder mit
@@ -32,16 +32,17 @@ zum Beginn des nächsten Kindergartenjahres.“
 
 ## Geltungsbeginn
 
-* § 24 Abs 4 lautet in der Fassung vom 1. 6. 2022 (LBG40021480) und 1. 10. 2024 (LBG40026986) gleich; die Änderungen zu
-  Abs 1, 2 und 6 betreffen andere Punkte. Abs 7 wurde zuletzt durch LGBl. Nr. 55/2022 geändert, die Fassungen davor sind
-  nicht verglichen.
-* Modelliert ist die Fassung ab 1. 10. 2024 für Kindergartenjahre ab 2024/25.
+* § 24 Abs 4 hat in der Fassung LGBl. Nr. 70/2019 (LBG40021480, 1. 11. 2019 bis 11. 7. 2022) denselben Inhalt wie heute, mit dem
+  Wort „Kinderbetreuungseinrichtungen“ statt „Kinderbildungs- und -betreuungseinrichtungen“. Zwischen 2022 und 2024 gibt es eine
+  Änderung (LGBl. Nr. 55/2022, Abs 4 und 6) und eine weitere (LGBl. Nr. 60/2024), deren Wortlaut nicht verglichen ist.
+* Modelliert ist die Fassung ab 1. 10. 2024 (LBG40026986) für Kindergartenjahre ab 2024/25; vor diesem Stichtag gibt
+  `pflichtigZum` `none`.
 
 ## Rechtsprechung
 
 Abgefragt am 25. 12. 2026 (RIS, Gate): Norm „Kinderbildungs- und -betreuungsgesetz“, Justiz 0, Vwgh 0, Lvwg 2 Treffer,
 beide zum OÖ KBBG (siehe `SbgKBBG/Besuchspflicht.lean`, Rubrik Rechtsprechung). Zu § 24 Burgenland keine Entscheidung im RIS
-gefunden. Vfgh nicht abgefragt.
+gefunden. Vfgh: 0 Treffer (Norm-Suche).
 
 ## Lesart
 
@@ -87,7 +88,8 @@ namespace AustrianLawLean.BgldKBBG.Besuchspflicht
 open AustrianLawLean.Grundlagen
 
 /-- Die Tatsachen, aus denen § 24 Abs 4 und 6 die Besuchspflicht ableiten. Jedes Feld ist Pflicht; es gibt bewusst keine
-Voreinstellung. -/
+Voreinstellung. Das Feld `schulpflichtImFolgejahr` gilt für das Kindergartenjahr `j` des Aufrufs (Schulpflicht im Jahr `j + 1`);
+bei einem anderen `j` ist es neu zu setzen. -/
 structure Kind where
   /-- Hauptwohnsitz im Burgenland (§ 24 Abs 4). -/
   hauptwohnsitzBurgenland : Bool
@@ -178,12 +180,13 @@ theorem umfang_grenzen :
 
 /-! ## Sätze -/
 
-/-- Eine bewilligte Ausnahme nach § 24 Abs 6 nimmt das Kind in jedem Kindergartenjahr aus der Pflicht (ausgewiesen: folgt aus
-der Definition von `pflichtig`). -/
+/-- Vor dem 1. 10. 2024 gibt das Modell keine Aussage (`pflichtigZum`); danach gilt `pflichtig`. -/
 theorem stichtag_vor_fassung :
     pflichtigZum ⟨2024, 9, 30⟩ musterKind 2025 = none ∧ pflichtigZum ⟨2025, 1, 1⟩ musterKind 2025 = some true := by
   decide
 
+/-- Eine bewilligte Ausnahme nach § 24 Abs 6 nimmt das Kind in jedem Kindergartenjahr aus der Pflicht (ausgewiesen: folgt aus
+der Definition von `pflichtig`). -/
 theorem ausnahme_nie_pflichtig (k : Kind) (j : Nat) (h : k.befreitNachAntrag = true) :
     pflichtig k j = false := by
   unfold pflichtig

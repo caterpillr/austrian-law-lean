@@ -35,22 +35,23 @@ tragen, dass ihr Kind die Einrichtung an fünf Tagen pro Woche für insgesamt 20
 
 ## Geltungsbeginn
 
+* § 36 Abs 1 hat seit 14. 9. 2020 denselben Wortlaut wie heute (LST40025113 zum Vergleich). Modelliert wird daher ab diesem
+  Stichtag (`fassungAb`); für frühere Stichtage gibt `pflichtZum` `nichtModelliert`.
 * § 36 Abs 3 und § 37 Abs 2 lauten seit 14. 9. 2026 „bis spätestens 15. März“. Vorher hieß es „bis spätestens 30. April“
   (§ 36 Abs 3 in LST40025113, gültig vom 14. 9. 2020 bis 13. 9. 2026; § 37 Abs 2 in LST40025114, Fassung vor 14. 9. 2026).
   Das Modell nennt die Frist nach dem Beginnjahr: für Betriebsjahre ab 2027 gilt der 15. März, für 2026 und früher der
   30. April (`bekanntgabeFrist`). Ob die Änderung auch für Betriebsjahre galt, die vor dem 14. 9. 2026 begonnen haben,
   sagt der Änderungsbefehl nicht; Übergangsbestimmungen zu diesem Punkt sind in § 68c und § 69a Abs 11 nicht zu finden
   (§ 68c betrifft Betriebe).
-* § 10 Abs 1 (Ganzjahresbetrieb) ist in der Fassung vom 13. 9. 2026 (LST40025087) mit dem Beginn am zweiten Montag im
-  September gleich; geändert hat die Novelle vor allem die Jahresbetriebe, die nach der Novelle nicht mehr genannt sind.
-* Modelliert ist die Fassung ab 14. 9. 2026, für Besuchspflichten, die in einem Betriebsjahr ab 2026 beginnen. Frühere
-  Fassungen sind außer § 36 Abs 3 und § 37 Abs 2 nicht verglichen.
+* § 10 (Betriebsjahr) lautet in der Fassung vom 13. 9. 2026 (LST40025087) für den Ganzjahresbetrieb gleich; geändert hat die
+  Novelle vor allem die Jahresbetriebe, die nach der Novelle nicht mehr genannt sind.
+* § 38 Abs 1 (LST40025115) stammt aus der Fassung vom 21. 1. 2020 und ist unverändert.
 
 ## Rechtsprechung
 
 Abgefragt am 25. 12. 2026 (RIS, Gate): Norm „Kinderbildungs- und -betreuungsgesetz“, Justiz 0, Vwgh 0, Lvwg 2 Treffer,
 beide zum OÖ KBBG (siehe `SbgKBBG/Besuchspflicht.lean`, Rubrik Rechtsprechung). Zu §§ 36 bis 38 keine Entscheidung im
-RIS gefunden. Vfgh nicht abgefragt.
+RIS gefunden. Vfgh: 0 Treffer (Norm-Suche).
 
 ## Lesart
 
@@ -62,9 +63,8 @@ RIS gefunden. Vfgh nicht abgefragt.
 * **Vollendung am Vortag des Geburtstags** wie in `Grundlagen/Lebensalter.lean` (VwGH 95/08/0240): Das fünfte Lebensjahr ist mit
   Ablauf des Vortags des fünften Geburtstags vollendet, das Fenster richtet sich nach diesem Tag. Die Lesart ist dieselbe
   wie in `SbgKBBG/Besuchspflicht.lean`, Abs 1; § 22 Salzburg hat dort die Grenze „bis zum 31. August“ ausdrücklich.
-* **Umfang.** „an fünf Tagen pro Woche für insgesamt 20 Stunden“: fünf Tage und 20 Stunden erfüllen ihn. Weniger Tage
-  oder Stunden erfüllen ihn nicht. Sechs Tage oder mehr als 20 Stunden: `offen` (Lesart, ob „fünf Tage“ und „20 Stunden“
-  genau gemeint sind).
+* **Umfang als Untergrenze.** „an fünf Tagen pro Woche für insgesamt 20 Stunden“: fünf oder mehr Tage und mindestens 20 Stunden
+  erfüllen den Umfang (Lesart, dass mehr Besuch die Pflicht nicht verletzt). Weniger Tage oder Stunden erfüllen ihn nicht.
 * **Frist „bis spätestens 15. März“** wird als Datum ohne Verschiebung gerechnet (offen, ob § 33 AVG oder § 903 ABGB
   gilt; das Modell verschiebt nicht).
 
@@ -147,19 +147,10 @@ def betriebsjahrBeginn (j : Nat) : Datum :=
   let erster := 1 + (7 - Datum.wochentag ⟨j, 9, 1⟩) % 7
   ⟨j, 9, erster + 7⟩
 
-/-- Ergebnis für den Umfang nach § 38 Abs 1 (fünf Tage, insgesamt 20 Stunden). -/
-inductive Umfang where
-  | erfuellt
-  | nichtErfuellt
-  | offen
-  deriving DecidableEq, Repr
-
-/-- § 38 Abs 1: `tage` Tage mit insgesamt `stunden` Stunden in der Woche. Weniger als fünf Tage oder weniger als 20
-Stunden erfüllen den Umfang nicht; genau fünf Tage mit 20 Stunden erfüllen ihn; alles andere ist `offen` (Lesart im Kopf). -/
-def umfang (tage stunden : Nat) : Umfang :=
-  if tage < 5 ∨ stunden < 20 then .nichtErfuellt
-  else if tage = 5 ∧ stunden = 20 then .erfuellt
-  else .offen
+/-- § 38 Abs 1: `tage` Tage mit insgesamt `stunden` Stunden in der Woche. Fünf oder mehr Tage mit mindestens 20 Stunden erfüllen
+den Umfang; weniger nicht (Untergrenzen, Kopf). -/
+def umfang (tage stunden : Nat) : Bool :=
+  decide (5 ≤ tage ∧ 20 ≤ stunden)
 
 /-- § 36 Abs 3 und § 37 Abs 2 in der Fassung ab 14. 9. 2026 (15. März); für Betriebsjahre bis 2026 die frühere Fassung
 (30. April). Nur für das Betriebsjahr `j`: Frist vor Beginn des Betriebsjahres (Kopf, Geltungsbeginn). -/
@@ -198,9 +189,9 @@ theorem muster_pflichtig :
     pflicht { musterKind with ausnahmeBewilligt := true } = .nichtPflichtig := by
   decide
 
-/-- Umfang: fünf Tage mit 20 Stunden erfüllen ihn; vier Tage oder 19 Stunden nicht; sechs Tage ist `offen`. -/
+/-- Umfang: fünf Tage mit 20 Stunden erfüllen ihn, mehr auch; vier Tage oder 19 Stunden nicht. -/
 theorem umfang_grenzen :
-    umfang 5 20 = .erfuellt ∧ umfang 4 20 = .nichtErfuellt ∧ umfang 5 19 = .nichtErfuellt ∧ umfang 6 20 = .offen := by
+    umfang 5 20 = true ∧ umfang 5 30 = true ∧ umfang 4 20 = false ∧ umfang 5 19 = false := by
   decide
 
 /-- Bekanntgabefrist: 2026 gilt noch der 30. April, ab Betriebsjahr 2027 der 15. März. -/

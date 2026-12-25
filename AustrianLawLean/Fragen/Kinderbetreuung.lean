@@ -44,7 +44,7 @@ theorem frage_stmk_1_september : pflicht musterKind = .beginntIn 2025 := by
 open AustrianLawLean.StmkKBBG.Besuchspflicht in
 /-- **Frage:** Reicht es in der Steiermark, das Kind an vier Tagen pro Woche für insgesamt 20 Stunden zu betreuen?
 **Antwort:** Nein. § 38 Abs 1 verlangt fünf Tage pro Woche für insgesamt 20 Stunden; vier Tage erfüllen den Umfang nicht. -/
-theorem frage_stmk_vier_tage : umfang 4 20 = .nichtErfuellt := by
+theorem frage_stmk_vier_tage : umfang 4 20 = false := by
   decide
 
 /-! ## Burgenland -/

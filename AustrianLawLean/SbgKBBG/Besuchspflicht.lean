@@ -30,18 +30,19 @@ der Landesregierung einzubringen […].“
 
 ## Geltungsbeginn
 
-* Modelliert ist die Fassung ab 1. 5. 2026 (LSB40030582). Die Fassung bis 30. 4. 2026 (LSB40026082, Fassung vom 1. 9. 2025)
-  ist nicht im Einzelnen verglichen. Das Modell gilt für Besuchspflichten, die im Kalenderjahr 2026 oder später beginnen;
-  frühere Beginnjahre sind nicht geprüft.
+* Die Fassung ab 1. 9. 2025 (LSB40026082, Geltung bis 31. 12. 2025) hat in Abs 1, 3 und 4 denselben Wortlaut wie die Fassung
+  ab 1. 5. 2026 (LSB40030582, geltend am 25. 12. 2026), soweit diese Absätze verglichen sind. Abs 5 und 6 sind nicht verglichen.
+  Das Modell gilt daher für Besuchspflichten, die im Kalenderjahr 2025 oder später beginnen (`fassungAb`); frühere Beginnjahre
+  sind nicht geprüft, für sie gibt `pflichtZum` `nichtModelliert`.
 * § 83 (LSB40032048, Fassung LGBl. Nr. 109/2026) ändert § 21 Abs 3 und 4 und § 26 Abs 5 (ab 1. 9. 2027). Beides betrifft nicht
-  die Besuchspflicht (§ 21: Feststellung inklusiver Entwicklungsbegleitung; § 26: Personal in Kleinkindgruppen).
+  die Besuchspflicht (§ 21: Feststellung inklusiver Entwicklungsbegleitung; § 26: zusätzliches Betreuungspersonal).
 
 ## Rechtsprechung
 
 Abgefragt am 25. 12. 2026 (RIS, Gate): Norm „Kinderbildungs- und -betreuungsgesetz“, Justiz 0 Treffer, Vwgh 0 Treffer;
 Lvwg 2 Treffer, beide Rechtssätze des LVwG Oberösterreich zum OÖ KBBG (LVwG-250145/2/Gf/RoK, ECLI:AT:LVWGOB:2019:LVwG.250145.2.Gf.RoK;
 LVwG-250144/2/Gf/RoK, ECLI:AT:LVWGOB:2019:LVwG.250144.2.Gf.RoK) und daher nicht zu § 22 dieses Gesetzes. Zu § 22 Salzburg
-gibt es keinen Rechtssatz im RIS. Vfgh nicht abgefragt.
+gibt es keinen Rechtssatz im RIS. Vfgh: 0 Treffer (Norm-Suche).
 
 ## Lesart
 
@@ -56,9 +57,9 @@ gibt es keinen Rechtssatz im RIS. Vfgh nicht abgefragt.
   `Datum.vollendetBisAblauf`, VwGH 95/08/0240, siehe `Grundlagen/Lebensalter.lean`). Daraus folgt: Am 1. September geborene
   Kinder haben das fünfte Lebensjahr „bis 31. August“ des Jahres vollendet, in dem der fünfte Geburtstag liegt; am 2. September
   geborene erst am 1. September danach.
-* **Umfang als Mindestmaß?** „im Ausmaß von 20 Stunden an mindestens vier Werktagen pro Woche“. Mehr als 20 Stunden sind
-  nicht ausgeschlossen, aber der Wortlaut sagt „im Ausmaß von 20 Stunden“. Das Modell gibt für mehr als 20 Stunden
-  `Umfang.offen`. Was ein Werktag ist, ist im Gesetz nicht bestimmt; das Modell nimmt die Anzahl der Tage als Eingabe.
+* **Umfang als Untergrenze.** „im Ausmaß von 20 Stunden an mindestens vier Werktagen pro Woche“. Das Modell liest vier Werktage
+  und 20 Stunden als Untergrenzen: Mehr Stunden oder Tage verletzen die Besuchspflicht nicht. Was ein Werktag ist, ist im Gesetz
+  nicht bestimmt; das Modell nimmt die Anzahl der Tage als Eingabe.
 * **Antragsfrist „Ende Februar“.** Der letzte Kalendertag des Februars des Jahres, in dem die Besuchspflicht beginnt
   (`antragsfrist`); im Schaltjahr der 29. Februar. Eine Verschiebung auf den nächsten Werktag ist im Gesetz nicht
   geregelt; das Modell verschiebt nicht (offene Frage, nicht entschieden).
@@ -70,9 +71,6 @@ gibt es keinen Rechtssatz im RIS. Vfgh nicht abgefragt.
   `offen 2025 2026`.
 * **Vorzeitiger Schulbesuch und Befreiung sind getrennte Tatbestände.** Abs 5 befreit ohne Antrag, Abs 6 nur auf Antrag und
   Bewilligung. Das Modell führt beide als Tatsachen.
-* Das Modell unterscheidet nicht, ob der Hauptwohnsitz im Land Salzburg ist, wenn der Antrag läuft: die Tatsache ist
-  eine Eingabe und wird nicht aus Akten abgeleitet.
-
 ## Nicht modelliert
 
 * § 22 Abs 2 (geeignete Einrichtungen mit Förderung der Bildungssprache), Abs 2a (häusliche Erziehung auf Antrag,
@@ -137,29 +135,19 @@ def pflicht (k : Kind) : Pflicht :=
   else if beginnNachAbs1 k.geburt = beginnNachAbs3 k.geburt then .beginntIn (beginnNachAbs1 k.geburt)
   else .offen (beginnNachAbs3 k.geburt) (beginnNachAbs1 k.geburt)
 
-/-- Erste Fassung, die dieses Modell erfasst: LSB40030582 (§ 22, Fassung ab 1. 5. 2026). Für einen Stichtag davor gibt es
-keine Aussage des Modells. -/
-def fassungAb : Datum := ⟨2026, 5, 1⟩
+/-- Erste Fassung, die dieses Modell erfasst: § 22 ab 1. 9. 2025 (LSB40026082, Abs 1, 3, 4 wie heute). Für einen Stichtag davor
+gibt es keine Aussage des Modells. -/
+def fassungAb : Datum := ⟨2025, 9, 1⟩
 
 /-- Die Pflicht am Stichtag `stichtag` (der Tag, an dem die Frage beantwortet wird): vor `fassungAb` `nichtModelliert`,
 sonst `pflicht`. -/
 def pflichtZum (stichtag : Datum) (k : Kind) : Pflicht :=
   if Datum.lt stichtag fassungAb then .nichtModelliert else pflicht k
 
-/-- Ergebnis für den Umfang nach § 22 Abs 4: Mindestzahl an Tagen (mindestens vier Werktage) und Stunden (20).
-Weniger als vier Tage oder weniger als 20 Stunden erfüllen den Umfang nicht. Genau 20 Stunden an vier oder mehr Tagen
-erfüllen ihn. Mehr als 20 Stunden: `offen` (Kopf, Lesart zum Ausmaß). -/
-inductive Umfang where
-  | erfuellt
-  | nichtErfuellt
-  | offen
-  deriving DecidableEq, Repr
-
-/-- § 22 Abs 4 Satz 1: Umfang der Besuchspflicht, `tage` Werktage mit insgesamt `stunden` Stunden in der Woche. -/
-def umfang (tage stunden : Nat) : Umfang :=
-  if tage < 4 ∨ stunden < 20 then .nichtErfuellt
-  else if stunden = 20 then .erfuellt
-  else .offen
+/-- § 22 Abs 4 Satz 1: Umfang der Besuchspflicht, `tage` Werktage mit insgesamt `stunden` Stunden in der Woche. Vier oder mehr
+Tage und mindestens 20 Stunden erfüllen den Umfang; weniger nicht (Untergrenzen, Kopf). -/
+def umfang (tage stunden : Nat) : Bool :=
+  decide (4 ≤ tage ∧ 20 ≤ stunden)
 
 /-- § 22 Abs 6 Satz 2 („bis Ende Februar vor Beginn der Besuchspflicht“): der letzte Kalendertag des Februars des Jahres
 `jahr`, in dem die Besuchspflicht beginnt (ohne Verschiebung, siehe Kopf). -/
@@ -191,9 +179,9 @@ theorem grenze_dezember :
     pflicht ⟨true, ⟨2020, 12, 15⟩, false, false⟩ = .offen 2025 2026 := by
   decide
 
-/-- Ein Kind aus dem Muster mit bewilligter Befreiung (Abs 6) oder vorzeitigem Schulbesuch (Abs 5) ist nicht besuchspflichtig. -/
+/-- Vor dem 1. 9. 2025 gibt das Modell keine Aussage (`pflichtZum`); ab diesem Stichtag gilt `pflicht`. -/
 theorem stichtag_vor_fassung :
-    pflichtZum ⟨2025, 12, 1⟩ musterKind = .nichtModelliert ∧ pflichtZum ⟨2026, 6, 1⟩ musterKind = .beginntIn 2025 := by
+    pflichtZum ⟨2025, 8, 31⟩ musterKind = .nichtModelliert ∧ pflichtZum ⟨2025, 9, 1⟩ musterKind = .beginntIn 2025 := by
   decide
 
 /-- Geburt am 1. Januar 2020: das fünfte Lebensjahr ist mit Ablauf des 31. 12. 2024 vollendet (Wortlaut von Abs 3: Beginn
@@ -202,6 +190,7 @@ theorem grenze_1_januar :
     pflicht ⟨true, ⟨2020, 1, 1⟩, false, false⟩ = .offen 2024 2025 := by
   decide
 
+/-- Ein Kind aus dem Muster mit bewilligter Befreiung (Abs 6) oder vorzeitigem Schulbesuch (Abs 5) ist nicht besuchspflichtig. -/
 theorem befreit_nicht_besuchspflichtig :
     pflicht { musterKind with befreitNachAntrag := true } = .nichtPflichtig ∧
     pflicht { musterKind with vorzeitigVolksschule := true } = .nichtPflichtig := by
@@ -217,9 +206,9 @@ theorem antragsfrist_schaltjahr :
     antragsfrist 2028 = ⟨2028, 2, 29⟩ ∧ antragsfrist 2026 = ⟨2026, 2, 28⟩ := by
   decide
 
-/-- Umfang: vier Tage mit 20 Stunden erfüllen ihn, drei Tage oder 19 Stunden nicht, mehr als 20 Stunden sind `offen`. -/
+/-- Umfang: vier Tage mit 20 Stunden erfüllen ihn, mehr auch; drei Tage oder 19 Stunden nicht. -/
 theorem umfang_grenzen :
-    umfang 4 20 = .erfuellt ∧ umfang 3 20 = .nichtErfuellt ∧ umfang 4 19 = .nichtErfuellt ∧ umfang 4 21 = .offen := by
+    umfang 4 20 = true ∧ umfang 5 30 = true ∧ umfang 3 20 = false ∧ umfang 4 19 = false := by
   decide
 
 /-! ## Sätze -/
