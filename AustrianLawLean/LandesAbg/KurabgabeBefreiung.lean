@@ -159,7 +159,8 @@ inductive Ergebnis where
   | abgabe (hundertstelCent : Nat)
   /-- Ob eine Ausnahme gilt, hängt an einer offenen Wertung. -/
   | offen
-  /-- Die Nacht liegt vor dem 1. Juli 2018 oder der Satz übersteigt den Höchstbetrag von 1 Euro (§ 3 Abs 1). -/
+  /-- Die Nacht liegt vor dem 1. Juli 2018, der Satz übersteigt den Höchstbetrag von 1 Euro (§ 3 Abs 1) oder die Ankunft liegt nach der
+      Nacht (unmögliche Eingabe). -/
   | nichtErfasst
   deriving DecidableEq, Repr
 
@@ -171,7 +172,7 @@ def abTag : Datum := ⟨2018, 7, 1⟩
 
 /-- Die Kurabgabe für eine Nacht bei einem Satz `satz` in Cent (§ 2 Abs 1 bis 3, § 3 Abs 1). -/
 def kurabgabeNacht (g : Gast) (satz : Nat) (stichtag : Datum) : Ergebnis :=
-  if abTag.le stichtag = false ∨ 100 < satz then .nichtErfasst
+  if abTag.le stichtag = false ∨ 100 < satz ∨ g.ankunft.le stichtag = false then .nichtErfasst
   else if !g.istKurgast then .keinKurgast
   else match befreiungGast g stichtag with
     | .ja => .befreit
@@ -211,7 +212,7 @@ theorem kurabgabe_monoton (g : Gast) (satz : Nat) (stichtag : Datum) (n p u : We
   have hf : festBefreit { g with nachweisNichtbenuetzung := n, erforderlichesPflegepersonal := p, benuetztAnlagenNicht := u } stichtag = festBefreit g stichtag := rfl
   unfold kurabgabeNacht befreiungGast
   rw [hf]
-  by_cases h1 : abTag.le stichtag = false ∨ 100 < satz
+  by_cases h1 : abTag.le stichtag = false ∨ 100 < satz ∨ g.ankunft.le stichtag = false
   · simp [h1]
   · by_cases h2 : g.istKurgast = true
     · rcases h with h | h
@@ -225,10 +226,11 @@ theorem ohne_weitere_gruende_wie_bisher (g : Gast) (satz : Nat) (stichtag : Datu
     (hg : g.kriegsbeschaedigungProzent < 50) (hh : g.opferausweisOderAmtsbescheinigung = false) (hi : g.heeresversorgungProzent < 50)
     (hn : g.nachweisNichtbenuetzung = .nein) (hp : g.erforderlichesPflegepersonal = .nein) (hb : g.beruflichImKurort = false)
     (he : g.eigentuemerOderPaechterOhneWohnsitz = false) (hz : ermaessigt g.kostentraeger g.imHeim = false)
-    (hw : g.hauptwohnsitzImKurort = false) (hal : 15 ≤ g.alter) :
+    (hw : g.hauptwohnsitzImKurort = false) (hal : 15 ≤ g.alter) (hv : g.ankunft.le stichtag = true) :
     kurabgabeNacht g satz stichtag = .abgabe (100 * satz) ∧ Sonderabgaben.kurabgabe satz 1 g.alter g.hauptwohnsitzImKurort = some satz := by
-  have h1 : ¬ (abTag.le stichtag = false ∨ 100 < satz) :=
-    fun h => h.elim (fun h => by rw [ht] at h; cases h) (Nat.not_lt.mpr hs)
+  have h1 : ¬ (abTag.le stichtag = false ∨ 100 < satz ∨ g.ankunft.le stichtag = false) :=
+    fun h => h.elim (fun h => by rw [ht] at h; cases h)
+      (fun h => h.elim (Nat.not_lt.mpr hs) (fun h => by rw [hv] at h; cases h))
   have h2 : ¬ g.alter < 15 := by omega
   have hfest : festBefreit g stichtag = false := by
     have : ¬ 50 ≤ g.kriegsbeschaedigungProzent := by omega
@@ -252,7 +254,7 @@ def beispielGast : Gast :=
     kostentraeger := .nichts, imHeim := false }
 
 /-- Alter, Behinderung und Jahresfrist auf beiden Seiten der Grenze (Satz 80 Cent; Jahrestag der Ankunft 1. Juli 2027). -/
-theorem beispiel_grenzen :
+theorem kurabgabe_beispiel_grenzen :
     kurabgabeNacht beispielGast 80 ⟨2026, 7, 2⟩ = .abgabe 8000 ∧
     kurabgabeNacht { beispielGast with alter := 14 } 80 ⟨2026, 7, 2⟩ = .befreit ∧
     kurabgabeNacht { beispielGast with alter := 15 } 80 ⟨2026, 7, 2⟩ = .abgabe 8000 ∧
@@ -281,7 +283,9 @@ theorem beispiel_wertungen :
     kurabgabeNacht beispielGast 101 ⟨2026, 7, 2⟩ = .nichtErfasst ∧
     kurabgabeNacht beispielGast 80 ⟨2018, 6, 30⟩ = .nichtErfasst ∧
     kurabgabeNacht { beispielGast with ankunft := ⟨2018, 7, 1⟩ } 80 ⟨2018, 7, 1⟩ = .abgabe 8000 ∧
-    kurabgabeNacht { beispielGast with ankunft := ⟨1999, 5, 1⟩ } 80 ⟨2026, 7, 2⟩ = .befreit := by
+    kurabgabeNacht { beispielGast with ankunft := ⟨1999, 5, 1⟩ } 80 ⟨2026, 7, 2⟩ = .befreit ∧
+    kurabgabeNacht beispielGast 80 ⟨2026, 6, 30⟩ = .nichtErfasst ∧
+    kurabgabeNacht beispielGast 80 ⟨2026, 7, 1⟩ = .abgabe 8000 := by
   decide +kernel
 
 example : befreiung true .offen .offen false false .offen = .ja := feste_befreiung_schlaegt_offen _ _ _ _ _
@@ -299,6 +303,6 @@ example : befreiung false .offen .nein false false .nein = .offen ∨
 
 example : kurabgabeNacht beispielGast 80 ⟨2026, 7, 2⟩ = .abgabe (100 * 80) :=
   (ohne_weitere_gruende_wie_bisher beispielGast 80 ⟨2026, 7, 2⟩ (by decide) (by decide) rfl rfl (by decide)
-    (by decide) rfl (by decide) rfl rfl rfl rfl (by decide) rfl (by decide)).1
+    (by decide) rfl (by decide) rfl rfl rfl rfl (by decide) rfl (by decide) (by decide)).1
 
 end AustrianLawLean.LandesAbg.KurabgabeBefreiung

@@ -140,21 +140,11 @@ theorem frage_art19_streik_vs_unwetter :
 /-! ## apf-Verfahren nach PFAG und AStG: 90 Tage, Ein-Jahres-Grenze und Verjährungshemmung -/
 
 open AustrianLawLean.AVG.Fristen AustrianLawLean.EisbBFG.Schlichtung in
-/-- **Frage:** Ein Fahrgast befasst am 15. März 2025 das Eisenbahnunternehmen erfolglos mit seiner
-    Beschwerde, bringt am 15. März 2026 eine Schlichtungsbeschwerde bei der apf ein und setzt das
-    Verfahren gehörig fort; nach 30 Tagen endet das Verfahren ohne Einigung (ursprüngliches Fristende im
-    Beispiel: Tag 100). Hemmt das Schlichtungsverfahren den Fortlauf der Verjährung? **Antwort:** Ja. Nach
-    § 6 Abs 3 PFAG und § 18 AStG hemmen das Einbringen der Beschwerde und die gehörige Fortsetzung (Wertung
-    `.ja`; bei `.offen` ergibt sich `.fortsetzungOffen`) Anfang und Fortlauf der Verjährung sowie sonstiger
-    Fristen, sodass sich das Fristende im Modell um 30 Tage auf Tag 130 verschiebt (Fortlaufshemmung). Im
-    Regelfall schlichtet die apf binnen 90 Tagen (§ 6 Abs 1 PFAG, § 14 Abs 1 AStG; bei 90 Tagen auch mit
-    `hochkomplex := .offen` gewahrt, bei 91 Tagen mit angenommener Nicht-Hochkomplexität `.nein`
-    überschritten) und darf eine Beschwerde wegen Zeitablaufs erst ablehnen, wenn bei Einbringung der
-    Zeitpunkt der Befassung des Unternehmers mehr als ein Jahr zurückliegt (§ 6 Abs 2 PFAG; bei Befassung am 15. März 2025 und
-    verneinter Mutwilligkeit/Betriebsbeeinträchtigung `.nein` am 15. März 2026 kein Ablehnungsgrund; der 15. März 2026 ist ein Sonntag, darum ist eine Einbringung
-    am Montag, 16. März, offen, und erst ab 17. März auch bei `.offen` ablehnbar; `EisbBFG.Schlichtung.hemmung_rettet_anspruch_grenze`,
-    `EisbBFG.Schlichtung.pfag_90_tage_frist_grenze`,
-    `EisbBFG.Schlichtung.pfag_ein_jahr_ablehnung_grenze`). -/
+/-- **Frage:** Sie haben sich am 15. März 2025 ohne Erfolg beim Bahnunternehmen beschwert und wenden sich am 15. März 2026 an die
+    Schlichtungsstelle. Steht die Verjährung still, während dort geschlichtet wird?
+    **Antwort:** Ja, solange Sie das Verfahren gehörig fortsetzen. Endet es nach 30 Tagen ohne Einigung, rückt das Ende Ihrer Frist um 30 Tage
+    nach hinten. Im Regelfall soll die Stelle binnen 90 Tagen schlichten. Wegen Zeitablaufs darf sie erst ablehnen, wenn die Beschwerde beim
+    Unternehmen mehr als ein Jahr zurückliegt. Endet dieses Jahr an einem Sonntag, ist eine Einbringung am Montag danach offen. -/
 theorem frage_pfag_verjaehrungshemmung_und_90_tage :
     fristEndeMitHemmung 100 true .ja 30 = .fristEnde 130 ∧
     fristEndeMitHemmung 100 true .offen 30 = .fortsetzungOffen ∧

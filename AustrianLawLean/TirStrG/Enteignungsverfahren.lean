@@ -124,13 +124,16 @@ example : bedarfNachgewiesenAm ⟨2002, 7, 9⟩ false true .offen = none ∧ bed
 def gegenstandAusgeschlossen (bundOderLandOeffentlich andereEnteignungszwecke : Bool) : Bool :=
   bundOderLandOeffentlich || andereEnteignungszwecke
 
-/-- **§ 63 Abs 3**: Eigentum **nur**, wenn der Zweck nicht durch ein anderes Recht erreicht werden kann: Genügt ein anderes Recht, `nein`;
-    sonst bleiben die übrigen Voraussetzungen offen.
+/-- **§ 63 Abs 3 und 6**: Eigentum **nur**, wenn der Zweck nicht durch ein anderes Recht erreicht werden kann: Genügt ein anderes Recht,
+    `nein`, sonst bleiben die übrigen Voraussetzungen `offen`. Anders, wenn der Enteignete es beantragt (`antragEnteigneter`) und die
+    einzuräumenden Rechte das Grundstück so belasten würden, dass es nicht mehr zweckmäßig nutzbar wäre (`unbrauchbarBelastet`): Dann ist
+    nach Abs 6 das Eigentum zu enteignen (`ja`, wie `restEnteignen`); ist diese Belastung offen, `offen`.
     @key 20000250/p63/abs3 -/
-def eigentumEnteignungZulaessig (anderesRechtGenuegt : Wertung) : Wertung :=
-  match anderesRechtGenuegt with
-  | .ja => .nein
-  | _ => .offen
+def eigentumEnteignungZulaessig (anderesRechtGenuegt : Wertung) (antragEnteigneter : Bool) (unbrauchbarBelastet : Wertung) : Wertung :=
+  if antragEnteigneter && unbrauchbarBelastet != .nein then unbrauchbarBelastet
+  else match anderesRechtGenuegt with
+    | .ja => .nein
+    | _ => .offen
 
 /-- **§ 63 Abs 5 und 6**: Restgrundstücke bei Enteignung eines Teiles (Abs 5) bzw. durch einzuräumende Rechte unbrauchbar belastete
     Grundstücke (Abs 6) werden **auf Antrag** enteignet. `teilOderBelastung` sagt, dass einer der beiden Fälle vorliegt.
@@ -207,6 +210,8 @@ def alsBebaubarBewertet (abs3Anwendbar ueberDieAchse gegenueberBauland : Bool) :
   if abs3Anwendbar then some (ueberDieAchse && gegenueberBauland) else none
 
 /-- **§ 66 Abs 5 Satz 1**: Ausgleich, den der Eigentümer der gegenüberliegenden Fläche zahlt: Unterschied der Vergütungen nach Abs 3 und 4.
+    Wortlautfrage: Satz 2 sagt „durch den Enteigner zu erbringen“, Satz 1 lässt den Eigentümer an den Enteigner leisten; das Modell
+    rechnet den Betrag nach Satz 1 und nur die Frist nach Satz 2.
     @key 20000250/p66/abs5 -/
 def ausgleichCent (nachAbs4Cent nachAbs3Cent : Nat) : Nat := nachAbs4Cent - nachAbs3Cent
 
@@ -215,7 +220,9 @@ def ausgleichCent (nachAbs4Cent nachAbs3Cent : Nat) : Nat := nachAbs4Cent - nach
 /-- **§ 69 Abs 2**: Bei Einräumung des Eigentums an einem mit Hypothek belasteten Grundstück nur mit Zustimmung des Gläubigers (lit a);
     wird nur ein Teil enteignet, braucht es sie nur, wenn der Rest die Sicherstellung nicht mehr bietet (lit b, § 1374 ABGB). Lit b
     nennt anders als lit a nicht das Eigentum: Werden an einem Teil nur andere Rechte eingeräumt und sichert der Rest nicht mehr, ist es `offen`.
-    Sonstige Enteignungen erfasst der Absatz nicht (`ja`). Liefert, ob der Absatz dem Übereinkommen nicht entgegensteht.
+    Sonstige Enteignungen erfasst der Absatz nicht (`ja`). Liefert, ob der Absatz dem Übereinkommen nicht entgegensteht. **Lesart**:
+    Bei Teilenteignung des Eigentums mit ausreichendem Rest braucht es keine Zustimmung (`ja`); das setzt voraus, dass lit b die lit a für
+    Teile verdrängt (nach lit a allein bräuchte es sie).
     @key 20000250/p69/abs2 -/
 def uebereinkommenNichtAusgeschlossen (eigentumEnteignet hypothekBelastet teilEnteignet restSichert zustimmungGlaeubiger : Bool) : Wertung :=
   if !hypothekBelastet || zustimmungGlaeubiger || (teilEnteignet && restSichert) then .ja
@@ -236,7 +243,7 @@ def uebereinkommenNochMoeglich (gezahltOderHinterlegt : Bool) (ausspruchRechtskr
 /-- **§ 70 Abs 3 Satz 1**: Die im Bescheid festgesetzte Ausführungsfrist darf fünf Jahre nicht übersteigen; `beginn` ist der Tag, an dem
     sie zu laufen beginnt (der Wortlaut nennt ihn nicht, Eingabe).
     @key 20000250/p70/abs3 -/
-def ausfuehrungsfristZulaessig (beginn fristEnde : Datum) : Bool := fristEnde.le (beginn.plusJahre 5)
+def ausfuehrungsfristInHoechstdauer (beginn fristEnde : Datum) : Bool := fristEnde.le (beginn.plusJahre 5)
 
 /-- **§ 70 Abs 3 Satz 2**: Verlängerung **auf Antrag** um höchstens drei Jahre, nur wenn die Ausführung ohne Verschulden des
     Straßenverwalters verzögert wurde. `urspruenglichesEnde` ist das Ende der im Bescheid festgesetzten Frist, damit mehrere
@@ -295,6 +302,11 @@ def wirktGegen (angemerkt eingetragenNachDerAnmerkung : Bool) : Wertung :=
 
 /-! ## Sätze -/
 
+/-- **Auf Antrag nach § 63 Abs 6 steht Abs 3 nicht entgegen**: Das Ergebnis ist dasselbe wie bei `restEnteignen`. -/
+theorem antrag_abs6_wie_rest (anderes : Wertung) :
+    eigentumEnteignungZulaessig anderes true .ja = restEnteignen true true .ja := by
+  cases anderes <;> rfl
+
 /-- **Mit rechtskräftiger Straßenbaubewilligung kommt es auf die Wertung zum Bedarf nicht mehr an.** -/
 theorem bewilligung_ersetzt_bedarfspruefung (a3 : Bool) (w : Wertung) : bedarfNachgewiesen true a3 w = .ja := by
   cases a3 <;> rfl
@@ -326,7 +338,9 @@ example : bedarfNachgewiesen true false .nein = .ja := bewilligung_ersetzt_bedar
 example : notwendig .ja .ja .ja .ja = .ja ∧ notwendig .ja .ja .ja .offen = .offen ∧ notwendig .ja .nein .offen .ja = .nein := by decide
 example : notwendig .nein .ja .offen .ja = .nein := (eine_voraussetzung_fehlt .ja .offen .ja).1
 example : gegenstandAusgeschlossen true false = true ∧ gegenstandAusgeschlossen false true = true ∧ gegenstandAusgeschlossen false false = false := by decide
-example : eigentumEnteignungZulaessig .ja = .nein ∧ eigentumEnteignungZulaessig .nein = .offen := by decide
+example : eigentumEnteignungZulaessig .ja false .ja = .nein ∧ eigentumEnteignungZulaessig .nein false .nein = .offen ∧
+    eigentumEnteignungZulaessig .ja true .nein = .nein ∧ eigentumEnteignungZulaessig .ja true .offen = .offen := by decide
+example : eigentumEnteignungZulaessig .ja true .ja = .ja := by rw [antrag_abs6_wie_rest]; rfl
 example : restEnteignen true true .ja = .ja ∧ restEnteignen true false .ja = .nein ∧ restEnteignen false true .ja = .nein := by decide
 example : erschlossenesGrundstueckEnteignen true 101 100 = true ∧ erschlossenesGrundstueckEnteignen true 100 100 = false ∧
     erschlossenesGrundstueckEnteignen false 101 100 = false := by decide
@@ -350,7 +364,7 @@ example : uebereinkommenNochMoeglich false ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = s
     uebereinkommenNochMoeglich true ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein ∧ uebereinkommenNochMoeglich false ⟨2013, 6, 1⟩ ⟨2013, 7, 1⟩ = none := by decide +kernel
 example : uebereinkommenNochMoeglich false ⟨2020, 1, 15⟩ ⟨2020, 5, 1⟩ = some .offen ∧
     uebereinkommenNochMoeglich false ⟨2020, 1, 15⟩ ⟨2020, 6, 30⟩ = some .nein := by decide +kernel
-example : ausfuehrungsfristZulaessig ⟨2026, 3, 2⟩ ⟨2031, 3, 2⟩ = true ∧ ausfuehrungsfristZulaessig ⟨2026, 3, 2⟩ ⟨2031, 3, 3⟩ = false ∧
+example : ausfuehrungsfristInHoechstdauer ⟨2026, 3, 2⟩ ⟨2031, 3, 2⟩ = true ∧ ausfuehrungsfristInHoechstdauer ⟨2026, 3, 2⟩ ⟨2031, 3, 3⟩ = false ∧
     verlaengerungZulaessig true true ⟨2031, 3, 2⟩ ⟨2034, 3, 2⟩ = true ∧ verlaengerungZulaessig true true ⟨2031, 3, 2⟩ ⟨2034, 3, 3⟩ = false ∧
     verlaengerungZulaessig false true ⟨2031, 3, 2⟩ ⟨2032, 3, 2⟩ = false := by decide
 example : verlaengerungZulaessig true false ⟨2031, 3, 2⟩ ⟨2031, 3, 3⟩ = false := keine_verlaengerung_bei_verschulden _ _ _

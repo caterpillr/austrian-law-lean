@@ -85,14 +85,16 @@ def giltAb57 : Datum := ⟨2024, 3, 26⟩
 
 /-! ## §§ 50 bis 52: Sofortmaßnahmen -/
 
-/-- **§ 50 Abs 2 Satz 2**: Bei Gefahr im Verzug **kann** die Behörde die Änderung oder Beseitigung ohne Verfahren veranlassen; ohne Gefahr
-    geht das nicht. Ebenso § 52 Abs 2 Satz 2 für die Beendigung einer Ableitung.
+/-- **§ 50 Abs 2 Satz 2**: Bei Gefahr im Verzug **kann** die Behörde die Änderung oder Beseitigung ohne Verfahren veranlassen. Das setzt
+    eine Ablagerung entgegen § 50 Abs 1 voraus; ebenso setzt § 52 Abs 2 Satz 2 eine Ableitung auf die Straße voraus (`verbotenerZustand`).
+    Ohne diesen Zustand oder ohne Gefahr `nein`, sonst `offen` (Ermessen).
     @key 20000250/p50/abs2
     @key 20000250/p52/abs2/satz2 -/
-def ohneVerfahrenVeranlassen (gefahrImVerzug : Wertung) : Wertung :=
-  match gefahrImVerzug with
-  | .nein => .nein
-  | _ => .offen
+def ohneVerfahrenVeranlassen (verbotenerZustand : Bool) (gefahrImVerzug : Wertung) : Wertung :=
+  if !verbotenerZustand then .nein
+  else match gefahrImVerzug with
+    | .nein => .nein
+    | _ => .offen
 
 /-- **§ 51 Abs 2 lit a**: Auflagen sind auf Antrag vorzuschreiben, soweit die Schutzinteressen dies erfordern.
     @key 20000250/p51/abs2/lita -/
@@ -102,7 +104,7 @@ def auflagen (antrag : Bool) (erforderlich : Wertung) : Wertung := if antrag the
     Behörde sie mit Zwangsgewalt einstellen.
     @key 20000250/p51/abs3 -/
 def zwangsweiseEinstellen (ohneBewilligungOderAnzeige : Bool) (gefahrImVerzug : Wertung) : Wertung :=
-  if ohneBewilligungOderAnzeige then ohneVerfahrenVeranlassen gefahrImVerzug else .nein
+  ohneVerfahrenVeranlassen ohneBewilligungOderAnzeige gefahrImVerzug
 
 /-- **§ 52 Abs 1 und 2**: Ableitungen auf Straßen sind verboten; die sofortige Beendigung ist auf Antrag des Straßenverwalters
     aufzutragen.
@@ -158,15 +160,16 @@ def faelligkeitErhaltung (beginn voraussichtlichesEnde : Datum) : Faelligkeit :=
 
 /-! ## § 57: Maut- und Benutzungsgebühren -/
 
-/-- **§ 57 Abs 1**: Eine Maut oder Benutzungsgebühr ist möglich, wenn keine Mautabgabe zu entrichten ist und die Straße überwiegend dem
+/-- **§ 57 Abs 1**: Der Tatbestand, nach dem eine Maut oder Benutzungsgebühr eingehoben werden kann (die Genehmigung nach § 57b und die
+    Abs 2 bis 8 bleiben zu prüfen): erfüllt, wenn keine Mautabgabe zu entrichten ist und die Straße überwiegend dem
     Ausflugsverkehr zu Naturschönheiten dient (lit a) oder einen besonders hohen Aufwand erfordert (lit b).
     @key 20000250/p57/abs1 -/
-def gebuehrMoeglich (mautabgabeZuEntrichten ausflugsverkehr besondererAufwand : Bool) : Bool :=
+def gebuehrTatbestandAbs1 (mautabgabeZuEntrichten ausflugsverkehr besondererAufwand : Bool) : Bool :=
   !mautabgabeZuEntrichten && (ausflugsverkehr || besondererAufwand)
 
 /-- **§ 57 Abs 3**: Für denselben Abschnitt und dieselbe Fahrzeugklasse nicht gleichzeitig Maut- und Benutzungsgebühr.
     @key 20000250/p57/abs3 -/
-def gebuehrenKombinationZulaessig (maut benutzung : Bool) : Bool := !(maut && benutzung)
+def kombinationsverbotEingehalten (maut benutzung : Bool) : Bool := !(maut && benutzung)
 
 /-- Zeiträume der Benutzungsgebühr. -/
 inductive Zeitraum where
@@ -209,7 +212,7 @@ def tarifGrenzeEingehaltenAm (tag : Datum) (k : Klasse) (z : Zeitraum) (tarifCen
 
 /-- **§ 57 Abs 8 Satz 1**: Die voraussichtlichen Einnahmen dürfen die Aufwendungen nicht übersteigen.
     @key 20000250/p57/abs8/satz1 -/
-def einnahmenZulaessig (einnahmenCent aufwendungenCent : Nat) : Bool := decide (einnahmenCent ≤ aufwendungenCent)
+def einnahmenGrenzeEingehalten (einnahmenCent aufwendungenCent : Nat) : Bool := decide (einnahmenCent ≤ aufwendungenCent)
 
 /-- Die Befreiungen des § 57 Abs 9. -/
 inductive Fahrzeugeinsatz where
@@ -300,7 +303,8 @@ theorem senkung_bleibt_zulaessig (k : Klasse) (z : Zeitraum) (t t' v : Nat) (ht 
 
 /-! ## Beispiele -/
 
-example : ohneVerfahrenVeranlassen .nein = .nein ∧ ohneVerfahrenVeranlassen .ja = .offen ∧ zwangsweiseEinstellen true .offen = .offen ∧ zwangsweiseEinstellen false .ja = .nein := by decide
+example : ohneVerfahrenVeranlassen true .nein = .nein ∧ ohneVerfahrenVeranlassen true .ja = .offen ∧ ohneVerfahrenVeranlassen false .ja = .nein ∧ zwangsweiseEinstellen true .offen = .offen ∧ zwangsweiseEinstellen false .ja = .nein ∧ zwangsweiseEinstellen true .ja = .offen ∧
+    zwangsweiseEinstellen true .nein = .nein := by decide
 example : auflagen true .ja = .ja ∧ auflagen false .ja = .nein ∧ auflagen true .offen = .offen := by decide
 example : beendigungsauftrag true true = true ∧ beendigungsauftrag true false = false ∧ beendigungsauftrag false true = false := by decide
 example : verguetungCent ⟨2014, 1, 1⟩ .graeben 5000 = some 5000 ∧ verguetungCent ⟨2014, 1, 1⟩ .schnee 5000 = some 0 ∧
@@ -309,9 +313,9 @@ example : verguetungsAnspruch .schutzanlage = true := (graeben_und_schutzanlagen
 example : beitragCent 12000 10000 = 2000 ∧ beitragCent 8000 10000 = 0 := by decide
 example : faelligkeitErhaltung ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = .nachBeendigung ∧
     faelligkeitErhaltung ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = .amEndeJedesJahres := by decide
-example : gebuehrMoeglich false true false = true ∧ gebuehrMoeglich false false true = true ∧ gebuehrMoeglich true true true = false ∧
-    gebuehrMoeglich false false false = false := by decide
-example : gebuehrenKombinationZulaessig true true = false ∧ gebuehrenKombinationZulaessig true false = true := by decide
+example : gebuehrTatbestandAbs1 false true false = true ∧ gebuehrTatbestandAbs1 false false true = true ∧ gebuehrTatbestandAbs1 true true true = false ∧
+    gebuehrTatbestandAbs1 false false false = false := by decide
+example : kombinationsverbotEingehalten true true = false ∧ kombinationsverbotEingehalten true false = true := by decide
 example : tarifGrenzeEingehalten .leicht .tag 900 10000 = .ja ∧ tarifGrenzeEingehalten .leicht .tag 901 10000 = .nein ∧
     tarifGrenzeEingehalten .schwer .monat 1000 10000 = .ja ∧ tarifGrenzeEingehalten .schwer .monat 1001 10000 = .nein ∧
     tarifGrenzeEingehalten .leicht .zweiMonate 3000 10000 = .ja ∧ tarifGrenzeEingehalten .leicht .zehnTage 1201 10000 = .nein ∧
@@ -325,7 +329,7 @@ example : ohneMerkmalNachAbs4 false false false false = true ∧ ohneMerkmalNach
     ohneMerkmalNachAbs4 false false false true = false := by decide
 example : genehmigungZuErteilen .ja .ja .ja = .ja ∧ genehmigungZuErteilen .nein .ja .ja = .nein ∧ genehmigungZuErteilen .ja .nein .ja = .nein ∧
     genehmigungZuErteilen .ja .ja .nein = .nein ∧ genehmigungZuErteilen .ja .offen .ja = .offen := by decide
-example : einnahmenZulaessig 100 100 = true ∧ einnahmenZulaessig 101 100 = false := by decide
+example : einnahmenGrenzeEingehalten 100 100 = true ∧ einnahmenGrenzeEingehalten 101 100 = false := by decide
 example : befreit .sonstige = .nein ∧ befreit .einsatzfahrt = .ja ∧ befreit .dienstfahrtOrganeOderWachen = .ja ∧
     befreit .bewirtschaftung = .ja ∧ befreit .rettungsfahrzeugOhneEinsatz = .offen := by decide
 example : schuldet false true = true ∧ schuldet true false = true ∧ schuldet false false = false := by decide

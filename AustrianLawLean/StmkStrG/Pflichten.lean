@@ -53,13 +53,19 @@ Entschädigungsregel (kein Schnee und Streugut, kein EisbEG-Verweis in der heuti
 * @nicht-modelliert 20000068/p26/abs1/satz2: Schneezäune und andere Vorkehrungen ohne Maß und Bedingung außer der Erforderlichkeit
 * @nicht-modelliert 20000068/p26/abs2/satz1-2: Duldungspflicht und Kotfängerverbot ohne eigene Rechtsfolge (VwGH 2001/06/0051)
 * @nicht-modelliert 20000068/p25/abs5/satz2: Kostentragung durch den Grundeigentümer, ohne Bedingung
+* @nicht-modelliert 20000068/p24/abs1/z5: straßenpolizeiliche Vorschriften bleiben unberührt, ohne eigene Rechtsfolge zum Rechnen
+* @nicht-modelliert 20000068/p47/abs1/satz1: Kundmachung des beabsichtigten Straßenbaus durch die Behörde, ohne Frist und ohne genannte Rechtsfolge
+* @nicht-modelliert 20000068/p47/abs1/satz2: besondere Mitteilung an Anrainer und Beteiligte, ohne genannte Rechtsfolge
+* @nicht-modelliert 20000068/p47/abs1/satz4: Verständigung der Militärbehörde, ohne genannte Rechtsfolge
+* @nicht-modelliert 20000068/p47/abs1/satz5: Benachrichtigung der Eisenbahn- oder Luftfahrtbehörde, ohne genannte Rechtsfolge
+* @nicht-modelliert 20000068/p47/abs1/satz6: Aufforderung an die Beteiligten, Vollmachten und Urkunden vorzuweisen, ohne genannte Rechtsfolge
 * @nicht-modelliert 20000068/p24/abs2: Messpunkt der Abstände, gemessene Entfernung ist Eingabe in `AustrianLawLean.StmkStrG.Bauabstand`
 * @nicht-modelliert 20000068/p27/abs1/satz2: Anhörung der Bezirksforstinspektion; der Verweis auf Abs 3 passt nicht zu den Fällen des § 27 Abs 3, Wortlautfrage
 * @nicht-modelliert 20000068/p47/abs3: Bedingungen im Bescheid sind inhaltliche Abwägung ohne Maßstab
-* § 24 Abs 1 Z 5 (straßenpolizeiliche Vorschriften bleiben unberührt), § 25 Abs 4 Satz 1 Abstand selbst (Wertung), § 26 Abs 5
+* § 25 Abs 4 Abstand selbst (Wertung), § 26 Abs 5
   (Rücksichtnahme ohne Rechtsfolge).
 * § 27 Abs 4 Satz 2 (sinngemäße Anwendung des EisbEG für Ermittlung und Ausmaß), Höhe jeder Entschädigung.
-* § 25a Abs 2 Satz 2 (Parteistellung), § 47 Abs 1 Sätze 4 bis 6 (Militär, Eisenbahn, Urkunden), Abs 3 (Bedingungen im Bescheid und zuständige Behörde).
+* § 25a Abs 2 Satz 2 (Parteistellung), § 47 Abs 3 (Bedingungen im Bescheid und zuständige Behörde).
 * § 51 (Betretungsbewilligung), §§ 48 bis 50 (Enteignung; dazu `AustrianLawLean.StmkStrG.Enteignung` nur zum Bauverbot).
 -/
 
@@ -116,11 +122,12 @@ def beseitigungsBehoerde (vorschriftswidrigerZustand strasseNachZ1bis3 antragStr
     @key 20000068/p25/abs1 -/
 def einfriedungspflicht (teichOderGrube anDerStrasse : Bool) : Bool := teichOderGrube && anDerStrasse
 
-/-- **§ 25 Abs 2**: Eine Verrichtung, die die Straße gefährden kann, ist nur mit Zustimmung der Straßenverwaltung zulässig. Ohne
-    Zustimmung `nein`, mit Zustimmung `ja` (nach diesem Absatz; andere Genehmigungen sind nicht geprüft), ungeeignet zu gefährden: `ja`.
+/-- **§ 25 Abs 2**: Eine Verrichtung, die die Straße gefährden kann, darf **nur** mit Zustimmung der Straßenverwaltung erfolgen. Die
+    Zustimmung ist eine notwendige Bedingung: Ist die Verrichtung geeignet zu gefährden und fehlt die Zustimmung, `nein`; sonst `offen`,
+    denn der Absatz sagt nicht, dass die Verrichtung damit erlaubt ist (andere Genehmigungen und § 25 Abs 7 bleiben).
     @key 20000068/p25/abs2 -/
 def verrichtungZulaessig (geeignetZuGefaehrden : Wertung) (zustimmung : Bool) : Wertung :=
-  if zustimmung then .ja else geeignetZuGefaehrden.nicht
+  if !zustimmung && geeignetZuGefaehrden == .ja then .nein else .offen
 
 /-- **§ 25 Abs 3**: Steinsprengungen, Pöller und Schießstätten **in der Nähe von Straßen** sind **nur dann** zu gestatten, wenn jede
     Gefährdung vermieden wird: Wird sie nicht vermieden, `nein`; sonst bleiben andere Bewilligungen offen (`offen`). Nicht in der Nähe:
@@ -132,10 +139,13 @@ def sprengungGestattbar (inDerNaehe : Bool) (gefaehrdungVermieden : Wertung) : O
     | .nein => .nein
     | _ => .offen)
 
-/-- **§ 25 Abs 4**: Holz und anderes Material darf nur so gelagert werden, dass es den Verkehr nicht gefährdet und die Sicht nicht beeinträchtigt.
+/-- **§ 25 Abs 4**: Holz und anderes Material darf **nur** so gelagert werden, dass es den Verkehr nicht gefährdet und die Sicht nicht
+    beeinträchtigt. Gefährdet es den Verkehr oder beeinträchtigt es die Sicht, `nein`; sonst `offen` (der Satz nennt notwendige Bedingungen).
     @key 20000068/p25/abs4 -/
 def lagerungZulaessig (gefaehrdetVerkehr beeintraechtigtSicht : Wertung) : Wertung :=
-  gefaehrdetVerkehr.nicht.und beeintraechtigtSicht.nicht
+  match gefaehrdetVerkehr.nicht.und beeintraechtigtSicht.nicht with
+  | .nein => .nein
+  | _ => .offen
 
 /-- Die Arten, über den Straßengraben zu fahren (§ 25 Abs 5). -/
 inductive Grabenquerung where
@@ -143,12 +153,13 @@ inductive Grabenquerung where
   | ohne
   deriving DecidableEq, Repr
 
-/-- **§ 25 Abs 5**: Überbrücken oder Auspflastern nur mit Bewilligung und nach Weisungen; Überfahren ohne beides ist verboten.
+/-- **§ 25 Abs 5**: Überbrücken oder Auspflastern **nur** mit Bewilligung und nach Weisungen; Überfahren ohne beides ist verboten.
+    Fehlt die Bewilligung oder werden die Weisungen nicht befolgt, `nein`; sonst `offen` (notwendige Bedingungen).
     @key 20000068/p25/abs5/satz1
     @key 20000068/p25/abs5/satz3 -/
-def grabenquerungZulaessig : Grabenquerung → Bool
-  | .ueberbruecktOderGepflastert bewilligt weisungen => bewilligt && weisungen
-  | .ohne => false
+def grabenquerungZulaessig : Grabenquerung → Wertung
+  | .ueberbruecktOderGepflastert bewilligt weisungen => if bewilligt && weisungen then .offen else .nein
+  | .ohne => .nein
 
 /-- **§ 25 Abs 7**: Das Einackern der Straßengräben sowie das Abdämmen oder Verschlammen der Fahrbahn oder der Gräben ist untersagt.
     @key 20000068/p25/abs7 -/
@@ -189,11 +200,11 @@ def anschlussKostenTraeger (gemeindeAnLandesflaeche : Bool) : Traeger :=
 /-! ## § 26: Benützungsrecht und Duldung -/
 
 /-- **§ 26 Abs 1 Satz 1**: Die Straßenverwaltung darf höchstens einen Meter breiten Streifen nicht bewirtschafteter oder sonst nicht
-    genutzter Anrainergrundstücke **zeitweilig** zur Ablagerung von Schotter, Straßenkot, Grabenaushub und Baumaterial benützen, wenn wegen der
-    geringen Breite des Straßengrundes kein Platz da ist. `breiteCm` ist die Breite des benützten Streifens.
+    genutzter, **an die Straße angrenzender** Grundstücke **zeitweilig** zur Ablagerung von Schotter, Straßenkot, Grabenaushub und Baumaterial
+    benützen, wenn wegen der geringen Breite des Straßengrundes kein Platz da ist. `breiteCm` ist die Breite des benützten Streifens.
     @key 20000068/p26/abs1/satz1 -/
-def streifenBenuetzen (genutzt keinPlatzAufStrassengrund zeitweilig ablagerungStrassenmaterial : Bool) (breiteCm : Nat) : Bool :=
-  !genutzt && keinPlatzAufStrassengrund && zeitweilig && ablagerungStrassenmaterial && decide (breiteCm ≤ 100)
+def streifenBenuetzen (angrenzend genutzt keinPlatzAufStrassengrund zeitweilig ablagerungStrassenmaterial : Bool) (breiteCm : Nat) : Bool :=
+  angrenzend && !genutzt && keinPlatzAufStrassengrund && zeitweilig && ablagerungStrassenmaterial && decide (breiteCm ≤ 100)
 
 /-- Die Flüssigkeiten des § 26 Abs 2. -/
 inductive Fluessigkeit where
@@ -209,13 +220,13 @@ def Fluessigkeit.verboten : Fluessigkeit → Bool
 /-- **§ 26 Abs 2 Sätze 3 und 4**, mit der Einschränkung aus VwGH 1320/78: Das Verbot bzw. die Zustimmungspflicht gilt für Maßnahmen, die die
     natürlichen Abflussverhältnisse nach der Einrichtung der Straße und nach dem 25. 8. 1963 verändert haben (`veraenderungNach1963`; der
     Rechtssatz betrifft die Zustimmungspflicht auf Interessentenwegen, die Übertragung auf das Verbot und andere Straßen ist **Analogie**); ohne eine solche Veränderung sagt das Modell
-    `offen`.
+    `offen`. Die Zustimmung ist eine notwendige Bedingung: Ohne sie `nein`, mit ihr `offen` (andere Schranken wie § 25 Abs 7 bleiben).
     @key 20000068/p26/abs2/satz3
     @key 20000068/p26/abs2/satz4 -/
 def ableitungZulaessig (f : Fluessigkeit) (veraenderungNach1963 zustimmung : Bool) : Wertung :=
   if !veraenderungNach1963 then .offen
-  else if f.verboten then .nein
-  else .ofBool zustimmung
+  else if f.verboten || !zustimmung then .nein
+  else .offen
 
 /-- `ableitungZulaessig` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung. -/
 def ableitungZulaessigAm (tag : Datum) (f : Fluessigkeit) (veraenderungNach1963 zustimmung : Bool) : Option Wertung :=
@@ -304,17 +315,17 @@ theorem jauche_auch_mit_zustimmung_verboten (f : Fluessigkeit) (h : f.verboten =
     ableitungZulaessig f true z = .nein := by
   simp [ableitungZulaessig, h]
 
-/-- **Die anderen Flüssigkeiten sind genau mit Zustimmung zulässig.** -/
-theorem gereinigte_genau_mit_zustimmung (f : Fluessigkeit) (h : f.verboten = false) (z : Bool) :
-    ableitungZulaessig f true z = .ofBool z := by
+/-- **Die anderen Flüssigkeiten sind ohne Zustimmung unzulässig; mit ihr sagt der Satz nicht „erlaubt“.** -/
+theorem gereinigte_ohne_zustimmung_nein (f : Fluessigkeit) (h : f.verboten = false) :
+    ableitungZulaessig f true false = .nein ∧ ableitungZulaessig f true true = .offen := by
   simp [ableitungZulaessig, h]
 
 /-- **Bei der Ableitung genügt der Schaden allein nicht**: Ohne empfindliche Einbuße keine Schadloshaltung, bei der Benützung dagegen schon. -/
 theorem empfindliche_einbusse_noetig :
     schadloshaltung .ableitung true .nein = .nein ∧ schadloshaltung .benuetzung true .nein = .ja := by decide
 
-/-- **Ohne Zustimmung ist eine gefährliche Verrichtung unzulässig, mit Zustimmung nach § 25 Abs 2 zulässig.** -/
-theorem gefaehrlich_nur_mit_zustimmung : verrichtungZulaessig .ja false = .nein ∧ verrichtungZulaessig .ja true = .ja := by decide
+/-- **Ohne Zustimmung ist eine gefährliche Verrichtung unzulässig; mit ihr sagt § 25 Abs 2 nicht „erlaubt“.** -/
+theorem gefaehrlich_ohne_zustimmung_nein : verrichtungZulaessig .ja false = .nein ∧ verrichtungZulaessig .ja true = .offen := by decide
 
 /-! ## Beispiele -/
 
@@ -332,27 +343,28 @@ example : ersatzAntraegbar ⟨2026, 3, 7⟩ ⟨2026, 4, 19⟩ false false = some
 example : beseitigungsBehoerde true true true = some .landesregierung ∧ beseitigungsBehoerde true false true = some .gemeinde ∧
     beseitigungsBehoerde true true false = none ∧ beseitigungsBehoerde false true true = none := by decide
 example : einfriedungspflicht true true = true ∧ einfriedungspflicht true false = false ∧ einfriedungspflicht false true = false := by decide
-example : verrichtungZulaessig .nein false = .ja ∧ verrichtungZulaessig .offen false = .offen := by decide
+example : verrichtungZulaessig .nein false = .offen ∧ verrichtungZulaessig .offen false = .offen ∧ verrichtungZulaessig .nein true = .offen := by decide
 example : sprengungGestattbar true .nein = some .nein ∧ sprengungGestattbar true .ja = some .offen ∧ sprengungGestattbar true .offen = some .offen ∧
     sprengungGestattbar false .nein = none := by decide
-example : lagerungZulaessig .nein .nein = .ja ∧ lagerungZulaessig .ja .nein = .nein ∧ lagerungZulaessig .nein .ja = .nein := by decide
-example : grabenquerungZulaessig (.ueberbruecktOderGepflastert true true) = true ∧ grabenquerungZulaessig .ohne = false ∧
-    grabenquerungZulaessig (.ueberbruecktOderGepflastert true false) = false ∧
-    grabenquerungZulaessig (.ueberbruecktOderGepflastert false true) = false := by decide
+example : lagerungZulaessig .nein .nein = .offen ∧ lagerungZulaessig .ja .nein = .nein ∧ lagerungZulaessig .nein .ja = .nein := by decide
+example : grabenquerungZulaessig (.ueberbruecktOderGepflastert true true) = .offen ∧ grabenquerungZulaessig .ohne = .nein ∧
+    grabenquerungZulaessig (.ueberbruecktOderGepflastert true false) = .nein ∧
+    grabenquerungZulaessig (.ueberbruecktOderGepflastert false true) = .nein := by decide
 example : untersagt true false = true ∧ untersagt false true = true ∧ untersagt false false = false := by decide
 example : anschlussBehoerde .landesstrasse = .landesregierung ∧ anschlussBehoerde .gemeindeflaeche = .gemeinde := by decide
 example : anschlussBeseitigung true true = true ∧ anschlussBeseitigung true false = false ∧ anschlussBeseitigung false true = false := by decide
 example : zufahrtAnpassen ⟨2008, 7, 5⟩ .ja .ja .ja = some .ja ∧ zufahrtAnpassen ⟨2010, 1, 1⟩ .ja .nein .ja = some .nein ∧
     zufahrtAnpassen ⟨2008, 7, 4⟩ .ja .ja .ja = none := by decide
 example : anschlussKostenTraeger true = .gemeinde ∧ anschlussKostenTraeger false = .grundeigentuemer := by decide
-example : streifenBenuetzen false true true true 100 = true ∧ streifenBenuetzen false true true true 101 = false ∧
-    streifenBenuetzen true true true true 50 = false ∧ streifenBenuetzen false false true true 50 = false ∧
-    streifenBenuetzen false true false true 50 = false ∧ streifenBenuetzen false true true false 50 = false := by decide
+example : streifenBenuetzen true false true true true 100 = true ∧ streifenBenuetzen true false true true true 101 = false ∧
+    streifenBenuetzen true true true true true 50 = false ∧ streifenBenuetzen true false false true true 50 = false ∧
+    streifenBenuetzen true false true false true 50 = false ∧ streifenBenuetzen true false true true false 50 = false ∧
+    streifenBenuetzen false false true true true 50 = false := by decide
 example : ableitungZulaessig .jauche true true = .nein ∧ ableitungZulaessig .dachwasser true false = .nein ∧
-    ableitungZulaessig .dachwasser true true = .ja ∧ ableitungZulaessig .jauche false false = .offen ∧
+    ableitungZulaessig .dachwasser true true = .offen ∧ ableitungZulaessig .jauche false false = .offen ∧
     ableitungZulaessigAm ⟨2008, 7, 4⟩ .jauche true true = none := by decide
 example : ableitungZulaessig .hausabwasser true true = .nein := jauche_auch_mit_zustimmung_verboten _ rfl _
-example : ableitungZulaessig .drainagewasser true true = .ja := gereinigte_genau_mit_zustimmung .drainagewasser rfl true
+example : ableitungZulaessig .drainagewasser true true = .offen := (gereinigte_ohne_zustimmung_nein .drainagewasser rfl).2
 example : behoerde27 true = .gemeinde ∧ behoerde27 false = .landesregierung ∧ entscheidetBehoerde true true = none ∧
     entscheidetBehoerde false false = some .landesregierung := by decide
 example : entschaedigungNutzungsbeschraenkung true true true = true ∧ entschaedigungNutzungsbeschraenkung false true true = false := by decide

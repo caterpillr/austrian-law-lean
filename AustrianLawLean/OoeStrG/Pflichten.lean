@@ -123,9 +123,10 @@ inductive Pflug where
   deriving DecidableEq, Repr
 
 /-- **§ 21 Abs 2**: Das Einackern der Straßengräben ist verboten (Satz 1). Innerhalb von 4 m vom Straßenrand nur gleichlaufend, sofern nicht
-    wegen der örtlichen Verhältnisse im Winkel gepflügt werden **muss** (Satz 2).
+    wegen der örtlichen Verhältnisse im Winkel gepflügt werden **muss** (Satz 2). `ja` heißt nur: Diese Regeln des Abs 2 sind eingehalten,
+    nicht, dass das Pflügen sonst erlaubt ist.
     @key 10000313/p21/abs2 -/
-def pfluegenZulaessig (grabenEingeackert : Bool) (abstandCm : Nat) (art : Pflug) (oertlichNotwendig : Wertung) : Wertung :=
+def pflugRegelEingehalten (grabenEingeackert : Bool) (abstandCm : Nat) (art : Pflug) (oertlichNotwendig : Wertung) : Wertung :=
   if grabenEingeackert then .nein else if 400 < abstandCm || art == .gleichlaufend then .ja else oertlichNotwendig
 
 /-- **§ 21 Abs 3 und 4**: Gilt die Duldungspflicht? Für Grundstücke bis zu 50 m neben der öffentlichen Straße (der Abstand von genau 50 m
@@ -197,11 +198,12 @@ def entschaedigungCentAm (tag : Datum) (b : Bemessung) (hauptwohnsitzEntzogen : 
 /-! ## § 38 Abs 4 und 7, § 38a -/
 
 /-- **§ 38 Abs 4**: Nebenberechtigte, deren Rechte durch die Enteignung erloschen sind, können binnen drei Monaten die Wiederherstellung
-    beantragen, gezählt ab der Verständigung (`verstaendigt`; der Wortlaut nennt keinen Beginn, **Lesart**). `none` vor dem Geltungsbeginn.
+    beantragen, gezählt ab der Verständigung (`verstaendigt`; der Wortlaut nennt keinen Beginn, **Lesart**). `none` vor dem Geltungsbeginn
+    und ohne erloschenes Recht (dann gibt es keinen Anspruch und keine Frist; das ist nicht „verspätet“).
     @key 10000313/p38/abs4 -/
 def wiederherstellungRechtzeitig (rechtErloschen : Bool) (verstaendigt antrag : Datum) : Option Wertung :=
-  if antrag.lt giltAb || verstaendigt.jahr < 2000 then none
-  else some (if rechtErloschen then rechtzeitigMitOderOhneVerschiebung (verstaendigt.plusMonate 3) antrag else .nein)
+  if antrag.lt giltAb || verstaendigt.jahr < 2000 || !rechtErloschen then none
+  else some (rechtzeitigMitOderOhneVerschiebung (verstaendigt.plusMonate 3) antrag)
 
 /-- **§ 38 Abs 7 Satz 1**: Die früheren Rechte sind wiederhergestellt, wenn der Rückübereignungsbescheid rechtskräftig und der Rückersatz
     vollständig geleistet oder sichergestellt ist.
@@ -215,6 +217,10 @@ def rechteWiederhergestellt (rechtskraeftig geleistetOderSichergestellt : Bool) 
     @key 10000313/p38a/abs2 -/
 def aufschiebendeWirkung (antrag : Bool) (zwingendeInteressen unverhaeltnismaessigerNachteil : Wertung) : Wertung :=
   if antrag then zwingendeInteressen.nicht.und unverhaeltnismaessigerNachteil else .nein
+
+/-- `aufschiebendeWirkung` mit Stichtag (Tag des Antrags, **Lesart**): `none` vor dem 1. 1. 2014 (§ 38a). -/
+def aufschiebendeWirkungAm (tag : Datum) (antrag : Bool) (zwingendeInteressen unverhaeltnismaessigerNachteil : Wertung) : Option Wertung :=
+  if tag.lt giltAb38a then none else some (aufschiebendeWirkung antrag zwingendeInteressen unverhaeltnismaessigerNachteil)
 
 /-! ## Sätze -/
 
@@ -235,16 +241,16 @@ theorem hauptwohnsitz_mindestens (b : Bemessung) (w : Nat) :
 theorem additive_lesart_nie_niedriger (b : Bemessung) (w : Nat) : entschaedigungCent b true w ≤ schadloshaltungCent b + w := by
   simp only [entschaedigungCent, ite_true]; omega
 
-/-- **Vorliebe und Werterhöhung ändern die Entschädigung nicht.** -/
+/-- Ausgewiesen (entfaltet nur die Definition). **Vorliebe und Werterhöhung ändern die Entschädigung nicht.** -/
 theorem vorliebe_zaehlt_nicht (b : Bemessung) (v h : Nat) (e : Bool) (w : Nat) :
     entschaedigungCent { b with vorliebeCent := v, werterhoehungCent := h } e w = entschaedigungCent b e w := rfl
 
 /-- **Ohne Folge der Vorkehrung nichts, mit Folge der ganze Schaden.** -/
 theorem schneezaun_schaden_wird_verguetet (s : Nat) : vergueteterSchadenCent false s = 0 ∧ vergueteterSchadenCent true s = s := ⟨rfl, rfl⟩
 
-/-- **Außerhalb der vier Meter darf in jeder Richtung gepflügt werden.** -/
-theorem ausserhalb_vier_meter (a : Nat) (h : 400 < a) (art : Pflug) (w : Wertung) : pfluegenZulaessig false a art w = .ja := by
-  simp [pfluegenZulaessig, h]
+/-- **Außerhalb der vier Meter verlangt § 21 Abs 2 keine Pflugrichtung.** -/
+theorem ausserhalb_vier_meter (a : Nat) (h : 400 < a) (art : Pflug) (w : Wertung) : pflugRegelEingehalten false a art w = .ja := by
+  simp [pflugRegelEingehalten, h]
 
 /-! ## Beispiele -/
 
@@ -254,10 +260,10 @@ example : beseitigungsauftrag true true = true ∧ beseitigungsauftrag true fals
 example : anschlussKosten true = .gemeinde ∧ anschlussKosten false = .grundeigentuemer := by decide
 example : ableitungZulaessig .offen = .offen := by decide
 example : ableitungsauftrag true true = true ∧ ableitungsauftrag true false = false := by decide
-example : pfluegenZulaessig false 400 .imWinkel .nein = .nein ∧ pfluegenZulaessig false 401 .imWinkel .nein = .ja ∧
-    pfluegenZulaessig false 100 .gleichlaufend .nein = .ja ∧ pfluegenZulaessig false 100 .imWinkel .ja = .ja ∧
-    pfluegenZulaessig true 500 .gleichlaufend .ja = .nein := by decide
-example : pfluegenZulaessig false 500 .imWinkel .nein = .ja := ausserhalb_vier_meter 500 (by decide) .imWinkel .nein
+example : pflugRegelEingehalten false 400 .imWinkel .nein = .nein ∧ pflugRegelEingehalten false 401 .imWinkel .nein = .ja ∧
+    pflugRegelEingehalten false 100 .gleichlaufend .nein = .ja ∧ pflugRegelEingehalten false 100 .imWinkel .ja = .ja ∧
+    pflugRegelEingehalten true 500 .gleichlaufend .ja = .nein := by decide
+example : pflugRegelEingehalten false 500 .imWinkel .nein = .ja := ausserhalb_vier_meter 500 (by decide) .imWinkel .nein
 example : duldungspflichtig 5000 = true ∧ duldungspflichtig 5001 = false ∧ vergueteterSchadenCent true 700 = 700 ∧
     vergueteterSchadenCent false 700 = 0 := by decide
 example : tatbestandAbs3 true false .ja = .ja ∧ tatbestandAbs3 true true .ja = .nein ∧ tatbestandAbs3 false false .ja = .nein := by decide
@@ -274,11 +280,15 @@ example : 5000 ≤ entschaedigungCent ⟨1000, 200, 0, 0⟩ true 5000 := (hauptw
 example : entschaedigungCent ⟨1, 2, 99, 99⟩ false 0 = entschaedigungCent ⟨1, 2, 0, 0⟩ false 0 := vorliebe_zaehlt_nicht ⟨1, 2, 0, 0⟩ 99 99 false 0
 example : wiederherstellungRechtzeitig true ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja ∧
     wiederherstellungRechtzeitig true ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some .nein ∧
-    wiederherstellungRechtzeitig false ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein ∧
-    wiederherstellungRechtzeitig true ⟨2023, 1, 2⟩ ⟨2023, 2, 1⟩ = none := by decide +kernel
+    wiederherstellungRechtzeitig false ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ = none ∧
+    wiederherstellungRechtzeitig true ⟨2023, 1, 2⟩ ⟨2023, 2, 1⟩ = none ∧
+    wiederherstellungRechtzeitig true ⟨1999, 12, 31⟩ ⟨2025, 1, 1⟩ = none ∧
+    wiederherstellungRechtzeitig true ⟨2000, 1, 1⟩ ⟨2025, 1, 1⟩ = some .nein := by decide +kernel
 example : rechteWiederhergestellt true true = true ∧ rechteWiederhergestellt true false = false ∧
     rechteWiederhergestellt false true = false := by decide
 example : aufschiebendeWirkung true .nein .ja = .ja ∧ aufschiebendeWirkung true .ja .ja = .nein ∧
     aufschiebendeWirkung false .nein .ja = .nein ∧ aufschiebendeWirkung true .offen .ja = .offen := by decide
+example : aufschiebendeWirkungAm ⟨2013, 12, 31⟩ true .nein .ja = none ∧ aufschiebendeWirkungAm ⟨2014, 1, 1⟩ true .nein .ja = some .ja := by
+  decide
 
 end AustrianLawLean.OoeStrG.Pflichten

@@ -4,6 +4,7 @@ import AustrianLawLean.AngG.AbfertigungAlt
 import AustrianLawLean.ArbVG.Kuendigungsanfechtung
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.BAG.Aufloesung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Fragen: Krankenstand, Kündigung und Abfertigung
@@ -84,17 +85,12 @@ theorem frage_abfertigung_alt_25_jahre :
 
 /-! ## Kündigung anfechten -/
 
-/-- **Frage:** Ich arbeite seit vier Jahren in einem Betrieb mit Betriebsrat und bekomme die
-    Kündigung; der Betriebsrat hat sich nicht geäußert. Habe ich zwei Wochen ab Zugang Zeit, sie
-    anzufechten, und wäre eine Klage am 15. Tag zu spät?
-    **Antwort:** Ja. Hat der Betriebsrat nicht Stellung genommen oder zugestimmt, können Sie die
-    Kündigung innerhalb von zwei Wochen nach Zugang selbst bei Gericht anfechten (§ 105 Abs 4
-    ArbVG); am 14. Tag ist es noch rechtzeitig, am 15. nicht mehr, außer der 14. Tag fällt auf einen Samstag, Sonntag oder Feiertag:
-    Dann läuft die Frist erst am nächsten Werktag ab (§ 169 ArbVG, § 33 Abs 2 AVG). Hat der Betriebsrat ausdrücklich
-    widersprochen, hat zuerst er eine Woche Zeit (ab Verständigung vom Ausspruch), und danach Sie
-    zwei weitere Wochen, aber nur, wenn Sie ihn vorher zur Anfechtung aufgefordert haben
-    (OGH RS0133000). Wegen
-    Sozialwidrigkeit geht das nach einer Zustimmung des Betriebsrats nicht. -/
+/-- **Frage:** Sie arbeiten seit vier Jahren in einem Betrieb mit Betriebsrat und bekommen die Kündigung, der Betriebsrat hat sich nicht
+    geäußert. Haben Sie zwei Wochen ab Zugang Zeit, sie anzufechten?
+    **Antwort:** Ja, Sie können die Kündigung binnen zwei Wochen ab Zugang selbst bei Gericht anfechten, am 15. Tag ist es zu spät. Fällt der
+    14. Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder den 24. Dezember, läuft die Frist erst am nächsten Werktag ab. Hat der
+    Betriebsrat ausdrücklich widersprochen, hat zuerst er eine Woche Zeit und danach Sie zwei weitere, aber nur, wenn Sie ihn zur Anfechtung
+    aufgefordert haben. Hat er zugestimmt, können Sie nicht wegen Sozialwidrigkeit anfechten. -/
 theorem frage_anfechtungsfrist :
     ArbVG.Kuendigungsanfechtung.rechtzeitig .keineStellungnahme .arbeitnehmer 0 14 = true ∧
     ArbVG.Kuendigungsanfechtung.rechtzeitig .keineStellungnahme .arbeitnehmer 0 15 = false ∧
@@ -104,7 +100,11 @@ theorem frage_anfechtungsfrist :
     ArbVG.Kuendigungsanfechtung.arbeitnehmerLetzterTag .widerspruch false 0 = none ∧
     ArbVG.Kuendigungsanfechtung.sozial
       { monateImBetrieb := 48, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := .ja }
-      = .ausgeschlossenDurchZustimmung := by
+      = .ausgeschlossenDurchZustimmung ∧
+    (Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender (Grundlagen.Datum.toTag ⟨2026, 12, 24⟩)).rechtzeitig
+      (Grundlagen.Datum.toTag ⟨2026, 12, 28⟩) = .ja ∧
+    (Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender (Grundlagen.Datum.toTag ⟨2026, 12, 24⟩)).rechtzeitig
+      (Grundlagen.Datum.toTag ⟨2026, 12, 29⟩) = .nein := by
   decide
 
 /-! ## Lehre -/

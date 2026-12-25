@@ -71,11 +71,11 @@ theorem frage_frist_verlaengern :
 open AustrianLawLean.DHG.Fristen in
 open AustrianLawLean.AVG.Fristen (Datum tagNr) in
 open AustrianLawLean.Grundlagen.Fristende (argKalender) in
-/-- **Frage:** Mein Chef hat mir am 1. Dezember 2026 mitgeteilt, dass er einen Schaden mit meinem Lohn aufrechnet. Das Dienstverhältnis läuft weiter. Darf er das einfach tun?
-    **Antwort:** Nein, nicht sofort: Solange das Dienstverhältnis aufrecht ist, ist die Aufrechnung zulässig, wenn ich nicht binnen 14 Tagen widerspreche (§ 7 Abs 1 DHG). Am 9. Dezember läuft die Frist noch (bis 15. Dezember 2026);
-    widerspreche ich am 10. Dezember, ist die Aufrechnung unzulässig; ohne Widerspruch steht § 7 DHG ihr ab dem 16. Dezember nicht mehr entgegen; andere Grenzen, etwa das Existenzminimum, bleiben. -/
+/-- **Frage:** Ihr Chef teilt Ihnen am 1. Dezember 2026 mit, dass er einen Schaden mit Ihrem Lohn aufrechnet. Ihr Dienstverhältnis läuft weiter. Darf er das einfach tun?
+    **Antwort:** Nein, nicht sofort. Sie können binnen 14 Tagen widersprechen, hier bis 15. Dezember 2026. Widersprechen Sie am 10. Dezember, ist die Aufrechnung unzulässig. Ohne Widerspruch steht die Widerspruchsregel ab dem 16. Dezember nicht mehr entgegen. Andere Grenzen, etwa das Existenzminimum, bleiben. -/
 theorem frage_aufrechnung_lohn :
     aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 9⟩ : Datum).toTag = .frist14TageLaeuft ∧
+    aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 15⟩ : Datum).toTag = .frist14TageLaeuft ∧
     aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag (some (⟨2026, 12, 10⟩ : Datum).toTag) (⟨2026, 12, 16⟩ : Datum).toTag = .unzulaessigWegenWiderspruch ∧
     aufrechnung argKalender false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 16⟩ : Datum).toTag = .zulaessig := by
   decide
@@ -92,8 +92,8 @@ theorem frage_bauarbeiter_abfertigung :
 open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
 open AustrianLawLean.AVG.Fristen (tagNr) in
 open AustrianLawLean.Grundlagen.Fristende (argKalender) in
-/-- **Frage:** Mein Chef kann seinen Schadenersatz seit 3. Jänner 2027 verlangen (leichte Fahrlässigkeit). Die sechs Monate enden an einem Samstag, dem 3. Juli. Kommt seine Klage am Montag, dem 5. Juli, noch rechtzeitig?
-    **Antwort:** Ja: Fällt das Ende auf einen Samstag, rückt es auf den nächsten Werktag (Art 5 des Fristenübereinkommens, nach OGH 1 Ob 55/13i für alle materiell-rechtlichen Fristen des Privatrechts; die Anwendung auf § 6 DHG ist nicht eigens entschieden). Am 6. Juli wäre es zu spät. -/
+/-- **Frage:** Ihr Chef kann von Ihnen seit 3. Jänner 2027 Schadenersatz verlangen, weil Sie leicht fahrlässig waren. Die sechs Monate enden an einem Samstag, dem 3. Juli. Kommt seine Klage am Montag, dem 5. Juli, noch rechtzeitig?
+    **Antwort:** Ja. Endet diese Frist an einem Samstag, rückt das Ende auf den nächsten Werktag. Am 6. Juli wäre die Klage zu spät. -/
 theorem frage_frist_samstag :
     ausgang argKalender .mindererGrad ⟨2027, 1, 3⟩ none (some (tagNr 2027 7 5)) (tagNr 2027 12 1) = .bestehtNachParagraph6 ∧
     ausgang argKalender .mindererGrad ⟨2027, 1, 3⟩ none (some (tagNr 2027 7 6)) (tagNr 2027 12 1) = .erloschen := by
