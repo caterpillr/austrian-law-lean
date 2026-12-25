@@ -203,7 +203,7 @@ def giltGegenueberDritten (h : Handlung) (kenntGrenze : Wertung) : Ausgang :=
   match h with
   | .neuesGeschaeft w => if w = .ja ∨ kenntGrenze = .nein then .besteht else .offen
   | .grundVerkaufen v a => if v || a then .besteht else .offen
-  | .geschaefteBeenden | .schuldenZahlen | .forderungenEinziehen | .vermoegenVerkaufen | .vertretenUndVergleichen | .neuesGeschaeft _ => .besteht
+  | .geschaefteBeenden | .schuldenZahlen | .forderungenEinziehen | .vermoegenVerkaufen | .vertretenUndVergleichen => .besteht
 
 /-! ## Verteilung (§ 48) -/
 
@@ -414,7 +414,7 @@ theorem imVerhaeltnis_hoechstens (betrag : Nat) (teile : List Nat) : (imVerhaelt
     have : ∀ l : List Nat, (l.map fun t => betrag * t / 0).sum = 0 := by
       intro l; induction l with
       | nil => rfl
-      | cons t l ih => simp only [List.map_cons, List.sum_cons, ih, Nat.div_zero]
+      | cons t l ih => rw [List.map_cons, List.sum_cons, ih, Nat.div_zero]
     rw [this]; exact Nat.zero_le _
   · exact Nat.le_of_mul_le_mul_right (h teile.sum teile) hp
 

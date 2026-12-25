@@ -96,7 +96,7 @@ open AustrianLawLean.UGB.RechnungslegungFristen (rechtzeitigBis)
 open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.GmbHG.Aufsichtsrat29 (Besetzung30 quoteAnwendbar30 quoteErfuellt30 wahlNichtig30 naechsteFeststellung29 uebersteigtNachFeststellung29)
 open AustrianLawLean.GmbHG.Ausschuesse30g (Funktion30g vorsitzOderFinanzexperte30g fuenffachGrossWirksam30g)
-open AustrianLawLean.GmbHG.Aufsichtsrat30h (Verlangende30i Zusammenkunft30i einberufungspflicht30i sitzungRechtzeitig30i selbsteinberufungWortlaut30i vierteljaehrlich30i Verlangender30j Gegenstand30j berichtsverlangen30j ueberGrenze30j
+open AustrianLawLean.GmbHG.Aufsichtsrat30h (Verlangende30i Zusammenkunft30i einberufungspflicht30i sitzungRechtzeitig30i selbsteinberufungWortlaut30i vierteljaehrlich30i sitzungstage30i imVierteljahr30i Verlangender30j Gegenstand30j berichtsverlangen30j ueberGrenze30j
   ausserhalbDesGewoehnlichen30j zweiGrenzen30j Aufgabe30j Ausuebender30j ausuebungDurchAndere30j)
 
 /-! ## Pflicht und Zählung (§ 24 Abs 1 Satz 1, Abs 2) -/
@@ -733,6 +733,17 @@ theorem geng_sitzungen_pandemie :
     oftGenugGetagt .pflicht (kt 2020 1 1) [⟨⟨2020, 6, 9⟩, .sitzung⟩, ⟨⟨2020, 9, 30⟩, .sitzung⟩, ⟨⟨2020, 12, 7⟩, .sitzung⟩] .ja = some .offen ∧
     pandemieZeit ⟨2020, 2, 29⟩ = false ∧ pandemieZeit ⟨2020, 3, 1⟩ = true ∧ pandemieZeit ⟨2020, 4, 30⟩ = true ∧ pandemieZeit ⟨2020, 5, 1⟩ = false ∧
     abstandEntschuldigt ⟨2020, 1, 1⟩ ⟨2020, 7, 1⟩ = true ∧ abstandEntschuldigt ⟨2020, 1, 1⟩ ⟨2020, 7, 2⟩ = false ∧ abstandEntschuldigt ⟨2020, 5, 5⟩ ⟨2020, 8, 5⟩ = true ∧ abstandEntschuldigt ⟨2020, 5, 5⟩ ⟨2020, 8, 6⟩ = false := by
+  decide +kernel
+
+/-- **§ 24d Abs 3:** Fehlt die Sitzung in einem einzelnen Quartal, ist das außerhalb der Pandemie nie sicher erlaubt. Endet das Quartal am 30. April 2020, ist die Lücke entschuldigt, endet es am 31. Mai 2020, bleibt es offen. -/
+theorem geng_sitzungen_quartale :
+    vierteljaehrlichEntschuldigt ⟨2026, 1, 1⟩ [⟨⟨2026, 3, 1⟩, .sitzung⟩, ⟨⟨2026, 6, 1⟩, .sitzung⟩, ⟨⟨2026, 9, 1⟩, .sitzung⟩, ⟨⟨2026, 10, 1⟩, .sitzung⟩] = .ja ∧
+    vierteljaehrlichEntschuldigt ⟨2026, 1, 1⟩ [⟨⟨2026, 4, 1⟩, .sitzung⟩, ⟨⟨2026, 6, 30⟩, .sitzung⟩, ⟨⟨2026, 9, 30⟩, .sitzung⟩, ⟨⟨2026, 12, 30⟩, .sitzung⟩] = .offen ∧
+    vierteljaehrlichEntschuldigt ⟨2026, 1, 1⟩ [⟨⟨2026, 3, 31⟩, .sitzung⟩, ⟨⟨2026, 7, 1⟩, .sitzung⟩, ⟨⟨2026, 9, 30⟩, .sitzung⟩, ⟨⟨2026, 12, 30⟩, .sitzung⟩] = .nein ∧
+    vierteljaehrlichEntschuldigt ⟨2026, 1, 1⟩ [⟨⟨2026, 3, 1⟩, .sitzung⟩, ⟨⟨2026, 6, 30⟩, .sitzung⟩, ⟨⟨2026, 10, 1⟩, .sitzung⟩, ⟨⟨2026, 12, 30⟩, .sitzung⟩] = .nein ∧
+    vierteljaehrlichEntschuldigt ⟨2026, 1, 1⟩ [⟨⟨2026, 3, 1⟩, .sitzung⟩, ⟨⟨2026, 6, 1⟩, .sitzung⟩, ⟨⟨2026, 9, 1⟩, .sitzung⟩] = .nein ∧
+    vierteljaehrlichEntschuldigt ⟨2019, 5, 1⟩ [⟨⟨2019, 7, 1⟩, .sitzung⟩, ⟨⟨2019, 10, 1⟩, .sitzung⟩, ⟨⟨2020, 1, 1⟩, .sitzung⟩] = .ja ∧
+    vierteljaehrlichEntschuldigt ⟨2019, 6, 1⟩ [⟨⟨2019, 7, 1⟩, .sitzung⟩, ⟨⟨2019, 10, 1⟩, .sitzung⟩, ⟨⟨2020, 1, 1⟩, .sitzung⟩] = .offen := by
   decide +kernel
 
 /-- **§ 24e Abs 1, 2, 4 und 5:** Lehnt der Vorstand den Bericht ab, braucht ein einzelnes Mitglied Unterstützung, der Vorsitz nicht. Bücher prüfen zwei beauftragte Mitglieder. Eine vorläufige Entbindung gilt, bis die Generalversammlung entscheidet. -/
