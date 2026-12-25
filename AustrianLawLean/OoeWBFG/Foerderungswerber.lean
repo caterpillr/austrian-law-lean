@@ -55,7 +55,9 @@ Entscheidung.
 * § 7 Abs 2 bis 5 (soziale Vergabekriterien bei Mietwohnungen, Nachweis von Eigentum oder Baurecht und des
   Belastungsverbots, Mängel gemeinnütziger Bauvereinigungen, Ausnahmen für Gemeinden und Eigenheime): Sie können eine
   Förderung zusätzlich ausschließen; das Modell gibt bei erfüllter Werbervoraussetzung deshalb nur `offen` aus.
-* Die Förderungshöhe, die Richtlinien und die Wohnungsgrößen.
+* Die Förderungshöhe, die Richtlinien und die Wohnungsgrößen. Wohnbeihilfe und Pflichten nach der Zusicherung
+  (§§ 23 bis 25, 27): `OoeWBFG.Beihilfe`; Veräußerungsverbot, Kündigung und Fälligstellung (§§ 28 bis 30, 34):
+  `OoeWBFG.Kuendigung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -1,13 +1,18 @@
 import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.BgldWFG.Grundsaetze
+import AustrianLawLean.BgldWFG.Rueckforderung
+import AustrianLawLean.OoeWBFG.Beihilfe
+import AustrianLawLean.OoeWBFG.Kuendigung
+import AustrianLawLean.StmkWFG.Kuendigung
+import AustrianLawLean.StmkWFG.Eigentum
 
 /-!
 # Fragen: Wohnbauförderung in drei Ländern
 
 Beispielfragen an die Module der Wohnbauförderungsgesetze von Steiermark (`StmkWFG`), Oberösterreich (`OoeWBFG`) und
 Burgenland (`BgldWFG`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Die Einkommensgrenzen, die
-Förderungshöhe und die Richtlinien sind nicht modelliert. Keine Rechtsauskunft. Siehe README.
+Förderungshöhe und die Richtlinien sind nicht modelliert. Datumsangaben in den Antworten nennen den Tag, zu dem sie gelten. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.WohnbaufoerderungLaender
@@ -121,6 +126,61 @@ open AustrianLawLean.BgldWFG.Grundsaetze in
     Wertung, die das Modell offen lässt. -/
 theorem frage_bgld_drittes_darlehen :
     darlehenZulaessig 2 false .offen = .offen := by
+  decide
+
+/-! ## Kündigung, Beihilfe und Veräußerung -/
+
+open AustrianLawLean.StmkWFG.Kuendigung AustrianLawLean.Grundlagen.Fristende in
+/-- **Frage:** Ich habe in der Steiermark ein Förderungsdarlehen nach dem Gesetz von 1993 und mein Haus seit Jahren nicht gegen Brand
+    versichert, ohne dass mich je jemand gemahnt hat. Muss das Land kündigen (Stand 2. März 2026)?
+    **Antwort:** Ja, der Darlehensvertrag hat die Kündigung mit mindestens sechs Monaten Frist vorzusehen (§ 13 Abs 1 Z 6 Stmk. WFG
+    1993); eine Mahnung verlangt nur Z 1 bei Zahlungsrückständen. -/
+theorem frage_stmk_brandschutz :
+    kuendigung kalender2026 .dieses ⟨2026, 3, 2⟩ .brandschutzversicherung .nein = some (.folge .kuendigen) := by
+  decide
+
+open AustrianLawLean.StmkWFG.Eigentum in
+/-- **Frage:** Ich habe in der Steiermark ein gefördertes Eigenheim mit Veräußerungsverbot und will es meiner Tochter vererben. Braucht
+    das die Zustimmung des Landes (Stand 2. März 2026)?
+    **Antwort:** Nein, § 53 Abs 2 verlangt sie nur für die Übertragung durch Rechtsgeschäft unter Lebenden; der Erwerb von Todes wegen ist
+    nicht genannt. -/
+theorem frage_stmk_vererben :
+    zustimmung ⟨2026, 3, 2⟩ true .vonTodesWegen = some .nichtErforderlich := by
+  decide
+
+open AustrianLawLean.OoeWBFG.Beihilfe in
+/-- **Frage:** Ich miete in Oberösterreich eine nicht geförderte Wohnung von meiner Mutter, bin durch die Miete unzumutbar belastet und
+    habe ein Einkommen über der Geringfügigkeitsgrenze. Kann ich Wohnbeihilfe bekommen (Stand 2. März 2026)?
+    **Antwort:** Nein, § 23 Abs 2 schließt eine nicht geförderte Wohnung aus, wenn das Mietverhältnis mit einer nahestehenden Person
+    abgeschlossen wurde. Dass die Mutter eine nahestehende Person ist, ist hier angenommen. -/
+theorem frage_ooe_miete_von_mutter :
+    gewaehrungMoeglich ⟨2026, 3, 2⟩ 55000 (.nichtGefoerdert true) ⟨.ja, .ja, true⟩ ⟨[200000], false, false, false⟩ = some .nein := by
+  decide
+
+open AustrianLawLean.OoeWBFG.Kuendigung in
+/-- **Frage:** Ich habe in Oberösterreich ein Sanierungsdarlehen nach § 15 und kein Förderungsdarlehen nach § 9. Muss ein
+    Veräußerungsverbot zugunsten des Landes ins Grundbuch (Stand 2. März 2026)?
+    **Antwort:** Nein, § 28 Abs 2 ordnet das Verbot nur an, wenn ein Förderungsdarlehen im Sinne des § 9 zugesichert wurde. -/
+theorem frage_ooe_sanierung_kein_verbot :
+    verbotEinzuverleiben ⟨2026, 3, 2⟩ false = some false := by
+  decide
+
+open AustrianLawLean.BgldWFG.Rueckforderung AustrianLawLean.Grundlagen.Fristende in
+/-- **Frage:** Im Burgenland habe ich mein gefördertes Eigenheim vermietet. Schriftlich gemahnt wurde ich nicht. Ist das schon ein Grund,
+    das Darlehen zu kündigen (Stand 2. März 2026)?
+    **Antwort:** Nein. § 6 Abs 2 stellt alle dreizehn Gründe unter die Voraussetzung, dass schriftlich gemahnt und eine angemessene Frist
+    gewährt wurde. -/
+theorem frage_bgld_vermietet_ohne_mahnung :
+    kuendigung kalender2026 .bgldWfg2018 ⟨2026, 3, 2⟩ false .eigenheimVermietet = some .keinGrund := by
+  decide
+
+open AustrianLawLean.BgldWFG.Rueckforderung in
+/-- **Frage:** Ich habe im Burgenland 1985 ein Darlehen nach dem Wohnbauförderungsgesetz 1984 bekommen, schulde noch 10 000 Euro und will
+    vorzeitig zurückzahlen. Ist ein Nachlass von 5 000 Euro möglich (Stand 2. März 2026)?
+    **Antwort:** Ja, nach § 17 Abs 5 kann er bewilligt werden, er darf 50 % des aushaftenden Betrags nicht übersteigen; ein Anspruch
+    besteht nicht. Vorausgesetzt ist, dass kein Zinsenzuschuss im Sinne des Abs 6 gewährt wurde. -/
+theorem frage_bgld_nachlass :
+    nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ false 1000000 500000 = some true := by
   decide
 
 end AustrianLawLean.Fragen.WohnbaufoerderungLaender
