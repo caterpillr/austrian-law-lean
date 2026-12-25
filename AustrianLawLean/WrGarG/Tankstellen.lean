@@ -44,7 +44,10 @@ Die Entscheidungstexte sind nicht durchsucht.
 * § 26 Abs 3: Anschluss des Abnahmebefunds an die Fertigstellungsanzeige nach § 128 BauO: Verweis.
 * § 29 (Gefährdung, zumutbare Belästigung) und § 39 (allgemeine Betreiberpflicht).
 * Die Befugnisgrenzen der Prüfer nach § 43 (ihre eigenen Berufsvorschriften).
-* § 46 Abs 3 Satz 1, Abs 5 und 6 (Druck, Warnhinweise, Verunreinigung).
+* § 46 Abs 3 Satz 1, Abs 5 und 6 (Druck, Warnhinweise, Verunreinigung), § 46 Abs 4 Satz 2 (Rauch- und
+  Feuerverbot während des Befüllens).
+* § 45 Abs 2: Bei festgestellter Undichtheit ist der Behälter zu entleeren und erst nach einer Dichtheitsüberprüfung wieder zu
+  verwenden. `behaelterUnzulaessig` bildet nur Abs 3 ab; sein `false` heißt nicht, dass der Behälter verwendet werden darf.
 -/
 -- Modultabelle: §§ 26, 40 bis 47 Wiener Garagengesetz 2008 | `erste_oberirdisch_zwoelf`, `korrosion_haelfte`, `betrieb_nur_nach_behebung`
 
@@ -76,7 +79,7 @@ bewilligten Bauplänen wie wesentliche Änderungen; sie sind in `wesentlicheAend
 def bewilligungspflichtig (ausnahmeBauO errichtung : Bool) (wesentlicheAenderung : Wertung) : Wertung :=
   if ausnahmeBauO then .nein else if errichtung then .ja else wesentlicheAenderung
 
-theorem wesentlich_beispiele :
+theorem garagen_wesentlich_beispiele :
     wesentlich ⟨.nein, .nein, .nein, .nein⟩ = .nein ∧ wesentlich ⟨.nein, .ja, .offen, .nein⟩ = .ja ∧
     wesentlich ⟨.nein, .offen, .nein, .nein⟩ = .offen ∧ bewilligungspflichtig false true .nein = .ja ∧
     bewilligungspflichtig true true .ja = .nein ∧ bewilligungspflichtig false false .offen = .offen := by decide
@@ -111,7 +114,7 @@ freien Tages ist eine offene Lesart. Für nach Abs 1 Satz 2 ausgenommene Behält
 `ausgenommen`) gibt es keine Frist (`none`). -/
 def rechtzeitigGeprueft (stand : Datum) (ausgenommenerBehaelter oberirdisch : Bool) (erstpruefung herstellung : Datum) (n : Nat)
     (tag : Datum) : Option Wertung :=
-  if !abRis stand || ausgenommenerBehaelter then none
+  if !abRis stand || ausgenommenerBehaelter || n == 0 then none
   else some (rechtzeitigMitOderOhneVerschiebung
     (Datum.plusMonate (stichtag oberirdisch erstpruefung herstellung n) 3) tag)
 
@@ -168,7 +171,7 @@ def abschriftZuUebermitteln (art : Art) (belaestigung unmittelbareGefahr undicht
   | .regelmaessig => belaestigung || unmittelbareGefahr || undichtheit
   | .ausserordentlich => false
 
-theorem abschrift_beispiele :
+theorem garagen_abschrift_beispiele :
     abschriftZuUebermitteln .regelmaessig false false false = false ∧ abschriftZuUebermitteln .erstmalig false false false = true ∧
     abschriftZuUebermitteln .regelmaessig false false true = true ∧ abschriftZuUebermitteln .ausserordentlich true true true = false ∧
     pruefberechtigt false .dichtheitspruefGewerbe = false ∧ pruefberechtigt true .dichtheitspruefGewerbe = true ∧
@@ -225,26 +228,29 @@ structure Befuellung where
   sicherungBrauchtSteuerung : Bool
   steuerungVerwendet : Bool
   ueberwacht : Bool
+  /-- Die Behälter des Tankfahrzeugs wurden vor dem Anschließen der Abfüllschläuche wirksam geerdet. -/
+  geerdet : Bool
   deriving DecidableEq, Repr
 
 /-- § 46 Abs 1, 2, 3 Satz 2 und 4 Satz 1: nur aus zugelassenen Tankfahrzeugen; mehr als 1.000 Liter über Füllstelle und
-festverlegte Leitung; Klassen I und II nur mit Gaspendelleitung; die nötige Steuereinrichtung verwendet; Überwachung während
+festverlegte Leitung; Tankfahrzeug vorher geerdet; Klassen I und II nur mit Gaspendelleitung; die nötige Steuereinrichtung verwendet; Überwachung während
 des ganzen Befüllens. -/
 def befuellungZulaessig (b : Befuellung) : Bool :=
   b.zugelassenesTankfahrzeug && (decide (b.inhaltL ≤ 1000) || b.ueberFuellstelle) &&
-    (!b.klasseEinsOderZwei || b.gaspendelung) && (!b.sicherungBrauchtSteuerung || b.steuerungVerwendet) && b.ueberwacht
+    (!b.klasseEinsOderZwei || b.gaspendelung) && (!b.sicherungBrauchtSteuerung || b.steuerungVerwendet) && b.ueberwacht && b.geerdet
 
 /-- § 47: Motor und Fremdheizung abgestellt. -/
 def betankungZulaessig (motorAus fremdheizungAus : Bool) : Bool := motorAus && fremdheizungAus
 
 theorem befuellen_beispiele :
-    befuellungZulaessig ⟨true, 1000, false, false, false, false, false, true⟩ = true ∧
-    befuellungZulaessig ⟨true, 1001, false, false, false, false, false, true⟩ = false ∧
-    befuellungZulaessig ⟨true, 2000, true, true, false, false, false, true⟩ = false ∧
-    befuellungZulaessig ⟨true, 2000, true, true, true, true, true, true⟩ = true ∧
-    befuellungZulaessig ⟨true, 2000, true, true, true, true, false, true⟩ = false ∧
-    befuellungZulaessig ⟨false, 100, false, false, false, false, false, true⟩ = false ∧
-    befuellungZulaessig ⟨true, 100, false, false, false, false, false, false⟩ = false ∧
+    befuellungZulaessig ⟨true, 1000, false, false, false, false, false, true, true⟩ = true ∧
+    befuellungZulaessig ⟨true, 1001, false, false, false, false, false, true, true⟩ = false ∧
+    befuellungZulaessig ⟨true, 2000, true, true, false, false, false, true, true⟩ = false ∧
+    befuellungZulaessig ⟨true, 2000, true, true, true, true, true, true, true⟩ = true ∧
+    befuellungZulaessig ⟨true, 2000, true, true, true, true, false, true, true⟩ = false ∧
+    befuellungZulaessig ⟨false, 100, false, false, false, false, false, true, true⟩ = false ∧
+    befuellungZulaessig ⟨true, 100, false, false, false, false, false, false, true⟩ = false ∧
+    befuellungZulaessig ⟨true, 100, false, false, false, false, false, true, false⟩ = false ∧
     betankungZulaessig true false = false ∧ betankungZulaessig false true = false ∧ betankungZulaessig true true = true := by
   decide
 
@@ -257,7 +263,7 @@ def untersagt (widerspruchZuParagraph29 : Wertung) (antragAufAufhebung : Bool) (
   Wertung.und widerspruchZuParagraph29
     (Wertung.nicht (Wertung.und (Wertung.ofBool antragAufAufhebung) vorkehrungenGenuegen))
 
-theorem untersagung_beispiele :
+theorem garagen_untersagung_beispiele :
     untersagt .ja false .ja = .ja ∧ untersagt .ja true .ja = .nein ∧ untersagt .ja true .nein = .ja ∧
     untersagt .nein false .offen = .nein ∧ untersagt .offen false .nein = .offen := by decide
 

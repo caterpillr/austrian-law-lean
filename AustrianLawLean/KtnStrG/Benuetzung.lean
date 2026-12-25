@@ -46,13 +46,13 @@ begonnen haben; gefragt wird nur, wie heute zu entscheiden ist.
 ## Befunde
 
 * **Am ausdrücklich gewidmeten Straßengrund kann während der Widmung niemand Eigentum ersitzen (`ersitzung_ausgeschlossen`).**
-* **Die stillschweigende Widmung braucht alle vier Voraussetzungen; 29 Jahre reichen nie (`unter_dreissig_jahren_keine_widmung`).**
+* **Die stillschweigende Widmung braucht unter anderem 30 Jahre Übung; 29 Jahre reichen nie (`unter_dreissig_jahren_keine_widmung`).**
 
 ## Nicht modelliert
 
 * § 2 Abs 2, 3, 5 und 7 (Art der Benützung, Grundbuch, Zuständigkeit); § 6 Abs 1 bis 3 (Verfahren, Überlassung, Rekultivierung).
 * § 35 Abs 3 (Benachrichtigung, Hinweis); § 55 Abs 2 Weisungen über die Ausführung.
-* § 57 Abs 1 Sätze 2 und 3, Abs 2 und Abs 3 lit b bis d (Vertragsinhalt); § 58 (Abgaben, Gebrauchsabgabengesetz).
+* § 57 Abs 1 Sätze 2 und 3 und Abs 3 lit b bis d (Vertragsinhalt); § 58 (Abgaben, Gebrauchsabgabengesetz).
 * Die Strafe: § 72 Abs 1 lit a erfasst Zuwiderhandlungen gegen die §§ 47 bis 56 (`KtnStrG.Strafen`); § 57 ist dort nicht genannt.
 
 Zuordnung der übrigen Stellen:
@@ -163,7 +163,7 @@ def wintersperreOrgan (tag : Datum) (g : Gruppe) : Option (Option Organ) :=
     | .eisenbahnzufahrtsstrasse => none)
 
 /-- **§ 35 Abs 1 Satz 1**: Darf die Straße im Winter gesperrt werden? Beides: kein erheblicher Verkehr (`verkehr` verneint) und
-    unverhältnismäßig hohe Räumkosten.
+    unverhältnismäßig hohe Räumkosten. Die Straßengruppe wird nicht geprüft.
     @key 20000303/p35/abs1/satz1 -/
 def wintersperreMoeglich (tag : Datum) (erheblicherVerkehr unverhaeltnismaessigeKosten : Wertung) : Option Wertung :=
   seit ab2023 tag (Wertung.und (Wertung.nicht erheblicherVerkehr) unverhaeltnismaessigeKosten)

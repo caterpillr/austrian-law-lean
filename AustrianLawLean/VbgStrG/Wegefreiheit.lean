@@ -41,7 +41,7 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none`: §§ 33, 34, 37 ab
 
 ## Befunde
 
-* **Am Bodenseeufer kann die Gemeinde die Wegefreiheit nicht nach § 37 beschränken (`bodensee_ohne_gemeindebeschraenkung`).**
+* **Am Uferstreifen des Bodensees ist das Gehen bis 10 m gedeckt; das Modell wendet die Beschränkung nach § 37 dort nicht an (`bodensee_zu_fuss_gedeckt`).**
 * **Radfahren ist von keiner der drei Wegefreiheiten gedeckt (`radfahren_nicht_gedeckt`).**
 
 ## Nicht modelliert
@@ -69,7 +69,7 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000752/p37/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 -/
 
--- Modultabelle: §§ 33 bis 37 Vorarlberger Straßengesetz (Wanderwege, Wegefreiheit in unproduktivem und land- und forstwirtschaftlichem Gebiet und am Bodenseeufer) | `bodensee_ohne_gemeindebeschraenkung`, `radfahren_nicht_gedeckt`
+-- Modultabelle: §§ 33 bis 37 Vorarlberger Straßengesetz (Wanderwege, Wegefreiheit in unproduktivem und land- und forstwirtschaftlichem Gebiet und am Bodenseeufer) | `bodensee_zu_fuss_gedeckt`, `radfahren_nicht_gedeckt`
 
 namespace AustrianLawLean.VbgStrG.Wegefreiheit
 
@@ -219,7 +219,7 @@ def entschaedigungsantragRechtzeitig (k : Fristkalender) (verlegung tag : Datum)
 
 /-- **Am Uferstreifen wirkt eine Beschränkung nach § 37 nicht: die Funktion hat dafür keine Eingabe, und zu Fuß ist jeder Punkt bis 10 m
     gedeckt** (ohne Bauwerk und bewilligte Ausnahme). -/
-theorem bodensee_ohne_gemeindebeschraenkung (tag : Datum) (h : tag.lt ab2014 = false) (a : Nat) (ha : a ≤ 1000) :
+theorem bodensee_zu_fuss_gedeckt (tag : Datum) (h : tag.lt ab2014 = false) (a : Nat) (ha : a ≤ 1000) :
     bodenseeufer tag .gehen a false false = some .gedeckt := by
   simp [bodenseeufer, seit, h, ha]
 
@@ -265,7 +265,7 @@ example : verlegungRechtzeitigAngekuendigt {} ⟨2026, 5, 4⟩ ⟨2026, 6, 15⟩
 example : entschaedigungsantragRechtzeitig {} ⟨2025, 3, 10⟩ ⟨2028, 3, 10⟩ = some .ja ∧
     entschaedigungsantragRechtzeitig {} ⟨2025, 3, 10⟩ ⟨2028, 3, 11⟩ = some .nein ∧
     entschaedigungsantragRechtzeitig {} ⟨2021, 2, 17⟩ ⟨2024, 1, 1⟩ = none := by decide +kernel
-example : bodenseeufer ⟨2026, 8, 1⟩ .gehen 999 false false = some .gedeckt := bodensee_ohne_gemeindebeschraenkung _ (by decide) 999 (by decide)
+example : bodenseeufer ⟨2026, 8, 1⟩ .gehen 999 false false = some .gedeckt := bodensee_zu_fuss_gedeckt _ (by decide) 999 (by decide)
 example : unproduktiv ⟨2026, 8, 1⟩ .andere false false .offen false = some .nichtGedeckt :=
   (radfahren_nicht_gedeckt _ (by decide) (by decide) (by decide) .sonstige false false false .offen 0).1
 

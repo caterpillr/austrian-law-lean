@@ -40,9 +40,8 @@ Zustimmungen nach dem Bundesstraßengesetz 1971 und die nach § 63 Abs 6 weiterg
 
 ## Befunde
 
-* **Eine alte Zustimmung reicht (`alte_zustimmung_genuegt`).**
-* **Die Räum- und Sicherungspflicht hat zwei Grenzen: Für Fuß- und Viehwege gilt § 7 Abs 4 nicht, und beim Gehsteig verweist § 39 Abs 4
-  auf § 93 StVO (`fussweg_keine_gefahrenpflicht`).**
+* **Eine noch aufrechte alte Zustimmung reicht (`alte_zustimmung_genuegt`).**
+* **Für Fuß- und Viehwege gilt die Sicherungspflicht des § 7 Abs 4 nicht (`fussweg_keine_gefahrenpflicht`).**
 
 ## Nicht modelliert
 

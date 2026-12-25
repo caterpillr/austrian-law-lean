@@ -42,7 +42,7 @@ Die Funktionen nehmen den Tag (`tag`) und sagen davor `none` (Daten oben); früh
 
 * **Der Straßenbeitrag aller Grundstücke zusammen erreicht nie mehr als 40 % der Kosten, auch bei Rundung je Grundstück
   (`strassenbeitraege_hoechstens`).**
-* **Ein überhängender Ast muss auf Verlangen ohne Entschädigung weg, auch beim Obstbaum (`ueberhang_ohne_entschaedigung`).**
+* **Ein überhängender Ast muss auf Verlangen ohne Entschädigung weg, auch beim Obstbaum (außer an überregionalen Radverkehrswegen) (`ueberhang_ohne_entschaedigung`).**
 
 ## Nicht modelliert
 
@@ -130,9 +130,10 @@ def zustimmungZuErteilen (tag : Datum) (sicherheit verkehr entwicklung : Wertung
   seit ab2017 tag (Wertung.nicht (Wertung.oder sicherheit (Wertung.oder verkehr entwicklung)))
 
 /-- **§ 51 Abs 1 Satz 2 und Abs 4** (für überregionale Radverkehrswege `some none`: § 51 gilt nicht): Hecken dürfen die Straße um höchstens 100 cm überragen und den Luftdurchzug nicht behindern. „überragen“ wird
-    als Höhe über der Straßenfläche gelesen (**Lesart**; gemeint sein könnte auch das Hineinragen).
+    als Höhe über der Straßenfläche gelesen (**Lesart**; gemeint sein könnte auch das Hineinragen). `true` heißt nur: Satz 2 ist eingehalten; ob die
+    Pflanzung nach Satz 1 eine Zustimmung braucht, sagt `pflanzung`.
     @key 20000303/p51/abs1/satz2 -/
-def heckeZulaessig (tag : Datum) (ueberregionalerRadweg : Bool) (ueberragtCm : Nat) (luftdurchzugBehindert : Bool) : Option (Option Bool) :=
+def heckeUeberhangEingehalten (tag : Datum) (ueberregionalerRadweg : Bool) (ueberragtCm : Nat) (luftdurchzugBehindert : Bool) : Option (Option Bool) :=
   seit ab2017 tag (if ueberregionalerRadweg then none else some (decide (ueberragtCm ≤ 100) && !luftdurchzugBehindert))
 
 /-- Warum die Straßenverwaltung Rückschnitt oder Beseitigung verlangt. -/
@@ -216,8 +217,10 @@ def beitragCent (tag : Datum) (summeCent flaeche gesamtflaeche : Nat) : Option N
   if tag.lt ab23 ∨ gesamtflaeche = 0 ∨ gesamtflaeche < flaeche then none else some (summeCent * flaeche / gesamtflaeche)
 
 /-- **§ 23 Abs 7 Satz 1**: Vorschreibung erst nach der Herstellung der bewilligten Straße (`hergestellt`: Tag der Fertigstellung).
+    Nur diese zeitliche Voraussetzung: `true` sagt nicht, dass der Beitrag (noch) vorgeschrieben werden darf; Verordnung und
+    Verjährung sind nicht geprüft.
     @key 20000303/p23/abs7/satz1 -/
-def vorschreibbar (tag : Datum) (hergestellt : Option Datum) : Option Bool :=
+def zeitlichFruehestensVorschreibbar (tag : Datum) (hergestellt : Option Datum) : Option Bool :=
   seit ab23 tag (match hergestellt with | none => false | some h => h.lt tag)
 
 /-- **§ 23 Abs 8 Satz 1**: Ist zu stunden (bis zur Baubewilligung)? Antrag, noch keine Baubewilligung, und intensive landwirtschaftliche
@@ -241,7 +244,8 @@ def verlaengerungZulaessig (tag : Datum) (jahre : Nat) (detailprojekt : Bool) : 
 
 /-- **§ 41 Abs 1 und 2**: Gilt die Bausperre am `tag`? Fünf Jahre ab Erlassung, mit `verlaengerungJahre` (höchstens fünf); ein
     weggefallener Grund verpflichtet zur Aufhebung (`aufgehoben`). Am Tag des Fristendes selbst `offen`. `none` vor dem 10. 3. 2017, bei
-    mehr als fünf Jahren Verlängerung und vor der Erlassung.
+    mehr als fünf Jahren Verlängerung und vor der Erlassung. Eine Verlängerung setzt das Detailprojekt voraus
+    (`verlaengerungZulaessig`); das wird hier nicht geprüft.
     @key 20000303/p41/abs1 -/
 def bausperreGilt (erlassen : Datum) (verlaengerungJahre : Nat) (aufgehoben : Bool) (tag : Datum) : Option Wertung :=
   if erlassen.lt ab2017 ∨ 5 < verlaengerungJahre ∨ tag.lt erlassen then none
@@ -285,8 +289,8 @@ example : pflanzung ⟨2026, 1, 1⟩ false false 400 = some .erlaubt ∧ pflanzu
     pflanzung ⟨2026, 1, 1⟩ false true 100 = some .erlaubtMitZustimmung ∧ pflanzung ⟨2026, 1, 1⟩ true false 0 = some .nichtErfasst ∧
     pflanzung ⟨2017, 3, 9⟩ false false 400 = none ∧ zustimmungZuErteilen ⟨2026, 1, 1⟩ .nein .nein .nein = some .ja ∧
     zustimmungZuErteilen ⟨2026, 1, 1⟩ .nein .ja .nein = some .nein := by decide
-example : heckeZulaessig ⟨2026, 1, 1⟩ false 100 false = some (some true) ∧ heckeZulaessig ⟨2026, 1, 1⟩ false 101 false = some (some false) ∧
-    heckeZulaessig ⟨2026, 1, 1⟩ false 0 true = some (some false) ∧ heckeZulaessig ⟨2026, 1, 1⟩ true 200 true = some none ∧
+example : heckeUeberhangEingehalten ⟨2026, 1, 1⟩ false 100 false = some (some true) ∧ heckeUeberhangEingehalten ⟨2026, 1, 1⟩ false 101 false = some (some false) ∧
+    heckeUeberhangEingehalten ⟨2026, 1, 1⟩ false 0 true = some (some false) ∧ heckeUeberhangEingehalten ⟨2026, 1, 1⟩ true 200 true = some none ∧
     entschaedigungRueckschnitt ⟨2026, 1, 1⟩ false .sichtOderSchnee true = some (some true) ∧
     entschaedigungRueckschnitt ⟨2026, 1, 1⟩ false .sichtOderSchnee false = some (some false) ∧
     entschaedigungRueckschnitt ⟨2026, 1, 1⟩ true .sichtOderSchnee true = some none ∧
@@ -299,7 +303,7 @@ example : wasserDuldung ⟨2026, 1, 1⟩ .graeben .ja = some .gegenEntschaedigun
     baustoffeBeistellen ⟨2026, 1, 1⟩ true true .nein = some .ja := by decide
 example : hoechstsummeCent 10000000 = 4000000 ∧ beitragCent ⟨2026, 1, 1⟩ 4000000 500 2000 = some 1000000 ∧
     beitragCent ⟨2021, 12, 31⟩ 4000000 500 2000 = none ∧ beitragCent ⟨2026, 1, 1⟩ 4000000 2001 2000 = none ∧
-    vorschreibbar ⟨2026, 1, 2⟩ (some ⟨2026, 1, 1⟩) = some true ∧ vorschreibbar ⟨2026, 1, 1⟩ none = some false ∧
+    zeitlichFruehestensVorschreibbar ⟨2026, 1, 2⟩ (some ⟨2026, 1, 1⟩) = some true ∧ zeitlichFruehestensVorschreibbar ⟨2026, 1, 1⟩ none = some false ∧
     zuStunden ⟨2026, 1, 1⟩ true false true .nein = some .ja ∧ zuStunden ⟨2026, 1, 1⟩ true false false .ja = some .ja ∧
     zuStunden ⟨2026, 1, 1⟩ true false false .nein = some .nein ∧ zuStunden ⟨2026, 1, 1⟩ false false true .ja = some .nein ∧
     zuStunden ⟨2026, 1, 1⟩ true true true .ja = some .nein ∧ hoechstzinsenCent 1000000 1200000 = 200000 ∧ hoechstzinsenCent 1000000 900000 = 0 := by decide

@@ -48,7 +48,7 @@ als eigenes Dokument; sie ist nicht ausgewertet. Nach § 65 Abs 2 sind am 31. 12
 * Die Entschädigungsansprüche nach § 44 Abs 1 (samt den Fristen Sätze 4 und 5) und Abs 3 Satz 2; die Höhe der Entschädigungen nach §§ 44 und 46; § 46 Abs 3 Satz 2 (Bedingungen), Abs 4 letzter Satz (Vorkehrungen an Gebäuden) und
   Abs 5 (Beseitigungsauftrag).
 * Die Ermessensübung der Behörde („kann“) nach §§ 42, 44 Abs 1 und 45 Abs 2; Zwangsbefugnisse nach § 61.
-* § 62 Abs 1 lit b bis f und h bis o im Einzelnen: Die Funktion `strafbar` nimmt die Übertretung als Tatsache; nur das Verschulden bei
+* § 62 Abs 1 lit b bis f und h bis o im Einzelnen: Die Funktion `hoechststrafeCent` nimmt die Übertretung als Tatsache; nur das Verschulden bei
   der Beschädigung nach lit a ist gerechnet. Verjährung (§ 31 VStG), die Strafbemessung und die Subsidiarität gegenüber gerichtlichen
   Straftaten (§ 22 Abs 1 VStG).
 
@@ -110,9 +110,11 @@ def anteilCent (summeCent flaeche gesamtflaeche : Nat) : Option Nat :=
     @key 20000752/p21/abs3/satz2 -/
 def nachAnrechnungCent (anteil geleistet : Nat) : Nat := anteil - geleistet
 
-/-- **§ 21 Abs 4**: Darf der Beitrag am `tag` vorgeschrieben werden? Erst nach dem Bau (`bauende`; `none`: noch nicht gebaut).
+/-- **§ 21 Abs 4**: Ist am `tag` die Herstellung abgewartet, vor der nicht vorgeschrieben werden darf? Erst nach dem Bau (`bauende`; `none`: noch nicht gebaut).
+    Nur diese zeitliche Voraussetzung: `true` sagt nicht, dass der Beitrag (noch) vorgeschrieben werden darf; Verjährung und die
+    übrigen Voraussetzungen sind nicht geprüft.
     @key 20000752/p21/abs4/satz1 -/
-def vorschreibbar (tag : Datum) (bauende : Option Datum) : Option Bool :=
+def zeitlichFruehestensVorschreibbar (tag : Datum) (bauende : Option Datum) : Option Bool :=
   seit ab2014 tag (match bauende with | none => false | some b => b.lt tag)
 
 /-- **§ 21 Abs 5**: Darf die Verordnung am `tag` noch erlassen werden? Bis drei Jahre nach dem Bau. Fällt das Ende auf einen freien Tag,
@@ -258,8 +260,8 @@ theorem abwasser_landesstrasse_verboten (tag : Datum) (h : tag.lt ab46 = false) 
 
 example : hoechstsummeCent 10000000 = 3000000 ∧ anteilCent 3000000 250 1000 = some 750000 ∧ anteilCent 3000000 1001 1000 = none ∧
     anteilCent 3000000 0 0 = none ∧ nachAnrechnungCent 750000 800000 = 0 ∧ nachAnrechnungCent 750000 50000 = 700000 := by decide
-example : vorschreibbar ⟨2026, 5, 2⟩ (some ⟨2026, 5, 1⟩) = some true ∧ vorschreibbar ⟨2026, 5, 1⟩ (some ⟨2026, 5, 1⟩) = some false ∧
-    vorschreibbar ⟨2026, 5, 1⟩ none = some false := by decide
+example : zeitlichFruehestensVorschreibbar ⟨2026, 5, 2⟩ (some ⟨2026, 5, 1⟩) = some true ∧ zeitlichFruehestensVorschreibbar ⟨2026, 5, 1⟩ (some ⟨2026, 5, 1⟩) = some false ∧
+    zeitlichFruehestensVorschreibbar ⟨2026, 5, 1⟩ none = some false := by decide
 -- Bauende Freitag, 10. 3. 2023: drei Jahre enden am Dienstag, 10. 3. 2026.
 example : verordnungZulaessig {} ⟨2023, 3, 10⟩ ⟨2026, 3, 10⟩ = some .ja ∧
     verordnungZulaessig {} ⟨2023, 3, 10⟩ ⟨2026, 3, 11⟩ = some .nein ∧

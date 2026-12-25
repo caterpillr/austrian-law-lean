@@ -103,7 +103,7 @@ def bescheidAendern (bescheidZugestellt : Bool) : Grund → Bool
   | .vorhabenGeaendert _ => bescheidZugestellt
   | _ => false
 
-theorem erstattung_beispiele :
+theorem garagen_erstattung_beispiele :
     erstattungsgrund true .bewilligungErloschen = true ∧ erstattungsgrund false .bewilligungErloschen = false ∧
     erstattungsgrund true .keiner = false ∧ erstattungsgrund true (.vorhabenGeaendert true) = true ∧
     erstattungsgrund true (.vorhabenGeaendert false) = false ∧ bescheidAendern true (.vorhabenGeaendert false) = true ∧
@@ -172,7 +172,7 @@ theorem immer_jemand (b : Beteiligte) :
   rcases b with ⟨s, v, z⟩
   cases s <;> cases v <;> cases z <;> decide
 
-theorem berechtigte_beispiele :
+theorem garagen_berechtigte_beispiele :
     berechtigte ⟨false, false, true⟩ = ⟨false, false, true, false⟩ ∧ berechtigte ⟨false, false, false⟩ = ⟨false, false, false, true⟩ ∧
     berechtigte ⟨true, true, true⟩ = ⟨true, true, false, false⟩ := by decide
 
@@ -202,7 +202,7 @@ def strafrahmen (stichtag : Datum) : Uebertretung → Option Rahmen
 def imRahmen (stichtag : Datum) (u : Uebertretung) (geldCent ersatzTage : Nat) : Option Bool :=
   (strafrahmen stichtag u).map (fun r => decide (geldCent ≤ r.geldHoechstCent) && decide (ersatzTage ≤ r.ersatzHoechstTage))
 
-theorem strafrahmen_grenzen :
+theorem garagen_strafrahmen_grenzen :
     imRahmen ⟨2026, 1, 1⟩ .verkuerzung 2100000 42 = some true ∧ imRahmen ⟨2026, 1, 1⟩ .verkuerzung 2100001 42 = some false ∧
     imRahmen ⟨2026, 1, 1⟩ .verkuerzung 2100000 43 = some false ∧ imRahmen ⟨2026, 1, 1⟩ .sonstige 1 1 = none ∧
     imRahmen ⟨2013, 1, 1⟩ .verkuerzung 1 1 = none := by decide

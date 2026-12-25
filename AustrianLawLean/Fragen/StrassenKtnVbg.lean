@@ -79,7 +79,7 @@ theorem frage_vbg_zaun :
 theorem frage_vbg_gehsteig : AustrianLawLean.VbgStrG.Pflichten.hoechstsummeCent 10000000 = 3000000 := by decide
 
 /-- **Frage:** Ihr Haus steht im Ortsgebiet in Vorarlberg. Müssen Sie das Regenwasser der Straße auf Ihr bebautes Grundstück abfließen
-    lassen? **Antwort:** Nein, § 46 Abs 1 lit b verpflichtet bebaute Grundstücke im Ortsgebiet nicht. (§ 46
+    lassen? **Antwort:** Nein, nach § 46 Abs 1 lit b nicht: Er verpflichtet bebaute Grundstücke im Ortsgebiet nicht. Andere Pflichten sind nicht geprüft. (§ 46
     Abs 1 lit b Vorarlberger Straßengesetz) -/
 theorem frage_vbg_wasser :
     AustrianLawLean.VbgStrG.Pflichten.muessenDulden ⟨2026, 6, 1⟩ (.wasser true) false = some false := by decide

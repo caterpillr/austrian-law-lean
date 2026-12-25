@@ -48,7 +48,7 @@ Rechtssätze betrifft §§ 9 bis 24. Die Entscheidungstexte sind nicht durchsuch
 * § 9 Abs 1: Pflicht, dem Gesetz zu entsprechen: ohne eigene Voraussetzung.
 * § 9 Abs 2: ‚durch Berechtigte‘: die Berechtigung richtet sich nach anderen Vorschriften.
 * § 10 (Inhalt der Unterlagen und Unterschriften), § 17 und § 22 (allgemeine Betreiberpflichten), § 21, § 25 (Prüfbuch).
-* § 13 Abs 2 (Hinterlegung im Prüfbuch), § 19 Satz 1 (die Verbote selbst), § 20 Abs 1 und 3, § 23 Abs 3, § 24 Abs 2 (Meldung und
+* § 13 Abs 2 (Hinterlegung im Prüfbuch), § 19 Satz 1 (die Verbote selbst), § 20 Abs 1 bis 3, § 23 Abs 3, § 24 Abs 2 (Meldung und
   Gutachten nach Unfällen).
 * Die Gefährdungs- und Sicherheitsbegriffe (Stand der Technik, § 16 Abs 1; § 18 Widerspruch zu § 6) sind Eingaben.
 -/
@@ -121,7 +121,7 @@ theorem vorpruefung_gdw (art : Systemart) (e w g : Bool) :
     (schritte art e w g).vorpruefung = true ↔ (e = true ∨ w = true) ∧ art = .automatisch := by
   cases art <;> cases e <;> cases w <;> cases g <;> decide
 
-theorem schritte_beispiele :
+theorem garagen_schritte_beispiele :
     schritte .teilweiseAutomatisch true false false = ⟨true, false, true, true⟩ ∧
     schritte .automatisch false true false = ⟨true, true, true, true⟩ ∧
     schritte .automatisch false false false = ⟨false, false, false, false⟩ ∧
@@ -255,7 +255,7 @@ def sperre (z : Zustand) : Sperre :=
     if z.augenscheinlichKeineGefahr then .absehenMoeglich else .sperren
   else .keinGrund
 
-theorem sperre_beispiele :
+theorem garagen_sperre_beispiele :
     sperre ⟨false, false, false, true, false⟩ = .sperren ∧ sperre ⟨false, false, true, false, true⟩ = .absehenMoeglich ∧
     sperre ⟨false, false, false, false, false⟩ = .keinGrund ∧ sperre ⟨true, false, false, false, false⟩ = .sperren := by decide
 
@@ -294,7 +294,7 @@ nicht mehr im § 19; ob andere Vorschriften dasselbe verlangen, ist nicht gelese
 def lagerungsverbotVor2023 (stichtag : Datum) : Option Bool :=
   if !abRis stichtag then none else if Datum.lt stichtag ⟨2023, 12, 14⟩ then some true else none
 
-theorem betrieb_beispiele :
+theorem garagen_betrieb_beispiele :
     untersagt .ja false .ja = .ja ∧ untersagt .ja true .ja = .nein ∧ untersagt .nein false .nein = .nein ∧
     anschlagVorEinfahrt 1600 = false ∧ anschlagVorEinfahrt 1601 = true ∧
     lagerungsverbotVor2023 ⟨2023, 12, 13⟩ = some true ∧ lagerungsverbotVor2023 ⟨2023, 12, 14⟩ = none := by decide

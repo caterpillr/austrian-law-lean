@@ -27,6 +27,10 @@ Abs 5 lässt alte Bewilligungen unberührt, Abs 6 verlangt für einwandige unter
 binnen fünf Jahren ab Inkrafttreten; das Inkrafttreten der Stammfassung LGBl. Nr. 34/2009 ist nicht gelesen, § 62 Abs 6 ist
 nicht modelliert. Die Funktionen beantworten also nur Anforderungen an eine Anlage nach geltendem Recht, nicht den Bestandsschutz.
 
+**Anwendungsbereich:** Das Gesetz erfasst Anlagen zum Einstellen von Kraftfahrzeugen, kraftbetriebene Parkeinrichtungen
+und Tankstellen (§ 1). Die §§ 30 bis 38 betreffen die Lagerung bei Tankstellen; für andere Lagerungen (etwa im Keller eines
+Wohnhauses) sagen die Funktionen nichts.
+
 Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
@@ -168,7 +172,8 @@ inductive Gegenueber where
 /-- § 33 Abs 1 und 2: Mindestabstand in cm; unter 300 Litern nennt § 33 keinen (`none`). Bei Z 3 gelten zur Brandwand und zu ihren
 Öffnungen die Abstände der Z 2 lit a und b, daneben die allseitige Schutzzone von 25 m für die dort genannten Gebäude und
 Lagerungen (`schutzzoneEingehalten`). Die lit c der Z 1 (sonstige Wände) und der Z 2 (nicht brandabschnittsbildende Ausführung)
-führt das Modell unter `sonstigeWandOderLagerung`. -/
+führt das Modell unter `sonstigeWandOderLagerung`; Z 2 lit c nennt nur Wände in nicht brandabschnittsbildender Ausführung
+und brennbare Lagerungen, für andere Wände gilt der Wert dort nicht. -/
 def mindestAbstandCm (mengeL : Nat) (g : Gegenueber) : Option Nat :=
   match stufe mengeL, g with
   | .unter300, _ => none
@@ -196,7 +201,7 @@ theorem schutzzone_beispiele :
     schutzzoneEingehalten false true false false 2500 = true ∧ schutzzoneEingehalten true false false false 2499 = false := by
   decide
 
-theorem stufe_grenzen :
+theorem garagen_stufe_grenzen :
     stufe 299 = .unter300 ∧ stufe 300 = .z1 ∧ stufe 100000 = .z1 ∧ stufe 100001 = .z2 ∧ stufe 200000 = .z2 ∧
     stufe 200001 = .z3 ∧ mindestAbstandCm 299 .nachbargrenze = none ∧
     mindestAbstandCm 200001 .oeffnungsloseBrandwand = some 500 := by decide
@@ -329,7 +334,7 @@ def muendungAbstaendeErfuellt (zuOeffnungenCm zuGrenzeCm : Nat) : Bool :=
 def fuellstelleErfuellt (zuKanalCm : Nat) (allgemeinZugaenglich versperrbar : Bool) : Bool :=
   decide (500 ≤ zuKanalCm) && (!allgemeinZugaenglich || versperrbar)
 
-theorem ausstattung_grenzen :
+theorem garagen_ausstattung_grenzen :
     fuellausstattungErfuellt 1000 false false false = true ∧ fuellausstattungErfuellt 1001 false false false = false ∧
     fuellausstattungErfuellt 1001 true true false = false ∧ fuellausstattungErfuellt 500 true false false = false ∧
     messvorrichtungErfuellt false true = true ∧ messvorrichtungErfuellt false false = false ∧

@@ -90,7 +90,8 @@ inductive Standort where
 /-- § 4 Abs 1 und 2: Auf öffentlichen Verkehrsflächen nie (`nein`); im übrigen Bauland grundsätzlich zulässig (`ja`); im
 Wohngebiet bis 3.500 kg höchstzulässigem Gesamtgewicht oder für Autobusse einer Beherbergungsstätte (`ja`). Schwerere
 Fahrzeuge im Wohngebiet nennt der Text nicht als zulässig; dass sie damit ausgeschlossen sind, ist eine Lesart (`offen`).
-Außerhalb des Baulands sagt Abs 1 nichts (`offen`). `gewichtKg`: höchstes zulässiges Gesamtgewicht der einzustellenden Fahrzeuge. -/
+Außerhalb des Baulands sagt Abs 1 nichts (`offen`). `ja` heißt nur: Abs 1 und 2 stehen nicht entgegen; Höhen (Abs 4), § 5 und
+andere Vorschriften sind damit nicht geprüft. `gewichtKg`: höchstes zulässiges Gesamtgewicht der einzustellenden Fahrzeuge. -/
 def grundsatz (ort : Standort) (gewichtKg : Nat) (autobusBeherbergung : Bool) : Wertung :=
   match ort with
   | .oeffentlicheVerkehrsflaeche => .nein
@@ -147,7 +148,7 @@ def bauklasseErfasst (a : Kleinanlage) : Bool :=
   a.bauklasseEinsOderZwei && (a.gebiet == .wohngebiet || a.gebiet == .gemischtesBaugebiet)
 
 /-- § 4 Abs 3: Ausnahme vom Verbot auf gärtnerisch auszugestaltenden Teilen; `alt` wählt die Fassung. Größere Fläche oder keine
-Bauklasse I/II: `nein`; auf seitlichen Abstandsflächen `ja`; im Vorgarten nach der Zumutbarkeit; sonst `nein`. -/
+Bauklasse I/II: `nein`; auf seitlichen Abstandsflächen `ja`; im Vorgarten nach der Zumutbarkeit; sonst `nein`. `ja` heißt nur: Abs 3 steht nicht entgegen. -/
 def ausnahme (alt : Bool) (a : Kleinanlage) : Wertung :=
   if decide (hoechstflaeche alt < a.flaecheM2) || !bauklasseErfasst a then .nein
   else match a.teil with
@@ -239,7 +240,7 @@ def flugdachNichtAnzurechnen (stichtag : Datum) (anhaengig imWohngebiet : Bool) 
   | some false => some (!imWohngebiet && decide (10 < stellplaetze) && decide (dauerMonate ≤ 180))
   | _ => none
 
-theorem flugdach_grenzen :
+theorem garagen_flugdach_grenzen :
     flugdachNichtAnzurechnen ⟨2026, 1, 1⟩ false false 11 180 = some true ∧
     flugdachNichtAnzurechnen ⟨2026, 1, 1⟩ false false 11 181 = some false ∧
     flugdachNichtAnzurechnen ⟨2026, 1, 1⟩ false false 10 180 = some false ∧
