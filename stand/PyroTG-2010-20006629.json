@@ -16,6 +16,45 @@
       "dateien": [
         "AustrianLawLean/PyroTG/Altersgrenzen.lean"
       ]
+    },
+    {
+      "kurz": "PyroTG 2010",
+      "gesetzesnummer": "20006629",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40113772",
+      "hash": "sha256:0bd97781f72659748af27a83356d13485d59473cd73eeff9c4c42170502d5fcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PyroTG/Altersgrenzen.lean"
+      ]
+    },
+    {
+      "kurz": "PyroTG 2010",
+      "gesetzesnummer": "20006629",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40167835",
+      "hash": "sha256:03925d56a758d3643e7ee7a82573e858130eb1f5da9b38e7189da8913b84c440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PyroTG/Altersgrenzen.lean"
+      ]
+    },
+    {
+      "kurz": "PyroTG 2010",
+      "gesetzesnummer": "20006629",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40167843",
+      "hash": "sha256:2b61cea599a524c7ba8ad2e496915969ad4695a9837d7fb925b73ef367b754a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PyroTG/Altersgrenzen.lean"
+      ]
     }
   ]
 }

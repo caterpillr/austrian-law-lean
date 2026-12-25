@@ -2,10 +2,10 @@ import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.Grundlagen.Uhrzeit
 
 /-!
-# Arbeit von Kindern und Jugendlichen (§§ 2, 3, 4, 5, 5a KJBG 1987)
+# Arbeit von Kindern und Jugendlichen (§§ 2, 3, 4, 5, 5a, 17 KJBG 1987)
 
 Fassung: RIS, geltende Fassung am 3. Dezember 2026. § 2: NOR40044558, § 3: NOR12113234,
-§ 4: NOR12103092, § 5: NOR12103093, § 5a: NOR40122532.
+§ 4: NOR12103092, § 5: NOR12103093, § 5a: NOR40122532. § 17: NOR40044560 (geltende Fassung am 25. Dezember 2026).
 
 § 2 Abs 1 und 1a KJBG 1987: „(1) Kinder im Sinne dieses Bundesgesetzes sind Minderjährige
 1. bis zur Vollendung des 15. Lebensjahres oder
@@ -38,9 +38,15 @@ Stunden keinesfalls mehr als sieben betragen darf […].
 (5) Die Beschäftigung eines Kindes mit Arbeiten nach Abs. 1 ist nur mit Zustimmung des gesetzlichen
 Vertreters des Kindes zulässig […].“
 
+§ 17 Abs 1 und 2 KJBG 1987: „(1) Jugendliche dürfen in der Nachtzeit von 20 bis sechs Uhr nicht beschäftigt werden. (2) Im
+Gastgewerbe dürfen Jugendliche über 16 Jahre bis 23 Uhr beschäftigt werden.“
+
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
+
+* **Nachtruhe (`nachtruhe_gdw`):** Unter 18 darf in der Regel von 20 bis 6 Uhr nicht gearbeitet werden, im Gastgewerbe ab 16 erst
+  ab 23 Uhr.
 
 * **Die Altersgrenze 15 allein genügt nicht:** Wer 15 ist, aber die allgemeine Schulpflicht noch nicht
   beendet hat, gilt nach § 2 Abs 1 Z 2 trotzdem als **Kind** (`fuenfzehn_mit_schulpflicht_ist_kind`).
@@ -62,13 +68,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Gesundheitliche Gefährdung, Unfallgefahren, Gewichtsgrenze (ein Fünftel des Körpergewichts in § 5a
   Abs 2) und die einstündige arbeitsfreie Pause nach dem Unterricht (§ 5a Abs 3 Z 3 Halbsatz 2):
   Wertungen bzw. Detailbedingungen, im Parameter `leichteVereinzelteArbeitOhneGefaehrdung` gebündelt.
-* Die Schutzbestimmungen der Abschnitte 3 bis 5 für Jugendliche (Arbeitszeit, Nachtarbeit, Urlaub).
+* Die Schutzbestimmungen der Abschnitte 3 bis 5 für Jugendliche (Arbeitszeit, Urlaub); von der Nachtruhe nur § 17 Abs 1 und 2.
+  Die weiteren Ausnahmen des § 17 (mehrschichtige Betriebe, Aufführungen, Bäckerlehrlinge, Pflegeausbildung, Untersuchung nach Abs 7)
+  fehlen.
 * Die Fiktion der Zustimmung des gesetzlichen Vertreters (§ 5a Abs 5 Satz 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 4, 5, 5a KJBG 1987 | `fuenfzehn_mit_schulpflicht_ist_kind`, `unter_15_mit_lehre_wie_jugendlicher`, `unter_13_keine_ausnahme_5a`, `nachtarbeit_5a_verboten`
+-- Modultabelle: §§ 2, 3, 4, 5, 5a, 17 KJBG 1987 | `nachtruhe_gdw`, `fuenfzehn_mit_schulpflicht_ist_kind`, `unter_15_mit_lehre_wie_jugendlicher`, `unter_13_keine_ausnahme_5a`, `nachtarbeit_5a_verboten`
 
 namespace AustrianLawLean.KJBG.Altersgrenzen
 
@@ -168,5 +176,17 @@ theorem beispiele_5a :
     Beschaeftigung.zulaessig ⟨13, false, true, 1, 5, false, Uhrzeit.um 15 0, true⟩ = true ∧
     Beschaeftigung.zulaessig ⟨13, false, true, 1, 5, false, Uhrzeit.um 20 30, true⟩ = false := by
   decide
+
+/-- § 17 Abs 1 und 2: Ist die Beschäftigung eines Jugendlichen um diese Uhrzeit verboten (Nachtruhe)? Lesart: ab Beginn der
+genannten Stunde bis ausschließlich 6 Uhr; „über 16 Jahre“ als vollendetes 16. Lebensjahr. `false` ab 18 heißt nur: § 17 greift nicht. -/
+def nachtruheVerletzt (alter : Nat) (gastgewerbe : Bool) (u : Uhrzeit) : Bool :=
+  decide (alter < 18) &&
+    (decide ((if gastgewerbe && decide (16 ≤ alter) then 23 else 20) * 60 ≤ u.minute) || decide (u.minute < 6 * 60))
+
+/-- Die Nachtruhe genau: unter 18, und nach Beginn (20 Uhr, im Gastgewerbe ab 16 erst 23 Uhr) oder vor 6 Uhr. -/
+theorem nachtruhe_gdw (n : Nat) (g : Bool) (u : Uhrzeit) :
+    nachtruheVerletzt n g u = true ↔
+      n < 18 ∧ ((if g = true ∧ 16 ≤ n then 23 * 60 else 20 * 60) ≤ u.minute ∨ u.minute < 360) := by
+  cases g <;> by_cases h : 16 ≤ n <;> simp [nachtruheVerletzt, h]
 
 end AustrianLawLean.KJBG.Altersgrenzen

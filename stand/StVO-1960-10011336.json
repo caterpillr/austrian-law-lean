@@ -435,6 +435,19 @@
       "dateien": [
         "AustrianLawLean/StVO/Alter.lean"
       ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40276989",
+      "hash": "sha256:0ca33cceb3813a9866a821a4da8693ad5fcdb2af39d9d14e9dd32443bd3040d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StVO/Alter.lean"
+      ]
     }
   ],
   "judikatur": [

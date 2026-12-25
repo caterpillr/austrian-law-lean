@@ -191,6 +191,19 @@
       "dateien": [
         "AustrianLawLean/MSchG/KarenzSchutz.lean"
       ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "NOR40255813",
+      "hash": "sha256:e737221d14afac63b3da095d62a6ebe652b604fa4af339ecd41c9e213f3aed83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean"
+      ]
     }
   ]
 }

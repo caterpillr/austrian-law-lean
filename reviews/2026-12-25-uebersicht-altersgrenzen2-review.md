@@ -320,3 +320,44 @@ K1: 5, K2: 8, K3: 4, K4: 5.
 - K4-5 Satzname `besitzErlaubt_gdw`.
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Alle 22 Befunde wurden am Normtext nachgeprüft und bestätigt; keiner wurde zurückgewiesen.
+
+| Befund | Lösung |
+|---|---|
+| K1-1 | `ausweisMoeglich` verlangt die Eignung auch ab 9; `ausweis_grenzen` und `radfahrausweis_ab` gelten für jedes Alter; Kopfzitat und Zeile angepasst. |
+| K1-2 | Neue Funktion `karenzEndeMitAbs3a` (§ 15 Abs 3a MSchG) mit `karenz_ohne_anderen_anspruch`; Zeile nennt die drei Wege zum 2. Geburtstag und den Aufschub. Eintrag in CORRECTIONS.md (die Befunde-Seite war betroffen). Das VKG-Modul prüft § 2 Abs 5a weiter nicht und sagt das. |
+| K1-3 | Zeile: bis zu fünf Jahre später; neuer Satz `schulbeihilfe_hoechstens`. |
+| K1-4 | Vorarlberg 16 (§ 30 Abs 1 Feuerpolizeiordnung), in Tabelle, Fußnote und `feuerwehr_ab`. |
+| K1-5 | Zeile nennt Sachkunde oder Fachkenntnis und Bewilligung (§§ 17, 28); beide als `@nicht-modelliert` ausgewiesen. |
+| K2-1 | `verwendungImOrtsgebietVerboten`, `f2_im_ortsgebiet`; Zeile und Frage nennen das Verbot. |
+| K2-2 | Stichtage Betriebsversammlung und Ausschreibung, sechs Monate im Betrieb oder Unternehmen. |
+| K2-3 | Zeile nennt das minderjährige Opfer und ‚Leib und Leben‘. |
+| K2-4 | Zeile: eigene Karte ab 10 bis 14 (Vorarlberg Erlaubnis ab 7), begleitet oft früher. |
+| K2-5 | Fischerkursverordnung gelesen (§ 2 Abs 2: Kurs ab dem 10. Geburtstag); Zelle ‚kein Alter im Gesetz; Kurs ab 10‘. |
+| K2-6 | Fußnote nennt Forstschüler und Berufsjägerlehrlinge. |
+| K2-7 | Auskunft (das Kind), Eizellen (vor dem 30. Geburtstag), Schöffen (zu Jahresbeginn), Pflegewoche (12 offen) umformuliert. |
+| K2-8 | Sozialjahr und Mediation nennen die Voraussetzungen. |
+| K3-1 | Prüfsumme über die ganze Zeile samt Adressen, Formprüfung jeder Adresse, Zellenvergleich der Ländertabelle. Die drei Änderungen (Anker, RIS-Endung, EUR-Lex-Host), mit neu gesetzter Prüfsumme, machen den Test rot; danach zurückgenommen. |
+| K3-2 | Je Land eine Zahl in `fischAlter`, `jagdAlter`, `feuerwehrAlter`; die Sätze binden sie an die Fachmodule, der Test liest die Tabelle dagegen. Bei Niederösterreich und Oberösterreich (Jagd) nur die Untergrenze, soweit das Fachmodul nicht mehr hergibt. |
+| K3-3 | Die genannten Sätze gelten jetzt für jedes Alter; `sterbeverfuegung_ab` bindet das Alter. |
+| K3-4 | § 13 FMedG verlinkt, Oberösterreich Fischerkarte auf § 14, Frage zur Aufsicht durch `aufsichtGenuegt` gedeckt. |
+| K4-1 | Elternzeilen mit ‚Ihr Kind‘, Kindersitz ‚der Lenker Kinder unter 14‘. |
+| K4-2 | Tattoo-Satz wie vorgeschlagen. |
+| K4-3 | Keine Paragraphen in den Antworten; Seite verlinkt die Fragenseite. |
+| K4-4 | Modulkopf nennt das Außerkrafttreten von § 2b FMedG mit Ablauf des 31. März 2027. |
+| K4-5 | `besitzErlaubt_gdw` heißt `alterGenuegt_gdw`. |
+
+Neu aus Frage 3: Radhelm unter 12, E-Bike-Helm unter 14, E-Scooter-Helm unter 16, Mitführen und Aufsicht ab 16 (eine Zeile),
+Nachtruhe Jugendlicher, Staatsbürgerschaft ab 14 (nur der Verlustfall, § 27 Abs 3 StbG), Unterhaltsvorschuss,
+Integrationskurs ab 15. Gestrichen wurde keine Zeile; die Gliederung nach Frage 5 ist nicht umgesetzt.
+
+Offen: Aufsichtspflichten rund um den Helm sind nicht modelliert; § 2 Abs 5a VKG fehlt im Karenzplan; Verleihung der
+Staatsbürgerschaft nicht geprüft.
+
+Mutation (geänderte und neue Definitionen): StVO 32 Mutanten, 26 getötet; die 6 Überlebenden in `aufsichtGenuegt` und
+`mitfuehrenErlaubt` hatten ihre Sätze nur in der Übersicht, deshalb kam `aufsicht_grenzen` ins Modul und beide wurden neu
+mutiert. PyroTG 7 von 7, KJBG 24 von 24, Übersicht 57 von 57 gültigen getötet. MSchG 8 von 9; der Überlebende ist
+gleichwertig (vertauschte Argumente einer Oder-Verknüpfung).

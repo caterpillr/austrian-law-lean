@@ -17,12 +17,18 @@ import AustrianLawLean.FreiwG.Sozialjahr
 import AustrianLawLean.GewO.Koerper
 import AustrianLawLean.GewO.Voraussetzungen8
 import AustrianLawLean.GSchG.Berufung
+import AustrianLawLean.IntG.Zielgruppen
+import AustrianLawLean.StbG.Verlust
+import AustrianLawLean.UVG.Voraussetzungen
+import AustrianLawLean.VbgFwG.Mitglieder
+import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KFG.Kindersitz
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnJG.Jagdkarte
 import AustrianLawLean.MSchG.Mutterschutz
+import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.NOeFwG.Dienstpflicht
 import AustrianLawLean.NOeJagdG.Jagdkarte
 import AustrianLawLean.OoeFischG.Legitimation
@@ -99,6 +105,10 @@ für die Zeilen, die nur vom Alter abhängen, sonst ein eigener Satz je Zeile). 
 * Wo die Seite ‚um den Geburtstag‘ sagt, ist nicht entschieden, ob der Geburtstag selbst schon zählt (`Grundlagen.Vollendung`); die
   Fachfunktionen wählen dort die Lesart ab Tagesbeginn.
 
+* Die Ländertabelle hat je Land eine Zahl (`fischAlter`, `jagdAlter`, `feuerwehrAlter`); `fischerkarte_alter`, `jagdkarte_alter`
+  und `feuerwehr_ab` binden sie an die Fachfunktionen, in beiden Richtungen, bei Niederösterreich und Oberösterreich (Jagdkarte) nur
+  die Untergrenze.
+
 ## Zeitpunkt (Spalte ‚Ab wann‘)
 
 Wo eine Fachfunktion den Tag rechnet, bindet ein Satz Vortag und Geburtstag (`tag_wehrpflicht`, `tag_wehrpflichtEnde`,
@@ -107,10 +117,16 @@ Wo eine Fachfunktion den Tag rechnet, bindet ein Satz Vortag und Geburtstag (`ta
 Fachfunktionen rechnen dort mit ganzen Jahren. Für ‚um den Geburtstag‘ rechnen die Funktionen zum Zivildienst, zur Wehrpflicht und zur
 Ausbildungspflicht den Geburtstag selbst schon als vollendet.
 
+## Geltung
+
+§ 2b Abs 2 FMedG (Altersgrenzen der Eizellspende) tritt mit Ablauf des 31. März 2027 außer Kraft (`NOR40168513`); die Zeile ist
+dann neu zu prüfen.
+
 ## Nicht modelliert
 
 * Alterswerte im Landesrecht außer Landtagswahl, Jugendschutz, Kindergartenpflicht (dort nur Niederösterreich und Oberösterreich
-  gebunden), Feuerwehr, Jagd- und Fischerkarte sowie die Wiener Wettregel; die Bedingungen der einzelnen Rechte neben dem Alter (sie
+  gebunden), Feuerwehr, Jagd- und Fischerkarte sowie die Wiener Wettregel (Höchstalter und
+  Berufsjägerausbildung stehen nur in den Einzelmodulen); die Bedingungen der einzelnen Rechte neben dem Alter (sie
   stehen in den Einzelmodulen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -143,6 +159,7 @@ inductive Zeile
   | radAllein
   | feuerwerkF1
   | pflegeKind
+  | radhelm
   | leichteArbeit
   | eigenesGeld
   | dienstvertrag
@@ -160,11 +177,14 @@ inductive Zeile
   | idAustria
   | piercing
   | kindersitz
+  | staatsbuergerschaft
+  | ebikeHelm
   | moped
   | jugendlich
   | schulpflichtEnde
   | paragleiter
   | feuerwehr
+  | integrationskurs
   | waehlenNR
   | waehlenEU
   | waehlenLandtag
@@ -181,6 +201,8 @@ inductive Zeile
   | feuerwerkF2
   | betriebsratWaehlen
   | volksbegehren
+  | rollerHelm
+  | aufsichtRad
   | l17
   | wehrpflicht
   | privatpilot
@@ -213,6 +235,8 @@ inductive Zeile
   | arbeitsschutzEnde
   | familienbeihilfeGrund
   | mitversicherungOhneGrund
+  | nachtruhe
+  | unterhaltsvorschuss
   | berufsreife
   | motorradAVorbesitz
   | jungerErwachsenerEnde
@@ -269,6 +293,7 @@ def alter : Zeile → Nat
   | .radAllein => 12
   | .feuerwerkF1 => 12
   | .pflegeKind => 12
+  | .radhelm => 12
   | .leichteArbeit => 13
   | .eigenesGeld => 14
   | .dienstvertrag => 14
@@ -286,11 +311,14 @@ def alter : Zeile → Nat
   | .idAustria => 14
   | .piercing => 14
   | .kindersitz => 14
+  | .staatsbuergerschaft => 14
+  | .ebikeHelm => 14
   | .moped => 15
   | .jugendlich => 15
   | .schulpflichtEnde => 15
   | .paragleiter => 15
   | .feuerwehr => 15
+  | .integrationskurs => 15
   | .waehlenNR => 16
   | .waehlenEU => 16
   | .waehlenLandtag => 16
@@ -307,6 +335,8 @@ def alter : Zeile → Nat
   | .feuerwerkF2 => 16
   | .betriebsratWaehlen => 16
   | .volksbegehren => 16
+  | .rollerHelm => 16
+  | .aufsichtRad => 16
   | .l17 => 17
   | .wehrpflicht => 17
   | .privatpilot => 17
@@ -339,6 +369,8 @@ def alter : Zeile → Nat
   | .arbeitsschutzEnde => 18
   | .familienbeihilfeGrund => 18
   | .mitversicherungOhneGrund => 18
+  | .nachtruhe => 18
+  | .unterhaltsvorschuss => 18
   | .berufsreife => 19
   | .motorradAVorbesitz => 20
   | .jungerErwachsenerEnde => 21
@@ -391,6 +423,8 @@ inductive Beginn
   | monatsbeginn
   | jahresbeginn
   | eintragungsende
+  | betriebsversammlung
+  | ausschreibung
   deriving DecidableEq, Repr
 
 /-- Der Zeitpunkt jeder Zeile. -/
@@ -443,6 +477,13 @@ def beginn : Zeile → Beginn
   | .ivfPartner => .umGeburtstag
   | .geschworeneEnde => .jahresbeginn
   | .beamteRuhestand => .monatsende
+  | .betriebsratWaehlen => .betriebsversammlung
+  | .betriebsratWaehlbar => .ausschreibung
+  | .radhelm => .umGeburtstag
+  | .ebikeHelm => .umGeburtstag
+  | .rollerHelm => .umGeburtstag
+  | .nachtruhe => .umGeburtstag
+  | .unterhaltsvorschuss => .umGeburtstag
   | _ => .geburtstag
 
 /-- Die Zeilen, die nur vom Alter abhängen. -/
@@ -450,7 +491,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand => false
+  | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -918,11 +959,17 @@ theorem tag_ausbildungspflicht :
 
 Jede Zeile ruft die Funktion des Einzelmoduls auf; die Altersgrenze kommt aus `alter`. -/
 
-/-- § 15 Abs 1a, § 15a Abs 1 MSchG: Bei Alleinerziehenden und bei Teilung reicht die Karenz bis zum 24. Lebensmonat, sonst bis zum 22. -/
-theorem karenz_bis :
-    MSchG.Mutterschutz.karenzEndeLebensmonat true false = 12 * alter .karenz ∧
-    MSchG.Mutterschutz.karenzEndeLebensmonat false true = 12 * alter .karenz ∧
-    MSchG.Mutterschutz.karenzEndeLebensmonat false false = 12 * alter .karenz - 2 := by decide
+/-- § 15 Abs 1, 1a, 3a, § 15a Abs 1, § 15b Abs 1 MSchG: Bis zum 2. Geburtstag (24 Lebensmonate) reicht die Karenz bei
+Alleinerziehen, bei Teilung oder ohne Anspruch des anderen Elternteils mit später Meldung, sonst bis zum 22. Lebensmonat.
+Drei Monate lassen sich nur aufschieben, wenn die übrige Karenz bis 19 (bzw. 21) Lebensmonate geendet hat. -/
+theorem karenz_bis (o m a g : Bool) (n : Nat) :
+    MSchG.Mutterschutz.karenzEndeMitAbs3a o m a g =
+      (if (o && m) || a || g then 12 * alter .karenz else 12 * alter .karenz - 2) ∧
+    (VKG.Karenz.aufschiebenMoeglich n false false = true ↔ n ≤ 19) ∧
+    (VKG.Karenz.aufschiebenMoeglich n true false = true ↔ n ≤ 21) := by
+  refine ⟨?_, by simp [VKG.Karenz.aufschiebenMoeglich], by simp [VKG.Karenz.aufschiebenMoeglich]⟩
+  rw [MSchG.Mutterschutz.karenz_ohne_anderen_anspruch]
+  rfl
 
 /-- § 8 Abs 2 FLAG: Der Grundbetrag steigt genau mit 3 (und dann mit 10 und 19). -/
 theorem familienbeihilfeStufe_ab (n : Nat) :
@@ -938,26 +985,64 @@ theorem familienbeihilfeStufe_ab (n : Nat) :
   · simp [h3, h10, h19]; omega
   · simp [h3, h10, h19]; omega
 
-/-- Fischereigesetze: unter diesen Jahren gibt es die Karte (Vorarlberg: die Erlaubnis) nicht. Burgenland 14, Kärnten 10, Oberösterreich und
-Salzburg 12, Steiermark, Tirol und Wien 14, Vorarlberg 7; Niederösterreich regelt für die Karte kein Alter. -/
-theorem fischerkarte_alter :
-    (∀ e v, BgldFischG.Fischerkarte.karteMoeglich 13 e v = false) ∧
-    (∀ z, KtnFischG.kartePruefungLitAB 9 z = .verweigert) ∧
-    KtnFischG.kartePruefungLitAB 10 true ≠ .verweigert ∧
-    OoeFischG.Legitimation.mindestalter = 12 ∧
-    (∀ g v u, SbgFischG.jahresKarteVoraussetzungen 11 g v u = nein) ∧
-    (∀ g s e p n z2 z4, StmkFischG.Fischerkarte.unter14 g s = true → StmkFischG.Fischerkarte.verweigern g s e p n z2 z4 = ja) ∧
-    (∀ g a gr d v, TirFischG.tirolKarteVoraussetzungen 13 g a gr d v = nein) ∧
-    (∀ d f b, VbgFischG.erlaubnisAbs2Erfuellt (alter .fischerkarte - 1) d f b = false) ∧
-    VbgFischG.erlaubnisAbs2Erfuellt (alter .fischerkarte) 1 false false = true ∧
-    (∀ n, WrFischG.karteVerweigertLitA n = true ↔ n < 14) ∧
-    Fischerei.mindestalterKarte .niederoesterreich = some .imGesetzNichtGeregelt := by
-  refine ⟨fun e v => BgldFischG.Fischerkarte.karte_unter_vierzehn 13 (by omega) e v, fun z => by cases z <;> decide, by decide, rfl, ?_, ?_, ?_, ?_, by decide, ?_, rfl⟩
-  · exact fun g v u => SbgFischG.jahresKarteVoraussetzungen_unter_zwoelf 11 g u v (by omega)
-  · exact fun g s e p n z2 z4 h => StmkFischG.Fischerkarte.verweigern_unter14 g s e p n z2 z4 h
-  · exact fun g a gr d v => TirFischG.tirolKarteVoraussetzungen_unter_vierzehn 13 g a gr d v (by omega)
-  · exact fun d f b => VbgFischG.erlaubnisAbs2Erfuellt_unter_sieben 6 d f b (by omega)
-  · intro n; simp [WrFischG.karteVerweigertLitA]
+/-! ## Die Ländertabelle: je Land eine Zahl -/
+
+/-- Mindestalter für die Fischerkarte (Vorarlberg: die Erlaubnis); `none`: Niederösterreich nennt im Gesetz keines. -/
+def fischAlter : Grundlagen.Bundesland → Option Nat
+  | .burgenland => some 14
+  | .kaernten => some 10
+  | .niederoesterreich => none
+  | .oberoesterreich => some 12
+  | .salzburg => some 12
+  | .steiermark => some 14
+  | .tirol => some 14
+  | .vorarlberg => some 7
+  | .wien => some 14
+
+/-- Mindestalter für die Jagdkarte. -/
+def jagdAlter : Grundlagen.Bundesland → Option Nat
+  | .tirol => some 18
+  | .vorarlberg => some 18
+  | _ => some 16
+
+/-- Mindestalter für den aktiven Dienst in der Freiwilligen Feuerwehr; `none`: Tirol nennt dafür keines. -/
+def feuerwehrAlter : Grundlagen.Bundesland → Option Nat
+  | .burgenland => some 16
+  | .kaernten => some 15
+  | .niederoesterreich => some 15
+  | .oberoesterreich => some 16
+  | .salzburg => some 15
+  | .steiermark => some 15
+  | .tirol => none
+  | .vorarlberg => some 16
+  | .wien => some 17
+
+/-- Fischereigesetze, je Land beidseitig, für eine Person, bei der sonst nichts fehlt. -/
+theorem fischerkarte_alter (n : Nat) (geb st : Datum) :
+    (BgldFischG.Fischerkarte.karteMoeglich n true false = true ↔ (fischAlter .burgenland).getD 0 ≤ n) ∧
+    (KtnFischG.kartePruefungLitAB n true ≠ .verweigert ↔ (fischAlter .kaernten).getD 0 ≤ n) ∧
+    OoeFischG.Legitimation.alterErreicht geb st = Datum.vollendetAmAnfang geb st ((fischAlter .oberoesterreich).getD 0) ∧
+    (SbgFischG.jahresKarteVoraussetzungen n true ja true = ja ↔ (fischAlter .salzburg).getD 0 ≤ n) ∧
+    (StmkFischG.Fischerkarte.verweigern geb st false true true nein nein = nein ↔
+      Datum.vollendetAmAnfang geb st ((fischAlter .steiermark).getD 0) = true) ∧
+    (TirFischG.tirolKarteVoraussetzungen n true false false nein nein = ja ↔ (fischAlter .tirol).getD 0 ≤ n) ∧
+    (VbgFischG.erlaubnisAbs2Erfuellt n 1 false false = true ↔ (fischAlter .vorarlberg).getD 0 ≤ n) ∧
+    (WrFischG.karteVerweigertLitA n = false ↔ (fischAlter .wien).getD 0 ≤ n) ∧
+    Fischerei.mindestalterKarte .niederoesterreich = some .imGesetzNichtGeregelt ∧ fischAlter .niederoesterreich = none ∧
+    NOeFischG.Fischerkarte.fischerkursMindestalter = 10 ∧ alter .fischerkarte = (fischAlter .vorarlberg).getD 0 := by
+  refine ⟨?_, ?_, rfl, ?_, ?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl⟩
+  · by_cases h : 14 ≤ n <;> simp [BgldFischG.Fischerkarte.karteMoeglich, fischAlter, h]
+  · by_cases h : n < 10
+    · simp [KtnFischG.kartePruefungLitAB, fischAlter, h]
+    · by_cases h' : n < 14 <;> simp [KtnFischG.kartePruefungLitAB, fischAlter, h, h'] <;> omega
+  · by_cases h : 12 ≤ n <;> simp [SbgFischG.jahresKarteVoraussetzungen, fischAlter, ofBool, und, h]
+  · cases h : Datum.vollendetAmAnfang geb st 14 <;>
+      simp [StmkFischG.Fischerkarte.verweigern, StmkFischG.Fischerkarte.unter14, StmkFischG.Fischerkarte.voraussetzungenAbs3,
+        fischAlter, h, oder, ofBool]
+  · by_cases h : 14 ≤ n <;>
+      simp [TirFischG.tirolKarteVoraussetzungen, TirFischG.versagungACDE, fischAlter, ofBool, und, nicht, h]
+  · simp [VbgFischG.erlaubnisAbs2Erfuellt, fischAlter]
+  · simp [WrFischG.karteVerweigertLitA, fischAlter]
 
 /-- § 15h Abs 1, § 15j Abs 1 MSchG: Elternteilzeit nur, solange das Kind unter 8 ist. -/
 theorem elternteilzeit_bis (t : MSchG.Mutterschutz.Teilzeit) (h : alter .elternteilzeit ≤ t.kindAlter) :
@@ -966,12 +1051,11 @@ theorem elternteilzeit_bis (t : MSchG.Mutterschutz.Teilzeit) (h : alter .elternt
   have : ¬ t.kindAlter < 8 := by omega
   simp [MSchG.Mutterschutz.gemeinsameVoraussetzungen, this]
 
-/-- § 65 Abs 2 StVO: Radfahrausweis frühestens mit 9 (dann nur in der 4. Schulstufe), mit 10 auch sonst. -/
-theorem radfahrausweis_ab :
-    StVO.Alter.ausweisMoeglich (alter .radfahrausweis) true false = true ∧
-    StVO.Alter.ausweisMoeglich (alter .radfahrausweis - 1) true true = false ∧
-    StVO.Alter.ausweisMoeglich (alter .radfahrausweis) false true = false ∧
-    StVO.Alter.ausweisMoeglich (alter .radfahrausweis + 1) false true = true := by decide
+/-- § 65 Abs 2 StVO: Radfahrausweis bei Eignung, mit 9 nur in der 4. Schulstufe, ab 10 auch sonst. -/
+theorem radfahrausweis_ab (n : Nat) (v e : Bool) :
+    StVO.Alter.ausweisMoeglich n v e = true ↔
+      (alter .radfahrausweis + 1 ≤ n ∨ (alter .radfahrausweis ≤ n ∧ v = true)) ∧ e = true :=
+  StVO.Alter.ausweis_grenzen n v e
 
 /-- § 65 Abs 1, § 68a Abs 4 StVO: Ohne Ausweis allein fahren genau ab 12. -/
 theorem radAllein_ab (n : Nat) : StVO.Alter.alleinErlaubt n false = true ↔ alter .radAllein ≤ n := by
@@ -983,7 +1067,7 @@ theorem feuerwerk_ab (n : Nat) :
     (PyroTG.Altersgrenzen.alterGenuegt .f2 n = true ↔ alter .feuerwerkF2 ≤ n) ∧
     (PyroTG.Altersgrenzen.alterGenuegt .f3 n = true ↔ alter .feuerwerkF3 ≤ n) ∧
     (PyroTG.Altersgrenzen.alterGenuegt .f4 n = true ↔ alter .feuerwerkF3 ≤ n) := by
-  simp [PyroTG.Altersgrenzen.besitzErlaubt_gdw, PyroTG.Altersgrenzen.mindestalter, alter]
+  simp [PyroTG.Altersgrenzen.alterGenuegt_gdw, PyroTG.Altersgrenzen.mindestalter, alter]
 
 /-- § 16 Abs 1 Z 3 und Abs 2 UrlG: Begleitung ins Spital unter 10; die weitere Pflegewoche unter 12, mit 12 offen. -/
 theorem pflege_alter :
@@ -993,12 +1077,18 @@ theorem pflege_alter :
     UrlG.Pflegefreistellung.weitereWoche (alter .pflegeKind + 1) = some false :=
   ⟨fun n => UrlG.Pflegefreistellung.spital_ab10_nein n, by decide, by decide, by decide⟩
 
-/-- § 104 Abs 1 Satz 1 AußStrG: Mit 14 handelt das Kind in Verfahren über Pflege, Erziehung und Kontakte selbst. -/
-theorem verfahren_ab :
-    AussStrG.MinderjaehrigeImVerfahren.selbststaendigHandeln104 ⟨2027, 5, 9⟩ ⟨2013, 5, 10⟩ .pflegeErziehung =
-      some .nichtGeregelt ∧
-    AussStrG.MinderjaehrigeImVerfahren.selbststaendigHandeln104 ⟨2027, 5, 10⟩ ⟨2013, 5, 10⟩ .pflegeErziehung =
-      some .besteht ∧ alter .verfahrenSelbst = 14 := by decide
+/-- § 104 Abs 1 Satz 1 AußStrG: In Verfahren über Pflege, Erziehung und Kontakte handelt das minderjährige Kind genau ab 14
+selbst (soweit die geltende Fassung am Verfahrenstag anzuwenden ist). -/
+theorem verfahren_ab (tag geb : Datum)
+    (h : AussStrG.Geltung.nurGeltend 104 1 tag () = some ()) :
+    AussStrG.MinderjaehrigeImVerfahren.selbststaendigHandeln104 tag geb .pflegeErziehung = some .besteht ↔
+      Datum.vollendetAmAnfang geb tag (alter .verfahrenSelbst) = true ∧
+      AussStrG.MinderjaehrigeImVerfahren.minderjaehrigAm tag geb = true := by
+  simp only [AussStrG.Geltung.nurGeltend, AussStrG.Geltung.nurAb, AussStrG.MinderjaehrigeImVerfahren.selbststaendigHandeln104, alter] at h ⊢
+  split at h
+  · rename_i hf
+    simp [hf]
+  · simp at h
 
 /-- § 20 Abs 2 FMedG: Auskunft über die Spende ab 14. -/
 theorem abstammung_ab (g s : Datum) :
@@ -1008,80 +1098,195 @@ theorem abstammung_ab (g s : Datum) :
 theorem idAustria_ab (a : EGovG.Identifikation.Antrag) :
     EGovG.Identifikation.mindestalter a = Datum.vollendetAmAnfang a.geburt a.stichtag (alter .idAustria) := rfl
 
-/-- § 2 Abs 1 Piercing-Verordnung: Piercen ab 14, ohne die Eltern mit rascher Heilung; vorher nie. -/
-theorem piercing_ab (e s r : Bool) :
-    GewO.Koerper.piercenZulaessig (alter .piercing - 1) e s r = false ∧
-    GewO.Koerper.piercenZulaessig (alter .piercing) true true false = true ∧
-    GewO.Koerper.piercenZulaessig (alter .piercing) false true false = false :=
-  ⟨GewO.Koerper.piercen_unter14_nie _ (by decide) e s r, by decide, by decide⟩
+/-- § 2 Abs 1 Piercing-Verordnung: Piercen nie unter 14; ab 14 mit eigener Einwilligung und der der Eltern, ohne die Eltern unter
+18 nur bei rascher Heilung. -/
+theorem piercing_ab (n : Nat) (e s r : Bool) :
+    (GewO.Koerper.piercenZulaessig n e s r = true → alter .piercing ≤ n) ∧
+    (GewO.Koerper.piercenZulaessig n true true r = true ↔ alter .piercing ≤ n) ∧
+    (GewO.Koerper.piercenZulaessig n false true false = true ↔ alter .volljaehrig ≤ n) := by
+  by_cases h14 : n < 14
+  · simp [GewO.Koerper.piercenZulaessig, alter, h14]; omega
+  · by_cases h18 : n < 18 <;> simp [GewO.Koerper.piercenZulaessig, alter, h14, h18] <;> omega
 
 /-- § 106 Abs 5 Z 1 und 2 KFG: Sicherung im Pkw bis zum 14. Geburtstag. -/
 theorem kindersitz_bis (a g : Nat) : KFG.Kindersitz.sicherung a g = .nichtGeregelt ↔ alter .kindersitz ≤ a :=
   KFG.Kindersitz.kind_ohne_sitz a g
 
-/-- Feuerwehrgesetze: Die aktive Freiwillige Feuerwehr beginnt in Kärnten, Niederösterreich, Salzburg und der Steiermark mit 15, im
-Burgenland und in Oberösterreich mit 16, in Wien mit 17. -/
-theorem feuerwehr_ab :
-    KtnFwG.Dienstpflicht.ktnAufnahme (alter .feuerwehr) = ja ∧ KtnFwG.Dienstpflicht.ktnAufnahme (alter .feuerwehr - 1) = nein ∧
-    (∀ n, NOeFwG.Dienstpflicht.noeAktivDienst n = true ↔ alter .feuerwehr ≤ n) ∧
-    SbgFwG.Mitglieder.aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 19⟩ = nein ∧
-    SbgFwG.Mitglieder.aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 20⟩ = ja ∧
-    (∀ n, StmkFwG.Dienstpflicht.stmkAktivDienst n = true ↔ alter .feuerwehr ≤ n) ∧
-    (∀ n, OoeFwG.Dienstpflicht.ooeAufnahmeAlter n = true ↔ 16 ≤ n) ∧
-    BgldFwG.Mitglieder.aktivalterErfuellt ⟨2010, 6, 20⟩ ⟨2026, 6, 19⟩ = nein ∧
-    BgldFwG.Mitglieder.aktivalterErfuellt ⟨2010, 6, 20⟩ ⟨2026, 6, 20⟩ = ja ∧
-    WrFwG.Mitglieder.aufnahmealterErfuellt ⟨2009, 6, 20⟩ ⟨2026, 6, 19⟩ = false ∧
-    WrFwG.Mitglieder.aufnahmealterErfuellt ⟨2009, 6, 20⟩ ⟨2026, 6, 20⟩ = true := by
-  refine ⟨by decide, by decide, ?_, by decide, by decide, ?_, ?_, by decide, by decide, by decide, by decide⟩
-  · intro n; simp [NOeFwG.Dienstpflicht.noeAktivDienst, alter]
-  · intro n; simp [StmkFwG.Dienstpflicht.stmkAktivDienst, alter]
-  · intro n; simp [OoeFwG.Dienstpflicht.ooeAufnahmeAlter]
+/-- Feuerwehrgesetze, je Land beidseitig (mit den Höchstaltern, wo die Fachfunktion sie prüft). Tirol nennt keines. -/
+theorem feuerwehr_ab (n : Nat) (geb st : Datum) :
+    (BgldFwG.Mitglieder.vorGeltung st = false → (BgldFwG.Mitglieder.aktivalterErfuellt geb st = ja ↔
+      Datum.vollendetAmAnfang geb st ((feuerwehrAlter .burgenland).getD 0) = true)) ∧
+    (KtnFwG.Dienstpflicht.ktnAufnahme n = ja ↔ (feuerwehrAlter .kaernten).getD 0 ≤ n ∧ n < 60) ∧
+    (NOeFwG.Dienstpflicht.noeAktivDienst n = true ↔ (feuerwehrAlter .niederoesterreich).getD 0 ≤ n) ∧
+    (OoeFwG.Dienstpflicht.ooeAufnahmeAlter n = true ↔ (feuerwehrAlter .oberoesterreich).getD 0 ≤ n) ∧
+    (Datum.lt st SbgFwG.Mitglieder.giltAb = false → (SbgFwG.Mitglieder.aktivalterErfuellt geb st = ja ↔
+      Datum.vollendetAmAnfang geb st ((feuerwehrAlter .salzburg).getD 0) = true ∧
+      Datum.vollendetAmAnfang geb st 70 = false)) ∧
+    (StmkFwG.Dienstpflicht.stmkAktivDienst n = true ↔ (feuerwehrAlter .steiermark).getD 0 ≤ n) ∧
+    feuerwehrAlter .tirol = none ∧
+    (Datum.lt st VbgFwG.Mitglieder.giltAb = false → (VbgFwG.Mitglieder.kreisZugehoerig false true true n st = some ja ↔
+      (feuerwehrAlter .vorarlberg).getD 0 ≤ n ∧ n < 60)) ∧
+    (WrFwG.Mitglieder.aufnahmealterErfuellt geb st = true ↔
+      Datum.vollendetAmAnfang geb st ((feuerwehrAlter .wien).getD 0) = true ∧
+      Datum.vollendetAmAnfang geb st 51 = false) ∧
+    alter .feuerwehr = (feuerwehrAlter .kaernten).getD 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, rfl, ?_, ?_, rfl⟩
+  · intro h
+    cases h' : Datum.vollendetAmAnfang geb st 16 <;>
+      simp [BgldFwG.Mitglieder.aktivalterErfuellt, h, h', feuerwehrAlter, ofBool]
+  · by_cases h1 : n < 15
+    · simp [KtnFwG.Dienstpflicht.ktnAufnahme, h1, feuerwehrAlter]; omega
+    · by_cases h2 : n < 60
+      · simp [KtnFwG.Dienstpflicht.ktnAufnahme, h1, h2, feuerwehrAlter]; omega
+      · by_cases h3 : n = 60
+        · subst h3; decide
+        · simp [KtnFwG.Dienstpflicht.ktnAufnahme, h1, h2, h3, feuerwehrAlter]
+  · simp [NOeFwG.Dienstpflicht.noeAktivDienst, feuerwehrAlter]
+  · simp [OoeFwG.Dienstpflicht.ooeAufnahmeAlter, feuerwehrAlter]
+  · intro h
+    cases h1 : Datum.vollendetAmAnfang geb st 15 <;> cases h2 : Datum.vollendetAmAnfang geb st 70 <;>
+      simp [SbgFwG.Mitglieder.aktivalterErfuellt, h, h1, h2, feuerwehrAlter, ofBool]
+  · simp [StmkFwG.Dienstpflicht.stmkAktivDienst, feuerwehrAlter]
+  · intro h
+    by_cases h1 : n < 16
+    · simp [VbgFwG.Mitglieder.kreisZugehoerig, h, h1, feuerwehrAlter, und, ofBool]; omega
+    · by_cases h2 : n < 60
+      · simp [VbgFwG.Mitglieder.kreisZugehoerig, h, h1, h2, feuerwehrAlter, und, ofBool]; omega
+      · by_cases h3 : n = 60
+        · subst h3; simp [VbgFwG.Mitglieder.kreisZugehoerig, h, feuerwehrAlter, und, ofBool]
+        · simp [VbgFwG.Mitglieder.kreisZugehoerig, h, h1, h2, h3, feuerwehrAlter, und, ofBool]
+  · cases h1 : Datum.vollendetAmAnfang geb st 17 <;> cases h2 : Datum.vollendetAmAnfang geb st 51 <;>
+      simp [WrFwG.Mitglieder.aufnahmealterErfuellt, h1, h2, feuerwehrAlter]
 
-/-- Jagdgesetze aller neun Länder: Unter 16 gibt es keine Jagdkarte (Oberösterreich: außer mit Ansuchen zur Ausbildung), in Tirol
-(außer Berufsjäger in Ausbildung) und Vorarlberg auch unter 18 nicht. -/
-theorem jagdkarte_alter :
-    (∀ b, b.lebensjahre < alter .jagdkarte → BgldJagdG.Jagdkarte.ausstellbar b = nein) ∧
-    (∀ b, b.lebensjahre < alter .jagdkarte → KtnJG.Jagdkarte.jagdkarte b = nein) ∧
-    (∀ b st, Datum.vollendetAmAnfang b.geb st (alter .jagdkarte) = false → NOeJagdG.Jagdkarte.ausstellbarW b st = .nein) ∧
-    (∀ b st, Datum.vollendetAmAnfang b.geb st (alter .jagdkarte) = false → b.ausbildungsansuchen = false →
-      OoeJagdG.Jagdkarte.ausstellbar b st = false) ∧
-    (∀ b, b.lebensjahre < alter .jagdkarte → SbgJagdG.Jagdkarte.voraussetzungen42 b = nein) ∧
-    (∀ b, b.lebensjahre < alter .jagdkarte → StmkJagdG.Jagdkarte.ausstellbar b = nein) ∧
-    (∀ b, b.lebensjahre < 18 → b.berufsjaegerAusbildung = false → TirJagdG.Jagdkarte.ausstellbar b = nein) ∧
-    (∀ b, b.lebensjahre < 18 → VbgJagdG.Jagdkarte.jagdkarte b = nein) ∧
-    (∀ b, b.lebensjahre < alter .jagdkarte → WrJagdG.Jagdkarte.landesjagdkarte b = nein) :=
-  ⟨BgldJagdG.Jagdkarte.unter_sechzehn_nein, KtnJG.Jagdkarte.unter_sechzehn_nein, NOeJagdG.Jagdkarte.unter_sechzehn_nie,
-    OoeJagdG.Jagdkarte.unter_sechzehn_nie, SbgJagdG.Jagdkarte.unter_sechzehn_nein, StmkJagdG.Jagdkarte.unter_sechzehn_nein,
-    TirJagdG.Jagdkarte.unter_18_nein, VbgJagdG.Jagdkarte.unter_18_nein, WrJagdG.Jagdkarte.unter_sechzehn_nein⟩
+/-- Jagdgesetze, je Land beidseitig (Niederösterreich und Oberösterreich nur die Untergrenze), für eine Person, bei der sonst
+nichts fehlt: im Burgenland mit Zustimmung, in der Steiermark mit Zustimmung und Waffenausnahme (ohne sie ist es unter 18
+offen), in Tirol ohne Berufsjägerausbildung. -/
+theorem jagdkarte_alter (n : Nat) (geb st : Datum) :
+    (BgldJagdG.Jagdkarte.ausstellbar { BgldJagdG.Jagdkarte.beispiel n with zustimmungVertretung := true } = ja ↔
+      (jagdAlter .burgenland).getD 0 ≤ n) ∧
+    (KtnJG.Jagdkarte.jagdkarte (KtnJG.Jagdkarte.beispielBewerber n true ja) = ja ↔ (jagdAlter .kaernten).getD 0 ≤ n) ∧
+    (NOeJagdG.Jagdkarte.ausstellbarW { NOeJagdG.Jagdkarte.beispiel with geb := geb } st = .ja →
+      Datum.vollendetAmAnfang geb st ((jagdAlter .niederoesterreich).getD 0) = true) ∧
+    (OoeJagdG.Jagdkarte.ausstellbar { OoeJagdG.Jagdkarte.beispiel with geb := geb } st = true →
+      Datum.vollendetAmAnfang geb st ((jagdAlter .oberoesterreich).getD 0) = true) ∧
+    (SbgJagdG.Jagdkarte.voraussetzungen42 (SbgJagdG.Jagdkarte.beispielBewerber n nein nein) = ja ↔
+      (jagdAlter .salzburg).getD 0 ≤ n) ∧
+    (StmkJagdG.Jagdkarte.ausstellbar { StmkJagdG.Jagdkarte.beispiel n with zustimmungVertreter := true, waffenAusnahme := true } = ja ↔
+      (jagdAlter .steiermark).getD 0 ≤ n) ∧
+    (TirJagdG.Jagdkarte.ausstellbar (TirJagdG.Jagdkarte.beispiel n) = ja ↔ (jagdAlter .tirol).getD 0 ≤ n) ∧
+    (VbgJagdG.Jagdkarte.jagdkarte (VbgJagdG.Jagdkarte.beispiel n) = ja ↔ (jagdAlter .vorarlberg).getD 0 ≤ n) ∧
+    (WrJagdG.Jagdkarte.landesjagdkarte (WrJagdG.Jagdkarte.beispielBewerber n true true nein) = ja ↔
+      (jagdAlter .wien).getD 0 ≤ n) ∧
+    alter .jagdkarte = (jagdAlter .wien).getD 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl⟩
+  · by_cases h : n < 16
+    · rw [BgldJagdG.Jagdkarte.unter_sechzehn_nein _ h]; simp [jagdAlter]; omega
+    · have h16 : 16 ≤ n := by omega
+      have h16' : ¬ n < 16 := by omega
+      by_cases h18 : n < 18
+      · have h18' : ¬ 18 ≤ n := by omega
+        simp [BgldJagdG.Jagdkarte.altersgrenzeNie, BgldJagdG.Jagdkarte.altersgrenzeZustimmung, BgldJagdG.Jagdkarte.spanneVerweigerung, BgldJagdG.Jagdkarte.altersgrund, BgldJagdG.Jagdkarte.festerGrund, BgldJagdG.Jagdkarte.z10ErsterFallMitDauer, BgldJagdG.Jagdkarte.z10ErsterFallUnbefristet, BgldJagdG.Jagdkarte.z10ErsterFall, BgldJagdG.Jagdkarte.zeitgruende, BgldJagdG.Jagdkarte.verweigert, BgldJagdG.Jagdkarte.voraussetzungen61, BgldJagdG.Jagdkarte.ausstellbar, BgldJagdG.Jagdkarte.beispiel, jagdAlter, ofBool, und, oder, nicht, h16, h16', h18]
+        all_goals (try (first | rfl | decide +kernel | omega))
+      · have h18' : 18 ≤ n := by omega
+        simp [BgldJagdG.Jagdkarte.altersgrenzeNie, BgldJagdG.Jagdkarte.altersgrenzeZustimmung, BgldJagdG.Jagdkarte.spanneVerweigerung, BgldJagdG.Jagdkarte.altersgrund, BgldJagdG.Jagdkarte.festerGrund, BgldJagdG.Jagdkarte.z10ErsterFallMitDauer, BgldJagdG.Jagdkarte.z10ErsterFallUnbefristet, BgldJagdG.Jagdkarte.z10ErsterFall, BgldJagdG.Jagdkarte.zeitgruende, BgldJagdG.Jagdkarte.verweigert, BgldJagdG.Jagdkarte.voraussetzungen61, BgldJagdG.Jagdkarte.ausstellbar, BgldJagdG.Jagdkarte.beispiel, jagdAlter, ofBool, und, oder, nicht, h16, h16', h18]
+        all_goals (try (first | rfl | decide +kernel | omega))
+  · by_cases h : n < 16
+    · rw [KtnJG.Jagdkarte.unter_sechzehn_nein _ h]; simp [jagdAlter]; omega
+    · have h16 : 16 ≤ n := by omega
+      have h16' : ¬ n < 16 := by omega
+      by_cases h18 : n < 18
+      · have h18' : ¬ 18 ≤ n := by omega
+        simp [KtnJG.Jagdkarte.altersOk, KtnJG.Jagdkarte.keinesfallsNichtVerlaesslich, KtnJG.Jagdkarte.verlaesslichW, KtnJG.Jagdkarte.jagdkarte, KtnJG.Jagdkarte.beispielBewerber, jagdAlter, ofBool, und, oder, nicht, h16, h18']
+        all_goals (try (first | rfl | decide +kernel | omega))
+      · have h18' : 18 ≤ n := by omega
+        simp [KtnJG.Jagdkarte.altersOk, KtnJG.Jagdkarte.keinesfallsNichtVerlaesslich, KtnJG.Jagdkarte.verlaesslichW, KtnJG.Jagdkarte.jagdkarte, KtnJG.Jagdkarte.beispielBewerber, jagdAlter, ofBool, und, oder, nicht, h16, h18']
+        all_goals (try (first | rfl | decide +kernel | omega))
+  · intro h
+    cases h' : Datum.vollendetAmAnfang geb st 16
+    · rw [NOeJagdG.Jagdkarte.unter_sechzehn_nie _ _ h'] at h; cases h
+    · simpa [jagdAlter] using h'
+  · intro h
+    cases h' : Datum.vollendetAmAnfang geb st 16
+    · rw [OoeJagdG.Jagdkarte.unter_sechzehn_nie _ _ h' rfl] at h; cases h
+    · simpa [jagdAlter] using h'
+  · by_cases h : n < 16
+    · rw [SbgJagdG.Jagdkarte.unter_sechzehn_nein _ h]; simp [jagdAlter]; omega
+    · have h16 : 16 ≤ n := by omega
+      have h16' : ¬ n < 16 := by omega
+      by_cases h18 : n < 18
+      · have h18' : ¬ 18 ≤ n := by omega
+        simp [SbgJagdG.Jagdkarte.verurteilungsGrund, SbgJagdG.Jagdkarte.verweigerung, SbgJagdG.Jagdkarte.tatsachenErfuellt, SbgJagdG.Jagdkarte.voraussetzungen42, SbgJagdG.Jagdkarte.beispielBewerber, jagdAlter, ofBool, und, oder, nicht, h16]
+        all_goals (try (first | rfl | decide +kernel | omega))
+      · have h18' : 18 ≤ n := by omega
+        simp [SbgJagdG.Jagdkarte.verurteilungsGrund, SbgJagdG.Jagdkarte.verweigerung, SbgJagdG.Jagdkarte.tatsachenErfuellt, SbgJagdG.Jagdkarte.voraussetzungen42, SbgJagdG.Jagdkarte.beispielBewerber, jagdAlter, ofBool, und, oder, nicht, h16]
+        all_goals (try (first | rfl | decide +kernel | omega))
+  · by_cases h : n < 16
+    · rw [StmkJagdG.Jagdkarte.unter_sechzehn_nein _ h]; simp [jagdAlter]; omega
+    · have h16 : 16 ≤ n := by omega
+      have h16' : ¬ n < 16 := by omega
+      by_cases h18 : n < 18
+      · have h18' : ¬ 18 ≤ n := by omega
+        simp [StmkJagdG.Jagdkarte.grenzeUnter, StmkJagdG.Jagdkarte.grenzeZustimmung, StmkJagdG.Jagdkarte.spanneLitH, StmkJagdG.Jagdkarte.fristLaeuft, StmkJagdG.Jagdkarte.altersgrundAlternativ, StmkJagdG.Jagdkarte.altersgrundKumulativ, StmkJagdG.Jagdkarte.altersgrund, StmkJagdG.Jagdkarte.spanneH, StmkJagdG.Jagdkarte.strafGrund, StmkJagdG.Jagdkarte.sachwalterGrund, StmkJagdG.Jagdkarte.verweigertAbs1, StmkJagdG.Jagdkarte.verweigert, StmkJagdG.Jagdkarte.ausstellbar, StmkJagdG.Jagdkarte.beispiel, jagdAlter, ofBool, und, oder, nicht, h16, h16', h18]
+        all_goals (try (first | rfl | decide +kernel | omega))
+      · have h18' : 18 ≤ n := by omega
+        simp [StmkJagdG.Jagdkarte.grenzeUnter, StmkJagdG.Jagdkarte.grenzeZustimmung, StmkJagdG.Jagdkarte.spanneLitH, StmkJagdG.Jagdkarte.fristLaeuft, StmkJagdG.Jagdkarte.altersgrundAlternativ, StmkJagdG.Jagdkarte.altersgrundKumulativ, StmkJagdG.Jagdkarte.altersgrund, StmkJagdG.Jagdkarte.spanneH, StmkJagdG.Jagdkarte.strafGrund, StmkJagdG.Jagdkarte.sachwalterGrund, StmkJagdG.Jagdkarte.verweigertAbs1, StmkJagdG.Jagdkarte.verweigert, StmkJagdG.Jagdkarte.ausstellbar, StmkJagdG.Jagdkarte.beispiel, jagdAlter, ofBool, und, oder, nicht, h16, h16', h18]
+        all_goals (try (first | rfl | decide +kernel | omega))
+  · by_cases h : n < 18
+    · rw [TirJagdG.Jagdkarte.unter_18_nein _ h rfl]; simp [jagdAlter]; omega
+    · have h16' : ¬ n < 16 := by omega
+      have h18' : ¬ n < 18 := by omega
+      have h18 : 18 ≤ n := by omega
+      have h16 : 16 ≤ n := by omega
+      simp [TirJagdG.Jagdkarte.mindestalter, TirJagdG.Jagdkarte.spanneLitB, TirJagdG.Jagdkarte.spanneLitD, TirJagdG.Jagdkarte.spanneLitE, TirJagdG.Jagdkarte.spanneLitF, TirJagdG.Jagdkarte.voraussetzungen, TirJagdG.Jagdkarte.grundA, TirJagdG.Jagdkarte.grundC, TirJagdG.Jagdkarte.grundBDEF, TirJagdG.Jagdkarte.verweigert, TirJagdG.Jagdkarte.ausstellbar, TirJagdG.Jagdkarte.beispiel, jagdAlter, ofBool, und, oder, nicht, h18]
+      all_goals (try (first | rfl | decide +kernel | omega))
+  · by_cases h : n < 18
+    · rw [VbgJagdG.Jagdkarte.unter_18_nein _ h]; simp [jagdAlter]; omega
+    · have h16' : ¬ n < 16 := by omega
+      have h18' : ¬ n < 18 := by omega
+      have h18 : 18 ≤ n := by omega
+      have h16 : 16 ≤ n := by omega
+      simp [VbgJagdG.Jagdkarte.volljaehrigkeitJagd, VbgJagdG.Jagdkarte.spanneLitC, VbgJagdG.Jagdkarte.spanneLitE, VbgJagdG.Jagdkarte.litE, VbgJagdG.Jagdkarte.verlaesslichkeitMangelt, VbgJagdG.Jagdkarte.jagdkarte, VbgJagdG.Jagdkarte.beispiel, jagdAlter, ofBool, und, oder, nicht, h18, h18']
+      all_goals (try (first | rfl | decide +kernel | omega))
+  · by_cases h : n < 16
+    · rw [WrJagdG.Jagdkarte.unter_sechzehn_nein _ h]; simp [jagdAlter]; omega
+    · have h16 : 16 ≤ n := by omega
+      have h16' : ¬ n < 16 := by omega
+      by_cases h18 : n < 18
+      · have h18' : ¬ 18 ≤ n := by omega
+        simp [WrJagdG.Jagdkarte.altersUnzulaessig, WrJagdG.Jagdkarte.tatsachenVerweigern, WrJagdG.Jagdkarte.verweigerung, WrJagdG.Jagdkarte.landesjagdkarte, WrJagdG.Jagdkarte.beispielBewerber, jagdAlter, ofBool, und, oder, nicht, h16, h16', h18]
+        all_goals (try (first | rfl | decide +kernel | omega))
+      · have h18' : 18 ≤ n := by omega
+        simp [WrJagdG.Jagdkarte.altersUnzulaessig, WrJagdG.Jagdkarte.tatsachenVerweigern, WrJagdG.Jagdkarte.verweigerung, WrJagdG.Jagdkarte.landesjagdkarte, WrJagdG.Jagdkarte.beispielBewerber, jagdAlter, ofBool, und, oder, nicht, h16, h16', h18]
+        all_goals (try (first | rfl | decide +kernel | omega))
 
 /-- § 2 Abs 1 Piercing-Verordnung: Tätowieren ab 16 mit den Eltern, ab 18 ohne. -/
-theorem tattoo_ab (e s : Bool) :
-    GewO.Koerper.taetowierenZulaessig (alter .tattoo - 1) e s = false ∧
-    GewO.Koerper.taetowierenZulaessig (alter .tattoo) true true = true ∧
-    GewO.Koerper.taetowierenZulaessig (alter .tattoo) false true = false ∧
-    GewO.Koerper.taetowierenZulaessig (alter .volljaehrig) false true = true :=
-  ⟨GewO.Koerper.taetowieren_unter16_nie _ (by decide) e s, by decide, by decide, by decide⟩
+theorem tattoo_ab (n : Nat) :
+    (GewO.Koerper.taetowierenZulaessig n true true = true ↔ alter .tattoo ≤ n) ∧
+    (GewO.Koerper.taetowierenZulaessig n false true = true ↔ alter .volljaehrig ≤ n) := by
+  by_cases h16 : n < 16
+  · simp [GewO.Koerper.taetowierenZulaessig, alter, h16]; omega
+  · by_cases h18 : n < 18 <;> simp [GewO.Koerper.taetowierenZulaessig, alter, h16, h18] <;> omega
 
 /-- § 7 Abs 1 und 2 ÄsthOpG: Schönheitsoperationen ab 16 mit den Eltern, ab 18 allein. -/
-theorem schoenheit_ab (e s : Bool) :
-    AesthOpG.Altersgrenze.alterUndEinwilligungGenuegen (alter .schoenheit - 1) e s = false ∧
-    AesthOpG.Altersgrenze.alterUndEinwilligungGenuegen (alter .schoenheit) true true = true ∧
-    AesthOpG.Altersgrenze.alterUndEinwilligungGenuegen (alter .schoenheit) false true = false ∧
-    AesthOpG.Altersgrenze.alterUndEinwilligungGenuegen (alter .volljaehrig) false true = true :=
-  ⟨AesthOpG.Altersgrenze.unter16_nie _ (by decide) e s, by decide, by decide, by decide⟩
+theorem schoenheit_ab (n : Nat) :
+    (AesthOpG.Altersgrenze.alterUndEinwilligungGenuegen n true true = true ↔ alter .schoenheit ≤ n) ∧
+    (AesthOpG.Altersgrenze.alterUndEinwilligungGenuegen n false true = true ↔ alter .volljaehrig ≤ n) := by
+  by_cases h16 : n < 16
+  · simp [AesthOpG.Altersgrenze.alterUndEinwilligungGenuegen, alter, h16]; omega
+  · by_cases h18 : n < 18 <;> simp [AesthOpG.Altersgrenze.alterUndEinwilligungGenuegen, alter, h16, h18] <;> omega
 
 /-- § 52 Abs 1 ArbVG: Betriebsrat wählen ab 16. -/
 theorem betriebsratWaehlen_ab (w : ArbVG.Wahlrecht.Waehler) (h : w.alterAmStichtag < alter .betriebsratWaehlen) :
     ArbVG.Wahlrecht.aktivWahlberechtigt w = nein :=
   ArbVG.WahlrechtAllaussagen.aktiv_unter_sechzehn w h
 
-/-- § 7 VoBG, Art 41 Abs 2 B-VG: Volksbegehren unterschreiben, wer am letzten Tag des Eintragungszeitraums 16 ist. -/
-theorem volksbegehren_ab :
-    VoBG.Eintragung.stimmberechtigt ⟨2027, 1, 1⟩ ⟨2027, 5, 9⟩
-      { nummer := 1, land := 0, staatsbuerger := true, geburt := ⟨2011, 5, 10⟩ } = false ∧
-    VoBG.Eintragung.stimmberechtigt ⟨2027, 1, 1⟩ ⟨2027, 5, 10⟩
-      { nummer := 1, land := 0, staatsbuerger := true, geburt := ⟨2011, 5, 10⟩ } = true ∧ alter .volksbegehren = 16 := by
-  decide
+/-- § 7 VoBG, Art 41 Abs 2 B-VG: Ein nicht ausgeschlossener, in die Wählerevidenz eingetragener Staatsbürger ist genau dann
+stimmberechtigt, wenn er am letzten Tag des Eintragungszeitraums 16 ist. -/
+theorem volksbegehren_ab (st lt : Datum) (e : VoBG.Eintragung.Einwohner) (hs : e.staatsbuerger = true)
+    (ha : e.ausgeschlossen = false) (hw : VoBG.Eintragung.inWaehlerevidenz st e = true) :
+    VoBG.Eintragung.stimmberechtigt st lt e = true ↔
+      alter .volksbegehren ≤ Grundlagen.Datum.lebensalter e.geburt lt := by
+  simp [VoBG.Eintragung.stimmberechtigt, VoBG.Eintragung.wahlrechtAm, NRWO.Wahlrecht.wahlberechtigt, hs, ha, hw, alter]
 
 /-- § 7 Satz 1 FreiwG: Freiwilliges Sozialjahr ab 17 ohne Weiteres, jünger nur mit besonderer Eignung. -/
 theorem sozialjahr_ab (n : Nat) (e : Grundlagen.Wertung.Wertung) :
@@ -1121,11 +1326,21 @@ theorem lebendspende_ab (s : OTPG.Lebendspende.Spende) (h : s.lebensalter < alte
   simp only [alter] at h
   simp [OTPG.Lebendspende.Spende.ergebnis, h]
 
-/-- § 6 Abs 1 StVfG: Die Sterbeverfügung verlangt Volljährigkeit. -/
-theorem sterbeverfuegung_ab :
-    StVfG.Errichtung.pruefe .tagGleicherBenennung { StVfG.Errichtung.beispiel ⟨2027, 2, 1⟩ with volljaehrig := false } =
-      .nichtVolljaehrig ∧ alter .sterbeverfuegung = alter .volljaehrig := by
-  refine ⟨by decide +kernel, rfl⟩
+/-- § 6 Abs 1 StVfG: Die Sterbeverfügung verlangt Volljährigkeit: bei sonst zulässigem Beispielfall ist genau unter 18
+‚nicht volljährig‘. -/
+theorem sterbeverfuegung_ab (n : Nat) :
+    StVfG.Errichtung.pruefe .tagGleicherBenennung
+      { StVfG.Errichtung.beispiel ⟨2027, 2, 1⟩ with volljaehrig := !ABGB.Geschaeftsfaehigkeit.minderjaehrig n } =
+      .nichtVolljaehrig ↔ n < alter .sterbeverfuegung := by
+  by_cases h : n < 18
+  · have hm : ABGB.Geschaeftsfaehigkeit.minderjaehrig n = true := by simp [ABGB.Geschaeftsfaehigkeit.minderjaehrig, h]
+    rw [hm]
+    exact ⟨fun _ => h, fun _ => by decide +kernel⟩
+  · have hm : ABGB.Geschaeftsfaehigkeit.minderjaehrig n = false := by simp [ABGB.Geschaeftsfaehigkeit.minderjaehrig, h]
+    rw [hm]
+    have : StVfG.Errichtung.pruefe .tagGleicherBenennung
+        { StVfG.Errichtung.beispiel ⟨2027, 2, 1⟩ with volljaehrig := !false } ≠ .nichtVolljaehrig := by decide +kernel
+    exact ⟨fun h' => absurd h' this, fun h' => absurd h' h⟩
 
 /-- § 2b Abs 2 FMedG: Eizellen für eine dritte Person nur zwischen 18 und 30. -/
 theorem keimzellspende_alter (g e : Datum) :
@@ -1195,6 +1410,14 @@ theorem schulbeihilfe_bis (m : Nat) :
   simp [SchBG.Anspruch.altersgrenzeEingehalten, SchBG.Anspruch.erhoehungHalbmonate, alter]
   omega
 
+/-- § 2 Z 2 SchBG: Mit jeder Erhöhung bleibt die Grenze höchstens fünf Jahre über 35. -/
+theorem schulbeihilfe_hoechstens (a : SchBG.Anspruch.Alter) (h : SchBG.Anspruch.altersgrenzeEingehalten a = true) :
+    a.alterBeginnMonate < 12 * (alter .schulbeihilfe + 5) := by
+  have hm : SchBG.Anspruch.erhoehungHalbmonate a ≤ 120 := by
+    unfold SchBG.Anspruch.erhoehungHalbmonate; split <;> omega
+  simp [SchBG.Anspruch.altersgrenzeEingehalten] at h
+  simp only [alter]; omega
+
 /-- Vorzeiten mit `w10` Wochen in zehn und `w15` in 15 Jahren. -/
 def vorzeiten (w10 w15 alter : Nat) : AlVG.Arbeitslosengeld.Vorzeiten :=
   { wochenGesamt := w15, wochen10Jahre := w10, wochen15Jahre := w15, alter := alter, rehabilitation := false }
@@ -1219,5 +1442,62 @@ theorem eizellenDritter_bis (e : Bool) (g b : Datum) :
 
 /-- § 13 Abs 1 BDG: Beamtinnen und Beamte treten mit 65 in den Ruhestand. -/
 theorem beamteRuhestand_alter : BDG.Ruhestand.gesetzlichesPensionsalter = alter .beamteRuhestand := rfl
+
+/-! ## Helm, Aufsicht, Nachtruhe und weitere Zeilen -/
+
+/-- § 68 Abs 6 StVO: Helm beim Radfahren, im Anhänger und als Mitgeführtes unter 12. -/
+theorem radhelm_bis (n : Nat) (u : Bool) :
+    StVO.Alter.helmPflichtRad n u = true ↔ n < alter .radhelm ∧ u = false := (StVO.Alter.helm_grenzen n u).1
+
+/-- § 68 Abs 6 StVO: Helm auf dem Elektrofahrrad unter 14. -/
+theorem ebikeHelm_bis (n : Nat) (u : Bool) :
+    StVO.Alter.helmPflichtEbike n u = true ↔ n < alter .ebikeHelm ∧ u = false := (StVO.Alter.helm_grenzen n u).2.1
+
+/-- § 68a Abs 7 StVO: Helm auf dem E-Scooter unter 16. -/
+theorem rollerHelm_bis (n : Nat) (u : Bool) :
+    StVO.Alter.helmPflichtRoller n u = true ↔ n < alter .rollerHelm ∧ u = false := (StVO.Alter.helm_grenzen n u).2.2
+
+/-- § 65 Abs 1 und 3, § 68a Abs 4 StVO: Aufsicht führen und ein Kind am Rad mitführen darf, wer 16 ist. -/
+theorem aufsichtRad_ab (n : Nat) :
+    (StVO.Alter.aufsichtGenuegt n = true ↔ alter .aufsichtRad ≤ n) ∧
+    (StVO.Alter.mitfuehrenErlaubt n = true ↔ alter .aufsichtRad ≤ n) := by
+  simp [StVO.Alter.aufsichtGenuegt, StVO.Alter.mitfuehrenErlaubt, alter]
+
+/-- § 17 Abs 1 KJBG: Um 22 Uhr darf außerhalb des Gastgewerbes genau unter 18 nicht gearbeitet werden (Nachtruhe). -/
+theorem nachtruhe_bis (n : Nat) :
+    KJBG.Altersgrenzen.nachtruheVerletzt n false (Grundlagen.Uhrzeit.um 22 0) = true ↔ n < alter .nachtruhe := by
+  simp [KJBG.Altersgrenzen.nachtruhe_gdw, Grundlagen.Uhrzeit.um, alter]
+
+/-- § 2 Abs 1 UVG: Unterhaltsvorschuss hat nur ein minderjähriges Kind (die übrigen Voraussetzungen wie im Beispielkind). -/
+theorem unterhaltsvorschuss_bis (n : Nat) :
+    UVG.Voraussetzungen.anspruchsberechtigt
+      { UVG.Voraussetzungen.beispielKind with minderjaehrig := ABGB.Geschaeftsfaehigkeit.minderjaehrig n } = true ↔
+      n < alter .unterhaltsvorschuss := by
+  by_cases h : n < 18 <;>
+    simp [UVG.Voraussetzungen.anspruchsberechtigt, UVG.Voraussetzungen.beispielKind,
+      ABGB.Geschaeftsfaehigkeit.minderjaehrig, alter, h]
+
+/-- Ein minderjähriges Kind, für das die Eltern eine fremde Staatsangehörigkeit erwerben, ohne dass es selbst zustimmt. -/
+def kindErwerb (n : Nat) : StbG.Verlust.Erwerb :=
+  { willenserklaerung := true, beibehaltungBewilligt := false, vollHandlungsfaehig := false,
+    vertreterWillenserklaerungVorErwerb := true, vertreterSindEltern := true, pflegschaftsgerichtGenehmigt := false,
+    minderjaehrigAb14 := decide (14 ≤ n), selbstZugestimmt := false }
+
+/-- § 27 Abs 3 StbG: Ohne eigene Zustimmung verliert ein Minderjährige(r) die österreichische Staatsbürgerschaft nur unter 14. -/
+theorem staatsbuergerschaft_ab (n : Nat) :
+    StbG.Verlust.verliert (kindErwerb n) = false ↔ alter .staatsbuergerschaft ≤ n := by
+  by_cases h : 14 ≤ n <;> simp [StbG.Verlust.verliert, kindErwerb, alter, h]
+
+/-- § 4 Abs 1 IntG: Ein Deutschkurs steht Asylberechtigten, subsidiär Schutzberechtigten und Vertriebenen genau ab 15 zu
+(Fassung ab 11. 6. 2022, ohne Ausnahme nach § 28). -/
+theorem integrationskurs_ab (p : IntG.Zielgruppen.Person) (st : Datum) (hf : IntG.Zielgruppen.fassungGilt st = true) :
+    IntG.Zielgruppen.deutschkursParagraph4 p st = ja ↔
+      p.gruppe.deutschkursNachParagraph4 = true ∧
+      Datum.vollendetAmAnfang p.geburt st (alter .integrationskurs) = true ∧
+      IntG.Zielgruppen.anwendbar4bis6 p = ja := by
+  simp only [IntG.Zielgruppen.deutschkursParagraph4, hf, ite_true, IntG.Zielgruppen.kursAlter,
+    IntG.Zielgruppen.kursAlterJahre, alter]
+  cases p.gruppe.deutschkursNachParagraph4 <;> cases Datum.vollendetAmAnfang p.geburt st 15 <;>
+    cases IntG.Zielgruppen.anwendbar4bis6 p <;> simp [und, ofBool]
 
 end AustrianLawLean.Altersgrenzen.Uebersicht
