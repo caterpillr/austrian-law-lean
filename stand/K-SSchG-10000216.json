@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/KtnSSchG/Befugnis.lean",
         "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
       ]
     },
@@ -30,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/KtnSSchG/Befugnis.lean",
         "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
       ]
     },
@@ -93,6 +95,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/KtnSSchG/Betrieb.lean",
         "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
       ]
     },
@@ -121,6 +124,119 @@
       "notiz": "Übergangsbestimmungen, Art II Abs 3 der Novelle LGBl Nr 34/2010",
       "dateien": [
         "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40016787",
+      "hash": "sha256:167fbe61c43d29930e87bf7194271f4b575a80d4fe282acd1ecc4d58acd4ef83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40016792",
+      "hash": "sha256:a204a587714c55a90c86271df95d2db47e7d4e38d7ac9a53e529c328029c8602",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Betrieb.lean",
+        "AustrianLawLean/KtnSSchG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40016793",
+      "hash": "sha256:2c5836124117c80d4cffa933df0bcd594742425ef0996faf832751266602f669",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LKT40016795",
+      "hash": "sha256:216bb69f8a41a157befc7fa3a970ebc3299f3306c523b26a51435fffa0c145ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40016796",
+      "hash": "sha256:f19d1ee36c592a8fc7c1d62557641eea6c89e6da8831e78a53485e9aa9d61240",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40016797",
+      "hash": "sha256:5a5a63cc85bdddc986cc57bd3e37266ed12b9565185ff73fb3004b33a1ce4f64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT12004192",
+      "hash": "sha256:3e283249486887ba93d1d2f5a30b2ed44396131d9be75ed77f1a61f5de528c62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40009556",
+      "hash": "sha256:d79e866d83f1fef99db9882a9006616c4c37e88b06496d59916eb1c666461a21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Strafen.lean"
       ]
     }
   ]
