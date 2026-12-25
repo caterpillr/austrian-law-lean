@@ -38,17 +38,33 @@ Ansprüche nach dem KOVG 1957 erheben, stehen bei der Erstantragstellung und dan
 
 Keine: Die Abfrage `KOVG §113j` (VwGH, VfGH, Justiz) ergab am 25. 12. 2026 keinen Rechtssatz.
 
+## Spannungen
+
+### Ob nach einer Erstzuerkennung nach 2017 weitere Leistungen offen bleiben
+**Art:** Materialien
+
+**Wortlaut:** § 113j Abs 1 Z 6 Satz 2: „Nach der Zuerkennung sind die Z 1-5 sinngemäß anzuwenden.“ (`NOR40170125`)
+
+**Materialien:** ErläutRV 527 BlgNR XXV. GP, Zu Art. 1 Z 5: ‚Personen, die erstmals Ansprüche nach dem KOVG 1957 erheben,
+stehen bei der Erstantragstellung und danach sämtliche Leistungen offen.‘
+
+**Modell:** folgt für weitere Anträge dem Wortlaut: `antragMoeglich` mit `schonGeltendGemacht = true` erlaubt nach der
+Zuerkennung nur die Leistungen der Z 5.
+
 ## Befunde
 
 * **Wer schon eine Grundrente hatte, bekommt mit 60 (Frauen 55) keine Erhöhung mehr (`keine_neue_erhoehung`):** Liegt
   der Beginn der Erhöhung nach § 11 Abs 2 nicht vor dem 1. 2. 2017 und war die Grundrente schon davor zuerkannt, tritt
-  sie nie ein. `Rente.erhoeht` allein beschreibt nur die Voraussetzungen des § 11 Abs 2.
+  sie nie ein, auch nicht bei später festgestellter Schwerbeschädigung. `Rente.erhoeht` allein beschreibt nur die
+  Voraussetzungen des § 11 Abs 2.
 * **Wer erstmals später eine Grundrente bekommt, erhält die Erhöhung nach dem Alter bei der Zuerkennung, aber keine
   spätere (`erstzuerkennung_mit_alter`, `erstzuerkennung_dann_eingefroren`; Lesart, gestützt auf die Materialien).**
-* **Nach der Erstzuerkennung bleiben nur Grundrente, Pflege- und Blindenzulage und Diätkostenzuschuss beantragbar
-  (`weitere_antraege`).**
+* **Wer schon Ansprüche geltend gemacht hat, kann nur noch Grundrente, Pflege- und Blindenzulage und
+  Diätkostenzuschuss beantragen (`weitere_antraege`).**
 
-**Annahmen:** (1) Die Grundrente ist vom Ersten eines Monats an zuerkannt (`zuerkanntAb`, Eingabe). (2) Lesart: Eine
+**Annahmen:** (1) Die Grundrente ist erstmals vom Ersten eines Monats an zuerkannt (`zuerkanntAb`, Eingabe). Wer vor einer
+erstmaligen Zuerkennung nach 2017 schon erfolglos Ansprüche geltend gemacht hat, fällt nicht unter Z 6; das prüft
+`gebuehrt` nicht. (2) Lesart: Eine
 Erhöhung, die am Tag der erstmaligen Zuerkennung schon gebührt, ist Teil der Zuerkennung nach § 113j Abs 1 Z 6 und keine
 spätere Erhöhung nach Z 4. (3) Lesart: Wer am 1. 2. 2017 die Erhöhung bereits hatte, behält sie (Z 1, Leistungsbetrag).
 
@@ -62,6 +78,11 @@ spätere Erhöhung nach Z 4. (3) Lesart: Wer am 1. 2. 2017 die Erhöhung bereits
   sagen dazu nichts.
 
 Keine Rechtsauskunft. Siehe README.
+
+@nicht-modelliert 10008166/p11/abs1: Grundrente und Hundertsätze, siehe `KOVG/Rente.lean`.
+@nicht-modelliert 10008166/p11/abs2: Beträge und Voraussetzungen nach Abs 2 stehen in `KOVG/Rente.lean`; hier nur § 113j.
+@nicht-modelliert 10008166/p113j/abs2: Keine Auswirkung auf andere Sozialentschädigungsgesetze.
+@nicht-modelliert 10008166/p115: Inkrafttretensbestimmungen; Abs 16 ist in `zeitpunkt` und `zeitpunktSterbevierteljahr` verwendet.
 -/
 
 -- Modultabelle: §§ 113j, 113k KOVG | `keine_neue_erhoehung`, `erstzuerkennung_dann_eingefroren`, `weitere_antraege`
@@ -97,16 +118,25 @@ Lesart).
 def gebuehrt (beginn zuerkanntAb stichtag : Datum) : Bool :=
   Datum.le beginn stichtag && (Datum.lt beginn zeitpunkt || Datum.le beginn zuerkanntAb)
 
-/-- § 11 Abs 2 mit § 113j Abs 1 Z 4 KOVG: Die Erhöhung nach § 11 Abs 2 gebührt Schwerbeschädigten. -/
-def erhoehtAbs2 (geburt zuerkanntAb stichtag : Datum) (maennlich schwer : Bool) : Bool :=
-  schwer && gebuehrt (erhoehungBeginn geburt maennlich) zuerkanntAb stichtag
+/-- Der spätere von zwei Tagen. -/
+def spaeter (a b : Datum) : Datum := if Datum.le a b then b else a
+
+/-- § 11 Abs 2 mit § 113j Abs 1 Z 4 KOVG: Die Erhöhung nach § 11 Abs 2 gebührt Schwerbeschädigten. `schwerAb` ist der Tag,
+ab dem die Schwerbeschädigung (§ 9 Abs 2) festgestellt ist, `none` ohne sie: Wird jemand erst nach dem 1. 2. 2017
+schwerbeschädigt, ist auch das eine neue Erhöhung einer schon zuerkannten Grundrente. `zuerkanntAb` ist der Tag, ab dem die
+Grundrente **erstmals** zuerkannt ist. -/
+def erhoehtAbs2 (geburt zuerkanntAb stichtag : Datum) (maennlich : Bool) (schwerAb : Option Datum) : Bool :=
+  match schwerAb with
+  | none => false
+  | some a => gebuehrt (spaeter (erhoehungBeginn geburt maennlich) a) zuerkanntAb stichtag
 
 /-- § 11 Abs 3 mit § 113j Abs 1 Z 4 KOVG: Die Altersstufe (65, 70, 75 oder 80), deren Betrag an die Stelle des Betrags
-nach Abs 2 tritt. `none`: keine Stufe nach Abs 3 (es bleibt gegebenenfalls bei Abs 2).
+nach Abs 2 tritt; `schwerAb` wie bei `erhoehtAbs2`. `none`: keine Stufe nach Abs 3 (es bleibt gegebenenfalls bei Abs 2).
 @key 10008166/p11/abs3 -/
-def stufeAbs3 (geburt zuerkanntAb stichtag : Datum) (schwer : Bool) : Option Nat :=
-  if !schwer then none
-  else [80, 75, 70, 65].find? fun j => gebuehrt (beginnNach geburt j) zuerkanntAb stichtag
+def stufeAbs3 (geburt zuerkanntAb stichtag : Datum) (schwerAb : Option Datum) : Option Nat :=
+  match schwerAb with
+  | none => none
+  | some a => [80, 75, 70, 65].find? fun j => gebuehrt (spaeter (beginnNach geburt j) a) zuerkanntAb stichtag
 
 private theorem lt_von_lt_le {a b c : Datum} (h1 : Datum.lt a b = true) (h2 : Datum.le b c = true) :
     Datum.lt a c = true := by
@@ -132,11 +162,14 @@ example : gebuehrt (erhoehungBeginn ⟨1957, 3, 15⟩ true) ⟨2000, 1, 1⟩ ⟨
   keine_neue_erhoehung _ _ _ (by decide) (by decide)
 
 /-- § 113j Abs 1 Z 4, beide Seiten der Grenze: Geburt am 1. 2. 1957 (Beginn 1. 2. 2017) keine Erhöhung mehr, Geburt am
-31. 1. 1957 (Beginn 1. 2. 2017) ebenso keine, Geburt am 1. 1. 1957 (Beginn 1. 1. 2017) weiterhin. -/
+31. 1. 1957 (Beginn 1. 2. 2017) ebenso keine, Geburt am 1. 1. 1957 (Beginn 1. 1. 2017) weiterhin. Wer 1950 geboren ist,
+aber erst ab 2020 schwerbeschädigt, bekommt sie bei einer 2000 zuerkannten Grundrente nicht. -/
 theorem grenze_2017 :
-    erhoehtAbs2 ⟨1957, 2, 1⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true true = false ∧
-    erhoehtAbs2 ⟨1957, 1, 31⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true true = false ∧
-    erhoehtAbs2 ⟨1957, 1, 1⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true true = true := by decide
+    erhoehtAbs2 ⟨1957, 2, 1⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true (some ⟨2000, 1, 1⟩) = false ∧
+    erhoehtAbs2 ⟨1957, 1, 31⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true (some ⟨2000, 1, 1⟩) = false ∧
+    erhoehtAbs2 ⟨1957, 1, 1⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true (some ⟨2000, 1, 1⟩) = true ∧
+    erhoehtAbs2 ⟨1950, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true (some ⟨2020, 1, 1⟩) = false ∧
+    erhoehtAbs2 ⟨1950, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true none = false := by decide
 
 /-- § 113j Abs 1 Z 6 KOVG (Lesart): Wird die Grundrente erstmals zuerkannt, nachdem der Beginn der Erhöhung erreicht ist,
 gebührt die Erhöhung. -/
@@ -153,17 +186,17 @@ example : gebuehrt (erhoehungBeginn ⟨1958, 5, 5⟩ true) ⟨2020, 1, 1⟩ ⟨2
 Abs 2, mit 65 (ab 1. 6. 2023) aber keine Stufe nach Abs 3; wer 1954 geboren ist, hat die Stufe 65 und mit 70
 (ab 1. 6. 2024) nicht die Stufe 70. -/
 theorem erstzuerkennung_dann_eingefroren :
-    erhoehtAbs2 ⟨1958, 5, 5⟩ ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ true true = true ∧
-    stufeAbs3 ⟨1958, 5, 5⟩ ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ true = none ∧
-    stufeAbs3 ⟨1954, 5, 5⟩ ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ true = some 65 := by decide
+    erhoehtAbs2 ⟨1958, 5, 5⟩ ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ true (some ⟨2020, 1, 1⟩) = true ∧
+    stufeAbs3 ⟨1958, 5, 5⟩ ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ (some ⟨2020, 1, 1⟩) = none ∧
+    stufeAbs3 ⟨1954, 5, 5⟩ ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ (some ⟨2020, 1, 1⟩) = some 65 := by decide
 
 /-- § 11 Abs 3 vor dem 1. 2. 2017: Die Stufen folgen dem Alter; ohne Schwerbeschädigung gibt es keine. -/
 theorem stufen_vor_2017 :
-    stufeAbs3 ⟨1936, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2016, 5, 1⟩ true = some 75 ∧
-    stufeAbs3 ⟨1936, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2016, 6, 1⟩ true = some 80 ∧
-    stufeAbs3 ⟨1936, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2016, 6, 1⟩ false = none ∧
-    stufeAbs3 ⟨1946, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2016, 6, 1⟩ true = some 70 ∧
-    stufeAbs3 ⟨1946, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2026, 6, 1⟩ true = some 70 := by decide
+    stufeAbs3 ⟨1936, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2016, 5, 1⟩ (some ⟨2000, 1, 1⟩) = some 75 ∧
+    stufeAbs3 ⟨1936, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2016, 6, 1⟩ (some ⟨2000, 1, 1⟩) = some 80 ∧
+    stufeAbs3 ⟨1936, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2016, 6, 1⟩ none = none ∧
+    stufeAbs3 ⟨1946, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2016, 6, 1⟩ (some ⟨2000, 1, 1⟩) = some 70 ∧
+    stufeAbs3 ⟨1946, 5, 5⟩ ⟨2000, 1, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2000, 1, 1⟩) = some 70 := by decide
 
 /-- § 113j Abs 1 Z 4, jede Altersstufe: Ab dem 1. 2. 2017 ändert sich bei einer davor zuerkannten Grundrente an
 `gebuehrt` nichts mehr: Zwei Stichtage ab diesem Tag ergeben dasselbe. -/

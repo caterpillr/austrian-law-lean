@@ -1,5 +1,5 @@
-import AustrianLawLean.KOVG.Leistungsbetrag
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Schwerstbeschädigtenzulage (§ 11a KOVG 1957)
@@ -12,7 +12,8 @@ Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Die Fassung gilt seit 1. 1. 2008 (§ 115 Abs 11 betrifft Abs 2). Seit 1. 2. 2017 erfolgen keine Erhöhungen der Zulage
 mehr (§ 113j Abs 1 Z 4, `KOVG/Leistungsbetrag.lean`); wer die Zulage schon bezog, hat sie im Leistungsbetrag. Das Modell
-beantwortet die Voraussetzungen und den Hundertsatz nach § 11a; `gebuehrtNeu` sagt, ob sie noch neu zuerkannt werden kann.
+beantwortet die Voraussetzungen und den Hundertsatz nach § 11a für eine Zuerkennung; ob sie noch beantragt werden kann,
+sagt `Leistungsbetrag.antragMoeglich`. Vor dem 1. 1. 2008 gibt `anspruch` `none`.
 
 Zitate:
 * **§ 11a Abs 1 KOVG:** „Erwerbsunfähige Schwerbeschädigte erhalten zur Beschädigtenrente eine Schwerstbeschädigtenzulage,
@@ -33,36 +34,40 @@ Zitate:
 ## Rechtsprechung
 
 VwGH, Abfrage `KOVG §11a` (36 Treffer, 25. 12. 2026): kein Rechtssatz dazu, ob eine Summe knapp unter einer Grenze nach
-Abs 1 Satz 2 mitumfasst ist. Ein Rechtssatz verlangt auch hier, dass eine abgeheilte Dienstbeschädigung ohne Minderung
-außer Betracht bleibt (Eingabe: die Liste enthält nur Dienstbeschädigungen mit ihrem geltenden Hundertsatz).
+Abs 1 Satz 2 mitumfasst ist. VwGH 91/09/0217 (ECLI:AT:VWGH:1993:1991090217.X02) lässt eine abgeheilte Dienstbeschädigung
+ohne Minderung außer Betracht (Eingabe: die Liste enthält nur Dienstbeschädigungen mit ihrem geltenden Hundertsatz). Nach
+VwGH 99/09/0122 (ECLI:AT:VWGH:2002:1999090122.X03) vermittelt ein Anspruch auf Pflegezulage nach § 18 Abs 3 Z 8
+ohne weiteres die Schwerstbeschädigtenzulage nach Abs 5.
 
 ## Befunde
 
-* **Eine Summe von 125 ist offen (`summe_125_offen`):** Abs 1 Satz 2 erklärt § 9 Abs 1 für „entsprechend“ anwendbar, ohne
-  zu sagen, ob das die einzelnen Hundertsätze oder die Summe meint. Für Summen ab fünf unter einer Grenze gibt das Modell
-  `.offen`.
+* **Summen knapp unter einer Grenze sind offen (`summe_125_offen`, `satz_offen`):** Abs 1 Satz 2 erklärt § 9 Abs 1 für
+  „entsprechend“ anwendbar, ohne zu sagen, ob das die einzelnen Hundertsätze oder die Summe meint. Für Summen ab fünf unter
+  einer Grenze der Staffel gibt `anspruch` `.offen` und `satz` `none`, außer die Untergrenze nach Abs 5 entscheidet.
 * **Kleine Beschädigungen zählen nur gemeinsam (`eine_kleine_zaehlt_nicht`, `zwei_kleine_zusammen`).**
 * **Die Zulage für Pflegebedürftige ist eine Untergrenze (`pflege_nie_weniger`):** Abs 5 senkt sie nie.
 
 **Annahmen:** (1) Die Hundertsätze sind nach Abs 3 schon je Gliedmaße oder Organsystem als Einheit eingeschätzt (Eingabe).
 (2) Die Gesamteinschätzung der Beschädigungen unter 20 vH ist Eingabe (`gesamtKlein`). (3) Die Voraussetzung
-„erwerbsunfähig“ ist Eingabe.
+„erwerbsunfähig“ ist Eingabe. (4) Abs 5 verlangt für Empfänger einer Pflege- oder Blindenzulage nur diesen Bezug, nicht die
+Voraussetzungen des Abs 1.
 
 ## Nicht modelliert
 
 * Die Richtsatzverordnung und die Einschätzung selbst; die Höhe in Euro (der Grundrentenbetrag steht in der jährlichen
   Verordnung nach § 63 Abs 4, hier Hundertsätze).
 
+@nicht-modelliert 10008166/p11a/abs3: Einschätzung je Gliedmaße oder Organsystem als Einheit (Richtsatzverordnung § 3); Eingabe.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 11a KOVG | `summe_125_offen`, `zwei_kleine_zusammen`, `pflege_nie_weniger`
+-- Modultabelle: § 11a KOVG, VwGH 99/09/0122 | `summe_125_offen`, `zwei_kleine_zusammen`, `pflege_nie_weniger`
 
 namespace AustrianLawLean.KOVG.Schwerstbeschaedigt
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.KOVG.Leistungsbetrag
 
 /-- § 11a Abs 2 KOVG: Summe der Hundertsätze. Jede Dienstbeschädigung mit mindestens 20 vH zählt; bei zwei oder mehr
 unter 20 vH zählt ihre Gesamteinschätzung `gesamtKlein`, wenn sie 20 vH erreicht; eine einzelne unter 20 vH zählt nie.
@@ -76,15 +81,6 @@ def summe (saetze : List Nat) (gesamtKlein : Nat) : Nat :=
 def satzNachSumme (s : Nat) : Nat :=
   if 280 ≤ s then 80 else if 250 ≤ s then 70 else if 220 ≤ s then 60 else if 190 ≤ s then 50
   else if 160 ≤ s then 40 else if 130 ≤ s then 30 else 0
-
-/-- § 11a Abs 1 KOVG: Erreicht die Summe die Zahl 130? `.offen` für 125 bis 129 (entsprechende Anwendung des § 9 Abs 1
-auf die Summe ist nicht geklärt). Nur für erwerbsunfähige Schwerbeschädigte.
-@key 10008166/p11a/abs1 -/
-def anspruch (erwerbsunfaehig : Bool) (saetze : List Nat) (gesamtKlein : Nat) : Wertung :=
-  if !erwerbsunfaehig then .nein
-  else if 130 ≤ summe saetze gesamtKlein then .ja
-  else if 125 ≤ summe saetze gesamtKlein then .offen
-  else .nein
 
 /-- Die Pflege- und Blindenzulagen, an die § 11a Abs 5 anknüpft: die Stufe und, für Gliedmaßenverluste, die Ziffer des
 § 18 Abs 3. -/
@@ -115,16 +111,39 @@ def satzNachPflege : Pflegebezug → Nat
   | .stufe5 => 70
   | .stufe5erhoeht => 80
 
-/-- § 11a Abs 4 und 5 KOVG: Der Hundertsatz der Zulage für einen erwerbsunfähigen Schwerbeschädigten mit der Summe `s`
-(nach Abs 1 bis 3): der höhere aus Abs 4 und Abs 5. -/
-def satz (s : Nat) (p : Pflegebezug) : Nat := max (satzNachSumme s) (satzNachPflege p)
+/-- § 11a Abs 4 und 5 KOVG: Der Hundertsatz der Zulage mit der Summe `s` (nach Abs 1 bis 3): der höhere aus Abs 4 und 5.
+`none`, wenn das Ergebnis davon abhängt, ob die Summe nach § 9 Abs 1 um fünf hinaufgerechnet wird. -/
+def satz (s : Nat) (p : Pflegebezug) : Option Nat :=
+  if max (satzNachSumme s) (satzNachPflege p) = max (satzNachSumme (s + 5)) (satzNachPflege p)
+  then some (max (satzNachSumme s) (satzNachPflege p)) else none
 
-/-- § 11a Abs 5 KOVG: Ein Bezug nach Abs 5 senkt die Zulage nach Abs 4 nie. -/
-theorem pflege_nie_weniger (s : Nat) (p : Pflegebezug) : satzNachSumme s ≤ satz s p ∧ satzNachPflege p ≤ satz s p :=
-  ⟨Nat.le_max_left _ _, Nat.le_max_right _ _⟩
+/-- § 11a Abs 1 und 5 KOVG: Besteht Anspruch? Empfänger einer Pflege- oder Blindenzulage nach Abs 5 immer; sonst nur
+Erwerbsunfähige ab der Summe 130, `.offen` für 125 bis 129. `none` vor dem 1. 1. 2008 (frühere Fassung).
+@key 10008166/p11a/abs1 -/
+def anspruch (stichtag : Datum) (erwerbsunfaehig : Bool) (saetze : List Nat) (gesamtKlein : Nat) (p : Pflegebezug) :
+    Option Wertung :=
+  if Datum.lt stichtag ⟨2008, 1, 1⟩ then none
+  else some (if 0 < satzNachPflege p then .ja
+    else if !erwerbsunfaehig then .nein
+    else if 130 ≤ summe saetze gesamtKlein then .ja
+    else if 125 ≤ summe saetze gesamtKlein then .offen
+    else .nein)
 
-/-- Stufe III mit kleiner Summe gibt 50 vH, eine Summe von 280 gibt auch mit Z 8 bis 12 80 vH. -/
-example : satz 0 .stufe3 = 50 ∧ satz 280 .ziffer8bis12 = 80 := by decide
+/-- § 11a Abs 5 KOVG: Ist der Satz bestimmt, ist er nie niedriger als die Untergrenze nach Abs 5 und als Abs 4. -/
+theorem pflege_nie_weniger (s : Nat) (p : Pflegebezug) (x : Nat) (h : satz s p = some x) :
+    satzNachSumme s ≤ x ∧ satzNachPflege p ≤ x := by
+  unfold satz at h
+  split at h
+  · cases h; exact ⟨Nat.le_max_left _ _, Nat.le_max_right _ _⟩
+  · cases h
+
+/-- Zu `pflege_nie_weniger`: Stufe III ohne Summe. -/
+example : satzNachSumme 0 ≤ 50 ∧ satzNachPflege .stufe3 ≤ 50 := pflege_nie_weniger 0 .stufe3 50 (by decide)
+
+/-- § 11a: Bei 125 ist der Satz offen, mit Pflegezulage der Stufe III entschieden; 280 gibt 80 vH. -/
+theorem satz_offen :
+    satz 125 .keiner = none ∧ satz 155 .keiner = none ∧ satz 130 .keiner = some 30 ∧ satz 124 .keiner = some 0 ∧
+    satz 125 .stufe3 = some 50 ∧ satz 280 .ziffer8bis12 = some 80 := by decide
 
 /-- § 11a Abs 4 KOVG: Die Grenzen 130, 160, 190, 220, 250 und 280 auf beiden Seiten. -/
 theorem staffel_grenzen :
@@ -144,26 +163,21 @@ example : satzNachSumme 130 ≤ satzNachSumme 250 := staffel_mono 130 250 (by de
 /-- § 11a Abs 2 Satz 1 KOVG: Eine einzelne Beschädigung unter 20 vH bleibt außer Betracht, auch wenn eine
 Gesamteinschätzung eingegeben ist. -/
 theorem eine_kleine_zaehlt_nicht :
-    summe [90, 30, 15] 20 = 120 ∧ anspruch true [90, 30, 15] 20 = .nein := by decide
+    summe [90, 30, 15] 20 = 120 ∧ anspruch ⟨2026, 1, 1⟩ true [90, 30, 15] 20 .keiner = some .nein := by decide
 
 /-- § 11a Abs 2 Satz 2 KOVG: Zwei Beschädigungen unter 20 vH zählen mit ihrer Gesamteinschätzung ab 20 vH; bei 19 nicht. -/
 theorem zwei_kleine_zusammen :
-    summe [90, 20, 15, 10] 20 = 130 ∧ anspruch true [90, 20, 15, 10] 20 = .ja ∧
+    summe [90, 20, 15, 10] 20 = 130 ∧ anspruch ⟨2026, 1, 1⟩ true [90, 20, 15, 10] 20 .keiner = some .ja ∧
     summe [90, 20, 15, 10] 19 = 110 := by decide
 
-/-- § 11a Abs 1 KOVG: 125 ist offen, 124 und 130 sind entschieden; ohne Erwerbsunfähigkeit nie. -/
+/-- § 11a Abs 1 und 5 KOVG: 125 ist offen, 124 und 130 sind entschieden; ohne Erwerbsunfähigkeit nur über Abs 5; vor 2008
+weiß das Modell nichts. -/
 theorem summe_125_offen :
-    anspruch true [100, 25] 0 = .offen ∧ anspruch true [100, 24] 0 = .nein ∧ anspruch true [100, 30] 0 = .ja ∧
-    anspruch false [100, 30] 0 = .nein := by decide
-
-/-- § 113j Abs 1 Z 4 und 6 KOVG: Kann die Zulage am `tag` noch neu zuerkannt oder erhöht werden? Ab dem 1. 2. 2017 nur
-für Personen, die noch nie einen Antrag eingebracht haben (Erstantrag); danach gilt Z 4 (`KOVG/Leistungsbetrag.lean`). -/
-def gebuehrtNeu (schonGeltendGemacht : Bool) (tag : Datum) : Bool :=
-  antragMoeglich .schwerstbeschaedigtenzulage schonGeltendGemacht tag
-
-/-- § 113j: Grenze zum 1. 2. 2017. -/
-theorem neu_grenze :
-    gebuehrtNeu true ⟨2017, 1, 31⟩ = true ∧ gebuehrtNeu true ⟨2017, 2, 1⟩ = false ∧
-    gebuehrtNeu false ⟨2026, 12, 25⟩ = true := by decide
+    anspruch ⟨2026, 1, 1⟩ true [100, 25] 0 .keiner = some .offen ∧
+    anspruch ⟨2026, 1, 1⟩ true [100, 24] 0 .keiner = some .nein ∧
+    anspruch ⟨2026, 1, 1⟩ true [100, 30] 0 .keiner = some .ja ∧
+    anspruch ⟨2026, 1, 1⟩ false [100, 30] 0 .keiner = some .nein ∧
+    anspruch ⟨2026, 1, 1⟩ false [] 0 .stufe3 = some .ja ∧
+    anspruch ⟨2007, 12, 31⟩ true [100, 30] 0 .keiner = none := by decide
 
 end AustrianLawLean.KOVG.Schwerstbeschaedigt

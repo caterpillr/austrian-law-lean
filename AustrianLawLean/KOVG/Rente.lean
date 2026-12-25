@@ -48,8 +48,8 @@ Einschätzung der Minderung, die § 11 voraussetzt, steht in `KOVG/Minderung.lea
   20 Prozent der Grundrente gibt.
 * **Erhöhung nach dem Geburtstag, erst im Folgemonat (`erhoehung_nach_monat`; nur § 11 Abs 2, ohne § 113j):** Die Erhöhung nach § 11 Abs 2 wirkt vom
   Ersten des Monats, der auf die Vollendung des 60. Lebensjahres (Männer) bzw. 55. (Frauen) folgt. Wer am 14. 12. 2026
-  60 wird, bekommt sie erst ab 1. 1. 2027, nicht im Dezember 2026. Wer am 1. 12. 2026 60 wird, hat das Lebensjahr nach
-  der Lesart in Annahme 3 schon am 30. 11. vollendet und bekommt die Erhöhung ab 1. 12. 2026 (`erhoehung_erster_des_monats`).
+  60 wird, erfüllt die Voraussetzungen des Abs 2 erst ab 1. 1. 2027, nicht im Dezember 2026. Wer am 1. 12. 2026 60 wird, hat das Lebensjahr nach
+  der Lesart in Annahme 3 schon am 30. 11. vollendet und bekommt die Voraussetzungen ab 1. 12. 2026 (`erhoehung_erster_des_monats`).
 
 **Annahmen:** (1) Die Grundrente ist der Betrag für erwerbsunfähige Schwerbeschädigte mal dem Hundertsatz; die Beträge
 sind nicht modelliert. (2) Die übrigen Leistungen und § 11 Abs 3 stehen in anderen Modulen.
@@ -136,7 +136,7 @@ theorem erhoehung_nach_monat :
 
 /-- § 11 Abs 2, Lesart der Vollendung mit Ablauf des Vortags: Wer am 1. 12. 1966 geboren ist, hat das 60. Lebensjahr am
 30. 11. 2026 vollendet; die Erhöhung gilt ab 1. 12. 2026, am 30. 11. 2026 noch nicht. Wer am 2. 12. 1966 geboren ist,
-bekommt sie erst ab 1. 1. 2027. -/
+erfüllt sie erst ab 1. 1. 2027. -/
 theorem erhoehung_erster_des_monats :
     erhoeht ⟨1966, 12, 1⟩ ⟨2026, 11, 30⟩ true true = false ∧
     erhoeht ⟨1966, 12, 1⟩ ⟨2026, 12, 1⟩ true true = true ∧

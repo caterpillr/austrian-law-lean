@@ -1,5 +1,6 @@
 import AustrianLawLean.KOVG.Leistungsbetrag
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Pflege-, Blinden- und Blindenführzulage, Kleider- und Wäschepauschale (§§ 18, 19, 20, 20a KOVG 1957)
@@ -12,7 +13,7 @@ Nr. 152/1957, Gesetzesnummer `10008166`: § 18 (`NOR40019698`), § 19 (`NOR12094
 
 Die Beträge ab 1. 1. 2026 stehen in den Anmerkungen des RIS zu §§ 18, 20 und 20a (BGBl. II Nr. 247/2025), die für 2025
 ebendort (BGBl. II Nr. 364/2024). Das Modell gibt Beträge nur für 2025 und 2026 und sonst `none`. Die Beträge gelten für
-eine Zuerkennung oder Neubemessung nach § 113j Abs 1 Z 5 und 8; wer die Zulage schon vor dem 1. 2. 2017 bezog, erhält sie
+eine Zuerkennung oder Neubemessung (§ 113j Abs 1 Z 5, 6 und 8); wer die Zulage schon vor dem 1. 2. 2017 bezog, erhält sie
 als Teil des Leistungsbetrags (`KOVG/Leistungsbetrag.lean`).
 
 Zitate:
@@ -36,8 +37,10 @@ Zitate:
 
 ## Rechtsprechung
 
-VwGH, Abfragen `KOVG §18` (360 Treffer), `KOVG §19` (14 Treffer), 25. 12. 2026: Die Rechtssätze betreffen die
-Hilflosigkeit und die Einstufung im Einzelfall. Kein Rechtssatz zu den Beträgen.
+VwGH 95/09/0120 (ECLI:AT:VWGH:1997:1995090120.X01, ebenso 81/09/0133): § 18 Abs 3 ist eine Spezialnorm; »Bei Vorliegen der
+dort genannten Gesundheitsschädigungen ist damit auch ohne Rücksicht auf die tatsächlichen Auswirkungen in bezug auf eine
+Hilflosigkeit nach § 18 Abs 1 KOVG eine Pflegezulage zuzuerkennen«. Abfragen `KOVG §18` (360 Treffer), `KOVG §19` (14
+Treffer), 25. 12. 2026; die übrigen betreffen die Einstufung im Einzelfall, keiner die Beträge.
 
 ## Befunde
 
@@ -45,27 +48,43 @@ Hilflosigkeit und die Einstufung im Einzelfall. Kein Rechtssatz zu den Beträgen
   geführten Werte (Pflegezulage I bis V, Blindenführzulage, drei Pauschbeträge, Familienzulagenbetrag in
   `KOVG/Zusatzrente.lean`) sind mit § 63 Abs 3 nachrechenbar. Der Faktor 1,027 steht in der Anmerkung zu § 113q.
 * **Dauerndes Krankenlager hebt die Stufe mindestens auf III (`krankenlager_mindestens_III`).**
-* **Erhöhte Stufe V: ein Drittel mehr (`erhoehte_stufe_V`); die Rundung dieses Betrags regelt das Gesetz nicht, das
-  Modell rechnet in Dritteln von Cent.
+* **Die aufgezählten Gliedmaßenverluste brauchen keine geprüfte Hilflosigkeit (`gliedmassen_ohne_hilflosigkeit`,
+  VwGH 95/09/0120).**
+* **Erhöhte Stufe V: ein Drittel mehr (`erhoehte_stufe_V`).** Die Rundung regelt das Gesetz nicht; das Modell rechnet in
+  Dritteln von Cent.
 
 **Annahmen:** (1) Die Hilflosigkeit (Abs 1) und die außergewöhnliche Pflege (Abs 2 Satz 2) sind Wertungen; die
 Einstufung nach Abs 3 ist eine Tatsache (Ziffer 1 bis 12, oder ihr in Funktion gleichgehalten). (2) Liegt eine
 Stufe III wegen Krankenlager vor, ist außergewöhnliche Pflege nach dem Satzbau mitgeregelt: Abs 2 Satz 2 Halbsatz 2 gilt
-ohne die weitere Voraussetzung (Lesart).
+ohne die weitere Voraussetzung (Lesart). (3) Dass § 19 Abs 5 Satz 2 die erhöhte Blindenzulage als Stufe V plus ein Drittel
+meint, folgt dem Wortlaut „um ein Drittel des Betrages der Pflegezulage der Stufe V“; er setzt nicht ausdrücklich die
+Blindenzulage der Stufe V voraus (Lesart).
 
 ## Nicht modelliert
 
 * § 19 Abs 2 und 3: ob jemand blind oder praktisch blind ist (ärztliche Beurteilung, Eingabe).
-* Die Ruhensbestimmungen bei Anstaltspflege (§ 25 und folgende) und die Zahlung an Dritte.
+* § 18 Abs 2 Satz 3 (Stufe V bei zwei Gebrechen, die je für sich Hilflosigkeit verursachen, oder bei besonders schwerem
+  Gesamtleidenszustand).
+* Das Ruhen während einer Heilbehandlung (§ 29) und während einer Freiheitsstrafe (§ 61), die Zahlung an Dritte.
 * Die Beträge vor 2025.
+
+@nicht-modelliert 10008166/p19/abs1: Die Blindenzulage tritt an die Stelle der Pflegezulage; wer blind ist, ist Eingabe.
+@nicht-modelliert 10008166/p19/abs2: Begriff der Blindheit, ärztliche Beurteilung.
+@nicht-modelliert 10008166/p19/abs3: Begriff der praktischen Blindheit, ärztliche Beurteilung.
+@nicht-modelliert 10008166/p63/abs1: Verbindlicherklärung des Anpassungsfaktors durch den Bundesminister.
+@nicht-modelliert 10008166/p63/abs2: Jährliche Vervielfachung; die Rechnung eines Schritts ist `anpassen`, die Ergebnisse stehen als Beträge.
+@nicht-modelliert 10008166/p63/abs4: Verordnungsauftrag.
+@nicht-modelliert 10008166/p63/abs5: Anpassung von Amts wegen.
+@nicht-modelliert 10008166/p63/abs6: Wertausgleich nach § 299a ASVG (Kann-Bestimmung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18 bis 20a KOVG | `krankenlager_mindestens_III`, `erhoehte_stufe_V`, `angaben_2026_aus_2025`
+-- Modultabelle: §§ 18 bis 20a KOVG, VwGH 95/09/0120 | `gliedmassen_ohne_hilflosigkeit`, `krankenlager_mindestens_III`, `erhoehte_stufe_V`, `angaben_2026_aus_2025`
 
 namespace AustrianLawLean.KOVG.Pflegezulage
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 18 Abs 4 KOVG: die fünf Stufen der Pflegezulage. -/
@@ -104,23 +123,41 @@ theorem krankenlager_mindestens_III (s : Stufe) :
     3 ≤ (mitKrankenlager s true).nr ∧ s.nr ≤ (mitKrankenlager s true).nr ∧ mitKrankenlager s false = s := by
   cases s <;> decide
 
-/-- § 18 Abs 1 und 2 KOVG: Gebührt eine Pflegezulage der Stufe `s`? Stufe I braucht Hilflosigkeit, die Stufen II bis V
-zusätzlich außergewöhnliche Pflege und Wartung; bei dauerndem Krankenlager gibt es Stufe III auch ohne diese Wertung
-(Annahme 2).
+/-- § 18 Abs 3 mit Abs 2 KOVG (VwGH 95/09/0120): Stufe für einen aufgezählten Gliedmaßenverlust oder gleichgehaltenen
+Zustand, ohne Prüfung der Hilflosigkeit; bei dauerndem Krankenlager mindestens III. `none`: keine dieser Ziffern, oder
+Stichtag vor dem 1. 1. 2002 (frühere Fassung).
+@key 10008166/p18/abs3 -/
+def pflegeGliedmassen (stichtag : Datum) (ziffer : Nat) (dauerndesKrankenlager : Bool) : Option Stufe :=
+  if Datum.lt stichtag ⟨2002, 1, 1⟩ then none
+  else (stufeGliedmassen ziffer).map (mitKrankenlager · dauerndesKrankenlager)
+
+/-- § 18 Abs 3: beide Oberarme exartikuliert (Z 3) gibt Stufe IV ohne Hilflosigkeitsfrage; vor 2002 keine Auskunft. -/
+theorem gliedmassen_ohne_hilflosigkeit :
+    pflegeGliedmassen ⟨2026, 1, 1⟩ 3 false = some .IV ∧ pflegeGliedmassen ⟨2026, 1, 1⟩ 8 true = some .III ∧
+    pflegeGliedmassen ⟨2001, 12, 31⟩ 3 false = none := by decide
+
+/-- § 18 Abs 1 und 2 KOVG: Gebührt außerhalb der Aufzählung des Abs 3 eine Pflegezulage der Stufe `s`? Stufe I braucht
+Hilflosigkeit, die Stufen II bis V zusätzlich außergewöhnliche Pflege und Wartung; bei dauerndem Krankenlager gibt es
+Stufe III auch ohne diese Wertung (Annahme 2). `none` vor dem 1. 1. 2002.
 @key 10008166/p18/abs1 -/
-def stufeGebuehrt (s : Stufe) (hilflos ungewoehnlichePflege : Wertung) (dauerndesKrankenlager : Bool) : Wertung :=
-  if s = .I then hilflos
-  else if dauerndesKrankenlager && decide (s.nr ≤ 3) then hilflos
-  else hilflos.und ungewoehnlichePflege
+def stufeGebuehrt (stichtag : Datum) (s : Stufe) (hilflos ungewoehnlichePflege : Wertung)
+    (dauerndesKrankenlager : Bool) : Option Wertung :=
+  if Datum.lt stichtag ⟨2002, 1, 1⟩ then none
+  else some (if s = .I then hilflos
+    else if dauerndesKrankenlager && decide (s.nr ≤ 3) then hilflos
+    else hilflos.und ungewoehnlichePflege)
 
 /-- § 18 Abs 1 und 2: Ohne Hilflosigkeit keine Stufe; ohne außergewöhnliche Pflege keine Stufe über I, außer bis III bei
 Krankenlager; offen bleibt offen. -/
 theorem voraussetzungen :
-    (∀ s k, stufeGebuehrt s .nein .ja k = .nein) ∧
-    stufeGebuehrt .I .ja .nein false = .ja ∧ stufeGebuehrt .II .ja .nein false = .nein ∧
-    stufeGebuehrt .III .ja .nein true = .ja ∧ stufeGebuehrt .IV .ja .nein true = .nein ∧
-    stufeGebuehrt .IV .ja .offen false = .offen := by
-  refine ⟨?_, by decide, by decide, by decide, by decide, by decide⟩
+    (∀ s k, stufeGebuehrt ⟨2026, 1, 1⟩ s .nein .ja k = some .nein) ∧
+    stufeGebuehrt ⟨2026, 1, 1⟩ .I .ja .nein false = some .ja ∧
+    stufeGebuehrt ⟨2026, 1, 1⟩ .II .ja .nein false = some .nein ∧
+    stufeGebuehrt ⟨2026, 1, 1⟩ .III .ja .nein true = some .ja ∧
+    stufeGebuehrt ⟨2026, 1, 1⟩ .IV .ja .nein true = some .nein ∧
+    stufeGebuehrt ⟨2026, 1, 1⟩ .IV .ja .offen false = some .offen ∧
+    stufeGebuehrt ⟨2001, 12, 31⟩ .I .ja .ja false = none := by
+  refine ⟨?_, by decide, by decide, by decide, by decide, by decide, by decide⟩
   intro s k; cases s <;> cases k <;> decide
 
 /-! ## Blindenzulage (§ 19) -/
@@ -133,7 +170,8 @@ inductive Sehvermoegen where
 
 /-- § 19 Abs 4 und 5 Satz 1 KOVG: Stufe der Blindenzulage. `zusammenMitGebrechen`: erfordert der Verlust im Zusammenwirken
 mit anderen Gebrechen erhöhte Pflege (Abs 4 Satz 2), `besonders`: besonders erhöhtes Ausmaß (Abs 5 Satz 1). Bei praktisch
-Blinden nennt Abs 4 „Stufe III oder IV“: ohne nähere Angabe `none`.
+Blinden nennt Abs 4 „Stufe III oder IV“: ohne nähere Angabe `none`. Abs 5 nennt nur den „Blinden“; für praktisch Blinde
+wendet das Modell ihn nicht an (Lesart).
 @key 10008166/p19/abs4 -/
 def blindenStufe (s : Sehvermoegen) (zusammenMitGebrechen besonders : Bool) : Option Stufe :=
   match s, besonders, zusammenMitGebrechen with
@@ -154,53 +192,55 @@ theorem blinden_stufen :
 
 /-- § 18 Abs 4 KOVG mit den Anmerkungen des RIS: Pflegezulage je Stufe in Cent. Nur 2025 und 2026.
 @key 10008166/p18/abs4 -/
-def pflegezulageCent (jahr : Nat) (s : Stufe) : Option Nat :=
-  if jahr = 2025 then some (match s with | .I => 100310 | .II => 150370 | .III => 200560 | .IV => 250760 | .V => 300830)
-  else if jahr = 2026 then some (match s with | .I => 103020 | .II => 154430 | .III => 205980 | .IV => 257530 | .V => 308950)
+def pflegezulageCent (stichtag : Datum) (s : Stufe) : Option Nat :=
+  if stichtag.jahr = 2025 then some (match s with | .I => 100310 | .II => 150370 | .III => 200560 | .IV => 250760 | .V => 300830)
+  else if stichtag.jahr = 2026 then some (match s with | .I => 103020 | .II => 154430 | .III => 205980 | .IV => 257530 | .V => 308950)
   else none
 
-/-- § 18 Abs 5 und § 19 Abs 5 Satz 2 KOVG: erhöhte Stufe V in Dritteln von Cent (Betrag plus ein Drittel; das Gesetz sagt
+/-- § 18 Abs 5 und § 19 Abs 5 Satz 2 KOVG : erhöhte Stufe V in Dritteln von Cent (Betrag plus ein Drittel; das Gesetz sagt
 nichts zur Rundung).
-@key 10008166/p18/abs5 -/
-def erhoehteStufeVDrittelcent (jahr : Nat) : Option Nat := (pflegezulageCent jahr .V).map (· * 4)
+@key 10008166/p18/abs5
+@key 10008166/p19/abs5 -/
+def erhoehteStufeVDrittelcent (stichtag : Datum) : Option Nat := (pflegezulageCent stichtag .V).map (· * 4)
 
 /-- § 18 Abs 5 und 4: 2026 sind es 4 × 3 089,50 € in Dritteln, also 4 119,33… €; 2024 weiß das Modell nicht. -/
 theorem erhoehte_stufe_V :
-    erhoehteStufeVDrittelcent 2026 = some (3 * 308950 + 308950) ∧ erhoehteStufeVDrittelcent 2024 = none := by decide
+    erhoehteStufeVDrittelcent ⟨2026, 1, 1⟩ = some (3 * 308950 + 308950) ∧ erhoehteStufeVDrittelcent ⟨2024, 1, 1⟩ = none := by decide
 
 /-- § 20 KOVG: Blindenführzulage in Cent (nur Blinde im Sinn des § 19 Abs 2). `none`: nicht 2025 oder 2026, oder
 praktisch blind (kein Anspruch nach § 20, hier nicht als 0 geführt).
 @key 10008166/p20 -/
-def blindenfuehrzulageCent (jahr : Nat) (s : Sehvermoegen) : Option Nat :=
+def blindenfuehrzulageCent (stichtag : Datum) (s : Sehvermoegen) : Option Nat :=
   match s with
   | .praktischBlind => none
-  | .blind => if jahr = 2025 then some 22390 else if jahr = 2026 then some 22990 else none
+  | .blind => if stichtag.jahr = 2025 then some 22390 else if stichtag.jahr = 2026 then some 22990 else none
 
 /-- § 20: nur Blinde. -/
 theorem fuehrzulage_nur_blinde :
-    blindenfuehrzulageCent 2026 .blind = some 22990 ∧ blindenfuehrzulageCent 2026 .praktischBlind = none := by decide
+    blindenfuehrzulageCent ⟨2026, 1, 1⟩ .blind = some 22990 ∧ blindenfuehrzulageCent ⟨2026, 1, 1⟩ .praktischBlind = none := by decide
 
-/-- § 20a Abs 1 KOVG: die drei Pauschbeträge (Z 1 bis 3) in Cent. -/
-def pauschbetragCent (jahr ziffer : Nat) : Option Nat :=
-  if jahr = 2025 then
+/-- § 20a Abs 1 KOVG: die drei Pauschbeträge (Z 1 bis 3) in Cent.
+@key 10008166/p20a/abs1 -/
+def pauschbetragCent (stichtag : Datum) (ziffer : Nat) : Option Nat :=
+  if stichtag.jahr = 2025 then
     if ziffer = 1 then some 3380 else if ziffer = 2 then some 5380 else if ziffer = 3 then some 8990 else none
-  else if jahr = 2026 then
+  else if stichtag.jahr = 2026 then
     if ziffer = 1 then some 3470 else if ziffer = 2 then some 5530 else if ziffer = 3 then some 9230 else none
   else none
 
 /-- § 20a Abs 2 KOVG: Treffen mehrere Ziffern zu, werden ihre Beträge nebeneinander gewährt (`z1`, `z2`, `z3`: die
 Voraussetzungen, Tatsachen).
 @key 10008166/p20a/abs2 -/
-def pauschaleCent (jahr : Nat) (z1 z2 z3 : Bool) : Option Nat :=
-  match pauschbetragCent jahr 1, pauschbetragCent jahr 2, pauschbetragCent jahr 3 with
+def pauschaleCent (stichtag : Datum) (z1 z2 z3 : Bool) : Option Nat :=
+  match pauschbetragCent stichtag 1, pauschbetragCent stichtag 2, pauschbetragCent stichtag 3 with
   | some a, some b, some c => some ((if z1 then a else 0) + (if z2 then b else 0) + (if z3 then c else 0))
   | _, _, _ => none
 
 /-- § 20a Abs 2: alle drei zusammen 182,30 € im Jahr 2026, einzeln die Ziffern. -/
 theorem pauschale_nebeneinander :
-    pauschaleCent 2026 true true true = some 18230 ∧ pauschaleCent 2026 true false false = some 3470 ∧
-    pauschaleCent 2026 false true false = some 5530 ∧ pauschaleCent 2026 false false true = some 9230 ∧
-    pauschaleCent 2025 true true false = some 8760 ∧ pauschaleCent 2024 true true true = none := by decide
+    pauschaleCent ⟨2026, 1, 1⟩ true true true = some 18230 ∧ pauschaleCent ⟨2026, 1, 1⟩ true false false = some 3470 ∧
+    pauschaleCent ⟨2026, 1, 1⟩ false true false = some 5530 ∧ pauschaleCent ⟨2026, 1, 1⟩ false false true = some 9230 ∧
+    pauschaleCent ⟨2025, 1, 1⟩ true true false = some 8760 ∧ pauschaleCent ⟨2024, 1, 1⟩ true true true = none := by decide
 
 /-! ## Die Anpassung (§ 63 Abs 3) -/
 
@@ -217,7 +257,7 @@ theorem rundung_grenze : anpassen 100 1045 = 100 ∧ anpassen 105 1000 = 110 ∧
 der Rundung des § 63 Abs 3. -/
 theorem angaben_2026_aus_2025 :
     (∀ s ∈ [Stufe.I, .II, .III, .IV, .V],
-      pflegezulageCent 2026 s = (pflegezulageCent 2025 s).map (anpassen · 1027)) ∧
+      pflegezulageCent ⟨2026, 1, 1⟩ s = (pflegezulageCent ⟨2025, 1, 1⟩ s).map (anpassen · 1027)) ∧
     anpassen 22390 1027 = 22990 ∧ anpassen 3380 1027 = 3470 ∧ anpassen 5380 1027 = 5530 ∧
     anpassen 8990 1027 = 9230 ∧ anpassen 6040 1027 = 6200 := by decide
 
