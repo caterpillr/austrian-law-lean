@@ -58,6 +58,8 @@ Studentenheimbetreiber, kein eigener Absatz für gemeinnützige Heime und keine 
 heutige Fassung auf davor geschlossene Verträge für spätere Handlungen anzuwenden ist, sagt das Gesetz nicht; das Modell
 beurteilt nach dem Tag der Handlung (Lesart).
 
+Funktionen ohne `…Am` setzen voraus, dass die beurteilte Handlung ab dem 1. September 2019 liegt.
+
 ## Rechtsprechung
 
 Abgefragt am 25. 12. 2026: `ris.py judikatur "StudHG"` (Justiz 1 Treffer, RS0133964 zu § 12; VwGH, VfGH, LVwG je 0);
@@ -140,7 +142,8 @@ inductive Herkunft where
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 2 Satz 2 und 3: Ist der Betrag bei der Berechnung des Benützungsentgelts einzurechnen? Nur für gemeinnützige Heime
-    angeordnet; für nicht gemeinnützige und für ungewidmete Zuwendungen sagt das Gesetz nichts (`offen`). -/
+    angeordnet (Lesart: Satz 2 folgt auf den Satz über gemeinnützige Heime); für nicht gemeinnützige und für ungewidmete
+    Zuwendungen ergibt das Modell `offen`. -/
 def einzurechnen (gemeinnuetzig : Bool) (h : Herkunft) : Wertung :=
   if !gemeinnuetzig then .offen
   else match h with
@@ -199,7 +202,8 @@ inductive Erhoehungsgrund where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 3 Satz 2: Darf eine Erhöhung des Entgelts während des Studienjahres so vereinbart werden? `mehrbelastung` ist die
+/-- § 13 Abs 3 Satz 2: Wirkt eine Erhöhung des Entgelts während des Studienjahres, weil sie vereinbart ist und so vereinbart
+    werden darf? `mehrbelastung` ist die
     zwischenzeitliche Erhöhung bei dem genannten Posten, soweit sie auf den Heimplatz entfällt (Cent je Zahlungszeitraum). Lesart:
     „zur Abgeltung“ begrenzt den Betrag. -/
 def erhoehungVereinbar (vereinbart : Bool) (grund : Erhoehungsgrund) (erhoehung mehrbelastung : Nat) : Bool :=
@@ -323,7 +327,7 @@ def beherbergungErlaubtNachAbs1 (lehrveranstaltungsfrei : Bool) : Wertung :=
   if lehrveranstaltungsfrei then .ja else .offen
 
 /-- § 10 Abs 2: Ruhen der Hauptpflichten in einem Monat wirkt nur, wenn es im Vertrag vereinbart ist und das Heim in diesem Monat
-    als Beherbergungsbetrieb geführt wird. -/
+    als Beherbergungsbetrieb geführt wird. `beherbergungImMonat` setzt die lehrveranstaltungsfreie Zeit (Abs 1) voraus. -/
 def ruhenDerHauptpflichten (vereinbart beherbergungImMonat : Bool) : Bool := vereinbart && beherbergungImMonat
 
 /-- Ausgewiesen: Ohne Beherbergungsbetrieb ruht nichts. -/
@@ -347,7 +351,7 @@ theorem ueberschuss_beispiele :
 def entgeltFuerDrittbetrieb (gemeinnuetzig dritterFuehrt : Bool) : Bool := gemeinnuetzig && dritterFuehrt
 
 /-- § 10 Abs 5: Pflicht, in der lehrveranstaltungsfreien Zeit einen Heimplatz zur Verfügung zu stellen: für Heimbewohner, die
-    nachweislich auf Grund ihres Studiums am Studienort bleiben müssen. -/
+    nachweislich auf Grund ihres Studiums am Studienort bleiben müssen. Die lehrveranstaltungsfreie Zeit ist vorausgesetzt. -/
 def platzPflicht (heimbewohner : Bool) (nachweislichStudiumsbedingt : Bool) : Bool := heimbewohner && nachweislichStudiumsbedingt
 
 /-- Beide Seiten der beiden Pflichten. -/

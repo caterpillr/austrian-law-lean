@@ -22,7 +22,7 @@ open StudHG.Entgelt in
 theorem frage_erhoehung_einrichtung : erhoehungVereinbar true .anderer 3000 5000 = false := by decide
 
 open StudHG.Entgelt in
-/-- **Frage:** Eine Abgabe, die auf meinen Heimplatz entfällt, steigt um 4 € im Monat. Kann im Vertrag eine Erhöhung um 6 €
+/-- **Frage:** Eine Gebühr, die auf meinen Heimplatz entfällt, steigt um 4 € im Monat. Kann im Vertrag eine Erhöhung um 6 €
     vereinbart werden?
     **Antwort:** Nein, im Modell (Lesart: „zur Abgeltung“ begrenzt den Betrag auf die Mehrbelastung von 4 €); um 4 € schon.
     Vorausgesetzt ist eine Vereinbarung; eine einseitige Erhöhung sieht Satz 2 nicht vor. -/
@@ -39,9 +39,11 @@ theorem frage_kautionszinsen : zustehendeZinsen [⟨1800, false, true⟩] = 1800
 open StudHG.Entgelt in
 /-- **Frage:** Ich habe 700 € Kaution hinterlegt, 12 € Zinsen sind angefallen, und eine berechtigte Forderung beträgt 90 €.
     Wie viel bekomme ich zurück?
-    **Antwort:** Offen bleibt, ob die Forderung berechtigt ist; ist sie es, sind es im Modell 622 € (§ 14 Abs 2 StudHG iVm
-    § 16b Abs 2 MRG, „unverzüglich“). -/
-theorem frage_kaution_rueckgabe : rueckzahlung 70000 [⟨1200, false, false⟩] 9000 = 62200 := by decide
+    **Antwort:** Offen, solange nicht feststeht, ob die Zinsen an die Heimvertretung gehen. Ohne Heimvertretung oder ohne Klausel
+    im Heimstatut sind es im Modell 622 €, mit beidem 610 € (§ 14 Abs 2 StudHG iVm § 16b Abs 2 MRG, „unverzüglich“). -/
+theorem frage_kaution_rueckgabe :
+    rueckzahlung 70000 [⟨1200, false, false⟩] 9000 = 62200 ∧ rueckzahlung 70000 [⟨1200, true, true⟩] 9000 = 61000 := by
+  decide
 
 open StudHG.Statut in
 /-- **Frage:** In meinem Benützungsvertrag steht nichts zu den Kautionszinsen. Fehlt damit eine Pflichtangabe?
@@ -65,9 +67,9 @@ theorem frage_statut_aenderung : aenderungWirksamAb ⟨2026, 9, 1⟩ none = some
 
 open StudHG.Statut in
 /-- **Frage:** Ich beziehe Studienbeihilfe. Habe ich in jedem Studentenheim Vorrang?
-    **Antwort:** Nein. Die Vorzugsregel des § 11 Abs 1 StudHG betrifft bundesgeförderte Heime mit sozialem Förderzweck, und auch
-    dort nur, wenn die Aufnahme dem Widmungszweck entspricht und das Wohnbedürfnis auf der Entfernung beruht. Ohne
-    Sozialzweck ordnet sie keinen Vorrang an (`offen`; andere Regeln können gelten). -/
+    **Antwort:** Offen. Die Vorzugsregel des § 11 Abs 1 StudHG verlangt, dass die Aufnahme dem Widmungszweck entspricht und das
+    Wohnbedürfnis auf der Entfernung beruht. Das Modell liest sie als Regel für bundesgeförderte Heime mit sozialem
+    Förderzweck (Lesart); für andere Heime entscheidet es nichts, ob sie dort auch gilt, sagt es nicht. -/
 theorem frage_vorrang : vorzuziehen true false ⟨true, .ja, .ja⟩ ⟨false, .ja, .ja⟩ = .offen := by decide
 
 open StudHG.Schlichtung in
@@ -85,17 +87,19 @@ theorem frage_schlichtung_kosten : kostenlos .heimbewohner = some true ∧ koste
 open StudHG.Schlichtung in
 /-- **Frage:** Meine Frist zur Klage endet am 30. April 2027, ich habe am 1. März den Schlichter schriftlich ersucht, und die
     Beendigung wurde am 31. März bestätigt. Läuft die Frist länger?
-    **Antwort:** Ja, im Modell (Verfahren gehörig fortgesetzt, § 18 Abs 9 StudHG): Sie endet frühestens am 30. und spätestens
-    am 31. Mai 2027; die Zählweise ordnet das Gesetz nicht an, eine Verschiebung auf einen Werktag ist nicht gerechnet. -/
+    **Antwort:** Ja, im Modell (Anrufung zulässig und Verfahren gehörig fortgesetzt, § 18 Abs 9 StudHG): Sie endet zwischen dem
+    30. und dem 31. Mai 2027. Die Zählweise ordnet das Gesetz nicht an; die obere Grenze rechnet die Verschiebung von einem
+    Wochenende oder Feiertag mit (hier: ein Kalender ohne Feiertag in diesen Tagen). -/
 theorem frage_hemmung :
-    gehemmtesEnde ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ true
+    gehemmtesEnde { karfreitagNotifiziert := .nein } ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ true
       = some (⟨2027, 5, 30⟩, ⟨2027, 5, 31⟩) := by decide +kernel
 
 open StudHG.Entgelt in
 /-- **Frage:** Mein Heim wird im Sommer als Beherbergungsbetrieb geführt. Muss ich in dieser Zeit trotzdem zahlen, wenn nichts
     vereinbart ist?
-    **Antwort:** Ja, im Modell ruhen die Hauptpflichten nicht: Das Ruhen muss nach § 10 Abs 2 StudHG im Benützungsvertrag
-    vereinbart sein. -/
+    **Antwort:** Offen. § 10 Abs 2 StudHG allein lässt nichts ruhen, weil das Ruhen im Benützungsvertrag vereinbart sein muss. Ob
+    die Zahlungspflicht aus einem anderen Grund entfällt (etwa § 1096 ABGB, wenn der Heimplatz selbst nicht benützbar ist, siehe
+    § 14 Abs 3 StudHG), rechnet das Modell nicht. -/
 theorem frage_sommer : ruhenDerHauptpflichten false true = false := by decide
 
 end AustrianLawLean.Fragen.StudentenheimEntgelt
