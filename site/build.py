@@ -1868,7 +1868,7 @@ FRAGEN_GRUPPE = {
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
     "EuropawahlWahltag": 7,  # AustrianLawLean/Fragen/EuropawahlWahltag.lean
     "HeimarbeitTarife": 2,  # AustrianLawLean/Fragen/HeimarbeitTarife.lean
-    "KleingartenAnlagen": 3,  # AustrianLawLean/Fragen/KleingartenAnlagen.lean
+    "KleingartenAufkuendigung": 3, "KleingartenAnlagen": 3,  # AustrianLawLean/Fragen/KleingartenAnlagen.lean
     "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean

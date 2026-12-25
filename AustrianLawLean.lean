@@ -1912,6 +1912,7 @@ import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.KleingartenAnlagen
+import AustrianLawLean.Fragen.KleingartenAufkuendigung
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.KleingartenRueckforderung
@@ -2929,6 +2930,7 @@ import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KKBBG.GruppenAusnahmen
 import AustrianLawLean.KKJHG.JungeErwachsene
+import AustrianLawLean.KlGG.Aufkuendigung
 import AustrianLawLean.KlGG.Aufwendungen
 import AustrianLawLean.KlGG.Begriff
 import AustrianLawLean.KlGG.Einzelpacht

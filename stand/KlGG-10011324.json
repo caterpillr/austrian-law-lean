@@ -68,6 +68,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KlGG/Aufkuendigung.lean",
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
     },
@@ -81,6 +82,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KlGG/Aufkuendigung.lean",
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
     },
@@ -122,6 +124,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KlGG/Aufkuendigung.lean",
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
     },
@@ -150,6 +153,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KlGG/Aufkuendigung.lean",
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
     },
@@ -286,6 +290,19 @@
         "AustrianLawLean/KlGG/Uebertragung.lean",
         "AustrianLawLean/KlGG/Uebergang.lean"
       ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "NOR12161797",
+      "hash": "sha256:f4d23b1f943ddda928dc6c19e66dee5f9fd285b813c4eb4cc1e0622a62a1418a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KlGG/Pachtzins.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -334,6 +351,23 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/WKlG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KlGG/Aufkuendigung.lean",
+        "AustrianLawLean/KlGG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KlGG/Aufkuendigung.lean"
       ]
     }
   ]
