@@ -42,6 +42,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 18, 21, 29 und 32
 ## Zeitlicher Bereich
 
 §§ 18, 21, 29 und 32 gelten unverändert seit 1. September 1993. Die Bestimmungen des UGB, auf die sie verweisen, sind hier in der heutigen Fassung gerechnet.
+Die Sonderregel von 2020 für Bilanzen (§ 3a des Gesellschaftsrechtlichen COVID-19-Gesetzes) nennt die Privatstiftung nicht und verlängert nur das Aufstellen und Vorlegen. Die drei Monate des § 21 blieben gleich.
 
 ## Nicht modelliert
 
@@ -285,6 +286,13 @@ theorem psg_verjaehrung :
     verjaehrtGegenPruefer (kt 2020 3 2) (kt 2025 3 3) = .nein ∧ verjaehrtGegenPruefer (kt 2020 3 2) (kt 2025 3 4) = .ja ∧
     verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2025 3 4) false = .nein ∧ verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2026 3 2) false = .nein ∧
     verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2026 3 3) false = .ja ∧ verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2026 3 3) true = .offen := by
+  decide +kernel
+
+/-- **§ 29 mit § 1489 ABGB:** Endet die Frist gegen den Vorstand am Karfreitag 2026, ist offen, ob eine Klage am Dienstag nach Ostern noch rechtzeitig ist. -/
+theorem psg_verjaehrung_karfreitag :
+    let am : ABGB.VerjaehrungSchadenersatz.Wissen := { tatsaechlich := some ⟨2023, 4, 3⟩ }
+    let f := { schadenSpaetEntdeckt with schaden := am, schaediger := am, ursache := am }
+    verjaehrtGegenAndere f (kt 2026 4 3) false = .nein ∧ verjaehrtGegenAndere f (kt 2026 4 7) false = .offen ∧ verjaehrtGegenAndere f (kt 2026 4 8) false = .ja := by
   decide +kernel
 
 /-- **§ 32:** Zu den Angaben, die jedes eingetragene Unternehmen macht, kommen Zustellanschrift und Vorstand. In der Abwicklung muss auch das auf dem Brief stehen. -/
