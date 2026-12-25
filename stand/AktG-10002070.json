@@ -240,7 +240,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/AktG/VerkehrsunternehmenBauvereinigungen259.lean",
         "AustrianLawLean/GmbHG/Pflichten21.lean"
+      ],
+      "historisch": [
+        "NOR12035606",
+        "NOR40070186"
       ]
     },
     {
@@ -711,9 +716,11 @@
         "AustrianLawLean/AktG/AufsichtsratSitzungen.lean",
         "AustrianLawLean/AktG/AufsichtsratWahl.lean",
         "AustrianLawLean/AktG/Inhaberaktien.lean",
+        "AustrianLawLean/AktG/Inkrafttreten262.lean",
         "AustrianLawLean/AktG/VorstandBezuege.lean",
         "AustrianLawLean/AktG/VorstandPflichten.lean",
-        "AustrianLawLean/AktG/ZugangsportalVorstand.lean"
+        "AustrianLawLean/AktG/ZugangsportalVorstand.lean",
+        "AustrianLawLean/AktG/Zwangsstrafen258.lean"
       ]
     },
     {
@@ -3037,6 +3044,139 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/AktG/BedingteKapitalerhoehung159.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR40109421",
+      "hash": "sha256:892e9eeafadd589a46b4d1d0b9fe5bc5899882d450ccd8bc5afebfa65ba9bb20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/Bestandsschutz266.lean"
+      ],
+      "historisch": [
+        "NOR12038762"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "268",
+      "dokumentnummer": "NOR40109422",
+      "hash": "sha256:f2c20ae71498e02c688811e46fcfd94651426e5362b6feb5bb3a570bc19b43fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/Bestandsschutz266.lean"
+      ],
+      "historisch": [
+        "NOR12027513"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "271",
+      "dokumentnummer": "NOR40109423",
+      "hash": "sha256:9ca302675238c9603b9c78c816b2da180246f4d9111f60005686686d1397728c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/Bestandsschutz266.lean",
+        "AustrianLawLean/AktG/Zwangsstrafen258.lean"
+      ],
+      "historisch": [
+        "NOR12027516"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "273",
+      "dokumentnummer": "NOR12027518",
+      "hash": "sha256:f2d0239a87bf545b84add99bdf536860ecbaaf5408dde4ab9dedf0b7ab6bf420",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/Bestandsschutz266.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40034187",
+      "hash": "sha256:7ea909960808560c480237d0aac7b51922c0f4c2e026a30a51c135e005f8e219",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/Bestandsschutz266.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "Art. 8 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40061661",
+      "hash": "sha256:54bc8d262b1d2502599befe7d75d8bd05610a6fb84e6228c03b006c2c1d2d24f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/Bestandsschutz266.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "259",
+      "dokumentnummer": "NOR40109418",
+      "hash": "sha256:754be1e288d65a80f1ccfccebea618a6078ab29ac865ae196dfacf54d150e30b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/VerkehrsunternehmenBauvereinigungen259.lean"
+      ],
+      "historisch": [
+        "NOR40070185"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40269137",
+      "dateien": [
+        "AustrianLawLean/AktG/VerkehrsunternehmenBauvereinigungen259.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "258",
+      "dokumentnummer": "NOR40216760",
+      "hash": "sha256:0cfaae415540170568334a0196a3222323ac59aa60b27fabed1431d48204c6c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/Zwangsstrafen258.lean"
+      ],
+      "historisch": [
+        "NOR40109417",
+        "NOR40124831",
+        "NOR40162301",
+        "NOR40167758"
       ]
     }
   ],

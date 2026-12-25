@@ -87,7 +87,8 @@ inductive Organ145 where
     Fassung betreffen, wenn die Satzung oder ein Hauptversammlungsbeschluss ihm die Befugnis übertragen hat (RS0115720: keine inhaltlichen
     Änderungen). Andere Organe nicht. Nicht übertragener Aufsichtsrat bis 31. Juli 2010 mit möglicher Fassungsfrage: `none` (§ 262 Abs 17).
     * @key p145/abs1/satz1
-    * @key p145/abs1/satz2 -/
+    * @key p145/abs1/satz2
+    * @key p262/abs17 -/
 def zustaendig145 (tag : Datum) (o : Organ145) (nurFassung : Wertung) (uebertragen : Bool) : Option Ausgang :=
   if decide (o = .aufsichtsrat) && !uebertragen && decide (nurFassung ≠ .nein) && Datum.le tag ⟨2010, 7, 31⟩ then none
   else seit fassung2009 tag (match o with

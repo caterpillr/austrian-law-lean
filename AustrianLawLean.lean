@@ -345,6 +345,7 @@ import AustrianLawLean.AktG.AufsichtsratSitzungen
 import AustrianLawLean.AktG.AufsichtsratVerantwortung
 import AustrianLawLean.AktG.AufsichtsratWahl
 import AustrianLawLean.AktG.BedingteKapitalerhoehung159
+import AustrianLawLean.AktG.Bestandsschutz266
 import AustrianLawLean.AktG.Durchfuehrung155
 import AustrianLawLean.AktG.EigeneAktien65a
 import AustrianLawLean.AktG.EinberufungFristen
@@ -360,6 +361,7 @@ import AustrianLawLean.AktG.GruenderFirma
 import AustrianLawLean.AktG.Gruendungshaftung39
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.AktG.Inhaberaktien
+import AustrianLawLean.AktG.Inkrafttreten262
 import AustrianLawLean.AktG.JahresabschlussFeststellung
 import AustrianLawLean.AktG.Kapitalbindung52
 import AustrianLawLean.AktG.Kapitalerhoehung149
@@ -376,10 +378,12 @@ import AustrianLawLean.AktG.Sonderpruefung130
 import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.AktG.TeilnahmeVertretung
 import AustrianLawLean.AktG.VereinfachteHerabsetzung182
+import AustrianLawLean.AktG.VerkehrsunternehmenBauvereinigungen259
 import AustrianLawLean.AktG.VorstandBezuege
 import AustrianLawLean.AktG.VorstandPflichten
 import AustrianLawLean.AktG.VorstandVertretung
 import AustrianLawLean.AktG.ZugangsportalVorstand
+import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.ALSAG.Befreiungen
