@@ -215,7 +215,8 @@ inductive Abwasserweg where
   | senkgrube
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 5: Welcher Weg ist vorgeschrieben? `none`: die Zumutbarkeit der Kläranlage ist offen. -/
+/-- § 6 Abs 5: Welcher Weg wird mindestens verlangt? (Ist die Kläranlage unzumutbar, genügt die Senkgrube; eine freiwillige
+    Kläranlage bleibt zulässig.) `none`: die Zumutbarkeit der Kläranlage ist offen. -/
 def abwasserweg (kanalAnschlussMoeglich : Bool) (klaeranlageUnzumutbar : Wertung) : Option Abwasserweg :=
   if kanalAnschlussMoeglich then some .kanal
   else match klaeranlageUnzumutbar with

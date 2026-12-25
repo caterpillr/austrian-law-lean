@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, Fassung vom 25. Dezember 2026, CC BY 4.0 (Gesetzesnummer `10000040`). Dokumentnummern: § 1
 `LKT40015697` (seit 1. Juni 2021), § 5a `LKT40014862` (seit 1. August 2020), § 12 `LKT12000221`, § 13 `LKT40006659` (seit 1. Oktober
-2011), § 14 `LKT40014865` (seit 1. August 2020). Frühere Fassung von § 14 (1. Jänner 2016, `LKT40009223`; 1. Oktober 2011,
+2011), § 14 `LKT40014865` (seit 1. August 2020). Frühere Fassung von § 14 (1. Jänner 2014, `LKT40009223`; 1. Oktober 2011,
 `LKT40006660`): Überprüfung alle drei Jahre.
 
 Zitate:
@@ -31,7 +31,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Regeln über Abstellplätze gelten seit 1. August 2020 (LGBl Nr 68/2020), die Fünfjahresfrist der Überprüfung seit demselben Tag;
-vorher drei Jahre (`pruefIntervall`). Vor dem 1. Oktober 2011 sagt das Modell nichts.
+vorher drei Jahre (`pruefIntervall`). `anzeigepflichtig` und `abstellplatzMaengel` sagen für Tage vor dem 1. August 2020 nichts,
+`mindestinhaltVorhanden` und `massnahme` vor dem 1. Oktober 2011 (§ 13 lautete davor anders, § 14 ist davor nicht gelesen).
+`verstoesse` hat keinen Stichtag (heutige Fassung des § 12).
 
 ## Rechtsprechung
 
@@ -54,7 +56,8 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
 **Annahmen (Lesarten):** (1) „in der Regel kurzfristig“ ist als Tatsache eingegeben (Feld `kurzfristig`). (2) Die Überprüfungsfrist
 zählt das Modell in Jahreszahlen (spätestens im Jahr `letzte + 5`, vor Beginn der Hauptsaison); eine am 1. August 2020 noch laufende
 Frist verlängert sich auf fünf Jahre. (3) Die Aufzählung des § 13 Abs 2 steht unter „jedenfalls“: `mindestinhaltVorhanden` prüft nur
-die genannten Mindestpunkte, nicht ob alle „notwendigen“ Bedingungen enthalten sind.
+die genannten Mindestpunkte, nicht ob alle „notwendigen“ Bedingungen enthalten sind. (4) Die gesperrten Flächen (§ 13 Abs 2 Satz 3)
+verlangt das Modell stets; gibt es keine, ist nichts ersichtlich zu machen (Annahme: es gibt solche Flächen).
 
 ## Nicht modelliert
 
@@ -127,13 +130,16 @@ inductive Anforderung where
 def anforderungen : List Anforderung :=
   [.befestigt, .sicher, .keineBelaestigung, .gefahrlosNutzbar, .stromUndWasser, .entsorgung, .aufsicht]
 
-/-- § 5a: Was fehlt? Eingabe ist die Liste der erfüllten Anforderungen. -/
-def abstellplatzMaengel (erfuellt : List Anforderung) : List Anforderung :=
-  anforderungen.filter (fun a => !erfuellt.contains a)
+/-- § 5a: Was fehlt am Tag `stichtag`? Eingabe ist die Liste der erfüllten Anforderungen. `none` vor dem 1. August 2020. -/
+def abstellplatzMaengel (stichtag : Datum) (erfuellt : List Anforderung) : Option (List Anforderung) :=
+  if Datum.lt stichtag ⟨2020, 8, 1⟩ then none
+  else some (anforderungen.filter (fun a => !erfuellt.contains a))
 
 theorem abstellplatz_maengel_beispiele :
-    abstellplatzMaengel anforderungen = [] ∧ abstellplatzMaengel [] = anforderungen ∧
-      abstellplatzMaengel [.befestigt, .sicher, .keineBelaestigung, .gefahrlosNutzbar, .stromUndWasser, .entsorgung] = [.aufsicht] := by
+    abstellplatzMaengel ⟨2026, 6, 1⟩ anforderungen = some [] ∧ abstellplatzMaengel ⟨2020, 8, 1⟩ [] = some anforderungen ∧
+      abstellplatzMaengel ⟨2020, 7, 31⟩ [] = none ∧
+      abstellplatzMaengel ⟨2026, 6, 1⟩ [.befestigt, .sicher, .keineBelaestigung, .gefahrlosNutzbar, .stromUndWasser, .entsorgung] =
+        some [.aufsicht] := by
   decide
 
 /-! ## Pflichten des Inhabers (§ 12) -/
@@ -226,27 +232,30 @@ structure Platzordnung where
   ausgehaendigt : Bool
 
 /-- § 13 Abs 1 bis 3: Ist sie erlassen, angeschlagen oder ausgehändigt und enthält sie alle ausdrücklich genannten Punkte? Das ist
-    notwendig, nicht hinreichend (§ 13 Abs 2: „jedenfalls“). -/
-def mindestinhaltVorhanden (p : Platzordnung) : Bool :=
-  p.erlassen && (p.angeschlagen || p.ausgehaendigt) && pflichtinhalte.all (fun i => p.inhalte.contains i)
+    notwendig, nicht hinreichend (§ 13 Abs 2: „jedenfalls“). `none` vor dem 1. Oktober 2011. -/
+def mindestinhaltVorhanden (stichtag : Datum) (p : Platzordnung) : Option Bool :=
+  if Datum.lt stichtag ⟨2011, 10, 1⟩ then none
+  else some (p.erlassen && (p.angeschlagen || p.ausgehaendigt) && pflichtinhalte.all (fun i => p.inhalte.contains i))
 
 /-- Der Mindestinhalt liegt genau dann vor, wenn die Platzordnung erlassen, auf einem der beiden Wege bekannt gemacht und in den
     genannten Punkten lückenlos ist. -/
-theorem platzordnung_mindestinhalt_gdw (p : Platzordnung) :
-    mindestinhaltVorhanden p = true ↔
+theorem platzordnung_mindestinhalt_gdw (t : Datum) (ht : Datum.lt t ⟨2011, 10, 1⟩ = false) (p : Platzordnung) :
+    mindestinhaltVorhanden t p = some true ↔
       p.erlassen = true ∧ (p.angeschlagen = true ∨ p.ausgehaendigt = true) ∧ ∀ i ∈ pflichtinhalte, i ∈ p.inhalte := by
-  simp [mindestinhaltVorhanden, and_assoc]
+  simp [mindestinhaltVorhanden, ht, and_assoc]
 
 /-- Beispiel: alles drin, nur ausgehändigt. -/
 def musterOrdnung : Platzordnung :=
   { erlassen := true, inhalte := pflichtinhalte, angeschlagen := false, ausgehaendigt := true }
 
 theorem platzordnung_beispiele :
-    mindestinhaltVorhanden musterOrdnung = true ∧ mindestinhaltVorhanden { musterOrdnung with ausgehaendigt := false, angeschlagen := true } = true ∧
-      mindestinhaltVorhanden { musterOrdnung with ausgehaendigt := false } = false ∧
-      mindestinhaltVorhanden { musterOrdnung with erlassen := false } = false ∧
-      mindestinhaltVorhanden { musterOrdnung with inhalte := [.anmeldung, .entgelt, .benuetzung, .laerm, .ruhezeiten, .hoechstzahl,
-        .gesperrteFlaechen, .brandfall] } = false := by
+    mindestinhaltVorhanden ⟨2026, 6, 1⟩ musterOrdnung = some true ∧
+      mindestinhaltVorhanden ⟨2026, 6, 1⟩ { musterOrdnung with ausgehaendigt := false, angeschlagen := true } = some true ∧
+      mindestinhaltVorhanden ⟨2026, 6, 1⟩ { musterOrdnung with ausgehaendigt := false } = some false ∧
+      mindestinhaltVorhanden ⟨2026, 6, 1⟩ { musterOrdnung with erlassen := false } = some false ∧
+      mindestinhaltVorhanden ⟨2026, 6, 1⟩ { musterOrdnung with inhalte := [.anmeldung, .entgelt, .benuetzung, .laerm, .ruhezeiten,
+        .hoechstzahl, .gesperrteFlaechen, .brandfall] } = some false ∧
+      mindestinhaltVorhanden ⟨2011, 9, 30⟩ musterOrdnung = none ∧ mindestinhaltVorhanden ⟨2011, 10, 1⟩ musterOrdnung = some true := by
   decide
 
 /-! ## Überprüfung und Sperre (§ 14) -/
@@ -290,7 +299,7 @@ inductive Massnahme where
 
 /-- Befund einer Überprüfung. -/
 structure Befund where
-  /-- bewilligter Platz. -/
+  /-- wirksam bewilligter Platz (eine nach § 10 Abs 1 unwirksam gewordene Bewilligung zählt nicht). -/
   bewilligt : Bool
   /-- Grund zur Beanstandung. -/
   beanstandung : Bool
@@ -299,32 +308,41 @@ structure Befund where
   /-- früherer Behebungsauftrag nicht oder nicht fristgerecht erfüllt. -/
   auftragVersaeumt : Bool
 
-/-- § 14 Abs 2 (VwGH 93/06/0228 zum Bewilligungserfordernis). Ein gefährdender Mangel ist selbst Grund zur Beanstandung. -/
-def massnahme (b : Befund) : Massnahme :=
-  if !b.bewilligt then .nichtAnwendbar
-  else if b.gefahr then .auftragUndSperre
-  else if b.auftragVersaeumt then (if b.beanstandung then .auftragUndSperre else .sperre)
-  else if b.beanstandung then .auftrag
-  else .keine
+/-- § 14 Abs 2 (VwGH 93/06/0228 zum Bewilligungserfordernis). Ein gefährdender Mangel ist selbst Grund zur Beanstandung.
+    `none` vor dem 1. Oktober 2011. -/
+def massnahme (stichtag : Datum) (b : Befund) : Option Massnahme :=
+  if Datum.lt stichtag ⟨2011, 10, 1⟩ then none
+  else some <|
+    if !b.bewilligt then .nichtAnwendbar
+    else if b.gefahr then .auftragUndSperre
+    else if b.auftragVersaeumt then (if b.beanstandung then .auftragUndSperre else .sperre)
+    else if b.beanstandung then .auftrag
+    else .keine
 
 /-- § 14 Abs 2 Satz 2: Bei Gefahr ist zu sperren. -/
-theorem sperre_bei_gefahr (b : Befund) (hb : b.bewilligt = true) (g : b.gefahr = true) :
-    massnahme b = .auftragUndSperre := by
+theorem sperre_bei_gefahr (t : Datum) (ht : Datum.lt t ⟨2011, 10, 1⟩ = false) (b : Befund) (hb : b.bewilligt = true)
+    (g : b.gefahr = true) : massnahme t b = some .auftragUndSperre := by
   unfold massnahme
-  simp [hb, g]
+  simp [ht, hb, g]
 
-example : massnahme { bewilligt := true, beanstandung := true, gefahr := true, auftragVersaeumt := false } = .auftragUndSperre :=
-  sperre_bei_gefahr _ rfl rfl
+example : massnahme ⟨2026, 6, 1⟩ { bewilligt := true, beanstandung := true, gefahr := true, auftragVersaeumt := false } =
+    some .auftragUndSperre :=
+  sperre_bei_gefahr _ (by decide) _ rfl rfl
 
 theorem konsenslos :
-    massnahme { bewilligt := false, beanstandung := true, gefahr := true, auftragVersaeumt := false } = .nichtAnwendbar := by
+    massnahme ⟨2026, 6, 1⟩ { bewilligt := false, beanstandung := true, gefahr := true, auftragVersaeumt := false } =
+      some .nichtAnwendbar := by
   decide
 
 theorem massnahme_faelle :
-    massnahme { bewilligt := true, beanstandung := true, gefahr := false, auftragVersaeumt := false } = .auftrag ∧
-      massnahme { bewilligt := true, beanstandung := false, gefahr := false, auftragVersaeumt := true } = .sperre ∧
-      massnahme { bewilligt := true, beanstandung := true, gefahr := false, auftragVersaeumt := true } = .auftragUndSperre ∧
-      massnahme { bewilligt := true, beanstandung := false, gefahr := false, auftragVersaeumt := false } = .keine := by
+    massnahme ⟨2026, 6, 1⟩ { bewilligt := true, beanstandung := true, gefahr := false, auftragVersaeumt := false } = some .auftrag ∧
+      massnahme ⟨2026, 6, 1⟩ { bewilligt := true, beanstandung := false, gefahr := false, auftragVersaeumt := true } = some .sperre ∧
+      massnahme ⟨2026, 6, 1⟩ { bewilligt := true, beanstandung := true, gefahr := false, auftragVersaeumt := true } =
+        some .auftragUndSperre ∧
+      massnahme ⟨2026, 6, 1⟩ { bewilligt := true, beanstandung := false, gefahr := false, auftragVersaeumt := false } = some .keine ∧
+      massnahme ⟨2011, 9, 30⟩ { bewilligt := true, beanstandung := true, gefahr := true, auftragVersaeumt := false } = none ∧
+      massnahme ⟨2011, 10, 1⟩ { bewilligt := true, beanstandung := true, gefahr := false, auftragVersaeumt := false } =
+        some .auftrag := by
   decide
 
 end AustrianLawLean.KtnCPG.Betrieb

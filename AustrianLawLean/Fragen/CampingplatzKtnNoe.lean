@@ -17,65 +17,66 @@ namespace AustrianLawLean.Fragen.CampingplatzKtnNoe
 open AustrianLawLean.Grundlagen (Datum)
 
 /-- **Frage:** Sie wollen am 1. Juni 2026 in Niederösterreich mit dem Bau eines Campingplatzes beginnen und zeigen das am 17. April 2026 an. Ist das früh genug?
-    **Antwort:** Ja. Seit 1. Jänner 2026 müssen Sie mindestens sechs Wochen vorher anzeigen. Bis Ende 2025 waren es acht Wochen, da wäre derselbe Abstand zu kurz gewesen. Ob Ihre Unterlagen vollständig sind, ist damit nicht geprüft. -/
+    **Antwort:** Ja. In Niederösterreich müssen Sie seit 1. Jänner 2026 mindestens sechs Wochen vorher anzeigen. Bis Ende 2025 waren es acht Wochen, da wäre derselbe Abstand zu kurz gewesen. -/
 theorem frage_noe_campingplatz_anzeige :
     NOeCPG.Verfahren.anzeigeRechtzeitig ⟨2026, 4, 17⟩ ⟨2026, 6, 1⟩ = .ja ∧
       NOeCPG.Verfahren.anzeigeRechtzeitig ⟨2025, 4, 17⟩ ⟨2025, 6, 1⟩ = .nein := by
   decide +kernel
 
 /-- **Frage:** Ihr Campingplatz in Niederösterreich ist fertig, und Sie haben das angezeigt. Dürfen Sie schon Gäste aufnehmen, bevor die Behörde ihre Feststellung getroffen hat?
-    **Antwort:** Nein. Wer den Platz vorher betreibt, begeht eine Verwaltungsübertretung. -/
+    **Antwort:** Nein. Wer in Niederösterreich den Platz vorher betreibt, begeht eine Verwaltungsübertretung. -/
 theorem frage_noe_betrieb :
     NOeCPG.Verfahren.betriebStrafbar { abgeschlossen := true, angezeigt := true, festgestellt := false } false = .ja := by
   decide
 
-/-- **Frage:** Ihre Bewilligung in Kärnten ist seit 4. März 2025 rechtskräftig. Der Platz ist fertig und entspricht dem Gesetz und der Bewilligung, die Fertigstellung haben Sie noch nicht angezeigt. Dürfen Sie am 1. Juli 2026 aufsperren?
-    **Antwort:** Ja. Die Fertigstellung müssen Sie aber unverzüglich anzeigen, sonst droht Ihnen eine Strafe. Ohne Anzeige verliert die Bewilligung außerdem nach zwei Jahren ihre Wirkung. -/
+/-- **Frage:** Ihre Bewilligung für einen Campingplatz in Kärnten ist seit 4. März 2025 rechtskräftig. Der Platz ist fertig und entspricht dem Gesetz und der Bewilligung, die Fertigstellung haben Sie noch nicht angezeigt. Dürfen Sie am 1. Juli 2026 aufsperren?
+    **Antwort:** Ja, in Kärnten dürfen Sie das. Die Fertigstellung müssen Sie aber unverzüglich anzeigen, sonst droht Ihnen eine Strafe. Zeigen Sie sie nie an, verliert die Bewilligung nach zwei Jahren ihre Wirkung, wenn sie nicht verlängert wird. -/
 theorem frage_ktn_aufsperren :
     KtnCPG.Verfahren.betriebAufnehmbar ⟨2026, 7, 1⟩ true .ja (KtnCPG.Verfahren.anzeigeInFrist ⟨2025, 3, 4⟩ ⟨2026, 7, 1⟩ 0) = .ja ∧
-      KtnCPG.Strafen.strafbar ⟨2026, 7, 1⟩ .fertigstellungNichtAngezeigt = some true := by
+      KtnCPG.Strafen.strafbar ⟨2026, 7, 1⟩ false .fertigstellungNichtAngezeigt = some true ∧
+      KtnCPG.Verfahren.anzeigeInFrist ⟨2025, 3, 4⟩ ⟨2027, 3, 5⟩ 0 = .nein := by
   decide +kernel
 
-/-- **Frage:** Ihre Bewilligung in Kärnten wurde schon zweimal verlängert. Können Sie eine dritte Verlängerung verlangen?
-    **Antwort:** Nein. Möglich sind höchstens zwei Verlängerungen um je zwei Jahre. -/
+/-- **Frage:** Ihre Bewilligung für einen Campingplatz in Kärnten wurde schon zweimal verlängert. Können Sie 2026 eine dritte Verlängerung verlangen?
+    **Antwort:** Nein. In Kärnten sind höchstens zwei Verlängerungen um je zwei Jahre möglich. -/
 theorem frage_ktn_dritte_verlaengerung :
     KtnCPG.Verfahren.verlaengerungsAnspruch ⟨2026, 3, 1⟩ 2 true .nein .ja = .nein := by
   decide
 
-/-- **Frage:** Sie wollen in Kärnten einen Stellplatz für Wohnmobile mit Stromanschluss einrichten, der für zwölf Personen gedacht ist. Müssen Sie ihn anzeigen?
-    **Antwort:** Ja, wenn die Fahrzeuge dort in der Regel nur kurz stehen und die Stellflächen räumlich zusammenhängen. Die Anzeigepflicht beginnt bei mehr als zehn Personen, wenn es neben der Stellfläche noch andere Leistungen gibt. Angenommen ist, dass der Stromanschluss eine solche Leistung ist; ausdrücklich sagt das Gesetz das nicht. -/
+/-- **Frage:** Sie wollen 2026 in Kärnten einen Stellplatz für Wohnmobile für zwölf Personen einrichten. Die Stellflächen hängen räumlich zusammen, die Gäste bleiben meist nur kurz, und Sie bieten neben dem Platz Strom als weitere Leistung an. Müssen Sie ihn anzeigen?
+    **Antwort:** Ja. In Kärnten beginnt die Anzeigepflicht für solche Plätze bei mehr als zehn Personen. Sie müssen die Anzeige vor der Inbetriebnahme erstatten. -/
 theorem frage_ktn_abstellplatz :
     KtnCPG.Betrieb.anzeigepflichtig ⟨2026, 7, 1⟩ KtnCPG.Betrieb.musterFlaeche = some true := by
   decide
 
 /-- **Frage:** Ihr Campingplatz in Kärnten wurde 2021 überprüft. Muss die Behörde schon nach drei Jahren wiederkommen?
-    **Antwort:** Nein. Seit 1. August 2020 genügt eine Überprüfung alle fünf Jahre, hier also spätestens 2026. -/
+    **Antwort:** Nein. In Kärnten genügt seit 1. August 2020 eine Überprüfung alle fünf Jahre. Bei Ihnen ist das spätestens 2026. -/
 theorem frage_ktn_pruefung :
     KtnCPG.Betrieb.pruefIntervall 2021 = some (.bis 2026) := by
   decide
 
-/-- **Frage:** Bei der Überprüfung Ihres bewilligten Campingplatzes in Kärnten wird ein Mangel gefunden, der Gäste gefährden kann. Darf der Platz bis zur Behebung offen bleiben?
-    **Antwort:** Nein. Die Behörde muss ihn sperren, bis der Mangel behoben ist. -/
+/-- **Frage:** Bei der Überprüfung Ihres bewilligten Campingplatzes in Kärnten wird 2026 ein Mangel gefunden, der Gäste gefährden kann. Darf der Platz bis zur Behebung offen bleiben?
+    **Antwort:** Nein. In Kärnten muss die Behörde den Platz sperren, bis der Mangel behoben ist. -/
 theorem frage_ktn_gefahr :
-    KtnCPG.Betrieb.massnahme { bewilligt := true, beanstandung := true, gefahr := true, auftragVersaeumt := false } =
-      .auftragUndSperre := by
+    KtnCPG.Betrieb.massnahme ⟨2026, 6, 1⟩ { bewilligt := true, beanstandung := true, gefahr := true, auftragVersaeumt := false } =
+      some .auftragUndSperre := by
   decide
 
-/-- **Frage:** Sie machen 2026 auf einem Campingplatz in Kärnten ein offenes Holzfeuer, und zwar nicht an einer dafür ausgestatteten Stelle. Kann das bis zu 2.500 Euro kosten?
-    **Antwort:** Ja, so hoch kann die Strafe höchstens sein. Den Betrag im Einzelfall bestimmt die Behörde. -/
+/-- **Frage:** Sie machen 2026 auf einem Campingplatz in Kärnten ein offenes Holzfeuer, und zwar nicht an einer dafür ausgestatteten Stelle. Das Feuer ist keine gerichtlich strafbare Tat. Kann das bis zu 2.500 Euro kosten?
+    **Antwort:** Ja, das ist in Kärnten die Höchststrafe. Den Betrag im Einzelfall bestimmt die Behörde. -/
 theorem frage_ktn_holzfeuer :
-    KtnCPG.Strafen.strafbar ⟨2026, 7, 1⟩ (.holzfeuer false) = some true ∧
+    KtnCPG.Strafen.strafbar ⟨2026, 7, 1⟩ false (.holzfeuer false) = some true ∧
       KtnCPG.Strafen.hoechststrafe ⟨2026, 7, 1⟩ = some 2500 := by
   decide
 
 /-- **Frage:** Sie haben in Niederösterreich einen Campingplatz ohne Anzeige errichtet, und an dieser Stelle ist er unzulässig. Muss Ihnen die Behörde zuerst eine Frist für eine nachträgliche Anzeige geben?
-    **Antwort:** Nein. Sie muss gleich anordnen, dass Sie den früheren Zustand wiederherstellen. -/
+    **Antwort:** Nein. In Niederösterreich muss die Behörde dann gleich anordnen, dass Sie den früheren Zustand wiederherstellen. -/
 theorem frage_noe_schwarzbau :
-    NOeCPG.Strafen.beseitigungZ1 { ohneAnzeige := true, unzulaessig := .ja, fristVersaeumt := false } = .ja := by
+    NOeCPG.Strafen.beseitigungZ1 { anzeige := .keine, unzulaessig := .ja, fristVersaeumt := false } = .ja := by
   decide
 
-/-- **Frage:** Ihr Campingplatz in Niederösterreich hat 24 Standplätze. Reichen zwei Klosette für Männer und eines für Frauen, wenn eines davon behindertengerecht ist?
-    **Antwort:** Offen. Vorgeschrieben sind drei Klosette, und sie müssen je zur Hälfte für Männer und Frauen sein. Wer bei einer ungeraden Zahl das dritte bekommt, sagt das Gesetz nicht. -/
+/-- **Frage:** Ihr Campingplatz in Niederösterreich hat 24 Standplätze, und eines Ihrer Klosette ist behindertengerecht. Reichen zwei Klosette für Männer und eines für Frauen?
+    **Antwort:** Offen. In Niederösterreich sind hier drei Klosette vorgeschrieben, je zur Hälfte für Männer und Frauen. Wer bei drei Klosetten das dritte bekommt, sagt das Gesetz nicht. -/
 theorem frage_noe_klosette :
     NOeCPG.Ausstattung.trennungGenuegt 24 2 1 0 true = .offen := by
   decide

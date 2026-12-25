@@ -426,6 +426,84 @@
       "dateien": [
         "AustrianLawLean/PsychG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40155192",
+      "hash": "sha256:13de223a7a75f6ebf074e8a262295a2d476831634698bcb58f35eb9d338b856d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40155208",
+      "hash": "sha256:09acda6a8a939670a3b0576417665f8575b357c0854ddbe1343882b0453883db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40261874",
+      "hash": "sha256:ec28bfaa5e81aed26033a7798cc1af448c4b2bc798dcfe46684238f6ef26a5ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berufsliste.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40261876",
+      "hash": "sha256:011994d80756383958ac5d68083d22b7427f4c79b58d1a8a606edaf763872d65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berufsliste.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40261896",
+      "hash": "sha256:1ea5248065e626d0ce065fb028c8c93d23fa0768f795a71fb1679270ef09991a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berufsliste.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40261898",
+      "hash": "sha256:1948bb0ab2c4f411f5735e5ab3fe8f2bb5d3de25871ff122ab3b50893d36fae4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berufsliste.lean"
+      ]
     }
   ],
   "judikatur": [

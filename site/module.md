@@ -2423,7 +2423,7 @@
 | [`KtnBuG/Betrieb.lean`](AustrianLawLean/KtnBuG/Betrieb.lean) | §§ 1 bis 6 K-BuG | `aenderung_nach_zwei_wochen`, `zukauf_grenze` |
 | [`KtnCPG/Betrieb.lean`](AustrianLawLean/KtnCPG/Betrieb.lean) | §§ 1 Abs 5 und 6, 5a, 12 bis 14 K-CPG, VwGH 93/06/0228 | `abstellplatz_grenze`, `pflichten_ktncpg`, `platzordnung_mindestinhalt_gdw`, `intervall_faelle`, `sperre_bei_gefahr` |
 | [`KtnCPG/Bewilligung.lean`](AustrianLawLean/KtnCPG/Bewilligung.lean) | §§ 1 Abs 1, 10, 14 Abs 1, 15 Abs 1 K-CPG, VwGH 2011/06/0159 | `bewilligung_grenze`, `bewilligung_monoton`, `dauer_grenzen`, `dauer_hoechstens_sechs`, `strafe_grenze` |
-| [`KtnCPG/Strafen.lean`](AustrianLawLean/KtnCPG/Strafen.lean) | §§ 15, 17 K-CPG, Art II LGBl Nr 68/2020, VwGH 2011/06/0159 | `abstellplatz_stichtag`, `sperre_dreimal`, `polizei`, `altbestand_grenze`, `verjaehrung_ktncpg` |
+| [`KtnCPG/Strafen.lean`](AustrianLawLean/KtnCPG/Strafen.lean) | §§ 15, 17 K-CPG, Art II LGBl Nr 68/2020, VwGH 2011/06/0159 | `abstellplatz_stichtag`, `gericht_geht_vor_ktncpg`, `sperre_dreimal`, `polizei`, `altbestand_grenze`, `verjaehrung_ktncpg` |
 | [`KtnCPG/Verfahren.lean`](AustrianLawLean/KtnCPG/Verfahren.lean) | §§ 2, 3, 6 bis 11 K-CPG, VwGH 89/04/0230 | `standort_steilhang`, `bewilligung_nie_ja`, `frist_feiertag`, `verlaengerung_dritte`, `betrieb_nach_fristablauf` |
 | [`KtnFischG/Fischkarte.lean`](AustrianLawLean/KtnFischG/Fischkarte.lean) | K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefungLitAB`, `aufsichtAbs2Abs2aErfuellt` |
 | [`KtnFLG/Abfindung.lean`](AustrianLawLean/KtnFLG/Abfindung.lean) | §§ 19, 25, 28a, 31, 32 und 35 K-FLG (Abfindung, vorläufige Übernahme, Anträge, Schadenersatz, Pacht) | `umstellung_nur_mit_zustimmung`, `uebernahme_nur_schweigende_ktn` |
@@ -2719,7 +2719,7 @@
 | [`NOeBuG/Betrieb.lean`](AustrianLawLean/NOeBuG/Betrieb.lean) | §§ 3, 4, 5, 10, 11, 13 NÖ BuG | `zukauf_haltbar_grenze`, `standort_erzeugung` |
 | [`NOeCPG/Ausstattung.lean`](AustrianLawLean/NOeCPG/Ausstattung.lean) | §§ 5 bis 9 NÖ CPG | `achter_grenzen`, `achter_knapp`, `wasser_weg_grenze`, `trennung_ungerade`, `pissstand_haelfte`, `abwasser_faelle` |
 | [`NOeCPG/Errichtung.lean`](AustrianLawLean/NOeCPG/Errichtung.lean) | §§ 3 Abs 1, 5 Abs 3, 7 Abs 2, 11 Abs 2 NÖ CPG | `anzeigeRechtzeitig`, `kfzGenuegt`, `mobilheimStromGenuegt`, `strafeImRahmen` |
-| [`NOeCPG/Strafen.lean`](AustrianLawLean/NOeCPG/Strafen.lean) | §§ 10, 11, 12 Abs 1 NÖ CPG | `unzulaessig_reicht`, `einstellung_jahr`, `strafrahmen_noecpg`, `anpassung_frist`, `verjaehrung_noecpg` |
+| [`NOeCPG/Strafen.lean`](AustrianLawLean/NOeCPG/Strafen.lean) | §§ 10, 11, 12 Abs 1 NÖ CPG | `unzulaessig_reicht`, `einstellung_jahr`, `errichtung_anzeige_faelle`, `strafrahmen_noecpg`, `anpassung_frist`, `verjaehrung_noecpg` |
 | [`NOeCPG/Verfahren.lean`](AustrianLawLean/NOeCPG/Verfahren.lean) | §§ 2 bis 4, 12 Abs 3 NÖ CPG | `anzeige_stichtag`, `anzeige_sonntag`, `unterlagen_noecpg`, `betrieb_vor_feststellung` |
 | [`NOeFischG/Fischereirecht.lean`](AustrianLawLean/NOeFischG/Fischereirecht.lean) | §§ 4, 10, 12, 36 NÖ Fischereigesetz 2001 | `aneignung_erlaubt_genau_dann`, `bescheid_nie_strenger`, `nachweis_geht_vor` |
 | [`NOeFischG/Fischerkarte.lean`](AustrianLawLean/NOeFischG/Fischerkarte.lean) | §§ 9, 11, 14, 15, 16 NÖ Fischereigesetz 2001, ABGB § 21 | `karte_ohne_lizenz_genuegt_nicht`, `unmuendige_brauchen_dokumente_lizenz_und_aufsicht`, `gastkarte_30_tage`, `anteile_hoechstens_ganz` |

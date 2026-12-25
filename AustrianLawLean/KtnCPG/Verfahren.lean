@@ -32,7 +32,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 §§ 7, 9, 10 und 11 gelten in der hier gelesenen Fassung seit 1. Oktober 2011 (LGBl Nr 77/2011). Die Funktionen dazu nehmen einen
 Stichtag (beim Betrieb den Tag der Aufnahme) oder die Rechtskraft und sagen für frühere Tage nichts (`none` oder `.offen`,
-`vor_2011`). Die Funktionen zu §§ 2, 3, 6 und 8 haben keinen Stichtag. Art II Abs 2 und 3 LGBl Nr 77/2011 (im RIS-Kopf, § 0) regeln die damals anhängigen
+`vor_2011`). Die Funktionen zu §§ 2, 3, 6 und 8 haben keinen Stichtag (heutige Fassung). Art II Abs 2 und 3 LGBl Nr 77/2011 (im RIS-Kopf, § 0) regeln die damals anhängigen
 Verfahren nach § 11 (`verfahren2011`).
 
 ## Rechtsprechung
@@ -41,7 +41,7 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
 
 * VwGH 89/04/0230, ECLI:AT:VWGH:1990:1989040230.X01: »Nicht nur im Falle der (Neu-) Errichtung, sondern auch im Falle einer Änderung
   eines Campingplatzes ist im Sinne des § 6 Krnt CampingplatzG die Zustimmung des Grundstückseigentümers erforderlich.«
-  (`ansuchenVollstaendig` verlangt ihn unabhängig vom Vorhaben)
+  (Die übrigen Anforderungen des § 6 prüft `ansuchenVollstaendig` nur für die Errichtung.)
 * VwGH 1178/65, ECLI:AT:VWGH:1967:1965001178.X03 (zum Gesetz von 1963): »Die Widmung des Grundstückes als Campingplatz nach dem
   Flächenwidmungsplan ist Voraussetzung für die Bewilligung des Campingplatzes nach dem Campingplatzgesetz 1963 für Kärnten«. § 8
   nennt die Widmung nicht; das Modell führt sie nicht als Voraussetzung, sagt aber nie, die Bewilligung sei zu erteilen
@@ -66,7 +66,8 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
 verschoben wird, ist offen (zwischen rechnerischem Tag und dem spätesten Tag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb). (2) Eine
 Verlängerung nach Ablauf der Frist: Der Text sagt nichts, das Modell antwortet „offen“. (3) Bei Rechtskraft an einem 29. Februar
 rechnet das Ende einer verlängerten Frist entweder von der Rechtskraft oder vom Ende der ersten Frist (28. Februar) weiter; dazwischen
-ist das Ergebnis offen.
+ist das Ergebnis offen. (4) Der Bescheidpunkt ‚gesperrte Flächen‘ (§ 9 Abs 2) wird stets verlangt; gibt es keine solche Fläche, ist
+nichts zu bezeichnen (Annahme: es gibt solche Flächen).
 
 ## Nicht modelliert
 
@@ -172,8 +173,8 @@ structure Ansuchen where
   /-- Zustimmung des Eigentümers ist nachgewiesen. -/
   zustimmung : Bool
 
-/-- § 6: Ist das Ansuchen vollständig belegt? Nach VwGH 89/04/0230 ist die Zustimmung des Eigentümers auch bei einer Änderung nötig;
-    die Funktion unterscheidet darum nicht nach dem Vorhaben. -/
+/-- § 6: Ist das Ansuchen um Bewilligung zur Errichtung vollständig belegt? Für eine Änderung ist nach VwGH 89/04/0230 ebenfalls die
+    Zustimmung des Eigentümers nötig; die übrigen Anforderungen prüft die Funktion dafür nicht. -/
 def ansuchenVollstaendig (a : Ansuchen) : Bool :=
   (a.lageplanMassstab == 500) && decide (2 ≤ a.ausfertigungen) && a.grenzenUndEinrichtungen &&
     (if a.eigentuemer then a.eigentumsnachweis else a.zustimmung)

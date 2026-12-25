@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Verwaltungsstrafen und Übergang (§§ 47, 48 PlG 2013)
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026. BGBl. I Nr. 182/2013 (PlG 2013), Gesetzesnummer 20008552.
-Dokumentnummern: § 47 `NOR40161771`, § 48 `NOR40161772`.
+Dokumentnummern: § 6 `NOR40155192`, § 22 `NOR40155208`, § 47 `NOR40161771`, § 48 `NOR40161772`.
 
 ## Geltungsbeginn
 
@@ -35,13 +35,20 @@ BGBl. Nr. 360/1990, nicht gelesen). Die Fassung ist seither nicht geändert.
   (‚Militärpsychologin‘) steht in § 6 Abs 6. Ob eine unbefugte Führung dieser Bezeichnung strafbar ist, ist im
   Modell `offen` (ein Analogieschluss zu Lasten wäre unzulässig, der Verweisfehler ist nicht zu entscheiden).
 * § 47 Abs 3 Z 3 nennt Vorstrafen wegen unbefugter Ausübung der in § 13 Abs 2 umschriebenen Tätigkeiten; Abs 2
-  stellt aber nur die Tätigkeiten des § 22 Abs 2 unter Strafe. Eine Bestrafung wegen § 13 Abs 2 allein kann nur auf
-  anderer Grundlage (etwa Abs 1) ergangen sein; das Modell zählt die Vorstrafe, wie sie eingegeben wird.
+  stellt aber nur die Tätigkeiten des § 22 Abs 2 unter Strafe. Der Grund: Die Stammfassung (BGBl. I Nr. 182/2013) nannte in
+  § 47 Abs 2 noch „den §§ 13 Abs. 2 und 22 Abs. 2“; BGBl. I Nr. 32/2014 hat die Worte „den §§ 13 Abs. 2 und“ durch „§“ ersetzt,
+  Abs 3 Z 3 aber nicht geändert. Eine Bestrafung wegen § 13 Abs 2 allein kann heute nur auf anderer Grundlage (etwa Abs 1)
+  ergangen sein; das Modell zählt die Vorstrafe, wie sie eingegeben wird.
 
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 im RIS (Justiz zu den §§ 35 und 37, 47 PlG 2013; VwGH, VfGH und Landesverwaltungsgerichte, Suchwort
-‚PlG 2013‘ und ‚PsychologenG 2013‘): zu den hier modellierten Bestimmungen keine Entscheidung, die eine Lesart trägt oder widerlegt.
+‚PlG 2013‘ und ‚PsychologenG 2013‘): zu den Strafbestimmungen keine Entscheidung, die eine Lesart trägt oder widerlegt.
+
+* OGH 19. 5. 2026, 10 ObS 36/26f, `ECLI:AT:OGH0002:2026:010OBS00036.26F.0519.000` (Sozialrechtssache, zu § 22 Abs 2): »Aus diesem
+  Grund können auch Klinische Psychologen keinesfalls von vornherein als ungeeignet für die im Sozialrechtsverfahren zu
+  beantwortenden Fragestellungen angesehen werden.« Der Senat begründet das auch mit den Befunden und Gutachten des § 22 Abs 2
+  Z 2. Über die Strafbestimmung für Unberechtigte sagt die Entscheidung nichts.
 
 ## Befunde
 

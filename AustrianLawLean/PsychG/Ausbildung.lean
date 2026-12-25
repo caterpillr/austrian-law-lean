@@ -33,6 +33,9 @@ Ausbildungen nach neuem Recht.
 * **Anrechnung:** ‚Insgesamt 100 Einheiten‘ ist der Deckel für beide Module zusammen, ‚jeweils ein Drittel‘ ein
   zweiter Deckel je Modul (gemessen an den Mindesteinheiten 220 und 120). Gegenlesart: 100 Einheiten je Modul; dann
   wäre der erste Deckel neben den Dritteln (73 und 40) wirkungslos.
+* **Zehn Jahre (§ 11 Abs 1 und 4):** Die Grenze ‚innerhalb der letzten zehn Jahre‘ gilt im Modell auch bei Wechsel oder
+  Wiedereintritt, denn § 11 Abs 4 nennt nur die Beschränkungen des Abs 2 und 3. Gegenlesart: Abs 4 stellt ‚ausschließlich auf die
+  Gleichwertigkeit‘ ab und lässt damit auch die Zehnjahresgrenze fallen.
 * **Drittel:** Gemessen wird je Modul; die Lesart ‚ein Drittel je einzelnem Inhaltsblock‘ rechnet das Modell nicht.
 * **Fünf Jahre:** Der fünfjährige Rahmen (§ 8 Abs 1) endet an dem durch Zahl entsprechenden Tag
   (§ 902 Abs 2 ABGB, analog) und wird um die Tage der berücksichtigungswürdigen Unterbrechung verlängert; eine

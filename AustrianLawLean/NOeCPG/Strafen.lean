@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.VStG.Verjaehrung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.NOeCPG.Verfahren
 
 /-!
 # NÖ Campingplatzgesetz 1999: Instandhaltung, Beseitigungsauftrag, Verwaltungsübertretungen, Altbestand (§§ 10, 11, 12 Abs 1 NÖ CPG)
@@ -8,7 +9,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, Fassung vom 25. Dezember 2026, CC BY 4.0 (Gesetzesnummer `20000657`). Dokumentnummern:
-§ 10 `LNO40005920`, § 11 `LNO40005921` (beide seit 1. Jänner 2015), § 12 `LNO40082296`.
+§ 10 `LNO40005920`, § 11 `LNO40005921` (beide seit 1. Jänner 2015), § 12 `LNO40082296`; § 22 VStG `NOR40147707`.
 
 Zitate:
 * **§ 10 Abs 1:** „Der Betreiber hat dafür zu sorgen, daß der Campingplatz in einem der Anzeige und den Bestimmungen dieses Gesetzes
@@ -23,11 +24,17 @@ Zitate:
 * **§ 20 VStG (`NOR12063103`):** „Überwiegen die Milderungsgründe die Erschwerungsgründe beträchtlich oder ist der Beschuldigte ein
   Jugendlicher, so kann die Mindeststrafe bis zur Hälfte unterschritten werden.“
 
+* **§ 22 Abs 1 VStG (`NOR40147707`):** „Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat als
+  Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
+  strafbaren Handlung bildet.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§§ 10 und 11 gelten in der gelesenen Fassung seit 1. Jänner 2015; für frühere Taten sagt das Modell nichts. Für die Verjährung gilt
+§§ 10 und 11 gelten in der gelesenen Fassung seit 1. Jänner 2015. `strafbar`, `verjaehrung` und `beseitigungZ2` sagen für frühere
+Tage nichts; `instandhaltungsauftrag`, `beseitigungZ1`, `strafeImRahmen` und die Funktionen zu § 12 haben keinen Stichtag
+(heutige Fassung). Für die Verjährung gilt
 § 31 Abs 1 VStG mit einer Jahresfrist seit 1. Juli 2013. Der Tag des Inkrafttretens des Gesetzes (§ 13: Monatserster nach der
 Kundmachung) ist in den gelesenen Texten nicht genannt und darum eine Eingabe (`anpassungsfristEnde`).
 
@@ -50,7 +57,9 @@ Keine Entscheidung zu §§ 10 bis 12 NÖ CPG gefunden. Abgefragt am 25. Dezember
 (2) Die Entscheidung, ob ein Platz unzulässig ist, ist eine Wertung. (3) Der Betrieb ohne Feststellung ist ein fortgesetztes Verhalten;
 die Verjährung beginnt mit seinem Ende (Eingabe `beendet`). (4) Ob das Ende einer Jahres- oder Zehnjahresfrist an einem freien Tag
 auf den nächsten Werktag rückt, ist offen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb). (5) Ob § 11 Abs 1 Z 2 einen Altbestand ohne
-Feststellung nach § 4 erfasst, sagt der Text nicht: offen.
+Feststellung nach § 4 erfasst, sagt der Text nicht: offen. (6) Eine verspätete Anzeige (§ 3 Abs 1: mindestens sechs, früher acht
+Wochen vorher) erfüllt § 11 Abs 1 Z 1 und § 10 Abs 3 Z 1 vielleicht: Der Text sagt nicht, ob der Platz dann ‚ohne Anzeige‘ errichtet
+ist. Das Modell antwortet `offen`, auch wenn die Rechtzeitigkeit selbst offen ist.
 
 ## Nicht modelliert
 
@@ -58,7 +67,7 @@ Feststellung nach § 4 erfasst, sagt der Text nicht: offen.
 (§ 22 VStG) und Tilgung; § 13 (Außerkrafttreten des Camping- und Jugendlagerplatzgesetzes).
 -/
 
--- Modultabelle: §§ 10, 11, 12 Abs 1 NÖ CPG | `unzulaessig_reicht`, `einstellung_jahr`, `strafrahmen_noecpg`, `anpassung_frist`, `verjaehrung_noecpg`
+-- Modultabelle: §§ 10, 11, 12 Abs 1 NÖ CPG | `unzulaessig_reicht`, `einstellung_jahr`, `errichtung_anzeige_faelle`, `strafrahmen_noecpg`, `anpassung_frist`, `verjaehrung_noecpg`
 
 namespace AustrianLawLean.NOeCPG.Strafen
 
@@ -84,12 +93,47 @@ theorem instandhaltung_faelle :
     instandhaltungsauftrag .nein = .ja ∧ instandhaltungsauftrag .ja = .nein ∧ instandhaltungsauftrag .offen = .offen := by
   decide
 
+/-! ## Stand der Errichtungsanzeige (§ 3) -/
+
+/-- Wie die Errichtung oder Erweiterung angezeigt wurde. -/
+inductive Anzeige where
+  /-- keine Anzeige -/
+  | keine
+  /-- angezeigt, aber nicht sicher rechtzeitig (§ 3 Abs 1) -/
+  | verspaetet
+  /-- rechtzeitig angezeigt -/
+  | rechtzeitig
+  deriving DecidableEq, Repr
+
+/-- Ist die Handlung ‚ohne Anzeige‘ geschehen? Ohne Anzeige `ja`, rechtzeitig `nein`, verspätet `offen` (Annahme (6)). -/
+def ohneAnzeige : Anzeige → Wertung
+  | .keine => .ja
+  | .verspaetet => .offen
+  | .rechtzeitig => .nein
+
+/-- Stand der Anzeige aus den Daten: `anzeige` ist der Tag der Anzeige (`none`: keine), `beginn` der Beginn der Errichtung. Die
+    Rechtzeitigkeit kommt aus `Verfahren.anzeigeRechtzeitig`; ist sie nicht sicher, gilt die Anzeige als verspätet. -/
+def anzeigeStand (anzeige : Option Datum) (beginn : Datum) : Anzeige :=
+  match anzeige with
+  | none => .keine
+  | some a =>
+    match Verfahren.anzeigeRechtzeitig a beginn with
+    | .ja => .rechtzeitig
+    | .nein => .verspaetet
+    | .offen => .verspaetet
+
+theorem anzeige_stand_faelle :
+    anzeigeStand none ⟨2026, 6, 1⟩ = .keine ∧ anzeigeStand (some ⟨2026, 4, 20⟩) ⟨2026, 6, 1⟩ = .rechtzeitig ∧
+      anzeigeStand (some ⟨2026, 4, 21⟩) ⟨2026, 6, 1⟩ = .verspaetet ∧ anzeigeStand (some ⟨2026, 6, 2⟩) ⟨2026, 6, 1⟩ = .verspaetet ∧
+      anzeigeStand (some ⟨2026, 5, 1⟩) ⟨2026, 6, 14⟩ = .verspaetet := by
+  decide +kernel
+
 /-! ## Beseitigungsauftrag (§ 10 Abs 3) -/
 
 /-- § 10 Abs 3 Z 1: ein ohne Anzeige errichteter oder erweiterter Platz. -/
 structure Schwarzbau where
-  /-- ohne Anzeige errichtet oder erweitert. -/
-  ohneAnzeige : Bool
+  /-- wie die Errichtung oder Erweiterung angezeigt wurde. -/
+  anzeige : Anzeige
   /-- der Platz ist unzulässig (lit a). -/
   unzulaessig : Wertung := .offen
   /-- die Behörde hat eine Frist zur Anzeige bestimmt und sie ist ohne Anzeige abgelaufen (lit b). -/
@@ -97,34 +141,37 @@ structure Schwarzbau where
 
 /-- § 10 Abs 3 Z 1: Ist die Herstellung des früheren Zustandes anzuordnen? -/
 def beseitigungZ1 (s : Schwarzbau) : Wertung :=
-  (Wertung.ofBool s.ohneAnzeige).und (s.unzulaessig.oder (Wertung.ofBool s.fristVersaeumt))
+  (ohneAnzeige s.anzeige).und (s.unzulaessig.oder (Wertung.ofBool s.fristVersaeumt))
 
 /-- Lit a genügt allein. -/
-theorem unzulaessig_reicht (s : Schwarzbau) (h : s.ohneAnzeige = true) (u : s.unzulaessig = .ja) :
+theorem unzulaessig_reicht (s : Schwarzbau) (h : s.anzeige = .keine) (u : s.unzulaessig = .ja) :
     beseitigungZ1 s = .ja := by
-  unfold beseitigungZ1
+  unfold beseitigungZ1 ohneAnzeige
   rw [h, u]
   cases s.fristVersaeumt <;> decide
 
-example : beseitigungZ1 { ohneAnzeige := true, unzulaessig := .ja, fristVersaeumt := false } = .ja :=
+example : beseitigungZ1 { anzeige := .keine, unzulaessig := .ja, fristVersaeumt := false } = .ja :=
   unzulaessig_reicht _ rfl rfl
 
 theorem z1_faelle :
-    beseitigungZ1 { ohneAnzeige := true, unzulaessig := .nein, fristVersaeumt := true } = .ja ∧
-      beseitigungZ1 { ohneAnzeige := true, unzulaessig := .nein, fristVersaeumt := false } = .nein ∧
-      beseitigungZ1 { ohneAnzeige := true, fristVersaeumt := false } = .offen ∧
-      beseitigungZ1 { ohneAnzeige := false, unzulaessig := .ja, fristVersaeumt := true } = .nein := by
+    beseitigungZ1 { anzeige := .keine, unzulaessig := .nein, fristVersaeumt := true } = .ja ∧
+      beseitigungZ1 { anzeige := .keine, unzulaessig := .nein, fristVersaeumt := false } = .nein ∧
+      beseitigungZ1 { anzeige := .keine, fristVersaeumt := false } = .offen ∧
+      beseitigungZ1 { anzeige := .rechtzeitig, unzulaessig := .ja, fristVersaeumt := true } = .nein ∧
+      beseitigungZ1 { anzeige := .verspaetet, unzulaessig := .ja, fristVersaeumt := false } = .offen := by
   decide
 
 /-- § 10 Abs 3 Z 2: Ist nach dauernder Einstellung des Betriebs die Herstellung anzuordnen? Erst nach Ablauf eines Jahres ab der
-    Einstellung, wenn der Betreiber sie nicht ausgeführt hat. -/
+    Einstellung, wenn der Betreiber sie nicht ausgeführt hat. Vor dem 1. Jänner 2015 (`stichtag`) `offen`. -/
 def beseitigungZ2 (einstellung stichtag : Datum) (hergestellt : Bool) : Wertung :=
-  (Wertung.ofBool (!hergestellt)).und (fristVorbei (Datum.plusJahre einstellung 1) stichtag)
+  if Datum.lt stichtag ⟨2015, 1, 1⟩ then .offen
+  else (Wertung.ofBool (!hergestellt)).und (fristVorbei (Datum.plusJahre einstellung 1) stichtag)
 
 theorem einstellung_jahr :
     beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2027, 3, 4⟩ false = .nein ∧ beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2027, 3, 5⟩ false = .ja ∧
       beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2028, 1, 1⟩ true = .nein ∧ beseitigungZ2 ⟨2026, 3, 6⟩ ⟨2027, 3, 7⟩ false = .offen ∧
-      beseitigungZ2 ⟨2026, 3, 6⟩ ⟨2027, 3, 9⟩ false = .ja := by
+      beseitigungZ2 ⟨2026, 3, 6⟩ ⟨2027, 3, 9⟩ false = .ja ∧ beseitigungZ2 ⟨2000, 3, 4⟩ ⟨2014, 12, 31⟩ false = .offen ∧
+      beseitigungZ2 ⟨2000, 3, 4⟩ ⟨2015, 1, 1⟩ false = .ja := by
   decide +kernel
 
 /-! ## Verwaltungsübertretungen (§ 11) -/
@@ -132,7 +179,7 @@ theorem einstellung_jahr :
 /-- § 11 Abs 1 Z 1 bis 4. -/
 inductive Tat where
   /-- Z 1: ohne Anzeige oder trotz Untersagung errichtet oder erweitert (§ 3) -/
-  | errichtetOhneAnzeige (angezeigt untersagt : Bool)
+  | errichtetOhneAnzeige (anzeige : Anzeige) (untersagt : Bool)
   /-- Z 2: vor Feststellung nach § 4 betrieben (`altbestand`: aus der Zeit vor dem Gesetz, ohne je eine solche Feststellung) -/
   | betriebVorFeststellung (altbestand : Bool)
   /-- Z 3: Auftrag nach § 10 Abs 2 oder 3 nicht befolgt -/
@@ -141,22 +188,39 @@ inductive Tat where
   | zutrittOderAuskunftVerweigert
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 1: Ist die Handlung am Tattag strafbar? `none` vor dem 1. Jänner 2015. -/
-def strafbar (tattag : Datum) (t : Tat) : Option Wertung :=
+/-- § 11 Abs 1: Ist die Handlung am Tattag strafbar? `none` vor dem 1. Jänner 2015. Bildet die Tat eine gerichtlich strafbare
+    Handlung (`gerichtlichStrafbar`), ist sie nicht als Verwaltungsübertretung strafbar (§ 22 Abs 1 VStG). -/
+def strafbar (tattag : Datum) (gerichtlichStrafbar : Bool) (t : Tat) : Option Wertung :=
   if Datum.lt tattag ⟨2015, 1, 1⟩ then none
+  else if gerichtlichStrafbar then some .nein
   else some <| match t with
-    | .errichtetOhneAnzeige a u => Wertung.ofBool (!a || u)
+    | .errichtetOhneAnzeige a u => (Wertung.ofBool u).oder (ohneAnzeige a)
     | .betriebVorFeststellung alt => if alt then .offen else .ja
     | _ => .ja
 
+/-- § 11 Abs 1 Z 1 aus den Daten: Errichtung ab dem Tag `beginn` (zugleich Tattag), Anzeige am Tag `anzeige` (`none`: keine). -/
+def errichtungStrafbar (beginn : Datum) (anzeige : Option Datum) (untersagt gerichtlichStrafbar : Bool) : Option Wertung :=
+  strafbar beginn gerichtlichStrafbar (.errichtetOhneAnzeige (anzeigeStand anzeige beginn) untersagt)
+
+theorem errichtung_anzeige_faelle :
+    errichtungStrafbar ⟨2026, 6, 1⟩ none false false = some .ja ∧
+      errichtungStrafbar ⟨2026, 6, 1⟩ (some ⟨2026, 4, 20⟩) false false = some .nein ∧
+      errichtungStrafbar ⟨2026, 6, 1⟩ (some ⟨2026, 4, 21⟩) false false = some .offen ∧
+      errichtungStrafbar ⟨2026, 6, 1⟩ (some ⟨2026, 4, 21⟩) true false = some .ja ∧
+      errichtungStrafbar ⟨2026, 6, 1⟩ none false true = some .nein := by
+  decide +kernel
+
 theorem tat_faelle :
-    strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige false false) = some .ja ∧
-      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige true true) = some .ja ∧
-      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige true false) = some .nein ∧
-      strafbar ⟨2026, 7, 1⟩ (.betriebVorFeststellung false) = some .ja ∧
-      strafbar ⟨2026, 7, 1⟩ (.betriebVorFeststellung true) = some .offen ∧
-      strafbar ⟨2026, 7, 1⟩ .auftragNichtBefolgt = some .ja ∧ strafbar ⟨2026, 7, 1⟩ .zutrittOderAuskunftVerweigert = some .ja ∧
-      strafbar ⟨2014, 12, 31⟩ .auftragNichtBefolgt = none ∧ strafbar ⟨2015, 1, 1⟩ .auftragNichtBefolgt = some .ja := by
+    strafbar ⟨2026, 7, 1⟩ false (.errichtetOhneAnzeige .keine false) = some .ja ∧
+      strafbar ⟨2026, 7, 1⟩ false (.errichtetOhneAnzeige .rechtzeitig true) = some .ja ∧
+      strafbar ⟨2026, 7, 1⟩ false (.errichtetOhneAnzeige .rechtzeitig false) = some .nein ∧
+      strafbar ⟨2026, 7, 1⟩ false (.errichtetOhneAnzeige .verspaetet false) = some .offen ∧
+      strafbar ⟨2026, 7, 1⟩ false (.betriebVorFeststellung false) = some .ja ∧
+      strafbar ⟨2026, 7, 1⟩ false (.betriebVorFeststellung true) = some .offen ∧
+      strafbar ⟨2026, 7, 1⟩ false .auftragNichtBefolgt = some .ja ∧
+      strafbar ⟨2026, 7, 1⟩ false .zutrittOderAuskunftVerweigert = some .ja ∧
+      strafbar ⟨2026, 7, 1⟩ true .auftragNichtBefolgt = some .nein ∧
+      strafbar ⟨2014, 12, 31⟩ false .auftragNichtBefolgt = none ∧ strafbar ⟨2015, 1, 1⟩ false .auftragNichtBefolgt = some .ja := by
   decide
 
 /-- § 11 Abs 2 mit § 20 VStG: Liegt die Strafe im Rahmen? 220 bis 7.300 Euro, Ersatzfreiheitsstrafe bis zu zwei Wochen (in Tagen);

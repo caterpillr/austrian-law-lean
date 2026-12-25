@@ -9,11 +9,18 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, Fassung vom 25. Dezember 2026, CC BY 4.0 (Gesetzesnummer `10000040`). Dokumentnummern: § 15
 `LKT40014866` (seit 1. August 2020), § 17 `LKT40014867`, Art II LGBl Nr 68/2020 in Anl 1 `LKT40015698`. Frühere Fassungen von § 15:
-`LKT40006661` (1. Oktober 2011) und `LKT40009224` (1. Jänner 2016): Strafrahmen ebenfalls bis 2.500 Euro, lit a ohne Abstellplätze.
+`LKT40006661` (1. Oktober 2011 bis 31. Dezember 2013) und `LKT40009224` (1. Jänner 2014 bis 31. Juli 2020): Strafrahmen ebenfalls
+bis 2.500 Euro, lit a ohne Abstellplätze. Die erste enthält im Schlussteil den Vorbehalt gerichtlich strafbarer Handlungen, die
+zweite und die heutige nicht; dafür gilt § 22 Abs 1 VStG (`NOR40147707`, seit 1. März 2013).
 
 Zitate:
 * **§ 15 Abs 1 (Schluss):** „begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis
   2.500 Euro zu bestrafen.“
+* **§ 15 Abs 1 in der Fassung `LKT40006661`:** „sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte
+  fallenden strafbaren Handlung bildet“
+* **§ 22 Abs 1 VStG (`NOR40147707`):** „Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat als
+  Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
+  strafbaren Handlung bildet.“
 * **§ 15 Abs 2 Satz 1:** „Ohne Bewilligung gemäß § 1 Abs. 1 betriebene Campingplätze oder ohne Anzeige gemäß § 1 Abs. 5 betriebene
   Abstellplätze für motorisierte mobile Unterkünfte sind von der Bezirksverwaltungsbehörde zu sperren.“
 * **§ 15 Abs 2 Satz 2:** „Der Campingplatz ist ferner bis zur Behebung der Anstände zu sperren, wenn der Inhaber der Bewilligung oder
@@ -28,7 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 15 in der heutigen Fassung gilt seit 1. August 2020; das Modell kennt auch die Fassungen ab 1. Oktober 2011 (ohne Abstellplätze).
-Für frühere Taten sagt es nichts. Für die Verjährung gilt § 31 Abs 1 VStG mit einer Jahresfrist seit 1. Juli 2013; für frühere Taten
+`strafbar`, `hoechststrafe`, `sperreOhneErlaubnis` und `polizeiAhndung` sagen für frühere Tage nichts. `sperreWegenWiederholung`
+hat keinen Stichtag (heutige Fassung; § 15 Abs 2 Satz 2 lautet seit 2011 gleich). Für die Verjährung gilt § 31 Abs 1 VStG mit einer Jahresfrist seit 1. Juli 2013; für frühere Taten
 rechnet das Modell sie nicht.
 
 ## Rechtsprechung
@@ -56,12 +64,12 @@ Tag“, abgeleitet aus dem Fassungsdatum der §§ 5a und 15); ob sie auf den nä
 
 ## Nicht modelliert
 
-§ 17 Abs 1 lit a und b (Vorbeugungsmaßnahmen, Maßnahmen für das Verfahren) und Abs 2 (Hilfeleistung auf Ersuchen) sind nur als
-„mitwirkungspflichtig“ geführt; die Strafbemessung (§ 19 VStG), Ersatzfreiheitsstrafe (§ 16 VStG), Kumulation (§ 22 VStG) und
+§ 17 Abs 1 lit a und b (Vorbeugungsmaßnahmen, Maßnahmen für das Verfahren) sind nur als Mitwirkung geführt; § 17 Abs 2
+(Hilfeleistung auf Ersuchen) ist nicht modelliert; die Strafbemessung (§ 19 VStG), Ersatzfreiheitsstrafe (§ 16 VStG), Kumulation (§ 22 VStG) und
 Tilgung; die Übergangsregeln des Art VI LGBl Nr 48/2021 (anhängige Verfahren am 1. Juni 2021, Berufungen).
 -/
 
--- Modultabelle: §§ 15, 17 K-CPG, Art II LGBl Nr 68/2020, VwGH 2011/06/0159 | `abstellplatz_stichtag`, `sperre_dreimal`, `polizei`, `altbestand_grenze`, `verjaehrung_ktncpg`
+-- Modultabelle: §§ 15, 17 K-CPG, Art II LGBl Nr 68/2020, VwGH 2011/06/0159 | `abstellplatz_stichtag`, `gericht_geht_vor_ktncpg`, `sperre_dreimal`, `polizei`, `altbestand_grenze`, `verjaehrung_ktncpg`
 
 namespace AustrianLawLean.KtnCPG.Strafen
 
@@ -92,10 +100,13 @@ inductive Tat where
   | holzfeuer (inAusgestatteterAnlage : Bool)
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 1: Ist die Handlung am Tattag strafbar? `none` vor dem 1. Oktober 2011. -/
-def strafbar (tattag : Datum) : Tat → Option Bool
+/-- § 15 Abs 1: Ist die Handlung am Tattag strafbar? `none` vor dem 1. Oktober 2011. Bildet die Tat eine gerichtlich strafbare
+    Handlung (`gerichtlichStrafbar`), ist sie keine Verwaltungsübertretung: bis 2013 nach § 15 K-CPG selbst, seit 1. März 2013
+    nach § 22 Abs 1 VStG. -/
+def strafbar (tattag : Datum) (gerichtlichStrafbar : Bool) : Tat → Option Bool
   | t =>
     if Datum.lt tattag ⟨2011, 10, 1⟩ then none
+    else if gerichtlichStrafbar then some false
     else some <| match t with
       | .abstellplatzOhneAnzeige => !Datum.lt tattag ⟨2020, 8, 1⟩
       | .ueberHoechstzahl g h => decide (h < g)
@@ -104,20 +115,27 @@ def strafbar (tattag : Datum) : Tat → Option Bool
       | _ => true
 
 theorem abstellplatz_stichtag :
-    strafbar ⟨2020, 7, 31⟩ .abstellplatzOhneAnzeige = some false ∧
-      strafbar ⟨2020, 8, 1⟩ .abstellplatzOhneAnzeige = some true ∧
-      strafbar ⟨2011, 9, 30⟩ (.errichtetOhneBewilligung 20) = none ∧
-      strafbar ⟨2011, 10, 1⟩ (.errichtetOhneBewilligung 20) = some true := by
+    strafbar ⟨2020, 7, 31⟩ false .abstellplatzOhneAnzeige = some false ∧
+      strafbar ⟨2020, 8, 1⟩ false .abstellplatzOhneAnzeige = some true ∧
+      strafbar ⟨2011, 9, 30⟩ false (.errichtetOhneBewilligung 20) = none ∧
+      strafbar ⟨2011, 10, 1⟩ false (.errichtetOhneBewilligung 20) = some true := by
   decide
 
 theorem tat_grenzen :
-    strafbar ⟨2026, 7, 1⟩ (.ueberHoechstzahl 50 50) = some false ∧
-      strafbar ⟨2026, 7, 1⟩ (.ueberHoechstzahl 51 50) = some true ∧
-      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneBewilligung 10) = some false ∧
-      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneBewilligung 11) = some true ∧
-      strafbar ⟨2026, 7, 1⟩ (.holzfeuer true) = some false ∧ strafbar ⟨2026, 7, 1⟩ (.holzfeuer false) = some true ∧
-      strafbar ⟨2026, 7, 1⟩ .gesperrteFlaeche = some true ∧ strafbar ⟨2026, 7, 1⟩ .fertigstellungNichtAngezeigt = some true ∧
-      strafbar ⟨2026, 7, 1⟩ .betriebspflichtVerletzt = some true ∧ strafbar ⟨2026, 7, 1⟩ .pruefungBehindert = some true := by
+    strafbar ⟨2026, 7, 1⟩ false (.ueberHoechstzahl 50 50) = some false ∧
+      strafbar ⟨2026, 7, 1⟩ false (.ueberHoechstzahl 51 50) = some true ∧
+      strafbar ⟨2026, 7, 1⟩ false (.errichtetOhneBewilligung 10) = some false ∧
+      strafbar ⟨2026, 7, 1⟩ false (.errichtetOhneBewilligung 11) = some true ∧
+      strafbar ⟨2026, 7, 1⟩ false (.holzfeuer true) = some false ∧ strafbar ⟨2026, 7, 1⟩ false (.holzfeuer false) = some true ∧
+      strafbar ⟨2026, 7, 1⟩ false .gesperrteFlaeche = some true ∧
+      strafbar ⟨2026, 7, 1⟩ false .fertigstellungNichtAngezeigt = some true ∧
+      strafbar ⟨2026, 7, 1⟩ false .betriebspflichtVerletzt = some true ∧
+      strafbar ⟨2026, 7, 1⟩ false .pruefungBehindert = some true := by
+  decide
+
+theorem gericht_geht_vor_ktncpg :
+    strafbar ⟨2012, 7, 1⟩ true .gesperrteFlaeche = some false ∧ strafbar ⟨2016, 7, 1⟩ true .gesperrteFlaeche = some false ∧
+      strafbar ⟨2026, 7, 1⟩ true (.holzfeuer false) = some false ∧ strafbar ⟨2011, 9, 30⟩ true .gesperrteFlaeche = none := by
   decide
 
 /-- § 15 Abs 1: höchste Geldstrafe in Euro; `none` vor dem 1. Oktober 2011. -/
@@ -156,8 +174,8 @@ inductive Platzart where
   deriving DecidableEq, Repr
 
 /-- § 15 Abs 2 Satz 1: Sperre eines ohne Bewilligung bzw. Anzeige betriebenen Platzes. `einordnung` ist die Vorfrage, ob die Fläche
-    ein Campingplatz (VwGH 2011/06/0159) bzw. ein Abstellplatz nach § 1 Abs 6 ist. `erlaubtOderNichtPflichtig`: bewilligt bzw.
-    angezeigt, oder gar nicht bewilligungs- oder anzeigepflichtig. `altbestand`: Abstellplatz, der am 1. August 2020 schon bestand;
+    ein Campingplatz (VwGH 2011/06/0159) bzw. ein Abstellplatz nach § 1 Abs 6 ist. `erlaubtOderNichtPflichtig`: wirksam bewilligt
+    (eine nach § 10 Abs 1 unwirksam gewordene Bewilligung zählt nicht, siehe `Verfahren.anzeigeInFrist`) bzw. angezeigt, oder gar nicht bewilligungs- oder anzeigepflichtig. `altbestand`: Abstellplatz, der am 1. August 2020 schon bestand;
     bis zum Ende der Anzeigefrist nach Art II Abs 2 (rechnerisch 1. November 2020, ein Sonntag; am 2. November
     offen) ist das Ergebnis nicht fest. `none` vor dem 1. Oktober 2011. -/
 def sperreOhneErlaubnis (platz : Platzart) (stichtag : Datum) (einordnung : Wertung)
@@ -201,15 +219,21 @@ theorem sperre_dreimal :
 
 /-! ## Mitwirkung der Bundespolizei (§ 17) -/
 
-/-- § 17 Abs 1 bis 3: Muss die Bundespolizei mitwirken? Nach Abs 1 nur bei der Ahndung der Errichtung ohne Bewilligung (lit a). -/
-def polizeiAhndung (platz : Platzart) (t : Tat) : Bool :=
-  platz == .campingplatz && (match t with | .errichtetOhneBewilligung g => Bewilligung.bewilligungspflichtig g | _ => false)
+/-- § 17 Abs 1 und 3: Muss die Bundespolizei bei der Ahndung mitwirken? Nur bei der Errichtung ohne Bewilligung (lit a), nicht bei
+    Abstellplätzen. `none` vor dem 1. Oktober 2011 (früher auch beim Betrieb; nicht modelliert). Abs 2 (Hilfe auf Ersuchen) ist nicht
+    modelliert. -/
+def polizeiAhndung (stichtag : Datum) (platz : Platzart) (t : Tat) : Option Bool :=
+  if Datum.lt stichtag ⟨2011, 10, 1⟩ then none
+  else some (platz == .campingplatz &&
+    (match t with | .errichtetOhneBewilligung g => Bewilligung.bewilligungspflichtig g | _ => false))
 
 theorem polizei :
-    polizeiAhndung .campingplatz (.errichtetOhneBewilligung 20) = true ∧
-      polizeiAhndung .abstellplatz (.errichtetOhneBewilligung 20) = false ∧
-      polizeiAhndung .campingplatz (.errichtetOhneBewilligung 10) = false ∧
-      polizeiAhndung .campingplatz .pruefungBehindert = false := by
+    polizeiAhndung ⟨2026, 7, 1⟩ .campingplatz (.errichtetOhneBewilligung 20) = some true ∧
+      polizeiAhndung ⟨2026, 7, 1⟩ .abstellplatz (.errichtetOhneBewilligung 20) = some false ∧
+      polizeiAhndung ⟨2026, 7, 1⟩ .campingplatz (.errichtetOhneBewilligung 10) = some false ∧
+      polizeiAhndung ⟨2026, 7, 1⟩ .campingplatz .pruefungBehindert = some false ∧
+      polizeiAhndung ⟨2011, 9, 30⟩ .campingplatz (.errichtetOhneBewilligung 20) = none ∧
+      polizeiAhndung ⟨2011, 10, 1⟩ .campingplatz (.errichtetOhneBewilligung 20) = some true := by
   decide
 
 /-! ## Übergang 2020 (Art II Abs 2 LGBl Nr 68/2020) -/

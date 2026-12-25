@@ -125,10 +125,10 @@ example : fortbildungErfuellt true 149 = some false ∧ fortbildungErfuellt true
     fortbildungErfuellt false 0 = none := by decide
 
 /-- § 35 Abs 3: Aufbewahrungspflicht am Tag `heute` für eine Maßnahme am Tag `massnahme`, deren Behandlung am Tag
-`behandlungsende` endete (Lesarten zum Beginn siehe Kopf). Maßnahmen vor dem 1. 7. 2014 und ein Tag
-vor der Maßnahme (unmögliche Eingabe): `offen`. -/
+`behandlungsende` endete (Lesarten zum Beginn siehe Kopf). Maßnahmen vor dem 1. 7. 2014, ein Tag vor der Maßnahme und ein
+Behandlungsende vor der Maßnahme (unmögliche Eingaben): `offen`. -/
 def aufbewahren (massnahme behandlungsende heute : Datum) : Wertung :=
-  if Datum.lt massnahme ⟨2014, 7, 1⟩ || Datum.lt heute massnahme then .offen
+  if Datum.lt massnahme ⟨2014, 7, 1⟩ || Datum.lt heute massnahme || Datum.lt behandlungsende massnahme then .offen
   else if Datum.le heute (massnahme.plusJahre 10) then .ja
   else if Datum.lt (behandlungsende.plusJahre 10) heute then .nein
   else .offen
@@ -137,11 +137,14 @@ def aufbewahren (massnahme behandlungsende heute : Datum) : Wertung :=
 example :
     aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧
     aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2028, 3, 1⟩ = .offen ∧
     aufbewahren ⟨2016, 3, 1⟩ ⟨2018, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein ∧
     aufbewahren ⟨2014, 6, 30⟩ ⟨2014, 6, 30⟩ ⟨2020, 1, 1⟩ = .offen ∧
     aufbewahren ⟨2014, 7, 1⟩ ⟨2014, 7, 1⟩ ⟨2020, 1, 1⟩ = .ja ∧
     aufbewahren ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ ⟨2016, 2, 29⟩ = .offen ∧
-    aufbewahren ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ = .ja := by decide
+    aufbewahren ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ = .ja ∧
+    aufbewahren ⟨2026, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2037, 1, 1⟩ = .offen ∧
+    aufbewahren ⟨2016, 3, 1⟩ ⟨2016, 2, 29⟩ ⟨2016, 3, 1⟩ = .offen := by decide
 
 /-- § 35 Abs 4: Wer beim Tod die Dokumentation außerhalb von Einrichtungen Tätiger übernimmt: die rechtzeitig
 schriftlich benannte Person außerhalb einer Einrichtung, die schriftlich eingewilligt hat, sonst ein vom
