@@ -1,5 +1,6 @@
 import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -141,11 +142,13 @@ structure Belegung where
   /-- Davon schulpflichtige Kinder mit Behinderung. -/
   schulpflichtigMitBehinderung : Nat
 
-/-- Mehr Kinder einer Teilgruppe als insgesamt: eine unmögliche Eingabe. -/
+/-- Mehr Kinder einer Teilgruppe als insgesamt, auch mehr ohne Behinderung als Kinder ohne Behinderung: eine unmögliche Eingabe. -/
 def Belegung.widerspruechlich (b : Belegung) : Bool :=
   decide (b.kinder < b.mitBehinderung ∨ b.kinder < b.unterDrei ∨ b.kinder < b.schulpflichtig ∨
     b.unterDrei < b.unterDreiMitBehinderung ∨ b.schulpflichtig < b.schulpflichtigMitBehinderung ∨
-    b.mitBehinderung < b.unterDreiMitBehinderung ∨ b.mitBehinderung < b.schulpflichtigMitBehinderung)
+    b.mitBehinderung < b.unterDreiMitBehinderung ∨ b.mitBehinderung < b.schulpflichtigMitBehinderung ∨
+    b.kinder - b.mitBehinderung < b.unterDrei - b.unterDreiMitBehinderung ∨
+    b.kinder - b.mitBehinderung < b.schulpflichtig - b.schulpflichtigMitBehinderung)
 
 /-- § 10 Abs 2 lit c und d: die Teilgrenze der Gruppenart als `(Grenze, Kinder nach Köpfen, davon mit Behinderung)`;
 `none`, wenn die Art keine Teilgrenze hat. -/
@@ -205,8 +208,7 @@ später liegt; `nein`, wenn der Tag zwei Monate vor dem Arbeitsbeginn nach der A
 widersprechen sich die beiden Zählungen am Monatsende, `offen`. -/
 def zweiMonateVorArbeitsbeginn (aufnahme arbeitsbeginn : Datum) : Wertung :=
   let vorwaerts := Datum.le arbeitsbeginn (aufnahme.plusMonate 2)
-  let ganzesJahr : Datum := ⟨arbeitsbeginn.jahr - 1, arbeitsbeginn.monat, arbeitsbeginn.tag⟩
-  let rueck := Datum.le (ganzesJahr.plusMonate 10) aufnahme
+  let rueck := Datum.le (DatumZurueck.monateZurueck arbeitsbeginn 2) aufnahme
   if vorwaerts && rueck then .ja else if vorwaerts || rueck then .offen else .nein
 
 /-- Der Grund der lit a (Kindertagesstätte) bzw. lit b (alle anderen Gruppen). -/
@@ -263,7 +265,8 @@ def mit27Zulaessig (kinder mitBehinderung : Nat) : Option Bool :=
 /-! ## Abs 6: Hauptferien -/
 
 /-- § 10 Abs 6: In den Hauptferien dürfen weitere Kinder aufgenommen werden, wenn die gleichzeitig anwesenden die Höchstzahl
-`hoechstzahlAbs2oder5` nicht übersteigen. `none`, wenn mehr Kinder anwesend als aufgenommen sind (unmöglich). -/
+`hoechstzahlAbs2oder5` nicht übersteigen. `none`, wenn mehr Kinder anwesend als aufgenommen sind (unmöglich). Außerhalb der
+Hauptferien heißt `some false` nur: über der Höchstzahl; eine Genehmigung nach Abs 4 kann die Kinder trotzdem decken. -/
 def hauptferienZulaessig (inHauptferien : Bool) (hoechstzahlAbs2oder5 aufgenommen gleichzeitigAnwesend : Nat) :
     Option Bool :=
   if aufgenommen < gleichzeitigAnwesend then none
@@ -375,7 +378,10 @@ theorem zwei_monate_grenzen :
 /-- Unmögliche Eingaben geben `offen`: fünf Anwesende bei zwei Zusätzlichen, neun Schulpflichtige bei fünf Kindern. -/
 theorem unmoegliche_eingaben :
     erhoehungGenehmigungsfaehig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ { beispielAntrag with davonAnwesend := 5 } = .offen ∧
-    belegungZulaessig 2026 none ⟨.alterserweitertKinder, 5, 0, 0, 0, 9, 0⟩ = some .offen := by
+    belegungZulaessig 2026 none ⟨.alterserweitertKinder, 5, 0, 0, 0, 9, 0⟩ = some .offen ∧
+    belegungZulaessig 2026 none ⟨.alterserweitertKleinkinder, 10, 5, 7, 0, 0, 0⟩ = some .offen ∧
+    belegungZulaessig 2026 none ⟨.alterserweitertKinder, 10, 5, 0, 0, 7, 0⟩ = some .offen ∧
+    belegungZulaessig 2026 none ⟨.alterserweitertKinder, 10, 5, 0, 0, 5, 0⟩ = some .ja := by
   decide
 
 /-- § 10 Abs 5: 36 Monate sind genehmigungsfähig, 37 nicht; andere Gruppen als der allgemeine Kindergarten sind nicht geregelt. -/

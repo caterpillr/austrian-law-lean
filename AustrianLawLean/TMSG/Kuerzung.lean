@@ -22,7 +22,7 @@ Zitate (wörtlich, Auszüge):
 §§ 16a, 19 und 19a gelten in dieser Fassung seit 1. Juli 2026, § 16 seit 1. Juli 2017. Am 30. Juni 2026 galten §§ 19 und
 19a in den Fassungen `LTI40039851` und `LTI40039868`; § 19 kürzte damals die Hilfe nach § 5 in anderer Gliederung.
 
-Zum Übergang für laufende Bezüge siehe `TMSG.Bemessung`, Geltungsbeginn.
+Zum Übergang siehe `TMSG.Bemessung`, Geltungsbeginn: Ob ein laufender Bezug neu zu bemessen ist, ist nicht geprüft.
 
 ## Rechtsprechung
 
@@ -48,8 +48,9 @@ Abgefragt am 24. 12. 2026 (RIS): `judikatur "MSG Tir §16"`, `§19` beim `Vwgh` 
 * Die Arbeitsfähigkeit und Zumutbarkeit nach den Kriterien der Notstandshilfe (§ 16 Abs 2) und ob eine Kürzung verhängt wird
   (§ 19 Abs 1 Satz 1: „können gekürzt werden“, Ermessen; hier nur Stufe und Ausmaß) sowie dass Geldleistungen vor
   Sachleistungen zu kürzen sind.
+* Der Schutz der anderen Personen im Haushalt (§ 19 Abs 2): `gekuerzt` rechnet nur die Leistung der Person, die gekürzt wird.
 * Die Jahresfrist des § 19a Abs 1 Satz 2 (Beginn und Neubeginn): Die Auslandstage innerhalb eines Jahres sind Eingabe.
-* § 19a Abs 5 (Angehörige bleiben unberührt) und § 19 Abs 2, soweit sie nicht in `gekuerzt` stehen.
+* § 19a Abs 5 (Angehörige bleiben unberührt).
 * Ältere Fassungen: §§ 16a, 19 und 19a gelten in der modellierten Fassung seit 1. Juli 2026, § 16 seit 1. Juli 2017; davor
   sagen die Funktionen `none`.
 
@@ -97,15 +98,16 @@ def verlangt (stichtag : Datum) (arbeitsfaehig : Bool) (l : Lage16) (sonstige : 
   if !Datum.le ⟨2017, 7, 1⟩ stichtag then none
   else some (if !arbeitsfaehig || l.ausgenommen then nein else Wertung.nicht sonstige)
 
-/-- § 16a Abs 1 und 2: Was ist einer asylberechtigten Person vorzuschreiben, das Paar (Deutsch A2, Werte- und
-    Orientierungskurs)? Jeweils nur, „soweit“ es nicht schon erfüllt ist; nichts, wenn nach Bundesrecht vorgeschrieben wurde
-    oder der Integrationsstandard schon besteht. -/
-def massnahmenVorschreiben (stichtag : Datum) (asylberechtigt spracheA2 werteKurs bundesrechtlich standard : Bool) :
-    Option (Bool × Bool) :=
+/-- § 16a Abs 1 und 2: Was ist einer asylberechtigten Person „bei der Gewährung von Grundleistungen“ (`beiGrundleistung`)
+    vorzuschreiben, das Paar (Deutsch A2, Werte- und Orientierungskurs)? Jeweils nur, „soweit“ es nicht schon erfüllt ist; eine
+    Maßnahme nicht, wenn die entsprechende schon nach Bundesrecht vorgeschrieben wurde (`sprachBund`, `kursBund`, Lesart: je
+    Maßnahme), keine, wenn der Integrationsstandard schon besteht. -/
+def massnahmenVorschreiben (stichtag : Datum) (asylberechtigt beiGrundleistung spracheA2 werteKurs sprachBund kursBund
+    standard : Bool) : Option (Bool × Bool) :=
   if !fassungGilt stichtag then none
   else
-    let pflicht := asylberechtigt && !bundesrechtlich && !standard
-    some (pflicht && !spracheA2, pflicht && !werteKurs)
+    let pflicht := asylberechtigt && beiGrundleistung && !standard
+    some (pflicht && !spracheA2 && !sprachBund, pflicht && !werteKurs && !kursBund)
 
 /-- § 19 Abs 1 lit a bis i: die Kürzungsgründe. -/
 inductive Grund where
@@ -121,7 +123,7 @@ inductive Grund where
   deriving DecidableEq, Repr
 
 /-- § 19 Abs 1 lit a bis i: Liegt ein Kürzungsgrund vor? `vorwarnung` steht bei lit b für die verlangte „Belehrung und
-    Ermahnung“, bei lit d für die dort verlangte Vorwarnung; lit i (`zweckwidrig`) gilt erst seit 1. Juli 2026, die Funktion
+    Ermahnung“, bei lit d für eine schriftliche Ermahnung („trotz schriftlicher Ermahnung“); lit i (`zweckwidrig`) gilt erst seit 1. Juli 2026, die Funktion
     prüft keinen Tag; `erfolgsnachweisUnzumutbar` sperrt nach dem letzten Satz die Kürzung wegen eines fehlenden
     Erfolgsnachweises (lit f, g). -/
 def grundGreift (g : Grund) (vorwarnung erfolgsnachweisUnzumutbar nurErfolgsnachweis : Bool) : Bool :=
@@ -157,7 +159,8 @@ def freieTage (erstreckt : Option Nat) : Nat :=
   | some t => max 14 (min t 42)
 
 /-- § 19a Abs 1 und 3: Ruht der Anspruch? `auslandstage` sind die Tage innerhalb der Jahresfrist, mehrere Aufenthalte
-    zusammengezählt; während einer genehmigten Krankenbehandlung im Ausland ruht er nicht (diese Tage zählen nicht). -/
+    zusammengezählt. Während einer genehmigten Krankenbehandlung im Ausland ruht er nicht; dass diese Tage auch nicht in die
+    zwei Wochen zählen, sagt der Wortlaut nicht (Lesart: `auslandstage` sind die übrigen Tage). -/
 def ruht (stichtag : Datum) (auslandstage : Nat) (erstreckt : Option Nat) : Option Bool :=
   if !fassungGilt stichtag then none else some (decide (freieTage erstreckt < auslandstage))
 
@@ -199,11 +202,15 @@ theorem verlangt_beispiel :
 
 /-- § 16a: Vorschreibung nur, wenn keine der Ausnahmen greift. -/
 theorem massnahmen_beispiel :
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ true false false false false = some (true, true) ∧
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true false false false = some (false, true) ∧
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true true false false = some (false, false) ∧
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ true false false true false = some (false, false) ∧
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ false false false false false = some (false, false) := by
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true false false false false false = some (true, true) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true true false false false false = some (false, true) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true true true false false false = some (false, false) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true false false true false false = some (false, true) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true false false false true false = some (true, false) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true false false false false true = some (false, false) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true false false false false false false = some (false, false) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ false true false false false false false = some (false, false) ∧
+    massnahmenVorschreiben ⟨2026, 6, 30⟩ true true false false false false false = none := by
   decide +kernel
 
 /-- § 19 Abs 1: Vorwarnung bei lit b und d; Sperre beim Erfolgsnachweis. -/

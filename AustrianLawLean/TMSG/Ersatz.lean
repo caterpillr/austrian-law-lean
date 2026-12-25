@@ -22,7 +22,7 @@ Zitate (wörtlich, Auszüge):
 §§ 22, 25 und 26 gelten seit 1. Jänner 2011, § 23 seit 1. Jänner 2022, § 20 in dieser Fassung seit 1. Juli 2026 (davor
 `LTI40039852`).
 
-Zum Übergang für laufende Bezüge siehe `TMSG.Bemessung`, Geltungsbeginn.
+Zum Übergang siehe `TMSG.Bemessung`, Geltungsbeginn: Ob ein laufender Bezug neu zu bemessen ist, ist nicht geprüft.
 
 ## Rechtsprechung
 
@@ -183,7 +183,7 @@ def inSechsMonaten (stichtag : Datum) (kosten antrag : Datum) : Option Wertung :
 /-- § 26 Abs 1 und 3: Ersatz nur, wenn die Hilfe so dringend war, dass das Organ nicht vorher benachrichtigt werden konnte;
     dann die tatsächlichen Kosten in Cent, höchstens der Vergleichsbetrag `grenze`: bei Ärzten und privaten
     Krankenanstalten die Kassenkosten, bei öffentlichen die Gebühren, sonst (Lesart ‚Im Übrigen‘) was bei vorheriger
-    Gewährung angefallen wäre. -/
+    Gewährung angefallen wäre. Die sechs Monate des § 26 Abs 2 prüft diese Funktion nicht, sondern `inSechsMonaten`. -/
 def helferErsatz (stichtag : Datum) (dringend : Bool) (kosten grenze : Nat) : Option Nat :=
   if !Datum.le stammfassung stichtag then none else some (if dringend then min kosten grenze else 0)
 

@@ -30,21 +30,22 @@ Beträge in Cent; der Ausgangsbetrag ist Eingabe (Verordnung).
 
 §§ 15 und 18 gelten in dieser Fassung seit 1. Juli 2026; am 30. Juni 2026 galt § 15 in der Fassung `LTI40052079`.
 
-Zum Übergang für laufende Bezüge siehe `TMSG.Bemessung`, Geltungsbeginn.
+Zum Übergang siehe `TMSG.Bemessung`, Geltungsbeginn: Ob ein laufender Bezug neu zu bemessen ist, ist nicht geprüft.
 
 ## Rechtsprechung
 
 Abgefragt am 24. 12. 2026 (RIS): `judikatur "MSG Tir §15"` beim `Vwgh` (2 Rechtssätze, gelesen; beide zu früheren
 Fassungen) und beim `Lvwg` (136 Treffer, nicht durchgesehen).
 
+* VfGH 25. 6. 2024, G 55/2024: hob unter anderem § 15 Abs 2 und die Wortfolge „sein gesamtes Einkommen und“ in § 15 Abs 1
+  sowie § 17 mit Ablauf des 31. März 2025 auf, weil das Gesetz dem Sozialhilfe-Grundsatzgesetz (SH-GG) nicht entsprach. Das
+  Modell rechnet die heutige Fassung.
 * VwGH 24. 6. 2015, Ro 2014/10/0103 (ECLI:AT:VWGH:2015:RO2014100103.J03): Ein Lebensgefährte, der selbst keine
   Mindestsicherung bezieht, hat sein Vermögen nicht einzusetzen und sich nicht nach § 15 Abs 7 zum Ersatz zu
   verpflichten.
 
 ## Befunde
 
-* **Ob die Unterhaltspflichten vor oder nach dem Vergleich mit der Bemessungsgrundlage abgezogen werden, ist gleich
-  (`anrechnung_reihenfolge`):** Beide Lesarten des § 18 Abs 2 ergeben für jedes Einkommen dasselbe.
 * **Unbewegliches Wohnvermögen wird nach sechs Monaten nicht verwertet, aber nur gegen Ersatzverpflichtung und Sicherstellung (`liegenschaft_grenze`):** Nach
   dem sechsten Monat muss sich der Bezieher zum Ersatz verpflichten und eine Sicherstellung anbieten; vorherige Bezugszeiten
   ab zwei Monaten zählen mit, wenn sie in die letzten zwei Jahre fallen (`vorbezug_grenze`).
@@ -70,8 +71,10 @@ Wohnbedarf (699,30 Euro) ab, nicht die Bemessungsgrundlage (860,92 Euro).
 
 ## Nicht modelliert
 
-* Die Verordnung nach § 15 Abs 2 (nicht zu berücksichtigende Leistungen) und die Aufteilung der Sonderzahlungen auf die
-  Monate (§ 15 Abs 1 lit b).
+* Die Verordnung nach § 15 Abs 2 (LGBl. Nr. 21/2025, zuletzt geändert durch LGBl. Nr. 44/2026). Sie nimmt unter anderem die
+  Familienbeihilfe und den Kinderabsetzbetrag (§ 1 Abs 1 lit a und b) und das Pflegegeld (§ 3 lit a) von der Anrechnung beim
+  Einkommen aus; diese Beträge gehören nicht in `netto` oder `einkommen`.
+* Die Aufteilung der Sonderzahlungen auf die Monate (§ 15 Abs 1 lit b).
 * Ob ein Gegenstand unter § 15 Abs 5 lit a bis d fällt oder ob die Verwertung eine Notlage auslöst (Eingabe `notwendig`), die
   Schenkung in der Haushaltsgemeinschaft (Abs 5 lit e Satz 2) und das Alter beim Erwerb nach Abs 3 lit a (Tatsachen).
 * § 17 (Verfolgung von Ansprüchen gegen Dritte, Vorausleistung) und § 18 Abs 1.
@@ -80,7 +83,7 @@ Wohnbedarf (699,30 Euro) ab, nicht die Bemessungsgrundlage (860,92 Euro).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 18 MSG Tir (Freibeträge, Vermögen, Einkommen Dritter) | `anrechnung_reihenfolge`, `vorbezug_grenze`, `liegenschaft_grenze`
+-- Modultabelle: §§ 15, 18 MSG Tir (Freibeträge, Vermögen, Einkommen Dritter) | `vorbezug_grenze`, `liegenschaft_grenze`, `schwelle_aendert_anrechnung`
 
 namespace AustrianLawLean.TMSG.Mittel
 
@@ -207,7 +210,8 @@ def reduziert (leistung anzurechnen : Nat) : Nat := leistung - anzurechnen
 def bedarfRest (bedarf voll ausbezahlt : Nat) (verlust : Bool) : Nat :=
   bedarf - (if verlust then voll else ausbezahlt)
 
-/-- § 18 Abs 2: Abzug der Unterhaltspflichten vor oder nach dem Vergleich mit der Bemessungsgrundlage ergibt dasselbe. -/
+/-- § 18 Abs 2: Rechenregel auf natürlichen Zahlen: Abzug der Unterhaltspflichten vor oder nach dem Vergleich mit der
+    Bemessungsgrundlage ergibt dasselbe. -/
 theorem anrechnung_reihenfolge (e b u : Nat) : anrechnung e b u = e - u - b := by
   unfold anrechnung; omega
 

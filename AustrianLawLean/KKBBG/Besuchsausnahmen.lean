@@ -1,5 +1,6 @@
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Urlaubswochen
 
 /-!
 # Kärntner Kinderbildungs- und -betreuungsgesetz: Aufnahme, Zeitraum, Ausnahmen, Fernbleiben und Strafen (§§ 3a, 20a, 21, 23, 24, 57)
@@ -53,7 +54,10 @@ der häuslichen Erziehung erfüllt werden, sofern die Aufgaben und Zielsetzungen
 erfüllt werden und das Kind keiner Förderung in der Bildungssprache Deutsch bedarf; dies ist von den Erziehungsberechtigten
 entsprechend nachzuweisen.“ Abs 2: „Die Erziehungsberechtigten haben die Erfüllung ihrer Verpflichtungen im Sinne des Abs. 1 in
 Verbindung mit § 21 Abs. 1 der Landesregierung bis 1. Mai vor Beginn des verpflichtenden Kindergartenjahres schriftlich
-anzuzeigen.“
+anzuzeigen.“ Satz 2: „Die Landesregierung hat die betroffenen Erziehungsberechtigten binnen einem Monat ab Einlangen der Anzeige
+mit Bescheid zu verpflichten, dafür Sorge zu tragen, dass ihr Kind einen Kindergarten besucht, wenn mit großer
+Wahrscheinlichkeit anzunehmen ist, dass durch den Besuch anderer Einrichtungen oder im Rahmen der häuslichen Erziehung die
+Aufgaben und Zielsetzungen nach § 20 nicht in gleicher Weise erfüllt werden.“
 
 § 57 Abs 1 lit i und j (LKT40021379; lit j gleichlautend seit 1. September 2024, LKT40019751): „i) entgegen § 21 nicht dafür Sorge trägt, dass sein Kind einen Kindergarten besucht, obwohl
 ein Kindergartenplatz nach § 22 zur Verfügung gestellt wird. j) nicht dafür Sorge trägt, dass sein Kind der Besuchspflicht gemäß
@@ -61,7 +65,8 @@ ein Kindergartenplatz nach § 22 zur Verfügung gestellt wird. j) nicht dafür S
 bis zu 300 Euro und Verwaltungsübertretungen nach Abs. 1 lit. i mit einer Geldstrafe von 110 bis 440 Euro zu bestrafen.
 Ersatzfreiheitsstrafen werden nicht verhängt.“
 
-§ 10 Abs 2 VStG (NOR40095487, Gesetzesnummer 10005770, seit 1. Jänner 2008): „Soweit für Verwaltungsübertretungen, insbesondere auch
+§ 11 VStG (NOR12063093): „Eine Freiheitsstrafe darf nur verhängt werden, wenn dies notwendig ist, um den Täter von weiteren
+Verwaltungsübertretungen gleicher Art abzuhalten.“ § 10 Abs 2 VStG (NOR40095487, Gesetzesnummer 10005770, seit 1. Jänner 2008): „Soweit für Verwaltungsübertretungen, insbesondere auch
 für die Übertretung ortspolizeilicher Vorschriften, keine besondere Strafe festgesetzt ist, werden sie mit Geldstrafe bis zu 218 Euro
 oder mit Freiheitsstrafe bis zu zwei Wochen bestraft.“ § 13 VStG (NOR40024044): „Abgesehen von Organstrafverfügungen ist mindestens
 eine Geldstrafe von 7 Euro zu verhängen.“
@@ -73,6 +78,7 @@ eine Geldstrafe von 7 Euro zu verhängen.“
   mit demselben Rahmen für lit i; abgefragt am 24. 12. 2026) und kam mit der Fassung LKT40019751
   dazu, ohne dass Abs 2 ergänzt wurde. Straflos ist die Übertretung deshalb nicht: § 10 Abs 2 VStG sieht für Übertretungen ohne
   besondere Strafe Geldstrafe bis zu 218 Euro oder Freiheitsstrafe bis zu zwei Wochen vor (`strafrahmen`, `strafrahmen_faelle`).
+  Freiheitsstrafe darf nur verhängt werden, wenn sie notwendig ist, um weitere gleichartige Übertretungen zu verhindern (§ 11 VStG).
 * **Verweis auf den entfallenen § 22.** Lit i setzt voraus, dass ein Kindergartenplatz „nach § 22 zur Verfügung gestellt wird“; § 22 ist
   in der Fassung LKT40017881 „(entfällt)“. Ob der Platz nach § 19a gemeint ist, sagt der Text nicht. Das Modell gibt nur den
   Strafrahmen; ob ein Platz bereitgestellt wurde, prüft es nicht.
@@ -91,7 +97,10 @@ unverändert. § 57 Abs 1 lit j gilt seit 1. September 2024. Die Funktionen mit 
 * **Kraft Gesetzes.** Die Ausnahmen des Abs 2 wirken ohne Antrag; der Bescheid nach Abs 3 stellt sie nur fest.
 * **Monatsfrist des Abs 3** (§ 32 Abs 2 AVG, Klemmregel): nur das rechnerische Ende; eine Folge für das Versäumen nennt das
   Gesetz nicht (Säumnis nach VwGVG, nicht modelliert).
-* **Fünf Wochen** sind 35 Kalendertage.
+* **Fünf Wochen:** am Stück 35 Kalendertage; bei einzelnen Tagen zwei Zählungen, dazwischen `offen`
+  (`Grundlagen.Urlaubswochen`).
+* **Monatsfrist des § 24 Abs 2** (Verpflichtungsbescheid): ob das Ende an einem freien Tag verschoben wird, ist offen; welche
+  Folge ein später erlassener Bescheid hat, sagt das Gesetz nicht (`offen`).
 * **Geburtstag im Aufnahmemonat** nach der Aufnahme: erst recht innerhalb der Frist (Lesart).
 * **Folgender Monat** (§ 3a Abs 1 und 2): entweder die Monatsfrist ab der Aufnahme oder die folgenden Kalendermonate; wo beide
   Lesarten auseinandergehen, ist das Ergebnis `offen`.
@@ -111,7 +120,7 @@ Rechtssätze (1932, 1958, 1992), keiner zur Frage, wann eine besondere Strafe fe
 ## Nicht modelliert
 
 * § 3a Abs 3 bis 5 (Verbleib in der Kindertagesstätte, Aufnahme Schulpflichtiger in den Kindergarten, Mutter-Kind-Pass).
-* § 11 VStG (wann eine Freiheitsstrafe verhängt werden darf) und § 16 VStG (Ersatzfreiheitsstrafe).
+* Ob die Voraussetzung des § 11 VStG für eine Freiheitsstrafe im Einzelfall vorliegt, und § 16 VStG (Ersatzfreiheitsstrafe).
 * § 15 Abs 2 (mindestens fünf Wochen Ferien außerhalb der Einrichtung).
 
 * § 14a Abs 3 und 4: befristeter Ausschluss im Pflichtjahr (höchstens im Ausmaß des zulässigen Fernbleibens nach § 23) und das
@@ -130,6 +139,7 @@ namespace AustrianLawLean.KKBBG.Besuchsausnahmen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.Urlaubswochen (Urlaub fuenfWochen)
 
 /-- Ab diesem Tag ist der Wortlaut der §§ 20a bis 24 gelesen. -/
 def modellBeginn : Datum := ⟨2023, 1, 1⟩
@@ -197,8 +207,8 @@ def pflichtAmTag (stichtag : Datum) (schulfrei unbenuetzbar katastrophe zwingend
 inductive Grund where
   /-- Lit a: Erkrankung des Kindes oder eines Angehörigen, Tod eines Angehörigen. -/
   | erkrankungOderTod
-  /-- Lit b: Urlaub; `tageImZeitraum` sind die Urlaubstage in Kalendertagen im Zeitraum nach § 21 Abs 1 einschließlich dieses Urlaubs. -/
-  | urlaub (tageImZeitraum : Nat)
+  /-- Lit b: Urlaub; `u` erfasst den gesamten Urlaub im Zeitraum nach § 21 Abs 1 einschließlich dieses Urlaubs. -/
+  | urlaub (u : Urlaub)
   /-- Lit c: außergewöhnliches Ereignis. -/
   | aussergewoehnlich
   /-- Lit d: Maßnahmen nach dem Epidemiegesetz 1950 oder dem COVID-19-Maßnahmengesetz. -/
@@ -207,10 +217,12 @@ inductive Grund where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 23 Abs 3 Satz 1: Ist das Fernbleiben gerechtfertigt? -/
-def fernbleibenGerechtfertigt : Grund → Wertung
+/-- § 23 Abs 3 Satz 1: Ist das Fernbleiben am `stichtag` gerechtfertigt? Vor dem 1. Jänner 2023 `offen`. -/
+def fernbleibenGerechtfertigt (stichtag : Datum) (g : Grund) : Wertung :=
+  if Datum.lt stichtag modellBeginn then .offen else
+  match g with
   | .erkrankungOderTod => .ja
-  | .urlaub t => if t ≤ 35 then .ja else .offen
+  | .urlaub u => fuenfWochen u
   | .aussergewoehnlich => .ja
   | .epidemie => .ja
   | .sonstiger => .offen
@@ -264,12 +276,15 @@ theorem pflichtAmTag_faelle :
     pflichtAmTag modellBeginn false false false true = some false ∧ pflichtAmTag ⟨2022, 12, 31⟩ false false false false = none := by
   decide
 
-/-- § 23 Abs 3: bis 35 Urlaubstage gerechtfertigt, darüber offen; Erkrankung, außergewöhnliches Ereignis und Epidemiemaßnahmen
+/-- § 23 Abs 3: Urlaub am Stück bis 35 Kalendertage gerechtfertigt, darüber und zwischen den Zählungen einzelner Tage offen; Erkrankung, außergewöhnliches Ereignis und Epidemiemaßnahmen
 gerechtfertigt. -/
 theorem fernbleiben_grenzen :
-    fernbleibenGerechtfertigt (.urlaub 35) = .ja ∧ fernbleibenGerechtfertigt (.urlaub 36) = .offen ∧
-    fernbleibenGerechtfertigt .erkrankungOderTod = .ja ∧ fernbleibenGerechtfertigt .epidemie = .ja ∧
-    fernbleibenGerechtfertigt .aussergewoehnlich = .ja ∧ fernbleibenGerechtfertigt .sonstiger = .offen := by
+    fernbleibenGerechtfertigt modellBeginn (.urlaub (.amStueck 35)) = .ja ∧
+    fernbleibenGerechtfertigt modellBeginn (.urlaub (.amStueck 36)) = .offen ∧
+    fernbleibenGerechtfertigt modellBeginn (.urlaub (.einzelneTage 30 5)) = .offen ∧
+    fernbleibenGerechtfertigt modellBeginn .erkrankungOderTod = .ja ∧ fernbleibenGerechtfertigt modellBeginn .epidemie = .ja ∧
+    fernbleibenGerechtfertigt modellBeginn .aussergewoehnlich = .ja ∧ fernbleibenGerechtfertigt modellBeginn .sonstiger = .offen ∧
+    fernbleibenGerechtfertigt ⟨2022, 12, 31⟩ .erkrankungOderTod = .offen := by
   decide
 
 /-! ## § 3a: vorzeitige Aufnahme -/
@@ -306,13 +321,14 @@ inductive Untersagungsstand where
   deriving DecidableEq, Repr
 
 /-- § 3a Abs 6: vier Wochen ab der Anzeige; `untersagt` ist der Tag, an dem die Untersagung zugestellt wurde. Nach Ablauf gilt die
-Aufnahme als genehmigt. Anzeigen vor dem 1. September 2023: `offen`. -/
+Aufnahme als genehmigt. Anzeigen vor dem 1. September 2023 und eine Untersagung vor der Anzeige (unmögliche Angabe): `offen`. -/
 def aufnahmeStand (anzeige : Datum) (untersagt : Option Datum) (heute : Datum) : Untersagungsstand :=
   if Datum.lt anzeige beginnAbs4 then .offen else
   let r := anzeige.plusTage 28
   let e := Ende.aus r.toTag (fristendeAvg33 r).toTag
   match untersagt with
   | some u =>
+    if Datum.lt u anzeige then .offen else
     match e.rechtzeitig u.toTag with
     | .ja => .untersagt
     | .nein => .genehmigt
@@ -342,10 +358,21 @@ def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Wertung :=
 
 /-! ## § 24: Erfüllung außerhalb des Kindergartens -/
 
+/-- § 24 Abs 2 Satz 2: Wurde der Verpflichtungsbescheid binnen einem Monat ab Einlangen der Anzeige erlassen? Ob das Fristende an
+einem freien Tag verschoben wird, ist offen. -/
+def verpflichtungRechtzeitig (eingelangt erlassen : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (eingelangt.plusMonate 1) erlassen
+
 /-- § 24 Abs 1 und Abs 2 Satz 2: Kann die Pflicht durch eine andere Einrichtung oder häusliche Erziehung erfüllt werden?
-`verpflichtet`: Die Landesregierung hat mit Bescheid zum Kindergartenbesuch verpflichtet. -/
-def erfuellbarAnderswo (aufgabenGleichwertig deutschfoerderungNoetig : Wertung) (nachgewiesen verpflichtet : Bool) : Wertung :=
-  (aufgabenGleichwertig.und deutschfoerderungNoetig.nicht).und (Wertung.ofBool (nachgewiesen && !verpflichtet))
+`eingelangt` ist der Tag, an dem die Anzeige einlangte, `verpflichtet` der Tag, an dem die Landesregierung mit Bescheid zum
+Kindergartenbesuch verpflichtet hat (`none`: kein Bescheid). Ein rechtzeitiger Bescheid schließt die Erfüllung anderswo aus; die
+Folge eines verspäteten nennt das Gesetz nicht (`offen`). -/
+def erfuellbarAnderswo (aufgabenGleichwertig deutschfoerderungNoetig : Wertung) (nachgewiesen : Bool) (eingelangt : Datum)
+    (verpflichtet : Option Datum) : Wertung :=
+  let grund := (aufgabenGleichwertig.und deutschfoerderungNoetig.nicht).und (Wertung.ofBool nachgewiesen)
+  match verpflichtet with
+  | none => grund
+  | some d => grund.und (match verpflichtungRechtzeitig eingelangt d with | .ja => .nein | _ => .offen)
 
 /-- § 24 Abs 2 Satz 1: Anzeige bis 1. Mai vor dem Kindergartenjahr, das im September `jahr` beginnt. Gerechnet wird mit dem Tag des Einlangens (Lesart); ob der Postlauf nach § 33 Abs 3 AVG nicht zählt, prüft das Modell
 nicht. -/
@@ -378,7 +405,9 @@ structure Strafrahmen where
 
 /-- Der Strafrahmen für eine Tat am `tattag`. Lit i: § 57 Abs 2. Lit j: Abs 2 nennt keine Strafe, daher § 10 Abs 2 VStG mit der
 Untergrenze des § 13 VStG; ob eine Freiheitsstrafe im Einzelfall verhängt werden darf (§ 11 VStG), prüft das Modell nicht. `none`:
-vor dem 1. Jänner 2023 (lit i, Wortlaut nicht gelesen) und vor dem 1. September 2024 (lit j, keine Übertretung). -/
+vor dem 1. Jänner 2023 (lit i, Wortlaut nicht gelesen) und vor dem 1. September 2024 (lit j, keine Übertretung).
+`freiheitsstrafeTage` ist nur der angedrohte Rahmen: Nach § 11 VStG darf eine Freiheitsstrafe nur verhängt werden, wenn das
+notwendig ist, um weitere gleichartige Übertretungen zu verhindern. -/
 def strafrahmen (tattag : Datum) : Uebertretung → Option Strafrahmen
   | .keinBesuch => if Datum.lt tattag modellBeginn then none else some ⟨11000, 44000, 0⟩
   | .ausmass => if ausmassStrafbar tattag then some ⟨700, 21800, 14⟩ else none
@@ -420,6 +449,8 @@ theorem untersagung_grenzen :
     aufnahmeStand ⟨2027, 3, 1⟩ (some ⟨2027, 3, 29⟩) ⟨2027, 5, 1⟩ = .untersagt ∧
     aufnahmeStand ⟨2027, 3, 1⟩ (some ⟨2027, 3, 31⟩) ⟨2027, 5, 1⟩ = .genehmigt ∧
     aufnahmeStand ⟨2022, 3, 1⟩ none ⟨2022, 5, 1⟩ = .offen ∧
+    aufnahmeStand ⟨2027, 3, 1⟩ (some ⟨2027, 2, 28⟩) ⟨2027, 5, 1⟩ = .offen ∧
+    aufnahmeStand ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 5, 1⟩ = .untersagt ∧
     aufnahmeZulaessig .schwebend = .nein ∧ aufnahmeZulaessig .genehmigt = .ja := by
   decide +kernel
 
@@ -430,12 +461,23 @@ theorem fuenf_grenzen :
     informationRechtzeitig 2028 ⟨2028, 4, 3⟩ = .offen := by
   decide +kernel
 
-/-- § 24: Alle drei Voraussetzungen sind nötig, und ein Verpflichtungsbescheid schließt die Erfüllung anderswo aus. -/
+/-- § 24: Alle drei Voraussetzungen sind nötig; ein rechtzeitiger Verpflichtungsbescheid schließt die Erfüllung anderswo aus,
+ein verspäteter lässt sie offen. -/
 theorem anderswo_beispiele :
-    erfuellbarAnderswo .ja .nein true false = .ja ∧ erfuellbarAnderswo .ja .ja true false = .nein ∧
-    erfuellbarAnderswo .nein .nein true false = .nein ∧ erfuellbarAnderswo .ja .nein false false = .nein ∧
-    erfuellbarAnderswo .offen .nein true false = .offen ∧ erfuellbarAnderswo .ja .nein true true = .nein := by
-  decide
+    erfuellbarAnderswo .ja .nein true ⟨2027, 3, 1⟩ none = .ja ∧ erfuellbarAnderswo .ja .ja true ⟨2027, 3, 1⟩ none = .nein ∧
+    erfuellbarAnderswo .nein .nein true ⟨2027, 3, 1⟩ none = .nein ∧ erfuellbarAnderswo .ja .nein false ⟨2027, 3, 1⟩ none = .nein ∧
+    erfuellbarAnderswo .offen .nein true ⟨2027, 3, 1⟩ none = .offen ∧
+    erfuellbarAnderswo .ja .nein true ⟨2027, 3, 1⟩ (some ⟨2027, 4, 1⟩) = .nein ∧
+    erfuellbarAnderswo .ja .nein true ⟨2027, 3, 1⟩ (some ⟨2027, 4, 2⟩) = .offen ∧
+    erfuellbarAnderswo .nein .nein true ⟨2027, 3, 1⟩ (some ⟨2027, 4, 2⟩) = .nein := by
+  decide +kernel
+
+/-- § 24 Abs 2 Satz 2: Anzeige am 1. März 2027: Bescheid am 1. April rechtzeitig, am 2. April nicht; Anzeige am 27. Februar 2027:
+das Monatsende 27. März ist ein Samstag, der 29. März (Ostermontag) und 30. März offen. -/
+theorem verpflichtung_grenzen :
+    verpflichtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧ verpflichtungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein ∧
+    verpflichtungRechtzeitig ⟨2027, 2, 27⟩ ⟨2027, 3, 30⟩ = .offen := by
+  decide +kernel
 
 /-- § 24 Abs 2: 2027 ist der 1. Mai ein Samstag: rechtzeitig, am 3. Mai offen, am 4. Mai nicht. -/
 theorem anzeige24_grenzen :

@@ -1,0 +1,34 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001061",
+  "indizes": [
+    "9210 Behindertenhilfe, Pflegegeld, Rehabilitation"
+  ],
+  "normen": [
+    {
+      "kurz": "WohnbedarfsV Tir",
+      "land": "Tirol",
+      "gesetzesnummer": "20001061",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40055014",
+      "hash": "sha256:891e22297316d4fc253a629135b16506f1e389a0bfe6fbbef3d9ae2864405fd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TMSG/Bemessung.lean"
+      ]
+    },
+    {
+      "kurz": "WohnbedarfsV Tir",
+      "land": "Tirol",
+      "gesetzesnummer": "20001061",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LTI40055016",
+      "dateien": [
+        "AustrianLawLean/TMSG/Bemessung.lean"
+      ]
+    }
+  ]
+}

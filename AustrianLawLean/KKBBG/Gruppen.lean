@@ -102,13 +102,16 @@ def hoechstzahl (jahr : Nat) (g : Gruppenart) : Option Nat :=
   | .kindertagesstaette => some 15
 
 /-- § 10 Abs 2 als Prüfung der Gesamtzahl: Liegt `n` unter der Obergrenze der Art `g` im Kindergartenjahr `jahr`?
-`some true` zulässig, `some false` nach der Grundregel nicht (Abs 4 bis 6 sind nicht modelliert), `none` für Jahre vor
+`some true` zulässig, `some false` nach der Grundregel nicht (Abs 4 bis 6 sind nicht modelliert). Abs 3, wonach ein Kind mit
+Behinderung doppelt zählt, berücksichtigt diese Funktion nicht: `some true` heißt nur, die Zahl der Köpfe liegt unter der
+Höchstzahl (mit Behinderung siehe `KKBBG.GruppenAusnahmen.belegungZulaessig`). `none` für Jahre vor
 2023/24 (nicht geregelt, nie als „zulässig“ gelesen). Die Teilgrenze der alterserweiterten Gruppe nach lit c prüft nur
 `kleinkindZulaessig`; die neun schulpflichtigen Kinder der lit d sind nicht modelliert. -/
 def zulaessig (jahr : Nat) (g : Gruppenart) (n : Nat) : Option Bool :=
   (hoechstzahl jahr g).map (fun h => decide (n ≤ h))
 
-/-- § 10 Abs 2 lit c: In einer alterserweiterten Kleinkindgruppe dürfen höchstens sieben Kinder aufgenommen werden, die zu Beginn des Kindergartenjahres das dritte Lebensjahr noch nicht vollendet haben; die Gesamtzahl ist 20. `u3` zählt diese Kinder. -/
+/-- § 10 Abs 2 lit c: In einer alterserweiterten Kleinkindgruppe dürfen höchstens sieben Kinder aufgenommen werden, die zu Beginn des Kindergartenjahres das dritte Lebensjahr noch nicht vollendet haben; die Gesamtzahl ist 20. `u3` zählt diese Kinder.
+Die Doppelzählung nach Abs 3 ist nicht berücksichtigt (siehe `KKBBG.GruppenAusnahmen.belegungZulaessig`). -/
 def kleinkindZulaessig (n u3 : Nat) : Bool :=
   decide (n ≤ 20 ∧ u3 ≤ 7)
 

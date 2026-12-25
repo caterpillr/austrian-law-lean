@@ -1,5 +1,6 @@
 import AustrianLawLean.VbgKBBG.Besuchspflicht
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Urlaubswochen
 
 /-!
 # Vorarlberger Kinderbildungs- und -betreuungsgesetz: Ausnahmen, Antrag, Fernbleiben, Entgeltfreiheit (§§ 26, 27)
@@ -56,7 +57,10 @@ Fassung (LVB40045914, LGBl. Nr. 52/2026); lit c und die 440 Euro bleiben, lit e 
 * **Verspäteter Antrag.** Der Wortlaut nennt keine Folge; das Modell gibt für die Rechtzeitigkeit `nein` und sagt über den
   Antrag nichts weiter.
 * **Vierzehn Tage** (Abs 1) ab dem Tag nach der Mitteilung (§ 32 Abs 1 AVG); freies Fristende offen wie oben.
-* **Fünf Wochen** sind 35 Kalendertage. **„insbesondere“**: andere Gründe bleiben `offen`.
+* **Fünf Wochen:** am Stück 35 Kalendertage; bei einzelnen Tagen zwei Zählungen, dazwischen `offen`
+  (`Grundlagen.Urlaubswochen`). **„insbesondere“**: andere Gründe bleiben `offen`.
+* **Widerruf** (Abs 4 letzter Satz): Die Ausnahme wirkt von der Erteilung bis zum Widerrufsbescheid; am Tag des Widerrufs ist
+  das Ergebnis `offen`.
 * **Informationsfrist** (§ 27 Abs 1 Satz 2): bis 1. April; fällt er auf einen freien Tag, ist der nächste Werktag `offen`.
 
 ## Rechtsprechung
@@ -83,6 +87,8 @@ namespace AustrianLawLean.VbgKBBG.Besuchsausnahmen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.Urlaubswochen (Urlaub fuenfWochen)
+open AustrianLawLean.VbgKBBG.Besuchspflicht (entgeltfreiImAusmass)
 
 /-- Inkrafttreten des Gesetzes (§ 47 Abs 1). -/
 def inKraft : Datum := ⟨2023, 1, 1⟩
@@ -114,12 +120,16 @@ nicht. -/
 def antragRechtzeitig (jahr : Nat) (eingebracht : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung ⟨jahr, 5, 31⟩ eingebracht
 
-/-- § 26 Abs 4 letzter Satz: Eine erteilte Ausnahme ist zu widerrufen, wenn die Voraussetzungen nachträglich weggefallen sind (`voraussetzungen = nein`
-heißt: nachträglich weggefallen; von Anfang an fehlende Voraussetzungen regelt der Satz nicht).
-`widerrufen` ist der erlassene Widerrufsbescheid; ohne ihn wirkt die Ausnahme weiter. -/
-def ausnahmeAufrecht (erteilt widerrufen : Bool) : Bool := erteilt && !widerrufen
+/-- § 26 Abs 4 letzter Satz: Wirkt die erteilte Ausnahme am Tag `tag`? `widerruf` ist der Tag, an dem der Widerrufsbescheid
+erlassen wurde (`none`: keiner); ohne ihn wirkt die Ausnahme weiter, auch wenn die Voraussetzungen weggefallen sind. -/
+def ausnahmeWirkt (erteilt : Datum) (widerruf : Option Datum) (tag : Datum) : Wertung :=
+  if Datum.lt tag erteilt then .nein
+  else match widerruf with
+  | none => .ja
+  | some w => if Datum.lt tag w then .ja else if tag = w then .offen else .nein
 
-/-- § 26 Abs 4 letzter Satz: Muss die Landesregierung widerrufen? -/
+/-- § 26 Abs 4 letzter Satz: Muss die Landesregierung widerrufen? `voraussetzungen = nein` heißt: nachträglich weggefallen; von
+Anfang an fehlende Voraussetzungen regelt der Satz nicht. -/
 def widerrufGeboten (erteilt : Bool) (voraussetzungen : Wertung) : Wertung :=
   (Wertung.ofBool erteilt).und voraussetzungen.nicht
 
@@ -141,18 +151,20 @@ def pflichtAmTag (stichtag : Datum) (hauptferien schulfrei : Bool) : Option Bool
 inductive Grund where
   /-- Erkrankung des Kindes oder der Erziehungsberechtigten. -/
   | erkrankung
-  /-- Urlaub; `tageImJahr` sind die Urlaubstage in Kalendertagen im Betreuungsjahr einschließlich dieses Urlaubs. -/
-  | urlaub (tageImJahr : Nat)
+  /-- Urlaub; `u` erfasst den gesamten Urlaub im Betreuungsjahr einschließlich dieses Urlaubs. -/
+  | urlaub (u : Urlaub)
   /-- Außergewöhnliches Ereignis. -/
   | aussergewoehnlich
   /-- Ein anderer Grund. -/
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 6: Ist das Fernbleiben gerechtfertigt? -/
-def fernbleibenGerechtfertigt : Grund → Wertung
+/-- § 26 Abs 6: Ist das Fernbleiben am `stichtag` gerechtfertigt? Vor dem 1. Jänner 2023 `offen`. -/
+def fernbleibenGerechtfertigt (stichtag : Datum) (g : Grund) : Wertung :=
+  if Datum.lt stichtag inKraft then .offen else
+  match g with
   | .erkrankung => .ja
-  | .urlaub t => if t ≤ 35 then .ja else .offen
+  | .urlaub u => fuenfWochen u
   | .aussergewoehnlich => .ja
   | .sonstiger => .offen
 
@@ -169,10 +181,11 @@ inductive Posten where
   | spezialangebot
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 1 und 3: Ist der Posten von der Entgeltfreiheit erfasst? Mahlzeiten und Spezialangebote schließt Abs 3 nicht aus
-(ein Beitrag ist möglich). -/
-def vonEntgeltfreiheitErfasst (entgeltfrei : Bool) : Posten → Bool
-  | .betreuungImPflichtumfang => entgeltfrei
+/-- § 27 Abs 1 und 3: Ist der Posten in der Einrichtung entgeltfrei? Die Betreuung im Pflichtumfang, wenn der Rechtsträger eine
+Gebietskörperschaft ist und das Kind das fünfte Lebensjahr vollendet hat (`VbgKBBG.Besuchspflicht.entgeltfreiImAusmass`);
+Mahlzeiten und Spezialangebote nie, weil Abs 3 einen Beitrag nicht ausschließt. -/
+def vonEntgeltfreiheitErfasst (gebietskoerperschaft : Bool) (alterAm31August : Nat) : Posten → Bool
+  | .betreuungImPflichtumfang => entgeltfreiImAusmass gebietskoerperschaft alterAm31August
   | .mahlzeiten => false
   | .spezialangebot => false
 
@@ -210,7 +223,10 @@ theorem antrag_grenzen :
 /-- § 26 Abs 4: Eine weggefallene Voraussetzung gebietet den Widerruf, die Ausnahme wirkt aber bis zum Bescheid weiter. -/
 theorem widerruf_und_wirkung :
     widerrufGeboten true .nein = .ja ∧ widerrufGeboten true .ja = .nein ∧ widerrufGeboten false .nein = .nein ∧
-    ausnahmeAufrecht true false = true ∧ ausnahmeAufrecht true true = false := by
+    ausnahmeWirkt ⟨2027, 6, 1⟩ none ⟨2028, 1, 1⟩ = .ja ∧ ausnahmeWirkt ⟨2027, 6, 1⟩ none ⟨2027, 5, 31⟩ = .nein ∧
+    ausnahmeWirkt ⟨2027, 6, 1⟩ (some ⟨2027, 11, 2⟩) ⟨2027, 11, 1⟩ = .ja ∧
+    ausnahmeWirkt ⟨2027, 6, 1⟩ (some ⟨2027, 11, 2⟩) ⟨2027, 11, 2⟩ = .offen ∧
+    ausnahmeWirkt ⟨2027, 6, 1⟩ (some ⟨2027, 11, 2⟩) ⟨2027, 11, 3⟩ = .nein := by
   decide
 
 /-- § 26 Abs 1: Mitteilung am 3. März 2027: Der 17. März (Mittwoch) ist rechtzeitig, der 18. März nicht. -/
@@ -225,10 +241,14 @@ theorem pflichtAmTag_faelle :
     pflichtAmTag ⟨2027, 1, 6⟩ false true = some false ∧ pflichtAmTag ⟨2022, 12, 31⟩ false false = none := by
   decide
 
-/-- § 26 Abs 6: bis 35 Urlaubstage gerechtfertigt, darüber offen. -/
+/-- § 26 Abs 6: Urlaub am Stück bis 35 Kalendertage gerechtfertigt, darüber offen; einzelne Tage zwischen den Zählungen offen. -/
 theorem fernbleiben_grenzen :
-    fernbleibenGerechtfertigt (.urlaub 35) = .ja ∧ fernbleibenGerechtfertigt (.urlaub 36) = .offen ∧
-    fernbleibenGerechtfertigt .erkrankung = .ja ∧ fernbleibenGerechtfertigt .sonstiger = .offen := by
+    fernbleibenGerechtfertigt inKraft (.urlaub (.amStueck 35)) = .ja ∧
+    fernbleibenGerechtfertigt inKraft (.urlaub (.amStueck 36)) = .offen ∧
+    fernbleibenGerechtfertigt inKraft (.urlaub (.einzelneTage 25 5)) = .ja ∧
+    fernbleibenGerechtfertigt inKraft (.urlaub (.einzelneTage 26 5)) = .offen ∧
+    fernbleibenGerechtfertigt inKraft .erkrankung = .ja ∧ fernbleibenGerechtfertigt inKraft .sonstiger = .offen ∧
+    fernbleibenGerechtfertigt ⟨2022, 12, 31⟩ .erkrankung = .offen := by
   decide
 
 /-- § 27 Abs 1 Satz 2: 2027 am 1. April rechtzeitig, am 2. April nicht; 2028 ist der 1. April ein Samstag, der 3. April offen. -/
@@ -237,12 +257,16 @@ theorem information_grenzen :
     informationRechtzeitig 2028 ⟨2028, 4, 3⟩ = .offen := by
   decide +kernel
 
-/-- § 27 Abs 3: Auch bei Entgeltfreiheit sind Mahlzeiten und Spezialangebote nicht erfasst. -/
-theorem mahlzeiten_nie_erfasst (e : Bool) :
-    vonEntgeltfreiheitErfasst e .mahlzeiten = false ∧ vonEntgeltfreiheitErfasst e .spezialangebot = false ∧
-    vonEntgeltfreiheitErfasst e .betreuungImPflichtumfang = e := ⟨rfl, rfl, rfl⟩
+/-- § 27 Abs 3: Für jeden Rechtsträger und jedes Alter sind Mahlzeiten und Spezialangebote nicht entgeltfrei. -/
+theorem mahlzeiten_nie_erfasst (g : Bool) (a : Nat) :
+    vonEntgeltfreiheitErfasst g a .mahlzeiten = false ∧ vonEntgeltfreiheitErfasst g a .spezialangebot = false := ⟨rfl, rfl⟩
 
-example : vonEntgeltfreiheitErfasst true .betreuungImPflichtumfang = true := rfl
+/-- § 27 Abs 1: Die Betreuung im Pflichtumfang ist ab fünf Jahren bei einer Gebietskörperschaft entgeltfrei, sonst nicht. -/
+theorem pflichtumfang_entgeltfrei :
+    vonEntgeltfreiheitErfasst true 5 .betreuungImPflichtumfang = true ∧
+    vonEntgeltfreiheitErfasst true 4 .betreuungImPflichtumfang = false ∧
+    vonEntgeltfreiheitErfasst false 5 .betreuungImPflichtumfang = false := by
+  decide
 
 /-! ## §§ 29, 46: Strafe -/
 

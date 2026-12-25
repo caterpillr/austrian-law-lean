@@ -41,9 +41,10 @@ theorem frage_kaernten_zwei_anwesend :
 open AustrianLawLean.KKBBG.Besuchsausnahmen in
 /-- **Frage:** Ist ein Urlaub von 40 Tagen ein gerechtfertigter Grund, dem Pflichtkindergartenjahr in Kärnten
     fernzubleiben?
-    **Antwort:** Offen. Ausdrücklich genannt sind bis zu fünf Wochen (§ 23 Abs 3 lit b); die Aufzählung ist aber nur
-    beispielhaft („wie insbesondere“). -/
-theorem frage_kaernten_urlaub : fernbleibenGerechtfertigt (.urlaub 40) = .offen := by
+    **Antwort:** Offen. Als Urlaub allein sind nur bis zu fünf Wochen genannt (§ 23 Abs 3 lit b). Mehr ist nur sicher
+    gedeckt, wenn ein anderer Grund dazukommt. -/
+theorem frage_kaernten_urlaub :
+    fernbleibenGerechtfertigt ⟨2027, 3, 1⟩ (.urlaub (.amStueck 40)) = .offen := by
   decide
 
 /-! ## Tirol -/
@@ -53,15 +54,17 @@ open AustrianLawLean.TKBG.GruppenAusnahmen AustrianLawLean.TKBG.Gruppen in
     **Antwort:** Nein: § 10 Abs 4 erlaubt in Kinderkrippengruppen höchstens ein Kind mehr. In alterserweiterten Gruppen und
     Waldkindergartengruppen ist gar keine Überschreitung zulässig (§§ 21, 21a). -/
 theorem frage_tirol_krippe_zwei_mehr :
-    ueberschreitungZulaessig modellBeginn .krippe regelgruppe 2 ⟨true, .ja, .ja⟩ = .nein := by
+    ueberschreitungZulaessig modellBeginn .krippe regelgruppe 2 ⟨true, .ja, .ja, .ja⟩ = .nein := by
   decide
 
 open AustrianLawLean.TKBG.GruppenAusnahmen in
 /-- **Frage:** Ist eine Überschreitung in Tirol genehmigt, wenn die Landesregierung auf die Anzeige nicht antwortet?
-    **Antwort:** Ja, in einer Gruppe, die weder alterserweitert noch Waldkindergartengruppe ist, nach Ablauf von zwei
-    Monaten ab der vollständigen Anzeige (§ 10 Abs 5 und 6); Kleingruppen nach Abs 7 ausgenommen und nur bis zu der in Abs 4 erlaubten Zahl. Beispiel: Anzeige
-    vollständig am 2. März 2027, genehmigt ab 4. Mai 2027. -/
-theorem frage_tirol_schweigen : anzeigeStand ⟨regelgruppe, ⟨2027, 3, 2⟩, none, false, .kindergarten, 2⟩ ⟨2027, 5, 4⟩ = .genehmigt := by
+    **Antwort:** Ja, in den meisten Gruppen, zwei Monate nach der vollständigen Anzeige (§ 10 Abs 5 und 6 TKBG). Das gilt
+    nicht in alterserweiterten Gruppen, Waldkindergartengruppen und Kleingruppen, und nur bis zur erlaubten Zahl. Sie müssen
+    jedes Jahr neu anzeigen. Beispiel: vollständig am 2. März 2027, genehmigt ab 4. Mai 2027, höchstens bis 31. August 2027. -/
+theorem frage_tirol_anzeige_ohne_antwort :
+    let a : Anzeige := ⟨regelgruppe, ⟨2027, 3, 2⟩, none, false, .kindergarten, 2, 2026⟩
+    anzeigeStand a ⟨2027, 5, 4⟩ = .genehmigt ∧ anzeigeStand a ⟨2027, 9, 1⟩ = .offen := by
   decide +kernel
 
 open AustrianLawLean.TKBG.Besuchsausnahmen in
@@ -79,13 +82,13 @@ open AustrianLawLean.VbgKBBG.Besuchsausnahmen in
 /-- **Frage:** Endet in Vorarlberg eine erteilte Ausnahme von der Besuchspflicht von selbst, sobald ihr Grund wegfällt?
     **Antwort:** Nein. Die Landesregierung muss dann mit Bescheid widerrufen; bis dahin wirkt die Ausnahme (§ 26 Abs 4). -/
 theorem frage_vorarlberg_widerruf :
-    widerrufGeboten true .nein = .ja ∧ ausnahmeAufrecht true false = true := by
+    widerrufGeboten true .nein = .ja ∧ ausnahmeWirkt ⟨2027, 6, 1⟩ none ⟨2028, 1, 1⟩ = .ja := by
   decide
 
 open AustrianLawLean.VbgKBBG.Besuchsausnahmen in
 /-- **Frage:** Darf in Vorarlberg trotz entgeltfreiem Besuch für das Mittagessen Geld verlangt werden?
-    **Antwort:** Ja, ein Beitrag zu Mahlzeiten ist nicht ausgeschlossen (§ 27 Abs 3); das Modell sagt nichts über die Höhe. -/
-theorem frage_vorarlberg_mittagessen : vonEntgeltfreiheitErfasst true .mahlzeiten = false := by
+    **Antwort:** Ja, ein Beitrag zu Mahlzeiten ist nicht ausgeschlossen (§ 27 Abs 3). -/
+theorem frage_vorarlberg_mittagessen : vonEntgeltfreiheitErfasst true 5 .mahlzeiten = false := by
   decide
 
 end AustrianLawLean.Fragen.KinderbildungAusnahmen

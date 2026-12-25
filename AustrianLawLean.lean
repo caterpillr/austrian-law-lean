@@ -2256,6 +2256,7 @@ import AustrianLawLean.Grundlagen.Stufenbau
 import AustrianLawLean.Grundlagen.StufenbauDiagramm
 import AustrianLawLean.Grundlagen.Uhrzeit
 import AustrianLawLean.Grundlagen.Unionsrecht
+import AustrianLawLean.Grundlagen.Urlaubswochen
 import AustrianLawLean.Grundlagen.Verweispruefung
 import AustrianLawLean.Grundlagen.Vollendung
 import AustrianLawLean.Grundlagen.Wertung

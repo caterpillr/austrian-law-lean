@@ -1,4 +1,5 @@
 import AustrianLawLean.TKBG.Besuchspflicht
+import AustrianLawLean.Grundlagen.Urlaubswochen
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -57,7 +58,8 @@ modelliert.
 * **Genehmigungsfiktion** (Abs 6). Die Frist läuft sechs Wochen (42 Tage) ab dem Einlangen der vollständigen Anzeige; ob ihr
   Ende an einem freien Tag verschoben wird, ist offen. Ein innerhalb der Frist erlassener Versagungsbescheid verhindert die
   Ausnahme; nach Ablauf gilt sie als genehmigt, auch wenn die Voraussetzungen fehlen.
-* **Fünf Wochen Urlaub** sind 35 Kalendertage.
+* **Fünf Wochen Urlaub:** am Stück 35 Kalendertage; bei einzelnen Tagen zwei Zählungen, dazwischen `offen`
+  (`Grundlagen.Urlaubswochen`).
 * **„insbesondere“** (Abs 7): andere Gründe als die genannten bleiben `offen`.
 
 ## Rechtsprechung
@@ -86,9 +88,13 @@ namespace AustrianLawLean.TKBG.Besuchsausnahmen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.Urlaubswochen (Urlaub fuenfWochen)
 
 /-- Ab diesem Tag ist der Wortlaut gelesen; die früheren Fassungen sind nicht modelliert (`ausnahmeStand` gibt dort `offen`). -/
 def modellBeginn : Datum := ⟨2023, 1, 1⟩
+
+/-- Ab dem ersten Tag des Modells wird gerechnet. -/
+def zaehlbar (d : Datum) : Bool := !Datum.lt d modellBeginn
 
 /-! ## Abs 4: die Ausnahmegründe -/
 
@@ -125,9 +131,10 @@ def endeFebruar (jahr : Nat) : Datum := ⟨jahr, 2, Datum.tageImMonat jahr 2⟩
 
 /-- § 26 Abs 5: Ist die Anzeige für das Kindergartenjahr, das im September `jahr` beginnt, rechtzeitig? Bis zum letzten Februartag
 `ja`; fällt er auf einen freien Tag, bis zum nächsten Werktag `offen`; danach `nein`. Da das Landesverwaltungsgericht die Frist als materiell-rechtlich sieht, ist fraglich, ob § 33 Abs 2 AVG oder Art 5
-EuFrÜb die Verschiebung trägt; auch deshalb `offen`. -/
+EuFrÜb die Verschiebung trägt; auch deshalb `offen`. Endet die Frist vor dem 1. Jänner 2023 (vor der gelesenen Fassung):
+`offen`. -/
 def anzeigeRechtzeitig (jahr : Nat) (eingebracht : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (endeFebruar jahr) eingebracht
+  if !zaehlbar (endeFebruar jahr) then .offen else rechtzeitigMitOderOhneVerschiebung (endeFebruar jahr) eingebracht
 
 /-! ## Abs 6: Sechswochenfrist -/
 
@@ -155,9 +162,6 @@ structure Anzeige where
   eingebracht : Datum
   /-- Tag, an dem die Anzeige vollständig vorliegt; `none`, solange etwas fehlt. -/
   vollstaendig : Option Datum
-
-/-- Ab dem ersten Tag des Modells wird gerechnet. -/
-def zaehlbar (d : Datum) : Bool := !Datum.lt d modellBeginn
 
 /-- § 26 Abs 6 ab dem Einlangen der vollständigen Anzeige: Versagung innerhalb der sechs Wochen (Ende als Spanne zwischen dem
 rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Tag) oder Genehmigungsfiktion. Vor dem 1. Jänner 2023: `offen`. -/
@@ -199,14 +203,14 @@ def ausnahmeStand (a : Anzeige) (versagung : Option Datum) (heute : Datum) : Sta
 /-! ## Abs 3: Information, Abs 2: Zeiten ohne Pflicht -/
 
 /-- § 26 Abs 3: Die Information ist rechtzeitig, wenn sie spätestens am 31. Dezember vor dem Kindergartenjahr erfolgt, das im
-September `jahr` beginnt; ist dieser Tag frei, ist der nächste Werktag `offen`. -/
+September `jahr` beginnt; ist dieser Tag frei, ist der nächste Werktag `offen`. Liegt der 31. Dezember vor 2023: `offen`. -/
 def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung ⟨jahr - 1, 12, 31⟩ informiert
+  if !zaehlbar ⟨jahr - 1, 12, 31⟩ then .offen else rechtzeitigMitOderOhneVerschiebung ⟨jahr - 1, 12, 31⟩ informiert
 
 /-- § 26 Abs 2 Satz 2: Gilt die Besuchspflicht an diesem Tag? Nur im Kindergartenjahr, nicht bei Unbenützbarkeit des Gebäudes
-oder einem Grund nach § 8 Abs 8 Schulzeitgesetz 1985. -/
-def pflichtAmTag (imKindergartenjahr gebaeudeUnbenuetzbar grundNachSchulzeitgesetz : Bool) : Bool :=
-  imKindergartenjahr && !gebaeudeUnbenuetzbar && !grundNachSchulzeitgesetz
+oder einem Grund nach § 8 Abs 8 Schulzeitgesetz 1985. `none` vor dem 1. Jänner 2023. -/
+def pflichtAmTag (stichtag : Datum) (imKindergartenjahr gebaeudeUnbenuetzbar grundNachSchulzeitgesetz : Bool) : Option Bool :=
+  if !zaehlbar stichtag then none else some (imKindergartenjahr && !gebaeudeUnbenuetzbar && !grundNachSchulzeitgesetz)
 
 /-! ## Abs 7: Fernbleiben -/
 
@@ -214,8 +218,8 @@ def pflichtAmTag (imKindergartenjahr gebaeudeUnbenuetzbar grundNachSchulzeitgese
 inductive Grund where
   /-- Erkrankung des Kindes oder der Eltern. -/
   | erkrankung
-  /-- Urlaub; `tageImJahr` sind die Urlaubstage in Kalendertagen im Kindergartenjahr einschließlich dieses Urlaubs. -/
-  | urlaub (tageImJahr : Nat)
+  /-- Urlaub; `u` erfasst den gesamten Urlaub im Kindergartenjahr einschließlich dieses Urlaubs. -/
+  | urlaub (u : Urlaub)
   /-- Außergewöhnliches Ereignis. -/
   | aussergewoehnlich
   /-- Ein anderer Grund. -/
@@ -228,7 +232,7 @@ def fernbleibenGerechtfertigt (stichtag : Datum) (g : Grund) : Wertung :=
   if !zaehlbar stichtag then .offen else
   match g with
   | .erkrankung => .ja
-  | .urlaub t => if t ≤ 35 then .ja else .offen
+  | .urlaub u => fuenfWochen u
   | .aussergewoehnlich => .ja
   | .sonstiger => .offen
 
@@ -305,20 +309,27 @@ theorem unvollstaendig_keine_fiktion :
 spät; 2026 ist der 31. Dezember ein Werktag. -/
 theorem information_grenzen :
     informationRechtzeitig 2029 ⟨2028, 12, 31⟩ = .ja ∧ informationRechtzeitig 2029 ⟨2029, 1, 2⟩ = .offen ∧
-    informationRechtzeitig 2029 ⟨2029, 1, 3⟩ = .nein ∧ informationRechtzeitig 2027 ⟨2027, 1, 1⟩ = .nein := by
+    informationRechtzeitig 2029 ⟨2029, 1, 3⟩ = .nein ∧ informationRechtzeitig 2027 ⟨2027, 1, 1⟩ = .nein ∧
+    informationRechtzeitig 2023 ⟨2022, 1, 1⟩ = .offen ∧ informationRechtzeitig 2024 ⟨2023, 12, 31⟩ = .ja ∧
+    anzeigeRechtzeitig 2022 ⟨2022, 1, 1⟩ = .offen ∧ anzeigeRechtzeitig 2023 ⟨2023, 1, 2⟩ = .ja := by
   decide +kernel
 
 /-- § 26 Abs 2: Die Pflicht gilt an einem Tag nur im Kindergartenjahr ohne einen der beiden Ausnahmegründe. -/
-theorem pflichtAmTag_gdw (a b c : Bool) : pflichtAmTag a b c = true ↔ a = true ∧ b = false ∧ c = false := by
-  cases a <;> cases b <;> cases c <;> decide
+theorem pflichtAmTag_gdw (s : Datum) (hs : zaehlbar s = true) (a b c : Bool) :
+    pflichtAmTag s a b c = some true ↔ a = true ∧ b = false ∧ c = false := by
+  cases a <;> cases b <;> cases c <;> simp [pflichtAmTag, hs]
 
-example : pflichtAmTag true false false = true := by decide
+example : pflichtAmTag modellBeginn true false false = some true ∧ pflichtAmTag ⟨2022, 12, 31⟩ true false false = none := by decide
 
-/-- § 26 Abs 7: bis 35 Urlaubstage gerechtfertigt, darüber nach dem Wortlaut offen („insbesondere“), ebenso andere Gründe. -/
+/-- § 26 Abs 7: Urlaub am Stück bis 35 Kalendertage gerechtfertigt, darüber nach dem Wortlaut offen („insbesondere“), ebenso
+einzelne Tage zwischen den Zählungen und andere Gründe. -/
 theorem fernbleiben_grenzen :
-    fernbleibenGerechtfertigt modellBeginn (.urlaub 35) = .ja ∧ fernbleibenGerechtfertigt modellBeginn (.urlaub 36) = .offen ∧
+    fernbleibenGerechtfertigt modellBeginn (.urlaub (.amStueck 35)) = .ja ∧
+    fernbleibenGerechtfertigt modellBeginn (.urlaub (.amStueck 36)) = .offen ∧
+    fernbleibenGerechtfertigt modellBeginn (.urlaub (.einzelneTage 20 4)) = .ja ∧
+    fernbleibenGerechtfertigt modellBeginn (.urlaub (.einzelneTage 30 4)) = .offen ∧
     fernbleibenGerechtfertigt modellBeginn .erkrankung = .ja ∧ fernbleibenGerechtfertigt modellBeginn .sonstiger = .offen ∧
-    fernbleibenGerechtfertigt ⟨2022, 12, 31⟩ (.urlaub 35) = .offen := by
+    fernbleibenGerechtfertigt ⟨2022, 12, 31⟩ (.urlaub (.amStueck 35)) = .offen := by
   decide
 
 /-! ## §§ 28, 48: Strafe -/
