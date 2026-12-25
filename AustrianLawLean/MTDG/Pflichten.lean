@@ -59,6 +59,10 @@ Entscheidung ist eingearbeitet.
 * @nicht-modelliert 20012653/p59/abs4: Mehr als zwei Berufssitze im Bestand.
 * @nicht-modelliert 20012653/p59/abs6: Alte Sonderausbildungen bis 31. Dezember 2029.
 
+* @nicht-modelliert 20012653/p34/abs3/satz3: Weiterführung der Dokumentation durch eine weiterbetreuende Person mit Zustimmung.
+* § 27 Abs 2 (nicht vertrauenswürdig nach Vorsatzverurteilung zu mehr als einem Jahr mit Rückfallbefürchtung): im Modell Teil der
+  Wertung `eignungUndVertrauen`.
+
 ## Annahmen
 
 Die Zehnjahresfrist des § 34 Abs 3 hat keinen genannten Beginn; er ist eine Eingabe. Am letzten Tag der zehn Jahre
@@ -157,29 +161,35 @@ def vertragGenuegt (v : Vertrag) : Bool :=
     (match v.jahresGrenzeCent with | none => true | some g => decide (3 * mindestsummeCent ≤ g)) &&
     !v.nachhaftungBeschraenkt
 
-/-- § 40 Abs 1 mit § 59 Abs 5: muss am Tag `tag` eine Versicherung bestehen? `altbestand`: am 1. September 2024 berechtigt und
-freiberuflich tätig; dann bis längstens 31. Dezember 2024 abzuschließen (also erst danach zwingend). Sonst vor Aufnahme der
-freiberuflichen Berufsausübung, die der Aufrufer mit `taetig` angibt. `none`: Tag vor dem 1. September 2024.
+/-- § 40 Abs 1 mit § 59 Abs 5: muss am Tag `tag` eine Versicherung bestehen? Abzuschließen ist sie vor Aufnahme der freiberuflichen
+Berufsausübung und dann „während der Dauer ihrer Berufsberechtigung aufrechtzuerhalten“, also auch, wenn die Person inzwischen nur
+noch angestellt arbeitet. `freiberuflichAufgenommen`: die freiberufliche Ausübung ist (vor oder am Tag) aufgenommen worden.
+`altbestand`: am 1. September 2024 berechtigt und freiberuflich tätig; dann ist bis längstens 31. Dezember 2024 abzuschließen.
+`none`: Tag vor dem 1. September 2024.
 @key 20012653/p40/abs1
 @key 20012653/p59/abs5 -/
-def versicherungspflichtig (freiberuflich altbestand : Bool) (tag : Datum) : Option Bool :=
+def versicherungspflichtig (freiberuflichAufgenommen berechtigungAufrecht altbestand : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag ⟨2024, 9, 1⟩ then none
-  else some (freiberuflich && (!altbestand || Datum.lt ⟨2024, 12, 31⟩ tag))
+  else some (freiberuflichAufgenommen && berechtigungAufrecht && (!altbestand || Datum.lt ⟨2024, 12, 31⟩ tag))
 
 /-- Für den Altbestand beginnt die Pflicht erst nach dem 31. Dezember 2024, für neu Beginnende sofort. -/
 theorem altbestand_frist :
-    versicherungspflichtig true true ⟨2024, 12, 31⟩ = some false ∧ versicherungspflichtig true true ⟨2025, 1, 1⟩ = some true ∧
-    versicherungspflichtig true false ⟨2024, 9, 1⟩ = some true := by
+    versicherungspflichtig true true true ⟨2024, 12, 31⟩ = some false ∧
+    versicherungspflichtig true true true ⟨2025, 1, 1⟩ = some true ∧
+    versicherungspflichtig true true false ⟨2024, 9, 1⟩ = some true := by
   decide +kernel
 
-/-- Angestellte trifft § 40 nicht. -/
-theorem angestellt_keine_versicherung (a : Bool) (t : Datum) : versicherungspflichtig false a t ≠ some true := by
+/-- Wer nie freiberuflich begonnen hat, ist nach § 40 nicht versicherungspflichtig. -/
+theorem nie_freiberuflich_keine_versicherung (b a : Bool) (t : Datum) : versicherungspflichtig false b a t ≠ some true := by
   unfold versicherungspflichtig; split <;> simp
+
+/-- Ohne aufrechte Berufsberechtigung endet die Pflicht. -/
+example : versicherungspflichtig true false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
 
 example : vertragGenuegt ⟨40000000, some 120000000, false⟩ = true := by decide
 example : vertragGenuegt ⟨39999999, none, false⟩ = false := by decide
 example : vertragGenuegt ⟨40000000, some 119999999, false⟩ = false := by decide
 example : vertragGenuegt ⟨40000000, none, true⟩ = false := by decide
-example : versicherungspflichtig true false ⟨2024, 8, 31⟩ = none := by decide +kernel
+example : versicherungspflichtig true true false ⟨2024, 8, 31⟩ = none := by decide +kernel
 
 end AustrianLawLean.MTDG.Pflichten

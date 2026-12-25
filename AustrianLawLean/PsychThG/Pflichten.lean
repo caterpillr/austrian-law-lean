@@ -5,7 +5,7 @@ import AustrianLawLean.MTDG.Pflichten
 # Fortbildung, Dokumentation, Anzeige, Meldung, Haftpflicht und Entziehung der Psychotherapie (§§ 41, 44, 45, 47, 50, 52, 54 PThG 2024)
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026. Bundesgesetz über die Ausübung der Psychotherapie (Psychotherapiegesetz 2024 –
-PThG 2024), BGBl. I Nr. 49/2024, Gesetzesnummer `20012578`. Dokumentnummern: § 41 (`NOR40261812`), § 44
+PThG 2024), BGBl. I Nr. 49/2024, Gesetzesnummer `20012578`. Dokumentnummern: § 24 (`NOR40261795`), § 41 (`NOR40261812`), § 44
 (`NOR40261815`), § 45 (`NOR40261816`), § 46 (`NOR40261817`), § 47 (`NOR40261818`), § 50 (`NOR40261821`), § 52 (`NOR40261823`), § 54
 (`NOR40261825`).
 
@@ -47,7 +47,7 @@ Prüfbericht; keine Entscheidung ist eingearbeitet.
 
 * **Die Ausnahme wegen des Vertrauensverhältnisses hat im PThG keinen Gefahrenvorbehalt.** § 6a Abs 3 Z 2 HebG (`NOR40217996`) und § 37 Abs 2 Z 2
   MTD-Gesetz 2024 (`NOR40264042`) sagen „sofern nicht eine unmittelbare Gefahr für diese oder eine andere Person besteht“; § 45 Abs 6 Z 2 PThG 2024 sagt
-  das nicht. Bei unmittelbarer Gefahr und beeinträchtigtem Vertrauensverhältnis besteht nach dem Wortlaut nach HebG und MTD-Gesetz
+  das nicht. Bei unmittelbarer Gefahr und beeinträchtigtem Vertrauensverhältnis, wenn keine andere Ausnahme greift, besteht nach dem Wortlaut nach HebG und MTD-Gesetz
   eine Pflicht, nach dem PThG nicht (`vertrauen_und_gefahr_drei_gesetze`). Ob Auslegung oder andere Vorschriften (etwa § 286 StGB)
   zu einem anderen Ergebnis führen, sagt das Modell nicht.
 * **Der Wille zählt im PThG auch bei Minderjährigen.** § 45 Abs 6 Z 1 nennt „des entscheidungsfähigen Patienten“, HebG und MTD-Gesetz
@@ -61,7 +61,7 @@ Prüfbericht; keine Entscheidung ist eingearbeitet.
 * § 48, § 49, § 51, § 53; § 54 Abs 4 bis 7, 9 und 10 (Verfahren der Maßnahmen, Verständigungen).
 
 * @nicht-modelliert 20012578/p41/abs1: Fortbildung als Teil der Berufspflicht, ohne eigenes Maß.
-* @nicht-modelliert 20012578/p41/abs5: Nachweis auf Aufforderung.
+* @nicht-modelliert 20012578/p41/abs5/satz1: Nachweis auf Aufforderung.
 * @nicht-modelliert 20012578/p44/abs1: Inhalt der Dokumentation.
 * @nicht-modelliert 20012578/p44/abs4: Vernichtung durch Erben nach der Frist.
 * @nicht-modelliert 20012578/p44/abs5: Ton- und Bildaufnahmen.
@@ -91,6 +91,18 @@ Prüfbericht; keine Entscheidung ist eingearbeitet.
 * @nicht-modelliert 20012578/p54/abs7: Anordnung der Maßnahmen.
 * @nicht-modelliert 20012578/p54/abs9: Benachrichtigungen und Vermerke.
 * @nicht-modelliert 20012578/p54/abs10: Meldung an EWR-Behörden.
+
+* **Mutmaßlicher Verweisfehler:** § 59 Abs 2 lässt Berufssitze ‚entgegen der Bestimmung des § 37 Abs. 1‘ bestehen; die Grenze von
+  zwei Berufssitzen steht in § 37 Abs 2. Nicht weiter geprüft (Fassungsgeschichte, Materialien).
+* § 54 Abs 11 Satz 2 im Einzelnen (welche Maßnahmen) und die ‚Regelmäßigkeit‘ von Fortbildung und Supervision (§ 41 Abs 2, 3).
+
+* @nicht-modelliert 20012578/p24/abs1: Antrag und Nachweise zur Eintragung.
+* @nicht-modelliert 20012578/p24/abs2/satz1: Angabe des Berufssitzes im Antrag.
+* @nicht-modelliert 20012578/p24/abs3: Zeugnisse zur Eignung.
+* @nicht-modelliert 20012578/p24/abs4: Nachweis der Vertrauenswürdigkeit.
+* @nicht-modelliert 20012578/p24/abs5: Sprachnachweis.
+* @nicht-modelliert 20012578/p24/abs6: Prüfung durch die Behörde.
+* @nicht-modelliert 20012578/p24/abs7: Aufbewahrung der Antragsdaten.
 
 ## Annahmen
 
@@ -123,44 +135,59 @@ structure Fortbildung where
   lehrend : Bool
   /-- Fortbildung zu Ethik, Recht und Didaktik (Abs 4). -/
   ethikRechtDidaktik : Nat
+  /-- Zur selbständigen Berufsausübung berechtigt, ausgewiesen durch die Eintragung (§ 41 Abs 5 Satz 2). -/
+  berechtigt : Bool
 
 /-- § 41 Abs 2 und 6: anrechenbar sind Veranstaltungen, Supervision und Intervision, andere Fortbildungen nur bis 2 ECTS. -/
 def anrechenbar (f : Fortbildung) : Nat := f.veranstaltungen + f.supervision + f.intervision + min f.andereGesetze 20
 
-/-- § 41 Abs 2, 3, 4 und 6: ist die Fortbildungspflicht im Zeitraum erfüllt? `none`: der Zeitraum beginnt vor dem 1. Jänner 2025.
+/-- § 41 Abs 2 bis 6: ist die Fortbildungspflicht im Zeitraum erfüllt? Abs 2 nennt Veranstaltungen „sowie“ Supervision oder
+Intervision; ob die 6 ECTS auch nur aus einer Art bestehen dürfen, bleibt `offen`. `none`: Zeitraum vor dem 1. Jänner 2025, keine
+Berechtigung (dann keine Pflicht nach dem Modell) oder mehr Ethik-Fortbildung als Veranstaltungen überhaupt (unmöglich).
 @key 20012578/p41/abs2
 @key 20012578/p41/abs3
 @key 20012578/p41/abs4
+@key 20012578/p41/abs5/satz2
 @key 20012578/p41/abs6 -/
-def fortbildungErfuellt (fensterBeginn : Datum) (f : Fortbildung) : Option Bool :=
-  if Datum.lt fensterBeginn inkraft then none
-  else some (decide (60 ≤ anrechenbar f) && (!f.ersteFuenfJahre || decide (20 ≤ f.supervision))
-    && (!f.lehrend || decide (10 ≤ f.ethikRechtDidaktik)))
+def fortbildungErfuellt (fensterBeginn : Datum) (f : Fortbildung) : Option Wertung :=
+  if Datum.lt fensterBeginn inkraft || !f.berechtigt || decide (f.veranstaltungen + f.andereGesetze < f.ethikRechtDidaktik) then none
+  else if decide (anrechenbar f < 60) || (f.ersteFuenfJahre && decide (f.supervision < 20))
+      || (f.lehrend && decide (f.ethikRechtDidaktik < 10)) then some .nein
+  else if decide (0 < f.veranstaltungen + f.andereGesetze) && decide (0 < f.supervision + f.intervision) then some .ja
+  else some .offen
 
-/-- Mehr als 2 ECTS aus anderen Gesetzen ändern nichts. -/
+/-- Mehr als 2 ECTS aus anderen Gesetzen ändern an der anrechenbaren Summe nichts. -/
 theorem fremde_fortbildung_hoechstens_zwei (f : Fortbildung) (n : Nat) (h : 20 ≤ f.andereGesetze) (hn : 20 ≤ n) :
     anrechenbar { f with andereGesetze := n } = anrechenbar f := by
   simp [anrechenbar, Nat.min_eq_right h, Nat.min_eq_right hn]
 
 /-- In den ersten fünf Jahren ersetzt Intervision die Supervision nicht. -/
-theorem intervision_ersetzt_supervision_nicht (d : Datum) (f : Fortbildung) (hd : Datum.lt d inkraft = false)
-    (h1 : f.ersteFuenfJahre = true) (h2 : f.supervision < 20) : fortbildungErfuellt d f = some false := by
-  have h3 : ¬ 20 ≤ f.supervision := by omega
-  simp [fortbildungErfuellt, hd, h1, h3]
+theorem intervision_ersetzt_supervision_nicht (d : Datum) (f : Fortbildung) (e : Wertung) (h1 : f.ersteFuenfJahre = true)
+    (h2 : f.supervision < 20) (h : fortbildungErfuellt d f = some e) : e = .nein := by
+  unfold fortbildungErfuellt at h
+  split at h
+  · simp at h
+  · have h3 : (f.ersteFuenfJahre && decide (f.supervision < 20)) = true := by simp [h1, h2]
+    simp only [h3, Bool.or_true, Bool.true_or, ite_true] at h
+    exact (Option.some.inj h).symm
 
 /-- Beispiel: 4 ECTS Veranstaltungen, 2 ECTS Supervision, erste fünf Jahre: erfüllt. -/
 def beispielFortbildung : Fortbildung :=
   { veranstaltungen := 40, supervision := 20, intervision := 0, andereGesetze := 0, ersteFuenfJahre := true, lehrend := false,
-    ethikRechtDidaktik := 0 }
+    ethikRechtDidaktik := 0, berechtigt := true }
 
-example : fortbildungErfuellt ⟨2025, 1, 1⟩ beispielFortbildung = some true := by decide +kernel
-example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with veranstaltungen := 39 } = some false := by decide +kernel
-example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with supervision := 19, veranstaltungen := 41 } = some false := by
+example : fortbildungErfuellt ⟨2025, 1, 1⟩ beispielFortbildung = some .ja := by decide +kernel
+example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with veranstaltungen := 39 } = some .nein := by decide +kernel
+example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with supervision := 19, veranstaltungen := 41 } = some .nein := by
   decide +kernel
-example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with veranstaltungen := 10, andereGesetze := 30 } = some false := by
+example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with veranstaltungen := 10, andereGesetze := 30 } = some .nein := by
   decide +kernel
-example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with lehrend := true, ethikRechtDidaktik := 9 } = some false := by
+example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with veranstaltungen := 60, supervision := 0, ersteFuenfJahre := false }
+    = some .offen := by decide +kernel
+example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with lehrend := true, ethikRechtDidaktik := 9 } = some .nein := by
   decide +kernel
+example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with berechtigt := false } = none := by decide +kernel
+example : fortbildungErfuellt ⟨2025, 1, 1⟩ { beispielFortbildung with ethikRechtDidaktik := 41 } = none := by decide +kernel
 example : fortbildungErfuellt ⟨2024, 12, 31⟩ beispielFortbildung = none := by decide +kernel
 
 /-! ## § 44 und § 46 Abs 5: Dokumentation -/
@@ -189,6 +216,7 @@ structure Einsichtsfall where
 @key 20012578/p46/abs5 -/
 def einsicht (f : Einsichtsfall) : Wertung :=
   if f.durchVertretung && f.geheimnis then .nein
+  -- `obsorgeBeiFaehigerMinderjaehriger` wirkt nur, wenn die Vertretung Einsicht verlangt (Obsorge ist Vertretung).
   else f.vertrauenGefaehrdet.nicht.und
     (Wertung.ofBool (!(f.durchVertretung && f.obsorgeBeiFaehigerMinderjaehriger) || f.minderjaehrigeWilligtEin))
 
@@ -253,16 +281,17 @@ def meldungRechtzeitig (aenderung meldung : Datum) : Option Wertung :=
   else some (Fristende.rechtzeitigMitOderOhneVerschiebung (aenderung.plusMonate 1) meldung)
 
 /-- § 47 Abs 1 Z 5: ein zeitweiliger Verzicht ist zu melden, wenn die Unterbrechung voraussichtlich mehr als drei Monate übersteigt.
+`none`: Beginn vor dem 1. Jänner 2025.
 @key 20012578/p47/abs1 -/
-def unterbrechungMeldepflichtig (beginn voraussichtlichesEnde : Datum) : Bool :=
-  Datum.lt (beginn.plusMonate 3) voraussichtlichesEnde
+def unterbrechungMeldepflichtig (beginn voraussichtlichesEnde : Datum) : Option Bool :=
+  if Datum.lt beginn inkraft then none else some (Datum.lt (beginn.plusMonate 3) voraussichtlichesEnde)
 
 example : meldungRechtzeitig ⟨2026, 1, 16⟩ ⟨2026, 2, 16⟩ = some .ja := by decide +kernel
 example : meldungRechtzeitig ⟨2026, 1, 16⟩ ⟨2026, 2, 17⟩ = some .nein := by decide +kernel
 example : meldungRechtzeitig ⟨2026, 1, 7⟩ ⟨2026, 2, 9⟩ = some .offen := by decide +kernel
 example : meldungRechtzeitig ⟨2024, 12, 31⟩ ⟨2025, 1, 2⟩ = none := by decide +kernel
-example : unterbrechungMeldepflichtig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = false := by decide +kernel
-example : unterbrechungMeldepflichtig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = true := by decide +kernel
+example : unterbrechungMeldepflichtig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some false := by decide +kernel
+example : unterbrechungMeldepflichtig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some true := by decide +kernel
 
 /-! ## § 50: Berufshaftpflichtversicherung -/
 
@@ -277,10 +306,14 @@ def vertragGenuegt (v : MTDG.Pflichten.Vertrag) : Bool :=
     !v.nachhaftungBeschraenkt
 
 /-- § 50 Abs 1: Versicherungspflicht trifft Berufsangehörige, Fachausbildungsteilnehmende und Anpassungslehrgang, auch im
-Arbeitsverhältnis. `none`: vor dem 1. Jänner 2025.
-@key 20012578/p50/abs1 -/
-def versicherungspflichtig (berufsangehoerig inFachausbildung anpassungslehrgang : Bool) (tag : Datum) : Option Bool :=
-  if Datum.lt tag inkraft then none else some (berufsangehoerig || inFachausbildung || anpassungslehrgang)
+Arbeitsverhältnis. `verzicht24`: mit dem Antrag auf Eintragung wurde die Nichtausübung gemeldet und der Beginn noch nicht; dann
+„kann“ nach § 24 Abs 2 auf den Abschluss verzichtet werden, das Ergebnis ist `offen`. `none`: vor dem 1. Jänner 2025.
+@key 20012578/p50/abs1
+@key 20012578/p24/abs2/satz2 -/
+def versicherungspflichtig (berufsangehoerig inFachausbildung anpassungslehrgang verzicht24 : Bool) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag inkraft then none
+  else if berufsangehoerig && verzicht24 && !inFachausbildung && !anpassungslehrgang then some .offen
+  else some (Wertung.ofBool (berufsangehoerig || inFachausbildung || anpassungslehrgang))
 
 /-- Wer der PThG-Summe genügt, genügt auch der MTD-Summe (PThG verlangt mehr). -/
 theorem pthg_strenger_als_mtd (v : MTDG.Pflichten.Vertrag) (h : vertragGenuegt v = true) : MTDG.Pflichten.vertragGenuegt v = true := by
@@ -295,8 +328,9 @@ example : vertragGenuegt ⟨100000000, some 300000000, false⟩ = true := by dec
 example : vertragGenuegt ⟨99999999, none, false⟩ = false := by decide
 example : vertragGenuegt ⟨100000000, some 299999999, false⟩ = false := by decide
 example : MTDG.Pflichten.vertragGenuegt ⟨40000000, none, false⟩ = true ∧ vertragGenuegt ⟨40000000, none, false⟩ = false := by decide
-example : versicherungspflichtig false false true ⟨2026, 1, 1⟩ = some true := by decide +kernel
-example : versicherungspflichtig false false false ⟨2026, 1, 1⟩ = some false := by decide +kernel
+example : versicherungspflichtig false false true false ⟨2026, 1, 1⟩ = some .ja := by decide +kernel
+example : versicherungspflichtig false false false false ⟨2026, 1, 1⟩ = some .nein := by decide +kernel
+example : versicherungspflichtig true false false true ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
 
 /-! ## § 54: Entziehung und Wiedereintragung -/
 
@@ -314,16 +348,15 @@ inductive Massnahmen where
   | laufend
   deriving DecidableEq, Repr
 
-/-- Voraussetzungen des § 22 Abs 1 Z 1 bis 5, je als Wertung. `eignungUndVertrauen` ist Z 2. -/
-abbrev Voraussetzungen := HebG.Pflichten.Voraussetzungen
-
-/-- § 54 Abs 1, 4 und 8: ist zu entziehen? Z 5 ist hier die Versicherung, als letztes Feld `imRegister` steht. Fehlt eine Voraussetzung
-außer Z 2, wird entzogen; bei Z 2 entscheidet der Stand der Maßnahmen.
+/-- § 54 Abs 1, 4 und 8: ist zu entziehen? Die Argumente sind die Voraussetzungen des § 22 Abs 1 Z 1 bis 5; `versicherung` ist Z 5.
+Fehlt eine außer Z 2, wird entzogen; bei Z 2 entscheidet der Stand der Maßnahmen. `verzicht24` wie bei `versicherungspflichtig`:
+dann ist eine fehlende Versicherung nur `offen`.
 @key 20012578/p54/abs1
 @key 20012578/p54/abs4
 @key 20012578/p54/abs8 -/
-def zuEntziehen (handlungsfaehig eignungUndVertrauen qualifikation sprache versicherung : Wertung) (m : Massnahmen) : Wertung :=
-  let andere := (handlungsfaehig.und (qualifikation.und (sprache.und versicherung))).nicht
+def zuEntziehen (handlungsfaehig eignungUndVertrauen qualifikation sprache versicherung : Wertung) (verzicht24 : Bool) (m : Massnahmen) : Wertung :=
+  let z5 := if verzicht24 then versicherung.oder .offen else versicherung
+  let andere := (handlungsfaehig.und (qualifikation.und (sprache.und z5))).nicht
   let z2 := eignungUndVertrauen.nicht.und
     (match m with
      | .ungeeignet => .ja
@@ -336,26 +369,29 @@ def zuEntziehen (handlungsfaehig eignungUndVertrauen qualifikation sprache versi
 /-- Fehlt nur die Eignung oder Vertrauenswürdigkeit und ist sie durch Maßnahmen wiederhergestellt, wird nicht entzogen; beim
 Versäumen der Frist schon. -/
 theorem massnahmen_entscheiden_z2 :
-    zuEntziehen .ja .nein .ja .ja .ja .wiederhergestellt = .nein ∧ zuEntziehen .ja .nein .ja .ja .ja .fristVersaeumt = .ja := by
+    zuEntziehen .ja .nein .ja .ja .ja false .wiederhergestellt = .nein ∧ zuEntziehen .ja .nein .ja .ja .ja false .fristVersaeumt = .ja := by
   decide
 
-/-- Ohne Versicherung hilft keine Maßnahme. -/
-theorem ohne_versicherung_entzogen (h e q s : Wertung) (m : Massnahmen) : zuEntziehen h e q s .nein m = .ja := by
+/-- Ohne Versicherung und ohne Verzicht nach § 24 Abs 2 hilft keine Maßnahme. -/
+theorem ohne_versicherung_entzogen (h e q s : Wertung) (m : Massnahmen) : zuEntziehen h e q s .nein false m = .ja := by
   cases h <;> cases e <;> cases q <;> cases s <;> cases m <;> rfl
 
-example : zuEntziehen .ja .ja .ja .ja .ja .laufend = .nein := by decide
-example : zuEntziehen .ja .nein .ja .ja .ja .laufend = .offen := by decide
+example : zuEntziehen .ja .ja .ja .ja .nein true .laufend = .offen := by decide
+example : zuEntziehen .ja .ja .ja .ja .ja false .laufend = .nein := by decide
+example : zuEntziehen .ja .nein .ja .ja .ja false .laufend = .offen := by decide
 
 /-- § 54 Abs 11: Wiedereintragung nach Entziehung mangels Vertrauenswürdigkeit frühestens ‚nach Ablauf von fünf Jahren‘; der Tag
-fünf Jahre nach Rechtskraft zählt noch zur Frist (*Lesart*). `none`: anderer Entziehungsgrund (keine Frist genannt) oder Entziehung vor
-dem 1. Jänner 2025.
+fünf Jahre nach Rechtskraft zählt noch zur Frist (*Lesart*). Danach kommt es auf die Nachweise nach Satz 2 an (Maßnahmen zur
+Aufarbeitung und wiederhergestellte Vertrauenswürdigkeit, `nachweise`). `none`: anderer Entziehungsgrund (keine Frist genannt) oder
+Entziehung vor dem 1. Jänner 2025.
 @key 20012578/p54/abs11 -/
-def wiedereintragungMoeglich (mangelsVertrauen : Bool) (rechtskraft tag : Datum) : Option Bool :=
+def wiedereintragungMoeglich (mangelsVertrauen : Bool) (rechtskraft tag : Datum) (nachweise : Wertung) : Option Wertung :=
   if mangelsVertrauen = false || Datum.lt rechtskraft inkraft then none
-  else some (Datum.lt (rechtskraft.plusJahre 5) tag)
+  else some (if Datum.lt (rechtskraft.plusJahre 5) tag then nachweise else .nein)
 
-example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 3⟩ = some false := by decide +kernel
-example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ = some true := by decide +kernel
-example : wiedereintragungMoeglich false ⟨2026, 3, 3⟩ ⟨2027, 1, 1⟩ = none := by decide +kernel
+example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 3⟩ .ja = some .nein := by decide +kernel
+example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .ja = some .ja := by decide +kernel
+example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .offen = some .offen := by decide +kernel
+example : wiedereintragungMoeglich false ⟨2026, 3, 3⟩ ⟨2027, 1, 1⟩ .ja = none := by decide +kernel
 
 end AustrianLawLean.PsychThG.Pflichten
