@@ -1715,6 +1715,7 @@ import AustrianLawLean.Fragen.FinanzstrafrechtVollzug
 import AustrianLawLean.Fragen.FirmenbuchGericht
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
+import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.Flurverfassung
@@ -4330,7 +4331,9 @@ import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgBZG.Bienenstand
 import AustrianLawLean.VbgCampG.Begriff
 import AustrianLawLean.VbgCampG.Bewilligung
+import AustrianLawLean.VbgFischG.Aufsicht
 import AustrianLawLean.VbgFischG.Fischkarte
+import AustrianLawLean.VbgFischG.Revier
 import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgJagdG.Jagdkarte
@@ -4619,7 +4622,9 @@ import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
+import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.WrFischG.Fischkarte
+import AustrianLawLean.WrFischG.Pacht
 import AustrianLawLean.WrFwG.Betrieb
 import AustrianLawLean.WrFwG.Mitglieder
 import AustrianLawLean.WRG.Anlagen
