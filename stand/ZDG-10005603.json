@@ -78,7 +78,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/HGG/Bezuege.lean"
+        "AustrianLawLean/HGG/Bezuege.lean",
+        "AustrianLawLean/ZDG/Bezuege.lean"
       ],
       "notiz": "nur Abs 2 Z 1 zitiert"
     },
@@ -92,7 +93,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/HGG/Bezuege.lean"
+        "AustrianLawLean/HGG/Bezuege.lean",
+        "AustrianLawLean/ZDG/Bezuege.lean"
       ],
       "notiz": "nur Abs 2 zitiert"
     },
@@ -538,6 +540,239 @@
       "dateien": [
         "AustrianLawLean/ZDG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40122091",
+      "hash": "sha256:07dcf8e348b9d185a68a983ede3f992f3687fb06766146727026a9d9d381067b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40122092",
+      "hash": "sha256:fff075d6d7d748154b3415d909851feceec43b3275c06f31ac76ffa93a7ee0b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ],
+      "historisch": [
+        "NOR40014282"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40249162",
+      "hash": "sha256:082d5b2e0464932740eaa802fbe783413f12f76dff458b561223e75ae8a738bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR40249163",
+      "hash": "sha256:83f9d9658c8ceff3d3eeec2a0e23e148fb9d4df95edecc8d5bcef8abf5c6efec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40249164",
+      "hash": "sha256:304fde18b9214501e4c002a9b5c64652426d654e9a8505176d7b25e4c9bb5426",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40263256",
+      "hash": "sha256:20e363a43d272bf86ed7c04e6d06981efcda6ef52fc6ebd0427a82a79962b197",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ],
+      "historisch": [
+        "NOR40155173"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR40068178",
+      "hash": "sha256:56bf9974d6ac7ee41d0d2d394f8d7fea3c49e3ddb80a710161196ca3ac504a68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40263257",
+      "hash": "sha256:539252334b7f508e50a472e521b7e86a401c46b0c28b24bf860eab3e1e71bae6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "34b",
+      "dokumentnummer": "NOR40249167",
+      "hash": "sha256:002ac3ecdcb5e0347eea57df93aef11f8750b553790128cfe1694df85918e104",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "76b",
+      "dokumentnummer": "NOR40211695",
+      "hash": "sha256:b8d73d4556d131fe3fc83558222d7006e9c10ed8ebd9cd8e4051919cb9084053",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40270923",
+      "hash": "sha256:30ecad8fb63193d70ca51d0752c3f76a154735629d2e52b72dbb6fcd72a2b028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12061644",
+      "hash": "sha256:e8103350d97654b02a8efd865bb7eaf02223b312019dbbfafcb4985471c9249e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12061659",
+      "hash": "sha256:5ab4a9d78e18aa7fa5498700a2df42d5ba1a345c19eeb9be469355b3107e1c52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40154824",
+      "hash": "sha256:b8e547b8fdae0ae5a7c9d3d2554859b71cead5e958db895a7543ed0d639e9998",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "37b",
+      "dokumentnummer": "NOR40263258",
+      "hash": "sha256:27590c5b8edc52f0f294ebf314a063bec9d730481282cf2099daf185552b6e68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Vertretung.lean"
+      ],
+      "historisch": [
+        "NOR40068184"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "37c",
+      "dokumentnummer": "NOR40270924",
+      "hash": "sha256:052a186822801944ce452fa763b04c991a6c0dd33c7fd6315561ec9530f7cdf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Vertretung.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "37d",
+      "dokumentnummer": "NOR40263259",
+      "hash": "sha256:a5013ea582d0bad74b4ae6b73ee78c8028e330fd503fcb9a4eb1a2d8e61b3024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ZDG/Vertretung.lean"
+      ],
+      "historisch": [
+        "NOR40122097"
+      ]
     }
   ],
   "judikatur": [
@@ -613,6 +848,54 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/ZDG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §25a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZDG/Bezuege.lean"
       ]
     }
   ]
