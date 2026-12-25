@@ -214,7 +214,8 @@ example : versuchStrafbar ⟨2026, 1, 1⟩ 9 = some false := by decide
 example : versuchStrafbar ⟨2026, 1, 1⟩ 13 = none := by decide
 
 /-- § 10 Abs 2 Z 3 lit a: Bekanntgabe „längstens binnen drei Tagen nach Aufnahme“. Ob ein Ende auf einem freien Tag verschoben
-wird, ist offen. `none`: Bekanntgabe vor der Aufnahme (eine Bekanntgabe davor ist nicht geregelt) oder vor dem
+wird, ist offen. `none`: Bekanntgabe vor der Aufnahme (Lesart: „längstens“ setzt nur den spätesten Zeitpunkt, zu einer
+Bekanntgabe davor sagt der Text nichts) oder vor dem
 21. September 2024. -/
 def bekanntgabeRechtzeitig (aufnahme bekanntgabe : Datum) : Option Wertung :=
   if ab2024 aufnahme && zeitfolge aufnahme bekanntgabe then
@@ -246,29 +247,29 @@ example : fortbetriebRechtzeitig ⟨1998, 9, 1⟩ = some .ja ∧ fortbetriebRech
   decide
 
 /-- § 16 Abs 4: Darf ein beim Inkrafttreten bestehendes Bordell (in einer Gemeinde ohne Genehmigungspflicht) am Stichtag ohne
-Bewilligung weiterbetrieben werden? Eingaben: der Tag des Ansuchens (`none`: kein Ansuchen), ob die Behörde schon in erster
-Instanz entschieden hat und ob persönliche Voraussetzungen, § 7 Z 1 und § 10 eingehalten sind. Frist für das Ansuchen: ein Monat
-(1. April 1998); Weiterbetrieb längstens ein Jahr ab dem 1. März 1998, je nach Zählweise bis 28. Februar oder 1. März 1999
-(Lesart). `none`: Stichtag vor dem Inkrafttreten. -/
+Bewilligung betrieben werden? Während der Monatsfrist (bis 1. April 1998) ja, gleich ob und wann angesucht wird. Danach nur bei
+rechtzeitigem Ansuchen, eingehaltenen `voraussetzungen` (persönliche Voraussetzungen, § 7 Z 1 und § 10) und längstens ein Jahr ab
+dem 1. März 1998, je nach Zählweise bis 28. Februar oder 1. März 1999 (Lesart). `entschieden`: Die Behörde hat in erster Instanz
+entschieden; dann endet der Betrieb ohne Bewilligung. `none`: Stichtag vor dem Inkrafttreten. -/
 def altbetriebDarf (stichtag : Datum) (ansuchen : Option Datum) (entschieden voraussetzungen : Bool) : Option Wertung :=
   if !zeitfolge ⟨1998, 3, 1⟩ stichtag then none
+  else if entschieden then some .nein
   else
-    let rechtzeitig : Wertung :=
+    let angesucht : Bool :=
       match ansuchen with
-      | none => .nein
-      | some a => if Datum.le a ⟨1998, 4, 1⟩ then .ja else .nein
-    if ansuchen.isNone then some (if Datum.le stichtag ⟨1998, 4, 1⟩ then .ja else .nein)
-    else if entschieden || !voraussetzungen then some .nein
-    else
-      let jahr : Wertung :=
-        if Datum.le stichtag ⟨1999, 2, 28⟩ then .ja else if Datum.le stichtag ⟨1999, 3, 1⟩ then .offen else .nein
-      some (Wertung.und rechtzeitig jahr)
+      | none => false
+      | some a => Datum.le a ⟨1998, 4, 1⟩
+    let jahr : Wertung :=
+      if Datum.le stichtag ⟨1999, 2, 28⟩ then .ja else if Datum.le stichtag ⟨1999, 3, 1⟩ then .offen else .nein
+    some (Wertung.oder (Wertung.ofBool (Datum.le stichtag ⟨1998, 4, 1⟩))
+      (Wertung.und (Wertung.ofBool (angesucht && voraussetzungen)) jahr))
 
 example : altbetriebDarf ⟨1999, 2, 28⟩ (some ⟨1998, 3, 20⟩) false true = some .ja := by decide
 example : altbetriebDarf ⟨1999, 3, 1⟩ (some ⟨1998, 3, 20⟩) false true = some .offen := by decide +kernel
 example : altbetriebDarf ⟨1999, 3, 2⟩ (some ⟨1998, 3, 20⟩) false true = some .nein := by decide +kernel
 example : altbetriebDarf ⟨1998, 6, 1⟩ (some ⟨1998, 3, 20⟩) true true = some .nein := by decide
 example : altbetriebDarf ⟨1998, 6, 1⟩ none false true = some .nein := by decide
+example : altbetriebDarf ⟨1998, 3, 15⟩ (some ⟨1998, 4, 15⟩) false true = some .ja := by decide
 
 /-- § 16b: Plakatwerbung, die beim Inkrafttreten der Novelle LGBl. Nr. 81/2010 (25. September 2010) angebracht war, ist bis längstens
 drei Monate danach zu entfernen. Gezählt vom Tag der Kundmachung endet die Frist am Freitag, 24. Dezember 2010, gezählt vom

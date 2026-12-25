@@ -126,17 +126,18 @@ example : aufhebung false true = false ∧ aufhebung true false = false := by de
 /-- Die Gruppe der Tat in § 17. -/
 inductive Tatgruppe where
   /-- Abs 4, 4a oder 5: Anbahnung und Ausübung. -/
-  | anbahnungOderAusuebung
+  | anbahnungWerbungOderAusuebung
   /-- Alle anderen Absätze (Lokal betreiben, Freier und so weiter). -/
   | sonstige
   deriving DecidableEq
 
 /-- § 17 Abs 8 Satz 1: War die Person zur Zeit der Beanstandung 14, aber noch nicht 18 Jahre alt, und ist noch kein Verfahren
 wegen Abs 4, 4a oder 5 eingeleitet, ist wegen einer solchen Übertretung keine Strafe zu verhängen. `verfahrenBisher`: bereits
-eingeleitet. `none` = das Modell trifft keine Aussage (vor dem 1. Juni 2023, unmögliche Zeitfolge oder unter 14 Jahren). -/
+eingeleitet. Bei `sonstige` greift Abs 8 nicht (`some false`, ohne Altersprüfung). `none` = das Modell trifft keine Aussage (vor
+dem 1. Juni 2023; bei Anbahnung, Werbung oder Ausübung auch unmögliche Zeitfolge oder unter 14 Jahren). -/
 def keineStrafe (geburt beanstandung : Datum) (t : Tatgruppe) (verfahrenBisher : Bool) : Option Bool :=
   if !ab2023 beanstandung then none
-  else if t ≠ .anbahnungOderAusuebung then some false
+  else if t ≠ .anbahnungWerbungOderAusuebung then some false
   else
     match unter18 geburt beanstandung with
     | none => none
@@ -145,11 +146,11 @@ def keineStrafe (geburt beanstandung : Datum) (t : Tatgruppe) (verfahrenBisher :
       if Datum.vollendetAmAnfang geburt beanstandung 14 then some (!verfahrenBisher) else none
 
 theorem jugendliche_grenze :
-    keineStrafe ⟨2012, 3, 1⟩ ⟨2026, 3, 1⟩ .anbahnungOderAusuebung false = some true ∧
-    keineStrafe ⟨2012, 3, 2⟩ ⟨2026, 3, 1⟩ .anbahnungOderAusuebung false = none ∧
-    keineStrafe ⟨2009, 3, 1⟩ ⟨2027, 2, 28⟩ .anbahnungOderAusuebung false = some true ∧
-    keineStrafe ⟨2009, 3, 1⟩ ⟨2027, 3, 1⟩ .anbahnungOderAusuebung false = some false ∧
-    keineStrafe ⟨2012, 3, 1⟩ ⟨2026, 3, 1⟩ .anbahnungOderAusuebung true = some false ∧
+    keineStrafe ⟨2012, 3, 1⟩ ⟨2026, 3, 1⟩ .anbahnungWerbungOderAusuebung false = some true ∧
+    keineStrafe ⟨2012, 3, 2⟩ ⟨2026, 3, 1⟩ .anbahnungWerbungOderAusuebung false = none ∧
+    keineStrafe ⟨2009, 3, 1⟩ ⟨2027, 2, 28⟩ .anbahnungWerbungOderAusuebung false = some true ∧
+    keineStrafe ⟨2009, 3, 1⟩ ⟨2027, 3, 1⟩ .anbahnungWerbungOderAusuebung false = some false ∧
+    keineStrafe ⟨2012, 3, 1⟩ ⟨2026, 3, 1⟩ .anbahnungWerbungOderAusuebung true = some false ∧
     keineStrafe ⟨2012, 3, 1⟩ ⟨2026, 3, 1⟩ .sonstige false = some false := by decide +kernel
 
 /-- § 17 Abs 8 Satz 4: Höchstbetrag der Geldstrafe in Cent und Höchstdauer der Ersatzfreiheitsstrafe in Tagen, wenn die

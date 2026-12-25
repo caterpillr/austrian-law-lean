@@ -88,15 +88,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (Inkrafttreten 2011 und Übergang; Abs 3: Anpassungsfrist für damals bestehende Lokale, abgelaufen).
 * § 5 (Meldeverfahren, Beratung, Löschung), § 6 und § 7 Abs 1 bis 3b (Lokalbewilligung, Kenntnisnahme,
   Änderungsanzeigen samt Pläne und Ziviltechnikerbestätigung), § 8 (Betreiberprüfung), § 10 Abs 1
-  (zeitliche und örtliche Beschränkungen), § 11 bis § 14 (Aufträge, Untersagung, Schließung), § 15
-  (Befugnisse), § 17 Abs 1, Abs 5 lit b und c, Abs 7 bis 12 außer den modellierten Höchstsätzen.
+  (zeitliche und örtliche Beschränkungen), § 11 bis § 13 (Aufträge, Untersagung), § 15
+  (Befugnisse), § 17 Abs 1, Abs 5 lit b und c, Abs 9 und 10 bis 12 außer den modellierten Höchstsätzen.
 * Die Wiederholungsregeln des VStG. Sofortschließung und Bescheidfrist (§ 14 Abs 1, 2 und 4), § 17 Abs 7, 8 und 9a:
   `WrProstG.Verfahren`.
-* Der Tatbestand ‚Ausübung trotz Verbot‘ gibt
-  die Höchststrafe ohne diesen Strafverzicht an.
+* Der Tatbestand ‚Ausübung trotz Verbot‘ gibt die Höchststrafe ohne den Strafverzicht des § 17 Abs 8 an
+  (`WrProstG.Verfahren.keineStrafe`).
 * § 17 Abs 4 lit c (Gebäude mit verbotener Ausübung nach § 6 Abs 1 lit a oder c), Abs 4a (Werbung nach § 10 Abs 2) und Abs 6 lit b
-  und Abs 6a. § 17 Abs 7 (keine Verwaltungsübertretung, wenn die Tat zugleich einen gerichtlich strafbaren Tatbestand bildet): die
-  Strafrahmen des Moduls gelten nur, wenn das nicht der Fall ist.
+  und Abs 6a. Die
+  Strafrahmen des Moduls gelten nur, wenn die Tat nicht zugleich gerichtlich strafbar ist (§ 17 Abs 7, `WrProstG.Verfahren`).
 * § 7 Abs 3a Satz 2 bis 6 (Bestätigung der Ziviltechnikerin oder des Ziviltechnikers, Kenntnisnahme; Betrieb der veränderten Teile erst
   ab der rechtskräftigen Kenntnisnahme). Die Funktion `aenderungDarfBegonnen` sagt nur, ob die Änderung nach Satz 1 vorgenommen werden darf, nicht,
   ob die veränderten Teile betrieben werden dürfen.
