@@ -82,6 +82,8 @@ Hochschulstudium, begonnen hat und eine Unterbrechung der Ausbildung eine außer
 **Rechtsprechung:** VwGH 23. 5. 2000, 2000/11/0009 (ECLI:AT:VWGH:2000:2000110009.X01): »Damit war sein Aufschiebungsantrag am zweiten Satz des § 14 Abs 2 ZDG zu messen«
 
 VwGH 17. 11. 1998, 98/11/0122 (ECLI:AT:VWGH:1998:1998110122.X02): »Andernfalls ist der Aufschubantrag an § 14 Abs 2 erster Satz ZDG idF der ZDGNov 1996 zu messen«
+(‚andernfalls‘: wenn die Ausbildung nicht dieselbe ist wie die, für die schon ein Aufschub bewilligt wurde; ob das Jahr schon abgelaufen war, sagt
+der Rechtssatz nicht)
 
 VwGH 20. 2. 2013, 2012/11/0081 (ECLI:AT:VWGH:2013:2012110081.X01): Für Satz 1 kommt es darauf an, dass der Antragsteller bei Erlassung des
 Bescheids nicht so zugewiesen war, dass er den Zivildienst binnen Jahresfrist anzutreten hatte.

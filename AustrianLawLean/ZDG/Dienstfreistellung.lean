@@ -63,7 +63,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Wo die frühere Fassung anders war, geben die Funktionen für ältere Fälle `none`: § 23a Abs 6 und 7 seit 19. Juli 2024 (`NOR40222257`
-hat beide nicht); § 23a Abs 4a, § 23b (früher zwei Wochen mit Anrechnung, `NOR12065695`) und § 16 Abs 3 und 4 (früher andere Voraussetzungen,
+hat beide nicht); § 23a Abs 4a (bis 18. Juli 2024 zwei Tage ‚auch getrennt‘ statt
+‚auch stundenweise‘ zu verbrauchen, `NOR40222257`; ohne Wirkung auf die Funktion), § 23b (früher zwei Wochen mit Anrechnung, `NOR12065695`) und § 16 Abs 3 und 4 (früher andere Voraussetzungen,
 `NOR40068162`) seit 1. November 2010; § 15 Abs 2 Z 3 seit 1. Oktober 2013 (davor der dritte Tag, `NOR40122082`); § 15 Abs 2 Z 1, 2, 4 und 5 und § 23c Abs 4 seit 19. Juli 2024 (`NOR40211681`, `NOR40211684`); § 16 Abs 1 seit 1. November 2010; § 19a Abs 2 für Dienstunfähigkeit
 ab 1. Jänner 2019, auch bei früherem Antritt (§ 76b Abs 14; vom 1. November 2010 an zuvor durchgehend mehr als 18 Tage, `NOR40122084`, davor
 eine andere Regel, `NOR40068166`). § 23a Abs 2 bis 5 standen in `NOR40068170`
@@ -172,7 +173,8 @@ example :
 
 /-! ## Besondere Freistellungen (§ 23a Abs 4a, 5, 6, 7 und § 23b) -/
 
-/-- §§ 23a Abs 4a und 23b gelten in der heutigen Gestalt seit dem 1. November 2010 (bis 31. Oktober 2010: § 23b mit zwei Wochen und
+/-- § 23b gilt in der heutigen Gestalt und § 23a Abs 4a mit denselben Voraussetzungen und zwei Tagen seit dem 1. November 2010 (stundenweise
+    erst seit dem 19. Juli 2024, davor ‚auch getrennt‘, `NOR40222257`; bis 31. Oktober 2010: § 23b mit zwei Wochen und
     Anrechnung, `NOR12065695`; kein Abs 4a, `NOR40068170`). -/
 def abSonderfrei : Datum := ⟨2010, 11, 1⟩
 
