@@ -46,9 +46,10 @@ theorem frage_stmk_nie_bestanden :
 
 /-- **Frage:** Wird eine 16-Jährige in Wien beim ersten Mal wegen verbotener Ausübung der Prostitution bestraft?
     **Antwort:** Nein, wenn noch kein Verfahren wegen § 17 Abs 4, 4a oder 5 eingeleitet worden ist (§ 17 Abs 8 WPG 2011);
-    ihr ist ein Beratungsgespräch aufzutragen. -/
+    ihr ist ein Beratungsgespräch aufzutragen. Versäumt sie es aus eigenem Verschulden, kann sie bis 200 Euro bestraft werden. -/
 theorem frage_wr_jugendliche :
-    AustrianLawLean.WrProstG.Verfahren.keineStrafe ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ .anbahnungOderAusuebung false = some true := by
+    AustrianLawLean.WrProstG.Verfahren.keineStrafe ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ .anbahnungWerbungOderAusuebung false = some true ∧
+    AustrianLawLean.WrProstG.Verfahren.strafeOhneGespraech true true false true = some (20000, 2) := by
   decide +kernel
 
 /-- **Frage:** Die Behörde hat in Wien ein Lokal am 2. März 2026 sofort geschlossen und erlässt den schriftlichen Bescheid
@@ -69,7 +70,8 @@ theorem frage_ktn_widerruf :
     nach § 7 lit b und h neu geprüft werden, wenn diese Voraussetzungen bei der ersten Bewilligung vorlagen?
     **Antwort:** Nein (§ 11 K-PRG). -/
 theorem frage_ktn_aenderung :
-    AustrianLawLean.KtnProstG.Verfahren.pruefungParagraph7litBundH ⟨2026, 1, 1⟩ true false = some false := by decide
+    AustrianLawLean.KtnProstG.Verfahren.pruefungLitB ⟨2026, 1, 1⟩ true false = some false ∧
+    AustrianLawLean.KtnProstG.Verfahren.pruefungLitH ⟨2026, 1, 1⟩ false true false = some false := by decide
 
 /-- **Frage:** Reicht es in Niederösterreich, das Prostitutionslokal der Gemeinde am Tag nach der Aufnahme anzuzeigen?
     **Antwort:** Nein, die Anzeige ist „vorher“ zu erstatten (§ 4 NÖ Prostitutionsgesetz). -/

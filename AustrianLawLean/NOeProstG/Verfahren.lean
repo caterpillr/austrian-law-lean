@@ -31,9 +31,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
+* VwGH 29. 4. 2015, Ro 2014/03/0071, ECLI:AT:VWGH:2015:RO2014030071.J03 (zu § 4 in der Fassung von 1984): Die Anzeige ist ein
+  Anbringen nach § 13 AVG; ist die Anbahnung oder Ausübung nach einer (auch später erlassenen) Verordnung der Gemeinde
+  unzulässig, hat die Behörde sie der anzeigenden Partei mit Bescheid zu untersagen. Die Untersagung ist nicht modelliert.
 * VwGH 18. 5. 2010, 2007/09/0203, ECLI:AT:VWGH:2010:2007090203.X02 (zu §§ 4 und 6 Z 2 in der Fassung von 1984, zur Frage,
-  was eine geschlechtliche Handlung ist); für die hier modellierten Regeln (Anzeige „vorher“, Verhältnis zum Strafrecht,
-  § 9) ergab die Abfrage nach ‚ProstG NÖ 1984 §6‘ am 25. Dezember 2026 keinen Rechtssatz.
+  was eine geschlechtliche Handlung ist). Zu § 6 Abs 2 und § 9 ergab die Abfrage nach ‚ProstG NÖ 1984 §6‘ am 25. Dezember
+  2026 keinen Rechtssatz.
 
 ## Geltungsbeginn
 
@@ -48,7 +51,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* § 4 Satz 2 (juristische Personen: Daten), § 5 (Verordnungen der Gemeinde), § 7 und § 8 (Mitwirkung, Daten), § 9 Abs 1 bis 3
+* Die Untersagung mit Bescheid nach einer Anzeige (VwGH Ro 2014/03/0071), § 4 Satz 2 (juristische Personen: Daten), § 5 (Verordnungen der Gemeinde), § 7 und § 8 (Mitwirkung, Daten), § 9 Abs 1 bis 3
   (Befugnisse), § 10 Abs 2 (Verordnungen vor dem Inkrafttreten). § 10 Abs 3 ist in `NOeProstG.Querschnitt`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -101,13 +104,14 @@ example : bescheinigungRechtzeitig ⟨2026, 1, 1⟩ 24 = some true ∧ bescheini
     bescheinigungRechtzeitig ⟨2021, 4, 13⟩ 1 = none := by decide
 
 /-- § 9 Abs 5: Zulässigkeit des verdeckten Einsatzes. `verdacht`: begründeter Verdacht einer Tat nach § 6; `erforderlich`: zur
-Ermittlung oder Aufklärung erforderlich. „nur … wenn“: fehlt eines, ist er unzulässig; liegen beide vor, ist er zulässig. -/
+Ermittlung oder Aufklärung erforderlich. „nur … wenn und soweit“: Fehlt eines, ist er unzulässig (`nein`); liegen beide vor, ist er
+damit noch nicht in jedem Umfang zulässig („soweit“), das Ergebnis bleibt `offen`. -/
 def verdecktZulaessig (stichtag : Datum) (verdacht erforderlich : Wertung) : Option Wertung :=
-  if ab2021 stichtag then some (Wertung.und verdacht erforderlich) else none
+  if ab2021 stichtag then some (if Wertung.und verdacht erforderlich = .nein then .nein else .offen) else none
 
 theorem verdeckt_nur_mit_beidem (w : Wertung) :
     verdecktZulaessig ⟨2026, 1, 1⟩ .nein w = some .nein ∧ verdecktZulaessig ⟨2026, 1, 1⟩ w .nein = some .nein ∧
-    verdecktZulaessig ⟨2026, 1, 1⟩ .ja .ja = some .ja := by
+    verdecktZulaessig ⟨2026, 1, 1⟩ .ja .ja = some .offen := by
   cases w <;> decide
 
 end AustrianLawLean.NOeProstG.Verfahren

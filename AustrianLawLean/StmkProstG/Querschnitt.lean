@@ -72,8 +72,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 3 Abs 2 Z 1 und Abs 3 (Anbahnung und Ausübung nur in bewilligten Örtlichkeiten), Abs 2 Z 2 (Hausbesuche; nur zitiert), Abs 4 (Verbote der
   Wohnungsprostitution, der Kennzeichnung und der Werbung) und Abs 5 (Ausweis nach § 10 Abs 1 Z 2).
 * § 4 Abs 4 und Abs 5 (Antrag, Unterlagen), § 5 (mündliche Verhandlung, Ortsaugenschein), § 6 Z 1 und 2, § 7 Z 2 bis 6 (Schiffe, Wohnwagen,
-  Gebäude mit anderen Zwecken, Hygiene, Brandschutz), § 9 (verantwortliche Vertretung im Einzelnen), § 10 Abs 3 bis 6
-  (Zutritt, Auskunft, Hausverbot), § 13 (Verordnungen), § 15 Abs 1 (Einzelne Tatbestände mit
+  Gebäude mit anderen Zwecken, Hygiene, Brandschutz), § 9 (verantwortliche Vertretung im Einzelnen), § 10 Abs 3 bis 5
+  (Zutritt, Auskunft), § 13 (Verordnungen), § 15 Abs 1 (Einzelne Tatbestände mit
   Strafrahmen; im Modell nur die Höchst- und Mindestbeträge der Ziffern 1 bis 12).
 * § 11a Abs 5 und 6 (Bestätigung des Eintritts der Genehmigung, Anwendung der §§ 68 bis 70 AVG) und die Einzelheiten der elektronischen Zustellung nach Abs 2; § 9 Abs 2 (persönliche Voraussetzungen der Vertreterin oder des Vertreters).
 * § 8 Abs 1 Satz 2 (vorherige Anzeige von Aufnahme, Unterbrechung und Wiederaufnahme des Betriebs).

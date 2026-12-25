@@ -32,8 +32,6 @@ Frist nicht eingehalten, gelten die getroffenen Maßnahmen als aufgehoben.“
 regelmäßigen Abständen, mindestens jedoch alle zwei Jahre, beginnend mit dem Eintritt der Rechtskraft der Bewilligung, zu
 überprüfen.“
 
-§ 17 Abs 2 Oö. SDLG: „Der Versuch ist strafbar.“
-
 § 19 Abs 4 Oö. SDLG: „Bis zum Inkrafttreten dieses Landesgesetzes erworbene Berechtigungen, Bewilligungen oder Kenntnisnahmen durch die
 Gemeinde nach dem Oö. Polizeistrafgesetz gelten im Rahmen ihres Umfangs und ihrer zeitlichen Befristung, längstens jedoch für die
 Dauer von 18 Monaten nach Inkrafttreten dieses Landesgesetzes, als Berechtigungen oder Bewilligungen im Sinn dieses
@@ -51,8 +49,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * Rechtssätze des VwGH unter ‚SDLG OÖ 2012 §10‘ und ‚§11‘ gibt es im RIS nicht (Abfrage am 25. Dezember 2026, je 0 Treffer).
-  Die Volltextsuche (VwGH ‚Oö. Sexualdienstleistungsgesetz‘, LVwG ‚Sexualdienstleistungsgesetz‘) ergab je zwei Entscheidungen; ihre
-  Normzeilen nennen §§ 1 bis 4 des Gesetzes (VwGH Ro 2014/04/0060, Ra 2016/03/0048), nicht die hier modellierten Paragraphen.
+  Die Volltextsuche (VwGH ‚Oö. Sexualdienstleistungsgesetz‘) ergab VwGH Ro 2014/04/0060 (Normzeile: §§ 1, 2 und 3 des
+  Gesetzes) und Ra 2016/08/0048 (ASVG); die zwei Treffer beim LVwG (‚Sexualdienstleistungsgesetz‘) nennen in der Normzeile
+  nicht das oberösterreichische Gesetz.
 
 ## Geltungsbeginn
 
@@ -70,6 +69,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
+* § 11 Abs 4 (Wirkung der Schließung: kein Betrieb trotz Bewilligung; Aufhebung bei Wegfall des Grundes), § 17 Abs 2 (der
+  Versuch ist strafbar).
 * § 8 Abs 2 außer Z 5 lit b, § 9 (Vertretung), § 11 Abs 1 (Mängelauftrag, „angemessene Frist“) und Abs 3 Satz 1 (Sofortmaßnahmen),
   § 12 (Peep-Shows), § 13 (Hausbesuche), § 19 Abs 2, 3 und 5 (Verordnungen, Anpassung binnen sechs Monaten nach Inkrafttreten der
   Verordnung nach § 6 Abs 2, deren Datum hier nicht gelesen ist).

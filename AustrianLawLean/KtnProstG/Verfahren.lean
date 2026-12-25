@@ -43,8 +43,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * Rechtssätze des VwGH unter ‚ProstG Krnt 1990 §10‘ und ‚§11‘ gibt es im RIS nicht (Abfrage am 25. Dezember 2026, je 0 Treffer).
-  Die Volltextsuche nach ‚Kärntner Prostitutionsgesetz‘ ergab 14 Entscheidungen des VwGH; die Normzeilen der angezeigten
-  Treffer zum Gesetz nennen §§ 2, 4, 5 und 16, nicht §§ 10, 11 oder 17.
+  Die Volltextsuche nach ‚Kärntner Prostitutionsgesetz‘ ergab 14 Entscheidungen des VwGH; ihre Normzeilen nennen vom K-PRG
+  §§ 2, 4, 5, 12 (96/10/0148) und 16, nicht §§ 10, 11 oder 17.
 
 ## Geltungsbeginn
 
@@ -60,9 +60,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* § 10 Abs 1 Satz 4 und 5 (Verständigung; Aufhebung, wenn der Grund weggefallen ist), § 10 Abs 2 Zustellfiktion, § 11 Satz 1
-  und 2 (ob eine Änderung bewilligungspflichtig ist: Tatfrage ohne eigene Rechnung), die
-  Art II der Novellen LGBl. Nr. 10/2005 und 105/2012 (letzterer für die Frage, welche Fassung des § 7 lit b gilt: nicht gelesen).
+* § 10 Abs 1 Satz 4 und 5 (Verständigung; Aufhebung, wenn der Grund weggefallen ist) und § 10 Abs 2 (Zustellfiktion).
+* § 11 Satz 1 und 2 (ob eine Änderung bewilligungspflichtig ist: Tatfrage ohne eigene Rechnung).
+* Art II der Novelle LGBl. Nr. 10/2005 (Antrag für die verantwortliche Person) und Art II Abs 3 der Novelle LGBl. Nr. 105/2012
+  (anhängige Verfahren). Die frühere Fassung des § 7 lit b, auf die Art II Abs 2 lit a verweist, ist nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -136,15 +137,22 @@ example : pruefungUeberfaellig ⟨2025, 5, 6⟩ none ⟨2026, 5, 6⟩ = some fal
 example : pruefungUeberfaellig ⟨2025, 5, 6⟩ none ⟨2026, 5, 7⟩ = some true := by decide +kernel
 example : pruefungUeberfaellig ⟨2020, 5, 6⟩ (some ⟨2026, 1, 5⟩) ⟨2026, 5, 7⟩ = some false := by decide +kernel
 
-/-- § 11 Satz 3: Sind die sachlichen Voraussetzungen des § 7 lit b und h bei der Änderungsbewilligung zu prüfen? Nicht, wenn sie
-bei der erstmaligen Erteilung vorlagen und die Änderung keine Anhebung der Höchstzahl der Personen bezweckt. -/
-def pruefungParagraph7litBundH (stichtag : Datum) (lagenBeiErsterteilungVor anhebungHoechstzahl : Bool) : Option Bool :=
-  if ab2014 stichtag then some (anhebungHoechstzahl || !lagenBeiErsterteilungVor) else none
+/-- § 11 Satz 3: Ist § 7 lit b bei der Änderungsbewilligung zu prüfen? Nicht, wenn die Voraussetzung bei der erstmaligen
+Erteilung vorlag und die Änderung keine Anhebung der Höchstzahl der Personen bezweckt. Für Bewilligungen, die beim Inkrafttreten
+der Novelle LGBl. Nr. 105/2012 rechtskräftig waren, gilt nach Art II Abs 2 lit a dabei § 7 lit b in der früheren Fassung (deren
+Text ist nicht modelliert). -/
+def pruefungLitB (stichtag : Datum) (lagBeiErsterteilungVor anhebungHoechstzahl : Bool) : Option Bool :=
+  if ab2014 stichtag then some (anhebungHoechstzahl || !lagBeiErsterteilungVor) else none
+
+/-- § 11 Satz 3 mit Art II Abs 2 lit b LGBl. Nr. 105/2012: Ist § 7 lit h zu prüfen? Bei einer Altbewilligung (beim Inkrafttreten
+der Novelle rechtskräftig) nur, wenn die Änderung eine Anhebung der Höchstzahl bezweckt; sonst wie bei lit b. -/
+def pruefungLitH (stichtag : Datum) (altbewilligung lagBeiErsterteilungVor anhebungHoechstzahl : Bool) : Option Bool :=
+  if ab2014 stichtag then some (anhebungHoechstzahl || (!altbewilligung && !lagBeiErsterteilungVor)) else none
 
 theorem aenderung_ohne_pruefung :
-    pruefungParagraph7litBundH ⟨2026, 1, 1⟩ true false = some false ∧
-    pruefungParagraph7litBundH ⟨2026, 1, 1⟩ true true = some true ∧
-    pruefungParagraph7litBundH ⟨2026, 1, 1⟩ false false = some true := by decide
+    pruefungLitB ⟨2026, 1, 1⟩ true false = some false ∧ pruefungLitB ⟨2026, 1, 1⟩ false false = some true ∧
+    pruefungLitH ⟨2026, 1, 1⟩ false false false = some true ∧ pruefungLitH ⟨2026, 1, 1⟩ true false false = some false ∧
+    pruefungLitH ⟨2026, 1, 1⟩ true false true = some true := by decide
 
 /-- § 17 Abs 2: Ein beim Inkrafttreten bewilligtes Bordell gilt drei Jahre als nach diesem Gesetz bewilligt. Je nach Zählweise
 endet der Zeitraum am 31. Oktober oder am 1. November 1993 (Lesart): dort bleibt das Ergebnis `offen`. `none`: Stichtag vor
@@ -163,23 +171,23 @@ example : altbewilligungGilt ⟨1993, 10, 31⟩ true = some .ja ∧ altbewilligu
 def bisMonatsfrist (tag : Datum) : Wertung :=
   if Datum.le tag ⟨1990, 12, 1⟩ then .ja else if Datum.le tag ⟨1990, 12, 3⟩ then .offen else .nein
 
-/-- § 17 Abs 4: Ein beim Inkrafttreten bestehendes Bordell in einer Gemeinde ohne Bewilligungspflicht darf nach dem
-Ansuchen binnen einem Monat (bis 1. Dezember 1990, ein Samstag, verschoben auf Montag, 3. Dezember; ob verschoben wird, ist
-offen) längstens ein Jahr ab dem 1. November 1990 weiterbetrieben werden, bis die Behörde in erster Instanz entscheidet.
-`voraussetzungen`: persönliche Voraussetzungen und § 8 Abs 1 bis 4 eingehalten. Ohne Ansuchen endet der Weiterbetrieb mit dem
-Ablauf der Monatsfrist. Das Jahresende liegt je nach Zählweise am 31. Oktober oder am 1. November 1991. `none`: Stichtag vor
-dem Inkrafttreten. -/
+/-- § 17 Abs 4: Darf ein beim Inkrafttreten bestehendes Bordell in einer Gemeinde ohne Bewilligungspflicht am Stichtag ohne
+Bewilligung betrieben werden? Während der Monatsfrist (bis 1. Dezember 1990, ein Samstag; ob das Ende auf Montag, 3. Dezember,
+rückt, ist offen) ja, gleich ob und wann angesucht wird. Danach nur bei rechtzeitigem Ansuchen, eingehaltenen `voraussetzungen`
+(persönliche Voraussetzungen und § 8 Abs 1 bis 4) und längstens ein Jahr ab dem 1. November 1990, je nach Zählweise bis
+31. Oktober oder 1. November 1991. `entschieden`: Die Behörde hat in erster Instanz entschieden; dann endet der Betrieb ohne
+Bewilligung. `none`: Stichtag vor dem Inkrafttreten. -/
 def altbordellDarf (stichtag : Datum) (ansuchen : Option Datum) (entschieden voraussetzungen : Bool) : Option Wertung :=
   if !zeitfolge ⟨1990, 11, 1⟩ stichtag then none
+  else if entschieden then some .nein
   else
-    match ansuchen with
-    | none => some (bisMonatsfrist stichtag)
-    | some a =>
-      if entschieden || !voraussetzungen then some .nein
-      else
-        let jahr : Wertung :=
-          if Datum.le stichtag ⟨1991, 10, 31⟩ then .ja else if Datum.le stichtag ⟨1991, 11, 1⟩ then .offen else .nein
-        some (Wertung.und (bisMonatsfrist a) jahr)
+    let angesucht : Wertung :=
+      match ansuchen with
+      | none => .nein
+      | some a => bisMonatsfrist a
+    let jahr : Wertung :=
+      if Datum.le stichtag ⟨1991, 10, 31⟩ then .ja else if Datum.le stichtag ⟨1991, 11, 1⟩ then .offen else .nein
+    some (Wertung.oder (bisMonatsfrist stichtag) (Wertung.und angesucht (Wertung.und jahr (Wertung.ofBool voraussetzungen))))
 
 theorem altbordell_grenze :
     altbordellDarf ⟨1991, 1, 1⟩ (some ⟨1990, 12, 1⟩) false true = some .ja ∧
@@ -189,5 +197,7 @@ theorem altbordell_grenze :
 example : altbordellDarf ⟨1991, 11, 1⟩ (some ⟨1990, 11, 5⟩) false true = some .offen := by decide
 example : altbordellDarf ⟨1991, 1, 1⟩ (some ⟨1990, 11, 5⟩) true true = some .nein := by decide
 example : altbordellDarf ⟨1990, 12, 4⟩ none false true = some .nein := by decide
+/- Während der Monatsfrist darf auch, wer erst später ansucht. -/
+example : altbordellDarf ⟨1990, 11, 15⟩ (some ⟨1990, 12, 10⟩) false true = some .ja := by decide
 
 end AustrianLawLean.KtnProstG.Verfahren
