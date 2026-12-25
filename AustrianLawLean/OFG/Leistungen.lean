@@ -52,10 +52,11 @@ festgestellten Wert stets; das Modell folgt ihr nicht, weil es dem Opfer schaden
 * § 11 Abs 13 OFG: Der Anspruch auf Rentenfürsorge besteht auch, wenn die Amtsbescheinigung nur wegen fehlender österreichischer
   Staatsbürgerschaft nach dem 27. April 1945 nicht zusteht; das Modell verlangt die Amtsbescheinigung ausnahmslos.
 * Ausweise für Hinterbliebene (§ 1 Abs 3 lit a bis d, § 4 Abs 1 und 3 für sie): nur Opfer nach § 1 Abs 1 und Abs 2 sind im Modell.
-* Die Hinterbliebenenrente (§ 11 Abs 3), die Unterhaltsrente (§ 11 Abs 5) und die Zulage für Haft nach § 11 Abs 2
-  (38,59 € und Valorisierung), die Rentenfürsorge nach § 11 Abs 6 ff.
+* In diesem Modul nicht: die Unterhaltsrente (§ 11 Abs 5), die Zulagen und § 11 Abs 6 ff. stehen in
+  `AustrianLawLean.OFG.Rentenfuersorge`; die Hinterbliebenenrente (§ 11 Abs 3) der Höhe nach ist nicht modelliert.
 * Heilfürsorge (§ 12, Krankenversicherung, Krankengeld) und die übrigen Begünstigungen und Fürsorgemaßnahmen (§§ 2, 5 bis
-  10, 13 ff.), die Entschädigung für Haft (§§ 13a bis 13c) und das Verfahren (§§ 3, 17 ff.).
+  10, 13, 13e, 15a ff.) und das Verfahren (§§ 3, 17 ff.). Die Entschädigungen der §§ 13a, 13c und 14 bis 14d stehen in
+  `AustrianLawLean.OFG.Haftentschaedigung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

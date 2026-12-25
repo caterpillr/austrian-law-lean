@@ -31,10 +31,141 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean",
+        "AustrianLawLean/Fragen/BestattungRest.lean",
         "AustrianLawLean/NOeBestG/Fristen.lean",
-        "AustrianLawLean/Fragen/BestattungRest.lean"
+        "AustrianLawLean/NOeBestG/Grab.lean"
       ],
       "notiz": "Abs 1 und 2: Bestattungsfrist vier bzw. zehn Tage nach Todesbescheinigung, Aufschub über zehn Tage (gültig ab 7. 7. 2015)"
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40014732",
+      "hash": "sha256:7e9ecb57407ca2c2e316af8cabb3e7b6b31acbc9a97877b6e9866a4f170b721c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ],
+      "historisch": [
+        "LNO40009940"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40014740",
+      "hash": "sha256:91bfccca335305c5fb89bd7135d14d25523b8c7cbba04e6287758f44e94b0813",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ],
+      "historisch": [
+        "LNO40009948"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LNO40014741",
+      "hash": "sha256:120664e404a4da5f62ddeac8d3fbeeed13389fc23ae84425f0beb75e9988a0ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LNO40014742",
+      "hash": "sha256:b8ba99107ae6e8cbf3889cc3014a053fd6645bb0c75a0b2b58559f34a24ea733",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LNO40014746",
+      "hash": "sha256:e2a780d0a32905eee5b123bf32b08746cc75c26706d9178022afb00fb7b75c15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40009951",
+      "hash": "sha256:9435baf34f37023ee0e3319152184dbeaa79e493ad225373d38a6615c1ab40e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LNO40046263",
+      "hash": "sha256:155b9c66f3f71badc80157d995b9b1ec7918c8774de847ed4ba799415631aac8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Strafen.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStrafen.lean"
+      ],
+      "historisch": [
+        "LNO40014753"
+      ]
+    },
+    {
+      "kurz": "NOe-BestG-2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40014737",
+      "hash": "sha256:2db7746fc3540ef3b69bb7dd3a1a8d9331c658f1ddfb2245a6ba112838b0a273",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Grab.lean"
+      ],
+      "notiz": "Abs 3: Verlängerung der Mindestruhefrist in der Friedhofsordnung"
     }
   ]
 }

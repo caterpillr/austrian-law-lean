@@ -14,7 +14,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/OFG/Anspruch.lean"
+        "AustrianLawLean/OFG/Anspruch.lean",
+        "AustrianLawLean/OFG/Tatbestaende.lean"
+      ],
+      "historisch": [
+        "NOR40016481"
       ]
     },
     {
@@ -40,7 +44,137 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/OFG/Leistungen.lean"
+        "AustrianLawLean/OFG/Leistungen.lean",
+        "AustrianLawLean/OFG/Rentenfuersorge.lean"
+      ],
+      "historisch": [
+        "NOR40065056"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40019740",
+      "hash": "sha256:f18182f9828f11aa1df5f7acfe94d66aa202a0467ebe1dd06392468afd3a1fa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OFG/Rentenfuersorge.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40019744",
+      "hash": "sha256:0666cede15e1c5d54479b4927fdf016b205361777de7fd22b6bfd9afe1499c2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OFG/Haftentschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "13c",
+      "dokumentnummer": "NOR40262466",
+      "hash": "sha256:2ae68c13663c7d88ccf614171c17a94f66d1f68c02e75c22e41f3d850481ccd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OFG/Haftentschaedigung.lean"
+      ],
+      "historisch": [
+        "NOR12092784"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40019745",
+      "hash": "sha256:79e90442d251fdab4aca2f1d945e4289c2cbe582eb65308cee4bd34cf8f1640d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OFG/Haftentschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40019746",
+      "hash": "sha256:8193285769e81712cce4074dbaa6532287bebf4aa6c1d30f3db149e55eb36691",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OFG/Haftentschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40019747",
+      "hash": "sha256:11d3ea7e1a20b8b33c4eb542a22f93c2fa2b1a1fd250d1d6eaeee451fbb75665",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OFG/Haftentschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40019748",
+      "hash": "sha256:c7eab1d535741da3d35ad28957e18b6816ce282a2bcc4a2da5d87f302b1e8250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OFG/Haftentschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "NOR40262467",
+      "hash": "sha256:1b33ef327007e8047939974f6c1ef5b3bad73a8bff7c9bfe5fb0096fe6f7c6fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OFG/Haftentschaedigung.lean"
+      ],
+      "historisch": [
+        "NOR12092791"
+      ]
+    },
+    {
+      "kurz": "OFG 1947",
+      "gesetzesnummer": "10008113",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40262468",
+      "hash": "sha256:158ec2d573529d84b35311017a95d7fd9d4ff56903677ad943679befb4b92552",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OFG/Tatbestaende.lean"
+      ],
+      "historisch": [
+        "NOR40136929"
       ]
     }
   ],
