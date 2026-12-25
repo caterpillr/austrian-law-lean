@@ -101,7 +101,7 @@ theorem gasthaus_ab_16 : gasthausErlaubt 16 (Uhrzeit.um 3 0) false = true := by
   decide
 
 /-- § 26: die Altersgrenzen 14 und 16 und die Unbedenklichkeit. -/
-theorem grenzfaelle_naechtigung :
+theorem salzburg_grenzfaelle_naechtigung :
     naechtigungVerboten 13 false .ja = .ja ∧ naechtigungVerboten 14 false .ja = .nein ∧
     naechtigungVerboten 14 false .nein = .ja ∧ naechtigungVerboten 14 false .offen = .offen ∧
     naechtigungVerboten 13 true .nein = .nein := by
@@ -114,7 +114,7 @@ theorem grenzfaelle_veranstaltung :
   decide
 
 /-- Außerhalb von Veranstaltungen gilt § 24; ist schon die Straße verboten, bleibt es dabei. -/
-theorem grenzfaelle_aufenthalt :
+theorem salzburg_grenzfaelle_aufenthalt :
     aufenthaltErlaubtW ⟨13, Ort.strasse, Uhrzeit.um 12 0, none, false, false⟩ = some true ∧
     aufenthaltErlaubtW ⟨13, ⟨true, false, true, false⟩, Uhrzeit.um 3 0, none, false, false⟩ = some false := by
   decide

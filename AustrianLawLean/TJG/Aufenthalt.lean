@@ -92,14 +92,14 @@ theorem grenzfaelle_veranstaltung_gasthaus :
   decide
 
 /-- § 16 Abs 5 und 6: Anlass und Zustimmung müssen beide vorliegen; die Grenze ist 16. -/
-theorem grenzfaelle_naechtigung :
+theorem tirol_grenzfaelle_naechtigung :
     naechtigungVerboten 15 false true false = true ∧ naechtigungVerboten 15 false false true = true ∧
     naechtigungVerboten 15 false true true = false ∧ naechtigungVerboten 15 true false false = false ∧
     naechtigungVerboten 16 false false false = false := by
   decide
 
 /-- Außerhalb von Veranstaltungen gilt § 13; ist schon die Straße verboten, bleibt es dabei. -/
-theorem grenzfaelle_aufenthalt :
+theorem tirol_grenzfaelle_aufenthalt :
     aufenthaltErlaubtW ⟨13, Ort.strasse, Uhrzeit.um 12 0, none, false, false⟩ = some true ∧
     aufenthaltErlaubtW ⟨13, ⟨true, false, true, false⟩, Uhrzeit.um 3 0, none, false, false⟩ = some false := by
   decide
