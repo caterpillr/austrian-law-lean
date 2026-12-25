@@ -13,7 +13,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Röntgenbildern, Videoaufnahmen und anderen Bestandteilen von Krankengeschichten, deren Beweiskraft nicht 30 Jahre hindurch
   gegeben ist, für mindestens zehn Jahre, falls nicht die ärztliche Leitung der Krankenanstalt aus besonderen Gründen für den
   Einzelfall eine längere Aufbewahrung anordnet“
-* **§ 36 Abs 10:** „Soweit die oben stehenden Bestimmungen für ambulante Untersuchungen und Behandlungen in Betracht kommen, gelten
+* **§ 36 Abs 11:** „Soweit die oben stehenden Bestimmungen für ambulante Untersuchungen und Behandlungen in Betracht kommen, gelten
   sie mit der Maßgabe, dass die Aufbewahrungsfrist mindestens 10 Jahre beträgt.“
 * **§ 68 Abs 2:** „Im Übrigen sind nicht anstaltsbedürftige Begleitpersonen aufzunehmen, wenn dies räumlich möglich ist.“
 * **§ 70 Abs 1:** „In Anstaltspflege befindliche Personen sind zu entlassen, wenn sie auf Grund des Ergebnisses einer
@@ -28,7 +28,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Stichtage
 
 Alle Funktionen rechnen Fassungen ab 7. Dezember 2012 (Inkrafttreten, § 118) und geben davor `offen`. Die Aufbewahrungsfristen
-(§ 36 Abs 7 und 10), die Entlassungsgründe (§ 70 Abs 1 und 3) und die Obduktion (§ 71 Abs 1 und 2) lauten seit 2012 gleich;
+(§ 36 Abs 7 und 11), die Entlassungsgründe (§ 70 Abs 1 und 3) und die Obduktion (§ 71 Abs 1 und 2) lauten seit 2012 gleich;
 spätere Änderungen betreffen Verweise, Befunde und die Übermittlung des Entlassungsbriefs.
 
 ## Rechtsprechung
@@ -42,7 +42,7 @@ Suche, kein Beweis, dass es keine gibt.
 * **Begleitperson: Steiermark muss, Salzburg darf nur ausnahmsweise (`begleitung_steiermark_salzburg`):** Ist Platz, ist in der
   Steiermark auch die sonstige Begleitperson aufzunehmen; in Salzburg braucht es besonders berücksichtigungswürdige Fälle und die
   Einwilligung der ärztlichen Leitung.
-* **Verstoß gegen die Hausordnung (`verstoss_kein_grund`):** § 70 nennt ihn nicht als Entlassungsgrund; § 56 Abs 2 SKAG schon. Das
+* **Verstoß gegen die Hausordnung (`verstoss_kein_grund`):** § 70 nennt ihn nicht als Entlassungsgrund; § 56 Abs 1 SKAG schon. Das
   Modell sagt für die Steiermark nur, dass § 70 keinen Grund gibt, nicht, dass eine Entlassung verboten ist.
 
 **Annahmen (Lesarten):** (1) Die Aufbewahrungsfrist endet am gleichen Tag 10 oder 30 Jahre nach dem Abschluss der Behandlung;
@@ -54,7 +54,7 @@ Siehe ‚Stichtage‘.
 
 ## Nicht modelliert
 
-Die Aufnahmevormerke (§ 36 Abs 1), Inhalte der Krankengeschichte und Befunde (§ 36 Abs 2 bis 6 und 8 bis 9), Entlassungsbrief,
+Die Aufnahmevormerke (§ 36 Abs 1), Inhalte der Krankengeschichte und Befunde (§ 36 Abs 2 bis 6 und 8 bis 10), Entlassungsbrief,
 Bestätigung, Verständigung und Todesnachricht (§ 70 im Übrigen), die Niederschrift zur Obduktion (§ 71 Abs 3 und 4), die
 Aufnahme (§ 67, siehe `StKAG/Betrieb.lean`).
 -/
@@ -70,12 +70,12 @@ open AustrianLawLean.SKAG.Patient
 /-- Inkrafttreten des StKAG (§ 118). -/
 def inKraft : Datum := ⟨2012, 12, 7⟩
 
-/-! ## Aufbewahrung (§ 36 Abs 7 und 10) -/
+/-! ## Aufbewahrung (§ 36 Abs 7 und 11) -/
 
 /-- Ist die Mindestfrist am Tag `heute` abgelaufen? `angeordnetBis`: letzter Tag einer von der ärztlichen Leitung im Einzelfall
 angeordneten längeren Aufbewahrung (`none`: keine Anordnung).
 @key 20000106/p36/abs7
-@key 20000106/p36/abs10 -/
+@key 20000106/p36/abs11 -/
 def mindestfristAbgelaufen (b : Bestandteil) (abschluss : Datum) (angeordnetBis : Option Datum) (heute : Datum) : Wertung :=
   if Datum.lt heute inKraft then .offen
   else
