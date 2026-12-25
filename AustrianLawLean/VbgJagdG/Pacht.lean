@@ -176,7 +176,9 @@ inductive Ereignis where
   | mitpaechterScheidetAus
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 1 und 2: Erlischt das Pachtverhältnis? -/
+/-- § 22 Abs 1 und 2: Erlischt das Pachtverhältnis? Bei mehreren Pächtern gilt für den Tod oder das Ausscheiden eines von ihnen
+    § 22 Abs 2 („so treten die übrigen Mitpächter in seine Rechte und Pflichten ein“): Dann ist `mitpaechterScheidetAus` zu
+    wählen; `tod` meint den Tod oder die Auflösung des Pächters ohne Mitpächter. -/
 def erlischt : Ereignis → Bool
   | .mitpaechterScheidetAus => false
   | _ => true

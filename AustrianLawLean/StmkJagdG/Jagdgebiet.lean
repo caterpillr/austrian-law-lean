@@ -36,6 +36,14 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Lesarten
+
+* **Zustimmung nach § 8 Abs 3:** Die Stelle regelt erst die Vereinigung, dann die Aufteilung; der folgende Satz lautet: „Eine
+  solche Zuweisung kann nur dann erfolgen, wenn die betreffenden Gemeinden bzw. Eigenjagdberechtigten ihre Zustimmung erteilen.“
+  ‚Solche Zuweisung‘ meint jedenfalls die Aufteilung. Ob auch die Vereinigung gemeint ist, lässt der Wortlaut offen (die früheren
+  Fassungen von 1990 und 2010 lauten in diesem Satz gleich; Rechtssätze des VwGH zu § 8 sagen dazu nichts). Daher: Aufteilung ohne
+  Zustimmung `nein`, Vereinigung ohne Zustimmung `offen`.
+
 ## Geltungsbeginn
 
 §§ 3 und 6 gelten in dieser Fassung seit 6. Februar 2024 (LGBl. Nr. 21/2024); frühere Fassungen sind nicht gelesen.
@@ -56,8 +64,10 @@ gezeigt).
 * **VwGH 2007/03/0032** (ECLI:AT:VWGH:2008:2007030032.X01): Zum Gemeindejagdgebiet zählen auch Flächen, auf denen die Jagd beschränkt
   oder verboten ist. Die Fläche in `vereinigungMoeglich` ist daher die ganze Fläche des Gemeindejagdgebiets.
 * **VwGH Ra 2019/03/0067** (25. 2. 2020, ECLI:AT:VWGH:2020:RA2019030067.L01, mit den Materialien zur Novelle LGBl. Nr. 9/2015): Ein
-  Jagdeinschluss liegt auch vor, »wenn - wie in den meisten Fällen - z.B. ein Weg oder eine Straße zu diesem hinführt«
-  (`strasse_hindert_einschluss_nicht`).
+  Jagdeinschluss liegt auch vor, »wenn - wie in den meisten Fällen - z.B. ein Weg oder eine Straße zu diesem hinführt«. Das
+  steht in der Rechtsprechung, nicht im Wortlaut des § 12; die Zufahrt ist deshalb keine Eingabe.
+* **VwGH 2012/03/0066** (ECLI:AT:VWGH:2013:2012030066.X03): »Jagdverbotszonen (dazu zählen auch öffentliche Straßen) iSd § 55
+  Abs 2 Stmk JagdG 1986 sind bei der Beurteilung der Grenzgegebenheiten zu berücksichtigen.«
 
 ## Befunde
 
@@ -71,6 +81,8 @@ gezeigt).
 * § 6 Abs 1 Satz 1 und Abs 2 (Zugänglichkeit; Wege und Gewässer unterbrechen nicht) außer als Tatsache „zusammenhängend“, § 6 Abs 3
   (Längenzüge eigener Grundstücke durch fremdes Eigentum), Abs 4 Satz 2 und Abs 5 (Eisenbahngrund, öffentliche Straßen und Wege begründen
   kein Eigenjagdrecht; nach Abs 2 unterbrechen sie den Zusammenhang nicht, wenn sie die Fläche durchschneiden).
+* § 3 Abs 1 Satz 2 (bei einer Mehrheit von Personen „muss jedoch das Eigentum räumlich ungeteilt sein“): als erfüllt
+  angenommen, `eigenjagdbefugnis` fragt nicht danach.
 * § 8 Abs 1, 2 und 4 (Zusammensetzung, Vereinigung während der Pachtzeit), § 10 und § 11a (Verfahren der Feststellung), § 11 Abs 2
   und 3 (Gemeindeänderungen), § 12 Abs 1 (Vorpachtrecht; nur in `StmkJagdG.Pacht` die Zulassung), Abs 3 bis 7 (Abrundung, Pachtzins).
 
@@ -135,13 +147,16 @@ def stelltZusammenhangHer : Verbindung → Bool
   | .stossenZusammen => true
   | _ => false
 
-/-- § 8 Abs 3: darf die Bezirksverwaltungsbehörde vereinigen oder aufteilen? Ansuchen, Fläche unter 300 ha, Zustimmung der
-    Betroffenen und Zweckmäßigkeit (Wertung) sind notwendig; die Behörde „kann“ dann (Ermessen, daher nie `ja`). -/
-def vereinigungMoeglich (flaeche : Nat) (ansuchen zustimmung : Bool) (zweckmaessig : Wertung) : Wertung :=
-  und (ofBool (decide (flaeche < mindestGemeindejagd) && ansuchen && zustimmung)) (und zweckmaessig offen)
+/-- § 8 Abs 3: darf die Bezirksverwaltungsbehörde vereinigen (`aufteilung := false`) oder aufteilen? Ansuchen, Fläche unter
+    300 ha und Zweckmäßigkeit (Wertung) sind notwendig, für die Aufteilung auch die Zustimmung der Betroffenen; die Behörde
+    „kann“ dann (Ermessen, daher nie `ja`). Ob die Vereinigung die Zustimmung braucht, ist offen (Lesarten im Kopf). -/
+def vereinigungMoeglich (flaeche : Nat) (ansuchen zustimmung aufteilung : Bool) (zweckmaessig : Wertung) : Wertung :=
+  und (ofBool (decide (flaeche < mindestGemeindejagd) && ansuchen && (zustimmung || !aufteilung))) (und zweckmaessig offen)
 
-/-- § 11 Abs 1 Satz 2: Eine Teilung ist nur zulässig, wenn kein entstehendes Gebiet unter 115 ha jagdlich nutzbarer Fläche bleibt. -/
-def teilungFlaechenZulaessig (teile : List Nat) : Bool := teile.all (fun t => decide (mindestEigenjagd ≤ t))
+/-- § 11 Abs 1 Satz 2: Eine Teilung ist nur zulässig, wenn kein entstehendes Gebiet unter 115 ha jagdlich nutzbarer Fläche bleibt.
+    `none` bei weniger als zwei Teilen (keine Teilung). -/
+def teilungFlaechenZulaessig (teile : List Nat) : Option Bool :=
+  if teile.length < 2 then none else some (teile.all (fun t => decide (mindestEigenjagd ≤ t)))
 
 /-- § 12 Abs 2: die Lage eines Teils des Gemeindejagdgebiets. -/
 structure Einschlusslage where
@@ -151,8 +166,6 @@ structure Einschlusslage where
   /-- lit b: grenzt außer an Eigenjagdgebiete nur an andere Gemeindejagdgebiete, ein anderes Bundesland oder fremdes Staatsgebiet, und
       dabei auch an mindestens eine Eigenjagd. -/
   sonstNurAndere : Bool
-  /-- Ein Weg oder eine Straße führt zum Teil hin (VwGH Ra 2019/03/0067: unerheblich). -/
-  strasseFuehrtHin : Bool
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 2: Liegt ein Jagdeinschluss (Enklave) vor? -/
@@ -183,28 +196,26 @@ theorem zusammenhang_ein_punkt :
     stelltZusammenhangHer .stossenZusammen = true ∧ stelltZusammenhangHer .nurLaengenzugFremd = false ∧
     stelltZusammenhangHer .getrennt = false := by decide
 
-/-- § 8 Abs 3: Ab 300 ha, ohne Ansuchen oder ohne Zustimmung gibt es keine Vereinigung; sonst ist es Ermessen. -/
+/-- § 8 Abs 3: Ab 300 ha oder ohne Ansuchen nie; die Aufteilung nie ohne Zustimmung; die Vereinigung ohne Zustimmung ist offen. -/
 theorem vereinigung_grenzen :
-    vereinigungMoeglich 3000000 true true ja = nein ∧ vereinigungMoeglich 2999999 true true ja = offen ∧
-    vereinigungMoeglich 1000000 false true ja = nein ∧ vereinigungMoeglich 1000000 true false ja = nein ∧
-    vereinigungMoeglich 1000000 true true nein = nein := by decide
+    vereinigungMoeglich 3000000 true true false ja = nein ∧ vereinigungMoeglich 2999999 true true false ja = offen ∧
+    vereinigungMoeglich 1000000 false true false ja = nein ∧ vereinigungMoeglich 1000000 true false true ja = nein ∧
+    vereinigungMoeglich 1000000 true false false ja = offen ∧ vereinigungMoeglich 1000000 true true true ja = offen ∧
+    vereinigungMoeglich 1000000 true true false nein = nein := by decide
 
-/-- § 8 Abs 3: Die Behörde muss nie vereinigen: Das Ergebnis ist nie `ja`. -/
-theorem vereinigung_nie_ja (f : Nat) (a z : Bool) (w : Wertung) : vereinigungMoeglich f a z w ≠ ja := by
+/-- § 8 Abs 3: Die Behörde muss nie vereinigen oder aufteilen: Das Ergebnis ist nie `ja`. -/
+theorem vereinigung_nie_ja (f : Nat) (a z t : Bool) (w : Wertung) : vereinigungMoeglich f a z t w ≠ ja := by
   unfold vereinigungMoeglich
-  cases (decide (f < mindestGemeindejagd) && a && z) <;> cases w <;> decide
+  cases (decide (f < mindestGemeindejagd) && a && (z || !t)) <;> cases w <;> decide
 
 /-- § 11 Abs 1: Ein Teil von 114,9999 ha genügt, die ganze Teilung zu hindern. -/
 theorem stmk_teilung_grenze :
-    teilungFlaechenZulaessig [1150000, 2000000] = true ∧ teilungFlaechenZulaessig [1149999, 9000000] = false := by decide
-
-/-- VwGH Ra 2019/03/0067: Ein hinführender Weg oder eine Straße ändert am Einschluss nichts (ausgewiesen: entfaltet die Definition). -/
-theorem strasse_hindert_einschluss_nicht (f : Nat) (g s : Bool) :
-    jagdeinschluss ⟨f, g, s, true⟩ = jagdeinschluss ⟨f, g, s, false⟩ := rfl
+    teilungFlaechenZulaessig [1150000, 2000000] = some true ∧ teilungFlaechenZulaessig [1149999, 9000000] = some false ∧
+    teilungFlaechenZulaessig [] = none ∧ teilungFlaechenZulaessig [2000000] = none := by decide
 
 /-- § 12 Abs 2: genau 115 ha sind kein Einschluss, einen Quadratmeter weniger schon; ohne eine der beiden Lagen nie. -/
 theorem einschluss_grenze :
-    jagdeinschluss ⟨1150000, true, false, false⟩ = false ∧ jagdeinschluss ⟨1149999, true, false, false⟩ = true ∧
-    jagdeinschluss ⟨500000, false, true, false⟩ = true ∧ jagdeinschluss ⟨500000, false, false, true⟩ = false := by decide
+    jagdeinschluss ⟨1150000, true, false⟩ = false ∧ jagdeinschluss ⟨1149999, true, false⟩ = true ∧
+    jagdeinschluss ⟨500000, false, true⟩ = true ∧ jagdeinschluss ⟨500000, false, false⟩ = false := by decide
 
 end AustrianLawLean.StmkJagdG.Jagdgebiet

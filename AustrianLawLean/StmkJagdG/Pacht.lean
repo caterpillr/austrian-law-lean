@@ -37,7 +37,9 @@ erstmals festgesetzten laufenden Perioden enden mit 31. März 2028. Die Funktion
 Nach § 82g Z 1 bleiben bei Inkrafttreten der Novelle LGBl. Nr. 21/2024 bestehende genehmigte Pachtverträge für die restliche
 Vertragsdauer in Geltung. § 7 gilt in dieser Fassung seit 7. Juli 2026, § 24 seit 6. Februar 2015 und im RIS bis 31. Dezember 2027; der ab 2028 geltende
 Wortlaut ist nicht gelesen. `teilverpachtungZuBewilligen` gibt vor dem 7. Juli 2026 `none`, `beschlussZulaessig` vor dem 6. Februar 2015 und nach dem
-31. Dezember 2027 `none`. Die übrigen Funktionen zu § 24 haben keinen Stichtag; sie beschreiben nur die bis Ende 2027 gelesene Fassung.
+31. Dezember 2027 `none`. `vorschlagImFenster`, `einwendungRechtzeitig`, `beschlussAusserKraft` und
+`neuerlicherBeschlussRechtzeitig` geben außerhalb der Geltungszeit der gelesenen Fassung des § 24 ebenso `none`;
+`doppelmehrheit` rechnet ohne Stichtag.
 
 ## Rechtsprechung
 
@@ -57,6 +59,8 @@ Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Stmk 1986 §15“ (7 Tr
 
 ## Nicht modelliert
 
+* § 15 Abs 8 (Änderungen einer Jagdgesellschaft während der Pachtzeit): Die Auswechslung von Mitgliedern braucht Zustimmung des
+  Gemeinderates und Genehmigung der Bezirksverwaltungsbehörde, „widrigenfalls das Pachtverhältnis erlischt“.
 * § 15 Abs 3, 4 und 7 (Ausschluss durch die Behörde, Gesellschaftsvertrag), § 15 Abs 6 (Gemeinden und juristische Personen mit
   Jagdverwalter), § 23 Abs 1 Sätze 1 bis 3 und Abs 2 (Bestellung von Amts wegen, Aufwandersatz), § 24 Abs 1 (Interesse der
   Grundeigentümer als Voraussetzung: Sache des Aufrufers), Abs 3 Sätze 2 ff (Verfahren des Pächtervorschlags, Frist siehe
@@ -106,9 +110,10 @@ def personZulassbar (gueltigeKarte : Bool) (kartenjahre : Nat) (ausgeschlossen :
   gueltigeKarte && decide (5 ≤ kartenjahre) && !ausgeschlossen
 
 /-- § 15 Abs 1 und 2: eine Jagdgesellschaft: alle Mitglieder natürliche Personen mit gültiger Karte, mindestens die Hälfte mit fünf
-    Jahren. `fuenfJahre` ist die Zahl der Mitglieder mit dem Nachweis. -/
-def gesellschaftZulassbar (mitglieder fuenfJahre : Nat) (alleNatuerlichMitKarte : Bool) : Bool :=
-  decide (0 < mitglieder) && alleNatuerlichMitKarte && decide (mitglieder ≤ 2 * fuenfJahre) && decide (fuenfJahre ≤ mitglieder)
+    Jahren. `fuenfJahre` ist die Zahl der Mitglieder mit dem Nachweis; `none`, wenn sie größer als die Zahl der Mitglieder ist. -/
+def gesellschaftZulassbar (mitglieder fuenfJahre : Nat) (alleNatuerlichMitKarte : Bool) : Option Bool :=
+  if decide (mitglieder < fuenfJahre) then none
+  else some (decide (0 < mitglieder) && alleNatuerlichMitKarte && decide (mitglieder ≤ 2 * fuenfJahre))
 
 /-- § 9 Satz 2 mit § 82e Abs 1: die Länge der Jagdpachtperiode in Jagdjahren. Zehn Jahre nur für Perioden, die nach dem 31. März 2028
     beginnen; für frühere Perioden sagt das Modell nichts (`none`). -/
@@ -158,28 +163,37 @@ structure Einwendungen where
   deriving DecidableEq, Repr
 
 /-- § 24 Abs 4 Satz 1 und Abs 3: Kommen die Mehrheit der Eigentümer und die Mehrheit ihrer Flächen zusammen? („mehr als der Hälfte“).
-    Dieselbe Doppelmehrheit braucht der Pächtervorschlag nach Abs 3. -/
-def doppelmehrheit (e : Einwendungen) : Bool :=
-  decide (e.eigentuemerGesamt < 2 * e.eigentuemerDagegen) && decide (e.flaecheGesamt < 2 * e.flaecheDagegen)
+    Dieselbe Doppelmehrheit braucht der Pächtervorschlag nach Abs 3. `none`, wenn mehr Eigentümer oder Fläche dagegen sind, als
+    es insgesamt gibt. -/
+def doppelmehrheit (e : Einwendungen) : Option Bool :=
+  if decide (e.eigentuemerGesamt < e.eigentuemerDagegen) || decide (e.flaecheGesamt < e.flaecheDagegen) then none
+  else some (decide (e.eigentuemerGesamt < 2 * e.eigentuemerDagegen) && decide (e.flaecheGesamt < 2 * e.flaecheDagegen))
 
 /-- § 24 Abs 2 und 4: rechtzeitig sind Einwendungen binnen 8 Wochen ab dem Tag der Kundmachung. Ob sich ein Ende am freien Tag
-    verschiebt, hängt an der Verfahrensart: offen zwischen § 33 Abs 2 AVG und Art 5 EuFrÜb (Lesart). -/
-def einwendungRechtzeitig (kundmachung tag : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (kundmachung.plusTage 56) tag
+    verschiebt, hängt an der Verfahrensart: offen zwischen § 33 Abs 2 AVG und Art 5 EuFrÜb (Lesart). `none` außerhalb der
+    Geltungszeit der Fassung und bei Einwendungen vor der Kundmachung. -/
+def einwendungRechtzeitig (kundmachung tag : Datum) : Option Wertung :=
+  if !giltVierundzwanzig kundmachung || !giltVierundzwanzig tag || Datum.lt tag kundmachung then none
+  else some (rechtzeitigAvgOderArt5 (kundmachung.plusTage 56) tag)
 
 /-- § 24 Abs 3 letzter Satz und Abs 4: Der Beschluss tritt außer Kraft, wenn rechtzeitige Einwendungen beider Mehrheiten vorliegen;
     über den dem Pächtervorschlag entsprechenden Beschluss gibt es kein Einspruchsverfahren. Ob gegen einen Beschluss nach Abs 5 oder 7
-    nochmals Einwendungen möglich sind, sagt der Text nicht: dort höchstens offen. -/
-def beschlussAusserKraft (art : Beschlussart) (e : Einwendungen) (rechtzeitig : Wertung) : Wertung :=
-  match art with
-  | .absatzZwei => und (ofBool (doppelmehrheit e)) rechtzeitig
-  | .pachtvorschlag => nein
-  | .folgebeschluss => und (ofBool (doppelmehrheit e)) (und rechtzeitig offen)
+    nochmals Einwendungen möglich sind, sagt der Text nicht: dort höchstens offen. `none` außerhalb der Geltungszeit am Tag `am`
+    und bei unmöglichen Zahlen. -/
+def beschlussAusserKraft (am : Datum) (art : Beschlussart) (e : Einwendungen) (rechtzeitig : Wertung) : Option Wertung :=
+  if !giltVierundzwanzig am then none
+  else (doppelmehrheit e).map fun d =>
+    match art with
+    | .absatzZwei => und (ofBool d) rechtzeitig
+    | .pachtvorschlag => nein
+    | .folgebeschluss => und (ofBool d) (und rechtzeitig offen)
 
 /-- § 24 Abs 7 Satz 1: Der neuerliche Beschluss innerhalb von 3 Monaten nach der Versagung (Monatsfrist: derselbe Tag drei Monate
-    später, § 32 Abs 2 AVG; ob sich ein Ende am freien Tag verschiebt, ist offen; Lesart). -/
-def neuerlicherBeschlussRechtzeitig (versagung tag : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (versagung.plusMonate 3) tag
+    später, § 32 Abs 2 AVG; ob sich ein Ende am freien Tag verschiebt, ist offen; Lesart). `none` außerhalb der Geltungszeit der
+    Fassung und bei einem Beschluss vor der Versagung. -/
+def neuerlicherBeschlussRechtzeitig (versagung tag : Datum) : Option Wertung :=
+  if !giltVierundzwanzig versagung || !giltVierundzwanzig tag || Datum.lt tag versagung then none
+  else some (rechtzeitigMitOderOhneVerschiebung (versagung.plusMonate 3) tag)
 
 /-! ## Sätze -/
 
@@ -198,8 +212,9 @@ theorem kartenjahre_grenze : personZulassbar true 4 false = false ∧ personZula
 
 /-- § 15 Abs 2: Bei vier Mitgliedern genügen zwei mit fünf Jahren, bei fünf Mitgliedern drei, nicht zwei. -/
 theorem gesellschaft_haelfte :
-    gesellschaftZulassbar 4 2 true = true ∧ gesellschaftZulassbar 5 2 true = false ∧ gesellschaftZulassbar 5 3 true = true ∧
-    gesellschaftZulassbar 4 2 false = false := by decide
+    gesellschaftZulassbar 4 2 true = some true ∧ gesellschaftZulassbar 5 2 true = some false ∧
+    gesellschaftZulassbar 5 3 true = some true ∧ gesellschaftZulassbar 4 2 false = some false ∧
+    gesellschaftZulassbar 4 5 true = none := by decide
 
 /-- § 82e: Die Periode, die am 1. April 2028 beginnt, dauert zehn Jahre; für eine früher begonnene sagt das Modell nichts. -/
 theorem periode_uebergang :
@@ -231,31 +246,46 @@ example : vorschlagImFenster 2028 ⟨2026, 1, 1⟩ = some true ∧ vorschlagImFe
 
 /-- § 24 Abs 4: Nur die Köpfe oder nur die Fläche genügen nicht. -/
 theorem einspruch_beide_mehrheiten :
-    doppelmehrheit ⟨10, 6, 1000000, 600000⟩ = true ∧ doppelmehrheit ⟨10, 6, 1000000, 400000⟩ = false ∧
-    doppelmehrheit ⟨10, 4, 1000000, 900000⟩ = false := by decide
+    doppelmehrheit ⟨10, 6, 1000000, 600000⟩ = some true ∧ doppelmehrheit ⟨10, 6, 1000000, 400000⟩ = some false ∧
+    doppelmehrheit ⟨10, 4, 1000000, 900000⟩ = some false ∧ doppelmehrheit ⟨10, 11, 1000000, 400000⟩ = none ∧
+    doppelmehrheit ⟨10, 6, 1000000, 1000001⟩ = none := by decide
 
 /-- § 24 Abs 4: Genau die Hälfte der Eigentümer oder der Fläche genügt nie. -/
 theorem haelfte_genuegt_nicht (n f d a : Nat) :
-    doppelmehrheit ⟨2 * n, n, a, f⟩ = false ∧ doppelmehrheit ⟨a, d, 2 * f, f⟩ = false := by
-  simp [doppelmehrheit]
+    doppelmehrheit ⟨2 * n, n, a, f⟩ ≠ some true ∧ doppelmehrheit ⟨a, d, 2 * f, f⟩ ≠ some true := by
+  constructor <;> (unfold doppelmehrheit; split <;> simp)
 
 /-- § 24 Abs 4: Kundmachung am 1. Juni 2027, acht Wochen sind der 27. Juli 2027 (Dienstag). -/
 theorem einwendungen_frist :
-    einwendungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 7, 27⟩ = ja ∧ einwendungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 7, 28⟩ = nein := by
+    einwendungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 7, 27⟩ = some ja ∧ einwendungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 7, 28⟩ = some nein ∧
+    einwendungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 5, 31⟩ = none ∧ einwendungRechtzeitig ⟨2027, 12, 1⟩ ⟨2028, 1, 1⟩ = none := by
   decide +kernel
 
 /-- § 24 Abs 4: Ohne Doppelmehrheit bleibt der Beschluss in Kraft, auch bei rechtzeitigen Einwendungen. -/
-theorem ohne_mehrheit_bleibt (art : Beschlussart) (e : Einwendungen) (w : Wertung) (h : doppelmehrheit e = false) :
-    beschlussAusserKraft art e w = nein := by
-  cases art <;> simp [beschlussAusserKraft, h, ofBool, und]
+theorem ohne_mehrheit_bleibt (am : Datum) (art : Beschlussart) (e : Einwendungen) (w : Wertung)
+    (hg : giltVierundzwanzig am = true) (h : doppelmehrheit e = some false) :
+    beschlussAusserKraft am art e w = some nein := by
+  cases art <;> simp [beschlussAusserKraft, hg, h, ofBool, und]
 
-example : beschlussAusserKraft .absatzZwei ⟨10, 6, 1000000, 600000⟩ ja = ja ∧
-    beschlussAusserKraft .pachtvorschlag ⟨10, 6, 1000000, 600000⟩ ja = nein := by decide
+example : beschlussAusserKraft ⟨2027, 6, 1⟩ .absatzZwei ⟨10, 6, 1000000, 600000⟩ ja = some ja ∧
+    beschlussAusserKraft ⟨2027, 6, 1⟩ .pachtvorschlag ⟨10, 6, 1000000, 600000⟩ ja = some nein ∧
+    beschlussAusserKraft ⟨2028, 1, 1⟩ .absatzZwei ⟨10, 6, 1000000, 600000⟩ ja = none ∧
+    beschlussAusserKraft ⟨2027, 6, 1⟩ .absatzZwei ⟨10, 11, 1000000, 600000⟩ ja = none := by decide
 
 /-- § 24 Abs 7: Versagung am 30. November 2026; der 28. Februar 2027 ist ein Sonntag, für Montag, den 1. März, bleibt es offen. -/
 theorem neuerlicher_beschluss :
-    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = ja ∧
-    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = offen ∧
-    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = nein := by decide +kernel
+    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = some ja ∧
+    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = some offen ∧
+    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = some nein ∧
+    neuerlicherBeschlussRechtzeitig ⟨2026, 11, 30⟩ ⟨2026, 11, 29⟩ = none ∧
+    neuerlicherBeschlussRechtzeitig ⟨2027, 11, 30⟩ ⟨2028, 1, 15⟩ = none := by decide +kernel
+
+-- Erster und letzter Tag der Fassung, gleiche Daten; alle Mitglieder und alle Eigentümer; Folgebeschluss.
+example : einwendungRechtzeitig ⟨2015, 2, 6⟩ ⟨2015, 2, 6⟩ = some ja ∧
+    neuerlicherBeschlussRechtzeitig ⟨2027, 12, 31⟩ ⟨2027, 12, 31⟩ = some ja ∧
+    gesellschaftZulassbar 4 4 true = some true ∧ gesellschaftZulassbar 1 1 true = some true ∧
+    gesellschaftZulassbar 0 0 true = some false ∧ doppelmehrheit ⟨10, 10, 1000, 1000⟩ = some true ∧
+    beschlussAusserKraft ⟨2027, 6, 1⟩ .folgebeschluss ⟨10, 6, 1000000, 600000⟩ ja = some offen ∧
+    beschlussAusserKraft ⟨2027, 6, 1⟩ .folgebeschluss ⟨10, 6, 1000000, 600000⟩ nein = some nein := by decide +kernel
 
 end AustrianLawLean.StmkJagdG.Pacht

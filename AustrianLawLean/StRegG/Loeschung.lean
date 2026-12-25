@@ -140,15 +140,22 @@ inductive Vollzug where
   | ganz
   deriving DecidableEq, Repr
 
+/-- Art der verhängten Strafe. -/
+inductive Strafart where
+  /-- Zeitliche Strafe: Freiheits- und Ersatzfreiheitsstrafe (auch der schon vollstreckte Teil); beide `⟨0, 0⟩`, wenn keine. -/
+  | zeitlich (freiheit ersatzfreiheit : Dauer)
+  | lebenslang
+  | todesstrafe
+  deriving DecidableEq, Repr
+
 /-- Die Tatsachen zu einer Strafe. -/
 structure Altstrafe where
   inlaendischesOrdentlichesGericht : Bool
   /-- Vollzug „bis zum Zeitpunkt des Inkrafttretens dieses Bundesgesetzes“ (Lesart oben). -/
   vollzug : Vollzug
   rechtskraftAm : Datum
-  /-- Die verhängte Freiheitsstrafe (auch der schon vollstreckte Teil). -/
-  freiheit : Dauer
-  ersatzfreiheit : Dauer
+  /-- Die verhängte Strafe. -/
+  strafe : Strafart
 
 /-- Was als nachgesehen gilt. -/
 inductive Nachsicht where
@@ -162,25 +169,40 @@ inductive Nachsicht where
   deriving DecidableEq, Repr
 
 /-- § 13b Abs 1: Was gilt mit 1. Jänner 2005 als nachgesehen? Die Jahresgrenze bemisst sich an der verhängten Strafe
-    (Lesart). -/
+    (Lesart). Eine lebenslange Freiheitsstrafe übersteigt ein Jahr. Ob eine Todesstrafe darunter fällt, sagt die Stelle nicht:
+    Sie ist keine Freiheitsstrafe (`offen`). -/
 def alsNachgesehen (s : Altstrafe) : Nachsicht :=
   if !s.inlaendischesOrdentlichesGericht || s.vollzug == .ganz || Datum.lt ⟨1989, 12, 31⟩ s.rechtskraftAm then .keine
-  else match (s.freiheit.plus s.ersatzfreiheit).hoechstensEinJahr with
-    | .nein => .keine
-    | .offen => .offen
-    | .ja => if s.vollzug == .teilweise then .nichtVollstreckterTeil else .ganzeStrafe
+  else match s.strafe with
+    | .lebenslang => .keine
+    | .todesstrafe => .offen
+    | .zeitlich f e => match (f.plus e).hoechstensEinJahr with
+      | .nein => .keine
+      | .offen => .offen
+      | .ja => if s.vollzug == .teilweise then .nichtVollstreckterTeil else .ganzeStrafe
 
-/-- § 13b Abs 2: Beginn der Tilgungsfrist der erfassten Verurteilung, sonst `none` (nichts zugeordnet oder offen). -/
-def beginnTilgungsfrist (s : Altstrafe) : Option Datum :=
+/-- Beginn der Tilgungsfrist nach § 13b Abs 2. -/
+inductive Tilgungsbeginn where
+  /-- Beginn an diesem Tag. -/
+  | am (tag : Datum)
+  /-- § 13b Abs 2 erfasst die Verurteilung nicht: Er ordnet keinen Beginn an. -/
+  | nichtErfasst
+  /-- Ob die Strafe ein Jahr übersteigt, lässt sich nicht sagen (`Nachsicht.offen`). -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 13b Abs 2: Beginn der Tilgungsfrist einer Verurteilung, deren Strafe ganz oder zum Teil als nachgesehen gilt. -/
+def beginnTilgungsfrist (s : Altstrafe) : Tilgungsbeginn :=
   match alsNachgesehen s with
-  | .ganzeStrafe => some ⟨2005, 1, 1⟩
-  | .nichtVollstreckterTeil => some ⟨2005, 1, 1⟩
-  | _ => none
+  | .ganzeStrafe => .am ⟨2005, 1, 1⟩
+  | .nichtVollstreckterTeil => .am ⟨2005, 1, 1⟩
+  | .keine => .nichtErfasst
+  | .offen => .offen
 
 /-- Muster: unvollstreckte Strafe von drei Monaten aus dem Jahr 1985. -/
 def musterStrafe : Altstrafe :=
   { inlaendischesOrdentlichesGericht := true, vollzug := .nichtVollstreckt, rechtskraftAm := ⟨1985, 6, 1⟩,
-    freiheit := ⟨3, 0⟩, ersatzfreiheit := ⟨0, 0⟩ }
+    strafe := .zeitlich ⟨3, 0⟩ ⟨0, 0⟩ }
 
 /-! ## Beispiele und Sätze -/
 
@@ -230,7 +252,7 @@ example : protokollAufzubewahren ⟨2026, 4, 1⟩ ⟨2023, 4, 1⟩ = some true �
 
 /-- Eine Verurteilung, die nach dem 31. Dezember 1989 rechtskräftig wurde, wird nie bereinigt. -/
 theorem bereinigung_nach_1989_nie (s : Altstrafe) (h : Datum.lt ⟨1989, 12, 31⟩ s.rechtskraftAm = true) :
-    alsNachgesehen s = .keine ∧ beginnTilgungsfrist s = none := by
+    alsNachgesehen s = .keine ∧ beginnTilgungsfrist s = .nichtErfasst := by
   have : alsNachgesehen s = .keine := by simp [alsNachgesehen, h]
   simp [beginnTilgungsfrist, this]
 
@@ -239,20 +261,27 @@ example : alsNachgesehen { musterStrafe with rechtskraftAm := ⟨1990, 1, 1⟩ }
 
 -- Grenztag: am 31. Dezember 1989 rechtskräftig genügt.
 example : alsNachgesehen { musterStrafe with rechtskraftAm := ⟨1989, 12, 31⟩ } = .ganzeStrafe ∧
-    beginnTilgungsfrist musterStrafe = some ⟨2005, 1, 1⟩ := by decide
+    beginnTilgungsfrist musterStrafe = .am ⟨2005, 1, 1⟩ := by decide
 -- Ein Jahr genau genügt, ein Tag mehr nicht; Freiheits- und Ersatzfreiheitsstrafe zählen zusammen.
-example : alsNachgesehen { musterStrafe with freiheit := ⟨12, 0⟩ } = .ganzeStrafe ∧
-    alsNachgesehen { musterStrafe with freiheit := ⟨12, 1⟩ } = .keine ∧
-    alsNachgesehen { musterStrafe with freiheit := ⟨6, 0⟩, ersatzfreiheit := ⟨6, 0⟩ } = .ganzeStrafe ∧
-    alsNachgesehen { musterStrafe with freiheit := ⟨7, 0⟩, ersatzfreiheit := ⟨6, 0⟩ } = .keine := by decide
+example : alsNachgesehen { musterStrafe with strafe := .zeitlich ⟨12, 0⟩ ⟨0, 0⟩ } = .ganzeStrafe ∧
+    alsNachgesehen { musterStrafe with strafe := .zeitlich ⟨12, 1⟩ ⟨0, 0⟩ } = .keine ∧
+    alsNachgesehen { musterStrafe with strafe := .zeitlich ⟨6, 0⟩ ⟨6, 0⟩ } = .ganzeStrafe ∧
+    alsNachgesehen { musterStrafe with strafe := .zeitlich ⟨7, 0⟩ ⟨6, 0⟩ } = .keine := by decide
 -- Resttage: 11 Monate und 28 Tage sicher, 29 bis 31 offen, 32 sicher zu viel; 400 Tage allein sind zu viel.
-example : alsNachgesehen { musterStrafe with freiheit := ⟨11, 28⟩ } = .ganzeStrafe ∧
-    alsNachgesehen { musterStrafe with freiheit := ⟨11, 31⟩ } = .offen ∧
-    alsNachgesehen { musterStrafe with freiheit := ⟨11, 32⟩ } = .keine ∧
-    alsNachgesehen { musterStrafe with freiheit := ⟨0, 0⟩, ersatzfreiheit := ⟨0, 400⟩ } = .keine := by decide
+example : alsNachgesehen { musterStrafe with strafe := .zeitlich ⟨11, 28⟩ ⟨0, 0⟩ } = .ganzeStrafe ∧
+    alsNachgesehen { musterStrafe with strafe := .zeitlich ⟨11, 31⟩ ⟨0, 0⟩ } = .offen ∧
+    alsNachgesehen { musterStrafe with strafe := .zeitlich ⟨11, 32⟩ ⟨0, 0⟩ } = .keine ∧
+    alsNachgesehen { musterStrafe with strafe := .zeitlich ⟨0, 0⟩ ⟨0, 400⟩ } = .keine := by decide
+-- Lebenslang nie, Todesstrafe offen.
+example : alsNachgesehen { musterStrafe with strafe := .lebenslang } = .keine ∧
+    alsNachgesehen { musterStrafe with strafe := .todesstrafe } = .offen ∧
+    beginnTilgungsfrist { musterStrafe with strafe := .todesstrafe } = .offen ∧
+    beginnTilgungsfrist { musterStrafe with strafe := .lebenslang } = .nichtErfasst := by decide
 -- Teilweise vollstreckt: nur der Rest; ganz vollstreckt oder ausländisches Gericht: nichts.
 example : alsNachgesehen { musterStrafe with vollzug := .teilweise } = .nichtVollstreckterTeil ∧
     alsNachgesehen { musterStrafe with vollzug := .ganz } = .keine ∧
     alsNachgesehen { musterStrafe with inlaendischesOrdentlichesGericht := false } = .keine := by decide
+
+example : beginnTilgungsfrist { musterStrafe with vollzug := .teilweise } = .am ⟨2005, 1, 1⟩ := by decide
 
 end AustrianLawLean.StRegG.Loeschung

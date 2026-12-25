@@ -15,11 +15,10 @@ namespace AustrianLawLean.Fragen.StrafregisterAuskunft
 open AustrianLawLean.Grundlagen
 
 open AustrianLawLean.StRegG.Aufnahme in
-/-- **Frage:** Ich habe keine österreichische Staatsbürgerschaft, lebe nicht in Österreich und wurde im Ausland verurteilt
-    (nicht wegen einer Tat aus den drei Abkommen des § 2 Abs 1 Z 3). Kommt das ins österreichische Strafregister?
-    **Antwort:** Nein, die Verurteilung nicht. Ausländische Urteile werden nur bei Österreicherinnen und Österreichern, bei Personen mit Wohnsitz oder
-    gewöhnlichem Aufenthalt in Österreich aufgenommen (§ 2 Abs 1 Z 2), außerdem Verurteilungen, die nach den drei Abkommen mitzuteilen sind (Z 3). Ein vergleichbares
-    Tätigkeitsverbot eines Gerichts der EU oder des Vereinigten Königreichs wird davon unabhängig aufgenommen (Z 8). -/
+/-- **Frage:** Sie haben keine österreichische Staatsbürgerschaft, leben nicht in Österreich und wurden im Ausland verurteilt. Kommt das
+    Urteil ins österreichische Strafregister?
+    **Antwort:** Nein, wenn die Tat unter keines der drei Abkommen fällt, die das Gesetz nennt. Sonst werden ausländische Urteile bei
+    Österreicherinnen und Österreichern und bei Personen aufgenommen, die hier wohnen oder sich gewöhnlich hier aufhalten. -/
 theorem frage_auslandsurteil_ohne_bezug :
     aufnahme ⟨2026, 12, 25⟩
       { rechtskraeftig := true,
@@ -28,67 +27,72 @@ theorem frage_auslandsurteil_ohne_bezug :
         wohnsitzOderAufenthalt := false,
         abkommensTat := false,
         altGetilgt := false,
-        istVerurteilung := .ja } = some .keiner := by decide
+        istVerurteilung := .ja } = some .keiner ∧
+    aufnahme ⟨2026, 12, 25⟩ { musterFall with gericht := .sonstigesAusland, wohnsitzOderAufenthalt := false } = some .ordentlich ∧
+    aufnahme ⟨2026, 12, 25⟩ { musterFall with gericht := .sonstigesAusland, oesterreicher := false } = some .ordentlich := by decide
 
 open AustrianLawLean.StRegG.Aufnahme in
-/-- **Frage:** Mein Urgroßvater wurde im März 1945 in Österreich zu zehn Jahren Haft verurteilt. Gilt das als getilgt?
-    **Antwort:** Ja. Verurteilungen vor dem 27. April 1945 gelten als getilgt, außer sie lauten auf Todesstrafe oder
-    lebenslange Freiheitsstrafe (§ 2 Abs 2 lit a). -/
+/-- **Frage:** Ihr Urgroßvater wurde im März 1945 in Österreich zu zehn Jahren Haft verurteilt. Gilt das Urteil als getilgt?
+    **Antwort:** Ja. Urteile von vor dem 27. April 1945 gelten als getilgt, außer sie lauten auf Todesstrafe oder lebenslange Haft. -/
 theorem frage_urteil_1945 :
     giltAlsGetilgt
       { tag := ⟨1945, 3, 1⟩,
         ausland := false,
         militaer := false,
         oesterreicher := true,
-        strafe := .zeitlich 120 } = true := by decide
+        strafe := .zeitlich 120 } = true ∧
+    giltAlsGetilgt
+      { tag := ⟨1945, 3, 1⟩,
+        ausland := false,
+        militaer := false,
+        oesterreicher := true,
+        strafe := .todOderLebenslang } = false := by decide
 
 open AustrianLawLean.StRegG.Auskunft in
-/-- **Frage:** Ich bewerbe mich ehrenamtlich als Betreuerin in einem Kinderverein. Ich habe keine gekennzeichnete
-    Verurteilung, aber ein rechtskräftiges Tätigkeitsverbot nach § 220b StGB. Steht in der „Strafregisterbescheinigung
-    Kinder- und Jugendfürsorge“, dass nichts aufscheint? **Antwort:** Nein. Die Bescheinigung nennt auch die Einträge nach
-    § 2 Abs 1 Z 7 und 8 (§ 10 Abs 1a). -/
+/-- **Frage:** Sie haben keine im Register besonders markierte Verurteilung, aber ein rechtskräftiges Tätigkeitsverbot. Steht in Ihrer
+    Bescheinigung für die Kinder- und Jugendfürsorge, dass nichts aufscheint?
+    **Antwort:** Nein, denn auch das Tätigkeitsverbot wird dort genannt. -/
 theorem frage_taetigkeitsverbot_in_bescheinigung : inhalt .kinderJugend 0 0 0 1 = .nichtLeer 0 1 := by decide
 
 open AustrianLawLean.StRegG.Auskunft in
-/-- **Frage:** Muss ich dem Antrag auf die Kinder- und Jugendfürsorge-Bescheinigung ein Schreiben des Vereins beilegen?
-    **Antwort:** Ja. Dem Antrag ist die an Sie ergangene schriftliche Aufforderung zur Vorlage anzuschließen (§ 10 Abs 1b). Was mit
-    einem Antrag ohne sie geschieht, sagt der Text nicht. -/
+/-- **Frage:** Müssen Sie dem Antrag auf die Bescheinigung für die Kinder- und Jugendfürsorge ein Schreiben des Vereins beilegen?
+    **Antwort:** Ja, Sie müssen die schriftliche Aufforderung beilegen, die an Sie ergangen ist. -/
 theorem frage_aufforderung_noetig : aufforderungNoetig ⟨2026, 12, 25⟩ .kinderJugend = some true := by decide
 
 open AustrianLawLean.StRegG.Auskunft in
-/-- **Frage:** Eine lebende Person ist am 10. März 2026 neunzig Jahre alt geworden. Darf am 25. Dezember 2026 noch eine
-    alte Verurteilung in der Auskunft stehen? **Antwort:** Nein. Ab dem vollendeten 90. Lebensjahr ist sie nicht mehr
-    aufzunehmen (§ 11 Abs 1). -/
-theorem frage_neunzig_gesperrt : gesperrt ⟨2026, 12, 25⟩ ⟨1936, 3, 10⟩ none = .ja := by decide
+/-- **Frage:** Sie sind am 10. März 2026 neunzig Jahre alt geworden. Darf am 25. Dezember 2026 noch eine alte Verurteilung in Ihrer
+    Strafregisterauskunft stehen?
+    **Antwort:** Nein. Ab dem vollendeten 90. Lebensjahr wird sie nicht mehr aufgenommen. -/
+theorem frage_neunzig_gesperrt : gesperrt ⟨2026, 12, 25⟩ ⟨1936, 3, 10⟩ none = some .ja := by decide
 
 open AustrianLawLean.StRegG.Auskunft in
-/-- **Frage:** Jemand ist mit 89 Jahren gestorben und wäre heute über 90. Die fünf Jahre seit dem Tod sind noch nicht um.
-    Ist die Verurteilung trotzdem gesperrt? **Antwort:** Offen. § 11 Abs 1 sagt nicht, ob das Lebensalter nach dem Tod
-    weiterläuft. -/
-theorem frage_alter_nach_tod : gesperrt ⟨2026, 12, 25⟩ ⟨1935, 1, 1⟩ (some ⟨2024, 6, 1⟩) = .offen := by decide
+/-- **Frage:** Eine Person ist mit 89 Jahren gestorben und wäre heute über 90, der Tod liegt noch keine fünf Jahre zurück. Ist ihre
+    Verurteilung trotzdem gesperrt?
+    **Antwort:** Offen. Das Gesetz sagt nicht, ob das Alter nach dem Tod weiterzählt. -/
+theorem frage_alter_nach_tod : gesperrt ⟨2026, 12, 25⟩ ⟨1935, 1, 1⟩ (some ⟨2024, 6, 1⟩) = some .offen := by decide
 
 open AustrianLawLean.StRegG.Loeschung in
-/-- **Frage:** Meine Verurteilung ist am 15. März 2025 getilgt worden. Muss sie am 15. März 2027 schon gelöscht sein?
-    **Antwort:** Nein. Erst nach Ablauf von zwei Jahren; die Pflicht besteht ab dem 16. März 2027 (§ 12 Abs 1). -/
+/-- **Frage:** Ihre Verurteilung ist am 15. März 2025 getilgt worden. Muss sie am 15. März 2027 schon gelöscht sein?
+    **Antwort:** Nein, erst ab dem 16. März 2027, weil zwei Jahre ganz abgelaufen sein müssen. -/
 theorem frage_loeschung_zweiter_jahrestag :
     zuLoeschen ⟨2027, 3, 15⟩ ⟨2025, 3, 15⟩ = some false ∧ zuLoeschen ⟨2027, 3, 16⟩ ⟨2025, 3, 15⟩ = some true := by decide
 
 open AustrianLawLean.StRegG.Loeschung in
-/-- **Frage:** Ich wurde 1987 rechtskräftig zu acht Monaten verurteilt, die Strafe wurde nie vollstreckt. Gilt sie als
-    nachgesehen? **Antwort:** Ja. Ist sie zum maßgeblichen Zeitpunkt nicht vollstreckt, gilt sie mit 1. Jänner 2005 als
-    nachgesehen (§ 13b Abs 1). Angenommen ist ein inländisches ordentliches Gericht. -/
+/-- **Frage:** Sie wurden 1987 rechtskräftig von einem gewöhnlichen österreichischen Strafgericht zu acht Monaten verurteilt, und die
+    Strafe wurde nie vollstreckt. Gilt sie als erlassen?
+    **Antwort:** Ja. Eine solche Strafe bis zu einem Jahr gilt mit 1. Jänner 2005 als nachgesehen, also erlassen. -/
 theorem frage_bereinigung_1987 :
-    alsNachgesehen
+    let s : Altstrafe :=
       { inlaendischesOrdentlichesGericht := true,
         vollzug := .nichtVollstreckt,
         rechtskraftAm := ⟨1987, 5, 4⟩,
-        freiheit := ⟨8, 0⟩,
-        ersatzfreiheit := ⟨0, 0⟩ } = .ganzeStrafe := by decide
+        strafe := .zeitlich ⟨8, 0⟩ ⟨0, 0⟩ }
+    alsNachgesehen s = .ganzeStrafe ∧ beginnTilgungsfrist s = .am ⟨2005, 1, 1⟩ := by decide
 
 open AustrianLawLean.StRegG.Auskunft in
-/-- **Frage:** Ich beantrage die Bescheinigung in Innsbruck online mit E-ID über die dafür eingerichtete Infrastruktur des
-    Strafregisters. Stellt sie der Bürgermeister oder die örtliche
-    Polizeidirektion aus? **Antwort:** Nein. Zuständig ist dann die Landespolizeidirektion Wien (§ 10 Abs 2a). -/
+/-- **Frage:** Sie beantragen die Bescheinigung in Innsbruck online mit E-ID über das dafür eingerichtete System. Stellt sie der
+    Bürgermeister oder die örtliche Polizeidirektion aus?
+    **Antwort:** Nein, dann ist die Landespolizeidirektion Wien zuständig. -/
 theorem frage_eid_zustaendigkeit : zustaendig ⟨2026, 12, 25⟩ .lpdGebiet true = some .lpdWien := by decide
 
 end AustrianLawLean.Fragen.StrafregisterAuskunft

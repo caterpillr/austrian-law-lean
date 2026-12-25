@@ -1,3 +1,4 @@
+import AustrianLawLean.Flurverfassung.Fristen
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -26,14 +27,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Fassung gilt seit 1. Jänner 2014 (Fassungsdatum im RIS; LGBl Nr 34/2013 und 46/2013). `ersatz` gibt für frühere Schäden `none`; die Fristfunktionen kennen keinen
-Stichtag.
+Die Fassung gilt seit 1. Jänner 2014 (Fassungsdatum im RIS; LGBl Nr 34/2013 und 46/2013). `ersatz` gibt für frühere Schäden `none`; auch
+die Funktionen mit Datum beantworten Vorgänge davor nicht.
 
 ## Annahmen
 
 * Die Anmeldung beim Vorsitzenden der Kommission hat keine Frist in Tagen, sondern muss erfolgen, solange der Schaden noch
   wahrgenommen und beurteilt werden kann. Ob das zutraf, gibt der Aufrufer als Wertung an.
-* § 97 Abs 2 erlaubt eine Verordnung, die das Verzeichnis der Wildarten ändert; das Modell nimmt das Verzeichnis des Gesetzes.
+* § 97 Abs 2 erlaubt eine Verordnung, die das Verzeichnis der Wildarten ändert. Gesucht wurde am 25. Dezember 2026 im RIS
+  (Landesrecht Wien, geltende Fassung, Suchworte ‚Wildschaden‘, ‚§ 97 Abs. 2 Jagdgesetz‘, ‚Wildtruthühner‘): keine Verordnung
+  nach § 97 Abs 2. Gefunden wurde nur eine Verordnung nach § 3 Abs 2 zum Verzeichnis der jagdbaren Tiere (LGBl Nr 32/2025),
+  die das Verzeichnis des § 97 Abs 1 nicht ändert. Das Modell nimmt daher das Verzeichnis des Gesetzes; eine später erlassene
+  Verordnung ist nicht erfasst.
+* Fällt das Ende einer Frist auf Samstag, Sonntag oder Feiertag, endet sie mit dem nächsten Werktag (§ 903 ABGB, Art 5 EuFrÜb,
+  **Lesart**). Im Frühjahr 2020 (COVID-19) liegt das Ende zwischen dem ungehemmten und dem ab 1. Mai 2020 neu berechneten
+  (`Flurverfassung.Fristen.mitCovid2020`); dazwischen ist die Antwort `offen`. Die COVID-19-Gesetze selbst sind nicht gelesen.
+* Bei ruhender Jagd sagt `ersatz` `nein`: nach diesem Abschnitt ist nichts zu ersetzen (§ 95 Abs 1); ob nach anderem Recht
+  etwas zusteht, ist nicht gesagt.
 
 ## Rechtsprechung
 
@@ -44,11 +54,10 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Wr §106"`: 1 LVwG-Treffer, J
   Jagdgesetz): Die Kommission kann nur der Geschädigte anrufen; die Weiterleitung eines an den Jagdausübungsberechtigten
   gerichteten Anspruchs ist keine Anrufung, und ohne rechtzeitige Anmeldung beim Vorsitzenden erlischt der Anspruch.
 
-Ob eine Verordnung nach § 97 Abs 2 weitere Arten erfasst, wurde nicht gesucht.
-
 ## Befunde
 
-* **Enger Kreis der Wildarten (`andere_arten_nie`):** Wildschaden ersetzt das Gesetz nur für die in § 97 Abs 1 genannten Arten.
+* **Enger Kreis der Wildarten (`andere_arten_nie`):** Wildschaden ersetzt das Gesetz nur für die in § 97 Abs 1 genannten Arten,
+  solange keine Verordnung nach § 97 Abs 2 das Verzeichnis ergänzt (keine gefunden).
 * **Ohne Betrag keine Anmeldung (`ohne_betrag_nie`):** Die Kommission kann nur mit genau beziffertem Anspruch angerufen
   werden.
 
@@ -61,8 +70,6 @@ Ob eine Verordnung nach § 97 Abs 2 weitere Arten erfasst, wurde nicht gesucht.
 * Die Haftung mehrerer zur ungeteilten Hand und der Rückgriff (§ 95 Abs 4 und 5).
 * Das Verfahren vor der Kommission (§§ 102 bis 104, 109 bis 111, 113, 114), die Beschwerde an das Verwaltungsgericht Wien
   (§ 115) und § 119.
-* Die Fristenhemmung des Jahres 2020 wegen COVID-19 (betrifft etwa die Wochenfrist des § 106 Abs 1 und die Vierwochenfrist
-  des § 105): nicht gelesen und nicht gerechnet.
 * Die Wirkung eines versäumten Vertreters (§ 105 Abs 2) und die Fristen der Wiedereinsetzung.
 * § 112 Abs 1 Satz 1 (Parteikosten: jede Partei selbst) und das Ermessen bei Abs 2 lit c (`amtskostenTraeger` gibt dort
   `none`).
@@ -77,6 +84,7 @@ namespace AustrianLawLean.WrJagdG.Wildschaden
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion)
+open AustrianLawLean.Flurverfassung.Fristen (mitCovid2020)
 
 /-- Beginn der modellierten Fassung. -/
 def geltungsbeginn : Datum := ⟨2014, 1, 1⟩
@@ -159,12 +167,11 @@ structure Schaden where
 /-- § 99 Abs 1 und 2: Hat der Geschädigte Vorkehrungen getroffen? Ein hinreichend hoher hasensicherer Zaun genügt jedenfalls. -/
 def geschuetzt (s : Schaden) : Wertung := if mindestZaunCm s.pflanzen ≤ s.zaunCm then .ja else s.sonstigeVorkehrung
 
-/-- §§ 95 bis 101: Ist der Schaden nach dem Jagdgesetz zu ersetzen? `none` vor 2014, im Eigenjagdgebiet (§ 95 Abs 3) und auf
-    Grundstücken, auf denen die Jagd
-    ruht (§ 95 Abs 1 nimmt sie von der Ersatzpflicht nach diesem Abschnitt aus; was dann gilt, sagt er nicht). -/
+/-- §§ 95 bis 101: Ist der Schaden nach dem Jagdgesetz zu ersetzen? `none` vor 2014 und im Eigenjagdgebiet (§ 95 Abs 3). Auf
+    Grundstücken, auf denen die Jagd ruht, ist nach diesem Abschnitt nichts zu ersetzen (§ 95 Abs 1): `nein` heißt nur das. -/
 def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
-  if Datum.lt tag geltungsbeginn || s.jagdRuht || s.eigenjagd then none
-  else if s.gegenstand == .sonstiges then some .nein
+  if Datum.lt tag geltungsbeginn || s.eigenjagd then none
+  else if s.jagdRuht || s.gegenstand == .sonstiges then some .nein
   else
     match s.verursacher with
     | .jagd => some .ja
@@ -195,13 +202,15 @@ def eigenjagd (angeschlossen : Bool) : Option Haftender := if angeschlossen then
 
 /-! ## Anmeldung (§§ 105 bis 107) -/
 
-/-- Liegt `tag` in der Frist mit dem rechnerischen Ende `ende` (mit Verschiebung nach § 903 ABGB, **Lesart**)? -/
-def bis (ende tag : Datum) : Wertung :=
-  if ende.jahr < 2000 || tag.jahr < 2000 then .offen
-  else (Fristfunktion.zivilrecht.ende argKalender ende.toTag).rechtzeitig tag.toTag
+/-- Liegt `tag` in der Frist von `tage` Tagen ab `beginn` (mit Verschiebung nach § 903 ABGB, **Lesart**, und im Frühjahr 2020
+    zwischen frühestem und spätestem Ende `offen`)? -/
+def inFrist (beginn : Datum) (tage : Nat) (tag : Datum) : Wertung :=
+  (mitCovid2020 beginn fun b => Fristfunktion.zivilrecht.ende argKalender (b.plusTage tage).toTag).rechtzeitig tag.toTag
 
-/-- § 106 Abs 1 Satz 2: Erklärung des Jagdausübungsberechtigten binnen einer Woche nach Erhalt der Mitteilung. -/
-def erklaerungRechtzeitig (mitgeteilt erklaert : Datum) : Wertung := bis (mitgeteilt.plusTage 7) erklaert
+/-- § 106 Abs 1 Satz 2: Erklärung des Jagdausübungsberechtigten binnen einer Woche nach Erhalt der Mitteilung. `none` bei
+    Mitteilung vor 2014 und bei Erklärung vor der Mitteilung. -/
+def erklaerungRechtzeitig (mitgeteilt erklaert : Datum) : Option Wertung :=
+  if Datum.lt mitgeteilt geltungsbeginn || Datum.lt erklaert mitgeteilt then none else some (inFrist mitgeteilt 7 erklaert)
 
 /-- Voraussetzungen, unter denen die Kommission angerufen werden kann (§ 106 Abs 1). -/
 structure Anmeldung where
@@ -235,48 +244,70 @@ def gewahrt (a : Anmeldung) (entschuldigt : Wertung := .offen) : Wertung :=
   (a.wahrnehmbar.und (Wertung.ofBool (a.beziffert && a.vomGeschaedigten))).oder entschuldigt
 
 /-- § 110 Abs 1: Ist die neuerliche Verhandlung nach dem Ausspruch der Kommission noch vor Beginn der Ernte beantragt? Am Tag
-    des Erntebeginns selbst bleibt es offen. -/
-def ansuchenRechtzeitig (erntebeginn angesucht : Datum) : Wertung :=
-  if Datum.lt angesucht erntebeginn then .ja else if Datum.lt erntebeginn angesucht then .nein else .offen
+    des Erntebeginns selbst bleibt es offen. `none` bei Antrag vor 2014. -/
+def ansuchenRechtzeitig (erntebeginn angesucht : Datum) : Option Wertung :=
+  if Datum.lt angesucht geltungsbeginn then none
+  else some (if Datum.lt angesucht erntebeginn then .ja else if Datum.lt erntebeginn angesucht then .nein else .offen)
 
 /-- § 110 Abs 3 mit § 106 Abs 2: Bei nicht rechtzeitigem Ansuchen erlischt der Anspruch, außer bei Entschuldigung. -/
-def neuerlichGewahrt (erntebeginn angesucht : Datum) (entschuldigt : Wertung := .offen) : Wertung :=
-  (ansuchenRechtzeitig erntebeginn angesucht).oder entschuldigt
+def neuerlichGewahrt (erntebeginn angesucht : Datum) (entschuldigt : Wertung := .offen) : Option Wertung :=
+  (ansuchenRechtzeitig erntebeginn angesucht).map (·.oder entschuldigt)
 
-/-- § 107 Abs 1: Der Vorsitzende schreibt die Verhandlung binnen zwei Wochen nach der Anmeldung aus. -/
-def ausschreibungRechtzeitig (angemeldet ausgeschrieben : Datum) : Wertung := bis (angemeldet.plusTage 14) ausgeschrieben
+/-- § 107 Abs 1: Der Vorsitzende schreibt die Verhandlung binnen zwei Wochen nach der Anmeldung aus. `none` bei Anmeldung vor 2014
+    und bei Ausschreibung vor der Anmeldung. -/
+def ausschreibungRechtzeitig (angemeldet ausgeschrieben : Datum) : Option Wertung :=
+  if Datum.lt angemeldet geltungsbeginn || Datum.lt ausgeschrieben angemeldet then none
+  else some (inFrist angemeldet 14 ausgeschrieben)
 
-/-- § 105 Abs 1: Wer nicht in Wien wohnt, bestellt binnen vier Wochen nach Erlangung der Berechtigung einen Vertreter. -/
-def vertreterRechtzeitig (wohnsitzInWien : Bool) (erlangt bestellt : Datum) : Wertung :=
-  if wohnsitzInWien then .ja else bis (erlangt.plusTage 28) bestellt
+/-- § 105 Abs 1: Wer nicht in Wien wohnt, bestellt binnen vier Wochen nach Erlangung der Berechtigung einen Vertreter. `none`
+    bei Erlangung vor 2014 und bei Bestellung vor der Erlangung. -/
+def vertreterRechtzeitig (wohnsitzInWien : Bool) (erlangt bestellt : Datum) : Option Wertung :=
+  if Datum.lt erlangt geltungsbeginn then none
+  else if wohnsitzInWien then some .ja
+  else if Datum.lt bestellt erlangt then none else some (inFrist erlangt 28 bestellt)
 
 /-! ## Kosten (§ 112) -/
 
 /-- Ausgang vor der Kommission. -/
+inductive Ergebnis where
+  /-- Das Begehren wurde gänzlich abgewiesen. -/
+  | abgewiesen
+  /-- Der Antrag wurde zurückgezogen. -/
+  | zurueckgezogen
+  /-- Ein Ersatz wurde zuerkannt, in Cent. -/
+  | zuerkannt (betrag : Nat)
+  deriving DecidableEq, Repr
+
+/-- Die für die Kosten maßgeblichen Umstände. -/
 structure Ausgang where
   /-- Der Versuch einer gütlichen Vereinbarung wurde unterlassen (§ 106 Abs 1). -/
   keinEinigungsversuch : Bool
-  /-- Das Begehren wurde gänzlich abgewiesen. -/
-  abgewiesen : Bool
-  /-- Zuerkannter Betrag in Cent. -/
-  zuerkannt : Nat
+  /-- Wie das Verfahren ausgegangen ist. -/
+  ergebnis : Ergebnis
   /-- Vergeblich angebotener Betrag in Cent. -/
   angeboten : Option Nat
   /-- § 112 Abs 2 lit b: Der Gegner stimmt einer anderen Kostenentscheidung zu. -/
   gegnerStimmtAndererZu : Bool
   deriving DecidableEq, Repr
 
-/-- § 112 Abs 2 lit a und b: Wer die Amtskosten trägt (`some true`: der den Anspruch Erhebende). `none`: nach lit c hängt es
-    vom Verlangen des Gegners und vom Ermessen ab, oder nach lit b von der Zustimmung des Gegners zu anderem. -/
+/-- § 112 Abs 2 lit a und b: Wer die Amtskosten trägt (`some true`: der den Anspruch Erhebende). `none`: nach lit b von der
+    Zustimmung des Gegners zu anderem abhängig; nach lit c vom Verlangen des Gegners und vom Ermessen; und wenn ein Antrag
+    zurückgezogen wurde oder nichts zuerkannt ist, ohne gänzlich abzuweisen (lit a setzt eine Verpflichtung zum Ersatz
+    voraus). -/
 def amtskostenTraeger (a : Ausgang) : Option Bool :=
-  if a.keinEinigungsversuch || a.abgewiesen then (if a.gegnerStimmtAndererZu then none else some true)
-  else match a.angeboten with
-    | some angebot => if a.zuerkannt ≤ angebot then none else some false
-    | none => some false
+  if a.keinEinigungsversuch || a.ergebnis == .abgewiesen then (if a.gegnerStimmtAndererZu then none else some true)
+  else match a.ergebnis with
+    | .zuerkannt betrag =>
+      if betrag = 0 then none
+      else match a.angeboten with
+        | some angebot => if betrag ≤ angebot then none else some false
+        | none => some false
+    | _ => none
 
 /-! ## Sätze -/
 
-/-- § 97 Abs 1: Für nicht genannte Arten besteht nie ein Ersatzanspruch nach diesem Gesetz. -/
+/-- § 97 Abs 1: Für dort nicht genannte Arten besteht nach dem Gesetzestext kein Ersatzanspruch (ohne eine Verordnung nach
+    § 97 Abs 2). -/
 theorem andere_arten_nie (tag : Datum) (s : Schaden) (h : s.verursacher = .wild .andere) (w : Wertung)
     (hw : ersatz tag s = some w) : w = .nein := by
   unfold ersatz at hw
@@ -312,7 +343,7 @@ example :
     ersatz ⟨2026, 6, 1⟩ musterSchaden = some .ja ∧
     ersatz ⟨2014, 1, 1⟩ musterSchaden = some .ja ∧
     ersatz ⟨2013, 12, 31⟩ musterSchaden = none ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true } = none ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .sonstiges } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .wild .andere } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .jagd } = some .ja ∧
@@ -332,10 +363,24 @@ example :
 /-- Mitteilung am Montag, 1. Juni 2026: Die Woche endet am Montag, 8. Juni, zwei Wochen am Montag, 15. Juni, vier Wochen am
     Montag, 29. Juni. -/
 example :
-    erklaerungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = .ja ∧ erklaerungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ = .nein ∧
-    ausschreibungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = .ja ∧ ausschreibungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = .nein ∧
-    vertreterRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = .ja ∧ vertreterRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = .nein ∧
-    vertreterRechtzeitig true ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ = .ja := by
+    erklaerungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = some .ja ∧ erklaerungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ = some .nein ∧
+    erklaerungRechtzeitig ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ = none ∧ erklaerungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = none ∧
+    ausschreibungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = some .ja ∧
+    ausschreibungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = some .nein ∧
+    ausschreibungRechtzeitig ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ = none ∧ ausschreibungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = none ∧
+    vertreterRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = some .ja ∧
+    vertreterRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
+    vertreterRechtzeitig true ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ = some .ja ∧
+    vertreterRechtzeitig false ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ = none ∧ vertreterRechtzeitig true ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = none := by
+  decide +kernel
+
+/-- Mitteilung am Montag, 23. März 2020: Die Woche wäre am 30. März abgelaufen; neu ab 1. Mai berechnet endet sie am Freitag,
+    8. Mai. Dazwischen ist es offen. -/
+example :
+    erklaerungRechtzeitig ⟨2020, 3, 23⟩ ⟨2020, 3, 30⟩ = some .ja ∧
+    erklaerungRechtzeitig ⟨2020, 3, 23⟩ ⟨2020, 3, 31⟩ = some .offen ∧
+    erklaerungRechtzeitig ⟨2020, 3, 23⟩ ⟨2020, 5, 8⟩ = some .offen ∧
+    erklaerungRechtzeitig ⟨2020, 3, 23⟩ ⟨2020, 5, 9⟩ = some .nein := by
   decide +kernel
 
 /-- Ohne Erklärung binnen der Woche, mit Betrag, solange der Schaden beurteilbar ist. -/
@@ -358,13 +403,16 @@ example :
   decide
 
 example :
-    ansuchenRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 6, 30⟩ = .ja ∧ ansuchenRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ = .offen ∧
-    neuerlichGewahrt ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ .nein = .nein ∧ neuerlichGewahrt ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ .ja = .ja := by
+    ansuchenRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 6, 30⟩ = some .ja ∧ ansuchenRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ = some .offen ∧
+    ansuchenRechtzeitig ⟨2026, 7, 1⟩ ⟨2013, 12, 31⟩ = none ∧
+    neuerlichGewahrt ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ .nein = some .nein ∧
+    neuerlichGewahrt ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ .ja = some .ja := by
   decide +kernel
 
 /-- Mitteilung am Samstag, 2. Mai 2026: Die Woche endet rechnerisch am Samstag, 9. Mai, verschoben am Montag, 11. Mai. -/
 example :
-    erklaerungRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 11⟩ = .ja ∧ erklaerungRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 12⟩ = .nein := by
+    erklaerungRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 11⟩ = some .ja ∧
+    erklaerungRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 12⟩ = some .nein := by
   decide +kernel
 
 example : anmeldungZulaessig { musterAnmeldung with beziffert := false } = .nein := ohne_betrag_nie _ rfl
@@ -373,16 +421,27 @@ example : gemeindejagd true = .stadt ∧ gemeindejagd false = .paechter ∧ eige
     eigenjagd false = none := by decide
 
 example :
-    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := true, zuerkannt := 0, angeboten := none, gegnerStimmtAndererZu := false } = some true ∧
-    amtskostenTraeger { keinEinigungsversuch := true, abgewiesen := false, zuerkannt := 100, angeboten := none, gegnerStimmtAndererZu := false } = some true ∧
-    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50000, angeboten := some 50000, gegnerStimmtAndererZu := false } =
-      none ∧
-    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50001, angeboten := some 50000, gegnerStimmtAndererZu := false } =
-      some false ∧
-    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50000, angeboten := none, gegnerStimmtAndererZu := false } =
-      some false ∧
-    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := true, zuerkannt := 0, angeboten := none,
-                        gegnerStimmtAndererZu := true } = none := by
+    amtskostenTraeger ⟨false, .abgewiesen, none, false⟩ = some true ∧
+    amtskostenTraeger ⟨true, .zuerkannt 100, none, false⟩ = some true ∧
+    amtskostenTraeger ⟨false, .zuerkannt 50000, some 50000, false⟩ = none ∧
+    amtskostenTraeger ⟨false, .zuerkannt 50001, some 50000, false⟩ = some false ∧
+    amtskostenTraeger ⟨false, .zuerkannt 50000, none, false⟩ = some false ∧
+    amtskostenTraeger ⟨false, .zuerkannt 0, none, false⟩ = none ∧
+    amtskostenTraeger ⟨false, .zurueckgezogen, none, false⟩ = none ∧
+    amtskostenTraeger ⟨true, .zurueckgezogen, none, false⟩ = some true ∧
+    amtskostenTraeger ⟨false, .abgewiesen, none, true⟩ = none := by
   decide
+
+/-- Am ersten Tag der Fassung mit gleichen Daten, am letzten Fristtag und ohne Angabe zur Entschuldigung. -/
+example :
+    erklaerungRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ = some .ja ∧
+    ansuchenRechtzeitig ⟨2014, 7, 1⟩ ⟨2014, 1, 1⟩ = some .ja ∧
+    ausschreibungRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ = some .ja ∧
+    ausschreibungRechtzeitig ⟨2026, 6, 2⟩ ⟨2026, 6, 16⟩ = some .ja ∧
+    vertreterRechtzeitig false ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ = some .ja ∧
+    vertreterRechtzeitig false ⟨2026, 6, 2⟩ ⟨2026, 6, 30⟩ = some .ja ∧
+    gewahrt { musterAnmeldung with wahrnehmbar := .nein } = .offen ∧
+    neuerlichGewahrt ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ = some .offen := by
+  decide +kernel
 
 end AustrianLawLean.WrJagdG.Wildschaden

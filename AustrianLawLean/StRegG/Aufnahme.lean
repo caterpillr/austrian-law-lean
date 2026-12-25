@@ -13,9 +13,10 @@ Zitate:
   Grundsätzen des Artikels 6 der Konvention zum Schutze der Menschenrechte und Grundfreiheiten, BGBl. Nr. 210/1958,
   entsprechenden Verfahren über eine Person eine Strafe oder eine vorbeugende Maßnahme verhängt wird oder doch ein
   Schuldspruch ergeht“.
-* **§ 2 Abs 1 Z 1 und 2:** „alle rechtskräftigen Verurteilungen durch inländische Strafgerichte“ sowie „alle
+* **§ 2 Abs 1 Z 1 und 2:** „alle rechtskräftigen Verurteilungen durch inländische Strafgerichte […]“ sowie „alle
   rechtskräftigen Verurteilungen österreichischer Staatsbürger und solcher Personen, die in Österreich ihren Wohnsitz
-  oder gewöhnlichen Aufenthalt haben, durch ausländische Strafgerichte“.
+  oder gewöhnlichen Aufenthalt haben, durch ausländische Strafgerichte […]“. Beide Ziffern nennen auch Entscheidungen im
+  Zusammenhang mit einer Übernahme der Überwachung oder Vollstreckung (nicht modelliert).
 * **§ 2 Abs 1 Z 3:** „alle rechtskräftigen Verurteilungen durch ausländische Strafgerichte, zu deren gegenseitiger
   Mitteilung sich die vertragschließenden Staaten“ in den drei genannten Abkommen verpflichtet haben.
 * **§ 2 Abs 1 Z 8:** „rechtskräftige Tätigkeitsverbote gemäß § 220b StGB sowie gemäß vergleichbarer Bestimmungen anderer
@@ -66,15 +67,27 @@ Keine Rechtsauskunft. Siehe README.
 * **OGH 9Os52/75 (RS0087204):** »Die gemäß § 2 Abs 2 lit a und c StRegG 1968, BGBl 1968/277, als getilgt geltenden
   Verurteilungen finden im Feststellungsverfahren gemäß Art V Z 1 StVAG keine Berücksichtigung.«
 
-Abfragen (25. 12. 2026): `ris.py judikatur "StRegG §2"` und `"StRegG §6"` bei Vwgh, Justiz, Vfgh. Zu § 2 12 Treffer
-(Vwgh), 4 (Justiz), 0 (Vfgh); zu § 6 keine.
+* **VfGH B145/79, B173/79 (25. 10. 1980, ECLI:AT:VFGH:1980:B145.1979):** Keine Bedenken gegen § 2 Abs 1 Z 2 und Abs 3
+  StRegG (Fassung BGBl 1968/277, Novellen 1972 und 1974; die Begriffsbestimmung steht heute in § 1a Z 1) im Hinblick auf
+  Art 6 MRK. Der VfGH hält in derselben Entscheidung die Annahme der Behörde für falsch: »Die belangte Behörde ist zwar im
+  Unrecht, wenn sie meint, daß bei Verurteilungen in Staaten, die die MRK ratifiziert und die Individualbeschwerde an die
+  Europäische Kommission und den Europäischen Gerichtshof ausdrücklich zugelassen haben, ohne weitere Prüfung bis zum
+  Beweis des Gegenteils davon ausgegangen werden könne, daß das Verfahren den Grundsätzen des Art6 MRK entsprochen
+  habe.« Das steht in Spannung zur Vermutung des OGH oben; das Modell führt Art 6 als Wertung und wählt keine Seite.
+
+Abfragen (25. 12. 2026): `ris.py judikatur "StRegG §2"` und `"StRegG §6"` bei Vwgh, Justiz, Vfgh, dazu
+`"StrafregisterG 1968 §2"`. Zu § 2 12 Treffer (Vwgh), 4 (Justiz); beim Vfgh findet ‚StRegG §2‘ nichts, die Bezeichnung
+‚StrafregisterG 1968 §2‘ dagegen zwei Entscheidungen (B145/79 und B742/06 zur Löschung, § 8). Zu § 6 keine.
 
 ## Ohne Stichtag
 
-`kennzeichnung1a`, `kennzeichnung1b` und `imAnhang` haben keinen Stichtag und beschreiben nur die gelesene Fassung.
+`kennzeichnung1a`, `kennzeichnung1b`, `imAnhang`, `istVerurteilung`, `giltAlsGetilgt` und `benachrichtigungen` haben keinen
+Stichtag und beschreiben nur die gelesene Fassung.
 
 ## Nicht modelliert
 
+* § 2 Abs 1 Z 1 und 2, jeweils zweiter Teil: ‚die auf Grund solcher Verurteilungen im Zusammenhang mit einer Übernahme der
+  Überwachung oder der Vollstreckung getroffenen Entscheidungen‘ ausländischer (Z 1) bzw. inländischer (Z 2) Strafgerichte.
 * § 2 Abs 1 Z 4 bis 7a (nachträgliche Entscheidungen, Vollzugsmitteilungen, Aufsicht und Weisungen als eigene Einträge);
   die Ziffer 4 ist in `StRegG.Mitteilungen` mit ihren Buchstaben geführt.
 * Ob eine Handlung „von den ordentlichen Gerichten“ abzuurteilen wäre und ob das Verfahren Art 6 entsprach: Eingaben.
@@ -160,7 +173,8 @@ def aufnahmeNachWortlaut (f : Fall) : Eintrag :=
     | .nein => if ziffer9 f then .nurAnhang else .keiner
     | .offen => .offen
 
-/-- Mit Stichtag: vor dem 1. November 2025 `none` (§ 14 Abs 17 StRegG, BGBl. I Nr. 65/2025). -/
+/-- Mit Stichtag: vor dem 1. November 2025 `none` (§ 14 Abs 17 StRegG, BGBl. I Nr. 65/2025). Nur die Verurteilung selbst; die
+    Übernahme-Entscheidungen nach Z 1 und 2 zweiter Teil sind nicht modelliert. -/
 def aufnahme (stichtag : Datum) (f : Fall) : Option Eintrag :=
   if Datum.lt stichtag ⟨2025, 11, 1⟩ then none else some (aufnahmeNachWortlaut f)
 

@@ -10,7 +10,8 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (CC BY 4.0). Kärntner Jagdg
 Frühere Fassungen: § 74 (`LKT40004254`) und § 75 (`LKT40004255`) galten bis 2018 und kannten weder den Ausschluss geschützter
 Wildarten noch Abs 3a; die Fassungen von 2018 (`LKT40012056`, `LKT40012057`) nahmen in § 74 Abs 2 Z 1 alle ganzjährig geschonten
 Arten aus.
-`ersatz` gibt deshalb vor dem 18. März 2025 `none`; die Fristfunktionen kennen keinen Stichtag.
+`ersatz` gibt deshalb vor dem 18. März 2025 `none`; auch die Fristfunktionen beantworten Vorgänge davor nicht (Stichtag ist
+das jeweils auslösende Datum).
 
 Zitate:
 * **§ 74 Abs 4:** „Die gesetzliche Ersatzpflicht gemäß Abs. 2 Z 1 und Abs. 3 gilt nicht“, falls Bär, Luchs, Wolf, Biber,
@@ -44,6 +45,14 @@ LVwG 6 und 6), 25. Dezember 2026.
 * **VwGH Ro 2014/03/0073, 24. März 2015:** Die Haftung ist, außer für Schäden an Grundstücken, auf denen die Jagd ruht,
   verschuldensunabhängig; zur damaligen Fassung zählte auch geschontes Wild. Seit 2018 (damals in Abs 2 Z 1) bzw. 2025 (§ 74 Abs 4) sagt das Gesetz anderes.
 
+## Lesarten
+
+* Die Frist des § 76 ist materiell-rechtlich (VwGH Ra 2021/03/0043); § 33 Abs 2 AVG ist eine Regel für Verfahrensfristen. Fällt
+  ihr Ende auf Samstag, Sonntag oder Feiertag, endet sie mit dem nächsten Werktag (§ 903 ABGB, Art 5 EuFrÜb, wie im Salzburger
+  Modul; beim Karfreitag offen, der 24. Dezember rückt nicht).
+* Bei ruhender Jagd verweist § 75 Abs 6 auf das ABGB. `ersatz` sagt dann `nein`: nach dem Jagdgesetz ist nichts zu ersetzen;
+  ob ein Anspruch nach dem ABGB besteht, ist nicht gesagt.
+
 ## Befunde
 
 * **Ausnahmearten (`geschuetzte_arten_nie`):** Für Bär, Luchs, Wolf, Biber, Fischotter und nicht bejagbares geschontes Wild
@@ -55,11 +64,13 @@ LVwG 6 und 6), 25. Dezember 2026.
 
 * Höhe des Schadens (§ 75 Abs 1, 2 und 4), die Wildschadensverhütung (§§ 71 bis 73), die Schlichtungsstelle und ihr Verfahren
   (§§ 77, 78) und der Zuständigkeitswechsel zum Landesverwaltungsgericht.
-* Der Anspruch auf Ersatz nach ABGB für Grundstücke, auf denen die Jagd ruht (§ 75 Abs 6): `none`.
+* Der Anspruch auf Ersatz nach ABGB für Grundstücke, auf denen die Jagd ruht (§ 75 Abs 6).
+* § 79 Abs 2 (die Gemeinde bestimmt den Bevollmächtigten, wenn der Jagdausübungsberechtigte ihn nicht binnen der festgesetzten
+  acht Tage bekannt gibt).
 * Die Fiktionen des § 74 Abs 3 über Rechtsverhältnisse bei Eigenjagd: Vereinbarungen gibt der Aufrufer in `vereinbarung` ein.
 * § 75 Abs 3a Satz 2: ob Alm oder Weide darunter fällt (Wertung `almWeideAusnahme`), samt der Bedingung zum Wolf.
 * § 75 Abs 5 Satz 2: das Ausmaß des Verlusts („in dem Umfang“); bei Mitverursachung gibt das Modell `offen`.
-* Die COVID-19-Fristenhemmung des Jahres 2020 und Schäden vor dem 18. März 2025 (`none`).
+* Vorgänge vor dem 18. März 2025 (`none`), also auch die COVID-19-Fristenhemmung des Jahres 2020.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -70,7 +81,7 @@ namespace AustrianLawLean.KtnJG.Wildschaden
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion Ende)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion)
 
 /-- Beginn der modellierten Fassung. -/
 def geltungsbeginn : Datum := ⟨2025, 3, 18⟩
@@ -133,23 +144,22 @@ structure Schaden where
 def mindestZaunCm (vor2005 : Bool) : Nat := if vor2005 then 120 else 150
 
 /-- §§ 74 und 75: Ist der Schaden nach dem Jagdgesetz zu ersetzen? Eine Mitverursachung lässt den Anspruch nur in ihrem Umfang
-    entfallen, den das Modell nicht kennt (`offen`). `none` vor dem 18. März 2025, bei anderer Vereinbarung, im Eigenjagdgebiet und
-    bei ruhender Jagd, auch für Tiere (§ 75 Abs 6: Ersatz nach dem ABGB; ein Schaden an Tieren durch die Jagdausübung selbst
-    ist davon unabhängig nicht ersetzbar). -/
+    entfallen, den das Modell nicht kennt (`offen`). `none` vor dem 18. März 2025, bei anderer Vereinbarung und im
+    Eigenjagdgebiet. Auf Grundstücken, auf denen die Jagd ruht, ist nach dem Jagdgesetz nichts zu ersetzen: `nein` heißt nur das,
+    Ersatz nach dem ABGB bleibt (§ 74 Abs 2 Z 1: Wildschaden; § 75 Abs 6: Schaden an solchen Grundstücken). -/
 def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
   if Datum.lt tag geltungsbeginn || s.vereinbarung || s.eigenjagd then none
   else
     let teil : Wertung := if s.mitverursacht == .nein then .ja else .offen
-    match s.verursacher with
+    if s.jagdRuht then some .nein
+    else match s.verursacher with
     | .jagd =>
       if s.gegenstand == .tier then some .nein
-      else if s.jagdRuht then none
       else some .ja
     | .baerLuchsWolfBiberOtter => some .nein
     | .geschontOhneBejagung => some .nein
     | .wild =>
-      if s.jagdRuht then none
-      else if s.massnahmeVereitelt then some .nein
+      if s.massnahmeVereitelt then some .nein
       else some <| Wertung.und teil <| match s.gegenstand with
         | .grundOderErzeugnis => .ja
         | .wertkultur => s.vorkehrungen
@@ -178,28 +188,31 @@ def eigenjagdHaftung (angeschlossen : Bool) (anderesBestimmt : Option Bool) (unz
 
 /-! ## Anmeldung (§ 76) und Bevollmächtigter (§ 79) -/
 
-/-- Liegt `tag` in der Frist mit dem rechnerischen Ende `ende`? Ob die materiell-rechtliche Frist bei einem Ende an einem freien
-    Tag vorrückt, ist offen (**Lesart**): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
+/-- Liegt `tag` in der Frist mit dem rechnerischen Ende `ende` (mit Verschiebung nach § 903 ABGB, Art 5 EuFrÜb, **Lesart**)? -/
 def bis (ende tag : Datum) : Wertung :=
-  if ende.jahr < 2000 || tag.jahr < 2000 then .offen
-  else (Ende.aus ende.toTag (Fristfunktion.zivilrecht.ende argKalender ende.toTag).spaet).rechtzeitig tag.toTag
+  (Fristfunktion.zivilrecht.ende argKalender ende.toTag).rechtzeitig tag.toTag
 
 /-- Der frühere der Tage, an denen der Berechtigte Kenntnis hatte oder bei gehöriger Sorgfalt haben konnte. -/
 def kenntnisTag (kenntnis erkennbar : Datum) : Datum := if Datum.lt erkennbar kenntnis then erkennbar else kenntnis
 
 /-- § 76 Satz 1: Anzeige beim Jagdausübungsberechtigten oder Anmeldung bei der Gemeinde binnen 14 Tagen, bei Wildschäden an
-    Wald binnen sechs Monaten. `wald`: ein **Wildschaden** an Wald; Jagdschäden auch am Wald haben 14 Tage. -/
-def anmeldungRechtzeitig (wald : Bool) (kenntnis erkennbar gemeldet : Datum) : Wertung :=
+    Wald binnen sechs Monaten. `wald`: ein **Wildschaden** an Wald; Jagdschäden auch am Wald haben 14 Tage. `none`, wenn die
+    Frist vor dem 18. März 2025 begann oder die Meldung vor der Kenntnis liegt. -/
+def anmeldungRechtzeitig (wald : Bool) (kenntnis erkennbar gemeldet : Datum) : Option Wertung :=
   let t := kenntnisTag kenntnis erkennbar
-  bis (if wald then t.plusMonate 6 else t.plusTage 14) gemeldet
+  if Datum.lt t geltungsbeginn || Datum.lt gemeldet kenntnis then none
+  else some (bis (if wald then t.plusMonate 6 else t.plusTage 14) gemeldet)
 
 /-- § 76 Satz 1: Ist der Anspruch nicht erloschen? Ein unverschuldetes unvorhergesehenes oder unabwendbares Ereignis muss der
-    Berechtigte nachweisen. -/
-def gewahrt (wald : Bool) (kenntnis erkennbar gemeldet : Datum) (entschuldigt : Wertung := .offen) : Wertung :=
-  (anmeldungRechtzeitig wald kenntnis erkennbar gemeldet).oder entschuldigt
+    Berechtigte nachweisen. `none` wie bei `anmeldungRechtzeitig`. -/
+def gewahrt (wald : Bool) (kenntnis erkennbar gemeldet : Datum) (entschuldigt : Wertung := .offen) : Option Wertung :=
+  (anmeldungRechtzeitig wald kenntnis erkennbar gemeldet).map (·.oder entschuldigt)
 
-/-- § 76 Satz 2: Besichtigung binnen einer Woche nach Erhalt der Verständigung. -/
-def besichtigungRechtzeitig (verstaendigt besichtigt : Datum) : Wertung := bis (verstaendigt.plusTage 7) besichtigt
+/-- § 76 Satz 2: Besichtigung binnen einer Woche nach Erhalt der Verständigung. `none` bei Verständigung vor dem 18. März 2025
+    und bei Besichtigung vor ihr. -/
+def besichtigungRechtzeitig (verstaendigt besichtigt : Datum) : Option Wertung :=
+  if Datum.lt verstaendigt geltungsbeginn || Datum.lt besichtigt verstaendigt then none
+  else some (bis (verstaendigt.plusTage 7) besichtigt)
 
 /-- § 79 Abs 1: Wer außerhalb der Gemeinde der Schlichtungsstelle wohnt, muss einen Bevollmächtigten mit Wohnsitz in der
     Gemeinde bestellen. -/
@@ -214,11 +227,14 @@ theorem geschuetzte_arten_nie (tag : Datum) (s : Schaden)
   unfold ersatz at hw
   split at hw
   · cases hw
-  · rcases h with h | h <;> rw [h] at hw <;> exact (Option.some.inj hw).symm
+  · dsimp only at hw
+    split at hw
+    · exact (Option.some.inj hw).symm
+    · rcases h with h | h <;> rw [h] at hw <;> exact (Option.some.inj hw).symm
 
 /-- Ein rechtzeitig gemeldeter Schaden ist gewahrt, ohne dass es auf eine Entschuldigung ankommt. -/
-theorem ktn_rechtzeitig_gewahrt (wald : Bool) (a b c : Datum) (e : Wertung) (h : anmeldungRechtzeitig wald a b c = .ja) :
-    gewahrt wald a b c e = .ja := by
+theorem ktn_rechtzeitig_gewahrt (wald : Bool) (a b c : Datum) (e : Wertung)
+    (h : anmeldungRechtzeitig wald a b c = some .ja) : gewahrt wald a b c e = some .ja := by
   unfold gewahrt
   rw [h]
   cases e <;> rfl
@@ -240,9 +256,9 @@ example :
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .geschontOhneBejagung } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .jagd } = some .ja ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .jagd, gegenstand := .tier } = some .nein ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .jagd, jagdRuht := true } = none ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true } = none ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true, gegenstand := .tier } = none ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .jagd, jagdRuht := true } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true, gegenstand := .tier } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with massnahmeVereitelt := true } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with eigenjagd := true } = none ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with mitverursacht := .ja } = some .offen ∧
@@ -268,22 +284,28 @@ theorem alter_zaun_genuegt :
 /-- Kenntnis am Montag, 1. Juni 2026: 14 Tage bis Montag, 15. Juni; sechs Monate bis Dienstag, 1. Dezember. Hätte man den
     Schaden schon am 25. Mai erkennen können, endet die kurze Frist am 8. Juni. -/
 example :
-    anmeldungRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = .ja ∧
-    anmeldungRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = .nein ∧
-    anmeldungRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 5, 25⟩ ⟨2026, 6, 9⟩ = .nein ∧
-    anmeldungRechtzeitig true ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ = .ja ∧
-    anmeldungRechtzeitig true ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 12, 2⟩ = .nein ∧
-    gewahrt false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = .offen ∧
-    gewahrt false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ .nein = .nein ∧
-    besichtigungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = .ja ∧ besichtigungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ = .nein := by
+    anmeldungRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = some .ja ∧
+    anmeldungRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = some .nein ∧
+    anmeldungRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 5, 25⟩ ⟨2026, 6, 9⟩ = some .nein ∧
+    anmeldungRechtzeitig true ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ = some .ja ∧
+    anmeldungRechtzeitig true ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 12, 2⟩ = some .nein ∧
+    anmeldungRechtzeitig false ⟨2026, 6, 2⟩ ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ = none ∧
+    anmeldungRechtzeitig false ⟨2025, 3, 17⟩ ⟨2025, 3, 17⟩ ⟨2025, 3, 18⟩ = none ∧
+    gewahrt false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = some .offen ∧
+    gewahrt false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ .nein = some .nein ∧
+    besichtigungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = some .ja ∧
+    besichtigungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ = some .nein ∧
+    besichtigungRechtzeitig ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ = none ∧
+    besichtigungRechtzeitig ⟨2025, 3, 17⟩ ⟨2025, 3, 18⟩ = none := by
   decide +kernel
 
-/-- Kenntnis am Samstag, 2. Mai 2026: 14 Tage enden rechnerisch am Samstag, 16. Mai; am Montag, 18. Mai, ist es offen. -/
+/-- Kenntnis am Samstag, 2. Mai 2026: 14 Tage enden rechnerisch am Samstag, 16. Mai, verschoben am Montag, 18. Mai. -/
 example :
-    anmeldungRechtzeitig false ⟨2026, 5, 2⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 18⟩ = .offen := by
+    anmeldungRechtzeitig false ⟨2026, 5, 2⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 18⟩ = some .ja ∧
+    anmeldungRechtzeitig false ⟨2026, 5, 2⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 19⟩ = some .nein := by
   decide +kernel
 
-example : gewahrt false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ .nein = .ja :=
+example : gewahrt false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ .nein = some .ja :=
   ktn_rechtzeitig_gewahrt false _ _ _ _ (by decide +kernel)
 
 example :
@@ -292,5 +314,12 @@ example :
     eigenjagdHaftung false none .offen = .offen ∧ eigenjagdHaftung false (some true) .nein = .ja ∧
     bevollmaechtigterNoetig false = true ∧ bevollmaechtigterNoetig true = false := by
   decide
+
+/-- Am ersten Tag der Fassung mit gleichen Daten und am letzten Tag der Besichtigungsfrist. -/
+example :
+    anmeldungRechtzeitig false ⟨2025, 3, 18⟩ ⟨2025, 3, 18⟩ ⟨2025, 3, 18⟩ = some .ja ∧
+    besichtigungRechtzeitig ⟨2025, 3, 18⟩ ⟨2025, 3, 18⟩ = some .ja ∧
+    besichtigungRechtzeitig ⟨2026, 6, 2⟩ ⟨2026, 6, 9⟩ = some .ja := by
+  decide +kernel
 
 end AustrianLawLean.KtnJG.Wildschaden

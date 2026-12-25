@@ -54,7 +54,10 @@ Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Bgld 2017“ insgesamt 
 
 * § 32 Abs 2 und § 58 Abs 2 (Dauer der Verpachtung), § 33 (Kreis der Pächter), § 34 Abs 3 und 4 (Gemeinden, Vertretung bei auswärtigem Wohnsitz), § 35 Abs 2 bis 4 und 6 bis 12 außer der Höchstzahl, § 36 Abs 1 und 3,
   § 37 bis § 39, § 41 bis § 46 (Versteigerung, Jagdverwalter).
-* § 47 Abs 2 bis 4 und 7, § 48 bis § 51, § 53 bis § 55, § 57, § 58 Abs 1, 4 und 5.
+* § 47 Abs 2 bis 4 und 7, § 48 bis § 51, § 53 bis § 55, § 57, § 58 Abs 1 und 5.
+* § 58 Abs 4: Für die Verpachtung von Eigenjagden gelten §§ 33, 34, 35 und 39 Z 1 sowie § 56 Z 1 bis 3, 5, 6 und 8 sinngemäß.
+* § 16 Abs 7 (Vorpachtrecht: Pachtvertrag mit Eigenjagdberechtigten) und § 43 (Genossenschaftsjagdverwalter, wenn nicht
+  verpachtet ist): Ausnahmen zu `verpachtungsform`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -78,7 +81,9 @@ inductive Form where
   deriving DecidableEq, Repr
 
 /-- § 32 Abs 1: Die Form folgt dem Beschluss für `vorschlag` mit `dafuer` von `abgegeben` Stimmen; ohne Zweidrittelmehrheit wird
-    versteigert. `none` vor der Fassung vom 4. Juli 2024 und bei mehr Ja-Stimmen als abgegebenen (unmögliche Eingabe). -/
+    versteigert. `none` vor der Fassung vom 4. Juli 2024 und bei mehr Ja-Stimmen als abgegebenen (unmögliche Eingabe).
+    Gilt für die Genossenschaftsjagd im Regelfall des § 32; nicht erfasst sind das Vorpachtrecht nach § 16 Abs 7 (Pachtvertrag
+    mit Eigenjagdberechtigten) und der Genossenschaftsjagdverwalter bei nicht verpachteter Jagd nach § 43. -/
 def verpachtungsform (am : Datum) (vorschlag : Form) (dafuer abgegeben : Nat) : Option Form :=
   if Datum.lt am giltAb32 || decide (abgegeben < dafuer) then none
   else if decide (0 < abgegeben) && decide (2 * abgegeben ≤ 3 * dafuer) then some vorschlag
@@ -123,9 +128,11 @@ def freihaendigBeschluss (am : Datum) (mitglieder anwesend dafuer abgegeben : Na
     EuFrÜb). -/
 def widerspruchRechtzeitig (anschlag tag : Datum) : Wertung := rechtzeitigAvgOderArt5 (anschlag.plusTage 28) tag
 
-/-- § 36 Abs 2: Der Beschluss fällt, wenn rechtzeitig Widersprechende mehr als die Hälfte der Grundfläche haben. -/
-def beschlussFaellt (flaecheDagegen flaecheGesamt : Nat) (rechtzeitig : Wertung) : Wertung :=
-  und (ofBool (decide (flaecheGesamt < 2 * flaecheDagegen))) rechtzeitig
+/-- § 36 Abs 2: Der Beschluss fällt, wenn rechtzeitig Widersprechende mehr als die Hälfte der Grundfläche haben. `none`, wenn mehr
+    Fläche widerspricht, als es gibt. -/
+def beschlussFaellt (flaecheDagegen flaecheGesamt : Nat) (rechtzeitig : Wertung) : Option Wertung :=
+  if decide (flaecheGesamt < flaecheDagegen) then none
+  else some (und (ofBool (decide (flaecheGesamt < 2 * flaecheDagegen))) rechtzeitig)
 
 /-- § 40 Abs 1: zwischen Kundmachung und Versteigerungstermin mindestens vier Wochen. -/
 def terminZulaessig (kundmachung termin : Datum) : Bool := Datum.le (kundmachung.plusTage 28) termin
@@ -183,7 +190,8 @@ theorem freihaendig_grenzen :
 
 /-- § 36 Abs 2: Genau die Hälfte der Fläche genügt nicht, mehr als die Hälfte schon; verspäteter Widerspruch bewirkt nichts. -/
 theorem widerspruch_haelfte :
-    beschlussFaellt 500 1000 ja = nein ∧ beschlussFaellt 501 1000 ja = ja ∧ beschlussFaellt 1000 1000 nein = nein := by decide
+    beschlussFaellt 500 1000 ja = some nein ∧ beschlussFaellt 501 1000 ja = some ja ∧
+    beschlussFaellt 1000 1000 nein = some nein ∧ beschlussFaellt 1001 1000 ja = none := by decide
 
 /-- § 36 Abs 2: Anschlag am 1. März 2030, der 29. März ist der letzte Tag, der 30. März zu spät (ein Samstag; bis dahin keine
     Verschiebung, weil der rechnerische letzte Tag ein Freitag ist). -/
