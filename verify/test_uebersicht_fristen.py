@@ -157,7 +157,7 @@ BEREICH = {"behoerde": "Behörde und Steuer", "gericht": "Gericht", "kauf": "Kau
            "arbeit": "Arbeit", "familieErbe": "Familie und Erbe", "schaden": "Schaden und Verjährung", "firma": "Firma: Jahresabschluss"}
 # Daten im Beispieltext, die nicht als Literal im Satz stehen: rechnerisches Ende und Grenzen der Hemmung.
 SOLL_SUMMEN = "7f98368aef 5e0332b33d 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 7f98368aef 6cb44e4181 af9156807a 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 7f98368aef 05a19cff13 2514cc5a51 502ac4d923 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 7f98368aef 84a3c51d60 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
-SOLL_REST = "0aebce5253"
+SOLL_REST = "ed7c35396a"
 # Die Fehlerseite zu § 4 Abs 3 COVID-19-GesG, als Ganzes.
 SOLL_FEHLERSEITE = "ccada39ab1"
 ZUSAETZLICH = {"behoerde": {(2026, 12, 24), (None, 12, 24)}, "gericht": {(None, 12, 24), (None, 1, 6)}, "kauf": {(None, 3, 26)},

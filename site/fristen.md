@@ -218,7 +218,7 @@ Hier geht es um GmbH und AG, auch um GmbH & Co KG ohne einen Menschen als Vollha
 **Beispiel:** Ihr Geschäftsjahr endet am Donnerstag, 31. Dezember 2026. Der Abschluss ist bis Montag, 31. Mai 2027, aufzustellen, die Versammlung
 bis Dienstag, 31. August 2027, abzuhalten, eingereicht wird bis Donnerstag, 30. September 2027.
 
-**In der COVID-Zeit galt länger.** Maßgebend ist der Bilanzstichtag, also der letzte Tag des Geschäftsjahrs. Geschäftsjahr bis 31. Dezember:
+**In der COVID-Zeit galt länger.** Maßgebend ist der Bilanzstichtag, also der letzte Tag des Geschäftsjahrs. Für Geschäftsjahre bis 31. Dezember:
 
 | Geschäftsjahr bis 31. Dezember | aufstellen bis | wegen der Pandemie spätestens | einreichen bis |
 |---|---|---|---|
