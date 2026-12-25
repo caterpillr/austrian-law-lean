@@ -37,7 +37,8 @@ der Verordnung für Tätigkeiten nach dem 30. April 2023 (`Tarif.geltend`); davo
 
 ## Geltungsbeginn
 
-Die Beträge gelten für Tätigkeiten ab dem 1. Mai 2023 (BGBl. II Nr. 132/2023 § 2); davor `none`. Die §§ 17a, 19, 20,
+Die Beträge gelten für Tätigkeiten ab dem 1. Mai 2023 (BGBl. II Nr. 132/2023 § 2); die Funktionen mit Stichtag geben davor `none`,
+die reinen Rechenfunktionen (`t22`, `Stufentarif.betrag`, `feilbietungAbs1`, `durchfuehrung`) kennen keinen Tag. Die §§ 17a, 19, 20,
 22 bis 25 stehen in der Fassung BGBl. I Nr. 132/2001 (seit 1. Jänner 2002), §§ 20a und 21 in der Fassung BGBl. I
 Nr. 141/2009 (seit 2010). Anträge auf freiwillige Feilbietung, die vor dem 1. Jänner 2009 bei Gericht eingelangt
 sind, bleiben nach altem Recht (Art. XII § 1 Abs 2 BGBl. I Nr. 68/2008); das Modell prüft das nicht. § 21 gilt für
@@ -58,6 +59,8 @@ Eingaben nach dem 31. Dezember 2006 (Art. 10 § 2).
 * **§ 20a Abs 2 Z 7 bis Z 9** rechnet von der Gebühr nach Abs 1 samt Höchstbetrag.
 * **§ 21:** ‚Entlohnung für diese anderen Tätigkeiten‘ ist eine Eingabe; der Anteil wird nach § 11 auf volle 10 Cent
   aufgerundet. Die Erhöhung im elektronischen Rechtsverkehr steht daneben (9,10 Euro).
+* **Rundung nach § 11 bei Summen (§§ 24 Abs 2, 25 Abs 2):** Das Modell rundet die Summe auf; rundet man jeden
+  Teilbetrag (je Monat, je weiterer Unterschrift), kommt mehr heraus (Beispiele unten).
 * **§ 24 Abs 2:** Die weiteren Monate zählt der Aufrufer (jeder angefangene Monat nach den ersten zwölf); die Summe wird
   nach § 11 aufgerundet.
 * **§ 25 Abs 2:** Jede weitere Unterschrift kostet die Hälfte; die Summe wird nach § 11 aufgerundet.
@@ -75,7 +78,6 @@ betrifft die Stufen der §§ 19 bis 25.
 * § 20a Abs 3 Satz 1 (was die Gebühr der Feilbietung umfasst) und die Feilbietungen, die die Übergangsbestimmungen
   ausnehmen.
 * Die Beträge für Tätigkeiten bis 30. April 2023.
-* @nicht-modelliert 10002267/p23/abs2: modelliert, siehe `weitereVorlegung`; der Begriff Meldebehörde ohne Folge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -212,6 +214,13 @@ voll, jede weitere halb; die Summe nach § 11 aufgerundet. Ohne Unterschrift kei
 def beglaubigungMehrere (gebuehrJe n : Nat) : Nat :=
   if n = 0 then 0 else aufrunden10 (gebuehrJe + (n - 1) * gebuehrJe / 2)
 
+/-- Gegenlesart an der Deckelung: Die letzte offene Stufe ist kein umgrenzter Rahmen, jeder angefangene Schritt zählt. -/
+def Stufentarif.betragWeit (t : Stufentarif) (b : Nat) : Nat :=
+  let b' := min b t.deckel
+  match t.rahmen.getLast? with
+  | none => t.betrag b
+  | some (u, o, s, x) => t.betrag b - zuschlag b' (u, o, s, x) + schritte b' u o s * x
+
 /-! ## § 20a: freiwillige Feilbietung -/
 
 /-- § 20a Abs 1 Z 1 bis 14, ohne den Höchstbetrag: Stufentarif ohne Deckelung der Grundlage. -/
@@ -255,7 +264,8 @@ def feilbietung (bewirkt : Datum) (landUndForst : Bool) (b : Nat) : Option Nat :
 /-! ## § 21 und § 20a Abs 3 Satz 2: grundbücherliche Durchführung -/
 
 /-- Anteil an der Entlohnung „für diese anderen Tätigkeiten“: bis 7 270 Euro Bemessungsgrundlage zwei Drittel,
-darüber die Hälfte, nach § 11 aufgerundet. -/
+darüber die Hälfte, nach § 11 aufgerundet. Nur für die grundbücherliche Durchführung bei Geschäften nach den §§ 18
+Abs 2, 19 Abs 2 oder 20 Abs 2 (§ 21) und bei der Feilbietung (§ 20a Abs 3); der Aufrufer prüft das. -/
 def durchfuehrung (b entlohnung : Nat) : Nat :=
   if b ≤ 727000 then aufrunden10 (entlohnung * 2 / 3 + (if entlohnung * 2 % 3 = 0 then 0 else 1))
   else aufrunden10 ((entlohnung + 1) / 2)
@@ -345,7 +355,16 @@ example : verwahrungsgebuehr true ⟨2024, 1, 1⟩ 100000 1 = some 0 ∧
     verwahrungsgebuehr false ⟨2023, 4, 30⟩ 100000 1 = none ∧
     gebuehr t19_1 ⟨2023, 4, 30⟩ 100000 = none ∧ gebuehr t19_1 ⟨2023, 5, 1⟩ 100000 ≠ none := by decide
 
+/-- Rundung je Teilbetrag statt je Summe: 13,90 statt 13,80 Euro und 4,70 statt 4,60 Euro. -/
+example : 690 + 2 * aufrunden10 345 = 1390 ∧ beglaubigungMehrere 690 3 = 1380 ∧
+    390 + 2 * aufrunden10 33 = 470 ∧ verwahrung 390 14 = 460 := by decide
+
 /-! ## Sätze -/
+
+/-- § 17a an der Deckelung der §§ 24 und 25: Die Gegenlesart ergibt 51,10 bzw. 13,70 Euro mehr. -/
+theorem lesarten_deckelung_24_25 :
+    t24.betragWeit 7267000 = t24.betrag 7267000 + 5110 ∧ t25.betragWeit 72673000 = t25.betrag 72673000 + 1370 := by
+  decide
 
 /-- Jeder transkribierte Betrag ist der Betrag 2010 mit 30 vH Zuschlag, auf volle 10 Cent aufgerundet (BGBl. II
 Nr. 132/2023 § 1 Abs 1, § 35 NTG). Paare (2010, 2023) der Anmerkungen der §§ 18 Abs 2, 19, 20, 20a, 22 bis 25. -/

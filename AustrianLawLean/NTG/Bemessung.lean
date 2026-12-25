@@ -48,12 +48,14 @@ Abs 8 dritter Satz und Abs 8a (Fassung BGBl. I Nr. 40/2017) ab dem 1. Juli 2017;
 
 * Die Bewertung selbst: Werte von Leistungen, Rechten, Liegenschaften und Fahrnissen sind Eingaben; ob Leistungen
   „ungleichwertig“ sind und was zum selben Vermögen eines Ehepakts gehört, ebenso.
+* § 5 Abs 9 Halbsatz 1 (Kurs des letzten Börsentags vor Geschäftsabschluss bei Münzen, Währungen und notierten
+  Wertpapieren): Der Kurs ist eine Tatsache.
 * § 5 Abs 6 Satz 1: ‚übergebene Liegenschaften und Fahrnisse‘ geht als eine Summe ein.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 5 NTG (Bemessungsgrundlage: Leistungen, Dauerverträge, Übergabe, Gesellschaftsgründung samt Fassungen seit 2013, Börsenkurs, Feilbietung) | `gruendung_halbes_stammkapital`, `mindestinhalt_500`, `uebergabe_ehepakt`, `dauer_unbestimmt_dreifach`
+-- Modultabelle: § 5 NTG (Bemessungsgrundlage: Leistungen, Dauerverträge, Übergabe, Gesellschaftsgründung samt Fassungen seit 2013, nicht notierte Wertpapiere, Feilbietung) | `gruendung_halbes_stammkapital`, `mindestinhalt_500`, `uebergabe_ehepakt`, `dauer_unbestimmt_dreifach`
 
 namespace AustrianLawLean.NTG.Bemessung
 
@@ -155,8 +157,8 @@ def Gruendung.kapitalGrundlage (g : Gruendung) : Nat := g.ausgabebetrag.getD g.n
 /-- Abs 8a: greift die 500-Euro-Bewertung in der Fassung `f`? -/
 def Gruendung.mindestinhaltFall (g : Gruendung) (f : Fassung) : Bool :=
   match f with
-  | .halb2017 => g.einPersonenErklaerung && g.nurMindestinhalt
-  | .seit2024 => g.einPersonenErklaerung && g.nurMindestinhalt && !g.mitGruendungsprivileg
+  | .halb2017 => g.gmbhBisVierNatuerliche && g.einPersonenErklaerung && g.nurMindestinhalt
+  | .seit2024 => g.gmbhBisVierNatuerliche && g.einPersonenErklaerung && g.nurMindestinhalt && !g.mitGruendungsprivileg
   | _ => false
 
 /-- § 5 Abs 8 und 8a: Bemessungsgrundlage für die Beurkundung oder Beglaubigung am Tag `tag`. -/
@@ -240,10 +242,10 @@ theorem gruendung_halbes_stammkapital (g : Gruendung) (h : g.gmbhBisVierNatuerli
 example : gruendungsGrundlage ⟨2024, 1, 1⟩ { beispielGmbH with nurMindestinhalt := false } = some 500000 := by decide
 
 /-- Abs 8a (seit 2024): Bei bloßem Mindestinhalt zählen 500 Euro, wie hoch auch das Stammkapital ist. -/
-theorem mindestinhalt_500 (g : Gruendung) (h1 : g.einPersonenErklaerung = true) (h2 : g.nurMindestinhalt = true)
+theorem mindestinhalt_500 (g : Gruendung) (h0 : g.gmbhBisVierNatuerliche = true) (h1 : g.einPersonenErklaerung = true) (h2 : g.nurMindestinhalt = true)
     (h3 : g.mitGruendungsprivileg = false) (tag : Datum) (ht : fassung tag = some .seit2024) :
     gruendungsGrundlage tag g = some 50000 := by
-  simp [gruendungsGrundlage, ht, Gruendung.mindestinhaltFall, h1, h2, h3]
+  simp [gruendungsGrundlage, ht, Gruendung.mindestinhaltFall, h0, h1, h2, h3]
 
 example : gruendungsGrundlage ⟨2024, 1, 1⟩ beispielGmbH = some 50000 := by decide
 
