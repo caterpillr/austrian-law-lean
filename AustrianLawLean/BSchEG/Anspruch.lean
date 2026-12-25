@@ -107,17 +107,19 @@ weil RS0052174 anders ausging (zur Altfassung) und nicht geklärt ist, ob sie no
 
 ## Nicht modelliert
 
-* § 1 Abs 2 und 3 (Betriebe und Eigenregie öffentlich-rechtlicher Körperschaften), Abs 4 (Einbeziehung weiterer Betriebe durch
-  Verordnung: ein Betrieb außerhalb des Katalogs ergibt `Geltung.nichtImKatalog`, nie „nein“) und Abs 6 Satz 2 und 3 und Abs 7 (Metalltechnik
-  mit Fassaden: ein Metalltechnikbetrieb ergibt `Geltung.metalltechnik`, ebenfalls offen), die Wertung der „Gewerbeberechtigung“.
+* § 1 Abs 2 (Betriebe öffentlich-rechtlicher Körperschaften), Abs 4 (Einbeziehung weiterer Betriebe durch
+  Verordnung: ein Betrieb außerhalb des Katalogs ergibt `Geltung.nichtImKatalog`, nie „nein“), die Wertung der „Gewerbeberechtigung“.
+  Ein Metalltechnikbetrieb ergibt hier `Geltung.metalltechnik`, ebenfalls offen; die Fassaden des Abs 6 und 7 und die Eigenregie des
+  Abs 3 stehen in `BSchEG/Geltung.lean`.
 * § 2 lit g (Gleichwertigkeit einer anderen Schlechtwetterregelung) als Tatsache `Person.eigenregieGleichwertig`, nicht als Vergleich
   der Regelungen. Die Umrechnung ausgefallener Minuten in Halbstunden (§ 4 Abs 2 Satz 2 „in vollen halben Stunden“) ist nicht
   modelliert; Halbstunden sind Eingabe (`Hoehe.lean`).
 * § 3 Abs 2 (Schlechtwetterkriterien der Bauarbeiter-Urlaubs- und Abfertigungskasse): die Wertung des Schlechtwetters bleibt Parameter.
-* § 5 Abs 1 (Entscheidung des Arbeitgebers nach Anhörung des Betriebsrats), Abs 3 (Anrechnung kollektivvertraglicher Ansprüche).
+* § 5 Abs 1 (Entscheidung des Arbeitgebers nach Anhörung des Betriebsrats); die Anrechnung des Abs 3 steht in `BSchEG/Rueckerstattung.lean`.
 * Ob eine Unterkunft „entsprechend“ im Sinn des § 5 Abs 2 Satz 3 ist: Das Feld `Lage.unterkunftVorhanden` nimmt das Ergebnis
   dieser Wertung als festgestellte Tatsache, eine offene Wertung kennt es nicht.
-* Der Entsendungsabschnitt (§§ 12a, 12b) und alle Verfahrens- und Aufbringungsvorschriften außerhalb von `Hoehe.lean`.
+* Der Entsendungsabschnitt steht in `BSchEG/Entsendung.lean`, Prüfung und Rückforderung in `BSchEG/Rueckerstattung.lean`, die
+  Sozialversicherung und der Beitrag in `BSchEG/Beitragspflicht.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -191,8 +193,8 @@ inductive Geltung where
   | erfasst
   /-- Der Betrieb steht nicht im Katalog des Abs 1; ob eine Verordnung nach Abs 4 ihn einbezieht, ist nicht modelliert. -/
   | nichtImKatalog
-  /-- Der Betrieb hat eine Gewerbeberechtigung Metalltechnik (Abs 6 Satz 1); Rückausnahmen (Abs 6 Satz 2, Abs 7) sind nicht
-      modelliert. -/
+  /-- Der Betrieb hat eine Gewerbeberechtigung Metalltechnik (Abs 6 Satz 1); die Rückausnahme des Abs 7 steht in
+      `BSchEG/Geltung.lean`, nicht hier. -/
   | metalltechnik
   deriving DecidableEq, Repr
 
@@ -204,7 +206,7 @@ def geltung (art : Betriebsart) (metalltechnikBerechtigung ueberlassungAnKatalog
   else .nichtImKatalog
 
 /-- Die Geltung als Wertung für die praktische Antwort: `erfasst` ja, `metalltechnik` und `nichtImKatalog` offen. Ein „nein“ gibt
-    es hier nicht, denn Verordnung nach Abs 4 und Rückausnahme nach Abs 6 und 7 sind nicht modelliert. -/
+    es hier nicht, denn Verordnung nach Abs 4 ist nicht modelliert, die Rückausnahme nach Abs 7 wertet diese Funktion nicht aus (`BSchEG/Geltung.lean`). -/
 def Geltung.alsWertung : Geltung → Wertung
   | .erfasst => .ja
   | _ => .offen

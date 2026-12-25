@@ -18,6 +18,11 @@
         "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/AHG/Haftung.lean",
         "AustrianLawLean/EPG/Pflichten.lean",
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean",
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean",
+        "AustrianLawLean/KtnStrG/Enteignung.lean",
+        "AustrianLawLean/NOeStrG/Enteignung.lean",
+        "AustrianLawLean/SbgStrG/Enteignung.lean",
         "AustrianLawLean/StEG/Verfahren.lean"
       ],
       "notiz": "Fortlaufhemmung 22. 3. bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft"
@@ -33,9 +38,39 @@
       "hash_stand": "2020-05-01",
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungKlage.lean",
-        "AustrianLawLean/AHG/Haftung.lean"
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
       ],
       "notiz": "Inkrafttreten; Gesetz am 30. 6. 2023 außer Kraft"
+    },
+    {
+      "kurz": "1. COVID-19-JuBG",
+      "gesetzesnummer": "20011087",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40222702",
+      "hash": "sha256:d151ff39abaeadf5ad719bd6b2a570d2e161dc99df041cc60a6c34b4db36a5e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2020-05-01",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean",
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ],
+      "notiz": "Unterbrechung verfahrensrechtlicher Fristen bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft"
+    },
+    {
+      "kurz": "1. COVID-19-JuBG",
+      "gesetzesnummer": "20011087",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40221462",
+      "hash": "sha256:65484e3688650b7ca190af816ab6d05a55d19c5792eace423965983d4cf26b7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2020-05-01",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ],
+      "notiz": "Fristen bei Zusammenschlussanmeldungen ab 1. 5. 2020; Gesetz am 30. 6. 2023 außer Kraft"
     }
   ]
 }

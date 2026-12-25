@@ -13,6 +13,7 @@
       "nummer": "26",
       "dokumentnummer": "LVB40043028",
       "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean",
         "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
       ],
       "notiz": "RIS-Abkürzung des Gesetzes: KBBG",
@@ -28,6 +29,7 @@
       "nummer": "27",
       "dokumentnummer": "LVB40043029",
       "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean",
         "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
       ],
       "notiz": "RIS-Abkürzung des Gesetzes: KBBG",
@@ -64,6 +66,40 @@
         "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
       ],
       "notiz": "RIS-Abkürzung des Gesetzes: KBBG; nur im Zitat (Gruppengröße per Verordnung), nicht modelliert"
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40043648",
+      "hash": "sha256:5fcf53be47906973f9f80cd62dfafb5aa751500470a3eddc9574bcf0467a0530",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean"
+      ],
+      "historisch": [
+        "LVB40043031"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LVB40043048",
+      "hash": "sha256:eb70b8754cceddab40a2665b6c77e81835072765fcc6a6c337459a2ef50d09c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean"
+      ],
+      "bekannt": [
+        "LVB40045914"
+      ]
     }
   ]
 }

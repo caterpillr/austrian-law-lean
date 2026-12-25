@@ -77,6 +77,20 @@
         "AustrianLawLean/WettbG/Ermittlung.lean"
       ],
       "notiz": "Hausdurchsuchung, Auskunft"
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40277153",
+      "hash": "sha256:3d52be5b0812e688114d10c32283fd0ca8899358b506129dcf17b4e9d67db443",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Amtshilfe.lean"
+      ],
+      "notiz": "Zustellung und Vollstreckung im Europäischen Wettbewerbsnetz; Fassung seit 24. 4. 2026"
     }
   ],
   "judikatur": [
@@ -118,6 +132,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/WettbG/Ermittlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §14a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Amtshilfe.lean"
       ]
     }
   ]

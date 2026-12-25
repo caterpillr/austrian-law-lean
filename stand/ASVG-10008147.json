@@ -752,7 +752,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
-        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean",
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean"
       ],
       "notiz": "nur Abs 1 zitiert (Sonderzahlungen bis zum 60fachen der Höchstbeitragsgrundlage, Issue #365)"
     },
