@@ -38,7 +38,7 @@ Uneinbringlichkeit mit einer Ersatzfreiheitsstrafe bis zu zwei Wochen, zu bestra
 
 ## Nicht modelliert
 
-* Die Verpflichtungen und Zuständigkeiten der §§ 1 bis 34 (Feuerpolizei), § 36, § 82 (Haftung), § 83 und § 84.
+* Die Verpflichtungen und Zuständigkeiten der §§ 1 bis 34 (Feuerpolizei), § 36, § 82 (Waldbrände: Forstgesetz 1975), § 83 und § 84.
 * Die Höhe der Kosten (Tarifordnung, Verordnung des Gemeinderates) und die Berechnung nach § 80 Abs 1.
 * Die einzelnen Tatbestände des § 85 Abs 1 Z 1 bis 15: nur der Strafrahmen.
 * Vorschriften des VStG (Verjährung, Strafbemessung).
@@ -53,7 +53,8 @@ LVwG 59, ordentliche Gerichte 13, VfGH 2 Treffer; dazu die Norm §§ 76 und 79 b
   dass bei vorsätzlich oder grob fahrlässig verursachten Rettungseinsätzen Ersatz zu leisten ist (nicht tragend für den
   Ausgang).
 * LVwG Niederösterreich LVwG-AV-1274/001-2021, 8. Oktober 2021: Kostenersatz nach § 79 ist im Verfahren nach dem AVG
-  vorzuschreiben; was ein Elementarereignis ist, bleibt Wertung.
+  vorzuschreiben. Zum Elementarereignis hält es die Ansicht der Behörde (unter Berufung auf OGH 1 Ob 285/01w) fest,
+  Wetterlagen, die innerhalb von zehn Jahren auftreten können, seien keines; das Modell führt das Merkmal als Wertung.
 * LVwG Niederösterreich LVwG-AV-1568/001-2017, 21. Februar 2018: Fernbleiben von Einsätzen, Übungen und Ausbildung kann den
   Ausschluss nach § 76 Abs 4 (frühere Fassung) tragen (zu `NOeFwG.Mitglieder`).
 
@@ -95,27 +96,30 @@ structure Einsatzlage where
   /-- § 79 Abs 4: vorsätzlich oder grob fahrlässig herbeigeführt. -/
   vorsatzOderGrobeFahrlaessigkeit : Wertung := .offen
   ohneHinreichendenGrund : Wertung := .offen
+  /-- § 82: Waldbrand; die Kostentragung richtet sich dann nach dem Forstgesetz 1975. -/
+  waldbrand : Bool
   deriving DecidableEq, Repr
 
 /-- § 79 Abs 1 Z 3 und 4 mit Abs 2: Ersatz für die Bekämpfung einer örtlichen Gefahr an die Gemeinde.
-Vor dem 1. Jänner 2016 `none`. -/
+Vor dem 1. Jänner 2016 und bei Waldbränden (§ 82) `none`. -/
 def ersatzOertlicheGefahr (l : Einsatzlage) (einsatz : Datum) : Option Wertung :=
-  if Datum.lt einsatz giltAb then none else
+  if Datum.lt einsatz giltAb || l.waldbrand then none else
   some (Wertung.und (Wertung.ofBool l.oertlicheGefahr)
     (Wertung.nicht (Wertung.oder l.brandOderElementar l.rettung)))
 
 /-- § 79 Abs 4: Ersatz der Einsatzkosten und Schäden bei Verschulden oder unnötigem Alarm. Eine Rettung hindert nicht
 (LVwG-AV-372/001-2020); bei Brand oder Elementarereignis ist das Ergebnis `offen` (Lesart). Vor dem 1. Jänner 2016 `none`
-(keine Rückwirkung). -/
+(keine Rückwirkung), ebenso bei Waldbränden (§ 82). -/
 def ersatzVerschulden (l : Einsatzlage) (einsatz : Datum) : Option Wertung :=
-  if Datum.lt einsatz giltAb then none else
+  if Datum.lt einsatz giltAb || l.waldbrand then none else
   some (Wertung.oder l.ohneHinreichendenGrund
     (Wertung.und l.vorsatzOderGrobeFahrlaessigkeit
       (Wertung.oder (Wertung.nicht l.brandOderElementar) .offen)))
 
-/-- § 79 Abs 3: Sonderlöschmittel ersetzt die Person, in deren Interesse sie zur Brandbekämpfung verwendet wurden. -/
-def ersatzSonderloeschmittel (brandbekaempfungMitSondermittel inIhremInteresse : Bool) : Bool :=
-  brandbekaempfungMitSondermittel && inIhremInteresse
+/-- § 79 Abs 3: Sonderlöschmittel ersetzt die Person, in deren Interesse sie zur Brandbekämpfung verwendet wurden.
+Bei Waldbränden (§ 82) `none`. -/
+def ersatzSonderloeschmittel (brandbekaempfungMitSondermittel inIhremInteresse waldbrand : Bool) : Option Bool :=
+  if waldbrand then none else some (brandbekaempfungMitSondermittel && inIhremInteresse)
 
 /-- § 79 Abs 1 Z 1 und 2: Brandsicherheitswache oder angeordnete Brandwache. -/
 def ersatzWache (sicherheitswacheBegehrtOderVorgeschrieben brandwacheAngeordnet : Bool) : Bool :=
@@ -129,9 +133,11 @@ def vorschreibungPerBescheid (abs : Nat) : Option Bool :=
 /-! ## Hilfeleistung außerhalb der Gemeinde (§ 35) -/
 
 /-- § 35 Abs 2: Verpflichtet, über Anforderung außerhalb des Gemeindegebietes zu helfen, sofern die eigenen Aufgaben
-nicht beeinträchtigt werden. -/
-def auswaertsHilfepflicht (angefordert : Bool) (eigeneAufgabenBeeintraechtigt : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool angefordert) (Wertung.nicht eigeneAufgabenBeeintraechtigt)
+nicht beeinträchtigt werden; Betriebsfeuerwehren nur im Rahmen bestehender Vereinbarungen. -/
+def auswaertsHilfepflicht (angefordert betriebsfeuerwehr vereinbarung : Bool)
+    (eigeneAufgabenBeeintraechtigt : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (angefordert && (!betriebsfeuerwehr || vereinbarung)))
+    (Wertung.nicht eigeneAufgabenBeeintraechtigt)
 
 /-- § 35 Abs 3 Satz 2: Kann das Landesgericht um Festsetzung angerufen werden? Ein Jahr ab der Geltendmachung ohne
 Einigung; am Jahrestag `offen`. Vor dem 1. Jänner 2016 `none`. -/
@@ -183,15 +189,16 @@ def hoechststrafe (tat : Datum) : Option (Nat × Nat) :=
 
 /-! ## Sätze -/
 
-private def brand : Einsatzlage := ⟨.ja, .nein, true, .nein, .nein⟩
+private def brand : Einsatzlage := ⟨.ja, .nein, true, .nein, .nein, false⟩
 private def t : Datum := ⟨2027, 1, 1⟩
 
 theorem sonderloeschmittel_trotz_brand :
     ersatzOertlicheGefahr brand t = some .nein ∧ ersatzVerschulden brand t = some .nein ∧
-    ersatzSonderloeschmittel true true = true ∧ ersatzSonderloeschmittel true false = false ∧
-    ersatzSonderloeschmittel false true = false := by decide
+    ersatzSonderloeschmittel true true false = some true ∧ ersatzSonderloeschmittel true false false = some false ∧
+    ersatzSonderloeschmittel false true false = some false ∧ ersatzSonderloeschmittel true true true = none ∧
+    ersatzVerschulden { brand with waldbrand := true } t = none := by decide
 
-private def rettung : Einsatzlage := ⟨.nein, .ja, true, .ja, .nein⟩
+private def rettung : Einsatzlage := ⟨.nein, .ja, true, .ja, .nein, false⟩
 
 /-- **Grob fahrlässig verursachte Rettung:** Ersatz nach Abs 4, nicht nach Abs 1; beim Brand offen; vor 2016 `none`. -/
 theorem rettung_fahrlaessig_ersetzt :
@@ -203,21 +210,22 @@ theorem rettung_fahrlaessig_ersetzt :
 
 /-- Wo kein Ausnahmefall vorliegt, haftet der Interessent oder Verursacher der örtlichen Gefahr. -/
 theorem sonstige_gefahr_ersatz (l : Einsatzlage) (d : Datum) (hd : Datum.lt d giltAb = false)
-    (h₁ : l.brandOderElementar = .nein) (h₂ : l.rettung = .nein) (h₃ : l.oertlicheGefahr = true) :
+    (h₁ : l.brandOderElementar = .nein) (h₂ : l.rettung = .nein) (h₃ : l.oertlicheGefahr = true) (h₄ : l.waldbrand = false) :
     ersatzOertlicheGefahr l d = some .ja := by
   unfold ersatzOertlicheGefahr
-  rw [hd, h₁, h₂, h₃]
+  rw [hd, h₁, h₂, h₃, h₄]
   rfl
 
-example : ersatzOertlicheGefahr ⟨.nein, .nein, true, .nein, .nein⟩ t = some .ja ∧
-    ersatzOertlicheGefahr ⟨.nein, .nein, false, .nein, .nein⟩ t = some .nein ∧
+example : ersatzOertlicheGefahr ⟨.nein, .nein, true, .nein, .nein, false⟩ t = some .ja ∧
+    ersatzOertlicheGefahr ⟨.nein, .nein, false, .nein, .nein, false⟩ t = some .nein ∧
     ersatzOertlicheGefahr brand ⟨2015, 12, 31⟩ = none ∧
     ersatzWache true false = true ∧ ersatzWache false true = true ∧ ersatzWache false false = false ∧
     vorschreibungPerBescheid 1 = some true ∧ vorschreibungPerBescheid 3 = some true ∧
     vorschreibungPerBescheid 4 = some true ∧ vorschreibungPerBescheid 5 = some false ∧
-    vorschreibungPerBescheid 2 = none ∧ auswaertsHilfepflicht true .nein = .ja ∧
-    auswaertsHilfepflicht true .ja = .nein ∧ auswaertsHilfepflicht false .nein = .nein ∧
-    auswaertsHilfepflicht true .offen = .offen := by decide
+    vorschreibungPerBescheid 2 = none ∧ auswaertsHilfepflicht true false false .nein = .ja ∧
+    auswaertsHilfepflicht true false false .ja = .nein ∧ auswaertsHilfepflicht false false false .nein = .nein ∧
+    auswaertsHilfepflicht true false false .offen = .offen ∧ auswaertsHilfepflicht true true false .nein = .nein ∧
+    auswaertsHilfepflicht true true true .nein = .ja := by decide
 
 example : festsetzungBegehrbar ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ false = some .nein ∧
     festsetzungBegehrbar ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ false = some .offen ∧

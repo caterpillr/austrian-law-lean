@@ -1,6 +1,7 @@
 import AustrianLawLean.OoeFwG.Dienstpflicht
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Oö. Feuerwehrgesetz 2015: Aufnahme, Austritt, Ausschluss, Feuerwehrkommando
@@ -33,15 +34,22 @@ Einlangen einer schriftlichen Austrittserklärung bei der Feuerwehrkommandantin 
 ## Lesarten
 
 * **Getilgte Verurteilung (§ 23 Abs 3 Z 4):** Eine nicht getilgte Verurteilung der genannten Art
-  schließt die Aufnahme aus. Für den Ausschluss (Abs 9 Z 1) nennt das Gesetz die Tilgung nicht.
+  schließt die Aufnahme aus. Für den Ausschluss (Abs 9 Z 1) und die Enthebung (§ 26 Abs 3 Z 1) nennt das Gesetz die
+  Tilgung nicht; das Modell wendet § 1 Abs 2 Tilgungsgesetz 1972 an.
 * **Enthebung wegen Vorsatztat (§ 26 Abs 3 Z 1):** Sie verlangt eine Freiheitsstrafe jeder Höhe, der Ausschluss aus der
   Feuerwehr (§ 23 Abs 9 Z 1) mehr als ein Jahr (oder eine Vorsatztat gegen fremdes Vermögen).
 * **Vier Wochen:** 28 Kalendertage ab dem Einlangen, ohne Verschiebung (kein Handlungsende).
 
+**Verweis in Abs 9 Z 3:** § 23 Abs 9 Z 3 nennt die Dienststrafe „gemäß § 22 Abs. 2 Z 4“. Seit LGBl. Nr. 44/2026 ist
+§ 22 Abs 2 Z 4 der Entzug von Berechtigungen und der Ausschluss Z 5; § 25 Abs 1 Z 4 nennt für das Kommando „Z 3 und 4“,
+§ 22 Abs 5 dagegen „Z 3, 4 und 5“. Das Modell liest den Verweis des Abs 9 Z 3 weiter als Dienststrafe Ausschluss
+(`dienststrafeAusschluss`); das ist eine Lesart. Übergangsbestimmungen dazu wurden in der Gesamtfassung nicht gefunden.
+
 ## Nicht modelliert
 
 * § 23 Abs 2 (Beitritt, Ende durch Gelöbnisverweigerung), Abs 3 Satz 2, Abs 6 erster Satz und Abs 8 (Reserve und
-  ehrenvolle Entlassung wegen Eignungsverlusts), Abs 11; §§ 25, 28, 29 bis 32.
+  ehrenvolle Entlassung wegen Eignungsverlusts), Abs 11; §§ 25, 28, 29 bis 32 (auch die Aufnahme bei Betriebsfeuerwehren, § 30; `aufnahme` gilt für die Freiwillige Feuerwehr).
+* § 20 (Pflichten der Feuerwehrmitglieder).
 * § 24 Abs 6 (Verordnung), Abs 7 bis 9, § 26 Abs 2, 3d, 4 bis 6, § 27 Abs 2 und 3.
 * Ob die Pflichten grob verletzt sind, ob ein begründeter Verdacht besteht, ob jemand mit dem Feuerwehrwesen vertraut
   und persönlich geeignet ist, was „hinreichende“ Gründe sind.
@@ -65,6 +73,7 @@ namespace AustrianLawLean.OoeFwG.Mitglieder
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.OoeFwG.Dienstpflicht
 
 /-- LGBl. Nr. 95/2024: Geltungsbeginn der Fassung der §§ 23 und 24. -/
@@ -111,12 +120,12 @@ def aufnahme (b : Bewerber) (stichtag : Datum) : Option Wertung :=
 def austrittWirksam (einlangen : Datum) : Datum := Datum.plusTage einlangen 28
 
 /-- § 23 Abs 9: Gründe des Ausschlusses, den das Kommando mit Bescheid zu verfügen hat (Pflicht): schwere
-Verurteilung (Z 1), Beeinträchtigung der Kameradschaft oder Schädigung des Ansehens (Z 2, Wertung), Dienststrafe (Z 3).
+und nicht getilgte Verurteilung (Z 1; § 1 Abs 2 Tilgungsgesetz 1972), Beeinträchtigung der Kameradschaft oder Schädigung des Ansehens (Z 2, Wertung), Dienststrafe (Z 3).
 Vor dem 1. Dezember 2024 `none`. -/
 def ausschlussPflicht (verurteilungen : List Verurteilung) (schaedigung : Wertung) (dienststrafeAusschluss : Bool)
     (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAbNovelle2024 then none else
-  some (Wertung.oder (Wertung.ofBool (verurteilungen.any schwereVerurteilung || dienststrafeAusschluss)) schaedigung)
+  some (Wertung.oder (Wertung.ofBool (verurteilungen.any (fun v => schwereVerurteilung v && !v.getilgt) || dienststrafeAusschluss)) schaedigung)
 
 /-- § 23 Abs 10: Wegen eines eingeleiteten Strafverfahrens über eine Tat des Abs 9 Z 1 **kann** suspendiert werden. -/
 def suspendierungMitgliedMoeglich (strafverfahrenEingeleitet tatNachAbs9Z1 : Bool) : Bool :=
@@ -132,18 +141,21 @@ def zuBeurlauben (antrag : Bool) (verhinderungMonate : Nat) : Bool := antrag && 
 statt, erstmals 2023. -/
 def wahljahr (jahr : Nat) : Bool := decide (2023 ≤ jahr) && (jahr - 2023) % 5 == 0
 
-/-- § 24 Abs 1a: rechtzeitig, wenn im Wahljahr bis 30. April gewählt wird. -/
-def wahlRechtzeitig (wahltag : Datum) : Option Bool :=
+/-- § 24 Abs 1a: rechtzeitig, wenn im Wahljahr bis 30. April gewählt wird; ob ein freier 30. April das Ende
+verschiebt, ist offen. -/
+def wahlRechtzeitig (wahltag : Datum) : Option Wertung :=
   if Datum.lt wahltag giltAbNovelle2024 then none
-  else some (wahljahr wahltag.jahr && Datum.le wahltag ⟨wahltag.jahr, 4, 30⟩)
+  else some (Wertung.und (Wertung.ofBool (wahljahr wahltag.jahr))
+    (rechtzeitigMitOderOhneVerschiebung ⟨wahltag.jahr, 4, 30⟩ wahltag))
 
-/-- § 24 Abs 1b: bei Neugründung oder Fusionierung ist binnen drei Monaten nach der Eintragung zu wählen
-(rechnerischer letzter Tag). Vor dem 1. Dezember 2024 `none`. -/
-def neugruendungsWahlBis (eintragung : Datum) : Option Datum :=
-  if Datum.lt eintragung giltAbNovelle2024 then none else some (Datum.plusMonate eintragung 3)
+/-- § 24 Abs 1b: bei Neugründung oder Fusionierung ist binnen drei Monaten nach der Eintragung zu wählen; an freien
+Tagen offen, welche Regel verschiebt. Vor dem 1. Dezember 2024 `none`. -/
+def neugruendungsWahlRechtzeitig (eintragung wahl : Datum) : Option Wertung :=
+  if Datum.lt eintragung giltAbNovelle2024 then none
+  else some (rechtzeitigAvgOderArt5 (Datum.plusMonate eintragung 3) wahl)
 
 /-- § 24 Abs 1: mehr als die Hälfte der abgegebenen gültigen Stimmen. -/
-def gewaehlt (stimmen gueltige : Nat) : Bool := decide (gueltige < 2 * stimmen)
+def gewaehlt (stimmen gueltige : Nat) : Bool := decide (stimmen ≤ gueltige) && decide (gueltige < 2 * stimmen)
 
 structure Kandidat where
   aktivJahreGesamt : Nat
@@ -173,17 +185,18 @@ def waehlbarSchriftOderKasse (aktiv reserve : Bool) (alter : Nat) (geeignet : We
   some (Wertung.und (Wertung.ofBool ((aktiv && decide (18 ≤ alter)) || reserve)) geeignet)
 
 /-- § 24 Abs 5: die Anfechtung durch Gemeinderatsbeschluss ist binnen sechs Wochen nach der Wahl möglich
-(rechnerischer letzter Tag). -/
-def anfechtungBis (wahltag : Datum) : Datum := Datum.plusTage wahltag 42
+an freien Tagen offen, welche Regel verschiebt. -/
+def anfechtungRechtzeitig (wahltag anfechtung : Datum) : Wertung :=
+  rechtzeitigAvgOderArt5 (Datum.plusTage wahltag 42) anfechtung
 
 /-- § 26 Abs 3: Gründe der Enthebung eines gewählten Mitglieds: jede rechtskräftige Freiheitsstrafe wegen einer
 Vorsatztat oder eine Vorsatztat gegen fremdes Vermögen (Z 1); grobe Pflichtverletzung (Z 2) oder schwerwiegende Gründe
-(Z 3) als Wertungen. Vor dem 1. Juli 2026 `none`. -/
+(Z 3) als Wertungen. Getilgte Verurteilungen zählen nicht (§ 1 Abs 2 Tilgungsgesetz 1972). Vor dem 1. Juli 2026 `none`. -/
 def enthebungGrund (verurteilungen : List Verurteilung) (pflichtverletzung schwerwiegend : Wertung)
     (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag giltAbNovelle2026 then none else
   some (Wertung.oder (Wertung.ofBool (verurteilungen.any
-      (fun v => v.vorsatz && (decide (0 < v.monate) || decide (0 < v.zusatzTage) || v.gegenFremdesVermoegen))))
+      (fun v => !v.getilgt && v.vorsatz && (decide (0 < v.monate) || decide (0 < v.zusatzTage) || v.gegenFremdesVermoegen))))
     (Wertung.oder pflichtverletzung schwerwiegend))
 
 inductive Suspendierung where
@@ -239,6 +252,8 @@ Wertungen; vor dem 1. Juli 2026 `none`. -/
 theorem enthebung_grenzen :
     enthebungGrund [⟨true, 0, 0, false, false⟩] .nein .nein ⟨2026, 7, 1⟩ = some .nein ∧
     enthebungGrund [⟨true, 0, 0, true, false⟩] .nein .nein ⟨2026, 7, 1⟩ = some .ja ∧
+    enthebungGrund [⟨true, 24, 0, true, true⟩] .nein .nein ⟨2026, 7, 1⟩ = some .nein ∧
+    ausschlussPflicht [⟨true, 24, 0, true, true⟩] .nein false ⟨2026, 7, 1⟩ = some .nein ∧
     enthebungGrund [] .offen .nein ⟨2026, 7, 1⟩ = some .offen ∧
     enthebungGrund [⟨true, 6, 0, false, false⟩] .nein .nein ⟨2026, 6, 30⟩ = none := by decide
 
@@ -249,11 +264,12 @@ example : ausschlussPflicht [] .ja false ⟨2026, 1, 1⟩ = some .ja ∧ ausschl
 /-- Vier Wochen nach dem Einlangen am 1. März: wirksam am 29. März. -/
 theorem austritt_beispiel : austrittWirksam ⟨2027, 3, 1⟩ = ⟨2027, 3, 29⟩ := by decide +kernel
 
-/-- Wahljahre sind 2023, 2028, 2033; der 30. April ist rechtzeitig, der 1. Mai nicht. -/
+/-- Wahljahre sind 2023, 2028, 2033; der 30. April 2028 ist ein Sonntag und der 1. Mai Feiertag. -/
 theorem wahljahr_grenzen :
     wahljahr 2023 = true ∧ wahljahr 2028 = true ∧ wahljahr 2027 = false ∧ wahljahr 2018 = false ∧
-    wahlRechtzeitig ⟨2028, 4, 30⟩ = some true ∧ wahlRechtzeitig ⟨2028, 5, 1⟩ = some false ∧
-    wahlRechtzeitig ⟨2023, 3, 1⟩ = none := by decide
+    wahlRechtzeitig ⟨2028, 4, 28⟩ = some .ja ∧ wahlRechtzeitig ⟨2028, 5, 2⟩ = some .offen ∧
+    wahlRechtzeitig ⟨2028, 5, 3⟩ = some .nein ∧ wahlRechtzeitig ⟨2027, 4, 1⟩ = some .nein ∧
+    wahlRechtzeitig ⟨2023, 3, 1⟩ = none := by decide +kernel
 
 /-- Ab 2023 kehrt das Wahljahr alle fünf Jahre wieder. -/
 theorem wahljahr_periode (jahr : Nat) (h : 2023 ≤ jahr) : wahljahr (jahr + 5) = wahljahr jahr := by
@@ -265,13 +281,17 @@ theorem wahljahr_periode (jahr : Nat) (h : 2023 ≤ jahr) : wahljahr (jahr + 5) 
 
 example : wahljahr (2023 + 5) = wahljahr 2023 := by decide
 
+/-- Handlungsfristen: 13. Mai 2028 ist ein Samstag, der 28. Februar 2027 ein Sonntag. -/
 theorem fristen_beispiele :
-    neugruendungsWahlBis ⟨2026, 11, 30⟩ = some ⟨2027, 2, 28⟩ ∧
-    neugruendungsWahlBis ⟨2024, 11, 30⟩ = none ∧ anfechtungBis ⟨2028, 4, 1⟩ = ⟨2028, 5, 13⟩ ∧
+    anfechtungRechtzeitig ⟨2028, 4, 1⟩ ⟨2028, 5, 12⟩ = .ja ∧ anfechtungRechtzeitig ⟨2028, 4, 1⟩ ⟨2028, 5, 15⟩ = .ja ∧
+    anfechtungRechtzeitig ⟨2028, 4, 1⟩ ⟨2028, 5, 16⟩ = .nein ∧
+    neugruendungsWahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    neugruendungsWahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    neugruendungsWahlRechtzeitig ⟨2024, 11, 30⟩ ⟨2025, 1, 1⟩ = none ∧
     provisorischAb ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧ provisorischHoechstens ⟨2028, 2, 29⟩ = ⟨2029, 2, 28⟩ := by
   decide +kernel
 
-example : gewaehlt 11 20 = true ∧ gewaehlt 10 20 = false := by decide
+example : gewaehlt 11 20 = true ∧ gewaehlt 10 20 = false ∧ gewaehlt 21 20 = false := by decide
 
 theorem kommandant_grenzen :
     waehlbarKommandant ⟨5, 1, .ja, true, false, false, false⟩ ⟨2028, 3, 1⟩ = some .ja ∧

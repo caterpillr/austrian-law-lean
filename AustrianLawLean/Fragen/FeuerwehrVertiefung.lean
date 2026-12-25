@@ -27,7 +27,7 @@ musste. Muss ich den Einsatz bezahlen, obwohl Rettungseinsätze an sich frei sin
 Landesverwaltungsgericht Niederösterreich (LVwG-AV-372/001-2020) versteht das auch für Rettungen. Ob die Fahrlässigkeit
 grob war, ist hier vorausgesetzt. -/
 theorem frage_noe_rettung_leichtsinn :
-    NOeFwG.Pflichten.ersatzVerschulden ⟨.nein, .ja, true, .ja, .nein⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
+    NOeFwG.Pflichten.ersatzVerschulden ⟨.nein, .ja, true, .ja, .nein, false⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
 
 /-- **Frage:** Ich habe in Niederösterreich meine zweijährige Kommandantenausbildung nach der ersten Wahl noch nicht. Durfte
 ich trotzdem zum Feuerwehrkommandanten gewählt werden?
@@ -62,7 +62,7 @@ absehen. Dass kein hinreichender Grund vorlag, ist vorausgesetzt. -/
 theorem frage_ktn_fehlalarm :
     KtnFwG.Pflichten.kostenersatzPflicht ⟨.nein, .ja⟩ ⟨2027, 1, 1⟩ = some .ja := by decide
 
-/-- **Frage:** Ich bin 17, habe die Zustimmung meiner Eltern und möchte 2027 in Oberösterreich aktives Mitglied werden.
+/-- **Frage:** Ich bin 17, habe die ausdrückliche schriftliche Zustimmung meiner Eltern und möchte 2027 in Oberösterreich aktives Mitglied werden.
 Ich bin gesundheitlich geeignet, unbescholten und in keiner anderen Feuerwehr. Steht dem etwas entgegen?
 **Antwort:** Nein. Die im Modell geprüften Voraussetzungen des § 23 Abs 2 und 3 Oö. FWG 2015 sind erfüllt. -/
 theorem frage_ooe_aufnahme :
@@ -79,7 +79,7 @@ Bürgermeister Mitglied der Feuerwehr?
 theorem frage_vbg_frau_ohne_meldung :
     VbgFwG.Mitglieder.freiwilligMeldbar false true false 45 ⟨2027, 1, 1⟩ = some .nein := by decide
 
-/-- **Frage:** Ein Feuerwehrmitglied in Vorarlberg hatte am 1. März 2025 einen Lohnausfall. Ist die Geltendmachung am
+/-- **Frage:** Ein Feuerwehrmitglied in Vorarlberg hat am 1. März 2025 Dienst geleistet und dadurch Lohn verloren. Ist die Geltendmachung am
 3. März 2027 noch rechtzeitig?
 **Antwort:** Nein. Die zwei Jahre des § 48 Abs 6 sind abgelaufen. -/
 theorem frage_vbg_frist :
@@ -90,6 +90,6 @@ Einsatzkosten nach § 79 ersetzen?
 **Antwort:** Offen. Abs 2 nimmt Brandeinsätze aus, Abs 4 verpflichtet bei grober Fahrlässigkeit; wie sich das beim Brand
 verhält, sagen Wortlaut und gefundene Rechtsprechung nicht. -/
 theorem frage_noe_brand_leichtsinn :
-    NOeFwG.Pflichten.ersatzVerschulden ⟨.ja, .nein, true, .ja, .nein⟩ ⟨2027, 1, 1⟩ = some .offen := by decide
+    NOeFwG.Pflichten.ersatzVerschulden ⟨.ja, .nein, true, .ja, .nein, false⟩ ⟨2027, 1, 1⟩ = some .offen := by decide
 
 end AustrianLawLean.Fragen.FeuerwehrVertiefung

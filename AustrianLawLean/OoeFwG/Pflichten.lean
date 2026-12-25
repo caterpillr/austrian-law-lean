@@ -76,7 +76,8 @@ def ersatzKosten (l : Einsatzlage) : Wertung :=
     (Wertung.nicht (Wertung.oder l.brandOderBrandgefahr l.elementarOderRettung))
 
 /-- § 6 Abs 1 Satz 2: verbrauchte Sondereinsatzmittel und Verbrauchsgüter bei Z 1 und 2 sind jedenfalls zu ersetzen,
-wenn notwendig und zweckmäßig. -/
+wenn notwendig und zweckmäßig. `nein` heißt nur, dass es keinen gesonderten Ersatz nach Satz 2 gibt (sonst sind die Mittel
+Teil der Kosten nach Satz 1); dass ohne Interesse niemand zahlt, ist eine Lesart. -/
 def ersatzSondermittel (l : Einsatzlage) (notwendigZweckmaessig : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool l.inInteresse) (Wertung.und l.brandOderBrandgefahr notwendigZweckmaessig)
 
@@ -86,21 +87,24 @@ def ersatzVerursacher (l : Einsatzlage) : Wertung :=
 
 /-- § 6 Abs 3: Die Gemeinde des Einsatzortes ersetzt der pflichtbereichsfremden Feuerwehr die Sondereinsatzmittel, wenn
 der Einsatz auf Anordnung erfolgte und kein Dritter nach Abs 1 oder 2 ersatzpflichtig ist. -/
-def gemeindeErsatz (aufAnordnung : Bool) (dritterPflichtig : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool aufAnordnung) (Wertung.nicht dritterPflichtig)
+def gemeindeErsatz (pflichtbereichsfremd aufAnordnung : Bool) (dritterPflichtig : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (pflichtbereichsfremd && aufAnordnung)) (Wertung.nicht dritterPflichtig)
 
 /-- § 21 Abs 1: Verdienstentgang **kann** auf Antrag ersetzt werden, nur bei Einsätzen ohne Kostenverrechnung nach § 6
 Abs 1 oder 2 (`true` ist eine Befugnis der Standortgemeinde, kein Anspruch). -/
 def verdienstentgangMoeglich (antrag kostenVerrechnet : Bool) : Bool := antrag && !kostenVerrechnet
 
-/-- § 21 Abs 1 Satz 2: Antrag binnen eines Jahres ab `beginn` (Lesart: Beginn ist Eingabe). -/
-def verdienstAntragBis (beginn : Datum) : Datum := Datum.plusJahre beginn 1
+/-- § 21 Abs 1 Satz 2: Antrag binnen eines Jahres ab `beginn` (Lesart: Beginn ist Eingabe); an freien Tagen offen,
+welche Regel verschiebt. -/
+def verdienstAntragRechtzeitig (beginn antrag : Datum) : Wertung :=
+  rechtzeitigAvgOderArt5 (Datum.plusJahre beginn 1) antrag
 
 /-- § 21 Abs 2: Anspruch auf Ersatz persönlicher Sachschäden ohne eigenes Verschulden. -/
 def sachschadenAnspruch (ohneVerschulden imDienst : Bool) : Bool := ohneVerschulden && imDienst
 
 /-- § 21 Abs 2 Satz 2: Antrag längstens 14 Tage nach Beendigung; rechtzeitig nach der Lesart, ob das Ende an einem
 freien Tag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb rückt.
+`ja` heißt nur „innerhalb der Höchstfrist“; das zusätzliche „unverzüglich“ ist nicht geprüft.
 Vor dem 1. Dezember 2024 (Fassung des § 21) `none`. -/
 def sachschadenRechtzeitig (ende antrag : Datum) : Option Wertung :=
   if Datum.lt ende giltAbNovelle2024 then none else
@@ -168,11 +172,12 @@ theorem fahrlaessig_ersetzt (l : Einsatzlage) (h : l.vorsatzOderGrobeFahrlaessig
   cases l.ohneHinreichendenGrund <;> rfl
 
 example : ersatzVerursacher ⟨true, false, .ja, .nein, .ja, .nein⟩ = .ja ∧
-    gemeindeErsatz true .nein = .ja ∧ gemeindeErsatz true .ja = .nein ∧ gemeindeErsatz false .nein = .nein ∧
-    gemeindeErsatz true .offen = .offen := by decide
+    gemeindeErsatz true true .nein = .ja ∧ gemeindeErsatz true true .ja = .nein ∧ gemeindeErsatz true false .nein = .nein ∧
+    gemeindeErsatz false true .nein = .nein ∧ gemeindeErsatz true true .offen = .offen := by decide
 
 example : verdienstentgangMoeglich true false = true ∧ verdienstentgangMoeglich true true = false ∧
-    verdienstentgangMoeglich false false = false ∧ verdienstAntragBis ⟨2028, 2, 29⟩ = ⟨2029, 2, 28⟩ ∧
+    verdienstentgangMoeglich false false = false ∧ verdienstAntragRechtzeitig ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ = .ja ∧
+    verdienstAntragRechtzeitig ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩ = .nein ∧
     sachschadenAnspruch true true = true ∧ sachschadenAnspruch false true = false ∧
     mindestversicherungCent = 300000000 := by decide +kernel
 

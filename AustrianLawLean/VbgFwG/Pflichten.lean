@@ -82,7 +82,8 @@ def festsetzungRechtzeitig (geltendmachung antrag : Datum) : Option Wertung :=
   else some (rechtzeitigAvgOderArt5 (Datum.plusJahre geltendmachung 1) antrag)
 
 /-- § 35 Abs 5 und 6: Nachbarhilfe im festgelegten engeren Nachbarbereich ist unentgeltlich; darüber hinaus darf Ersatz
-verlangt werden (Befugnis). -/
+verlangt werden (Befugnis). Nur für die Ortsfeuerwehr; eine nach § 39 Abs 2 herangezogene Betriebsfeuerwehr (§ 49 Abs 3)
+ist nicht erfasst. -/
 def kostenersatzVerlangbar (imEngerenNachbarbereich : Bool) : Bool := !imEngerenNachbarbereich
 
 /-- § 58 Abs 1: ob eine Handlung strafbar ist (Auswahl der Tatbestände). -/
@@ -103,9 +104,14 @@ def hoechststrafe (_ : Tatbestand) (_versuch : Bool) (tat : Datum) : Option Nat 
 
 /-- § 22 Abs 1 und 2: Wer ein Schadenfeuer entdeckt, hat es sofort zu löschen; ist zweifelhaft, ob das ohne Hilfe
 gelingt, sind auch Eigentümer und Feuerwehr zu verständigen. -/
-def verstaendigungspflicht (loeschungZweifelhaft : Wertung) : Wertung := loeschungZweifelhaft
+def verstaendigungspflicht (entdeckt : Bool) (loeschungZweifelhaft : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool entdeckt) loeschungZweifelhaft
 
 /-! ## Sätze -/
+
+/-- § 58 Abs 2 und 3: der Strafrahmen ist für jeden dieser Tatbestände und für den Versuch derselbe. -/
+theorem hoechststrafe_gleich (t t' : Tatbestand) (v v' : Bool) (d : Datum) :
+    hoechststrafe t v d = hoechststrafe t' v' d := rfl
 
 /-- **Zwei Jahre, dann ein Jahr:** auch ein Ende am freien Tag (25. Dezember 2026) wird ausgewiesen. -/
 theorem frist_zwei_jahre :
@@ -126,7 +132,8 @@ theorem schadenersatz_gemeinde :
 example : anspruchFeuerwehrmitglied false false false = false ∧ anspruchFeuerwehrmitglied true false false = true ∧
     ersatzUnfall true false = true ∧ ersatzUnfall true true = false ∧
     kostenersatzVerlangbar true = false ∧ kostenersatzVerlangbar false = true ∧
-    verstaendigungspflicht .ja = .ja ∧ verstaendigungspflicht .offen = .offen := by decide
+    verstaendigungspflicht true .ja = .ja ∧ verstaendigungspflicht true .offen = .offen ∧
+    verstaendigungspflicht false .ja = .nein := by decide
 
 example : hoechststrafe .rauchOderLicht true ⟨2027, 1, 1⟩ = some 200000 ∧
     hoechststrafe .pflichtVerletzt false ⟨2022, 12, 31⟩ = none := by decide

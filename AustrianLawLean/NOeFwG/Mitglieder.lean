@@ -43,12 +43,17 @@ restliche Laufzeit der Wahlperiode auszuschreiben und binnen weiterer zwei Woche
 * **„Zeitraum von wenigstens drei Tagen“ (§ 68 Abs 2):** liegen zwischen Antrag und Beschluss genau drei Kalendertage
   Unterschied, ist offen, ob volle Tage dazwischen gemeint sind.
 * **Wiederwahl (§ 72 Abs 8):** Der Satz „Für den Unterabschnittsfeuerwehrkommandanten gilt dies auch im Fall der
-  Wiederwahl“ lässt für die anderen Funktionen offen, ob eine Wiederwahl innerhalb der fünf Jahre erfasst ist.
+  Wiederwahl“ lässt für die anderen Funktionen offen, ob eine Wiederwahl innerhalb der fünf Jahre erfasst ist; beim
+  Unterabschnittskommandanten ist offen, ob die Folge nach einer Wiederwahl auch nach den fünf Jahren eintritt.
+* **Fünf Jahre ab der Erstwahl:** Der fünfte Jahrestag zählt noch zur Frist (§ 902 Abs 2 ABGB analog).
+* **§ 65 Abs 2 und § 68 Abs 4:** Die Ersatzwahl ist „binnen weiterer zwei Wochen“ durchzuführen, Wahlen sind aber
+  spätestens vier Wochen vor dem Wahltermin auszuschreiben. Wie beides zusammengeht, sagt der Text nicht;
+  `ersatzwahlRechtzeitig` beantwortet nur § 68 Abs 4, `ausschreibungRechtzeitig` nur § 65 Abs 2.
 
 ## Nicht modelliert
 
 * Bezirks- und Landesebene (§§ 73 bis 75), Organe des Landesfeuerwehrverbandes, die Wahlordnung nach § 75a, die
-  Disziplinarkommission (§ 77) und das Disziplinarverfahren.
+  Disziplinarkommission und das Disziplinarverfahren.
 * § 68 Abs 3 (Mitteilung an wen), § 70 Abs 4 (zweiter Stellvertreter), § 72 Abs 7, § 76 Abs 6.
 * Was persönliche Eignung, wichtige Gründe oder gefährdete Kameradschaft sind, bleibt Wertung.
 
@@ -59,7 +64,8 @@ Abfragen im RIS am 25. Dezember 2026 (siehe `NOeFwG.Pflichten`). Einschlägig zu
 * LVwG Niederösterreich LVwG-AV-1568/001-2017, 21. Februar 2018 (§ 76 Abs 4 in der Fassung vor 2020): Der Ausschluss
   erfolgt mit Bescheid; langes Fernbleiben von Einsätzen, Übungen und Ausbildung trägt ihn.
 * LVwG Niederösterreich LVwG-AV-422/001-2026, 5. Mai 2026: Tritt das Mitglied während des Beschwerdeverfahrens freiwillig
-  aus, wird die Beschwerde gegenstandslos.
+  aus, wird die Beschwerde gegenstandslos. Im Verfahren LVwG-AV-275/002-2021, 15. Oktober 2021 (Disziplinarstrafe
+  Ausschluss), hat dasselbe Gericht bei einem Austritt dagegen den Bescheid behoben und das Verfahren eingestellt.
 
 Zu den Wahlen und zum Ende der Funktionen (§§ 64 bis 72) ergaben die Abfragen keine auslegende Entscheidung; das Modell
 folgt dort dem Wortlaut.
@@ -108,9 +114,13 @@ inductive Ebene where
 /-- § 64 Abs 1: Wahlperiode in Jahren. -/
 def wahlperiodeJahre : Nat := 5
 
-/-- § 64 Abs 2: Liegt der Wahltag im Rahmen der Ebene (im Jahr des Wahltags)? Vor dem 5. April 2016 `none`. -/
+/-- § 64 Abs 1 und 2 mit § 87 Abs 6: Wahljahre der regelmäßigen Wahlen sind 2016, 2021, 2026 und so fort. -/
+def wahljahr (jahr : Nat) : Bool := decide (2016 ≤ jahr) && (jahr - 2016) % wahlperiodeJahre == 0
+
+/-- § 64 Abs 2: Liegt der Tag einer regelmäßigen Wahl im Rahmen der Ebene? Vor dem 5. April 2016 und außerhalb der
+Wahljahre `none` (Ersatzwahlen: § 68 Abs 4). -/
 def wahltagTermingerecht (e : Ebene) (tag : Datum) : Option Wertung :=
-  if Datum.lt tag giltAbWahlen then none else some <| match e with
+  if Datum.lt tag giltAbWahlen || !wahljahr tag.jahr then none else some <| match e with
     | .feuerwehr => rechtzeitigMitOderOhneVerschiebung ⟨tag.jahr, 1, 31⟩ tag
     | .bezirkAbschnittUnterabschnitt =>
         Wertung.und (Wertung.ofBool (Datum.le ⟨tag.jahr, 2, 15⟩ tag))
@@ -184,21 +194,23 @@ def waehlbar (w : Werber) (tag : Datum) : Option Bool :=
 def ernennbar (w : Werber) (tag : Datum) : Option Bool :=
   waehlbar { w with wahlausschliessungsgrund := false, wahlvorschlag := true } tag
 
-/-- § 71 Abs 3: Der Betrieb hat binnen zwei Wochen zuzustimmen oder selbst zu ernennen; verstreicht die Frist, gilt
-die Wahl als bestätigt. -/
+/-- § 71 Abs 3: Antwort des Betriebs, mit dem Tag der Erklärung. -/
 inductive Antwort where
   | zustimmung
-  | eigeneErnennung
+  | eigeneErnennung (am : Datum)
   | keine
   deriving DecidableEq, Repr
 
-/-- § 71 Abs 3: Ist die Wahl bestätigt? Bei Schweigen erst nach dem Ende der zwei Wochen; am letzten Tag und solange
-die Antwort aussteht, `offen`. -/
+/-- § 71 Abs 3: Ist die Wahl am `stichtag` bestätigt? Der Betrieb hat binnen zwei Wochen zuzustimmen oder selbst zu
+ernennen; verstreicht die Frist ungenützt, gilt die Wahl als bestätigt, auch wenn später ernannt wird. Ob das Ende an
+einem freien Tag rückt, ist offen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb); solange die Antwort aussteht und die Frist läuft,
+`offen`. -/
 def wahlBestaetigt (a : Antwort) (wahl stichtag : Datum) : Wertung :=
+  let frist := endeAvgOderArt5 (Datum.plusTage wahl 14)
   match a with
   | .zustimmung => .ja
-  | .eigeneErnennung => .nein
-  | .keine => if Datum.lt (Datum.plusTage wahl 14) stichtag then .ja else .offen
+  | .eigeneErnennung am => Wertung.nicht (frist.rechtzeitig am.toTag)
+  | .keine => if frist.rechtzeitig stichtag.toTag = .nein then .ja else .offen
 
 /-- § 72 Abs 2 und 6: passiv wahlberechtigt ist ein aktives Mitglied mit einer der sieben Funktionen, das noch nicht in
 eine andere gewählt ist. -/
@@ -243,13 +255,20 @@ def ersatzwahlAusschreibungRechtzeitig (ende ausschreibung : Datum) : Option Wer
   if Datum.lt ende giltAbWahlen then none else
   some (rechtzeitigAvgOderArt5 (Datum.plusTage (ersatzwahlBeginn ende) 28) ausschreibung)
 
-/-- § 68 Abs 4: Durchführung binnen weiterer zwei Wochen. -/
+/-- § 68 Abs 4: Durchführung binnen weiterer zwei Wochen, ab der Ausschreibung oder ab dem Ende der vier Wochen
+(dazwischen `offen`); beide Enden mit offener Verschiebung an freien Tagen. Lief eine Frist während der Unterbrechung des
+§ 87 Abs 12 (13. März bis 30. Juni 2020), beginnt sie mit 1. Juli 2020 neu; für Funktionen, die vor dem 14. Februar 2020
+endeten und deren Durchführungsfrist in die Unterbrechung reicht, rechnet das Modell nicht (`none`). -/
 def ersatzwahlRechtzeitig (ende ausschreibung wahl : Datum) : Option Wertung :=
   if Datum.lt ende giltAbWahlen then none else
-  let frueh := Datum.plusTage ausschreibung 14
-  let spaet := Datum.plusTage (ersatzwahlBeginn ende) 42
-  some (if Datum.le wahl frueh && Datum.le wahl spaet then .ja
-    else if Datum.lt frueh wahl && Datum.lt spaet wahl then .nein else .offen)
+  if Datum.lt ende ⟨2020, 2, 14⟩ && Datum.le ausschreibung ⟨2020, 6, 30⟩ &&
+    (Datum.le ⟨2020, 3, 13⟩ (Datum.plusTage ausschreibung 14) || Datum.le ⟨2020, 3, 13⟩ (Datum.plusTage ende 42)) then none
+  else
+  let beginn := ersatzwahlBeginn ende
+  let ab := if Datum.lt ende ⟨2020, 2, 14⟩ || Datum.le beginn ausschreibung then ausschreibung else beginn
+  let a := (endeAvgOderArt5 (Datum.plusTage ab 14)).rechtzeitig wahl.toTag
+  let b := (endeAvgOderArt5 (Datum.plusTage beginn 42)).rechtzeitig wahl.toTag
+  some (if a = .ja ∧ b = .ja then .ja else if a = .nein ∧ b = .nein then .nein else .offen)
 
 /-- § 68 Abs 1: Endgründe. -/
 inductive Endgrund where
@@ -274,10 +293,11 @@ structure Ueberoertlich where
 Stellvertreter am `ende` aus dem Grund `g` endet? Vor dem 16. Oktober 2020 `none`. -/
 def ueberoertlichErlischt (u : Ueberoertlich) (g : Endgrund) (ende : Datum) : Option Wertung :=
   if Datum.lt ende giltAb2020 then none else
-  let innerhalb := Datum.lt ende (Datum.plusJahre u.erstwahl 5)
+  let innerhalb := Datum.le ende (Datum.plusJahre u.erstwahl 5)
   let grund := g != .ablauf && g != .tod
   some <|
-    if !innerhalb || !grund || u.vorherAndereFunktion then .nein
+    if !grund || u.vorherAndereFunktion then .nein
+    else if !innerhalb then (if u.unterabschnitt && u.wiedergewaehlt then .offen else .nein)
     else if u.unterabschnitt && Datum.lt u.erstwahl ⟨2016, 1, 1⟩ then .nein
     else if u.wiedergewaehlt && !u.unterabschnitt then .offen
     else .ja
@@ -295,14 +315,20 @@ structure Ausschlussgruende where
   brandstiftungVerurteilt : Bool
   eignungFehlt : Wertung := .offen
   zusammenhaltGefaehrdet : Wertung := .offen
+  /-- Die Verurteilung nach Z 3 ist getilgt. -/
+  vorsatzstrafeGetilgt : Bool
+  /-- Die Verurteilung nach Z 4 ist getilgt. -/
+  brandstiftungGetilgt : Bool
   deriving DecidableEq, Repr
 
-/-- § 76 Abs 4: Kann das Mitglied ohne Disziplinarvergehen ausgeschlossen werden? (Befugnis, keine Pflicht.) Vor dem
-16. Oktober 2020 `none`. -/
+/-- § 76 Abs 4: Kann das Mitglied ohne Disziplinarvergehen ausgeschlossen werden? (Befugnis, keine Pflicht.) Eine getilgte
+Verurteilung zählt nicht (§ 1 Abs 2 Tilgungsgesetz 1972: die nachteiligen Folgen erlöschen). Vor dem 16. Oktober 2020
+`none`. -/
 def ausschlussMoeglich (a : Ausschlussgruende) (tag : Datum) : Option Wertung :=
   if Datum.lt tag giltAb2020 then none else
-  some <| Wertung.oder (Wertung.ofBool (a.wahlrechtAberkannt || decide (36 < a.vorsatzstrafeMonate) ||
-      a.brandstiftungVerurteilt))
+  some <| Wertung.oder (Wertung.ofBool (a.wahlrechtAberkannt ||
+      (decide (36 < a.vorsatzstrafeMonate) && !a.vorsatzstrafeGetilgt) ||
+      (a.brandstiftungVerurteilt && !a.brandstiftungGetilgt)))
     (Wertung.oder
       (Wertung.und (Wertung.ofBool (decide (12 ≤ a.monateOhneTeilnahme))) (Wertung.nicht a.wichtigeGruende))
       (Wertung.oder a.eignungFehlt a.zusammenhaltGefaehrdet))
@@ -338,21 +364,25 @@ example : beschlussfaehig true 10 20 0 2026 = true ∧ beschlussfaehig true 9 20
     gewaehlt 21 20 = false := by decide
 
 example : wahlBestaetigt .zustimmung ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ = .ja ∧
-    wahlBestaetigt .eigeneErnennung ⟨2027, 1, 10⟩ ⟨2027, 3, 1⟩ = .nein ∧
+    wahlBestaetigt (.eigeneErnennung ⟨2027, 1, 20⟩) ⟨2027, 1, 10⟩ ⟨2027, 3, 1⟩ = .nein ∧
+    wahlBestaetigt (.eigeneErnennung ⟨2027, 2, 20⟩) ⟨2027, 1, 10⟩ ⟨2027, 3, 1⟩ = .ja ∧
     wahlBestaetigt .keine ⟨2027, 1, 10⟩ ⟨2027, 1, 24⟩ = .offen ∧
-    wahlBestaetigt .keine ⟨2027, 1, 10⟩ ⟨2027, 1, 25⟩ = .ja ∧
+    wahlBestaetigt .keine ⟨2027, 1, 10⟩ ⟨2027, 1, 25⟩ = .offen ∧
+    wahlBestaetigt .keine ⟨2027, 1, 10⟩ ⟨2027, 1, 26⟩ = .ja ∧
     waehlbarUeberoertlich true true false = true ∧ waehlbarUeberoertlich true true true = false := by decide +kernel
 
-/-- **Termine:** der 31. Jänner 2027 ist ein Sonntag. -/
+/-- **Termine:** der 31. Jänner 2026 ist ein Samstag, der 15. Februar ein Sonntag; 2027 ist kein Wahljahr. -/
 theorem wahltermin_grenzen :
-    wahltagTermingerecht .feuerwehr ⟨2027, 1, 31⟩ = some .ja ∧
-    wahltagTermingerecht .feuerwehr ⟨2027, 2, 1⟩ = some .offen ∧
-    wahltagTermingerecht .feuerwehr ⟨2027, 2, 2⟩ = some .nein ∧
-    wahltagTermingerecht .bezirkAbschnittUnterabschnitt ⟨2027, 2, 14⟩ = some .nein ∧
-    wahltagTermingerecht .bezirkAbschnittUnterabschnitt ⟨2027, 2, 15⟩ = some .ja ∧
-    wahltagTermingerecht .betriebsausschuss ⟨2027, 2, 14⟩ = some .ja ∧
-    wahltagTermingerecht .land ⟨2027, 4, 30⟩ = some .ja ∧
-    wahltagTermingerecht .land ⟨2027, 5, 1⟩ = some .nein ∧
+    wahltagTermingerecht .feuerwehr ⟨2026, 1, 31⟩ = some .ja ∧
+    wahltagTermingerecht .feuerwehr ⟨2026, 2, 1⟩ = some .offen ∧
+    wahltagTermingerecht .feuerwehr ⟨2026, 2, 2⟩ = some .offen ∧
+    wahltagTermingerecht .feuerwehr ⟨2026, 2, 3⟩ = some .nein ∧
+    wahltagTermingerecht .bezirkAbschnittUnterabschnitt ⟨2026, 2, 14⟩ = some .nein ∧
+    wahltagTermingerecht .bezirkAbschnittUnterabschnitt ⟨2026, 2, 15⟩ = some .ja ∧
+    wahltagTermingerecht .betriebsausschuss ⟨2026, 2, 14⟩ = some .ja ∧
+    wahltagTermingerecht .land ⟨2026, 4, 30⟩ = some .ja ∧
+    wahltagTermingerecht .land ⟨2026, 5, 1⟩ = some .nein ∧
+    wahltagTermingerecht .feuerwehr ⟨2027, 1, 15⟩ = none ∧
     wahltagTermingerecht .feuerwehr ⟨2016, 1, 1⟩ = none := by decide +kernel
 
 theorem ausschreibung_grenzen :
@@ -391,6 +421,10 @@ theorem ersatzwahl_grenzen :
     ersatzwahlBeginn ⟨2020, 2, 13⟩ = ⟨2020, 2, 13⟩ ∧ ersatzwahlBeginn ⟨2020, 2, 14⟩ = ⟨2020, 7, 1⟩ ∧
     ersatzwahlBeginn ⟨2020, 7, 1⟩ = ⟨2020, 7, 1⟩ ∧
     ersatzwahlRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 24⟩ = some .ja ∧
+    ausschreibungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 24⟩ = some .nein ∧
+    ersatzwahlRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 4, 3⟩ ⟨2027, 4, 19⟩ = some .ja ∧
+    ersatzwahlRechtzeitig ⟨2020, 3, 1⟩ ⟨2020, 3, 5⟩ ⟨2020, 7, 10⟩ = some .ja ∧
+    ersatzwahlRechtzeitig ⟨2020, 2, 1⟩ ⟨2020, 2, 29⟩ ⟨2020, 7, 10⟩ = none ∧
     ersatzwahlRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 14⟩ = some .offen ∧
     ersatzwahlRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 15⟩ = some .nein ∧
     ersatzwahlRechtzeitig ⟨2016, 1, 1⟩ ⟨2016, 1, 2⟩ ⟨2016, 1, 3⟩ = none := by decide +kernel
@@ -400,15 +434,17 @@ private def u : Ueberoertlich := ⟨⟨2026, 3, 1⟩, false, false, false⟩
 theorem ablauf_beendet_nicht :
     ueberoertlichErlischt u .ablauf ⟨2027, 1, 1⟩ = some .nein ∧
     ueberoertlichErlischt u .zuruecklegung ⟨2027, 1, 1⟩ = some .ja ∧
-    ueberoertlichErlischt u .zuruecklegung ⟨2031, 3, 1⟩ = some .nein ∧
-    ueberoertlichErlischt u .zuruecklegung ⟨2031, 2, 28⟩ = some .ja ∧
+    ueberoertlichErlischt u .zuruecklegung ⟨2031, 3, 1⟩ = some .ja ∧
+    ueberoertlichErlischt u .zuruecklegung ⟨2031, 3, 2⟩ = some .nein ∧
+    ueberoertlichErlischt { u with wiedergewaehlt := true, unterabschnitt := true } .zuruecklegung ⟨2032, 1, 1⟩
+      = some .offen ∧
     ueberoertlichErlischt { u with vorherAndereFunktion := true } .enthebung ⟨2027, 1, 1⟩ = some .nein ∧
     ueberoertlichErlischt { u with wiedergewaehlt := true } .enthebung ⟨2027, 1, 1⟩ = some .offen ∧
     ueberoertlichErlischt { u with wiedergewaehlt := true, unterabschnitt := true } .enthebung ⟨2027, 1, 1⟩ = some .ja ∧
     ueberoertlichErlischt { u with erstwahl := ⟨2015, 3, 1⟩, unterabschnitt := true } .enthebung ⟨2020, 11, 1⟩ = some .nein ∧
     ueberoertlichErlischt u .enthebung ⟨2020, 10, 15⟩ = none := by decide
 
-private def a : Ausschlussgruende := ⟨false, 0, .nein, 0, false, .nein, .nein⟩
+private def a : Ausschlussgruende := ⟨false, 0, .nein, 0, false, .nein, .nein, false, false⟩
 
 theorem ausschluss_grenzen :
     ausschlussMoeglich a ⟨2027, 1, 1⟩ = some .nein ∧
@@ -418,6 +454,8 @@ theorem ausschluss_grenzen :
     ausschlussMoeglich { a with monateOhneTeilnahme := 12 } ⟨2027, 1, 1⟩ = some .ja ∧
     ausschlussMoeglich { a with monateOhneTeilnahme := 12, wichtigeGruende := .ja } ⟨2027, 1, 1⟩ = some .nein ∧
     ausschlussMoeglich { a with brandstiftungVerurteilt := true } ⟨2027, 1, 1⟩ = some .ja ∧
+    ausschlussMoeglich { a with brandstiftungVerurteilt := true, brandstiftungGetilgt := true } ⟨2027, 1, 1⟩ = some .nein ∧
+    ausschlussMoeglich { a with vorsatzstrafeMonate := 48, vorsatzstrafeGetilgt := true } ⟨2027, 1, 1⟩ = some .nein ∧
     ausschlussMoeglich { a with eignungFehlt := .offen } ⟨2027, 1, 1⟩ = some .offen ∧
     ausschlussMoeglich a ⟨2020, 10, 15⟩ = none := by decide
 
