@@ -38,6 +38,7 @@ Abfrage im RIS am 25. Dezember 2026 (Normsuche ‚SchischulG Slbg‘ bei Vwgh, L
 * § 9 Abs 1, 2 (Antrag, Stellungnahmen, Auflagen; Unterlagenalter nicht modelliert), Abs 3
   (Verzeichnis), Abs 2a Satz 3 und 4 (Zustellung ins Ausland).
 * § 11 Abs 1 (Grundsatz), Abs 2 (Anforderungen an den Stellvertreter: nur als Eingabe), Abs 4 (Antrag; Fiktion wie § 9 Abs 2a).
+* § 15 Abs 2: die sinngemäß anzuwendenden Fortbetriebsregeln der §§ 41 ff der Gewerbeordnung 1994.
 * § 15 Abs 3: die Wertungen ‚längerer Zeitraum‘, ‚grob geschädigt‘, ‚wiederholt‘ sind Eingaben; Abs 5 (Stellungnahmen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -71,7 +72,7 @@ inductive Grund where
   | krankheit
   /-- lit c: Stellvertreter nach § 15 Abs 2 (Fortbetrieb). -/
   | fortbetrieb
-  /-- Abs 3a: Berufung in Angelegenheiten des Schisports, Dauer in Monaten; `oeffentlichesInteresse` erlaubt länger. -/
+  /-- Abs 3a: Berufung in Angelegenheiten des Schisports, Dauer in angefangenen Monaten (zwei Monate und ein Tag sind 3); `oeffentlichesInteresse` erlaubt länger. -/
   | berufung (monate : Nat) (oeffentlichesInteresse : Wertung) (laengerAlsSaison : Bool)
   /-- Ein anderer Grund. -/
   | sonstig
@@ -170,7 +171,7 @@ theorem sbg_fiktion_grenze :
   decide +kernel
 
 /-- Fortbetrieb: ein oder zwei Saisonen sind noch erfasst (0 und 1 abgelaufen), die dritte nur mit Verlängerung; mehr als zwei
-    weitere gibt es nicht; ohne Stellvertreter nie. -/
+    weitere gibt es nicht; ohne Stellvertreter offen. -/
 theorem sbg_fortbetrieb_grenze :
     fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 1 0 = some ja ∧
     fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 2 0 = some nein ∧

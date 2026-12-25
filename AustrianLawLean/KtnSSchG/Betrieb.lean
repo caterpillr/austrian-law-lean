@@ -99,7 +99,8 @@ def verlaengertBis (ausscheiden : Datum) : Option Datum :=
 
 /-- § 7 Abs 4: Ist der Nachfolger, der am `bestellt` bestellt wird, rechtzeitig? Bis zum rechnerischen Ende `ja`; fällt es auf
     einen freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen` (der Text ordnet keine Verschiebung an). Danach bis
-    zum Verlängerungsende zählt, ob die Landesregierung verlängert hat (`verlaengert`, Satz 3). -/
+    zum Verlängerungsende zählt, ob die Landesregierung verlängert hat (`verlaengert`, Satz 3). Bei Ausscheiden im
+    November ist eine verlängerte Bestellung bis zum 1. Dezember des Folgejahres `offen`. -/
 def bestellungRechtzeitig (ausscheiden bestellt : Datum) (verlaengert : Wertung) : Option Wertung :=
   (nachfolgeFrist ausscheiden).map fun ende =>
     let grund : Wertung :=
@@ -109,7 +110,8 @@ def bestellungRechtzeitig (ausscheiden bestellt : Datum) (verlaengert : Wertung)
     let spaet : Wertung :=
       match verlaengertBis ausscheiden with
       | some d => if Datum.le bestellt d then verlaengert else nein
-      | none => nein
+      -- Ausscheiden im November: welcher 1. Dezember gemeint ist, sagt der Text nicht sicher.
+      | none => if Datum.le bestellt ⟨ausscheiden.jahr + 1, 12, 1⟩ then und verlaengert offen else nein
     oder grund spaet
 
 /-- Was die Lehrkraft nach § 8 nachweist. -/
@@ -133,7 +135,8 @@ def lehrkraft (tag : Datum) (s : Stufe) (mangel : Wertung) : Option Wertung :=
     | .sparte bereich v => if bereich then (if v = ja then ja else offen) else nein
     | .anwaerter teil verl => und (ofBool teil) (und verl mangel)
 
-/-- § 8 Abs 3: Schitouren außerhalb des Übungsgebietes nur mit Schiführerprüfung. -/
+/-- § 8 Abs 3: Schitouren außerhalb des Übungsgebietes nur mit Schiführerprüfung. Geprüft ist nur diese Voraussetzung
+    (`true` heißt nicht, dass auch die Verwendung nach § 10 Abs 3 erlaubt ist). -/
 def tourFuehren (tag : Datum) (schifuehrerpruefung : Bool) : Option Bool :=
   if Datum.lt tag inkraft then none else some schifuehrerpruefung
 
@@ -243,7 +246,15 @@ example :
     tourFuehren ⟨2026, 1, 1⟩ false = some false ∧ tourFuehren ⟨2026, 1, 1⟩ true = some true := by
   decide
 
-/-- Nachfolger: Ausscheiden am 1. November 2025 gibt bis 1. Dezember (Montag); Ausscheiden am 7. November 2026 bis Montag, den
+/-- Ausscheiden im November: nach der Monatsfrist ohne Verlängerung `nein`, mit Verlängerung `offen` bis zum 1. Dezember
+    des Folgejahres. -/
+theorem ktn_nachfolger_november :
+    bestellungRechtzeitig ⟨2026, 11, 15⟩ ⟨2027, 3, 1⟩ ja = some offen ∧
+    bestellungRechtzeitig ⟨2026, 11, 15⟩ ⟨2027, 3, 1⟩ nein = some nein ∧
+    bestellungRechtzeitig ⟨2026, 11, 15⟩ ⟨2027, 12, 2⟩ ja = some nein := by
+  decide +kernel
+
+/-- Nachfolger: Ausscheiden am 7. November 2026 bis Montag, den
     7. Dezember; das Ende am 6. Dezember 2026 (Sonntag, Ausscheiden 6. November) lässt den 7. `offen`. -/
 example :
     bestellungRechtzeitig ⟨2026, 11, 7⟩ ⟨2026, 12, 7⟩ nein = some ja ∧ bestellungRechtzeitig ⟨2026, 11, 7⟩ ⟨2026, 12, 9⟩ nein = some nein ∧

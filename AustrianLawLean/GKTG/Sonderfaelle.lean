@@ -59,8 +59,9 @@ ab den Tätigkeiten nach dem 31. Dezember 2007 in der hier abgebildeten Fassung;
 * **LG Eisenstadt 21. 1. 2005, 13 R 7/05k** (RES0000064, `ECLI:AT:LG00309:2005:RES0000064`; Landesgericht als Rekursgericht,
   kein Höchstgericht): »Ist dem Gerichtskommissär vorzuwerfen, dass eine Liegenschaft in der ursprünglichen
   Verlassenschaftsabhandlung nicht einbezogen wurde, dürfen dem Erben daraus keine Mehrkosten betreffend den Gebührenanspruch
-  des Gerichtskommissärs entstehen.« Satz: `verschuldeter_nachtrag_deckelt` (**Anwendung**: Der Rechtssatz sagt nicht, wie die
-  Mehrkosten zu messen sind; das Modell nimmt die Gebühr des gemeinsamen Verfahrens als Vergleich).
+  des Gerichtskommissärs entstehen.« Satz: `verschuldeter_nachtrag_deckelt` (**Anwendung**). Die Entscheidung dahinter
+  (`ECLI:AT:LG00309:2005:01300R00007.05K.0121.000`, gelesen am 25. 12. 2026) rechnet die Gebühr auf alle Werte nach den damals
+  geltenden Bestimmungen und zieht die schon bestimmte ab; zusätzliche Barauslagen spricht sie nicht zu.
 * Abgefragt am 25. 12. 2026 (OGD-Schnittstelle, Justiz): Normen ‚GKTG §8‘ (RES0000064), ‚§9‘, ‚§19‘, ‚§20‘, ‚§25‘ (je 0
   Treffer), ‚§10‘ (RES0000086, zur Verfahrenshilfe), ‚GKTG‘ (12 Rechtssätze).
 
@@ -71,7 +72,8 @@ ab den Tätigkeiten nach dem 31. Dezember 2007 in der hier abgebildeten Fassung;
   Abs 1 nennt nur ‚unvollendet‘, Abs 2 nur den verschuldeten Fall.
 * **§ 19 Satz 2 und § 20 schließen sich aus:** Wo Schätzungen im Rechtshilfeweg mehr als ein Drittel der Masse ergeben, gilt für
   mehrere Gerichtskommissäre nicht die Deckelung, sondern die Kürzung des § 20 (`mehrere_im_fall_20`; ‚Fall des § 20‘
-  als mehr als ein Drittel ist eine **Lesart**).
+  als mehr als ein Drittel ist eine **Lesart**). Bei genau einem Drittel liegt nach dieser Lesart kein Fall des § 20 vor:
+  Die Gebühr des ersuchenden Notars wird nicht gekürzt, aber § 19 Satz 2 begrenzt die Summe aller beteiligten Notare.
 
 ## Nicht modelliert
 
@@ -83,7 +85,7 @@ ab den Tätigkeiten nach dem 31. Dezember 2007 in der hier abgebildeten Fassung;
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 8 bis 10, 12 Abs 3, 19, 20, 22 Abs 1 Z 1, 25 GKTG, LG Eisenstadt RES0000064 | `uebergang_grenzen`, `rechtshilfe_drittel`, `verschuldeter_nachtrag_deckelt`
+-- Modultabelle: §§ 1, 2, 8 bis 10, 12 Abs 3, 19, 20, 22 Abs 1 Z 1, 25 GKTG, LG Eisenstadt RES0000064 | `uebergang25_gktg_grenzen`, `rechtshilfe_drittel`, `verschuldeter_nachtrag_deckelt`
 
 namespace AustrianLawLean.GKTG.Sonderfaelle
 
@@ -114,7 +116,7 @@ def recht25 (stichtag : Datum) (bestimmt : Bool) : Recht :=
 
 /-- **§ 25 an den Grenztagen:** Beendet am 31. 3. 1971 und noch nicht bestimmt: Verordnung 1947; am 1. 4. 1971: GKTG. Am 31. 8.
     1970 regelt § 25 nichts, am 1. 9. 1970 schon; eine schon rechtskräftig bestimmte Gebühr erfasst Abs 2 nicht. -/
-theorem uebergang_grenzen :
+theorem uebergang25_gktg_grenzen :
     recht25 ⟨1971, 4, 1⟩ false = .gktg ∧ recht25 ⟨1971, 3, 31⟩ false = .verordnung1947 ∧
     recht25 ⟨1970, 9, 1⟩ false = .verordnung1947 ∧ recht25 ⟨1970, 8, 31⟩ false = .nichtGeregelt ∧
     recht25 ⟨1971, 3, 31⟩ true = .nichtGeregelt ∧ recht25 ⟨1971, 4, 1⟩ true = .gktg := by decide
@@ -208,32 +210,38 @@ example : paragraph8 ⟨2026, 12, 25⟩ true .unwirksam .nein = some .nichtGereg
 
 /-! ## § 8 Abs 2 und die verschuldete Nachtragsabhandlung (LG Eisenstadt) -/
 
-/-- Die höchste Gebühr für eine Nachtragsabhandlung, die der Gerichtskommissär selbst verschuldet hat: Alt- und Nachtragsgebühr
-    zusammen dürfen nicht höher sein als die Gebühr, wäre alles von Anfang an einbezogen worden (**Anwendung** des Rechtssatzes
-    RES0000064, »keine Mehrkosten«; nach der Differenz der Gebühren nach § 13 Abs 1 bemessen, **Lesart**). -/
-def deckelNachtrag (st : Stand) (alt neu : Nat) : Nat := gebuehr13 st (alt + neu) - gebuehr13 st alt
+/-- Der Rest, der für eine selbst verschuldete Nachtragsabhandlung höchstens noch offen ist, wenn man den Gerichtskommissär
+    so stellt, als wäre alles von Anfang an einbezogen worden: die Gebühr nach § 13 Abs 1 auf altes und neues Vermögen nach dem
+    **damals** geltenden Tarif *stAlt*, abzüglich der für die erste Abhandlung tatsächlich bestimmten Gebühr *bestimmt*. So
+    rechnet LG Eisenstadt 13 R 7/05k (dort samt Barauslagen und Umsatzsteuer, die das Modell hier nicht rechnet). -/
+def deckelNachtrag (stAlt : Stand) (alt neu bestimmt : Nat) : Nat := gebuehr13 stAlt (alt + neu) - bestimmt
 
-/-- Die höchste Gebühr für die verschuldete Nachtragsabhandlung: die Gebühr auf das neue Vermögen (§ 12 Abs 1), höchstens aber
-    der Deckel aus den Mehrkosten. Der Rechtssatz erging vor der Fassung 2007 des § 12 Abs 1 (**Anwendung**). -/
-def nachtragVerschuldet (st : Stand) (alt neu : Nat) : Nat := min (gebuehr13 st neu) (deckelNachtrag st alt neu)
+/-- Die höchste Gebühr für die verschuldete Nachtragsabhandlung: die Gebühr auf das neue Vermögen nach dem heutigen Tarif
+    *stNeu* (§ 12 Abs 1), höchstens aber der Deckel aus den Mehrkosten. Der Rechtssatz erging vor der Fassung 2007 des
+    § 12 Abs 1 (**Anwendung**). -/
+def nachtragVerschuldet (stAlt stNeu : Stand) (alt neu bestimmt : Nat) : Nat :=
+  min (gebuehr13 stNeu neu) (deckelNachtrag stAlt alt neu bestimmt)
 
 /-- **Keine Mehrkosten:** Die schon bestimmte Gebühr und die verschuldete Nachtragsgebühr sind zusammen höchstens die Gebühr
-    des gemeinsamen Verfahrens, und die Nachtragsgebühr ist nie höher als die nach § 12 Abs 1; für jeden Stand und alle
-    Werte. -/
-theorem verschuldeter_nachtrag_deckelt (st : Stand) (alt neu : Nat) :
-    gebuehr13 st alt + nachtragVerschuldet st alt neu ≤ gebuehr13 st (alt + neu) ∧
-    nachtragVerschuldet st alt neu ≤ gebuehr13 st neu := by
-  have := gebuehr13_monoton st (b := alt) (b' := alt + neu) (by omega)
+    des gemeinsamen Verfahrens nach dem damaligen Tarif, und die Nachtragsgebühr ist nie höher als die nach § 12 Abs 1; für
+    alle Stände und Werte, wenn die erste Gebühr nicht schon über der des gemeinsamen Verfahrens lag. -/
+theorem verschuldeter_nachtrag_deckelt (stAlt stNeu : Stand) (alt neu bestimmt : Nat)
+    (h : bestimmt ≤ gebuehr13 stAlt (alt + neu)) :
+    bestimmt + nachtragVerschuldet stAlt stNeu alt neu bestimmt ≤ gebuehr13 stAlt (alt + neu) ∧
+    nachtragVerschuldet stAlt stNeu alt neu bestimmt ≤ gebuehr13 stNeu neu := by
   unfold nachtragVerschuldet deckelNachtrag; omega
 
-/-- Beide Grenzen wirken: Bei 100 000 und 5 000 Euro der Deckel (55,40 statt 585,50 Euro), bei 5 050 und 50 Euro die Gebühr nach
-    § 12 Abs 1 (17,10 statt 202,10 Euro). -/
+/-- Der damalige Tarif zählt: Bei 100 000 und 5 000 Euro, erste Gebühr nach demselben Stand, sind es mit dem Stand 2002 35,50,
+    2010 42,60 und 2023 55,40 Euro; bei 5 050 und 50 Euro greift die Gebühr nach § 12 Abs 1 (17,10 statt 202,10 Euro). -/
 theorem nachtrag_verschuldet_beispiele :
-    nachtragVerschuldet .vo2023 10000000 500000 = 5540 ∧ deckelNachtrag .vo2023 505000 5000 = 20210 ∧
-    nachtragVerschuldet .vo2023 505000 5000 = 1710 := by decide
+    nachtragVerschuldet .euro2002 .vo2023 10000000 500000 (gebuehr13 .euro2002 10000000) = 3550 ∧
+    nachtragVerschuldet .vo2010 .vo2023 10000000 500000 (gebuehr13 .vo2010 10000000) = 4260 ∧
+    nachtragVerschuldet .vo2023 .vo2023 10000000 500000 (gebuehr13 .vo2023 10000000) = 5540 ∧
+    deckelNachtrag .vo2023 505000 5000 (gebuehr13 .vo2023 505000) = 20210 ∧
+    nachtragVerschuldet .vo2023 .vo2023 505000 5000 (gebuehr13 .vo2023 505000) = 1710 := by decide
 
-example : nachtragVerschuldet .vo2023 10000000 15000000 ≤ gebuehr13 .vo2023 15000000 :=
-  (verschuldeter_nachtrag_deckelt .vo2023 10000000 15000000).2
+example : nachtragVerschuldet .vo2010 .vo2023 10000000 15000000 0 ≤ gebuehr13 .vo2023 15000000 :=
+  (verschuldeter_nachtrag_deckelt .vo2010 .vo2023 10000000 15000000 0 (Nat.zero_le _)).2
 
 /-! ## § 9: Entlohnung neben den Gebühren -/
 
@@ -249,7 +257,9 @@ inductive Zusatztarif where
 inductive Verrichtung where
   /-- § 9 Z 1 lit a: Gebarung mit Geld, Wertpapieren, Sparbüchern und Wertsachen. -/
   | gebarung
-  /-- § 9 Z 1 lit b: Wegzeit. *ausserhalb*: außerhalb der Kanzlei und der für Amtstage bestimmten Räume; *nurAufVerlangen*:
+  /-- § 9 Z 1 lit b: Wegzeit. *ausserhalb*: außerhalb der Kanzlei und der für Amtstage bestimmten Räume (der Text sagt
+      „außerhalb der Kanzlei oder außerhalb“ der Amtstagsräume; wer im Amtstagsraum amtiert, zählt hier nicht als außerhalb,
+      **Lesart**); *nurAufVerlangen*:
       nur auf Verlangen einer Partei dort vorgenommen. -/
   | wegzeit (ausserhalb nurAufVerlangen : Bool)
   /-- § 9 Z 2: Verbücherung nach § 182 Abs 2 AußStrG. -/
@@ -284,29 +294,34 @@ inductive Auslage where
   /-- Gerichtsgebühren, Stempel- und Rechtsgebühren, Postgebühren. -/
   | gebuehren
   /-- Kosten von Ermittlungen; die Bedingungen sind Eingaben. -/
-  | ermittlung (angemessen notwendig : Wertung) (aufErsuchenDesNotars : Bool)
+  | ermittlung (notwendig : Wertung) (aufErsuchenDesNotars : Bool)
   /-- Fahrtauslagen, Verpflegungsmehrkosten, Übernachtungskosten, sonstige Barauslagen. -/
   | barauslage
   /-- Umsatzsteuer. -/
   | umsatzsteuer
   deriving DecidableEq, Repr
 
-/-- § 10 Abs 1: Ist der Posten zu ersetzen? Die „angemessenen Kosten notwendiger Ermittlungen, die auf Ersuchen des Notars
-    vorgenommen worden sind“, wenn angemessen und notwendig. Für Ermittlungen ohne Ersuchen des Notars trägt diese
-    Aufzählung nichts; ob sie als „sonstige Barauslagen“ zu ersetzen sind, sagt der Text nicht (`.offen`). Die übrigen Posten
-    „stets“. -/
+/-- § 10 Abs 1: Ist der Posten dem Grunde nach zu ersetzen? Ermittlungen, wenn sie notwendig und auf Ersuchen des Notars
+    vorgenommen sind (die Höhe begrenzt „angemessenen“, `ermittlungsErsatz`). Für Ermittlungen ohne Ersuchen des Notars trägt
+    diese Aufzählung nichts; ob sie als „sonstige Barauslagen“ zu ersetzen sind, sagt der Text nicht (`.offen`). Die übrigen
+    Posten „stets“. -/
 def ersatzfaehig : Auslage → Wertung
   | .gebuehren | .barauslage | .umsatzsteuer => .ja
-  | .ermittlung a n e => if e then Wertung.und a n else .offen
+  | .ermittlung n e => if e then n else .offen
+
+/-- § 10 Abs 1: Von den Kosten notwendiger Ermittlungen sind die „angemessenen Kosten“ zu ersetzen (Cent): nie mehr als
+    angefallen und nie mehr als angemessen. Welcher Betrag angemessen ist, ist Eingabe. -/
+def ermittlungsErsatz (kosten angemessen : Nat) : Nat := min kosten angemessen
 
 /-- **Stets ersatzfähig** sind Gebühren, Barauslagen und Umsatzsteuer; Ermittlungen ohne Ersuchen des Notars sind offen, nicht
     ausgeschlossen. -/
-theorem ersatz_ermittlung (a n : Wertung) :
+theorem ersatz_ermittlung (n : Wertung) :
     ersatzfaehig .gebuehren = .ja ∧ ersatzfaehig .barauslage = .ja ∧ ersatzfaehig .umsatzsteuer = .ja ∧
-    ersatzfaehig (.ermittlung a n false) = .offen := ⟨rfl, rfl, rfl, rfl⟩
+    ersatzfaehig (.ermittlung n false) = .offen := ⟨rfl, rfl, rfl, rfl⟩
 
-example : ersatzfaehig (.ermittlung .ja .ja true) = .ja ∧ ersatzfaehig (.ermittlung .nein .ja true) = .nein ∧
-    ersatzfaehig (.ermittlung .offen .ja true) = .offen := by decide
+example : ersatzfaehig (.ermittlung .ja true) = .ja ∧ ersatzfaehig (.ermittlung .nein true) = .nein ∧
+    ersatzfaehig (.ermittlung .offen true) = .offen ∧ ermittlungsErsatz 50000 30000 = 30000 ∧
+    ermittlungsErsatz 20000 30000 = 20000 := by decide
 
 /-- § 10 Abs 2: Der Gebührenbeschluss muss auch die Ersatzpflicht umfassen. `true`: Das Gebot ist eingehalten (ob Posten zu
     ersetzen waren, entscheidet `ersatzfaehig`). -/
@@ -322,10 +337,10 @@ theorem beschluss_ersatz : beschlussUmfasstErsatz true false = false ∧ beschlu
 def anerbenGrundlage (erbhoffrei uebernahmspreis : Nat) : Nat := erbhoffrei + uebernahmspreis
 
 /-- **Die Gebühr auf die zusammengerechnete Grundlage ist nie unter der Gebühr auf einen der beiden Teile** (§ 13 Abs 1, kein
-    Hof; bei Höfen läge § 13 Abs 2 nahe, dessen Tarif nicht durchwegs steigt, `GKTG.Tarif.landwirtschaft_nicht_monoton`). Ob
+    Hof; gerade bei Höfen, um die es im Anerbenrecht geht, gilt dieser Satz nicht: Dort läge § 13 Abs 2 nahe, dessen Tarif nicht durchwegs steigt, `GKTG.Tarif.landwirtschaft_nicht_monoton`). Ob
     das Zusammenrechnen gegenüber getrennten Gebühren billiger oder teurer ist, hängt von den Werten ab
     (`anerben_beide_richtungen`). -/
-theorem anerben_nicht_getrennt (st : Stand) (e u : Nat) :
+theorem anerben_monoton (st : Stand) (e u : Nat) :
     gebuehr13 st e ≤ gebuehr13 st (anerbenGrundlage e u) ∧ gebuehr13 st u ≤ gebuehr13 st (anerbenGrundlage e u) :=
   ⟨gebuehr13_monoton st (by unfold anerbenGrundlage; omega), gebuehr13_monoton st (by unfold anerbenGrundlage; omega)⟩
 
@@ -337,7 +352,7 @@ theorem anerben_beide_richtungen :
     gebuehr13 .vo2023 509000 + gebuehr13 .vo2023 1 < gebuehr13 .vo2023 (anerbenGrundlage 509000 1) := by decide
 
 example : gebuehr13 .vo2023 10000000 ≤ gebuehr13 .vo2023 (anerbenGrundlage 10000000 15000000) :=
-  (anerben_nicht_getrennt .vo2023 10000000 15000000).1
+  (anerben_monoton .vo2023 10000000 15000000).1
 
 /-! ## § 20: Schätzungen im Rechtshilfeweg -/
 
@@ -392,6 +407,11 @@ example : mehrereKommissaere ⟨2026, 1, 1⟩ false false [250000, 200000] 39742
     mehrereKommissaere ⟨2007, 12, 31⟩ false false [100000] 397420 = none ∧
     mehrereKommissaere ⟨2008, 1, 1⟩ false false [100000] 397420 = some 100000 := by decide
 
+/-- Genau ein Drittel: keine Kürzung nach § 20, aber die Summe beider Notare ist nach § 19 Satz 2 begrenzt. -/
+theorem genau_drittel_deckelt :
+    paragraph20 ⟨2026, 3, 2⟩ 397420 30000000 10000000 60000 = some 397420 ∧
+    mehrereKommissaere ⟨2026, 3, 2⟩ false false [397420, 60000] 397420 = some 397420 := by decide
+
 example : mehrereKommissaere ⟨2026, 1, 1⟩ true false [100000] 397420 = none :=
   (mehrere_im_fall_20 ⟨2026, 1, 1⟩ false [100000] 397420).1
 
@@ -402,7 +422,8 @@ example : mehrereKommissaere ⟨2026, 1, 1⟩ true false [100000] 397420 = none 
     sind nicht gesondert zu entlohnen, die Kürzung im Rechtshilfeweg rechnet `paragraph20`. -/
 def andereSache22 (st : Stand) (b : Nat) : Nat := vH 40 (tarif13 st false b)
 
-/-- Dieselbe Höhe wie das Inventar allein im Verlassenschaftsverfahren (§ 17), für jeden Stand und jede Grundlage. -/
+/-- Dieselbe Höhe wie das Inventar allein im Verlassenschaftsverfahren (§ 17), für jeden Stand und jede Grundlage
+    (ausgewiesen: folgt aus den Definitionen). -/
 theorem andere_sache_wie_inventar (st : Stand) (b : Nat) : andereSache22 st b = einzelgebuehr st false b .inventar := rfl
 
 example : andereSache22 .vo2023 25000000 = 158970 := by decide

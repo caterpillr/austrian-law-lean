@@ -51,7 +51,8 @@ gibt für einen früheren Stichtag `none` (§ 25 Abs 2: `GKTG/Sonderfaelle.lean`
   GKTG wird noch ausdrücklich angeordnet, dass § 11 GKG und § 6 GKTG nebeneinander zum Tragen kommen können.« Satz:
   `schutzberechtigte_bis_null`.
 * Abgefragt am 25. 12. 2026 (OGD-Schnittstelle, Justiz): Norm ‚GKTG §6‘ (1 Treffer, RES0000086), ‚GKTG‘ (12 Rechtssätze),
-  Suchwort ‚Gerichtskommissionstarifgesetz‘ in den Entscheidungstexten (4 Treffer). Zu § 6 Abs 2 fand sich nichts.
+  Suchwort ‚Gerichtskommissionstarifgesetz‘ in den Entscheidungstexten (4 Treffer), Norm ‚GKG §11‘ (0 Treffer). Zu § 6 Abs 2
+  fand sich nichts.
 
 ## Befunde
 
@@ -162,7 +163,8 @@ theorem ohne_haerte_voll (t : Datum) (ht : Datum.lt t ⟨1971, 4, 1⟩ = false) 
   unfold spielraumPerson; rw [ht]
   cases v <;> cases s <;> cases w <;> exact ⟨rfl, rfl⟩
 
-/-- **Die Spielräume beider Gesetze passen ineinander:** Was § 6 GKTG zulässt, liegt auch im Spielraum des § 11 GKG. -/
+/-- **Die Spielräume beider Gesetze passen ineinander:** Sind beide Wertungen bejaht, liegt der Spielraum des § 6 GKTG
+    im Spielraum des § 11 GKG (Stichtag 2. März 2026). -/
 theorem gkg_weiter_als_gktg (a lo hi : Nat)
     (h : ermaessigung6 a .ja .ja = .spielraum ⟨lo, hi⟩) :
     spielraumPerson ⟨2026, 3, 2⟩ a .ja true ⟨.ja, true⟩ = some (.spielraum ⟨0, a⟩) ∧ 0 ≤ lo ∧ hi ≤ a := by
@@ -185,7 +187,8 @@ example : spielraumPerson ⟨2026, 3, 2⟩ 100000 .nein true ⟨.ja, true⟩ = s
 /-! ## Z 2 und 3: Haftung der übrigen -/
 
 /-- § 6 Abs 2 Z 2 GKTG, § 11 Abs 1 Z 2 GKG: wofür die nicht begünstigten Zahlungspflichtigen zur ungeteilten Hand haften.
-    Beide Grenzen in Cent: die Summe aus der vollen Gebühr ohne den erlassenen Teil und die volle Gebühr. -/
+    Beide Grenzen in Cent: die volle Gebühr ohne den erlassenen Teil und die volle Gebühr. Gerechnet für einen
+    Begünstigten; wegen des Aufrundens in `anteil` kann die Summe der Anteile etwas höher sein. -/
 structure Haftung where
   /-- **Lesart 1:** die volle Gebühr, vermindert um den dem Begünstigten erlassenen Teil. -/
   festgesetzt : Nat
@@ -238,7 +241,8 @@ example : aufteilungFuer .gktg6 .umsatzsteuer = some true ∧ aufteilungFuer .gk
 
 /-! ## Abs 3: Gründe im Beschluss -/
 
-/-- § 6 Abs 3 mit § 5 Abs 1 letzter Satz GKTG: Weicht die Gebühr vom Tarif ab (nach oben, § 5 Abs 1, oder nach unten, § 6), müssen
+/-- § 6 Abs 3 mit § 5 Abs 1 letzter Satz GKTG (nicht für Ermäßigungen nach § 11 GKG oder Erhöhungen nach § 5 Abs 2, dazu
+    ordnet dieser Satz nichts an): Weicht die Gebühr vom Tarif ab (nach oben, § 5 Abs 1, oder nach unten, § 6), müssen
     im Beschluss die Gründe stehen. `true`: Das Gebot ist eingehalten. (Was sonst zu einem vollständigen Beschluss gehört,
     ist nicht geprüft.) -/
 def gruendeGebot (tarif festgesetzt : Nat) (gruendeAngegeben : Bool) : Bool := festgesetzt == tarif || gruendeAngegeben

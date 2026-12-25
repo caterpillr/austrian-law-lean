@@ -9,7 +9,7 @@ import AustrianLawLean.KtnSSchG.Erloeschen
 # Fragen: Schiunterricht und Schischulbetrieb in Salzburg und Kärnten
 
 Beispielfragen an die Module `SbgSSchG.Befugnis`, `SbgSSchG.Betrieb`, `SbgSSchG.Erloeschen`, `KtnSSchG.Befugnis`,
-`KtnSSchG.Betrieb` und `KtnSSchG.Erloeschen`. Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine
+`KtnSSchG.Betrieb` und `KtnSSchG.Erloeschen`. Die Antworten gelten unter den in den Modulköpfen genannten Annahmen. Keine
 Rechtsauskunft. Siehe README.
 -/
 
@@ -25,7 +25,7 @@ theorem frage_kaernten_spende : bewilligungNoetig ⟨2026, 12, 25⟩ .geldOderSa
   decide
 
 open AustrianLawLean.KtnSSchG.Befugnis in
-/-- **Frage:** Er bekommt nur seine Liftkarte ersetzt, die nicht die Unterweisung abgilt. Ist das auch Entgelt?
+/-- **Frage:** In Kärnten bekommt mein Freund nur seine Liftkarte ersetzt, die nicht die Unterweisung abgilt. Ist das auch Entgelt?
     **Antwort:** Nein, der Ersatz tatsächlicher Aufwendungen gilt nicht als Entgelt; dann ist keine Bewilligung nötig
     (§ 1 Abs 1b K-SSchG). -/
 theorem frage_kaernten_auslagen : bewilligungNoetig ⟨2026, 12, 25⟩ (.aufwandsersatz false) .keine = some false := by
@@ -70,7 +70,7 @@ theorem frage_salzburg_gruppe :
 open AustrianLawLean.SbgSSchG.Erloeschen in
 /-- **Frage:** Jemand hat in Salzburg um die Schischulbewilligung angesucht und nach drei Monaten noch keinen Bescheid. Gilt
     die Bewilligung am nächsten Tag als erteilt?
-    **Antwort:** Ja, wenn der Antrag am 1. September 2026 eingelangt ist und am 2. Dezember 2026 kein Bescheid erlassen ist
+    **Antwort:** Ja, wenn ein vollständiger Antrag am 1. September 2026 eingelangt ist und am 2. Dezember 2026 kein Bescheid erlassen ist
     (§ 9 Abs 2a SSchG). -/
 theorem frage_salzburg_fiktion :
     giltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ true = some AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by

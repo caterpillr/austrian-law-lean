@@ -167,8 +167,8 @@ Art. XVII § 17 BGBl. I Nr. 111/2007: ‚§§ 3 Abs. 1, 4, 8 Abs. 1, 9, 12 bis 1
 * Die Wertungen des § 5 Abs 1 (ungewöhnlicher Umfang usw.) und des § 6 (besondere Härte) entscheidet das Modell nicht; es
   liefert nur den Rahmen, in dem das Gericht festsetzt. § 6 Abs 2 und § 11 GKG stehen in `GKTG/Zahlung.lean`.
 * §§ 8 bis 10, § 12 Abs 3, § 19 Satz 2, § 20 und § 25 stehen in `GKTG/Sonderfaelle.lean`. § 22 Abs 2 Satz 2 (Wert der zu
-  sichernden Verlassenschaft): Der Aufrufer gibt diesen Wert als Bemessungsgrundlage ein. Die §§ 23, 24 und 26 außer der
-  Rundung sind nicht modelliert.
+  sichernden Verlassenschaft): Der Aufrufer gibt diesen Wert als Bemessungsgrundlage ein. Die §§ 23, 26 und § 24 Abs 1
+  und 2 (außer der Rundung) sind nicht modelliert.
 * Die Bewertung des Hofs selbst (ob die Tätigkeit „hauptsächlich“ solche Liegenschaften betrifft): Eingabe *hof*. Bei einem
   Hof rechnet das Modell die Hundertsätze der §§ 17, 18 und 22, die Grenze des § 19 und die Kürzung des § 14 Abs 3 mit der
   Gebühr nach § 13 Abs 2 und die der §§ 15, 16 und 21 mit der nach § 14 Abs 2 (**Lesart**: „der sich nach § 13 ergebenden

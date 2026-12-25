@@ -23,8 +23,8 @@ modellierten Bestimmungen in der geltenden Fassung.
 
 ## Befunde
 
-* **Drei Pflichten des Abschnitts stehen nicht in der Strafliste (`sbg_nicht_in_z4`):** Die Aufsichtsquote (§ 12 Abs 3), die
-  Betriebspflicht der Schischulen (§ 13 Abs 2; bei Snowboardschulen kann § 15b greifen, der in Z 4 steht) und die jährliche Zeugnispflicht der Schulleiter (§ 15 Abs 4) sind in Z 4 nicht genannt. Für
+* **Einige Pflichten stehen nicht in der Strafliste (`sbg_nicht_in_z4`):** Die Aufsichtsquote (§ 12 Abs 3), die
+  Betriebspflicht der Schischulen (§ 13 Abs 2; bei Snowboardschulen kann § 15b greifen, der in Z 4 steht) und die jährliche Zeugnispflicht der Schulleiter (§ 15 Abs 4) sind in Z 4 nicht genannt, ebenso etwa der Antrag für eine Filiale (§ 10 Abs 5). Für
   Schibegleiter ist die Zeugnispflicht (§ 26 Abs 3) dagegen genannt. Ob ein anderer Tatbestand greift, ist damit nicht gesagt;
   ein wiederholter Verstoß kann zur Entziehung führen (§ 15 Abs 3 lit g, `SbgSSchG.Erloeschen.entziehen`).
 

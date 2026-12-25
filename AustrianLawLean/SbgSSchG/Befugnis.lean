@@ -37,6 +37,7 @@ nicht übertragen.
 
 ## Nicht modelliert
 
+* Behördliche Untersagungen (§ 21 Abs 4, § 33 Abs 2) in `befugnis`.
 * Schi- und Snowboardbegleiter (§§ 4, 4a, 22 bis 26b) und damit der zweite Teil des § 6 Abs 2.
 * § 3 Abs 3: weitere jährliche Anzeigen (nur relevante Änderungen) und die Beilagen; `anzeigeRechtzeitig` betrifft die erstmalige.
 * § 3 Abs 4 (§§ 13 Abs 3 und 4, 14 gelten sinngemäß, siehe `SbgSSchG.Betrieb`), Abs 5 (Bergführer), die Nachweise zur Anzeige
@@ -98,7 +99,8 @@ inductive Ausnahme where
 /-- § 3 Abs 2: Sind die Voraussetzungen der gewählten Ausnahme erfüllt? Bei lit f: `personenkreis` (EU/EWR oder begünstigter
     Staat, Schischulen anderer Länder, ausländische Schischulen), `qualifikation` die Ausbildung nach Z 3 (Niveau des staatlich
     geprüften Schilehrers, bei Snowboard sinngemäß nach § 3a, oder Leitung durch einen solchen vor Ort). Die Anzeige nach
-    Abs 3 ist keine Voraussetzung der Ausnahme, sondern eine eigene Pflicht (`anzeigeErfuellt`). -/
+    Abs 3 ist keine Voraussetzung der Ausnahme, sondern eine eigene Pflicht (`anzeigeErfuellt`). Gilt für die Fassung ab
+    1. Dezember 2018; den Stichtag prüft `befugnis`, nicht diese Funktion. -/
 def ausnahmeErfuellt (tag : Datum) : Ausnahme → Wertung
   | .behoerdenauftrag => ja
   | .schulkurs mitglied keine befaehigt => ofBool (mitglied || (keine && befaehigt))
@@ -117,8 +119,9 @@ def anzeigeErfuellt : Ausnahme → Wertung
 
 /-- Womit jemand erwerbsmäßig unterrichtet. -/
 inductive Grundlage where
-  /-- Schischulbewilligung nach § 6. -/
-  | schischulbewilligung (snowboardBefugt : Bool)
+  /-- Schischulbewilligung nach § 6. `imUmfang`: Der Unterricht liegt im Umfang der Bewilligung (§ 8 Abs 4: auch beschränkt
+      auf Rennschilauf, besondere Schilaufarten, Kinder oder Personen mit Behinderung). -/
+  | schischulbewilligung (snowboardBefugt imUmfang : Bool)
   /-- Snowboardschulbewilligung nach § 15a. -/
   | snowboardschulbewilligung (schiBefugt : Bool)
   /-- Ausnahme nach § 3 Abs 2 (für Snowboard sinngemäß, § 3a Abs 4). -/
@@ -134,13 +137,14 @@ inductive Sportart where
   deriving DecidableEq, Repr
 
 /-- §§ 2, 3, 3a: Darf der Unterricht erteilt werden? `none`: Tag vor der modellierten Fassung. Nicht erwerbsmäßiger Unterricht
-    unterliegt dem Gesetz nicht (§ 1), daher `ja`. Die Snowboardschulbewilligung genügt nicht für Schiunterricht allein
-    (§ 15a Abs 1 verlangt dafür die Befugnis als Schilehrer; hier nicht geprüft, `offen`). -/
+    unterliegt dem Gesetz nicht (§ 1), daher `ja`. Die Snowboardschulbewilligung zählt für Schiunterricht nur, wenn der
+    Inhaber als Schilehrer befugt ist (§ 15a Abs 1; Eingabe `schiBefugt`). Behördliche Untersagungen (§ 21 Abs 4, § 33 Abs 2)
+    prüft diese Funktion nicht (`SbgSSchG.Betrieb.lehrkraft`). -/
 def befugnis (tag : Datum) (sport : Sportart) (entgelt vorteil : Bool) (g : Grundlage) : Option Wertung :=
   if Datum.lt tag inkraft then none
   else if !erwerbsmaessig entgelt vorteil then some ja
   else some <| match g with
-    | .schischulbewilligung sb => if sport = .snowboard then ofBool sb else ja
+    | .schischulbewilligung sb umfang => if sport = .snowboard then ofBool sb else ofBool umfang
     | .snowboardschulbewilligung schi => if sport = .snowboard then ja else ofBool schi
     | .ausnahme a => und (ausnahmeErfuellt tag a) (anzeigeErfuellt a)
     | .keine => nein
@@ -171,8 +175,9 @@ theorem sbg_anzeige_grenze :
 theorem sbg_erwerbsmaessig_beispiele :
     befugnis ⟨2026, 1, 1⟩ .schi false false .keine = some ja ∧
     befugnis ⟨2026, 1, 1⟩ .schi false true .keine = some nein ∧
-    befugnis ⟨2026, 1, 1⟩ .schi true false (.schischulbewilligung false) = some ja ∧
-    befugnis ⟨2026, 1, 1⟩ .snowboard true false (.schischulbewilligung false) = some nein ∧
+    befugnis ⟨2026, 1, 1⟩ .schi true false (.schischulbewilligung false true) = some ja ∧
+    befugnis ⟨2026, 1, 1⟩ .schi true false (.schischulbewilligung false false) = some nein ∧
+    befugnis ⟨2026, 1, 1⟩ .snowboard true false (.schischulbewilligung false true) = some nein ∧
     befugnis ⟨2026, 1, 1⟩ .snowboard true false (.snowboardschulbewilligung false) = some ja ∧
     befugnis ⟨2026, 1, 1⟩ .schi true false (.snowboardschulbewilligung false) = some nein ∧
     befugnis ⟨2026, 1, 1⟩ .schi true false (.snowboardschulbewilligung true) = some ja ∧

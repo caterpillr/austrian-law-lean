@@ -99,7 +99,8 @@ inductive Lehrerstand where
 
 /-- § 12 Abs 1 und 4: Darf die Person als Lehrkraft eingesetzt werden? `untersagt`: Verbot nach § 21 Abs 4 oder § 33 Abs 2.
     `keineVerfuegbar` und `geringfuegig` gelten für Personen in Ausbildung (‚vorübergehend und in geringfügigem Ausmaß‘).
-    Snowboard-Anwärter nur im Bereich markierter Pisten. `snowboardschule`: In ihr dürfen nur die Personen des § 12 Abs 1 Z 2
+    Snowboard-Anwärter nur im Bereich markierter Pisten; wer erst in Ausbildung ist, abseits davon mit dem Snowboard höchstens
+    `offen` (der Satz zur Ausbildung nennt die Piste nicht). `snowboardschule`: In ihr dürfen nur die Personen des § 12 Abs 1 Z 2
     unterrichten (§ 15b Abs 2); für Schiunterricht dort sagt das Gesetz nichts (`offen`). `none` vor dem 31. 12. 2013. -/
 def lehrkraft (tag : Datum) (sport : Sportart) (stand : Lehrerstand)
     (snowboardschule nahePiste untersagt keineVerfuegbar : Bool)
@@ -109,10 +110,18 @@ def lehrkraft (tag : Datum) (sport : Sportart) (stand : Lehrerstand)
   else if snowboardschule && sport = .schi then some offen
   else if snowboardschule && stand = .inAusbildung then some nein
   else some <| match stand with
-    | .inAusbildung => und (ofBool keineVerfuegbar) geringfuegig
+    -- Abseits markierter Pisten darf schon der geprüfte Snowboard-Anwärter nicht: für Auszubildende höchstens `offen`.
+    | .inAusbildung =>
+        if sport = .snowboard && !nahePiste then und (und (ofBool keineVerfuegbar) geringfuegig) offen
+        else und (ofBool keineVerfuegbar) geringfuegig
     | .landesschilehrerOderHoeher | .schiAnwaerter => ofBool (sport = .schi)
     | .snowboardlehrer => ofBool (sport = .snowboard)
     | .snowboardAnwaerter => ofBool (sport = .snowboard && nahePiste)
+
+/-- Abseits markierter Pisten ist der Snowboardunterricht einer Person in Ausbildung nie `ja`. -/
+theorem sbg_ausbildung_abseits_piste (k : Bool) (g : Wertung) :
+    lehrkraft ⟨2026, 1, 1⟩ .snowboard .inAusbildung false false false k g ≠ some ja := by
+  cases k <;> cases g <;> decide
 
 /-- § 12 Abs 3: Reicht die Zahl `qualifiziert` der Staatlich geprüften Schilehrer und Landesschilehrer bei `lehrkraefte`
     Lehrkräften? Bei weniger qualifizierten als volle Fünfzehnergruppen `nein`, ab der aufgerundeten Zahl `ja`, dazwischen

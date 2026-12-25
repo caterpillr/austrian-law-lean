@@ -95,7 +95,8 @@ theorem frage_hoechstgebuehr (b : Nat) : gebuehr13 .vo2023 b ≤ 3027520 := by
 open GKTG.Zahlung GKTG.Amtshandlungen in
 /-- **Frage:** Mein Kind ist Alleinerbe einer überschuldeten Verlassenschaft, und die Gebühr wäre eine besondere Härte. Muss es
     mindestens die Hälfte der Gebühr zahlen? **Antwort:** Nein. Für minderjährige und sonst schutzberechtigte Erben oder
-    Pflichtteilsberechtigte darf das Gericht nach § 11 Abs 1 Z 1 GKG auch ganz von der Zahlung absehen; § 24 Abs 3 GKTG lässt
+    Pflichtteilsberechtigte muss das Gericht dann nach § 11 Abs 1 Z 1 GKG weniger festsetzen oder von der Zahlung absehen, also
+    notfalls bis auf null; § 24 Abs 3 GKTG lässt
     das neben § 6 GKTG stehen. Vorausgesetzt ist, dass die schwere Belastung und die besondere Härte bejaht werden; wie viel das
     Gericht festsetzt, ist offen. -/
 theorem frage_kind_ueberschuldet :
@@ -103,21 +104,22 @@ theorem frage_kind_ueberschuldet :
 
 open GKTG.Zahlung in
 /-- **Frage:** Meine Schwester bekommt wegen besonderer Härte die Hälfte ihres Anteils erlassen. Zahle ich dann trotzdem die
-    ganze Gebühr? **Antwort:** Offen. § 6 Abs 2 Z 2 GKTG lässt die nicht Begünstigten „für die gesamte Gebühr“ haften. Als volle
-    tarifmäßige Gebühr gelesen, haften Sie bei einer Gebühr von 1 000 Euro für 1 000 Euro; als Summe der festgesetzten Beträge
-    gelesen, für 750 Euro (beides **Lesarten**, Anteile je die Hälfte). -/
+    ganze Gebühr? **Antwort:** Offen. § 6 Abs 2 Z 2 GKTG lässt die nicht Begünstigten „für die gesamte Gebühr“ haften. Ist damit die volle
+    Gebühr gemeint, haften Sie bei 1 000 Euro für 1 000 Euro; ist die Summe der festgesetzten Beträge gemeint, für 750 Euro
+    (bei zwei gleichen Anteilen). Der Gesetzestext lässt beides zu. -/
 theorem frage_haftung_geschwister :
     haftungUebrige 100000 (anteil 100000 1 2) 25000 = ⟨75000, 100000⟩ := by decide
 
-open GKTG.Sonderfaelle in
+open GKTG.Sonderfaelle GKTG.Tarif in
 /-- **Frage:** Der Notar hat die Verlassenschaft bearbeitet, aber eine Liegenschaft vergessen, und das war sein Fehler. Darf
     ihm die Nachtragsabhandlung mehr Gebühr bringen, als beim richtigen Vorgehen angefallen wäre? **Antwort:** Nein, jedenfalls
-    nach dem LG Eisenstadt (RES0000064, Landesgericht): Dem Erben dürfen daraus ‚betreffend den Gebührenanspruch des
-    Gerichtskommissärs‘ keine Mehrkosten entstehen. Barauslagen und Umsatzsteuer (§ 10) sind damit nicht beurteilt. Wie die
-    Mehrkosten zu messen sind, ist eine **Lesart** des Modells. -/
+    nach dem LG Eisenstadt (RES0000064, Landesgericht): Dem Erben dürfen daraus keine Mehrkosten entstehen. Verglichen wird mit
+    der Gebühr, die damals nach dem damaligen Tarif angefallen wäre; davon wird die schon bestimmte Gebühr abgezogen. So hat das
+    Gericht gerechnet, und zusätzliche Barauslagen hat es nicht zugesprochen. -/
 theorem frage_vergessene_liegenschaft (alt neu : Nat) :
-    GKTG.Tarif.gebuehr13 .vo2023 alt + nachtragVerschuldet .vo2023 alt neu ≤ GKTG.Tarif.gebuehr13 .vo2023 (alt + neu) :=
-  (verschuldeter_nachtrag_deckelt .vo2023 alt neu).1
+    gebuehr13 .vo2010 alt + nachtragVerschuldet .vo2010 .vo2023 alt neu (gebuehr13 .vo2010 alt) ≤
+      gebuehr13 .vo2010 (alt + neu) :=
+  (verschuldeter_nachtrag_deckelt .vo2010 .vo2023 alt neu _ (gebuehr13_monoton .vo2010 (by omega))).1
 
 open GKTG.Sonderfaelle in
 /-- **Frage:** Der Notar ist mit dem Inventar nicht fertig geworden, ohne Verschulden. Bekommt er dann nichts? **Antwort:** Nein.
@@ -128,10 +130,12 @@ theorem frage_unvollendet :
 
 open GKTG.Sonderfaelle in
 /-- **Frage:** Der Gerichtskommissär hat die Liegenschaften von anderen Notaren im Rechtshilfeweg schätzen lassen, ihre Werte
-    machen genau ein Drittel der Masse aus. Wird seine Gebühr gekürzt? **Antwort:** Nein. § 20 GKTG kürzt erst bei „mehr als ein
-    Drittel“ (Tätigkeit seit 2008). -/
+    machen genau ein Drittel der Masse aus. Wird seine Gebühr gekürzt? **Antwort:** Nach § 20 GKTG nicht, der erst bei „mehr als
+    ein Drittel“ kürzt. Dann gilt aber § 19: Alle beteiligten Notare zusammen bekommen (ohne Erhöhung nach § 5) höchstens die
+    Gebühr für das ganze Verfahren. Wem davon wie viel abgezogen wird, sagt das Gesetz nicht (Tätigkeit seit 2008). -/
 theorem frage_rechtshilfe_drittel :
-    paragraph20 ⟨2026, 3, 2⟩ 397420 30000000 10000000 60000 = some 397420 := by decide
+    paragraph20 ⟨2026, 3, 2⟩ 397420 30000000 10000000 60000 = some 397420 ∧
+    mehrereKommissaere ⟨2026, 3, 2⟩ false false [397420, 60000] 397420 = some 397420 := genau_drittel_deckelt
 
 open GKTG.Sonderfaelle in
 /-- **Frage:** Eine Amtshandlung wurde am 31. März 1971 beendet, die Gebühr war damals noch nicht bestimmt. Gilt dafür schon das

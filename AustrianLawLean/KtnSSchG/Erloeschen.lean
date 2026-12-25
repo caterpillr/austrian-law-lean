@@ -52,7 +52,7 @@ def inkraft2022 : Datum := ⟨2022, 8, 9⟩
 
 /-- Die Gründe des § 13 Abs 1 lit a bis f. -/
 structure Gruende where
-  /-- lit a: persönliche oder sachliche Voraussetzung fehlt. -/
+  /-- lit a: persönliche oder sachliche Voraussetzung fehlt (ohne den Eignungsverlust, bei dem nach Abs 2 abzusehen ist). -/
   voraussetzungFehlt : Wertung
   /-- lit a: kein Geschäftsführer oder Leiter entgegen § 7 Abs 4 bestellt. -/
   keinNachfolger : Bool
@@ -107,7 +107,8 @@ def verzichtWirksam (einlangen : Datum) (genannt : Option Datum) : Option Datum 
     | none => einlangen
     | some d => if Datum.lt d einlangen then einlangen else d
 
-/-- § 7 Abs 5: Mit dem Tod erlischt die Bewilligung. `none` vor dem 9. 8. 2022. -/
+/-- § 7 Abs 5: Mit dem Tod einer natürlichen Person als Inhaber erlischt die Bewilligung (juristische Personen, Abs 6, sind
+    nicht erfasst). Ausgewiesen: keine Rechnung. `none` vor dem 9. 8. 2022. -/
 def todErlischt (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft2022 then none else some true
 
