@@ -83,14 +83,14 @@ der erst durch die Verlängerung in den Zeitraum fällt. Ob ein Feiertag am Sams
   Art II Abs 3: dann gilt das Gesetz von 1975); geprüft wird nur der Tag des Einleitungsantrags.
 * Die abweichende Entscheidung des Verfassungsgerichtshofs nach § 17 und ihre Folgen für den Kostenbeitrag.
 * Die Überschreitung der Abstandsgrenze bei Katastrophe oder Notstand (§ 8 Abs 5) und die Neufestsetzung des Zeitraums.
-* Die Zulassungsvoraussetzungen der Anmeldung (§ 3 Abs 2, 3 und 5; § 4 Abs 2 und 3): sie sind im Modell keine Eingabe; die Zählung nach § 6 Abs 5 (eine Unterstützungserklärung je Person) und die Unterstützungserklärungen aus der Zeit vor 2025 (§ 22 Abs 4) ebenso.
+* Die Zulassung der Anmeldung und die Unterstützungserklärung (§§ 3, 4, 6) stehen in `KtnVbegG.Anmeldung`.
 * Die Entscheidungsfristen des § 4 Abs 1 (zwei Wochen) und des § 7 Abs 1 (ein Monat): das Gesetz sagt nicht, wie sie zu rechnen sind
   (kein eigener Fristlauf wie in § 20 Salzburg). Ohne Rahmen gibt es kein Fristende.
-* Das Quorum des Art 31 Abs 2 K-LVG und die Entscheidung der Landeswahlbehörde nach § 15 Abs 2 (`Landesverfassung.Volksrechte`).
-* Die Eintragung selbst (§§ 10 bis 13: Eintragungsrecht, Orte, Online-Verfahren) und die Ermittlung des Ergebnisses (§§ 14 bis 17).
-* Die Löschungsfristen des § 4 Abs 7 und § 6 Abs 3 (31. Dezember des Jahres, das auf das Jahr der Anmeldung folgt) und die Übergangsbestimmungen des § 22
-  Abs 4 sowie Anlage 7 (Art II LGBl. Nr. 60/2023) zu Anträgen vor dem 1. Juli 2025 (als Geltungsgrenze genutzt wird nur § 22 Abs 3).
-* Die Anlagen (Muster) und die Kosten nach § 19.
+* Die Eintragung (§§ 10 bis 12) steht in `KtnVbegG.Eintragung`, das Ergebnis und die Kosten (§§ 15, 19, 22 Abs 4) in `KtnVbegG.Ergebnis`;
+  die Vertrauensperson (§ 16), die Behandlung im Landtag (§ 17) und die sinngemäße LTWO (§ 13) sind nicht gerechnet.
+* Die Löschungsfrist des § 6 Abs 3 (31. Dezember des Folgejahres der Anmeldung) und die Übergangsbestimmungen der Anlage 7 (Art II LGBl. Nr. 60/2023)
+  zu Anträgen vor dem 1. Juli 2025 (als Geltungsgrenze genutzt wird nur § 22 Abs 3).
+* Die Anlagen (Muster).
 
 Keine Rechtsauskunft. Siehe README.
 -/
