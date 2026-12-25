@@ -36,7 +36,7 @@ Kein Rechtssatz des VwGH zu §§ 25, 27 K-FG gefunden (RIS-Abfragen am 17. 12. 2
 
 * **Unter 10 keine Karte (`kartePruefungLitAB_unter_zehn`):** Ein Kind unter 10 Jahren bekommt nach § 27 lit a keine
   Jahresfischerkarte, auch mit Zustimmung der Eltern. Eine Fischergastkarte darf nach § 30 Abs 1 ebenfalls nur
-  weitergegeben werden, wenn kein Verweigerungsgrund nach § 27 lit a oder lit b vorliegt (die Gastkarte ist nicht modelliert).
+  weitergegeben werden, wenn kein Verweigerungsgrund nach § 27 lit a oder lit b vorliegt (`KtnFischG.gastWeitergabeW`).
 * **Zehn bis dreizehn nur mit Zustimmung (`kartePruefungLitAB_zehn_bis_13_ohne_zustimmung`, `kartePruefungLitAB_zehn_bis_13_mit_zustimmung`):**
   § 27 lit b verweigert nur den Antrag *ohne* Zustimmung; mit Zustimmung greift die Verweigerung nicht. Das Modell
   prüft nur die Altersgrenze und die Zustimmung; die übrigen Voraussetzungen der Ausstellung (§ 26) sind nicht geprüft.
@@ -48,7 +48,8 @@ Kein Rechtssatz des VwGH zu §§ 25, 27 K-FG gefunden (RIS-Abfragen am 17. 12. 2
   Abs 3 (Mitführen) und Schonzeiten. Unter 7 und ab 14 bildet die Funktion keine
   dieser Ausnahmen ab und gibt `none` zurück (`aufsichtAbs2Abs2aErfuellt_unter_sieben`, `aufsichtAbs2Abs2aErfuellt_ab_vierzehn`). Dort gilt § 25 Abs 1 (gültige
   Jahresfischerkarte oder Fischergastkarte); unter 10 schließen § 27 lit a und § 30 Abs 1 beide Karten aus. Die Begleitung
-  von Personen mit Behinderung ohne Karte (§ 25 Abs 2b) ist nicht modelliert; für sie kann `some false` zu streng sein.
+  von Personen mit Behinderung ohne Karte (§ 25 Abs 2b, `KtnFischG.behinderungAusnahme`) prüft diese Funktion nicht; für sie kann
+`some false` zu streng sein.
 
 **Lesart („vollendet“):** Die Untergrenzen von § 25 Abs 2 und 2a und § 27 lit a („vollendet“, „noch nicht vollendet“) sind
 Untergrenzen für den Erwerb eines Rechts: Das Lebensjahr gilt am Geburtstag (§ 903 Satz 1 ABGB, `Grundlagen/Lebensalter.lean`). Die
@@ -69,8 +70,8 @@ Stichtag vor der Geburt ist `litABVerweigernW` `offen`.
 
 ## Nicht modelliert
 
-* § 25 Abs 2b (Fischen in Begleitung bei Behinderung ohne Karte), § 25 Abs 3 (Mitführen der Karte), § 26 Abs 3 bis 9
-  (Verlässlichkeit, fachliche Eignung, Zuständigkeit, Abgabe), § 27 ab lit c, § 30 (Gastkarte) und Schonzeiten (§ 34).
+* § 25 Abs 3 (Mitführen der Karte), § 27 ab lit c und Schonzeiten (§ 34). § 25 Abs 2b, § 26 Abs 3 und 5, §§ 29 bis 32 und 63
+  stehen in `KtnFischG/Eignung.lean`.
 -/
 
 -- Modultabelle: K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefungLitAB`, `aufsichtAbs2Abs2aErfuellt`

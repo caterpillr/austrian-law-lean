@@ -52,7 +52,10 @@ Zur früheren Kundmachung (LGBl Nr 61/1956; das heutige Gesetz LGBl 18/1998 ist 
 
 ## Nicht modelliert
 
-§ 1 bis § 3 (die Ausnahme vom Begriff der Neuaufstellung in § 3 Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen; § 2 lässt andere Abstandsvorschriften unberührt), § 4 Abs 4 (Abrücken nach Verlegung eines Verkehrsweges), § 5 bis § 11, § 13 Abs 1 (Zustimmung des Grundbesitzers), § 14, § 15, § 16 Abs 3 und 4 (Trachtschutz im Umkreis von 3 km), § 17 bis § 26.
+§ 1 bis § 3 (die Ausnahme vom Begriff der Neuaufstellung in § 3 Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen; § 2 lässt
+andere Abstandsvorschriften unberührt), § 4 Abs 4 (Abrücken nach Verlegung eines Verkehrsweges), § 5 bis § 10, § 13 Abs 1
+(Zustimmung des Grundbesitzers), § 17, § 18, § 25 bis § 26. Meldung, Untersagung, Trachtschutz, Belegstellen, Pflanzenschutz
+und Strafen stehen in `StmkBZG.Wanderung`, `StmkBZG.Zucht` und `StmkBZG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
