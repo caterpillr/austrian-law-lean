@@ -2068,6 +2068,14 @@
       "dateien": [
         "AustrianLawLean/WrJagdG/Wildschaden.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Stmk §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean"
+      ]
     }
   ]
 }

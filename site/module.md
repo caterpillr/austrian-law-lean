@@ -2436,6 +2436,9 @@
 | [`KtnBSFG/Bergfuehrer.lean`](AustrianLawLean/KtnBSFG/Bergfuehrer.lean) | § 4 Abs 2, § 5 Abs 2, 3, § 8 Abs 3 Kärntner Berg- und Schiführergesetz | `verlaesslichkeit_beschraenkt_offen`, `gewinnsucht_mit_beschraenkt_nein`, `gewinnsucht_allgemein`, `sprache_allgemein`, `genehmigung_ja_nur_wenn` |
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_gdw`, `niemand_da_gemeinde` |
 | [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
+| [`KtnBStG/Grab.lean`](AustrianLawLean/KtnBStG/Grab.lean) | §§ 8, 20, 24, 25, 26, 26a, 27a K-BStG (Kärnten) | `dauer_grenzen`, `sonderanlage_nie_versagen`, `gemeinschaftsgrab_grenze_ktn` |
+| [`KtnBStG/Strafen.lean`](AustrianLawLean/KtnBStG/Strafen.lean) | § 29 K-BStG (Kärnten) | `vermischen_nicht_im_katalog`, `subsidiaer_nie_uebertretung` |
+| [`KtnBStG/Totenbeschau.lean`](AustrianLawLean/KtnBStG/Totenbeschau.lean) | §§ 2, 3, 6, 8, 10, 14 Abs 6, 15, 16, 23a K-BStG (Kärnten) | `verdacht_nur_notfall`, `litD_in_litB`, `ein_nein_genuegt` |
 | [`KtnBuG/Ausschank.lean`](AustrianLawLean/KtnBuG/Ausschank.lean) | §§ 2, 3, 5 K-BuG | `tage_grenzen`, `ohne_bescheid_beginn_braucht_vier_wochen` |
 | [`KtnBuG/Betrieb.lean`](AustrianLawLean/KtnBuG/Betrieb.lean) | §§ 1 bis 6 K-BuG | `aenderung_nach_zwei_wochen`, `zukauf_grenze` |
 | [`KtnCPG/Betrieb.lean`](AustrianLawLean/KtnCPG/Betrieb.lean) | §§ 1 Abs 5 und 6, 5a, 12 bis 14 K-CPG, VwGH 93/06/0228 | `abstellplatz_grenze`, `pflichten_ktncpg`, `platzordnung_mindestinhalt_gdw`, `intervall_faelle`, `sperre_bei_gefahr` |
@@ -3312,6 +3315,9 @@
 | [`StmkJagdG/Wildschaden.lean`](AustrianLawLean/StmkJagdG/Wildschaden.lean) | §§ 63, 64, 71, 72 Steiermärkisches Jagdgesetz 1986 | `ausschluss_nach_jagdgesetz` (ausgewiesen) |
 | [`StmkLBG/Angehoerige.lean`](AustrianLawLean/StmkLBG/Angehoerige.lean) | § 17 Abs 1 StLBG (Steiermark) | `ehegatte_vor_kindern`, `eltern_nur_ohne_vorrang`, `keiner_da_erdbestattung` |
 | [`StmkLBG/Fristen.lean`](AustrianLawLean/StmkLBG/Fristen.lean) | § 23 StLBG (Steiermark), §§ 902, 903 ABGB | `rechtzeitig_plusTage`, `sonntag_offen`, `erlaubt_fruehere_bestattung`, `ohne_schein_nie` |
+| [`StmkLBG/Grab.lean`](AustrianLawLean/StmkLBG/Grab.lean) | §§ 16, 21, 24, 29, 30, 32, 33, 35, 38, 41 StLBG (Steiermark) | `pruefintervall_verlaengert`, `halle_seit_2026_keine_fiktion`, `erddeckung_grenzen` |
+| [`StmkLBG/Strafen.lean`](AustrianLawLean/StmkLBG/Strafen.lean) | § 43 StLBG (Steiermark), § 22 VStG | `ausserhalb_ohne_bewilligung_offen`, `frist_nicht_im_katalog`, `subsidiaer` |
+| [`StmkLBG/Totenbeschau.lean`](AustrianLawLean/StmkLBG/Totenbeschau.lean) | §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung`, `kind_ohne_ausschluss`, `verdacht_nur_notfall_stmk` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
 | [`StmkOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/StmkOeffnV/Offenhaltezeiten.lean) | §§ 1 bis 7 und 9 Steiermärkische Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `stmk_verordnung_nie_nein` |
