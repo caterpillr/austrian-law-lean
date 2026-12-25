@@ -2407,7 +2407,7 @@
 | [`KtnMSchG/Schulgeld.lean`](AustrianLawLean/KtnMSchG/Schulgeld.lean) | § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung |
 | [`KtnOBG/Bewilligung.lean`](AustrianLawLean/KtnOBG/Bewilligung.lean) | §§ 3, 4, 6, 7, 7a, 9 Kärntner Ortsbildpflegegesetz 1990 | `bewilligung_hoechstens_fuenf_jahre` |
 | [`KtnOBG/Strafen.lean`](AustrianLawLean/KtnOBG/Strafen.lean) | § 15 Kärntner Ortsbildpflegegesetz 1990 | `spaeteres_ende_ohne_wirkung`, `ohne_ende_nie_verjaehrt`, `KtnOBG.Strafen.fahrzeugAbfall` |
-| [`KtnOBG/Verfahren.lean`](AustrianLawLean/KtnOBG/Verfahren.lean) | §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall` |
+| [`KtnOBG/Verfahren.lean`](AustrianLawLean/KtnOBG/Verfahren.lean) | §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall`, `fruehjahr_2020_nie_verspaetet` |
 | [`KtnPFG/Foerderung.lean`](AustrianLawLean/KtnPFG/Foerderung.lean) | §§ 3, 4 K-PFG: Jahresbetrag vor Kürzung, Frist für den Rechenschaftsbericht | `ktnJahresbetrag_nie_sinkend`, `ktnBericht_grenze` |
 | [`KtnPFG/Raten.lean`](AustrianLawLean/KtnPFG/Raten.lean) | §§ 2, 3, 4 K-PFG: Antrag neu vertretener Parteien, Ruhen, Kürzung, Wahljahr, Prüfer | `ktnKuerzung_haelt_rahmen`, `ktnRate_am_wahltag` |
 | [`KtnPFG/Wahlwerbung.lean`](AustrianLawLean/KtnPFG/Wahlwerbung.lean) | § 5 K-PFG: Höchstsumme samt Valorisierung, Wahlwerbung einzelner Wahlwerber, Bericht, Verlust des Antragsrechts | `ktnPersonenwerbung_deckel`, `ktnUeberschreitung_nur_vfgh` |
@@ -3504,7 +3504,7 @@
 | [`TirMSchG/Schulgeld.lean`](AustrianLawLean/TirMSchG/Schulgeld.lean) | § 9 TMG (Schulgeld, Aufteilung der Einnahmen), Rechtsprechung: keine Treffer | `anteil_le_einnahme` |
 | [`TirOBG/Bewilligung.lean`](AustrianLawLean/TirOBG/Bewilligung.lean) | §§ 4, 5, 6, 17, 19, 23, 45 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `nie_neben_baubewilligung`, `zone_nimmt_nichts_weg` |
 | [`TirOBG/Strafen.lean`](AustrianLawLean/TirOBG/Strafen.lean) | § 43 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `bewilligung_heisst_strafbar`, `bauverfahren_nicht_strafbar` |
-| [`TirOBG/Verfahren.lean`](AustrianLawLean/TirOBG/Verfahren.lean) | §§ 5, 7, 19, 21, 22, 23a, 24, 25 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `keine_fiktion_ueber_11kw`, `denkmal_ohne_bewilligung` |
+| [`TirOBG/Verfahren.lean`](AustrianLawLean/TirOBG/Verfahren.lean) | §§ 5, 7, 19, 21, 22, 23a, 24, 25 Tiroler Stadt- und Ortsbildschutzgesetz 2021, §§ 52a, 52b Tiroler Bauordnung 2022 | `keine_fiktion_ueber_11kw`, `denkmal_ohne_bewilligung` |
 | [`TirSG/Pflichten.lean`](AustrianLawLean/TirSG/Pflichten.lean) | §§ 3 bis 5, 7, 10, 11 Tir. Sammlungsgesetz (Ausnahmen, Zuständigkeit, Bewilligungsinhalt, Widerruf, Strafen, Altbewilligungen) | `tir_verfall_lit_a_ohne_erschwerung`, `tir_bescheid_ohne_entlohnung_ohne_lit_d` |
 | [`TirSG/Sammlung.lean`](AustrianLawLean/TirSG/Sammlung.lean) | §§ 2, 4, 6, 10 TirSG | `tir_aufsuchen_nein`, `tir_antrag_zwei_monate`, `tir_verspaetet_nie_zu_erteilen` |
 | [`TirStrG/Anrainer.lean`](AustrianLawLean/TirStrG/Anrainer.lean) | §§ 50, 51 Tiroler Straßengesetz (Ablagerungen und Bäume bis 5 m, Anzeige von Arbeiten zwei Wochen vorher, Untersagung) | `anzeige_zu_spaet`, `ohne_bewilligung_und_anzeige`, `ausserhalb_fuenf_meter` |

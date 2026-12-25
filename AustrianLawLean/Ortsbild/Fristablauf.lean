@@ -26,18 +26,18 @@ open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.AVG.Fristen (Tag)
 
 /-- Ist die Frist mit dem Ende `e` am Tag `heute` versäumt? `gehandeltAm`: Tag der Handlung, `none`: bis `heute` nicht gehandelt.
-`ja`: versäumt, `nein`: (noch) nicht, `offen`: hängt von der offenen Verschiebung ab, oder ein Datum liegt vor 2000 (dort zählt
-die Tageszählung nicht). -/
+`ja`: versäumt, `nein`: (noch) nicht, `offen`: hängt von der offenen Verschiebung ab, ein Datum liegt vor 2000 (dort zählt
+die Tageszählung nicht), oder die Handlung liegt nach `heute` (noch nicht geschehen: unklare Eingabe). -/
 def versaeumt (e : Ende) (gehandeltAm : Option Datum) (heute : Datum) : Wertung :=
-  if heute.jahr < 2000 ∨ gehandeltAm.any (fun u => decide (u.jahr < 2000)) then .offen else
+  if heute.jahr < 2000 ∨ gehandeltAm.any (fun u => decide (u.jahr < 2000 ∨ heute.toTag < u.toTag)) then .offen else
   match gehandeltAm with
   | some u => Wertung.nicht (e.rechtzeitig u.toTag)
   | none => if heute.toTag ≤ e.frueh then .nein else if e.spaet < heute.toTag then .ja else .offen
 
-/-- **Wer rechtzeitig handelt, versäumt nie:** Steht fest, dass die Handlung rechtzeitig war, ist die Antwort an jedem Tag `nein`. -/
+/-- **Wer rechtzeitig handelt, versäumt nie:** Steht fest, dass die Handlung rechtzeitig war, ist die Antwort an jedem Tag ab der Handlung `nein`. -/
 theorem rechtzeitig_nie_versaeumt (e : Ende) (u heute : Datum) (h : e.rechtzeitig u.toTag = .ja)
-    (hu : 2000 ≤ u.jahr) (hh : 2000 ≤ heute.jahr) : versaeumt e (some u) heute = .nein := by
-  have hc : ¬ (heute.jahr < 2000 ∨ (some u).any (fun u => decide (u.jahr < 2000)) = true) := by
+    (hu : 2000 ≤ u.jahr) (hh : 2000 ≤ heute.jahr) (hl : u.toTag ≤ heute.toTag) : versaeumt e (some u) heute = .nein := by
+  have hc : ¬ (heute.jahr < 2000 ∨ (some u).any (fun u => decide (u.jahr < 2000 ∨ heute.toTag < u.toTag)) = true) := by
     simp only [Option.any_some, decide_eq_true_eq]; omega
   unfold versaeumt
   rw [ite_eq_right hc]
@@ -63,10 +63,11 @@ example :
     versaeumt (.am (Datum.toTag ⟨2027, 2, 4⟩)) none ⟨2027, 2, 4⟩ = .nein ∧
     versaeumt (.am (Datum.toTag ⟨2027, 2, 4⟩)) none ⟨2027, 2, 5⟩ = .ja ∧
     versaeumt (.am (Datum.toTag ⟨2027, 2, 4⟩)) (some ⟨2027, 2, 4⟩) ⟨2027, 3, 1⟩ = .nein ∧
-    versaeumt (.offen (Datum.toTag ⟨2027, 2, 6⟩) (Datum.toTag ⟨2027, 2, 8⟩)) none ⟨2027, 2, 7⟩ = .offen := by decide +kernel
+    versaeumt (.offen (Datum.toTag ⟨2027, 2, 6⟩) (Datum.toTag ⟨2027, 2, 8⟩)) none ⟨2027, 2, 7⟩ = .offen ∧
+    versaeumt (.am (Datum.toTag ⟨2027, 2, 4⟩)) (some ⟨2027, 2, 4⟩) ⟨2027, 2, 3⟩ = .offen := by decide +kernel
 
 example : versaeumt (.am (Datum.toTag ⟨2027, 2, 4⟩)) (some ⟨2027, 2, 3⟩) ⟨2027, 6, 1⟩ = .nein :=
-  rechtzeitig_nie_versaeumt _ _ _ (by decide +kernel) (by decide) (by decide)
+  rechtzeitig_nie_versaeumt _ _ _ (by decide +kernel) (by decide) (by decide) (by decide +kernel)
 
 example : versaeumt (.am (Datum.toTag ⟨2027, 2, 4⟩)) none ⟨2027, 6, 1⟩ = .ja :=
   versaeumt_bleibt _ ⟨2027, 2, 5⟩ _ (by decide +kernel) (by decide) (by decide +kernel)

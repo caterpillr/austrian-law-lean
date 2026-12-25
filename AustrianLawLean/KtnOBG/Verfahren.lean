@@ -1,5 +1,7 @@
 import AustrianLawLean.KtnOBG.Bewilligung
 import AustrianLawLean.Ortsbild.Fristablauf
+import AustrianLawLean.Flurverfassung.Fristen
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Kärntner Ortsbildpflegegesetz 1990 (K-OBG): Verordnung, Erstreckung, Beseitigung und Kommission
@@ -50,8 +52,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 8 Abs 3: Aus einem Feststellungsbescheid nach Abs 2 folgt nach dem Wortlaut nicht, dass kein Auftrag ergehen kann; das Modell
   antwortet dann `offen`.
 
-**Annahme:** Die Fristen rechnen ohne die Fristunterbrechungen des Frühjahrs 2020 (COVID-19); für Zustellungen oder Anträge aus
-dieser Zeit ist das Ergebnis nicht verlässlich.
+**Frühjahr 2020** (COVID-19-Verwaltungsrechtliches Begleitgesetz, `NOR40222502`, `NOR40222503`): Berührt eine Frist die Zeit
+vom 22. März bis 30. April 2020, rechnet das Modell ein frühestes und ein spätestes Ende und antwortet dazwischen `offen`
+(**Lesart**, weil nicht feststeht, welche Regel die Frist trifft):
+* Erstreckungsantrag (§ 7 Abs 2): verfahrenseinleitender Antrag, § 2 Abs 1 Z 1 (nicht eingerechnet); die bewilligte Dauer ist
+  höchstens fünf Jahre (§ 7 Abs 1), ein früherer Beginn wird nicht angenommen.
+* Übernahme (§ 10 Abs 2): nach § 1 Abs 1 neu ab 1. Mai 2020, wenn die Frist in einem anhängigen Verfahren läuft.
+* Untersagungsfrist (§ 9 Abs 5 über § 5 Abs 2): § 2 Abs 1 Z 2 verlängert Entscheidungsfristen, § 1 Abs 1 lässt sie neu laufen.
 
 ## Geltungsbeginn
 
@@ -61,7 +68,15 @@ Funktionen mit Stichtag `none`; die früheren Fassungen der §§ 5 und 10 sind n
 
 ## Rechtsprechung
 
-Abgefragt am 25. 12. 2026 (`OrtsbildpflegeG Krnt 1990 §10` bei `Vwgh`, 10 Treffer; `§7`, 1; `§9`, 0).
+Abgefragt am 25. 12. 2026 (`OrtsbildpflegeG Krnt 1990 §10` bei `Vwgh`, 10 Treffer; `§7`, 1; `§9`, 0; `OrtsbildpflegeG Krnt
+1990` bei `Lvwg`, 11 Treffer: zu §§ 5, 9 und 10 das unten genannte Erkenntnis; die übrigen betreffen §§ 2, 4, 6, 11, 12a und 15
+und damit andere Module oder die Bauordnung, sie sind hier nicht eingeordnet).
+
+* LVwG Kärnten 11. 12. 2017, KLVwG-411/4/2017, ECLI:AT:LVWGKA:2017:KLVwG.411.4.2017: Wer Baumaterial auf einem Grundstück im
+  Ortsbereich lagert, um damit später zu bauen, legt einen Materiallagerplatz im Sinn des § 5 Abs 1 lit h an, auch nur
+  vorübergehend; ist die Anzeige durch die Ortsbildschutzverordnung verlangt und unterblieben, wird die Wiederherstellung nach
+  § 10 Abs 4 zu Recht aufgetragen. Die Eingabe `ablagerungsplatz` trägt diese Frage; ob eine Lagerung eine Anlage ist,
+  entscheidet der Aufrufer.
 
 * VwGH 23. 2. 1993, 92/05/0014, ECLI:AT:VWGH:1993:1992050014.X01: Für § 10 Abs 1 kommt es auf die Bewilligung bestehender
   Werbungen im Zeitpunkt des behördlichen Einschreitens an, nicht auf eine früher einmal bestandene. Das Modell führt darum eine abgelaufene Bewilligung als `Fund.ohneBewilligung`
@@ -76,11 +91,14 @@ Abgefragt am 25. 12. 2026 (`OrtsbildpflegeG Krnt 1990 §10` bei `Vwgh`, 10 Treff
 * **Ohne Hinweis auf den Verfall kein Verfall** (`ohne_hinweis_kein_verfall`).
 * **Der Antragsteller haftet für Abweichungen, auch wenn ein anderer sie gesetzt hat** (`abweichung_trifft_antragsteller`).
 * **Die Kommission kann mit einem Fehlenden nichts beschließen** (`nicht_alle_anwesend_kein_beschluss`).
+* **Ein Frühjahr 2020 macht Fristen nie zum sicheren ‚zu spät‘** (`fruehjahr_2020_nie_verspaetet`, Grenzfall).
 
 ## Nicht modelliert
 
 * § 5 Abs 1: welche Maßnahmen die Verordnung des Gemeinderats für anzeigepflichtig erklärt und in welchen Teilen des
   Ortsbereiches (Eingabe `verordnet`); § 5 Abs 3 nur als Eingabe in `KtnOBG.Bewilligung.darfAufstellen`.
+* § 9 Abs 2 und 3 im Anzeigeverfahren der Verordnung (vollständige Anzeige, Verbesserung) sind Voraussetzung: `eingang` ist der
+  Tag der vollständigen Anzeige.
 * § 8 Abs 2 (Form und Verfahren des Feststellungsbescheids) und Abs 4 (Verordnung über Gestaltung der Bezeichnungen).
 * § 10 Abs 2 Satz 1 und 3 nur als Kosten- und Haftungsaussage (`kostenpflichtig`, `entschaedigung`); die Höhe der Kosten.
 * § 11 (Bestellung der Kommissionsmitglieder, Sitzungsgeld), § 13 (Behörden), § 14 Abs 2 und 3 (Ausweis, Auskunftspflicht;
@@ -90,7 +108,7 @@ Abgefragt am 25. 12. 2026 (`OrtsbildpflegeG Krnt 1990 §10` bei `Vwgh`, 10 Treff
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall`
+-- Modultabelle: §§ 5, 7, 8, 9, 10, 12, 14 Kärntner Ortsbildpflegegesetz 1990 | `erstreckt_hoechstens_fuenf_jahre`, `ohne_hinweis_kein_verfall`, `fruehjahr_2020_nie_verspaetet`
 
 namespace AustrianLawLean.KtnOBG.Verfahren
 
@@ -161,6 +179,23 @@ theorem flaechenwidmung_nur_bei_lagerplatz (stichtag : Datum) (m : Massnahme) (s
   congr 1
   cases m <;> first | rfl | exact absurd rfl h
 
+/-- § 5 Abs 2 Satz 1 mit § 9 Abs 5: Darf am Tag `heute` mit der anzeigepflichtigen Maßnahme begonnen werden? Vier Wochen ab der
+vollständigen Anzeige (`eingang`); `untersagtAm`: Tag der Untersagung; `festgestelltAm`: Feststellung der Behörde, dass keine
+Untersagungsgründe entgegenstehen. Lag die Frist im Frühjahr 2020, ist ein Ja nach Fristablauf bis zum spätesten verlängerten
+Ende `offen`. `none`: nicht anzeigepflichtig nach § 5 Abs 1 oder Anzeige vor `geltungsbeginn`. -/
+def nachVerordnungDarfBeginnen (m : Massnahme) (verordnet : Bool) (eingang : Datum) (untersagtAm festgestelltAm : Option Datum)
+    (heute : Datum) : Option Wertung :=
+  if !(erfasst m && verordnet) then none else
+  geltend eingang <|
+    let ende := Datum.plusTage eingang 28
+    let w := Ortsbild.Anzeige.darfBeginnen ende true untersagtAm festgestelltAm heute
+    let spaet := GrundverkehrFrist.spaeter (GrundverkehrFrist.verlaengertEntscheidung eingang ende)
+      (Datum.plusTage ⟨2020, 5, 1⟩ 28)
+    if w == .ja && GrundverkehrFrist.beruehrt2020 eingang ende && decide (heute.toTag ≤ (Ortsbild.Anzeige.fristende spaet).spaet)
+        && !Ortsbild.Anzeige.freigegeben (festgestelltAm.filter (fun d => decide (d.toTag ≤ (Ortsbild.Anzeige.fristende ende).spaet))) heute then
+      .offen
+    else w
+
 /-! ## § 7 Abs 2 und 3: Erstreckung -/
 
 /-- Ergebnis eines Erstreckungsantrags. -/
@@ -172,13 +207,23 @@ inductive Erstreckung where
   | offen
   deriving DecidableEq, Repr
 
+/-- Rechtzeitig vor Ablauf (§ 7 Abs 2) mit dem Frühjahr 2020: Die Dauer begann höchstens fünf Jahre vor `ablauf` (§ 7 Abs 1).
+Berührt sie den 22. März bis 30. April 2020, gilt die Zeit nach § 2 Abs 1 Z 1 COVID-19-VwBG nicht mit (spätestes Ende), ohne
+dass feststeht, dass die Regel diese Frist trifft (**Lesart**): dazwischen `offen`. -/
+def rechtzeitig2020 (ablauf antragAm : Datum) : Wertung :=
+  let beginn : Datum := ⟨ablauf.jahr - 5, ablauf.monat, ablauf.tag⟩
+  GrundverkehrFrist.offenBis (rechtzeitigMitOderOhneVerschiebung ablauf antragAm)
+    (GrundverkehrFrist.beruehrt2020 beginn ablauf)
+    (GrundverkehrFrist.endeMitOderOhne (GrundverkehrFrist.verlaengertAntrag beginn ablauf)) antragAm
+
 /-- § 7 Abs 2 und 3: Antrag am Tag `antragAm`, die bewilligte Dauer endet am `ablauf`. Die Erstreckung darf nur versagt werden,
-wenn gestört oder verunstaltet oder abträglich; sonst ist für die begehrte Zeit, höchstens fünf Jahre, zu erstrecken. `none`: Antrag
-vor `geltungsbeginn`. -/
+wenn gestört oder verunstaltet oder abträglich; sonst ist für die begehrte Zeit, höchstens fünf Jahre, zu erstrecken. Lag die
+Dauer im Frühjahr 2020, ist ein sonst verspäteter Antrag bis zum spätesten verlängerten Ende `offen` (`rechtzeitig2020`).
+`none`: Antrag vor `geltungsbeginn`. -/
 def erstrecken (antragAm ablauf : Datum) (begehrtMonate : Nat) (stoert verunstaltet abtraeglich : Wertung) :
     Option Erstreckung :=
   geltend antragAm <|
-    match rechtzeitigMitOderOhneVerschiebung ablauf antragAm with
+    match rechtzeitig2020 ablauf antragAm with
     | .nein => .verspaetet
     | frist =>
       match Wertung.oder stoert (Wertung.oder verunstaltet abtraeglich), frist with
@@ -302,11 +347,14 @@ def entschaedigung (stichtag : Datum) (unvermeidbar : Wertung) : Option Wertung 
   geltend stichtag (match unvermeidbar with | .ja => .nein | _ => .offen)
 
 /-- § 10 Abs 2 Satz 2: Ist der entfernte Gegenstand am Tag `heute` zugunsten der Gemeinde verfallen? Aufforderung zugestellt am
-`zugestellt`, `mitHinweis`: mit Hinweis auf die Folgen des Verfalls; `uebernommenAm`: Tag der Übernahme. `none`: Zustellung vor
-`geltungsbeginn`. -/
+`zugestellt`, `mitHinweis`: mit Hinweis auf die Folgen des Verfalls; `uebernommenAm`: Tag der Übernahme. Berührt der Monat die
+Zeit vom 22. März bis 30. April 2020, liegt das Ende zwischen dem ungehemmten und dem ab 1. Mai 2020 neu gerechneten
+(§ 1 Abs 1 COVID-19-VwBG, **Lesart**): dazwischen `offen`. `none`: Zustellung vor `geltungsbeginn`. -/
 def verfallen (zugestellt : Datum) (mitHinweis : Bool) (uebernommenAm : Option Datum) (heute : Datum) : Option Wertung :=
   geltend zugestellt <|
-    if mitHinweis then versaeumt (endeAvgOderArt5 (Datum.plusMonate zugestellt 1)) uebernommenAm heute else .nein
+    if mitHinweis then
+      versaeumt (Flurverfassung.Fristen.mitCovid2020 zugestellt fun b => endeAvgOderArt5 (Datum.plusMonate b 1)) uebernommenAm heute
+    else .nein
 
 /-- **Ohne Hinweis kein Verfall,** gleich wie lang der Gegenstand liegen bleibt (§ 10 Abs 2 Satz 2). -/
 theorem ohne_hinweis_kein_verfall (z heute : Datum) (u : Option Datum) (h : ¬ z.toTag < geltungsbeginn.toTag) :
@@ -439,6 +487,42 @@ example : fundWerbung ⟨2027, 1, 4⟩ (some ⟨2025, 1, 4⟩) = fundWerbung ⟨
 
 example : wiederherstellungspflichtig ⟨2027, 1, 4⟩ .abweichung .nein = some .antragstellerOderNachfolger :=
   abweichung_trifft_antragsteller _ _ (by decide +kernel)
+
+/-- Frühjahr 2020: Ablauf am 1. April: ein Antrag am 20. April ist offen, am 30. Juni verspätet; Aufforderung zur Übernahme am
+20. März: am 2. Mai offen, am 3. Juni verfallen. -/
+theorem fruehjahr_2020_nie_verspaetet :
+    erstrecken ⟨2020, 4, 20⟩ ⟨2020, 4, 1⟩ 36 .nein .nein .nein = some .offen ∧
+    erstrecken ⟨2020, 6, 30⟩ ⟨2020, 4, 1⟩ 36 .nein .nein .nein = some .verspaetet ∧
+    verfallen ⟨2020, 3, 20⟩ true none ⟨2020, 5, 2⟩ = some .offen ∧
+    verfallen ⟨2020, 3, 20⟩ true none ⟨2020, 6, 3⟩ = some .ja ∧
+    erstrecken ⟨2027, 1, 12⟩ ⟨2027, 1, 9⟩ 36 .nein .nein .nein = some .verspaetet := by decide +kernel
+
+/-- Untersagungsfrist der anzeigepflichtigen Maßnahme: Anzeige am Montag, 4. Jänner 2027, Frist bis 1. Februar; im März 2020
+bleibt ein Ja nach Fristablauf offen. -/
+example : nachVerordnungDarfBeginnen .anstrich true ⟨2027, 1, 4⟩ none none ⟨2027, 2, 1⟩ = some .nein ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2027, 1, 4⟩ none none ⟨2027, 2, 2⟩ = some .ja ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2027, 1, 4⟩ (some ⟨2027, 1, 18⟩) none ⟨2027, 3, 1⟩ = some .nein ∧
+    nachVerordnungDarfBeginnen .anstrich false ⟨2027, 1, 4⟩ none none ⟨2027, 2, 2⟩ = none ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none none ⟨2020, 4, 20⟩ = some .offen ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none none ⟨2020, 7, 1⟩ = some .ja ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none (some ⟨2020, 3, 20⟩) ⟨2020, 4, 20⟩ = some .ja := by
+  decide +kernel
+
+/-- Die Ränder des Frühjahrs 2020: Die Untersagungsfrist zur Anzeige vom 10. März bleibt bis 29. Mai 2020 offen, die zur
+Anzeige vom 28. April bis 23. Juni; eine Feststellung am letzten Tag der Frist (7. April) macht die Antwort sicher. Eine Frist
+zur Untersagung wird durch eine verspätete Feststellung nach Ablauf nicht zum Ja. -/
+example : nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none none ⟨2020, 5, 29⟩ = some .offen ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none none ⟨2020, 5, 30⟩ = some .ja ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 4, 28⟩ none none ⟨2020, 6, 23⟩ = some .offen ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 4, 28⟩ none none ⟨2020, 6, 24⟩ = some .ja ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2020, 3, 10⟩ none (some ⟨2020, 4, 7⟩) ⟨2020, 4, 20⟩ = some .ja ∧
+    nachVerordnungDarfBeginnen .anstrich true ⟨2027, 1, 4⟩ (some ⟨2027, 1, 18⟩) (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩
+      = some .nein := by decide +kernel
+
+/-- Die Dauer begann höchstens fünf Jahre vor dem Ende: Ein Ende am 1. April 2025 berührt das Frühjahr 2020 noch (bis 30. April
+offen), eines am 2. Mai 2025 nicht mehr. -/
+example : erstrecken ⟨2025, 4, 30⟩ ⟨2025, 4, 1⟩ 12 .nein .nein .nein = some .offen ∧
+    erstrecken ⟨2025, 6, 2⟩ ⟨2025, 5, 2⟩ 12 .nein .nein .nein = some .verspaetet := by decide +kernel
 
 /-- § 12 und § 14. -/
 example : let t : Datum := ⟨2027, 1, 4⟩

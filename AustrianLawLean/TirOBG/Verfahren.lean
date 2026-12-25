@@ -7,13 +7,19 @@ import AustrianLawLean.Ortsbild.Fristablauf
 
 Fassung: RIS, Landesrecht Tirol, Gesetzesnummer 20000845, abgerufen am 25. Dezember 2026. § 5 (`LTI40055122`), § 7
 (`LTI40051494`), § 19 (`LTI40055124`), § 21 (`LTI40055125`), § 22 (`LTI40051497`), § 23a (`LTI40055127`), § 24
-(`LTI40049833`), § 25 (`LTI40045077`).
+(`LTI40049833`), § 25 (`LTI40045077`). Tiroler Bauordnung 2022 (TBO 2022, Gesetzesnummer 20000911): § 52a (`LTI40055080`),
+§ 52b (`LTI40053254`), § 52c (`LTI40053250`).
 
 Zitate:
 * **§ 5 Abs 3:** „Die Behörde hat über Vorhaben zur Anbringung von Solarenergieanlagen mit einer Engpassleistung von maximal
   11 kW spätestens innerhalb von einem Monat nach dem Einlangen des vollständigen Bauansuchens zu entscheiden. Ergeht innerhalb
   dieser Frist keine Entscheidung der Behörde, so gilt die Genehmigung als erteilt, sofern die Kapazität der Solarenergieanlage
   die bestehende Kapazität des Anschlusses an das Verteilernetz nicht übersteigt.“
+* **§ 5 Abs 4:** „§ 52a Abs. 2 und 6 und § 52b Abs. 1 Tiroler Bauordnung 2022 sowie § 9a des Tiroler Elektrizitätsgesetzes 2012, LGBL. Nr. 134/2011, in der jeweils geltenden Fassung, sind sinngemäß anzuwenden.“
+* **§ 52a Abs 2 TBO 2022:** „Die Behörde hat innerhalb von 45 Tagen nach Einlangen eines Ansuchens oder einer Anzeige nach Abs. 1 lit. b bis e dem Antragsteller entweder mitzuteilen, dass das Ansuchen im Hinblick auf § 29 oder die Anzeige im Hinblick auf § 30 vollständig ist, oder ihm nach § 13 Abs. 3 AVG den Auftrag zu erteilen, das Ansuchen oder die Anzeige zu verbessern. Im Fall eines Auftrages nach § 13 Abs. 3 AVG hat die Behörde dem Antragsteller längstens innerhalb von vier Wochen nach Erfüllung dieses Verbesserungsauftrages mitzuteilen, dass das Ansuchen im Hinblick auf § 29 oder die Anzeige im Hinblick auf § 30 vollständig ist. Mit Zustellung der Mitteilung über die Vollständigkeit des Ansuchens beginnen die in den Abs. 4 und 5 genannten Entscheidungsfristen zu laufen. Lässt die Behörde die im ersten bzw. im zweiten Satz genannte Frist ohne entsprechende Mitteilung oder Aufforderung verstreichen, so beginnen die Entscheidungsfristen in den Abs. 4 und 5 mit Ablauf dieser Frist zu laufen.“
+* **§ 52a Abs 6 TBO 2022:** „sind die Dauer der erforderlichen behördlichen Etappen für umfassende Modernisierungen des Netzes, die notwendig sind, um die Netzstabilität, -zuverlässigkeit und -sicherheit sicherzustellen sowie die Dauer von Verfahrens nach § 9a Abs. 5 des Tiroler Elektrizitätsgesetzes 2012 und von Verfahren vor dem Landesverwaltungsgericht, dem Verwaltungsgerichtshof oder dem Verfassungsgerichtshof nicht einzurechnen.“
+* **§ 52b Abs 1 Satz 1 TBO 2022:** „finden die Bestimmungen des § 52a Abs. 1, 2 und 6 sinngemäß Anwendung, abweichend gilt jedoch, dass die Frist der Behörde für die Beurteilung der Vollständigkeit des Ansuchens 30 Tage beträgt.“
+* **§ 22 Abs 5:** „und kann das Verfahren aus diesem Grund nicht fortgesetzt oder beendet werden, so kann die Behörde den Antrag in jeder Lage des Verfahrens zurückweisen.“
 * **§ 7 Abs 1 lit c:** „wenn die prägende Wirkung des Gebäudes auf das Stadt- oder Ortsbild erhalten bleibt“.
 * **§ 19 Abs 2 Satz 2:** „Der Abbruch von denkmalgeschützten Gebäuden oder Gebäudeteilen, für deren Abbruch eine rechtskräftige
   denkmalschutzrechtliche Bewilligung nicht vorliegt, ist nicht zulässig.“
@@ -28,9 +34,15 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Lesarten:**
-* § 5 Abs 3 und § 23a Abs 2 (Schutzzone) sind wortgleich in ihrer Rechtsfolge; `solarfiktion` gilt für beide. Die Monatsfrist ist
-  eine Entscheidungsfrist der Behörde: ob sie an einem freien Tag weiterläuft, ist `offen` (`Ortsbild.Anzeige`). Ergeht die
-  Entscheidung innerhalb der Frist, gibt es keine Fiktion.
+* § 5 Abs 3 und § 23a Abs 2 (Schutzzone) sind wortgleich in ihrer Rechtsfolge; `solarfiktion` gilt für beide. § 5 Abs 4 und § 23a
+  Abs 3 ordnen § 52a Abs 2 TBO 2022 sinngemäß an: Die Monatsfrist beginnt nicht mit dem Einlangen, sondern mit der Zustellung der
+  Vollständigkeitsmitteilung oder, wenn die Behörde die Frist dafür verstreichen lässt, mit deren Ablauf (45 Tage nach Einlangen,
+  nach § 52b Abs 1 im Beschleunigungsgebiet 30 Tage; nach einem Verbesserungsauftrag vier Wochen nach dessen Erfüllung). Der
+  Wortlaut ‚nach dem Einlangen‘ (§ 5 Abs 3) steht ebenso in § 52a Abs 4 TBO, den Abs 2 gleichfalls erst später beginnen lässt;
+  der Verweis ist ausdrücklich und geht daher vor. Ob eine Frist an einem freien Tag weiterläuft, ist `offen` (`Ortsbild.Anzeige`),
+  auch für die Frist der Vollständigkeitsmitteilung. Ergeht die Entscheidung innerhalb der Frist, gibt es keine Fiktion.
+* § 52a Abs 6 TBO 2022: Zeiten für Netzmodernisierung, Verfahren nach § 9a Abs 5 TEG 2012 und vor den Gerichten zählen nicht mit.
+  Liegt eine solche Zeit vor, ist nach dem rechnerischen Ende der Ausgang `offen` (Lesart: die Verlängerung wird nicht gerechnet).
 * § 24 Abs 1 Satz 4: Die Monatsfrist ab Untersagung oder Einstellung wird nach § 33 Abs 2 AVG und Art 5 EuFrÜb gerechnet
   (`Grundlagen.Fristende.endeAvgOderArt5`); ebenso die von der Behörde gesetzte Frist des Abs 2.
 * § 24 Abs 2 letzter Satz: Für Werbeeinrichtungen nach § 17 Abs 1 lit f gilt § 57 Tiroler Bauordnung 2022; das Modell antwortet
@@ -55,9 +67,11 @@ Abgefragt am 25. 12. 2026: `StadtOrtsbildSchG Tir 2021 §24` bei `Lvwg` 0 Treffe
 
 ## Nicht modelliert
 
+* § 9a des Tiroler Elektrizitätsgesetzes 2012 (sinngemäß anzuwenden) und die Aufforderung zur Verbesserung im Lauf des Verfahrens
+  (§ 52a Abs 2 letzter Satz TBO): ihre Wirkung auf die Frist ordnet der Text nicht an.
+* Die Genehmigungsfiktion des § 52a Abs 4 TBO 2022 für Vorhaben nach § 52c Abs 1 und 2 bis 100 kW (Bauverfahren; § 23 Abs 3 SOG 2021).
 * § 7 Abs 2 verweist auf §§ 21 bis 25 (für § 25 in `instandsetzungsauftrag` berücksichtigt).
-* Die Verweise auf die Tiroler Bauordnung 2022 in § 21 Abs 2 und § 23a Abs 3 (Baubeginn,
-  Vollendung, Erlöschen); § 19 Abs 3 ist `TirOBG.Bewilligung.anlageBewilligen`.
+* Der Verweis auf die Tiroler Bauordnung 2022 in § 21 Abs 2 (Baubeginn, Vollendung, Erlöschen); § 19 Abs 3 ist `TirOBG.Bewilligung.anlageBewilligen`.
 * § 24 wird nur für die Fälle gerechnet, in denen eine Bewilligung erforderlich ist; dass er nach § 7 Abs 2 schon ab der
   Mitteilung nach § 6 Abs 1 gilt, ist Teil der Eingabe `ohneBewilligung`.
 * § 21 Abs 1 (Befristung, Auflagen, Bedingungen) und § 24 Abs 2 Satz 3 (sinngemäße Anwendung des § 4 Abs 3).
@@ -66,7 +80,7 @@ Abgefragt am 25. 12. 2026: `StadtOrtsbildSchG Tir 2021 §24` bei `Lvwg` 0 Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 7, 19, 21, 22, 23a, 24, 25 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `keine_fiktion_ueber_11kw`, `denkmal_ohne_bewilligung`
+-- Modultabelle: §§ 5, 7, 19, 21, 22, 23a, 24, 25 Tiroler Stadt- und Ortsbildschutzgesetz 2021, §§ 52a, 52b Tiroler Bauordnung 2022 | `keine_fiktion_ueber_11kw`, `denkmal_ohne_bewilligung`
 
 namespace AustrianLawLean.TirOBG.Verfahren
 
@@ -79,60 +93,126 @@ open AustrianLawLean.Ortsbild.Fristablauf
 
 /-! ## § 5 Abs 3 und § 23a Abs 2: Genehmigungsfiktion für kleine Solaranlagen -/
 
+/-- Ein Verbesserungsauftrag nach § 13 Abs 3 AVG: Zustellung des Auftrags und, falls schon erfüllt, Tag der Erfüllung. -/
+structure Verbesserung where
+  aufgetragenAm : Datum
+  erfuelltAm : Option Datum
+  deriving DecidableEq, Repr
+
+/-- Die Angaben zur Vollständigkeit nach § 52a Abs 2 TBO 2022. `einlangen`: Einlangen des Bauansuchens;
+`beschleunigungsgebiet`: § 52b Abs 1 (30 statt 45 Tage); `mitteilungAm`: Zustellung der Mitteilung über die Vollständigkeit,
+`none`: keine; `verbesserung`: Verbesserungsauftrag, `none`: keiner. Ohne Verbesserungsauftrag ist das Ansuchen als vollständig
+angenommen. -/
+structure Ansuchen where
+  einlangen : Datum
+  beschleunigungsgebiet : Bool
+  mitteilungAm : Option Datum
+  verbesserung : Option Verbesserung
+  deriving DecidableEq, Repr
+
+/-- Liegt eines der Daten vor 2000 (dort rechnet die Tageszählung nicht)? -/
+def Ansuchen.vor2000 (a : Ansuchen) : Bool :=
+  decide (a.einlangen.jahr < 2000) || a.mitteilungAm.any (fun d => decide (d.jahr < 2000)) ||
+    a.verbesserung.any (fun v => decide (v.aufgetragenAm.jahr < 2000) || v.erfuelltAm.any (fun d => decide (d.jahr < 2000)))
+
+/-- Der Tag, an dem die Entscheidungsfrist zu laufen beginnt, als Spanne. -/
+inductive Beginn where
+  /-- Zwischen diesen zwei Tagen (bei offener Verschiebung am freien Tag), sonst derselbe Tag. -/
+  | ab (frueh spaet : Datum)
+  /-- Der Verbesserungsauftrag ist nicht erfüllt: Die Frist hat nicht begonnen. -/
+  | nochNicht
+  /-- Der Auftrag ging an einem Tag zu, an dem offen ist, ob die erste Frist schon abgelaufen war. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Frist läuft ab der Zustellung der Mitteilung oder mit Ablauf der Frist `e` (je nachdem, was früher ist). -/
+private def beginnAus (e : Ende) (mitteilung : Option Datum) : Beginn :=
+  match mitteilung with
+  | some m => .ab (Datum.ofTag (Nat.min m.toTag e.frueh)) (Datum.ofTag (Nat.min m.toTag e.spaet))
+  | none => .ab (Datum.ofTag e.frueh) (Datum.ofTag e.spaet)
+
+/-- § 52a Abs 2 TBO 2022 (mit § 52b Abs 1): Beginn der Entscheidungsfrist. Die Frist für die erste Mitteilung oder Aufforderung
+ist 45 Tage (Beschleunigungsgebiet 30), nach einem rechtzeitig erteilten Auftrag vier Wochen ab dessen Erfüllung; ein Auftrag erst
+nach Ablauf der ersten Frist hält die schon begonnene Frist nicht an. -/
+def fristbeginn (a : Ansuchen) : Beginn :=
+  let e1 := fristende (Datum.plusTage a.einlangen (if a.beschleunigungsgebiet then 30 else 45))
+  match a.verbesserung with
+  | none => beginnAus e1 a.mitteilungAm
+  | some v =>
+    if v.aufgetragenAm.toTag ≤ e1.frueh then
+      match v.erfuelltAm with
+      | none => match a.mitteilungAm with
+        | some m => .ab m m
+        | none => .nochNicht
+      | some f => beginnAus (fristende (Datum.plusTage f 28)) a.mitteilungAm
+    else if e1.spaet < v.aufgetragenAm.toTag then beginnAus e1 a.mitteilungAm
+    else .offen
+
 /-- Ergebnis für die Solaranlage am Tag `heute`. -/
 inductive Solar where
   /-- Die Genehmigung gilt als erteilt. -/
   | giltAlsErteilt
   /-- Keine Fiktion: über 11 kW, Anschlusskapazität überschritten oder rechtzeitig entschieden. -/
   | keineFiktion
-  /-- Die Frist läuft noch. -/
+  /-- Die Frist läuft noch (oder hat nicht begonnen). -/
   | laeuft
   | offen
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 3: `eingang`: Einlangen des vollständigen Bauansuchens; `leistungW`: Engpassleistung in Watt; `anlageW`,
-`anschlussW`: Kapazität der Anlage und des Netzanschlusses; `entschiedenAm`: Tag der Entscheidung. `none`: Eingang vor
-`geltungsbeginn`. -/
-def solarfiktion (eingang : Datum) (leistungW anlageW anschlussW : Nat) (entschiedenAm : Option Datum) (heute : Datum) :
-    Option Solar :=
-  geltend eingang <|
+/-- § 5 Abs 3 und 4, § 23a Abs 2 und 3: `a`: die Angaben zur Vollständigkeit; `leistungW`: Engpassleistung in Watt; `anlageW`,
+`anschlussW`: Kapazität der Anlage und des Netzanschlusses; `hemmzeiten`: Es gibt Zeiten, die nach § 52a Abs 6 nicht
+einzurechnen sind; `entschiedenAm`: Tag der Entscheidung. `none`: Einlangen vor `geltungsbeginn`. -/
+def solarfiktion (a : Ansuchen) (leistungW anlageW anschlussW : Nat) (hemmzeiten : Bool) (entschiedenAm : Option Datum)
+    (heute : Datum) : Option Solar :=
+  geltend a.einlangen <|
     if 11000 < leistungW ∨ anschlussW < anlageW then .keineFiktion
+    else if a.vor2000 || decide (heute.jahr < 2000) || entschiedenAm.any (fun d => decide (d.jahr < 2000)) then .offen
     else
-      let e := fristende (Datum.plusMonate eingang 1)
-      match entschiedenAm with
-      | some d =>
-        if d.jahr < 2000 then .offen
-        else if d.toTag ≤ e.frueh then .keineFiktion
-        else if d.toTag ≤ e.spaet then .offen
-        else .giltAlsErteilt
-      | none =>
-        match nachFristablauf e heute.toTag with
-        | .ja => .giltAlsErteilt
-        | .nein => .laeuft
-        | .offen => .offen
+      match fristbeginn a with
+      | .offen => .offen
+      | .nochNicht => match entschiedenAm with
+        | some _ => .keineFiktion
+        | none => .laeuft
+      | .ab frueh spaet =>
+        let von := (fristende (Datum.plusMonate frueh 1)).frueh
+        let bis_ := (fristende (Datum.plusMonate spaet 1)).spaet
+        match entschiedenAm with
+        | some d =>
+          if d.toTag ≤ von then .keineFiktion
+          else if d.toTag ≤ bis_ || hemmzeiten then .offen
+          else .giltAlsErteilt
+        | none =>
+          if heute.toTag ≤ von then .laeuft
+          else if heute.toTag ≤ bis_ || hemmzeiten then .offen
+          else .giltAlsErteilt
 
 /-- **Über 11 kW nie:** Gleich, wie lange die Behörde schweigt. -/
-theorem keine_fiktion_ueber_11kw (e h : Datum) (l a s : Nat) (d : Option Datum) (hl : 11000 < l)
-    (hg : ¬ e.toTag < geltungsbeginn.toTag) : solarfiktion e l a s d h = some .keineFiktion := by
+theorem keine_fiktion_ueber_11kw (a : Ansuchen) (l w s : Nat) (b : Bool) (d : Option Datum) (h : Datum) (hl : 11000 < l)
+    (hg : ¬ a.einlangen.toTag < geltungsbeginn.toTag) : solarfiktion a l w s b d h = some .keineFiktion := by
   unfold solarfiktion geltend
   rw [ite_eq_right hg, ite_eq_left (Or.inl hl)]
 
-/-- **Die Anschlusskapazität ist eine harte Grenze:** Übersteigt die Anlage sie auch nur um ein Watt, keine Fiktion; bis zur
-Gleichheit ist sie unschädlich. -/
-theorem anschluss_grenze (e h : Datum) (l s : Nat) (d : Option Datum) (hg : ¬ e.toTag < geltungsbeginn.toTag) :
-    solarfiktion e l (s + 1) s d h = some .keineFiktion := by
+/-- **Die Anschlusskapazität ist eine harte Grenze:** Übersteigt die Anlage sie auch nur um ein Watt, keine Fiktion. -/
+theorem anschluss_grenze (a : Ansuchen) (l s : Nat) (b : Bool) (d : Option Datum) (h : Datum)
+    (hg : ¬ a.einlangen.toTag < geltungsbeginn.toTag) : solarfiktion a l (s + 1) s b d h = some .keineFiktion := by
   unfold solarfiktion geltend
   rw [ite_eq_right hg, ite_eq_left (Or.inr (Nat.lt_succ_self s))]
 
-/-- **Bis zur Gleichheit unschädlich:** Bis 11 kW und mit einer Anlage gleich dem Netzanschluss tritt nach ungenütztem Fristablauf
-die Fiktion ein. -/
-theorem anschluss_gleich_unschaedlich (e h : Datum) (l s : Nat) (hl : l ≤ 11000) (hg : ¬ e.toTag < geltungsbeginn.toTag)
-    (hf : nachFristablauf (fristende (Datum.plusMonate e 1)) h.toTag = .ja) :
-    solarfiktion e l s s none h = some .giltAlsErteilt := by
+/-- **Bis zur Gleichheit unschädlich:** Bis 11 kW und mit einer Anlage gleich dem Netzanschluss tritt nach dem spätesten Ende der
+Monatsfrist, ohne Entscheidung und ohne nicht einzurechnende Zeiten, die Fiktion ein. -/
+theorem anschluss_gleich_unschaedlich (a : Ansuchen) (l s : Nat) (h von bis_ : Datum) (hl : l ≤ 11000)
+    (hg : ¬ a.einlangen.toTag < geltungsbeginn.toTag) (hv : a.vor2000 = false) (hh : ¬ h.jahr < 2000)
+    (hf : fristbeginn a = .ab von bis_) (h1 : ¬ h.toTag ≤ (fristende (Datum.plusMonate von 1)).frueh)
+    (h2 : ¬ h.toTag ≤ (fristende (Datum.plusMonate bis_ 1)).spaet) :
+    solarfiktion a l s s false none h = some .giltAlsErteilt := by
   unfold solarfiktion geltend
   have hn : ¬ (11000 < l ∨ s < s) := by omega
   rw [ite_eq_right hg, ite_eq_right hn]
-  simp only [hf]
+  simp [hv, hh, hf, h1, h2]
+
+/-- Muster: Ansuchen am Montag, 1. Februar 2027, außerhalb eines Beschleunigungsgebiets, ohne Mitteilung und ohne
+Verbesserungsauftrag. Die 45 Tage enden am Donnerstag, 18. März 2027. -/
+def musterAnsuchen : Ansuchen := ⟨⟨2027, 2, 1⟩, false, none, none⟩
 
 /-! ## § 7 Abs 1 und § 19 Abs 1 und 2: Bewilligungsvoraussetzungen -/
 
@@ -225,9 +305,10 @@ def beseitigungsauftragNachErloeschen (stichtag : Datum) (erloschen errichteteTe
   geltend stichtag (erloschen && errichteteTeile && !(beseitigt && wiederhergestellt))
 
 /-- § 22 Abs 5: Darf die Behörde den elektronischen Antrag zurückweisen? Nur wenn verlangte physische Ausfertigungen nicht
-fristgerecht kamen **und** das Verfahren deshalb nicht fortgesetzt werden kann. `none`: vor `geltungsbeginn`. -/
-def zurueckweisenDarf (stichtag : Datum) (ausfertigungenVerlangt fristgerechtUebermittelt fortsetzbar : Bool) : Option Bool :=
-  geltend stichtag (ausfertigungenVerlangt && !fristgerechtUebermittelt && !fortsetzbar)
+fristgerecht kamen **und** das Verfahren deshalb nicht fortgesetzt oder nicht beendet werden kann (Lesart: „nicht fortgesetzt
+oder beendet werden“ genügt für jedes der beiden). `none`: vor `geltungsbeginn`. -/
+def zurueckweisenDarf (stichtag : Datum) (ausfertigungenVerlangt fristgerechtUebermittelt fortsetzbar beendbar : Bool) : Option Bool :=
+  geltend stichtag (ausfertigungenVerlangt && !fristgerechtUebermittelt && (!fortsetzbar || !beendbar))
 
 /-! ## § 24: Herstellung des gesetzmäßigen Zustandes -/
 
@@ -305,24 +386,69 @@ def instandsetzungsauftrag (stichtag : Datum) (charakteristisch ensembleschutzzo
 
 /-! ## Grenzfälle -/
 
-/-- Beispiele zu § 5 Abs 3: Ansuchen am Montag, 1. Februar 2027, Frist bis Montag, 1. März: am 1. März läuft sie, am 2. März gilt die
-Genehmigung als erteilt; 11 000 W ja, 11 001 W nicht; Anlage gleich Anschluss ja. -/
-example : let e : Datum := ⟨2027, 2, 1⟩
-    solarfiktion e 11000 8000 8000 none ⟨2027, 3, 1⟩ = some .laeuft ∧
-    solarfiktion e 11000 8000 8000 none ⟨2027, 3, 2⟩ = some .giltAlsErteilt ∧
-    solarfiktion e 11001 8000 8000 none ⟨2027, 3, 2⟩ = some .keineFiktion ∧
-    solarfiktion e 11000 8001 8000 none ⟨2027, 3, 2⟩ = some .keineFiktion ∧
-    solarfiktion e 10000 8000 9000 (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ = some .keineFiktion ∧
-    solarfiktion e 10000 8000 9000 (some ⟨2027, 3, 2⟩) ⟨2027, 4, 1⟩ = some .giltAlsErteilt := by decide +kernel
+/-- Beispiele zu § 5 Abs 3 und § 52a Abs 2 TBO: Ansuchen am Montag, 1. Februar 2027, keine Mitteilung: Die 45 Tage enden am
+Donnerstag, 18. März; der Monat danach am 18. April, einem Sonntag, verschoben auf den 19. April. Am 1. April läuft die Frist
+noch, am 19. April ist offen, am 20. April gilt die Genehmigung. -/
+example : let a := musterAnsuchen
+    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 1⟩ = some .laeuft ∧
+    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 19⟩ = some .offen ∧
+    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 20⟩ = some .giltAlsErteilt ∧
+    solarfiktion a 9000 9000 9000 true none ⟨2027, 4, 20⟩ = some .offen ∧
+    solarfiktion a 11000 9000 9000 false none ⟨2027, 4, 20⟩ = some .giltAlsErteilt ∧
+    solarfiktion a 11001 9000 9000 false none ⟨2027, 4, 20⟩ = some .keineFiktion ∧
+    solarfiktion a 9000 9001 9000 false none ⟨2027, 4, 20⟩ = some .keineFiktion ∧
+    solarfiktion a 9000 8000 9000 false (some ⟨2027, 4, 18⟩) ⟨2027, 6, 1⟩ = some .keineFiktion ∧
+    solarfiktion a 9000 8000 9000 false (some ⟨2027, 4, 20⟩) ⟨2027, 6, 1⟩ = some .giltAlsErteilt := by decide +kernel
 
-example : solarfiktion ⟨2027, 2, 1⟩ 20000 1 1 none ⟨2028, 1, 1⟩ = some .keineFiktion :=
-  keine_fiktion_ueber_11kw _ _ _ _ _ _ (by decide) (by decide +kernel)
+/-- Mitteilung am 1. März 2027: Frist bis 1. April. Im Beschleunigungsgebiet enden die 30 Tage schon am 3. März. -/
+example : let a : Ansuchen := ⟨⟨2027, 2, 1⟩, false, some ⟨2027, 3, 1⟩, none⟩
+    let g : Ansuchen := ⟨⟨2027, 2, 1⟩, true, none, none⟩
+    fristbeginn a = .ab ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ∧ fristbeginn musterAnsuchen = .ab ⟨2027, 3, 18⟩ ⟨2027, 3, 18⟩ ∧
+    fristbeginn g = .ab ⟨2027, 3, 3⟩ ⟨2027, 3, 3⟩ ∧
+    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 1⟩ = some .laeuft ∧
+    solarfiktion a 9000 9000 9000 false none ⟨2027, 4, 2⟩ = some .giltAlsErteilt := by decide +kernel
 
-example : solarfiktion ⟨2027, 2, 1⟩ 5000 5001 5000 none ⟨2028, 1, 1⟩ = some .keineFiktion :=
-  anschluss_grenze _ _ _ _ _ (by decide +kernel)
+/-- Verbesserungsauftrag am 1. März 2027 zugestellt: ohne Erfüllung hat die Frist nicht begonnen; am 1. April erfüllt enden die vier
+Wochen am Donnerstag, 29. April, die Frist dann am 31. Mai (29. Mai ist ein Samstag). Ein Auftrag erst am 19. März, nach Ablauf der
+45 Tage, ändert den Beginn nicht; bei Zustellung am 18. März selbst gilt er als rechtzeitig. -/
+example : let v (z : Datum) (f : Option Datum) : Ansuchen := ⟨⟨2027, 2, 1⟩, false, none, some ⟨z, f⟩⟩
+    fristbeginn (v ⟨2027, 3, 1⟩ none) = .nochNicht ∧
+    solarfiktion (v ⟨2027, 3, 1⟩ none) 9000 9000 9000 false none ⟨2027, 9, 1⟩ = some .laeuft ∧
+    fristbeginn (v ⟨2027, 3, 1⟩ (some ⟨2027, 4, 1⟩)) = .ab ⟨2027, 4, 29⟩ ⟨2027, 4, 29⟩ ∧
+    fristbeginn (v ⟨2027, 3, 19⟩ (some ⟨2027, 4, 1⟩)) = .ab ⟨2027, 3, 18⟩ ⟨2027, 3, 18⟩ ∧
+    fristbeginn (v ⟨2027, 3, 18⟩ none) = .nochNicht := by decide +kernel
 
-example : solarfiktion ⟨2027, 2, 1⟩ 11000 8000 8000 none ⟨2027, 3, 2⟩ = some .giltAlsErteilt :=
-  anschluss_gleich_unschaedlich _ _ _ _ (by decide) (by decide +kernel) (by decide +kernel)
+example : solarfiktion musterAnsuchen 11000 8000 8000 false none ⟨2027, 4, 20⟩ = some .giltAlsErteilt :=
+  anschluss_gleich_unschaedlich _ _ _ _ ⟨2027, 3, 18⟩ ⟨2027, 3, 18⟩ (by decide) (by decide +kernel) (by decide +kernel) (by decide)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+/-- Fällt das Ende der 45 Tage auf Samstag, 20. März 2027 (Ansuchen am 3. Februar), ist ein Auftrag am Montag, 22. März, offen
+rechtzeitig; am Dienstag kommt er zu spät. -/
+example : let v (z : Datum) : Ansuchen := ⟨⟨2027, 2, 3⟩, false, none, some ⟨z, none⟩⟩
+    fristbeginn (v ⟨2027, 3, 20⟩) = .nochNicht ∧ fristbeginn (v ⟨2027, 3, 22⟩) = .offen ∧
+    fristbeginn (v ⟨2027, 3, 23⟩) = .ab ⟨2027, 3, 20⟩ ⟨2027, 3, 22⟩ := by decide +kernel
+
+/-- Daten vor 2000 rechnet die Tageszählung nicht: offen. Eine Entscheidung am Tag des rechnerischen Endes (19. April) ist offen,
+ein nicht erfüllter Auftrag hält die Frist auch bei einer Entscheidung an (keine Fiktion). -/
+example :
+    (⟨⟨2000, 1, 1⟩, false, some ⟨2000, 1, 1⟩, some ⟨⟨2000, 1, 1⟩, some ⟨2000, 1, 1⟩⟩⟩ : Ansuchen).vor2000 = false ∧
+    (⟨⟨1999, 1, 1⟩, false, none, none⟩ : Ansuchen).vor2000 = true ∧
+    (⟨⟨2027, 2, 1⟩, false, some ⟨1999, 1, 1⟩, none⟩ : Ansuchen).vor2000 = true ∧
+    (⟨⟨2027, 2, 1⟩, false, none, some ⟨⟨1999, 1, 1⟩, none⟩⟩ : Ansuchen).vor2000 = true ∧
+    (⟨⟨2027, 2, 1⟩, false, none, some ⟨⟨2027, 3, 1⟩, some ⟨1999, 1, 1⟩⟩⟩ : Ansuchen).vor2000 = true ∧
+    solarfiktion ⟨⟨2027, 2, 1⟩, false, some ⟨1999, 1, 1⟩, none⟩ 9000 9000 9000 false none ⟨2027, 6, 1⟩ = some .offen ∧
+    solarfiktion musterAnsuchen 9000 9000 9000 false none ⟨1999, 6, 1⟩ = some .offen ∧
+    solarfiktion musterAnsuchen 9000 9000 9000 false (some ⟨1999, 6, 1⟩) ⟨2027, 6, 1⟩ = some .offen ∧
+    solarfiktion musterAnsuchen 9000 9000 9000 false (some ⟨2000, 1, 1⟩) ⟨2000, 1, 1⟩ = some .keineFiktion ∧
+    solarfiktion musterAnsuchen 9000 9000 9000 false (some ⟨2027, 4, 19⟩) ⟨2027, 6, 1⟩ = some .offen ∧
+    solarfiktion ⟨⟨2027, 2, 1⟩, false, none, some ⟨⟨2027, 3, 1⟩, none⟩⟩ 9000 9000 9000 false (some ⟨2027, 6, 1⟩) ⟨2027, 7, 1⟩
+      = some .keineFiktion := by decide +kernel
+
+example : solarfiktion musterAnsuchen 20000 1 1 false none ⟨2028, 1, 1⟩ = some .keineFiktion :=
+  keine_fiktion_ueber_11kw _ _ _ _ _ _ _ (by decide) (by decide +kernel)
+
+example : solarfiktion musterAnsuchen 5000 5001 5000 false none ⟨2028, 1, 1⟩ = some .keineFiktion :=
+  anschluss_grenze _ _ _ _ _ _ (by decide +kernel)
 
 /-- Beispiele zu §§ 7 und 19. -/
 example : let t : Datum := ⟨2027, 1, 4⟩
@@ -373,7 +499,8 @@ example : let t : Datum := ⟨2027, 1, 4⟩
     beseitigungsauftragNachErloeschen t true true true false = some true ∧
     beseitigungsauftragNachErloeschen t true true true true = some false ∧
     beseitigungsauftragNachErloeschen t false true false false = some false ∧
-    zurueckweisenDarf t true false false = some true ∧ zurueckweisenDarf t true false true = some false ∧
+    zurueckweisenDarf t true false false false = some true ∧ zurueckweisenDarf t true false true true = some false ∧
+    zurueckweisenDarf t true false true false = some true ∧ zurueckweisenDarf t true true false false = some false ∧
     instandsetzungsauftrag t true false false .nein = some .ja ∧
     instandsetzungsauftrag t false true false .offen = some .offen ∧
     instandsetzungsauftrag t false false true .nein = some .ja ∧
@@ -381,7 +508,7 @@ example : let t : Datum := ⟨2027, 1, 4⟩
 
 /-- Grenztag des Geltungsbeginns: am 6. Juli 2026 nichts geregelt. -/
 theorem tir_verfahren_vor_geltungsbeginn_keine_antwort :
-    solarfiktion ⟨2026, 7, 6⟩ 5000 1 1 none ⟨2027, 1, 1⟩ = none ∧ abbruchZone ⟨2026, 7, 6⟩ true false false .nein .ja = none ∧
+    solarfiktion ⟨⟨2026, 7, 6⟩, false, none, none⟩ 5000 1 1 false none ⟨2027, 1, 1⟩ = none ∧ abbruchZone ⟨2026, 7, 6⟩ true false false .nein .ja = none ∧
     auftragBeiAusfuehrung ⟨2026, 7, 6⟩ true none none false = none ∧
     erteilenZone ⟨2026, 7, 6⟩ .gebaeude false .nein .ja .ja .ja = none ∧
     erteilenZone ⟨2026, 7, 7⟩ .gebaeude false .nein .ja .ja .ja = some .ja := by decide +kernel

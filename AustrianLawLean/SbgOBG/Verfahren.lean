@@ -182,23 +182,24 @@ inductive Zustand where
   /-- Ankündigung nicht angezeigt oder untersagt. -/
   | ankuendigungOhneBerechtigung
   /-- Ankündigung oder Anlage von der Anzeige oder Bewilligung abweichend errichtet; `nichtGeringfuegig` ist die Wertung. -/
-  | abweichend (nichtGeringfuegig : Wertung)
+  | abweichend (anlage : Bool) (nichtGeringfuegig : Wertung)
   /-- Anlage ohne Bewilligung. -/
   | anlageOhneBewilligung
-  /-- Berechtigungsdauer abgelaufen. -/
-  | abgelaufen
+  /-- Berechtigungsdauer abgelaufen; `anlage`: Ankündigungsanlage, sonst Ankündigung. -/
+  | abgelaufen (anlage : Bool)
   | berechtigt
   deriving DecidableEq, Repr
 
 /-- § 8 Satz 1 und § 9 Abs 3: Darf die Gemeinde sofort entfernen (Befugnis, keine Pflicht)? `ausgenommenZ2356`: Ankündigung nach
-§ 9 Abs 1 Z 2, 3, 5 oder 6, auf die § 8 nicht anzuwenden ist. `none`: vor `geltungsbeginn`. -/
+§ 9 Abs 1 Z 2, 3, 5 oder 6, auf die § 8 nicht anzuwenden ist. Der Ausschluss nennt nur Ankündigungen: Für eine
+Ankündigungsanlage, die solche Ankündigungen trägt, ist die Antwort `offen` (**Lesart**). `none`: vor `geltungsbeginn`. -/
 def entfernenDarf (stichtag : Datum) (z : Zustand) (ausgenommenZ2356 : Bool) : Option Wertung :=
   geltend stichtag <|
     match z with
       | .ankuendigungOhneBerechtigung => if ausgenommenZ2356 then .nein else .ja
       | .anlageOhneBewilligung => if ausgenommenZ2356 then .offen else .ja
-      | .abgelaufen => if ausgenommenZ2356 then .nein else .ja
-      | .abweichend w => if ausgenommenZ2356 then .nein else w
+      | .abgelaufen anlage => if ausgenommenZ2356 then (if anlage then .offen else .nein) else .ja
+      | .abweichend anlage w => if ausgenommenZ2356 then (if anlage then (match w with | .nein => .nein | _ => .offen) else .nein) else w
       | .berechtigt => .nein
 
 /-- § 8 Satz 3: Sind die Rechte am Gegenstand am Tag `heute` erloschen? `zugestellt`: Zustellung der Aufforderung zur Übernahme,
@@ -264,14 +265,18 @@ Ortsbildes notwendig ist und die Erhaltungspflicht nach Abs 1 trifft (`pflicht`,
 def erhaltungsauftrag (stichtag : Datum) (notwendig pflicht : Wertung) : Option Wertung :=
   geltend stichtag (Wertung.und notwendig pflicht)
 
-/-- § 12 Abs 1 Sätze 3 und 4: Ist eine bauliche Änderung im Gebäudeinneren zulässig? Nur, wenn sie weder das Zusammenwirken mit
-der äußeren Gestalt noch den Ausdruck der Salzburger Bautradition beeinträchtigt; das ist nur eine notwendige Bedingung, andere
-Vorschriften bleiben offen. `none`: vor `geltungsbeginn`. -/
-def innenaenderungZulaessig (stichtag : Datum) (beeintraechtigtZusammenwirken beeintraechtigtTradition : Wertung) : Option Wertung :=
+/-- § 12 Abs 1 Sätze 3 und 4: Ist eine bauliche Änderung im Gebäudeinneren zulässig? Die Regel gilt für Bauten im
+Ortsbildschutzgebiet (`imSchutzgebiet`); außerhalb sagt § 12 nichts (`offen`). Dort nur, wenn die Änderung weder das
+Zusammenwirken mit der äußeren Gestalt noch den Ausdruck der Salzburger Bautradition beeinträchtigt; das ist nur eine
+notwendige Bedingung, andere Vorschriften bleiben offen. `none`: vor `geltungsbeginn`. -/
+def innenaenderungZulaessig (stichtag : Datum) (imSchutzgebiet : Bool) (beeintraechtigtZusammenwirken beeintraechtigtTradition : Wertung) :
+    Option Wertung :=
   geltend stichtag <|
-    match Wertung.oder beeintraechtigtZusammenwirken beeintraechtigtTradition with
-    | .ja => .nein
-    | _ => .offen
+    if imSchutzgebiet then
+      match Wertung.oder beeintraechtigtZusammenwirken beeintraechtigtTradition with
+      | .ja => .nein
+      | _ => .offen
+    else .offen
 
 /-- § 16 Abs 1 Satz 1: Ist die Besichtigung am `naechste` rechtzeitig, wenn die letzte am `letzte` war? Höchstens drei Jahre.
 `none`: `letzte` vor `geltungsbeginn`. -/
@@ -312,17 +317,26 @@ example : verlaengern ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2029, 1, 9⟩ true fa
 
 /-- § 8: Befugnis, Ausnahmen des § 9 Abs 3, Erlöschen der Rechte nach einem Monat (Zustellung Montag, 4. Jänner 2027). -/
 example : let t : Datum := ⟨2027, 1, 4⟩
-    entfernenDarf t .abgelaufen false = some .ja ∧ entfernenDarf t .abgelaufen true = some .nein ∧
+    entfernenDarf t (.abgelaufen false) false = some .ja ∧ entfernenDarf t (.abgelaufen false) true = some .nein ∧
+    entfernenDarf t (.abgelaufen true) true = some .offen ∧ entfernenDarf t (.abgelaufen true) false = some .ja ∧
+    entfernenDarf t (.abweichend false .ja) true = some .nein ∧ entfernenDarf t (.abweichend true .ja) true = some .offen ∧
+    entfernenDarf t (.abweichend true .nein) true = some .nein ∧
     entfernenDarf t .anlageOhneBewilligung true = some .offen ∧
     rechteErloschen (some ⟨1999, 6, 1⟩) (some ⟨2000, 3, 1⟩) ⟨2027, 1, 1⟩ = some .offen ∧
-    entfernenDarf t .berechtigt false = some .nein ∧ entfernenDarf t (.abweichend .nein) false = some .nein ∧
-    entfernenDarf t (.abweichend .offen) false = some .offen ∧
+    entfernenDarf t .berechtigt false = some .nein ∧ entfernenDarf t (.abweichend false .nein) false = some .nein ∧
+    entfernenDarf t (.abweichend false .offen) false = some .offen ∧
     rechteErloschen (some t) none ⟨2027, 2, 4⟩ = some .nein ∧ rechteErloschen (some t) none ⟨2027, 2, 5⟩ = some .ja ∧
     rechteErloschen (some t) (some ⟨2027, 2, 4⟩) ⟨2027, 3, 1⟩ = some .nein ∧
     entschaedigung t .ja = some .nein ∧ entschaedigung t .nein = some .offen := by decide +kernel
 
 example : rechteErloschen none none ⟨2030, 1, 1⟩ = some .nein :=
   ohne_zustellung_kein_erloeschen _ _ (by decide +kernel)
+
+/-- Ankündigung ohne Anzeige: ohne Ausnahme entfernbar, ausgenommene Ankündigungen nicht; Anlage ohne Bewilligung entfernbar. -/
+example : let t : Datum := ⟨2027, 1, 4⟩
+    entfernenDarf t .ankuendigungOhneBerechtigung false = some .ja ∧
+    entfernenDarf t .ankuendigungOhneBerechtigung true = some .nein ∧
+    entfernenDarf t .anlageOhneBewilligung false = some .ja := by decide +kernel
 
 /-- § 10 Abs 2: Kundmachung Montag, 4. Jänner 2027: Entscheidung ab 2. Februar; Äußerung bis 1. Februar; Bewilligung zugestellt am
 4. Jänner 2027: ohne Vollendung bis 4. Jänner 2030 nicht unwirksam, am 8. Jänner 2030 unwirksam. -/
@@ -344,7 +358,8 @@ example : let t : Datum := ⟨2027, 1, 4⟩
     erhaltungspflicht t true true .nein .ja .ja = some .ja ∧ erhaltungspflicht t true false .nein .ja .ja = some .nein ∧
     erhaltungspflicht t true false .ja .ja .ja = some .ja ∧ erhaltungspflicht t false true .ja .ja .ja = some .nein ∧
     erhaltungspflicht t true true .ja .ja .offen = some .offen ∧
-    innenaenderungZulaessig t .nein .nein = some .offen ∧ innenaenderungZulaessig t .nein .ja = some .nein ∧
+    innenaenderungZulaessig t true .nein .nein = some .offen ∧ innenaenderungZulaessig t true .nein .ja = some .nein ∧
+    innenaenderungZulaessig t false .ja .ja = some .offen ∧
     besichtigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2030, 1, 4⟩ = some .ja ∧
     besichtigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2030, 1, 8⟩ = some .nein := by decide +kernel
 
@@ -352,8 +367,8 @@ example : let t : Datum := ⟨2027, 1, 4⟩
 theorem sbg_verfahren_vor_geltungsbeginn_keine_antwort :
     zuVerhindern ⟨2025, 7, 31⟩ .sonstiges .ja .ja = none ∧ behebung ⟨2025, 7, 31⟩ true true true = none ∧
     verlaengern ⟨2025, 7, 31⟩ ⟨2025, 7, 31⟩ ⟨2026, 1, 1⟩ false false .nein .nein .nein = none ∧
-    entfernenDarf ⟨2025, 7, 31⟩ .abgelaufen false = none ∧
+    entfernenDarf ⟨2025, 7, 31⟩ (.abgelaufen false) false = none ∧
     einzelbewilligungUnwirksam ⟨2025, 7, 31⟩ none ⟨2030, 1, 1⟩ = none ∧
-    entfernenDarf ⟨2025, 8, 1⟩ .abgelaufen false = some .ja := by decide +kernel
+    entfernenDarf ⟨2025, 8, 1⟩ (.abgelaufen false) false = some .ja := by decide +kernel
 
 end AustrianLawLean.SbgOBG.Verfahren

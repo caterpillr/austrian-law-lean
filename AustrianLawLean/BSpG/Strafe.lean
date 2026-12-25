@@ -35,10 +35,8 @@ Verwaltungsvorschrift nichts anderes bestimmt, was § 15 nicht tut). Die Daten d
 
 ## Wie das Modell liest
 
-* **Tattag:** Die Höchststrafe richtet sich nach dem Recht zur Zeit der Tat (§ 1 Abs 2 VStG). Für eine Entscheidung heute ist das geltende Recht
-  (60 000 Euro) nach der Höhe nie günstiger als das Tatzeitrecht; für Entscheidungen zwischen 2002 und 2006 über Taten vor
-  2002 konnte es das sein (**Lesart**: verglichen ist nur die Höchststrafe, nicht die
-  Gesamtauswirkung; bei Taten vor 2002 in Schilling ist kein Vergleich gemacht).
+* **Tattag:** `hoechststrafe` gibt die Höchststrafe nach dem Recht zur Zeit der Tat (§ 1 Abs 2 VStG, erster Halbsatz). Ob das zur
+  Zeit der Entscheidung geltende Recht in seiner Gesamtauswirkung günstiger wäre, ist nicht modelliert.
 * **Vor dem 1. Jänner 1994** (Inkrafttreten, § 18 Abs 1 BSpG) gibt es die Strafdrohung nicht (`none`).
 * **Tatbestand:** Abweichung vom Geschäftsplan oder von den Allgemeinen Bedingungen bei der Zuteilung sind Tatsachen; ob sie
   zum Nachteil eines Bausparers und zwecks Bevorzugung anderer erfolgt, ist je eine Wertung.
@@ -62,9 +60,12 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BSpG §15"` bei Justiz, VwGH und V
 
 ## Nicht modelliert
 
-* Verjährung (§ 31 VStG), Strafbemessung (§ 19 VStG), Verschulden (§ 5 VStG), Haftung des Unternehmens und das Verfahren vor
+* Verjährung: für Verwaltungsübertretungen nach dem BSpG gilt nach der am 25. Dezember 2026 geltenden Fassung des § 22 Abs 7 FMABG
+  (das BSpG nennt § 2 Abs 1 Z 3 FMABG) für die Verfolgung eine Frist von 18 Monaten anstelle des einen Jahres des § 31 Abs 1
+  VStG; die Strafbarkeit erlischt nach § 31 Abs 2 VStG nach drei Jahren. Seit wann die Regel des FMABG gilt, ist nicht geprüft.
+* Strafbemessung (§ 19 VStG), Verschulden (§ 5 VStG), Haftung des Unternehmens und das Verfahren vor
   der FMA.
-* Das Günstigkeitsprinzip nach der Gesamtauswirkung (§ 1 Abs 2 VStG): Verglichen ist nur die Höchststrafe.
+* Das Günstigkeitsprinzip (§ 1 Abs 2 VStG): Ein späteres, in seiner Gesamtauswirkung günstigeres Recht wird nicht gesucht.
 * Die gerichtlich strafbaren Tatbestände selbst: Ob die Tat einen bildet, ist eine Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
@@ -92,7 +93,7 @@ inductive Hoechststrafe where
     @key 10004829/p15
 
     @key 10005770/p1/abs1
-    @key 10005770/p1/abs2 -/
+    @nicht-modelliert 10005770/p1/abs2: ein späteres, in seiner Gesamtauswirkung günstigeres Recht wird nicht gesucht. -/
 def hoechststrafe (stichtag : Datum) : Option Hoechststrafe :=
   if Datum.lt stichtag ⟨1994, 1, 1⟩ then none
   else if Datum.lt stichtag ⟨2002, 4, 1⟩ then some (.schilling 300000)
