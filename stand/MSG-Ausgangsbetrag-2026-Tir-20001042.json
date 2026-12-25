@@ -1,0 +1,23 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001042",
+  "indizes": [
+    "9210 Behindertenhilfe, Pflegegeld, Rehabilitation"
+  ],
+  "normen": [
+    {
+      "kurz": "AusgangsbetragV Tir 2026",
+      "land": "Tirol",
+      "gesetzesnummer": "20001042",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40053621",
+      "hash": "sha256:a656f6e60ff907e78d927683e0e2449173a35472dc97e921a9a7e9e477af4dff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TMSG/Bemessung.lean"
+      ]
+    }
+  ]
+}

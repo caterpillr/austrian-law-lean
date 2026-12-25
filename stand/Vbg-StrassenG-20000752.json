@@ -47,6 +47,90 @@
       "dateien": [
         "AustrianLawLean/VbgStrG/Bauabstand.lean"
       ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LVB40009724",
+      "hash": "sha256:d8d54779d00fde73adaf8bae7e3660fb2e80cd207e791cb4a4f3e6c528e4b58b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Enteignung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LVB40042550",
+      "hash": "sha256:c4c22add671e7a6cab32bc7a2560b59455e18a1761e3856a79ae0e4df6074ad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Enteignung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LVB40041437",
+      "hash": "sha256:0314f6ae889c7e5528f541b04b53c5b6542971a34e72caa1a62f37fc20f13660",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Enteignung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LVB40042551",
+      "hash": "sha256:8b0ff294d4800490a863ffd694c07f1942f17c9462e42acd6ca3585b85ddb8ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Enteignung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LVB40009727",
+      "hash": "sha256:ca92deb73e986efd31226528e060f5ff32b474a06f0ca6bdfe07858ddbf9f0ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Enteignung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LVB40009730",
+      "hash": "sha256:8f34b03a77cb68e8dbf2c0cc97ad085ed2b87382381a7e1769a35ebbb8ca53e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Enteignung.lean"
+      ],
+      "land": "Vorarlberg"
     }
   ]
 }

@@ -1,4 +1,4 @@
-{"stand": "2026-12-09", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; Fassung.FassungVom, Applikation BrKons und LrKons", "dokumente": {"Bund": 158977, "Land": 110498}, "erwartet": {"Bund": 158977, "Land": 110498},"gesetze":[
+{"stand": "2026-12-09", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; Fassung.FassungVom, Applikation BrKons und LrKons", "dokumente": {"Bund": 158977, "Land": 110502}, "erwartet": {"Bund": 158977, "Land": 110498},"gesetze":[
 {"kreis":"Bund","gesetzesnummer":"10001622","titel":"Allgemeines bürgerliches Gesetzbuch","typ":"BG","dokumente":1380},
 {"kreis":"Bund","gesetzesnummer":"10008147","titel":"Allgemeines Sozialversicherungsgesetz","typ":"BG","dokumente":1121},
 {"kreis":"Bund","gesetzesnummer":"10001702","titel":"Unternehmensgesetzbuch","typ":"BG","dokumente":774},
@@ -432,7 +432,7 @@
 {"kreis":"Bund","gesetzesnummer":"20009418","titel":"Druckgerätegesetz","typ":"BG","dokumente":81},
 {"kreis":"Burgenland","gesetzesnummer":"10000390","titel":"Burgenländisches Pflichtschulgesetz 1995","typ":"LG","dokumente":81},
 {"kreis":"Burgenland","gesetzesnummer":"20001486","titel":"Burgenländische Landwirtschaftskammerwahlordnung","typ":"LG","dokumente":81},
-{"kreis":"Kärnten","gesetzesnummer":"20000229","titel":"Kärntner Kinderbildungs- und -betreuungsgesetz – K-KBBG","typ":"LG","dokumente":81},
+{"kreis":"Kärnten","gesetzesnummer":"20000229","titel":"Kärntner Kinderbildungs- und -betreuungsgesetz – K-KBBG","typ":"LG","dokumente":85},
 {"kreis":"Kärnten","gesetzesnummer":"20000387","titel":"Kärntner Landes-Gleichbehandlungsgesetz 2022 – K-LGlBG 2022","typ":"LG","dokumente":81},
 {"kreis":"Niederösterreich","gesetzesnummer":"20000722","titel":"Sektorales Raumordnungsprogramm über die Windkraftnutzung in Niederösterreich","typ":"V","dokumente":81},
 {"kreis":"Salzburg","gesetzesnummer":"20000003","titel":"Salzburger Naturschutzgesetz 1999","typ":"LG","dokumente":81},

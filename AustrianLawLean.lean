@@ -699,6 +699,7 @@ import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
 import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldStrG.Bauabstand
+import AustrianLawLean.BgldStrG.Enteignung
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BglGVG.Genehmigung
@@ -1785,6 +1786,7 @@ import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbildung
+import AustrianLawLean.Fragen.KinderbildungAusnahmen
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -1845,6 +1847,7 @@ import AustrianLawLean.Fragen.MietAltvertraege
 import AustrianLawLean.Fragen.Miete
 import AustrianLawLean.Fragen.Mietvertragscheck
 import AustrianLawLean.Fragen.Minderheitenrechte
+import AustrianLawLean.Fragen.MindestsicherungTirol
 import AustrianLawLean.Fragen.Monatsfrist
 import AustrianLawLean.Fragen.Musikschulen
 import AustrianLawLean.Fragen.Mutterschutz
@@ -1930,6 +1933,7 @@ import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
+import AustrianLawLean.Fragen.StrassenEnteignung
 import AustrianLawLean.Fragen.StrassenRest
 import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Fragen.StreitbeilegungFristen
@@ -2015,6 +2019,7 @@ import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zeugengebuehr
+import AustrianLawLean.Fragen.Zivildienst
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.FreiwG.Dienste
@@ -2236,6 +2241,7 @@ import AustrianLawLean.GrStG.Steuer
 import AustrianLawLean.Grundlagen.Abgabenarten
 import AustrianLawLean.Grundlagen.Abwaegung
 import AustrianLawLean.Grundlagen.AbwaegungAusgleich
+import AustrianLawLean.Grundlagen.Aufschubgrenze
 import AustrianLawLean.Grundlagen.Auslegungsquellen
 import AustrianLawLean.Grundlagen.Bauen
 import AustrianLawLean.Grundlagen.Befund
@@ -2268,6 +2274,7 @@ import AustrianLawLean.Grundlagen.Stufenbau
 import AustrianLawLean.Grundlagen.StufenbauDiagramm
 import AustrianLawLean.Grundlagen.Uhrzeit
 import AustrianLawLean.Grundlagen.Unionsrecht
+import AustrianLawLean.Grundlagen.Urlaubswochen
 import AustrianLawLean.Grundlagen.Verweispruefung
 import AustrianLawLean.Grundlagen.Vollendung
 import AustrianLawLean.Grundlagen.Wertung
@@ -2616,8 +2623,10 @@ import AustrianLawLean.KHVG.VersicherungssummeAllaussagen
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Allaussagen
 import AustrianLawLean.KJSG.Querschnitt
+import AustrianLawLean.KKBBG.Besuchsausnahmen
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
+import AustrianLawLean.KKBBG.GruppenAusnahmen
 import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KlGG.Aufwendungen
 import AustrianLawLean.KlGG.Begriff
@@ -2967,6 +2976,7 @@ import AustrianLawLean.NOeProstG.Querschnitt
 import AustrianLawLean.NoeRDG.Rettungsdienst
 import AustrianLawLean.NOeSHAG.Ersatz
 import AustrianLawLean.NOeStrG.Bauabstand
+import AustrianLawLean.NOeStrG.Enteignung
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
@@ -3173,6 +3183,7 @@ import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgSSchG.Schischulbewilligung
 import AustrianLawLean.SbgStrG.Bauabstand
+import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
@@ -3731,14 +3742,20 @@ import AustrianLawLean.TirStrG.Strafen
 import AustrianLawLean.TirVAG.Anmeldung
 import AustrianLawLean.TirWFG.Foerderungswerber
 import AustrianLawLean.TJG.Querschnitt
+import AustrianLawLean.TKBG.Besuchsausnahmen
 import AustrianLawLean.TKBG.Besuchspflicht
 import AustrianLawLean.TKBG.Gruppen
+import AustrianLawLean.TKBG.GruppenAusnahmen
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
 import AustrianLawLean.TKJHG.JungeErwachsene
 import AustrianLawLean.TMSG.Anspruch
+import AustrianLawLean.TMSG.Bemessung
+import AustrianLawLean.TMSG.Ersatz
+import AustrianLawLean.TMSG.Kuerzung
 import AustrianLawLean.TMSG.Leistungen
+import AustrianLawLean.TMSG.Mittel
 import AustrianLawLean.TNG.Abgrenzung
 import AustrianLawLean.TNG.Begriffe
 import AustrianLawLean.TNG.OhneDokument
@@ -4079,12 +4096,14 @@ import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgJagdG.Jagdkarte
+import AustrianLawLean.VbgKBBG.Besuchsausnahmen
 import AustrianLawLean.VbgKBBG.Besuchspflicht
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgStrG.Bauabstand
+import AustrianLawLean.VbgStrG.Enteignung
 import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
@@ -4408,9 +4427,13 @@ import AustrianLawLean.WWFSG.Beguenstigte
 import AustrianLawLean.WWFSG.Eigenmittelersatz
 import AustrianLawLean.WWFSG.Finanzierungsbeitrag
 import AustrianLawLean.ZaDiG.NichtAutorisiert
+import AustrianLawLean.ZDG.Aufschub
 import AustrianLawLean.ZDG.Dauer
+import AustrianLawLean.ZDG.Dienstfreistellung
 import AustrianLawLean.ZDG.Freiwilligendienst
+import AustrianLawLean.ZDG.Strafen
 import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.ZDG.Zuweisung
 import AustrianLawLean.ZivMediatG.Eintragung
 import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten
