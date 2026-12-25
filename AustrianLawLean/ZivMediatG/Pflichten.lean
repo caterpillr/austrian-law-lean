@@ -94,8 +94,8 @@ durch dieses Gesetz besonders geschützt«. Das stützt § 32 Z 1 (`unbefugteBez
 
 * Die Pflicht zur Aufklärung der Parteien, zur Neutralität und zur persönlichen und unmittelbaren Durchführung (§ 16 Abs 2), zum
   Hinweis auf Beratungsbedarf (§ 16 Abs 3) und zur schriftlichen Festhaltung des Ergebnisses (§ 17 Abs 2).
-* Die Haftpflichtversicherung (§ 19, siehe `ZivMediatG.Eintragung`), die Mitteilungspflicht (§ 21), die Berichtspflicht der
-  Ausbildungseinrichtungen (§ 27); die Verfolgung der Verwaltungsübertretung (Zuständigkeit, Verjährung) und die
+* Die Haftpflichtversicherung (§ 19, siehe `ZivMediatG.Eintragung`), die Mitteilungspflicht (§ 21); die Berichtspflicht der
+  Ausbildungseinrichtungen (§ 27, siehe `ZivMediatG.Ausbildungseinrichtung`); die Verfolgung der Verwaltungsübertretung (Zuständigkeit, Verjährung) und die
   Konkurrenz zu anderen Delikten (etwa § 301 StGB, falls einschlägig).
 * Das Verhältnis des § 18 zu den Aussageverweigerungsrechten im Prozess und zu den Verschwiegenheitspflichten der Quellberufe.
 * Die Nichtigkeit nach § 15 Abs 2 Satz 2 und die Rückforderung (Satz 3) als Rechtsfolge im Zivilrecht; das Modell zeigt nur die
