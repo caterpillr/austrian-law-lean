@@ -10,7 +10,7 @@ gegenüber für die Einhaltung der Gewerbevorschriften einsteht. Fällt er weg, 
 einen Staatsvertrag oder ein Aufenthaltsrecht, das Erwerbsarbeit erlaubt.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 8 (`NOR40032551`) seit 1. August 2002, § 9 (`NOR40084828`) seit 1. Jänner 2007,
-§ 12 (`NOR40084831`) seit 1. Jänner 2007, § 14 (`NOR40204189`) seit 13. Juli 2018, § 15 (`NOR40032558`) seit 1. August 2002. Vor dem jeweiligen Beginn
+§ 12 (`NOR40084831`) seit 1. Jänner 2007, § 16 Abs 1 (`NOR40058312`) seit 30. November 2004, § 14 (`NOR40204189`) seit 13. Juli 2018, § 15 (`NOR40032558`) seit 1. August 2002. Vor dem jeweiligen Beginn
 gibt das Modul keine Antwort.
 
 Zitate:
@@ -22,6 +22,9 @@ Zitate:
   * § 8 Abs 4 Satz 1: „Hat eine eigenberechtigte Person das 24. Lebensjahr zurückgelegt oder erlangt eine Person, die das 24. Lebensjahr zurückgelegt hat, die Eigenberechtigung und hat sie bei der Anmeldung des Gewerbes den persönlichen Voraussetzungen nicht selbst entsprechen müssen, so darf das Gewerbe nur dann weiter ausgeübt werden, wenn sie nunmehr diesen Voraussetzungen genügt.“
   * § 8 Abs 4 Satz 2: „Die persönliche Ausübung des Gewerbes ist der Behörde anzuzeigen (§ 345 Abs. 1).“
   * § 8 Abs 5: „Alle personenbezogenen Bezeichnungen sind in der Form zu verwenden, die das Geschlecht des Trägers zum Ausdruck bringt.“
+* **§ 16 GewO** (`NOR40058312`):
+  * § 16 Abs 1 Satz 3: „Dies gilt nicht für das Gewerbe der Rauchfangkehrer (§ 94 Z 55).“
+  * § 16 Abs 1 Satz 4: „§ 9 Abs. 2 gilt in diesen Fällen mit der Maßgabe, dass die Bestellung des neues Geschäftsführers binnen einem Monat zu erfolgen hat.“
 * **§ 9 GewO** (`NOR40084828`):
   * § 9 Abs 1: „Juristische Personen und eingetragene Personengesellschaften (offene Gesellschaften und Kommanditgesellschaften) können Gewerbe ausüben, müssen jedoch einen Geschäftsführer (§ 39) bestellt haben.“
   * § 9 Abs 2 Satz 1: „Scheidet der Geschäftsführer aus, so darf das Gewerbe bis zur Bestellung eines neuen Geschäftsführers, längstens jedoch während sechs Monaten, weiter ausgeübt werden.“
@@ -68,6 +71,7 @@ zu §§ 8, 12 und 15 nicht abgefragt.
 
 * **Vor dem 24. Geburtstag geerbt: Anmelden geht trotzdem, aber mit Geschäftsführer (`erbe_unter_24`).** Die Erbschaft muss mehr als die Hälfte des Betriebs sein, und niemand darf
   ein Fortbetriebsrecht als Ehegatte oder Kind haben.
+* **Wer selbst nicht befähigt ist und seinen Geschäftsführer verliert, hat nur einen Monat (`ein_monat_bei_fehlender_befaehigung`).**
 * **Sechs Monate ohne Geschäftsführer, nicht länger (`sechs_monate_ohne_geschaeftsfuehrer`).** Die Behörde muss kürzen, wenn Gefahr besteht oder das Gewerbe zuvor schon lange ohne war;
   eine Kürzung verlängert nie.
 * **Zweistöckige Gesellschaften dürfen Organmitglieder der obersten Kapitalgesellschaft bestellen, wenn die Stellung in jeder Stufe besteht (`ketten_weg`).**
@@ -83,6 +87,10 @@ zu §§ 8, 12 und 15 nicht abgefragt.
 ## Nicht modelliert
 
 * Die Folgen des § 366 und die Entziehung (§§ 85 ff) bei Verstößen.
+* @nicht-modelliert 10007517/p16/abs2: Begriff des Befähigungsnachweises ohne eigene Rechtsfolge an dieser Stelle.
+* @nicht-modelliert 10007517/p16/abs3: Befähigung zum Ausbilden von Lehrlingen (Berufsausbildungsgesetz).
+* @nicht-modelliert 10007517/p16/abs4/satz1: Ausländische Prüfungszeugnisse nach Staatsvertrag oder Verordnung (Paket 10).
+* @nicht-modelliert 10007517/p16/abs4/satz2: Bestätigung der Behörde, Verfahren.
 * @nicht-modelliert 10007517/p8/abs4/satz2: Anzeigepflicht nach § 345 Abs 1 ohne eigene Rechtsfolge an dieser Stelle.
 * @nicht-modelliert 10007517/p8/abs5: Geschlechtergerechte Bezeichnungen, keine prüfbare Voraussetzung.
 
@@ -264,23 +272,40 @@ inductive Weiter9 where
   | darfNicht
   /-- Zwischen dem rechnerischen und dem auf den nächsten Werktag verschobenen Ende. -/
   | offen
-  /-- Vor dem Ausscheiden stellt sich die Frage nicht. -/
+  /-- Vor dem Ausscheiden stellt sich die Frage nicht; auch nicht, wenn es die Bestellung nach diesem Grund nicht gibt. -/
   | nichtErfasst
   deriving DecidableEq, Repr
 
-/-- Das rechnerische Ende der Frist: sechs Monate ab dem Ausscheiden, verkürzt durch die Behörde; eine längere Festsetzung verlängert nicht. -/
-def fristEnde9 (ausscheiden : Datum) (behoerdeBis : Option Datum) : Datum :=
-  match behoerdeBis with
-  | none => Datum.plusMonate ausscheiden 6
-  | some b => if Datum.lt b (Datum.plusMonate ausscheiden 6) then b else Datum.plusMonate ausscheiden 6
+/-- Weshalb der ausgeschiedene Geschäftsführer bestellt war. -/
+inductive Bestellgrund9 where
+  /-- § 9 Abs 1 (juristische Person, eingetragene Personengesellschaft) oder ein anderer Grund, etwa der Wohnsitz. -/
+  | paragraf9OderAnderes
+  /-- § 16 Abs 1 Satz 2: Der Inhaber kann den Befähigungsnachweis nicht erbringen. Für die Rauchfangkehrer (§ 94 Z 55) gilt das nicht. -/
+  | fehlendeBefaehigung (rauchfangkehrer : Bool)
+  deriving DecidableEq, Repr
 
-/-- **§ 9 Abs 2 Satz 1 (und die Verkürzung):** Bis zur Bestellung eines neuen Geschäftsführers, längstens aber sechs Monate, darf weiter ausgeübt werden.
-    * @key 10007517/p9/abs2/satz1 -/
-def weiterausuebung9 (tag ausscheiden : Datum) (neuBestellt behoerdeBis : Option Datum) : Option Weiter9 :=
+/-- § 16 Abs 1 Satz 4: Die Frist für den neuen Geschäftsführer beträgt, wenn er wegen fehlender Befähigung bestellt war, einen Monat, sonst die sechs Monate des § 9 Abs 2. -/
+def monateOhne9 : Bestellgrund9 → Nat
+  | .paragraf9OderAnderes => 6
+  | .fehlendeBefaehigung _ => 1
+
+/-- Das rechnerische Ende der Frist ab dem Ausscheiden, verkürzt durch die Behörde; eine längere Festsetzung verlängert nicht. -/
+def fristEnde9 (ausscheiden : Datum) (monate : Nat) (behoerdeBis : Option Datum) : Datum :=
+  match behoerdeBis with
+  | none => Datum.plusMonate ausscheiden monate
+  | some b => if Datum.lt b (Datum.plusMonate ausscheiden monate) then b else Datum.plusMonate ausscheiden monate
+
+/-- **§ 9 Abs 2 Satz 1 (und die Verkürzung), § 16 Abs 1 Satz 3 und 4:** Bis zur Bestellung eines neuen Geschäftsführers, längstens aber sechs Monate, darf weiter ausgeübt werden. War der Ausgeschiedene
+    bestellt, weil der Inhaber den Befähigungsnachweis nicht erbringen kann, ist der neue binnen einem Monat zu bestellen. **Lesart:** ‚In diesen Fällen‘ meint nur die Bestellung nach § 16 Abs 1 Satz 2; bei
+    juristischen Personen und eingetragenen Personengesellschaften, deren Geschäftsführer schon § 9 Abs 1 verlangt, bleibt es bei sechs Monaten. Rauchfangkehrer können bei fehlender Befähigung keinen
+    Geschäftsführer bestellen (Satz 3), dieser Grund kommt bei ihnen nicht vor.
+    * @key 10007517/p9/abs2/satz1
+    * @key 10007517/p16/abs1 -/
+def weiterausuebung9 (tag ausscheiden : Datum) (grund : Bestellgrund9) (neuBestellt behoerdeBis : Option Datum) : Option Weiter9 :=
   seit fassung9 tag (
-    if Datum.lt tag ausscheiden then .nichtErfasst
+    if Datum.lt tag ausscheiden || grund = .fehlendeBefaehigung true then .nichtErfasst
     else if (neuBestellt.map (Datum.le · tag)).getD false then .mitNeuemGeschaeftsfuehrer
-    else match rechtzeitigMitOderOhneVerschiebung (fristEnde9 ausscheiden behoerdeBis) tag with
+    else match rechtzeitigMitOderOhneVerschiebung (fristEnde9 ausscheiden (monateOhne9 grund) behoerdeBis) tag with
       | .ja => .darfOhne
       | .nein => .darfNicht
       | .offen => .offen)
@@ -396,10 +421,10 @@ structure Auslaender14 where
   staatsvertrag : Wertung
   /-- Darf sich nach den für sie geltenden Vorschriften zur Ausübung einer Erwerbstätigkeit bereits in Österreich aufhalten. -/
   erwerbsaufenthalt : Wertung
-  /-- Angehörige eines EU- oder EWR-Staats mit Aufenthaltsrecht, zu deren Familie die Person zählt. -/
+  /-- Die Person ist Angehörige der Familie eines Staatsangehörigen eines EU- oder EWR-Staats. -/
   familie : Option Familie14
-  /-- Der Person angehörende Angehörige (Ankerperson) hat ein Recht auf Aufenthalt oder Daueraufenthalt in einem EU- oder EWR-Staat. -/
-  ankerHatAufenthaltsrecht : Bool
+  /-- Die Person selbst genießt ein Recht auf Aufenthalt oder Daueraufenthalt in einem EU- oder EWR-Staat. -/
+  eigenesAufenthaltsrechtImEwr : Bool
   deriving DecidableEq, Repr
 
 /-- Ob die Ausübung wie durch Inländer erlaubt ist. -/
@@ -410,13 +435,15 @@ inductive Auslaender where
   deriving DecidableEq, Repr
 
 /-- **§ 14 Abs 1 Satz 1 und 2, Abs 3:** Familienangehörige nach Abs 3 dürfen ohne Rücksicht auf ihre Staatsangehörigkeit; sonst genügt ein Staatsvertrag (Satz 1) oder ein Erwerbsaufenthaltsrecht (Satz 2).
+    **Lesart** zu Abs 3: Der Relativsatz ‚die das Recht auf Aufenthalt … genießen‘ bezieht sich auf die Familienangehörigen selbst; grammatisch wäre auch ein Bezug auf die EU- oder EWR-Bürger möglich
+    (vgl. Art 23 RL 2004/38/EG, dort nicht nachgelesen).
     Fehlt beides, darf die Person nicht (VwGH Ra 2021/04/0145: nur diese Gruppen). Das Gesetz behält anderes vor (‚sofern dieses Bundesgesetz nicht anderes bestimmt‘); solche Sonderregeln sind nicht gerechnet.
     * @key 10007517/p14/abs1/satz1
     * @key 10007517/p14/abs1/satz2
     * @key 10007517/p14/abs3/satz1 -/
 def auslaenderDarf (tag : Datum) (a : Auslaender14) : Option Auslaender :=
   seit fassung14 tag (
-    if a.ankerHatAufenthaltsrecht && (a.familie.map (familienangehoerig tag)).getD false then .wieInlaender
+    if a.eigenesAufenthaltsrechtImEwr && (a.familie.map (familienangehoerig tag)).getD false then .wieInlaender
     else match Wertung.oder a.staatsvertrag a.erwerbsaufenthalt with
       | .ja => .wieInlaender
       | .nein => .darfNicht
@@ -569,19 +596,31 @@ theorem pflicht_nach_form :
 /-- **§ 9 Abs 2:** Scheidet er am 15. März 2026 aus, darf bis 15. September 2026 weiter ausgeübt werden, danach nicht; ein neuer Geschäftsführer beendet die Frage, die Behörde kann nur
     verkürzen. -/
 theorem sechs_monate_ohne_geschaeftsfuehrer :
-    weiterausuebung9 ⟨2026, 9, 15⟩ ⟨2026, 3, 15⟩ none none = some .darfOhne ∧
-    weiterausuebung9 ⟨2026, 9, 16⟩ ⟨2026, 3, 15⟩ none none = some .darfNicht ∧
-    weiterausuebung9 ⟨2026, 9, 16⟩ ⟨2026, 3, 15⟩ (some ⟨2026, 9, 1⟩) none = some .mitNeuemGeschaeftsfuehrer ∧
-    weiterausuebung9 ⟨2026, 8, 1⟩ ⟨2026, 3, 15⟩ (some ⟨2026, 9, 1⟩) none = some .darfOhne ∧
-    weiterausuebung9 ⟨2026, 5, 16⟩ ⟨2026, 3, 15⟩ none (some ⟨2026, 5, 15⟩) = some .darfNicht ∧
-    fristEnde9 ⟨2026, 3, 15⟩ (some ⟨2027, 1, 1⟩) = ⟨2026, 9, 15⟩ ∧
-    weiterausuebung9 ⟨2026, 3, 14⟩ ⟨2026, 3, 15⟩ none none = some .nichtErfasst := by decide
+    weiterausuebung9 ⟨2026, 9, 15⟩ ⟨2026, 3, 15⟩ .paragraf9OderAnderes none none = some .darfOhne ∧
+    weiterausuebung9 ⟨2026, 9, 16⟩ ⟨2026, 3, 15⟩ .paragraf9OderAnderes none none = some .darfNicht ∧
+    weiterausuebung9 ⟨2026, 9, 16⟩ ⟨2026, 3, 15⟩ .paragraf9OderAnderes (some ⟨2026, 9, 1⟩) none = some .mitNeuemGeschaeftsfuehrer ∧
+    weiterausuebung9 ⟨2026, 8, 1⟩ ⟨2026, 3, 15⟩ .paragraf9OderAnderes (some ⟨2026, 9, 1⟩) none = some .darfOhne ∧
+    weiterausuebung9 ⟨2026, 5, 16⟩ ⟨2026, 3, 15⟩ .paragraf9OderAnderes none (some ⟨2026, 5, 15⟩) = some .darfNicht ∧
+    fristEnde9 ⟨2026, 3, 15⟩ 6 (some ⟨2027, 1, 1⟩) = ⟨2026, 9, 15⟩ ∧
+    weiterausuebung9 ⟨2026, 3, 14⟩ ⟨2026, 3, 15⟩ .paragraf9OderAnderes none none = some .nichtErfasst := by decide
 
 /-- Das Fristende auf einem Sonntag (13. September 2026): am Montag, dem 14., ist offen, am 15. nicht mehr. -/
 theorem sechs_monate_wochenende :
-    weiterausuebung9 ⟨2026, 9, 13⟩ ⟨2026, 3, 13⟩ none none = some .darfOhne ∧
-    weiterausuebung9 ⟨2026, 9, 14⟩ ⟨2026, 3, 13⟩ none none = some .offen ∧
-    weiterausuebung9 ⟨2026, 9, 15⟩ ⟨2026, 3, 13⟩ none none = some .darfNicht := by decide
+    weiterausuebung9 ⟨2026, 9, 13⟩ ⟨2026, 3, 13⟩ .paragraf9OderAnderes none none = some .darfOhne ∧
+    weiterausuebung9 ⟨2026, 9, 14⟩ ⟨2026, 3, 13⟩ .paragraf9OderAnderes none none = some .offen ∧
+    weiterausuebung9 ⟨2026, 9, 15⟩ ⟨2026, 3, 13⟩ .paragraf9OderAnderes none none = some .darfNicht := by decide
+
+/-- **§ 16 Abs 1:** Wer wegen fehlender Befähigung einen Geschäftsführer bestellt hatte, hat nur einen Monat: Scheidet er am 15. März 2026 aus, darf bis 15. April weiter ausgeübt werden, danach nicht.
+    Bei der GmbH bleiben es sechs Monate (Lesart), die Behörde kann auch den Monat verkürzen, und für Rauchfangkehrer gibt es die Bestellung nach diesem Grund nicht. Ende am Samstag (15. August 2026):
+    Mariä Himmelfahrt fällt auf den Samstag, am Montag ist offen. -/
+theorem ein_monat_bei_fehlender_befaehigung :
+    weiterausuebung9 ⟨2026, 4, 15⟩ ⟨2026, 3, 15⟩ (.fehlendeBefaehigung false) none none = some .darfOhne ∧
+    weiterausuebung9 ⟨2026, 4, 16⟩ ⟨2026, 3, 15⟩ (.fehlendeBefaehigung false) none none = some .darfNicht ∧
+    weiterausuebung9 ⟨2026, 4, 16⟩ ⟨2026, 3, 15⟩ .paragraf9OderAnderes none none = some .darfOhne ∧
+    weiterausuebung9 ⟨2026, 4, 1⟩ ⟨2026, 3, 15⟩ (.fehlendeBefaehigung false) none (some ⟨2026, 3, 31⟩) = some .darfNicht ∧
+    weiterausuebung9 ⟨2026, 4, 1⟩ ⟨2026, 3, 15⟩ (.fehlendeBefaehigung true) none none = some .nichtErfasst ∧
+    weiterausuebung9 ⟨2026, 8, 17⟩ ⟨2026, 7, 15⟩ (.fehlendeBefaehigung false) none none = some .offen ∧
+    monateOhne9 .paragraf9OderAnderes = 6 ∧ monateOhne9 (.fehlendeBefaehigung false) = 1 := by decide
 
 /-- **§ 9 Abs 2 Satz 2:** Eine Gefahr oder die vorherige Zeit ohne Geschäftsführer genügt. -/
 theorem verkuerzung_beispiele :
@@ -591,7 +630,7 @@ theorem verkuerzung_beispiele :
 private def og : Rechtsform := .offeneGesellschaft
 
 /-- **§ 9 Abs 3:** Gesellschafter mit Geschäftsführung und Vertretung oder halbtags beschäftigter, voll versicherter Arbeitnehmer; 19 von 40 Stunden sind zu wenig, 20 genügen. -/
-theorem abs3_beispiele :
+theorem abs3_personengesellschaft :
     abs3Entsprochen heute og true false .greiftNicht (.gesellschafter true true) = some .entspricht ∧
     abs3Entsprochen heute og true false .greiftNicht (.gesellschafter true false) = some .entsprichtNicht ∧
     abs3Entsprochen heute og true false .greiftNicht (.arbeitnehmer ⟨20, 40, true⟩) = some .entspricht ∧
@@ -634,7 +673,7 @@ theorem auslaender_offen :
     auslaenderDarf heute (fremd .nein .nein) = some .darfNicht ∧ auslaenderDarf heute (fremd .offen .nein) = some .offen ∧
     auslaenderDarf heute (fremd .nein .offen) = some .offen ∧ auslaenderDarf ⟨2018, 7, 12⟩ (fremd .ja .ja) = none := by decide
 
-/-- **§ 14 Abs 3:** Ehegatte oder Partner, Kinder unter 21 oder mit Unterhalt und Eltern mit Unterhalt dürfen ohne Rücksicht auf die Staatsangehörigkeit. -/
+/-- **§ 14 Abs 3:** Ehegatte oder Partner, Kinder unter 21 oder mit Unterhalt und Eltern mit Unterhalt dürfen ohne Rücksicht auf die Staatsangehörigkeit, wenn sie selbst ein Aufenthaltsrecht im EWR haben. -/
 theorem familie_beispiele :
     auslaenderDarf heute ⟨.nein, .nein, some .ehegatteOderPartner, true⟩ = some .wieInlaender ∧
     auslaenderDarf heute ⟨.nein, .nein, some .ehegatteOderPartner, false⟩ = some .darfNicht ∧
@@ -670,7 +709,7 @@ theorem stichtage_voraussetzungen8 :
     ((nachpruefung8 ⟨2002, 7, 31⟩ ⟨1980, 1, 1⟩ true false true).isNone && (nachpruefung8 ⟨2002, 8, 1⟩ ⟨1980, 1, 1⟩ true false true).isSome) &&
     ((geschaeftsfuehrerPflicht9 ⟨2006, 12, 31⟩ .juristisch).isNone && (geschaeftsfuehrerPflicht9 ⟨2007, 1, 1⟩ .juristisch).isSome) &&
     ((verkuerzungPflicht9 ⟨2006, 12, 31⟩ .ja true).isNone && (verkuerzungPflicht9 ⟨2007, 1, 1⟩ .ja true).isSome) &&
-    ((weiterausuebung9 ⟨2006, 12, 31⟩ ⟨2000, 1, 1⟩ none none).isNone && (weiterausuebung9 ⟨2007, 1, 1⟩ ⟨2000, 1, 1⟩ none none).isSome) &&
+    ((weiterausuebung9 ⟨2006, 12, 31⟩ ⟨2000, 1, 1⟩ .paragraf9OderAnderes none none).isNone && (weiterausuebung9 ⟨2007, 1, 1⟩ ⟨2000, 1, 1⟩ .paragraf9OderAnderes none none).isSome) &&
     ((abs3Entsprochen ⟨2006, 12, 31⟩ .offeneGesellschaft true false .greiftNicht (.gesellschafter true true)).isNone && (abs3Entsprochen ⟨2007, 1, 1⟩ .offeneGesellschaft true false .greiftNicht (.gesellschafter true true)).isSome) &&
     ((umwandlung12 ⟨2006, 12, 31⟩ .offeneGesellschaft .kommanditgesellschaft).isNone && (umwandlung12 ⟨2007, 1, 1⟩ .offeneGesellschaft .kommanditgesellschaft).isSome) &&
     ((auslaenderDarf ⟨2018, 7, 12⟩ ⟨.ja, .ja, none, false⟩).isNone && (auslaenderDarf ⟨2018, 7, 13⟩ ⟨.ja, .ja, none, false⟩).isSome) &&
@@ -684,9 +723,9 @@ theorem stichtage_voraussetzungen8 :
 theorem raender_p8_p9 :
     nachpruefung8 ⟨2026, 12, 25⟩ ⟨2002, 12, 25⟩ true false false = some .darfNichtWeiter ∧
     nachpruefung8 ⟨2026, 12, 25⟩ ⟨2002, 12, 26⟩ true false false = some .nichtErfasst ∧
-    fristEnde9 ⟨2026, 1, 15⟩ (some ⟨2026, 7, 30⟩) = ⟨2026, 7, 15⟩ ∧ fristEnde9 ⟨2026, 1, 15⟩ (some ⟨2026, 7, 1⟩) = ⟨2026, 7, 1⟩ ∧
-    weiterausuebung9 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none none = some .darfOhne ∧
-    weiterausuebung9 ⟨2026, 4, 1⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) none = some .mitNeuemGeschaeftsfuehrer := by decide
+    fristEnde9 ⟨2026, 1, 15⟩ 6 (some ⟨2026, 7, 30⟩) = ⟨2026, 7, 15⟩ ∧ fristEnde9 ⟨2026, 1, 15⟩ 6 (some ⟨2026, 7, 1⟩) = ⟨2026, 7, 1⟩ ∧
+    weiterausuebung9 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ .paragraf9OderAnderes none none = some .darfOhne ∧
+    weiterausuebung9 ⟨2026, 4, 1⟩ ⟨2026, 3, 2⟩ .paragraf9OderAnderes (some ⟨2026, 4, 1⟩) none = some .mitNeuemGeschaeftsfuehrer := by decide
 
 /-- **§ 9 Abs 3 und § 12:** Am Tag des Ereignisses offen, davor gilt die Ausnahme; nur der Wechsel zwischen OG und KG ist geregelt. -/
 theorem raender_p9_p12 :

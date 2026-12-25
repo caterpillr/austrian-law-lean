@@ -59,7 +59,8 @@ Abfragen (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §39‘ 108 Treffer
 * **Ein in der Schweiz wohnender EWR-Bürger braucht als Geschäftsführer keinen Wohnsitz im Inland, sein Arbeitgeber ohne Wohnsitz aber muss dennoch einen bestellen (`schweiz_wohnsitz_auseinander`).**
   Abs 1 Z 2 und Abs 2a Z 2 sind verschieden weit: Abs 1 Z 2 nennt nur EWR-Wohnsitze, Abs 2a Z 2 auch die Schweiz.
 * **Bloß die Bestellung befreit den Inhaber nicht; erst die Anzeige (`befreiung_erst_mit_anzeige`).**
-* **Die Halbzeit-Anstellung zählt ab genau der Hälfte (`halbe_zeit_genuegt`).**
+* **Die Halbzeit-Anstellung zählt ab genau der Hälfte (`halbe_zeit_genuegt`), aber nur wenn ein Geschäftsführer bestellt werden muss (`freiwillig_ohne_anstellung`).**
+* **Wer eine Gewerbeberechtigung hat, kann sie niemandem übertragen (`recht_nicht_uebertragbar`).**
 
 ## Annahmen
 
@@ -69,7 +70,6 @@ Abfragen (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §39‘ 108 Treffer
 ## Nicht modelliert
 
 * Die Verwaltungsstrafe nach § 370 und die Prüfung der persönlichen Voraussetzungen des Geschäftsführers selbst (Eingabe).
-* @nicht-modelliert 10007517/p38/abs1: Persönlichkeit und Unübertragbarkeit des Rechts, Wesensbestimmung; die Ausübung durch Dritte steht in eigenen Bestimmungen.
 * @nicht-modelliert 10007517/p39/abs1/satz1: Recht zur freiwilligen Bestellung ohne Voraussetzung und Beschreibung der Verantwortung.
 * @nicht-modelliert 10007517/p39/abs4/satz1: Anzeigepflicht ohne weitere Voraussetzung; die erfolgte Anzeige ist Eingabe bei `befreiung`.
 * @nicht-modelliert 10007517/p39/abs2/s1/satz4: Übergangsrecht, das mit Ablauf des 31. Dezember 1998 erloschen ist.
@@ -127,15 +127,45 @@ def lizenz (tag : Datum) (e : Lizenzereignis) : Option Lizenzwirkung :=
     | .weiteresFreies | .weiteresAnderes => .erweitert
     | .beendigung l => if l then .endet else .eingeschraenkt)
 
+/-- Was § 38 Abs 3 Satz 2 zur Anzeige sagt. -/
+inductive Anzeige38 where
+  /-- Nach § 345 anzuzeigen. -/
+  | anzuzeigen
+  /-- Der Satz spricht nur von der Erweiterung um ein freies Gewerbe; aus ihm folgt zu anderen Ereignissen nichts. -/
+  | ausDiesemSatzNicht
+  deriving DecidableEq, Repr
+
 /-- **§ 38 Abs 3 Satz 2:** Ein weiteres freies Gewerbe ist nach § 345 anzuzeigen (es gilt § 339 Abs 2 und 3 sinngemäß).
     * @key 10007517/p38/abs3/satz2 -/
-def anzeigeNachP345 (tag : Datum) (e : Lizenzereignis) : Option Bool :=
-  seit fassung38 tag (decide (e = .weiteresFreies))
+def anzeigeNachP345 (tag : Datum) (e : Lizenzereignis) : Option Anzeige38 :=
+  seit fassung38 tag (if e = .weiteresFreies then .anzuzeigen else .ausDiesemSatzNicht)
 
 /-- **§ 38 Abs 5:** Gewerbetreibende sind Inhaber und Fortbetriebsberechtigte, sofern nicht ausdrücklich anderes bestimmt ist.
     * @key 10007517/p38/abs5 -/
 def istGewerbetreibender (tag : Datum) (inhaber fortbetriebsberechtigt ausdruecklichAnders : Bool) : Option Wertung :=
   seit fassung38 tag (if ausdruecklichAnders then .offen else .ofBool (inhaber || fortbetriebsberechtigt))
+
+/-- Wie jemand anderer das Recht ausüben will. -/
+inductive Weitergabe38 where
+  /-- Übertragung des Rechts auf eine andere Person. -/
+  | uebertragung
+  /-- Ein Dritter übt es aus. -/
+  | ausuebungDurchDritte (imGesetzBestimmt : Bool)
+  deriving DecidableEq, Repr
+
+/-- Ergebnis zu § 38 Abs 1. -/
+inductive Persoenlich38 where
+  | nichtUebertragbar
+  | zulaessig
+  | unzulaessig
+  deriving DecidableEq, Repr
+
+/-- **§ 38 Abs 1:** Lizenz und Berechtigung sind persönliche Rechte, nicht übertragbar; Dritte üben sie nur so weit aus, als das Gesetz es bestimmt.
+    * @key 10007517/p38/abs1 -/
+def weitergabe38 (tag : Datum) (w : Weitergabe38) : Option Persoenlich38 :=
+  seit fassung38 tag (match w with
+    | .uebertragung => .nichtUebertragbar
+    | .ausuebungDurchDritte g => if g then .zulaessig else .unzulaessig)
 
 /-! ## § 39 Abs 1: Wann ein Geschäftsführer zu bestellen ist -/
 
@@ -171,10 +201,14 @@ def wohnsitzPflichtEntfaellt (uebereinkommen : Bool) (b : Buergerschaft) (w : Wo
   (decide (b = .ewr) && inEwr w) ||
   (decide (b = .schweiz) && (decide (w = .schweiz) || inEwr w))
 
+/-- § 39 Abs 1 Satz 2 und 3: der Befähigungsnachweis fehlt, oder der Wohnsitz im Inland fehlt und keine der Ausnahmen Z 1 bis 3 greift. -/
+def bestellpflichtig (befaehigungsnachweisNoetigUndNichtErbringbar uebereinkommen : Bool) (b : Buergerschaft) (w : Wohnsitz) : Bool :=
+  befaehigungsnachweisNoetigUndNichtErbringbar || (decide (w ≠ .inland) && !wohnsitzPflichtEntfaellt uebereinkommen b w)
+
 /-- **§ 39 Abs 1 Satz 2:** Der Inhaber muss einen Geschäftsführer bestellen, wenn er den Befähigungsnachweis nicht erbringen kann oder keinen Wohnsitz im Inland hat (außer Z 1 bis 3).
     * @key 10007517/p39/abs1/satz2 -/
 def bestellpflicht (tag : Datum) (befaehigungsnachweisNoetigUndNichtErbringbar : Bool) (uebereinkommen : Bool) (b : Buergerschaft) (w : Wohnsitz) : Option Bool :=
-  seit fassung39 tag (befaehigungsnachweisNoetigUndNichtErbringbar || (decide (w ≠ .inland) && !wohnsitzPflichtEntfaellt uebereinkommen b w))
+  seit fassung39 tag (bestellpflichtig befaehigungsnachweisNoetigUndNichtErbringbar uebereinkommen b w)
 
 /-! ## § 39 Abs 2 und 2a: Anforderungen an den Geschäftsführer -/
 
@@ -199,6 +233,12 @@ structure Kandidat where
 structure Betrieb39 where
   inhaber : Rechtsform
   befaehigungsnachweisVorgeschrieben : Bool
+  /-- Ein natürlicher Inhaber kann den vorgeschriebenen Befähigungsnachweis nicht erbringen (§ 39 Abs 1 Satz 2). -/
+  inhaberKannNachweisNicht : Bool
+  /-- Die Übereinkommen nach § 39 Abs 1 Z 1 sind für den Inhaber gegeben. -/
+  inhaberUebereinkommen : Bool
+  inhaberBuergerschaft : Buergerschaft
+  inhaberWohnsitz : Wohnsitz
   /-- Gewerbe des § 7 Abs 5 in Form eines Industriebetriebes. -/
   industrieNachP7Abs5 : Bool
   /-- Der Geschäftsführer wird für ein anderes Konzernunternehmen mitbestellt. -/
@@ -218,12 +258,14 @@ def wohnsitzGenuegt (uebereinkommen : Bool) (b : Buergerschaft) (w : Wohnsitz) :
 
 private def halbAngestellt (a : Option Anstellung) : Bool := (a.map halbBeschaeftigt).getD false
 
-/-- Die Anstellung, die § 39 Abs 2 je nach Inhaber verlangt. -/
+/-- Die Anstellung, die § 39 Abs 2 je nach Inhaber verlangt. Beim natürlichen Inhaber gilt Satz 3 des Schlussteils nur für den nach Abs 1 zu bestellenden Geschäftsführer: Ein freiwillig bestellter braucht
+    keine Anstellung. -/
 def anstellungsBedingung (b : Betrieb39) (k : Kandidat) : Bool :=
   if !b.befaehigungsnachweisVorgeschrieben then true
   else if b.inhaber = .juristisch then
     b.industrieNachP7Abs5 || k.imVertretungsorgan || halbAngestellt k.anstellung || (b.konzernbestellung && k.konzernArbeitnehmer)
-  else halbAngestellt k.anstellung || (b.konzernbestellung && k.konzernArbeitnehmer)
+  else !bestellpflichtig b.inhaberKannNachweisNicht b.inhaberUebereinkommen b.inhaberBuergerschaft b.inhaberWohnsitz ||
+    halbAngestellt k.anstellung || (b.konzernbestellung && k.konzernArbeitnehmer)
 
 /-- **§ 39 Abs 2 und 2a:** Persönliche Voraussetzungen, Betätigung mit Anordnungsbefugnis, nachweisliche Zustimmung, Wohnsitz und, bei Befähigungsnachweis, die Anstellung oder Organzugehörigkeit. Bei einer eingetragenen Personengesellschaft gilt § 9 Abs 3 (hier offen).
     * @key 10007517/p39/abs2/satz1
@@ -236,9 +278,10 @@ def anstellungsBedingung (b : Betrieb39) (k : Kandidat) : Bool :=
     * @key 10007517/p39/abs2/s1/satz3 -/
 def entsprichtAbs2 (tag : Datum) (b : Betrieb39) (k : Kandidat) : Option Wertung :=
   seit fassung39 tag (
-    if eingetragenePersonengesellschaft b.inhaber then .offen
-    else Wertung.und k.persoenlicheVoraussetzungen (Wertung.und k.imBetriebBetaetigenMoeglich (.ofBool
-      (k.anordnungsbefugnis && k.nachweislichZugestimmt && wohnsitzGenuegt k.uebereinkommen k.buergerschaft k.wohnsitz && anstellungsBedingung b k))))
+    let gemeinsam := Wertung.und k.persoenlicheVoraussetzungen (Wertung.und k.imBetriebBetaetigenMoeglich (.ofBool
+      (k.anordnungsbefugnis && k.nachweislichZugestimmt && wohnsitzGenuegt k.uebereinkommen k.buergerschaft k.wohnsitz)))
+    if eingetragenePersonengesellschaft b.inhaber then (if gemeinsam = .nein then .nein else .offen)
+    else Wertung.und gemeinsam (.ofBool (anstellungsBedingung b k)))
 
 /-! ## § 39 Abs 3 bis 5 -/
 
@@ -273,7 +316,7 @@ private def heute : Datum := ⟨2026, 12, 25⟩
 theorem lizenz_beispiele :
     lizenz heute .ersteAnmeldung = some .begruendet ∧ lizenz heute .weiteresFreies = some .erweitert ∧
     lizenz heute (.beendigung false) = some .eingeschraenkt ∧ lizenz heute (.beendigung true) = some .endet ∧
-    anzeigeNachP345 heute .weiteresFreies = some true ∧ anzeigeNachP345 heute .weiteresAnderes = some false ∧
+    anzeigeNachP345 heute .weiteresFreies = some .anzuzeigen ∧ anzeigeNachP345 heute .weiteresAnderes = some .ausDiesemSatzNicht ∧
     istGewerbetreibender heute false true false = some .ja ∧ istGewerbetreibender heute false false false = some .nein ∧
     istGewerbetreibender heute false false true = some .offen ∧ lizenz ⟨2018, 4, 30⟩ .ersteAnmeldung = none := by decide
 
@@ -290,8 +333,8 @@ private def kandidat (a : Option Anstellung) (organ : Bool) : Kandidat :=
   { persoenlicheVoraussetzungen := .ja, imBetriebBetaetigenMoeglich := .ja, anordnungsbefugnis := true, nachweislichZugestimmt := true,
     imVertretungsorgan := organ, anstellung := a, konzernArbeitnehmer := false, uebereinkommen := false, buergerschaft := .ewr, wohnsitz := .inland }
 
-private def jur : Betrieb39 := ⟨.juristisch, true, false, false⟩
-private def nat : Betrieb39 := ⟨.natuerlich, true, false, false⟩
+private def jur : Betrieb39 := ⟨.juristisch, true, false, false, .ewr, .inland, false, false⟩
+private def nat : Betrieb39 := ⟨.natuerlich, true, true, false, .ewr, .inland, false, false⟩
 private def halb : Anstellung := ⟨20, 40, true⟩
 
 /-- **§ 39 Abs 2:** Genau die Hälfte genügt; juristische Personen auch mit Organmitglied; natürliche Inhaber brauchen den Arbeitnehmer. -/
@@ -312,6 +355,26 @@ theorem halbe_zeit_genuegt :
     entsprichtAbs2 heute jur { kandidat (some halb) false with wohnsitz := .anderswo } = some .nein ∧
     entsprichtAbs2 heute { jur with inhaber := .offeneGesellschaft } (kandidat (some halb) false) = some .offen := by decide
 
+/-- **§ 39 Abs 2:** Ein freiwillig bestellter Geschäftsführer (natürlicher Inhaber mit Befähigung und Wohnsitz im Inland) braucht keine Anstellung; ohne Wohnsitz oder ohne Befähigung schon. -/
+theorem freiwillig_ohne_anstellung :
+    entsprichtAbs2 heute { nat with inhaberKannNachweisNicht := false } (kandidat none false) = some .ja ∧
+    entsprichtAbs2 heute { nat with inhaberKannNachweisNicht := false, inhaberWohnsitz := .anderswo, inhaberBuergerschaft := .drittstaat false } (kandidat none false) = some .nein ∧
+    entsprichtAbs2 heute { nat with inhaberKannNachweisNicht := false, inhaberWohnsitz := .anderswo, inhaberBuergerschaft := .drittstaat false, inhaberUebereinkommen := true } (kandidat none false) = some .ja ∧
+    entsprichtAbs2 heute nat (kandidat none false) = some .nein := by decide
+
+/-- **§ 39 Abs 2:** Bei der Personengesellschaft schlägt ein sicher fehlendes Merkmal das Offene. -/
+theorem personengesellschaft_sicher_nein :
+    let og : Betrieb39 := { jur with inhaber := .offeneGesellschaft }
+    entsprichtAbs2 heute og { kandidat (some halb) false with nachweislichZugestimmt := false } = some .nein ∧
+    entsprichtAbs2 heute og { kandidat (some halb) false with anordnungsbefugnis := false, persoenlicheVoraussetzungen := .offen } = some .nein ∧
+    entsprichtAbs2 heute og { kandidat (some halb) false with wohnsitz := .anderswo } = some .nein ∧
+    entsprichtAbs2 heute og (kandidat none false) = some .offen := by decide
+
+/-- **§ 38 Abs 1:** Übertragen lässt sich das Recht nicht; Dritte dürfen es nur ausüben, soweit das Gesetz es bestimmt. -/
+theorem recht_nicht_uebertragbar :
+    weitergabe38 heute .uebertragung = some .nichtUebertragbar ∧ weitergabe38 heute (.ausuebungDurchDritte true) = some .zulaessig ∧
+    weitergabe38 heute (.ausuebungDurchDritte false) = some .unzulaessig := by decide
+
 /-- **§ 39 Abs 3 bis 5:** Ohne Anzeige keine Befreiung, auch bei geeigneter Person. -/
 theorem befreiung_erst_mit_anzeige :
     befreiung heute false .ja = some .nichtBefreit ∧ befreiung heute true .ja = some .bedingungErfuellt ∧
@@ -323,6 +386,7 @@ theorem befreiung_erst_mit_anzeige :
 /-- Jede Funktion antwortet erst ab dem Beginn der gelesenen Fassung: beide Grenztage. -/
 theorem stichtage_geschaeftsfuehrer39 :
     (((lizenz ⟨2018, 4, 30⟩ .ersteAnmeldung).isNone && (lizenz ⟨2018, 5, 1⟩ .ersteAnmeldung).isSome) &&
+    ((weitergabe38 ⟨2018, 4, 30⟩ .uebertragung).isNone && (weitergabe38 ⟨2018, 5, 1⟩ .uebertragung).isSome) &&
     ((anzeigeNachP345 ⟨2018, 4, 30⟩ .weiteresFreies).isNone && (anzeigeNachP345 ⟨2018, 5, 1⟩ .weiteresFreies).isSome) &&
     ((istGewerbetreibender ⟨2018, 4, 30⟩ true true false).isNone && (istGewerbetreibender ⟨2018, 5, 1⟩ true true false).isSome) &&
     ((bestellpflicht ⟨2019, 12, 31⟩ false false .ewr .inland).isNone && (bestellpflicht ⟨2020, 1, 1⟩ false false .ewr .inland).isSome) &&

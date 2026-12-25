@@ -147,15 +147,12 @@ structure Anzeige11 where
   mitBelegen : Bool
   deriving DecidableEq, Repr
 
-/-- Die Eingaben zum Übergang auf den Nachfolger. -/
-structure Uebergang11Fall where
-  vorgang : Vorgang11
-  /-- Eintragung der Umgründung im Firmenbuch. -/
-  eintragung : Datum
-  /-- Der Nachfolger erfüllt die Voraussetzungen der Ausübung. -/
+/-- Die Eingaben zum Nachfolger (Abs 5 und 6), bei Abs 3 sinngemäß zum verbleibenden Gesellschafter. -/
+structure Folgedaten11 where
+  /-- Er erfüllt die Voraussetzungen der Ausübung. -/
   erfuelltVoraussetzungen : Wertung
   anzeige : Option Anzeige11
-  /-- Der Nachfolger ist eine eingetragene Personengesellschaft oder juristische Person (Abs 5 Satz 3). -/
+  /-- Er ist eine eingetragene Personengesellschaft oder juristische Person (Abs 5 Satz 3). -/
   gesellschaft : Bool
   /-- Tag der Bestellung des Geschäftsführers. -/
   geschaeftsfuehrerBestellt : Option Datum
@@ -165,6 +162,13 @@ structure Uebergang11Fall where
   genehmigungBeantragt : Option Datum
   /-- Die Genehmigung ist erteilt. -/
   genehmigungErteilt : Bool
+  deriving DecidableEq, Repr
+
+/-- Die Eingaben zum Übergang auf den Nachfolger. -/
+structure Uebergang11Fall extends Folgedaten11 where
+  vorgang : Vorgang11
+  /-- Eintragung der Umgründung im Firmenbuch. -/
+  eintragung : Datum
   deriving DecidableEq, Repr
 
 /-- Ergebnis zum Übergang. -/
@@ -192,10 +196,10 @@ def rechtzeitigBis (ende : Datum) : Option Datum → Wertung
   | none => .nein
   | some t => rechtzeitigMitOderOhneVerschiebung ende t
 
-/-- **§ 11 Abs 6 Satz 1 und 2:** Die Anzeige (mit Belegen, VwGH Ra 2020/03/0040) und bei Gesellschaften die Bestellung des Geschäftsführers: beides innerhalb der sechs Monate; beim § 95-Gewerbe
+/-- **§ 11 Abs 6 Satz 1 und 2:** Die Anzeige (mit Belegen, VwGH Ra 2020/03/0040) und bei Gesellschaften die Bestellung des Geschäftsführers: beides innerhalb der sechs Monate ab `start`; beim § 95-Gewerbe
     genügt für den Geschäftsführer der rechtzeitige Antrag auf Genehmigung, die erst danach erteilt wird. -/
-def gehalten11 (f : Uebergang11Fall) : Wertung :=
-  let ende := fristEnde11 f.eintragung
+def gehalten11 (start : Datum) (f : Folgedaten11) : Wertung :=
+  let ende := fristEnde11 start
   let anzeige := match f.anzeige with
     | none => Wertung.nein
     | some a => if a.mitBelegen then rechtzeitigMitOderOhneVerschiebung ende a.tag
@@ -207,6 +211,20 @@ def gehalten11 (f : Uebergang11Fall) : Wertung :=
           (if f.genehmigungErteilt then .ja else .offen) else .nein)
   Wertung.und anzeige gf
 
+/-- § 11 Abs 5 und 6 ab dem Entstehen am `start` (Eintragung der Umgründung oder Ausscheiden des letzten Mitgesellschafters). -/
+def folge11 (tag start : Datum) (f : Folgedaten11) : Folge11 :=
+  if Datum.lt tag start then .nochNichtEntstanden
+  else match f.erfuelltVoraussetzungen with
+    | .nein => .keinUebergang
+    | .offen => .offen
+    | .ja => match rechtzeitigMitOderOhneVerschiebung (fristEnde11 start) tag with
+      | .ja => .entstandenFristLaeuft
+      | .offen => .offen
+      | .nein => match gehalten11 start f with
+        | .ja => .entstandenBleibt
+        | .nein => .beendet
+        | .offen => .offen
+
 /-- **§ 11 Abs 5 und 6:** Stand der Berechtigung des Nachfolgers am `tag`.
     * @key 10007517/p11/abs5/satz1
     * @key 10007517/p11/abs5/satz2
@@ -214,49 +232,43 @@ def gehalten11 (f : Uebergang11Fall) : Wertung :=
     * @key 10007517/p11/abs6/satz2 -/
 def nachfolger11 (tag : Datum) (f : Uebergang11Fall) : Option Folge11 :=
   seit fassung11 tag (
-    if !istUmgruendung f.vorgang then .nichtErfasst
-    else if Datum.lt tag f.eintragung then .nochNichtEntstanden
-    else match f.erfuelltVoraussetzungen with
-      | .nein => .keinUebergang
-      | .offen => .offen
-      | .ja => match rechtzeitigMitOderOhneVerschiebung (fristEnde11 f.eintragung) tag with
-        | .ja => .entstandenFristLaeuft
-        | .offen => .offen
-        | .nein => match gehalten11 f with
-          | .ja => .entstandenBleibt
-          | .nein => .beendet
-          | .offen => .offen)
+    if !istUmgruendung f.vorgang then .nichtErfasst else folge11 tag f.eintragung f.toFolgedaten11)
 
-/-- **§ 11 Abs 5 Satz 3:** Ist der Nachfolger eine Gesellschaft, gilt § 9 Abs 2 erster Satz sinngemäß: weiterausüben bis zur Bestellung, längstens sechs Monate ab Eintragung.
+/-- **§ 11 Abs 3:** Beim Ausscheiden des letzten Mitgesellschafters geht die Berechtigung der Personengesellschaft auf den verbleibenden Gesellschafter über, wenn er die Voraussetzungen erfüllt. Abs 5 und
+    6 gelten sinngemäß: Er zeigt den Übergang binnen sechs Monaten nach dem Ausscheiden an, und ist er eine Gesellschaft, braucht er in dieser Zeit auch den Geschäftsführer.
+    * @key 10007517/p11/abs3 -/
+def letzterGesellschafter (tag ausscheiden : Datum) (f : Folgedaten11) : Option Folge11 :=
+  seit fassung11 tag (folge11 tag ausscheiden f)
+
+/-- § 9 Abs 2 erster Satz sinngemäß (Abs 5 Satz 3), gebunden an den Stand der übergegangenen Berechtigung: Ist sie beendet oder nicht übergegangen, darf nicht ausgeübt werden. -/
+def weiterNachFolge11 (tag start : Datum) (bestellt : Option Datum) (folge : Folge11) : Option AustrianLawLean.GewO.Voraussetzungen8.Weiter9 :=
+  match folge with
+  | .entstandenFristLaeuft | .entstandenBleibt => AustrianLawLean.GewO.Voraussetzungen8.weiterausuebung9 tag start .paragraf9OderAnderes bestellt none
+  | .beendet | .keinUebergang => some .darfNicht
+  | .nochNichtEntstanden | .nichtErfasst => some .nichtErfasst
+  | .offen => match AustrianLawLean.GewO.Voraussetzungen8.weiterausuebung9 tag start .paragraf9OderAnderes bestellt none with
+    | some .darfNicht => some .darfNicht
+    | some _ => some .offen
+    | none => none
+
+/-- **§ 11 Abs 5 Satz 3:** Ist der Nachfolger eine Gesellschaft, darf er ohne Geschäftsführer bis zu dessen Bestellung, längstens sechs Monate ab Eintragung weiterausüben, wenn die Berechtigung übergegangen ist
+    und besteht (`weiterNachFolge11`); ist er keine Gesellschaft oder kein Umgründungsnachfolger, sagt dieser Satz nichts.
     * @key 10007517/p11/abs5/satz3 -/
 def nachfolgerOhneGeschaeftsfuehrer (tag : Datum) (f : Uebergang11Fall) : Option AustrianLawLean.GewO.Voraussetzungen8.Weiter9 :=
   if f.gesellschaft && istUmgruendung f.vorgang then
-    AustrianLawLean.GewO.Voraussetzungen8.weiterausuebung9 tag f.eintragung f.geschaeftsfuehrerBestellt none
+    (nachfolger11 tag f).bind (weiterNachFolge11 tag f.eintragung f.geschaeftsfuehrerBestellt)
   else none
 
-/-- **§ 11 Abs 3:** Beim Ausscheiden des letzten Mitgesellschafters geht die Berechtigung der Personengesellschaft auf den verbleibenden Gesellschafter über, wenn er die Voraussetzungen erfüllt; er hat
-    den Übergang binnen sechs Monaten nach dem Ausscheiden anzuzeigen (Abs 5 und 6 gelten sinngemäß).
-    * @key 10007517/p11/abs3 -/
-def letzterGesellschafter (tag ausscheiden : Datum) (erfuellt : Wertung) (anzeige : Option Anzeige11) : Option Folge11 :=
-  seit fassung11 tag (
-    if Datum.lt tag ausscheiden then .nochNichtEntstanden
-    else match erfuellt with
-      | .nein => .keinUebergang
-      | .offen => .offen
-      | .ja => match rechtzeitigMitOderOhneVerschiebung (fristEnde11 ausscheiden) tag with
-        | .ja => .entstandenFristLaeuft
-        | .offen => .offen
-        | .nein => match anzeige with
-          | none => .beendet
-          | some a => match rechtzeitigMitOderOhneVerschiebung (fristEnde11 ausscheiden) a.tag with
-            | .ja => if a.mitBelegen then .entstandenBleibt else .offen
-            | .nein => .beendet
-            | .offen => .offen)
+/-- **§ 11 Abs 3 mit Abs 5 Satz 3:** Dasselbe für den verbleibenden Gesellschafter, der eine Gesellschaft ist, ab dem Ausscheiden. -/
+def verbleibenderOhneGeschaeftsfuehrer (tag ausscheiden : Datum) (f : Folgedaten11) : Option AustrianLawLean.GewO.Voraussetzungen8.Weiter9 :=
+  if f.gesellschaft then (letzterGesellschafter tag ausscheiden f).bind (weiterNachFolge11 tag ausscheiden f.geschaeftsfuehrerBestellt)
+  else none
 
 /-! ## Sätze -/
 
 private def fall (erfuellt : Wertung) (anzeige : Option Anzeige11) : Uebergang11Fall :=
-  ⟨.verschmelzung, ⟨2026, 3, 16⟩, erfuellt, anzeige, false, none, false, none, false⟩
+  { vorgang := .verschmelzung, eintragung := ⟨2026, 3, 16⟩, erfuelltVoraussetzungen := erfuellt, anzeige := anzeige, gesellschaft := false, geschaeftsfuehrerBestellt := none,
+    paragraf95 := false, genehmigungBeantragt := none, genehmigungErteilt := false }
 
 /-- **§ 11 Abs 4 und 5:** Kein Umgründungsvorgang ist nicht erfasst; ohne Voraussetzungen geht nichts über; unbekannt bleibt offen. -/
 theorem umgruendung_braucht_voraussetzungen :
@@ -282,7 +294,11 @@ theorem sechs_monate_samstag :
     nachfolger11 ⟨2026, 9, 22⟩ { fall .ja none with eintragung := ⟨2026, 3, 19⟩ } = some .beendet := by decide
 
 private def gesellschaftsfall (bestellt : Option Datum) (p95 : Bool) (antrag : Option Datum) (erteilt : Bool) : Uebergang11Fall :=
-  ⟨.einbringung, ⟨2026, 3, 16⟩, .ja, some ⟨⟨2026, 9, 1⟩, true⟩, true, bestellt, p95, antrag, erteilt⟩
+  { vorgang := .einbringung, eintragung := ⟨2026, 3, 16⟩, erfuelltVoraussetzungen := .ja, anzeige := some ⟨⟨2026, 9, 1⟩, true⟩, gesellschaft := true, geschaeftsfuehrerBestellt := bestellt,
+    paragraf95 := p95, genehmigungBeantragt := antrag, genehmigungErteilt := erteilt }
+
+private def rest (erfuellt : Wertung) (anzeige : Option Anzeige11) : Folgedaten11 := (fall erfuellt anzeige).toFolgedaten11
+private def restGesellschaft (bestellt : Option Datum) : Folgedaten11 := (gesellschaftsfall bestellt false none false).toFolgedaten11
 
 /-- **§ 11 Abs 6 Satz 2:** Eine Gesellschaft ohne Geschäftsführer verliert die Berechtigung; beim § 95-Gewerbe rettet der rechtzeitige Antrag, wenn die Genehmigung erteilt wird (ungeklärt, solange nicht). -/
 theorem paragraf95_antrag_rettet :
@@ -294,14 +310,27 @@ theorem paragraf95_antrag_rettet :
     nachfolger11 ⟨2026, 10, 1⟩ (gesellschaftsfall none true (some ⟨2026, 9, 17⟩) true) = some .beendet ∧
     nachfolger11 ⟨2026, 10, 1⟩ (gesellschaftsfall none false (some ⟨2026, 9, 16⟩) true) = some .beendet := by decide
 
-/-- **§ 11 Abs 5 Satz 3:** Nur der Gesellschaftsnachfolger hat die Übergangsfrist ohne Geschäftsführer. -/
+/-- **§ 11 Abs 5 Satz 3:** Nur der Gesellschaftsnachfolger hat die Übergangsfrist ohne Geschäftsführer, und nur solange die Berechtigung besteht: Ohne Voraussetzungen oder nach der versäumten Anzeige darf er nicht. -/
 theorem nachfolger_ohne_gf :
     nachfolgerOhneGeschaeftsfuehrer ⟨2026, 9, 16⟩ (gesellschaftsfall none false none false) = some .darfOhne ∧
     nachfolgerOhneGeschaeftsfuehrer ⟨2026, 9, 17⟩ (gesellschaftsfall none false none false) = some .darfNicht ∧
+    nachfolgerOhneGeschaeftsfuehrer ⟨2026, 4, 1⟩ { gesellschaftsfall none false none false with erfuelltVoraussetzungen := .nein } = some .darfNicht ∧
+    nachfolgerOhneGeschaeftsfuehrer ⟨2026, 4, 1⟩ { gesellschaftsfall none false none false with erfuelltVoraussetzungen := .offen } = some .offen ∧
+    nachfolgerOhneGeschaeftsfuehrer ⟨2026, 10, 1⟩ { gesellschaftsfall none false none false with erfuelltVoraussetzungen := .offen } = some .darfNicht ∧
+    nachfolgerOhneGeschaeftsfuehrer ⟨2026, 3, 1⟩ (gesellschaftsfall none false none false) = some .nichtErfasst ∧
     nachfolgerOhneGeschaeftsfuehrer ⟨2026, 9, 17⟩ (fall .ja none) = none := by decide
 
+/-- **§ 11 Abs 3:** Ist der verbleibende Gesellschafter eine Gesellschaft ohne Geschäftsführer, endet die Berechtigung trotz rechtzeitiger Anzeige nach sechs Monaten; mit rechtzeitig bestelltem Geschäftsführer bleibt
+    sie, bis dahin darf er ohne ausüben. -/
+theorem verbleibende_gesellschaft :
+    letzterGesellschafter ⟨2026, 10, 1⟩ ⟨2026, 3, 16⟩ (restGesellschaft none) = some .beendet ∧
+    letzterGesellschafter ⟨2026, 10, 1⟩ ⟨2026, 3, 16⟩ (restGesellschaft (some ⟨2026, 9, 16⟩)) = some .entstandenBleibt ∧
+    verbleibenderOhneGeschaeftsfuehrer ⟨2026, 9, 16⟩ ⟨2026, 3, 16⟩ (restGesellschaft none) = some .darfOhne ∧
+    verbleibenderOhneGeschaeftsfuehrer ⟨2026, 9, 17⟩ ⟨2026, 3, 16⟩ (restGesellschaft none) = some .darfNicht ∧
+    verbleibenderOhneGeschaeftsfuehrer ⟨2026, 9, 16⟩ ⟨2026, 3, 16⟩ (rest .ja none) = none := by decide
+
 /-- **§ 11 Abs 1:** Nur juristische Personen; am Tag des Untergangs offen. -/
-theorem untergang_beispiele :
+theorem untergang_juristische_person :
     standJuristischePerson ⟨2026, 1, 1⟩ .juristisch none = some .besteht ∧
     standJuristischePerson ⟨2026, 1, 1⟩ .juristisch (some ⟨2026, 2, 1⟩) = some .besteht ∧
     standJuristischePerson ⟨2026, 2, 1⟩ .juristisch (some ⟨2026, 2, 1⟩) = some .offen ∧
@@ -320,25 +349,25 @@ theorem fortsetzung :
 /-- **§ 11 Abs 2 Satz 2 und Abs 3:** Zwei Wochen für den Liquidator (15. Juni 2026 ein Montag), sechs Monate für den letzten Gesellschafter. -/
 theorem zwei_wochen_und_letzter :
     liquidatorAnzeige ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = some .ja ∧ liquidatorAnzeige ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = some .nein ∧
-    letzterGesellschafter ⟨2026, 3, 20⟩ ⟨2026, 3, 16⟩ .ja none = some .entstandenFristLaeuft ∧
-    letzterGesellschafter ⟨2026, 9, 17⟩ ⟨2026, 3, 16⟩ .ja none = some .beendet ∧
-    letzterGesellschafter ⟨2026, 9, 17⟩ ⟨2026, 3, 16⟩ .ja (some ⟨⟨2026, 9, 16⟩, true⟩) = some .entstandenBleibt ∧
-    letzterGesellschafter ⟨2026, 9, 17⟩ ⟨2026, 3, 16⟩ .ja (some ⟨⟨2026, 9, 16⟩, false⟩) = some .offen ∧
-    letzterGesellschafter ⟨2026, 9, 17⟩ ⟨2026, 3, 16⟩ .nein none = some .keinUebergang ∧
-    letzterGesellschafter ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ .ja none = some .nochNichtEntstanden := by decide
+    letzterGesellschafter ⟨2026, 3, 20⟩ ⟨2026, 3, 16⟩ (rest .ja none) = some .entstandenFristLaeuft ∧
+    letzterGesellschafter ⟨2026, 9, 17⟩ ⟨2026, 3, 16⟩ (rest .ja none) = some .beendet ∧
+    letzterGesellschafter ⟨2026, 9, 17⟩ ⟨2026, 3, 16⟩ (rest .ja (some ⟨⟨2026, 9, 16⟩, true⟩)) = some .entstandenBleibt ∧
+    letzterGesellschafter ⟨2026, 9, 17⟩ ⟨2026, 3, 16⟩ (rest .ja (some ⟨⟨2026, 9, 16⟩, false⟩)) = some .offen ∧
+    letzterGesellschafter ⟨2026, 9, 17⟩ ⟨2026, 3, 16⟩ (rest .nein none) = some .keinUebergang ∧
+    letzterGesellschafter ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ (rest .ja none) = some .nochNichtEntstanden := by decide
 
 /-- Jede Funktion antwortet erst ab dem Beginn der gelesenen Fassung: beide Grenztage. -/
 theorem stichtage_uebergang11 :
     (((standJuristischePerson ⟨2008, 2, 26⟩ .juristisch none).isNone && (standJuristischePerson ⟨2008, 2, 27⟩ .juristisch none).isSome) &&
     ((standPersonengesellschaft ⟨2008, 2, 26⟩ .offeneGesellschaft none .fortgesetzt).isNone && (standPersonengesellschaft ⟨2008, 2, 27⟩ .offeneGesellschaft none .fortgesetzt).isSome) &&
     ((nachfolger11 ⟨2008, 2, 26⟩ (fall .ja none)).isNone && (nachfolger11 ⟨2008, 2, 27⟩ (fall .ja none)).isSome) &&
-    ((letzterGesellschafter ⟨2008, 2, 26⟩ ⟨2000, 1, 1⟩ .ja none).isNone && (letzterGesellschafter ⟨2008, 2, 27⟩ ⟨2000, 1, 1⟩ .ja none).isSome)) = true := by decide
+    ((letzterGesellschafter ⟨2008, 2, 26⟩ ⟨2000, 1, 1⟩ (rest .ja none)).isNone && (letzterGesellschafter ⟨2008, 2, 27⟩ ⟨2000, 1, 1⟩ (rest .ja none)).isSome)) = true := by decide
 
 /-- **§ 11:** Am Tag der Eintragung und des Ausscheidens läuft die Frist; ohne Auflösung besteht die Berechtigung; eine verspätete Anzeige des letzten Gesellschafters rettet nicht. -/
 theorem raender_p11 :
     nachfolger11 ⟨2026, 3, 16⟩ (fall .ja none) = some .entstandenFristLaeuft ∧
-    letzterGesellschafter ⟨2026, 3, 16⟩ ⟨2026, 3, 16⟩ .ja none = some .entstandenFristLaeuft ∧
+    letzterGesellschafter ⟨2026, 3, 16⟩ ⟨2026, 3, 16⟩ (rest .ja none) = some .entstandenFristLaeuft ∧
     standPersonengesellschaft ⟨2026, 3, 1⟩ .offeneGesellschaft none .ohneLiquidation = some .besteht ∧
-    letzterGesellschafter ⟨2026, 10, 1⟩ ⟨2026, 3, 16⟩ .ja (some ⟨⟨2026, 9, 17⟩, true⟩) = some .beendet := by decide
+    letzterGesellschafter ⟨2026, 10, 1⟩ ⟨2026, 3, 16⟩ (rest .ja (some ⟨⟨2026, 9, 17⟩, true⟩)) = some .beendet := by decide
 
 end AustrianLawLean.GewO.Uebergang11

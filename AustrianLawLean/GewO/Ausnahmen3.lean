@@ -41,7 +41,7 @@ Abfragen (25. Dezember 2026): `ris.py judikatur "GewO 1994 §4" --gericht Vwgh` 
 
 * **VwGH Ra 2017/04/0056** (`ECLI:AT:VWGH:2019:RA2017040056.L00`): § 4 Abs 4 nimmt Arbeitgeber, die lediglich die Kraftfahrzeuge ihrer Arbeitnehmer abstellen, vom Anwendungsbereich
   aus: »Damit wird eine Ausnahme vom Anwendungsbereich der GewO 1994 normiert.«
-* **VwGH 2006/04/0131** (`ECLI:AT:VWGH:2007:2006040131.X01`): Ein Parkplatz mit 95 Stellplätzen ist noch keine genehmigungspflichtige Betriebsanlage; das ist er »nur dann, wenn mehr als
+* **VwGH 2006/04/0131** (`ECLI:AT:VWGH:2007:2006040131.X01`): Ein Parkplatz mit 95 Stellplätzen ist nicht schlechthin bereits eine genehmigungspflichtige Betriebsanlage; das ist er »nur dann, wenn mehr als
   50 Kraftfahrzeuge von hausfremden Personen abgestellt werden«. Entspricht § 4 Abs 1 Z 2 (hausfremde Fahrzeuge, nicht Stellplätze).
 
 ## Befunde
@@ -103,6 +103,8 @@ inductive Wirkung3 where
   | sinngemaess
   /-- Der angefragte Paragraph oder Absatz ist nur zum Teil ausgenommen. -/
   | teilweise
+  /-- Die Nummer allein entscheidet nicht: Die Vorschriften über Anmeldung oder Befähigung stehen auch in diesem Paragraphen; zu fragen ist mit `.anmeldung` oder `.befaehigung`. -/
+  | nachInhalt
   /-- § 3 gilt nur für die im § 31 des Patentgesetzes genannten Personen hinsichtlich der Ausübung der Erfindung. -/
   | nichtErfasst
   deriving DecidableEq, Repr
@@ -110,6 +112,12 @@ inductive Wirkung3 where
 /-- § 3 Abs 1 Z 2: die Paragraphen, die ohne Einschränkung auf Absätze ausgenommen sind. -/
 def ganzAusgenommen (nr : Nat) : Bool :=
   decide (10 ≤ nr ∧ nr ≤ 14) || decide (85 ≤ nr ∧ nr ≤ 90) || [29, 30, 43, 46, 48, 93].contains nr
+
+/-- § 3 Abs 1 Z 1: die Paragraphen, die nur die Gewerbeanmeldung (§ 339) oder den Befähigungsnachweis (§ 16) regeln. -/
+def z1Ausgenommen (nr : Nat) : Bool := nr = 339 || nr = 16
+
+/-- § 3 Abs 1 Z 1: Paragraphen, in denen (auch) Vorschriften über Anmeldung oder Befähigung stehen: §§ 5, 17 bis 25, 31 und 340. **Lesart:** Die Liste ist eine Auswahl der naheliegenden Stellen, nicht abschließend. -/
+def z1Nach (nr : Nat) : Bool := nr = 5 || decide (17 ≤ nr ∧ nr ≤ 25) || nr = 31 || nr = 340
 
 /-- § 3 Abs 1 Z 2 zu den Paragraphen, die nur teilweise ausgenommen sind (§§ 8, 9, 41, 91). -/
 def teilAusgenommen (nr : Nat) (absatz ziffer : Option Nat) : Wirkung3 :=
@@ -121,6 +129,8 @@ def teilAusgenommen (nr : Nat) (absatz ziffer : Option Nat) : Wirkung3 :=
     | none => .teilweise
   | 41, some _ => .sinngemaess
   | 91, some a => if a = 2 then .nichtAnzuwenden else .sinngemaess
+  | 52, some a => if a = 1 then .teilweise else .sinngemaess
+  | 52, none => .teilweise
   | 8, none | 9, none | 41, none | 91, none => .teilweise
   | _, _ => .sinngemaess
 
@@ -135,7 +145,8 @@ def wirkung3 (tag : Datum) (erfinderUebtAus : Bool) (g : Gegenstand) : Option Wi
     if !erfinderUebtAus then .nichtErfasst
     else match g with
       | .anmeldung | .befaehigung | .anzeigepflicht52 => .nichtAnzuwenden
-      | .paragraph nr a z => if ganzAusgenommen nr then .nichtAnzuwenden else teilAusgenommen nr a z)
+      | .paragraph nr a z =>
+        if ganzAusgenommen nr || z1Ausgenommen nr then .nichtAnzuwenden else if z1Nach nr then .nachInhalt else teilAusgenommen nr a z)
 
 /-- Das Ergebnis der Untersagung. -/
 inductive Untersagung3 where
@@ -267,6 +278,15 @@ theorem erfinder_ausnahmen :
     wirkung3 heute true .anzeigepflicht52 = some .nichtAnzuwenden ∧ wirkung3 heute true (.paragraph 8 (some 5) none) = some .sinngemaess ∧
     wirkung3 heute false .anmeldung = some .nichtErfasst := by decide
 
+/-- **§ 3 Abs 1:** Keine Nummer einer ausgenommenen Vorschrift wird als sinngemäß anzuwenden beantwortet: die ganz ausgenommenen §§ 10 bis 14, 29, 30, 43, 46, 48, 85 bis 90 und 93, die §§ 16 und 339 (Befähigung und
+    Anmeldung) als nicht anzuwenden, die §§ 5, 17 bis 25, 31 und 340 als nach dem Inhalt zu fragen. Die Nachbarnummern 15, 26, 28, 84, 92, 94, 338 und 341 gelten sinngemäß. -/
+theorem nummern_nie_sinngemaess :
+    ([10, 11, 12, 13, 14, 29, 30, 43, 46, 48, 85, 86, 87, 88, 89, 90, 93, 16, 339].all fun n => wirkung3 heute true (.paragraph n none none) = some .nichtAnzuwenden) = true ∧
+    ([5, 17, 18, 19, 20, 21, 22, 23, 24, 25, 31, 340].all fun n => wirkung3 heute true (.paragraph n (some 1) none) = some .nachInhalt) = true ∧
+    ([15, 26, 28, 84, 92, 94, 338, 341].all fun n => wirkung3 heute true (.paragraph n none none) = some .sinngemaess) = true ∧
+    wirkung3 heute true (.paragraph 52 (some 1) none) = some .teilweise ∧ wirkung3 heute true (.paragraph 52 none none) = some .teilweise ∧
+    wirkung3 heute true (.paragraph 52 (some 2) none) = some .sinngemaess := by decide
+
 /-- Vor dem 14. September 2012 keine Antwort (§ 3), vor dem 1. August 2002 keine (§§ 4 und 34). -/
 theorem vor_beginn_keine_antwort :
     wirkung3 ⟨2012, 9, 13⟩ true .anmeldung = none ∧ wirkung3 ⟨2012, 9, 14⟩ true .anmeldung = some .nichtAnzuwenden ∧
@@ -306,7 +326,7 @@ theorem arbeitgeber_vor (leistungen : List Leistung4) (l : List Absteller) (h : 
   simp [garage4, seit, h4]
 
 /-- **§ 34:** Gewerbetreibende außerhalb des Geld- und Zahlungsverkehrs brauchen keine Ermächtigung; sonst regelt § 34 nichts. -/
-theorem post_beispiele :
+theorem postdienst_gewerbetreibende :
     postDienstleistung heute false true = some .keineBesondereErmaechtigung ∧
     postDienstleistung heute true true = some .nichtGeregelt ∧ postDienstleistung heute false false = some .nichtGeregelt := by decide
 

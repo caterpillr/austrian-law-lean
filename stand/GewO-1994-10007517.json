@@ -577,6 +577,14 @@
       "dateien": [
         "AustrianLawLean/GewO/Gewerbe.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Nebenrechte32.lean"
+      ]
     }
   ]
 }

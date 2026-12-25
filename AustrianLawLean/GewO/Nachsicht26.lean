@@ -24,6 +24,10 @@ Zitate:
 * **§ 13 Abs 5 Satz 2 GewO:** „Trifft auf den Rechtsträger ein Ausschlussgrund gemäß Abs. 4 zu, ist die natürliche Person nur von der Ausübung eines Gewerbes, das Tätigkeiten der Versicherungsvermittlung beinhaltet, ausgeschlossen.“
 * **§ 13 Abs 6 Satz 1 GewO:** „Eine natürliche Person, die durch das Urteil eines Gerichtes eines Gewerbes verlustig erklärt wurde oder der eine Gewerbeberechtigung auf Grund des § 87 Abs. 1 Z 3 oder 4 entzogen worden ist, ist von der Ausübung eines Gewerbes ausgeschlossen, wenn durch die Ausübung dieses Gewerbes der Zweck der mit dem Gerichtsurteil ausgesprochenen Verlustigerklärung des Gewerbes oder der Entziehung auf Grund des § 87 Abs. 1 Z 3 oder 4 vereitelt werden könnte.“
 * **§ 13 Abs 7 Satz 1 GewO:** „Andere Rechtsträger als natürliche Personen sind von der Ausübung des Gewerbes ausgeschlossen, wenn eine natürliche Person, der ein maßgebender Einfluss auf den Betrieb der Geschäfte des betreffenden Rechtsträgers zusteht, gemäß Abs. 1 bis 3, 5 oder 6 von der Gewerbeausübung ausgeschlossen ist.“
+* **§ 13 Abs 1 Satz 2 GewO:** „Von der Ausübung eines Gastgewerbes sind natürliche Personen ausgeschlossen, wenn gegen sie eine nicht getilgte gerichtliche Verurteilung wegen Übertretung der §§ 28 bis 31a des Suchtmittelgesetzes, BGBl. I Nr. 112/1997, in der jeweils geltenden Fassung, vorliegt.“
+* **§ 13 Abs 1 letzter Satz GewO:** „Die Bestimmungen dieses Absatzes gelten auch, wenn mit den angeführten Ausschlussgründen vergleichbare Tatbestände im Ausland verwirklicht wurden.“
+* **§ 13 Abs 8 Satz 1 GewO:** „Natürliche Personen und andere Rechtsträger als natürliche Personen, denen die Gewerbeberechtigung gemäß § 87 Abs. 1 Z 3a entzogen oder betreffend die ein Feststellungsbescheid gemäß § 344a Abs. 1 oder 3 erlassen worden ist, sind von der Ausübung eines Gewerbes für die Dauer von fünf Jahren ab Rechtskraft der Entziehung der Gewerbeberechtigung gemäß § 87 Abs. 1 Z 3a oder des Feststellungsbescheides gemäß § 344a Abs. 1 oder 3 ausgeschlossen.“
+* **§ 13 Abs 8 Satz 2 GewO:** „Dieser Ausschluss gilt auch für Personen, denen ein maßgebender Einfluss auf den Betrieb der Geschäfte eines gemäß dem ersten Satz ausgeschlossenen anderen Rechtsträgers als einer natürlichen Person zum Zeitpunkt des Eintritts der Wirksamkeit des Ausschlusses zugestanden ist.“
 * **§ 13 Abs 8 Satz 3 GewO:** „Von diesem Ausschluss kann eine Nachsicht gemäß § 26 nicht erteilt werden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -39,6 +43,7 @@ Abfrage (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §26‘ 134 Treffer,
 
 * **Die Nachsicht braucht einen Antrag (`ohne_antrag_nichts`) und wird versagt, wenn noch ein anderer Ausschlussgrund vorliegt (`anderer_grund_sperrt`).**
 * **Von der fünfjährigen Sperre nach § 13 Abs 8 gibt es keine Nachsicht (`keine_nachsicht_abs8`).**
+* **Wer wegen Suchtgift verurteilt ist, darf kein Gasthaus führen, andere Gewerbe schon (`gastgewerbe_suchtmittel`); nach bestimmten Entziehungen gilt fünf Jahre lang eine Sperre (`sperre_fuenf_jahre`).**
 * **Ein maßgebender Einfluss auf eine insolvente Firma schließt die Person selbst aus, bei bloßer Versicherungsvermittlung nur von dieser (`einfluss_umfang`).**
 
 ## Annahmen
@@ -48,16 +53,9 @@ Abfrage (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §26‘ 134 Treffer,
 
 ## Nicht modelliert
 
-* § 13 Abs 1 Satz 2 (Gastgewerbe nach dem Suchtmittelgesetz) und Auslandstatbestände.
-* Das Verfahren über die Nachsicht; die Sätze zum Ausland in § 13 Abs 4, 5 und 7 (die Vergleichbarkeit ist Eingabe).
+* Das Verfahren über die Nachsicht.
+* Ob die Sperre nach § 13 Abs 8 auch bei einer Rechtskraft vor dem 23. Juli 2024 gilt (Übergangsrecht nicht geprüft).
 * @nicht-modelliert 10007517/p28a/t1: die Bestimmung ist entfallen.
-* @nicht-modelliert 10007517/p13/abs1/s1/satz1: Ausschluss vom Gastgewerbe nach dem Suchtmittelgesetz.
-* @nicht-modelliert 10007517/p13/abs1/s1/satz5: Gleichstellung ausländischer Tatbestände; die Vergleichbarkeit ist eine Eingabe.
-* @nicht-modelliert 10007517/p13/abs2/satz2: Gleichstellung ausländischer Tatbestände.
-* @nicht-modelliert 10007517/p13/abs3/s1: Gleichstellung ausländischer Tatbestände.
-* @nicht-modelliert 10007517/p13/abs4/satz2: Gleichstellung ausländischer Tatbestände.
-* @nicht-modelliert 10007517/p13/abs8/satz1: die fünfjährige Sperre selbst; gerechnet wird nur, dass es von ihr keine Nachsicht gibt.
-* @nicht-modelliert 10007517/p13/abs8/satz2: Erstreckung der Sperre auf Personen mit maßgebendem Einfluss.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -69,7 +67,8 @@ namespace AustrianLawLean.GewO.Nachsicht26
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
-open AustrianLawLean.GewO.Gewerbe (Ausschluss schliesstAus finanzAusschluss)
+open AustrianLawLean.GewO
+open AustrianLawLean.GewO.Gewerbe (Ausschluss Grund13 Umfang13 Sperre13 schliesstAus finanzAusschluss vergleichbar13)
 
 /-- Beginn der gelesenen Fassung des § 13. -/
 def fassung13 : Datum := ⟨2024, 7, 23⟩
@@ -79,15 +78,6 @@ def fassung26 : Datum := ⟨2010, 8, 1⟩
 def fassung27 : Datum := ⟨2007, 1, 1⟩
 
 /-! ## § 13 Abs 4 bis 7: weitere Ausschlussgründe -/
-
-/-- Von welchen Gewerben ein Ausschluss gilt. -/
-inductive Umfang13 where
-  | jedesGewerbe
-  | nurVersicherungsvermittlung
-  /-- Gewerbe mit Versicherungs- oder Kreditvermittlung. -/
-  | versicherungsUndKreditvermittlung
-  | nichtAusDiesemAbsatz
-  deriving DecidableEq, Repr
 
 /-- Die Eingaben zu § 13 Abs 4. -/
 structure Insolvenz13 where
@@ -127,33 +117,34 @@ def zweckAusschluss13 (tag : Datum) (verlustigErklaertOderEntzogenOderP91 : Bool
 /-- **§ 13 Abs 7:** Ein Rechtsträger ist ausgeschlossen, wenn eine Person mit maßgebendem Einfluss nach Abs 1 bis 3, 5 oder 6 ausgeschlossen ist.
     * @key 10007517/p13/abs7/satz1
     * @key 10007517/p13/abs7/satz2 -/
-def rechtstraegerAusschluss13 (tag : Datum) (personNachAbs123456 personNachAbs4 : Bool) : Option Umfang13 :=
+def rechtstraegerAusschluss13 (tag : Datum) (personNachAbs1bis3Abs5Oder6 personNachAbs4 : Bool) : Option Umfang13 :=
   seit fassung13 tag (
-    if personNachAbs123456 then .jedesGewerbe
+    if personNachAbs1bis3Abs5Oder6 then .jedesGewerbe
     else if personNachAbs4 then .nurVersicherungsvermittlung
     else .nichtAusDiesemAbsatz)
 
+/-! ## § 13 Abs 1 Satz 2 und Abs 8 -/
+
+/-- **§ 13 Abs 1 Satz 2:** Wer nach den §§ 28 bis 31a SMG verurteilt ist und dessen Verurteilung nicht getilgt ist, ist vom Gastgewerbe ausgeschlossen; eine ausländische Tat zählt, wenn sie vergleichbar ist.
+    * @key 10007517/p13/abs1/s1/satz1
+    * @key 10007517/p13/abs1/s1/satz5 -/
+def gastgewerbeAusschluss13 (tag : Datum) (verurteiltNachP28bis31aSMG getilgt : Bool) (ausland : Option Wertung) : Option Sperre13 :=
+  seit fassung13 tag ⟨.verurteilung, if verurteiltNachP28bis31aSMG && !getilgt then .gastgewerbe else .nichtAusDiesemAbsatz, vergleichbar13 ausland⟩
+
+/-- **§ 13 Abs 8 Satz 1 und 2:** Fünf Jahre ab Rechtskraft der Entziehung nach § 87 Abs 1 Z 3a oder des Feststellungsbescheides nach § 344a Abs 1 oder 3 ausgeschlossen ist, wen die Entziehung oder
+    der Bescheid betrifft, und jede Person, der beim Eintritt der Wirksamkeit ein maßgebender Einfluss auf den ausgeschlossenen Rechtsträger (keine natürliche Person) zugestanden ist.
+    **Lesart:** Die fünf Jahre sind ein Zeitablauf, an dem keine Handlung hängt; der Tag mit gleicher Zahl zählt noch, ohne Verschiebung auf einen Werktag.
+    * @key 10007517/p13/abs8/satz1
+    * @key 10007517/p13/abs8/satz2 -/
+def sperreAbs8 (tag rechtskraft : Datum) (selbstBetroffen massgebenderEinflussBeiWirksamkeit : Bool) : Option Sperre13 :=
+  seit fassung13 tag ⟨.sperreAbs8,
+    if (selbstBetroffen || massgebenderEinflussBeiWirksamkeit) && Datum.le rechtskraft tag && Datum.le tag (Datum.plusJahre rechtskraft 5) then .jedesGewerbe
+    else .nichtAusDiesemAbsatz, .ja⟩
+
 /-! ## §§ 26 und 27: Nachsicht -/
 
-/-- Die Ausschlussgründe, um die es bei der Nachsicht geht. -/
-inductive Grund13 where
-  /-- § 13 Abs 1: Verurteilung. -/
-  | verurteilung
-  /-- § 13 Abs 2: Finanzstrafe. -/
-  | finanzstrafe
-  /-- § 13 Abs 3: Insolvenz eines Rechtsträgers. -/
-  | insolvenzRechtstraeger
-  /-- § 13 Abs 4: Insolvenz bei Vermittlungsgewerben. -/
-  | insolvenzVermittlung
-  /-- § 13 Abs 5: maßgebender Einfluss. -/
-  | massgebenderEinfluss
-  /-- § 13 Abs 6: Entziehung oder Verlustigerklärung. -/
-  | entziehung
-  /-- § 13 Abs 8: fünfjährige Sperre. -/
-  | sperreAbs8
-  deriving DecidableEq, Repr
-
-/-- Die Gründe aus der Eingabe von `Gewerbe` (§ 13 Abs 1 bis 3): Verurteilung (Tage und Tilgung wie dort), Finanzstrafe, Insolvenz mangels Vermögens.
+/-- Die feststehenden Gründe aus der Eingabe von `Gewerbe`: Verurteilung (Tage und Tilgung wie dort), Finanzstrafe, Insolvenz mangels Vermögens und die weiteren Ausschlüsse. Gründe mit offener Vergleichbarkeit
+    stehen nicht darin; wer die Nachsicht beantragt, führt sie bei Bedarf selbst an.
     * @key 10007517/p13/abs1/satz1
     * @key 10007517/p13/abs1/z1/satz1
     * @key 10007517/p13/abs1/z1/lita
@@ -165,11 +156,15 @@ inductive Grund13 where
     * @key 10007517/p13/abs2/satz1
     * @key 10007517/p13/abs3/satz1
     * @key 10007517/p13/abs3/z1
-    * @key 10007517/p13/abs3/z2 -/
+    * @key 10007517/p13/abs3/z2
+    * @key 10007517/p13/abs2/satz2
+    * @key 10007517/p13/abs3/s1
+    * @key 10007517/p13/abs4/satz2 -/
 def gruendeAus (a : Ausschluss) : List Grund13 :=
   (if a.verurteilungen.any schliesstAus then [Grund13.verurteilung] else []) ++
   (if a.finanzvergehen.any finanzAusschluss then [.finanzstrafe] else []) ++
-  (if a.insolvenzMangelsVermoegenUndEinsichtLaeuft then [.insolvenzRechtstraeger] else [])
+  (if a.insolvenzMangelsVermoegenUndEinsichtLaeuft then [.insolvenzRechtstraeger] else []) ++
+  (a.weitere.filter fun s => decide (s.steht = .ja ∧ s.umfang ≠ .nichtAusDiesemAbsatz)).map (·.grund)
 
 /-- Das Ergebnis eines Nachsichtsantrags. -/
 inductive Nachsicht where
@@ -271,6 +266,44 @@ theorem einfluss_umfang :
     vermittlungsAusschluss13 heute { insolvenz with restschuldbefreiungUnwiderrufen := true } = some .nichtAusDiesemAbsatz ∧
     zweckAusschluss13 heute true .ja = some .ja ∧ zweckAusschluss13 heute true .offen = some .offen ∧ zweckAusschluss13 heute false .ja = some .nein := by decide
 
+/-- **§ 13 Abs 1 Satz 2:** Nur das Gastgewerbe ist gesperrt; getilgt oder nicht verurteilt sperrt nichts, eine ausländische Tat mit offener Vergleichbarkeit bleibt offen. -/
+theorem gastgewerbe_suchtmittel :
+    (gastgewerbeAusschluss13 heute true false none).map (fun s => Gewerbe.ausuebung (.reglementiertesGewerbe 26) { weitere := [s] } true true) = some .ausgeschlossen ∧
+    (gastgewerbeAusschluss13 heute true false none).map (fun s => Gewerbe.ausuebung .freiesGewerbe { weitere := [s] } true true) = some .darfAusueben ∧
+    (gastgewerbeAusschluss13 heute true false (some .offen)).map (fun s => Gewerbe.ausuebung (.reglementiertesGewerbe 26) { weitere := [s] } true true) = some .ausschlussOffen ∧
+    (gastgewerbeAusschluss13 heute true false (some .nein)).map (fun s => Gewerbe.ausuebung (.reglementiertesGewerbe 26) { weitere := [s] } true true) = some .darfAusueben ∧
+    (gastgewerbeAusschluss13 heute true true none).map (·.umfang) = some .nichtAusDiesemAbsatz ∧
+    (gastgewerbeAusschluss13 heute false false none).map (·.umfang) = some .nichtAusDiesemAbsatz := by decide
+
+/-- **§ 13 Abs 8:** Vom Tag der Rechtskraft bis zum Tag mit gleicher Zahl fünf Jahre danach; auch wer beim Wirksamwerden maßgebenden Einfluss hatte. -/
+theorem sperre_fuenf_jahre :
+    (sperreAbs8 ⟨2025, 3, 10⟩ ⟨2025, 3, 10⟩ true false).map (·.umfang) = some .jedesGewerbe ∧
+    (sperreAbs8 ⟨2025, 3, 9⟩ ⟨2025, 3, 10⟩ true false).map (·.umfang) = some .nichtAusDiesemAbsatz ∧
+    (sperreAbs8 ⟨2030, 3, 10⟩ ⟨2025, 3, 10⟩ true false).map (·.umfang) = some .jedesGewerbe ∧
+    (sperreAbs8 ⟨2030, 3, 11⟩ ⟨2025, 3, 10⟩ true false).map (·.umfang) = some .nichtAusDiesemAbsatz ∧
+    (sperreAbs8 ⟨2026, 1, 1⟩ ⟨2025, 3, 10⟩ false true).map (·.umfang) = some .jedesGewerbe ∧
+    (sperreAbs8 ⟨2026, 1, 1⟩ ⟨2025, 3, 10⟩ false false).map (·.umfang) = some .nichtAusDiesemAbsatz ∧
+    (sperreAbs8 ⟨2026, 1, 1⟩ ⟨2025, 3, 10⟩ true false).map (fun s => Gewerbe.ausuebung .freiesGewerbe { weitere := [s] } true true) = some .ausgeschlossen := by decide
+
+/-- **§ 13 Abs 4 bis 7:** Mit dem Ergebnis dieser Absätze darf nicht ausgeübt werden; ohne Angabe, ob das Gewerbe vermittelt, bleibt es offen, ein Gewerbe ohne Vermittlung ist nicht gesperrt. -/
+theorem weitere_sperren_binden :
+    let v : Sperre13 := ⟨.insolvenzVermittlung, .versicherungsUndKreditvermittlung, .ja⟩
+    let n : Sperre13 := ⟨.massgebenderEinfluss, .nurVersicherungsvermittlung, .ja⟩
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [v], vermittlungInhalt := some .kredit } true true = .ausgeschlossen ∧
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [v], vermittlungInhalt := some .keine } true true = .darfAusueben ∧
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [v] } true true = .ausschlussOffen ∧
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [n], vermittlungInhalt := some .versicherung } true true = .ausgeschlossen ∧
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [n], vermittlungInhalt := some .kredit } true true = .darfAusueben ∧
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [n], vermittlungInhalt := some .beides } true true = .ausgeschlossen ∧
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [⟨.entziehung, .jedesGewerbe, .offen⟩] } true true = .ausschlussOffen ∧
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [⟨.entziehung, .jedesGewerbe, .ja⟩] } true true = .ausgeschlossen ∧
+    Gewerbe.ausuebung .freiesGewerbe { verurteilungen := [{ listendelikt := true, ausland := some .offen }] } true true = .ausschlussOffen ∧
+    Gewerbe.ausuebung .freiesGewerbe { verurteilungen := [{ listendelikt := true, ausland := some .nein }] } true true = .darfAusueben ∧
+    Gewerbe.ausuebung .freiesGewerbe { verurteilungen := [{ listendelikt := true, ausland := some .ja }] } true true = .ausgeschlossen ∧
+    Gewerbe.ausuebung .freiesGewerbe { finanzvergehen := [{ geldstrafeCent := 100000, jahreSeitBestrafung := 1, ausland := some .offen }] } true true = .ausschlussOffen ∧
+    Gewerbe.ausuebung .freiesGewerbe { finanzvergehen := [{ geldstrafeCent := 100000, jahreSeitBestrafung := 1, ausland := some .ja }] } true true = .ausgeschlossen ∧
+    gruendeAus { weitere := [v, ⟨.entziehung, .jedesGewerbe, .offen⟩, ⟨.verurteilung, .nichtAusDiesemAbsatz, .ja⟩] } = [.insolvenzVermittlung] := by decide
+
 /-- **§ 13 Abs 1 bis 3:** Die Gründe kommen aus der Eingabe von `Gewerbe`. -/
 theorem gruende_aus_eingabe :
     gruendeAus {} = [] ∧ gruendeAus { insolvenzMangelsVermoegenUndEinsichtLaeuft := true } = [.insolvenzRechtstraeger] ∧
@@ -284,6 +317,8 @@ theorem stichtage_nachsicht26 :
     ((zweckAusschluss13 ⟨2024, 7, 22⟩ true .ja).isNone && (zweckAusschluss13 ⟨2024, 7, 23⟩ true .ja).isSome) &&
     ((rechtstraegerAusschluss13 ⟨2024, 7, 22⟩ true true).isNone && (rechtstraegerAusschluss13 ⟨2024, 7, 23⟩ true true).isSome) &&
     ((nachsicht26 ⟨2010, 7, 31⟩ (antrag [.verurteilung] [.verurteilung] .ja)).isNone && (nachsicht26 ⟨2010, 8, 1⟩ (antrag [.verurteilung] [.verurteilung] .ja)).isSome) &&
-    ((nachsicht27 ⟨2006, 12, 31⟩ true .ja).isNone && (nachsicht27 ⟨2007, 1, 1⟩ true .ja).isSome)) = true := by decide
+    ((nachsicht27 ⟨2006, 12, 31⟩ true .ja).isNone && (nachsicht27 ⟨2007, 1, 1⟩ true .ja).isSome) &&
+    ((gastgewerbeAusschluss13 ⟨2024, 7, 22⟩ true false none).isNone && (gastgewerbeAusschluss13 ⟨2024, 7, 23⟩ true false none).isSome) &&
+    ((sperreAbs8 ⟨2024, 7, 22⟩ ⟨2024, 1, 1⟩ true false).isNone && (sperreAbs8 ⟨2024, 7, 23⟩ ⟨2024, 1, 1⟩ true false).isSome)) = true := by decide
 
 end AustrianLawLean.GewO.Nachsicht26

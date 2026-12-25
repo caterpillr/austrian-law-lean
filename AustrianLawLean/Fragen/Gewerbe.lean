@@ -100,10 +100,11 @@ theorem frage_maengelruege :
 open GewO.Fortbetrieb41 in
 /-- **Frage:** Sie erben die Tischlerei Ihres Ehepartners, haben aber keine Meisterprüfung. Dürfen Sie
     weitermachen?
-    **Antwort:** Ja, als überlebender Ehegatte dürfen Sie den Betrieb weiterführen. Ohne die nötige Befähigung
-    müssen Sie aber rasch einen gewerberechtlichen Geschäftsführer bestellen. Das ist eine Person, die für die
-    fachlich richtige Arbeit und das Gewerberecht geradesteht. Die Behörde kann auf Antrag darauf verzichten,
-    wenn niemand gefährdet wird. -/
+    **Antwort:** Ja, aber erst nach der Verlassenschaft: Zuerst führt sie den Betrieb fort, Ihr Recht als
+    überlebender Ehegatte beginnt, wenn ihres endet (§ 43 Abs 1 GewO). Den Fortbetrieb müssen Sie dann ohne unnötigen
+    Aufschub der Bezirksverwaltungsbehörde anzeigen. Ohne die nötige Befähigung müssen Sie außerdem rasch einen
+    gewerberechtlichen Geschäftsführer bestellen, eine Person, die für die fachlich richtige Arbeit und das
+    Gewerberecht geradesteht; die Behörde kann auf Antrag darauf verzichten, wenn niemand gefährdet wird. -/
 theorem frage_tischlerei_geerbt :
     fortbetriebsrecht ⟨2026, 12, 25⟩ ⟨.vonTodesWegen, true, false, false⟩ .ehegatteOderPartner = some .steht ∧
     geschaeftsfuehrerNoetig ⟨2026, 12, 25⟩ true false false true = some (.zuBestellen false) ∧
@@ -116,8 +117,8 @@ open GewO.Voraussetzungen8 in
     Behörde muss die Frist verkürzen, wenn ohne Geschäftsführer Menschen besonders gefährdet sind. Das gilt
     auch, wenn Sie in den zwei Jahren davor zusammen länger als sechs Monate ohne waren. -/
 theorem frage_geschaeftsfuehrer_weg :
-    weiterausuebung9 ⟨2026, 12, 25⟩ ⟨2026, 10, 1⟩ none none = some .darfOhne ∧
-    weiterausuebung9 ⟨2027, 6, 1⟩ ⟨2026, 10, 1⟩ none none = some .darfNicht ∧
+    weiterausuebung9 ⟨2026, 12, 25⟩ ⟨2026, 10, 1⟩ .paragraf9OderAnderes none none = some .darfOhne ∧
+    weiterausuebung9 ⟨2027, 6, 1⟩ ⟨2026, 10, 1⟩ .paragraf9OderAnderes none none = some .darfNicht ∧
     verkuerzungPflicht9 ⟨2026, 12, 25⟩ .nein true = some .zuVerkuerzen ∧
     verkuerzungPflicht9 ⟨2026, 12, 25⟩ .ja false = some .zuVerkuerzen := by
   decide

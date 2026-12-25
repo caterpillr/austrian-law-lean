@@ -84,7 +84,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu diesen Bestimmungen nicht abgefragt.
+Abfragen des Reviews (25. Dezember 2026): zu §§ 20, 21 und 25 keine Treffer, zu § 22 Treffer, die kein Ergebnis ändern; zu § 24 nicht abgefragt.
 
 ## Befunde
 
@@ -105,6 +105,15 @@ Zu diesen Bestimmungen nicht abgefragt.
 * @nicht-modelliert 10007517/p20/abs1/satz3: Gestaltungsvorgabe zur Anrechenbarkeit an Hochschulen.
 * @nicht-modelliert 10007517/p21/abs1/satz1: Einordnung der Meisterprüfung als Zugangsweg.
 * @nicht-modelliert 10007517/p21/abs1/satz2: Niveauvorgabe nach § 20 Abs 1.
+* @nicht-modelliert 10007517/p21/abs2/z1/satz2: Inhalt des Teils B von Modul 1.
+* @nicht-modelliert 10007517/p21/abs2/z1/satz3: Beispiele zum Inhalt.
+* @nicht-modelliert 10007517/p21/abs2/z2/satz2: Inhalt des Teils B von Modul 2.
+* @nicht-modelliert 10007517/p21/abs2/z3/satz2: Inhalt der schriftlichen Prüfung.
+* @nicht-modelliert 10007517/p21/abs2/z4: Ausbilderprüfung oder Ausbilderkurs nach dem Berufsausbildungsgesetz; Modul 4 steht nur in der Liste.
+* @nicht-modelliert 10007517/p22/abs5/z1/satz2: Kurzform der Bezeichnung.
+* @nicht-modelliert 10007517/p22/abs5/z2/satz2: Kurzform der Bezeichnung.
+* @nicht-modelliert 10007517/p22/abs5/z3/satz2: Kurzform der Bezeichnung.
+* @nicht-modelliert 10007517/p22/abs5/z4/satz2: Kurzform der Bezeichnung.
 * @nicht-modelliert 10007517/p22/abs1: Gestaltungsvorgabe an die Prüfungsordnungen.
 * @nicht-modelliert 10007517/p22/abs2/satz1: Abweichende Gestaltung der Prüfungsordnungen, Vorgabe an den Verordnungsgeber.
 * @nicht-modelliert 10007517/p22/abs2/satz2: Sollvorschrift zur Beschreibung der Lernergebnisse.
@@ -169,11 +178,7 @@ inductive Teil21 where
 /-- Die Gesamtheit der Module 1 bis 5.
     * @key 10007517/p21/abs2/satz1
     * @key 10007517/p21/abs2/z1/satz1
-    * @key 10007517/p21/abs2/z1/satz2
-    * @key 10007517/p21/abs2/z1/satz3
     * @key 10007517/p21/abs2/z2/satz1
-    * @key 10007517/p21/abs2/z2/satz2
-    * @key 10007517/p21/abs2/z4
     * @key 10007517/p21/abs2/z5 -/
 def alleTeile : List Teil21 := [.modul1A, .modul1B, .modul2A, .modul2B, .modul3, .modul4, .modul5]
 
@@ -188,8 +193,7 @@ def abzulegen (tag : Datum) (lehrabschluss : Bool) (monateUnunterbrochenDurchZeu
     | _ => true)
 
 /-- **§ 21 Abs 2 Z 3:** Das Modul 3 ist eine mindestens fünfstündige schriftliche Prüfung.
-    * @key 10007517/p21/abs2/z3/satz1
-    * @key 10007517/p21/abs2/z3/satz2 -/
+    * @key 10007517/p21/abs2/z3/satz1 -/
 def modul3Dauer (tag : Datum) (minuten : Nat) : Option Bool :=
   seit fassung21 tag (decide (300 ≤ minuten))
 
@@ -271,13 +275,9 @@ inductive Bezeichnung22 where
     * @key 10007517/p22/abs4/z10
     * @key 10007517/p22/abs5/satz1
     * @key 10007517/p22/abs5/z1/satz1
-    * @key 10007517/p22/abs5/z1/satz2
     * @key 10007517/p22/abs5/z2/satz1
-    * @key 10007517/p22/abs5/z2/satz2
     * @key 10007517/p22/abs5/z3/satz1
-    * @key 10007517/p22/abs5/z3/satz2
-    * @key 10007517/p22/abs5/z4/satz1
-    * @key 10007517/p22/abs5/z4/satz2 -/
+    * @key 10007517/p22/abs5/z4/satz1 -/
 def bezeichnung22 (tag : Datum) (g : Gewerbe22) (bestanden : Bool) : Option Bezeichnung22 :=
   seit fassung22 tag (
     if !bestanden then .keineAusAbs4Oder5
@@ -345,7 +345,7 @@ def unternehmerpruefungVollstaendig (tag : Datum) (schriftlich muendlich : Bool)
 private def heute : Datum := ⟨2026, 12, 25⟩
 
 /-- **§§ 20 Abs 2, 25:** Ohne Eigenberechtigung kein Antritt; die Unternehmerprüfung braucht beide Teile. -/
-theorem antritt_beispiele :
+theorem antritt_pruefungen :
     antritt heute false = some .ausgeschlossen ∧ antritt heute true = some .nichtAusgeschlossen ∧
     antritt ⟨2017, 12, 31⟩ true = none ∧
     unternehmerpruefungVollstaendig heute true true = some true ∧ unternehmerpruefungVollstaendig heute true false = some false ∧

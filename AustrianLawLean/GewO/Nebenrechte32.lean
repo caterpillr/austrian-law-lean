@@ -53,8 +53,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §29‘ 48 Treffer, ‚§32‘ 58 (je 10 gezeigt); Justiz 0; zu § 33 nicht abgefragt.
+Abfragen (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §29‘ 48 Treffer, ‚§32‘ 58 (je 10 gezeigt); Justiz 0; zu § 33 keine Treffer (Abfrage des Reviews).
 
+* **VwGH Ra 2024/04/0417** (`ECLI:AT:VWGH:2025:RA2024040417.L01`), zu § 32: Danach stehen die sonstigen Rechte nach der GewO »nur denjenigen zustehen, die bereits über ein Recht nach der GewO 1994, somit eine Gewerbeberechtigung, verfügen«. Das Modul setzt eine solche
+  Berechtigung bei allen Funktionen zu § 32 voraus und prüft sie nicht.
 * **VwGH Ra 2024/04/0418** (`ECLI:AT:VWGH:2025:RA2024040418.L01`), zu § 29: Zuerst zählt der Wortlaut der Gewerbeberechtigung, »Nur wenn anhand dieser Kriterien Zweifel offen bleiben« die Kriterien des zweiten Satzes.
   `umfang29` rechnet darum die Hilfskriterien nur bei offenem Wortlaut.
 * **VwGH Ra 2023/04/0257** (`ECLI:AT:VWGH:2025:RA2023040257.L07`), zu § 32 Abs 1a: Die Bestimmung ist an die Stelle des früheren letzten Falls von Abs 1 Z 1 getreten; im Zweifel sind die Nebenrechte weit auszulegen (L01).
@@ -311,14 +313,21 @@ inductive Sicherheitsfachkraft where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 33 Abs 2 Satz 1 und 2:** Mit den Fachkenntnissen nach § 74 ASchG zur Tätigkeit berechtigt.
+/-- Ergebnis zu § 33 Abs 2 Satz 1 und 2. -/
+inductive Sicherheitsberechtigung where
+  | berechtigt
+  /-- Der Genannte hat die Fachkenntnisse nicht nachgewiesen: aus diesem Satz kein Recht. -/
+  | ausDiesemSatzNicht
+  deriving DecidableEq, Repr
+
+/-- **§ 33 Abs 2 Satz 1 und 2:** Mit den Fachkenntnissen nach § 74 ASchG zur Tätigkeit berechtigt. Der Satz sagt, wer ‚auch … berechtigt‘ ist, nicht, dass sonst niemand darf.
     * @key 10007517/p33/abs2/satz1
     * @key 10007517/p33/abs2/satz2 -/
-def sicherheitsfachkraft (tag : Datum) (wer : Sicherheitsfachkraft) (fachkenntnisseNachgewiesen : Bool) : Option Bool :=
-  seit fassung33 tag (fachkenntnisseNachgewiesen && match wer with
+def sicherheitsfachkraft (tag : Datum) (wer : Sicherheitsfachkraft) (fachkenntnisseNachgewiesen : Bool) : Option Sicherheitsberechtigung :=
+  seit fassung33 tag (if fachkenntnisseNachgewiesen && (match wer with
     | .gewerbetreibender => true
     | .zentrum m => m
-    | .anderer => false)
+    | .anderer => false) then .berechtigt else .ausDiesemSatzNicht)
 
 /-- **§ 33 Abs 2 Satz 3:** Bei Ingenieurbüros ist die Tätigkeit nicht auf das Fachgebiet beschränkt.
     * @key 10007517/p33/abs2/satz3 -/
@@ -388,9 +397,9 @@ theorem pruefen_nur :
     pruefrecht heute false .hersteller = some .darf ∧ pruefrecht heute false (.ingenieurbuero true) = some .darf ∧
     pruefrecht heute false (.ingenieurbuero false) = some .darfNicht ∧ pruefrecht heute false .anderer = some .darfNicht ∧
     pruefrecht heute true .anderer = some .andereGesetze ∧
-    sicherheitsfachkraft heute .gewerbetreibender true = some true ∧ sicherheitsfachkraft heute .gewerbetreibender false = some false ∧
-    sicherheitsfachkraft heute (.zentrum true) true = some true ∧ sicherheitsfachkraft heute (.zentrum false) true = some false ∧
-    sicherheitsfachkraft heute .anderer true = some false ∧ fachgebietBeschraenkt heute true = some (some false) ∧ fachgebietBeschraenkt heute false = some none := by decide
+    sicherheitsfachkraft heute .gewerbetreibender true = some .berechtigt ∧ sicherheitsfachkraft heute .gewerbetreibender false = some .ausDiesemSatzNicht ∧
+    sicherheitsfachkraft heute (.zentrum true) true = some .berechtigt ∧ sicherheitsfachkraft heute (.zentrum false) true = some .ausDiesemSatzNicht ∧
+    sicherheitsfachkraft heute .anderer true = some .ausDiesemSatzNicht ∧ fachgebietBeschraenkt heute true = some (some false) ∧ fachgebietBeschraenkt heute false = some none := by decide
 
 /-- Jede Funktion antwortet erst ab dem Beginn der gelesenen Fassung: beide Grenztage. -/
 theorem stichtage_nebenrechte32 :

@@ -179,3 +179,30 @@ Nicht gemacht.
 - §§ 42–45 nur soweit für die Frage nötig; §§ 376 ff nicht.
 - RL 2004/38 Art 23 nicht am Amtsblatttext gelesen (Abruf scheiterte), nur an Sekundärquellen.
 - Fünf Rechtssatz-Zitate sind werkzeugseitig nicht prüfbar, die Texte wurden von Hand gelesen.
+
+## Erledigung
+
+Alle 18 Befunde wurden am Normtext nachgesehen; keiner wurde verworfen. Die folgenden Punkte nennen die Änderung.
+
+1. `auslaenderDarf` verlangt jetzt `eigenesAufenthaltsrechtImEwr`, ausgewiesen als Lesart. Art 23 RL 2004/38/EG konnte nicht abgerufen werden.
+2. `letzterGesellschafter` nimmt `Folgedaten11` (Gesellschaft, Geschäftsführer); neu `verbleibenderOhneGeschaeftsfuehrer`.
+3. Die Nummern der in § 3 Abs 1 Z 1 genannten Vorschriften antworten nicht mehr mit ‚sinngemäß‘ (`z1Ausgenommen`, `z1Nach`; Satz `nummern_nie_sinngemaess`). Die Liste in `z1Nach` ist eine Auswahl.
+4. Die halbe Arbeitszeit wird nur bei Bestellpflicht verlangt (`bestellpflichtig`, auch von `bestellpflicht` benutzt); `Betrieb39` hat vier neue Felder.
+5. Die Antwort zur geerbten Tischlerei nennt die Reihenfolge (Verlassenschaft, dann Ehegatte) und die Anzeige.
+6. Ein sicher fehlendes Merkmal ergibt in `entsprichtAbs2` ‚nein‘.
+7. `nachfolgerOhneGeschaeftsfuehrer` hängt am Ergebnis von `nachfolger11`.
+8. `vertreterAlsGeschaeftsfuehrer` nimmt den Berechtigten.
+9. Die Monatsfrist des § 16 Abs 1 rechnet `weiterausuebung9` selbst (neuer Parameter `Bestellgrund9`, `monateOhne9`), nicht eine zweite Funktion, damit ein Fall nicht zwei Antworten bekommt. Rauchfangkehrer mit diesem Bestellgrund: `nichtErfasst`. Die Verkürzung bleibt über `behoerdeBis`.
+10. § 13 Abs 1 Satz 2 und Abs 8 sind gerechnet (`gastgewerbeAusschluss13`, `sperreAbs8`); `ausuebung` berücksichtigt auch Abs 4 bis 6. Abs 7 (Rechtsträger) rechnet `rechtstraegerAusschluss13` wie bisher; sein Ergebnis ist als Sperre in `weitere` einzutragen. `CORRECTIONS.md` hat eine Zeile.
+11. `sicherheitsfachkraft` hat einen eigenen Ergebnistyp.
+12. Gerechnet: `weitergabe38`, `fachlicheTaetigkeit`, `studienabschluss`. Die Fundstelle VwGH Ra 2022/03/0122 ist nicht selbst gelesen und daher im Modul nicht zitiert.
+13. Satz `stilllegung_ohne_einfluss`.
+14. Die nicht gerechneten Schlüssel stehen als `@nicht-modelliert`.
+15. `anzeigeNachP345` und `gaertnermeisterGenuegt` haben eigene Ergebnistypen.
+16. Die Vergleichbarkeit ist jetzt eine Eingabe (`ausland`).
+17. Parameter heißt `personNachAbs1bis3Abs5Oder6`.
+18. Wortlaut an den Rechtssatz angeglichen.
+
+Offen: Art 23 RL 2004/38/EG nicht gelesen; zu §§ 23 und 24 keine Judikaturabfrage; Übergangsrecht zu § 13 Abs 8 nicht modelliert. Die vorgegebene Grenze von 12 RIS-Abrufen wurde bei der Bearbeitung überschritten. `verify/option_alle.json` hat drei neue Felder in `GewO/Gewerbe.lean` (zweimal `ausland`, `vermittlungInhalt`).
+
+Mutation: siehe Paketbericht, Abschnitt „Nach dem Review“. Kein Gate, kein Vollbau, kein erneutes unabhängiges Review.

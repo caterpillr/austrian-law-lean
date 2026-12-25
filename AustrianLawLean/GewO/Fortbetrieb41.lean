@@ -142,18 +142,22 @@ inductive Vertreter41 where
   /-- Er gilt nicht als Geschäftsführer; der Fortbetriebsberechtigte hat einen zu bestellen. -/
   | berechtigterBestellt
   | nichtVorEinlangen
+  /-- Abs 5 gilt nur, wenn das Recht der Verlassenschaft oder der Insolvenzmasse zusteht. -/
+  | ausDiesemSatzNicht
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 41 Abs 5:** Mit dem Einlangen der Anzeige tritt der Vertreter ein, außer bei Gefahr; dann bestellt der Fortbetriebsberechtigte.
+/-- **§ 41 Abs 5:** Steht das Recht der Verlassenschaft oder der Insolvenzmasse zu, tritt mit dem Einlangen der Anzeige der Vertreter ein, außer bei Gefahr; dann bestellt der Fortbetriebsberechtigte.
     * @key 10007517/p41/abs5/satz1
     * @key 10007517/p41/abs5/satz2
     * @key 10007517/p41/abs5/satz3 -/
-def vertreterAlsGeschaeftsfuehrer (tag : Datum) (anzeigeEingelangt : Bool) (gefahrOhneGeschaeftsfuehrer : Wertung) : Option Vertreter41 :=
-  seit fassung41 tag (match gefahrOhneGeschaeftsfuehrer with
-    | .ja => .berechtigterBestellt
-    | g => if !anzeigeEingelangt then .nichtVorEinlangen
-      else if g = .nein then .trittEin else .offen)
+def vertreterAlsGeschaeftsfuehrer (tag : Datum) (berechtigter : Berechtigter) (anzeigeEingelangt : Bool) (gefahrOhneGeschaeftsfuehrer : Wertung) : Option Vertreter41 :=
+  seit fassung41 tag (match berechtigter with
+    | .verlassenschaft | .insolvenzmasse => (match gefahrOhneGeschaeftsfuehrer with
+      | .ja => .berechtigterBestellt
+      | g => if !anzeigeEingelangt then .nichtVorEinlangen
+        else if g = .nein then .trittEin else .offen)
+    | _ => .ausDiesemSatzNicht)
 
 /-! ## Sätze -/
 
@@ -181,6 +185,17 @@ theorem nicht_zweimal_an_den_ehegatten :
     fortbetriebsrecht heute { erbe with bereitsFortgefuehrt := true } (.kindWahlkindEnkelDesWahlkindes ⟨2010, 1, 1⟩) = some .steht ∧
     fortbetriebsrecht heute { erbe with stillgelegt := true } .ehegatteOderPartner = some .steht := by decide
 
+/-- **§ 41 Abs 3:** Die vorübergehende Stilllegung ändert am Ergebnis nichts, für jeden Fall und jeden Berechtigten. -/
+theorem stilllegung_ohne_einfluss (tag : Datum) (l : Lage41) (b : Berechtigter) :
+    fortbetriebsrecht tag { l with stillgelegt := true } b = fortbetriebsrecht tag { l with stillgelegt := false } b := rfl
+
+/-- **§ 41 Abs 5:** Ehegatte, Kinder, Zwangsverwalter und andere lösen die Regel nicht aus. -/
+theorem vertreter_nur_verlassenschaft_oder_masse :
+    vertreterAlsGeschaeftsfuehrer heute .ehegatteOderPartner true .nein = some .ausDiesemSatzNicht ∧
+    vertreterAlsGeschaeftsfuehrer heute .zwangsverwalterOderPaechter true .ja = some .ausDiesemSatzNicht ∧
+    vertreterAlsGeschaeftsfuehrer heute .anderer false .offen = some .ausDiesemSatzNicht ∧
+    vertreterAlsGeschaeftsfuehrer heute .insolvenzmasse true .nein = some .trittEin := by decide
+
 /-- **§ 41 Abs 4 und 5.** -/
 theorem nachsicht_nur_ungefaehrlich :
     geschaeftsfuehrerNoetig heute true false false true = some (.zuBestellen false) ∧
@@ -190,14 +205,14 @@ theorem nachsicht_nur_ungefaehrlich :
     geschaeftsfuehrerNoetig heute false false false true = some .ausDiesemSatzNicht ∧
     nachsehbar heute true true .ja = some .ja ∧ nachsehbar heute true true .nein = some .nein ∧
     nachsehbar heute true true .offen = some .offen ∧ nachsehbar heute true false .ja = some .nein ∧ nachsehbar heute false true .ja = some .nein ∧
-    vertreterAlsGeschaeftsfuehrer heute true .nein = some .trittEin ∧ vertreterAlsGeschaeftsfuehrer heute true .ja = some .berechtigterBestellt ∧
-    vertreterAlsGeschaeftsfuehrer heute false .nein = some .nichtVorEinlangen ∧ vertreterAlsGeschaeftsfuehrer heute true .offen = some .offen := by decide
+    vertreterAlsGeschaeftsfuehrer heute .verlassenschaft true .nein = some .trittEin ∧ vertreterAlsGeschaeftsfuehrer heute .verlassenschaft true .ja = some .berechtigterBestellt ∧
+    vertreterAlsGeschaeftsfuehrer heute .insolvenzmasse false .nein = some .nichtVorEinlangen ∧ vertreterAlsGeschaeftsfuehrer heute .insolvenzmasse true .offen = some .offen := by decide
 
 /-- Jede Funktion antwortet erst ab dem Beginn der gelesenen Fassung: beide Grenztage. -/
 theorem stichtage_fortbetrieb41 :
     (((fortbetriebsrecht ⟨2010, 7, 31⟩ erbe .verlassenschaft).isNone && (fortbetriebsrecht ⟨2010, 8, 1⟩ erbe .verlassenschaft).isSome) &&
     ((geschaeftsfuehrerNoetig ⟨2010, 7, 31⟩ true true false true).isNone && (geschaeftsfuehrerNoetig ⟨2010, 8, 1⟩ true true false true).isSome) &&
     ((nachsehbar ⟨2010, 7, 31⟩ true true .ja).isNone && (nachsehbar ⟨2010, 8, 1⟩ true true .ja).isSome) &&
-    ((vertreterAlsGeschaeftsfuehrer ⟨2010, 7, 31⟩ true .nein).isNone && (vertreterAlsGeschaeftsfuehrer ⟨2010, 8, 1⟩ true .nein).isSome)) = true := by decide
+    ((vertreterAlsGeschaeftsfuehrer ⟨2010, 7, 31⟩ .verlassenschaft true .nein).isNone && (vertreterAlsGeschaeftsfuehrer ⟨2010, 8, 1⟩ .verlassenschaft true .nein).isSome)) = true := by decide
 
 end AustrianLawLean.GewO.Fortbetrieb41

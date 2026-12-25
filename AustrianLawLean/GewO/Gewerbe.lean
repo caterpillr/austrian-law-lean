@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Gewerbe: Gewerbsmäßigkeit, freie und reglementierte Gewerbe, Anmeldung, Ausschlussgründe
 
@@ -89,9 +91,8 @@ Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die e
   ausdrücklich angeführt ist; das ist im Modell ein Parameter (hier: nicht angeführt, also frei).
 * **Freie Gewerbe brauchen keinen Befähigungsnachweis, aber die Anmeldung
   (`freies_gewerbe_nur_anmeldung`):** Erst mit der Gewerbeanmeldung darf ausgeübt werden.
-* **Ausschlussgründe gehen vor (`ausschluss_geht_vor`):** Wer ausgeschlossen ist, darf nie ausüben,
-  auch nicht nach Anmeldung und mit Befähigungsnachweis, solange keine Nachsicht nach § 26 GewO
-  erteilt ist (die Behörde „hat“ sie zu erteilen, wenn die Gefahr der Wiederholung bzw. die
+* **Ausschlussgründe gehen vor (`ausschluss_geht_vor`, `darf_nur_ohne_ausschluss`):** Wer ausgeschlossen ist, darf nie ausüben,
+  auch nicht nach Anmeldung und mit Befähigungsnachweis; ist offen, ob eine ausländische Tat vergleichbar ist, bleibt auch die Antwort offen. Nachsicht nach §§ 26, 27 GewO hebt den betroffenen Grund auf; er steht dann nicht in der Eingabe (die Behörde „hat“ sie zu erteilen, wenn die Gefahr der Wiederholung bzw. die
   Zahlungsunfähigkeit nicht mehr zu befürchten ist; Bescheid, nicht modelliert).
 * **Schwelle bei Verurteilungen (`grenze_drei_monate`):** Genau 90 Tage Freiheitsstrafe schließen
   nicht aus, 91 Tage ja; ebenso 180 und 181 Tagessätze.
@@ -101,8 +102,8 @@ Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die e
 ## Nicht modelliert
 
 * Die Nachsicht von den Ausschlussgründen (§§ 26, 27 GewO) steht in `GewO.Nachsicht26`.
-* § 13 Abs 1 Satz 2 (Gastgewerbe: Verurteilung nach §§ 28 bis 31a SMG) und die Gleichstellung ausländischer
-  Verurteilungen im Auslandssatz des § 13 Abs 1.
+* Die Vergleichbarkeit ausländischer Tatbestände (§ 13 Abs 1, 2 und 3) ist eine Wertung der Eingabe; den Gastgewerbe-Ausschluss nach §§ 28 bis 31a SMG, die Ausschlüsse nach § 13 Abs 4 bis 7 und die
+  fünfjährige Sperre nach Abs 8 rechnet `GewO.Nachsicht26` als `Sperre13`, die hier bindet.
 * Die Einordnung einer konkreten Tätigkeit unter eine Ziffer des § 94 oder unter ein freies Gewerbe
   (Parameter `angefuehrt`), die Teilgewerbe des § 31 (nur als Wert), die Ausnahmen des § 2 im Einzelnen
   (Abs 2 bis 11); die Aufzählung der Ausnahmen in `Ausnahme` ist eine Auswahl. Die §§ 3, 4 und 34
@@ -111,8 +112,7 @@ Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die e
   (§ 1 Abs 6), Standort und Betriebsanlage, Entziehung (§ 87) sowie die Fristen der Tilgung und der
   Einsicht in die Insolvenzdatei (Parameter).
 * Nicht hier, sondern in eigenen Modulen: Nebenrechte und Umfang (§§ 29, 32, 33, `GewO.Nebenrechte32`),
-  Geschäftsführer (§§ 9, 39, `GewO.Voraussetzungen8` und `GewO.Geschaeftsfuehrer39`), die
-  Ausschlussgründe des § 13 Abs 4 bis 7 (`GewO.Nachsicht26`; Abs 8 nur bei der Nachsicht).
+  Geschäftsführer (§§ 9, 39, `GewO.Voraussetzungen8` und `GewO.Geschaeftsfuehrer39`).
 * Die Umrechnung von Tagessätzen in die Ersatzfreiheitsstrafe: Ist die Geldstrafe in Tagessätzen
   bemessen, zählt nur im Zusammentreffen mit einer Freiheitsstrafe auch ihre Ersatzfreiheitsstrafe
   mit (**Lesart** des Satzes „Bei Verhängung einer Freiheitsstrafe und einer Geldstrafe sind
@@ -125,6 +125,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 1, 2, 5, 13, 16, 94, 339 GewO, VwGH Ra 2024/04/0338 | `ausschluss_geht_vor`, `freies_gewerbe_nur_anmeldung`, `grenze_drei_monate`
 
 namespace AustrianLawLean.GewO.Gewerbe
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Gewerbsmäßigkeit (§ 1) -/
 
@@ -243,7 +245,14 @@ structure Verurteilung where
   geldstrafe : Geldstrafe := .keine
   /-- Z 2: Die Verurteilung ist getilgt. -/
   getilgt : Bool := false
+  /-- § 13 Abs 1 letzter Satz: `none`: verwirklicht im Inland; sonst im Ausland, mit der Wertung, ob der Tatbestand vergleichbar ist. -/
+  ausland : Option Wertung := none
   deriving DecidableEq, Repr
+
+/-- Ob ein Tatbestand zählt: im Inland (`none`) ja, im Ausland nach der Wertung der Vergleichbarkeit. -/
+def vergleichbar13 : Option Wertung → Wertung
+  | none => .ja
+  | some w => w
 
 /-- § 13 Abs 1 Z 1 lit b: Die Tage, die für „mehr als drei Monate Freiheitsstrafe“ zählen: die
     Freiheitsstrafe, dazu die Ersatzfreiheitsstrafe einer nicht in Tagessätzen bemessenen Geldstrafe,
@@ -255,14 +264,21 @@ def freiheitTage (v : Verurteilung) : Nat :=
   | .inTagessaetzen _ e => if v.freiheitsstrafeTage > 0 then e else 0
   | .nichtInTagessaetzen e => e
 
-/-- § 13 Abs 1: Die Verurteilung schließt von der Gewerbeausübung aus. Ein Monat gilt als dreißig
-    Tage: „drei Monate übersteigenden“ heißt mehr als 90 Tage. -/
-def schliesstAus (v : Verurteilung) : Bool :=
-  !v.getilgt &&
-  (v.listendelikt || decide (90 < freiheitTage v) ||
+/-- § 13 Abs 1 Z 1: Delikt der lit a oder Strafe über der Schwelle der lit b. -/
+def schwelle13 (v : Verurteilung) : Bool :=
+  v.listendelikt || decide (90 < freiheitTage v) ||
     match v.geldstrafe with
     | .inTagessaetzen n _ => decide (180 < n)
-    | _ => false)
+    | _ => false
+
+/-- § 13 Abs 1: Die Verurteilung schließt fest von der Gewerbeausübung aus (`false` heißt nicht ‚nein‘, wenn die Vergleichbarkeit einer ausländischen Tat offen ist, siehe `schliesstAusOffen`). Ein Monat gilt
+    als dreißig Tage: „drei Monate übersteigenden“ heißt mehr als 90 Tage. -/
+def schliesstAus (v : Verurteilung) : Bool :=
+  !v.getilgt && decide (vergleichbar13 v.ausland = .ja) && schwelle13 v
+
+/-- Ob die Verurteilung ausschlösse, die Vergleichbarkeit der ausländischen Tat aber offen ist. -/
+def schliesstAusOffen (v : Verurteilung) : Bool :=
+  !v.getilgt && decide (vergleichbar13 v.ausland = .offen) && schwelle13 v
 
 /-- § 13 Abs 2: Bestrafung durch eine Finanzstrafbehörde wegen Schmuggels, Abgabenhinterziehung und
     ähnlicher Vergehen. Geldstrafe in Cent. -/
@@ -270,24 +286,110 @@ structure Finanzvergehen where
   geldstrafeCent : Nat
   zusaetzlichFreiheitsstrafe : Bool := false
   jahreSeitBestrafung : Nat
+  /-- § 13 Abs 2 letzter Satz: `none`: im Inland; sonst im Ausland, mit der Wertung der Vergleichbarkeit. -/
+  ausland : Option Wertung := none
+
+/-- § 13 Abs 2: die Voraussetzungen der Geldstrafe und der Frist. -/
+def finanzSchwelle (f : Finanzvergehen) : Bool :=
+  (decide (72600 < f.geldstrafeCent) || f.zusaetzlichFreiheitsstrafe) && decide (f.jahreSeitBestrafung < 5)
 
 /-- § 13 Abs 2: „Geldstrafe von mehr als 726 €“ (72 600 Cent) oder neben einer Geldstrafe eine
     Freiheitsstrafe, und „noch nicht fünf Jahre vergangen“. -/
 def finanzAusschluss (f : Finanzvergehen) : Bool :=
-  (decide (72600 < f.geldstrafeCent) || f.zusaetzlichFreiheitsstrafe) && decide (f.jahreSeitBestrafung < 5)
+  decide (vergleichbar13 f.ausland = .ja) && finanzSchwelle f
 
-/-- Alle Ausschlussgründe, die das Modell kennt. -/
+/-- Ob das Finanzvergehen ausschlösse, die Vergleichbarkeit aber offen ist. -/
+def finanzAusschlussOffen (f : Finanzvergehen) : Bool :=
+  decide (vergleichbar13 f.ausland = .offen) && finanzSchwelle f
+
+/-- Die Ausschlussgründe nach § 13 (für die Nachsicht). -/
+inductive Grund13 where
+  /-- § 13 Abs 1: Verurteilung. -/
+  | verurteilung
+  /-- § 13 Abs 2: Finanzstrafe. -/
+  | finanzstrafe
+  /-- § 13 Abs 3: Insolvenz eines Rechtsträgers. -/
+  | insolvenzRechtstraeger
+  /-- § 13 Abs 4: Insolvenz bei Vermittlungsgewerben. -/
+  | insolvenzVermittlung
+  /-- § 13 Abs 5: maßgebender Einfluss. -/
+  | massgebenderEinfluss
+  /-- § 13 Abs 6: Entziehung oder Verlustigerklärung. -/
+  | entziehung
+  /-- § 13 Abs 8: fünfjährige Sperre. -/
+  | sperreAbs8
+  deriving DecidableEq, Repr
+
+/-- Von welchen Gewerben ein Ausschluss gilt. -/
+inductive Umfang13 where
+  | jedesGewerbe
+  /-- § 13 Abs 1 Satz 2: nur das Gastgewerbe. -/
+  | gastgewerbe
+  | nurVersicherungsvermittlung
+  /-- Gewerbe mit Versicherungs- oder Kreditvermittlung. -/
+  | versicherungsUndKreditvermittlung
+  | nichtAusDiesemAbsatz
+  deriving DecidableEq, Repr
+
+/-- Ob das Gewerbe Vermittlungstätigkeiten beinhaltet (§ 13 Abs 4, 5 und 7). -/
+inductive Vermittlung13 where
+  | keine
+  | versicherung
+  | kredit
+  | beides
+  deriving DecidableEq, Repr
+
+/-- Ein festgestellter oder möglicher Ausschluss nach § 13 Abs 1 Satz 2 oder Abs 3 bis 8. Die Rechnung steht in `GewO.Nachsicht26`. Ist über eine Nachsicht (§§ 26, 27) entschieden, steht der Grund
+    nicht mehr in der Liste. -/
+structure Sperre13 where
+  grund : Grund13
+  umfang : Umfang13
+  /-- Ob der Grund vorliegt (bei ausländischen Tatbeständen die Vergleichbarkeit). -/
+  steht : Wertung
+  deriving DecidableEq, Repr
+
+/-- Ob der Umfang des Ausschlusses das Gewerbe erfaßt; ohne Angabe zur Vermittlung bleibt es offen. -/
+def trifft13 (e : Einordnung) (v : Option Vermittlung13) : Umfang13 → Wertung
+  | .jedesGewerbe => .ja
+  | .gastgewerbe => .ofBool (decide (e = .reglementiertesGewerbe zGastgewerbe))
+  | .nurVersicherungsvermittlung => match v with
+    | none => .offen
+    | some i => .ofBool (decide (i = .versicherung ∨ i = .beides))
+  | .versicherungsUndKreditvermittlung => match v with
+    | none => .offen
+    | some i => .ofBool (decide (i ≠ .keine))
+  | .nichtAusDiesemAbsatz => .nein
+
+/-- Alle Ausschlussgründe, die das Modell kennt. Gründe, von denen Nachsicht erteilt wurde (§§ 26, 27), werden nicht angeführt. -/
 structure Ausschluss where
   verurteilungen : List Verurteilung := []
   finanzvergehen : List Finanzvergehen := []
   /-- § 13 Abs 3: Insolvenzverfahren mangels Vermögens nicht eröffnet, und die Einsichtsfrist der
       Insolvenzdatei läuft noch. -/
   insolvenzMangelsVermoegenUndEinsichtLaeuft : Bool := false
+  /-- Ausschlüsse nach § 13 Abs 1 Satz 2 und Abs 3 (Ausland) bis 8. -/
+  weitere : List Sperre13 := []
+  /-- Vermittlungstätigkeiten des Gewerbes; `none`: nicht angegeben. -/
+  vermittlungInhalt : Option Vermittlung13 := none
 
-/-- Ob ein Ausschlussgrund nach § 13 Abs 1 bis 3 vorliegt. -/
+/-- Ob ein Ausschluss von jedem Gewerbe feststeht. `false` heißt nicht ‚nein‘: Ausschlüsse von einzelnen Gewerben und offene Vergleichbarkeiten zeigt `ausschlussW`. -/
 def ausgeschlossen (a : Ausschluss) : Bool :=
   a.verurteilungen.any schliesstAus || a.finanzvergehen.any finanzAusschluss ||
-  a.insolvenzMangelsVermoegenUndEinsichtLaeuft
+  a.insolvenzMangelsVermoegenUndEinsichtLaeuft ||
+  a.weitere.any (fun s => decide (s.umfang = .jedesGewerbe ∧ s.steht = .ja))
+
+/-- Ob ein Ausschluss für dieses Gewerbe feststeht. -/
+def ausschlussFest (e : Einordnung) (a : Ausschluss) : Bool :=
+  ausgeschlossen a || a.weitere.any (fun s => decide (Wertung.und s.steht (trifft13 e a.vermittlungInhalt s.umfang) = .ja))
+
+/-- Ob ein Ausschluss für dieses Gewerbe möglich, aber nicht entschieden ist. -/
+def ausschlussMoeglich (e : Einordnung) (a : Ausschluss) : Bool :=
+  a.verurteilungen.any schliesstAusOffen || a.finanzvergehen.any finanzAusschlussOffen ||
+  a.weitere.any (fun s => decide (Wertung.und s.steht (trifft13 e a.vermittlungInhalt s.umfang) = .offen))
+
+/-- Ob die Person von diesem Gewerbe ausgeschlossen ist. -/
+def ausschlussW (e : Einordnung) (a : Ausschluss) : Wertung :=
+  if ausschlussFest e a then .ja else if ausschlussMoeglich e a then .offen else .nein
 
 /-! ## Ausübung -/
 
@@ -298,6 +400,8 @@ inductive Ausuebung where
   | ausgeschlossen
   | befaehigungsnachweisFehlt
   | anmeldungFehlt
+  /-- Alles andere ist erfüllt, aber ob ein Ausschluss besteht, ist nicht entschieden. -/
+  | ausschlussOffen
   | darfAusueben
   deriving DecidableEq, Repr
 
@@ -308,21 +412,87 @@ def ausuebung (e : Einordnung) (a : Ausschluss) (befaehigung angemeldet : Bool) 
   match befaehigungsnachweis e with
   | none => .gewerbeordnungGiltNicht
   | some noetig =>
-    if ausgeschlossen a then .ausgeschlossen
+    if ausschlussW e a = .ja then .ausgeschlossen
     else if noetig && !befaehigung then .befaehigungsnachweisFehlt
     else if !angemeldet then .anmeldungFehlt
+    else if ausschlussW e a = .offen then .ausschlussOffen
     else .darfAusueben
 
-/-- Wer ausgeschlossen ist, darf nie ausüben (ohne Nachsicht nach § 26 GewO, die das Modell nicht kennt). -/
+/-- Wer von jedem Gewerbe ausgeschlossen ist, darf nie ausüben. Hat die Behörde Nachsicht erteilt (§§ 26, 27), ist der Grund, den sie betrifft, aufgehoben und steht nicht in der Eingabe. -/
 theorem ausschluss_geht_vor (e : Einordnung) (a : Ausschluss) (h : ausgeschlossen a = true)
     (b m : Bool) : ausuebung e a b m ≠ .darfAusueben := by
+  have hw : ausschlussW e a = .ja := by simp [ausschlussW, ausschlussFest, h]
   unfold ausuebung
-  split <;> simp [h]
+  split <;> simp [hw]
+
+/-- Ausgeübt werden darf nur, wenn ein Ausschluss für dieses Gewerbe verneint ist. -/
+theorem darf_nur_ohne_ausschluss (e : Einordnung) (a : Ausschluss) (b m : Bool)
+    (h : ausuebung e a b m = .darfAusueben) : ausschlussW e a = .nein := by
+  unfold ausuebung at h
+  split at h
+  · simp at h
+  · cases hw : ausschlussW e a <;> simp_all <;> split at h <;> simp_all <;> split at h <;> simp_all
+
+/-- § 13 Abs 1 und 2 mit Auslandstat: Offen ist nur, was bei bejahter Vergleichbarkeit ausschlösse. -/
+theorem vergleichbarkeit_offen :
+    schliesstAusOffen { freiheitsstrafeTage := 91, ausland := some .offen } = true ∧
+    schliesstAusOffen { freiheitsstrafeTage := 91, ausland := some .ja } = false ∧
+    finanzAusschlussOffen { geldstrafeCent := 100000, jahreSeitBestrafung := 4, ausland := some .offen } = true ∧
+    finanzAusschlussOffen { geldstrafeCent := 100000, jahreSeitBestrafung := 4, ausland := some .ja } = false ∧
+    finanzAusschlussOffen { geldstrafeCent := 100000, jahreSeitBestrafung := 4 } = false ∧
+    finanzAusschlussOffen { geldstrafeCent := 100, jahreSeitBestrafung := 4, ausland := some .offen } = false ∧
+    finanzSchwelle { geldstrafeCent := 100000, jahreSeitBestrafung := 4 } = true := by decide
+
+/-- § 13: welche Gewerbe ein Ausschluss je nach Umfang erfasst. -/
+theorem umfang_erfasst :
+    trifft13 .freiesGewerbe none .jedesGewerbe = .ja ∧
+    trifft13 (.reglementiertesGewerbe zGastgewerbe) none .gastgewerbe = .ja ∧
+    trifft13 (.reglementiertesGewerbe zImmobilientreuhaender) none .gastgewerbe = .nein ∧
+    trifft13 (.ziffernichtImModell zGastgewerbe) none .gastgewerbe = .nein ∧
+    trifft13 .freiesGewerbe none .nurVersicherungsvermittlung = .offen ∧
+    trifft13 .freiesGewerbe (some .versicherung) .nurVersicherungsvermittlung = .ja ∧
+    trifft13 .freiesGewerbe (some .beides) .nurVersicherungsvermittlung = .ja ∧
+    trifft13 .freiesGewerbe (some .kredit) .nurVersicherungsvermittlung = .nein ∧
+    trifft13 .freiesGewerbe (some .keine) .nurVersicherungsvermittlung = .nein ∧
+    trifft13 .freiesGewerbe none .versicherungsUndKreditvermittlung = .offen ∧
+    trifft13 .freiesGewerbe (some .versicherung) .versicherungsUndKreditvermittlung = .ja ∧
+    trifft13 .freiesGewerbe (some .kredit) .versicherungsUndKreditvermittlung = .ja ∧
+    trifft13 .freiesGewerbe (some .keine) .versicherungsUndKreditvermittlung = .nein ∧
+    trifft13 .freiesGewerbe none .nichtAusDiesemAbsatz = .nein := by decide
+
+/-- Jeder Grund allein schließt von jedem Gewerbe aus; ein verneinter oder auf das Gastgewerbe beschränkter nicht. -/
+theorem jeder_grund_allein :
+    ausgeschlossen { verurteilungen := [{ freiheitsstrafeTage := 91 }] } = true ∧
+    ausgeschlossen { finanzvergehen := [{ geldstrafeCent := 100000, jahreSeitBestrafung := 1 }] } = true ∧
+    ausgeschlossen { weitere := [⟨.sperreAbs8, .jedesGewerbe, .ja⟩] } = true ∧
+    ausgeschlossen { weitere := [⟨.sperreAbs8, .jedesGewerbe, .nein⟩] } = false ∧
+    ausgeschlossen { weitere := [⟨.verurteilung, .gastgewerbe, .ja⟩] } = false := by decide
+
+/-- § 13: fest, offen und verneint für das konkrete Gewerbe. -/
+theorem ausschluss_fuer_das_gewerbe :
+    let gast : Einordnung := .reglementiertesGewerbe zGastgewerbe
+    let sperre (w : Wertung) : Ausschluss := { weitere := [⟨.verurteilung, .gastgewerbe, w⟩] }
+    let vermittlung (w : Wertung) : Ausschluss :=
+      { weitere := [⟨.insolvenzVermittlung, .nurVersicherungsvermittlung, w⟩] }
+    ausschlussW gast (sperre .ja) = .ja ∧
+    ausschlussW gast (sperre .offen) = .offen ∧
+    ausschlussW gast (sperre .nein) = .nein ∧
+    ausschlussW .freiesGewerbe (sperre .ja) = .nein ∧
+    ausschlussW .freiesGewerbe (sperre .offen) = .nein ∧
+    ausschlussW .freiesGewerbe (vermittlung .ja) = .offen ∧
+    ausschlussW .freiesGewerbe (vermittlung .nein) = .nein ∧
+    ausschlussW gast { verurteilungen := [{ freiheitsstrafeTage := 91, ausland := some .offen }] } = .offen ∧
+    ausschlussW gast { finanzvergehen :=
+      [{ geldstrafeCent := 100000, jahreSeitBestrafung := 1, ausland := some .offen }] } = .offen ∧
+    ausschlussMoeglich gast { verurteilungen := [{ freiheitsstrafeTage := 91 }] } = false ∧
+    ausschlussMoeglich gast { finanzvergehen := [{ geldstrafeCent := 100000, jahreSeitBestrafung := 1 }] } = false := by
+  decide
 
 /-- Beim freien Gewerbe zählt nur Anmeldung und Ausschlussgrund, nie der Befähigungsnachweis. -/
 theorem freies_gewerbe_nur_anmeldung (a : Ausschluss) (b m : Bool) :
     ausuebung .freiesGewerbe a b m =
-      (if ausgeschlossen a then .ausgeschlossen else if !m then .anmeldungFehlt else .darfAusueben) := by
+      (if ausschlussW .freiesGewerbe a = .ja then .ausgeschlossen else if !m then .anmeldungFehlt
+       else if ausschlussW .freiesGewerbe a = .offen then .ausschlussOffen else .darfAusueben) := by
   simp [ausuebung, befaehigungsnachweis]
 
 /-- Der Befähigungsnachweis fehlt nie bei einem freien Gewerbe. -/
@@ -330,7 +500,7 @@ theorem frei_nie_befaehigungsnachweis_fehlt (a : Ausschluss) (b m : Bool) :
     ausuebung .freiesGewerbe a b m ≠ .befaehigungsnachweisFehlt := by
   unfold ausuebung
   simp only [befaehigungsnachweis]
-  cases b <;> cases m <;> cases ausgeschlossen a <;> simp
+  cases b <;> cases m <;> cases ausschlussW .freiesGewerbe a <;> simp
 
 /-- Selbständig, regelmäßig, mit Ertragsabsicht: gewerbsmäßig. Das gilt unabhängig davon, ob daneben
     ein Dienstverhältnis besteht (ein solches Merkmal kennt § 1 nicht). -/

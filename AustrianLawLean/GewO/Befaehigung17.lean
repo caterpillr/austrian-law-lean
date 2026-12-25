@@ -85,7 +85,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §7‘ 3 Treffer, ‚§19‘ 46 (10 gezeigt); VfGH ‚§18‘ 4 (nicht verwendet); zu §§ 6, 17, 23, 30 und 31 nicht abgefragt.
+Abfragen (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §7‘ 3 Treffer, ‚§19‘ 46 (10 gezeigt); VfGH ‚§18‘ 4 (nicht verwendet); zu § 6 keine Treffer, zu §§ 17, 30 und 31 Treffer (Abfragen des Reviews), keiner ändert ein Ergebnis; zu § 23 nicht abgefragt.
 
 * **VwGH 2002/04/0085** (`ECLI:AT:VWGH:2005:2002040085.X01`), zu § 7 Abs 6: Die genannten Gewerbe dürfen als Industriebetrieb betrieben werden, nur die privilegierenden
   Rechtswirkungen entfallen: »Der (tatsächlichen) Ausübung der hier genannten Gewerbe in Form eines Industriebetriebes steht diese Bestimmung jedoch keineswegs hindernd entgegen.«
@@ -125,10 +125,7 @@ Abfragen (25. Dezember 2026, `--gericht Vwgh`): ‚GewO 1994 §7‘ 3 Treffer, �
 * @nicht-modelliert 10007517/p18/abs2/z9: Beleg-Art (Katalog).
 * @nicht-modelliert 10007517/p18/abs2/z10: Beleg-Art (Katalog).
 * @nicht-modelliert 10007517/p18/abs2/z11: Beleg-Art (Katalog).
-* @nicht-modelliert 10007517/p18/abs3/satz1: Begriffsbestimmung, deren einziges Merkmal (geeignet, die Erfahrungen und Kenntnisse zu vermitteln) eine Wertung des Einzelfalls ist.
 * @nicht-modelliert 10007517/p18/abs4: Verordnungsermächtigung mit dem Inhalt der Regel; ohne Verordnung keine Folge (Wirkung bei § 17 Abs 2 gerechnet).
-* @nicht-modelliert 10007517/p18/abs5/satz2: Begriffsbestimmung zum Studienabschluss, Aufzählung der Studienarten ohne weitere Prüffrage.
-* @nicht-modelliert 10007517/p18/abs5/satz3: Begriffsbestimmung zum Fachhochschulabschluss.
 * @nicht-modelliert 10007517/p18/abs5/satz4: Vermerk der RIS-Redaktion über einen aufgehobenen Absatz, kein Normtext.
 * @nicht-modelliert 10007517/p19/t1/satz3: sinngemäße Anwendung des § 373d Abs 4 (Paket 10).
 * @nicht-modelliert 10007517/p23/t1/satz2: Inhalt der Zusatzprüfung, keine Voraussetzung.
@@ -317,6 +314,11 @@ def weitergeltung17 (tag : Datum) (w : Weitergeltung17) : Option Nachweis17 :=
 
 /-! ## § 18 Abs 3, 5 und 7: Begriffe und Sonderbelege -/
 
+/-- **§ 18 Abs 3 Satz 1:** Fachliche Tätigkeit ist eine, die geeignet ist, die für die selbständige Ausübung erforderlichen Erfahrungen und Kenntnisse zu vermitteln (Wertung).
+    * @key 10007517/p18/abs3/satz1 -/
+def fachlicheTaetigkeit (tag : Datum) (geeignetErfahrungenUndKenntnisseZuVermitteln : Wertung) : Option Wertung :=
+  seit fassung18 tag geeignetErfahrungenUndKenntnisseZuVermitteln
+
 /-- **§ 18 Abs 3 Satz 2:** Tätigkeit in leitender Stellung: überwiegend fachspezifische Aufgaben und Verantwortung für mindestens eine Abteilung.
     * @key 10007517/p18/abs3/satz2 -/
 def leitendeStellung (tag : Datum) (ueberwiegendFachspezifisch : Wertung) (verantwortungFuerAbteilung : Bool) : Option Wertung :=
@@ -356,10 +358,43 @@ inductive Schulzeugnis18 where
 def schulNachweis (tag : Datum) (schuleSiehtAbschlusspruefungVor : Bool) : Option Schulzeugnis18 :=
   seit fassung18 tag (if schuleSiehtAbschlusspruefungVor then .abschlussOderReifepruefungszeugnis else .abschlussJahreszeugnis)
 
+/-- Die Stufe eines Studienabschlusses. -/
+inductive Abschlussstufe18 where
+  | diplom
+  | bachelor
+  | master
+  | doktorat
+  /-- Etwa ein Universitätslehrgang ohne akademischen Studienabschluss. -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- Ob ein Abschluss als Abschluss des Studiums oder Fachhochschul-Studienganges gilt. -/
+inductive Abschluss18 where
+  | gilt
+  /-- Der Satz zählt diese Abschlüsse nicht auf. -/
+  | ausDiesemSatzNicht
+  deriving DecidableEq, Repr
+
+/-- **§ 18 Abs 5 Satz 2 und 3:** Als Abschluss eines Studiums gelten Diplom, Bachelor, Master und Doktorat; bei Fachhochschul-Studiengängen Bachelor, Master und Diplom.
+    * @key 10007517/p18/abs5/satz2
+    * @key 10007517/p18/abs5/satz3 -/
+def studienabschluss (tag : Datum) (fachhochschule : Bool) (stufe : Abschlussstufe18) : Option Abschluss18 :=
+  seit fassung18 tag (match stufe with
+    | .anderer => .ausDiesemSatzNicht
+    | .doktorat => if fachhochschule then .ausDiesemSatzNicht else .gilt
+    | _ => .gilt)
+
+/-- Ergebnis zu § 18 Abs 7. -/
+inductive Gaertner18 where
+  | genuegt
+  /-- Der Satz spricht nur vom Gärtnermeisterzeugnis für das Gewerbe der Gärtner. -/
+  | ausDiesemSatzNicht
+  deriving DecidableEq, Repr
+
 /-- **§ 18 Abs 7:** Für das Gewerbe der Gärtner (§ 94 Z 24) reicht auch das Zeugnis der Gärtnermeisterprüfung nach der land- und forstwirtschaftlichen Berufsausbildung.
     * @key 10007517/p18/abs7 -/
-def gaertnermeisterGenuegt (tag : Datum) (gewerbeZiffer : Nat) (zeugnisGaertnermeister : Bool) : Option Bool :=
-  seit fassung18 tag (decide (gewerbeZiffer = 24) && zeugnisGaertnermeister)
+def gaertnermeisterGenuegt (tag : Datum) (gewerbeZiffer : Nat) (zeugnisGaertnermeister : Bool) : Option Gaertner18 :=
+  seit fassung18 tag (if decide (gewerbeZiffer = 24) && zeugnisGaertnermeister then .genuegt else .ausDiesemSatzNicht)
 
 /-! ## § 19: individuelle Befähigung -/
 
@@ -526,7 +561,12 @@ theorem begriffe_p18 :
     betriebsleiter heute (.leitendeAufgaben .ja false) = some .nein ∧ betriebsleiter heute (.leitendeAufgaben .ja true) = some .ja ∧
     betriebsleiter heute .andere = some .nein ∧
     schulNachweis heute true = some .abschlussOderReifepruefungszeugnis ∧ schulNachweis heute false = some .abschlussJahreszeugnis ∧
-    gaertnermeisterGenuegt heute 24 true = some true ∧ gaertnermeisterGenuegt heute 24 false = some false ∧ gaertnermeisterGenuegt heute 26 true = some false := by decide
+    gaertnermeisterGenuegt heute 24 true = some .genuegt ∧ gaertnermeisterGenuegt heute 24 false = some .ausDiesemSatzNicht ∧ gaertnermeisterGenuegt heute 26 true = some .ausDiesemSatzNicht ∧
+    fachlicheTaetigkeit heute .ja = some .ja ∧ fachlicheTaetigkeit heute .offen = some .offen ∧ fachlicheTaetigkeit heute .nein = some .nein ∧
+    studienabschluss heute false .diplom = some .gilt ∧ studienabschluss heute false .bachelor = some .gilt ∧ studienabschluss heute false .master = some .gilt ∧
+    studienabschluss heute false .doktorat = some .gilt ∧ studienabschluss heute true .bachelor = some .gilt ∧ studienabschluss heute true .master = some .gilt ∧
+    studienabschluss heute true .diplom = some .gilt ∧ studienabschluss heute true .doktorat = some .ausDiesemSatzNicht ∧
+    studienabschluss heute false .anderer = some .ausDiesemSatzNicht := by decide
 
 /-- **§ 19:** Ganz, nur Teile, nichts oder offen; wer den Nachweis erbringen kann, braucht § 19 nicht. -/
 theorem individuell_beispiele :
@@ -561,6 +601,8 @@ theorem stichtage_befaehigung17 :
     ((betriebsleiter ⟨2012, 9, 13⟩ .leiter).isNone && (betriebsleiter ⟨2012, 9, 14⟩ .leiter).isSome) &&
     ((schulNachweis ⟨2012, 9, 13⟩ true).isNone && (schulNachweis ⟨2012, 9, 14⟩ true).isSome) &&
     ((gaertnermeisterGenuegt ⟨2012, 9, 13⟩ 24 true).isNone && (gaertnermeisterGenuegt ⟨2012, 9, 14⟩ 24 true).isSome) &&
+    ((fachlicheTaetigkeit ⟨2012, 9, 13⟩ .ja).isNone && (fachlicheTaetigkeit ⟨2012, 9, 14⟩ .ja).isSome) &&
+    ((studienabschluss ⟨2012, 9, 13⟩ false .bachelor).isNone && (studienabschluss ⟨2012, 9, 14⟩ false .bachelor).isSome) &&
     ((individuelleBefaehigung ⟨2020, 7, 21⟩ false .ja .ja).isNone && (individuelleBefaehigung ⟨2020, 7, 22⟩ false .ja .ja).isSome) &&
     ((zusatzpruefungOffen ⟨2017, 12, 31⟩ .keine .ja).isNone && (zusatzpruefungOffen ⟨2018, 1, 1⟩ .keine .ja).isSome) &&
     ((fachuebergreifend ⟨2002, 7, 31⟩ true true .keine).isNone && (fachuebergreifend ⟨2002, 8, 1⟩ true true .keine).isSome) &&
