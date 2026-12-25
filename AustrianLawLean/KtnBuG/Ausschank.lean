@@ -37,9 +37,7 @@ Offenhaltezeit, Tageszahl oder Untersagungsfrist des K-BuG aus.
 * Die Wertung „Ausschließungsgründe nach § 13 GewO 1994“ und die Bestätigung der Gemeinde (§ 3 Abs 1):
   Parameter, nicht gelesen.
 * Der positive Kenntnisnahmebescheid nach § 3 Abs 1 (Behörde, vier Wochen): Parameter fehlt, siehe Befunde.
-* Änderungen der Ausschankzeit (§ 3 Abs 5, zwei Wochen Frist für die Behörde) und die Meldepflicht bei
-  ernteausfallsbedingtem Zukauf (§ 2 Abs 5).
-* Die Speisen- und Getränkeregeln (§ 4), die Verbote des § 5 Abs 2 und 3 und die Strafen des § 6.
+* Änderungen der Ausschankzeit (§ 3 Abs 5), Zukauf, Speisen (§ 4), Verbote des § 5 und Strafen: `KtnBuG.Betrieb`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
