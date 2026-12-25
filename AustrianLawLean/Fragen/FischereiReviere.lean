@@ -20,7 +20,7 @@ open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.VbgFischG.Revier in
 /-- **Frage:** Ich will mein Fischereirevier in Vorarlberg am 1. März 2026 auf fünf Jahre verpachten, schriftlich und als
 Ganzes. Geht das? **Antwort:** Nein. Nach § 8 Abs 3 hat die Pachtdauer zehn Jahre zu betragen. -/
-theorem frage_vbg_pacht_fuenf_jahre : vertragEntspricht ⟨2026, 3, 1⟩ true true 60 = some false := by decide
+theorem frage_vbg_pacht_fuenf_jahre : vertragFormEntspricht ⟨2026, 3, 1⟩ true true 60 = some false := by decide
 
 open AustrianLawLean.VbgFischG.Revier in
 /-- **Frage:** Ich habe mein selbst bewirtschaftetes Vorarlberger Eigenrevier allein, bin pachtfähig und habe 2026 keinen
@@ -46,18 +46,19 @@ theorem frage_vbg_aufseher_vorstrafen :
       some nein := by decide
 
 open AustrianLawLean.VbgFischG.Aufsicht in
-/-- **Frage:** Kann die Strafe bis zu 5 000 Euro betragen, wenn ich im Juni 2026 in Vorarlberg ohne Erlaubnis fische?
-**Antwort:** Ja. § 30 Abs 1 lit c mit Abs 2; die Höhe im Einzelfall bemisst die Behörde. -/
-theorem frage_vbg_strafe : hoechststrafe ⟨2026, 6, 1⟩ .c = some 5000 := by decide
+/-- **Frage:** Kann die Verwaltungsstrafe bis zu 5 000 Euro betragen, wenn ich im Juni 2026 in Vorarlberg ohne Erlaubnis fische und
+die Tat nicht gerichtlich strafbar ist? **Antwort:** Ja. § 30 Abs 1 lit c mit Abs 2; die Höhe im Einzelfall bemisst die Behörde. Ist
+die Tat gerichtlich strafbar (§ 137 StGB), gibt es keine Verwaltungsstrafe (§ 22 Abs 1 VStG). -/
+theorem frage_vbg_strafe : hoechststrafe ⟨2026, 6, 1⟩ false .c = some 5000 := by decide
 
 /-! ## Wien -/
 
 open AustrianLawLean.WrFischG.Pacht in
-/-- **Frage:** Ich pachte seit zehn Jahren ein Wiener Pachtrevier bis 31. Dezember 2027. Kann ich die Verlängerung noch am
+/-- **Frage:** Mein Vertrag über zwölf Jahre für ein Wiener Pachtrevier endet am 31. Dezember 2027. Kann ich die Verlängerung noch am
 1. Oktober 2027 beantragen? **Antwort:** Nein. Das Begehren muss wenigstens drei Monate vor Ablauf beim Magistrat einlangen
 (§ 17 Abs 1), also bis 30. September 2027. -/
 theorem frage_wien_verlaengerung :
-    begehrenRechtzeitig kalender2026 120 ⟨2027, 10, 1⟩ ⟨2027, 12, 31⟩ = some nein := by decide +kernel
+    begehrenRechtzeitig kalender2026 144 141 ⟨2027, 10, 1⟩ ⟨2027, 12, 31⟩ = some nein := by decide +kernel
 
 open AustrianLawLean.WrFischG.Pacht in
 /-- **Frage:** Der Pächter eines Wiener Reviers ist am 10. Februar 2026 gestorben und niemand hat erklärt, die Pacht vorläufig
@@ -78,13 +79,13 @@ theorem frage_wien_gastkarte_grenze : gastkarteGilt ⟨2026, 6, 1⟩ ⟨2026, 7,
 
 open AustrianLawLean.WrFischG.Aufsicht in
 /-- **Frage:** Ich wurde vor vielen Jahren dreimal wegen Umweltübertretungen bestraft. Kann ich 2026 in Wien Fischereiaufseher
-werden? **Antwort:** Nein. § 57 Abs 5 nennt für die drei Bestrafungen keinen Zeitraum. -/
+werden, wenn alle drei Strafen schon getilgt sind und sonst alles passt? **Antwort:** Offen. § 57 Abs 5 nennt keinen Zeitraum; ob
+getilgte Verwaltungsstrafen (§ 55 VStG) mitzählen, ist für dieses Gesetz nicht entschieden. -/
 theorem frage_wien_aufseher :
-    bestellbar ⟨2026, 6, 1⟩ { musterBewerber with umweltStrafen := 3 } = some nein := by decide
+    bestellbar ⟨2026, 6, 1⟩ { musterBewerber with getilgteStrafen := 3 } = some offen := by decide
 
 open AustrianLawLean.WrFischG.Aufsicht in
-/-- **Frage:** Bis wann muss ich meine Wiener Fangstatistik für 2025 abgeben, wenn ich sie am 2. Februar 2026 abgebe: war das
-noch rechtzeitig? **Antwort:** Offen. Der 31. Jänner 2026 ist ein Samstag; ob sich die Frist auf Montag, 2. Februar,
+/-- **Frage:** War die Abgabe meiner Wiener Fangstatistik für 2025 am 2. Februar 2026 noch rechtzeitig? **Antwort:** Offen. Der 31. Jänner 2026 ist ein Samstag; ob sich die Frist auf Montag, 2. Februar,
 verschiebt, sagt das Gesetz nicht. -/
 theorem frage_wien_statistik :
     statistikRechtzeitig kalender2026 .einzeln 2025 ⟨2026, 2, 2⟩ = some offen := by decide +kernel
