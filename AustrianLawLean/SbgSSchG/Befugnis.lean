@@ -56,7 +56,7 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Beginn der modellierten Fassung der §§ 3, 4, 4a. -/
-def fassungSeit : Datum := ⟨2018, 12, 1⟩
+def inkraft : Datum := ⟨2018, 12, 1⟩
 
 /-- § 2 Abs 3: erwerbsmäßig ist gegen Entgelt oder zur Erzielung eines sonstigen wirtschaftlichen Vorteils. -/
 def erwerbsmaessig (entgelt vorteil : Bool) : Bool := entgelt || vorteil
@@ -68,7 +68,7 @@ def unterNeunzehn (geburt tag : Datum) : Bool :=
 /-- § 3 Abs 3: Die erstmalige Anzeige ist spätestens vier Wochen (28 Tage) vor Beginn zu erstatten. Rückwärtsfrist: Fällt der
     28. Tag davor auf einen freien Tag, ist der Zeitraum ab dem vorangehenden Werktag eine offene Lesart. -/
 def anzeigeRechtzeitig (kalender : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (tag beginn : Datum) : Option Wertung :=
-  if Datum.lt tag fassungSeit then none else some <|
+  if Datum.lt tag inkraft || Datum.lt beginn ⟨2000, 1, 1⟩ then none else some <|
   let letzter := beginn.toTag - 28
   AustrianLawLean.Grundlagen.Fristende.Ende.rechtzeitig
     (AustrianLawLean.Grundlagen.Fristende.Ende.aus
@@ -137,7 +137,7 @@ inductive Sportart where
     unterliegt dem Gesetz nicht (§ 1), daher `ja`. Die Snowboardschulbewilligung genügt nicht für Schiunterricht allein
     (§ 15a Abs 1 verlangt dafür die Befugnis als Schilehrer; hier nicht geprüft, `offen`). -/
 def befugnis (tag : Datum) (sport : Sportart) (entgelt vorteil : Bool) (g : Grundlage) : Option Wertung :=
-  if Datum.lt tag fassungSeit then none
+  if Datum.lt tag inkraft then none
   else if !erwerbsmaessig entgelt vorteil then some ja
   else some <| match g with
     | .schischulbewilligung sb => if sport = .snowboard then ofBool sb else ja

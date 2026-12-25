@@ -56,7 +56,7 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Beginn der modellierten Fassungen der §§ 7 bis 11. -/
-def fassungSeit : Datum := ⟨2022, 8, 9⟩
+def inkraft : Datum := ⟨2022, 8, 9⟩
 
 /-- Die Gründe einer Vertretung nach § 7 Abs 2. -/
 inductive Vertretungsgrund where
@@ -72,11 +72,11 @@ inductive Vertretungsgrund where
 
 /-- § 7 Abs 1: Muss der Inhaber für eine Vertretung sorgen? Ab 14 Tagen nachweislicher Verhinderung. `none` vor dem 9. 8. 2022. -/
 def vertretungPflicht (tag : Datum) (tageVerhindert : Nat) : Option Bool :=
-  if Datum.lt tag fassungSeit then none else some (decide (14 ≤ tageVerhindert))
+  if Datum.lt tag inkraft then none else some (decide (14 ≤ tageVerhindert))
 
 /-- § 7 Abs 2: Ist die Vertretung zulässig? Der Vertreter erfüllt § 3, und ein Grund der lit a bis c liegt vor. -/
 def vertretungZulaessig (tag : Datum) (grund : Vertretungsgrund) (vertreterErfuelltPar3 : Wertung) : Option Wertung :=
-  if Datum.lt tag fassungSeit then none
+  if Datum.lt tag inkraft then none
   else some (und vertreterErfuelltPar3 (ofBool (decide (grund ≠ .sonstig))))
 
 /-- § 7 Abs 4 Sätze 1 und 2: Bis zu welchem Tag darf ohne neuen Geschäftsführer oder Leiter unterrichtet werden, wenn er am
@@ -84,7 +84,7 @@ def vertretungZulaessig (tag : Datum) (grund : Vertretungsgrund) (vertreterErfue
     Satz 3 (bis 1. Dezember, Ermessen) ist `verlaengertBis`. `none` vor dem 9. 8. 2022. **Lesart:** ‚zwischen Mai und Oktober‘
     schließt beide Monate ein. -/
 def nachfolgeFrist (ausscheiden : Datum) : Option Datum :=
-  if Datum.lt ausscheiden fassungSeit then none
+  if Datum.lt ausscheiden inkraft then none
   else some <|
     if 5 ≤ ausscheiden.monat ∧ ausscheiden.monat ≤ 10 then ⟨ausscheiden.jahr, 12, 1⟩ else ausscheiden.plusMonate 1
 
@@ -92,7 +92,7 @@ def nachfolgeFrist (ausscheiden : Datum) : Option Datum :=
     Schisaison (1. Dezember). Liegt dieser nicht nach dem Ende der Monatsfrist (Ausscheiden im November), ist nicht sicher,
     welcher 1. Dezember gemeint ist: `none` (eine Verlängerung verkürzt nie). Ebenso `none` vor dem 9. 8. 2022. -/
 def verlaengertBis (ausscheiden : Datum) : Option Datum :=
-  if Datum.lt ausscheiden fassungSeit then none
+  if Datum.lt ausscheiden inkraft then none
   else
     let d : Datum := if ausscheiden.monat = 12 then ⟨ausscheiden.jahr + 1, 12, 1⟩ else ⟨ausscheiden.jahr, 12, 1⟩
     if Datum.le d (ausscheiden.plusMonate 1) then none else some d
@@ -127,7 +127,7 @@ inductive Stufe where
     bei Diplomschilehrern und den anderen geprüften Personen, ist das Ergebnis `offen`. Daneben gilt § 10 Abs 3
     (`unterweisungErlaubt`), den diese Funktion nicht prüft. `none` vor dem 9. 8. 2022. -/
 def lehrkraft (tag : Datum) (s : Stufe) (mangel : Wertung) : Option Wertung :=
-  if Datum.lt tag fassungSeit then none
+  if Datum.lt tag inkraft then none
   else some <| match s with
     | .schilehrer v => v
     | .sparte bereich v => if bereich then (if v = ja then ja else offen) else nein
@@ -135,7 +135,7 @@ def lehrkraft (tag : Datum) (s : Stufe) (mangel : Wertung) : Option Wertung :=
 
 /-- § 8 Abs 3: Schitouren außerhalb des Übungsgebietes nur mit Schiführerprüfung. -/
 def tourFuehren (tag : Datum) (schifuehrerpruefung : Bool) : Option Bool :=
-  if Datum.lt tag fassungSeit then none else some schifuehrerpruefung
+  if Datum.lt tag inkraft then none else some schifuehrerpruefung
 
 /-- Die drei Altersgrenzen der Ausbildung (§§ 9 Abs 2, 3 und 9a Abs 2 lit a). -/
 inductive Zulassung where
@@ -156,19 +156,19 @@ def Zulassung.alter : Zulassung → Nat
 /-- § 9 Abs 2, 3, § 9a Abs 2: Ist das Alter am `tag` erreicht? Die übrigen Voraussetzungen (Staatsbürgerschaft, Fertigkeiten,
     Diplomschilehrerprüfung) sind nicht geprüft. `none` vor dem 9. 8. 2022. -/
 def alterErreicht (z : Zulassung) (geburt tag : Datum) : Option Bool :=
-  if Datum.lt tag fassungSeit then none else some (Datum.vollendetAmAnfang geburt tag z.alter)
+  if Datum.lt tag inkraft then none else some (Datum.vollendetAmAnfang geburt tag z.alter)
 
 /-- § 10 Abs 3: Darf die Lehrkraft am `tag` unterweisen, wenn ihre letzte Fortbildung am `letzte` war? Nicht, wenn sie länger
     als zwei Jahre zurückliegt, außer bei unverschuldeter Verhinderung (Abs 2). `none` vor dem 9. 8. 2022. -/
 def unterweisungErlaubt (letzte tag : Datum) (verhindert : Wertung) : Option Wertung :=
-  if Datum.lt tag fassungSeit then none
+  if Datum.lt tag inkraft then none
   else some (if Datum.le tag (letzte.plusJahre 2) then ja else verhindert)
 
 /-- § 11 Abs 2 Satz 3: Ist die Verlegung spätestens vier Wochen (28 Tage) vor `verlegung` angezeigt? Rückwärtsfrist: fällt der
     28. Tag davor auf einen freien Tag, ist der Zeitraum ab dem vorangehenden Werktag `offen`. `none` vor dem 9. 8. 2022. -/
 def verlegungRechtzeitig (kalender : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (anzeige verlegung : Datum) :
     Option Wertung :=
-  if Datum.lt anzeige fassungSeit then none
+  if Datum.lt anzeige inkraft || Datum.lt verlegung ⟨2000, 1, 1⟩ then none
   else
     let letzter := verlegung.toTag - 28
     some (AustrianLawLean.Grundlagen.Fristende.Ende.rechtzeitig
@@ -179,7 +179,7 @@ def verlegungRechtzeitig (kalender : AustrianLawLean.Grundlagen.Fristende.Fristk
     Behörde hat nur zu untersagen, wenn die Voraussetzungen fehlen. Endet die Frist an einem freien Tag, ist der Zeitraum bis
     zum nächsten Werktag `offen`. `none` vor dem 9. 8. 2022. -/
 def untersagung (anzeige tag : Datum) (voraussetzungenFehlen : Wertung) : Option Wertung :=
-  if Datum.lt anzeige fassungSeit then none
+  if Datum.lt anzeige inkraft then none
   else
     let ende := anzeige.plusMonate 4
     let innerhalb : Wertung :=

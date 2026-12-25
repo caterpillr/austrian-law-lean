@@ -44,6 +44,12 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
+/-- Inkrafttreten der Fassung des § 13. -/
+def inkraft2010 : Datum := ⟨2010, 6, 11⟩
+
+/-- Inkrafttreten der Fassung des § 7. -/
+def inkraft2022 : Datum := ⟨2022, 8, 9⟩
+
 /-- Die Gründe des § 13 Abs 1 lit a bis f. -/
 structure Gruende where
   /-- lit a: persönliche oder sachliche Voraussetzung fehlt. -/
@@ -82,7 +88,7 @@ def betriebRuht (tag : Datum) (g : Gruende) : Wertung :=
     kein Schigebiet sind, bleiben aufrecht, solange die sonstigen Voraussetzungen vorliegen (Art II Abs 6): Dann ist das
     Fehlen des Schigebiets keine fehlende Voraussetzung. `none` vor dem 11. 6. 2010. -/
 def zuruecknahme (tag : Datum) (g : Gruende) : Option Wertung :=
-  if Datum.lt tag ⟨2010, 6, 11⟩ then none
+  if Datum.lt tag inkraft2010 then none
   else some <|
     oder g.voraussetzungFehlt (oder (ofBool g.keinNachfolger) (oder g.schwererVerstoss (oder g.nichtPersoenlich
       (oder (ofBool g.fortbildungFehlt) (oder (ofBool g.maengelNichtBehoben) (oder g.wiederholtBestraft (betriebRuht tag g)))))))
@@ -90,20 +96,20 @@ def zuruecknahme (tag : Datum) (g : Gruende) : Option Wertung :=
 /-- § 13 Abs 2: Ist trotz fehlender körperlicher oder gesundheitlicher Eignung von der Zurücknahme abzusehen? Nur unter 65 und
     wenn die Leitung ohne Nachteile möglich ist. `none` vor dem 11. 6. 2010. -/
 def absehen (geburt tag : Datum) (leitungOhneNachteile : Wertung) : Option Wertung :=
-  if Datum.lt tag ⟨2010, 6, 11⟩ then none
+  if Datum.lt tag inkraft2010 then none
   else some (und (ofBool (!Datum.vollendetAmAnfang geburt tag 65)) leitungOhneNachteile)
 
 /-- § 13 Abs 3: Ab wann wirkt der Verzicht? Mit dem Einlangen oder mit dem in der Erklärung genannten Tag (ein früherer als das
     Einlangen ist nicht möglich: **Lesart**). `none` vor dem 11. 6. 2010. -/
 def verzichtWirksam (einlangen : Datum) (genannt : Option Datum) : Option Datum :=
-  if Datum.lt einlangen ⟨2010, 6, 11⟩ then none
+  if Datum.lt einlangen inkraft2010 then none
   else some <| match genannt with
     | none => einlangen
     | some d => if Datum.lt d einlangen then einlangen else d
 
 /-- § 7 Abs 5: Mit dem Tod erlischt die Bewilligung. `none` vor dem 9. 8. 2022. -/
 def todErlischt (tag : Datum) : Option Bool :=
-  if Datum.lt tag ⟨2022, 8, 9⟩ then none else some true
+  if Datum.lt tag inkraft2022 then none else some true
 
 /-! ## Sätze und Beispiele -/
 

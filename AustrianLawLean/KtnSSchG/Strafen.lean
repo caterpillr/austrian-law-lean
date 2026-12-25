@@ -64,10 +64,13 @@ def Tat.hoechstCent : Tat → Nat
   | .auskunftOderAufforderung => 500000
   | _ => 300000
 
+/-- Inkrafttreten der modellierten Fassung des § 15. -/
+def inkraft : Datum := ⟨2014, 1, 1⟩
+
 /-- Höchste Geldstrafe in Cent für eine Tat am `tat`. `none`: vor dem 1. 1. 2014 oder strengere Strafe nach anderen
     Verwaltungsstrafbestimmungen (dann gilt jene). -/
 def strafrahmen (tat : Datum) (t : Tat) (strengereAndere : Bool) : Option Nat :=
-  if Datum.lt tat ⟨2014, 1, 1⟩ || strengereAndere then none else some t.hoechstCent
+  if Datum.lt tat inkraft || strengereAndere then none else some t.hoechstCent
 
 /-! ## Sätze und Beispiele -/
 

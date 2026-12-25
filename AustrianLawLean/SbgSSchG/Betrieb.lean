@@ -56,6 +56,15 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.SbgSSchG.Befugnis (Sportart)
 
+/-- Inkrafttreten der Fassungen der §§ 10 und 21 (LGBl Nr 76/2018). -/
+def inkraft2018 : Datum := ⟨2018, 12, 1⟩
+
+/-- Inkrafttreten der Fassung des § 12 (LGBl Nr 103/2013). -/
+def inkraft2013 : Datum := ⟨2013, 12, 31⟩
+
+/-- Inkrafttreten der Fassung des § 13 (LGBl Nr 73/1998). -/
+def inkraft1998 : Datum := ⟨1998, 10, 1⟩
+
 /-- Ende einer Verwaltungsfrist als Lesart: bis zum rechnerischen letzten Tag `ja`, nach dem nach § 33 Abs 2 AVG verschobenen
     Tag `nein`, dazwischen `offen` (ob die Frist rückt, sagt das Gesetz nicht). -/
 def bisEndeOffen (rechnerisch tag : Datum) : Wertung :=
@@ -71,7 +80,7 @@ def beruehrtCovid2020 (von ende : Datum) : Bool := Datum.le von ⟨2020, 4, 30�
     öffentliche Interesse am geordneten Schischulwesen beeinträchtigt würde: `beeintraechtigt`; Ermessen, ‚kann‘)? `none` vor dem 1. 12. 2018 und wenn
     die Frist den Zeitraum vom 22. März bis 30. April 2020 berührt. -/
 def untersagungMoeglich (anzeige tag : Datum) (beeintraechtigt : Wertung) : Option Wertung :=
-  if Datum.lt anzeige ⟨2018, 12, 1⟩ || beruehrtCovid2020 anzeige (anzeige.plusTage 42) then none
+  if Datum.lt anzeige inkraft2018 || beruehrtCovid2020 anzeige (anzeige.plusTage 42) then none
   else some (und beeintraechtigt (bisEndeOffen (anzeige.plusTage 42) tag))
 
 /-- Die Ausbildungsstufe einer Lehrkraft im Sinn des § 12 Abs 1. -/
@@ -95,7 +104,7 @@ inductive Lehrerstand where
 def lehrkraft (tag : Datum) (sport : Sportart) (stand : Lehrerstand)
     (snowboardschule nahePiste untersagt keineVerfuegbar : Bool)
     (geringfuegig : Wertung) : Option Wertung :=
-  if Datum.lt tag ⟨2013, 12, 31⟩ then none
+  if Datum.lt tag inkraft2013 then none
   else if untersagt then some nein
   else if snowboardschule && sport = .schi then some offen
   else if snowboardschule && stand = .inAusbildung then some nein
@@ -109,7 +118,7 @@ def lehrkraft (tag : Datum) (sport : Sportart) (stand : Lehrerstand)
     Lehrkräften? Bei weniger qualifizierten als volle Fünfzehnergruppen `nein`, ab der aufgerundeten Zahl `ja`, dazwischen
     `offen`. `none` vor dem 31. 12. 2013. -/
 def quoteErfuellt (tag : Datum) (lehrkraefte qualifiziert : Nat) : Option Wertung :=
-  if Datum.lt tag ⟨2013, 12, 31⟩ then none
+  if Datum.lt tag inkraft2013 then none
   else if qualifiziert < lehrkraefte / 15 then some nein
   else if (lehrkraefte + 14) / 15 ≤ qualifiziert then some ja
   else some offen
@@ -119,7 +128,7 @@ def quoteErfuellt (tag : Datum) (lehrkraefte qualifiziert : Nat) : Option Wertun
     (höchstens 8). `none` vor dem 1. 10. 1998. -/
 def gruppeZulaessig (tag : Datum) (schueler : Nat) (nahePiste : Bool) (besondereGruende kurzfristig sicherheit : Wertung) :
     Option Wertung :=
-  if Datum.lt tag ⟨1998, 10, 1⟩ then none
+  if Datum.lt tag inkraft1998 then none
   else some <|
     if !nahePiste then (if 8 < schueler then nein else sicherheit)
     else if schueler ≤ 12 then ja
@@ -127,9 +136,10 @@ def gruppeZulaessig (tag : Datum) (schueler : Nat) (nahePiste : Bool) (besondere
     else nein
 
 /-- § 13 Abs 2: Ist der Betrieb am `tag` aufrechtzuerhalten? Nur bei Schneelage und Nachfrage; 27. Dezember bis Ostersonntag
-    fest, 24. bis 26. Dezember und die Woche nach Ostern `offen`, sonst `nein`. `none` vor dem 1. 10. 1998. -/
+    fest, 24. bis 26. Dezember und die Woche nach Ostern `offen`, sonst `nein`. `none` vor dem 1. Jänner 2000 (die Fassung gilt seit 1. 10. 1998, die
+    Tageszählung des Modells beginnt aber erst 2000). -/
 def betriebspflicht (tag : Datum) (schneelage nachfrage : Wertung) : Option Wertung :=
-  if Datum.lt tag ⟨1998, 10, 1⟩ then none
+  if Datum.lt tag ⟨2000, 1, 1⟩ then none
   else
     let ostern := AustrianLawLean.ARG.Feiertage.osterTag tag.jahr
     let t := tag.toTag
@@ -144,7 +154,7 @@ def betriebspflicht (tag : Datum) (schneelage nachfrage : Wertung) : Option Wert
     jenes Kalenderjahres `offen` (**Lesart**: ‚alle zwei Jahre‘ kann nach Kalenderjahren zählen), danach `nein`.
     `none` vor dem 1. 12. 2018. -/
 def fortbildungErfuellt (letzter tag : Datum) (schulleiter aufschub : Bool) : Option Wertung :=
-  if Datum.lt tag ⟨2018, 12, 1⟩ then none
+  if Datum.lt tag inkraft2018 then none
   else
     let jahre := (if schulleiter then 2 else 3) + (if aufschub then 1 else 0)
     let jahrestag := letzter.plusJahre jahre
