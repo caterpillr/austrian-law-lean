@@ -33,6 +33,9 @@ Zitate (wörtlich):
 § 9 NÖ AO 2016 und § 13 ATV 2017 gelten seit dem 1. März 2017. Frühere Verpflichtungen nach der NÖ Aufzugsordnung 1995 sind
 nicht modelliert.
 
+Jede Entscheidungsfunktion kennt den Tag des beurteilten Vorgangs (`stichtag`, sonst ihre eigene Tagesangabe) und gibt vor dem
+ersten Tag der gelesenen Fassung `offen` oder `none`.
+
 ## Rechtsprechung
 
 Abfrage im RIS (Lvwg, Entscheidungstexte, ‚sicherheitstechnische Prüfung UND Aufzug‘): 6 Treffer; der einzige aus
@@ -68,7 +71,9 @@ structure Aufzug where
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 1: bestehende Personenaufzüge ohne ASV-Inverkehrbringen **und** ohne CE-Kennzeichnung. -/
-def pruefpflichtig (a : Aufzug) : Bool := a.personenaufzug && !a.nachAsv && !a.ceKennzeichen
+def pruefpflichtig (stichtag : Datum) (a : Aufzug) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (a.personenaufzug && !a.nachAsv && !a.ceKennzeichen)
 
 /-- § 13 Abs 2 ATV, Baujahrzeile: letzter Tag. -/
 def baujahrTermin (baujahr : Nat) : Option Datum :=
@@ -85,7 +90,7 @@ def umbauTermin : Datum := ⟨2022, 12, 31⟩
 /-- War die Prüfung am Tag `tag` rechtzeitig? Bei Umbau gilt zwischen Baujahr- und Umbautermin `offen` (Lesart 1). `offen`
     auch, wenn der Aufzug nicht erfasst ist oder die Tabelle kein Datum nennt. -/
 def pruefungRechtzeitig (a : Aufzug) (tag : Datum) : Wertung :=
-  if tag.lt fassungAb || !pruefpflichtig a then .offen
+  if tag.lt fassungAb || pruefpflichtig tag a != some true then .offen
   else match baujahrTermin a.baujahr with
     | none =>
       if a.umgebautNachOenorm then rechtzeitigMitOderOhneVerschiebung umbauTermin tag else .offen
@@ -119,18 +124,24 @@ example : pruefungRechtzeitig ⟨true, false, false, 1998, false⟩ ⟨2023, 1, 
 /-- Baujahr 2002 ohne CE und ohne Umbau: die Tabelle schweigt. -/
 example : pruefungRechtzeitig ⟨true, false, false, 2002, false⟩ ⟨2027, 1, 1⟩ = .offen := by decide +kernel
 /-- Mit CE-Kennzeichnung oder nach der ASV nicht erfasst; Güteraufzüge auch nicht. -/
-example : pruefpflichtig ⟨true, false, true, 1970, false⟩ = false := by decide
-example : pruefpflichtig ⟨true, true, false, 1970, false⟩ = false := by decide
-example : pruefpflichtig ⟨false, false, false, 1970, false⟩ = false := by decide
+example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, false, true, 1970, false⟩ = some false := by decide
+example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, true, false, 1970, false⟩ = some false := by decide
+example : pruefpflichtig ⟨2027, 1, 1⟩ ⟨false, false, false, 1970, false⟩ = some false := by decide
 
 /-- § 9 Abs 4 Satz 1: die Inspektionsstelle hat die Baubehörde schriftlich zu verständigen, wenn die Frist nicht eingehalten
     oder die Maßnahmen nicht oder nur mangelhaft umgesetzt werden. -/
-def behoerdeZuVerstaendigen (fristEingehalten : Wertung) (massnahmenUmgesetzt : Wertung) : Wertung :=
-  fristEingehalten.nicht.oder massnahmenUmgesetzt.nicht
+def behoerdeZuVerstaendigen (stichtag : Datum) (fristEingehalten : Wertung) (massnahmenUmgesetzt : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (fristEingehalten.nicht.oder massnahmenUmgesetzt.nicht)
 
-example : behoerdeZuVerstaendigen .ja .ja = .nein := by decide
-example : behoerdeZuVerstaendigen .nein .ja = .ja := by decide
-example : behoerdeZuVerstaendigen .ja .nein = .ja := by decide
-example : behoerdeZuVerstaendigen .offen .ja = .offen := by decide
+example : behoerdeZuVerstaendigen ⟨2027, 1, 1⟩ .ja .ja = .nein := by decide
+example : behoerdeZuVerstaendigen ⟨2027, 1, 1⟩ .nein .ja = .ja := by decide
+example : behoerdeZuVerstaendigen ⟨2027, 1, 1⟩ .ja .nein = .ja := by decide
+example : behoerdeZuVerstaendigen ⟨2027, 1, 1⟩ .offen .ja = .offen := by decide
+
+/-! ## Vor der gelesenen Fassung: kein Ergebnis -/
+
+example : pruefpflichtig ⟨2017, 2, 28⟩ ⟨true, false, false, 1970, false⟩ = none := by decide
+example : behoerdeZuVerstaendigen ⟨2017, 2, 28⟩ .nein .ja = .offen := by decide
 
 end AustrianLawLean.NOeAufzO.Sicherheitspruefung

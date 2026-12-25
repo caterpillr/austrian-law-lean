@@ -51,6 +51,9 @@ unverändert. Anhängige Verfahren sind nach § 20 Abs 1 nach der bisherigen Rec
 das Modell setzt für Behördenmaßnahmen ein danach eingeleitetes Verfahren voraus. Die Novelle LGBl. Nr. 104/2025 (ab 1. Jänner
 2026) änderte §§ 4, 12 bis 15, nicht die hier modellierten.
 
+Jede Entscheidungsfunktion kennt den Tag des beurteilten Vorgangs (`stichtag`, sonst ihre eigene Tagesangabe) und gibt vor dem
+ersten Tag der gelesenen Fassung `offen` oder `none`.
+
 ## Rechtsprechung
 
 Abfragen im RIS (Lvwg, Entscheidungstexte, ‚Hebeanlage UND NÖ Aufzugsordnung 2016‘): 3 Treffer, sie betreffen die
@@ -97,19 +100,21 @@ inductive Anordnung where
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 1: außerordentliche Überprüfung, wenn aus Gründen der Sicherheit von Personen erforderlich. -/
-def ausserordentlich (erforderlich : Wertung) : Anordnung :=
-  match erforderlich with
+def ausserordentlich (stichtag : Datum) (erforderlich : Wertung) : Anordnung :=
+  if stichtag.lt fassungAb then .offen
+  else (match erforderlich with
   | .ja => .mussAufKostenEigentuemer
   | .nein => .keineAnordnung
-  | .offen => .offen
+  | .offen => .offen)
 
 /-- Ist die Überprüfung erforderlich, muss die Baubehörde sie anordnen: keine Entscheidung dagegen ist möglich. -/
-theorem noe_pflicht (e : Wertung) (h : e = .ja) : ausserordentlich e = .mussAufKostenEigentuemer := by
-  subst h; rfl
+theorem noe_pflicht (s : Datum) (hs : s.lt fassungAb = false)
+    (e : Wertung) (h : e = .ja) : ausserordentlich s e = .mussAufKostenEigentuemer := by
+  subst h; simp [ausserordentlich, hs]
 
-example : ausserordentlich .ja = .mussAufKostenEigentuemer := noe_pflicht .ja rfl
-example : ausserordentlich .nein = .keineAnordnung := by decide
-example : ausserordentlich .offen = .offen := by decide
+example : ausserordentlich ⟨2027, 1, 1⟩ .ja = .mussAufKostenEigentuemer := noe_pflicht ⟨2027, 1, 1⟩ (by decide) .ja rfl
+example : ausserordentlich ⟨2027, 1, 1⟩ .nein = .keineAnordnung := by decide
+example : ausserordentlich ⟨2027, 1, 1⟩ .offen = .offen := by decide
 
 /-! ## Gebrechen und Meldung (§ 7 Abs 5) -/
 
@@ -131,12 +136,13 @@ example : mitteilungspflicht ⟨2016, 3, 13⟩ ⟨2016, 3, 15⟩ none = .offen :
 
 /-- § 11 Abs 1: der Eigentümer muss die Anlage außer Betrieb setzen, solange ein die Betriebssicherheit gefährdendes Gebrechen
     erkannt und nicht behoben ist. -/
-def ausserBetriebZuSetzen (gebrechenGefaehrdet : Wertung) (behoben : Bool) : Wertung :=
-  gebrechenGefaehrdet.und (Wertung.ofBool (!behoben))
+def ausserBetriebZuSetzen (stichtag : Datum) (gebrechenGefaehrdet : Wertung) (behoben : Bool) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (gebrechenGefaehrdet.und (Wertung.ofBool (!behoben)))
 
-example : ausserBetriebZuSetzen .ja false = .ja := by decide
-example : ausserBetriebZuSetzen .ja true = .nein := by decide
-example : ausserBetriebZuSetzen .offen false = .offen := by decide
+example : ausserBetriebZuSetzen ⟨2027, 1, 1⟩ .ja false = .ja := by decide
+example : ausserBetriebZuSetzen ⟨2027, 1, 1⟩ .ja true = .nein := by decide
+example : ausserBetriebZuSetzen ⟨2027, 1, 1⟩ .offen false = .offen := by decide
 
 /-- § 11 Abs 2 Z 1 bis 4: Anlässe, die Anlage mit Bescheid zu sperren. -/
 inductive Sperranlass where
@@ -151,51 +157,60 @@ inductive Sperranlass where
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 2: die Baubehörde „hat“ zu sperren, sobald einer der Anlässe vorliegt. -/
-def sperrgrund (anlaesse : List Sperranlass) : Bool := !anlaesse.isEmpty
+def sperrgrund (stichtag : Datum) (anlaesse : List Sperranlass) : Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (!anlaesse.isEmpty)
 
 /-- Jeder der vier Anlässe allein zwingt zur Sperre. -/
-theorem jeder_anlass_sperrt (a : Sperranlass) (rest : List Sperranlass) : sperrgrund (a :: rest) = true := by
-  rfl
+theorem jeder_anlass_sperrt (s : Datum) (hs : s.lt fassungAb = false)
+    (a : Sperranlass) (rest : List Sperranlass) : sperrgrund s (a :: rest) = some true := by
+  simp [sperrgrund, hs]
 
-example : sperrgrund [.keineBetreuung] = true := jeder_anlass_sperrt .keineBetreuung []
-example : sperrgrund [] = false := by decide
+example : sperrgrund ⟨2027, 1, 1⟩ [.keineBetreuung] = some true := jeder_anlass_sperrt ⟨2027, 1, 1⟩ (by decide) .keineBetreuung []
+example : sperrgrund ⟨2027, 1, 1⟩ [] = some false := by decide
 
 /-- § 11 Abs 2 letzter Satz: die Sperre ist aufzuheben, wenn ein positiver Befund vorliegt und, falls die Betreuung fehlte
     (Z 4), die Vorsorge nachgewiesen ist. -/
-def sperreAufzuheben (keineBetreuungWarAnlass positiverBefund vorsorgeNachgewiesen : Bool) : Bool :=
-  positiverBefund && (!keineBetreuungWarAnlass || vorsorgeNachgewiesen)
+def sperreAufzuheben (stichtag : Datum) (keineBetreuungWarAnlass positiverBefund vorsorgeNachgewiesen : Bool) :
+    Option Bool :=
+  if stichtag.lt fassungAb then none
+  else some (positiverBefund && (!keineBetreuungWarAnlass || vorsorgeNachgewiesen))
 
 /-- Ohne positiven Befund besteht im Modell keine Pflicht zur Aufhebung. -/
-theorem ohne_befund_keine_aufhebung (a v : Bool) : sperreAufzuheben a false v = false := by
-  cases a <;> cases v <;> rfl
+theorem ohne_befund_keine_aufhebung (s : Datum) (hs : s.lt fassungAb = false)
+    (a v : Bool) : sperreAufzuheben s a false v = some false := by
+  simp [sperreAufzuheben, hs]
 
-example : sperreAufzuheben true false true = false := ohne_befund_keine_aufhebung true true
-example : sperreAufzuheben true true false = false := by decide
-example : sperreAufzuheben true true true = true := by decide
-example : sperreAufzuheben false true false = true := by decide
+example : sperreAufzuheben ⟨2027, 1, 1⟩ true false true = some false := ohne_befund_keine_aufhebung ⟨2027, 1, 1⟩ (by decide) true true
+example : sperreAufzuheben ⟨2027, 1, 1⟩ true true false = some false := by decide
+example : sperreAufzuheben ⟨2027, 1, 1⟩ true true true = some true := by decide
+example : sperreAufzuheben ⟨2027, 1, 1⟩ false true false = some true := by decide
 
 /-- § 16 Abs 2 ATV: sind nicht sofort behebbare Mängel geeignet, die Sicherheit von Personen zu gefährden, ist die Anlage
     unverzüglich außer Betrieb zu setzen und die weitere Benutzung zu verhindern. -/
-def maengelZwingenAusserBetrieb (nichtSofortBehebbar : Bool) (gefaehrdetPersonen : Wertung) : Wertung :=
-  if nichtSofortBehebbar then gefaehrdetPersonen else .offen
+def maengelZwingenAusserBetrieb (stichtag : Datum) (nichtSofortBehebbar : Bool) (gefaehrdetPersonen : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (if nichtSofortBehebbar then gefaehrdetPersonen else .offen)
 
-example : maengelZwingenAusserBetrieb true .ja = .ja := by decide
-example : maengelZwingenAusserBetrieb true .nein = .nein := by decide
-example : maengelZwingenAusserBetrieb false .ja = .offen := by decide
+example : maengelZwingenAusserBetrieb ⟨2027, 1, 1⟩ true .ja = .ja := by decide
+example : maengelZwingenAusserBetrieb ⟨2027, 1, 1⟩ true .nein = .nein := by decide
+example : maengelZwingenAusserBetrieb ⟨2027, 1, 1⟩ false .ja = .offen := by decide
 
 /-! ## Betreuung: Befreiung, Wärter, Fernüberwachung (ATV §§ 17 bis 19) -/
 
 /-- § 17 Abs 1 und 2 ATV: unverzüglich befreien (Wertung), höchstens 30 Minuten bis zum Eintreffen. -/
-def befreiungRechtzeitig (minutenBisEintreffen : Nat) (unverzueglich : Wertung) : Wertung :=
-  if 30 < minutenBisEintreffen then .nein else unverzueglich
+def befreiungRechtzeitig (stichtag : Datum) (minutenBisEintreffen : Nat) (unverzueglich : Wertung) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (if 30 < minutenBisEintreffen then .nein else unverzueglich)
 
-example : befreiungRechtzeitig 30 .ja = .ja := by decide
-example : befreiungRechtzeitig 31 .ja = .nein := by decide
-example : befreiungRechtzeitig 5 .offen = .offen := by decide
+example : befreiungRechtzeitig ⟨2027, 1, 1⟩ 30 .ja = .ja := by decide
+example : befreiungRechtzeitig ⟨2027, 1, 1⟩ 31 .ja = .nein := by decide
+example : befreiungRechtzeitig ⟨2027, 1, 1⟩ 5 .offen = .offen := by decide
 
 /-- § 18 Abs 1 ATV: Mindestalter 18 Jahre und Eignung und Verlässlichkeit (Wertung). -/
 def waerterBestellbar (geburt tag : Datum) (geeignetUndVerlaesslich : Wertung) : Wertung :=
-  (Wertung.ofBool (vollendetAmAnfang geburt tag 18)).und geeignetUndVerlaesslich
+  if tag.lt fassungAb then .offen
+  else ((Wertung.ofBool (vollendetAmAnfang geburt tag 18)).und geeignetUndVerlaesslich)
 
 example : waerterBestellbar ⟨2009, 7, 1⟩ ⟨2027, 7, 1⟩ .ja = .ja := by decide +kernel
 example : waerterBestellbar ⟨2009, 7, 1⟩ ⟨2027, 6, 30⟩ .ja = .nein := by decide +kernel
@@ -264,5 +279,15 @@ example : (⟨some 365, 7300, 2⟩ : Rahmen).mindestEuro = some 365 ↔
     (Uebertretung.ohneBewilligung = .ohneBewilligung ∨ Uebertretung.ohneBewilligung = .unrichtigesGutachten
       ∨ Uebertretung.ohneBewilligung = .betreuungUnterlassen) :=
   mindeststrafe_gdw ⟨2027, 1, 1⟩ .ohneBewilligung _ (by decide)
+
+/-! ## Vor der gelesenen Fassung: kein Ergebnis -/
+
+example : ausserordentlich ⟨2017, 2, 28⟩ .ja = .offen := by decide
+example : ausserBetriebZuSetzen ⟨2017, 2, 28⟩ .ja false = .offen := by decide
+example : sperrgrund ⟨2017, 2, 28⟩ [.keineBetreuung] = none := by decide
+example : sperreAufzuheben ⟨2017, 2, 28⟩ false true false = none := by decide
+example : maengelZwingenAusserBetrieb ⟨2017, 2, 28⟩ true .ja = .offen := by decide
+example : befreiungRechtzeitig ⟨2017, 2, 28⟩ 31 .ja = .offen := by decide
+example : waerterBestellbar ⟨1990, 1, 1⟩ ⟨2017, 2, 28⟩ .ja = .offen := by decide
 
 end AustrianLawLean.NOeAufzO.Betrieb

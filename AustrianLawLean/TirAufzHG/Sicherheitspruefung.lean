@@ -34,6 +34,9 @@ Zitate (wörtlich):
 § 6 und § 8 TAHV gelten seit dem 1. August 2015. Die Pflicht stand bis 6. Juli 2026 nur in der Verordnung (§ 17 TAHG enthielt
 nur die Verordnungsermächtigung); seit 7. Juli 2026 steht sie auch im Gesetz. Nach § 11 TAHV gelten vorgezogene Prüfungen.
 
+Jede Entscheidungsfunktion kennt den Tag des beurteilten Vorgangs (`stichtag`, sonst ihre eigene Tagesangabe) und gibt vor dem
+ersten Tag der gelesenen Fassung `offen` oder `none`.
+
 ## Rechtsprechung
 
 LVwG Tirol 31. Jänner 2018, LVwG-2018/22/0068-4 (ECLI:AT:LVWGTI:2018:LVwG.2018.22.0068.4), Untersagung wegen Mängeln der
@@ -73,14 +76,15 @@ structure Aufzug where
   umgebautNachOenorm : Bool
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1 TAHV und § 17 Abs 1 TAHG am Tag `tag`: Personenaufzug über 0,15 m/s ohne CE-Kennzeichnung; ab 7. Juli 2026 nicht
+/-- § 6 Abs 1 TAHV und § 17 Abs 1 TAHG am Tag `stichtag`: Personenaufzug über 0,15 m/s ohne CE-Kennzeichnung; ab 7. Juli 2026 nicht
     bei Hinweis als krisenrelevante Ware. Die Verordnung nimmt auch nach der ASV in Verkehr gebrachte Aufzüge aus, das Gesetz
     (seit 7. Juli 2026) nennt nur die CE-Kennzeichnung: ein ASV-Aufzug ohne CE ist davor nicht erfasst, seither `offen`. -/
-def pruefpflichtig (tag : Datum) (a : Aufzug) : Wertung :=
-  if !a.personenbefoerderung || decide (a.geschwindigkeitCmS ≤ 15) || a.ceKennzeichen
-      || (a.krisenrelevanteWare && !tag.lt krisenwarenAb) then .nein
-  else if a.nachAsv then (if tag.lt krisenwarenAb then .nein else .offen)
-  else .ja
+def pruefpflichtig (stichtag : Datum) (a : Aufzug) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else (if !a.personenbefoerderung || decide (a.geschwindigkeitCmS ≤ 15) || a.ceKennzeichen
+      || (a.krisenrelevanteWare && !stichtag.lt krisenwarenAb) then .nein
+  else if a.nachAsv then (if stichtag.lt krisenwarenAb then .nein else .offen)
+  else .ja)
 
 /-- § 6 Abs 2 TAHV, Baujahrzeile: letzter Tag der Frist ab 1. August 2015. -/
 def baujahrTermin (baujahr : Nat) : Option Datum :=
@@ -159,5 +163,9 @@ theorem berichtsfrist_verlaengert_nicht (a g f : Datum) (h : planungRechtzeitig 
 
 example : planungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 8, 1⟩ (some ⟨2027, 12, 1⟩) = .nein :=
   berichtsfrist_verlaengert_nicht ⟨2027, 1, 15⟩ ⟨2027, 8, 1⟩ ⟨2027, 12, 1⟩ (by decide +kernel)
+
+/-! ## Vor der gelesenen Fassung: kein Ergebnis -/
+
+example : pruefpflichtig ⟨2015, 7, 31⟩ ⟨true, 100, false, false, false, 1990, false⟩ = .offen := by decide
 
 end AustrianLawLean.TirAufzHG.Sicherheitspruefung
