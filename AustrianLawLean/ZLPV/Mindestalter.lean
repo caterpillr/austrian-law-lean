@@ -255,8 +255,8 @@ def hoechsteSenkung : Kategorie → Nat
 /-- Art 9 Abs 1 bis 3: das Mindestalter in Jahren; `some 0` heißt: kein Mindestalter. `none`: Art 9 regelt den Fall nicht (zulassungspflichtige
 Kategorie) oder die Senkung übersteigt, was Abs 3 erlaubt. Ohne die Ausnahmen sind es 16 Jahre, verringert um die Senkung. -/
 def fernpilotMindestalter (f : Drohnenflug) : Option Nat :=
-  if f.spielzeugC0InA1 || f.eigenbauUnter250g || f.unterDirekterAufsicht then some 0
-  else if f.kategorie = .zulassungspflichtig then none
+  if f.kategorie = .zulassungspflichtig then none
+  else if f.spielzeugC0InA1 || f.eigenbauUnter250g || f.unterDirekterAufsicht then some 0
   else if f.senkung ≤ hoechsteSenkung f.kategorie then some (16 - f.senkung) else none
 
 /-- Darf die Person dem Alter nach fliegen (nur Art 9; das Können nach Art 8 ist nicht geprüft)? -/
@@ -341,6 +341,7 @@ theorem drohne_senkung :
     fernpilotMindestalter { beispielOffenerFlug with kategorie := .speziell, senkung := 3 } = none ∧
     fernpilotMindestalter { beispielOffenerFlug with kategorie := .zulassungspflichtig } = none ∧
     fernpilotAlterOk { beispielOffenerFlug with kategorie := .zulassungspflichtig } 30 = offen ∧
+    fernpilotAlterOk { beispielOffenerFlug with kategorie := .zulassungspflichtig, unterDirekterAufsicht := true } 5 = offen ∧
     hoechsteSenkung .zulassungspflichtig = 0 := by decide
 
 /-! ## Grenztage (Geburtstag am 10. Mai) -/

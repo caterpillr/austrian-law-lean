@@ -1,6 +1,6 @@
 # Paket: Altersgrenzen, Fliegen und Drohnen (25. Dezember 2026)
 
-Kleine Ergänzung der Übersichtsseite „Altersgrenzen“. Ungeprüft (kein Review).
+Kleine Ergänzung der Übersichtsseite „Altersgrenzen“. Durchgesehen von der Hauptsitzung (kein eigener Review-Agent).
 
 ## Neu
 
@@ -46,6 +46,12 @@ Segelflug und Ballon stehen nicht mehr in FCL.020 und FCL.200.
   die Alterszahlen angesehen worden, dort unverändert.
 * Vollendung: mit Beginn des Geburtstags (Lesart).
 * Rechtsprechung: sechs Abfragen, nichts zu diesen Altersgrenzen.
+
+## Durchsicht
+
+* Die Zeile zu 16 nennt jetzt auch den Ballonschein, mit dem Hinweis auf kleine Ballone (17), und ist an `BFCL.120` gebunden.
+* `fernpilotMindestalter`: In der zulassungspflichtigen Kategorie gelten auch die Ausnahmen des Art 9 Abs 2 nicht; vorher gab die Funktion bei
+  direkter Aufsicht dort ‚kein Mindestalter‘. Nach diesen Änderungen wurde nicht neu mutiert.
 
 ## Prüfungen
 

@@ -49,7 +49,7 @@ SOLL = [
     ("vergehenPrivileg", "§ 4 Jugendgerichtsgesetz", "NOR40093020", "JGG/Strafmuendigkeit", "650b084a82"),
     ("schutz207b", "§ 207b StGB", "NOR40173698", "StGB/SexuelleIntegritaet", "cee613ae52"),
     ("alkohol", "neun Jugendschutzgesetze", "", "Jugendschutz", "4e5c2e88c6"),
-    ("segelschein", "Segelflug-Verordnung (EU) + Pilotenverordnung (EU)", "02018R1976-20211115 02011R1178-20260430", "ZLPV/Mindestalter", "75cb96141a"),
+    ("segelschein", "Segelflug-Verordnung (EU) + Ballon-Verordnung (EU) + Pilotenverordnung (EU)", "02018R1976-20211115 02018R0395-20211115 02011R1178-20260430", "ZLPV/Mindestalter", "ece94cdc47"),
     ("fernpilot", "Art 9 Drohnenverordnung (EU)", "02019R0947-20250501", "ZLPV/Mindestalter", "da9efae7ef"),
     ("l17", "§ 19 Führerscheingesetz", "NOR40277409", "FSG/Mindestalter", "83b8056d13"),
     ("wehrpflicht", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "f0068ef28f"),

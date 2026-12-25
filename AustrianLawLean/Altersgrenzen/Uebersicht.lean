@@ -341,7 +341,8 @@ def wirkt : Zeile → Nat → Bool
   | .waisenpensionEnde, n => decide (ASVG.Kindeseigenschaft.waisenpension (lernend n) false true nein = nein)
   | .alleinflugSegel, n => ZLPV.Mindestalter.euAlterGenuegt .alleinflugSegel n && ZLPV.Mindestalter.euAlterGenuegt .alleinflugBallon n
   | .paragleiter, n => ZLPV.Mindestalter.zlpvAlterGenuegt .haengeParagleiter n && ZLPV.Mindestalter.zlpvAlterGenuegt .fallschirm n
-  | .segelschein, n => ZLPV.Mindestalter.euAlterGenuegt .spl n && ZLPV.Mindestalter.euAlterGenuegt .alleinflugMotor n
+  | .segelschein, n => ZLPV.Mindestalter.euAlterGenuegt .spl n && ZLPV.Mindestalter.euAlterGenuegt .bpl n &&
+      ZLPV.Mindestalter.euAlterGenuegt .alleinflugMotor n
   | .fernpilot, n => decide (ZLPV.Mindestalter.fernpilotAlterOk ZLPV.Mindestalter.beispielOffenerFlug n = ja)
   | .privatpilot, n => ZLPV.Mindestalter.euAlterGenuegt .ppl n && ZLPV.Mindestalter.euAlterGenuegt .lapl n &&
       ZLPV.Mindestalter.zlpvAlterGenuegt .ultraleicht n
@@ -363,7 +364,7 @@ theorem flug_ab (z : Zeile) (h : istFlug z = true) (n : Nat) : wirkt z n = true 
   cases z <;> simp [istFlug] at h <;> simp only [wirkt, alter]
   · exact zwei 14
   · exact zwei 15
-  · exact zwei 16
+  · exact drei 16
   · exact ZLPV.Mindestalter.fernpilot_ab n
   · exact drei 17
   · exact decide_eq_true_iff
