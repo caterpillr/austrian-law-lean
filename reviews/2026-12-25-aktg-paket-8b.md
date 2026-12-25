@@ -113,3 +113,7 @@ in `anwendung78f_beispiele`). Der Satz `boersenverlust_262_nie_ausgeschlossen` b
 * Ältere Fassungen der §§ 259, 260, 266, 268, 271 sind nicht gerechnet, nur zitiert.
 * Von § 262 älteren Fassungen ist nur die vom 1. Juni 2010 (Abs 19, 20) gelesen.
 * Die Gerichtsentscheidungen 1Ob18/53 und 1Ob216/75 wurden nicht gelesen.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `5375fa86c`: alle Spalten 0, Negativkontrollen nicht gelaufen, weil kein Prüfcode geändert ist.
