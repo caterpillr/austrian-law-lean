@@ -41,18 +41,21 @@ geltende Fassung des § 11 keine Beträge; sie stehen in früheren Fassungen und
 
 ## Rechtsprechung
 
-Abfragen vom 25. Dezember 2026, VwGH, Rechtssätze: `OFG §11` 101 Treffer (100 abgerufen), `OFG §12a` keiner.
+Abfragen vom 25. Dezember 2026, Rechtssätze: VwGH `OFG §11` 101 Treffer (100 abgerufen), `OFG §12a` keiner; VfGH `OFG §11` zwei
+Treffer (B 123/73, B 106/59, nicht gelesen), `OFG §12a` keiner; OGH und BVwG zu beiden Bestimmungen keiner.
 * **VwGH 2009/09/0026** (ECLI:AT:VWGH:2009:2009090026.X01, 24. 6. 2009): Die bis 24 begrenzte Hinterbliebeneneigenschaft eines
   Waisen nach § 1 Abs 3 ist Voraussetzung für die Rente nach § 11 Abs 6 (`abs6`).
 
 ## Befunde
 
-* **Verweis ins Leere (`alleinstehend_ohne_opferrente_offen`):** § 11 Abs 5 verweist für das alleinstehende Opfer ohne
+* **Verweis ins Leere (`alleinstehend_ohne_opferrente_ohne_einkommen`, `alleinstehend_ohne_opferrente_mit_einkommen_offen`):** § 11 Abs 5 verweist für das alleinstehende Opfer ohne
   Opferrente auf den zweiten und den letzten Satz des Abs 7. Seit 1. Juli 2005 (BGBl. I Nr. 86/2005) ist der frühere Abs 7
   (Beihilfe) aufgehoben und der geltende Abs 7 hat nur einen Satz („Für die Leistung der Unterhaltsrente und der Zulagen gelten
   im übrigen die Vorschriften des Abs. 4 sinngemäß.“). Die frühere Fassung (`NOR40065056`) nannte dort die Grenze
   „Unterhaltsrente zuzüglich eines Betrages von zwei Dritteln der Hinterbliebenenrente“ und einen Mindestbetrag von 5,09 €.
-  Das Modell gibt für diese Gruppe `none` (**Lesart:** keine der beiden Grenzen wird angewendet).
+  Ohne jedes anzurechnende Einkommen kommt es auf die Grenze nicht an: Ohne Sonderregel, nach der allgemeinen Grenze (gleich der
+  Rente) und nach der früheren höheren Grenze gebührt der Betrag der lit a, und das Modell gibt ihn (**Lesart**). Mit
+  Einkommen ist offen, welche Grenze gilt: `none`.
 * **Zweiter veralteter Verweis:** § 11 Abs 5 Satz 1 verweist für das anzurechnende Einkommen auf Abs 13. Die frühere Fassung
   (`NOR40065056`) regelte es dort; seit 1. Juli 2005 steht die Anrechnung in Abs 12, Abs 13 betrifft den Anspruch ohne
   Staatsbürgerschaft. **Lesart:** Das Modell rechnet nach Abs 12.
@@ -81,7 +84,7 @@ ordnet für sie keine Rundung an.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11 Abs 2, 5, 6, 10, 11, 12 und 12a OFG | `unterhaltsrente_2026`, `alleinstehend_ohne_opferrente_offen`, `sterbegeld_2026`
+-- Modultabelle: §§ 11 Abs 2, 5, 6, 10, 11, 12 und 12a OFG | `unterhaltsrente_2026`, `alleinstehend_ohne_opferrente_ohne_einkommen`, `sterbegeld_2026`
 
 namespace AustrianLawLean.OFG.Rentenfuersorge
 
@@ -139,14 +142,16 @@ structure Rentenfall where
 def anzurechnenZehntel (f : Rentenfall) : Nat := 10 * f.einkommen + 3 * f.einkommenLebensgefaehrte
 
 /-- § 11 Abs 5 und 12 OFG: Unterhaltsrente in Zehntelcent je Monat. `none` für Jahre ohne Betrag und für das alleinstehende
-Opfer ohne Opferrente (der Verweis auf Abs 7 geht ins Leere). Bezieht der Partner schon nach lit c, sagt das Gesetz nur, dass
+Opfer ohne Opferrente mit anzurechnendem Einkommen (der Verweis auf Abs 7 geht ins Leere; ohne Einkommen kommt es auf die
+Grenze nicht an, dann der volle Betrag der lit a). Bezieht der Partner schon nach lit c, sagt das Gesetz nur, dass
 lit c nur einem gebührt, nicht was der andere erhält: `none`. Lit a mit Einkommen eines Lebensgefährten widerspricht sich
 (dann gilt lit c): `none`. -/
 def unterhaltsrenteZehntel (f : Rentenfall) (jahr : Nat) : Option Nat :=
   match satz f.gruppe jahr with
   | none => none
   | some s =>
-    if f.gruppe = .opfer ∧ f.opferrente = false then none
+    if f.gruppe = .opfer ∧ f.opferrente = false then
+      (if f.einkommen = 0 ∧ f.einkommenLebensgefaehrte = 0 then some (10 * s) else none)
     else if f.gruppe = .opfer ∧ f.einkommenLebensgefaehrte ≠ 0 then none
     else if f.gruppe = .opferVerheiratet ∧ f.partnerBeziehtC = true then none
     else some (10 * s - anzurechnenZehntel f)
@@ -169,9 +174,10 @@ def haftZulageJahr : Nat → Option Nat
 
 /-- § 11 Abs 2 dritter Satz OFG: Zulage für Opfer mit Opferrente, die in Haft waren, ab dem Ersten des Monats, in dem sie 65
 werden. Wer an einem Monatsersten geboren ist, vollendet das Lebensjahr nach einer Lesart schon am Vortag; für den Monat davor
-ist das Ergebnis `none`. -/
+ist das Ergebnis `none`. Ein Monat außerhalb von 1 bis 12 ergibt `none`. -/
 def haftZulage (geburt : Datum) (opferrente inHaft : Bool) (jahr monat : Nat) : Option Nat :=
-  if !(opferrente && inHaft) then some 0
+  if monat = 0 ∨ 12 < monat then none
+  else if !(opferrente && inHaft) then some 0
   else
     let ab := (geburt.jahr + 65) * 12 + geburt.monat
     let jetzt := jahr * 12 + monat
@@ -179,9 +185,11 @@ def haftZulage (geburt : Datum) (opferrente inHaft : Bool) (jahr monat : Nat) : 
     else if decide (geburt.tag = 1) && decide (jetzt + 1 = ab) then none
     else some 0
 
-/-- Weitere Zulage nach § 11 Abs 10 OFG in Cent je Monat (Anmerkung 5 des RIS), ab 1. Juli 2015. -/
+/-- Weitere Zulage nach § 11 Abs 10 OFG in Cent je Monat (Anmerkung 5 des RIS), ab 1. Juli 2015. Ein Monat außerhalb
+von 1 bis 12 ergibt `none`. -/
 def blindenZulage (empfaengerBlindenOderPflegezulage : Bool) (jahr monat : Nat) : Option Nat :=
-  if !empfaengerBlindenOderPflegezulage then some 0
+  if monat = 0 ∨ 12 < monat then none
+  else if !empfaengerBlindenOderPflegezulage then some 0
   else match jahr with
     | 2015 => if decide (7 ≤ monat) then some 27790 else none
     | 2016 => some 28120
@@ -204,23 +212,28 @@ def jahresbezug (monatlich : Nat → Nat) : Nat :=
 
 /-- § 11 Abs 6 OFG: Hinterbliebenenrente und Unterhaltsrente ohne Amtsbescheinigung für Witwen, Lebensgefährten und Waisen
 nach einem Opfer mit Amtsbescheinigung oder mit Anspruch darauf. Waisen sind nur bis zum Ablauf des Jahres erfasst, in dem
-sie das 24. Lebensjahr vollenden (VwGH 2009/09/0026 und 0814/66 mit § 1 Abs 3); **Anwendung:** als Waise zählt hier das Kind
+sie das 24. Lebensjahr vollenden (VwGH 2009/09/0026 und 0814/66 mit § 1 Abs 3), außer die Anspruchsberechtigung ist nach § 15
+Abs 1 lit c erstreckt: `erstrecktBis` ist das Jahr, bis zu dessen Ende sie bewilligt ist (**Lesart:** die Erstreckung wirkt
+auch für die Rente nach § 11 Abs 6; **Annahme:** die Höchstgrenze des § 15 Abs 1 lit c Satz 2 ist darin schon beachtet; `none`:
+keine Erstreckung); **Anwendung:** als Waise zählt hier das Kind
 (Stiefkind) nach § 1 Abs 3. `weitere` sind bei Lebensgefährten und Waisen die übrigen Voraussetzungen (§ 1 Abs 3 lit b und
 § 11 Abs 3, bei Waisen auch die nach dem KOVG, etwa die Selbsterhaltungsunfähigkeit, VwGH 2003/09/0100); bei Witwen werden
 sie nicht gelesen. Vor dem 1. Juli 2005 `none` (die frühere Fassung knüpfte an den Bezug einer Opferrente ab 60 vH MdE,
 eines Pflegegeldes oder einer pflegebezogenen Leistung). Die Regel betrifft nur Personen ohne eigenen Anspruch auf eine
 Amtsbescheinigung; mit eigener Bescheinigung gilt Abs 3. **Vorausgesetzt** ist § 1 Abs 4 (Staatsbürgerschaft oder Wohnsitz der
 hinterbliebenen Person); die Funktion prüft das nicht. -/
-def abs6 (stichtag : Datum) (v : Verwandtschaft) (geburt : Datum) (opferBescheinigung weitere : Wertung) : Option Wertung :=
+def abs6 (stichtag : Datum) (v : Verwandtschaft) (geburt : Datum) (erstrecktBis : Option Nat)
+    (opferBescheinigung weitere : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2005, 7, 1⟩ then none
   else match v with
     | .witwe => some opferBescheinigung
     | .lebensgefaehrte => some (Wertung.und weitere opferBescheinigung)
     | .kind =>
-      match altersgrenze geburt stichtag.jahr with
-      | some true => some (Wertung.und weitere opferBescheinigung)
-      | some false => some .nein
-      | none => some (Wertung.und .offen (Wertung.und weitere opferBescheinigung))
+      if erstrecktBis.any (fun bis => decide (stichtag.jahr ≤ bis)) then some (Wertung.und weitere opferBescheinigung)
+      else match altersgrenze geburt stichtag.jahr with
+        | some true => some (Wertung.und weitere opferBescheinigung)
+        | some false => some .nein
+        | none => some (Wertung.und .offen (Wertung.und weitere opferBescheinigung))
     | .eltern | .grosselternStiefPflege | .enkelGeschwister => some .nein
 
 /-- Volles Sterbegeld und Anrechnungsdeckel nach § 12a Abs 1 OFG in Cent je Kalenderjahr (Anmerkungen 1 und 2 des RIS). -/
@@ -298,10 +311,15 @@ theorem partner_dreissig_vh :
       { beispielRente with gruppe := .opferVerheiratet, einkommenLebensgefaehrte := 10000 } 2026 =
       some (10 * 231130 - 1000000 - 30000) := by decide
 
-/-- Der Verweis ins Leere: Ein alleinstehendes Opfer ohne Opferrente erhält im Modell keinen Betrag, auch ohne Einkommen.
-Mit zwei Partnern bekommt nur einer lit c; der andere Fall ist offen. -/
-theorem alleinstehend_ohne_opferrente_offen :
-    unterhaltsrenteZehntel { beispielRente with opferrente := false, einkommen := 0 } 2026 = none ∧
+/-- § 11 Abs 5: Ein alleinstehendes Opfer ohne Opferrente und ohne Einkommen erhält 2026 den vollen Betrag der lit a
+(1 670,40 €). -/
+theorem alleinstehend_ohne_opferrente_ohne_einkommen :
+    unterhaltsrenteZehntel { beispielRente with opferrente := false, einkommen := 0 } 2026 = some 1670400 := by decide
+
+/-- Der Verweis ins Leere: Mit Einkommen gibt das Modell dem alleinstehenden Opfer ohne Opferrente keinen Betrag. Mit zwei
+Partnern bekommt nur einer lit c; der andere Fall ist offen. -/
+theorem alleinstehend_ohne_opferrente_mit_einkommen_offen :
+    unterhaltsrenteZehntel { beispielRente with opferrente := false, einkommen := 1 } 2026 = none ∧
     unterhaltsrenteZehntel { beispielRente with gruppe := .opferVerheiratet, partnerBeziehtC := true } 2026 = none ∧
     unterhaltsrenteZehntel beispielRente 2014 = none := by decide
 
@@ -318,6 +336,13 @@ theorem blinden_zulage :
     blindenZulage true 2015 6 = none ∧ blindenZulage true 2015 7 = some 27790 ∧ blindenZulage true 2026 1 = some 40920 ∧
     blindenZulage false 2026 1 = some 0 := by decide
 
+/-- Monate außerhalb von 1 bis 12 sind unmögliche Eingaben. -/
+theorem zulagen_monat_unmoeglich :
+    haftZulage ⟨1961, 3, 15⟩ true true 2026 0 = none ∧ haftZulage ⟨1961, 3, 15⟩ true true 2026 13 = none ∧
+    haftZulage ⟨1961, 3, 15⟩ false false 2026 13 = none ∧ haftZulage ⟨1961, 3, 15⟩ true true 2026 12 = some 7290 ∧
+    blindenZulage true 2026 0 = none ∧ blindenZulage true 2026 13 = none ∧ blindenZulage false 2026 0 = none ∧
+    blindenZulage true 2026 12 = some 40920 := by decide
+
 /-- § 11 Abs 11: Bei gleichbleibendem Monatsbetrag sind es vierzehn Monatsbeträge. -/
 theorem jahresbezug_vierzehn (b : Nat) : jahresbezug (fun _ => b) = 14 * b := by
   simp only [jahresbezug]; omega
@@ -326,14 +351,30 @@ example : jahresbezug (fun _ => 100000) = 1400000 := jahresbezug_vierzehn 100000
 
 /-- § 11 Abs 6: Stichtag 1. Juli 2005, Waisen nur bis Ende des Jahres mit dem 24. Geburtstag, andere Angehörige nie. -/
 theorem abs6_stichtag :
-    abs6 ⟨2005, 6, 30⟩ .witwe ⟨1950, 5, 17⟩ .ja .ja = none ∧
-    abs6 ⟨2005, 7, 1⟩ .witwe ⟨1950, 5, 17⟩ .ja .offen = some .ja ∧
-    abs6 ⟨2024, 12, 31⟩ .kind ⟨2000, 5, 17⟩ .ja .ja = some .ja ∧
-    abs6 ⟨2024, 12, 31⟩ .kind ⟨2000, 5, 17⟩ .ja .offen = some .offen ∧
-    abs6 ⟨2025, 1, 1⟩ .kind ⟨2000, 5, 17⟩ .ja .ja = some .nein ∧
-    abs6 ⟨2026, 1, 1⟩ .eltern ⟨1950, 5, 17⟩ .ja .ja = some .nein ∧
-    abs6 ⟨2026, 1, 1⟩ .witwe ⟨1950, 5, 17⟩ .offen .ja = some .offen := by
+    abs6 ⟨2005, 6, 30⟩ .witwe ⟨1950, 5, 17⟩ none .ja .ja = none ∧
+    abs6 ⟨2005, 7, 1⟩ .witwe ⟨1950, 5, 17⟩ none .ja .offen = some .ja ∧
+    abs6 ⟨2024, 12, 31⟩ .kind ⟨2000, 5, 17⟩ none .ja .ja = some .ja ∧
+    abs6 ⟨2024, 12, 31⟩ .kind ⟨2000, 5, 17⟩ none .ja .offen = some .offen ∧
+    abs6 ⟨2025, 1, 1⟩ .kind ⟨2000, 5, 17⟩ none .ja .ja = some .nein ∧
+    abs6 ⟨2026, 1, 1⟩ .eltern ⟨1950, 5, 17⟩ none .ja .ja = some .nein ∧
+    abs6 ⟨2026, 1, 1⟩ .witwe ⟨1950, 5, 17⟩ none .offen .ja = some .offen := by
   decide
+
+/-- § 15 Abs 1 lit c: Eine bis Ende 2026 erstreckte Berechtigung hält die Waisenrente bis dahin, danach nicht. -/
+theorem abs6_erstreckt :
+    abs6 ⟨2026, 12, 31⟩ .kind ⟨2000, 5, 17⟩ (some 2026) .ja .ja = some .ja ∧
+    abs6 ⟨2027, 1, 1⟩ .kind ⟨2000, 5, 17⟩ (some 2026) .ja .ja = some .nein ∧
+    abs6 ⟨2026, 1, 1⟩ .kind ⟨2000, 5, 17⟩ (some 2026) .ja .offen = some .offen := by decide
+
+/-- § 11 Abs 6: Lebensgefährten brauchen beide Voraussetzungen; am Jahresanfang nach dem 24. Geburtstag eines am 1. Jänner
+Geborenen ist offen. -/
+theorem abs6_lebensgefaehrte_und_jaennerkind :
+    abs6 ⟨2026, 1, 1⟩ .lebensgefaehrte ⟨1950, 5, 17⟩ none .ja .ja = some .ja ∧
+    abs6 ⟨2026, 1, 1⟩ .lebensgefaehrte ⟨1950, 5, 17⟩ none .ja .nein = some .nein ∧
+    abs6 ⟨2026, 1, 1⟩ .lebensgefaehrte ⟨1950, 5, 17⟩ none .nein .ja = some .nein ∧
+    abs6 ⟨2024, 1, 1⟩ .kind ⟨2000, 1, 1⟩ none .ja .ja = some .offen ∧
+    abs6 ⟨2024, 1, 1⟩ .kind ⟨2000, 1, 1⟩ none .nein .ja = some .nein ∧
+    abs6 ⟨2024, 1, 1⟩ .kind ⟨2000, 1, 1⟩ none .ja .nein = some .nein := by decide
 
 /-- § 12a: 2026 volles Sterbegeld 1 828,00 €; 500 € sonstige Leistungen werden voll, 1 000 € nur bis 732,30 € angerechnet. -/
 theorem sterbegeld_2026 :

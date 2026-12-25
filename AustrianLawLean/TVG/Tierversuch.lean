@@ -119,10 +119,11 @@ inductive Ausnahme12 where
 def anwendbar (t : Tier) (wissenschaftOderBildung : Bool) (ausnahmen : List Ausnahme12) : Bool :=
   geschuetzt t wissenschaftOderBildung && ausnahmen.isEmpty
 
-/-- § 2 Z 1: ist die Verwendung ein Tierversuch? `schwelle` ist die Wertung, ob lit a, b oder c erfüllt ist (Belastung mindestens wie bei
-    einem Kanüleneinstich); das Töten allein zur Verwendung der Gewebe oder Organe zählt nie. -/
-def istTierversuch (nurToetenFuerGewebe : Bool) (schwelle : Wertung) : Wertung :=
-  if nurToetenFuerGewebe then .nein else schwelle
+/-- § 2 Z 1: ist die Verwendung ein Tierversuch? `zweck` ist die Wertung, ob sie „zu Versuchs-, Ausbildungs- oder anderen
+    wissenschaftlichen Zwecken“ geschieht, `schwelle`, ob lit a, b oder c erfüllt ist (Belastung mindestens wie bei einem
+    Kanüleneinstich); das Töten allein zur Verwendung der Gewebe oder Organe zählt nie. -/
+def istTierversuch (zweck : Wertung) (nurToetenFuerGewebe : Bool) (schwelle : Wertung) : Wertung :=
+  if nurToetenFuerGewebe then .nein else und zweck schwelle
 
 /-! ## Verbotsgründe (§ 4) -/
 
@@ -267,11 +268,12 @@ def ohneBetaeubungZulaessig (traumatischer unvereinbar : Wertung) : Wertung := o
 
 /-- § 9 Abs 2: darf die Behörde abweichend von Abs 1 Z 1 genehmigen? Vorausgesetzt ist, dass Abs 1 greift (auch andere Tiere kommen in
     Betracht, `erneuteVerwendung`). `anzahlSchwer` ist die Zahl der früheren Versuche mit starken
-    Schmerzen, schweren Ängsten oder vergleichbaren Leiden. Die übrigen Voraussetzungen des Abs 1 (Z 2 bis 4) bleiben. -/
-def erneuteVerwendungAbs2 (anzahlSchwer : Nat) (tieraerztlichUntersucht ausnahmefall : Bool)
+    Schmerzen, schweren Ängsten oder vergleichbaren Leiden. `ausnahmefall` ist die Wertung zu „In Ausnahmefällen“. Die übrigen
+    Voraussetzungen des Abs 1 (Z 2 bis 4) bleiben. -/
+def erneuteVerwendungAbs2 (anzahlSchwer : Nat) (tieraerztlichUntersucht : Bool) (ausnahmefall : Wertung)
     (neu : Schwere) (wiederhergestellt empfehlung : Bool) : Wertung :=
   if neu == .schwer || !wiederhergestellt || !empfehlung then .nein
-  else ofBool (decide (anzahlSchwer ≤ 1) && tieraerztlichUntersucht && ausnahmefall)
+  else und (ofBool (decide (anzahlSchwer ≤ 1) && tieraerztlichUntersucht)) ausnahmefall
 
 /-! ## Freilassung und Abschluss (§§ 10 und 11) -/
 
@@ -371,7 +373,7 @@ theorem notsituation_nur_abs2_3 (w : Wertung) (o s m a : Bool) :
   cases w <;> rfl
 
 /-- § 9 Abs 2 hilft nicht über fehlende Erholung (Z 2), einen schweren neuen Versuch (Z 3) oder eine fehlende Empfehlung (Z 4) hinweg. -/
-theorem erneuteVerwendungAbs2_ohne_z2_bis_z4 (n : Nat) (u a w e : Bool) (s : Schwere)
+theorem erneuteVerwendungAbs2_ohne_z2_bis_z4 (n : Nat) (u w e : Bool) (a : Wertung) (s : Schwere)
     (h : s = .schwer ∨ w = false ∨ e = false) : erneuteVerwendungAbs2 n u a s w e = .nein := by
   rcases h with h | h | h <;> subst h <;> simp [erneuteVerwendungAbs2]
 
@@ -393,8 +395,11 @@ example : anwendbar .wirbeltier true [.landwirtschaftlich] = false := by decide
 example : anwendbar (.frueheresStadium false) true [] = false := by decide
 example : anwendbar (.frueheresStadium true) true [] = true := by decide
 example : anwendbar .sonstiges true [] = false := by decide
-example : istTierversuch true .ja = .nein := by decide
-example : istTierversuch false .ja = .ja := by decide
+example : istTierversuch .ja true .ja = .nein := by decide
+example : istTierversuch .ja false .ja = .ja := by decide
+example : istTierversuch .nein false .ja = .nein := by decide
+example : istTierversuch .offen false .ja = .offen := by decide
+example : istTierversuch .offen false .nein = .nein := by decide
 example : verbotsgrundNach4 musterUnbedenklich = .nein := by decide
 example : verbotsgrundNach4 { musterUnbedenklich with ersatzOhneTiere := .offen } = .offen := by decide
 example : verbotsgrundNach4 { musterUnbedenklich with keineErkenntnisse := .ja } = .nein := by decide
@@ -434,8 +439,12 @@ example : toetungZulaessig ⟨.ja, true, true, false, true, false⟩ = .ja := by
 example : toetungZulaessig ⟨.nein, false, false, false, false, true⟩ = .nein := by decide
 example : ohneBetaeubungZulaessig .nein .nein = .nein := by decide
 example : ohneBetaeubungZulaessig .nein .ja = .ja := by decide
-example : erneuteVerwendungAbs2 1 true true .gering true true = .ja := by decide
-example : erneuteVerwendungAbs2 2 true true .gering true true = .nein := by decide
+example : erneuteVerwendungAbs2 1 true .ja .gering true true = .ja := by decide
+example : erneuteVerwendungAbs2 2 true .ja .gering true true = .nein := by decide
+example : erneuteVerwendungAbs2 1 true .offen .gering true true = .offen := by decide
+example : erneuteVerwendungAbs2 1 true .nein .gering true true = .nein := by decide
+example : erneuteVerwendungAbs2 2 true .offen .gering true true = .nein := by decide
+example : erneuteVerwendungAbs2 1 false .ja .gering true true = .nein := by decide
 example : freilassungZulaessig .ja .ja .nein = .nein := by decide
 example : privatprogrammErfuellt true true false = some false := by decide
 example : privatprogrammErfuellt false true false = none := by decide

@@ -39,10 +39,12 @@ Dokumenten von 2012, § 42 in der Fassung ab 11. Juli 2013 (Abs 9 trat mit Ablau
 
 ## Rechtsprechung
 
-* **VwGH Ra 2020/10/0124, 14. 3. 2022** (ECLI:AT:VWGH:2022:RA2020100124.L02): Für Projekte nach Abs 4 gelten die §§ 16, 18 und 27 nach Maßgabe
-  der Abs 1 und 2, strafbar nach § 39 Abs 1 Z 10, 11 und 17; ob Bewilligungen nach den §§ 6 und 7 des Gesetzes 1988 vorlagen, ist für die Frage,
-  ob ein Übergangsfall vorliegt, nicht von Belang. Das Modell führt diese drei Ziffern unter den strafbaren des Abs 5
-  (`uebergang_projektfall`).
+* **VwGH Ra 2020/10/0124, 14. 3. 2022** (ECLI:AT:VWGH:2022:RA2020100124.L02): Tragend: Für die Frage, ob ein Übergangsfall nach
+  Abs 4 vorliegt, ist nicht von Belang, ob im Zeitpunkt des Inkrafttretens Bewilligungen nach den §§ 6 und 7 des Gesetzes 1988
+  vorlagen; das Projekt durfte deshalb bis 31. Dezember 2017, hier am 27. Juni 2017, ohne Genehmigung fortgeführt werden
+  (Rz 20). Als stützendes Argument (Rz 19, ‚Dieses Ergebnis steht auch im Einklang damit‘) hält er fest, dass auf diese
+  Übergangsfälle die §§ 16, 18 und 27 nach Maßgabe der Abs 1 und 2 anzuwenden sind, strafbar nach § 39 Abs 1 Z 10, 11 und 17.
+  Das Modell führt diese drei Ziffern unter den strafbaren des Abs 5 (`uebergang_projektfall`).
 
 ## Befunde
 
@@ -185,11 +187,16 @@ def uebergangsantragRechtzeitig (eingang : Datum) : Wertung :=
   else .nein
 
 /-- § 42 Abs 3 und 4: darf ein Projekt mit Genehmigung nach § 8 des Gesetzes 1989 (oder genehmigungsfrei nach § 9) am `tag` ohne neue
-    Genehmigung weitergeführt werden? Nur bis 31. Dezember 2017 (einschließlich). Vor dem 1. Jänner 2013 galt noch das Gesetz von 1989:
-    `offen`. -/
-def altesProjektFortfuehrbar (tag : Datum) : Wertung :=
+    Genehmigung weitergeführt werden? Nur bis 31. Dezember 2017 (einschließlich). `alteGenehmigungBesteht`: die Genehmigung nach
+    § 8 war nicht widerrufen oder weggefallen, oder das Projekt war genehmigungsfrei (Abs 4). `befristetBis`: eine eigene, frühere
+    Befristung der Genehmigung; ist sie abgelaufen, ist offen, ob „behalten bis zum Ablauf des 31. Dezember 2017 ihre Gültigkeit“
+    sie verlängert. Vor dem 1. Jänner 2013 galt noch das Gesetz von 1989: `offen`. -/
+def altesProjektFortfuehrbar (tag : Datum) (alteGenehmigungBesteht : Bool) (befristetBis : Option Datum) : Wertung :=
   if Datum.lt tag ⟨2013, 1, 1⟩ then .offen
-  else ofBool (Datum.le tag ⟨2017, 12, 31⟩)
+  else if !Datum.le tag ⟨2017, 12, 31⟩ then .nein
+  else if !alteGenehmigungBesteht then .nein
+  else if befristetBis.any (fun b => Datum.lt b tag) then .offen
+  else .ja
 
 /-- § 42 Abs 3 Z 2: war die Genehmigung nach § 26 für ein länger dauerndes Projekt rechtzeitig eingeholt? -/
 def neueGenehmigungRechtzeitig (genehmigt : Datum) : Wertung :=
@@ -237,8 +244,13 @@ example : taeterKommtInFrage .gremium .andere = false ∧ taeterKommtInFrage .gr
 example : taeterKommtInFrage .projektleiterPflichten .geschaeftsfuehrung = false ∧ taeterKommtInFrage .toetungsmethode .andere = true := by decide
 example : uebergangsantragRechtzeitig ⟨2013, 6, 30⟩ = .ja ∧ uebergangsantragRechtzeitig ⟨2013, 7, 1⟩ = .offen ∧
     uebergangsantragRechtzeitig ⟨2013, 7, 2⟩ = .nein := by decide
-example : altesProjektFortfuehrbar ⟨2012, 12, 31⟩ = .offen ∧ altesProjektFortfuehrbar ⟨2013, 1, 1⟩ = .ja := by decide
-example : altesProjektFortfuehrbar ⟨2017, 12, 31⟩ = .ja ∧ altesProjektFortfuehrbar ⟨2018, 1, 1⟩ = .nein := by decide
+example : altesProjektFortfuehrbar ⟨2012, 12, 31⟩ true none = .offen ∧ altesProjektFortfuehrbar ⟨2013, 1, 1⟩ true none = .ja := by decide
+example : altesProjektFortfuehrbar ⟨2017, 12, 31⟩ true none = .ja ∧ altesProjektFortfuehrbar ⟨2018, 1, 1⟩ true none = .nein := by decide
+example : altesProjektFortfuehrbar ⟨2015, 1, 1⟩ false none = .nein ∧ altesProjektFortfuehrbar ⟨2018, 1, 1⟩ false none = .nein := by decide
+example : altesProjektFortfuehrbar ⟨2015, 6, 30⟩ true (some ⟨2015, 6, 30⟩) = .ja ∧
+    altesProjektFortfuehrbar ⟨2015, 7, 1⟩ true (some ⟨2015, 6, 30⟩) = .offen ∧
+    altesProjektFortfuehrbar ⟨2018, 1, 1⟩ true (some ⟨2015, 6, 30⟩) = .nein ∧
+    altesProjektFortfuehrbar ⟨2015, 7, 1⟩ false (some ⟨2015, 6, 30⟩) = .nein := by decide
 example : neueGenehmigungRechtzeitig ⟨2018, 1, 1⟩ = .ja ∧ neueGenehmigungRechtzeitig ⟨2018, 1, 2⟩ = .offen ∧
     neueGenehmigungRechtzeitig ⟨2018, 1, 3⟩ = .nein := by decide
 example : fortfuehrungBisEntscheidung true ⟨2013, 6, 1⟩ true false = .ja ∧ fortfuehrungBisEntscheidung true ⟨2013, 6, 1⟩ true true = .nein ∧

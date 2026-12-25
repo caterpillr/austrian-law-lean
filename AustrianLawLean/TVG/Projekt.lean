@@ -40,8 +40,9 @@ in der heutigen Fassung (sechs Wochen, sechs Monate) gilt erst seit 1. Jänner 2
   selbst ist offen (ob der Zeitraum dann noch höchstens fünf Jahre misst, hängt an der Zählweise).
 * **§ 27 Abs 1 Z 1:** „artspezifische Spezialkenntnisse sowie eine abgeschlossene Hochschulausbildung auf dem Gebiet der Veterinär-, der
   Humanmedizin, der Pharmazie oder der Biologie oder eine abgeschlossene Ausbildung auf einem der in der Verordnung … genannten … Gebiet“.
-  Ob die Kenntnisse auch neben der Ausbildung nach der Verordnung verlangt sind, ist offen: Mit beiden Lesarten erfüllt (`ja`), nach nur
-  einer `offen`. Gleiches gilt für Z 2 lit b.
+  Ob die Kenntnisse in Z 1 auch neben der Ausbildung nach der Verordnung verlangt sind, ist offen: Mit beiden Lesarten erfüllt
+  (`ja`), nach nur einer `offen`. In Z 2 lit b ist das nicht so: „oder auf einem der in der Verordnung … genannten …“ setzt die
+  Hochschulausbildung fort, die Spezialkenntnisse stehen davor und sind immer verlangt.
 * **Fristende § 31 Abs 1:** Ob eine Behördenfrist an einem freien Tag rückt, ist offen (wie bei § 26 Abs 5 in `TVG/Genehmigung.lean`).
 * **§ 28 Abs 2:** Liegt ein Grund nicht vor, sagt diese Bestimmung nichts über andere Widerrufsgründe.
 
@@ -143,13 +144,14 @@ inductive Ausbildung where
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 1 Z 1 und 2: sind die Voraussetzungen erfüllt? `operativ` heißt Tierversuch mit operativen Eingriffen an Wirbeltieren. Für die
-    Ausbildungen nach der Verordnung ist offen, ob die Spezialkenntnisse daneben verlangt sind. -/
+    Ausbildung nach der Verordnung nach Z 1 ist offen, ob die Spezialkenntnisse daneben verlangt sind; nach Z 2 lit b
+    (`naturwissenschaftNachVerordnung`) sind sie verlangt. -/
 def projektleitungQualifiziert (operativ : Bool) (spezialkenntnisse : Bool) (a : Ausbildung) : Wertung :=
   match a with
   | .studiumMedizinPharmazieBiologie => ofBool spezialkenntnisse
   | .studiumNaturwissenschaftBoku => ofBool (!operativ && spezialkenntnisse)
   | .ausbildungNachVerordnung => if spezialkenntnisse then .ja else .offen
-  | .naturwissenschaftNachVerordnung => if operativ then .nein else if spezialkenntnisse then .ja else .offen
+  | .naturwissenschaftNachVerordnung => if operativ then .nein else ofBool spezialkenntnisse
   | .keine => .nein
 
 /-- § 27 Abs 1 am Stichtag: vor dem 1. Jänner 2013 galt das Gesetz 1989 (`none`). Bis 24. Juli 2020 verlangte der Text „ausreichende“ statt
@@ -258,7 +260,9 @@ example : widerrufBefugnis true true false = .darfWiderrufen := by decide
 example : widerrufBefugnis true true true = .hierNichtGeregelt := by decide
 example : widerrufBefugnis true false false = .hierNichtGeregelt := by decide
 example : projektleitungQualifiziert true true .naturwissenschaftNachVerordnung = .nein := by decide
-example : projektleitungQualifiziert false false .naturwissenschaftNachVerordnung = .offen := by decide
+example : projektleitungQualifiziert false false .naturwissenschaftNachVerordnung = .nein := by decide
+example : projektleitungQualifiziert false true .naturwissenschaftNachVerordnung = .ja := by decide
+example : projektleitungQualifiziert false false .ausbildungNachVerordnung = .offen := by decide
 -- § 31: Genehmigung am 4. Mai 2026, sechs Wochen enden am Montag, 15. Juni; sechs Monate am 4. November
 example : zusammenfassungBehoerde ⟨2026, 5, 4⟩ ⟨2026, 6, 15⟩ = some .ja := by decide +kernel
 example : zusammenfassungBehoerde ⟨2026, 5, 4⟩ ⟨2026, 6, 16⟩ = some .nein := by decide +kernel

@@ -49,7 +49,14 @@ Fassung entscheidet.
 
 ## Rechtsprechung
 
-Abfragen vom 25. Dezember 2026, VwGH, Rechtssätze: `OFG §13a` 48 Treffer, `OFG §14` 84 Treffer, `OFG §14a` ein Treffer.
+Abfragen vom 25. Dezember 2026, Rechtssätze: VwGH `OFG §13a` 48 Treffer, `OFG §14` 84 Treffer, `OFG §14a` ein Treffer; VfGH
+`OFG §13a` drei Treffer, `OFG §14` und `§14a` keiner; OGH `OFG §13a` zwei Treffer (RS0000498, RS0071015: Pfändbarkeit und
+Todeserklärung, keine Regel dieses Moduls), `§14` und `§14a` keiner; BVwG keiner.
+Die VfGH-Rechtssätze ergingen zur alten Fassung (12. Novelle BGBl. Nr. 101/1961) und widersprechen dem Modell nicht:
+* **B 209/63** (12. 3. 1964, ECLI:AT:VFGH:1964:B209.1964): beim Zusammentreffen eigener und abgeleiteter Haftzeiten gibt es nur
+  die Höhe für eigene Haft; § 13a Abs 7 ist verfassungsrechtlich unbedenklich. (Alte Fassung: der geltende Abs 7 gibt 93,75 €.)
+* **B 214/63** (9. 3. 1964, ECLI:AT:VFGH:1964:B214.1964): § 13a Abs 9 (wirtschaftliche Lage) ist unbedenklich.
+* **B 92/64** (15. 12. 1964, ECLI:AT:VFGH:1964:B92.1964): § 15 Abs 2 und § 13a sind unbedenklich.
 * **VwGH 1369/67** (ECLI:AT:VWGH:1967:1967001369.X01, 8. 11. 1967), Stammrechtssatz wie 0057/63, zu § 13a Abs 6 idF 77/1957:
   »Für zeitlich nicht zusammenfallende Haftmonate kann ein Kind eine Entschädigung nur entweder für die vom Vater oder für
   die von der Mutter verbüßte Haft erhalten.« (`kindBeiderEltern`; zur früheren Fassung ergangen, der Satz über die
@@ -221,7 +228,8 @@ def leistung13c (stichtag : Datum) (kindNach1928 staatsbuerger : Bool) (bindung 
   else some (Wertung.und bindung opfer)
 
 /-- § 14 Abs 4 und 5 OFG: Entschädigung für Freiheitsbeschränkungen nach § 14 Abs 2, mit Anrechnung nach Abs 6 einer
-bereits gewährten Leistung nach § 13a oder § 13c. `berechtigt` ist die Wertung zu § 14 Abs 1 bis 3. Vor dem 6. Juli 2024
+bereits gewährten Leistung nach § 13a oder § 13c. `bereits13` ist nach § 14 Abs 6 nur eine Leistung „für eine der in Abs. 2
+angeführten Freiheitsbeschränkungen“. `berechtigt` ist die Wertung zu § 14 Abs 1 bis 3. Vor dem 6. Juli 2024
 `none`, weil § 14d Abs 2 damals § 15 Abs 2 (Ausschluss nach Verurteilung) auch hier sinngemäß anwandte. -/
 def entschaedigung14 (stichtag : Datum) (berechtigt : Wertung) (anspruchAndererStaat : Bool) (m : Monate)
     (bereits13 : Nat) : Option Nat :=

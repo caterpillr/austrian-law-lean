@@ -40,8 +40,11 @@ und 3 bei bestimmten Verurteilungen aus. `erheblichGeschaedigt` und `erloschen` 
 
 ## Rechtsprechung
 
-Abfragen vom 25. Dezember 2026, VwGH, Rechtssätze: `OFG §1` 221 Treffer, `OFG §15` 64 Treffer (je die ersten Treffer mit Text
-gesichtet). Zur Altersgrenze der Waisen (VwGH 2009/09/0026) siehe `AustrianLawLean.OFG.Rentenfuersorge`.
+Abfragen vom 25. Dezember 2026, Rechtssätze: VwGH `OFG §1` 221 Treffer, `OFG §15` 64 Treffer (je die ersten Treffer mit Text
+gesichtet); VfGH `OFG §1` sechs Treffer (B 323/74, B 133/70, B 356/69, B 152/62, B 239/56, B 149/53, nicht gelesen), `OFG §15`
+zwei (B 111/68, nicht gelesen, und B 92/64); OGH `OFG §1` zwei Treffer (nicht gelesen), `OFG §15` keiner; BVwG keiner.
+VfGH B 92/64 (15. 12. 1964, ECLI:AT:VFGH:1964:B92.1964; zur alten Fassung) hält nach dem Rechtssatz § 15 Abs 2 und § 13a für
+verfassungsrechtlich unbedenklich; es widerspricht dem Modell nicht. Zur Altersgrenze der Waisen (VwGH 2009/09/0026) siehe `AustrianLawLean.OFG.Rentenfuersorge`.
 Die einschlägigen zu den Buchstaben d bis j und zur Kausalität stehen in `AustrianLawLean.OFG.Anspruch` (VwGH 2009/09/0062,
 2013/09/0136).
 
@@ -67,7 +70,8 @@ vollendet; für am 1. Jänner Geborene ist das Jahr davor nach der anderen Zähl
 * § 1 Abs 2 lit d zweiter Halbsatz: die Witwe oder Lebensgefährtin eines lit d Geschädigten als selbst Verfolgte.
 * § 1 Abs 3 lit b im Einzelnen (Unterhalt aus sittlicher Verpflichtung, Ersatzpflichtige): als Wertung eingegeben.
 * § 1 Abs 4 lit c (deutsche Staatsangehörigkeit, Finanz- und Ausgleichsvertrag) und lit d, die Nachsicht nach Abs 6.
-* Die Erstreckung und das Wiederaufleben nach § 15 Abs 1 und die Verwirkung und Aberkennung nach § 15 Abs 2 bis 4.
+* Das Bewilligen der Erstreckung (die bewilligte ist eine Eingabe), ihre Höchstgrenze und das Wiederaufleben nach § 15 Abs 1
+  und die Verwirkung und Aberkennung nach § 15 Abs 2 bis 4.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -232,10 +236,11 @@ structure Buergerschaft where
   /-- Nach dem 13. März 1928 geboren und die Voraussetzungen treffen auf die Eltern zu. -/
   kindNach1928MitEltern : Bool
 
-/-- § 1 Abs 4 lit a oder b OFG (ohne Nachsicht nach Abs 6 und ohne lit c und d; `nein` heißt nur: weder lit a noch lit b).
+/-- § 1 Abs 4 lit a oder b OFG, nur diese beiden Buchstaben (ohne Nachsicht nach Abs 6; lit c und d sind nicht geprüft, `nein`
+heißt nur: weder lit a noch lit b, nicht: nicht anspruchsberechtigt).
 Mehr als zehn Jahre sind mehr als 120 Monate. „Das gleiche gilt“ für nach dem 13. März 1928 Geborene: Ob sie selbst erst nach
 dem 27. April 1945 die Staatsbürgerschaft erworben haben müssen, ist offen. -/
-def buergerschaftOhneNachsicht (b : Buergerschaft) : Wertung :=
+def buergerschaftLitAB (b : Buergerschaft) : Wertung :=
   if b.bundesbuerger1938 && b.staatsbuergerBeiAnmeldung then .ja
   else if b.erwerbNach1945 && (decide (120 < b.wohnsitzMonate) || b.kindNach1928MitEltern) then .ja
   else if b.kindNach1928MitEltern then .offen
@@ -258,12 +263,15 @@ structure Erloeschensfall where
   /-- § 1 Abs 3 lit b im Unterschied zu lit d (nur für Kinder). -/
   kindNachLitB : Bool
   geburt : Datum
+  /-- § 15 Abs 1 lit c Satz 2: das Jahr, bis zu dessen Ende die Berechtigung bewilligt erstreckt ist (`none`: keine
+  Erstreckung). **Annahme:** die Höchstgrenze (Jahr der Existenzgründung oder des gesicherten Unterhalts) ist darin beachtet. -/
+  erstrecktBis : Option Nat
 
 /-- Die geltende Fassung des § 15 (`NOR40262468`) gilt nach den RIS-Angaben seit 6. Juli 2024. -/
 def paragraph15Ab : Datum := ⟨2024, 7, 6⟩
 
 /-- § 15 Abs 1 OFG: Liegt ein Erlöschensgrund vor? Das Alter wirkt mit Ende des Jahres, in dem das 24. Lebensjahr vollendet
-wird (im Jahr danach). `none` vor `paragraph15Ab`; für Kinder der lit d sagt § 15 Abs 1 lit c nichts. -/
+wird (im Jahr danach), bei einer bewilligten Erstreckung erst nach deren Ende. `none` vor `paragraph15Ab`; für Kinder der lit d sagt § 15 Abs 1 lit c nichts. -/
 def erloschen (f : Erloeschensfall) : Option (Option Erloeschensgrund) :=
   if Datum.lt f.stichtag paragraph15Ab then none
   else if f.staatsbuergerschaftVerloren then some (some .staatsbuergerschaftVerloren)
@@ -271,15 +279,17 @@ def erloschen (f : Erloeschensfall) : Option (Option Erloeschensgrund) :=
     | .witwe | .lebensgefaehrte => some (if f.neuePartnerschaft then some .ehe else none)
     | .kind =>
       if !f.kindNachLitB then none
+      else if f.erstrecktBis.any (fun bis => decide (f.stichtag.jahr ≤ bis)) then some none
       else match altersgrenze f.geburt f.stichtag.jahr with
         | some true => some none
         | some false => some (some .alter)
         | none => none
     | .enkelGeschwister =>
-      match altersgrenze f.geburt f.stichtag.jahr with
-      | some true => some none
-      | some false => some (some .alter)
-      | none => none
+      if f.erstrecktBis.any (fun bis => decide (f.stichtag.jahr ≤ bis)) then some none
+      else match altersgrenze f.geburt f.stichtag.jahr with
+        | some true => some none
+        | some false => some (some .alter)
+        | none => none
     | .eltern | .grosselternStiefPflege => some none
 
 /-- § 15 Abs 5 OFG: Voraussetzungen der Wiedergewährung der Hinterbliebenenrente nach einer neuen Ehe oder
@@ -373,24 +383,39 @@ theorem nach_opferrente_nur_a_b :
 
 /-- § 1 Abs 4 lit b: zehn Jahre genau reichen nicht, ein Monat mehr genügt. lit a verlangt beide Zeitpunkte. -/
 theorem wohnsitz_zehn_jahre :
-    buergerschaftOhneNachsicht ⟨false, true, true, 120, false⟩ = .nein ∧
-    buergerschaftOhneNachsicht ⟨false, true, true, 121, false⟩ = .ja ∧
-    buergerschaftOhneNachsicht ⟨true, false, false, 0, false⟩ = .nein ∧
-    buergerschaftOhneNachsicht ⟨true, true, false, 0, false⟩ = .ja ∧
-    buergerschaftOhneNachsicht ⟨false, true, false, 200, false⟩ = .nein ∧
-    buergerschaftOhneNachsicht ⟨false, false, true, 0, true⟩ = .ja ∧
-    buergerschaftOhneNachsicht ⟨false, true, false, 0, true⟩ = .offen := by decide
+    buergerschaftLitAB ⟨false, true, true, 120, false⟩ = .nein ∧
+    buergerschaftLitAB ⟨false, true, true, 121, false⟩ = .ja ∧
+    buergerschaftLitAB ⟨true, false, false, 0, false⟩ = .nein ∧
+    buergerschaftLitAB ⟨true, true, false, 0, false⟩ = .ja ∧
+    buergerschaftLitAB ⟨false, true, false, 200, false⟩ = .nein ∧
+    buergerschaftLitAB ⟨false, false, true, 0, true⟩ = .ja ∧
+    buergerschaftLitAB ⟨false, true, false, 0, true⟩ = .offen := by decide
 
 /-- Ein Beispielfall zum Erlöschen. -/
 def beispielKind : Erloeschensfall :=
   { stichtag := ⟨2024, 12, 31⟩, staatsbuergerschaftVerloren := false, neuePartnerschaft := false, verwandtschaft := .kind,
-    kindNachLitB := true, geburt := beispielGeburt }
+    kindNachLitB := true, geburt := beispielGeburt, erstrecktBis := none }
 
 /-- § 15 Abs 1 lit c: Das Kind (geboren 2000) verliert den Anspruch erst im Jahr 2025, nicht am 24. Geburtstag. -/
 theorem erloeschen_kinder :
     erloschen beispielKind = some none ∧ erloschen { beispielKind with stichtag := ⟨2025, 1, 1⟩ } = some (some .alter) ∧
     erloschen { beispielKind with stichtag := ⟨2024, 7, 5⟩ } = none ∧
     erloschen { beispielKind with stichtag := ⟨2024, 7, 6⟩ } = some none := by decide
+
+/-- § 15 Abs 1 lit c Satz 2: Eine bis Ende 2026 bewilligte Erstreckung verschiebt das Erlöschen auf 2027; der Verlust der
+Staatsbürgerschaft wirkt trotzdem. -/
+theorem erloeschen_erstreckt :
+    erloschen { beispielKind with stichtag := ⟨2026, 12, 31⟩, erstrecktBis := some 2026 } = some none ∧
+    erloschen { beispielKind with stichtag := ⟨2027, 1, 1⟩, erstrecktBis := some 2026 } = some (some .alter) ∧
+    erloschen { beispielKind with stichtag := ⟨2026, 1, 1⟩, erstrecktBis := some 2026, verwandtschaft := .enkelGeschwister } =
+      some none ∧
+    erloschen { beispielKind with erstrecktBis := some 2026, staatsbuergerschaftVerloren := true } =
+      some (some .staatsbuergerschaftVerloren) := by decide
+
+/-- § 15 Abs 1 lit c: Enkel und elternlose Geschwister verlieren ohne Erstreckung im Jahr nach dem 24. Geburtstag. -/
+theorem erloeschen_enkel :
+    erloschen { beispielKind with verwandtschaft := .enkelGeschwister } = some none ∧
+    erloschen { beispielKind with verwandtschaft := .enkelGeschwister, stichtag := ⟨2025, 1, 1⟩ } = some (some .alter) := by decide
 
 /-- § 15 Abs 1 lit c nennt nur die Kinder nach § 1 Abs 3 lit b: Für die der lit d antwortet das Modell nach § 15 nicht. -/
 theorem erloeschen_kinder_lit_d :
