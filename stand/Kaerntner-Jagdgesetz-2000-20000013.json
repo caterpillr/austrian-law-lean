@@ -135,6 +135,34 @@
       "dateien": [
         "AustrianLawLean/KtnJG/Wildschaden.lean"
       ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40004176",
+      "hash": "sha256:3d8b1932facc5f9d054449408c5d8b182b686d4ed316f6a59f3b7e418854cb94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Grund.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40020187",
+      "hash": "sha256:1e2d85c0740f060fb1e8e2c176bf41fd18aa45e77dbcc9401d0e839e62c61e7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Grund.lean"
+      ],
+      "land": "Kärnten"
     }
   ]
 }

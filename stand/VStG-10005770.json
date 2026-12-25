@@ -206,6 +206,7 @@
         "AustrianLawLean/NOeCPG/Strafen.lean",
         "AustrianLawLean/SKAG/Betrieb.lean",
         "AustrianLawLean/StKAG/Betrieb.lean",
+        "AustrianLawLean/StmkLBG/Strafen.lean",
         "AustrianLawLean/TKJHG/Strafen.lean",
         "AustrianLawLean/TRDG/Strafen.lean",
         "AustrianLawLean/VbgFischG/Aufsicht.lean"

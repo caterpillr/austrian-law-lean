@@ -245,6 +245,20 @@
       "dateien": [
         "AustrianLawLean/TirJagdG/Pacht.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40037535",
+      "hash": "sha256:2b6ae25675605380dd89f27cf09ae47a7799457d72c08de69b13a2c5a609afc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Grund.lean"
+      ],
+      "land": "Tirol"
     }
   ],
   "judikatur": [
