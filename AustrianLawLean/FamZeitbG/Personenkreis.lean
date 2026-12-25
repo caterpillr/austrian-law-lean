@@ -75,9 +75,10 @@ Treffer zitieren den Satz nur).
   Beginn. Das gilt unter der Zählung der Tage 0 bis 90; mit den Tagen 0 bis 91 läge die Grenze bei Tag 64.
 * **Vorrang bei Zweifeln (`vorrecht_symmetrisch`, `vorrecht_frueherer_antrag`):** Der frühere Antrag entscheidet,
   unabhängig davon, wer das Kind betreut; erst bei gleichem Tag kommt es auf die Betreuung an.
-* **Karenz (`karenz_im_fenster`, `karenz_zu_kurz_beschaeftigt`):** Liegen die 182 Tage ganz in einer Karenz nach
-  dem VKG vor dem zweiten Geburtstag des Kindes, für das sie genommen wird, und war man davor mindestens 182 Tage
-  erwerbstätig, ist das Erwerbstätigkeitserfordernis erfüllt; mit 181 Tagen davor nicht.
+* **Karenz (`karenz_im_fenster`, `karenz_zu_kurz_beschaeftigt`):** Im Beispiel (Bezug ab 4. Mai 2026, alle 182
+  Tage in einer Karenz nach dem VKG vor dem zweiten Geburtstag, keine Leistung aus der Arbeitslosenversicherung)
+  ist das Erwerbstätigkeitserfordernis mit 182 Tagen Erwerbstätigkeit davor erfüllt, mit 181 nicht. Allgemein
+  zählt mit weniger als 182 Tagen davor kein Tag der Karenz.
 
 ## Spannungen
 
@@ -90,7 +91,8 @@ Treffer zitieren den Satz nur).
 **Materialien:** ErläutRV 1110 BlgNR 25. GP: ‚Vätern gleichgestellt sind gleichgeschlechtliche Adoptiv- oder
 Dauerpflegemütter‘.
 
-**Modell:** `giltAlsVater` antwortet für diese Frauen `offen`, für eine andere Adoptiv- oder Pflegemutter `nein`.
+**Modell:** `giltAlsVater` antwortet für diese Frauen `offen` (für die Pflegemutter `nein`, wenn keine Dauerpflege
+vorliegt), für eine andere Adoptiv- oder Pflegemutter `nein`.
 
 ### Beispiel der Materialien zählt 183 statt 182 Tage
 **Art:** Materialien
@@ -105,7 +107,9 @@ zählt nicht.
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 144 ABGB nennt in der geltenden Fassung neben der Frau eine ‚andere Person‘ als anderen Elternteil; § 2 Abs 5
-  nennt nur die Frau. Ob § 144 Abs 3 ABGB die Lücke schließt, sagt keiner der Texte: `offen`.
+  nennt nur die Frau. Nach § 144 Abs 3 ABGB sind die auf den Vater Bezug nehmenden Bestimmungen anderer
+  Bundesgesetze auf den anderen Elternteil sinngemäß anzuwenden; das spricht für ein Ja. Dagegen steht, dass § 2
+  Abs 5 nur die Frau nennt. Entscheidung dazu wurde keine gesucht; das Modell antwortet `offen` (Lesart).
 * „bis maximal zum Ablauf des zweiten Lebensjahres“: Ob der zweite Geburtstag selbst noch dazugehört, hängt daran,
   ob das Lebensjahr mit Beginn oder mit Ablauf des Geburtstags vollendet ist (`Grundlagen/Lebensalter.lean`): an
   diesem Tag `offen`, davor gleichgestellt, danach nicht.
@@ -113,6 +117,7 @@ zählt nicht.
 ## Annahmen
 
 * Wer beim Vorrang „überwiegend betreut“, ist eine Wertung je Elternteil.
+* „zuerst gestellt“ (§ 2 Abs 5) wird nach Tagen verglichen; zwei Anträge am selben Tag gelten als gleichzeitig.
 * Ob eine Pflege „auf Dauer angelegt“ ist, ist eine Wertung; ihre geplante Länge ist eine Tatsache in Tagen.
 * Ob die Karenz eine nach dem VKG ist und wie lange man davor erwerbstätig war, sind Tatsachen.
 
@@ -150,8 +155,10 @@ inductive Rolle where
   | frauElternteil144
   /-- Andere Person, die nach § 144 Abs 2 ABGB anderer Elternteil ist (weder Mann noch Frau). -/
   | anderePersonElternteil144
-  /-- Adoptivmutter oder Pflegemutter; `gleichgeschlechtlich` heißt: in der Lage, die die Materialien nennen. -/
-  | adoptivOderPflegemutter (gleichgeschlechtlich : Bool)
+  /-- Adoptivmutter; `gleichgeschlechtlich` heißt: in der Lage, die die Materialien nennen. -/
+  | adoptivmutter (gleichgeschlechtlich : Bool)
+  /-- Frau, die das Kind in Pflege hat; `gleichgeschlechtlich` wie oben. -/
+  | pflegemutter (gleichgeschlechtlich : Bool)
   /-- Die Frau, die das Kind geboren hat. -/
   | geburtsmutter
   deriving DecidableEq, Repr
@@ -171,9 +178,9 @@ structure Pflege where
 def dauerpflege (p : Pflege) : Wertung :=
   if p.krisenpflege || decide (p.geplanteTage ≤ 182) then .nein else p.aufDauer
 
-/-- § 2 Abs 1 und 5: Gilt die Person als Vater? Beim Pflegevater kommt es auf die Dauerpflege an (§ 2 Abs 6),
-    auch bei der gleichgeschlechtlichen Adoptiv- oder Pflegemutter bleibt es beim offenen Ergebnis der
-    Spannung. -/
+/-- § 2 Abs 1 und 5: Gilt die Person als Vater? Beim Pflegevater kommt es auf die Dauerpflege an (§ 2 Abs 6).
+    Bei der gleichgeschlechtlichen Adoptivmutter bleibt es offen (Spannung), bei der gleichgeschlechtlichen
+    Pflegemutter offen nur, soweit die Pflege eine Dauerpflege sein kann. -/
 def giltAlsVater (r : Rolle) (p : Pflege) : Wertung :=
   match r with
   | .leiblicherVater => .ja
@@ -181,8 +188,10 @@ def giltAlsVater (r : Rolle) (p : Pflege) : Wertung :=
   | .pflegevater => dauerpflege p
   | .frauElternteil144 => .ja
   | .anderePersonElternteil144 => .offen
-  | .adoptivOderPflegemutter true => .offen
-  | .adoptivOderPflegemutter false => .nein
+  | .adoptivmutter true => .offen
+  | .adoptivmutter false => .nein
+  | .pflegemutter true => Wertung.und .offen (dauerpflege p)
+  | .pflegemutter false => .nein
   | .geburtsmutter => .nein
 
 /-- § 2 Abs 6: 182 Tage reichen nicht, 183 schon. -/
@@ -203,8 +212,12 @@ theorem rollen_ausgaenge :
     giltAlsVater .frauElternteil144 ⟨0, .offen, false⟩ = .ja ∧
     giltAlsVater .geburtsmutter ⟨400, .ja, false⟩ = .nein ∧
     giltAlsVater .anderePersonElternteil144 ⟨0, .offen, false⟩ = .offen ∧
-    giltAlsVater (.adoptivOderPflegemutter true) ⟨400, .ja, false⟩ = .offen ∧
-    giltAlsVater (.adoptivOderPflegemutter false) ⟨400, .ja, false⟩ = .nein ∧
+    giltAlsVater (.adoptivmutter true) ⟨0, .offen, false⟩ = .offen ∧
+    giltAlsVater (.adoptivmutter false) ⟨400, .ja, false⟩ = .nein ∧
+    giltAlsVater (.pflegemutter true) ⟨400, .ja, false⟩ = .offen ∧
+    giltAlsVater (.pflegemutter true) ⟨100, .ja, false⟩ = .nein ∧
+    giltAlsVater (.pflegemutter true) ⟨400, .ja, true⟩ = .nein ∧
+    giltAlsVater (.pflegemutter false) ⟨400, .ja, false⟩ = .nein ∧
     giltAlsVater .pflegevater ⟨400, .offen, false⟩ = .offen ∧
     giltAlsVater .pflegevater ⟨100, .ja, false⟩ = .nein := by decide
 
@@ -260,13 +273,24 @@ theorem leibliches_kind (beginn dauer : Nat) :
 /-- § 12 Abs 1: „auf Geburten nach dem 28. Februar 2017 anzuwenden“. -/
 def anwendbar (geburt : Datum) : Bool := Datum.lt ⟨2017, 2, 28⟩ geburt
 
+/-- Kommt das Kind nach der Rolle notwendig von anderswo (Adoptiv- oder Pflegekind)? -/
+def Rolle.angenommen : Rolle → Bool
+  | .adoptivvater | .pflegevater | .adoptivmutter _ | .pflegemutter _ => true
+  | _ => false
+
+/-- § 3 Abs 3 Satz 1 nach der Rolle: Bei Adoptiv- und Pflegeeltern ohne bekannten Tag der Übernahme ist der
+    früheste Beginn offen. Bei den anderen Rollen kann ein Tag der Übernahme angegeben werden. -/
+def beginnWert (r : Rolle) (uebernahme : Option Nat) (beginn : Nat) : Wertung :=
+  if r.angenommen && uebernahme.isNone then .offen
+  else Wertung.ofBool (beginnZulaessig uebernahme beginn)
+
 /-- Die Voraussetzungen, die `FamZeitbG.Anspruch.pruefen` nicht kennt: wer als Vater gilt (§ 2 Abs 1, 5, 6) und
     der früheste Beginn (§ 3 Abs 3 Satz 1); `stichtag` ist der Tag der Geburt. `none`: Geburt vor dem Geltungsbeginn. Ein Beginn vor der Übernahme
     ist auch bei offener Vatereigenschaft ein Nein. -/
 def zugang (stichtag : Datum) (r : Rolle) (p : Pflege) (uebernahme : Option Nat) (beginn : Nat) :
     Option Wertung :=
   if anwendbar stichtag then
-    some (Wertung.und (giltAlsVater r p) (Wertung.ofBool (beginnZulaessig uebernahme beginn)))
+    some (Wertung.und (giltAlsVater r p) (beginnWert r uebernahme beginn))
   else none
 
 /-- § 12 Abs 1: Die Grenze ist der 28. Februar 2017. -/
@@ -280,12 +304,13 @@ theorem vor_uebernahme_nein (geburt : Datum) (r : Rolle) (p : Pflege) (u beginn 
     zugang geburt r p (some u) beginn = some .nein := by
   have hb : beginnZulaessig (some u) beginn = false := by simp [beginnZulaessig]; omega
   have hn : ∀ w : Wertung, Wertung.und w .nein = .nein := by intro w; cases w <;> rfl
-  simp [zugang, hg, hb, Wertung.ofBool, hn]
+  simp [zugang, beginnWert, hg, hb, Wertung.ofBool, hn]
 
 /-- Beispiele: die Adoption eines Neugeborenen mit Übernahme am Tag 10, ein Bezug ab Tag 10. -/
 theorem zugang_beispiele :
     zugang ⟨2026, 5, 4⟩ .adoptivvater ⟨0, .offen, false⟩ (some 10) 10 = some .ja ∧
     zugang ⟨2026, 5, 4⟩ .adoptivvater ⟨0, .offen, false⟩ (some 10) 9 = some .nein ∧
+    zugang ⟨2026, 5, 4⟩ .adoptivvater ⟨0, .offen, false⟩ none 0 = some .offen ∧
     zugang ⟨2016, 5, 4⟩ .leiblicherVater ⟨0, .offen, false⟩ none 0 = none ∧
     zugang ⟨2026, 5, 4⟩ .anderePersonElternteil144 ⟨0, .offen, false⟩ none 0 = some .offen := by decide
 
@@ -387,7 +412,7 @@ inductive Tagesstatus where
 def zaehlt (d : Datum) : Tagesstatus → Wertung
   | .erwerbstaetig => .ja
   | .karenzVKG kind vorher =>
-    if vorher < 182 then .nein
+    if vorher < 182 || Datum.lt d kind then .nein
     else if Datum.lt d (Datum.geburtstag kind 2) then .ja
     else if d = Datum.geburtstag kind 2 then .offen
     else .nein
@@ -401,20 +426,29 @@ theorem karenz_bis_zweiter_geburtstag :
     zaehlt ⟨2026, 3, 11⟩ (.karenzVKG ⟨2024, 3, 10⟩ 182) = .nein ∧
     zaehlt ⟨2026, 3, 9⟩ (.karenzVKG ⟨2024, 3, 10⟩ 181) = .nein := by decide
 
+/-- Eine Karenz für ein Kind gibt es nicht vor dessen Geburt. -/
+theorem karenz_nicht_vor_geburt :
+    zaehlt ⟨2024, 3, 9⟩ (.karenzVKG ⟨2024, 3, 10⟩ 182) = .nein ∧
+    zaehlt ⟨2024, 3, 10⟩ (.karenzVKG ⟨2024, 3, 10⟩ 182) = .ja := by decide
+
 /-- § 2 Abs 7: „zuvor mindestens 182 Kalendertage“: Mit weniger zählt kein Tag der Karenz. -/
 theorem karenz_zu_kurz_beschaeftigt (d kind : Datum) (v : Nat) (h : v < 182) :
     zaehlt d (.karenzVKG kind v) = .nein := by
   simp [zaehlt, h]
 
+/-- § 12 Abs 1 stellt auf die Geburt ab: Der Bezug eines erfassten Kindes beginnt nicht vor dessen Geburt. -/
+def erfasst (stichtag bezugsbeginn : Datum) : Bool := anwendbar stichtag && Datum.le stichtag bezugsbeginn
+
 /-- Der erste Tag des Zeitraums: 182 Tage vor dem Bezugsbeginn (ErläutRV 1110: der Tag davor ist der erste Tag
-    der Rückrechnung). `none` vor dem Geltungsbeginn. -/
-def fensterAnfang (bezugsbeginn : Datum) : Option Datum :=
-  if anwendbar bezugsbeginn then some (Datum.ofTag (Datum.toTag bezugsbeginn - 182)) else none
+    der Rückrechnung). `stichtag` ist der Tag der Geburt; `none` vor dem Geltungsbeginn oder bei einem Beginn
+    vor der Geburt. -/
+def fensterAnfang (stichtag bezugsbeginn : Datum) : Option Datum :=
+  if erfasst stichtag bezugsbeginn then some (Datum.ofTag (Datum.toTag bezugsbeginn - 182)) else none
 
 /-- Beispiel der Materialien, Bezug ab 5. 1. 2018: 182 Tage davor beginnen am 7. 7. 2017; der in den Materialien
     genannte 6. 7. 2017 wäre der 183. Tag. -/
 theorem fenster_beispiel_materialien :
-    fensterAnfang ⟨2018, 1, 5⟩ = some ⟨2017, 7, 7⟩ ∧
+    fensterAnfang ⟨2017, 12, 1⟩ ⟨2018, 1, 5⟩ = some ⟨2017, 7, 7⟩ ∧
     Datum.toTag ⟨2018, 1, 5⟩ - Datum.toTag ⟨2017, 7, 6⟩ = 183 := by decide +kernel
 
 /-- Die Zählung der Tage ab dem Tag `t` (Tageszahl), jeweils als `Wertung`. -/
@@ -434,10 +468,10 @@ def ausTageswerten (ws : List Wertung) (alv : AlvLeistung) : Wertung :=
   if streng = mild then streng else .offen
 
 /-- § 2 Abs 1 Z 5 mit Abs 7: Erwerbstätigkeit in den 182 Tagen vor dem Bezugsbeginn, mit den gleichgestellten
-    Tagen. `none`: Die Liste hat nicht genau 182 Tage (Eingabefehler) oder der Bezug begänne vor dem
-    Geltungsbeginn (§ 12 Abs 1). -/
-def erwerbErfordernis (bezugsbeginn : Datum) (tage : List Tagesstatus) (alv : AlvLeistung) : Option Wertung :=
-  if tage.length = 182 && anwendbar bezugsbeginn then some (ausTageswerten (tageswerte (Datum.toTag bezugsbeginn - 182) tage) alv)
+    Tagen; `stichtag` ist der Tag der Geburt. `none`: Die Liste hat nicht genau 182 Tage (Eingabefehler), die
+    Geburt liegt vor dem Geltungsbeginn (§ 12 Abs 1) oder der Bezug vor der Geburt. -/
+def erwerbErfordernis (stichtag bezugsbeginn : Datum) (tage : List Tagesstatus) (alv : AlvLeistung) : Option Wertung :=
+  if tage.length = 182 && erfasst stichtag bezugsbeginn then some (ausTageswerten (tageswerte (Datum.toTag bezugsbeginn - 182) tage) alv)
   else none
 
 /-- 182 Tage Erwerbstätigkeit ohne Leistung erfüllen das Erfordernis. -/
@@ -459,24 +493,26 @@ theorem offener_tag_an_der_grenze :
 /-- § 2 Abs 7: Liegen alle 182 Tage in einer Karenz vor dem zweiten Geburtstag des Kindes, nach mindestens
     182 Tagen Erwerbstätigkeit, ist das Erfordernis erfüllt. -/
 theorem karenz_im_fenster :
-    erwerbErfordernis ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2025, 3, 1⟩ 182)) .keine = some .ja ∧
-    erwerbErfordernis ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2025, 3, 1⟩ 181)) .keine = some .nein := by
+    erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2025, 3, 1⟩ 182)) .keine = some .ja ∧
+    erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2025, 3, 1⟩ 181)) .keine = some .nein := by
   decide +kernel
 
 /-- § 2 Abs 7: Läuft die Karenz über den zweiten Geburtstag hinaus (hier am 3. Mai 2026 und damit am letzten Tag
     des Zeitraums), ist nur dieser Tag offen, und ein offener Tag allein schadet nicht. -/
 theorem karenz_ueber_den_geburtstag :
-    erwerbErfordernis ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2024, 5, 3⟩ 182)) .keine = some .ja ∧
-    erwerbErfordernis ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2024, 4, 19⟩ 182)) .keine = some .offen ∧
-    erwerbErfordernis ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2024, 4, 18⟩ 182)) .keine = some .nein := by
+    erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2024, 5, 3⟩ 182)) .keine = some .ja ∧
+    erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2024, 4, 19⟩ 182)) .keine = some .offen ∧
+    erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2024, 4, 18⟩ 182)) .keine = some .nein := by
   decide +kernel
 
-/-- Zivil- oder Präsenzdienst am Anfang des Zeitraums: Der Zeitraum beginnt ohne Erwerbstätigkeit. -/
+/-- Präsenzdienst am Anfang des Zeitraums: Der Zeitraum beginnt ohne Erwerbstätigkeit. Zum Zivildienst sagt das
+    Modell nichts. -/
 theorem praesenzdienst_zaehlt_nicht :
-    erwerbErfordernis ⟨2026, 5, 4⟩ (List.replicate 30 .praesenzdienst ++ List.replicate 152 .erwerbstaetig) .keine
+    erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 30 .praesenzdienst ++ List.replicate 152 .erwerbstaetig) .keine
       = some .nein ∧
-    erwerbErfordernis ⟨2026, 5, 4⟩ (List.replicate 181 .erwerbstaetig) .keine = none ∧
-    erwerbErfordernis ⟨2017, 2, 28⟩ (List.replicate 182 .erwerbstaetig) .keine = none := by
+    erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 181 .erwerbstaetig) .keine = none ∧
+    erwerbErfordernis ⟨2017, 2, 28⟩ ⟨2017, 3, 5⟩ (List.replicate 182 .erwerbstaetig) .keine = none ∧
+    erwerbErfordernis ⟨2017, 3, 1⟩ ⟨2017, 3, 5⟩ (List.replicate 182 .erwerbstaetig) .keine = some .ja := by
   decide +kernel
 
 end AustrianLawLean.FamZeitbG.Personenkreis

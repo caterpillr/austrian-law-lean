@@ -39,7 +39,7 @@ theorem frage_zweiter_elternteil : giltAlsVater .frauElternteil144 ⟨0, .offen,
     **Antwort:** Offen. Der Wortlaut nennt den Adoptivvater; die Materialien stellen gleichgeschlechtliche
     Adoptivmütter gleich. -/
 theorem frage_adoptivmuetter :
-    giltAlsVater (.adoptivOderPflegemutter true) ⟨0, .offen, false⟩ = .offen := by decide
+    giltAlsVater (.adoptivmutter true) ⟨0, .offen, false⟩ = .offen := by decide
 
 /-- **Frage:** Beide Elternteile haben für dasselbe Kind den Bonus beantragt, ich drei Wochen früher, aber ich
     betreue das Kind überwiegend. Habe ich in einem Zweifelsfall den Vorrang? **Antwort:** Ja, weil Sie zuerst
@@ -51,14 +51,14 @@ theorem frage_wer_zuerst : vorrecht ⟨some 10, .ja⟩ ⟨some 31, .nein⟩ = .e
     noch nicht zwei Jahre alt ist, davor zwei Jahre angestellt. Schadet die Karenz? **Antwort:** Nein, die Karenz
     nach dem VKG gilt als Erwerbstätigkeit (§ 2 Abs 7); die übrigen Voraussetzungen müssen erfüllt sein. -/
 theorem frage_karenz :
-    erwerbErfordernis ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2025, 3, 1⟩ 730)) .keine = some .ja := by
+    erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 182 (.karenzVKG ⟨2025, 3, 1⟩ 730)) .keine = some .ja := by
   decide +kernel
 
 /-- **Frage:** Zählt mein Präsenzdienst im letzten halben Jahr als Erwerbstätigkeit? **Antwort:** Nein. Der OGH
     hat die Gleichstellung abgelehnt (10 ObS 38/19i); schon 30 Tage am Anfang des Zeitraums schließen den Anspruch
     aus. -/
 theorem frage_praesenzdienst :
-    erwerbErfordernis ⟨2026, 5, 4⟩ (List.replicate 30 .praesenzdienst ++ List.replicate 152 .erwerbstaetig) .keine
+    erwerbErfordernis ⟨2026, 4, 1⟩ ⟨2026, 5, 4⟩ (List.replicate 30 .praesenzdienst ++ List.replicate 152 .erwerbstaetig) .keine
       = some .nein := by
   decide +kernel
 
