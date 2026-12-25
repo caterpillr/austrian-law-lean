@@ -146,8 +146,11 @@ inductive Verlaengerung where
 
 /-- § 7 Abs 2: Ansuchen am `ansuchenAm`, die Berechtigung endet am `ablauf`, begehrt bis `begehrtBis`, höchstens fünf Jahre ab
 dem Ablauf. `anlage`: Ankündigungsanlage (Abweisung nur bei erheblicher Störung oder Verunstaltung), sonst Ankündigung (§ 5).
-`none`: Ansuchen vor `geltungsbeginn`. -/
-def verlaengern (ansuchenAm ablauf begehrtBis : Datum) (anlage : Bool) (stoert verunstaltet erheblich : Wertung) :
+`besondererSchutz`: Ortsbildschutz- oder Ensembleschutzgebiet, wo die Erteilung strenger ist (§ 15 Abs 4, § 34 Abs 2); ob das
+auch für die Verlängerung gilt, ist offen, sodass dort nur die Abweisung oder `offen` herauskommt. `none`: Ansuchen vor
+`geltungsbeginn`. -/
+def verlaengern (ansuchenAm ablauf begehrtBis : Datum) (anlage besondererSchutz : Bool)
+    (stoert verunstaltet erheblich : Wertung) :
     Option Verlaengerung :=
   geltend ansuchenAm <|
     match rechtzeitigMitOderOhneVerschiebung ablauf ansuchenAm with
@@ -157,13 +160,15 @@ def verlaengern (ansuchenAm ablauf begehrtBis : Datum) (anlage : Bool) (stoert v
       let grund := if anlage then Wertung.und beeintraechtigt erheblich else beeintraechtigt
       match grund, frist with
       | .ja, .ja => .abzuweisen
-      | .nein, .ja => .verlaengert (min begehrtBis.toTag (Datum.plusJahre ablauf 5).toTag)
+      | .nein, .ja =>
+        if besondererSchutz then .offen else .verlaengert (min begehrtBis.toTag (Datum.plusJahre ablauf 5).toTag)
       | _, _ => .offen
 
-/-- **Anlage: Störung allein genügt nicht.** Ohne Erheblichkeit ist bei rechtzeitigem Ansuchen zu verlängern. -/
-theorem anlage_stoerung_allein_genuegt_nicht (a b : Datum) (s v : Wertung)
-    (hg : ¬ a.toTag < geltungsbeginn.toTag) (hf : rechtzeitigMitOderOhneVerschiebung b a = .ja) :
-    verlaengern a b b true s v .nein = some (.verlaengert (min b.toTag (Datum.plusJahre b 5).toTag)) := by
+/-- **Anlage: Störung allein genügt nicht.** Ohne Erheblichkeit ist bei rechtzeitigem Ansuchen (außerhalb der besonderen
+Schutzgebiete) zu verlängern, gleich wie weit die begehrte Zeit reicht, höchstens aber fünf Jahre. -/
+theorem anlage_stoerung_allein_genuegt_nicht (a ab bis_ : Datum) (s v : Wertung)
+    (hg : ¬ a.toTag < geltungsbeginn.toTag) (hf : rechtzeitigMitOderOhneVerschiebung ab a = .ja) :
+    verlaengern a ab bis_ true false s v .nein = some (.verlaengert (min bis_.toTag (Datum.plusJahre ab 5).toTag)) := by
   unfold verlaengern geltend
   rw [ite_eq_right hg, hf]
   cases s <;> cases v <;> rfl
@@ -214,12 +219,14 @@ def entschaedigung (tag : Datum) (gehoerigeSorgfalt : Wertung) : Option Wertung 
 
 /-! ## § 10 Abs 2: Einzelbewilligung für Antennenmasten -/
 
-/-- § 10 Abs 2 Satz 1 und 3: Darf bewilligt werden? Nicht gestörtes Orts-, Straßen- oder Landschaftsbild, schriftliche Zustimmung
+/-- § 10 Abs 2 Satz 1 und 3: Darf bewilligt werden („nur … wenn“: notwendige Bedingung, `nein` oder `offen`)? Nicht gestörtes Orts-, Straßen- oder Landschaftsbild, schriftliche Zustimmung
 des Verfügungsberechtigten (außer er selbst sucht an) und die Unterlagen. `none`: vor `geltungsbeginn`. -/
 def einzelbewilligungErteilbar (tag : Datum) (stoert : Wertung) (antragstellerVerfuegt zustimmung lageplan ansichten : Bool) :
     Option Wertung :=
   geltend tag <|
-    Wertung.und (Wertung.ofBool ((antragstellerVerfuegt || zustimmung) && lageplan && ansichten)) (Wertung.nicht stoert)
+    match Wertung.und (Wertung.ofBool ((antragstellerVerfuegt || zustimmung) && lageplan && ansichten)) (Wertung.nicht stoert) with
+    | .nein => .nein
+    | _ => .offen
 
 /-- § 10 Abs 2 Satz 4: Darf über das am `kundgemachtAm` kundgemachte Ansuchen am `entscheidungAm` entschieden werden? Erst nach
 Ablauf der vier Wochen. `none`: Kundmachung vor `geltungsbeginn`. -/
@@ -232,7 +239,7 @@ der Frist. `none`: Kundmachung vor `geltungsbeginn`. -/
 def aeusserungEinzubeziehen (kundgemachtAm : Datum) (wohnhaftInUmgebung schriftlich : Bool) (abgegebenAm : Datum) :
     Option Wertung :=
   geltend kundgemachtAm <|
-    Wertung.und (Wertung.ofBool (wohnhaftInUmgebung && schriftlich))
+    Wertung.und (Wertung.ofBool (wohnhaftInUmgebung && schriftlich && decide (kundgemachtAm.toTag ≤ abgegebenAm.toTag)))
       (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage kundgemachtAm 28) abgegebenAm)
 
 /-- § 10 Abs 2 letzter Satz: Ist die Einzelbewilligung am `heute` unwirksam, weil die Anlage nicht binnen drei Jahren ab
@@ -251,10 +258,20 @@ def erhaltungspflicht (tag : Datum) (imSchutzgebiet sichtbar : Bool) (erforderli
     let erfasst : Wertung := if sichtbar then .ja else erforderlichFuerAeusseres
     Wertung.und (Wertung.ofBool imSchutzgebiet) (Wertung.und erfasst (Wertung.und technischMoeglich zumutbar))
 
+/-- § 12 Abs 3: Hat die Behörde dem Eigentümer die Maßnahme unter angemessener Frist aufzutragen? Wenn sie zur Wahrung des
+Ortsbildes notwendig ist und die Erhaltungspflicht nach Abs 1 trifft (`pflicht`, siehe `erhaltungspflicht`). `none`: vor
+`geltungsbeginn`. -/
+def erhaltungsauftrag (tag : Datum) (notwendig pflicht : Wertung) : Option Wertung :=
+  geltend tag (Wertung.und notwendig pflicht)
+
 /-- § 12 Abs 1 Sätze 3 und 4: Ist eine bauliche Änderung im Gebäudeinneren zulässig? Nur, wenn sie weder das Zusammenwirken mit
-der äußeren Gestalt noch den Ausdruck der Salzburger Bautradition beeinträchtigt. `none`: vor `geltungsbeginn`. -/
+der äußeren Gestalt noch den Ausdruck der Salzburger Bautradition beeinträchtigt; das ist nur eine notwendige Bedingung, andere
+Vorschriften bleiben offen. `none`: vor `geltungsbeginn`. -/
 def innenaenderungZulaessig (tag : Datum) (beeintraechtigtZusammenwirken beeintraechtigtTradition : Wertung) : Option Wertung :=
-  geltend tag (Wertung.nicht (Wertung.oder beeintraechtigtZusammenwirken beeintraechtigtTradition))
+  geltend tag <|
+    match Wertung.oder beeintraechtigtZusammenwirken beeintraechtigtTradition with
+    | .ja => .nein
+    | _ => .offen
 
 /-- § 16 Abs 1 Satz 1: Ist die Besichtigung am `naechste` rechtzeitig, wenn die letzte am `letzte` war? Höchstens drei Jahre.
 `none`: `letzte` vor `geltungsbeginn`. -/
@@ -280,16 +297,18 @@ example : behebung ⟨2027, 1, 4⟩ false true false ≠ some .gemeinde :=
 /-- § 7 Abs 2: Berechtigung bis Samstag, 9. Jänner 2027: Ansuchen an dem Tag rechtzeitig, am Montag offen, am Dienstag verspätet;
 Störung allein weist bei der Anlage nicht ab, bei der Ankündigung schon; höchstens fünf Jahre. -/
 example : let a : Datum := ⟨2027, 1, 9⟩
-    verlaengern a a ⟨2040, 1, 1⟩ false .nein .nein .nein = some (.verlaengert (Datum.plusJahre a 5).toTag) ∧
-    verlaengern a a ⟨2028, 1, 1⟩ true .ja .nein .nein = some (.verlaengert (Datum.toTag ⟨2028, 1, 1⟩)) ∧
-    verlaengern a a ⟨2028, 1, 1⟩ true .ja .nein .ja = some .abzuweisen ∧
-    verlaengern a a ⟨2028, 1, 1⟩ false .ja .nein .nein = some .abzuweisen ∧
-    verlaengern ⟨2027, 1, 11⟩ a a false .nein .nein .nein = some .offen ∧
-    verlaengern ⟨2027, 1, 12⟩ a a false .nein .nein .nein = some .verspaetet := by decide +kernel
+    verlaengern a a ⟨2040, 1, 1⟩ false false .nein .nein .nein = some (.verlaengert (Datum.plusJahre a 5).toTag) ∧
+    verlaengern a a ⟨2028, 1, 1⟩ true false .ja .nein .nein = some (.verlaengert (Datum.toTag ⟨2028, 1, 1⟩)) ∧
+    verlaengern a a ⟨2028, 1, 1⟩ true false .ja .nein .ja = some .abzuweisen ∧
+    verlaengern a a ⟨2028, 1, 1⟩ false false .ja .nein .nein = some .abzuweisen ∧
+    verlaengern ⟨2027, 1, 11⟩ a a false false .nein .nein .nein = some .offen ∧
+    verlaengern ⟨2027, 1, 12⟩ a a false false .nein .nein .nein = some .verspaetet ∧
+    verlaengern a a ⟨2028, 1, 1⟩ true true .nein .nein .nein = some .offen ∧
+    verlaengern a a ⟨2028, 1, 1⟩ true true .ja .nein .ja = some .abzuweisen := by decide +kernel
 
-example : verlaengern ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ true .ja .ja .nein
-    = some (.verlaengert (min (Datum.toTag ⟨2027, 1, 9⟩) (Datum.plusJahre ⟨2027, 1, 9⟩ 5).toTag)) :=
-  anlage_stoerung_allein_genuegt_nicht _ _ _ _ (by decide +kernel) (by decide +kernel)
+example : verlaengern ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2029, 1, 9⟩ true false .ja .ja .nein
+    = some (.verlaengert (min (Datum.toTag ⟨2029, 1, 9⟩) (Datum.plusJahre ⟨2027, 1, 9⟩ 5).toTag)) :=
+  anlage_stoerung_allein_genuegt_nicht _ _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 /-- § 8: Befugnis, Ausnahmen des § 9 Abs 3, Erlöschen der Rechte nach einem Monat (Zustellung Montag, 4. Jänner 2027). -/
 example : let t : Datum := ⟨2027, 1, 4⟩
@@ -309,9 +328,11 @@ example : let k : Datum := ⟨2027, 1, 4⟩
     entscheidungNachKundmachung k ⟨2027, 2, 1⟩ = some .nein ∧ entscheidungNachKundmachung k ⟨2027, 2, 2⟩ = some .ja ∧
     aeusserungEinzubeziehen k true true ⟨2027, 2, 1⟩ = some .ja ∧ aeusserungEinzubeziehen k true true ⟨2027, 2, 2⟩ = some .nein ∧
     aeusserungEinzubeziehen k false true ⟨2027, 1, 10⟩ = some .nein ∧
-    einzelbewilligungErteilbar k .nein false true true true = some .ja ∧
+    aeusserungEinzubeziehen k true true ⟨2027, 1, 3⟩ = some .nein ∧ erhaltungsauftrag k .ja .ja = some .ja ∧
+    erhaltungsauftrag k .nein .ja = some .nein ∧
+    einzelbewilligungErteilbar k .nein false true true true = some .offen ∧
     einzelbewilligungErteilbar k .nein false false true true = some .nein ∧
-    einzelbewilligungErteilbar k .nein true false true true = some .ja ∧
+    einzelbewilligungErteilbar k .nein true false true true = some .offen ∧
     einzelbewilligungErteilbar k .offen true false true true = some .offen ∧
     einzelbewilligungUnwirksam k none ⟨2030, 1, 4⟩ = some .nein ∧
     einzelbewilligungUnwirksam k none ⟨2030, 1, 8⟩ = some .ja ∧
@@ -322,14 +343,14 @@ example : let t : Datum := ⟨2027, 1, 4⟩
     erhaltungspflicht t true true .nein .ja .ja = some .ja ∧ erhaltungspflicht t true false .nein .ja .ja = some .nein ∧
     erhaltungspflicht t true false .ja .ja .ja = some .ja ∧ erhaltungspflicht t false true .ja .ja .ja = some .nein ∧
     erhaltungspflicht t true true .ja .ja .offen = some .offen ∧
-    innenaenderungZulaessig t .nein .nein = some .ja ∧ innenaenderungZulaessig t .nein .ja = some .nein ∧
+    innenaenderungZulaessig t .nein .nein = some .offen ∧ innenaenderungZulaessig t .nein .ja = some .nein ∧
     besichtigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2030, 1, 4⟩ = some .ja ∧
     besichtigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2030, 1, 8⟩ = some .nein := by decide +kernel
 
 /-- Grenztag des Geltungsbeginns: am 31. Juli 2025 nichts geregelt. -/
 theorem vor_geltungsbeginn_keine_antwort :
     zuVerhindern ⟨2025, 7, 31⟩ .sonstiges .ja .ja = none ∧ behebung ⟨2025, 7, 31⟩ true true true = none ∧
-    verlaengern ⟨2025, 7, 31⟩ ⟨2025, 7, 31⟩ ⟨2026, 1, 1⟩ false .nein .nein .nein = none ∧
+    verlaengern ⟨2025, 7, 31⟩ ⟨2025, 7, 31⟩ ⟨2026, 1, 1⟩ false false .nein .nein .nein = none ∧
     entfernenDarf ⟨2025, 7, 31⟩ .abgelaufen false = none ∧
     einzelbewilligungUnwirksam ⟨2025, 7, 31⟩ none ⟨2030, 1, 1⟩ = none ∧
     entfernenDarf ⟨2025, 8, 1⟩ .abgelaufen false = some .ja := by decide +kernel

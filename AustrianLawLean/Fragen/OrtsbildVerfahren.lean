@@ -36,9 +36,9 @@ theorem frage_ktn_erstreckung_zu_spaet :
 /-! ## Salzburg -/
 
 /-- Meine Plakatwand stört das Ortsbild ein wenig, aber nicht erheblich. Bekomme ich die Verlängerung? **Ja** (§ 7 Abs 2 Satz 3:
-bei Ankündigungsanlagen nur bei erheblicher Störung oder Verunstaltung abweisen). Angenommen: rechtzeitig angesucht. -/
+bei Ankündigungsanlagen nur bei erheblicher Störung oder Verunstaltung abweisen). Angenommen: rechtzeitig angesucht, außerhalb eines Ortsbildschutz- oder Ensembleschutzgebiets. -/
 theorem frage_sbg_wand_verlaengern :
-    SbgOBG.Verfahren.verlaengern ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2029, 1, 9⟩ true .ja .nein .nein
+    SbgOBG.Verfahren.verlaengern ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2029, 1, 9⟩ true false .ja .nein .nein
       = some (.verlaengert (Datum.toTag ⟨2029, 1, 9⟩)) := by decide +kernel
 
 /-- Muss die Gemeinde mir einen Bescheid schicken, bevor sie meine unbewilligte Plakatwand entfernt? **Nein** (VwGH

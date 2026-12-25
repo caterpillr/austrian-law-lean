@@ -53,9 +53,11 @@ Abgefragt am 25. 12. 2026: `StadtOrtsbildSchG Tir 2021 §24` bei `Lvwg` 0 Treffe
 
 ## Nicht modelliert
 
-* § 7 Abs 1 lit c zweiter Halbsatz wird in `erteilenGebaeude` geführt; § 7 Abs 2 verweist auf §§ 21 bis 25.
-* § 19 Abs 4 (Werbeeinrichtungen) und die Verweise auf die Tiroler Bauordnung 2022 in § 21 Abs 2 und § 23a Abs 3 (Baubeginn,
+* § 7 Abs 2 verweist auf §§ 21 bis 25 (für § 25 in `instandsetzungsauftrag` berücksichtigt).
+* Die Verweise auf die Tiroler Bauordnung 2022 in § 21 Abs 2 und § 23a Abs 3 (Baubeginn,
   Vollendung, Erlöschen); § 19 Abs 3 ist `TirOBG.Bewilligung.anlageBewilligen`.
+* § 24 wird nur für die Fälle gerechnet, in denen eine Bewilligung erforderlich ist; dass er nach § 7 Abs 2 schon ab der
+  Mitteilung nach § 6 Abs 1 gilt, ist Teil der Eingabe `ohneBewilligung`.
 * § 22 Abs 1 bis 4 und 6 bis 8 (Form, Unterlagen, Gutachten), § 24 Abs 4 (Gutachten), § 26 bis § 42 (Beirat, Förderung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -118,6 +120,16 @@ theorem anschluss_grenze (e h : Datum) (l s : Nat) (d : Option Datum) (hg : ¬ e
   unfold solarfiktion geltend
   rw [ite_eq_right hg, ite_eq_left (Or.inr (Nat.lt_succ_self s))]
 
+/-- **Bis zur Gleichheit unschädlich:** Bis 11 kW und mit einer Anlage gleich dem Netzanschluss tritt nach ungenütztem Fristablauf
+die Fiktion ein. -/
+theorem anschluss_gleich_unschaedlich (e h : Datum) (l s : Nat) (hl : l ≤ 11000) (hg : ¬ e.toTag < geltungsbeginn.toTag)
+    (hf : nachFristablauf (fristende (Datum.plusMonate e 1)) h.toTag = .ja) :
+    solarfiktion e l s s none h = some .giltAlsErteilt := by
+  unfold solarfiktion geltend
+  have hn : ¬ (11000 < l ∨ s < s) := by omega
+  rw [ite_eq_right hg, ite_eq_right hn]
+  simp only [hf]
+
 /-! ## § 7 Abs 1 und § 19 Abs 1 und 2: Bewilligungsvoraussetzungen -/
 
 /-- Art des Vorhabens an einem charakteristischen Gebäude (§ 5 Abs 1). -/
@@ -145,11 +157,39 @@ def erteilenGebaeude (tag : Datum) (art : Art) (fuegtSichEin elementeErhalten wi
 theorem ausweichregel_nur_anlagen (tag : Datum) (f e w i a i' a' : Wertung) :
     erteilenGebaeude tag (.sonstige false) f e w i a = erteilenGebaeude tag (.sonstige false) f e w i' a' := rfl
 
-/-- § 19 Abs 1: In der Schutzzone ist zu erteilen, wenn das Vorhaben das Gepräge nicht beeinträchtigt **und** die Voraussetzung
-der lit a, b oder c erfüllt (`einfuegung`). Nicht für Antennen- und Solaranlagen und Werbeeinrichtungen (§ 19 Abs 3 und 4).
-`none`: vor `geltungsbeginn`. -/
-def erteilenZone (tag : Datum) (beeintraechtigt einfuegung : Wertung) : Option Wertung :=
-  geltend tag (Wertung.und (Wertung.nicht beeintraechtigt) einfuegung)
+/-- Welche lit des § 19 Abs 1 trifft das Vorhaben? -/
+inductive Zonenvorhaben where
+  /-- Neubau, Umbau oder sonstige Änderung eines nicht charakteristischen Gebäudes: lit a. -/
+  | gebaeude
+  /-- Zubau zu einem charakteristischen Gebäude: lit a **und** b. -/
+  | zubauCharakteristisch
+  /-- Umbau oder sonstige Änderung eines charakteristischen Gebäudes: lit a **und** c. -/
+  | umbauCharakteristisch
+  /-- Kein Gebäudevorhaben der lit a bis c: nur die Gepräge-Voraussetzung. -/
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- § 19 Abs 1 und § 20: Ist in der Schutzzone zu erteilen? Das Gepräge darf nicht beeinträchtigt sein, dazu lit a (`strassenbild`:
+Einfügen in Straßenbild, Dachlandschaft, Baufluchten, Bauhöhen und Fassaden) und bei charakteristischen Gebäuden überdies lit b oder c
+(`gebaeude`). In der Ensembleschutzzone (§ 20) müssen auch Sichtbeziehungen und Raumwirkungen gewahrt sein. Gilt nicht für
+Antennen nach § 17 Abs 1 lit d Z 1 und lit g und Solaranlagen nach lit d Z 4 (§ 19 Abs 3). `none`: vor `geltungsbeginn`. -/
+def erteilenZone (tag : Datum) (v : Zonenvorhaben) (ensembleschutzzone : Bool)
+    (beeintraechtigt strassenbild gebaeude sichtbeziehungenGewahrt : Wertung) : Option Wertung :=
+  geltend tag <|
+    let lit : Wertung := match v with
+      | .gebaeude => strassenbild
+      | .zubauCharakteristisch | .umbauCharakteristisch => Wertung.und strassenbild gebaeude
+      | .sonstiges => .ja
+    let ensemble : Wertung := if ensembleschutzzone then sichtbeziehungenGewahrt else .ja
+    Wertung.und (Wertung.und (Wertung.nicht beeintraechtigt) lit) ensemble
+
+/-- **Charakteristisch braucht beides:** Fügt sich der Zubau nicht ins Straßenbild ein, hilft auch die beste Einfügung ins Gebäude
+nicht. -/
+theorem zubau_braucht_strassenbild (tag : Datum) (e : Bool) (b g s : Wertung) (hg : ¬ tag.toTag < geltungsbeginn.toTag) :
+    erteilenZone tag .zubauCharakteristisch e b .nein g s = some .nein := by
+  unfold erteilenZone geltend
+  rw [ite_eq_right hg]
+  cases e <;> cases b <;> cases g <;> cases s <;> rfl
 
 /-- § 19 Abs 2: Abbruch eines **nicht** charakteristischen Gebäudes in der Schutzzone. `denkmal`: denkmalgeschützt;
 `denkmalBewilligt`: rechtskräftige denkmalschutzrechtliche Bewilligung liegt vor. `none`: vor `geltungsbeginn`. -/
@@ -169,8 +209,9 @@ theorem denkmal_ohne_bewilligung (tag : Datum) (b : Wertung) (hg : ¬ tag.toTag 
 
 /-- § 21 Abs 3: Nach dem Erlöschen der Bewilligung sind bereits errichtete Teile zu beseitigen; kommt der Inhaber dem nicht nach,
 hat die Behörde es mit Bescheid aufzutragen. Ergebnis: Ist ein Auftrag zu erlassen? `none`: vor `geltungsbeginn`. -/
-def beseitigungsauftragNachErloeschen (tag : Datum) (erloschen errichteteTeile beseitigt : Bool) : Option Bool :=
-  geltend tag (erloschen && errichteteTeile && !beseitigt)
+def beseitigungsauftragNachErloeschen (tag : Datum) (erloschen errichteteTeile beseitigt wiederhergestellt : Bool) :
+    Option Bool :=
+  geltend tag (erloschen && errichteteTeile && !(beseitigt && wiederhergestellt))
 
 /-- § 22 Abs 5: Darf die Behörde den elektronischen Antrag zurückweisen? Nur wenn verlangte physische Ausfertigungen nicht
 fristgerecht kamen **und** das Verfahren deshalb nicht fortgesetzt werden kann. `none`: vor `geltungsbeginn`. -/
@@ -230,7 +271,7 @@ def auftragNachAusfuehrung (heute : Datum) (bewilligungsbeduerftigeAbweichung we
     else if werbeeinrichtungLitF then .nichtGeregelt
     else if versagt then .beseitigen
     else match fristBis with
-      | none => .fristSetzen
+      | none => if angesuchtAm.isSome then .abwarten else .fristSetzen
       | some f =>
         match versaeumt (endeAvgOderArt5 f) angesuchtAm heute with
         | .ja => .beseitigen
@@ -239,10 +280,13 @@ def auftragNachAusfuehrung (heute : Datum) (bewilligungsbeduerftigeAbweichung we
 
 /-! ## § 25: Erhaltung -/
 
-/-- § 25: Hat die Behörde Instandsetzungsmaßnahmen aufzutragen? Charakteristische Gebäude und Anlagen in Ensembleschutzzonen;
+/-- § 25 (mit § 7 Abs 2 und § 18 Abs 1): Hat die Behörde Instandsetzungsmaßnahmen aufzutragen? Charakteristische Gebäude und
+Anlagen in Ensembleschutzzonen; `vorlaeufig`: schon ab Zustellung der Mitteilung nach § 6 Abs 1 (§ 7 Abs 2) oder während der
+vorläufigen Bewilligungspflicht für im Entwurf als charakteristisch festgelegte Gebäude und für Ensembleschutzzonen (§ 18 Abs 1);
 `erhalten`: die typischen architektonischen Elemente sind erhalten. `none`: vor `geltungsbeginn`. -/
-def instandsetzungsauftrag (tag : Datum) (charakteristisch ensembleschutzzone : Bool) (erhalten : Wertung) : Option Wertung :=
-  geltend tag (if charakteristisch || ensembleschutzzone then Wertung.nicht erhalten else .nein)
+def instandsetzungsauftrag (tag : Datum) (charakteristisch ensembleschutzzone vorlaeufig : Bool) (erhalten : Wertung) :
+    Option Wertung :=
+  geltend tag (if charakteristisch || ensembleschutzzone || vorlaeufig then Wertung.nicht erhalten else .nein)
 
 /-! ## Grenzfälle -/
 
@@ -262,6 +306,9 @@ example : solarfiktion ⟨2027, 2, 1⟩ 20000 1 1 none ⟨2028, 1, 1⟩ = some .
 example : solarfiktion ⟨2027, 2, 1⟩ 5000 5001 5000 none ⟨2028, 1, 1⟩ = some .keineFiktion :=
   anschluss_grenze _ _ _ _ _ (by decide +kernel)
 
+example : solarfiktion ⟨2027, 2, 1⟩ 11000 8000 8000 none ⟨2027, 3, 2⟩ = some .giltAlsErteilt :=
+  anschluss_gleich_unschaedlich _ _ _ _ (by decide) (by decide +kernel) (by decide +kernel)
+
 /-- Beispiele zu §§ 7 und 19. -/
 example : let t : Datum := ⟨2027, 1, 4⟩
     erteilenGebaeude t .zubau .ja .nein .nein .nein .nein = some .ja ∧
@@ -269,7 +316,12 @@ example : let t : Datum := ⟨2027, 1, 4⟩
     erteilenGebaeude t (.sonstige true) .nein .nein .nein .ja .ja = some .ja ∧
     erteilenGebaeude t (.sonstige false) .nein .nein .nein .ja .ja = some .nein ∧
     erteilenGebaeude t (.sonstige true) .nein .nein .nein .ja .nein = some .nein ∧
-    erteilenZone t .nein .ja = some .ja ∧ erteilenZone t .ja .ja = some .nein ∧ erteilenZone t .nein .offen = some .offen ∧
+    erteilenZone t .gebaeude false .nein .ja .nein .nein = some .ja ∧
+    erteilenZone t .umbauCharakteristisch false .nein .ja .nein .nein = some .nein ∧
+    erteilenZone t .umbauCharakteristisch false .nein .ja .ja .nein = some .ja ∧
+    erteilenZone t .gebaeude true .nein .ja .ja .nein = some .nein ∧
+    erteilenZone t .sonstiges false .ja .ja .ja .ja = some .nein ∧
+    erteilenZone t .gebaeude false .nein .offen .ja .ja = some .offen ∧
     abbruchZone t false false .nein = some .ja ∧ abbruchZone t true true .nein = some .ja ∧
     abbruchZone t false false .ja = some .nein := by decide +kernel
 
@@ -293,23 +345,31 @@ example : let h : Datum := ⟨2027, 3, 1⟩
     auftragNachAusfuehrung h true true none none false = some .nichtGeregelt ∧
     auftragNachAusfuehrung h true false (some ⟨2027, 2, 1⟩) none false = some .beseitigen ∧
     auftragNachAusfuehrung h true false (some ⟨2027, 4, 1⟩) none false = some .abwarten ∧
-    auftragNachAusfuehrung h true false none none true = some .beseitigen := by decide +kernel
+    auftragNachAusfuehrung h true false none none true = some .beseitigen ∧
+    auftragNachAusfuehrung h true false none (some ⟨2027, 2, 1⟩) false = some .abwarten := by decide +kernel
 
 example : auftragBeiAusfuehrung ⟨2028, 1, 1⟩ true none none false = some .untersagen :=
   ohne_untersagung_kein_auftrag _ _ _ (by decide +kernel)
 
 example : let t : Datum := ⟨2027, 1, 4⟩
-    beseitigungsauftragNachErloeschen t true true false = some true ∧
-    beseitigungsauftragNachErloeschen t true true true = some false ∧
-    beseitigungsauftragNachErloeschen t false true false = some false ∧
+    beseitigungsauftragNachErloeschen t true true false false = some true ∧
+    beseitigungsauftragNachErloeschen t true true true false = some true ∧
+    beseitigungsauftragNachErloeschen t true true true true = some false ∧
+    beseitigungsauftragNachErloeschen t false true false false = some false ∧
     zurueckweisenDarf t true false false = some true ∧ zurueckweisenDarf t true false true = some false ∧
-    instandsetzungsauftrag t true false .nein = some .ja ∧ instandsetzungsauftrag t false true .offen = some .offen ∧
-    instandsetzungsauftrag t false false .nein = some .nein := by decide +kernel
+    instandsetzungsauftrag t true false false .nein = some .ja ∧
+    instandsetzungsauftrag t false true false .offen = some .offen ∧
+    instandsetzungsauftrag t false false true .nein = some .ja ∧
+    instandsetzungsauftrag t false false false .nein = some .nein := by decide +kernel
 
 /-- Grenztag des Geltungsbeginns: am 6. Juli 2026 nichts geregelt. -/
 theorem vor_geltungsbeginn_keine_antwort :
     solarfiktion ⟨2026, 7, 6⟩ 5000 1 1 none ⟨2027, 1, 1⟩ = none ∧ abbruchZone ⟨2026, 7, 6⟩ true false .nein = none ∧
     auftragBeiAusfuehrung ⟨2026, 7, 6⟩ true none none false = none ∧
-    erteilenZone ⟨2026, 7, 6⟩ .nein .ja = none ∧ erteilenZone ⟨2026, 7, 7⟩ .nein .ja = some .ja := by decide +kernel
+    erteilenZone ⟨2026, 7, 6⟩ .gebaeude false .nein .ja .ja .ja = none ∧
+    erteilenZone ⟨2026, 7, 7⟩ .gebaeude false .nein .ja .ja .ja = some .ja := by decide +kernel
+
+example : erteilenZone ⟨2027, 1, 4⟩ .zubauCharakteristisch false .nein .nein .ja .ja = some .nein :=
+  zubau_braucht_strassenbild _ _ _ _ _ (by decide +kernel)
 
 end AustrianLawLean.TirOBG.Verfahren

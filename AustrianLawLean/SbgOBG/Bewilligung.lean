@@ -221,7 +221,7 @@ def anlageBewilligen (tag : Datum) (stoert verunstaltet : Wertung) : Option Wert
 Anzeige; zwei Monate (§ 32 Abs 2 AVG, Lesart zum Fristende in `Ortsbild.Anzeige`); `zugestimmtAm`: ausdrückliche Zustimmung der
 Gemeinde vor Fristablauf. `imSchutzgebiet`: `none` außerhalb eines Ortsbildschutzgebiets; im Gebiet berechtigt das Schweigen
 nicht (§ 15 Abs 4), und `some w` sagt, ob eine Bewilligung erteilt ist oder eine Ausnahme des § 9 greift (`offen`, wo
-`verfahren` offen bleibt). Die Untersagungsgründe im Ensembleschutzgebiet (§ 34 Abs 2) sind nicht modelliert. Ortsübliche
+`verfahren` offen bleibt). Die Untersagungsgründe im Ensembleschutzgebiet (§ 34 Abs 2) stehen in `SbgOBG.Ensembleschutz.ankuendigungZuUntersagen`. Ortsübliche
 Veranstaltungsankündigungen dürfen schon ab der Anzeige angebracht werden; wird eine solche untersagt, gilt das bis zum
 Tag vor der Untersagung, danach ist offen. `none`: Anzeige vor `geltungsbeginn`. -/
 def darfAnbringen (imSchutzgebiet : Option Wertung) (eingang : Datum) (untersagtAm zugestimmtAm : Option Datum)

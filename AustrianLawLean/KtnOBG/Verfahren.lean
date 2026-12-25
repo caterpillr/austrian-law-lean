@@ -61,8 +61,7 @@ dieser Zeit ist das Ergebnis nicht verlässlich.
 Abgefragt am 25. 12. 2026 (`OrtsbildpflegeG Krnt 1990 §10` bei `Vwgh`, 10 Treffer; `§7`, 1; `§9`, 0).
 
 * VwGH 23. 2. 1993, 92/05/0014, ECLI:AT:VWGH:1993:1992050014.X01: Für § 10 Abs 1 kommt es auf die Bewilligung bestehender
-  Werbungen im Zeitpunkt des behördlichen Einschreitens an, nicht auf eine früher einmal bestandene (ebenso VwGH 7. 12. 1993,
-  91/05/0237). Das Modell führt darum eine abgelaufene Bewilligung als `Fund.ohneBewilligung`
+  Werbungen im Zeitpunkt des behördlichen Einschreitens an, nicht auf eine früher einmal bestandene. Das Modell führt darum eine abgelaufene Bewilligung als `Fund.ohneBewilligung`
   (`abgelaufen_ist_ohne_bewilligung`).
 * VwGH 6. 7. 2010, 2009/05/0231, ECLI:AT:VWGH:2010:2009050231.X02: Die Entfernung nach § 10 ist ein Akt unmittelbarer
   verwaltungsbehördlicher Befehls- und Zwangsgewalt (kein Modellinhalt: Rechtsschutz).
@@ -256,7 +255,7 @@ inductive Fund where
 def sofortZuEntfernen (tag : Datum) (f : Fund) : Option Bool :=
   geltend tag (f != .sonstiges)
 
-/-- § 10 Abs 1 für Werbungen: Eine Bewilligung, die abgelaufen ist oder nie erteilt wurde, ist keine Bewilligung im Zeitpunkt des
+/-- § 10 Abs 1 für **bewilligungspflichtige** Werbungen (nicht die nach § 6 Abs 1 Satz 2 ausgenommenen): Eine Bewilligung, die abgelaufen ist oder nie erteilt wurde, ist keine Bewilligung im Zeitpunkt des
 Einschreitens (92/05/0014). `ablauf`: letzter Tag der Bewilligung, `none`: nie bewilligt; `einschreiten`: Tag des behördlichen
 Einschreitens. -/
 def fundWerbung (einschreiten : Datum) (ablauf : Option Datum) : Fund :=
@@ -349,14 +348,19 @@ theorem abweichung_trifft_antragsteller (tag : Datum) (w : Wertung) (h : ¬ tag.
 
 /-- § 12 Abs 1 und 2: Beschluss der Ortsbildpflegekommission in der Angelegenheit: Vorsitzender, ständiges und das
 nichtständige Mitglied der betroffenen Gemeinde sind anwesend, und von den `jaStimmen` und `neinStimmen` überwiegen die
-Ja-Stimmen. `none`: vor `geltungsbeginn`. -/
+Ja-Stimmen. Die Kommission hat drei stimmberechtigte Mitglieder, eine Enthaltung sieht das Gesetz nicht vor: Ergeben die Stimmen
+nicht drei, antwortet das Modell nicht. `none`: vor `geltungsbeginn`, oder die Stimmenzahl passt nicht. -/
 def beschlossen (tag : Datum) (vorsitzender staendiges gemeindeMitglied : Bool) (jaStimmen neinStimmen : Nat) : Option Bool :=
-  geltend tag (vorsitzender && staendiges && gemeindeMitglied && decide (neinStimmen < jaStimmen))
+  (geltend tag (if vorsitzender && staendiges && gemeindeMitglied then
+      (if jaStimmen + neinStimmen = 3 then some (decide (neinStimmen < jaStimmen)) else none)
+    else some false)).join
 
 /-- **Ohne Vollzahl kein Beschluss** (§ 12 Abs 2): Fehlt ein Mitglied, hilft auch Einstimmigkeit nicht. -/
 theorem nicht_alle_anwesend_kein_beschluss (tag : Datum) (v s g : Bool) (j n : Nat) (h : (v && s && g) = false)
     (ht : ¬ tag.toTag < geltungsbeginn.toTag) : beschlossen tag v s g j n = some false := by
-  simp [beschlossen, geltend, ht, h]
+  unfold beschlossen geltend
+  rw [ite_eq_right ht, h]
+  rfl
 
 /-- § 14 Abs 1: Müssen die Organe der Gemeinde und der Kommission eingelassen werden? Zu amtlichen Erhebungen oder zu Maßnahmen
 nach § 10 Abs 1 und 3, nicht in Wohnungen und Räume des Hauswesens, und nach Vereinbarung eines Zeitpunkts. `none`: vor
@@ -435,7 +439,8 @@ example : wiederherstellungspflichtig ⟨2027, 1, 4⟩ .abweichung .nein = some 
 
 /-- § 12 und § 14. -/
 example : let t : Datum := ⟨2027, 1, 4⟩
-    beschlossen t true true true 2 1 = some true ∧ beschlossen t true true true 1 1 = some false ∧
+    beschlossen t true true true 2 1 = some true ∧ beschlossen t true true true 1 2 = some false ∧ beschlossen t true true true 5 0 = none ∧
+    beschlossen t true true true 1 0 = none ∧
     beschlossen t true true false 2 0 = some false ∧
     zutrittZuGewaehren t true false true = some true ∧ zutrittZuGewaehren t true true true = some false ∧
     zutrittZuGewaehren t true false false = some false := by decide +kernel
