@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AussStrG.Fristen
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Aufschub der Räumungsexekution, Ausmietungsschaden und Verfahren (§§ 35, 36, 37, 38, 39, 40 MRG)
@@ -139,6 +140,7 @@ Modell nicht abbildet. VwGH und VfGH wurden nicht abgefragt.
 
 ## Befunde
 
+* **Befund:** Rekurse gegen Sachbeschlüsse in Mietsachen, deren vier Wochen im Frühjahr 2020 noch liefen, hatten ab 1. Mai neu vier Wochen (`rechtsmittelfrist37_fruehjahr2020`).
 * **Aufschub (§ 35):** Ohne drohende Obdachlosigkeit kein Aufschub (`aufschub_ohne_obdachlosigkeit_nein`); die Grenzen liegen bei
   drei Monaten, zwei weiteren Aufschüben und einem Jahr Gesamtdauer (`regel_aufschub_grenze`, `weiterer_aufschub_grenzen`,
   `nach_urteil_grenzen`); im Aufschubverfahren gibt es keinen Kostenersatz (`kostenersatz_faelle`).
@@ -159,6 +161,8 @@ Modell nicht abbildet. VwGH und VfGH wurden nicht abgefragt.
 * Vom Außerstreitverfahren (AußStrG) und von der Exekutionsordnung modelliert das Modul nur, was in § 37 selbst steht.
 
 ## Mutationstest
+
+Nachlauf 25. Dezember 2026 (Fristen im Frühjahr 2020, nur die geänderten Definitionen, `-j 1`): `rechtsmittelfristEnde`: 8 Mutanten, 7 gültig, 7 getötet, 0 überlebt, 1 ungültig.
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 170 Mutanten, 163 gültig, 163 getötet, 7 ungültig. Ein gezielter Mutant an `zustaendigesGericht`
 (ohne gültigen Mutanten) scheitert.
@@ -210,6 +214,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.MRG.Verfahren
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (unterbrochen unterbrochenBis)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende kalender2026)
@@ -453,17 +458,25 @@ def istInteressenvertreter (funktionaerOderAngestellter vereinszweckSchutz : Boo
     Zulassungsvorstellung und Revisionsrekursbeantwortung beträgt vier Wochen (28 Tage nach der Zustellung). Fällt
     das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste Werktag der letzte Tag (§ 126
     Abs 2 ZPO, `Regel.zpo126`, sinngemäß nach § 23 Abs 1 AußStrG; § 222 ZPO ist dort ausgenommen).
-    @key p37/abs3/z15/satz1 p37/abs3/z16/satz2 -/
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    @key p37/abs3/z15/satz1 p37/abs3/z16/satz2
+    @key 20011087/p1/abs1 -/
 def rechtsmittelfristEnde (k : Fristkalender) (zustellung : Datum) : Datum :=
-  Datum.ofTag (Regel.zpo126.ende k (Datum.toTag (Datum.plusTage zustellung 28))).frueh
+  let ende : Datum → Nat := fun b => (Regel.zpo126.ende k (Datum.toTag (Datum.plusTage b 28))).frueh
+  Datum.ofTag (ende (if unterbrochen zustellung.toTag (ende zustellung) then ⟨2020, 5, 1⟩ else zustellung))
 
-/-- Dieselbe Antwort wie die Fristberechnung des § 23 AußStrG (`AussStrG.Fristen.tagesfrist23`), auf die das MRG-Verfahren aufbaut (§ 37 Abs 3 MRG). -/
-theorem rechtsmittelfrist_wie_ausstrg (k : Fristkalender) (z : Datum) (h : Datum.toTag (Datum.plusTage z 28) = Datum.toTag z + 28) :
+/-- Für Zustellungen nach dem 30. April 2020 dieselbe Antwort wie die Fristberechnung des § 23 AußStrG (`AussStrG.Fristen.tagesfrist23`), auf die das MRG-Verfahren aufbaut (§ 37 Abs 3 MRG). -/
+theorem rechtsmittelfrist_wie_ausstrg (k : Fristkalender) (z : Datum) (h : Datum.toTag (Datum.plusTage z 28) = Datum.toTag z + 28)
+    (hn : unterbrochenBis < Datum.toTag z) :
     rechtsmittelfristEnde k z = Datum.ofTag (AussStrG.Fristen.tagesfrist23 k (Datum.toTag z) 28) := by
   have hf : Regel.zpo126.frei k true = Regel.zpo126.frei k false := by funext x; rfl
   have hv : Regel.zpo126.verschiebe k true = Regel.zpo126.verschiebe k false := by
     funext t; simp only [Regel.verschiebe, hf]
+  have hu : ∀ e, unterbrochen (Datum.toTag z) e = false := fun e => by
+    simp [unterbrochen, Nat.not_le.mpr hn]
   unfold rechtsmittelfristEnde
+  simp only [hu]
+  simp only [Bool.false_eq_true, ↓reduceIte]
   rw [h]
   simp only [AussStrG.Fristen.tagesfrist23, ZPO.Bevollmaechtigte34.tagesfristEnde, Regel.ende, hv]
   cases k.karfreitagNotifiziert <;> simp [Grundlagen.Fristende.Ende.aus, Grundlagen.Fristende.Ende.frueh]
@@ -706,3 +719,9 @@ theorem saeumnis_grenzen :
     anrufungWegenSaeumnis ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ true = false := by decide +kernel
 
 theorem gemeinde_einstellung_faelle : gemeindeMussEinstellen true = some true ∧ gemeindeMussEinstellen false = none := by decide
+
+/-- **Frühjahr 2020:** Zustellung am 6. 3.: die vier Wochen enden am 3. 4., also noch offen: neu ab 1. 5. bis 29. 5. Zustellung am 21. 2.: 20. 3., abgelaufen. -/
+theorem rechtsmittelfrist37_fruehjahr2020 :
+    rechtsmittelfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 6⟩ = ⟨2020, 5, 29⟩ ∧
+    rechtsmittelfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 2, 21⟩ = ⟨2020, 3, 20⟩ ∧
+    rechtsmittelfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 5, 1⟩ = ⟨2020, 5, 29⟩ := by decide +kernel

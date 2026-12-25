@@ -93,6 +93,8 @@ Nicht übernommen: die Treffer zum früheren Recht (Testamentsvollstreckung, Leg
 * Die Belehrung im Einzelnen (§ 157 Abs 1) und die Erklärung beim Gericht oder Gerichtskommissär.
 * Die Unwiderruflichkeit der Erklärung (§ 806 ABGB, dort).
 
+**Frühjahr 2020:** Die Frist des Edikts ist für die Zeit vom 22. März bis 30. April 2020 nicht gerechnet (§§ 1 und 2 1. COVID-19-JuBG, nicht geklärt, welche); für Fälle aus dieser Zeit ist die Antwort nicht verlässlich.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

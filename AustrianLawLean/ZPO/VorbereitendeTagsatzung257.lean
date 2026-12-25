@@ -87,6 +87,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 
 Nach dem Review (Befund 3) neu mutiert: `schriftsatzFristEnde`, `schriftsatzRechtzeitig` (8 Mutanten des Werkzeugs, 6 gültig, 5 getötet; der Überlebende vertauscht Ereignistag und Tage in `tagesfristEndeOffen`, die Summe ist gleich: gleichwertig). Handmutanten, von Sätzen gebrochen: `schriftsatzRechtzeitig` (`und` zu `oder`), `schriftsatzFristEnde` (offenes Ende zu verschobenem Ende): `schriftsatzfrist_beispiele`, `schriftsatzfrist_verschoben`.
 
+**Frühjahr 2020:** Die Frist zurück von der Tagsatzung ist für 2020 nicht gerechnet: § 1 1. COVID-19-JuBG sagt nicht, wie eine Rückwärtsfrist neu läuft.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 257, 258, 259 ZPO, OGH RS0039046, RS0039828, RS0128137, RS0039847 | `anberaumung_beispiele`, `vorbereitungsfrist_grenzen`, `schriftsatzfrist_beispiele`, `gegenstand_beispiele`, `zwischenantrag_beispiele`

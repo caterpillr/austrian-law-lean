@@ -210,14 +210,15 @@ def einfacheMehrheit (ja nein : Nat) : Bool := decide (nein < ja)
 
 /-- § 146 Abs 1: Das Ja-Kapital muss mindestens drei Viertel des bei der Beschlussfassung vertretenen
     Grundkapitals umfassen (Regelfall, durch die Satzung abänderbar). Ist kein Kapital vertreten, gibt es
-    keinen Beschluss (0 von 0 genügt nicht). -/
-def dreiViertelKapital (jaKapital vertretenesKapital : Nat) : Bool :=
-  decide (0 < vertretenesKapital) && decide (3 * vertretenesKapital ≤ 4 * jaKapital)
+    keinen Beschluss (0 von 0 genügt nicht). Mehr Ja-Kapital als vertretenes gibt es nicht: keine Antwort (`none`). -/
+def dreiViertelKapital (jaKapital vertretenesKapital : Nat) : Option Bool :=
+  if vertretenesKapital < jaKapital then none else
+  some (decide (0 < vertretenesKapital) && decide (3 * vertretenesKapital ≤ 4 * jaKapital))
 
 /-- § 146 Abs 1 mit § 121 Abs 2: Eine Satzungsänderung ist beschlossen, wenn die einfache Stimmenmehrheit und
-    drei Viertel des vertretenen Grundkapitals erreicht sind (Regelfall). -/
-def satzungsaenderungBeschlossen (ja nein jaKapital vertretenesKapital : Nat) : Bool :=
-  einfacheMehrheit ja nein && dreiViertelKapital jaKapital vertretenesKapital
+    drei Viertel des vertretenen Grundkapitals erreicht sind (Regelfall). Mehr Ja-Kapital als vertretenes: `none`. -/
+def satzungsaenderungBeschlossen (ja nein jaKapital vertretenesKapital : Nat) : Option Bool :=
+  (dreiViertelKapital jaKapital vertretenesKapital).map (einfacheMehrheit ja nein && ·)
 
 /-- Fünf vom Hundert des Grundkapitals, für die Minderheitsrechte (§§ 105 Abs 3, 196 Abs 2, 206 Abs 2): die Anteile erreichen
     sie. Ein Grundkapital von null gibt es nicht (§ 7); dann ist nichts erreicht. -/
@@ -267,10 +268,12 @@ theorem aktienausgabe_nur_nach_eintragung (e : Bool) (h : aktienausgabeZulaessig
     durch eine andere ersetzen (hier nicht modelliert), für eine Änderung des Gegenstands des
     Unternehmens nur durch eine größere. -/
 theorem satzungsaenderung_strenger_als_einfach (ja nein jaK vertreten : Nat)
-    (h : satzungsaenderungBeschlossen ja nein jaK vertreten = true) :
+    (h : satzungsaenderungBeschlossen ja nein jaK vertreten = some true) :
     einfacheMehrheit ja nein = true ∧ 3 * vertreten ≤ 4 * jaK := by
-  simp only [satzungsaenderungBeschlossen, dreiViertelKapital, Bool.and_eq_true, decide_eq_true_eq] at h
-  exact ⟨h.1, h.2.2⟩
+  by_cases hv : vertreten < jaK
+  · simp [satzungsaenderungBeschlossen, dreiViertelKapital, hv] at h
+  · simp [satzungsaenderungBeschlossen, dreiViertelKapital, hv] at h
+    exact ⟨h.1, h.2.2⟩
 
 /-- § 75 Abs 1: Die wirksame Bestellungsdauer ist nie länger als fünf Jahre. -/
 theorem bestellung_hoechstens_fuenf_jahre (v : Option Nat) : wirksameBestellungsdauer v ≤ 5 := by
@@ -311,15 +314,16 @@ theorem organe_beispiele :
     Pflichtverletzung, es sei denn, er beweist die Sorgfalt. -/
 theorem mehrheiten_beispiele :
     einfacheMehrheit 60 40 = true ∧ einfacheMehrheit 50 50 = false ∧
-    satzungsaenderungBeschlossen 80 20 800 1000 = true ∧
-    satzungsaenderungBeschlossen 70 30 700 1000 = false ∧
+    satzungsaenderungBeschlossen 80 20 800 1000 = some true ∧
+    satzungsaenderungBeschlossen 70 30 700 1000 = some false ∧
     einfacheMehrheit 70 30 = true ∧
-    satzungsaenderungBeschlossen 75 25 750 1000 = true ∧
+    satzungsaenderungBeschlossen 75 25 750 1000 = some true ∧
     einberufungVerlangen 350000 7000000 3 = true ∧ einberufungVerlangen 349900 7000000 3 = false ∧
     einberufungVerlangen 350000 7000000 2 = false ∧
     vorstandHaftet true false = true ∧ vorstandHaftet true true = false ∧
     vorstandHaftet false false = false ∧
-    satzungsaenderungBeschlossen 1 0 0 0 = false ∧ dreiViertelKapital 0 0 = false ∧
+    satzungsaenderungBeschlossen 1 0 0 0 = some false ∧ dreiViertelKapital 0 0 = some false ∧ dreiViertelKapital 101 100 = none ∧
+    satzungsaenderungBeschlossen 60 40 101 100 = none ∧ dreiViertelKapital 100 100 = some true ∧ dreiViertelKapital 1 1 = some true ∧
     einberufungVerlangen 0 0 3 = false := by
   decide
 

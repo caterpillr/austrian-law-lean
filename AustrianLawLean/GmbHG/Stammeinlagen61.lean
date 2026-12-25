@@ -113,7 +113,7 @@ Das Modul `Stammeinlagen61` bildet §§ 61 und 63 bis 65 in Definitionen und Sä
 * **Verhältnis der Einzahlungen (`verhaeltnis63_grenze`):** Bareinlagen 6 000 und 4 000 Euro, eingefordert 5 000 Euro: Bis 2 000 Euro ist der Gesellschafter mit 4 000 Euro nach Abs 2 verpflichtet, für einen Cent mehr regelt Abs 2 nichts; die Rechnung ist `Kapitalerhoehung52.imVerhaeltnis52`.
 * **Kein Erlass an einzelne (`erlass63_beispiele`, `erlass63_und_54`):** Erlass oder Stundung für zwei von drei Gesellschaftern ist ausgeschlossen; für alle regelt Abs 3 nichts, und § 54 Abs 2 zählt die Befreiung als Herabsetzung, die ohne Beschluss ausgeschlossen ist (`Kapitalherabsetzung54.herabsetzungMoeglich54`); die Stundung nach der Rechtsprechung zu § 54 (RS0060575).
 * **Anmeldung der Einforderung wie § 55 und § 9 (`anmeldung64_wie_55`, `anmeldung64_wie_9`):** Für alle Zahlen ist die Anmeldung mit Betragsangabe genau dann durch sämtliche Geschäftsführer erfolgt, wenn `Kapitalherabsetzung54.anmeldungDurchSaemtliche55` es bejaht, und nicht durch sämtliche genau dann, wenn `Anmeldung9.eintragungAufGrundDerAnmeldung9` ausschließt. Anders als § 9 Abs 1 nennt § 64 Abs 1 keine Folge (Ordnungsvorschrift, RS0060022).
-* **Verjährung wie § 25 Abs 6 (`verjaehrung64_wie_25`, `verjaehrung64_feiertag`, `verjaehrung64_samstag`):** Für alle Tage rechnet die Verjährung des § 64 Abs 2 Satz 2 wie `Haftung25.klageRechtzeitig25` ab dem Tag der Kenntnis. Kenntnis am 8. 12. 2021: Ende am Feiertag 8. 12. 2026, verschoben auf den 9. 12.; Kenntnis am 5. 12. 2021: Ende am Samstag, die Klage am Montag ist `offen`.
+* **Verjährung wie § 25 Abs 6 (`verjaehrung64_wie_25`, `verjaehrung64_feiertag`, `verjaehrung64_samstag`):** Für alle Tage rechnet die Verjährung des § 64 Abs 2 Satz 2 wie `Haftung25.fuenfJahreRechtzeitig25` ab dem Tag der Kenntnis. Kenntnis am 8. 12. 2021: Ende am Feiertag 8. 12. 2026, verschoben auf den 9. 12.; Kenntnis am 5. 12. 2021: Ende am Samstag, die Klage am Montag ist `offen`.
 * **Zahlungstermin (`termin65_feiertag`, `termin65_samstag`):** Termin am Feiertag 8. 12. 2026: Zahlung am 9. 12. rechtzeitig, keine Verzugszinsen; am 10. 12. Verzugszinsen. Termin am Samstag 5. 12. 2026: Zahlung am Montag `offen`.
 
 **Annahmen:**
@@ -457,10 +457,10 @@ theorem haftung64_beispiele :
     haftung64 true .offen = .offen ∧
     restschuld64 100000 [30000, 20000] = some 50000 ∧ restschuld64 100000 [100000, 1] = none := by decide
 
-/-- **Satz (§ 64 Abs 2 Satz 2 wie § 25 Abs 6, für alle Tage):** Die Verjährung rechnet genau wie `Haftung25.klageRechtzeitig25` ab dem Tag der Kenntnis. -/
+/-- **Satz (§ 64 Abs 2 Satz 2 wie § 25 Abs 6, für alle Tage):** Die Verjährung rechnet genau wie `Haftung25.fuenfJahreRechtzeitig25` ab dem Tag der Kenntnis. -/
 theorem verjaehrung64_wie_25 (k : Fristkalender) (kenntnis klage : KalenderTag) :
-    klageRechtzeitig64 k kenntnis klage = Haftung25.klageRechtzeitig25 k kenntnis.val klage.val := by
-  simp [klageRechtzeitig64, Haftung25.klageRechtzeitig25, Haftung25.verjaehrungsende25]
+    klageRechtzeitig64 k kenntnis klage = Haftung25.fuenfJahreRechtzeitig25 k kenntnis.val klage.val := by
+  simp [klageRechtzeitig64, Haftung25.fuenfJahreRechtzeitig25, Haftung25.verjaehrungsende25]
 
 /-- **§ 64 Abs 2 Satz 2, Fristende auf einem Feiertag:** Kenntnis am Mittwoch, 8. 12. 2021: Die fünf Jahre enden rechnerisch am Feiertag, Dienstag, 8. 12. 2026, beide Rahmen verschieben auf Mittwoch, 9. 12. Klage am 9. 12. rechtzeitig, am 10. 12. nicht; am Tag der Kenntnis rechtzeitig, davor `none`. -/
 theorem verjaehrung64_feiertag :

@@ -6,6 +6,7 @@ import AustrianLawLean.ZPO.FristenFestsetzung
 import AustrianLawLean.ZPO.ZeugnisVerweigerung320
 import AustrianLawLean.ZPO.Prozessleitung180
 import AustrianLawLean.ZPO.Sachverstaendige351
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Gutachtenserstattung, Eid und Verzicht (§§ 357 bis 363 ZPO)
@@ -121,6 +122,8 @@ Abgefragt am 17. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 357 (11 T
 
 ## Befunde
 
+* **Befund:** Auch die 14 Tage, in denen Sachverständige melden müssen, dass sie die Frist nicht halten können, begannen am 1. Mai 2020 neu (`mitteilungsfrist357_fruehjahr2020`).
+
 Das Modul `Gutachtenserstattung357` bildet die Paragraphen 357 bis 363 in 42 Definitionen ab; alle Sätze sind ohne `sorry` bewiesen, die Beispiele und die allgemeinen Sätze stehen am Ende. Die Befunde im Einzelnen:
 
 * **Beispiele (`anordnung_357_beispiele`, `mitteilung_357_beispiele`, `anzeige_357_beispiele`, `aufklaerung_357_beispiele`, `rechtsprechung_357_beispiele`):** Jeweils beide Seiten der Grenze: 27 und 28 Tage, 10 und 11 Verfahren, 28. und 29. Dezember, Verlangender Gericht, Partei und andere.
@@ -149,6 +152,10 @@ Nicht abgebildet sind die Gebühren und die Haftung des Sachverständigen (GebAG
 
 ## Mutationstest
 
+Nachlauf 25. Dezember 2026 (Fristen im Frühjahr 2020, nur die geänderten Definitionen, `-j 1`): `mitteilungsfristEnde`: 3 Mutanten, 2 gültig, 2 getötet, 0 überlebt, 1 ungültig.
+
+Der folgende Lauf ist älter als die Umstellung; seine Aussagen zu den seither geänderten Fristfunktionen sind überholt.
+
 Prüfung mit `tools/mutiere.py` (17. Dezember 2026, `-j 2`): 99 Mutanten, 85 gültig, 77 getötet, 8 überlebt, 14 ungültig (Fehler in einer Definition; zählen nicht).
 * **Sätze ohne brechenden Mutanten (7 von 23):** `methode_nie_besteht`, `kosten_359_unabhaengig_vom_ausgang`, `verstaendigungsmangel_nie_besteht`, `gemeinsam_oder_gesondert`, `amtswegig_363_beispiele`, `amtswegig_unabhaengig_vom_verzicht`, `pflicht_ohne_voraussetzung_unerheblich`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (2):** `mitwirkungsfristEnde`, `amtswegigeBegutachtungNachVerzicht`: alle gültigen Mutanten dieser Definitionen sind gleichwertig (siehe Überlebende).
@@ -174,6 +181,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 357, 358, 359, 360, 361, 362, 363 ZPO, OGH RS0040677, RS0113643, RS0040597, RS0040588, RS0040632 | `anordnung_357_beispiele`, `mitteilung_357_beispiele`, `eid_358_beispiele`, `nachbringung_359_beispiele`, `frist_360_beispiele`, `neuerliche_362_beispiele`
 
 namespace AustrianLawLean.ZPO.Gutachtenserstattung357
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -220,9 +229,11 @@ def fristSetzungPflicht (schriftlicheBegutachtungAngeordnet fristGesetzt : Bool)
     AustrianLawLean.ZPO.Sachverstaendige351.gutachtensfristAngemessen fristTageNachUntersuchung kuerzereAusBesonderenGruendenMoeglichOderGeboten
   else .ausgeschlossen
 
-/-- Das Ende der Frist von 14 Tagen ab Zustellung des Auftrags: gesetzliche Tagesfrist, die nach § 126 Abs 2 auf den nächsten Werktag rückt (`Bevollmaechtigte34.tagesfristEnde`). -/
+/-- Das Ende der Frist von 14 Tagen ab Zustellung des Auftrags: gesetzliche Tagesfrist, die nach § 126 Abs 2 auf den nächsten Werktag rückt (`Bevollmaechtigte34.tagesfristEnde`).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1 -/
 def mitteilungsfristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) : Tag :=
-  tagesfristEnde k zustellungDesAuftrags 14
+  letzterTag (fun a => tagesfristEnde k a 14) zustellungDesAuftrags
 
 /-- Hat der Sachverständige die Unmöglichkeit der Fristeinhaltung rechtzeitig mitgeteilt und angegeben, ob und innerhalb welcher Frist ihm die Erstattung möglich ist? Pflicht erfüllt (`besteht`), wenn die Mitteilung binnen 14 Tagen ab Zustellung (bis zum Ende nach § 126 Abs 2) einlangt und die Angabe enthält; sonst verfehlt (`ausgeschlossen`). Ist die Einhaltung der Frist möglich, regelt Satz 3 nichts (`nichtGeregelt`).
     * @key p357/abs1/satz3 -/
@@ -325,9 +336,10 @@ def fehlendeMitwirkungAngezeigt (benoetigtMitwirkung : Bool) (nichtUnverzueglich
     * @key p359/abs2/satz2 -/
 def auftragAnParteienAbgesondertAnfechtbar : Ausgang := .ausgeschlossen
 
-/-- Das Ende der Frist, die das Gericht den Parteien für das Erforderliche setzt: eine gerichtliche Tagesfrist ab Zustellung, die nach § 126 Abs 2 auf den nächsten Werktag rückt (wie `Prozessfaehigkeitsmangel.gerichtlicheFristEnde`; Annahmen). -/
+/-- Das Ende der Frist, die das Gericht den Parteien für das Erforderliche setzt: eine gerichtliche Tagesfrist ab Zustellung, die nach § 126 Abs 2 auf den nächsten Werktag rückt (wie `Prozessfaehigkeitsmangel.gerichtlicheFristEnde`; Annahmen). War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1 -/
 def mitwirkungsfristEnde (k : Fristkalender) (zustellungDesAuftrags : Tag) (tage : Nat) : Tag :=
-  tagesfristEnde k zustellungDesAuftrags tage
+  letzterTag (fun a => tagesfristEnde k a tage) zustellungDesAuftrags
 
 /-- Das Ende der dem Sachverständigen gesetzten Frist, wenn der Zeitraum der Mitwirkung nicht einzurechnen ist: Die Frist endet um die Länge des Zeitraums später. Das neue Ende rechnet über den Baustein der Tagesfristen (`Bevollmaechtigte34.tagesfristEndeOffen`); ob die Verlängerung wie eine gerichtliche Frist nach § 126 Abs 2 auf den nächsten Werktag rückt, sagt der Text nicht, daher ist das Ende ein bestimmter Tag, wenn beide Lesarten übereinstimmen, sonst `offen` zwischen dem rechnerischen und dem verschobenen Ende (Annahmen).
     * @key p359/abs2/satz3 -/
@@ -703,5 +715,16 @@ theorem pflicht_baustein_beispiele :
     pflichtWennVoraussetzung .nein false = .nichtGeregelt ∧
     pflichtWennVoraussetzung .offen true = .offen ∧
     pflichtWennVoraussetzung .offen false = .offen := by decide
+
+/-- **Frühjahr 2020:** Auftrag an die sachverständige Person am 16. 3. zugestellt: die 14 Tage enden am 15. 5., nicht am 30. 3. -/
+theorem mitteilungsfrist357_fruehjahr2020 :
+    mitteilungsfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    unmoeglichkeitMitgeteilt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) true true = .besteht ∧
+    unmoeglichkeitMitgeteilt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 16) true true = .ausgeschlossen := by decide +kernel
+
+/-- Die Mitteilung samt Angaben ist genau dann rechtzeitig, wenn sie nicht nach dem Fristende einlangt. -/
+theorem unmoeglichkeitMitgeteilt_iff_fristende (k : Fristkalender) (z t : Tag) :
+    unmoeglichkeitMitgeteilt k z t true true = .besteht ↔ t ≤ mitteilungsfristEnde k z := by
+  by_cases h : t ≤ mitteilungsfristEnde k z <;> simp [unmoeglichkeitMitgeteilt, h]
 
 end AustrianLawLean.ZPO.Gutachtenserstattung357

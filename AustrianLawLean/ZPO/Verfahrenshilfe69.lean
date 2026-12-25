@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Erschleichen der Verfahrenshilfe, Einhebung beim Gegner und Verfahren (§§ 69, 70, 72 ZPO)
@@ -80,6 +81,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 69, 70, 72 ZPO (Erschleichen, Einhebung beim Gegner, Verfahren) | `revisor_wochenende`, `rekursbeantwortung_verschoben`
 
 namespace AustrianLawLean.ZPO.Verfahrenshilfe69
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -181,8 +184,10 @@ def rekursZuzustellen (empfaenger : Rolle) (klageDemGegnerZugestellt : Bool) : A
 
 /-- **§ 72 Abs 2a Satz 2:** Die Beteiligten können binnen 14 Tagen ab Zustellung des Rekurses eine Rekursbeantwortung einbringen: das Ende der
 Frist (§ 125 Abs 1, § 126 Abs 2).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
 @key p72/abs2a/satz2 -/
-def rekursbeantwortungEnde (k : Fristkalender) (zustellung : Tag) : Tag := tagesfristEnde k zustellung 14
+def rekursbeantwortungEnde (k : Fristkalender) (zustellung : Tag) : Tag := letzterTag (fun a => tagesfristEnde k a 14) zustellung
 
 /-- Ob die Rekursbeantwortung am Tag `tag` rechtzeitig ist. -/
 def rekursbeantwortungRechtzeitig (k : Fristkalender) (zustellung tag : Tag) : Bool := decide (tag ≤ rekursbeantwortungEnde k zustellung)

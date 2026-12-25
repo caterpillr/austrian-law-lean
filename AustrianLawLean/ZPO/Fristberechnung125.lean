@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
@@ -87,6 +88,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende kalender2026)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag beginnNach)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 125: Berechnung der Fristen -/
@@ -326,11 +328,14 @@ theorem hemmungsende_nie_frueher (b e : Tag) : e ≤ hemmungsende b e := by
   exact h _ e
 
 /-- Das Ende einer Notfrist in einem Rechtsmittelverfahren, die am Tag `b` begonnen hat und `tage` Tage dauert, mit Hemmung (§ 222 Abs 1) und
-    Verschiebung nach § 126 Abs 2 (`Regel.zpo126`, RS0036589).
+    Verschiebung nach § 126 Abs 2 (`Regel.zpo126`, RS0036589). Eine Frist, die im Frühjahr 2020 unterbrochen war, läuft ab 1. Mai 2020 neu
+    (§ 1 Abs 1 1. COVID-19-JuBG, `Grundlagen.GerichtsfristFruehjahr2020`).
     * @key p222/abs1/satz2
-    * @key p126/abs2 -/
+    * @key p126/abs2
+    * @key 20011087/p1/abs1 -/
 def notfristEnde (k : Fristkalender) (b tage : Tag) : Ende :=
-  Regel.zpo126.ende k (hemmungsende b (b + tage))
+  let a := beginnNach b (Regel.zpo126.verschiebe k false (hemmungsende b (b + tage)))
+  Regel.zpo126.ende k (hemmungsende a (a + tage))
 
 /-- Das Rechtsmittelverfahren, in dem die Notfrist läuft (Abs 1 Satz 1). -/
 inductive Rechtsmittelverfahren where
@@ -403,7 +408,9 @@ theorem hemmung222_versaeumnisurteil :
   decide
 
 /-- Das Ende einer Notfrist unter Beachtung der Ausnahmen des Abs 2: Wird sie nach `hemmung222` gehemmt (`besteht`), gilt `notfristEnde`; sonst
-    (ausgeschlossen oder nicht geregelt) bleibt das rechnerische Ende, das nach § 126 Abs 2 verschoben wird.
+    (ausgeschlossen oder nicht geregelt) bleibt das rechnerische Ende, das nach § 126 Abs 2 verschoben wird. Fristen, die im Frühjahr 2020
+    unterbrochen waren, laufen ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG).
+    * @key 20011087/p1/abs1
     * @key p222/abs1/satz2
     * @key p222/abs2/satz1
     * @key p222/abs2/satz2 -/
@@ -411,7 +418,7 @@ def notfristEndeImVerfahren (k : Fristkalender) (v : Rechtsmittelverfahren) (art
     (gegenVersaeumnisOderAnerkenntnisurteil : Bool) (b tage : Tag) : Ende :=
   match hemmung222 v art gegenVersaeumnisOderAnerkenntnisurteil true with
   | .besteht => notfristEnde k b tage
-  | _ => Regel.zpo126.ende k (b + tage)
+  | _ => Regel.zpo126.ende k (beginnNach b (tagesfristEnde k b tage) + tage)
 
 /-- Berufung gegen ein Versäumungsurteil: keine Hemmung (Zustellung 1. Juli 2026, Ende 29. Juli 2026, ein Mittwoch); gegen ein anderes
     Urteil: Hemmung bis 1. September 2026. -/
@@ -439,15 +446,18 @@ def Notfristlage.gewoehnlich : Notfristlage := ⟨.sonstige, false⟩
 
 /-- Der letzte Tag einer Notfrist von `tage` Tagen ab dem Beginntag `b` im Verfahren `v` unter Beachtung der Hemmung nach § 222 (Abs 1 und Abs 2):
     wird sie gehemmt (`hemmung222` ist `besteht`), gilt das Ende nach der Verlängerung (`hemmungsende`), verschoben nach § 126 Abs 2; sonst das
-    rechnerische Ende, verschoben nach § 126 Abs 2 (`tagesfristEnde`). Der Wert ist ein Tag, weil `Regel.zpo126` nie ein offenes Ende liefert.
+    rechnerische Ende, verschoben nach § 126 Abs 2 (`tagesfristEnde`). War die Frist im Frühjahr 2020 unterbrochen, rechnet sie ab 1. Mai 2020 neu
+    (§ 1 Abs 1 1. COVID-19-JuBG, `letzterTag`). Der Wert ist ein Tag, weil `Regel.zpo126` nie ein offenes Ende liefert.
+    * @key 20011087/p1/abs1
     * @key p222/abs1/satz2
     * @key p222/abs2/satz1
     * @key p222/abs2/satz2
     * @key p126/abs2 -/
 def notfristEndeTag (k : Fristkalender) (v : Rechtsmittelverfahren) (l : Notfristlage) (b tage : Tag) : Tag :=
-  match hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true with
-  | .besteht => Regel.zpo126.verschiebe k false (hemmungsende b (b + tage))
-  | _ => tagesfristEnde k b tage
+  letzterTag (fun a =>
+    match hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true with
+    | .besteht => Regel.zpo126.verschiebe k false (hemmungsende a (a + tage))
+    | _ => tagesfristEnde k a tage) b
 
 /-- `notfristEndeTag` ist das Ende von `notfristEndeImVerfahren`. -/
 theorem notfristEndeTag_wie_im_verfahren (k : Fristkalender) (v : Rechtsmittelverfahren) (l : Notfristlage) (b tage : Tag) :
@@ -456,12 +466,14 @@ theorem notfristEndeTag_wie_im_verfahren (k : Fristkalender) (v : Rechtsmittelve
     have := Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k t 0
     simpa [tagesfristEnde] using this
   unfold notfristEndeImVerfahren notfristEndeTag notfristEnde
-  cases hh : hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true <;> simp [h, tagesfristEnde]
+  cases hh : hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true <;>
+    simp only [letzterTag, beginnNach] <;> split <;> simp [h, tagesfristEnde]
 
-/-- Ohne Hemmung (Ausnahme des Abs 2, anderes Verfahren oder keine Notfrist) ist das Ende das der Tagesfrist (`tagesfristEnde`). -/
+/-- Ohne Hemmung (Ausnahme des Abs 2, anderes Verfahren oder keine Notfrist) ist das Ende das der Tagesfrist (`tagesfristEnde`), mit dem Neubeginn
+    nach § 1 1. COVID-19-JuBG (`letzterTag`). -/
 theorem notfristEndeTag_ohne_hemmung (k : Fristkalender) (v : Rechtsmittelverfahren) (l : Notfristlage) (b tage : Tag)
     (h : hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true ≠ .besteht) :
-    notfristEndeTag k v l b tage = tagesfristEnde k b tage := by
+    notfristEndeTag k v l b tage = letzterTag (fun a => tagesfristEnde k a tage) b := by
   unfold notfristEndeTag
   cases hh : hemmung222 v l.art l.gegenVersaeumnisOderAnerkenntnisurteil true <;> simp_all
 
@@ -496,5 +508,17 @@ theorem erstreckung222_beispiele :
     erstreckungsgrund222 true true 3 .offen = .offen ∧
     erstreckungsgrund222 true true 3 .nein = .nichtGeregelt := by
   decide
+
+/-- **Frühjahr 2020 (§ 1 Abs 1 1. COVID-19-JuBG), Notfrist ohne Hemmung:** 14 Tage ab 6. 3.: 20. 3. (abgelaufen); ab 7. 3. und ab 30. 4.: 15. 5.; vier Wochen ab 1. 3.: 29. 5. (OGH 10 ObS 45/20w rechnet so bei der Revisionsbeantwortung). -/
+theorem notfrist_fruehjahr2020_beispiele :
+    notfristEndeTag (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung (AustrianLawLean.AVG.Fristen.tagNr 2020 3 6) 14 = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    notfristEndeTag (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung (AustrianLawLean.AVG.Fristen.tagNr 2020 3 7) 14 = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    notfristEndeTag (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) 14 = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    notfristEndeTag (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung (AustrianLawLean.AVG.Fristen.tagNr 2020 3 1) 28 = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) := by decide +kernel
+
+/-- **Frühjahr 2020, Hemmung nach § 222 ZPO im Rechtsmittelverfahren:** 80 Tage ab 20. 12. 2019 enden rechnerisch am 9. 3., mit der Winterhemmung am 23. 3., also noch offen: Die Frist läuft ab 1. 5. neu, bis 20. 7., und wird im Sommer noch einmal gehemmt. -/
+theorem notfristEnde_hemmung_fruehjahr2020 :
+    (notfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2019 12 20) 80).frueh = (AustrianLawLean.AVG.Fristen.tagNr 2020 8 24) ∧
+    (notfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2019 12 20) 66).frueh = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) := by decide +kernel
 
 end AustrianLawLean.ZPO.Fristberechnung125

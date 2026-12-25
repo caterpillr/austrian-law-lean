@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Klagebeantwortung239
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Europäisches Mahnverfahren (§ 252 ZPO)
@@ -76,6 +77,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.EuropaeischesMahnverfahren252
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -115,9 +118,11 @@ def antragWieKlage (antragAufEuropaeischenZahlungsbefehl : Bool) : Ausgang :=
 def namhaftmachungsfristTage : Nat := 30
 
 /-- Das Ende der Frist zur Namhaftmachung: der Tag der Zustellung der Aufforderung zählt nicht mit, fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet die Frist am nächsten anderen Tag (`tagesfristEnde`).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p252/abs3/satz1 -/
 def namhaftmachungsfristEnde (k : Fristkalender) (zustellungAufforderung : Tag) : Tag :=
-  tagesfristEnde k zustellungAufforderung namhaftmachungsfristTage
+  letzterTag (fun a => tagesfristEnde k a namhaftmachungsfristTage) zustellungAufforderung
 
 /-- Ist die Namhaftmachung rechtzeitig? Bis zum Ende der Frist (`namhaftmachungsfristEnde`), einschließlich dieses Tages.
     * @key p252/abs3/satz2 -/

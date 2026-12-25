@@ -2,6 +2,7 @@ import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Klagebeantwortung239
 import AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
 import AustrianLawLean.ZPO.Klagsruecknahme237
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Versäumungsurteil, Widerspruch und Säumnisfolgen (§§ 396, 397, 397a, 398, 399, 400 ZPO)
@@ -166,6 +167,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 396, 397, 397a, 398, 399, 400 ZPO, OGH RS0037755, RS0037860, RS0036666, RS0040927, RS0040948, RS0123260, RS0125462, RS0130319, RS0040874, RS0040957, RS0126664, RS0040081 | `ohne_antrag_nichtGeregelt`, `prozesseinrede_schliesst_aus`, `keine_saeumnis_nichtGeregelt`, `erledigung_monoton_saeumnis`, `erledigung_monoton_schluessigkeit`, `erledigung_monoton_widerlegung`, `erledigung_beispiele`, `voreinstellung_offen`, `saeumnis_beispiele`, `eintritt_unabhaengig_vom_antragserfordernis`, `zustaendigkeit_beispiele`, `entscheidungsfrist_beispiele`, `widerspruchsfrist_beispiele`, `widerspruch_gegen_klagebeantwortung`, `aufhebung_beispiele`, `widerspruch_inhalt_und_form_beispiele`, `widerspruchskosten_summe`, `ruecknahme_beispiele`, `neues_vorbringen_beispiele`, `lesarten_398_verschieden`, `nach_einlassung_kein_versaeumungsurteil`, `einlassung_schliesst_abs2_aus`, `gleichstellung_beispiele`
 
 namespace AustrianLawLean.ZPO.Versaeumungsurteil396
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -365,8 +368,10 @@ def weiteresAnbringenImWiderspruch : Ausgang := .besteht
 
 /-- **§ 397a Abs 2:** Die Widerspruchsfrist beträgt vierzehn Tage ab dem Tag nach der Zustellung der schriftlichen Ausfertigung (der Zustellungstag zählt nicht mit, § 125 Abs 1); fällt das Ende auf
     einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste andere Tag der letzte (§ 126 Abs 2; Parteifrist, bis zu deren Ende etwas vorzunehmen ist: `tagesfristEnde`).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p397a/abs2 -/
-def widerspruchsfristEnde (k : Fristkalender) (zustellung : Tag) : Tag := tagesfristEnde k zustellung 14
+def widerspruchsfristEnde (k : Fristkalender) (zustellung : Tag) : Tag := letzterTag (fun a => tagesfristEnde k a 14) zustellung
 
 /-- **§ 397a Abs 2:** Die Widerspruchsfrist kann nicht verlängert werden (`ausgeschlossen`).
     * @key p397a/abs2 -/
