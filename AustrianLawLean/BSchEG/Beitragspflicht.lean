@@ -193,16 +193,16 @@ def Fall.inland (f : Fall) : Wertung :=
 /-- § 1 Abs 6 und 7 ab 30. 7. 2026: Ein Betrieb mit Gewerbeberechtigung Metalltechnik ist ausgenommen. Nennt Abs 7 seine Montage oder
     lässt er sie offen, bleibt die Beitragspflicht `offen` (**Lesart:** Ob Abs 7 nur die Montage oder den ganzen Betrieb zurückholt,
     sagt der Text nicht). Nur für die Betriebe des § 12 Abs 4 Satz 1. -/
-def Fall.ohneMetallausnahme (tag : Datum) (f : Fall) : Wertung :=
-  if tag.lt ⟨2026, 7, 30⟩ then .ja
+def Fall.ohneMetallausnahme (stichtag : Datum) (f : Fall) : Wertung :=
+  if stichtag.lt ⟨2026, 7, 30⟩ then .ja
   else match f.beschaeftigung, f.metalltechnik with
     | .betrieb _, some m => if Geltung.abs7 m == .nein then .nein else .offen
     | _, _ => .ja
 
 /-- § 12 Abs 4 und § 19 Abs 19 Satz 5: Ist der Beitrag zu leisten? `none` vor dem 1. 11. 2024. -/
-def beitragspflichtig (tag : Datum) (f : Fall) : Option Wertung :=
-  if tag.lt ⟨2024, 11, 1⟩ then none
-  else some (und (und (und f.beschaeftigung.erfasst (nicht f.ausgenommen)) (und f.inland f.buag)) (f.ohneMetallausnahme tag))
+def beitragspflichtig (stichtag : Datum) (f : Fall) : Option Wertung :=
+  if stichtag.lt ⟨2024, 11, 1⟩ then none
+  else some (und (und (und f.beschaeftigung.erfasst (nicht f.ausgenommen)) (und f.inland f.buag)) (f.ohneMetallausnahme stichtag))
 
 /-- Muster: Dachdeckerbetrieb, nicht ausgenommen, Baustelle im Inland, BUAG gilt. -/
 def musterFall : Fall :=
