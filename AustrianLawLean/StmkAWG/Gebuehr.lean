@@ -1,5 +1,5 @@
 import AustrianLawLean.StmkAWG.Anschluss
-import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -35,7 +35,7 @@ Das Kostendeckungsgebot in der Fassung mit der Grundgebühr und der variablen Ge
 * **Zwei Wochen Einspruch nur bis 2023 (`einspruch_entfallen`).**
 
 **Annahmen (Lesarten):** (0) Außerhalb des Abfuhrbereichs ohne beigestellten Behälter ist die Gebührenpflicht nach § 13 Abs 2 offen.
-(1) Der Einspruch folgt der Fristenrechnung des § 108 BAO (Gemeindeabgaben). (2) Ob eine vor 2024 zugestellte Zahlungsaufforderung nach dem 31. Dezember 2023 noch beeinsprucht werden konnte, ist nicht geregelt; das Modell rechnet den Stichtag nach der Zustellung.
+(1) Der Einspruch folgt der Fristenrechnung des § 108 BAO (Gemeindeabgaben). (3) `gebuehrPflicht` setzt voraus, dass die Gemeinde die Gebühr in ihrer Abfuhrordnung festgesetzt hat; § 13 Abs 1 ermächtigt sie dazu nur. (2) Ob eine vor 2024 zugestellte Zahlungsaufforderung nach dem 31. Dezember 2023 noch beeinsprucht werden konnte, ist nicht geregelt; ein solcher Einspruch innerhalb der zwei Wochen ist daher `offen`.
 
 ## Nicht modelliert
 
@@ -48,6 +48,7 @@ namespace AustrianLawLean.StmkAWG.Gebuehr
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel)
 
 /-- § 13 Abs 5: Die Grenze mit Grundgebühr und variabler Gebühr gilt ab dem 1. Jänner 2017. -/
 def grenzeGilt (stichtag : Datum) : Bool :=
@@ -57,7 +58,7 @@ def grenzeGilt (stichtag : Datum) : Bool :=
 def ertragZulaessig (stichtag : Datum) (ertragCent erfordernisCent : Nat) : Option Bool :=
   if grenzeGilt stichtag then some (decide (ertragCent ≤ 2 * erfordernisCent)) else none
 
-/-- § 13 Abs 2 und 3: Gebührenpflicht am `tag`: `nein` ohne Anschlusspflicht (VwGH Ra 2021/13/0116), `ja` mit Anschlusspflicht ab der Beistellung der
+/-- § 13 Abs 2 und 3: Gebührenpflicht am `tag`, wenn die Gemeinde die Gebühr festgesetzt hat: `nein` ohne Anschlusspflicht (VwGH Ra 2021/13/0116), `ja` mit Anschlusspflicht ab der Beistellung der
     Behälter; anschlusspflichtig ohne beigestellten Behälter (außerhalb des Abfuhrbereichs) ist offen, weil Abs 2 nur an die Beistellung knüpft.
     `none` vor dem 1. November 2004. -/
 def gebuehrPflicht (tag : Datum) (l : Anschluss.Liegenschaft) : Option Wertung :=
@@ -72,14 +73,21 @@ inductive Einspruch where
   | verspaetet
   /-- Seit 1. Jänner 2024 sieht § 13 Abs 6 keinen Einspruch gegen eine Zahlungsaufforderung vor. -/
   | entfallen
+  /-- Einspruch ab 2024 gegen eine vorher zugestellte Aufforderung, innerhalb der zwei Wochen: der Text regelt das nicht. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 6 in der Fassung 2017 bis 2023: Einspruch binnen zwei Wochen nach Zustellung (§ 108 BAO); `tag`: Aufgabe des Einspruchs. `none` vor 2017. -/
-def einspruch (k : AustrianLawLean.AVG.Fristen.Kalender) (zustellung tag : Datum) : Option Einspruch :=
+/-- § 13 Abs 6 in der Fassung 2017 bis 2023: Einspruch binnen zwei Wochen nach Zustellung (Verschiebung wie § 108 Abs 3 BAO, derselbe Kreis freier
+    Tage wie § 33 Abs 2 AVG); `tag`: Aufgabe des Einspruchs. `k` muss die Feiertage der betroffenen Jahre kennen (`Fristende.argKalender`).
+    `none` vor 2017 und für einen Tag vor der Zustellung. -/
+def einspruch (k : Fristkalender) (zustellung tag : Datum) : Option Einspruch :=
   if Datum.le ⟨2024, 1, 1⟩ zustellung then some .entfallen
   else if !grenzeGilt zustellung then none
   else if Datum.lt tag zustellung then none
-  else some (if tag.toTag ≤ BAO.Fristen.fristEnde k (.wochen 2) zustellung then .rechtzeitig else .verspaetet)
+  else some (match (Regel.avg33.ende k (zustellung.toTag + 14)).rechtzeitig tag.toTag with
+    | .ja => if Datum.le ⟨2024, 1, 1⟩ tag then .offen else .rechtzeitig
+    | .nein => .verspaetet
+    | .offen => .offen)
 
 /-! ## Sätze -/
 
@@ -110,12 +118,15 @@ theorem gebuehr_beispiele :
       gebuehrPflicht ⟨2025, 12, 31⟩ ⟨false, none, some ⟨2026, 1, 1⟩, true, false, false⟩ = some .nein := by
   decide
 
-/-- Zustellung am 1. März 2023: Ende am Mittwoch, dem 15. März; ab 2024 gibt es keinen Einspruch. -/
+/-- Zustellung am 1. März 2023: Ende am Mittwoch, dem 15. März; 12. Oktober 2023: der 26. ist Nationalfeiertag, Ende am 27.; ab 2024 gibt es
+    keinen Einspruch. -/
 theorem einspruch_entfallen :
-    einspruch AustrianLawLean.AVG.Fristen.kalender2026 ⟨2023, 3, 1⟩ ⟨2023, 3, 15⟩ = some .rechtzeitig ∧
-      einspruch AustrianLawLean.AVG.Fristen.kalender2026 ⟨2023, 3, 1⟩ ⟨2023, 3, 16⟩ = some .verspaetet ∧
-      einspruch AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 1, 1⟩ ⟨2024, 1, 2⟩ = some .entfallen ∧
-      einspruch AustrianLawLean.AVG.Fristen.kalender2026 ⟨2016, 12, 1⟩ ⟨2016, 12, 2⟩ = none := by
+    einspruch Grundlagen.Fristende.argKalender ⟨2023, 3, 1⟩ ⟨2023, 3, 15⟩ = some .rechtzeitig ∧
+      einspruch Grundlagen.Fristende.argKalender ⟨2023, 3, 1⟩ ⟨2023, 3, 16⟩ = some .verspaetet ∧
+      einspruch Grundlagen.Fristende.argKalender ⟨2023, 10, 12⟩ ⟨2023, 10, 27⟩ = some .rechtzeitig ∧
+      einspruch Grundlagen.Fristende.argKalender ⟨2023, 12, 27⟩ ⟨2024, 1, 3⟩ = some .offen ∧
+      einspruch Grundlagen.Fristende.argKalender ⟨2024, 1, 1⟩ ⟨2024, 1, 2⟩ = some .entfallen ∧
+      einspruch Grundlagen.Fristende.argKalender ⟨2016, 12, 1⟩ ⟨2016, 12, 2⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.StmkAWG.Gebuehr

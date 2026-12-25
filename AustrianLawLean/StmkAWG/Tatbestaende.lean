@@ -26,7 +26,7 @@ Am 25. Dezember 2026 nicht gesondert gesucht; die Suche zu § 18 vom 24. Dezembe
 
 * **Ein nicht bezahlter Gebührenbescheid ist kein Delikt nach Z 7 (`gebuehrenbescheid_nicht_strafbar`).**
 * **Wertgegenstände im Abfall wechseln den Eigentümer nicht (`wertsache_bleibt`).**
-* **Haftung des Vorbesitzers nur bei Vorsatz und grober Fahrlässigkeit (`haftung_nur_grob`).**
+* **Haftung des Vorbesitzers bei Vorsatz und grober Fahrlässigkeit (`haftung_grob`):** § 12 Abs 4 nennt nur diese beiden Verschuldensformen.
 
 ## Nicht modelliert
 
@@ -71,6 +71,7 @@ inductive Erwerber where
 inductive Stand where
   | noch
   | verladen
+  /-- an eine genehmigte Anlage übergeben. -/
   | anAnlageUebergeben
   deriving DecidableEq, Repr
 
@@ -83,7 +84,8 @@ def eigentumsUebergang (tag : Datum) (s : Stand) (wertgegenstand : Bool) : Optio
     | .verladen => .verband
     | .anAnlageUebergeben => .anlagenbetreiber)
 
-/-- § 12 Abs 4: Haftet der bisherige Eigentümer nach dem Übergang für Schäden aus dem eingebrachten Abfall? -/
+/-- § 12 Abs 4: Haftet der bisherige Eigentümer nach dem Übergang nach diesem Gesetz für Schäden aus dem eingebrachten Abfall? (Lesart: Abs 4 regelt die
+    Haftung abschließend; andere Anspruchsgrundlagen sind nicht gerechnet.) -/
 def vorbesitzerHaftet (vorsatz grobeFahrlaessigkeit : Bool) : Bool :=
   vorsatz || grobeFahrlaessigkeit
 
@@ -114,7 +116,7 @@ theorem uebergang_beispiele :
       eigentumsUebergang ⟨2004, 10, 31⟩ .verladen false = none := by
   decide
 
-theorem haftung_nur_grob :
+theorem haftung_grob :
     vorbesitzerHaftet false false = false ∧ vorbesitzerHaftet true false = true ∧ vorbesitzerHaftet false true = true := by
   decide
 

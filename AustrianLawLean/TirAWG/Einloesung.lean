@@ -27,11 +27,11 @@ Die Bausperre nach § 6 rechnet das Modell für eine Auflegung ab dem 22. April 
 
 ## Befunde
 
-* **Am dritten Jahrestag ist der Anspruch noch nicht entstanden (`einloesung_ab_grenze`):** „nach dem Ablauf von drei Jahren“; der Jahrestag selbst ist als offen ausgewiesen.
+* **Die Einlösung braucht den Ablauf von drei Jahren (`einloesung_ab_grenze`):** „nach dem Ablauf von drei Jahren“; ob der Anspruch am dritten Jahrestag schon besteht, ist als offen ausgewiesen.
 * **Die Bausperre endet spätestens fünf Jahre nach Beginn der Auflegung (`bausperre_fuenf_jahre`), auch ohne Konzept.**
-* **Die Zustimmung wird fingiert (`zustimmung_fingiert`):** Ein Jahr ohne Vereinbarung genügt, ohne dass das Land etwas erklärt.
+* **Die Zustimmung wird fingiert (`zustimmung_fingiert`):** Nach einem wirksamen Antrag genügt ein Jahr ohne Vereinbarung, ohne dass das Land etwas erklärt.
 
-**Annahmen (Lesarten):** (1) Zeitablauf: Endet eine Frist, an der keine Handlung hängt, am Wochenende, bleibt der rechnerische Tag (keine Verschiebung). (2) Der Jahrestag nach § 6 Abs 4 und § 7 ist offen.
+**Annahmen (Lesarten):** (1) Zeitablauf: Endet eine Frist, an der keine Handlung hängt, am Wochenende, bleibt der rechnerische Tag (keine Verschiebung). (2) Der fünfte Jahrestag nach § 6 Abs 4 und der dritte nach § 7 Satz 1 sind offen; die Jahres- und die Sechsmonatsfrist nach § 7 Satz 3 und 4 gelten am gleich bezeichneten Tag noch als laufend.
 
 ## Nicht modelliert
 
@@ -58,7 +58,8 @@ def stellungnahmeFristGenuegt (aenderung : Bool) (eingeraeumtTage : Nat) : Bool 
 /-! ## Bausperre (§ 6 Abs 4) -/
 
 /-- § 6 Abs 4: Steht die Bausperre am `tag` einer Baubewilligung für ein widersprechendes Bauvorhaben entgegen? `auflegung`: Beginn der Auflegung,
-    `inkraft`: Inkrafttreten des Konzepts (wenn bereits). `ja` bis vor dem früheren Ende, am fünften Jahrestag offen. `none` vor dem 22. April 2023. -/
+    `inkraft`: Inkrafttreten des Konzepts (wenn bereits). Vorausgesetzt ist, dass der Entwurf Festlegungen nach § 5 Abs 4 lit b enthält, das
+    Grundstück für die Anlage vorgesehen ist und das Vorhaben ihr widerspricht. `ja` bis vor dem früheren Ende, am fünften Jahrestag offen. `none` vor dem 22. April 2023. -/
 def bausperre (auflegung tag : Datum) (inkraft : Option Datum) : Option Wertung :=
   if !Datum.le ⟨2023, 4, 22⟩ auflegung then none
   else
@@ -68,9 +69,10 @@ def bausperre (auflegung tag : Datum) (inkraft : Option Datum) : Option Wertung 
       else if tag == auflegung.plusJahre 5 then .offen
       else .nein)
 
-/-- § 6 Abs 6: Darf eine Anlage auf den ausgewiesenen Grundflächen errichtet werden? (`steht entgegen`: Wertung.) -/
-def anlageZulaessig (aufAusgewiesenerFlaeche : Bool) (stehtDemZweckEntgegen : Wertung) : Wertung :=
-  if aufAusgewiesenerFlaeche then stehtDemZweckEntgegen.nicht else .ja
+/-- § 6 Abs 6: Darf eine Anlage auf den ausgewiesenen Grundflächen errichtet werden? (`steht entgegen`: Wertung.) Zu anderen Flächen sagt Abs 6
+    nichts: `none`. -/
+def anlageZulaessig (aufAusgewiesenerFlaeche : Bool) (stehtDemZweckEntgegen : Wertung) : Option Wertung :=
+  if aufAusgewiesenerFlaeche then some stehtDemZweckEntgegen.nicht else none
 
 /-! ## Einlösung (§ 7) -/
 
@@ -87,17 +89,21 @@ def einloesungAnspruch (inkraft antrag : Datum) (schriftlich standortAusgewiesen
     else if antrag == inkraft.plusJahre 3 then .offen
     else .nein)
 
-/-- § 7 Satz 3: Gilt die Zustimmung des Landes am `tag` als gegeben? Nach einem Jahr ab Einbringung ohne Vereinbarung über Einlösung oder
-    Ersatzgrundstücke. `none` vor dem 1. Jänner 2014. -/
-def zustimmungGilt (einbringung tag : Datum) (vereinbart : Bool) : Option Bool :=
-  if !fassungGilt einbringung then none
-  else some (!vereinbart && Datum.lt (einbringung.plusJahre 1) tag)
+/-- § 7 Satz 3: Gilt die Zustimmung des Landes am `tag` als gegeben? Ein Jahr nach Einbringung eines wirksamen Antrags (`einloesungAnspruch`) ohne
+    Vereinbarung über Einlösung oder Ersatzgrundstücke; `vereinbart`: eine solche Vereinbarung kam innerhalb des Jahres zustande. Offen, wo der
+    Antrag am dritten Jahrestag eingebracht wurde. `none` vor dem 1. Jänner 2014. -/
+def zustimmungGilt (inkraft einbringung tag : Datum) (schriftlich standortAusgewiesen vereinbart : Bool) : Option Wertung :=
+  (einloesungAnspruch inkraft einbringung schriftlich standortAusgewiesen).map fun a =>
+    if vereinbart || !Datum.lt (einbringung.plusJahre 1) tag then .nein else a
 
-/-- § 7 Satz 4: Ab wann kann jede Seite die Festsetzung der Vergütung beantragen? Sechs Monate nach dem Eintritt der Zustimmung ohne Einigung über die
-    Vergütung. -/
-def verguetungsAntrag (einbringung tag : Datum) (vereinbart einigungUeberVerguetung : Bool) : Option Bool :=
-  if !fassungGilt einbringung then none
-  else some (!vereinbart && !einigungUeberVerguetung && Datum.lt ((einbringung.plusJahre 1).plusMonate 6) tag)
+/-- § 7 Satz 4: Kann eine Seite am `tag` die Festsetzung der Vergütung beantragen? Sechs Monate nach dem Eintritt der Zustimmung ohne Einigung über
+    die Vergütung. Ist die Einlösung selbst vereinbart, die Vergütung aber nicht, regelt § 7 das nicht ausdrücklich (offen). -/
+def verguetungsAntrag (inkraft einbringung tag : Datum) (schriftlich standortAusgewiesen vereinbart einigungUeberVerguetung : Bool) :
+    Option Wertung :=
+  (einloesungAnspruch inkraft einbringung schriftlich standortAusgewiesen).map fun a =>
+    if einigungUeberVerguetung || !Datum.lt ((einbringung.plusJahre 1).plusMonate 6) tag then .nein
+    else if vereinbart then .offen
+    else a
 
 /-! ## Sätze -/
 
@@ -126,8 +132,8 @@ theorem bausperre_inkraft :
   decide
 
 theorem anlage_beispiele :
-    anlageZulaessig true .ja = .nein ∧ anlageZulaessig true .nein = .ja ∧ anlageZulaessig true .offen = .offen ∧
-      anlageZulaessig false .ja = .ja := by
+    anlageZulaessig true .ja = some .nein ∧ anlageZulaessig true .nein = some .ja ∧ anlageZulaessig true .offen = some .offen ∧
+      anlageZulaessig false .ja = none := by
   decide
 
 theorem einloesung_ab_grenze :
@@ -140,36 +146,49 @@ theorem einloesung_ab_grenze :
   decide
 
 theorem zustimmung_fingiert :
-    zustimmungGilt ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ false = some false ∧ zustimmungGilt ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ false = some true ∧
-      zustimmungGilt ⟨2025, 3, 1⟩ ⟨2027, 1, 1⟩ true = some false := by
+    zustimmungGilt ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ true true false = some .nein ∧
+      zustimmungGilt ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ true true false = some .ja ∧
+      zustimmungGilt ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2027, 1, 1⟩ true true true = some .nein ∧
+      zustimmungGilt ⟨2023, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2027, 1, 1⟩ true true false = some .nein ∧
+      zustimmungGilt ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2027, 1, 1⟩ false true false = some .nein ∧
+      zustimmungGilt ⟨2022, 3, 1⟩ ⟨2025, 3, 1⟩ ⟨2027, 1, 1⟩ true true false = some .offen := by
   decide
 
 theorem verguetung_grenze :
-    verguetungsAntrag ⟨2025, 3, 1⟩ ⟨2026, 9, 1⟩ false false = some false ∧
-      verguetungsAntrag ⟨2025, 3, 1⟩ ⟨2026, 9, 2⟩ false false = some true ∧
-      verguetungsAntrag ⟨2025, 3, 1⟩ ⟨2027, 1, 1⟩ false true = some false := by
+    verguetungsAntrag ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2026, 9, 1⟩ true true false false = some .nein ∧
+      verguetungsAntrag ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2026, 9, 2⟩ true true false false = some .ja ∧
+      verguetungsAntrag ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2027, 1, 1⟩ true true false true = some .nein ∧
+      verguetungsAntrag ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2027, 1, 1⟩ true true true false = some .offen := by
   decide
 
 /-- Wo die Vergütung beantragt werden kann, gilt die Zustimmung schon als gegeben. -/
-theorem verguetung_setzt_zustimmung (e t : Datum) (v g : Bool) (h : verguetungsAntrag e t v g = some true)
-    (hm : Datum.le (e.plusJahre 1) ((e.plusJahre 1).plusMonate 6) = true) : zustimmungGilt e t v = some true := by
+theorem verguetung_setzt_zustimmung (i e t : Datum) (s a v g : Bool) (h : verguetungsAntrag i e t s a v g = some .ja)
+    (hm : Datum.le (e.plusJahre 1) ((e.plusJahre 1).plusMonate 6) = true) : zustimmungGilt i e t s a v = some .ja := by
   unfold verguetungsAntrag at h
   unfold zustimmungGilt
-  split at h
-  · cases h
-  · rename_i hf
-    simp at h hf
-    have hlt : Datum.lt (e.plusJahre 1) t = true := by
-      have h2 := h.2
-      revert hm h2
-      generalize (e.plusJahre 1).plusMonate 6 = m
-      generalize e.plusJahre 1 = a
-      cases a; cases m; cases t
-      simp [Datum.le, Datum.lt]
-      omega
-    simp [hf, h.1.1, hlt]
+  cases hx : einloesungAnspruch i e s a with
+  | none => rw [hx] at h; simp at h
+  | some w =>
+    rw [hx] at h
+    simp only [Option.map_some, Option.some.injEq] at h ⊢
+    split at h
+    · cases h
+    · rename_i h1
+      split at h
+      · cases h
+      · rename_i hv
+        simp at h1
+        have hlt : Datum.lt (e.plusJahre 1) t = true := by
+          have h2 := h1.2
+          revert hm h2
+          generalize (e.plusJahre 1).plusMonate 6 = m
+          generalize e.plusJahre 1 = b
+          cases b; cases m; cases t
+          simp [Datum.le, Datum.lt]
+          omega
+        simp [hv, hlt, h]
 
-example : zustimmungGilt ⟨2025, 3, 1⟩ ⟨2026, 9, 2⟩ false = some true :=
-  verguetung_setzt_zustimmung _ _ false false (by decide) (by decide)
+example : zustimmungGilt ⟨2020, 1, 1⟩ ⟨2025, 3, 1⟩ ⟨2026, 9, 2⟩ true true false = some .ja :=
+  verguetung_setzt_zustimmung _ _ _ _ _ _ false (by decide) (by decide)
 
 end AustrianLawLean.TirAWG.Einloesung

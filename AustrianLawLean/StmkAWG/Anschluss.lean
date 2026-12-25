@@ -31,10 +31,10 @@ Abgefragt am 25. Dezember 2026: Norm ‚AWG Stmk 2004 §8‘ beim VwGH 6, beim L
 
 * **Ohne Verständigung entsteht die Pflicht trotzdem (`verstaendigung_unerheblich`):** Die Eingabe `verstaendigt` ändert das Ergebnis nie.
 * **Die Zurückstellung des Behälters beendet die Pflicht nicht (`rueckgabe_unerheblich`).**
-* **Am Monatsende endet die Antragsfrist am letzten Tag des Folgemonats und verschiebt sich dann auf den nächsten Werktag (`antrag_ende_februar`).**
+* **Fehlt im Folgemonat der gleich bezifferte Tag, endet die Antragsfrist an seinem letzten Tag und verschiebt sich dann auf den nächsten Werktag (`antrag_ende_februar`).**
 * **Ob die Verordnung nach § 6 Abs 4 am Jahrestag noch gilt, ist offen (`missstand_ende`):** „mit Ablauf eines Jahres vom Tag ihres Inkrafttretens an gerechnet“.
 
-**Annahmen (Lesarten):** (1) Die Antragsfrist ist eine verfahrensrechtliche Frist nach §§ 32 und 33 AVG (Monat endet am gleich bezifferten Tag, Verschiebung nach § 33 Abs 2 AVG). (2) Die Lage im oder außerhalb des Abfuhrbereichs steht fest (Eingabe).
+**Annahmen (Lesarten):** (1) Die Antragsfrist ist eine verfahrensrechtliche Frist nach §§ 32 und 33 AVG (Monat endet am gleich bezifferten Tag, Verschiebung nach § 33 Abs 2 AVG). (2) Die Lage im oder außerhalb des Abfuhrbereichs steht fest (Eingabe). (3) `anschlusspflichtBesteht` setzt voraus, dass keine Entbindung nach § 6 Abs 3 ausgesprochen ist.
 
 ## Nicht modelliert
 
@@ -158,7 +158,9 @@ theorem entbindung_beispiele :
   decide
 
 /-- Feststehend schlägt offen: Fehlt eine Voraussetzung aus den Tatsachen, ist die Entbindung ausgeschlossen, auch bei offenen Wertungen. -/
-theorem entbindung_ausgeschlossen (w v : Wertung) (k g : Bool) : entbindung true k g w v = .ausgeschlossen := rfl
+theorem entbindung_ausgeschlossen (h k g : Bool) (w v : Wertung) (hf : h = true ∨ k = false ∨ g = false) :
+    entbindung h k g w v = .ausgeschlossen := by
+  rcases hf with rfl | rfl | rfl <;> simp [entbindung]
 
 theorem missstand_ende :
     missstandLetzterTag ⟨2026, 3, 1⟩ false = some (.offen (Datum.toTag ⟨2027, 2, 28⟩) (Datum.toTag ⟨2027, 3, 1⟩)) ∧

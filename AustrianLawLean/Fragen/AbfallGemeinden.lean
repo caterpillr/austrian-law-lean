@@ -23,7 +23,7 @@ theorem frage_ooe_pappbecher :
       OoeAWG.Veranstaltung.getraenkGebindeZulaessig .nachwachsend false = false := by
   decide
 
-/-- **Frage:** Braucht ein Konzert mit 3 000 möglichen Besuchern und Getränkeausschank in einer Halle mit Betriebsanlagen-Abfallkonzept in Oberösterreich ein eigenes Abfallkonzept?
+/-- **Frage:** Braucht ein Konzert mit 3 000 möglichen Besuchern und Getränkeausschank in einer Halle in Oberösterreich, für die als Betriebsanlage ein Abfallwirtschaftskonzept zu erstellen ist, ein eigenes Abfallkonzept?
     **Antwort:** Nein: Findet die Veranstaltung in einer Anlage statt, für die nach § 10 AWG 2002 oder § 353 GewO 1994 ein Abfallwirtschaftskonzept zu erstellen ist, gilt die Konzeptpflicht nicht (§ 4a Abs 4 Satz 2). -/
 theorem frage_ooe_halle :
     OoeAWG.Veranstaltung.konzeptPflicht ⟨2026, 7, 4⟩ ⟨true, 3000, true⟩ = some .nein := by
@@ -36,8 +36,8 @@ theorem frage_ooe_abbruch :
       OoeAWG.Gemeinde.abbruchMeldepflichtig ⟨2021, 6, 1⟩ true 80000 = some true := by
   decide
 
-/-- **Frage:** Ein Steirer hat die Restmülltonne der Gemeinde zurückgeschickt, weil er seinen Müll selbst entsorgt. Ist er dadurch nicht mehr an die Abfuhr angeschlossen?
-    **Antwort:** Nein: Eine entstandene Anschlusspflicht erlischt nicht durch die eigenmächtige Zurückstellung des Behälters (LVwG Steiermark 61.37-1831/2023). -/
+/-- **Frage:** Ein Steirer hat die Restmülltonne der Gemeinde zurückgeschickt, weil er seinen Müll selbst entsorgt. Bleibt er trotzdem an die Abfuhr angeschlossen?
+    **Antwort:** Ja: Eine entstandene Anschlusspflicht erlischt nicht durch die eigenmächtige Zurückstellung des Behälters (LVwG Steiermark 61.37-1831/2023). -/
 theorem frage_stmk_tonne :
     StmkAWG.Anschluss.anschlusspflichtBesteht ⟨2026, 6, 1⟩ ⟨true, some ⟨2020, 1, 1⟩, none, true, false, true⟩ = some true := by
   decide
@@ -52,7 +52,7 @@ theorem frage_stmk_doppelt :
 /-- **Frage:** Kann man in der Steiermark 2026 gegen eine Zahlungsaufforderung für die Müllgebühr binnen zwei Wochen Einspruch erheben, wie es früher hieß?
     **Antwort:** Nein, diesen Einspruch enthält § 13 Abs 6 seit dem 1. Jänner 2024 nicht mehr. Welche anderen Rechtsmittel gegen die Vorschreibung offenstehen, prüft das Modell nicht. -/
 theorem frage_stmk_einspruch :
-    StmkAWG.Gebuehr.einspruch AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ = some .entfallen := by
+    StmkAWG.Gebuehr.einspruch Grundlagen.Fristende.argKalender ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ = some .entfallen := by
   decide +kernel
 
 /-- **Frage:** Ist es in der Steiermark eine Verwaltungsübertretung nach dem Abfallwirtschaftsgesetz, einen Gebührenbescheid für die Müllabfuhr nicht zu bezahlen?
@@ -61,16 +61,16 @@ theorem frage_stmk_gebuehrenbescheid :
     StmkAWG.Tatbestaende.strafbar ⟨2026, 6, 1⟩ (.bescheidNichtErfuellt true) false = .nichtErfasst := by
   decide
 
-/-- **Frage:** In Tirol liegt ein Grundstück seit dem Vorjahr im Entwurf eines Abfallwirtschaftskonzepts als Standort, der Entwurf wurde am 1. Mai 2024 aufgelegt, das Konzept ist nie erlassen worden. Kann die Baubewilligung für ein widersprechendes Gebäude noch 2030 verweigert werden, weil die Bausperre fortbesteht?
+/-- **Frage:** In Tirol liegt ein Grundstück im Entwurf eines Abfallwirtschaftskonzepts als Standort, der Entwurf wurde am 1. Mai 2024 aufgelegt, das Konzept ist nie erlassen worden. Kann die Baubewilligung für ein widersprechendes Gebäude noch 2030 verweigert werden, weil die Bausperre fortbesteht?
     **Antwort:** Nein: Die Bausperre tritt jedenfalls fünf Jahre nach Beginn der Auflegung außer Kraft (§ 6 Abs 4). Andere Gründe gegen die Bewilligung sind nicht geprüft. -/
 theorem frage_tir_bausperre :
     TirAWG.Einloesung.bausperre ⟨2024, 5, 1⟩ ⟨2030, 1, 1⟩ none = some .nein := by
   decide
 
-/-- **Frage:** Eine Tirolerin beantragt 2026 die Einlösung ihres als Standort ausgewiesenen Grundstücks; bis ein Jahr danach gibt es keine Vereinbarung. Muss das Land noch zustimmen?
+/-- **Frage:** Eine Tirolerin beantragt 2026, mehr als drei Jahre nach Inkrafttreten des Abfallwirtschaftskonzepts, schriftlich die Einlösung ihres darin als Standort ausgewiesenen Grundstücks; bis ein Jahr danach gibt es keine Vereinbarung. Muss das Land noch zustimmen?
     **Antwort:** Nein: Nach Ablauf des Jahres gilt die Zustimmung des Landes als gegeben (§ 7 Satz 3); die Vergütung ist damit noch nicht festgesetzt. -/
 theorem frage_tir_einloesung :
-    TirAWG.Einloesung.zustimmungGilt ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ false = some true := by
+    TirAWG.Einloesung.zustimmungGilt ⟨2020, 1, 1⟩ ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ true true false = some .ja := by
   decide
 
 /-- **Frage:** Darf in Tirol der Tarif einer öffentlichen Abfallanlage 2026 für zwölf Jahre genehmigt werden?
@@ -83,7 +83,8 @@ theorem frage_tir_tarif :
 /-- **Frage:** Muss eine Tirolerin ihre Küchenabfälle in die Biotonne werfen, wenn sie sie auf dem eigenen Grundstück fachgerecht kompostiert?
     **Antwort:** Nein, wenn das Grundstück an die Bioabfallabholung angeschlossen ist: Fachgerechte Kompostierung auf dem Grundstück des Erzeugers ersetzt die Biotonne (§ 11 Abs 2 lit c). Ohne Abholung ist offen, ob der Kompost genügt, statt die Sammelstelle zu nutzen. -/
 theorem frage_tir_kompost :
-    TirAWG.Sammlung.bioabfallRichtig false false false true false false = .ja := by
+    TirAWG.Sammlung.bioabfallRichtig .keine false false true false false = .ja ∧
+      TirAWG.Sammlung.bioabfallRichtig .grundstueck false false true false false = .offen := by
   decide
 
 end AustrianLawLean.Fragen.AbfallGemeinden
