@@ -46,6 +46,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean",
         "AustrianLawLean/StmkVergRSG/Nachpruefung.lean"
       ]
     },
@@ -61,6 +62,133 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40022656",
+      "hash": "sha256:3c404ec1654b622dd0ceee028b9d36731851b00fcf159791f70a629955f4eb04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40022658",
+      "hash": "sha256:e34660e5638db32dd8be7a0cec87a0b8d265389f0e5271bc91b8fbb1137baa7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40022660",
+      "hash": "sha256:a1d2d394df16f081fc8921e47993e3c5272615f65958ca14d0e3c3db71e7670a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LST40022676",
+      "hash": "sha256:ebc669631c4d95aaedf00cbe80f5b7b216a44b19cdae428db077f7c78eeb841a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40022662",
+      "hash": "sha256:8cd448e42a59ae0120ef89fa468bec25dba9481474869c554b12ecf03840d8ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40022663",
+      "hash": "sha256:17de975ac050df4fd0bbdfe5f9f78c40a5016f91c0feb200b62e9a85b8820f95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean",
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40022667",
+      "hash": "sha256:bd41c77aa59e9887483883d2a19b587974919b983c969f2071797658ae840c00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40022670",
+      "hash": "sha256:627c52b68477f3767c6cc30156c89113c07ec4007b55dbb5e5b7033d56f2a7d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40022666",
+      "hash": "sha256:5d7cec545e74608e82ef8361d4c848e32699b2c47e69a6b922ccf51efa766774",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
       ]
     }
   ]
