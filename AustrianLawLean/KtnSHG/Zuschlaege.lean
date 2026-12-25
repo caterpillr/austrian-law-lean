@@ -179,11 +179,14 @@ theorem unter_deckel_keine_kuerzung (r : Nat) (l : List Bezieher) (p : Bezieher)
 /-- Muster: ungeschützte Person mit 70 000 Cent (70 v. H. bei einem Richtsatz von 100 000 Cent). -/
 def musterBezieher : Bezieher := { betragCent := 70000, geschuetzt := false, z6 := false }
 
-/-- Drei Erwachsene, eine Person geschützt: Lesart A kürzt die beiden anderen auf 52 500 (Summe 175 000), Lesart B auf je 58 333. -/
+/-- Muster: eine von drei volljährigen Personen; 185 v. H. von 100 000 Cent gleichmäßig aufgeteilt (§ 12 Abs 4), abgerundet. -/
+def musterVonDreien : Bezieher := { betragCent := 61666, geschuetzt := false, z6 := false }
+
+/-- Drei Erwachsene, eine Person geschützt: Lesart A kürzt die beiden anderen auf je 56 667, Lesart B auf je 58 333. -/
 theorem schutz_zwei_lesarten :
-    let l := [musterBezieher, musterBezieher, { musterBezieher with geschuetzt := true }]
-    kuerzungBisGrenze 100000 l musterBezieher = 52500 ∧ kuerzungAnteil 100000 l musterBezieher = 58333 ∧
-    kuerzungBisGrenze 100000 l { musterBezieher with geschuetzt := true } = 70000 := by decide
+    let l := [musterVonDreien, musterVonDreien, { musterVonDreien with geschuetzt := true }]
+    kuerzungBisGrenze 100000 l musterVonDreien = 56667 ∧ kuerzungAnteil 100000 l musterVonDreien = 58333 ∧
+    kuerzungBisGrenze 100000 l { musterVonDreien with geschuetzt := true } = 61666 := by decide
 
 /-- Eine Person mit Z 6 zählt nicht zur Summe und wird nicht gekürzt. -/
 theorem z6_zaehlt_nicht :

@@ -37,6 +37,8 @@ Keine; `judikatur "K-SHG 2021 §11"` bei `Vwgh` und `Lvwg` (25. 12. 2026): je 0 
 
 ## Nicht modelliert
 * Ob die Gründe des Abs 1 vorliegen (Vorsatz, grobe Fahrlässigkeit, Pflichtverletzung): Tatsachen.
+* Ob die Notlage durch die Schenkung oder den Erbverzicht selbst herbeigeführt, verstärkt oder verlängert wurde (Abs 5 Satz 1):
+  Voraussetzung, die der Aufrufer prüft, bevor er `imZeitraum` und `schenkungSumme` anwendet.
 * Abs 6 (Sicherung des dringenden Wohnbedarfs): Bedachtnahme ohne Rechenregel.
 * Die Rundung der Cent-Beträge (der Text sagt nichts; die Division rundet ab, **Lesart**).
 
@@ -89,7 +91,7 @@ inductive Rahmen where
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 3: Rahmen der Kürzung. `erstmals` = noch nicht gekürzt; `ausnahmefall` = besondere Umstände (bei Z 3 etwa dreimalige
-    Ermahnung ohne Bereitschaft). `none` vor 2021. -/
+    Ermahnung ohne Bereitschaft). **Lesart:** Die ‚weitergehende Kürzung‘ ist eine über die Folgestufe hinaus. `none` vor 2021. -/
 def rahmen (stichtag : Datum) (erstmals : Bool) (ausnahmefall : Wertung) : Option Rahmen :=
   (fassung stichtag).map (fun _ =>
     if erstmals then .erste else
@@ -119,18 +121,20 @@ theorem dauer_grenze :
 def leistungBeiVerlust (bedarfCent verwirktCent : Nat) : Nat := bedarfCent - verwirktCent
 
 /-- § 11 Abs 4 Satz 2: Ist ein Härteausgleich in dieser Höhe zulässig? Ohne Härte nur 0. Stammfassung: genau die Hälfte des
-    Differenzbetrags (oder nichts); seit 1. Mai 2023: höchstens die Hälfte. -/
-def ausgleichZulaessig (stichtag : Datum) (haerte : Bool) (ausgleichCent differenzCent : Nat) : Option Bool :=
+    Differenzbetrags (oder nichts; **Lesart** von „in Höhe von 50%“, die Gegenlesart ließe auch weniger zu); seit 1. Mai 2023: höchstens die
+    Hälfte. -/
+def ausgleichZulaessig (stichtag : Datum) (haerte : Wertung) (ausgleichCent differenzCent : Nat) : Option Wertung :=
   match fassung stichtag with
   | none => none
-  | some f => some (ausgleichCent == 0 ||
-      (haerte && (if f = .stamm then ausgleichCent * 2 == differenzCent else decide (ausgleichCent * 2 ≤ differenzCent))))
+  | some f => some (oder (ofBool (ausgleichCent == 0))
+      (und haerte (ofBool (if f = .stamm then ausgleichCent * 2 == differenzCent else decide (ausgleichCent * 2 ≤ differenzCent)))))
 
 /-- Seit 2023 ist jeder Betrag bis zur Hälfte zulässig, vorher nur die Hälfte selbst. -/
 theorem ausgleich_fassungen :
-    ausgleichZulaessig ⟨2023, 4, 30⟩ true 10000 40000 = some false ∧ ausgleichZulaessig ⟨2023, 5, 1⟩ true 10000 40000 = some true ∧
-    ausgleichZulaessig ⟨2023, 4, 30⟩ true 20000 40000 = some true ∧ ausgleichZulaessig ⟨2023, 5, 1⟩ true 20001 40000 = some false ∧
-    ausgleichZulaessig ⟨2026, 1, 1⟩ false 1 40000 = some false := by decide
+    ausgleichZulaessig ⟨2023, 4, 30⟩ ja 10000 40000 = some nein ∧ ausgleichZulaessig ⟨2023, 5, 1⟩ ja 10000 40000 = some ja ∧
+    ausgleichZulaessig ⟨2023, 4, 30⟩ ja 20000 40000 = some ja ∧ ausgleichZulaessig ⟨2023, 5, 1⟩ ja 20001 40000 = some nein ∧
+    ausgleichZulaessig ⟨2026, 1, 1⟩ nein 1 40000 = some nein ∧
+    ausgleichZulaessig ⟨2026, 1, 1⟩ offen 1 40000 = some offen := by decide
 
 example : leistungBeiVerlust 100000 30000 = 70000 := by decide
 
