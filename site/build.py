@@ -139,6 +139,7 @@ SEITEN = [
 # den Bau, das Untermenü „Übersichten“ und die Tabelle auf `uebersichten.html`; eine neue Seite braucht nur eine Zeile hier.
 UEBERSICHT_SEITEN = [
     ("site/aufbewahrung.md", "aufbewahrung.html", "Aufbewahren und Löschen", "Wie lange Rechnungen, Unterlagen und Daten aufzuheben oder zu löschen sind."),
+    ("site/jagd-fischerei.md", "jagd-fischerei.html", "Jagen und Fischen", "Welche Karte, ab welchem Alter, Jagd auf eigenem Grund: die neun Länder nebeneinander."),
     ("site/altersgrenzen.md", "altersgrenzen.html", "Altersgrenzen", "Was ab welchem Geburtstag gilt, von der Geburt bis zur Pension."),
     ("site/jugendschutz.md", "jugendschutz.html", "Jugendschutz", "Ausgehzeiten, Alkohol, Nikotin, Übernachten: die neun Länder nebeneinander."),
     ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
@@ -1541,7 +1542,11 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
 # Markdown-Tabellen, die sortier- und filterbar werden (`web/src/scripts/tabelle.ts`, AGENTS.md 3c): Kopfzeile → Filter je Spalte
 SORTIERBARE_MD_TABELLEN = {("Alter", "Was sich ändert", "Ab wann", "Gesetz und Modell"): ("zahl", "text", "wahl", "text"),
                            ("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text"),
-                           ("Bereich", "Merkmal", "Offenes Recht", "dieses Projekt"): ("wahl", "text", "text", "text")}
+                           ("Bereich", "Merkmal", "Offenes Recht", "dieses Projekt"): ("wahl", "text", "text", "text"),
+                           ("Land", "Karte und Erlaubnis", "Prüfung", "Alter und Kinder", "Gastkarte", "Gesetz und Modell"): ("text",) * 6,
+                           ("Land", "Prüfung", "Mindestalter", "Gastkarte", "Gesetz und Modell"): ("text",) * 5,
+                           ("Land", "Eigenjagd ab", "Haus mit Zaun um Hof oder Garten", "Zaun um Wiese oder Feld", "Wildschaden melden bis",
+                            "Gesetz und Modell"): ("text",) * 6}
 
 
 def md_tabellen_sortierbar(body: str) -> str:
@@ -1776,6 +1781,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "AbfallGemeinden": 4,
+    "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
     "Alltagsfristen": 6,  # AustrianLawLean/Fragen/Alltagsfristen.lean
@@ -1886,6 +1892,8 @@ FRAGEN_GRUPPE = {
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean
+    "BestattungGrabStmkKtn": 1,  # AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean
+    "StudentenheimEntgelt": 3,  # AustrianLawLean/Fragen/StudentenheimEntgelt.lean
     "LandesParteienfoerderungAusbau": 7,  # AustrianLawLean/Fragen/LandesParteienfoerderungAusbau.lean
     "WildschadenWest": 4,  # AustrianLawLean/Fragen/WildschadenWest.lean
     "BausparkassenAufsicht": 4,  # AustrianLawLean/Fragen/BausparkassenAufsicht.lean

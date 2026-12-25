@@ -204,6 +204,7 @@
         "AustrianLawLean/EMRK/Doppelbestrafung.lean",
         "AustrianLawLean/KtnCPG/Strafen.lean",
         "AustrianLawLean/NOeCPG/Strafen.lean",
+        "AustrianLawLean/StmkLBG/Strafen.lean",
         "AustrianLawLean/TKJHG/Strafen.lean",
         "AustrianLawLean/TRDG/Strafen.lean",
         "AustrianLawLean/VbgFischG/Aufsicht.lean"
