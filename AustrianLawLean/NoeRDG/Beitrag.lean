@@ -79,6 +79,15 @@ theorem beitrag_nie_unter_2021 (basis : Nat) (fs : List Nat) : beitrag2021Cent b
   | nil => exact Nat.le_refl s
   | cons f fs ih => exact Nat.le_trans (Nat.le_add_right _ _) (ih (s + s * f / 10000))
 
+/-- § 10 Abs 1: der Beitrag eines bestimmten Jahres (Stichtag der Frage). Vor 2021 gibt es ihn nicht; `faktoren` braucht genau einen
+Faktor je Folgejahr, sonst fehlt eine Angabe (`none`). -/
+def beitragImJahr (stichtagJahr basis2020Cent : Nat) (faktoren : List Nat) : Option Nat :=
+  if 2021 ≤ stichtagJahr ∧ 2021 + faktoren.length = stichtagJahr then some (beitragCent basis2020Cent faktoren) else none
+
+theorem beitragImJahr_grenze :
+    beitragImJahr 2020 100000000 [] = none ∧ beitragImJahr 2021 100000000 [] = some 4200000 ∧
+      beitragImJahr 2022 100000000 [200] = some 4284000 ∧ beitragImJahr 2023 100000000 [200] = none := by decide
+
 /-- Beispiel: Basis 1 000 000,00 Euro ergibt 2021 42 000,00 Euro, 2022 bei 2 v.H. 42 840,00 Euro. -/
 theorem beitrag_beispiel : beitrag2021Cent 100000000 = 4200000 ∧ beitragCent 100000000 [200] = 4284000 := by decide
 
