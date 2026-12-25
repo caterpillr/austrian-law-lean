@@ -50,14 +50,11 @@ geltende Fassung für Enteignungen davor gilt, ist nicht geprüft. § 40 Abs 7 e
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10000313/p38/abs4: Rechte der Nebenberechtigten (drei Monate), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* @nicht-modelliert 10000313/p38/abs7: Wirkung der Rechtskraft und Grundbuch, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* §§ 35 bis 37, 38 Abs 4 und 7 und 38a stehen in `AustrianLawLean.OoeStrG.Pflichten`.
 * @nicht-modelliert 10000313/p38/abs1/satz2: Verweis auf das Enteignungsverfahren für die Entscheidung über den Antrag, nicht gerechnet
 * @nicht-modelliert 10000313/p38/abs6/satz1: Spruchbestandteil des Rückübereignungsbescheides ohne eigene Voraussetzung oder Rechtsfolge zum Rechnen
 * @nicht-modelliert 10000313/p38/abs6/satz6: Ratenzahlung bei unbilligen Härten; Härte und Raten sind Entscheidung im Einzelfall
 * @nicht-modelliert 10000313/p38/abs6/satz7-8: Novellenvermerk des RIS (‚Anm‘), kein Normtext
-* § 38 Abs 4 (Nebenberechtigte, drei Monate), Abs 7 (Wirkung der Rechtskraft).
-* § 35 bis § 37 (Enteignung und Entschädigung), § 38a.
 -/
 
 -- Modultabelle: § 38 Oö. Straßengesetz 1991 (Rückübereignung: Sechs-, Ein- und Zehnjahresfrist, Veräußerungsverbot, Rückersatz) | `fruehe_aufforderung_laeuft_vor_antragsrecht_ab`, `nach_zehn_jahren_erloschen`
