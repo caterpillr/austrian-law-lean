@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 /-!
 # Jahresabschluss in der Pandemie: die Frist je Bilanzstichtag (§§ 2, 3a, 4 COVID-19-GesG)
 
-Fassung: RIS, abgefragt am 25. Dezember 2026, CC BY 4.0. Gesellschaftsrechtliches COVID-19-Gesetz (Gesetzesnummer `20011088`): § 2 (`NOR40249084`), § 3a (`NOR40222715`), § 4 (`NOR40249085`).
+Fassung: RIS, abgefragt am 25. und 26. Dezember 2026, CC BY 4.0. Gesellschaftsrechtliches COVID-19-Gesetz (Gesetzesnummer `20011088`): § 2 (`NOR40249084`), § 3a (`NOR40222715`), § 4 (`NOR40249085`).
 Frühere Fassungen: § 2 (`NOR40224117`), § 2 (`NOR40229618`), § 4 (`NOR40222714`), § 4 (`NOR40223000`), § 4 (`NOR40224118`), § 4 (`NOR40229619`), § 4 (`NOR40240425`), § 4 (`NOR40244256`).
 
 Das Gesetz stammt aus BGBl I 16/2020 (21. März 2020); § 3a und § 4 Abs 3 wurden mit BGBl I 24/2020 eingefügt, die Grenzen in § 4 Abs 3 später geändert. So stand die Geltungsgrenze (Kundmachungstag des BGBl I, Geltungsbereich nach dem Bilanzstichtag):
@@ -39,34 +39,57 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Volltextsuche am 25. Dezember 2026 (Justiz): ‚COVID-19-GesG Offenlegung‘ (14 Treffer), ‚'§ 2 1. COVID-19-JuBG' UND Offenlegung‘ (4), ‚'§ 4 Abs 3 COVID-19-GesG'‘ (3), ‚COVID-19-GesG rückwirkend Offenlegung‘ (0), ‚COVID-19-GesG Aufstellungsfrist‘ (0); zu freien Tagen ‚'§ 277 UGB' UND 'Art 5 EuFrÜb'‘ (0), ‚'§ 277 UGB' UND '§ 903 ABGB'‘ (0). VwGH: ‚COVID-19-GesG‘ (2 Treffer, nicht zum Jahresabschluss gelesen). VfGH nicht abgefragt.
 
-* OGH **6Ob30/21m** (`ECLI:AT:OGH0002:2021:0060OB00030.21M.0308.000`, ebenso 6Ob259/20m, 6Ob261/20f, 6Ob7/21d), Stichtag 30. September 2019: Der maßgebende Tag für die Einreichung war der 9. August 2020 (neun Monate und die 40 Tage Hemmung nach § 2 1. COVID-19-JuBG). Modelliert in `offenlegungEnden` (Satz `pandemie_ogh_stichtage`).
+* OGH **6Ob30/21m** (`ECLI:AT:OGH0002:2021:0060OB00030.21M.0308.000`), Stichtag 30. September 2019: Der maßgebende Tag für die Einreichung war der 9. August 2020 (neun Monate und die 40 Tage Hemmung nach § 2 1. COVID-19-JuBG). Modelliert in `offenlegungEnden` (Satz `pandemie_ogh_stichtage`).
 * OGH **6Ob101/21b** (`ECLI:AT:OGH0002:2021:0060OB00101.21B.0623.000`), Stichtag 31. Dezember 2019: Einzureichen bis 31. Dezember 2020 (§ 3a Abs 2; zwölf Monate sind nach Art 30 der Richtlinie 2013/34/EU das Höchstausmaß). Keine zusätzliche Hemmung: Die Gegenlesart (40 Tage dazu) ginge über zwölf Monate hinaus und wird nicht gerechnet.
 * OGH **6Ob259/20m** (`ECLI:AT:OGH0002:2021:0060OB00259.20M.0310.000`): § 3a Abs 2 wird nicht auf Abschlüsse erstreckt, für die er nicht vorgesehen ist (dort Stichtag 30. September 2018).
 * OLG Innsbruck **3R56/24w** (`ECLI:AT:OLG0819:2024:00300R00056.24W.0627.000`), Stichtag 31. Dezember 2022: Die Offenlegungsfrist lief bis 30. September 2023 (§ 4 Abs 3 idF 224/2022).
 
 ## Spannungen
 
-* **72/2022:** § 4 Abs 3 Satz 2 nennt dort ‚vor dem 1. Jänner 2023‘, Satz 3 setzt gleichzeitig eine Übergangsregel ab 1. Jänner 2022 (`site/fehler/covid-gesg-bilanzstichtage.md`). Das Modell rechnet nach 224/2022, die das ersetzt.
-* **31. Dezember 2021:** OLG Wien 6R266/25v (`ECLI:AT:OLG0009:2025:00600R00266.25V.0912.000`) nennt als Ende der Offenlegungsfrist für diesen Stichtag den 30. Dezember 2022. Der Wortlaut (zwölf Monate) und § 902 ABGB ergeben den 31. Dezember 2022, einen Samstag; das Modell rechnet so (`offenlegungRechtzeitig`).
-* **1. bis 30. Oktober 2022:** Die Übergangsregel nennt den 30. Juni 2023 als spätesten Tag. Für diese Stichtage ist das weniger als neun Monate nach dem Stichtag (`pandemie_kuerzer_als_neun_monate`). Ob die übliche Frist des § 277 daneben bleibt, sagt der Text nicht: dazwischen `offen`.
-* **Nachträglich verlängerte Fristen:** 246/2021 erfasst auch Abschlüsse, deren übliche Frist bei der Kundmachung schon abgelaufen war (Stichtage ab 1. Jänner 2021, Einreichung bis Ende März 2021). Das Modell rechnet den Wortlaut (zwölf Monate). Ob eine wegen der früher abgelaufenen Frist verhängte Zwangsstrafe bleibt, ist nicht modelliert.
+### Fassung 72/2022: Die Materialien nennen den 31. Dezember 2021 als letzten vollen Stichtag, der Text den 1. Jänner 2023
+
+**Art:** Materialien
+
+**Wortlaut:** § 4 Abs 3 Satz 2 idF BGBl I 72/2022: „Die Bestimmung tritt mit Ablauf des 31. Dezember 2022 außer Kraft und ist auf Unterlagen der Rechnungslegung für Bilanzstichtage letztmalig anzuwenden, die vor dem 1. Jänner 2023 liegen.“ (`NOR40244256`)
+
+**Materialien:** AB 1466 BlgNR XXVII. GP (Begründung des IA 2501/A, zu Z 4 und 5): ‚Das betrifft insbesondere Jahresabschlüsse zum Stichtag 31. Dezember 2021, für die letztmalig die Erweiterungsmöglichkeit der Aufstellungsfrist auf bis zu neun Monate und die Verlängerung der Offenlegungsfrist auf zwölf Monate gilt.‘
+
+**Modell:** `regel` rechnet nach BGBl I 224/2022, das die Fassung ersetzt; die Fehlerseite `site/fehler/covid-gesg-bilanzstichtage.md` beschreibt das Versehen.
+
+### 31. Dezember 2021: Ein Beschluss nennt den 30. Dezember 2022 als Ende der Offenlegungsfrist
+
+**Art:** Gerichte
+
+**Wortlaut:** § 3a Abs 2 Satz 1: „Abweichend von § 277 Abs. 1 UGB sind die dort genannten sowie sämtliche gleichzeitig offenzulegenden Unterlagen spätestens zwölf Monate nach dem Bilanzstichtag einzureichen.“ (`NOR40222715`)
+
+**Rechtsprechung:** OLG Wien 6R266/25v, 12. September 2025 (`ECLI:AT:OLG0009:2025:00600R00266.25V.0912.000`), zum Stichtag 31. Dezember 2021: »mit 30.12.2022«. Der Beschluss begründet den Tag nicht; er kam darauf nicht an.
+
+**Modell:** rechnet nach Wortlaut und § 902 ABGB: Die zwölf Monate enden am Samstag, 31. Dezember 2022, also ist der Montag, 2. Jänner 2023, noch rechtzeitig (`offenlegungRechtzeitig`, Satz `jahresabschluss_covid_jahresende`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* 1. bis 30. Oktober 2022: Die Übergangsregel nennt den 30. Juni 2023 als spätesten Tag, weniger als neun Monate nach dem Stichtag (`pandemie_kuerzer_als_neun_monate`). Ob die übliche Frist des § 277 daneben bleibt, sagt der Text nicht: dazwischen `offen`. Die Materialien zu BGBl I 224/2022 (IA 2982/A, AB 1850 BlgNR XXVII. GP) sind nicht gelesen.
+* 246/2021 erfasst auch Abschlüsse, deren übliche Frist bei der Kundmachung schon abgelaufen war (Stichtage ab 1. Jänner 2021, Einreichung bis Ende März 2021). Das Modell rechnet den Wortlaut (zwölf Monate). Ob eine wegen der früher abgelaufenen Frist verhängte Zwangsstrafe bleibt, ist nicht modelliert.
 
 ## Befunde
 
 * **Ein fester Tag kürzt die Frist:** Die Übergangsregel für Stichtage im Herbst 2022 nennt den 30. Juni 2023; für Stichtage ab 1. Oktober 2022 sind das weniger als neun Monate (`pandemie_kuerzer_als_neun_monate`).
 * **Nach dem 30. Oktober 2022 gilt wieder die übliche Frist** (`pandemie_vorbei`).
+* **Vor dem Ende des Geschäftsjahrs ist nichts rechtzeitig erledigt:** Ein Tag am oder vor dem Bilanzstichtag ergibt bei Aufstellung und Einreichung `offen`, bei der Versammlung `none` (`pandemie_vor_stichtag`).
 
 ## Annahmen
 
 * Der Bilanzstichtag ist der letzte Tag des Geschäftsjahrs; das Geschäftsjahr danach beginnt am Folgetag.
 * Für die Aufstellung gilt wie bei `GenG.Rechnungswesen`: Endet die Frist an einem freien Tag, genügt der nächste Werktag (Art 5 EuFrÜb, § 903 ABGB; `RechnungslegungFristen.rechtzeitigBis`). Ob die Versammlung an einem freien Tag ausweichen darf, ist offen (`GmbHG.Generalversammlung34.achtMonateEnde35`).
+* § 3a nennt ‚Kapitalgesellschaft‘. Für die GmbH & Co KG ohne natürliche Person als Vollhafter wird er über § 221 Abs 5 UGB angewendet (Lesart; die Eingabe unterscheidet die Rechtsformen nicht).
+* Aufstellen, Versammlung und Einreichen setzen den abgeschlossenen Bilanzstichtag voraus.
 * Die Unmöglichkeit infolge der Pandemie (§ 3a Abs 1) ist eine `Wertung` des Einzelfalls; die zwölf Monate zur Offenlegung hängen nicht an ihr.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20011088/p3a/abs1/satz2: Die übrigen Unterlagen der Rechnungslegung, die binnen der Frist für den Jahresabschluss vorzulegen sind, folgen derselben Frist.
 * @nicht-modelliert 20011088/p3a/abs2/satz2: Die Veröffentlichung (§ 277 Abs 2 UGB) ebenfalls binnen zwölf Monaten.
-* @nicht-modelliert 20011088/p2/abs2: Generalversammlung der Genossenschaft, dieselbe Zwölfmonatsfrist; die Genossenschaften rechnet `GenG.Rechnungswesen`.
+* @nicht-modelliert 20011088/p2/abs2: Generalversammlung der Genossenschaft, dieselbe Zwölfmonatsfrist; nicht gerechnet.
 * @nicht-modelliert 20011088/p2/abs3a: Versammlungen im Verein und Funktionsperioden seiner Organe.
 * @nicht-modelliert 20011088/p2/abs4: Verschiebung vertraglicher Termine für die Versammlung.
 * @nicht-modelliert 20011088/p4/abs1: Inkrafttreten des Stammgesetzes.
@@ -83,7 +106,7 @@ Volltextsuche am 25. Dezember 2026 (Justiz): ‚COVID-19-GesG Offenlegung‘ (14
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3a, 4 COVID-19-GesG (Aufstellung, Versammlung und Offenlegung des Jahresabschlusses je Bilanzstichtag in der Pandemie) | `pandemie_stichtage_grenzen`, `pandemie_ogh_stichtage`, `pandemie_vorbei`
+-- Modultabelle: §§ 2, 3a, 4 COVID-19-GesG (Aufstellung, Versammlung und Offenlegung des Jahresabschlusses je Bilanzstichtag in der Pandemie) | `pandemie_stichtage_grenzen`, `pandemie_ogh_stichtage`, `pandemie_vorbei`, `pandemie_vor_stichtag`
 
 namespace AustrianLawLean.UGB.JahresabschlussPandemie
 
@@ -130,11 +153,12 @@ def verlaengertBis (stichtag : Datum) : Datum :=
   if regel stichtag = .gedeckelt && Datum.lt aufstellungDeckel neun then aufstellungDeckel else neun
 
 /-- **§ 222 Abs 1 UGB, § 3a Abs 1 und § 4 Abs 3 COVID-19-GesG:** Sind Jahresabschluss und Lagebericht zum Bilanzstichtag am Tag `tag` rechtzeitig aufgestellt und vorgelegt? Üblich: fünf Monate. In der Pandemie bis zu vier Monate länger, wenn die
-    Aufstellung infolge der Pandemie nicht früher möglich war (`unmoeglich`), in der Übergangsregel nur bis 31. März 2023.
+    Aufstellung infolge der Pandemie nicht früher möglich war (`unmoeglich`), in der Übergangsregel nur bis 31. März 2023. Ein Tag am oder vor dem Bilanzstichtag kann keine Aufstellung sein: `offen`.
     * @key 20011088/p3a/abs1/satz1 -/
 def aufstellungRechtzeitig (stichtag tag : Datum) (unmoeglich : Wertung) : Wertung :=
   let ueblich := rechtzeitigBis (monateAbBeginn stichtag.folgetag 5) tag
-  match regel stichtag with
+  if Datum.le tag stichtag then .offen
+  else match regel stichtag with
   | .ueblich => ueblich
   | _ => oder ueblich (und unmoeglich (rechtzeitigBis (verlaengertBis stichtag) tag))
 
@@ -154,10 +178,11 @@ def offenlegungEnden (stichtag : Datum) : Datum × Datum :=
     let neun := stichtag.plusMonate 9
     (offenlegungDeckel, if Datum.lt offenlegungDeckel neun then neun else offenlegungDeckel)
 
-/-- Ist eine Einreichung am Tag `einreichung` rechtzeitig? `ja` bis zum frühen Ende (nach einem freien Tag am nächsten Werktag), `nein` nach dem späten, dazwischen `offen`.
+/-- Ist eine Einreichung am Tag `einreichung` rechtzeitig? `ja` bis zum frühen Ende (nach einem freien Tag am nächsten Werktag), `nein` nach dem späten, dazwischen `offen`; ein Tag am oder vor dem Bilanzstichtag kann keine Einreichung sein: `offen`.
     * @key 20011088/p3a/abs2/satz1 -/
 def offenlegungRechtzeitig (stichtag einreichung : Datum) : Wertung :=
-  rechtzeitigBisZwischen (offenlegungEnden stichtag).1 (offenlegungEnden stichtag).2 einreichung
+  if Datum.le einreichung stichtag then .offen
+  else rechtzeitigBisZwischen (offenlegungEnden stichtag).1 (offenlegungEnden stichtag).2 einreichung
 
 /-! ## Ordentliche Versammlung (§ 2 Abs 1 bis 3) -/
 
@@ -173,15 +198,16 @@ theorem monateEnde_acht (k : Fristkalender) (b : Datum) : monateEnde k b 8 = Gmb
 def versammlungsregelBis : Datum := ⟨2023, 6, 30⟩
 
 /-- **§ 35 Abs 1 Z 1 GmbHG, § 104 Abs 1 AktG mit § 2 Abs 1 bis 3 COVID-19-GesG:** Findet die ordentliche Versammlung zum Bilanzstichtag am Tag `tag` rechtzeitig statt? Üblich binnen acht Monaten; zwölf, solange § 2 galt. Endete die
-    Achtmonatsfrist vor dem 22. März 2020, bleibt sie; endeten die acht Monate noch in der Geltungszeit, die zwölf aber erst danach, ist offen, welche gilt.
+    Achtmonatsfrist vor dem 22. März 2020, bleibt sie; endeten die acht Monate noch in der Geltungszeit, die zwölf aber erst danach, ist offen, welche gilt. Ein Tag am oder vor dem Bilanzstichtag betrifft nicht das abgelaufene Geschäftsjahr: `none` (wie `fristgerechtZ1_35`).
     * @key 20011088/p2/abs1, 20011088/p2/abs3 -/
-def versammlungRechtzeitig (k : Fristkalender) (stichtag tag : Datum) : Wertung :=
+def versammlungRechtzeitig (k : Fristkalender) (stichtag tag : Datum) : Option Wertung :=
   let b := stichtag.folgetag
   let acht := (monateEnde k b 8).rechtzeitig tag.toTag
   let zwoelf := (monateEnde k b 12).rechtzeitig tag.toTag
-  if Datum.lt (monateAbBeginn b 8) ⟨2020, 3, 22⟩ || Datum.lt versammlungsregelBis (monateAbBeginn b 8) then acht
-  else if Datum.le (monateAbBeginn b 12) versammlungsregelBis then zwoelf
-  else oder acht (und .offen zwoelf)
+  if Datum.le tag stichtag then none
+  else if Datum.lt (monateAbBeginn b 8) ⟨2020, 3, 22⟩ || Datum.lt versammlungsregelBis (monateAbBeginn b 8) then some acht
+  else if Datum.le (monateAbBeginn b 12) versammlungsregelBis then some zwoelf
+  else some (oder acht (und .offen zwoelf))
 
 /-! ## Sätze -/
 
@@ -234,7 +260,7 @@ theorem pandemie_nie_kuerzer (s : Datum) (hs : s.gueltig = true) (hj : 2000 ≤ 
   exact Datum.plusMonate_mono_monate s 9 12 hs hj (by omega)
 
 /-- Nach dem letzten erfassten Stichtag gelten wieder die üblichen Fristen: neun Monate zur Offenlegung, fünf zum Aufstellen, unabhängig davon, ob etwas unmöglich war. -/
-theorem pandemie_vorbei (s t : Datum) (w : Wertung) (h : Datum.lt letzterStichtag s = true) :
+theorem pandemie_vorbei (s t : Datum) (w : Wertung) (h : Datum.lt letzterStichtag s = true) (ht : Datum.le t s = false) :
     offenlegungEnden s = (s.plusMonate 9, s.plusMonate 9) ∧
     aufstellungRechtzeitig s t w = rechtzeitigBis (monateAbBeginn s.folgetag 5) t := by
   have hr : regel s = .ueblich := by simp [regel, h]
@@ -248,23 +274,32 @@ theorem pandemie_vorbei (s t : Datum) (w : Wertung) (h : Datum.lt letzterStichta
   · unfold offenlegungEnden
     rw [hr]
     simp [Grundlagen.HemmungFruehjahr2020.endenMonate, Grundlagen.HemmungFruehjahr2020.enden, h30, h22]
-  · simp [aufstellungRechtzeitig, hr]
+  · simp [aufstellungRechtzeitig, hr, ht]
 
 /-- Versammlung: acht Monate vor und nach der Pandemie, zwölf, solange § 2 galt; am Rand offen. -/
 theorem pandemie_versammlung_beispiele :
-    versammlungRechtzeitig (argKalender .offen) ⟨2019, 12, 31⟩ ⟨2020, 12, 31⟩ = .ja ∧ versammlungRechtzeitig (argKalender .offen) ⟨2019, 12, 31⟩ ⟨2021, 1, 5⟩ = .nein ∧
-    versammlungRechtzeitig (argKalender .offen) ⟨2021, 12, 31⟩ ⟨2022, 12, 30⟩ = .ja ∧
-    versammlungRechtzeitig (argKalender .offen) ⟨2022, 8, 31⟩ ⟨2023, 4, 28⟩ = .ja ∧ versammlungRechtzeitig (argKalender .offen) ⟨2022, 8, 31⟩ ⟨2023, 6, 30⟩ = .offen ∧
-    versammlungRechtzeitig (argKalender .offen) ⟨2022, 12, 31⟩ ⟨2023, 8, 31⟩ = .ja ∧ versammlungRechtzeitig (argKalender .offen) ⟨2022, 12, 31⟩ ⟨2023, 9, 4⟩ = .nein ∧
-    versammlungRechtzeitig (argKalender .offen) ⟨2018, 12, 31⟩ ⟨2019, 9, 4⟩ = .nein := by
+    versammlungRechtzeitig (argKalender .offen) ⟨2019, 12, 31⟩ ⟨2020, 12, 31⟩ = some .ja ∧ versammlungRechtzeitig (argKalender .offen) ⟨2019, 12, 31⟩ ⟨2021, 1, 5⟩ = some .nein ∧
+    versammlungRechtzeitig (argKalender .offen) ⟨2021, 12, 31⟩ ⟨2022, 12, 30⟩ = some .ja ∧
+    versammlungRechtzeitig (argKalender .offen) ⟨2022, 8, 31⟩ ⟨2023, 4, 28⟩ = some .ja ∧ versammlungRechtzeitig (argKalender .offen) ⟨2022, 8, 31⟩ ⟨2023, 6, 30⟩ = some .offen ∧
+    versammlungRechtzeitig (argKalender .offen) ⟨2022, 12, 31⟩ ⟨2023, 8, 31⟩ = some .ja ∧ versammlungRechtzeitig (argKalender .offen) ⟨2022, 12, 31⟩ ⟨2023, 9, 4⟩ = some .nein ∧
+    versammlungRechtzeitig (argKalender .offen) ⟨2018, 12, 31⟩ ⟨2019, 9, 4⟩ = some .nein := by
   decide +kernel
 
 /-- Die Ränder der Versammlungsregel: Acht Monate, die am 21. März 2020 endeten, blieben (Stichtag 21. Juli 2019), die bis zum 22. März liefen, wurden zwölf; die zwölf Monate gelten ganz, wenn sie bis 30. Juni 2023 endeten (Stichtag 30.
     Juni 2022), einen Tag später ist offen; acht Monate, die nach dem 30. Juni 2023 endeten (Stichtag 1. November 2022), bleiben acht. -/
 theorem pandemie_versammlung_grenzen :
-    versammlungRechtzeitig (argKalender .offen) ⟨2019, 7, 21⟩ ⟨2020, 7, 20⟩ = .nein ∧ versammlungRechtzeitig (argKalender .offen) ⟨2019, 7, 22⟩ ⟨2020, 7, 20⟩ = .ja ∧
-    versammlungRechtzeitig (argKalender .offen) ⟨2022, 6, 30⟩ ⟨2023, 6, 30⟩ = .ja ∧ versammlungRechtzeitig (argKalender .offen) ⟨2022, 7, 1⟩ ⟨2023, 6, 30⟩ = .offen ∧
-    versammlungRechtzeitig (argKalender .offen) ⟨2022, 10, 31⟩ ⟨2023, 7, 3⟩ = .offen ∧ versammlungRechtzeitig (argKalender .offen) ⟨2022, 11, 1⟩ ⟨2023, 7, 4⟩ = .nein := by
+    versammlungRechtzeitig (argKalender .offen) ⟨2019, 7, 21⟩ ⟨2020, 7, 20⟩ = some .nein ∧ versammlungRechtzeitig (argKalender .offen) ⟨2019, 7, 22⟩ ⟨2020, 7, 20⟩ = some .ja ∧
+    versammlungRechtzeitig (argKalender .offen) ⟨2022, 6, 30⟩ ⟨2023, 6, 30⟩ = some .ja ∧ versammlungRechtzeitig (argKalender .offen) ⟨2022, 7, 1⟩ ⟨2023, 6, 30⟩ = some .offen ∧
+    versammlungRechtzeitig (argKalender .offen) ⟨2022, 10, 31⟩ ⟨2023, 7, 3⟩ = some .offen ∧ versammlungRechtzeitig (argKalender .offen) ⟨2022, 11, 1⟩ ⟨2023, 7, 4⟩ = some .nein := by
+  decide +kernel
+
+/-- Am oder vor dem Bilanzstichtag ist nichts erledigt: Aufstellung und Einreichung sind `offen`, die Versammlung ist `none`; am Tag danach gilt die Regel. -/
+theorem pandemie_vor_stichtag :
+    aufstellungRechtzeitig ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ .ja = .offen ∧ aufstellungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ .ja = .ja ∧
+    offenlegungRechtzeitig ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = .offen ∧ offenlegungRechtzeitig ⟨2026, 12, 31⟩ ⟨2025, 6, 1⟩ = .offen ∧
+    offenlegungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ = .ja ∧
+    versammlungRechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = none ∧
+    versammlungRechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ = some .ja := by
   decide +kernel
 
 end AustrianLawLean.UGB.JahresabschlussPandemie

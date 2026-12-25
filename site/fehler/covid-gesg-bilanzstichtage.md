@@ -1,10 +1,10 @@
 ---
 titel: COVID-19-GesG § 4 Abs 3 in der Fassung BGBl. I Nr. 72/2022 nennt ‚vor dem 1. Jänner 2023‘, obwohl der Satz danach eine Übergangsregel ab 1. Jänner 2022 setzt
 bestimmung: § 4 Abs 3 Gesellschaftsrechtliches COVID-19-Gesetz, Fassung BGBl. I Nr. 72/2022 (10. Juni 2022 bis 30. Dezember 2022), mit § 3a
-art: Unstimmiges Datum in der Übergangsregel (mutmaßlich Redaktionsversehen)
+art: Datum in der Übergangsregel, das den Materialien widerspricht
 issue: keines
 modul: AustrianLawLean/UGB/JahresabschlussPandemie.lean
-kurz: Die Verlängerung für Jahresabschlüsse sollte für Bilanzstichtage vor dem 1. Jänner 2023 ganz gelten, zugleich kappte der nächste Satz die Frist für Stichtage von 1. Jänner bis 29. April 2022. Stichtage von 30. April bis 31. Dezember 2022 hatten damit die längere, ungekappte Frist.
+kurz: Nach den Materialien sollten die vollen neun und zwölf Monate letztmalig für den Bilanzstichtag 31. Dezember 2021 gelten. Im Bundesgesetzblatt steht aber „1. Jänner 2023“. Dem Wortlaut nach galten die vollen Fristen deshalb auch für Stichtage vom 30. April bis 31. Dezember 2022.
 ---
 
 ## Wortlaut
@@ -19,7 +19,7 @@ Satz 3:
 
 ## Was ungereimt ist
 
-Die Übergangsregel kappt die Fristen für die ersten Monate des Jahres 2022, für spätere Stichtage desselben Jahres galten aber die vollen neun und zwölf Monate. Ein Stichtag am 31. Jänner 2022 hatte damit weniger Zeit als einer am 31. Mai 2022. Nach dem Muster der Fassungen davor (Satz 2 endet dort, wo Satz 3 beginnt) war mutmaßlich ‚vor dem 1. Jänner 2022‘ gemeint. Das ist ein Schluss aus dem Aufbau, der Text sagt es nicht. Spätestens mit BGBl. I Nr. 224/2022 wurde das Datum auf den 1. Juli 2022 geändert.
+Die Übergangsregel kappt die Fristen für die ersten Monate des Jahres 2022, für spätere Stichtage desselben Jahres galten aber die vollen neun und zwölf Monate. Ein Stichtag am 31. Jänner 2022 hatte damit weniger Zeit als einer am 31. Mai 2022. Nach dem Muster der Fassungen davor (Satz 2 endet dort, wo Satz 3 beginnt) und nach den Materialien war ‚vor dem 1. Jänner 2022‘ gemeint. Spätestens mit BGBl. I Nr. 224/2022 wurde das Datum auf den 1. Juli 2022 geändert.
 
 ## Fassungsgeschichte
 
@@ -31,7 +31,9 @@ Geprüft am 25. Dezember 2026 an der authentischen Fassung im RIS: [BGBl. I Nr. 
 
 ## Aussage der Materialien
 
-Nicht durchgesehen. Rechtsprechung: In der Abfrage der Volltextsuche am 25. Dezember 2026 (Justiz: ‚'§ 4 Abs 3 COVID-19-GesG'‘, 3 Treffer) ist keine Entscheidung zu diesem Datum gelesen worden.
+AB 1466 BlgNR XXVII. GP (Begründung des Antrags 2501/A), zu Z 4 und 5 (§ 4 Abs. 3): ‚Das betrifft insbesondere Jahresabschlüsse zum Stichtag 31. Dezember 2021, für die letztmalig die Erweiterungsmöglichkeit der Aufstellungsfrist auf bis zu neun Monate und die Verlängerung der Offenlegungsfrist auf zwölf Monate gilt. Nach dem Vorbild der bisherigen Regelung soll für die Stichtage danach eine Einschleifregelung gelten (Offenlegungsfrist für Stichtag 31. Jänner 2022 elf Monate und für Stichtag 28. Februar 2022 zehn Monate und drei Tage; Aufstellungsfrist kann letztmalig für Unterlagen mit Stichtag 29. April 2022 verlängert werden auf fünf Monate und einen Tag).‘ Quelle: [Ausschussbericht](https://www.parlament.gv.at/gegenstand/XXVII/I/1466), abgerufen am 26. Dezember 2026.
+
+Rechtsprechung: In der Abfrage der Volltextsuche am 25. Dezember 2026 (Justiz: ‚'§ 4 Abs 3 COVID-19-GesG'‘, 3 Treffer) ist keine Entscheidung zu diesem Datum gelesen worden.
 
 ## Was das Modell tut
 

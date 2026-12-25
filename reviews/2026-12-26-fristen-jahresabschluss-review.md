@@ -143,3 +143,39 @@ K1: 1 · K2: 2 · K3: 6 · K4: 10
 * K4.10 6Ob259/20m im Modulkopf prüfen.
 
 **Urteil: nach kleinem Fix.**
+
+## Erledigung
+
+26. Dezember 2026. Alle 19 Befunde trugen. Nachgelesen: §§ 104, 258 AktG, § 18 PSG, § 22 VerG, § 27a GenG, §§ 283, 284 UGB (RIS), AB 1466 BlgNR XXVII. GP (parlament.gv.at, drei Abrufe, davon einer ins Leere), 6Ob259/20m, OLG Wien 6R266/25v.
+
+| Befund | Erledigung |
+|---|---|
+| K1.1 | Kopfzeile der Fehlerseite nach AB 1466 neu; `art` geändert. |
+| K2.1 | AG: Zwangsstrafen gegen den Vorstand (§ 258 AktG), samt Link. |
+| K2.2 | Privatstiftung: fünf Monate, nicht ins Firmenbuch. |
+| K3.1 | AB 1466 zitiert (Fehlerseite, Modul als Spannung). Materialien zu 224/2022 (IA 2982/A, AB 1850) nicht gelesen: Die Nummern stehen im Bundesgesetzblatt, der Text war nicht mit einem Abruf erreichbar. |
+| K3.2 | Grund geändert: Generalversammlung der Genossenschaft nicht gerechnet. |
+| K3.3 | Am oder vor dem Bilanzstichtag: Versammlung `none`, Aufstellung und Einreichung `offen`; `fristAbgelaufen` bleibt dort `nein`. Sätze `pandemie_vor_stichtag`, Zeile in `CORRECTIONS.md`. |
+| K3.4 | Doc-Text mit Verweis bei `fristgerechtZ1_35`, `jahresabschlussFristOk`, `JahresabschlussGliederung.aufstellungRechtzeitig`. |
+| K3.5 | Annahme zur GmbH & Co KG im Modul. |
+| K3.6 | Dauern der COVID-Tabelle als benannte Werte (`jahresabschluss_covid_dauer`); die Tabelle zum 31. Dezember entsteht im Test aus `jahresabschluss_covid_zeilen`; Antworttexte der drei Fragen werden auf ihre Daten geprüft; Fehlerseite mit Prüfsumme. |
+| K4.1 | ‚(falls es einen gibt)‘. |
+| K4.2 | OLG-Halbsatz von der Seite und aus der Frage; im Modul als Spannung. |
+| K4.3 | ‚1. bis 30. Oktober 2022‘, am Ende der Liste. |
+| K4.4 | ‚nicht sicher, früher handeln‘ (neuer Wert `Frei.offen`, Samstagsbeispiel in `frei_passt_firma`). |
+| K4.5 | Verein: fünf Monate auch bei großen Vereinen; Genossenschaft: Generalversammlung nach § 27a GenG. |
+| K4.6 | ‚1. Juli bis 30. Oktober 2022‘. |
+| K4.7 | Antwort nennt Montag, 2. Jänner 2023. |
+| K4.8 | Link ‚aufstellen‘ auf `UGB/JahresabschlussGliederung.lean`; dessen Doc-Text zu `offen` berichtigt. § 284 bleibt als Paragraph verlinkt, gerechnet wird die Zwangsstrafe hier nicht. |
+| K4.9 | Satz zum Karfreitag unter der Tabelle. |
+| K4.10 | 6Ob259/20m betrifft den Stichtag 30. September 2018. Die Klammer ‚ebenso …‘ beim 30. September 2019 ist gestrichen (6Ob261/20f und 6Ob7/21d nicht nachgelesen). |
+
+Dazu die Tabelle aus Frage 5 statt der Liste zum 31. Dezember.
+
+Geänderte Signaturen: `JahresabschlussPandemie.versammlungRechtzeitig` gibt `Option Wertung`; `pandemie_vorbei` und `Alltagsfristen.Uebersicht.wirkt_firma` verlangen zusätzlich einen Tag nach dem Bilanzstichtag.
+
+Mutation (`tools/mutiere.py -j 1`): `aufstellungRechtzeitig`, `offenlegungRechtzeitig`, `versammlungRechtzeitig`: 46 Mutanten, 42 gültig, 42 getötet. `fristAbgelaufen`: 4 gültig; im ersten Lauf überlebten 2, nach zwei weiteren Beispielen in `rahmen_beispiele` 4 getötet.
+
+Prüfungen: geänderte Module samt direkten Aufrufern mit `--wfail`; Quellen, Zitate, Hinweise, Stellen, Kernlogik, Hashes, Tests zu RIS, Gesetzen und Seite ohne Fehler. Kein Gate, kein Vollbau.
+
+Offen: Materialien zu 224/2022; Steuererklärungsfristen; der Vorschlag zur Einleitung der Seite (Frage 5) ist nicht umgesetzt.

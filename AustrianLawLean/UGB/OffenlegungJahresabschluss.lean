@@ -125,7 +125,7 @@ open AustrianLawLean.UGB.AbschlusspruefungPflichtBestellung (abschlussPruefungsp
 
 /-- § 277 Abs 1 Satz 1: Die Einreichung hat spätestens neun Monate nach dem Abschlussstichtag zu erfolgen: Die Frist endet neun Monate nach dem Stichtag (Klemmregel des § 902 ABGB, `Datum.plusMonate`). Ist das rechnerische
     Fristende ein freier Tag, ist die Einreichung am nächsten Werktag noch rechtzeitig (`rechtzeitigBis`, Art 5 EuFrÜb; `offen` nur am Karfreitag). Für Bilanzstichtage der Pandemie und die Hemmung im Frühjahr 2020 gilt die längere
-    Frist (`JahresabschlussPandemie.offenlegungRechtzeitig`). Die Pflicht trifft Kapitalgesellschaften, die den Aufstellungspflichten unterliegen.
+    Frist (`JahresabschlussPandemie.offenlegungRechtzeitig`). Ein Tag am oder vor dem Stichtag kann keine Einreichung sein: `offen`. Die Pflicht trifft Kapitalgesellschaften, die den Aufstellungspflichten unterliegen.
     @key 10001702/p277/abs1/satz1 -/
 def einreichungRechtzeitig (stichtag einreichung : Datum) : Wertung := JahresabschlussPandemie.offenlegungRechtzeitig stichtag einreichung
 
@@ -208,7 +208,8 @@ theorem offenlegung_einreichung_grenzen :
 theorem offenlegung_pandemie :
     einreichungRechtzeitig ⟨2019, 12, 31⟩ ⟨2020, 12, 31⟩ = .ja ∧ einreichungRechtzeitig ⟨2019, 12, 31⟩ ⟨2021, 1, 1⟩ = .nein ∧
     einreichungRechtzeitig ⟨2019, 9, 30⟩ ⟨2020, 8, 10⟩ = .ja ∧ einreichungRechtzeitig ⟨2019, 9, 30⟩ ⟨2020, 8, 11⟩ = .nein ∧
-    einreichungRechtzeitig ⟨2022, 10, 31⟩ ⟨2023, 7, 31⟩ = .ja ∧ einreichungRechtzeitig ⟨2022, 10, 31⟩ ⟨2023, 8, 1⟩ = .nein := by decide +kernel
+    einreichungRechtzeitig ⟨2022, 10, 31⟩ ⟨2023, 7, 31⟩ = .ja ∧ einreichungRechtzeitig ⟨2022, 10, 31⟩ ⟨2023, 8, 1⟩ = .nein ∧
+    einreichungRechtzeitig ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = .offen := by decide +kernel
 
 /-- RS0127129: Zur Wahrung der Frist des § 277 reicht die Einreichung eines vorläufigen Jahresabschlusses aus. Die Rechtzeitigkeit hängt nicht davon ab, ob der Abschluss vorläufig ist. -/
 def fristwahrung (stichtag einreichung : Datum) (_vorlaeufigerJahresabschluss : Bool) : Wertung := einreichungRechtzeitig stichtag einreichung

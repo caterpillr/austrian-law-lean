@@ -38,7 +38,7 @@ Maßgeblich ist der zuletzt kundgemachte Text. Er ersetzt die früheren Übergan
 ## Freie Tage
 
 * Aufstellung und Einreichung: nächster Werktag (Art 5 EuFrÜb, § 903 ABGB, RS0017550), wie `RechnungslegungFristen.rechtzeitigBis`; eine eigene Entscheidung zu § 277 UGB fand sich nicht (Suchen: ‚'§ 277 UGB' UND 'Art 5 EuFrÜb'‘ 0, ‚'§ 277 UGB' UND '§ 903 ABGB'‘ 0).
-* Versammlung: offen (`GmbHG.Generalversammlung34.achtMonateEnde35`); die Seite sagt ‚hier nicht geprüft, früher handeln‘.
+* Versammlung: offen (`GmbHG.Generalversammlung34.achtMonateEnde35`); die Seite sagt ‚nicht sicher, früher handeln‘.
 * Der 24. Dezember zählt mit.
 
 ## Funktionen und tragende Worte
@@ -55,6 +55,7 @@ Maßgeblich ist der zuletzt kundgemachte Text. Er ersetzt die früheren Übergan
 * `UGB.OffenlegungJahresabschluss.einreichungRechtzeitig`: Vorher neun Monate für jeden Stichtag. Nachher je Stichtag (Tabelle oben). Beispiel Stichtag 31. Dezember 2019: Einreichung am 1. Oktober 2020 vorher `nein`, nachher `ja`. Bestimmung § 3a Abs 2 COVID-19-GesG. Eintrag in `CORRECTIONS.md`.
 * `UGB.UeberwachungUebermittlungspflicht.fristAbgelaufen` übernimmt das (Docstring angepasst). Signaturen unverändert.
 * Neu: `OffenlegungJahresabschluss.offenlegung_pandemie`.
+* Nach dem Review: `JahresabschlussPandemie.versammlungRechtzeitig` gibt `Option Wertung` (`none` am oder vor dem Bilanzstichtag).
 
 ## Vergleich mit anderen Modulen
 
@@ -64,7 +65,7 @@ Maßgeblich ist der zuletzt kundgemachte Text. Er ersetzt die früheren Übergan
 
 ## Lesarten und Widersprüche
 
-* **31. Dezember 2021:** OLG Wien 6R266/25v nennt als Ende den 30. Dezember 2022; nach dem Wortlaut und § 902 ABGB ist es der 31. Dezember 2022, ein Samstag, also 2. Jänner 2023. Seite und Frage nennen beides bzw. den sicheren Tag.
+* **31. Dezember 2021:** OLG Wien 6R266/25v nennt als Ende den 30. Dezember 2022; nach dem Wortlaut und § 902 ABGB ist es der 31. Dezember 2022, ein Samstag, also 2. Jänner 2023. Seite und Frage nennen den 2. Jänner 2023; der Beschluss steht als Spannung im Modul.
 * **Oktober 2022:** Der 30. Juni 2023 ist kürzer als neun Monate; ob § 277 daneben bleibt, sagt der Text nicht.
 * **Unmöglichkeit (§ 3a Abs 1):** `Wertung` des Einzelfalls; die zwölf Monate zur Offenlegung hängen nicht an ihr.
 * **Frühjahr 2020 bei der Offenlegung:** OGH 6Ob101/21b gibt keine 40 Tage zu den zwölf Monaten.
@@ -89,6 +90,6 @@ Die Tabelle hat drei Zeilen, die COVID-Tabelle drei Zeiträume. Steuererklärung
 
 ## Offen
 
-* Materialien zu den Änderungen (IA 2501/A, AB 1466 zu 72/2022) nicht gelesen.
+* Materialien zu BGBl I 224/2022 (IA 2982/A, AB 1850) nicht gelesen. Zu 72/2022 ist AB 1466 gelesen (26. Dezember 2026).
 * Zwangsstrafen nach verlängerten Fristen, virtuelle Versammlung (§ 1), § 2 Abs 4 nicht modelliert.
 * Fristen der Steuererklärung nicht auf der Seite.

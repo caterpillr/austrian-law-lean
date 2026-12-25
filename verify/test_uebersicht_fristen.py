@@ -27,7 +27,7 @@ AB_WANN = {
 FREI = {
     "auchHeiligabend": "nächster Werktag, auch nach dem 24.12.", "ohneHeiligabend": "nächster Werktag, der 24.12. zählt",
     "ruht": "nächster Werktag; Pause im Sommer und zu Weihnachten nur in manchen Verfahren", "keine": "rückt nicht",
-    "nichtErfasst": "hier nicht geprüft, früher handeln",
+    "nichtErfasst": "hier nicht geprüft, früher handeln", "offen": "nicht sicher, früher handeln",
 }
 EINHEIT = {"tage": ("Tag", "Tage"), "wochen": ("Woche", "Wochen"), "monate": ("Monat", "Monate"), "jahre": ("Jahr", "Jahre")}
 # Je Zeile: Kennung, Anlass, Versäumt-Zelle, Linktexte (Paragraph), Dokumentnummern, Modulpfade. Dauer, Beginn und freie Tage stehen nur
@@ -105,10 +105,11 @@ SOLL = [
      "§ 1486 ABGB", "NOR40108842", "ABGB/VerjaehrungKlage"),
     ("allgemeineVerjaehrung", "Andere Forderungen, wenn Gesetz oder Vertrag nichts Kürzeres bestimmt", "Das Recht ist verjährt",
      "§ 1478 ABGB", "NOR12019224", "ABGB/VerjaehrungKlage"),
-    ("jahresabschlussAufstellen", "Jahresabschluss aufstellen und dem Aufsichtsrat vorlegen", "Zwangsstrafen gegen Geschäftsführung und Gesellschaft",
-     "§ 222 UGB + § 284", "NOR40275560 NOR40276908", "UGB/JahresabschlussPandemie"),
+    ("jahresabschlussAufstellen", "Jahresabschluss aufstellen und dem Aufsichtsrat vorlegen (falls es einen gibt)", "Zwangsstrafen gegen Geschäftsführung und Gesellschaft",
+     "§ 222 UGB + § 284", "NOR40275560 NOR40276908", "UGB/JahresabschlussGliederung"),
     ("jahresabschlussVersammlung", "Jahresversammlung: über Gewinn und Entlastung beschließen, bei der GmbH auch den Abschluss feststellen",
-     "Bei der GmbH gelten spätere Beschlüsse trotzdem; die Geschäftsführung kann haften", "§ 35 GmbHG + § 104 AktG", "NOR12038609 NOR40275540", "GmbHG/Generalversammlung34"),
+     "AG: Zwangsstrafen gegen den Vorstand. GmbH: Spätere Beschlüsse gelten trotzdem; die Geschäftsführung kann haften", "§ 35 GmbHG + § 104 AktG + § 258",
+     "NOR12038609 NOR40275540 NOR40216760", "GmbHG/Generalversammlung34"),
     ("jahresabschlussEinreichen", "Abschluss beim Firmenbuch einreichen", "Zwangsstrafen gegen Geschäftsführung und Gesellschaft, immer wieder",
      "§ 277 UGB + § 283", "NOR40275593 NOR40275584", "UGB/OffenlegungJahresabschluss"),
 ]
@@ -122,18 +123,32 @@ def ris(text: str, nor: str) -> str:
 # Die Tabelle „In der COVID-Zeit galt länger“: Kopf und jede Zeile zeichengenau (auch die volle RIS-Adresse).
 COVID_KOPF = "| Bilanzstichtag | aufstellen bis | einreichen bis | Bestimmung |"
 MODELL = "[Modell](AustrianLawLean/UGB/JahresabschlussPandemie.lean)"
+
+
+def wert(name: str) -> int:
+    """Die Dauern der COVID-Tabelle stehen als benannte Werte im Modul, gebunden in `jahresabschluss_covid_dauer`."""
+    return int(re.search(rf"^def {name} : Nat := (\d+)$", MODUL, re.M).group(1))
+
+
+def monate_von(zeile: str) -> int:
+    return int(re.search(rf"\| \.{zeile} => \.monate (\d+)", MODUL).group(1))
+
+
+OFFEN_M, AUF_M, HEMM_T = wert("covidOffenlegungMonate"), wert("covidAufstellungMonate"), wert("covidHemmungTage")
+UEBLICH_AUF, UEBLICH_EIN = monate_von("jahresabschlussAufstellen"), monate_von("jahresabschlussEinreichen")
 SOLL_COVID = [
-    f"| 22. Juni 2019 bis 13. Oktober 2019 | wie üblich, 5 Monate | 9 Monate und 40 Tage | {ris('§ 2 1. COVID-19-JuBG', 'NOR40221458')} · {MODELL} |",
-    f"| 14. Oktober 2019 bis 30. Juni 2022 | 9 Monate, wenn es wegen der Pandemie nicht früher ging | 12 Monate | {ris('§ 3a COVID-19-GesG', 'NOR40222715')}, {ris('§ 4', 'NOR40249085')} · {MODELL} |",
+    f"| 22. Juni 2019 bis 13. Oktober 2019 | wie üblich, {UEBLICH_AUF} Monate | {UEBLICH_EIN} Monate und {HEMM_T} Tage | {ris('§ 2 1. COVID-19-JuBG', 'NOR40221458')} · {MODELL} |",
+    f"| 14. Oktober 2019 bis 30. Juni 2022 | {AUF_M} Monate, wenn es wegen der Pandemie nicht früher ging | {OFFEN_M} Monate | {ris('§ 3a COVID-19-GesG', 'NOR40222715')}, {ris('§ 4', 'NOR40249085')} · {MODELL} |",
     f"| 1. Juli 2022 bis 30. Oktober 2022 | 31. März 2023, wenn es wegen der Pandemie nicht früher ging | 30. Juni 2023 | {ris('§ 4 COVID-19-GesG', 'NOR40249085')} · {MODELL} |",
 ]
+JAHR_KOPF = "| Geschäftsjahr bis 31. Dezember | aufstellen bis | wegen der Pandemie spätestens | einreichen bis |"
 KOPF = "| Anlass | Dauer | Ab wann | Freie Tage | Versäumt? | Paragraph und Modell |"
-# Absätze nach der COVID-Tabelle, deren Daten in einem Satz des Moduls stehen müssen; `30. Dezember 2022` nennt nur das OLG Wien.
-DATEN_SAETZE = {"* **Stichtag 31. Dezember:**": ("jahresabschluss_covid_jahresende", {(2022, 12, 30)}),
-                "* **Jahresversammlung:**": ("jahresabschluss_covid_versammlung", set())}
+# Absätze nach der COVID-Tabelle, deren Daten in einem Satz des Moduls stehen müssen.
+DATEN_SAETZE = {"* **Jahresversammlung:**": ("jahresabschluss_covid_versammlung", set()),
+                "* **1. bis 30. Oktober 2022:**": ("jahresabschluss_covid_tabelle", set())}
 # Zahlen, Einheiten und Monatsnamen aller Texte außerhalb der Tabellen, und die Dokumentnummern ihrer Links, je in der Reihenfolge der Seite.
-ZAHLEN = "ein ein ein eine Tagen ein keine 25 Dezember 2026 Tage Werktag einem Werktag 24 Dezember Tage eine ein höchstens ein zwei Wochen 71 33 drei Monate 308 49 50 ein Tage einen vier Wochen drei Monaten 67 10 Dezember 2026 zwei Wochen 24 Dezember 28 Dezember 2026 29 Dezember nicht 14 Tagen 461 2 15 Juli 17 August 24 Dezember 6 Jänner 222 39 4 23 ein eine einen 27 nicht vier Wochen 14 Tage 521 nicht ein einen 14 Tagen 397 einer 26 November 2026 24 Dezember 6 Jänner 7 Jänner 2027 eine 14 Tage 11 kein einem 18 50 Euro 1 höchstens zwölf Monate 12 nicht ein 3 nicht spätestens einen Monat nicht 3 keine 14 Tage ein zwei Werktagen 13 zwei Jahre ein Jahr ein Jahr 10 4 933 4 nicht 9 14 Tagen 30 Tagen 5 12 März 2027 14 Tage 26 März 30 März nicht 26 März Tag nicht 33 1 Tag spätestens einen Monat 30 frühestens sechs Monate einem Jahr drei Monaten 29 einer nicht 31 Jänner 2027 spätestens 31 Dezember 2026 Monate drei Jahren zwei Wochen einer 107 nicht zwei Wochen einem nicht 106 34 Tag nicht nicht Tagen eine höchstens ein Monat 19 20 1159 31 Dezember 2024 31 Dezember 2026 nicht 1 Jänner 2027 drei Jahre frühestens ein Jahr dreißig Jahre sechs Monate nicht zehn Jahre drei Jahre nicht nicht nicht eine mindestens vier Wochen 157 12 März 2026 drei Jahre 12 März 2027 12 März 2030 drei Jahren 1486 spätestens 10 Jahren 6 10 Jahre 13 eine nicht 3 Dezember 2026 3 Dezember 2029 4 Dezember 2029 nicht einen 31 Dezember 278 279 fünf Monate ein neun Monaten 22 Monate 21 einen 22 nicht 18 nicht 31 Dezember 2026 31 Mai 2027 31 August 2027 30 September 2027 Tag 31 Oktober 2022 31 Dezember 2019 31 Dezember 2020 2020 31 Dezember 2021 2021 2 Jänner 2023 31 Dezember 2022 ein ein 30 Dezember 2022 2022 2 Oktober 2023 2019 30 September 2020 2020 30 September 2021 2021 30 September 2022 nicht Oktober 2022 30 Juni 2023 neun Monate neun Monate nicht 22 Juli 2019 30 Juni 2022 zwölf Monate 31 Oktober 2022 nicht 2 19 Tage Tag nicht Wochen eine Monaten Monats nicht 33 eine nicht ein Tag nicht 17 24 Dezember eine 33 2 108 3 nicht eine nicht Tage nicht Tagen"
-BELEGE = "NOR40254634 NOR40235311 NOR40145137 NOR40280810 NOR40280811 NOR40150743 NOR40124567 NOR40124564 NOR40124905 NOR40124990 NOR40106053 NOR40105052 NOR40030256 NOR40162337 NOR40245435 NOR40279239 NOR40162338 NOR40204682 NOR40204683 NOR40176283 NOR40279639 NOR40237220 NOR40237226 NOR40279617 NOR40105103 NOR40162138 NOR40273695 NOR40123098 NOR12097081 NOR12092403 NOR12092388 NOR40198599 NOR40273789 NOR40204947 NOR40108842 NOR40153328 NOR12036592 NOR40214165 NOR40167724 NOR40275603 NOR40029832 NOR40167773 NOR12037024 NOR40249084 NOR40254631 NOR40096031"
+ZAHLEN = "ein ein ein eine Tagen ein keine 25 Dezember 2026 Tage Werktag einem Werktag 24 Dezember Tage eine ein höchstens ein zwei Wochen 71 33 drei Monate 308 49 50 ein Tage einen vier Wochen drei Monaten 67 10 Dezember 2026 zwei Wochen 24 Dezember 28 Dezember 2026 29 Dezember nicht 14 Tagen 461 2 15 Juli 17 August 24 Dezember 6 Jänner 222 39 4 23 ein eine einen 27 nicht vier Wochen 14 Tage 521 nicht ein einen 14 Tagen 397 einer 26 November 2026 24 Dezember 6 Jänner 7 Jänner 2027 eine 14 Tage 11 kein einem 18 50 Euro 1 höchstens zwölf Monate 12 nicht ein 3 nicht spätestens einen Monat nicht 3 keine 14 Tage ein zwei Werktagen 13 zwei Jahre ein Jahr ein Jahr 10 4 933 4 nicht 9 14 Tagen 30 Tagen 5 12 März 2027 14 Tage 26 März 30 März nicht 26 März Tag nicht 33 1 Tag spätestens einen Monat 30 frühestens sechs Monate einem Jahr drei Monaten 29 einer nicht 31 Jänner 2027 spätestens 31 Dezember 2026 Monate drei Jahren zwei Wochen einer 107 nicht zwei Wochen einem nicht 106 34 Tag nicht nicht Tagen eine höchstens ein Monat 19 20 1159 31 Dezember 2024 31 Dezember 2026 nicht 1 Jänner 2027 drei Jahre frühestens ein Jahr dreißig Jahre sechs Monate nicht zehn Jahre drei Jahre nicht nicht nicht eine mindestens vier Wochen 157 12 März 2026 drei Jahre 12 März 2027 12 März 2030 drei Jahren 1486 spätestens 10 Jahren 6 10 Jahre 13 eine nicht 3 Dezember 2026 3 Dezember 2029 4 Dezember 2029 nicht einen 31 Dezember Tag einen nicht nicht 278 279 fünf Monate acht Monaten 27 ein neun Monaten 22 Monate 21 22 fünf Monate nicht 18 nicht 31 Dezember 2026 31 Mai 2027 31 August 2027 30 September 2027 Tag 31 Dezember nicht einem Tag 31 Oktober 2022 22 Juli 2019 30 Juni 2022 zwölf Monate 31 Oktober 2022 nicht 2 19 1 30 Oktober 2022 30 Juni 2023 neun Monate neun Monate nicht Tage Tag nicht Wochen eine Monaten Monats nicht 33 eine nicht ein Tag nicht 17 24 Dezember eine 33 2 108 3 nicht eine nicht Tage nicht Tagen"
+BELEGE = "NOR40254634 NOR40235311 NOR40145137 NOR40280810 NOR40280811 NOR40150743 NOR40124567 NOR40124564 NOR40124905 NOR40124990 NOR40106053 NOR40105052 NOR40030256 NOR40162337 NOR40245435 NOR40279239 NOR40162338 NOR40204682 NOR40204683 NOR40176283 NOR40279639 NOR40237220 NOR40237226 NOR40279617 NOR40105103 NOR40162138 NOR40273695 NOR40123098 NOR12097081 NOR12092403 NOR12092388 NOR40198599 NOR40273789 NOR40204947 NOR40108842 NOR40153328 NOR12036592 NOR40214165 NOR40167724 NOR12160322 NOR40275603 NOR40029832 NOR40167773 NOR12037024 NOR40249084 NOR40254631 NOR40096031"
 ZAHLWORT = (r"\d+|\b(?:ein(?:e[rmn]?)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|vierzehn|dreißig)\b"
             r"|\b(?:Tag(?:e|en)?|Werktag(?:e|en)?|Woche(?:n)?|Monat(?:e|en|s)?|Jahr(?:e|en|s)?|Euro|Uhr|Jänner|Februar|März|April|Mai|Juni"
             r"|Juli|August|September|Oktober|November|Dezember|frühestens|spätestens|höchstens|mindestens|nicht|kein(?:e)?)\b")
@@ -141,8 +156,10 @@ MONATE = "Jänner Februar März April Mai Juni Juli August September Oktober Nov
 BEREICH = {"behoerde": "Behörde und Steuer", "gericht": "Gericht", "kauf": "Kauf und Vertrag", "wohnen": "Wohnen",
            "arbeit": "Arbeit", "familieErbe": "Familie und Erbe", "schaden": "Schaden und Verjährung", "firma": "Firma: Jahresabschluss"}
 # Daten im Beispieltext, die nicht als Literal im Satz stehen: rechnerisches Ende und Grenzen der Hemmung.
-SOLL_SUMMEN = "7f98368aef 5e0332b33d 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 7f98368aef 6cb44e4181 af9156807a 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 7f98368aef 05a19cff13 2514cc5a51 502ac4d923 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 7f98368aef 84a3c51d60 f321942b8d e6fd16942d 7f98368aef eb0bc64c1a 16225e9fa5 e9e4e3b35d 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
-SOLL_REST = "8df0cb56c2"
+SOLL_SUMMEN = "7f98368aef 5e0332b33d 6324f89e25 43f6406b4c b70d19fb79 4d2dfedc52 3eb21dae51 2f6e5dcdd2 bc1ecb9290 f8134dea75 7f98368aef 6cb44e4181 af9156807a 108687b4a2 b457d2018e 230b8c49e7 3f64b586ab df63ab9639 7f98368aef edeeb1db8f b3c81d6c58 13f1c423f5 964008dcbd 8100915d44 7c4b6499b6 7f98368aef 7cec280e26 796257c33c ae9d8a4a0a e0ae945207 7f98368aef 05a19cff13 2514cc5a51 502ac4d923 7f98368aef 8681d2e1d2 5d36afffe2 7b4b252f85 d4219c36ac 7f98368aef 84a3c51d60 f321942b8d e6fd16942d 7f98368aef fcba77d778 d899fdf240 e9e4e3b35d b341d50ce0 f0cf6f237a c9adeb5d12 fe04c572c0 3b6123f5f2 7d01b0e718 e9bf925829 e99d82dfdb 1b1b9675f0"
+SOLL_REST = "0aebce5253"
+# Die Fehlerseite zu § 4 Abs 3 COVID-19-GesG, als Ganzes.
+SOLL_FEHLERSEITE = "ccada39ab1"
 ZUSAETZLICH = {"behoerde": {(2026, 12, 24), (None, 12, 24)}, "gericht": {(None, 12, 24), (None, 1, 6)}, "kauf": {(None, 3, 26)},
                "familieErbe": {(2026, 3, 12)}}
 
@@ -191,6 +208,35 @@ else:
 if covid_zeilen != SOLL_COVID:
     fehler.append("COVID-Tabelle geändert: " + " / ".join(z for z in covid_zeilen if z not in SOLL_COVID or True)[:600])
 haupt = alle_zeilen if covid_ab is None else alle_zeilen[:covid_ab] + alle_zeilen[covid_bis:]
+
+
+def datum(t: tuple) -> str:
+    return f"{t[2]}. {MONATE[t[1] - 1]} {t[0]}"
+
+
+def jahreszeile(jahr: int) -> str:
+    """Zeile der Tabelle zum 31. Dezember aus den `= .ja`-Tagen von `jahresabschluss_covid_zeilen`."""
+    satz = abschnitt("theorem jahresabschluss_covid_zeilen ", "decide +kernel")
+    ja = re.findall(rf"(aufstellung|offenlegung)Rechtzeitig ⟨{jahr}, 12, 31⟩ ⟨(\d+), (\d+), (\d+)⟩(?: \.(\w+))? = \.ja", satz)
+    tage = {(art, w): datum((int(j), int(m), int(t))) for art, j, m, t, w in ja}
+    mit = tage.get(("aufstellung", "ja"))
+    ohne = tage.get(("aufstellung", "nein"))
+    spaeter = mit if ohne else "keine Verlängerung"
+    return f"| {jahr} | {ohne or mit} | {spaeter} | {tage.get(('offenlegung', ''))} |"
+
+
+jahr_ab = haupt.index(JAHR_KOPF) if JAHR_KOPF in haupt else None
+if jahr_ab is None:
+    fehler.append("Kopfzeile der Tabelle zum 31. Dezember fehlt oder geändert")
+else:
+    jahr_bis = jahr_ab + 2
+    while jahr_bis < len(haupt) and haupt[jahr_bis].startswith("|"):
+        jahr_bis += 1
+    ist_jahre = haupt[jahr_ab + 2:jahr_bis]
+    soll_jahre = [jahreszeile(j) for j in (2019, 2020, 2021, 2022)]
+    if ist_jahre != soll_jahre:
+        fehler.append(f"Tabelle zum 31. Dezember: {ist_jahre} statt {soll_jahre}")
+    haupt = haupt[:jahr_ab] + haupt[jahr_bis:]
 if [z for z in haupt if z.startswith("| Anlass")] != [KOPF] * len(BEREICH):
     fehler.append("Eine Kopfzeile der Tabellen fehlt oder ist geändert")
 seite_zeilen = [[c.strip() for c in z.strip("|").split("|")] for z in haupt
@@ -290,6 +336,19 @@ for text, name, extra in pruefen:
         fehler.append(f"Daten ohne Satz {name}: {sorted(fremd, key=str)}")
 
 
+# Antworttexte der Fragen zum Jahresabschluss: jedes Datum steht im Satz darunter.
+FRAGEN = (ROOT / "AustrianLawLean/Fragen/Alltagsfristen.lean").read_text(encoding="utf-8")
+for name in ("frage_jahresabschluss_fristen_2026", "frage_jahresabschluss_2021", "frage_jahresabschluss_2022"):
+    davor = FRAGEN[:FRAGEN.index(f"theorem {name} ")]
+    frage = " ".join(davor[davor.rindex("/--"):].split())
+    ab = FRAGEN.index(f"theorem {name} ")
+    satz = FRAGEN[ab:FRAGEN.index("decide +kernel", ab)]
+    erlaubt = {(int(j), int(m), int(t)) for j, m, t in re.findall(r"⟨(\d{4}), (\d+), (\d+)⟩", satz)}
+    fremd = {d for d in daten(frage) if d not in erlaubt}
+    if fremd:
+        fehler.append(f"{name}: Daten in Frage oder Antwort ohne Satz: {sorted(fremd, key=str)}")
+
+
 def pruefsumme(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
@@ -297,9 +356,11 @@ def pruefsumme(text: str) -> str:
 tabellenzeilen = [z for z in alle_zeilen if z.startswith("|") and not z.startswith("|---")]
 ist_summen = " ".join(pruefsumme(z) for z in tabellenzeilen)
 ist_rest = pruefsumme("\n".join(z for z in alle_zeilen if not z.startswith("|") or z.startswith("|---")))
+ist_fehlerseite = pruefsumme((ROOT / "site/fehler/covid-gesg-bilanzstichtage.md").read_text(encoding="utf-8"))
 if "--summen" in sys.argv:
     print(ist_summen)
     print(ist_rest)
+    print(ist_fehlerseite)
     sys.exit(0)
 if ist_summen != SOLL_SUMMEN:
     for i, (a, b) in enumerate(zip(ist_summen.split(), SOLL_SUMMEN.split())):
@@ -308,6 +369,8 @@ if ist_summen != SOLL_SUMMEN:
             break
     if len(ist_summen.split()) != len(SOLL_SUMMEN.split()):
         fehler.append(f"{len(ist_summen.split())} Tabellenzeilen statt {len(SOLL_SUMMEN.split())}")
+if ist_fehlerseite != SOLL_FEHLERSEITE:
+    fehler.append("Fehlerseite covid-gesg-bilanzstichtage.md geändert")
 if ist_rest != SOLL_REST:
     fehler.append("Text außerhalb der Tabellen geändert")
 

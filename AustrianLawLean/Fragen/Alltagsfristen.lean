@@ -44,16 +44,16 @@ theorem frage_jahresabschluss_fristen_2026 :
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 10, 1⟩ = .nein ∧
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 5, 31⟩ .nein = .ja ∧
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 6, 1⟩ .nein = .nein ∧
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 8, 31⟩ = .ja ∧
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 9, 1⟩ = .nein := by
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 8, 31⟩ = some .ja ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 9, 1⟩ = some .nein := by
   decide +kernel
 
 /-- **Frage:** Galt für den Abschluss zum 31. Dezember 2021 noch die längere COVID-Frist?
-    **Antwort:** Ja, Sie hatten zwölf statt neun Monate zum Einreichen. Sicher rechtzeitig war das bis Freitag, 30. Dezember 2022. Nach dem
-    Gesetzestext reichte auch Montag, 2. Jänner 2023. -/
+    **Antwort:** Ja, Sie hatten zwölf statt neun Monate zum Einreichen: bis Montag, 2. Jänner 2023, weil der 31. Dezember 2022 ein
+    Samstag war. -/
 theorem frage_jahresabschluss_2021 :
     UGB.JahresabschlussPandemie.regel ⟨2021, 12, 31⟩ = .verlaengert ∧
-    UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2021, 12, 31⟩ ⟨2022, 12, 30⟩ = .ja ∧
+    UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2021, 12, 31⟩ ⟨2022, 12, 31⟩ = .ja ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2021, 12, 31⟩ ⟨2023, 1, 2⟩ = .ja ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2021, 12, 31⟩ ⟨2023, 1, 3⟩ = .nein := by decide +kernel
 

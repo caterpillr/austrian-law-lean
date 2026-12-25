@@ -201,22 +201,33 @@ Hier geht es um GmbH und AG, auch um GmbH & Co KG ohne einen Menschen als Vollha
 
 | Anlass | Dauer | Ab wann | Freie Tage | Versäumt? | Paragraph und Modell |
 |---|---|---|---|---|---|
-| Jahresabschluss aufstellen und dem Aufsichtsrat vorlegen | 5 Monate | Ende des Geschäftsjahrs | nächster Werktag, der 24.12. zählt | Zwangsstrafen gegen Geschäftsführung und Gesellschaft | [§ 222 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275560/NOR40275560.html), [§ 284](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276908/NOR40276908.html) · [Modell](AustrianLawLean/UGB/JahresabschlussPandemie.lean) |
-| Jahresversammlung: über Gewinn und Entlastung beschließen, bei der GmbH auch den Abschluss feststellen | 8 Monate | Ende des Geschäftsjahrs | hier nicht geprüft, früher handeln | Bei der GmbH gelten spätere Beschlüsse trotzdem; die Geschäftsführung kann haften | [§ 35 GmbHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12038609/NOR12038609.html), [§ 104 AktG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275540/NOR40275540.html) · [Modell](AustrianLawLean/GmbHG/Generalversammlung34.lean) |
+| Jahresabschluss aufstellen und dem Aufsichtsrat vorlegen (falls es einen gibt) | 5 Monate | Ende des Geschäftsjahrs | nächster Werktag, der 24.12. zählt | Zwangsstrafen gegen Geschäftsführung und Gesellschaft | [§ 222 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275560/NOR40275560.html), [§ 284](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276908/NOR40276908.html) · [Modell](AustrianLawLean/UGB/JahresabschlussGliederung.lean) |
+| Jahresversammlung: über Gewinn und Entlastung beschließen, bei der GmbH auch den Abschluss feststellen | 8 Monate | Ende des Geschäftsjahrs | nicht sicher, früher handeln | AG: Zwangsstrafen gegen den Vorstand. GmbH: Spätere Beschlüsse gelten trotzdem; die Geschäftsführung kann haften | [§ 35 GmbHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12038609/NOR12038609.html), [§ 104 AktG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275540/NOR40275540.html), [§ 258](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216760/NOR40216760.html) · [Modell](AustrianLawLean/GmbHG/Generalversammlung34.lean) |
 | Abschluss beim Firmenbuch einreichen | 9 Monate | Ende des Geschäftsjahrs | nächster Werktag, der 24.12. zählt | Zwangsstrafen gegen Geschäftsführung und Gesellschaft, immer wieder | [§ 277 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275593/NOR40275593.html), [§ 283](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275584/NOR40275584.html) · [Modell](AustrianLawLean/UGB/OffenlegungJahresabschluss.lean) |
 
+* **Karfreitag:** Fällt der letzte Tag auf einen Karfreitag, ist nicht sicher, ob er beim Aufstellen und Einreichen rückt. Besser nicht bis dahin warten.
 * **Kleine und mittelgroße Gesellschaften** dürfen weniger einreichen ([§ 278 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40214165/NOR40214165.html), [§ 279](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167724/NOR40167724.html)).
-* **Genossenschaft:** Auch sie hat fünf Monate für den Abschluss. Beim Firmenbuch reichen nur größere Genossenschaften und solche mit Konzern ein, binnen neun Monaten
+* **Genossenschaft:** Auch sie hat fünf Monate für den Abschluss; die Generalversammlung beschließt darüber binnen acht Monaten ([§ 27a GenG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12160322/NOR12160322.html)).
+  Beim Firmenbuch reichen nur größere Genossenschaften und solche mit Konzern ein, binnen neun Monaten
   ([§ 22 GenG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275603/NOR40275603.html)).
-* **Verein:** Fünf Monate für die Einnahmen-Ausgaben-Rechnung mit Vermögensübersicht ([§ 21 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40029832/NOR40029832.html)); große Vereine stellen einen
-  Jahresabschluss auf ([§ 22 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html)).
-* **Privatstiftung:** Ihr Jahresabschluss steht nicht im Firmenbuch ([§ 18 PSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037024/NOR12037024.html)).
+* **Verein:** Fünf Monate für die Einnahmen-Ausgaben-Rechnung mit Vermögensübersicht ([§ 21 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40029832/NOR40029832.html)), bei großen Vereinen
+  ebenso für den Jahresabschluss ([§ 22 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html)).
+* **Privatstiftung:** Auch sie hat fünf Monate für den Abschluss. Ins Firmenbuch kommt er nicht ([§ 18 PSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037024/NOR12037024.html)).
 * Die Fristen für die Steuererklärung sind hier nicht erfasst.
 
 **Beispiel:** Ihr Geschäftsjahr endet am Donnerstag, 31. Dezember 2026. Der Abschluss ist bis Montag, 31. Mai 2027, aufzustellen, die Versammlung
 bis Dienstag, 31. August 2027, abzuhalten, eingereicht wird bis Donnerstag, 30. September 2027.
 
-**In der COVID-Zeit galt länger.** Maßgebend ist der Bilanzstichtag, also der letzte Tag des Geschäftsjahrs:
+**In der COVID-Zeit galt länger.** Maßgebend ist der Bilanzstichtag, also der letzte Tag des Geschäftsjahrs. Geschäftsjahr bis 31. Dezember:
+
+| Geschäftsjahr bis 31. Dezember | aufstellen bis | wegen der Pandemie spätestens | einreichen bis |
+|---|---|---|---|
+| 2019 | 2. Juni 2020 | 30. September 2020 | 31. Dezember 2020 |
+| 2020 | 31. Mai 2021 | 30. September 2021 | 31. Dezember 2021 |
+| 2021 | 31. Mai 2022 | 30. September 2022 | 2. Jänner 2023 |
+| 2022 | 31. Mai 2023 | keine Verlängerung | 2. Oktober 2023 |
+
+Die längere Zeit zum Aufstellen galt nur, wenn es wegen der Pandemie nicht früher ging. Endet Ihr Geschäftsjahr an einem anderen Tag:
 
 | Bilanzstichtag | aufstellen bis | einreichen bis | Bestimmung |
 |---|---|---|---|
@@ -226,12 +237,9 @@ bis Dienstag, 31. August 2027, abzuhalten, eingereicht wird bis Donnerstag, 30. 
 
 Seit dem Bilanzstichtag 31. Oktober 2022 gilt wieder die übliche Frist.
 
-* **Stichtag 31. Dezember:** 2019 war bis 31. Dezember 2020 einzureichen, 2020 bis 31. Dezember 2021, 2021 bis 2. Jänner 2023 (der 31. Dezember 2022
-  war ein Samstag; ein Urteil des Oberlandesgerichts Wien nennt den 30. Dezember 2022), 2022 wie üblich bis 2. Oktober 2023. Aufgestellt werden
-  durfte für 2019 bis 30. September 2020, für 2020 bis 30. September 2021 und für 2021 bis 30. September 2022, wenn es wegen der Pandemie nicht früher ging.
-* **Oktober 2022:** Der 30. Juni 2023 ist kürzer als neun Monate. Ob Sie für diese Stichtage trotzdem neun Monate hatten, ist nicht sicher.
 * **Jahresversammlung:** Sie durfte bei Bilanzstichtagen vom 22. Juli 2019 bis 30. Juni 2022 bis zwölf Monate nach dem Stichtag stattfinden, bis 31. Oktober 2022
   ist das nicht sicher ([§ 2 COVID-19-GesG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249084/NOR40249084.html)).
+* **1. bis 30. Oktober 2022:** Der 30. Juni 2023 ist kürzer als neun Monate. Ob Sie für diese Bilanzstichtage trotzdem neun Monate hatten, ist nicht sicher.
 
 ## Freie Tage und Post
 

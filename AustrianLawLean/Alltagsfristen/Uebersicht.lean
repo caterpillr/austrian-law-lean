@@ -41,7 +41,7 @@ Fachfunktion macht, wenn die Frist rechnerisch am 24. Dezember 2026 (Donnerstag)
 (`beispiel`, `beispiel_…`). Die Test-Datei vergleicht die Seite mit diesem Modul.
 
 Nur gelesen, ohne Lean-Rechnung zum freien Tag: die Zellen ‚hier nicht geprüft‘ (Arbeitnehmerveranlagung, Verbraucherkredit,
-Kündigungsentschädigung, Jahresversammlung) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
+Kündigungsentschädigung) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
 
 ## Rechtsprechung
 
@@ -76,7 +76,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -287,6 +287,8 @@ inductive Frei
   | keine
   /-- Im Modell nicht gerechnet. -/
   | nichtErfasst
+  /-- Gerechnet, aber offen: Ob das Ende rückt, sagt der Text nicht. -/
+  | offen
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
@@ -300,7 +302,8 @@ def frei : Zeile → Frei
   | .schadenersatz | .rechnungen | .allgemeineVerjaehrung => .ohneHeiligabend
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
-  | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .jahresabschlussVersammlung => .nichtErfasst
+  | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung => .nichtErfasst
+  | .jahresabschlussVersammlung => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -405,7 +408,7 @@ theorem wirkt_anfechtung (k : AVG.Fristen.Kalender) (v z : Datum) :
 
 /-- Firma, nach der Pandemie (Bilanzstichtag nach dem 30. Oktober 2022): Aufstellen und Einreichen rechnen mit der Dauer der Tabelle, die Versammlung mit ihrer Achtmonatsfrist. -/
 theorem wirkt_firma (s t : Datum) (w : Grundlagen.Wertung.Wertung) (k : Grundlagen.Fristende.Fristkalender)
-    (h : Datum.lt UGB.JahresabschlussPandemie.letzterStichtag s = true) :
+    (h : Datum.lt UGB.JahresabschlussPandemie.letzterStichtag s = true) (ht : Datum.le t s = false) :
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig s t w =
       UGB.RechnungslegungFristen.rechtzeitigBis
         (UGB.RechnungslegungFristen.monateAbBeginn s.folgetag (dauer .jahresabschlussAufstellen).zahl) t ∧
@@ -414,7 +417,7 @@ theorem wirkt_firma (s t : Datum) (w : Grundlagen.Wertung.Wertung) (k : Grundlag
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig s t = UGB.JahresabschlussPandemie.offenlegungRechtzeitig s t ∧
     GmbHG.Generalversammlung34.achtMonateEnde35 k s.folgetag =
       UGB.JahresabschlussPandemie.monateEnde k s.folgetag (dauer .jahresabschlussVersammlung).zahl :=
-  ⟨(UGB.JahresabschlussPandemie.pandemie_vorbei s t w h).2, (UGB.JahresabschlussPandemie.pandemie_vorbei s t w h).1, rfl, rfl⟩
+  ⟨(UGB.JahresabschlussPandemie.pandemie_vorbei s t w h ht).2, (UGB.JahresabschlussPandemie.pandemie_vorbei s t w h ht).1, rfl, rfl⟩
 
 /-! ## Zahl und Einheit der Tabelle an den Fachfunktionen, an festen Tagen -/
 
@@ -514,8 +517,8 @@ theorem dauer_passt_firma :
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2026, 12, 31⟩ ((dauer .jahresabschlussAufstellen).ab ⟨2026, 12, 31⟩) .ja = .ja ∧
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 6, 1⟩ .ja = .nein ∧
     UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩
-      ((dauer .jahresabschlussVersammlung).ab ⟨2026, 12, 31⟩) = .ja ∧
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 9, 1⟩ = .nein ∧
+      ((dauer .jahresabschlussVersammlung).ab ⟨2026, 12, 31⟩) = some .ja ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 9, 1⟩ = some .nein ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 12, 31⟩ ((dauer .jahresabschlussEinreichen).ab ⟨2026, 12, 31⟩) = .ja ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 10, 1⟩ = .nein := by decide +kernel
 
@@ -526,7 +529,7 @@ def Frei.nachHeiligabend : Frei → Option Tag
   | .auchHeiligabend => some (tagNr 2026 12 28)
   | .ohneHeiligabend => some (tagNr 2026 12 24)
   | .ruht => some (tagNr 2027 1 7)
-  | .keine | .nichtErfasst => none
+  | .keine | .nichtErfasst | .offen => none
 
 /-- Verwaltung, Finanzamt, Kündigungsanfechtung: Was die Fachfunktion rechnet, entspricht der Spalte „Freie Tage“. -/
 theorem frei_passt_verwaltung :
@@ -636,9 +639,58 @@ theorem frei_passt_firma :
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 12, 7⟩ .nein = .ja ∧
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2026, 7, 5⟩ ⟨2026, 12, 8⟩ .nein = .nein ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 3, 5⟩ ⟨2026, 12, 7⟩ = .ja ∧
-    UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 3, 5⟩ ⟨2026, 12, 8⟩ = .nein := by decide +kernel
+    UGB.OffenlegungJahresabschluss.einreichungRechtzeitig ⟨2026, 3, 5⟩ ⟨2026, 12, 8⟩ = .nein ∧
+    (frei .jahresabschlussVersammlung).nachHeiligabend = none ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2026, 4, 5⟩ ⟨2026, 12, 5⟩ = some .ja ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2026, 4, 5⟩ ⟨2026, 12, 7⟩ = some .offen := by decide +kernel
 
 /-! ## Die Tabelle „In der COVID-Zeit galt länger“ -/
+
+/-- Monate zur Offenlegung, solange § 3a ganz galt. -/
+def covidOffenlegungMonate : Nat := 12
+/-- Monate zum Aufstellen, wenn es infolge der Pandemie nicht früher ging. -/
+def covidAufstellungMonate : Nat := 9
+/-- Tage, die die Hemmung im Frühjahr 2020 zur Offenlegungsfrist hinzufügt. -/
+def covidHemmungTage : Nat := 40
+
+/-- Die Dauern der COVID-Tabelle an den Fachfunktionen, je am ersten und letzten Bilanzstichtag des Zeitraums. -/
+theorem jahresabschluss_covid_dauer :
+    UGB.JahresabschlussPandemie.offenlegungEnden ⟨2019, 6, 22⟩ =
+      (Datum.plusTage (Datum.plusMonate ⟨2019, 6, 22⟩ (dauer .jahresabschlussEinreichen).zahl) covidHemmungTage,
+       Datum.plusTage (Datum.plusMonate ⟨2019, 6, 22⟩ (dauer .jahresabschlussEinreichen).zahl) covidHemmungTage) ∧
+    UGB.JahresabschlussPandemie.offenlegungEnden ⟨2019, 10, 14⟩ =
+      (Datum.plusMonate ⟨2019, 10, 14⟩ covidOffenlegungMonate, Datum.plusMonate ⟨2019, 10, 14⟩ covidOffenlegungMonate) ∧
+    UGB.JahresabschlussPandemie.offenlegungEnden ⟨2022, 6, 30⟩ =
+      (Datum.plusMonate ⟨2022, 6, 30⟩ covidOffenlegungMonate, Datum.plusMonate ⟨2022, 6, 30⟩ covidOffenlegungMonate) ∧
+    UGB.JahresabschlussPandemie.verlaengertBis ⟨2019, 10, 14⟩ =
+      UGB.RechnungslegungFristen.monateAbBeginn (Datum.folgetag ⟨2019, 10, 14⟩) covidAufstellungMonate ∧
+    UGB.JahresabschlussPandemie.verlaengertBis ⟨2022, 6, 30⟩ =
+      UGB.RechnungslegungFristen.monateAbBeginn (Datum.folgetag ⟨2022, 6, 30⟩) covidAufstellungMonate := by decide +kernel
+
+/-- Die Tabelle zum Geschäftsjahr bis 31. Dezember, je Jahr an beiden Seiten der Grenze: üblich aufstellen (ohne Unmöglichkeit), wegen der Pandemie spätestens (mit ihr), einreichen. Für 2022 gibt es keine Verlängerung. -/
+theorem jahresabschluss_covid_zeilen :
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2019, 12, 31⟩ ⟨2020, 6, 2⟩ .nein = .ja ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2019, 12, 31⟩ ⟨2020, 6, 3⟩ .nein = .nein ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2019, 12, 31⟩ ⟨2020, 9, 30⟩ .ja = .ja ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2019, 12, 31⟩ ⟨2020, 10, 1⟩ .ja = .nein ∧
+    UGB.JahresabschlussPandemie.offenlegungRechtzeitig ⟨2019, 12, 31⟩ ⟨2020, 12, 31⟩ = .ja ∧
+    UGB.JahresabschlussPandemie.offenlegungRechtzeitig ⟨2019, 12, 31⟩ ⟨2021, 1, 1⟩ = .nein ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2020, 12, 31⟩ ⟨2021, 5, 31⟩ .nein = .ja ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2020, 12, 31⟩ ⟨2021, 6, 1⟩ .nein = .nein ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2020, 12, 31⟩ ⟨2021, 9, 30⟩ .ja = .ja ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2020, 12, 31⟩ ⟨2021, 10, 1⟩ .ja = .nein ∧
+    UGB.JahresabschlussPandemie.offenlegungRechtzeitig ⟨2020, 12, 31⟩ ⟨2021, 12, 31⟩ = .ja ∧
+    UGB.JahresabschlussPandemie.offenlegungRechtzeitig ⟨2020, 12, 31⟩ ⟨2022, 1, 1⟩ = .nein ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2021, 12, 31⟩ ⟨2022, 5, 31⟩ .nein = .ja ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2021, 12, 31⟩ ⟨2022, 6, 1⟩ .nein = .nein ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2021, 12, 31⟩ ⟨2022, 9, 30⟩ .ja = .ja ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2021, 12, 31⟩ ⟨2022, 10, 1⟩ .ja = .nein ∧
+    UGB.JahresabschlussPandemie.offenlegungRechtzeitig ⟨2021, 12, 31⟩ ⟨2023, 1, 2⟩ = .ja ∧
+    UGB.JahresabschlussPandemie.offenlegungRechtzeitig ⟨2021, 12, 31⟩ ⟨2023, 1, 3⟩ = .nein ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2022, 12, 31⟩ ⟨2023, 5, 31⟩ .ja = .ja ∧
+    UGB.JahresabschlussPandemie.aufstellungRechtzeitig ⟨2022, 12, 31⟩ ⟨2023, 6, 1⟩ .ja = .nein ∧
+    UGB.JahresabschlussPandemie.offenlegungRechtzeitig ⟨2022, 12, 31⟩ ⟨2023, 10, 2⟩ = .ja ∧
+    UGB.JahresabschlussPandemie.offenlegungRechtzeitig ⟨2022, 12, 31⟩ ⟨2023, 10, 3⟩ = .nein := by decide +kernel
 
 /-- Die drei Zeilen an ihrem ersten und letzten Bilanzstichtag: 22. Juni bis 13. Oktober 2019 neun Monate und 40 Tage (1. Mai und 22. August 2020), 14. Oktober 2019 bis 30. Juni 2022 zwölf Monate und, wenn nötig, neun zum
     Aufstellen, 1. Juli bis 30. Oktober 2022 aufstellen bis 31. März und einreichen bis 30. Juni 2023; ab 31. Oktober 2022 gilt wieder die übliche Frist. -/
@@ -674,12 +726,12 @@ theorem jahresabschluss_covid_jahresende :
 
 /-- Die Jahresversammlung: acht Monate, die bis vor den 22. März 2020 endeten, blieben (Stichtag 21. Juli 2019); ab Stichtag 22. Juli 2019 bis 30. Juni 2022 zwölf, danach bis 31. Oktober 2022 ist es offen. -/
 theorem jahresabschluss_covid_versammlung :
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2019, 7, 21⟩ ⟨2020, 7, 20⟩ = .nein ∧
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2019, 7, 22⟩ ⟨2020, 7, 20⟩ = .ja ∧
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2022, 6, 30⟩ ⟨2023, 6, 30⟩ = .ja ∧
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2022, 7, 1⟩ ⟨2023, 6, 30⟩ = .offen ∧
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2022, 10, 31⟩ ⟨2023, 7, 3⟩ = .offen ∧
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2022, 11, 1⟩ ⟨2023, 7, 4⟩ = .nein := by decide +kernel
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2019, 7, 21⟩ ⟨2020, 7, 20⟩ = some .nein ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2019, 7, 22⟩ ⟨2020, 7, 20⟩ = some .ja ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2022, 6, 30⟩ ⟨2023, 6, 30⟩ = some .ja ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2022, 7, 1⟩ ⟨2023, 6, 30⟩ = some .offen ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2022, 10, 31⟩ ⟨2023, 7, 3⟩ = some .offen ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) ⟨2022, 11, 1⟩ ⟨2023, 7, 4⟩ = some .nein := by decide +kernel
 
 /-- Die Aufkündigungsfrist rückt nicht: Zum 31. August 2027 ist der letzte Tag der Zustellung Samstag, der 31. Juli. -/
 theorem frei_passt_kuendigung :
@@ -774,7 +826,7 @@ theorem beispiel_schaden :
 /-- Geschäftsjahr bis 31. Dezember 2026: aufstellen bis 31. Mai, Versammlung bis 31. August, einreichen bis 30. September 2027. -/
 theorem beispiel_firma :
     UGB.JahresabschlussPandemie.aufstellungRechtzeitig (beispiel .firma).1 ⟨2027, 5, 31⟩ .ja = .ja ∧
-    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) (beispiel .firma).1 ⟨2027, 8, 31⟩ = .ja ∧
+    UGB.JahresabschlussPandemie.versammlungRechtzeitig (argKalender .offen) (beispiel .firma).1 ⟨2027, 8, 31⟩ = some .ja ∧
     UGB.OffenlegungJahresabschluss.einreichungRechtzeitig (beispiel .firma).1 (beispiel .firma).2 = .ja := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
