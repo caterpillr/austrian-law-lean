@@ -32,7 +32,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 ## Geltungsbeginn
 
 Modelliert ist die gelesene Fassung. `anzeigeRechtzeitig`, `aufbewahrungspflicht`, `untersagungHoechstens`, `fortbildungErfuellt` und
-`kursNachUnterbrechung` geben für frühere Tage `none`; die übrigen Funktionen haben kein Datum und gelten nur für die heutige Fassung. Die Tage stehen im RIS bei den Dokumenten; § 62a
+`kursNachUnterbrechung` geben für frühere Tage `none`. Die übrigen Regeln sind ohne Datum formuliert; die Antwort für einen
+bestimmten Tag geben die Funktionen mit der Endung `Am`, die vor dem Beginn der gelesenen Fassung `none` liefern (§§ 22 und 42d:
+vorsichtig ab dem 18. Jänner 2016 bzw. 1. Jänner 2014). Die Tage stehen im RIS bei den Dokumenten; § 62a
 nennt die Novellen dazu: § 9 Abs 1 und 2 seit 25. Oktober 2013 (§ 62a Abs 6 Z 3), § 8 Abs 1 seit 1. November 2013 (Z 1), § 37 in der
 Fassung ohne Abs 2 und 3 seit 27. September 2013 (Z 4, RIS „ab 2013-09-27“), § 6a seit 30. Oktober 2019 (RIS), § 22 seit 18. Jänner
 2016, § 22a seit 1. Juli 2018 (§ 62a Abs 12). Die früheren Fassungen sind nicht gelesen.
@@ -408,5 +410,43 @@ def zuStreichen : Anlass → Bool
 example : zuStreichen (.zeitweiligerVerzicht ⟨2022, 1, 1⟩ ⟨2025, 1, 1⟩) = false := by decide +kernel
 example : zuStreichen (.zeitweiligerVerzicht ⟨2022, 1, 1⟩ ⟨2025, 1, 2⟩) = true := by decide +kernel
 example : zuStreichen .dauernderVerzicht = true := by decide
+
+/-! ## Antworten für einen Stichtag -/
+
+/-- `x` gilt nur, wenn der Stichtag nicht vor `beginn` liegt; davor weiß das Modell nichts (`none`). -/
+def abStichtag {α : Type} (beginn stichtag : Datum) (x : α) : Option α :=
+  if Datum.lt stichtag beginn then none else some x
+
+/-- § 5 Abs 1 bis 4 am Tag der Anwendung; § 5 Abs 2 in dieser Fassung seit 27. September 2013. -/
+def ohneAnordnungAm (stichtag : Datum) (f : Arzneimittelfall) : Option Wertung :=
+  abStichtag ⟨2013, 9, 27⟩ stichtag (ohneAnordnung f)
+
+/-- § 6a Abs 1, 3 und 4 am Tag des Verdachts; seit 30. Oktober 2019. -/
+def anzeigepflichtAm (stichtag : Datum) (l : Anzeigelage) : Option Wertung :=
+  abStichtag ⟨2019, 10, 30⟩ stichtag (anzeigepflicht l)
+
+/-- § 6a Abs 2 am Tag des Verdachts; seit 30. Oktober 2019. -/
+def anzeigeUnterschiebungAm (stichtag : Datum) (l : Anzeigelage) : Option Wertung :=
+  abStichtag ⟨2019, 10, 30⟩ stichtag (anzeigeUnterschiebung l)
+
+/-- § 8 Abs 1: Anzeigepflicht für eine Geburt am Tag `stichtag`; seit 1. November 2013. -/
+def meldepflichtigAm (stichtag : Datum) (g : Geburtsfall) : Option Bool :=
+  abStichtag ⟨2013, 11, 1⟩ stichtag (meldepflichtig g)
+
+/-- § 22 Abs 1 am Tag der Entscheidung. -/
+def zuEntziehenAm (stichtag : Datum) (v : Voraussetzungen) : Option Wertung :=
+  abStichtag ⟨2016, 1, 18⟩ stichtag (zuEntziehen v)
+
+/-- § 42d Abs 1 am Tag der Streichung. -/
+def zuStreichenAm (stichtag : Datum) (a : Anlass) : Option Bool :=
+  abStichtag ⟨2014, 1, 1⟩ stichtag (zuStreichen a)
+
+example : anzeigepflichtAm ⟨2019, 10, 29⟩ beispielWille = none := by decide +kernel
+example : anzeigepflichtAm ⟨2019, 10, 30⟩ beispielWille = some .nein := by decide +kernel
+example : ohneAnordnungAm ⟨2013, 9, 26⟩ (.prophylaxe true true) = none := by decide +kernel
+example : anzeigeUnterschiebungAm ⟨2019, 10, 29⟩ beispielWille = none := by decide +kernel
+example : meldepflichtigAm ⟨2013, 10, 31⟩ .totgeburt = none := by decide +kernel
+example : zuEntziehenAm ⟨2016, 1, 17⟩ ⟨.ja, .ja, .ja, .ja, .ja⟩ = none := by decide +kernel
+example : zuStreichenAm ⟨2013, 12, 31⟩ .entziehung = none := by decide +kernel
 
 end AustrianLawLean.HebG.Pflichten

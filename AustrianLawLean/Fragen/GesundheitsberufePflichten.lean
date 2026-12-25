@@ -18,11 +18,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
     ärztliche Anordnung ein wehenhemmendes Mittel geben?
     **Antwort:** Ja. Bei Gefahr im Verzug genügt nach § 5 Abs 2 HebG, dass ärztliche Hilfe nicht rechtzeitig erreichbar ist. Auf die
     Einweisung in eine Krankenanstalt kommt es dann nicht an. -/
-theorem frage_wehenmittel : HebG.Pflichten.ohneAnordnung (.wehenmittel .ja .nein .offen) = .ja := by decide
+theorem frage_wehenmittel : HebG.Pflichten.ohneAnordnungAm ⟨2026, 12, 25⟩ (.wehenmittel .ja .nein .offen) = some .ja := by decide +kernel
 
 /-- **Frage:** Ein Kind kommt ohne jedes Lebenszeichen mit 480 Gramm zur Welt. Muss die Hebamme die Geburt beim Standesamt anzeigen?
     **Antwort:** Nein. Unter 500 Gramm ist es eine Fehlgeburt, und Fehlgeburten sind nach § 8 Abs 1 HebG nicht anzuzeigen. -/
-theorem frage_fehlgeburt : HebG.Pflichten.meldepflichtig (HebG.Pflichten.geburtsfall false 480) = false := by decide
+theorem frage_fehlgeburt : HebG.Pflichten.meldepflichtigAm ⟨2026, 12, 25⟩ (HebG.Pflichten.geburtsfall false 480) = some false := by decide +kernel
 
 /-- **Frage:** Kann eine vorläufige Untersagung wegen Suchtmittelmissbrauchs ein halbes Jahr dauern?
     **Antwort:** Nein. Die Untersagung nach § 22a Abs 2 HebG dauert höchstens sechs Wochen und kann um höchstens weitere sechs Wochen
@@ -36,7 +36,7 @@ theorem frage_fortbildung_mtd : MTDG.Pflichten.fortbildungErfuellt ⟨2025, 1, 1
 
 /-- **Frage:** Ich mache mich als Logopäde selbständig. Reicht eine Haftpflichtversicherung über 300 000 Euro je Schadensfall?
     **Antwort:** Nein. § 40 Abs 2 Z 1 MTD-Gesetz 2024 verlangt mindestens 400 000 Euro je Versicherungsfall. -/
-theorem frage_versicherung_mtd : MTDG.Pflichten.vertragGenuegt ⟨30000000, none, false⟩ = false := by decide
+theorem frage_versicherung_mtd : MTDG.Pflichten.vertragGenuegtAm ⟨2026, 12, 25⟩ ⟨30000000, none, false⟩ = some false := by decide +kernel
 
 /-- **Frage:** Ich bin Diätologin mit eigener Praxis. Ein Befund liegt seit mehr als zehn Jahren im Archiv (Beginn der Aufbewahrung am
     1. März 2025 angenommen, gefragt am 2. März 2035). Muss ich ihn noch aufbewahren?
@@ -49,24 +49,24 @@ theorem frage_aufbewahrung_mtd : MTDG.Pflichten.aufbewahren true ⟨2025, 3, 1�
     **Antwort:** Nein, nach dem Wortlaut von § 45 Abs 6 Z 2 PThG 2024 nicht: Anders als bei Hebammen und MTD-Berufen steht dort keine
     Ausnahme für unmittelbare Gefahr. Andere Pflichten, etwa zur Verhinderung bevorstehender Straftaten, sind damit nicht geprüft. -/
 theorem frage_anzeige_psychotherapie :
-    PsychThG.Pflichten.anzeigepflicht
+    PsychThG.Pflichten.anzeigepflichtAm ⟨2026, 12, 25⟩
       { begruendet := .ja, fall := .todOderSchwereVerletzung, volljaehrig := true, entscheidungsfaehig := true,
         widerspricht := true, gefahr := .ja, vertrauenBeeintraechtigt := .ja, dienstgeberHatAngezeigt := false,
-        gegenAngehoerige := false, wohlErfordert := .nein, mitteilungErfolgt := false } = .nein := by decide
+        gegenAngehoerige := false, wohlErfordert := .nein, mitteilungErfolgt := false } = some .nein := by decide +kernel
 
 /-- **Frage:** Und wenn mir das als Physiotherapeutin passiert: Muss ich dann anzeigen?
     **Antwort:** Ja. Nach § 37 Abs 2 MTD-Gesetz 2024 entfällt die Pflicht wegen des Willens oder des Vertrauensverhältnisses nur, wenn
     keine unmittelbare Gefahr besteht. -/
 theorem frage_anzeige_mtd :
-    MTDG.Pflichten.anzeigepflicht
+    MTDG.Pflichten.anzeigepflichtAm ⟨2026, 12, 25⟩
       { begruendet := .ja, fall := .todOderSchwereVerletzung, volljaehrig := true, entscheidungsfaehig := true,
         widerspricht := true, gefahr := .ja, vertrauenBeeintraechtigt := .ja, dienstgeberHatAngezeigt := false,
-        gegenAngehoerige := false, wohlErfordert := .nein, mitteilungErfolgt := false } = .ja := by decide
+        gegenAngehoerige := false, wohlErfordert := .nein, mitteilungErfolgt := false } = some .ja := by decide +kernel
 
 /-- **Frage:** Darf ich als Mutter die Aufzeichnungen über die Psychotherapie meines 16-jährigen Kindes ohne dessen Einwilligung sehen,
     wenn es die Behandlung selbst versteht und darüber entscheiden kann?
     **Antwort:** Nein. Dafür ist nach § 46 Abs 5 PThG 2024 die Einwilligung des Kindes nötig. -/
-theorem frage_einsicht_eltern : PsychThG.Pflichten.einsicht ⟨true, false, .nein, true, false⟩ = .nein := by decide
+theorem frage_einsicht_eltern : PsychThG.Pflichten.einsichtAm ⟨2026, 12, 25⟩ ⟨true, false, .nein, true, false⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Meine Berufsberechtigung als Psychotherapeutin wurde am 3. März 2026 wegen fehlender Vertrauenswürdigkeit rechtskräftig
     entzogen. Kann ich mich 2030 wieder in die Berufsliste eintragen lassen?

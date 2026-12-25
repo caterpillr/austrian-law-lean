@@ -75,3 +75,4 @@ Wiederholt am 25. 12. 2026: VwGH zu ‚PThG 2024 §45‘ und ‚HebG §6a‘ je 
 | 19 | Bedeutung von `bis` beim zeitweiligen Verzicht in den Annahmen. |
 | 20 | Kommentar an `einsicht`: die Obsorge-Angabe wirkt nur, wenn die Vertretung Einsicht verlangt. |
 | 21 | Befund mit dem Zusatz, dass keine andere Ausnahme greift. |
+| Gate | Regel zum Zeitbezug: Die Regeln ohne Datum haben Funktionen mit Stichtag (Endung `Am`), die vor dem Beginn der gelesenen Fassung `none` liefern; die Fragen nutzen sie. |

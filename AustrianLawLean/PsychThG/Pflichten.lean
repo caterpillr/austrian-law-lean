@@ -35,7 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 ## Geltungsbeginn
 
-Die §§ 41 bis 54 gelten seit 1. Jänner 2025 (§ 67 Abs 1). Die Funktionen mit Datum geben für frühere Tage `none`; das
+Die §§ 41 bis 54 gelten seit 1. Jänner 2025 (§ 67 Abs 1). Die Funktionen mit Datum oder mit der Endung `Am` geben für frühere Tage `none`; die übrigen formulieren nur die Regel der
+gelesenen Fassung. Das
 Psychotherapiegesetz BGBl. Nr. 361/1990 ist für diese Pflichten nicht gelesen.
 
 ## Rechtsprechung
@@ -116,7 +117,7 @@ namespace AustrianLawLean.PsychThG.Pflichten
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.HebG.Pflichten (Anzeigelage Verdachtsfall)
+open AustrianLawLean.HebG.Pflichten (Anzeigelage Verdachtsfall abStichtag)
 
 /-- Beginn der Geltung der §§ 41 ff (§ 67 Abs 1). -/
 def inkraft : Datum := ⟨2025, 1, 1⟩
@@ -393,5 +394,28 @@ example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 3⟩ .ja = 
 example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .ja = some .ja := by decide +kernel
 example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .offen = some .offen := by decide +kernel
 example : wiedereintragungMoeglich false ⟨2026, 3, 3⟩ ⟨2027, 1, 1⟩ .ja = none := by decide +kernel
+
+/-! ## Antworten für einen Stichtag (seit 1. Jänner 2025) -/
+
+/-- § 46 Abs 5 am Tag des Verlangens. -/
+def einsichtAm (stichtag : Datum) (f : Einsichtsfall) : Option Wertung :=
+  abStichtag inkraft stichtag (einsicht f)
+
+/-- § 45 am Tag des Verdachts. -/
+def anzeigepflichtAm (stichtag : Datum) (l : Anzeigelage) : Option Wertung :=
+  abStichtag inkraft stichtag (anzeigepflicht l)
+
+/-- § 52 Abs 1: genügt der Vertrag am Tag `stichtag`? -/
+def vertragGenuegtAm (stichtag : Datum) (v : MTDG.Pflichten.Vertrag) : Option Bool :=
+  abStichtag inkraft stichtag (vertragGenuegt v)
+
+/-- § 54 am Tag der Entscheidung. -/
+def zuEntziehenAm (stichtag : Datum) (handlungsfaehig eignungUndVertrauen qualifikation sprache versicherung : Wertung)
+    (verzicht24 : Bool) (m : Massnahmen) : Option Wertung :=
+  abStichtag inkraft stichtag (zuEntziehen handlungsfaehig eignungUndVertrauen qualifikation sprache versicherung verzicht24 m)
+
+example : einsichtAm ⟨2024, 12, 31⟩ ⟨true, false, .nein, true, false⟩ = none := by decide +kernel
+example : einsichtAm ⟨2025, 1, 1⟩ ⟨true, false, .nein, true, false⟩ = some .nein := by decide +kernel
+example : vertragGenuegtAm ⟨2024, 12, 31⟩ ⟨100000000, none, false⟩ = none := by decide +kernel
 
 end AustrianLawLean.PsychThG.Pflichten

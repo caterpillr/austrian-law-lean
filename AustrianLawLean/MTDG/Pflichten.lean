@@ -28,7 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. September 2024 (§ 60 Abs 1; §§ 31, 34, 37, 38, 40 gehören nicht zu den erst ab 1. September 2025 geltenden
-Bestimmungen des Abs 2). Die Funktionen mit Datum geben für frühere Tage `none`; das MTD-Gesetz 1992 ist nicht gelesen.
+Bestimmungen des Abs 2). Die Funktionen mit Datum oder mit der Endung `Am` (Antwort für einen Stichtag) geben für frühere Tage `none`; die übrigen
+formulieren nur die Regel der gelesenen Fassung. Das MTD-Gesetz 1992 ist nicht gelesen.
 
 ## Rechtsprechung
 
@@ -75,7 +76,7 @@ namespace AustrianLawLean.MTDG.Pflichten
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.HebG.Pflichten (Anzeigelage Verdachtsfall)
+open AustrianLawLean.HebG.Pflichten (Anzeigelage Verdachtsfall abStichtag)
 
 /-! ## § 31: Entziehung -/
 
@@ -191,5 +192,24 @@ example : vertragGenuegt ⟨39999999, none, false⟩ = false := by decide
 example : vertragGenuegt ⟨40000000, some 119999999, false⟩ = false := by decide
 example : vertragGenuegt ⟨40000000, none, true⟩ = false := by decide
 example : versicherungspflichtig true true false ⟨2024, 8, 31⟩ = none := by decide +kernel
+
+/-! ## Antworten für einen Stichtag (seit 1. September 2024) -/
+
+/-- § 31 Abs 1 am Tag der Entscheidung. -/
+def zuEntziehenAm (stichtag : Datum) (v : HebG.Pflichten.Voraussetzungen) : Option Wertung :=
+  abStichtag ⟨2024, 9, 1⟩ stichtag (zuEntziehen v)
+
+/-- § 37 Abs 1 bis 3 am Tag des Verdachts. -/
+def anzeigepflichtAm (stichtag : Datum) (l : Anzeigelage) : Option Wertung :=
+  abStichtag ⟨2024, 9, 1⟩ stichtag (anzeigepflicht l)
+
+/-- § 40 Abs 2: genügt der Vertrag am Tag `stichtag`? -/
+def vertragGenuegtAm (stichtag : Datum) (v : Vertrag) : Option Bool :=
+  abStichtag ⟨2024, 9, 1⟩ stichtag (vertragGenuegt v)
+
+example : zuEntziehenAm ⟨2024, 8, 31⟩ ⟨.ja, .ja, .ja, .ja, .ja⟩ = none := by decide +kernel
+example : anzeigepflichtAm ⟨2024, 8, 31⟩ HebG.Pflichten.beispielWille = none := by decide +kernel
+example : anzeigepflichtAm ⟨2024, 9, 1⟩ HebG.Pflichten.beispielWille = some .nein := by decide +kernel
+example : vertragGenuegtAm ⟨2024, 8, 31⟩ ⟨40000000, none, false⟩ = none := by decide +kernel
 
 end AustrianLawLean.MTDG.Pflichten
