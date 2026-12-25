@@ -33,7 +33,7 @@ Gelesen: § 22 Abs 1 Inkrafttreten (1. Jänner 2009, §§ 9 und 9a ausgenommen) 
 
 ## Nicht modelliert
 
-Die einzelnen Tatbestände des § 20 Abs 1 lit a und b und des Abs 2 lit a bis f, der Tatort (Abs 4, Abs 5), die Zuweisung der Geldstrafen an das Land Tirol (Abs 6), der Auftrag nach Abs 7 (Beseitigung des Zustands, soweit möglich), die Frage, ob die andere Verwaltungsübertretung bei Abs 2 lit e vorliegt (Eingabe), die Bemessung innerhalb des Rahmens (§ 19 VStG) und der Geltungsbereich des Gesetzes (§ 1).
+Die einzelnen Tatbestände des § 20 (Pflichten nach § 11 in `TirAWG.Sammlung`), der Tatort (Abs 4, Abs 5), die Zuweisung der Geldstrafen an das Land Tirol (Abs 6), der Auftrag nach Abs 7 (Beseitigung des Zustands, soweit möglich), die Frage, ob die andere Verwaltungsübertretung bei Abs 2 lit e vorliegt (Eingabe), die Bemessung innerhalb des Rahmens (§ 19 VStG) und der Geltungsbereich des Gesetzes (§ 1).
 
 Keine Rechtsauskunft. Siehe README.
 -/

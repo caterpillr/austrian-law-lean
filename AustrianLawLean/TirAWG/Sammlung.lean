@@ -1,0 +1,139 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.TirAWG.Strafen
+
+/-!
+# Tiroler Abfallwirtschaftsgesetz: Müllabfuhr, Pflichten der Besitzer und Eigentum am Abfall (§§ 11, 14, 15, 15a)
+
+Fassung: RIS, Landesrecht Tirol, abgefragt am 25. Dezember 2026, CC BY 4.0. Tiroler Abfallwirtschaftsgesetz (`LTI`, Gesetzesnummer `20000390`).
+§ 11: `LTI40049195`, § 14: `LTI40049196`, § 15: `LTI40049197`, je ab 22. April 2023; § 15a: `LTI40030918`, ab 13. April 2011.
+
+Keine Rechtsauskunft. Siehe README.
+
+## Zitate (wörtlich aus dem RIS)
+
+* **§ 11 Abs 2 lit c Tiroler AWG:** „die biologisch verwertbaren Siedlungsabfälle in die hierzu bestimmten Biomüllbehälter eingebracht werden, soweit sie nicht auf dem Grundstück des Erzeugers fachgerecht kompostiert oder, soweit dies nach anderen bundes- und landesrechtlichen Bestimmungen zulässig ist, an Tiere verfüttert werden“
+* **§ 14 Abs 3 Satz 1 Tiroler AWG:** „Von der Abholpflicht nach Abs. 2 lit. a ausgenommen sind jene Grundstücke, bei denen aufgrund ihrer Lage oder ihrer verkehrstechnischen Erschließung die Abholung nur mit einem wirtschaftlich nicht vertretbaren Aufwand möglich wäre.“
+* **§ 15 Abs 2 lit d Tiroler AWG:** „die Festlegung des Systems der Abholung des Sperrmülls, wobei die Abholung mindestens einmal jährlich zu erfolgen hat, soweit nicht Sperrmüll nach § 14 Abs. 3 von der Abholpflicht ausgenommen ist“
+* **§ 15a Abs 1 letzter Satz Tiroler AWG:** „Dies gilt nicht für im Abfall vorgefundene Wertgegenstände.“
+
+## Rechtsprechung
+
+Am 25. Dezember 2026 im RIS nach der Norm ‚AWG Tir 2008 §15‘ beim VwGH, VfGH und den Landesverwaltungsgerichten gesucht: 0 Treffer. Zu §§ 11, 14 und 15a nicht gesucht.
+
+## Geltungsbeginn
+
+§§ 11, 14 und 15 rechnet das Modell ab dem 22. April 2023, § 15a ab dem 13. April 2011; davor `none`.
+
+## Befunde
+
+* **Kompost oder Tierfutter statt Biotonne (`bio_ohne_behaelter`):** Die Fütterung zählt nur, wo sie nach anderem Recht zulässig ist. Wo nicht abgeholt wird, ist Kompost allein offen (`bio_ausgenommen`).
+* **Ein Sperrmüllsystem ohne jährliche Abholung genügt nur, wo Sperrmüll ausgenommen ist (`sperrmuell_grenze`).**
+* **Wertgegenstände gehen nicht über (`tir_wertsache_bleibt`).**
+
+## Nicht modelliert
+
+Die Aufstellung und Bereithaltung der Müllbehälter (§ 11 Abs 1) und das Betretungsrecht (§ 11 Abs 4) als eigene Regeln, die Einrichtung und Aufgaben der Müllabfuhr (§ 14 Abs 1 und 2), die übrigen Pflichtinhalte der Müllabfuhrordnung (§ 15 Abs 2 außer lit d) und der Haftungsausschluss des § 15a Abs 2.
+-/
+
+-- Modultabelle: §§ 11 Abs 2 und 3, 14 Abs 3, 15 Abs 2 lit d, 15a Tiroler AWG | `abholpflicht`, `bioabfallRichtig`, `sperrmuellSystem`, `eigentumGeht`
+
+namespace AustrianLawLean.TirAWG.Sammlung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- §§ 11, 14, 15 gelten in der gerechneten Fassung ab dem 22. April 2023. -/
+def fassungGilt (tag : Datum) : Bool :=
+  Datum.le ⟨2023, 4, 22⟩ tag
+
+/-- § 14 Abs 3 und 4: Besteht die Abholpflicht der Gemeinde für ein Grundstück und eine Abfallart? `unvertretbarerAufwand`: Wertung zur Lage und
+    Erschließung; `zurSammelstelleNachOrdnung`: die Müllabfuhrordnung verpflichtet die Besitzer, getrennt zu sammelnde Abfälle oder Sperrmüll zu
+    Sammelstellen zu bringen (nur für `getrenntOderSperr` von Bedeutung); `bioPerVerordnungAusgenommen`: die Landesregierung hat die Gemeinde für diese
+    (biologisch verwertbare) Abfallart ausgenommen (§ 14 Abs 4). `none` vor 2023. -/
+def abholpflicht (tag : Datum) (unvertretbarerAufwand : Wertung) (getrenntOderSperr zurSammelstelleNachOrdnung bioPerVerordnungAusgenommen : Bool) :
+    Option Wertung :=
+  if !fassungGilt tag then none
+  else some (if (getrenntOderSperr && zurSammelstelleNachOrdnung) || bioPerVerordnungAusgenommen then .nein else unvertretbarerAufwand.nicht)
+
+/-- § 11 Abs 2 lit c, Abs 3 und 5: Handelt der Besitzer mit biologisch verwertbarem Siedlungsabfall richtig? Besteht die Abholung (`ausgenommen` = `false`):
+    in den Biomüllbehälter, fachgerecht kompostiert auf dem Grundstück des Erzeugers, oder verfüttert, soweit anderes Recht das zulässt. Ist das
+    Grundstück bzw. die Gemeinde von der Abholung ausgenommen (Abs 3 und 5), ist er zur Sammelstelle zu bringen; ob Kompostieren und Verfüttern dann
+    genügen, sagen Abs 3 und 5 nicht (offen). -/
+def bioabfallRichtig (ausgenommen inBiotonne zurSammelstelle fachgerechtKompostiert verfuettert fuetterungZulaessig : Bool) : Wertung :=
+  let verwertet := fachgerechtKompostiert || (verfuettert && fuetterungZulaessig)
+  if ausgenommen then (if zurSammelstelle then .ja else if verwertet then .offen else .nein)
+  else if inBiotonne || verwertet then .ja else .nein
+
+/-- § 15 Abs 2 lit d: Ist das Abholsystem für Sperrmüll ausreichend? Mindestens eine Abholung im Jahr, außer Sperrmüll ist von der Abholpflicht
+    ausgenommen. `none` vor 2023. -/
+def sperrmuellSystem (tag : Datum) (abholungenImJahr : Nat) (ausgenommen : Bool) : Option Bool :=
+  if !fassungGilt tag then none else some (ausgenommen || decide (1 ≤ abholungenImJahr))
+
+/-- Wann nach § 15a Abs 1 lit a das Eigentum übergeht. -/
+inductive Lage where
+  | amGrundstueck
+  | abgeholt
+  | anSammelstelleBereitgestellt
+  deriving DecidableEq, Repr
+
+/-- § 15a Abs 1 lit a: Ist das Eigentum (bei Abfällen der öffentlichen Müllabfuhr) übergegangen? Mit der Abholung beim Grundstück bzw. der
+    Bereitstellung an der Sammelstelle; Wertgegenstände nie. `none` vor dem 13. April 2011. -/
+def eigentumGeht (tag : Datum) (l : Lage) (wertgegenstand : Bool) : Option Bool :=
+  if !Datum.le ⟨2011, 4, 13⟩ tag then none
+  else some (!wertgegenstand && decide (l ≠ .amGrundstueck))
+
+/-- § 20 Abs 2 lit b: Die Nichtbeachtung von § 11 Abs 2 oder 3 ist eine Übertretung mit dem Rahmen bis 3 600 Euro (`Strafen.Absatz.abs2`). `none`,
+    wenn der Besitzer richtig handelt oder es offen ist, bzw. wenn die Fassung des § 20 nicht gilt. -/
+def strafrahmenBesitzer (tatTag : Datum) (richtig : Wertung) : Option Strafen.Ergebnis :=
+  if richtig = .nein then Strafen.hoechstbetragAm tatTag .abs2 false else none
+
+/-! ## Sätze -/
+
+theorem abhol_beispiele :
+    abholpflicht ⟨2026, 1, 1⟩ .nein false false false = some .ja ∧ abholpflicht ⟨2026, 1, 1⟩ .ja false false false = some .nein ∧
+      abholpflicht ⟨2026, 1, 1⟩ .offen false false false = some .offen ∧ abholpflicht ⟨2026, 1, 1⟩ .nein false true false = some .ja ∧
+      abholpflicht ⟨2026, 1, 1⟩ .nein true true false = some .nein ∧ abholpflicht ⟨2026, 1, 1⟩ .nein false false true = some .nein ∧
+      abholpflicht ⟨2023, 4, 21⟩ .nein false false false = none := by
+  decide
+
+/-- Restmüll (weder getrennt zu sammelnd noch sperrig) bleibt trotz Sammelstellenregel der Müllabfuhrordnung abholpflichtig. -/
+theorem sammelstelle_nur_getrennt (tag : Datum) (w : Wertung) (o b : Bool) :
+    abholpflicht tag w false o b = abholpflicht tag w false false b := by
+  simp [abholpflicht]
+
+example : abholpflicht ⟨2026, 1, 1⟩ .nein false true false = some .ja := by
+  rw [sammelstelle_nur_getrennt]; decide
+
+theorem bio_ohne_behaelter :
+    bioabfallRichtig false false false true false false = .ja ∧ bioabfallRichtig false false false false true true = .ja ∧
+      bioabfallRichtig false false false false true false = .nein ∧ bioabfallRichtig false true false false false false = .ja ∧
+      bioabfallRichtig false false false false false true = .nein := by
+  decide
+
+/-- Ohne Abholung genügt die Sammelstelle; Kompost allein ist dann offen, Nichtstun nicht richtig, die Biotonne ohne Bedeutung. -/
+theorem bio_ausgenommen :
+    bioabfallRichtig true false true false false false = .ja ∧ bioabfallRichtig true false false true false false = .offen ∧
+      bioabfallRichtig true true false false false false = .nein := by
+  decide
+
+theorem sperrmuell_grenze :
+    sperrmuellSystem ⟨2026, 1, 1⟩ 0 false = some false ∧ sperrmuellSystem ⟨2026, 1, 1⟩ 1 false = some true ∧
+      sperrmuellSystem ⟨2026, 1, 1⟩ 0 true = some true ∧ sperrmuellSystem ⟨2023, 4, 21⟩ 1 false = none := by
+  decide
+
+theorem tir_wertsache_bleibt (tag : Datum) (l : Lage) (h : Datum.le ⟨2011, 4, 13⟩ tag = true) : eigentumGeht tag l true = some false := by
+  simp [eigentumGeht, h]
+
+example : eigentumGeht ⟨2026, 1, 1⟩ .abgeholt true = some false := tir_wertsache_bleibt _ _ (by decide)
+
+theorem eigentum_beispiele :
+    eigentumGeht ⟨2026, 1, 1⟩ .amGrundstueck false = some false ∧ eigentumGeht ⟨2026, 1, 1⟩ .abgeholt false = some true ∧
+      eigentumGeht ⟨2026, 1, 1⟩ .anSammelstelleBereitgestellt false = some true ∧ eigentumGeht ⟨2011, 4, 12⟩ .abgeholt false = none := by
+  decide
+
+theorem besitzer_strafe :
+    strafrahmenBesitzer ⟨2026, 1, 1⟩ .nein = some (.hoechstens 3600) ∧ strafrahmenBesitzer ⟨2026, 1, 1⟩ .ja = none ∧
+      strafrahmenBesitzer ⟨2026, 1, 1⟩ .offen = none ∧ strafrahmenBesitzer ⟨2019, 1, 1⟩ .nein = none := by
+  decide
+
+end AustrianLawLean.TirAWG.Sammlung

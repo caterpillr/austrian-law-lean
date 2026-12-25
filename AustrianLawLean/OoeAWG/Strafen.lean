@@ -33,7 +33,7 @@ Gelesen: § 29 Inkrafttreten (1. August 2009) und § 28 Übergangsbestimmungen (
 
 ## Nicht modelliert
 
-Die einzelnen Tatbestände der Z 1 bis 10 in Abs 2, der Z 1 bis 7 in Abs 3 und der Z 1 und 2 in Abs 3a, die Ersatzfreiheitsstrafe (der Text nennt sie nicht), die Verjährung (§ 31 VStG, nicht geprüft), die Verwendung der Strafgelder (§ 25 Abs 4), der Geltungsbereich (§ 3 Abs 2) und die Übergangsbestimmung § 28.
+Die Tatbestände der Z (Zuordnung in `OoeAWG.Tatbestaende`), die Ersatzfreiheitsstrafe (der Text nennt sie nicht), die Verjährung (§ 31 VStG, nicht geprüft), die Verwendung der Strafgelder (§ 25 Abs 4), der Geltungsbereich (§ 3 Abs 2) und die Übergangsbestimmung § 28.
 
 Keine Rechtsauskunft. Siehe README.
 -/
