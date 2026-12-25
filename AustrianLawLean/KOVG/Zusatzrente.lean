@@ -86,6 +86,9 @@ ernsthaftem und zielstrebigem Studium (alles in der Eingabe `ausbildung`); dauer
 @nicht-modelliert 10008166/p17/abs2: Zahlung an einen anderen Empfänger bei zweckwidriger Verwendung.
 @nicht-modelliert 10008166/p41/abs1: Waisenrente; nur die Altersregeln sinngemäß in `familienzulageKind`.
 @nicht-modelliert 10008166/p41/abs2: Erlöschen der Waisenrente; für die Familienzulage offen (`familienzulageKind`).
+@nicht-modelliert 10008166/p111/abs1: Verweise auf andere Bundesgesetze gelten in der jeweiligen Fassung; keine eigene Rechnung.
+@nicht-modelliert 10008166/p111/abs2: eingetragene Partner; keine eigene Rechnung. Wer sie als `Angehoeriger.ehegatte` eingibt, wendet die
+Gleichstellung für §§ 13 und 16 selbst an; die übrigen genannten Paragraphen sind hier nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
