@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Die Zellen der Seite site/altersgrenzen.md gegen das Lean-Modul `Altersgrenzen/Uebersicht.lean` (Alter, Zeitpunkt, Staffel)."""
+"""Die Zellen der Seite site/altersgrenzen.md gegen das Lean-Modul `Altersgrenzen/Uebersicht.lean` (Alter, Zeitpunkt, Staffel)
+und gegen die hier festgehaltenen Belege und Texte je Zeile."""
+import hashlib
 import pathlib
 import re
 import sys
@@ -9,8 +11,83 @@ SEITE = (ROOT / "site/altersgrenzen.md").read_text(encoding="utf-8")
 MODUL = (ROOT / "AustrianLawLean/Altersgrenzen/Uebersicht.lean").read_text(encoding="utf-8")
 
 AB_WANN = {"vorGeburt": "schon vor der Geburt", "geburtstag": "am Geburtstag", "tagDanach": "am Tag danach", "wahltag": "am Wahltag",
-           "schuljahr": "1. September", "monatsende": "Monatsende", "monate": "Alter in Monaten"}
+           "schuljahr": "1. September", "monatsende": "Monatsende", "stichtag": "Monatserster danach",
+           "umGeburtstag": "um den Geburtstag", "september": "im September"}
 fehler: list[str] = []
+
+# Je Zeile: Kennung, Linktexte (Paragraph), Dokumentnummern, Modulpfad(e) und Prüfsumme des Textes in Spalte 2. Alter und Zeitpunkt stehen
+# nur im Modul (`alter`, `beginn`). Wer eine Zeile ändert, ändert sie hier mit.
+SOLL = [
+    ("ungeboren", "§ 22 ABGB", "NOR12017712", "ABGB/Rechtsfaehigkeit", "5a9f506578"),
+    ("kindergartenpflicht", "§ 19a NÖ Kindergartengesetz", "LNO40064971", "NOeKGG/Pflichtjahr", "baa59f5e9f"),
+    ("schulbeginn", "§ 2 Schulpflichtgesetz", "NOR40197105", "SchPflG/Schulpflicht", "5a2f14cde0"),
+    ("genehmigtesGeschaeft", "§ 865 ABGB", "NOR40193077", "ABGB/Geschaeftsfaehigkeit", "26c74458df"),
+    ("religionAnhoeren", "§ 2 Kindererziehungsgesetz", "NOR12121494", "RelKEG/Kindererziehung", "ae5b1dc55c"),
+    ("religionNichtGegenWillen", "§ 5 Kindererziehungsgesetz", "NOR12121497", "RelKEG/Kindererziehung", "e4005bad44"),
+    ("fingerabdruck", "§ 8 Passgesetz", "NOR40105904", "PassG/Ausstellung", "ffc0c03cff"),
+    ("leichteArbeit", "§ 5a Kinder- und Jugendbeschäftigungsgesetz", "NOR40122532", "KJBG/Altersgrenzen", "b09a4d92a9"),
+    ("eigenesGeld", "§ 170 ABGB", "NOR40146782", "ABGB/Geschaeftsfaehigkeit", "cd24ab50e7"),
+    ("dienstvertrag", "§ 171 ABGB", "NOR40146783", "ABGB/Geschaeftsfaehigkeit", "f039a65a5a"),
+    ("notarTestament", "§ 569 ABGB", "NOR40279765", "ABGB/Testierfaehigkeit", "1be9f5a793"),
+    ("religionSelbst", "§ 5 Kindererziehungsgesetz", "NOR12121497", "RelKEG/Kindererziehung", "afc240123f"),
+    ("behandlung", "§ 173 ABGB", "NOR40192988", "ABGB/KindEinwilligung", "db4cc8809c"),
+    ("deliktsfaehig", "§ 176 ABGB", "NOR40192989", "ABGB/KindEinwilligung", "70c63a0cde"),
+    ("strafmuendig", "§ 4 Jugendgerichtsgesetz", "NOR40093020", "JGG/Strafmuendigkeit", "dc6a0338fe"),
+    ("verwaltungsstraf", "§ 4 Verwaltungsstrafgesetz", "NOR40034169", "WrJSchG/Strafen", "dff4e3967b"),
+    ("passSelbst", "§ 8 + § 19 Passgesetz", "NOR40105904 NOR40235254", "PassG/Ausstellung", "a1f5d817b2"),
+    ("schutzUnmuendige", "§ 206 + § 207 StGB", "NOR40152325 NOR40152326", "StGB/SexuelleIntegritaet", "636e9e134b"),
+    ("moped", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "b9e864a3f2"),
+    ("jugendlich", "§ 2 Kinder- und Jugendbeschäftigungsgesetz", "NOR40044558", "KJBG/Altersgrenzen", "96d339d3c5"),
+    ("schulpflichtEnde", "§ 3 Schulpflichtgesetz", "NOR12121401", "SchPflG/Schulpflicht", "893858bc49"),
+    ("waehlenNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "606a647a26"),
+    ("waehlenEU", "§ 10 Europawahlordnung", "NOR40245521", "EuWO/Wahlrecht", "b1a4955e52"),
+    ("waehlenLandtag", "Art 95 B-VG", "NOR40180898", "Landesverfassung/Wahlrecht", "3addca6409"),
+    ("motorradA1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "3b7ab2f47b"),
+    ("traktor", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "c6fc708eab"),
+    ("vergehenPrivileg", "§ 4 Jugendgerichtsgesetz", "NOR40093020", "JGG/Strafmuendigkeit", "650b084a82"),
+    ("schutz207b", "§ 207b StGB", "NOR40173698", "StGB/SexuelleIntegritaet", "cee613ae52"),
+    ("alkohol", "neun Jugendschutzgesetze", "", "Jugendschutz", "4e5c2e88c6"),
+    ("l17", "§ 19 Führerscheingesetz", "NOR40277409", "FSG/Mindestalter", "83b8056d13"),
+    ("wehrpflicht", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "f0068ef28f"),
+    ("volljaehrig", "§ 21 ABGB", "NOR40192976", "ABGB/Geschaeftsfaehigkeit", "1f2374a63b"),
+    ("lehrvertrag", "§ 171 ABGB", "NOR40146783", "ABGB/Geschaeftsfaehigkeit", "d218c862bb"),
+    ("eigenhaendigTestament", "§ 569 ABGB", "NOR40279765", "ABGB/Testierfaehigkeit", "1f99399155"),
+    ("ehe", "§ 1 Ehegesetz", "NOR40270601", "EheG/Ehefaehigkeit", "901d4b5df7"),
+    ("waehlbarNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "94ab950410"),
+    ("auto", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "165876a4af"),
+    ("motorradA2", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "47b6fb6d01"),
+    ("lkwC1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "d7ab9a7236"),
+    ("spielbank", "§ 25 Glücksspielgesetz", "NOR40250726", "GSpG/Spielbank", "9ace78b953"),
+    ("tabak", "§ 2b Tabakgesetz + Jugendschutz", "NOR40279792", "TNRSG/Jugendliche", "7f8f259cd9"),
+    ("schusswaffe", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Dokumente", "7df14d8ddf"),
+    ("ausbildungspflichtEnde", "§ 3 Ausbildungspflichtgesetz", "NOR40262640", "APflG/Ausbildungspflicht", "8e8c93562f"),
+    ("arbeitsschutzEnde", "§ 3 Kinder- und Jugendbeschäftigungsgesetz", "NOR12113234", "KJBG/Altersgrenzen", "f9e23a9447"),
+    ("familienbeihilfeGrund", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "c1556cf056"),
+    ("mitversicherungOhneGrund", "§ 123 + § 260 ASVG", "NOR40275019 NOR40276438", "ASVG/Kindeseigenschaft", "4ada97df33"),
+    ("motorradAVorbesitz", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "13ea28bed0"),
+    ("jungerErwachsenerEnde", "§ 1 Jugendgerichtsgesetz", "NOR40221713", "JGG/Strafmuendigkeit", "acc8d4950c"),
+    ("lkw", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "0e2d02fa2f"),
+    ("waffenKategorieC", "§ 35 Waffengesetz", "NOR40271917", "WaffG/Dokumente", "1f7a619410"),
+    ("motorradADirekt", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "75c6598bf3"),
+    ("bus", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "316979e48f"),
+    ("familienbeihilfeEnde", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "5ecd198e23"),
+    ("familienbeihilfeBehindert", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "115778113e"),
+    ("waffenbesitzkarte", "§ 21 Waffengesetz", "NOR40271908", "WaffG/Dokumente", "7eefc9561a"),
+    ("adoption", "§ 193 ABGB", "NOR40168299", "ABGB/Adoption", "47f57e68f1"),
+    ("mitversicherungEnde", "§ 123 ASVG", "NOR40275019", "ASVG/Kindeseigenschaft", "96b477f356"),
+    ("waisenpensionEnde", "§ 252 ASVG", "NOR40264354", "ASVG/Kindeseigenschaft", "7d3dd448ad"),
+    ("studienbeihilfe", "§ 6 Studienförderungsgesetz", "NOR40244259", "StudFG/Beihilfe", "a710459777"),
+    ("bundespraesident", "Art 60 B-VG", "NOR40235171", "BPraesWG/Wahlvorschlag", "8c3f157af0"),
+    ("zivildienstEnde", "§ 7 + § 21 Zivildienstgesetz", "NOR40263249 NOR40221549", "ZDG/Dauer", "34be6b052b"),
+    ("grundwehrdienstEnde", "§ 20 Wehrgesetz", "NOR40218184", "WG/Wehrpflicht", "796ba4ae25"),
+    ("wehrpflichtEnde", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "be22163810"),
+    ("schwerarbeit", "§ 4 Pensionsgesetz (APG)", "NOR40269794", "APG/Pension", "cd126d6d50"),
+    ("regelpensionFrauen", "§ 16 Abs 6 APG", "NOR40274909", "APG/Pension", "b07fac250b"),
+    ("korridor", "§ 38 Pensionsgesetz (APG)", "NOR40269795", "APG/Pension", "dfb160b3fc"),
+    ("regelpensionMaenner", "§ 253 ASVG", "NOR40043193", "APG/Pension", "a041f0f8bf"),
+]
+# Alle Zahlen (auch Zahlwörter) der Texte unter der Tabelle, ohne die Verweisziele
+ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 18 21 18 170 24 18 27 27 25 16 2025 62 65 27 17 1965 17 18 18 14 5 31 1 2 31 65 29 28 903 16 6 1963 60 1964 60 6 1964 61 1965 61 6 1965 62 1966 62 6 1966 63 1967 63 6 1967 64 1968 64 6 1968 65 neun 16 18"
 
 
 def abschnitt(anfang: str, ende: str) -> str:
@@ -42,14 +119,28 @@ for name, z in zip(zeilen, haupt):
     if z[0] != str(alter.get(name)):
         fehler.append(f"{name}: Alter {z[0]} statt {alter.get(name)}")
     soll = AB_WANN[beginn.get(name, "geburtstag")]
-    if z[2].split(" (")[0] != soll:
+    if z[2] != soll:
         fehler.append(f"{name}: „Ab wann“ {z[2]!r} statt {soll!r}")
-    if "ris.bka.gv.at" not in z[3] and name != "alkohol":
-        fehler.append(f"{name}: RIS-Link fehlt")
     pfade = re.findall(r"\((AustrianLawLean/[\w/]+\.lean)\)", z[3])
-    if not pfade:
-        fehler.append(f"{name}: Link auf das Modell fehlt")
     fehler += [f"{name}: {p} gibt es nicht" for p in pfade if not (ROOT / p).is_file()]
+
+if [s[0] for s in SOLL] != zeilen:
+    fehler.append("Die Liste SOLL und die Zeilen des Moduls haben verschiedene Kennungen oder Reihenfolge")
+for soll_zeile, z in zip(SOLL, haupt):
+    name, paragraph, nor, pfad, pruefsumme = soll_zeile
+    labels = " + ".join(l for l, _ in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", z[-1]) if l != "Modell")
+    ist = (labels, " ".join(re.findall(r"/((?:NOR|LNO)\d+)/", z[-1])),
+           " ".join(re.findall(r"\(AustrianLawLean/([\w/]+)\.lean\)", z[-1])), hashlib.sha256(z[1].encode()).hexdigest()[:10])
+    for was, i, s in zip(("Paragraph", "Dokumentnummer", "Modulpfad", "Text"), ist, (paragraph, nor, pfad, pruefsumme)):
+        if i != s:
+            fehler.append(f"{name}: {was} der Zeile geändert ({i!r} statt {s!r})")
+
+# Zahlen der Texte unter der Tabelle
+unten = SEITE[SEITE.index("| Alter | Was sich ändert |"):]
+unten = re.sub(r"\]\([^)]*\)", "]", unten[unten.index("\n\n"):])
+ist_zahlen = " ".join(re.findall(r"\d+|\b(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf)\b", unten))
+if ist_zahlen != ZAHLEN:
+    fehler.append(f"Zahlen unter der Tabelle geändert: {ist_zahlen!r} statt {ZAHLEN!r}")
 
 # Staffel der Frauen: (Geburtsdatum, Monate) im Modul gegen die zweite Tabelle
 staffel = [int(m) for m in re.findall(r",\s*(\d+)\)", abschnitt("def frauenStaffel", "theorem frauen_staffel"))]

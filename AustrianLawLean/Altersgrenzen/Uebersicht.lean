@@ -12,6 +12,9 @@ import AustrianLawLean.GSpG.Spielbank
 import AustrianLawLean.Grundlagen.Vollendung
 import AustrianLawLean.KtnFwG.Dienstpflicht
 import AustrianLawLean.KtnLWO.Wahlrecht
+import AustrianLawLean.NOeKGG.Pflichtjahr
+import AustrianLawLean.OoeKBBG.Kindergartenpflicht
+import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.Landesverfassung.Wahlrecht
 import AustrianLawLean.PassG.Ausstellung
 import AustrianLawLean.RelKEG.Kindererziehung
@@ -27,7 +30,7 @@ import AustrianLawLean.ZDG.Dauer
 # Was gilt ab welchem Geburtstag: die Zeilen der Übersichtsseite
 
 Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Dokumentnummern der herangezogenen Paragraphen gegen den Stand abgeglichen:
-unverändert). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+unverändert; Stichtag: § 223 Abs 2 ASVG, `NOR40134256`). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Jede Zeile der Tabelle „Altersgrenzen“ der Webseite ist ein Wert von `Zeile`. Das Alter steht einmal (`alter`), der Zeitpunkt einmal
 (`beginn`); zu jeder Zeile beweist ein Satz, dass die Fachfunktion des jeweiligen Moduls genau an diesem Alter wechselt (`wirkt_ab`
@@ -35,15 +38,23 @@ für die Zeilen, die nur vom Alter abhängen, sonst ein eigener Satz je Zeile). 
 
 ## Befunde
 
-* Fast alle Grenzen zählen ab dem Geburtstag (§ 903 Satz 1 ABGB). Bei der Strafmündigkeit ist es erst der Tag danach
+* Die meisten Grenzen zählen ab dem Geburtstag (§ 903 Satz 1 ABGB). Bei der Strafmündigkeit ist es erst der Tag danach
   (`jgg_tag_danach`, `vstg_tag_danach`), bei der Familienbeihilfe das Monatsende, bei der Schulpflicht der 1. September.
-* Zur Vollendung eines Lebensjahres gibt es zwei Lesarten (`Grundlagen.Vollendung`); für das Ende einer Pflicht „bis zur
-  Vollendung“ ist das offen.
+* Wo die Seite ‚um den Geburtstag‘ sagt, ist nicht entschieden, ob der Geburtstag selbst schon zählt (`Grundlagen.Vollendung`); die
+  Fachfunktionen wählen dort die Lesart ab Tagesbeginn.
+
+## Zeitpunkt (Spalte ‚Ab wann‘)
+
+Wo eine Fachfunktion den Tag rechnet, bindet ein Satz Vortag und Geburtstag (`tag_wehrpflicht`, `tag_wehrpflichtEnde`,
+`tag_zivildienst`, `tag_grundwehrdienst`, `tag_adoption`, `tag_europawahl`, `tag_kaernten`, `tag_bundespraesident`,
+`tag_ausbildungspflicht`, `jgg_tag_danach`, `vstg_tag_danach`). Bei allen anderen Zeilen ist der Zeitpunkt nur am Text gelesen; die
+Fachfunktionen rechnen dort mit ganzen Jahren. Für ‚um den Geburtstag‘ rechnen die Funktionen zum Zivildienst, zur Wehrpflicht und zur
+Ausbildungspflicht den Geburtstag selbst schon als vollendet.
 
 ## Nicht modelliert
 
-* Personalausweis, Kindergartenpflicht, Alterswerte im Landesrecht außer Landtagswahl und Jugendschutz; die Bedingungen der
-  einzelnen Rechte neben dem Alter (sie stehen in den Einzelmodulen).
+* Alterswerte im Landesrecht außer Landtagswahl, Jugendschutz und Kindergartenpflicht (dort nur Niederösterreich und Oberösterreich
+  gebunden); die Bedingungen der einzelnen Rechte neben dem Alter (sie stehen in den Einzelmodulen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -60,6 +71,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-- Die Zeilen der Tabelle. -/
 inductive Zeile
   | ungeboren
+  | kindergartenpflicht
   | schulbeginn
   | genehmigtesGeschaeft
   | religionAnhoeren
@@ -83,6 +95,7 @@ inductive Zeile
   | waehlenEU
   | waehlenLandtag
   | motorradA1
+  | traktor
   | vergehenPrivileg
   | schutz207b
   | alkohol
@@ -94,15 +107,19 @@ inductive Zeile
   | ehe
   | waehlbarNR
   | auto
+  | motorradA2
+  | lkwC1
   | spielbank
   | tabak
   | schusswaffe
   | ausbildungspflichtEnde
+  | arbeitsschutzEnde
   | familienbeihilfeGrund
   | mitversicherungOhneGrund
   | motorradAVorbesitz
   | jungerErwachsenerEnde
   | lkw
+  | waffenKategorieC
   | motorradADirekt
   | bus
   | familienbeihilfeEnde
@@ -111,8 +128,10 @@ inductive Zeile
   | adoption
   | mitversicherungEnde
   | waisenpensionEnde
+  | studienbeihilfe
   | bundespraesident
   | zivildienstEnde
+  | grundwehrdienstEnde
   | wehrpflichtEnde
   | schwerarbeit
   | regelpensionFrauen
@@ -123,6 +142,7 @@ inductive Zeile
 /-- Das Alter jeder Zeile in vollendeten Jahren (bei einer Spanne der früheste Wert). -/
 def alter : Zeile → Nat
   | .ungeboren => 0
+  | .kindergartenpflicht => 5
   | .schulbeginn => 6
   | .genehmigtesGeschaeft => 7
   | .religionAnhoeren => 10
@@ -146,6 +166,7 @@ def alter : Zeile → Nat
   | .waehlenEU => 16
   | .waehlenLandtag => 16
   | .motorradA1 => 16
+  | .traktor => 16
   | .vergehenPrivileg => 16
   | .schutz207b => 16
   | .alkohol => 16
@@ -157,15 +178,19 @@ def alter : Zeile → Nat
   | .ehe => 18
   | .waehlbarNR => 18
   | .auto => 18
+  | .motorradA2 => 18
+  | .lkwC1 => 18
   | .spielbank => 18
   | .tabak => 18
   | .schusswaffe => 18
   | .ausbildungspflichtEnde => 18
+  | .arbeitsschutzEnde => 18
   | .familienbeihilfeGrund => 18
   | .mitversicherungOhneGrund => 18
   | .motorradAVorbesitz => 20
   | .jungerErwachsenerEnde => 21
   | .lkw => 21
+  | .waffenKategorieC => 21
   | .motorradADirekt => 24
   | .bus => 24
   | .familienbeihilfeEnde => 24
@@ -174,32 +199,52 @@ def alter : Zeile → Nat
   | .adoption => 25
   | .mitversicherungEnde => 27
   | .waisenpensionEnde => 27
+  | .studienbeihilfe => 33
   | .bundespraesident => 35
   | .zivildienstEnde => 35
+  | .grundwehrdienstEnde => 35
   | .wehrpflichtEnde => 50
   | .schwerarbeit => 60
   | .korridor => 62
   | .regelpensionFrauen => 60
   | .regelpensionMaenner => 65
 
-/-- Wann die Grenze wirkt. -/
+/-- Wann die Grenze wirkt. `umGeburtstag`: nicht entschieden, ob der Geburtstag selbst schon zählt. `stichtag`: an einem
+Monatsersten, nachdem das Alter erreicht ist (§ 223 Abs 2 ASVG). -/
 inductive Beginn
   | vorGeburt
   | geburtstag
+  | umGeburtstag
   | tagDanach
   | wahltag
+  | september
   | schuljahr
   | monatsende
-  | monate
+  | stichtag
   deriving DecidableEq, Repr
 
 /-- Der Zeitpunkt jeder Zeile. -/
 def beginn : Zeile → Beginn
   | .ungeboren => .vorGeburt
+  | .kindergartenpflicht => .september
   | .schulbeginn => .schuljahr
   | .schulpflichtEnde => .schuljahr
   | .strafmuendig => .tagDanach
   | .verwaltungsstraf => .tagDanach
+  | .schutzUnmuendige => .umGeburtstag
+  | .jugendlich => .umGeburtstag
+  | .vergehenPrivileg => .umGeburtstag
+  | .schutz207b => .umGeburtstag
+  | .ausbildungspflichtEnde => .umGeburtstag
+  | .arbeitsschutzEnde => .umGeburtstag
+  | .mitversicherungOhneGrund => .umGeburtstag
+  | .jungerErwachsenerEnde => .umGeburtstag
+  | .mitversicherungEnde => .umGeburtstag
+  | .waisenpensionEnde => .umGeburtstag
+  | .studienbeihilfe => .umGeburtstag
+  | .zivildienstEnde => .umGeburtstag
+  | .grundwehrdienstEnde => .umGeburtstag
+  | .wehrpflichtEnde => .umGeburtstag
   | .waehlenNR => .wahltag
   | .waehlenEU => .wahltag
   | .waehlenLandtag => .wahltag
@@ -208,15 +253,15 @@ def beginn : Zeile → Beginn
   | .familienbeihilfeGrund => .monatsende
   | .familienbeihilfeEnde => .monatsende
   | .familienbeihilfeBehindert => .monatsende
-  | .schwerarbeit => .monate
-  | .korridor => .monate
-  | .regelpensionFrauen => .monate
-  | .regelpensionMaenner => .monate
+  | .schwerarbeit => .stichtag
+  | .korridor => .stichtag
+  | .regelpensionFrauen => .stichtag
+  | .regelpensionMaenner => .stichtag
   | _ => .geburtstag
 
 /-- Die Zeilen, die nur vom Alter abhängen. -/
 def nurAlter : Zeile → Bool
-  | .ungeboren | .schulbeginn | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
+  | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte => false
   | _ => true
@@ -259,16 +304,22 @@ def wirkt : Zeile → Nat → Bool
   | .schusswaffe, n => !WaffG.Dokumente.besitzVerboten n .c false false
   | .familienbeihilfeGrund, n => decide (FLAG.Familienbeihilfe.anspruch { alter := n } none ≠ .minderjaehrig)
   | .mitversicherungOhneGrund, n =>
-      decide (ASVG.Kindeseigenschaft.angehoerig (ASVG.Kindeseigenschaft.ohneGrund n) nein 0 nein = nein)
+      decide (ASVG.Kindeseigenschaft.angehoerig (ASVG.Kindeseigenschaft.ohneGrund n) nein 0 nein = some nein)
   | .motorradAVorbesitz, n => Altersgrenzen.erreicht .fuehrerscheinAMitVorbesitz n
   | .jungerErwachsenerEnde, n => Altersgrenzen.erreicht .nichtMehrJungerErwachsenerJGG n
   | .lkw, n => Altersgrenzen.erreicht .fuehrerscheinC n
+  | .traktor, n => FSG.Mindestalter.alterGenuegt .F n { landwirtschaftlichBeschraenkt := true }
+  | .motorradA2, n => FSG.Mindestalter.alterGenuegt .A2 n
+  | .lkwC1, n => FSG.Mindestalter.alterGenuegt .C1 n
+  | .waffenKategorieC, n => decide (WaffG.Dokumente.waffenbesitzkarteC n true true .nein = .anspruch)
+  | .arbeitsschutzEnde, n => decide (KJBG.Altersgrenzen.status n true = .volljaehrig)
+  | .studienbeihilfe, n => !StudFG.Beihilfe.altersgrenzeEingehalten {} n none
   | .motorradADirekt, n => Altersgrenzen.erreicht .fuehrerscheinADirekt n
   | .bus, n => Altersgrenzen.erreicht .fuehrerscheinD n
   | .familienbeihilfeEnde, n => decide (FLAG.Familienbeihilfe.anspruch { alter := n } (some { studium := false }) = .zuAlt)
   | .familienbeihilfeBehindert, n =>
       decide (FLAG.Familienbeihilfe.anspruch { alter := n, erheblichBehindert := true } (some { studium := false }) = .zuAlt)
-  | .mitversicherungEnde, n => decide (ASVG.Kindeseigenschaft.angehoerig (lernend n) nein 0 nein = nein)
+  | .mitversicherungEnde, n => decide (ASVG.Kindeseigenschaft.angehoerig (lernend n) nein 0 nein = some nein)
   | .waisenpensionEnde, n => decide (ASVG.Kindeseigenschaft.waisenpension (lernend n) false true nein = nein)
   | _, _ => false
 
@@ -290,15 +341,26 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
       simp [StGB.SexuelleIntegritaet.tatbestand206, StGB.SexuelleIntegritaet.jahre, und, ofBool, this, h14]
     · have : 12 * n < 168 := by omega
       simp [StGB.SexuelleIntegritaet.tatbestand206, StGB.SexuelleIntegritaet.jahre, und, ofBool, this, h14]
+  · simp [FSG.Mindestalter.alterGenuegt, FSG.Mindestalter.mindestalter]
+  · simp [FSG.Mindestalter.alterGenuegt, FSG.Mindestalter.mindestalter]
+    exact decide_eq_true_iff
+  · simp [FSG.Mindestalter.alterGenuegt, FSG.Mindestalter.mindestalter]
+    exact decide_eq_true_iff
   · by_cases h18 : n < 18 <;> simp [GSpG.Spielbank.zutritt, h18] <;> omega
   · simp [TNRSG.Jugendliche.verkaufVerboten]
   · simp [WaffG.Dokumente.besitzVerboten]
+  · by_cases h18 : n < 18
+    · simp [KJBG.Altersgrenzen.status, ABGB.Geschaeftsfaehigkeit.minderjaehrig, h18]; split <;> simp <;> omega
+    · simp [KJBG.Altersgrenzen.status, ABGB.Geschaeftsfaehigkeit.minderjaehrig, h18]; omega
   · by_cases h18 : n < 18 <;> simp [FLAG.Familienbeihilfe.anspruch, h18] <;> omega
   · by_cases h18 : n < 18
     · simp [ASVG.Kindeseigenschaft.angehoerig, ASVG.Kindeseigenschaft.ohneGrund, h18]
     · by_cases h27 : n < 27 <;>
         simp [ASVG.Kindeseigenschaft.angehoerig, ASVG.Kindeseigenschaft.ohneGrund,
           ASVG.Kindeseigenschaft.ausbildungsGrund, und, oder, ofBool, h18, h27] <;> omega
+  · by_cases h21 : 21 ≤ n
+    · simp [WaffG.Dokumente.waffenbesitzkarteC, h21]
+    · by_cases h18 : 18 ≤ n <;> simp [WaffG.Dokumente.waffenbesitzkarteC, h21, h18]
   · by_cases h18 : n < 18
     · simp [FLAG.Familienbeihilfe.anspruch, h18]; omega
     · by_cases h24 : 24 ≤ n <;> simp [FLAG.Familienbeihilfe.anspruch, h18, h24]
@@ -318,8 +380,75 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
         simp [lernend, ASVG.Kindeseigenschaft.lernend, ASVG.Kindeseigenschaft.ohneGrund,
           ASVG.Kindeseigenschaft.waisenpension, ASVG.Kindeseigenschaft.kindeseigenschaft,
           ASVG.Kindeseigenschaft.ausbildungsGrund, und, oder, ofBool, h18, h27] <;> omega
+  · simp [StudFG.Beihilfe.altersgrenzeEingehalten, StudFG.Beihilfe.grundgrenze]
 
 /-! ## Zeilen, die noch von anderem abhängen -/
+
+/-- § 19a Abs 1 NÖ KG 2006 und § 3a Oö. KBBG: Das verpflichtende Kindergartenjahr beginnt in dem Jahr, in dem das Kind 5 wird
+(bis zum 1. September), sonst im Jahr danach, und zwar in beiden Ländern. -/
+theorem kindergarten_jahr (geb : Datum) :
+    (NOeKGG.Pflichtjahr.ersterPflichtjahr geb = geb.jahr + alter .kindergartenpflicht ∨
+     NOeKGG.Pflichtjahr.ersterPflichtjahr geb = geb.jahr + alter .kindergartenpflicht + 1) ∧
+    OoeKBBG.Kindergartenpflicht.ersterPflichtjahr geb = NOeKGG.Pflichtjahr.ersterPflichtjahr geb := by
+  refine ⟨?_, rfl⟩
+  simp only [NOeKGG.Pflichtjahr.ersterPflichtjahr, alter]
+  split
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+/-- § 20 WG 2001: Der Grundwehrdienst muss vor dem 35. Geburtstag erstmals angetreten werden. -/
+theorem grundwehrdienst_ab (g a : Datum) :
+    WG.Wehrpflicht.antrittZulaessig g a = !Datum.vollendetAmAnfang g a (alter .grundwehrdienstEnde) := rfl
+
+/-- § 5a Abs 5 KJBG: Ohne Zustimmung der gesetzlichen Vertretung darf auch ein 13-Jähriger nicht arbeiten; mit Zustimmung
+schon. -/
+theorem leichteArbeit_zustimmung :
+    KJBG.Altersgrenzen.Beschaeftigung.zulaessig
+      ⟨13, false, true, 1, 5, false, Grundlagen.Uhrzeit.um 15 0, false⟩ = false ∧
+    KJBG.Altersgrenzen.Beschaeftigung.zulaessig
+      ⟨13, false, true, 1, 5, false, Grundlagen.Uhrzeit.um 15 0, true⟩ = true := by decide
+
+/-- § 207 StGB: Auch sonstige geschlechtliche Handlungen an Unmündigen erfasst das Strafrecht genau bis 14. -/
+theorem schutzUnmuendige207_ab (n : Nat) :
+    StGB.SexuelleIntegritaet.tatbestand207
+      { opferAlterMonate := 12 * n, taeterAlterMonate := 480, art := .geschlechtlich, handlung := ja, vorsatz := ja } = nein ↔
+    alter .schutzUnmuendige ≤ n := by
+  by_cases h14 : 14 ≤ n
+  · have : ¬ 12 * n < 168 := by omega
+    simp [StGB.SexuelleIntegritaet.tatbestand207, StGB.SexuelleIntegritaet.jahre, und, ofBool, this, h14, alter]
+  · have : 12 * n < 168 := by omega
+    simp [StGB.SexuelleIntegritaet.tatbestand207, StGB.SexuelleIntegritaet.jahre, und, ofBool, this, h14, alter]
+
+/-- Art 60 Abs 1 B-VG, BPräsWG: Den Bundespräsidenten wählen dieselben Personen wie den Nationalrat, also ab 16. -/
+theorem waehlenBundespraesident_ab (n : Nat) :
+    BPraesWG.Wahlvorschlag.wahlberechtigt ⟨true, n, false⟩ = true ↔ alter .waehlenNR ≤ n := by
+  simp only [BPraesWG.Wahlvorschlag.wahlberechtigt, alter]
+  exact Landesverfassung.Wahlrecht.nr_wahlalter_gleich_landtag n
+
+/-- Art 95 Abs 2 B-VG, für alle neun Länder (auch Kärnten, Niederösterreich und Wien): Ein Landtagswahlalter über 16 ist
+unzulässig. -/
+theorem waehlenLandtag_alle_laender (n : Nat) :
+    Landesverfassung.Wahlrecht.wahlordnungZulaessig n = true ↔ n ≤ alter .waehlenLandtag := by
+  simp [Landesverfassung.Wahlrecht.wahlordnungZulaessig, alter]
+
+/-- Jugendschutzgesetze aller neun Länder: An allgemein zugänglichen Orten ist Schnaps genau ab 18 erlaubt. -/
+theorem schnaps_ab (l : Grundlagen.Bundesland) (n : Nat) :
+    Jugendschutz.darf l n .spirituose .konsumieren Grundlagen.Ort.strasse = some true ↔ alter .volljaehrig ≤ n := by
+  cases l <;> simp [Jugendschutz.darf, Jugendschutz.erwerbRauschmittelUngeregelt, alter,
+    BgldJSchG.stoffVerboten, KJSG.stoffVerboten, NOeJG.stoffVerboten, OoeJSchG.stoffVerboten, SJG.stoffVerboten,
+    StJG.stoffVerboten, TJG.stoffVerboten, VbgKJG.stoffVerboten, WrJSchG.stoffVerboten, BgldJSchG.jung, KJSG.jung,
+    NOeJG.jung, OoeJSchG.jung, SJG.jung, StJG.jung, TJG.jung, VbgKJG.jung, WrJSchG.jung, Grundlagen.Ort.strasse,
+    Grundlagen.Ort.oeffentlich] <;> omega
+
+/-- Jugendschutzgesetze aller neun Länder: An allgemein zugänglichen Orten sind Tabak und Nikotin (kaufen, besitzen,
+konsumieren) genau ab 18 erlaubt. -/
+theorem rauchen_ab (l : Grundlagen.Bundesland) (h : Grundlagen.Handlung) (n : Nat) :
+    Jugendschutz.darf l n .nikotin h Grundlagen.Ort.strasse = some true ↔ alter .tabak ≤ n := by
+  cases l <;> cases h <;> simp [Jugendschutz.darf, Jugendschutz.erwerbRauschmittelUngeregelt, alter,
+    BgldJSchG.stoffVerboten, KJSG.stoffVerboten, NOeJG.stoffVerboten, OoeJSchG.stoffVerboten, SJG.stoffVerboten,
+    StJG.stoffVerboten, TJG.stoffVerboten, VbgKJG.stoffVerboten, WrJSchG.stoffVerboten, BgldJSchG.jung, KJSG.jung,
+    NOeJG.jung, OoeJSchG.jung, SJG.jung, StJG.jung, TJG.jung, VbgKJG.jung, WrJSchG.jung, Grundlagen.Ort.strasse,
+    Grundlagen.Ort.oeffentlich] <;> omega
 
 /-- § 22 ABGB: Ein lebend geborenes Kind wird in seinen eigenen Rechten auch für die Zeit davor als Geborenes angesehen. -/
 theorem ungeboren_wirkt :
@@ -397,6 +526,30 @@ theorem wehrpflichtEnde_ab (p : WG.Wehrpflicht.Person) (s : Datum) (hf : p.funkt
     WG.Wehrpflicht.endeErreicht p s = Datum.vollendetAmAnfang p.geburt s (alter .wehrpflichtEnde) := by
   simp [WG.Wehrpflicht.endeErreicht, WG.Wehrpflicht.wirksamerAufschub, hf, ha, alter]
 
+/-- § 21 Abs 3 ZDG: Außerordentlicher Zivildienst kann bis 50 verlangt werden. -/
+theorem zivildienstAusserordentlich_bis (g s : Datum) :
+    ZDG.Dauer.ausserordentlicheZivildienstPflicht g s = !Datum.vollendetAmAnfang g s (alter .wehrpflichtEnde) := rfl
+
+/-- § 260 ASVG: Ab 18 gibt es die Waisenpension nur mit Grund und auf besonderen Antrag. -/
+theorem waisenpensionOhneGrund_ab (n : Nat) :
+    ASVG.Kindeseigenschaft.waisenpension (ASVG.Kindeseigenschaft.ohneGrund n) false true nein = nein ↔
+    alter .mitversicherungOhneGrund ≤ n := by
+  by_cases h18 : n < 18
+  · simp [ASVG.Kindeseigenschaft.waisenpension, ASVG.Kindeseigenschaft.ohneGrund, h18, alter]
+  · have h0 : ASVG.Kindeseigenschaft.waisenpension (ASVG.Kindeseigenschaft.ohneGrund n) false true nein = nein := by
+      by_cases h27 : n < 27 <;>
+        simp [ASVG.Kindeseigenschaft.waisenpension, ASVG.Kindeseigenschaft.kindeseigenschaft,
+          ASVG.Kindeseigenschaft.ausbildungsGrund, ASVG.Kindeseigenschaft.ohneGrund, und, oder, ofBool, h18, h27]
+    simp only [alter]
+    exact ⟨fun _ => by omega, fun _ => h0⟩
+
+/-- § 260 ASVG: Ohne Antrag gibt es ab 18 auch in Ausbildung keine Waisenpension. -/
+theorem waisenpension_nur_auf_antrag (n : Nat) (h : alter .mitversicherungOhneGrund ≤ n) :
+    ASVG.Kindeseigenschaft.waisenpension (lernend n) false false nein = nein := by
+  have h18 : ¬ n < 18 := by simp [alter] at h; omega
+  simp [ASVG.Kindeseigenschaft.waisenpension, lernend, ASVG.Kindeseigenschaft.lernend,
+    ASVG.Kindeseigenschaft.ohneGrund, und, ofBool, h18]
+
 /-- § 3 Abs 1 APflG: Ab 18 besteht keine Ausbildungspflicht mehr. -/
 theorem ausbildungspflichtEnde_ab (g s : Datum) (l : APflG.Ausbildungspflicht.Lage)
     (h : Datum.vollendetAmAnfang g s (alter .ausbildungspflichtEnde) = true) :
@@ -407,6 +560,17 @@ theorem ausbildungspflichtEnde_ab (g s : Datum) (l : APflG.Ausbildungspflicht.La
 /-- § 193 Abs 1 ABGB: Die Wahleltern müssen 25 sein. -/
 theorem adoption_ab (a : ABGB.Adoption.Annehmender) (s : Datum) :
     a.mindestalter s = Datum.vollendetAmAnfang a.geburt s (alter .adoption) := rfl
+
+/-- § 21 Abs 1 WaffG (Kategorie B): Ab 25 Anspruch mit Rechtfertigung; davor nur mit Jagdkarte ab 21 oder im Ermessen beim Beruf. -/
+theorem waffenbesitzkarteB_frueher :
+    WaffG.Dokumente.waffenbesitzkarte
+      { alter := 25, verlaesslich := true, ewr := true, selbstverteidigungDaheim := true, verfassungsgefaehrdung := .nein } = .anspruch ∧
+    WaffG.Dokumente.waffenbesitzkarte
+      { alter := 24, verlaesslich := true, ewr := true, selbstverteidigungDaheim := true, verfassungsgefaehrdung := .nein,
+        berufErforderlich := .nein } = .versagt ∧
+    WaffG.Dokumente.waffenbesitzkarte
+      { alter := 18, verlaesslich := true, ewr := true, selbstverteidigungDaheim := true, verfassungsgefaehrdung := .nein,
+        berufErforderlich := .ja } = .ermessen := by decide
 
 /-- § 21 Abs 1 WaffG: Waffenbesitzkarte ab 25, mit Jagdkarte und jagdlichem Bedarf ab 21. -/
 theorem waffenbesitzkarte_alter (a : WaffG.Dokumente.Antragsteller) :
@@ -481,5 +645,54 @@ theorem vstg_tag_danach (g : Datum) : WrJSchG.strafmuendigAmTag g (Datum.geburts
 theorem feuerwehr_ablauf_des_jahres :
     KtnFwG.Dienstpflicht.ktnEndeNichtErreicht 1960 2025 = true ∧ KtnFwG.Dienstpflicht.ktnEndeNichtErreicht 1960 2026 = false :=
   KtnFwG.Dienstpflicht.ktn_aktiv_grenze
+
+/-! ## Zeitpunkt: Vortag und Geburtstag
+
+Je eine Zeile mit einer Funktion, die den Tag rechnet, mit einem Geburtsdatum am 10. Mai. -/
+
+/-- Wehrpflicht ab 17: am Vortag noch nicht, am Geburtstag schon. -/
+theorem tag_wehrpflicht :
+    WG.Wehrpflicht.wehrpflichtig { geburt := ⟨2008, 5, 10⟩, oesterreicher := true, maennlich := true } ⟨2025, 5, 9⟩ = false ∧
+    WG.Wehrpflicht.wehrpflichtig { geburt := ⟨2008, 5, 10⟩, oesterreicher := true, maennlich := true } ⟨2025, 5, 10⟩ = true := by
+  decide
+
+/-- Ende der Wehrpflicht mit 50: am Vortag noch pflichtig, am Geburtstag nicht mehr (Lesart ab Tagesbeginn). -/
+theorem tag_wehrpflichtEnde :
+    WG.Wehrpflicht.wehrpflichtig { geburt := ⟨1980, 5, 10⟩, oesterreicher := true, maennlich := true } ⟨2030, 5, 9⟩ = true ∧
+    WG.Wehrpflicht.wehrpflichtig { geburt := ⟨1980, 5, 10⟩, oesterreicher := true, maennlich := true } ⟨2030, 5, 10⟩ = false := by
+  decide
+
+theorem tag_zivildienst :
+    ZDG.Dauer.ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 9⟩ false = true ∧
+    ZDG.Dauer.ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 10⟩ false = false := by decide
+
+theorem tag_grundwehrdienst :
+    WG.Wehrpflicht.antrittZulaessig ⟨1992, 5, 10⟩ ⟨2027, 5, 9⟩ = true ∧
+    WG.Wehrpflicht.antrittZulaessig ⟨1992, 5, 10⟩ ⟨2027, 5, 10⟩ = false := by decide
+
+theorem tag_adoption :
+    ({ geburt := ⟨2000, 5, 10⟩ } : ABGB.Adoption.Annehmender).mindestalter ⟨2025, 5, 9⟩ = false ∧
+    ({ geburt := ⟨2000, 5, 10⟩ } : ABGB.Adoption.Annehmender).mindestalter ⟨2025, 5, 10⟩ = true := by decide
+
+/-- Europawahl: am Vortag des 16. Geburtstags noch nicht wahlberechtigt, am Wahltag des Geburtstags schon. -/
+theorem tag_europawahl :
+    Datum.vollendetAmAnfang ⟨2011, 5, 10⟩ ⟨2027, 5, 9⟩ (alter .waehlenEU) = false ∧
+    Datum.vollendetAmAnfang ⟨2011, 5, 10⟩ ⟨2027, 5, 10⟩ (alter .waehlenEU) = true := by decide
+
+theorem tag_kaernten :
+    KtnLWO.wahlberechtigt
+      { geburt := ⟨2011, 5, 10⟩, staatsbuergerschaft := true, hauptwohnsitzKaernten := true,
+        wahlrechtAusgeschlossen := false, urteile := [] } ⟨2027, 5, 9⟩ = false ∧
+    KtnLWO.wahlberechtigt
+      { geburt := ⟨2011, 5, 10⟩, staatsbuergerschaft := true, hauptwohnsitzKaernten := true,
+        wahlrechtAusgeschlossen := false, urteile := [] } ⟨2027, 5, 10⟩ = true := by decide
+
+theorem tag_bundespraesident :
+    BPraesWG.Wahlvorschlag.waehlbar ⟨⟨1992, 5, 10⟩, true, false, 0⟩ ⟨2027, 5, 9⟩ = false ∧
+    BPraesWG.Wahlvorschlag.waehlbar ⟨⟨1992, 5, 10⟩, true, false, 0⟩ ⟨2027, 5, 10⟩ = true := by decide
+
+theorem tag_ausbildungspflicht :
+    APflG.Ausbildungspflicht.ausbildungspflichtig ⟨2009, 5, 10⟩ ⟨2027, 5, 9⟩ {} = true ∧
+    APflG.Ausbildungspflicht.ausbildungspflichtig ⟨2009, 5, 10⟩ ⟨2027, 5, 10⟩ {} = false := by decide
 
 end AustrianLawLean.Altersgrenzen.Uebersicht
