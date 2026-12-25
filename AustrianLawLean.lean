@@ -2021,6 +2021,7 @@ import AustrianLawLean.Fragen.Schoeffen
 import AustrianLawLean.Fragen.Schuelerbeihilfe
 import AustrianLawLean.Fragen.SchuelerbeihilfeBezuege
 import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
+import AustrianLawLean.Fragen.Schuelervertretung
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulNebengesetze
@@ -3607,7 +3608,10 @@ import AustrianLawLean.SchUG.Kopftuchverbot
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchUGBKV.Dauer
+import AustrianLawLean.SchVG.Bund
 import AustrianLawLean.SchVG.Landesvertretung
+import AustrianLawLean.SchVG.Sitzungen
+import AustrianLawLean.SchVG.Wahl
 import AustrianLawLean.SchZG.Schuljahr
 import AustrianLawLean.SeilbG.Konzession
 import AustrianLawLean.SHGG.Anrechnung
