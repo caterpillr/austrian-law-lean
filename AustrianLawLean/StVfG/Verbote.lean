@@ -186,6 +186,8 @@ def hoechststrafeCent (wiederholung : Bool) : Nat := if wiederholung then 600000
 
 /-- § 13 Satz 1 mit § 22 Abs 1 VStG: der Strafrahmen. -/
 inductive Strafe where
+  /-- § 14 Abs 1: Die Tat liegt vor dem 1. Jänner 2022. -/
+  | vorInkrafttreten
   /-- Nicht strafbar als Verwaltungsübertretung, weil die Tat gerichtlich strafbar ist (§ 22 Abs 1 VStG). -/
   | gerichtlichStrafbar
   /-- Versuch beim Verbot wirtschaftlicher Vorteile: § 13 Satz 2 nennt ihn nicht. -/
@@ -197,31 +199,35 @@ inductive Strafe where
   deriving DecidableEq, Repr
 
 /-- § 13 mit § 8 Abs 1 VStG (Versuch nur, wo angeordnet) und § 22 Abs 1 VStG. -/
-def strafe (u : Uebertretung) (versuch : Bool) (gerichtlich wiederholung : Wertung) : Strafe :=
-  if gerichtlich = .ja then .gerichtlichStrafbar
+def strafe (tattag : Datum) (u : Uebertretung) (versuch : Bool) (gerichtlich wiederholung : Wertung) : Strafe :=
+  if Datum.lt tattag StVfG.Errichtung.inkrafttretenGesetz then .vorInkrafttreten
+  else if gerichtlich = .ja then .gerichtlichStrafbar
   else if versuch && u = .wirtschaftlicheVorteile then .versuchNichtStrafbar
   else if gerichtlich = .offen || wiederholung = .offen then .offen
   else .geldstrafeBis (hoechststrafeCent (wiederholung = .ja))
 
 /-- § 13: Grundrahmen 30 000 Euro, im Wiederholungsfall 60 000 Euro. -/
 theorem strafrahmen :
-    strafe .werbeverbot false .nein .nein = .geldstrafeBis 3000000 ∧
-    strafe .werbeverbot false .nein .ja = .geldstrafeBis 6000000 ∧
-    strafe .wirtschaftlicheVorteile false .nein .nein = .geldstrafeBis 3000000 ∧
-    strafe .werbeverbot false .nein .offen = .offen ∧
-    strafe .werbeverbot false .offen .nein = .offen := by decide
+    strafe ⟨2027, 1, 1⟩ .werbeverbot false .nein .nein = .geldstrafeBis 3000000 ∧
+    strafe ⟨2027, 1, 1⟩ .werbeverbot false .nein .ja = .geldstrafeBis 6000000 ∧
+    strafe ⟨2027, 1, 1⟩ .wirtschaftlicheVorteile false .nein .nein = .geldstrafeBis 3000000 ∧
+    strafe ⟨2027, 1, 1⟩ .werbeverbot false .nein .offen = .offen ∧
+    strafe ⟨2027, 1, 1⟩ .werbeverbot false .offen .nein = .offen ∧
+    strafe ⟨2021, 12, 31⟩ .werbeverbot false .nein .nein = .vorInkrafttreten := by decide +kernel
 
 /-- § 13 Satz 2: Der Versuch ist nur beim Werbeverbot strafbar. -/
 theorem versuch_nur_werbeverbot :
-    strafe .werbeverbot true .nein .nein = .geldstrafeBis 3000000 ∧
-    strafe .wirtschaftlicheVorteile true .nein .nein = .versuchNichtStrafbar ∧
-    strafe .wirtschaftlicheVorteile true .offen .offen = .versuchNichtStrafbar := by decide
+    strafe ⟨2027, 1, 1⟩ .werbeverbot true .nein .nein = .geldstrafeBis 3000000 ∧
+    strafe ⟨2027, 1, 1⟩ .wirtschaftlicheVorteile true .nein .nein = .versuchNichtStrafbar ∧
+    strafe ⟨2027, 1, 1⟩ .wirtschaftlicheVorteile true .offen .offen = .versuchNichtStrafbar := by decide +kernel
 
 /-- § 22 Abs 1 VStG: Eine gerichtlich strafbare Tat ist nicht zugleich Verwaltungsübertretung, auch im Wiederholungsfall. -/
-theorem gericht_geht_vor (u : Uebertretung) (v : Bool) (w : Wertung) : strafe u v .ja w = .gerichtlichStrafbar := by
-  simp [strafe]
+theorem gericht_geht_vor (t : Datum) (ht : Datum.lt t StVfG.Errichtung.inkrafttretenGesetz = false) (u : Uebertretung)
+    (v : Bool) (w : Wertung) : strafe t u v .ja w = .gerichtlichStrafbar := by
+  simp [strafe, ht]
 
-example : strafe .wirtschaftlicheVorteile false .ja .nein = .gerichtlichStrafbar := gericht_geht_vor _ _ _
+example : strafe ⟨2027, 1, 1⟩ .wirtschaftlicheVorteile false .ja .nein = .gerichtlichStrafbar :=
+  gericht_geht_vor _ (by decide) _ _ _
 
 /-- Das Höchstmaß im Wiederholungsfall ist genau das doppelte. -/
 theorem wiederholung_doppelt : hoechststrafeCent true = 2 * hoechststrafeCent false := by decide

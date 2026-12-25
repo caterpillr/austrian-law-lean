@@ -51,8 +51,8 @@ Erneuerung kamen dazu. `hilfspersonZulaessig` nimmt dafür den Stichtag als Eing
 * **Die Abklärung ist Sache des Hinweises, nicht eines Befunds (`abklaerung_bei_hinweis`):** § 7 Abs 4 verlangt sie schon, wenn
   sich ein Hinweis ergibt.
 
-**Annahmen (Lesarten):** (1) § 5 Abs 1 nennt keine Rechtsfolge eines fehlenden Inhalts: Das Modell nennt nur die fehlenden
-Angaben. (2) § 2 Abs 2 verbietet die Benachteiligung, nennt aber keine Folge; das Modell sagt nur, ob der Grund erfasst ist.
+**Annahmen (Lesarten):** (1) § 5 Abs 1 nennt selbst keine Rechtsfolge eines fehlenden Inhalts. Ob das eine
+Wirksamkeitsvoraussetzung im Sinne von § 10 Abs 1 ist, entscheidet das Modell nicht: Es nennt nur die fehlenden Angaben. (2) § 2 Abs 2 verbietet die Benachteiligung, nennt aber keine Folge; das Modell sagt nur, ob der Grund erfasst ist.
 
 ## Rechtsprechung
 
@@ -275,6 +275,8 @@ def vorhergehendeGueltig (f : Dokumentationsfall) : Wertung :=
 
 /-- Ergebnis der Dokumentationsprüfung. -/
 inductive Dokumentationsergebnis where
+  /-- § 14 Abs 1: Der Tag liegt vor dem 1. Jänner 2022. -/
+  | vorInkrafttreten
   /-- Mindestens eine Voraussetzung des § 8 Abs 2 oder 3 fehlt, oder die Errichtung ist abzulehnen. -/
   | abzulehnen
   /-- Die vorhergehende Verfügung oder die Zweifel sind offen. -/
@@ -285,7 +287,9 @@ inductive Dokumentationsergebnis where
 
 /-- § 8 Abs 2 und 3. -/
 def dokumentationPruefen (f : Dokumentationsfall) : Dokumentationsergebnis :=
-  if !f.schriftlichVorDokumentierender || !f.aufklaerungWiedergegeben || !f.belehrt || !f.registerEingesehen
+  let stichtag := f.tag
+  if Datum.lt stichtag StVfG.Errichtung.inkrafttretenGesetz then .vorInkrafttreten
+  else if !f.schriftlichVorDokumentierender || !f.aufklaerungWiedergegeben || !f.belehrt || !f.registerEingesehen
       || !f.bestaetigungenAufDokument || vorhergehendeGueltig f = .ja || f.zweifelEntscheidungsfaehigkeit = .ja then
     .abzulehnen
   else if vorhergehendeGueltig f = .offen || f.zweifelEntscheidungsfaehigkeit = .offen then .offen
@@ -314,7 +318,8 @@ theorem dokumentation_grenzen :
     dokumentationPruefen { muster with registerEingesehen := false } = .abzulehnen ∧
     dokumentationPruefen { muster with bestaetigungenAufDokument := false } = .abzulehnen ∧
     dokumentationPruefen { muster with zweifelEntscheidungsfaehigkeit := .ja } = .abzulehnen ∧
-    dokumentationPruefen { muster with zweifelEntscheidungsfaehigkeit := .offen } = .offen := by
+    dokumentationPruefen { muster with zweifelEntscheidungsfaehigkeit := .offen } = .offen ∧
+    dokumentationPruefen { muster with tag := ⟨2021, 12, 31⟩ } = .vorInkrafttreten := by
   decide +kernel
 
 /-! ## § 9 Abs 3 und 4: Meldungen an das Register -/
@@ -370,15 +375,23 @@ inductive Todesangabe where
   | meldedatum
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 4: die fehlenden Angaben. -/
-def fehlendeTodesangaben (gemeldet : List Todesangabe) : List Todesangabe :=
-  [.verstorbene, .datumUndOrt, .verfuegungFallsBekannt, .obduktion, .meldendePerson, .meldedatum].filter fun x =>
-    !gemeldet.contains x
+/-- § 9 Abs 4 Z 1 bis 6: die verlangten Angaben. Z 3 nur, falls etwas über eine Verfügung bekannt ist, Z 4 („allfällige
+    Anordnung“) nur, wenn eine Leichenöffnung oder Obduktion angeordnet ist. -/
+def verlangteTodesangaben (verfuegungBekannt obduktionAngeordnet : Bool) : List Todesangabe :=
+  [.verstorbene, .datumUndOrt] ++ (if verfuegungBekannt then [.verfuegungFallsBekannt] else []) ++
+  (if obduktionAngeordnet then [.obduktion] else []) ++ [.meldendePerson, .meldedatum]
 
-/-- Sechs Angaben. -/
+/-- § 9 Abs 4: die fehlenden Angaben. -/
+def fehlendeTodesangaben (verfuegungBekannt obduktionAngeordnet : Bool) (gemeldet : List Todesangabe) : List Todesangabe :=
+  (verlangteTodesangaben verfuegungBekannt obduktionAngeordnet).filter fun x => !gemeldet.contains x
+
+/-- Vier bis sechs Angaben; Unbekanntes und nicht Angeordnetes fehlt nicht. -/
 theorem todesangaben_grenzen :
-    (fehlendeTodesangaben []).length = 6 ∧
-    fehlendeTodesangaben [.verstorbene, .datumUndOrt, .verfuegungFallsBekannt, .obduktion, .meldendePerson, .meldedatum] = [] := by
+    (verlangteTodesangaben false false).length = 4 ∧ (verlangteTodesangaben true true).length = 6 ∧
+    fehlendeTodesangaben false false [.verstorbene, .datumUndOrt, .meldendePerson, .meldedatum] = [] ∧
+    fehlendeTodesangaben true false [.verstorbene, .datumUndOrt, .meldendePerson, .meldedatum]
+      = [.verfuegungFallsBekannt] ∧
+    fehlendeTodesangaben false true [.verstorbene, .datumUndOrt, .meldendePerson, .meldedatum] = [.obduktion] := by
   decide
 
 end AustrianLawLean.StVfG.Dokumentation

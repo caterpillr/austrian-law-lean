@@ -43,12 +43,12 @@ Zitate:
   frühere Abgabe auf der vorgelegten oder auf einer früheren Verfügung beruhte, ist gleich (§ 11 Abs 2 Z 2 und Abs 3).
 * **Abgelaufene Verfügung (`abgabe_nach_ablauf_verboten`):** Nach dem Ende der Wirksamkeit ist die Abgabe verboten, auch wenn alle
   anderen Voraussetzungen vorliegen.
-* **Der Apotheke wird kein Ermessen eingeräumt, aber auch keine Pflicht auferlegt:** § 11 Abs 1 sagt „darf nur“; eine Pflicht zur
-  Abgabe gibt es nach § 2 Abs 1 nicht. `keinMangelImModell` heißt deshalb nur, dass die geprüften Verbote nicht greifen.
+* **Keine Pflicht zur Abgabe:** Nach § 2 Abs 1 ist niemand zur Abgabe verpflichtet. `keinMangelImModell` heißt deshalb nur,
+  dass die geprüften Verbote nicht greifen.
 
 **Annahmen (Lesarten):** (1) Die Eingabe `inhaltZulaessig` steht für § 10 Abs 1 („wenn ihr Inhalt strafrechtlich nicht zulässig
 ist“): eine Wertung. (2) Eine Abgabe ist für die Zwecke des § 11 Abs 3 jede frühere Abgabe an diese Person, auch auf einer
-früheren Verfügung. (3) Die Namentlichkeit der Hilfe leistenden Person (§ 5 Abs 2) ist eine Eingabe (`Empfaenger`). (4) Die
+früheren Verfügung. (5) Ein schon einmal benützter Vermerk deckt eine weitere Abgabe nicht sicher: `offen`. (3) Die Namentlichkeit der Hilfe leistenden Person (§ 5 Abs 2) ist eine Eingabe (`Empfaenger`). (4) Die
 Frist des § 11 Abs 7 endet am 30. Juni; fällt er auf ein Wochenende, ist offen, ob sie sich verschiebt (wie in
 `StVfG.Errichtung.fristRechtzeitig`, Analogie).
 
@@ -95,6 +95,10 @@ structure Abgabe where
   verfuegung : Sterbeverfuegung
   /-- § 11 Abs 1: Die Sterbeverfügung wird vorgelegt. -/
   vorgelegt : Bool
+  /-- § 11 Abs 1, § 10 Abs 1: Die Verfügung ist wirksam errichtet (Voraussetzungen der §§ 1, 5 bis 8). -/
+  errichtungWirksam : Wertung
+  /-- § 8 Abs 4: Auf den Vermerk ist schon einmal ein neues Präparat ausgefolgt worden. -/
+  vermerkVerbraucht : Bool
   /-- § 10 Abs 1: Der Inhalt ist strafrechtlich zulässig (Annahme 1). -/
   inhaltZulaessig : Wertung
   /-- § 11 Abs 1: wer abholt. -/
@@ -119,6 +123,7 @@ structure Abgabe where
 inductive Mangel where
   | keineOeffentlicheApotheke
   | keineVerfuegungVorgelegt
+  | errichtungUnwirksam
   | verfuegungNichtWirksam
   | inhaltUnzulaessig
   | empfaengerNichtBerechtigt
@@ -133,6 +138,7 @@ inductive Mangel where
 def maengel (a : Abgabe) : List Mangel :=
   (if a.oeffentlicheApotheke then [] else [.keineOeffentlicheApotheke]) ++
   (if a.vorgelegt then [] else [.keineVerfuegungVorgelegt]) ++
+  (if a.errichtungWirksam = .nein then [.errichtungUnwirksam] else []) ++
   (if wirksamAm a.verfuegung a.tag = .nein then [.verfuegungNichtWirksam] else []) ++
   (if a.inhaltZulaessig = .nein then [.inhaltUnzulaessig] else []) ++
   (if a.empfaenger = .andere then [.empfaengerNichtBerechtigt] else []) ++
@@ -159,14 +165,16 @@ def pruefe (a : Abgabe) : Ergebnis :=
   let stichtag := a.tag
   if Datum.lt stichtag StVfG.Errichtung.inkrafttretenGesetz then .vorInkrafttreten
   else if maengel a ≠ [] then .unzulaessig (maengel a)
-  else if wirksamAm a.verfuegung a.tag = .offen ∨ a.inhaltZulaessig = .offen then .offen
+  else if wirksamAm a.verfuegung a.tag = .offen ∨ a.errichtungWirksam = .offen ∨ a.inhaltZulaessig = .offen then .offen
+  -- § 8 Abs 4 („neuerlich ein Präparat“): Ob ein verbrauchter Vermerk eine weitere Abgabe deckt, sagt der Text nicht.
+  else if a.schonAbgegeben && !a.erstesGleichzeitigZurueck && a.vermerkVerbraucht then .offen
   else .keinMangelImModell
 
 /-- Ein Muster: Am 1. März 2027 holt die sterbewillige Person das Präparat mit einer am 5. Oktober 2026 errichteten, nicht
     widerrufenen Verfügung ab; nichts ist schon abgegeben. -/
 def muster : Abgabe :=
   { tag := ⟨2027, 3, 1⟩, oeffentlicheApotheke := true, verfuegung := ⟨⟨2026, 10, 5⟩, [], none⟩, vorgelegt := true,
-    inhaltZulaessig := .ja, empfaenger := .sterbewillige, dosierungWieAngegeben := true, begleitmedikation := true,
+    errichtungWirksam := .ja, vermerkVerbraucht := false, inhaltZulaessig := .ja, empfaenger := .sterbewillige, dosierungWieAngegeben := true, begleitmedikation := true,
     ausweisGeprueft := true, registerEingesehen := true, schonAbgegeben := false, erstesGleichzeitigZurueck := false,
     vermerk := false }
 
@@ -215,6 +223,9 @@ theorem abgabe_maengel_einzeln :
     pruefe { muster with ausweisGeprueft := false } = .unzulaessig [.ausweisNichtGeprueft] ∧
     pruefe { muster with registerEingesehen := false } = .unzulaessig [.registerNichtEingesehen] ∧
     pruefe { muster with inhaltZulaessig := .offen } = .offen ∧
+    pruefe { muster with errichtungWirksam := .nein } = .unzulaessig [.errichtungUnwirksam] ∧
+    pruefe { muster with errichtungWirksam := .offen } = .offen ∧
+    pruefe { muster with schonAbgegeben := true, vermerk := true, vermerkVerbraucht := true } = .offen ∧
     pruefe { muster with inhaltZulaessig := .offen, registerEingesehen := false } = .unzulaessig [.registerNichtEingesehen] ∧
     pruefe { muster with tag := ⟨2026, 6, 15⟩, verfuegung := ⟨⟨2025, 6, 10⟩, [], none⟩ } = .offen := by
   decide +kernel
@@ -276,15 +287,16 @@ theorem vermerk_grenzen :
 
 /-! ## Rückgabe, Sicherung, Fund und Meldungen -/
 
-/-- § 11 Abs 4 Satz 2 und Abs 3 Satz 2: Muss ein Präparat bei der Apotheke zurückgegeben werden? `true` bei Aufgabe des
-    Sterbewillens oder wenn ein Präparat wiedererlangt wird, für das mit dem Vermerk schon ein neues bezogen wurde. -/
-def mussZurueckgeben (sterbewilleAufgegeben neuesMitVermerkBezogen altesWiedererlangt : Bool) : Bool :=
-  sterbewilleAufgegeben || (neuesMitVermerkBezogen && altesWiedererlangt)
+/-- § 11 Abs 4 Satz 2 und Abs 3 Satz 2: Muss ein Präparat bei der Apotheke zurückgegeben werden? `some true` bei Aufgabe des
+    Sterbewillens oder wenn ein Präparat wiedererlangt wird, für das mit dem Vermerk schon ein neues bezogen wurde; sonst sagt
+    der Text nichts (`none`). -/
+def mussZurueckgeben (sterbewilleAufgegeben neuesMitVermerkBezogen altesWiedererlangt : Bool) : Option Bool :=
+  if sterbewilleAufgegeben || (neuesMitVermerkBezogen && altesWiedererlangt) then some true else none
 
-/-- Die Rückgabe folgt aus jedem der zwei Gründe; ohne beide ordnet § 11 sie nicht an. -/
+/-- Die Rückgabe folgt aus jedem der zwei Gründe; ohne beide ordnet § 11 nichts an. -/
 theorem rueckgabe_grenzen :
-    mussZurueckgeben true false false = true ∧ mussZurueckgeben false true true = true ∧
-    mussZurueckgeben false true false = false ∧ mussZurueckgeben false false true = false := by decide
+    mussZurueckgeben true false false = some true ∧ mussZurueckgeben false true true = some true ∧
+    mussZurueckgeben false true false = none ∧ mussZurueckgeben false false true = none := by decide
 
 /-- § 11 Abs 4 Satz 1: Wer muss das Präparat gegen unbefugte Entnahme sichern? Die sterbewillige Person und die Hilfsperson, der
     es ausgefolgt wurde; für andere (`none`) ordnet der Satz nichts an. -/

@@ -121,7 +121,8 @@ theorem frage_vermerk_nach_diebstahl :
 theorem frage_abschrift_vernichten :
     Aufbewahrung.pflicht Aufbewahrung.muster ⟨2036, 10, 6⟩ = .zuVernichten := by decide +kernel
 
-/-- **Frage:** Eine Sterbeverfügung wird am 7. Jänner 2027 widerrufen, das Original ist nicht nachweislich vernichtet. Muss die
+/-- **Frage:** Eine Sterbeverfügung wird am 7. Jänner 2027 widerrufen, das Original ist nicht nachweislich vernichtet. Ein Präparat
+    wurde nicht bezogen. Muss die
     Abschrift schon am Tag darauf auf Wunsch vernichtet werden? **Antwort:** Offen. § 10 Abs 4 Z 2 StVfG verlangt die nachweisliche
     Vernichtung des Originals oder den Ablauf der Wirksamkeit; ob ein Widerruf ein Ablauf ist, sagt der Text nicht. -/
 theorem frage_abschrift_nach_widerruf :
@@ -155,6 +156,6 @@ theorem frage_entgelt_fuer_hilfe :
     **Antwort:** Nein, der Versuch ist nach § 13 StVfG nur beim Werbeverbot strafbar. Ob eine vollendete oder versuchte Tat
     gerichtlich strafbar ist, prüft das Modell nicht selbst. -/
 theorem frage_versuch_vorteil :
-    Verbote.strafe .wirtschaftlicheVorteile true .nein .nein = .versuchNichtStrafbar := by decide
+    Verbote.strafe ⟨2027, 1, 1⟩ .wirtschaftlicheVorteile true .nein .nein = .versuchNichtStrafbar := by decide +kernel
 
 end AustrianLawLean.Fragen.Sterbeverfuegung

@@ -45,7 +45,7 @@ der Jahresfrist nicht mehr im Text.
   sah für eine ungenutzte Verfügung sechs Jahre ab Errichtung vor; diese Frist konnte vor dem 1. Juni 2026 bei keiner Verfügung
   ablaufen, weil es Verfügungen erst seit dem 1. Jänner 2022 gibt (`stamm_und_zwischenzeit`, an einem Beispiel).
 * **Widerruf allein genügt nicht für den Wunsch nach Vernichtung (`widerruf_offen_ohne_original`):** Ist eine Verfügung
-  widerrufen, ihr Jahr aber noch nicht abgelaufen und das Original nicht nachweislich vernichtet, ist offen, ob die Abschrift auf
+  widerrufen, ihr Jahr aber noch nicht abgelaufen, Z 1 erfüllt und das Original nicht nachweislich vernichtet, ist offen, ob die Abschrift auf
   Wunsch zu vernichten ist: Z 2 nennt neben der Vernichtung des Originals nur den Fall, dass „dessen Wirksamkeit abgelaufen ist“.
 
 **Annahmen (Lesarten):** (1) ‚Zehn Jahre nach ihrer Errichtung zu vernichten‘: die Pflicht besteht ab dem Tag nach dem zehnten
@@ -63,6 +63,7 @@ Abs 2 und 3 ist VfGH G 229/2023 ua (`ECLI:AT:VFGH:2024:G229.2023`, siehe `StVfG.
 
 ## Nicht modelliert
 
+* Die Aushändigung des Originals an die sterbewillige Person (§ 9 Abs 1 Satz 1): eine Pflicht ohne Frist oder Ausnahme.
 * Form und Ort der Aufbewahrung, die Verschwiegenheit, das Löschen der Registerdaten selbst (§ 10 Abs 5 letzter Halbsatz).
 * Die Verarbeitung der Registerdaten durch den Bundesminister (§ 9 Abs 2); sie regelt das Register, nicht die Rechte der
   Beteiligten an der Abschrift.
@@ -178,6 +179,8 @@ theorem stamm_und_zwischenzeit :
 
 /-- Ergebnis eines Wunsches nach Vernichtung der Abschrift. -/
 inductive Loeschwunsch where
+  /-- § 14 Abs 1: Die Verfügung liegt vor dem 1. Jänner 2022. -/
+  | nichtAnwendbar
   /-- § 10 Abs 4: kein Wunsch der sterbewilligen Person; die Frist des Abs 3 bleibt. -/
   | keinWunsch
   /-- Weder Widerruf noch Ablauf der Jahresfrist: Abs 4 greift nicht. -/
@@ -194,15 +197,21 @@ inductive Loeschwunsch where
 /-- § 10 Abs 4 mit Abs 5: Die Abschrift auf Wunsch am Tag `heute`. -/
 def aufWunsch (wunsch : Bool) (v : Sterbeverfuegung) (heute : Datum)
     (praeparatBezogen zurueckgegebenNachgewiesen originalVernichtetNachgewiesen : Bool) : Loeschwunsch :=
-  let abgelaufen := wirksamAm { v with widerruf := none } heute
-  let widerrufen := v.widerruf.any fun w => Datum.le w heute
-  if !wunsch then .keinWunsch
-  else if Datum.lt heute v.errichtung || (!widerrufen && abgelaufen = .ja) then .nochKeinAnlass
+  let wirksamOhneWiderruf := wirksamAm { v with widerruf := none } heute
+  let widerrufErklaert := v.widerruf.any fun w => Datum.le w heute
+  -- Ein durch eine spätere tragende Erneuerung überholter Widerruf ist kein Anlass mehr.
+  let widerrufen := widerrufErklaert && wirksamAm v heute = .nein
+  if Datum.lt v.errichtung StVfG.Errichtung.inkrafttretenGesetz then .nichtAnwendbar
+  else if !wunsch then .keinWunsch
+  else if Datum.lt heute v.errichtung then .nochKeinAnlass
+  else if !widerrufen && wirksamOhneWiderruf = .ja then
+    if widerrufErklaert && wirksamAm v heute = .offen then .offen else .nochKeinAnlass
   else if praeparatBezogen && !zurueckgegebenNachgewiesen then .nichtZuVernichten
-  else if originalVernichtetNachgewiesen || abgelaufen = .nein then
-    if !widerrufen && abgelaufen = .offen then .offen else .zuVernichtenUndZuMelden (if widerrufen then v.widerruf else none)
+  else if originalVernichtetNachgewiesen || wirksamOhneWiderruf = .nein then
+    if !widerrufen && wirksamOhneWiderruf = .offen then .offen
+    else .zuVernichtenUndZuMelden (if widerrufen then v.widerruf else none)
   else if widerrufen then .offen
-  else if abgelaufen = .offen then .offen
+  else if wirksamOhneWiderruf = .offen then .offen
   else .nichtZuVernichten
 
 /-- Die Verfügung vom 5. Oktober 2026. -/
@@ -225,7 +234,14 @@ theorem widerruf_offen_ohne_original :
 theorem ablauf_grenze :
     aufWunsch true beispielVerfuegung ⟨2027, 10, 5⟩ false false false = .nochKeinAnlass ∧
     aufWunsch true beispielVerfuegung ⟨2027, 10, 6⟩ false false false = .zuVernichtenUndZuMelden none ∧
-    aufWunsch true beispielVerfuegung ⟨2026, 10, 4⟩ false false true = .nochKeinAnlass := by
+    aufWunsch true beispielVerfuegung ⟨2026, 10, 4⟩ false false true = .nochKeinAnlass ∧
+    aufWunsch true ⟨⟨2021, 12, 31⟩, [], none⟩ ⟨2027, 1, 1⟩ false false true = .nichtAnwendbar := by
+  decide +kernel
+
+/-- Ein Widerruf, dem eine tragende Erneuerung folgt, gibt keinen Anlass: Die Verfügung wirkt wieder. -/
+theorem ueberholter_widerruf :
+    aufWunsch true ⟨⟨2026, 10, 5⟩, [⟨⟨2027, 2, 1⟩, ⟨2027, 1, 20⟩, false⟩], some ⟨2027, 1, 7⟩⟩ ⟨2027, 3, 1⟩ false false true
+      = .nochKeinAnlass := by
   decide +kernel
 
 /-! ## § 9 Abs 1: Original und Auskunft -/
