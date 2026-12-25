@@ -7,10 +7,14 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Wiener Kleingartengesetz 1996 (WKlG 1996), LGBl. für Wien
 Nr. 57/1996, Gesetzesnummer `20000061`: § 23 (`LWI40013154`, Fassung ab 22. 12. 2018).
 
-**Geltungsbeginn:** Die Funktionen nehmen den Tag der Beurteilung bzw. der Baumaßnahme (`stichtag`) und geben für Tage vor
-dem 22. 12. 2018 `none`. Davor lautete Abs 9 anders (`LWI40001420`, `LWI40010077`: ohne die Änderungen des Daches, in der
+## Geltungsbeginn
+
+Die Funktionen nehmen den Tag der Beurteilung bzw. der Baumaßnahme (`stichtag`) und geben für frühere Tage als den
+22. 12. 2018 `none`. Davor lautete Abs 9 anders (`LWI40001420`, `LWI40010077`: ohne die Änderungen des Daches, in der
 ältesten Fassung auch ohne die Höhengrenze). Die Stichtage im Gesetz selbst (1. März 1991, Inkrafttreten am 1. 1. 1997
 (§ 25 Abs 1) und der Techniknovelle 2007) sind Tatsachen der Eingabe.
+Die Schlussbestimmung § 25 ist gelesen (Abs 3 betrifft Verfahren, die am 1. Jänner 1997 anhängig waren); Übergangsbestimmungen
+in den Änderungsgesetzen (LGBl.) selbst sind nicht gelesen.
 
 Zitate:
 * **§ 23 Abs 1 (Satz 3):** „Auf solchen Flächen bestehende Gebäude müssen die Abstände zu den öffentlichen Verkehrsflächen,

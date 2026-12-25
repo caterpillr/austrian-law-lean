@@ -8,12 +8,15 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Wiener Kleingart
 Nr. 57/1996, Gesetzesnummer `20000061`: § 12 (`LWI40016494`, Fassung ab 14. 12. 2023), § 14 (`LWI40001411`, ab 1. 1. 2014),
 § 15 (`LWI40013152`, ab 22. 12. 2018).
 
-**Geltungsbeginn:** Jede Funktion nimmt den Tag der Bauführung bzw. der Vorlage (`stichtag`) und gibt für Tage vor der
-modellierten Fassung `none`: § 12 ab 14. 12. 2023, § 15 ab 22. 12. 2018, § 14 ab 1. 1. 2014 (früher führt das RIS keine
+## Geltungsbeginn
+
+Jede Funktion nimmt den Tag der Bauführung bzw. der Vorlage (`stichtag`) und gibt für frühere Tage `none`: § 12 ab 14. 12. 2023, § 15 ab 22. 12. 2018, § 14 ab 1. 1. 2014 (früher führt das RIS keine
 Fassung). Die früheren Fassungen des § 12 Abs 5 (`LWI40001409`, `LWI40013151`) nannten weder Lichtschächte noch eine Breite
 der Kellerabgänge: Nicht überdachte Kellerabgänge waren ganz frei. § 15 Abs 2 nahm vor dem 22. 12. 2018 Nebengebäude nicht
 ausdrücklich aus. Maßgeblich ist bei einer Bauführung mit Bewilligung die Rechtslage bei Vorlage der vollständigen
 Unterlagen (§ 8 Abs 10 Satz 2).
+Die Schlussbestimmung § 25 ist gelesen (Abs 3 betrifft Verfahren, die am 1. Jänner 1997 anhängig waren); Übergangsbestimmungen
+in den Änderungsgesetzen (LGBl.) selbst sind nicht gelesen.
 
 Zitate:
 * **§ 12 Abs 5:** „Vordächer und Dachvorsprünge bis zu einer Ausladung von höchstens 70 cm, Lichtschächte in der Größe der

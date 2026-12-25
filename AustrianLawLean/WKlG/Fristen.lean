@@ -7,9 +7,13 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0. Wiener Kleingart
 Nr. 57/1996, Gesetzesnummer `20000061`: § 4 (`LWI40013150`, Fassung ab 22. 12. 2018), § 7 (`LWI40001404`, ab 1. 1. 2014),
 § 8 (`LWI40016493`, ab 14. 12. 2023).
 
-**Geltungsbeginn:** Die Fristen des § 8 gelten hier für Einreichungen ab dem 14. 12. 2023 (`Verfahren.geltungsbeginn`), § 4
+## Geltungsbeginn
+
+Die Fristen des § 8 gelten hier für Einreichungen ab dem 14. 12. 2023 (`Verfahren.geltungsbeginn`), § 4
 ab 22. 12. 2018, § 7 ab 1. 1. 2014; davor `none`. Die COVID-Unterbrechung (22. 3. bis 30. 4. 2020) betrifft keinen
 dieser Zeiträume der modellierten Fassung des § 8.
+Die Schlussbestimmung § 25 ist gelesen (Abs 3 betrifft Verfahren, die am 1. Jänner 1997 anhängig waren); Übergangsbestimmungen
+in den Änderungsgesetzen (LGBl.) selbst sind nicht gelesen.
 
 Zitate:
 * **§ 4 Abs 1:** „Die vorübergehende kleingärtnerische Nutzung ist nur im Bauland oder Verkehrsband und nur über Antrag des
