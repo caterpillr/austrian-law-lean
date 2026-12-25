@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Funktionen rechnen mit dem Wortlaut ab dem 1. Juni 2022 (Fassung dieses Pakets); `inDerStudienzeit` und `ueberschreitungFuerAusbildung` geben davor `none`. Die
-Sätze zum Nachweis über die Studieneingangsphase gelten nach § 55 Abs 27 lit a ab dem Studienjahr 2013/2014; `nachweisErbracht` setzt ein Studienjahr seither voraus.
+Sätze zum Nachweis über die Studieneingangsphase gelten nach § 55 Abs 27 lit a ab dem Studienjahr 2013/2014; `nachweisErbracht` hat keinen Zeitparameter und setzt ein Studienjahr seither voraus.
 
 ## Rechtsprechung
 
@@ -49,8 +49,8 @@ Sätze zum Nachweis über die Studieneingangsphase gelten nach § 55 Abs 27 lit 
 
 ## Befunde
 
-* **Behinderung nach der Studiendauer zählt nicht (`nach_der_dauer_zaehlt_nicht`):** Nur Monate während der gesetzlichen Studiendauer
-  verlängern.
+* **Zusätzliche Behinderung schadet nie (`mehr_behinderung_nie_schlechter`):** Ein weiterer Behinderungszeitraum während der
+  Studiendauer macht ein `ja` nie zu etwas anderem. Monate danach liest das Modell nach Ra 2023/16/0067 nicht.
 * **Zwei halbe Quartale (`zweimal_zwei_monate_offen`):** Zweimal zwei Monate Studienbehinderung ergeben je nach Lesart null oder ein
   Semester.
 
@@ -63,7 +63,7 @@ Sätze zum Nachweis über die Studieneingangsphase gelten nach § 55 Abs 27 lit 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 2 Abs 1 lit b FLAG 1967: Verlängerung der Studienzeit (Behinderung, Vertretung, Mutterschutz, Zurechnung), Studiennachweis | `nach_der_dauer_zaehlt_nicht`, `zweimal_zwei_monate_offen`, `mehr_behinderung_nie_schlechter`
+-- Modultabelle: § 2 Abs 1 lit b FLAG 1967: Verlängerung der Studienzeit (Behinderung, Vertretung, Mutterschutz, Zurechnung), Studiennachweis | `zweimal_zwei_monate_offen`, `mehr_behinderung_nie_schlechter`
 
 namespace AustrianLawLean.FLAG.Studienzeit
 
@@ -124,7 +124,7 @@ def nachweisErbracht (teilpruefung : Bool) (semesterwochenstunden ects : Nat) (s
 
 /-! ## Sätze -/
 
-/-- **Befund:** Behinderungen nach Ablauf der gesetzlichen Studiendauer ändern das Ergebnis nie. -/
+/-- Ausgewiesen (folgt aus der Definition): Behinderungen nach Ablauf der gesetzlichen Studiendauer werden nicht gelesen. -/
 theorem nach_der_dauer_zaehlt_nicht (s : Studienlauf) (ms : List Nat) :
     studienzeit { s with behinderungenDanach := ms } = studienzeit s := rfl
 

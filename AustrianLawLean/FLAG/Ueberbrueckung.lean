@@ -31,7 +31,8 @@ knüpfte an den frühestmöglichen Beginn bzw. an einen Freiwilligendienst an.
 Abgefragt am 25. 12. 2026: `ris.py judikatur "FamLAG 1967 §2 Abs1 litd" --gericht Vwgh` (33 Treffer, 10 gezeigt), `… lite`
 (28, 10 gezeigt).
 * **VwGH Ra 2025/16/0072, 19. 3. 2026** (`ECLI:AT:VWGH:2026:RA2025160072.L02`): Vor Abschluss der Schulausbildung besteht kein
-  Anspruch nach lit d; nach dem Stammrechtssatz (L01) muss der Abschluss nicht positiv sein. Deshalb ist `abschluss = none` ein `nein`.
+  Anspruch nach lit d; deshalb ist `abschluss = none` ein `nein`. Nach dem Stammrechtssatz (`…L01`) fordert lit d nicht, dass für die
+  dort genannte Berufsausbildung auch der positive Abschluss der Schulausbildung vorausgesetzt wird.
 * **VwGH Ra 2023/16/0125, 28. 8. 2025** (`ECLI:AT:VWGH:2025:RA2023160125.L03`): Endet ein Dienst während eines Monats, besteht der
   Anspruch für den ganzen Monat, in dem die Beendigung erfolgt ist.
 * **VwGH Ra 2025/16/0072** (`ECLI:AT:VWGH:2026:RA2025160072.L08`, Stammrechtssatz 2011/16/0057): lit e verlangt den tatsächlichen
@@ -56,6 +57,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "FamLAG 1967 §2 Abs1 litd" --geric
 ## Nicht modelliert
 
 * Die Verlängerung nach § 2 Abs 9 lit c und d (COVID-19) außer der offenen Antwort bei überschrittener Altersgrenze.
+* Die Volljährigkeit prüfen die Funktionen nicht: Sie ist vorausgesetzt (vorher lit a).
 * Was eine Schulausbildung, Berufsausbildung oder der frühestmögliche Zeitpunkt ist (VwGH Ra 2025/16/0072: Eingabe `fruehestmoeglich`).
 * Lit l (`FLAG/Freiwilligendienst.lean`), die Lücke nach einem Lehrabschluss und die Haushaltszugehörigkeit.
 
@@ -78,12 +80,6 @@ inductive Folge where
   /-- Keine weitere Ausbildung. -/
   | keine
   deriving DecidableEq
-
-/-- Deckel der Altersgrenze: 24, für erheblich behinderte Kinder in lit d 25. -/
-def mitAltersgrenze (l : Lage) (grenze : Nat) (w : Wertung) : Option Wertung :=
-  if l.stichtag.lt abFassung then none
-  else if l.bis grenze then some w
-  else some (if l.covidMoeglich && w != .nein then .offen else .nein)
 
 /-- Die Lücke bis zur weiteren Ausbildung im Monat `k`: nur, wenn sie noch nicht begonnen hat (ihr Beginnmonat zählt noch) und zum
     frühestmöglichen Zeitpunkt beginnt. -/
