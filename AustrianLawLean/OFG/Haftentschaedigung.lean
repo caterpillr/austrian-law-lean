@@ -60,7 +60,7 @@ Abfragen vom 25. Dezember 2026, VwGH, Rechtssätze: `OFG §13a` 48 Treffer, `OFG
 * **VwGH 1708/65** (ECLI:AT:VWGH:1966:1965001708.X01, 30. 3. 1966): keine Entschädigung nach § 14a Abs 1 für nach dem
   13. März 1928 geborene Personen, die nie österreichische Staatsbürger waren (`judenstern`, Eingabe `berechtigt`).
 * **VwGH 0745/64** (17. 3. 1965): Der Hinterbliebene hat keinen Anspruch, wenn die Entschädigung bereits das Opfer oder ein
-  anderer Hinterbliebener erhalten hat, »gleichgültig, ob zu Recht oder zu Unrecht« (`schonGezahlt`).
+  anderer Hinterbliebener erhalten hat, »gleichgültig, ob zu Recht oder zu Unrecht« (`andererErhalten`).
 
 ## Befunde
 
@@ -165,14 +165,18 @@ inductive Todesumstand where
 
 /-- § 13a Abs 6 und 8 OFG: Entschädigung der Hinterbliebenen nach einem Opfer. `witwe`: die Berechtigte ist Witwe oder
 Lebensgefährtin, erfüllt Abs 2 lit a und hat bis 9. Mai 1945 keine Versorgungsleistung nach dem Opfer erhalten.
-`schonGezahlt`: Abs 8. Für die Witwe in einem
-Fall des Mindestbetrags ist dann `none`: Art. II BGBl. Nr. 323/1963 rechnet eine ihr schon geleistete Haftentschädigung auf
-eine Entschädigung nach Art. I Z 12 an (nicht gelesen), eine Nachzahlung ist also nicht ausgeschlossen. Bei den Fällen ohne Haft gebührt der Mindestbetrag, auch wenn keine Haftmonate zu entschädigen sind
-(**Lesart:** die Mitschuld nach Abs 4 betrifft nur die Haft). `f.ausweis` gilt für das Opfer (Abs 2). -/
-def entschaedigungHinterbliebene (f : Haftfall) (tod : Todesumstand) (witwe schonGezahlt : Bool) : Option Nat :=
+Abs 8: `andererErhalten` (das Opfer oder ein anderer Hinterbliebener hat die Entschädigung erhalten) schließt aus.
+`witweSelbstErhalten`: Der Witwe wurde sie als Hinterbliebene schon geleistet. In einem Fall des Mindestbetrags ist dann
+`none`: Art. II BGBl. Nr. 323/1963 rechnet das Geleistete auf eine Entschädigung nach Art. I Z 12 an (nicht gelesen), eine
+Nachzahlung ist also nicht ausgeschlossen. Bei den Fällen ohne Haft gebührt der Mindestbetrag, auch wenn keine Haftmonate zu
+entschädigen sind (**Lesart:** die Mitschuld nach Abs 4 betrifft nur die Haft); liegt die Hälfte nicht darüber, ist der Betrag
+auch bei offenem Haftanspruch bestimmt. `f.ausweis` gilt für das Opfer (Abs 2). -/
+def entschaedigungHinterbliebene (f : Haftfall) (tod : Todesumstand) (witwe andererErhalten witweSelbstErhalten : Bool) :
+    Option Nat :=
   if Datum.lt f.stichtag euroAb then none
   else if !f.ausweis then some 0
-  else if schonGezahlt then (if witwe && tod != .sonst then none else some 0)
+  else if andererErhalten then some 0
+  else if witweSelbstErhalten then (if witwe && tod != .sonst then none else some 0)
   else
     let halb : Option Nat := match anspruch13a f with
       | .ja => some (f.haft.angefangene * satzHinterbliebeneCent)
@@ -182,7 +186,9 @@ def entschaedigungHinterbliebene (f : Haftfall) (tod : Todesumstand) (witwe scho
       match tod with
       | .sonst => halb
       | .inHaft => if anspruch13a f = .nein then some 0 else halb.map (max · mindestWitweCent)
-      | .ohneHaft => halb.map (max · mindestWitweCent)
+      | .ohneHaft =>
+        if f.haft.angefangene * satzHinterbliebeneCent ≤ mindestWitweCent then some mindestWitweCent
+        else halb.map (max · mindestWitweCent)
     else halb
 
 /-- § 13a Abs 6 Satz 2 und Abs 7 OFG: Entschädigung für die zeitlich zusammenfallenden Haftmonate (beide Eltern des Kindes,
@@ -289,24 +295,33 @@ theorem monate_grenze : (Monate.mk 13 0).angefangene = 13 ∧ (Monate.mk 13 1).a
 
 /-- Hinterbliebene erhalten die Hälfte; bei Tod in der Haft erhält die Witwe mindestens 726,73 €. -/
 theorem hinterbliebene_halb_und_mindest :
-    entschaedigungHinterbliebene beispielHaft .sonst true false = some 43750 ∧
-    entschaedigungHinterbliebene beispielHaft .inHaft true false = some 72673 ∧
-    entschaedigungHinterbliebene beispielHaft .inHaft false false = some 43750 ∧
-    entschaedigungHinterbliebene beispielHaft .sonst true true = some 0 ∧
-    entschaedigungHinterbliebene beispielHaft .inHaft true true = none := by decide
+    entschaedigungHinterbliebene beispielHaft .sonst true false false = some 43750 ∧
+    entschaedigungHinterbliebene beispielHaft .inHaft true false false = some 72673 ∧
+    entschaedigungHinterbliebene beispielHaft .inHaft false false false = some 43750 ∧
+    entschaedigungHinterbliebene beispielHaft .sonst true false true = some 0 ∧
+    entschaedigungHinterbliebene beispielHaft .inHaft true true false = some 0 ∧
+    entschaedigungHinterbliebene beispielHaft .inHaft true false true = none := by decide
 
 /-- § 13a Abs 6 letzter Satz: Ohne jede Haft (Tod beim Fluchtversuch) gebührt der Witwe der Mindestbetrag, anderen nichts. -/
 theorem mindest_ohne_haft :
-    entschaedigungHinterbliebene { beispielHaft with haftAusGruenden := .nein, haft := ⟨0, 0⟩ } .ohneHaft true false =
+    entschaedigungHinterbliebene { beispielHaft with haftAusGruenden := .nein, haft := ⟨0, 0⟩ } .ohneHaft true false false =
       some 72673 ∧
-    entschaedigungHinterbliebene { beispielHaft with haftAusGruenden := .nein, haft := ⟨0, 0⟩ } .ohneHaft false false =
+    entschaedigungHinterbliebene { beispielHaft with haftAusGruenden := .nein, haft := ⟨0, 0⟩ } .ohneHaft false false false =
       some 0 ∧
-    entschaedigungHinterbliebene { beispielHaft with ausweis := false } .ohneHaft true false = some 0 := by decide
+    entschaedigungHinterbliebene { beispielHaft with ausweis := false } .ohneHaft true false false = some 0 := by decide
 
 /-- Der Mindestbetrag greift nur, solange die Hälfte darunter liegt: ab 24 Monaten ist die Hälfte höher. -/
 theorem mindest_bis_23_monate :
-    entschaedigungHinterbliebene { beispielHaft with haft := ⟨23, 0⟩ } .inHaft true false = some 72673 ∧
-    entschaedigungHinterbliebene { beispielHaft with haft := ⟨24, 0⟩ } .inHaft true false = some 75000 := by decide
+    entschaedigungHinterbliebene { beispielHaft with haft := ⟨23, 0⟩ } .inHaft true false false = some 72673 ∧
+    entschaedigungHinterbliebene { beispielHaft with haft := ⟨24, 0⟩ } .inHaft true false false = some 75000 := by decide
+
+/-- § 13a Abs 6: Beim Tod ohne nötige Haft ist der Betrag bis 23 Monate auch bei offenem Haftanspruch der Mindestbetrag,
+darüber nicht mehr. -/
+theorem mindest_ohne_haft_offen :
+    entschaedigungHinterbliebene { beispielHaft with mitschuld := .offen, haft := ⟨23, 0⟩ } .ohneHaft true false false =
+      some 72673 ∧
+    entschaedigungHinterbliebene { beispielHaft with mitschuld := .offen, haft := ⟨24, 0⟩ } .ohneHaft true false false =
+      none := by decide
 
 /-- § 13a Abs 1: Ohne Ausweis, mit Mitschuld oder ohne Gründe gibt es nichts, auch wenn anderes offen ist. -/
 theorem maengel_vor_offen :

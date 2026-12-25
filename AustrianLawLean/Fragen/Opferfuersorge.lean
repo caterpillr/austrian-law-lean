@@ -24,7 +24,7 @@ open AustrianLawLean.OFG.Haftentschaedigung in
 /-- **Frage:** Mein Vater war 12 und meine Mutter 8 Monate in Haft, davon 6 gleichzeitig. Bekomme ich für alle 20 Monate
 Entschädigung?
 **Antwort:** Nein. Für die 6 gemeinsamen Monate je 93,75 €, für die übrigen Monate nur nach einem Elternteil (VwGH 1369/67),
-hier nach dem Vater: 6 Monate zu 31,25 €, zusammen 750,00 €. Vorausgesetzt ist, dass der Anspruch nach § 13a besteht, keine
+hier nach dem Vater: 6 Monate zu 31,25 €, zusammen 750,00 €. Vorausgesetzt ist, dass der Anspruch nach § 13a besteht (auch dass Sie als Kind die Unterhaltsvoraussetzung erfüllen), keine
 Witwe vorgeht, niemand die Entschädigung schon erhalten hat und Sie nicht mit Geschwistern teilen. -/
 theorem frage_beide_eltern : kindBeiderEltern ⟨2026, 3, 1⟩ 12 8 6 = some 75000 := kind_nur_ein_elternteil.1
 

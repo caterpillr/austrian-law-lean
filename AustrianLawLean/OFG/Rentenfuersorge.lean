@@ -73,6 +73,8 @@ ordnet für sie keine Rundung an.
 * Die Opferrente und die Hinterbliebenenrente der Höhe nach (§ 11 Abs 2 und 3, Verweis auf das KOVG), die Zusammenrechnung
   nach Abs 4.
 * Der Erziehungsbeitrag nach Abs 9 (Höhe nach KOVG), die Haushaltsregel des Abs 8.
+* Art. VI Abs 4 BGBl. Nr. 614/1987 (zu § 11): Ansprüche der am 31. Dezember 1987 als Kinder oder Waisen Geltenden, die über das
+  18. bzw. 25. Lebensjahr hinaus aufrecht bleiben.
 * Die Anpassung nach § 11a und die Einmalzahlungen der §§ 17b ff.
 
 Keine Rechtsauskunft. Siehe README.
@@ -206,7 +208,8 @@ sie das 24. Lebensjahr vollenden (VwGH 2009/09/0026 und 0814/66 mit § 1 Abs 3);
 § 11 Abs 3, bei Waisen auch die nach dem KOVG, etwa die Selbsterhaltungsunfähigkeit, VwGH 2003/09/0100); bei Witwen werden
 sie nicht gelesen. Vor dem 1. Juli 2005 `none` (die frühere Fassung knüpfte an den Bezug einer Opferrente ab 60 vH MdE,
 eines Pflegegeldes oder einer pflegebezogenen Leistung). Die Regel betrifft nur Personen ohne eigenen Anspruch auf eine
-Amtsbescheinigung; mit eigener Bescheinigung gilt Abs 3. -/
+Amtsbescheinigung; mit eigener Bescheinigung gilt Abs 3. **Vorausgesetzt** ist § 1 Abs 4 (Staatsbürgerschaft oder Wohnsitz der
+hinterbliebenen Person); die Funktion prüft das nicht. -/
 def abs6 (stichtag : Datum) (v : Verwandtschaft) (geburt : Datum) (opferBescheinigung weitere : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2005, 7, 1⟩ then none
   else match v with
