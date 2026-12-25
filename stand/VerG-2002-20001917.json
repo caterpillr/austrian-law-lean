@@ -278,6 +278,19 @@
         "AustrianLawLean/VerG/Gruendung.lean"
       ],
       "notiz": "Errichtungsanzeige"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40263711",
+      "hash": "sha256:6222afa5c961fcf220ca2500401c0256585b093a45dd8a05c893a6449530a664",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/VereinWirdGenossenschaft.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -395,7 +408,7 @@
         "§ 28": "offen",
         "§ 29": "offen",
         "§ 30": "offen",
-        "§ 30a": "offen",
+        "§ 30a": "modelliert: `GenG.VereinWirdGenossenschaft`",
         "§ 31": "offen",
         "§ 32": "offen",
         "§ 33": "offen",

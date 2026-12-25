@@ -57,7 +57,7 @@ Ohne Datum rechnen `ort`, `pruefer`, `konzernpruefer`, `verordnungGilt` und `str
 * @nicht-modelliert p22/abs5/satz2: Verweis auf das Arbeitsverfassungsgesetz (Konzernabschluss an den Betriebsrat).
 * @nicht-modelliert p22/abs5/satz3: Fortsetzung dieses Verweises.
 * @nicht-modelliert p94o/abs1/satz2: Übergang der Verweise nach § 908 UGB (siehe `UGB.UebergangNachhaltigkeitsbericht`).
-* @nicht-modelliert p94o/abs2: Übergang zu den Strafen des § 87 (Paket 3).
+* @nicht-modelliert p94o/abs2: Übergang zu den Strafen des § 87 (gerechnet in `GenG.Strafen`).
 * Was ein Rechnungswesen oder ein Kontrollsystem im Einzelnen können muss, und die Regeln des UGB selbst (Verzeichnis `UGB`).
 * Bestellung und Aufgaben des Revisors (GenRevG).
 

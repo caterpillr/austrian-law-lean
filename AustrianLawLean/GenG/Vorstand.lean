@@ -75,7 +75,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15 bis 23 (Justiz, VwGH). 5 Ob 49
 * @nicht-modelliert p24/abs3: Freiwilliger Aufsichtsrat (`GenG.Aufsichtsrat`).
 * @nicht-modelliert p24e/abs1, p24e/abs3, p24e/abs4, p24e/abs5, p24e/abs6: Aufgaben und Haftung des Aufsichtsrats (`GenG.Aufsichtsrat`).
 * Bei der Haftung nach § 23: wann der Anspruch verjährt und wer das Verschulden beweisen muss.
-* Die Unvereinbarkeit von Vorstand und Aufsichtsrat (`GenG.Aufsichtsrat`) und die Haftung gegenüber Gläubigern (§ 84, Paket 3).
+* Die Unvereinbarkeit von Vorstand und Aufsichtsrat (`GenG.Aufsichtsrat`) und die Haftung gegenüber Gläubigern, wenn ein Insolvenzantrag zu spät kommt (Insolvenzordnung).
 
 Keine Rechtsauskunft. Siehe README.
 -/

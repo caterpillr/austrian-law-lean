@@ -117,6 +117,8 @@ Nein-Stimmen. (3) Das Größenmerkmal des § 221 Abs 1 UGB (zwei von drei Schwel
   `GenG.Vorstand`, die Rechnungslegung in `GenG.Rechnungswesen`.
 * Der Aufsichtsrat steht in `GenG.Aufsichtsrat`, Einberufung, Abgeordnete, Anfechtung und die Rechte bei einer Erhöhung in
   `GenG.Generalversammlung`, Auflösung und Liquidation in `GenG.Aufloesung`.
+* Austritt, Nachhaftung und Übertragung des Anteils stehen in `GenG.Nachschuss`, die Umwandlung eines Vereins in
+  `GenG.VereinWirdGenossenschaft`, die Strafen des Firmenbuchgerichts in `GenG.Strafen`.
 * Ausscheiden und Auszahlung der Guthaben, Umlageverfahren nach der Genossenschaftskonkursverordnung.
 * Revision im Einzelnen: Revisionsverband, Bestellung und Auswahl des Revisors (GenRevG §§ 2, 3), Revisionsbericht,
   Folgen; Schwellen des § 221 UGB.
