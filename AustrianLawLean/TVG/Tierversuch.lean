@@ -72,6 +72,7 @@ aus. Ro 2019/10/0019 nennt die §§ 1 und 2 zur Behördenzuständigkeit (§ 2 Z 
 
 * § 2 Z 2 bis 10 (Begriffe, als Eingaben verwendet), § 3 Abs 2 und 3 (Zuordnung der Schweregrade), § 6 Abs 1 Z 1 bis 3 und 7 bis 10 sowie
   Abs 2 und 3 (Gestaltungsgrundsätze ohne eigene Rechtsfolge in Zahlen).
+* § 11 Abs 2 Satz 1 und 2 (Entscheidung am Versuchsende, Behandlung) und Abs 3 (Pflege), § 13 Abs 3, § 14 Abs 2 und 3.
 * § 10 Abs 2 Satz 2 (Auswilderungsprogramm für wildlebende Tiere, „gegebenenfalls“).
 * Die Verordnungen nach § 43 (zulässige Tötungsmethoden, Liste der eigens zu züchtenden Arten, als überholt erklärte Methoden).
 -/
@@ -285,10 +286,10 @@ def privatprogrammErfuellt (zuechterLieferantVerwender privat hatProgramm : Bool
   else if !zuechterLieferantVerwender then none
   else some hatProgramm
 
-/-- § 11 Abs 1: ist der Tierversuch beendet? Entweder sind keine weiteren Beobachtungen anzustellen (Z 1) oder von der Nachkommenschaft
-    ist keine Belastung mehr zu erwarten (Z 2). -/
-def versuchBeendet (keineBeobachtungenMehr keineBelastungNachkommen : Bool) : Bool :=
-  keineBeobachtungenMehr || keineBelastungNachkommen
+/-- § 11 Abs 1: ist der Tierversuch beendet? Entweder sind keine weiteren Beobachtungen anzustellen (Z 1) oder, nur bei neuen genetisch
+    veränderten Tierlinien (Z 2 verweist auf Z 1 lit b), von der Nachkommenschaft ist keine Belastung mehr zu erwarten. -/
+def versuchBeendet (keineBeobachtungenMehr neueGvLinie keineBelastungNachkommen : Bool) : Bool :=
+  keineBeobachtungenMehr || (neueGvLinie && keineBelastungNachkommen)
 
 /-- Stärke der zu erwartenden Schmerzen, Leiden oder Schäden. -/
 inductive Grad where
@@ -326,15 +327,17 @@ def primatenZweck (z : Zweck) (schwererZustandMensch gefaehrdet : Bool) : Bool :
   | _ => false
 
 /-- §§ 4 Z 5 lit a, 12, 13: darf ein Versuch an einem nichtmenschlichen Primaten durchgeführt werden? `.ja` betrifft nur diese drei
-    Bestimmungen. Bei gefährdeten Primaten ist offen, ob § 12 Abs 1 daneben gilt (Lesarten im Kopf). -/
+    Bestimmungen. `begruendung` meint § 13 Abs 1 Z 2
+    („andere Tierarten“), `begruendungGefaehrdet` § 12 Abs 1 Z 2. Bei gefährdeten Primaten ist offen, ob § 12 Abs 1 daneben gilt (Lesarten
+    im Kopf). -/
 def primatenVersuch (menschenaffe gefaehrdet : Bool) (z : Zweck) (schwererZustandMensch : Bool)
-    (begruendung arterhaltungOderBiomedizin : Wertung) : Wertung :=
+    (begruendung begruendungGefaehrdet arterhaltungOderBiomedizin : Wertung) : Wertung :=
   if menschenaffe || !primatenZweck z schwererZustandMensch gefaehrdet then .nein
   else if gefaehrdet then
-    (match begruendung, arterhaltungOderBiomedizin with
-      | .nein, _ => .nein
-      | .ja, .ja => .ja
-      | _, _ => .offen)
+    (match begruendung, begruendungGefaehrdet, arterhaltungOderBiomedizin with
+      | .nein, _, _ => .nein
+      | .ja, .ja, .ja => .ja
+      | _, _, _ => .offen)
   else begruendung
 
 /-- § 14 Abs 1: wildlebende Tiere nur, wenn ein eigens gezüchtetes Tier nicht genügt, dies wissenschaftlich begründet und genehmigt ist. -/
@@ -348,8 +351,8 @@ def zuchttierErfordernisErfuellt (artInVerordnung eigensGezuechtet ausnahmeGeneh
 /-! ## Sätze -/
 
 /-- Ein großer Menschenaffe ist in keinem Fall zulässig: weder § 12 noch § 13 helfen. -/
-theorem menschenaffen_nie (g : Bool) (z : Zweck) (s : Bool) (b a : Wertung) :
-    primatenVersuch true g z s b a = .nein := by
+theorem menschenaffen_nie (g : Bool) (z : Zweck) (s : Bool) (b c a : Wertung) :
+    primatenVersuch true g z s b c a = .nein := by
   simp [primatenVersuch]
 
 /-- Ein Menschenaffe erfüllt stets den Verbotsgrund des § 4 Z 5 lit a, wie immer die übrigen Umstände sind. -/
@@ -373,8 +376,8 @@ theorem erneuteVerwendungAbs2_ohne_z2_bis_z4 (n : Nat) (u a w e : Bool) (s : Sch
   rcases h with h | h | h <;> subst h <;> simp [erneuteVerwendungAbs2]
 
 /-- Grundlagenforschung rechtfertigt bei gefährdeten Primaten keinen Versuch (§ 13 Abs 2), bei anderen Primaten kann sie es. -/
-theorem grundlagenforschung_gefaehrdete_primaten (s : Bool) (b a : Wertung) :
-    primatenVersuch false true .grundlagenforschung s b a = .nein ∧ primatenVersuch false false .grundlagenforschung s b a = b := by
+theorem grundlagenforschung_gefaehrdete_primaten (s : Bool) (b c a : Wertung) :
+    primatenVersuch false true .grundlagenforschung s b c a = .nein ∧ primatenVersuch false false .grundlagenforschung s b c a = b := by
   simp [primatenVersuch, primatenZweck]
 
 /-! ## Beispiele -/
@@ -436,16 +439,17 @@ example : erneuteVerwendungAbs2 2 true true .gering true true = .nein := by deci
 example : freilassungZulaessig .ja .ja .nein = .nein := by decide
 example : privatprogrammErfuellt true true false = some false := by decide
 example : privatprogrammErfuellt false true false = none := by decide
-example : versuchBeendet false true = true ∧ versuchBeendet false false = false := by decide
+example : versuchBeendet false true true = true ∧ versuchBeendet false false true = false ∧ versuchBeendet false true false = false := by decide
 example : zuToeten .gering .gering .gering = false := by decide
 example : zuToeten .mittel .keine .keine = true := by decide
 example : zuToeten .keine .keine .mittel = true := by decide
 example : gefaehrdeteArtZulaessig .ja .offen = .offen := by decide
-example : primatenVersuch false false .angewandteForschungKrankheit true .ja .nein = .ja := by decide
-example : primatenVersuch false false .angewandteForschungKrankheit false .ja .ja = .nein := by decide
-example : primatenVersuch false false .ausbildung true .ja .ja = .nein := by decide
-example : primatenVersuch false true .arterhaltung false .ja .nein = .offen := by decide
-example : primatenVersuch false true .arterhaltung false .ja .ja = .ja := by decide
+example : primatenVersuch false false .angewandteForschungKrankheit true .ja .offen .nein = .ja := by decide
+example : primatenVersuch false false .angewandteForschungKrankheit false .ja .ja .ja = .nein := by decide
+example : primatenVersuch false false .ausbildung true .ja .ja .ja = .nein := by decide
+example : primatenVersuch false true .arterhaltung false .ja .ja .nein = .offen := by decide
+example : primatenVersuch false true .arterhaltung false .ja .ja .ja = .ja := by decide
+example : primatenVersuch false true .arterhaltung false .ja .nein .ja = .offen := by decide
 example : wildtierZulaessig .nein .ja true = .ja := by decide
 example : wildtierZulaessig .ja .ja true = .nein := by decide
 example : zuchttierErfordernisErfuellt true false false = false := by decide

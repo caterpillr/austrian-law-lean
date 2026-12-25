@@ -29,8 +29,7 @@ in der heutigen Fassung (sechs Wochen, sechs Monate) gilt erst seit 1. Jänner 2
   solche Projekte zur Einhaltung regulatorischer Anforderungen durchgeführt werden oder 2. bei solchen Projekten Tiere zu Herstellungszwecken
   oder diagnostischen Zwecken nach bewährten Methoden verwendet werden.“
 * **§ 27 Abs 1 und 2 (Projektleitung).**
-* **§ 28 Abs 1 und 2:** „Bei Änderungen von Projekten, die sich nachteilig auf das Wohlergehen der Tiere auswirken können, ist ein neuer
-  Antrag gemäß § 26 Abs. 2 bei der zuständigen Behörde einzubringen.“ / „Die zuständige Behörde kann die Genehmigung widerrufen, wenn das
+* **§ 28 Abs 2:** „Die zuständige Behörde kann die Genehmigung widerrufen, wenn das
   Projekt nicht gemäß der Genehmigung durchgeführt wird und dem Mangel nicht innerhalb einer von der Behörde gesetzten Frist abgeholfen wird.“
 * **§ 31 Abs 1 und 3:** Zusammenfassungen „innerhalb von sechs Wochen nach Genehmigung“, das Bundesministerium „spätestens sechs Monate
   nach Genehmigung“; Verwender: „mindestens drei Jahre nach Ablauf der Geltungsdauer der Genehmigung aufzubewahren“.
@@ -56,12 +55,13 @@ VwGH Ra 2020/10/0124 (ECLI:AT:VWGH:2022:RA2020100124.L02) nennt die §§ 26 bis 
 
 ## Befunde
 
-* **Ohne Zusammenfassung oder Erklärung zu Ersatzmethoden ist der Antrag unvollständig (`antrag_braucht_alle`):** Fehlt eine der Angaben
+* **Ohne Zusammenfassung oder Erklärung zu Ersatzmethoden ist der Antrag unvollständig (`antrag_braucht_alle`):** Außerhalb des § 26 Abs 3 gilt: Fehlt eine der Angaben
   Z 1 bis 7, ist der Antrag nicht vollständig; Z 8 zählt erst sechs Monate nach Veröffentlichung des Kriterienkatalogs.
 
 ## Nicht modelliert
 
-* § 26 Abs 6 (Inhalt des Bescheids) und Abs 8 (Ausnahmen vom § 4 Z 8), § 28 Abs 3 (Ausführung des Widerrufs), §§ 29 und 30 Abs 3 (Inhalt der
+* § 26 Abs 6 (Inhalt des Bescheids) und Abs 8 (Ausnahmen vom § 4 Z 8), § 27 Abs 3 (Pflichten der Projektleitung), § 28 Abs 1 (neuer Antrag bei nachteiligen Änderungen)
+  und Abs 3 (Ausführung des Widerrufs), §§ 29 und 30 Abs 3 (Inhalt der
   Beurteilung; die Entscheidung zur rückblickenden Bewertung steht in `TVG/Genehmigung.lean`), § 31 Abs 1a, 2, 4 und 5.
 -/
 
@@ -73,7 +73,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Die Angaben des § 26 Abs 2 Z 1 bis 8 (`true`: im Antrag enthalten). -/
+/-- Die Angaben des § 26 Abs 2 Z 1 bis 8 (`true`: im Antrag enthalten). Die Einrichtungen (Z 3) sind „gegebenenfalls“ anzugeben: `true`
+    heißt dort auch, dass es keine zu nennen gibt. -/
 structure Projektantrag where
   verwender : Bool
   projektleitung : Bool

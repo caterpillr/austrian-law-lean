@@ -153,7 +153,9 @@ inductive Funktion where
   deriving DecidableEq, Repr
 
 /-- Kommt die Person als Täterin in Frage? Die Ziffern 12 bis 14, 16 und 19 sowie Abs 2 Z 3 und 6 setzen ein geschäftsführendes Organ voraus,
-    die Ziffern 17 und 18 die Projektleitung; die übrigen knüpfen an „wer“ an. -/
+    die Ziffern 17 und 18 die Projektleitung; für die übrigen prüft das Modell keine
+    Funktion. Vorausgesetzt ist, was § 39 sonst verlangt: etwa bei Abs 2 die Stellung als Züchter, Lieferant oder Verwender (Z 1) und bei
+    Abs 1 Z 19 das Organ eines Verwenders. -/
 def taeterKommtInFrage (d : Delikt) (f : Funktion) : Bool :=
   match d with
   | .personal | .tierarzt | .gremium | .pflege | .aenderungsanzeige | .gremiumAufzeichnungen | .aufbewahrung => f == .geschaeftsfuehrung
@@ -183,9 +185,11 @@ def uebergangsantragRechtzeitig (eingang : Datum) : Wertung :=
   else .nein
 
 /-- § 42 Abs 3 und 4: darf ein Projekt mit Genehmigung nach § 8 des Gesetzes 1989 (oder genehmigungsfrei nach § 9) am `tag` ohne neue
-    Genehmigung weitergeführt werden? Nur bis 31. Dezember 2017 (einschließlich). -/
+    Genehmigung weitergeführt werden? Nur bis 31. Dezember 2017 (einschließlich). Vor dem 1. Jänner 2013 galt noch das Gesetz von 1989:
+    `offen`. -/
 def altesProjektFortfuehrbar (tag : Datum) : Wertung :=
-  ofBool (Datum.le ⟨2013, 1, 1⟩ tag && Datum.le tag ⟨2017, 12, 31⟩)
+  if Datum.lt tag ⟨2013, 1, 1⟩ then .offen
+  else ofBool (Datum.le tag ⟨2017, 12, 31⟩)
 
 /-- § 42 Abs 3 Z 2: war die Genehmigung nach § 26 für ein länger dauerndes Projekt rechtzeitig eingeholt? -/
 def neueGenehmigungRechtzeitig (genehmigt : Datum) : Wertung :=
@@ -193,10 +197,11 @@ def neueGenehmigungRechtzeitig (genehmigt : Datum) : Wertung :=
   else if genehmigt == ⟨2018, 1, 2⟩ then .offen
   else .nein
 
-/-- § 42 Abs 1 und 6: darf die Tätigkeit ohne neue Genehmigung fortgeführt werden? Nur, wenn der Antrag vollständig und korrekt ausgefüllt
-    und rechtzeitig eingelangt ist, bis zur Entscheidung der Behörde. -/
-def fortfuehrungBisEntscheidung (eingang : Datum) (vollstaendigKorrekt behoerdeEntschieden : Bool) : Wertung :=
-  und (uebergangsantragRechtzeitig eingang) (ofBool (vollstaendigKorrekt && !behoerdeEntschieden))
+/-- § 42 Abs 1 und 6: darf die Tätigkeit ohne neue Genehmigung fortgeführt werden? `altfall` heißt: nach den §§ 6 oder 15a Abs 2 des
+    Gesetzes 1989 genehmigt (Abs 1) oder damals genehmigungsfrei (Abs 6). Dazu muss der Antrag vollständig und korrekt ausgefüllt und
+    rechtzeitig eingelangt sein; es gilt bis zur Entscheidung der Behörde. -/
+def fortfuehrungBisEntscheidung (altfall : Bool) (eingang : Datum) (vollstaendigKorrekt behoerdeEntschieden : Bool) : Wertung :=
+  und (uebergangsantragRechtzeitig eingang) (ofBool (altfall && vollstaendigKorrekt && !behoerdeEntschieden))
 
 /-! ## Sätze -/
 
@@ -232,11 +237,12 @@ example : taeterKommtInFrage .gremium .andere = false ∧ taeterKommtInFrage .gr
 example : taeterKommtInFrage .projektleiterPflichten .geschaeftsfuehrung = false ∧ taeterKommtInFrage .toetungsmethode .andere = true := by decide
 example : uebergangsantragRechtzeitig ⟨2013, 6, 30⟩ = .ja ∧ uebergangsantragRechtzeitig ⟨2013, 7, 1⟩ = .offen ∧
     uebergangsantragRechtzeitig ⟨2013, 7, 2⟩ = .nein := by decide
-example : altesProjektFortfuehrbar ⟨2012, 12, 31⟩ = .nein ∧ altesProjektFortfuehrbar ⟨2013, 1, 1⟩ = .ja := by decide
+example : altesProjektFortfuehrbar ⟨2012, 12, 31⟩ = .offen ∧ altesProjektFortfuehrbar ⟨2013, 1, 1⟩ = .ja := by decide
 example : altesProjektFortfuehrbar ⟨2017, 12, 31⟩ = .ja ∧ altesProjektFortfuehrbar ⟨2018, 1, 1⟩ = .nein := by decide
 example : neueGenehmigungRechtzeitig ⟨2018, 1, 1⟩ = .ja ∧ neueGenehmigungRechtzeitig ⟨2018, 1, 2⟩ = .offen ∧
     neueGenehmigungRechtzeitig ⟨2018, 1, 3⟩ = .nein := by decide
-example : fortfuehrungBisEntscheidung ⟨2013, 6, 1⟩ true false = .ja ∧ fortfuehrungBisEntscheidung ⟨2013, 6, 1⟩ true true = .nein ∧
-    fortfuehrungBisEntscheidung ⟨2013, 6, 1⟩ false false = .nein := by decide
+example : fortfuehrungBisEntscheidung true ⟨2013, 6, 1⟩ true false = .ja ∧ fortfuehrungBisEntscheidung true ⟨2013, 6, 1⟩ true true = .nein ∧
+    fortfuehrungBisEntscheidung true ⟨2013, 6, 1⟩ false false = .nein := by decide
+example : fortfuehrungBisEntscheidung false ⟨2013, 6, 1⟩ true false = .nein := by decide
 
 end AustrianLawLean.TVG

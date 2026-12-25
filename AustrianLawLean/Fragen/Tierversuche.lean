@@ -22,7 +22,7 @@ open AustrianLawLean.TVG
     findet? **Antwort:** Nein. Versuche an Schimpansen, Bonobos, Gorillas, Orang-Utans und Gibbons sind ohne Ausnahme verboten (§ 4 Z 5
     lit a Tierversuchsgesetz 2012). -/
 theorem frage_menschenaffen :
-    primatenVersuch true false .angewandteForschungKrankheit true .ja .ja = .nein := by decide
+    primatenVersuch true false .angewandteForschungKrankheit true .ja .ja .ja = .nein := by decide
 
 /-- **Frage:** Ein Versuchstier leidet nach dem Versuch weiter unter mittelschweren Schmerzen. Muss man es töten? **Antwort:** Ja. Ein Tier ist
     zu töten, wenn davon auszugehen ist, dass es weiter mittlere oder starke Schmerzen, Leiden oder Ängste empfinden oder mittelschwere oder
