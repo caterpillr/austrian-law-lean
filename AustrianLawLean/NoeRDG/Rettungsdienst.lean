@@ -79,16 +79,14 @@ keine Entdeckung.
 * **§ 4 (überregionaler Rettungsdienst), § 5 (Leitstelle), § 6 (besonderer Rettungsdienst), § 8 (Mindestausstattung per Verordnung).**
 * **§ 7 Abs 3 (Bedingungen, Befristungen, Auflagen) und Abs 5 (Mitteilungspflicht).**
 * **§ 9 Abs 2 und 3 (Aufsicht, Überprüfung alle drei Jahre):** Keine Rechtsfolge im Modell.
-* **§ 10 (Beitragsleistung der Gemeinden):** Beitragsatz, Steigerungsfaktor nach § 70 NÖ KAG und Verteilung nicht modelliert.
-* **§ 11 Abs 2 und 3:** Höhe des Kostenersatzes (Verordnung nach Kilometern und Fahrzeugkategorie) und die Bescheidvorschreibung nach
-  „vier Wochen“. Ob das Fristende auf einen Samstag, Sonntag oder Feiertag fällt und wie es sich dann verschiebt (§ 903 ABGB),
-  steht im Text nicht; deshalb ist die Frist hier nicht als Tageszahl modelliert.
+* **§ 10 (Beitragsleistung der Gemeinden):** siehe `NoeRDG.Beitrag`.
+* **§ 11 Abs 2:** Höhe des Kostenersatzes (Verordnung nach Kilometern und Fahrzeugkategorie). Die Ersatzpflichtigen und die vier Wochen
+  nach Abs 3 stehen in `NoeRDG.Beitrag`.
 * **§ 12 Abs 1:** Die Tatbestandsmerkmale sind als Tatsachen Eingaben, nicht Wertungen. Für die fünf Tatbestände gibt es mehr Felder als
   Ziffern: Z 5 nennt zwei Begehungsweisen (vereitelt, ernstlich behindert), andere Ziffern mehrere Merkmale.
 * **§ 13 (Aufgaben des Sprengels, Vorsitz):** Organisationsnorm ohne eigene Zahl oder Frist.
-* **§ 14 (Übergangs- und Schlussbestimmungen):** Nicht modelliert sind die Anerkennungsfiktion für Bestandsorganisationen (Abs 3), die
-  Eintrittsregel des Sprengels in bestehende Verträge zum 1. Jänner 2021 (Abs 10) und die Übergangsfrist für die Anerkennung (Abs 4, bis
-  31. Dezember 2017, abgelaufen).
+* **§ 14 (Übergangs- und Schlussbestimmungen):** Die Abs 3 und 4 stehen in `NoeRDG.Beitrag`; nicht modelliert sind die Vertragsanpassung,
+  die Verordnungen und die Eintrittsregel des Sprengels (Abs 5 bis 11).
 -/
 -- Modultabelle: §§ 3, 7, 11, 12 NÖ RDG | `genehmigungZuVersagen`, `noe_laufzeit_grenze`, `ersatzBetrag`, `keine_uebertretung_bei_gericht`
 

@@ -68,3 +68,7 @@ Zeile Tirol gelöscht, Land umbenannt, Nikotinbeutel „offen“, Alter der Juge
 `module_erzeugen --pruefen`, `stellen --streng`, `hinweise --nur-fehler`, `zitate_gate`, `kernlogik`, `hash_gate`,
 `check_sources --ohne-tests`, `test_ris`, `test_gesetze`, der eigene Test, `site/build.py --check-only`; gebaut wurden die geänderten Module
 und ihre Aufrufer. Kein Vollbau, kein Gate, keine Sichtprüfung im Browser.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `3ce6a0e56`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

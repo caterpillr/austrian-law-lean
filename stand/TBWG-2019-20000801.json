@@ -47,7 +47,98 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/TirBWG/Bienenstand.lean"
+        "AustrianLawLean/TirBWG/Bienenstand.lean",
+        "AustrianLawLean/TirBWG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "TBWG 2019",
+      "land": "Tirol",
+      "gesetzesnummer": "20000801",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40053555",
+      "hash": "sha256:d39413efdd749d052b08eb8bfcb6831f462ded87d0ebde7d86d5126b0c7b9133",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirBWG/Strafen.lean"
+      ],
+      "historisch": [
+        "LTI40043526"
+      ]
+    },
+    {
+      "kurz": "TBWG 2019",
+      "land": "Tirol",
+      "gesetzesnummer": "20000801",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40043519",
+      "hash": "sha256:13caef17dbf67078fb9d3fdb8217ef5adbec6895cb5f5c36c237c88e020953ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirBWG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "TBWG 2019",
+      "land": "Tirol",
+      "gesetzesnummer": "20000801",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40043520",
+      "hash": "sha256:bb6cee9a9a74e647967b4a1676c56375fb8576c535df7d7eaeeabde6b555a7c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirBWG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "TBWG 2019",
+      "land": "Tirol",
+      "gesetzesnummer": "20000801",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40043521",
+      "hash": "sha256:d2c7fe4df0b52057de9ab34ee207f8d97b235fc2959c1c6862881ed200e2bec5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirBWG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "TBWG 2019",
+      "land": "Tirol",
+      "gesetzesnummer": "20000801",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40053554",
+      "hash": "sha256:e920f9fbd644cd6038a26eecc75044be3f9135f57dae88df98df2e237bb93837",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirBWG/Zucht.lean"
+      ],
+      "historisch": [
+        "LTI40043522"
+      ]
+    },
+    {
+      "kurz": "TBWG 2019",
+      "land": "Tirol",
+      "gesetzesnummer": "20000801",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LTI40053558",
+      "hash": "sha256:69336e27f2530433e6541061dac96511c26144debd927d8be27655ee2428fa38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirBWG/Zucht.lean"
       ]
     }
   ]
