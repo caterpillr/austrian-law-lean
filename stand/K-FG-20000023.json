@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean",
         "AustrianLawLean/KtnFischG/Fischkarte.lean"
       ]
     },
@@ -30,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean",
         "AustrianLawLean/KtnFischG/Fischkarte.lean"
       ]
     },
@@ -44,6 +46,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean",
         "AustrianLawLean/KtnFischG/Fischkarte.lean"
       ]
     },
@@ -58,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean",
         "AustrianLawLean/KtnFischG/Fischkarte.lean"
       ]
     },
@@ -75,6 +79,76 @@
         "AustrianLawLean/KtnFischG/Fischkarte.lean"
       ],
       "notiz": "nur in den Befunden erwähnt (Schonzeiten durch Verordnung)"
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40016970",
+      "hash": "sha256:0ad41348e34a36233074e21620de5c4bbcf756b09d5a151664e894961b4f8008",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40016971",
+      "hash": "sha256:9d411f0e0294429e65051b5a8abd3843899c7090c5a467f7b2bc6fe14b0af23f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40016973",
+      "hash": "sha256:9c15a0d68a3a669e2efca87b5a5eba454aca610418dcaa1d8068515fdef5022d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LKT40011425",
+      "hash": "sha256:a94e5bdf9edcec3c23c850a9e9da83049eea716cfd0795e8c27ad85d7e3af615",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LKT40016982",
+      "hash": "sha256:b8dc6a279d6bcc22daf505aede8fd67b66ea03b8fa6d0966f3191bff451bce2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Eignung.lean"
+      ]
     }
   ]
 }

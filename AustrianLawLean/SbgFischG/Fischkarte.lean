@@ -40,11 +40,12 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zu den modellierte
   nicht.
 * **Ab 15 kein Begleitfall (`fischenSbg_ab_fuenfzehn`, `fischenSbg_ab_fuenfzehn_ohne_berechtigung`):** Ab dem
   15. Geburtstag gibt es im Modell keinen Begleitfall; ohne Berechtigung nach § 2 Z 6 trägt dann kein modellierter Grund das
-  Fischen (`keinModellierterGrund`). Die Ausnahmen Z 2 (Behinderung) und Z 3 (Unterricht) sind nicht modelliert; beide
+  Fischen (`keinModellierterGrund`). Die Ausnahmen Z 2 (Behinderung) und Z 3 (Unterricht) rechnet diese Funktion nicht
+  (`SbgFischG.ohneKarteZ2Z3`); beide
   verlangen einen anwesenden entscheidungsfähigen volljährigen Fischereiausübungsberechtigten.
 * **Jahresfischerkarte erst ab 12 (`jahresKarteVoraussetzungen_unter_zwoelf`):** Unter 12 liegen die Voraussetzungen des
   § 16 Abs 3 nicht vor, auch wenn die Wertung nach lit c offen ist. Ab 12, mit Eignung und Umlage, entscheidet allein die
-  Wertung nach lit c (`jahresKarteVoraussetzungen_ab_zwoelf`). Die Gastfischerkarte ist nicht modelliert.
+  Wertung nach lit c (`jahresKarteVoraussetzungen_ab_zwoelf`). Zur Gastfischerkarte siehe `SbgFischG.gastAlterErfuellt`.
 * **Fischereiausübungsberechtigter (§ 2 Z 6):** Das Gesetz verlangt Karte *und* privatrechtliche Erlaubnis des
   Bewirtschafters. Das Modell übernimmt diese Berechtigung als Tatsache (`berechtigt`).
 
@@ -62,9 +63,8 @@ die Gestattung des Bewirtschafters; für frühere Tage ist `begleitAusnahmeW` `o
 
 ## Nicht modelliert
 
-* § 15 Abs 2 (Erlaubnis des Bewirtschafters), Abs 3 Z 2 (Behinderung) und Z 3 (Ausbildung), Abs 4 (Mitführen), Abs 5
-  (Elektrobefischung); § 16 Abs 1 Z 2 und 3, Abs 4 und 5 (Gastfischerkarten, ab 12); § 17 bis § 20 (Eignung, Prüfung,
-  Verlängerung, Entziehung); § 21 (Schonzeiten und Mindestlängen, Verordnung).
+* § 15 Abs 2 (Erlaubnis des Bewirtschafters), Abs 4 (Mitführen), Abs 5 (Elektrobefischung); § 16 Abs 4; § 21 (Schonzeiten und
+  Mindestlängen, Verordnung). § 15 Abs 3 Z 2 und 3, § 16 Abs 1 und 5 und §§ 17 bis 20 stehen in `SbgFischG/Eignung.lean`.
 -/
 
 -- Modultabelle: Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteVoraussetzungen`
