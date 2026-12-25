@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Wiener Landesrecht, Fassung vom 25. Dezember 2026 (Gesetzesnummer 20000022), CC BY 4.0. §§ 12 bis 15
 (`LWI40016316`, `LWI40016317`, `LWI40016318`, `LWI40016319`), gültig ab 14. November 2023 (LGBl. Nr. 28/2023); § 20
-(`LWI40013217`, ab 1. Jänner 2019). Bauordnung für Wien, § 135 (`LWI40018422`; verglichen mit `LWI40016477` und `LWI40013214`).
+(`LWI40013217`, ab 1. Jänner 2019). Bauordnung für Wien, § 135 (`LWI40018422`; Abs 1 mit den Fassungen 2019 und Anfang 2026 verglichen).
 
 Zitate (wörtlich):
 * **§ 12 Abs 8:** „Die Betriebskontrolle ist grundsätzlich an jedem Betriebstag vorzunehmen.“ Abs 8a: „Der Zeitabstand zwischen
