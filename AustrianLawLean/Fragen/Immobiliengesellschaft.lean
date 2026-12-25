@@ -73,7 +73,7 @@ open PSG.Privatstiftung in
     Stiftungserklärung nichts vorbehalten. Kann er sie trotzdem widerrufen?
     **Antwort:** Nein, nach dem Entstehen nur, wenn er sich den Widerruf vorbehalten hat (§ 34 PSG). -/
 theorem frage_stifter_widerruf_ohne_vorbehalt :
-    widerrufZulaessig ⟨true, false, false, false, true⟩ = false := by
+    widerrufZulaessig ⟨true, false, false, false, false, true⟩ = false := by
   decide
 
 end AustrianLawLean.Fragen.Immobiliengesellschaft
