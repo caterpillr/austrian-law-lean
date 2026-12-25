@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung, abgerufen am 25. Dezember 2026, § 13 (`LWI40013522`), § 17 (`LWI40008647`), § 18 (`LWI40009785`),
-§ 19 (`LWI40008649`), § 20 (`LWI40008650`), § 21 (`LWI40009788`); Gesetzesnummer 20000446, ‚Gesetz betreffend das Fischereiwesen
+§ 19 (`LWI40008649`), § 20 (`LWI40008650`), § 21 (`LWI40009788`); Gesetzesnummer `20000446`, ‚Gesetz betreffend das Fischereiwesen
 im Gebiete der Stadt Wien (Wiener Fischereigesetz)‘, LGBl Nr 1/1948.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
@@ -41,10 +41,17 @@ antworten die Funktionen mit `none`.
 * **Fristen nach einem Ereignis:** Wochen und Monate nach § 32 AVG; fällt das Ende auf einen freien Tag, endet die Frist am nächsten
   Werktag (§ 33 Abs 2 AVG, `Regel.avg33`). Bei § 18 und § 21 Abs 4 (Zahlung und Verlangen) ist die Regel ein Parameter, weil es um
   Leistungen aus dem Pachtverhältnis geht.
-* **„wenigstens drei Monate vor Ablauf“, „längstens sechs Monate vor Ablauf“:** letzter Tag ist das Pachtende minus die Monate
-  (`GesbR.minusMonate`, Klemmregel); fällt er auf einen freien Tag, ist zwischen ihm und dem vorangehenden Tag offen
+* **„wenigstens drei Monate vor Ablauf“, „längstens sechs Monate vor Ablauf“:** gerechnet wird vom Ablauf, also vom Tag nach dem
+  Pachtende: diesen Tag minus die Monate (`GesbR.minusMonate`, Klemmregel), davon der Vortag. Bei Pachtende am 30. Juni ist der letzte
+  Tag für drei Monate der 31. März. Fällt er auf einen freien Tag, ist zwischen ihm und dem vorangehenden Tag offen
   (`Fristfunktion.rueckwaertsBehoerde`).
 * **Letztes Pachtjahr:** die zwölf Monate bis zum Pachtende; früher gestellt wirkt das Begehren nicht.
+* **„eines bereits zehn Jahre dauernden Pachtvertrages“ (§ 17 Abs 1):** Gemeint sein kann die vereinbarte Vertragsdauer oder die beim
+  Einlangen verstrichene Zeit. Beide sind Eingaben; gehen sie auseinander, ist das Ergebnis offen.
+* **§ 13 Abs 1, „Ausnahmen hievon“:** Sicher erfasst sie die Mindestdauer. Ob sie auch die Teilung oder Sonderung erlaubt, ist offen.
+* **§ 13 Abs 3 bei Veränderungen:** Satz 1 setzt voraus, dass keine eingetreten sind; Satz 2 ordnet eine Neufestsetzung des Zinses an.
+  Ob der Vertrag dann mit neuem Zins weiterläuft, ist offen.
+* **COVID-19:** Die Fristenunterbrechung des Jahres 2020 ist nicht berücksichtigt; für Fristen in dieser Zeit gelten die Antworten nicht.
 
 ## Rechtsprechung
 
@@ -60,6 +67,8 @@ diesen Bestimmungen gefunden.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000446/p13/abs1/satz4-5: Vertragsänderungen bedürfen der Genehmigung, die an Bedingungen geknüpft werden kann; ohne
+  Voraussetzungen.
 * @nicht-modelliert 20000446/p13/abs2: entfallen (LGBl Nr 32/2019).
 * @nicht-modelliert 20000446/p13/abs4: sinngemäße Anwendung der §§ 2 und 12 Abs 2 auf Pächter.
 * @nicht-modelliert 20000446/p13/abs7: Verbot der Unterverpachtung; in `Aufsicht` als Straftatbestand.
@@ -90,17 +99,19 @@ def stand18 : Datum := ⟨2014, 4, 16⟩
 /-! ## Eigenreviere (§ 13) -/
 
 /-- § 13 Abs 1 Satz 1 und 2: Darf ein Eigenrevier zu diesen Bedingungen verpachtet werden? `ungeteilt` (ohne Sonderung der
-Fischereizweige), Dauer in Monaten, `besondererFall` für die Ausnahme von der Mindestdauer. Die Genehmigung ist zusätzlich nötig.
+Fischereizweige), Dauer in Monaten, `besondererFall` für die Ausnahme (ob sie auch die Teilung erfasst, ist offen). Die Genehmigung ist zusätzlich nötig.
 
 @key p13/abs1/satz1-2 -/
 def mindestdauerErfuellt (abschluss : Datum) (ungeteilt : Bool) (dauerMonate : Nat) (besondererFall : Wertung) : Option Wertung :=
-  if Datum.lt abschluss stand13 then none else some (und (ofBool ungeteilt) (oder (ofBool (decide (120 ≤ dauerMonate))) besondererFall))
+  if Datum.lt abschluss stand13 then none else
+    some (und (oder (ofBool ungeteilt) (und offen besondererFall)) (oder (ofBool (decide (120 ≤ dauerMonate))) besondererFall))
 
 /-- Zwölf Jahre genügen, neun nur im besonderen Fall. -/
 theorem mindestdauer_laenger :
     mindestdauerErfuellt ⟨2026, 1, 1⟩ true 144 nein = some ja ∧ mindestdauerErfuellt ⟨2026, 1, 1⟩ true 120 nein = some ja ∧
     mindestdauerErfuellt ⟨2026, 1, 1⟩ true 119 nein = some nein ∧ mindestdauerErfuellt ⟨2026, 1, 1⟩ true 108 offen = some offen ∧
-    mindestdauerErfuellt ⟨2026, 1, 1⟩ false 144 ja = some nein ∧ mindestdauerErfuellt ⟨2019, 6, 28⟩ true 144 nein = none := by decide
+    mindestdauerErfuellt ⟨2026, 1, 1⟩ false 144 ja = some offen ∧ mindestdauerErfuellt ⟨2026, 1, 1⟩ false 144 nein = some nein ∧
+    mindestdauerErfuellt ⟨2019, 6, 28⟩ true 144 nein = none := by decide
 
 /-- § 13 Abs 1 Satz 3: letzter Tag für das Ansuchen um Genehmigung (vier Wochen nach Vertragsabschluss).
 
@@ -114,24 +125,20 @@ example : ansuchenEnde (argKalender) ⟨2026, 4, 7⟩ = some (.am (Datum.toTag �
     ansuchenEnde (argKalender) ⟨2026, 11, 27⟩ = some (.am (Datum.toTag ⟨2026, 12, 28⟩)) ∧
     ansuchenEnde (argKalender) ⟨2019, 1, 1⟩ = none := by decide +kernel
 
-/-- § 13 Abs 1 Satz 4 und 5: Bedürfen Vertragsänderungen und -ergänzungen der Genehmigung? Ja; die Genehmigung kann an
-Bedingungen geknüpft werden.
-
-@key p13/abs1/satz4-5 -/
-def aenderungGenehmigungspflichtig (tag : Datum) : Option Bool := if Datum.lt tag stand13 then none else some true
-
-/-- § 13 Abs 3: Kann der Vertrag auf weitere zehn Jahre ohne neue Genehmigung in Geltung bleiben? `bisher` in Monaten.
+/-- § 13 Abs 3: Kann der Vertrag auf weitere zehn Jahre ohne neue Genehmigung in Geltung bleiben (eine Möglichkeit, kein Zwang)?
+`bisher` in Monaten. Bei Veränderungen, die einen anderen Zins angemessen machen, offen (Satz 2: Neufestsetzung des Zinses).
 
 @key p13/abs3 -/
 def verlaengerungOhneGenehmigung (tag : Datum) (bisher : Nat) (pflichtenErfuellt ohneUebertretung gleicherZins : Bool)
     (veraenderungen : Wertung) : Option Wertung :=
   if Datum.lt tag stand13 then none else
-    some (und (ofBool (decide (120 ≤ bisher) && pflichtenErfuellt && ohneUebertretung && gleicherZins)) (nicht veraenderungen))
+    some (und (ofBool (decide (120 ≤ bisher) && pflichtenErfuellt && ohneUebertretung && gleicherZins)) (oder (nicht veraenderungen) offen))
 
 example : verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true nein = some ja ∧
     verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 119 true true true nein = some nein ∧
     verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true false true offen = some nein ∧
-    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true offen = some offen := by decide
+    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true offen = some offen ∧
+    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true ja = some offen := by decide
 
 /-- § 13 Abs 5: Ist ein Fischzuchtverein bevorzugt? Angebot und Jahresertragswert in Cent; 40 vH sind erfüllt, wenn
 `100 · angebot ≥ 40 · ertragswert`.
@@ -156,54 +163,76 @@ example : ausgeschlossen ⟨2026, 1, 1⟩ true nein ja = some ja ∧ ausgeschlos
 
 /-! ## Verlängerung eines Pachtreviers (§ 17) und Ausscheiden (§ 19) -/
 
-/-- § 17 Abs 1: Ist das Verlängerungsbegehren rechtzeitig? `bisher` ist die bisherige Vertragsdauer in Monaten, `pachtende` der
-letzte Tag der Pachtzeit, `eingang` der Tag des Einlangens. `nein`, wenn der Vertrag noch nicht zehn Jahre dauert, das Begehren vor
-dem letzten Pachtjahr oder nach der Frist einlangt.
+/-- Der letzte Tag, an dem etwas noch `n` Monate vor Ablauf der am `pachtende` endenden Pachtzeit geschieht (rechnerisch). -/
+def letzterTagVorAblauf (pachtende : Datum) (n : Nat) : Nat := Datum.toTag (minusMonate (Datum.plusTage pachtende 1) n) - 1
+
+/-- § 17 Abs 1: Dauert der Vertrag „bereits zehn Jahre“? Vereinbarte Dauer und beim Einlangen verstrichene Zeit in Monaten
+(zwei Lesarten). -/
+def zehnJahre (vertragsMonate verstrichenMonate : Nat) : Wertung :=
+  if 120 ≤ vertragsMonate ∧ 120 ≤ verstrichenMonate then ja
+  else if vertragsMonate < 120 ∧ verstrichenMonate < 120 then nein else offen
+
+/-- § 17 Abs 1: Ist das Verlängerungsbegehren rechtzeitig? `pachtende` ist der letzte Tag der Pachtzeit, `eingang` der Tag des
+Einlangens. `nein`, wenn der Vertrag sicher noch nicht zehn Jahre dauert oder das Begehren vor dem letzten Pachtjahr oder nach der
+Frist einlangt.
 
 @key p17/abs1 -/
-def begehrenRechtzeitig (k : Fristkalender) (bisher : Nat) (eingang pachtende : Datum) : Option Wertung :=
+def begehrenRechtzeitig (k : Fristkalender) (vertragsMonate verstrichenMonate : Nat) (eingang pachtende : Datum) : Option Wertung :=
   if Datum.lt eingang stand17 then none else
-    some (und (ofBool (decide (120 ≤ bisher) && Datum.lt (minusMonate pachtende 12) eingang))
-      ((Fristfunktion.rueckwaertsBehoerde.ende k (Datum.toTag (minusMonate pachtende 3))).rechtzeitig (Datum.toTag eingang)))
+    some (und (zehnJahre vertragsMonate verstrichenMonate)
+      (und (ofBool (Datum.le (minusMonate (Datum.plusTage pachtende 1) 12) eingang))
+        ((Fristfunktion.rueckwaertsBehoerde.ende k (letzterTagVorAblauf pachtende 3)).rechtzeitig (Datum.toTag eingang))))
 
 /-- Pachtende am 31. Dezember 2027: Am 1. Dezember 2026 ist das letzte Pachtjahr noch nicht da. -/
-theorem begehren_zu_frueh : begehrenRechtzeitig kalender2026 120 ⟨2026, 12, 1⟩ ⟨2027, 12, 31⟩ = some nein := by decide +kernel
+theorem begehren_zu_frueh : begehrenRechtzeitig kalender2026 144 130 ⟨2026, 12, 1⟩ ⟨2027, 12, 31⟩ = some nein := by decide +kernel
 
-/-- Spätestens am 30. September 2027, ein Donnerstag; ein Jahr zuvor (30. September 2026) und am 1. Oktober 2027 nicht. -/
-example : begehrenRechtzeitig kalender2026 120 ⟨2027, 9, 30⟩ ⟨2027, 12, 31⟩ = some ja ∧
-    begehrenRechtzeitig kalender2026 120 ⟨2027, 10, 1⟩ ⟨2027, 12, 31⟩ = some nein ∧
-    begehrenRechtzeitig kalender2026 120 ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = some ja ∧
-    begehrenRechtzeitig kalender2026 119 ⟨2027, 9, 30⟩ ⟨2027, 12, 31⟩ = some nein := by decide +kernel
+/-- Spätestens am 30. September 2027; der 1. Oktober ist zu spät. Ein Vertrag über genau zehn Jahre, von denen erst 117 Monate
+verstrichen sind, ist offen. -/
+example : begehrenRechtzeitig kalender2026 144 141 ⟨2027, 9, 30⟩ ⟨2027, 12, 31⟩ = some ja ∧
+    begehrenRechtzeitig kalender2026 144 141 ⟨2027, 10, 1⟩ ⟨2027, 12, 31⟩ = some nein ∧
+    begehrenRechtzeitig kalender2026 144 132 ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = some ja ∧
+    begehrenRechtzeitig kalender2026 120 117 ⟨2027, 9, 30⟩ ⟨2027, 12, 31⟩ = some offen ∧
+    begehrenRechtzeitig kalender2026 119 116 ⟨2027, 9, 30⟩ ⟨2027, 12, 31⟩ = some nein := by decide +kernel
+
+/-- Pachtende am 30. Juni 2027: letzter Tag ist der 31. März 2027. -/
+example : begehrenRechtzeitig kalender2026 144 141 ⟨2027, 3, 31⟩ ⟨2027, 6, 30⟩ = some ja ∧
+    begehrenRechtzeitig kalender2026 144 141 ⟨2027, 4, 1⟩ ⟨2027, 6, 30⟩ = some nein := by decide +kernel
 
 /-- § 19 letzter Satz: Ist der Antrag auf Ausscheidung für die nächste Pachtperiode rechtzeitig?
 
 @key p19 -/
 def ausscheidungsantragRechtzeitig (k : Fristkalender) (antrag pachtende : Datum) : Option Wertung :=
   if Datum.lt antrag stand17 then none else
-    some ((Fristfunktion.rueckwaertsBehoerde.ende k (Datum.toTag (minusMonate pachtende 6))).rechtzeitig (Datum.toTag antrag))
+    some ((Fristfunktion.rueckwaertsBehoerde.ende k (letzterTagVorAblauf pachtende 6)).rechtzeitig (Datum.toTag antrag))
 
-/-- Pachtende am 31. Dezember 2027: letzter Tag ist der 30. Juni 2027. Bei Pachtende am 30. Juni 2027 ist der letzte Tag der
-30. Dezember 2026 (Mittwoch). Bei Pachtende am 27. Dezember 2026 wäre es der 27. Juni 2026, ein Samstag: offen. -/
+/-- Pachtende am 31. Dezember 2027: letzter Tag ist der 30. Juni 2027. Bei Pachtende am 27. Dezember 2026 wäre es der 27. Juni 2026,
+ein Samstag: offen. -/
 example : ausscheidungsantragRechtzeitig kalender2026 ⟨2027, 6, 30⟩ ⟨2027, 12, 31⟩ = some ja ∧
     ausscheidungsantragRechtzeitig kalender2026 ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩ = some nein ∧
     ausscheidungsantragRechtzeitig kalender2026 ⟨2026, 6, 27⟩ ⟨2026, 12, 27⟩ = some offen := by decide +kernel
 
+/-- Monatsenden: Bei Pachtende am 30. Juni 2027 ist der letzte Tag der 31. Dezember 2026, bei Pachtende am 28. Februar 2027 der
+31. August 2026. -/
+example : ausscheidungsantragRechtzeitig kalender2026 ⟨2026, 12, 31⟩ ⟨2027, 6, 30⟩ = some ja ∧
+    ausscheidungsantragRechtzeitig kalender2026 ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ = some nein ∧
+    ausscheidungsantragRechtzeitig kalender2026 ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = some ja ∧
+    ausscheidungsantragRechtzeitig kalender2026 ⟨2026, 9, 1⟩ ⟨2027, 2, 28⟩ = some nein := by decide +kernel
+
 /-! ## Sicherstellung (§ 18) -/
 
-/-- § 18 Satz 1: Höhe der Sicherstellung in Cent: ein Jahrespachtzins.
+/-- § 18 Satz 1: letzter Tag für den Erlag (in Höhe eines Jahrespachtzinses, zwei Wochen nach Rechtskraft), mit der gewählten
+Verschieberegel.
 
 @key p18/satz1 -/
-def sicherstellung (tag : Datum) (jahreszins : Nat) : Option Nat := if Datum.lt tag stand18 then none else some jahreszins
-
-/-- § 18 Satz 1: letzter Tag für den Erlag (zwei Wochen nach Rechtskraft), mit der gewählten Verschieberegel. -/
 def erlagEnde (k : Fristkalender) (r : Regel) (rechtskraft : Datum) : Option Ende :=
   if Datum.lt rechtskraft stand18 then none else some (r.ende k (Datum.toTag (Datum.plusTage rechtskraft 14)))
 
-/-- § 18 Satz 4: Sinkt der Betrag unter den einjährigen Pachtzins, ist er binnen zwei Wochen zu ergänzen; der Fehlbetrag.
+/-- § 18 Satz 4: Sinkt der Betrag unter den einjährigen Pachtzins, ist er binnen zwei Wochen „auf die ursprüngliche Höhe“ zu
+ergänzen; der zu erlegende Betrag in Cent.
 
 @key p18/satz4 -/
-def ergaenzung (tag : Datum) (vorhanden jahreszins : Nat) : Option Nat :=
-  if Datum.lt tag stand18 then none else some (jahreszins - vorhanden)
+def ergaenzung (tag : Datum) (vorhanden jahreszins urspruenglich : Nat) : Option Nat :=
+  if Datum.lt tag stand18 then none else some (if vorhanden < jahreszins then urspruenglich - vorhanden else 0)
 
 /-- § 18 Satz 5: Rückstellung vier Wochen nach Ablauf der Pachtzeit (nur der Zeitablauf; soweit nicht in Anspruch genommen).
 
@@ -211,8 +240,8 @@ def ergaenzung (tag : Datum) (vorhanden jahreszins : Nat) : Option Nat :=
 def rueckstellungAm (pachtende : Datum) : Option Datum :=
   if Datum.lt pachtende stand18 then none else some (Datum.plusTage pachtende 28)
 
-example : sicherstellung ⟨2026, 1, 1⟩ 120000 = some 120000 ∧ ergaenzung ⟨2026, 1, 1⟩ 80000 120000 = some 40000 ∧
-    ergaenzung ⟨2026, 1, 1⟩ 130000 120000 = some 0 ∧ rueckstellungAm ⟨2026, 12, 31⟩ = some ⟨2027, 1, 28⟩ ∧
+example : ergaenzung ⟨2026, 1, 1⟩ 80000 120000 120000 = some 40000 ∧ ergaenzung ⟨2026, 1, 1⟩ 80000 100000 120000 = some 40000 ∧
+    ergaenzung ⟨2026, 1, 1⟩ 130000 120000 120000 = some 0 ∧ rueckstellungAm ⟨2026, 12, 31⟩ = some ⟨2027, 1, 28⟩ ∧
     erlagEnde (argKalender) .avg33 ⟨2026, 3, 1⟩ = some (.am (Datum.toTag ⟨2026, 3, 16⟩)) ∧
     erlagEnde (argKalender) .keine ⟨2026, 3, 1⟩ = some (.am (Datum.toTag ⟨2026, 3, 15⟩)) := by decide +kernel
 
@@ -244,43 +273,43 @@ structure Todesfall where
 def binnenDreiMonaten (k : Fristkalender) (beginn erklaert : Datum) : Wertung :=
   (Regel.avg33.ende k (Datum.toTag (Datum.plusMonate beginn 3))).rechtzeitig (Datum.toTag erklaert)
 
-/-- § 20 Abs 3 am Tag `heute`: `none` vor 2014 oder bei offener Wertung.
+/-- § 20 Abs 3 am Tag `heute`. Erklärungen und Einantwortung nach `heute` zählen noch nicht. Die Pacht erlischt erst mit Ablauf der
+jeweiligen Frist von drei Monaten. `none`: vor 2014, vor dem Tod oder wenn es auf die offene Wertung ankommt.
 
 @key p20/abs3 -/
 def nachfolge (k : Fristkalender) (f : Todesfall) (heute : Datum) : Option Nachfolge :=
-  if Datum.lt f.tod stand17 then none else
-    let ende3 := (Regel.avg33.ende k (Datum.toTag (Datum.plusMonate f.tod 3))).spaet
-    let vorlaeufig : Bool := match f.vorlaeufigErklaert with
-      | some d => binnenDreiMonaten k f.tod d == ja
-      | none => false
-    if !vorlaeufig then
-      if Datum.toTag heute ≤ ende3 then some .vorlaeufig else some .erloschen
-    else match f.einantwortung with
+  if Datum.lt f.tod stand17 || Datum.lt heute f.tod then none else
+    let fristLaeuft (beginn : Datum) : Option Nachfolge :=
+      if Datum.toTag heute ≤ (Regel.avg33.ende k (Datum.toTag (Datum.plusMonate beginn 3))).spaet then some .vorlaeufig
+      else some .erloschen
+    let erklaert (beginn : Datum) (tag : Option Datum) : Bool :=
+      tag.any fun d => Datum.le d heute && binnenDreiMonaten k beginn d == ja
+    if !erklaert f.tod f.vorlaeufigErklaert then fristLaeuft f.tod
+    else match f.einantwortung.filter (fun e => Datum.le e heute) with
       | none => some .vorlaeufig
       | some e =>
-        match f.erbenErklaert with
-        | some d =>
-          if binnenDreiMonaten k e d == ja then
-            match f.erbenAusgeschlossen with
-            | ja => some .erloschen
-            | nein => some .eingetreten
-            | offen => none
-          else some .erloschen
-        | none =>
-          if Datum.toTag heute ≤ (Regel.avg33.ende k (Datum.toTag (Datum.plusMonate e 3))).spaet then some .vorlaeufig
-          else some .erloschen
+        if erklaert e f.erbenErklaert then
+          match f.erbenAusgeschlossen with
+          | ja => fristLaeuft e
+          | nein => some .eingetreten
+          | offen => none
+        else fristLaeuft e
 
 def musterTod : Todesfall := ⟨⟨2026, 2, 10⟩, some ⟨2026, 3, 1⟩, some ⟨2026, 6, 15⟩, some ⟨2026, 9, 15⟩, nein⟩
 
-/-- Erklärt die Nachlassvertretung rechtzeitig und erklären die Erben bis 15. September 2026, treten sie ein; einen Tag später nicht;
-sind sie ausgeschlossen, erlischt die Pacht. Ohne Erklärung läuft sie bis 11. Mai 2026 (der 10. ist ein Sonntag) vorläufig weiter. -/
+/-- Erklärt die Nachlassvertretung rechtzeitig und erklären die Erben bis 15. September 2026, treten sie ein; einen Tag später nicht.
+Ausgeschlossene Erben beenden die Pacht erst mit Ablauf der Frist. Ohne Erklärung läuft sie bis 11. Mai 2026 (der 10. ist ein
+Sonntag) vorläufig weiter; vor der Erklärung der Erben ist sie vorläufig. -/
 example : nachfolge kalender2026 musterTod ⟨2026, 10, 1⟩ = some .eingetreten ∧
+    nachfolge kalender2026 musterTod ⟨2026, 4, 1⟩ = some .vorlaeufig ∧
     nachfolge kalender2026 { musterTod with erbenErklaert := some ⟨2026, 9, 16⟩ } ⟨2026, 10, 1⟩ = some .erloschen ∧
-    nachfolge kalender2026 { musterTod with erbenAusgeschlossen := ja } ⟨2026, 10, 1⟩ = some .erloschen ∧
+    nachfolge kalender2026 { musterTod with erbenAusgeschlossen := ja } ⟨2026, 9, 15⟩ = some .vorlaeufig ∧
+    nachfolge kalender2026 { musterTod with erbenAusgeschlossen := ja } ⟨2026, 9, 16⟩ = some .erloschen ∧
     nachfolge kalender2026 { musterTod with erbenAusgeschlossen := offen } ⟨2026, 10, 1⟩ = none ∧
     nachfolge kalender2026 { musterTod with vorlaeufigErklaert := none } ⟨2026, 5, 11⟩ = some .vorlaeufig ∧
     nachfolge kalender2026 { musterTod with vorlaeufigErklaert := none } ⟨2026, 5, 12⟩ = some .erloschen ∧
-    nachfolge kalender2026 { musterTod with einantwortung := none } ⟨2027, 1, 1⟩ = some .vorlaeufig := by decide +kernel
+    nachfolge kalender2026 { musterTod with einantwortung := none } ⟨2027, 1, 1⟩ = some .vorlaeufig ∧
+    nachfolge kalender2026 musterTod ⟨2026, 2, 9⟩ = none := by decide +kernel
 
 /-- § 20 Abs 4: Mit dem Untergang der juristischen Person erlischt die Pacht.
 

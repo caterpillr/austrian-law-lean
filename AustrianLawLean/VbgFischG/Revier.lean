@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung, abgerufen am 25. Dezember 2026, § 6 (`LVB40007502`), § 8 (`LVB40007503`), § 9 (`LVB40007504`),
 § 10 (`LVB40007505`), § 18 (`LVB40007512`), § 25 (`LVB40007526`), § 26 (`LVB40021288`), § 31 (`LVB40021292`); Gesetzesnummer
-20000571, ‚Gesetz über die Fischerei in Binnengewässern‘, LGBl Nr 47/2000.
+`20000571`, ‚Gesetz über die Fischerei in Binnengewässern‘, LGBl Nr 47/2000.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 6 Abs 1 bis 3:** „Ein Eigenrevier ist festzulegen, wenn Fischgewässer, in denen das Fischereirecht einer oder mehreren Personen
@@ -44,8 +44,10 @@ mit `none`.
 * **Pachtdauer:** „zehn Jahre“ ist als 120 Monate gelesen; kürzer und länger sind gleichermaßen nicht entsprechend.
 * **Juristische Person:** „deren vertretungsbefugte Organe“ den Ausweis besitzen und geeignet sind, ist als **alle** Organe gelesen;
   ohne Organ ist die Frage offen.
-* **Vorlage einen Monat vor Beginn:** Der letzte Tag ist der Beginn minus ein Monat (`GesbR.minusMonate`, Klemmregel); fällt er auf
-  einen nach § 33 Abs 2 AVG freien Tag, ist zwischen ihm und dem vorangehenden Tag offen (`Fristfunktion.rueckwaertsBehoerde`).
+* **Vorlage einen Monat vor Beginn:** Der letzte Tag ist der Beginn minus ein Monat (`GesbR.minusMonate`, Klemmregel) oder, vom
+  Ablauf des Vortags gerechnet, der Tag davor; dazwischen ist es offen. Fällt ein so gerechneter Tag auf einen nach § 33 Abs 2 AVG
+  freien Tag, reicht die offene Spanne bis zum vorangehenden Werktag (`Fristfunktion.rueckwaertsBehoerde`).
+* **COVID-19:** Die Fristenunterbrechung des Jahres 2020 ist nicht berücksichtigt; für Fristen in dieser Zeit gelten die Antworten nicht.
 * **Beanstandung innerhalb eines Monats:** Die Frist der Behörde beginnt mit der Vorlage und endet nach § 32 Abs 2, § 33 Abs 2 AVG.
 * **Tod eines Mitpächters:** Sind weitere Mitpächter da, ist sein Tod als „Ausscheiden“ nach Abs 2 gelesen, sodass das Pachtverhältnis
   nicht erlischt; ebenso der Verlust der Pachtfähigkeit.
@@ -70,6 +72,7 @@ zu den hier abgebildeten Bestimmungen dieses Gesetzes nichts gefunden, was eine 
 
 * @nicht-modelliert 20000571/p6/abs4: Vergütung an den Berechtigten des zugewiesenen Gewässers; „angemessen“ ohne Höhe.
 * @nicht-modelliert 20000571/p8/abs1: Pflicht zur Verpachtung bei fehlender Selbstbewirtschaftung; sie steht als Strafe in `Aufsicht`.
+* @nicht-modelliert 20000571/p8/abs3/satz4: Nicht im Pachtvertrag enthaltene Vereinbarungen gelten als nicht abgeschlossen.
 * @nicht-modelliert 20000571/p8/abs5: Zwangsverpachtung durch Versteigerung und Aufteilung des Erlöses.
 * @nicht-modelliert 20000571/p9/abs3: Abberufung des Verwalters.
 * @nicht-modelliert 20000571/p9/abs4: Verantwortung des Verwalters und des Bewirtschafters.
@@ -156,21 +159,21 @@ example : pachtfaehig ⟨2026, 1, 1⟩ (.natuerlich ⟨true, ja⟩) = some ja �
     pachtfaehig ⟨2026, 1, 1⟩ (.juristisch []) = some offen ∧
     pachtfaehig ⟨2000, 12, 31⟩ (.natuerlich ⟨true, ja⟩) = none := by decide
 
-/-- § 8 Abs 3: Ein am `abschluss` geschlossener Pachtvertrag über `dauerMonate` Monate entspricht dem Gesetz, wenn er das ganze Revier
-betrifft, zehn Jahre dauert und schriftlich ist. Verträge von vor 2001 blieben unberührt (§ 31 Abs 5): `none`.
+/-- § 8 Abs 3 Satz 1 bis 3: Ein am `abschluss` geschlossener Pachtvertrag über `dauerMonate` Monate genügt Umfang, Dauer und Form,
+wenn er das ganze Revier betrifft, zehn Jahre dauert und schriftlich ist. Die Pachtfähigkeit (Abs 2) prüft `pachtfaehig`. Verträge von vor 2001 blieben unberührt (§ 31 Abs 5): `none`.
 
-@key p8/abs3
+@key p8/abs3/satz1-3
 @key p31/abs5 -/
-def vertragEntspricht (abschluss : Datum) (ganzesRevier schriftlich : Bool) (dauerMonate : Nat) : Option Bool :=
+def vertragFormEntspricht (abschluss : Datum) (ganzesRevier schriftlich : Bool) (dauerMonate : Nat) : Option Bool :=
   if Datum.lt abschluss inKraft then none else some (ganzesRevier && schriftlich && dauerMonate == 120)
 
 /-- Neun und elf Jahre entsprechen nicht, zehn schon. -/
 theorem vertrag_neun_und_elf_jahre :
-    vertragEntspricht ⟨2026, 3, 1⟩ true true 108 = some false ∧ vertragEntspricht ⟨2026, 3, 1⟩ true true 120 = some true ∧
-    vertragEntspricht ⟨2026, 3, 1⟩ true true 132 = some false := by decide
+    vertragFormEntspricht ⟨2026, 3, 1⟩ true true 108 = some false ∧ vertragFormEntspricht ⟨2026, 3, 1⟩ true true 120 = some true ∧
+    vertragFormEntspricht ⟨2026, 3, 1⟩ true true 132 = some false := by decide
 
-example : vertragEntspricht ⟨2026, 3, 1⟩ false true 120 = some false ∧ vertragEntspricht ⟨2026, 3, 1⟩ true false 120 = some false ∧
-    vertragEntspricht ⟨2000, 12, 31⟩ true true 60 = none ∧ vertragEntspricht ⟨2001, 1, 1⟩ true true 120 = some true := by decide
+example : vertragFormEntspricht ⟨2026, 3, 1⟩ false true 120 = some false ∧ vertragFormEntspricht ⟨2026, 3, 1⟩ true false 120 = some false ∧
+    vertragFormEntspricht ⟨2000, 12, 31⟩ true true 60 = none ∧ vertragFormEntspricht ⟨2001, 1, 1⟩ true true 120 = some true := by decide
 
 /-- § 8 Abs 4 Satz 1: Ist der Vertrag rechtzeitig vorgelegt (mindestens einen Monat vor Beginn der Pachtzeit)? Auf einem freien
 letzten Tag offen.
@@ -178,11 +181,14 @@ letzten Tag offen.
 @key p8/abs4/satz1 -/
 def vorlageRechtzeitig (k : Fristkalender) (vorlage beginn : Datum) : Option Wertung :=
   if Datum.lt vorlage inKraft then none else
-    some ((Fristfunktion.rueckwaertsBehoerde.ende k (Datum.toTag (minusMonate beginn 1))).rechtzeitig (Datum.toTag vorlage))
+    let t := Datum.toTag (minusMonate beginn 1)
+    some ((Ende.aus (Fristfunktion.rueckwaertsBehoerde.ende k (t - 1)).frueh
+      (Fristfunktion.rueckwaertsBehoerde.ende k t).spaet).rechtzeitig (Datum.toTag vorlage))
 
-/-- Vor dem 1. Jänner 2027 ist am 1. Dezember 2026 Schluss; vor dem 1. Februar 2027 fällt der letzte Tag (1. Jänner) auf einen
-Feiertag. -/
-example : vorlageRechtzeitig kalender2026 ⟨2026, 12, 1⟩ ⟨2027, 1, 1⟩ = some ja ∧
+/-- Beginn am 1. Jänner 2027: bis 30. November 2026 sicher rechtzeitig, am 1. Dezember offen. Vor dem 1. Februar 2027 fällt der
+letzte Tag (1. Jänner) auf einen Feiertag. -/
+example : vorlageRechtzeitig kalender2026 ⟨2026, 11, 30⟩ ⟨2027, 1, 1⟩ = some ja ∧
+    vorlageRechtzeitig kalender2026 ⟨2026, 12, 1⟩ ⟨2027, 1, 1⟩ = some offen ∧
     vorlageRechtzeitig kalender2026 ⟨2026, 12, 2⟩ ⟨2027, 1, 1⟩ = some nein ∧
     vorlageRechtzeitig kalender2026 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = some offen := by decide +kernel
 
@@ -342,7 +348,7 @@ def beitragZehntelCent (stichtag : Datum) (zins : Option Nat) (erzielbar : Nat) 
       | nein => some (max z 50000)
       | offen => if max z 50000 = max erzielbar 50000 then some (max z 50000) else none
 
-/-- Der Beitrag ist nie unter 50 Euro (500 000 Zehntelcent sind 500 Euro Zins; 50 000 Zehntelcent sind 50 Euro). -/
+/-- Der Beitrag ist nie unter 50 Euro (50 000 Zehntelcent). -/
 theorem beitrag_mindestens (d : Datum) (z : Option Nat) (e : Nat) (w : Wertung) (b : Nat)
     (h : beitragZehntelCent d z e w = some b) : 50000 ≤ b := by
   unfold beitragZehntelCent at h

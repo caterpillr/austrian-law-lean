@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung, abgerufen am 25. Dezember 2026, § 20 (`LVB40041922`), § 22 (`LVB40045596`), § 30 (`LVB40045598`);
-Gesetzesnummer 20000571, ‚Gesetz über die Fischerei in Binnengewässern‘, LGBl Nr 47/2000; § 20 in der Fassung LGBl Nr 74/2021,
+Gesetzesnummer `20000571`, ‚Gesetz über die Fischerei in Binnengewässern‘, LGBl Nr 47/2000; § 20 in der Fassung LGBl Nr 74/2021,
 §§ 22 und 30 in der Fassung LGBl Nr 12/2026.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
@@ -39,6 +39,10 @@ Vermutung der Unverlässlichkeit (`LVB40007514`, am 31. Dezember 2021 gelesen). 
   an ihrem Tag. Ob der Tag, der genau drei Jahre zurückliegt, noch dazugehört, sagt der Text nicht: Dort ist die Verlässlichkeit
   offen, wenn es auf ihn ankommt.
 * **Gründe in lit c:** Greift keine Vermutung nach Abs 4, bleibt die Verlässlichkeit eine Wertung.
+* **Gerichtlich strafbare Taten:** § 30 bestimmt nichts Abweichendes; nach § 22 Abs 1 VStG (`NOR40147707`) ist die Tat dann keine
+  Verwaltungsübertretung (etwa vorsätzliches Fischen in fremdem Fischereirecht, § 137 StGB). Ob das zutrifft, ist Eingabe.
+* **Verfall:** § 30 Abs 4 regelt das Eigentum nicht; nach § 17 Abs 1 VStG (`NOR12063099`) nur bei Gegenständen des Täters oder
+  Mitschuldigen oder ihm unter den dort genannten Umständen überlassenen (Eingabe). Rechte Dritter (Abs 2) sind nicht modelliert.
 * **§ 22 Abs 4 lit a:** unbekannt, ohne Ausweis und ohne sonstige Feststellbarkeit der Identität, alle drei zusammen.
 
 ## Rechtsprechung
@@ -197,44 +201,50 @@ inductive Litera where
   | a | b | c | d | e | f | g | h | i | j | k | l | m
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 2 und 3: Höchststrafe in Euro.
+/-- § 30 Abs 2 und 3: Höchststrafe in Euro. `gerichtlich`: die Tat ist eine gerichtlich strafbare Handlung (§ 22 Abs 1 VStG), dann
+keine Verwaltungsstrafe (`none`, ebenso vor dem 20. Februar 2026).
 
 @key p30/abs2
 @key p30/abs3 -/
-def hoechststrafe (tattag : Datum) (lit : Litera) : Option Nat :=
-  if Datum.lt tattag standStrafen then none else
+def hoechststrafe (tattag : Datum) (gerichtlich : Bool) (lit : Litera) : Option Nat :=
+  if Datum.lt tattag standStrafen || gerichtlich then none else
     match lit with
     | .l | .m => some 1000
     | _ => some 5000
 
 /-- Keine Höchststrafe des § 30 übersteigt 5 000 Euro. -/
-theorem hoechststrafe_hoechstens (d : Datum) (lit : Litera) (h : Nat) (e : hoechststrafe d lit = some h) : h ≤ 5000 := by
+theorem hoechststrafe_hoechstens (d : Datum) (g : Bool) (lit : Litera) (h : Nat) (e : hoechststrafe d g lit = some h) : h ≤ 5000 := by
   unfold hoechststrafe at e
   split at e
   · simp at e
   · cases lit <;> simp at e <;> omega
 
-example : hoechststrafe ⟨2026, 6, 1⟩ .c = some 5000 ∧ hoechststrafe ⟨2026, 6, 1⟩ .k = some 5000 ∧
-    hoechststrafe ⟨2026, 6, 1⟩ .l = some 1000 ∧ hoechststrafe ⟨2026, 6, 1⟩ .m = some 1000 ∧
-    hoechststrafe ⟨2026, 2, 19⟩ .c = none := by decide
+example : hoechststrafe ⟨2026, 6, 1⟩ false .c = some 5000 ∧ hoechststrafe ⟨2026, 6, 1⟩ false .k = some 5000 ∧
+    hoechststrafe ⟨2026, 6, 1⟩ false .l = some 1000 ∧ hoechststrafe ⟨2026, 6, 1⟩ false .m = some 1000 ∧
+    hoechststrafe ⟨2026, 6, 1⟩ true .c = none ∧ hoechststrafe ⟨2026, 2, 19⟩ false .c = none := by decide
 
-example : ∀ h, hoechststrafe ⟨2026, 6, 1⟩ .a = some h → h ≤ 5000 := fun h e => hoechststrafe_hoechstens _ _ h e
+example : ∀ h, hoechststrafe ⟨2026, 6, 1⟩ false .a = some h → h ≤ 5000 := fun h e => hoechststrafe_hoechstens _ _ _ h e
 
-/-- § 30 Abs 1 und 4: Dürfen Gegenstände für verfallen erklärt werden? Nur bei lit c und m und wenn sie aus der Übertretung herrühren
-oder zu ihr benützt wurden (Befugnis).
+/-- § 30 Abs 1 und 4 mit § 17 Abs 1 VStG: Dürfen Gegenstände für verfallen erklärt werden? Nur bei lit c und m, wenn sie aus der
+Übertretung herrühren oder zu ihr benützt wurden und `taeterSphaere` (Eigentum des Täters oder Mitschuldigen oder Überlassung an ihn,
+deren Zweck der Berechtigte hätte erkennen müssen) zutrifft (Befugnis). `none`: vor dem 20. Februar 2026 oder gerichtlich strafbar.
 
 @key p30/abs4 -/
-def verfallMoeglich (tattag : Datum) (lit : Litera) (herruehrendOderBenuetzt : Bool) : Option Bool :=
-  if Datum.lt tattag standStrafen then none else some (herruehrendOderBenuetzt && (lit == .c || lit == .m))
+def verfallMoeglich (tattag : Datum) (gerichtlich : Bool) (lit : Litera) (herruehrendOderBenuetzt : Bool) (taeterSphaere : Wertung) :
+    Option Wertung :=
+  if Datum.lt tattag standStrafen || gerichtlich then none else
+    some (und (ofBool (herruehrendOderBenuetzt && (lit == .c || lit == .m))) taeterSphaere)
 
-example : verfallMoeglich ⟨2026, 6, 1⟩ .c true = some true ∧ verfallMoeglich ⟨2026, 6, 1⟩ .m true = some true ∧
-    verfallMoeglich ⟨2026, 6, 1⟩ .f true = some false ∧ verfallMoeglich ⟨2026, 6, 1⟩ .c false = some false := by decide
+example : verfallMoeglich ⟨2026, 6, 1⟩ false .c true ja = some ja ∧ verfallMoeglich ⟨2026, 6, 1⟩ false .m true ja = some ja ∧
+    verfallMoeglich ⟨2026, 6, 1⟩ false .f true ja = some nein ∧ verfallMoeglich ⟨2026, 6, 1⟩ false .c false ja = some nein ∧
+    verfallMoeglich ⟨2026, 6, 1⟩ false .c true nein = some nein ∧ verfallMoeglich ⟨2026, 6, 1⟩ false .c true offen = some offen ∧
+    verfallMoeglich ⟨2026, 6, 1⟩ true .c true ja = none := by decide
 
 /-- § 30 Abs 5: Der Versuch ist strafbar, im Rahmen derselben Höchststrafe (Lesart: Abs 5 nennt keine eigene).
 
 @key p30/abs5 -/
-def hoechststrafeVersuch (tattag : Datum) (lit : Litera) : Option Nat := hoechststrafe tattag lit
+def hoechststrafeVersuch (tattag : Datum) (gerichtlich : Bool) (lit : Litera) : Option Nat := hoechststrafe tattag gerichtlich lit
 
-example : hoechststrafeVersuch ⟨2026, 6, 1⟩ .f = some 5000 := by decide
+example : hoechststrafeVersuch ⟨2026, 6, 1⟩ false .f = some 5000 := by decide
 
 end AustrianLawLean.VbgFischG.Aufsicht

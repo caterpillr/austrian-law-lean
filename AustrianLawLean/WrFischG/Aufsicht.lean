@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung, abgerufen am 25. Dezember 2026, § 29 (`LWI40015036`), § 56 (`LWI40008689`), § 57 (`LWI40015040`),
-§ 57c (`LWI40015043`), § 64 (`LWI40015044`); Gesetzesnummer 20000446, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt
+§ 57c (`LWI40015043`), § 64 (`LWI40015044`); Gesetzesnummer `20000446`, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt
 Wien (Wiener Fischereigesetz)‘, LGBl Nr 1/1948; §§ 29, 57, 57c und 64 in der Fassung LGBl Nr 72/2021.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
@@ -33,7 +33,10 @@ antworten die Funktionen mit `none`.
 
 * **„rechtskräftig verurteilt ist“:** Die Eingabe meint eine noch nicht getilgte Verurteilung; § 57 Abs 5 nennt die Tilgung nicht
   (Analogie zum Tilgungsgesetz 1972).
-* **Keine Frist bei den Bestrafungen:** § 57 Abs 5 zählt „mindestens dreimal“ ohne Zeitraum (anders Vorarlberg, § 20 Abs 4 lit b).
+* **Getilgte Verwaltungsstrafen:** § 57 Abs 5 zählt „mindestens dreimal“ ohne Zeitraum (anders Vorarlberg, § 20 Abs 4 lit b). Nach
+  § 55 Abs 1 VStG (`NOR40205659`) gilt eine Verwaltungsstrafe, sofern gesetzlich nicht anderes bestimmt ist, fünf Jahre nach
+  Rechtskraft als getilgt. Reichen erst getilgte Strafen für die Zahl drei, ist das Ergebnis offen (Übertragung der Entscheidung zur
+  Jagdkarte, siehe Rechtsprechung: Analogie).
 * **Gastkarte, 30 Tage ab Ausfolgung:** Die ersten 30 Tage mit dem Tag der Ausfolgung sind sicher erfasst, der 30. Tag nach ihr ist
   offen (Tag der Ausfolgung mitgezählt oder nicht, § 902 Abs 1 ABGB gegen den Wortlaut ‚für die Dauer‘).
 * **Statistiktermine auf freien Tagen:** Der Text verschiebt nicht; ob § 33 Abs 2 AVG für die Übermittlung an den
@@ -43,10 +46,12 @@ antworten die Funktionen mit `none`.
 
 Abfragen am 25. Dezember 2026 (VwGH und Justiz, Suchwort ‚Fischereiaufseher‘): keine Treffer.
 
+* VwGH 23. 10. 2013, 2011/03/0099 (`ECLI:AT:VWGH:2013:2011030099.X03`), zum Oö. Jagdgesetz: »sind doch die Tilgungswirkungen des § 55 VStG nicht etwa eingeschränkt auf Verwaltungsstrafverfahren«.
+
 ## Befunde
 
-* **Keine Frist bei Vorstrafen (`dreimal_ohne_zeitraum`):** Drei rechtskräftige Umweltbestrafungen schließen aus, gleichgültig wie
-  alt; eine Frist wie in Vorarlberg gibt es nicht.
+* **Drei nicht getilgte Bestrafungen schließen aus (`dreimal_nicht_getilgt`):** Einen eigenen Zeitraum wie in Vorarlberg nennt das
+  Gesetz nicht; bei getilgten Strafen ist das Ergebnis offen (`dreimal_getilgt_offen`).
 * **Zwei Bestrafungen allein schließen nicht aus (`zweimal_genuegt_nicht`).**
 
 ## Nicht modelliert
@@ -64,12 +69,12 @@ Abfragen am 25. Dezember 2026 (VwGH und Justiz, Suchwort ‚Fischereiaufseher‘
 * @nicht-modelliert 20000446/p57c/abs8: Kostenbeitrag in vorgeschriebener Höhe.
 * @nicht-modelliert 20000446/p64/abs5: Verständigung des Ausschusses.
 * @nicht-modelliert 20000446/p64/abs6: Ausschluss des § 33a VStG.
-* §§ 57a, 57b, 58 (Bestätigung, Befugnisse), § 65 (Verfall).
+* § 26 (Fristen und Flächenschwelle), §§ 57a, 57b, 58 (Bestätigung, Befugnisse), §§ 32 bis 55, § 65 (Verfall).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29, 56, 57, 57c und 64 Wiener Fischereigesetz: Gastkarte, Fangstatistik, Fischereiaufseher, Strafrahmen | `dreimal_ohne_zeitraum`, `zweimal_genuegt_nicht`, `strafrahmen_hoechstens`
+-- Modultabelle: §§ 29, 56, 57, 57c und 64 Wiener Fischereigesetz: Gastkarte, Fangstatistik, Fischereiaufseher, Strafrahmen | `dreimal_nicht_getilgt`, `zweimal_genuegt_nicht`, `strafrahmen_hoechstens`
 
 namespace AustrianLawLean.WrFischG.Aufsicht
 
@@ -82,6 +87,8 @@ def stand56 : Datum := ⟨2014, 1, 1⟩
 /-! ## Fischergastkarte (§ 29) -/
 
 /-- § 29 Abs 2: Gilt die am `ausfolgung` ausgefolgte Gastkarte am `tag`? Der 30. Tag nach der Ausfolgung ist offen.
+
+Geprüft wird nur die Dauer, nicht das Fischwasser, die Vollständigkeit (Abs 3) oder eine Ungültigerklärung (Abs 5).
 
 @key p29/abs2 -/
 def gastkarteGilt (ausfolgung tag : Datum) : Option Wertung :=
@@ -152,8 +159,10 @@ structure Bewerber where
   eignung : Wertung
   /-- Verurteilung wegen eines Verbrechens oder eines in Abs 5 genannten Vergehens (nicht getilgt). -/
   verurteiltAbs5 : Bool
-  /-- Zahl der rechtskräftigen Bestrafungen wegen Übertretungen von Umweltschutzvorschriften. -/
+  /-- Zahl der nicht getilgten rechtskräftigen Bestrafungen wegen Übertretungen von Umweltschutzvorschriften. -/
   umweltStrafen : Nat
+  /-- Zahl der nach § 55 VStG bereits getilgten solchen Bestrafungen. -/
+  getilgteStrafen : Nat
   vertrauen : Wertung
   kenntnisse : Wertung
 
@@ -161,7 +170,9 @@ structure Bewerber where
 
 @key p57/abs5 -/
 def vertrauenswuerdig (b : Bewerber) : Wertung :=
-  if b.verurteiltAbs5 || decide (3 ≤ b.umweltStrafen) then nein else b.vertrauen
+  if b.verurteiltAbs5 || decide (3 ≤ b.umweltStrafen) then nein
+  else if 3 ≤ b.umweltStrafen + b.getilgteStrafen then und offen b.vertrauen
+  else b.vertrauen
 
 /-- § 57 Abs 4: Darf die Person bestellt werden (Bestellung am `tag`)? Die Bestellung wirkt erst mit der Bestätigung (§ 57a).
 
@@ -170,18 +181,24 @@ def bestellbar (tag : Datum) (b : Bewerber) : Option Wertung :=
   if Datum.lt tag standNeu then none else
     some (und (ofBool (b.eigenberechtigt && b.oesterreicher)) (und b.eignung (und (vertrauenswuerdig b) b.kenntnisse)))
 
-def musterBewerber : Bewerber := ⟨true, true, ja, false, 0, ja, ja⟩
+def musterBewerber : Bewerber := ⟨true, true, ja, false, 0, 0, ja, ja⟩
 
-/-- Drei Bestrafungen, ohne Zeitgrenze, schließen aus. -/
-theorem dreimal_ohne_zeitraum (b : Bewerber) (h : 3 ≤ b.umweltStrafen) : vertrauenswuerdig b = nein := by
+/-- Drei nicht getilgte Bestrafungen schließen aus. -/
+theorem dreimal_nicht_getilgt (b : Bewerber) (h : 3 ≤ b.umweltStrafen) : vertrauenswuerdig b = nein := by
   simp [vertrauenswuerdig, h]
+
+/-- Kommt die Zahl drei nur mit getilgten Strafen zustande, ist es offen. -/
+theorem dreimal_getilgt_offen :
+    vertrauenswuerdig { musterBewerber with getilgteStrafen := 3 } = offen ∧
+    vertrauenswuerdig { musterBewerber with umweltStrafen := 2, getilgteStrafen := 1 } = offen ∧
+    vertrauenswuerdig { musterBewerber with getilgteStrafen := 2 } = ja := by decide
 
 /-- Zwei Bestrafungen allein nicht. -/
 theorem zweimal_genuegt_nicht :
     vertrauenswuerdig { musterBewerber with umweltStrafen := 2 } = ja ∧
     vertrauenswuerdig { musterBewerber with umweltStrafen := 3 } = nein := by decide
 
-example : vertrauenswuerdig { musterBewerber with umweltStrafen := 7 } = nein := dreimal_ohne_zeitraum _ (by decide)
+example : vertrauenswuerdig { musterBewerber with umweltStrafen := 7 } = nein := dreimal_nicht_getilgt _ (by decide)
 
 example : bestellbar ⟨2026, 1, 1⟩ musterBewerber = some ja ∧
     bestellbar ⟨2026, 1, 1⟩ { musterBewerber with verurteiltAbs5 := true } = some nein ∧
@@ -189,17 +206,19 @@ example : bestellbar ⟨2026, 1, 1⟩ musterBewerber = some ja ∧
     bestellbar ⟨2026, 1, 1⟩ { musterBewerber with kenntnisse := offen } = some offen ∧
     bestellbar ⟨2021, 12, 13⟩ musterBewerber = none := by decide
 
-/-- § 57 Abs 6: Wie werden die Kenntnisse nachgewiesen? Mit bestandener Aufseherprüfung und gültiger Fischerkarte; die Prüfung
-entfällt nach der Staatsprüfung für den Försterdienst oder den höheren Forstdienst. Der Text sagt „insbesondere“: `false` heißt
-nicht, dass der Nachweis anders nicht gelingt.
+/-- § 57 Abs 6: Sind die Kenntnisse nachgewiesen? `ja` mit bestandener Aufseherprüfung und gültiger Fischerkarte; die Prüfung
+entfällt nach der Staatsprüfung für den Försterdienst oder den höheren Forstdienst. Der Text sagt „insbesondere“: sonst offen.
 
 @key p57/abs6 -/
-def kenntnisseNachgewiesen (tag : Datum) (pruefungBestanden forstStaatspruefung gueltigeFischerkarte : Bool) : Option Bool :=
-  if Datum.lt tag standNeu then none else some ((pruefungBestanden || forstStaatspruefung) && gueltigeFischerkarte)
+def kenntnisseNachgewiesen (tag : Datum) (pruefungBestanden forstStaatspruefung gueltigeFischerkarte : Bool) : Option Wertung :=
+  if Datum.lt tag standNeu then none else
+    some (if (pruefungBestanden || forstStaatspruefung) && gueltigeFischerkarte then ja else offen)
 
-example : kenntnisseNachgewiesen ⟨2026, 1, 1⟩ true false true = some true ∧
-    kenntnisseNachgewiesen ⟨2026, 1, 1⟩ false true true = some true ∧
-    kenntnisseNachgewiesen ⟨2026, 1, 1⟩ true false false = some false := by decide
+example : kenntnisseNachgewiesen ⟨2026, 1, 1⟩ true false true = some ja ∧
+    kenntnisseNachgewiesen ⟨2026, 1, 1⟩ false true true = some ja ∧
+    kenntnisseNachgewiesen ⟨2026, 1, 1⟩ true false false = some offen ∧
+    kenntnisseNachgewiesen ⟨2026, 1, 1⟩ false false true = some offen ∧
+    kenntnisseNachgewiesen ⟨2021, 12, 13⟩ true false true = none := by decide
 
 /-! ## Aufseherprüfung (§ 57c) -/
 
