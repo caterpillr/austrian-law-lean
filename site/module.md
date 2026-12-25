@@ -1704,6 +1704,8 @@
 | [`GewO/Ausnahmen3.lean`](AustrianLawLean/GewO/Ausnahmen3.lean) | §§ 3, 4, 34 GewO, VwGH Ra 2017/04/0056, 2006/04/0131 | `garage_grenze`, `arbeitgeber_vor`, `erfinder_ausnahmen` |
 | [`GewO/AusserHaus50.lean`](AustrianLawLean/GewO/AusserHaus50.lean) | §§ 50 bis 52, § 62 Abs 8 GewO | `versand_verboten`, `versand_aus_dem_ausland`, `alkoholautomat`, `linsen_im_automaten` |
 | [`GewO/Befaehigung17.lean`](AustrianLawLean/GewO/Befaehigung17.lean) | §§ 6, 7, 17–19, 23, 30, 31 GewO, VwGH 2002/04/0085, Ra 2024/04/0393 | `ein_merkmal_genuegt`, `industrie_ausnahmen`, `drei_Jahre_zaehlen_nicht_zusammen`, `kern_geht_vor` |
+| [`GewO/Beratung118.lean`](AustrianLawLean/GewO/Beratung118.lean) | §§ 118, 119, 129 GewO | `inkasso_ohne_gericht_und_abtretung`, `verschwiegenheit_nur_soweit_entbunden`, `detektiv_oder_bewachung` |
+| [`GewO/Bestattung101.lean`](AustrianLawLean/GewO/Bestattung101.lean) | §§ 101, 108 GewO | `bestatter_nur_auf_aufforderung`, `hoechsttarife_bei_einem_grund`, `fremdenfuehrung_ausnahmen`, `fremdenfuehrer_personal` |
 | [`GewO/Bestellungen54.lean`](AustrianLawLean/GewO/Bestellungen54.lean) | §§ 54, 57 bis 59, 61, 62, 62a GewO | `verbotene_warengruppen`, `werbeveranstaltung_verboten`, `verbotene_darf_nie`, `bestellung_werbeveranstaltung`, `werbeveranstaltung_vier_wochen`, `keine_untersagung` |
 | [`GewO/Betriebsstaetten46.lean`](AustrianLawLean/GewO/Betriebsstaetten46.lean) | §§ 46 bis 48 GewO | `anzeige_am_tag`, `abholstation_keine_anzeige`, `automat_keine_anzeige`, `erloschen_ab_einlangen`, `befreiung_mit_eignung` |
 | [`GewO/Bezeichnung63.lean`](AustrianLawLean/GewO/Bezeichnung63.lean) | §§ 63, 64, 66 bis 68 GewO | `website_name_und_standort`, `nur_kontakt`, `wappen_ohne_auszeichnung`, `recht_bleibt_beim_wechsel` |
@@ -1712,10 +1714,14 @@
 | [`GewO/Fortbetrieb41.lean`](AustrianLawLean/GewO/Fortbetrieb41.lean) | § 41 GewO, VwGH Ra 2020/04/0075 | `nur_die_genannten`, `nicht_zweimal_an_den_ehegatten`, `nachsicht_nur_ungefaehrlich` |
 | [`GewO/FortbetriebDauer42.lean`](AustrianLawLean/GewO/FortbetriebDauer42.lean) | §§ 42 bis 45, 65 GewO | `fruehester_entscheidet`, `kein_ueberlapp`, `verzicht_wochenende`, `verzicht_der_masse_nur_verwalter`, `kind_bis_24`, `zwangspaechter_nicht_genannt` |
 | [`GewO/Gastgarten76a.lean`](AustrianLawLean/GewO/Gastgarten76a.lean) | § 76a GewO, VwGH Ra 2014/04/0005 | `strassengarten_bis_23`, `plaetze_grenze`, `ohne_voraussetzungen_keine_erlaubnis` |
+| [`GewO/Gastgewerbe111.lean`](AustrianLawLean/GewO/Gastgewerbe111.lean) | §§ 111, 112, 114 GewO | `kleines_cafe_ohne_befaehigung`, `zwei_guenstige_alkoholfreie_je_liter`, `ausstattungspflicht_ab_neun_plaetzen`, `abgabe_folgt_dem_landesjugendschutz` |
 | [`GewO/Genehmigung77.lean`](AustrianLawLean/GewO/Genehmigung77.lean) | §§ 77, 78 GewO | `drei_jahre_ab_zustellung`, `feinstaub_35_36`, `gefaehrdung_und_belaestigung`, `ohne_abs3_keine_genehmigung` |
 | [`GewO/Genehmigungspflicht74.lean`](AustrianLawLean/GewO/Genehmigungspflicht74.lean) | §§ 74, 75, 76, 76b, 80a, 81 Abs 1 bis 4, 376 Z 73 GewO | `eignung_genuegt`, `gast_kein_nachbar`, `hotel_fuer_gaeste`, `wertminderung_keine_gefaehrdung`, `veranstaltung_laenger`, `freistellung_in_beiden_fragen`, `bestandsgeraet_frist_je_lesart` |
 | [`GewO/Geschaeftsfuehrer39.lean`](AustrianLawLean/GewO/Geschaeftsfuehrer39.lean) | §§ 38, 39 GewO, VwGH Ra 2023/04/0252, Ra 2021/04/0110, VfGH G227/2017 | `schweiz_wohnsitz_auseinander`, `befreiung_erst_mit_anzeige`, `halbe_zeit_genuegt` |
+| [`GewO/GesundheitGift104.lean`](AustrianLawLean/GewO/GesundheitGift104.lean) | §§ 104, 107, 115, 116 GewO | `pyrotechnik_und_scherzartikel`, `arznei_vorbehalt_und_zusatzrechte`, `drogist_nebenrechte`, `suchtgift_verzeichnis_zwei_wochen_vorher` |
 | [`GewO/Gewerbe.lean`](AustrianLawLean/GewO/Gewerbe.lean) | §§ 1, 2, 5, 13, 16, 94, 339 GewO, VwGH Ra 2024/04/0338 | `ausschluss_geht_vor`, `freies_gewerbe_nur_anmeldung`, `grenze_drei_monate` |
+| [`GewO/Handwerk100.lean`](AustrianLawLean/GewO/Handwerk100.lean) | §§ 100, 103, 105, 106, 109, 110, 128 GewO | `piercen_nur_kosmetik`, `holzschutz_ausnahme_endet_bei_sehr_giftig`, `starkstrom_grenzen`, `silo_grenze_ein_meter` |
+| [`GewO/Immobilien117.lean`](AustrianLawLean/GewO/Immobilien117.lean) | § 117 GewO | `bautraeger_umsatzgrenze`, `makler_und_verwalter_versicherung`, `entziehung_binnen_zwei_monaten`, `vertretung_und_vertraege` |
 | [`GewO/IppcAnlage77a.lean`](AustrianLawLean/GewO/IppcAnlage77a.lean) | §§ 71c, 77a, 77b, 81a, 81b, 81c, 81d, 82a, 83a GewO | `wesentlich_oder_anzeige`, `vier_jahre_anpassung`, `neun_monate` |
 | [`GewO/KundenUndLaerm72.lean`](AustrianLawLean/GewO/KundenUndLaerm72.lean) | §§ 72, 73, 73a GewO | `achtzig_db_grenze`, `altverwender_haben_bis_zum_verordnungstermin` |
 | [`GewO/Meisterpruefung20.lean`](AustrianLawLean/GewO/Meisterpruefung20.lean) | §§ 20–22, 24, 25 GewO | `lehrabschluss_ersetzt_teil_a`, `meistertitel_listen`, `werbung_braucht_pruefung` |
@@ -1723,7 +1729,10 @@
 | [`GewO/Nachtraeglich79.lean`](AustrianLawLean/GewO/Nachtraeglich79.lean) | §§ 79, 79a, 79b, 79c, 79d GewO | `zugezogene_nur_gefahr`, `zugezogene_kein_antrag`, `uebernahme_fuenf_statt_drei`, `zusammen_hoechstens_fuenf` |
 | [`GewO/Nebenrechte32.lean`](AustrianLawLean/GewO/Nebenrechte32.lean) | §§ 29, 32, 33 GewO, VwGH Ra 2024/04/0418, Ra 2023/04/0257 | `grenzen_einschliesslich`, `beauftragung_bis_abnahme`, `vermittlung_erst_registriert`, `pruefen_nur` |
 | [`GewO/Pruefung82b.lean`](AustrianLawLean/GewO/Pruefung82b.lean) | §§ 82, 82b, 82c, 84 GewO | `sechs_oder_fuenf`, `register_befreit`, `uebermittelt_statt_vor_ort` |
+| [`GewO/Rauchfangkehrer120.lean`](AustrianLawLean/GewO/Rauchfangkehrer120.lean) | §§ 120 bis 125 GewO | `wechsel_vier_wochen_vorher`, `hoechstens_zwei_kehrgebiete`, `einstellung_sechs_wochen_vorher`, `innung_gutachten_und_beschwerde` |
+| [`GewO/Reisebuero126.lean`](AustrianLawLean/GewO/Reisebuero126.lean) | §§ 126 bis 127c GewO | `reisebuero_vorbehalt_und_ausnahmen`, `insolvenzsicherung_nach_niederlassung`, `vermittler_pflichten_127_und_beginn` |
 | [`GewO/Schutz69.lean`](AustrianLawLean/GewO/Schutz69.lean) | §§ 69 bis 71b GewO | `fachkraft_pflicht`, `maschine_ohne_erklaerung`, `behoerde_nur_ohne_verordnung` |
+| [`GewO/Sperrstunde113.lean`](AustrianLawLean/GewO/Sperrstunde113.lean) | § 113 GewO | `vereinslokal_bis_20_uhr`, `bewilligung_widerruf_vorschreibung`, `sperrzeit_hausgaeste` |
 | [`GewO/Uebergang11.lean`](AustrianLawLean/GewO/Uebergang11.lean) | § 11 GewO, VwGH 2003/04/0138, Ra 2020/03/0040 | `umgruendung_braucht_voraussetzungen`, `anzeige_nach_sechs_monaten`, `paragraf95_antrag_rettet`, `fortsetzung` |
 | [`GewO/Voraussetzungen8.lean`](AustrianLawLean/GewO/Voraussetzungen8.lean) | §§ 8, 9, 12, 14, 15 GewO, VwGH Ra 2021/04/0145 | `erbe_unter_24`, `sechs_monate_ohne_geschaeftsfuehrer`, `ketten_weg`, `auslaender_offen` |
 | [`GGG/Akteneinsicht.lean`](AustrianLawLean/GGG/Akteneinsicht.lean) | § 29a GGG | `ggg29a_akteneinsicht` |
