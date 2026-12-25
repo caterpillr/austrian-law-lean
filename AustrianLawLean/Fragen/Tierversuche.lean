@@ -47,18 +47,18 @@ theorem frage_aufzeichnungen :
     aufbewahrungJahre .tieraufzeichnungen = 5 ∧ vernichtbarNach 5 ⟨2021, 3, 10⟩ ⟨2025, 3, 10⟩ = .nein := by decide +kernel
 
 /-- **Frage:** Ein Antrag auf Genehmigung eines Tierversuchsprojekts enthält keine allgemein verständliche Zusammenfassung. Ist er vollständig?
-    **Antwort:** Nein. Die nichttechnische Projektzusammenfassung gehört zu den Pflichtangaben (§ 26 Abs 2 Z 5 Tierversuchsgesetz 2012). -/
+    **Antwort:** Nein, im normalen Verfahren nicht. Die nichttechnische Projektzusammenfassung gehört zu den Pflichtangaben (§ 26 Abs 2 Z 5
+    Tierversuchsgesetz 2012). Für bestimmte leichtere Projekte verlangt eine Verordnung weniger (§ 26 Abs 3); das ist hier nicht geprüft. -/
 theorem frage_antrag_ohne_zusammenfassung :
-    antragVollstaendig { musterAntrag with zusammenfassung := false } .nein = .nein := by decide
+    antragVollstaendig { musterAntrag with zusammenfassung := false } .nein .nein = .nein := by decide
 
 /-- **Frage:** Kann die Behörde ein Projekt für sieben Jahre genehmigen? **Antwort:** Nein. Eine Genehmigung gilt höchstens fünf Jahre
     (§ 26 Abs 7 Tierversuchsgesetz 2012). -/
 theorem frage_sieben_jahre : dauerHoechstensFuenfJahre ⟨2026, 1, 1⟩ ⟨2032, 12, 31⟩ = .nein := by decide +kernel
 
-/-- **Frage:** Ein Labor will mitten im laufenden Projekt die Versuche so ändern, dass die Tiere stärker belastet werden. Genügt eine kurze
-    Meldung an die Behörde? **Antwort:** Nein. Bei Änderungen, die sich nachteilig auf das Wohlergehen der Tiere auswirken können, ist ein neuer
-    Antrag nötig (§ 28 Abs 1 Tierversuchsgesetz 2012). -/
-theorem frage_aenderung : neuerAntragNoetig .ja = .ja := by decide
+/-- **Frage:** Ein Labor führt ein Projekt anders durch als genehmigt. Die Behörde setzt eine Frist, das Labor lässt sie verstreichen. Darf die
+    Behörde die Genehmigung widerrufen? **Antwort:** Ja (§ 28 Abs 2 Tierversuchsgesetz 2012). Die Tiere dürfen darunter nicht leiden. -/
+theorem frage_widerruf : widerrufBefugnis true true false = .darfWiderrufen := by decide
 
 /-- **Frage:** Eine Laborantin, die nie ausdrücklich zugesagt hat, Tierversuche zu machen, weigert sich. Verletzt sie ihren Arbeitsvertrag?
     **Antwort:** Nein. Ohne ausdrückliche Verpflichtung ist die Weigerung keine Pflichtverletzung (§ 40 Tierversuchsgesetz 2012). -/
@@ -66,7 +66,8 @@ theorem frage_weigerung : weigerungPflichtverletzung false false = .nein := by d
 
 /-- **Frage:** Jemand führt vorsätzlich 2026 einen Tierversuch ohne Genehmigung durch. Droht höchstens 10 000 Euro Strafe? **Antwort:** Ja,
     beim ersten Mal; im Wiederholungsfall bis 20 000 Euro (§ 39 Abs 1 Z 15 Tierversuchsgesetz 2012). Ist die Tat zugleich eine gerichtlich
-    strafbare Handlung, gibt es keine Verwaltungsstrafe (§ 39 Abs 3). -/
+    strafbare Handlung, gibt es keine Verwaltungsstrafe (§ 39 Abs 3). Ob mehrere Verstöße zusammen eigene
+    Strafen auslösen, ist hier nicht geprüft. -/
 theorem frage_strafe_ohne_genehmigung :
     hoechststrafe .ohneProjektgenehmigung ⟨2026, 6, 1⟩ true false = some 1000000 ∧
     hoechststrafe .ohneProjektgenehmigung ⟨2026, 6, 1⟩ true true = some 2000000 := by decide
