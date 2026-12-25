@@ -28,15 +28,17 @@ Annahmen (Lesarten):
 (3) § 36 Abs 1: ‚Drei Jahre nach Ablauf des Kalenderjahres‘ reicht bis zum 31. Dezember des dritten folgenden Jahres. Ob ein
     freier letzter Tag rückt, ordnet das THPG nicht an (offene Lesart). Eine Hemmung oder Unterbrechung nach Abs 2 ist Eingabe:
     behauptet, so ist ein sonst abgelaufener Anspruch offen.
-(4) § 40: Die zwei Wochen beginnen mit der Änderung (Lesart: ‚jede Änderung … binnen zwei Wochen‘); ein Ende an einem freien
-    Tag rückt nach § 33 Abs 2 AVG auf den nächsten Werktag, denn die Anzeige geht an ein Organ der Verwaltung (Lesart, das
-    THPG selbst sagt nichts).
+(4) § 40: Die zwei Wochen beginnen mit der Änderung (Lesart: ‚jede Änderung … binnen zwei Wochen‘). Ob ein Ende an einem freien
+    Tag nach § 33 Abs 2 AVG rückt, ordnet das THPG nicht an; dazwischen ist die Antwort offen.
+(5) § 35 Abs 1: Der Vorbehalt ‚sofern sich aus § 46 nichts anderes ergibt‘ (Sozialversicherungsrecht) ist als nicht einschlägig
+    angenommen.
 
 ## Geltungsbeginn
 
 §§ 31 bis 36 und 40 stehen seit dem 1. Jänner 2022 im Gesetz (2. Hauptstück). § 35 Abs 1 Satz 2 (kein Übergang gegen Kinder,
 Enkelkinder, Großeltern) gilt erst seit dem 1. September 2024 (LGBl Nr 53/2024); die Fassung davor hatte diese Ausnahme nicht.
-Für Tage vor dem 1. Jänner 2022 antwortet das Modell nicht. § 33 Abs 1, § 34 und § 36 stehen seit 2022 unverändert.
+Die Funktionen mit Datum antworten für Tage vor dem 1. Jänner 2022 nicht; `nachsichtErlaubt`, `gemeindebeitrag` und
+`ersatzAnteile` rechnen nur und kennen kein Datum. § 33 Abs 1, § 34 und § 36 stehen seit 2022 unverändert.
 
 ## Rechtsprechung
 
@@ -130,7 +132,7 @@ example : gemeindebeitrag 1000000 = 35000000 ∧ ersatzAnteile 1000 = (35000, 65
 /-- § 33 Abs 1 und 2: Der Hilfebezieher hat die Kosten zu ersetzen, wenn nachträglich bekannt wird, dass er während der Gewährung ein
     Einkommen hatte; die Ersatzpflicht darf den Erfolg der Hilfeleistung nicht gefährden (`erfolgGefaehrdet`, dann offen: Abs 2
     nennt die Grenze, nicht die Rechtsfolge). -/
-def ersatzpflichtBezieher (form : Form) (einkommenNachtraeglichBekannt : Bool) (erfolgGefaehrdet : Wertung) : Wertung :=
+def ersatzGrund (form : Form) (einkommenNachtraeglichBekannt : Bool) (erfolgGefaehrdet : Wertung) : Wertung :=
   if decide (form ≠ .ambulant) && einkommenNachtraeglichBekannt then
     match erfolgGefaehrdet with
     | .nein => .ja
@@ -138,12 +140,20 @@ def ersatzpflichtBezieher (form : Form) (einkommenNachtraeglichBekannt : Bool) (
   else .nein
 
 /-- **Nur bei nachträglich bekanntem Einkommen:** Sonst nie nach Abs 1; gefährdet der Ersatz den Erfolg, ist die Höhe offen. -/
-theorem ersatz_nur_bei_einkommen (f : Form) (g : Wertung) : ersatzpflichtBezieher f false g = .nein := by
-  simp [ersatzpflichtBezieher]
+theorem ersatz_nur_bei_einkommen (f : Form) (g : Wertung) : ersatzGrund f false g = .nein := by
+  simp [ersatzGrund]
 
-example : ersatzpflichtBezieher .stationaerePflege true .nein = .ja ∧ ersatzpflichtBezieher .stationaerePflege true .ja = .offen ∧
-    ersatzpflichtBezieher .stationaereBetreuung true .offen = .offen ∧ ersatzpflichtBezieher .ambulant true .nein = .nein := by
+example : ersatzGrund .stationaerePflege true .nein = .ja ∧ ersatzGrund .stationaerePflege true .ja = .offen ∧
+    ersatzGrund .stationaereBetreuung true .offen = .offen ∧ ersatzGrund .ambulant true .nein = .nein := by
   decide
+
+/-- § 33 am `stichtag` (Tag der Leistung): `none` vor 2022. -/
+def ersatzpflichtBezieher (stichtag : Datum) (form : Form) (einkommenNachtraeglichBekannt : Bool) (erfolgGefaehrdet : Wertung) :
+    Option Wertung :=
+  if Datum.lt stichtag giltAb then none else some (ersatzGrund form einkommenNachtraeglichBekannt erfolgGefaehrdet)
+
+example : ersatzpflichtBezieher ⟨2021, 12, 31⟩ .stationaerePflege true .nein = none ∧
+    ersatzpflichtBezieher ⟨2026, 1, 1⟩ .stationaerePflege true .nein = some .ja := by decide +kernel
 
 /-- Wer für den Bezieher ein Dritter ist (§ 34). -/
 inductive Dritter where
@@ -209,30 +219,34 @@ def verjaehrungOffenBis (leistungsjahr : Nat) (tag : Datum) (hemmung : Bool) : W
   neinWirdOffen (inFristVerschiebungOffen (argKalender .offen) (verjaehrungsEnde leistungsjahr) tag) hemmung
 
 /-- § 36 mit dem Geltungsbeginn: Leistungen vor 2022 kennt das Modell nicht (`none`). -/
-def durchsetzbar (leistungsjahr : Nat) (tag : Datum) (hemmung : Bool) : Option Wertung :=
+def nichtVerjaehrt (leistungsjahr : Nat) (tag : Datum) (hemmung : Bool) : Option Wertung :=
   if leistungsjahr < giltAb.jahr then none else some (verjaehrungOffenBis leistungsjahr tag hemmung)
 
-/-- **Jahresende:** Leistungen aus 2026 sind am 31. Dezember 2029 noch nicht verjährt; das Ende fällt auf Montag, 31. Dezember 2029,
-    und ab dem 1. Jänner 2030 ist ohne Hemmung nichts mehr offen außer nach der Verschiebungslesart. -/
+/-- **Jahresende:** Leistungen aus 2026 sind am Montag, 31. Dezember 2029, noch nicht verjährt, am 5. Jänner 2030 ohne Hemmung
+    schon; mit behaupteter Hemmung ist es offen. -/
 theorem verjaehrung_jahresende :
-    durchsetzbar 2026 ⟨2029, 12, 31⟩ false = some .ja ∧ durchsetzbar 2026 ⟨2030, 1, 5⟩ false = some .nein ∧
-      durchsetzbar 2026 ⟨2030, 1, 5⟩ true = some .offen ∧ durchsetzbar 2021 ⟨2024, 1, 1⟩ false = none := by decide +kernel
+    nichtVerjaehrt 2026 ⟨2029, 12, 31⟩ false = some .ja ∧ nichtVerjaehrt 2026 ⟨2030, 1, 5⟩ false = some .nein ∧
+      nichtVerjaehrt 2026 ⟨2030, 1, 5⟩ true = some .offen ∧ nichtVerjaehrt 2021 ⟨2024, 1, 1⟩ false = none := by decide +kernel
 
 /-! ## Anzeigepflicht (§ 40) -/
 
 /-- § 40: Rechnerisches Ende der zwei Wochen ab der Änderung. -/
 def anzeigeEnde (aenderung : Datum) : Datum := aenderung.plusTage 14
 
-/-- § 40 mit § 33 Abs 2 AVG (Annahme 4): Ist die Anzeige am `anzeige` rechtzeitig? -/
-def anzeigeRechtzeitig (aenderung anzeige : Datum) : Option Bool :=
+/-- § 40 (Annahme 4): Bis zum rechnerischen Ende `ja`, nach dem Werktag, auf den § 33 Abs 2 AVG verschieben würde, `nein`,
+    dazwischen `offen`, weil das THPG keine Verschiebung anordnet. `none` vor 2022. -/
+def anzeigeRechtzeitig (aenderung anzeige : Datum) : Option Wertung :=
   if Datum.lt aenderung giltAb then none
-  else some (decide (anzeige.toTag ≤ AustrianLawLean.Grundlagen.Fristende.werktagAvg (anzeigeEnde aenderung).toTag))
+  else some (if Datum.le anzeige (anzeigeEnde aenderung) then .ja
+    else if decide (anzeige.toTag ≤ AustrianLawLean.Grundlagen.Fristende.werktagAvg (anzeigeEnde aenderung).toTag) then .offen
+    else .nein)
 
-/-- **Zwei Wochen, mit Wochenende:** Änderung am Samstag, 7. März 2026: Das Ende ist Samstag, 21. März, und rückt auf Montag,
-    23. März. -/
+/-- **Zwei Wochen, mit Wochenende:** Änderung am Samstag, 7. März 2026: Das rechnerische Ende ist Samstag, 21. März; der Montag, 23.
+    März, ist offen, der 24. März zu spät. -/
 theorem anzeige_zwei_wochen :
-    anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some true ∧ anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some false ∧
-      anzeigeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ = some true ∧ anzeigeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 24⟩ = some false ∧ anzeigeRechtzeitig ⟨2021, 12, 31⟩ ⟨2022, 1, 3⟩ = none := by
+    anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein ∧
+      anzeigeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 21⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ = some .offen ∧
+      anzeigeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 24⟩ = some .nein ∧ anzeigeRechtzeitig ⟨2021, 12, 31⟩ ⟨2022, 1, 3⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.TirHPG.Kostenersatz

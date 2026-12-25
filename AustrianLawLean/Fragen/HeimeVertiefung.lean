@@ -39,8 +39,8 @@ theorem frage_antrag_zu_spaet :
     anspruchsBeginn ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .abAntrag := by decide +kernel
 
 open TirHPG.Hilfeleistung in
-/-- **Frage:** Ich habe 2025 auf eine Unterhaltszahlung verzichtet, als ich schon pflegebedürftig war. Kann man mir deshalb noch 2030 die Hilfe im Heim versagen?
-    **Antwort:** Nein, nach dem fünften Jahrestag nicht mehr (§ 30 Abs 2 THPG): Bei einem Verzicht am 10. März 2025 wäre am 11. März 2030 Schluss. Für die stationäre Betreuung nennt das Gesetz diese Befristung nicht; mobile Pflege sperrt ein Verzicht gar nicht. -/
+/-- **Frage:** Ich habe am 10. März 2025 auf eine Unterhaltszahlung verzichtet, als ich schon pflegebedürftig war. Kann man mir wegen dieses Verzichts am 11. März 2030 noch die stationäre Pflege versagen?
+    **Antwort:** Nein, für die stationäre Pflege ist die Versagung auf fünf Jahre ab dem Verzicht befristet (§ 30 Abs 2 THPG). Für die stationäre Betreuung nennt das Gesetz diese Befristung nicht; mobile Pflege sperrt ein Verzicht gar nicht. Andere Versagungsgründe, etwa fehlende Mitwirkung, bleiben. -/
 theorem frage_verzicht :
     versagungErlaubt .stationaerePflege false (some ⟨2025, 3, 10⟩) ⟨2030, 3, 11⟩ = some false := by decide +kernel
 
@@ -54,8 +54,8 @@ open TirHPG.Kostenersatz in
 /-- **Frage:** Bis wann kann das Land Kosten für Leistungen aus dem Jahr 2026 zurückfordern, die nicht im Grundbuch gesichert sind?
     **Antwort:** Offen nur, wenn eine Hemmung oder Unterbrechung behauptet wird; sonst bis zum 31. Dezember 2029, drei Jahre nach Ablauf des Jahres 2026 (§ 36 THPG). -/
 theorem frage_verjaehrung :
-    durchsetzbar 2026 ⟨2029, 12, 31⟩ false = some .ja ∧ durchsetzbar 2026 ⟨2030, 1, 5⟩ false = some .nein ∧
-      durchsetzbar 2026 ⟨2030, 1, 5⟩ true = some .offen := by decide +kernel
+    nichtVerjaehrt 2026 ⟨2029, 12, 31⟩ false = some .ja ∧ nichtVerjaehrt 2026 ⟨2030, 1, 5⟩ false = some .nein ∧
+      nichtVerjaehrt 2026 ⟨2030, 1, 5⟩ true = some .offen := by decide +kernel
 
 open TirHPG.Hilfeleistung in
 /-- **Frage:** Ich habe einmal auf eine Unterhaltszahlung verzichtet. Kann man mir deshalb die mobile Pflege zu Hause in Tirol versagen?
@@ -70,11 +70,11 @@ open WrWWPG.Bewohner in
 /-- **Frage:** Unser Wiener Heim hat genau 50 Bewohner. Brauchen wir eine Bewohnerservicestelle?
     **Antwort:** Nein, die ist erst ab 51 vorgesehen (§ 5 Abs 1 WWPG: ‚mehr als 50‘). Ein Recht auf Versammlungen und Vertreterwahlen gibt § 4 Abs 2 Z 19 aber schon ‚ab 50 Personen‘. -/
 theorem frage_fuenfzig :
-    servicestelleNoetig ⟨2026, 3, 1⟩ 50 = some false ∧ versammlungsrecht ⟨2026, 3, 1⟩ 50 = some true := by decide +kernel
+    servicestelleNoetig ⟨2026, 3, 1⟩ 50 = some false ∧ versammlungsrecht ⟨2026, 3, 1⟩ 50 = some .ja := by decide +kernel
 
 open WrWWPG.Bewohner in
 /-- **Frage:** Bis wann muss ein Wiener Heim den Statistikbericht über 2027 abgeben?
-    **Antwort:** Offen, ob ein freier Tag die Frist verschiebt; rechnerisch endet sie am 29. Februar 2028: ‚bis spätestens Ende Februar des Folgejahres‘ (§ 19 Abs 1 WWPG), und 2028 ist ein Schaltjahr. -/
+    **Antwort:** Bis Dienstag, 29. Februar 2028: ‚bis spätestens Ende Februar des Folgejahres‘ (§ 19 Abs 1 WWPG), und 2028 ist ein Schaltjahr. -/
 theorem frage_statistik : statistikEnde 2027 = ⟨2028, 2, 29⟩ := by decide +kernel
 
 open WrWWPG.Strafen in
@@ -94,13 +94,13 @@ theorem frage_tarif :
 
 open KtnHG.Bewohner in
 /-- **Frage:** Darf eine Mitarbeiterin eines gemeinnützigen Kärntner Heims ein größeres Geldgeschenk ohne Notariatsakt annehmen?
-    **Antwort:** Nein. Die Ausnahme für gemeinnützige Träger gilt nach § 6 Abs 2 lit j K-HG für die Verpflichtung des Trägers; für die Beschäftigten gilt sie unabhängig von der Art des Trägers. **Annahme:** Der Wert ist nicht gering. -/
-theorem frage_mitarbeiterin : beschaeftigteDarfAnnehmen .nein false = .nein := by decide
+    **Antwort:** Nein. Die Verträge des Trägers mit den Beschäftigten müssen sie an das Verbot binden, unabhängig von der Art des Trägers (§ 6 Abs 2 lit j Z 2 K-HG). **Annahme:** Der Vertrag enthält die vorgeschriebene Verpflichtung, und der Wert ist nicht gering. -/
+theorem frage_mitarbeiterin : beschaeftigteDarfAnnehmen ⟨2026, 3, 1⟩ .nein false = some .nein := by decide +kernel
 
 open KtnHG.Strafen in
 /-- **Frage:** Kann man in Kärnten für das Führen eines Heims ohne Bewilligung ins Gefängnis kommen, wenn man die Strafe nicht zahlt?
-    **Antwort:** Nein, § 20 Abs 3 K-HG verbietet Ersatzfreiheitsstrafen. Die Geldstrafe liegt beim ersten Mal zwischen 3.000 und 30.000 Euro. **Annahme:** Es geht um die Verwaltungsstrafe nach dem K-HG, nicht um eine gerichtlich strafbare Tat. -/
+    **Antwort:** Nein, § 20 Abs 3 K-HG verbietet Ersatzfreiheitsstrafen. Die Geldstrafe liegt beim ersten Mal zwischen 3.000 und 30.000 Euro (für Einrichtungen nach § 16 Abs 2a zwischen 1.500 und 15.000). **Annahme:** Es geht um die Verwaltungsstrafe nach dem K-HG, nicht um eine gerichtlich strafbare Tat. -/
 theorem frage_haft :
-    ersatzfreiheitsstrafeTage .a = 0 ∧ rahmenEuro .a false = (3000, 30000) := by decide
+    ersatzfreiheitsstrafeErlaubt 42 = false ∧ rahmenEuro .a false = (3000, 30000) := by decide
 
 end AustrianLawLean.Fragen.HeimeVertiefung

@@ -27,7 +27,7 @@ Annahmen (Lesarten):
 
 ## Geltungsbeginn
 
-§ 6 in der heutigen Fassung gilt seit 1. Oktober 2017, § 8 seit dem 1. Februar 1996. Die Funktionen zu § 6 antworten vor dem
+§ 6 in der heutigen Fassung gilt seit 1. Oktober 2017, § 8 seit dem 1. Februar 1996. Die Funktionen zu § 6 mit Datum antworten vor dem
 1. Oktober 2017 nicht; die frühere Fassung zum 1. Jänner 2015 verwies auf eine ältere Fassung des KSchG und ist nicht geprüft.
 
 ## Rechtsprechung
@@ -38,7 +38,8 @@ Treffer.
 ## Befunde
 
 * **Vier Wochen vorher (`tarif_vier_wochen`).**
-* **Gemeinnützige Träger und Teilzeiteinrichtungen dürfen annehmen, ihre Beschäftigten nicht (`beschaeftigte_nie_frei`).**
+* **Gemeinnützige Träger und Teilzeiteinrichtungen (`beschaeftigte_nie_frei`):** Für sie verlangt lit j Z 1 keine Vertragsklausel
+  (ob sie annehmen dürfen, ist offen); die Beschäftigten sind nach Z 2 zu binden.
 * **Sieben oder zehn Jahre (`dokumentation_sieben_oder_zehn`).**
 
 ## Nicht modelliert
@@ -76,38 +77,48 @@ theorem tarif_vier_wochen :
 
 /-! ## Kopie des Kündigungsschreibens (§ 6 Abs 2 lit b) -/
 
-/-- § 6 Abs 2 lit b (Annahme 3): Ist die Kopie am `tag` mindestens noch aufzubewahren? -/
-def kopieAufzubewahren (schreiben tag : Datum) : Bool := Datum.le tag (schreiben.plusJahre 2)
+/-- § 6 Abs 2 lit b (Annahme 3): Ist die Kopie am `tag` mindestens noch aufzubewahren? `none` für Schreiben vor dem
+    1. Oktober 2017. -/
+def kopieAufzubewahren (schreiben tag : Datum) : Option Bool :=
+  if Datum.lt schreiben giltAb then none else some (Datum.le tag (schreiben.plusJahre 2))
 
-example : kopieAufzubewahren ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ = true ∧ kopieAufzubewahren ⟨2026, 3, 1⟩ ⟨2028, 3, 2⟩ = false := by
+example : kopieAufzubewahren ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ = some true ∧ kopieAufzubewahren ⟨2026, 3, 1⟩ ⟨2028, 3, 2⟩ = some false ∧
+    kopieAufzubewahren ⟨2017, 9, 30⟩ ⟨2018, 1, 1⟩ = none := by
   decide +kernel
 
 /-! ## Vermögensvorteile (§ 6 Abs 2 lit j) -/
 
-/-- § 6 Abs 2 lit j Z 1: Ist der Träger an das Verbot gebunden? Nein, wenn die Einrichtung nur während eines Teiles des Tages
-    betreut (`teilzeit`) oder der Träger gemeinnützig ist (`gemeinnuetzig`, Wertung). -/
+/-- § 6 Abs 2 lit j Z 1: Muss der Vertrag den Träger zum Verbot verpflichten? Nein, wenn die Einrichtung nur während eines Teiles
+    des Tages betreut (`teilzeit`) oder der Träger gemeinnützig ist (`gemeinnuetzig`, Wertung). -/
 def traegerGebunden (teilzeit : Bool) (gemeinnuetzig : Wertung) : Wertung :=
   Wertung.nicht (oder (ofBool teilzeit) gemeinnuetzig)
 
-/-- Darf angenommen werden? `gebunden`: die Verpflichtung trifft die Person; ausgenommen sind geringer Wert (Wertung) und Notariatsakt
-    (Tatsache). -/
-def annehmenZulaessig (gebunden gering : Wertung) (notariatsakt : Bool) : Wertung :=
-  oder (Wertung.nicht gebunden) (oder gering (ofBool notariatsakt))
+/-- Darf nach dem vorgeschriebenen Vertragsinhalt angenommen werden? Bei geringem Wert (Wertung) oder Notariatsakt (Tatsache)
+    ja; sonst nein, wenn die Person gebunden ist, und offen, wenn lit j sie nicht bindet (lit j erlaubt nichts; KSchG und
+    andere Gesetze sind nicht geprüft). -/
+def annehmenNachVertrag (gebunden gering : Wertung) (notariatsakt : Bool) : Wertung :=
+  if oder gering (ofBool notariatsakt) = .ja then .ja
+  else if gebunden = .ja then oder gering (ofBool notariatsakt) else .offen
 
-/-- § 6 Abs 2 lit j Z 1: Darf der Träger annehmen? -/
-def traegerDarfAnnehmen (teilzeit : Bool) (gemeinnuetzig gering : Wertung) (notariatsakt : Bool) : Wertung :=
-  annehmenZulaessig (traegerGebunden teilzeit gemeinnuetzig) gering notariatsakt
+/-- § 6 Abs 2 lit j Z 1: Der Träger; `none` vor dem 1. Oktober 2017. -/
+def traegerDarfAnnehmen (stichtag : Datum) (teilzeit : Bool) (gemeinnuetzig gering : Wertung) (notariatsakt : Bool) :
+    Option Wertung :=
+  if Datum.lt stichtag giltAb then none
+  else some (annehmenNachVertrag (traegerGebunden teilzeit gemeinnuetzig) gering notariatsakt)
 
-/-- § 6 Abs 2 lit j Z 2: Dürfen Bedienstete und sonst Tätige annehmen? Ihre Bindung hängt nicht an der Art des Trägers. -/
-def beschaeftigteDarfAnnehmen (gering : Wertung) (notariatsakt : Bool) : Wertung :=
-  annehmenZulaessig .ja gering notariatsakt
+/-- § 6 Abs 2 lit j Z 2: Bedienstete und sonst Tätige, unabhängig von der Art des Trägers; vorausgesetzt, ihr Vertrag enthält die
+    Verpflichtung. `none` vor dem 1. Oktober 2017. -/
+def beschaeftigteDarfAnnehmen (stichtag : Datum) (gering : Wertung) (notariatsakt : Bool) : Option Wertung :=
+  if Datum.lt stichtag giltAb then none else some (annehmenNachVertrag .ja gering notariatsakt)
 
-/-- **Beschäftigte sind nie durch die Art des Trägers frei:** Ohne geringen Wert und Notariatsakt dürfen sie nie annehmen, auch nicht,
-    wo der gemeinnützige Träger selbst darf. -/
+/-- **Beschäftigte sind nie durch die Art des Trägers frei:** Ohne geringen Wert und Notariatsakt dürfen sie nicht annehmen; beim
+    gemeinnützigen Träger selbst verlangt lit j nichts, und die Frage bleibt offen. -/
 theorem beschaeftigte_nie_frei :
-    beschaeftigteDarfAnnehmen .nein false = .nein ∧ traegerDarfAnnehmen false .ja .nein false = .ja ∧
-      traegerDarfAnnehmen true .nein .nein false = .ja ∧ traegerDarfAnnehmen false .nein .nein false = .nein ∧
-      beschaeftigteDarfAnnehmen .nein true = .ja ∧ beschaeftigteDarfAnnehmen .ja false = .ja := by decide
+    annehmenNachVertrag .ja .nein false = .nein ∧ annehmenNachVertrag (traegerGebunden false .ja) .nein false = .offen ∧
+      annehmenNachVertrag (traegerGebunden true .nein) .nein false = .offen ∧
+      annehmenNachVertrag (traegerGebunden false .nein) .nein false = .nein ∧
+      annehmenNachVertrag .ja .nein true = .ja ∧ annehmenNachVertrag .ja .ja false = .ja ∧
+      annehmenNachVertrag .ja .offen false = .offen := by decide
 
 /-! ## Aufbewahrung der Betreuungsdokumentation (§ 8 Abs 2) -/
 
