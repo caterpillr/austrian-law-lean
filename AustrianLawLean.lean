@@ -2286,7 +2286,10 @@ import AustrianLawLean.GenG.Aufsichtsrat
 import AustrianLawLean.GenG.Errichtung
 import AustrianLawLean.GenG.Generalversammlung
 import AustrianLawLean.GenG.Genossenschaft
+import AustrianLawLean.GenG.Nachschuss
 import AustrianLawLean.GenG.Rechnungswesen
+import AustrianLawLean.GenG.Strafen
+import AustrianLawLean.GenG.VereinWirdGenossenschaft
 import AustrianLawLean.GenG.Vorstand
 import AustrianLawLean.GewO.Adressverlag151
 import AustrianLawLean.GewO.Altanlagen376

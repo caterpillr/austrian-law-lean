@@ -67,8 +67,8 @@ Ohne Datum rechnen `firmenzusatzZulaessig`, `beteiligungErlaubt`, `geschaeftMitN
 * @nicht-modelliert p1/abs3: Auch die Zwecke der Europäischen Genossenschaft sind erlaubt; die Verordnung 2003/1435/EG ist nicht gelesen.
 * @nicht-modelliert p11/t1/satz1: Zwischen den Mitgliedern gilt zuerst der Vertrag; keine Bedingung.
 * @nicht-modelliert p12/abs2: Der Gerichtsstand ist am Sitz (siehe `JN.Firmenbuchgericht`).
-* @nicht-modelliert p94n/t1/satz3: Aufhebung der §§ 53 bis 60 (Paket 3).
-* @nicht-modelliert p94n/t1/satz4: Aufhebung der §§ 53 bis 60 und des § 86a (Paket 3).
+* @nicht-modelliert p94n/t1/satz3: Aufhebung der §§ 53 bis 60.
+* @nicht-modelliert p94n/t1/satz4: Aufhebung der §§ 53 bis 60 und des § 86a (siehe `GenG.Nachschuss`).
 * @nicht-modelliert p77/abs3: Jede Kündigung kommt sofort ins Register; was dort steht, zeigt `Registerangabe`.
 * Die Zustimmung des Revisionsverbands, wenn der Vertrag künftig Beteiligungen erlauben soll (OGH RS0059230), und die Pflicht, einem Verband anzugehören (GenRevG).
 * § 9 nennt noch das Handelsgericht. Welches Gericht das Firmenbuch führt, steht in der JN.

@@ -47,8 +47,23 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15 bis 23 (Justiz, VwGH). 5 Ob 49
 
 ## Spannungen
 
-* **Beschränkung gegen Dritte:** Nach § 19 Satz 2 hat sie „keine rechtliche Wirkung“, ohne Ausnahme. Die Rechtsprechung lässt sie wirken, wenn der andere davon wusste oder es sich aufdrängen musste (6 Ob 107/25s). Das Modell folgt der Rechtsprechung (`internGrenzeWirkt`).
-* **Alleinvertretung durch Ermächtigung:** Nach § 17 Abs 2 kann der Vorstand ein Mitglied nur zu „bestimmter Geschäfte oder bestimmter Arten von Geschäften“ ermächtigen. RS0019398 geht weiter und lässt eine Vollmacht zur Alleinvertretung zu; für die Prokura verneint der OGH das. Das Modell antwortet bei einer allgemeinen Vollmacht mit `offen`.
+### Beschränkung der Vertretung gegenüber Dritten
+**Art:** Einschränkung
+
+**Wortlaut:** Nach § 19 Satz 2 GenG hat eine Beschränkung gegen Dritte „keine rechtliche Wirkung“, ohne Ausnahme (`NOR12019879`).
+
+**Rechtsprechung:** OGH 6 Ob 107/25s, 12. August 2026, Rn 59: Die Genossenschaft kann Dritten, »die wissen, dass das Handeln ihres Vertreters nicht vom Willen der juristischen Person gedeckt ist, deren mangelnde Schutzwürdigkeit entgegen halten«. Das gilt auch, wenn sich die Überschreitung aufdrängen musste. Der OGH sagt es dort nur nebenbei.
+
+**Modell:** `internGrenzeWirkt` folgt der Rechtsprechung. Den Unterschied zeigt `geng_interne_grenze`.
+
+### Alleinvertretung durch Ermächtigung
+**Art:** Höchstgericht
+
+**Wortlaut:** Nach § 17 Abs 2 GenG kann der Vorstand ein Mitglied nur zu „bestimmter Geschäfte oder bestimmter Arten von Geschäften“ ermächtigen (`NOR12019877`).
+
+**Rechtsprechung:** OGH RS0019398 (6 Ob 517/84), 8. März 1984: Können sie gemeinsam einen Dritten zur Einzelvertretung bevollmächtigen, »müssen sie erst recht einen aus ihrer Mitte durch Ergänzung seiner Vertretungsmacht zur Alleinvertretung befähigen können«. Für die Prokura verneint der OGH das (6 Ob 43/09f, 16. April 2009).
+
+**Modell:** Bei einer allgemeinen Vollmacht ist das Ergebnis `offen` (`geng_ermaechtigung`).
 
 ## Auslegung
 
@@ -75,7 +90,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15 bis 23 (Justiz, VwGH). 5 Ob 49
 * @nicht-modelliert p24/abs3: Freiwilliger Aufsichtsrat (`GenG.Aufsichtsrat`).
 * @nicht-modelliert p24e/abs1, p24e/abs3, p24e/abs4, p24e/abs5, p24e/abs6: Aufgaben und Haftung des Aufsichtsrats (`GenG.Aufsichtsrat`).
 * Bei der Haftung nach § 23: wann der Anspruch verjährt und wer das Verschulden beweisen muss.
-* Die Unvereinbarkeit von Vorstand und Aufsichtsrat (`GenG.Aufsichtsrat`) und die Haftung gegenüber Gläubigern (§ 84, Paket 3).
+* Die Unvereinbarkeit von Vorstand und Aufsichtsrat (`GenG.Aufsichtsrat`) und die Haftung gegenüber Gläubigern, wenn ein Insolvenzantrag zu spät kommt (Insolvenzordnung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
