@@ -4739,7 +4739,11 @@ import AustrianLawLean.ZDG.Freiwilligendienst
 import AustrianLawLean.ZDG.Strafen
 import AustrianLawLean.ZDG.Zivildiensterklaerung
 import AustrianLawLean.ZDG.Zuweisung
+import AustrianLawLean.ZivMediatG.Antrag
+import AustrianLawLean.ZivMediatG.Ausbildung
+import AustrianLawLean.ZivMediatG.Ausbildungseinrichtung
 import AustrianLawLean.ZivMediatG.Eintragung
+import AustrianLawLean.ZivMediatG.Gremien
 import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten
 import AustrianLawLean.ZPO.Akten218
