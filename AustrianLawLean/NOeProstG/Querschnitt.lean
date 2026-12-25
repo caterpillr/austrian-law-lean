@@ -40,7 +40,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * Abgefragt: `ris.py judikatur` mit den Suchworten „Prostitution“ (VfGH, VwGH, LVwG) und „Bordellbewilligung“
   (VwGH, LVwG). Die Ergebnisse zu Niederösterreich betreffen Gewerbe- und Güterbeförderungsrecht; kein
-  Rechtssatz zu § 3, § 4 oder § 6 NÖ ProstG.
+  Rechtssatz zu § 3, § 4 oder § 6 NÖ ProstG zu den hier modellierten Fragen. Rechtssätze zu früheren Fassungen nennt
+  `NOeProstG.Verfahren`.
 
 ## Befunde
 

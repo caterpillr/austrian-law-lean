@@ -53,6 +53,9 @@ Zum Fall, dass mehr als die Hälfte befangen ist, VwGH 8. September 2014, 2013/0
 **Wortlaut:** § 29 Abs 7 TGO: „wegen der Befangenheit der Mehrheit seiner Mitglieder“ (`LTI40042517`)
 
 **Rechtsprechung:** VwGH 21. Mai 2015, Ra 2014/06/0024 (ECLI:AT:VWGH:2015:RA2014060024.L03): »Auf Grund der Befangenheit von zwei der vier Mitglieder des Gemeindevorstandes war dieser im vorliegenden Fall gemäß § 48 Abs. 6 Tir GdO 2001 nicht beschlussfähig«
+In der seit 14. November 2026 geltenden Fassung des § 48 (`LTI40056175`) steht die Beschlussfähigkeit in Abs 7 Satz 1: „wenn mehr
+als die Hälfte der Mitglieder anwesend ist“ (Abs 6 regelt dort die Videokonferenz). Die Schwelle, auf die sich das Erkenntnis
+stützt, gilt damit weiter; die frühere Fassung wurde nicht eigens verglichen.
 
 **Modell:** `vorstandUnfaehigWortlaut` folgt dem Wortlaut (Mehrheit befangen), `vorstandUnfaehig` dem Verwaltungsgerichtshof (nicht
 mehr als die Hälfte stimmberechtigt anwesend); `vorstand_hälfte_befangen` zeigt den Unterschied.
@@ -193,7 +196,8 @@ def niederschriftRechtzeitig (sitzung erstellt : Datum) : Option Wertung :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- Zwei von vier Vorstandsmitgliedern befangen: nach dem Wortlaut nicht beschlussunfähig, nach dem VwGH schon. -/
+/-- Zwei von vier Vorstandsmitgliedern befangen: nach dem Wortlaut nicht beschlussunfähig, nach dem VwGH schon.
+Ausgewiesen an festen Werten. -/
 theorem vorstand_hälfte_befangen :
     vorstandUnfaehigWortlaut 2 4 ⟨2027, 3, 16⟩ = some .nein ∧ vorstandUnfaehig 2 4 ⟨2027, 3, 16⟩ = some .ja ∧
     vorstandUnfaehigWortlaut 3 4 ⟨2027, 3, 16⟩ = some .ja ∧ vorstandUnfaehig 1 4 ⟨2027, 3, 16⟩ = some .nein := by

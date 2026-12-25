@@ -133,8 +133,9 @@ Weitere Entscheidungen zu Ersatzpflanzung, Abgabe und Verfahren: `WrBaumSchG.Ers
 * **Frühere Fassungen:** `ersatz`, `nachAbs2a` und `ersatzStand` rechnen nach der Fassung ab 15. 1. 2024 (Abs 2a und die zehn
   Jahre gab es davor nicht: `Ersatz.standAm`, `Ersatz.ersatzbaumUmfang`). `einheitssatz` kennt keine Valorisierung nach 2027
   (`Abgabe.satzAm` gibt ab 2028 `none`).
-* Die Kundmachung der Valorisierung und die Rückwirkung nach Abs 3c (bis zu vier Monate nach dem Inkrafttreten).
-* Die Fristverschiebung bei Samstag, Sonntag und Feiertag.
+* Kundmachung und Rückwirkung der Valorisierung nach Abs 3c stehen in `WrBaumSchG.Abgabe.kundmachungWirkung`.
+* Die Fristverschiebung bei Samstag, Sonntag und Feiertag in den Funktionen dieses Moduls (`erstattungRechtzeitig` vergleicht
+  nur Jahre, siehe `WrBaumSchG.Abgabe.erstattung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

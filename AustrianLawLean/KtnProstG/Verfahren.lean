@@ -53,14 +53,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Nur der Wegfall persönlicher Voraussetzungen führt zum Widerruf** (lit e); bei lit b bis d bleibt die Bewilligung, der Betrieb
-  darf trotzdem nicht laufen (`widerruf_nur_lit_e`).
+* **Nur der Wegfall persönlicher Voraussetzungen führt zum Widerruf** (lit e); bei den anderen Gründen wird nicht widerrufen (ausgewiesen).
 * **Ein Jahr ist die Obergrenze des Prüfabstands, nicht der Prüfabstand.**
 * **Die Frist für das Ansuchen der Altbordelle von 1990 fiel auf ein Wochenende** (`altbordell_grenze`).
 
 ## Nicht modelliert
 
-* § 10 Abs 1 Satz 4 und 5 (Verständigung; Aufhebung, wenn der Grund weggefallen ist) und § 10 Abs 2 (Zustellfiktion).
+* § 10 Abs 1 Satz 3 bis 5 (kein Betrieb trotz Bewilligung bei lit b bis d; Verständigung; Aufhebung, wenn der Grund weggefallen
+  ist) und die Zustellfiktion des § 10 Abs 2 (die Zweiwochenfrist: `KtnProstG.bescheidInFrist`).
+* § 17 Abs 2 Satz 2 und 3, Abs 3 (kein Weiterbetrieb ohne Bewilligung nach diesem Gesetz) und Abs 5.
 * § 11 Satz 1 und 2 (ob eine Änderung bewilligungspflichtig ist: Tatfrage ohne eigene Rechnung).
 * Art II der Novelle LGBl. Nr. 10/2005 (Antrag für die verantwortliche Person) und Art II Abs 3 der Novelle LGBl. Nr. 105/2012
   (anhängige Verfahren). Die frühere Fassung des § 7 lit b, auf die Art II Abs 2 lit a verweist, ist nicht gelesen.
@@ -68,13 +69,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 11, 17 K-PRG | `widerruf_nur_lit_e`, `altbordell_grenze`, `aenderung_ohne_pruefung`
+-- Modultabelle: §§ 10, 11, 17 K-PRG | `altbordell_grenze`, `aenderung_ohne_pruefung`
 
 namespace AustrianLawLean.KtnProstG.Verfahren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.LandesProstitution.Gemeinsam (zeitfolge)
+open AustrianLawLean.LandesProstitution.Gemeinsam (zeitfolge bisFristende)
 
 /-- §§ 10 und 11 gelten in der heutigen Fassung seit 1. Jänner 2014. -/
 def ab2014 (t : Datum) : Bool := zeitfolge ⟨2014, 1, 1⟩ t
@@ -120,39 +121,50 @@ def alleAusserLitE : Schliessungslage :=
   { ohneBewilligung := true, abweichend := true, gegenParagraph8 := true, zutrittVerweigert := true,
     persoenlichWeggefallen := false }
 
+/-- Ausgewiesen (folgt aus der Definition). -/
 theorem widerruf_nur_lit_e :
     widerrufen ⟨2026, 1, 1⟩ { beispielLage with persoenlichWeggefallen := true } = some true ∧
     widerrufen ⟨2026, 1, 1⟩ alleAusserLitE = some false := by decide
 
 /-- § 10 Abs 1 letzter Satz: Überprüfung der persönlichen Voraussetzungen in Abständen von höchstens einem Jahr, beginnend mit der
-Rechtskraft. `some true`: seit mehr als einem Jahr nicht geprüft. `none`: unmögliche Zeitfolge oder Stichtag vor dem 1. Jänner
-2014. -/
-def pruefungUeberfaellig (rechtskraft : Datum) (letzte : Option Datum) (heute : Datum) : Option Bool :=
+Rechtskraft. `ja`: überfällig. Ob das Ende auf einem freien Tag verschoben wird, ist offen (am Ende hängt eine Handlung der
+Behörde). `none`: unmögliche Zeitfolge oder Stichtag vor dem 1. Jänner 2014. -/
+def pruefungUeberfaellig (rechtskraft : Datum) (letzte : Option Datum) (heute : Datum) : Option Wertung :=
   let von := letzte.getD rechtskraft
   if ab2014 heute && zeitfolge rechtskraft von && zeitfolge von heute then
-    some (Datum.lt (Datum.plusJahre von 1) heute)
+    some (Wertung.nicht (bisFristende (Datum.plusJahre von 1) heute))
   else none
 
-example : pruefungUeberfaellig ⟨2025, 5, 6⟩ none ⟨2026, 5, 6⟩ = some false := by decide +kernel
-example : pruefungUeberfaellig ⟨2025, 5, 6⟩ none ⟨2026, 5, 7⟩ = some true := by decide +kernel
-example : pruefungUeberfaellig ⟨2020, 5, 6⟩ (some ⟨2026, 1, 5⟩) ⟨2026, 5, 7⟩ = some false := by decide +kernel
+example : pruefungUeberfaellig ⟨2025, 5, 6⟩ none ⟨2026, 5, 6⟩ = some .nein := by decide +kernel
+example : pruefungUeberfaellig ⟨2025, 5, 6⟩ none ⟨2026, 5, 7⟩ = some .ja := by decide +kernel
+/- Ende am Samstag, 9. Mai 2026: am Montag, 11. Mai, offen. -/
+example : pruefungUeberfaellig ⟨2025, 5, 9⟩ none ⟨2026, 5, 11⟩ = some .offen := by decide +kernel
+example : pruefungUeberfaellig ⟨2020, 5, 6⟩ (some ⟨2026, 1, 5⟩) ⟨2026, 5, 7⟩ = some .nein := by decide +kernel
 
-/-- § 11 Satz 3: Ist § 7 lit b bei der Änderungsbewilligung zu prüfen? Nicht, wenn die Voraussetzung bei der erstmaligen
-Erteilung vorlag und die Änderung keine Anhebung der Höchstzahl der Personen bezweckt. Für Bewilligungen, die beim Inkrafttreten
-der Novelle LGBl. Nr. 105/2012 rechtskräftig waren, gilt nach Art II Abs 2 lit a dabei § 7 lit b in der früheren Fassung (deren
-Text ist nicht modelliert). -/
-def pruefungLitB (stichtag : Datum) (lagBeiErsterteilungVor anhebungHoechstzahl : Bool) : Option Bool :=
-  if ab2014 stichtag then some (anhebungHoechstzahl || !lagBeiErsterteilungVor) else none
+/-- § 11 Satz 3: Ist § 7 lit b bei der Änderungsbewilligung zu prüfen? Nicht, wenn die Voraussetzungen der lit b und h bei der
+erstmaligen Erteilung vorlagen und die Änderung keine Anhebung der Höchstzahl der Personen bezweckt. Lag nur die der lit b vor, ist
+offen, ob die Ausnahme beide zusammen verlangt (Lesart des „und“). Für Bewilligungen, die beim Inkrafttreten der Novelle LGBl.
+Nr. 105/2012 rechtskräftig waren, gilt nach Art II Abs 2 lit a dabei § 7 lit b in der früheren Fassung (deren Text ist nicht
+modelliert). -/
+def pruefungLitB (stichtag : Datum) (lagLitB lagLitH anhebungHoechstzahl : Bool) : Option Wertung :=
+  if ab2014 stichtag then
+    some (if anhebungHoechstzahl || !lagLitB then .ja else if lagLitH then .nein else .offen)
+  else none
 
 /-- § 11 Satz 3 mit Art II Abs 2 lit b LGBl. Nr. 105/2012: Ist § 7 lit h zu prüfen? Bei einer Altbewilligung (beim Inkrafttreten
 der Novelle rechtskräftig) nur, wenn die Änderung eine Anhebung der Höchstzahl bezweckt; sonst wie bei lit b. -/
-def pruefungLitH (stichtag : Datum) (altbewilligung lagBeiErsterteilungVor anhebungHoechstzahl : Bool) : Option Bool :=
-  if ab2014 stichtag then some (anhebungHoechstzahl || (!altbewilligung && !lagBeiErsterteilungVor)) else none
+def pruefungLitH (stichtag : Datum) (altbewilligung lagLitB lagLitH anhebungHoechstzahl : Bool) : Option Wertung :=
+  if ab2014 stichtag then
+    some (if anhebungHoechstzahl then .ja else if altbewilligung then .nein
+      else if !lagLitH then .ja else if lagLitB then .nein else .offen)
+  else none
 
 theorem aenderung_ohne_pruefung :
-    pruefungLitB ⟨2026, 1, 1⟩ true false = some false ∧ pruefungLitB ⟨2026, 1, 1⟩ false false = some true ∧
-    pruefungLitH ⟨2026, 1, 1⟩ false false false = some true ∧ pruefungLitH ⟨2026, 1, 1⟩ true false false = some false ∧
-    pruefungLitH ⟨2026, 1, 1⟩ true false true = some true := by decide
+    pruefungLitB ⟨2026, 1, 1⟩ true true false = some .nein ∧ pruefungLitB ⟨2026, 1, 1⟩ false true false = some .ja ∧
+    pruefungLitB ⟨2026, 1, 1⟩ true false false = some .offen ∧
+    pruefungLitH ⟨2026, 1, 1⟩ false false false false = some .ja ∧ pruefungLitH ⟨2026, 1, 1⟩ false false true false = some .offen ∧
+    pruefungLitH ⟨2026, 1, 1⟩ true false false false = some .nein ∧
+    pruefungLitH ⟨2026, 1, 1⟩ true false false true = some .ja := by decide
 
 /-- § 17 Abs 2: Ein beim Inkrafttreten bewilligtes Bordell gilt drei Jahre als nach diesem Gesetz bewilligt. Je nach Zählweise
 endet der Zeitraum am 31. Oktober oder am 1. November 1993 (Lesart): dort bleibt das Ergebnis `offen`. `none`: Stichtag vor

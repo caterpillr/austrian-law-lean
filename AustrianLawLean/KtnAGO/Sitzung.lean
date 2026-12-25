@@ -57,9 +57,10 @@ Abfrage „AGO Krnt 1998 §40“ (VwGH, 25. Dezember 2026): 0 Rechtssätze. Zu d
 ## Nicht modelliert
 
 * § 35 Abs 2 bis 5c im Übrigen (Zustellung, Vorsitz, Vorberatung, Berichterstattung); der Vorlauf steht in `KtnAGO/Gemeinderat.lean`.
-* § 40 Abs 4 (Entscheidung im Zweifelsfall) und Abs 5 (Auskunft); § 41 (Anträge).
-* § 42 Abs 1 und 3 (Bezeichnung, Zuweisung nach Ablehnung).
-* § 40 Abs 5 (Verlassen des Sitzungssaals) und die Sollfrist von zwei Wochen in § 45 Abs 4 („nach Möglichkeit“).
+* § 35 Abs 1 letzter Satz (vorgeschlagene Tagesordnungspunkte jedenfalls aufnehmen).
+* § 40 Abs 4 (Entscheidung im Zweifelsfall) und Abs 5 (Verlassen des Sitzungssaals, Auskunft); § 41 (Anträge).
+* § 42 Abs 1 (Bezeichnung).
+* Die Sollfrist von zwei Wochen in § 45 Abs 4 („nach Möglichkeit“).
 * § 45 Abs 1 bis 3 und 6 (Führung, Inhalt, Einsicht).
 -/
 
@@ -179,13 +180,14 @@ def richtigstellungRechtzeitig (verlangen folgeSitzung : Datum) : Option Bool :=
 /-! ## Sätze und Beispiele -/
 
 /-- Ein finanziell belastender Antrag wird nie sofort behandelt, auch nicht bei Einstimmigkeit. -/
-theorem finanzantrag_nie_dringlich (n : Nat) (stichtag : Datum) (h : Datum.le beginn42 stichtag = true) :
-    dringlichkeit .finanzielleBelastung true n n stichtag = some .zurVorberatung := by
+theorem finanzantrag_nie_dringlich (beschlussfaehig : Bool) (dafuer anwesend : Nat) (stichtag : Datum)
+    (h : Datum.le beginn42 stichtag = true) :
+    dringlichkeit .finanzielleBelastung beschlussfaehig dafuer anwesend stichtag = some .zurVorberatung := by
   simp [dringlichkeit, seit, h]
 
 /-- Anwendung: alle 23 Anwesenden am 16. März 2027. -/
 example : dringlichkeit .finanzielleBelastung true 23 23 ⟨2027, 3, 16⟩ = some .zurVorberatung :=
-  finanzantrag_nie_dringlich 23 _ (by decide)
+  finanzantrag_nie_dringlich true 23 23 _ (by decide)
 
 /-- Zwei Drittel: 16 von 23 ja, 15 nein; ohne Beschlussfähigkeit offen. -/
 example : dringlichkeit .sonstiger true 16 23 ⟨2027, 3, 16⟩ = some .sofortBehandelt ∧

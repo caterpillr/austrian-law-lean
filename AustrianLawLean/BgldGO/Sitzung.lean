@@ -43,15 +43,19 @@ ist deshalb im Modell die Tatsache `aufDerTagesordnung`. Abfrage „GdO Bgld 200
 
 ## Befunde
 
-* Seit dem 12. Dezember 2025 darf nach früher Einberufung die Sitzung bis zum 16. Tag liegen; davor höchstens acht Tage nach der
-  Einberufung (`neue_frist_weiter`). Der Vorlauf nach § 36 Abs 3 (am achten Tag vor der Sitzung) gilt in beiden Fassungen.
+* Seit dem 12. Dezember 2025 darf nach früher Einberufung die Sitzung bis zum 16. Tag liegen; davor sicher nur bis acht Tage nach der
+  Einberufung (`neue_frist_weiter`; wo die beiden Lesarten der alten Fassung auseinandergehen, ist die Antwort `offen`). Der Vorlauf nach § 36 Abs 3 (am achten Tag vor der Sitzung) gilt in beiden Fassungen.
 * Ein nicht angekündigter Gegenstand braucht Einstimmigkeit, anders als in anderen Ländern (`eine_gegenstimme_reicht`).
 
 ## Lesarten
 
 * „einstimmig“: alle anwesenden Mitglieder stimmen zu (Stimmenthaltung gilt nach § 42 Abs 1 als Ablehnung); eine Zählung ohne
   Anwesende ist `offen`. Die Beschlussfähigkeit (§ 41) wird vorausgesetzt.
-* Alte Fassung des § 36 Abs 2: „weitere acht Tage“ zählen ab der Einberufung (nicht ab dem Ende der ersten Frist).
+* Alte Fassung des § 36 Abs 2: Ob „weitere acht Tage“ ab der Einberufung oder nach Ablauf der ersten acht (zusammen 16 ab
+  Einlangen) zählen, ist offen: bis acht Tage nach der Einberufung `ja`, nach dem 16. Tag `nein`, dazwischen `offen`.
+* Vorlauf nach § 36 Abs 3: wie `BgldGO.Gemeinderat.vorlauf` ohne Verschiebung bei Samstag, Sonntag oder Feiertag, weil der Text
+  keine anordnet. Gegenlesart: dann gälte der vorangehende Werktag, und dazwischen wäre die Antwort offen.
+* Eine Sitzung vor dem Zukommen der Einberufung beurteilt das Modell nicht (`offen`).
 * „je Sitzung“: jede Gemeinderatspartei höchstens einen Punkt je Sitzung.
 * Die Frist in § 36 Abs 2: Tage nach dem Einlangen; „binnen weiterer acht Tage nach Übertragung“ ab dem Tag der Übertragung.
 
@@ -89,15 +93,18 @@ def verlangenGueltig (schriftlich mitTagesordnungspunkt aufsichtsbehoerde : Bool
 
 /-- § 36 Abs 2 Satz 2 mit Abs 3: Einberufung und Sitzung nach dem Einlangen, und die Einberufung kommt spätestens am achten Tag
 vor der Sitzung zu (ein Mangel ist nach § 41 Abs 1 bei rechtzeitigem Erscheinen behoben, `erschienen`). Die alte Fassung:
-Einberufung binnen acht Tagen, Sitzung binnen weiterer acht Tage nach der Einberufung. Die neue: beides binnen 16 Tagen.
+Einberufung binnen acht Tagen, Sitzung binnen weiterer acht Tage (Zählbeginn offen, siehe Lesarten). Die neue: beides binnen 16 Tagen.
 `einberufen` ist der Tag, an dem die Einberufung zukommt. -/
 def fristGewahrt (einlangen einberufen sitzung : Datum) (erschienen : Bool) : Option Wertung :=
   seit beginnAlt einlangen <|
-    Wertung.und (Wertung.ofBool (erschienen || Datum.le (einberufen.plusTage 8) sitzung)) <|
+    Wertung.und (if Datum.lt sitzung einberufen then .offen
+        else Wertung.ofBool (erschienen || Datum.le (einberufen.plusTage 8) sitzung)) <|
       if Datum.le beginnNeu einlangen then
         Wertung.und (binnenTagen einlangen einberufen 16) (binnenTagen einlangen sitzung 16)
       else
-        Wertung.und (binnenTagen einlangen einberufen 8) (binnenTagen einberufen sitzung 8)
+        Wertung.und (binnenTagen einlangen einberufen 8)
+          (if binnenTagen einberufen sitzung 8 = .ja then .ja
+            else if binnenTagen einlangen sitzung 16 = .nein then .nein else .offen)
 
 /-! ## § 38: Tagesordnung -/
 
@@ -144,11 +151,13 @@ def auflegungRechtzeitig (auflegen naechsteSitzung : Datum) : Option Wertung :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- Früh einberufen und am sechzehnten Tag getagt (Montag, 1. März 2027): jetzt gewahrt; nach der alten Fassung lagen zwischen
-Einberufung und Sitzung höchstens acht Tage. -/
+/-- Früh einberufen und am sechzehnten Tag getagt (Montag, 1. März 2027): jetzt gewahrt; nach der alten Fassung offen, ob
+rechtzeitig, und erst nach dem 16. Tag sicher verspätet. Beispiel an festen Daten. -/
 theorem neue_frist_weiter :
     fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 17⟩ false = some .ja ∧
-    fristGewahrt ⟨2025, 3, 3⟩ ⟨2025, 3, 4⟩ ⟨2025, 3, 19⟩ false = some .nein := by decide +kernel
+    fristGewahrt ⟨2025, 3, 3⟩ ⟨2025, 3, 4⟩ ⟨2025, 3, 19⟩ false = some .offen ∧
+    fristGewahrt ⟨2025, 3, 3⟩ ⟨2025, 3, 4⟩ ⟨2025, 3, 21⟩ false = some .nein ∧
+    fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 5⟩ true = some .offen := by decide +kernel
 
 /-- Der Vorlauf bindet: sieben Tage vor der Sitzung zugekommen reicht ohne Erscheinen nicht; am 17. Tag zu spät. -/
 example : fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 17⟩ false = some .nein ∧
@@ -157,7 +166,7 @@ example : fristGewahrt ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 17⟩ fals
     fristGewahrt ⟨2025, 3, 3⟩ ⟨2025, 3, 11⟩ ⟨2025, 3, 19⟩ false = some .ja ∧
     fristGewahrt ⟨2017, 10, 1⟩ ⟨2017, 10, 2⟩ ⟨2017, 10, 12⟩ false = none := by decide +kernel
 
-/-- Eine Gegenstimme reicht. -/
+/-- Eine Gegenstimme reicht. Ausgewiesen an festen Werten. -/
 theorem eine_gegenstimme_reicht :
     behandelbar false 20 21 ⟨2027, 3, 16⟩ = some .nein ∧ behandelbar false 21 21 ⟨2027, 3, 16⟩ = some .ja ∧
     behandelbar true 0 21 ⟨2027, 3, 16⟩ = some .ja ∧ behandelbar false 0 0 ⟨2027, 3, 16⟩ = some .offen := by

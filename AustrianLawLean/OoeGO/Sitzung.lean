@@ -177,7 +177,7 @@ def gemeinderatEntscheidet (istGemeinderat unfaehigDurchBefangenheit : Bool) (st
 
 /-! ## Sätze und Beispiele -/
 
-/-- Von 24 Antragsberechtigten müssen 16 unterschreiben und 16 zustimmen; 15 reichen nie. -/
+/-- Von 24 Antragsberechtigten müssen 16 unterschreiben und 16 zustimmen; 15 reichen nicht (Beispiel an festen Daten). -/
 theorem misstrauen_zwei_drittel :
     antragGueltig true true false 16 24 ⟨2027, 3, 1⟩ = some .ja ∧
     antragGueltig true true false 15 24 ⟨2027, 3, 1⟩ = some .nein ∧

@@ -52,22 +52,22 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Jugendliche werden beim ersten Mal nicht bestraft** (§ 17 Abs 8): Wer 14, aber noch nicht 18 Jahre alt ist und noch kein
-  Verfahren hatte, ist wegen der Übertretungen nach Abs 4, 4a und 5 nicht zu bestrafen; erst wer aus eigenem Verschulden das
-  Beratungsgespräch versäumt, kann bis 200 Euro bestraft werden (`jugendliche_grenze`). Das gilt nicht für das Betreiben eines
+* **Jugendliche ohne früheres Verfahren werden nicht bestraft** (§ 17 Abs 8): Wer 14, aber noch nicht 18 Jahre alt ist und gegen wen
+  die Landespolizeidirektion Wien noch kein Verfahren nach Abs 4, 4a oder 5 eingeleitet hat, ist wegen der Übertretungen nach Abs 4, 4a und 5 nicht zu bestrafen; wer aus eigenem Verschulden das
+  Beratungsgespräch versäumt, ist mit Geldstrafe bis 200 Euro zu bestrafen (`jugendliche_grenze`). Das gilt nicht für das Betreiben eines
   Lokals (Abs 1 bis 2) und nicht für Freier (Abs 3).
 * **Die Sofortschließung ist gebunden, das Absehen im Fahrzeug Ermessen.**
 
 ## Nicht modelliert
 
-* § 14 Abs 1a und 3 (Schlösser, Vollstreckbarkeit, Wechsel der verantwortlichen Person), § 17 Abs 9 bis 12 (Milderung,
+* § 14 Abs 1a und 3 (Schlösser, Vollstreckbarkeit, Wechsel der verantwortlichen Person), § 17 Abs 9 (Milderung) und Abs 10 bis 12 (
   Fortsetzung nach Betretung, Organstrafverfügung, § 33a VStG), der Inhalt der Verdachtsgründe (§ 14 Abs 1) und die Zeit der
   angemessenen Frist für das Beratungsgespräch.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14, 17 Abs 7 bis 9a Wiener Prostitutionsgesetz 2011 | `jugendliche_grenze`, `schliessung_monat_grenze`
+-- Modultabelle: §§ 14, 17 Abs 7, 8 und 9a Wiener Prostitutionsgesetz 2011 | `jugendliche_grenze`, `schliessung_monat_grenze`
 
 namespace AustrianLawLean.WrProstG.Verfahren
 
@@ -132,8 +132,8 @@ inductive Tatgruppe where
   deriving DecidableEq
 
 /-- § 17 Abs 8 Satz 1: War die Person zur Zeit der Beanstandung 14, aber noch nicht 18 Jahre alt, und ist noch kein Verfahren
-wegen Abs 4, 4a oder 5 eingeleitet, ist wegen einer solchen Übertretung keine Strafe zu verhängen. `verfahrenBisher`: bereits
-eingeleitet. Bei `sonstige` greift Abs 8 nicht (`some false`, ohne Altersprüfung). `none` = das Modell trifft keine Aussage (vor
+wegen Abs 4, 4a oder 5 durch die Landespolizeidirektion Wien eingeleitet, ist wegen einer solchen Übertretung keine Strafe zu
+verhängen. `verfahrenBisher`: ein solches Verfahren der Landespolizeidirektion Wien ist bereits eingeleitet. Bei `sonstige` greift Abs 8 nicht (`some false`, ohne Altersprüfung). `none` = das Modell trifft keine Aussage (vor
 dem 1. Juni 2023; bei Anbahnung, Werbung oder Ausübung auch unmögliche Zeitfolge oder unter 14 Jahren). -/
 def keineStrafe (geburt beanstandung : Datum) (t : Tatgruppe) (verfahrenBisher : Bool) : Option Bool :=
   if !ab2023 beanstandung then none

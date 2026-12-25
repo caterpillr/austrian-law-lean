@@ -68,19 +68,20 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Drei Strafen in fünf Jahren:** Der Wortlaut sagt nicht, ob die fünf Jahre vom Tag der Prüfung zurück gerechnet werden.
   Liegen drei Strafen innerhalb irgendeines Fünfjahreszeitraums, aber nicht in den letzten fünf Jahren, bleibt das Ergebnis
   `offen` (`drei_strafen_lesarten`).
-* **Entziehung ist nur bei den persönlichen Voraussetzungen zwingend** (§ 8 Abs 2); bei den sachlichen verweist der Satz auf § 11.
+* **Entziehung ist nur bei den persönlichen Voraussetzungen vorgesehen** (§ 8 Abs 2); bei den sachlichen verweist der Satz auf § 11.
+* **Ohne Grund der lit a bis c steht die Verlässlichkeit nicht fest:** Die Aufzählung ist wegen „jedenfalls“ nicht abschließend.
 * **Plakatwerbung von 2010:** Die Frist des § 16b lief über die Weihnachtsfeiertage aus (`plakat_grenze`).
 
 ## Nicht modelliert
 
-* § 6 Z 1 und 2 (Eigenberechtigung, Staatsangehörigkeit), § 9, § 10 Abs 2 bis 5 außer der Meldefrist des Abs 2 Z 3 lit a,
+* § 5 Abs 4 (Überprüfung in Abständen von längstens drei Jahren), § 6 Z 1 und 2 (Eigenberechtigung, Staatsangehörigkeit), § 9, § 10 Abs 2 bis 5 außer der Meldefrist des Abs 2 Z 3 lit a,
   § 11 Abs 3 und 4 (Verständigung, Zwang), § 15 Abs 1 und 2 (siehe `StmkProstG.Querschnitt`), § 16 Abs 1 und 2
   (anhängige Verfahren, alte Genehmigungen nach einer ortspolizeilichen Verordnung) und § 16a.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 8, 10, 11, 15, 16, 16b Stmk. Prostitutionsgesetz | `drei_strafen_lesarten`, `plakat_grenze`, `entziehung_nur_persoenlich`
+-- Modultabelle: §§ 6, 8, 10, 11, 15, 16, 16b Stmk. Prostitutionsgesetz | `drei_strafen_lesarten`, `plakat_grenze`
 
 namespace AustrianLawLean.StmkProstG.Verfahren
 
@@ -149,34 +150,44 @@ example : inFuenfJahren ⟨2026, 3, 2⟩ ⟨2021, 3, 2⟩ = true ∧ inFuenfJahr
   decide +kernel
 
 /-- § 6 Z 3: Verlässlichkeit. `litC`: Sucht- oder psychische Erkrankung oder das Verhalten rechtfertigt die Annahme (Wertung).
-Ein feststehender Fall der lit a oder b schlägt eine offene Wertung. `none` vor dem 21. September 2024. -/
-def verlaesslich (stichtag : Datum) (verurteilungen : List Verurteilung) (strafen : List Datum) (litC : Wertung) :
+Ein feststehender Fall der lit a oder b schlägt eine offene Wertung. Die lit a bis c sind wegen „jedenfalls“ nicht abschließend:
+`sonstVerlaesslich` ist die Wertung, ob die Person auch im Übrigen verlässlich ist. `none` vor dem 21. September 2024. -/
+def verlaesslich (stichtag : Datum) (verurteilungen : List Verurteilung) (strafen : List Datum) (litC sonstVerlaesslich : Wertung) :
     Option Wertung :=
   if ab2024 stichtag then
-    some (Wertung.nicht (Wertung.oder (Wertung.ofBool (verurteilungen.any Verurteilung.schliesstAus))
-      (Wertung.oder (dreiStrafen stichtag strafen) litC)))
+    some (Wertung.und (Wertung.nicht (Wertung.oder (Wertung.ofBool (verurteilungen.any Verurteilung.schliesstAus))
+      (Wertung.oder (dreiStrafen stichtag strafen) litC))) sonstVerlaesslich)
   else none
 
-example : verlaesslich ⟨2026, 1, 1⟩ [] [] .nein = some .ja := by decide
-example : verlaesslich ⟨2026, 1, 1⟩ [] [] .offen = some .offen := by decide
-example : verlaesslich ⟨2026, 1, 1⟩ [{ beispielVerurteilung with freiheitMonate := 6 }] [] .offen = some .nein := by decide
-example : verlaesslich ⟨2024, 9, 20⟩ [] [] .nein = none := by decide
+example : verlaesslich ⟨2026, 1, 1⟩ [] [] .nein .ja = some .ja := by decide
+/- Ohne feststehenden Grund bleibt es offen: die lit a bis c sind nicht abschließend. -/
+example : verlaesslich ⟨2026, 1, 1⟩ [] [] .nein .offen = some .offen := by decide
+example : verlaesslich ⟨2026, 1, 1⟩ [{ beispielVerurteilung with freiheitMonate := 6 }] [] .offen .offen = some .nein := by decide
+example : verlaesslich ⟨2024, 9, 20⟩ [] [] .nein .ja = none := by decide
 
-/-- § 8 Abs 2: Entziehung, wenn eine persönliche Voraussetzung weggefallen ist (`persoenlich`: die Voraussetzungen liegen
-noch vor). Der Wegfall sachlicher Voraussetzungen führt zur Schließung nach § 11, nicht zur Entziehung. `none` vor dem
-21. September 2024 (ältere Fassungen des § 6 nicht gelesen). -/
-def entziehung (stichtag : Datum) (persoenlich : Wertung) : Option Wertung :=
-  if ab2024 stichtag then some (Wertung.nicht persoenlich) else none
+/-- § 8 Abs 2 Satz 1: Entziehung, wenn eine persönliche Voraussetzung weggefallen ist. `beiErteilung`: sie lag bei der Erteilung
+vor; `persoenlich`: sie liegt noch vor. Lag sie nie vor, ist der Wortlaut („weggefallen“) nicht erfüllt; ob dennoch entzogen werden
+kann, bleibt `offen` (Analogie zu VwGH 2006/09/0050, das zu den sachlichen Voraussetzungen erging). Der Wegfall sachlicher
+Voraussetzungen führt nach § 11 zur Schließung, nicht zur Entziehung. `none` vor dem 21. September 2024 (ältere Fassungen des § 6
+nicht gelesen). -/
+def entziehung (stichtag : Datum) (beiErteilung : Bool) (persoenlich : Wertung) : Option Wertung :=
+  if ab2024 stichtag then
+    some (match persoenlich, beiErteilung with
+      | .ja, _ => .nein
+      | p, true => Wertung.nicht p
+      | _, false => .offen)
+  else none
 
-theorem entziehung_nur_persoenlich : entziehung ⟨2026, 1, 1⟩ .nein = some .ja ∧ entziehung ⟨2026, 1, 1⟩ .ja = some .nein ∧
-    entziehung ⟨2026, 1, 1⟩ .offen = some .offen ∧ entziehung ⟨2024, 9, 20⟩ .nein = none := by decide
+/-- Ausgewiesen: die Fälle der Definition. -/
+theorem entziehung_wegfall : entziehung ⟨2026, 1, 1⟩ true .nein = some .ja ∧ entziehung ⟨2026, 1, 1⟩ true .ja = some .nein ∧
+    entziehung ⟨2026, 1, 1⟩ false .nein = some .offen ∧ entziehung ⟨2024, 9, 20⟩ true .nein = none := by decide
 
 /-- § 8 Abs 2 Satz 2 („Wegfall“ sachlicher Voraussetzungen) in der Auslegung des VwGH (2006/09/0050): Weggefallen ist nur,
 was bei der Erteilung vorlag und jetzt fehlt. Eingaben: Lag die Voraussetzung bei der Erteilung vor, liegt sie jetzt vor?
 `some true`: Es ist § 11 sinngemäß anzuwenden. -/
 def sachlicherWegfall (beiErteilung jetzt : Bool) : Bool := beiErteilung && !jetzt
 
-/-- Eine Voraussetzung, die nie bestanden hat (etwa der Blickkontakt zur Schule schon bei der Bewilligung), trägt keine
+/-- Ausgewiesen (folgt aus der Definition): Eine Voraussetzung, die nie bestanden hat (etwa der Blickkontakt zur Schule schon bei der Bewilligung), trägt keine
 Schließung wegen Wegfalls. -/
 theorem nie_bestanden_kein_wegfall (jetzt : Bool) : sachlicherWegfall false jetzt = false := by
   cases jetzt <;> rfl

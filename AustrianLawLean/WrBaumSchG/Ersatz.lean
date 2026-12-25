@@ -65,7 +65,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh` (76 Tr
   2014 und dem 14. 1. 2024 nannte das Gesetz fünf Jahre, die geltende Fassung nennt zehn. Das Übergangsrecht ordnet nichts an.
   War die Pflanzung schon vor dem 15. 1. 2024 fünf Jahre ohne Anzeichen, bleibt sie erfüllt (*Lesart*). Sonst gilt, wo fünf
   und zehn Jahre dasselbe ergeben, dieses Ergebnis, andernfalls `offen`.
-* **Kein Nachweis des Nichtwissens (`dritter_wissen_offen`):** Steht nicht fest, ob der Eigentümer vom Fällen durch einen Dritten
+* **Kein Nachweis des Nichtwissens (`dritter_wissen_offen`, ausgewiesen):** Steht nicht fest, ob der Eigentümer vom Fällen durch einen Dritten
   wusste und es wollte, ist die Vorschreibung `offen`; das Modell vermutet weder das eine noch das andere.
 * **Der Kreis von 300 m ist eine Grenze (`umkreis_grenze`)**, und er ist erst die zweite Stufe (`vorrang_grundflaeche`).
 
@@ -86,7 +86,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh` (76 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 9a, 14 Wiener Baumschutzgesetz | `alte_pflanzung_zwischen_fuenf_und_zehn`, `vorrang_grundflaeche`, `dritter_wissen_offen`
+-- Modultabelle: §§ 6, 7, 9a, 14 Wiener Baumschutzgesetz | `alte_pflanzung_zwischen_fuenf_und_zehn`, `neue_pflanzung_grenze`, `nachtrag_faelle`
 
 namespace AustrianLawLean.WrBaumSchG.Ersatz
 
@@ -159,7 +159,7 @@ def vorrang (stichtag : Datum) (grundflaeche umkreis bezirk : Wertung) : Ort :=
         | .offen => .offen
         | .nein => .keiner
 
-/-- Befund: Kann auf derselben Grundfläche gepflanzt werden, kommt es auf die weiteren Stufen nicht an, auch wenn sie offen sind. -/
+/-- Ausgewiesen (entfaltet die Definition): Kann auf derselben Grundfläche gepflanzt werden, kommt es auf die weiteren Stufen nicht an, auch wenn sie offen sind. -/
 theorem vorrang_grundflaeche (s : Datum) (hs : Datum.lt s belegtAb = false) (u b : Wertung) :
     vorrang s .ja u b = .grundflaeche := by
   simp [vorrang, hs]
@@ -276,11 +276,12 @@ def standMit (jahre : Nat) (pflanzung heute : Datum) (anzeichen : Option Datum) 
   else .laeuft
 
 /-- § 7 Abs 3: Stand am Tag `heute`. Pflanzungen ab dem 15. 1. 2024: zehn Jahre. Pflanzungen von 2014 bis 14. 1. 2024: damals
-    fünf, heute zehn Jahre, ohne Übergangsregel. War die Pflicht vor dem 15. 1. 2024 nach fünf Jahren schon erfüllt, bleibt sie es
+    fünf, heute zehn Jahre, ohne Übergangsregel. Für einen Stichtag vor dem 15. 1. 2024 gelten die fünf Jahre. War die Pflicht vor dem 15. 1. 2024 nach fünf Jahren schon erfüllt, bleibt sie es
     (*Lesart*); sonst gilt, wo beide Zahlen dasselbe ergeben, das, andernfalls `offen`. Vor 2014 `none`. -/
 def standAm (pflanzung heute : Datum) (anzeichen : Option Datum) : Option Stand :=
   if Datum.lt pflanzung belegtAb then none
   else if Datum.lt pflanzung neufassung then
+    if Datum.lt heute neufassung then some (standMit 5 pflanzung heute anzeichen) else
     let alt := standMit 5 pflanzung heute anzeichen
     let neu := standMit 10 pflanzung heute anzeichen
     let schonErfuellt := standMit 5 pflanzung neufassung anzeichen = .erfuellt ∧ Datum.le neufassung heute = true
@@ -296,6 +297,13 @@ theorem alte_pflanzung_zwischen_fuenf_und_zehn :
     standAm ⟨2020, 4, 1⟩ ⟨2025, 4, 2⟩ none = some .offen ∧
     standAm ⟨2020, 4, 1⟩ ⟨2030, 4, 2⟩ none = some .erfuellt ∧
     standAm ⟨2017, 4, 1⟩ ⟨2026, 1, 1⟩ none = some .erfuellt := by
+  decide
+
+/-- Befund: Am Stichtag vor dem 15. 1. 2024 zählen fünf Jahre, auch wenn später ein Schaden auftritt. -/
+theorem stichtag_vor_neufassung :
+    standAm ⟨2015, 4, 1⟩ ⟨2023, 6, 1⟩ none = some .erfuellt ∧
+    standAm ⟨2015, 4, 1⟩ ⟨2023, 6, 1⟩ (some ⟨2022, 1, 1⟩) = some .erfuellt ∧
+    standAm ⟨2020, 4, 1⟩ ⟨2024, 1, 14⟩ none = some .laeuft := by
   decide
 
 /-- Befund: Die Grenze der zehn Jahre bei einer Pflanzung nach neuem Recht: Ein Anzeichen am zehnten Jahrestag zählt, am Tag
@@ -327,7 +335,7 @@ def vorzuschreiben (bewilligungspflichtig mitBewilligung : Bool) (t : Taeter) : 
   | .eigentuemer => .ja
   | .dritter w => w
 
-/-- Befund: Die Vorschreibung trifft den Eigentümer auch für eigenes Handeln; wird die Frage von Wissen und Willen nicht
+/-- Ausgewiesen (entfaltet die Definition): Die Vorschreibung trifft den Eigentümer auch für eigenes Handeln; wird die Frage von Wissen und Willen nicht
     geklärt, bleibt sie `offen`. -/
 theorem dritter_wissen_offen :
     vorzuschreiben true false (.dritter .offen) = .offen ∧ vorzuschreiben true false (.dritter .nein) = .nein ∧
@@ -367,7 +375,8 @@ theorem nachtrag_faelle :
 inductive Pflanzenschutzfolge where
   /-- 1:1 Ersatzpflanzung oder Ausgleichsabgabe; der Magistrat kann von der Ersatzpflanzung Abstand nehmen. -/
   | einsZuEins (baeume : Nat)
-  /-- Vor dem 15. 1. 2024 im Gesetz nicht geregelt. -/
+  /-- Vor dem 15. 1. 2024 gab es § 14 Abs 3 nicht. Für invasive Arten war damals eine Bewilligung nötig; ohne sie galt
+      § 14 Abs 1 (`nachtrag`). -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 

@@ -61,6 +61,7 @@ Abfrage „GdO Slbg 1994 §32“ (VwGH, 25. Dezember 2026): 0 Rechtssätze. Zur 
 * § 30 Abs 2 bis 4 und 6 (gesetzwidrige Sitzung, Übermittlung, verkürzte Frist, Amtsberichte), Abs 5 (Festsetzung der
   Tagesordnung, Fragestunde).
 * § 30 Abs 7: Debatte und Abstimmung selbst; die Zustimmung zur Änderung nach Abs 8 ist eine Eingabe.
+* § 32 Abs 4 (Ersatzmitglieder und neue Sitzung bei Beschlussunfähigkeit wegen Befangenheit).
 * § 32 Abs 3 ist als Wertung `nurGruppeninteresse` geführt; Zuziehung zur Auskunfterteilung (Abs 1) nicht.
 -/
 
@@ -175,7 +176,8 @@ def aufhebbar (anwesend ja befangeneAnwesend befangeneJa : Nat) (vorsitzJa : Boo
 
 /-! ## Sätze und Beispiele -/
 
-/-- Mehraufwand ohne Deckungsvorschlag: keine Abstimmung über die Dringlichkeit; mit Vorschlag schon. -/
+/-- Mehraufwand ohne Deckungsvorschlag: keine Abstimmung über die Dringlichkeit; mit Vorschlag schon.
+Ausgewiesen an festen Werten. -/
 theorem deckung_noetig :
     dringlichAbzustimmen ⟨.sonstiger, true, true, true, false⟩ ⟨2027, 3, 16⟩ = some false ∧
     dringlichAbzustimmen ⟨.sonstiger, true, true, true, true⟩ ⟨2027, 3, 16⟩ = some true ∧

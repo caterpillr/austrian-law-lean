@@ -68,16 +68,19 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
 * **Zwei Fassungen der Strafen (`strafrahmen_wechsel`):** Vor dem 16. 4. 2024 reicht der Rahmen für Z 1 bis 4 von 700 bis 42.000
   Euro, danach von 1.000 bis 70.000 Euro (*Lesart:* § 1 Abs 2 VStG, der alte, mildere Rahmen gilt für alte Taten; bei
   fortdauerndem Verhalten zählt dessen Ende).
-* **Die alte Obstbaumausnahme ist weiter gefasst (`vogelkirsche_alt_offen`):** Bis 2024 stand nur „Obstbäume“; ob die Vogelkirsche
-  darunter fiel, ist offen.
+* **Die alte Obstbaumausnahme ist anders gefasst (`vogelkirsche_alt_offen`):** Bis 2024 stand nur „Obstbäume“; ob die Vogelkirsche
+  darunter fiel und ob sie damit weiter war, ist offen.
 * **Verjährung beginnt spät (`verjaehrung_ab_behebung`):** Bei Eingriffen und Entfernungen ab dem 16. 4. 2024 läuft sie erst mit
-  der Behebung oder Ersatzpflanzung; beim unterlassenen Ersatzpflanzen galt das schon nach der Rechtsprechung.
-* **Der bloße Nachbar ist nie Partei (`blosser_nachbar_nie_partei`).**
+  der Behebung oder Ersatzpflanzung (bei Entfernungen im Modell nur, wenn eine Ersatzpflanzung erforderlich ist, sonst
+  `offen`); beim unterlassenen Ersatzpflanzen galt das schon nach der Rechtsprechung.
+* **Der bloße Nachbar ist nie Partei (`blosser_nachbar_nie_partei`, ausgewiesen).**
 
 **Annahmen und Lesarten:**
 * *Lesart (§ 4 Abs 2 mit 2003/10/0283):* Die Bewilligung geht nie über den Antrag hinaus und nie über das Notwendige.
 * *Lesart (§ 15):* Die Behörde darf erst nach Ablauf der zwei Wochen entscheiden; kommt die Stellungnahme früher, lässt das Gesetz
   offen, ob schon dann.
+* *Lesart (§ 4 Abs 3, Vorfassung):* Unter das damals genannte Kulturpflanzenschutzgesetz (LGBl. Nr. 21/1949) fallen auch
+  Maßnahmen nach dem späteren Wiener Pflanzenschutzrecht.
 * *Lesart (§ 13 Abs 6a, 6b, Übergang):* Die neuen Regeln gelten für Taten ab dem 16. 4. 2024.
 
 ## Nicht modelliert
@@ -89,7 +92,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 4, 5, 10, 13, 15 Wiener Baumschutzgesetz | `strafrahmen_wechsel`, `verjaehrung_ab_behebung`, `blosser_nachbar_nie_partei`
+-- Modultabelle: §§ 1, 4, 5, 10, 13, 15 Wiener Baumschutzgesetz | `strafrahmen_wechsel`, `verjaehrung_ab_behebung`, `anhoerung_grenze`
 
 namespace AustrianLawLean.WrBaumSchG.Verfahren
 
@@ -119,7 +122,7 @@ theorem vogelkirsche_alt_offen :
 /-- § 4 Abs 2: Bewilligte Bäume bei `beantragt` beantragten und `notwendig` unumgänglich notwendigen. -/
 def bewilligtesAusmass (beantragt notwendig : Nat) : Nat := min beantragt notwendig
 
-/-- Befund: Nie mehr als beantragt und nie mehr als notwendig. -/
+/-- Ausgewiesen (Eigenschaft von `min`): Nie mehr als beantragt und nie mehr als notwendig. -/
 theorem ausmass_begrenzt (b n : Nat) : bewilligtesAusmass b n ≤ b ∧ bewilligtesAusmass b n ≤ n := by
   unfold bewilligtesAusmass
   omega
@@ -160,7 +163,7 @@ def partei (stichtag : Datum) (s : Stellung) (hatAntragGestellt : Bool) : Bool :
   (hatAntragGestellt && antragsberechtigt s) ||
   (s == .zustimmenderEigentuemer && !Datum.lt stichtag ⟨2024, 1, 15⟩)
 
-/-- Befund: Als bloßer Nachbar ist niemand Partei, auch nicht mit eigenem Antrag. Wer der Ersatzpflanzung auf seinem Grund zustimmt,
+/-- Ausgewiesen (entfaltet die Definition): Als bloßer Nachbar ist niemand Partei, auch nicht mit eigenem Antrag. Wer der Ersatzpflanzung auf seinem Grund zustimmt,
     ist mit der Stellung `zustimmenderEigentuemer` einzugeben, auch wenn er zugleich Nachbar ist. -/
 theorem blosser_nachbar_nie_partei (d : Datum) (a : Bool) : partei d .nachbar a = false ∧ partei d .bezirksvorsteher a = false := by
   cases a <;> simp [partei, antragsberechtigt]
@@ -173,10 +176,10 @@ theorem partei_faelle :
 
 /-- § 5 Abs 4 mit VwGH 2000/10/0009 und 99/10/0278: Geht die Pflicht aus dem Bescheid auf den neuen Verfügungsberechtigten über?
     Ja, wenn der Bescheid an eine verfügungsberechtigte Person ging; der an eine andere erteilte bindet den Eigentümer nicht. -/
-def pflichtGehtUeber (bescheidAnBerechtigten eigentumsuebergang : Bool) : Bool :=
-  bescheidAnBerechtigten && eigentumsuebergang
+def pflichtGehtUeber (bescheidAnBerechtigten verfuegungsuebergang : Bool) : Bool :=
+  bescheidAnBerechtigten && verfuegungsuebergang
 
-/-- Befund: Ersatzpflichten wandern mit dem Grundstück, außer der Bescheid ging an eine nicht berechtigte Person. -/
+/-- Befund: Ersatzpflichten wandern mit der Verfügungsmacht über das Grundstück, außer der Bescheid ging an eine nicht berechtigte Person. -/
 theorem pflicht_uebergang_faelle :
     pflichtGehtUeber true true = true ∧ pflichtGehtUeber false true = false ∧ pflichtGehtUeber true false = false := by decide
 

@@ -35,8 +35,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Anbringen nach § 13 AVG; ist die Anbahnung oder Ausübung nach einer (auch später erlassenen) Verordnung der Gemeinde
   unzulässig, hat die Behörde sie der anzeigenden Partei mit Bescheid zu untersagen. Die Untersagung ist nicht modelliert.
 * VwGH 18. 5. 2010, 2007/09/0203, ECLI:AT:VWGH:2010:2007090203.X02 (zu §§ 4 und 6 Z 2 in der Fassung von 1984, zur Frage,
-  was eine geschlechtliche Handlung ist). Zu § 6 Abs 2 und § 9 ergab die Abfrage nach ‚ProstG NÖ 1984 §6‘ am 25. Dezember
-  2026 keinen Rechtssatz.
+  was eine geschlechtliche Handlung ist). Unter den Treffern der Abfrage nach ‚ProstG NÖ 1984 §6‘ (25. Dezember 2026) betrifft keiner
+  § 6 Abs 2; zu § 9 wurde nicht eigens abgefragt.
 
 ## Geltungsbeginn
 
@@ -94,6 +94,14 @@ example : hoechststrafeNebenStrafrecht ⟨2026, 1, 1⟩ false false = some 3600 
 example : hoechststrafeNebenStrafrecht ⟨2026, 1, 1⟩ false true = some 7200 := by decide
 example : hoechststrafeNebenStrafrecht ⟨2026, 1, 1⟩ true false = none := by decide
 example : hoechststrafeNebenStrafrecht ⟨2021, 4, 13⟩ false false = none := by decide
+
+/-- § 6 Abs 2: Liegt eine Verwaltungsübertretung vor? Nein, wenn die Tat auch gerichtlich strafbar ist. `tatbestandNach6`: die Tat
+erfüllt einen Tatbestand des § 6 Abs 1 (Tatsache). -/
+def uebertretungVor (tat : Datum) (tatbestandNach6 gerichtlichStrafbar : Bool) : Option Bool :=
+  if ab2021 tat then some (tatbestandNach6 && !gerichtlichStrafbar) else none
+
+example : uebertretungVor ⟨2026, 1, 1⟩ true true = some false := by decide
+example : uebertretungVor ⟨2026, 1, 1⟩ true false = some true := by decide
 
 /-- § 9 Abs 4: Ist die auf Verlangen auszustellende Bescheinigung noch binnen 24 Stunden ausgestellt? `stunden`: Stunden seit dem
 Verlangen (Lesart: die Frist läuft ab dem Verlangen; der Text sagt nur „binnen 24 Stunden“). -/

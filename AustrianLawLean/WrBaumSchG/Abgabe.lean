@@ -52,7 +52,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
 
 * **Der Betrag hängt am Tag, an dem der Anspruch entsteht (`satz_wechsel`):** 1.090 Euro bis 14. 1. 2024, 5.000 Euro bis Ende
   2026, 5.230 Euro im Jahr 2027 (*Lesart:* der bei Entstehung geltende Satz).
-* **Ohne Feststellung keine Abgabe nach § 9 Abs 1 (`ohne_feststellung_keine_abgabe`)**, im Fall des § 14 aber sehr wohl.
+* **Ohne Feststellung keine Abgabe nach § 9 Abs 1 (`ohne_feststellung_keine_abgabe`, ausgewiesen)**, im Fall des § 14 aber sehr wohl.
 * **Verzicht ist nicht Zeitablauf (`erstattung`):** Abs 5 gibt die Erstattung beim Erlöschen „durch ausdrücklichen
   Verzicht“; erlischt die Bewilligung nach zwei Jahren ohne Entfernung (§ 5 Abs 6), regelt Abs 5 nichts.
 * **Die Kundmachung darf verspätet sein (`kundmachung_grenze`):** bis zum 1. Mai ist sie rückwirkend; der 1. Mai ist ein Feiertag,
@@ -72,7 +72,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `ohne_feststellung_keine_abgabe`, `kundmachung_grenze`
+-- Modultabelle: § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `festsetzung_faelle`, `kundmachung_grenze`
 
 namespace AustrianLawLean.WrBaumSchG.Abgabe
 
@@ -134,7 +134,7 @@ def festsetzung (g : Grundlage) (entstanden : Datum) : Option Nat :=
   | some n, some s => some (s * n)
   | _, _ => none
 
-/-- Befund: Fehlt der Feststellungsbescheid, gibt es im Bewilligungsfall an keinem Tag eine Abgabe. -/
+/-- Ausgewiesen (entfaltet die Definition): Fehlt der Feststellungsbescheid, gibt es im Bewilligungsfall an keinem Tag eine Abgabe. -/
 theorem ohne_feststellung_keine_abgabe (d : Datum) : festsetzung (.bewilligung none) d = none := by
   unfold festsetzung fehlzahl
   cases satzAm d <;> rfl
@@ -174,23 +174,31 @@ inductive Erstattung where
   | untergegangen
   /-- Der Antragsteller ist nicht anspruchsberechtigt. -/
   | nichtBerechtigt
-  /-- Übergang des Anspruchs nicht geklärt. -/
+  /-- Übergang des Anspruchs nicht geklärt, oder das Jahresende fällt auf ein Wochenende und der Antrag kommt bis zum
+      nächsten Werktag. -/
   | offen
   /-- Kein ausdrücklicher Verzicht: § 9 Abs 5 regelt den Fall nicht. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 5: `verzichtAm` ist der Tag des Verzichts, `geltend` der Tag der Geltendmachung (nicht vor dem Verzicht). -/
+/-- § 9 Abs 5: `verzichtAm` ist der Tag des Verzichts, `geltend` der Tag der Geltendmachung (nicht vor dem Verzicht).
+    Fällt der 31. Dezember des Folgejahres auf einen freien Tag, ist der Antrag bis zum nächsten Werktag `offen` (*Lesart*:
+    ob § 108 Abs 3 BAO die Frist verschiebt, wurde nicht im RIS gelesen). -/
 def erstattung (e : Erloeschen) (wer : Antragsteller) (verzichtAm geltend : Datum) : Erstattung :=
   match e with
   | .zeitablauf => .nichtGeregelt
   | .verzicht =>
-    if !Bewilligung.erstattungRechtzeitig verzichtAm geltend then .untergegangen
-    else match wer with
+    let ende := Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender
+      (Datum.toTag ⟨verzichtAm.jahr + 1, 12, 31⟩)
+    if Bewilligung.erstattungRechtzeitig verzichtAm geltend then
+      match wer with
       | .zahler => .zinsenfrei
       | .andere .ja => .zinsenfrei
       | .andere .nein => .nichtBerechtigt
       | .andere .offen => .offen
+    else if ende.spaet < Datum.toTag geltend then .untergegangen
+    else if wer = .andere .nein then .nichtBerechtigt
+    else .offen
 
 /-- Ausgewiesen (entfaltet die Definition): Für den Zeitablauf trifft § 9 Abs 5 keine Anordnung. -/
 theorem erloschen_ohne_verzicht (wer : Antragsteller) (v g : Datum) : erstattung .zeitablauf wer v g = .nichtGeregelt := rfl
@@ -204,6 +212,15 @@ theorem erstattung_faelle :
     erstattung .verzicht (.andere .offen) ⟨2026, 3, 1⟩ ⟨2026, 5, 1⟩ = .offen := by
   decide
 
+/-- Befund: Verzicht 2027: Der 31. 12. 2028 ist ein Sonntag, der 1. 1. ein Feiertag; der 2. 1. 2029 ist `offen`, der 3. 1.
+    zu spät. -/
+theorem erstattung_wochenende :
+    erstattung .verzicht .zahler ⟨2027, 3, 1⟩ ⟨2028, 12, 31⟩ = .zinsenfrei ∧
+    erstattung .verzicht .zahler ⟨2027, 3, 1⟩ ⟨2029, 1, 2⟩ = .offen ∧
+    erstattung .verzicht .zahler ⟨2027, 3, 1⟩ ⟨2029, 1, 3⟩ = .untergegangen ∧
+    erstattung .verzicht (.andere .nein) ⟨2027, 3, 1⟩ ⟨2029, 1, 2⟩ = .nichtBerechtigt := by
+  decide +kernel
+
 /-! ## § 9 Abs 3c: Verspätete Kundmachung -/
 
 /-- Wirkung der Kundmachung einer Valorisierung. -/
@@ -214,13 +231,14 @@ inductive Kundmachung where
   | offen
   /-- Später: das Gesetz sagt nichts. -/
   | nichtGeregelt
-  /-- Anpassung vor 2025: Abs 3a bis 3c gab es noch nicht. -/
+  /-- Anpassung vor dem 1. 1. 2026: Nach Abs 3a ist der erste Stichtag der 30. 6. 2025, die erste mögliche Anpassung also
+      der 1. 1. 2026. -/
   | nichtBelegt
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 3b und 3c: Kundmachung am Tag `am` für die Anpassung zum 1. 1. des Jahres `jahr` (ab 2025). -/
+/-- § 9 Abs 3b und 3c: Kundmachung am Tag `am` für die Anpassung zum 1. 1. des Jahres `jahr` (ab 2026). -/
 def kundmachungWirkung (jahr : Nat) (am : Datum) : Kundmachung :=
-  if jahr < 2025 then .nichtBelegt else
+  if jahr < 2026 then .nichtBelegt else
   let ende := Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender (Datum.toTag ⟨jahr, 5, 1⟩)
   if Datum.le am ⟨jahr, 5, 1⟩ then .wirktAbErstemJaenner
   else if Datum.toTag am ≤ ende.spaet then .offen
@@ -232,7 +250,8 @@ theorem kundmachung_grenze :
     kundmachungWirkung 2027 ⟨2027, 5, 1⟩ = .wirktAbErstemJaenner ∧
     kundmachungWirkung 2027 ⟨2027, 5, 3⟩ = .offen ∧
     kundmachungWirkung 2027 ⟨2027, 5, 4⟩ = .nichtGeregelt ∧
-    kundmachungWirkung 2024 ⟨2024, 1, 2⟩ = .nichtBelegt := by
+    kundmachungWirkung 2025 ⟨2025, 3, 1⟩ = .nichtBelegt ∧
+    kundmachungWirkung 2026 ⟨2026, 3, 1⟩ = .wirktAbErstemJaenner := by
   decide +kernel
 
 end AustrianLawLean.WrBaumSchG.Abgabe

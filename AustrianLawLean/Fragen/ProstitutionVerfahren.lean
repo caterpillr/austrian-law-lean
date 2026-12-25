@@ -33,9 +33,9 @@ theorem frage_ooe_erloschen :
 /-- **Frage:** Eine Bewerberin für eine steirische Bordellbewilligung wurde 2010, 2011 und 2012 je einmal nach § 15
     Abs 1 Z 1 bis 8 bestraft. Ist sie deshalb 2026 nicht verlässlich?
     **Antwort:** Offen: Der Wortlaut („innerhalb von fünf Jahren mehr als zweimal“) sagt nicht, ob die fünf Jahre vom Tag der
-    Prüfung zurück gerechnet werden. Weitere Gründe der Unverlässlichkeit sind hier verneint. -/
+    Prüfung zurück gerechnet werden. Die anderen Gründe sind hier verneint. -/
 theorem frage_stmk_alte_strafen :
-    AustrianLawLean.StmkProstG.Verfahren.verlaesslich ⟨2026, 1, 1⟩ [] [⟨2010, 1, 1⟩, ⟨2011, 1, 1⟩, ⟨2012, 1, 1⟩] .nein =
+    AustrianLawLean.StmkProstG.Verfahren.verlaesslich ⟨2026, 1, 1⟩ [] [⟨2010, 1, 1⟩, ⟨2011, 1, 1⟩, ⟨2012, 1, 1⟩] .nein .ja =
       some .offen := by decide +kernel
 
 /-- **Frage:** In der Steiermark wurde eine Bordellbewilligung erteilt, obwohl die Schule schon damals in direktem
@@ -44,9 +44,9 @@ theorem frage_stmk_alte_strafen :
 theorem frage_stmk_nie_bestanden :
     AustrianLawLean.StmkProstG.Verfahren.sachlicherWegfall false false = false := by decide
 
-/-- **Frage:** Wird eine 16-Jährige in Wien beim ersten Mal wegen verbotener Ausübung der Prostitution bestraft?
-    **Antwort:** Nein, wenn noch kein Verfahren wegen § 17 Abs 4, 4a oder 5 eingeleitet worden ist (§ 17 Abs 8 WPG 2011);
-    ihr ist ein Beratungsgespräch aufzutragen. Versäumt sie es aus eigenem Verschulden, kann sie bis 200 Euro bestraft werden. -/
+/-- **Frage:** Wird eine 16-Jährige in Wien wegen verbotener Ausübung der Prostitution bestraft?
+    **Antwort:** Nein, wenn die Landespolizeidirektion Wien noch kein Verfahren wegen § 17 Abs 4, 4a oder 5 eingeleitet hat (§ 17 Abs 8);
+    ihr ist ein Beratungsgespräch aufzutragen. Versäumt sie es aus eigenem Verschulden, ist sie mit Geldstrafe bis 200 Euro zu bestrafen. -/
 theorem frage_wr_jugendliche :
     AustrianLawLean.WrProstG.Verfahren.keineStrafe ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ .anbahnungWerbungOderAusuebung false = some true ∧
     AustrianLawLean.WrProstG.Verfahren.strafeOhneGespraech true true false true = some (20000, 2) := by
@@ -64,14 +64,16 @@ theorem frage_wr_bescheid :
     nachträglichen Wegfall der persönlichen Voraussetzungen (lit e). -/
 theorem frage_ktn_widerruf :
     AustrianLawLean.KtnProstG.Verfahren.widerrufen ⟨2026, 1, 1⟩
-      { AustrianLawLean.KtnProstG.Verfahren.beispielLage with abweichend := true } = some false := by decide
+      { AustrianLawLean.KtnProstG.Verfahren.beispielLage with abweichend := true } = some false ∧
+    AustrianLawLean.KtnProstG.Verfahren.schliessen ⟨2026, 1, 1⟩
+      { AustrianLawLean.KtnProstG.Verfahren.beispielLage with abweichend := true } = some true := by decide
 
 /-- **Frage:** Muss bei einer Änderung eines Kärntner Bordells, die keine höhere Höchstzahl an Personen bezweckt, die Lage
     nach § 7 lit b und h neu geprüft werden, wenn diese Voraussetzungen bei der ersten Bewilligung vorlagen?
     **Antwort:** Nein (§ 11 K-PRG). -/
 theorem frage_ktn_aenderung :
-    AustrianLawLean.KtnProstG.Verfahren.pruefungLitB ⟨2026, 1, 1⟩ true false = some false ∧
-    AustrianLawLean.KtnProstG.Verfahren.pruefungLitH ⟨2026, 1, 1⟩ false true false = some false := by decide
+    AustrianLawLean.KtnProstG.Verfahren.pruefungLitB ⟨2026, 1, 1⟩ true true false = some .nein ∧
+    AustrianLawLean.KtnProstG.Verfahren.pruefungLitH ⟨2026, 1, 1⟩ false true true false = some .nein := by decide
 
 /-- **Frage:** Reicht es in Niederösterreich, das Prostitutionslokal der Gemeinde am Tag nach der Aufnahme anzuzeigen?
     **Antwort:** Nein, die Anzeige ist „vorher“ zu erstatten (§ 4 NÖ Prostitutionsgesetz). -/
@@ -82,6 +84,7 @@ theorem frage_noe_anzeige :
     bis zu 3 600 Euro bestraft?
     **Antwort:** Nein, dann liegt keine Verwaltungsübertretung vor (§ 6 Abs 2); das Modell gibt keinen Strafrahmen an. -/
 theorem frage_noe_gericht :
+    AustrianLawLean.NOeProstG.Verfahren.uebertretungVor ⟨2026, 1, 1⟩ true true = some false ∧
     AustrianLawLean.NOeProstG.Verfahren.hoechststrafeNebenStrafrecht ⟨2026, 1, 1⟩ true false = none := by decide
 
 end AustrianLawLean.Fragen.ProstitutionVerfahren

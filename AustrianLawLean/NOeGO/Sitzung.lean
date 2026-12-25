@@ -58,8 +58,8 @@ Aufhebung nach § 52 lit c ab. Abfrage „GdO NÖ 1973 §46“ (VwGH): 0 Rechtss
 
 ## Lesarten
 
-* „Spätestens eine Woche vor der Gemeinderatssitzung“: sieben Tage vor dem Sitzungstag; rückt dieser auf keinen Werktag, ist der
-  Tag danach bis zum rechnerischen Tag offen.
+* „Spätestens eine Woche vor der Gemeinderatssitzung“: sieben Tage vor dem Sitzungstag; fällt der rechnerische Tag auf keinen
+  Werktag, ist die Zeit nach dem vorangehenden Werktag bis zu ihm offen.
 * „Diese Sitzung ist spätestens innerhalb von drei Wochen“: 21 Tage nach dem Einlangen.
 * „eine Person, die ... in Lebensgemeinschaft lebt, sowie ein Kind, ein Enkelkind und ein Urenkel einer dieser Personen“: die
   Nachkommen aller Genannten einschließlich der Lebensgefährtin. Ehegatten der Lebensgefährtin oder der Nachkommen kennt das
@@ -225,7 +225,7 @@ def einwendungZulaessig (schriftlich : Bool) (sitzung einwendung naechsteSitzung
 /-! ## Sätze und Beispiele -/
 
 /-- Die beiden Fristen des § 45 Abs 2 sind getrennt: am achten Tag einberufen ist rechtzeitig, die Sitzung am zweiundzwanzigsten
-Tag nach dem Verlangen nicht. -/
+Tag nach dem Verlangen nicht. Ausgewiesen an festen Werten. -/
 theorem frist_getrennt :
     einberufungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .ja ∧
     sitzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = some .nein := by decide +kernel
@@ -256,7 +256,8 @@ example : befangen beispielCousine ⟨2027, 3, 16⟩ = some .ja ∧
     zustaendig true false ⟨2027, 3, 16⟩ = some .organSelbst := by decide +kernel
 
 /-- Mitwirkung ohne Folge: Bei 19 Mitgliedern, 17 Anwesenden und 15 Zustimmungen bleibt auch ohne die befangene Stimme alles
-gültig; bei 13 Anwesenden (ohne sie 12, zwei Drittel von 19 sind 13) oder bei 9 von 17 Zustimmungen ist aufzuheben. -/
+gültig; bei 13 Anwesenden (ohne sie 12, zwei Drittel von 19 sind 13) oder bei 9 von 17 Zustimmungen ist aufzuheben.
+Ausgewiesen an festen Werten. -/
 theorem mitwirkung_ohne_folge :
     aufzuhebenWegenBefangenheit false false 17 19 15 true ⟨2027, 3, 16⟩ = some .nein ∧
     aufzuhebenWegenBefangenheit false false 13 19 13 true ⟨2027, 3, 16⟩ = some .ja ∧

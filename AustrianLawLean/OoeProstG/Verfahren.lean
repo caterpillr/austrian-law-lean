@@ -92,7 +92,8 @@ abbrev ab2018 (t : Datum) : Bool := OoeProstG.Querschnitt.fassung2018Gilt t
 def abInkrafttreten (t : Datum) : Bool := LandesProstitution.Gemeinsam.zeitfolge ⟨2012, 9, 29⟩ t
 
 /-- § 8 Abs 2 Z 5 lit b: Ist die Beendigung einer Ausübung oder eines Dienstverhältnisses zu melden? Keine Meldung bei einer bloß
-vorübergehenden Abwesenheit von bis zu zwei Wochen (Eingabe: Dauer in Tagen; `vorübergehend` ist eine Tatsache). `none` vor der
+vorübergehenden Abwesenheit von bis zu zwei Wochen (Eingabe: Dauer in Tagen; `vorübergehend` ist eine Tatsache). Dass eine längere vorübergehende Abwesenheit als Beendigung zu melden
+ist, ist ein Schluss aus der Ausnahme (Lesart). `none` vor der
 Fassung 2018. -/
 def abmeldungNoetig (stichtag : Datum) (vorubergehend : Bool) (abwesenheitTage : Nat) : Option Bool :=
   if ab2018 stichtag then some (!(vorubergehend && decide (abwesenheitTage ≤ 14))) else none
@@ -103,7 +104,8 @@ example : abmeldungNoetig ⟨2026, 1, 1⟩ false 3 = some true := by decide
 
 /-- § 10 Abs 1 Z 1 bis 5: Erlöschen der Bewilligung. Die Eingaben `tod`, `untergang`, `verzicht` sind Tatsachen (Z 1 bis 3); die
 Nichtaufnahme innerhalb eines Jahres und die Unterbrechung von mehr als sechs Monaten rechnet
-`LandesProstitution.Gemeinsam.erloschen` (Z 4 und 5). Stehen Z 1 bis 3 fest, ist die Bewilligung erloschen, auch wenn die Daten der
+`LandesProstitution.Gemeinsam.erloschen` (Z 4 und 5). `unterbrochenSeit` ist nur die laufende Unterbrechung; eine schon
+beendete Unterbrechung von mehr als sechs Monaten erfasst die Funktion nicht. Stehen Z 1 bis 3 fest, ist die Bewilligung erloschen, auch wenn die Daten der
 Z 4 und 5 keine Antwort geben (feststehend schlägt offen). `none`: keine mögliche Zeitfolge und keiner der Fälle Z 1 bis 3, oder ein
 Stichtag vor dem Inkrafttreten. -/
 def erloschen (rechtskraft : Datum) (aufnahme unterbrochenSeit : Option Datum) (heute : Datum) (tod untergang verzicht : Bool) :
@@ -155,8 +157,8 @@ inductive Schliessung where
   | keinGrund
   deriving DecidableEq
 
-/-- § 11 Abs 2: gebundene Schließung (Z 1 bis 3) vor dem Ermessen (Z 4); nachträglich entstandene Einrichtungen sind kein
-Schließungsgrund. `none` vor der Fassung 2018. -/
+/-- § 11 Abs 2: gebundene Schließung (Z 1 bis 3) vor dem Ermessen (Z 4); nachträglich entstandene Einrichtungen sind für sich kein
+Schließungsgrund nach Z 4; wurde ein Auftrag nach Abs 1 versäumt (Z 2), bleibt es bei `muss` (Lesart). `none` vor der Fassung 2018. -/
 def schliessung (stichtag : Datum) (l : Schliessungslage) : Option Schliessung :=
   if ab2018 stichtag then
     some (if l.ohneBewilligung || l.auftragVersaeumt || l.zutrittVerweigert then .muss
@@ -194,18 +196,20 @@ theorem vierwochen_grenze :
     bescheidInVierWochen ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some .nein := by decide +kernel
 
 /-- § 15 Abs 2: Überprüfung mindestens alle zwei Jahre, beginnend mit der Rechtskraft. Eingaben: die Rechtskraft, die letzte
-Überprüfung (`none`: noch keine) und der Tag der Beurteilung. `some true`: seit mehr als zwei Jahren keine Überprüfung. Der Tag
-genau zwei Jahre danach ist noch nicht überfällig (bloßer Zeitablauf, Lesart). -/
-def pruefungUeberfaellig (rechtskraft : Datum) (letzte : Option Datum) (heute : Datum) : Option Bool :=
+Überprüfung (`none`: noch keine) und der Tag der Beurteilung. `ja`: überfällig. Ob das Ende auf einem freien Tag verschoben wird,
+ist offen (am Ende hängt eine Handlung der Behörde). -/
+def pruefungUeberfaellig (rechtskraft : Datum) (letzte : Option Datum) (heute : Datum) : Option Wertung :=
   let von := letzte.getD rechtskraft
   if abInkrafttreten rechtskraft && LandesProstitution.Gemeinsam.zeitfolge rechtskraft von &&
       LandesProstitution.Gemeinsam.zeitfolge von heute then
-    some (Datum.lt (Datum.plusJahre von 2) heute)
+    some (Wertung.nicht (LandesProstitution.Gemeinsam.bisFristende (Datum.plusJahre von 2) heute))
   else none
 
-example : pruefungUeberfaellig ⟨2024, 5, 6⟩ none ⟨2026, 5, 6⟩ = some false := by decide +kernel
-example : pruefungUeberfaellig ⟨2024, 5, 6⟩ none ⟨2026, 5, 7⟩ = some true := by decide +kernel
-example : pruefungUeberfaellig ⟨2024, 5, 6⟩ (some ⟨2026, 1, 5⟩) ⟨2026, 5, 7⟩ = some false := by decide +kernel
+example : pruefungUeberfaellig ⟨2024, 5, 6⟩ none ⟨2026, 5, 6⟩ = some .nein := by decide +kernel
+example : pruefungUeberfaellig ⟨2024, 5, 6⟩ none ⟨2026, 5, 7⟩ = some .ja := by decide +kernel
+/- Ende am Samstag, 9. Mai 2026: am Montag, 11. Mai, offen. -/
+example : pruefungUeberfaellig ⟨2024, 5, 9⟩ none ⟨2026, 5, 11⟩ = some .offen := by decide +kernel
+example : pruefungUeberfaellig ⟨2024, 5, 6⟩ (some ⟨2026, 1, 5⟩) ⟨2026, 5, 7⟩ = some .nein := by decide +kernel
 
 /-- § 17 Abs 3 und 4: Höchstdauer der Freiheitsstrafe in Wochen (statt der Geldstrafe). `ohneBewilligung`: Abs 1 Z 1 oder 2.
 `none` vor der Fassung 2018. -/

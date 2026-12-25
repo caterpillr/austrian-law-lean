@@ -53,9 +53,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * VwGH Ra 2024/03/0002, 25. Juni 2025, ECLI:AT:VWGH:2025:RA2024030002.L08 (zu § 14 Abs 1 WPG 2011): Voraussetzung der Schließung ist
   nach dem Rechtssatz »der bloße Verdacht einer bestimmten Verwaltungsübertretung«; auf die volle Rechtmäßigkeit der Strafverfügungen gegen
   die verdächtigen Personen kommt es nicht an. Der Rechtssatz spricht vom ‚bloßen‘ Verdacht, der Wortlaut („begründete Verdacht“, „auf Grund
-  konkreter Tatsachen“) nennt mehr; das ist eine Auslegung, kein Gesetzessatz. Das Modell bildet die Schließung nicht ab (siehe unten, ‚Nicht modelliert‘).
+  konkreter Tatsachen“) nennt mehr; das ist eine Auslegung, kein Gesetzessatz. Die Schließung bildet `WrProstG.Verfahren` ab.
 * Abgefragt: `ris.py judikatur` mit den Suchworten „Prostitution“ (VfGH, VwGH, LVwG) und
-  „Bordellbewilligung“ (VwGH, LVwG) sowie zur Norm „ProstG Wr 2011 §14“ (VwGH). Zu § 4, § 5, § 7 und § 17 WPG 2011 kein Rechtssatz im Ergebnis.
+  „Bordellbewilligung“ (VwGH, LVwG) sowie zur Norm „ProstG Wr 2011 §14“ (VwGH). Zu § 4, § 5 und § 7 WPG 2011 kein Rechtssatz im Ergebnis; zu § 17 siehe `WrProstG.Verfahren`.
 
 ## Befunde
 

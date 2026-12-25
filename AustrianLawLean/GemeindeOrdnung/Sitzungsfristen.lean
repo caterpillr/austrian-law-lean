@@ -18,7 +18,8 @@ Stichtag antworten die Funktionen mit `none`.
 * **Fristende an freien Tagen.** Die Gemeindeordnungen sagen für diese Fristen nicht, ob ein Ende an einem Samstag, Sonntag oder
   Feiertag auf den nächsten Werktag rückt. Das Modell rechnet beide Enden (ohne Verschiebung und nach § 33 Abs 2 AVG) und gibt
   dazwischen `offen`. Bei rückwärts gerechneten Fristen („spätestens … vor der Sitzung“) liegt das zweite Ende auf dem
-  vorangehenden Werktag.
+  vorangehenden Werktag. Ausgenommen ist der Vorlauf der Einberufung in Burgenland und Steiermark: Er folgt ohne
+  Verschiebung den Modulen `Gemeinderat.lean` dieser Länder (Lesart in den Modulköpfen).
 * **Wochen und Tage.** Eine Woche zählt sieben Tage nach dem auslösenden Tag, ein Monat bis zum Tag mit derselben Zahl
   (`Datum.plusMonate`).
 * Tage vor dem Jahr 2000 rechnet das Modell nicht (`offen`).

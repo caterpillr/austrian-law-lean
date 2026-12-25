@@ -43,7 +43,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Bordellbewilligung noch nicht zum verwaltungsstrafrechtlich Verantwortlichen für die nicht unter § 10 Stmk
   ProstG subsumierbare Übertretung des § 3 Abs 4 Z 3 Stmk ProstG.« Das Modell bildet die Werbeverbote nicht ab.
 * Abgefragt: `ris.py judikatur` mit den Suchworten „Prostitution“ (VfGH, VwGH, LVwG) und „Bordellbewilligung“
-  (VwGH, LVwG). Zur Abstandsregel des § 7 Z 1 und zur Genehmigungsfiktion des § 11a kein Rechtssatz im Ergebnis.
+  (VwGH, LVwG). Zur Genehmigungsfiktion des § 11a kein Rechtssatz im Ergebnis; VwGH 2006/09/0050 zu § 7 Z 1 (Blickkontakt) steht in
+  `StmkProstG.Verfahren`.
 
 ## Befunde
 

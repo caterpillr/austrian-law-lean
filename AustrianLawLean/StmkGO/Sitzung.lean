@@ -45,7 +45,9 @@ Gemeinderat bei der Vergabe der Gemeindejagd selbst entscheidungsbefugtes Organ 
 
 ## Befunde
 
-* Die Befangenheit gilt nicht bei Wahlen, Misstrauensvoten und behördlichen Verfahren (dort gelten die Verfahrensgesetze).
+* Die Befangenheit nach § 58 gilt nicht bei Wahlen, bei einem Misstrauensvotum gegen den Bürgermeister oder den Obmann des
+  Prüfungsausschusses, bei der Abstimmung über eine Befangenheit und in behördlichen Verfahren (dort gelten die
+  Verfahrensgesetze).
 * § 58 Abs 2b und 2c halten Ehe und eingetragene Partnerschaft nach ihrem Ende fest; zur beendeten Lebensgemeinschaft sagt die
   Steiermärkische Gemeindeordnung nichts, während § 36a Abs 3 AVG sie fortwirken lässt (`lebensgemeinschaft_beendet_offen`).
 
@@ -55,6 +57,9 @@ Gemeinderat bei der Vergabe der Gemeindejagd selbst entscheidungsbefugtes Organ 
   Gegenlesart: „Personen, die miteinander in Lebensgemeinschaft leben“ spricht in der Gegenwart, dann wäre die Antwort „nein“.
 * „binnen drei Wochen“: 21 Tage ab dem Einlangen; „binnen eines Monats“: ein Kalendermonat.
 * „24 Stunden vor Beginn“: Abstand in ganzen Stunden.
+* „spätestens eine Woche vor dem Tag des Sitzungstermins“: wie der Vorlauf in `StmkGO/Gemeinderat.lean` ohne Verschiebung bei
+  Samstag, Sonntag oder Feiertag, weil der Text keine anordnet. Gegenlesart: dann gälte der vorangehende Werktag.
+* Die Ausnahme für Gruppeninteressen (§ 58 Abs 3) hebt die Befangenheit als Bevollmächtigte (Z 2) nicht auf.
 * Abs 5 nennt die Reihenfolge der Vizebürgermeister; das Modell führt die Befangenheit des Bürgermeisters und aller
   Vizebürgermeister als Eingaben.
 
@@ -159,7 +164,8 @@ structure Lage where
   /-- Abs 3: nur als Angehöriger einer Berufs- oder Bevölkerungsgruppe beteiligt. -/
   nurGruppeninteresse : Wertung
 
-/-- § 58 Abs 1, 3 und 4: ausgeschlossen von Beratung und Beschlussfassung; `none` vor dem Beginn und dort, wo § 58 nicht gilt
+/-- § 58 Abs 1, 3 und 4 (die Ausnahme des Abs 3 greift nicht für die Bevollmächtigung, Lesart): ausgeschlossen von Beratung und
+Beschlussfassung; `none` vor dem Beginn und dort, wo § 58 nicht gilt
 (behördliche Verfahren: die Verfahrensgesetze). -/
 def befangen (l : Lage) (stichtag : Datum) : Option Wertung :=
   match l.anlass with
@@ -203,7 +209,8 @@ def ausfertigungRechtzeitig (oeffentlich : Bool) (genehmigendeSitzung uebermitte
 
 /-! ## Sätze und Beispiele -/
 
-/-- Die beendete Lebensgemeinschaft: nach § 36a AVG Angehörige, nach der Gemeindeordnung offen. -/
+/-- Die beendete Lebensgemeinschaft: nach § 36a AVG Angehörige, nach der Gemeindeordnung offen.
+Ausgewiesen an festen Werten. -/
 theorem lebensgemeinschaft_beendet_offen :
     istAngehoeriger .lebensgemeinschaft false = .ja ∧ angehoerig .lebensgemeinschaft false = .offen ∧
     angehoerig .lebensgemeinschaft true = .ja ∧ angehoerig .ehegatte false = .ja ∧
