@@ -86,6 +86,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/SbgStrG/Anrainer.lean",
         "AustrianLawLean/SbgStrG/Enteignung.lean"
       ],
       "land": "Salzburg"
@@ -101,6 +102,76 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/SbgStrG/Enteignung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB12002282",
+      "hash": "sha256:c80618cffe94d12dd8fb54be93cbe67f56c4365d6832f9ac45dbda338c63b08f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Anrainer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40002896",
+      "hash": "sha256:70ae8d9cc68de4fc977da65b9cf77c0924b071a94832f0ac855215d010ce83ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Anrainer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB12002284",
+      "hash": "sha256:ccfcb5a4f72228b850346fc2d3ddd184fe322a6cb906e68ccbf5542f20c46e55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Anrainer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40002897",
+      "hash": "sha256:6b1d5d2e5db9012c79d1a26cf188626571524312296d9e00b1dea9abdb024e91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Anrainer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LSB40006744",
+      "hash": "sha256:59a996c9ad4fcd9373e8ccf59832ec660e503be425135e47591e789fb1bae2db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Anrainer.lean"
       ],
       "land": "Salzburg"
     }
