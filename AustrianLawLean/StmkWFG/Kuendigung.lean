@@ -3,7 +3,7 @@ import AustrianLawLean.TirWFG.Kuendigung
 /-!
 # Steiermärkisches Wohnbauförderungsgesetz 1993: Kündigung, Fälligstellung, Zinsen und Rückzahlung (§§ 13, 14, 47, 55)
 
-Fassung: RIS, Landesrecht Steiermark, Wohnbauförderungsgesetz 1993 (Gesetzesnummer 20000948), abgefragt am 25. Dezember 2026. § 13 in der
+Fassung: RIS, Landesrecht Steiermark, Wohnbauförderungsgesetz 1993 (Gesetzesnummer `20000948`), abgefragt am 25. Dezember 2026. § 13 in der
 Fassung ab 1. Jänner 1999 (`LST40014114`), § 14 ab 1. Jänner 1999 (`LST40014115`), § 47 ab 1. September 2016 (`LST40020312`), § 55 ab
 1. September 2016 (`LST40020314`).
 
@@ -77,6 +77,13 @@ Rechtsprechungssatz in dieser Datei.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000948/p14/abs5: Verordnungsermächtigung.
+* @nicht-modelliert 20000948/p47/abs1-4: Inhalt der Zusicherung, vorzuschreibende Bedingungen (Fernwärme, Bankkonto, Skonti, Überlassung der
+  Wohnung); nicht Teil dieses Pakets.
+* @nicht-modelliert 20000948/p47/abs6-7: Unübertragbarkeit des Anspruchs aus der Zusicherung und Überwachung; nicht Teil dieses Pakets.
+* @nicht-modelliert 20000948/p55/abs1-3: Fortgeltung alter Vorschriften, Wohnbeihilfen und Eigenmittelersatzdarlehen; nicht Teil dieses Pakets.
+* @nicht-modelliert 20000948/p55/abs5-19: Verstärkte Tilgung alter Darlehen (mit eigenen Sätzen) und Übergang für Ansuchen und Bescheide;
+  nicht Teil dieses Pakets.
 * @nicht-modelliert 20000948/p13/abs4: Teilbetrag je Wohnung nach dem „zur Anwendung gelangenden Aufteilschlüssel“, der nicht in dieser
   Bestimmung steht.
 * @nicht-modelliert 20000948/p13/abs7: Sinngemäße Anwendung auf Förderungsbeiträge (§ 15); für Zuschüsse ist nur das Zusammentreffen mit § 14

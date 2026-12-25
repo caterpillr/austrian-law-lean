@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Oö. Wohnbauförderungsgesetz 1993: Wohnbeihilfe und Pflichten nach der Zusicherung (§§ 23 bis 25, 27)
 
-Fassung: RIS, Landesrecht Oberösterreich, Oö. Wohnbauförderungsgesetz 1993 (Gesetzesnummer 10000366), abgefragt am 25. Dezember 2026. §§ 23
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Wohnbauförderungsgesetz 1993 (Gesetzesnummer `10000366`), abgefragt am 25. Dezember 2026. §§ 23
 und 24 in der Fassung ab 8. September 2021 (`LOO40022909`, `LOO40022910`), § 25 ab 8. September 2021 (`LOO40022911`) und davor (`LOO40004020`,
 1. Jänner 2003 bis 7. September 2021), § 27 ab 1. Jänner 2018 (`LOO40018293`).
 
@@ -71,6 +71,7 @@ Wohnbauförderungsgesetz Wohnbeihilfe‘ bei `Justiz` und `Vwgh`: keine Treffer.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10000366/p27/abs4: Widerruf der Zusicherung vor der Zuzählung (Befugnis); nicht Teil dieses Pakets.
 * @nicht-modelliert 10000366/p23/abs3: aufgehoben.
 * @nicht-modelliert 10000366/p23/abs5: Einkommensbegriff (Unterhalt, Waisenrenten im angemessenen Ausmaß); die Einkommen sind Eingaben.
 * @nicht-modelliert 10000366/p24/abs2: Festlegung des zumutbaren Aufwands durch Verordnung; er ist eine Eingabe.

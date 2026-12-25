@@ -3,7 +3,7 @@ import AustrianLawLean.StmkWFG.Kuendigung
 /-!
 # Steiermärkisches Wohnbauförderungsgesetz 1993: Veräußerungsverbot und Anbietpflicht (§ 53)
 
-Fassung: RIS, Landesrecht Steiermark, Wohnbauförderungsgesetz 1993 (Gesetzesnummer 20000948), abgefragt am 25. Dezember 2026. § 53 in der
+Fassung: RIS, Landesrecht Steiermark, Wohnbauförderungsgesetz 1993 (Gesetzesnummer `20000948`), abgefragt am 25. Dezember 2026. § 53 in der
 Fassung ab 1. September 2016 (`LST40020313`), § 55 ab 1. September 2016 (`LST40020314`).
 
 Zitate (wörtlich, RIS, CC BY 4.0):
