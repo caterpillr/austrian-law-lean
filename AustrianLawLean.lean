@@ -2021,6 +2021,7 @@ import AustrianLawLean.Fragen.Studium
 import AustrianLawLean.Fragen.Stufenbau
 import AustrianLawLean.Fragen.Suchtmittel
 import AustrianLawLean.Fragen.Tanzschulen
+import AustrianLawLean.Fragen.TanzschulenAusbau
 import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.Fragen.Telekom
 import AustrianLawLean.Fragen.Testament
@@ -3292,6 +3293,7 @@ import AustrianLawLean.OoeStrG.Anrainer
 import AustrianLawLean.OoeStrG.Bauabstand
 import AustrianLawLean.OoeStrG.Enteignung
 import AustrianLawLean.OoeStrG.Strafen
+import AustrianLawLean.OoeTanzG.Betrieb
 import AustrianLawLean.OoeTanzG.Bewilligung
 import AustrianLawLean.OoeWBFG.Beihilfe
 import AustrianLawLean.OoeWBFG.Foerderungswerber
@@ -3741,6 +3743,7 @@ import AustrianLawLean.StmkStrG.Anrainer
 import AustrianLawLean.StmkStrG.Bauabstand
 import AustrianLawLean.StmkStrG.Enteignung
 import AustrianLawLean.StmkStrG.Strafen
+import AustrianLawLean.StmkTanzG.Betrieb
 import AustrianLawLean.StmkTanzG.Bewilligung
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkVAG.Geltung
@@ -4761,6 +4764,7 @@ import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren
 import AustrianLawLean.WrSG.Pflichten
 import AustrianLawLean.WrSG.Sammlung
+import AustrianLawLean.WrTanzG.Betrieb
 import AustrianLawLean.WrTanzG.Bewilligung
 import AustrianLawLean.WrTHG.Hundefuehrschein
 import AustrianLawLean.WrTHG.HundefuehrscheinFristen

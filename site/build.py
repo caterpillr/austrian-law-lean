@@ -1800,6 +1800,7 @@ FRAGEN_GRUPPE = {
     "ProstitutionVerfahren": 7,  # AustrianLawLean/Fragen/ProstitutionVerfahren.lean
     "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
+    "TanzschulenAusbau": 5,  # AustrianLawLean/Fragen/TanzschulenAusbau.lean
     "Musikschulen": 5,  # AustrianLawLean/Fragen/Musikschulen.lean
     "Feuerwehr": 6, "Jagdgesetze": 4, "Bienen": 4,
     "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
