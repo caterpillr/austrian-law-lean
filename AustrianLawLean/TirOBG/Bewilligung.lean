@@ -82,8 +82,7 @@ Länder und sind nicht gelesen). `Vwgh`, `SOG Tir 2003` (Vorgängergesetz): 2 Tr
   24 und 25 stehen in `TirOBG.Verfahren`.
 * § 3 und §§ 8, 9 (Erklärung zum charakteristischen Gebäude), § 6 Abs 2 bis 4 (Ende der vorläufigen Bewilligungspflicht;
   ob sie noch läuft, sagt der Aufrufer), § 10 bis § 16
-  (Verordnung von Zonen), § 17 Abs 1 lit h bis j (Stadtmöblierung, Straßenoberflächen, öffentliche Flächen), § 19 Abs 4, § 20,
-  § 26 bis § 42, § 46 bis § 48.
+  (Verordnung von Zonen), § 17 Abs 1 lit h bis j (Stadtmöblierung, Straßenoberflächen, öffentliche Flächen),   § 26 bis § 42, § 46 bis § 48.
 * § 18: Die vorläufige Bewilligungspflicht ab Auflegung des Entwurfes wird mit der Lage `entwurfAufgelegt` wie § 17
   behandelt; ihr Ende nach § 18 Abs 2 (zwei Jahre) prüft der Aufrufer.
 * § 45 Abs 1 bis 4 und 6 bis 8 (Übergang bestehender Zonen, Beirat). § 45 Abs 4 nimmt § 5 bei schon erteilter Baubewilligung
