@@ -35,7 +35,7 @@ theorem frage_ktn_umstellung : zuteilbar ⟨2026, 12, 25⟩ .ja false = .nein :=
 
 open AustrianLawLean.KtnFLG.Abfindung in
 /-- **Frage:** Der Zusammenlegungsplan in Kärnten ist am Montag, 1. Juni 2026, rechtskräftig geworden. Ihre Abfindung war
-gesetzwidrig. Kommt eine Beschwerde auf Schadenersatz am 30. Juni noch rechtzeitig?
+gesetzwidrig. Ist eine Beschwerde auf Schadenersatz, die Sie erst am 30. Juni zur Post geben, noch rechtzeitig?
     **Antwort:** Nein, die vier Wochen enden am 29. Juni 2026 (§ 28a Abs 1). -/
 theorem frage_ktn_schadenersatz_frist : schadenersatz .ja ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein := by decide +kernel
 
@@ -63,11 +63,11 @@ die Ersatzgrundstücke ist am 2. März 2026 rechtskräftig. Können Sie noch am 
 theorem frage_ooe_pacht_frist : kuendigungsfrist false ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja := by decide +kernel
 
 open AustrianLawLean.BgldFLG.Abfindung in
-/-- **Frage:** Zehn Jahre nach der vorläufigen Übernahme im Burgenland widmet die Gemeinde eine Fläche um, auf der Sie früher
-Eigentümer waren und die Sie nicht zurückbekommen haben: 1 000 Quadratmeter, davon 400 bei Ihnen abgefunden, je 5 Euro mehr wert.
-Bekommen Sie 3 000 Euro, wenn Sie den Antrag drei Jahre nach der Umwidmung stellen?
-    **Antwort:** Ja, Sie bekommen 3 000 Euro, für die 600 nicht abgefundenen Quadratmeter (§ 26 Abs 5 und 6).
-    Angenommen ist eine Werterhöhung und eine Umwidmung am 1. März 2026, also noch innerhalb der zehn Jahre. -/
+/-- **Frage:** Im Burgenland hat die Behörde am 1. März 2016 die vorläufige Übernahme angeordnet. Am 1. März 2026 widmet die Gemeinde
+eine Fläche um, deren früherer Eigentümer Sie sind: 1 000 Quadratmeter, davon 400 bei Ihnen abgefunden, je 5 Euro mehr wert.
+Bekommen Sie 3 000 Euro, wenn Sie den Antrag am 1. März 2029 stellen?
+    **Antwort:** Ja, für die 600 nicht abgefundenen Quadratmeter (§ 26 Abs 5 und 6); die Umwidmung liegt noch innerhalb der zehn
+    Jahre und der Antrag innerhalb der drei Jahre. -/
 theorem frage_bgld_wertausgleich :
     wertausgleich ⟨2016, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ 500 1000 400 = some 300000 := by decide +kernel
 

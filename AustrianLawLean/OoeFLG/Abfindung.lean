@@ -65,8 +65,10 @@ bisherigen Vorschriften fortgeführt; solche Altfälle sind nicht modelliert.
 
 Am 25. Dezember 2026 gesucht: `FlVfLG OÖ 1979 §19` (110 Treffer), `§20` (12), `§21` (32, betrifft den Zusammenlegungsplan) und `§25` (kein Treffer) beim Verwaltungsgerichtshof, je die
 zehn neuesten Rechtssätze gelesen; keiner widerspricht den Rechnungen. Zu § 19 Abs 7 (Betriebserfolg) gibt es Rechtsprechung,
-die das Modell nicht berührt, weil der Betriebserfolg eine Wertung ist. Zu §§ 14, 15, 20a und 22 ist keine eigene Abfrage
-gemacht.
+die das Modell nicht berührt, weil der Betriebserfolg eine Wertung ist. `§22` (13 Treffer, die zehn neuesten Rechtssätze gelesen; keiner zum Schlichtungstermin). Zu §§ 14, 15 und 20a ist keine eigene
+Abfrage gemacht.
+
+* **VwGH 99/07/0020** (22. April 1999, ECLI:AT:VWGH:1999:1999070020.X01): »Dass die Zufahrt zu einem Abfindungsgrundstück ungünstig ist, steht der Anordnung der vorläufigen Übernahme nicht entgegen, solange dadurch die Bewirtschaftung nicht unmöglich gemacht wird«.
 
 ## Lesarten
 
@@ -89,8 +91,8 @@ gemacht.
   Geldabfindung vorzunehmen; in Burgenland und Kärnten kann die Behörde.
 * **Ein Miteigentümer genügt nicht (`aufteilung_braucht_alle_ooe`):** Von zweien, von denen nur eine oder einer beantragt, wird in
   Oberösterreich nicht aufgeteilt, im Burgenland (§ 20 Abs 5) und in Kärnten (§ 25 Abs 6) schon.
-* **Schlichtungstermin (`schlichtungstermin_noetig`):** Fehlt der Schlichtungstermin, ist die vorläufige Übernahme nicht zulässig,
-  auch wenn alle zustimmen.
+* **Schlichtungstermin (`schlichtungstermin_noetig`):** Er wird nur für Parteien gebraucht, die nicht übernehmen wollen; verlangen
+  sie die Überprüfung und fehlt der Termin, ist die vorläufige Übernahme nicht zulässig.
 
 ## Nicht modelliert
 
@@ -116,7 +118,8 @@ def gilt (ab stichtag : Datum) : Bool := Datum.le ab stichtag
 
 /-- § 15 Abs 3 und 4: Ein nicht land- und forstwirtschaftliches Grundstück oder eine Hofstelle darf mit Zustimmung einbezogen
 werden; ohne Zustimmung nur im notwendigen Ausmaß für Grenzänderungen und gemeinsame Anlagen, wenn keine öffentlichen
-Interessen entgegenstehen. Bergbauberechtigte müssen, soweit betroffen, zustimmen. -/
+Interessen entgegenstehen. Bergbauberechtigte müssen, soweit betroffen, zustimmen. **Annahme:** Ohne Zustimmung geht es nur um das notwendige Ausmaß, und
+es handelt sich nicht um die Verlegung einer Hofstelle (die stets Zustimmung braucht, § 15 Abs 3); beides prüft die Funktion nicht. -/
 def nichtLandwirtschaftlichZulaessig (stichtag : Datum) (eigentuemerZustimmt fuerGrenzeOderAnlage : Bool)
     (keinEntgegenstehendesInteresse : Wertung) (bergbauBetroffen bergbauZustimmt : Bool) : Wertung :=
   if gilt ⟨2001, 9, 1⟩ stichtag then
@@ -125,7 +128,8 @@ def nichtLandwirtschaftlichZulaessig (stichtag : Datum) (eigentuemerZustimmt fue
     grund.und (.ofBool (!bergbauBetroffen || bergbauZustimmt))
   else .offen
 
-/-- § 19 Abs 2: Geldabfindung statt Grund, mit allen Zustimmungen Pflicht. -/
+/-- § 19 Abs 2: Geldabfindung statt Grund, mit allen Zustimmungen Pflicht. **Annahme:** Die Zustimmung deckt nach § 19 Abs 4 auch die
+Höhe. -/
 def geldabfindungOoe (stichtag : Datum) (partei rechtsinhaber : Bool) : Option Geldabfindung :=
   if gilt ⟨2001, 9, 1⟩ stichtag then some (geldabfindung true partei rechtsinhaber) else none
 
@@ -168,6 +172,10 @@ def gefaehrdetZuteilbar (stichtag : Datum) (zustimmung : Bool) (gleichartigeEing
 
 /-- Voraussetzungen der vorläufigen Übernahme nach § 22 Abs 1 Z 1 bis 6. -/
 structure Uebernahme where
+  /-- Einleitungssatz: Der Plan der gemeinsamen Anlagen ist erlassen. -/
+  planErlassen : Bool
+  /-- Einleitungssatz: Der Zusammenlegungsplan ist noch nicht in Rechtskraft. -/
+  vorRechtskraftDesPlanes : Bool
   /-- Z 1: zur zweckmäßigen Bewirtschaftung erforderlich. -/
   erforderlich : Wertung := .offen
   /-- Z 2: Besitzstandsausweis und Bewertungsplan sind in Rechtskraft. -/
@@ -176,8 +184,10 @@ structure Uebernahme where
   bewirtschaftbar : Wertung := .offen
   /-- Z 4: abgesteckt, erläutert, auf Verlangen vorgezeigt, Gelegenheit zur Stellungnahme. -/
   abgestecktUndGehoert : Bool
-  /-- Z 5: Schlichtungstermin (Einwendungen an Ort und Stelle geprüft, Lösungen angestrebt, beraten). -/
+  /-- Z 5: Schlichtungstermin (Einwendungen an Ort und Stelle geprüft, Lösungen angestrebt, beraten) hat stattgefunden. -/
   schlichtungstermin : Bool
+  /-- Z 5: Eine nicht übernahmewillige Partei hat die Überprüfung verlangt. -/
+  ueberpruefungVerlangt : Bool
   /-- Z 6: Zustimmende. -/
   zustimmend : Nat
   /-- Z 6: Ablehnende. -/
@@ -185,18 +195,24 @@ structure Uebernahme where
   /-- Z 6: ohne Erklärung. -/
   schweigend : Nat
 
+/-- § 22 Abs 1 Z 5: Erfüllt, wenn der Termin stattfand oder niemand ablehnt. Lehnt jemand ab und verlangt die Überprüfung, muss er
+stattfinden. Ob er ohne Verlangen nötig ist, sagt der Wortlaut nicht eindeutig („auf deren Verlangen“ kann nur die Überprüfung
+meinen): `offen`. -/
+def schlichtung (termin verlangt : Bool) (ablehnend : Nat) : Wertung :=
+  if termin || ablehnend == 0 then .ja else if verlangt then .nein else .offen
+
 /-- § 22 Abs 1: Die Agrarbehörde kann die vorläufige Übernahme anordnen (`ja` heißt: sie darf). `offen` vor dem 1. Jänner 2014. -/
 def uebernahmeZulaessig (stichtag : Datum) (u : Uebernahme) : Wertung :=
   if gilt ⟨2014, 1, 1⟩ stichtag then
-    u.erforderlich.und ((Wertung.ofBool u.ausweisUndPlanRechtskraeftig).und (u.bewirtschaftbar.und
-      ((Wertung.ofBool u.abgestecktUndGehoert).und ((Wertung.ofBool u.schlichtungstermin).und
-        (.ofBool (AustrianLawLean.Flurverfassung.Zustimmung.zweiDrittelZustimmung u.zustimmend u.ablehnend u.schweigend))))))
+    (Wertung.ofBool (u.planErlassen && u.vorRechtskraftDesPlanes)).und (u.erforderlich.und ((Wertung.ofBool u.ausweisUndPlanRechtskraeftig).und (u.bewirtschaftbar.und
+      ((Wertung.ofBool u.abgestecktUndGehoert).und ((schlichtung u.schlichtungstermin u.ueberpruefungVerlangt u.ablehnend).und
+        (.ofBool (AustrianLawLean.Flurverfassung.Zustimmung.zweiDrittelZustimmung u.zustimmend u.ablehnend u.schweigend)))))))
   else .offen
 
 /-- Muster: alle Voraussetzungen erfüllt, drei Parteien ohne ausdrückliche Zustimmung. -/
 def musterUebernahme : Uebernahme :=
-  { erforderlich := .ja, ausweisUndPlanRechtskraeftig := true, bewirtschaftbar := .ja, abgestecktUndGehoert := true,
-    schlichtungstermin := true, zustimmend := 0, ablehnend := 0, schweigend := 3 }
+  { planErlassen := true, vorRechtskraftDesPlanes := true, erforderlich := .ja, ausweisUndPlanRechtskraeftig := true, bewirtschaftbar := .ja, abgestecktUndGehoert := true,
+    schlichtungstermin := true, ueberpruefungVerlangt := false, zustimmend := 0, ablehnend := 0, schweigend := 3 }
 
 /-! ## § 14, § 20, § 20a: Anträge, Begehren und Schadenersatz -/
 
@@ -205,15 +221,19 @@ def antragFrist (uebernahme antrag : Datum) : Option Bool :=
   if gilt ⟨2001, 9, 1⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
     some (antragRechtzeitig uebernahme antrag) else none
 
-/-- § 14 Abs 2 (nachträglicher Wertausgleich): Begehren an den früheren Eigentümer binnen zwei Monaten nach der Übernahme.
-§ 20 Abs 7 gibt dieselbe Frist für die Vergütung wegen Nichterfüllung der Übergangsverfügungen. -/
+/-- § 14 Abs 2 (nachträglicher Wertausgleich): Begehren an den früheren Eigentümer binnen zwei Monaten nach der Übernahme. -/
 def begehrenFrist (uebernahme tag : Datum) : Option Wertung :=
-  if gilt ⟨2001, 9, 1⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
+  if gilt ⟨1979, 9, 13⟩ uebernahme && !aussetzung2020 uebernahme (antragsfristEnde uebernahme) then
     some (begehrenRechtzeitig uebernahme tag) else none
+
+/-- § 20 Abs 7: Vergütung wegen Nichterfüllung der Übergangsverfügungen, binnen zwei Monaten nach der Übernahme. -/
+def verguetungFrist (uebernahme tag : Datum) : Option Wertung :=
+  if gilt ⟨2001, 9, 1⟩ uebernahme then begehrenFrist uebernahme tag else none
 
 /-- § 20a Abs 1: Schadenersatz bei gesetzwidriger Abfindung, Beschwerde innerhalb von vier Wochen ab Rechtskraft. -/
 def schadenersatz (gesetzwidrig : Wertung) (rechtskraft beschwerde : Datum) : Option Wertung :=
   if !gilt ⟨2014, 1, 1⟩ rechtskraft then none
+  else if gesetzwidrig == .nein then some .nein
   else if aussetzung2020 rechtskraft (vierWochenEnde rechtskraft) then some .offen
   else if Datum.lt beschwerde rechtskraft then some .offen
   else if Datum.le beschwerde (vierWochenEnde rechtskraft) then some gesetzwidrig
@@ -227,9 +247,11 @@ def ersatzBetrag (schaden bereitsGewaehrt : Nat) : Nat := schaden - bereitsGewae
 /-- § 25 Abs 2 und 4: Frist zur Kündigung ab Rechtskraft (Pacht drei Monate, Miete ein Monat). -/
 def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option Wertung :=
   if gilt ⟨1979, 9, 13⟩ rechtskraft && !aussetzung2020 rechtskraft (rechtskraft.plusMonate (if miete then 1 else 3)) then
-    some (kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
+    some (if Datum.lt kuendigung rechtskraft then .offen
+      else kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
 
-/-- § 25 Abs 2 und 4: Ende des Vertrages nach der Kündigung. -/
+/-- § 25 Abs 2 und 4: Ende des Vertrages nach der Kündigung (setzt eine fristgerechte Kündigung voraus, siehe
+`kuendigungsfrist`; die Funktion prüft das nicht). -/
 def vertragsende (miete : Bool) (kuendigung laufendEnde : Datum) (vereinbart : Option Datum) : Option Ende :=
   if gilt ⟨1979, 9, 13⟩ kuendigung then some (vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart) else none
 
@@ -245,11 +267,23 @@ theorem aufteilung_braucht_alle_ooe :
     aufzuteilen ⟨2026, 12, 25⟩ .ja 1 2 = .nein ∧ aufzuteilen ⟨2026, 12, 25⟩ .ja 2 2 = .ja ∧
       aufzuteilen ⟨2026, 12, 25⟩ .offen 2 2 = .offen ∧ aufzuteilen ⟨2026, 12, 25⟩ .ja 0 0 = .nein := by decide
 
-/-- Ohne Schlichtungstermin keine vorläufige Übernahme, auch wenn alle zustimmen. -/
+/-- Verlangt eine ablehnende Partei die Überprüfung und findet kein Schlichtungstermin statt, ist die vorläufige Übernahme nicht
+zulässig; ohne Ablehnende schadet das Fehlen nicht, ohne Verlangen bleibt es offen. -/
 theorem schlichtungstermin_noetig :
-    uebernahmeZulaessig ⟨2026, 12, 25⟩ musterUebernahme = .ja ∧
-      uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with schlichtungstermin := false, zustimmend := 3, schweigend := 0 } = .nein ∧
+    uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with schlichtungstermin := false, ueberpruefungVerlangt := true, zustimmend := 2, ablehnend := 1, schweigend := 0 } = .nein ∧
+      uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with schlichtungstermin := false, zustimmend := 2, ablehnend := 1, schweigend := 0 } = .offen ∧
+      uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with schlichtungstermin := false } = .ja ∧
       uebernahmeZulaessig ⟨2013, 12, 31⟩ musterUebernahme = .offen := by decide
+
+/-- § 22 Abs 1 Z 3 nach der Rechtsprechung: Maßgeblich ist, ob die Bewirtschaftung unmöglich ist, nicht ob die Zufahrt günstig ist. -/
+def bewirtschaftbarBeiZufahrt (dadurchUnmoeglich : Wertung) : Wertung := dadurchUnmoeglich.nicht
+
+/-- **Rechtsprechungssatz** (VwGH 99/07/0020, ECLI:AT:VWGH:1999:1999070020.X01): Eine ungünstige Zufahrt, die die Bewirtschaftung
+nicht unmöglich macht, steht der vorläufigen Übernahme nicht entgegen; macht sie sie unmöglich, ist sie nicht zulässig. -/
+theorem unguenstige_zufahrt_hindert_nicht :
+    uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with bewirtschaftbar := bewirtschaftbarBeiZufahrt .nein } = .ja ∧
+      uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with bewirtschaftbar := bewirtschaftbarBeiZufahrt .ja } = .nein := by
+  decide
 
 /-- Die Grenze von fünf Prozent bei besonderem Wert: ohne Zustimmung genau fünf Prozent bei Unvermeidlichkeit, sechs nie, mit
 Zustimmung immer. -/
@@ -279,7 +313,8 @@ example : nichtLandwirtschaftlichZulaessig ⟨2026, 12, 25⟩ false false .ja fa
 
 example : antragFrist ⟨2026, 7, 5⟩ ⟨2026, 9, 7⟩ = some true ∧ antragFrist ⟨2026, 7, 5⟩ ⟨2026, 9, 8⟩ = some false ∧
     begehrenFrist ⟨2026, 8, 5⟩ ⟨2026, 10, 5⟩ = some .ja ∧ begehrenFrist ⟨2026, 8, 5⟩ ⟨2026, 10, 6⟩ = some .nein ∧
-    antragFrist ⟨2001, 8, 31⟩ ⟨2001, 9, 1⟩ = none := by decide +kernel
+    antragFrist ⟨2001, 8, 31⟩ ⟨2001, 9, 1⟩ = none ∧ verguetungFrist ⟨2001, 8, 31⟩ ⟨2001, 9, 3⟩ = none ∧
+    verguetungFrist ⟨2026, 8, 5⟩ ⟨2026, 10, 5⟩ = some .ja := by decide +kernel
 
 example : schadenersatz .ja ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = some .ja ∧ schadenersatz .ja ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
     ersatzBetrag 100000 30000 = 70000 ∧ ersatzBetrag 100000 130000 = 0 := by decide +kernel

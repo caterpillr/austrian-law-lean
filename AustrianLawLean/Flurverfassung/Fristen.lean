@@ -26,6 +26,9 @@ Dieser Baustein hat keinen eigenen Geltungsbeginn; die Module der Länder prüfe
 * **„Binnen“ Monaten und Wochen:** Die Monatsfrist endet am Tag mit derselben Zahl (§ 32 Abs 2 AVG), bei fehlendem Tag am
   Monatsletzten; die Frist von vier Wochen am selben Wochentag.
 
+* **Handlung vor dem Fristbeginn (Lesart):** Ein Antrag oder Begehren vor der Übernahme gilt als rechtzeitig; „binnen zwei
+  Monaten nach“ wird nur als Ende der Frist gelesen.
+
 ## Befunde
 
 * **Verschobenes Ende (`antragsfrist_wochenende`):** Endet die zweimonatige Antragsfrist auf einem Samstag, ist der Montag
