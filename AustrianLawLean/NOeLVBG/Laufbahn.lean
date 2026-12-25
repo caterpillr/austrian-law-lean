@@ -1,0 +1,211 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# NÖ LVBG: Jubiläumsbelohnung und Übernahme in das unkündbare Dienstverhältnis (§§ 54, 57)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Niederösterreich, Landes-Vertragsbedienstetengesetz, Gesetzesnummer 20000667, abgerufen am
+25. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 54 (`LNO40071300`, seit
+30. Jänner 2024), § 57 (`LNO40006160`), § 71 Abs 15 (`LNO40085439`).
+
+Zitate:
+* **§ 54 Abs 2**: „Dem Vertragsbediensteten gebührt eine Jubiläumsbelohnung jeweils im Monat November des Jahres, in dem er eine
+  Dienstzeit von 25, 30 und von 40 Jahren vollendet. Jene beträgt bei einer Dienstzeit von 25 Jahren 300 v.H., von 30 Jahren 100 v.H.
+  und bei einer Dienstzeit von 40 Jahren 300 v.H.“ des Monatsentgeltes samt Zulagen, Kinderzuschuss und eines der Familienbeihilfe
+  entsprechenden Betrages.
+* **§ 54 Abs 4**: „Die Jubiläumsbelohnung für eine Dienstzeit von 25, 30 und 40 Jahren gebührt schon, wenn der Vertragsbedienstete
+  diesen Zeitraum vollendet hat und sein Dienstverhältnis vor November endet.“
+* **§ 54 Abs 5**: „Die Jubiläumsbelohnung wird erst ausbezahlt, wenn der Vertragsbedienstete mindestens fünf Jahre beim Land
+  Niederösterreich Dienst geleistet hat.“
+* **§ 54 Abs 7**: „nach Vollendung einer Dienstzeit von 20 Jahren aus den Gründen des § 60 Abs. 1 lit.d, lit.f, Abs. 2 oder Abs. 3
+  endet, gebührt ihm eine Jubiläumsbelohnung wie bei einer Dienstzeit von 25 Jahren, jedoch im Ausmaß von 1/25 pro Dienstjahr.“
+* **§ 54 Abs 8**: „Der Vertragsbedienstete verliert den Anspruch auf die Jubiläumsbelohnung, wenn er ohne wichtigen Grund vorzeitig
+  austritt oder aus seinem Verschulden entlassen wird.“
+* **§ 57 Abs 1**: „Der Vertragsbedienstete ist in ein unkündbares Dienstverhältnis zu übernehmen, wenn a) die Dienstzeit zehn Jahre
+  gedauert hat, b) er die für seinen Dienstzweig vorgeschriebene Dienstprüfung erfolgreich abgelegt hat, c) die Dienstbeschreibung für
+  die letzten zwei Jahre mindestens auf “Durchschnitt” lautet und d) er für seine Verwendung gesundheitlich geeignet ist.“
+* **§ 57 Abs 2**: „Werden die für die Übernahme in das unkündbare Dienstverhältnis gemäß Abs. 1 lit. a geforderten Voraussetzungen in
+  der Zeit zwischen 2. Oktober und 1. April (beide Daten einschließlich) erfüllt, so findet die Übernahme am 1. Jänner, sonst am
+  1. Juli statt.“
+
+## Geltungsbeginn
+
+`jubilaeum` und die Funktionen zu Abs 7 nehmen den Tag der Fälligkeit bzw. des Endes und geben vor dem 30. Jänner 2024 `none`: Die
+frühere Fassung des Abs 5 („gebührt erst“) lässt den Anspruch selbst später entstehen. Für Dienstverhältnisse vor dem
+Monatsersten nach Kundmachung von LGBl. 2300-47 rechnet § 71 Abs 15 die Dienstzeit anders; die Dienstjahre sind Eingabe. Die
+§ 57-Funktionen nehmen das Datum und geben vor 2015 `none`.
+
+## Rechtsprechung
+
+Abgefragt am 25. 12. 2026 mit ‚NÖ LVBG‘ (Justiz sieben, Vwgh zwei Rechtssätze): keiner zu §§ 54 oder 57.
+
+## Befunde
+
+* **Das 30-Jahr-Jubiläum ist ein Drittel der anderen** (`jubilaeum_hoehen`): 300, 100 und 300 v.H.
+* **Die anteilige Belohnung nach Abs 7 erreicht bei 25 Dienstjahren die volle** (`anteil_bei_25`) und bei 20 Jahren vier Fünftel.
+* **Der Übernahmetermin ist im Jahr offen.** § 57 Abs 2 nennt den Monat, nicht das Jahr: Nach der Lesart des nächstgelegenen Termins
+  liegt er bei Erfüllung im März im abgelaufenen Jänner, nach der des folgenden Termins ein Jahr später (`uebernahme_lesarten`).
+
+## Lesarten
+
+* § 54 Abs 2: Der Grundbetrag ist die Summe aus Bezügen und dem der Familienbeihilfe entsprechenden Betrag (Eingabe).
+* § 54 Abs 7: ‚Dienstjahr‘ sind vollendete Jahre; über 25 Jahre gilt die volle Belohnung nach Abs 2 (das Ergebnis deckelt).
+* § 57 Abs 1 lit a: zehn Jahre als 120 vollendete Monate (Eingabe in Monaten).
+
+## Nicht modelliert
+
+* § 54 Abs 1 (Anerkennung, Ermessen), Abs 3 (welche Zeiten zählen), Abs 4 Satz 1 und 2 (Anwendung des § 49 Abs 5 DPL 1972), Abs 6
+  (durchschnittliches Beschäftigungsausmaß).
+* § 57 Abs 1 Satz 2 (welche Zeiten zur Dienstzeit zählen), § 58 (gesundheitlich nicht geeignete Bedienstete).
+-/
+
+-- Modultabelle: §§ 54 Abs 2, 5, 7, 8 und 57 NÖ LVBG (Jubiläumsbelohnung, Übernahme) | `jubilaeum_hoehen`, `anteil_bei_25`, `uebernahme_lesarten`, `verlust_abs8`
+
+namespace AustrianLawLean.NOeLVBG.Laufbahn
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Beginn der modellierten Fassung des § 54. -/
+def fassungsbeginn54 : Datum := ⟨2024, 1, 30⟩
+
+/-- § 54 Abs 2: Hundertsatz nach der vollendeten Dienstzeit in Jahren; `none` für andere Jahre. -/
+def satzProzent (jahre : Nat) : Option Nat :=
+  if jahre = 25 then some 300 else if jahre = 30 then some 100 else if jahre = 40 then some 300 else none
+
+/-- 300, 100 und 300 v.H.; dazwischen nichts. -/
+theorem jubilaeum_hoehen :
+    satzProzent 25 = some 300 ∧ satzProzent 30 = some 100 ∧ satzProzent 40 = some 300 ∧ satzProzent 24 = none ∧
+    satzProzent 35 = none := by decide
+
+/-- Angaben zur Auszahlung. -/
+structure Stand where
+  /-- Vollendete Jahre Dienstzeit, für die das Jubiläum eintritt. -/
+  dienstjahre : Nat
+  /-- Jahre Dienstleistung beim Land Niederösterreich (Abs 5). -/
+  jahreBeimLand : Nat
+  /-- Grundbetrag in Cent (Bezüge des November bzw. des letzten Monats samt Familienbeihilfebetrag). -/
+  grundCent : Nat
+  /-- Ohne wichtigen Grund vorzeitig ausgetreten (Abs 8)? -/
+  unbegruendeterAustritt : Wertung
+  /-- Aus seinem Verschulden entlassen (Abs 8)? -/
+  verschuldeteEntlassung : Wertung
+
+/-- Was gebührt. -/
+inductive Ergebnis where
+  /-- Betrag in Cent, sofort auszahlbar. -/
+  | betrag (cent : Nat)
+  /-- Gebührt, wird aber erst nach fünf Jahren beim Land ausbezahlt (Abs 5). -/
+  | aufgeschoben (cent : Nat)
+  /-- Anspruch verloren (Abs 8). -/
+  | verloren
+  /-- Kein Jubiläumsjahr. -/
+  | keinJubilaeum
+  /-- Hängt von einer offenen Wertung ab. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 54 Abs 2, 4, 5 und 8 zum Tag der Fälligkeit. -/
+def jubilaeum (stichtag : Datum) (s : Stand) : Option Ergebnis :=
+  if Datum.lt stichtag fassungsbeginn54 then none else
+  some <|
+    match satzProzent s.dienstjahre with
+    | none => .keinJubilaeum
+    | some p =>
+      match Wertung.oder s.unbegruendeterAustritt s.verschuldeteEntlassung with
+      | .ja => .verloren
+      | .offen => .offen
+      | .nein =>
+        if s.jahreBeimLand < 5 then .aufgeschoben (s.grundCent * p / 100) else .betrag (s.grundCent * p / 100)
+
+/-- Beispiel: 25 Dienstjahre, zehn beim Land, Grundbetrag 3 000 Euro. -/
+def beispielStand : Stand := ⟨25, 10, 300000, .nein, .nein⟩
+
+/-- 9 000 Euro; mit vier Jahren beim Land aufgeschoben, mit fünf nicht; vor der Fassung `none`. -/
+theorem jubilaeum_beispiele :
+    jubilaeum ⟨2026, 11, 1⟩ beispielStand = some (.betrag 900000) ∧
+    jubilaeum ⟨2026, 11, 1⟩ { beispielStand with jahreBeimLand := 4 } = some (.aufgeschoben 900000) ∧
+    jubilaeum ⟨2026, 11, 1⟩ { beispielStand with jahreBeimLand := 5 } = some (.betrag 900000) ∧
+    jubilaeum ⟨2026, 11, 1⟩ { beispielStand with dienstjahre := 30 } = some (.betrag 300000) ∧
+    jubilaeum ⟨2026, 11, 1⟩ { beispielStand with dienstjahre := 29 } = some .keinJubilaeum ∧
+    jubilaeum ⟨2023, 11, 1⟩ beispielStand = none := by decide
+
+/-- § 54 Abs 8: Austritt ohne wichtigen Grund oder verschuldete Entlassung kosten den Anspruch, ein offener Grund lässt ihn offen. -/
+theorem verlust_abs8 :
+    jubilaeum ⟨2026, 11, 1⟩ { beispielStand with unbegruendeterAustritt := .ja } = some .verloren ∧
+    jubilaeum ⟨2026, 11, 1⟩ { beispielStand with verschuldeteEntlassung := .ja } = some .verloren ∧
+    jubilaeum ⟨2026, 11, 1⟩ { beispielStand with verschuldeteEntlassung := .offen } = some .offen ∧
+    jubilaeum ⟨2026, 11, 1⟩ { beispielStand with unbegruendeterAustritt := .offen, verschuldeteEntlassung := .ja } =
+      some .verloren := by decide
+
+/-- § 54 Abs 7: Ende durch § 60 Abs 1 lit d oder f, Abs 2 oder Abs 3 nach 20 Dienstjahren: 1/25 der Belohnung für 25 Jahre je
+Dienstjahr, in Cent abgerundet, höchstens das Ganze. `none`, wenn Abs 7 nicht gilt (Ende aus anderem Grund oder unter 20 Jahren). -/
+def anteilCent (endegrundAbs7 : Bool) (dienstjahre grundCent : Nat) : Option Nat :=
+  if endegrundAbs7 && decide (20 ≤ dienstjahre) then some (grundCent * 3 * min dienstjahre 25 / 25) else none
+
+/-- Bei 25 Jahren das Ganze, bei 20 vier Fünftel, bei 19 oder anderem Grund nichts aus Abs 7. -/
+theorem anteil_bei_25 :
+    anteilCent true 25 300000 = some 900000 ∧ anteilCent true 26 300000 = some 900000 ∧
+    anteilCent true 20 300000 = some 720000 ∧ anteilCent true 19 300000 = none ∧ anteilCent false 25 300000 = none := by decide
+
+/-- Die anteilige Belohnung übersteigt nie die volle. -/
+theorem anteil_hoechstens_voll (j g c : Nat) (h : anteilCent true j g = some c) : c ≤ g * 3 := by
+  unfold anteilCent at h
+  split at h
+  · simp only [Option.some.injEq] at h
+    subst h
+    apply Nat.div_le_of_le_mul
+    rw [Nat.mul_comm 25]
+    exact Nat.mul_le_mul_left _ (Nat.min_le_right _ _)
+  · simp at h
+
+example : (720000 : Nat) ≤ 300000 * 3 := anteil_hoechstens_voll 20 300000 720000 (by decide)
+
+/-- § 57 Abs 1: die vier Voraussetzungen. -/
+structure Voraussetzungen where
+  /-- Vollendete Monate Dienstzeit (lit a). -/
+  dienstMonate : Nat
+  /-- Vorgeschriebene Dienstprüfung abgelegt, oder keine vorgeschrieben (lit b)? -/
+  dienstpruefung : Bool
+  /-- Dienstbeschreibung der letzten zwei Jahre mindestens ‚Durchschnitt‘ (lit c)? -/
+  beschreibungDurchschnitt : Bool
+  /-- Gesundheitlich geeignet (lit d)? -/
+  geeignet : Wertung
+
+/-- § 57 Abs 1: Ist zu übernehmen? -/
+def zuUebernehmen (v : Voraussetzungen) : Wertung :=
+  if v.dienstMonate < 120 || v.dienstpruefung = false || v.beschreibungDurchschnitt = false then .nein else v.geeignet
+
+/-- 119 Monate reichen nicht, 120 schon; bei offener Eignung offen, bei feststehendem Mangel nein. -/
+theorem zuUebernehmen_beispiele :
+    zuUebernehmen ⟨119, true, true, .ja⟩ = .nein ∧ zuUebernehmen ⟨120, true, true, .ja⟩ = .ja ∧
+    zuUebernehmen ⟨120, true, true, .offen⟩ = .offen ∧ zuUebernehmen ⟨120, false, true, .offen⟩ = .nein ∧
+    zuUebernehmen ⟨120, true, false, .ja⟩ = .nein := by decide
+
+/-- Liegt der Tag der Erfüllung im Fenster 2. Oktober bis 1. April (Jännertermin)? -/
+def jaennerFenster (d : Datum) : Bool :=
+  decide (d.monat < 4 ∨ (d.monat = 4 ∧ d.tag ≤ 1) ∨ 10 < d.monat ∨ (d.monat = 10 ∧ 2 ≤ d.tag))
+
+/-- § 57 Abs 2, Lesart ‚nächstgelegener Termin‘: der 1. Jänner bzw. 1. Juli, der höchstens rund drei Monate vom Tag entfernt ist. -/
+def terminNaechstgelegen (d : Datum) : Datum :=
+  if jaennerFenster d then (if 10 ≤ d.monat then ⟨d.jahr + 1, 1, 1⟩ else ⟨d.jahr, 1, 1⟩) else ⟨d.jahr, 7, 1⟩
+
+/-- § 57 Abs 2, Lesart ‚folgender Termin‘: der erste 1. Jänner bzw. 1. Juli nach dem Tag. -/
+def terminFolgend (d : Datum) : Datum :=
+  if jaennerFenster d then ⟨d.jahr + 1, 1, 1⟩
+  else if d.monat < 7 then ⟨d.jahr, 7, 1⟩ else ⟨d.jahr + 1, 7, 1⟩
+
+/-- Beide Lesarten; `none` vor 2015. Stimmen sie überein, steht der Termin fest. -/
+def termin (erfuellt : Datum) : Option (Datum × Datum) :=
+  if erfuellt.jahr < 2015 then none else some (terminNaechstgelegen erfuellt, terminFolgend erfuellt)
+
+/-- Die Grenzen des Fensters und der Unterschied der Lesarten: Erfüllt im März liegt der nächstgelegene Jänner zurück; erfüllt im
+Juni und im November stimmen die Lesarten überein, im September nicht. -/
+theorem uebernahme_lesarten :
+    termin ⟨2026, 4, 1⟩ = some (⟨2026, 1, 1⟩, ⟨2027, 1, 1⟩) ∧ termin ⟨2026, 4, 2⟩ = some (⟨2026, 7, 1⟩, ⟨2026, 7, 1⟩) ∧
+    termin ⟨2026, 10, 1⟩ = some (⟨2026, 7, 1⟩, ⟨2027, 7, 1⟩) ∧ termin ⟨2026, 10, 2⟩ = some (⟨2027, 1, 1⟩, ⟨2027, 1, 1⟩) ∧
+    termin ⟨2014, 6, 1⟩ = none := by decide
+
+end AustrianLawLean.NOeLVBG.Laufbahn
