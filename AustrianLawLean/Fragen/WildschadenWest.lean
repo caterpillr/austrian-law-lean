@@ -26,7 +26,8 @@ theorem frage_bgld_meldung :
   decide +kernel
 
 open BgldJagdG.Wildschaden in
-/-- **Frage:** Mein Feld im Burgenland liegt weit von jedem Haus, niemand hat eine Vereinbarung oder Meldepflicht verletzt.
+/-- **Frage:** Mein Feld im Burgenland liegt weit von jedem Haus, niemand hat eine Vereinbarung oder Meldepflicht verletzt, niemand kirrt ohne meine
+    Zustimmung, und mein Grund ist nicht zu drei Vierteln umfriedet.
     Bekomme ich den ganzen Wildschaden?
     **Antwort:** Nein, 90 %; und nur, soweit die Beiträge des Reviers die Höchsthaftungsgrenze nicht übersteigen (§ 105 Abs 2). -/
 theorem frage_bgld_prozent :

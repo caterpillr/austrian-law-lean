@@ -23,7 +23,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 59 gilt in der modellierten Fassung ab 1. Oktober 2008; § 60 ab 2008 mit einer Änderung 2014, die nur den Gebührenmaßstab
-betrifft. Die Übergangsbestimmungen (§§ 69 bis 72) enthalten keine Regel zum Schadenersatz. Die Funktionen mit Datum der
+betrifft. Von den Übergangsbestimmungen (§§ 69 bis 72) berührt § 69 Abs 7 den Wildschaden: bei Inkrafttreten bestehende Übereinkommen über
+eine Pauschalvergütung für Wildschäden bleiben unberührt (siehe ‚Nicht modelliert‘). Die Funktionen mit Datum der
 Haftung geben für frühere Schäden `none`.
 
 ## Rechtsprechung
@@ -42,6 +43,8 @@ Jagdgesetz Schalenwild‘: 0 Treffer), 25. Dezember 2026. Keine zitiert.
 
 ## Nicht modelliert
 
+* § 69 Abs 7: bestehende Übereinkommen zwischen Jagdberechtigtem und Jagdausschuss über eine Pauschalvergütung für Wildschäden
+  bleiben unberührt, mit § 90 Abs 2 des früheren Gesetzes (nicht gelesen). Wie sich das auf den Anspruch auswirkt, ist offen.
 * Anrechnung nach § 59 Abs 5, die Streitentscheidung der Behörde nach § 59 Abs 3 Satz 2.
 * Bestellung der Schlichter (§ 60 Abs 2), Besichtigungen (Abs 3), Höhe der Gebühren (Abs 5 Satz 1), Zahlungsanspruch nach dem
   Rechtsweg; Verjährung nach dem ABGB.
@@ -54,7 +57,7 @@ Jagdgesetz Schalenwild‘: 0 Treffer), 25. Dezember 2026. Keine zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 59, 60 Vorarlberger Jagdgesetz | `nur_schalenwild_hasen_dachse`
+-- Modultabelle: §§ 59, 60 Vorarlberger Jagdgesetz | `nur_schalenwild_hasen_dachse` (ausgewiesen)
 
 namespace AustrianLawLean.VbgJagdG.Wildschaden
 
@@ -121,7 +124,7 @@ structure Schaden where
   deriving DecidableEq, Repr
 
 /-- § 59: Ist der Schaden zu ersetzen? `none` vor dem 1. Oktober 2008 und bei anderer Vereinbarung. Abs 2 bis 4 betreffen nur
-    Wildschäden; die Befreiung nach Abs 3 greift nur bei `sonstigerBewuchs`, nie bei Feldfrüchten. -/
+    Wildschäden; die Befreiung nach Abs 3 greift nur bei `sonstigerBewuchs`, nie bei Feldfrüchten. Die Befreiung nach Abs 3 verlangt nach dem Wortlaut besonders gefährdeten forstlichen Bewuchs; das prüft die Funktion nicht, sondern setzt es mit dem Feld `schutzmittelNichtAngebracht` voraus. -/
 def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
   if Datum.lt tag geltungsbeginn || s.vereinbarung then none
   else some <|
@@ -203,7 +206,7 @@ def rechtsweg (eintritt antrag heute : Datum) (stand : Ausgang) : Wertung :=
 
 /-! ## Sätze -/
 
-/-- Wildschaden durch anderes Wild wird nach § 59 nicht ersetzt, und Hasen und Dachse nur an Feldfrüchten. -/
+/-- Wildschaden durch anderes Wild wird nach § 59 nicht ersetzt, und Hasen und Dachse nur an Feldfrüchten. (ausgewiesen: entfaltet die Definition) -/
 theorem nur_schalenwild_hasen_dachse (g : Gegenstand) :
     erfasst .anderesWild g = false ∧ (erfasst .haseOderDachs g = true ↔ g = .feldfrucht) := by
   cases g <;> simp [erfasst]

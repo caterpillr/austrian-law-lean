@@ -210,7 +210,7 @@ def aliquot (grenze summe eigen : Nat) : Nat :=
 /-! ## Geltendmachung (§ 112) -/
 
 /-- Liegt `tag` noch in der Frist mit dem rechnerischen Ende `ende`? Wochenende und Feiertag nach Art 5 EuFrÜb (**Lesart**: die
-    Vorgabe des Zivilrechts in `Grundlagen.Fristende`; das Gesetz nennt keine Regel). -/
+    Vorgabe des Zivilrechts in `Grundlagen.Fristende`; das Gesetz nennt keine Regel). § 115 Abs 1 verweist für Verfahren über Ansprüche auf das AVG; ob das die Meldefrist erfasst, ist nicht entschieden (nach § 33 Abs 2 AVG wäre der 24. Dezember kein letzter Tag). -/
 def bis (ende tag : Datum) : Wertung :=
   if ende.jahr < 2000 || tag.jahr < 2000 then .offen
   else (Fristfunktion.zivilrecht.ende argKalender ende.toTag).rechtzeitig tag.toTag
@@ -253,12 +253,12 @@ def gewahrt (m : Meldung) : Option Wertung :=
     else (bisHoechst (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet).und
       ((bis (m.bekannt.plusTage (meldefristTage m.wald)) m.gemeldet).oder m.entschuldigt)
 
-/-- § 112 Abs 2 Satz 1: Besteht kein Einvernehmen, ist binnen zwei Wochen ein Schlichtungsorgan zu verständigen. -/
+/-- § 112 Abs 2 Satz 1: Besteht kein Einvernehmen, ist binnen zwei Wochen ein Schlichtungsorgan zu verständigen. Auch hier erlischt nach § 112 Abs 3 Satz 1 bei Versäumung der Anspruch, außer die Frist wurde unverschuldet versäumt; das prüft die Funktion nicht. -/
 def schlichterRechtzeitig (keinEinvernehmenSeit verstaendigt : Datum) : Wertung :=
   bis (keinEinvernehmenSeit.plusTage 14) verstaendigt
 
 /-- § 112 Abs 4 Satz 2: Die Verständigung vor der Ernte muss spätestens eine Woche vor dem voraussichtlichen Erntetag erfolgen
-    (rückwärts gerechnet; fällt das Ende auf einen freien Tag, ist offen, ob es vorrückt). -/
+    (rückwärts gerechnet; fällt das Ende auf einen freien Tag, ist offen, ob es vorrückt). Die Folge der Versäumung und die Entschuldigung nach § 112 Abs 3 prüft die Funktion nicht. -/
 def ernteanzeigeRechtzeitig (ernte verstaendigt : Datum) : Wertung :=
   if ernte.jahr < 2000 || verstaendigt.jahr < 2000 then .offen
   else (Fristfunktion.rueckwaerts.ende argKalender (ernte.toTag - 7)).rechtzeitig verstaendigt.toTag

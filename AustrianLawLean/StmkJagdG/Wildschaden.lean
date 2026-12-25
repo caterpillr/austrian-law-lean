@@ -47,8 +47,10 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §64"`: 1 Treffer; `"Jag
 ## Nicht modelliert
 
 * Wechselwild (§ 65), ausgebrochenes Schalenwild (§ 66: Abschusspflicht, keine Ersatzregel), Rückgriff (§ 67).
-* § 63 Abs 1 Satz 3 erster Halbsatz (Ausschaufeln bei Schnee), letzter Satz (Verletzungsgefahr der Vorkehrungen) und Abs 2
-  (ortsübliches Einfrieden intensiver Kulturen: keine genannte Rechtsfolge), Vorkehrungen gegen Wildschäden (§ 62).
+* § 63 Abs 1 Satz 5 (Ausschaufeln bei Schnee), letzter Satz (Verletzungsgefahr der Vorkehrungen) und Abs 2
+  (ortsübliches Einfrieden intensiver Kulturen: keine genannte Rechtsfolge), Vorkehrungen gegen Wildschäden (§ 62), darunter der Ausschluss des
+  Ersatzes nach § 62 Abs 4, wenn der Zweck angeordneter Vorkehrungen durch ein Verschulden der oder des Geschädigten vereitelt
+  worden ist: `haftet` prüft das nicht.
 * Schadensermittlung (§§ 68, 69), Schiedsrichter (§ 70), Besichtigung und ihre Fristen (§ 71 Abs 2 Satz 2 bis 5, Abs 3), Kosten
   (§ 71 Abs 4 letzte Sätze), einstweilige Verfügung (§ 73).
 * `haftet` prüft die Vorkehrungen nach § 63 nicht („nur dann zu ersetzen“): `baumschutzGenuegt` und `zaunGenuegt` stehen für
@@ -61,7 +63,7 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §64"`: 1 Treffer; `"Jag
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 63, 64, 71, 72 Steiermärkisches Jagdgesetz 1986 | `ausschluss_nach_jagdgesetz`
+-- Modultabelle: §§ 63, 64, 71, 72 Steiermärkisches Jagdgesetz 1986 | `ausschluss_nach_jagdgesetz` (ausgewiesen)
 
 namespace AustrianLawLean.StmkJagdG.Wildschaden
 
@@ -109,7 +111,7 @@ inductive Haftung where
   deriving DecidableEq, Repr
 
 /-- § 64 Abs 1 und 3: Haftung am Tag `tag` des Schadens; `none` vor dem 6. Februar 2015. Abs 3 spricht von Schäden, „welche vom
-    Wild“ verursacht wurden, und trifft darum nur lit b. Die Vorkehrungen nach § 63 sind hier nicht geprüft. -/
+    Wild“ verursacht wurden, und trifft darum nur lit b. Die Vorkehrungen nach § 63 sind hier nicht geprüft. Nicht geprüft sind auch die Untergrenze von 100 Euro (§ 71 Abs 1, siehe `gewahrt`) und der Ausschluss nach § 62 Abs 4 (Vereitelung der Vorkehrungen durch Verschulden). -/
 def haftet (tag : Datum) (s : Schaden) : Option Haftung :=
   if Datum.lt tag beginn2015 then none
   else some <|
@@ -121,7 +123,7 @@ def haftet (tag : Datum) (s : Schaden) : Option Haftung :=
 /-! ## Gärten und Bäume (§ 63 Abs 1) -/
 
 /-- § 63 Abs 1 Satz 1 und 2: Bäume sind mit Stammschutzhüllen oder Baumkörben bis 120 cm Höhe zu schützen, an die das Wild nicht
-    durchkommt. `none` vor dem 6. Februar 2024 (frühere Fassung `LST40012137`: Einbinden mit Stroh). -/
+    durchkommt. `none` vor dem 6. Februar 2024 (frühere Fassung `LST40012137`: Einbinden mit Stroh). **Lesart:** ‚sowie‘ ist als Aufzählung zweier je für sich genügender Vorkehrungen gelesen; die Gegenlesart verlangt beide. -/
 def baumschutzGenuegt (tag : Datum) (hoeheCm : Nat) (wildKommtAnDenStamm : Bool) : Option Bool :=
   if Datum.lt tag beginn2024 then none else some (decide (120 ≤ hoeheCm) && !wildKommtAnDenStamm)
 
@@ -154,7 +156,7 @@ inductive Form where
   | ohneNachweis
   deriving DecidableEq, Repr
 
-/-- § 71 Abs 1: Genügt die Form am Tag des Schadens? -/
+/-- § 71 Abs 1: Genügt die Form am Tag des Schadens? **Lesart:** ‚schriftlich‘ gilt auch für den sonstigen Nachweis; die Gegenlesart ließe eine nachweisbare mündliche Meldung genügen. -/
 def formGenuegt (tag : Datum) : Form → Bool
   | .empfangsbestaetigung => true
   | .einschreiben => true
@@ -235,7 +237,7 @@ theorem ohne_meldung_in_zwei_wochen (m : Meldung) (h : Datum.lt m.schadenstag be
   simp only [h, hs, Bool.false_eq_true, ↓reduceIte, ite_self]
 
 /-- Ein Schaden durch Wild ohne Jagdzeit, auf dem Golfplatz oder während des Ruhens der Jagd fällt nicht unter § 64; das ist
-    Aussage nur über das Jagdgesetz, nicht über das ABGB. -/
+    Aussage nur über das Jagdgesetz, nicht über das ABGB. (ausgewiesen: entfaltet die Definition) -/
 theorem ausschluss_nach_jagdgesetz (tag : Datum) (s : Schaden) (h : Datum.lt tag beginn2015 = false)
     (hw : s.verursacher = .wild) (ha : s.wildMitJagdzeit = false ∨ s.golfplatz = true ∨ s.jagdRuht = true) :
     haftet tag s = some .nichtNachJagdgesetz := by
