@@ -23,12 +23,12 @@ werden muss. -/
 theorem frage_ktn_umbettung :
     AustrianLawLean.KtnBStG.Grab.exhumierung ⟨2026, 3, 1⟩ false .ja .umbettung .ja = some .moeglich := by decide
 
-/-- **Frage:** Ihr Grab in Kärnten läuft am 1. März 2027 ab. Muss Ihnen der Friedhof das schon im Herbst 2026 sagen?
-**Antwort:** Ja. Die Mitteilung muss mindestens sechs Monate vorher kommen, also spätestens am 1. September 2026. Bis dahin
-reicht der Herbstanfang; eine Mitteilung ab 3. September 2026 ist zu spät. -/
+/-- **Frage:** Ihr Grab in Kärnten läuft am 1. März 2027 ab. Muss Ihnen der Friedhof das schon bis Anfang September 2026 sagen?
+**Antwort:** Ja. Die Mitteilung muss mindestens sechs Monate vorher kommen, also spätestens am 1. September 2026. Eine
+Mitteilung am 2. September 2026 ist zu spät. -/
 theorem frage_ktn_mitteilung :
     AustrianLawLean.KtnBStG.Grab.mitteilungRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
-    AustrianLawLean.KtnBStG.Grab.mitteilungRechtzeitig ⟨2026, 9, 3⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
+    AustrianLawLean.KtnBStG.Grab.mitteilungRechtzeitig ⟨2026, 9, 2⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Werden Sie in Kärnten nach dem Bestattungsgesetz bestraft, wenn Sie die Asche Ihrer Eltern vermischen?
 **Antwort:** Offen. Das Vermischen ist verboten (außer bei einem tot- oder neugeborenen Kind mit der Mutter und beim

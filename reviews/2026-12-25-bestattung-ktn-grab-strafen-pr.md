@@ -105,3 +105,13 @@ Theoremnamen sonst eindeutig. `tools/stellen.py --streng` prüft die drei Module
 | 8 | umbenannt in `benuetzungsdauer_grenzen_ktn` |
 | 9 | LVwG Kärnten KLVwG-981/5/2018 ergänzt (Volltext am 25. 12. 2026 gelesen) |
 | 10 | Fragen zur Umbettung und zur Mitteilung neu gefasst; Annahme „nach der Auflassung übergeben“ bei `verwahrungEndet` in beiden Modulen ergänzt |
+
+## Schlussdurchsicht (Steiermark und Kärnten)
+
+| Fund | Erledigung |
+|---|---|
+| `KtnBStG/Totenbeschau.lean`: Die Funktion zu § 10 Abs 3 nannte eine Obduktion ohne Zustimmung allgemein unzulässig; für Krankenanstalten gilt eigenes Recht (§ 10 Abs 2) | umbenannt in `grundlageNachParagraph10Abs3`, sagt nur noch, ob die Grundlage des Abs 3 vorliegt; Abgrenzung im Kopf |
+| `KtnBStG/Grab.lean`, `ueberpruefungRechtzeitig`: Aschen-Sonderanlagen, deren frühere Fünfjahresfrist vor dem 1. August 2019 ablief, ergaben `ja` | `offen`, Beispiel auf beiden Seiten |
+| `KtnBStG/Grab.lean`, `verwahrungEndet`: Auflassung vor dem 1. Dezember 2018 ergab `nein` | `offen`, Beispiel auf beiden Seiten |
+| Frage zur Mitteilung: unklarer Satz zum Herbstanfang, 2. September 2026 nicht genannt | neu gefasst, der 2. September ist belegt |
+| `StmkLBG/Grab.lean`, `pruefintervall_verlaengert`: Kommentar nannte den 4. Mai 2025 verspätet, das Modell sagt `offen` | Kommentar berichtigt, 5. Mai 2025 ergänzt |

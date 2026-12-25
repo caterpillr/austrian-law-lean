@@ -94,6 +94,8 @@ betrifft nur die aufschiebende Wirkung in einer Gewerbesache. Sonst zu diesen Be
 
 ## Nicht modelliert
 
+* Obduktionen in Krankenanstalten nach dem Krankenanstaltenrecht (§ 10 Abs 2 lässt die Kärntner Krankenanstaltenordnung 1999
+  unberührt).
 * §§ 1, 4, 5, 7, 9 (Anzeigeinhalt, Auskünfte, Behandlungsbericht, Befunde, Vergütung), § 6 Abs 2 bis 11 (Bestellung der
   Totenbeschauer), § 8 Abs 2 und 5, §§ 11 und 12 (Durchführung der Obduktion), § 15 Abs 1, 3 und 4, § 17 (Anlagen), § 16
   Abs 1, 4 und 6, § 23, § 23a Abs 1 und 3.
@@ -186,8 +188,10 @@ Angehörigen gleichen Grades (`true` = zugestimmt); ist niemand berufen, fehlt d
 def zustimmungErteilt (erklaerungen : List Bool) : Bool :=
   !erklaerungen.isEmpty && erklaerungen.all id
 
-/-- § 10 Abs 3: Ist eine behördlich nicht angeordnete Obduktion zulässig? -/
-def privateObduktionZulaessig (stichtag : Datum) (schriftlicheVerfuegung : Bool) (erklaerungen : List Bool) : Option Bool :=
+/-- § 10 Abs 3: Liegt für eine behördlich nicht angeordnete Obduktion die dort verlangte Grundlage vor (schriftliche Verfügung oder
+schriftliche Zustimmung)? `false` heißt nicht, dass jede Obduktion unzulässig ist: Für Krankenanstalten gilt eigenes Recht (§ 10
+Abs 2 verweist auf die Kärntner Krankenanstaltenordnung 1999), das hier nicht modelliert ist. -/
+def grundlageNachParagraph10Abs3 (stichtag : Datum) (schriftlicheVerfuegung : Bool) (erklaerungen : List Bool) : Option Bool :=
   ab inKraft2019 stichtag (schriftlicheVerfuegung || zustimmungErteilt erklaerungen)
 
 /-! ## § 15 Abs 2: Aufbahrung außerhalb der Halle -/
@@ -314,9 +318,9 @@ theorem ein_nein_genuegt (e : List Bool) (h : false ∈ e) : zustimmungErteilt e
 
 /-- Beispiele zu § 10 Abs 3. -/
 example : zustimmungErteilt [true, true] = true ∧ zustimmungErteilt [true, false] = false ∧ zustimmungErteilt [] = false ∧
-    privateObduktionZulaessig ⟨2026, 3, 1⟩ true [false] = some true ∧
-    privateObduktionZulaessig ⟨2026, 3, 1⟩ false [true] = some true ∧
-    privateObduktionZulaessig ⟨2026, 3, 1⟩ false [] = some false := by decide
+    grundlageNachParagraph10Abs3 ⟨2026, 3, 1⟩ true [false] = some true ∧
+    grundlageNachParagraph10Abs3 ⟨2026, 3, 1⟩ false [true] = some true ∧
+    grundlageNachParagraph10Abs3 ⟨2026, 3, 1⟩ false [] = some false := by decide
 
 /-- § 15 Abs 2: ohne Halle ohne Bedenken zu erteilen; mit Halle bei Ortsüblichkeit, sonst offen; mit Bedenken nie. -/
 example : aufbahrungAusserhalb ⟨2026, 3, 1⟩ false .ja .nein = some .zuErteilen ∧

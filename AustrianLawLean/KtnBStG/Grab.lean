@@ -70,6 +70,8 @@ der Handlung, bei Fristen der Tag, der geprüft wird.
   `BgldLBG.Grab.nachFristende`).
 * § 24 Abs 1 „mindestens jedes fünfte Jahr“: Das Modell rechnet nach Kalenderjahren und Jahrestagen. Bis zum fünften
   Jahrestag `ja`, ab dem sechsten Kalenderjahr `nein`, dazwischen (im fünften Kalenderjahr nach dem Jahrestag) `offen`.
+* Altfälle ohne Übergangsregel sind `offen`: Aschen-Sonderanlagen, deren frühere Fünfjahresfrist vor dem 1. August 2019 ablief
+  (§ 24 Abs 1), und Verzeichnisse von Anlagen, die vor dem 1. Dezember 2018 aufgelassen wurden (§ 26a Abs 5).
 
 ## Rechtsprechung
 
@@ -195,11 +197,13 @@ def intervall : Anlage → Nat
   | .friedhofUrnenstaetteOderErdSonderanlage => 5
   | .ascheSonderanlage => 10
 
-/-- § 24 Abs 1: Ist die Überprüfung am Tag `naechste` nach der letzten am Tag `letzte` rechtzeitig? -/
+/-- § 24 Abs 1: Ist die Überprüfung am Tag `naechste` nach der letzten am Tag `letzte` rechtzeitig? Aschen-Sonderanlagen: War die
+frühere Frist (jedes fünfte Jahr) schon vor dem 1. August 2019 abgelaufen, sagt das Modell statt `ja` nur `offen`. -/
 def ueberpruefungRechtzeitig (a : Anlage) (letzte naechste : Datum) : Option Wertung :=
   ab inKraft2019 naechste <|
     if Datum.lt naechste letzte then .offen
-    else if Datum.le naechste (letzte.plusJahre (intervall a)) then .ja
+    else if Datum.le naechste (letzte.plusJahre (intervall a)) then
+      (if a = .ascheSonderanlage && Datum.lt (letzte.plusJahre 5) inKraft2019 then .offen else .ja)
     else if decide (letzte.jahr + intervall a < naechste.jahr) then .nein
     else .offen
 
@@ -261,10 +265,13 @@ def weiterbetriebImRahmen (stichtag : Datum) (monate : Nat) : Option Bool :=
 /-! ## §§ 26a, 8, 27a: Aufbewahrung und Antrag -/
 
 /-- § 26a Abs 5: Ist am Tag `stichtag` die Mindestzeit um, für die der Rechtsträger Verzeichnis und Plan nach der Auflassung am Tag
-`auflassung` verwahren muss? `uebergeben`: nach der Auflassung der Gemeinde zur Verwahrung übergeben; dann trifft ihn die Pflicht nicht mehr. -/
+`auflassung` verwahren muss? `uebergeben`: nach der Auflassung der Gemeinde zur Verwahrung übergeben; dann trifft ihn die Pflicht nicht mehr.
+Auflassung vor dem 1. Dezember 2018: vor Ablauf der 30 Jahre `offen` (keine Übergangsregel). -/
 def verwahrungEndet (stichtag auflassung : Datum) (uebergeben : Bool) : Option Wertung :=
   ab inKraft26a stichtag
-    (if uebergeben then .ja else nachFristende (auflassung.plusJahre 30) stichtag)
+    (if uebergeben then .ja
+      else Wertung.oder (nachFristende (auflassung.plusJahre 30) stichtag)
+        (if Datum.lt auflassung inKraft26a then .offen else .nein))
 
 /-- § 8 Abs 3: Sind die 20 Jahre Aufbewahrung eines am Tag `ausstellung` ausgestellten Totenbeschauscheins am Tag `stichtag` um? -/
 def scheinAufbewahrungEndet (stichtag ausstellung : Datum) : Option Wertung :=
@@ -322,6 +329,8 @@ example :
     ueberpruefungRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = some .offen ∧
     ueberpruefungRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2021, 3, 1⟩ ⟨2027, 1, 1⟩ = some .nein ∧
     ueberpruefungRechtzeitig .ascheSonderanlage ⟨2021, 3, 1⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+    ueberpruefungRechtzeitig .ascheSonderanlage ⟨2014, 7, 31⟩ ⟨2020, 3, 2⟩ = some .offen ∧
+    ueberpruefungRechtzeitig .ascheSonderanlage ⟨2014, 8, 1⟩ ⟨2020, 3, 2⟩ = some .ja ∧
     ueberpruefungRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2020, 2, 29⟩ ⟨2025, 2, 28⟩ = some .ja ∧
     ueberpruefungRechtzeitig .friedhofUrnenstaetteOderErdSonderanlage ⟨2020, 2, 29⟩ ⟨2025, 3, 1⟩ = some .offen ∧
     ueberpruefungRechtzeitig .ascheSonderanlage ⟨2021, 3, 1⟩ ⟨2020, 1, 1⟩ = some .offen := by decide +kernel
@@ -356,6 +365,8 @@ example : weiterbetriebImRahmen ⟨2026, 12, 25⟩ 24 = some true ∧
 example : verwahrungEndet ⟨2057, 1, 4⟩ ⟨2027, 1, 4⟩ false = some .nein ∧
     verwahrungEndet ⟨2057, 1, 5⟩ ⟨2027, 1, 4⟩ false = some .ja ∧
     verwahrungEndet ⟨2027, 1, 5⟩ ⟨2027, 1, 4⟩ true = some .ja ∧
+    verwahrungEndet ⟨2026, 3, 2⟩ ⟨2018, 11, 30⟩ false = some .offen ∧
+    verwahrungEndet ⟨2026, 3, 2⟩ ⟨2018, 12, 1⟩ false = some .nein ∧
     scheinAufbewahrungEndet ⟨2046, 3, 1⟩ ⟨2026, 3, 1⟩ = some .nein ∧
     scheinAufbewahrungEndet ⟨2046, 3, 2⟩ ⟨2026, 3, 1⟩ = some .ja := by decide +kernel
 

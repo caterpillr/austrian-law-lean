@@ -322,11 +322,13 @@ example : uebertragungGenehmigt ⟨2026, 6, 2⟩ ⟨2026, 3, 2⟩ false = some .
     uebertragungGenehmigt ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ false = some .ja ∧
     uebertragungGenehmigt ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ true = some .nein := by decide +kernel
 
-/-- § 35 Abs 1: Die Prüfung nach dem 3. Mai 2022: am 3. Mai 2025 noch rechtzeitig, am 4. Mai 2025 nicht; nach dem 27. Februar
+/-- § 35 Abs 1: Die Prüfung nach dem 3. Mai 2022: am 3. Mai 2025 (Samstag) noch rechtzeitig, am 6. Mai 2025 nicht mehr,
+dazwischen `offen` (Verschiebung auf den Werktag); nach dem 27. Februar
 2026 ist die alte Frist schon abgelaufen (`offen`). Liegt die letzte Prüfung am 27. Februar 2023 oder später, gelten für
 Prüfungen ab dem 27. Februar 2026 sieben Jahre (Beispiel: letzte Prüfung 3. März 2025). -/
 theorem pruefintervall_verlaengert :
     pruefungRechtzeitig ⟨2022, 5, 3⟩ ⟨2025, 5, 3⟩ = some .ja ∧
+    pruefungRechtzeitig ⟨2022, 5, 3⟩ ⟨2025, 5, 5⟩ = some .offen ∧
     pruefungRechtzeitig ⟨2022, 5, 3⟩ ⟨2025, 5, 6⟩ = some .nein ∧
     pruefungRechtzeitig ⟨2022, 5, 3⟩ ⟨2026, 3, 2⟩ = some .offen ∧
     pruefungRechtzeitig ⟨2025, 3, 3⟩ ⟨2032, 3, 3⟩ = some .ja ∧
