@@ -55,15 +55,16 @@ keinen Vergleich. Für Kündigungen vor dem 16. 6. 2025 sagt das Modell nichts (
 ## Lesarten
 
 * **Zählweise.** Die Dauer des Dienstverhältnisses ist eine Zahl **voller Monate** (Eingabe). Das Modell rechnet nicht mit Tagen
-  und Jahren; die Grenzen „6 Monate“, „1 Jahr“ und „2 Jahre“ liegen bei 6, 12 und 24 vollen Monaten (Lesart: „1 Jahr“ = 12 Monate).
+  und Jahren (nur `vollendeteMonate` leitet die Monate aus zwei Daten ab); die Grenzen „6 Monate“, „1 Jahr“ und „2 Jahre“ liegen bei 6, 12 und 24 vollen Monaten (Lesart: „1 Jahr“ = 12 Monate).
 * **Anrechnung (§ 62 Abs 1 mit § 40 Abs 10).** Die Verweisung „sinngemäß“ übernimmt die Anrechnung vorheriger Dienstzeiten zur Kündigungsfrist.
   Das Modell nimmt **eine** frühere Dienstzeit an (Eingabe), addiert ihre vollen Monate zur eigenen Dauer und liest „nicht mehr als sechs
   Wochen“ als höchstens 42 Kalendertage. Ob eine Lücke von mehr als 42 Tagen oder eine Auflösung durch Austritt außerhalb der genannten
   Fälle zählt, sagt der Text nicht; das Modell gibt dann `none` (nicht geregelt), nie die Dauer ohne die frühere Zeit.
 * **Befristung.** § 60 Abs 1 lässt ein befristetes Verhältnis mit Zeitablauf enden; ob und wie eine Kündigung befristeter Verhältnisse
-  wirkt, sagt der Text in § 61 nicht. Das Modell gibt `offen`.
-* **Anrechnung ohne Anrechenbarkeit.** Schweigt § 40 Abs 10 über eine frühere Dienstzeit, gibt das Modell `none`, nicht die eigene
-  Dauer: eine Anrechnung nach anderem Recht ist möglich, und der Text sagt nicht, dass nur die eigene Zeit zählt (Lesart).
+  wirkt, sagt der Text in § 61 nicht. Das Modell gibt `offen`, aber erst nach den feststehenden Mängeln: § 61 Abs 1 ist nicht auf
+  unbefristete Verhältnisse beschränkt, ein Formmangel steht also auch dort fest (Lesart).
+* **Anrechnung ohne Anrechenbarkeit.** § 40 Abs 10 sagt, wann eine frühere Dienstzeit zählt, nicht, dass sie sonst nie zählt. Für
+  eine nicht anrechenbare frühere Dienstzeit gibt das Modell deshalb `none` (nicht geregelt), nicht die eigene Dauer (Lesart).
 * **Schutzfrist des § 61 Abs 1.** Nur die **ununterbrochene** Dauer zählt. Die Eingabe ist ohne Karenz-, Präsenz- und Zivildienst.
   Schweigt § 61 über eine kürzere Dauer, ist das Ergebnis `nichtGeregelt`, nicht ‚erlaubt‘.
 * **Unwirksamkeit (§ 60 Abs 4).** Fehlt die Schriftform oder die Grundangabe, ist die Kündigung nach § 60 Abs 4 rechtsunwirksam. Liegt der
@@ -75,6 +76,8 @@ keinen Vergleich. Für Kündigungen vor dem 16. 6. 2025 sagt das Modell nichts (
   Ausspruch `offen`, nie „nein“.
 * **Wichtiger Grund.** „insbesondere“ leitet Beispiele ein; die Aufzählung in § 63 Abs 2 lit a bis f und § 63 Abs 5 ist nicht erschöpfend.
   Ob ein sonst nicht genannter Umstand ein wichtiger Grund ist, ist eine Wertung.
+
+* **Stichtag.** `kuendigungsErgebnisAm` nimmt den Tag des Ausspruchs als maßgeblich (Lesart).
 
 ## Rechtsprechung
 
@@ -111,6 +114,8 @@ Kündigungsfrist auslegen.
 * § 60 Abs 4 Satz 2 (Umdeutung einer unwirksamen Entlassung in eine Kündigung) und § 60 Abs 5 (Anerkennung durch Entschädigung).
 * § 61 Abs 3 und § 63 Abs 6 (Anfechtung binnen eines Monats nach Zugang): Fristberechnung mit dem Kalender (`Grundlagen/Fristende`),
   nicht in diesem Modul; das Ergebnis `anfechtbar` steht dafür.
+* § 62 Abs 1 Satz 2: das Ende der Kündigungsfrist mit dem Ablauf einer Woche oder eines Kalendermonates und eine Verschiebung an
+  freien Tagen werden nicht gerechnet.
 * § 62 Abs 2 (Sonderurlaub während der Kündigungsfrist, mindestens ein Fünftel der Wochenarbeitszeit): ein Anspruch in Stunden, nicht hier.
 * § 63 Abs 3 (strafgerichtliches Urteil, Rechtskraft) und § 63 Abs 4 (Verlust der Staatsbürgerschaft): Ereignisse mit eigener Feststellung.
 * § 60 Abs 1 lit a bis g (einverständliche Lösung, Pensionsalter, Tod): nur die Kündigung ist hier modelliert.
@@ -145,13 +150,15 @@ def kuendigungsfrist (monate : Nat) : Frist :=
   else if monate < 180 then .monate 4
   else .monate 5
 
-/-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart, siehe Kopf): ein Monat ist voll, wenn `beginn` um so viele Monate
-(Monatsende nach `Datum.plusMonate`) verschoben am Tag davor (`Datum.vortag`) nicht nach `ende` liegt; so endet der
-Monat, der am 15. Jänner beginnt, am 14. Juli (Lesart, Kopf). Die Suche reicht bis 400 Monate. -/
+/-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart nach dem Muster des § 902 Abs 2 ABGB, siehe Kopf): Gibt es im
+Zielmonat den Tag mit der Zahl des `beginn`, endet der Monat am Tag davor (15. Jänner bis 14. Juli); fehlt dieser Tag, endet er
+mit dem letzten Tag des Monats (31. Jänner 2020 bis 29. Februar 2020). Die Suche reicht bis 400 Monate. -/
 def vollendeteMonate (beginn ende : AustrianLawLean.Grundlagen.Datum) : Nat :=
-  ((List.range 400).filter (fun n => AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.vortag (AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1))) ende)).length
+  ((List.range 400).filter (fun n =>
+    let t := AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1)
+    AustrianLawLean.Grundlagen.Datum.le (if t.tag = beginn.tag then AustrianLawLean.Grundlagen.Datum.vortag t else t) ende)).length
 
-/-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 62 Abs 1 bzw. Parallele). -/
+/-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 62 Abs 1). -/
 def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist :=
   kuendigungsfrist (vollendeteMonate beginn ende)
 
@@ -160,9 +167,10 @@ theorem monate_grenze_datum :
     vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 13⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 6 := by
   decide
 
-/-- Monatsende (Lesart, Klemmregel von `Datum.plusMonate`): der Monat vom 31. Jänner 2020 endet am 28. Februar 2020. -/
+/-- Monatsende (Lesart, siehe `vollendeteMonate`): fehlt der Tag im Zielmonat, ist der Monat erst mit dem Monatsletzten voll. -/
 theorem monatsende_datum :
-    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 27⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 1 := by
+    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 1 ∧
+    vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 27⟩ = 5 ∧ vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 28⟩ = 6 := by
   decide
 
 /-- Rangzahl zur Ordnung der Fristen: jede Wochenfrist liegt unter jeder Monatsfrist (ausgewiesen). -/
@@ -230,14 +238,13 @@ inductive Ergebnis where
 instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
   AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
 
-/-- § 61 Abs 1 mit § 60 Abs 4. Reihenfolge: erst die Schutzfrist (sonst `nichtGeregelt`), dann Form und Angabe (feststehend, daher
-vor der Wertung), dann die Lage des unkündbaren Dienstverhältnisses (Lesart: `offen`, § 61 Abs 2 lit f und g nennen nur dort den
-Fall), dann der Grund. -/
+/-- § 61 Abs 1 mit § 60 Abs 4. Reihenfolge: erst die Schutzfrist (sonst `nichtGeregelt`), dann die feststehenden Mängel (Form,
+Angabe, fehlender Grund), dann die offenen Lagen befristet (Lesart) und unkündbar (Lesart, § 61 Abs 2 lit f und g), dann der Grund. -/
 def kuendigungsErgebnis (k : Kuendigung) : Ergebnis :=
   if k.dauerMonate < schutzfristMonate k.teilzeitUnterHaelfte then .nichtGeregelt
-  else if k.befristet then .offen
   else if !k.schriftlich || !k.grundAngegeben then .anfechtbar
-  else if k.unkuendbar then .offen
+  else if k.grundVorliegend = .nein then .anfechtbar
+  else if k.befristet || k.unkuendbar then .offen
   else match k.grundVorliegend with
     | .ja => .wirksam
     | .nein => .anfechtbar
@@ -311,7 +318,7 @@ theorem beispiel_anrechnung :
       = some (.monate 2) := by
   decide
 
-/-- Schutzfrist: ein Jahr (12 Monate) bei voller, zwei Jahre (24 Monate) bei halber Arbeitszeit. -/
+/-- Ausgewiesen (entfaltet die Definition). Schutzfrist: ein Jahr (12 Monate) bei voller, zwei Jahre (24 Monate) bei halber Arbeitszeit. -/
 theorem schutzfrist_grenzen :
     schutzfristMonate false = 12 ∧ schutzfristMonate true = 24 := by
   decide
@@ -323,12 +330,12 @@ theorem nichtGeregelt_ist_nicht_wirksam (k : Kuendigung) (h : k.dauerMonate < sc
   simp [h]
 
 /-- Ohne Schriftform ist die Kündigung rechtsunwirksam (§ 60 Abs 4) und wirkt nur, wenn niemand anficht (§ 61 Abs 3). -/
-theorem ohneSchriftform_anfechtbar (k : Kuendigung) (h : k.schriftlich = false) (hb : k.befristet = false)
+theorem ohneSchriftform_anfechtbar (k : Kuendigung) (h : k.schriftlich = false)
     (hd : schutzfristMonate k.teilzeitUnterHaelfte ≤ k.dauerMonate) :
     kuendigungsErgebnis { k with grundVorliegend := .ja } = .anfechtbar := by
   unfold kuendigungsErgebnis
   have : ¬ (k.dauerMonate < schutzfristMonate k.teilzeitUnterHaelfte) := by omega
-  simp [this, h, hb]
+  simp [this, h]
 
 /-- Beispiel, das alle Annahmen erfüllt: 14 Monate, Vollzeit, schriftlich mit Grund, Grund liegt vor: wirksam. -/
 theorem beispiel_wirksam :
@@ -355,16 +362,17 @@ theorem unverzueglich_grenze : unverzueglich 5 = .ja ∧ unverzueglich 6 = .offe
   decide
 
 /-- Nach dem fünften Werktag bleibt die Unverzüglichkeit `offen`, und mit einem feststehenden Grund ergibt das `offen`, nicht `nein` (Lesart). -/
-theorem spaet_ist_offen (grund : Wertung) (h : grund = .ja) :
-    entlassungsErgebnis grund 6 = .offen := by
+theorem spaet_ist_offen (grund : Wertung) (h : grund = .ja) (w : Nat) (hw : 5 < w) :
+    entlassungsErgebnis grund w = .offen := by
   subst h
-  decide
+  have : ¬ w ≤ 5 := by omega
+  simp [entlassungsErgebnis, unverzueglich, this, Wertung.und]
 
-/-- Zweiter Fall des § 63 Abs 5: die Dienstleistung ohne Schaden für die Gesundheit nicht mehr fortsetzen: `ja`. -/
+/-- Ausgewiesen (entfaltet die Definition). Zweiter Fall des § 63 Abs 5: die Dienstleistung ohne Schaden für die Gesundheit nicht mehr fortsetzen: `ja`. -/
 theorem austritt_gesundheit : austrittBegruendet false true = .ja := by
   decide
 
-/-- Ohne einen der beiden genannten Fälle bleibt der Austritt `offen`, nicht `nein`. -/
+/-- Ausgewiesen (entfaltet die Definition). Ohne einen der beiden genannten Fälle bleibt der Austritt `offen`, nicht `nein`. -/
 theorem austritt_ohne_beispiel_offen : austrittBegruendet false false = .offen := by
   decide
 
@@ -375,5 +383,39 @@ theorem vor_pruefzeitraum_none (k : Kuendigung) : kuendigungsErgebnisAm 20240101
 /-- Ab dem geprüften Zeitraum gilt der Wortlaut: das Ergebnis ist das aus `kuendigungsErgebnis`. -/
 theorem ab_pruefzeitraum_wortlaut (k : Kuendigung) : kuendigungsErgebnisAm 20260101 k = some (kuendigungsErgebnis k) := by
   simp [kuendigungsErgebnisAm, geprueftAb]
+
+/-- Die Schutzfrist beidseitig am Ergebnis: 11 und 12 Monate bei voller, 23 und 24 bei weniger als halber Arbeitszeit. -/
+theorem schutzfrist_ergebnis_grenzen :
+    kuendigungsErgebnis { dauerMonate := 11, befristet := false, teilzeitUnterHaelfte := false, schriftlich := false, grundAngegeben := false, unkuendbar := false, grundVorliegend := .offen } = .nichtGeregelt ∧
+    kuendigungsErgebnis { dauerMonate := 12, befristet := false, teilzeitUnterHaelfte := false, schriftlich := false, grundAngegeben := false, unkuendbar := false, grundVorliegend := .offen } = .anfechtbar ∧
+    kuendigungsErgebnis { dauerMonate := 23, befristet := false, teilzeitUnterHaelfte := true, schriftlich := false, grundAngegeben := false, unkuendbar := false, grundVorliegend := .offen } = .nichtGeregelt ∧
+    kuendigungsErgebnis { dauerMonate := 24, befristet := false, teilzeitUnterHaelfte := true, schriftlich := false, grundAngegeben := false, unkuendbar := false, grundVorliegend := .offen } = .anfechtbar := by
+  decide
+
+/-- Am Stichtag: der 15. 6. 2025 liegt noch davor, der 16. 6. 2025 ist der erste geprüfte Tag. -/
+theorem stichtag_grenze :
+    kuendigungsErgebnisAm 20250615 { dauerMonate := 14, befristet := false, teilzeitUnterHaelfte := false, schriftlich := false, grundAngegeben := false, unkuendbar := false, grundVorliegend := .offen } = none ∧
+    (kuendigungsErgebnisAm 20250616 { dauerMonate := 14, befristet := false, teilzeitUnterHaelfte := false, schriftlich := false, grundAngegeben := false, unkuendbar := false, grundVorliegend := .offen }).isSome = true := by
+  decide
+
+/-- Feststehende Mängel und ein feststehend fehlender Grund gehen der offenen Lage (befristet, unkündbar) vor. -/
+theorem mangel_vor_offen :
+    kuendigungsErgebnis { dauerMonate := 14, befristet := true, teilzeitUnterHaelfte := false, schriftlich := false, grundAngegeben := true, unkuendbar := false, grundVorliegend := .ja } = .anfechtbar ∧
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, teilzeitUnterHaelfte := false, schriftlich := true, grundAngegeben := true, unkuendbar := true, grundVorliegend := .nein } = .anfechtbar := by
+  decide
+
+/-- Die Kündigungsfrist aus zwei Daten: der sechste Monat ab 15. Jänner ist am 14. Juli voll. -/
+theorem frist_aus_daten :
+    kuendigungsfristZum ⟨2020, 1, 15⟩ ⟨2020, 7, 13⟩ = .wochen 1 ∧ kuendigungsfristZum ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = .wochen 2 := by
+  decide
+
+/-- Monotonie im Grund: eine entschiedene Wertung ändert ein schon entschiedenes Ergebnis nicht und macht kein entschiedenes offen. -/
+theorem grund_monoton (k : Kuendigung) :
+    AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => kuendigungsErgebnis { k with grundVorliegend := w }) := by
+  intro a b h
+  rcases h with rfl | rfl
+  · cases b <;> simp only [kuendigungsErgebnis] <;> repeat' split
+    all_goals first | exact Or.inl rfl | exact Or.inr rfl | simp_all
+  · exact Or.inr rfl
 
 end AustrianLawLean.NOeLVBG.Kuendigung

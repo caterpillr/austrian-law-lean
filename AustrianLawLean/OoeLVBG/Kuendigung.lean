@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
-# OÖ Landes-Vertragsbedienstetengesetz (OÖ LVBG): Probe, Kündigung, Kündigungsfrist, Entlassung, Austritt, Enden
+# OÖ Landes-Vertragsbedienstetengesetz (OÖ LVBG): Probe, Kündigung, Kündigungsfrist, Austritt, Enden
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -57,9 +57,7 @@ verglichen; für Fälle davor sagt das Modell nichts (`kuendigungsErgebnisAm` li
   rechtsunwirksam, aber bis zur gerichtlichen Feststellung wirksam. Das Modell nennt das Ergebnis `wirksamBisFeststellung`, nicht `unwirksam`.
   Ob eine Kündigung ohne Grund in diesem Sinn „entgegen § 53“ ausgesprochen ist, folgt aus § 53 Abs 1 und 2 (Lesart).
 * **Grund.** Die Ziffern 1 bis 8 sind Beispiele („insbesondere“); ob ein sonst nicht genannter Umstand ein Grund ist, ist eine Wertung.
-* **Entlassung ohne Frist.** Das Oberösterreichische Gesetz kennt keine Fünf-Werktage-Regel. Schweigen über die Zeit ist kein Ausschluss;
-  das Modell gibt für die Entlassung nur den Grund als Wertung aus (kein eigenes Ergebnis):
-  das Modell nimmt keine Frist an.
+* **Stichtag.** `kuendigungsErgebnisAm` nimmt den Tag des Ausspruchs als maßgeblich (Lesart).
 
 ## Rechtsprechung
 
@@ -69,31 +67,32 @@ die Wirkung des § 51 Abs 3 Satz 3 vor einer gerichtlichen Feststellung und die 
 
 ## Befunde
 
-* **Probe und Kündigung sind verschieden geregelt.** In der Probe braucht die Auflösung weder Schriftform noch Grund (§ 51 Abs 2), das
-  Modell gibt dort `wirksam` aus (`probe_jederzeit`).
+* **Probe und Kündigung sind verschieden geregelt.** In der Probe kann jeder Teil jederzeit auflösen (§ 51 Abs 2), das
+  Modell gibt dort `wirksam` aus.
 * **Rechtsunwirksam heißt nicht sofort unwirksam.** Fehlt die Schriftform, ist die Kündigung bis zur gerichtlichen Feststellung wirksam (`formfehler_bis_feststellung`).
   Das unterscheidet das Oberösterreichische Gesetz vom NÖ LVBG, wo § 60 Abs 4 „rechtsunwirksam“ ohne diesen Zusatz sagt.
 * **Lebensmonate.** Das Dienstverhältnis endet mit dem 780. Lebensmonat: das Modell rechnet ihn aus dem Geburtsdatum (Monatsende nach
   `Datum.plusMonate`, Lesart), mit Grenzbeispielen am Tag vor und am Tag des Monats (`endet_780_lebensmonate`).
 * **Die Staffel der Kündigungsfrist ist wie in Niederösterreich** (`frist_grenzen`, `frist_monoton`).
-* **Keine Fünf-Werktage-Regel.** Das Gesetz setzt für die Entlassung keine Zeitgrenze; ein Schweigen ist kein Ausschluss.
 
 ## Nicht modelliert
 
 * § 53 Abs 2 Ziffern 1 bis 8 (Kündigungsgründe): nur der allgemeine Grund als Wertung.
 * § 53 Abs 4 (befristete Dienstverhältnisse, vereinbarte Kündigungsgründe) und § 55 Abs 1 (befristete Dienstverhältnisse).
+* Die Entlassung (§ 55 Abs 2) mit ihren Gründen. Ein Zeitpunkt für den Ausspruch ist dort nicht genannt; ihre Unwirksamkeit kann
+  nur binnen einem Monat nach Beendigung gerichtlich geltend gemacht werden (§ 51 Abs 7).
+* § 54 Abs 1 Satz 2: das Ende der Kündigungsfrist mit dem Ablauf einer Woche oder eines Kalendermonats wird nicht gerechnet.
 * § 55 Abs 3 und 4 (strafgerichtliches Urteil, Verlust der Staatsbürgerschaft): Ereignisse mit eigener Feststellung.
 * § 51 Abs 3 Satz 2 (Umdeutung einer unwirksamen Entlassung in eine Kündigung, wenn ein Kündigungsgrund vorliegt): eigene Verweisungsfrage.
-* § 51 Abs 5 Satz 2 und 3 (wiederholte Verlängerungen bis zum 840. Lebensmonat) und § 51 Abs 6 (Ausschlussfrist für Ansprüche aus der Beendigung).
+* § 51 Abs 5 Satz 2 und 3 (wiederholte Verlängerungen bis zum 840. Lebensmonat) und § 51 Abs 6 und 7 (Ausschlussfristen für die gerichtliche Geltendmachung).
 * § 54 Abs 1a (Karenzfall mit eigener Frist) und Abs 2 bis 4 (Freistellung zur Stellensuche).
 * § 25a Abs 9 (Kündigungsschutz bei Teilzeit für Eltern, Verweis auf das MSchG, acht Wochen bei weiterer Erwerbstätigkeit): ein eigenes Vorhaben.
 * § 59 (Ersatz der Ausbildungskosten), § 56 (Abfertigung bei Dienstverhältnissen vor dem 1. 9. 2003).
-* § 51 Abs 6 (Ausschlussfrist für Ansprüche aus der Beendigung) und das Kalenderende der Kündigungsfrist: Fristen mit dem Kalender, nicht in diesem Modul.
 * § 53 Abs 3 (Kündigungsbeschränkungen bei Mutterschaft gelten nach den allgemeinen gesetzlichen Vorschriften): nicht modelliert.
 
 -/
 
--- Modultabelle: §§ 4 Abs 2, 51, 53, 54, 55 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `frist_grenzen`, `formfehler_bis_feststellung`, `probe_jederzeit`, `endet_780_lebensmonate`
+-- Modultabelle: §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate`
 
 namespace AustrianLawLean.OoeLVBG.Kuendigung
 
@@ -118,13 +117,15 @@ def kuendigungsfrist (monate : Nat) : Frist :=
   else if monate < 180 then .monate 4
   else .monate 5
 
-/-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart, siehe Kopf): ein Monat ist voll, wenn `beginn` um so viele Monate
-(Monatsende nach `Datum.plusMonate`) verschoben am Tag davor (`Datum.vortag`) nicht nach `ende` liegt; so endet der
-Monat, der am 15. Jänner beginnt, am 14. Juli (Lesart, Kopf). Die Suche reicht bis 400 Monate. -/
+/-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart nach dem Muster des § 902 Abs 2 ABGB, siehe Kopf): Gibt es im
+Zielmonat den Tag mit der Zahl des `beginn`, endet der Monat am Tag davor (15. Jänner bis 14. Juli); fehlt dieser Tag, endet er
+mit dem letzten Tag des Monats (31. Jänner 2020 bis 29. Februar 2020). Die Suche reicht bis 400 Monate. -/
 def vollendeteMonate (beginn ende : AustrianLawLean.Grundlagen.Datum) : Nat :=
-  ((List.range 400).filter (fun n => AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.vortag (AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1))) ende)).length
+  ((List.range 400).filter (fun n =>
+    let t := AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1)
+    AustrianLawLean.Grundlagen.Datum.le (if t.tag = beginn.tag then AustrianLawLean.Grundlagen.Datum.vortag t else t) ende)).length
 
-/-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 62 Abs 1 bzw. Parallele). -/
+/-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 54 Abs 1). -/
 def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist :=
   kuendigungsfrist (vollendeteMonate beginn ende)
 
@@ -133,9 +134,10 @@ theorem monate_grenze_datum :
     vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 13⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 6 := by
   decide
 
-/-- Monatsende (Lesart, Klemmregel von `Datum.plusMonate`): der Monat vom 31. Jänner 2020 endet am 28. Februar 2020. -/
+/-- Monatsende (Lesart, siehe `vollendeteMonate`): fehlt der Tag im Zielmonat, ist der Monat erst mit dem Monatsletzten voll. -/
 theorem monatsende_datum :
-    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 27⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 1 := by
+    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 1 ∧
+    vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 27⟩ = 5 ∧ vollendeteMonate ⟨2020, 8, 31⟩ ⟨2021, 2, 28⟩ = 6 := by
   decide
 
 /-- Rangzahl zur Ordnung der Fristen: jede Wochenfrist liegt unter jeder Monatsfrist (ausgewiesen). -/
@@ -193,7 +195,7 @@ def probeAufloesung (aufProbe : Bool) : Option Ergebnis :=
 
 /-- § 51 Abs 5: Das Dienstverhältnis endet mit Vollendung des 780. Lebensmonats, das heißt mit dem Tag, an dem die Person
 780 Monate nach ihrer Geburt erreicht (Monatsende nach `Datum.plusMonate`, Lesart), außer eine Fortsetzung wurde rechtzeitig
-vereinbart. -/
+vereinbart. Bei Geburt am 29. Februar nimmt `plusMonate` im Nicht-Schaltjahr den 28. Februar (Lesart, Klemmregel). -/
 def endetOhneFortsetzung (geburt stichtag : AustrianLawLean.Grundlagen.Datum) : Bool :=
   AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusMonate geburt 780) stichtag
 
@@ -250,7 +252,7 @@ theorem beispiel_offen :
     kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := true, grundAngegeben := true, grundVorliegend := .offen } = .offen := by
   decide
 
-/-- Probe: jederzeit auflösbar, ohne Schriftform und ohne Grund (§ 51 Abs 2). -/
+/-- Ausgewiesen (entfaltet die Definition). Probe: jederzeit auflösbar, ohne Schriftform und ohne Grund (§ 51 Abs 2). -/
 theorem probe_jederzeit : probeAufloesung true = some .wirksam ∧ probeAufloesung false = none := by
   decide
 
@@ -261,16 +263,30 @@ theorem endet_780_lebensmonate :
   decide
 
 
-/-- Zweiter Fall des § 55 Abs 5: die Dienstleistung ohne Schaden für die Gesundheit nicht mehr fortsetzen: `ja`. -/
+/-- Ausgewiesen (entfaltet die Definition). Zweiter Fall des § 55 Abs 5: die Dienstleistung ohne Schaden für die Gesundheit nicht mehr fortsetzen: `ja`. -/
 theorem austritt_gesundheit : austrittBegruendet false true = .ja := by
   decide
 
-/-- Ohne einen der beiden genannten Fälle bleibt der Austritt `offen`, nicht `nein`. -/
+/-- Ausgewiesen (entfaltet die Definition). Ohne einen der beiden genannten Fälle bleibt der Austritt `offen`, nicht `nein`. -/
 theorem austritt_ohne_beispiel_offen : austrittBegruendet false false = .offen := by
   decide
 
 /-- Vor dem geprüften Zeitraum sagt das Modell nichts (`none`). -/
 theorem vor_pruefzeitraum_none (k : Kuendigung) : kuendigungsErgebnisAm 20200101 k = none := by
   simp [kuendigungsErgebnisAm, geprueftAb]
+
+/-- Am Stichtag: der 31. 7. 2021 liegt noch davor, der 1. 8. 2021 ist der erste geprüfte Tag. -/
+theorem stichtag_grenze :
+    kuendigungsErgebnisAm 20210731 { dauerMonate := 13, befristet := true, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein } = none ∧ kuendigungsErgebnisAm 20210801 { dauerMonate := 13, befristet := true, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein } = some .offen := by
+  decide
+
+/-- Monotonie im Grund: eine entschiedene Wertung ändert ein schon entschiedenes Ergebnis nicht und macht kein entschiedenes offen. -/
+theorem grund_monoton (k : Kuendigung) :
+    AustrianLawLean.Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => kuendigungsErgebnis { k with grundVorliegend := w }) := by
+  intro a b h
+  rcases h with rfl | rfl
+  · cases b <;> simp only [kuendigungsErgebnis] <;> repeat' split
+    all_goals first | exact Or.inl rfl | exact Or.inr rfl | simp_all
+  · exact Or.inr rfl
 
 end AustrianLawLean.OoeLVBG.Kuendigung

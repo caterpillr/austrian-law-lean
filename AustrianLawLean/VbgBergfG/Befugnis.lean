@@ -93,6 +93,7 @@ def geltungsbeginn2022 : Datum := ⟨2022, 7, 1⟩
 /-- § 17 Abs 1: War der Kurs am Tag `naechster` rechtzeitig? `aufgeschoben`: der Bergführerverband hat um ein Jahr aufgeschoben. -/
 def kursRechtzeitig (letzter naechster : Datum) (aufgeschoben : Bool) : Option Wertung :=
   let jahre := if aufgeschoben then 4 else 3
+  if Datum.lt naechster letzter then none else
   ab geltungsbeginn2016 naechster <|
     if Datum.le naechster (letzter.plusJahre jahre) then .ja
     else if letzter.jahr + jahre < naechster.jahr then .nein
@@ -121,8 +122,10 @@ theorem ruht_beispiele :
 /-! ## Ende der Konzession (§ 18) -/
 
 /-- § 18 Abs 3: Ist die Konzession durch das Ruhen erloschen? Ja, wenn seit Eintritt des Ruhens mehr als zehn Jahre verstrichen sind.
-`ruhtSeit` ist der Beginn eines noch andauernden Ruhens. -/
+`ruhtSeit` ist der Beginn eines noch andauernden Ruhens (**Lesart**: am zehnten Jahrestag sind nicht „mehr als zehn Jahre“ verstrichen).
+`none`, wenn `tag` vor `ruhtSeit` liegt. -/
 def erloschen (ruhtSeit tag : Datum) : Option Bool :=
+  if Datum.lt tag ruhtSeit then none else
   ab geltungsbeginn2020 tag (Datum.lt (ruhtSeit.plusJahre 10) tag)
 
 /-- Am zehnten Jahrestag sind nicht „mehr als zehn Jahre“ verstrichen. -/
@@ -179,7 +182,7 @@ structure Anwaerterantrag where
   verlaesslich : Wertung
   /-- lit c: körperlich und geistig geeignet. -/
   geeignet : Bool
-  /-- lit c: Teile einer Ausbildung erfolgreich besucht. -/
+  /-- lit c: Teile einer Ausbildung erfolgreich besucht, nach § 9 oder nach § 20 Abs 2 und 3 anerkannt. -/
   ausbildungsteile : Bool
 
 /-- § 20 Abs 1: `ja` nur bei allen Voraussetzungen, Vollendung des 17. Lebensjahres inbegriffen (**Lesart**: am Jahrestag). -/
@@ -224,6 +227,7 @@ theorem anerkennung_grenzen :
 Aufschub“ entschieden wurde. -/
 def behoerdeRechtzeitig (antrag unterlagen erledigt : Datum) : Option Wertung :=
   let beginn := if Datum.le antrag unterlagen then unterlagen else antrag
+  if Datum.lt erledigt antrag then none else
   ab geltungsbeginn2022 erledigt (rechtzeitigMitOderOhneVerschiebung (beginn.plusMonate 4) erledigt)
 
 /-- Die spätere Vorlage der Unterlagen verschiebt den Beginn; ein freies Fristende (Samstag, 9. 5. 2026) ergibt am Montag `offen`. -/
@@ -306,7 +310,7 @@ theorem auslandstat_beispiele :
 
 /-! ## Altrechte (§§ 47, 48) -/
 
-/-- § 47 Abs 2: Darf ein nach der Bergführerordnung zugelassener Winterbergführer im Monat von `tag` den Beruf ausüben? -/
+/-- § 47 Abs 2 (nur reine Winterbergführer, § 47 Abs 1; Ruhen und Widerruf sind nicht geprüft): Darf ein nach der Bergführerordnung zugelassener Winterbergführer im Monat von `tag` den Beruf ausüben? -/
 def winterbergfuehrerDarf (tag : Datum) : Option Bool :=
   ab geltungsbeginn2016 tag (11 ≤ tag.monat || tag.monat ≤ 5)
 
@@ -329,7 +333,7 @@ theorem sportkletterlehrer_grenze :
     altSportkletterlehrer ⟨2018, 1, 1⟩ false = some false := by decide
 
 /-- § 48 Abs 4: Gilt am Tag der Entscheidung die Erleichterung für eine Schule für Sportklettern (zwei Jahre Berufsausübung genügen)?
-    Fünf Jahre ab dem Inkrafttreten am 1. März 2020; der letzte Tag der fünf Jahre ist der 28. Februar 2025, der 1. März 2025 `offen`. -/
+    Fünf Jahre ab dem Inkrafttreten am 1. März 2020; der letzte Tag der fünf Jahre ist der 28. Februar 2025, der 1. März 2025 `offen`. `tag` ist der Tag der Entscheidung (**Lesart**). -/
 def erleichterungKletterschule (tag : Datum) (zweiJahreSportkletterlehrer : Bool) : Option Wertung :=
   ab geltungsbeginn2020 tag <|
     if !zweiJahreSportkletterlehrer then .nein

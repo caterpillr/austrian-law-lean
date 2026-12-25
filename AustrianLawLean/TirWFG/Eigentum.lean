@@ -40,7 +40,8 @@ dasselbe Datum wie die Fassung des § 25). Vor 2021 nannte Abs 5 für die frühe
 Wohnungen mit einem Kredit „in gleicher Höhe wie für ein Eigenheim“. § 45 Abs 9 wendet § 25 Abs 2 bis 4 auch auf frühere Förderungen an, nicht
 Abs 5. Die Frist der Endabrechnung gilt seit 1. Jänner 2024 mit „übermitteln“ statt „vorlegen“, sonst unverändert. Die Fassung des § 33 gilt seit
 1. Juli 2012. `kreditbedingungenZulaessig`, `unterlage`, `endabrechnungsEnde` und `nachlassZuBeruecksichtigen` nehmen keinen Stichtag und geben
-nur die geltende Fassung wieder.
+nur die geltende Fassung wieder. `kreditbedingungenZulaessig`, `unterlage` und `endabrechnungsEnde` betreffen nur Förderungen nach dem
+TWFG 1991 (§ 45 Abs 9 nennt weder § 9 noch § 26).
 
 ## Rechtsprechung
 
@@ -83,6 +84,10 @@ Keine Entscheidung zu §§ 9, 25, 26 oder 33 gefunden.
 * @nicht-modelliert 20000205/p25/abs4: Ermessen und Bedingungen der Zustimmung (Rückzahlung, Tilgungsplan, Eigenmittel nach § 7).
 * @nicht-modelliert 20000205/p25/abs6: Belastungsverbot bei Bauvereinigungen und juristischen Personen.
 * @nicht-modelliert 20000205/p26/abs3: Inhalt der Endabrechnung.
+* @nicht-modelliert 20000205/p45/abs9/satz1: modelliert ist nur, dass § 25 Abs 2 und 3 auch für frühere Förderungen gelten (`zustimmung`)
+  und dass § 23 Abs 4 bis 6 im Kündigungsmodul angewendet werden (`Kuendigung`); die übrigen Verweise nicht.
+* @nicht-modelliert 20000205/p45/abs9/satz2: Fortgeltung weiterer Bestimmungen für Förderungen früheren Rechts und nach dem Wohnhaussanierungsgesetz.
+* @nicht-modelliert 20000205/p33/abs2/satz1: Löschung des Pfandrechts nach der begünstigten Rückzahlung; ein Vollzugsschritt ohne Frist oder Betrag.
 * @nicht-modelliert 20000205/p45/abs1: Fortgeltung der früheren Gesetze; in den Funktionen nur als `Recht.frueher` berücksichtigt.
 * @nicht-modelliert 20000205/p45/abs2: Endabrechnung und Eigenmittelersatzdarlehen früherer Förderungen.
 * @nicht-modelliert 20000205/p45/abs3: Zugesagte Förderungen beim Inkrafttreten; Übergang der Gewährung.
@@ -154,8 +159,7 @@ def ausgenommen (u : Uebertragung) : Bool :=
 
 /-- § 25 Abs 2 und 3: Zustimmung zur Übertragung. Die Regeln gelten nach § 45 Abs 9 auch für frühere Förderungen. `none` für Tage vor dem
     1. Jänner 2021.
-    @key 20000205/p25/abs2
-    @key 20000205/p45/abs9/satz1 -/
+    @key 20000205/p25/abs2 -/
 def zustimmung (heute : Datum) (u : Uebertragung) : Option Zustimmung :=
   if Datum.lt heute fassung23 then none
   else some <|
@@ -180,7 +184,7 @@ structure Loeschung where
   beguenstigtZurueckgezahltAm : Option Datum
 
 /-- § 33 Abs 2 Satz 2: Ist die Sperre nach begünstigter Rückzahlung abgelaufen?
-    @key 20000205/p33/abs2 -/
+    @key 20000205/p33/abs2/satz2 -/
 def sperreAbgelaufen (heute : Datum) (l : Loeschung) : Bool :=
   match l.beguenstigtZurueckgezahltAm with
   | none => true

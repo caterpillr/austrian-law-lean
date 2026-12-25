@@ -29,8 +29,8 @@ theorem frage_tirol_nicht_beguenstigt :
 
 open AustrianLawLean.TirWFG.Kuendigung in
 /-- **Frage:** Ich wohne ein halbes Jahr wegen einer Ausbildung auswärts. Muss das Land Tirol den Kredit für meine Eigentumswohnung deshalb kündigen?
-    **Antwort:** Nein. Wer vorübergehend aus Unterrichtszwecken abwesend ist, fällt unter die Ausnahme des § 23 Abs 2 lit a. Annahme: Die Abwesenheit
-    ist vorübergehend. -/
+    **Antwort:** Nein. Wer vorübergehend aus Unterrichtszwecken abwesend ist, fällt unter die Ausnahme des § 23 Abs 2 lit a. Annahmen: Förderung nach dem
+    TWFG 1991; die Abwesenheit ist vorübergehend. -/
 theorem frage_tirol_ausbildung :
     kuendigungsPflicht kalender2026 .twfg1991 ⟨2026, 11, 2⟩ .nein (.leerstand .ja false true .nein .nein) = some .keinGrund := by
   decide
@@ -85,8 +85,8 @@ theorem frage_ktn_nachlass : nachlass antrag2018 musterAnsuchen = some 1000000 :
 open AustrianLawLean.KtnWBFG.Rueckzahlung in
 /-- **Frage:** Darf ich meine mit Kärntner Förderung gebaute Wohnung mit Veräußerungsverbot ohne Zustimmung des Landes verkaufen, wenn der Käufer
     begünstigt ist?
-    **Antwort:** Nein, wenn das Verbot einverleibt ist und keine Ausnahme des § 31 Abs 2 (Anteil am Mindestanteil an Ehegatten oder Partner,
-    Aufteilung nach einer Trennung) vorliegt: Dann ist die Zustimmung nötig; ist der Käufer begünstigt und hat er die Rückzahlung übernommen, ist sie zu erteilen
+    **Antwort:** (Annahme: Förderung nach dem K-WBFG 2017, § 50 Abs 6 und 7.) Nein, wenn das Verbot einverleibt ist und keine Ausnahme des § 31 Abs 2 (Anteil am Mindestanteil an Ehegatten oder Partner,
+    Aufteilung eines Eigenheims oder einer Eigentumswohnung nach einer Trennung) vorliegt: Dann ist die Zustimmung nötig; ist der Käufer begünstigt und hat er die Rückzahlung übernommen, ist sie zu erteilen
     (Abs 3). -/
 theorem frage_ktn_verkauf : zustimmung antrag2018 musterUebertragung = some .zuErteilen := by decide
 

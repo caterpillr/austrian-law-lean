@@ -42,7 +42,7 @@ Treffer). Keine Entscheidung zu §§ 12 und 13 gefunden.
 * **Die Paragraphen regeln, was der Kreditvertrag vorsehen muss** („ist vorzusehen“); § 13 gibt eine Befugnis.
 * **„für maximal drei Jahre“** (Abs 2 Z 1) steht nach dem Wort „oder“ vor „zwingende berufliche Gründe oder Unterrichtszwecke“; Krankheit und Kur
   haben keine Höchstdauer, die Abwesenheit muss aber „vorübergehende“ sein; berufliche Gründe und Unterricht zählen höchstens drei Jahre. Ob die drei Jahre auch das behördliche Nutzungsverbot begrenzen,
-  lässt der Satzbau offen.
+  lässt der Satzbau offen. Gegenlesart: „vorübergehende“ gilt für alle genannten Gründe; das Modell verlangt es nur bei Krankheit und Kur.
 * **„Räumlichkeiten weder … noch … benützt“:** die Nutzung durch Eigentümer, Nahestehende oder Dienstnehmer genügt.
 
 ## Befunde

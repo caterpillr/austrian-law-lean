@@ -97,19 +97,21 @@ inductive Nachweis where
 /-- § 14 Abs 1: Ist der Nachweis bei der Einbringung alt genug? Die Grenze gilt nur für Abs 2 bis 4 (**Lesart**: genau drei Monate alt
     ist nicht älter; maßgeblich ist die Einbringung). -/
 def nachweisAktuell (art : Nachweis) (ausgestellt einbringung : Datum) : Option Bool :=
+  if Datum.lt einbringung ausgestellt then none else
   ab einbringung <|
     match art with
     | .pruefungszeugnis => true
     | _ => Datum.le einbringung (ausgestellt.plusMonate 3)
 
 /-- Das Prüfungszeugnis hat keine Altersgrenze. -/
-theorem nachweisArt_pruefungszeugnis (ausgestellt einbringung : Datum) (h : Datum.le inkraft einbringung = true) :
+theorem nachweisArt_pruefungszeugnis (ausgestellt einbringung : Datum) (h : Datum.le inkraft einbringung = true)
+    (ha : Datum.lt einbringung ausgestellt = false) :
     nachweisAktuell .pruefungszeugnis ausgestellt einbringung = some true := by
   unfold nachweisAktuell ab
-  simp [h]
+  simp [h, ha]
 
 example : nachweisAktuell .pruefungszeugnis ⟨2001, 1, 1⟩ ⟨2026, 1, 1⟩ = some true :=
-  nachweisArt_pruefungszeugnis _ _ (by decide)
+  nachweisArt_pruefungszeugnis _ _ (by decide) (by decide)
 
 /-- Die drei Monate, beide Seiten. -/
 theorem nachweis_grenze :
@@ -135,10 +137,11 @@ inductive Antragsstand where
 /-- § 14 Abs 3: `eingang` ist der Tag, ab dem die drei Monate laufen; `bescheid` der Tag der Erlassung (Zustellung), `heute` der Tag der
     Betrachtung. Die Frist endet am selben Monatstag drei Monate später; ob sie an einem freien Tag auf den nächsten Werktag rückt, ist
     offen (`Grundlagen.rechtzeitigMitOderOhneVerschiebung`). Reicht die Frist in die Zeit vom
-    22. März bis 30. April 2020 (Sonderrecht wegen COVID-19 für Fristen in Verwaltungsverfahren), antwortet das Modell mit `none`. -/
+    22. März bis 30. April 2020 (Sonderrecht wegen COVID-19 für Fristen in Verwaltungsverfahren), antwortet das Modell mit `none`, auch
+    wenn das Ende auf den Samstag davor (21. März) fällt und durch Verschiebung in diese Zeit käme. -/
 def antragsstand (eingang : Datum) (bescheid : Option Datum) (heute : Datum) : Option Antragsstand :=
   let ende := eingang.plusMonate 3
-  if Datum.le eingang ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then none else
+  if Datum.le eingang ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ ende then none else
   ab eingang <|
     let ergangen : Wertung :=
       match bescheid with
@@ -163,8 +166,8 @@ theorem fiktion_ohne_bescheid :
 
 /-- Fristen, die in die Zeit vom 22. März bis 30. April 2020 reichen, beurteilt das Modell nicht. -/
 theorem fiktion_covid_fenster :
-    antragsstand ⟨2019, 12, 21⟩ none ⟨2020, 9, 1⟩ = some .fingiert ∧
-    antragsstand ⟨2019, 12, 22⟩ none ⟨2020, 9, 1⟩ = none ∧
+    antragsstand ⟨2019, 12, 20⟩ none ⟨2020, 9, 1⟩ = some .fingiert ∧
+    antragsstand ⟨2019, 12, 21⟩ none ⟨2020, 9, 1⟩ = none ∧
     antragsstand ⟨2020, 4, 30⟩ none ⟨2020, 9, 1⟩ = none ∧
     antragsstand ⟨2020, 5, 1⟩ none ⟨2020, 9, 1⟩ = some .fingiert := by decide +kernel
 
@@ -178,7 +181,7 @@ theorem fiktion_freier_tag :
 
 /-! ## Erlöschen und Entziehung (§ 15) -/
 
-/-- § 15 Abs 2: Hat die Landesregierung die Befugnis zu entziehen? Weggefallen ist eine Voraussetzung (Wertung, weil Verlässlichkeit und
+/-- § 15 Abs 2 (nach § 12 Abs 2 entschuldigte Versäumnisse sind nicht mitzuzählen): Hat die Landesregierung die Befugnis zu entziehen? Weggefallen ist eine Voraussetzung (Wertung, weil Verlässlichkeit und
     Eignung dazu gehören), oder die Fortbildungspflicht wurde öfter als zweimal nicht erfüllt. -/
 def entzug (tag : Datum) (voraussetzungWeggefallen : Wertung) (fortbildungVersaeumt : Nat) : Option Wertung :=
   ab tag (if 2 < fortbildungVersaeumt then .ja else voraussetzungWeggefallen)
@@ -210,6 +213,7 @@ theorem verzicht_beispiele :
 /-- § 15 Abs 4: Braucht die Wiederaufnahme den Nachweis eines Fortbildungskurses? Ja, wenn mehr als zwei Jahre (der Abstand nach § 12
     Abs 1) zwischen Ruhendstellung und Erklärung liegen. -/
 def kursNoetig (ruhendSeit wiederaufnahme : Datum) : Option Bool :=
+  if Datum.lt wiederaufnahme ruhendSeit then none else
   ab wiederaufnahme (Datum.lt (ruhendSeit.plusJahre 2) wiederaufnahme)
 
 /-- Genau zwei Jahre sind nicht „größer“. -/
@@ -269,7 +273,8 @@ theorem straf_beispiele :
     strafrahmen ⟨2011, 3, 31⟩ .abzeichen false = none := by decide
 
 /-- § 30 Abs 3: Ist neben der Geldstrafe ein Tätigkeitsverbot auszusprechen? Nach der Prognose, ob die Tätigkeit Bergsportwesen oder
-    Tourismus schädigt. Höchstens 24 Monate. Die Funktion reicht die Wertung durch (ausgewiesen). -/
+    Tourismus schädigt. Höchstens 24 Monate. Die Funktion reicht die Wertung durch (ausgewiesen). Annahme: Es wird eine Geldstrafe
+    verhängt („Neben der Verhängung einer Geldstrafe“); für eine gerichtlich strafbare Tat gilt die Funktion nicht. -/
 def taetigkeitsverbot (tattag : Datum) (schaedlichZuErwarten : Wertung) : Option (Wertung × Nat) :=
   ab tattag (schaedlichZuErwarten, 24)
 
@@ -303,7 +308,7 @@ theorem altbewilligung_fortbildung_grenze :
     altfortbildungErfuellt ⟨2009, 3, 31⟩ (some ⟨2012, 4, 3⟩) = .nein := by decide +kernel
 
 /-- § 32 Abs 3 Satz 2: Wer vor dem 1. April 2011 an mindestens 30 Tagen erwerbsmäßig Canyoningtouren geführt hat, durfte bis zum
-    Ablauf von zwei Jahren weiter führen. Am 1. April 2013 (Ende) antwortet das Modell `offen`. -/
+    Ablauf von zwei Jahren weiter führen. Am 1. April 2013 (Ende) antwortet das Modell `offen`. `nein` betrifft nur Satz 2, nicht die Sätze 1 und 3. -/
 def canyoningUebergang (tag : Datum) (tageVorher : Nat) : Option Wertung :=
   ab tag <|
     if tageVorher < 30 then .nein

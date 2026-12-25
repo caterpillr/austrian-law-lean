@@ -49,8 +49,10 @@ theorem frage_ooe_probe :
   decide
 
 open AustrianLawLean.OoeLVBG.Kuendigung in
-/-- **Frage:** Mir wurde nach 13 Monaten in Oberösterreich mündlich gekündigt. Ist die Kündigung ohne jede Wirkung?
-**Antwort:** Nein, sie ist rechtsunwirksam, bleibt aber bis zur gerichtlichen Feststellung wirksam (§ 51 Abs 3). -/
+/-- **Frage:** Mir wurde in Oberösterreich nach 13 Monaten in einem unbefristeten Dienstverhältnis mündlich gekündigt. Ist die
+Kündigung ohne jede Wirkung?
+**Antwort:** Nein, sie ist rechtsunwirksam, bleibt aber bis zur gerichtlichen Feststellung wirksam (§ 51 Abs 3). Die Unwirksamkeit ist
+binnen sechs Monaten gerichtlich geltend zu machen (§ 51 Abs 6, Frist nicht gerechnet). -/
 theorem frage_ooe_muendlich :
     kuendigungsErgebnis { dauerMonate := 13, befristet := false, schriftlich := false, grundAngegeben := false, grundVorliegend := .ja } = .wirksamBisFeststellung := by
   decide
@@ -74,10 +76,10 @@ theorem frage_sbg_schutzfrist :
   decide
 
 open AustrianLawLean.SbgLVBG.Kuendigung in
-/-- **Frage:** Wurde mir in Salzburg nach 7 Jahren und 6 Monaten in einem Betrieb mündlich gekündigt. Bleibt die Kündigung bis zu einer
-gerichtlichen Entscheidung wirksam?
-**Antwort:** Nein, die Kündigung ist rechtsunwirksam (§ 64 Abs 3 mit § 66 Abs 1); anders als in Oberösterreich enthält das Gesetz keinen Satz,
-der sie bis zur Feststellung wirksam hält. -/
+/-- **Frage:** Wurde mir in Salzburg nach 7 Jahren und 6 Monaten in einem Betrieb mündlich gekündigt. Ist die Kündigung
+rechtsunwirksam?
+**Antwort:** Ja (§ 64 Abs 3 mit § 66 Abs 1). Ist auf das Dienstverhältnis das Landes-Personalvertretungsgesetz anzuwenden, kann die
+Kündigung nur innerhalb von sechs Monaten ab Zugang vor Gericht angefochten werden (§ 66 Abs 4, Frist nicht gerechnet). -/
 theorem frage_sbg_muendlich :
     kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .unwirksam := by
   decide

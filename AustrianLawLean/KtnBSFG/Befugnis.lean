@@ -61,7 +61,8 @@ Suche im RIS am 24. 12. 2026 (Suchwort ‚Schiführergesetz‘, Justiz, Vwgh, Lv
   als Unterfall von „wiederholte Verstöße“ (lit f).
 * **Tilgung (`getilgt_kein_grund`):** § 10 Abs 2 lit e nennt keine Ausnahme, aber nach § 1 Abs 2 des Tilgungsgesetzes 1972 erlöschen mit
   der Tilgung die nachteiligen Folgen, die kraft Gesetzes mit der Verurteilung verbunden sind. Die getilgte Verurteilung ist darum im
-  Modell kein Grund nach lit e (**Lesart**, dass die Entziehung eine solche Folge ist). Die beschränkte Auskunft ändert nichts: lit e nennt
+  Modell kein Grund nach lit e (**Lesart**, dass die Entziehung eine solche Folge ist und die Ausnahme des § 1 Abs 2 für den Verlust
+  besonderer auf Wahl, Verleihung oder Ernennung beruhender Rechte nicht greift; Gegenlesart: die Genehmigung ist eine Verleihung). Die beschränkte Auskunft ändert nichts: lit e nennt
   sie nicht.
 * **Die Versicherungspflicht steht nicht unter Strafe:** § 41 Abs 1 und 2 nennen § 16 nicht (auch nicht § 17). Ein Verstoß gegen § 16
   führt zur Entziehung (§ 10 Abs 2 lit d). Die Aufzählung der Übertretungen in `Uebertretung` folgt Abs 1 und 2.
@@ -110,6 +111,7 @@ def geltungsbeginn41 : Datum := ⟨2024, 7, 5⟩
 /-- Strafregisterbescheinigung oder ärztliches Zeugnis „nicht älter als drei Monate“: am maßgeblichen Vorlagetag liegt der dritte
     Monatstag nach der Ausstellung nicht vor diesem Tag (**Lesart**: genau drei Monate alt ist nicht älter). Vor der Fassung 2022: `none`. -/
 def nachweisAktuell (ausgestellt vorlage : Datum) : Option Bool :=
+  if Datum.lt vorlage ausgestellt then none else
   ab geltungsbeginn2022 vorlage (Datum.le vorlage (ausgestellt.plusMonate 3))
 
 /-- Die Grenze von drei Monaten, beide Seiten, auch mit fehlendem Monatstag (30. November plus drei Monate ist der 28. Februar). -/
@@ -162,7 +164,7 @@ structure Entzugslage where
   /-- lit h: der erforderliche Fortbildungslehrgang wurde nicht besucht oder nicht nachgewiesen (Wertung im Verhältnis zu § 11). -/
   fortbildungLitH : Wertung
 
-/-- lit g: mehr als fünf Jahre seit Eintritt des Aussetzens. -/
+/-- lit g: mehr als fünf Jahre seit Eintritt des Aussetzens (**Lesart**: am fünften Jahrestag noch nicht). -/
 def fuenfJahreUeberschritten (l : Entzugslage) : Bool :=
   match l.ausgesetztSeit with
   | some d => Datum.lt (d.plusJahre 5) l.tag
@@ -217,8 +219,12 @@ example : entzug { beispielLage with wiederholt := true, grob := .nein } =
     entzug { beispielLage with wiederholt := true, grob := .ja } := grob_ohne_wirkung { beispielLage with wiederholt := true } .nein .ja
 
 /-- Eine getilgte Verurteilung ist kein Grund nach lit e. -/
-theorem getilgt_kein_grund :
-    entzug { beispielLage with verurteiltImZusammenhang := true, getilgt := true } = some .nein := by decide
+theorem getilgt_kein_grund (l : Entzugslage) :
+    entzug { l with verurteiltImZusammenhang := true, getilgt := true } =
+      entzug { l with verurteiltImZusammenhang := false, getilgt := true } := by
+  simp [entzug, entzugFeststehend, fuenfJahreUeberschritten]
+
+example : entzug { beispielLage with verurteiltImZusammenhang := true, getilgt := true } = some .nein := by decide
 
 /-- Allsatz: eine fehlende Versicherung verlangt ab der Fassung 2022 die Entziehung. -/
 theorem unversichert_entzug (l : Entzugslage) (hg : Datum.le geltungsbeginn2022 l.tag = true) (h : l.unversichert = true) :
@@ -281,6 +287,7 @@ theorem aussetzen_beispiele :
 /-- Ist der nächste Kurs noch „in Abständen von zwei Jahren“ besucht? `ja` bis zum zweiten Jahrestag, `nein` nach dem Ende des
     übernächsten Kalenderjahres, dazwischen offen (Zählweise ungeklärt). -/
 def kursRechtzeitig (letzter naechster : Datum) : Option Wertung :=
+  if Datum.lt naechster letzter then none else
   ab geltungsbeginn2022 naechster <|
     if Datum.le naechster (letzter.plusJahre 2) then .ja
     else if letzter.jahr + 2 < naechster.jahr then .nein
@@ -345,7 +352,7 @@ structure Schullage where
   eignungVerloren : Bool
   /-- lit a: eine andere Voraussetzung des § 35 fehlt. -/
   sonstigeVoraussetzungFehlt : Bool
-  /-- lit b bis f: nicht persönlich geleitet, Mängel nicht behoben, ungeeignete Lehrkräfte, wiederholt bestraft oder nicht versichert. -/
+  /-- lit b bis f: nicht persönlich geleitet, Mängel nicht behoben, ungeeignete Lehrkräfte, wiederholt bestraft oder nicht versichert (lit b ‚abgesehen von den Fällen des § 36 Abs. 2‘). -/
   andererGrund : Bool
   /-- Abs 2: ein entsprechend geeigneter Vertreter ist bestellt. -/
   geeigneterVertreter : Bool

@@ -45,7 +45,7 @@ Treffer) und ‚Kärntner Wohnbauförderungsgesetz Veräußerungsverbot‘ (Just
 
 * **Wer in den sieben Jahren vor dem Ansuchen Wohnbeihilfe von einem Viertel der Restschuld oder mehr bezog, erhält keinen Nachlass mehr**
   (`beihilfe_frisst_nachlass`).
-* **Während der bewilligten Vermietung nach § 12 Abs 4 Z 1 gibt es keine begünstigte Rückzahlung** (`vermietung_sperrt`).
+* **Während der Vermietung nach § 12 Abs 4 Z 1 gibt es keine begünstigte Rückzahlung** (`vermietung_sperrt`).
 
 ## Nicht modelliert
 
@@ -58,6 +58,8 @@ Treffer) und ‚Kärntner Wohnbauförderungsgesetz Veräußerungsverbot‘ (Just
 * @nicht-modelliert 20000312/p46/abs3: Einreichungsstelle.
 * @nicht-modelliert 20000312/p46/abs4/satz1: Vorschreibung des Tilgungsbetrags durch das Amt.
 * @nicht-modelliert 20000312/p46/abs4/satz2: Fällig werdende Annuitäten laufen nach dem Vertrag weiter.
+* @nicht-modelliert 20000312/p46/abs5/satz2: Anrechnung bereits geleisteter Zahlungen auf den Kredit; eine Kontenrechnung.
+* @nicht-modelliert 20000312/p46/abs5/satz3: keine Rückerstattung; das Modell rechnet keine Zahlungen.
 * @nicht-modelliert 20000312/p46/abs6: Verordnungsermächtigung für die begünstigte Rückzahlung durch juristische Personen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -88,6 +90,8 @@ structure Uebertragung where
   anteilAmMindestanteilAnPartner : Bool
   /-- Abs 2 Z 2 und 3: Aufteilung bei Scheidung oder Auflösung an den früheren Ehegatten oder Partner. -/
   aufteilungNachTrennung : Bool
+  /-- Abs 2 Z 2 und 3 nennen nur „ein Eigenheim oder eine Eigentumswohnung“. -/
+  eigentumswohnungOderEigenheim : Bool
   erwerberBeguenstigt : Wertung
   rueckzahlungUebernommen : Bool
 
@@ -97,7 +101,8 @@ structure Uebertragung where
 def zustimmung (v : Vorhaben) (u : Uebertragung) : Option Zustimmung :=
   if !anwendbar v then none
   else some <|
-    if !(u.verbotEinverleibt && u.unterLebenden) || u.anteilAmMindestanteilAnPartner || u.aufteilungNachTrennung then .nichtNoetig
+    if !(u.verbotEinverleibt && u.unterLebenden) || u.anteilAmMindestanteilAnPartner ||
+        (u.aufteilungNachTrennung && u.eigentumswohnungOderEigenheim) then .nichtNoetig
     else
       match Wertung.und u.erwerberBeguenstigt (Wertung.ofBool u.rueckzahlungUebernommen) with
       | .ja => .zuErteilen
@@ -135,10 +140,11 @@ def voraussetzungen (a : Ansuchen) : Bool :=
   a.natuerlichePerson && !a.kuendigungsgrund && a.einkommenBisGrenze && !a.vermietetNachAbs4 && a.vollZugezaehlt &&
     decide (60 ≤ a.restlaufzeitMonate) && Datum.le (Datum.plusJahre a.zugesichertAm 10) a.ansuchenAm
 
-/-- § 46 Abs 1: Kann die Zusicherung zum Vorhaben gehören? Sie liegt nicht vor dem Antrag (Abs 6) bzw. nicht vor dem Programmjahr (Abs 7). -/
+/-- § 46 Abs 1: Kann die Zusicherung zum Vorhaben gehören? Sie liegt nicht vor dem Antrag (§ 50 Abs 6) bzw., beim III. Abschnitt
+(§ 50 Abs 7), nicht vor dem 1. Jänner 2018, mit dem das Gesetz beginnt (Annahme; ob sie vor dem Programmjahr liegen kann, ist nicht geprüft). -/
 def zusicherungMoeglich : Vorhaben → Datum → Bool
   | .andere beantragtAm, zugesichert => Datum.le beantragtAm zugesichert
-  | .abschnitt3 _, _ => true
+  | .abschnitt3 _, zugesichert => Datum.le AustrianLawLean.KtnWBFG.Kuendigung.beginn zugesichert
 
 /-- § 46 Abs 1: Nachlass in Cent; `some 0`, wenn die Voraussetzungen fehlen (der Text gibt dann keinen Nachlass an). `none`, wenn das Gesetz für das
     Vorhaben nicht gilt oder die Eingabe unmöglich ist (Zusicherung vor dem Antrag).
@@ -148,7 +154,7 @@ def nachlass (v : Vorhaben) (a : Ansuchen) : Option Nat :=
   else if voraussetzungen a then some (a.restschuldCent * 25 / 100 - a.beihilfenSiebenJahreCent) else some 0
 
 /-- § 46 Abs 4 und 5: Wirksam wird die Begünstigung erst mit der vollständigen Zahlung in der Frist, sonst verfällt der Nachlass.
-    @key 20000312/p46/abs5
+    @key 20000312/p46/abs5/satz1
     @key 20000312/p46/abs4/satz3 -/
 def nachlassNachZahlung (nachlassCent : Nat) (fristEingehalten : Bool) : Nat := if fristEingehalten then nachlassCent else 0
 
@@ -185,6 +191,10 @@ theorem beihilfe_frisst_nachlass (v : Vorhaben) (a : Ansuchen) (hv : (anwendbar 
 example : nachlass antrag2018 { musterAnsuchen with beihilfenSiebenJahreCent := 1000000 } = some 0 :=
   beihilfe_frisst_nachlass _ _ (by decide) (by decide)
 
+/-- III. Abschnitt: eine Zusicherung vor 2018 ergibt nichts. -/
+theorem zusicherung_vor_gesetz :
+    nachlass (.abschnitt3 2019) { musterAnsuchen with zugesichertAm := ⟨2005, 1, 1⟩ } = none := by decide
+
 /-- Eine Zusicherung vor dem Antrag ist unmöglich. -/
 theorem zusicherung_vor_antrag : nachlass antrag2018 { musterAnsuchen with zugesichertAm := ⟨2005, 1, 1⟩ } = none := by decide
 
@@ -199,7 +209,7 @@ theorem acht_jahre :
     loeschung (.andere ⟨2017, 6, 1⟩) ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ true false = none := by decide
 
 def musterUebertragung : Uebertragung :=
-  { verbotEinverleibt := true, unterLebenden := true, anteilAmMindestanteilAnPartner := false, aufteilungNachTrennung := false,
+  { verbotEinverleibt := true, unterLebenden := true, anteilAmMindestanteilAnPartner := false, aufteilungNachTrennung := false, eigentumswohnungOderEigenheim := true,
     erwerberBeguenstigt := .ja, rueckzahlungUebernommen := true }
 
 theorem zustimmung_beispiele :
@@ -207,6 +217,7 @@ theorem zustimmung_beispiele :
     zustimmung antrag2018 { musterUebertragung with rueckzahlungUebernommen := false } = some .nichtGeregelt ∧
     zustimmung antrag2018 { musterUebertragung with erwerberBeguenstigt := .offen } = some .offen ∧
     zustimmung antrag2018 { musterUebertragung with aufteilungNachTrennung := true, rueckzahlungUebernommen := false } = some .nichtNoetig ∧
-    zustimmung antrag2018 { musterUebertragung with unterLebenden := false } = some .nichtNoetig := by decide
+    zustimmung antrag2018 { musterUebertragung with unterLebenden := false } = some .nichtNoetig ∧
+    zustimmung antrag2018 { musterUebertragung with aufteilungNachTrennung := true, eigentumswohnungOderEigenheim := false } = some .zuErteilen := by decide
 
 end AustrianLawLean.KtnWBFG.Rueckzahlung
