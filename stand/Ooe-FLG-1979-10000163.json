@@ -44,8 +44,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/OoeFLG/Verfahren.lean",
-        "AustrianLawLean/Flurverfassung/Zustimmung.lean"
+        "AustrianLawLean/Flurverfassung/Zustimmung.lean",
+        "AustrianLawLean/OoeFLG/Abfindung.lean",
+        "AustrianLawLean/OoeFLG/Verfahren.lean"
       ]
     },
     {
@@ -60,6 +61,90 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/OoeFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000163",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO12001981",
+      "hash": "sha256:4cbc8d94af33017ae6be20968174ae63fee8e8dfc8a2d5f408c854ebf8ba3edb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000163",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40001757",
+      "hash": "sha256:cc183afc25491ea141b82038786d37a720fbb67b0f4e01b7fe7ea934f8a74476",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000163",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40001758",
+      "hash": "sha256:d7af95ae2b4864189acabfd530bb76e743170a7bda6bd1c8dd8aa03fb2994cc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000163",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40001759",
+      "hash": "sha256:cbb071e9d2e60bba4cf144a2a674d26149153b1d430e259a9f0117e2d8c484e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000163",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "LOO40014276",
+      "hash": "sha256:2b1716001e0c103f264b3b5648c32442226be96e221ec1aaf8b6c6f48dd7c2fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-FLG-1979",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000163",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO12001993",
+      "hash": "sha256:013b81b192cd3834f79622e59e60e2e0badfdce98b72b21664eba6be720a34c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Abfindung.lean"
       ]
     }
   ]

@@ -44,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/BgldFLG/Abfindung.lean",
         "AustrianLawLean/BgldFLG/Verfahren.lean",
         "AustrianLawLean/Flurverfassung/Zustimmung.lean"
       ]
@@ -88,6 +89,90 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/BgldFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG12001421",
+      "hash": "sha256:ba40cc1766e58afa97a8ab8224352af1b65c098326e07f8509697100338e79b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40015840",
+      "hash": "sha256:38d58cfc96da4eb19ef0692c79426c1fae59b4e6b084fb014628af51124ad2b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40009647",
+      "hash": "sha256:694c56e39286cf879365a9a94d4ae0432ffc465054290b49b8eb08d660ef13c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40009648",
+      "hash": "sha256:07c203c9bab1e266b54ff9e11c54f61db9b80fd42d30f7045c7bb36f2df86ca2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "LBG40015842",
+      "hash": "sha256:27932df639ba355a23d8959b52d893a22b9e2e8557c4f910053c0b7daaa88707",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Abfindung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-FLG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG40009653",
+      "hash": "sha256:d922a569cbffd0d80582861c428e76464f6a5b3a7ca064ae537fca08def86a43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Abfindung.lean"
       ]
     }
   ]
