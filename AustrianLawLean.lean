@@ -332,6 +332,7 @@ import AustrianLawLean.AerzteG.Berufspflichten
 import AustrianLawLean.AerzteG.Dokumentation
 import AustrianLawLean.AerzteG.Heilbehandlung
 import AustrianLawLean.AerzteG.Verschwiegenheit
+import AustrianLawLean.AesthOpG.Altersgrenze
 import AustrianLawLean.AGesVG.Gesetzeskopf
 import AustrianLawLean.AGesVG.Strafe
 import AustrianLawLean.AGesVG.Verhuellungsverbot
@@ -713,6 +714,7 @@ import AustrianLawLean.BgldBZG.Wanderung
 import AustrianLawLean.BgldBZG.Zucht
 import AustrianLawLean.BgldCampG.Begriff
 import AustrianLawLean.BgldCampG.Bewilligung
+import AustrianLawLean.BgldFischG.Fischerkarte
 import AustrianLawLean.BgldFLG.Abfindung
 import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFwG.Kosten
@@ -1652,6 +1654,7 @@ import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.Alleinerziehende
+import AustrianLawLean.Fragen.AlltagAlter
 import AustrianLawLean.Fragen.Alltagsfristen
 import AustrianLawLean.Fragen.AlterAbWann
 import AustrianLawLean.Fragen.Altersteilzeitgeld
@@ -2336,6 +2339,7 @@ import AustrianLawLean.GewO.Holzbau149
 import AustrianLawLean.GewO.Immobilien117
 import AustrianLawLean.GewO.IndustrieanlagenAnlage3
 import AustrianLawLean.GewO.IppcAnlage77a
+import AustrianLawLean.GewO.Koerper
 import AustrianLawLean.GewO.Kontrolle338
 import AustrianLawLean.GewO.Kreditvermittlung136e
 import AustrianLawLean.GewO.KundenUndLaerm72
@@ -2887,6 +2891,7 @@ import AustrianLawLean.KDDG.Strafen
 import AustrianLawLean.KDDG.StrafenAllaussagen
 import AustrianLawLean.KFG.Begutachtung
 import AustrianLawLean.KFG.Kennzeichen
+import AustrianLawLean.KFG.Kindersitz
 import AustrianLawLean.KFG.Lenkerauskunft
 import AustrianLawLean.KFG.Mietfahrzeug
 import AustrianLawLean.KFG.Strafen
@@ -3555,6 +3560,7 @@ import AustrianLawLean.PsychThG.Berechtigung
 import AustrianLawLean.PsychThG.Eintragung
 import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.PunzG.Gebuehren
+import AustrianLawLean.PyroTG.Altersgrenzen
 import AustrianLawLean.RAO.Aktenaufbewahrung
 import AustrianLawLean.RAO.Eintragung
 import AustrianLawLean.RAO.Fassung2028
@@ -4189,6 +4195,7 @@ import AustrianLawLean.StVG.VollzugsgerichtSenat
 import AustrianLawLean.StVG.Zusammentreffen
 import AustrianLawLean.StVG.Zwangsbehandlung
 import AustrianLawLean.StVO.Alkohol
+import AustrianLawLean.StVO.Alter
 import AustrianLawLean.StVO.Fahrordnung
 import AustrianLawLean.StVO.Geschwindigkeit
 import AustrianLawLean.StVO.HaltenParken
@@ -4573,6 +4580,7 @@ import AustrianLawLean.UrhG.Schutzdauer
 import AustrianLawLean.UrhG.Werk
 import AustrianLawLean.UrlG.Anspruch
 import AustrianLawLean.UrlG.Ersatzleistung
+import AustrianLawLean.UrlG.Pflegefreistellung
 import AustrianLawLean.UrlG.Urlaubsentgelt
 import AustrianLawLean.UrlG.Verjaehrung
 import AustrianLawLean.UStG.Anlagegold

@@ -135,6 +135,19 @@
         "NOR40031557"
       ],
       "notiz": "historisch: Fassung bis 31.10.2022 (Abs 2) zum Vergleich in UrlG/Ersatzleistung.lean"
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40255835",
+      "hash": "sha256:0a04749fede2f7da836e4433e6a8969fdc945f1c6f1199cb01a3bbb399576bba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UrlG/Pflegefreistellung.lean"
+      ]
     }
   ],
   "judikatur": [
