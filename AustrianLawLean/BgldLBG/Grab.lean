@@ -55,8 +55,8 @@ darf früher liegen.
 ## Rechtsprechung
 
 Keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
-‚Enterdigung‘ (Vwgh mit Entscheidungstexten, Lvwg, Justiz) und ‚Benützungsrecht AND Grabstelle‘; keine der Treffer betrifft
-dieses Gesetz.
+‚Enterdigung‘ (Vwgh mit Entscheidungstexten, Lvwg, Justiz) und ‚Benützungsrecht AND Grabstelle‘; in den gesichteten Treffern keine Entscheidung zu
+diesem Gesetz; die Justiz-Entscheidungstexte sind nicht vollständig gelesen.
 
 ## Nicht modelliert
 

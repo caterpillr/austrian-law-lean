@@ -50,7 +50,8 @@ Die §§ 23, 29, 33 und 38 bis 40 gelten seit 1. Oktober 1986, § 32 seit 1. Apr
 ## Rechtsprechung
 
 Keine Entscheidung gefunden: Abfragen am 25. 12. 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach dem Gesetzesnamen sowie nach
-‚Enterdigung‘ und ‚Benützungsrecht AND Grabstelle‘; keine der Treffer betrifft dieses Gesetz.
+‚Enterdigung‘ und ‚Benützungsrecht AND Grabstelle‘; in den gesichteten Treffern keine Entscheidung zu
+diesem Gesetz; die Justiz-Entscheidungstexte sind nicht vollständig gelesen.
 
 ## Nicht modelliert
 
