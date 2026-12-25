@@ -446,7 +446,8 @@ theorem beginn_erst_mit_eintragung_oder_bescheid :
     darfBeginnen heute 1 .ja (some t0) none (.reiseleistungMitSicherheit false false false) = some (.gilt .nein) ∧
     darfBeginnen heute 1 .ja (some t0) none (.reiseleistungMitSicherheit false true false) = some (.gilt .ja) ∧
     darfBeginnen heute 55 .ja (some t0) none (.sicherheitsrelevanteRauchfangkehrertaetigkeit none) = some (.gilt .nein) ∧
-    darfBeginnen heute 55 .ja (some t0) none (.sicherheitsrelevanteRauchfangkehrertaetigkeit (some t0)) = some (.gilt .ja) := by decide
+    darfBeginnen heute 55 .ja (some t0) none (.sicherheitsrelevanteRauchfangkehrertaetigkeit (some t0)) = some (.gilt .ja) ∧
+    darfBeginnen heute 55 .ja (some t0) none (.sicherheitsrelevanteRauchfangkehrertaetigkeit (some heute)) = some (.gilt .ja) := by decide
 
 /-- **Satz (Rauchfangkehrer, Versicherungsvermittler, Geschäftsführer):** Je ein Fall. -/
 theorem sonderfaelle :

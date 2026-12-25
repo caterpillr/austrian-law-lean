@@ -204,3 +204,33 @@ Nicht gemacht.
 * Rechtsprechung: die in der Tabelle als nicht geprüft geführten Sätze, alle übrigen Treffer, VfGH und BVwG, keine Volltexte ausser Ra 2022/04/0117.
 * BGBl. zu §§ 339, 340; §§ 376 ff.; Unionsrecht und Judikatur des EuGH.
 * Die Zahl ‚32 Bestimmungen‘ des Paketberichts.
+
+## Erledigung
+
+Alle 15 Befunde am Normtext geprüft; alle tragen.
+
+| Nr | Erledigung |
+|---|---|
+| 1 | `beiAuslaendischemVerfahren` liefert Bekanntgabe nach Abs 1 und Übermittlung der Stellungnahmen. Beim Satz-für-Satz-Vergleich fehlten aus Abs 3 die Verfahrensinformationen und die Frist für den Teilnahmewunsch: neu `mitBenachrichtigungZuErbringen`. |
+| 2 | `darfBeginnen` hat den Parameter `Beginnfall` und rechnet die Eintragung oder den Bescheid über die Module der §§ 125, 127, 136a, 136b, 136e und 137c; die Antwort ist neu gefasst. |
+| 3 | Alle Funktionen zu § 356b Abs 1 bis 3 liefern für AWG- und UVP-Anlagen ‚nicht geregelt‘; die Übergangsregel des § 382 Abs 94 (im BGBl. Abs 89) steht als Annahme im Kopf. |
+| 4 | Außerhalb der Betriebszeiten ist das Betreten und das Ermöglichen des Betretens nicht geregelt; Annahme und Antwort angepasst. |
+| 5 | `verfahrenNachEndigung` hat den Parameter `Verfahren`; andere Verfahren sind nicht geregelt. |
+| 6 | `ministerZustaendig` verlangt für die Einordnung, dass die Tätigkeit Gegenstand einer Gewerbeanmeldung ist. |
+| 7 | `leistungenAnTeilnehmendenStaat` gibt die Erforderlichkeit der Konsultationen als Wertung weiter. |
+| 8 | Die Einsichtsfrage ist ersetzt durch `frage_betriebsanlage_nach_anzeige_betreiben`. |
+| 9 | `anmeldestelle` rechnet die Stelle der Anmeldung. |
+| 10 | `originalVerlangbar` ist in `belegEingelangtAm` aufgegangen; `weisungsgebunden` in `uebertragenerWirkungsbereich`; `stellenwahlFrei`, `abgesondertesRechtsmittel` und `praejudiziertSpaetereFeststellungen` sind als nicht modelliert geführt; `ergebnisBekanntgabeOrdnungsgemaess` prüft die Form; `zuHoeren348` und `feststellungAufAntrag` hängen an ihrer Bedingung; `mitteilung` nennt die Behörde. |
+| 11 | Die zehn Namen sind sprechend und projektweit eindeutig. Die Randfälle: `parteiImFolgeverfahren` unterscheidet ‚insoweit‘, `feststellung358` bleibt bei offener Offenkundigkeit offen. |
+| 12 | `Ausuebung.darfAusueben` heißt `anmeldungBefaehigungUndKeinAusschluss` und verweist auf `darfBeginnen`; Eintrag in `CORRECTIONS.md`. |
+| 13 | Der Doc-Text nennt die Anfechtung erst mit dem Bescheid (§ 63 Abs 2 AVG). |
+| 14 | §§ 7, 10 und 13a MING gelesen; gerechnet sind § 7 Abs 4 und 8, der Rest ist als nicht gerechnet genannt. |
+| 15 | Die Antworten erklären oder ersetzen ‚rechtskräftig‘ und ‚Parteistellung‘. |
+
+Fehlerseite zu § 356b Abs 3 angelegt. Rechtssätze: siehe die Tabelle im Paketbericht; kein Abruf nötig, alle lagen im Zwischenspeicher.
+
+Offen: die Anpassung der Verfahrenskosten nach § 7 Abs 8 MING an den Verbraucherpreisindex; die übrigen verwiesenen Regeln des MING; die Zwei-Wochen-Frist des § 7 Abs 4 MING an einem arbeitsfreien Endtag bleibt nach `Grundlagen.Fristende` offen.
+
+Mutation der geänderten und neuen Definitionen (`tools/mutiere.py`, `-j 1`), gültige Mutanten / Überlebende: `Mitanwendung356a` 77/10, `Anmeldung339` 16/2, `Kontrolle338` 26/0, `Gisa342` 11/0, `Feststellung346` 14/0, `Pruefung350` 4/0, `Nachbarn356` 17/0, `Gewerbe` 11/0. Überlebende: drei Tausche von Fassungskonstanten mit gleichem Datum und sieben Tausche von AWG und UVP (beide wirken gleich); in `darfBeginnen` ein unerreichbarer Zweig. Der Grenzfall der Rechtskraft am selben Tag beim Rauchfangkehrer hat jetzt einen Test (`zusatzErfuellt` im Nachlauf 5/0).
+
+Kein Gate und kein Vollbau; gebaut wurden mit `--wfail` die geänderten Module und ihre Aufrufer.
