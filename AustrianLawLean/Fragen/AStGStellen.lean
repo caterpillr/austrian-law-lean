@@ -21,8 +21,9 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Die Verfahrensregeln der Schlichtungsstelle sehen vor, dass Streitwerte unter 50 Euro abgelehnt werden, sonst keinen Grund.
     Es geht um genau 50 Euro. Darf sie mich deshalb abweisen?
-    **Antwort:** Nein. Die Grenze wird nur abgelehnt, wenn der Streitwert sie „unter- oder überschreitet“ (§ 6 Abs 6 Z 3 AStG); genau 50 Euro
-    liegen nicht darunter. Bei 49,99 Euro wäre die Ablehnung möglich, außer sie beeinträchtigt den Zugang zum Verfahren erheblich (letzter Satz). -/
+    **Antwort:** Nein. Der Grund liegt nur vor, wenn der Streitwert den Schwellenwert „unter- oder überschreitet“ (§ 6 Abs 6 Z 3 AStG); genau
+    50 Euro liegen nicht darunter. Bei 49,99 Euro wäre die Ablehnung möglich, im Modell unter der Annahme, dass der Grund den Zugang
+    zum Verfahren nicht erheblich beeinträchtigt (letzter Satz). -/
 theorem frage_streitwert_an_der_grenze :
     let regeln : Ablehnung.Beschwerde :=
       { Ablehnung.muster with
@@ -35,9 +36,9 @@ theorem frage_streitwert_an_der_grenze :
     **Antwort:** Nein. Die Teilnahme ist kostenlos, außer Gesetz oder Verfahrensregeln „im Einklang mit § 6 Abs. 5“ sehen etwas anderes vor,
     und Abs 5 erlaubt nur einen geringfügigen Beitrag (§§ 6 Abs 5, 13 AStG). Ob der konkrete Beitrag geringfügig ist, ist eine Wertung. -/
 theorem frage_beitrag :
-    Ablehnung.kostenpflichtig ⟨2027, 3, 1⟩ .verbraucher false true .nein = some .nein ∧
-    Ablehnung.kostenpflichtig ⟨2027, 3, 1⟩ .verbraucher false true .ja = some .ja ∧
-    Ablehnung.kostenpflichtig ⟨2027, 3, 1⟩ .verbraucher false true .offen = some .offen := by decide
+    Ablehnung.kostenpflichtig ⟨2027, 3, 1⟩ .verbraucher false true true .nein = some .nein ∧
+    Ablehnung.kostenpflichtig ⟨2027, 3, 1⟩ .verbraucher false true true .ja = some .ja ∧
+    Ablehnung.kostenpflichtig ⟨2027, 3, 1⟩ .verbraucher false true true .offen = some .offen := by decide
 
 /-- **Frage:** Der Händler erklärt, beim Schlichtungsverfahren nicht weiter mitzumachen. Wird das Verfahren dann geschlossen?
     **Antwort:** Ja. Das Verfahren ist zu schließen, wenn der Unternehmer nicht teilnimmt oder erklärt, das Verfahren nicht fortsetzen zu
