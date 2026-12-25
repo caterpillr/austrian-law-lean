@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Medizinisch unterstützte Fortpflanzung: Aufbewahrung der Unterlagen, Auskunft und Meldungen (§§ 15, 18, 20, 21 FMedG)
 
-Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Fortpflanzungsmedizingesetz, Gesetzesnummer 10003046). § 15
+Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Fortpflanzungsmedizingesetz, Gesetzesnummer `10003046`). § 15
 (`NOR40203414`, seit 25. 5. 2018), § 18 (`NOR40168505`), § 20 (`NOR40168506`), § 21 (`NOR40168507`), seit 24. 2. 2015; § 26 (`NOR40204958`). Frühere
 Fassungen: § 15 (`NOR40168502`, 2015 bis 2018), § 19 (`NOR12036066`, bis 30. 6. 2016), § 20 (`NOR12036067`, bis 23. 2. 2015).
 Quelle: RIS, CC BY 4.0.

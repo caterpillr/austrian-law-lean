@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Medizinisch unterstützte Fortpflanzung: Übergangsrecht 2015 und die Fassungen davor (§ 26, §§ 2, 3, 8 FMedG)
 
-Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Fortpflanzungsmedizingesetz, Gesetzesnummer 10003046), § 26
+Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Fortpflanzungsmedizingesetz, Gesetzesnummer `10003046`), § 26
 (`NOR40204958`). Frühere Fassungen: § 2 (`NOR40112797`, 1. 1. 2010 bis 31. 12. 2014) und (`NOR40160923`, 1. 1. bis 23. 2.
 2015); § 3 (`NOR12036050`, bis 31. 12. 2014) und (`NOR40160924`, 1. 1. bis 23. 2. 2015); § 8 (`NOR40124518`, 1. 5. 2011 bis
 23. 2. 2015). Quelle: RIS, CC BY 4.0.
