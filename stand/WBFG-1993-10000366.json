@@ -18,6 +18,127 @@
       "dateien": [
         "AustrianLawLean/OoeWBFG/Foerderungswerber.lean"
       ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40022913",
+      "hash": "sha256:e01f071f2461030bb72f6ad4cbbc7fcf3fb7f0ec40d7a762f6b0b23e45e44e9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LOO40018294"
+      ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LOO40022914",
+      "hash": "sha256:f2e955766aa9ab598d23ad3b7599e73bff69bb359ba158ff487e0ffb9b183fe3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LOO40018295"
+      ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO12005040",
+      "hash": "sha256:a54cba8db9616f123812be5a6b59408709698dc056d3bdd1383070a3b1a7678c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LOO40004023",
+      "hash": "sha256:cc19de2206ba6ea7f12d2fc5982d108f1e432f6977fde54bb3562340eba50c96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40022909",
+      "hash": "sha256:3d9b5712304e8dc4094df9e4c8cee7b87e03bf2eae1dc4647aff45ec13f1d99c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40022910",
+      "hash": "sha256:c40d8f0c23909a5527c41a4f7ff48ff86363f202cbfcc7b90dbc3b09268d63dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40022911",
+      "hash": "sha256:3255668f89074fb70222a9f62c1d3dddc9a61bdee64219521554f558dcf2cec1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Beihilfe.lean"
+      ],
+      "historisch": [
+        "LOO40004020"
+      ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LOO40018293",
+      "hash": "sha256:e99f7a9e0a0ccf6dd70d25269ffd4cd237f90f9320acdaa403f7ba6449621f54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Beihilfe.lean"
+      ]
     }
   ]
 }
