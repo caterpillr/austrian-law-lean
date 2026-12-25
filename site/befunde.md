@@ -701,3 +701,4 @@ im Modell, keine Rechtsauskunft.
 - **Tierschutzgremium auch ohne Belegschaft.** Nach § 21 Abs 1 TVG 2012 reicht bei Versuchseinrichtungen schon die Verwendung von mehr als 50 Tieren im Jahr, unabhängig von der Zahl der Arbeitnehmer.
 - **Wer ein Fischereirevier verpachtet, hat je nach Land andere Spielräume.** In Vorarlberg hat die Pacht zehn Jahre zu dauern. In Wien sind Eigenreviere auf mindestens zehn Jahre zu verpachten, Ausnahmen gibt es nur in besonderen Fällen.
 - **Ein fehlender Vollzugssatz schadet nicht, ein Kuvert mit Ja und Nein schon.** In Wien macht es nichts, wenn dem Entwurf eines Volksbegehrens die Schlussklauseln fehlen. In Salzburg zählt ein Stimmkuvert mit ‚ja‘ und ‚nein‘ als eine ungültige Stimme.
+- **Fischen in Kärnten: Die Abgaben stehen nicht mehr im Gesetz.** Das Fischereigesetz nennt 39, 7 und 15 Euro, seit 2024 gelten nach einer Verordnung der Landesregierung 43, 8 und 17 Euro.

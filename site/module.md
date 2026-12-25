@@ -2420,6 +2420,7 @@
 | [`KtnBuG/Ausschank.lean`](AustrianLawLean/KtnBuG/Ausschank.lean) | §§ 2, 3, 5 K-BuG | `tage_grenzen`, `ohne_bescheid_beginn_braucht_vier_wochen` |
 | [`KtnBuG/Betrieb.lean`](AustrianLawLean/KtnBuG/Betrieb.lean) | §§ 1 bis 6 K-BuG | `aenderung_nach_zwei_wochen`, `zukauf_grenze` |
 | [`KtnCPG/Bewilligung.lean`](AustrianLawLean/KtnCPG/Bewilligung.lean) | §§ 1 Abs 1, 10, 14 Abs 1, 15 Abs 1 K-CPG, VwGH 2011/06/0159 | `bewilligung_grenze`, `bewilligung_monoton`, `dauer_grenzen`, `dauer_hoechstens_sechs`, `strafe_grenze` |
+| [`KtnFischG/Eignung.lean`](AustrianLawLean/KtnFischG/Eignung.lean) | K-FG §§ 25, 26, 29, 30, 63 und K-FV 2024 (Eignung, Verlässlichkeit, Gastkarte, Abgaben, Strafen) | `eignung`, `keinesfallsVerlaesslich_litB`, `gastGueltigKtn_letzter_tag` |
 | [`KtnFischG/Fischkarte.lean`](AustrianLawLean/KtnFischG/Fischkarte.lean) | K-FG §§ 25, 27 (Jahresfischerkarte, Aufsichtsfischen) | `kartePruefungLitAB`, `aufsichtAbs2Abs2aErfuellt` |
 | [`KtnFLG/Abfindung.lean`](AustrianLawLean/KtnFLG/Abfindung.lean) | §§ 19, 25, 28a, 31, 32 und 35 K-FLG (Abfindung, vorläufige Übernahme, Anträge, Schadenersatz, Pacht) | `umstellung_nur_mit_zustimmung`, `uebernahme_nur_schweigende_ktn` |
 | [`KtnFLG/Verfahren.lean`](AustrianLawLean/KtnFLG/Verfahren.lean) | § 11 Abs 1, Abs 4, § 20a Abs 2, § 20b Abs 4 K-FLG (Quoren, Stichstimme, UVP-Schwellen, Auflagefrist) | `wahl_drittel_grenze`, `vorstand_haelfte_grenze`, `vorstand_gleichstand`, `uvp_grenze_30ha_ktn`, `auflage_grenze` |
@@ -2950,6 +2951,7 @@
 | [`SbgBSFG/Bergfuehrer.lean`](AustrianLawLean/SbgBSFG/Bergfuehrer.lean) | § 13 Abs 1, 3 Salzburger Bergsportführergesetz | `sbg_fehlt_merkmal_allgemein`, `sbg_abs3_ausschluss_allgemein`, `bewilligung_ja_nur_wenn`, `verurteilt_ohne_tilgung_nicht_verlaesslich` |
 | [`SbgCampG/Begriff.lean`](AustrianLawLean/SbgCampG/Begriff.lean) | §§ 2 Z 2, 7 Abs 2, 12 S.CampG, VwGH Ro 2020/06/0006 | `woche_grenze`, `gaeste_grenze`, `sechs_grenze`, `mobilheim_ab_erstem`, `erlischt_grenze`, `leerstand_grenze`, `erlischt_verwirklicht_nie`, `beseitigung_hoechstens_fuenf` |
 | [`SbgCampG/Stellplatz.lean`](AustrianLawLean/SbgCampG/Stellplatz.lean) | §§ 5 Abs 2 Z 4, 7b Abs 3, 7c S.CampG | `mobil_grenze`, `mobil_zehn`, `zelt_flaeche_grenze`, `mobil_flaeche_grenze`, `bauart_genuegt`, `bauart_fehlt_eine` |
+| [`SbgFischG/Eignung.lean`](AustrianLawLean/SbgFischG/Eignung.lean) | Fischereigesetz 2002 §§ 15 bis 20, 43, 50, 51 (Eignung, Gastkarte, Verlängerung, Entziehung, Abgaben, Strafen) | `tageskarte_gdw`, `kostenersatz_grenze`, `neueKarte_jahre` |
 | [`SbgFischG/Fischkarte.lean`](AustrianLawLean/SbgFischG/Fischkarte.lean) | Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteVoraussetzungen` |
 | [`SbgFwG/Kosten.lean`](AustrianLawLean/SbgFwG/Kosten.lean) | §§ 34, 37, 39, 43 Salzburger Feuerwehrgesetz 2018 | `kostentraeger_beispiele`, `tarifErsatz_beispiele` |
 | [`SbgFwG/Mitglieder.lean`](AustrianLawLean/SbgFwG/Mitglieder.lean) | §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag` |
@@ -3559,6 +3561,7 @@
 | [`TirCampG/Begriff.lean`](AustrianLawLean/TirCampG/Begriff.lean) | § 2 lit f und lit g TirCampG, VwGH Ro 2022/06/0014 | `wechselnd_grenze`, `wechsel_unterbrechung_grenze`, `wechselnd_monoton`, `lesarten_unterbrechung` |
 | [`TirCampG/Bewilligung.lean`](AustrianLawLean/TirCampG/Bewilligung.lean) | § 6 Abs 1 lit a bis c, § 16 Abs 1, § 17 Abs 4 TirCampG, mit Stichtagen | `kurzzeit_grenze`, `mobilheim_grenze`, `mobilheim_altbestand`, `halb_grenze`, `groesse_stichtag`, `strafe_stichtag`, `lvwg_terrassen` |
 | [`TirFischG/Fischkarte.lean`](AustrianLawLean/TirFischG/Fischkarte.lean) | Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`, `versagungACDE` |
+| [`TirFischG/Gastkarte.lean`](AustrianLawLean/TirFischG/Gastkarte.lean) | Tiroler Fischereigesetz 2020 §§ 17, 28, 31, 62 (Gastfischerkarte, Begleitfischen, Prüfung, Strafen) | `gastGueltig_gdw`, `pruefungsZulassung_neujahr` |
 | [`TirFischG/Versagung.lean`](AustrianLawLean/TirFischG/Versagung.lean) | Tiroler Fischereigesetz 2020 §§ 18, 62 Abs 5 (Dauer der Versagung je Grund) | `laeuft_erstes_jahr`, `bemessung_verfeinert` |
 | [`TirGO/Gemeinderat.lean`](AustrianLawLean/TirGO/Gemeinderat.lean) | §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_ab_fuenf_werktagen`, `rechtzeitig_unter_fuenf_werktagen`, `beschlussfaehig_haelfte_reicht_nicht`, `tir_beschluss_gleichstand_abgelehnt` |
 | [`TirGO/Sitzung.lean`](AustrianLawLean/TirGO/Sitzung.lean) | §§ 29, 34 Abs 1, 35, 36 Abs 3, 46 Abs 4 TGO | `vorstand_hälfte_befangen` |
