@@ -359,4 +359,11 @@ theorem rekursfrist123_fruehjahr2020 :
     klagerecht63MitZustellung true true .inland ⟨2020, 3, 2⟩ (some ⟨2020, 5, 11⟩) ⟨2000, 1, 1⟩ ⟨2020, 7, 10⟩ .ja = .nichtVerfristet ∧
     klagerecht63MitZustellung true true .inland ⟨2020, 3, 2⟩ (some ⟨2020, 6, 3⟩) ⟨2000, 1, 1⟩ ⟨2020, 8, 3⟩ .ja = .erloschen := by decide +kernel
 
+/-- Frühjahr 2020: Rekursfrist endet rechnerisch am Samstag, 21. März (Zustellung am 20. Februar): Die Lesarten der Hemmung gehen auseinander. Die Dreijahresfrist des § 64 ebenso; vom 1. Juni 2017 läuft sie bis 13. Juli 2020. -/
+example :
+    klagerecht63MitZustellung true true .inland ⟨2020, 2, 20⟩ (some ⟨2020, 4, 1⟩) ⟨2000, 1, 1⟩ ⟨2020, 4, 1⟩ .ja = .offen ∧
+    klagerecht63MitZustellung true false .inland ⟨2020, 3, 2⟩ none ⟨2017, 3, 21⟩ ⟨2020, 4, 1⟩ .ja = .offen ∧
+    klagerecht63MitZustellung true false .inland ⟨2020, 3, 2⟩ none ⟨2017, 6, 1⟩ ⟨2020, 7, 13⟩ .ja = .nichtVerfristet ∧
+    klagerecht63MitZustellung true false .inland ⟨2020, 3, 2⟩ none ⟨2017, 6, 1⟩ ⟨2020, 7, 14⟩ .ja = .erloschen := by decide +kernel
+
 end AustrianLawLean.GBG.Rekursverfahren

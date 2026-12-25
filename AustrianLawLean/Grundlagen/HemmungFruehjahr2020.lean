@@ -187,10 +187,11 @@ theorem hemmung_2020_beispiele :
   decide +kernel
 
 /-- Monatsfrist mit Beginn am 24. März 2020: mit den nicht eingerechneten Tagen endet sie am 31. Mai (Pfingstsonntag, also 2. Juni), ganz neu ab dem 30. April am 30. Mai (Samstag vor Pfingsten,
-    also 2. Juni): Beide führen hier zum selben Tag. Beginn am 2. März (vor dem Zeitraum): nur die 40 Tage, Ende am 12. Mai. -/
+    also 2. Juni): Beide führen hier zum selben Tag. Beginn am 2. März (vor dem Zeitraum): nur die 40 Tage, Ende am 12. Mai. Ohne Verschiebung an freien Tagen, Beginn am 22. März: 30. Mai (neu) oder 31. Mai (mit den Tagen), `offen`. -/
 theorem hemmung_monatsfrist_beispiel :
     endeMonate .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 24⟩ (fun d => d.plusMonate 1) = .am (tagNr 2020 6 2) ∧
-    endeMonate .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ (fun d => d.plusMonate 1) = .am (tagNr 2020 5 12) := by
+    endeMonate .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ (fun d => d.plusMonate 1) = .am (tagNr 2020 5 12) ∧
+    endeMonate .keine (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 22⟩ (fun d => d.plusMonate 1) = .offen (tagNr 2020 5 30) (tagNr 2020 5 31) := by
   decide +kernel
 
 end AustrianLawLean.Grundlagen.HemmungFruehjahr2020

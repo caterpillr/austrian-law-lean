@@ -191,4 +191,14 @@ theorem strafanzeige_66 :
       anmerkung66 .nein .ja true true = .nein ∧ anmerkung66 .ja .offen true true = .offen ∧
       wirkungGegenFruehere66 ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = .ja ∧ wirkungGegenFruehere66 ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = .nein := by decide
 
+/-- Die 60 Tage nach § 63 Abs 1: Rekursfrist bis 5. März 2026, Klage bis 4. Mai. -/
+example :
+    klagerecht63 true true ⟨2026, 3, 5⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 3, 1⟩ ⟨2026, 5, 4⟩ .ja = .nichtVerfristet ∧
+    klagerecht63 true true ⟨2026, 3, 5⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 3, 1⟩ ⟨2026, 5, 5⟩ .ja = .erloschen := by decide +kernel
+
+/-- Die 60 Tage enden an einem Werktag: Rekursfrist bis 6. März 2026, Klage bis Dienstag, 5. Mai. -/
+example :
+    klagerecht63 true true ⟨2026, 3, 6⟩ (some ⟨2026, 3, 6⟩) ⟨2026, 3, 1⟩ ⟨2026, 5, 5⟩ .ja = .nichtVerfristet ∧
+    klagerecht63 true true ⟨2026, 3, 6⟩ (some ⟨2026, 3, 6⟩) ⟨2026, 3, 1⟩ ⟨2026, 5, 6⟩ .ja = .erloschen := by decide +kernel
+
 end AustrianLawLean.GBG.Loeschungsklage

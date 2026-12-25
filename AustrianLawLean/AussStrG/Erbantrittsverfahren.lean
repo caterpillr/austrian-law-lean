@@ -376,4 +376,11 @@ example :
     fristAbgelaufen158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 10, 12⟩ = .nein ∧ fristAbgelaufen158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 10, 13⟩ = .offen ∧
     fristAbgelaufen158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 11, 2⟩ = .offen ∧ fristAbgelaufen158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 11, 3⟩ = .ja := by decide +kernel
 
+/-- Frühjahr 2020, § 1: War die Frist am 22. März noch offen und die Bekanntmachung spätestens am 30. April, läuft sie ab dem 1. Mai neu (2. November); sonst nicht. -/
+example :
+    fristEnde158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2019, 9, 20⟩ = AustrianLawLean.AVG.Fristen.tagNr 2020 3 20 ∧
+    fristEnde158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2019, 9, 23⟩ = AustrianLawLean.AVG.Fristen.tagNr 2020 11 2 ∧
+    fristEnde158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 4, 30⟩ = AustrianLawLean.AVG.Fristen.tagNr 2020 11 2 ∧
+    fristEnde158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2021, 3, 1⟩ = AustrianLawLean.AVG.Fristen.tagNr 2021 9 1 := by decide +kernel
+
 end AustrianLawLean.AussStrG.Erbantrittsverfahren

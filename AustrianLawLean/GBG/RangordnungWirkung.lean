@@ -264,4 +264,17 @@ theorem loeschung_nur_mit_ausfertigung :
       loeschungVorFristablauf57 false true false = .offen ∧ loeschungVorFristablauf57 true true true = .offen ∧
       loeschungVorFristablauf57 true false true = .offen := by decide
 
+/-- Frühjahr 2020, Grenztage: Bewilligung am 1. April 2019 (Ende 1. April 2020, vor der Kundmachung abgelaufen oder nicht: `offen` nach dem Ende), am 1. Juni 2019 (40 Tage länger, 13. Juli), an den Rändern 21. März, 22. März, 4. und 5. April 2020. -/
+example :
+    gesuchInFrist55 ⟨2019, 4, 1⟩ none ⟨2020, 4, 1⟩ = .ja ∧
+    gesuchInFrist55 ⟨2019, 4, 1⟩ none ⟨2020, 5, 11⟩ = .offen ∧
+    gesuchInFrist55 ⟨2019, 4, 1⟩ none ⟨2020, 5, 12⟩ = .nein ∧
+    gesuchInFrist55 ⟨2019, 6, 1⟩ none ⟨2020, 7, 13⟩ = .ja ∧
+    gesuchInFrist55 ⟨2019, 6, 1⟩ none ⟨2020, 7, 14⟩ = .nein ∧
+    gesuchInFrist55 ⟨2019, 3, 21⟩ none ⟨2020, 3, 23⟩ = .ja ∧
+    gesuchInFrist55 ⟨2019, 3, 21⟩ none ⟨2020, 4, 1⟩ = .offen ∧
+    gesuchInFrist55 ⟨2019, 3, 22⟩ none ⟨2020, 4, 1⟩ = .offen ∧
+    gesuchInFrist55 ⟨2019, 4, 4⟩ none ⟨2020, 5, 14⟩ = .offen ∧
+    gesuchInFrist55 ⟨2019, 4, 5⟩ none ⟨2020, 5, 15⟩ = .ja := by decide +kernel
+
 end AustrianLawLean.GBG.RangordnungWirkung

@@ -283,4 +283,16 @@ example :
     zuSpaetAngenommen ⟨2020, 2, 1⟩ ⟨2020, 6, 3⟩ none = .ja ∧ zuSpaetAngenommen ⟨2019, 12, 1⟩ ⟨2020, 3, 4⟩ none = .ja ∧ zuSpaetAngenommen ⟨2021, 1, 4⟩ ⟨2021, 5, 4⟩ none = .nein ∧ zuSpaetAngenommen ⟨2021, 1, 4⟩ ⟨2021, 5, 8⟩ none = .ja ∧
     zuSpaetAngenommen ⟨2021, 7, 1⟩ ⟨2021, 10, 4⟩ none = .ja := by decide +kernel
 
+/-- Ränder der 120 Tage: Die 90 Tage enden vor dem 5. April (3. Jänner 2020) oder nicht (4. Jänner); die 120 Tage reichen bis zum 30. Juni 2021 (1. März 2021) oder darüber hinaus (2. März 2021: `offen`). -/
+example :
+    zuSpaetAngenommen ⟨2020, 1, 3⟩ ⟨2020, 4, 4⟩ none = .ja ∧
+    zuSpaetAngenommen ⟨2020, 1, 4⟩ ⟨2020, 4, 7⟩ none = .nein ∧
+    zuSpaetAngenommen ⟨2021, 3, 1⟩ ⟨2021, 6, 1⟩ none = .nein ∧
+    zuSpaetAngenommen ⟨2021, 3, 1⟩ ⟨2021, 7, 1⟩ none = .ja ∧
+    zuSpaetAngenommen ⟨2021, 3, 2⟩ ⟨2021, 6, 15⟩ none = .offen := by decide +kernel
+
+/-- Bekanntmachung am 30. Juni 2021, dem letzten Tag des § 7: Zwischen den 90 und den 120 Tagen `offen`. -/
+example :
+    zuSpaetAngenommen ⟨2021, 6, 30⟩ ⟨2021, 10, 4⟩ none = .offen := by decide +kernel
+
 end AustrianLawLean.IO.Eigenverwaltung

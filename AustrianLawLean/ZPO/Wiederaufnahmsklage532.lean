@@ -576,4 +576,21 @@ theorem klageinhalt536_beispiele :
 theorem verbesserung536_beispiele :
     verbesserungMoeglich536 .fehlendesVorbringen = .besteht ∧ verbesserungMoeglich536 .inhaltlicherMangel = .ausgeschlossen := by decide
 
+/-- Frühjahr 2020, Grenztage: Beginn 2. März (40 Tage länger, 11. Mai), Beginn 22. Februar (rechnerisches Ende Samstag, 21. März: zwischen 23. März und dem verlängerten Ende `offen`); Zehnjahresgrenze mit Ende am 21. März 2020. -/
+example :
+    klageRechtzeitigNachAbs1und2 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .wortlaut (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2020 3 2)) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 11) = .besteht ∧
+    klageRechtzeitigNachAbs1und2 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .wortlaut (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2020 3 2)) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 12) = .ausgeschlossen ∧
+    klageRechtzeitigNachAbs1und2 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .wortlaut (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2020 2 22)) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 23) = .besteht ∧
+    klageRechtzeitigNachAbs1und2 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .wortlaut (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2020 2 22)) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 1) = .offen ∧
+    klageRechtzeitigNachAbs1und2 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .wortlaut (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2020 2 22)) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = .offen ∧
+    klageRechtzeitigNachAbs1und2 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .wortlaut (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2020 2 22)) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) = .ausgeschlossen ∧
+    zehnJahresgrenze534 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2010 3 21)) (AustrianLawLean.AVG.Fristen.tagNr 2010 3 21) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 21) = .nichtGeregelt ∧
+    zehnJahresgrenze534 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2010 3 21)) (AustrianLawLean.AVG.Fristen.tagNr 2010 3 21) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = .offen ∧
+    zehnJahresgrenze534 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2010 3 21)) (AustrianLawLean.AVG.Fristen.tagNr 2010 3 21) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 1) = .ausgeschlossen := by decide +kernel
+
+/-- Frühjahr 2020: rechnerisches Ende am 22. März (Beginn 23. Februar, beide Lesarten länger) und am 20. März (Beginn 21. Februar, vor dem Inkrafttreten abgelaufen). -/
+example :
+    klageRechtzeitigNachAbs1und2 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .wortlaut (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2020 2 23)) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = .besteht ∧
+    klageRechtzeitigNachAbs1und2 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .wortlaut (.z3Strafentscheidung (AustrianLawLean.AVG.Fristen.tagNr 2020 2 21)) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 1) = .ausgeschlossen := by decide +kernel
+
 end AustrianLawLean.ZPO.Wiederaufnahmsklage532
