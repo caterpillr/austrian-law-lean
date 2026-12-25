@@ -48,9 +48,10 @@ sich über den Stichtag erstreckt, ist kein einzelner Tag; das Modell beurteilt 
 
 ## Befunde
 
-* **Drei Tatbestände erst seit 2015** (`neue_tatbestaende_erst_2015`): Das entgeltliche Überlassen von Keimzellen (§ 22
+* **Drei Tatbestände fehlen vor 2015 ganz, andere waren enger** (`neue_tatbestaende_erst_2015`): Das entgeltliche Überlassen von Keimzellen (§ 22
   Abs 1 Z 4), die Missachtung der Aufbewahrungs- und Zustimmungsregeln (§ 24 Z 4) und die unerlaubte Auskunft (§ 24 Z 6)
-  kennt die Fassung vor 2015 als Verwaltungsstraftatbestand nicht. Das sagt nichts über andere Strafnormen.
+  kennt die Fassung vor 2015 als Verwaltungsstraftatbestand nicht. Die übrigen alten Tatbestände nannten vor allem den Samen und
+  nicht die §§ 10 und 14 Abs 3 (Eingabe `altErfasst`). Das sagt nichts über andere Strafnormen.
 * **Die Höchststrafen wurden 2015 angehoben** (`alt_nie_hoeher`): Für jeden Tatbestand, den es vorher gab, ist der alte
   Höchstbetrag kleiner (36 000 auf 50 000, 7 260 auf 10 000, 3 600 auf 5 000 Euro); die Ersatzfreiheitsstrafen sind gleich.
 * **Die Verfallsersatzstrafe ist nie höher als das Entgelt** (`ersatzstrafe_nie_ueber_entgelt`).
@@ -149,12 +150,14 @@ def rahmenAlt : Tatbestand → Option Strafe
   | .p24Untersuchung | .p24ZweiteAnstalt | .p24Aufzeichnung | .p24AufbewahrungBericht => some ⟨3600, 3⟩
   | .p24Aufbewahrung17 | .p24Auskunft => none
 
-/-- §§ 22 bis 24 mit § 26 Abs 5: der Strafrahmen nach dem Tag der Tat. -/
-def rahmen (t : Tatbestand) (tat : Datum) : Rahmen :=
+/-- §§ 22 bis 24 mit § 26 Abs 5: der Strafrahmen nach dem Tag der Tat. Die alten Tatbestände sind enger (etwa nur Samen,
+    in § 22 Abs 1 Z 3 nur § 9 ohne Überlassen, keine Präimplantationsdiagnostik): Ob der damalige Wortlaut das Verhalten
+    erfasst, gibt `altErfasst` an; die Eingabe wird nur für Taten vor dem 24. 2. 2015 gelesen. -/
+def rahmen (t : Tatbestand) (tat : Datum) (altErfasst : Bool) : Rahmen :=
   if Datum.le inkrafttreten2015 tat then .strafe (rahmenNeu t)
   else if Datum.le ⟨2002, 1, 1⟩ tat then
     match rahmenAlt t with
-    | some s => .strafe s
+    | some s => if altErfasst then .strafe s else .keinTatbestand
     | none => .keinTatbestand
   else .nichtModelliert
 
@@ -180,12 +183,14 @@ theorem neue_tatbestaende_erst_2015 (t : Tatbestand) :
 /-- **Satz (Stichtag, beidseitig):** Entgeltliche Überlassung am 23. 2. 2015 kein Tatbestand, am 24. 2. 2015 bis 50 000 Euro;
     für eine Behandlung 36 000 gegen 50 000 Euro; vor 2002 nicht modelliert. -/
 theorem stichtag_2015 :
-    rahmen .p22Entgelt ⟨2015, 2, 23⟩ = .keinTatbestand ∧
-    rahmen .p22Entgelt ⟨2015, 2, 24⟩ = .strafe ⟨50000, 14⟩ ∧
-    rahmen .p23Behandlung ⟨2015, 2, 23⟩ = .strafe ⟨36000, 14⟩ ∧
-    rahmen .p23Behandlung ⟨2015, 2, 24⟩ = .strafe ⟨50000, 14⟩ ∧
-    rahmen .p24AufbewahrungBericht ⟨2002, 1, 1⟩ = .strafe ⟨3600, 3⟩ ∧
-    rahmen .p24AufbewahrungBericht ⟨2001, 12, 31⟩ = .nichtModelliert := by
+    rahmen .p22Entgelt ⟨2015, 2, 23⟩ true = .keinTatbestand ∧
+    rahmen .p22Entgelt ⟨2015, 2, 24⟩ true = .strafe ⟨50000, 14⟩ ∧
+    rahmen .p23Behandlung ⟨2015, 2, 23⟩ true = .strafe ⟨36000, 14⟩ ∧
+    rahmen .p23Behandlung ⟨2015, 2, 24⟩ true = .strafe ⟨50000, 14⟩ ∧
+    rahmen .p24AufbewahrungBericht ⟨2002, 1, 1⟩ true = .strafe ⟨3600, 3⟩ ∧
+    rahmen .p24AufbewahrungBericht ⟨2001, 12, 31⟩ true = .nichtModelliert ∧
+    rahmen .p22Verwendung ⟨2014, 6, 2⟩ false = .keinTatbestand ∧
+    rahmen .p22Verwendung ⟨2015, 2, 24⟩ false = .strafe ⟨50000, 14⟩ := by
   decide
 
 /-! ## Subsidiarität und Versuch (§ 25 Abs 1 und 2) -/
@@ -203,9 +208,9 @@ inductive Ahndung where
 
 /-- § 25 Abs 1 und 2: die Ahndung. `versuch` ändert nichts, weil der Versuch strafbar ist (`versuch_wie_vollendung`). Ein
     fehlender Tatbestand steht fest, auch wenn die gerichtliche Strafbarkeit offen ist. -/
-def ahndung (t : Tatbestand) (tat : Datum) (gerichtlichStrafbar : Wertung) (versuch : Bool) : Ahndung :=
+def ahndung (t : Tatbestand) (tat : Datum) (altErfasst : Bool) (gerichtlichStrafbar : Wertung) (versuch : Bool) : Ahndung :=
   let _ := versuch
-  match rahmen t tat with
+  match rahmen t tat altErfasst with
   | .keinTatbestand => .keinTatbestand
   | .nichtModelliert => .nichtModelliert
   | .strafe s =>
@@ -215,21 +220,21 @@ def ahndung (t : Tatbestand) (tat : Datum) (gerichtlichStrafbar : Wertung) (vers
     | .offen => .offen
 
 /-- **Satz (§ 25 Abs 2):** Der Versuch wird gleich behandelt wie die Vollendung, bei allen Eingaben. -/
-theorem versuch_wie_vollendung (t : Tatbestand) (tat : Datum) (g : Wertung) :
-    ahndung t tat g true = ahndung t tat g false := rfl
+theorem versuch_wie_vollendung (t : Tatbestand) (tat : Datum) (e : Bool) (g : Wertung) :
+    ahndung t tat e g true = ahndung t tat e g false := rfl
 
 /-- **Satz (§ 25 Abs 1):** Ist die Tat gerichtlich strafbar, gibt es nie eine Verwaltungsstrafe. -/
-theorem gerichtlich_nie_verwaltungsstrafe (t : Tatbestand) (tat : Datum) (v : Bool) (s : Strafe) :
-    ahndung t tat .ja v ≠ .verwaltungsstrafe s := by
-  unfold ahndung; cases rahmen t tat <;> simp
+theorem gerichtlich_nie_verwaltungsstrafe (t : Tatbestand) (tat : Datum) (e v : Bool) (s : Strafe) :
+    ahndung t tat e .ja v ≠ .verwaltungsstrafe s := by
+  unfold ahndung; cases rahmen t tat e <;> simp
 
 /-- Nicht-Leerheit: alle Ausgänge. -/
 theorem ahndung_beispiele :
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .ja false = .gerichtlich ∧
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .offen false = .offen ∧
-    ahndung .p24Auskunft ⟨2014, 5, 4⟩ .offen false = .keinTatbestand ∧
-    ahndung .p22OhneArzt ⟨1999, 5, 4⟩ .nein false = .nichtModelliert := by
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ true .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ true .ja false = .gerichtlich ∧
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ true .offen false = .offen ∧
+    ahndung .p24Auskunft ⟨2014, 5, 4⟩ true .offen false = .keinTatbestand ∧
+    ahndung .p22OhneArzt ⟨1999, 5, 4⟩ true .nein false = .nichtModelliert := by
   decide
 
 /-! ## Verfall (§ 25 Abs 3) -/

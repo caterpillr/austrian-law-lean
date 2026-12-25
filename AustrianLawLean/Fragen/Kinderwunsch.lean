@@ -109,11 +109,11 @@ theorem frage_nach_eileiterschwangerschaft :
 open FMedG.Strafen in
 /-- **Frage:** Ein Arzt hat 2026 eine Behandlung ohne die vorgeschriebene Zustimmung durchgeführt. Drohen ihm mehr als
     36 000 Euro? **Antwort:** Ja, bis zu 50 000 Euro (§ 23 Abs 1 Z 1, Abs 2 Z 1 FMedG), wenn die Tat nicht gerichtlich
-    strafbar ist (§ 25 Abs 1). Für eine Tat vor dem 24. Februar 2015 wäre das Höchstmaß 36 000 Euro gewesen (§ 26 Abs 5).
+    strafbar ist (§ 25 Abs 1). Für eine Tat vom 1. Jänner 2002 bis 23. Februar 2015 wäre das Höchstmaß 36 000 Euro gewesen (§ 26 Abs 5).
     Zuständig ist der Landeshauptmann (§ 25 Abs 4), nicht die Bezirkshauptmannschaft. -/
 theorem frage_strafe_arzt :
-    ahndung .p23Behandlung ⟨2026, 5, 4⟩ .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
-    rahmen .p23Behandlung ⟨2015, 2, 23⟩ = .strafe ⟨36000, 14⟩ := by
+    ahndung .p23Behandlung ⟨2026, 5, 4⟩ true .nein false = .verwaltungsstrafe ⟨50000, 14⟩ ∧
+    rahmen .p23Behandlung ⟨2015, 2, 23⟩ true = .strafe ⟨36000, 14⟩ := by
   decide
 
 open FMedG.Uebergang in

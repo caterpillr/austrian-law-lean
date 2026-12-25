@@ -52,8 +52,8 @@ Abfrage (RIS, 25. 12. 2026): `ris.py judikatur "FMedG §15"` (Justiz, VwGH): kei
 
 * **Ein davor gezeugtes Kind braucht die Gerichtsgenehmigung** (`ausnahme_alt_braucht_gericht`): Dieselbe medizinisch
   begründete Ausnahme führt ohne Genehmigung nur bei Fortpflanzungen ab dem 24. 2. 2015 zur Auskunft.
-* **31. März 2024 war ein Ostersonntag** (`meldefrist_2024`): Die Meldung für 2023 konnte noch am 2. 4. 2024 erstattet
-  werden, nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb.
+* **31. März 2024 war ein Ostersonntag** (`meldefrist_2024`): Nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb wäre die Meldung
+  für 2023 am 2. 4. 2024 noch rechtzeitig. Ob eine dieser Regeln für die Meldung gilt, lässt das Modul offen.
 
 ## Nicht modelliert
 
@@ -148,7 +148,8 @@ theorem ausnahme_alt_braucht_gericht :
 /-- Nicht-Leerheit: übrige Ausgänge. -/
 theorem ausnahme_beispiele :
     ausnahmeAuskunft ⟨2020, 1, 1⟩ .nein false = .keineAuskunft ∧ ausnahmeAuskunft ⟨2020, 1, 1⟩ .offen true = .offen ∧
-    ausnahmeAuskunft ⟨1992, 6, 30⟩ .ja true = .nichtModelliert := by
+    ausnahmeAuskunft ⟨1992, 6, 30⟩ .ja true = .nichtModelliert ∧
+    ausnahmeAuskunft ⟨1992, 7, 1⟩ .ja true = .erteilen := by
   decide
 
 /-! ## Jährliche Meldung (§ 21, davor § 19) -/
@@ -159,20 +160,32 @@ inductive Meldung where
   | landeshauptmann (termin : Datum)
   /-- § 21: Meldung an die Gesundheit Österreich GmbH, Termin und Ende der Auswertung. -/
   | goeg (termin auswertungBis : Datum)
-  /-- Jahre vor 1992. -/
+  /-- Keine Meldung nach diesen Bestimmungen (Jahre vor 1992; Fachärzte ab dem Jahr 2016). -/
   | keine
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1 mit § 26 Abs 6; davor § 19 Abs 1. -/
-def meldung (kalenderjahr : Nat) : Meldung :=
+/-- Wer behandelt hat. -/
+inductive Melder where
+  /-- Der ärztliche Leiter einer Krankenanstalt, in der Behandlungen durchgeführt werden. -/
+  | krankenanstalt
+  /-- Ein Facharzt, der in der Ordination die Insemination mit dem Samen des Partners anwendet. -/
+  | facharztInsemination
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 1 mit § 26 Abs 6; davor § 19 Abs 1 (dort auch die Fachärzte). -/
+def meldung (wer : Melder) (kalenderjahr : Nat) : Meldung :=
   if kalenderjahr < 1992 then .keine
+  else if kalenderjahr ≥ 2016 && wer == .facharztInsemination then .keine
   else if kalenderjahr < 2016 then .landeshauptmann ⟨kalenderjahr + 1, 3, 31⟩
   else .goeg ⟨kalenderjahr + 1, 3, 31⟩ ⟨kalenderjahr + 1, 9, 30⟩
 
 /-- **Satz (Grenze):** Für 2015 noch der Bericht an den Landeshauptmann, für 2016 erstmals die Meldung. -/
 theorem meldung_wechsel :
-    meldung 2015 = .landeshauptmann ⟨2016, 3, 31⟩ ∧ meldung 2016 = .goeg ⟨2017, 3, 31⟩ ⟨2017, 9, 30⟩ ∧
-    meldung 1991 = .keine := by
+    meldung .krankenanstalt 2015 = .landeshauptmann ⟨2016, 3, 31⟩ ∧
+    meldung .facharztInsemination 2015 = .landeshauptmann ⟨2016, 3, 31⟩ ∧
+    meldung .krankenanstalt 2016 = .goeg ⟨2017, 3, 31⟩ ⟨2017, 9, 30⟩ ∧
+    meldung .facharztInsemination 2016 = .keine ∧ meldung .krankenanstalt 1991 = .keine ∧
+    meldung .krankenanstalt 1992 = .landeshauptmann ⟨1993, 3, 31⟩ := by
   decide
 
 /-- **Satz (Ostern 2024):** Der 31. 3. 2024 war Ostersonntag, der 1. 4. Ostermontag: Die Frist endet am 2. 4. 2024, nach
