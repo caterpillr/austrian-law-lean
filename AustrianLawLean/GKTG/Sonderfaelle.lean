@@ -61,9 +61,20 @@ ab den Tätigkeiten nach dem 31. Dezember 2007 in der hier abgebildeten Fassung;
   Verlassenschaftsabhandlung nicht einbezogen wurde, dürfen dem Erben daraus keine Mehrkosten betreffend den Gebührenanspruch
   des Gerichtskommissärs entstehen.« Satz: `verschuldeter_nachtrag_deckelt` (**Anwendung**). Die Entscheidung dahinter
   (`ECLI:AT:LG00309:2005:01300R00007.05K.0121.000`, gelesen am 25. 12. 2026) rechnet die Gebühr auf alle Werte nach den damals
-  geltenden Bestimmungen und zieht die schon bestimmte ab; zusätzliche Barauslagen spricht sie nicht zu.
+  geltenden Bestimmungen und zieht die schon bestimmte Gebühr samt Auslagen ab. Von den Barauslagen kommen nur höhere Kosten
+  für Grundbuchsauszüge dazu (S 330 statt S 190, samt Umsatzsteuer); sonst gebühren »über die schon 1995 verzeichneten
+  Barauslagen keine weiteren mehr«. Zuerkannt wurde ein Rest von S 5.463,60.
+* **LG Klagenfurt 18. 9. 2007, 1 R 238/07t** (RKL0000034, `ECLI:AT:LGKL729:2007:RKL0000034`; Rekursgericht, kein
+  Höchstgericht): »Hat sich seit der Bestimmung der Gebühren des Gerichtskommissärs eine Sachverhaltsänderung nicht ergeben, so
+  steht die Rechtskraft des Gebührenbestimmungsbeschlusses einem weiteren Zuspruch auf Grund einer für den Gerichtskommissär
+  günstigeren rechtlichen Qualifikation (neuer Antrag) entgegen«. Der Entscheidungstext setzt zusätzlich voraus, dass der erste
+  Antrag den gesamten maßgebenden Sachverhalt enthielt. Eingabe `Vorentscheidung`, Satz: `rechtskraft_sperrt`.
+* **OGH 1. 3. 1983, 5 Ob 729/81** (RS0038264; nur der Rechtssatz, der Entscheidungstext war im RIS nicht abrufbar; zum alten
+  Verfahrensrecht): Der noch nicht bestellte Notar, der Sicherungsmaßnahmen in Erwartung der Bestellung setzt, hat
+  bereicherungsrechtlich Anspruch auf Ersatz im Umfang der Entlohnung als Gerichtskommissär. Nicht modelliert.
 * Abgefragt am 25. 12. 2026 (OGD-Schnittstelle, Justiz): Normen ‚GKTG §8‘ (RES0000064), ‚§9‘, ‚§19‘, ‚§20‘, ‚§25‘ (je 0
-  Treffer), ‚§10‘ (RES0000086, zur Verfahrenshilfe), ‚GKTG‘ (12 Rechtssätze).
+  Treffer), ‚§10‘ (RES0000086, zur Verfahrenshilfe), ‚§1‘ (RS0038264), ‚GKTG‘ (12 Rechtssätze, darunter RKL0000034 zu
+  ‚GKTG §§1f‘).
 
 ## Befunde
 
@@ -71,21 +82,24 @@ ab den Tätigkeiten nach dem 31. Dezember 2007 in der hier abgebildeten Fassung;
 * **Eine ohne Verschulden unwirksam gebliebene Amtshandlung regelt § 8 nicht** (`unwirksam_ohne_verschulden_nicht_geregelt`):
   Abs 1 nennt nur ‚unvollendet‘, Abs 2 nur den verschuldeten Fall.
 * **§ 19 Satz 2 und § 20 schließen sich aus:** Wo Schätzungen im Rechtshilfeweg mehr als ein Drittel der Masse ergeben, gilt für
-  mehrere Gerichtskommissäre nicht die Deckelung, sondern die Kürzung des § 20 (`mehrere_im_fall_20`; ‚Fall des § 20‘
-  als mehr als ein Drittel ist eine **Lesart**). Bei genau einem Drittel liegt nach dieser Lesart kein Fall des § 20 vor:
-  Die Gebühr des ersuchenden Notars wird nicht gekürzt, aber § 19 Satz 2 begrenzt die Summe aller beteiligten Notare.
+  mehrere Gerichtskommissäre nicht die Deckelung, sondern die Kürzung des § 20 (`mehrere_im_fall_20`). Ob bei
+  Rechtshilfeschätzungen bis zu einem Drittel gedeckelt wird, ist **offen** (`genau_drittel_offen`): „außer im Fall des § 20“
+  kann nur die Schätzungen über mehr als ein Drittel meinen oder jede Schätzung im Rechtshilfeweg. Die Gebühr des ersuchenden
+  Notars wird bei genau einem Drittel jedenfalls nicht nach § 20 gekürzt.
 
 ## Nicht modelliert
 
 * Die Höhe der Entlohnung nach dem Notariatstarifgesetz und dem Rechtsanwaltstarifgesetz (`NTG`, `RATG`).
 * Die Höhe der ‚entsprechenden‘ Gebühr nach § 8 Abs 1 und wann eine Amtshandlung unwirksam ist.
 * § 20 in der Fassung vor 2008 (Teilinventare): Die Funktion gibt `none`.
+* Der Bereicherungsanspruch des noch nicht bestellten Notars (RS0038264) und, ob eine nach RKL0000034 gesperrte Gebühr auf
+  anderem Weg verlangt werden kann.
 * § 24 Abs 1 und 2 (Inkrafttreten und Aufhebung), § 26 (Vollziehung), Art. XVI (Umsetzung von Gemeinschaftsrecht).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 8 bis 10, 12 Abs 3, 19, 20, 22 Abs 1 Z 1, 25 GKTG, LG Eisenstadt RES0000064 | `uebergang25_gktg_grenzen`, `rechtshilfe_drittel`, `verschuldeter_nachtrag_deckelt`
+-- Modultabelle: §§ 1, 2, 8 bis 10, 12 Abs 3, 19, 20, 22 Abs 1 Z 1, 25 GKTG, LG Eisenstadt RES0000064 | `uebergang25_gktg_grenzen`, `rechtshilfe_drittel`, `verschuldeter_nachtrag_deckelt`, `rechtskraft_sperrt`
 
 namespace AustrianLawLean.GKTG.Sonderfaelle
 
@@ -123,14 +137,39 @@ theorem uebergang25_gktg_grenzen :
 
 /-! ## § 1 und § 2: Antrag und Umfang der tarifmäßigen Gebühr -/
 
+/-- Ob über die Gebühren für dieselbe Tätigkeit schon entschieden ist. -/
+inductive Vorentscheidung where
+  /-- Kein rechtskräftiger Gebührenbeschluss. -/
+  | keine
+  /-- Rechtskräftiger Beschluss. `vollstaendigVorgebracht`: Der erste Antrag enthielt den gesamten maßgebenden Sachverhalt;
+      `sachverhaltGeaendert`: Der Sachverhalt hat sich seither geändert. -/
+  | rechtskraeftig (vollstaendigVorgebracht sachverhaltGeaendert : Bool)
+  deriving DecidableEq, Repr
+
 /-- § 1 Abs 1 Satz 2 GKTG: Die Gebühren sind auf Antrag des Notars vom Gericht zu bestimmen. Ohne Antrag: `.nein`. Mit einem
     Antrag, der die Gebühren einzeln verzeichnet: `.ja`. Fehlt die Einzelverzeichnung, nennt § 1 keine Folge („im Antrag sind
-    die Gebühren einzeln zu verzeichnen“ ist eine Ordnungsvorschrift): `.offen`. -/
-def antragBestimmbar (antragGestellt einzelnVerzeichnet : Bool) : Wertung :=
-  if !antragGestellt then .nein else if einzelnVerzeichnet then .ja else .offen
+    die Gebühren einzeln zu verzeichnen“ ist eine Ordnungsvorschrift): `.offen`. Ist über denselben, vollständig vorgebrachten
+    und unveränderten Sachverhalt rechtskräftig entschieden, steht die Rechtskraft einem weiteren Zuspruch entgegen (LG
+    Klagenfurt RKL0000034): `.nein`. War der Sachverhalt nicht vollständig vorgebracht und ist er unverändert, sagt die
+    Entscheidung dazu nichts: `.offen`. -/
+def antragBestimmbar (antragGestellt einzelnVerzeichnet : Bool) (frueher : Vorentscheidung) : Wertung :=
+  if !antragGestellt then .nein
+  else match frueher with
+    | .rechtskraeftig true false => .nein
+    | .rechtskraeftig false false => .offen
+    | .keine | .rechtskraeftig _ true => if einzelnVerzeichnet then .ja else .offen
 
-theorem antrag_einzeln : antragBestimmbar true true = .ja ∧ antragBestimmbar true false = .offen ∧
-    antragBestimmbar false true = .nein := ⟨rfl, rfl, rfl⟩
+theorem antrag_einzeln : antragBestimmbar true true .keine = .ja ∧ antragBestimmbar true false .keine = .offen ∧
+    antragBestimmbar false true .keine = .nein := ⟨rfl, rfl, rfl⟩
+
+/-- **Rechtskraft (RKL0000034):** Ein neuer, auch einzeln verzeichneter Antrag bei vollständigem und unverändertem Sachverhalt
+    hat keinen Erfolg; nach einer Änderung des Sachverhalts schon. -/
+theorem rechtskraft_sperrt :
+    antragBestimmbar true true (.rechtskraeftig true false) = .nein ∧
+    antragBestimmbar true true (.rechtskraeftig true true) = .ja ∧
+    antragBestimmbar true true (.rechtskraeftig false true) = .ja ∧
+    antragBestimmbar true true (.rechtskraeftig false false) = .offen ∧
+    antragBestimmbar false true (.rechtskraeftig true true) = .nein := by decide
 
 /-- § 2 GKTG: Ist eine Verrichtung mit der tarifmäßigen Gebühr abgegolten? Die Voraussetzungen sind Wertungen: gewöhnlich mit
     Amtshandlungen gleicher Art verbunden, und am Amtssitz des Notars einschließlich Kanzlei. `.ja`: abgegolten; `.nein`: § 2
@@ -213,7 +252,8 @@ example : paragraph8 ⟨2026, 12, 25⟩ true .unwirksam .nein = some .nichtGereg
 /-- Der Rest, der für eine selbst verschuldete Nachtragsabhandlung höchstens noch offen ist, wenn man den Gerichtskommissär
     so stellt, als wäre alles von Anfang an einbezogen worden: die Gebühr nach § 13 Abs 1 auf altes und neues Vermögen nach dem
     **damals** geltenden Tarif *stAlt*, abzüglich der für die erste Abhandlung tatsächlich bestimmten Gebühr *bestimmt*. So
-    rechnet LG Eisenstadt 13 R 7/05k (dort samt Barauslagen und Umsatzsteuer, die das Modell hier nicht rechnet). -/
+    rechnet LG Eisenstadt 13 R 7/05k (dort samt Barauslagen, soweit sie höher gewesen wären, und Umsatzsteuer; beides rechnet
+    das Modell hier nicht). -/
 def deckelNachtrag (stAlt : Stand) (alt neu bestimmt : Nat) : Nat := gebuehr13 stAlt (alt + neu) - bestimmt
 
 /-- Die höchste Gebühr für die verschuldete Nachtragsabhandlung: die Gebühr auf das neue Vermögen nach dem heutigen Tarif
@@ -385,35 +425,56 @@ example : paragraph20 ⟨2026, 1, 1⟩ 1000 300 100 10 = some 1000 := (rechtshil
 
 /-! ## § 19 Satz 2: mehrere Gerichtskommissäre -/
 
+/-- Schätzungen ersuchter Notare im Rechtshilfeweg, bezogen auf die Masse. -/
+inductive Rechtshilfe where
+  /-- Keine. -/
+  | keine
+  /-- Höchstens ein Drittel des Wertes der Masse. -/
+  | bisEinDrittel
+  /-- Mehr als ein Drittel: Fall des § 20. -/
+  | ueberEinDrittel
+  deriving DecidableEq, Repr
+
+/-- Die Summe der Gebühren mehrerer Gerichtskommissäre. -/
+inductive Deckelung where
+  /-- Die Summe ist auf diesen Betrag begrenzt (bzw. liegt darunter). -/
+  | betrag (cent : Nat)
+  /-- Offen, ob begrenzt wird: `gedeckelt` mit, `ungedeckelt` ohne Begrenzung. -/
+  | offen (gedeckelt ungedeckelt : Nat)
+  deriving DecidableEq, Repr
+
 /-- § 19 Satz 2 GKTG: Schreiten mehrere Gerichtskommissäre ein, gilt Satz 1 sinngemäß: Vorbehaltlich des § 5 ist die Summe
-    ihrer Gebühren auf die Gebühr nach § 13 für das gesamte Verfahren (*deckel*) begrenzt, „außer im Fall des § 20“
-    (*rechtshilfeFall*). *erhoeht5*: Mindestens eine Gebühr ist nach § 5 erhöht; wie sich der Vorbehalt dann auswirkt, rechnet
-    das Modell nicht (`none`). Im Fall des § 20 sagt § 19 nichts (`none`). Als ‚Fall des § 20‘ nimmt das Modell die Schätzungen
-    über mehr als ein Drittel der Masse (**Lesart**; der Text könnte jede Rechtshilfeschätzung meinen). Wie eine Kürzung auf die
-    einzelnen Kommissäre verteilt wird, sagt das Gesetz nicht. Vor dem 1. 1. 2008 enthielt § 19 keinen zweiten Satz
-    (`none`). -/
-def mehrereKommissaere (stichtag : Datum) (rechtshilfeFall erhoeht5 : Bool) (gebuehren : List Nat) (deckel : Nat) :
-    Option Nat :=
-  if Datum.lt stichtag ⟨2008, 1, 1⟩ || rechtshilfeFall || erhoeht5 then none else some (min gebuehren.sum deckel)
+    ihrer Gebühren auf die Gebühr nach § 13 für das gesamte Verfahren (*deckel*) begrenzt, „außer im Fall des § 20“.
+    *erhoeht5*: Mindestens eine Gebühr ist nach § 5 erhöht; wie sich der Vorbehalt dann auswirkt, rechnet das Modell nicht
+    (`none`). Bei Schätzungen über mehr als ein Drittel sagt § 19 nichts (`none`, § 20). Bei Schätzungen bis zu einem Drittel ist
+    **offen**, ob sie auch ein ‚Fall des § 20‘ sind. Wie eine Begrenzung auf die einzelnen Kommissäre verteilt wird, sagt das
+    Gesetz nicht. Vor dem 1. 1. 2008 enthielt § 19 keinen zweiten Satz (`none`). -/
+def mehrereKommissaere (stichtag : Datum) (rechtshilfe : Rechtshilfe) (erhoeht5 : Bool) (gebuehren : List Nat)
+    (deckel : Nat) : Option Deckelung :=
+  if Datum.lt stichtag ⟨2008, 1, 1⟩ || erhoeht5 then none
+  else match rechtshilfe with
+    | .keine => some (.betrag (min gebuehren.sum deckel))
+    | .bisEinDrittel => some (.offen (min gebuehren.sum deckel) gebuehren.sum)
+    | .ueberEinDrittel => none
 
 /-- **Im Fall des § 20 und bei einer Erhöhung nach § 5 sagt die Deckelung nichts,** für jede Aufteilung. -/
-theorem mehrere_im_fall_20 (t : Datum) (e : Bool) (gs : List Nat) (d : Nat) :
-    mehrereKommissaere t true e gs d = none ∧ mehrereKommissaere t e true gs d = none := by
+theorem mehrere_im_fall_20 (t : Datum) (e : Bool) (r : Rechtshilfe) (gs : List Nat) (d : Nat) :
+    mehrereKommissaere t .ueberEinDrittel e gs d = none ∧ mehrereKommissaere t r true gs d = none := by
   unfold mehrereKommissaere; simp
 
-example : mehrereKommissaere ⟨2026, 1, 1⟩ false false [250000, 200000] 397420 = some 397420 ∧
-    mehrereKommissaere ⟨2026, 1, 1⟩ false false [100000, 200000] 397420 = some 300000 ∧
-    mehrereKommissaere ⟨2026, 1, 1⟩ false true [500000, 100000] 397420 = none ∧
-    mehrereKommissaere ⟨2007, 12, 31⟩ false false [100000] 397420 = none ∧
-    mehrereKommissaere ⟨2008, 1, 1⟩ false false [100000] 397420 = some 100000 := by decide
+example : mehrereKommissaere ⟨2026, 1, 1⟩ .keine false [250000, 200000] 397420 = some (.betrag 397420) ∧
+    mehrereKommissaere ⟨2026, 1, 1⟩ .keine false [100000, 200000] 397420 = some (.betrag 300000) ∧
+    mehrereKommissaere ⟨2026, 1, 1⟩ .keine true [500000, 100000] 397420 = none ∧
+    mehrereKommissaere ⟨2007, 12, 31⟩ .keine false [100000] 397420 = none ∧
+    mehrereKommissaere ⟨2008, 1, 1⟩ .keine false [100000] 397420 = some (.betrag 100000) := by decide
 
-/-- Genau ein Drittel: keine Kürzung nach § 20, aber die Summe beider Notare ist nach § 19 Satz 2 begrenzt. -/
-theorem genau_drittel_deckelt :
+/-- Genau ein Drittel: keine Kürzung nach § 20; ob die Summe beider Notare nach § 19 Satz 2 begrenzt ist, bleibt offen. -/
+theorem genau_drittel_offen :
     paragraph20 ⟨2026, 3, 2⟩ 397420 30000000 10000000 60000 = some 397420 ∧
-    mehrereKommissaere ⟨2026, 3, 2⟩ false false [397420, 60000] 397420 = some 397420 := by decide
+    mehrereKommissaere ⟨2026, 3, 2⟩ .bisEinDrittel false [397420, 60000] 397420 = some (.offen 397420 457420) := by decide
 
-example : mehrereKommissaere ⟨2026, 1, 1⟩ true false [100000] 397420 = none :=
-  (mehrere_im_fall_20 ⟨2026, 1, 1⟩ false [100000] 397420).1
+example : mehrereKommissaere ⟨2026, 1, 1⟩ .ueberEinDrittel false [100000] 397420 = none :=
+  (mehrere_im_fall_20 ⟨2026, 1, 1⟩ false .keine [100000] 397420).1
 
 /-! ## § 22 Abs 1 Z 1: andere Sachen -/
 

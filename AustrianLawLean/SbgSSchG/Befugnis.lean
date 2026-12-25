@@ -4,15 +4,19 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Salzburger Schischulgesetz: Wer Schi- und Snowboardunterricht geben darf (§§ 2, 3, 3a)
+# Salzburger Schischulgesetz: Wer Schi- und Snowboardunterricht geben darf (§§ 2, 3, 3a, 6 Abs 2, 8 Abs 4, 15a Abs 1)
 
 Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 25. Dezember 2026, Gesetzesnummer 10001085. Dokumentnummern: § 2
-`LSB40015416` (ab 31. 12. 2013), § 3 `LSB40021497` (ab 1. 12. 2018), § 3a `LSB40009577` (ab 1. 7. 2008).
+`LSB40015416` (ab 31. 12. 2013), § 3 `LSB40021497` (ab 1. 12. 2018), § 3a `LSB40009577` (ab 1. 7. 2008), § 6
+`LSB40021500` (ab 1. 12. 2018), § 8 `LSB40017780` (ab 19. 11. 2015), § 15a `LSB40021505` (ab 1. 12. 2018).
 
 * **§ 2 Abs 3 SSchG:** „Die Erteilung von Schiunterricht und die Tätigkeit als Schibegleiter erfolgen erwerbsmäßig, wenn sie gegen Entgelt oder zur Erzielung eines sonstigen wirtschaftlichen Vorteils, gleichgültig für welche Zwecke dieser bestimmt ist, ausgeübt werden.“
 * **§ 3 Abs 1 SSchG:** „Schiunterricht darf erwerbsmäßig nur auf Grund einer Schischulbewilligung gemäß § 6 erteilt werden.“
 * **§ 3 Abs 2 lit d SSchG:** „durch österreichische Jugendorganisationen oder Jugendorganisationen aus EU- bzw EWR-Staaten oder aus der Schweiz für deren Mitglieder bis zum vollendeten 19. Lebensjahr;“
 * **§ 3 Abs 3 SSchG:** „Der beabsichtigte Schiunterricht gemäß Abs 2 lit f ist jährlich vor seiner Vornahme der Schischulbehörde schriftlich anzuzeigen.“ Die erste Anzeige hat „spätestens vier Wochen vor Beginn des Schiunterrichts zu erfolgen“.
+* **§ 3 Abs 5 SSchG:** „Die Befugnisse der Bergführer nach dem Salzburger Bergsportführergesetz bleiben von Abs 1 unberührt.“
+* **§ 6 Abs 2 SSchG:** „Die Schischulbewilligung schließt daneben, wenn der Inhaber der Schischulbewilligung oder eine in der Schischule beschäftigte Lehrkraft befugt ist, Snowboardunterricht zu erteilen (§ 12 Abs. 1 Z 2), die Befugnis zur Erteilung von Snowboardunterricht und weiter die Befugnis zur Tätigkeit als Schibegleiter ein.“
+* **§ 8 Abs 4 SSchG:** Die Bewilligung kann „unbeschränkt“ oder „beschränkt für die Erteilung des Schiunterrichtes im Rennschilauf oder in den besonderen Schilaufarten (§ 2 Abs. 1) oder für die Erteilung des Schiunterrichtes für Kinder oder für Personen mit Behinderung erteilt werden.“
 * **§ 3a Abs 4 SSchG:** „Snowboardunterricht darf erwerbsmäßig nur aufgrund einer Schischulbewilligung (§ 6) oder aufgrund einer Snowboardschulbewilligung erteilt werden.“
 
 ## Geltungsbeginn
@@ -34,21 +38,27 @@ nicht übertragen.
 * **Die erste Anzeige nach lit f liegt vier Wochen vor dem Beginn (`sbg_anzeige_grenze`):** Am 28. Tag davor ist sie
   rechtzeitig, am Tag danach nicht. Fällt dieser Tag auf einen freien Tag, ist eine Anzeige zwischen dem vorangehenden Werktag
   und dem Tag selbst `offen` (**Lesart**: Rückwärtsfrist, die der Text nicht verschiebt).
+* **Ob die Beschränkung einer Schischulbewilligung auch den Snowboardunterricht trifft, ist offen (`sbg_beschraenkt_snowboard`):**
+  § 6 Abs 2 schließt den Snowboardunterricht ein, § 8 Abs 4 nennt die Beschränkungen nur beim Schiunterricht.
+* **Bergführer sind hier nicht geregelt (`sbg_bergfuehrer_offen`):** § 3 Abs 5 lässt ihre Befugnisse nach dem Salzburger
+  Bergsportführergesetz unberührt; was sie dürfen, rechnet das Modul nicht.
 
 ## Nicht modelliert
 
 * Behördliche Untersagungen (§ 21 Abs 4, § 33 Abs 2) in `befugnis`.
 * Schi- und Snowboardbegleiter (§§ 4, 4a, 22 bis 26b) und damit der zweite Teil des § 6 Abs 2.
 * § 3 Abs 3: weitere jährliche Anzeigen (nur relevante Änderungen) und die Beilagen; `anzeigeRechtzeitig` betrifft die erstmalige.
-* § 3 Abs 4 (§§ 13 Abs 3 und 4, 14 gelten sinngemäß, siehe `SbgSSchG.Betrieb`), Abs 5 (Bergführer), die Nachweise zur Anzeige
+* § 3 Abs 4 (§§ 13 Abs 3 und 4, 14 gelten sinngemäß, siehe `SbgSSchG.Betrieb`), die Nachweise zur Anzeige
   (Abs 3 lit a bis d), die Vereinbarkeit mit Unionsrecht.
+* Die Befugnisse der Bergführer selbst (Salzburger Bergsportführergesetz) sowie Auflagen und Befristungen einer Bewilligung
+  nach § 9 Abs 2.
 * Bei lit b: ob ein Kurs ein Schikurs einer Schule ist; ob eine ausländische Schule vergleichbar ist.
 * § 3 Abs 2 lit f Z 2: ob die Tätigkeit in der Dienstleistungsfreiheit oder in vergleichbarem Rahmen erfolgt (Wertung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 3a Salzburger Schischulgesetz (Befugnis zum Schi- und Snowboardunterricht, Ausnahmen) | `sbg_jugend_grenze`, `sbg_anzeige_grenze`
+-- Modultabelle: §§ 2, 3, 3a, 6 Abs 2, 8 Abs 4, 15a Abs 1 Salzburger Schischulgesetz (Befugnis zum Schi- und Snowboardunterricht, Ausnahmen) | `sbg_jugend_grenze`, `sbg_anzeige_grenze`, `sbg_beschraenkt_snowboard`
 
 namespace AustrianLawLean.SbgSSchG.Befugnis
 
@@ -117,16 +127,27 @@ def anzeigeErfuellt : Ausnahme → Wertung
   | .dienstleister _ _ _ _ angezeigt => angezeigt
   | _ => ja
 
+/-- Umfang der Schischulbewilligung (§ 8 Abs 4). -/
+inductive Umfang where
+  /-- Unbeschränkt: alle Arten des Schilaufes und alle Interessentengruppen. -/
+  | unbeschraenkt
+  /-- Beschränkt (Rennschilauf, besondere Schilaufarten, Kinder oder Personen mit Behinderung). `imUmfang`: Der Schiunterricht
+      liegt innerhalb der Beschränkung. -/
+  | beschraenkt (imUmfang : Bool)
+  deriving DecidableEq, Repr
+
 /-- Womit jemand erwerbsmäßig unterrichtet. -/
 inductive Grundlage where
-  /-- Schischulbewilligung nach § 6. `imUmfang`: Der Unterricht liegt im Umfang der Bewilligung (§ 8 Abs 4: auch beschränkt
-      auf Rennschilauf, besondere Schilaufarten, Kinder oder Personen mit Behinderung). -/
-  | schischulbewilligung (snowboardBefugt imUmfang : Bool)
+  /-- Schischulbewilligung nach § 6. `snowboardBefugt`: Inhaber oder eine beschäftigte Lehrkraft ist zum Snowboardunterricht
+      befugt (§ 6 Abs 2); `umfang`: unbeschränkt oder beschränkt (§ 8 Abs 4). -/
+  | schischulbewilligung (snowboardBefugt : Bool) (umfang : Umfang)
   /-- Snowboardschulbewilligung nach § 15a. -/
   | snowboardschulbewilligung (schiBefugt : Bool)
   /-- Ausnahme nach § 3 Abs 2 (für Snowboard sinngemäß, § 3a Abs 4). -/
   | ausnahme (a : Ausnahme)
-  /-- Keine Grundlage. -/
+  /-- Befugnis als Bergführer nach dem Salzburger Bergsportführergesetz (§ 3 Abs 5); ihr Umfang ist hier nicht geregelt. -/
+  | bergfuehrer
+  /-- Keine Grundlage, auch keine Befugnis als Bergführer. -/
   | keine
   deriving DecidableEq, Repr
 
@@ -138,13 +159,21 @@ inductive Sportart where
 
 /-- §§ 2, 3, 3a: Darf der Unterricht erteilt werden? `none`: Tag vor der modellierten Fassung. Nicht erwerbsmäßiger Unterricht
     unterliegt dem Gesetz nicht (§ 1), daher `ja`. Die Snowboardschulbewilligung zählt für Schiunterricht nur, wenn der
-    Inhaber als Schilehrer befugt ist (§ 15a Abs 1; Eingabe `schiBefugt`). Behördliche Untersagungen (§ 21 Abs 4, § 33 Abs 2)
+    Inhaber als Schilehrer befugt ist (§ 15a Abs 1; Eingabe `schiBefugt`). Bei einer beschränkten Schischulbewilligung ist der
+    Snowboardunterricht `offen`: § 8 Abs 4 nennt die Beschränkung nur beim Schiunterricht. Bei Bergführern ist `offen`, weil
+    das Modul ihre Befugnisse nicht rechnet (§ 3 Abs 5). Behördliche Untersagungen (§ 21 Abs 4, § 33 Abs 2)
     prüft diese Funktion nicht (`SbgSSchG.Betrieb.lehrkraft`). -/
 def befugnis (tag : Datum) (sport : Sportart) (entgelt vorteil : Bool) (g : Grundlage) : Option Wertung :=
   if Datum.lt tag inkraft then none
   else if !erwerbsmaessig entgelt vorteil then some ja
   else some <| match g with
-    | .schischulbewilligung sb umfang => if sport = .snowboard then ofBool sb else ofBool umfang
+    | .schischulbewilligung sb umfang =>
+        match sport, umfang with
+        | .schi, .unbeschraenkt => ja
+        | .schi, .beschraenkt imUmfang => ofBool imUmfang
+        | .snowboard, .unbeschraenkt => ofBool sb
+        | .snowboard, .beschraenkt _ => und (ofBool sb) offen
+    | .bergfuehrer => offen
     | .snowboardschulbewilligung schi => if sport = .snowboard then ja else ofBool schi
     | .ausnahme a => und (ausnahmeErfuellt tag a) (anzeigeErfuellt a)
     | .keine => nein
@@ -175,14 +204,29 @@ theorem sbg_anzeige_grenze :
 theorem sbg_erwerbsmaessig_beispiele :
     befugnis ⟨2026, 1, 1⟩ .schi false false .keine = some ja ∧
     befugnis ⟨2026, 1, 1⟩ .schi false true .keine = some nein ∧
-    befugnis ⟨2026, 1, 1⟩ .schi true false (.schischulbewilligung false true) = some ja ∧
-    befugnis ⟨2026, 1, 1⟩ .schi true false (.schischulbewilligung false false) = some nein ∧
-    befugnis ⟨2026, 1, 1⟩ .snowboard true false (.schischulbewilligung false true) = some nein ∧
+    befugnis ⟨2026, 1, 1⟩ .schi true false (.schischulbewilligung false .unbeschraenkt) = some ja ∧
+    befugnis ⟨2026, 1, 1⟩ .schi true false (.schischulbewilligung false (.beschraenkt true)) = some ja ∧
+    befugnis ⟨2026, 1, 1⟩ .schi true false (.schischulbewilligung false (.beschraenkt false)) = some nein ∧
+    befugnis ⟨2026, 1, 1⟩ .snowboard true false (.schischulbewilligung false .unbeschraenkt) = some nein ∧
+    befugnis ⟨2026, 1, 1⟩ .snowboard true false (.schischulbewilligung true .unbeschraenkt) = some ja ∧
     befugnis ⟨2026, 1, 1⟩ .snowboard true false (.snowboardschulbewilligung false) = some ja ∧
     befugnis ⟨2026, 1, 1⟩ .schi true false (.snowboardschulbewilligung false) = some nein ∧
     befugnis ⟨2026, 1, 1⟩ .schi true false (.snowboardschulbewilligung true) = some ja ∧
     befugnis ⟨2018, 11, 30⟩ .schi true false .keine = none ∧
     befugnis ⟨2018, 12, 1⟩ .schi true false .keine = some nein := by
+  decide
+
+/-- § 6 Abs 2, § 8 Abs 4: Bei einer beschränkten Schischulbewilligung ist der Snowboardunterricht offen, wenn jemand dafür
+    befugt ist, und sonst ausgeschlossen (für jede Lage innerhalb oder außerhalb der Beschränkung). -/
+theorem sbg_beschraenkt_snowboard (i : Bool) :
+    befugnis ⟨2026, 1, 1⟩ .snowboard true false (.schischulbewilligung true (.beschraenkt i)) = some offen ∧
+    befugnis ⟨2026, 1, 1⟩ .snowboard true false (.schischulbewilligung false (.beschraenkt i)) = some nein := by
+  cases i <;> decide
+
+/-- § 3 Abs 5: Für Bergführer antwortet das Modul bei erwerbsmäßigem Unterricht nicht mit `nein`, sondern `offen`. -/
+theorem sbg_bergfuehrer_offen :
+    befugnis ⟨2026, 1, 1⟩ .schi true false .bergfuehrer = some offen ∧
+    befugnis ⟨2026, 1, 1⟩ .snowboard true false .bergfuehrer = some offen := by
   decide
 
 /-- § 3 Abs 2 lit b und e: Ersatzlehrkraft nur, wenn keine ständige zur Verfügung steht; Verein nur ohne Umgehungszweck. -/

@@ -31,7 +31,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean",
+        "AustrianLawLean/SbgSSchG/Befugnis.lean"
       ]
     },
     {
@@ -45,7 +46,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean",
+        "AustrianLawLean/SbgSSchG/Erloeschen.lean"
       ]
     },
     {
@@ -59,7 +61,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean",
+        "AustrianLawLean/SbgSSchG/Befugnis.lean"
       ]
     },
     {
@@ -244,6 +247,79 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/SbgSSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "LSB40021505",
+      "hash": "sha256:a3008df52f82443365319780c044f54fa64ddb3ba75ccbbb42c2503b79b3adfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Befugnis.lean",
+        "AustrianLawLean/SbgSSchG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "LSB12013323",
+      "hash": "sha256:23ebde06b177ee52bfdfc20da0125e09e8609232b11436488a5447da9310c46b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Betrieb.lean",
+        "AustrianLawLean/SbgSSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40021509",
+      "hash": "sha256:95f10046f582cbf8289d8230c8d968510f5a1d2b410d941be83b39269a92eae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Erloeschen.lean",
+        "AustrianLawLean/SbgSSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40021515",
+      "hash": "sha256:b2f899ad4545e61502465274820b3a37e277d083497499949d14e2baf0e127d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40015433",
+      "hash": "sha256:6543b6559ec7b65c9c5cd847e1661f9e5227ce21df99bae21c271edf037e66f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Betrieb.lean"
       ]
     }
   ]

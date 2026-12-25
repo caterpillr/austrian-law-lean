@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Lebensalter
 # Salzburger Schischulgesetz: Genehmigungsfiktion, Stellvertretung und Erlöschen (§§ 9, 11, 15)
 
 Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 25. Dezember 2026, Gesetzesnummer 10001085. Dokumentnummern: § 9
-`LSB40021501`, § 11 `LSB40021503`, § 15 `LSB40021504` (alle ab 1. 12. 2018).
+`LSB40021501`, § 11 `LSB40021503`, § 15 `LSB40021504` (alle ab 1. 12. 2018); mitgerechnet bzw. verwiesen: § 7
+`LSB40019482` (ab 1. 7. 2017), § 15a `LSB40021505` und § 26 `LSB40021509` (ab 1. 12. 2018).
 
 * **§ 9 Abs 2a SSchG:** „Die Schischulbewilligung gilt als erteilt, wenn die Schischulbehörde nicht binnen einer Entscheidungsfrist von drei Monaten den Bescheid erlässt.“
 * **§ 11 Abs 3a SSchG:** Die Stellvertretung wegen einer Berufung in Angelegenheiten des Schisports kann bewilligt werden, wenn sie „nicht länger als zwei Monate dauert“; bei öffentlichem Interesse „jedoch nicht länger als eine Wintersaison“.

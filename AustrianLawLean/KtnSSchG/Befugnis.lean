@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Kärntner Schischulgesetz: Bewilligungspflicht, Entgelt, Ausnahmen und Dienstleistungsfreiheit (§§ 1, 1a, 2)
 
 Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 25. Dezember 2026, Gesetzesnummer 10000216. Dokumentnummern: § 1
-`LKT40016786` und § 2 `LKT40016787` (ab 9. 8. 2022), § 1a `LKT40009553` (ab 1. 1. 2014).
+`LKT40016786` und § 2 `LKT40016787` (ab 9. 8. 2022), § 1a `LKT40009553` (ab 1. 1. 2014), § 2a `LKT40005351`
+(ab 11. 6. 2010).
 
 * **§ 1 Abs 1 K-SSchG:** „Der selbständige erwerbsmäßige Unterricht im Schilaufen (Betrieb einer Schischule) bedarf der Bewilligung der Landesregierung.“
 * **§ 1 Abs 1b K-SSchG:** „Als Entgelt gilt jede Geld- und Sachleistung, auch wenn eine solche freiwillig geleistet wird.“ Leistungen „als Ausgleich für tatsächliche Aufwendungen, ausgenommen für die Unterweisung, Führung und Begleitung, gelten nicht als Entgelt.“
@@ -40,6 +41,8 @@ Zu § 1 siehe `KtnSSchG.Schischulbewilligung`.
   § 1a Abs 1 und 2 (Gleichstellung), § 2 Abs 3 bis 4 (Auskunftspflicht und Pflichten der Ausgenommenen; den Strafrahmen nennt
   `KtnSSchG.Strafen`), § 2a (Dienstleistungsfreiheit im Einzelnen).
 * Ob eine ausländische Schule mit inländischen Einrichtungen vergleichbar ist (§ 2 Abs 1 lit b): Eingabe.
+* Bergführer: § 2 nennt für sie keine Ausnahme (anders als § 3 Abs 5 des Salzburger Gesetzes); ob das Kärntner Berg- und
+  Schiführerrecht eigene Befugnisse zum Schiunterricht gibt, ist nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/

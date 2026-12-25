@@ -1,18 +1,22 @@
 import AustrianLawLean.SbgSSchG.Befugnis
 
 /-!
-# Salzburger Schischulgesetz: Betrieb der Schischule (§§ 10, 12, 13, 21)
+# Salzburger Schischulgesetz: Betrieb der Schischule (§§ 10, 12, 13, 15b, 21, 28, 29)
 
 Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 25. Dezember 2026, Gesetzesnummer 10001085. Dokumentnummern: § 10
 `LSB40021502` (ab 1. 12. 2018), § 12 `LSB40015420` (ab 31. 12. 2013), § 13 `LSB12013313` (ab 1. 10. 1998), § 21
-`LSB40021513` (ab 1. 12. 2018).
+`LSB40021513` (ab 1. 12. 2018), § 15b `LSB12013323` (ab 1. 10. 1998), § 28 `LSB40021515` (ab 1. 12. 2018), § 29
+`LSB40015433` (ab 31. 12. 2013).
 
 * **§ 10 Abs 3 SSchG:** „Die Schischulbehörde kann den Betrieb der angezeigten Einrichtung innerhalb von sechs Wochen untersagen, wenn das öffentliche Interesse an der Aufrechterhaltung eines geordneten Schischulwesens in der Standortgemeinde beeinträchtigt würde.“
 * **§ 12 Abs 2 SSchG:** „Die Meldung hat bis spätestens 30. April jeden Jahres für die abgelaufene Saison zu erfolgen.“
 * **§ 12 Abs 3 SSchG:** „Der Gesamtstand der Lehrkräfte in einer Schischule hat sich so zusammenzusetzen, dass je 15 Lehrkräfte mindestens ein Staatlich geprüfter Schilehrer oder Landesschilehrer diese beaufsichtigt.“
 * **§ 13 Abs 3 SSchG:** „Eine Gruppe hat aus nicht mehr als zwölf Schülern zu bestehen. Nur ausnahmsweise und kurzfristig darf bei Vorliegen besonderer Gründe die Anzahl der Schüler einer Gruppe bis zu 15 Personen betragen.“ Außerhalb markierter Pisten „darf acht keineswegs überschreiten“.
 * **§ 13 Abs 2 SSchG:** Bei Schneelage und Nachfrage ist der Betrieb „in der Zeit zwischen Weihnachten und der Woche nach Ostern aufrecht zu erhalten.“
-* **§ 21 Abs 1 SSchG:** Schulleiter besuchen „mindestens alle zwei Jahre“, die übrigen Lehrer „alle drei Jahre“ einen Fortbildungskurs.
+* **§ 15b Abs 2 SSchG:** „Als Lehrkräfte dürfen nur die im § 12 Abs. 1 Z 2 angeführten Personen herangezogen werden.“
+* **§ 21 Abs 1 SSchG:** „Die Schi(Snowboard)schulleiter haben mindestens alle zwei Jahre, alle übrigen dem Salzburger Berufs-Schi- und Snowboardlehrerverband angehörenden Schi(Snowboard)lehrer alle drei Jahre einen vom Salzburger Berufs-Schi- und Snowboardlehrerverband durchzuführenden Fortbildungskurs zu besuchen.“
+* **§ 28 Abs 1 SSchG:** Den Verband bilden unter anderen die Schulleiter und „die in den Salzburger Schi(Snowboard)schulen länger als vier Wochen tätigen Lehrkräfte“.
+* **§ 29 Abs 1 und 2 SSchG:** Für Lehrkräfte beginnt die Mitgliedschaft „mit der Aufnahme ihrer Tätigkeit in einer Salzburger Schi(Snowboard)schule“; andere „können auf Antrag vom Vorstand als freiwillige Mitglieder aufgenommen werden.“
 
 ## Geltungsbeginn
 
@@ -38,8 +42,8 @@ modellierten Bestimmungen in der geltenden Fassung.
 
 ## Nicht modelliert
 
-* Die Fortbildung alle drei Jahre trifft nach § 21 nur die übrigen dem Verband angehörenden Personen (Annahme beim Aufruf mit
-  `schulleiter := false`).
+* Ob eine Lehrkraft dem Verband angehört (§§ 28, 29; wie § 28 Abs 1 und § 29 Abs 1 bei einer kurzen Tätigkeit
+  zusammenspielen, wird nicht beurteilt): Eingabe `verbandsmitglied` in `Person`.
 * § 10 Abs 1, 2, 4 und 5 (Bezeichnung, Standort, Filiale), § 11 (in `SbgSSchG.Erloeschen`), § 12 Abs 4 (in `lehrkraft`),
   § 13 Abs 1 und 4 (Unterrichtsgrundsätze, Rücksicht), § 14 (Hilfeleistung), § 21 Abs 3 (Inhalt).
 * § 12 Abs 3 Satz 2 (Gleichwertigkeit) ist Teil der Eingabe `qualifiziert`.
@@ -47,7 +51,7 @@ modellierten Bestimmungen in der geltenden Fassung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 12, 13, 21 Salzburger Schischulgesetz (Lehrkräfte, Gruppengrößen, Betriebspflicht, Fortbildung, Fristen) | `sbg_quote_grenze`, `sbg_gruppe_grenze`, `sbg_untersagung_grenze`, `sbg_fortbildung_grenze`
+-- Modultabelle: §§ 10, 12, 13, 15b, 21, 28, 29 Salzburger Schischulgesetz (Lehrkräfte, Gruppengrößen, Betriebspflicht, Fortbildung, Fristen) | `sbg_quote_grenze`, `sbg_gruppe_grenze`, `sbg_untersagung_grenze`, `sbg_fortbildung_grenze`
 
 namespace AustrianLawLean.SbgSSchG.Betrieb
 
@@ -158,19 +162,40 @@ def betriebspflicht (tag : Datum) (schneelage nachfrage : Wertung) : Option Wert
       else nein
     some (und zeit (und schneelage nachfrage))
 
+/-- Wen § 21 Abs 1 anspricht. -/
+inductive Person where
+  /-- Leiter einer Schi- oder Snowboardschule. -/
+  | schulleiter
+  /-- Anderer Schi- oder Snowboardlehrer; `verbandsmitglied`: Er gehört dem Salzburger Berufs-Schi- und
+      Snowboardlehrerverband an (§§ 28, 29). -/
+  | lehrer (verbandsmitglied : Bool)
+  deriving DecidableEq, Repr
+
+/-- Die Antwort zur Fortbildungspflicht. -/
+inductive Pflichtstand where
+  /-- § 21 Abs 1 trifft die Person; die Wertung sagt, ob die Pflicht erfüllt ist. -/
+  | erfuellt (w : Wertung)
+  /-- § 21 Abs 1 verpflichtet die Person nicht (kein Verbandsmitglied); eine Antwort gibt das Modul nicht. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
 /-- § 21 Abs 1 und 2: Ist die Fortbildungspflicht am `tag` noch erfüllt, wenn der letzte Kurs am `letzter` war? Schulleiter
     alle zwei Jahre, andere Lehrer alle drei; `aufschub` verlängert um ein Jahr (Abs 2). Bis zum Jahrestag `ja`, bis Ende
     jenes Kalenderjahres `offen` (**Lesart**: ‚alle zwei Jahre‘ kann nach Kalenderjahren zählen), danach `nein`.
-    `none` vor dem 1. 12. 2018. -/
-def fortbildungErfuellt (letzter tag : Datum) (schulleiter aufschub : Bool) : Option Wertung :=
+    Lehrer, die dem Verband nicht angehören, verpflichtet Abs 1 nicht (`nichtGeregelt`). `none` vor dem 1. 12. 2018. -/
+def fortbildungErfuellt (letzter tag : Datum) (person : Person) (aufschub : Bool) : Option Pflichtstand :=
   if Datum.lt tag inkraft2018 then none
   else
-    let jahre := (if schulleiter then 2 else 3) + (if aufschub then 1 else 0)
-    let jahrestag := letzter.plusJahre jahre
-    some <|
-      if Datum.le tag jahrestag then ja
-      else if Datum.le tag ⟨jahrestag.jahr, 12, 31⟩ then offen
-      else nein
+    let frist (basis : Nat) : Pflichtstand :=
+      let jahrestag := letzter.plusJahre (basis + if aufschub then 1 else 0)
+      .erfuellt <|
+        if Datum.le tag jahrestag then ja
+        else if Datum.le tag ⟨jahrestag.jahr, 12, 31⟩ then offen
+        else nein
+    some <| match person with
+      | .schulleiter => frist 2
+      | .lehrer true => frist 3
+      | .lehrer false => .nichtGeregelt
 
 /-- § 12 Abs 2: Ist die Meldung am `tag` für die Saison, die im `saisonJahr` endet, rechtzeitig (bis 30. April)? `none` vor
     dem 31. 12. 2013. -/
@@ -223,15 +248,17 @@ theorem sbg_betriebspflicht_grenze :
     betriebspflicht ⟨2027, 1, 15⟩ offen ja = some offen := by
   decide +kernel
 
-/-- Fortbildung: letzter Kurs am 10. März 2024, Schulleiter bis 10. März 2026 `ja`, bis Jahresende `offen`; mit Aufschub
-    ein Jahr länger; andere Lehrer drei Jahre. -/
+/-- Fortbildung: letzter Kurs am 10. März 2024, Schulleiter bis 10. März 2026 erfüllt, bis Jahresende offen; mit Aufschub
+    ein Jahr länger; Lehrer im Verband drei Jahre; Lehrer außerhalb des Verbandes sind nicht geregelt. -/
 theorem sbg_fortbildung_grenze :
-    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2026, 3, 10⟩ true false = some ja ∧
-    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2026, 3, 11⟩ true false = some offen ∧
-    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2027, 1, 1⟩ true false = some nein ∧
-    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2027, 3, 10⟩ true true = some ja ∧
-    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2027, 3, 10⟩ false false = some ja ∧
-    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2028, 1, 1⟩ false false = some nein := by
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2026, 3, 10⟩ .schulleiter false = some (.erfuellt ja) ∧
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2026, 3, 11⟩ .schulleiter false = some (.erfuellt offen) ∧
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2027, 1, 1⟩ .schulleiter false = some (.erfuellt nein) ∧
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2027, 3, 10⟩ .schulleiter true = some (.erfuellt ja) ∧
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2027, 3, 10⟩ (.lehrer true) false = some (.erfuellt ja) ∧
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2028, 1, 1⟩ (.lehrer true) false = some (.erfuellt nein) ∧
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2028, 1, 1⟩ (.lehrer false) false = some .nichtGeregelt ∧
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2018, 11, 30⟩ .schulleiter false = none := by
   decide
 
 /-- Meldung für die Saison 2027/28: der 30. April 2028 ist ein Sonntag, der 1. Mai Feiertag; bis 30. April `ja`, am 2. Mai

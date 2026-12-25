@@ -18,60 +18,60 @@ namespace AustrianLawLean.Fragen.SchischulenBetrieb
 /-! ## Schiunterricht und Schischulbetrieb in Salzburg und Kärnten -/
 
 open AustrianLawLean.KtnSSchG.Befugnis in
-/-- **Frage:** Ein Freund bringt mir in Kärnten das Schifahren bei, und ich gebe ihm dafür freiwillig Geld. Braucht er eine
-    Schischulbewilligung, wenn er das selbständig macht und keine Ausnahme greift?
-    **Antwort:** Ja. Als Entgelt gilt jede Geld- und Sachleistung, auch eine freiwillige (§ 1 Abs 1b K-SSchG). -/
+/-- **Frage:** Ein Freund bringt Ihnen in Kärnten selbständig das Skifahren bei, und Sie geben ihm freiwillig Geld. Braucht er
+    eine Schischulbewilligung?
+    **Antwort:** Ja, wenn keine gesetzliche Ausnahme greift. Auch freiwillig gegebenes Geld zählt als Entgelt. -/
 theorem frage_kaernten_spende : bewilligungNoetig ⟨2026, 12, 25⟩ .geldOderSache .keine = some true := by
   decide
 
 open AustrianLawLean.KtnSSchG.Befugnis in
-/-- **Frage:** In Kärnten bekommt mein Freund nur seine Liftkarte ersetzt, die nicht die Unterweisung abgilt. Ist das auch Entgelt?
-    **Antwort:** Nein, der Ersatz tatsächlicher Aufwendungen gilt nicht als Entgelt; dann ist keine Bewilligung nötig
-    (§ 1 Abs 1b K-SSchG). -/
+/-- **Frage:** Ein Freund bringt Ihnen in Kärnten das Skifahren bei, und Sie ersetzen ihm nur seine Liftkarte, nicht den
+    Unterricht. Braucht er eine Schischulbewilligung?
+    **Antwort:** Nein. Der Ersatz echter Auslagen zählt nicht als Entgelt. Ohne Entgelt ist keine Bewilligung nötig. -/
 theorem frage_kaernten_auslagen : bewilligungNoetig ⟨2026, 12, 25⟩ (.aufwandsersatz false) .keine = some false := by
   decide
 
 open AustrianLawLean.KtnSSchG.Betrieb in
-/-- **Frage:** Die letzte Fortbildung meiner Kärntner Schilehrerin war am 10. Jänner 2025. Darf sie am 11. Jänner 2027 noch
-    unterrichten, wenn nichts Unabwendbares sie am Kurs gehindert hat?
-    **Antwort:** Nein. Die Teilnahme liegt länger als zwei Jahre zurück (§ 10 Abs 3 K-SSchG). -/
+/-- **Frage:** Sie führen in Kärnten eine Schischule. Eine Lehrkraft war zuletzt am 10. Jänner 2025 auf Fortbildung, und nichts
+    Unabwendbares hat sie am nächsten Kurs gehindert. Darf sie am 11. Jänner 2027 noch unterrichten?
+    **Antwort:** Nein. Die letzte Fortbildung liegt dann länger als zwei Jahre zurück. -/
 theorem frage_kaernten_fortbildung :
     unterweisungErlaubt ⟨2025, 1, 10⟩ ⟨2027, 1, 11⟩ AustrianLawLean.Grundlagen.Wertung.Wertung.nein =
       some AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
   decide
 
 open AustrianLawLean.KtnSSchG.Erloeschen in
-/-- **Frage:** Eine Schischulinhaberin in Kärnten ist körperlich nicht mehr geeignet, kann den Betrieb aber ohne Nachteile
-    leiten. Sie ist noch keine 65. Ist von der Zurücknahme abzusehen?
-    **Antwort:** Ja (§ 13 Abs 2 K-SSchG). -/
+/-- **Frage:** Sie führen in Kärnten eine Schischule, sind noch keine 65 und körperlich nicht mehr geeignet, können den Betrieb
+    aber ohne Nachteile leiten. Behalten Sie deswegen Ihre Bewilligung?
+    **Antwort:** Ja. Aus diesem Grund wird sie dann nicht zurückgenommen. -/
 theorem frage_kaernten_eignung :
     absehen ⟨1962, 6, 1⟩ ⟨2026, 12, 25⟩ AustrianLawLean.Grundlagen.Wertung.Wertung.ja =
       some AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by
   decide +kernel
 
 open AustrianLawLean.SbgSSchG.Befugnis in
-/-- **Frage:** Ein Salzburger Jugendverein unterrichtet gegen Entgelt eines seiner Mitglieder, das an diesem Tag 19 wird. Ist
-    das noch als Jugendorganisation ausgenommen?
-    **Antwort:** Nein. Ausgenommen ist der Unterricht für Mitglieder bis zum vollendeten 19. Lebensjahr (§ 3 Abs 2 lit d
-    SSchG); am 19. Geburtstag ist es vollendet. Andere Ausnahmen sind damit nicht geprüft. -/
+/-- **Frage:** Ein Salzburger Jugendverein gibt Ihnen als Mitglied gegen Entgelt Schiunterricht, und Sie werden an diesem Tag 19.
+    Gilt dann noch die Ausnahme für Jugendorganisationen, die ohne Schischulbewilligung unterrichten dürfen?
+    **Antwort:** Nein. Sie reicht nur „bis zum vollendeten 19. Lebensjahr“, und das ist am
+    19. Geburtstag erreicht. Ob eine andere Ausnahme passt, ist damit nicht geklärt. -/
 theorem frage_salzburg_jugend :
     ausnahmeErfuellt ⟨2026, 12, 25⟩ (.jugendorganisation true true ⟨2007, 12, 25⟩) =
       AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
   decide +kernel
 
 open AustrianLawLean.SbgSSchG.Betrieb in
-/-- **Frage:** Eine Salzburger Lehrkraft unterrichtet eine Gruppe von 13 Schülern im Bereich markierter Pisten,
-    ohne besondere Gründe. Ist das zulässig?
-    **Antwort:** Nein. Mehr als zwölf nur bei besonderen Gründen und kurzfristig (§ 13 Abs 3 SSchG). -/
+/-- **Frage:** Ihr Kind fährt in einer Salzburger Schischule auf markierten Pisten in einer Gruppe mit 13 Schülern, ohne
+    besonderen Grund. Ist das erlaubt?
+    **Antwort:** Nein. Mehr als zwölf sind nur ausnahmsweise, kurzfristig und aus besonderen Gründen erlaubt. -/
 theorem frage_salzburg_gruppe :
     gruppeZulaessig ⟨2026, 12, 25⟩ 13 true .nein .nein .nein = some AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
   decide
 
 open AustrianLawLean.SbgSSchG.Erloeschen in
-/-- **Frage:** Jemand hat in Salzburg um die Schischulbewilligung angesucht und nach drei Monaten noch keinen Bescheid. Gilt
-    die Bewilligung am nächsten Tag als erteilt?
-    **Antwort:** Ja, wenn ein vollständiger Antrag am 1. September 2026 eingelangt ist und am 2. Dezember 2026 kein Bescheid erlassen ist
-    (§ 9 Abs 2a SSchG). -/
+/-- **Frage:** Sie haben in Salzburg am 1. September 2026 mit allen Unterlagen um eine Schischulbewilligung angesucht und bis
+    2. Dezember 2026 keinen Bescheid bekommen. Gilt die Bewilligung dann als erteilt?
+    **Antwort:** Ja, wenn die Behörde in den drei Monaten keinen Bescheid erlassen hat. Die Frist endete hier am Dienstag,
+    1. Dezember. Endet sie an einem freien Tag, ist bis zum nächsten Werktag offen, ob die Bewilligung schon gilt. -/
 theorem frage_salzburg_fiktion :
     giltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ true = some AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by
   decide +kernel

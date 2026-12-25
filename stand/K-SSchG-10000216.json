@@ -238,6 +238,20 @@
       "dateien": [
         "AustrianLawLean/KtnSSchG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LKT40005351",
+      "hash": "sha256:47cb5e168a31c9f01af7530cbac81b3e10e782e09f0e629388a9dff40ccf680a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Befugnis.lean"
+      ]
     }
   ]
 }

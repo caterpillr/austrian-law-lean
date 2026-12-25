@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Salzburger Schischulgesetz: Verwaltungsstrafen (§ 33)
 
 Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 25. Dezember 2026, Gesetzesnummer 10001085, § 33 `LSB40017789`
-(ab 19. 11. 2015).
+(ab 19. 11. 2015); in Z 4 genannt und hier zitiert: § 15b `LSB12013323`, § 26 `LSB40021509`.
 
 * **§ 33 Abs 1 SSchG:** Die Übertretungen der Z 1 und 2 sind „mit Geldstrafe bis 10.000 €“, die der Z 3 und 4 „mit Geldstrafe bis 5.000 € zu bestrafen“; „Für den Fall der Uneinbringlichkeit ist eine Ersatzfreiheitsstrafe bis zu einer Woche zu verhängen.“
 * **§ 33 Abs 1 Z 4 SSchG:** Strafbar ist, wer „gegen die Bestimmungen der §§ 10 Abs 1 bis 3, 11, 12 Abs 1, 2 und 4, 13 Abs 1, 3 und 4, 14 Abs 1 und 2, 15b, 21, 24, 25, 26 Abs 3, 27 Abs 2, 3 und 5 oder 32 Abs 5 verstößt“.
@@ -38,7 +38,7 @@ modellierten Bestimmungen in der geltenden Fassung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 33 Salzburger Schischulgesetz (Strafrahmen, Liste der strafbaren Pflichten, Tätigkeitsverbot) | `sbg_strafe_hoehe`, `sbg_nicht_in_z4`
+-- Modultabelle: § 33 Salzburger Schischulgesetz (Strafrahmen, Liste der strafbaren Pflichten, Tätigkeitsverbot) | `sbg_strafe_hoehe`, `sbg_nicht_in_z4`, `sbg_verbot_grenze`
 
 namespace AustrianLawLean.SbgSSchG.Strafen
 
@@ -102,7 +102,8 @@ def strafrahmen (tat : Datum) (t : Tat) : Option Rahmen :=
   | .ohneAnzeigeOderQualifikation => some ⟨500000, 7⟩
   | .verstoss b => if inZ4 b then some ⟨500000, 7⟩ else none
 
-/-- Ausgewiesen (entfaltet die Definition). § 33 Abs 2: Das Verbot ist auszusprechen, wenn die Schädigung zu erwarten ist. -/
+/-- § 33 Abs 2: Ist neben der Geldstrafe das vorübergehende Tätigkeitsverbot auszusprechen? Nur bei einer Lehrkraft oder einem
+    Begleiter, neben einer Geldstrafe und wenn die Schädigung zu erwarten ist. `none` vor dem 19. 11. 2015. -/
 def verbotAuszusprechen (tat : Datum) (lehrkraftOderBegleiter geldstrafe : Bool) (schaedigungZuErwarten : Wertung) :
     Option Wertung :=
   if Datum.lt tat inkraft then none
@@ -134,6 +135,16 @@ theorem sbg_nicht_in_z4 :
     strafrahmen ⟨2026, 1, 1⟩ (.verstoss ⟨13, false, 3⟩) = some ⟨500000, 7⟩ ∧
     strafrahmen ⟨2026, 1, 1⟩ (.verstoss ⟨15, true, 3⟩) = some ⟨500000, 7⟩ := by
   decide
+
+/-- § 33 Abs 2: Ohne Geldstrafe gibt es das Verbot nicht, gleich wie die Prognose ausfällt; mit Geldstrafe folgt es der
+    Prognose (auch `offen`). Vor dem 19. November 2015 keine Aussage. -/
+theorem sbg_verbot_grenze (s : Wertung) :
+    verbotAuszusprechen ⟨2026, 1, 1⟩ true false s = some nein ∧
+    verbotAuszusprechen ⟨2026, 1, 1⟩ false true s = some nein ∧
+    verbotAuszusprechen ⟨2026, 1, 1⟩ true true s = some s ∧
+    verbotAuszusprechen ⟨2015, 11, 18⟩ true true s = none ∧
+    verbotAuszusprechen ⟨2015, 11, 19⟩ true true s = some s := by
+  cases s <;> decide
 
 /-- Das Verbot darf höchstens zwei Jahre dauern. -/
 example : verbotsdauerZulaessig ⟨2026, 1, 1⟩ 24 = some true ∧ verbotsdauerZulaessig ⟨2026, 1, 1⟩ 25 = some false ∧

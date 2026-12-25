@@ -44,8 +44,9 @@ gibt für einen früheren Stichtag `none` (§ 25 Abs 2: `GKTG/Sonderfaelle.lean`
 ## Rechtsprechung
 
 * **LG Eisenstadt 20. 1. 2006, 13 R 305/05h** (RES0000086, `ECLI:AT:LG00309:2006:RES0000086`; Landesgericht als Rekursgericht,
-  kein Höchstgericht): »Die Gebühren des Gerichtskommissärs fallen nicht unter § 64 Abs. 1 ZPO.« Zum Verhältnis der beiden
-  Ermäßigungen sagt der Entscheidungstext (`ECLI:AT:LG00309:2006:01300R00305.05H.0120.000`, gelesen am 25. 12. 2026): »Die
+  kein Höchstgericht): »Die Gebühren des Gerichtskommissärs fallen nicht unter § 64 Abs. 1 ZPO.« Entschieden wurde über die
+  Verfahrenshilfe. Zum Verhältnis der beiden Ermäßigungen sagt der Entscheidungstext nur in der Begründung nebenbei
+  (obiter) (`ECLI:AT:LG00309:2006:01300R00305.05H.0120.000`, gelesen am 25. 12. 2026): »Die
   Ermäßigung darf jedoch nicht unter die Hälfte der tarifmäßigen Gebühr gehen (§ 6 GKTG). Bei minderjährigen oder sonst
   pflegebefohlenen Erben oder Pflichtteilsberechtigten darf die Gebühr auch bis Null ermäßigt werden (§ 11 GKG). In § 24 Abs. 3
   GKTG wird noch ausdrücklich angeordnet, dass § 11 GKG und § 6 GKTG nebeneinander zum Tragen kommen können.« Satz:
