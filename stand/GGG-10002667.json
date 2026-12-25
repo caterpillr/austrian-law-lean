@@ -164,6 +164,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/GGG/ExekutionVerlassenschaft.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
     },
@@ -177,7 +178,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Vollzugsgebuehr454.lean"
+        "AustrianLawLean/EO/Vollzugsgebuehr454.lean",
+        "AustrianLawLean/GGG/ExekutionVerlassenschaft.lean"
       ]
     },
     {

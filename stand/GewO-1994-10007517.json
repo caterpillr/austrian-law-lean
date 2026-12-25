@@ -101,8 +101,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/HBeG/Betreuung.lean",
-        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean",
+        "AustrianLawLean/GewO/Verschwiegenheit160.lean",
+        "AustrianLawLean/HBeG/Betreuung.lean"
       ],
       "notiz": "nur Abs 2 zitiert"
     },
@@ -4544,6 +4545,207 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/GewO/AnhaengigeVerfahren379.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11007641",
+      "ohne_normtext": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR12082322",
+      "hash": "sha256:b483ddef24edef814afde9aeb5430ce68f9bb4b367e070f0a56d2a2aec33fe1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "294",
+      "dokumentnummer": "NOR12082557",
+      "hash": "sha256:52e00d7312b493c668ccbb01fbda5c083b586b21d04925fef4c2d4bd94c60bcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "295",
+      "dokumentnummer": "NOR12082558",
+      "hash": "sha256:536f0fc52d9c5a5f16d012ac2318b6a952ec74b892e5bfee743bae2d9ae25cd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "381",
+      "dokumentnummer": "NOR40246242",
+      "hash": "sha256:f8e9f92d827769b6f427d25efc3ef1c818571e2a97255f82ed894a1f03457c8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40090179",
+      "hash": "sha256:7ee9c153aa89f12a39d5d2afb5f77691673092a05c280a54176594c3fd4096a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40123854",
+      "hash": "sha256:4f0a304072703878cc99eaa2a4f75c9d94487eb1a7db5d1ab363528ad222ba21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40195235",
+      "hash": "sha256:0e21ad11d3319cd4b2516657c9da5b16a082d75be741dcb83d9e988c769b6b46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40168761",
+      "hash": "sha256:5f0cf490cecee279fcc1b0a90cdea926d5ded6290b2d64a7b956d93c2270c024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40095900",
+      "hash": "sha256:9898e63462eb64cfc55d7a9543a0a5b0f8583c0dadef1f0518782df2d3355abb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Art.",
+      "nummer": "25",
+      "dokumentnummer": "NOR40182044",
+      "hash": "sha256:aafd2657f8538e8f1ba576b2fc1cf88b6736135c98528daa3cd979008b6a6852",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40096391",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40152953",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Anl.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40152955",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Anl.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40224742",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Anl.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40224743",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "Anl.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40212643",
+      "dateien": [
+        "AustrianLawLean/GewO/SchlussUndAnlagen.lean"
       ]
     }
   ],

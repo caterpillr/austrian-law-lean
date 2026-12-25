@@ -3,6 +3,8 @@ import AustrianLawLean.DigiStG.Steuer
 import AustrianLawLean.StabAbgG.Abgabe
 import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.EStG.Abzugsteuer
+import AustrianLawLean.BAO.AufzeichnungenUndKasse
+import AustrianLawLean.UGB.GeschaefteAufbewahrung
 
 /-!
 # Fragen: Unternehmensabgaben des Bundes
@@ -65,6 +67,16 @@ theorem frage_abzugsteuer_beratung :
     steuer 2026 false false false 0 .beratung 1000000 = some 200000 ∧
     inanspruchnahme false false false false = .schuldnerHaftet ∧
     abfuhrMonat 2026 5 = (2026, 6) := by
+  decide
+
+open BAO.AufzeichnungenUndKasse UGB.GeschaefteAufbewahrung in
+/-- **Frage:** Wie lange müssen Sie als Unternehmer Ihre Rechnungen aufheben?
+    **Antwort:** Sieben Jahre. Für das Finanzamt zählt die Frist ab dem Ende des Jahres, auf das sich die Rechnung bezieht: Eine Rechnung aus 2019 dürfen Sie also nach dem 31. Dezember 2026 entsorgen, wenn kein Verfahren mehr läuft. Läuft ein Verfahren, für das sie wichtig ist, müssen Sie sie länger aufheben. Für Grundstücke gelten längere Fristen. -/
+theorem frage_rechnungen_aufheben :
+    status [.baoBeleg 2019] 2026 ⟨.nein, .nein⟩ = .aufbewahren ∧
+    status [.baoBeleg 2019] 2027 ⟨.nein, .nein⟩ = .gepruefteFristenAbgelaufen ∧
+    status [.baoBeleg 2019] 2027 ⟨.ja, .nein⟩ = .aufbewahren ∧
+    fristende ⟨2026, 12, 25⟩ (.geschaeftsbrief 2019) = some ⟨2026, 12, 31⟩ := by
   decide
 
 end AustrianLawLean.Fragen.Unternehmensabgaben

@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Schlussbestimmungen: Verweisungen, Gleichbehandlung, Richtlinienumsetzung, Vollziehung (§§ 322, 323, 327, 328 StGB)
 
-Fassung: RIS, geltende Fassung vom 13. Dezember 2026 (Gesamtfassung, abgerufen am 15. Dezember 2026), CC BY 4.0. StGB (Gesetzesnummer `10002296`): § 322 `NOR40281277`, § 323 `NOR40281278`, § 327 `NOR40281280`, § 328 `NOR40281272`. Alle vier Paragraphen stehen in der Fassung des Strafrechtsänderungsgesetzes 2026, BGBl. I Nr. 92/2026, und treten mit dem 1. November 2026 in Kraft (§ 325, behandelt in `StGB.InkrafttretenStammfassung`). Die Nachbarparagraphen § 324 (Inkrafttreten der Stammfassung), § 325 (Inkrafttreten der Novellen ab 2026) und § 326 (Übergangsbestimmungen) stehen in den Modulen `StGB.InkrafttretenStammfassung` und `StGB.UebergangStammfassung`.
+Fassung: RIS, geltende Fassung vom 13. Dezember 2026 (Gesamtfassung, abgerufen am 15. Dezember 2026), CC BY 4.0. StGB (Gesetzesnummer `10002296`): § 322 `NOR40281277`, § 323 `NOR40281278`, § 327 `NOR40281280`, § 328 `NOR40281272`. Alle vier Paragraphen stehen in der Fassung des Strafrechtsänderungsgesetzes 2026, BGBl. I Nr. 92/2026, und treten mit dem 1. November 2026 in Kraft (§ 325, behandelt in `StGB.InkrafttretenStammfassung`). Dazu das Kopfdokument § 0 (`NOR11002319`) mit der Kundmachungsklausel (BGBl. Nr. 60/1974) und der Liste der Änderungen; es enthält keine Rechtsregel. Die Nachbarparagraphen § 324 (Inkrafttreten der Stammfassung), § 325 (Inkrafttreten der Novellen ab 2026) und § 326 (Übergangsbestimmungen) stehen in den Modulen `StGB.InkrafttretenStammfassung` und `StGB.UebergangStammfassung`.
 
 Zitate:
 * **§ 322 Satz 1 StGB:** „Verweisungen in diesem Bundesgesetz auf andere Rechtsvorschriften des Bundes oder unmittelbar anwendbare Rechtsakte der Europäischen Union sind als Verweisungen auf die jeweils geltende Fassung zu verstehen.“
@@ -44,6 +44,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine ein
 
 ## Nicht modelliert
 
+* @nicht-modelliert p0/t1: Kopfdokument: Titel, Fundstelle und Liste der Änderungsgesetze; keine Rechtsregel.
 * @nicht-modelliert p322/t1/satz3: Fußnote 1 des RIS (Anmerkung zur Abschnittsüberschrift), kein Normtext; sie hat keine Rechtsfolge für Rechtssubjekte (siehe Befunde).
 * Die Fundstellen im Amtsblatt (Satz 2 jeder Ziffer von § 327) und der Inhalt der Richtlinien selbst; die Zuordnung der Richtlinien zu den umsetzenden Paragraphen (Anmerkungsartikel, `StGB.AnmerkungsartikelUmsetzung`).
 * Was „Bundesminister für Justiz“ im Einzelnen zu vollziehen hat (§ 328), die Zuständigkeit anderer Bundesminister und das Bundesministeriengesetz.
