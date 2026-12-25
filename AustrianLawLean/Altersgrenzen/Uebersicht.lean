@@ -440,8 +440,8 @@ theorem schnaps_ab (l : Grundlagen.Bundesland) (n : Nat) :
     NOeJG.jung, OoeJSchG.jung, SJG.jung, StJG.jung, TJG.jung, VbgKJG.jung, WrJSchG.jung, Grundlagen.Ort.strasse,
     Grundlagen.Ort.oeffentlich] <;> omega
 
-/-- Jugendschutzgesetze aller neun Länder: An allgemein zugänglichen Orten sind Tabak und Nikotin (kaufen, besitzen,
-konsumieren) genau ab 18 erlaubt. -/
+/-- Jugendschutzgesetze aller neun Länder: An allgemein zugänglichen Orten sind Tabak und E-Zigaretten (Stoff `nikotin`:
+kaufen, besitzen, konsumieren) genau ab 18 erlaubt. Nikotinbeutel nennen nicht alle Länder. -/
 theorem rauchen_ab (l : Grundlagen.Bundesland) (h : Grundlagen.Handlung) (n : Nat) :
     Jugendschutz.darf l n .nikotin h Grundlagen.Ort.strasse = some true ↔ alter .tabak ≤ n := by
   cases l <;> cases h <;> simp [Jugendschutz.darf, Jugendschutz.erwerbRauschmittelUngeregelt, alter,

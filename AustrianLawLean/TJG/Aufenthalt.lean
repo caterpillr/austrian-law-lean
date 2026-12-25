@@ -26,6 +26,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
+* Die Übernachtungs-Ausnahme (Abs 6) gilt nur für Jugendliche, also ab 14; Kinder unter 14 brauchen immer eine
+  Aufsichtsperson (`tirol_grenzfaelle_naechtigung`).
 * Bei Veranstaltungen müssen Kinder auch in Begleitung um 24 Uhr gehen; anders als auf der Straße (§ 13) endet dort die Zeit also
   nicht mit dem Mitgehen einer Aufsichtsperson (`kinder_begleitet_bis_24`).
 * „Spätestens verlassen“ nennt keinen Beginn. Das Modell rechnet wie bei § 13 ab 5 Uhr (Lesart).
@@ -34,7 +36,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-Veranstalter nach § 14 Abs 2 im Einzelnen, Bescheide nach § 14 Abs 3, § 15 (Mindestalter einer Veranstaltung), § 16 Abs 3 und 4.
+Veranstalter nach § 14 Abs 2 im Einzelnen, Inhalt der Bescheide nach § 14 Abs 3 (nur als Eingabe
+`behoerdlichBeschraenkt`), § 15 (Mindestalter einer Veranstaltung), § 16 Abs 3 und 4.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -63,12 +66,14 @@ def gasthausErlaubt (alter : Nat) (t : Uhrzeit) (begleitet wichtigerGrund : Bool
 /-- § 16 Abs 5 und 6: Ist die Nächtigung im Beherbergungsbetrieb verboten? `anlass`: Ausbildung, Beruf, Ferialpraxis, Reisen,
     Wanderungen und dergleichen; `zustimmung`: der Erziehungsberechtigten. -/
 def naechtigungVerboten (alter : Nat) (begleitet anlass zustimmung : Bool) : Bool :=
-  decide (alter < 16) && !begleitet && !(anlass && zustimmung)
+  decide (alter < 16) && !begleitet && (decide (alter < 14) || !(anlass && zustimmung))
 
-/-- §§ 13 und 14 zusammen: Straße nach § 13, öffentliche Veranstaltung nach § 14. -/
+/-- §§ 13 und 14 zusammen: Straße nach § 13, öffentliche Veranstaltung nach § 14. `behoerdlichBeschraenkt`: Die Behörde hat
+    diesen Menschen nach § 14 Abs 3 ausgeschlossen (wie bei Wien: unter 18). -/
 def aufenthaltErlaubtW (a : Aufenthalt) : Option Bool :=
   let beg := match a.begleitung with | some b => istAufsichtsperson b | none => false
   if !a.ort.oeffentlicheVeranstaltung then some (aufenthaltErlaubt a)
+  else if jung a.alter && a.behoerdlichBeschraenkt then some false
   else if !aufenthaltErlaubt a then some false
   else veranstaltungErlaubt a.alter a.zeit beg
 
@@ -91,11 +96,20 @@ theorem grenzfaelle_veranstaltung_gasthaus :
     gasthausErlaubt 13 (Uhrzeit.um 12 0) false true = true ∧ gasthausErlaubt 13 (Uhrzeit.um 12 0) true false = true := by
   decide
 
-/-- § 16 Abs 5 und 6: Anlass und Zustimmung müssen beide vorliegen; die Grenze ist 16. -/
+/-- § 16 Abs 5 und 6: Unter 14 hilft kein Anlass; mit 14 und 15 müssen Anlass und Zustimmung beide vorliegen; ab 16 ist es frei. -/
 theorem tirol_grenzfaelle_naechtigung :
-    naechtigungVerboten 15 false true false = true ∧ naechtigungVerboten 15 false false true = true ∧
-    naechtigungVerboten 15 false true true = false ∧ naechtigungVerboten 15 true false false = false ∧
+    naechtigungVerboten 13 false true true = true ∧ naechtigungVerboten 14 false true true = false ∧
+    naechtigungVerboten 15 false true true = false ∧ naechtigungVerboten 15 false true false = true ∧
+    naechtigungVerboten 15 false false true = true ∧ naechtigungVerboten 13 true false false = false ∧
     naechtigungVerboten 16 false false false = false := by
+  decide
+
+/-- § 14 Abs 3: Ein Ausschluss durch die Behörde gilt auch mit Aufsichtsperson; ab 18 und außerhalb einer Veranstaltung wirkt
+    die Eingabe nicht. -/
+theorem tirol_behoerdlicher_ausschluss :
+    aufenthaltErlaubtW ⟨13, Ort.veranstaltung, Uhrzeit.um 12 0, some ⟨40, true, false, false⟩, false, true⟩ = some false ∧
+    aufenthaltErlaubtW ⟨18, Ort.veranstaltung, Uhrzeit.um 12 0, none, false, true⟩ = some true ∧
+    aufenthaltErlaubtW ⟨13, Ort.strasse, Uhrzeit.um 12 0, none, false, true⟩ = some true := by
   decide
 
 /-- Außerhalb von Veranstaltungen gilt § 13; ist schon die Straße verboten, bleibt es dabei. -/

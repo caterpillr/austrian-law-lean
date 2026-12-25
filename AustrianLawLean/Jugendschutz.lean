@@ -234,9 +234,9 @@ theorem ab_16_ueberall_keine_ausgehzeit (land : Bundesland) (a : Aufenthalt) (h1
   · simp [aufenthaltErlaubt, KJSG.ab_16_keine_ausgehzeit a h16]
   · simp [aufenthaltErlaubt, NOeJG.ab_16_keine_ausgehzeit a h16]
   · simp [aufenthaltErlaubt, OoeJSchG.ab_16_keine_ausgehzeit a h16 hb]
-  · simp [aufenthaltErlaubt, SJG.aufenthaltErlaubtW, SJG.veranstaltungErlaubt, h16, SJG.ab_16_keine_ausgehzeit a h16]
+  · simp [aufenthaltErlaubt, SJG.aufenthaltErlaubtW, SJG.veranstaltungErlaubt, h16, SJG.ab_16_keine_ausgehzeit a h16, hb]
   · simp [aufenthaltErlaubt, StJG.ab_16_keine_ausgehzeit a h16]
-  · simp [aufenthaltErlaubt, TJG.aufenthaltErlaubtW, TJG.veranstaltungErlaubt, h16, TJG.ab_16_keine_ausgehzeit a h16]
+  · simp [aufenthaltErlaubt, TJG.aufenthaltErlaubtW, TJG.veranstaltungErlaubt, h16, TJG.ab_16_keine_ausgehzeit a h16, hb]
   · simp [aufenthaltErlaubt, VbgKJG.ab_16_keine_ausgehzeit a h16]
   · simp [aufenthaltErlaubt, WrJSchG.ab_16_keine_ausgehzeit a h16 hb]
 

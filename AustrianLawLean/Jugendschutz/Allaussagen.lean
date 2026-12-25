@@ -41,7 +41,7 @@ kommt nichts, was dort nicht steht.
   `grund_nie_schaedlich`, `grund_ooe_stmk_ohne_wirkung`, `grund_auf_der_strasse`,
   `grund_beispiel_gdw`):** Mit höherem Alter ist
   ein Aufenthalt in keinem Land neu verboten; Eltern als Begleitung machen die Ausgehzeit im Modell überall
-  erlaubt (außer bei Veranstaltungen in Tirol, § 14 Abs 1 TJG), an allgemein zugänglichen Orten im Sinn der Ausgehzeiten und wenn keine behördliche Beschränkung
+  erlaubt (außer bei Veranstaltungen in Tirol, § 14 Abs 1 TJG; Kino und Theater in Salzburg, § 28 S.JG, sind kein `Aufenthalt`), an allgemein zugänglichen Orten im Sinn der Ausgehzeiten und wenn keine behördliche Beschränkung
   besteht (Aufenthaltsverbote für bestimmte Lokale, die auch mit Eltern gelten, sind nicht modelliert, etwa
   § 8 Abs 3 und 4 K-JSG, § 5 Abs 2 Oö. JSchG, § 16 Abs 1 NÖ JG; ebenso nicht die Ziel- und Wohlklauseln
   einiger Länder); ein rechtfertigender Grund schadet nirgends; Oberösterreich und die Steiermark kennen im Modell keinen
@@ -321,7 +321,15 @@ theorem aufenthalt_aelter_nie_strenger (land : Bundesland) (a : Aufenthalt) {n :
     by_cases hv : a.ort.oeffentlicheVeranstaltung = true
     · by_cases hs : SJG.aufenthaltErlaubt a = true
       · simp [hv, hs, hsbg hs] at hd ⊢
-        exact sbg_veranstaltung_aelter hn _ _ hd
+        by_cases hb : SJG.jung a.alter = true ∧ a.behoerdlichBeschraenkt = true
+        · simp [hb] at hd
+        · have hbn : ¬ (SJG.jung n = true ∧ a.behoerdlichBeschraenkt = true) := by
+            simp only [SJG.jung, decide_eq_true_eq] at hb ⊢
+            rintro ⟨h1, h2⟩
+            exact hb ⟨by omega, h2⟩
+          rw [ite_eq_right hb] at hd
+          rw [ite_eq_right hbn]
+          exact sbg_veranstaltung_aelter hn _ _ hd
       · simp [hv, hs] at hd
     · simp [hv] at hd ⊢
       exact hsbg hd
@@ -330,7 +338,15 @@ theorem aufenthalt_aelter_nie_strenger (land : Bundesland) (a : Aufenthalt) {n :
     by_cases hv : a.ort.oeffentlicheVeranstaltung = true
     · by_cases hs : TJG.aufenthaltErlaubt a = true
       · simp [hv, hs, htir hs] at hd ⊢
-        exact tirol_veranstaltung_aelter hn _ _ hd
+        by_cases hb : TJG.jung a.alter = true ∧ a.behoerdlichBeschraenkt = true
+        · simp [hb] at hd
+        · have hbn : ¬ (TJG.jung n = true ∧ a.behoerdlichBeschraenkt = true) := by
+            simp only [TJG.jung, decide_eq_true_eq] at hb ⊢
+            rintro ⟨h1, h2⟩
+            exact hb ⟨by omega, h2⟩
+          rw [ite_eq_right hb] at hd
+          rw [ite_eq_right hbn]
+          exact tirol_veranstaltung_aelter hn _ _ hd
       · simp [hv, hs] at hd
     · simp [hv] at hd ⊢
       exact htir hd
@@ -348,7 +364,8 @@ theorem aufenthalt_aelter_nie_strenger (land : Bundesland) (a : Aufenthalt) {n :
 /-- **Eltern als Begleitung (alle neun Länder), nur die Ausgehzeit:** Begleitet ein Erziehungsberechtigter
     den jungen Menschen und gibt es keine behördliche Beschränkung, so ist der Aufenthalt im Sinn der
     Ausgehzeiten (`aufenthaltErlaubt`) in jedem Land, in jedem Alter und zu jeder Uhrzeit erlaubt; ausgenommen sind
-    öffentliche Veranstaltungen in Tirol, die Kinder auch begleitet um 24 Uhr verlassen müssen (§ 14 Abs 1 TJG). Aussage über das Modell, nicht „an jedem Ort“: Die
+    öffentliche Veranstaltungen in Tirol, die Kinder auch begleitet um 24 Uhr verlassen müssen (§ 14 Abs 1 TJG). Kino und Theater in
+    Salzburg sind auch mit Eltern zeitlich begrenzt (§ 28 S.JG, `SJG.filmErlaubt`); `Aufenthalt` erfasst sie nicht. Aussage über das Modell, nicht „an jedem Ort“: Die
     Aufenthaltsverbote für bestimmte Lokale gelten auch mit Eltern (K-JSG § 8 Abs 3 und 4: Nachtlokale,
     Bordelle, Wettbüros; Oö. JSchG § 5 Abs 2: Nachtklubs und ähnliche Betriebe; NÖ JG § 16 Abs 1:
     Nachtlokale, Branntweinschenken) und sind nicht modelliert. Das Gesetz nennt in einigen Ländern
@@ -394,7 +411,7 @@ theorem grund_nie_schaedlich (land : Bundesland) (a : Aufenthalt)
     Abs 1: keine Heimweg-Ausnahme) und `StJG` (§ 15 Abs 2 Z 1: kein allgemeiner
     Heimweg-Tatbestand), keine zusätzliche Aussage über das Gesetz. Die beiden Ausnahmen im
     Schlussteil von § 15 Abs 2 Z 1 StJG (beaufsichtigter Bereich bei der Wohnung, Weg zum Betriebs-
-    oder Ausbildungsort vor 5 Uhr) sind nicht modelliert; „ohne Wirkung“ gilt nur für den allgemeinen
+    oder Ausbildungsort vor 5 Uhr) stehen in `StJG.aufenthaltErlaubtMitAusnahmen`, nicht in `aufenthaltErlaubt`; „ohne Wirkung“ gilt nur für den allgemeinen
     rechtfertigenden Grund des Modells. -/
 theorem grund_ooe_stmk_ohne_wirkung (land : Bundesland)
     (hl : land = .oberoesterreich ∨ land = .steiermark) (a : Aufenthalt) :
@@ -425,12 +442,12 @@ theorem grund_auf_der_strasse (land : Bundesland) (hl1 : land ≠ .oberoesterrei
 /-- **Der Grund entscheidet an einem Beispiel genau in den sieben anderen Ländern** (Lesart der Module
     zu Oberösterreich und Steiermark, siehe `grund_ooe_stmk_ohne_wirkung`; „Grund“ steht für den
     rechtfertigenden, triftigen oder wichtigen Grund der Länder; den Heimweg nennt das Gesetz ausdrücklich nur in
-    Burgenland (§ 8), Wien (§ 8 Abs 2), Niederösterreich (§ 15 Abs 2: „zB Heimweg“) und Salzburg
-    (§ 24 Abs 2 Z 1: rechtzeitig angetreten), in Kärnten, Tirol und Vorarlberg ist er erst eine Wertung als
+    Burgenland (§ 8), Wien (§ 8 Abs 2) und
+    Salzburg (§ 24 Abs 2 Z 1: rechtzeitig angetreten), in Kärnten, Niederösterreich, Tirol und Vorarlberg ist er erst eine Wertung als
     triftiger bzw. wichtiger Grund (hier als Eingabe `rechtfertigenderGrund := true` gesetzt);
-    die steirische Ausnahme für den Arbeitsweg vor 5 Uhr ist nicht modelliert): Eine
+    die steirische Ausnahme für den Arbeitsweg vor 5 Uhr steht in `StJG.aufenthaltErlaubtMitAusnahmen`): Eine
     15-Jährige, um 2:00 Uhr allein auf der Straße, mit rechtfertigendem Grund (Eingabe; Heimweg zählt dazu
-    nach den vier genannten Ländern, in den übrigen eine Wertung): in
+    nach den drei genannten Ländern, in den übrigen eine Wertung): in
     Oberösterreich und der Steiermark nicht erlaubt, in den übrigen sieben Ländern erlaubt. -/
 theorem grund_beispiel_gdw (land : Bundesland) :
     aufenthaltErlaubt land

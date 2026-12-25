@@ -87,7 +87,7 @@ SOLL = [
     ("regelpensionMaenner", "§ 253 ASVG", "NOR40043193", "APG/Pension", "a041f0f8bf"),
 ]
 # Alle Zahlen (auch Zahlwörter) der Texte unter der Tabelle, ohne die Verweisziele
-ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 18 21 18 170 24 27 18 27 25 16 2025 62 65 27 17 1965 17 18 18 14 5 31 1 2 31 65 29 28 903 16 6 1963 60 1964 60 6 1964 61 1965 61 6 1965 62 1966 62 6 1966 63 1967 63 6 1967 64 1968 64 6 1968 65 neun 16 18"
+ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 18 21 18 170 24 27 18 27 25 16 2025 62 65 27 17 1965 17 18 18 14 5 31 1 2 31 65 29 28 903 16 6 1963 60 1964 60 6 1964 61 1965 61 6 1965 62 1966 62 6 1966 63 1967 63 6 1967 64 1968 64 6 1968 65 neun 16 18 vier 18"
 
 
 def abschnitt(anfang: str, ende: str) -> str:

@@ -46,11 +46,11 @@ open Grundlagen Jugendschutz in
     ganz Österreich verboten?
     **Antwort:** Nein, nicht ganz. Im Modell ist es in Oberösterreich und der Steiermark verboten und in
     den anderen sieben Ländern erlaubt, **wenn** ein rechtfertigender, triftiger oder wichtiger Grund
-    vorliegt. Den Heimweg nennt das Gesetz ausdrücklich nur in Burgenland, Wien, Niederösterreich und
-    Salzburg (dort rechtzeitig angetreten); in Kärnten, Tirol und Vorarlberg ist es eine Wertung, ob der
+    vorliegt. Den Heimweg nennt das Gesetz ausdrücklich nur in Burgenland, Wien und
+    Salzburg (dort rechtzeitig angetreten); in Kärnten, Niederösterreich, Tirol und Vorarlberg ist es eine Wertung, ob der
     Heimweg ein triftiger bzw. wichtiger Grund ist (das Modell setzt den Grund als Eingabe). Ohne diesen Grund wäre es im Modell in allen
     neun Ländern verboten (beides beweist der Satz unten, aus `grund_beispiel_gdw` und `ohne_grund_beispiel_nirgends`);
-    Begleitung durch die Eltern erlaubt die Ausgehzeit im Modell überall (`eltern_begleitung_ausgehzeit_erlaubt`, nicht Lokalverbote und nicht Veranstaltungen in Tirol; Oberösterreich und die Steiermark
+    Begleitung durch die Eltern erlaubt die Ausgehzeit im Modell überall (`eltern_begleitung_ausgehzeit_erlaubt`, nicht Lokalverbote, nicht Veranstaltungen in Tirol und nicht Kino und Theater in Salzburg; Oberösterreich und die Steiermark
     nennen zusätzlich die Ziele des Jugendschutzes bzw. das Kindeswohl; das ist nicht modelliert). Annahmen: Straße,
     keine behördliche Beschränkung; ob die Lesart zu Oberösterreich und zur Steiermark (kein
     allgemeiner Heimweg-Tatbestand) die Rechtsprechung trifft, ist nicht geprüft. -/

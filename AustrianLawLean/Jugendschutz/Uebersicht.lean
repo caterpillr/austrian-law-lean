@@ -19,7 +19,8 @@ für die Ausgehzeiten § 8 BgldJSchG, § 8 K-JSG, § 15 NÖ JG, § 5 Oö. JSchG,
 
 ## Lesart
 
-Uhrzeit, ab der die Zeiten wieder laufen, ist 5 Uhr. Die Eingaben (triftiger, wichtiger oder rechtfertigender Grund,
+Uhrzeit, ab der die Zeiten wieder laufen, ist 5 Uhr; wo ein Gesetz keine nennt (§§ 14, 16 TJG, § 28 S.JG), ist das eine
+Annahme. Die Eingaben (triftiger, wichtiger oder rechtfertigender Grund,
 Art der Veranstaltung) sind Wertungen, die dieses Modul nicht entscheidet.
 
 Keine Rechtsauskunft. Siehe README.
@@ -102,11 +103,14 @@ theorem grund_tabelle (land : Bundesland) :
   grund_beispiel_gdw land
 
 /-- Gasthaus: Salzburg (§ 25 S.JG) und Tirol (§ 16 TJG) regeln es eigens, sonst gilt, was an allgemein zugänglichen
-    Orten gilt. `begleitet`: mit den Eltern. -/
+    Orten gilt; in Kärnten bleibt offen (`none`), ob der triftige Grund dort hilft. `begleitet`: mit den Eltern. -/
 def gasthaus (land : Bundesland) (alter : Nat) (t : Uhrzeit) (begleitet grund : Bool) : Option Bool :=
   match land with
   | .salzburg => some (SJG.gasthausErlaubt alter t begleitet)
   | .tirol => some (TJG.gasthausErlaubt alter t begleitet grund)
+  | .kaernten =>
+    -- § 8 Abs 2 K-JSG nennt den triftigen Grund nur für allgemein zugängliche Orte, Abs 1 führt Gastgewerbe daneben an
+    if begleitet || KJSG.erlaubteZeit alter t then some true else if grund then none else some false
   | _ => aufenthaltErlaubt land
       { alter := alter, ort := Ort.strasse, zeit := t,
         begleitung := if begleitet then some ⟨40, true, false, false⟩ else none,
@@ -116,8 +120,17 @@ def gasthaus (land : Bundesland) (alter : Nat) (t : Uhrzeit) (begleitet grund : 
 theorem gasthaus_wie_strasse (land : Bundesland) (hs : land ≠ .salzburg) (ht : land ≠ .tirol) (alter : Nat)
     (t : Uhrzeit) : gasthaus land alter t false false = some (Jugendschutz.erlaubteZeit land alter t) := by
   cases land <;> simp_all [gasthaus, aufenthaltErlaubt, Jugendschutz.erlaubteZeit, Ort.strasse,
-    BgldJSchG.aufenthaltErlaubt, KJSG.aufenthaltErlaubt, NOeJG.aufenthaltErlaubt, OoeJSchG.aufenthaltErlaubt,
+    BgldJSchG.aufenthaltErlaubt, NOeJG.aufenthaltErlaubt, OoeJSchG.aufenthaltErlaubt,
     StJG.aufenthaltErlaubt, VbgKJG.aufenthaltErlaubt, WrJSchG.aufenthaltErlaubt, WrJSchG.begleitet]
+  · cases KJSG.erlaubteZeit alter t <;> rfl
+
+/-- Kärnten: Ist es ohne Grund zu spät, so lässt das Gesetz mit triftigem Grund offen, ob man ins Gasthaus darf. -/
+theorem gasthaus_kaernten_grund :
+    gasthaus .kaernten 13 (Uhrzeit.um 23 30) false true = none ∧
+    gasthaus .kaernten 13 (Uhrzeit.um 23 30) false false = some false ∧
+    gasthaus .kaernten 13 (Uhrzeit.um 12 0) false true = some true ∧
+    gasthaus .kaernten 13 (Uhrzeit.um 23 30) true false = some true := by
+  decide
 
 /-- Salzburg: Im Gasthaus hilft kein Grund (auch nicht der Heimweg). -/
 theorem gasthaus_salzburg (alter : Nat) (h : alter < 16) (t : Uhrzeit) (grund : Bool) :
@@ -139,8 +152,8 @@ theorem gasthaus_tirol (t : Uhrzeit) (alter : Nat) :
     have h2 : ¬ alter < 14 := by omega
     simp [gasthaus, TJG.gasthausErlaubt, h1, h2]
 
-/-- Gasthaus um 23:30 Uhr mit 13: Die Eltern öffnen es (außer in Salzburg und Tirol bereits als Ausgehzeit), in Tirol auch
-    ein wichtiger Grund. -/
+/-- Mit den Eltern darf ein 13-Jähriger um 23:30 Uhr in jedem Land ins Gasthaus. In Tirol reicht dafür auch ein wichtiger
+    Grund (hier zu Mittag), aber ein 14-Jähriger darf allein auch mit Grund nicht nach 1 Uhr bleiben. -/
 theorem gasthaus_begleitet (land : Bundesland) :
     gasthaus land 13 (Uhrzeit.um 23 30) true false = some true ∧
     gasthaus .tirol 13 (Uhrzeit.um 12 0) false true = some true ∧
@@ -151,19 +164,19 @@ theorem gasthaus_begleitet (land : Bundesland) :
 def alleinVeranstaltung (alter : Nat) (t : Uhrzeit) : Aufenthalt :=
   ⟨alter, Ort.veranstaltung, t, none, false, false⟩
 
-/-- Burgenland, Kärnten, Niederösterreich, Oberösterreich, Steiermark, Wien: Bei Veranstaltungen gelten die
-    Ausgehzeiten. -/
+/-- Außer in Salzburg und Tirol gelten bei Veranstaltungen die Ausgehzeiten. -/
 theorem veranstaltung_wie_strasse (land : Bundesland) (hs : land ≠ .salzburg) (ht : land ≠ .tirol)
-    (hv : land ≠ .vorarlberg) (alter : Nat) (t : Uhrzeit) :
+    (alter : Nat) (t : Uhrzeit) :
     aufenthaltErlaubt land (alleinVeranstaltung alter t) = some (Jugendschutz.erlaubteZeit land alter t) := by
   cases land <;> simp_all [alleinVeranstaltung, aufenthaltErlaubt, Jugendschutz.erlaubteZeit, Ort.veranstaltung,
     BgldJSchG.aufenthaltErlaubt, KJSG.aufenthaltErlaubt, NOeJG.aufenthaltErlaubt, OoeJSchG.aufenthaltErlaubt,
-    StJG.aufenthaltErlaubt, WrJSchG.aufenthaltErlaubt, WrJSchG.begleitet]
+    StJG.aufenthaltErlaubt, VbgKJG.aufenthaltErlaubt, WrJSchG.aufenthaltErlaubt, WrJSchG.begleitet]
 
-/-- Vorarlberg nennt für Veranstaltungen keine Uhrzeit (§ 15 Vbg. KJG: der Veranstalter schließt aus). -/
+/-- Vorarlberg: Eine öffentliche Veranstaltung ist ein allgemein zugänglicher Ort (§ 12 Vbg. KJG), es gelten dieselben
+    Ausgehzeiten; der Veranstalter kann zusätzlich ausschließen (§ 15). -/
 theorem veranstaltung_vorarlberg (alter : Nat) (t : Uhrzeit) :
-    aufenthaltErlaubt .vorarlberg (alleinVeranstaltung alter t) = some true := by
-  simp [alleinVeranstaltung, aufenthaltErlaubt, VbgKJG.aufenthaltErlaubt, Ort.veranstaltung]
+    aufenthaltErlaubt .vorarlberg (alleinVeranstaltung alter t) = some (Jugendschutz.erlaubteZeit .vorarlberg alter t) :=
+  veranstaltung_wie_strasse .vorarlberg (by decide) (by decide) alter t
 
 /-- Salzburg: allein zu den Ausgehzeiten; danach kommt es auf die Art der Veranstaltung an. -/
 theorem veranstaltung_salzburg (alter : Nat) (h6 : 6 < alter) (h16 : alter < 16) (t : Uhrzeit) :
@@ -242,11 +255,11 @@ theorem zu_hause_tabelle (land : Bundesland) :
     darf land 17 .nikotin .konsumieren Ort.privat = some (istOstregion land) :=
   ⟨(privat_ostregion_vs_rest land).1, (privat_ostregion_vs_rest land).2.2.1, (privat_ostregion_vs_rest land).2.2.2⟩
 
-/-- Nächtigung ohne Begleitung mit 13: in Salzburg und Tirol verboten (in Tirol außer mit Anlass und Zustimmung der
-    Eltern); mit 16 in beiden frei. -/
+/-- Nächtigung ohne Begleitung: mit 13 in Salzburg und Tirol verboten (in Tirol auch mit Anlass und Zustimmung), mit 14
+    und 15 in Tirol erlaubt, wenn beides vorliegt; mit 16 in beiden frei. -/
 theorem naechtigung_tabelle :
-    SJG.naechtigungVerboten 13 false .offen = .ja ∧ TJG.naechtigungVerboten 13 false false false = true ∧
-    TJG.naechtigungVerboten 13 false true true = false ∧
+    SJG.naechtigungVerboten 13 false .offen = .ja ∧ TJG.naechtigungVerboten 13 false true true = true ∧
+    TJG.naechtigungVerboten 14 false true true = false ∧ TJG.naechtigungVerboten 15 false false false = true ∧
     SJG.naechtigungVerboten 16 false .offen = .nein ∧ TJG.naechtigungVerboten 16 false false false = false := by
   decide
 
