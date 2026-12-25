@@ -1,5 +1,5 @@
 import AustrianLawLean.StudHG.Ausnahmen
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Studentenheim: Schlichtungsverfahren und kirchliche Heime (§§ 18, 20 StudHG)
@@ -47,6 +47,8 @@ Zitate:
 Kündigung, Räumung und Höhe des Entgelts ausdrücklich nicht entschied. Die Funktionen mit `…Am` geben für frühere Stichtage
 `none`. Stichtag ist der Tag der Anrufung oder Einleitung.
 
+Funktionen ohne `…Am` setzen voraus, dass die beurteilte Handlung ab dem 1. September 2019 liegt.
+
 ## Rechtsprechung
 
 Abgefragt am 25. 12. 2026: `ris.py judikatur "StudHG"` (Justiz 1 Treffer, RS0133964 zu § 12; VwGH, VfGH, LVwG je 0);
@@ -58,8 +60,12 @@ Entscheidungstexte (Justiz) nach ‚Studentenheim UND Schlichtung‘ 0 Treffer. 
   Schlichter. Ob die Ombudsstelle, die bei unterbliebener einvernehmlicher Bestellung die Funktion wahrnimmt, so bestellt ist,
   sagt der Wortlaut nicht; der Einleitungstag ist dann `none`, wenn beide Daten verschieden sind.
 * **Ablauf der gehemmten Frist:** Wie der Tag der Einleitung und der Tag der Bestätigung zählen, ordnet das Gesetz nicht an. Das
-  Modell gibt eine Spanne: rechnerisches Ende plus Zahl der Tage zwischen beiden, oder einen Tag mehr. Eine Verschiebung wegen
-  Wochenende oder Feiertag ist nicht gerechnet (§ 903 ABGB, Art. 5 EuFrÜb; ob und wie, hängt von der Art der Frist ab).
+  Modell gibt eine Spanne: unten das rechnerische Ende plus Zahl der Tage zwischen beiden, unverschoben; oben ein Tag mehr und
+  nach `Regel.zivilrecht` (§ 903 ABGB, Art. 5 EuFrÜb) verschoben. Ob verschoben wird, hängt von der Art der Frist ab, daher offen.
+* **Zulässige Anrufung (Abs 2 und 9):** Die Spanne setzt voraus, dass die Anrufung zulässig war (mit Heimvertretung: gescheiterte
+  Einigung, `anrufungZulaessig`). Ob ein unzulässiges Ersuchen hemmt, sagt das Gesetz nicht.
+* **Ende des Verfahrens (Abs 8):** Satz 1 nennt die Gründe, Satz 2 lässt das Verfahren mit der Bestätigung „als beendet“ gelten.
+  Dass es ohne Bestätigung nicht beendet ist, ist Lesart.
 * **Anfang der Verjährung:** Beginnt die Frist erst während des Verfahrens, ist das Modell nicht zuständig (`none`).
 * **Gehörige Fortsetzung:** Wird das Verfahren nicht gehörig fortgesetzt, sagt der Text nicht, ob die Hemmung entfällt oder
   nur endet (`none`).
@@ -70,11 +76,13 @@ Entscheidungstexte (Justiz) nach ‚Studentenheim UND Schlichtung‘ 0 Treffer. 
 
 * In Heimen mit Heimvertretung kann der Bewohner den Schlichter nicht sofort anrufen; erst nach gescheiterter Einigung unter
   Beiziehung der Heimvertretung (`anrufung_mit_heimvertretung`).
-* Ohne gehörige Fortsetzung oder ohne Antrag vor Fristende gibt das Modell keine gehemmte Frist an (`hemmung_nach_fristende`).
+* Ohne gehörige Fortsetzung oder bei Einleitung nach dem rechnerischen Fristende gibt das Modell keine gehemmte Frist an
+  (`hemmung_nicht_gehoerig`, `hemmung_nach_fristende`); das heißt nicht, dass die Frist nicht gehemmt ist.
 
 ## Nicht modelliert
 
-* § 18 Abs 4 (Ziel des Schlichters), Abs 7 (Informationen und Verschwiegenheit).
+* § 18 Abs 4 (Ziel des Schlichters), Abs 6 Satz 1 (Freiwilligkeit) und Satz 3 (Vertretung), Abs 7 (Informationen und
+  Verschwiegenheit).
 * Ob eine Streitigkeit „aus dem Benützungsvertrag“ ist (Tatsache der Eingabe) und was eine Vereinbarung im Vertrag
   (Schlichtungsklausel, § 5 Abs 2) daran ändert.
 * Ob die Verschwiegenheit verletzt ist; die Rechtsfolgen eines Vergleichs im Verfahren.
@@ -88,6 +96,7 @@ namespace AustrianLawLean.StudHG.Schlichtung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel)
 open AustrianLawLean.StudHG.Ausnahmen (inFassung)
 
 /-! ## Bestellung und Anrufung (§ 18 Abs 2 und 3) -/
@@ -165,7 +174,7 @@ theorem einleitung_beispiele :
     einleitungstag .ombudsstelleErsatz ⟨2027, 3, 5⟩ ⟨2027, 3, 1⟩ = none ∧
     einleitungstag .ombudsstelleErsatz ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 3, 1⟩ := by decide
 
-/-! ## Teilnahme und Kosten (§ 18 Abs 6) -/
+/-! ## Kosten (§ 18 Abs 6) -/
 
 /-- Parteien des Verfahrens. -/
 inductive Partei where
@@ -173,18 +182,13 @@ inductive Partei where
   | betreiber
   deriving DecidableEq, Repr
 
-/-- § 18 Abs 6 Satz 1: Die Teilnahme ist freiwillig, für beide. -/
-def teilnahmePflichtig (_ : Partei) : Bool := false
-
 /-- § 18 Abs 6 Satz 2: Kostenlos ist das Verfahren für den Heimbewohner; über den Betreiber sagt das Gesetz nichts (`none`). -/
 def kostenlos : Partei → Option Bool
   | .heimbewohner => some true
   | .betreiber => none
 
-/-- Ausgewiesen: Keine Partei muss teilnehmen; die Kostenfreiheit ist nur dem Heimbewohner zugesagt. -/
-theorem teilnahme_und_kosten (p : Partei) :
-    teilnahmePflichtig p = false ∧ kostenlos .heimbewohner = some true ∧ kostenlos .betreiber = none :=
-  ⟨rfl, rfl, rfl⟩
+/-- Ausgewiesen: Die Kostenfreiheit ist nur dem Heimbewohner zugesagt. -/
+theorem kosten_nur_heimbewohner : kostenlos .heimbewohner = some true ∧ kostenlos .betreiber = none := ⟨rfl, rfl⟩
 
 /-! ## Beendigung (§ 18 Abs 8) -/
 
@@ -208,45 +212,49 @@ theorem beendet_beispiele : beendet (some .einigung) true = true ∧ beendet non
 
 /-! ## Hemmung (§ 18 Abs 9) -/
 
-/-- § 18 Abs 9: Ende einer laufenden Frist nach einem Schlichtungsverfahren, als Spanne (früheste und späteste Lesart der
-    Zählung). `beginn` und `ende`: rechnerischer Beginn und Ende der Frist ohne das Verfahren; `einleitung`: Tag der Einleitung
-    (`einleitungstag`); `bestaetigung`: Tag der Bestätigung der Beendigung; `gehoerig`: Das Verfahren wurde gehörig
-    fortgesetzt. `none`: Die Frist war bei Einleitung abgelaufen oder noch nicht begonnen, die Daten sind unmöglich, oder das
-    Verfahren wurde nicht gehörig fortgesetzt. -/
-def gehemmtesEnde (beginn ende einleitung bestaetigung : Datum) (gehoerig : Bool) : Option (Datum × Datum) :=
+/-- § 18 Abs 9: Ende einer laufenden Frist nach einem Schlichtungsverfahren, als Spanne. Unten: rechnerisches Ende plus die Tage
+    zwischen `einleitung` (`einleitungstag`) und `bestaetigung` (Bestätigung der Beendigung), unverschoben; oben: ein Tag mehr und
+    nach `Regel.zivilrecht` mit dem Kalender `k` verschoben. `beginn` und `ende`: rechnerischer Beginn und Ende der Frist ohne
+    das Verfahren; `gehoerig`: Das Verfahren wurde gehörig fortgesetzt. Vorausgesetzt ist eine zulässige Anrufung. `none` („weiß
+    das Modell nicht“): Einleitung nach dem rechnerischen Ende oder vor dem Beginn, unmögliche Daten oder nicht gehörig
+    fortgesetzt. -/
+def gehemmtesEnde (k : Fristkalender) (beginn ende einleitung bestaetigung : Datum) (gehoerig : Bool) : Option (Datum × Datum) :=
   if gehoerig && Datum.le beginn einleitung && Datum.le einleitung ende && Datum.le einleitung bestaetigung then
-    let dauer := Datum.toTag bestaetigung - Datum.toTag einleitung
-    some (Datum.plusTage ende dauer, Datum.plusTage ende (dauer + 1))
+    let roh := Datum.toTag ende + (Datum.toTag bestaetigung - Datum.toTag einleitung)
+    some (Datum.ofTag roh, Datum.ofTag (Regel.zivilrecht.ende k (roh + 1)).spaet)
   else none
 
-/-- **Satz:** Ist das Ersuchen erst nach dem Fristende eingelangt, gibt das Modell kein gehemmtes Ende an. -/
-theorem hemmung_nach_fristende (b e i s : Datum) (g : Bool) (h : Datum.le i e = false) :
-    gehemmtesEnde b e i s g = none := by
+/-- **Satz:** Liegt die Einleitung nach dem rechnerischen Fristende, gibt das Modell kein gehemmtes Ende an. -/
+theorem hemmung_nach_fristende (k : Fristkalender) (b e i s : Datum) (g : Bool) (h : Datum.le i e = false) :
+    gehemmtesEnde k b e i s g = none := by
   simp [gehemmtesEnde, h]
 
 /-- **Satz:** Ohne gehörige Fortsetzung gibt das Modell kein Ende an. -/
-theorem hemmung_nicht_gehoerig (b e i s : Datum) : gehemmtesEnde b e i s false = none := by
+theorem hemmung_nicht_gehoerig (k : Fristkalender) (b e i s : Datum) : gehemmtesEnde k b e i s false = none := by
   simp [gehemmtesEnde]
 
-/-- Beispiel: Frist bis 30. 4. 2027, Ersuchen am 1. 3. 2027, Bestätigung am 31. 3. 2027 (30 Tage): das Ende liegt am 30. oder
-    31. 5. 2027. -/
+/-- Beispiel: Frist bis 30. 4. 2027, Ersuchen am 1. 3. 2027, Bestätigung am 31. 3. 2027 (30 Tage): das Ende liegt zwischen dem
+    30. 5. (Sonntag) und dem 31. 5. 2027; bei Bestätigung am 30. 3. reicht die Spanne vom 29. 5. (Samstag) bis zum 31. 5. -/
 theorem hemmung_spanne :
-    gehemmtesEnde ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ true
-      = some (⟨2027, 5, 30⟩, ⟨2027, 5, 31⟩) := by decide +kernel
+    gehemmtesEnde { karfreitagNotifiziert := .nein } ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ true
+      = some (⟨2027, 5, 30⟩, ⟨2027, 5, 31⟩) ∧
+    gehemmtesEnde { karfreitagNotifiziert := .nein } ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ true
+      = some (⟨2027, 5, 29⟩, ⟨2027, 5, 31⟩) := by decide +kernel
 
-/-- Beide Seiten der Rechtzeitigkeit: am letzten Tag der Frist eingelangt hemmt, einen Tag später nicht. -/
+/-- Beide Seiten: am rechnerisch letzten Tag eingelangt gibt es ein Ergebnis, einen Tag später keines. -/
 theorem hemmung_grenze :
-    (gehemmtesEnde ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 4, 30⟩ true).isSome = true ∧
-    gehemmtesEnde ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 5, 1⟩ ⟨2027, 5, 1⟩ true = none := by decide +kernel
+    (gehemmtesEnde {} ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 4, 30⟩ true).isSome = true ∧
+    gehemmtesEnde {} ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 5, 1⟩ ⟨2027, 5, 1⟩ true = none := by decide +kernel
 
 /-- Hemmung nach § 18 Abs 9 in der heutigen Fassung ab 1. 9. 2019 (Tag der Einleitung); davor `none`. -/
-def gehemmtesEndeAm (beginn ende einleitung bestaetigung : Datum) (gehoerig : Bool) : Option (Datum × Datum) :=
-  if inFassung einleitung then gehemmtesEnde beginn ende einleitung bestaetigung gehoerig else none
+def gehemmtesEndeAm (k : Fristkalender) (beginn ende einleitung bestaetigung : Datum) (gehoerig : Bool) :
+    Option (Datum × Datum) :=
+  if inFassung einleitung then gehemmtesEnde k beginn ende einleitung bestaetigung gehoerig else none
 
 /-- Grenztag. -/
 theorem hemmung_stichtag :
-    gehemmtesEndeAm ⟨2019, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2019, 8, 31⟩ ⟨2019, 9, 30⟩ true = none ∧
-    (gehemmtesEndeAm ⟨2019, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2019, 9, 1⟩ ⟨2019, 9, 30⟩ true).isSome = true := by decide +kernel
+    gehemmtesEndeAm {} ⟨2019, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2019, 8, 31⟩ ⟨2019, 9, 30⟩ true = none ∧
+    (gehemmtesEndeAm {} ⟨2019, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2019, 9, 1⟩ ⟨2019, 9, 30⟩ true).isSome = true := by decide +kernel
 
 /-! ## Kirchliche Heime (§ 20) -/
 

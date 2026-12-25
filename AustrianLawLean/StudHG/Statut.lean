@@ -58,6 +58,8 @@ einer Gebietskörperschaft gefördert werden“ (nicht auch früher gefördert u
 Voraussetzung des sozialen Förderzwecks nicht. § 15 alt (`NOR12128403`) verlangte weniger Inhalte. Die Funktionen mit `…Am`
 geben für Stichtage vor dem 1. September 2019 `none` bzw. `offen`. Der Stichtag ist der Tag der jeweiligen Handlung.
 
+Funktionen ohne `…Am` setzen voraus, dass die beurteilte Handlung ab dem 1. September 2019 liegt.
+
 ## Rechtsprechung
 
 Abgefragt am 25. 12. 2026: `ris.py judikatur "StudHG"` (Justiz 1 Treffer, RS0133964 zu § 12; VwGH, VfGH, LVwG je 0). Zu den
@@ -72,7 +74,8 @@ hier modellierten Bestimmungen wurde keine Entscheidung gefunden.
 * **Vorrang (§ 11 Abs 1):** Die Vorzugsregel gilt, wenn das Heim bundesgefördert ist, die Förderung sozialen Zwecken dient, der
   Beihilfebezug vorliegt, die Aufnahme dem Widmungszweck entspricht und das Wohnbedürfnis auf der Entfernung beruht. Sie ordnet
   nur das Verhältnis zu Studierenden ohne diesen Vorrang; unter zwei Vorrangigen oder zwei Übrigen entscheidet sie nichts
-  (`offen`).
+  (`offen`). Dass sie nur bundesgeförderte Heime betrifft, ist Lesart (Zusammenhang mit Satz 1); nach der Gegenlesart gilt
+  sie in jedem Heim.
 * **Vermittlung (§ 15 Abs 1):** Der Betreiber darf erst ohne Einvernehmen erlassen, wenn die Heimvertretung nicht zugestimmt
   hat, der Schlichter befasst wurde und trotz Vermittlung keine Einigung zustande kam.
 * **Früherer Zeitpunkt (§ 15 Abs 3):** Eine Vereinbarung zwischen Betreiber und Heimvertretung kann nur vorziehen; ein
@@ -92,6 +95,7 @@ hier modellierten Bestimmungen wurde keine Entscheidung gefunden.
 * § 9 Abs 2: die Höhe der Rückzahlung (Bedachtnahme auf Verwendungsdauer und Wertminderung ist Ermessen).
 * § 11 Abs 1 Satz 3 (Kriterien im Heimstatut und auf der Website), soziale Bedürftigkeit und Studienerfolg (Wertungen), Abs 2
   (Glaubhaftmachung beim Vorschlagsrecht Dritter).
+* § 15 Abs 1 Satz 1: die Veröffentlichung auf der Website.
 * § 15 Abs 2 Z 3, 7 und 9 inhaltlich (welche Regeln die Benützung und die Zahlung treffen müssen); ob eine Kenntnisgabe
   „rechtzeitig“ ist (Abs 3 letzter Satz, Wertung).
 * § 17 (Datenverarbeitung), § 17b (Investitionsförderungsplan).
@@ -346,7 +350,8 @@ theorem statutinhalt_beispiele :
 
 /-- § 15 Abs 3 Satz 4: Tag, an dem eine Änderung wirkt: ohne Vereinbarung der Beginn des übernächsten Studentenheimjahres (siehe
     `StudHG.Heimbetrieb.aenderungWirksam`), mit Vereinbarung von Betreiber und Heimvertretung ein früherer Tag. Ein späterer
-    vereinbarter Tag ist nicht geregelt (`none`). -/
+    vereinbarter Tag ist nicht geregelt (`none`). `vereinbart` setzt eine eingerichtete Heimvertretung
+    voraus; ob rückwirkend vereinbart werden kann, prüft das Modell nicht. -/
 def aenderungWirksamAb (laufendesJahrBeginn : Datum) (vereinbart : Option Datum) : Option Datum :=
   match vereinbart with
   | none => some (Heimbetrieb.aenderungWirksam laufendesJahrBeginn)
