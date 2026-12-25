@@ -186,16 +186,16 @@ def diagramm : Diagramm where
   knoten := kaesten
   kanten :=
     [ { von := "kind", nach := "aufsicht", beschriftung := "ja" },
-      { von := "kind", nach := "erlaubnis", beschriftung := "nein", hauptweg := true },
+      { von := "kind", nach := "erlaubnis", beschriftung := "nein", verlauf := .hauptweg },
       { von := "aufsicht", nach := "kindBegleitet", beschriftung := "ja" },
       { von := "aufsicht", nach := "kindAllein", beschriftung := "nein" },
-      { von := "erlaubnis", nach := "vbg", beschriftung := "ja", hauptweg := true },
+      { von := "erlaubnis", nach := "vbg", beschriftung := "ja", verlauf := .hauptweg },
       { von := "erlaubnis", nach := "keineErlaubnis", beschriftung := "nein" },
       { von := "vbg", nach := "vbgEnde", beschriftung := "ja" },
-      { von := "vbg", nach := "karte", beschriftung := "nein", hauptweg := true },
-      { von := "karte", nach := "abgabe", beschriftung := "ja", hauptweg := true },
+      { von := "vbg", nach := "karte", beschriftung := "nein", verlauf := .hauptweg },
+      { von := "karte", nach := "abgabe", beschriftung := "ja", verlauf := .hauptweg },
       { von := "karte", nach := "gast", beschriftung := "nein" },
-      { von := "abgabe", nach := "vorbehalt", beschriftung := "ja", hauptweg := true },
+      { von := "abgabe", nach := "vorbehalt", beschriftung := "ja", verlauf := .hauptweg },
       { von := "abgabe", nach := "abgabeFehlt", beschriftung := "nein" } ]
 
 /-- **Satz (Bild und Baum):** Zu jeder Frage führt für ‚ja‘ und ‚nein‘ ein Pfeil zum Teilbaum, mit dem der Prüfer weiterrechnet, und
