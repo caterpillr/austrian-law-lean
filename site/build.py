@@ -355,7 +355,7 @@ THEMA_GESETZ = {
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
        "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG SbgSSchG KtnSSchG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
     6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TTG TVG TilgG StRegG GSpG BStMG WrParkG WrVG "
-       "NOeVAG StmkVAG KtnVAG TirVAG VbgVAG SbgVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht "
+       "NOeVAG StmkVAG KtnVAG TirVAG VbgVAG SbgVAG NOeHHG WrTHG TNRSG VOG LFG ZLPV GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht "
        "FSGGV LandesProstitution OoeProstG KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
     7: "BVG EMRK StGG DSG DSGVO NRWO GemeindeWahl SbgGWO BgldGWO StmkGWO KtnLWO LTWO SbgLTWO TirLTWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG IntG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
        "AHG PolBEG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG KtnVbegG SbgVAVbG WrVbegG "
@@ -1861,6 +1861,7 @@ FRAGEN_GRUPPE = {
     "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
+    "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean
     "OoeUferschutz": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
     "Psychologenberuf": 1,  # AustrianLawLean/Fragen/Psychologenberuf.lean
     "PsychotherapieAusbildung": 1,

@@ -15,7 +15,7 @@ AB_WANN = {"vorGeburt": "schon vor der Geburt", "geburtstag": "am Geburtstag", "
            "umGeburtstag": "um den Geburtstag", "september": "im September"}
 fehler: list[str] = []
 
-# Je Zeile: Kennung, Linktexte (Paragraph), Dokumentnummern, Modulpfad(e) und Prüfsumme des Textes in Spalte 2. Alter und Zeitpunkt stehen
+# Je Zeile: Kennung, Linktexte (Paragraph), Dokumentnummern (bei Unionsrecht CELEX), Modulpfad(e) und Prüfsumme des Textes in Spalte 2. Alter und Zeitpunkt stehen
 # nur im Modul (`alter`, `beginn`). Wer eine Zeile ändert, ändert sie hier mit.
 SOLL = [
     ("ungeboren", "§ 22 ABGB", "NOR12017712", "ABGB/Rechtsfaehigkeit", "5a9f506578"),
@@ -36,9 +36,11 @@ SOLL = [
     ("verwaltungsstraf", "§ 4 Verwaltungsstrafgesetz", "NOR40034169", "WrJSchG/Strafen", "dff4e3967b"),
     ("passSelbst", "§ 8 + § 19 Passgesetz", "NOR40105904 NOR40235254", "PassG/Ausstellung", "a1f5d817b2"),
     ("schutzUnmuendige", "§ 206 + § 207 StGB", "NOR40152325 NOR40152326", "StGB/SexuelleIntegritaet", "636e9e134b"),
+    ("alleinflugSegel", "Segelflug-Verordnung (EU) + Ballon-Verordnung (EU)", "02018R1976-20211115 02018R0395-20211115", "ZLPV/Mindestalter", "c707812916"),
     ("moped", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "b9e864a3f2"),
     ("jugendlich", "§ 2 Kinder- und Jugendbeschäftigungsgesetz", "NOR40044558", "KJBG/Altersgrenzen", "96d339d3c5"),
     ("schulpflichtEnde", "§ 3 Schulpflichtgesetz", "NOR12121401", "SchPflG/Schulpflicht", "893858bc49"),
+    ("paragleiter", "§ 3 ZLPV", "NOR40180637", "ZLPV/Mindestalter", "31a845a077"),
     ("waehlenNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "606a647a26"),
     ("waehlenEU", "§ 10 Europawahlordnung", "NOR40245521", "EuWO/Wahlrecht", "b1a4955e52"),
     ("waehlenLandtag", "Art 95 B-VG", "NOR40180898", "Landesverfassung/Wahlrecht", "3addca6409"),
@@ -47,8 +49,11 @@ SOLL = [
     ("vergehenPrivileg", "§ 4 Jugendgerichtsgesetz", "NOR40093020", "JGG/Strafmuendigkeit", "650b084a82"),
     ("schutz207b", "§ 207b StGB", "NOR40173698", "StGB/SexuelleIntegritaet", "cee613ae52"),
     ("alkohol", "neun Jugendschutzgesetze", "", "Jugendschutz", "4e5c2e88c6"),
+    ("segelschein", "Segelflug-Verordnung (EU) + Ballon-Verordnung (EU) + Pilotenverordnung (EU)", "02018R1976-20211115 02018R0395-20211115 02011R1178-20260430", "ZLPV/Mindestalter", "ece94cdc47"),
+    ("fernpilot", "Art 9 Drohnenverordnung (EU)", "02019R0947-20250501", "ZLPV/Mindestalter", "da9efae7ef"),
     ("l17", "§ 19 Führerscheingesetz", "NOR40277409", "FSG/Mindestalter", "83b8056d13"),
     ("wehrpflicht", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "f0068ef28f"),
+    ("privatpilot", "Pilotenverordnung (EU) + § 3 ZLPV", "02011R1178-20260430 NOR40180637", "ZLPV/Mindestalter", "0aeee0df5e"),
     ("volljaehrig", "§ 21 ABGB", "NOR40192976", "ABGB/Geschaeftsfaehigkeit", "1f2374a63b"),
     ("lehrvertrag", "§ 171 ABGB", "NOR40146783", "ABGB/Geschaeftsfaehigkeit", "d218c862bb"),
     ("eigenhaendigTestament", "§ 569 ABGB", "NOR40279765", "ABGB/Testierfaehigkeit", "1f99399155"),
@@ -60,6 +65,8 @@ SOLL = [
     ("spielbank", "§ 25 Glücksspielgesetz", "NOR40250726", "GSpG/Spielbank", "9ace78b953"),
     ("tabak", "§ 2b Tabakgesetz + Jugendschutz", "NOR40279792", "TNRSG/Jugendliche", "7f8f259cd9"),
     ("schusswaffe", "§ 11 Waffengesetz", "NOR40271899", "WaffG/Dokumente", "7df14d8ddf"),
+    ("drohneBetreiber", "§ 24j Luftfahrtgesetz", "NOR40280183", "LFG/Betrieb", "b29b17bb19"),
+    ("berufspilot", "Pilotenverordnung (EU)", "02011R1178-20260430", "ZLPV/Mindestalter", "ea406e6b95"),
     ("ausbildungspflichtEnde", "§ 3 Ausbildungspflichtgesetz", "NOR40262640", "APflG/Ausbildungspflicht", "8e8c93562f"),
     ("arbeitsschutzEnde", "§ 3 Kinder- und Jugendbeschäftigungsgesetz", "NOR12113234", "KJBG/Altersgrenzen", "f9e23a9447"),
     ("familienbeihilfeGrund", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "c1556cf056"),
@@ -68,6 +75,7 @@ SOLL = [
     ("jungerErwachsenerEnde", "§ 1 Jugendgerichtsgesetz", "NOR40221713", "JGG/Strafmuendigkeit", "acc8d4950c"),
     ("lkw", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "0e2d02fa2f"),
     ("waffenKategorieC", "§ 35 Waffengesetz", "NOR40271917", "WaffG/Dokumente", "1f7a619410"),
+    ("linienpilot", "Pilotenverordnung (EU)", "02011R1178-20260430", "ZLPV/Mindestalter", "79115f0030"),
     ("motorradADirekt", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "75c6598bf3"),
     ("bus", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "316979e48f"),
     ("familienbeihilfeEnde", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "5ecd198e23"),
@@ -87,7 +95,7 @@ SOLL = [
     ("regelpensionMaenner", "§ 253 ASVG", "NOR40043193", "APG/Pension", "a041f0f8bf"),
 ]
 # Alle Zahlen (auch Zahlwörter) der Texte unter der Tabelle, ohne die Verweisziele
-ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 18 21 18 170 24 27 18 27 25 16 2025 62 65 27 17 1965 17 18 18 14 5 31 1 2 31 65 29 28 903 16 6 1963 60 1964 60 6 1964 61 1965 61 6 1965 62 1966 62 6 1966 63 1967 63 6 1967 64 1968 64 6 1968 65 neun 16 18"
+ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 27 25 16 2025 62 65 27 17 1965 17 18 18 14 5 31 1 2 31 65 29 28 903 16 6 1963 60 1964 60 6 1964 61 1965 61 6 1965 62 1966 62 6 1966 63 1967 63 6 1967 64 1968 64 6 1968 65 neun 16 18"
 
 
 def abschnitt(anfang: str, ende: str) -> str:
@@ -129,7 +137,7 @@ if [s[0] for s in SOLL] != zeilen:
 for soll_zeile, z in zip(SOLL, haupt):
     name, paragraph, nor, pfad, pruefsumme = soll_zeile
     labels = " + ".join(l for l, _ in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", z[-1]) if l != "Modell")
-    ist = (labels, " ".join(re.findall(r"/((?:NOR|LNO)\d+)/", z[-1])),
+    ist = (labels, " ".join(a or b for a, b in re.findall(r"/((?:NOR|LNO)\d+)/|CELEX:([0-9A-Z-]+)", z[-1])),
            " ".join(re.findall(r"\(AustrianLawLean/([\w/]+)\.lean\)", z[-1])), hashlib.sha256(z[1].encode()).hexdigest()[:10])
     for was, i, s in zip(("Paragraph", "Dokumentnummer", "Modulpfad", "Text"), ist, (paragraph, nor, pfad, pruefsumme)):
         if i != s:
