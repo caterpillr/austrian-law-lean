@@ -86,7 +86,8 @@ def berichtRechtzeitig (berichtsjahr : Nat) (abgabe : Datum) : Option Wertung :=
       else if april == .ja then .ja else if juni == .nein then .nein else .offen)
 
 /-- § 18: ob die Verschwiegenheitspflicht gegenüber der Offenbarung besteht. `meldung` heißt, dass mit der Offenbarung eine
-Meldeverpflichtung hinsichtlich übertragbarer Krankheiten eingehalten wird. `none` vor dem 20. März 2008. -/
+Meldeverpflichtung hinsichtlich übertragbarer Krankheiten eingehalten wird. `none` vor dem 20. März 2008. Annahme: Keine andere Vorschrift verlangt schon Verschwiegenheit (nur dann greift diese Pflicht nach dem Wortlaut); `nein`
+heißt nur, dass nach diesem Gesetz keine besteht. -/
 def verschwiegen (stichtag : Datum) (inEinrichtung entbunden : Bool) (hoeherwertig : Wertung) (meldung : Bool) : Option Wertung :=
   if Datum.lt stichtag inkrafttreten then none
   else some (if !inEinrichtung || entbunden || meldung then .nein else hoeherwertig.nicht)

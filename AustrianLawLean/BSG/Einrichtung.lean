@@ -58,6 +58,9 @@ Einrichtungen gilt seit 1. August 2019 (§ 29 Abs 8); die Fassung davor seit 31.
 
 ## Nicht modelliert
 
+* § 11a Abs 1 Satz 2 (Nachweis auf Verlangen), Abs 2 Satz 2 und 3 (Vergewisserung und Verantwortung des Auftraggebers), Abs 4
+  (Verantwortlichkeit bleibt) und der zweite Halbsatz des Abs 5: Dass der Auftragnehmer einer Inspektion unterliegt, folgt aus dem
+  Gesetz und ist kein Mangel des Vertrags.
 * § 6 Abs 2 bis 4 (Ausstattung, Fortbildung, Notfallausrüstung) und § 10 Abs 2 (Inhalt der Qualitätssicherung): Sachanforderungen
   ohne Zahl oder Frist.
 * § 7 Abs 1 (Bestellung des Leiters), Abs 4 (Verantwortung), Abs 5 (Erreichbarkeit).

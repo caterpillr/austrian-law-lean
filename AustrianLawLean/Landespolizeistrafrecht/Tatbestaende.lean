@@ -84,7 +84,9 @@ def verlangenFristende (sichergestellt : Datum) : Option Datum :=
 /-- § 1 Abs 5 WLSG, § 2 Abs 7 StLSG: verfallen, wenn das Verlangen nicht fristgerecht kam **oder** der innerhalb der Frist
 nachweislich dazu Aufgeforderte die Sachen nicht abholt. `verlangt` ist der Tag des Verlangens (`none`: keines), `stichtag` der Tag,
 an dem gefragt wird. **Lesart:** Für das Abholen nennt das Gesetz keinen eigenen Endtag; vor Ablauf der sechs Monate ist nichts
-verfallen, danach gelten die Sachen eines Aufgeforderten, der sie nicht abgeholt hat, als verfallen.
+verfallen, danach gelten die Sachen eines Aufgeforderten, der sie nicht abgeholt hat, als verfallen. **Annahme:** `abgeholt` heißt
+rechtmäßig, nämlich auf fristgerechtes Verlangen, ausgefolgt und abgeholt; für eine Ausfolgung nach verspätetem Verlangen gilt die
+Funktion nicht.
 
 @key 20000160/p1/abs5
 @key 20000211/p2/abs7 -/

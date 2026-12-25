@@ -44,7 +44,7 @@ Tanzschule --gericht Vwgh` (9 Treffer, andere Gesetze). Keine Entscheidung zu de
 ## Befunde
 
 * **Standortwechsel ohne neue Anzeige (`standort_nur_mitteilung`):** Für einen neuen Standort oder neue Räume genügt eine Mitteilung; unterbleibt sie,
-  ist das eine Verwaltungsübertretung (§ 13 Abs 1 Z 2).
+  ist das eine Verwaltungsübertretung (§ 13 Abs 1 Z 2, `stellvertretung_faelle`).
 * **Witwen und Nachkommen (`ooe_fortsetzung_grenze`):** Das Übergangsrecht endet für die Witwe mit der Wiederverheiratung, für Nachkommen mit dem
   18. Geburtstag; ohne gleichzeitig bestellte Stellvertretung oder verspätete Anzeige besteht es nicht.
 * **Höchststrafe (`ooe_strafrahmen_werte`):** 220 Euro oder zwei Wochen Freiheitsstrafe; ein Jahr Untersagung nur im Wiederholungsfall.
@@ -237,7 +237,8 @@ theorem ooe_fortsetzung_grenze :
     fortsetzungErlaubt ⟨2028, 1, 1⟩ (.witwe false false) .ja false = some .nein ∧
     anzeigeRechtzeitig ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = some .ja ∧
     anzeigeRechtzeitig ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ = some .offen ∧
-    anzeigeRechtzeitig ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 5, 4⟩ = some .nein := by decide +kernel
+    anzeigeRechtzeitig ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 5, 4⟩ = some .nein ∧
+    fortsetzungErlaubt ⟨2028, 1, 1⟩ (.witwe false false) .nein true = some .nein := by decide +kernel
 
 /-! ## Veranstaltungen (§ 11 Abs 1) und Strafen (§ 13) -/
 

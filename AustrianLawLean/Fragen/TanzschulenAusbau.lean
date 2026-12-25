@@ -26,7 +26,7 @@ theorem frage_wien_insolvenz :
     absehenZulaessig .z2 true .ja = .ja := by decide
 
 open WrTanzG.Betrieb in
-/-- **Frage:** Ich habe meine Wiener Tanzschule seit dem 10. März 2026 nicht mehr betrieben. Muss mir die Befugnis am 11. März 2029 entzogen werden?
+/-- **Frage:** Ich habe in meiner Wiener Tanzschule zuletzt am 10. März 2026 Tanzunterricht erteilt. Muss mir die Befugnis am 11. März 2029 entzogen werden?
 **Antwort:** Ja. Nach § 12 Abs 2 Z 6 ist sie zu entziehen, wenn sie während der letzten drei Jahre nicht ausgeübt wurde; am Jahrestag selbst,
 dem 10. März 2029, ist das noch offen. -/
 theorem frage_wien_nichtausuebung :
@@ -41,11 +41,11 @@ theorem frage_stmk_insolvenz_eroeffnet :
     insolvenzGrund ⟨2027, 1, 1⟩ .eroeffnet false = some false ∧ insolvenzGrund ⟨2027, 1, 1⟩ .mangelsVermoegen false = some true := by decide
 
 open StmkTanzG.Betrieb in
-/-- **Frage:** Meine Tanzschule wurde in eine GmbH eingebracht und im Firmenbuch am 1. Juni 2027 eingetragen. Ich habe das der Behörde nicht
+/-- **Frage:** Meine steirische Tanzschule wurde in eine GmbH eingebracht und im Firmenbuch am 1. Juni 2027 eingetragen. Ich habe das der Behörde nicht
 angezeigt. Besteht die Berechtigung der GmbH am 2. Dezember 2027 noch?
 **Antwort:** Nein (vorausgesetzt, die GmbH erfüllte die Voraussetzungen, etwa mit bestellter Geschäftsführung, sodass die Berechtigung mit der
 Eintragung entstanden ist). Sie endet nach Ablauf von sechs Monaten ab der Eintragung, wenn der Rechtsübergang nicht innerhalb dieser Frist angezeigt wurde
-(§ 14 Abs 1). Am 1. Dezember ist sie noch nicht wegen der fehlenden Anzeige beendet. -/
+(§ 14 Abs 1 Steiermärkisches Tanzschulgesetz 2014). Am 1. Dezember ist sie noch nicht wegen der fehlenden Anzeige beendet. -/
 theorem frage_stmk_umgruendung :
     berechtigungEndet ⟨2028, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 12, 2⟩ none = some .ja ∧
     berechtigungEndet ⟨2028, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 12, 1⟩ none = some .nein := by decide +kernel
@@ -54,11 +54,13 @@ open OoeTanzG.Betrieb in
 /-- **Frage:** Ich ziehe mit meiner Tanzschule innerhalb Oberösterreichs um. Muss ich neu anzeigen?
 **Antwort:** Nein, eine Mitteilung über den neuen Standort an die Landesregierung genügt (§ 6 Abs 3 Oö. Tanzschulgesetz 2010). Unterbleibt sie, ist
 das eine Verwaltungsübertretung (§ 13 Abs 1 Z 2). -/
-theorem frage_ooe_umzug : raumaenderung ⟨2027, 1, 1⟩ true true = some .mitteilung := by decide
+theorem frage_ooe_umzug :
+    raumaenderung ⟨2027, 1, 1⟩ true true = some .mitteilung ∧ mitteilungUnterlassen ⟨2027, 1, 1⟩ .mitteilung false = some true := by decide
 
 open OoeTanzG.Betrieb in
 /-- **Frage:** Mein Mann ist gestorben, er hatte die Berechtigung für eine Tanzschule in Oberösterreich. Darf ich sie weiterführen?
-**Antwort:** Ja, solange Sie nicht wieder heiraten und die Ehe nicht aus Ihrem Verschulden geschieden war, wenn die Anzeige rechtzeitig erstattet
+**Antwort:** Ja, sofern Sie nicht nach § 4 wegen einer Verurteilung von der Erteilung von Tanzunterricht ausgeschlossen sind (hier nicht
+geprüft), solange Sie nicht wieder heiraten und die Ehe nicht aus Ihrem Verschulden geschieden war, wenn die Anzeige rechtzeitig erstattet
 und gleichzeitig eine Stellvertretung bestellt wird (§ 10 Abs 1). Wollen auch erbberechtigte minderjährige Kinder weiterführen, steht ihnen und
 Ihnen das Recht gemeinschaftlich zu, soweit Ihr Mann nichts anderes rechtsgültig verfügt hat (§ 10 Abs 2; nicht gerechnet). Das Modell nimmt an, dass die zwei Monate ab dem Tod laufen; der Text sagt das
 nicht. -/

@@ -84,8 +84,8 @@ def eigentumsUebergang (tag : Datum) (s : Stand) (wertgegenstand : Bool) : Optio
     | .verladen => .verband
     | .anAnlageUebergeben => .anlagenbetreiber)
 
-/-- § 12 Abs 4: Haftet der bisherige Eigentümer nach dem Übergang nach diesem Gesetz für Schäden aus dem eingebrachten Abfall? (Lesart: Abs 4 regelt die
-    Haftung abschließend; andere Anspruchsgrundlagen sind nicht gerechnet.) -/
+/-- § 12 Abs 4: Haftet der bisherige Eigentümer nach dem Übergang nach diesem Gesetz für Schäden aus dem eingebrachten Abfall? `false` heißt nur: keine Haftung
+    nach § 12 Abs 4; andere Anspruchsgrundlagen sind nicht gerechnet. -/
 def vorbesitzerHaftet (vorsatz grobeFahrlaessigkeit : Bool) : Bool :=
   vorsatz || grobeFahrlaessigkeit
 

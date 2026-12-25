@@ -37,6 +37,9 @@ Das Kostendeckungsgebot in der Fassung mit der Grundgebühr und der variablen Ge
 **Annahmen (Lesarten):** (0) Außerhalb des Abfuhrbereichs ohne beigestellten Behälter ist die Gebührenpflicht nach § 13 Abs 2 offen.
 (1) Der Einspruch folgt der Fristenrechnung des § 108 BAO (Gemeindeabgaben). (3) `gebuehrPflicht` setzt voraus, dass die Gemeinde die Gebühr in ihrer Abfuhrordnung festgesetzt hat; § 13 Abs 1 ermächtigt sie dazu nur. (2) Ob eine vor 2024 zugestellte Zahlungsaufforderung nach dem 31. Dezember 2023 noch beeinsprucht werden konnte, ist nicht geregelt; ein solcher Einspruch innerhalb der zwei Wochen ist daher `offen`.
 
+**Lesart zum Frühjahr 2020:** § 323c Abs 1 BAO unterbrach nur Fristen im ordentlichen Rechtsmittelverfahren; der Einspruch nach § 13
+Abs 6 ist dem hier nicht zugerechnet.
+
 ## Nicht modelliert
 
 Die Schuld der Miteigentümer zur ungeteilten Hand und der Nutzungsberechtigten (§ 13 Abs 3 Satz 2 bis 4), die Trennung in Grundgebühr und variable Gebühr (§ 13 Abs 4), die Zusatzleistungen, die Bestandteile des Jahreserfordernisses (§ 13 Abs 5 Satz 2) und die Festgeltung der Gebühr bis zur Neufestsetzung (§ 13 Abs 6 letzter Satz).

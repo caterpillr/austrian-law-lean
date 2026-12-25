@@ -62,8 +62,8 @@ Abgefragt am 25. Dezember 2026: `ris.py judikatur --suchworte "Tanzschulgesetz S
 
 ## Nicht modelliert
 
-§ 1 Abs 1 und 3, § 2 (Formen), § 3 Abs 1 und 3 (Aufenthaltsrecht, ausländische Rechtsträger: beides nicht), § 6 Abs 1 bis 3 im Einzelnen (Eignung als Wertung: nur der Auftrag
-zur Mängelbehebung), § 8 (Bezeichnung), § 9 Abs 4 und 6, § 11 (Ausbildung durch Verordnung), § 13 (Titel und Abzeichen), § 15 Abs 3 und 4 im
+§ 1 Abs 1 und 3, § 2 (Formen), § 3 Abs 1 und 3 (Aufenthaltsrecht, ausländische Rechtsträger: beides nicht), § 6 Abs 1 bis 3 im Einzelnen (gerechnet ist nur die Schließung nach Abs 2,
+`schliessungAnzuordnen`), § 6 Abs 4 (Wechsel des Unterrichtsortes), § 17 Abs 1 (Endigungsgründe), § 8 (Bezeichnung), § 9 Abs 4 und 6, § 11 (Ausbildung durch Verordnung), § 13 (Titel und Abzeichen), § 15 Abs 3 und 4 im
 Einzelnen, § 17 Abs 3, §§ 18 bis 23 (Anerkennung, Verband), § 24 Abs 1 Z 1 bis 8 im Wortlaut, §§ 25 bis 28.
 
 Keine Rechtsauskunft. Siehe README.

@@ -82,24 +82,27 @@ inductive Ort where
 
 /-- § 3b Abs 3 bis 6: Ist der Hund richtig gesichert? Für die Hundewiese nimmt Abs 4 nur die Leinenpflicht des Parks aus; ob
 dort trotzdem Abs 3 (Maulkorb oder Leine) gilt, ist offen (`none`, wenn beides fehlt). `spezialzweck`: zu speziellen Zwecken gehalten und Maulkorb oder Leine
-steht der Verwendung entgegen (Abs 6). `maulkorbWirksam` (Abs 5: kein Beißen, kein Abstreifen).
+steht der Verwendung entgegen (Abs 6). `maulkorbWirksam` (Abs 5: kein Beißen, kein Abstreifen). `leineBeherrschbar`: an einer Leine, die
+jederzeitige Beherrschung gewährleistet; `leineOhneBeherrschung`: an der Leine, aber ohne diese Gewähr. Im Park genügt das nur
+zusammen mit dem Maulkorb (Abs 3 verlangt Maulkorb oder beherrschende Leine, Abs 4 die Führung an der Leine).
 
 @key 20000211/p3b/abs3
 @key 20000211/p3b/abs4
 @key 20000211/p3b/abs5
 @key 20000211/p3b/abs6 -/
-def hundGesichert (tat : Datum) (o : Ort) (maulkorbWirksam leineBeherrschbar spezialzweck : Bool) : Option Bool :=
+def hundGesichert (tat : Datum) (o : Ort) (maulkorbWirksam leineBeherrschbar spezialzweck leineOhneBeherrschung : Bool) :
+    Option Bool :=
   if Datum.lt tat giltAb2014 then none
   else if spezialzweck then some true
   else match o with
     | .nichtOeffentlich => some true
     | .hundewiese => if maulkorbWirksam || leineBeherrschbar then some true else none
     | .oeffentlich => some (maulkorbWirksam || leineBeherrschbar)
-    | .parkanlage => some leineBeherrschbar
+    | .parkanlage => some (leineBeherrschbar || (maulkorbWirksam && leineOhneBeherrschung))
 
-/-- Im Park genügt der Maulkorb allein nicht. -/
+/-- Im Park genügt der Maulkorb ohne Leine nicht. -/
 theorem park_braucht_leine (tat : Datum) (m : Bool) (h : Datum.lt tat giltAb2014 = false) :
-    hundGesichert tat .parkanlage m false false = some false := by
+    hundGesichert tat .parkanlage m false false false = some false := by
   simp [hundGesichert, h]
 
 /-- § 3b Abs 1 und 2: Dritte weder gefährdet noch unzumutbar belästigt; bei Hunden keine Verunreinigung stark frequentierter
@@ -152,11 +155,13 @@ example : versicherungGenuegt ⟨2026, 1, 2⟩ 725000 = some true ∧ versicheru
     nachweisPflicht ⟨2026, 1, 2⟩ none = some true ∧ nachweisPflicht ⟨2026, 1, 2⟩ (some 60) = some false ∧
     nachweisPflicht ⟨2026, 1, 2⟩ (some 61) = some true ∧ nachweisPflicht ⟨2013, 12, 31⟩ none = none := by decide +kernel
 
-example : hundGesichert ⟨2026, 1, 2⟩ .oeffentlich true false false = some true ∧
-    hundGesichert ⟨2026, 1, 2⟩ .oeffentlich false false false = some false ∧
-    hundGesichert ⟨2026, 1, 2⟩ .hundewiese false false false = none ∧
-    hundGesichert ⟨2026, 1, 2⟩ .hundewiese true false false = some true ∧
-    hundGesichert ⟨2026, 1, 2⟩ .parkanlage false false true = some true ∧
+example : hundGesichert ⟨2026, 1, 2⟩ .oeffentlich true false false false = some true ∧
+    hundGesichert ⟨2026, 1, 2⟩ .oeffentlich false false false false = some false ∧
+    hundGesichert ⟨2026, 1, 2⟩ .hundewiese false false false false = none ∧
+    hundGesichert ⟨2026, 1, 2⟩ .hundewiese true false false false = some true ∧
+    hundGesichert ⟨2026, 1, 2⟩ .parkanlage false false true false = some true ∧
+    hundGesichert ⟨2026, 1, 2⟩ .parkanlage true false false true = some true ∧
+    hundGesichert ⟨2026, 1, 2⟩ .parkanlage false false false true = some false ∧
     beaufsichtigungVerletzt ⟨2026, 1, 2⟩ .nein .nein true true = some .ja ∧
     beaufsichtigungVerletzt ⟨2026, 1, 2⟩ .nein .offen false true = some .offen := by decide +kernel
 

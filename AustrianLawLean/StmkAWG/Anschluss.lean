@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Steiermärkisches Abfallwirtschaftsgesetz 2004: Anschlusspflicht, Entbindung und Missstandsverordnung (§§ 6 und 8)
@@ -34,11 +35,15 @@ Abgefragt am 25. Dezember 2026: Norm ‚AWG Stmk 2004 §8‘ beim VwGH 6, beim L
 * **Fehlt im Folgemonat der gleich bezifferte Tag, endet die Antragsfrist an seinem letzten Tag und verschiebt sich dann auf den nächsten Werktag (`antrag_ende_februar`).**
 * **Ob die Verordnung nach § 6 Abs 4 am Jahrestag noch gilt, ist offen (`missstand_ende`):** „mit Ablauf eines Jahres vom Tag ihres Inkrafttretens an gerechnet“.
 
+**Frühjahr 2020:** Der Antrag nach § 8 Abs 3 leitet ein Verfahren ein; § 2 Abs 1 Z 1 COVID-19-VwBG ist in `antragRechtzeitig` als
+offener Bereich berücksichtigt.
+
 **Annahmen (Lesarten):** (1) Die Antragsfrist ist eine verfahrensrechtliche Frist nach §§ 32 und 33 AVG (Monat endet am gleich bezifferten Tag, Verschiebung nach § 33 Abs 2 AVG). (2) Die Lage im oder außerhalb des Abfuhrbereichs steht fest (Eingabe). (3) `anschlusspflichtBesteht` setzt voraus, dass keine Entbindung nach § 6 Abs 3 ausgesprochen ist.
 
 ## Nicht modelliert
 
-Die Aufgabenzuordnung (§ 6 Abs 1 und 2), der Inhalt der Missstandsverordnung (§ 6 Abs 4), der Bescheid über Behälter und Abfuhrintervalle (§ 8 Abs 3), der Antrag auf Anpassung nach § 9 Abs 3 und die Sammelstellen außerhalb des Abfuhrbereiches (§ 8 Abs 2).
+Die Aufgabenzuordnung (§ 6 Abs 1 und 2), der Inhalt der Missstandsverordnung (§ 6 Abs 4), der Bescheid über Behälter und Abfuhrintervalle (§ 8 Abs 3), der Antrag auf Anpassung nach § 9 Abs 3 und die Sammelstellen außerhalb des Abfuhrbereiches (§ 8 Abs 2) und die Weitergeltung der Müllabfuhrordnungen nach dem früheren Gesetz bis zur
+Abfuhrordnung (§ 24 Abs 1): In dieser Übergangszeit kann eine Pflicht bestehen, wo `anschlusspflichtBesteht` `false` gibt.
 -/
 
 -- Modultabelle: §§ 6 Abs 3 und 5, 8 Abs 3 und 4 Steiermärkisches AWG 2004 | `anschlusspflichtBesteht`, `antragEnde`, `entbindung`, `missstandLetzterTag`
@@ -79,14 +84,22 @@ def anschlusspflichtBesteht (tag : Datum) (l : Liegenschaft) : Option Bool :=
       | none => false)
 
 /-- § 8 Abs 3 letzter Satz: Ende der Frist für den Antrag auf Bescheid: ein Monat ab Zustellung der Verständigung (§ 32 Abs 2 AVG), verschoben
-    nach § 33 Abs 2 AVG. `none` vor dem 1. November 2004. -/
+    nach § 33 Abs 2 AVG. `none` vor dem 1. November 2004. Ohne die Ausnahme vom Frühjahr 2020; maßgeblich ist dort `antragRechtzeitig`. -/
 def antragEnde (k : Fristkalender) (zustellung : Datum) : Option Ende :=
   if fassungGilt zustellung then some (Regel.avg33.ende k (zustellung.plusMonate 1).toTag) else none
 
 /-- Ob der Antrag, aufgegeben am `tag` (§ 33 Abs 3 AVG: Übergabe an den Zustelldienst), fristgerecht ist. Ein Antrag vor der Zustellung der
-    Verständigung ist offen (der Text rechnet „ab Zustellung“). -/
+    Verständigung ist offen (der Text rechnet „ab Zustellung“). Berührt die Frist die Zeit vom 22. März bis 30. April 2020, die nach
+    § 2 Abs 1 Z 1 COVID-19-VwBG (BGBl. I Nr. 16/2020) nicht eingerechnet wird, ist eine sonst verspätete Aufgabe bis zum um diese 40 Tage
+    verlängerten Ende offen. -/
 def antragRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wertung :=
-  (antragEnde k zustellung).map fun e => if Datum.lt tag zustellung then .offen else e.rechtzeitig tag.toTag
+  (antragEnde k zustellung).map fun e =>
+    let rechnerisch := zustellung.plusMonate 1
+    let grenze := Regel.avg33.ende k (rechnerisch.toTag + 40)
+    if Datum.lt tag zustellung then .offen
+    else if e.rechtzeitig tag.toTag = .nein ∧ Grundlagen.GrundverkehrFrist.beruehrt2020 zustellung rechnerisch = true ∧
+        grenze.rechtzeitig tag.toTag ≠ .nein then .offen
+    else e.rechtzeitig tag.toTag
 
 /-- Das Ergebnis eines Antrags auf Entbindung von der Andienungspflicht (§ 6 Abs 3). -/
 inductive Entbindung where
@@ -148,6 +161,14 @@ theorem antrag_ende_wochentag :
     antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 7, 10⟩ = some .ja ∧
       antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 7, 11⟩ = some .nein ∧
       antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 6, 9⟩ = some .offen := by
+  decide +kernel
+
+/-- Zustellung am 10. März 2020: Die Frist berührt das Frühjahr 2020, der 4. Mai ist darum offen; nach dem verlängerten Ende ist die
+Aufgabe verspätet. Zustellung am 21. Februar 2020 (Ende vor dem 22. März) ist nicht berührt. -/
+theorem antrag_2020 :
+    antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2020, 3, 10⟩ ⟨2020, 5, 4⟩ = some .offen ∧
+      antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2020, 3, 10⟩ ⟨2020, 6, 2⟩ = some .nein ∧
+      antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2020, 2, 21⟩ ⟨2020, 3, 24⟩ = some .nein := by
   decide +kernel
 
 theorem entbindung_beispiele :

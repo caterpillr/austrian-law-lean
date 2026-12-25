@@ -42,19 +42,19 @@ der gelesenen Fassung `none`.
 * Die jährliche Wiederholung der Aufklärung lässt offen, ob zwölf Monate oder das Kalenderjahr gemeint sind; bis zum Jahrestag ist sie
   jedenfalls gewahrt, nach dem Ende des Folgejahres jedenfalls verletzt (`aufklaerung_grenze`).
 * Die Pflegeperson darf in der mobilen Einrichtung nur über die Zulassung zur Vollblutspende entscheiden, nicht über andere Spenden
-  (`eignung_durch_pflege_gdw`).
+  (`eignung_grenze`).
 
 ## Nicht modelliert
 
 * § 8 Abs 3 und 7 (Hinweise), Abs 5 und 6 (Privatsphäre, Datenweitergabe im Betrieb).
 * § 8 Abs 4 (Gewinnverbot): `BSG/Spende.lean`.
 * Die Kriterien der gesundheitlichen Eignung (§ 9 Abs 1, § 21 Z 1: Verordnung).
-* § 12 Abs 3 Satz 2 (Bekanntgabe geänderter Namen und Wohnsitze) und Abs 4 Satz 3 (Hinweis auf dem Ersatzausweis).
+* § 12 Abs 3 Satz 1 (nur ein Ausweis je Spendenart) und Satz 2 (Bekanntgabe geänderter Namen und Wohnsitze) und Abs 4 Satz 3 (Hinweis auf dem Ersatzausweis).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 9, 12 BSG 1999: Zustimmung, jährliche Aufklärung, Eignungsbeurteilung, Spenderausweis | `aufklaerung_grenze`, `eignung_durch_pflege_gdw`
+-- Modultabelle: §§ 8, 9, 12 BSG 1999: Zustimmung, jährliche Aufklärung, Eignungsbeurteilung, Spenderausweis | `aufklaerung_grenze`, `eignung_grenze`
 
 namespace AustrianLawLean.BSG.Spender
 
@@ -65,8 +65,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def anwendbar (stichtag : Datum) : Bool := Datum.lt BSG.Einrichtung.anwendbarNach stichtag
 
 /-- § 8 Abs 1: Entnahme nur mit vorheriger schriftlicher Zustimmung, freiwillig und ohne Zwang. `schriftlichVorher` ist die Tatsache,
-`freiwillig` die Wertung. `none` vor dem 11. März 1999. -/
-def entnahmeZulaessig (stichtag : Datum) (schriftlichVorher : Bool) (freiwillig : Wertung) : Option Wertung :=
+`freiwillig` die Wertung. Geprüft wird nur die Zustimmung, nicht die übrigen Voraussetzungen der Entnahme (Aufklärung, Eignung).
+`none` vor dem 11. März 1999. -/
+def zustimmungGedeckt (stichtag : Datum) (schriftlichVorher : Bool) (freiwillig : Wertung) : Option Wertung :=
   if anwendbar stichtag then some (if schriftlichVorher then freiwillig else .nein) else none
 
 /-- Was ein Spender vor der Spende erfahren hat (§ 8 Abs 2). -/
@@ -183,9 +184,9 @@ def folge (a : Anlass) (liegtVor : Bool) : Folge :=
 
 /-- Ohne vorherige schriftliche Zustimmung ist die Entnahme nie zulässig, mit ihr entscheidet die Freiwilligkeit. -/
 theorem zustimmung_faelle :
-    entnahmeZulaessig ⟨2026, 1, 1⟩ false .ja = some .nein ∧ entnahmeZulaessig ⟨2026, 1, 1⟩ true .ja = some .ja ∧
-    entnahmeZulaessig ⟨2026, 1, 1⟩ true .nein = some .nein ∧ entnahmeZulaessig ⟨2026, 1, 1⟩ true .offen = some .offen ∧
-    entnahmeZulaessig ⟨1999, 3, 10⟩ true .ja = none := by decide
+    zustimmungGedeckt ⟨2026, 1, 1⟩ false .ja = some .nein ∧ zustimmungGedeckt ⟨2026, 1, 1⟩ true .ja = some .ja ∧
+    zustimmungGedeckt ⟨2026, 1, 1⟩ true .nein = some .nein ∧ zustimmungGedeckt ⟨2026, 1, 1⟩ true .offen = some .offen ∧
+    zustimmungGedeckt ⟨1999, 3, 10⟩ true .ja = none := by decide
 
 /-- Der Zweck gehört seit dem 6. Juli 2005 zur Aufklärung, am Tag davor nicht. -/
 theorem zweck_grenze :
@@ -201,7 +202,7 @@ theorem aufklaerung_grenze :
   decide
 
 /-- Ohne Arzt und ab August 2019 entscheidet bei bloßer Zulassung zur Vollblutspende genau die mobile Ausnahme. -/
-theorem eignung_durch_pflege_gdw (b : Beurteilung) (s : Datum) (hs : anwendbar s = true)
+theorem eignung_durch_pflege (b : Beurteilung) (s : Datum) (hs : anwendbar s = true)
     (h : b.durchArzt = false) (h2 : Datum.lt s BSG.Einrichtung.mobilAusnahmeAb = false) :
     beurteilungZulaessig s b = some (pflegeDarf b) := by
   simp [beurteilungZulaessig, hs, h, h2]

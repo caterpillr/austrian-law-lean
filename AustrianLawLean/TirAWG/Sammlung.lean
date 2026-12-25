@@ -95,9 +95,10 @@ def eigentumGeht (stichtag : Datum) (l : Lage) (wertgegenstand : Bool) : Option 
 
 /-- § 20 Abs 2 lit b: Die Nichtbeachtung von § 11 Abs 2 oder 3 ist eine Übertretung mit dem Rahmen bis 3 600 Euro (`Strafen.Absatz.abs2`). § 11 Abs 5
     nennt lit b nicht: In der ausgenommenen Gemeinde gibt diese Funktion `none` (ob eine andere Strafdrohung greift, ist nicht geprüft). `none` auch,
-    wenn der Besitzer richtig handelt oder es offen ist, bzw. wenn die Fassung des § 20 nicht gilt. -/
+    wenn der Besitzer richtig handelt oder es offen ist, bzw. wenn die Fassung des § 20 nicht gilt, und für Taten vor dem 22. April 2023
+    (§ 11 ist erst ab diesem Tag gerechnet). -/
 def strafrahmenBesitzer (tatTag : Datum) (ausnahme : Ausnahme) (richtig : Wertung) : Option Strafen.Ergebnis :=
-  if ausnahme ≠ .gemeinde ∧ richtig = .nein then Strafen.hoechstbetragAm tatTag .abs2 false else none
+  if fassungGilt tatTag = true ∧ ausnahme ≠ .gemeinde ∧ richtig = .nein then Strafen.hoechstbetragAm tatTag .abs2 false else none
 
 /-! ## Sätze -/
 
@@ -148,7 +149,8 @@ theorem besitzer_strafe :
     strafrahmenBesitzer ⟨2026, 1, 1⟩ .keine .nein = some (.hoechstens 3600) ∧
       strafrahmenBesitzer ⟨2026, 1, 1⟩ .grundstueck .nein = some (.hoechstens 3600) ∧
       strafrahmenBesitzer ⟨2026, 1, 1⟩ .gemeinde .nein = none ∧ strafrahmenBesitzer ⟨2026, 1, 1⟩ .keine .ja = none ∧
-      strafrahmenBesitzer ⟨2026, 1, 1⟩ .keine .offen = none ∧ strafrahmenBesitzer ⟨2019, 1, 1⟩ .keine .nein = none := by
+      strafrahmenBesitzer ⟨2026, 1, 1⟩ .keine .offen = none ∧ strafrahmenBesitzer ⟨2019, 1, 1⟩ .keine .nein = none ∧
+      strafrahmenBesitzer ⟨2023, 4, 21⟩ .keine .nein = none ∧ strafrahmenBesitzer ⟨2023, 4, 22⟩ .keine .nein = some (.hoechstens 3600) := by
   decide
 
 end AustrianLawLean.TirAWG.Sammlung

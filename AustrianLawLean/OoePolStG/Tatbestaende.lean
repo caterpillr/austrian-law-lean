@@ -53,6 +53,8 @@ der beiden Absätze.
 
 ## Nicht modelliert
 
+* § 22 Abs 1 VStG: Ist die Tat auch gerichtlich strafbar (etwa §§ 83, 107, 111, 115 StGB), ist sie nur dann eine
+  Verwaltungsübertretung, wenn eine Verwaltungsvorschrift das bestimmt; die Funktionen nehmen an, dass das nicht der Fall ist.
 * § 1a Abs 4 (Verordnung der Gemeinde): nur, ob entgegen einer solchen Verordnung gebettelt wird (Eingabe); ihre
   Voraussetzungen nicht. § 1b (Aufsichtsorgane), § 4 (Lärmschutzverordnungen der Gemeinden).
 * § 2 Abs 1 (Anweisung): wie bei `WLSG.Tatbestaende.anweisungZulaessig`, aber ohne die erweiterte Fiktion; nicht eigens gerechnet.
@@ -85,7 +87,7 @@ def anstandsverletzung (tat : Datum) (oeffentlich : Bool) (groberVerstoss : Wert
 
 /-- Sachverhalt nach § 1a Abs 1 bis 4. -/
 structure Bettelei where
-  /-- Die Person bettelt selbst um Geld oder geldwerte Sachen. -/
+  /-- Die Person bettelt selbst um Geld oder geldwerte Sachen oder zieht zu diesem Zweck umher. -/
   betteltSelbst : Bool
   /-- An einem öffentlichen Ort, oder durch Umherziehen von Ort zu Ort oder Haus zu Haus. -/
   oeffentlichOderUmherziehend : Bool

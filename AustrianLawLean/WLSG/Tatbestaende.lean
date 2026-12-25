@@ -43,6 +43,9 @@ Alle Funktionen mit Tattag liefern `none` vor dem 1. Jänner 2014 (ältere Fassu
   kommt auf die Begleitumstände an. VwGH 27. 2. 2003, 2002/09/0146 (ECLI:AT:VWGH:2003:2002090146.X01): Beschimpfungen
   gegenüber Sicherheitswachebeamten erfüllten den Tatbestand. Beides ist die Wertung `verletzt`.
 
+* VwGH 1. 7. 2010, 2008/09/0149 (ECLI:AT:VWGH:2010:2008090149.X04), zu § 1 Abs 1 Z 2: Für den Lärm einer Anlage können speziellere
+  Regeln vorgehen; dann ist er nicht nach diesem Gesetz zu ahnden. `laermerregung` nimmt an, dass keine vorgeht.
+
 ## Befunde
 
 * `stille_bettelei_keine`: Wer ohne Aufdringlichkeit, Aggression, Gewerbsmäßigkeit und Gruppe bettelt und kein Kind unter 14
@@ -126,7 +129,8 @@ def unmuendig (tat : Datum) (geboren : Option Datum) : Bool :=
   | none => false
   | some g => !Datum.vollendetAmAnfang g tat 14
 
-/-- § 2 Abs 1: lit a (qualifizierte Bettelei) oder lit b (unmündige Person). Beide gelten nur am öffentlichen Ort. Lit b:
+/-- § 2 Abs 1: lit a (qualifizierte Bettelei) oder lit b (unmündige Person). Der Vorbehalt des § 2 Abs 3 (Subsidiarität) ist hier
+nicht gerechnet (`WLSG.Strafen`). Beide gelten nur am öffentlichen Ort. Lit b:
 veranlasst wird, oder mitgeführt wird „bei der Bettelei“; das Mitführen setzt also voraus, dass um Geld gebettelt wird (`umGeld`).
 
 @key 20000160/p2/abs1 -/

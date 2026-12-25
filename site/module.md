@@ -788,7 +788,7 @@
 | [`BSG/Dokumentation.lean`](AustrianLawLean/BSG/Dokumentation.lean) | §§ 11, 13 BSG 1999: Inhalt und Aufbewahrung der Spenderdokumentation, Meldung, Verschwiegenheit | `aufbewahrung_grenze`, `alt_offen` |
 | [`BSG/Einrichtung.lean`](AustrianLawLean/BSG/Einrichtung.lean) | §§ 6, 7, 14 BSG 1999: Bewilligung, ärztliche Leitung und ärztliche Anwesenheit, Bescheidfrist | `ohne_arzt_gdw`, `bescheid_feiertag` |
 | [`BSG/Spende.lean`](AustrianLawLean/BSG/Spende.lean) | § 8 Abs 4 BSG 1999: Gewinnverbot und unentgeltliche Vollblutspende zur direkten Transfusion | `unbezahlt_verletzt_gdw` |
-| [`BSG/Spender.lean`](AustrianLawLean/BSG/Spender.lean) | §§ 8, 9, 12 BSG 1999: Zustimmung, jährliche Aufklärung, Eignungsbeurteilung, Spenderausweis | `aufklaerung_grenze`, `eignung_durch_pflege_gdw` |
+| [`BSG/Spender.lean`](AustrianLawLean/BSG/Spender.lean) | §§ 8, 9, 12 BSG 1999: Zustimmung, jährliche Aufklärung, Eignungsbeurteilung, Spenderausweis | `aufklaerung_grenze`, `eignung_grenze` |
 | [`BSG/Strafen.lean`](AustrianLawLean/BSG/Strafen.lean) | §§ 20, 22, 29 BSG 1999: Strafrahmen, Entziehung der Betriebsbewilligung, Anwendungsbeginn | `bsg_weitere_strafe_hebt_z4_nicht_auf`, `entzug_lesarten_offen` |
 | [`BSpG/Begriffe.lean`](AustrianLawLean/BSpG/Begriffe.lean) | § 1 BSpG, OGH RS0119033 | `erfasst_nein_bei_fehlendem_bezug`, `erfasst_monoton`, `glaeubiger_unabhaengig` |
 | [`BSpG/Geschaeft.lean`](AustrianLawLean/BSpG/Geschaeft.lean) | §§ 2, 6, 8 Abs 3 und 9 BSpG | `fuenffach_grenze`, `anlage_bis_1997`, `fremdwaehrung_ohne_masse_nein` |
@@ -4310,7 +4310,7 @@
 | [`WrProstG/Verfahren.lean`](AustrianLawLean/WrProstG/Verfahren.lean) | §§ 14, 17 Abs 7, 8 und 9a Wiener Prostitutionsgesetz 2011 | `jugendliche_grenze`, `schliessung_monat_grenze` |
 | [`WrSG/Pflichten.lean`](AustrianLawLean/WrSG/Pflichten.lean) | §§ 4 bis 8 Wr. Sammlungsgesetz (Ausnahmen, Unterlagen, Zurückweisung, Strafen) | `wr_ausnahme_befreit`, `wr_ein_beteiligter_kein_plan` |
 | [`WrSG/Sammlung.lean`](AustrianLawLean/WrSG/Sammlung.lean) | §§ 1, 2, 6, 7, 8 WrSG | `wr_abrechnung_vor_bewilligung_rechtswidrig`, `wr_bewilligung_offen_bei_wertung`, `wr_rechnung_drei_monate` |
-| [`WrTanzG/Betrieb.lean`](AustrianLawLean/WrTanzG/Betrieb.lean) | §§ 3, 4, 5, 10, 11, 12, 13, 14, 23, 29, 31 Wiener Tanzschulgesetz 1996 | `wr_tanz_insolvenz_grenze`, `gf_hilft_nicht_bei_unzuverlaessigkeit`, `nichtausuebung_grenze`, `strafrahmen` |
+| [`WrTanzG/Betrieb.lean`](AustrianLawLean/WrTanzG/Betrieb.lean) | §§ 3, 4, 5, 10, 11, 12, 13, 14, 23, 29, 31 Wiener Tanzschulgesetz 1996 | `wr_tanz_insolvenz_grenze`, `gf_hilft_nicht_bei_unzuverlaessigkeit`, `nichtausuebung_grenze`, `wr_strafrahmen_werte` |
 | [`WrTanzG/Bewilligung.lean`](AustrianLawLean/WrTanzG/Bewilligung.lean) | §§ 2, 4, 13, 29 Wiener Tanzschulgesetz 1996 | `wr_ausschluss_grenze`, `wr_unter_grenze_nie_ausschluss`, `wr_befugnis_grenze`, `wr_fortfuehrung_grenze` |
 | [`WrTHG/Hundefuehrschein.lean`](AustrianLawLean/WrTHG/Hundefuehrschein.lean) | § 5a Wiener Tierhaltegesetz | `pflicht_nur_ab_sechs_monaten`, `wiederholung_fenster`, `halter_drei_versuche_verwahrer_zwei`, `maulkorb_junger_hund`, `maulkorbverstoss_folgen`, `alkohol_blut_und_atem_gleichwertig` |
 | [`WrTHG/HundefuehrscheinFristen.lean`](AustrianLawLean/WrTHG/HundefuehrscheinFristen.lean) | § 5a Abs 4, 8, 8a, 12 Wiener Tierhaltegesetz im Kalender, Verwaltungsgericht Wien VGW-001/042/9497/2025 | `frist_nie_frueher_als_ab_aufnahme`, `welpe_lesarten`, `fenster_laenge`, `zweiter_verstoss_tage` |

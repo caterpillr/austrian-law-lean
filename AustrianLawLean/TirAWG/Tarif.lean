@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.TirAWG.Strafen
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Tiroler Abfallwirtschaftsgesetz: Tarife der öffentlichen Behandlungsanlagen (§ 17)
@@ -71,19 +72,25 @@ def berichtFaellig (stichtag : Datum) (befristungMonate jahre : Nat) : Option We
   if !Datum.le ⟨2021, 12, 1⟩ stichtag then none
   else some (if jahre = 3 || jahre = 6 || jahre = 8 then (if 12 * jahre ≤ befristungMonate then .ja else .offen) else .nein)
 
-/-- § 17 Abs 6: Ende der Frist von acht Wochen nach der Aufforderung (§§ 32, 33 AVG); `stichtag`: Tag der Aufforderung. `none` vor 2009. -/
+/-- § 17 Abs 6: Ende der Frist von acht Wochen nach der Aufforderung (§§ 32, 33 AVG); `stichtag`: Tag der Aufforderung. `none` vor 2009. Ohne die Unterbrechung vom Frühjahr 2020; maßgeblich ist dort `amtswegigeFestsetzung`. -/
 def aufforderungEnde (k : Fristkalender) (stichtag : Datum) : Option Ende :=
   if Datum.le ⟨2009, 1, 1⟩ stichtag then some (Regel.avg33.ende k (stichtag.toTag + 56)) else none
 
 /-- § 17 Abs 6: Muss die Behörde den Tarif von Amts wegen festsetzen? Wenn am `tag` die Frist ungenützt verstrichen ist; `antrag`: Tag, an dem der
     Antrag samt Unterlagen eingebracht wurde. Ein erst nach Fristende eingebrachter Antrag ändert nichts (die Frist ist ungenützt verstrichen).
-    `none` vor 2009 und für einen Tag vor der Aufforderung. -/
+    `none` vor 2009 und für einen Tag vor der Aufforderung. Berührt die Frist die Zeit vom 22. März bis 30. April 2020 (§ 1 Abs 1
+    COVID-19-VwBG, BGBl. I Nr. 16/2020: unterbrochen, Neubeginn am 1. Mai), ist ein sonstiges `ja` offen, solange der Tag oder der Antrag
+    nicht nach den acht Wochen ab dem 1. Mai liegt. -/
 def amtswegigeFestsetzung (k : Fristkalender) (stichtag tag : Datum) (antrag : Option Datum) : Option Wertung :=
   if Datum.lt tag stichtag then none
   else (aufforderungEnde k stichtag).map fun e =>
-    (e.rechtzeitig tag.toTag).nicht.und (match antrag with
+    let w := (e.rechtzeitig tag.toTag).nicht.und (match antrag with
       | none => .ja
       | some a => (e.rechtzeitig a.toTag).nicht)
+    let grenze := Regel.avg33.ende k (Grundlagen.GrundverkehrFrist.covidNeubeginn.toTag + 56)
+    if w = .ja ∧ Grundlagen.GrundverkehrFrist.beruehrt2020 stichtag (stichtag.plusTage 56) = true ∧
+        (grenze.rechtzeitig tag.toTag ≠ .nein ∨ antrag.any (fun a => decide (grenze.rechtzeitig a.toTag ≠ .nein)) = true) then .offen
+    else w
 
 /-! ## Sätze -/
 
@@ -111,6 +118,15 @@ theorem aufforderung_ende :
       amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 4, 28⟩) = some .ja ∧
       amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ none = none ∧
       amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2008, 3, 2⟩ ⟨2008, 6, 1⟩ none = none := by
+  decide +kernel
+
+/-- Aufforderung am 10. März 2020: Am 11. Mai ist offen, ob von Amts wegen festzusetzen ist; nach den acht Wochen ab dem 1. Mai ja.
+Aufforderung am 13. Jänner 2020 (Fristende vor dem 22. März) ist nicht berührt. -/
+theorem festsetzung_2020 :
+    amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2020, 3, 10⟩ ⟨2020, 5, 11⟩ none = some .offen ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2020, 3, 10⟩ ⟨2020, 7, 1⟩ none = some .ja ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2020, 3, 10⟩ ⟨2020, 7, 1⟩ (some ⟨2020, 6, 1⟩) = some .offen ∧
+      amtswegigeFestsetzung Grundlagen.Fristende.kalender2026 ⟨2020, 1, 13⟩ ⟨2020, 3, 20⟩ none = some .ja := by
   decide +kernel
 
 end AustrianLawLean.TirAWG.Tarif

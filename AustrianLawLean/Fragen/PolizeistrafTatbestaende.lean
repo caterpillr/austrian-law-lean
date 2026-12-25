@@ -40,7 +40,8 @@ theorem frage_wien_rueckkehr :
 
 /-- **Frage:** Ich habe in Oberösterreich Musik aufgedreht. Ist das schon deshalb strafbar, weil es laut war?
 **Antwort:** Nein. Bestraft wird nur störender Lärm, der ungebührlich erregt wird; fehlt der Verstoß gegen das im Zusammenleben
-verlangte Verhalten, liegt keine Übertretung vor (§ 3 Abs 3 und 4 Oö. Polizeistrafgesetz). -/
+verlangte Verhalten, liegt keine Übertretung nach § 3 vor (§ 3 Abs 3 und 4 Oö. Polizeistrafgesetz). Lärmschutzverordnungen der
+Gemeinden (§ 4) sind damit nicht beurteilt. -/
 theorem frage_ooe_musik :
     AustrianLawLean.OoePolStG.Tatbestaende.laerm ⟨2026, 3, 1⟩ .ja .nein .ja = some .nein := by
   decide +kernel
@@ -62,9 +63,10 @@ theorem frage_ooe_hund :
 
 /-- **Frage:** Darf mein Hund in der Steiermark im Park mit Maulkorb, aber ohne Leine laufen?
 **Antwort:** Nein, in öffentlichen Parkanlagen ist er jedenfalls an der Leine zu führen (§ 3b Abs 4); ausgenommen sind
-gekennzeichnete und eingezäunte Hundewiesen und Hunde zu speziellen Zwecken (Abs 6). -/
+gekennzeichnete und eingezäunte Hundewiesen und Hunde zu speziellen Zwecken, soweit Maulkorb oder Leine ihrer Verwendung
+entgegenstehen (Abs 6). -/
 theorem frage_stmk_park :
-    AustrianLawLean.StLSG.Tierhaltung.hundGesichert ⟨2026, 3, 1⟩ .parkanlage true false false = some false := by
+    AustrianLawLean.StLSG.Tierhaltung.hundGesichert ⟨2026, 3, 1⟩ .parkanlage true false false false = some false := by
   decide +kernel
 
 /-- **Frage:** Jemand hat mich in der Steiermark am 2. Februar 2026 beschimpft, ich weiß seither, wer es war. Kann ich am
@@ -88,8 +90,8 @@ Abs 2 nur, dass das Strafverfahren fortzusetzen ist. -/
 theorem frage_stmk_jugend_nichterfuellt :
     AustrianLawLean.StLSG.Tatbestaende.jugendFolge .nichtErbracht = .fortsetzungRahmenOffen := by decide
 
-/-- **Frage:** Wird Geld, das durch verbotenes Betteln in der Steiermark erworben wurde, auf jeden Fall für verfallen erklärt?
-**Antwort:** § 4 Abs 5 ordnet den Verfall an („sind“), in Wien und Oberösterreich ist er nur möglich. Wessen Sachen verfallen
+/-- **Frage:** Muss die Behörde in der Steiermark Geld, das durch verbotenes Betteln erworben wurde, für verfallen erklären?
+**Antwort:** Ja, § 4 Abs 5 ordnet den Verfall an („sind“), in Wien und Oberösterreich ist er nur möglich. Wessen Sachen verfallen
 dürfen, richtet sich außerdem nach § 17 VStG (nicht modelliert). -/
 theorem frage_stmk_verfall :
     AustrianLawLean.Landespolizeistrafrecht.Tatbestaende.verfallStmk = .muss := by decide

@@ -75,14 +75,15 @@ modellierten Stellen gefunden; die Modelle sind aus dem Wortlaut gebildet.
 
 ## Nicht modelliert
 
-§ 12 Abs 1 (Erlöschensgründe), § 2 Abs 2 und 3 (Umfang der Befugnis, Anwesenheitspflicht), § 5 Abs 2 bis 4 (Tanzlehrprüfung, Nachsicht, Anhörungen), § 6 (Prüfungskommission),
+§ 1 (Geltungsbereich; künstlerische Tänze und die Pflege traditioneller Volkstänze sind ausgenommen), § 12 Abs 1 (Erlöschensgründe),
+§ 12 Abs 2 Z 4 und 5 als eigene Entziehungsprüfung (nur als Grund für Abs 4 und 5 geführt), § 2 Abs 2 und 3 (Umfang der Befugnis, Anwesenheitspflicht), § 5 Abs 2 bis 4 (Tanzlehrprüfung, Nachsicht, Anhörungen), § 6 (Prüfungskommission),
 § 8 (Inhalt der Anzeige), § 10 Abs 3 Satz 2 und 3 (Unterlagen, Stellungnahme) und Abs 4, § 11 (Standortverlegung; nur die Frist des Abs 3), § 14 Abs 1, 3 bis 5 und Abs 2 außer der Frist, §§ 15, 15a, §§ 16 bis 20,
 §§ 21, 22, 24 bis 26 (Anerkennung im Einzelnen, Sprachkenntnisse), §§ 27, 28, § 29 Abs 1 und 2 im Wortlaut der Tatbestände, § 30 (Daten).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 5, 10, 11, 12, 13, 14, 23, 29, 31 Wiener Tanzschulgesetz 1996 | `wr_tanz_insolvenz_grenze`, `gf_hilft_nicht_bei_unzuverlaessigkeit`, `nichtausuebung_grenze`, `strafrahmen`
+-- Modultabelle: §§ 3, 4, 5, 10, 11, 12, 13, 14, 23, 29, 31 Wiener Tanzschulgesetz 1996 | `wr_tanz_insolvenz_grenze`, `gf_hilft_nicht_bei_unzuverlaessigkeit`, `nichtausuebung_grenze`, `wr_strafrahmen_werte`
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -403,7 +404,7 @@ structure Rahmen where
   ersatzStunden : Nat
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 1 (Unterricht ohne Befugnis, unbefugte Bezeichnung, fehlende Eignungsfeststellung nach Änderungen): bis 3 500 Euro und zwei Wochen;
+/-- § 29 Abs 1 (unter anderem Unterricht ohne Befugnis, unbefugte Bezeichnung, fehlende Eignungsfeststellung nach Änderungen): bis 3 500 Euro und zwei Wochen;
 Abs 2 (Geschäftsführung, Anzeigen, Rauchverbot, Auflagen, Überprüfung): bis 2 100 Euro und acht Tage und zehn Stunden. -/
 def strafrahmen (stichtag : Datum) (abs2 : Bool) : Option Rahmen :=
   inFassung stichtag <|

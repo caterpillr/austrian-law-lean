@@ -110,7 +110,8 @@ def meldepflicht (stichtag : Datum) (ernst verdachtEinfluss : Wertung) : Option 
   if Datum.lt stichtag neueFristAb then none else some (ernst.und verdachtEinfluss)
 
 /-- § 13: ob die Verschwiegenheitspflicht gegenüber der Offenbarung besteht. `inEinrichtung` heißt tätig oder tätig gewesen,
-`entbunden` die Entbindung durch die bedrohte Person, `hoeherwertig` die Wertung des Abs 2 Z 2. `none` vor der Anwendbarkeit. -/
+`entbunden` die Entbindung durch die bedrohte Person, `hoeherwertig` die Wertung des Abs 2 Z 2. `none` vor der Anwendbarkeit. Annahme: Keine andere Vorschrift verlangt schon Verschwiegenheit (nur dann greift diese Pflicht nach dem Wortlaut); `nein`
+heißt nur, dass nach diesem Gesetz keine besteht. -/
 def verschwiegen (stichtag : Datum) (inEinrichtung entbunden : Bool) (hoeherwertig : Wertung) : Option Wertung :=
   if !Datum.lt BSG.Einrichtung.anwendbarNach stichtag then none
   else some (if !inEinrichtung || entbunden then .nein else hoeherwertig.nicht)

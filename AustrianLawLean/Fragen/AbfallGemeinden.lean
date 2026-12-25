@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.AbfallGemeinden
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- **Frage:** Ein Fest in Oberösterreich, bei dem Getränke ausgeschenkt werden und 400 Personen gleichzeitig teilnehmen können, will 2026 Pappbecher verwenden. Darf es das?
+/-- **Frage:** Eine Veranstaltung im Sinn des Oö. Veranstaltungssicherheitsgesetzes, bei der Getränke ausgeschenkt werden und 400 Personen gleichzeitig teilnehmen können, will 2026 Pappbecher verwenden. Darf es das?
     **Antwort:** Nein, sofern Mehrweg nicht aus Sicherheitsgründen verboten ist: Ab mehr als 300 Personen sind Getränke nur in Mehrweggebinden auszugeben (§ 4a Abs 1 Z 2 Oö AWG). Die Gleichstellung des Geschirrs aus Karton (Abs 2) gilt nur für Speisen. -/
 theorem frage_ooe_pappbecher :
     OoeAWG.Veranstaltung.mehrwegPflicht ⟨2026, 7, 4⟩ ⟨true, 400, false⟩ = some true ∧

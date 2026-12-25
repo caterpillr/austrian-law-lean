@@ -59,6 +59,8 @@ Tattage vor dem 1. Jänner 2014 gibt `hoechststrafe` `none`. `StLSG.Strafen.stra
 
 ## Nicht modelliert
 
+* § 22 Abs 1 VStG: Ist die Tat auch gerichtlich strafbar (etwa §§ 83, 107, 111, 115 StGB), ist sie nur dann eine
+  Verwaltungsübertretung, wenn eine Verwaltungsvorschrift das bestimmt; die Funktionen nehmen an, dass das nicht der Fall ist.
 * § 1 Abs 2 bis 4 (Alkohol- und Zeltverbote durch Gemeindeverordnung), § 2 Abs 3 bis 8 (Festnahme, gelindere Mittel, sichergestellte Sachen; die Frist: `Landespolizeistrafrecht.Tatbestaende`).
 * § 3 Abs 2: die Voraussetzungen der einzelnen Einwendungen nach den §§ 111 Abs 3, 112, 114 und 115 Abs 3 StGB (Wertung
   `einwendung`).
@@ -83,7 +85,7 @@ def giltAb2014 : Datum := ⟨2014, 1, 1⟩
 def giltAbBettelNeu : Datum := ⟨2025, 8, 13⟩
 
 /-- § 2 Abs 1 und 2: Nicht im Einklang mit der Schicklichkeit **und** grober Verstoß gegen die in der Öffentlichkeit zu beachtenden
-Pflichten. Die Ziffern 1 bis 3 sind Beispiele („insbesondere“) und ersetzen diese Prüfung nicht; erfüllt ein Beispiel, ist die
+Pflichten. Die Ziffern 1 bis 3 sind Beispiele („insbesondere“); erfüllt ein Beispiel, ist die
 Verletzung zu bejahen (*Lesart*: das Beispiel ist ein Fall des Obersatzes).
 
 @key 20000211/p2/abs1
@@ -117,14 +119,14 @@ def strafantragFrist (kenntnis : Datum) : Option Datum :=
   if Datum.le kenntnis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Datum.plusTage kenntnis 42) then none
   else seit giltAb2014 kenntnis (fristendeAvg33 (Datum.plusTage kenntnis 42))
 
-/-- Ohne rechtzeitigen Antrag keine Verfolgung (Privatanklagesache). `none` auch: Antrag nicht gestellt. -/
+/-- Ohne rechtzeitigen Antrag keine Verfolgung (Privatanklagesache). Ein nicht gestellter Antrag gibt `some false`. -/
 def verfolgbar (kenntnis : Datum) (antrag : Option Datum) : Option Bool :=
   (strafantragFrist kenntnis).map fun ende =>
     match antrag with
     | some a => Datum.le a ende
     | none => false
 
-/-- § 3a: die Merkmale einer Bettelei. -/
+/-- § 3a: die Merkmale einer Bettelei. Annahme: Sachverhalt einer selbst bettelnden Person. -/
 structure Bettelei where
   oeffentlichOderHausZuHaus : Bool
   /-- Aufdringlich (alt und neu). -/

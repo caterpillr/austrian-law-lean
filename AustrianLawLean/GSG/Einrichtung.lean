@@ -48,13 +48,15 @@ bis zur Entscheidung weiterbetrieben werden) ist nicht modelliert.
 
 * Für eine nicht gemeldete Einrichtung ohne Altbestand trägt nur der unvorhergesehene Bedarf zur eigenen späteren Verwendung, und
   erst seit dem 16. Juli 2009. Transplantate innerhalb desselben Eingriffs erfasst das GSG nicht (§ 1 Abs 3 Z 1) (`ausnahme_grenze`).
-* Ein zweiter Standort braucht eine eigene Bewilligung, auch wenn die Änderung am ersten ohne Belang wäre (`zweiter_standort`).
+* Ein zweiter Standort braucht eine eigene Bewilligung, auch wenn die Änderung am ersten ohne Belang wäre (`zweiter_standort`,
+  ausgewiesen: entfaltet die Definition).
 * Eine einmalige Einfuhr von einem nicht erfassten Lieferanten ist nur dann keine wesentliche Änderung, wenn die Bank dieselbe Art
   von Zellen von einem anderen Drittstaatslieferanten einführen darf (`einmalige_einfuhr`).
 
 ## Nicht modelliert
 
-* § 3 Abs 2 bis 8 (Ausstattung, Qualitätssystem, Personen), § 19 Abs 4 (Unterlagen), § 23 (Bewilligungsvoraussetzungen und Unterlagen).
+* § 3 Abs 2 bis 8 (Ausstattung, Qualitätssystem, Personen), § 19 Abs 2 (Angaben der Meldung), Abs 4 (Unterlagen) und Abs 5
+  (Änderungen nach der Meldung), § 23 (Bewilligungsvoraussetzungen und Unterlagen).
 * Ob eine Änderung Auswirkungen auf Qualität oder Spenderschutz haben kann (Wertung, Eingabe) und ob Abweichungen „wesentlich“ sind,
   die § 22 Abs 3 Satz 2 nicht aufzählt.
 * Das Verfahren und die Strafen (`GSG/Strafen.lean`).
@@ -78,8 +80,9 @@ def abs1aAb : Datum := { jahr := 2009, monat := 7, tag := 16 }
 /-- § 22 Abs 3 und 4 gelten seit 29. April 2017. -/
 def einfuhrRegelAb : Datum := { jahr := 2017, monat := 4, tag := 29 }
 
-/-- § 37 Abs 1: Ende der sechs Monate nach dem Inkrafttreten. -/
-def altbetriebFristEnde : Datum := { jahr := 2008, monat := 9, tag := 20 }
+/-- § 37 Abs 1: sechs Monate ab dem 20. März 2008. Der 20. September 2008 ist ein Samstag; das Ende verschiebt sich auf Montag, den
+22. September 2008 (§ 33 Abs 2 AVG, die Meldung geht an eine Behörde). -/
+def altbetriebFristEnde : Datum := { jahr := 2008, monat := 9, tag := 22 }
 
 /-- § 3 Abs 1 und 1a: ob die Meldevoraussetzung für die Gewinnung erfüllt ist. `verwendung` entscheidet, ob das GSG gilt (§ 1 Abs 3 Z 1),
 `altbetrieb` heißt, dass schon am 20. März 2008 gewonnen wurde (§ 37 Abs 1), `untersagt` ist eine Untersagung nach § 19 Abs 3,
@@ -91,7 +94,8 @@ def meldungGedeckt (stichtag : Datum) (verwendung : GSG.Spende.Verwendung) (geme
     if untersagt then .nein
     else if gemeldet then .ja
     else
-      let ausnahme : Wertung := if Datum.lt stichtag abs1aAb then .nein else unvorhergesehenAutolog
+      let ausnahme : Wertung :=
+        if Datum.lt stichtag abs1aAb || verwendung != .autologAusserhalb then .nein else unvorhergesehenAutolog
       if altbetrieb && Datum.le stichtag altbetriebFristEnde then ausnahme.oder .offen else ausnahme)
 
 /-- Die Untersagungsgründe des § 19 Abs 3 Z 1 bis 5. -/
@@ -170,8 +174,8 @@ def wesentlicheEinfuhraenderung (stichtag : Datum) : Einfuhraenderung → Option
 
 /-! ## Sätze -/
 
-/-- Ohne Meldung trägt nur die Ausnahme (seit 16. Juli 2009); Altbetriebe sind bis 20. September 2008 offen; im selben Eingriff gilt das
-GSG nicht. -/
+/-- Ohne Meldung trägt nur die Ausnahme (seit 16. Juli 2009); Sie betrifft nur die spätere autologe Verwendung, nie die allogene; Altbetriebe
+sind bis 22. September 2008 offen; im selben Eingriff gilt das GSG nicht. -/
 theorem ausnahme_grenze :
     meldungGedeckt ⟨2009, 7, 15⟩ .autologAusserhalb false false false .ja = some .nein ∧
     meldungGedeckt ⟨2009, 7, 16⟩ .autologAusserhalb false false false .ja = some .ja ∧
@@ -179,8 +183,9 @@ theorem ausnahme_grenze :
     meldungGedeckt ⟨2026, 1, 1⟩ .autologAusserhalb false false false .offen = some .offen ∧
     meldungGedeckt ⟨2026, 1, 1⟩ .allogen true false false .nein = some .ja ∧
     meldungGedeckt ⟨2026, 1, 1⟩ .allogen true false true .ja = some .nein ∧
-    meldungGedeckt ⟨2008, 9, 20⟩ .allogen false true false .nein = some .offen ∧
-    meldungGedeckt ⟨2008, 9, 21⟩ .allogen false true false .nein = some .nein ∧
+    meldungGedeckt ⟨2026, 1, 1⟩ .allogen false false false .ja = some .nein ∧
+    meldungGedeckt ⟨2008, 9, 22⟩ .allogen false true false .nein = some .offen ∧
+    meldungGedeckt ⟨2008, 9, 23⟩ .allogen false true false .nein = some .nein ∧
     meldungGedeckt ⟨2026, 1, 1⟩ .autologInEingriff false false false .nein = none ∧
     meldungGedeckt ⟨2008, 3, 19⟩ .allogen true false false .ja = none := by decide
 
