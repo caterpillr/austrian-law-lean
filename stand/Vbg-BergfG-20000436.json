@@ -31,7 +31,106 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/VbgBergfG/Befugnis.lean",
         "AustrianLawLean/VbgBergfG/Bergfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40011829",
+      "hash": "sha256:b6068ea508244f449e5a4b1b7604124f997918100c4413cf6123e14f234d3f34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LVB40039722",
+      "hash": "sha256:2068593881c7bfd6191fcbdc74a74bc40ae787af1d21b434ae822dc8b560b615",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40011831",
+      "hash": "sha256:856b7cfb1549a89ea96b228a70dd382906d1f9f67a8962b22c706a4f02e6ca9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40039723",
+      "hash": "sha256:f7223824b83c9cef1c0b387fbb30120c54edb0a3814272a8c23c13e2fd69f9b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LVB40042310",
+      "hash": "sha256:1c6363040422f341ef0a708007446645b407a84392b10b2d01d48296b3470be5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LVB40039738",
+      "hash": "sha256:dcf617a45dce2db4cbbbd2af0394774d082033b3c89055deb13193c485478eb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LVB40011865",
+      "hash": "sha256:60594d4c97629232f965227849f9b328259096dc41b4cd368ff5e93d62043605",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Befugnis.lean"
       ]
     }
   ]
