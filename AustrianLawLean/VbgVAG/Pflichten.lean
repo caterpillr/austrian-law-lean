@@ -1,0 +1,270 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Vorarlberger Veranstaltungsgesetz: Veranstalter, Anordnung und Untersagung, Widerruf, Überwachung, Strafen (§§ 2, 3, 6, 7, 10, 14)
+
+Fassung: RIS, Landesrecht konsolidiert, Gesetzesnummer 20000253; § 2 LVB40040854 (in Kraft seit 18. April 2020), § 3 LVB40003474
+(seit 17. Juli 2002), § 6 LVB40003476 (seit 1. Jänner 2014), § 7 LVB40003477 (seit 1. Jänner 2014), § 10 LVB40003480 (seit
+1. September 2007), § 14 LVB40032986 (seit 1. Jänner 2018); abgerufen am 25. Dezember 2026. CC BY 4.0.
+
+Wortlaut (RIS, Auszug):
+
+§ 2 Abs 2 Satz 1: „Der Veranstalter muss volljährig und entscheidungsfähig sein.“ Abs 4 Satz 1: „Der Veranstalter muss während der
+Veranstaltung anwesend oder durch eine volljährige und entscheidungsfähige Person vertreten sein, die zu allen Maßnahmen befugt ist,
+die zur Erfüllung der Verpflichtungen gemäß Abs. 3 notwendig sind.“
+
+§ 3 Abs 1 Satz 1: „Wenn bei der Durchführung von Veranstaltungen, die nicht bewilligungspflichtig sind, erhebliche Gefährdungen im
+Sinne des § 2 Abs. 3 lit. a bis d oder nachteilige Auswirkungen im Sinne des § 2 Abs. 3 lit. e oder f zu befürchten sind, hat die
+Gemeinde dem Veranstalter mit Bescheid die zu deren Vermeidung notwendigen Maßnahmen aufzutragen.“ Abs 2: „Wenn mit Anordnungen
+gemäß Abs. 1 nicht das Auslangen gefunden werden kann, ist die Durchführung der Veranstaltung zu untersagen. Eine Veranstaltung kann
+auch untersagt werden, wenn a) der Veranstalter nicht feststellbar ist oder seiner Auskunfts- und Nachweispflicht (§ 4) nicht
+nachkommt, b) der Veranstalter oder die ihn vertretende natürliche Person die im § 2 Abs. 2 oder im § 2 Abs. 4 genannten
+Voraussetzungen nicht erfüllen.“
+
+§ 7: „Die Bewilligung ist zu widerrufen, wenn die Voraussetzungen für ihre Erteilung weggefallen sind oder wenn sich nachträglich
+herausstellt, dass sie schon im Zeitpunkt der Erteilung der Bewilligung nicht gegeben waren. Die Bewilligung ist auch zu widerrufen,
+wenn die Bestimmungen dieses Gesetzes oder die in der Bewilligung vorgeschriebenen Auflagen wiederholt missachtet oder beharrlich
+nicht erfüllt werden.“
+
+§ 10 Abs 5 Satz 1: „Veranstaltungen, die entgegen einer Untersagung (§ 3 Abs. 2), ohne die erforderliche Bewilligung (§ 5 Abs. 1)
+oder entgegen einem Verbot nach § 9 Abs. 1 oder 5 abgehalten werden, können von den Organen der zur Überwachung zuständigen Behörde
+verhindert oder abgebrochen werden.“
+
+§ 14 Abs 4 (Verfall): „wenn sie im Eigentum des Täters oder eines Mitschuldigen stehen oder ihnen vom Verfügungsberechtigten
+überlassen worden sind, obwohl dieser hätte erkennen müssen, dass die Überlassung der Begehung einer Übertretung dieses Gesetzes
+dienen werde.“
+
+## Geltungsbeginn
+
+Jede Funktion nimmt den Tag (`stichtag`) und gibt vor dem Inkrafttreten der modellierten Fassung `none`. Die früheren Fassungen sind
+nicht gelesen. Die Übergangsbestimmungen (§ 15 Abs 1 und 5: frühere Berechtigungen bleiben) betreffen die Bewilligung und stehen in
+`VbgVAG.Bewilligung`.
+
+## Rechtsprechung
+
+Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Vorarlberger Veranstaltungsgesetz‘: 0 Treffer; LVwG, Suchworte
+‚Vorarlberg Veranstaltungsgesetz‘: 7 Treffer, keiner zu diesen Bestimmungen).
+
+## Annahmen und Lesarten
+
+1. **Anordnung und Untersagung (§ 3)** gelten nur für Veranstaltungen ohne Bewilligungspflicht. Die Untersagung nach lit a und b ist
+   eine Befugnis („kann“), keine Pflicht.
+2. **Juristische Personen (§ 2 Abs 2 Satz 2)** müssen die Erfordernisse durch eine vertretungsbefugte, mit der Durchführung betraute
+   Person erfüllen; der Aufrufer gibt deren Eigenschaften ein.
+3. **§ 14 Abs 1 lit i:** Die Kenntnis („wusste oder hätte wissen müssen“) ist eine Wertung.
+
+## Befunde
+
+* Nach § 14 Abs 1 lit g ist strafbar, wer entgegen dem Verbot „gemäß § 9 Abs. 1 oder 4“ abhält; § 10 Abs 5 nennt „§ 9 Abs. 1 oder 5“.
+  Abs 5 ist die Feststellung durch Verordnung, dass eine Veranstaltung nach Abs 4 verboten ist. Ohne Verordnung nennt § 10 Abs 5 den
+  Fall des Abs 4 nicht; das Modell führt deshalb `verbotNachVerordnung`.
+
+## Nicht modelliert
+
+* § 2 Abs 3 (Pflichtenkatalog der Sicherheit) und Abs 5, § 4, § 6 Abs 2 (Verwendung der Sicherheit), § 10 Abs 1 bis 4 und 6,
+  §§ 11 bis 13, § 14 Abs 4 nur für den Verfall nach dem Eigentum.
+* Das Maß der Geldstrafe (bis 2.000 Euro in `VbgVAG.Bewilligung`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 2, 3, 6, 7, 10, 14 Vorarlberger Veranstaltungsgesetz | `ohne_gefahr_und_mangel_keine_massnahme`, `widerruf_jeder_grund`, `untersagung_nur_befugnis`
+
+namespace AustrianLawLean.VbgVAG.Pflichten
+
+open AustrianLawLean.Grundlagen
+open Grundlagen.Wertung
+open Wertung (ja nein offen)
+
+/-- Inkrafttreten der modellierten Fassung des § 2. -/
+def fassung2 : Datum := { jahr := 2020, monat := 4, tag := 18 }
+
+/-- Inkrafttreten der modellierten Fassung des § 3. -/
+def fassung3 : Datum := { jahr := 2002, monat := 7, tag := 17 }
+
+/-- Inkrafttreten der modellierten Fassungen der §§ 6 und 7. -/
+def fassung7 : Datum := { jahr := 2014, monat := 1, tag := 1 }
+
+/-- Inkrafttreten der modellierten Fassung des § 10. -/
+def fassung10 : Datum := { jahr := 2007, monat := 9, tag := 1 }
+
+/-- Inkrafttreten der modellierten Fassung des § 14. -/
+def fassung14 : Datum := { jahr := 2018, monat := 1, tag := 1 }
+
+/-- Eine Person, die veranstaltet oder vertritt. -/
+structure Person where
+  volljaehrig : Bool
+  entscheidungsfaehig : Wertung
+  deriving Repr
+
+/-- § 2 Abs 2 Satz 1: volljährig und entscheidungsfähig. -/
+def geeignet (p : Person) : Wertung := Wertung.und (Wertung.ofBool p.volljaehrig) p.entscheidungsfaehig
+
+/-- § 2 Abs 4 Satz 1: Ist der Veranstalter während der Veranstaltung anwesend oder richtig vertreten? `befugt`: Die vertretende
+Person ist zu allen Maßnahmen befugt, die die Pflichten nach Abs 3 verlangen. -/
+def anwesenheitErfuellt (stichtag : Datum) (veranstalterAnwesend : Bool) (vertretung : Option Person) (befugt : Wertung) :
+    Option Wertung :=
+  if Datum.le fassung2 stichtag then
+    some (if veranstalterAnwesend then .ja
+      else match vertretung with
+        | none => .nein
+        | some v => Wertung.und (geeignet v) befugt)
+  else none
+
+/-- Die Antwort der Behörde nach § 3 auf eine Veranstaltung ohne Bewilligungspflicht. -/
+inductive Massnahme where
+  /-- § 3 Abs 2 Satz 1: Anordnungen genügen nicht: zu untersagen. -/
+  | mussUntersagen
+  /-- § 3 Abs 1: notwendige Maßnahmen aufzutragen. -/
+  | mussAnordnen
+  /-- § 3 Abs 2 Satz 2: Untersagung als Befugnis. -/
+  | darfUntersagen
+  /-- Die Voraussetzungen keiner Maßnahme sind erfüllt. -/
+  | keine
+  /-- Eine Wertung ist offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Tatsachen, nach denen § 3 fragt. -/
+structure Lage where
+  bewilligungspflichtig : Bool
+  /-- Erhebliche Gefährdungen oder nachteilige Auswirkungen sind zu befürchten. -/
+  befuerchtet : Wertung
+  /-- Anordnungen nach Abs 1 reichen aus. -/
+  anordnungenGenuegen : Wertung
+  /-- § 3 Abs 2 lit a: nicht feststellbar oder Auskunfts- und Nachweispflicht verletzt. -/
+  auskunftVerletzt : Bool
+  /-- § 3 Abs 2 lit b: Voraussetzungen des § 2 Abs 2 oder 4 nicht erfüllt. -/
+  voraussetzungenFehlen : Bool
+  deriving Repr
+
+/-- Was bleibt, wenn keine Gefahr die Behörde verpflichtet: die Befugnis nach § 3 Abs 2 Satz 2 oder nichts. -/
+def befugnis (l : Lage) : Massnahme :=
+  if l.auskunftVerletzt || l.voraussetzungenFehlen then .darfUntersagen else .keine
+
+/-- § 3 Abs 1 bis 2. Vorrang: Pflicht zur Untersagung, dann Pflicht zur Anordnung, dann die Befugnis. `none`: vor der Fassung oder
+bewilligungspflichtig (dort gilt § 5). -/
+def massnahme (stichtag : Datum) (l : Lage) : Option Massnahme :=
+  if Datum.le fassung3 stichtag && !l.bewilligungspflichtig then
+    some (match l.befuerchtet, l.anordnungenGenuegen with
+      | .ja, .nein => .mussUntersagen
+      | .ja, .ja => .mussAnordnen
+      | .ja, .offen => .offen
+      | .offen, _ => .offen
+      | .nein, _ => befugnis l)
+  else none
+
+/-- § 6 Abs 1: Die Behörde kann eine Sicherheit verlangen; sie haftet nur für Auflagen zur Wiederherstellung des bisherigen
+Zustandes. -/
+def sicherheitHaftet (stichtag : Datum) (auflageZurWiederherstellung : Bool) : Option Bool :=
+  if Datum.le fassung7 stichtag then some auflageZurWiederherstellung else none
+
+/-- § 7: Ist die Bewilligung zu widerrufen? -/
+def widerrufPflicht (stichtag : Datum) (weggefallen anfangsFehlten wiederholtMissachtet beharrlichNichtErfuellt : Wertung) :
+    Option Wertung :=
+  if Datum.le fassung7 stichtag then
+    some (Wertung.oder weggefallen (Wertung.oder anfangsFehlten (Wertung.oder wiederholtMissachtet beharrlichNichtErfuellt)))
+  else none
+
+/-- § 10 Abs 5 Satz 1: Darf verhindert oder abgebrochen werden? `verbotNachSpielen` ist § 9 Abs 1, `verbotNachVerordnung` § 9 Abs 5. -/
+def abbruchZulaessig (stichtag : Datum) (entgegenUntersagung ohneBewilligung verbotNachSpielen verbotNachVerordnung : Bool) :
+    Option Bool :=
+  if Datum.le fassung10 stichtag then
+    some (entgegenUntersagung || ohneBewilligung || verbotNachSpielen || verbotNachVerordnung)
+  else none
+
+/-- § 14 Abs 1 lit i: Begeht die verfügungsberechtigte Person eine Übertretung, die eine Liegenschaft zur Verfügung stellt? -/
+def liegenschaftUebertretung (stichtag : Datum) (ueberlassen : Bool) (wusteOderMusste : Wertung) : Option Wertung :=
+  if Datum.le fassung14 stichtag then some (if ueberlassen then wusteOderMusste else .nein) else none
+
+/-- § 14 Abs 4: Kann ein Spielgegenstand oder Werbemittel für verfallen erklärt werden? -/
+def verfallMoeglich (stichtag : Datum) (spielOderWerbemittel eigentumTaeter ueberlassen : Bool) (haetteErkennen : Wertung) :
+    Option Wertung :=
+  if Datum.le fassung14 stichtag then
+    some (if spielOderWerbemittel then Wertung.oder (Wertung.ofBool eigentumTaeter)
+      (Wertung.und (Wertung.ofBool ueberlassen) haetteErkennen) else .nein)
+  else none
+
+/-- Der Tag der Beispiele. -/
+def beispielTag : Datum := { jahr := 2027, monat := 7, tag := 10 }
+
+/-- Eine bewilligungsfreie Veranstaltung ohne Gefahr und ohne Mangel. -/
+def musterLage : Lage :=
+  { bewilligungspflichtig := false, befuerchtet := .nein, anordnungenGenuegen := .ja, auskunftVerletzt := false,
+    voraussetzungenFehlen := false }
+
+/-- Ohne befürchtete Gefahr und ohne Mangel bleibt der Behörde nichts, gleich ob Anordnungen genügen würden. -/
+theorem ohne_gefahr_und_mangel_keine_massnahme (d : Datum) (w : Wertung) (hd : Datum.le fassung3 d = true) :
+    massnahme d { musterLage with anordnungenGenuegen := w } = some .keine := by
+  simp [massnahme, musterLage, hd, befugnis]
+
+example : massnahme beispielTag { musterLage with anordnungenGenuegen := .nein } = some .keine :=
+  ohne_gefahr_und_mangel_keine_massnahme _ _ (by decide +kernel)
+
+/-- Bloße Auskunftsverweigerung gibt nur eine Befugnis, nie eine Pflicht zur Untersagung. -/
+theorem untersagung_nur_befugnis (d : Datum) (l : Lage) (hn : l.befuerchtet = .nein) :
+    massnahme d l ≠ some .mussUntersagen := by
+  unfold massnahme
+  split
+  · simp only [hn, befugnis]
+    cases l.anordnungenGenuegen <;> cases l.auskunftVerletzt <;> cases l.voraussetzungenFehlen <;> decide
+  · simp
+
+example : massnahme beispielTag { musterLage with auskunftVerletzt := true } ≠ some .mussUntersagen :=
+  untersagung_nur_befugnis _ _ rfl
+
+/-- § 3 an Beispielen: jeder Ausgang. -/
+theorem massnahme_beispiele :
+    massnahme beispielTag musterLage = some .keine ∧
+    massnahme beispielTag { musterLage with befuerchtet := .ja } = some .mussAnordnen ∧
+    massnahme beispielTag { musterLage with befuerchtet := .ja, anordnungenGenuegen := .nein } = some .mussUntersagen ∧
+    massnahme beispielTag { musterLage with befuerchtet := .ja, anordnungenGenuegen := .offen } = some .offen ∧
+    massnahme beispielTag { musterLage with befuerchtet := .offen } = some .offen ∧
+    massnahme beispielTag { musterLage with auskunftVerletzt := true } = some .darfUntersagen ∧
+    massnahme beispielTag { musterLage with voraussetzungenFehlen := true } = some .darfUntersagen ∧
+    massnahme beispielTag { musterLage with bewilligungspflichtig := true } = none ∧
+    massnahme { jahr := 2002, monat := 7, tag := 16 } musterLage = none := by
+  decide +kernel
+
+/-- § 2 Abs 4: Die Vertretung muss volljährig, entscheidungsfähig und befugt sein. -/
+theorem anwesenheit_beispiele :
+    anwesenheitErfuellt beispielTag true none .nein = some .ja ∧
+    anwesenheitErfuellt beispielTag false none .ja = some .nein ∧
+    anwesenheitErfuellt beispielTag false (some ⟨true, .ja⟩) .ja = some .ja ∧
+    anwesenheitErfuellt beispielTag false (some ⟨false, .ja⟩) .ja = some .nein ∧
+    anwesenheitErfuellt beispielTag false (some ⟨true, .nein⟩) .ja = some .nein ∧
+    anwesenheitErfuellt beispielTag false (some ⟨true, .ja⟩) .offen = some .offen ∧
+    anwesenheitErfuellt { jahr := 2020, monat := 4, tag := 17 } true none .ja = none := by
+  decide +kernel
+
+/-- § 7: Jeder der vier Gründe genügt für sich. -/
+theorem widerruf_jeder_grund :
+    widerrufPflicht beispielTag .ja .nein .nein .nein = some .ja ∧
+    widerrufPflicht beispielTag .nein .ja .nein .nein = some .ja ∧
+    widerrufPflicht beispielTag .nein .nein .ja .nein = some .ja ∧
+    widerrufPflicht beispielTag .nein .nein .nein .ja = some .ja ∧
+    widerrufPflicht beispielTag .nein .nein .nein .nein = some .nein ∧
+    widerrufPflicht { jahr := 2013, monat := 12, tag := 31 } .ja .ja .ja .ja = none := by
+  decide +kernel
+
+/-- §§ 6, 10 und 14 an Beispielen. -/
+theorem abbruch_und_verfall :
+    sicherheitHaftet beispielTag true = some true ∧
+    sicherheitHaftet beispielTag false = some false ∧
+    abbruchZulaessig beispielTag true false false false = some true ∧
+    abbruchZulaessig beispielTag false true false false = some true ∧
+    abbruchZulaessig beispielTag false false true false = some true ∧
+    abbruchZulaessig beispielTag false false false true = some true ∧
+    abbruchZulaessig beispielTag false false false false = some false ∧
+    liegenschaftUebertretung beispielTag true .ja = some .ja ∧
+    liegenschaftUebertretung beispielTag false .ja = some .nein ∧
+    verfallMoeglich beispielTag true true false .nein = some .ja ∧
+    verfallMoeglich beispielTag true false true .ja = some .ja ∧
+    verfallMoeglich beispielTag true false true .nein = some .nein ∧
+    verfallMoeglich beispielTag true false false .ja = some .nein ∧
+    verfallMoeglich beispielTag false true true .ja = some .nein ∧
+    liegenschaftUebertretung { jahr := 2017, monat := 12, tag := 31 } true .ja = none := by
+  decide +kernel
+
+end AustrianLawLean.VbgVAG.Pflichten

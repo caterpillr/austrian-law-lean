@@ -84,10 +84,12 @@ Die übrigen Treffer sind nicht gelesen.
 ## Nicht modelliert
 
 * §§ 1 bis 3 (Geltungsbereich, öffentliche Veranstaltung): vorausgesetzt.
+* In eigenen Modulen: §§ 5, 6a, 16 Abs 1, 18 Abs 2 (`TirVAG.Veranstalter`), §§ 7 und 9 (`TirVAG.Untersagung`), §§ 11 bis 15
+  (`TirVAG.Betriebsanlage`), §§ 19 Abs 1 lit d und Abs 2, 21, 26a Abs 2 (`TirVAG.Filmalter`).
 * Die Aufzählung des § 4 Abs 2 (lit a bis h) ist eine Eingabe (`ausnahmeListe`); § 4 Abs 3 (Feststellungsbescheid).
-* § 6 Abs 1 und 3 bis 6 (Arten der Anmeldung, Inhalt, Unterlagen, elektronische Einbringung); §§ 5, 6a, 6b (persönliche
-  Voraussetzungen, Sicherheitskonzept ab mehr als 1.500 gleichzeitigen Besuchern, Verhandlung).
-* §§ 7 bis 31 (Verfahren, Auflagen, Pflichten, Verbote, Aufsicht).
+* § 6 Abs 1 und 3 bis 6 (Arten der Anmeldung, Inhalt, Unterlagen, elektronische Einbringung; lit f in `TirVAG.Veranstalter`);
+  § 6b (Verhandlung).
+* §§ 8, 10, 17, 20, 22, 25 bis 31 (Vorschreibungen, Behördenbefugnisse, Besucherpflichten, Aufsicht).
 * § 32 Abs 3 lit b (Auflagen und Vorschreibungen), Abs 4 bis 6 (Verfall, Versuch, Tatort bei Spielautomaten); Verjährung (§ 31 VStG) und Tilgung.
 
 Keine Rechtsauskunft. Siehe README.
