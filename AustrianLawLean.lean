@@ -694,6 +694,9 @@ import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBuG.Ausschank
 import AustrianLawLean.BgldBuG.Betrieb
 import AustrianLawLean.BgldBZG.Bienenstand
+import AustrianLawLean.BgldBZG.Strafen
+import AustrianLawLean.BgldBZG.Wanderung
+import AustrianLawLean.BgldBZG.Zucht
 import AustrianLawLean.BgldCampG.Begriff
 import AustrianLawLean.BgldCampG.Bewilligung
 import AustrianLawLean.BgldFLG.Abfindung
@@ -1679,6 +1682,7 @@ import AustrianLawLean.Fragen.Betriebsratsschutz
 import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
 import AustrianLawLean.Fragen.Bienen
+import AustrianLawLean.Fragen.BienenWanderung
 import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
 import AustrianLawLean.Fragen.BPraesWahlTag
@@ -2453,6 +2457,7 @@ import AustrianLawLean.Grundlagen.Auslegungsquellen
 import AustrianLawLean.Grundlagen.Bauen
 import AustrianLawLean.Grundlagen.Befund
 import AustrianLawLean.Grundlagen.Beurteilung
+import AustrianLawLean.Grundlagen.Bienenfrist
 import AustrianLawLean.Grundlagen.Bundesland
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.DatumJahre
@@ -2920,6 +2925,9 @@ import AustrianLawLean.KtnAG.Sicherheitspruefung
 import AustrianLawLean.KtnAGO.Gemeinderat
 import AustrianLawLean.KtnAGO.Sitzung
 import AustrianLawLean.KtnBiWG.Bienenstand
+import AustrianLawLean.KtnBiWG.Strafen
+import AustrianLawLean.KtnBiWG.Wanderung
+import AustrianLawLean.KtnBiWG.Zucht
 import AustrianLawLean.KtnBSFG.Befugnis
 import AustrianLawLean.KtnBSFG.Bergfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
@@ -3284,6 +3292,9 @@ import AustrianLawLean.OoeAWG.Sammlung
 import AustrianLawLean.OoeAWG.Strafen
 import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeBZG.Bienenstand
+import AustrianLawLean.OoeBZG.Strafen
+import AustrianLawLean.OoeBZG.Wanderung
+import AustrianLawLean.OoeBZG.Zucht
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
 import AustrianLawLean.OoeFLG.Abfindung
@@ -3741,6 +3752,9 @@ import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.StmkBuG.Betrieb
 import AustrianLawLean.StmkBZG.Bienenstand
+import AustrianLawLean.StmkBZG.Strafen
+import AustrianLawLean.StmkBZG.Wanderung
+import AustrianLawLean.StmkBZG.Zucht
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.StmkFwG.Dienstpflicht
@@ -4072,6 +4086,9 @@ import AustrianLawLean.TirAufzHG.Sicherheitspruefung
 import AustrianLawLean.TirAWG.Feststellung
 import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirBWG.Bienenstand
+import AustrianLawLean.TirBWG.Strafen
+import AustrianLawLean.TirBWG.Wanderung
+import AustrianLawLean.TirBWG.Zucht
 import AustrianLawLean.TirCampG.Begriff
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirFischG.Fischkarte
@@ -4469,6 +4486,8 @@ import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgBestG.Grab
 import AustrianLawLean.VbgBestG.Strafen
 import AustrianLawLean.VbgBZG.Bienenstand
+import AustrianLawLean.VbgBZG.Strafen
+import AustrianLawLean.VbgBZG.Zucht
 import AustrianLawLean.VbgCampG.Begriff
 import AustrianLawLean.VbgCampG.Bewilligung
 import AustrianLawLean.VbgFischG.Aufsicht

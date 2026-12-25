@@ -699,6 +699,9 @@
 | [`BgldBuG/Ausschank.lean`](AustrianLawLean/BgldBuG/Ausschank.lean) | §§ 6, 8, 9 Bgld BuG | `dauer_grenzen`, `dauer_sechs_monate`, `rechtzeitig_schliesst_frist` |
 | [`BgldBuG/Betrieb.lean`](AustrianLawLean/BgldBuG/Betrieb.lean) | §§ 2, 3, 4, 7, 8, 10 Bgld BuG | `zukaufHoechstmengeKg_le`, `aenderungsanzeige_grenzen` |
 | [`BgldBZG/Bienenstand.lean`](AustrianLawLean/BgldBZG/Bienenstand.lean) | §§ 3, 9, 10, 13 Bgld. Bienenzuchtgesetz | `bgld_verkehrsweg_trotz_zustimmung` |
+| [`BgldBZG/Strafen.lean`](AustrianLawLean/BgldBZG/Strafen.lean) | § 19 Bgld. Bienenzuchtgesetz | `bgld_strafrahmen` |
+| [`BgldBZG/Wanderung.lean`](AustrianLawLean/BgldBZG/Wanderung.lean) | §§ 8, 11, 12, 14, 15 Bgld. Bienenzuchtgesetz | `bgld_untersagung_gruende`, `bgld_recht_nach_acht_tagen` |
+| [`BgldBZG/Zucht.lean`](AustrianLawLean/BgldBZG/Zucht.lean) | §§ 16, 17 Bgld. Bienenzuchtgesetz (Schutzgebiete) | `bgld_schutzgebiet_grenzen`, `bgld_standvolk_ein_jahr` |
 | [`BgldCampG/Begriff.lean`](AustrianLawLean/BgldCampG/Begriff.lean) | § 1 BgldCampG in der Fassung bis 2026 und ab 2027 | `alt_grenze_personen`, `alt_grenze_tage`, `alt_stichtag`, `neu_sechs_standplaetze`, `mikrocamping_ueberschneidung`, `fassung_unterschied`, `neu_weiter_als_alt`, `zeltlager_ausgenommen` |
 | [`BgldCampG/Bewilligung.lean`](AustrianLawLean/BgldCampG/Bewilligung.lean) | § 8 Abs 3, § 20 Abs 1, § 23 Abs 2, § 24 Abs 1 und 3, § 29 Abs 1 und 2 BgldCampG | `erloeschen_grenze`, `erloeschen_feiertag`, `mobilheimplatz_grenze`, `altes_mobilheim_offen`, `abstand_grenze`, `hoehe_grenze`, `ueberdacht_grenze`, `bgld_strafe_grenze`, `beispiel_mobilheim_bgld` |
 | [`BgldFLG/Abfindung.lean`](AustrianLawLean/BgldFLG/Abfindung.lean) | §§ 15, 20 bis 22, 26, 27b und 29 Bgld. FLG (Abfindung, vorläufige Übernahme, Anträge, Schadenersatz, Pacht) | `uebernahme_nur_schweigende`, `schadenersatz_nach_frist`, `aufteilung_ein_antrag_bgld` |
@@ -2415,6 +2418,9 @@
 | [`KtnAGO/Gemeinderat.lean`](AustrianLawLean/KtnAGO/Gemeinderat.lean) | §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `ktn_vorlauf_woche`, `ktn_zweite_sitzung_leichter`, `ktn_beschluss_gleichstand_abgelehnt` |
 | [`KtnAGO/Sitzung.lean`](AustrianLawLean/KtnAGO/Sitzung.lean) | §§ 35 Abs 1 und 5, 40, 42, 45 Abs 4 und 5 K-AGO | `finanzantrag_nie_dringlich` |
 | [`KtnBiWG/Bienenstand.lean`](AustrianLawLean/KtnBiWG/Bienenstand.lean) | §§ 4, 19 K-BiWG | `ktn_reduktion_mit_hindernis`, `ktn_hoehe_ohne_hindernis` |
+| [`KtnBiWG/Strafen.lean`](AustrianLawLean/KtnBiWG/Strafen.lean) | §§ 11, 17, 19 K-BiWG, VwGH Ra 2024/07/0145 | `ktn_strafrahmen`, `ktn_bastardisierung_straffrei` |
+| [`KtnBiWG/Wanderung.lean`](AustrianLawLean/KtnBiWG/Wanderung.lean) | §§ 5, 7, 8, 9 K-BiWG | `ktn_anzeige_zwei_wochen`, `ktn_heimatgemeinde_frei` |
+| [`KtnBiWG/Zucht.lean`](AustrianLawLean/KtnBiWG/Zucht.lean) | §§ 12, 13 K-BiWG (Schutz- und Reinzuchtgebiete) | `ktn_schutzgebiet_fuenf_km`, `ktn_reinzuchtgebiet_radius` |
 | [`KtnBSFG/Befugnis.lean`](AustrianLawLean/KtnBSFG/Befugnis.lean) | §§ 5, 6, 10, 11, 17, 35, 40, 41 Kärntner Berg- und Schiführergesetz | `grob_ohne_wirkung`, `strafrahmen_hoechstens`, `aussetzung_sperrt`, `ktn_nachweis_grenze` |
 | [`KtnBSFG/Bergfuehrer.lean`](AustrianLawLean/KtnBSFG/Bergfuehrer.lean) | § 4 Abs 2, § 5 Abs 2, 3, § 8 Abs 3 Kärntner Berg- und Schiführergesetz | `verlaesslichkeit_beschraenkt_offen`, `gewinnsucht_mit_beschraenkt_nein`, `gewinnsucht_allgemein`, `sprache_allgemein`, `genehmigung_ja_nur_wenn` |
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_gdw`, `niemand_da_gemeinde` |
@@ -2776,6 +2782,9 @@
 | [`OoeAWG/Strafen.lean`](AustrianLawLean/OoeAWG/Strafen.lean) | § 25 Abs 1, 2, 3, 3a Oö AWG 2009 | `hoechstbetrag`, `hoechstbetragAm`, `ooe_strafe_grenze` |
 | [`OoeBauO/Querschnitt.lean`](AustrianLawLean/OoeBauO/Querschnitt.lean) | §§ 24, 25, 26 Oö. BauO 1994 | `gartenhaus_randfaelle`, `pool_volumen_egal`, `carport_randfaelle` |
 | [`OoeBZG/Bienenstand.lean`](AustrianLawLean/OoeBZG/Bienenstand.lean) | §§ 3, 8, 9 Oö. Bienenzuchtgesetz | `ooe_heim_grenzen`, `ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung` |
+| [`OoeBZG/Strafen.lean`](AustrianLawLean/OoeBZG/Strafen.lean) | § 17 Oö. Bienenzuchtgesetz | `ooe_strafrahmen` |
+| [`OoeBZG/Wanderung.lean`](AustrianLawLean/OoeBZG/Wanderung.lean) | §§ 7, 10, 11 Oö. Bienenzuchtgesetz | `ooe_anzeige_acht_tage`, `ooe_untersagung_gruende` |
+| [`OoeBZG/Zucht.lean`](AustrianLawLean/OoeBZG/Zucht.lean) | §§ 13, 14 Oö. Bienenzuchtgesetz (Schutzgebiete) | `ooe_schutzgebiet_vier_km`, `ooe_neuaufstellung_braucht_zustimmung` |
 | [`OoeFischG/Legitimation.lean`](AustrianLawLean/OoeFischG/Legitimation.lean) | §§ 13, 14, 15, 16, 20 Oö. Fischereigesetz 2020 | `jahreskarte_ab_zwoelf`, `dritte_gastkarte_nie`, `sperre_endet_spaetestens`, `fischfang_ohne_legitimation_nie_zulaessig` |
 | [`OoeFischG/Schonzeit.lean`](AustrianLawLean/OoeFischG/Schonzeit.lean) | §§ 30, 48 Oö. Fischereigesetz 2020 | `entnahme_erlaubt_genau_dann`, `ohne_legitimation_strenger_als_vergessen`, `verfall_nur_bei_schwerem` |
 | [`OoeFLG/Abfindung.lean`](AustrianLawLean/OoeFLG/Abfindung.lean) | §§ 14, 15, 19, 20, 20a, 22 und 25 Oö. FLG 1979 (Abfindung, vorläufige Übernahme, Anträge, Schadenersatz, Pacht) | `geldabfindung_oe_pflicht`, `aufteilung_braucht_alle_ooe`, `schlichtungstermin_noetig` |
@@ -3230,6 +3239,9 @@
 | [`StmkBuG/Ausschank.lean`](AustrianLawLean/StmkBuG/Ausschank.lean) | §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen` |
 | [`StmkBuG/Betrieb.lean`](AustrianLawLean/StmkBuG/Betrieb.lean) | §§ 1, 3 bis 7 StBuG 1979 | `kastanien_und_warm`, `untersagung_stufen` |
 | [`StmkBZG/Bienenstand.lean`](AustrianLawLean/StmkBZG/Bienenstand.lean) | §§ 4, 12, 13, 16 Stmk. Bienenzuchtgesetz | `stmk_wander_mono` |
+| [`StmkBZG/Strafen.lean`](AustrianLawLean/StmkBZG/Strafen.lean) | §§ 22, 24 Stmk. Bienenzuchtgesetz, VwGH 2008/07/0130 | `stmk_strafe_fremde_rasse` |
+| [`StmkBZG/Wanderung.lean`](AustrianLawLean/StmkBZG/Wanderung.lean) | §§ 11, 14, 15, 16, 19 Stmk. Bienenzuchtgesetz | `stmk_untersagung_gruende`, `stmk_trachtschutz_grenzen` |
+| [`StmkBZG/Zucht.lean`](AustrianLawLean/StmkBZG/Zucht.lean) | §§ 21, 23 Stmk. Bienenzuchtgesetz (Schutzgebiet, Spritzen) | `stmk_schutzgebiet`, `stmk_spritzverbot` |
 | [`StmkFischG/Fangregeln.lean`](AustrianLawLean/StmkFischG/Fangregeln.lean) | §§ 12, 26, 26a Stmk. FischG 2000, Schonzeiten-Verordnung LGBl. Nr. 81/2000 | `entnahme_kein_verbot_gdw`, `schonzeit_grenzen`, `bachforelle_schonzeit_gdw`, `salmoniden_schonzeit_gleich`, `regenbogenforelle_schonzeit_nur_fruehjahr` |
 | [`StmkFischG/Fischerkarte.lean`](AustrianLawLean/StmkFischG/Fischerkarte.lean) | §§ 9, 10, 26, 30 Stmk. FischG 2000, VwGH 2000/03/0319 | `unter14_begleitet_ohne_karte`, `stimmt_mit_landesabgaben`, `verweigern_unter14`, `sperreZ2_nach_drei_jahren`, `verweigern_monoton`, `gastkarte_lesarten_unterscheiden_sich_nur_am_letzten_tag` |
 | [`StmkFwG/Dienstpflicht.lean`](AustrianLawLean/StmkFwG/Dienstpflicht.lean) | § 6 Abs 2 StFWG (aktiver Dienst ab 15, Ende der aktiven Mitgliedschaft mit 70) | `stmk_grenze_15`, `stmk_grenze_70` |
@@ -3558,6 +3570,9 @@
 | [`TirAWG/Feststellung.lean`](AustrianLawLean/TirAWG/Feststellung.lean) | § 3 Abs 3 Satz 2 und 3 Tiroler AWG | `abaenderungsEnde`, `abaenderungRechtzeitig`, `tir_abaenderung_grenze`, `ende_am_freien_tag` |
 | [`TirAWG/Strafen.lean`](AustrianLawLean/TirAWG/Strafen.lean) | § 20 Abs 1, 2 und 3 Tiroler AWG | `hoechstbetrag`, `versuchHoechstbetrag`, `hoechstbetragAm` |
 | [`TirBWG/Bienenstand.lean`](AustrianLawLean/TirBWG/Bienenstand.lean) | §§ 3, 4, 14 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_stand_mono`, `tirol_altbestand_sechzig` |
+| [`TirBWG/Strafen.lean`](AustrianLawLean/TirBWG/Strafen.lean) | § 12 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_strafrahmen` |
+| [`TirBWG/Wanderung.lean`](AustrianLawLean/TirBWG/Wanderung.lean) | §§ 5, 6, 7 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_pflichten_maengel`, `tirol_raubbienen` |
+| [`TirBWG/Zucht.lean`](AustrianLawLean/TirBWG/Zucht.lean) | §§ 8, 9a, 14 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_schutzgebiet_neun_km`, `tirol_bestand_nur_halten` |
 | [`TirCampG/Begriff.lean`](AustrianLawLean/TirCampG/Begriff.lean) | § 2 lit f und lit g TirCampG, VwGH Ro 2022/06/0014 | `wechselnd_grenze`, `wechsel_unterbrechung_grenze`, `wechselnd_monoton`, `lesarten_unterbrechung` |
 | [`TirCampG/Bewilligung.lean`](AustrianLawLean/TirCampG/Bewilligung.lean) | § 6 Abs 1 lit a bis c, § 16 Abs 1, § 17 Abs 4 TirCampG, mit Stichtagen | `kurzzeit_grenze`, `mobilheim_grenze`, `mobilheim_altbestand`, `halb_grenze`, `groesse_stichtag`, `strafe_stichtag`, `lvwg_terrassen` |
 | [`TirFischG/Fischkarte.lean`](AustrianLawLean/TirFischG/Fischkarte.lean) | Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`, `versagungACDE` |
@@ -3954,6 +3969,8 @@
 | [`VbgBestG/Grab.lean`](AustrianLawLean/VbgBestG/Grab.lean) | §§ 26, 35, 38, 39, 40, 45, 66 Vorarlberger Bestattungsgesetz | `genehmigung_gebunden`, `altrecht_erloschen`, `auflassung_faelle` |
 | [`VbgBestG/Strafen.lean`](AustrianLawLean/VbgBestG/Strafen.lean) | § 65 Vorarlberger Bestattungsgesetz, Verwaltungsstrafen | `ordnung_nur_groeblich` |
 | [`VbgBZG/Bienenstand.lean`](AustrianLawLean/VbgBZG/Bienenstand.lean) | §§ 2, 3, 10 Vbg. Bienenzuchtgesetz | `vbg_sensibel_sieben`, `vbg_wander_vierhundert_und_beeintraechtigung` |
+| [`VbgBZG/Strafen.lean`](AustrianLawLean/VbgBZG/Strafen.lean) | §§ 8, 9 Vbg. Bienenzuchtgesetz | `vbg_strafrahmen` |
+| [`VbgBZG/Zucht.lean`](AustrianLawLean/VbgBZG/Zucht.lean) | §§ 4, 5, 6, 10 Vbg. Bienenzuchtgesetz | `vbg_schutzgebiet_vier_km`, `vbg_heimstand_bewilligung` |
 | [`VbgCampG/Begriff.lean`](AustrianLawLean/VbgCampG/Begriff.lean) | § 1 Abs 2 lit a, lit c, lit g VbgCampG | `vbg_flaeche_grenze`, `tage_grenze`, `jugendlager_ausgenommen`, `dauerstandplatz_grenze`, `nachbar_grenze`, `campingplatz_beispiel` |
 | [`VbgCampG/Bewilligung.lean`](AustrianLawLean/VbgCampG/Bewilligung.lean) | § 2 Abs 6 und 7, § 5 Abs 1, § 20 Abs 2, § 19 Abs 2 VbgCampG, mit Stichtagen | `mobilheim_anteil_grenze`, `dauer_anteil_stichtag`, `verordnung_grenze`, `mobilheim_groesse_stichtag`, `gueltig_grenze`, `gueltig_alt`, `gueltig_rechtsmittel`, `gueltig_verschiebung_offen`, `widmung_bestand`, `strafe_kategorie`, `beispiel_platz_vbg` |
 | [`VbgFischG/Aufsicht.lean`](AustrianLawLean/VbgFischG/Aufsicht.lean) | §§ 20, 22 und 30 Vbg. Fischereigesetz: Fischereiaufseher, Verlässlichkeit, Aufforderung zur Behörde, Strafrahmen | `verlaesslich_drei_strafen`, `bestellbar_kein_inlaender`, `hoechststrafe_hoechstens` |
