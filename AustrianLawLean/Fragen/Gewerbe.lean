@@ -31,6 +31,10 @@ import AustrianLawLean.GewO.Handwerk131
 import AustrianLawLean.GewO.Arbeitskraefte135
 import AustrianLawLean.GewO.Versicherungsvermittlung137
 import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
+import AustrianLawLean.GewO.Altanlagen376
+import AustrianLawLean.GewO.Neuregelungen376
+import AustrianLawLean.GewO.Altberechtigungen376
+import AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
 
 /-!
 # Fragen: Unternehmer, Gewerbe und Kleinunternehmer
@@ -493,6 +497,39 @@ theorem frage_inkassobuero_klage :
     inkassoDarf ⟨2026, 12, 25⟩ .abtretenLassen = some .verboten ∧
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen false .nein) = some .gestattet ∧
     inkassoDarf ⟨2026, 12, 25⟩ (.einziehen true .nein) = some .verboten := by
+  decide
+
+open GewO.Altanlagen376 in
+/-- **Frage:** Braucht Ihre alte Werkstatt nachträglich eine Genehmigung als Betriebsanlage?
+    **Antwort:** Nein, wenn sie am 1. August 1974 schon stand, damals keine Genehmigung brauchte und erst die neue Gewerbeordnung eine verlangt hätte.
+    Die Behörde darf Ihnen trotzdem nachträglich Auflagen erteilen. Auch eine spätere Änderung kann eine Genehmigung brauchen. -/
+theorem frage_alte_werkstatt_genehmigung :
+    altErrichteteAnlage ⟨2026, 12, 25⟩ true false true = some .ohneGenehmigungMit79und81 ∧
+    altErrichteteAnlage ⟨2026, 12, 25⟩ false false true = some .ausDieserStelleNicht ∧
+    altErrichteteAnlage ⟨2026, 12, 25⟩ true true true = some .ausDieserStelleNicht := by
+  decide
+
+open GewO.Neuregelungen376 in
+/-- **Frage:** Haben Sie Ihre Meisterprüfung vor 2020 bestanden: Dürfen Sie „Meister“ vor Ihren Namen setzen?
+    **Antwort:** Ja. Auch für Sie gilt das Recht, den Titel vor dem Namen zu führen und in amtliche Urkunden eintragen zu lassen. -/
+theorem frage_meistertitel_alte_pruefung :
+    meisterRechte ⟨2026, 12, 25⟩ true false = some .ja := by
+  decide
+
+open GewO.Altberechtigungen376 in
+/-- **Frage:** Dürfen Sie für Ihr Gewerbe einen neuen Pächter bestellen?
+    **Antwort:** Nein. Seit 1. August 2002 dürfen keine Pächter mehr neu bestellt werden. Eine damals schon laufende Pacht durfte weitergehen. -/
+theorem frage_neuer_paechter :
+    neuerPaechter ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ = some .verletzt ∧
+    bestehendePacht ⟨2026, 12, 25⟩ true = some .bisherigeVorschriftenWeiter := by
+  decide
+
+open GewO.GefaehrlicheStoffeAnlage5 in
+/-- **Frage:** Ab wie viel Flüssiggas gelten für Ihren Betrieb die Regeln gegen schwere Unfälle?
+    **Antwort:** Ab 50 Tonnen. Ab 200 Tonnen gelten zusätzlich die strengeren Pflichten. Lagern Sie auch andere gefährliche Stoffe, kann schon
+    weniger genügen, weil die Mengen zusammengerechnet werden. -/
+theorem frage_fluessiggas_schwelle :
+    schwellen ⟨2026, 12, 25⟩ (some .fluessiggasUndErdgas) [.p2] = some (some ⟨50000, 200000⟩) := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe

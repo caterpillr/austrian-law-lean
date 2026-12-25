@@ -2153,6 +2153,10 @@ import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.GewO.Adressverlag151
+import AustrianLawLean.GewO.Altanlagen376
+import AustrianLawLean.GewO.Altberechtigungen376
+import AustrianLawLean.GewO.Altberufe376
+import AustrianLawLean.GewO.AnhaengigeVerfahren379
 import AustrianLawLean.GewO.Arbeitskraefte135
 import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.GewO.Aussage
@@ -2174,6 +2178,7 @@ import AustrianLawLean.GewO.Fortbetrieb41
 import AustrianLawLean.GewO.FortbetriebDauer42
 import AustrianLawLean.GewO.Gastgarten76a
 import AustrianLawLean.GewO.Gastgewerbe111
+import AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
 import AustrianLawLean.GewO.Genehmigung77
 import AustrianLawLean.GewO.Genehmigungspflicht74
 import AustrianLawLean.GewO.Geschaeftsfuehrer39
@@ -2185,6 +2190,7 @@ import AustrianLawLean.GewO.Handwerk131
 import AustrianLawLean.GewO.Handwerksrechte150
 import AustrianLawLean.GewO.Holzbau149
 import AustrianLawLean.GewO.Immobilien117
+import AustrianLawLean.GewO.IndustrieanlagenAnlage3
 import AustrianLawLean.GewO.IppcAnlage77a
 import AustrianLawLean.GewO.Kreditvermittlung136e
 import AustrianLawLean.GewO.KundenUndLaerm72
@@ -2194,6 +2200,7 @@ import AustrianLawLean.GewO.Meisterpruefung20
 import AustrianLawLean.GewO.Nachsicht26
 import AustrianLawLean.GewO.Nachtraeglich79
 import AustrianLawLean.GewO.Nebenrechte32
+import AustrianLawLean.GewO.Neuregelungen376
 import AustrianLawLean.GewO.Nichtausuebung90a
 import AustrianLawLean.GewO.Personenbetreuung159
 import AustrianLawLean.GewO.Pfandleiher155
@@ -2210,12 +2217,15 @@ import AustrianLawLean.GewO.Unfallbetrieb84b
 import AustrianLawLean.GewO.UnfallInspektion84k
 import AustrianLawLean.GewO.UnfallPflichten84d
 import AustrianLawLean.GewO.Vermittler151a
+import AustrianLawLean.GewO.Vermittler376
 import AustrianLawLean.GewO.Vermoegensberatung136
 import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
 import AustrianLawLean.GewO.Versicherungsvermittlung137
 import AustrianLawLean.GewO.Voraussetzungen8
+import AustrianLawLean.GewO.Vorwarnung373j
 import AustrianLawLean.GewO.Waffen139
 import AustrianLawLean.GewO.WaffenbuchUndBetrieb143
+import AustrianLawLean.GewO.Weitergeltung375
 import AustrianLawLean.GewO.Wertpapiervermittler136b
 import AustrianLawLean.GGG.Akteneinsicht
 import AustrianLawLean.GGG.Bemessung
