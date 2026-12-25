@@ -61,7 +61,7 @@ Zu §§ 136e bis 136g ist keine Rechtsprechung abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 136e, 136f und 136g GewO | `kreditvermittlung_begriff`, `anmeldung_kreditvermittler`, `gebunden_oder_ungebunden`, `ausland_kredit`, `bedingungen_auslaender`
+-- Modultabelle: §§ 136e, 136f und 136g GewO | `kreditvermittlung_begriff`, `anmeldung_kreditvermittler`, `gebunden_oder_ungebunden`, `ausland_kredit`, `bedingungen_auslaender`, `grenztage_kredit`
 
 namespace AustrianLawLean.GewO.Kreditvermittlung136e
 
@@ -231,5 +231,22 @@ theorem bedingungen_auslaender :
 
 theorem fassungsgrenzen_136e_g :
     istKreditvermittlung ⟨2016, 3, 28⟩ .andere = none ∧ (istKreditvermittlung ⟨2016, 3, 29⟩ .andere).isSome = true := by decide
+
+/-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
+theorem grenztage_kredit :
+    (anmeldungKreditvermittler ⟨2016, 3, 28⟩ true none).isNone = true ∧ (anmeldungKreditvermittler ⟨2016, 3, 29⟩ true none).isSome = true ∧
+    (beginnKreditvermittler ⟨2016, 3, 28⟩ none).isNone = true ∧ (beginnKreditvermittler ⟨2016, 3, 29⟩ none).isSome = true ∧
+    (bindung ⟨2016, 3, 28⟩ true .mitMehrheit).isNone = true ∧ (bindung ⟨2016, 3, 29⟩ true .mitMehrheit).isSome = true ∧
+    (unabhaengigerKreditmakler ⟨2016, 3, 28⟩ .gebunden .ja .ja).isNone = true ∧ (unabhaengigerKreditmakler ⟨2016, 3, 29⟩ .gebunden .ja .ja).isSome = true ∧
+    (mitteilungspflichtAusland ⟨2016, 3, 28⟩ true true).isNone = true ∧ (mitteilungspflichtAusland ⟨2016, 3, 29⟩ true true).isSome = true ∧
+    (behoerdeInnerhalbMonat ⟨2016, 3, 28⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩).isNone = true ∧ (behoerdeInnerhalbMonat ⟨2016, 3, 29⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩).isSome = true ∧
+    (mitteilungsinhaltVollstaendig ⟨2016, 3, 28⟩ true true).isNone = true ∧ (mitteilungsinhaltVollstaendig ⟨2016, 3, 29⟩ true true).isSome = true ∧
+    (auslandBeginn ⟨2016, 3, 28⟩ none).isNone = true ∧ (auslandBeginn ⟨2016, 3, 29⟩ none).isSome = true ∧
+    (bedingungenRechtzeitig ⟨2016, 3, 28⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ none .ja).isNone = true ∧ (bedingungenRechtzeitig ⟨2016, 3, 29⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ none .ja).isSome = true := by decide +kernel
+
+/-- Zwei Monate ab Eingang und der Tag der Aufnahme selbst. -/
+theorem bedingungen_raender :
+    bedingungenRechtzeitig tag0 ⟨2027, 1, 4⟩ ⟨2027, 2, 20⟩ none .ja = some .ja ∧
+    bedingungenRechtzeitig tag0 ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) .ja = some .offen := by decide +kernel
 
 end AustrianLawLean.GewO.Kreditvermittlung136e

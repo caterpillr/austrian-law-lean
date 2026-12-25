@@ -40,7 +40,7 @@ Keine Stelle dieses Moduls.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 132 und 147 GewO | `sprengung_voraussetzungen`, `gleiche_erledigung`, `erledigung_und_beginn`
+-- Modultabelle: §§ 132 und 147 GewO | `sprengung_voraussetzungen`, `gleiche_erledigung`, `erledigung_und_beginn`, `grenztage_sprengung`
 
 namespace AustrianLawLean.GewO.Sprengung132
 
@@ -160,5 +160,10 @@ theorem erledigung_und_beginn :
 theorem fassungsgrenzen_132_147 :
     sprengungVoraussetzungen ⟨2012, 8, 31⟩ .ja .ja = none ∧ (sprengungVoraussetzungen ⟨2012, 9, 1⟩ .ja .ja).isSome = true ∧
     erledigung ⟨2012, 8, 31⟩ .waffen .andere .ja = none ∧ (erledigung ⟨2012, 9, 1⟩ .waffen .andere .ja).isSome = true := by decide
+
+/-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
+theorem grenztage_sprengung :
+    (sprengungVoraussetzungen ⟨2012, 8, 31⟩ .ja .ja).isNone = true ∧ (sprengungVoraussetzungen ⟨2012, 9, 1⟩ .ja .ja).isSome = true ∧
+    (lpdAnhoeren ⟨2012, 8, 31⟩ .anmeldung).isNone = true ∧ (lpdAnhoeren ⟨2012, 9, 1⟩ .anmeldung).isSome = true := by decide +kernel
 
 end AustrianLawLean.GewO.Sprengung132

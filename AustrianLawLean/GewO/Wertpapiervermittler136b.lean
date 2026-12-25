@@ -54,7 +54,7 @@ Zu §§ 136b bis 136d ist keine Rechtsprechung abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 136b, 136c und 136d GewO | `wertpapiervermittler_taetigkeit`, `entzug_wie_vermoegensberater`, `schulung_136c`, `drei_wie_bei_136a`, `haftung_136d`
+-- Modultabelle: §§ 136b, 136c und 136d GewO | `wertpapiervermittler_taetigkeit`, `entzug_wie_vermoegensberater`, `schulung_136c`, `drei_wie_bei_136a`, `haftung_136d`, `grenztage_wertpapiervermittler`
 
 namespace AustrianLawLean.GewO.Wertpapiervermittler136b
 
@@ -177,5 +177,15 @@ theorem fassungsgrenzen_136b_d :
     (wertpapiervermittlerTaetigkeit ⟨2018, 1, 3⟩ .alsWertpapiervermittler).isSome = true ∧
     zuverlaessigkeitNachSchulungsverstoss ⟨2015, 3, 26⟩ true = none ∧ (zuverlaessigkeitNachSchulungsverstoss ⟨2015, 3, 27⟩ true).isSome = true ∧
     unternehmenGrenze ⟨2018, 1, 2⟩ 1 = none ∧ (unternehmenGrenze ⟨2018, 1, 3⟩ 1).isSome = true := by decide
+
+/-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
+theorem grenztage_wertpapiervermittler :
+    (anmeldungWertpapiervermittler ⟨2018, 1, 2⟩ true true).isNone = true ∧ (anmeldungWertpapiervermittler ⟨2018, 1, 3⟩ true true).isSome = true ∧
+    (beginnWertpapiervermittler ⟨2018, 1, 2⟩ none).isNone = true ∧ (beginnWertpapiervermittler ⟨2018, 1, 3⟩ none).isSome = true ∧
+    (wertpapiervermittlerEntzug ⟨2018, 1, 2⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ false).isNone = true ∧ (wertpapiervermittlerEntzug ⟨2018, 1, 3⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ false).isSome = true ∧
+    (schulungZaehlt ⟨2015, 3, 26⟩ 40 true true).isNone = true ∧ (schulungZaehlt ⟨2015, 3, 27⟩ 40 true true).isSome = true ∧
+    (dreijahresSchulung ⟨2015, 3, 26⟩ ⟨2024, 1, 8⟩ ⟨2027, 1, 8⟩).isNone = true ∧ (dreijahresSchulung ⟨2015, 3, 27⟩ ⟨2024, 1, 8⟩ ⟨2027, 1, 8⟩).isSome = true ∧
+    (schulungsnachweis136c ⟨2015, 3, 26⟩ ⟨2015, 1, 1⟩).isNone = true ∧ (schulungsnachweis136c ⟨2015, 3, 27⟩ ⟨2015, 1, 1⟩).isSome = true ∧
+    (haftungOhneOffenlegung ⟨2018, 1, 2⟩ .ja true).isNone = true ∧ (haftungOhneOffenlegung ⟨2018, 1, 3⟩ .ja true).isSome = true := by decide +kernel
 
 end AustrianLawLean.GewO.Wertpapiervermittler136b

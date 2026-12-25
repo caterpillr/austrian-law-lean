@@ -479,4 +479,16 @@ theorem fassungsgrenzen_136_136a :
     unternehmensberaterLeistung ⟨2017, 7, 17⟩ .andere = none ∧ (unternehmensberaterLeistung ⟨2017, 7, 18⟩ .andere).isSome = true ∧
     vermoegensberaterTaetigkeit ⟨2019, 1, 27⟩ .kredite = none ∧ (vermoegensberaterTaetigkeit ⟨2019, 1, 28⟩ .kredite).isSome = true := by decide
 
+/-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
+theorem grenztage_unternehmensberatung :
+    (fuehrungskraefteVermittlung ⟨2017, 7, 17⟩ true true).isNone = true ∧ (fuehrungskraefteVermittlung ⟨2017, 7, 18⟩ true true).isSome = true ∧
+    (istFuehrungskraft ⟨2017, 7, 17⟩ .ja .ja 100 100).isNone = true ∧ (istFuehrungskraft ⟨2017, 7, 18⟩ .ja .ja 100 100).isSome = true := by decide +kernel
+
+/-- Der Lehrplan senkt die 20 Stunden nur für ausgenommene Bereiche; der letzte Bereithaltetag. -/
+theorem stundenraender :
+    schulungVermoegensberater tag0 2026 2027 19 (some 20) true = some .nichtErfuellt ∧
+    schulungVermoegensberater tag0 2026 2027 19 (some 10) false = some .nichtErfuellt ∧
+    schulungVermoegensberater tag0 2026 2027 20 (some 10) false = some .erfuellt ∧
+    nachweisNochBereitzuhalten ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = true := by decide +kernel
+
 end AustrianLawLean.GewO.Vermoegensberatung136

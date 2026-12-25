@@ -414,4 +414,32 @@ theorem kammern :
 theorem fassungsgrenzen_135 :
     antragsrecht ⟨2013, 12, 31⟩ .arbeiterkammer = none ∧ (antragsrecht ⟨2014, 1, 1⟩ .arbeiterkammer).isSome = true := by decide
 
+/-- Grenzwerte 181/182/184/185 Tage, Jahreswechsel, ein Tag, gemeinsamer Tag. -/
+theorem hoechstdauer_raender :
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 7, 1⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 7, 3⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 15⟩, ⟨2027, 7, 14⟩⟩] = .ja ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 6, 16⟩, ⟨2027, 12, 15⟩⟩] = .ja ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2026, 10, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 10, 2⟩, ⟨2028, 3, 1⟩⟩] = .ja ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2026, 10, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 10, 1⟩, ⟨2028, 3, 1⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 6, 30⟩⟩, ⟨⟨2027, 8, 1⟩, ⟨2027, 8, 1⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 6, 30⟩⟩, ⟨⟨2028, 1, 1⟩, ⟨2028, 2, 1⟩⟩] = .ja ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 4, 10⟩⟩, ⟨⟨2027, 4, 10⟩, ⟨2027, 7, 19⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 4, 10⟩, ⟨2027, 7, 19⟩⟩, ⟨⟨2027, 1, 1⟩, ⟨2027, 4, 10⟩⟩] = .offen := by decide +kernel
+
+/-- Ein einzelner Zeitraum zählt nur innerhalb des Kalenderjahres. -/
+theorem zeitraum_ueber_die_jahresgrenze :
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 7, 2⟩, ⟨2028, 3, 1⟩⟩] = .ja ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2026, 12, 31⟩, ⟨2027, 7, 1⟩⟩] = .nein := by decide +kernel
+
+/-- Jede Ausnahme greift für sich allein. -/
+theorem jede_ausnahme_allein :
+    arbeitskraefteUeberlassung tag0 arbeiter { keine with z2 := some (true, .einschulung, .ja, .ja) } = some .keinReglementiertes ∧
+    arbeitskraefteUeberlassung tag0 arbeiter { keine with z3 := some (.arbeitsgemeinschaft, .gemeinsameAuftraege) } = some .keinReglementiertes ∧
+    arbeitskraefteUeberlassung tag0 arbeiter { keine with z4 := some (.ja, .nein) } = some .keinReglementiertes ∧
+    arbeitskraefteUeberlassung tag0 arbeiter { keine with z5 := true } = some .offen ∧
+    voraussetzungen135 tag0 (.rechtstraeger .ewr .ja [⟨.ewr, .ewr⟩]) = some .ja ∧
+    gutachtenFristgerecht tag0 ⟨2027, 3, 2⟩ ⟨2027, 4, 13⟩ = some true ∧
+    revisionsrecht tag0 .andere = some .offen := by decide +kernel
+
 end AustrianLawLean.GewO.Arbeitskraefte135

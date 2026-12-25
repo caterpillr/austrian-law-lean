@@ -378,4 +378,13 @@ theorem fassungsgrenzen_131_133_134_148a :
     ingenieurumfang ⟨2017, 7, 17⟩ .beratung .ja = none ∧ (ingenieurumfang ⟨2017, 7, 18⟩ .beratung .ja).isSome = true ∧
     zahntechnikerImMund ⟨2012, 4, 24⟩ muster148 .abformung = none ∧ (zahntechnikerImMund ⟨2012, 4, 25⟩ muster148 .abformung).isSome = true := by decide
 
+/-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
+theorem grenztage_handwerk :
+    (aufsuchenHinterbliebene ⟨2012, 9, 13⟩ true true .keine).isNone = true ∧ (aufsuchenHinterbliebene ⟨2012, 9, 14⟩ true true .keine).isSome = true ∧
+    (bestellungEntgegennehmen ⟨2012, 9, 13⟩ true .anderswo).isNone = true ∧ (bestellungEntgegennehmen ⟨2012, 9, 14⟩ true .anderswo).isSome = true ∧
+    (bezeichnung133 ⟨2012, 9, 13⟩ true .steinmetzmeister).isNone = true ∧ (bezeichnung133 ⟨2012, 9, 14⟩ true .steinmetzmeister).isSome = true ∧
+    (statikDurchBefugten ⟨2017, 7, 17⟩ true true).isNone = true ∧ (statikDurchBefugten ⟨2017, 7, 18⟩ true true).isSome = true ∧
+    (gruendung134 ⟨2017, 7, 17⟩ .nein .anderes .nein).isNone = true ∧ (gruendung134 ⟨2017, 7, 18⟩ .nein .anderes .nein).isSome = true ∧
+    (ingenieurVertretung ⟨2017, 7, 17⟩ true true .gericht).isNone = true ∧ (ingenieurVertretung ⟨2017, 7, 18⟩ true true .gericht).isSome = true := by decide +kernel
+
 end AustrianLawLean.GewO.Handwerk131

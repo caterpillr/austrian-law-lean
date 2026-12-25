@@ -571,4 +571,39 @@ theorem honorar_und_geld :
 theorem fassungsgrenzen_137b_138 :
     nebengeschaefte ⟨2019, 1, 27⟩ .andere = none ∧ (nebengeschaefte ⟨2019, 1, 28⟩ .andere).isSome = true := by decide
 
+/-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
+theorem grenztage_pflichten :
+    (haftungserklaerungGenuegt ⟨2019, 1, 27⟩ .nurEiner true true .ja).isNone = true ∧ (haftungserklaerungGenuegt ⟨2019, 1, 28⟩ .nurEiner true true .ja).isSome = true ∧
+    (haftungSolidarisch ⟨2019, 1, 27⟩ .nein).isNone = true ∧ (haftungSolidarisch ⟨2019, 1, 28⟩ .nein).isSome = true ∧
+    (anmeldungVermittlung ⟨2019, 1, 27⟩ true true true true true).isNone = true ∧ (anmeldungVermittlung ⟨2019, 1, 28⟩ true true true true true).isSome = true ∧
+    (beginnVermittlung ⟨2019, 1, 27⟩ none).isNone = true ∧ (beginnVermittlung ⟨2019, 1, 28⟩ none).isSome = true ∧
+    (wirktGegenDritte ⟨2019, 1, 27⟩ ⟨2019, 1, 1⟩).isNone = true ∧ (wirktGegenDritte ⟨2019, 1, 28⟩ ⟨2019, 1, 1⟩).isSome = true ∧
+    (entzugVermittlung ⟨2019, 1, 27⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ false).isNone = true ∧ (entzugVermittlung ⟨2019, 1, 28⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ false).isSome = true ∧
+    (auslandUnterrichten ⟨2019, 1, 27⟩ true true).isNone = true ∧ (auslandUnterrichten ⟨2019, 1, 28⟩ true true).isSome = true ∧
+    (mitteilungspflichtVermittler ⟨2019, 1, 27⟩ true true).isNone = true ∧ (mitteilungspflichtVermittler ⟨2019, 1, 28⟩ true true).isSome = true ∧
+    (angabenWeiterleitung ⟨2019, 1, 27⟩ .niederlassung ⟨true, true, true, true, true, true⟩).isNone = true ∧ (angabenWeiterleitung ⟨2019, 1, 28⟩ .niederlassung ⟨true, true, true, true, true, true⟩).isSome = true ∧
+    (behoerdeWeiterleitet ⟨2019, 1, 27⟩ .dienstleistung false ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩).isNone = true ∧ (behoerdeWeiterleitet ⟨2019, 1, 28⟩ .dienstleistung false ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩).isSome = true ∧
+    (auslandAufnahme ⟨2019, 1, 27⟩ .dienstleistung false none none).isNone = true ∧ (auslandAufnahme ⟨2019, 1, 28⟩ .dienstleistung false none none).isSome = true ∧
+    (feststellungsbescheid137e ⟨2019, 1, 27⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩ true).isNone = true ∧ (feststellungsbescheid137e ⟨2019, 1, 28⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩ true).isSome = true ∧
+    (aenderungRechtzeitig ⟨2019, 1, 27⟩ ⟨2027, 3, 1⟩ ⟨2027, 1, 20⟩).isNone = true ∧ (aenderungRechtzeitig ⟨2019, 1, 28⟩ ⟨2027, 3, 1⟩ ⟨2027, 1, 20⟩).isSome = true ∧
+    (aenderungBekanntgabe ⟨2019, 1, 27⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩).isNone = true ∧ (aenderungBekanntgabe ⟨2019, 1, 28⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 4⟩).isSome = true ∧
+    (honorarAnspruch ⟨2019, 1, 27⟩ false 0 false none 0).isNone = true ∧ (honorarAnspruch ⟨2019, 1, 28⟩ false 0 false none 0).isSome = true ∧
+    (geldweg ⟨2019, 1, 27⟩ .anderes false).isNone = true ∧ (geldweg ⟨2019, 1, 28⟩ .anderes false).isSome = true ∧
+    (nebenrechtEndet ⟨2019, 1, 27⟩ true).isNone = true ∧ (nebenrechtEndet ⟨2019, 1, 28⟩ true).isSome = true ∧
+    (anzeigepflichtGisa ⟨2019, 1, 27⟩ true).isNone = true ∧ (anzeigepflichtGisa ⟨2019, 1, 28⟩ true).isSome = true := by decide +kernel
+
+/-- Der letzte Tag des Monats; fehlende Mitteilungen; anhängiges Verfahren nur bei der Niederlassung. -/
+theorem aufnahme_raender :
+    auslandAufnahme ⟨2027, 2, 3⟩ .dienstleistung false (some ⟨2027, 1, 4⟩) (some ⟨2027, 1, 4⟩) = some .nein ∧
+    auslandAufnahme ⟨2027, 2, 4⟩ .dienstleistung false (some ⟨2027, 1, 4⟩) (some ⟨2027, 1, 4⟩) = some .offen ∧
+    auslandAufnahme ⟨2027, 2, 5⟩ .dienstleistung false (some ⟨2027, 1, 4⟩) (some ⟨2027, 1, 4⟩) = some .ja ∧
+    auslandAufnahme tag0 .dienstleistung false none none = some .nein ∧
+    auslandAufnahme ⟨2027, 3, 3⟩ .dienstleistung true (some ⟨2027, 1, 4⟩) (some ⟨2027, 1, 4⟩) = some .ja ∧
+    auslandAufnahme ⟨2027, 3, 3⟩ .niederlassung false (some ⟨2027, 1, 4⟩) (some ⟨2027, 1, 4⟩) = some .ja ∧
+    angabenWeiterleitung tag0 .niederlassung ⟨true, true, true, true, true, false⟩ = some false := by decide +kernel
+
+/-- Ein Monat für den Feststellungsbescheid. -/
+theorem bescheid_nach_einem_monat :
+    feststellungsbescheid137e tag0 ⟨2027, 1, 4⟩ ⟨2027, 2, 5⟩ true = some (some .nein) := by decide +kernel
+
 end AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b

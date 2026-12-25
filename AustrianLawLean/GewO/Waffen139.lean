@@ -80,7 +80,7 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 139‘ 12
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 139, 140, 141 und 142 GewO | `waffengewerbe_tabelle`, `ort_waffen`, `begriffe_140`, `voraussetzungen_141`, `nebenrechte_142`
+-- Modultabelle: §§ 139, 140, 141 und 142 GewO | `waffengewerbe_tabelle`, `ort_waffen`, `begriffe_140`, `voraussetzungen_141`, `nebenrechte_142`, `grenztage_waffen`
 
 namespace AustrianLawLean.GewO.Waffen139
 
@@ -351,5 +351,34 @@ theorem nebenrechte_142 :
 theorem fassungsgrenzen_139_141 :
     brauchtWaffengewerbe ⟨2002, 7, 31⟩ .handel .schusswaffeNichtMilitaerisch false = none ∧
     waffenVoraussetzungen ⟨2015, 7, 9⟩ buerger = none ∧ (waffenVoraussetzungen ⟨2015, 7, 10⟩ buerger).isSome = true := by decide
+
+/-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
+theorem grenztage_waffen :
+    (brauchtWaffengewerbe ⟨2002, 7, 31⟩ .handel .schusswaffeNichtMilitaerisch false).isNone = true ∧ (brauchtWaffengewerbe ⟨2002, 8, 1⟩ .handel .schusswaffeNichtMilitaerisch false).isSome = true ∧
+    (ortErlaubt ⟨2002, 7, 31⟩ .feilbietenVerkaufen .sonstwoAussen ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch).isNone = true ∧ (ortErlaubt ⟨2002, 8, 1⟩ .feilbietenVerkaufen .sonstwoAussen ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch).isSome = true ∧
+    (istMilitaerisch ⟨2002, 7, 31⟩ true true false).isNone = true ∧ (istMilitaerisch ⟨2002, 8, 1⟩ true true false).isSome = true ∧
+    (patronenladenIstErzeugung ⟨2002, 7, 31⟩ .handel true).isNone = true ∧ (patronenladenIstErzeugung ⟨2002, 8, 1⟩ .handel true).isSome = true ∧
+    (nebenrecht142 ⟨2002, 7, 31⟩ .patronenLaden ⟨true, true, true, true, true⟩).isNone = true ∧ (nebenrecht142 ⟨2002, 8, 1⟩ .patronenLaden ⟨true, true, true, true, true⟩).isSome = true := by decide +kernel
+
+/-- Jede Tätigkeit der Ausnahmen Z 1 und Z 2 und jede Berechtigung des Abs 4 für sich. -/
+theorem jede_taetigkeit_allein :
+    nichtReglementiert .erzeugung .hiebOderStichwaffe false = true ∧
+    nichtReglementiert .bearbeitung .hiebOderStichwaffe false = true ∧
+    nichtReglementiert .instandsetzung .hiebOderStichwaffe false = true ∧
+    nichtReglementiert .vermieten .hiebOderStichwaffe false = true ∧
+    nichtReglementiert .handel .hiebOderStichwaffe false = true ∧
+    nichtReglementiert .vermittlung .hiebOderStichwaffe false = true ∧
+    nichtReglementiert .gravierenZiselieren .hiebOderStichwaffe false = false ∧
+    nichtReglementiert .instandsetzung .alteOderDekoWaffe false = true ∧
+    nichtReglementiert .vermieten .alteOderDekoWaffe false = true ∧
+    nichtReglementiert .handel .alteOderDekoWaffe false = true ∧
+    nichtReglementiert .vermittlung .alteOderDekoWaffe false = true ∧
+    nichtReglementiert .gravierenZiselieren .alteOderDekoWaffe false = true ∧
+    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨false, true, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨false, false, true, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨false, false, false, true, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨false, false, false, false, true⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .feilbietenVerkaufen .volksbelustigung ⟨true, true, true, false, false⟩ .druckluftCO2Zimmerstutzen = some .gestattet := by decide +kernel
 
 end AustrianLawLean.GewO.Waffen139

@@ -95,7 +95,7 @@ Die Ausnahme der Z 1 nennt zwei Buchstaben mit ‚oder‘; die Richtlinie (EU) 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 137 und 137a GewO | `handy_und_reise`, `begriff_vermittlung`, `formen_und_berufe`, `nebentaetigkeit_bedingungen`, `definitionen_137`
+-- Modultabelle: §§ 137 und 137a GewO | `handy_und_reise`, `begriff_vermittlung`, `formen_und_berufe`, `nebentaetigkeit_bedingungen`, `definitionen_137`, `praemienraender`
 
 namespace AustrianLawLean.GewO.Versicherungsvermittlung137
 
@@ -441,5 +441,11 @@ theorem definitionen_137 :
 
 theorem fassungsgrenzen_137 :
     form ⟨2019, 1, 27⟩ .agentenverhaeltnis = none ∧ (form ⟨2019, 1, 28⟩ .agentenverhaeltnis).isSome = true := by decide
+
+/-- Jahresprämie bei mehrmonatiger Laufzeit; offene Drei-Monats-Grenze bei verschiedenen Antworten. -/
+theorem praemienraender :
+    kleinvermittlungAusgenommen tag0 { handy with praemieCent := 60000, praemienMonate := 12 } = some .ja ∧
+    kleinvermittlungAusgenommen tag0 { handy with praemieCent := 60001, praemienMonate := 12 } = some .nein ∧
+    kleinvermittlungAusgenommen tag0 { reise with dienstleistungBis := ⟨2027, 10, 1⟩ } = some .offen := by decide +kernel
 
 end AustrianLawLean.GewO.Versicherungsvermittlung137

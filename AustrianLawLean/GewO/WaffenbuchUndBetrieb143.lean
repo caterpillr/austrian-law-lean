@@ -360,4 +360,22 @@ theorem anzeigen_147 :
     wirtschaftsministerZustaendig tag0 true .anmeldung = some .ja ∧ wirtschaftsministerZustaendig tag0 true .andere = some .offen ∧
     wirtschaftsministerZustaendig tag0 false .anmeldung = some .offen := by decide +kernel
 
+/-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
+theorem grenztage_betrieb :
+    (bescheidMassnahme ⟨2002, 7, 31⟩ false true false .nein).isNone = true ∧ (bescheidMassnahme ⟨2002, 8, 1⟩ false true false .nein).isSome = true ∧
+    (zustaendigWeitereStaette ⟨2002, 7, 31⟩ true).isNone = true ∧ (zustaendigWeitereStaette ⟨2002, 8, 1⟩ true).isSome = true ∧
+    (waffenbuchFuer ⟨2015, 7, 9⟩ .schusswaffeA).isNone = true ∧ (waffenbuchFuer ⟨2015, 7, 10⟩ .schusswaffeA).isSome = true ∧
+    (inverkehrbringen ⟨2002, 7, 31⟩ voll145).isNone = true ∧ (inverkehrbringen ⟨2002, 8, 1⟩ voll145).isSome = true ∧
+    (nachInstandsetzung ⟨2002, 7, 31⟩ true true true).isNone = true ∧ (nachInstandsetzung ⟨2002, 8, 1⟩ true true true).isSome = true ∧
+    (lpdBeiziehen ⟨2012, 8, 31⟩ true true).isNone = true ∧ (lpdBeiziehen ⟨2012, 9, 1⟩ true true).isSome = true ∧
+    (pflichtenGegenSicherheitsbehoerden ⟨2012, 8, 31⟩ true true).isNone = true ∧ (pflichtenGegenSicherheitsbehoerden ⟨2012, 9, 1⟩ true true).isSome = true ∧
+    (anzeigeRuhenRechtzeitig ⟨2012, 8, 31⟩ ⟨2027, 1, 7⟩ ⟨2027, 1, 28⟩).isNone = true ∧ (anzeigeRuhenRechtzeitig ⟨2012, 9, 1⟩ ⟨2027, 1, 7⟩ ⟨2027, 1, 28⟩).isSome = true ∧
+    (anzeigeEmpfaenger147 ⟨2012, 8, 31⟩ true true).isNone = true ∧ (anzeigeEmpfaenger147 ⟨2012, 9, 1⟩ true true).isSome = true ∧
+    (behoerdeUnterrichtet ⟨2012, 8, 31⟩ .erteilung true true).isNone = true ∧ (behoerdeUnterrichtet ⟨2012, 9, 1⟩ .erteilung true true).isSome = true ∧
+    (wirtschaftsministerZustaendig ⟨2008, 2, 26⟩ true .anmeldung).isNone = true ∧ (wirtschaftsministerZustaendig ⟨2008, 2, 27⟩ true .anmeldung).isSome = true := by decide +kernel
+
+/-- Bei Ein- oder Ausfuhr genügt der Eintrag mit Hinweis. -/
+theorem einfuhr_mit_hinweis :
+    eintragVollstaendig tag0 true false true vollEintrag = some true := by decide +kernel
+
 end AustrianLawLean.GewO.WaffenbuchUndBetrieb143
