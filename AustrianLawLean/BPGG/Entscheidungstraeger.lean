@@ -62,12 +62,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraf: 
 
 ## Spannungen
 
-### Wiederholungsantrag: Beginn der Jahresfrist und Bescheinigung
-**Art:** Wortlaut
 
-**Wortlaut:** § 25 Abs 4: „Anträge auf Zuerkennung oder Erhöhung des Pflegegeldes sind ohne Durchführung eines Ermittlungsverfahrens zurückzuweisen, wenn seit Rechtskraft der letzten Entscheidung noch kein Jahr verstrichen ist und keine wesentliche Änderung der Anspruchsvoraussetzungen glaubhaft bescheinigt ist.“ (`NOR40205190`)
-
-**Modell:** Der Wortlaut sagt nicht, an welchem Tag ein Jahr verstrichen ist. Das Modell rechnet nach Jahren wie im allgemeinen Fristenrecht: Das Jahr endet mit Ablauf des Tages, der nach seiner Zahl dem Tag der Rechtskraft entspricht; am Jahrestag ist es noch nicht verstrichen, am Tag danach schon (`jahrVerstrichen`). Das Gesetz sagt nichts zu einem Rechtskrafttag am 29. Februar; das Modell folgt der Rechenregel von `Datum.plusJahre`.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Wiederholungsantrag: Beginn der Jahresfrist und Bescheinigung.** **Wortlaut:** § 25 Abs 4: „Anträge auf Zuerkennung oder Erhöhung des Pflegegeldes sind ohne Durchführung eines Ermittlungsverfahrens zurückzuweisen, wenn seit Rechtskraft der letzten Entscheidung noch kein Jahr verstrichen ist und keine wesentliche Änderung der Anspruchsvoraussetzungen glaubhaft bescheinigt ist.“ (`NOR40205190`)
+  **Modell:** Der Wortlaut sagt nicht, an welchem Tag ein Jahr verstrichen ist. Das Modell rechnet nach Jahren wie im allgemeinen Fristenrecht: Das Jahr endet mit Ablauf des Tages, der nach seiner Zahl dem Tag der Rechtskraft entspricht; am Jahrestag ist es noch nicht verstrichen, am Tag danach schon (`jahrVerstrichen`). Das Gesetz sagt nichts zu einem Rechtskrafttag am 29. Februar; das Modell folgt der Rechenregel von `Datum.plusJahre`.
 
 ## Befunde
 

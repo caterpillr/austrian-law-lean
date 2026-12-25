@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Strafvollzug: Strafzeit, Strafantritt, gemeinnützige Leistungen und Entlassungstag (§§ 3, 3a, 148, 156a StVG)
@@ -76,8 +77,8 @@ das Modell von Belang:
   Samstag, Sonntag oder Feiertag ist nicht angeordnet und wird nicht gerechnet.
 * **Wochenzahl in § 3a Abs 1:** „bei wöchentlich zehn Arbeitsstunden benötigen würde“: Das Modell rundet auf ganze Wochen auf
   (Lesart; das Gesetz sagt nichts zur Rundung).
-* **Kalender:** Feiertage liefert `AVG.Fristen.kalender2026` (Beispielkalender 2026 und 2027, nicht aus dem Feiertagsruhegesetz
-  geprüft). Ob an einem gesetzlichen Feiertag „Amtsstunden abgehalten werden“, entscheidet die Anstalt; das Modell nimmt an: nein.
+* **Kalender:** Feiertage liefert § 7 Abs 2 ARG (`ARG.Feiertage.istFeiertag`) für jedes Jahr, der Katalog von heute gilt auch für andere Jahre.
+  Ob an einem gesetzlichen Feiertag „Amtsstunden abgehalten werden“, entscheidet die Anstalt; das Modell nimmt an: nein.
 * **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `mehr_vorhaft_nie_spaeter`, `rueckwaerts_amtstag` und die Beispiele.
 * **Vorhaft:** `vorhaft` ist die nach § 38 StGB anzurechnende Zeit in Tagen und gilt als verbüßt; Unterbrechungen und nicht
   eingerechnete Zeiten stehen in `nichtEingerechnet` (§ 99 Abs 4 StVG).
@@ -154,10 +155,11 @@ def Vollzug.rest (v : Vollzug) (t : Tag) : Nat := v.zuVerbuessen - v.verbuesst t
 def Vollzug.endeTag (v : Vollzug) : Tag :=
   Datum.toTag v.antritt + v.nichtEingerechnet + (v.zuVerbuessen - v.vorhaft)
 
-/-- Tage ohne Amtsstunden im Sinn des § 148 Abs 2 StVG: freie Tage des Kalenders (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember)
-    sowie der 31. Dezember und der 2. November, wenn er auf einen Freitag fällt. -/
+/-- Tage ohne Amtsstunden im Sinn des § 148 Abs 2 StVG: Samstag, Sonntag, Feiertag (§ 7 Abs 2 ARG, für jedes Jahr), Karfreitag, 24. und
+    31. Dezember (Satz 3, ohne Stichtag) sowie der 2. November, wenn er auf einen Freitag fällt. -/
 def keineAmtsstunden (t : Tag) : Bool :=
-  frei kalender2026 t
+  decide (5 ≤ wtNr t) || ARG.Feiertage.istFeiertag (Datum.ofTag t) || Grundlagen.Fristende.istKarfreitag t
+    || Grundlagen.Fristende.istHeiligerAbend t
     || (Datum.ofTag t).monat == 12 && (Datum.ofTag t).tag == 31
     || (Datum.ofTag t).monat == 11 && (Datum.ofTag t).tag == 2 && wtNr t == 4
 
@@ -255,7 +257,7 @@ theorem rueckwaerts_amtstag (n t : Nat) (h : ∃ s, s ≤ n ∧ keineAmtsstunden
     · rename_i hk
       simpa using hk
 
-/-- Beispiele (Kalender 2026 und 2027): Endet die Strafzeit am Samstag, 2. Jänner 2027, wird nicht am Freitag, 1. Jänner (Feiertag) entlassen und auch nicht am
+/-- Beispiele (2026 und 2027): Endet die Strafzeit am Samstag, 2. Jänner 2027, wird nicht am Freitag, 1. Jänner (Feiertag) entlassen und auch nicht am
     31. Dezember (nach § 148 Abs 2 Satz 3 ein Tag ohne Entlassung), sondern am Mittwoch, 30. Dezember 2026. Endet sie am Mittwoch, 3. Februar 2027, wird am
     selben Tag entlassen. Endet sie am Karfreitag, 26. März 2027, wird am Donnerstag, 25. März 2027, entlassen. -/
 theorem entlassungstag_beispiele :
@@ -264,6 +266,21 @@ theorem entlassungstag_beispiele :
     entlassungstag (tagNr 2027 3 26) = tagNr 2027 3 25 ∧
     entlassungstag (tagNr 2026 12 31) = tagNr 2026 12 30 := by
   decide
+
+/-- **Befund (2. November):** Amtsfrei ist er nur, wenn er ein Freitag ist (2029); am Dienstag 2027 nicht, ein anderer Freitag
+    im November auch nicht. -/
+theorem keineAmtsstunden_zweiter_november :
+    keineAmtsstunden (AustrianLawLean.AVG.Fristen.tagNr 2029 11 2) = true ∧
+    keineAmtsstunden (AustrianLawLean.AVG.Fristen.tagNr 2027 11 2) = false ∧
+    keineAmtsstunden (AustrianLawLean.AVG.Fristen.tagNr 2029 11 9) = false := by decide +kernel
+
+/-- Auch außerhalb von 2026 und 2027 zählen die Feiertage: Der 1. Mai 2028 (Montag) hat keine Amtsstunden, der 2. Mai wieder; ebenso der
+    Karfreitag, 14. April 2028. Endet die Strafzeit am 1. Mai 2028, wird am Freitag, 28. April, entlassen. -/
+theorem keineAmtsstunden_ausserhalb_der_liste :
+    keineAmtsstunden (tagNr 2028 5 1) = true ∧ keineAmtsstunden (tagNr 2028 5 2) = false ∧
+    keineAmtsstunden (tagNr 2028 4 14) = true ∧ keineAmtsstunden (tagNr 2012 12 24) = true ∧
+    entlassungstag (tagNr 2028 5 1) = tagNr 2028 4 28 := by
+  decide +kernel
 
 /-- Beispiel: Strafe von sechs Monaten, Antritt am 4. Jänner 2027, 20 Tage Untersuchungshaft: Die Strafzeit hat 181 Tage (4. Jänner bis 3. Juli 2027),
     verbüßt ist sie am 14. Juni 2027 (181 − 20 = 161 Tage nach dem Antritt am 4. Jänner). -/

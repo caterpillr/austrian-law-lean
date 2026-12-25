@@ -88,7 +88,7 @@ namespace AustrianLawLean.FinStrG.Beschwerdeverfahren
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open Geltung (seit)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebungBao)
 
 /-! ## Mündliche Verhandlung (§ 160) -/
 
@@ -448,7 +448,7 @@ inductive Aufhebung where
 def aufhebung (a : Aufhebender) (grund : Wertung) (rechtskraft : Option Datum) (heute : Datum) : Aufhebung :=
   let inDerZeit : Wertung := match rechtskraft with
     | none => .offen
-    | some r => rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre r 1) heute
+    | some r => rechtzeitigMitOderOhneVerschiebungBao (Datum.plusJahre r 1) heute
   if !seit .bfgVerhandlung2014 heute then .offen
   else if a = .oberbehoerde true || inDerZeit = .nein then .verboten
   else if a = .bundesfinanzgericht false || grund = .nein then .nichtGeregelt

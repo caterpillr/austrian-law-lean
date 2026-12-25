@@ -124,8 +124,7 @@ SEITEN = [
     ("site/praxisfaelle.md", "praxisfaelle.html"),
     ("site/steuern.md", "steuern.html"),
     ("site/koerperschaften.md", "koerperschaften.html"),
-    ("site/pflichtexemplare.md", "pflichtexemplare.html"),
-    ("site/feiertage.md", "feiertage.html"),
+    ("site/uebersichten.md", "uebersichten.html"),
     ("site/richtlinien.md", "richtlinien.html"),
     ("site/pruefungen.md", "pruefungen.html"),
     ("site/ausprobieren.md", "ausprobieren.html"),
@@ -136,6 +135,27 @@ SEITEN = [
     ("site/ueber.md", "ueber.html"),
     ("site/impressum.md", "impressum.html"),
 ]
+# Übersichtsseiten (eine Alltagsfrage quer über Gesetze oder Länder): (Quelle, Ausgabe, Name im Menü, Satz). Einzige Quelle für
+# den Bau, das Untermenü „Übersichten“ und die Tabelle auf `uebersichten.html`; eine neue Seite braucht nur eine Zeile hier.
+UEBERSICHT_SEITEN = [
+    ("site/altersgrenzen.md", "altersgrenzen.html", "Altersgrenzen", "Was ab welchem Geburtstag gilt, von der Geburt bis zur Pension."),
+    ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
+    ("site/pflichtexemplare.md", "pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
+]
+SEITEN += [(quelle, ausgabe) for quelle, ausgabe, _, _ in UEBERSICHT_SEITEN]
+
+
+def uebersicht_untermenue() -> list[tuple]:
+    """Untermenü „Übersichten“: zuerst „Alle Übersichten“ mit Trennstrich, dann je Seite aus `UEBERSICHT_SEITEN`."""
+    return [("uebersichten.html", "Alle Übersichten", True)] + [(ausgabe, name) for _, ausgabe, name, _ in UEBERSICHT_SEITEN]
+
+
+def uebersichten_tabelle() -> str:
+    """Die Tabelle der Seite `uebersichten.html` (Markdown)."""
+    return "\n".join(["| Übersicht | Worum es geht |", "|---|---|"]
+                     + [f"| [{name}]({ausgabe}) | {satz} |" for _, ausgabe, name, satz in UEBERSICHT_SEITEN])
+
+
 # Das Menü: einzige Quelle für die Navigation jeder Seite und für die Übersicht auf der Startseite (`<!-- EINSTIEG -->`).
 # Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite[, Untermenü]).
 # Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name[, Trenner]); es klappt im Kopf seitlich auf und fehlt auf der
@@ -167,8 +187,7 @@ MENUE = [
         ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
         ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
         ("ausprobieren.html", "Selbst ausprobieren", "Einen Vertrag selbst prüfen lassen, Schritt für Schritt."),
-        ("pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
-        ("feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
+        ("uebersichten.html", "Übersichten", "Eine Frage quer über Gesetze oder Länder, als Tabelle.", uebersicht_untermenue()),
     ]),
     ("Erkenntnisse", "Was beim genauen Lesen der Gesetze sichtbar wird.", [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
@@ -1515,7 +1534,8 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
 
 
 # Markdown-Tabellen, die sortier- und filterbar werden (`web/src/scripts/tabelle.ts`, AGENTS.md 3c): Kopfzeile → Filter je Spalte
-SORTIERBARE_MD_TABELLEN = {("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text"),
+SORTIERBARE_MD_TABELLEN = {("Alter", "Was sich ändert", "Ab wann", "Gesetz und Modell"): ("zahl", "text", "wahl", "text"),
+                           ("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text"),
                            ("Bereich", "Merkmal", "Offenes Recht", "dieses Projekt"): ("wahl", "text", "text", "text")}
 
 
@@ -1753,6 +1773,7 @@ FRAGEN_GRUPPE = {
     "AbfallGemeinden": 4,
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Opferfuersorge": 2,  # AustrianLawLean/Fragen/Opferfuersorge.lean
+    "AlterAbWann": 1,  # AustrianLawLean/Fragen/AlterAbWann.lean (Mitversicherung, Religion)
     "Zivildienst": 7,  # AustrianLawLean/Fragen/Zivildienst.lean (wie Wehrpflicht)
     "Aufzugsbetrieb": 2,  # AustrianLawLean/Fragen/Aufzugsbetrieb.lean (Landesrecht: Betrieb von Aufzügen)
     "FamilienbeihilfeAnspruch": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAnspruch.lean
@@ -1811,6 +1832,7 @@ FRAGEN_GRUPPE = {
     "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
+    "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "GemeindeSitzung": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean
@@ -1834,7 +1856,7 @@ FRAGEN_GRUPPE = {
     "Veranstaltungen": 6, "Grundverkehr": 3, "Rettungsdienst": 2, "Nachtschwerarbeit": 2, "Zeugengebuehr": 7, "Volksanwaltschaft": 7, "Kuenstler": 2,
     "KleingartenFristen": 3, "KleingartenRueckforderung": 3, "BPGGAnspruchsuebergang": 2, "PflegegeldUeberleitung1993": 2, "SozialhilfeKaernten": 2, "Jahresfrist": 2, "JahresfristObergrenze": 2, "VwGGAufwandersatzAllaussagen": 7, "KorruptionAllaussagen": 6, "UnterlassungVerhinderungAllaussagen": 6, "VolksanwaltschaftAllaussagen": 7, "RechnungshofPruefung": 7, "VerbrechensopferAntrag": 6, "Staatsbuergerschaft": 7, "Landtagswahl": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "TestamentZerstoerung": 1, "Notargebuehren": 1, "Notariatstarif": 1, "Teuerungszuschuesse": 2, "Studentenheim": 3, "GrundverkehrDrei": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Flugabgabe": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "KfzsteuernAllaussagen": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Biersteuer": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "BPraesWahlTag": 7, "Waehlerevidenz": 7, "WaehlerevidenzVerlegung": 7, "Europawahl": 7, "EuropawahlAblauf": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Kinderbildung": 2, "Hausbesorger": 2, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Freiwilligenorganisation": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "ParteienSpendenGrenzen": 7, "LandesParteienfoerderung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "KuendigungDauerschuld": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Wohnbaufoerderungsbeitrag": 3, "Aufenthalt": 7, "AuslBGPunkte": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "KinderbetreuungsgeldAllaussagen": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3, "CampingplatzWeitere": 3, "CampingplatzVerfahren": 3, "SammlungenPflichten": 6, "LandesAbfall": 4,  # AustrianLawLean/Fragen/LandesAbfall.lean (Landesrecht: Abfallwirtschaft)
      "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "SozialhilfeLaender": 2, "SozialhilfeLaender3": 2, "SozialhilfeAnsprueche": 2, "KinderbildungAusnahmen": 2, "MindestsicherungTirol": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7, "WohnbauBestand": 3, "SchlechtwetterVerfahren": 2, "WohnbaufoerderungSalzburg": 3,
-    "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
+    "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "OoeUferschutz": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
     "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7,
     "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
@@ -1856,6 +1878,7 @@ FRAGEN_GRUPPE = {
     "StrassenRest": 3,  # AustrianLawLean/Fragen/StrassenRest.lean (Bauen neben Landesstraßen, vier weitere Länder)
     "StrassenEnteignung": 3,  # AustrianLawLean/Fragen/StrassenEnteignung.lean (Enteignung für Landesstraßen)
     "Heime": 2,  # AustrianLawLean/Fragen/Heime.lean (Landes-Heimrecht: Anzeigen, Fristen, Anwendungsbereich)
+    "HeimeVertiefung": 2,  # AustrianLawLean/Fragen/HeimeVertiefung.lean (wie Heime)
     # Wiener Garagengesetz (Stellplätze, Ladepunkte, Aufstiegshilfe): wie Parken
     "Garagen": 6,
     "GaragenUmfang": 6,
@@ -2163,8 +2186,12 @@ def menue_pruefen() -> None:
     unter = [z for _, _, eintraege in MENUE for e in eintraege for z, *_ in (e[3] if len(e) > 3 else [])]
     for z in {z for z in unter if unter.count(z) > 1}:
         raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
+    nur_unter = {ausgabe for _, ausgabe, _, _ in UEBERSICHT_SEITEN}  # stehen nur im Untermenü
+    for z in nur_unter:
+        if unter.count(z) != 1 or z in ziele:
+            raise SystemExit(f"FEHLER: {z} muss genau einmal im Untermenü „Übersichten“ von MENUE stehen (site/build.py)")
     for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
-        if ausgabe != "index.html" and ziele.count(ausgabe) != 1:
+        if ausgabe != "index.html" and ausgabe not in nur_unter and ziele.count(ausgabe) != 1:
             raise SystemExit(f"FEHLER: {ausgabe} steht {ziele.count(ausgabe)}-mal in MENUE (site/build.py), erwartet: genau einmal")
 
 
@@ -3101,6 +3128,7 @@ def main() -> None:
             "AUSPROBIEREN_BEISPIELE": lambda: ausprobieren_tabelle(ausprobieren_liste),
             "UMFANG_KARTE": umfang_karte_block,
             "KATALOGE": kataloge_block,
+            "UEBERSICHTEN": uebersichten_tabelle,
             **{f"GRUNDRECHTE_{name}": block for name, block in grundrechte_bloecke.items()},
         }
         for name, erzeugen in platzhalter.items():  # nur erzeugen, wo der Platzhalter steht (jeder setzt Einschübe)
@@ -3149,10 +3177,12 @@ def main() -> None:
         einschuebe, EINSCHUEBE = EINSCHUEBE, None
         titel, teile = einschub_teile(text, einschuebe, ausgabe in MIT_INHALTSVERZEICHNIS, "", ausgabe)
         teile = [{"html": nach_md(x["html"])} if "html" in x else x for x in teile]
+        # Seiten, die nur im Untermenü stehen, gehören zur Hauptseite „Übersichten“
+        aktuell = "uebersichten.html" if any(ausgabe == u[1] for u in UEBERSICHT_SEITEN) else ausgabe
         if einschuebe:
-            eintragen(titel, ausgabe, teile=teile)
+            eintragen(titel, aktuell, pfad=ausgabe, teile=teile)
         else:
-            eintragen(titel, ausgabe, body=teile[0]["html"])
+            eintragen(titel, aktuell, pfad=ausgabe, body=teile[0]["html"])
 
     # Eigene Unterseiten (je Fall, Prüfung, Frage, Spannung …); Steuern und Grundrechte baut Astro aus eigenen Daten
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),

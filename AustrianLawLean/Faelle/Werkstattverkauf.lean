@@ -107,14 +107,14 @@ theorem betriebsuebergang :
   decide
 
 /-- Teil 2: Berger ist kein Gesamtrechtsnachfolger und hat durch Vorbehalt abgelehnt; Sabine kann binnen
-    eines Monats widersprechen (null Monate nach der Ablehnung), nach zwei Monaten nicht. Hätte Berger die
+    eines Monats widersprechen (Ablehnung am 10. März 2027, Widerspruch am selben Tag), am 10. Mai nicht mehr. Hätte Berger die
     Pensionszusage übernommen und den Bestandschutz, gäbe es keinen Widerspruch. -/
 theorem sabine_pension :
     Betriebsuebergang.pensionszusage false true = .abgelehnt ∧
-    Betriebsuebergang.widerspruchMoeglich true false 0 = true ∧
-    Betriebsuebergang.widerspruchMoeglich true false 2 = false ∧
-    Betriebsuebergang.widerspruchMoeglich true true 0 = false := by
-  decide
+    Betriebsuebergang.widerspruchMoeglich (AustrianLawLean.Grundlagen.Fristende.argKalender) true false ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    Betriebsuebergang.widerspruchMoeglich (AustrianLawLean.Grundlagen.Fristende.argKalender) true false ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ = .nein ∧
+    Betriebsuebergang.widerspruchMoeglich (AustrianLawLean.Grundlagen.Fristende.argKalender) true true ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .nein := by
+  decide +kernel
 
 /-- Daniels Klausel: Arbeiter (§ 2c AVRAG), volljährig, 6 Monate, im Geschäftszweig, 4 300 Euro; die Unbilligkeit ist
     ausdrücklich verneint (Annahme dieses Falls, eine Wertung). -/

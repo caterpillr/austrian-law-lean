@@ -268,7 +268,7 @@ def fristsetzungsantrag (tag verpflichtetSeit : Datum) (wer : Saeumig) (saeumig 
   else if nachgeholt || Datum.lt tag verpflichtetSeit then some .nein
   else if !seit .zuschlag2014 tag then some (if wer = .finanzstrafbehoerde then saeumig else .offen)
   else if wer ≠ .finanzstrafbehoerde then some .nein
-  else some (Wertung.und saeumig (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (plusJahre verpflichtetSeit 2) tag))
+  else some (Wertung.und saeumig (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebungBao (plusJahre verpflichtetSeit 2) tag))
 
 /-- Beispiele und Grenztage: Verpflichtung am 2. März 2024 (ein Samstag), Antrag bis 2. März 2026 (Montag); gegen den Spruchsenat nie. -/
 theorem finstrg_fristsetzungsantrag_beispiele :

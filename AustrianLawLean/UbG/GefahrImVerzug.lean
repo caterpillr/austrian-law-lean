@@ -37,18 +37,8 @@ einer Weigerung. `gegenWeigerung` folgt dem Gerichtshof bei der Ablehnung durch 
 entspricht. Entspricht sie ihm nicht, so ist die Zustimmung des Vertreters und die gerichtliche Entscheidung im Eilfall nicht erforderlich (§ 37 iVm § 36a Abs 1 Z 2; ebenso § 254 Abs 3
 ABGB und die ErläutRV zu § 36a). Zur neuen Fassung wurde keine Entscheidung gefunden.
 
-### Eilfall und verbindliche Patientenverfügung
-
-**Art:** Wortlaut
-
-§ 37 erwähnt die Patientenverfügung nicht. § 253 Abs 4 ABGB sagt für eine nicht entscheidungsfähige Person, die die Behandlung in einer verbindlichen Verfügung abgelehnt hat (ohne Hinweise auf
-deren Unwirksamkeit), dass die Behandlung ohne Befassung eines Vertreters unterbleiben muss; das spricht am ehesten für ‚auch im Eilfall nicht‘ (so rechnet `ABGB.ErwachsenenschutzBehandlung`).
-§ 12 PatVG lässt die medizinische Notfallversorgung nur unberührt, wenn die Suche nach einer Verfügung Leben oder Gesundheit ernstlich gefährden würde;
-für eine bekannte verbindliche Verfügung sagt er nichts, und ob § 253 Abs 4 neben § 37 UbG gilt, sagt keine der beiden Vorschriften. 7 Ob 168/18h ist zur Ablehnung durch eine einsichtsfähige Person ergangen, nicht zur Verfügung. `gegenWeigerung` gibt bei
-Gefahr im Verzug `.offen`.
-
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-
+* **Eilfall und verbindliche Patientenverfügung.** § 37 erwähnt die Patientenverfügung nicht. § 253 Abs 4 ABGB sagt für eine nicht entscheidungsfähige Person, die die Behandlung in einer verbindlichen Verfügung abgelehnt hat (ohne Hinweise auf deren Unwirksamkeit), dass die Behandlung ohne Befassung eines Vertreters unterbleiben muss; das spricht am ehesten für ‚auch im Eilfall nicht‘ (so rechnet `ABGB.ErwachsenenschutzBehandlung`). § 12 PatVG lässt die medizinische Notfallversorgung nur unberührt, wenn die Suche nach einer Verfügung Leben oder Gesundheit ernstlich gefährden würde; für eine bekannte verbindliche Verfügung sagt er nichts, und ob § 253 Abs 4 neben § 37 UbG gilt, sagt keine der beiden Vorschriften. 7 Ob 168/18h ist zur Ablehnung durch eine einsichtsfähige Person ergangen, nicht zur Verfügung. `gegenWeigerung` gibt bei Gefahr im Verzug `.offen`.
 * **Starke Schmerzen.** § 37 und § 253 Abs 3 ABGB nennen starke Schmerzen, § 173 Abs 3 ABGB (Minderjährige) nicht.
 * **Wen verständigen?** „den Vertreter“ ist im Sinn des § 2 Abs 3 Z 12 jeder Vertreter; die Erläuterungen verlangen den Patientenanwalt auch neben einem anderen Vertreter.
 

@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
 /-!
 # Rechnung (§ 11 UStG 1994)
 
@@ -151,6 +152,10 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: § 11 UStG 1994, VwGH Ra 2026/13/0071 | `voll_genuegt_klein`, `klein_ohne_uid_genuegt`, `grenze_400`, `uid_empfaenger_ab_10000`, `reverse_charge_ohne_steuerausweis`, `leistungsdatum_pflicht`
 
 namespace AustrianLawLean.UStG.Rechnung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
 
 /-! ## Die Rechnung und ihr Umfeld -/
 
@@ -515,9 +520,10 @@ example : mangel { sonderfall := .keiner, reverseChargeEu := true } { gesamtbetr
 /-! ## Rechnungsausstellung und Steuerschuld -/
 
 /-- § 11 Abs 1 Z 1 Satz 4: Die Rechnung ist innerhalb von sechs Monaten nach Ausführung des Umsatzes
-    auszustellen (Monate als Zahlen). -/
-def fristEingehalten (leistungMonat ausstellungMonat : Nat) : Bool :=
-  decide (ausstellungMonat ≤ leistungMonat + 6)
+    auszustellen: bis zum Tag, der dem Tag der Ausführung (`leistung`) sechs Monate später entspricht. Ob ein Ende an
+    einem freien Tag rückt, sagt das Gesetz nicht (`offen` bis zum spätesten Ende). -/
+def fristEingehalten (leistung ausstellung : Datum) (k : Fristende.Fristkalender := Fristende.argKalender) : Wertung :=
+  inFristVerschiebungOffen k (leistung.plusMonate 6) ausstellung
 
 /-- § 11 Abs 12 und 14: Wer mehr Steuer ausweist, als er schuldet, schuldet den ausgewiesenen
     Betrag (ohne Berichtigung); wer ohne Leistung oder als Nichtunternehmer Steuer ausweist, schuldet
@@ -526,7 +532,10 @@ def fristEingehalten (leistungMonat ausstellungMonat : Nat) : Bool :=
 def schuldetAufGrundRechnung (ausgewiesen geschuldet : Nat) (berichtigt : Bool) : Nat :=
   if berichtigt then 0 else ausgewiesen - geschuldet
 
-example : fristEingehalten 1 7 = true ∧ fristEingehalten 1 8 = false := by decide
+example : fristEingehalten ⟨2027, 1, 15⟩ ⟨2027, 7, 15⟩ = .ja ∧ fristEingehalten ⟨2027, 1, 15⟩ ⟨2027, 7, 16⟩ = .nein ∧
+    fristEingehalten ⟨2027, 1, 15⟩ ⟨2027, 7, 31⟩ = .nein ∧ fristEingehalten ⟨2027, 1, 30⟩ ⟨2027, 7, 30⟩ = .ja ∧
+    fristEingehalten ⟨2027, 1, 31⟩ ⟨2027, 7, 31⟩ = .ja ∧ fristEingehalten ⟨2027, 1, 31⟩ ⟨2027, 8, 2⟩ = .offen := by
+  decide +kernel
 
 example : schuldetAufGrundRechnung 20000 10000 false = 10000 ∧
     schuldetAufGrundRechnung 20000 10000 true = 0 ∧ schuldetAufGrundRechnung 10000 10000 false = 0 := by

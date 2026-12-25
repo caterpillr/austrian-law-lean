@@ -22,7 +22,7 @@ Die Zeilenarten (erste Spalte); die letzte Spalte ist jeweils das Ergebnis, die 
 * `H  Jahr  Feiertage`: die Feiertage des § 7 Abs 2 ARG (`ARG.Feiertage.feiertage`), aufsteigend, durch `;` getrennt, Jahre 2000 bis 2200.
 * `F  Tag  Regel  Ende`: Fristende eines rechnerischen Endes an einem Tag (`Fristende.Regel.ende`, Kalender `argKalender`) für die Regeln
   `abgb903`, `art5_kf_ja`, `art5_kf_nein` (Karfreitag als notifizierter Tag ja/nein), `art5_offen` (Notifikation offen: `Ende.offen`
-  oder `Ende.am`), `avg33`, `zpo126`.
+  oder `Ende.am`), `avg33`, `bao108`, `zpo126`.
 
 Gültig ist das Kalendermodul nur ab dem Jahr 2000, darum beginnen alle Raster dort. Keine Rechtsauskunft. Siehe README.
 -/
@@ -111,6 +111,7 @@ def main : IO Unit := do
     puffer := puffer ++ s!"F\t{s}\tart5_kf_nein\t{ende .art5 .nein d}\n"
     puffer := puffer ++ s!"F\t{s}\tart5_offen\t{ende .art5 .offen d}\n"
     puffer := puffer ++ s!"F\t{s}\tavg33\t{ende .avg33 .nein d}\n"
+    puffer := puffer ++ s!"F\t{s}\tbao108\t{ende .bao108 .nein d}\n"
     puffer := puffer ++ s!"F\t{s}\tzpo126\t{ende .zpo126 .nein d}\n"
     puffer ← spuelen puffer
   out.putStr puffer

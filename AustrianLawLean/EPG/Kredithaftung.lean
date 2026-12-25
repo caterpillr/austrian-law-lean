@@ -102,7 +102,13 @@ def buergeBelangbar (forderung hereingebracht : Nat) (z1 z2 z3 : Schritt) (fall1
 def einwendungGesperrt (rechtzeitigVerkuendet : Wertung) (inEigenerPerson : Bool) (hauptschuldnerKann : Wertung) : Wertung :=
   AustrianLawLean.EheG.Kredithaftung.einwendungGesperrt983 rechtzeitigVerkuendet inEigenerPerson hauptschuldnerKann
 
-/-- § 25a KSchG, nach § 43 Abs 1 Z 9 EPG sinngemäß für eingetragene Partner: Muss der Kreditunternehmer belehren? -/
+/-- § 25a KSchG, nach § 43 Abs 1 Z 9 EPG sinngemäß für eingetragene Partner: Muss der Kreditunternehmer belehren?
+    * @key 20006586/p43/abs1/satz1
+    * @key 20006586/p43/abs1/z9
+    * @nicht-modelliert 20006586/p43/abs1/z1-8: Verweise auf andere Gesetze; hier nicht gerechnet.
+    * @nicht-modelliert 20006586/p43/abs1/z10-27: Verweise auf andere Gesetze; hier nicht gerechnet.
+    * @nicht-modelliert 20006586/p43/abs2: Bäuerliches Erbrecht.
+    * @nicht-modelliert 20006586/p43/abs3: Schwägerschaft. -/
 def belehrungspflichtig (kreditUnternehmer : Bool) (fall : Fall25a) : Bool :=
   AustrianLawLean.KSchG.Interzession.belehrungspflichtig kreditUnternehmer fall
 

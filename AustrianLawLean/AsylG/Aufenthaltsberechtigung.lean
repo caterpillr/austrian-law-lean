@@ -588,7 +588,7 @@ example :
     verlaengerungsweg false true true = .voraussetzungenFehlen ∧
     verlaengerungsweg true true true = .mitteilungAnNAGBehoerde ∧
     verlaengerungsweg true false true = .bundesamtErteilt ∧
-    beginnVerlaengert 6 = .anschluss ∧ beginnVerlaengert 7 = .ausstellung ∧
+    beginnVerlaengert ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ = .anschluss ∧ beginnVerlaengert ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ = .ausstellung ∧
     entscheidungsfristMonate = 4 := by
   decide
 

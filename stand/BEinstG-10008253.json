@@ -200,6 +200,20 @@
       "kurz": "BEinstG",
       "gesetzesnummer": "10008253",
       "art": "Art. 2 §",
+      "nummer": "8a",
+      "dokumentnummer": "NOR12116775",
+      "hash": "sha256:a73f512381a2e5406c5735c880b78347f1832247b9fde82d881fd7d6c3ce5293",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Entgeltfortzahlung.lean"
+      ],
+      "notiz": "nur Krankheit: Verständigung des Behindertenausschusses"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
       "nummer": "9",
       "dokumentnummer": "NOR40124735",
       "hash": "sha256:9fac42e32006fa076ccd02bceac7bfbd0daa78ed1bfd8553c4865e577451c4ab",

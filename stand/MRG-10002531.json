@@ -70,6 +70,7 @@
         "AustrianLawLean/Faelle/Mietshaus.lean",
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/GrStG/Steuer.lean",
+        "AustrianLawLean/MRG/Gemeinschaftsanlagen.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",

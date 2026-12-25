@@ -31,6 +31,7 @@ Abfrage am 23. Dezember 2026 nach Norm § 30a: VwGH 5, Justiz 0 Treffer. Das Bun
 
 * **Die Grenze je Jahr war von Juli 2024 bis Ende 2025 weggefallen** (`grenzen_im_lauf_der_zeit`): 30 000 Euro aus einem Jahr waren 2023 zu viel, 2025 nicht.
 * **Sprung bei 50 000 Euro** (`satz_sprung`): Ein Cent mehr hebt den Zuschlag von 5 000 auf 7 500 Euro.
+* **Der 24. Dezember war bei der BAO immer frei** (`zustimmungsfrist_heiligabend_2012`): Vierzehn Tage nach dem 10. Dezember 2012 endeten erst am 27. Dezember, obwohl § 33 AVG den 24. Dezember erst seit 2013 nennt.
 
 **Annahmen:** ‚Festsetzung‘ ist der Tag, an dem der Bescheid bekanntgegeben ist. Fristen enden an einem Samstag, Sonntag oder Feiertag, am Karfreitag und am 24. Dezember erst am nächsten Werktag (§ 108 Abs 3 BAO). Die Erhöhung ist auf ganze Cent abgerundet.
 
@@ -47,7 +48,7 @@ Abfrage am 23. Dezember 2026 nach Norm § 30a: VwGH 5, Justiz 0 Treffer. Das Bun
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 30a FinStrG (Verkürzungszuschlag: Betragsgrenzen in vier Fassungen, Satz, Zustimmung binnen 14 Tagen, Zahlung binnen eines Monats, Ausschlüsse), VwGH 2012/16/0090, 2012/16/0059 | `grenzen_im_lauf_der_zeit`, `satz_sprung`, `festsetzung_faelle`, `straffrei_faelle`
+-- Modultabelle: § 30a FinStrG (Verkürzungszuschlag: Betragsgrenzen in vier Fassungen, Satz, Zustimmung binnen 14 Tagen, Zahlung binnen eines Monats, Ausschlüsse), VwGH 2012/16/0090, 2012/16/0059 | `grenzen_im_lauf_der_zeit`, `satz_sprung`, `festsetzung_faelle`, `straffrei_faelle`, `zustimmungsfrist_heiligabend_2012`
 
 namespace AustrianLawLean.FinStrG.Verkuerzungszuschlag
 
@@ -161,7 +162,7 @@ structure Antrag where
   deriving DecidableEq, Repr
 
 /-- § 30a Abs 1: Ende der vierzehn Tage für Zustimmung oder Antrag. -/
-def zustimmungsfrist (nachforderungFestgesetzt : Datum) : Ende := Regel.avg33.ende argKalender (Datum.plusTage nachforderungFestgesetzt 14).toTag
+def zustimmungsfrist (nachforderungFestgesetzt : Datum) : Ende := Regel.bao108.ende argKalender (Datum.plusTage nachforderungFestgesetzt 14).toTag
 
 /-- § 30a Abs 1 und 2: Sind die Erfordernisse des Abs 1 erfüllt? Es gibt Nachforderungen mit Verdacht, sie halten die Grenzen ein, der Abgabepflichtige hat verzichtet und rechtzeitig zugestimmt. -/
 def erfordernisseAbs1 (festsetzung : Datum) (a : Antrag) : Wertung :=
@@ -190,6 +191,10 @@ theorem festsetzung_faelle :
     festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with nachforderungen := [⟨2023, 2000000, false⟩] } = .nein ∧ festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with nachforderungen := [] } = .nein := by
   decide +kernel
 
+/-- § 108 Abs 3 BAO kennt den 24. Dezember ohne Stichtag: 14 Tage nach dem 10. Dezember 2012 enden erst am 27. Dezember 2012. -/
+theorem zustimmungsfrist_heiligabend_2012 :
+    zustimmungsfrist ⟨2012, 12, 10⟩ = .am (Datum.toTag ⟨2012, 12, 27⟩) := by decide +kernel
+
 /-! ## Straffreiheit durch Zahlung (§ 30a Abs 1 Satz 2 bis 4, Abs 3) -/
 
 /-- § 30a Abs 1: Monate für die Zahlung der Nachforderung: einer; seit 20. Juli 2024 mit Zahlungserleichterung bis zu sechs. Für die Erhöhung bleibt es stets bei einem. -/
@@ -199,7 +204,7 @@ def zahlungsmonate (festsetzung : Datum) (bewilligt : Option Nat) : Nat :=
   | some n => if seit .novelle2024 festsetzung then max 1 (min n 6) else 1
 
 /-- Letzter Tag einer Frist von `n` Monaten ab `d` nach § 108 BAO. -/
-def monatsende (d : Datum) (n : Nat) : Ende := Regel.avg33.ende argKalender (Datum.plusMonate d n).toTag
+def monatsende (d : Datum) (n : Nat) : Ende := Regel.bao108.ende argKalender (Datum.plusMonate d n).toTag
 
 /-- § 30a Abs 1 Satz 2 bis 4: Ist rechtzeitig gezahlt? `erhoehungBezahlt`, `nachforderungBezahlt`: Tag der gänzlichen Entrichtung mit schuldbefreiender Wirkung. -/
 def rechtzeitigGezahlt (nachforderungFestgesetzt erhoehungFestgesetzt : Datum) (bewilligt : Option Nat) (nachforderungBezahlt erhoehungBezahlt : Option Datum) : Wertung :=

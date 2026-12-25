@@ -95,6 +95,12 @@ Zitate:
   Schusswaffen binnen zwei Wochen nach Eintritt der Rechtskraft des Bescheides einem Berechtigten zu
   überlassen.“
 
+* **§ 35 Abs 1 WaffG** (`NOR40271917`, Schusswaffen der Kategorie C): „Die Behörde hat verlässlichen Menschen, die das 21. Lebensjahr
+  vollendet haben und die für den Besitz einer Schusswaffe der Kategorie C eine Rechtfertigung (§ 22 Abs. 1) anführen können, auf Antrag eine
+  Waffenbesitzkarte auszustellen.“ „Die Ausstellung einer Waffenbesitzkarte an verlässliche Menschen, die das 18. Lebensjahr vollendet
+  haben, liegt im Ermessen der Behörde; der Antragsteller hat den Nachweis zu erbringen, dass der Besitz einer solchen Waffe für die
+  Ausübung seines Berufes, des Schießsports oder der Jagd erforderlich ist oder er Angehöriger einer traditionellen Schützenvereinigung ist.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -110,6 +116,8 @@ Abfrage: `ris.py judikatur "WaffG §21" --gericht Vwgh --text` (die ersten zehn 
 
 ## Befunde
 
+* **Kategorie C (`waffenbesitzkarteC_alter`):** Wer verlässlich ist und einen Grund hat, bekommt die Karte für Gewehre der Kategorie C ab 21;
+  zwischen 18 und 20 nur im Ermessen, mit Nachweis für Beruf, Sport oder Jagd.
 * **Ermessen ist kein Anspruch (`ermessen_ist_kein_anspruch`):** Wer das Mindestalter nicht erreicht,
   keinen EWR-Bezug hat oder keine Rechtfertigung vorbringt, hat keinen Anspruch auf die Waffenbesitzkarte;
   das Modell gibt in diesen Fällen `Entscheidung.ermessen` oder `Entscheidung.versagt` aus, nie
@@ -358,6 +366,26 @@ def Entscheidung.rang : Entscheidung → Nat
   | .ermessen => 1
   | .anspruch => 2
   | .offen => 0
+
+/-- § 35 Abs 1: Waffenbesitzkarte für Schusswaffen der Kategorie C. Anspruch ab 21 für Verlässliche mit Rechtfertigung; ab 18 im
+Ermessen, wenn die Erforderlichkeit (Beruf, Schießsport, Jagd) nachgewiesen ist oder die Person einer traditionellen
+Schützenvereinigung angehört (`erforderlich`, eine Beurteilung der Behörde). -/
+def waffenbesitzkarteC (alter : Nat) (verlaesslich rechtfertigt : Bool) (erforderlich : Wertung) : Entscheidung :=
+  if !verlaesslich then .versagt
+  else if 21 ≤ alter && rechtfertigt then .anspruch
+  else if 18 ≤ alter then
+    match erforderlich with
+    | .ja => .ermessen
+    | .nein => .versagt
+    | .offen => .offen
+  else .versagt
+
+/-- § 35 Abs 1: mit 21 und Rechtfertigung Anspruch; mit 20 nur Ermessen bei Nachweis; unter 18 und bei Unverlässlichkeit nie. -/
+theorem waffenbesitzkarteC_alter :
+    waffenbesitzkarteC 21 true true .nein = .anspruch ∧ waffenbesitzkarteC 20 true true .ja = .ermessen ∧
+    waffenbesitzkarteC 20 true true .nein = .versagt ∧ waffenbesitzkarteC 20 true true .offen = .offen ∧
+    waffenbesitzkarteC 18 true false .ja = .ermessen ∧ waffenbesitzkarteC 17 true true .ja = .versagt ∧
+    waffenbesitzkarteC 30 false true .ja = .versagt ∧ waffenbesitzkarteC 30 true false .nein = .versagt := by decide
 
 /-- § 21 Abs 1 und 1a: Mindestalter für die Waffenbesitzkarte. Mit gültiger Jagdkarte und Nachweis
     der jagdlichen Erforderlichkeit (`jagdErf`, die entschiedene Wertung `jagdErforderlich`, `true` für `ja`) 21 Jahre, sonst 25. -/

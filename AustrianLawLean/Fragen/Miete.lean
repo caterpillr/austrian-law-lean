@@ -153,4 +153,27 @@ theorem frage_aufzug_nie_benuetzt :
     MRG.Gemeinschaftsanlagen.anteil .voll false true false false 60 600 300000 = some 30000 := by
   decide
 
+/-! ## Betriebskostenabrechnung -/
+
+/-- **Frage:** Ihr Vermieter rechnet die Betriebskosten pauschal ab, hat die Abrechnung für das Vorjahr im Haus aufgelegt und
+    lässt Sie in die Belege schauen. Im Mai schickt er Ihnen eine Nachzahlung. Müssen Sie zahlen?
+    **Antwort:** Ja, wenn das MRG für Ihre Wohnung voll gilt und Sie zum übernächsten Zinstermin nach der Abrechnung noch
+    Mieter sind. Ein bloßes Schreiben ohne Auflage und Belegeinsicht genügt nicht (OGH RS0070049). Fällig ist die
+    Nachzahlung erst an diesem Termin (§ 21 Abs 3 MRG). -/
+theorem frage_betriebskosten_nachzahlung :
+    MRG.Gemeinschaftsanlagen.geltendMitPauschale .voll ⟨2028, 3, 1⟩ ⟨2029, 5, 15⟩ .ja .ja = .ja ∧
+    MRG.Gemeinschaftsanlagen.geltendMitPauschale .voll ⟨2028, 3, 1⟩ ⟨2029, 5, 15⟩ .nein .nein = .nein ∧
+    MRG.Gemeinschaftsanlagen.saldoTrifft .voll ⟨2029, 5, 15⟩ 5 ⟨2020, 1, 1⟩ none = .ja ∧
+    MRG.Gemeinschaftsanlagen.saldoTermin ⟨2029, 5, 15⟩ 5 = ⟨2029, 7, 5⟩ := by
+  decide +kernel
+
+/-- **Frage:** Ihr Vermieter legt erst im Februar 2029 eine Abrechnung mit Betriebskosten, die 2027 fällig waren. Müssen Sie
+    nachzahlen? **Antwort:** Nein, wenn das MRG für Ihre Wohnung voll gilt. Bei einer Pauschale muss der Vermieter die Kosten
+    grundsätzlich bis Ende 2028 geltend machen, hier bis 2. Jänner 2029, weil der 31. Dezember 2028 ein Sonntag ist
+    (§ 21 Abs 3 MRG). -/
+theorem frage_betriebskosten_zu_spaet :
+    MRG.Gemeinschaftsanlagen.geltendMitPauschale .voll ⟨2027, 3, 1⟩ ⟨2029, 2, 1⟩ .ja .ja = .nein ∧
+    MRG.Gemeinschaftsanlagen.geltendMitPauschale .voll ⟨2027, 3, 1⟩ ⟨2029, 1, 2⟩ .ja .ja = .ja := by
+  decide +kernel
+
 end AustrianLawLean.Fragen.Miete

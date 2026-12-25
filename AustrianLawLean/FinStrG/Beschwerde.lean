@@ -71,7 +71,7 @@ namespace AustrianLawLean.FinStrG.Beschwerde
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebungBao)
 open Geltung (seit)
 
 /-! ## Frist gegen Befehls- und Zwangsgewalt (§ 150 Abs 2) -/
@@ -246,7 +246,7 @@ def saeumnisbeschwerde (k : AVG.Fristen.Kalender) (vorgesehen : Bool) (eingelang
   else if decide (BAO.Fristen.fristEnde k (.monate 6) eingelangt < heute.toTag) then .ja else .offen
 
 /-- § 152 Abs 3 Satz 3: Darf das Bundesfinanzgericht der Behörde eine Frist bis zum Tag `ende` setzen? Enden die drei Monate an einem freien Tag, ist ein Tag bis zum nächsten Werktag `offen` (zwei Lesarten im Kopf). Vor 1. Jänner 2014 `nein`. -/
-def nachholfristErlaubt (auftrag ende : Datum) : Wertung := if !seit .bundesfinanzgericht2014 auftrag then .nein else rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate auftrag 3) ende
+def nachholfristErlaubt (auftrag ende : Datum) : Wertung := if !seit .bundesfinanzgericht2014 auftrag then .nein else rechtzeitigMitOderOhneVerschiebungBao (Datum.plusMonate auftrag 3) ende
 
 /-- § 152 Abs 3 Satz 4: Darf es die Frist verlängern? `schonVerlaengert`: Das ist bereits einmal geschehen; `sachgruende`: Die Behörde weist Gründe in der Sache nach, die eine rechtzeitige Entscheidung unmöglich machen. -/
 def verlaengerungErlaubt (schonVerlaengert : Bool) (sachgruende : Wertung) : Wertung := Wertung.und (Wertung.ofBool (!schonVerlaengert)) sachgruende
