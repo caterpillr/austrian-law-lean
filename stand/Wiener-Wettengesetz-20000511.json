@@ -46,7 +46,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WrWettG/Bewilligung.lean"
+        "AustrianLawLean/WrWettG/Bewilligung.lean",
+        "AustrianLawLean/WrWettG/Voraussetzungen.lean"
       ],
       "notiz": "Abs 3 und 4 zitiert"
     },
@@ -57,11 +58,15 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LWI40013600",
+      "historisch": [
+        "LWI40012675"
+      ],
       "hash": "sha256:6c038acae557056d3266cf7084ec5242340fb2decea19cfab66d96188ac5f470",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WrWettG/Bewilligung.lean"
+        "AustrianLawLean/WrWettG/Bewilligung.lean",
+        "AustrianLawLean/WrWettG/Erloeschen.lean"
       ],
       "notiz": "Abs 2 lit d und e zitiert"
     },
@@ -133,6 +138,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/WrWettG/Betrieb.lean",
         "AustrianLawLean/WrWettG/Spielerschutz.lean"
       ],
       "notiz": "Abs 1 Satz 1 zitiert"
@@ -148,6 +154,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/WrWettG/Betrieb.lean",
         "AustrianLawLean/WrWettG/Spielerschutz.lean"
       ],
       "notiz": "Abs 1, 2, 5, 6, 8 zitiert"
@@ -178,9 +185,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/WrWettG/Betrieb.lean",
         "AustrianLawLean/WrWettG/Spielerschutz.lean"
       ],
-      "notiz": "Abs 1 Satz 1 und Abs 3 zitiert"
+      "notiz": "Abs 1 Satz 1 und Abs 3 zitiert",
+      "historisch": [
+        "LWI40011327",
+        "LWI40012682"
+      ]
     },
     {
       "kurz": "Wiener Wettengesetz",
@@ -196,6 +208,200 @@
         "AustrianLawLean/WrWettG/Spielerschutz.lean"
       ],
       "notiz": "Abs 1 Z 1 und 4 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40012697",
+      "hash": "sha256:cb1c45aa6bc9cf40e00f9ef369360bd2e23bf015bef510853b081a4ff924b3e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40012698",
+      "hash": "sha256:4b8b4cce17923ca9262064595043ed1fea23ed4297f80b22f2436d22cca7aad4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40012700",
+      "hash": "sha256:0d9579a131356c7cf88bba8dbaa724fcb133b8112dba14020fe2a9bdcc8a996d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40011134",
+      "hash": "sha256:cc74dbb4b787cc485a170fdcaa4bed53e20ba3ccfd966cf75d5032b4c09aa398",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40012702",
+      "hash": "sha256:bc77551d68f53c3305a26ddf9014497a17d0bddb63fcf8229c2b0ad112cdfb7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40012690",
+      "hash": "sha256:271cd76a629117b57659f87ef014adcbcaeb3c1e99561253d2e1ef7494e998b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40012691",
+      "hash": "sha256:30e1976be7960ddc0919fe1e508615f87828ea615ea6d7c15c1eb72b54e3e318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LWI40012679"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40011141",
+      "hash": "sha256:40da8d3b2e0f90e7db155c875e0fbfeb6062820dd4c8fe2469ccee3614fb8338",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40012680",
+      "hash": "sha256:80c185b6a466644b23e82372fff3f8dde476b74c87f0f1ea5e1b963fb93b81ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40012692",
+      "hash": "sha256:e320170fa6164fa32bcedd45d155facee7a4e26c79dc2b7b6d5c3200fd68d291",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40012681",
+      "hash": "sha256:e82e2e1225ffbe618ad73a3c2b286255d23f5db029e7529497d46f3fdd8da66b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LWI40011148",
+        "LWI40011326"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40012684",
+      "hash": "sha256:50eeb9af412a2666dcb1e7b011626448e1596e2092c3a512c3e7a37cef777e51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Uebergang.lean"
+      ],
+      "historisch": [
+        "LWI40011152",
+        "LWI40011328"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LWI40013323",
+      "hash": "sha256:4e57ca37f487d7ae2fddb5d3e5249d7c8a56b3bcf6e6c4cfa3da9f9d805ea72d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Voraussetzungen.lean",
+        "AustrianLawLean/WrWettG/Uebergang.lean"
+      ]
     }
   ]
 }
