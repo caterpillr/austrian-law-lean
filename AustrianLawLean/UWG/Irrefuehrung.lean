@@ -51,7 +51,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 2 736 (Justiz), davon § 2 Abs 3 13, 
 * @nicht-modelliert p1/abs4/z1-11, p1/abs4/z13, p1/abs4/z15-17: Begriffe ohne eigene Rechtsfolge; sie sind Eingaben oder im Text der Eingaben erklärt.
 * @nicht-modelliert p1/abs6: Vorrang besonderer Regeln des Unionsrechts; welche das sind, sagt der Absatz nicht.
 * Vorbeugende Klagen gegen Ware, die noch nicht in Verkehr ist: `warenansprueche` antwortet mit `none`.
-* Der Anhang (schwarze Liste) mit den Verboten zu Siegeln und allgemeinen Umweltaussagen.
+* Der Anhang (schwarze Liste) mit den Verboten zu Siegeln und allgemeinen Umweltaussagen: siehe `UWG.SchwarzeListe`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -224,7 +224,8 @@ theorem uwg_umweltaussage_und_siegel :
 
 /-! ## Übergang für alte Waren (§ 44 Abs 16) -/
 
-/-- § 44 Abs 16 dritter Satz: Können zivilrechtliche Ansprüche wegen der Regeln vom 27. September 2026 bei dieser Ware geltend gemacht werden? `inVerkehr`: Tag, an dem sie in Verkehr gebracht wurde. `klage`: Tag der Geltendmachung. `none`: vor dem 27. September 2026, oder die Ware war am Tag der Klage noch nicht in Verkehr. -/
+/-- § 44 Abs 16 dritter Satz: Können zivilrechtliche Ansprüche wegen der Regeln vom 27. September 2026 bei dieser Ware geltend gemacht werden? `inVerkehr`: Tag, an dem sie in Verkehr gebracht wurde. `klage`: Tag der Geltendmachung. `none`: vor dem 27. September 2026, oder die Ware war am Tag der Klage noch nicht in Verkehr.
+    * @key p44/abs16/satz3 -/
 def warenansprueche (inVerkehr klage : Datum) : Option Bool :=
   if Datum.lt klage novelle2026 || Datum.lt klage inVerkehr then none
   else some (Datum.lt novelle2026 inVerkehr || Datum.lt ⟨2029, 9, 27⟩ klage)
