@@ -38,11 +38,14 @@ VfGH nach der Norm ‚BuschenschankG NÖ‘ abgefragt: 1 Treffer (dieser).
 
 * **Wein oder Trauben (§ 3 Abs 2).** Wer beides zukauft, bekommt `offen`: Der Wortlaut sagt nicht, ob die beiden Mengen
   nebeneinander gelten oder anzurechnen sind.
-* **Mehlspeisen (§ 11).** Die Aufzählung wird als abschließend gelesen („An Mehlspeisen dürfen jedoch …“).
+* **Mehlspeisen (§ 11).** Die Aufzählung wird als abschließend gelesen („An Mehlspeisen dürfen jedoch …“); so auch der Rechtssatz
+  zu VfGH G9/02. Warm sind auch die genannten Mehlspeisen nicht gestattet (kalte Speisen).
+* **„aus eigener Erzeugung“ (§ 11)** wird nur auf die Obstkuchen bezogen; ob es für alle genannten Mehlspeisen gilt,
+  prüft das Modell nicht.
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt einen Stichtag und gibt vor dem 1. 1. 2015 (ab dem das RIS diese Fassung führt) `none`. § 14 Abs 2
+Jede Funktion mit Stichtag gibt vor dem 1. 1. 2015 (ab dem das RIS diese Fassung führt) `none`. § 14 Abs 2
 ließ den zweiten Satz des § 7 Abs 2 mit Ablauf des 31. Dezember 2021 außer Kraft treten; § 7 rechnet `NOeBuG.Ausschank`.
 
 ## Befunde
@@ -53,7 +56,7 @@ ließ den zweiten Satz des § 7 Abs 2 mit Ablauf des 31. Dezember 2021 außer Kr
 ## Nicht modelliert
 
 * § 6 Abs 1 und 2 (Anforderungen an Räume, Zulassung anderer Räume durch die Gemeinde), § 12 (eigener Wirkungsbereich).
-* § 10 Abs 1 (Buschenschankzeichen, keine Täuschung), Abs 3 (Anschlag des Gesetzes) und die Verordnung nach § 7 Abs 3.
+* § 10 Abs 1 zweiter und dritter Satz (Führungsrecht, keine Täuschung), Abs 3 (Anschlag des Gesetzes) und die Verordnung nach § 7 Abs 3 samt ihrer Strafbarkeit.
 * § 14 (Inkrafttreten) außer dem Außerkrafttreten.
 * Die Zukaufregeln der Gewerbeordnung selbst.
 
@@ -83,9 +86,9 @@ def zukaufImGewRahmen (stichtag : Datum) (weinLiter traubenKg flaecheAr : Nat) :
 
 /-- § 3 Abs 3: Zukauf haltbar gemachten heimischen Traubensafts ist zulässig, soweit er die Menge an Trauben nicht
     übersteigt, die aus eigener Fechsung nicht für Wein, Alkoholhältiges, Most oder Sturm verwendet wird. Mengen in
-    Kilogramm Trauben. -/
-def haltbarerSaftZulaessig (stichtag : Datum) (zukaufKg fechsungKg verwendetKg : Nat) : Option Bool :=
-  abFassung fassungAb stichtag (decide (zukaufKg ≤ fechsungKg - verwendetKg))
+    Kilogramm Trauben. Über Saft, der nicht heimisch ist, sagt der Absatz nichts (`none`). -/
+def haltbarerSaftZulaessig (stichtag : Datum) (heimisch : Bool) (zukaufKg fechsungKg verwendetKg : Nat) : Option Bool :=
+  if heimisch then abFassung fassungAb stichtag (decide (zukaufKg ≤ fechsungKg - verwendetKg)) else none
 
 /-- Zugekaufte Waren des § 3 Abs 3 und 4. -/
 inductive Zukaufware where
@@ -97,9 +100,10 @@ inductive Zukaufware where
   | obstwein
   deriving Repr, DecidableEq
 
-/-- § 3 Abs 4: Diese Waren dürfen nicht zugekauft werden; der haltbar gemachte Traubensaft ist davon nicht erfasst. -/
+/-- § 3 Abs 4: Diese Waren dürfen nicht zugekauft werden. Den haltbar gemachten Traubensaft nennt der Absatz nicht
+    (`none`; siehe `haltbarerSaftZulaessig`). -/
 def zukaufVerboten (stichtag : Datum) (w : Zukaufware) : Option Bool :=
-  abFassung fassungAb stichtag (decide (w ≠ .haltbarerTraubensaft))
+  if w = .haltbarerTraubensaft then none else abFassung fassungAb stichtag true
 
 /-! ## Herkunft des Rohprodukts (§ 4) -/
 
@@ -157,22 +161,29 @@ inductive Speise where
   /-- Obstkuchen nach typisch bäuerlichem Rezept aus eigener Erzeugung. -/
   | eigenerObstkuchen
   | andereMehlspeise
-  | warm
   deriving Repr, DecidableEq
 
 /-- § 11 zweiter und dritter Satz. -/
-def speiseZulaessig (stichtag : Datum) (s : Speise) : Option Bool :=
+def speiseZulaessig (stichtag : Datum) (s : Speise) (warm : Bool) : Option Bool :=
   abFassung fassungAb stichtag
-    (match s with
-     | .suesswaren | .andereMehlspeise | .warm => false
+    (!warm && match s with
+     | .suesswaren | .andereMehlspeise => false
      | _ => true)
 
 /-- § 10 Abs 1 erster Satz: Zeichen und Tafel mit Vor- und Familiennamen während des Ausschankes. -/
 def aushangErfuellt (stichtag : Datum) (zeichen tafelMitName : Bool) : Option Bool :=
   abFassung fassungAb stichtag (zeichen && tafelMitName)
 
-/-- § 10 Abs 4: Spiele und Tanzveranstaltungen sind verboten. -/
-def spielUndTanzVerboten (stichtag : Datum) : Option Bool := abFassung fassungAb stichtag true
+/-- Veranstaltungen im Buschenschank; `anderes` steht für alles, was § 10 Abs 4 nicht nennt. -/
+inductive Angebot where
+  | spiel
+  | tanz
+  | anderes
+  deriving Repr, DecidableEq
+
+/-- § 10 Abs 4: Spiele und Tanzveranstaltungen sind verboten; zu anderem sagt der Absatz nichts (`none`). -/
+def spielUndTanzVerboten (stichtag : Datum) (a : Angebot) : Option Bool :=
+  if a = .anderes then none else abFassung fassungAb stichtag true
 
 /-! ## Strafen (§ 13) -/
 
@@ -180,9 +191,10 @@ def spielUndTanzVerboten (stichtag : Datum) : Option Bool := abFassung fassungAb
 def hoechststrafeCent : Nat := 73000
 
 /-- § 13 Abs 1 nennt die §§ 2, 3, 4, 5 Abs 1 bis 3, 6 Abs 1, 7 Abs 1 und 2, 8, 10, 11 und die Verordnungen; § 9 und
-    § 12 nicht. Die Argumente sind Paragraph und Absatz; `absatz` ist nur bei den §§ 5, 6 und 7 bedeutsam. -/
+    § 12 nicht. Die Argumente sind Paragraph und Absatz; `absatz` ist nur bei den §§ 5, 6 und 7 bedeutsam. § 7 Abs 3 ist
+    eine Verordnungsermächtigung; Verstöße gegen die Verordnung sind strafbar, hier aber nicht erfasst (`none`). -/
 def strafbar (stichtag : Datum) (paragraph absatz : Nat) : Option Bool :=
-  abFassung fassungAb stichtag
+  if paragraph = 7 ∧ absatz = 3 then none else abFassung fassungAb stichtag
     (decide (paragraph ∈ [2, 3, 4, 8, 10, 11]) || decide (paragraph = 5 ∧ absatz ∈ [1, 2, 3]) ||
       decide (paragraph = 6 ∧ absatz = 1) || decide (paragraph = 7 ∧ absatz ∈ [1, 2]))
 
@@ -206,10 +218,11 @@ theorem zukauf_gew_grenze : zukaufImGewRahmen ⟨2026, 9, 1⟩ 1500 0 100 = some
     zukaufImGewRahmen ⟨2014, 12, 31⟩ 1 0 100 = none := by decide
 
 /-- § 3 Abs 3 und 4: Haltbarer Saft bis zur unverbrauchten eigenen Menge; alles andere Genannte nie. -/
-theorem zukauf_haltbar_grenze : haltbarerSaftZulaessig ⟨2026, 9, 1⟩ 300 1000 700 = some true ∧
-    haltbarerSaftZulaessig ⟨2026, 9, 1⟩ 301 1000 700 = some false ∧
-    haltbarerSaftZulaessig ⟨2026, 9, 1⟩ 1 100 100 = some false ∧
-    zukaufVerboten ⟨2026, 9, 1⟩ .haltbarerTraubensaft = some false ∧
+theorem zukauf_haltbar_grenze : haltbarerSaftZulaessig ⟨2026, 9, 1⟩ true 300 1000 700 = some true ∧
+    haltbarerSaftZulaessig ⟨2026, 9, 1⟩ true 301 1000 700 = some false ∧
+    haltbarerSaftZulaessig ⟨2026, 9, 1⟩ true 1 100 100 = some false ∧
+    zukaufVerboten ⟨2026, 9, 1⟩ .haltbarerTraubensaft = none ∧
+    haltbarerSaftZulaessig ⟨2026, 9, 1⟩ false 1 100 0 = none ∧
     zukaufVerboten ⟨2026, 9, 1⟩ .nichtHaltbarerTraubensaft = some true ∧
     zukaufVerboten ⟨2026, 9, 1⟩ .most = some true ∧ zukaufVerboten ⟨2026, 9, 1⟩ .pressobst = some true ∧
     zukaufVerboten ⟨2026, 9, 1⟩ .obstsaft = some true ∧ zukaufVerboten ⟨2026, 9, 1⟩ .obstwein = some true := by decide
@@ -240,16 +253,17 @@ theorem standort_grenze :
 /-- §§ 10 und 11: zwei Sorten ja, drei nein; Süßwaren, andere Mehlspeisen und warme Speisen nein. -/
 theorem angebot_grenzen : erfrischungsSortenZulaessig ⟨2026, 9, 1⟩ 2 = some true ∧
     erfrischungsSortenZulaessig ⟨2026, 9, 1⟩ 3 = some false ∧
-    speiseZulaessig ⟨2026, 9, 1⟩ .kalteSpeise = some true ∧ speiseZulaessig ⟨2026, 9, 1⟩ .pofesen = some true ∧
-    speiseZulaessig ⟨2026, 9, 1⟩ .eigenerObstkuchen = some true ∧
-    speiseZulaessig ⟨2026, 9, 1⟩ .suesswaren = some false ∧
-    speiseZulaessig ⟨2026, 9, 1⟩ .andereMehlspeise = some false ∧ speiseZulaessig ⟨2026, 9, 1⟩ .warm = some false ∧
+    speiseZulaessig ⟨2026, 9, 1⟩ .kalteSpeise false = some true ∧ speiseZulaessig ⟨2026, 9, 1⟩ .pofesen false = some true ∧
+    speiseZulaessig ⟨2026, 9, 1⟩ .eigenerObstkuchen false = some true ∧
+    speiseZulaessig ⟨2026, 9, 1⟩ .suesswaren false = some false ∧
+    speiseZulaessig ⟨2026, 9, 1⟩ .andereMehlspeise false = some false ∧ speiseZulaessig ⟨2026, 9, 1⟩ .pofesen true = some false ∧
     aushangErfuellt ⟨2026, 9, 1⟩ true true = some true ∧ aushangErfuellt ⟨2026, 9, 1⟩ true false = some false ∧
-    spielUndTanzVerboten ⟨2026, 9, 1⟩ = some true := by decide
+    spielUndTanzVerboten ⟨2026, 9, 1⟩ .spiel = some true ∧
+    spielUndTanzVerboten ⟨2026, 9, 1⟩ .tanz = some true ∧ spielUndTanzVerboten ⟨2026, 9, 1⟩ .anderes = none := by decide
 
-/-- § 13: § 5 Abs 3 und § 7 Abs 2 sind strafbar, § 7 Abs 3 und § 9 nicht; 730 Euro zulässig, 730,01 nicht. -/
+/-- § 13: § 5 Abs 3 und § 7 Abs 2 sind strafbar, § 9 nicht, § 7 Abs 3 nicht beantwortet; 730 Euro zulässig, 730,01 nicht. -/
 theorem strafe_grenze : strafbar ⟨2026, 9, 1⟩ 5 3 = some true ∧ strafbar ⟨2026, 9, 1⟩ 7 2 = some true ∧
-    strafbar ⟨2026, 9, 1⟩ 7 3 = some false ∧ strafbar ⟨2026, 9, 1⟩ 9 1 = some false ∧
+    strafbar ⟨2026, 9, 1⟩ 7 3 = none ∧ strafbar ⟨2026, 9, 1⟩ 9 1 = some false ∧
     strafbar ⟨2026, 9, 1⟩ 6 2 = some false ∧ strafbar ⟨2026, 9, 1⟩ 11 1 = some true ∧
     geldstrafeZulaessig ⟨2026, 9, 1⟩ 73000 = some true ∧ geldstrafeZulaessig ⟨2026, 9, 1⟩ 73001 = some false ∧
     untersagungNachStrafeGeboten true .ja = .ja ∧ untersagungNachStrafeGeboten false .ja = .nein ∧

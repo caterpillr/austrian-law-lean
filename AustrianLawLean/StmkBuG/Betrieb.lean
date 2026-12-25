@@ -33,14 +33,14 @@ VwGH auch nach „BuschenschankG Stmk“: je 0 Treffer.
 
 * **Edelkastanien.** Gekochte oder gebratene Edelkastanien nennt § 5 Abs 1 lit c ausdrücklich; sie fallen deshalb
   nicht unter das Verbot warmer Speisen des Abs 2.
-* **Zählung der Übertretungen (§ 7 Abs 2).** Gezählt werden rechtskräftig bestrafte Übertretungen; ob die erste schon
+* **Zählung der Übertretungen (§ 7 Abs 2).** Welche Nummer eine Übertretung hat, stellt die Aufruferin fest (rechtskräftig bestraft); ob die erste schon
   ein schwerer Verstoß sein musste, sagt das Gesetz nicht und entscheidet das Modell nicht (Eingabe: die Nummer).
   Zu nicht schweren Verstößen ordnet Abs 2 nichts an (`none`).
 * **Frist der Verlängerung (§ 3 Abs 3).** Eine Woche ab dem Einlangen; an freien Tagen offene Lesart.
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt einen Stichtag und gibt vor dem Inkrafttreten der angewendeten Fassung `none`. § 9 nennt die
+Jede Funktion mit Stichtag gibt vor dem Inkrafttreten der angewendeten Fassung `none`. § 9 nennt die
 Termine der Novellen. Nach § 8 Abs 3 gelten Anmeldungen nach dem Gesetz von 1928 weiter, die Befugnisse richten sich
 nach diesem Gesetz.
 
@@ -55,6 +55,9 @@ nach diesem Gesetz.
 * § 1 Abs 1 (Bezeichnungen „Buschenschank“, Weinbaugebiet), Abs 3 und 4 (Erzeugungsort, Hauptbetriebsstätte), § 2
   (Anmeldung, Inhalt), § 3 Abs 4 bis 6 (Untersagung und Verständigungen) bis auf die Verlängerung.
 * § 6 Abs 1 (allgemeine Prognose) und Abs 3 und 4 (Räume, bäuerlicher Charakter): Wertungen ohne Eingabe.
+* § 5 Abs 1 lit a (die weiteren Getränke: Glühwein, Glühobstwein, Mineral- und Sodawasser, Fruchtsäfte, Milch).
+* § 7 Abs 1 lit a bis e (die einzelnen Tatbestände: nur die Höchststrafe ist gerechnet) und der Anlass „wegen unbefugter
+  Ausübung des Gastgewerbes“ in Abs 2 (in `folgeNachStrafe` nicht gesondert gezählt).
 * § 7a (personenbezogene Bezeichnungen), § 8 außer Abs 3.
 
 Keine Rechtsauskunft. Siehe README.
@@ -80,24 +83,26 @@ inductive Herkunft where
   | zukauf (imAusfall : Bool) (regionSteiermark : Bool)
   deriving Repr, DecidableEq
 
-/-- § 1 Abs 1, 5 und 6: Zählt der Wein als eigener? -/
-def alsEigenerWein (stichtag : Datum) (h : Herkunft) : Option Bool :=
+/-- § 1 Abs 1, 5 und 6: Darf der Wein als eigener ausgeschenkt werden? Er muss außer der Herkunft auch im eigenen
+    Betrieb mit Kellerwirtschaft erzeugt sein. -/
+def alsEigenerWein (stichtag : Datum) (h : Herkunft) (imEigenenBetriebErzeugt : Bool) : Option Bool :=
   abFassung ⟨2017, 1, 1⟩ stichtag
-    (match h with
+    (imEigenenBetriebErzeugt && match h with
      | .eigenSteiermark => true
      | .eigenSlowenien hb => hb
      | .zukauf a r => a && r)
 
-/-- § 1 Abs 1a: Darf in diesen Räumen ausgeschenkt werden? Räume, die anderen als landwirtschaftlichen Erwerbszwecken
-    dienen und einen gewerblichen Betrieb annehmen lassen, sind ausgeschlossen, ausgenommen bei gleichzeitigem Gewerbe nach
-    § 111 Abs 2 Z 5 GewO 1994 in denselben Räumen. -/
-def raeumeZulaessig (stichtag : Datum) (gewerblichErscheinend nurGewerbe111Z5 : Bool) : Option Bool :=
-  abFassung ⟨2017, 1, 1⟩ stichtag (!gewerblichErscheinend || nurGewerbe111Z5)
+/-- § 1 Abs 1a: Steht Abs 1a diesen Räumen nicht entgegen? Ausgeschlossen sind Räume, die (festgestellt) anderen als
+    landwirtschaftlichen Erwerbszwecken dienen und im Erscheinungsbild einen gewerblichen Betrieb annehmen lassen,
+    ausgenommen bei gleichzeitigem Gewerbe nach § 111 Abs 2 Z 5 GewO 1994 in denselben Räumen. -/
+def raeumeZulaessig (stichtag : Datum) (andereErwerbszwecke gewerblichesBild gewerbe111Z5 : Bool) : Option Bool :=
+  abFassung ⟨2017, 1, 1⟩ stichtag (!(andereErwerbszwecke && gewerblichesBild) || gewerbe111Z5)
 
 /-! ## Verlängerung (§ 3 Abs 3) -/
 
 /-- § 3 Abs 3 mit Abs 2: Darf am `beginn` die verlängerte Dauer genutzt werden, wenn die Anmeldung der Verlängerung am
-    `eingang` einlangte und nicht untersagt wurde? Frist: eine Woche. -/
+    `eingang` einlangte und nicht fristgerecht untersagt wurde (`untersagt`)? Frist: eine Woche. Die Untersagung nach
+    Abs 4 und der Rahmen der Angaben der Anmeldung sind nicht geprüft. -/
 def verlaengerungNutzbar (eingang beginn : Datum) (untersagt : Bool) : Option Wertung :=
   abFassung ⟨2001, 7, 25⟩ eingang (if untersagt then .nein else fristVorBeginnAbgelaufen eingang 7 beginn)
 
@@ -204,15 +209,16 @@ def folgeNachStrafe (stichtag : Datum) (schwer : Bool) (nr : Nat) : Option Folge
 
 /-- § 1 Abs 5 und 6: Slowenische Ernte nur mit steirischer Hauptbetriebsstätte; Zukauf nur bei Ernteausfall und aus der
     Weinbauregion Steiermark. -/
-theorem eigener_wein_grenzen : alsEigenerWein ⟨2026, 9, 1⟩ .eigenSteiermark = some true ∧
-    alsEigenerWein ⟨2026, 9, 1⟩ (.eigenSlowenien true) = some true ∧
-    alsEigenerWein ⟨2026, 9, 1⟩ (.eigenSlowenien false) = some false ∧
-    alsEigenerWein ⟨2026, 9, 1⟩ (.zukauf true true) = some true ∧
-    alsEigenerWein ⟨2026, 9, 1⟩ (.zukauf true false) = some false ∧
-    alsEigenerWein ⟨2026, 9, 1⟩ (.zukauf false true) = some false ∧
-    alsEigenerWein ⟨2016, 12, 31⟩ .eigenSteiermark = none ∧
-    raeumeZulaessig ⟨2026, 9, 1⟩ false false = some true ∧ raeumeZulaessig ⟨2026, 9, 1⟩ true false = some false ∧
-    raeumeZulaessig ⟨2026, 9, 1⟩ true true = some true := by decide
+theorem eigener_wein_grenzen : alsEigenerWein ⟨2026, 9, 1⟩ .eigenSteiermark true = some true ∧
+    alsEigenerWein ⟨2026, 9, 1⟩ (.eigenSlowenien true) true = some true ∧
+    alsEigenerWein ⟨2026, 9, 1⟩ (.eigenSlowenien false) true = some false ∧
+    alsEigenerWein ⟨2026, 9, 1⟩ (.zukauf true true) true = some true ∧
+    alsEigenerWein ⟨2026, 9, 1⟩ (.zukauf true false) true = some false ∧
+    alsEigenerWein ⟨2026, 9, 1⟩ (.zukauf false true) true = some false ∧
+    alsEigenerWein ⟨2026, 9, 1⟩ .eigenSteiermark false = some false ∧
+    alsEigenerWein ⟨2016, 12, 31⟩ .eigenSteiermark true = none ∧
+    raeumeZulaessig ⟨2026, 9, 1⟩ false true false = some true ∧ raeumeZulaessig ⟨2026, 9, 1⟩ true false false = some true ∧
+    raeumeZulaessig ⟨2026, 9, 1⟩ true true false = some false ∧ raeumeZulaessig ⟨2026, 9, 1⟩ true true true = some true := by decide
 
 /-- § 3 Abs 3: Anmeldung der Verlängerung am Montag, 1. Juni 2026: die Woche endet Montag, 8. Juni. Am 8. noch nicht
     nutzbar, am 9. nutzbar, mit Untersagung nie. -/

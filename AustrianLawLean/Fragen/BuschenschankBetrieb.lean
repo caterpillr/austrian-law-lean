@@ -82,7 +82,8 @@ theorem frage_stmk_zweite_uebertretung :
 open AustrianLawLean.WrBuG in
 /-- **Frage:** In meinem Wiener Buschenschank kostet das billigste Achtel Wein 3,00 Euro. Genügt ein Viertel Traubensaft
     um 6,00 Euro als günstiges alkoholfreies Getränk?
-    **Antwort:** Ja, beides sind 24 Euro je Liter; der Saft darf je Liter nicht teurer sein (§ 10 Abs 1). -/
+    **Antwort:** Ja, beim Preis: beides sind 24 Euro je Liter, und der Saft darf je Liter nicht teurer sein (§ 10 Abs 1).
+    Er ist außerdem besonders zu kennzeichnen. -/
 theorem frage_wien_saft : preisregelErfuellt ⟨2026, 1, 1⟩ [⟨600, 250⟩] [⟨300, 125⟩] = some true := by decide
 
 open AustrianLawLean.WrBuG in
@@ -94,8 +95,8 @@ theorem frage_wien_zukauf : gesperrtWegenZukauf ⟨2026, 10, 1⟩ ⟨2028, 4, 1�
 open AustrianLawLean.WrBuG in
 /-- **Frage:** Ich will in der Woche ab dem 8. Juni 2026 in meinem Weingarten von Montag bis Freitag ausschenken. Geht
     das?
-    **Antwort:** Nein, außerhalb des Betriebsstandortes sind es vier Tage je Kalenderwoche, zusätzlich Feiertage
-    (§ 4 Abs 3e). -/
+    **Antwort:** Nein, im Weingarten außerhalb des Betriebsstandortes und der sonstigen Betriebsflächen sind es vier Tage
+    je Kalenderwoche, zusätzlich Feiertage (§ 4 Abs 3e). -/
 theorem frage_wien_fuenf_tage :
     wochentageZulaessig ⟨2026, 6, 8⟩ [⟨2026, 6, 8⟩, ⟨2026, 6, 9⟩, ⟨2026, 6, 10⟩, ⟨2026, 6, 11⟩, ⟨2026, 6, 12⟩]
       = some false := by decide +kernel
@@ -103,8 +104,9 @@ theorem frage_wien_fuenf_tage :
 open AustrianLawLean.WrBuG in
 /-- **Frage:** Nur ein einziger Nachbar wird wiederholt unzumutbar belästigt. Kann der Magistrat die Ausschankzeit
     verkürzen?
-    **Antwort:** Ja, die Belästigung eines Nachbarn genügt (VwGH 95/01/0233, zur damaligen Fassung des § 7 Abs 4); ob die
-    Belästigung unzumutbar ist, ist hier vorausgesetzt. -/
-theorem frage_wien_ein_nachbar : vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true .ja = some .ja := by decide
+    **Antwort:** Ja, die Belästigung eines Nachbarn genügt (VwGH 95/01/0233, zur damaligen Fassung des § 7 Abs 4).
+    Vorausgesetzt ist, dass sie unzumutbar ist und der Nachbar nicht erst nach Errichtung des Buschenschankes zugezogen ist
+    (sonst gilt § 7 Abs 4c). -/
+theorem frage_wien_ein_nachbar : vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true false .ja = some .ja := by decide
 
 end AustrianLawLean.Fragen.BuschenschankBetrieb
