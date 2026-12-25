@@ -34,13 +34,11 @@ Novelle LGBl. Nr. 82/1997) nennen §§ 19 und 20 nicht.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10000313/p20/abs4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Bescheid bei verweigerter Zustimmung und Beseitigung
-* @nicht-modelliert 10000313/p20/abs5: Kostentragung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* §§ 20 Abs 4 und 5 und 21 stehen in `AustrianLawLean.OoeStrG.Pflichten`.
 * @nicht-modelliert 10000313/p19/abs1/satz4-5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 * @nicht-modelliert 10000313/p20/abs1/satz4-5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 * § 18 Abs 1: Lebende Zäune und Hecken brauchen innerhalb von 8 m vom Straßenrand die Zustimmung der Straßenverwaltung (soweit der
   Bebauungsplan nichts anderes festlegt); `pflanzen` prüft nur § 19, für § 18 siehe `OoeStrG/Bauabstand.lean`.
-* § 20 Abs 4 (Entscheidung der Behörde mit Auflagen und Befristungen, Beseitigungsauftrag) und Abs 5 (Kosten).
 * § 40a Abs 3 Z 5: Zustimmungen der Bundesstraßenverwaltung nach dem Bundesstraßengesetz 1971 gelten an übertragenen Straßen als Zustimmung nach § 20;
   bestehende Zustimmungen sind keine Eingabe.
 * § 19: Messpunkt am Straßenrand (§ 2) und das Ermessen der Behörde.
