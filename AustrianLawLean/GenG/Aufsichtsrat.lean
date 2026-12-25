@@ -57,7 +57,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 24 bis 25 (Justiz, VwGH, VfGH). 6
 
 ## Zeitlicher Bereich
 
-§ 24 ist ab 1991 gerechnet, die Wählbarkeit in der heutigen Form ab Oktober 2008, die Quote ab 2018. §§ 24c bis 24e gelten seit 1. Oktober 2008, davor kein Ergebnis. Der Prüfungsausschuss ist für Abschlussstichtage ab 31. Dezember 2024 gerechnet, weil die Beträge des § 221 UGB seither gelten.
+§ 24 ist ab 1991 gerechnet, die Wählbarkeit in der heutigen Form ab Oktober 2008, die Quote ab 2018. §§ 24c bis 24e gelten seit 1. Oktober 2008. Ein Datum haben daraus `oftGenugGetagt`, `vorlaeufigEntbunden` und `zustimmungNoetig` (davor kein Ergebnis); die übrigen Funktionen geben nur den heutigen Text wieder und sagen nichts über die Zeit davor. §§ 24a, 24b und 25 sind ohne Datum gerechnet, sie gelten seit 1991 oder länger. Der Prüfungsausschuss ist für Abschlussstichtage ab 31. Dezember 2024 gerechnet, weil die Beträge des § 221 UGB seither gelten.
 **Pandemie:** Waren Sitzungen bis 30. April 2020 nicht möglich, verletzte das § 24d Abs 3 nicht (§ 2 Abs 5 des Gesellschaftsrechtlichen COVID-19-Gesetzes). Für Geschäftsjahre, in die der März oder April 2020 fällt, ist ein Verstoß daher `offen`.
 
 ## Nicht modelliert
@@ -107,10 +107,11 @@ def pflichtImJahr (erste : Nat) (beschaeftigte : Nat → Nat) (jahr : Nat) : Opt
     * @key p24/abs2/satz4 -/
 def naechsteZaehlung (beschaeftigteAm1Jaenner jahr : Nat) : Nat := naechsteFeststellung29 (fun _ => aufsichtsratspflicht beschaeftigteAm1Jaenner) jahr
 
-/-- **§ 24 Abs 2 Satz 2:** Hat der Vorstand das Ergebnis „im Monat Jänner“ des Zähljahrs dem Firmenbuchgericht mitgeteilt? Nur nötig, wenn es mindestens 40 sind; sonst kein Ergebnis.
+/-- **§ 24 Abs 2 Satz 2:** Hat der Vorstand das Ergebnis „im Monat Jänner“ des Zähljahrs dem Firmenbuchgericht mitgeteilt? Nur nötig, wenn es mindestens 40 sind (sonst `nichtGeregelt`). Vor dem Zähljahr und vor 1991 kein Ergebnis.
     * @key p24/abs2/satz2 -/
-def mitteilungRechtzeitig (beschaeftigteAm1Jaenner jahr : Nat) (mitteilung : KalenderTag) : Option Wertung :=
-  if !aufsichtsratspflicht beschaeftigteAm1Jaenner || Datum.lt mitteilung.1 ⟨jahr, 1, 1⟩ then none else some (rechtzeitigBis ⟨jahr, 1, 31⟩ mitteilung.1)
+def mitteilungRechtzeitig (beschaeftigteAm1Jaenner jahr : Nat) (mitteilung : KalenderTag) : Option Ausgang :=
+  if jahr < 1991 || Datum.lt mitteilung.1 ⟨jahr, 1, 1⟩ then none
+  else some (if aufsichtsratspflicht beschaeftigteAm1Jaenner then erlaubtWenn (rechtzeitigBis ⟨jahr, 1, 31⟩ mitteilung.1) else .nichtGeregelt)
 
 /-! ## Zahl der Mitglieder, Wahl und Abberufung (§ 24 Abs 1 und 3) -/
 
@@ -134,7 +135,7 @@ def zahlGenuegt (a : Art) (vertrag : Option Nat) (mitglieder : Nat) : Wertung :=
 /-- Beginn der Fassung, die Personen aus Organen von Mitgliedern zulässt, und der §§ 24c bis 24e. -/
 def neufassungAb : Datum := ⟨2008, 10, 1⟩
 
-/-- **§ 24 Abs 1 Satz 4, § 24c Abs 6 Z 1 Satz 2, OGH RS0059484:** Kann die Person in den Aufsichtsrat gewählt werden? Anders als beim Vorstand genügt jedes Organ eines Mitglieds, etwa dessen Aufsichtsrat. Der Finanzexperte des Prüfungsausschusses muss kein Mitglied sein. Vor 1991 kein Ergebnis.
+/-- **§ 24 Abs 1 Satz 4, § 24c Abs 6 Z 1 Satz 2, OGH RS0059484:** Kann die Person in den Aufsichtsrat gewählt werden, soweit es auf § 24 ankommt? Der Vertrag kann mehr verlangen. Anders als beim Vorstand genügt jedes Organ eines Mitglieds, etwa dessen Aufsichtsrat. Der Finanzexperte des Prüfungsausschusses muss kein Mitglied sein. Vor 1991 kein Ergebnis.
     * @key p24/abs1/satz4
     * @key p24c/abs6/z1/satz2 -/
 def waehlbar (tag : KalenderTag) (natuerlichePerson imVorstand alsFinanzexperte : Bool) (b : Bezug) : Option Ausgang :=
@@ -370,11 +371,12 @@ def sitzungRechtzeitig (einberufung sitzung : KalenderTag) : Option Wertung := s
 def selbstEinberufen (v : Verlangende30i) (mitglieder vorstandsmitglieder : Nat) (nichtEntsprochen : Wertung) (sachverhaltMitgeteilt : Bool) : Option Ausgang :=
   selbsteinberufungWortlaut30i v mitglieder vorstandsmitglieder nichtEntsprochen sachverhaltMitgeteilt
 
-/-- **§ 24d Abs 3:** Hat der Aufsichtsrat im Geschäftsjahr, das am Tag `beginn` beginnt, oft genug getagt? Mindestens vierteljährlich, aber nur beim Pflicht-Aufsichtsrat (sonst kein Ergebnis). Vor Oktober 2008 kein Ergebnis. Fallen März oder April 2020 ins Geschäftsjahr, bleibt ein Verstoß offen.
+/-- **§ 24d Abs 3:** Hat der Aufsichtsrat im Geschäftsjahr, das am Tag `beginn` beginnt, oft genug getagt? Mindestens vierteljährlich, aber nur beim Pflicht-Aufsichtsrat (sonst `nichtGeregelt`). Vor Oktober 2008 kein Ergebnis. Fallen März oder April 2020 ins Geschäftsjahr, bleibt ein Verstoß offen.
     * @key p24d/abs3 -/
-def oftGenugGetagt (a : Art) (beginn : KalenderTag) (sitzungen : List Zusammenkunft30i) : Option Wertung :=
-  if a = .freiwillig || Datum.lt beginn.1 neufassungAb then none
-  else (vierteljaehrlich30i beginn.1 sitzungen).map fun w => if w = .nein ∧ Datum.le beginn.1 ⟨2020, 4, 30⟩ = true ∧ Datum.lt ⟨2020, 3, 1⟩ (beginn.1.plusMonate 12) = true then .offen else w
+def oftGenugGetagt (a : Art) (beginn : KalenderTag) (sitzungen : List Zusammenkunft30i) : Option Ausgang :=
+  if Datum.lt beginn.1 neufassungAb then none
+  else if a = .freiwillig then some .nichtGeregelt
+  else (vierteljaehrlich30i beginn.1 sitzungen).map fun w => erlaubtWenn (if w = .nein ∧ Datum.le beginn.1 ⟨2020, 4, 30⟩ = true ∧ Datum.lt ⟨2020, 3, 1⟩ (beginn.1.plusMonate 12) = true then .offen else w)
 
 /-! ## Aufgaben und Rechte (§ 24e Abs 1, 2, 4 und 5) -/
 
@@ -560,8 +562,8 @@ theorem geng_feststellung :
 
 /-- **§ 24 Abs 2 Satz 2:** Die Mitteilung ans Gericht muss im Jänner geschehen. Der 31. Jänner 2027 ist ein Sonntag, da genügt noch der Montag. Ebenso 2026, da ist der 31. Jänner ein Samstag. -/
 theorem geng_mitteilung :
-    mitteilungRechtzeitig 40 2025 (kt 2025 1 31) = some .ja ∧ mitteilungRechtzeitig 40 2025 (kt 2025 2 3) = some .nein ∧ mitteilungRechtzeitig 40 2027 (kt 2027 2 1) = some .ja ∧ mitteilungRechtzeitig 40 2026 (kt 2026 2 2) = some .ja ∧ mitteilungRechtzeitig 40 2026 (kt 2026 2 3) = some .nein ∧ mitteilungRechtzeitig 40 2027 (kt 2027 2 2) = some .nein ∧
-    mitteilungRechtzeitig 39 2025 (kt 2025 1 31) = none ∧ mitteilungRechtzeitig 40 2025 (kt 2024 12 31) = none ∧ mitteilungRechtzeitig 40 2025 (kt 2025 1 1) = some .ja := by
+    mitteilungRechtzeitig 40 2025 (kt 2025 1 31) = some .besteht ∧ mitteilungRechtzeitig 40 2025 (kt 2025 2 3) = some .ausgeschlossen ∧ mitteilungRechtzeitig 40 2027 (kt 2027 2 1) = some .besteht ∧ mitteilungRechtzeitig 40 2026 (kt 2026 2 2) = some .besteht ∧ mitteilungRechtzeitig 40 2026 (kt 2026 2 3) = some .ausgeschlossen ∧ mitteilungRechtzeitig 40 2027 (kt 2027 2 2) = some .ausgeschlossen ∧
+    mitteilungRechtzeitig 39 2025 (kt 2025 1 31) = some .nichtGeregelt ∧ mitteilungRechtzeitig 40 1990 (kt 1990 1 31) = none ∧ mitteilungRechtzeitig 40 1991 (kt 1991 1 31) = some .besteht ∧ mitteilungRechtzeitig 40 2025 (kt 2024 12 31) = none ∧ mitteilungRechtzeitig 40 2025 (kt 2025 1 1) = some .besteht := by
   decide +kernel
 
 /-- **§ 24 Abs 1 und 3, OGH RS0120042:** Ein Pflicht-Aufsichtsrat hat drei Mitglieder oder die höhere Zahl aus dem Vertrag. Beim freiwilligen kann der Vertrag auch zwei vorsehen. -/
@@ -679,11 +681,11 @@ theorem geng_einberufung :
 
 /-- **§ 24d Abs 3:** Eine Sitzung in jedem Quartal genügt. Zwei im Jahr genügen nicht, außer in einem Geschäftsjahr, in das der März oder April 2020 fällt: Dort bleibt es offen. -/
 theorem geng_sitzungen :
-    oftGenugGetagt .pflicht (kt 2026 1 1) [⟨⟨2026, 3, 10⟩, .sitzung⟩, ⟨⟨2026, 6, 9⟩, .sitzung⟩, ⟨⟨2026, 9, 8⟩, .sitzung⟩, ⟨⟨2026, 12, 7⟩, .sitzung⟩] = some .ja ∧
-    oftGenugGetagt .pflicht (kt 2026 1 1) [⟨⟨2026, 3, 10⟩, .sitzung⟩, ⟨⟨2026, 9, 8⟩, .sitzung⟩] = some .nein ∧ oftGenugGetagt .freiwillig (kt 2026 1 1) [] = none ∧
-    oftGenugGetagt .pflicht (kt 2020 1 1) [⟨⟨2020, 9, 8⟩, .sitzung⟩] = some .offen ∧ oftGenugGetagt .pflicht (kt 2020 4 30) [] = some .offen ∧ oftGenugGetagt .pflicht (kt 2020 5 1) [] = some .nein ∧
-    oftGenugGetagt .pflicht (kt 2019 3 1) [] = some .nein ∧ oftGenugGetagt .pflicht (kt 2019 3 2) [] = some .offen ∧
-    oftGenugGetagt .pflicht (kt 2008 9 30) [] = none ∧ oftGenugGetagt .pflicht (kt 2008 10 1) [] = some .nein := by
+    oftGenugGetagt .pflicht (kt 2026 1 1) [⟨⟨2026, 3, 10⟩, .sitzung⟩, ⟨⟨2026, 6, 9⟩, .sitzung⟩, ⟨⟨2026, 9, 8⟩, .sitzung⟩, ⟨⟨2026, 12, 7⟩, .sitzung⟩] = some .besteht ∧
+    oftGenugGetagt .pflicht (kt 2026 1 1) [⟨⟨2026, 3, 10⟩, .sitzung⟩, ⟨⟨2026, 9, 8⟩, .sitzung⟩] = some .ausgeschlossen ∧ oftGenugGetagt .freiwillig (kt 2026 1 1) [] = some .nichtGeregelt ∧ oftGenugGetagt .freiwillig (kt 2008 9 30) [] = none ∧
+    oftGenugGetagt .pflicht (kt 2020 1 1) [⟨⟨2020, 9, 8⟩, .sitzung⟩] = some .offen ∧ oftGenugGetagt .pflicht (kt 2020 4 30) [] = some .offen ∧ oftGenugGetagt .pflicht (kt 2020 5 1) [] = some .ausgeschlossen ∧
+    oftGenugGetagt .pflicht (kt 2019 3 1) [] = some .ausgeschlossen ∧ oftGenugGetagt .pflicht (kt 2019 3 2) [] = some .offen ∧
+    oftGenugGetagt .pflicht (kt 2008 9 30) [] = none ∧ oftGenugGetagt .pflicht (kt 2008 10 1) [] = some .ausgeschlossen := by
   decide +kernel
 
 /-- **§ 24e Abs 1, 2, 4 und 5:** Lehnt der Vorstand den Bericht ab, braucht ein einzelnes Mitglied Unterstützung, der Vorsitz nicht. Bücher prüfen zwei beauftragte Mitglieder. Eine vorläufige Entbindung gilt, bis die Generalversammlung entscheidet. -/

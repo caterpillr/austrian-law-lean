@@ -56,12 +56,14 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 26 bis 35 (Justiz, VwGH, VfGH). 6
 * **§ 31:** Die Rechtsprechung sagt nur, dass der Vertrag das Zehntel nicht senken darf. Mehr verlangen darf er.
 * **§ 32:** Wer genau eine halbe Stunde gewartet hat, hat lange genug gewartet.
 * **§ 33 Abs 2, Erhöhung vor 2025:** Eine höhere Haftung oder höhere Anteile stehen im Vertrag. Der Beschluss war daher eine Vertragsänderung.
+* **§ 33 Abs 3 vor 2025:** Das Drittel war nur „bei dem erstmaligen Zusammentritte“ nötig (`NOR12019894`), und es galt auch, wenn die Haftungsart wechselte. Gerechnet ist nur die erste Versammlung und nur die Herabsetzung. Für eine neu einberufene zweite sagte der Text nichts Ausdrückliches.
 * **§ 33 Abs 4:** Der Tag der Eintragung ins Protokollbuch zählt nicht mit. Fällt der 14. Tag auf ein Wochenende oder einen Feiertag, genügt der nächste Werktag.
 * **§ 33a Abs 1:** Die drei Monate laufen ab der Veröffentlichung. Bekannte Gläubiger muss die Genossenschaft zusätzlich selbst verständigen.
 
 ## Zeitlicher Bereich
 
 §§ 26 bis 31 gelten in den gerechneten Teilen seit 1989 oder länger, § 27a seit 1998. Die Grenze von 500 Mitgliedern für Abgeordnete und die halbe Stunde gelten seit 18. August 2006, davor waren es 1 000 Mitglieder und eine Stunde. § 33 Abs 3 ist auch in der Fassung bis Ende 2024 gerechnet, § 33a seit 1991 (mit derselben Frist).
+Funktionen ohne Datum (`vollmachtDeckt`, `kannEinberufen`, `eingabeWirkt`, `kannGeschehen`, §§ 34 und 35, der Ausschluss) geben nur den heutigen Text und die genannte Rechtsprechung wieder.
 **Pandemie:** Von 22. März 2020 bis 30. Juni 2023 genügte es, die jährliche Versammlung binnen zwölf Monaten abzuhalten (§ 2 Abs 2 des Gesellschaftsrechtlichen COVID-19-Gesetzes). Das ist gerechnet (`jahresversammlungRechtzeitig`).
 
 ## Nicht modelliert
@@ -237,7 +239,7 @@ inductive Punkt where
   | ohneBeschluss
   deriving DecidableEq, Repr
 
-/-- **§ 30, OGH RS0059738, RS0059746 und RS0059741:** Kann das in der Versammlung geschehen? Sind alle Mitglieder da, kommt eine Heilung in Betracht: `offen`.
+/-- **§ 30, OGH RS0059738, RS0059746 und RS0059741:** Lassen Einladung und Tagesordnung das zu? Ob genug Mitglieder da sind, sagt `beschlussfaehig`. Sind alle Mitglieder da, kommt eine Heilung in Betracht: `offen`.
     * @key p30/abs1
     * @key p30/abs2/satz1
     * @key p30/abs2/satz2
@@ -366,7 +368,7 @@ def erhoehungGiltNicht (v : Verhalten) (protokolliert : KalenderTag) (kuendigung
     | none => .nein
     | some k => und (ofBool (berechtigt && scheidetAus)) (rechtzeitigBis (protokolliert.1.plusTage 14) k.1))
 
-/-- **OGH RS0059791:** Ist der Beschluss am Tag `tag` wirksam? Muss er ins Firmenbuch, erst mit der Eintragung. -/
+/-- **OGH RS0059791:** Wirkt ein gültiger Beschluss am Tag `tag` schon? Muss er ins Firmenbuch, erst mit der Eintragung. -/
 def beschlussWirkt (eintragungNoetig : Bool) (beschluss : KalenderTag) (eintragung : Option KalenderTag) (tag : KalenderTag) : Bool :=
   if eintragungNoetig then (match eintragung with
     | none => false
@@ -426,9 +428,9 @@ inductive Voraussetzung where
 def fehlt (erledigt : List Voraussetzung) : List Voraussetzung :=
   [.beschlussAngemerkt, .aufrufVeroeffentlicht, .bekannteVerstaendigt, .gemeldeteBefriedigt, .erklaerung, .anmeldungDurchAlle].filter fun v => !erledigt.contains v
 
-/-- **§ 33a Abs 2 Satz 1:** Kann die Herabsetzung am Tag `tag` angemeldet und eingetragen werden?
+/-- **§ 33a Abs 2 Satz 1:** Kann die gültig beschlossene Herabsetzung am Tag `tag` angemeldet werden, soweit es auf den Schutz der Gläubiger ankommt?
     * @key p33a/abs2/satz1 -/
-def herabsetzungEintragbar (veroeffentlichung tag : KalenderTag) (erledigt : List Voraussetzung) : Option Ausgang :=
+def herabsetzungAnmeldbar (veroeffentlichung tag : KalenderTag) (erledigt : List Voraussetzung) : Option Ausgang :=
   (glaeubigerfristVorbei veroeffentlichung tag).map fun w => erlaubtWenn (und w (ofBool (fehlt erledigt).isEmpty))
 
 /-- **§ 33a Abs 2 Satz 3:** Haftet das Vorstandsmitglied dem Gläubiger, weil Nachweis oder Erklärung falsch waren? Mehrere haften gemeinsam für alles.
@@ -585,7 +587,7 @@ theorem geng_ausschluss :
 theorem geng_herabsetzung :
     glaeubigerfristVorbei (kt 2026 3 2) (kt 2026 6 2) = some .nein ∧ glaeubigerfristVorbei (kt 2026 3 2) (kt 2026 6 3) = some .ja ∧ glaeubigerfristVorbei (kt 1990 12 31) (kt 1991 6 3) = none ∧ glaeubigerfristVorbei (kt 1991 1 1) (kt 1991 6 3) = some .ja ∧
     fehlt [] = [.beschlussAngemerkt, .aufrufVeroeffentlicht, .bekannteVerstaendigt, .gemeldeteBefriedigt, .erklaerung, .anmeldungDurchAlle] ∧ fehlt [.beschlussAngemerkt, .aufrufVeroeffentlicht, .bekannteVerstaendigt, .gemeldeteBefriedigt, .erklaerung] = [.anmeldungDurchAlle] ∧
-    herabsetzungEintragbar (kt 2026 3 2) (kt 2026 6 3) (fehlt []) = some .besteht ∧ herabsetzungEintragbar (kt 2026 3 2) (kt 2026 6 2) (fehlt []) = some .ausgeschlossen ∧ herabsetzungEintragbar (kt 2026 3 2) (kt 2026 6 3) [.erklaerung] = some .ausgeschlossen ∧
+    herabsetzungAnmeldbar (kt 2026 3 2) (kt 2026 6 3) (fehlt []) = some .besteht ∧ herabsetzungAnmeldbar (kt 2026 3 2) (kt 2026 6 2) (fehlt []) = some .ausgeschlossen ∧ herabsetzungAnmeldbar (kt 2026 3 2) (kt 2026 6 3) [.erklaerung] = some .ausgeschlossen ∧
     haftetFuerFalscheErklaerung true true .ja .ja = .besteht ∧ haftetFuerFalscheErklaerung false true .ja .ja = .nichtGeregelt ∧ haftetFuerFalscheErklaerung true false .ja .ja = .nichtGeregelt ∧ haftetFuerFalscheErklaerung true true .nein .ja = .nichtGeregelt ∧
     haftetFuerFalscheErklaerung true true .ja .nein = .nichtGeregelt := by
   decide +kernel

@@ -750,6 +750,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/GenG/Aufloesung.lean"
+      ],
+      "historisch": [
+        "NOR12019902"
       ]
     },
     {
@@ -906,6 +909,32 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/GenG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR12019939",
+      "hash": "sha256:a52b96eb720fa0b0c5b148306f77c1101cc2a9b3303b572928bb3893e8c77b7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR12019941",
+      "hash": "sha256:0cbcdd4063c87b22d4a9a7e9a7b950a4d6681f579e00dda5cceb570248452127",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Errichtung.lean"
       ]
     }
   ],

@@ -3,6 +3,7 @@ import AustrianLawLean.UGB.RechnungslegungFristen
 import AustrianLawLean.UGB.OffenlegungJahresabschluss
 import AustrianLawLean.UGB.UebergangNachhaltigkeitsbericht
 import AustrianLawLean.GenG.Genossenschaft
+import AustrianLawLean.PSG.Aenderung
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.UebergangRegel
 
@@ -12,8 +13,8 @@ import AustrianLawLean.ZPO.UebergangRegel
 Fassung: RIS, Genossenschaftsgesetz (Gesetzesnummer `10001680`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 22 (`NOR40275603`), § 94o (`NOR40275605`).
 
 * **Jede Genossenschaft** braucht ein Rechnungswesen und muss in den ersten fünf Monaten den Abschluss und einen Bericht für das vergangene Jahr aufstellen.
-* **Ab 40 Beschäftigten** kommen dazu: ein internes Kontrollsystem und Berichte des Vorstands an den Aufsichtsrat, einmal im Jahr, jedes Quartal und bei wichtigem Anlass.
-* **Größere Genossenschaften** stellen den Abschluss auf wie eine mittelgroße GmbH, lassen ihn prüfen und reichen ihn beim Firmenbuch ein.
+* **Ab 40 Beschäftigten,** gezählt zum 1. Jänner nach § 24 Abs 2, kommen dazu: ein internes Kontrollsystem und Berichte des Vorstands an den Aufsichtsrat, einmal im Jahr, jedes Quartal und bei wichtigem Anlass (dann an den Vorsitzenden).
+* **Größere Genossenschaften** und solche von öffentlichem Interesse stellen den Abschluss nach strengeren Regeln des UGB auf, die auch für die GmbH gelten, lassen ihn prüfen und reichen ihn beim Firmenbuch ein.
 * **Geprüft wird vom Revisor**, nicht von einem frei gewählten Abschlussprüfer.
 * **Einen Nachhaltigkeitsbericht** schulden nur große Kreditgenossenschaften mit mehr als 500 Beschäftigten.
 
@@ -39,7 +40,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu § 22 (Justiz, VwGH): kein Rechtssatz,
 * **§ 22 Abs 2:** Fällt der letzte Tag der fünf Monate auf einen freien Tag, ist der nächste Werktag noch rechtzeitig, wie sonst im Zivilrecht. Am Karfreitag bleibt es offen.
 * **§ 22 Abs 2:** Von der Prüfung durch den Aufsichtsrat spricht das Gesetz nur, „falls ein solcher besteht“. Ohne Aufsichtsrat geht der Abschluss an die Generalversammlung.
 * **§ 22 Abs 3:** Über die Finanzlage ist nur zu berichten, wenn sie im Jahresabschluss steht. Nach den Erläuterungen ist das bei Genossenschaften unter der Größe des Abs 4 nicht so.
-* **§ 22 Abs 4:** Das Gesetz sagt nicht, ob die Merkmale in einem Jahr oder in zwei Jahren überschritten sein müssen. Sind sie in beiden überschritten, `ja`, in keinem, `nein`, sonst `offen`.
+* **§ 22 Abs 4:** Das Gesetz sagt nicht, ob ein Jahr zählt oder zwei. Nach § 221 Abs 4 UGB wirken erst die zwei Stichtage davor. Das Modell sieht sich deshalb drei Stichtage an, den laufenden und die zwei davor: Sind die Merkmale an allen überschritten, `ja`, an keinem, `nein`, sonst `offen`.
 * **§ 22 Abs 4 Satz 3:** Bei Kreditgenossenschaften ist der Umsatz nach § 189a Z 5 UGB zu ermitteln; das Modell nimmt ihn als Eingabe.
 
 ## Zeitlicher Bereich
@@ -48,7 +49,8 @@ Abs 1 bis 3 gelten seit 1. Oktober 2008 gleich, davor kein Ergebnis. Abs 4 bis 7
 Die Größe wird schon für Abschlussstichtage ab 31. Dezember 2024 geprüft, weil sie vorher gleich geregelt war und die Beträge des § 221 UGB seit Geschäftsjahren ab 2024 gelten (`ergaenzendeRegeln`). Die neun Monate der Offenlegung sind ab dem Stichtag 31. Oktober 2022 gerechnet, nach dem Ende der Sonderregel für die Pandemie.
 Vor der Novelle brachte das öffentliche Interesse allein noch nicht die strengeren Regeln. Liegt der Stichtag vor dem 19. Februar 2026 und liefen die fünf Monate an diesem Tag noch, bleibt das `offen`.
 Wegen der Pandemie durfte der Vorstand die fünf Monate zeitweise um bis zu vier Monate überschreiten, wenn er den Abschluss nicht rechtzeitig aufstellen konnte (§ 3a des Gesellschaftsrechtlichen COVID-19-Gesetzes). Betroffen sind Bilanzstichtage vom 14. Oktober 2019 (die fünf Monate endeten am Samstag, 14. März 2020, und liefen bis Montag) bis 30. Oktober 2022.
-Für diese Zeit antwortet das Modell nach Ablauf der fünf Monate vier Monate lang mit `offen` (`abschlussRechtzeitig`).
+Für diese Zeit antwortet das Modell nach Ablauf der fünf Monate vier Monate lang mit `offen`, bei Bilanzstichtagen nach dem 30. Juni 2022 längstens bis 31. März 2023 (§ 4 Abs 3 desselben Gesetzes, `abschlussRechtzeitig`).
+Ohne Datum rechnen `ort`, `pruefer`, `konzernpruefer`, `verordnungGilt` und `strengeAusschlussgruende`: Sie geben nur den heutigen Text wieder und sagen nichts über die Zeit vor dem 19. Februar 2026.
 
 ## Nicht modelliert
 
@@ -72,6 +74,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder ofBool)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
+open AustrianLawLean.PSG.Aenderung (erlaubtWenn)
 open AustrianLawLean.GenG.Genossenschaft (aufsichtsratspflicht)
 open AustrianLawLean.UGB.Rechnungslegung (Merkmale zaehlKlein zaehlMittel)
 open AustrianLawLean.UGB.RechnungslegungFristen (monateAbBeginn rechtzeitigBis)
@@ -94,25 +97,29 @@ inductive Einrichtung where
   | internesKontrollsystem
   deriving DecidableEq, Repr
 
-/-- **§ 22 Abs 1:** Muss es das in einer Genossenschaft mit dauernd `beschaeftigte` Arbeitnehmern geben?
+/-- **§ 22 Abs 1:** Muss es das geben? `festgestellt` ist die Zahl der Arbeitnehmer bei der letzten Feststellung nach § 24 Abs 2. Hat sie 40 ergeben, ändert es drei Jahre lang nichts, wenn die Zahl sinkt.
     * @key p22/abs1/satz1
     * @key p22/abs1/satz2 -/
-def einzurichten (tag : KalenderTag) (e : Einrichtung) (beschaeftigte : Nat) : Option Ausgang :=
+def einzurichten (tag : KalenderTag) (e : Einrichtung) (festgestellt : Nat) : Option Ausgang :=
   seit abs1bis3Ab tag (match e with
     | .rechnungswesen => .besteht
-    | .internesKontrollsystem => folgeWenn (ofBool (aufsichtsratspflicht beschaeftigte)))
+    | .internesKontrollsystem => folgeWenn (ofBool (aufsichtsratspflicht festgestellt)))
 
 /-! ## Abschluss und Bericht (Abs 2, Abs 4 Satz 2) -/
 
 /-- Fiel das vergangene Geschäftsjahr in die Zeit, für die § 3a des Gesellschaftsrechtlichen COVID-19-Gesetzes eine längere Frist zuließ? `beginn` ist der erste Tag des laufenden Geschäftsjahrs. -/
 def pandemieStichtag (beginn : KalenderTag) : Bool := Datum.le ⟨2019, 10, 15⟩ beginn.1 && Datum.le beginn.1 ⟨2022, 10, 31⟩
 
+/-- Konnte die Sonderregel der Pandemie bei einer Vorlage am Tag `vorlage` noch helfen? Bis neun Monate nach dem Bilanzstichtag, längstens bis 31. März 2023. Das Gesetz nennt diese Grenze nur für Stichtage nach dem 30. Juni 2022; bei früheren enden die neun Monate nie später. -/
+def pandemieHilftNoch (beginn : KalenderTag) (vorlage : Datum) : Bool :=
+  decide (rechtzeitigBis (monateAbBeginn beginn.1 9) vorlage ≠ .nein) && Datum.le vorlage ⟨2023, 3, 31⟩
+
 /-- **§ 22 Abs 2 Satz 1:** Liegen Abschluss und Bericht für das vergangene Geschäftsjahr am Tag `vorlage` noch rechtzeitig vor? `beginn` ist der erste Tag des laufenden Geschäftsjahrs.
     * @key p22/abs2/satz1 -/
 def abschlussRechtzeitig (beginn vorlage : KalenderTag) : Option Wertung :=
   seit abs1bis3Ab beginn (
     let frist := rechtzeitigBis (monateAbBeginn beginn.1 5) vorlage.1
-    if frist = .nein ∧ pandemieStichtag beginn = true ∧ rechtzeitigBis (monateAbBeginn beginn.1 9) vorlage.1 ≠ .nein then .offen else frist)
+    if frist = .nein ∧ pandemieStichtag beginn = true ∧ pandemieHilftNoch beginn vorlage.1 = true then .offen else frist)
 
 /-- Worüber der Bericht Auskunft geben muss. -/
 inductive Angabe where
@@ -168,24 +175,39 @@ inductive Bericht where
   | jahresbericht
   /-- Mindestens vierteljährlich: Gang der Geschäfte und Lage im Vergleich zur Vorschau. -/
   | quartalsbericht
-  /-- Bei wichtigem Anlass und bei Umständen, die für Rentabilität oder Liquidität erheblich sind, unverzüglich. -/
+  /-- Unverzüglich bei wichtigem Anlass, an den Vorsitzenden des Aufsichtsrats. -/
+  | wichtigerAnlass
+  /-- Unverzüglich über Umstände, die für Rentabilität oder Liquidität erheblich sind, an den Aufsichtsrat. -/
   | sonderbericht
   deriving DecidableEq, Repr
 
-/-- **§ 22 Abs 3:** Schuldet der Vorstand dem Aufsichtsrat diesen Bericht? `anlass`: Für den Sonderbericht liegt ein wichtiger Anlass oder ein erheblicher Umstand vor.
+/-- An wen ein Bericht geht. -/
+inductive Empfaenger where
+  | aufsichtsrat
+  | vorsitzenderDesAufsichtsrats
+  deriving DecidableEq, Repr
+
+/-- **§ 22 Abs 3:** An wen geht der Bericht?
+    * @key p22/abs3/satz3 -/
+def empfaenger : Bericht → Empfaenger
+  | .wichtigerAnlass => .vorsitzenderDesAufsichtsrats
+  | .jahresbericht | .quartalsbericht | .sonderbericht => .aufsichtsrat
+
+/-- **§ 22 Abs 3:** Schuldet der Vorstand diesen Bericht? `festgestellt` ist die Zahl der Arbeitnehmer bei der letzten Feststellung nach § 24 Abs 2, `anlass`: Es liegt ein wichtiger Anlass oder ein erheblicher Umstand vor, je nachdem, um welchen Bericht es geht.
     * @key p22/abs3/satz1
     * @key p22/abs3/satz2
     * @key p22/abs3/satz3 -/
-def geschuldet (tag : KalenderTag) (b : Bericht) (beschaeftigte : Nat) (anlass : Wertung) : Option Ausgang :=
-  seit abs1bis3Ab tag (if !aufsichtsratspflicht beschaeftigte then .nichtGeregelt else match b with
-    | .sonderbericht => folgeWenn anlass
-    | _ => .besteht)
+def geschuldet (tag : KalenderTag) (b : Bericht) (festgestellt : Nat) (anlass : Wertung) : Option Ausgang :=
+  seit abs1bis3Ab tag (if !aufsichtsratspflicht festgestellt then .nichtGeregelt else match b with
+    | .wichtigerAnlass | .sonderbericht => folgeWenn anlass
+    | .jahresbericht | .quartalsbericht => .besteht)
 
 /-- **§ 22 Abs 3 Satz 4:** Muss der Bericht schriftlich sein? Den Jahresbericht muss der Vorstand auf Verlangen auch mündlich erläutern.
     * @key p22/abs3/satz4 -/
 def schriftlich : Bericht → Ausgang
   | .jahresbericht => .besteht
   | .quartalsbericht => .nichtGeregelt
+  | .wichtigerAnlass => .offen
   | .sonderbericht => .offen
 
 /-- **§ 22 Abs 3 Satz 1:** Muss die Vorschaurechnung auch die künftige Finanzlage zeigen? Nur, wenn der Jahresabschluss sie enthält.
@@ -194,12 +216,12 @@ def finanzlageInVorschau (imJahresabschluss : Bool) : Ausgang := folgeWenn (ofBo
 
 /-! ## Größere Genossenschaften (Abs 4 bis 7) -/
 
-/-- **§ 22 Abs 4 Satz 1:** Gelten für die Genossenschaft die ergänzenden Regeln des UGB, wie für eine mittelgroße GmbH? Zwei der drei Merkmale des § 221 Abs 1 UGB müssen überschritten sein,
+/-- **§ 22 Abs 4 Satz 1:** Gelten für die Genossenschaft die ergänzenden Vorschriften des UGB (§§ 221 ff)? Zwei der drei Merkmale des § 221 Abs 1 UGB müssen überschritten sein,
     oder die Genossenschaft ist von öffentlichem Interesse (§ 189a Z 1 lit a oder d UGB; seit 19. Februar 2026). Vor dem Stichtag 31. Dezember 2024 kein Ergebnis.
     * @key p22/abs4/satz1 -/
-def ergaenzendeRegeln (abschlussstichtag : KalenderTag) (vorjahr jahr : Merkmale) (oeffentlichesInteresse : Bool) : Option Wertung :=
+def ergaenzendeRegeln (abschlussstichtag : KalenderTag) (vorvorjahr vorjahr jahr : Merkmale) (oeffentlichesInteresse : Bool) : Option Wertung :=
   let ueber (m : Merkmale) : Bool := decide (2 ≤ zaehlKlein m)
-  let nachGroesse : Wertung := if ueber vorjahr = ueber jahr then ofBool (ueber jahr) else .offen
+  let nachGroesse : Wertung := if ueber vorvorjahr = ueber jahr ∧ ueber vorjahr = ueber jahr then ofBool (ueber jahr) else .offen
   let nachInteresse : Wertung :=
     if !oeffentlichesInteresse then .nein
     else if Datum.le abs4bis7Ab abschlussstichtag.1 then .ja
@@ -237,10 +259,10 @@ def pruefer : Pruefer := .revisor
     * @key p22/abs6/satz2 -/
 def konzernpruefer (andererBestellt : Bool) : Pruefer := if andererBestellt then .andererRevisor else .revisor
 
-/-- **§ 22 Abs 6a mit § 277 Abs 1 UGB:** Ist der Abschluss rechtzeitig beim Firmenbuch? Größere Genossenschaften und Mutterunternehmen (Abs 4 und 5) haben neun Monate nach dem Abschlussstichtag Zeit. Für andere sagt Abs 6a nichts. Vor dem Stichtag 31. Oktober 2022 kein Ergebnis.
+/-- **§ 22 Abs 6a mit § 277 Abs 1 UGB:** Ist der Abschluss rechtzeitig beim Firmenbuch? Größere Genossenschaften und Mutterunternehmen (Abs 4 und 5) haben neun Monate nach dem Abschlussstichtag Zeit. Für andere sagt Abs 6a nichts: `nichtGeregelt`. Vor dem Stichtag 31. Oktober 2022 kein Ergebnis.
     * @key p22/abs6a -/
-def offenlegungRechtzeitig (groessere : Bool) (abschlussstichtag einreichung : KalenderTag) : Option Wertung :=
-  if !groessere then none else seit ⟨2022, 10, 31⟩ abschlussstichtag (UGB.OffenlegungJahresabschluss.einreichungRechtzeitig abschlussstichtag.1 einreichung.1)
+def offenlegungRechtzeitig (groessere : Bool) (abschlussstichtag einreichung : KalenderTag) : Option Ausgang :=
+  seit ⟨2022, 10, 31⟩ abschlussstichtag (if groessere then erlaubtWenn (UGB.OffenlegungJahresabschluss.einreichungRechtzeitig abschlussstichtag.1 einreichung.1) else .nichtGeregelt)
 
 /-- **§ 22 Abs 6a mit § 94o Abs 1 Z 1:** Gilt für die Zwangsstrafe schon der neue § 284 UGB? Nur für Unterlagen mit einem Abschlussstichtag nach dem 31. März 2026.
     * @key p94o/abs1/satz3
@@ -282,13 +304,16 @@ theorem geng_kontrollsystem :
 theorem geng_abschluss_frist :
     abschlussRechtzeitig (kt 2026 1 1) (kt 2026 6 1) = some .ja ∧ abschlussRechtzeitig (kt 2026 1 1) (kt 2026 6 2) = some .nein ∧
     abschlussRechtzeitig (kt 2027 1 1) (kt 2027 5 31) = some .ja ∧ abschlussRechtzeitig (kt 2027 1 1) (kt 2027 6 1) = some .nein ∧
+    abschlussRechtzeitig (kt 2025 10 1) (kt 2026 3 2) = some .ja ∧ abschlussRechtzeitig (kt 2025 10 1) (kt 2026 3 3) = some .nein ∧
     abschlussRechtzeitig (kt 2008 9 30) (kt 2008 10 2) = none ∧ abschlussRechtzeitig (kt 2008 10 1) (kt 2008 10 2) = some .ja := by
   decide +kernel
 
-/-- **Pandemie:** Für Geschäftsjahre, die zwischen 15. Oktober 2019 und 31. Oktober 2022 begannen, bleibt die Zeit vom sechsten bis neunten Monat offen. -/
+/-- **Pandemie:** Für Geschäftsjahre, die zwischen 15. Oktober 2019 und 31. Oktober 2022 begannen, bleibt die Zeit vom sechsten bis neunten Monat offen, am Schluss aber längstens bis 31. März 2023. -/
 theorem geng_abschluss_pandemie :
     abschlussRechtzeitig (kt 2020 1 1) (kt 2020 5 29) = some .ja ∧ abschlussRechtzeitig (kt 2020 1 1) (kt 2020 6 3) = some .offen ∧ abschlussRechtzeitig (kt 2020 1 1) (kt 2020 9 30) = some .offen ∧
     abschlussRechtzeitig (kt 2020 1 1) (kt 2020 10 1) = some .nein ∧
+    abschlussRechtzeitig (kt 2022 10 1) (kt 2023 3 31) = some .offen ∧ abschlussRechtzeitig (kt 2022 10 1) (kt 2023 4 3) = some .nein ∧ abschlussRechtzeitig (kt 2022 10 1) (kt 2023 5 15) = some .nein ∧
+    abschlussRechtzeitig (kt 2022 7 1) (kt 2023 4 3) = some .nein ∧ pandemieHilftNoch (kt 2022 7 1) ⟨2023, 3, 31⟩ = true ∧ pandemieHilftNoch (kt 2022 8 1) ⟨2023, 3, 31⟩ = true ∧ pandemieHilftNoch (kt 2022 7 2) ⟨2023, 4, 3⟩ = false ∧ pandemieHilftNoch (kt 2022 8 1) ⟨2023, 4, 1⟩ = false ∧
     pandemieStichtag (kt 2019 10 14) = false ∧ pandemieStichtag (kt 2019 10 15) = true ∧ pandemieStichtag (kt 2022 10 31) = true ∧ pandemieStichtag (kt 2022 11 1) = false := by
   decide +kernel
 
@@ -309,6 +334,8 @@ theorem geng_bericht_inhalt :
 theorem geng_berichte :
     geschuldet (kt 2026 3 2) .jahresbericht 40 .nein = some .besteht ∧ geschuldet (kt 2026 3 2) .jahresbericht 39 .nein = some .nichtGeregelt ∧ geschuldet (kt 2026 3 2) .quartalsbericht 40 .nein = some .besteht ∧
     geschuldet (kt 2026 3 2) .sonderbericht 40 .ja = some .besteht ∧ geschuldet (kt 2026 3 2) .sonderbericht 40 .nein = some .nichtGeregelt ∧ geschuldet (kt 2026 3 2) .sonderbericht 39 .ja = some .nichtGeregelt ∧
+    geschuldet (kt 2026 3 2) .wichtigerAnlass 40 .ja = some .besteht ∧ geschuldet (kt 2026 3 2) .wichtigerAnlass 40 .nein = some .nichtGeregelt ∧ schriftlich .wichtigerAnlass = .offen ∧
+    [Bericht.jahresbericht, .quartalsbericht, .wichtigerAnlass, .sonderbericht].map empfaenger = [.aufsichtsrat, .aufsichtsrat, .vorsitzenderDesAufsichtsrats, .aufsichtsrat] ∧
     geschuldet (kt 2008 9 30) .jahresbericht 40 .nein = none ∧ geschuldet (kt 2026 2 18) .jahresbericht 40 .nein = some .besteht ∧
     schriftlich .jahresbericht = .besteht ∧ schriftlich .quartalsbericht = .nichtGeregelt ∧ schriftlich .sonderbericht = .offen ∧ finanzlageInVorschau true = .besteht ∧ finanzlageInVorschau false = .nichtGeregelt := by
   decide
@@ -316,17 +343,20 @@ theorem geng_berichte :
 /-- Bilanzsumme und Umsatz in Euro, dazu die Arbeitnehmer. -/
 def merkmale (bilanzsumme umsatz arbeitnehmer : Nat) : Merkmale := { bilanzsumme := bilanzsumme, umsatz := umsatz, arbeitnehmer := arbeitnehmer }
 
-/-- **§ 22 Abs 4:** 45 Beschäftigte allein genügen nicht. Mit 7 Millionen Euro Bilanzsumme und 13 Millionen Euro Umsatz in beiden Jahren gelten die strengeren Regeln; mit genau 6,25 Millionen und 12,5 Millionen nicht. -/
+/-- **§ 22 Abs 4:** 45 Beschäftigte allein genügen nicht. Mit 7 Millionen Euro Bilanzsumme und 13 Millionen Euro Umsatz an drei Stichtagen hintereinander gelten die strengeren Regeln; mit genau 6,25 Millionen und 12,5 Millionen nicht. -/
 theorem geng_groesse :
-    ergaenzendeRegeln (kt 2026 12 31) (merkmale 3000000 5000000 45) (merkmale 3000000 5000000 45) false = some .nein ∧
-    ergaenzendeRegeln (kt 2026 12 31) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) false = some .ja ∧
-    ergaenzendeRegeln (kt 2026 12 31) (merkmale 6250000 12500000 51) (merkmale 6250000 12500000 51) false = some .nein ∧
-    ergaenzendeRegeln (kt 2026 12 31) (merkmale 3000000 5000000 45) (merkmale 7000000 13000000 45) false = some .offen ∧
-    ergaenzendeRegeln (kt 2026 12 31) (merkmale 1 1 1) (merkmale 1 1 1) true = some .ja ∧
-    ergaenzendeRegeln (kt 2026 2 18) (merkmale 1 1 1) (merkmale 1 1 1) true = some .offen ∧ ergaenzendeRegeln (kt 2026 2 19) (merkmale 1 1 1) (merkmale 1 1 1) true = some .ja ∧
-    ergaenzendeRegeln (kt 2025 9 19) (merkmale 1 1 1) (merkmale 1 1 1) true = some .offen ∧ ergaenzendeRegeln (kt 2025 9 18) (merkmale 1 1 1) (merkmale 1 1 1) true = some .nein ∧
-    ergaenzendeRegeln (kt 2025 12 31) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) false = some .ja ∧
-    ergaenzendeRegeln (kt 2024 12 30) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) false = none ∧ ergaenzendeRegeln (kt 2024 12 31) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) false = some .ja := by
+    ergaenzendeRegeln (kt 2026 12 31) (merkmale 3000000 5000000 45) (merkmale 3000000 5000000 45) (merkmale 3000000 5000000 45) false = some .nein ∧
+    ergaenzendeRegeln (kt 2026 12 31) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) false = some .ja ∧
+    ergaenzendeRegeln (kt 2026 12 31) (merkmale 6250000 12500000 51) (merkmale 6250000 12500000 51) (merkmale 6250000 12500000 51) false = some .nein ∧
+    ergaenzendeRegeln (kt 2026 12 31) (merkmale 3000000 5000000 45) (merkmale 3000000 5000000 45) (merkmale 7000000 13000000 45) false = some .offen ∧
+    ergaenzendeRegeln (kt 2026 12 31) (merkmale 3000000 5000000 45) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) false = some .offen ∧
+    ergaenzendeRegeln (kt 2026 12 31) (merkmale 7000000 13000000 45) (merkmale 3000000 5000000 45) (merkmale 3000000 5000000 45) false = some .offen ∧
+    ergaenzendeRegeln (kt 2026 12 31) (merkmale 7000000 13000000 45) (merkmale 3000000 5000000 45) (merkmale 7000000 13000000 45) false = some .offen ∧
+    ergaenzendeRegeln (kt 2026 12 31) (merkmale 1 1 1) (merkmale 1 1 1) (merkmale 1 1 1) true = some .ja ∧
+    ergaenzendeRegeln (kt 2026 2 18) (merkmale 1 1 1) (merkmale 1 1 1) (merkmale 1 1 1) true = some .offen ∧ ergaenzendeRegeln (kt 2026 2 19) (merkmale 1 1 1) (merkmale 1 1 1) (merkmale 1 1 1) true = some .ja ∧
+    ergaenzendeRegeln (kt 2025 9 19) (merkmale 1 1 1) (merkmale 1 1 1) (merkmale 1 1 1) true = some .offen ∧ ergaenzendeRegeln (kt 2025 9 18) (merkmale 1 1 1) (merkmale 1 1 1) (merkmale 1 1 1) true = some .nein ∧
+    ergaenzendeRegeln (kt 2025 12 31) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) false = some .ja ∧
+    ergaenzendeRegeln (kt 2024 12 30) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) false = none ∧ ergaenzendeRegeln (kt 2024 12 31) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) (merkmale 7000000 13000000 45) false = some .ja := by
   decide
 
 /-- **§ 22 Abs 4 Satz 3 und Abs 5:** Ein Nachhaltigkeitsbericht kommt nur für große Kreditgenossenschaften mit mehr als 500 Beschäftigten in Frage. -/
@@ -347,8 +377,8 @@ theorem geng_konzern :
 
 /-- **§ 22 Abs 6a mit § 94o Abs 1:** Für das Geschäftsjahr 2026 muss der Abschluss einer größeren Genossenschaft bis 30. September 2027 beim Firmenbuch sein. Für kleinere sagt Abs 6a nichts. -/
 theorem geng_offenlegung :
-    offenlegungRechtzeitig true (kt 2026 12 31) (kt 2027 9 30) = some .ja ∧ offenlegungRechtzeitig true (kt 2026 12 31) (kt 2027 10 1) = some .nein ∧ offenlegungRechtzeitig false (kt 2026 12 31) (kt 2027 10 1) = none ∧
-    offenlegungRechtzeitig true (kt 2025 12 31) (kt 2026 9 30) = some .ja ∧ offenlegungRechtzeitig true (kt 2022 10 30) (kt 2023 7 28) = none ∧ offenlegungRechtzeitig true (kt 2022 10 31) (kt 2023 7 31) = some .ja ∧ neueZwangsstrafe (kt 2026 3 31) = false ∧ neueZwangsstrafe (kt 2026 4 1) = true ∧
+    offenlegungRechtzeitig true (kt 2026 12 31) (kt 2027 9 30) = some .besteht ∧ offenlegungRechtzeitig true (kt 2026 12 31) (kt 2027 10 1) = some .ausgeschlossen ∧ offenlegungRechtzeitig false (kt 2026 12 31) (kt 2027 10 1) = some .nichtGeregelt ∧
+    offenlegungRechtzeitig true (kt 2025 12 31) (kt 2026 9 30) = some .besteht ∧ offenlegungRechtzeitig true (kt 2022 10 30) (kt 2023 7 28) = none ∧ offenlegungRechtzeitig true (kt 2022 10 31) (kt 2023 7 31) = some .besteht ∧ neueZwangsstrafe (kt 2026 3 31) = false ∧ neueZwangsstrafe (kt 2026 4 1) = true ∧
     nachhaltigkeitStrafbar 3 .nein = .nein ∧ nachhaltigkeitStrafbar 3 .ja = .ja ∧ nachhaltigkeitStrafbar 4 .nein = .offen := by
   decide +kernel
 

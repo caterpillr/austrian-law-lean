@@ -11,14 +11,14 @@ Fassung: RIS, Genossenschaftsgesetz (Gesetzesnummer `10001680`), geltende Fassun
 * **Zuerst kommen die Gläubiger,** dann bekommen die Mitglieder ihre Einzahlungen zurück, und erst dann wird ein Überschuss nach dem Vertrag verteilt.
 * **Reicht das Vermögen nicht,** müssen die Liquidatoren sofort der Generalversammlung berichten.
 
-Zum Vergleich mit früher dienen § 36 (`NOR12019898`) und § 38 (`NOR12019900`): Bis 17. August 2006 konnte auch die Verwaltungsbehörde die Genossenschaft nach einem Strafurteil auflösen.
+Zum Vergleich mit früher dienen § 36 (`NOR12019898`), § 38 (`NOR12019900`) und § 40 (`NOR12019902`): Bis 17. August 2006 konnte auch die Verwaltungsbehörde die Genossenschaft nach einem Strafurteil auflösen.
 
 ## Rechtsprechung
 
 Abfrage am 25. Dezember 2026 nach Norm zu §§ 36 bis 51 (Justiz, VwGH, VfGH), gelesen als Rechtssätze.
 
 * **OGH RS0059409** (4 Ob 89/32): Der Vertrag kann die Mitglieder vom Rest des Vermögens ausschließen (`Restverteilung.ausgeschlossen`).
-* **OGH RS0059795** (6 Ob 173/71): Steht im Vertrag, wie der Rest verteilt wird, kann die Mehrheit das nicht mehr ändern, wenn sie damit Mitglieder ohne sachlichen Grund ungleich behandelt und ihnen erworbene Rechte nimmt. Ein solcher Beschluss ist nichtig (`schluesselAenderbar`).
+* **OGH RS0059795** (6 Ob 173/71): Steht im Vertrag, wie der Rest verteilt wird, kann die Mehrheit das nicht mehr ändern, wenn sie damit Mitglieder ohne sachlichen Grund ungleich behandelt und ihnen erworbene Rechte nimmt. Ein solcher Beschluss ist nichtig (`schluesselAenderungNichtig`).
 * **OGH RS0059831** (2 Rv 164/20): Wer es schuldhaft unterlässt, den Konkurs eröffnen zu lassen, haftet den Gläubigern (`haftetWegenKonkursverschleppung`).
 * **OGH RS0059826** (4 Ob 373/29): Beiträge wie im Konkurs müssen die Mitglieder bei einer bloßen Liquidation nicht leisten (`beitragsverfahren`).
 * **OGH RS0006816** (3 Ob 242/48): Mit der Eintragung einer Verschmelzung ist die übertragende Genossenschaft erloschen. Sie wird nicht mehr abgewickelt (`liquidationFolgt`).
@@ -32,13 +32,14 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 36 bis 51 (Justiz, VwGH, VfGH), g
 
 * **§ 36 Z 2:** Nach OGH RS0059791 wirkt ein Beschluss, der einzutragen ist, erst mit der Eintragung. Ob das auch für die Auflösung gilt, sagt kein Rechtssatz ausdrücklich. Zwischen Beschluss und Eintragung ist das Ergebnis daher `offen`.
 * **§ 36 Z 3:** Gemeint ist das Konkursverfahren. Ein Sanierungsverfahren steht nicht in der Liste.
+* **§ 43 Abs 2:** Stimmen die übrigen Liquidatoren einem Geschäft vorher oder nachher zu, zählt das wie gemeinsames Handeln.
 * **§ 44 Abs 2 mit § 45:** Ob ein Verkauf von Grund ohne Versteigerung auch gegenüber dem Käufer unwirksam ist, bleibt `offen`: § 45 schützt Dritte vor Grenzen der Befugnisse, § 44 Abs 2 regelt aber, wie der Verkauf „bewirkt“ wird.
 * **§ 48 Z 2 und 3:** Beträge werden auf ganze Cent abgerundet.
 * **§ 48 Z 3** verweist auf „§. 5, Abs. 6“. Gemeint ist die Z 6 des § 5, die Verteilung von Gewinn und Verlust.
 
 ## Zeitlicher Bereich
 
-§§ 41, 45 bis 48 gelten seit 1873, § 49 seit 1983, die übrigen in den gerechneten Teilen seit 1991. § 36 ist seit 1. Juli 1873 gerechnet, § 40 seit 1991.
+§§ 41, 45 bis 48 gelten seit 1873, § 49 seit 1983, die übrigen in den gerechneten Teilen seit 1991. § 36 ist seit 1. Juli 1873 gerechnet. Die übrigen Funktionen haben kein Datum: Sie geben nur den heutigen Text wieder. Vor Dezember 2022 stand in § 40 noch, wo die Auflösung zu veröffentlichen ist (`NOR12019902`).
 
 ## Nicht modelliert
 
@@ -148,11 +149,11 @@ inductive Schritt where
     * @key p42/t1/satz2 -/
 def nochNoetig (erledigt : List Schritt) : List Schritt := [Schritt.anmeldung, .musterzeichnung].filter fun s => !erledigt.contains s
 
-/-- **§ 43 Abs 2:** Bindet eine Handlung die Genossenschaft, wenn so viele Liquidatoren mitwirken? Alle gemeinsam, außer es ist ausdrücklich bestimmt, dass sie einzeln handeln können. Ohne Liquidator oder bei mehr Handelnden als Liquidatoren kein Ergebnis.
+/-- **§ 43 Abs 2:** Bindet eine Handlung die Genossenschaft, wenn so viele Liquidatoren mitwirken? Alle gemeinsam, außer es ist ausdrücklich bestimmt, dass sie einzeln handeln können. `zustimmung`: Die übrigen haben dem Geschäft vorher oder nachher zugestimmt. Ohne Liquidator oder bei mehr Handelnden als Liquidatoren kein Ergebnis.
     * @key p43/abs2 -/
-def handlungWirksam (liquidatoren handelnde : Nat) (einzelnErlaubt : Bool) : Option Ausgang :=
+def handlungWirksam (liquidatoren handelnde : Nat) (einzelnErlaubt : Bool) (zustimmung : Wertung) : Option Ausgang :=
   if liquidatoren = 0 || liquidatoren < handelnde then none
-  else some (if handelnde = liquidatoren || (einzelnErlaubt && decide (0 < handelnde)) then .besteht else .ausgeschlossen)
+  else some (if handelnde = 0 then .ausgeschlossen else if handelnde = liquidatoren || einzelnErlaubt then .besteht else erlaubtWenn zustimmung)
 
 /-- **§ 46:** Ist richtig unterschrieben? Die alte Firma mit dem Zusatz, dass sie in Liquidation ist, und der eigene Name.
     * @key p46/t1 -/
@@ -245,8 +246,8 @@ def anteilAmUeberschuss (m : Masse) : Restverteilung → Option (List Nat)
   | .ausgeschlossen => some (m.eingezahlt.map fun _ => 0)
   | .schluessel teile => if teile.length ≠ m.eingezahlt.length || teile.sum = 0 then none else some (imVerhaeltnis (ueberschuss m) teile)
 
-/-- **OGH RS0059795:** Kann die Mehrheit den Schlüssel im Vertrag noch ändern? Nicht, wenn sie damit Mitglieder ohne sachlichen Grund ungleich behandelt und ihnen erworbene Rechte nimmt. -/
-def schluesselAenderbar (ungleichOhneSachlichenGrund nimmtErworbeneRechte : Wertung) : Ausgang := erlaubtWenn (.nicht (und ungleichOhneSachlichenGrund nimmtErworbeneRechte))
+/-- **OGH RS0059795:** Ist ein Beschluss nichtig, der den Schlüssel im Vertrag ändert? Ja, wenn er Mitglieder ohne sachlichen Grund ungleich behandelt und ihnen erworbene Rechte nimmt. -/
+def schluesselAenderungNichtig (ungleichOhneSachlichenGrund nimmtErworbeneRechte : Wertung) : Ausgang := folgeWenn (und ungleichOhneSachlichenGrund nimmtErworbeneRechte)
 
 /-! ## Bilanz, Fortgeltung und Bücher (§§ 49 bis 51) -/
 
@@ -326,7 +327,7 @@ theorem geng_aufloesung_anmelden :
 theorem geng_liquidatoren :
     werWickeltAb false false = .vorstand ∧ werWickeltAb true false = .anderePersonen ∧ werWickeltAb false true = .anderePersonen ∧
     widerruflich (kt 2026 3 2) (kt 2026 3 2) = some .besteht ∧ widerruflich (kt 2026 3 2) (kt 2026 3 1) = none ∧ nochNoetig [] = [.anmeldung, .musterzeichnung] ∧ nochNoetig [.anmeldung] = [.musterzeichnung] ∧
-    handlungWirksam 2 2 false = some .besteht ∧ handlungWirksam 2 1 false = some .ausgeschlossen ∧ handlungWirksam 2 1 true = some .besteht ∧ handlungWirksam 2 0 true = some .ausgeschlossen ∧ handlungWirksam 1 1 false = some .besteht ∧ handlungWirksam 0 0 false = none ∧ handlungWirksam 1 2 false = none ∧
+    handlungWirksam 2 2 false .nein = some .besteht ∧ handlungWirksam 2 1 false .nein = some .ausgeschlossen ∧ handlungWirksam 2 1 true .nein = some .besteht ∧ handlungWirksam 2 0 true .nein = some .ausgeschlossen ∧ handlungWirksam 1 1 false .nein = some .besteht ∧ handlungWirksam 2 1 false .ja = some .besteht ∧ handlungWirksam 2 1 false .offen = some .offen ∧ handlungWirksam 2 0 false .ja = some .ausgeschlossen ∧ handlungWirksam 0 0 false .nein = none ∧ handlungWirksam 1 2 false .nein = none ∧
     unterschriftRichtig true true true = true ∧ unterschriftRichtig true false true = false ∧ unterschriftRichtig false true true = false ∧ unterschriftRichtig true true false = false ∧
     haftetWegenUngehorsam true .ja = .besteht ∧ haftetWegenUngehorsam false .ja = .nichtGeregelt ∧ haftetWegenUngehorsam true .nein = .nichtGeregelt := by
   decide
@@ -351,7 +352,7 @@ theorem geng_ueberschuss :
     ueberschuss ⟨1600000, 500000, 200000, [400000, 200000]⟩ = 300000 ∧ ueberschuss ⟨1000000, 500000, 200000, [400000, 200000]⟩ = 0 ∧ ueberschuss ⟨100, 200, 0, []⟩ = 0 ∧
     anteilAmUeberschuss ⟨1600000, 500000, 200000, [400000, 200000]⟩ (.schluessel [2, 1]) = some [200000, 100000] ∧ anteilAmUeberschuss ⟨1600000, 500000, 200000, [400000, 200000]⟩ (.schluessel [1]) = none ∧
     anteilAmUeberschuss ⟨1600000, 500000, 200000, [400000, 200000]⟩ (.schluessel [0, 0]) = none ∧ anteilAmUeberschuss ⟨1600000, 500000, 200000, [400000, 200000]⟩ .ausgeschlossen = some [0, 0] ∧
-    schluesselAenderbar .ja .ja = .ausgeschlossen ∧ schluesselAenderbar .nein .ja = .besteht ∧ schluesselAenderbar .ja .nein = .besteht ∧ schluesselAenderbar .offen .ja = .offen := by
+    schluesselAenderungNichtig .ja .ja = .besteht ∧ schluesselAenderungNichtig .nein .ja = .nichtGeregelt ∧ schluesselAenderungNichtig .ja .nein = .nichtGeregelt ∧ schluesselAenderungNichtig .offen .ja = .offen := by
   decide
 
 /-- Die Mitglieder bekommen bei der Rückzahlung zusammen nie mehr, als nach den Gläubigern übrig ist, hier an drei Mitgliedern mit Rundung gezeigt: Von 100 Cent gehen 99 an sie. -/
