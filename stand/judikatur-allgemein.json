@@ -1218,7 +1218,8 @@
       "norm": "VeranstaltungsG NÖ 2007 §12",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/NOeVAG/Anzeige.lean"
+        "AustrianLawLean/NOeVAG/Anzeige.lean",
+        "AustrianLawLean/NOeVAG/Verfahren.lean"
       ],
       "notiz": "VwGH 27. 5. 2009, 2007/05/0180 (verspätete Unterlagen)"
     },
@@ -1227,7 +1228,8 @@
       "norm": "VeranstaltungsG Stmk 2012 §8",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/StmkVAG/Anzeige.lean"
+        "AustrianLawLean/StmkVAG/Anzeige.lean",
+        "AustrianLawLean/StmkVAG/Verfahren.lean"
       ],
       "notiz": "VwGH 13. 8. 2024, Ra 2022/02/0217 (verspätete Anzeige ist zu behandeln)"
     },
@@ -1751,6 +1753,57 @@
     },
     {
       "gesichtet": [],
+      "norm": "MSG NÖ 2010 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG Slbg 1975 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG Slbg 1975 §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG NÖ 2007 §1",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Geltung.lean"
+      ],
+      "notiz": "LVwG-AV-1260/001-2022, LVwG-AV-431/002-2026, LVwG-S-2545/001-2016 (25. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG NÖ 2007 §3",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Verfahren.lean"
+      ],
+      "notiz": "LVwG-S-646/001-2026 (kein Automatismus zur Lärmbelästigung)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Krnt 2010 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Geltung.lean"
+      ],
+      "notiz": "VwGH Ra 2024/02/0025 (§ 8 Abs 3 alter Fassung)"
+    },
+    {
+      "gesichtet": [],
       "norm": "LVergRG Krnt 2018 §25",
       "gericht": "Vwgh",
       "dateien": [
@@ -1809,6 +1862,30 @@
         "AustrianLawLean/KtnSHG/Lebensunterhalt.lean",
         "AustrianLawLean/KtnSHG/Verfahren.lean",
         "AustrianLawLean/KtnSHG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchBG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §21",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchBG/Rueckzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §18",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchBG/Aenderung.lean"
       ]
     }
   ]
