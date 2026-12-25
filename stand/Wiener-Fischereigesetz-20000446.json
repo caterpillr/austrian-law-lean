@@ -103,6 +103,172 @@
       "dateien": [
         "AustrianLawLean/WrFischG/Fischkarte.lean"
       ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40013522",
+      "hash": "sha256:33ee897a4478fe8a6d75bc6274fa579c8695bafa561ee2602bc6a4fc28bd52c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Pacht.lean"
+      ],
+      "historisch": [
+        "LWI40009780"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40008647",
+      "hash": "sha256:2d5fef99242bcf79f1187f57f08359e190c147127da61ab3c8326103a9c1b93b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40009785",
+      "hash": "sha256:12039fc9280d4876c94ce97e723735dde098e0dd7e1d87cb44540bffc5406608",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40008649",
+      "hash": "sha256:18fcc4b78a569a8738363f9f0946655214181540fd0fd5d61c8f8a6334ce58de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40008650",
+      "hash": "sha256:d96ac8cac6576b121293e0e2cd3235348452047b71fd6792e22ce390c5be4348",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LWI40009788",
+      "hash": "sha256:4e7b1458ec2c0ccc799f678273f86a44eecb814054e2785399f4674c1c36ca82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LWI40015036",
+      "hash": "sha256:49129bdb7479c99f5f8a208722672e57d4a7c7cbe99507df045570c59bc81a5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Aufsicht.lean"
+      ],
+      "historisch": [
+        "LWI40008661"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LWI40008689",
+      "hash": "sha256:892185fda38f3d52337fb4dbe6951770363f5c73a1ec1f4f32b26c9bec228f91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LWI40015040",
+      "hash": "sha256:51e37c796b3ee8a397550232df06f0416fcbcbaf3f830d26275bcc3ef95428d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Aufsicht.lean"
+      ],
+      "historisch": [
+        "LWI40008690"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "57c",
+      "dokumentnummer": "LWI40015043",
+      "hash": "sha256:2304133f5ac7aa69fa2796410a81fd1484bed4df74b15c0b9e0041856277738a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LWI40015044",
+      "hash": "sha256:287743bcdf7ee763a7582c36c9b9fa0427f5bd88293f6e46e4d39e78e9572f19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Aufsicht.lean"
+      ],
+      "historisch": [
+        "LWI40013211"
+      ]
     }
   ]
 }

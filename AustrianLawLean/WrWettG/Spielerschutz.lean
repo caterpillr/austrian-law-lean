@@ -59,8 +59,8 @@ Die zitierten Entscheidungen betreffen die Fassung vor und nach LGBl. Nr. 40/201
   * Ro 2022/02/0003, ECLI …J04: Die Over/Under-Wette auf die insgesamt erzielten Tore »bezieht sich […] nicht auf ein nach den
     Regeln des Fußballspiels vorgesehenes Ergebnis, sondern auf ein davon abgeleitetes Ergebnis und sind als unzulässige
     Livewetten […] zu qualifizieren.«
-  * Ro 2022/02/0003, ECLI …J02: „Bei der Wette ‚Wer steigt auf?‘ in einem K.-o.-System, in dem der Sieger des Spiels automatisch
-    aufsteigt, handelt es sich um eine zulässige Livewette auf das Endergebnis“.
+  * Ro 2022/02/0003, ECLI …J02: »Bei der Wette ‚Wer steigt auf?‘ in einem K.-o.-System, in dem der Sieger des Spiels automatisch
+    aufsteigt, handelt es sich um eine zulässige Livewette auf das Endergebnis«.
   * Ro 2022/02/0006 (14. 3. 2024), ECLI:AT:VWGH:2024:RO2022020006.J02: »Wetten auf ‚Wer gewinnt die 2. Halbzeit?‘ konkret
     bezeichneter Fußballspiele sind zulässig, weil es sich beim Ergebnis der zweiten Halbzeit um ein zulässiges Teilergebnis […]
     handelt«.
@@ -371,8 +371,8 @@ inductive Livewette where
     Endergebnis und Teilergebnis zulässig (Gesetzeswortlaut: „ausgenommen Livewetten auf Teilergebnisse oder das Endergebnis“);
     „Wer gewinnt die 2. Halbzeit?“ zulässiges Teilergebnis (Ro 2022/02/0006, 14. 3. 2024, RS J02); „Wer steigt auf?“ im
     K.-o.-System zulässige Livewette auf das Endergebnis (Ro 2022/02/0003, 19. 11. 2024, RS J02); Handicapwette „nicht um eine
-    zulässige Wette auf ein End- oder Teilergebnis“ (Ro 2022/02/0003, RS J03); Over/Under-Wette auf die Gesamttore „unzulässige
-    Livewetten“ (Ro 2022/02/0003, RS J04); „Livewetten auf Zwischenergebnisse“ vom Gesetz verboten (Ra 2022/02/0095, 27. 5. 2025,
+    zulässige Wette auf ein End- oder Teilergebnis“ (Ro 2022/02/0003, RS J03); Over/Under-Wette auf die Gesamttore »unzulässige
+    Livewetten« (Ro 2022/02/0003, RS J04); „Livewetten auf Zwischenergebnisse“ vom Gesetz verboten (Ra 2022/02/0095, 27. 5. 2025,
     RS L02, am Beispiel einer Tischtennispartie). -/
 def Livewette.zulaessig : Livewette → Bool
   | .endergebnis | .teilergebnisNachSpielregeln | .aufsteigerImKoSystem => true

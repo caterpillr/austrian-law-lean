@@ -71,7 +71,7 @@ Fassung zum 1. Februar 2013 (`NOR40145520`) wie heute (die Änderungen 2020 betr
   wenn es um eine Frist der Behörde geht, lässt das Modell offen: Bis zum rechnerischen Ende ist die Mitteilung rechtzeitig, nach dem
   verschobenen Ende verspätet, dazwischen offen.
 * **§ 9 (Lesart):** ‚dürfen nur dann … verwendet werden, wenn‘: Fehlt Z 2, Z 3 oder Z 4, ist es `nein`, denn Abs 2 erlaubt eine Abweichung nur
-  von Z 1. Fehlt nur Z 1, bleibt es `offen` (Ausnahmegenehmigung nach Abs 2 nicht modelliert). Kommen keine anderen Tiere in Betracht,
+  von Z 1. Fehlt nur Z 1, bleibt es `offen` (Ausnahmegenehmigung nach Abs 2: `erneuteVerwendungAbs2`). Kommen keine anderen Tiere in Betracht,
   beschränkt Abs 1 nichts; das Modell sagt dann `offen`.
 * **Abs 1 vor Abs 2 (Lesart):** § 30 Abs 1 sagt „jedenfalls“, Abs 2 „ist keine … erforderlich“. Ordnet die Behörde die Bewertung an oder
   werden Primaten verwendet, geht Abs 1 im Modell auch dann vor, wenn alle Tierversuche nur ‚gering‘ sind.
@@ -104,11 +104,12 @@ der gerechneten Bestimmungen in ihrem Inhalt. Kein Rechtsprechungssatz in diesem
 
 ## Nicht modelliert
 
-* §§ 5 bis 8 (Zwecke, Grundsätze, Tötungsmethoden, Betäubung), §§ 10 bis 15 (Freilassung, Abschluss, besondere Tierarten), §§ 16 bis 25 (Betriebe).
-* § 4 Z 2 bis 4, 6 bis 9, 9a und 11; die Ausnahme bei der Wiederverwendung (§ 9 Abs 2).
-* §§ 27 bis 29 (Projektleitung, Änderung, Projektbeurteilung), der reduzierte Umfang des Antrags nach § 26 Abs 3, das Ende der erstreckten
-  Frist (nur die Zahl der Werktage wird genannt) und der Tag der Entscheidung, § 31.
-* §§ 32 bis 38 (Kontrollen, Kommissionen, Zusammenarbeit), § 40, die Verordnungen nach § 43 und die Übergangsbestimmungen des § 42 außer Abs 10.
+* In diesem Modul nicht, aber in den Nachbarmodulen: §§ 1, 2 Z 1, 4 (alle Ziffern), 5 bis 8, 9 Abs 2 und 10 bis 15 in `TVG/Tierversuch.lean`;
+  §§ 16, 19 bis 24 und 32 in `TVG/Betriebe.lean`; §§ 26 Abs 1, 2, 7 und 9, 27, 28, 31 und 42 Abs 7 in `TVG/Projekt.lean`; die Tatbestände des
+  § 39, § 40 und § 42 Abs 1 bis 6 in `TVG/Uebergang.lean`.
+* Der reduzierte Umfang des Antrags nach § 26 Abs 3 (Verordnung), das Ende der erstreckten Frist (nur die Zahl der Werktage wird genannt) und
+  der Tag der Entscheidung, § 29 (Projektbeurteilung).
+* §§ 17, 18, 25, 33 bis 38, 41, 43 und 45 sowie die Verordnungen nach § 43.
 -/
 
 -- Modultabelle: §§ 3, 4, 9, 26, 30, 39, 44 TVG 2012 | `nur_leicht_keine_pflicht`, `schwer_neu_nein`, `unzulaessig_nie_nein`
@@ -128,7 +129,7 @@ inductive Schwere where
 
 /-- § 4 TVG 2012 (nur die Ziffern 5 und 10 als feststehende Fälle, Ziffer 1 als Wertung): der Tierversuch ist unzulässig. Feststehend
     schlägt offen: trifft ein feststehender Tatbestand zu, ist das Ergebnis `ja`. Sonst gilt nur die Ersatzmethode der Ziffer 1 als `ja`;
-    alles andere bleibt `offen`, weil die übrigen Ziffern nicht modelliert sind (kein `nein`). Ziffer 10 darf hier erst ab dem 11. Juli 2013
+    alles andere bleibt `offen`, weil diese Funktion die übrigen Ziffern nicht prüft (kein `nein`; alle Ziffern: `verbotsgrundNach4`). Ziffer 10 darf hier erst ab dem 11. Juli 2013
     als feststehend übergeben werden (§ 42 Abs 10); für frühere Tage `unzulaessigAm` benützen. -/
 def unzulaessig (feststehend : Bool) (ersatzOhneTiere : Wertung) : Wertung :=
   if feststehend then .ja
@@ -156,7 +157,7 @@ def nurLeicht (schweregrade : List Schwere) : Bool :=
     einem lebenden Tier nicht vor und bleibt `offen`): erneute Verwendung eines Tieres. Abs 1 greift nur, wenn für den neuen Tierversuch auch andere, noch nicht verwendete
     Tiere in Betracht kommen (`andere`, Tatsache); sonst `offen`. Ist der neue Tierversuch „schwer“ oder fehlen Wiederherstellung oder
     tierärztliche Empfehlung (Z 2 bis 4), ist es `nein`: Abs 2 weicht nur von Z 1 ab. War nur der frühere Tierversuch nicht „gering“ oder
-    „mittel“, bleibt es `offen` (Genehmigung nach Abs 2 nicht modelliert). -/
+    „mittel“, bleibt es `offen` (Genehmigung nach Abs 2: `erneuteVerwendungAbs2`). -/
 def erneuteVerwendung (andere : Bool) (vorher neu : Schwere) (wiederhergestellt tieraerztlicheEmpfehlung : Bool) : Wertung :=
   if !andere then .offen
   else if neu == .schwer || !wiederhergestellt || !tieraerztlicheEmpfehlung then .nein
