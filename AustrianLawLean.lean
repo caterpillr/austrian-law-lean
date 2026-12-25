@@ -695,7 +695,11 @@ import AustrianLawLean.BRPG.Pruefung
 import AustrianLawLean.BRPG.WiederholungAllaussagen
 import AustrianLawLean.BRPG.Zugang
 import AustrianLawLean.BSchEG.Anspruch
+import AustrianLawLean.BSchEG.Beitragspflicht
+import AustrianLawLean.BSchEG.Entsendung
+import AustrianLawLean.BSchEG.Geltung
 import AustrianLawLean.BSchEG.Hoehe
+import AustrianLawLean.BSchEG.Rueckerstattung
 import AustrianLawLean.BSG.Spende
 import AustrianLawLean.BSG.Strafen
 import AustrianLawLean.BSpG.Begriffe
@@ -1849,6 +1853,7 @@ import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.SchischulenLaender
 import AustrianLawLean.Fragen.SchischulVerband
 import AustrianLawLean.Fragen.Schlechtwetter
+import AustrianLawLean.Fragen.SchlechtwetterVerfahren
 import AustrianLawLean.Fragen.Schoeffen
 import AustrianLawLean.Fragen.Schuelerbeihilfe
 import AustrianLawLean.Fragen.SchuelerbeihilfeBezuege
