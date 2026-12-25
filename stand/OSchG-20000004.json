@@ -58,7 +58,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+        "AustrianLawLean/SbgOBG/Bewilligung.lean",
+        "AustrianLawLean/SbgOBG/Verfahren.lean"
       ]
     },
     {
@@ -72,7 +73,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+        "AustrianLawLean/SbgOBG/Bewilligung.lean",
+        "AustrianLawLean/SbgOBG/Verfahren.lean"
       ]
     },
     {
@@ -86,7 +88,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+        "AustrianLawLean/SbgOBG/Bewilligung.lean",
+        "AustrianLawLean/SbgOBG/Verfahren.lean"
       ]
     },
     {
@@ -114,7 +117,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+        "AustrianLawLean/SbgOBG/Bewilligung.lean",
+        "AustrianLawLean/SbgOBG/Verfahren.lean"
       ]
     },
     {
@@ -157,6 +161,132 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/SbgOBG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40000185",
+      "hash": "sha256:3d902bceca2d0d69f6d88937fe625dd7249022a0aadcb1e1b33631790b5c2faa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40000190",
+      "hash": "sha256:13907f00f71632fe5017def06f300de0a90129e30de703bb839937c64b1a7a96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40000198",
+      "hash": "sha256:d957a3a9e665f5c07566d137aabb25e223f85bd5fa962aa6083f82d9e1789bdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40000211",
+      "hash": "sha256:7caedf74dcbc7fe565b8fffec9299f5d2d5e50db62439327fca08c8d995feaee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Ensembleschutz.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40010340",
+      "hash": "sha256:77b4c2cede59f9ea0efc494d4684bff845df72b1e2222d3176ba28787e344898",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Ensembleschutz.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LSB40000213",
+      "hash": "sha256:ac43181728cfb909a378b6a9bd1fa470d5eb7cb641c50a50841f86145c538cad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Ensembleschutz.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40006177",
+      "hash": "sha256:8353a3d4da1dc3d01e3436191ffa06cc3c01ef35a78e964893db8f47f89ae789",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Ensembleschutz.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LSB40010341",
+      "hash": "sha256:1e0b595eac5cd5497fc086cd937be061d7edc5c253c0e0a2e3854dcd89be77ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Ensembleschutz.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40000216",
+      "hash": "sha256:5da3c9b90c6da38008a09e79425dc0525df07b6b4438fd21afe1ce82fe0c88c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Ensembleschutz.lean"
       ]
     }
   ]
