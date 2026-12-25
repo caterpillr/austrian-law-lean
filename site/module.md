@@ -3093,7 +3093,10 @@
 | [`SHGG/Anrechnung.lean`](AustrianLawLean/SHGG/Anrechnung.lean) | §§ 3, 7 SH-GG (Anrechnung, Schonvermögen 600 %, Erwerbsfreibetrag) | `schonvermoegen_freibetrag`, `leistung_antiton`, `befristung_hoechstens_zwoelf` |
 | [`SHGG/Bezugsberechtigung.lean`](AustrianLawLean/SHGG/Bezugsberechtigung.lean) | § 4 SH-GG (Bezugsberechtigung, Ausschlüsse) | `ausschluss_geht_vor`, `fuenf_jahre_grenze`, `mehr_jahre_nie_schlechter` |
 | [`SHGG/Hoechstsaetze.lean`](AustrianLawLean/SHGG/Hoechstsaetze.lean) | § 5 SH-GG (Höchstsätze, Deckel 175 %) | `drei_erwachsene_ueber_deckel`, `gedeckelt_le_grenze`, `erwachsene_mono` |
+| [`SKAG/Betrieb.lean`](AustrianLawLean/SKAG/Betrieb.lean) | §§ 54 und 93 SKAG (Aufnahme, Strafrahmen) | `aufnahmepflicht_sozialversichert` |
+| [`SKAG/Gebuehren.lean`](AustrianLawLean/SKAG/Gebuehren.lean) | §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze` |
 | [`SKAG/Kostenbeitrag.lean`](AustrianLawLean/SKAG/Kostenbeitrag.lean) | § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll` |
+| [`SKAG/Patient.lean`](AustrianLawLean/SKAG/Patient.lean) | §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt` |
 | [`SMG/Anzeigepflicht.lean`](AustrianLawLean/SMG/Anzeigepflicht.lean) | § 14 SMG (Anzeigepflicht der Gesundheitsbehörde) | `smgOhneVerweigerungKeineAnzeige`, `smgUntersuchungVerweigert`, `smgStellungnahmeStatt`, `smgSubstitutionsmeldungSchuetzt` |
 | [`SMG/Aufschub.lean`](AustrianLawLean/SMG/Aufschub.lean) | § 39 SMG, OGH RS0132035, RS0133637 | `smg39Dauer`, `smg39AntragUebernahme`, `smg39Gefaehrlichkeit`, `smg39WiderrufBrauchtGebotenheit` |
 | [`SMG/Auskunft.lean`](AustrianLawLean/SMG/Auskunft.lean) | § 42 SMG, § 6 TilgG | `smg42Grenze` |
@@ -3276,7 +3279,10 @@
 | [`StGG/Volksstaemme.lean`](AustrianLawLean/StGG/Volksstaemme.lean) | Art 19 StGG (Gleichberechtigung der Volksstämme): Lesarten der Fortgeltung (VfGH B160/52 und B251/61 „derogiert“, B161/58 „dahingestellt“, RIS „Geltung fraglich“), nie anwendbar `ja`; Spannung Höchstgericht | `keine_lesart_ja`, `nie_ableitbar`, `derogiert_ableitung_nein`, `rechtsprechung_strenger` |
 | [`StiftEG/Eingangssteuer.lean`](AustrianLawLean/StiftEG/Eingangssteuer.lean) | §§ 1, 2, 3, 5 StiftEG (3,5 vH, 25 vH bei Mangel; Grundstücke frei), VwGH 2012/17/0055 | `grundstueck_keine_stiftungseingangssteuer`, `erhoeht_siebenfach`, `schulden_mindern`, `steuer_hoechstens_ein_viertel` |
 | [`StiftEG/Fassungen.lean`](AustrianLawLean/StiftEG/Fassungen.lean) | StiftEG §§ 1, 2, 5 in den Fassungen seit 1. 8. 2008 (2,5 vH, Grundstückszuschlag bis 2011, 3,5 vH ab 2026) | `erhoeht_zehnfach`, `satz_springt_2026`, `vor_august_2008_kein_stiftEG`, `grundstueck_bis_2011`, `grundstueck_ab_2012`, `satz_2026_wie_modell` |
+| [`StKAG/Betrieb.lean`](AustrianLawLean/StKAG/Betrieb.lean) | §§ 16, 67, 87 und 115 StKAG (Erlöschen der Errichtungsbewilligung, Aufnahme, Strafrahmen) | `antrag_alt_neu` |
+| [`StKAG/Gebuehren.lean`](AustrianLawLean/StKAG/Gebuehren.lean) | §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `dritte_nicht_gebunden` |
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
+| [`StKAG/Patient.lean`](AustrianLawLean/StKAG/Patient.lean) | §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg` |
 | [`StKJHG/Auskunft.lean`](AustrianLawLean/StKJHG/Auskunft.lean) | §§ 10, 12, 36 Abs 6 StKJHG | `stkjhg_volljaehrig_ohne_zumutbarkeit` |
 | [`StKJHG/JungeErwachsene.lean`](AustrianLawLean/StKJHG/JungeErwachsene.lean) | §§ 3 Z 2, 31, 44 StKJHG | `stkjhg_grenze_21`, `stmk_tirol_grosseltern_unterschied` |
 | [`StKJHG/Pflege.lean`](AustrianLawLean/StKJHG/Pflege.lean) | §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung`, `stkjhg_junge_erwachsene_wie_volle_erziehung`, `stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja` |
