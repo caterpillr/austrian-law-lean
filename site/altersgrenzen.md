@@ -93,10 +93,12 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 - **Verträge:** Unter 18 ist ein größerer Vertrag ohne die Eltern meist unwirksam. Alltagsgeschäfte, die Kinder üblicherweise machen,
   werden mit der Bezahlung wirksam ([§ 170 ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146782/NOR40146782.html)).
 - **Behandlung:** Bei schweren oder nachhaltigen Eingriffen braucht ein minderjähriges Kind, das selbst einwilligen kann, zusätzlich die Zustimmung der Eltern.
-- **Mitversicherung und Waisenpension:** Das gilt für ASVG-Versicherte; für Selbständige, Bauern und öffentlich Bedienstete gibt es eigene Gesetze.
-  Neben Ausbildung zählen Erwerbsunfähigkeit und Arbeitslosigkeit (höchstens 24 Monate), wenn sie seit dem 18. Geburtstag oder dem Ausbildungsende
-  bestehen, bei der Waisenpension aber nur Erwerbsunfähigkeit, Ausbildung ohne Entgelt, von dem man leben kann, und Freiwilligendienst (bis 27).
-  In der Krankenversicherung zählt auch ein EU-Mobilitätsprogramm (bis 27); an Hochschulen braucht es Familienbeihilfe oder zielstrebiges Studium.
+- **Mitversicherung mit Grund:** Das gilt für ASVG-Versicherte; für Selbständige, Bauern und öffentlich Bedienstete gibt es eigene
+  Gesetze. Gründe sind neben der Ausbildung auch Erwerbsunfähigkeit, Arbeitslosigkeit (höchstens 24 Monate) und ein
+  EU-Mobilitätsprogramm (bis 27). Erwerbsunfähigkeit und Arbeitslosigkeit müssen seit dem 18. Geburtstag oder dem Ende der Ausbildung
+  bestehen. Beim Studium braucht es Familienbeihilfe oder ein zielstrebiges Studium.
+- **Waisenpension mit Grund:** Hier zählen nur Erwerbsunfähigkeit, Ausbildung und Freiwilligendienst (bis 27). Wer in der Ausbildung
+  genug zum Leben verdient, bekommt sie nicht.
 - **Familienbeihilfe:** Länger (bis 25) gibt es sie etwa nach Präsenz- oder Zivildienst, mit eigenem Kind oder Schwangerschaft und bei
   langen Studien. Ohne Altersgrenze gibt es sie, wenn man wegen einer früh eingetretenen Behinderung dauerhaft nicht für sich sorgen kann.
 - **Korridorpension:** Wer vor dem 16. Juni 2025 Altersteilzeit vereinbart hat, für den gilt die alte Grenze von 62 weiter.
