@@ -43,3 +43,29 @@ Branch `spaltg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Das 
 Rechtssätze nach Norm zu §§ 1 bis 19 (Justiz, VwGH, VfGH), abgefragt am 25. Dezember 2026. Materialien: 32 BlgNR XX. GP, 1334 BlgNR XXII. GP, 1252 BlgNR XXIV. GP.
 
 Neu aus dem RIS geholt: das ganze Spaltungsgesetz samt alten Fassungen. Der `.ris-cache` muss vor dem Gate kopiert werden.
+
+## Nach dem Review von #1415
+
+Die Befunde zum Umwandlungsgesetz wurden auch hier gesucht und behoben, bevor dieser PR offen war:
+
+* `kapitalGenuegt` kennt eigene Anteile: Müssen alle zustimmen, fehlen sie nicht (`spaltg_alle`).
+* Eine zurückgenommene Klage erspart das Warten auf das Monatsende nicht.
+* `anmeldungVollstaendig` verlangt mindestens eine neue Gesellschaft.
+* `vertragFormUndZeit` (früher `vertragInOrdnung`) verspricht im Namen nicht mehr, als geprüft wird.
+
+## Prüfungen
+
+* `lake build --wfail` für die sieben Module in `SpaltG/` und `Fragen.Spaltung`: Exit 0.
+* `tools/stellen.py --streng` (87 Absätze, 190 Sätze), `tools/hinweise.py`, `check_sources.sh --ohne-tests`, `hash_gate`, `kernlogik`, `test_ris`, `test_gesetze`, `test_rechtsprechung`: Exit 0. `zitate_gate` meldet nur `BVG/Gleichheit.lean`, das dieser Branch nicht ändert.
+
+Mutationen (`tools/mutiere.py -j 1`). Nach dem ersten Lauf wurden Funktionen und Beispiele ergänzt und die geänderten Funktionen neu geprüft:
+
+| Datei | erster Lauf: gültig / getötet | geänderte Funktionen danach: gültig / getötet |
+|---|---|---|
+| `Spaltungsplan.lean` | 71 / 62 | 41 / 41 |
+| `Vorbereitung.lean` | 53 / 53 | – |
+| `Beschluss.lean` | 66 / 64 | 23 / 23, nach dem Review 23 / 23 |
+| `Barabfindung.lean` | 44 / 43 | 13 / 13 |
+| `Eintragung.lean` | 53 / 53 | nach dem Review 10 / 10 |
+| `Glaeubiger.lean` | 55 / 54 | 23 / 23 |
+| `Aufnahme.lean` | 72 / 72 | nach dem Review 4 / 4 |
