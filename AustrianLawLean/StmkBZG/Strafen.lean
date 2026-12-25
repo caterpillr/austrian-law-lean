@@ -1,0 +1,83 @@
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Steiermärkisches Bienenzuchtgesetz (StmkBZG): Carnica-Gebot und Strafbestimmung (§ 22, § 24)
+
+Fassung: RIS, Landesrecht Steiermark, Fassung vom 25. Dezember 2026, CC BY 4.0. Steiermärkisches Bienenzuchtgesetz
+(Gesetzesnummer `20000846`, LGBl. Nr. 18/1998). Dokumentnummern: § 22 `LST40012029`, § 24 `LST40012031`.
+
+Zitate (wörtlich, Fassung vom 25. Dezember 2026):
+* **§ 22:** „Zum Schutze der heimischen Bienenzucht ist ausschließlich die Verbreitung der Carnica-Rasse mit allen Stämmen
+  dieser Rasse zulässig.“
+* **§ 24 Abs 1:** „Übertretungen dieses Gesetzes und der auf Grund desselben erlassenen Durchführungsbestimmungen, ferner
+  Beschädigungen von Einrichtungen für Bienenzucht oder deren Erzeugnisse sowie Störungen der Bienenvölker werden, insofern die
+  Tat nicht gerichtlich strafbar ist, von den Bezirksverwaltungsbehörden mit einer Geldstrafe bis zu EUR 750,– oder mit Arrest
+  bis zu zwei Monaten bestraft. Auch der Versuch ist strafbar.“
+
+## Rechtsprechung
+
+VwGH 17. 6. 2010, 2008/07/0130 (RIS-Rechtssätze zu §§ 22 und 24 Abs 1): Wer nicht reinrassige Völker hält, verwirklicht das
+Tatbild; nach dem Rechtssatz »ist für die Erfüllung des Tatbildes iSd § 22 iVm § 24 Abs 1 Stmk BienenzuchtG 1998 nicht notwendig«,
+welche Folgen die Verbreitung auf andere Imkereien hatte. Die Zugehörigkeit zur Rasse ist nach den zur Tatzeit maßgeblichen
+fachlichen Kriterien zu beurteilen (ebenso VwGH 8. 10. 2020, Ra 2020/07/0002).
+
+**Annahmen (Lesarten):** (1) Ob ein Volk der Rasse Carnica angehört, stellt der Aufrufer fest. (2) Die Höchststrafe ist eine
+Wahl zwischen Geld und Arrest.
+
+## Geltungsbeginn
+
+§ 24 (`LST40012031`) gilt in Euro seit 1. Jänner 2002, § 22 seit 17. März 1998. Für Taten vor 2002 ist das Ergebnis `none`.
+
+## Nicht modelliert
+
+§ 25 bis § 26 (Wirkungsbereiche, Bezeichnungen, Inkrafttreten), Strafbemessung, Verjährung und die Widmung der Geldstrafen (§ 24
+Abs 2).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 22, 24 Stmk. Bienenzuchtgesetz, VwGH 2008/07/0130 | `stmk_strafe_fremde_rasse`
+
+namespace AustrianLawLean.StmkBZG.Strafen
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Datum
+
+/-- Geltungsbeginn der modellierten Fassung. -/
+def geltungsbeginn : Datum := ⟨2002, 1, 1⟩
+
+/-- § 22: Ist die Verbreitung eines Volks zulässig? -/
+def verbreitungZulaessig (carnica : Bool) : Bool := carnica
+
+/-- Die Fälle des § 24 Abs 1. -/
+inductive Tat where
+  | uebertretung
+  | beschaedigungEinrichtung
+  | stoerungBienenvolk
+  deriving DecidableEq, Repr
+
+/-- Der Strafrahmen: Geldstrafe in Euro oder Arrest in Monaten. -/
+structure Rahmen where
+  hoechstEuro : Nat
+  arrestMonate : Nat
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 1: `none`, wenn die Tat gerichtlich strafbar ist oder vor 2002 liegt. Der Versuch hat denselben Rahmen. -/
+def strafrahmen (tattag : Datum) (gerichtlichStrafbar : Bool) (_t : Tat) (_versuch : Bool) : Option Rahmen :=
+  if le geltungsbeginn tattag && !gerichtlichStrafbar then some ⟨750, 2⟩ else none
+
+/-- § 22 und § 24 Abs 1: nicht-Carnica ist unzulässig und als Übertretung strafbar, auch im Versuch; die gerichtliche
+Strafbarkeit verdrängt. -/
+theorem stmk_strafe_fremde_rasse :
+    verbreitungZulaessig false = false ∧ verbreitungZulaessig true = true ∧
+    strafrahmen ⟨2027, 1, 1⟩ false .uebertretung false = some ⟨750, 2⟩ ∧
+    strafrahmen ⟨2027, 1, 1⟩ false .uebertretung true = some ⟨750, 2⟩ ∧
+    strafrahmen ⟨2027, 1, 1⟩ true .stoerungBienenvolk false = none ∧
+    strafrahmen ⟨2001, 12, 31⟩ false .uebertretung false = none := by decide
+
+/-- § 24 Abs 1: Der Versuch ändert für keine Tat und keinen Tag etwas am Rahmen. -/
+theorem stmk_versuch_gleich (d : Datum) (g : Bool) (t : Tat) : strafrahmen d g t true = strafrahmen d g t false := rfl
+
+example : strafrahmen ⟨2027, 1, 1⟩ false .beschaedigungEinrichtung true = strafrahmen ⟨2027, 1, 1⟩ false .beschaedigungEinrichtung false :=
+  stmk_versuch_gleich _ _ _
+
+end AustrianLawLean.StmkBZG.Strafen

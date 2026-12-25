@@ -1,0 +1,122 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Vorarlberger Bienenzuchtgesetz (VbgBZG): Beförderung, Raubbienen, Reinzuchtbelegstellen (§ 4, § 5, § 6, § 10 Abs 3)
+
+Fassung: RIS, Landesrecht Vorarlberg, Fassung vom 25. Dezember 2026, CC BY 4.0. Gesetz über das Halten und die Zucht von Bienen
+(Gesetzesnummer `20000562`, LGBl.Nr. 20/1990). Dokumentnummern: § 4 `LVB40007288`, § 5 `LVB40035284`, § 6 `LVB40035285`,
+§ 10 `LVB40043000`.
+
+Zitate (wörtlich, Fassung vom 25. Dezember 2026):
+* **§ 4 Abs 1:** „Die Beförderung von Bienen hat in bienendicht geschlossenen Behältern zu erfolgen.“
+* **§ 4 Abs 2:** „Bienen sind nach Möglichkeit während der Dämmerung oder in der Nacht zu befördern.“
+* **§ 6 Abs 4:** „In einem Umkreis von 4 km von einer anerkannten Reinzuchtbelegstelle dürfen andere Bienenstände nicht
+  aufgestellt werden (Schutzgebiet).“
+* **§ 6 Abs 5:** „ist von der Landwirtschaftskammer, erforderlichenfalls unter Vorschreibung von Auflagen, zu bewilligen, wenn
+  dadurch das Zuchtziel der anerkannten Reinzuchtbelegstelle nicht gefährdet wird“
+* **§ 6 Abs 6:** „Die vor Wirksamkeit des Schutzgebietes dort aufgestellten Wanderbienenstände sind unverzüglich nach
+  Beendigung der Tracht zu entfernen.“
+
+## Rechtsprechung
+
+Abgefragt am 25. Dezember 2026 im RIS (Suchworte ‚Belegstelle‘ und ‚Bienenzucht‘; Vwgh, Lvwg, Justiz, Vfgh): zum
+Reinzuchtschutzgebiet nichts gefunden. Der VfGH hat einen Individualantrag gegen §§ 2 und 8 (alte Zählung) des Gesetzes
+behandelt (VfGH 25. 11. 1991, G205/91); die Fassung ist seither geändert, der Rechtssatz trägt diese Regeln nicht.
+
+**Annahmen (Lesarten):** (1) Ein Stand genau am Radius liegt im Schutzgebiet. (2) § 6 Abs 4 gilt für das Aufstellen; das Halten
+eines bestehenden Heimbienenstandes nennt er nicht. (3) ‚Nach Möglichkeit‘ in § 4 Abs 2 ist eine Sollregel, keine Pflicht, die
+das Modell bewertet. (4) Die ‚anderen Bienenstände‘ sind alle außer der Belegstelle selbst.
+
+## Geltungsbeginn
+
+§ 4 gilt seit 1. Jänner 2014, §§ 5 und 6 in der geltenden Fassung seit 15. Juni 2018. Vor dem 15. Juni 2018 ordnete § 6 Abs 6
+das Entfernen **aller** im Schutzgebiet aufgestellten Wanderbienenstände an (`LVB40007292`); für frühere Tage liefern die
+Rechnungen zu § 6 `none`.
+
+## Nicht modelliert
+
+Die Voraussetzungen der Anerkennung (§ 6 Abs 1 bis 3, 7), die Raubbienen-Aufbewahrung im Einzelnen (§ 5 Abs 3 als Eingabe),
+§ 7 (Überwachung), § 10 Abs 1, 2, 4 und 5 (§ 10 Abs 2 in `VbgBZG.Bienenstand`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 4, 5, 6, 10 Vbg. Bienenzuchtgesetz | `vbg_schutzgebiet_vier_km`, `vbg_heimstand_bewilligung`
+
+namespace AustrianLawLean.VbgBZG.Zucht
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Datum
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Geltungsbeginn der §§ 5 und 6 in der geltenden Fassung. -/
+def geltungsbeginn : Datum := ⟨2018, 6, 15⟩
+
+/-- § 4 Abs 1: Bienen sind in bienendicht geschlossenen Behältern zu befördern. -/
+def befoerderungZulaessig (stichtag : Datum) (bienendicht : Bool) : Option Bool :=
+  if le ⟨2014, 1, 1⟩ stichtag then some bienendicht else none
+
+/-- Die Verstöße gegen § 5. -/
+inductive Mangel where
+  | ursacheNichtBeseitigt
+  | aussenVerfuettert
+  | offenAufbewahrt
+  | raeubereiFortgesetzt
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 1 bis 4: `ursacheImEigenenStand`: die Ursache des Befalls liegt im eigenen Stand. -/
+def maengel (stichtag : Datum) (ursacheImEigenenStand beseitigt aussenVerfuettert offenAufbewahrt raeubereiVerhindert : Bool) :
+    Option (List Mangel) :=
+  if le geltungsbeginn stichtag then some ((if ursacheImEigenenStand && !beseitigt then [.ursacheNichtBeseitigt] else [])
+    ++ (if aussenVerfuettert then [.aussenVerfuettert] else [])
+    ++ (if offenAufbewahrt then [.offenAufbewahrt] else [])
+    ++ (if raeubereiVerhindert then [] else [.raeubereiFortgesetzt]))
+  else none
+
+/-- § 6 Abs 4: Liegt ein Stand `meter` von der anerkannten Reinzuchtbelegstelle im Schutzgebiet? -/
+def imSchutzgebiet (meter : Nat) : Bool := decide (meter ≤ 4000)
+
+/-- § 6 Abs 4 und 5: Darf ein Bienenstand (kein Belegstand) `meter` von der Belegstelle aufgestellt oder erweitert werden?
+Außerhalb: `ja`, was § 6 angeht. Ein Wanderbienenstand im Schutzgebiet: `nein`. Ein Heimbienenstand: mit Bewilligung `ja`;
+die Bewilligung ist zu erteilen, wenn das Zuchtziel nicht gefährdet wird. `none` vor dem 15. Juni 2018. -/
+def aufstellung (tag : Datum) (meter : Nat) (heimbienenstand bewilligt : Bool) : Option Wertung :=
+  if le geltungsbeginn tag then
+    some (if !imSchutzgebiet meter then .ja else if heimbienenstand && bewilligt then .ja else .nein)
+  else none
+
+/-- § 6 Abs 5: Die Landwirtschaftskammer hat zu bewilligen, wenn das Zuchtziel nicht gefährdet wird. -/
+def bewilligungSoll (zuchtzielGefaehrdet : Wertung) : Wertung := zuchtzielGefaehrdet.nicht
+
+/-- § 6 Abs 6: Ein vor Wirksamkeit des Schutzgebietes aufgestellter Wanderbienenstand ist nach Ende der Tracht zu entfernen.
+`schonDa`: vor Wirksamkeit aufgestellt. -/
+def entfernenNachTracht (tag : Datum) (meter : Nat) (wanderstand schonDa : Bool) : Option Bool :=
+  if le geltungsbeginn tag then some (imSchutzgebiet meter && wanderstand && schonDa) else none
+
+/-- § 10 Abs 3: Eine beim Inkrafttreten bestehende, anerkannte Reinzuchtbelegstelle gilt als anerkannt. -/
+def anerkanntNachGesetz (bestandUndAnerkanntBeiInkrafttreten neuAnerkannt : Bool) : Bool :=
+  bestandUndAnerkanntBeiInkrafttreten || neuAnerkannt
+
+/-- § 6 Abs 4: vier Kilometer, mit dem Stand am Radius im Gebiet. -/
+theorem vbg_schutzgebiet_vier_km :
+    imSchutzgebiet 4000 = true ∧ imSchutzgebiet 4001 = false ∧
+    aufstellung ⟨2027, 1, 1⟩ 4001 false false = some .ja ∧ aufstellung ⟨2027, 1, 1⟩ 4000 false true = some .nein ∧
+    aufstellung ⟨2018, 6, 14⟩ 100 true true = none := by decide
+
+/-- § 6 Abs 5: Im Schutzgebiet braucht der Heimbienenstand die Bewilligung; sie ist zu erteilen, wenn das Zuchtziel nicht
+gefährdet ist. -/
+theorem vbg_heimstand_bewilligung :
+    aufstellung ⟨2027, 1, 1⟩ 100 true true = some .ja ∧ aufstellung ⟨2027, 1, 1⟩ 100 true false = some .nein ∧
+    bewilligungSoll .nein = .ja ∧ bewilligungSoll .ja = .nein ∧ bewilligungSoll .offen = .offen := by decide
+
+/-- § 4 und § 5: nur bienendicht; die eigene Ursache muss beseitigt werden, eine fremde nicht; wer Räuberei nicht verhindert,
+verletzt Abs 4. -/
+theorem vbg_raeuberei :
+    befoerderungZulaessig ⟨2027, 1, 1⟩ true = some true ∧ befoerderungZulaessig ⟨2027, 1, 1⟩ false = some false ∧
+    befoerderungZulaessig ⟨2013, 12, 31⟩ true = none ∧ maengel ⟨2027, 1, 1⟩ false false false false true = some [] ∧
+    maengel ⟨2027, 1, 1⟩ true false false false true = some [.ursacheNichtBeseitigt] ∧
+    maengel ⟨2027, 1, 1⟩ true true true true false = some [.aussenVerfuettert, .offenAufbewahrt, .raeubereiFortgesetzt] ∧
+    maengel ⟨2018, 6, 14⟩ false false false false true = none ∧
+    entfernenNachTracht ⟨2027, 1, 1⟩ 100 true true = some true ∧ entfernenNachTracht ⟨2027, 1, 1⟩ 100 true false = some false ∧
+    anerkanntNachGesetz true false = true ∧ anerkanntNachGesetz false false = false := by decide
+
+end AustrianLawLean.VbgBZG.Zucht

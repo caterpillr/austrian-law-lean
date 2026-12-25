@@ -1,0 +1,129 @@
+import AustrianLawLean.Grundlagen.Bienenfrist
+
+/-!
+# Steiermärkisches Bienenzuchtgesetz (StmkBZG): Belegstellen, Schutzgebiet und Schutz vor Pflanzenschutzmitteln (§ 20, § 21, § 23)
+
+Fassung: RIS, Landesrecht Steiermark, Fassung vom 25. Dezember 2026, CC BY 4.0. Steiermärkisches Bienenzuchtgesetz
+(Gesetzesnummer `20000846`, LGBl. Nr. 18/1998). Dokumentnummern: § 20 `LST40012027`, § 21 `LST40012028`, § 23
+`LST40012030`.
+
+Zitate (wörtlich, Fassung vom 25. Dezember 2026):
+* **§ 21 Abs 1:** „Das Schutzgebiet umfaßt das Gelände im Umkreis von 4 km Halbmesser um die Belegstelle.“
+* **§ 21 Abs 3 Satz 1:** „Standvölker sind innerhalb eines Jahres nach der Festlegung des Schutzgebietes (§ 20 Abs.4) aus
+  diesem zu verbringen oder auf den Stamm umweiseln zu lassen, der auf der anerkannten Belegstelle gezüchtet wird.“
+* **§ 23 Abs 1 Z 3:** „Pflanzen, die in einem Abstand bis zu 30 m von Bienenstöcken stehen, dürfen auch kurz vor und kurz
+  nach der Blüte nur außerhalb der Flugzeit der Bienen mit bienenschädlichen Mitteln behandelt werden.“
+* **§ 23 Abs 1 Z 4 Satz 2:** „Die Verständigung der Imker hat bei Großbekämpfungsaktionen mindestens vier Tage vorher zu
+  erfolgen.“
+* **§ 23 Abs 2 Satz 1:** „Die Bestimmungen des Abs. 1 Z 1 gelten nicht für die Behandlung von Reben und Kartoffeln und für die
+  wissenschaftlichen Versuche der für Pflanzenschutzaufgaben zuständigen Versuchsanstalten.“
+
+## Rechtsprechung
+
+Abgefragt am 25. Dezember 2026 im RIS (Norm ‚Stmk BienenzuchtG‘ beim Vwgh): zu §§ 20, 21 und 23 nichts gefunden.
+
+**Annahmen (Lesarten):** (1) Entfernungen an der Grenze (4 km, 30 m, 3 km) liegen darin. (2) Ob eine Pflanze ‚kurz vor‘ oder
+‚kurz nach‘ der Blüte steht und ob Flugzeit ist, sind Tatsachen. (3) ‚Bienenschädlich‘, ‚bienengefährlich‘ und ‚minder
+bienengefährlich‘ stellt der Aufrufer fest. (4) Die Verständigung mindestens vier Tage vorher ist ein Vorlauf
+(`Bienenfrist.vorlaufW`). (5) Die Jahresfrist beginnt mit der Festlegung; ob ihr Ende auf einem freien Tag rückt, ist offen.
+
+## Geltungsbeginn
+
+§§ 20, 21 und 23 gelten seit 17. März 1998. Für frühere Tage ist das Ergebnis `none`.
+
+## Nicht modelliert
+
+§ 20 (Anerkennung, Lage, Gewähr, Aufsicht; Abs 6 ist eine Soll-Vorschrift), § 21 Abs 4 (Verfahren vor der Bezirksverwaltungsbehörde
+über `zulassung` hinaus) und Abs 5 (Kontrolle), § 23 Abs 1 Z 5 (Bienentränke) und die Bewilligung weiterer Ausnahmen durch die
+Landesregierung (als Eingabe `ausnahmeBewilligt`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 21, 23 Stmk. Bienenzuchtgesetz (Schutzgebiet, Spritzen) | `stmk_schutzgebiet`, `stmk_spritzverbot`
+
+namespace AustrianLawLean.StmkBZG.Zucht
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Datum
+open AustrianLawLean.Grundlagen.Bienenfrist
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Geltungsbeginn. -/
+def geltungsbeginn : Datum := ⟨1998, 3, 17⟩
+
+/-- § 21 Abs 1: Liegt ein Ort `meter` von der Belegstelle im Schutzgebiet? -/
+def imSchutzgebiet (meter : Nat) : Bool := decide (meter ≤ 4000)
+
+/-- § 21 Abs 2 bis 4: Was für ein Volk im Schutzgebiet gilt. -/
+inductive Anordnung where
+  | keine
+  /-- Wandervolk, das bei der Erklärung da war (Abs 2 Satz 1). -/
+  | nachTrachtAbziehen
+  /-- Neue Wanderung (Abs 2 Satz 2). -/
+  | wanderungUnzulaessig
+  /-- Standvolk (Abs 3): verbringen oder umweiseln binnen eines Jahres. -/
+  | verbringenOderUmweiseln
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 2 und 3. -/
+def anordnung (im wandervolk schonDa : Bool) : Anordnung :=
+  if !im then .keine
+  else if wandervolk then (if schonDa then .nachTrachtAbziehen else .wanderungUnzulaessig)
+  else .verbringenOderUmweiseln
+
+/-- § 21 Abs 3 Satz 1: Ist am Tag `umgesetzt` verbracht oder umgeweiselt rechtzeitig? -/
+def umsetzungRechtzeitig (festlegung umgesetzt : Datum) : Option Wertung :=
+  if le geltungsbeginn festlegung then bisW (plusJahre festlegung 1) umgesetzt else none
+
+/-- § 21 Abs 4: Neuaufstellung oder Erweiterung im Schutzgebiet: zulässig mit Zustimmung; sonst entscheidet die
+Bezirksverwaltungsbehörde endgültig, und die Zulassung „ist auszusprechen“, wenn verbürgt ist, dass die Völker dem gezüchteten
+Stamm angehören. `stammVerbuergt`: Wertung der Behörde. -/
+def zulassung (zustimmung : Bool) (stammVerbuergt : Wertung) : Wertung :=
+  if zustimmung then .ja else stammVerbuergt
+
+/-- § 23 Abs 1 Z 1 und Abs 2: Ist das Ausbringen eines bienenschädlichen Mittels auf blühenden Pflanzen verboten? -/
+def blueteVerboten (rebenOderKartoffeln versuchsanstalt ausnahmeBewilligt : Bool) : Bool :=
+  !(rebenOderKartoffeln || versuchsanstalt || ausnahmeBewilligt)
+
+/-- § 23 Abs 1 Z 2: Unter- und Zwischenkulturen mit beflogenen blühenden Pflanzen: bienengefährliche Mittel nie, minder
+bienengefährliche nur außerhalb der Hauptflugzeit. `true`: zulässig. -/
+def unterkulturZulaessig (bienengefaehrlich hauptflugzeit : Bool) : Bool := !bienengefaehrlich && !hauptflugzeit
+
+/-- § 23 Abs 1 Z 3: Pflanzen bis 30 m von Bienenstöcken kurz vor oder nach der Blüte: bienenschädliche Mittel nur außerhalb der
+Flugzeit. `true`: zulässig nach Z 3 (Z 1 gilt daneben für die Blüte selbst). -/
+def nahStockZulaessig (meter : Nat) (kurzVorOderNachBluete flugzeit : Bool) : Bool :=
+  !(decide (meter ≤ 30) && kurzVorOderNachBluete && flugzeit)
+
+/-- § 23 Abs 1 Z 4: Sind die Imker rechtzeitig verständigt (mindestens vier Tage vorher)? -/
+def verstaendigungRechtzeitig (verstaendigt aktion : Datum) : Option Wertung :=
+  if le geltungsbeginn verstaendigt then vorlaufW 4 verstaendigt aktion else none
+
+/-- § 21 Abs 1 bis 4: 4 km, Anordnungen je Volk, Zulassung. -/
+theorem stmk_schutzgebiet :
+    imSchutzgebiet 4000 = true ∧ imSchutzgebiet 4001 = false ∧
+    anordnung false true true = .keine ∧ anordnung true true true = .nachTrachtAbziehen ∧
+    anordnung true true false = .wanderungUnzulaessig ∧ anordnung true false true = .verbringenOderUmweiseln ∧
+    zulassung true .nein = .ja ∧ zulassung false .ja = .ja ∧ zulassung false .nein = .nein ∧ zulassung false .offen = .offen := by
+  decide
+
+/-- § 21 Abs 3: ein Jahr ab Festlegung. -/
+theorem stmk_umsetzung_ein_jahr :
+    umsetzungRechtzeitig ⟨2027, 4, 1⟩ ⟨2028, 4, 1⟩ = some .ja ∧
+    umsetzungRechtzeitig ⟨2027, 4, 1⟩ ⟨2028, 4, 4⟩ = some .nein := by decide +kernel
+
+/-- § 23 Abs 1 und 2: Reben, Kartoffeln, Versuche und bewilligte Ausnahmen sind vom Blüteverbot ausgenommen; 30 m und Flugzeit
+binden zusammen. -/
+theorem stmk_spritzverbot :
+    blueteVerboten false false false = true ∧ blueteVerboten true false false = false ∧
+    blueteVerboten false true false = false ∧ blueteVerboten false false true = false ∧
+    unterkulturZulaessig false false = true ∧ unterkulturZulaessig true false = false ∧
+    unterkulturZulaessig false true = false ∧ nahStockZulaessig 30 true true = false ∧
+    nahStockZulaessig 31 true true = true ∧ nahStockZulaessig 30 false true = true ∧ nahStockZulaessig 30 true false = true := by
+  decide
+
+/-- § 23 Abs 1 Z 4: vier Tage Vorlauf. -/
+theorem stmk_verstaendigung_vier_tage :
+    verstaendigungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 7⟩ = some .ja ∧
+    verstaendigungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 6⟩ = some .nein := by decide +kernel
+
+end AustrianLawLean.StmkBZG.Zucht

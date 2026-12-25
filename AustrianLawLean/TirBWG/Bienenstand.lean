@@ -39,7 +39,9 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Nicht modelliert
 
-§ 1, § 2 (Begriffe), § 5 bis § 13, § 14 Abs 1, 5 und 7; baurechtliche Bestimmungen, die § 3 Abs 1 unberührt lässt. Die Bauausführung von Flughindernis und Höhe (§ 3 Abs 2 lit b und c) ist nur als Tatsache erfasst.
+§ 1, § 2 (Begriffe), § 9 (Zuchtarbeit), § 10, § 11, § 13, § 14 Abs 1 und 7; baurechtliche Bestimmungen, die § 3 Abs 1 unberührt
+lässt. Die Bauausführung von Flughindernis und Höhe (§ 3 Abs 2 lit b und c) ist nur als Tatsache erfasst. Wanderung, Pflichten,
+Schutzgebiete und Strafen stehen in `TirBWG.Wanderung`, `TirBWG.Zucht` und `TirBWG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
