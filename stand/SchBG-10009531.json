@@ -141,9 +141,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/SchBG/Anspruch.lean"
+        "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Verfahren.lean"
       ],
-      "notiz": "nur Abs 1 und 4 zitiert"
+      "notiz": "nur Abs 1 und 4 zitiert",
+      "historisch": [
+        "NOR12128498"
+      ]
     },
     {
       "kurz": "SchBG",
@@ -155,9 +159,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/SchBG/Aenderung.lean",
         "AustrianLawLean/SchBG/Hoehe.lean"
       ],
-      "notiz": "nur Abs 2 Satz 3 und Abs 3 zitiert"
+      "notiz": "nur Abs 2 Satz 3 und Abs 3 zitiert",
+      "historisch": [
+        "NOR40087597"
+      ]
     },
     {
       "kurz": "SchBG",
@@ -170,6 +178,140 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "13",
+      "dokumentnummer": "NOR40202733",
+      "hash": "sha256:bd9a59d9b3a2637782837465c86e39e15ca0f9a915e89a8d7857c5b384a454c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchBG/Verfahren.lean"
+      ],
+      "historisch": [
+        "NOR40087596",
+        "NOR40019356"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "15",
+      "dokumentnummer": "NOR40202737",
+      "hash": "sha256:c20cd68726146b526d2dd249bec85439bb4e6008ef17ea42a3df2306579e282c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "16",
+      "dokumentnummer": "NOR40153554",
+      "hash": "sha256:8e228ebf1f9a8b65f1ddc6aeee996c480078a9436e48624595924e264b095112",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchBG/Verfahren.lean"
+      ],
+      "historisch": [
+        "NOR40136208"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "17",
+      "dokumentnummer": "NOR40153556",
+      "hash": "sha256:a5772efe23251d0ec65bedd7cb495d11f1c9bed63afe8515fe112aadd24a9323",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchBG/Aenderung.lean"
+      ],
+      "historisch": [
+        "NOR12121100",
+        "NOR40113330"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "19",
+      "dokumentnummer": "NOR12121102",
+      "hash": "sha256:ce24947350235e48cc807f940c3c6f6ca1f331aee9d4e1522fa0c5021ca0d78f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchBG/Aenderung.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "20",
+      "dokumentnummer": "NOR12121103",
+      "hash": "sha256:c01aff1f53a9000dbfc3a1729b6a6b6f581ecfe1cd69e6cb0b733a5f2ce53a65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchBG/Aenderung.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40247495",
+      "hash": "sha256:2a24e423e84482a8181328a612630e22d484cdfed4af43ef9b42a7f18bd07053",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchBG/Rueckzahlung.lean"
+      ],
+      "historisch": [
+        "NOR40087598"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "21",
+      "dokumentnummer": "NOR12121105",
+      "hash": "sha256:7fe62730154cdb2dc433a3cb65f03029118cb89d53b20ad3403c6b86e63f73f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchBG/Rueckzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "23",
+      "dokumentnummer": "NOR40019359",
+      "hash": "sha256:1d25b63cc867a9b8a6be2e92153090e7fa50b54810440af131fcc5dc66edcfb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchBG/Rueckzahlung.lean"
+      ],
+      "historisch": [
+        "NOR12121107"
       ]
     }
   ]

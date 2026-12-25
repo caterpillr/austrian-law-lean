@@ -1915,6 +1915,7 @@ import AustrianLawLean.Fragen.Schlechtwetter
 import AustrianLawLean.Fragen.Schoeffen
 import AustrianLawLean.Fragen.Schuelerbeihilfe
 import AustrianLawLean.Fragen.SchuelerbeihilfeBezuege
+import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulNebengesetze
@@ -3201,9 +3202,12 @@ import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
 import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SchaumwStG.Aufhebung
+import AustrianLawLean.SchBG.Aenderung
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.SchBG.Besondere
 import AustrianLawLean.SchBG.Hoehe
+import AustrianLawLean.SchBG.Rueckzahlung
+import AustrianLawLean.SchBG.Verfahren
 import AustrianLawLean.SchBG.Verminderung
 import AustrianLawLean.SchFG.Befaehigung
 import AustrianLawLean.SchOG.Berufsschule
