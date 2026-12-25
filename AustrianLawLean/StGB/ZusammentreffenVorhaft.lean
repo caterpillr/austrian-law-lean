@@ -8,7 +8,8 @@ Wer mehrere strafbare Handlungen begangen hat, über die gleichzeitig geurteilt 
 dem strengsten Gesetz. Die Zeit in Verwahrungs- oder Untersuchungshaft wird auf die Strafe angerechnet. Das Modul rechnet beides.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Strafgesetzbuch (StGB, Gesetzesnummer `10002296`): § 28
-(`NOR12029570`), § 38 (`NOR12029580`), beide in Kraft seit 1. Jänner 1975.
+(`NOR12029570`), § 38 (`NOR12029580`), beide in Kraft seit 1. Jänner 1975. Die Funktionen prüfen keinen Stichtag; sie geben die am 25. Dezember
+2026 gelesene Fassung wieder.
 
 Zitate:
 * **§ 28 Abs 1 Satz 2 StGB:** „Diese Strafe ist nach dem Gesetz zu bestimmen, das die höchste Strafe androht.“
@@ -28,6 +29,10 @@ RIS Justiz, abgefragt am 25. Dezember 2026: ‚StGB § 28‘ 368 Treffer (die er
 strafbaren Handlungen, etwa die tatbestandliche Handlungseinheit, und nicht die hier gerechnete Strafbestimmung), ‚StGB § 38‘ 79
 Treffer (die ersten zehn gelesen). Nicht abgefragt: VwGH, VfGH.
 
+* **OGH RS0090840** (`ECLI:AT:OGH0002:1979:RS0090840`, 10Os153/79): Ist ein Delikt nur mit Freiheitsstrafe bedroht und das andere
+  »zwar ebenfalls eine Freiheitsstrafdrohung (im gleichen Ausmaß) enthält, wobei aber wahlweise auch eine (primär zu verhängende) Geldstrafe angedroht ist«,
+  so ist die ausschließlich auf Freiheitsstrafe lautende Drohung anzuwenden (Entscheidungstext gelesen; Lesart in `strafart`)
+* **OGH RS0091546** (`ECLI:AT:OGH0002:1980:RS0091546`, 10Os156/79): »Voraussetzung für die Anrechenbarkeit einer Vorhaft ist, daß diese wegen einer mit gerichtlicher Strafe bedrohten Handlung verhängt wurde« (Feld `verdachtGerichtlichStrafbar`; eine Haft aus Anlass eines Verwaltungsdelikts zählt nicht)
 * **OGH RS0108399** (`ECLI:AT:OGH0002:1997:RS0108399`): »Unabdingbare Voraussetzung der Vorhaftanrechnung ist jedenfalls, daß die Verfahren (zumindest in Ansehung eines Teiles der hievon erfaßten Straftaten) zu irgendeinem Zeitpunkt gemäß § 56 StPO hätten vereinigt werden können.« (Lesart der Rechtsprechung in `vorhaftAnrechnung`)
 * **OGH RS0126722** (`ECLI:AT:OGH0002:2011:RS0126722`): »Obwohl die Verbindung eines Ermittlungsverfahrens mit einem Hauptverfahren nicht in Frage kommt, ist dennoch in einem Hauptverfahren die Vorhaft aus einem im Ermittlungsstadium verbliebenen Verfahrens anzurechnen, wenn die Straftaten nach dem Zeitpunkt ihrer Begehung gemeinsam hätten abgeurteilt werden können.« (Verbindbarkeit genügt auch bei einem Ermittlungsverfahren)
 * **OGH RS0120165** (`ECLI:AT:OGH0002:2005:RS0120165`): »Eine Schubhaft wird hingegen wegen der im Fremdengesetz genannten Zwecke verhängt und darf nicht angerechnet werden, auch wenn die Haftnahme aus Anlass der verfahrensgegenständlichen (gerichtlich strafbaren) Handlung erfolgt ist.« (`Haftart`: andere Haft)
@@ -35,13 +40,27 @@ Treffer (die ersten zehn gelesen). Nicht abgefragt: VwGH, VfGH.
 
 ## Spannungen
 
-### § 38 Abs 1 Z 2: Vorhaft vor der Tat und Verbindbarkeit (`vorhaftAnrechnung`)
+### § 38 Abs 1 Z 2: Vorhaft vor der Tat und Verbindbarkeit
 
-Der Wortlaut verlangt Haft ‚nach der Begehung dieser Tat‘ und nennt keine Verbindbarkeit der Verfahren. RS0108399 rechnet auch
-Vorhaften an, die vor der Tat lagen, wenn das andere Verfahren nach der Tat noch anhängig war, und verlangt jedenfalls, dass die
-Verfahren nach § 56 StPO hätten vereinigt werden können. `vorhaftAnrechnung` führt beide Lesarten; das Modul entscheidet nicht.
+**Art:** Ergänzung
 
-**Wortlautfragen:**
+**Wortlaut:** § 38 Abs 1 Z 2 StGB: „sonst nach der Begehung dieser Tat wegen des Verdachtes einer mit Strafe bedrohten Handlung“ (`NOR12029580`)
+
+**Rechtsprechung:** OGH RS0108399 rechnet auch Vorhaften an, die vor der Tat lagen, wenn das andere Verfahren nach der Tat noch anhängig war, und verlangt, dass die Verfahren nach § 56 StPO (in der damaligen Fassung) hätten vereinigt werden können.
+
+**Modell:** beide Lesarten sind Eingabe (`vorhaftAnrechnung`, `vorhaft38_beispiele`); das Modul entscheidet nicht.
+
+### § 28 Abs 2: Freiheitsstrafe allein neben wahlweiser Geldstrafe
+
+**Art:** Einschränkung
+
+**Wortlaut:** § 28 Abs 2 Satz 1 StGB: „Ist in einem der zusammentreffenden Gesetze Freiheitsstrafe, in einem anderen Geldstrafe oder sind auch nur in einem von ihnen Freiheits- und Geldstrafen nebeneinander angedroht“ (`NOR12029570`)
+
+**Rechtsprechung:** OGH RS0090840 (10Os153/79) wendet allein die Drohung an, die nur Freiheitsstrafe kennt, wenn die andere im gleichen Ausmaß Freiheitsstrafe und wahlweise Geldstrafe androht.
+
+**Modell:** beide Lesarten sind Eingabe (`strafart`, `gleiche_hoechststrafe_wahlweise_geld`); nach dem Wortlaut bleibt es bei der zwingenden Strafe samt möglicher zweiter.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Zwei bloß wahlweise Drohungen (§ 28 Abs 2).** Drohen alle Gesetze nur ‚oder‘-Strafen an (Freiheitsstrafe oder Geldstrafe), ist
   weder Freiheits- noch Geldstrafe zwingend. Ob dann Satz 2 jede der beiden erlaubt oder das Gericht wie bei einem Gesetz wählt, sagt
@@ -49,31 +68,38 @@ Verfahren nach § 56 StPO hätten vereinigt werden können. `vorhaftAnrechnung` 
 
 ## Befunde
 
-* **Eine einzige Strafe nur bei gleichartigen Drohungen (`nur_gleichartige_eine_strafe`).** Sehen alle Gesetze nur Freiheitsstrafen
-  oder alle nur Geldstrafen vor, gibt es genau eine Strafe; bei gemischten zwingenden Drohungen gibt es beide nebeneinander.
+* **Nach dem Wortlaut eine einzige Strafe nur bei gleichartigen Drohungen (`nur_gleichartige_eine_strafe`).** Sehen alle Gesetze nur
+  Freiheitsstrafen oder alle nur Geldstrafen vor, gibt es genau eine Strafe; bei gemischten zwingenden Drohungen gibt es beide
+  nebeneinander. Die Rechtsprechung gibt bei gleich hoher Freiheitsstrafe und bloß wahlweiser Geldstrafe nur eine Freiheitsstrafe
+  (`gleiche_hoechststrafe_wahlweise_geld`).
 * **Die höchste Obergrenze und die höchste Untergrenze können aus verschiedenen Gesetzen kommen (`rahmen_aus_zwei_gesetzen`).**
   Satz 2 und Satz 3 wählen getrennt.
 * **§ 37 nimmt die Freiheitsstrafe heraus (`ersatz_37_nur_geld`).** Abs 3 führt dann zu einer einzigen Geldstrafe; bleibt offen, ob
   § 37 greift, bleibt auch die Strafart offen.
 * **Bei ungerader Zahl von Tagessätzen hängt die Anrechnung von der Lesart der Ersatzfreiheitsstrafe ab (`ungerade_tagessaetze`).**
 
+* **Strafen anderer Art werden verhängt, wenn eines der Gesetze sie zwingend vorschreibt (`andere_art28_beispiele`).** Sonst können
+  sie verhängt werden.
+
 ## Annahmen
 
+* Der Liste der Drohungen liegt je strafbare Handlung ein Eintrag zugrunde, auch wenn dasselbe Gesetz mehrfach verletzt wurde.
 * Die Haftzeit zählt in Tagen; dass bereits angerechnete und entschädigte Tage sich nicht überschneiden, ist Eingabe.
 * Ein Tag Haft deckt auf der Geldstrafe die Tagessätze, für die er nach § 19 Abs 3 StGB als Ersatz stünde (zwei Tagessätze je Tag).
 * Ob eine Haft eine Verwahrungshaft oder Untersuchungshaft ist, ist Eingabe.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10002296/p28/abs2/satz3: Strafen anderer Art folgen denselben Regeln; das Modul führt sie nicht gesondert.
 * Ob mehrere Handlungen als eine oder mehrere strafbare Handlungen zählen (Konkurrenzlehre, Handlungseinheit).
 * Die nach § 400 StPO zu treffende Anrechnung der Haft nach dem Urteil erster Instanz (siehe das Modul zur Vollstreckung des Strafurteils).
 * Die außerordentliche Strafmilderung selbst (§ 41) und die Zumessung innerhalb des Rahmens.
+* Die Ausnahmen und Nachbarn des § 28: das fortgesetzte Delikt (§ 29), die nachträgliche Verurteilung (§§ 31, 40) und die
+  Anrechnung ausländischer Strafen (§ 66). Eine ausländische Vorhaft fällt unter § 38 und wird als Haft eingegeben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 28, 38 StGB, OGH RS0108399, RS0126722, RS0120165 | `rahmen_aus_zwei_gesetzen`, `ersatz_37_nur_geld`, `anrechnung_beispiele`
+-- Modultabelle: §§ 28, 38 StGB, OGH RS0108399, RS0126722, RS0120165, RS0090840, RS0091546 | `rahmen_aus_zwei_gesetzen`, `ersatz_37_nur_geld`, `vorhaft38_beispiele`
 
 namespace AustrianLawLean.StGB.ZusammentreffenVorhaft
 
@@ -115,16 +141,31 @@ inductive Strafart where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 1 Satz 1 und Abs 2: die Strafart aus den zusammentreffenden Gesetzen; `none`, wenn nicht mehrere strafbare Handlungen
-    gleichzeitig abgeurteilt werden (§ 28 regelt den Fall dann nicht).
+/-- Wortlaut oder Rechtsprechung, wo beide auseinandergehen (§ 28 Abs 2 und § 38 Abs 1 Z 2). -/
+inductive Lesart where
+  | wortlaut
+  | rechtsprechung
+  deriving DecidableEq, Repr
+
+/-- Der Fall von RS0090840: mindestens eine Handlung ist nur mit Freiheitsstrafe bedroht, alle übrigen haben dieselbe
+    Höchstfreiheitsstrafe, und wo auch Geldstrafe angedroht ist, ist keine der beiden zwingend (wahlweise). -/
+def gleicheHoechststrafeMitWahlweiserGeld (handlungen : List Drohung) : Bool :=
+  handlungen.all (·.freiheit) && handlungen.any (fun d => !d.geld) &&
+    handlungen.all (fun d => !d.geld || (!d.freiheitZwingend && !d.geldZwingend)) &&
+    handlungen.all (fun d => handlungen.all (fun e => d.lebenslang == e.lebenslang && d.freiheitBis == e.freiheitBis))
+
+/-- § 28 Abs 1 Satz 1 und Abs 2: die Strafart. `handlungen` hat je strafbare Handlung einen Eintrag mit der Drohung ihres Gesetzes,
+    auch wenn dasselbe Gesetz mehrfach verletzt wurde; `none`, wenn nicht mehrere strafbare Handlungen gleichzeitig abgeurteilt
+    werden (§ 28 regelt den Fall dann nicht).
     @key 10002296/p28/abs1/satz1, 10002296/p28/abs2/satz1, 10002296/p28/abs2/satz2 -/
-def strafart (gesetze : List Drohung) (gleichzeitig : Bool) : Option Strafart :=
-  if !gleichzeitig || gesetze.length < 2 then none
-  else if gesetze.all (fun d => d.freiheit && !d.geld) then some .eineFreiheitsstrafe
-  else if gesetze.all (fun d => d.geld && !d.freiheit) then some .eineGeldstrafe
+def strafart (l : Lesart) (handlungen : List Drohung) (gleichzeitig : Bool) : Option Strafart :=
+  if !gleichzeitig || handlungen.length < 2 then none
+  else if handlungen.all (fun d => d.freiheit && !d.geld) then some .eineFreiheitsstrafe
+  else if handlungen.all (fun d => d.geld && !d.freiheit) then some .eineGeldstrafe
+  else if l = .rechtsprechung && gleicheHoechststrafeMitWahlweiserGeld handlungen then some .eineFreiheitsstrafe
   else
-    let fz := gesetze.any (fun d => d.freiheitZwingend)
-    let gz := gesetze.any (fun d => d.geldZwingend)
+    let fz := handlungen.any (fun d => d.freiheitZwingend)
+    let gz := handlungen.any (fun d => d.geldZwingend)
     if fz && gz then some .freiheitsUndGeldstrafe
     else if fz || gz then some .zwingendeUndKann
     else some .offen
@@ -162,6 +203,28 @@ def nachAbs3 (art : Strafart) (statt : Wertung) : Strafart :=
     | .offen => .offen
   else art
 
+/-- Was mit den Strafen anderer Art geschieht, die neben einer Freiheits- oder Geldstrafe angedroht sind. -/
+inductive AndereArt where
+  | zuVerhaengen
+  | kannVerhaengtWerden
+  | nichtAngedroht
+  deriving DecidableEq, Repr
+
+/-- § 28 Abs 2 Satz 3 mit Satz 1 und 2: Für eine Strafe anderer Art gilt dasselbe. `angedroht` hat je Gesetz, das diese Strafe
+    neben Freiheits- oder Geldstrafe androht, einen Eintrag (`true`: zwingend); schreibt eines sie zwingend vor, ist sie zu
+    verhängen, sonst kann sie verhängt werden.
+    @key 10002296/p28/abs2/satz3 -/
+def strafeAndererArt (angedroht : List Bool) : AndereArt :=
+  if angedroht.any id then .zuVerhaengen
+  else if angedroht.isEmpty then .nichtAngedroht
+  else .kannVerhaengtWerden
+
+/-- **Befund (Strafen anderer Art):** Zwingend in einem Gesetz genügt; sonst kann verhängt werden. -/
+theorem andere_art28_beispiele :
+    strafeAndererArt [false, true] = .zuVerhaengen ∧ strafeAndererArt [true] = .zuVerhaengen ∧
+    strafeAndererArt [false] = .kannVerhaengtWerden ∧ strafeAndererArt [] = .nichtAngedroht := by
+  decide
+
 /-- Ergebnis von § 28 Abs 4. -/
 inductive Massnahme where
   | anzuordnen
@@ -198,13 +261,32 @@ theorem rahmen_aus_zwei_gesetzen :
 
 /-- **Befund (Strafart):** Alle Fallgruppen. -/
 theorem nur_gleichartige_eine_strafe :
-    strafart [lang, mindest] true = some .eineFreiheitsstrafe ∧
-    strafart [nurGeld, nurGeld] true = some .eineGeldstrafe ∧
-    strafart [lang, nurGeld] true = some .freiheitsUndGeldstrafe ∧
-    strafart [lang, wahlweise] true = some .zwingendeUndKann ∧
-    strafart [nurGeld, wahlweise] true = some .zwingendeUndKann ∧
-    strafart [wahlweise, wahlweise] true = some .offen ∧
-    strafart [lang, nurGeld] false = none ∧ strafart [lang] true = none := by
+    strafart .wortlaut [lang, mindest] true = some .eineFreiheitsstrafe ∧
+    strafart .wortlaut [lang, lang] true = some .eineFreiheitsstrafe ∧
+    strafart .wortlaut [nurGeld, nurGeld] true = some .eineGeldstrafe ∧
+    strafart .wortlaut [lang, nurGeld] true = some .freiheitsUndGeldstrafe ∧
+    strafart .wortlaut [lang, wahlweise] true = some .zwingendeUndKann ∧
+    strafart .wortlaut [nurGeld, wahlweise] true = some .zwingendeUndKann ∧
+    strafart .wortlaut [wahlweise, wahlweise] true = some .offen ∧
+    strafart .wortlaut [lang, nurGeld] false = none ∧ strafart .wortlaut [lang] true = none := by
+  decide
+
+/-- Nur Freiheitsstrafe bis zu sechs Monaten (zwingend). -/
+def nurSechs : Drohung := ⟨some 6, false, 0, true, none, false⟩
+
+/-- **Befund (gleiche Höchststrafe):** Die Rechtsprechung gibt bei bloß wahlweiser Geldstrafe und gleicher Höchstfreiheitsstrafe nur
+    eine Freiheitsstrafe; bei anderem Höchstmaß, bei zwingender Geldstrafe oder ohne ein Gesetz nur mit Freiheitsstrafe bleibt es
+    beim Wortlaut. -/
+theorem gleiche_hoechststrafe_wahlweise_geld :
+    strafart .wortlaut [nurSechs, wahlweise] true = some .zwingendeUndKann ∧
+    strafart .rechtsprechung [nurSechs, wahlweise] true = some .eineFreiheitsstrafe ∧
+    strafart .rechtsprechung [lang, wahlweise] true = some .zwingendeUndKann ∧
+    strafart .rechtsprechung [nurSechs, { wahlweise with geldZwingend := true }] true = some .freiheitsUndGeldstrafe ∧
+    strafart .rechtsprechung [nurSechs, { wahlweise with freiheitZwingend := true }] true = some .zwingendeUndKann ∧
+    strafart .rechtsprechung [nurSechs, nurGeld] true = some .freiheitsUndGeldstrafe ∧
+    strafart .rechtsprechung [nurSechs, wahlweise, nurGeld] true = some .freiheitsUndGeldstrafe ∧
+    strafart .rechtsprechung [wahlweise, wahlweise] true = some .offen ∧
+    strafart .rechtsprechung [nurSechs, { wahlweise with lebenslang := true }] true = some .zwingendeUndKann := by
   decide
 
 /-- **Befund (§ 37 im Zusammentreffen):** Die Freiheitsstrafe fällt weg, wenn § 37 sie ersetzt; sonst bleibt die Strafart. -/
@@ -218,7 +300,7 @@ theorem ersatz_37_nur_geld :
   decide
 
 /-- **Befund (Maßnahmen):** Eine tragende Handlung oder das Zusammenwirken genügt. -/
-theorem massnahme_beispiele :
+theorem massnahme28_beispiele :
     massnahme [.nein, .ja] .nein = .anzuordnen ∧ massnahme [.nein, .nein] .ja = .anzuordnen ∧
     massnahme [.nein, .nein] .nein = .nichtAusAbs4 ∧ massnahme [.offen, .nein] .nein = .offen := by
   decide
@@ -230,8 +312,8 @@ theorem einzelne_drohungen :
     hoechsteFreiheitsstrafe [nurGeld] = some 0 ∧ untergrenze [nurGeld] false = some 0 ∧
     hoechsteFreiheitsstrafe [wahlweise] = some 6 ∧ untergrenze [wahlweise] false = some 0 ∧
     hoechsteGeldstrafe [nurGeld] = 360 ∧ hoechsteGeldstrafe [wahlweise] = 360 ∧
-    strafart [mindest, nurGeld] true = some .freiheitsUndGeldstrafe ∧
-    strafart [mindest, wahlweise] true = some .zwingendeUndKann := by
+    strafart .wortlaut [mindest, nurGeld] true = some .freiheitsUndGeldstrafe ∧
+    strafart .wortlaut [mindest, wahlweise] true = some .zwingendeUndKann := by
   decide
 
 /-! ## § 38: Anrechnung der Vorhaft -/
@@ -245,12 +327,6 @@ inductive Haftart where
   | andere
   deriving DecidableEq, Repr
 
-/-- Die zwei Lesarten zu Abs 1 Z 2. -/
-inductive Lesart where
-  | wortlaut
-  | rechtsprechung
-  deriving DecidableEq, Repr
-
 /-- Eine erlittene Haft. -/
 structure Haft where
   art : Haftart
@@ -260,11 +336,13 @@ structure Haft where
   verfahrenDieserTat : Bool
   /-- Die Haft lag nach der Begehung dieser Tat. -/
   nachDerTat : Bool
-  /-- Haft wegen des Verdachtes einer mit Strafe bedrohten Handlung. -/
-  verdachtStrafbareHandlung : Bool
+  /-- Haft wegen des Verdachtes einer mit gerichtlicher Strafe bedrohten Handlung (RS0091546); ein bloßes Verwaltungsdelikt zählt
+      nicht. -/
+  verdachtGerichtlichStrafbar : Bool
   /-- Das andere Verfahren war nach der Tat noch anhängig (nur für die Lesart der Rechtsprechung). -/
   anhaengigNachDerTat : Bool
-  /-- Die Verfahren hätten nach § 56 StPO vereinigt werden können (nur für die Lesart der Rechtsprechung). -/
+  /-- Die Verfahren hätten nach § 56 StPO in der Fassung, zu der RS0108399 erging, vereinigt werden können (nur für die Lesart der
+      Rechtsprechung). -/
   verbindbar : Wertung
   /-- Tage, die schon auf eine andere Strafe angerechnet wurden oder für die entschädigt wurde. -/
   verbraucht : Nat
@@ -282,7 +360,7 @@ inductive Anrechnung where
 def vorhaftAnrechnung (l : Lesart) (h : Haft) : Anrechnung :=
   if h.art = .andere then .nichtAngeordnet
   else if h.verfahrenDieserTat then .tage (h.tage - h.verbraucht)
-  else if !h.verdachtStrafbareHandlung then .nichtAngeordnet
+  else if !h.verdachtGerichtlichStrafbar then .nichtAngeordnet
   else match l with
     | .wortlaut => if h.nachDerTat then .tage (h.tage - h.verbraucht) else .nichtAngeordnet
     | .rechtsprechung =>
@@ -309,7 +387,7 @@ def davor : Haft := ⟨.untersuchungshaft, 10, false, false, true, true, .ja, 0�
 
 /-- **Befund (Anrechnung):** Verbrauchte Tage zählen nicht; Schubhaft nicht; die Lesarten trennen sich vor der Tat und bei der
     Verbindbarkeit. -/
-theorem anrechnung_beispiele :
+theorem vorhaft38_beispiele :
     vorhaftAnrechnung .wortlaut uhaft = .tage 7 ∧ vorhaftAnrechnung .rechtsprechung uhaft = .tage 7 ∧
     vorhaftAnrechnung .wortlaut { uhaft with art := .andere } = .nichtAngeordnet ∧
     vorhaftAnrechnung .wortlaut { uhaft with verbraucht := 12 } = .tage 0 ∧
@@ -318,7 +396,7 @@ theorem anrechnung_beispiele :
     vorhaftAnrechnung .rechtsprechung { davor with verbindbar := .offen } = .offen ∧
     vorhaftAnrechnung .rechtsprechung { davor with anhaengigNachDerTat := false } = .nichtAngeordnet ∧
     vorhaftAnrechnung .wortlaut { davor with nachDerTat := true, verbindbar := .nein } = .tage 10 ∧
-    vorhaftAnrechnung .rechtsprechung { davor with verdachtStrafbareHandlung := false } = .nichtAngeordnet ∧
+    vorhaftAnrechnung .rechtsprechung { davor with verdachtGerichtlichStrafbar := false } = .nichtAngeordnet ∧
     vorhaftAnrechnung .wortlaut { uhaft with art := .gerichtlicheVerwahrungshaft } = .tage 7 ∧
     vorhaftAnrechnung .wortlaut { uhaft with art := .verwaltungsbehoerdlicheVerwahrungshaft } = .tage 7 := by
   decide

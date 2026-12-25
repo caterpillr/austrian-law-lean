@@ -1,4 +1,5 @@
 import AustrianLawLean.GKTG.Amtshandlungen
+import AustrianLawLean.EO.Vollzugsgebuehr454
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
@@ -42,10 +43,13 @@ Keine Spannung zwischen Wortlaut und den gelesenen Rechtssätzen festgestellt.
 
 ## Befunde
 
-* **Vermächtnisse und Pflichtteile mindern die Gebühr nicht (`nicht_abgezogen`).**
-* **Beim bloßen Pfandrecht kein Auftrag im Bewilligungsbeschluss (`weg_beispiele`).** Dann schreibt die Vorschreibungsbehörde die
-  Gebühren vor.
-* **Die Erhöhung steigt mit dem Tag der Verordnung (`erhoehung_beispiele`).**
+* **Die Zahlungspflicht endet nur aus den genannten Gründen (`zahlungspflicht_ausnahmen`).** Abweisung, Kostenlast des Gläubigers nach
+  § 75 EO und die Einstellung nach § 39 Abs 1 Z 1 oder 9 EO.
+* **Beim bloßen Pfandrecht kein Auftrag im Bewilligungsbeschluss (`weg21_beispiele`).** Dann schreibt die Vorschreibungsbehörde die
+  Gebühren vor; über die Vollstreckbarkeit dieses Bescheids sagt Abs 2a nichts.
+* **Die Erhöhung für das Verfahren der Einbringungsstelle ist seit 2022 zweimal gestiegen (`erhoehung21_beispiele`).** 9,40 Euro,
+  ab 1. April 2025 11,60 Euro, ab 1. August 2026 12,30 Euro; maßgeblich gerechnet wird mit dem Tag, an dem die Gebühr entsteht.
+  Welches Ereignis die Verordnungen als Anknüpfung nennen, ist nicht geprüft.
 
 ## Annahmen
 
@@ -54,19 +58,42 @@ Keine Spannung zwischen Wortlaut und den gelesenen Rechtssätzen festgestellt.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10002667/art1p21/abs1: Die Zahlungspflicht des Verpflichteten mit ihren Ausnahmen rechnet `AustrianLawLean.EO.Vollzugsgebuehr454.verpflichteter456` (für die Vollzugsgebühr, mit denselben Ausnahmen).
-* @nicht-modelliert 10002667/art1p21/abs3/satz1: Die Befreiung bei Einstellung nach § 39 Abs 1 Z 1 oder 9 EO rechnet dieselbe Funktion.
 * Die Höhe der Pauschalgebühren selbst (Tarifposten 4 und 8).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 24 GGG, VwGH 2010/16/0012, 95/16/0078, OGH RS0135467 | `weg_beispiele`, `erhoehung_beispiele`, `nicht_abgezogen`, `zahler_und_ersatz`
+-- Modultabelle: §§ 21, 24 GGG, VwGH 2010/16/0012, 95/16/0078, OGH RS0135467 | `zahlungspflicht_ausnahmen`, `weg21_beispiele`, `erhoehung21_beispiele`, `zahler_und_ersatz`
 
 namespace AustrianLawLean.GGG.ExekutionVerlassenschaft
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+open AustrianLawLean.EO.Einstellung39 (Grund39)
+open AustrianLawLean.EO.Vollzugsgebuehr454 (verpflichteter456)
+
+/-! ## § 21 Abs 1 und 3 Satz 1 -/
+
+/-- § 21 Abs 1 mit Abs 3 Satz 1: Muss der Verpflichtete die Gerichtsgebühren zahlen, die der befreite Gläubiger zu entrichten gehabt
+    hätte? Die Ausnahmen (Abweisung des Antrags, Kostenlast des Gläubigers nach § 75 EO, Einstellung nach § 39 Abs 1 Z 1 oder 9 EO)
+    sind dieselben wie bei der Vollzugsgebühr (§ 456 Abs 1 Z 3 EO), deshalb dieselbe Rechnung. Ist der Gläubiger nicht befreit, sagt
+    § 21 nichts.
+    @key art1p21/abs1, art1p21/abs3/satz1 -/
+def gerichtsgebuehrenpflicht21 (glaeubigerBefreit : Wertung) (abgewiesen : Bool) (eingestellt : Option Grund39) (nach75 : Ausgang) :
+    Ausgang :=
+  verpflichteter456 glaeubigerBefreit abgewiesen eingestellt nach75
+
+/-- **Befund (Zahlungspflicht):** Nur die genannten Gründe befreien; eine Einstellung nach Z 6 nicht (VwGH 2010/16/0012). -/
+theorem zahlungspflicht_ausnahmen :
+    gerichtsgebuehrenpflicht21 .ja false none .besteht = .besteht ∧
+    gerichtsgebuehrenpflicht21 .ja true none .besteht = .ausgeschlossen ∧
+    gerichtsgebuehrenpflicht21 .ja false (some .z1) .besteht = .ausgeschlossen ∧
+    gerichtsgebuehrenpflicht21 .ja false (some .z9) .besteht = .ausgeschlossen ∧
+    gerichtsgebuehrenpflicht21 .ja false (some .z6) .besteht = .besteht ∧
+    gerichtsgebuehrenpflicht21 .ja false none .ausgeschlossen = .ausgeschlossen ∧
+    gerichtsgebuehrenpflicht21 .nein false none .besteht = .nichtGeregelt := by
+  decide
 
 /-! ## § 21 Abs 2, 2a, 3 Satz 2 und 4 -/
 
@@ -90,16 +117,17 @@ def weg (glaeubigerBefreit tp4ZIlitA ausschliesslichPfandOderSicherstellung : Bo
 /-- Die Eigenschaften des Beschlusses nach Abs 2a. -/
 structure Vollstreckung2a where
   /-- Der Beschluss ist sofort vollstreckbar. -/
-  sofortVollstreckbar : Bool
+  sofortVollstreckbar : Ausgang
   /-- Die Gebührenforderung steht im Rang vor der betriebenen Forderung. -/
-  rangVorBetriebenerForderung : Bool
+  rangVorBetriebenerForderung : Ausgang
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 2a Satz 1 und 2: gilt für den Beschluss nach Abs 2, nicht für die Vorschreibung.
+/-- § 21 Abs 2a Satz 1 und 2: gilt für den Beschluss nach Abs 2; über die Vorschreibung sagen die Sätze nichts.
     @key art1p21/abs2a/satz1, art1p21/abs2a/satz2 -/
 def vollstreckung (w : Weg) : Vollstreckung2a :=
-  let b := w == .auftragImBewilligungsbeschluss
-  ⟨b, b⟩
+  match w with
+  | .auftragImBewilligungsbeschluss => ⟨.besteht, .besteht⟩
+  | .vorschreibungsbehoerde | .nichtGeregelt => ⟨.nichtGeregelt, .nichtGeregelt⟩
 
 /-- § 21 Abs 2a Satz 3: Wurde der Beschluss irrtümlich nicht mit der Bewilligung gefasst, ist er auf Antrag des Revisors oder von
     Amts wegen innerhalb der Verjährungsfrist nachzuholen. Außerhalb der Frist sagt der Satz nichts.
@@ -111,10 +139,11 @@ def nachholung (irrtuemlichUnterblieben : Bool) (innerhalbVerjaehrung : Wertung)
     | .nein => .offen
     | .offen => .offen
 
-/-- § 21 Abs 3 Satz 2: Bereits entrichtete Gebühren werden zurückgezahlt, wenn der Verpflichtete wegen der Einstellung nach § 39
-    Abs 1 Z 1 oder 9 EO befreit ist. Der Betrag ist der entrichtete.
+/-- § 21 Abs 3 Satz 2: Bereits entrichtete Gebühren werden zurückgezahlt, wenn die Einstellung nach § 39 Abs 1 Z 1 oder 9 EO den
+    Verpflichteten befreit (Abs 3 Satz 1).
     @key art1p21/abs3/satz2 -/
-def rueckzahlung (befreitNachAbs3 : Bool) (entrichtetCent : Nat) : Nat := if befreitNachAbs3 then entrichtetCent else 0
+def rueckzahlung21 (eingestellt : Option Grund39) (entrichtetCent : Nat) : Nat :=
+  if eingestellt = some .z1 || eingestellt = some .z9 then entrichtetCent else 0
 
 /-- § 21 Abs 4 Satz 1 mit Anm 1: Erhöhung der Gebühren für das von der Einbringungsstelle beantragte Verfahren in Cent;
     `none` vor dem 1. Mai 2022.
@@ -149,45 +178,45 @@ inductive Zahler where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 2 lit a bis c; wer nicht genannt ist, ist nach Abs 2 nicht verpflichtet, ohne dass damit anderes ausgeschlossen wäre.
-    @key art1p24/abs2/satz1, art1p24/abs2/lita, art1p24/abs2/litb, art1p24/abs2/litc -/
-def zahlungspflichtig : Zahler → Wertung
-  | .erbe => .ja
-  | .antragsteller => .ja
-  | .bundBeiAneignung => .ja
-  | .sonstige => .offen
-
-/-- § 24 Abs 2 Schlussteil: Ersatz von Erben, Vermächtnisnehmern und Pflichtteilsberechtigten für den auf ihr Vermögen
-    entfallenden Teil, außer der Verstorbene hat dem Zahlenden die Entrichtung auferlegt.
-    @key art1p24/abs2/s1 -/
-def ersatzforderung (gebuehr anteil gesamt : Nat) (demZahlendenAuferlegt : Bool) : Nat :=
-  if demZahlendenAuferlegt then 0 else AustrianLawLean.GKTG.Amtshandlungen.ersatz gebuehr anteil gesamt
+/-- § 24 Abs 2 lit a bis c mit Schlussteil: Wer nach lit a bis c zahlt, kann von Erben, Vermächtnisnehmern und
+    Pflichtteilsberechtigten den auf ihr Vermögen entfallenden Teil verlangen, außer der Verstorbene hat ihm die Entrichtung
+    auferlegt; `none` für andere Zahler, für die Abs 2 nichts sagt.
+    @key art1p24/abs2/satz1, art1p24/abs2/lita, art1p24/abs2/litb, art1p24/abs2/litc, art1p24/abs2/s1 -/
+def ersatzforderung (zahler : Zahler) (gebuehr anteil gesamt : Nat) (demZahlendenAuferlegt : Bool) : Option Nat :=
+  match zahler with
+  | .sonstige => none
+  | .erbe | .antragsteller | .bundBeiAneignung =>
+    some (if demZahlendenAuferlegt then 0 else AustrianLawLean.GKTG.Amtshandlungen.ersatz gebuehr anteil gesamt)
 
 /-- **Befund (Weg):** Bewilligungsbeschluss oder Vorschreibungsbehörde; Vollstreckbarkeit und Rang nur beim Beschluss. -/
-theorem weg_beispiele :
+theorem weg21_beispiele :
     weg true true false = .auftragImBewilligungsbeschluss ∧ weg true true true = .vorschreibungsbehoerde ∧
     weg false true false = .nichtGeregelt ∧ weg true false false = .nichtGeregelt ∧
-    vollstreckung (weg true true false) = ⟨true, true⟩ ∧ vollstreckung (weg true true true) = ⟨false, false⟩ ∧
+    vollstreckung (weg true true false) = ⟨.besteht, .besteht⟩ ∧
+    vollstreckung (weg true true true) = ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
+    vollstreckung (weg false true false) = ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
     nachholung true .ja = .ja ∧ nachholung true .nein = .offen ∧ nachholung true .offen = .offen ∧ nachholung false .ja = .offen ∧
-    rueckzahlung true 5000 = 5000 ∧ rueckzahlung false 5000 = 0 := by
+    rueckzahlung21 (some .z1) 5000 = 5000 ∧ rueckzahlung21 (some .z9) 5000 = 5000 ∧ rueckzahlung21 (some .z6) 5000 = 0 ∧
+    rueckzahlung21 none 5000 = 0 := by
   decide
 
 /-- **Befund (Erhöhungsbetrag):** Beide Grenztage jeder Änderung. -/
-theorem erhoehung_beispiele :
+theorem erhoehung21_beispiele :
     erhoehung ⟨2022, 4, 30⟩ = none ∧ erhoehung ⟨2022, 5, 1⟩ = some 940 ∧ erhoehung ⟨2025, 3, 31⟩ = some 940 ∧
     erhoehung ⟨2025, 4, 1⟩ = some 1160 ∧ erhoehung ⟨2026, 7, 31⟩ = some 1160 ∧ erhoehung ⟨2026, 8, 1⟩ = some 1230 := by
   decide
 
-/-- **Befund (nicht abgezogen):** Vermächtnisse, Pflichtteile, Abhandlungskosten und Erbschaftssteuer ändern den reinen Wert nicht. -/
+/-- Die abzugsfreien Posten ändern den reinen Wert nicht; der Satz entfaltet nur die Definition und hält fest, dass `reinerWert` sie
+    nicht liest. -/
 theorem nicht_abgezogen (n : Nachlass) (v p k e : Nat) :
     reinerWert { n with vermaechtnisse := v, pflichtteile := p, abhandlungskosten := k, erbschaftssteuer := e } = reinerWert n := rfl
 
-/-- **Befund (Zahler und Ersatz):** Erben, Antragsteller und Bund zahlen; Ersatz im Verhältnis des Vermögens, nicht bei Auferlegung. -/
+/-- **Befund (Zahler und Ersatz):** Erben, Antragsteller und Bund können Ersatz im Verhältnis des Vermögens verlangen, nicht bei
+    Auferlegung; für andere sagt Abs 2 nichts. -/
 theorem zahler_und_ersatz :
     reinerWert ⟨10000, 3000, 500, 0, 0, 0⟩ = 7000 ∧ reinerWert ⟨100, 300, 0, 0, 0, 0⟩ = 0 ∧
-    zahlungspflichtig .erbe = .ja ∧ zahlungspflichtig .antragsteller = .ja ∧ zahlungspflichtig .bundBeiAneignung = .ja ∧
-    zahlungspflichtig .sonstige = .offen ∧
-    ersatzforderung 900 1 3 false = 300 ∧ ersatzforderung 900 1 3 true = 0 ∧ ersatzforderung 900 3 3 false = 900 := by
+    ersatzforderung .erbe 900 1 3 false = some 300 ∧ ersatzforderung .antragsteller 900 1 3 true = some 0 ∧
+    ersatzforderung .bundBeiAneignung 900 3 3 false = some 900 ∧ ersatzforderung .sonstige 900 1 3 false = none := by
   decide
 
 end AustrianLawLean.GGG.ExekutionVerlassenschaft

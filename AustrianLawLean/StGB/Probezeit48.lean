@@ -1,5 +1,4 @@
 import AustrianLawLean.BewHG.Anordnung
-import AustrianLawLean.StGB.BedingteNachsicht
 
 /-!
 # Strafgesetzbuch — Probezeit bei bedingter Entlassung und endgültige Erklärung (§ 48)
@@ -39,10 +38,8 @@ RIS Justiz, abgefragt am 25. Dezember 2026: ‚StGB § 48‘ 15 Treffer (die ers
 
 ## Befunde
 
-* **Die lange Probezeit hängt an der Anlasstat, nicht am Entlassungszeitpunkt (`massnahme_beispiele`).** Aus dem
+* **Die lange Probezeit hängt an der Anlasstat, nicht am Entlassungszeitpunkt (`massnahme48_beispiele`).** Aus dem
   forensisch-therapeutischen Zentrum fünf statt zehn Jahre, wenn die Anlasstat höchstens mit zehn Jahren bedroht ist.
-* **Endgültig erklärt wird nur, was nicht widerrufen ist (`fristbeginn_beispiele`).** Ist widerrufen, sagt Abs 3 über den Fristbeginn
-  nichts.
 
 ## Annahmen
 
@@ -51,18 +48,19 @@ RIS Justiz, abgefragt am 25. Dezember 2026: ‚StGB § 48‘ 15 Treffer (die ers
 
 ## Nicht modelliert
 
+* @nicht-modelliert p48/abs3/satz1: Die endgültige Erklärung mangels Widerrufs ist dieselbe Regel, die `AustrianLawLean.StGB.BedingteNachsicht.endgueltig` für die bedingte Nachsicht rechnet; hier gäbe es nichts Eigenes.
+* @nicht-modelliert p48/abs3/satz2: Die Fristen selbst stehen in anderen Gesetzen; Abs 3 setzt nur an die Stelle von Vollstreckung oder Vollzug den Tag der Entlassung, den man eingibt.
 * Der Widerruf selbst (§ 53) und die Verlängerung der Probezeit.
 * Die Bemessung innerhalb des Rahmens von ein bis drei oder ein bis fünf Jahren.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 48 StGB, OGH RS0131913, RS0131740, RS0091977 | `massnahme_beispiele`, `freiheitsstrafe_stimmt_mit_bewhg`, `fristbeginn_beispiele`
+-- Modultabelle: § 48 StGB, OGH RS0131913, RS0131740, RS0091977 | `massnahme48_beispiele`, `freiheitsstrafe_stimmt_mit_bewhg`, `stichtag48_beispiele`
 
 namespace AustrianLawLean.StGB.Probezeit48
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StVG.Strafzeit (Strafzeit)
 open AustrianLawLean.BewHG.Anordnung (Strafe ProbezeitRegel probezeit)
 
@@ -90,14 +88,6 @@ def probezeit48 (entlassungsTag : Datum) (e : Entlassung) : Option ProbezeitRege
     | .zentrumOderRueckfall none => some (.fest 10)
     | .entwoehnung => some (.rahmen 1 5)
 
-/-- § 48 Abs 3: Wird die Entlassung nicht widerrufen, ist sie für endgültig zu erklären; dann beginnen die Fristen, die mit
-    Vollstreckung oder Vollzug beginnen, mit der Entlassung. `none`, wenn nicht endgültig zu erklären (dann regelt Abs 3 das nicht).
-    @key p48/abs3/satz1, p48/abs3/satz2 -/
-def fristbeginn48 (widerrufen : Wertung) (entlassung : Datum) : Option Datum :=
-  match AustrianLawLean.StGB.BedingteNachsicht.endgueltig widerrufen with
-  | .ja => some entlassung
-  | _ => none
-
 /-- **Befund (Freiheitsstrafe):** Für Freiheitsstrafen stimmt das Ergebnis mit § 48 Abs 1 im Modul zur Bewährungshilfe überein. -/
 theorem freiheitsstrafe_stimmt_mit_bewhg (s : Strafe) (rest : Strafzeit) (sex beh : Bool) :
     probezeit48 ⟨2026, 12, 25⟩ (.freiheitsstrafe s rest sex beh) = some (probezeit s rest sex beh) := by
@@ -105,7 +95,7 @@ theorem freiheitsstrafe_stimmt_mit_bewhg (s : Strafe) (rest : Strafzeit) (sex be
   simp only [probezeit48, h, ite_false]
 
 /-- **Befund (Maßnahmen):** Fünf Jahre bis zehn Jahre Höchststrafe, darüber und bei lebenslang zehn; Entwöhnung ein bis fünf. -/
-theorem massnahme_beispiele :
+theorem massnahme48_beispiele :
     probezeit48 ⟨2026, 12, 25⟩ (.zentrumOderRueckfall (some 120)) = some (.fest 5) ∧
     probezeit48 ⟨2026, 12, 25⟩ (.zentrumOderRueckfall (some 121)) = some (.fest 10) ∧
     probezeit48 ⟨2026, 12, 25⟩ (.zentrumOderRueckfall none) = some (.fest 10) ∧
@@ -113,15 +103,9 @@ theorem massnahme_beispiele :
   decide
 
 /-- **Befund (Stichtag):** Am 31. August 2009 keine Antwort, am 1. September 2009 schon. -/
-theorem stichtag_beispiele :
+theorem stichtag48_beispiele :
     probezeit48 ⟨2009, 8, 31⟩ .entwoehnung = none ∧ probezeit48 ⟨2009, 9, 1⟩ .entwoehnung = some (.rahmen 1 5) ∧
     probezeit48 ⟨2026, 12, 25⟩ (.freiheitsstrafe .lebenslang ⟨0, 0⟩ false false) = some (.fest 10) := by
-  decide
-
-/-- **Befund (Fristbeginn):** Ohne Widerruf laufen die Fristen ab der Entlassung; sonst sagt Abs 3 nichts. -/
-theorem fristbeginn_beispiele :
-    fristbeginn48 .nein ⟨2026, 3, 1⟩ = some ⟨2026, 3, 1⟩ ∧ fristbeginn48 .ja ⟨2026, 3, 1⟩ = none ∧
-    fristbeginn48 .offen ⟨2026, 3, 1⟩ = none := by
   decide
 
 end AustrianLawLean.StGB.Probezeit48

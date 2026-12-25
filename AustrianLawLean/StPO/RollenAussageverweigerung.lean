@@ -9,7 +9,11 @@ Aussage verweigern darf: wer sich oder Angehörige belasten würde, bestimmte Be
 Recht darf nicht umgangen werden, etwa durch Beschlagnahme von Unterlagen.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Strafprozeßordnung 1975 (Gesetzesnummer `10002326`): § 48
-(`NOR40250146`) (seit 1. März 2023), § 157 (`NOR40181042`) (seit 1. November 2016).
+(`NOR40250146`) (seit 1. März 2023), § 157 (`NOR40181042`) (seit 1. November 2016). Die Funktionen prüfen keinen Stichtag.
+
+§ 144 Abs 3 Satz 1 StPO (`NOR40202522`): „Ein Umgehungsverbot nach Abs. 1 erster Satz oder Abs. 2 besteht insoweit nicht, als die
+betreffende Person selbst der Tat dringend verdächtig ist.“ Diese Ausnahme steht für die Ermittlungsmaßnahmen des § 144 Abs 2
+ausdrücklich im Gesetz; § 157 Abs 2 selbst nennt keine.
 
 Zitate:
 * **§ 48 Abs 1 Z 1 StPO:** „„Verdächtiger“ jede Person, gegen die auf Grund eines Anfangsverdachts (§ 1 Abs. 3) ermittelt wird,“
@@ -31,19 +35,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 RIS Justiz, abgefragt am 25. Dezember 2026: ‚StPO § 48‘ 43 Treffer, ‚StPO § 157‘ 21 Treffer (je die ersten zehn gelesen). Nicht
 abgefragt: VwGH, VfGH.
 
-* **OGH RS0142758** (`ECLI:AT:OGH0002:2026:RS0142758`): »Der Schutz besteht somit dann nicht, wenn der Berufsgeheimnisträger selbst der Tat dringend verdächtig ist.« (Lesart in `umgehung157`)
+* **OGH RS0142758** (`ECLI:AT:OGH0002:2026:RS0142758`, 13Os123/25z, Entscheidungstext gelesen): »Der Schutz besteht somit dann nicht, wenn der Berufsgeheimnisträger selbst der Tat dringend verdächtig ist.« Entschieden ist das zum Medieninhaber (Z 4); der Text nennt ihn als Berufsgeheimnisträger, und § 144 Abs 3 StPO deckt die Ausnahme für Z 2 bis 4. Für Z 2 und 3 ist die Anwendung auf § 157 Abs 2 eine **Analogie** (Lesart in `umgehung157`)
+* **OGH RS0130580** (`ECLI:AT:OGH0002:2016:RS0130580`, 14Os86/15a, Entscheidungstext gelesen): »Im Sinn des § 157 Abs 2 StPO verbotene Umgehung kommt nur dann in Betracht, wenn der Berufsgeheimnisträger durch rechtlich fassbare und dem Staat zurechenbare Einflussnahme auf seine freie Willensbildung zur Weitergabe geschützter Information veranlasst wird.« (Eingabe `einflussnahme` bei anderen Maßnahmen; freiwillige Übergabe an einen Sachverständigen ist keine Umgehung)
 * **OGH RS0132095** (`ECLI:AT:OGH0002:2018:RS0132095`): »Das Recht des Verteidigers, die Aussage zu verweigern, darf nicht durch die Vernehmung des bei einer vertraulichen Besprechung anwesenden Übersetzungsbeistands umgangen werden.« (Übersetzungsbeistand als Hilfskraft)
 * **OGH RS0124907** (`ECLI:AT:OGH0002:2009:RS0124907`): die unvollständige Belehrung über das Recht wegen Selbstbezichtigungsgefahr »ist im Gegensatz zu § 152 Abs 1 Z 1 StPO aF nicht mehr mit Nichtigkeit bewehrt« (betrifft § 159, nicht gerechnet)
 * **OGH RS0129000** (`ECLI:AT:OGH0002:2013:RS0129000`): »besteht das Aussageverweigerungsrecht bei Gefahr der "Selbstbelastung" eines rechtskräftig Verurteilten nicht mehr, soweit nicht eine Wiederaufnahme des Verfahrens zu seinem Nachteil in Frage kommt.« (Eingabe ‚Gefahr‘)
 
 ## Spannungen
 
-### § 157 Abs 2: keine Ausnahme bei dringendem Tatverdacht im Wortlaut (`umgehung157`)
+### § 157 Abs 2: keine Ausnahme bei dringendem Tatverdacht im Wortlaut
 
-§ 157 Abs 2 verbietet die Umgehung ohne Ausnahme. RS0142758 sagt, der Schutz bestehe nicht, wenn der Berufsgeheimnisträger selbst
-dringend verdächtig ist. `umgehung157` führt beide Lesarten; das Modul entscheidet nicht.
+**Art:** Einschränkung
 
-**Wortlautfragen:**
+**Wortlaut:** § 157 Abs 2 Satz 1 StPO: „Das Recht der in Abs. 1 Z 2 bis 5 angeführten Personen, die Aussage zu verweigern, darf bei sonstiger Nichtigkeit nicht umgangen werden“ (`NOR40181042`)
+
+**Rechtsprechung:** OGH RS0142758 (13Os123/25z, zum Medieninhaber): »Der Schutz besteht somit dann nicht, wenn der Berufsgeheimnisträger selbst der Tat dringend verdächtig ist.«
+
+**Modell:** beide Lesarten sind Eingabe (`umgehung157`, `umgehung_lesarten`). Die Ausnahme gilt in der Lesart der Rechtsprechung für Z 2 bis 4 (für Z 2 und 3 Analogie), nicht für Wähler (Z 5), die keine Berufsgeheimnisträger sind; für Ermittlungsmaßnahmen steht sie auch in § 144 Abs 3 StPO.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Beschuldigter nach § 48 und nach § 1 Abs 2.** Für die Rolle verlangt § 48 Abs 1 Z 2 neben dem konkreten Verdacht auch Beweise oder
   Maßnahmen; § 1 Abs 2 führt das Verfahren schon ab dem konkreten Verdacht gegen diese Person als Beschuldigten. Beide Bestimmungen
@@ -59,8 +69,9 @@ dringend verdächtig ist. `umgehung157` führt beide Lesarten; das Modul entsche
 
 ## Annahmen
 
-* Die Gefahr strafrechtlicher Verfolgung oder Selbstbelastung, ob Wissen ‚in dieser Eigenschaft‘ bekannt wurde und ob eine Maßnahme
-  das Recht umgeht, sind Eingaben.
+* Die Gefahr strafrechtlicher Verfolgung oder Selbstbelastung, ob Wissen ‚in dieser Eigenschaft‘ bekannt wurde, ob bei anderen
+  Maßnahmen eine dem Staat zurechenbare Einflussnahme vorliegt und ob jemand bei Einbringen der Anklage Beschuldigter war, sind
+  Eingaben. § 48 sagt nicht, wann die Rolle endet.
 
 ## Nicht modelliert
 
@@ -73,7 +84,7 @@ dringend verdächtig ist. `umgehung157` führt beide Lesarten; das Modul entsche
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 48, 157 StPO, OGH RS0142758, RS0132095, RS0129000 | `beschuldigt_nur_mit_beidem`, `aussagerecht_und_umgehung`, `umgehung_lesarten`
+-- Modultabelle: §§ 48, 157 StPO, OGH RS0142758, RS0130580, RS0132095, RS0129000 | `beschuldigt_nur_mit_beidem`, `aussagerecht_und_umgehung`, `umgehung_lesarten`
 
 namespace AustrianLawLean.StPO.RollenAussageverweigerung
 
@@ -99,6 +110,8 @@ structure Person where
   zwang : Bool
   /-- Dadurch ist sie in ihren Rechten unmittelbar beeinträchtigt. -/
   unmittelbarBeeintraechtigt : Bool
+  /-- Sie war beim Einbringen der Anklage Beschuldigte (die Ermittlungen können danach beendet sein). -/
+  beschuldigtBeiAnklage : Wertung
 
 /-- § 48 Abs 1 Z 1. @key p48/abs1/z1 -/
 def verdaechtiger (p : Person) : Bool := p.wirdErmittelt && p.aufAnfangsverdacht
@@ -108,9 +121,11 @@ def verdaechtiger (p : Person) : Bool := p.wirdErmittelt && p.aufAnfangsverdacht
 def beschuldigter (p : Person) : Wertung :=
   if !verdaechtiger p || !p.beweiseOderMassnahmen then .nein else p.konkretVerdaechtig
 
-/-- § 48 Abs 1 Z 3: Angeklagter ist ein Beschuldigter, gegen den Anklage eingebracht wurde; die Anklage setzt das Beschuldigtsein
-    voraus. @key p48/abs1/z3 -/
-def angeklagter (p : Person) : Wertung := if p.anklageEingebracht then beschuldigter p else .nein
+/-- § 48 Abs 1 Z 3: Angeklagter ist ein Beschuldigter, gegen den Anklage eingebracht wurde. Beschuldigt war er vorher; dass nach der
+    Anklage noch ermittelt wird, verlangt der Satz nicht.
+    @key p48/abs1/z3 -/
+def angeklagter (p : Person) : Wertung :=
+  if p.anklageEingebracht then Wertung.oder (beschuldigter p) p.beschuldigtBeiAnklage else .nein
 
 /-- § 48 Abs 1 Z 4. @key p48/abs1/z4 -/
 def betroffener (p : Person) : Bool := p.zwang && p.unmittelbarBeeintraechtigt
@@ -128,26 +143,18 @@ inductive Befugnis where
 def verteidiger (b : Befugnis) (bevollmaechtigtVomBeschuldigten nachGesetzBestellt : Bool) : Bool :=
   nachGesetzBestellt || (b != .keine && bevollmaechtigtVomBeschuldigten)
 
-/-- Für wen eine Beschuldigtenvorschrift gelten kann. -/
-inductive Rolle where
-  | beschuldigter
-  | verdaechtiger
-  | angeklagter
-  | unterbringungsverfahren21
-  | opfer
-  deriving DecidableEq, Repr
-
-/-- § 48 Abs 2: Gilt eine auf den Beschuldigten verweisende Vorschrift auch für die Rolle? Für den Beschuldigten selbst gilt sie ohnehin;
-    für die drei in Abs 2 genannten nur, soweit nichts anderes bestimmt ist; sonst sagt Abs 2 nichts.
+/-- § 48 Abs 2: Gilt eine auf den Beschuldigten verweisende Vorschrift für diese Person? Für den Beschuldigten selbst ohnehin; für
+    Verdächtige, Angeklagte und Personen in einem Unterbringungsverfahren nach § 21 StGB, soweit nichts anderes bestimmt ist; für
+    alle anderen sagt Abs 2 nichts (`offen`).
     @key p48/abs2 -/
-def beschuldigtenvorschrift (r : Rolle) (nichtsAnderesBestimmt : Wertung) : Wertung :=
-  match r with
-  | .beschuldigter => .ja
-  | .opfer => .offen
-  | _ => match nichtsAnderesBestimmt with
+def beschuldigtenvorschrift (p : Person) (unterbringungsverfahren21 : Bool) (nichtsAnderesBestimmt : Wertung) : Wertung :=
+  if beschuldigter p = .ja then .ja
+  else if verdaechtiger p || angeklagter p != .nein || unterbringungsverfahren21 then
+    match nichtsAnderesBestimmt with
     | .ja => .ja
-    | .nein => .nein
+    | .nein => if beschuldigter p = .nein then .nein else .offen
     | .offen => .offen
+  else .offen
 
 /-! ## § 157: Aussageverweigerung -/
 
@@ -157,7 +164,8 @@ inductive Gruppe where
   | selbstbelastung
   /-- Z 2: Verteidiger, Rechtsanwälte, Patentanwälte, Verfahrensanwälte, Notare, Wirtschaftstreuhänder. -/
   | rechtsberufe
-  /-- Z 3: Fachärzte für Psychiatrie, Psychotherapeuten, Psychologen, Bewährungshelfer, Mediatoren, Beratungsstellen. -/
+  /-- Z 3: Fachärzte für Psychiatrie, Psychotherapeuten, Psychologen, Bewährungshelfer, eingetragene Mediatoren, Mitarbeiter
+      anerkannter Einrichtungen zur psychosozialen Beratung und Betreuung. -/
   | psychosozial
   /-- Z 4: Medieninhaber, Medienmitarbeiter, Arbeitnehmer von Medienunternehmen oder -diensten. -/
   | medien
@@ -187,37 +195,43 @@ inductive Massnahme157 where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 157 Abs 2 Satz 1: Umgeht die Maßnahme ihrer Art nach das Recht? Sicherstellung und Beschlagnahme nennt der Satz für die Gruppen
-    Z 2 bis 5, die Vernehmung von Hilfskräften und Auszubildenden für die Tätigkeit nach Z 2 bis 4; sonst ist die Frage offen. -/
-def umgehtDasRecht (g : Gruppe) (m : Massnahme157) : Wertung :=
-  match g, m with
-  | .selbstbelastung, _ => .offen
-  | _, .sicherstellungOderBeschlagnahme => .ja
-  | .waehler, .vernehmungHilfskraft => .offen
-  | _, .vernehmungHilfskraft => .ja
-  | _, .andere => .offen
-
-/-- Die zwei Lesarten zur Ausnahme bei dringendem Tatverdacht. -/
+/-- Die zwei Lesarten zu § 157 Abs 2. -/
 inductive Lesart where
   | wortlaut
   | rechtsprechung
   deriving DecidableEq, Repr
 
+/-- § 157 Abs 2 Satz 1: Umgeht die Maßnahme ihrer Art nach das Recht? Sicherstellung und Beschlagnahme nennt der Satz für die Gruppen
+    Z 2 bis 5, die Vernehmung von Hilfskräften und Auszubildenden für die Tätigkeit nach Z 2 bis 4. Für andere Maßnahmen ist die
+    Frage offen; nach RS0130580 scheidet bei Z 2 bis 4 eine Umgehung aus, wenn keine dem Staat zurechenbare `einflussnahme` auf die
+    freie Willensbildung vorliegt (liegt sie vor, ist damit noch nichts entschieden). -/
+def umgehtDasRecht (l : Lesart) (g : Gruppe) (m : Massnahme157) (einflussnahme : Wertung) : Wertung :=
+  match g, m with
+  | .selbstbelastung, _ => .offen
+  | _, .sicherstellungOderBeschlagnahme => .ja
+  | .waehler, .vernehmungHilfskraft => .offen
+  | _, .vernehmungHilfskraft => .ja
+  | .waehler, .andere => .offen
+  | _, .andere => if l = .rechtsprechung && einflussnahme = .nein then .nein else .offen
+
 /-- § 157 Abs 2 Satz 1: das Umgehungsverbot. `informationImSchutzbereich`: die Information, die die Person als Zeugin verweigern
-    dürfte. `ausgeschlossen` heißt: die Maßnahme ist bei sonstiger Nichtigkeit unzulässig.
+    dürfte; `einflussnahme` zählt nur bei einer anderen Maßnahme (`umgehtDasRecht`). `ausgeschlossen` heißt: die Maßnahme ist bei
+    sonstiger Nichtigkeit unzulässig.
     @key p157/abs2/satz1 -/
-def umgehung157 (l : Lesart) (g : Gruppe) (m : Massnahme157) (informationImSchutzbereich dringendVerdaechtig : Wertung) : Ausgang :=
+def umgehung157 (l : Lesart) (g : Gruppe) (m : Massnahme157) (einflussnahme informationImSchutzbereich dringendVerdaechtig : Wertung) :
+    Ausgang :=
   if g = .selbstbelastung then .nichtGeregelt
   else
     let verbot := AustrianLawLean.StPO.AntragEinstellung.vonWertungVerbot
-      (Wertung.und (umgehtDasRecht g m) informationImSchutzbereich)
+      (Wertung.und (umgehtDasRecht l g m einflussnahme) informationImSchutzbereich)
     match l with
     | .wortlaut => verbot
     | .rechtsprechung =>
-      match dringendVerdaechtig with
-      | .ja => .nichtGeregelt
-      | .nein => verbot
-      | .offen => if verbot = .ausgeschlossen then .offen else verbot
+      if g = .waehler then verbot
+      else match dringendVerdaechtig with
+        | .ja => .nichtGeregelt
+        | .nein => verbot
+        | .offen => if verbot = .ausgeschlossen then .offen else verbot
 
 /-- § 157 Abs 2 Satz 2: Unterlagen beim Beschuldigten oder Mitbeschuldigten, die zur Beratung oder Verteidigung durch eine Person nach
     Z 2 von dieser oder vom Beschuldigten erstellt wurden, sind ebenso geschützt.
@@ -228,7 +242,7 @@ def unterlagenBeimBeschuldigten (beimBeschuldigten zurBeratungOderVerteidigung :
   else .nichtGeregelt
 
 /-- Person, gegen die ermittelt wird, mit konkretem Verdacht und ersten Maßnahmen. -/
-def beschuldigte : Person := ⟨true, true, .ja, true, false, false, false⟩
+def beschuldigte : Person := ⟨true, true, .ja, true, false, false, false, .nein⟩
 
 /-- **Befund (Beschuldigter):** Konkreter Verdacht allein oder Maßnahmen allein genügen nicht. -/
 theorem beschuldigt_nur_mit_beidem :
@@ -240,6 +254,10 @@ theorem beschuldigt_nur_mit_beidem :
     beschuldigter { beschuldigte with aufAnfangsverdacht := false } = .nein ∧
     verdaechtiger { beschuldigte with wirdErmittelt := false } = false ∧
     angeklagter beschuldigte = .nein ∧ angeklagter { beschuldigte with anklageEingebracht := true } = .ja ∧
+    angeklagter { beschuldigte with anklageEingebracht := true, wirdErmittelt := false, beschuldigtBeiAnklage := .ja } = .ja ∧
+    angeklagter { beschuldigte with anklageEingebracht := true, wirdErmittelt := false } = .nein ∧
+    angeklagter { beschuldigte with anklageEingebracht := true, wirdErmittelt := false, beschuldigtBeiAnklage := .offen } = .offen ∧
+    angeklagter { beschuldigte with beschuldigtBeiAnklage := .ja } = .nein ∧
     betroffener beschuldigte = false ∧ betroffener { beschuldigte with zwang := true, unmittelbarBeeintraechtigt := true } = true ∧
     betroffener { beschuldigte with zwang := true } = false ∧ betroffener { beschuldigte with unmittelbarBeeintraechtigt := true } = false := by
   decide
@@ -253,15 +271,27 @@ theorem rollen_und_verfahrenslage :
     beschuldigter { beschuldigte with beweiseOderMassnahmen := false } = .nein := by
   decide
 
+/-- Verdächtige, gegen die noch keine Maßnahmen ergriffen wurden. -/
+def nurVerdaechtig : Person := { beschuldigte with beweiseOderMassnahmen := false }
+/-- Person, gegen die weder ermittelt noch Anklage erhoben ist. -/
+def unbeteiligt : Person := ⟨false, false, .nein, false, false, false, false, .nein⟩
+/-- Angeklagte, gegen die nicht mehr ermittelt wird. -/
+def angeklagtOhneErmittlung : Person := ⟨false, false, .nein, false, true, false, false, .ja⟩
+
 /-- **Befund (Verteidiger und Abs 2):** Befugnis und Vollmacht, oder Bestellung; die Beschuldigtenvorschriften gelten für die drei
     anderen, soweit nichts anderes bestimmt ist. -/
 theorem verteidiger_und_abs2 :
     verteidiger .rechtsanwaltschaft true false = true ∧ verteidiger .rechtsanwaltschaft false false = false ∧
     verteidiger .lehrbefugnisStrafrechtInlandUniversitaet true false = true ∧ verteidiger .keine true false = false ∧
     verteidiger .keine false true = true ∧
-    beschuldigtenvorschrift .verdaechtiger .ja = .ja ∧ beschuldigtenvorschrift .angeklagter .nein = .nein ∧
-    beschuldigtenvorschrift .unterbringungsverfahren21 .offen = .offen ∧ beschuldigtenvorschrift .beschuldigter .nein = .ja ∧
-    beschuldigtenvorschrift .opfer .ja = .offen := by
+    beschuldigtenvorschrift beschuldigte false .nein = .ja ∧
+    beschuldigtenvorschrift nurVerdaechtig false .ja = .ja ∧ beschuldigtenvorschrift nurVerdaechtig false .nein = .nein ∧
+    beschuldigtenvorschrift nurVerdaechtig false .offen = .offen ∧
+    beschuldigtenvorschrift { nurVerdaechtig with beweiseOderMassnahmen := true, konkretVerdaechtig := .offen } false .nein = .offen ∧
+    beschuldigtenvorschrift angeklagtOhneErmittlung false .ja = .ja ∧
+    beschuldigtenvorschrift angeklagtOhneErmittlung false .nein = .nein ∧
+    beschuldigtenvorschrift unbeteiligt true .ja = .ja ∧ beschuldigtenvorschrift unbeteiligt true .nein = .nein ∧
+    beschuldigtenvorschrift unbeteiligt false .ja = .offen := by
   decide
 
 /-- **Befund (Recht und Umgehung):** Alle fünf Gruppen können verweigern, nur Z 2 bis 5 sind vor Umgehung geschützt. -/
@@ -269,31 +299,39 @@ theorem aussagerecht_und_umgehung :
     aussagerecht157 .selbstbelastung .ja .nein .nein .nein = .besteht ∧ aussagerecht157 .waehler .nein .nein .nein .ja = .besteht ∧
     aussagerecht157 .medien .ja .ja .nein .ja = .nichtGeregelt ∧ aussagerecht157 .medien .nein .nein .ja .nein = .besteht ∧
     aussagerecht157 .rechtsberufe .nein .ja .nein .nein = .besteht ∧ aussagerecht157 .psychosozial .nein .offen .nein .nein = .offen ∧
-    umgehtDasRecht .selbstbelastung .andere = .offen ∧ umgehtDasRecht .medien .andere = .offen ∧
-    umgehung157 .wortlaut .medien .andere .ja .nein = .offen ∧
-    umgehung157 .wortlaut .selbstbelastung .sicherstellungOderBeschlagnahme .ja .nein = .nichtGeregelt ∧
-    umgehung157 .wortlaut .rechtsberufe .sicherstellungOderBeschlagnahme .ja .nein = .ausgeschlossen ∧
-    umgehung157 .wortlaut .waehler .vernehmungHilfskraft .ja .nein = .offen ∧
-    umgehung157 .wortlaut .medien .vernehmungHilfskraft .ja .nein = .ausgeschlossen ∧
-    umgehung157 .wortlaut .medien .vernehmungHilfskraft .nein .nein = .nichtGeregelt ∧
+    umgehtDasRecht .wortlaut .selbstbelastung .andere .ja = .offen ∧ umgehtDasRecht .wortlaut .medien .andere .nein = .offen ∧
+    umgehtDasRecht .rechtsprechung .medien .andere .nein = .nein ∧ umgehtDasRecht .rechtsprechung .medien .andere .ja = .offen ∧
+    umgehtDasRecht .rechtsprechung .medien .andere .offen = .offen ∧ umgehtDasRecht .rechtsprechung .waehler .andere .nein = .offen ∧
+    umgehtDasRecht .rechtsprechung .medien .sicherstellungOderBeschlagnahme .nein = .ja ∧
+    umgehung157 .wortlaut .medien .andere .ja .ja .nein = .offen ∧
+    umgehung157 .rechtsprechung .medien .andere .nein .ja .nein = .nichtGeregelt ∧
+    umgehung157 .wortlaut .selbstbelastung .sicherstellungOderBeschlagnahme .ja .ja .nein = .nichtGeregelt ∧
+    umgehung157 .wortlaut .rechtsberufe .sicherstellungOderBeschlagnahme .offen .ja .nein = .ausgeschlossen ∧
+    umgehung157 .wortlaut .waehler .vernehmungHilfskraft .offen .ja .nein = .offen ∧
+    umgehung157 .wortlaut .medien .vernehmungHilfskraft .offen .ja .nein = .ausgeschlossen ∧
+    umgehung157 .wortlaut .medien .vernehmungHilfskraft .offen .nein .nein = .nichtGeregelt ∧
     unterlagenBeimBeschuldigten true true true = .ausgeschlossen ∧ unterlagenBeimBeschuldigten true false true = .nichtGeregelt := by
   decide
 
-/-- **Befund (Lesarten):** Bei dringendem Tatverdacht des Berufsgeheimnisträgers weicht die Rechtsprechung vom Wortlaut ab. -/
+/-- **Befund (Lesarten):** Bei dringendem Tatverdacht des Berufsgeheimnisträgers (Z 2 bis 4) weicht die Rechtsprechung vom Wortlaut
+    ab; für Wähler bleibt es beim Verbot. -/
 theorem umgehung_lesarten :
-    umgehung157 .wortlaut .medien .sicherstellungOderBeschlagnahme .ja .ja = .ausgeschlossen ∧
-    umgehung157 .rechtsprechung .medien .sicherstellungOderBeschlagnahme .ja .ja = .nichtGeregelt ∧
-    umgehung157 .rechtsprechung .medien .sicherstellungOderBeschlagnahme .ja .offen = .offen ∧
-    umgehung157 .rechtsprechung .medien .sicherstellungOderBeschlagnahme .ja .nein = .ausgeschlossen := by
+    umgehung157 .wortlaut .medien .sicherstellungOderBeschlagnahme .offen .ja .ja = .ausgeschlossen ∧
+    umgehung157 .rechtsprechung .medien .sicherstellungOderBeschlagnahme .offen .ja .ja = .nichtGeregelt ∧
+    umgehung157 .rechtsprechung .rechtsberufe .sicherstellungOderBeschlagnahme .offen .ja .ja = .nichtGeregelt ∧
+    umgehung157 .rechtsprechung .psychosozial .sicherstellungOderBeschlagnahme .offen .ja .ja = .nichtGeregelt ∧
+    umgehung157 .rechtsprechung .waehler .sicherstellungOderBeschlagnahme .offen .ja .ja = .ausgeschlossen ∧
+    umgehung157 .rechtsprechung .medien .sicherstellungOderBeschlagnahme .offen .ja .offen = .offen ∧
+    umgehung157 .rechtsprechung .medien .sicherstellungOderBeschlagnahme .offen .nein .offen = .nichtGeregelt ∧
+    umgehung157 .rechtsprechung .medien .sicherstellungOderBeschlagnahme .offen .ja .nein = .ausgeschlossen := by
   decide
 
-/-- **Befund (Abgleich):** Für Rechtsberufe deckt sich das Verbot mit dem Umgehungsverbot der Berufsgesetze und mit dem Verbot zum
-    Schutz der Berufsgeheimnisse bei der Überwachung. -/
+/-- **Befund (Abgleich):** Das Verbot deckt sich mit dem Verbot zum Schutz der Berufsgeheimnisse bei den Ermittlungsmaßnahmen
+    (§ 144 StPO), auch in der Ausnahme bei dringendem Tatverdacht. -/
 theorem stimmt_mit_nachbarn :
-    umgehung157 .wortlaut .rechtsberufe .sicherstellungOderBeschlagnahme .ja .nein
+    umgehung157 .wortlaut .rechtsberufe .sicherstellungOderBeschlagnahme .offen .ja .nein
       = AustrianLawLean.StPO.SchutzBerufsgeheimnisse.umgehungsverbot .aussageverweigerungParagraph157Abs1Z2 .ja .ja .nein ∧
-    AustrianLawLean.RAO.Verschwiegenheit.umgehung true false = .unzulaessig ∧
-    umgehung157 .rechtsprechung .medien .sicherstellungOderBeschlagnahme .ja .ja
+    umgehung157 .rechtsprechung .medien .sicherstellungOderBeschlagnahme .offen .ja .ja
       = AustrianLawLean.StPO.SchutzBerufsgeheimnisse.umgehungsverbot .aussageverweigerungParagraph157Abs1Z4 .ja .ja .ja := by
   decide
 

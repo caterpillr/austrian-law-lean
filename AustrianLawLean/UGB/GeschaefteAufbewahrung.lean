@@ -10,7 +10,8 @@ zweifelt, sagt das Gesetz eigens. § 212 verlangt, Bücher, Briefe und Belege si
 Ende eines Kalenderjahrs.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Unternehmensgesetzbuch (UGB, Gesetzesnummer `10001702`): § 343
-(`NOR40069956`), § 344 (`NOR40069957`), beide seit 1. Jänner 2007, § 212 (`NOR40167603`) (seit 20. Juli 2015).
+(`NOR40069956`), § 344 (`NOR40069957`), beide seit 1. Jänner 2007, § 212 (`NOR40167603`) (seit 20. Juli 2015). Für §§ 343 und 344
+wird kein Stichtag geprüft.
 
 Zitate:
 * **§ 343 Abs 1 UGB:** „Das Vierte Buch ist auf Unternehmer im Sinn der §§ 1 bis 3 sowie auf juristische Personen des öffentlichen Rechts anzuwenden.“
@@ -34,22 +35,27 @@ VwGH zu §§ 343, 344; zu § 212 ein VwGH-Treffer, ohne Bezug zur Aufbewahrung.
 
 ## Spannungen
 
-### § 344: was die Vermutung widerlegt (`gehoertImZweifel`)
+### § 344: was die Vermutung widerlegt
 
-Der Wortlaut sagt nur ‚im Zweifel‘. RS0062319 (zu § 344 HGB) verlangt zur Widerlegung zusätzlich, dass der private Charakter dem
-Vertragspartner erkennbar war. `gehoertImZweifel` führt beide Lesarten; das Modul entscheidet nicht.
+**Art:** Ergänzung
 
-**Wortlautfragen:**
+**Wortlaut:** § 344 UGB: „Die von einem Unternehmer vorgenommenen Rechtsgeschäfte gelten im Zweifel als zum Betrieb seines Unternehmens gehörig.“ (`NOR40069957`)
 
-* **Buchungsbelege und Lageberichte.** Abs 2 nennt für den Fristbeginn Bücher, Inventar, Eröffnungsbilanz, Jahres- und
-  Konzernabschluss und Geschäftsbriefe, nicht aber die Buchungsbelege und Lageberichte; `fristbezug` gibt dafür ein ungeklärtes
-  Bezugsjahr.
+**Rechtsprechung:** OGH RS0062319 (zu § 344 HGB) verlangt zur Widerlegung zusätzlich, dass der private Charakter dem Vertragspartner erkennbar war.
+
+**Modell:** beide Lesarten sind Eingabe (`gehoertImZweifel`, `zweifelsregel344`); das Modul entscheidet nicht.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Buchungsbelege.** Abs 2 nennt für den Fristbeginn Bücher, Inventar, Eröffnungsbilanz, Jahres- und Konzernabschluss und
+  Geschäftsbriefe, nicht aber die Buchungsbelege; ihr Bezugsjahr ist Eingabe. Die Lageberichte folgen dem Jahresabschluss
+  („Jahresabschlüsse samt den Lageberichten“, Abs 1).
 
 ## Befunde
 
 * **Das Vierte Buch gilt auch für freie Berufe (`viertes_buch_beispiele`).** § 4 nimmt nur das Erste Buch aus.
 * **Gründungsgeschäfte sind noch keine unternehmensbezogenen Geschäfte, wie im KSchG (`gruendung_wie_kschg`).**
-* **Die Frist endet nach sieben Jahren zum Jahresende (`fristende_beispiele`).** Ein Geschäftsbrief aus 2019 ist bis Ende 2026
+* **Die Frist endet nach sieben Jahren zum Jahresende (`fristende212_beispiele`).** Ein Geschäftsbrief aus 2019 ist bis Ende 2026
   aufzuheben; läuft ein Verfahren, länger. Die Verlängerung wegen eines Verfahrens rechnet das Modul zur Aufbewahrung nach BAO und
   UGB.
 
@@ -64,7 +70,7 @@ Vertragspartner erkennbar war. `gehoertImZweifel` führt beide Lesarten; das Mod
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 343, 344, 212 UGB, OGH RS0062319, RS0125670 | `viertes_buch_beispiele`, `gruendung_wie_kschg`, `fristende_beispiele`
+-- Modultabelle: §§ 343, 344, 212 UGB, OGH RS0062319, RS0125670 | `viertes_buch_beispiele`, `gruendung_wie_kschg`, `fristende212_beispiele`
 
 namespace AustrianLawLean.UGB.GeschaefteAufbewahrung
 
@@ -121,8 +127,10 @@ inductive Unterlage where
   | konzernabschluss (aufgestellt : Nat)
   /-- Empfangener oder abgesendeter Geschäftsbrief: Jahr. -/
   | geschaeftsbrief (jahr : Nat)
-  /-- Buchungsbeleg oder Lagebericht: Abs 2 nennt kein Ereignis. -/
-  | belegOderLagebericht
+  /-- Buchungsbeleg: Abs 2 nennt kein Ereignis; das Bezugsjahr ist Eingabe, `none`: ungeklärt. -/
+  | beleg (bezugsjahr : Option Nat)
+  /-- Lagebericht: Jahr der Feststellung des Jahresabschlusses, dem er beiliegt (Abs 1). -/
+  | lagebericht (abschlussFestgestellt : Nat)
   deriving DecidableEq, Repr
 
 /-- § 212 Abs 2: die Zuordnung zum Bezug der Aufbewahrungsprüfung.
@@ -133,7 +141,8 @@ def fristbezug : Unterlage → Bezug
   | .bilanz j => .ugbSonstige (some j)
   | .konzernabschluss j => .ugbSonstige (some j)
   | .geschaeftsbrief j => .ugbBrief j
-  | .belegOderLagebericht => .ugbSonstige none
+  | .beleg j => .ugbSonstige j
+  | .lagebericht j => .ugbSonstige (some j)
 
 /-- Fassungsbeginn des § 212 in dieser Lesung. -/
 def ab212 : Datum := ⟨2015, 7, 20⟩
@@ -151,7 +160,7 @@ theorem viertes_buch_beispiele :
   decide
 
 /-- **Befund (Zweifel):** Im Zweifel betrieblich; die Lesarten trennen sich beim nicht erkennbaren Privatcharakter. -/
-theorem zweifelsregel :
+theorem zweifelsregel344 :
     gehoertImZweifel .wortlaut .offen .offen = .ja ∧ gehoertImZweifel .rechtsprechung .offen .ja = .ja ∧
     gehoertImZweifel .wortlaut .nein .nein = .nein ∧ gehoertImZweifel .rechtsprechung .nein .nein = .ja ∧
     gehoertImZweifel .rechtsprechung .nein .ja = .nein ∧ gehoertImZweifel .rechtsprechung .nein .offen = .offen ∧
@@ -166,14 +175,16 @@ theorem gruendung_wie_kschg (l : Lesart) (w e : Wertung) :
       { dauerhafteOrganisation := true, geschaeftGehoertZumBetrieb := true, gruendungsgeschaeft := true } = false := by
   exact ⟨rfl, by decide, by decide⟩
 
-/-- **Befund (Fristende):** Sieben Jahre zum Jahresende; Belege ohne benanntes Ereignis bleiben offen. -/
-theorem fristende_beispiele :
+/-- **Befund (Fristende):** Sieben Jahre zum Jahresende; Belege ohne geklärtes Bezugsjahr bleiben offen. -/
+theorem fristende212_beispiele :
     fristende ⟨2026, 12, 25⟩ (.geschaeftsbrief 2019) = some ⟨2026, 12, 31⟩ ∧
     fristende ⟨2026, 12, 25⟩ (.buch 2026) = some ⟨2033, 12, 31⟩ ∧
     fristende ⟨2026, 12, 25⟩ (.bilanz 2020) = some ⟨2027, 12, 31⟩ ∧
     fristende ⟨2026, 12, 25⟩ (.inventar 2018) = some ⟨2025, 12, 31⟩ ∧
     fristende ⟨2026, 12, 25⟩ (.konzernabschluss 2019) = some ⟨2026, 12, 31⟩ ∧
-    fristende ⟨2026, 12, 25⟩ .belegOderLagebericht = none ∧
+    fristende ⟨2026, 12, 25⟩ (.beleg none) = none ∧
+    fristende ⟨2026, 12, 25⟩ (.beleg (some 2019)) = some ⟨2026, 12, 31⟩ ∧
+    fristende ⟨2026, 12, 25⟩ (.lagebericht 2020) = some ⟨2027, 12, 31⟩ ∧
     fristende ⟨2015, 7, 19⟩ (.buch 2014) = none ∧ fristende ⟨2015, 7, 20⟩ (.buch 2014) = some ⟨2021, 12, 31⟩ := by
   decide
 

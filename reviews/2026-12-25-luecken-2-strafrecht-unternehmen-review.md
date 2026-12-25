@@ -136,3 +136,70 @@ Bau, Gate, Mutation, Tests und Beweise (nichts gebaut); Entscheidungstexte (nur 
 Klasse 1: 7 (1–7). Klasse 2: 10 (8–17). Klasse 3: 4 (18–21). Klasse 4: 7 (22–28).
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Stand 25. Dezember 2026. Alle 28 Befunde wurden am Normtext nachgeprüft und tragen. Bei Befund 6 weicht die Erledigung im Umfang vom Vorschlag ab.
+
+### Je Befund
+
+1. `pruefung110`: Die wirksame Einwilligung bleibt auch nach einer früheren Ablehnung eine wirksame Einwilligung.
+2. `mitteilungErlaubt`: Auch Kandidaten und Beschäftigte sind nur bei gutgläubiger Mitteilung erfasst.
+3. `mitteilungErlaubt`: Für den Notar ist die Mitteilung nach §§ 36b, 36c als eigene Eingabe verlangt. Sie ist eine Eingabe, kein Satz verbindet sie mit `meldepflicht36c`.
+4. Kopftext zu §§ 110, 166 und die Fragen in Strafprozess und Patientenrechte nennen die Privatanklage (§ 71 StPO). Die Jugendstrafrecht-Fragen wurden geprüft und brauchten keine Änderung.
+5. Das Feld heißt `verdachtGerichtlichStrafbar`; RS0091546 steht im Kopf.
+6. Die Ausnahme bei dringendem Tatverdacht wirkt in der Lesart `.rechtsprechung` nur noch für Z 2 bis 4, nicht für Wähler. Abweichung vom Vorschlag „nur Z 4“: Die gelesene Entscheidung 13Os123/25z spricht vom Berufsgeheimnisträger, und § 144 Abs 3 StPO erfasst Z 2 bis 4. Z 2 und 3 sind für § 157 Abs 2 als Übertragung benannt.
+7. Neues Feld `beschuldigtBeiAnklage`: Angeklagt bleibt, wer bei Einbringung der Anklage Beschuldigter war, auch ohne laufende Ermittlung. Das Ende der Rolle regelt die Stelle nicht.
+8. `strafart` verlangt einen Eintrag je Handlung; zwei Handlungen unter einem Gesetz sind getestet.
+9. RS0090840 ist am Entscheidungstext 10Os153/79 geprüft und als Spannung mit Lesart als Eingabe geführt.
+10. Neues Feld `auchAndereGeschaedigt` (RS0107365); RS0094516 steht unter ‚Nicht modelliert‘.
+11. Neue Eingabe `einflussnahme` (14Os86/15a, RS0130580); sie wirkt nur bei der Maßnahme `.andere`.
+12. `belegOderLagebericht` ist in `beleg` (Bezugsjahr) und `lagebericht` (Jahr der Feststellung des Abschlusses) geteilt.
+13. Die Anlagen 1, 4 und 6 bis 9 tragen `@nicht-modelliert` mit Grund.
+14. § 21 Abs 1 GGG rechnet jetzt `gerichtsgebuehrenpflicht21`.
+15. `vollstreckung` liefert `Ausgang`; für die Vorschreibung `nichtGeregelt`.
+16. § 28 Abs 2 Satz 3 rechnet `strafeAndererArt`.
+17. `strafdrohung166` und `verfolgung166` haben eigene Ergebnistypen, `none` heißt nur ‚vor dem Stichtag‘; `fristbeginn48` ist gestrichen, § 48 Abs 3 steht unter ‚Nicht modelliert‘.
+18. `beschuldigtenvorschrift` rechnet aus der Person; `rueckzahlung21` rechnet aus dem Grund der Einstellung; `zahlungspflichtig` ist in `ersatzforderung` aufgegangen; `fristbeginn48` und `vonListeErfasst` sind gestrichen; `veranstaltung` hat keine toten Felder mehr.
+19. `nicht_abgezogen` ist als bloßes Auffalten bezeichnet, als Gebrauch im Modul behalten und nicht mehr als Befund geführt.
+20. Das unverglichene Glied zur Rechtsanwaltsordnung ist aus `stimmt_mit_nachbarn` entfernt.
+21. Die vier Grenzfälle sind als Tests ergänzt.
+22. Die Spannungen zu §§ 28, 38, 157 und 344 haben das Format aus AGENTS.md; die Aufzählungen heißen ‚Wortlautfragen ohne eigenen Rechtssatz‘.
+23. Die Köpfe sagen, dass kein Stichtag geprüft wird.
+24. ‚§ 56 StPO‘ ist als alte Fassung gekennzeichnet; §§ 29, 31, 40 und 66 StGB stehen unter ‚Nicht modelliert‘.
+25. § 144 Abs 3 StPO steht in Kopf und Spannung; der Doc-Text zu Z 3 ist vollständig.
+26. Der Satz zur Erhöhung ist neu geschrieben; er sagt, dass das Ereignis, das den Tag bestimmt, nicht geprüft wird.
+27. Die Einleitung in `SchlussUndAnlagen` und die Angabe zu § 294 im Paketbericht sind berichtigt.
+28. ‚viel milder‘ ist gestrichen; die Antwort in `ErbeUndStiften` bleibt bei ‚Sie‘.
+
+Zusätzlich: Der Fehler in BGBl. I Nr. 157/2024 (§ 157 Abs 2 StPO) hat eine Seite, [site/fehler/stpo-157-abs-2-einfuegung-gespeicherte.md](/site/fehler/stpo-157-abs-2-einfuegung-gespeicherte.md). Ein Issue dazu gibt es nicht.
+
+### Mutation
+
+Mit `tools/mutiere.py`, ein Lauf zur Zeit:
+
+| Modul | Mutanten | gültig | getötet | überlebt |
+|---|---|---|---|---|
+| StGB ZusammentreffenVorhaft | 155 | 135 | 134 | 1 |
+| StGB AntragsdelikteFamilie | 52 | 45 | 45 | 0 |
+| StGB Probezeit48 | 24 | 22 | 22 | 0 |
+| StGB Gluecksspiel168 | 17 | 14 | 12 | 2 |
+| StPO RollenAussageverweigerung | 86 | 81 | 65 | 16 |
+| NO Verschwiegenheit37 | 44 | 42 | 42 | 0 |
+| UGB GeschaefteAufbewahrung | 27 | 25 | 25 | 0 |
+| GGG ExekutionVerlassenschaft | 53 | 47 | 47 | 0 |
+
+Überlebende:
+
+* Gluecksspiel168 (2) und StPO (2): vertauschte Argumente von `Wertung.oder` und `Wertung.und`, gleichwertig.
+* ZusammentreffenVorhaft (1): Untergrenze in den Testdaten `nurSechs`; `strafart` liest sie nicht.
+* StPO (14): Felder der Testdaten `unbeteiligt` und `angeklagtOhneErmittlung`, die das geprüfte Ergebnis dieser Fälle nicht ändern. Kein Mutant an `unbeteiligt` wird getötet.
+
+Ohne gültigen Mutanten: `Drohung.geld`, `aussagerecht157`, `vollstreckung`. Ohne brechenden Mutanten: `verfahren_haelt_laenger` (nutzt die Funktion des BAO-Moduls), `nicht_abgezogen` (Befund 19).
+
+### Offen
+
+* Kein Gate, kein Vollbau, keine Webseite (VM-Last); gebaut sind die geänderten Module und die drei Fragen-Module.
+* 11Os191/96 ist nicht im Volltext gelesen, nur RS0107365.
+* Zu § 21 Abs 4 GGG ist nicht geprüft, welches Ereignis den Tag der Verordnung bestimmt.
+* Ob eine spätere Kundmachung die Novellierungsanordnung Z 56 berichtigt, wurde nicht gesucht.

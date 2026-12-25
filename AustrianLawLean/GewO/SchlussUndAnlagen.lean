@@ -1,11 +1,11 @@
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Gewerbeordnung: Schlussvorschriften, Anmerkungsartikel und Anlagen (§§ 0, 67, 294, 295, 381, Art 1, 5, 25, Anlagen 1, 4, 6 bis 9)
 
-Am Ende der Gewerbeordnung stehen Vollziehung, Hinweise auf umgesetzte Richtlinien und Anlagen. Die Anlagen nennen Stoffe,
-Kriterien und Anzeichen, die bei Entscheidungen zu berücksichtigen sind, oder Lerninhalte. Das Modul führt den Rahmen: was eine
-nicht abschließende Aufzählung bedeutet. Die Listen selbst stehen im RIS.
+Hier stehen die Bestimmungen der Gewerbeordnung, für die kein eigenes Ergebnis gerechnet wird: die Verordnungsermächtigung des
+§ 67, der Vorbehalt des § 294, die Vollziehung, Hinweise auf umgesetzte Richtlinien und die Anlagen 1, 4 und 6 bis 9. Die Anlagen
+nennen Richtlinien, Stoffe, Kriterien, Anzeichen und Lerninhalte; ihre Listen stehen im RIS.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 0
 (`NOR11007641`), § 67 (`NOR12082322`), § 294 (`NOR12082557`), § 295 (`NOR12082558`), § 381 (`NOR40246242`), Art. 1
@@ -32,12 +32,12 @@ Keine geführt, weil keine Rechtsprechung gelesen wurde.
 
 ## Befunde
 
-* **Ein fehlendes Anzeichen heißt nicht ‚kein Risiko‘ (`nicht_in_der_liste_ist_offen`).** Die Listen der Anlagen 4, 7 und 8 sind
-  ausdrücklich nicht abschließend.
+* **Die Listen der Anlagen 4, 7 und 8 sind ausdrücklich nicht abschließend.** Fehlt ein Stoff oder Anzeichen darin, ist damit nichts
+  ausgeschlossen.
 
 ## Annahmen
 
-* Ob ein Umstand in einer Liste steht, ist Eingabe.
+Keine.
 
 ## Nicht modelliert
 
@@ -55,22 +55,14 @@ Keine geführt, weil keine Rechtsprechung gelesen wurde.
 * @nicht-modelliert 10007517/art1@NOR40195235/z3: Hinweis auf umgesetztes Unionsrecht oder Notifikation; keine Rechtsfolge für Betroffene.
 * @nicht-modelliert 10007517/art5/t1: Hinweis auf umgesetztes Unionsrecht oder Notifikation; keine Rechtsfolge für Betroffene.
 * @nicht-modelliert 10007517/art25/t1: Hinweis auf umgesetztes Unionsrecht oder Notifikation; keine Rechtsfolge für Betroffene.
-* Anlage 1 (Liste von Richtlinien), Anlage 6 (Kriterien für den Stand der Technik) und Anlage 9 (Mindestkenntnisse) werden nicht als Listen abgetippt.
+* @nicht-modelliert 10007517/anl1: Liste von Richtlinien zur Niederlassungs- und Dienstleistungsfreiheit; Aufzählung ohne eigene Rechtsfolge (Katalog).
+* @nicht-modelliert 10007517/anl4: Demonstrative Liste von Schadstoffen; für welche Emissionsgrenzwerte vorzuschreiben sind, steht in § 77a Abs 2 Z 1, ob ein Stoff relevant ausgestoßen wird, ist eine Wertung der Behörde. Die Liste ist Katalog.
+* @nicht-modelliert 10007517/anl6: Abwägungskriterien für den Stand der Technik (zu berücksichtigen nach §§ 71a, 71b Z 2 und 77a Abs 3 und 5); sie führen zu keinem berechenbaren Ergebnis.
+* @nicht-modelliert 10007517/anl7: Nicht erschöpfende Liste von Anzeichen geringen Risikos, zu berücksichtigen nach § 365r Abs 4; die Gewichtung ist eine Wertung.
+* @nicht-modelliert 10007517/anl8: Nicht erschöpfende Liste von Anzeichen erhöhten Risikos, zu berücksichtigen nach § 365s Abs 5; die Gewichtung ist eine Wertung.
+* @nicht-modelliert 10007517/anl9: Mindestkenntnisse für Versicherungsvertreter; sie beschreiben, was jemand wissen muss (Katalog).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 0, 67, 294, 295, 381, Art 1, 5, 25 und Anlagen 1, 4, 6 bis 9 GewO | `nicht_in_der_liste_ist_offen`
-
-namespace AustrianLawLean.GewO.SchlussUndAnlagen
-
-open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- Für die Listen der Anlagen 4, 7 und 8, die ausdrücklich nicht abschließend sind: Steht ein Umstand (Stoff, Anzeichen)
-    darin, ist er erfasst; steht er nicht darin, ist die Frage offen. -/
-def vonListeErfasst (stehtInDerListe : Bool) : Wertung := if stehtInDerListe then .ja else .offen
-
-/-- **Befund (nicht abschließend):** Ein fehlender Umstand ist nicht ausgeschlossen. -/
-theorem nicht_in_der_liste_ist_offen : vonListeErfasst false = .offen ∧ vonListeErfasst true = .ja := by decide
-
-end AustrianLawLean.GewO.SchlussUndAnlagen
+-- Modultabelle: §§ 0, 67, 294, 295, 381, Art 1, 5, 25 und Anlagen 1, 4, 6 bis 9 GewO | Rahmen ohne Rechnung

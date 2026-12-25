@@ -10,7 +10,7 @@ Wann das Glücksspielgesetz vorgeht, rechnet das Modul zum Glücksspielgesetz; d
 Beträgen und die Beteiligung.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Strafgesetzbuch (StGB, Gesetzesnummer `10002296`): § 168
-(`NOR12029714`) (in Kraft seit 1. Jänner 1975).
+(`NOR12029714`) (in Kraft seit 1. Jänner 1975). Die Funktionen prüfen keinen Stichtag.
 
 Zitate:
 * **§ 168 Abs 1 StGB:** „… ist mit Freiheitsstrafe bis zu sechs Monaten oder mit Geldstrafe bis zu 360 Tagessätzen zu bestrafen, es sei denn, daß bloß zu gemeinnützigen Zwecken oder bloß zum Zeitvertreib und um geringe Beträge gespielt wird.“
@@ -54,7 +54,7 @@ Keine Spannung zwischen Wortlaut und den gelesenen Rechtssätzen festgestellt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 168 StGB, OGH RS0094788, RS0094719, RS0131513 | `geringe_betraege_einzelspiel`, `ausnahme_nur_mit_beidem`, `beteiligung_beispiele`
+-- Modultabelle: § 168 StGB, OGH RS0094788, RS0094719, RS0131513 | `geringe_betraege_einzelspiel`, `ausnahme_nur_mit_beidem`, `beteiligung168_beispiele`
 
 namespace AustrianLawLean.StGB.Gluecksspiel168
 
@@ -73,10 +73,10 @@ def geringeBetraege (einzelspielGering serienspiele summeGering : Wertung) : Wer
 def ausnahme (blossGemeinnuetzig blossZeitvertreib geringe : Wertung) : Wertung :=
   Wertung.oder blossGemeinnuetzig (Wertung.und blossZeitvertreib geringe)
 
-/-- § 168 Abs 1 mit der Ausnahme: Ist das Veranstalten oder Fördern strafbar? `v` sagt die Tatbestandsmerkmale; seine beiden
-    Ausnahmefelder gelten hier nicht, die Ausnahme kommt aus `ausn`. -/
-def veranstaltung (v : Veranstaltung168) (ausn : Wertung) : Wertung :=
-  if ({ v with gemeinnuetzig := false, zeitvertreibGeringeBetraege := false } : Veranstaltung168).erfuellt then Wertung.nicht ausn
+/-- § 168 Abs 1 mit der Ausnahme: Ist das Veranstalten oder Fördern strafbar? Die ersten drei Eingaben sind die
+    Tatbestandsmerkmale, die Ausnahme kommt aus `ausn`. -/
+def veranstaltung (zufallOderVerboten veranstaltetOderFoerdert vermoegensvorteil : Bool) (ausn : Wertung) : Wertung :=
+  if ({ zufallOderVerboten, veranstaltetOderFoerdert, vermoegensvorteil } : Veranstaltung168).erfuellt then Wertung.nicht ausn
   else .nein
 
 /-- § 168 Abs 2: gewerbsmäßige Beteiligung an einem Zufalls- oder verbotenen Spiel; greift die Ausnahme des Abs 1, ist offen, ob sie
@@ -101,20 +101,16 @@ theorem ausnahme_nur_mit_beidem :
     ausnahme .ja .nein .nein = .ja ∧ ausnahme .nein .ja .offen = .offen := by
   decide
 
-/-- Veranstaltung eines Zufallsspiels mit Vorteilsabsicht. -/
-def pokerabend : Veranstaltung168 :=
-  { zufallOderVerboten := true, veranstaltetOderFoerdert := true, vermoegensvorteil := true }
-
-/-- **Befund (Veranstalten):** Strafbar ohne Ausnahme, straflos mit ihr; ohne Vorteilsabsicht nicht. -/
+/-- **Befund (Veranstalten):** Strafbar ohne Ausnahme, straflos mit ihr; ohne eines der drei Merkmale nicht. -/
 theorem veranstaltung_beispiele :
-    veranstaltung pokerabend .nein = .ja ∧ veranstaltung pokerabend .ja = .nein ∧
-    veranstaltung pokerabend .offen = .offen ∧
-    veranstaltung { pokerabend with vermoegensvorteil := false } .nein = .nein ∧
-    veranstaltung { pokerabend with gemeinnuetzig := true } .nein = .ja := by
+    veranstaltung true true true .nein = .ja ∧ veranstaltung true true true .ja = .nein ∧
+    veranstaltung true true true .offen = .offen ∧
+    veranstaltung true true false .nein = .nein ∧ veranstaltung true false true .nein = .nein ∧
+    veranstaltung false true true .nein = .nein := by
   decide
 
 /-- **Befund (Beteiligung):** Gewerbsmäßig ist die Teilnahme auch ohne Veranstalten strafbar; bei Ausnahmelage offen. -/
-theorem beteiligung_beispiele :
+theorem beteiligung168_beispiele :
     beteiligung168 .ja .ja .nein = .ja ∧ beteiligung168 .ja .nein .nein = .nein ∧ beteiligung168 .nein .ja .nein = .nein ∧
     beteiligung168 .ja .ja .ja = .offen ∧ beteiligung168 .ja .offen .nein = .offen := by
   decide

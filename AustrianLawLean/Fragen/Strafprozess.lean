@@ -113,12 +113,13 @@ theorem frage_berufung_anmelden :
 
 open StGB.AntragsdelikteFamilie in
 /-- **Frage:** Ihr Bruder hat Ihnen Geld gestohlen. Verfolgt ihn die Polizei von sich aus?
-    **Antwort:** Nein, bei einem gewöhnlichen Diebstahl unter Geschwistern nur, wenn Sie es verlangen. Die Strafe ist dann auch viel milder als bei einem Fremden. Für schwere Fälle wie einen Diebstahl mit Waffe oder einen Raub gilt das nicht. Es gilt auch nicht, wenn Ihr Bruder für Sie als Vormund oder Kurator bestellt ist. -/
+    **Antwort:** Nein. Einen gewöhnlichen Diebstahl unter Geschwistern verfolgt nur, wer es selbst verlangt: Sie müssen selbst eine Privatanklage bei Gericht einbringen, denn die Polizei ermittelt nicht. Die Strafe ist auch milder als bei einem Fremden, höchstens drei Monate Freiheitsstrafe oder 180 Tagessätze. Für schwere Fälle wie einen Diebstahl mit Waffe oder einen Raub gilt das nicht. Es gilt auch nicht, wenn Ihr Bruder für Sie als Vormund bestellt ist oder dieselbe Tat auch Fremde schädigt. -/
 theorem frage_bruder_stiehlt :
-    verfolgung166 (.diebstahl false) nahLage .nein = .nein ∧
-    verfolgung166 .andere nahLage .nein = .offen ∧
-    beguenstigt166 ⟨.naherAngehoeriger, none, true⟩ = false ∧
-    strafdrohung166 ⟨2026, 12, 25⟩ (.diebstahl false) nahLage (some 6) = some ⟨3, 180⟩ := by
+    verfolgung166 ⟨2026, 12, 25⟩ (.diebstahl false) nahLage .nein = some (.aufVerlangen .nein) ∧
+    verfolgung166 ⟨2026, 12, 25⟩ .andere nahLage .nein = some .nichtAusAbs3 ∧
+    beguenstigt166 ⟨.naherAngehoeriger, none, true, false⟩ = false ∧
+    beguenstigt166 ⟨.naherAngehoeriger, none, false, true⟩ = false ∧
+    strafdrohung166 ⟨2026, 12, 25⟩ (.diebstahl false) nahLage (some 6) = some (.milder ⟨3, 180⟩) := by
   decide
 
 open StPO.RollenAussageverweigerung in

@@ -46,7 +46,7 @@ Keine Spannung zwischen Wortlaut und den gelesenen Rechtssätzen festgestellt.
 ## Annahmen
 
 * Ob eine Mitteilung nach diesem Gesetz zu machen ist, ob Daten ‚erforderlich‘ geschützt werden müssen, ob ein Verdacht zu klären ist
-  und ob eine Mitteilung gutgläubig war, sind Eingaben.
+  ob eine Mitteilung gutgläubig war und ob sie eine nach §§ 36b und 36c ist, sind Eingaben.
 
 ## Nicht modelliert
 
@@ -64,7 +64,7 @@ Keine Spannung zwischen Wortlaut und den gelesenen Rechtssätzen festgestellt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 37 NO, OGH RS0071144, RS0129077 | `datenschutz_nur_soweit_erforderlich`, `auskunft_wie_meldepflicht`, `mitteilung_beispiele`
+-- Modultabelle: § 37 NO, OGH RS0071144, RS0129077 | `datenschutz_nur_soweit_erforderlich`, `auskunft_wie_meldepflicht`, `mitteilung37_beispiele`
 
 namespace AustrianLawLean.NO.Verschwiegenheit37
 
@@ -132,16 +132,17 @@ inductive Mitteilender where
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 7 Satz 1 und 2: Gilt eine Mitteilung nicht als Verletzung der Verschwiegenheit? Für den Notar: gutgläubig an die
-    Geldwäschemeldestelle nach §§ 36b und 36c; für Kandidaten und Beschäftigte: ein Verdacht auf Geldwäscherei oder
-    Terrorismusfinanzierung, intern oder an die Meldestelle. Sonst sagen die Sätze nichts.
+    Geldwäschemeldestelle „gemäß §§ 36b und 36c“ (`gemaess36b36c`; etwa die Verdachtsmeldung, deren Pflicht
+    `NO.Verdachtsmeldung.meldepflicht36c` rechnet). Für Kandidaten und Beschäftigte gilt „Entsprechendes“: gutgläubig ein Verdacht auf
+    Geldwäscherei oder Terrorismusfinanzierung, intern oder an die Meldestelle. Sonst sagen die Sätze nichts.
     @key p37/abs7/satz1, p37/abs7/satz2 -/
-def mitteilungErlaubt (stichtag : Datum) (w : Mitteilender) (gutglaeubig anMeldestelle intern verdachtGeldOderTerror : Bool) :
-    Option Ausgang :=
+def mitteilungErlaubt (stichtag : Datum) (w : Mitteilender)
+    (gutglaeubig anMeldestelle intern verdachtGeldOderTerror gemaess36b36c : Bool) : Option Ausgang :=
   abFassung ab stichtag <|
     match w with
-    | .notar => if gutglaeubig && anMeldestelle then .besteht else .nichtGeregelt
+    | .notar => if gutglaeubig && anMeldestelle && gemaess36b36c then .besteht else .nichtGeregelt
     | .kandidatOderBeschaeftigte =>
-      if verdachtGeldOderTerror && (anMeldestelle || intern) then .besteht else .nichtGeregelt
+      if gutglaeubig && verdachtGeldOderTerror && (anMeldestelle || intern) then .besteht else .nichtGeregelt
 
 /-- § 37 Abs 7 Satz 3: Beschäftigte, die mitteilen, sind vor Nachteilen zu schützen.
     @key p37/abs7/satz3 -/
@@ -150,7 +151,7 @@ def schutz (stichtag : Datum) (w : Mitteilender) (hatVerdachtGemeldet : Bool) : 
     if w = .kandidatOderBeschaeftigte && hatVerdachtGemeldet then .besteht else .nichtGeregelt
 
 /-- **Befund (Verschwiegenheit):** Besteht für Verhandlungen vor dem Notar, soweit nicht nach dem Gesetz mitzuteilen; ab 2025. -/
-theorem verschwiegenheit_beispiele :
+theorem verschwiegenheit37_beispiele :
     verschwiegenheit37 ⟨2026, 12, 25⟩ true false = some .besteht ∧
     verschwiegenheit37 ⟨2026, 12, 25⟩ true true = some .nichtGeregelt ∧
     verschwiegenheit37 ⟨2026, 12, 25⟩ false false = some .nichtGeregelt ∧
@@ -178,15 +179,18 @@ theorem auskunft_wie_meldepflicht :
     auskunftspflicht ⟨2026, 12, 25⟩ true false .ja false .nein = some .nein := by
   decide
 
-/-- **Befund (Mitteilungen):** Gutgläubig an die Meldestelle, Beschäftigte auch intern; Schutz für Beschäftigte. -/
-theorem mitteilung_beispiele :
-    mitteilungErlaubt ⟨2026, 12, 25⟩ .notar true true false false = some .besteht ∧
-    mitteilungErlaubt ⟨2026, 12, 25⟩ .notar false true false true = some .nichtGeregelt ∧
-    mitteilungErlaubt ⟨2026, 12, 25⟩ .notar true false true true = some .nichtGeregelt ∧
-    mitteilungErlaubt ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte false false true true = some .besteht ∧
-    mitteilungErlaubt ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte false true false true = some .besteht ∧
-    mitteilungErlaubt ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte false false false true = some .nichtGeregelt ∧
-    mitteilungErlaubt ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte true false true false = some .nichtGeregelt ∧
+/-- **Befund (Mitteilungen):** Gutgläubig an die Meldestelle, der Notar nur nach §§ 36b und 36c, Beschäftigte auch intern; Schutz für
+    Beschäftigte. -/
+theorem mitteilung37_beispiele :
+    mitteilungErlaubt ⟨2026, 12, 25⟩ .notar true true false false true = some .besteht ∧
+    mitteilungErlaubt ⟨2026, 12, 25⟩ .notar false true false true true = some .nichtGeregelt ∧
+    mitteilungErlaubt ⟨2026, 12, 25⟩ .notar true false true true true = some .nichtGeregelt ∧
+    mitteilungErlaubt ⟨2026, 12, 25⟩ .notar true true false false false = some .nichtGeregelt ∧
+    mitteilungErlaubt ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte true false true true false = some .besteht ∧
+    mitteilungErlaubt ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte true true false true false = some .besteht ∧
+    mitteilungErlaubt ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte false false true true false = some .nichtGeregelt ∧
+    mitteilungErlaubt ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte true false false true false = some .nichtGeregelt ∧
+    mitteilungErlaubt ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte true false true false false = some .nichtGeregelt ∧
     schutz ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte true = some .besteht ∧
     schutz ⟨2026, 12, 25⟩ .notar true = some .nichtGeregelt ∧
     schutz ⟨2026, 12, 25⟩ .kandidatOderBeschaeftigte false = some .nichtGeregelt := by

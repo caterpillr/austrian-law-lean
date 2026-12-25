@@ -71,7 +71,7 @@ theorem frage_infusion_ohne_anordnung :
 
 open StGB.AntragsdelikteFamilie in
 /-- **Frage:** Darf die Ärztin Sie ohne Ihre Einwilligung behandeln?
-    **Antwort:** Nein, grundsätzlich nicht, auch wenn die Behandlung medizinisch richtig wäre. Eine Ausnahme ist der Notfall, in dem das Warten auf Ihre Einwilligung Ihr Leben oder Ihre Gesundheit ernstlich gefährden würde. Irrt sich die Ärztin darüber, ist sie nur strafbar, wenn sie den Irrtum bei nötiger Sorgfalt hätte bemerken können. Verfolgt wird sie nur, wenn Sie das verlangen. -/
+    **Antwort:** Nein, grundsätzlich nicht, auch wenn die Behandlung medizinisch richtig wäre. Eine Ausnahme ist der Notfall, in dem das Warten auf Ihre Einwilligung Ihr Leben oder Ihre Gesundheit ernstlich gefährden würde. Irrt sich die Ärztin darüber, ist sie nur strafbar, wenn sie den Irrtum bei nötiger Sorgfalt hätte bemerken können. Die Polizei ermittelt nicht; verfolgt wird sie nur, wenn Sie selbst eine Privatanklage bei Gericht einbringen. -/
 theorem frage_behandlung_ohne_einwilligung :
     pruefung110 ⟨false, false, false, false, false⟩ .nein = .eigenmaechtig ∧
     pruefung110 ⟨false, false, true, true, false⟩ .nein = .straflos ∧
