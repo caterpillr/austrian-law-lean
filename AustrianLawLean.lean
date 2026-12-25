@@ -1548,6 +1548,7 @@ import AustrianLawLean.Fischerei
 import AustrianLawLean.Fischerei.Altersgrenze
 import AustrianLawLean.FLAG.Anspruchsberechtigte
 import AustrianLawLean.FLAG.Ausland
+import AustrianLawLean.FLAG.Ausschluss
 import AustrianLawLean.FLAG.BeitragLandwirtschaft
 import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.Familienbeihilfe
@@ -1556,6 +1557,9 @@ import AustrianLawLean.FLAG.Kalender
 import AustrianLawLean.FLAG.Mehrkindzuschlag
 import AustrianLawLean.FLAG.Rueckforderung
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
+import AustrianLawLean.FLAG.Studienzeit
+import AustrianLawLean.FLAG.Ueberbrueckung
+import AustrianLawLean.FLAG.Verlaengerung
 import AustrianLawLean.FLAG.Waisen
 import AustrianLawLean.FlexKapGG.Anteile
 import AustrianLawLean.FlugAbgG.Abgabe
@@ -1697,6 +1701,7 @@ import AustrianLawLean.Fragen.Fahrregeln
 import AustrianLawLean.Fragen.FairesVerfahren
 import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.Fragen.FamilienbeihilfeAnspruch
+import AustrianLawLean.Fragen.FamilienbeihilfeVerlaengerung
 import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
@@ -1930,6 +1935,7 @@ import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.Fragen.PflegegeldUeberleitung1993
 import AustrianLawLean.Fragen.PflegekarenzVersicherung
+import AustrianLawLean.Fragen.PflegeverhaeltnisseStmkTirol
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pflichtexemplare
 import AustrianLawLean.Fragen.Pickerl
@@ -3636,7 +3642,10 @@ import AustrianLawLean.StiftEG.Eingangssteuer
 import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.StKAG.Kostenbeitrag
+import AustrianLawLean.StKJHG.Auskunft
 import AustrianLawLean.StKJHG.JungeErwachsene
+import AustrianLawLean.StKJHG.Pflege
+import AustrianLawLean.StKJHG.Strafen
 import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StmkAWG.Strafen
 import AustrianLawLean.StmkBauG.Querschnitt
@@ -3999,7 +4008,11 @@ import AustrianLawLean.TKBG.GruppenAusnahmen
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
+import AustrianLawLean.TKJHG.Auskunft
+import AustrianLawLean.TKJHG.Einrichtungen
 import AustrianLawLean.TKJHG.JungeErwachsene
+import AustrianLawLean.TKJHG.Pflege
+import AustrianLawLean.TKJHG.Strafen
 import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Bemessung
 import AustrianLawLean.TMSG.Ersatz
