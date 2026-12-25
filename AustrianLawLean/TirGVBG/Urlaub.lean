@@ -52,7 +52,7 @@ unmissverständlich auf die Inanspruchnahme des Erholungsurlaubes durch den Vert
 Landes-Vertragsbedienstetengesetzes (Stand 31. Dezember 2006) „weiter anzuwenden, sofern dem Vertragsbediensteten nach diesen
 Bestimmungen bereits vor der Vollendung des 43. Lebensjahres ein Urlaubsausmaß von 240 Dienststunden gebührt.“
 
-**Übergangsbestimmung zur Dienstrechts-Novelle 2026** (LGBl. Nr. 66/2026, Art. 12 Abs 2, wiedergegeben im Gesetzeskopf LTI40032321):
+**Übergangsbestimmung zur Dienstrechts-Novelle 2026** (LGBl. Nr. 66/2026, Art. 12 Abs 2, wiedergegeben im Gesetzeskopf § 0):
 die Regelung zu den Zeiten mit Alterspension ist „erstmals für das Kalenderjahr 2027 anzuwenden“, bei an
 Kinderbetreuungseinrichtungen Verwendeten ab dem 1. September 2026.
 
