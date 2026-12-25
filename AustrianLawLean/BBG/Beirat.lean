@@ -35,8 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §9"` (Justiz), 0 Treffer. Keine Rechtsprechung zu den §§ 8 bis 12 gefunden
-(die Treffer der Abfrage „BBG §22“ und „BBG §26“ betreffen das Bundesbahngesetz).
+Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §9"` (Justiz), 0 Treffer. Nur § 9 wurde abgefragt, nicht die
+übrigen der §§ 8 bis 12; die Entscheidungstexte wurden nicht durchsucht.
 
 ## Befunde
 
@@ -79,6 +79,12 @@ Modell `none`.
 * @nicht-modelliert p12/abs4: Protokoll.
 * @nicht-modelliert p12/abs5: Übermittlung der Beschlüsse an die Bundesregierung.
 * @nicht-modelliert p12/abs3/satz5: Vermerk im Protokoll bei Abweichung vom Vorschlag der Kommission.
+* @nicht-modelliert p55/abs1: Abschnitt IVa für Rentenansprüche aus Versicherungsfällen bis 2003 (aufgehoben).
+* @nicht-modelliert p55/abs2: Ansuchen an den Nationalfonds vor der Novelle 2001 (Übergang des Fonds).
+* @nicht-modelliert p55/abs3: anhängige Berufungsverfahren 2002.
+* @nicht-modelliert p55/abs4: anhängige Verfahren zu § 41 im Jahr 2010.
+* @nicht-modelliert p55/abs5: Neufestsetzung des Grades nach dem 31. 8. 2013, siehe `BBG.Behindertenpass`.
+* @nicht-modelliert p55/abs6: am 31. 12. 2010 anhängige Verfahren nach § 36.
 * Die Aufgaben nach §§ 8 und 13 BBG.
 
 ## Annahmen
@@ -107,7 +113,7 @@ def periodeJahre (stichtag : Datum) : Option Nat :=
 
 /-- § 9 Abs 4 Satz 1 mit § 55 Abs 7: Jahre einer Periode, die am Tag `beginn` (ab 1. 1. 2020) begann. Lief sie bei Inkrafttreten der
     Novelle noch (Ende nach vier Jahren nicht vor dem 19. 7. 2024), gilt die neue Länge und die Zeit wird angerechnet (*Lesart*).
-    @key p9/abs4/satz1 -/
+    @key p9/abs4/satz1 p55/abs7/satz1 -/
 def periodeEnde (beginn : Datum) : Option Datum :=
   if Datum.lt beginn ⟨2020, 1, 1⟩ then none
   else if Datum.le reform (Datum.plusJahre beginn 4) then some (Datum.plusJahre beginn 5)
@@ -153,6 +159,12 @@ def mitglieder (s : Sitze) : Nat :=
   s.vorsitz + s.parteien + s.ministerien + s.laender + s.dachverband + s.sozialpartner + s.organisierte + s.anwalt + s.monitoring +
     s.seniorenrat
 
+/-- § 9 Abs 1 am Stichtag: Die Zusammensetzung in dieser Gestalt gilt seit dem 19. 7. 2024; vorher `none`. @key p9/abs1 -/
+def sitzeAm (stichtag : Datum) (parteien ministerien : Nat) : Option Sitze :=
+  if Datum.lt stichtag reform then none else some (sitze parteien ministerien)
+
+example : sitzeAm ⟨2024, 7, 18⟩ 5 13 = none ∧ sitzeAm ⟨2024, 7, 19⟩ 5 13 = some (sitze 5 13) := by decide
+
 /-- § 9 Abs 1 Z 7: so viele wie die Vertreter der Ministerien, der Länder und des Dachverbandes. -/
 theorem organisierte_so_viele_wie_staat (p m : Nat) :
     (sitze p m).organisierte = (sitze p m).ministerien + (sitze p m).laender + (sitze p m).dachverband := rfl
@@ -170,15 +182,19 @@ def vorschlagRechtzeitig (einladung vorschlag : Datum) : Wertung :=
 
 /-- § 10 Abs 4: Mitgliederzahl des Beirates, wenn `nichtVorgeschlagen` Mitglieder wegen eines nicht erstatteten Vorschlags fehlen;
     solange der Vorschlag nicht erstattet ist. Die Kürzung endet mit der Ausübung des Vorschlagsrechts (hier `0`). @key p10/abs4 -/
-def mitgliederzahl (parteien ministerien nichtVorgeschlagen : Nat) : Nat :=
-  mitglieder (sitze parteien ministerien) - nichtVorgeschlagen
+def mitgliederzahl (stichtag : Datum) (parteien ministerien nichtVorgeschlagen : Nat) : Option Nat :=
+  (sitzeAm stichtag parteien ministerien).map fun s => mitglieder s - nichtVorgeschlagen
 
 /-- Jedes nicht vorgeschlagene Mitglied mindert die Zahl um eins. -/
 theorem mitgliederzahl_kuerzung (p m n : Nat) (h : n ≤ mitglieder (sitze p m)) :
-    mitgliederzahl p m n + n = mitglieder (sitze p m) := by
-  simp [mitgliederzahl]; omega
+    (mitgliederzahl ⟨2026, 1, 1⟩ p m n).map (· + n) = some (mitglieder (sitze p m)) := by
+  have hs : sitzeAm ⟨2026, 1, 1⟩ p m = some (sitze p m) := by
+    have : Datum.lt ⟨2026, 1, 1⟩ reform = false := by decide
+    simp [sitzeAm, this]
+  simp [mitgliederzahl, hs]; omega
 
-example : mitgliederzahl 5 13 6 = 43 := by decide
+example : mitgliederzahl ⟨2026, 1, 1⟩ 5 13 6 = some 43 := by decide
+example : mitgliederzahl ⟨2024, 1, 1⟩ 5 13 6 = none := by decide
 example : vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = .ja := by decide +kernel
 example : vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = .offen := by decide +kernel
 example : vorschlagRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = .nein := by decide +kernel
@@ -294,6 +310,12 @@ def inKommission (ziffer : Nat) (imBeirat : Bool) : Bool := imBeirat && decide (
 
 /-- § 8a Abs 1: Die Kommission hat so viele Mitglieder wie die Z 7 bis 9 Sitze haben. -/
 def kommissionGroesse (s : Sitze) : Nat := s.organisierte + s.anwalt + s.monitoring
+
+/-- § 8a am Stichtag: Die Kommission gibt es seit dem 19. 7. 2024; vorher `none`. @key p8a/abs1 -/
+def kommissionAm (stichtag : Datum) (parteien ministerien : Nat) : Option Nat :=
+  (sitzeAm stichtag parteien ministerien).map kommissionGroesse
+
+example : kommissionAm ⟨2026, 1, 1⟩ 5 13 = some 19 ∧ kommissionAm ⟨2024, 7, 18⟩ 5 13 = none := by decide
 
 theorem kommissionGroesse_formel (p m : Nat) : kommissionGroesse (sitze p m) = m + 6 := by
   simp [kommissionGroesse, sitze]

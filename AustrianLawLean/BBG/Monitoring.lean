@@ -35,8 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §13c"` und `"BBG §9"` (Justiz), je 0 Treffer; zu §§ 13g bis 13l keine Treffer
-gesucht (Organisationsrecht).
+Abgefragt am 25. 12. 2026: `ris.py judikatur` für §§ 13g, 13j, 13k und 13l (Justiz und Vwgh), je 0 Treffer. Gesucht nur in den
+Rechtssätzen.
 
 ## Befunde
 
@@ -62,6 +62,7 @@ Für Perioden vor dem 1. 1. 2018 und Beträge vor 2024 antwortet das Modell `non
 * @nicht-modelliert p13j/abs1: Bestellung und Vorschlagsrecht des Behindertenrats.
 * @nicht-modelliert p13j/abs2: Konsultationen und pluralistische Auswahl.
 * @nicht-modelliert p13j/abs6: Reisekosten und freie Zeit im Bundesdienst.
+* @nicht-modelliert p13j/abs5/satz1: Anspruch des Vorsitzes auf Vergütung neben dem Reisekostenersatz (die Höhe steht in Satz 2 und 3).
 * @nicht-modelliert p13j/abs5/satz4: freie Zeit im aktiven Bundesdienst.
 * @nicht-modelliert p13j/abs5/satz5: Ersatz der Reisegebühren.
 * @nicht-modelliert p13k/abs4: Schriftführung und Protokoll.

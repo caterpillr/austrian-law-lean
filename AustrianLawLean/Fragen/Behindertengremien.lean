@@ -41,13 +41,13 @@ theorem frage_halbe_stunde : Beirat.beschlussfaehig true 49 10 30 = .ja ∧ Beir
     bestellt ist? **Antwort:** Nein. Ohne Weiterbestellung endet die Funktion mit Ablauf der Periode (§ 13d Abs 1 Z 1); anders als
     die Stellvertretung und die Gremien führt er nicht weiter. -/
 theorem frage_weiterfuehrung :
-    Behindertenanwalt.beendet { Behindertenanwalt.muster with geburt := ⟨1990, 1, 1⟩ } ⟨2029, 10, 2⟩ = .ja ∧
+    Behindertenanwalt.beendet { Behindertenanwalt.muster with geburt := ⟨1990, 1, 1⟩ } ⟨2029, 10, 2⟩ = some .ja ∧
     Behindertenanwalt.stellvertretungImAmt true false = true := by decide +kernel
 
 /-- **Frage:** Ich bin am 1. Juni 1961 geboren und Behindertenanwalt. Endet meine Funktion schon am 31. Mai 2026? **Antwort:**
     Offen. Das BBG sagt nicht, ob das 65. Lebensjahr am Vortag oder am Geburtstag vollendet wird; das Ende liegt am 31. Mai oder
     am 30. Juni 2026. -/
-theorem frage_altersgrenze : Behindertenanwalt.beendet Behindertenanwalt.muster ⟨2026, 6, 30⟩ = .offen := by decide +kernel
+theorem frage_altersgrenze : Behindertenanwalt.beendet Behindertenanwalt.muster ⟨2026, 6, 30⟩ = some .offen := by decide +kernel
 
 /-- **Frage:** Der Vorsitzende des Monitoringausschusses soll abgewählt werden. Vier der sechs abgegebenen Stimmen sind dafür, der
     Ausschuss hat sieben Mitglieder. Reicht das? **Antwort:** Offen. § 13j Abs 4 sagt nicht, ob zwei Drittel der abgegebenen

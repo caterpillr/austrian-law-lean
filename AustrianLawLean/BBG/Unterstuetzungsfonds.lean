@@ -63,6 +63,7 @@ Fassung seit 1. 1. 2023; §§ 25 und 26 gelten seit 1. 7. 1990. Vor dem 1. 1. 20
 
 ## Nicht modelliert
 
+* @nicht-modelliert p22/abs1/satz1-2: Errichtung und Bezeichnung des Fonds.
 * @nicht-modelliert p22/abs3: gemeinnützige Zwecke, Rechtspersönlichkeit und Sitz in Wien.
 * @nicht-modelliert p25/abs1: kein Rechtsanspruch auf Zuwendungen; das Modell gibt deshalb nie einen Anspruch aus, nur „möglich“.
 * @nicht-modelliert p25/abs2/satz2-3: Überprüfung der Verwendung und Ausbedingen der Auskünfte.
