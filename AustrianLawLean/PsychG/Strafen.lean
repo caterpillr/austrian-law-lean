@@ -38,6 +38,16 @@ BGBl. Nr. 360/1990, nicht gelesen). Die Fassung ist seither nicht geändert.
   stellt aber nur die Tätigkeiten des § 22 Abs 2 unter Strafe. Eine Bestrafung wegen § 13 Abs 2 allein kann nur auf
   anderer Grundlage (etwa Abs 1) ergangen sein; das Modell zählt die Vorstrafe, wie sie eingegeben wird.
 
+## Rechtsprechung
+
+Abgefragt am 25. Dezember 2026 im RIS (Justiz zu den §§ 35 und 37, 47 PlG 2013; VwGH, VfGH und Landesverwaltungsgerichte, Suchwort
+‚PlG 2013‘ und ‚PsychologenG 2013‘): zu den hier modellierten Bestimmungen keine Entscheidung, die eine Lesart trägt oder widerlegt.
+
+## Befunde
+
+* **Ein Verweis lässt eine Strafe offen (`militaerbezeichnung_offen`):** § 47 Abs 4 Z 1 verweist auf § 6 Abs 5, die vorbehaltene Bezeichnung
+  steht in Abs 6; das Modell entscheidet die Strafbarkeit nicht.
+
 ## Nicht modelliert
 
 * Die Subsidiarität gegenüber gerichtlich strafbaren Handlungen: Eingabe `gerichtlichStrafbar`.

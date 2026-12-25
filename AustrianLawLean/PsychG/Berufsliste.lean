@@ -51,6 +51,11 @@ hier sind vom Fach unabhängig.
 * LVwG Wien 15. 11. 2021, `ECLI:AT:LVWGWI:2021:VGW.101.060.9672.2021` (kein Höchstgericht): Fehlt eine
   Voraussetzung des § 25 Abs 1, ist die Eintragung mit Bescheid zu versagen, nicht zurückzuweisen.
 
+## Befunde
+
+* **Wörtlich gelesen verlangt die Eintragung die Eintragung (`woertlich_niemand_neu`):** §§ 19 und 28 Abs 1 nennen alle Ziffern der
+  §§ 16 und 25 Abs 1, auch die Eintragung selbst; das Modell liest den Anspruch auf die Z 1 bis 6.
+
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):

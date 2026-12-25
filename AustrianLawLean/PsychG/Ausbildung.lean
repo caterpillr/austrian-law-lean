@@ -41,6 +41,16 @@ Ausbildungen nach neuem Recht.
 * **Beginn vor dem 1. 7. 2014:** Wer die theoretische Ausbildung davor begonnen hat, kann nach altem oder neuem
   Recht fortsetzen (§ 48 Abs 1). Das Modell prüft nur die neuen Zahlen und gibt für diese Fälle `offen`.
 
+## Rechtsprechung
+
+Abgefragt am 25. Dezember 2026 im RIS (Justiz zu den §§ 35 und 37, 47 PlG 2013; VwGH, VfGH und Landesverwaltungsgerichte, Suchwort
+‚PlG 2013‘ und ‚PsychologenG 2013‘): zu den hier modellierten Bestimmungen keine Entscheidung, die eine Lesart trägt oder widerlegt.
+
+## Befunde
+
+* **Die Zahlen gehen auf (`gesamtausmass_stimmt_plg`):** Die Einheiten zu 45 und die Stunden zu 60 Minuten ergeben für beide Fächer genau
+  das Gesamtausmaß des § 8 Abs 1.
+
 ## Nicht modelliert
 
 * § 11 Abs 3 (Anrechnung praktischer Tätigkeit, begrenzt durch § 8 Abs 2) und Abs 5 (Asylberechtigte ohne

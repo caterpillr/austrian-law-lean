@@ -45,6 +45,16 @@ geben die Funktionen dazu `offen`. §§ 35 und 36 gelten in der Fassung ab 25. 5
 * § 37 Abs 3 Z 1 nennt im RIS-Text die ‚Anzeigepflicht gemäß § Abs. 4‘, ohne Paragraphennummer. Gemeint ist nach dem
   Zusammenhang Abs 4 desselben Paragraphen; das Modell liest es so.
 
+## Rechtsprechung
+
+Abgefragt am 25. Dezember 2026 im RIS (Justiz zu den §§ 35 und 37, 47 PlG 2013; VwGH, VfGH und Landesverwaltungsgerichte, Suchwort
+‚PlG 2013‘ und ‚PsychologenG 2013‘): zu den hier modellierten Bestimmungen keine Entscheidung, die eine Lesart trägt oder widerlegt.
+
+## Befunde
+
+* **Gefahr geht dem Willen vor (`gefahr_schlaegt_willen`):** Bei unmittelbarer Gefahr ändert ein entgegenstehender Wille nichts an der
+  Anzeigepflicht.
+
 ## Nicht modelliert
 
 * Die Inhalte der Dokumentation (§ 35 Abs 1 Z 1 bis 11) und der Aufklärung (§ 34), die Hilfspersonen und die
