@@ -53,7 +53,7 @@ theorem frage_vergabeverbot :
 open AustrianLawLean.HeimarbG.Tarif in
 /-- **Frage:** Ich habe mit dem Auftraggeber weniger vereinbart, als der Heimarbeitstarif vorsieht. Gilt das? **Antwort:** Nein. Der Tarif ist Mindestbedingung; eine Sondervereinbarung gilt nur, soweit sie für
     Sie günstiger ist oder etwas betrifft, das der Tarif nicht regelt (§ 35 Abs 2 HeimarbG). -/
-theorem frage_unter_tarif : sondervereinbarungGilt true true .nein = some .nein := by decide
+theorem frage_unter_tarif : sondervereinbarungGilt ⟨2026, 12, 25⟩ true true .nein = some .nein := by decide
 
 open AustrianLawLean.HeimarbG.Tarif in
 /-- **Frage:** Kann der Verein der Auftraggeber einen neuen Heimarbeitstarif beantragen? **Antwort:** Nein. Den Antrag stellt nur eine kollektivvertragsfähige Körperschaft der Arbeitnehmer (§ 34 Abs 1 HeimarbG). -/
@@ -61,7 +61,7 @@ theorem frage_tarifantrag :
     tarifErlass ⟨2026, 12, 25⟩ .kollektivvertragsfaehigArbeitgeber .nichts = some .nichtAntragsberechtigt := by decide
 
 open AustrianLawLean.HeimarbG.Gesamtvertrag in
-/-- **Frage:** Ich bin in keiner Interessenvertretung, mein Auftraggeber schon, und er ist durch einen Heimarbeitsgesamtvertrag gebunden. Gilt der für mich? **Antwort:** Ja, solange für Sie kein anderer
+/-- **Frage:** Ich bin in keiner Interessenvertretung, mein Auftraggeber schon, und er ist durch einen Heimarbeitsgesamtvertrag gebunden. Gilt der für mich? **Antwort:** Ja, soweit Ihre Arbeit in seinen Geltungsbereich fällt und solange für Sie kein anderer
     Heimarbeitsgesamtvertrag abgeschlossen ist (§ 45 Abs 3 HeimarbG). -/
 theorem frage_aussenseiter : inhaltsWirkung ⟨2026, 12, 25⟩ false true true false false = some true := by decide
 

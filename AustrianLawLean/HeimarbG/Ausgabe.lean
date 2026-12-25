@@ -31,7 +31,8 @@ Zitate:
 ## Geltungsbeginn
 
 § 74 Abs 5 (Fassung BGBl. I Nr. 74/2009) lässt §§ 14, 15 und 17 Abs 1 und 3 am 1. August 2009 in Kraft treten, Abs 7 den § 65 in der Fassung
-BGBl. I Nr. 44/2016 am 1. Jänner 2017 (bis dahin stellte das Arbeitsinspektorat den Antrag). Jede Funktion gibt vor diesen Tagen `none`;
+BGBl. I Nr. 44/2016 am 1. Jänner 2017 (bis dahin stellte das Arbeitsinspektorat den Antrag). Die Funktionen mit Stichtag geben vor diesen Tagen `none` (die Funktionen
+zu §§ 14 Abs 2 Satz 2 und 17 Abs 2 Satz 1, 3 und 4 haben ebenfalls einen Stichtag);
 § 17 Abs 2 und 4 wird mit demselben Beginn gerechnet (Lesart: die Fassung `NOR40108515` gilt seit dem 1. 8. 2009).
 
 ## Annahmen und Lesarten
@@ -43,6 +44,8 @@ BGBl. I Nr. 44/2016 am 1. Jänner 2017 (bis dahin stellte das Arbeitsinspektorat
 3. **§ 65:** „mehr als einmal“ wird auf beide Gruppen getrennt gelesen; je einmal bestraft und einmal nur wegen der strengeren Vorschrift nicht
    bestraft, ist `offen`. Ob getilgte Strafen (§ 55 VStG) mitzählen, ist nicht geprüft: die Zahl der Bestrafungen ist Eingabe. „kann … verbieten“
    ist eine Befugnis, keine Pflicht.
+
+4. **Anwendungsbereich (§ 1):** vorausgesetzt wird Heimarbeit außerhalb der land- und forstwirtschaftlichen Produktion.
 
 ## Rechtsprechung
 
@@ -63,8 +66,8 @@ Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechn
 
 ## Nicht modelliert
 
-* Verordnungen nach § 17 Abs 1 Satz 2 (Verbote und besondere Vorschriften) und Bescheide nach Abs 4; die Räume nach § 16 (Wertung ohne eigene
-  Rechtsfolge); § 14 Abs 1 (Vorleistungen) steht mit seiner Strafe in `HeimarbG.Pflichten`.
+* Verordnungen nach § 17 Abs 1 Satz 2 (Verbote und besondere Vorschriften) und Bescheide nach Abs 4; die Räume nach § 16 (eine Wertung;
+  ein Verstoß ist nach § 64 strafbar, `HeimarbG.Pflichten`); § 14 Abs 1 (Vorleistungen) steht mit seiner Strafe in `HeimarbG.Pflichten`.
 * Ob eine Ware Lebens-, Genuss-, Heil- oder kosmetisches Mittel ist: Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
@@ -101,16 +104,16 @@ theorem menge_vorrang_betriebsarbeit :
     mengeZulaessig ⟨2009, 7, 31⟩ ⟨2009, 7, 1⟩ ⟨2009, 7, 31⟩ 1 none 1 = none := by decide +kernel
 
 /-- § 14 Abs 2 Satz 2: Wie viel ist fertigzustellen, wenn das Verhältnis gelöst wird? `durchHeimarbeiter`: nur das Stück in Arbeit; bei Lösung
-    durch den Auftraggeber sagt der Satz nichts (`none`). -/
-def fertigzustellen (durchHeimarbeiter : Bool) (inArbeit _ausgegeben : Nat) : Option Nat :=
-  if durchHeimarbeiter then some inArbeit else none
+    durch den Auftraggeber sagt der Satz nichts (`none`, ebenso vor dem 1. 8. 2009). -/
+def fertigzustellen (stichtag : Datum) (durchHeimarbeiter : Bool) (inArbeit _ausgegeben : Nat) : Option Nat :=
+  if gilt seit2009 stichtag && durchHeimarbeiter then some inArbeit else none
 
 /-- Unabhängig von der ausgegebenen Menge: nur das Stück in Arbeit. -/
-theorem nur_das_stueck_in_arbeit (a b : Nat) : fertigzustellen true 1 a = fertigzustellen true 1 b := by
-  simp [fertigzustellen]
+theorem nur_das_stueck_in_arbeit (s : Datum) (a b : Nat) : fertigzustellen s true 1 a = fertigzustellen s true 1 b := rfl
 
 /-- § 14 Abs 2 Satz 2 am Beispiel: 1 Stück in Arbeit von 40 ausgegebenen; bei Lösung durch den Auftraggeber keine Aussage. -/
-theorem fertigstellen_beispiele : fertigzustellen true 1 40 = some 1 ∧ fertigzustellen false 1 40 = none := by decide
+theorem fertigstellen_nur_bei_selbstloesung :
+    fertigzustellen ⟨2027, 1, 1⟩ true 1 40 = some 1 ∧ fertigzustellen ⟨2027, 1, 1⟩ false 1 40 = none := by decide
 
 /-! ## Lieferfristen (§ 14 Abs 3) -/
 
@@ -183,12 +186,15 @@ theorem umkarton_nicht_verboten :
     verbotNachAbs1 ⟨2027, 1, 1⟩ .kosmetik .verarbeitung = some .verboten ∧
     verbotNachAbs1 ⟨2027, 1, 1⟩ .sonstige .herstellung = some .nichtGeregelt := by decide
 
-/-- § 17 Abs 2 Satz 1: Bei der ersten Vergabe von Heimarbeit mit besonderen Vorschriften muss die Anzeige ausdrücklich darauf hinweisen. -/
-def anzeigeHinweisPflicht (besondereVorschriften erstmalig : Bool) : Bool := besondereVorschriften && erstmalig
+/-- § 17 Abs 2 Satz 1: Bei der ersten Vergabe von Heimarbeit mit besonderen Vorschriften muss die Anzeige ausdrücklich darauf hinweisen. `none`
+    vor dem 1. 8. 2009. -/
+def anzeigeHinweisPflicht (stichtag : Datum) (besondereVorschriften erstmalig : Bool) : Option Bool :=
+  if !gilt seit2009 stichtag then none else some (besondereVorschriften && erstmalig)
 
 /-- Nur bei erstmaliger Vergabe mit besonderen Vorschriften ist der Hinweis verlangt. -/
-theorem hinweis_beispiele :
-    anzeigeHinweisPflicht true true = true ∧ anzeigeHinweisPflicht true false = false ∧ anzeigeHinweisPflicht false true = false := by decide
+theorem hinweis_nur_erstmalig :
+    anzeigeHinweisPflicht ⟨2027, 1, 1⟩ true true = some true ∧ anzeigeHinweisPflicht ⟨2027, 1, 1⟩ true false = some false ∧
+    anzeigeHinweisPflicht ⟨2027, 1, 1⟩ false true = some false := by decide
 
 /-- § 17 Abs 2 Satz 2: Wurde schon vorher vergeben, ist binnen einer Woche nach Inkrafttreten der Vorschriften neu anzuzeigen (Ende nach der
     Regel `r`). `none` vor dem 1. 8. 2009. -/
@@ -201,14 +207,17 @@ theorem neue_anzeige_grenze :
     neueAnzeigeRechtzeitig Regel.zivilrecht (argKalender .offen) ⟨2027, 1, 1⟩ ⟨2027, 1, 8⟩ = some .ja ∧
     neueAnzeigeRechtzeitig Regel.zivilrecht (argKalender .offen) ⟨2027, 1, 1⟩ ⟨2027, 1, 9⟩ = some .nein := by decide +kernel
 
-/-- § 17 Abs 3: Anzeige an das Arbeitsinspektorat bei erstmaliger Vergabe gefährlich erscheinender Heimarbeit ohne besondere Vorschriften. -/
-def anzeigeArbeitsinspektorat (erstmalig ohneBesondereVorschriften : Bool) (gefaehrdend : Wertung) : Wertung :=
-  if erstmalig && ohneBesondereVorschriften then gefaehrdend else .nein
+/-- § 17 Abs 3: Anzeige an das Arbeitsinspektorat bei erstmaliger Vergabe gefährlich erscheinender Heimarbeit ohne besondere Vorschriften. `none`
+    vor dem 1. 8. 2009. -/
+def anzeigeArbeitsinspektorat (stichtag : Datum) (erstmalig ohneBesondereVorschriften : Bool) (gefaehrdend : Wertung) : Option Wertung :=
+  if !gilt seit2009 stichtag then none
+  else some (if erstmalig && ohneBesondereVorschriften then gefaehrdend else .nein)
 
 /-- Ohne Gefährdung keine Anzeige; die Gefährdung ist eine Wertung. -/
-theorem anzeige_ai_beispiele :
-    anzeigeArbeitsinspektorat true true .ja = .ja ∧ anzeigeArbeitsinspektorat true true .offen = .offen ∧
-    anzeigeArbeitsinspektorat false true .ja = .nein ∧ anzeigeArbeitsinspektorat true false .ja = .nein := by decide
+theorem anzeige_ai_wertung :
+    anzeigeArbeitsinspektorat ⟨2027, 1, 1⟩ true true .ja = some .ja ∧ anzeigeArbeitsinspektorat ⟨2027, 1, 1⟩ true true .offen = some .offen ∧
+    anzeigeArbeitsinspektorat ⟨2027, 1, 1⟩ false true .ja = some .nein ∧ anzeigeArbeitsinspektorat ⟨2027, 1, 1⟩ true false .ja = some .nein := by
+  decide
 
 /-- Befugnis des Arbeitsinspektorats oder der Behörde: ist sie eröffnet („kann“)? -/
 inductive Befugnis where
@@ -216,19 +225,21 @@ inductive Befugnis where
   deriving DecidableEq, Repr
 
 /-- § 17 Abs 4: Untersagung oder Bedingungen im Einzelfall, wenn keine Vorschriften nach Abs 1 erlassen sind und Leben, Gesundheit oder
-    Sittlichkeit gefährdet erscheinen. -/
-def untersagungNachAbs4 (vorschriftenErlassen : Bool) (gefaehrdet : Wertung) : Befugnis :=
-  if vorschriftenErlassen then .nicht
-  else match gefaehrdet with | .ja => .eroeffnet | .nein => .nicht | .offen => .offen
+    Sittlichkeit gefährdet erscheinen. `none` vor dem 1. 8. 2009. -/
+def untersagungNachAbs4 (stichtag : Datum) (vorschriftenErlassen : Bool) (gefaehrdet : Wertung) : Option Befugnis :=
+  if !gilt seit2009 stichtag then none
+  else some (if vorschriftenErlassen then .nicht
+    else match gefaehrdet with | .ja => .eroeffnet | .nein => .nicht | .offen => .offen)
 
 /-- Mit erlassenen Vorschriften kommt Abs 4 nie in Betracht. -/
-theorem keine_einzeluntersagung_bei_vorschriften (g : Wertung) : untersagungNachAbs4 true g = .nicht := by
-  simp [untersagungNachAbs4]
+theorem keine_einzeluntersagung_bei_vorschriften (g : Wertung) : untersagungNachAbs4 ⟨2027, 1, 1⟩ true g = some .nicht := by
+  have h : gilt seit2009 ⟨2027, 1, 1⟩ = true := by decide
+  simp [untersagungNachAbs4, h]
 
 /-- § 17 Abs 4 am Beispiel. -/
-theorem untersagung_beispiele :
-    untersagungNachAbs4 false .ja = .eroeffnet ∧ untersagungNachAbs4 false .offen = .offen ∧
-    untersagungNachAbs4 false .nein = .nicht := by decide
+theorem untersagung_einzelfall :
+    untersagungNachAbs4 ⟨2027, 1, 1⟩ false .ja = some .eroeffnet ∧ untersagungNachAbs4 ⟨2027, 1, 1⟩ false .offen = some .offen ∧
+    untersagungNachAbs4 ⟨2027, 1, 1⟩ false .nein = some .nicht := by decide
 
 /-! ## Verbot der Ausgabe (§ 65) -/
 

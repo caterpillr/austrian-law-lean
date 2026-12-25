@@ -23,9 +23,9 @@ Zitate:
 
 ## Geltungsbeginn
 
-§ 74 Abs 5 (Fassung BGBl. I Nr. 74/2009) lässt §§ 29, 34 Abs 1, 3 und 4, 35 Abs 1 und 36 am 1. August 2009 in Kraft treten; § 34 in der
-geltenden Fassung gilt seit 1. 1. 2017 (§ 74 Abs 7, Abs 4). Bis Juli 2009 beschlossen Heimarbeitskommissionen die Tarife. § 74 Abs 6: am
-31. 7. 2009 anhängige Verfahren führt das Bundeseinigungsamt fort. Frühere Fassungen geben `none`.
+§ 74 Abs 5 (Fassung BGBl. I Nr. 74/2009) lässt §§ 29, 34 Abs 1, 3 und 4, 35 Abs 1 und 36 am 1. August 2009 in Kraft treten; Abs 7 ändert
+2017 nur § 34 Abs 4 (Empfänger der Abschriften). § 34 Abs 1 und 2 und § 35 Abs 2 werden ab dem 1. 8. 2009 gerechnet. Bis Juli 2009 beschlossen Heimarbeitskommissionen die Tarife. § 74 Abs 6: am
+31. 7. 2009 anhängige Verfahren führt das Bundeseinigungsamt fort. Die Funktionen mit Stichtag geben vor diesem Tag `none`.
 
 ## Annahmen und Lesarten
 
@@ -33,6 +33,7 @@ geltenden Fassung gilt seit 1. 1. 2017 (§ 74 Abs 7, Abs 4). Bis Juli 2009 besch
    sind; bei teilweiser Regelung ist `offen`, ob für den Rest ein Tarif ergeht.
 2. **Rückwirkung:** Der Text nennt nur die Angleichung an einen Kollektivvertrag. Ein früherer Beginn ohne diese Lage ist nicht geregelt (`offen`),
    nicht verboten.
+4. **Anwendungsbereich (§ 1):** vorausgesetzt wird Heimarbeit außerhalb der land- und forstwirtschaftlichen Produktion.
 3. **§ 35 Abs 2:** Außerhalb des sachlichen und örtlichen Wirkungsbereiches bindet der Tarif nicht; dort sagt das Modell nichts.
 
 ## Rechtsprechung
@@ -49,8 +50,8 @@ Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechn
 
 * **Nur die Arbeitnehmerseite kann einen Tarif beantragen (`kein_antrag_der_arbeitgeber`).**
 * **Ein Gesamtvertrag geht vor (`gesamtvertrag_sperrt_tarif`).**
-* **Günstiger darf immer vereinbart werden (`guenstiger_gilt_immer`):** Anders als beim Gesamtvertrag (§ 43 Abs 4, `HeimarbG.Gesamtvertrag`)
-  kann der Tarif das nicht ausschließen.
+* **Gegenüber dem Tarif ist eine günstigere Abrede gültig (`guenstiger_gilt_immer`):** Anders als der Gesamtvertrag (§ 43 Abs 4,
+  `HeimarbG.Gesamtvertrag`) kann der Tarif das nicht ausschließen; andere Vorschriften (etwa §§ 14 Abs 1, 22a, 58) bleiben davon unberührt.
 
 ## Nicht modelliert
 
@@ -66,7 +67,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.HeimarbG.Tarif
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.HeimarbG.Nachweise (gilt seit2009 seit2017)
+open AustrianLawLean.HeimarbG.Nachweise (gilt seit2009)
 
 /-! ## Aufgaben (§ 29) -/
 
@@ -90,11 +91,13 @@ theorem kataster_getrennt :
     zustaendig .katasterTarife = .bundeseinigungsamt ∧ zustaendig .katasterGesamtvertraege = .bundesminister := by decide
 
 /-- § 29 Abs 1 Z 2: Gutachten über die Auslegung eines Gesamtvertrags auf Ersuchen eines Gerichtes oder einer Verwaltungsbehörde; die Liste
-    steht unter „insbesondere“, andere Ersuchende sind nicht geregelt (`offen`). -/
-def gutachtenAufErsuchen (gerichtOderBehoerde : Bool) : Wertung := if gerichtOderBehoerde then .ja else .offen
+    steht unter „insbesondere“, andere Ersuchende sind nicht geregelt (`offen`). `none` vor dem 1. 8. 2009. -/
+def gutachtenAufErsuchen (stichtag : Datum) (gerichtOderBehoerde : Bool) : Option Wertung :=
+  if !gilt seit2009 stichtag then none else some (if gerichtOderBehoerde then .ja else .offen)
 
 /-- § 29 Abs 1 Z 2: Gericht ja, Privatperson nicht geregelt. -/
-theorem gutachten_beispiele : gutachtenAufErsuchen true = .ja ∧ gutachtenAufErsuchen false = .offen := by decide
+theorem gutachten_nur_auf_ersuchen :
+    gutachtenAufErsuchen ⟨2027, 1, 1⟩ true = some .ja ∧ gutachtenAufErsuchen ⟨2027, 1, 1⟩ false = some .offen := by decide
 
 /-! ## Erlassung eines Tarifs (§ 34) -/
 
@@ -113,9 +116,9 @@ inductive Erlass where
   | zuErlassen | nichtAntragsberechtigt | gesperrtDurchGesamtvertrag | offen
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 1 HeimarbG. `none` vor dem 1. 1. 2017 (Lesart 1 zum Teilfall). -/
+/-- § 34 Abs 1 HeimarbG. `none` vor dem 1. 8. 2009 (Lesart 1 zum Teilfall). -/
 def tarifErlass (stichtag : Datum) (a : Antragsteller) (g : GesamtvertragStand) : Option Erlass :=
-  if !gilt seit2017 stichtag then none
+  if !gilt seit2009 stichtag then none
   else some (
     if a ≠ .kollektivvertragsfaehigArbeitnehmer then .nichtAntragsberechtigt
     else match g with
@@ -124,7 +127,7 @@ def tarifErlass (stichtag : Datum) (a : Antragsteller) (g : GesamtvertragStand) 
       | .vollstaendig => .gesperrtDurchGesamtvertrag)
 
 /-- § 34 Abs 1: Arbeitgeberseite und sonstige Stellen können keinen Tarif beantragen. -/
-theorem kein_antrag_der_arbeitgeber (s : Datum) (h : gilt seit2017 s = true) (g : GesamtvertragStand) :
+theorem kein_antrag_der_arbeitgeber (s : Datum) (h : gilt seit2009 s = true) (g : GesamtvertragStand) :
     tarifErlass s .kollektivvertragsfaehigArbeitgeber g = some .nichtAntragsberechtigt ∧
     tarifErlass s .sonstige g = some .nichtAntragsberechtigt := by
   simp [tarifErlass, h]
@@ -134,7 +137,7 @@ theorem gesamtvertrag_sperrt_tarif :
     tarifErlass ⟨2027, 1, 1⟩ .kollektivvertragsfaehigArbeitnehmer .vollstaendig = some .gesperrtDurchGesamtvertrag ∧
     tarifErlass ⟨2027, 1, 1⟩ .kollektivvertragsfaehigArbeitnehmer .nichts = some .zuErlassen ∧
     tarifErlass ⟨2027, 1, 1⟩ .kollektivvertragsfaehigArbeitnehmer .teilweise = some .offen ∧
-    tarifErlass ⟨2016, 12, 31⟩ .kollektivvertragsfaehigArbeitnehmer .nichts = none := by decide
+    tarifErlass ⟨2009, 7, 31⟩ .kollektivvertragsfaehigArbeitnehmer .nichts = none := by decide
 
 /-- § 34 Abs 2 Satz 1: Inhalt, Geltungsumfang, Beginn der Wirksamkeit und Geltungsdauer sind festzusetzen. -/
 inductive Festsetzung where
@@ -146,22 +149,22 @@ def fehlendeFestsetzungen (vorhanden : List Festsetzung) : List Festsetzung :=
   [.inhalt, .geltungsumfang, .beginn, .dauer].filter fun f => !vorhanden.contains f
 
 /-- Ohne Geltungsdauer ist der Beschluss unvollständig. -/
-theorem festsetzung_beispiele :
+theorem festsetzung_dauer_fehlt :
     fehlendeFestsetzungen [.inhalt, .geltungsumfang, .beginn] = [.dauer] ∧
     fehlendeFestsetzungen [.inhalt, .geltungsumfang, .beginn, .dauer] = [] := by decide
 
 /-- § 34 Abs 2 Satz 2: Darf der Beginn der Wirksamkeit vor dem Tag nach der Kundmachung liegen? `ja`, wenn der Tarif eine Angleichung an einen
     Kollektivvertrag beschließt und der Beginn dessen Inkrafttreten ist; liegt der Beginn nicht vor dem Folgetag, ist er ohnehin möglich;
-    sonst nicht geregelt (Lesart 2). `none` vor dem 1. 1. 2017. -/
+    sonst nicht geregelt (Lesart 2). `none` vor dem 1. 8. 2009. -/
 def beginnZulaessig (stichtag : Datum) (angleichung : Bool) (kvInkraft beginn kundmachung : Datum) : Option Wertung :=
-  if !gilt seit2017 stichtag then none
+  if !gilt seit2009 stichtag then none
   else some (
     if Datum.le (Datum.folgetag kundmachung) beginn then .ja
     else if angleichung && beginn == kvInkraft then .ja
     else .offen)
 
 /-- Rückwirkung auf den Tag des Kollektivvertrags geht, ein anderer früherer Tag ist nicht geregelt. -/
-theorem rueckwirkung_beispiele :
+theorem rueckwirkung_nur_angleichung :
     beginnZulaessig ⟨2027, 1, 1⟩ true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     beginnZulaessig ⟨2027, 1, 1⟩ true ⟨2027, 1, 1⟩ ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
     beginnZulaessig ⟨2027, 1, 1⟩ false ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
@@ -181,19 +184,20 @@ theorem kundmachung_und_folgetag :
     wirksamAb ⟨2009, 7, 31⟩ none = none := by decide +kernel
 
 /-- § 35 Abs 2 HeimarbG: Gilt eine Sondervereinbarung neben dem Tarif? `geregelt`: der Anspruch ist im Tarif geregelt; `guenstiger`: sie ist
-    für den, der Heimarbeit übernimmt, günstiger. Außerhalb des Wirkungsbereiches `none` (Lesart 3). -/
-def sondervereinbarungGilt (imWirkungsbereich geregelt : Bool) (guenstiger : Wertung) : Option Wertung :=
-  if !imWirkungsbereich then none else some (if geregelt then guenstiger else .ja)
+    für den, der Heimarbeit übernimmt, günstiger. `none` außerhalb des Wirkungsbereiches (Lesart 3) und vor dem 1. 8. 2009. -/
+def sondervereinbarungGilt (stichtag : Datum) (imWirkungsbereich geregelt : Bool) (guenstiger : Wertung) : Option Wertung :=
+  if !gilt seit2009 stichtag || !imWirkungsbereich then none else some (if geregelt then guenstiger else .ja)
 
-/-- § 35 Abs 2: Eine günstigere Vereinbarung ist immer gültig; eine ungünstigere über einen geregelten Anspruch nie. -/
+/-- § 35 Abs 2: Eine günstigere Vereinbarung ist gegenüber dem Tarif gültig; eine ungünstigere über einen geregelten Anspruch nie. -/
 theorem guenstiger_gilt_immer (g : Bool) :
-    sondervereinbarungGilt true g .ja = some .ja ∧ sondervereinbarungGilt true true .nein = some .nein := by
-  cases g <;> simp [sondervereinbarungGilt]
+    sondervereinbarungGilt ⟨2027, 1, 1⟩ true g .ja = some .ja ∧ sondervereinbarungGilt ⟨2027, 1, 1⟩ true true .nein = some .nein := by
+  have h : gilt seit2009 ⟨2027, 1, 1⟩ = true := by decide
+  cases g <;> simp [sondervereinbarungGilt, h]
 
 /-- § 35 Abs 2 am Beispiel: nicht geregelter Anspruch gilt auch, wenn er nicht günstiger ist; außerhalb des Bereichs keine Aussage. -/
-theorem sondervereinbarung_beispiele :
-    sondervereinbarungGilt true false .nein = some .ja ∧ sondervereinbarungGilt true true .offen = some .offen ∧
-    sondervereinbarungGilt false true .nein = none := by decide
+theorem sondervereinbarung_tarif_bereich :
+    sondervereinbarungGilt ⟨2027, 1, 1⟩ true false .nein = some .ja ∧ sondervereinbarungGilt ⟨2027, 1, 1⟩ true true .offen = some .offen ∧
+    sondervereinbarungGilt ⟨2027, 1, 1⟩ false true .nein = none := by decide
 
 /-! ## Unabdingbarkeit (§ 58) -/
 
@@ -213,7 +217,7 @@ def beschraenkungWirksam (q : Quelle) (gesetzErlaubt : Bool) : Bool :=
 theorem einzelvertrag_nie (b : Bool) : beschraenkungWirksam .einzelvertrag b = false := by cases b <;> rfl
 
 /-- § 58: Gesamtvertrag und Tarif nur, wo das Gesetz es erlaubt. -/
-theorem beschraenkung_beispiele :
+theorem beschraenkung_nur_mit_erlaubnis :
     beschraenkungWirksam .gesamtvertrag false = false ∧ beschraenkungWirksam .gesamtvertrag true = true ∧
     beschraenkungWirksam .tarif true = true ∧ beschraenkungWirksam .tarif false = false := by decide
 

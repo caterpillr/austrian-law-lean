@@ -26,9 +26,11 @@ Zitate:
 
 § 74 (`NOR40260827`) Abs 5 (Fassung BGBl. I Nr. 74/2009) lässt §§ 5, 8, 9 Abs 1 und 10 Abs 1 und 6 am 1. August 2009 in Kraft treten, Abs 7 die Änderungen
 der §§ 5 und 10 durch BGBl. I Nr. 44/2016 am 1. Jänner 2017, Abs 10 den § 8 in der Fassung BGBl. I Nr. 11/2024 am Tag nach der Kundmachung
-(RIS: 28. 3. 2024) „und gilt für ab diesem Zeitpunkt abgeschlossene Beschäftigungsverhältnisse“. Jede Funktion hat einen Stichtag und gibt vor
-dem Beginn der modellierten Fassung `none`; die früheren Fassungen (§ 9 erlaubte bis Juli 2009 auch den vier- oder fünfwöchigen
-Beitragszeitraum, § 8 verlangte Aushänge) sind nicht modelliert.
+(RIS: 28. 3. 2024) „und gilt für ab diesem Zeitpunkt abgeschlossene Beschäftigungsverhältnisse“. Die Funktionen mit Stichtag geben vor
+dem Beginn der modellierten Fassung `none`; §§ 5 Abs 2 und 3, 10 Abs 1 bis 6 und 8 gelten im Wortlaut seit 1. 8. 2009 (2017 änderten sich
+nur die Empfänger der Vorlagen), § 5 Abs 5 in der modellierten Fassung seit 1. 1. 2017. Die früheren Fassungen (§ 9 erlaubte bis Juli 2009
+auch den vier- oder fünfwöchigen Beitragszeitraum; § 8 verlangte bis März 2024 Aushänge oder nur eine schriftliche Aufzeichnung ohne
+Dienstzettelangaben) sind nicht modelliert.
 
 ## Annahmen und Lesarten
 
@@ -41,6 +43,8 @@ Beitragszeitraum, § 8 verlangte Aushänge) sind nicht modelliert.
    Jahre danach sicher die Pflicht, danach ist es offen.
 4. **Schriftlicher Vertrag (Abs 1b):** er befreit nur, wenn er alle Angaben enthält; die Aufzeichnung der Lieferungsbedingungen nach Abs 1
    Satz 1 nennt Abs 1b nicht, sie bleibt.
+
+5. **Anwendungsbereich (§ 1):** vorausgesetzt wird Heimarbeit außerhalb der land- und forstwirtschaftlichen Produktion.
 
 ## Rechtsprechung
 
@@ -59,9 +63,10 @@ Heimarbeitskommissionen oder Gleichstellungen; keiner berührt eine hier gerechn
 
 ## Nicht modelliert
 
-* Die Stempel- und Gebührenbefreiungen (§ 5 Abs 6, § 8 Abs 1 Satz 3), die elektronische Übermittlung als Wahlrecht, die Durchschrift der
-  Abmeldung nach § 9 Abs 2 (nur die Pflicht in `abmeldungPflicht`), der Ausdruck bei automationsunterstützter Verrechnung (§ 10 Abs 7), die
-  Vorrichtung zum Abheften, die Vorlage auf Verlangen an Interessenvertretungen.
+* § 8 Abs 1 Satz 1 (Aufzeichnung der Lieferungsbedingungen), § 8 Abs 3 (Inhalt des Entgeltverzeichnisses), die Durchschrift der Abmeldung nach
+  § 9 Abs 2, die Stempel- und Gebührenbefreiungen (§ 5 Abs 6, § 8 Abs 1 Satz 3), die elektronische Übermittlung als Wahlrecht.
+* § 10 Abs 1 und 6: zweifache Ausfertigung, fortlaufende Nummern, eigener Nachweis je Heimarbeiter, Zweitausfertigung, Vorrichtung zum Abheften
+  und Vorlage auf Verlangen.
 * Ob eine Angabe auf dem Dienstzettel inhaltlich richtig ist.
 
 Keine Rechtsauskunft. Siehe README.
@@ -98,16 +103,16 @@ def meldeangaben : List Meldeangabe :=
   [.auftraggeberName, .betriebsart, .anschriftTelefon, .fachorganisation,
    .heimarbeiterName, .heimarbeiterAnschrift, .beschaeftigungsart, .beginn]
 
-/-- Welche Angaben fehlen in der Meldung? `none` vor dem 1. 1. 2017. -/
+/-- Welche Angaben fehlen in der Meldung? `none` vor dem 1. 8. 2009. -/
 def fehlendeMeldeangaben (stichtag : Datum) (vorhanden : List Meldeangabe) : Option (List Meldeangabe) :=
-  if gilt seit2017 stichtag then some (meldeangaben.filter fun a => !vorhanden.contains a) else none
+  if gilt seit2009 stichtag then some (meldeangaben.filter fun a => !vorhanden.contains a) else none
 
-/-- Ohne Anschrift des Heimarbeiters ist die Meldung unvollständig, mit allen Angaben vollständig; vor 2017 sagt das Modell nichts. -/
-theorem meldung_vollstaendig_beispiele :
+/-- Ohne Anschrift des Heimarbeiters ist die Meldung unvollständig, mit allen Angaben vollständig; vor August 2009 sagt das Modell nichts. -/
+theorem meldung_vollstaendig_grenze :
     fehlendeMeldeangaben ⟨2026, 12, 25⟩ meldeangaben = some [] ∧
     fehlendeMeldeangaben ⟨2026, 12, 25⟩ [.auftraggeberName, .betriebsart, .anschriftTelefon, .fachorganisation,
       .heimarbeiterName, .beschaeftigungsart, .beginn] = some [.heimarbeiterAnschrift] ∧
-    fehlendeMeldeangaben ⟨2016, 12, 31⟩ meldeangaben = none := by decide
+    fehlendeMeldeangaben ⟨2009, 7, 31⟩ meldeangaben = none := by decide
 
 /-! ## Jahresliste (§ 5 Abs 5) -/
 
@@ -185,38 +190,46 @@ theorem altverhaeltnis_nur_auf_verlangen :
     dienstzettel ⟨2024, 3, 27⟩ true false false = none ∧
     dienstzettel ⟨2024, 3, 28⟩ true false false = some .unverzueglich := by decide
 
-/-- § 8 Abs 1c: das Ende der zwei Monate ab dem Verlangen (§ 902 Abs 2 ABGB), verschoben nach der Regel `r` (Lesart). -/
-def dienstzettelFristRechtzeitig (r : Regel) (k : Fristkalender) (verlangen aushaendigung : Datum) : Wertung :=
-  (r.ende k (Datum.toTag (Datum.plusMonate verlangen 2))).rechtzeitig (Datum.toTag aushaendigung)
+/-- § 8 Abs 1c: Ist die Aushändigung innerhalb von zwei Monaten ab dem Verlangen (§ 902 Abs 2 ABGB, Ende nach der Regel `r`, Lesart) rechtzeitig?
+    `none` für ein Verlangen vor dem 28. 3. 2024. -/
+def dienstzettelFristRechtzeitig (r : Regel) (k : Fristkalender) (verlangen aushaendigung : Datum) : Option Wertung :=
+  if !gilt seit2024 verlangen then none
+  else some ((r.ende k (Datum.toTag (Datum.plusMonate verlangen 2))).rechtzeitig (Datum.toTag aushaendigung))
 
 /-- Verlangen am 31. 12. 2026: zwei Monate enden am 28. Februar 2027 (Klemmregel), ein Sonntag; mit Art 5 EuFrÜb genügt der 1. März. -/
-theorem dienstzettel_frist_beispiele :
-    dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧
-    dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = .nein ∧
-    dienstzettelFristRechtzeitig Regel.zivilrecht (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
+theorem dienstzettel_frist_grenze :
+    dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = some .ja ∧
+    dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = some .nein ∧
+    dienstzettelFristRechtzeitig Regel.zivilrecht (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2024, 3, 27⟩ ⟨2024, 4, 1⟩ = none := by decide +kernel
 
 /-- § 8 Abs 1a: die Änderung ist unverzüglich, spätestens am Tag ihres Wirksamwerdens schriftlich mitzuteilen. `durchGesetz`: keine Pflicht.
     Ob eine frühere Mitteilung „unverzüglich“ war, sagt das Modell nicht: Vor oder am Wirksamkeitstag ist sie nicht verspätet (`offen`),
-    danach `nein`. -/
-def aenderungRechtzeitig (stichtag wirksam mitteilung : Datum) (durchGesetz : Bool) : Option Wertung :=
-  if !gilt seit2024 stichtag then none
+    danach `nein`. `neu`: Verhältnis ab dem 28. 3. 2024 abgeschlossen; für ältere gilt Abs 1a nicht (§ 74 Abs 10, `none`). -/
+def aenderungRechtzeitig (stichtag wirksam mitteilung : Datum) (neu durchGesetz : Bool) : Option Wertung :=
+  if !gilt seit2024 stichtag || !neu then none
   else some (if durchGesetz then .ja else if Datum.lt wirksam mitteilung then .nein else .offen)
 
-/-- Am Wirksamkeitstag noch nicht verspätet, einen Tag später schon; eine Gesetzesänderung braucht keine Mitteilung. -/
-theorem aenderung_grenze :
-    aenderungRechtzeitig ⟨2026, 12, 25⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false = some .offen ∧
-    aenderungRechtzeitig ⟨2026, 12, 25⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ false = some .nein ∧
-    aenderungRechtzeitig ⟨2026, 12, 25⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ true = some .ja ∧
-    aenderungRechtzeitig ⟨2024, 3, 27⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ false = none := by decide
+/-- Am Wirksamkeitstag noch nicht verspätet, einen Tag später schon; eine Gesetzesänderung braucht keine Mitteilung; für Altverhältnisse sagt
+    das Modell nichts. -/
+theorem dienstzettel_aenderung_grenze :
+    aenderungRechtzeitig ⟨2026, 12, 25⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true false = some .offen ∧
+    aenderungRechtzeitig ⟨2026, 12, 25⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ true false = some .nein ∧
+    aenderungRechtzeitig ⟨2026, 12, 25⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ true true = some .ja ∧
+    aenderungRechtzeitig ⟨2026, 12, 25⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ false false = none ∧
+    aenderungRechtzeitig ⟨2024, 3, 27⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ true false = none := by decide
 
-/-- § 8 Abs 2: Welche Unterlagen sind dem Heimarbeiter abzudrucken und zu übergeben? Nur, wenn Heimarbeit regelmäßig in seine Wohnung oder
-    Arbeitsstätte gebracht wird, und zwar bei der ersten Vergabe und jederzeit auf Verlangen; im Betrieb ist sonst aufzulegen. -/
-def abdruckZuUebergeben (regelmaessigGebracht ersteVergabe verlangt : Bool) : Bool :=
-  regelmaessigGebracht && (ersteVergabe || verlangt)
+/-- § 8 Abs 2: Ist dem Heimarbeiter ein Abdruck zu übergeben? Wird die Arbeit regelmäßig in seine Wohnung oder Arbeitsstätte gebracht, bei der ersten
+    Vergabe und jederzeit auf Verlangen; ohne regelmäßige Zustellung ordnet Satz 2 nichts an (`offen`; Satz 1 verlangt das Auflegen im Betrieb).
+    `none` vor dem 28. 3. 2024. -/
+def abdruckZuUebergeben (stichtag : Datum) (regelmaessigGebracht ersteVergabe verlangt : Bool) : Option Wertung :=
+  if !gilt seit2024 stichtag then none
+  else some (if regelmaessigGebracht then Wertung.ofBool (ersteVergabe || verlangt) else .offen)
 
-/-- Wer die Arbeit selbst abholt, hat keinen Anspruch auf den Abdruck (nur auf die Einsicht im Betrieb). -/
-theorem abdruck_nur_bei_zustellung (e v : Bool) : abdruckZuUebergeben false e v = false := by
-  simp [abdruckZuUebergeben]
+/-- § 8 Abs 2 am Beispiel. -/
+theorem abdruck_grenze :
+    abdruckZuUebergeben ⟨2027, 1, 1⟩ true true false = some .ja ∧ abdruckZuUebergeben ⟨2027, 1, 1⟩ true false true = some .ja ∧
+    abdruckZuUebergeben ⟨2027, 1, 1⟩ true false false = some .nein ∧ abdruckZuUebergeben ⟨2027, 1, 1⟩ false true true = some .offen := by decide
 
 /-! ## Abrechnung und Fälligkeit (§ 9) -/
 
@@ -242,12 +255,6 @@ theorem faellig_mit_ende :
     entgeltFaellig ⟨2026, 12, 25⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ = some .ja ∧
     entgeltFaellig ⟨2026, 12, 25⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 14⟩ = some .offen := by decide
 
-/-- § 9 Abs 2: Meldet der Auftraggeber den Heimarbeiter ab, ist ihm unverzüglich eine Durchschrift zu übermitteln. -/
-def abmeldungPflicht (abgemeldet : Bool) : Bool := abgemeldet
-
-/-- Ohne Abmeldung keine Durchschrift, mit Abmeldung schon. -/
-theorem abmeldung_beispiele : abmeldungPflicht false = false ∧ abmeldungPflicht true = true := by decide
-
 /-! ## Ausgabe-, Übernahme- und Abrechnungsnachweise (§ 10) -/
 
 /-- § 10 Abs 2 bis 4: die Angaben je Nachweis. -/
@@ -266,8 +273,9 @@ inductive Nachweis where
 /-- § 10 Abs 2 bis 4 mit Abs 8: die verlangten Angaben. `neuesMuster`: Herstellung neuer Muster, die als Einzelstücke erst auszuarbeiten
     sind (Abs 2 Z 3 entfällt). Der Liefertermin (Z 4) nur, wenn er vereinbart ist. Die Posten des Abrechnungsnachweises nach Z 4 bis 10
     (Krankheit, Feiertag, Urlaub, Sonderzahlungen, Vergütungen, Familienbeihilfe, Vorschuss) nur, soweit sie anfallen (`anfallend`). -/
-def verlangt (n : Nachweis) (neuesMuster terminVereinbart : Bool) (anfallend : List Eintrag) : List Eintrag :=
-  match n with
+def verlangt (stichtag : Datum) (n : Nachweis) (neuesMuster terminVereinbart : Bool) (anfallend : List Eintrag) :
+    Option (List Eintrag) :=
+  if !gilt seit2009 stichtag then none else some <| match n with
   | .ausgabe => [.ausgabeDatum, .ausgabeArtikelMenge] ++ (if neuesMuster then [] else [.ausgabeEntgeltProEinheit]) ++
       (if terminVereinbart then [.liefertermin] else [])
   | .uebernahme => [.uebernahmeDatum, .uebernahmeArtikelMenge]
@@ -277,43 +285,50 @@ def verlangt (n : Nachweis) (neuesMuster terminVereinbart : Bool) (anfallend : L
 
 /-- § 10 Abs 8: Bei neuen Mustern fehlt das Entgelt je Einheit nicht. -/
 theorem neues_muster_ohne_einheitsentgelt (t : Bool) (a : List Eintrag) :
-    Eintrag.ausgabeEntgeltProEinheit ∉ verlangt .ausgabe true t a ∧
-    Eintrag.ausgabeEntgeltProEinheit ∈ verlangt .ausgabe false t a := by
-  cases t <;> simp [verlangt]
+    (∀ l, verlangt ⟨2027, 1, 1⟩ .ausgabe true t a = some l → Eintrag.ausgabeEntgeltProEinheit ∉ l) ∧
+    (∀ l, verlangt ⟨2027, 1, 1⟩ .ausgabe false t a = some l → Eintrag.ausgabeEntgeltProEinheit ∈ l) := by
+  have h : gilt seit2009 ⟨2027, 1, 1⟩ = true := by decide
+  cases t <;> simp [verlangt, h]
 
 /-- Ein vereinbarter Liefertermin gehört auf den Ausgabenachweis, ein nicht vereinbarter nicht; das Feiertagsentgelt steht im
     Abrechnungsnachweis nur, wenn es anfällt. -/
-theorem verlangt_beispiele :
-    Eintrag.liefertermin ∈ verlangt .ausgabe false true [] ∧ Eintrag.liefertermin ∉ verlangt .ausgabe false false [] ∧
-    Eintrag.feiertagsentgelt ∈ verlangt .abrechnung false false [.feiertagsentgelt] ∧
-    Eintrag.feiertagsentgelt ∉ verlangt .abrechnung false false [] ∧
-    verlangt .uebernahme false false [] = [.uebernahmeDatum, .uebernahmeArtikelMenge] := by decide
+theorem verlangt_eintraege :
+    (verlangt ⟨2027, 1, 1⟩ .ausgabe false true []).map (·.contains .liefertermin) = some true ∧
+    (verlangt ⟨2027, 1, 1⟩ .ausgabe false false []).map (·.contains .liefertermin) = some false ∧
+    (verlangt ⟨2027, 1, 1⟩ .abrechnung false false [.feiertagsentgelt]).map (·.contains .feiertagsentgelt) = some true ∧
+    (verlangt ⟨2027, 1, 1⟩ .abrechnung false false []).map (·.contains .feiertagsentgelt) = some false ∧
+    verlangt ⟨2027, 1, 1⟩ .uebernahme false false [] = some [.uebernahmeDatum, .uebernahmeArtikelMenge] ∧
+    verlangt ⟨2009, 7, 31⟩ .uebernahme false false [] = none := by decide
 
-/-- § 10 Abs 5: Die Bestätigung des Heimarbeiters ersetzt bei Überweisung der vom Auftraggeber eingetragene Hinweis auf die Überweisung. -/
-def empfangBestaetigt (ueberweisung unterschrift hinweisUeberweisung : Bool) : Bool :=
-  if ueberweisung then hinweisUeberweisung || unterschrift else unterschrift
+/-- § 10 Abs 5: Ist der Empfang auf dem Abrechnungsnachweis richtig bestätigt? Bei Überweisung „ist die Unterschrift … durch den … Hinweis auf die
+    Überweisung zu ersetzen“, bei Barzahlung zählt die Unterschrift. `none` vor dem 1. 8. 2009. -/
+def empfangBestaetigt (stichtag : Datum) (ueberweisung unterschrift hinweisUeberweisung : Bool) : Option Bool :=
+  if !gilt seit2009 stichtag then none else some (if ueberweisung then hinweisUeberweisung else unterschrift)
 
-/-- Bei Barzahlung zählt nur die Unterschrift, bei Überweisung genügt der Hinweis. -/
-theorem empfang_beispiele :
-    empfangBestaetigt false false true = false ∧ empfangBestaetigt true false true = true ∧
-    empfangBestaetigt false true false = true := by decide
+/-- Bei Barzahlung zählt nur die Unterschrift, bei Überweisung nur der Hinweis. -/
+theorem empfang_hinweis_ersetzt_unterschrift :
+    empfangBestaetigt ⟨2027, 1, 1⟩ false false true = some false ∧ empfangBestaetigt ⟨2027, 1, 1⟩ true false true = some true ∧
+    empfangBestaetigt ⟨2027, 1, 1⟩ true true false = some false ∧ empfangBestaetigt ⟨2027, 1, 1⟩ false true false = some true := by decide
 
-/-- § 10 Abs 6: Ist die Erstausfertigung am Tag `tag` noch aufzubewahren (Lesart 3)? `none` vor 2017. -/
+/-- § 10 Abs 6: Ist die Erstausfertigung am Tag `tag` noch aufzubewahren (Lesart 3)? `none` vor dem 1. 8. 2009. -/
 def nochAufzubewahren (stichtag ausstellung tag : Datum) : Option Wertung :=
-  if !gilt seit2017 stichtag then none
+  if !gilt seit2009 stichtag then none
   else some (if Datum.le tag (Datum.plusJahre ausstellung 3) then .ja else .offen)
 
 /-- Ausgestellt am 29. 2. 2028: drei Jahre enden am 28. 2. 2031 (Klemmregel); bis dahin sicher aufzubewahren, danach offen. -/
 theorem aufbewahrung_drei_jahre :
     nochAufzubewahren ⟨2028, 3, 1⟩ ⟨2028, 2, 29⟩ ⟨2031, 2, 28⟩ = some .ja ∧
     nochAufzubewahren ⟨2028, 3, 1⟩ ⟨2028, 2, 29⟩ ⟨2031, 3, 1⟩ = some .offen ∧
-    nochAufzubewahren ⟨2016, 12, 31⟩ ⟨2016, 1, 1⟩ ⟨2017, 1, 1⟩ = none := by decide
+    nochAufzubewahren ⟨2009, 7, 31⟩ ⟨2009, 1, 1⟩ ⟨2010, 1, 1⟩ = none := by decide
 
 /-- § 10 Abs 7: Die Nachweise dürfen im Verfahren der automationsunterstützten Lohnverrechnung erstellt werden; ein schriftlicher Ausdruck
-    muss die Nachvollziehbarkeit gewährleisten. -/
-def edvZulaessig (automatisiert ausdruckGewaehrleistet : Bool) : Bool := !automatisiert || ausdruckGewaehrleistet
+    muss die Nachvollziehbarkeit gewährleisten. `none` vor dem 1. 8. 2009. -/
+def edvZulaessig (stichtag : Datum) (automatisiert ausdruckGewaehrleistet : Bool) : Option Bool :=
+  if !gilt seit2009 stichtag then none else some (!automatisiert || ausdruckGewaehrleistet)
 
 /-- Ohne Ausdruck ist die automatisierte Erstellung nicht genügend, ohne Automatik kommt es darauf nicht an. -/
-theorem edv_beispiele : edvZulaessig true false = false ∧ edvZulaessig true true = true ∧ edvZulaessig false false = true := by decide
+theorem edv_ausdruck :
+    edvZulaessig ⟨2027, 1, 1⟩ true false = some false ∧ edvZulaessig ⟨2027, 1, 1⟩ true true = some true ∧
+    edvZulaessig ⟨2027, 1, 1⟩ false false = some true := by decide
 
 end AustrianLawLean.HeimarbG.Nachweise
