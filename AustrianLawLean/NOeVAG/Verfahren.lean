@@ -187,7 +187,7 @@ theorem abs5_grenze :
 
 /-- Tatsachen zu einer Person. -/
 structure Vorstrafen where
-  /-- Höchste noch nicht getilgte Freiheitsstrafe in Monaten (0, wenn keine). -/
+  /-- Höchste noch nicht getilgte Freiheitsstrafe in Monaten (0, wenn keine); angebrochene Monate aufgerundet. -/
   freiheitsstrafeMonate : Nat
   /-- Höchste noch nicht getilgte Geldstrafe in Tagsätzen (0, wenn keine). -/
   geldstrafeTagsaetze : Nat

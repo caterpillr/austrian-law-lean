@@ -55,7 +55,7 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
   (`bescheid9_fruehere_grenze`).
 * **Fiktion nur bei mobilen Veranstaltungen (§ 10):** Für Großveranstaltungen nach § 9 gibt es keine (Wortlaut des § 11 Abs 1).
 * **Die Lärmwerte sind Schwellen nach oben:** genau 65 dB genügt nicht (`laerm_grenzen`).
-* **Genau 1 000 Personen: Gemeinde**, 1 001 Bezirkshauptmannschaft (`zustaendigkeit_grenze`).
+* **Genau 1 000 Personen: Gemeinde**, 1 001 Bezirksverwaltungsbehörde (`zustaendigkeit_grenze`).
 
 ## Annahmen und Lesarten
 
