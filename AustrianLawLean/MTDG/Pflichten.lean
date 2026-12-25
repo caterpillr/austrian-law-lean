@@ -38,10 +38,11 @@ Entscheidung ist eingearbeitet.
 
 ## Nicht modelliert
 
-* §§ 27 bis 30, § 32, § 33, § 35, § 36 (Berechtigung, Berufsausübung, allgemeine Pflichten, Auskunft, Verschwiegenheit).
+* § 32, § 33 (allgemeine Pflichten). §§ 27 bis 30, 35 und 36 stehen in `MTDG/Ausuebung.lean`.
 * § 31 Abs 2 bis 5 (Benachrichtigungen; Wiedererteilung, wenn keine Bedenken mehr bestehen).
 * § 34 Abs 1, 2 und 4 (Inhalt, Einsicht, Vernichtung durch Rechtsnachfolger) und Abs 3 Satz 3 (Weiterführung durch Nachfolger).
-* § 39 (Werbung, Provision), § 40 Abs 3 bis 5 (Meldung des Versicherers, Direktanspruch), § 41 bis § 56.
+* § 40 Abs 3 bis 5 (Meldung des Versicherers, Direktanspruch), § 41 bis § 43, § 48, § 51, § 54 bis § 56. § 39 steht in
+  `MTDG/Ausuebung.lean`, §§ 44 bis 53 teils in `MTDG/Anerkennung.lean` und `MTDG/Dienstleistung.lean`.
 
 * @nicht-modelliert 20012653/p31/abs2: Benachrichtigung der Gesundheit Österreich GmbH.
 * @nicht-modelliert 20012653/p31/abs3: Wiedererteilung, wenn keine Bedenken mehr bestehen: Prognose ohne Frist.

@@ -334,8 +334,8 @@ theorem wirkt_gericht (k : Grundlagen.Fristende.Fristkalender) (l : ZPO.Fristber
         (fun a => ZPO.Bevollmaechtigte34.tagesfristEnde k a (7 * (dauer .aufkuendigungEinwendungen).zahl)) z :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- Kauf: 14 Tage beim Online- und Kreditvertrag, eine Woche nach § 3a KSchG; Gewährleistung zwei Jahre (Ware, bewegliche Sache) und drei
-    (unbewegliche Sache), dann drei Monate Verjährung. -/
+/-- Kauf: 14 Tage beim Online- und Kreditvertrag, eine Woche nach § 3a KSchG; Gewährleistung zwei Jahre (Ware, Reparatur beweglicher Sachen,
+    Kauf von Privat) und drei (Haus oder Wohnung, auch Arbeiten daran), dann drei Monate Verjährung. -/
 theorem wirkt_kauf (u : Datum) (k : Grundlagen.Fristende.Fristkalender) :
     FAGG.Ruecktrittsfrist.rechnerisch u .rechtzeitig = (u.toTag + (dauer .onlineKauf).zahl, u.toTag + (dauer .onlineKauf).zahl) ∧
     KSchG.RuecktrittFristende.wochenfrist k u =

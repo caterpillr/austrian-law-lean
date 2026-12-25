@@ -101,9 +101,10 @@ Die zwei Regeln gehen am 24. Dezember (nur § 33 Abs 2 AVG rückt) und am Karfre
 
 * Die Prüfung, ob die Bauführung „unzulässig“ ist, über `WKlG.Bebauung` hinaus; der Inhalt der Unterlagen (§ 8 Abs 2,
   2a, 3) außer der Zustimmung des Grundeigentümers; das elektronische Verfahren.
-* § 4 Abs 3 Satz 2 (Verlängerung des Beschlusses) und § 7 Abs 3 Satz 4 (Widerruf der Stellplatzbewilligung),
-  § 8 Abs 7 (Zustellung bei Unzustellbarkeit), § 8 Abs 8 Satz 4 und 5 (nachträgliche Bewilligung: Frist ab Kenntnis der
-  Nachbarn), § 8 Abs 10 Satz 2 (Rechtslage im Zeitpunkt der Vorlage), § 70a Abs 11 BO für Wien, §§ 9, 10.
+* Verlängerung des Beschlusses (§ 4 Abs 3 Satz 2), Dauer und Widerruf der Stellplatzbewilligung, Zustellung bei
+  Unzustellbarkeit (§ 8 Abs 7) und Beginn der Nachbarfrist bei nachträglicher Bewilligung (§ 8 Abs 8 Satz 4 und 5) stehen in
+  `AustrianLawLean.WKlG.Fristen`; § 8 Abs 10 Satz 2 ist die Bedingung am Tag der Vorlage, § 70a Abs 11 BO für Wien, §§ 9, 10
+  sind nicht modelliert.
 * Rechtskraft und Rechtsmittel (§ 21 Abs 2); der Ausgang nimmt eine rechtskräftige Untersagung oder Versagung als Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
@@ -206,7 +207,7 @@ def untersagungRechtzeitigW (vorlage zustellung : Datum) : Option Grundlagen.Wer
 
 /-- § 8 Abs 8 Satz 1: Die Einwendung ist rechtzeitig, wenn sie ab der Einreichung und bis drei Monate nach dem Baubeginn (auf den nächsten Werktag gerückt) erhoben wird.
     `einreichung`: Tag der Einreichung des Bauvorhabens (er kann vor der vollständigen Vorlage nach Abs 6 liegen; in den Beispielen fallen beide zusammen). `none`: nicht
-    modelliert (Einreichung vor dem 14. 12. 2023, Baubeginn oder Einwendung vor 2000). -/
+    modelliert (Einreichung vor dem 14. 12. 2023, Baubeginn oder Einwendung vor 2000). `einwendung` ist der Tag des Einlangens, bei Postaufgabe der Tag der Aufgabe (§ 33 Abs 3 AVG). -/
 def einwendungRechtzeitigW (einreichung baubeginn einwendung : Datum) : Option Grundlagen.Wertung.Wertung :=
   if modelliert einreichung einwendung && decide (2000 ≤ baubeginn.jahr) then
     some (if le einreichung einwendung then

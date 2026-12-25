@@ -16,7 +16,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean",
-        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean"
+        "AustrianLawLean/LandesAbg/JagdFischereiAllaussagen.lean",
+        "AustrianLawLean/SbgFischG/Eignung.lean"
       ],
       "land": "Salzburg"
     },
@@ -45,6 +46,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/SbgFischG/Eignung.lean",
         "AustrianLawLean/SbgFischG/Fischkarte.lean"
       ]
     },
@@ -59,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/SbgFischG/Eignung.lean",
         "AustrianLawLean/SbgFischG/Fischkarte.lean"
       ]
     },
@@ -88,9 +91,94 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/SbgFischG/Eignung.lean",
         "AustrianLawLean/SbgFischG/Fischkarte.lean"
       ],
       "notiz": "nur im Wortlaut des § 16 Abs 3 lit d zitiert"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40023723",
+      "hash": "sha256:1807d7bcf434b7e8552c792ba869a1e4a4e81dec97d8477eae4d5468de01ecd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40004137",
+      "hash": "sha256:7185c358d12629b9ea32664bca741e160378c9792a4ed223c2318ec496581852",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40004138",
+      "hash": "sha256:b3fa0da644f6ad978def9c5d8650f583f9a46648748b06faa6607332212ed3b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40004139",
+      "hash": "sha256:d4b33cef80b6dc582ef2ab43f0a83f7e7ae26f05385e3d70e2d7d8d21461efb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LSB40023740",
+      "hash": "sha256:5bf292b69da670a7e247b6357237c8d24edfa6d421c6036d67631e9752a8b331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LSB40004174",
+      "hash": "sha256:2e7af5c9db2417a9a76f02c4382f51159a2de52376b1ff5c0da2c9a35fabadcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Eignung.lean"
+      ]
     }
   ]
 }

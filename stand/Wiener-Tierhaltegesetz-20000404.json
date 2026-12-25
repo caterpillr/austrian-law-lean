@@ -33,7 +33,8 @@
       "land": "Wien",
       "dateien": [
         "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
-        "AustrianLawLean/WrTHG/Leinenpflicht.lean"
+        "AustrianLawLean/WrTHG/Leinenpflicht.lean",
+        "AustrianLawLean/WrTHG/Sachkunde.lean"
       ]
     },
     {
