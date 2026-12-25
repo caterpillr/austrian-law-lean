@@ -150,9 +150,9 @@ open AustrianLawLean.AVG.Fristen AustrianLawLean.EisbBFG.Schlichtung in
     Regelfall schlichtet die apf binnen 90 Tagen (§ 6 Abs 1 PFAG, § 14 Abs 1 AStG; bei 90 Tagen auch mit
     `hochkomplex := .offen` gewahrt, bei 91 Tagen mit angenommener Nicht-Hochkomplexität `.nein`
     überschritten) und darf eine Beschwerde wegen Zeitablaufs erst ablehnen, wenn bei Einbringung der
-    Zeitpunkt der Befassung des Unternehmers mehr als ein Jahr zurückliegt (§ 6 Abs 2 PFAG; am 15. März 2026
-    bei verneinter Mutwilligkeit/Betriebsbeeinträchtigung `.nein` kein Ablehnungsgrund, ab 16. März 2026 auch
-    bei `.offen` ablehnbar; `EisbBFG.Schlichtung.hemmung_rettet_anspruch_grenze`,
+    Zeitpunkt der Befassung des Unternehmers mehr als ein Jahr zurückliegt (§ 6 Abs 2 PFAG; bei Befassung am 15. März 2025 und
+    verneinter Mutwilligkeit/Betriebsbeeinträchtigung `.nein` am 15. März 2026 kein Ablehnungsgrund; der 15. März 2026 ist ein Sonntag, darum ist eine Einbringung
+    am Montag, 16. März, offen, und erst ab 17. März auch bei `.offen` ablehnbar; `EisbBFG.Schlichtung.hemmung_rettet_anspruch_grenze`,
     `EisbBFG.Schlichtung.pfag_90_tage_frist_grenze`,
     `EisbBFG.Schlichtung.pfag_ein_jahr_ablehnung_grenze`). -/
 theorem frage_pfag_verjaehrungshemmung_und_90_tage :
@@ -161,7 +161,8 @@ theorem frage_pfag_verjaehrungshemmung_und_90_tage :
     apfBehandlungFristgerecht 90 .offen = .ja ∧
     apfBehandlungFristgerecht 91 .nein = .nein ∧
     apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 15) .nein = .keiner ∧
-    apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 16) .offen = .befassungUeberEinJahr := by
+    apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 16) .offen = .jahresfristOffen ∧
+    apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 17) .offen = .befassungUeberEinJahr := by
   decide
 
 end AustrianLawLean.Fragen.Fahrgastrechte
