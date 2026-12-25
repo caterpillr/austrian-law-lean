@@ -96,3 +96,10 @@ und Code.
 | 13 | Docstring gekürzt auf den bewiesenen Fall ohne Zugang. |
 | 14 | entscheidungGewahrt und entscheidungInnerhalb geben für Tage vor 2000 none; Beispiel. |
 | 15 | COVID-Fenster der Ausschreibungsfrist in allen fünf Modulen mindestens 15 Tage. |
+
+## Schlussprüfung
+
+Beim Vergleich mit § 29 K-VergRG 2018 (`LKT40012411`) und § 27 S.VKG 2018 (`LSB40021367`) fiel ein weiterer Fehler auf:
+`widerrufUnwirksam` sagte für einen rechtswidrigen Widerruf im Oberschwellenbereich immer „nein“. In Konzessionsvergabeverfahren nennen
+beide Bestimmungen keine Beschränkung auf den Unterschwellenbereich. Behoben: Eingabe `konzession`; für die fehlende Mitteilung (Z 3), die
+der Text bei Konzessionen nicht eigens nennt, ist das Ergebnis `offen`. Satz: `vergaberecht_widerruf_konzession`.

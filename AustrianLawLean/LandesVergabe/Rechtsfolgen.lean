@@ -62,6 +62,9 @@ Wie in `LandesVergabe.Verfuegung`: `none` für Vergabeverfahren, die vor dem Ink
   rückstellbar, ist das Ergebnis `offen`.
 * **Salzburg, Abs 6 und § 27:** Der Wortlaut verlangt kein Überwiegen. Ohne feststehendes Überwiegen ist das Ergebnis `offen`, nicht
   `nein`.
+* **Widerruf in Konzessionsvergabeverfahren (K § 29, S § 27):** Dort genügt die Feststellung nach § 6 Abs 4 Z 1, eine Beschränkung auf
+  den Unterschwellenbereich nennt der Text dafür nicht. Die Feststellung nach Z 3 (Widerruf ohne Mitteilung) nennt er für Konzessionen
+  nicht eigens; ob sie auch dort genügt, ist `offen`.
 * **Abs 7, Zeitschranke:** Ob sich die 30-Tage-Frist nur an Bieter mit Mitteilung bzw. Nicht-Bieter mit Bekanntgabe richtet, folgt aus
   dem Einschub; fehlt die Mitteilung oder Bekanntgabe, gilt die Sechsmonatsfrist. „Ab dem auf die Zuschlagserteilung folgenden Tag“
   lässt den ersten und den zweiten Tag als Anfang zu: Das Ende ist eine Spanne.
@@ -329,18 +332,28 @@ inductive Widerrufsfall where
   | ohneMitteilung
   deriving DecidableEq, Repr
 
-/-- K § 29, S § 27, Bgld § 16a, Stmk § 22 Abs 10: Ist der Widerruf für unwirksam zu erklären? Bei einer rechtswidrigen Erklärung nur im
-Unterschwellenbereich; immer nur auf Antrag. Vorarlberg hat andere
-Voraussetzungen (`widerrufUnwirksamVorarlberg`, dort `none`). -/
-def widerrufUnwirksam (l : Land) (eingeleitet : Datum) (oberschwelle : Bool) (art : Widerrufsfall) (beantragt : Bool)
+/-- Ob § 29 K-VergRG 2018 bzw. § 27 S.VKG 2018 die eigene Regel für Konzessionsvergabeverfahren anwendet. Die Bestimmungen im Burgenland
+und in der Steiermark nennen keine. -/
+def eigeneKonzessionsregel (l : Land) (konzession : Bool) : Bool := konzession && (l == .kaernten || l == .salzburg)
+
+/-- K § 29, S § 27, Bgld § 16a, Stmk § 22 Abs 10: Ist der Widerruf für unwirksam zu erklären? Immer nur auf Antrag. Bei einer
+rechtswidrigen Erklärung nur im Unterschwellenbereich, in Konzessionsvergabeverfahren in Kärnten und Salzburg auch darüber; dort ist bei
+fehlender Mitteilung offen, ob die Bestimmung greift (Lesart im Kopf). Vorarlberg hat andere Voraussetzungen
+(`widerrufUnwirksamVorarlberg`, dort `none`). -/
+def widerrufUnwirksam (l : Land) (eingeleitet : Datum) (oberschwelle konzession : Bool) (art : Widerrufsfall) (beantragt : Bool)
     (interesseBieterUeberwiegt : Wertung) : Option Wertung :=
   if l = .vorarlberg then none else
   abInkraft l.inkraft eingeleitet
-    (if !beantragt || (art == .widerrufRechtswidrig && oberschwelle) then .nein
-     else match l, interesseBieterUeberwiegt with
+    (let erfasst : Wertung :=
+       match art with
+       | .widerrufRechtswidrig => Wertung.ofBool (!oberschwelle || eigeneKonzessionsregel l konzession)
+       | .ohneMitteilung => if eigeneKonzessionsregel l konzession then .offen else .ja
+     let abwaegung : Wertung :=
+       match l, interesseBieterUeberwiegt with
        | .salzburg, .ja => .ja
        | .salzburg, _ => .offen
-       | _, w => w)
+       | _, w => w
+     if !beantragt then .nein else erfasst.und abwaegung)
 
 /-- Vbg § 18 (mit § 4 Abs 4, § 17 Abs 3): Der Widerruf ist für unwirksam zu erklären, wenn er ohne vorherige Mitteilung oder
 Bekanntmachung der Widerrufsentscheidung (`ohneMitteilung`) und ohne rechtlich anerkannten Grund erfolgt ist und das Interesse des
@@ -474,15 +487,30 @@ theorem vergaberecht_zeitschranke :
     unwirksamkeitNochBeantragbar ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some .nein := by
   decide +kernel
 
-/-- Widerruf: nur auf Antrag; im Oberschwellenbereich nur bei fehlender Mitteilung. In Salzburg ohne feststehendes Überwiegen offen. -/
+/-- Widerruf (keine Konzession): nur auf Antrag; im Oberschwellenbereich nur bei fehlender Mitteilung. In Salzburg ohne
+feststehendes Überwiegen offen. -/
 theorem vergaberecht_widerruf :
-    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true .widerrufRechtswidrig true .ja = some .nein ∧
-    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ false .widerrufRechtswidrig true .ja = some .ja ∧
-    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true .ohneMitteilung true .ja = some .ja ∧
-    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true .ohneMitteilung false .ja = some .nein ∧
-    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true .ohneMitteilung true .nein = some .nein ∧
-    widerrufUnwirksam .salzburg ⟨2026, 1, 5⟩ true .ohneMitteilung true .nein = some .offen ∧
-    widerrufUnwirksam .vorarlberg ⟨2026, 1, 5⟩ true .ohneMitteilung true .ja = none := by
+    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true false .widerrufRechtswidrig true .ja = some .nein ∧
+    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ false false .widerrufRechtswidrig true .ja = some .ja ∧
+    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true false .ohneMitteilung true .ja = some .ja ∧
+    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true false .ohneMitteilung false .ja = some .nein ∧
+    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true false .ohneMitteilung true .nein = some .nein ∧
+    widerrufUnwirksam .salzburg ⟨2026, 1, 5⟩ true false .ohneMitteilung true .nein = some .offen ∧
+    widerrufUnwirksam .vorarlberg ⟨2026, 1, 5⟩ true false .ohneMitteilung true .ja = none := by
+  decide +kernel
+
+/-- Konzessionsvergabe im Oberschwellenbereich, rechtswidriger Widerruf, beantragt, Interesse der Bieter überwiegt: In Kärnten und Salzburg
+ist der Widerruf für unwirksam zu erklären, im Burgenland und in der Steiermark nicht. Fehlt nur die Mitteilung, ist es in Kärnten und
+Salzburg offen, bei nicht überwiegendem Interesse in Kärnten ist die Antwort nein. -/
+theorem vergaberecht_widerruf_konzession :
+    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true true .widerrufRechtswidrig true .ja = some .ja ∧
+    widerrufUnwirksam .salzburg ⟨2026, 1, 5⟩ true true .widerrufRechtswidrig true .ja = some .ja ∧
+    widerrufUnwirksam .burgenland ⟨2026, 1, 5⟩ true true .widerrufRechtswidrig true .ja = some .nein ∧
+    widerrufUnwirksam .steiermark ⟨2026, 1, 5⟩ true true .widerrufRechtswidrig true .ja = some .nein ∧
+    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true true .ohneMitteilung true .ja = some .offen ∧
+    widerrufUnwirksam .salzburg ⟨2026, 1, 5⟩ true true .ohneMitteilung true .ja = some .offen ∧
+    widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ true true .ohneMitteilung true .nein = some .nein ∧
+    widerrufUnwirksam .steiermark ⟨2026, 1, 5⟩ true true .ohneMitteilung true .ja = some .ja := by
   decide +kernel
 
 /-- Vorarlberg: Unwirksamerklärung nur auf Antrag, ohne Mitteilung, ohne anerkannten Grund und bei überwiegendem Interesse des

@@ -151,7 +151,7 @@ erklären, wenn ich das beantrage und das Interesse der Bieter an der Fortführu
 **Antwort:** Ja. § 29 verlangt den Antrag und das Überwiegen; im Unterschwellenbereich genügt die Feststellung, dass der Widerruf
 rechtswidrig war. -/
 theorem frage_ktn_widerruf_ja :
-    AustrianLawLean.LandesVergabe.Rechtsfolgen.widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ false .widerrufRechtswidrig true .ja =
+    AustrianLawLean.LandesVergabe.Rechtsfolgen.widerrufUnwirksam .kaernten ⟨2026, 1, 5⟩ false false .widerrufRechtswidrig true .ja =
       some .ja := by
   decide +kernel
 
