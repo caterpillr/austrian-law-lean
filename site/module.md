@@ -3413,6 +3413,10 @@
 | [`TirStrG/Enteignung.lean`](AustrianLawLean/TirStrG/Enteignung.lean) | §§ 73, 74 Tiroler Straßengesetz (Rückübereignung binnen zwei und höchstens zehn Jahren, Pauschalvergütung 1,5 Prozent) | `zehn_jahre_kappen`, `pauschale_grenzen` |
 | [`TirStrG/Strafen.lean`](AustrianLawLean/TirStrG/Strafen.lean) | § 76 Tiroler Straßengesetz (Ableitung auf die Straße, Maut, Kennzeichnungen; bis 720 Euro; Haftung des Zulassungsbesitzers) | `haftung_nur_maut`, `hoechststrafe_einheitlich` |
 | [`TirVAG/Anmeldung.lean`](AustrianLawLean/TirVAG/Anmeldung.lean) | §§ 4, 6, 32 Tiroler Veranstaltungsgesetz 2003 | `schwelle_1000`, `anmeldefrist_vier_wochen`, `anmeldefrist_sechs_wochen` |
+| [`TirVAG/Betriebsanlage.lean`](AustrianLawLean/TirVAG/Betriebsanlage.lean) | §§ 11 bis 15 Tiroler Veranstaltungsgesetz 2003 | `gleichartiger_austausch_nie_wesentlich`, `zwei_jahre_grenzen`, `ohne_nachpruefung_nie_wieder` |
+| [`TirVAG/Filmalter.lean`](AustrianLawLean/TirVAG/Filmalter.lean) | §§ 19, 21, 26a Tiroler Veranstaltungsgesetz 2003 | `alt_genug_immer`, `ueber_14_keine_begleitung`, `begleitung_drei_jahre` |
+| [`TirVAG/Untersagung.lean`](AustrianLawLean/TirVAG/Untersagung.lean) | §§ 7, 9 Tiroler Veranstaltungsgesetz 2003 | `nie_nach_beginn`, `beurteilbar_nie_grund_lit_a`, `staendige_zwei_jahre` |
+| [`TirVAG/Veranstalter.lean`](AustrianLawLean/TirVAG/Veranstalter.lean) | §§ 5, 6a, 16, 18 Tiroler Veranstaltungsgesetz 2003 | `dreimal_nie_verlaesslich`, `konzept_grenze`, `ordnerdienst_ueber_3000` |
 | [`TirWFG/Beihilfe.lean`](AustrianLawLean/TirWFG/Beihilfe.lean) | §§ 11, 17 Abs 4 TWFG 1991 | `anspruchsvoraussetzungen`, `ueber_viertel_immer_belastet`, `einstellungsGrund` |
 | [`TirWFG/Eigentum.lean`](AustrianLawLean/TirWFG/Eigentum.lean) | §§ 9 Abs 4, 25, 26, 33, 45 Abs 9 und 10 TWFG 1991 | `loeschungsAnspruch`, `nachlassHoechstens`, `beguenstigt_sperrt_fuenf_jahre` |
 | [`TirWFG/Foerderungswerber.lean`](AustrianLawLean/TirWFG/Foerderungswerber.lean) | §§ 6, 7, 17, 17a, 18 TWFG 1991 | `ergebnis`, `eigenmittel_pflicht`, `baurecht_grenze` |
@@ -3780,6 +3784,7 @@
 | [`VbgStrG/Bauabstand.lean`](AustrianLawLean/VbgStrG/Bauabstand.lean) | §§ 43, 44 Abs 2, 45 Abs 1 Vbg. StraßenG | `vbg_jenseits_zone`, `vbg_zone_grenze`, `vbg_zustimmung_steht_fest` |
 | [`VbgStrG/Enteignung.lean`](AustrianLawLean/VbgStrG/Enteignung.lean) | §§ 46 bis 49, 52 Vorarlberger Straßengesetz (Entschädigungsfristen, Bausperre, Enteignungsfrist, Kostenpauschale, Rückübereignung) | `frist_stets_vor_zehn_jahren`, `pauschal_hoechstens` |
 | [`VbgVAG/Bewilligung.lean`](AustrianLawLean/VbgVAG/Bewilligung.lean) | §§ 5, 9, 14 Vorarlberger Veranstaltungsgesetz | `ersetzt_nur_mit_allem`, `anzeige_vier_wochen`, `spiel_verboten_beispiele` |
+| [`VbgVAG/Pflichten.lean`](AustrianLawLean/VbgVAG/Pflichten.lean) | §§ 2, 3, 7, 10, 14 Vorarlberger Veranstaltungsgesetz | `ohne_gefahr_und_mangel_keine_massnahme`, `widerruf_jeder_grund`, `untersagung_nur_befugnis` |
 | [`VbgVergNG/Nachpruefung.lean`](AustrianLawLean/VbgVergNG/Nachpruefung.lean) | § 7 Abs 1 lit a, b und Abs 2, § 21 Abs 2 Vergabenachprüfungsgesetz: Fristen nach Mitteilungsart, Ausschreibung ohne Schwelle, Entscheidungsfrist | `vbg_veroeffentlichung_zwei_lesarten`, `vbg_ausschreibung_untergrenze` |
 | [`VbgWBFG/Foerderungswerber.lean`](AustrianLawLean/VbgWBFG/Foerderungswerber.lean) | §§ 3, 4, 10, 15, 16 Wohnbauförderungsgesetz Vorarlberg, VwGH Ra 2017/01/0013 | `mietwohnung_ohne_einkommensgrenze`, `erneuerung_20_jahre`, `wohnbeihilfe_fallend` |
 | [`VbgWBFG/Rueckforderung.lean`](AustrianLawLean/VbgWBFG/Rueckforderung.lean) | §§ 6, 7, 7a, 12, 13, 13a, 17 Vbg. Wohnbauförderungsgesetz | `kreditklausel`, `wohnbeihilfeklausel`, `lit_f_nicht_bei_mietwohnungen` |
