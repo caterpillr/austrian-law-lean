@@ -49,10 +49,9 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
 
 ## Nicht modelliert
 
-* Die Tatbestände selbst (Wortlaut der Ziffern) stehen nur als Namen im Modell; geprüft wird der Rahmen.
-* § 2 Abs 2 WLSG (Verfall von durch Bettelei erworbenem Geld und geldwerten Sachen).
-* § 1 Abs 2 bis 6 (Sicherstellung von Lärmgeräten, Verfall, Verwertung) und § 3 Abs 1 bis 3 (Anweisung,
-  Wegweisung) sind keine Strafbestimmungen oder nicht hier modelliert.
+* Die Tatbestände, Anweisung und Wegweisung stehen in `WLSG.Tatbestaende`; Verfall und die Frist des § 1 Abs 5 in
+  `Landespolizeistrafrecht.Tatbestaende`. Hier wird nur der Rahmen geprüft.
+* § 1 Abs 2 bis 4 und 6 (Sicherstellung von Lärmgeräten, Ausfolgung) und die Verwertung.
 * Die zuständige Behörde und die Strafbemessung innerhalb des Rahmens (§ 19 VStG).
 
 Keine Rechtsauskunft. Siehe README.
@@ -96,7 +95,9 @@ def strafrahmen : Tatbestand → Strafrahmen
 /-- § 2 Abs 3: Ausnahme. `ausgenommen` ist die Tatsache, dass die Tat gerichtlich strafbar ist oder nach § 8 des
 Sammlungsgesetzes zu bestrafen ist (`WrSG.Sammlung`): feststehend, vom Aufrufer eingetragen (Rechtsfrage; eine Wertung mit „offen“
 wäre ein eigener Schritt, hier nicht modelliert). Pflichtfeld, keine Voreinstellung. `none` heißt: keine
-Verwaltungsübertretung. -/
+Verwaltungsübertretung.
+
+@key 20000160/p2/abs3 -/
 def betteleiVerwaltungsrechtlich (ausgenommen : Bool) : Option Strafrahmen :=
   if ausgenommen then none else some (strafrahmen .bettelei)
 
