@@ -2069,6 +2069,7 @@ import AustrianLawLean.Fragen.Wertpapiere
 import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
+import AustrianLawLean.Fragen.WettenBewilligung
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WildschadenWest
 import AustrianLawLean.Fragen.Windkraftabgabe
@@ -4718,8 +4719,12 @@ import AustrianLawLean.WrVG.Geltung
 import AustrianLawLean.WrVG.Spielapparate
 import AustrianLawLean.WrVG.Verfahren
 import AustrianLawLean.WrVG.Zuverlaessigkeit
+import AustrianLawLean.WrWettG.Betrieb
 import AustrianLawLean.WrWettG.Bewilligung
+import AustrianLawLean.WrWettG.Erloeschen
 import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.WrWettG.Uebergang
+import AustrianLawLean.WrWettG.Voraussetzungen
 import AustrianLawLean.WrWWPG.Anwendungsbereich
 import AustrianLawLean.WrWWPG.Anzeige
 import AustrianLawLean.WTBG.Berufsberechtigung
