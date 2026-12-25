@@ -513,7 +513,7 @@ theorem frage_inkassobuero_klage :
   decide
 
 open GewO.Altanlagen376 in
-/-- **Frage:** Ihre Werkstatt stand am 1. August 1974 schon, brauchte damals keine Genehmigung, und erst die neue Gewerbeordnung würde eine verlangen: Brauchen Sie nachträglich eine?
+/-- **Frage:** Ihre Werkstatt stand schon am 1. August 1974 und brauchte damals keine Genehmigung als Betriebsanlage. Brauchen Sie nachträglich eine, weil erst die neue Gewerbeordnung sie verlangt?
     **Antwort:** Nein. Die Behörde darf Ihnen trotzdem nachträglich Auflagen erteilen. Spätere Änderungen können eine Genehmigung brauchen. -/
 theorem frage_alte_werkstatt_genehmigung :
     altErrichteteAnlage ⟨2026, 12, 25⟩ true false true = some .ohneGenehmigungMit79und81 ∧
@@ -522,7 +522,7 @@ theorem frage_alte_werkstatt_genehmigung :
   decide
 
 open GewO.Neuregelungen376 in
-/-- **Frage:** Haben Sie eine Meisterprüfung in einem Gewerbe, das seither kein Handwerk mehr ist: Dürfen Sie „Meister“ vor Ihren Namen setzen?
+/-- **Frage:** Sie haben die Meisterprüfung in einem Gewerbe, das inzwischen kein Handwerk mehr ist. Dürfen Sie „Meister“ vor Ihren Namen setzen?
     **Antwort:** Ja. Das Gesetz nennt diesen Fall ausdrücklich. Sie dürfen den Titel vor dem Namen führen und in amtliche Urkunden eintragen lassen. -/
 theorem frage_meistertitel_alte_pruefung :
     meisterRechte ⟨2026, 12, 25⟩ false true = some .ja ∧
@@ -531,8 +531,8 @@ theorem frage_meistertitel_alte_pruefung :
 
 open GewO.Altberechtigungen376 in
 /-- **Frage:** Dürfen Sie die Ausübung Ihrer Gewerbeberechtigung heute an einen neuen Pächter übertragen?
-    **Antwort:** Nein. Seit 1. August 2002 darf kein Pächter neu bestellt werden. Eine damals schon laufende Pacht läuft weiter. Gemeint ist nicht das Verpachten des Lokals: Wer dort selbst ein Gewerbe ausübt, braucht eine eigene
-    Anmeldung. -/
+    **Antwort:** Nein. Seit 1. August 2002 darf kein Pächter neu bestellt werden. Eine damals schon laufende Pacht läuft weiter. Ihr Lokal dürfen Sie verpachten.
+    Wer dort ein Gewerbe ausübt, muss es aber selbst anmelden. -/
 theorem frage_neuer_paechter :
     neuerPaechter ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ = some .verletzt ∧
     bestehendePacht ⟨2026, 12, 25⟩ true = some .bisherigeVorschriftenWeiter ∧
