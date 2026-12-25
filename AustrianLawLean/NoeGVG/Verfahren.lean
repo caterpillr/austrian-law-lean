@@ -38,7 +38,8 @@ Ablauf des Tages der Kundmachung der Novelle LGBl. Nr. 38/2019 abgeschlossen wur
 Funktionen für vertragsgebundene Fristen geben für Verträge vor dem 7. Mai 2019 (dem Tag, ab dem das RIS die Fassung führt)
 `none`. § 10 wurde mit 10. November 2026 geändert (Abs 4 über das Formular entfiel, LGBl. Nr. 52/2026); die Frist der drei
 Monate ist gleich. § 24 gilt in der Fassung LGBl. Nr. 104/2025 erst seit 1. Jänner 2026 (§ 40 Abs 6); davor war er
-entfallen.
+entfallen. § 39 Abs 3 knüpft an den Vertragsabschluss: Die Funktionen für Übermittlung, Aufforderung oder Einlangen prüfen
+nur deren Datum und setzen einen Vertrag ab dem 7. Mai 2019 voraus.
 
 ## Lesarten
 
@@ -46,11 +47,15 @@ entfallen.
   EuFrÜb, sonst `offen`).
 * Behördenfristen (§§ 11, 24, 30 bis 32): ob ein Ende am freien Tag verschoben wird, ist offen.
 * § 24 gilt nur, wenn mit dem Erwerb ein beruflicher Zweck verfolgt wird.
+* `stellungnahmeNachAnmeldefrist` rechnet die 35 Tage am Stück: Endet die Anmeldefrist erst an einem späteren Werktag
+  (Feiertag am 21. Tag), beginnen die zwei Wochen entsprechend später; das ist nicht erfasst.
 
 ## Nicht modelliert
 
 * §§ 8, 9, 12 bis 17, 20, 21, 23, 26, 28, 29, 33 bis 37 (Gericht, Ortsvertretung, Behörden, Anhörungen, Grundbuch,
   Rückabwicklung im Einzelnen, Feilbietung, Feststellungsklage, Auflagen, Abgaben).
+* § 11 Abs 7 Z 1; § 28 Abs 2 (eigene Verweigerungsregel bei der Rückabwicklung); § 33 (für Entscheidungen nach § 31 Abs 2
+  gelten § 6 Abs 2 Z 1 und 4 nicht).
 * § 38 Abs 5 (Nutzungsverbot), Verschulden.
 * Rechtsprechung: VwGH-Rechtssätze zu §§ 11 und 38 abgefragt (erste Trefferseite); LVwG und OGH nicht.
 
@@ -168,8 +173,10 @@ structure Ausnahme18 where
   eheJahre : Option Nat
   /-- Z 2: Verwandte in gerader Linie oder Geschwister ohne Adoption. -/
   verwandt : Bool
-  /-- Z 2: Verwandtschaft durch Adoption, Dauer in vollendeten Jahren; `none`, wenn keine. -/
-  adoptionJahre : Option Nat
+  /-- Z 2: Verwandtschaft durch Adoption: Tag der Adoption; `none`, wenn keine. -/
+  adoptionSeit : Option Datum
+  /-- Der Tag, an dem die Dauer der Adoption beurteilt wird. -/
+  stichtag : Datum
   /-- Z 3: Aufteilung zwischen früheren Ehegatten oder Partnern. -/
   aufteilung : Bool
   /-- Z 3: seit der Rechtskraft der Scheidung oder Auflösung höchstens zwei Jahre („innerhalb von zwei Jahren“). -/
@@ -182,15 +189,16 @@ def genehmigungsfrei18 (a : Ausnahme18) : Bool :=
   a.gemeinsamMitOesterreicher
     || (match a.eheJahre with | some j => decide (10 ≤ j) | none => false)
     || a.verwandt
-    || (match a.adoptionJahre with | some j => decide (10 < j) | none => false)
+    || (match a.adoptionSeit with | some d => Datum.lt (Datum.plusJahre d 10) a.stichtag | none => false)
     || (a.aufteilung && a.binnenZweiJahren)
     || a.liegenschaftsteilung
 
 /-- Nach zehnjähriger Ehe frei, nach neun nicht; eine Adoption muss „seit mehr als zehn Jahren“ bestehen. -/
-example : genehmigungsfrei18 ⟨false, some 10, false, none, false, false, false⟩ = true
-    ∧ genehmigungsfrei18 ⟨false, some 9, false, none, false, false, false⟩ = false
-    ∧ genehmigungsfrei18 ⟨false, none, false, some 10, false, false, false⟩ = false
-    ∧ genehmigungsfrei18 ⟨false, none, false, some 11, false, false, false⟩ = true := by decide
+example : genehmigungsfrei18 ⟨false, some 10, false, none, ⟨2026, 6, 1⟩, false, false, false⟩ = true
+    ∧ genehmigungsfrei18 ⟨false, some 9, false, none, ⟨2026, 6, 1⟩, false, false, false⟩ = false
+    ∧ genehmigungsfrei18 ⟨false, none, false, some ⟨2016, 6, 1⟩, ⟨2026, 6, 1⟩, false, false, false⟩ = false
+    ∧ genehmigungsfrei18 ⟨false, none, false, some ⟨2016, 6, 1⟩, ⟨2026, 6, 2⟩, false, false, false⟩ = true := by
+  decide +kernel
 
 /-- § 19 Z 1 bis 3: Voraussetzungen der Genehmigung. -/
 structure Auslaender where
@@ -259,16 +267,21 @@ def bescheidInDerFrist (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen novelle2019 then none
   else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 4) tag)
 
-/-- § 31 Abs 2 und 3: Entscheidet die Behörde nicht binnen zehn Wochen (70 Tage) nach dem Einlangen, gilt die Zulassung
-    als erteilt. -/
-def zulassungGiltAlsErteilt (einlangen tag : Datum) : Option Wertung :=
-  if Datum.lt einlangen novelle2019 then none
+/-- § 31 Abs 2 und 3: Entscheidet die Behörde nicht binnen zehn Wochen (70 Tage) „nach dem Einlangen eines
+    vollständigen Antrages“, gilt die Zulassung als erteilt. Ohne vollständigen Antrag läuft die Frist nicht (`nein`);
+    zum verspäteten Antrag (nicht binnen vier Wochen) sagt das Modell nichts (`none`). -/
+def zulassungGiltAlsErteilt (einlangen tag : Datum) (fristgerecht vollstaendig : Bool) : Option Wertung :=
+  if Datum.lt einlangen novelle2019 || !fristgerecht then none
+  else if !vollstaendig then some .nein
   else some (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage einlangen 70) tag))
+
+example : zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 11⟩ true false = some .nein
+    ∧ zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 11⟩ false true = none := by decide +kernel
 
 /-- Am 71. Tag gilt die Zulassung als erteilt, am 70. nicht. -/
 theorem schweigen_laesst_zu :
-    zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 11⟩ = some .ja
-    ∧ zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 10⟩ = some .nein := by decide +kernel
+    zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 11⟩ true true = some .ja
+    ∧ zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 10⟩ true true = some .nein := by decide +kernel
 
 /-- § 31 Abs 4: mindestens sechs Monate zwischen Bekanntmachung und Versteigerung. -/
 def terminAbstandGenuegt (bekanntmachung termin : Datum) : Bool :=

@@ -27,8 +27,11 @@ Zitate:
 § 36 Abs 1 und 3: Das Gesetz gilt seit 1. Dezember 1994 nicht für Rechtstitel, die früher entstanden sind. Die hier
 modellierten Regeln folgen der Fassung seit der Novelle LGBl. Nr. 85/2002 (Artikel II Abs 1: „Dieses Landesgesetz tritt
 am 1. Jänner 2003 in Kraft.“); Funktionen mit Datum geben für frühere Ereignisse `none`. Die Fristen und Beträge der
-§§ 10, 12, 21 und 35 stimmen in den gelesenen Fassungen von 2010 und heute überein; frühere Änderungen der §§ 15, 17
-und 20 sind nicht gelesen. § 35 führt das RIS in der geltenden Fassung seit 2014.
+§§ 10, 12, 20 und 21 stimmen in den gelesenen Fassungen von 2004 bzw. 2010 und heute in den gerechneten Zahlen und
+Fristen überein. §§ 15 und 35 wurden mit 30. Mai 2006 geändert (LGBl. Nr. 59/2006): Davor wurde der Rechtstitel erst
+unwirksam, wenn nicht binnen zwei Jahren nach Ablauf der Antragsfrist die Genehmigung beantragt wurde
+(`LOO40003927`, nicht modelliert), und § 35 Abs 2 hatte eine andere Staffel (`LOO40003943`); die Funktionen dazu geben
+für frühere Tage `none`. Die Aufforderung mit Frist des § 17 Abs 1 gab es schon seit 2003 (`LOO40003929`).
 
 ## Lesarten
 
@@ -59,6 +62,9 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Inkrafttreten der Fassung der Novelle LGBl. Nr. 85/2002. -/
 def fassungAb : Datum := ⟨2003, 1, 1⟩
+
+/-- Inkrafttreten der Änderung der §§ 15 und 35 durch die Novelle LGBl. Nr. 59/2006. -/
+def novelle2006 : Datum := ⟨2006, 5, 30⟩
 
 /-! ## Freizeitwohnsitz im Vorbehaltsgebiet (§ 7) -/
 
@@ -111,7 +117,7 @@ def sicherheitHoechstCent (entgeltCent : Option Nat) : Nat :=
   | some e => e * 15 / 100
   | none => 7200000
 
-/-- Ohne Entgelt höchstens 72 000 Euro (anders als in anderen Ländern, die 72 700 Euro nennen). -/
+/-- Ohne Entgelt höchstens 72 000 Euro (das Burgenland nennt 72 700 Euro). -/
 example : sicherheitHoechstCent none = 7200000 ∧ sicherheitHoechstCent (some 10000000) = 1500000 := by decide
 
 /-- § 12 Abs 2: Die Sicherheit ist innerhalb von drei Monaten nach behördlicher Aufforderung zu leisten. -/
@@ -150,8 +156,22 @@ def ausuebbar (s : Stand) : Bool := s == .erteilt
 
 theorem schwebezustand : gebunden .ausstehend = true ∧ ausuebbar .ausstehend = false := by decide
 
-/-- § 15 Abs 2 und § 17 Abs 1: Antrag binnen vier Wochen nach der Aufforderung der Behörde. -/
-def nachAufforderung (aufforderung tag : Datum) : Option Wertung := antragRechtzeitig aufforderung tag
+/-- § 15 Abs 2: Antrag binnen vier Wochen (28 Tage) nach der Aufforderung der Behörde; `none` vor dem 30. Mai 2006
+    (damals zwei Jahre ab Ablauf der Antragsfrist). -/
+def nachAufforderung (aufforderung tag : Datum) : Option Wertung :=
+  if Datum.lt aufforderung novelle2006 then none else antragRechtzeitig aufforderung tag
+
+/-- § 17 Abs 1 (Eintragung ohne Genehmigung): Antrag in der von der Behörde gesetzten Frist, „längstens mit vier
+    Wochen“; `none`, wenn die gesetzte Frist länger ist. -/
+def nachAufforderungEintragung (aufforderung tag : Datum) (fristTage : Nat) : Option Wertung :=
+  if Datum.lt aufforderung fassungAb || decide (28 < fristTage) then none
+  else some (antragsfrist aufforderung (Datum.plusTage aufforderung fristTage) tag)
+
+/-- Bei einer Frist von zwei Wochen ist der 21. Tag zu spät; mehr als vier Wochen darf die Behörde nicht setzen. -/
+example : nachAufforderungEintragung ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ 14 = some .nein
+    ∧ nachAufforderungEintragung ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ 14 = some .ja
+    ∧ nachAufforderungEintragung ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ 29 = none
+    ∧ nachAufforderung ⟨2005, 6, 1⟩ ⟨2005, 6, 15⟩ = none := by decide +kernel
 
 /-- § 18 Abs 2: Verweigerung der Rückabwicklung. Kannte der Rechtsvorgänger nur eines von beiden (Erfordernis oder
     Fehlen der Voraussetzungen), ist offen, ob das „oder“ eine Unkenntnis genügen lässt. -/
@@ -238,10 +258,17 @@ inductive Uebertretung where
   | auskunft
   deriving DecidableEq, Repr
 
-/-- § 35 Abs 2: Höchste Geldstrafe in Euro. -/
+/-- § 35 Abs 2 in der Fassung seit LGBl. Nr. 59/2006: Höchste Geldstrafe in Euro. -/
 def hoechststrafeEuro : Uebertretung → Nat
   | .auskunft => 3600
   | _ => 36000
+
+/-- Der Rahmen nach dem Tag der Tat; `none` vor dem 30. Mai 2006 (andere Staffel). -/
+def hoechststrafeAm (tat : Datum) (u : Uebertretung) : Option Nat :=
+  if Datum.lt tat novelle2006 then none else some (hoechststrafeEuro u)
+
+example : hoechststrafeAm ⟨2026, 1, 5⟩ .auskunft = some 3600 ∧ hoechststrafeAm ⟨2006, 5, 29⟩ .auskunft = none := by
+  decide +kernel
 
 /-- Nur die Verletzung der Auskunftspflichten ist auf 3 600 Euro beschränkt. -/
 theorem nur_auskunft_niedrig (u : Uebertretung) : hoechststrafeEuro u = 3600 ↔ u = .auskunft := by

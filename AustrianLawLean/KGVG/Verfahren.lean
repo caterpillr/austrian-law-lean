@@ -50,6 +50,7 @@ Gebot nach § 151 Abs 1 EO (`geringstesGebotCent` gibt dafür `none`).
 
 * §§ 11, 12 (Kommission, Verwaltungsgericht), §§ 13 bis 17 (Ausländergrundverkehr und zeitliche Beschränkungen), §§ 18, 20,
   23, 27 bis 30, 32, 33, 35, 36.
+* § 31 Abs 2 Satz 2 (sechs Monate für das Landesverwaltungsgericht).
 * Verschulden und die Verfolgungsverjährung (§ 31 VStG).
 * Rechtsprechung: VwGH-Rechtssätze unter „GVG Krnt 2002“ betreffen §§ 1, 3, 8 und 10 (Genehmigungsmaßstab), keine
   Frist- oder Strafregel dieses Moduls.
@@ -104,8 +105,9 @@ def anbotRechtzeitig (einladung tag : Datum) : Option Wertung :=
 example : anbotRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 2, 28⟩ = some .ja
     ∧ anbotRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 3, 3⟩ = some .nein := by decide +kernel
 
-/-- § 10 Abs 2 lit l Z 1: der Preis, den Angehörige als Anbotsteller zahlen können müssen, in Cent: der Verkehrswert; ist
-    der Kaufpreis höher, der Kaufpreis, höchstens aber 110 vH des Verkehrswerts. -/
+/-- § 10 Abs 2 lit l Z 1: der Preis, den die Eigentümer oder Pächter der aufstockungsbedürftigen Betriebe zahlen können
+    müssen, in Cent: der Verkehrswert; ist der Kaufpreis höher, der Kaufpreis, höchstens aber 110 vH des Verkehrswerts.
+    **Lesart:** Der „sofern“-Satz beschränkt nur, welche Betriebe bei Angehörigen zählen, nicht den Preis. -/
 def anbotPreisCent (verkehrswert kaufpreis : Nat) : Nat :=
   if kaufpreis ≤ verkehrswert then verkehrswert
   else min kaufpreis (verkehrswert * 110 / 100)
@@ -159,23 +161,25 @@ theorem nachholfrist_zwei_jahre :
 def zivilrechtAnwendbar (abschluss tag : Datum) (beurkundet : Bool) : Bool :=
   !(beurkundet && Datum.lt (Datum.plusJahre abschluss 5) tag)
 
-/-- § 19 Abs 2 mit § 17: Ist das Geschäft unwirksam, weil der Antrag bis zum Tag `tag` nicht nachgeholt wurde? Nach fünf
-    Jahren seit dem beurkundeten Abschluss nie mehr. -/
+/-- § 19 Abs 2 mit § 17: Ist das Geschäft unwirksam, weil der Antrag bis zum Tag `tag` nicht nachgeholt wurde? Sind seit
+    dem beurkundeten Abschluss mehr als fünf Jahre vergangen, sind die §§ 19 bis 30 nicht anzuwenden; ob das ein schon
+    vorher unwirksam gewordenes Geschäft wieder wirksam macht, sagt der Text nicht (`offen`). -/
 def unwirksamDurchVersaeumnis (vertrag tag : Datum) (beurkundet : Bool) : Option Wertung :=
   (nachholungOffen vertrag tag).map
-    (fun w => if zivilrechtAnwendbar vertrag tag beurkundet then Wertung.nicht w else .nein)
+    (fun w => if zivilrechtAnwendbar vertrag tag beurkundet then Wertung.nicht w else .offen)
 
-/-- Vertrag am 1. Juni 2019: am 3. Juni 2024 ist er durch Versäumnis unwirksam, ist er aber öffentlich beurkundet, sind
-    am 3. Juni 2024 (mehr als fünf Jahre) die §§ 19 bis 30 nicht mehr anzuwenden. -/
-theorem nach_fuenf_jahren_nicht_mehr :
+/-- Vertrag am 1. Juni 2019: am 3. Juni 2024 ist er durch Versäumnis unwirksam; ist er öffentlich beurkundet (mehr als
+    fünf Jahre, § 17), ist das offen. -/
+theorem nach_fuenf_jahren_offen :
     unwirksamDurchVersaeumnis ⟨2019, 6, 1⟩ ⟨2024, 6, 3⟩ false = some .ja
-    ∧ unwirksamDurchVersaeumnis ⟨2019, 6, 1⟩ ⟨2024, 6, 3⟩ true = some .nein := by decide +kernel
+    ∧ unwirksamDurchVersaeumnis ⟨2019, 6, 1⟩ ⟨2024, 6, 3⟩ true = some .offen := by decide +kernel
 
 /-- Der Tag, ab dem § 31 Abs 2 in der Fassung mit dem Landesverwaltungsgericht gerechnet wird. -/
 def paragraph31Ab : Datum := ⟨2014, 1, 1⟩
 
 /-- § 31 Abs 2: Hat die Behörde binnen sechs Monaten nach dem Einlangen der vollständigen Anträge nicht entschieden, gilt
-    das Rechtsgeschäft als genehmigt. Die Funktion setzt voraus, dass keine Entscheidung ergangen ist. -/
+    das Rechtsgeschäft als genehmigt. Die Funktion setzt voraus, dass keine Entscheidung ergangen ist; Anträge vor
+    Vertragsabschluss (§ 9 Abs 3) sind nicht erfasst. -/
 def giltAlsGenehmigt (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen paragraph31Ab then none
   else some (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 6) tag))
@@ -183,8 +187,16 @@ def giltAlsGenehmigt (einlangen tag : Datum) : Option Wertung :=
 example : giltAlsGenehmigt ⟨2026, 2, 2⟩ ⟨2026, 8, 4⟩ = some .ja ∧ giltAlsGenehmigt ⟨2026, 2, 2⟩ ⟨2026, 8, 3⟩ = some .offen
     ∧ giltAlsGenehmigt ⟨2026, 2, 2⟩ ⟨2026, 8, 2⟩ = some .nein := by decide +kernel
 
-/-- § 21 Abs 1: Aufforderung nach einer Eintragung ohne Genehmigung: längstens vier Wochen. -/
-def nachAufforderung (aufforderung tag : Datum) : Option Wertung := antragRechtzeitig aufforderung tag
+/-- § 21 Abs 1: Aufforderung nach einer Eintragung ohne Genehmigung: Antrag „unverzüglich, längstens aber binnen vier
+    Wochen“. Nach der gesetzten oder höchsten Frist ist `nein`; `none` bei einer gesetzten Frist über 28 Tagen. Ob
+    innerhalb der Frist „unverzüglich“ eingebracht wurde, ist nicht geprüft. -/
+def nachAufforderung (aufforderung tag : Datum) (fristTage : Nat) : Option Wertung :=
+  if Datum.lt aufforderung inKraft || decide (28 < fristTage) then none
+  else some (antragsfrist aufforderung (Datum.plusTage aufforderung fristTage) tag)
+
+example : nachAufforderung ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ 14 = some .nein
+    ∧ nachAufforderung ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ 28 = some .ja
+    ∧ nachAufforderung ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ 35 = none := by decide +kernel
 
 /-- § 22 Abs 2: Die Veräußerin oder der Veräußerer kann die Rückabwicklung verweigern, „wenn er weder wusste noch wissen
     musste, dass der Rechtsvorgang einer Genehmigung bedurfte oder dass die Voraussetzungen für die Genehmigung nicht
@@ -254,14 +266,17 @@ example : terminAbstandGenuegt ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = true ∧ term
   decide +kernel
 
 /-- § 25 Abs 5: Geringstes Gebot der erneuten Versteigerung in Cent: halber Schätzwert (aufgerundet) seit dem
-    19. März 2022; für frühere Versteigerungen `none` (damals § 151 Abs 1 EO). Die Ausnahme des Abs 7 ist nicht erfasst. -/
-def geringstesGebotCent (versteigerung : Datum) (schaetzwert : Nat) : Option Nat :=
-  if Datum.lt versteigerung halberSchaetzwertAb then none
+    19. März 2022; für frühere Versteigerungen `none` (damals § 151 Abs 1 EO). Hat der erste Meistbietende die Anträge
+    nicht fristgerecht gestellt, gilt die Exekutionsordnung über die Wiederversteigerung (Abs 8, `none`). Abs 5 verweist auf
+    „Abs. 7“, der aber kein Gebot regelt; gemeint ist offenbar Abs 8 (**Lesart**). -/
+def geringstesGebotCent (versteigerung : Datum) (schaetzwert : Nat) (ersterAntragVersaeumt : Bool) : Option Nat :=
+  if Datum.lt versteigerung halberSchaetzwertAb || ersterAntragVersaeumt then none
   else some ((schaetzwert + 1) / 2)
 
 /-- Schätzwert 250 000 Euro: geringstes Gebot 125 000 Euro; am 18. März 2022 noch nicht geregelt. -/
-example : geringstesGebotCent ⟨2026, 5, 4⟩ 25000000 = some 12500000
-    ∧ geringstesGebotCent ⟨2022, 3, 18⟩ 25000000 = none := by decide +kernel
+example : geringstesGebotCent ⟨2026, 5, 4⟩ 25000000 false = some 12500000
+    ∧ geringstesGebotCent ⟨2022, 3, 18⟩ 25000000 false = none
+    ∧ geringstesGebotCent ⟨2026, 5, 4⟩ 25000000 true = none := by decide +kernel
 
 /-- § 26 Abs 3: Ein Überbot ist zurückzuweisen ohne fristgerechten Antrag oder bei rechtskräftiger Versagung. -/
 def ueberbotZurueckweisen (antragFristgerecht : Bool) (b : Bescheid) : Bool := !zuschlagWirksam antragFristgerecht b
@@ -309,11 +324,11 @@ theorem nur_versaeumnis_niedrig (u : Uebertretung) : hoechststrafeEuro u = 3630 
     strafbar; `ja` in der Frist. -/
 def zweckaenderungStrafbar (erwerb aenderung : Datum) (auflagen : Bool) : Option Bool :=
   if Datum.lt erwerb inKraft || auflagen then none
-  else some (Datum.lt aenderung (Datum.plusJahre erwerb 5))
+  else some (Datum.le aenderung (Datum.plusJahre erwerb 5))
 
-/-- Erwerb am 10. Juni 2022: am 9. Juni 2027 noch strafbar, am 10. Juni 2027 nicht mehr (**Lesart** „vor Ablauf“). -/
-example : zweckaenderungStrafbar ⟨2022, 6, 10⟩ ⟨2027, 6, 9⟩ false = some true
-    ∧ zweckaenderungStrafbar ⟨2022, 6, 10⟩ ⟨2027, 6, 10⟩ false = some false := by decide +kernel
+/-- Erwerb am 10. Juni 2022: die fünf Jahre laufen mit dem Ende des 10. Juni 2027 ab (§ 32 Abs 2 AVG). -/
+example : zweckaenderungStrafbar ⟨2022, 6, 10⟩ ⟨2027, 6, 10⟩ false = some true
+    ∧ zweckaenderungStrafbar ⟨2022, 6, 10⟩ ⟨2027, 6, 11⟩ false = some false := by decide +kernel
 
 /-- § 34 Abs 4: Das strafbare Verhalten endet bei lit a mit der Antragstellung, sonst mit der Beendigung; `none`:
     es dauert an. -/
