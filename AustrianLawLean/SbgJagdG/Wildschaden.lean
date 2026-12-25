@@ -9,7 +9,7 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (CC BY 4.0). Jagdgesetz 1993
 
 Frühere Fassungen von § 91: bis 31. Dezember 2025 (`LSB40007871`) ersetzte nach Abs 3 das Land die Schäden durch ganzjährig
 geschontes Wild; die Fassung von 2000 (`LSB12013177`) nahm zudem den Wildschaden durch Schwarzwild aus. § 94 lautete im Jahr
-2000, 2012, 2018 und 2025 gleich. Die Funktionen mit Datum geben deshalb vor dem 1. Jänner 2026 `none`.
+2000, 2012, 2018 und 2025 gleich. `ersatz` gibt deshalb vor dem 1. Jänner 2026 `none`; die Fristfunktionen kennen keinen Stichtag.
 
 Zitate:
 * **§ 91 Abs 1:** „Soweit keine besonderen Vereinbarungen getroffen werden, ist jeder Jagdinhaber verpflichtet“, den Jagdschaden
@@ -32,7 +32,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 91 in dieser Fassung ab 1. Jänner 2026 (LGBl Nr 129/2025; § 164 Abs 5: Monatserster nach der Kundmachung, Entfall des Abs 3).
-Eine Übergangsregel zum Schadenersatz enthält § 164 nicht; die Funktionen mit Datum geben für frühere Schäden `none`.
+Eine Übergangsregel zum Schadenersatz enthält § 164 nicht; `ersatz` gibt für frühere Schäden `none`.
 
 ## Annahmen
 
@@ -60,6 +60,7 @@ LVwG je 0 Treffer), 25. Dezember 2026. Keine zitiert.
 * Höhe des Schadens nach § 93 Abs 1 bis 3 und die Richtlinien-Verordnung zum Wald (Abs 5).
 * § 94 Abs 5 (Vorbehalt der Höhe), die Kommission (§§ 95, 97), der Vertreter des Jagdinhabers (§ 96).
 * § 98 Abs 2 lit c Satz 3 (ganze Kosten auf den Gegner, Ermessen).
+* Die Fortsetzung des Verfahrens nach der Ernte (§ 97 Abs 6): keine Rechtsfolge im Text.
 * Ob die Verfristung nach § 94 Abs 2 bei Schäden nach § 93 Abs 2 und 3 auch das Fortsetzungsverfahren erfasst: ‚unbeschadet‘
   wird nicht ausgelegt; `hoechstfrist` gibt dafür `offen`.
 * Die Hemmung der Fristen im Jahr 2020 wegen COVID-19: nicht gelesen.
@@ -96,8 +97,6 @@ inductive Gegenstand where
   | allgemein
   /-- Obst-, Gemüse- oder Ziergarten, Baumschule und dergleichen, einzelstehende Bäume (§ 92 Abs 1). -/
   | gartenOderWertkultur
-  /-- Erntereife oder schon geerntete, noch nicht eingebrachte Erzeugnisse (§ 93 Abs 4). -/
-  | erntereif
   /-- Etwas anderes, etwa Haus- oder Hoftiere. -/
   | sonstiges
   deriving DecidableEq, Repr
@@ -114,8 +113,10 @@ structure Schaden where
   jagdRuht : Bool
   /-- § 91 Abs 5: Das Land hat für einen Schaden durch ganzjährig geschontes Wild ganz oder teilweise Ersatz geleistet. -/
   landHatErsetzt : Bool
-  /-- Junge Bäume: Grundstück eingefriedet und Stämme bis mindestens 150 cm umkleidet (§ 92 Abs 1 Satz 2). -/
-  jungbaumSchutz : Bool := false
+  /-- Erntereife oder schon geerntete, noch nicht eingebrachte Erzeugnisse (§ 93 Abs 4). -/
+  erntereif : Bool
+  /-- Nur bei jungen Bäumen zu setzen: Grundstück eingefriedet und Stämme bis mindestens 150 cm umkleidet (§ 92 Abs 1 Satz 2). -/
+  jungeBaeumeGeschuetzt : Bool
   /-- Erwiesen, dass die bei einem ordentlichen Land- oder Forstwirt üblichen Vorkehrungen getroffen waren. -/
   vorkehrungErwiesen : Wertung := .offen
   /-- Der Jagdinhaber beweist, dass der Geschädigte den Zweck der Vorkehrungen schuldhaft vereitelt hat (§ 92 Abs 2). -/
@@ -123,7 +124,7 @@ structure Schaden where
   deriving DecidableEq, Repr
 
 /-- § 92 Abs 1: Waren die Vorkehrungen getroffen? Der Jungbaumschutz genügt jedenfalls. -/
-def geschuetzt (s : Schaden) : Wertung := if s.jungbaumSchutz then .ja else s.vorkehrungErwiesen
+def geschuetzt (s : Schaden) : Wertung := if s.jungeBaeumeGeschuetzt then .ja else s.vorkehrungErwiesen
 
 /-- §§ 91 bis 93: Ist der Schaden nach dem Jagdgesetz zu ersetzen? `none` vor dem 1. Jänner 2026 und bei besonderer
     Vereinbarung. Hat das Land Schäden durch geschontes Wild ersetzt, ist der Anspruch gegen den Jagdinhaber weg (§ 91
@@ -138,10 +139,10 @@ def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
     | .jagd, _ => .ja
     | .wild, g =>
       if s.jagdRuht then .nein
-      else match g with
-        | .gartenOderWertkultur => (geschuetzt s).und s.vereitelt.nicht
-        | .erntereif => s.vorkehrungErwiesen
-        | _ => .ja
+      else
+        let garten := if g == .gartenOderWertkultur then (geschuetzt s).und s.vereitelt.nicht else .ja
+        let ernte := if s.erntereif then s.vorkehrungErwiesen else .ja
+        garten.und ernte
 
 /-! ## Geltendmachung (§ 94) -/
 
@@ -171,20 +172,29 @@ def anmeldungRechtzeitig (k : Kultur) (kenntnis gemeldet : Datum) (angaben : Boo
     | .feld => bis (kenntnis.plusTage 7) gemeldet
     | .wald => bis (kenntnis.plusMonate 6) gemeldet
 
-/-- § 94 Abs 4: Ist der Anspruch nicht erloschen? Ein unverschuldetes unvorhergesehenes oder unabwendbares Ereignis muss der
+/-- § 94 Abs 4: Ist die Frist für die Geltendmachung beim Jagdinhaber gewahrt (nur diese; die Höchstfrist prüft
+    `nichtVerfristet`)? Ein unverschuldetes unvorhergesehenes oder unabwendbares Ereignis muss der
     Geschädigte nachweisen. -/
 def gewahrt (k : Kultur) (kenntnis gemeldet : Datum) (angaben : Bool) (entschuldigt : Wertung := .offen) : Wertung :=
   (anmeldungRechtzeitig k kenntnis gemeldet angaben).oder entschuldigt
 
-/-- § 94 Abs 2 und 3: Ohne Übereinkommen binnen zwei Wochen (Wald: ein Monat) nach der Geltendmachung ist der betragsmäßig
-    bestimmte Anspruch binnen einer weiteren Woche (Wald: eines weiteren Monats) bei der Kommission geltend zu machen
-    (**Lesart**: Beim Wald tritt in Abs 3 ‚ein Monat‘ an die Stelle beider Wochenfristen; die zweite Frist läuft ab dem
-    rechnerischen Ende der ersten). `betrag`: Der Anspruch ist ziffernmäßig bestimmt. -/
-def kommissionRechtzeitig (k : Kultur) (geltend beantragt : Datum) (betrag : Bool) : Wertung :=
-  if !betrag then .nein
+/-- Liegt `beantragt` sicher (bis zum frühesten Ende), sicher nicht (nach dem spätesten) oder zwischen den Lesarten? -/
+def zwischen (frueh spaet beantragt : Datum) : Wertung :=
+  if bis frueh beantragt == .ja then .ja else if bis spaet beantragt == .nein then .nein else .offen
+
+/-- § 94 Abs 2 Satz 2: Ohne Übereinkommen binnen zwei Wochen ab Geltendmachung ist der Anspruch binnen einer weiteren Woche bei
+    der Kommission geltend zu machen. Beim Wald (Abs 3) ist offen, ob ‚ein Monat‘ an die Stelle beider Fristen oder nur einer
+    tritt; das Modell rechnet alle drei Lesarten und gibt zwischen ihnen `offen`. `betrag`: Der Anspruch ist ziffernmäßig
+    bestimmt; in den Fällen des § 93 Abs 2 und 3 darf die Höhe vorbehalten werden (`hoeheVorbehalten`, § 94 Abs 5). -/
+def kommissionRechtzeitig (k : Kultur) (geltend beantragt : Datum) (betrag hoeheVorbehalten : Bool) : Wertung :=
+  if !betrag && !hoeheVorbehalten then .nein
   else match k with
     | .feld => bis ((geltend.plusTage 14).plusTage 7) beantragt
-    | .wald => bis ((geltend.plusMonate 1).plusMonate 1) beantragt
+    | .wald =>
+      let beide := (geltend.plusMonate 1).plusMonate 1
+      let nurZweite := (geltend.plusTage 14).plusMonate 1
+      let nurErste := (geltend.plusMonate 1).plusTage 7
+      zwischen (if Datum.lt nurZweite nurErste then nurZweite else nurErste) beide beantragt
 
 /-- § 94 Abs 2 letzter Satz und Abs 3: Höchstfrist von sechs Monaten (Wald: drei Jahre) ab Entstehen. Wird die Erntezeit
     abgewartet (§ 93 Abs 2 und 3), bleibt der Ausgang offen. -/
@@ -193,6 +203,11 @@ def hoechstfrist (k : Kultur) (entstanden geltend : Datum) (ernteAbwarten : Bool
     | .feld => bisHoechst (entstanden.plusMonate 6) geltend
     | .wald => bisHoechst (entstanden.plusJahre 3) geltend
   if ernteAbwarten then f.oder .offen else f
+
+/-- § 94 Abs 2 bis 4: Erstanmeldung rechtzeitig (oder entschuldigt) und Höchstfrist ab Entstehen eingehalten. -/
+def nichtVerfristet (k : Kultur) (entstanden kenntnis geltend : Datum) (angaben : Bool) (ernteAbwarten : Bool)
+    (entschuldigt : Wertung := .offen) : Wertung :=
+  (gewahrt k kenntnis geltend angaben entschuldigt).und (hoechstfrist k entstanden geltend ernteAbwarten)
 
 /-- § 94 Abs 3 Satz 2: Nach einem Pächterwechsel Waldschäden aus der abgelaufenen Pachtperiode nur binnen eines Jahres nach Ende
     des Pachtvertrags. -/
@@ -224,7 +239,8 @@ def gerichtRechtzeitig (erlassen angerufen : Datum) : Wertung := bis (erlassen.p
 
 /-- § 99 Abs 3: Ist das Verfahren vor der Kommission nicht binnen sechs Monaten abgeschlossen, kann jede Partei das Gericht
     anrufen (**Lesart**: ab der Geltendmachung bei der Kommission). -/
-def saeumnis (beantragt heute : Datum) : Wertung := (bisHoechst (beantragt.plusMonate 6) heute).nicht
+def saeumnis (beantragt heute : Datum) (abgeschlossen : Bool) : Wertung :=
+  if abgeschlossen then .nein else (bisHoechst (beantragt.plusMonate 6) heute).nicht
 
 /-- § 100 Satz 1: Zahlung innerhalb von zwei Wochen. Den Fristbeginn nennt der Text nicht; der Aufrufer gibt ihn an. -/
 def zahlungRechtzeitig (beginn gezahlt : Datum) : Wertung := bis (beginn.plusTage 14) gezahlt
@@ -253,7 +269,8 @@ theorem rechtzeitig_gewahrt (k : Kultur) (a b : Datum) (e : Wertung) (h : anmeld
 
 /-- Verbiss durch Rehwild auf einer Wiese. -/
 def musterSchaden : Schaden :=
-  { verursacher := .wild, gegenstand := .allgemein, vereinbarung := false, jagdRuht := false, landHatErsetzt := false }
+  { verursacher := .wild, gegenstand := .allgemein, vereinbarung := false, jagdRuht := false, landHatErsetzt := false,
+    erntereif := false, jungeBaeumeGeschuetzt := false }
 
 example :
     ersatz ⟨2026, 6, 1⟩ musterSchaden = some .ja ∧
@@ -267,13 +284,14 @@ example :
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with landHatErsetzt := true, verursacher := .jagd } = some .ja ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .sonstiges, verursacher := .jagd } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .gartenOderWertkultur } = some .offen ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .gartenOderWertkultur, jungbaumSchutz := true, vereitelt := .nein } =
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .gartenOderWertkultur, jungeBaeumeGeschuetzt := true, vereitelt := .nein } =
       some .ja ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .gartenOderWertkultur, vorkehrungErwiesen := .nein } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .gartenOderWertkultur, vorkehrungErwiesen := .ja, vereitelt := .ja } =
       some .nein ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .erntereif, vorkehrungErwiesen := .nein } = some .nein ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .erntereif, vorkehrungErwiesen := .ja } = some .ja := by
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true, vorkehrungErwiesen := .nein } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true, vorkehrungErwiesen := .ja } = some .ja ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true } = some .offen := by
   decide
 
 /-- Kenntnis am Montag, 1. Juni 2026: eine Woche bis Montag, 8. Juni, sechs Monate (Wald) bis Dienstag, 1. Dezember. -/
@@ -291,14 +309,17 @@ example :
 example : gewahrt .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ true .nein = .ja :=
   rechtzeitig_gewahrt .feld _ _ _ (by decide +kernel)
 
-/-- Geltendmachung am Montag, 1. Juni 2026: Die Kommission spätestens am 22. Juni (Feld), bei Wald am 3. August (1. August ist
-    ein Samstag, 2. August ein Sonntag). -/
+/-- Geltendmachung am Montag, 1. Juni 2026: Die Kommission spätestens am 22. Juni (Feld). Beim Wald endet die kürzeste Lesart
+    am 8. Juli, die längste (1. August, ein Samstag) am 3. August. -/
 example :
-    kommissionRechtzeitig .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ true = .ja ∧
-    kommissionRechtzeitig .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 23⟩ true = .nein ∧
-    kommissionRechtzeitig .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ false = .nein ∧
-    kommissionRechtzeitig .wald ⟨2026, 6, 1⟩ ⟨2026, 8, 3⟩ true = .ja ∧
-    kommissionRechtzeitig .wald ⟨2026, 6, 1⟩ ⟨2026, 8, 4⟩ true = .nein := by
+    kommissionRechtzeitig .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ true false = .ja ∧
+    kommissionRechtzeitig .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 23⟩ true false = .nein ∧
+    kommissionRechtzeitig .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ false false = .nein ∧
+    kommissionRechtzeitig .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 10⟩ false true = .ja ∧
+    kommissionRechtzeitig .wald ⟨2026, 6, 1⟩ ⟨2026, 7, 8⟩ true false = .ja ∧
+    kommissionRechtzeitig .wald ⟨2026, 6, 1⟩ ⟨2026, 7, 9⟩ true false = .offen ∧
+    kommissionRechtzeitig .wald ⟨2026, 6, 1⟩ ⟨2026, 8, 3⟩ true false = .offen ∧
+    kommissionRechtzeitig .wald ⟨2026, 6, 1⟩ ⟨2026, 8, 4⟩ true false = .nein := by
   decide +kernel
 
 /-- Entstehen am Montag, 1. Juni 2026: sechs Monate bis Dienstag, 1. Dezember; drei Jahre bis Freitag, 1. Juni 2029. -/
@@ -318,6 +339,14 @@ theorem fristen_wald_laenger :
     anmeldungRechtzeitig .wald ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ true = .ja := by
   decide +kernel
 
+/-- Kenntnis am Samstag, 2. Mai 2026: Die Woche endet rechnerisch am Samstag, 9. Mai, verschoben am Montag, 11. Mai. -/
+example :
+    anmeldungRechtzeitig .feld ⟨2026, 5, 2⟩ ⟨2026, 5, 11⟩ true = .ja ∧
+    anmeldungRechtzeitig .feld ⟨2026, 5, 2⟩ ⟨2026, 5, 12⟩ true = .nein ∧
+    nichtVerfristet .feld ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ true false = .ja ∧
+    nichtVerfristet .feld ⟨2025, 11, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ true false = .nein := by
+  decide +kernel
+
 example :
     amtskostenTraeger .obsiegt = some false ∧ amtskostenTraeger .abgewiesen = some true ∧
     amtskostenTraeger .zurueckgezogen = some true ∧ amtskostenTraeger .teilweise = none := by
@@ -327,7 +356,8 @@ example :
 example :
     gerichtRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = .ja ∧ gerichtRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = .nein ∧
     zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = .ja ∧ zahlungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = .nein ∧
-    saeumnis ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ = .nein ∧ saeumnis ⟨2026, 6, 1⟩ ⟨2026, 12, 2⟩ = .ja := by
+    saeumnis ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ false = .nein ∧ saeumnis ⟨2026, 6, 1⟩ ⟨2026, 12, 2⟩ false = .ja ∧
+    saeumnis ⟨2026, 6, 1⟩ ⟨2026, 12, 2⟩ true = .nein := by
   decide +kernel
 
 end AustrianLawLean.SbgJagdG.Wildschaden
