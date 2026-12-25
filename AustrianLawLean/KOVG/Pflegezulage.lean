@@ -52,14 +52,15 @@ Treffer), 25. 12. 2026; die übrigen betreffen die Einstufung im Einzelfall, kei
   VwGH 95/09/0120).**
 * **Erhöhte Stufe V: ein Drittel mehr (`erhoehte_stufe_V`).** Die Rundung regelt das Gesetz nicht; das Modell rechnet in
   Dritteln von Cent.
+* **Blinde ohne beide Hände: zur zustehenden Blindenzulage kommt ein Drittel der Stufe V (`erhoehte_blindenzulage`),**
+  auch bei Stufe III oder IV.
 
 **Annahmen:** (1) Die Hilflosigkeit (Abs 1), die außergewöhnliche Pflege (Abs 2 Satz 2) und die der Stufe entsprechende
 Schwere (`schwereDerStufe`) sind Wertungen; die
 Einstufung nach Abs 3 ist eine Tatsache (Ziffer 1 bis 12, oder ihr in Funktion gleichgehalten). (2) Liegt eine
 Stufe III wegen Krankenlager vor, ist außergewöhnliche Pflege nach dem Satzbau mitgeregelt: Abs 2 Satz 2 Halbsatz 2 gilt
-ohne die weitere Voraussetzung (Lesart). (3) Dass § 19 Abs 5 Satz 2 die erhöhte Blindenzulage als Stufe V plus ein Drittel
-meint, folgt dem Wortlaut „um ein Drittel des Betrages der Pflegezulage der Stufe V“; er setzt nicht ausdrücklich die
-Blindenzulage der Stufe V voraus (Lesart).
+ohne die weitere Voraussetzung (Lesart). (3) § 19 Abs 5 Satz 2 erhöht „die Blindenzulage“, also den Betrag
+der zustehenden Stufe (III, IV oder V), „um ein Drittel des Betrages der Pflegezulage der Stufe V“.
 
 ## Nicht modelliert
 
@@ -202,15 +203,36 @@ def pflegezulageCent (stichtag : Datum) (s : Stufe) : Option Nat :=
   else if stichtag.jahr = 2026 then some (match s with | .I => 103020 | .II => 154430 | .III => 205980 | .IV => 257530 | .V => 308950)
   else none
 
-/-- § 18 Abs 5 und § 19 Abs 5 Satz 2 KOVG : erhöhte Stufe V in Dritteln von Cent (Betrag plus ein Drittel; das Gesetz sagt
+/-- § 18 Abs 5 KOVG: erhöhte Stufe V der Pflegezulage in Dritteln von Cent (Betrag plus ein Drittel; das Gesetz sagt
 nichts zur Rundung).
-@key 10008166/p18/abs5
-@key 10008166/p19/abs5 -/
+@key 10008166/p18/abs5 -/
 def erhoehteStufeVDrittelcent (stichtag : Datum) : Option Nat := (pflegezulageCent stichtag .V).map (· * 4)
+
+/-- § 19 Abs 5 Satz 2 KOVG: Blindenzulage für Blinde (Abs 2), die infolge einer Dienstbeschädigung beide Hände verloren
+haben, in Dritteln von Cent: der Betrag der zustehenden Stufe `s` plus ein Drittel des Betrags der Stufe V. `none` für
+praktisch Blinde, für die Stufen I und II (kein Blinder hat sie) und außerhalb von 2025 und 2026.
+@key 10008166/p19/abs5 -/
+def erhoehteBlindenzulageDrittelcent (stichtag : Datum) (sehen : Sehvermoegen) (s : Stufe) : Option Nat :=
+  match sehen with
+  | .praktischBlind => none
+  | .blind =>
+    if s.nr < 3 then none
+    else (pflegezulageCent stichtag s).bind fun a => (pflegezulageCent stichtag .V).map fun v => a * 3 + v
 
 /-- Ausgewiesen (Rechenbeispiel). § 18 Abs 5 und 4: 2026 sind es 4 × 3 089,50 € in Dritteln, also 4 119,33… €; 2024 weiß das Modell nicht. -/
 theorem erhoehte_stufe_V :
     erhoehteStufeVDrittelcent ⟨2026, 1, 1⟩ = some (3 * 308950 + 308950) ∧ erhoehteStufeVDrittelcent ⟨2024, 1, 1⟩ = none := by decide
+
+/-- § 19 Abs 5 Satz 2: Bei Stufe IV 2026 sind es 2 575,30 € und ein Drittel von 3 089,50 €, bei Stufe III entsprechend; nur
+bei Stufe V gleich viel wie nach § 18 Abs 5. -/
+theorem erhoehte_blindenzulage :
+    erhoehteBlindenzulageDrittelcent ⟨2026, 1, 1⟩ .blind .IV = some (3 * 257530 + 308950) ∧
+    erhoehteBlindenzulageDrittelcent ⟨2026, 1, 1⟩ .blind .III = some (3 * 205980 + 308950) ∧
+    erhoehteBlindenzulageDrittelcent ⟨2026, 1, 1⟩ .blind .V = erhoehteStufeVDrittelcent ⟨2026, 1, 1⟩ ∧
+    erhoehteBlindenzulageDrittelcent ⟨2025, 1, 1⟩ .blind .III = some (3 * 200560 + 300830) ∧
+    erhoehteBlindenzulageDrittelcent ⟨2026, 1, 1⟩ .blind .II = none ∧
+    erhoehteBlindenzulageDrittelcent ⟨2026, 1, 1⟩ .praktischBlind .III = none ∧
+    erhoehteBlindenzulageDrittelcent ⟨2024, 1, 1⟩ .blind .IV = none := by decide
 
 /-- § 20 KOVG: Blindenführzulage in Cent (nur Blinde im Sinn des § 19 Abs 2). `none`: nicht 2025 oder 2026, oder
 praktisch blind (kein Anspruch nach § 20, hier nicht als 0 geführt).
@@ -256,7 +278,7 @@ def anpassen (cent faktorTausendstel : Nat) : Nat := (cent * faktorTausendstel +
 
 /-- § 63 Abs 3: die Grenze bei 5 Cent. 1,00 € mit 1,045 sind 104,5 Cent, gerundet 1,00 €; 1,05 € mit 1,000 sind 105 Cent,
 aufgerundet 1,10 €. -/
-theorem rundung_grenze : anpassen 100 1045 = 100 ∧ anpassen 105 1000 = 110 ∧ anpassen 104 1000 = 100 := by decide
+theorem anpassung_rundung_grenze : anpassen 100 1045 = 100 ∧ anpassen 105 1000 = 110 ∧ anpassen 104 1000 = 100 := by decide
 
 /-- Die Beträge der Anmerkungen für 2026 entsprechen den Beträgen 2025 mit dem Faktor 1,027 (Anmerkung zu § 113q) und
 der Rundung des § 63 Abs 3. -/

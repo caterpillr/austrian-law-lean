@@ -63,18 +63,18 @@ theorem frage_fuenfundsiebzig_opferrente : opferrentenProzent 75 10 true = some 
 open AustrianLawLean.KOVG.Leistungsbetrag in
 /-- **Frage:** Ich bin ein schwerbeschädigter Mann, geboren am 14. 12. 1966, beziehe seit 2000 eine Grundrente und werde im
 Dezember 2026 sechzig. Bekommt meine Grundrente ab Jänner 2027 die Erhöhung nach § 11 Abs 2 KOVG?
-**Antwort:** Nein. Seit 1. 2. 2017 erfolgen keine Erhöhungen der Zulage zur Grundrente nach § 11 Abs 2 und 3 mehr
-(§ 113j Abs 1 Z 4; nach den Materialien gilt das für eine zuerkannte Grundrente). -/
-theorem frage_sechzig_dezember : erhoehtAbs2 ⟨1966, 12, 14⟩ ⟨2000, 1, 1⟩ ⟨2027, 1, 1⟩ true (some ⟨2000, 1, 1⟩) = false := by decide
+**Antwort:** Nein. Seit 1. Februar 2017 gibt es zu einer schon zuerkannten Grundrente keine neue Alterserhöhung (§ 113j
+Abs 1 Z 4 KOVG). -/
+theorem frage_sechzig_dezember :
+    erhoehtAbs2 ⟨1966, 12, 14⟩ ⟨2000, 1, 1⟩ ⟨2027, 1, 1⟩ true (some ⟨2000, 1, 1⟩) false = some .nein := by decide
 
 open AustrianLawLean.KOVG.Leistungsbetrag in
 /-- **Frage:** Ich bin eine schwerbeschädigte Frau, geboren am 29. 2. 1968, und habe die Grundrente seit 2000. Bekomme ich
 die Erhöhung nach § 11 Abs 2 KOVG, deren Voraussetzungen mit 55 (ab 1. 3. 2023) erfüllt wären?
-**Antwort:** Nein (§ 113j Abs 1 Z 4: keine Erhöhungen mehr seit 1. 2. 2017). Anders, wenn Ihnen die Grundrente erstmals
-ab dem 1. 3. 2023 oder später zuerkannt wird und die Erhöhung bei Ihnen noch nie angewendet wurde: Dann gebührt sie
-(§ 113j Abs 1 Z 6). -/
-theorem frage_frau_schalttag : erhoehtAbs2 ⟨1968, 2, 29⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ false (some ⟨2000, 1, 1⟩) = false ∧
-    erhoehtAbs2 ⟨1968, 2, 29⟩ ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ false (some ⟨2024, 1, 1⟩) = true := by decide
+**Antwort:** Nein. Seit 1. Februar 2017 gibt es zu einer schon zuerkannten Grundrente keine neue Alterserhöhung (§ 113j
+Abs 1 Z 4 KOVG). -/
+theorem frage_frau_schalttag :
+    erhoehtAbs2 ⟨1968, 2, 29⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ false (some ⟨2000, 1, 1⟩) false = some .nein := by decide
 
 open AustrianLawLean.KOVG.Rente in
 /-- **Frage:** Ich habe 22 vH Minderung der Erwerbsfähigkeit. Welchen Hundertsatz der Grundrente bekomme ich?
@@ -110,15 +110,17 @@ theorem frage_pflege_drei :
 open AustrianLawLean.KOVG.Schwerstbeschaedigt in
 /-- **Frage:** Ich beantrage erstmals Leistungen, bin erwerbsunfähig und beziehe weder Pflege- noch Blindenzulage; meine
     Dienstbeschädigungen ergeben zusammen die Summe 125. Bekomme ich die Schwerstbeschädigtenzulage?
-**Antwort:** Offen. Das Gesetz verlangt, dass die Summe 130 erreicht, erklärt aber § 9 Abs 1 (Mitumfassung des um fünf
-geringeren Werts) für entsprechend anwendbar, ohne zu sagen, ob auf die Summe. -/
+**Antwort:** Offen. Das Gesetz verlangt die Summe 130. Es sagt auch, dass eine Minderung, die um fünf Prozentpunkte unter
+einer Stufe liegt, wie diese Stufe behandelt wird (§ 9 Abs 1 KOVG). Ob das für die Summe 125 gilt, ist nicht geregelt. -/
 theorem frage_summe_125 : anspruch ⟨2026, 1, 1⟩ true [100, 25] 0 .keiner = some .offen := by decide
 
 open AustrianLawLean.KOVG.Zusatzrente in
 /-- **Frage:** Mein Sohn ist 20, kann sich wegen seines ernsthaft betriebenen Studiums noch nicht selbst erhalten und ist
 nicht verheiratet. Gibt es für ihn im Erstantrag noch eine Familienzulage?
-**Antwort:** Ja, wenn Sie schwerbeschädigt sind und Anspruch auf eine Zusatzrente haben. Für Kinder gebührt sie bis 18, mit Ausbildung sinngemäß nach § 41 Abs 1 Z 1 bis längstens 27 (§ 17
-Abs 1 KOVG). -/
-theorem frage_student_zwanzig : familienzulageKind ⟨2006, 3, 1⟩ ⟨2026, 12, 25⟩ true false false = some .ja := by decide
+**Antwort:** Ja, wenn Sie schwerbeschädigt sind, die Zulage zur Zusatzrente bekommen und sie beantragen (§ 16 Abs 1 KOVG).
+Für Kinder gibt es sie bis 18, in Ausbildung längstens bis 27 (§ 17 Abs 1 KOVG). -/
+theorem frage_student_zwanzig :
+    familienzulageKind ⟨2006, 3, 1⟩ ⟨2026, 12, 25⟩ true true true true false false = some .ja ∧
+    familienzulageKind ⟨2006, 3, 1⟩ ⟨2026, 12, 25⟩ true false true true false false = some .nein := by decide
 
 end AustrianLawLean.Fragen.Kriegsopfer

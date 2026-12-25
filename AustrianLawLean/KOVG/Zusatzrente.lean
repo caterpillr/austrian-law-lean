@@ -103,8 +103,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.KOVG.Leistungsbetrag
 open AustrianLawLean.KOVG.Pflegezulage
 
-/-- § 12 Abs 2 Satz 2 KOVG mit den Anmerkungen des RIS: Erhöhung der Einkommensgrenze je Familienzulage in Cent.
-@key 10008166/p12/abs2 -/
+/-- § 12 Abs 2 Satz 2 KOVG mit den Anmerkungen des RIS: Erhöhung der Einkommensgrenze je Familienzulage in Cent. -/
 def erhoehungJeZulageCent (stichtag : Datum) : Option Nat :=
   if stichtag.jahr = 2025 then some 6040 else if stichtag.jahr = 2026 then some 6200 else none
 
@@ -117,10 +116,11 @@ Zwölftel. Bei nicht durch 12 oder 10 teilbaren Beträgen rechnet das Modell in 
 def einkommenMonatCent (eigenesJahr ehegatte : Nat) : Nat := eigenesJahr / 12 + ehegatte * 30 / 100
 
 /-- § 13 Abs 2 und 3: 12 000 € im Jahr und ein Ehegatte mit 1 000 € geben 1 300 € im Monat. -/
-theorem einkommen_beispiel : einkommenMonatCent 1200000 100000 = 130000 ∧ einkommenMonatCent 1200000 0 = 100000 := by
+theorem zusatzrente_einkommen_beispiel : einkommenMonatCent 1200000 100000 = 130000 ∧ einkommenMonatCent 1200000 0 = 100000 := by
   decide
 
-/-- § 12 Abs 2 KOVG: die Einkommensgrenze in Cent: Richtsatz plus je gebührende Familienzulage die Erhöhung. -/
+/-- § 12 Abs 2 KOVG: die Einkommensgrenze in Cent: Richtsatz plus je gebührende Familienzulage die Erhöhung.
+@key 10008166/p12/abs2 -/
 def grenzeCent (stichtag : Datum) (richtsatz familienzulagen : Nat) : Option Nat :=
   (erhoehungJeZulageCent stichtag).map fun e => richtsatz + familienzulagen * e
 
@@ -192,36 +192,52 @@ def istAngehoeriger : Angehoeriger → Bool
   | .pflegeOderStiefkind e => e
 
 /-- § 16 Abs 2: die vier Ziffern. -/
-theorem angehoerige :
+theorem kovg_familienangehoerige :
     istAngehoeriger .ehegatte = true ∧ istAngehoeriger (.geschiedenerEhegatte true) = true ∧
     istAngehoeriger (.geschiedenerEhegatte false) = false ∧ istAngehoeriger .kind = true ∧
     istAngehoeriger (.pflegeOderStiefkind true) = true ∧ istAngehoeriger (.pflegeOderStiefkind false) = false := by
   decide
 
-/-- § 17 Abs 1 mit § 41 KOVG: Gebührt die Familienzulage für ein Kind am Stichtag? Die Vollendung der Lebensjahre nach
-`Datum.vollendetAmAnfang` (Lesart wie in `KOVG/Rente.lean`; Beginn und Ende der Zahlung nach Monaten sind nicht
-modelliert). `ausbildung`: die Voraussetzungen des § 41 Abs 1 Z 1 (Annahme 4). `gebrechenFrueh`: dauernd außerstande, sich
-selbst zu erhalten, mit Eintritt vor 18 oder während der Ausbildung. `verheiratet`: mit Unterhaltsanspruch gegen den
-Ehegatten (§ 41 Abs 2; ob sinngemäß, offen). `none` vor dem 1. 7. 1994.
+/-- § 16 Abs 1 mit § 17 Abs 1 und § 41 KOVG: Gebührt die Familienzulage für ein Kind am Stichtag? § 16 Abs 1 verlangt, dass
+die Person schwerbeschädigt ist (`schwer`), die Zulage zur Zusatzrente gebührt (`zurZusatzrente`) und beantragt ist
+(`beantragt`); fehlt eines, `.nein`. Ob der Antrag nach § 113j noch gestellt werden kann, sagt
+`Leistungsbetrag.antragMoeglich`. Die Vollendung der Lebensjahre nach `Datum.vollendetAmAnfang` (Lesart wie in
+`KOVG/Rente.lean`; Beginn und Ende der Zahlung nach Monaten sind nicht modelliert). `ausbildung`: die Voraussetzungen des § 41
+Abs 1 Z 1 (Annahme 4). `gebrechenFrueh`: dauernd außerstande, sich selbst zu erhalten, mit Eintritt vor 18 oder während der
+Ausbildung. `verheiratet`: mit Unterhaltsanspruch gegen den Ehegatten (§ 41 Abs 2; ob sinngemäß, offen). `none` vor dem
+1. 7. 2015 (Fassung des § 16).
 @key 10008166/p17/abs1 -/
-def familienzulageKind (geburt stichtag : Datum) (ausbildung gebrechenFrueh verheiratet : Bool) : Option Wertung :=
-  if Datum.lt stichtag ⟨1994, 7, 1⟩ then none
+def familienzulageKind (geburt stichtag : Datum) (schwer zurZusatzrente beantragt ausbildung gebrechenFrueh verheiratet : Bool) :
+    Option Wertung :=
+  if Datum.lt stichtag ⟨2015, 7, 1⟩ then none
   else some (
-    if !Datum.vollendetAmAnfang geburt stichtag 18 ||
+    if !(schwer && zurZusatzrente && beantragt) then .nein
+    else if !Datum.vollendetAmAnfang geburt stichtag 18 ||
         (ausbildung && !Datum.vollendetAmAnfang geburt stichtag 27) || gebrechenFrueh
     then (if verheiratet then .offen else .ja)
     else .nein)
 
 /-- Ausgewiesen (Beispiele). § 17 Abs 1: beide Seiten der Grenzen 18 und 27 (Geburt am 15. 5.; das Lebensjahr ist mit Ablauf des 14. 5. vollendet). -/
 theorem kind_alter :
-    familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 14⟩ false false false = some .ja ∧
-    familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 15⟩ false false false = some .nein ∧
-    familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 15⟩ true false false = some .ja ∧
-    familienzulageKind ⟨1999, 5, 15⟩ ⟨2026, 5, 14⟩ true false false = some .ja ∧
-    familienzulageKind ⟨1999, 5, 15⟩ ⟨2026, 5, 15⟩ true false false = some .nein ∧
-    familienzulageKind ⟨1980, 1, 1⟩ ⟨2026, 1, 1⟩ false true false = some .ja ∧
-    familienzulageKind ⟨2010, 1, 1⟩ ⟨2026, 1, 1⟩ false false true = some .offen ∧
-    familienzulageKind ⟨1990, 1, 1⟩ ⟨1994, 6, 30⟩ false false false = none := by decide
+    familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 14⟩ true true true false false false = some .ja ∧
+    familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 15⟩ true true true false false false = some .nein ∧
+    familienzulageKind ⟨2008, 5, 15⟩ ⟨2026, 5, 15⟩ true true true true false false = some .ja ∧
+    familienzulageKind ⟨1999, 5, 15⟩ ⟨2026, 5, 14⟩ true true true true false false = some .ja ∧
+    familienzulageKind ⟨1999, 5, 15⟩ ⟨2026, 5, 15⟩ true true true true false false = some .nein ∧
+    familienzulageKind ⟨1980, 1, 1⟩ ⟨2026, 1, 1⟩ true true true false true false = some .ja ∧
+    familienzulageKind ⟨2010, 1, 1⟩ ⟨2026, 1, 1⟩ true true true false false true = some .offen ∧
+    familienzulageKind ⟨2010, 1, 1⟩ ⟨2015, 6, 30⟩ true true true false false false = none ∧
+    familienzulageKind ⟨2010, 1, 1⟩ ⟨2015, 7, 1⟩ true true true false false false = some .ja := by decide
+
+/-- § 16 Abs 1: Ohne Schwerbeschädigung, ohne Zusatzrente oder ohne Antrag gibt es die Zulage für das Kind nicht. -/
+theorem kind_nur_mit_voraussetzungen (s z a : Bool) (h : (s && z && a) = false) (geburt : Datum) (au g v : Bool) :
+    familienzulageKind geburt ⟨2026, 1, 1⟩ s z a au g v = some .nein := by
+  have hd : Datum.lt ⟨2026, 1, 1⟩ ⟨2015, 7, 1⟩ = false := by decide
+  simp [familienzulageKind, hd, h]
+
+/-- Zu `kind_nur_mit_voraussetzungen`: ein Kind von 10 ohne Zusatzrente. -/
+example : familienzulageKind ⟨2016, 1, 1⟩ ⟨2026, 1, 1⟩ true false true false false false = some .nein :=
+  kind_nur_mit_voraussetzungen _ _ _ (by decide) _ _ _ _
 
 /-- § 17 Abs 3 KOVG: Für ein Kind wird die Familienzulage nur einmal geleistet: Unter mehreren Anspruchsberechtigten steht
 sie dem zu, der ausschließlich oder überwiegend sorgt. `sorgt` je Anspruch. Sorgt keiner oder mehr als einer, `none`.
@@ -234,7 +250,7 @@ def empfaenger (ansprueche : List (Nat × Bool)) : Option Nat :=
     | _ => none
 
 /-- § 17 Abs 3: der überwiegend Sorgende; ein einziger Anspruch braucht diese Frage nicht. -/
-theorem nur_einmal :
+theorem familienzulage_nur_einmal :
     empfaenger [(1, false), (2, true)] = some 2 ∧ empfaenger [(1, false)] = some 1 ∧
     empfaenger [(1, false), (2, false)] = none ∧ empfaenger [(1, true), (2, true)] = none ∧ empfaenger [] = none := by
   decide

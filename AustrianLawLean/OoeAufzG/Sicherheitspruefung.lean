@@ -22,7 +22,7 @@ Zitate (wörtlich):
 1. **‚Ab Inkrafttreten dieser Verordnung‘.** Nach dem Wortlaut wäre das die Verordnung 2010 (in Kraft seit 27. März 2010), deren
    Fristen dann 2011 bis 2013 abgelaufen wären, bevor § 6a im Text stand; näher liegt der 1. August 2025, an dem § 6a in Kraft
    trat. Das Modell entscheidet nicht: Es antwortet nur, wo beide Lesarten dasselbe ergeben, und sonst `offen`
-   (`lesarten_weichen_ab`). Für die spätere Lesart spricht die Kundmachung Oö. LGBl. Nr. 62/2025 (gelesen am 25. Dezember 2026):
+   (`sicherheitspruefung_lesarten_weichen_ab`). Für die spätere Lesart spricht die Kundmachung Oö. LGBl. Nr. 62/2025 (gelesen am 25. Dezember 2026):
    Nach ihrem Art. I Z 1 wird § 6a erst eingefügt, und Art. II Abs 1 lautet ‚Diese Verordnung tritt mit 1. August 2025 in Kraft.‘
    Eine eigene Regel zum Beginn der Fristen enthält sie nicht.
 2. **Umbauzeile.** Ob die Zeile für geänderte Aufzüge (drei Jahre) der Baujahrzeile vorgeht oder neben ihr gilt (dann bindet bei
@@ -61,7 +61,7 @@ Abfrage im RIS (Vwgh und Lvwg, Entscheidungstexte, Suchworte zu Aufzug, Sicherhe
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `lesarten_weichen_ab`
+-- Modultabelle: § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `sicherheitspruefung_lesarten_weichen_ab`
 
 namespace AustrianLawLean.OoeAufzG.Sicherheitspruefung
 
@@ -120,7 +120,7 @@ theorem fristJahre_monoton (a b m n : Nat) (h : a ≤ b) (ha : fristJahre a fals
 
 /-- Beide Lesarten führen zu zwei verschiedenen Antworten: am 1. Juni 2026 ist ein Aufzug mit Baujahr 1970 nach der neuen
     Lesart noch rechtzeitig, nach der alten nicht. -/
-theorem lesarten_weichen_ab :
+theorem sicherheitspruefung_lesarten_weichen_ab :
     rechtzeitigAb beginnNeu 1 ⟨2026, 6, 1⟩ = .ja ∧ rechtzeitigAb beginnAlt 1 ⟨2026, 6, 1⟩ = .nein ∧
       rechtzeitig 1970 false ⟨2026, 6, 1⟩ = .offen := by decide +kernel
 

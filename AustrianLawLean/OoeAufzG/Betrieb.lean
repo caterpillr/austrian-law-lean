@@ -200,6 +200,7 @@ def befreiungRechtzeitig (minutenNachNotruf : Nat) : Bool := decide (minutenNach
 /-- Längster Abstand zwischen zwei Betriebskontrollen. -/
 inductive Abstand where
   | betriebstag
+  | taeglich
   | eineWoche
   | vierMonate
   deriving DecidableEq, Repr
@@ -225,7 +226,7 @@ def kontrollAbstand (stichtag : Datum) : Anlage → Option Abstand
     | .person f o u l abs3 => if abs3 then .vierMonate else if abs2Erfuellt f o u l then .eineWoche else .betriebstag
     | .treppenschraeg => .eineWoche
     | .gueter => .eineWoche
-    | .fahrtreppeOderFahrsteig => .betriebstag)
+    | .fahrtreppeOderFahrsteig => .taeglich)
 
 /-! ## Überprüfung: Vorverlegung und Erstprüfung -/
 
@@ -346,7 +347,7 @@ example : kontrollAbstand ⟨2026, 1, 15⟩ (.person true false true true false)
 example : kontrollAbstand ⟨2026, 1, 15⟩ (.person false false false false true) = some .vierMonate := by decide
 example : kontrollAbstand ⟨2026, 1, 15⟩ .treppenschraeg = some .eineWoche := by decide
 example : kontrollAbstand ⟨2026, 1, 15⟩ .gueter = some .eineWoche := by decide
-example : kontrollAbstand ⟨2026, 1, 15⟩ .fahrtreppeOderFahrsteig = some .betriebstag := by decide
+example : kontrollAbstand ⟨2026, 1, 15⟩ .fahrtreppeOderFahrsteig = some .taeglich := by decide
 example : kontrollAbstand ⟨2017, 6, 30⟩ .gueter = none := by decide
 example : kontrollAbstand ⟨2017, 7, 1⟩ .gueter = some .eineWoche := by decide
 example := vier_monate_nur_mit_abs3 ⟨2026, 1, 15⟩ (.person false false false false true) (by decide)
