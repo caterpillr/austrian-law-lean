@@ -690,6 +690,7 @@ import AustrianLawLean.BEinstG.Beschaeftigungspflicht
 import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
 import AustrianLawLean.BEinstG.TaxeAllaussagen
+import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Bestattung.Uebersicht
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer

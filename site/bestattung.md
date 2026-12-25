@@ -43,6 +43,8 @@ Entscheidungen betreffen den Leichnam; zur Urne haben wir keine gefunden
 
 ## Urne und Grab
 
+<!-- SVG:urne-zuhause|Entscheidungsbaum: Darf die Urne nach Hause? Die neun Länder in vier Gruppen -->
+
 | Land | Urne daheim | Urne anderswo als am Friedhof | Mindestruhezeit | Gesetz und Modell |
 |---|---|---|---|---|
 | Burgenland | Nein. Bis zur Beisetzung bleibt die Urne beim Bestatter. | Beisetzen ist möglich, wenn keine privaten oder öffentlichen Interessen verletzt werden, nie in Gewässern. Vorher den Bürgermeister des Beisetzungsorts verständigen. | 10 Jahre | [§ 23](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020406/LBG40020406.html) · [§ 24](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020407/LBG40020407.html) · [§ 27](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020410/LBG40020410.html) · [Modell](AustrianLawLean/BgldLBG/Aussen.lean) · [Grab](AustrianLawLean/BgldLBG/Grab.lean) |

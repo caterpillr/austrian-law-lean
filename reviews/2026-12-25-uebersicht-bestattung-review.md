@@ -246,3 +246,6 @@ zweiten Lauf dort alle gültigen Mutanten getötet. Außer dem oben genannten ä
 
 **Geprüft:** betroffene Module mit `--wfail`, `check_sources.sh --ohne-tests`, Zitate-, Hinweis-, Stellen-, Kernlogik- und
 Hash-Prüfung, `test_ris.py`, `test_gesetze.py`, Seitentest (27 Zeilen). Kein Gate, kein Vollbau.
+
+**Zusätzlich:** Entscheidungsbaum ‚Darf die Urne nach Hause?‘ vor der zweiten Tabelle (`Bestattung/Diagramm`, 8 Knoten),
+eingetragen in `tools/DotExport.lean`. Mutation des Moduls: alle gültigen Mutanten getötet.
