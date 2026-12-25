@@ -1,0 +1,250 @@
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
+
+/-!
+# Oö. GVG 1994: Freizeitwohnsitze, Antrag, Sicherheitsleistung, Unwirksamkeit, Versteigerung und Strafen (§§ 7 bis 36)
+
+Fassung: RIS, Oö. Grundverkehrsgesetz 1994, Gesetzesnummer 10000413, Fassung vom 25. Dezember 2026, CC BY 4.0.
+Dokumentnummern: § 7 (`LOO40003919`), § 10 (`LOO40025107`), § 12 (`LOO40018981`), § 15 (`LOO40018982`), § 17
+(`LOO40018984`), § 20 (`LOO40018985`), § 21 (`LOO40018986`), § 35 (`LOO40014446`), § 36 (`LOO40003944`), Artikel II der Novelle LGBl. Nr. 85/2002 (`LOO40003948`).
+
+Zitate:
+* **§ 7 Abs 2 Z 2:** „durch nahe Angehörige (§ 2 Abs. 7), wobei bei einer Übertragung des Eigentums der Rechtsvorgänger
+  zumindest die letzten zehn Jahre Eigentümer des Grundstücks oder Grundstücksteiles gewesen sein muss“
+* **§ 7 Abs 2 Z 3:** „deren Gegenstand während der letzten fünf Jahre ausschließlich zu Freizeitwohnsitzzwecken genutzt
+  wurde.“
+* **§ 10 Abs 1:** „innerhalb von vier Wochen nach Entstehen des Rechtstitels oder nach Rechtskraft eines die
+  Genehmigungsbedürftigkeit feststellenden Bescheids nach § 11 bei der Behörde zu beantragen“
+* **§ 12 Abs 2:** „bis zu 15% des vereinbarten Entgelts oder, wenn kein Entgelt vereinbart ist, bis zu 72.000 Euro zu
+  bemessen.“
+* **§ 12 Abs 3:** „der maximal zehn Jahre ab Rechtskraft der Genehmigung betragen darf.“
+* **§ 15 Abs 1:** „Die Parteien sind jedoch an den Rechtstitel gebunden.“
+* **§ 21 Abs 2:** „Die Behörde hat über einen Antrag unverzüglich, spätestens binnen acht Wochen nach dessen Einlangen zu
+  entscheiden.“
+* **§ 35 Abs 3:** „Der Versuch ist strafbar.“
+
+## Geltungsbeginn
+
+§ 36 Abs 1 und 3: Das Gesetz gilt seit 1. Dezember 1994 nicht für Rechtstitel, die früher entstanden sind. Die hier
+modellierten Regeln folgen der Fassung seit der Novelle LGBl. Nr. 85/2002 (Artikel II Abs 1: „Dieses Landesgesetz tritt
+am 1. Jänner 2003 in Kraft.“); Funktionen mit Datum geben für frühere Ereignisse `none`. Die Fristen und Beträge der
+§§ 10, 12, 21 und 35 stimmen in den gelesenen Fassungen von 2010 und heute überein; frühere Änderungen der §§ 15, 17
+und 20 sind nicht gelesen. § 35 führt das RIS in der geltenden Fassung seit 2014.
+
+## Lesarten
+
+* Antragsfristen: `Grundlagen.GrundverkehrFrist.antragsfrist` (Ende am freien Tag nach § 33 Abs 2 AVG oder Art 5
+  EuFrÜb, sonst `offen`).
+* Behördenfristen (§§ 20 bis 22) und die Frist zur Leistung der Sicherheit: ob ein Ende am freien Tag verschoben wird, ist
+  offen.
+
+## Nicht modelliert
+
+* § 7 Abs 3 (Genehmigung nach den Verhältnissen im örtlichen Bereich), §§ 8, 9 (Ausländer), § 11, § 16 (Grundbuch),
+  §§ 18, 19, 23 bis 34.
+* § 12 Abs 4 (Verfall), Verschulden und Verjährung (§ 31 VStG).
+* Rechtsprechung: Die VwGH-Abfragen nach der Norm ergaben für die modellierten Fristen und Strafen keinen Rechtssatz;
+  LVwG und OGH nicht abgefragt.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 7 bis 36 Oö. GVG (Freizeitwohnsitze, Fristen, Versteigerung, Strafen) | `nahe_angehoerige_nur_nach_zehn_jahren`, `schweigen_gilt_als_genehmigung`
+
+namespace AustrianLawLean.OoeGVG.Verfahren
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-- Inkrafttreten der Fassung der Novelle LGBl. Nr. 85/2002. -/
+def fassungAb : Datum := ⟨2003, 1, 1⟩
+
+/-! ## Freizeitwohnsitz im Vorbehaltsgebiet (§ 7) -/
+
+/-- § 7 Abs 2: die Ausnahmen von der Unzulässigkeit. -/
+structure Freizeit where
+  /-- Z 1: Widmung Zweitwohnungsgebiet. -/
+  zweitwohnungsgebiet : Bool
+  /-- Z 2: Erwerb durch nahe Angehörige. -/
+  naheAngehoerige : Bool
+  /-- Z 2: Übertragung des Eigentums (nicht eines anderen Rechts). -/
+  eigentum : Bool
+  /-- Z 2: vollendete Jahre, die der Rechtsvorgänger Eigentümer war. -/
+  vorgaengerEigentumJahre : Nat
+  /-- Z 3: in den letzten fünf Jahren ausschließlich als Freizeitwohnsitz genutzt. -/
+  fuenfJahreFreizeit : Bool
+
+/-- § 7 Abs 1 und 2: Ist der Erwerb zu Freizeitwohnsitzzwecken an einem Baugrundstück im Vorbehaltsgebiet von der
+    Unzulässigkeit ausgenommen? Abs 3 (Genehmigung nach den örtlichen Verhältnissen) ist nicht geprüft. -/
+def ausgenommen (f : Freizeit) : Bool :=
+  f.zweitwohnungsgebiet
+    || (f.naheAngehoerige && (!f.eigentum || decide (10 ≤ f.vorgaengerEigentumJahre)))
+    || f.fuenfJahreFreizeit
+
+/-- Beim Eigentum hilft die Angehörigeneigenschaft allein erst nach zehn Jahren Eigentum des Rechtsvorgängers. -/
+theorem nahe_angehoerige_nur_nach_zehn_jahren (j : Nat) :
+    ausgenommen ⟨false, true, true, j, false⟩ = decide (10 ≤ j) := by
+  simp [ausgenommen]
+
+example : ausgenommen ⟨false, true, true, 9, false⟩ = false ∧ ausgenommen ⟨false, true, false, 0, false⟩ = true
+    ∧ ausgenommen ⟨false, false, true, 30, false⟩ = false := by decide
+
+/-! ## Antrag (§ 10) -/
+
+/-- § 10 Abs 1: Antrag binnen vier Wochen (28 Tage) nach dem Entstehen des Rechtstitels oder der Rechtskraft des
+    Feststellungsbescheids nach § 11; `beginn` ist der maßgebende Tag. -/
+def antragRechtzeitig (beginn tag : Datum) : Option Wertung :=
+  if Datum.lt beginn fassungAb then none
+  else some (antragsfrist beginn (Datum.plusTage beginn 28) tag)
+
+/-- Titel am 1. Juli 2026: der 29. Juli ist der 28. Tag, der 30. Juli zu spät. -/
+example : antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 29⟩ = some .ja
+    ∧ antragRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 30⟩ = some .nein
+    ∧ antragRechtzeitig ⟨2002, 7, 1⟩ ⟨2002, 7, 2⟩ = none := by decide +kernel
+
+/-! ## Sicherheitsleistung (§ 12) -/
+
+/-- § 12 Abs 2: Höchstbetrag der Sicherheitsleistung in Cent (ohne vereinbartes Entgelt: 72 000 Euro). -/
+def sicherheitHoechstCent (entgeltCent : Option Nat) : Nat :=
+  match entgeltCent with
+  | some e => e * 15 / 100
+  | none => 7200000
+
+/-- Ohne Entgelt höchstens 72 000 Euro (anders als in anderen Ländern, die 72 700 Euro nennen). -/
+example : sicherheitHoechstCent none = 7200000 ∧ sicherheitHoechstCent (some 10000000) = 1500000 := by decide
+
+/-- § 12 Abs 2: Die Sicherheit ist innerhalb von drei Monaten nach behördlicher Aufforderung zu leisten. -/
+def sicherheitRechtzeitig (aufforderung tag : Datum) : Option Wertung :=
+  if Datum.lt aufforderung fassungAb then none
+  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate aufforderung 3) tag)
+
+example : sicherheitRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ = some .ja
+    ∧ sicherheitRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 2⟩ = some .nein := by decide +kernel
+
+/-- § 12 Abs 3: Ein Haftungszeitraum der Sicherheit für den Verwendungszweck ist zulässig, wenn er höchstens zehn Jahre
+    ab Rechtskraft der Genehmigung beträgt. -/
+def haftungszeitraumZulaessig (rechtskraft ende : Datum) : Bool :=
+  Datum.le ende (Datum.plusJahre rechtskraft 10)
+
+example : haftungszeitraumZulaessig ⟨2026, 3, 1⟩ ⟨2036, 3, 1⟩ = true
+    ∧ haftungszeitraumZulaessig ⟨2026, 3, 1⟩ ⟨2036, 3, 2⟩ = false := by decide +kernel
+
+/-! ## Schwebezustand (§§ 15, 17) -/
+
+/-- Stand der Genehmigung. -/
+inductive Stand where
+  /-- Noch nicht erteilt. -/
+  | ausstehend
+  /-- Erteilt. -/
+  | erteilt
+  /-- Versagt. -/
+  | versagt
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 1: Die Parteien sind gebunden, solange nicht versagt ist. -/
+def gebunden (s : Stand) : Bool := s != .versagt
+
+/-- § 15 Abs 1: Der Rechtstitel darf erst mit Genehmigung ausgeübt werden. -/
+def ausuebbar (s : Stand) : Bool := s == .erteilt
+
+theorem schwebezustand : gebunden .ausstehend = true ∧ ausuebbar .ausstehend = false := by decide
+
+/-- § 15 Abs 2 und § 17 Abs 1: Antrag binnen vier Wochen nach der Aufforderung der Behörde. -/
+def nachAufforderung (aufforderung tag : Datum) : Option Wertung := antragRechtzeitig aufforderung tag
+
+/-- § 18 Abs 2: Verweigerung der Rückabwicklung. Kannte der Rechtsvorgänger nur eines von beiden (Erfordernis oder
+    Fehlen der Voraussetzungen), ist offen, ob das „oder“ eine Unkenntnis genügen lässt. -/
+def rueckabwicklungVerweigerbar (kannteErfordernis kannteFehlen : Bool) : Wertung :=
+  match kannteErfordernis, kannteFehlen with
+  | false, false => .ja
+  | true, true => .nein
+  | _, _ => .offen
+
+example : rueckabwicklungVerweigerbar false false = .ja ∧ rueckabwicklungVerweigerbar true true = .nein
+    ∧ rueckabwicklungVerweigerbar true false = .offen := by decide
+
+/-! ## Versteigerung und Überbot (§§ 20 bis 22) -/
+
+/-- § 20 Abs 2 und 3: Was innerhalb der Fristen beim Exekutionsgericht vorliegt. -/
+inductive Nachweis where
+  /-- Rechtskräftig genehmigungsfrei festgestellt oder genehmigt. -/
+  | genehmigt
+  /-- Erklärung nach § 16 Abs 1 Z 3 vorgelegt. -/
+  | erklaerung
+  /-- Rechtskräftig versagt. -/
+  | versagt
+  /-- Kein Bescheid der Behörde binnen vier Monaten nach dem Antrag. -/
+  | keinBescheid
+  deriving DecidableEq, Repr
+
+/-- § 20 Abs 2 und 3: Zuschlag wirksam (`true`) oder auf Antrag neue Versteigerung. `eingereicht`: in der Frist wurde
+    ein Antrag gestellt oder eine Erklärung vorgelegt. -/
+def zuschlagWirksam (eingereicht : Bool) (n : Nachweis) : Bool := eingereicht && n != .versagt
+
+theorem ohne_eingabe_neu (n : Nachweis) : zuschlagWirksam false n = false := rfl
+
+/-- Bleibt die Behörde vier Monate säumig, wird der Zuschlag wirksam. -/
+theorem saeumnis_macht_wirksam : zuschlagWirksam true .keinBescheid = true := by decide
+
+/-- § 20 Abs 2: die vier Monate. -/
+def bescheidInDerFrist (einlangen tag : Datum) : Option Wertung :=
+  if Datum.lt einlangen fassungAb then none
+  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 4) tag)
+
+example : bescheidInDerFrist ⟨2026, 4, 1⟩ ⟨2026, 8, 3⟩ = some .offen
+    ∧ bescheidInDerFrist ⟨2026, 4, 1⟩ ⟨2026, 8, 4⟩ = some .nein := by decide +kernel
+
+/-- § 21 Abs 2: Antrag beim Versteigerungsverfahren binnen vier Wochen nach der Bekanntmachung. -/
+def antragNeuerTermin (bekanntmachung tag : Datum) : Option Wertung := antragRechtzeitig bekanntmachung tag
+
+/-- § 21 Abs 2: Entscheidet die Behörde nicht binnen acht Wochen (56 Tage), gilt die Genehmigung als erteilt. -/
+def giltAlsErteilt (einlangen tag : Datum) : Option Wertung :=
+  if Datum.lt einlangen fassungAb then none
+  else some (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage einlangen 56) tag))
+
+/-- Am 57. Tag ohne Entscheidung gilt die Genehmigung als erteilt. -/
+theorem schweigen_gilt_als_genehmigung :
+    giltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 10, 28⟩ = some .ja ∧ giltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 10, 27⟩ = some .nein := by
+  decide +kernel
+
+/-- § 21 Abs 1: Bieten dürfen Gebietskörperschaften ohne Nachweis, andere nur mit Nachweis. -/
+def bietberechtigt (gebietskoerperschaft nachweis : Bool) : Bool := gebietskoerperschaft || nachweis
+
+example : bietberechtigt true false = true ∧ bietberechtigt false false = false := by decide
+
+/-- § 21 Abs 3: Mindestens sechs Monate zwischen Bekanntmachung und neuem Termin. -/
+def terminAbstandGenuegt (bekanntmachung termin : Datum) : Bool :=
+  Datum.le (Datum.plusMonate bekanntmachung 6) termin
+
+example : terminAbstandGenuegt ⟨2026, 1, 8⟩ ⟨2026, 7, 8⟩ = true ∧ terminAbstandGenuegt ⟨2026, 1, 8⟩ ⟨2026, 7, 7⟩ = false := by
+  decide +kernel
+
+/-! ## Strafen (§ 35) -/
+
+/-- § 35 Abs 1 Z 1 bis 6. -/
+inductive Uebertretung where
+  /-- Z 1: Nutzung entgegen der abgegebenen Erklärung. -/
+  | erklaerungswidrigeNutzung
+  /-- Z 2: Antrag nicht fristgerecht. -/
+  | antragVersaeumt
+  /-- Z 3: Ausübung des Rechts vor Genehmigung. -/
+  | ausuebung
+  /-- Z 4: unrichtige Angaben zur Umgehung. -/
+  | unrichtigeAngaben
+  /-- Z 5: Gebote, Verbote und Auflagen. -/
+  | auflagen
+  /-- Z 6: Auskunfts- und Nachweispflichten. -/
+  | auskunft
+  deriving DecidableEq, Repr
+
+/-- § 35 Abs 2: Höchste Geldstrafe in Euro. -/
+def hoechststrafeEuro : Uebertretung → Nat
+  | .auskunft => 3600
+  | _ => 36000
+
+/-- Nur die Verletzung der Auskunftspflichten ist auf 3 600 Euro beschränkt. -/
+theorem nur_auskunft_niedrig (u : Uebertretung) : hoechststrafeEuro u = 3600 ↔ u = .auskunft := by
+  cases u <;> decide
+
+end AustrianLawLean.OoeGVG.Verfahren
