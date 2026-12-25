@@ -130,9 +130,11 @@ open TSchG.Hundehaltung in
     habe noch keinen Kurs gemacht. Geht das so?
     **Antwort:** Nein, wer die Haltung eines Hundes ab dem 1. Juli 2026 anstrebt, braucht vor der Aufnahme
     der Haltung einen Kurs im Ausmaß von mindestens vier Unterrichtseinheiten zu je 60 Minuten
-    (§ 13 Abs 4 TSchG). Die zweistündige Praxiseinheit mit dem Hund entfällt bei einem Welpen unter sechs
+    (§ 13 Abs 4 TSchG), außer eine Ausnahme nach § 2a Abs 5 der 2. Tierhaltungsverordnung trifft zu (etwa für
+    Tierärztinnen). Die zweistündige Praxiseinheit mit dem Hund entfällt bei einem Welpen unter sechs
     Monaten, wäre er sechs Monate alt, wäre sie innerhalb eines Jahres nachzuweisen. -/
 theorem frage_erster_hund_ohne_kurs :
+    kursBefreit ⟨2026, 9, 1⟩ false none .nein false = .nein ∧
     sachkunde ⟨2026, 9, 1⟩ 0 = .nichtErfuellt ∧ sachkunde ⟨2026, 9, 1⟩ 4 = .erfuellt ∧
     praxiseinheit ⟨2026, 9, 1⟩ 4 ⟨2026, 9, 1⟩ none 0 = .nichtErforderlich ∧
     praxiseinheit ⟨2026, 9, 1⟩ 6 ⟨2026, 9, 1⟩ none 0 = .erfuellt := by

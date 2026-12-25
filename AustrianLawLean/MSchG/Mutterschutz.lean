@@ -3,7 +3,7 @@
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. MSchG 1979 § 3 (`NOR40262510`), § 5 (`NOR40057689`),
 § 10 (`NOR40178133`), § 15 (`NOR40255811`), § 15a (`NOR40255812`), § 15h (`NOR40255815`),
-§ 15i (`NOR40255816`), § 15j (`NOR40178140`).
+§ 15i (`NOR40255816`), § 15j (`NOR40178140`). § 15b (`NOR40255813`, geltende Fassung am 25. Dezember 2026).
 
 Zitate:
 * **§ 3 Abs 1 MSchG:** „Werdende Mütter dürfen in den letzten acht Wochen vor der voraussichtlichen
@@ -41,6 +41,11 @@ Zitate:
 * **§ 15 Abs 1a Satz 1 MSchG:** „Abweichend von Abs. 1 hat die Dienstnehmerin Anspruch auf Karenz bis zur
   Vollendung des 24. Lebensmonats des Kindes, wenn sie im Zeitpunkt der Meldung alleinerziehend ist.“
 * **§ 15 Abs 2 MSchG:** „Die Karenz muss mindestens zwei Monate betragen.“
+* **§ 15 Abs 3a MSchG:** „Hat der andere Elternteil keinen Anspruch auf Karenz und meldet die Dienstnehmerin den
+  Karenzantritt frühestens nach Ablauf von zwei Monaten ab Ende der Frist gem. § 5 Abs. 1, verlängert sich der
+  Karenzanspruch bis zum Ablauf des 24. Lebensmonats des Kindes.“ (§ 2 Abs 5a VKG regelt dasselbe für den Vater.)
+* **§ 15b Abs 1 MSchG (Auszug):** „Die Dienstnehmerin kann mit dem Dienstgeber vereinbaren, dass sie drei Monate ihrer
+  Karenz aufschiebt und bis zum Ablauf des siebenten Lebensjahres des Kindes verbraucht“
 * **§ 15a Abs 1 Satz 1 bis 3 MSchG:** „Die Karenz kann zweimal mit dem Vater geteilt werden. Teilen die
   Eltern die Karenz, so verlängert sich der Karenzanspruch bis zum Ablauf des 24. Lebensmonats des
   Kindes. Jeder Teil der Karenz der Dienstnehmerin muss mindestens zwei Monate betragen.“
@@ -116,7 +121,8 @@ früher hier genannten Abfragen (`"MSchG §10"` u. a.) lieferten nur das Markens
   oder wird die Bandbreite nicht eingehalten (§ 15i verlangt sie ebenso), gibt es weder Rechtsanspruch
   noch Vereinbarung (`.ausgeschlossen`).
 * **Karenz länger bei Teilung (`karenz_geteilt_laenger`):** 22 Lebensmonate allein, 24 bei Teilung mit dem
-  anderen Elternteil oder als Alleinerziehende.
+  anderen Elternteil oder als Alleinerziehende. Bis 24 reicht sie auch ohne beides, wenn der andere Elternteil keinen
+  Anspruch hat und spät genug gemeldet wird (`karenz_ohne_anderen_anspruch`, § 15 Abs 3a).
 
 **Annahmen:** Zeiten sind ganze Wochen bzw. Monate; „bis zum Ablauf von vier Monaten“ heißt: weniger als
 vier Monate seit der Entbindung nach § 902 Abs 2 ABGB, also einschließlich des Tages, der dem Entbindungstag
@@ -127,13 +133,12 @@ Bekanntgabe rechtzeitig war, ist ein Parameter.
 ## Nicht modelliert
 
 * Die Betriebsstilllegung ohne Gerichtszustimmung (§ 10 Abs 3 Satz 4: nach der Stilllegung des Betriebes
-  ist eine Zustimmung des Gerichts nicht erforderlich) und die Verlängerung des Karenzanspruchs auf 24
-  Lebensmonate bei späterem Karenzantritt, wenn der andere Elternteil keinen Anspruch hat (§ 15 Abs 3a).
+  ist eine Zustimmung des Gerichts nicht erforderlich).
 * Entlassungsschutz (§ 12), Verwendungswechsel (§§ 4, 6), Wochengeld, Beschäftigungsverbote nach der
   Entbindung bei Arbeitsunfähigkeit (§ 5 Abs 2), Ruhezeiten und Stillzeit.
 * Die Freistellung nach § 3 Abs 3 vor der Entbindung (OGH RS0070615: dann keine Verlängerung nach der
   Entbindung; `Schutzfristen.verkuerzungTage`) und die tagesgenaue Rechnung (`MSchG/Schutzfristen`).
-* Meldefristen der Karenz (§ 15 Abs 3), aufgeschobene Karenz (§ 15b), Karenz der Adoptiv- und
+* Meldefristen der Karenz (§ 15 Abs 3), die aufgeschobene Karenz außer den Fristen des § 15b Abs 1 (`VKG.Karenz.aufschiebenMoeglich`), Karenz der Adoptiv- und
   Pflegemutter (§ 15c), Teilzeit bei Kinderbetreuung im Einzelnen (§ 15j Abs 2 bis 10), die
   Ausschöpfung des Anspruchs nach § 15h (§ 15i), das Höchstausmaß bei Schuleintritt nach dem siebten Lebensjahr als Eingabe.
 * Der Kündigungsschutz bei Karenz (§ 15 Abs 4) und Teilzeit (§ 15n), siehe `MSchG/KarenzSchutz`, und die Kündigung im
@@ -308,6 +313,17 @@ theorem karenz_geteilt_laenger :
     karenzEndeLebensmonat false false = 22 ∧ karenzEndeLebensmonat false true = 24 ∧
     karenzEndeLebensmonat true false = 24 := by
   decide
+
+/-- § 15 Abs 3a MSchG und § 2 Abs 5a VKG: Hat der andere Elternteil keinen Anspruch (`andererOhneAnspruch`) und wird der
+    Antritt frühestens zwei Monate nach Ende der Schutzfrist gemeldet (`meldungNachZweiMonaten`), reicht die Karenz bis zum
+    24. Lebensmonat; sonst gilt `karenzEndeLebensmonat`. -/
+def karenzEndeMitAbs3a (andererOhneAnspruch meldungNachZweiMonaten alleinerziehend geteilt : Bool) : Nat :=
+  if andererOhneAnspruch && meldungNachZweiMonaten then 24 else karenzEndeLebensmonat alleinerziehend geteilt
+
+/-- 24 Lebensmonate genau bei Teilung, Alleinerziehen oder fehlendem Anspruch mit später Meldung, sonst 22. -/
+theorem karenz_ohne_anderen_anspruch (o m a g : Bool) :
+    karenzEndeMitAbs3a o m a g = if (o && m) || a || g then 24 else 22 := by
+  cases o <;> cases m <;> cases a <;> cases g <;> decide
 
 /-! ## Elternteilzeit (§§ 15h, 15j) -/
 

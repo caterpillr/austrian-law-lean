@@ -115,6 +115,21 @@
       "historisch": [
         "LOO40003435"
       ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000224",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40024871",
+      "hash": "sha256:04ee1a526f3c640fdb0b36130730e0a746e9ac4deb8d78d5d68ed4fad834a6f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Grab.lean"
+      ],
+      "notiz": "Abs 5: Reihenfolge der nächsten Angehörigen"
     }
   ]
 }

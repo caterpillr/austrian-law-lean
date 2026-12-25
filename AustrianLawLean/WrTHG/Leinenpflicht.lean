@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Geregelt
+
 /-!
 # Wiener Tierhaltegesetz: Leine, Maulkorb und Haftpflichtversicherung (§§ 2, 5, 6, 15 Wiener Tierhaltegesetz)
 
@@ -194,5 +196,8 @@ example :
     verletzt { einsatzhund := true } { oeffentlicherOrt := true } ⟨false, false⟩ = [] ∧
     verantwortlich true = .halter ∧ verantwortlich false = .verwahrer := by
   decide
+
+/-- Höchstzahl an Hunden: in den gelesenen Wiener Bestimmungen keine. -/
+def hoechstzahl : Grundlagen.Geregelt Nat := .schweigt "keine Höchstzahl in den gelesenen Wiener Bestimmungen"
 
 end AustrianLawLean.WrTHG.Leinenpflicht

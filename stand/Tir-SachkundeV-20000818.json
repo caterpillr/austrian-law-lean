@@ -1,0 +1,23 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000818",
+  "indizes": [
+    "4020 Sicherheitspolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. Sachkundenachweis-V",
+      "gesetzesnummer": "20000818",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40043782",
+      "hash": "sha256:1d314c2e6cd327c7f73019fa013c5eab9711d24d9086dbe5564ce387b9734815",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirLPG/Hundehaltung.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}
