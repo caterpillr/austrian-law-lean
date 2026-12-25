@@ -31,7 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 (Norm „SchVG“ bei VfGH, VwGH, OGH und BVwG): keine Entscheidung zu den §§ 21 bis 28.
+Abgefragt am 25. Dezember 2026 (Norm „SchVG“ bei VfGH, VwGH, OGH und BVwG): keine Entscheidung zu den §§ 21 bis 28. Die Volltextsuche ‚Schülervertretungengesetz‘ findet nur die
+drei in `SchVG.Wahl` genannten Entscheidungen des BVwG.
 
 ## Befunde
 
@@ -49,6 +50,8 @@ Abgefragt am 25. Dezember 2026 (Norm „SchVG“ bei VfGH, VwGH, OGH und BVwG): 
   zu einem Schulartbereich des § 6 Abs 1 gehören, sagt § 21 nicht.
 * § 24 Abs 1: „binnen weiterer zwei Wochen“ rechnet nach dem Wortlaut ab dem Ende der ersten zwei Wochen oder ab der Einberufung; das
   Modell lässt beides offen (`abwahlSitzungRechtzeitig`).
+* § 24 Abs 1 Satz 3: Die vom Ministerium einberufene Sitzung hat „innerhalb weiterer zwei Wochen“ stattzufinden. Das ist derselbe
+  Ausdruck wie in Satz 2; `ministerSitzungRechtzeitig` rechnet deshalb wie `abwahlSitzungRechtzeitig`.
 * § 22: Die einfache Mehrheit der abgegebenen gültigen Stimmen ist als mehr als die Hälfte gelesen (**Lesart**).
 
 **Annahmen (Lesarten):** (1) „Eines Drittels“ und „zwei Drittel“ heißen mindestens so viele, dass drei mal die Zahl der Anwesenden
@@ -68,6 +71,10 @@ gerechnet, nicht als Uhrzeiten. Die Beispiele liegen in 2026 und 2027.
 @nicht-modelliert p22/t1/satz3: Wahlvorsitz (ältestes Mitglied), keine Rechenregel
 @nicht-modelliert p22/t1/satz5: Wahlen bis zum Ende der Sitzung zulässig, keine eigene Funktion
 @nicht-modelliert p22/t1/satz6: Sitzungsvorsitz, keine Rechenregel
+@nicht-modelliert p23/abs1/satz1: Rücktrittsrecht in einer internen Sitzung, keine Rechenregel
+@nicht-modelliert p27/abs2/satz1: Stimmabgabe durch die Post
+@nicht-modelliert p27/abs2/satz2: Ermächtigung zur Verordnung über die Frist
+@nicht-modelliert p27/abs2/satz4: Hinweis auf die Kundmachung, ohne Zahl oder Frist
 @nicht-modelliert p27/abs1: Ersetzung von Behörden und Personen für die §§ 7 bis 20, keine eigene Regel
 @nicht-modelliert p28/t1/satz2: Losentscheid wie § 22 (`wahlausgang`)
 @nicht-modelliert p28/t1/satz3: Wahlvorsitz, keine Rechenregel
@@ -125,32 +132,38 @@ def zweiDrittel (gesamt n : Nat) : Bool := decide (2 * gesamt ≤ 3 * n)
 /-- Mindestens ein Drittel von `gesamt`. -/
 def einDrittel (gesamt n : Nat) : Bool := decide (gesamt ≤ 3 * n)
 
-/-- @key p22/t1/satz1, p22/t1/satz4, p28/t1/satz1
+/-- @key p22/t1/satz1, p22/t1/satz4, p28/t1/satz1, p28/t1/satz4, p23/abs1/satz3, p23/abs2/satz3
     § 22 und § 28: Wählen darf die Vertretung bei Anwesenheit von mindestens zwei Dritteln. Waren zu Sitzungsbeginn weniger da,
     darf sie nach dem Verstreichen einer Stunde bei mindestens der Hälfte wählen, wenn jeder Schulartbereich vertreten ist.
-    `gesamt` sind alle Mitglieder, `zuBeginn` und `jetzt` die Anwesenden, `minuten` seit Sitzungsbeginn. -/
-def wahlenDurchfuehrbar (gesamt zuBeginn jetzt minuten : Nat) (jederBereichVertreten : Bool) : Bool :=
-  zweiDrittel gesamt jetzt ||
-    (!zweiDrittel gesamt zuBeginn && decide (60 ≤ minuten) && decide (gesamt ≤ 2 * jetzt) && jederBereichVertreten)
+    `gesamt` sind alle Mitglieder, `zuBeginn` und `jetzt` die Anwesenden, `minuten` seit Sitzungsbeginn. Mehr Anwesende als
+    Mitglieder ist unmöglich (`offen`). § 23 Abs 1 und 2 verweisen für Neuwahlen auf § 22. -/
+def wahlenDurchfuehrbar (gesamt zuBeginn jetzt minuten : Nat) (jederBereichVertreten : Bool) : Wertung :=
+  if gesamt < jetzt ∨ gesamt < zuBeginn then .offen
+  else if zweiDrittel gesamt jetzt ||
+      (!zweiDrittel gesamt zuBeginn && decide (60 ≤ minuten) && decide (gesamt ≤ 2 * jetzt) && jederBereichVertreten)
+  then .ja else .nein
 
 /-- Mit zwei Dritteln darf immer gewählt werden. -/
-theorem wahlen_mit_zwei_dritteln (g z j m : Nat) (b : Bool) (h : 2 * g ≤ 3 * j) : wahlenDurchfuehrbar g z j m b = true := by
-  simp [wahlenDurchfuehrbar, zweiDrittel, h]
+theorem wahlen_mit_zwei_dritteln (g z j m : Nat) (b : Bool) (h : 2 * g ≤ 3 * j) (hj : j ≤ g) (hz : z ≤ g) :
+    wahlenDurchfuehrbar g z j m b = .ja := by
+  have e : ¬ (g < j ∨ g < z) := by omega
+  simp [wahlenDurchfuehrbar, zweiDrittel, h, e]
 
 /-- Die 29 Mitglieder der Bundesschülervertretung: 20 sind zwei Drittel, 19 nicht. Mit 15 (die Hälfte) erst nach 60 Minuten und
     nur mit jedem Bereich; mit 14 nie; wer zu Beginn zwei Drittel hatte, bekommt die Erleichterung nicht. -/
 theorem wahlen_nach_einer_stunde :
-    wahlenDurchfuehrbar 29 20 20 0 false = true ∧ wahlenDurchfuehrbar 29 19 19 0 true = false ∧
-      wahlenDurchfuehrbar 29 15 15 59 true = false ∧ wahlenDurchfuehrbar 29 15 15 60 true = true ∧
-      wahlenDurchfuehrbar 29 15 15 60 false = false ∧ wahlenDurchfuehrbar 29 14 14 600 true = false ∧
-      wahlenDurchfuehrbar 29 20 15 90 true = false := by
+    wahlenDurchfuehrbar 29 20 20 0 false = .ja ∧ wahlenDurchfuehrbar 29 19 19 0 true = .nein ∧
+      wahlenDurchfuehrbar 29 15 15 59 true = .nein ∧ wahlenDurchfuehrbar 29 15 15 60 true = .ja ∧
+      wahlenDurchfuehrbar 29 15 15 60 false = .nein ∧ wahlenDurchfuehrbar 29 14 14 600 true = .nein ∧
+      wahlenDurchfuehrbar 29 20 15 90 true = .nein ∧
+      wahlenDurchfuehrbar 29 30 30 0 true = .offen := by
   decide
 
 /-- Die vier Mitglieder der Zentrallehranstaltenschülervertretung (§ 28): drei genügen sofort; mit zwei erst nach einer Stunde und
     mit jedem Bereich. -/
 theorem zentral_wahlen :
-    wahlenDurchfuehrbar 4 3 3 0 false = true ∧ wahlenDurchfuehrbar 4 2 2 59 true = false ∧
-      wahlenDurchfuehrbar 4 2 2 60 true = true ∧ wahlenDurchfuehrbar 4 2 2 60 false = false := by
+    wahlenDurchfuehrbar 4 3 3 0 false = .ja ∧ wahlenDurchfuehrbar 4 2 2 59 true = .nein ∧
+      wahlenDurchfuehrbar 4 2 2 60 true = .ja ∧ wahlenDurchfuehrbar 4 2 2 60 false = .nein := by
   decide
 
 /-- Ergebnis eines Wahlgangs. -/
@@ -199,9 +212,9 @@ def antragGenuegtLesartB (amt : Amt) (alle bereich antragsteller : Nat) : Bool :
 
 /-- @key p24/abs1/satz1, p24/abs2
     Antrag auf Abwahl: `ja` oder `nein`, wenn beide Lesarten übereinstimmen, sonst `offen`. Mehr Antragsteller, als es
-    Berechtigte gibt, ist eine unmögliche Eingabe (`offen`). -/
+    Berechtigte gibt, oder ein Bereich, der größer ist als die Vertretung, ist eine unmögliche Eingabe (`offen`). -/
 def antragAusreichend (amt : Amt) (alle bereich antragsteller : Nat) : Wertung :=
-  if alle < antragsteller ∨ (amt = .stellvertreter ∧ bereich < antragsteller) then .offen else
+  if alle < antragsteller ∨ alle < bereich ∨ (amt = .stellvertreter ∧ bereich < antragsteller) then .offen else
   let a := antragGenuegtLesartA alle antragsteller
   let b := antragGenuegtLesartB amt alle bereich antragsteller
   if a == b then (if a then .ja else .nein) else .offen
@@ -226,18 +239,22 @@ theorem schvg_antrag_grenzen :
 /-- @key p24/abs3, p24/abs4
     Abwahl: beim Bundesschulsprecher Anwesenheit von zwei Dritteln aller Mitglieder und einfache Mehrheit; beim Stellvertreter
     Anwesenheit von zwei Dritteln der Mitglieder des Bereichs, und nur diese stimmen. `anwesend` und `ja`, `gueltig` sind die
-    Stimmberechtigten und Stimmen. -/
-def abgewaehlt (amt : Amt) (alle bereich anwesend ja gueltig : Nat) : Bool :=
+    Stimmberechtigten und Stimmen. Unmögliche Zahlen (Bereich größer als die Vertretung, mehr Anwesende als Berechtigte, mehr
+    gültige Stimmen als Anwesende, mehr Ja-Stimmen als gültige) sind `offen`. -/
+def abgewaehlt (amt : Amt) (alle bereich anwesend ja gueltig : Nat) : Wertung :=
   let basis := match amt with
     | .bundesschulsprecher => alle
     | .stellvertreter => bereich
-  zweiDrittel basis anwesend && decide (gueltig < 2 * ja)
+  if (amt = .stellvertreter ∧ alle < bereich) ∨ basis < anwesend ∨ anwesend < gueltig ∨ gueltig < ja then .offen
+  else if zweiDrittel basis anwesend && decide (gueltig < 2 * ja) then .ja else .nein
 
-/-- Bundesschulsprecher: 20 von 29 anwesend und Mehrheit; beim Stellvertreter sechs von neun. Gleichstand wählt nicht ab. -/
+/-- Bundesschulsprecher: 20 von 29 anwesend und Mehrheit; beim Stellvertreter sechs von neun. Gleichstand wählt nicht ab;
+    mehr Anwesende als Berechtigte sind unmöglich. -/
 theorem schvg_abwahl_grenzen :
-    abgewaehlt .bundesschulsprecher 29 9 20 11 20 = true ∧ abgewaehlt .bundesschulsprecher 29 9 19 19 19 = false ∧
-      abgewaehlt .stellvertreter 29 9 6 4 6 = true ∧ abgewaehlt .stellvertreter 29 9 5 5 5 = false ∧
-      abgewaehlt .bundesschulsprecher 29 9 20 10 20 = false := by
+    abgewaehlt .bundesschulsprecher 29 9 20 11 20 = .ja ∧ abgewaehlt .bundesschulsprecher 29 9 19 19 19 = .nein ∧
+      abgewaehlt .stellvertreter 29 9 6 4 6 = .ja ∧ abgewaehlt .stellvertreter 29 9 5 5 5 = .nein ∧
+      abgewaehlt .bundesschulsprecher 29 9 20 10 20 = .nein ∧ abgewaehlt .stellvertreter 29 9 10 6 10 = .offen ∧
+      abgewaehlt .bundesschulsprecher 29 9 20 21 20 = .offen := by
   decide
 
 /-- @key p24/abs1/satz1
@@ -249,10 +266,12 @@ def abwahlEinberufungRechtzeitig (antrag einberufung : Datum) : Wertung :=
 
 /-- @key p24/abs1/satz2
     § 24 Abs 1 Satz 2: Die Sitzung findet binnen weiterer zwei Wochen statt: gerechnet ab dem Ende der ersten zwei Wochen (bis
-    Tag 28 ab Antrag) oder ab der Einberufung; wo die beiden auseinandergehen, `offen`. -/
+    Tag 28 ab Antrag) oder ab der Einberufung; wo die beiden auseinandergehen, `offen`. Eine Sitzung vor der Einberufung ist
+    `nein`, eine Einberufung vor dem Antrag unmöglich (`offen`). -/
 def abwahlSitzungRechtzeitig (antrag einberufung sitzung : Datum) : Wertung :=
   if unzaehlbar antrag || unzaehlbar einberufung || unzaehlbar sitzung then .offen else
-  if Datum.lt sitzung antrag then .nein else
+  if Datum.lt einberufung antrag then .offen else
+  if Datum.lt sitzung einberufung then .nein else
   let spaet := Regel.avg33.verschiebe (argKalender .offen) true
   let abFrist := (Ende.aus (antrag.toTag + 28) (spaet (spaet (antrag.toTag + 14) + 14))).rechtzeitig sitzung.toTag
   let abEinberufung := (fristOffen (einberufung.toTag + 14)).rechtzeitig sitzung.toTag
@@ -279,19 +298,19 @@ theorem abwahl_fristen :
 def ministerMussEinberufen (unterblieben : Bool) (antrag : Wertung) : Wertung := if unterblieben then antrag else .nein
 
 /-- @key p24/abs1/satz3
-    Die vom Minister einberufene Sitzung findet innerhalb weiterer zwei Wochen nach seiner Einberufung statt (**Lesart** zum
-    Beginn). -/
-def ministerSitzungRechtzeitig (einberufung sitzung : Datum) : Wertung :=
-  if unzaehlbar einberufung || unzaehlbar sitzung then .offen else
-  if Datum.lt sitzung einberufung then .nein else
-  (fristOffen (einberufung.toTag + 14)).rechtzeitig sitzung.toTag
+    Die vom Ministerium einberufene Sitzung hat „innerhalb weiterer zwei Wochen“ stattzufinden. Derselbe Ausdruck wie in Satz 2,
+    daher dieselbe Rechnung: ab dem Ende der ersten zwei Wochen ab Antrag oder ab der Einberufung, sonst `offen`. -/
+def ministerSitzungRechtzeitig (antrag einberufung sitzung : Datum) : Wertung :=
+  abwahlSitzungRechtzeitig antrag einberufung sitzung
 
-/-- Ohne Unterbleiben keine Pflicht; Einberufung am 2. November 2026: Sitzung bis 16. November. -/
+/-- Ohne Unterbleiben keine Pflicht. Antrag am 2. November 2026, Einberufung durch das Ministerium am 17. November: Sitzung bis
+    30. November sicher, am 1. Dezember offen, am 2. Dezember zu spät. -/
 theorem minister_beispiele :
     ministerMussEinberufen false .ja = .nein ∧ ministerMussEinberufen true .ja = .ja ∧ ministerMussEinberufen true .offen = .offen ∧
-      ministerSitzungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 16⟩ = .ja ∧
-      ministerSitzungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 17⟩ = .nein ∧
-      ministerSitzungRechtzeitig ⟨1999, 11, 2⟩ ⟨1999, 11, 3⟩ = .offen := by
+      ministerSitzungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 17⟩ ⟨2026, 11, 30⟩ = .ja ∧
+      ministerSitzungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 17⟩ ⟨2026, 12, 1⟩ = .offen ∧
+      ministerSitzungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 17⟩ ⟨2026, 12, 2⟩ = .nein ∧
+      ministerSitzungRechtzeitig ⟨1999, 11, 2⟩ ⟨1999, 11, 3⟩ ⟨1999, 11, 4⟩ = .offen := by
   decide +kernel
 
 /-! ## Rücktritt des Bundesschulsprechers (§ 23 SchVG) -/
@@ -306,7 +325,7 @@ inductive Ausscheiden where
   | ausscheiden
   deriving DecidableEq, Repr
 
-/-- @key p23/abs1/satz2, p23/abs2/satz2
+/-- @key p23/abs1/satz2, p23/abs2/satz1, p23/abs2/satz2
     § 23: Neuwahl in derselben Sitzung beim Rücktritt vom Amt, sonst in der nächsten internen Sitzung. -/
 def neuwahlInDerselbenSitzung : Ausscheiden → Bool
   | .ruecktrittVomAmt => true
@@ -346,7 +365,7 @@ theorem zentral_ende :
     zentralFunktionEndet .ruecktritt = true ∧ zentralFunktionEndet .schulwechselOhneBereichswechsel = false := by
   decide
 
-/-- @key p27/abs2
+/-- @key p27/abs2/satz3
     § 27 Abs 2: Die Verordnung über die Frist für die Stimmabgabe tritt, soweit darin nicht anderes bestimmt ist, mit Ablauf des
     Tages des Anschlages in Kraft. `abweichend` ist der in der Verordnung bestimmte Tag. -/
 def inKraftAb (anschlag : Datum) (abweichend : Option Datum) : Datum :=
@@ -355,6 +374,32 @@ def inKraftAb (anschlag : Datum) (abweichend : Option Datum) : Datum :=
 /-- Anschlag am 31. Mai: in Kraft ab 1. Juni, außer die Verordnung bestimmt anderes. -/
 theorem inkraft_beispiel :
     inKraftAb ⟨2027, 5, 31⟩ none = ⟨2027, 6, 1⟩ ∧ inKraftAb ⟨2027, 5, 31⟩ (some ⟨2027, 6, 15⟩) = ⟨2027, 6, 15⟩ := by
+  decide +kernel
+
+/-! ## Ränder -/
+
+/-- Gleiche Zahlen sind möglich (alle unterschreiben, der Bereich umfasst alle, alle sind da); ein Bereich, der größer ist als
+die Vertretung, ist unmöglich. -/
+theorem schvg_zahlen_raender :
+    antragAusreichend .bundesschulsprecher 29 9 29 = .ja ∧ antragAusreichend .bundesschulsprecher 9 9 3 = .ja ∧
+      antragAusreichend .stellvertreter 29 11 11 = .ja ∧
+      abgewaehlt .stellvertreter 9 9 6 4 6 = .ja ∧ abgewaehlt .bundesschulsprecher 29 9 29 20 29 = .ja ∧
+      abgewaehlt .stellvertreter 9 11 8 6 8 = .offen := by
+  decide
+
+/-- Abwahlsitzung: Einberufung vor dem Antrag unmöglich, Sitzung vor der Einberufung `nein`; am Tag der
+Einberufung zulässig; jeder Tag vor 2000 macht sie `offen`; Antrag am Samstag, 7. November 2026; vierzehn Tage nach dem 12. Oktober ist der
+Nationalfeiertag, die zweite Frist läuft dann ab dem 27. Oktober. -/
+theorem schvg_sitzung_raender :
+    abwahlSitzungRechtzeitig ⟨2026, 11, 10⟩ ⟨2026, 11, 9⟩ ⟨2026, 11, 20⟩ = .offen ∧
+      abwahlSitzungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 10⟩ ⟨2026, 11, 9⟩ = .nein ∧
+      abwahlSitzungRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 10⟩ ⟨2026, 11, 10⟩ = .ja ∧
+      abwahlSitzungRechtzeitig ⟨1999, 11, 2⟩ ⟨2026, 11, 10⟩ ⟨2026, 11, 20⟩ = .offen ∧
+      abwahlSitzungRechtzeitig ⟨2026, 11, 2⟩ ⟨1999, 11, 10⟩ ⟨2026, 11, 20⟩ = .offen ∧
+      abwahlSitzungRechtzeitig ⟨2026, 11, 7⟩ ⟨2026, 11, 23⟩ ⟨2026, 12, 5⟩ = .ja ∧
+      abwahlSitzungRechtzeitig ⟨2026, 11, 7⟩ ⟨2026, 11, 23⟩ ⟨2026, 12, 7⟩ = .offen ∧
+      abwahlSitzungRechtzeitig ⟨1999, 11, 2⟩ ⟨2026, 11, 10⟩ ⟨2026, 12, 30⟩ = .offen ∧
+      abwahlSitzungRechtzeitig ⟨2026, 10, 12⟩ ⟨2026, 10, 12⟩ ⟨2026, 11, 10⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.SchVG.Bund

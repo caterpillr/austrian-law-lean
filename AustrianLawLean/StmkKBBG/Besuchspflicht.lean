@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Steiermärkisches Kinderbildungs- und -betreuungsgesetz 2019: verpflichtendes Kinderbetreuungsjahr (§§ 10, 36 bis 38)
@@ -49,9 +50,21 @@ tragen, dass ihr Kind die Einrichtung an fünf Tagen pro Woche für insgesamt 20
 
 ## Rechtsprechung
 
-Abgefragt am 25. 12. 2026 (RIS, Gate): Norm „Kinderbildungs- und -betreuungsgesetz“, Justiz 0, Vwgh 0, Lvwg 2 Treffer,
-beide zum OÖ KBBG (siehe `SbgKBBG/Besuchspflicht.lean`, Rubrik Rechtsprechung). Zu §§ 36 bis 38 keine Entscheidung im
-RIS gefunden. Vfgh: 0 Treffer (Norm-Suche).
+* **LVwG Steiermark 23. 5. 2022, LVwG 41.25-5860/2022, ECLI:AT:LVWGST:2022:LVwG.41.25.5860.2022** (§ 37 Abs 5, tragend):
+  Ein Antrag auf Ausnahme zur häuslichen Erziehung, der nach dem 31. Dezember ohne begründeten Ausnahmefall einlangt, ist
+  verspätet; die Zurückweisung wurde bestätigt. Rechtssatz: »Bei einer ausnahmsweise späteren Antragseinbringung iSd § 37
+  Abs 5 StKBBG 2019 betreffend die Ausnahme von der Verpflichtung zum Besuch einer institutionellen Kinderbildungs- und
+  betreuungseinrichtung muss ein kausaler Zusammenhang zwischen dem Sachverhalt, der einen Ausnahmefall begründen soll, und
+  der späteren Antragseinbringung vorliegen.« Das Erkenntnis verlangt außerdem Unvorhersehbarkeit und zitiert § 13 AVG.
+* **LVwG Steiermark 7. 11. 2022, LVwG 41.25-7341/2022, ECLI:AT:LVWGST:2022:LVwG.41.25.7341.2022** (Rückerstattung eines
+  Elternbeitrags, Nebenpunkt): gibt §§ 36 bis 38 wieder; die vorzeitige Einschulung ist eine Ausnahme von der Besuchspflicht
+  nach § 37 Abs 1 Z 1.
+* VfGH 5. 10. 2011, G75/11: Individualantrag gegen das verpflichtende Kinderbetreuungsjahr im Vorgängergesetz (§§ 33a ff
+  StKBBG alt) als unzulässig zurückgewiesen; keine Entscheidung zu §§ 36 bis 38.
+
+Abgefragt am 25. 12. 2026. Entscheidungstexte: ‚häusliche Erziehung 37 StKBBG‘ (Lvwg) 2 Treffer, Norm „StKBBG 2019 §37“
+(Lvwg) 2 Treffer, ‚Kinderbildungs- und -betreuungsgesetz Besuchspflicht‘ Vwgh 0, Vfgh 1 (G75/11). Unter diesen Abfragen ist
+keine Entscheidung zum Alter nach § 36 Abs 1.
 
 ## Lesart
 
@@ -60,20 +73,25 @@ RIS gefunden. Vfgh: 0 Treffer (Norm-Suche).
   Jahr, in dem das Fenster endet; die Pflicht beginnt dann mit dem Betriebsjahr im September dieses Jahres (`fensterJahr`).
   Der Sinn ist der Besuch in dem Jahr, das der Schulpflicht vorangeht. Die Gegenlesart (Beginn ein Jahr später) würde Kinder in die
   Schulzeit verlegen; das Modell folgt ihr nicht.
-* **Vollendung am Vortag des Geburtstags** wie in `Grundlagen/Lebensalter.lean` (VwGH 95/08/0240): Das fünfte Lebensjahr ist mit
-  Ablauf des Vortags des fünften Geburtstags vollendet, das Fenster richtet sich nach diesem Tag. Die Lesart ist dieselbe
-  wie in `SbgKBBG/Besuchspflicht.lean`, Abs 1; § 22 Salzburg hat dort die Grenze „bis zum 31. August“ ausdrücklich.
+* **Vollendung des Lebensjahres, offen am 1. September.** Nach der Ablaufregel (`Datum.vollendetBisAblauf`, VwGH 95/08/0240,
+  dort zu einem anderen Gesetz) hat ein am 1. September geborenes Kind das 5. Lebensjahr mit Ablauf des 31. August vollendet;
+  nach der Gegenlesart erst mit dem Geburtstag (VwGH 2601/77, 84/03/0354, ebenfalls zu anderen Gesetzen, siehe
+  `Grundlagen/Lebensalter.lean`). Das Fenster hängt am Tag der Vollendung; `pflicht` gibt dort `offen`
+  (wie `OoeKBBG/Kindergartenpflicht.lean`).
 * **Umfang als Untergrenze.** „an fünf Tagen pro Woche für insgesamt 20 Stunden“: fünf oder mehr Tage und mindestens 20 Stunden
-  erfüllen den Umfang (Lesart, dass mehr Besuch die Pflicht nicht verletzt). Weniger Tage oder Stunden erfüllen ihn nicht.
-* **Frist „bis spätestens 15. März“** wird als Datum ohne Verschiebung gerechnet (offen, ob § 33 AVG oder § 903 ABGB
-  gilt; das Modell verschiebt nicht).
+  erfüllen den Umfang (Lesart, dass mehr Besuch die Pflicht nicht verletzt). Weniger Tage oder Stunden erfüllen ihn nicht;
+  mehr als sieben Tage sind unmöglich (`offen`).
+* **Antragsfrist 31. Dezember.** Der Antrag geht an die Bezirksverwaltungsbehörde (Einbringung bei der Gemeinde). Das Modell
+  liest das Verwaltungsverfahren nach dem AVG; ein freier letzter Tag rückt nach § 33 Abs 2 AVG (`antragsfrist`,
+  `Regel.avg33`). Der 31. 12. 2022 ist ein Samstag, das Ende daher Montag, der 2. 1. 2023.
+* **Bekanntgabe und Anzeige an die Gemeinde** (§ 36 Abs 3, § 37 Abs 2) sind keine Anträge an eine Behörde in einem
+  Verfahren. Ob ein Fristende an einem freien Tag rückt, ist offen; das Modell antwortet zwischen dem genannten Tag und dem
+  nächsten Werktag `offen` (`bekanntgabeRechtzeitig`).
 
 ## Befunde
 
-* **Am 1. September 2020 geborene Kinder beginnen im Jahr 2025.** Die Vollendung am 31. August 2025 liegt im Fenster 2025
-  (`fensterJahr`); ein am 2. September 2020 geborenes Kind vollendet erst am 1. 9. 2025 und beginnt 2026. Die Grenze entspricht der
-  Grenze des Salzburger Abs 1 (`SbgKBBG.Besuchspflicht.beginnNachAbs1`); anders als dort gibt es in der Steiermark keinen
-  Wortlaut, der daneben eine zweite Jahreszahl nennt.
+* **Am 1. September entscheidet das Gesetz den Beginn nicht.** Ein am 1. 9. 2020 geborenes Kind beginnt je nach Zählweise 2025
+  oder 2026; am 31. 8. geboren 2025, am 2. 9. geboren 2026.
 * **Zwei Fristen, zwei Fassungen.** Die Bekanntgabefrist der Steiermark ist seit 14. 9. 2026 der 15. März, vorher der
   30. April (`bekanntgabeFrist`). Für das Betriebsjahr 2026 gilt nach dem Modell der 30. April 2026.
 * **Die Ausnahme nach § 37 Abs 1 Z 2 bis 6 nimmt das Kind nur mit Bescheid aus** (Abs 3 bis 5); ohne Bescheid bleibt
@@ -92,11 +110,13 @@ RIS gefunden. Vfgh: 0 Treffer (Norm-Suche).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 36 bis 38 StKBBG 2019 (Steiermark): Kinderbetreuungsjahr nach dem Fenster 1. 9. bis 31. 8., Umfang fünf Tage mit 20 Stunden, Fristen 15. März (seit 14. 9. 2026) und 31. Dezember | `fensterJahr_alle`, `stmk_grenze_31_august`, `frist_wechsel`
+-- Modultabelle: §§ 10, 36 bis 38 StKBBG 2019 (Steiermark): Kinderbetreuungsjahr nach dem Fenster 1. 9. bis 31. 8. (Geburt am 1. 9. offen), Umfang fünf Tage mit 20 Stunden, Bekanntgabe 15. März (seit 14. 9. 2026), Antrag 31. Dezember (nach AVG verschoben) | `stmk_pflicht_alle`, `stmk_grenze_31_august`, `frist_wechsel`
 
 namespace AustrianLawLean.StmkKBBG.Besuchspflicht
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Die Tatsachen, aus denen § 36 Abs 1 und § 37 die Pflicht ableiten. Jedes Feld ist Pflicht; es gibt bewusst keine
 Voreinstellung. -/
@@ -116,6 +136,8 @@ inductive Pflicht where
   | nichtPflichtig
   /-- Die Pflicht beginnt im Betriebsjahr, das im September des Jahres `j` beginnt (Lesart im Kopf). -/
   | beginntIn (j : Nat)
+  /-- Die Pflicht beginnt im Jahr `j1` oder `j2` (offen: Geburt am 1. September). -/
+  | offen (j1 j2 : Nat)
   /-- Für den Stichtag gilt eine Fassung, die dieses Modell nicht erfasst (vor `fassungAb`). -/
   | nichtModelliert
   deriving DecidableEq, Repr
@@ -128,10 +150,17 @@ def fensterJahr (geburt : Datum) : Nat :=
   let letzter := Datum.vortag (Datum.geburtstag geburt 5)
   if Datum.le letzter ⟨letzter.jahr, 8, 31⟩ then letzter.jahr else letzter.jahr + 1
 
-/-- Die Pflicht nach § 36 Abs 1 und § 37 (Lesart im Kopf). -/
+/-- Wie `fensterJahr`, aber nach der Gegenlesart zur Vollendung: erst mit dem fünften Geburtstag (Kopf, Lesart). -/
+def fensterJahrGeburtstag (geburt : Datum) : Nat :=
+  let g5 := Datum.geburtstag geburt 5
+  if Datum.le g5 ⟨g5.jahr, 8, 31⟩ then g5.jahr else g5.jahr + 1
+
+/-- Die Pflicht nach § 36 Abs 1 und § 37 (Lesart im Kopf): ein Beginnjahr, wenn beide Zählweisen zur Vollendung übereinstimmen,
+sonst `offen`. -/
 def pflicht (k : Kind) : Pflicht :=
   if !k.hauptwohnsitzSteiermark || k.vorzeitigVolksschule || k.ausnahmeBewilligt then .nichtPflichtig
-  else .beginntIn (fensterJahr k.geburt)
+  else if fensterJahr k.geburt = fensterJahrGeburtstag k.geburt then .beginntIn (fensterJahr k.geburt)
+  else .offen (fensterJahr k.geburt) (fensterJahrGeburtstag k.geburt)
 
 /-- Erste Fassung, die dieses Modell erfasst: § 36 Abs 1 in der Fassung vom 14. 9. 2020 (LST40025113, gleicher Wortlaut wie
 heute). Für einen Stichtag davor gibt es keine Aussage des Modells. -/
@@ -148,18 +177,28 @@ def betriebsjahrBeginn (j : Nat) : Datum :=
   ⟨j, 9, erster + 7⟩
 
 /-- § 38 Abs 1: `tage` Tage mit insgesamt `stunden` Stunden in der Woche. Fünf oder mehr Tage mit mindestens 20 Stunden erfüllen
-den Umfang; weniger nicht (Untergrenzen, Kopf). -/
-def umfang (tage stunden : Nat) : Bool :=
-  decide (5 ≤ tage ∧ 20 ≤ stunden)
+den Umfang; weniger nicht (Untergrenzen, Kopf). Mehr als sieben Tage sind unmöglich (`offen`). -/
+def umfang (tage stunden : Nat) : Wertung :=
+  if 7 < tage then .offen else if 5 ≤ tage ∧ 20 ≤ stunden then .ja else .nein
 
-/-- § 36 Abs 3 und § 37 Abs 2: Frist vor Beginn des Betriebsjahres `j`, ab 2027 der 15. März (Fassung ab 14. 9. 2026), für
-2021 bis 2026 der 30. April. Für frühere Betriebsjahre `none` (nicht verglichen). -/
+/-- § 36 Abs 3 Satz 2 und § 37 Abs 2: der im Gesetz genannte Kalendertag vor Beginn des Betriebsjahres `j`, ab 2027 der
+15. März (Fassung ab 14. 9. 2026), für 2021 bis 2026 der 30. April; für frühere Betriebsjahre `none` (nicht verglichen). Ob
+er an einem freien Tag rückt: `bekanntgabeRechtzeitig`. -/
 def bekanntgabeFrist (j : Nat) : Option Datum :=
   if j < 2021 then none else if j ≤ 2026 then some ⟨j, 4, 30⟩ else some ⟨j, 3, 15⟩
 
-/-- § 37 Abs 3 bis 5: Antrag „bis spätestens 31. Dezember vor Beginn des verpflichtenden Kinderbetreuungsjahres“. -/
+/-- § 36 Abs 3 und § 37 Abs 2: Ist eine Bekanntgabe oder Anzeige am Tag `eingang` für das Betriebsjahr `j` rechtzeitig (ohne den
+späteren Antrag in begründeten Fällen)? `ja` bis zum genannten Tag, `nein` nach dem nächsten Werktag, dazwischen `offen`
+(Kopf, Lesart); vor 2021 `offen`. -/
+def bekanntgabeRechtzeitig (eingang : Datum) (j : Nat) : Wertung :=
+  match bekanntgabeFrist j with
+  | none => .offen
+  | some d => rechtzeitigMitOderOhneVerschiebung d eingang
+
+/-- § 37 Abs 3 bis 5: Antrag „bis spätestens 31. Dezember vor Beginn des verpflichtenden Kinderbetreuungsjahres“, an einem freien
+Tag nach § 33 Abs 2 AVG auf den nächsten Werktag verschoben (**Lesart**, Kopf). -/
 def antragsfrist (j : Nat) : Datum :=
-  ⟨j - 1, 12, 31⟩
+  Grundlagen.Fristende.fristendeAvg33 ⟨j - 1, 12, 31⟩
 
 /-! ## Muster -/
 
@@ -217,12 +256,43 @@ theorem fensterJahr_alle (g : Datum) (hg : g.gueltig = true) :
       simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hg; omega
     (repeat' split) <;> omega
 
+/-- Gegenlesart zur Vollendung für jedes Geburtsdatum: Wer bis zum 31. August geboren ist, fällt in das fünfte Jahr
+nach dem Geburtsjahr, sonst in das sechste. -/
+theorem fensterJahrGeburtstag_alle (g : Datum) :
+    fensterJahrGeburtstag g = if g.monat ≤ 8 then g.jahr + 5 else g.jahr + 6 := by
+  have h31 : Datum.tageImMonat (g.jahr + 5) g.monat ≤ 31 := by
+    unfold Datum.tageImMonat; split <;> (repeat' split) <;> omega
+  have hm : min g.tag (Datum.tageImMonat (g.jahr + 5) g.monat) ≤ 31 := by omega
+  unfold fensterJahrGeburtstag Datum.geburtstag
+  simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, Nat.lt_irrefl, true_and, false_or]
+  (repeat' split) <;> omega
+
+/-- **Für jedes gültige Geburtsdatum eines nicht ausgenommenen Kindes mit Hauptwohnsitz in der Steiermark:** nur bei Geburt am
+1. September ist das Beginnjahr offen. -/
+theorem stmk_pflicht_alle (g : Datum) (hg : g.gueltig = true) :
+    pflicht ⟨true, g, false, false⟩ =
+      if g.monat = 9 ∧ g.tag = 1 then .offen (g.jahr + 5) (g.jahr + 6)
+      else .beginntIn (if g.monat ≤ 8 then g.jahr + 5 else g.jahr + 6) := by
+  have h1 := fensterJahr_alle g hg
+  have h2 := fensterJahrGeburtstag_alle g
+  simp only [pflicht, h1, h2, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
+  by_cases h9 : g.monat = 9 ∧ g.tag = 1
+  · have e1 : g.monat ≤ 8 ∨ (g.monat = 9 ∧ g.tag = 1) := Or.inr h9
+    have e2 : ¬ g.monat ≤ 8 := by omega
+    simp only [ite_eq_left e1, ite_eq_right e2, ite_eq_left h9]
+    rw [ite_eq_right (by omega)]
+  · rw [ite_eq_right h9]
+    by_cases h8 : g.monat ≤ 8
+    · simp [h8]
+    · have e : ¬ (g.monat ≤ 8 ∨ (g.monat = 9 ∧ g.tag = 1)) := by omega
+      simp only [ite_eq_right e, ite_eq_right h8, ↓reduceIte]
+
 /-! ## Grenzen und Beispiele (Stichproben, keine allgemeinen Beweise) -/
 
-/-- Die Grenze am 1. September: der 31. 8. 2020 und der 1. 9. 2020 gehören zum Fenster 2025 (Vollendung mit Ablauf des 30. bzw.
-31. 8. 2025), der 2. 9. 2020 erst zum Fenster 2026. -/
+/-- Die Grenze am 1. September: der 31. 8. 2020 beginnt 2025, der 2. 9. 2020 erst 2026; am 1. 9. 2020 ist es offen. -/
 theorem stmk_grenze_31_august :
-    fensterJahr ⟨2020, 8, 31⟩ = 2025 ∧ fensterJahr ⟨2020, 9, 1⟩ = 2025 ∧ fensterJahr ⟨2020, 9, 2⟩ = 2026 := by
+    pflicht ⟨true, ⟨2020, 8, 31⟩, false, false⟩ = .beginntIn 2025 ∧ pflicht musterKind = .offen 2025 2026 ∧
+    pflicht ⟨true, ⟨2020, 9, 2⟩, false, false⟩ = .beginntIn 2026 := by
   decide
 
 /-- Der zweite Montag im September: 2025 der 8. September, 2026 der 14. September (die Novelle trat am 14. 9. 2026 in Kraft). -/
@@ -230,17 +300,15 @@ theorem betriebsjahr_beginn :
     betriebsjahrBeginn 2025 = ⟨2025, 9, 8⟩ ∧ betriebsjahrBeginn 2026 = ⟨2026, 9, 14⟩ := by
   decide
 
-/-- Das Muster (Geburt 1. 9. 2020) ist ab dem Betriebsjahr 2025 pflichtig, mit einer Ausnahme nach § 37 Abs 1 Z 1 oder bewilligt nach Abs 3 bis 5
-nicht. -/
-theorem muster_pflichtig :
-    pflicht musterKind = .beginntIn 2025 ∧
+/-- Eine Ausnahme nach § 37 Abs 1 Z 1 oder eine bewilligte Ausnahme nimmt das Muster aus der Pflicht. -/
+theorem muster_ausgenommen :
     pflicht { musterKind with vorzeitigVolksschule := true } = .nichtPflichtig ∧
     pflicht { musterKind with ausnahmeBewilligt := true } = .nichtPflichtig := by
   decide
 
-/-- Umfang: fünf Tage mit 20 Stunden erfüllen ihn, mehr auch; vier Tage oder 19 Stunden nicht. -/
+/-- Umfang: fünf Tage mit 20 Stunden erfüllen ihn, mehr auch; vier Tage oder 19 Stunden nicht; acht Tage sind unmöglich. -/
 theorem stmk_umfang_grenzen :
-    umfang 5 20 = true ∧ umfang 5 30 = true ∧ umfang 4 20 = false ∧ umfang 5 19 = false := by
+    umfang 5 20 = .ja ∧ umfang 5 30 = .ja ∧ umfang 4 20 = .nein ∧ umfang 5 19 = .nein ∧ umfang 8 20 = .offen := by
   decide
 
 /-- Bekanntgabefrist: 2026 gilt noch der 30. April, ab Betriebsjahr 2027 der 15. März. -/
@@ -249,9 +317,16 @@ theorem frist_wechsel :
     bekanntgabeFrist 2027 = some ⟨2027, 3, 15⟩ := by
   decide
 
-/-- Antragsfrist für das Betriebsjahr 2027: 31. Dezember 2026. -/
-theorem stmk_antragsfrist_beispiel : antragsfrist 2027 = ⟨2026, 12, 31⟩ := by
-  decide
+/-- Der 30. April 2022 ist ein Samstag: an ihm rechtzeitig, am Montag, 2. Mai, offen, am 3. Mai verspätet. -/
+theorem stmk_bekanntgabe_grenze :
+    bekanntgabeRechtzeitig ⟨2022, 4, 30⟩ 2022 = .ja ∧ bekanntgabeRechtzeitig ⟨2022, 5, 2⟩ 2022 = .offen ∧
+    bekanntgabeRechtzeitig ⟨2022, 5, 3⟩ 2022 = .nein ∧ bekanntgabeRechtzeitig ⟨2020, 4, 30⟩ 2020 = .offen := by
+  decide +kernel
+
+/-- Antragsfrist: für 2027 Donnerstag, 31. Dezember 2026; für 2023 wegen Samstag, 31. Dezember 2022, erst Montag, 2. Jänner 2023. -/
+theorem stmk_antragsfrist_wochenende :
+    antragsfrist 2027 = ⟨2026, 12, 31⟩ ∧ antragsfrist 2023 = ⟨2023, 1, 2⟩ := by
+  decide +kernel
 
 /-! ## Sätze -/
 
@@ -261,5 +336,17 @@ theorem ausnahme_nichtPflichtig (k : Kind) (h : k.vorzeitigVolksschule = true �
     pflicht k = .nichtPflichtig := by
   unfold pflicht
   rcases h with h | h <;> simp [h]
+
+/-! ## Ränder -/
+
+/-- Fassungsgrenze: am ersten Tag der Fassung und für ein Beginnjahr 2021 wird gerechnet, davor nicht (auch nicht, wenn die
+Gegenlesart 2021 nennt); sieben Tage sind noch möglich. -/
+theorem stmk_raender :
+    pflichtZum fassungAb { musterKind with geburt := ⟨2016, 3, 1⟩ } = .beginntIn 2021 ∧
+    pflichtZum ⟨2020, 9, 13⟩ { musterKind with geburt := ⟨2016, 3, 1⟩ } = .nichtModelliert ∧
+    pflichtZum ⟨2026, 1, 1⟩ { musterKind with geburt := ⟨2015, 3, 1⟩ } = .nichtModelliert ∧
+    pflichtZum ⟨2026, 1, 1⟩ { musterKind with geburt := ⟨2015, 9, 1⟩ } = .nichtModelliert ∧
+    umfang 7 20 = .ja := by
+  decide
 
 end AustrianLawLean.StmkKBBG.Besuchspflicht

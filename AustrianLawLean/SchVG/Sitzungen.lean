@@ -1,7 +1,7 @@
 import AustrianLawLean.SchVG.Bund
 
 /-!
-# Schülervertretungengesetz: Antwortfrist, Sitzungen, Schülerparlament und Beschlüsse (§§ 4, 30, 30a und 33 SchVG)
+# Schülervertretungengesetz: Antwortfrist, Sitzungen, Schülerparlament und Beschlüsse (§§ 4, 30, 30a, 33 und 34 Abs 2 SchVG)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -31,7 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 (Norm „SchVG“ bei VfGH, VwGH, OGH und BVwG): keine Entscheidung zu den §§ 4, 30, 30a und 33.
+Abgefragt am 25. Dezember 2026 (Norm „SchVG“ bei VfGH, VwGH, OGH und BVwG): keine Entscheidung zu den §§ 4, 30, 30a und 33. Die Volltextsuche ‚Schülervertretungengesetz‘ findet nur die
+drei in `SchVG.Wahl` genannten Entscheidungen des BVwG.
 
 ## Befunde
 
@@ -60,6 +61,10 @@ beginnen mit dem Eingang und enden mit offener Verschiebung (`SchVG.Wahl.fristOf
   Abs 2 und 3 (Vertretung im Schülerparlament, Beratung), § 31 (Leitung), § 32 (Protokoll), § 33a (Tätigkeitsbericht), § 34 außer Abs 2,
   §§ 35 bis 37 (Ehrenamt, Geschäftsordnung, Aufwand).
 
+@nicht-modelliert p30/abs2/satz1: Einberufung durch den Vorsitzenden nach Bedarf, ohne Zahl oder Frist
+@nicht-modelliert p30/abs3/satz2: Bekanntgabe von Ort, Zeit und Tagesordnung
+@nicht-modelliert p30a/abs1/satz2: Zusammensetzung des Schülerparlaments
+@nicht-modelliert p30a/abs1/satz3: Vorsitz im Schülerparlament
 @nicht-modelliert p30a/abs2: Vertretung im Schülerparlament durch Beschluss, ohne Zahl oder Frist
 @nicht-modelliert p30a/abs3: Beratungsaufgabe des Schülerparlaments
 @nicht-modelliert p34/abs1: Einladung von Sachverständigen nach Zweckmäßigkeit und Finanzierung (Wertungen)
@@ -74,7 +79,7 @@ beginnen mit dem Eingang und enden mit offener Verschiebung (`SchVG.Wahl.fristOf
 September 1990. § 30a gilt seit 1. September 2018: `parlamentFaellig` gibt für Schuljahre davor `false`. Die Fristenfunktionen geben für Daten
 vor 2000 `offen`.
 -/
--- Modultabelle: §§ 4, 30, 30a und 33 SchVG (Antwortfrist, Sitzungen, Schülerparlament, Beschlüsse) | `ausschuss_ohne_erleichterung`, `nach_einer_stunde_lesarten`, `erste_sitzung_2026`
+-- Modultabelle: §§ 4, 30, 30a, 33 und 34 Abs 2 SchVG (Antwortfrist, Sitzungen, Schülerparlament, Beschlüsse) | `ausschuss_ohne_erleichterung`, `nach_einer_stunde_lesarten`, `erste_sitzung_2026`
 
 namespace AustrianLawLean.SchVG.Sitzungen
 
@@ -120,9 +125,10 @@ def ersteSitzungTag (v : Vertretung) (jahr : Nat) : Datum :=
 /-- @key p30/abs1
     § 30 Abs 1: Einberufung der ersten internen Sitzung „bis spätestens 20. September“ beziehungsweise „bis zum 15. Oktober“.
     `stichtag` ist ein Tag im Kalenderjahr, in dem das Schuljahr beginnt (etwa der Schulbeginn), `einberufung` der Tag der
-    Einberufung. Vor 2000 `offen`. -/
+    Einberufung. Vor 2000 und bei einer Einberufung in einem früheren Kalenderjahr als dem Stichtag (unmöglich) `offen`. -/
 def ersteSitzungRechtzeitig (v : Vertretung) (stichtag : Datum) (einberufung : Datum) : Wertung :=
   if unzaehlbar stichtag || unzaehlbar einberufung then .offen else
+  if einberufung.jahr < stichtag.jahr then .offen else
   (fristOffen (ersteSitzungTag v stichtag.jahr).toTag).rechtzeitig einberufung.toTag
 
 /-- 2026 ist der 20. September ein Sonntag (am Sonntag `ja`, am Montag `offen`, am Dienstag `nein`); der 15. Oktober 2026 ein
@@ -133,21 +139,25 @@ theorem erste_sitzung_2026 :
       ersteSitzungRechtzeitig .bund ⟨2026, 9, 7⟩ ⟨2026, 10, 16⟩ = .nein ∧
       ersteSitzungRechtzeitig .zentrallehranstalten ⟨2026, 9, 7⟩ ⟨2026, 10, 1⟩ = .ja ∧
       ersteSitzungRechtzeitig .land ⟨1999, 9, 7⟩ ⟨1999, 9, 8⟩ = .offen ∧
+      ersteSitzungRechtzeitig .land ⟨2026, 9, 7⟩ ⟨2025, 9, 8⟩ = .offen ∧
       antwortRechtzeitig ⟨1999, 1, 2⟩ ⟨1999, 1, 3⟩ true = .offen := by
   decide +kernel
 
 /-- @key p30/abs2/satz2
     § 30 Abs 2 Satz 2: Das Verlangen verpflichtet, wenn es schriftlich, mit Beratungsgegenstand und von wenigstens einem Drittel
-    der Mitglieder kommt und nicht die erste interne Sitzung betrifft. -/
-def verlangenVerpflichtet (mitglieder unterschriften : Nat) (schriftlich mitGegenstand ersteSitzung : Bool) : Bool :=
-  decide (unterschriften ≤ mitglieder) && !ersteSitzung && schriftlich && mitGegenstand && einDrittel mitglieder unterschriften
+    der Mitglieder kommt und nicht die erste interne Sitzung betrifft. Mehr Unterschriften als Mitglieder sind unmöglich
+    (`offen`). -/
+def verlangenVerpflichtet (mitglieder unterschriften : Nat) (schriftlich mitGegenstand ersteSitzung : Bool) : Wertung :=
+  if mitglieder < unterschriften then .offen
+  else if !ersteSitzung && schriftlich && mitGegenstand && einDrittel mitglieder unterschriften then .ja else .nein
 
 /-- Bei 29 Mitgliedern sind zehn ein Drittel, neun nicht; ohne Schriftform, ohne Gegenstand oder für die erste Sitzung
     verpflichtet das Verlangen nicht. -/
 theorem schvg_verlangen_grenzen :
-    verlangenVerpflichtet 29 10 true true false = true ∧ verlangenVerpflichtet 29 9 true true false = false ∧
-      verlangenVerpflichtet 29 10 false true false = false ∧ verlangenVerpflichtet 29 10 true false false = false ∧
-      verlangenVerpflichtet 29 29 true true true = false ∧ verlangenVerpflichtet 29 40 true true false = false ∧ verlangenVerpflichtet 30 10 true true false = true := by
+    verlangenVerpflichtet 29 10 true true false = .ja ∧ verlangenVerpflichtet 29 9 true true false = .nein ∧
+      verlangenVerpflichtet 29 10 false true false = .nein ∧ verlangenVerpflichtet 29 10 true false false = .nein ∧
+      verlangenVerpflichtet 29 29 true true true = .nein ∧ verlangenVerpflichtet 29 40 true true false = .offen ∧
+      verlangenVerpflichtet 30 10 true true false = .ja := by
   decide
 
 /-- @key p30/abs2/satz2
@@ -208,9 +218,11 @@ def erleichterung (g : Gremium) (mitglieder anwesend minuten : Nat) (jederBereic
 /-- @key p33/abs1/satz3, p33/abs2
     Beschluss: `ja`, wenn der Regelfall oder beide Lesarten der Mehrheit des Satzes 3 ihn tragen, `nein`, wenn keine Regel passt.
     `abgegeben` sind alle abgegebenen, `gueltig` die gültigen Stimmen; die Lesarten sind „Mehrheit der abgegebenen“ (Wortlaut) und
-    „der gültigen“ (wie in Satz 2). -/
+    „der gültigen“ (wie in Satz 2). Unmögliche Zahlen (mehr Anwesende als Mitglieder, mehr Stimmen als Anwesende, mehr gültige
+    als abgegebene oder mehr Ja- als gültige Stimmen) sind `offen`. -/
 def beschluss (g : Gremium) (mitglieder anwesend minuten ja gueltig abgegeben : Nat) (jederBereich : Bool) : Wertung :=
-  if beschlussRegelfall mitglieder anwesend ja gueltig then .ja
+  if mitglieder < anwesend ∨ anwesend < abgegeben ∨ abgegeben < gueltig ∨ gueltig < ja then .offen
+  else if beschlussRegelfall mitglieder anwesend ja gueltig then .ja
   else if erleichterung g mitglieder anwesend minuten jederBereich then
     let wortlaut := decide (abgegeben < 2 * ja)
     let wieSatz2 := decide (gueltig < 2 * ja)
@@ -223,15 +235,18 @@ theorem schvg_beschluss_grenzen :
     beschluss .interneSitzung 30 15 0 8 15 15 false = .ja ∧ beschluss .interneSitzung 30 14 0 14 14 14 true = .nein ∧
       beschluss .interneSitzung 30 10 60 6 10 10 true = .ja ∧ beschluss .interneSitzung 30 10 59 6 10 10 true = .nein ∧
       beschluss .interneSitzung 30 9 60 9 9 9 true = .nein ∧ beschluss .interneSitzung 30 10 60 6 10 10 false = .nein ∧
-      beschluss .interneSitzung 30 20 0 10 20 20 true = .nein := by
+      beschluss .interneSitzung 30 20 0 10 20 20 true = .nein ∧ beschluss .interneSitzung 30 31 0 20 30 30 true = .offen ∧
+      beschluss .interneSitzung 30 20 0 11 20 21 true = .offen := by
   decide
 
 /-- § 33 Abs 2: Im Bereichsausschuss gilt nur der Regelfall; dieselben Zahlen, die in der internen Sitzung nach einer Stunde
     genügen, genügen dort nicht. -/
-theorem ausschuss_ohne_erleichterung (mitglieder anwesend minuten ja gueltig abgegeben : Nat) (b : Bool) :
+theorem ausschuss_ohne_erleichterung (mitglieder anwesend minuten ja gueltig abgegeben : Nat) (b : Bool)
+    (h : anwesend ≤ mitglieder ∧ abgegeben ≤ anwesend ∧ gueltig ≤ abgegeben ∧ ja ≤ gueltig) :
     beschluss .bereichsausschuss mitglieder anwesend minuten ja gueltig abgegeben b =
       (if beschlussRegelfall mitglieder anwesend ja gueltig then .ja else .nein) := by
-  simp [beschluss, erleichterung]
+  have e : ¬ (mitglieder < anwesend ∨ anwesend < abgegeben ∨ abgegeben < gueltig ∨ gueltig < ja) := by omega
+  simp [beschluss, erleichterung, e]
 
 /-- Nach der Stunde: sechs Ja von zehn gültigen und elf abgegebenen tragen beide Lesarten; fünf von neun gültigen und elf
     abgegebenen nur die der gültigen (`offen`); fünf von zehn und elf keine (`nein`); sechs von zehn und zwölf wieder `offen`. -/
@@ -247,16 +262,28 @@ theorem nach_einer_stunde_lesarten :
     § 34 Abs 2, nur der Beschluss (`ja` heißt nicht, dass eingeladen werden darf; die Voraussetzungen des Abs 1 sind nicht
     modelliert): Der Beschluss über die Einladung eines Vertreters von Jugendorganisationen als Sachverständigen braucht Anwesenheit von mindestens der
     Hälfte der Mitglieder und einfache Mehrheit. Ob die Erleichterung des § 33 Abs 1 Satz 3 (ein Drittel nach einer Stunde) hier
-    gilt, sagt der Text nicht: dann `offen`. -/
+    gilt, sagt der Text nicht: dann `offen`. Unmögliche Zahlen sind `offen`. -/
 def jugendvertreterBeschluss (mitglieder anwesend minuten ja gueltig : Nat) (jederBereich : Bool) : Wertung :=
-  if beschlussRegelfall mitglieder anwesend ja gueltig then .ja
+  if mitglieder < anwesend ∨ anwesend < gueltig ∨ gueltig < ja then .offen
+  else if beschlussRegelfall mitglieder anwesend ja gueltig then .ja
   else if erleichterung .interneSitzung mitglieder anwesend minuten jederBereich && decide (gueltig < 2 * ja) then .offen
   else .nein
 
 /-- Die Hälfte genügt; ein Drittel nach der Stunde ist offen; ohne Mehrheit nein. -/
 theorem jugendvertreter_grenzen :
     jugendvertreterBeschluss 30 15 0 8 15 false = .ja ∧ jugendvertreterBeschluss 30 10 60 6 10 true = .offen ∧
-      jugendvertreterBeschluss 30 10 59 6 10 true = .nein ∧ jugendvertreterBeschluss 30 20 0 10 20 true = .nein := by
+      jugendvertreterBeschluss 30 10 59 6 10 true = .nein ∧ jugendvertreterBeschluss 30 20 0 10 20 true = .nein ∧
+      jugendvertreterBeschluss 30 31 0 20 30 true = .offen := by
   decide
+
+/-! ## Ränder -/
+
+/-- Ein Stichtag vor 2000 macht die erste Sitzung `offen`; alle Mitglieder anwesend und alle gültigen Stimmen dafür sind
+möglich. -/
+theorem schvg_sitzungen_raender :
+    ersteSitzungRechtzeitig .land ⟨1999, 9, 7⟩ ⟨2026, 9, 8⟩ = .offen ∧
+      jugendvertreterBeschluss 30 30 0 20 30 true = .ja ∧ jugendvertreterBeschluss 30 15 0 15 15 true = .ja ∧
+      jugendvertreterBeschluss 30 10 60 5 10 true = .nein := by
+  decide +kernel
 
 end AustrianLawLean.SchVG.Sitzungen

@@ -77,6 +77,32 @@
       "kurz": "SchVG",
       "gesetzesnummer": "10009722",
       "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12122936",
+      "hash": "sha256:857093b36a6add64e3f5281db9ed69e92a238da32e1c551c513571997b7672de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12122939",
+      "hash": "sha256:a93187170530113f472daf2b003847b607e81ce1deee9b044c3e4f271a69e228",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
       "nummer": "38",
       "dokumentnummer": "NOR40204233",
       "hash": "sha256:ae4346d3ff9d91e72e8f88af733024a2a6bb97c764b8cd68a2b48825fe1964fe",

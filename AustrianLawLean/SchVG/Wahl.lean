@@ -8,8 +8,8 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Bundesrecht konsolidiert, Gesamtfassung vom 25. Dezember 2026, CC BY 4.0. Schülervertretungengesetz – SchVG,
 BGBl. Nr. 284/1990, Gesetzesnummer `10009722`. Dokumentnummern (NOR, RIS „gültig ab“):
 § 7 `NOR12122931` (ab 1. September 1990), § 8 `NOR12122932` (ab 1. September 1990), § 9 `NOR40197177` (ab 1. Jänner 2019),
-§ 10 `NOR40197178` (ab 1. Jänner 2019), § 11 `NOR40197179` (ab 1. Jänner 2019), § 13 `NOR12122937`, § 14 `NOR12122938`,
-§ 16 `NOR12122940` (alle ab 1. September 1990), § 17 `NOR40197180` (ab 1. Jänner 2019), § 18 `NOR40197181` (ab 1. Jänner 2019),
+§ 10 `NOR40197178` (ab 1. Jänner 2019), § 11 `NOR40197179` (ab 1. Jänner 2019), § 12 `NOR12122936`, § 13 `NOR12122937`,
+§ 14 `NOR12122938`, § 15 `NOR12122939`, § 16 `NOR12122940` (alle ab 1. September 1990), § 17 `NOR40197180` (ab 1. Jänner 2019), § 18 `NOR40197181` (ab 1. Jänner 2019),
 § 19 `NOR12122943`, § 20 `NOR12122944` (ab 1. September 1990).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
@@ -40,7 +40,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026: Norm „SchVG“ beim VfGH, VwGH und OGH (je kein Rechtssatz) und beim Bundesverwaltungsgericht
-(drei Entscheidungstexte, gelesen); Suchworte ‚Landesschülervertretung Wahl Anfechtung‘ beim BVwG (dieselben drei).
+(drei Entscheidungstexte, gelesen); Suchworte ‚Landesschülervertretung Wahl Anfechtung‘ beim BVwG (dieselben drei). Volltext
+‚Schülervertretungengesetz‘: VwGH 0, VfGH 0, Justiz 0, LVwG 0, BVwG 3 Treffer (dieselben drei).
 
 * BVwG 2. 2. 2021, W224 2234587-1, ECLI:AT:BVWG:2021:W224.2234587.1.00: Prüfung nur im Rahmen der behaupteten Rechtswidrigkeiten
   (`anfechtung` rechnet nur die geltend gemachten Gründe); die Verfahrensverletzung muss das Ergebnis zumindest theoretisch
@@ -54,6 +55,8 @@ Abgefragt am 25. Dezember 2026: Norm „SchVG“ beim VfGH, VwGH und OGH (je kei
 * **Ein Stimmzettel gibt jedem Namen höchstens einmal Punkte, und nur auf den ersten Zeilen (`punkte`,
   `punkte_ueberzaehlige_namen`):** Bei `n` zu Wählenden je Bereich (Mitglieder und Ersatzmitglieder zusammen) bekommt die erste Zeile
   `n` Punkte; Namen ab Zeile `n + 1` zählen nicht; ein zweimal geschriebener Name zählt nur mit dem höheren Wert.
+* **Kein geltend gemachter Grund (`anfechtung`): `offen`.** § 18 Abs 1 und 3 sagen nicht, was bei einer Anfechtung ohne
+  Gründe gilt; das BVwG prüft nur die behaupteten Rechtswidrigkeiten.
 * **Mehr Gleichstand als Plätze entscheidet das Los, nie das Alter oder die Zeile (`status`):** Fest steht ein Mitglied nur, wenn alle
   mit mindestens gleich vielen Punkten zusammen in die Mitglieder passen; mehr als die zu vergebenden
   Mitgliedsplätze sind nie sicher gewählt (`sichere_mitglieder_le`).
@@ -96,11 +99,23 @@ Eingabe; bei Aufgabe zur Post zählt der Aufgabetag (§ 33 Abs 3 AVG). Die Beisp
 * Die Bundesschülervertretung und die Zentrallehranstaltenschülervertretung: `SchVG.Bund`; Sitzungen und Beschlüsse: `SchVG.Sitzungen`.
 * § 10 Abs 2 letzter Satz (Wahlzeugen ohne Stimmrecht) und Abs 3 (Berufung der Ersatzmitglieder in gleicher Weise).
 
+@nicht-modelliert p7/abs4/satz2: Nachwahl und Ruhen der Funktion, nicht gerechnet
+@nicht-modelliert p7/abs4/satz3: Nachrücken der Ersatzmitglieder in weiteren Fällen, nicht gerechnet
+@nicht-modelliert p9/abs3/satz3: Berichtigung des Wahlverzeichnisses durch die Wahlkommission
+@nicht-modelliert p9/abs3/satz4: Widerspruch gegen die Entscheidung der Wahlkommission
+@nicht-modelliert p10/abs2/satz3: Wahlzeugen ohne Stimmrecht
+@nicht-modelliert p10/abs3/satz2: Berufung der Ersatzmitglieder in gleicher Weise
+@nicht-modelliert p11/abs2/satz1: Ort und Zeit der Stimmabgabe
+@nicht-modelliert p11/abs2/satz2: Verordnung zur Stimmabgabe an Schulen
+@nicht-modelliert p13/abs1/satz1: Gestaltung der Eintragung (Familien- und Vorname)
+@nicht-modelliert p13/abs1/satz2: keine Trennung nach Mitgliedern und Ersatzmitgliedern
+@nicht-modelliert p16/abs2/satz2: Los durch den Vorsitzenden bei Gleichstand der Ersatzmitglieder
+@nicht-modelliert p19/abs1/satz1: Zahl und Zusammensetzung der Sprecher
 @nicht-modelliert p10/abs1: Bildung der Wahlkommission ohne Zahl oder Frist
 @nicht-modelliert p20/abs2: Zurückgetretene bleiben Mitglieder, Verweis auf § 7 Abs 3
 @nicht-modelliert p11/abs1: Wählerversammlung, Räume und Verständigung ohne Zahl oder Frist
 @nicht-modelliert p12: Zustellung und Gestaltung von Stimmzettel und Wahlkuvert
-@nicht-modelliert p15: Vermerke im Wahlverzeichnis und Niederschrift
+@nicht-modelliert p15/abs1: Vermerke im Wahlverzeichnis und Niederschrift
 @nicht-modelliert p17: Niederschrift, Einsicht, Bekanntgabe
 @nicht-modelliert p18/abs2: Zuständigkeit der Bildungsdirektion
 
@@ -191,16 +206,19 @@ theorem darfAbstimmen_vertretung :
 /-- @key p8/abs2
     § 8 Abs 2 für den betreffenden Bereich: Schulsprecher, deren Stellvertreter (Z 1), an ganzjährigen Berufsschulen die
     Tagessprecher (Z 2) und Mitglieder einer Landes-, Bundes- oder Zentrallehranstaltenschülervertretung am Tag der
-    Wahlausschreibung (Z 3). `offen` für den Stellvertreter an einer ganzjährigen Berufsschule, weil Z 2 ihn nicht nennt.
+    Wahlausschreibung (Z 3). Z 2 gilt nur an ganzjährigen Berufsschulen; `ganzjaehrigeBerufsschule` zählt deshalb nur im
+    Bereich `berufsschule`. `offen` für den Stellvertreter an einer ganzjährigen Berufsschule, weil Z 2 ihn nicht nennt.
     `bereich = none` (keine Schule der drei Bereiche): nur noch Z 3 (**Lesart**: „für den betreffenden Schulartbereich“). -/
 def waehlbar (bereich : Option Bereich) (rolle : Rolle) (ganzjaehrigeBerufsschule mitgliedEinerVertretung : Bool) : Wertung :=
   if mitgliedEinerVertretung then .ja
   else if bereich = none then .nein
-  else match rolle with
+  else
+    let gz := ganzjaehrigeBerufsschule && bereich == some .berufsschule
+    match rolle with
     | .schulsprecher => .ja
-    | .stellvertreter => if ganzjaehrigeBerufsschule then .offen else .ja
-    | .tagessprecherDesWahltags => if ganzjaehrigeBerufsschule then .ja else .nein
-    | .tagessprecher => if ganzjaehrigeBerufsschule then .ja else .nein
+    | .stellvertreter => if gz then .offen else .ja
+    | .tagessprecherDesWahltags => if gz then .ja else .nein
+    | .tagessprecher => if gz then .ja else .nein
     | .keine => .nein
 
 /-- Ein Mitglied einer Schülervertretung ist immer wählbar, ein Schulsprecher auch. -/
@@ -215,7 +233,8 @@ theorem waehlbar_grenzen :
       waehlbar (some .berufsschule) .tagessprecher true false = .ja ∧
       waehlbar (some .berufsschule) .tagessprecherDesWahltags false false = .nein ∧
       waehlbar (some .ahs) .keine false false = .nein ∧ waehlbar none .schulsprecher false false = .nein ∧
-      waehlbar none .keine false true = .ja := by
+      waehlbar none .keine false true = .ja ∧ waehlbar (some .ahs) .tagessprecher true false = .nein ∧
+      waehlbar (some .bmhs) .tagessprecher true false = .nein ∧ waehlbar (some .ahs) .stellvertreter true false = .ja := by
   decide
 
 /-! ## Wahlkommission und Stimmabgabefrist (§§ 10, 11 Abs 2 SchVG) -/
@@ -235,14 +254,15 @@ theorem kommission_grenzen :
 
 /-- @key p10/abs2/satz2
     § 10 Abs 2 Satz 2: Vorsitzender mit einfacher Stimmenmehrheit (hier: mehr als die Hälfte der abgegebenen Stimmen;
-    **Lesart** von „einfach“). Die Kommission hat drei Mitglieder, mehr als drei Stimmen sind unmöglich (`false`). -/
-def vorsitzGewaehlt (stimmen abgegeben : Nat) : Bool :=
-  decide (abgegeben < 2 * stimmen) && decide (stimmen ≤ abgegeben) && decide (abgegeben ≤ 3)
+    **Lesart** von „einfach“). Die Kommission hat drei Mitglieder: mehr Stimmen als abgegeben oder mehr als drei abgegebene
+    Stimmen sind unmöglich (`offen`). -/
+def vorsitzGewaehlt (stimmen abgegeben : Nat) : Wertung :=
+  if abgegeben < stimmen ∨ 3 < abgegeben then .offen else if abgegeben < 2 * stimmen then .ja else .nein
 
-/-- Zwei von drei Stimmen genügen, eine nicht; mehr Stimmen als abgegeben sind keine Wahl. -/
+/-- Zwei von drei Stimmen genügen, eine nicht; unmögliche Zahlen sind `offen`. -/
 theorem vorsitz_grenzen :
-    vorsitzGewaehlt 2 3 = true ∧ vorsitzGewaehlt 1 3 = false ∧ vorsitzGewaehlt 4 3 = false ∧
-      vorsitzGewaehlt 1 2 = false ∧ vorsitzGewaehlt 5 8 = false := by
+    vorsitzGewaehlt 2 3 = .ja ∧ vorsitzGewaehlt 1 3 = .nein ∧ vorsitzGewaehlt 4 3 = .offen ∧
+      vorsitzGewaehlt 1 2 = .nein ∧ vorsitzGewaehlt 5 8 = .offen := by
   decide
 
 /-- @key p11/abs2/satz3
@@ -267,10 +287,11 @@ def fristOffen (rechnerisch : AustrianLawLean.AVG.Fristen.Tag) : Ende :=
 /-- @key p9/abs3/satz1
     § 9 Abs 3 Satz 1: Einwendungen können Wahlberechtigte und Wählbare während des Auflagezeitraumes erheben. `beginn` ist der
     erste, `ende` der letzte Tag der Auflage; endet sie an einem freien Tag, ist ein Einlangen bis zum nächsten Werktag `offen`
-    (**Lesart**, `fristOffen`). Vor 2000 `offen`. -/
+    (**Lesart**, `fristOffen`). Vor 2000 und bei einem Ende vor dem Beginn (unmöglich) `offen`. -/
 def einwendungRechtzeitig (wahlberechtigtOderWaehlbar : Bool) (beginn ende einlangen : Datum) : Wertung :=
   if !wahlberechtigtOderWaehlbar then .nein
   else if unzaehlbar beginn || unzaehlbar ende || unzaehlbar einlangen then .offen
+  else if Datum.lt ende beginn then .offen
   else if Datum.lt einlangen beginn then .nein
   else (fristOffen ende.toTag).rechtzeitig einlangen.toTag
 
@@ -282,21 +303,27 @@ theorem schvg_einwendung_grenzen :
       einwendungRechtzeitig true ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ ⟨2027, 6, 3⟩ = .nein ∧
       einwendungRechtzeitig true ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ ⟨2027, 5, 19⟩ = .nein ∧
       einwendungRechtzeitig true ⟨2027, 5, 20⟩ ⟨2027, 6, 5⟩ ⟨2027, 6, 7⟩ = .offen ∧
-      einwendungRechtzeitig false ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ ⟨2027, 5, 25⟩ = .nein := by
+      einwendungRechtzeitig false ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ ⟨2027, 5, 25⟩ = .nein ∧
+      einwendungRechtzeitig true ⟨2027, 6, 2⟩ ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ = .offen := by
   decide +kernel
 
 /-- @key p9/abs3/satz2
-    § 9 Abs 3 Satz 2: Entscheidung der Wahlkommission innerhalb von drei Tagen nach Beendigung des Auflagezeitraumes. -/
+    § 9 Abs 3 Satz 2: Entscheidung der Wahlkommission innerhalb von drei Tagen nach Beendigung des Auflagezeitraumes. Vor dem
+    Ende `nein`, am letzten Auflagetag selbst `offen` (noch nicht „nach Beendigung“). -/
 def entscheidungRechtzeitig (auflageEnde entscheidung : Datum) : Wertung :=
-  if unzaehlbar auflageEnde || unzaehlbar entscheidung then .offen else
-  (fristOffen (auflageEnde.toTag + 3)).rechtzeitig entscheidung.toTag
+  if unzaehlbar auflageEnde || unzaehlbar entscheidung then .offen
+  else if Datum.lt entscheidung auflageEnde then .nein
+  else if entscheidung = auflageEnde then .offen
+  else (fristOffen (auflageEnde.toTag + 3)).rechtzeitig entscheidung.toTag
 
 /-- Auflageende Mittwoch, 2. Juni 2027: Der dritte Tag ist Samstag, der 5. Juni: am 5. rechtzeitig, am Montag, 7. Juni, offen, am
     8. Juni zu spät. -/
 theorem entscheidung_wochenende :
     entscheidungRechtzeitig ⟨2027, 6, 2⟩ ⟨2027, 6, 5⟩ = .ja ∧
       entscheidungRechtzeitig ⟨2027, 6, 2⟩ ⟨2027, 6, 7⟩ = .offen ∧
-      entscheidungRechtzeitig ⟨2027, 6, 2⟩ ⟨2027, 6, 8⟩ = .nein := by
+      entscheidungRechtzeitig ⟨2027, 6, 2⟩ ⟨2027, 6, 8⟩ = .nein ∧
+      entscheidungRechtzeitig ⟨2027, 6, 2⟩ ⟨2027, 6, 1⟩ = .nein ∧
+      entscheidungRechtzeitig ⟨2027, 6, 2⟩ ⟨2027, 6, 2⟩ = .offen := by
   decide +kernel
 
 /-! ## Wahlpunkte (§§ 12, 13, 14 SchVG) -/
@@ -343,7 +370,15 @@ theorem punkte_beispiel :
       punkte 4 (fun n => n != 9) [9, 2] 9 = 0 ∧ punkte 4 (fun n => n != 9) [9, 2] 2 = 3 := by
   decide
 
-/-- Summe der Punkte aus allen Stimmzetteln (§ 15 Abs 2). -/
+/-- @key p13/abs1/satz4
+    § 13 Abs 1 Satz 4: Auch ein Stimmzettel mit weniger Namen zählt; ein einzelner wählbarer Name bekommt die volle Zahl. -/
+theorem punkte_weniger_namen (zahl : Nat) (w : α → Bool) (x : α) (h : 0 < zahl) (hw : w x = true) :
+    punkte zahl w [x] x = zahl := by
+  obtain ⟨n, rfl⟩ : ∃ n, zahl = n + 1 := ⟨zahl - 1, by omega⟩
+  simp [punkte, hw, List.idxOf?_cons]
+
+/-- @key p15/abs2
+    Summe der Punkte aus allen Stimmzetteln (§ 15 Abs 2). -/
 def gesamtpunkte (zahl : Nat) (waehlbarP : α → Bool) (zettel : List (List α)) (x : α) : Nat :=
   (zettel.map fun z => punkte zahl waehlbarP z x).sum
 
@@ -376,17 +411,21 @@ inductive Status where
   | nichtGewaehlt
   /-- Gleichstand über eine Grenze hinweg: Das vom Vorsitzenden gezogene Los entscheidet. -/
   | losEntscheidet
+  /-- Die Punktzahl der Person steht nicht in der Liste (unmögliche Eingabe). -/
+  | nichtInListe
   deriving DecidableEq, Repr
 
 /-- @key p16/abs1, p16/abs2/satz1
     § 16: `plaetze` ist die Zahl der Mitglieder des Bereichs (ebenso viele Ersatzmitglieder, § 7 Abs 1), `alle` sind die
     Wahlpunkte aller Wählbaren des Bereichs (auch 0 Punkte zählen; **Lesart**), `p` die der betrachteten Person (selbst in `alle` enthalten). `hoeher` zählt die mit mehr, `gleich`
     die mit ebenso vielen Punkten: Passt der ganze Block in die Mitglieder, ist sie Mitglied; liegt er ganz darunter in den
-    Ersatzplätzen, Ersatzmitglied; ganz darunter, nicht gewählt; sonst entscheidet das Los. -/
+    Ersatzplätzen, Ersatzmitglied; ganz darunter, nicht gewählt; sonst entscheidet das Los. Steht `p` nicht in `alle`:
+    `nichtInListe`. -/
 def status (plaetze : Nat) (alle : List Nat) (p : Nat) : Status :=
   let hoeher := alle.countP (fun q => decide (p < q))
   let gleich := alle.countP (fun q => q == p)
-  if hoeher + gleich ≤ plaetze then .mitglied
+  if !alle.contains p then .nichtInListe
+  else if hoeher + gleich ≤ plaetze then .mitglied
   else if plaetze ≤ hoeher ∧ hoeher + gleich ≤ 2 * plaetze then .ersatzmitglied
   else if 2 * plaetze ≤ hoeher then .nichtGewaehlt
   else .losEntscheidet
@@ -403,6 +442,11 @@ theorem status_los :
     status 1 [20, 20, 5] 20 = .losEntscheidet ∧ status 2 [9, 8, 5, 5, 5] 5 = .losEntscheidet ∧
       status 2 [9, 9, 8, 7] 9 = .mitglied ∧ status 2 [9, 8, 5, 5] 5 = .ersatzmitglied ∧
       status 1 [7, 7, 7] 7 = .losEntscheidet := by
+  decide
+
+/-- Eine Punktzahl, die nicht in der Liste steht, ergibt keine Einordnung. -/
+theorem status_nicht_in_liste :
+    status 2 [30, 20] 25 = .nichtInListe ∧ status 1 [] 0 = .nichtInListe := by
   decide
 
 private theorem zaehlung_hoeher (alle : List Nat) (p q : Nat) (hpq : p < q) :
@@ -424,19 +468,23 @@ private theorem zaehlung_hoeher (alle : List Nat) (p q : Nat) (hpq : p < q) :
     omega
 
 /-- Wer mit mehr Punkten als ein sicheres Mitglied gewählt ist, ist auch sicheres Mitglied. -/
-theorem mitglied_monoton (plaetze : Nat) (alle : List Nat) (p q : Nat) (hpq : p < q) (hp : status plaetze alle p = .mitglied) :
+theorem mitglied_monoton (plaetze : Nat) (alle : List Nat) (p q : Nat) (hpq : p < q) (hq : q ∈ alle)
+    (hp : status plaetze alle p = .mitglied) :
     status plaetze alle q = .mitglied := by
   have hle := zaehlung_hoeher alle p q hpq
   have hp' : alle.countP (fun r => decide (p < r)) + alle.countP (fun r => r == p) ≤ plaetze := by
     unfold status at hp
     simp only at hp
     split at hp
-    · assumption
+    · exact absurd hp (by decide)
     · split at hp
-      · exact absurd hp (by decide)
-      · split at hp <;> exact absurd hp (by decide)
+      · assumption
+      · split at hp
+        · exact absurd hp (by decide)
+        · split at hp <;> exact absurd hp (by decide)
+  have hc : alle.contains q = true := List.contains_iff_mem.mpr hq
   unfold status
-  simp only
+  simp only [hc, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
   rw [ite_eq_left]
   omega
 
@@ -457,11 +505,12 @@ private theorem zaehlung_ab (alle : List Nat) (m : Nat) :
     simp only [List.countP_cons]
     omega
 
-private theorem status_mitglied_iff (plaetze : Nat) (alle : List Nat) (p : Nat) :
+private theorem status_mitglied_iff (plaetze : Nat) (alle : List Nat) (p : Nat) (h : p ∈ alle) :
     status plaetze alle p = .mitglied ↔ alle.countP (fun q => decide (p ≤ q)) ≤ plaetze := by
+  have hc : alle.contains p = true := List.contains_iff_mem.mpr h
   rw [zaehlung_ab]
   unfold status
-  simp only
+  simp only [hc, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
   split
   · simp [*]
   · split
@@ -499,7 +548,7 @@ theorem sichere_mitglieder_le (plaetze : Nat) (alle : List Nat) :
     have hmst : status plaetze alle m = .mitglied := by
       have := (List.mem_filter.mp hmf).2
       simpa using this
-    have hzahl : alle.countP (fun q => decide (m ≤ q)) ≤ plaetze := (status_mitglied_iff plaetze alle m).mp hmst
+    have hzahl : alle.countP (fun q => decide (m ≤ q)) ≤ plaetze := (status_mitglied_iff plaetze alle m (List.mem_filter.mp hmf).1).mp hmst
     have hmono : alle.countP (fun p => status plaetze alle p == .mitglied) ≤ alle.countP (fun q => decide (m ≤ q)) := by
       refine List.countP_mono_left fun x hx hxm => ?_
       have hxf : x ∈ alle.filter (fun p => status plaetze alle p == .mitglied) := List.mem_filter.mpr ⟨hx, hxm⟩
@@ -507,7 +556,7 @@ theorem sichere_mitglieder_le (plaetze : Nat) (alle : List Nat) :
       simpa using hall x hxf
     exact Nat.le_trans hmono hzahl
 
-/-- @key p7/abs4/satz1, p16/abs2/satz2
+/-- @key p7/abs4/satz1
     § 7 Abs 4 Satz 1: Endet die Funktion eines Mitglieds während des Schuljahres, rücken die Gewählten des Bereichs nach der
     Reihenfolge ihrer Wahl auf. `ersatz` ist die Reihenfolge der Ersatzmitglieder (bei Gleichstand durch das Los bestimmt,
     § 16 Abs 2 Satz 2), `vakant` die Zahl der bisher frei gewordenen Plätze (die erste Lücke hat 1). Ohne Ersatzmitglied `none`
@@ -607,10 +656,12 @@ def Ruege.erheblich (r : Ruege) : Wertung := r.verletzt.und r.einfluss
 /-- @key p18/abs1/satz1
     § 18 Abs 1 Satz 1: innerhalb von zwei Wochen ab der Kundmachung der Wahl durch den Bildungsdirektor (§ 32 Abs 2,
     § 33 Abs 2 AVG; **Lesart**: Das AVG gilt für die Anfechtung bei der Bildungsdirektion). `einlangen` ist der Tag des
-    Einlangens, `post` der Tag der Aufgabe zur Post, wenn so eingebracht (dann zählt er, § 33 Abs 3 AVG). -/
+    Einlangens, `post` der Tag der Aufgabe zur Post, wenn so eingebracht (dann zählt er, § 33 Abs 3 AVG). Eine Aufgabe nach dem
+    Einlangen ist unmöglich (`offen`). -/
 def anfechtungRechtzeitig (kundmachung einlangen : Datum) (post : Option Datum) : Wertung :=
   let massgeblich := post.getD einlangen
   if unzaehlbar kundmachung || unzaehlbar massgeblich then .offen
+  else if Datum.lt einlangen massgeblich then .offen
   else if Datum.lt massgeblich kundmachung then .nein
   else (Regel.avg33.ende (argKalender .offen) (kundmachung.toTag + 14)).rechtzeitig massgeblich.toTag
 
@@ -636,12 +687,14 @@ def gemischt (ruegen : List Ruege) : Bool :=
   ruegen.any (fun r => r.ausgeschlossen != .nein) && ruegen.any (fun r => r.ausgeschlossen == .nein)
 
 /-- @key p18/abs1, p18/abs3
-    Anfechtung: nur Wahlberechtigte (§ 8 Abs 1), rechtzeitig, mit mindestens einem Grund. Sind alle Gründe ausgeschlossen, ist sie
-    unzulässig; ist nur bei manchen der Ausschluss möglich oder entschieden, sagt der Text nicht, ob die ganze Anfechtung oder nur diese fallen (`offen`). Sonst
+    Anfechtung: nur Wahlberechtigte (§ 8 Abs 1) und rechtzeitig. Ohne geltend gemachten Grund `offen` (der Text sagt es nicht).
+    Sind alle Gründe ausgeschlossen, ist sie unzulässig; ist nur bei manchen der Ausschluss möglich oder entschieden, sagt der Text nicht, ob die ganze Anfechtung oder nur diese fallen (`offen`). Sonst
     entscheidet § 18 Abs 3 über die nicht ausgeschlossenen Gründe. Die Prüfung ist auf die geltend gemachten Gründe beschränkt
     (BVwG W224 2234587-1). -/
 def anfechtung (wahlberechtigt : Bool) (rechtzeitig : Wertung) (ruegen : List Ruege) : Ergebnis :=
-  if wahlberechtigt = false ∨ rechtzeitig = .nein ∨ alleAusgeschlossen ruegen = .ja then .unzulaessig
+  if wahlberechtigt = false ∨ rechtzeitig = .nein then .unzulaessig
+  else if ruegen.isEmpty then .offen
+  else if alleAusgeschlossen ruegen = .ja then .unzulaessig
   else if gemischt ruegen then .offen
   else match rechtzeitig, alleAusgeschlossen ruegen with
     | .ja, .nein =>
@@ -679,6 +732,8 @@ theorem anfechtung_frist :
       anfechtungRechtzeitig ⟨2027, 6, 26⟩ ⟨2027, 7, 12⟩ none = .ja ∧
       anfechtungRechtzeitig ⟨2027, 6, 26⟩ ⟨2027, 7, 13⟩ none = .nein ∧
       anfechtungRechtzeitig ⟨2027, 6, 25⟩ ⟨2027, 6, 24⟩ none = .nein ∧
+      anfechtungRechtzeitig ⟨2027, 6, 25⟩ ⟨2027, 7, 12⟩ (some ⟨2027, 7, 10⟩) = .nein ∧
+      anfechtungRechtzeitig ⟨2027, 6, 25⟩ ⟨2027, 7, 5⟩ (some ⟨2027, 7, 6⟩) = .offen ∧
       anfechtungRechtzeitig ⟨1999, 6, 25⟩ ⟨1999, 7, 1⟩ none = .offen ∧ entscheidungRechtzeitig ⟨1999, 6, 2⟩ ⟨1999, 6, 3⟩ = .offen := by
   decide +kernel
 
@@ -689,7 +744,7 @@ theorem anfechtung_faelle :
       anfechtung true .nein [musterRuege] = .unzulaessig ∧
       anfechtung true .ja [⟨.ja, .ja, .ja, false⟩] = .unzulaessig ∧
       anfechtung true .ja [⟨.ja, .ja, .nein, true⟩] = .unzulaessig ∧
-      anfechtung true .ja [] = .unzulaessig ∧
+      anfechtung true .ja [] = .offen ∧
       anfechtung true .ja [⟨.ja, .nein, .nein, false⟩] = .abgewiesen ∧
       anfechtung true .ja [⟨.nein, .ja, .nein, false⟩] = .abgewiesen ∧
       anfechtung true .ja [⟨.offen, .ja, .nein, false⟩] = .offen ∧
@@ -716,5 +771,29 @@ theorem anfechtung_gemischt_offen :
     anfechtung true .ja [musterRuege, ⟨.ja, .ja, .ja, false⟩] = .offen ∧
       anfechtung true .ja [⟨.nein, .ja, .nein, false⟩, ⟨.ja, .ja, .nein, true⟩] = .offen := by
   decide
+
+/-! ## Ränder -/
+
+/-- Vorsitz: drei von drei gewählt, vier abgegebene Stimmen unmöglich; ganzjährige Berufsschule: Tagessprecher des Wahltages
+wählbar. -/
+theorem schvg_vorsitz_raender :
+    vorsitzGewaehlt 3 3 = .ja ∧ vorsitzGewaehlt 3 4 = .offen ∧
+      waehlbar (some .berufsschule) .tagessprecherDesWahltags true false = .ja := by
+  decide
+
+/-- Jeder einzelne Tag vor 2000 macht die Frist `offen`; eine eintägige Auflage ist möglich; der Tag der Kundmachung zählt mit;
+drei Tage nach Montag, 7. Juni 2027, ist der Freitag zu spät. -/
+theorem schvg_frist_raender :
+    einwendungRechtzeitig true ⟨1999, 5, 20⟩ ⟨2027, 6, 2⟩ ⟨2027, 5, 25⟩ = .offen ∧
+      einwendungRechtzeitig true ⟨2027, 5, 20⟩ ⟨1999, 6, 2⟩ ⟨2027, 5, 25⟩ = .offen ∧
+      einwendungRechtzeitig true ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ ⟨1999, 5, 25⟩ = .offen ∧
+      einwendungRechtzeitig true ⟨2027, 6, 2⟩ ⟨2027, 6, 2⟩ ⟨2027, 6, 2⟩ = .ja ∧
+      entscheidungRechtzeitig ⟨1999, 6, 2⟩ ⟨2027, 6, 5⟩ = .offen ∧
+      entscheidungRechtzeitig ⟨2027, 6, 2⟩ ⟨1999, 6, 5⟩ = .offen ∧
+      entscheidungRechtzeitig ⟨2027, 6, 7⟩ ⟨2027, 6, 11⟩ = .nein ∧
+      anfechtungRechtzeitig ⟨1999, 6, 25⟩ ⟨2027, 7, 1⟩ none = .offen ∧
+      anfechtungRechtzeitig ⟨2027, 6, 25⟩ ⟨1999, 7, 1⟩ none = .offen ∧
+      anfechtungRechtzeitig ⟨2027, 6, 25⟩ ⟨2027, 6, 25⟩ none = .ja := by
+  decide +kernel
 
 end AustrianLawLean.SchVG.Wahl
