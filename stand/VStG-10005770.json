@@ -361,6 +361,19 @@
       "dateien": [
         "AustrianLawLean/WrFischG/Aufsicht.lean"
       ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12063103",
+      "hash": "sha256:885fb3c5d5df589c218f79ce9178545a88891cb5287776183352b2a653a5670d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeCPG/Strafen.lean"
+      ]
     }
   ],
   "judikatur": [
