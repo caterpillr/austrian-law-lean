@@ -23,6 +23,12 @@ Zitate:
   Einladung aller Mitglieder mindestens die Hälfte der Mitglieder (Ersatzmitglieder) anwesend ist.“ …
   „Der Österreichische Freiwilligenrat fasst seine Beschlüsse mit der Mehrheit der anwesenden Mitglieder.“
 
+## Geltungsbeginn
+
+§§ 31 bis 34 in der geltenden Fassung: §§ 31 und 32 seit 1. 9. 2023 (§ 46 Abs 16), §§ 33 und 34 unverändert seit
+1. 6. 2012 (Abs 1). § 32 Abs 5 hatte bis 31. 8. 2023 nur die Z 1 bis 3 (`NOR40137463`); `zuEntheben` nimmt deshalb
+den Stichtag. `nachnominierungRechtzeitig` rechnet nur ein Ausscheiden ab dem 1. 9. 2023.
+
 ## Lesarten
 
 * **Mehrheit der Anwesenden:** mehr als die Hälfte der Anwesenden stimmt zu; eine Enthaltung zählt damit wie eine
@@ -136,14 +142,21 @@ def mitgliederzahlBis2023 (soll nichtVorgeschlagen : Nat) : Nat := soll - nichtV
 example : keinHindernisAbs3 false = false ∧ keinHindernisAbs3 true = true ∧ mitgliederzahlBis2023 30 2 = 28 := by
   decide
 
+/-- Ab diesem Tag gilt die geltende Fassung des § 32 (§ 46 Abs 16). -/
+def zaehlbar (tag : Datum) : Bool := Datum.le ⟨2023, 9, 1⟩ tag
+
 /-- § 32 Abs 4: Information und neuer Vorschlag am Tag `meldung`, nach dem Ausscheiden am Tag `ausgeschieden`. -/
-def nachnominierungRechtzeitig (k : Fristkalender) (ausgeschieden meldung : Datum) : Wertung :=
-  (Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate ausgeschieden 2))).rechtzeitig (Datum.toTag meldung)
+def nachnominierungRechtzeitig (k : Fristkalender) (ausgeschieden meldung : Datum) : Option Wertung :=
+  if zaehlbar ausgeschieden && zaehlbar meldung then
+    some ((Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate ausgeschieden 2))).rechtzeitig
+      (Datum.toTag meldung))
+  else none
 
 /-- Zwei Monate: ausgeschieden am 31. 12. 2025, rechnerisches Ende am 28. 2. 2026 (Samstag), also am 2. 3. 2026. -/
 theorem nachnominierung_monatsende :
-    nachnominierungRechtzeitig kalender2026 ⟨2025, 12, 31⟩ ⟨2026, 3, 2⟩ = .ja ∧
-    nachnominierungRechtzeitig kalender2026 ⟨2025, 12, 31⟩ ⟨2026, 3, 3⟩ = .nein := by decide
+    nachnominierungRechtzeitig kalender2026 ⟨2025, 12, 31⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    nachnominierungRechtzeitig kalender2026 ⟨2025, 12, 31⟩ ⟨2026, 3, 3⟩ = some .nein ∧
+    nachnominierungRechtzeitig kalender2026 ⟨2023, 8, 31⟩ ⟨2023, 9, 30⟩ = none := by decide
 
 /-- Die Gründe des § 32 Abs 5. -/
 structure Enthebungsgruende where
@@ -157,25 +170,37 @@ structure Enthebungsgruende where
   voraussetzungenWeg : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 5: Ist das Mitglied zu entheben („hat … zu entheben“)? Ein Antrag genügt, gleich wie die Wertungen
-    ausfallen. -/
-def Enthebungsgruende.zuEntheben (g : Enthebungsgruende) : Wertung :=
-  if g.eigenerAntrag || g.antragDerStelle then .ja else Wertung.oder g.vernachlaessigung g.voraussetzungenWeg
+/-- § 32 Abs 5: Ist das Mitglied am Tag `stichtag` zu entheben („hat … zu entheben“)? Ein Antrag genügt, gleich wie
+    die Wertungen ausfallen. Z 4 (Wegfall der Voraussetzungen) gibt es erst seit dem 1. 9. 2023; vor dem 1. 6. 2012
+    `none`. -/
+def Enthebungsgruende.zuEntheben (stichtag : Datum) (g : Enthebungsgruende) : Option Wertung :=
+  if Datum.lt stichtag ⟨2012, 6, 1⟩ then none
+  else some (
+    if g.eigenerAntrag || g.antragDerStelle then .ja
+    else Wertung.oder g.vernachlaessigung
+      (if Datum.lt stichtag ⟨2023, 9, 1⟩ then .nein else g.voraussetzungenWeg))
 
 /-- Ein Antrag bindet, auch wenn nichts vorgeworfen wird. -/
-theorem antrag_genuegt (g : Enthebungsgruende) (h : g.eigenerAntrag = true ∨ g.antragDerStelle = true) :
-    g.zuEntheben = .ja := by
-  rcases h with h | h <;> simp [Enthebungsgruende.zuEntheben, h]
+theorem antrag_genuegt (t : Datum) (g : Enthebungsgruende) (ht : Datum.lt t ⟨2012, 6, 1⟩ = false)
+    (h : g.eigenerAntrag = true ∨ g.antragDerStelle = true) : g.zuEntheben t = some .ja := by
+  rcases h with h | h <;> simp [Enthebungsgruende.zuEntheben, ht, h]
 
-example : ({ eigenerAntrag := false, antragDerStelle := false } : Enthebungsgruende).zuEntheben = .offen ∧
+/-- Nur der Wegfall der Voraussetzungen: seit 1. 9. 2023 ein Grund, davor nicht. -/
+def nurWegfall : Enthebungsgruende :=
+  { eigenerAntrag := false, antragDerStelle := false, vernachlaessigung := .nein, voraussetzungenWeg := .ja }
+
+example : nurWegfall.zuEntheben ⟨2023, 8, 31⟩ = some .nein ∧ nurWegfall.zuEntheben ⟨2023, 9, 1⟩ = some .ja ∧
+    nurWegfall.zuEntheben ⟨2012, 5, 31⟩ = none := by decide
+
+example : ({ eigenerAntrag := false, antragDerStelle := false } : Enthebungsgruende).zuEntheben ⟨2026, 1, 1⟩ =
+      some .offen ∧
     ({ eigenerAntrag := false, antragDerStelle := false, vernachlaessigung := .nein,
-       voraussetzungenWeg := .nein } : Enthebungsgruende).zuEntheben = .nein ∧
-    ({ eigenerAntrag := false, antragDerStelle := false, vernachlaessigung := .nein,
-       voraussetzungenWeg := .ja } : Enthebungsgruende).zuEntheben = .ja ∧
+       voraussetzungenWeg := .nein } : Enthebungsgruende).zuEntheben ⟨2026, 1, 1⟩ = some .nein ∧
     ({ eigenerAntrag := false, antragDerStelle := false, vernachlaessigung := .ja,
-       voraussetzungenWeg := .nein } : Enthebungsgruende).zuEntheben = .ja ∧
-    ({ eigenerAntrag := true, antragDerStelle := false } : Enthebungsgruende).zuEntheben = .ja ∧
-    ({ eigenerAntrag := false, antragDerStelle := true } : Enthebungsgruende).zuEntheben = .ja := by decide
+       voraussetzungenWeg := .nein } : Enthebungsgruende).zuEntheben ⟨2026, 1, 1⟩ = some .ja ∧
+    ({ eigenerAntrag := true, antragDerStelle := false } : Enthebungsgruende).zuEntheben ⟨2026, 1, 1⟩ = some .ja ∧
+    ({ eigenerAntrag := false, antragDerStelle := true } : Enthebungsgruende).zuEntheben ⟨2026, 1, 1⟩ =
+      some .ja := by decide
 
 /-! ## Sitzungen und Beschlüsse (§§ 33, 34) -/
 

@@ -86,3 +86,8 @@ mindestens Funde 1 bis 4 und 6 beheben.
 | 10 | Abs 1a nur für juristische Personen (`Empfaenger.istJuristisch`). |
 | 11 | Docstrings von `passErfuellt` und `berichtRechtzeitig` nennen die Fassung seit 1. 9. 2023. |
 | 12 | Prüfblatt berichtigt. |
+
+Nach der Prüfung auf Datumsfehler zusätzlich: `Rat.Enthebungsgruende.zuEntheben` nimmt den Stichtag (§ 32 Abs 5 Z 4 gibt es
+erst seit 1. 9. 2023), `Fonds.Zuwendung.gesetzlicheSchranken` ebenso (§ 36 Abs 1a seit 15. 5. 2020); `passErfuellt`,
+`berichtRechtzeitig` und `nachnominierungRechtzeitig` geben für Tage vor der gerechneten Fassung `none`. Jedes neue Modul hat einen
+Abschnitt „Geltungsbeginn“.

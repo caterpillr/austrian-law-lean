@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Anerkennungsfonds für freiwilliges Engagement (§§ 36 bis 41 FreiwG)
@@ -20,6 +21,12 @@ Zitate:
   unvollständig oder falsch unterrichtet wird;“
 * **§ 39 Z 4 FreiwG:** „vom Empfänger bzw. von der Empfängerin der Zuwendung die Überprüfung der widmungsgemäßen
   Verwendung vereitelt wird.“
+
+## Geltungsbeginn
+
+§§ 36 bis 41 gelten in der geltenden Fassung seit 1. 9. 2023 (§ 46 Abs 16), in der Sache seit 1. 6. 2012 (Abs 1;
+die früheren Fassungen weichen in den modellierten Regeln nur durch Bezeichnungen ab). § 36 Abs 1a gilt seit dem
+15. 5. 2020 (§ 46 Abs 12; im RIS ab diesem Tag, `NOR40222975`).
 
 ## Lesarten
 
@@ -61,7 +68,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.FreiwG.Fonds
 
-open Grundlagen.Wertung
+open Grundlagen Grundlagen.Wertung
 
 /-! ## Empfänger (§ 36 Abs 1, 1a und 2) -/
 
@@ -121,15 +128,18 @@ structure Zuwendung where
   traegerOderOrganisation : Bool
   deriving DecidableEq, Repr
 
-/-- §§ 36 und 38: Sind die gesetzlichen Schranken eingehalten? Empfängerkreis, Antrag oder Vorschlag und
+/-- §§ 36 und 38 am Tag `stichtag` (`none` vor dem 1. 6. 2012; Abs 1a erst seit 15. 5. 2020): Sind die gesetzlichen Schranken eingehalten? Empfängerkreis, Antrag oder Vorschlag und
     Nachweisbindung sind Voraussetzungen; dazu die Gemeinnützigkeit und entweder der Zweck des § 36 Abs 1 (Wertung)
     oder der Notstandsfall des Abs 1a (Lesart). Die Richtlinien (§ 37) sind nicht geprüft; ein Anspruch besteht nie
     (§ 38 Abs 1). -/
-def Zuwendung.gesetzlicheSchranken (z : Zuwendung) : Wertung :=
-  if !z.empfaenger.zulaessig || z.anlass.isNone || !z.nachweisGebunden then .nein
-  else Wertung.und z.gemeinnuetzig
-    (if z.notstandsZusammenhang && z.traegerOderOrganisation && z.empfaenger.istJuristisch then .ja
-     else z.beitragZumEngagement)
+def Zuwendung.gesetzlicheSchranken (stichtag : Datum) (z : Zuwendung) : Option Wertung :=
+  if Datum.lt stichtag ⟨2012, 6, 1⟩ then none
+  else some (
+    if !z.empfaenger.zulaessig || z.anlass.isNone || !z.nachweisGebunden then .nein
+    else Wertung.und z.gemeinnuetzig
+      (if Datum.le ⟨2020, 5, 15⟩ stichtag && z.notstandsZusammenhang && z.traegerOderOrganisation &&
+          z.empfaenger.istJuristisch then .ja
+       else z.beitragZumEngagement))
 
 /-- Eine Zuwendung, deren Voraussetzungen bis auf den Zweck feststehen. -/
 def musterZuwendung : Zuwendung :=
@@ -137,24 +147,33 @@ def musterZuwendung : Zuwendung :=
     notstandsZusammenhang := false, traegerOderOrganisation := false }
 
 /-- Ohne Antrag und Vorschlag keine Zuwendung, gleich was sonst vorliegt. -/
-theorem ohne_anlass_nein (z : Zuwendung) (h : z.anlass = none) : z.gesetzlicheSchranken = .nein := by
-  simp [Zuwendung.gesetzlicheSchranken, h]
+theorem ohne_anlass_nein (t : Datum) (z : Zuwendung) (ht : Datum.lt t ⟨2012, 6, 1⟩ = false) (h : z.anlass = none) :
+    z.gesetzlicheSchranken t = some .nein := by
+  simp [Zuwendung.gesetzlicheSchranken, ht, h]
 
-example : musterZuwendung.gesetzlicheSchranken = .offen ∧
-    { musterZuwendung with beitragZumEngagement := .ja }.gesetzlicheSchranken = .ja ∧
-    { musterZuwendung with beitragZumEngagement := .nein }.gesetzlicheSchranken = .nein ∧
-    { musterZuwendung with anlass := none }.gesetzlicheSchranken = .nein ∧
-    { musterZuwendung with anlass := some .vorschlagRat, beitragZumEngagement := .ja }.gesetzlicheSchranken = .ja ∧
-    { musterZuwendung with nachweisGebunden := false, beitragZumEngagement := .ja }.gesetzlicheSchranken = .nein ∧
-    { musterZuwendung with empfaenger := .juristisch false, beitragZumEngagement := .ja }.gesetzlicheSchranken = .nein ∧
-    { musterZuwendung with notstandsZusammenhang := true, traegerOderOrganisation := true }.gesetzlicheSchranken = .ja ∧
-    { musterZuwendung with notstandsZusammenhang := true }.gesetzlicheSchranken = .offen ∧
-    { musterZuwendung with traegerOderOrganisation := true }.gesetzlicheSchranken = .offen ∧
-    { musterZuwendung with gemeinnuetzig := .offen, beitragZumEngagement := .ja }.gesetzlicheSchranken = .offen ∧
-    { musterZuwendung with gemeinnuetzig := .nein, beitragZumEngagement := .ja }.gesetzlicheSchranken = .nein ∧
+example : musterZuwendung.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .offen ∧
+    { musterZuwendung with beitragZumEngagement := .ja }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .ja ∧
+    { musterZuwendung with beitragZumEngagement := .nein }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .nein ∧
+    { musterZuwendung with anlass := none }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .nein ∧
+    { musterZuwendung with anlass := some .vorschlagRat, beitragZumEngagement := .ja }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .ja ∧
+    { musterZuwendung with nachweisGebunden := false, beitragZumEngagement := .ja }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .nein ∧
+    { musterZuwendung with empfaenger := .juristisch false, beitragZumEngagement := .ja }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .nein ∧
+    { musterZuwendung with notstandsZusammenhang := true, traegerOderOrganisation := true }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .ja ∧
+    { musterZuwendung with notstandsZusammenhang := true }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .offen ∧
+    { musterZuwendung with traegerOderOrganisation := true }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .offen ∧
+    { musterZuwendung with gemeinnuetzig := .offen, beitragZumEngagement := .ja }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .offen ∧
+    { musterZuwendung with gemeinnuetzig := .nein, beitragZumEngagement := .ja }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .nein ∧
     { musterZuwendung with
         empfaenger := .natuerlich true true, notstandsZusammenhang := true,
-        traegerOderOrganisation := true }.gesetzlicheSchranken = .offen := by decide
+        traegerOderOrganisation := true }.gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .offen := by decide
+
+/-- Die Grenzen: vor 2012 nichts, der Notstandsfall erst ab 15. 5. 2020. -/
+def notstandsZuwendung : Zuwendung :=
+  { musterZuwendung with notstandsZusammenhang := true, traegerOderOrganisation := true }
+
+example : notstandsZuwendung.gesetzlicheSchranken ⟨2012, 5, 31⟩ = none ∧
+    notstandsZuwendung.gesetzlicheSchranken ⟨2020, 5, 14⟩ = some .offen ∧
+    notstandsZuwendung.gesetzlicheSchranken ⟨2020, 5, 15⟩ = some .ja := by decide
 
 /-! ## Richtlinien (§ 37 Abs 2) -/
 

@@ -19,6 +19,10 @@ Zitate:
 * **§ 13a Abs 5 FreiwG:** „Der Anspruch auf Fahrtkostenvergütung nach Abs. 1 wird durch eine Dienstverhinderung
   infolge Krankheit oder eine Freistellung im Sinne des § 13 nicht berührt.“
 
+## Geltungsbeginn
+
+§ 13a gilt seit 1. 10. 2023 (§ 46 Abs 17); für frühere Tage geben die Funktionen `none`.
+
 ## Lesarten
 
 * **„Anspruchsberechtigten Teilnehmenden“:** Wer anspruchsberechtigt ist, sagt § 13a nicht; das ist eine Wertung.

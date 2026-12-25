@@ -32,8 +32,8 @@ theorem frage_ohne_pass :
     den 27. (Lesart: wird wie im Zivilrecht gerechnet). Ob der 28. Oktober noch genügt, ist offen, weil der Satz
     die Frist auch nur auf das Verlangen beziehen lässt. -/
 theorem frage_pass_feiertag :
-    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 27⟩) = .ja ∧
-    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 28⟩) = .offen := by decide
+    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 27⟩) = some .ja ∧
+    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 28⟩) = some .offen := by decide
 
 /-- **Frage:** Wird der Staatspreis für freiwilliges Engagement noch jedes Jahr verliehen?
     **Antwort:** Offen: Seit 1. Oktober 2026 ordnet § 4 Abs 4 FreiwG die Verleihung ohne das Wort „jährlich“ an; bis
@@ -70,7 +70,7 @@ open FreiwG.Rat in
     (§ 32 Abs 5 Z 1 FreiwG). -/
 theorem frage_eigene_enthebung :
     ({ eigenerAntrag := true, antragDerStelle := false, vernachlaessigung := .nein,
-       voraussetzungenWeg := .nein } : Enthebungsgruende).zuEntheben = .ja := by decide
+       voraussetzungenWeg := .nein } : Enthebungsgruende).zuEntheben ⟨2026, 1, 1⟩ = some .ja := by decide
 
 open FreiwG.Fonds in
 /-- **Frage:** Darf der Anerkennungsfonds meinem Verein auf Antrag Geld geben, wenn das Projekt das Engagement
@@ -79,7 +79,7 @@ open FreiwG.Fonds in
     Abs 1), und die Richtlinien sind zusätzlich zu beachten. Annahmen: inländische juristische Person, gemeinnütziger
     Zweck, Beitrag zum Engagement, Nachweisbindung. -/
 theorem frage_fonds_gewaehrung :
-    ({ musterZuwendung with beitragZumEngagement := .ja }).gesetzlicheSchranken = .ja := by decide
+    ({ musterZuwendung with beitragZumEngagement := .ja }).gesetzlicheSchranken ⟨2026, 1, 1⟩ = some .ja := by decide
 
 open FreiwG.Fonds in
 /-- **Frage:** Unser gefördertes Vorhaben verzögert sich ohne unser Verschulden. Fällt das unter den
