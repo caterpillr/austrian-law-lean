@@ -1,3 +1,7 @@
+import AustrianLawLean.KOVG.Leistungsbetrag
+import AustrianLawLean.KOVG.Pflegezulage
+import AustrianLawLean.KOVG.Schwerstbeschaedigt
+import AustrianLawLean.KOVG.Zusatzrente
 import AustrianLawLean.KOVG.Minderung
 import AustrianLawLean.KOVG.Rente
 import AustrianLawLean.KOVG.RenteAllaussagen
@@ -7,7 +11,8 @@ import AustrianLawLean.OFG.Leistungen
 /-!
 # Fragen: Kriegsopferversorgung und Opferfürsorge
 
-Beispielfragen an die Module `KOVG/Minderung.lean`, `KOVG/Rente.lean`, `KOVG/RenteAllaussagen.lean`, `OFG/Anspruch.lean` und `OFG/Leistungen.lean`.
+Beispielfragen an die Module `KOVG/Minderung.lean`, `KOVG/Rente.lean`, `KOVG/RenteAllaussagen.lean`, `KOVG/Leistungsbetrag.lean`, `KOVG/Zusatzrente.lean`,
+`KOVG/Pflegezulage.lean`, `KOVG/Schwerstbeschaedigt.lean`, `OFG/Anspruch.lean` und `OFG/Leistungen.lean`.
 Die Antworten gelten im Modell (siehe Dateikopf der Module, besonders die als Lesart markierten Stufenregeln und die
 Lesart der Vermutung nach § 11 Abs 2 OFG). Keine Rechtsauskunft. Siehe README.
 -/
@@ -55,24 +60,21 @@ Bekomme ich eine Opferrente?
 (Lesart: die Vermutung wirkt nur, wenn sie günstiger ist). Daraus folgt die Grundrente zu 20 Prozent. -/
 theorem frage_fuenfundsiebzig_opferrente : opferrentenProzent 75 10 true = some 20 := by decide
 
-open AustrianLawLean.KOVG.Rente in
-open AustrianLawLean.Grundlagen in
-/-- **Frage:** Ich bin ein schwerbeschädigter Mann, geboren am 14. 12. 1966, und werde im Dezember 2026 sechzig. Bekomme ich die
-Erhöhung der Grundrente nach § 11 Abs 2 KOVG schon im Dezember 2026?
-**Antwort:** Nein. Die Erhöhung gilt vom Ersten des Monats an, der auf die Vollendung des 60. Lebensjahres folgt, hier ab
-1. 1. 2027 (Lesart: Das Lebensjahr ist mit Ablauf des Vortags des Geburtstags vollendet; im Modell gilt dasselbe für jedes gültige Geburtsdatum,
-`RenteAllaussagen.erhoeht_iff`). -/
-theorem frage_sechzig_dezember : erhoeht ⟨1966, 12, 14⟩ ⟨2026, 12, 31⟩ true true = false ∧
-    erhoeht ⟨1966, 12, 14⟩ ⟨2027, 1, 1⟩ true true = true := by decide
+open AustrianLawLean.KOVG.Leistungsbetrag in
+/-- **Frage:** Ich bin ein schwerbeschädigter Mann, geboren am 14. 12. 1966, beziehe seit 2000 eine Grundrente und werde im
+Dezember 2026 sechzig. Bekommt meine Grundrente ab Jänner 2027 die Erhöhung nach § 11 Abs 2 KOVG?
+**Antwort:** Nein. Seit 1. Februar 2017 gibt es zu einer schon zuerkannten Grundrente keine neue Alterserhöhung (§ 113j
+Abs 1 Z 4 KOVG). -/
+theorem frage_sechzig_dezember :
+    erhoehtAbs2 ⟨1966, 12, 14⟩ ⟨2000, 1, 1⟩ ⟨2027, 1, 1⟩ true (some ⟨2000, 1, 1⟩) false = some .nein := by decide
 
-open AustrianLawLean.KOVG.Rente in
-open AustrianLawLean.Grundlagen in
-/-- **Frage:** Ich bin eine schwerbeschädigte Frau, geboren am 29. 2. 1968. Ab wann bekomme ich die Erhöhung der Grundrente?
-**Antwort:** Im Modell ab 1. 3. 2023: Der 55. Geburtstag ist im Modell der 28. 2. 2023 (kein 29. Februar im Jahr 2023), das Lebensjahr
-ist also im Februar 2023 vollendet, und die Erhöhung gilt vom Ersten des folgenden Monats. Für einen Mann mit demselben Geburtsdatum begänne sie fünf Jahre später, am 1. 3. 2028
-(`RenteAllaussagen.beginn_frau_fuenf_frueher`). Das ist die Lesart des Modells für den Schalttag (Geburtstag am 28. 2.); mit dem 1. 3. als Geburtstag und Vollendung mit Ablauf des Vortags ergibt sich dasselbe Datum. -/
-theorem frage_frau_schalttag : erhoehungBeginn ⟨1968, 2, 29⟩ false = ⟨2023, 3, 1⟩ ∧
-    erhoehungBeginn ⟨1968, 2, 29⟩ true = ⟨2028, 3, 1⟩ := by decide
+open AustrianLawLean.KOVG.Leistungsbetrag in
+/-- **Frage:** Ich bin eine schwerbeschädigte Frau, geboren am 29. 2. 1968, und habe die Grundrente seit 2000. Bekomme ich
+die Erhöhung nach § 11 Abs 2 KOVG, deren Voraussetzungen mit 55 (ab 1. 3. 2023) erfüllt wären?
+**Antwort:** Nein. Seit 1. Februar 2017 gibt es zu einer schon zuerkannten Grundrente keine neue Alterserhöhung (§ 113j
+Abs 1 Z 4 KOVG). -/
+theorem frage_frau_schalttag :
+    erhoehtAbs2 ⟨1968, 2, 29⟩ ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ false (some ⟨2000, 1, 1⟩) false = some .nein := by decide
 
 open AustrianLawLean.KOVG.Rente in
 /-- **Frage:** Ich habe 22 vH Minderung der Erwerbsfähigkeit. Welchen Hundertsatz der Grundrente bekomme ich?
@@ -81,5 +83,44 @@ einer Stufe mitumfasst; ob der VwGH (2001/09/0097) weiter aufrundet, ist eine Sp
 als solche gibt es ab 20 vH (§ 7 Abs 1). -/
 theorem frage_zweiundzwanzig_offen : grundrentenProzent 22 = none ∧
     AustrianLawLean.KOVG.Minderung.rentenAnspruch 22 = true := by decide
+
+open AustrianLawLean.KOVG.Leistungsbetrag in
+/-- **Frage:** Ich beziehe seit Jahren eine Beschädigtenrente nach dem KOVG. Kann ich heute noch eine Zusatzrente
+beantragen?
+**Antwort:** Nein. Wer schon Ansprüche geltend gemacht hat, kann seit 1. 2. 2017 sonstige Rentenleistungen nicht mehr
+beantragen (§ 113j Abs 1 Z 5). -/
+theorem frage_zusatzrente_nachtraeglich : antragMoeglich .zusatzrente true ⟨2026, 12, 25⟩ = false := by decide
+
+open AustrianLawLean.KOVG.Leistungsbetrag in
+/-- **Frage:** Mein Zustand hat sich verschlechtert. Kann ich noch eine Pflegezulage beantragen?
+**Antwort:** Ja. Anträge auf Pflege- und Blindenzulage, Grundrente und Diätkostenzuschuss bleiben möglich (§ 113j Abs 1
+Z 5 Satz 1); ob die Voraussetzungen des § 18 vorliegen, ist damit nicht gesagt. -/
+theorem frage_pflege_noch : antragMoeglich .pflegeOderBlindenzulage true ⟨2026, 12, 25⟩ = true := by decide
+
+open AustrianLawLean.KOVG.Pflegezulage in
+/-- **Frage:** Mir fehlen beide Oberarme (Exartikulation). Die Verluste stammen von der
+Dienstbeschädigung, ein weiteres Leiden gibt es nicht. Muss für die Pflegezulage noch geprüft werden, ob ich hilflos
+bin, und wie hoch ist sie 2026 bei neuer Zuerkennung?
+**Antwort:** Nein. Die Aufzählung des § 18 Abs 3 gilt ohne Rücksicht auf die Auswirkungen auf die Hilflosigkeit (VwGH
+95/09/0120): Stufe IV, 2 575,30 € monatlich (BGBl. II Nr. 247/2025). -/
+theorem frage_pflege_drei :
+    AustrianLawLean.KOVG.Pflegezulage.pflegeGliedmassen ⟨2026, 1, 1⟩ 3 false = some .IV ∧
+    pflegezulageCent ⟨2026, 1, 1⟩ .IV = some 257530 := by decide
+
+open AustrianLawLean.KOVG.Schwerstbeschaedigt in
+/-- **Frage:** Ich beantrage erstmals Leistungen, bin erwerbsunfähig und beziehe weder Pflege- noch Blindenzulage; meine
+    Dienstbeschädigungen ergeben zusammen die Summe 125. Bekomme ich die Schwerstbeschädigtenzulage?
+**Antwort:** Offen. Das Gesetz verlangt die Summe 130. Es sagt auch, dass eine Minderung, die um fünf Prozentpunkte unter
+einer Stufe liegt, wie diese Stufe behandelt wird (§ 9 Abs 1 KOVG). Ob das für die Summe 125 gilt, ist nicht geregelt. -/
+theorem frage_summe_125 : anspruch ⟨2026, 1, 1⟩ true [100, 25] 0 .keiner = some .offen := by decide
+
+open AustrianLawLean.KOVG.Zusatzrente in
+/-- **Frage:** Mein Sohn ist 20, kann sich wegen seines ernsthaft betriebenen Studiums noch nicht selbst erhalten und ist
+nicht verheiratet. Gibt es für ihn im Erstantrag noch eine Familienzulage?
+**Antwort:** Ja, wenn Sie schwerbeschädigt sind, die Zulage zur Zusatzrente bekommen und sie beantragen (§ 16 Abs 1 KOVG).
+Für Kinder gibt es sie bis 18, in Ausbildung längstens bis 27 (§ 17 Abs 1 KOVG). -/
+theorem frage_student_zwanzig :
+    familienzulageKind ⟨2006, 3, 1⟩ ⟨2026, 12, 25⟩ true true true true false false = some .ja ∧
+    familienzulageKind ⟨2006, 3, 1⟩ ⟨2026, 12, 25⟩ true false true true false false = some .nein := by decide
 
 end AustrianLawLean.Fragen.Kriegsopfer

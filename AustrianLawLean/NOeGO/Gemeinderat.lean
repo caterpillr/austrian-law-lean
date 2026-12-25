@@ -54,8 +54,7 @@ und `NOeGO.Gemeinderat.beschluss` nicht. Keine Entscheidung zur Verschiebung der
 
 ## Nicht modelliert
 
-* § 45 Abs 2 (Frist „acht Tage“ zur Einberufung und „drei Wochen“ zur Abhaltung nach dem Verlangen): nicht gerechnet, nur das
-  Drittel (`NOeGO.Gemeinderat.verlangenReicht`).
+* § 45 Abs 2 (Fristen nach dem Verlangen) rechnet `NOeGO/Sitzung.lean`; hier nur das Drittel (`NOeGO.Gemeinderat.verlangenReicht`).
 * Die Fünf-Tage-Grenze und die Verschiebung nach § 45 Abs 3 Satz 1 und 2 sind nur in `vorlaufDatum` (Daten) gerechnet; `NOeGO.Gemeinderat.vorlauf` (Kalendertage) rechnet die Verschiebung nicht.
 * § 48 Abs 2 Satz 1 und § 48 Abs 3 (die zweite Sitzung setzt die zweite Einberufung und das Nichterscheinen voraus, ausdrücklicher
   Hinweis in der zweiten Einberufung): `NOeGO.Gemeinderat.beschlussfaehigZweiteSitzung` prüft nur die Anwesenheit, die Voraussetzungen sind Annahme des Aufrufers.
@@ -64,7 +63,7 @@ und `NOeGO.Gemeinderat.beschluss` nicht. Keine Entscheidung zur Verschiebung der
   der Regelfall.
 * § 45 Abs 3 Satz 1 (Schriftform, Tagesordnung, nachweisliche Zustellung) und Satz 3 bis 5 (elektronische Übermittlung, Zustellgesetz). Satz 7 („Eine telefonische Bekanntgabe ist nicht geeignet, eine mangelhafte Ladung zu sanieren“) schränkt die Heilung ein: geheilt ist die Heilung nach Satz 6, nicht durch bloß telefonische Bekanntgabe.
 * § 45 Abs 4 (Abwesenheit von der Abgabestelle) und § 47 (Befreiung von der Anwesenheitspflicht).
-* § 50 (Befangenheit) und § 51 Abs 3 (Form der Abstimmung).
+* § 51 Abs 3 (Form der Abstimmung). § 50 (Befangenheit) steht in `NOeGO/Sitzung.lean`.
 
 -/
 

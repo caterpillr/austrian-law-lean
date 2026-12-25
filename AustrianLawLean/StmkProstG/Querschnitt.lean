@@ -43,7 +43,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Bordellbewilligung noch nicht zum verwaltungsstrafrechtlich Verantwortlichen für die nicht unter § 10 Stmk
   ProstG subsumierbare Übertretung des § 3 Abs 4 Z 3 Stmk ProstG.« Das Modell bildet die Werbeverbote nicht ab.
 * Abgefragt: `ris.py judikatur` mit den Suchworten „Prostitution“ (VfGH, VwGH, LVwG) und „Bordellbewilligung“
-  (VwGH, LVwG). Zur Abstandsregel des § 7 Z 1 und zur Genehmigungsfiktion des § 11a kein Rechtssatz im Ergebnis.
+  (VwGH, LVwG). Zur Genehmigungsfiktion des § 11a kein Rechtssatz im Ergebnis; VwGH 2006/09/0050 zu § 7 Z 1 (Blickkontakt) steht in
+  `StmkProstG.Verfahren`.
 
 ## Befunde
 
@@ -67,19 +68,19 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* § 15 Abs 3 (Versuch der Ziffern 1 bis 8 strafbar) und § 15 Abs 1 Z 9 bis 12 im Einzelnen.
+* § 15 Abs 1 Z 9 bis 12 im Einzelnen (der Versuch nach Abs 3, die Verlässlichkeit nach § 6 Z 3, § 8 Abs 2, § 11 und § 16 Abs 3, 4 und
+  § 16b stehen in `StmkProstG.Verfahren`).
 * § 3 Abs 2 Z 1 und Abs 3 (Anbahnung und Ausübung nur in bewilligten Örtlichkeiten), Abs 2 Z 2 (Hausbesuche; nur zitiert), Abs 4 (Verbote der
   Wohnungsprostitution, der Kennzeichnung und der Werbung) und Abs 5 (Ausweis nach § 10 Abs 1 Z 2).
-* § 4 Abs 4 und Abs 5 (Antrag, Unterlagen), § 5 (mündliche Verhandlung, Ortsaugenschein), § 6 (persönliche
-  Voraussetzungen im Einzelnen: Verurteilungen, Verwaltungsübertretungen), § 7 Z 2 bis 6 (Schiffe, Wohnwagen,
-  Gebäude mit anderen Zwecken, Hygiene, Brandschutz), § 9 (verantwortliche Vertretung im Einzelnen), § 10 Abs 3 bis 6
-  (Zutritt, Auskunft, Hausverbot), § 11 (Schließung), § 13 (Verordnungen), § 15 Abs 1 (Einzelne Tatbestände mit
+* § 4 Abs 4 und Abs 5 (Antrag, Unterlagen), § 5 (mündliche Verhandlung, Ortsaugenschein), § 6 Z 1 und 2, § 7 Z 2 bis 6 (Schiffe, Wohnwagen,
+  Gebäude mit anderen Zwecken, Hygiene, Brandschutz), § 9 (verantwortliche Vertretung im Einzelnen), § 10 Abs 3 bis 5
+  (Zutritt, Auskunft), § 13 (Verordnungen), § 15 Abs 1 (Einzelne Tatbestände mit
   Strafrahmen; im Modell nur die Höchst- und Mindestbeträge der Ziffern 1 bis 12).
-* § 11a Abs 5 und 6 (Bestätigung des Eintritts der Genehmigung, Anwendung der §§ 68 bis 70 AVG) und die Einzelheiten der elektronischen Zustellung nach Abs 2; § 9 Abs 2 (persönliche Voraussetzungen der Vertreterin oder des Vertreters) und § 8 Abs 2 (Entziehung).
+* § 11a Abs 5 und 6 (Bestätigung des Eintritts der Genehmigung, Anwendung der §§ 68 bis 70 AVG) und die Einzelheiten der elektronischen Zustellung nach Abs 2; § 9 Abs 2 (persönliche Voraussetzungen der Vertreterin oder des Vertreters).
 * § 8 Abs 1 Satz 2 (vorherige Anzeige von Aufnahme, Unterbrechung und Wiederaufnahme des Betriebs).
 * § 1 (Geltungsbereich) und § 2 (Begriffe); das Modell setzt voraus, dass das Gesetz anwendbar ist. § 4 Abs 1 bis 3 (Bewilligungspflicht für
   Bordelle und deren Änderung), § 10 Abs 1 (Überlassung der Räume nur an Personen ohne Verbot nach § 3 Abs 1 und mit Ausweis), § 10 Abs 2 Z 1,
-  Z 2 und Z 3 lit b, § 12 (Behörden), § 14 (Mitwirkung der Sicherheitsorgane), §§ 15a und 15b, § 16 bis § 16c (Übergang, Bezeichnungen),
+  Z 2 und Z 3 lit b, § 12 (Behörden), § 14 (Mitwirkung der Sicherheitsorgane), §§ 15a und 15b, § 16 Abs 1 und 2, § 16a, § 16c (Übergang, Bezeichnungen),
   § 17 und § 18 (Inkrafttreten und Inkrafttreten der Novellen; für die Beispiele ab 2027 gilt die zitierte geltende Fassung).
 
 Keine Rechtsauskunft. Siehe README.

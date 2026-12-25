@@ -16,7 +16,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/KtnAGO/Gemeinderat.lean"
+        "AustrianLawLean/KtnAGO/Gemeinderat.lean",
+        "AustrianLawLean/KtnAGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LKT40012592"
       ]
     },
     {
@@ -45,6 +49,54 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/KtnAGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LKT40017181",
+      "hash": "sha256:048265f1da2d3e5e4890efa0a87adb128205da18d7ef8a8865bc3cc6d5c8aa66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LKT40007448"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LKT12005000",
+      "hash": "sha256:2241ae8425b100d34a92df60213327185d60db48875a85ccdb7f36507cbd9ec6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LKT40017183",
+      "hash": "sha256:950e5b67208b8c951a6647ace112453a1dfb59f6c5fa0d7f2f2738fd0eb7969c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LKT40010157"
       ]
     }
   ]

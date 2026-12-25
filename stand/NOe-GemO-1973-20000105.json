@@ -45,7 +45,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/NOeGO/Gemeinderat.lean"
+        "AustrianLawLean/NOeGO/Gemeinderat.lean",
+        "AustrianLawLean/NOeGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LNO40055185"
       ]
     },
     {
@@ -74,6 +78,65 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/NOeGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LNO40001716",
+      "hash": "sha256:85b9f5752f79dc5827d4c440e7b1dd59d58bd7d56a06b6063ce7fa9907a2892d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LNO40001720",
+      "hash": "sha256:e2cf4ab574a4e78940116adce33b7dd23cb1bdf7367c85eaff1cbe3310c94c4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LNO40001722",
+      "hash": "sha256:fb859e96ebea8b55439c369e571d440c4fabc02fcdc189d441038e9513d1fbbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LNO40085225",
+      "hash": "sha256:266fa0222fe233eb975f89256c9d6d222707b00088e661385a1003e501a798a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LNO40078820"
       ]
     }
   ]

@@ -20,6 +20,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 29, 31 und 32 (Justiz, VwGH, VfGH
 
 * **OGH RS0134667** (zu § 29 Abs 3): Bei Verstößen vor dem 10. September 2021 ist eine Geldbuße gegen die Muttergesellschaft »jedenfalls dann zulässig, wenn die Muttergesellschaft an der Zuwiderhandlung konkret mitwirkte«.
 * **OGH 16 Ok 4/23h** (dazu im Volltext gelesen, Rz 126 bis 143): § 29 Abs 3 Satz 2 bewirkte »nur eine Klarstellung, nicht eine Änderung der Rechtslage« (Rz 143). Schon aus dem Unternehmensbegriff des EuGH folge, dass die Mutter für ihre Tochter einsteht, »auch ohne ihre persönliche Beteiligung« (Rz 135 und 136). Das ist nebenbei gesagt: Über eine Mutter, die nicht mitgewirkt hat, war nicht zu entscheiden (Rz 138), und der Leitsatz bleibt beim »jedenfalls dann«.
+* **OGH 16 Ok 2/15b** (Punkt 5.11, Preisabsprachen von 2002 bis 2012, im Volltext gelesen): Mutter-, Großmutter- und Urgroßmuttergesellschaft bekamen eine Geldbuße, weil sie für das Verhalten der Tochter einzustehen haben, »ohne dass ihre persönliche Beteiligung an der Zuwiderhandlung nachzuweisen ist«. Es ging um Art 101 AEUV und § 1. 16 Ok 4/23h nennt die Entscheidung in Rz 138 als Beispiel für einen solchen Fall.
 * **OLG Wien RW0000441** (zu § 143a KartG 1988, nun § 32): Für Ratenzahlungen gilt § 409a StPO. Gerechnet in `StPO.ZahlungsaufschubGeldstrafe`.
 
 **Materialien** (Auslegungshilfe): ErläutRV 951 BlgNR XXVII. GP zu §§ 29 und 31: Mehrere können haften, zu zahlen »ist die Geldbuße nur einmal«.
@@ -27,7 +28,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 29, 31 und 32 (Justiz, VwGH, VfGH
 ## Befunde
 
 * **Umgründen hilft nicht** (`kartg_wer_haftet`): Auch der Nachfolger haftet.
-* **Für Verstöße vor dem 10. September 2021 ist vieles offen** (`kartg_wer_haftet_frueher`). Das Gesetz nannte Nachfolger und Mütter damals nicht.
+* **Für Verstöße vor dem 10. September 2021 ist vieles offen** (`kartg_wer_haftet_frueher`). Das Gesetz nannte Nachfolger und Mütter damals nicht. Bei verbotenen Absprachen haftet die Mutter trotzdem auch ohne eigene Mitwirkung (16 Ok 2/15b).
 * **Ein Verband mit wenig eigenem Umsatz kann trotzdem eine hohe Geldbuße bekommen** (`kartg_verband_umsatz`).
 * **Kammern und andere gesetzliche Vertretungen** waren früher von der Zurechnung der Mitgliederumsätze ausgenommen, seit 10. September 2021 sind sie es nicht mehr (`kartg_verband_umsatz`).
 * **Wer den Beschluss des Verbands nicht umgesetzt hat,** muss nur dann nicht einspringen, wenn er zusätzlich vom Verstoß nichts wusste oder sich rechtzeitig davon distanziert hat (`kartg_verband_ausnahme`).
@@ -38,9 +39,10 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 29, 31 und 32 (Justiz, VwGH, VfGH
 * **§ 29 Abs 3:** Beim damaligen Betreiber und bei den Nachfolgern „ist“ die Geldbuße zu verhängen, bei der Mutter „kann“ sie verhängt werden. `besteht` heißt in beiden Fällen, dass eine Geldbuße gegen sie möglich ist. Die übrigen Voraussetzungen prüft `Geldbusse.pruefe`.
 * **§ 31 Abs 3 und 4** knüpfen an die Geldbuße des Abs 2 an und gelten daher wie dieser nur bei Art. 101 und 102 AEUV.
 * **§ 31 Abs 4:** Zuerst sind die Mitglieder der Gremien heranzuziehen, erst danach die übrigen.
-* **Mutter ohne eigene Mitwirkung, Verstoß vor dem 10. September 2021:** 16 Ok 4/23h spricht stark dafür, dass sie haftet, besonders bei Art. 101 und 102 AEUV. Entschieden ist es nicht, und die Entscheidung gibt auch die Gegenansicht in der Literatur wieder (Rz 127). Das Modell antwortet deshalb `offen`.
+* **Mutter ohne eigene Mitwirkung, Verstoß vor dem 10. September 2021:** Beim Kartellverbot (§ 1, Art. 101 AEUV) haftet sie nach 16 Ok 2/15b. Die Erläuterungen von 2021 nennen das noch keine ständige Rechtsprechung. Für andere Verstöße, etwa einen verbotenen Zusammenschluss, spricht 16 Ok 4/23h stark dafür. Entschieden ist es dort nicht, und die Entscheidung gibt auch die Gegenansicht in der Literatur wieder (Rz 127). Das Modell antwortet deshalb bei diesen `offen`, auch beim Missbrauch von Marktmacht. Bei `unionsrecht` ist ein Verstoß gegen Art. 101 AEUV gemeint; für Art. 102 ist keine Entscheidung gefunden.
 * **Nachfolger, Verstoß vor dem 10. September 2021:** Die Erläuterungen sehen auch darin eine Klarstellung. Eine Entscheidung dazu ist nicht gefunden, daher `offen`.
 * **Verstoß über den 10. September 2021 hinweg:** Das Gesetz stellt auf den Tag ab, an dem er begangen wird. Ein Verstoß, der davor begann und danach andauerte, ist nicht gerechnet. Für ihn darf man in die Funktionen dieses Moduls keinen Tag einsetzen, auch nicht den ersten oder den letzten.
+* **Verstoß über den 1. Jänner 2006 hinweg:** 16 Ok 2/15b beurteilte die Haftung der Mütter für die ganze Zeit von 2002 bis 2012 einheitlich. Endete der Verstoß vor dem 10. September 2021, setzt man in `haftet` seinen letzten Tag ein. Für Verbände (§ 31) ist keine solche Entscheidung gefunden, dort ist ein solcher Verstoß nicht gerechnet. Was für Verjährung und Höhe gilt, sagt `KartG.Uebergangsrecht.bussrecht`.
 * **§ 31 Abs 1 und Abs 4 nennen den Markt verschieden:** Für die Höhe zählt der Markt, auf dem sich der Verstoß auswirkte, für die Haftung der übrigen Mitglieder der Markt, auf dem er stattgefunden hat. Das Modell führt beide getrennt.
 
 ## Zeitlicher Bereich
@@ -56,7 +58,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 29, 31 und 32 (Justiz, VwGH, VfGH
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29, 31, 32 KartG, OGH RS0134667, OLG RW0000441 (Nachfolger, Muttergesellschaft, Geldbuße gegen Verbände, Haftung der Mitglieder, Eintreibung) | `kartg_wer_haftet`, `kartg_wer_haftet_frueher`, `kartg_verband_umsatz`, `kartg_verband_mitglieder`, `kartg_verband_ausnahme`, `kartg_verband_hoechstens_zehn_prozent`, `kartg_geldbusse_raten`
+-- Modultabelle: §§ 29, 31, 32 KartG, OGH RS0134667, 16 Ok 2/15b, OLG RW0000441 (Nachfolger, Muttergesellschaft, Geldbuße gegen Verbände, Haftung der Mitglieder, Eintreibung) | `kartg_wer_haftet`, `kartg_wer_haftet_frueher`, `kartg_verband_umsatz`, `kartg_verband_mitglieder`, `kartg_verband_ausnahme`, `kartg_verband_hoechstens_zehn_prozent`, `kartg_geldbusse_raten`
 
 namespace AustrianLawLean.KartG.GeldbusseSchuldner
 
@@ -84,9 +86,9 @@ inductive Beziehung where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 3: Kann die Geldbuße gegen diese Person verhängt werden? `verstoss`: Tag des Verstoßes. `none`: vor dem Inkrafttreten des Gesetzes.
+/-- § 29 Abs 3: Kann die Geldbuße gegen diese Person verhängt werden? `z`: worin der Verstoß besteht. `verstoss`: Tag des Verstoßes. `none`: vor dem Inkrafttreten des Gesetzes.
     * @key p29/abs3/satz1, p29/abs3/satz2 -/
-def Beziehung.haftet (b : Beziehung) (verstoss : KalenderTag) : Option Ausgang :=
+def Beziehung.haftet (b : Beziehung) (z : Zuwiderhandlung) (verstoss : KalenderTag) : Option Ausgang :=
   if verstoss.val.lt (kt 2006 1 1).val then none else
   let neu := (kt 2021 9 10).val.le verstoss.val
   some (match b with
@@ -94,21 +96,21 @@ def Beziehung.haftet (b : Beziehung) (verstoss : KalenderTag) : Option Ausgang :
   | .rechtlicherNachfolger | .wirtschaftlicheKontinuitaet => if neu then .besteht else .offen
   | .mutter gleicheEinheit mitgewirkt =>
     if neu then folgeWenn gleicheEinheit
-    else match und gleicheEinheit mitgewirkt with
+    else match und gleicheEinheit (oder mitgewirkt (ofBool (z = .kartellverbot || z = .unionsrecht))) with
       | .ja => .besteht
       | _ => if gleicheEinheit = .nein then .nichtGeregelt else .offen
   | .keine => .nichtGeregelt)
 
 /-- Bei Verstößen ab 10. September 2021 haften der damalige Betreiber, sein Rechtsnachfolger und wer das Unternehmen wirtschaftlich fortführt. Die Mutter kann eine Geldbuße bekommen, auch wenn sie nicht mitgewirkt hat, solange sie zur selben wirtschaftlichen Einheit gehört. -/
 theorem kartg_wer_haftet :
-    Beziehung.betreiberDamals.haftet (kt 2021 9 10) = some .besteht ∧ Beziehung.rechtlicherNachfolger.haftet (kt 2021 9 10) = some .besteht ∧ Beziehung.wirtschaftlicheKontinuitaet.haftet (kt 2021 9 10) = some .besteht ∧
-    (Beziehung.mutter .ja .nein).haftet (kt 2021 9 10) = some .besteht ∧ (Beziehung.mutter .nein .ja).haftet (kt 2021 9 10) = some .nichtGeregelt ∧ (Beziehung.mutter .offen .ja).haftet (kt 2021 9 10) = some .offen ∧ Beziehung.keine.haftet (kt 2026 12 25) = some .nichtGeregelt := by
+    Beziehung.betreiberDamals.haftet .kartellverbot (kt 2021 9 10) = some .besteht ∧ Beziehung.rechtlicherNachfolger.haftet .kartellverbot (kt 2021 9 10) = some .besteht ∧ Beziehung.wirtschaftlicheKontinuitaet.haftet .kartellverbot (kt 2021 9 10) = some .besteht ∧
+    (Beziehung.mutter .ja .nein).haftet .kartellverbot (kt 2021 9 10) = some .besteht ∧ (Beziehung.mutter .nein .ja).haftet .kartellverbot (kt 2021 9 10) = some .nichtGeregelt ∧ (Beziehung.mutter .offen .ja).haftet .kartellverbot (kt 2021 9 10) = some .offen ∧ Beziehung.keine.haftet .kartellverbot (kt 2026 12 25) = some .nichtGeregelt := by
   decide
 
-/-- Bei Verstößen bis 9. September 2021 kann die Mutter jedenfalls dann eine Geldbuße bekommen, wenn sie konkret mitgewirkt hat. Sonst ist es offen, ebenso bei Nachfolgern. -/
+/-- Bei Verstößen bis 9. September 2021 kann die Mutter jedenfalls dann eine Geldbuße bekommen, wenn sie konkret mitgewirkt hat. Bei verbotenen Absprachen ist das nicht nötig. Bei anderen Verstößen ist es ohne Mitwirkung offen, ebenso bei Nachfolgern. -/
 theorem kartg_wer_haftet_frueher :
-    Beziehung.betreiberDamals.haftet (kt 2021 9 9) = some .besteht ∧ (Beziehung.mutter .ja .ja).haftet (kt 2021 9 9) = some .besteht ∧ (Beziehung.mutter .ja .nein).haftet (kt 2021 9 9) = some .offen ∧ (Beziehung.mutter .nein .ja).haftet (kt 2021 9 9) = some .nichtGeregelt ∧ (Beziehung.mutter .offen .ja).haftet (kt 2021 9 9) = some .offen ∧
-    Beziehung.rechtlicherNachfolger.haftet (kt 2021 9 9) = some .offen ∧ Beziehung.wirtschaftlicheKontinuitaet.haftet (kt 2021 9 9) = some .offen ∧ Beziehung.betreiberDamals.haftet (kt 2006 1 1) = some .besteht ∧ Beziehung.betreiberDamals.haftet (kt 2005 12 31) = none := by
+    Beziehung.betreiberDamals.haftet .kartellverbot (kt 2021 9 9) = some .besteht ∧ (Beziehung.mutter .ja .ja).haftet .durchfuehrungsverbot (kt 2021 9 9) = some .besteht ∧ (Beziehung.mutter .ja .nein).haftet .durchfuehrungsverbot (kt 2021 9 9) = some .offen ∧ (Beziehung.mutter .ja .nein).haftet .missbrauch (kt 2021 9 9) = some .offen ∧ (Beziehung.mutter .ja .nein).haftet .kartellverbot (kt 2012 3 31) = some .besteht ∧ (Beziehung.mutter .ja .nein).haftet .unionsrecht (kt 2021 9 9) = some .besteht ∧ (Beziehung.mutter .offen .nein).haftet .kartellverbot (kt 2021 9 9) = some .offen ∧ (Beziehung.mutter .nein .ja).haftet .kartellverbot (kt 2021 9 9) = some .nichtGeregelt ∧ (Beziehung.mutter .offen .ja).haftet .kartellverbot (kt 2021 9 9) = some .offen ∧
+    Beziehung.rechtlicherNachfolger.haftet .kartellverbot (kt 2021 9 9) = some .offen ∧ Beziehung.wirtschaftlicheKontinuitaet.haftet .kartellverbot (kt 2021 9 9) = some .offen ∧ Beziehung.betreiberDamals.haftet .kartellverbot (kt 2006 1 1) = some .besteht ∧ Beziehung.betreiberDamals.haftet .kartellverbot (kt 2005 12 31) = none := by
   decide
 
 /-! ## Verbände (§ 31) -/

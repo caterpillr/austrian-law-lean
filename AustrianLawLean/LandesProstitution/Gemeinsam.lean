@@ -69,6 +69,15 @@ theorem abstand_lesart_nur_an_der_grenze (grenze m : Nat) (l : Wertung) :
   · intro h; simp [abstandAusreichend, Nat.not_lt.mpr (Nat.le_of_lt h), h]
   · intro h; simp [abstandAusreichend, h]
 
+/-- Ist `tag` spätestens am rechnerischen Ende `ende` (mit offener Verschiebung auf den nächsten Werktag)? Bis zum rechnerischen Ende
+ist die Antwort `ja`. Die Tageszählung der Fristbausteine trägt erst ab dem Jahr 2000 (`Datum.toTag`); endet die Frist davor, wird
+nur mit dem Kalenderdatum verglichen: An den fünf Tagen nach dem Ende ist die Antwort `offen` (ob das Ende auf einen Werktag
+rückt, wird dort nicht gerechnet), danach `nein`. -/
+def bisFristende (ende tag : Datum) : Wertung :=
+  if Datum.le tag ende then .ja
+  else if 2000 ≤ ende.jahr then Fristende.rechtzeitigMitOderOhneVerschiebung ende tag
+  else if Datum.lt ende.folgetag.folgetag.folgetag.folgetag.folgetag tag then .nein else .offen
+
 /-- Erlöschen einer Bordellbewilligung (Steiermark § 8 Abs 1 Satz 1, Kärnten § 9 Satz 1): nicht innerhalb eines Jahres nach der
 Rechtskraft aufgenommen oder für mehr als sechs Monate unterbrochen. Eingaben: die Rechtskraft, der Tag der Aufnahme (`none`:
 bisher nicht aufgenommen), der erste Tag der laufenden Unterbrechung (`none`: keine) und der Tag der Beurteilung. Das Jahr ist
@@ -88,12 +97,24 @@ def erloschen (rechtskraft : Datum) (aufnahme unterbrochenSeit : Option Datum) (
   if folgeOk then
     let ende := Datum.plusMonate rechtskraft 12
     let aufnahmeVersaeumt : Wertung :=
-      Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende (aufnahme.getD heute))
+      Wertung.nicht (bisFristende ende (aufnahme.getD heute))
     let unterbrochenZuLang : Wertung :=
       match unterbrochenSeit with
       | none => .nein
-      | some u => Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate u 6) heute)
+      | some u => Wertung.nicht (bisFristende (Datum.plusMonate u 6) heute)
     some (Wertung.oder aufnahmeVersaeumt unterbrochenZuLang)
   else none
+
+/-- Eine 1998 rechtskräftige und im Folgemonat genutzte Bewilligung ist nicht erloschen; ebenso eine vom März 1999, deren Betrieb
+im Dezember 1999 aufgenommen wurde (Frist bis März 2000). -/
+example : erloschen ⟨1998, 3, 2⟩ (some ⟨1998, 4, 1⟩) none ⟨2026, 1, 1⟩ = some .nein ∧
+    erloschen ⟨1999, 3, 1⟩ (some ⟨1999, 12, 1⟩) none ⟨2026, 1, 1⟩ = some .nein := by decide +kernel
+
+/-- Aufgenommen erst drei Wochen nach dem Jahr: erloschen; am zweiten Tag danach `offen`. -/
+example : erloschen ⟨1998, 3, 2⟩ (some ⟨1999, 3, 25⟩) none ⟨2026, 1, 1⟩ = some .ja ∧
+    erloschen ⟨1998, 3, 2⟩ (some ⟨1999, 3, 4⟩) none ⟨2026, 1, 1⟩ = some .offen := by decide +kernel
+
+/-- Unterbrechung ab 20. Dezember 1998: die sechs Monate enden vor 2000; ein Jahr später ist die Bewilligung erloschen. -/
+example : erloschen ⟨1998, 3, 2⟩ (some ⟨1998, 4, 1⟩) (some ⟨1998, 12, 20⟩) ⟨1999, 12, 20⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.LandesProstitution.Gemeinsam

@@ -49,7 +49,7 @@ betreffen nicht modellierte Fragen. Zur Einladungsfrist (§ 45 Abs 3) keine Ents
 
 * § 45 Abs 1 (Sitzungsplan für sechs Monate): ob eine Sitzung im Sitzungsplan steht, ändert nach Abs 3 Satz 2 nur die Form der
   Verständigung, nicht die Länge der Frist; das Modell prüft die Form nicht.
-* § 45 Abs 2 (Wochenfrist zur Einberufung, Monatsfrist für die Sitzung nach dem Verlangen) und die Aufsichtsbehörde mit Vertreter (Abs 2a) sind nicht gerechnet.
+* § 45 Abs 2a (Aufsichtsbehörde mit Vertreter). Die Fristen des § 45 Abs 2 rechnet `OoeGO/Sitzung.lean`.
 * § 51 Abs 2 Satz 1, 2 und 4 (persönliche Stimmabgabe, Zusätze unwirksam, der Vorsitzende stimmt zuletzt) und § 51 Abs 5: nicht
   modelliert; Satz 3 (Enthaltung) ist modelliert.
 * § 45 Abs 3 Satz 2 (nachweisbare Zustellung, wenn die Sitzung nicht im Sitzungsplan steht) und Abs 4 (Kundmachung an der Amtstafel mit

@@ -10,6 +10,11 @@ import AustrianLawLean.UStG.Kleinunternehmer
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.Maengelruege
 import AustrianLawLean.EStG.Gewinnermittlung
+import AustrianLawLean.GewO.AusserHaus50
+import AustrianLawLean.GewO.Feilbieten53
+import AustrianLawLean.GewO.Bestellungen54
+import AustrianLawLean.KSchG.Ruecktritt
+import AustrianLawLean.FAGG.Verbraucherkauf
 
 /-!
 # Fragen: Unternehmer, Gewerbe und Kleinunternehmer
@@ -98,6 +103,47 @@ theorem frage_maengelruege :
     folge { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 20 14 = .ansprueche_verloren ∧
     folge { beideUnternehmer := false } 20 14 = .keineRuegeobliegenheit := by
   decide
+
+/-! ## Verkaufen an der Tür, am Automaten und auf der Werbefahrt -/
+
+open GewO.Bestellungen54 in
+/-- **Frage:** Ein Vertreter läutet bei Ihnen und will Ihnen Vitaminpillen verkaufen. Darf er das?
+    **Antwort:** Nein. Wer Nahrungsergänzungsmittel verkaufen will, darf Sie dafür nicht zu Hause aufsuchen (§ 57 Abs 1 GewO). Dasselbe gilt etwa für Arzneimittel, Waffen oder Grabsteine. Auch eine Werbeparty für solche Waren ist verboten. -/
+theorem frage_vertreter_vitaminpillen :
+    aufsuchenWare ⟨2026, 11, 2⟩ .nahrungsergaenzungsmittel true true .nein = some .verboten := by
+  decide +kernel
+
+open GewO.AusserHaus50 in
+/-- **Frage:** Dürfen Sie in Österreich Bier aus einem Automaten vor Ihrem Geschäft verkaufen?
+    **Antwort:** Nein. Alkohol darf aus Automaten nur in Betriebsräumen verkauft werden (§ 52 Abs 2 GewO). Der Platz vor dem Geschäft ist kein Betriebsraum. Auch ein Raum nur mit Automaten ohne Personal zählt nach dem Verwaltungsgerichtshof nicht. -/
+theorem frage_bierautomat :
+    automatVerboten ⟨2026, 11, 2⟩ (.alkohol .nein) = some .unzulaessig := by
+  decide +kernel
+
+open GewO.Feilbieten53 in
+/-- **Frage:** Sie führen eine Bäckerei und verkaufen Brot von Haus zu Haus. Brauchen Sie dafür eine Bewilligung der Gemeinde?
+    **Antwort:** Nein. Bäckereien dürfen die Waren, die sie nach ihrer Gewerbeberechtigung verkaufen, von Haus zu Haus anbieten (§ 53a GewO). Andere dürfen Brot so nur mit einer Bewilligung der Gemeinde anbieten (§ 53 GewO). Die gibt es nur für kleine Betriebe mit eigenen Erzeugnissen. -/
+theorem frage_brot_von_haus_zu_haus :
+    darfAnbieten ⟨2026, 11, 2⟩ (.baeckerFleischerLebensmittel true) .andere = some true ∧
+    darfAnbieten ⟨2026, 11, 2⟩ .anmeldungZ1 .andere = some false ∧
+    darfAnbieten ⟨2026, 11, 2⟩ .keiner .andere = some false ∧
+    darfAnbieten ⟨2026, 11, 2⟩ (.bewilligungZ2 true true) .andere = some true ∧
+    bewilligungZuErteilen ⟨2026, 11, 2⟩ { beispielKleiner with kleinererUmfang := .nein } = some .nein ∧
+    bewilligungZuErteilen ⟨2026, 11, 2⟩ { beispielKleiner with eigeneErzeugnisse := false } = some .nein := by
+  decide +kernel
+
+open GewO.Bestellungen54 in
+/-- **Frage:** Bei einer Werbefahrt in Österreich sollen Sie gleich eine Bestellung für Waren unterschreiben. Darf der Händler sie dort annehmen?
+    **Antwort:** Nein, bei Waren darf er das nicht (§ 59 GewO). Erlaubt wäre es etwa in seinem Geschäft oder auf einem Markt. Haben Sie schon unterschrieben, können Sie oft zurücktreten (§ 3 KSchG, oder binnen 14 Tagen nach § 11 FAGG, wenn dieses Gesetz für den Vertrag gilt). -/
+theorem frage_werbefahrt_bestellung :
+    entgegennahme ⟨2026, 11, 2⟩ .ware true .werbeveranstaltung = some .verboten ∧
+    entgegennahme ⟨2026, 11, 2⟩ .ware true .messeOderMarkt = some .gestattet ∧
+    bestellscheineDurchDritte ⟨2026, 11, 2⟩ true true = some .verboten ∧
+    KSchG.Ruecktritt.hatRuecktrittsrecht { verbrauchergeschaeft := true, ort := .werbefahrt, gewOVerstoss := true } = true ∧
+    FAGG.Verbraucherkauf.ruecktrittsfristTage
+      { verbraucher := true, ort := .ausserhalbGeschaeftsraeume, erstabschluss := true, unerbetenerBesuchUnterDruck := false,
+        ausnahme := .keine, ueberRuecktrittsrechtBelehrt := true, ueberRuecksendekostenBelehrt := true } = 14 := by
+  decide +kernel
 
 /-! ## Betrieb weiterführen, Geschäftsführer und Nebenrechte -/
 
