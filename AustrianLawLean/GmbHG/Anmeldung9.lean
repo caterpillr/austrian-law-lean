@@ -1,6 +1,7 @@
 import AustrianLawLean.GmbHG.Gruendung
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Anmeldung, vereinfachte Gründung, Einzahlung, Eintragung und Veröffentlichung (§§ 9 bis 12 GmbHG)
@@ -560,7 +561,7 @@ def mindestersatz10 (e : Einlage10) : Option Nat :=
 /-- **§ 10 Abs 5 und § 10a Abs 2 (Ende der Frist, ein Rahmen):** Fünf Jahre von der Eintragung der Gesellschaft an: Das rechnerische Ende ist der Tag, der der Zahl nach dem Eintragungstag entspricht, fünf Jahre später (`Datum.plusJahre` mit Klemmregel: vom 29. Februar auf den 28. Februar; Annahme). Fällt er auf einen freien Tag, verschiebt ihn der Rahmen `r`.
     * Keine Stelle des Gesetzes; Baustein für § 10 Abs 5 und § 10a Abs 2. -/
 def fuenfJahreAbEintragungNach10 (r : Regel) (k : Fristkalender) (eintragung : Datum) : Ende :=
-  r.ende k (Datum.plusJahre eintragung 5).toTag
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate r k eintragung (fun d => Datum.plusJahre d 5)
 
 /-- **§ 10 Abs 5:** Die Ersatzansprüche verjähren in fünf Jahren von der Eintragung der Gesellschaft an. Das Ende, bis zu dem die Klage zu erheben ist: Ein Ende am Sonntag oder Feiertag rückt auf den nächsten Werktag (§ 903 Satz 3 ABGB, nach OGH RS0017550 ausdehnend auch auf Verjährungsfristen anzuwenden: `Regel.abgb903`); ob auch ein Samstag (und der notifizierte Karfreitag) das Ende verschiebt (Art 5 EuFrÜb: `Regel.art5`), entscheiden weder der Text noch ein gelesener Rechtssatz. `Ende.aus` des frühesten und des spätesten Endes der beiden Rahmen, `offen` dazwischen, wenn sie sich unterscheiden (Satz `verjaehrung10_samstag`).
     * @key p10/abs5 -/

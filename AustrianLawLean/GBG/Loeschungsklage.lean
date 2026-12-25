@@ -117,25 +117,33 @@ def nachFristablauf (guterGlaube : Wertung) : Klagerecht :=
   | .nein => .nichtVerfristetGegenSchlechtglaeubige
   | .offen => .offen
 
-/-- § 63 Abs 1 und 2 und § 64: Steht eine Frist der Löschungsklage gegen den Dritten entgegen, der weitere Rechte auf die angefochtene Einverleibung erworben
-    hat? Nach Eintragung nach der Streitanmerkung: § 61 Abs 2. Bei vorschriftsmäßiger Verständigung wahren Anmerkung und Klage die Fristen (`fristen63`; ohne
-    Anmerkungsgesuch nicht), sonst bleibt der Schlechtgläubige klagbar. Ohne Verständigung erlischt das Recht gegen Gutgläubige erst drei Jahre nach dem
-    Ansuchen um die angefochtene Einverleibung (§ 64).
-    @key 10001941/p63/abs2
-    @key 10001941/p64/t1 -/
-def klagerecht63 (erworbenVorStreitanmerkung verstaendigt : Bool) (rekursfristEnde : Datum) (anmerkungsgesuch : Option Datum)
-    (ansuchenDerEinverleibung klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
+/-- § 63 Abs 1 und 2 und § 64 mit den Fristenden als Eingaben: `gesuchsEnde` (Anmerkungsgesuch), `klageEnde` (Klage, § 63 Abs 1), `klageEnde64` (§ 64). Bei vorschriftsmäßiger Verständigung wahren
+    Anmerkung und Klage die Fristen (ohne Anmerkungsgesuch nicht), sonst bleibt der Schlechtgläubige klagbar.
+    @key 10001941/p63/abs1
+    @key 10001941/p63/abs2 -/
+def klagerecht63MitFristen (erworbenVorStreitanmerkung verstaendigt : Bool) (gesuchsEnde klageEnde klageEnde64 : Datum) (anmerkungsgesuch : Option Datum)
+    (klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
   if !erworbenVorStreitanmerkung then .streitanmerkungWirkt
   else
     let gewahrt := if verstaendigt then
         match anmerkungsgesuch with
-        | some a => fristen63 rekursfristEnde a klage
+        | some a => Wertung.und (fristGB gesuchsEnde a) (fristGB klageEnde klage)
         | none => .nein
-      else fristGB (Datum.plusJahre ansuchenDerEinverleibung 3) klage
+      else fristGB klageEnde64 klage
     match gewahrt with
     | .ja => .nichtVerfristet
     | .nein => nachFristablauf guterGlaube
     | .offen => if guterGlaube = .nein then .nichtVerfristetGegenSchlechtglaeubige else .offen
+
+/-- §§ 63, 64: Steht eine Frist der Löschungsklage gegen den Dritten entgegen, der weitere Rechte auf die angefochtene Einverleibung erworben hat? Nach Eintragung nach der Streitanmerkung:
+    § 61 Abs 2. Bei vorschriftsmäßiger Verständigung wahren Anmerkung und Klage die Fristen (60 Tage nach der Rekursfrist), sonst bleibt der Schlechtgläubige klagbar. Ohne Verständigung erlischt das
+    Recht gegen Gutgläubige erst drei Jahre nach dem Ansuchen um die angefochtene Einverleibung (§ 64).
+    @key 10001941/p63/abs2
+    @key 10001941/p64/t1 -/
+def klagerecht63 (erworbenVorStreitanmerkung verstaendigt : Bool) (rekursfristEnde : Datum) (anmerkungsgesuch : Option Datum)
+    (ansuchenDerEinverleibung klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
+  klagerecht63MitFristen erworbenVorStreitanmerkung verstaendigt rekursfristEnde (tageSpaeter rekursfristEnde 60) (Datum.plusJahre ansuchenDerEinverleibung 3)
+    anmerkungsgesuch klage guterGlaube
 
 /-- § 66 Abs 1: Ist die Streitanmerkung wegen einer strafbaren Handlung zu bewilligen? Die Behauptung muss konkret und schlüssig sein (RS0060871), mit der
     Ungültigkeit zusammenhängen (RS0060860), den Antragsteller in einem dinglichen Recht treffen (RS0130235), und die Bestätigung der Strafanzeige beiliegen.

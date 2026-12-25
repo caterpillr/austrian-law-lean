@@ -3,7 +3,7 @@ import AustrianLawLean.IO.Sanierungsverfahren
 /-!
 # Der Schuldner führt sein Unternehmen im Sanierungsverfahren selbst weiter (§§ 169 bis 171, 173 bis 175 IO)
 
-Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 169 (`NOR40118003`), § 170 (`NOR40118004`), § 171 (`NOR40118005`), § 173 (`NOR40118007`), § 174 (`NOR40118008`), § 175 (`NOR40118009`).
+Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 169 (`NOR40118003`), § 170 (`NOR40118004`), § 171 (`NOR40118005`), § 173 (`NOR40118007`), § 174 (`NOR40118008`), § 175 (`NOR40118009`); 2. COVID-19-JuBG § 7 (`NOR40222511`).
 
 Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Quote, Urkunden und Angaben im Antrag (§ 169 Abs 1) in `IO.Sanierung`, Aufgaben und Vorbehalte des Sanierungsverwalters (§§ 172, 176 bis 179) in `IO.Sanierungsverwalter`, Schließung des Unternehmens (§§ 114a, 115) in `IO.Unternehmensfortfuehrung`, Masseforderungen (§ 46).
 
@@ -141,15 +141,25 @@ theorem io_eigenverwaltung_unterschrift :
 
 /-! ## Entziehung (§ 170) -/
 
-/-- § 170 Abs 1 Z 3: Frühestes und spätestes Ende der 90 Tage. -/
-def neunzigTage (bekanntmachung : Datum) : Ende := Ende.aus (bekanntmachung.plusTage 90).toTag (tagesfristEnde (argKalender .offen) (wirkungsbeginn bekanntmachung).toTag 90)
+/-- Frühestes und spätestes Ende einer Frist von `n` Tagen ab der Bekanntmachung. -/
+def nTage (bekanntmachung : Datum) (n : Nat) : Ende := Ende.aus (bekanntmachung.plusTage n).toTag (tagesfristEnde (argKalender .offen) (wirkungsbeginn bekanntmachung).toTag n)
+
+/-- § 170 Abs 1 Z 3: Frühestes und spätestes Ende der Annahmefrist: 90 Tage, vom 5. April 2020 bis zum 30. Juni 2021 120 Tage („Die Frist des § 170 Abs. 1 Z 3 IO beträgt 120 Tage.“, § 7 Abs 4 2. COVID-19-JuBG). Lesart:
+    Die 120 Tage gelten auch für eine am 5. April noch laufende Frist; reicht die längere Frist über den 30. Juni 2021 hinaus, ist zwischen beiden offen (§ 7 tritt mit diesem Tag außer Kraft, § 17 Abs 8, `NOR40235191`).
+    * @key 20011115/p7/abs4 -/
+def annahmefrist170 (bekanntmachung : Datum) : Ende :=
+  let alt := nTage bekanntmachung 90
+  let neu := nTage bekanntmachung 120
+  if alt.spaet < AustrianLawLean.AVG.Fristen.tagNr 2020 4 5 || AustrianLawLean.AVG.Fristen.tagNr 2021 6 30 < bekanntmachung.toTag then alt
+  else if neu.spaet ≤ AustrianLawLean.AVG.Fristen.tagNr 2021 6 30 then neu
+  else Ende.aus (min alt.frueh neu.frueh) (max alt.spaet neu.spaet)
 
 /-- § 170 Abs 1 Z 3: Ist die Eigenverwaltung am Tag `heute` zu entziehen, weil der Plan nicht rechtzeitig angenommen wurde? `angenommen`: Tag der Annahme durch die Gläubiger.
     * @key p170/abs1/z3 -/
 def zuSpaetAngenommen (bekanntmachung heute : Datum) (angenommen : Option Datum) : Wertung :=
   match angenommen with
-  | some tag => if Datum.le tag heute then ((neunzigTage bekanntmachung).rechtzeitig tag.toTag).nicht else ((neunzigTage bekanntmachung).rechtzeitig heute.toTag).nicht
-  | none => ((neunzigTage bekanntmachung).rechtzeitig heute.toTag).nicht
+  | some tag => if Datum.le tag heute then ((annahmefrist170 bekanntmachung).rechtzeitig tag.toTag).nicht else ((annahmefrist170 bekanntmachung).rechtzeitig heute.toTag).nicht
+  | none => ((annahmefrist170 bekanntmachung).rechtzeitig heute.toTag).nicht
 
 /-- Bekanntmachung am 1. März 2027: Der 30. Mai ist ein Sonntag, der 31. ein Montag. Bis 30. Mai ist alles in Ordnung, am 31. ist es offen, am 1. Juni zu spät. Bekanntmachung am 26. Februar: Der 90. Tag nach dem Folgetag ist Freitag, der 28. Mai. Bekanntmachung am 13. Juli: Die Tage enden am 11. oder 12. Oktober. Endet die spätere Zählung an einem Sonntag (24. Oktober) oder am Nationalfeiertag, ist auch der nächste Werktag noch offen. -/
 theorem io_eigenverwaltung_90_tage :
@@ -266,5 +276,11 @@ def fuerSichCent (vorhanden unerlaesslich : Nat) : Nat := min vorhanden unerlaes
 /-- Nicht mehr als nötig und nicht mehr als da ist. -/
 theorem io_eigenverwaltung_unterhalt : fuerSichCent 1000000 180000 = 180000 ∧ fuerSichCent 100000 180000 = 100000 := by
   decide
+
+/-- Frühjahr 2020: Bekanntmachung am 1. Februar: 120 statt 90 Tage (§ 7 Abs 4 2. COVID-19-JuBG), Ende zwischen dem 31. Mai (Pfingstsonntag) und dem 2. Juni. Bekanntmachung am 1. Dezember 2019: Die 90 Tage enden vor dem 5. April, es bleibt bei 90. -/
+example :
+    zuSpaetAngenommen ⟨2020, 2, 1⟩ ⟨2020, 5, 31⟩ none = .nein ∧ zuSpaetAngenommen ⟨2020, 2, 1⟩ ⟨2020, 6, 2⟩ none = .offen ∧
+    zuSpaetAngenommen ⟨2020, 2, 1⟩ ⟨2020, 6, 3⟩ none = .ja ∧ zuSpaetAngenommen ⟨2019, 12, 1⟩ ⟨2020, 3, 4⟩ none = .ja ∧ zuSpaetAngenommen ⟨2021, 1, 4⟩ ⟨2021, 5, 4⟩ none = .nein ∧ zuSpaetAngenommen ⟨2021, 1, 4⟩ ⟨2021, 5, 8⟩ none = .ja ∧
+    zuSpaetAngenommen ⟨2021, 7, 1⟩ ⟨2021, 10, 4⟩ none = .ja := by decide +kernel
 
 end AustrianLawLean.IO.Eigenverwaltung

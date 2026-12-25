@@ -267,9 +267,9 @@ def anspruchBleibt (k : Fristkalender) (rechtskraft tag : Datum) (anerkanntOderG
     behauptete Hemmung oder Unterbrechung nie bestehen, wie auch immer er später anerkannt oder geltend gemacht wird; das Jahr endet 2000 oder später. -/
 theorem nach_einem_jahr_erloschen (k : Fristkalender) (r t : Datum) (b : Bool)
     (h2000 : 2000 ≤ (EheG.Aufteilung.jahresEnde95 r).jahr) (hr : Datum.lt (EheG.Aufteilung.jahresEnde95 r) t = true)
-    (hs : (Regel.zivilrecht.ende k (EheG.Aufteilung.jahresEnde95 r).toTag).spaet < t.toTag) :
+    (hs : (Regel.zivilrecht.ende k (EheG.Aufteilung.jahresEnde95 r).toTag).spaet < t.toTag) (hc : AustrianLawLean.AHG.Haftung.covidBis ≤ r.toTag) :
     anspruchBleibt k r t b false = .nein :=
-  EheG.Aufteilung.aufteilung_nach_einem_jahr_erloschen k r t b h2000 hr hs
+  EheG.Aufteilung.aufteilung_nach_einem_jahr_erloschen k r t b h2000 hr hs hc
 
 /-- Beispiele: Rechtskraft am 15. März 2027; geltend gemacht am 15. März 2028 noch rechtzeitig, am
     16. März 2028 erloschen; ohne Anerkennung oder Geltendmachung bleibt nichts. -/

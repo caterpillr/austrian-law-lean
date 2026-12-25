@@ -1,4 +1,5 @@
 import AustrianLawLean.GBG.Grundbuchsfristen
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Anmerkung der Rangordnung: Gesuch, Ausfertigung, bestimmte Person (GBG §§ 53, 54, 57a)
@@ -188,7 +189,11 @@ def antrag57a (antragsteller : Antragsteller57a) (einverstaendnisDesEigentuemers
     | .eigentuemer => .ja
     | .dritter => .offen
     | .zuBeguenstigender =>
-      if einverstaendnisDesEigentuemers then fristGB (Datum.plusJahre ausstellung 1) einlangen else .nein
+      if einverstaendnisDesEigentuemers then
+        let e := Datum.plusJahre ausstellung 1
+        let gehemmt := fun guenstig => fristGB (tageSpaeter e (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) false guenstig ausstellung.toTag e.toTag)) einlangen
+        if gehemmt false = gehemmt true then gehemmt false else .offen
+      else .nein
 
 /-- § 57a Abs 2a: Ist der Antrag auf Löschung der Anmerkung vor Fristablauf zulässig? Antragsberechtigt sind Eigentümer und Berechtigter; die Löschung bedarf der
     schriftlichen Zustimmung beider mit beglaubigten Unterschriften (auch RS0130594). Gilt ab 1. Oktober 2020; vorher `offen`.

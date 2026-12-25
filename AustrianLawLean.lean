@@ -2455,6 +2455,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.Grundlagen.Lebensalter
@@ -2620,6 +2621,7 @@ import AustrianLawLean.IO.Eroeffnungsantrag
 import AustrianLawLean.IO.ForderungenMitverpflichtete
 import AustrianLawLean.IO.Forderungsanmeldung
 import AustrianLawLean.IO.Forderungspruefung
+import AustrianLawLean.IO.FristenFruehjahr2020
 import AustrianLawLean.IO.Glaeubigerausschuss
 import AustrianLawLean.IO.Glaeubigerversammlung
 import AustrianLawLean.IO.InsolvenzAnerkennung

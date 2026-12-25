@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.NichtigkeitWiederaufnahme529
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Wiederaufnahme: Beweise, Zuständigkeit, Klagefrist und Klageinhalt (§§ 531 bis 536 ZPO)
@@ -152,7 +153,7 @@ Sätze ohne brechenden Mutanten: `verschulden531_unerheblich` (`rfl`-Satz zur Un
 
 Nicht abgebildet sind die Einzelheiten der Beweismittel im Abstammungsverfahren (RS0044452, RS0044476, RS0048363), die Beweislast für fehlendes Verschulden (RS0044633, RS0044591), die Einbringungsstelle und der Rechtsmittelzug im Verfahren über die Klage (RS0045877, RS0116279, RS0044552, RS0044087) und die Auslegung von Klagen nach ihrem Inhalt (RS0048354, RS0121347).
 
-**Frühjahr 2020:** Die Klagefrist war nach § 2 1. COVID-19-JuBG gehemmt (22. März bis 30. April 2020 nicht eingerechnet); das ist nicht gerechnet, die Antwort ‚verspätet‘ für 2020 also zu früh.
+**Frühjahr 2020:** Die Zeit vom 22. März bis 30. April 2020 wird nach § 2 1. COVID-19-JuBG nicht eingerechnet (`Grundlagen.HemmungFruehjahr2020`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -330,22 +331,33 @@ def fristbeginn534 (l : Lesart534) : Anfang534 → Tag
   | .z5AusgeschlossenerBeweis zustellung => zustellung
 
 /-- **§ 534 Abs 1:** Die Klage ist binnen der Notfrist von vier Wochen (28 Tage) zu erheben: das Ende der Frist ab dem Beginn nach Abs 2; fällt es auf einen Samstag, Sonntag, Feiertag oder Karfreitag, rückt es auf den nächsten anderen Tag (`Bevollmaechtigte34.tagesfristEnde`, § 126 Abs 2 ZPO; die Fristen des § 534 sind prozessual, OGH RS0044578). Die Hemmung der Notfrist nach § 222 ZPO ist nicht eingerechnet.
-    * @key p534/abs1 -/
+    Nach § 2 1. COVID-19-JuBG zählen die Tage vom 22. März bis 30. April 2020 nicht mit; ob ein Ende, das rechnerisch vor dem 22. März liegt und erst nach der Verschiebung an oder nach diesem Tag, noch gehemmt wird, ist offen (`klagefristEnde534Eng`); hier steht die spätere Lesart.
+    * @key p534/abs1
+    * @key 20011087/p2/t1 -/
 def klagefristEnde534 (k : Fristkalender) (l : Lesart534) (a : Anfang534) : Tag :=
-  tagesfristEnde k (fristbeginn534 l a) 28
+  tagesfristEnde k (fristbeginn534 l a) (28 + AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zpo126 k false true (fristbeginn534 l a) (fristbeginn534 l a + 28))
+
+/-- **§ 534 Abs 1 mit § 2 1. COVID-19-JuBG, engere Lesart:** wie `klagefristEnde534`, die nicht eingerechneten Tage aber nur, wenn die Frist schon rechnerisch am 22. März 2020 noch lief.
+    * @key p534/abs1
+    * @key 20011087/p2/t1 -/
+def klagefristEnde534Eng (k : Fristkalender) (l : Lesart534) (a : Anfang534) : Tag :=
+  tagesfristEnde k (fristbeginn534 l a) (28 + AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zpo126 k false false (fristbeginn534 l a) (fristbeginn534 l a + 28))
 
 /-- Die Klage ist rechtzeitig nach Abs 1 und 2: `besteht`, wenn sie am Beginn der Frist oder später und bis zum Ende der Frist erhoben wird; `ausgeschlossen`, wenn sie nach dem Ende erhoben wird; vor dem Beginn der Frist ist die Rechtzeitigkeit nach dem Text nicht geregelt (‚nicht geregelt‘).
     * Keine eigene Stelle: Prüfung zu `klagefristEnde534`. -/
 def klageRechtzeitigNachAbs1und2 (k : Fristkalender) (l : Lesart534) (a : Anfang534) (einbringung : Tag) : Ausgang :=
   if einbringung < fristbeginn534 l a then .nichtGeregelt
-  else if einbringung ≤ klagefristEnde534 k l a then .besteht
+  else if einbringung ≤ klagefristEnde534Eng k l a then .besteht
+  else if einbringung ≤ klagefristEnde534 k l a then .offen
   else .ausgeschlossen
 
 /-- Das Ende der Zehnjahresgrenze des Abs 3: Der Tag der Rechtskraft zehn Jahre später (Jahrestag, Klemmregel am 29. Februar); fällt er auf einen freien Tag, ist offen, ob die Frist nach § 126 Abs 2 ZPO verschoben wird, denn die Höchstfrist ordnet das nicht an (siehe Annahmen): `Ende.offen` zwischen dem rechnerischen und dem verschobenen Ende.
     * Keine eigene Stelle: Baustein zu Abs 3. -/
 def zehnJahresEnde534 (k : Fristkalender) (rechtskraft : Tag) : Ende :=
   let rechnerisch := (Datum.plusJahre (Datum.ofTag rechtskraft) 10).toTag
-  Ende.aus rechnerisch (AustrianLawLean.Grundlagen.Fristende.Regel.zpo126.verschiebe k false rechnerisch)
+  let eng := rechnerisch + AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zpo126 k false false rechtskraft rechnerisch
+  let weit := rechnerisch + AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zpo126 k false true rechtskraft rechnerisch
+  Ende.aus eng (AustrianLawLean.Grundlagen.Fristende.Regel.zpo126.verschiebe k false weit)
 
 /-- **§ 534 Abs 3:** Nach Ablauf von zehn Jahren nach dem Eintritt der Rechtskraft kann die Klage, mit Ausnahme des in Z 2 erwähnten Falles (Anfang `Anfang534.z2Vertretung`), nicht mehr erhoben werden: `ausgeschlossen` nach dem Ende der Zehnjahresgrenze (bei beiden Enden), `offen` zwischen den beiden Enden, sonst und im Fall der Z 2 ‚nicht geregelt‘.
     * @key p534/abs3 -/
@@ -522,18 +534,22 @@ theorem klagefrist534_beispiele :
     klageRechtzeitigNachAbs1und2 kalender2026 .wortlaut (.z3Strafentscheidung (tagNr 2026 11 27)) (tagNr 2026 12 28) = .besteht ∧
     klageRechtzeitigNachAbs1und2 kalender2026 .wortlaut (.z3Strafentscheidung (tagNr 2026 11 27)) (tagNr 2026 12 29) = .ausgeschlossen := by decide
 
-/-- Zehnjahresgrenze: Rechtskraft am 1. 3. 2016 (Dienstag): Ende am 1. 3. 2026 (Sonntag, also 2. 3. 2026 nach § 126 Abs 2): am 1. 3. 2026 nicht ausgeschlossen, am 2. 3. 2026 offen (beide Lesarten), am 3. 3. 2026 ausgeschlossen. Für Z 2 gilt die Grenze nicht. -/
+/-- Zehnjahresgrenze: Rechtskraft am 1. 3. 2010: rechnerisches Ende Sonntag, 1. 3. 2020, vor dem Inkrafttreten des 1. COVID-19-JuBG, verschoben nach § 126 Abs 2 ZPO auf den 2. 3.: am 1. 3. nicht
+    ausgeschlossen, am 2. 3. offen, am 3. 3. ausgeschlossen. Rechtskraft am 1. 3. 2016: Die Grenze läuft im Frühjahr 2020, die 40 Tage vom 22. März bis 30. April 2020 sind nicht eingerechnet (§ 2
+    1. COVID-19-JuBG), sie endet statt am 1. 3. am 10. 4. 2026. Für Z 2 gilt die Grenze nicht. -/
 theorem zehnJahre534_beispiele :
-    zehnJahresgrenze534 kalender2026 (.z3Strafentscheidung (tagNr 2016 3 1)) (tagNr 2016 3 1) (tagNr 2026 3 1) = .nichtGeregelt ∧
-    zehnJahresgrenze534 kalender2026 (.z3Strafentscheidung (tagNr 2016 3 1)) (tagNr 2016 3 1) (tagNr 2026 3 2) = .offen ∧
-    zehnJahresgrenze534 kalender2026 (.z3Strafentscheidung (tagNr 2016 3 1)) (tagNr 2016 3 1) (tagNr 2026 3 3) = .ausgeschlossen ∧
-    zehnJahresgrenze534 kalender2026 (.z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1)) (tagNr 2016 3 1) (tagNr 2026 3 3) = .nichtGeregelt := by decide
+    zehnJahresgrenze534 kalender2026 (.z3Strafentscheidung (tagNr 2010 3 1)) (tagNr 2010 3 1) (tagNr 2020 3 1) = .nichtGeregelt ∧
+    zehnJahresgrenze534 kalender2026 (.z3Strafentscheidung (tagNr 2010 3 1)) (tagNr 2010 3 1) (tagNr 2020 3 2) = .offen ∧
+    zehnJahresgrenze534 kalender2026 (.z3Strafentscheidung (tagNr 2010 3 1)) (tagNr 2010 3 1) (tagNr 2020 3 3) = .ausgeschlossen ∧
+    zehnJahresgrenze534 kalender2026 (.z3Strafentscheidung (tagNr 2016 3 1)) (tagNr 2016 3 1) (tagNr 2026 4 10) = .nichtGeregelt ∧
+    zehnJahresgrenze534 kalender2026 (.z3Strafentscheidung (tagNr 2016 3 1)) (tagNr 2016 3 1) (tagNr 2026 4 11) = .ausgeschlossen ∧
+    zehnJahresgrenze534 kalender2026 (.z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1)) (tagNr 2016 3 1) (tagNr 2026 4 11) = .nichtGeregelt := by decide
 
 /-- Zusammen: Eine innerhalb der Vierwochenfrist erhobene Klage ist nach der Zehnjahresgrenze ausgeschlossen (Grenze schlägt), im Fall der Z 2 nicht; ist die Grenze offen, ist die verspätete Klage trotzdem ausgeschlossen und die rechtzeitige offen. -/
 theorem zusammen534_beispiele :
-    klageRechtzeitig534 kalender2026 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 3)) (tagNr 2016 3 1) (tagNr 2026 3 3) = .ausgeschlossen ∧
+    klageRechtzeitig534 kalender2026 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 3)) (tagNr 2010 3 1) (tagNr 2026 3 3) = .ausgeschlossen ∧
     klageRechtzeitig534 kalender2026 .wortlaut (.z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1)) (tagNr 2016 3 1) (tagNr 2026 3 3) = .besteht ∧
-    klageRechtzeitig534 kalender2026 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 2)) (tagNr 2016 3 1) (tagNr 2026 3 2) = .offen ∧
+    klageRechtzeitig534 kalender2026 .wortlaut (.z3Strafentscheidung (tagNr 2020 2 10)) (tagNr 2010 3 1) (tagNr 2020 3 2) = .offen ∧
     klageRechtzeitig534 kalender2026 .wortlaut (.z3Strafentscheidung (tagNr 2025 1 2)) (tagNr 2016 3 1) (tagNr 2026 3 2) = .ausgeschlossen ∧
     klageRechtzeitig534 kalender2026 .wortlaut (.z3Strafentscheidung (tagNr 2026 1 5)) (tagNr 2025 1 1) (tagNr 2026 1 20) = .besteht := by decide
 

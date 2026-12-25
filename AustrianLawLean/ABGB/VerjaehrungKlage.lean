@@ -45,8 +45,7 @@ open AustrianLawLean.AHG.Haftung (covidTage covidVon covidBis)
 /-- Das Ende einer Klagefrist mit dem Beginn `beginn` und dem rechnerischen Ende `ende` (Tageszahlen ab 2000): verlängert um die Tage des § 2
     1. COVID-19-JuBG, dann auf den nächsten Werktag verschoben. -/
 def endeMitCovid (k : Fristkalender) (beginn ende : Tag) : Ende :=
-  let e := fun guenstig kf => Regel.zivilrecht.verschiebe k kf (ende + covidTage .zivilrecht k kf guenstig beginn ende)
-  Ende.aus (k.auswerten (e false)).frueh (k.auswerten (e true)).spaet
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende .zivilrecht k beginn ende
 
 /-- Liegt der Tag `tag` noch in der Klagefrist mit dem Beginn `beginn` und dem rechnerischen Ende `ende`? Wie `MaterielleFrist.inFrist`, dazu die
     Tage des § 2 1. COVID-19-JuBG. -/
@@ -90,10 +89,11 @@ theorem covid_ohne_bedeutung (k : Fristkalender) (beginn ende tag : Datum) (h : 
     inKlagefrist k beginn ende tag = inFrist k ende tag := by
   have h0 : ∀ kf g, covidTage .zivilrecht k kf g beginn.toTag ende.toTag = 0 := fun kf g => by
     have hs : covidBis - max beginn.toTag (covidVon - 1) = 0 := Nat.sub_eq_zero_of_le (Nat.le_trans h (Nat.le_max_left _ _))
-    unfold covidTage
+    unfold covidTage AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit
     rw [hs, ite_self]
   have he : endeMitCovid k beginn.toTag ende.toTag = Regel.zivilrecht.ende k ende.toTag := by
-    unfold endeMitCovid Regel.ende Fristkalender.auswerten
+    unfold covidTage at h0
+    unfold endeMitCovid AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende Regel.ende Fristkalender.auswerten
     simp only [h0, Nat.add_zero]
     cases k.karfreitagNotifiziert
     · simp [Ende.frueh, Ende.spaet, Ende.aus]
@@ -120,7 +120,8 @@ theorem covid_verkuerzt_nie (k : Fristkalender) (beginn ende tag : Datum) (h : i
         have hm : ∀ kf g, Regel.zivilrecht.verschiebe k kf ende.toTag ≤
             Regel.zivilrecht.verschiebe k kf (ende.toTag + covidTage .zivilrecht k kf g beginn.toTag ende.toTag) :=
           fun kf g => verschiebeP_mono _ _ _ _ (Nat.le_add_right _ _)
-        unfold endeMitCovid Regel.ende Fristkalender.auswerten
+        unfold covidTage at hm
+        unfold endeMitCovid AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende Regel.ende Fristkalender.auswerten
         cases k.karfreitagNotifiziert
         · rw [aus_spaet]
           exact hm true true

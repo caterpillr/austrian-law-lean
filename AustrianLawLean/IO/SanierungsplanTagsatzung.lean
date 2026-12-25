@@ -3,6 +3,7 @@ import AustrianLawLean.IO.Aufrechnung
 import AustrianLawLean.IO.Glaeubigerversammlung
 import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.ZPO.FristenFestsetzung
+import AustrianLawLean.IO.FristenFruehjahr2020
 
 /-!
 # Abstimmung über den Sanierungsplan: Tagsatzung, Stimmen, Vertagung (§§ 143 bis 148a IO)
@@ -54,6 +55,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 143 0/3, § 144 0/2, 
 
 * §§ 143 bis 146, 148 und 148a gelten so, wenn der Antrag auf einen Sanierungsplan nach dem 30. Juni 2010 eingelangt ist (§ 273 Abs 5, `NOR40118062`; `IO.SanierungsplanAntrag.neuesRecht`), § 147, wenn die Tagsatzung nach diesem Tag stattfand (§ 273 Abs 6). Die Funktionen kennen diese Stichtage nicht. § 143 wurde 2017 und 2021 nur sprachlich geändert (`NOR40117965`, `NOR40193995`).
 
+**Frühjahr 2020:** Die 14 Tage für die Bemängelung der Rechnung (nicht die Frist, binnen deren das Gericht sie verlangt) rechnen über `IO.FristenFruehjahr2020.tagesfristEnde`: In Insolvenzverfahren gilt die Unterbrechung des § 1 1. COVID-19-JuBG nicht; eine davon erfasste Frist läuft ab der Kundmachung des 2. COVID-19-JuBG am 4. April 2020 neu (§ 7 Abs 1 2. COVID-19-JuBG, `NOR40222511`).
+
 ## Nicht modelliert
 
 * Besondere Ladungen im Einzelnen, Abschrift des Antrags, Zustimmung der Gesellschafter oder Erben (§ 164 Abs 1), Stimmrecht des Pfandgläubigers an einer Forderung.
@@ -69,7 +72,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Aufrechnung (frueherAlsSechsMonate)
 open AustrianLawLean.IO.Glaeubigerversammlung (Erwerb stimmrecht)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.IO.FristenFruehjahr2020 (tagesfristEnde)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -185,7 +188,7 @@ theorem io_plan_rechnung :
 /-- § 145b Abs 2 Satz 1: Muss der Verwalter für die Zeit bis zur Rechtskraft noch eine Rechnung legen? `beantragt`: Der Schuldner hat es in der Tagsatzung beantragt. `verlangt`: Tag, an dem das Gericht es verlangt.
     * @key p145b/abs2/satz1 -/
 def weitereRechnung (beantragt : Bool) (rechtskraft : Datum) (verlangt : Option Datum) : Ausgang :=
-  if beantragt || verlangt.any (fun v => v.toTag ≤ tagesfristEnde (argKalender .offen) rechtskraft.toTag 28) then .besteht else .ausgeschlossen
+  if beantragt || verlangt.any (fun v => v.toTag ≤ AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde (argKalender .offen) rechtskraft.toTag 28) then .besteht else .ausgeschlossen
 
 /-- Rechtskraft am 1. Juli 2027: Das Gericht kann es bis 29. Juli verlangen. Rechtskraft am Samstag, 10. Juli: Die vier Wochen enden am Samstag, 7. August, es geht also bis Montag, 9. August. Rechtskraft am 28. September: Der 26. Oktober ist ein Feiertag, es zählt noch der 27. -/
 theorem io_plan_nachrechnung :

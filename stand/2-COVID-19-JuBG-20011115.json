@@ -1,0 +1,56 @@
+{
+  "gesetzesnummer": "20011115",
+  "indizes": [
+    "22/04 Sonstiges Zivilprozess, Außerstreitiges Verfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "2. COVID-19-JuBG",
+      "gesetzesnummer": "20011115",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40222511",
+      "hash": "sha256:2de545fdc6eb9620cac668b50f986bf2dda9b5d4231491c7682e6bf022ade33c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2020-12-31",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean",
+        "AustrianLawLean/IO/FristenFruehjahr2020.lean"
+      ],
+      "notiz": "Insolvenzfristen: keine Unterbrechung nach § 1 1. COVID-19-JuBG; 120 Tage statt 90; § 7 mit 30. 6. 2021 außer Kraft"
+    },
+    {
+      "kurz": "2. COVID-19-JuBG",
+      "gesetzesnummer": "20011115",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40222516",
+      "hash": "sha256:b282832e63bcfdd1a56ab998d5760b76f2e0053dd0581c1747c62ea36155ebdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2020-12-31",
+      "dateien": [
+        "AustrianLawLean/GBG/RangordnungWirkung.lean"
+      ],
+      "notiz": "Rangordnung: §§ 2 und 8 1. COVID-19-JuBG auch für das Gesuch; außer Kraft mit Ablauf 31. 12. 2020"
+    },
+    {
+      "kurz": "2. COVID-19-JuBG",
+      "gesetzesnummer": "20011115",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40235191",
+      "hash": "sha256:d4643a7fad6f05dc147046b40b70d92c0eb740b1af06825042209270f6d3c864",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2020-12-31",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean",
+        "AustrianLawLean/IO/FristenFruehjahr2020.lean"
+      ],
+      "notiz": "Inkrafttreten und Außerkrafttreten",
+      "historisch": [
+        "NOR40222521",
+        "NOR40231656"
+      ]
+    }
+  ]
+}

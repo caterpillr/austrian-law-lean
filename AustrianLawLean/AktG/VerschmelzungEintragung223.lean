@@ -2,6 +2,7 @@ import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.GmbHG.Verschmelzung96
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aktiengesellschaft: Verschmelzung, Kapitalerhöhung, Anmeldung und Wirkungen (§§ 223 bis 225b AktG)
@@ -265,7 +266,7 @@ inductive Klagestand225 where
 
 /-- **§ 225 Abs 2 Satz 1:** Ende des Monats nach der Beschlussfassung, binnen dessen die Klage erhoben sein müsste. -/
 def klagemonatEnde225 (k : Fristkalender) (beschluss : KalenderTag) : Ende :=
-  Regel.zivilrecht.ende k (Datum.plusMonate beschluss.val 1).toTag
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beschluss.val (fun d => Datum.plusMonate d 1)
 
 /-- **§ 225 Abs 2 Satz 1:** Kann der Vorstand am Tag `tag` die Erklärung abgeben? Ja bei Verzicht aller Aktionäre in notariell beurkundeter Erklärung oder bei zurückgezogener Klage; ohne Klage erst nach
     Ablauf des Monats (bis zum Ende `nein`, am freien Tag offen); eine anhängige Klage, die binnen des Monats erhoben wurde, hindert (`nein`); eine danach erhobene nicht (nach dem Monat `ja`); ist offen,

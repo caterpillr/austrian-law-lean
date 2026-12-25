@@ -1,5 +1,6 @@
 import AustrianLawLean.GBG.RangordnungGesuch
 import AustrianLawLean.GBG.Rangordnung
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Wirkung der Rangordnung: Jahresfrist, Eintragung im Rang, Insolvenz, Zwischeneintragungen (GBG §§ 55, 56, 57)
@@ -116,9 +117,15 @@ def fristEnde55 (bewilligung : Datum) (imBeschlussGenannt : Option Datum) : Datu
 
 /-- §§ 55 Satz 1 und 56 Abs 1 Satz 1: Ist ein Gesuch an diesem Tag (Einlangen beim Gericht) noch innerhalb der Frist? Bis zum genannten Tag ja; ein freier
     letzter Tag rückt auf den nächsten Werktag (bei § 55 mitgesagt von OGH 5 Ob 56/22d; `fristGB` mit dem Rechtssatz RS0060996); danach nein.
+    Im Frühjahr 2020 gelten die §§ 2 und 8 1. COVID-19-JuBG auch für diese Frist (§ 12 2. COVID-19-JuBG, `NOR40222516`): die Zeit vom 22. März bis 30. April wird nicht eingerechnet. Ob das
+    auch für eine Frist gilt, die vor dem Inkrafttreten des § 12 am 5. April schon abgelaufen war, ist offen.
     * Stelle § 55 Satz 1, § 56 Abs 1 Satz 1. -/
 def gesuchInFrist55 (bewilligung : Datum) (imBeschlussGenannt : Option Datum) (gesuch : Datum) : Wertung :=
-  fristGB (fristEnde55 bewilligung imBeschlussGenannt) gesuch
+  let e := fristEnde55 bewilligung imBeschlussGenannt
+  let gehemmt := fun guenstig => fristGB (tageSpaeter e (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) false guenstig bewilligung.toTag e.toTag)) gesuch
+  let abgelaufenVorKundmachung := Datum.lt e ⟨2020, 4, 5⟩ && Datum.le ⟨2020, 3, 22⟩ e
+  if abgelaufenVorKundmachung then (if fristGB e gesuch = gehemmt true then fristGB e gesuch else .offen)
+  else if gehemmt false = gehemmt true then gehemmt false else .offen
 
 /-- § 56 Abs 1 (mit § 57a Abs 1 Satz 2): Kommt der Eintragung die angemerkte Rangordnung zu? Sie muss bewilligt sein, das Gesuch in der Frist
     (`gesuchInFrist55`), und die Ausfertigung des Beschlusses vorgelegt, ausgenommen die Namensrangordnung (`GBG.RangordnungGesuch.vorlageErforderlich57a`).

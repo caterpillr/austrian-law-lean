@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.GBG.Grundbuchsfristen
 import AustrianLawLean.GBG.Loeschungsklage
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Rekurs gegen Grundbuchsbeschlüsse: Form, Frist, Vorlage (GBG §§ 122 bis 124)
@@ -106,7 +107,7 @@ open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (unterbrochen)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GBG.Grundbuchsfristen (neuesRecht tageSpaeter fristGB)
-open AustrianLawLean.GBG.Loeschungsklage (Klagerecht klagerecht63)
+open AustrianLawLean.GBG.Loeschungsklage (Klagerecht klagerecht63 klagerecht63MitFristen)
 
 /-! ## § 123 Abs 1: die Rekursfrist -/
 
@@ -177,12 +178,33 @@ def verspaeteterRekurs123 : Wertung → Verspaetung123
   | .nein => .zurueckweisenInErsterInstanz
   | .offen => .offen
 
+/-- § 2 1. COVID-19-JuBG an einer Frist mit festem Beginn und rechnerischem Ende: das Ende samt den nicht eingerechneten Tagen (ohne Verschiebung an freien Tagen, die rechnet `fristGB`);
+    `guenstig` lässt auch ein erst verschobenes Ende genügen.
+    @key 20011087/p2/t1 -/
+def mitHemmung2020 (guenstig : Bool) (beginn ende : Datum) : Datum :=
+  tageSpaeter ende (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) false guenstig beginn.toTag ende.toTag)
+
+/-- §§ 63, 64 mit dem Ende des Gesuchs `gesuchsEnde`: die Klage nach § 63 Abs 1 binnen 60 Tagen danach, die Klage nach § 64 binnen drei Jahren ab dem Ansuchen, beide mit
+    § 2 1. COVID-19-JuBG.
+    @key 10001941/p63/abs1
+    @key 10001941/p64/t1 -/
+def klagerecht63Ab (guenstig erworbenVorStreitanmerkung verstaendigt : Bool) (gesuchsEnde : Datum) (anmerkungsgesuch : Option Datum)
+    (ansuchenDerEinverleibung klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
+  klagerecht63MitFristen erworbenVorStreitanmerkung verstaendigt gesuchsEnde (mitHemmung2020 guenstig gesuchsEnde (tageSpaeter gesuchsEnde 60))
+    (mitHemmung2020 guenstig ansuchenDerEinverleibung (Datum.plusJahre ansuchenDerEinverleibung 3)) anmerkungsgesuch klage guterGlaube
+
 /-- §§ 63, 64 mit der gerechneten Rekursfrist: wie `GBG.Loeschungsklage.klagerecht63`, das Fristende aus Zustellort und Zustellung.
-    Hier steht die Frist ohne den Neubeginn des § 1 1. COVID-19-JuBG: Anmerkungsgesuch und Klage sind erst zu erheben (§ 2, Hemmung), die nicht gerechnet ist; für das Frühjahr 2020 ist ‚erloschen‘ daher zu früh.
-    @key 10001941/p63/abs2 -/
+    Frühjahr 2020: Anmerkungsgesuch und Klage sind erst zu erheben (§ 2 1. COVID-19-JuBG, Hemmung), das Gesuch zugleich binnen der Rekursfrist, die nach § 1 unterbrochen
+    war und neu lief. Welches Ende gilt, ist nicht entschieden: Ergeben die Lesarten (neue Rekursfrist; Hemmung, mit und ohne verschobenes Ende) dasselbe, gilt es, sonst `offen`.
+    @key 10001941/p63/abs2
+    @key 20011087/p2/t1 -/
 def klagerecht63MitZustellung (erworbenVorStreitanmerkung verstaendigt : Bool) (ort : Zustellort123) (zustellung : Datum) (anmerkungsgesuch : Option Datum)
     (ansuchenDerEinverleibung klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
-  klagerecht63 erworbenVorStreitanmerkung verstaendigt (tageSpaeter zustellung (rekursTage123 ort)) anmerkungsgesuch ansuchenDerEinverleibung klage guterGlaube
+  let e := tageSpaeter zustellung (rekursTage123 ort)
+  let neu := klagerecht63Ab true erworbenVorStreitanmerkung verstaendigt (rekursfristEnde123 ort zustellung) anmerkungsgesuch ansuchenDerEinverleibung klage guterGlaube
+  let eng := klagerecht63Ab false erworbenVorStreitanmerkung verstaendigt (mitHemmung2020 false zustellung e) anmerkungsgesuch ansuchenDerEinverleibung klage guterGlaube
+  let weit := klagerecht63Ab true erworbenVorStreitanmerkung verstaendigt (mitHemmung2020 true zustellung e) anmerkungsgesuch ansuchenDerEinverleibung klage guterGlaube
+  if neu = eng ∧ eng = weit then neu else .offen
 
 /-! ## § 122 -/
 
@@ -297,8 +319,14 @@ theorem verspaeteterRekurs123_beispiele :
     verspaeteterRekurs123 .nein = .zurueckweisenInErsterInstanz ∧ verspaeteterRekurs123 .ja = .weiterbehandeln ∧ verspaeteterRekurs123 .offen = .offen := by decide
 
 /-- §§ 63 und 64 mit der Rekursfrist: Das errechnete Ende ist das, das `klagerecht63` erhält. -/
-theorem klagerecht63MitZustellung_ende (e v : Bool) (ort : Zustellort123) (z : Datum) (a : Option Datum) (s k : Datum) (g : Wertung) :
-    klagerecht63MitZustellung e v ort z a s k g = klagerecht63 e v (tageSpaeter z (rekursTage123 ort)) a s k g := rfl
+theorem klagerecht63MitZustellung_ende (e v : Bool) (ort : Zustellort123) (z : Datum) (a : Option Datum) (s k : Datum) (g : Wertung)
+    (hr : rekursfristEnde123 ort z = tageSpaeter z (rekursTage123 ort))
+    (hg : ∀ w, mitHemmung2020 w z (tageSpaeter z (rekursTage123 ort)) = tageSpaeter z (rekursTage123 ort))
+    (hk : ∀ w, mitHemmung2020 w (tageSpaeter z (rekursTage123 ort)) (tageSpaeter (tageSpaeter z (rekursTage123 ort)) 60) =
+      tageSpaeter (tageSpaeter z (rekursTage123 ort)) 60)
+    (h64 : ∀ w, mitHemmung2020 w s (Datum.plusJahre s 3) = Datum.plusJahre s 3) :
+    klagerecht63MitZustellung e v ort z a s k g = klagerecht63 e v (tageSpaeter z (rekursTage123 ort)) a s k g := by
+  simp [klagerecht63MitZustellung, klagerecht63Ab, klagerecht63, hr, hg, hk, h64]
 
 /-- § 122 Abs 1: nur der Rekurs; der Abänderungsantrag seit 2005 ausdrücklich nicht. -/
 theorem anfechtung122_beispiele :
@@ -327,6 +355,8 @@ theorem rekursfrist123_fruehjahr2020 :
     rekursfristEnde123 .inland ⟨2020, 5, 2⟩ = ⟨2020, 6, 1⟩ ∧
     rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2020, 3, 2⟩)) ⟨2020, 6, 2⟩ false false = .ja ∧
     rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2020, 3, 2⟩)) ⟨2020, 6, 3⟩ false false = .nein ∧
-    klagerecht63MitZustellung true true .inland ⟨2020, 3, 2⟩ (some ⟨2020, 6, 2⟩) ⟨2000, 1, 1⟩ ⟨2020, 6, 2⟩ .ja = .erloschen := by decide +kernel
+    klagerecht63MitZustellung true true .inland ⟨2020, 3, 2⟩ (some ⟨2020, 6, 2⟩) ⟨2000, 1, 1⟩ ⟨2020, 6, 2⟩ .ja = .offen ∧
+    klagerecht63MitZustellung true true .inland ⟨2020, 3, 2⟩ (some ⟨2020, 5, 11⟩) ⟨2000, 1, 1⟩ ⟨2020, 7, 10⟩ .ja = .nichtVerfristet ∧
+    klagerecht63MitZustellung true true .inland ⟨2020, 3, 2⟩ (some ⟨2020, 6, 3⟩) ⟨2000, 1, 1⟩ ⟨2020, 8, 3⟩ .ja = .erloschen := by decide +kernel
 
 end AustrianLawLean.GBG.Rekursverfahren

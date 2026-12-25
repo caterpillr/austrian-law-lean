@@ -512,8 +512,8 @@ theorem aufhebungsklageFristEnde611_beispiele :
 /-- Z 6: Die Frist richtet sich nach § 534 (Vierwochenfrist, Zehnjahresgrenze): Die Rechtzeitigkeit nach § 534 gibt `ja`, der Ausschluss `nein`, ein offenes Ergebnis `offen`. -/
 theorem klageRechtzeitig611_z6_beispiele :
     klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1)) (tagNr 2016 3 1)) (tagNr 2026 3 3) = .ja ∧
-    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 3)) (tagNr 2016 3 1)) (tagNr 2026 3 3) = .nein ∧
-    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 2)) (tagNr 2016 3 1)) (tagNr 2026 3 2) = .offen := by decide
+    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 3)) (tagNr 2010 3 1)) (tagNr 2026 3 3) = .nein ∧
+    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2020 2 10)) (tagNr 2010 3 1)) (tagNr 2020 3 2) = .offen := by decide
 
 /-- Die Fristart folgt aus dem Grund: Z 6 bindet an die Wiederaufnahmefrist, jeder andere Grund an die Dreimonatsfrist; der Aufrufer kann sie nicht frei wählen. -/
 theorem fristartFuerGrund611_bindet_z6 (d : Fristdaten611) :
