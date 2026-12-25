@@ -719,6 +719,7 @@ import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJagdG.Pacht
 import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
+import AustrianLawLean.BgldKBBG.Besuchspflicht
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
 import AustrianLawLean.BgldLBG.Grab
@@ -1879,6 +1880,7 @@ import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
 import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
+import AustrianLawLean.Fragen.Kinderbetreuung
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
@@ -3541,6 +3543,7 @@ import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgJagdG.Jagdkarte
 import AustrianLawLean.SbgJagdG.Wildschaden
+import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLBG.Grab
 import AustrianLawLean.SbgLBG.Strafen
@@ -3835,6 +3838,7 @@ import AustrianLawLean.StmkJagdG.Jagdgebiet
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkJagdG.Pacht
 import AustrianLawLean.StmkJagdG.Wildschaden
+import AustrianLawLean.StmkKBBG.Besuchspflicht
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.StmkOBG.Bewilligung

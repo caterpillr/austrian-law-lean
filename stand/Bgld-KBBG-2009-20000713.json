@@ -1,0 +1,56 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000713",
+  "indizes": [
+    "5060 Hort, Kindergarten"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. KBBG 2009",
+      "gesetzesnummer": "20000713",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40026982",
+      "hash": "sha256:0ef842f9f1889be8290033f522dc6fb5f68f680d82745577e86c0272446c99d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldKBBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KBBG 2009",
+      "gesetzesnummer": "20000713",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40026986",
+      "hash": "sha256:a460e48533176647db99c4c7c0a5366e47b4ee537ac8fe35ebb55ffd8074aba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "historisch": [
+        "LBG40021480"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldKBBG/Besuchspflicht.lean",
+        "AustrianLawLean/Fragen/Kinderbetreuung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KBBG 2009",
+      "gesetzesnummer": "20000713",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LBG40029300",
+      "hash": "sha256:fc319c7eef5bf81692c08405d926391876fc52f1d4d489e11b6545b17084eed1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "notiz": "Übergangsbestimmungen 2009; im Kopf als nicht angewendet genannt",
+      "dateien": [
+        "AustrianLawLean/BgldKBBG/Besuchspflicht.lean"
+      ]
+    }
+  ]
+}
