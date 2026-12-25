@@ -86,8 +86,9 @@ Abgefragt: `ris.py judikatur "KartG 2005 §9" --gericht Justiz --text` (sieben R
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20004174/p22/t1: Einleitungssatz.
 * Wer „beteiligtes Unternehmen“ ist (RS0128932, RS0128934), die Berücksichtigung von Umsätzen verbundener Unternehmen im Einzelnen, die Verordnung
-  nach § 18 (Faktoren für bestimmte Märkte), Umrechnung von Währungen, Umsätze im Geschäftsjahr nach Rumpfgeschäftsjahren, die Anmeldung selbst
+  nach § 18 (Faktoren für bestimmte Märkte: siehe `KartG.Geltung`), Umrechnung von Währungen, Umsätze im Geschäftsjahr nach Rumpfgeschäftsjahren, die Anmeldung selbst
   (siehe `KartG.Pruefverfahren`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -121,8 +122,8 @@ structure Konzernmitglied where
   innenInlandCent : Nat := 0
   deriving DecidableEq, Repr
 
-/-- § 22 Z 1 KartG: Der Konzern als ein einziges Unternehmen: Summe der Umsatzerlöse aller Mitglieder ohne die Innenumsätze (weltweit, Inland). -/
-def konzernumsatz (ms : List Konzernmitglied) : Nat × Nat :=
+/-- § 22 Z 1 KartG: Der Konzern als ein einziges Unternehmen: Summe der Umsatzerlöse aller Mitglieder ohne die Innenumsätze (weltweit, Inland).
+    * @key 20004174/p22/z1 -/def konzernumsatz (ms : List Konzernmitglied) : Nat × Nat :=
   ((ms.map fun m => m.weltweitCent - m.innenWeltweitCent).sum,
    (ms.map fun m => m.inlandCent - m.innenInlandCent).sum)
 
@@ -154,8 +155,8 @@ structure Posten where
   praemien : Nat := 0
   deriving DecidableEq, Repr
 
-/-- § 22 Z 2 und 3 KartG: Der maßgebliche „Umsatzerlös“ nach der Branche. -/
-def umsatzNachBranche (b : Branche) (p : Posten) : Nat :=
+/-- § 22 Z 2 und 3 KartG: Der maßgebliche „Umsatzerlös“ nach der Branche.
+    * @key 20004174/p22/z2, 20004174/p22/z3 -/def umsatzNachBranche (b : Branche) (p : Posten) : Nat :=
   match b with
   | .sonstige => p.umsatz
   | .kreditinstitut => p.zinsertraege + p.ertraegeAnteile + p.provisionen + p.nettoFinanz + p.sonstigeBetrieblich
@@ -165,8 +166,8 @@ def umsatzNachBranche (b : Branche) (p : Posten) : Nat :=
 def millionen (n : Nat) : Nat := n * 100000000
 
 /-- § 9 Abs 3 KartG: Der Faktor für die Umsatzerlöse eines Beteiligten: 200 für Medienunternehmen und Mediendienste, 20 für Medienhilfsunternehmen; bei
-    Medienzusammenschlüssen nach § 8 Abs 1 bis 3. Sonst (kein Medienzusammenschluss, einseitiger Medienzusammenschluss) 1. -/
-def faktor (z : Medienzusammenschluss) (b : Beteiligter) : Nat :=
+    Medienzusammenschlüssen nach § 8 Abs 1 bis 3. Sonst (kein Medienzusammenschluss, einseitiger Medienzusammenschluss) 1.
+    * @key 20004174/p9/abs3 -/def faktor (z : Medienzusammenschluss) (b : Beteiligter) : Nat :=
   match z with
   | .abs1bis3 =>
     match b.art with
@@ -183,16 +184,16 @@ def inlandF (z : Medienzusammenschluss) (b : Beteiligter) : Nat := faktor z b * 
 
 /-- § 9 Abs 1 KartG: Die Umsatzschwellen. Z 1: weltweit insgesamt (mit Faktor) mehr als 300 Millionen Euro. Z 2: Inland insgesamt (mit Faktor) mehr als 30
     Millionen Euro, davon mindestens zwei Unternehmen (mit Faktor) jeweils mehr als eine Million Euro. Z 3: mindestens zwei Unternehmen weltweit (ohne Faktor)
-    jeweils mehr als fünf Millionen Euro. -/
-def abs1Schwellen (z : Medienzusammenschluss) (bs : List Beteiligter) : Bool :=
+    jeweils mehr als fünf Millionen Euro.
+    * @key 20004174/p9/abs1 -/def abs1Schwellen (z : Medienzusammenschluss) (bs : List Beteiligter) : Bool :=
   decide (millionen 300 < (bs.map (weltweitF z)).sum) &&
   decide (millionen 30 < (bs.map (inlandF z)).sum) &&
   decide (2 ≤ (bs.filter fun b => millionen 1 < inlandF z b).length) &&
   decide (2 ≤ (bs.filter fun b => millionen 5 < b.weltweitCent).length)
 
 /-- § 9 Abs 2 KartG: Die Ausnahme von Abs 1. Z 1: nur eines der Unternehmen hat im Inland (ohne Faktor) mehr als fünf Millionen Euro. Z 2: die übrigen haben weltweit
-    (mit Faktor) zusammen nicht mehr als 30 Millionen Euro. -/
-def abs2Ausnahme (z : Medienzusammenschluss) (bs : List Beteiligter) : Bool :=
+    (mit Faktor) zusammen nicht mehr als 30 Millionen Euro.
+    * @key 20004174/p9/abs2 -/def abs2Ausnahme (z : Medienzusammenschluss) (bs : List Beteiligter) : Bool :=
   decide ((bs.filter fun b => millionen 5 < b.inlandCent).length = 1) &&
   decide (((bs.filter fun b => !decide (millionen 5 < b.inlandCent)).map (weltweitF z)).sum ≤ millionen 30)
 
@@ -200,8 +201,8 @@ def abs2Ausnahme (z : Medienzusammenschluss) (bs : List Beteiligter) : Bool :=
 def abs1Anwendbar (z : Medienzusammenschluss) (bs : List Beteiligter) : Bool :=
   abs1Schwellen z bs && !abs2Ausnahme z bs
 
-/-- § 9 Abs 4 KartG: Anmeldepflicht nach dem Wert der Gegenleistung (ohne Faktor). Voraussetzungen Z 1 bis 4, wenn Abs 1 nicht anwendbar ist. -/
-def abs4Schwellen (bs : List Beteiligter) (gegenleistungCent : Nat) (inlandErheblich : Bool) : Bool :=
+/-- § 9 Abs 4 KartG: Anmeldepflicht nach dem Wert der Gegenleistung (ohne Faktor). Voraussetzungen Z 1 bis 4, wenn Abs 1 nicht anwendbar ist.
+    * @key 20004174/p9/abs4 -/def abs4Schwellen (bs : List Beteiligter) (gegenleistungCent : Nat) (inlandErheblich : Bool) : Bool :=
   decide (millionen 300 < (bs.map Beteiligter.weltweitCent).sum) &&
   decide (millionen 15 < (bs.map Beteiligter.inlandCent).sum) &&
   decide (millionen 200 < gegenleistungCent) && inlandErheblich

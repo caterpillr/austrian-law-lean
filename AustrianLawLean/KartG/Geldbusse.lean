@@ -58,7 +58,7 @@ nicht zu § 35 KartG im Besonderen).
 * **OGH RS0120560:** »Von der Verhängung einer Geldbuße ist - in Analogie zu § 42 StGB (nunmehr § 191 Abs 1 StPO) und § 21 Abs 1 VStG - im Fall geringer Schuld und unbedeutender
   Folgen abzusehen, wenn eine Bestrafung weder aus spezial - noch generalpräventiven Gründen erforderlich ist.« Das Absehen ist nicht modelliert.
 * **OGH RS0134667** (zu § 29 Abs 3 KartG 2005): »Auch für vor Inkrafttreten des KaWeRÄG 2021 begangene Verstöße ist die Verhängung einer Geldbuße gegen die Muttergesellschaft, die zur selben wirtschaftlichen Einheit wie das zuwiderhandelnde Unternehmen gehört, jedenfalls dann zulässig, wenn die Muttergesellschaft an der Zuwiderhandlung konkret mitwirkte.« Die Haftung der Mutter
-  ist nicht modelliert.
+  rechnet `KartG.GeldbusseSchuldner`.
 * **OGH RS0119698:** »Anwendungsvoraussetzung für § 142 Z 1 KartG ist Verschulden (Vorsatz oder Fahrlässigkeit).« (zum KartG 1988; § 29 Abs 1 KartG 2005 nennt „vorsätzlich oder fahrlässig“ im Wortlaut.)
 
 ## Modellannahmen
@@ -88,9 +88,12 @@ nicht zu § 35 KartG im Besonderen).
 
 ## Nicht modelliert
 
-* Die Gewichtung der Bemessungsgründe, die Höhe im Einzelfall, das Absehen wegen geringer Schuld, die Haftung der Muttergesellschaft und der Rechtsnachfolger (§ 29 Abs 3), die Geldbuße gegen
-  Unternehmervereinigungen (Umsatz der Mitglieder), die Anrechnung der Kronzeugenbehandlung (siehe `WettbG.Kronzeuge`), Verjährung (siehe `KartG.Verjaehrung`), Geldbußen im Verfahren vor
-  der Bundeswettbewerbsbehörde (WettbG § 11a Abs 5: siehe `WettbG.Ermittlung`), die Einbringung (§ 32), die Feststellung der Zuwiderhandlung (§ 28).
+* @nicht-modelliert 20004174/p29/abs2: Das Gesetz umschreibt das Unternehmen als wirtschaftliche Einheit; wer für sie haftet, rechnet `KartG.GeldbusseSchuldner`.
+* @nicht-modelliert 20004174/p30/abs1: Wie schwer die Umstände wiegen, bestimmt das Gericht.
+* @nicht-modelliert 20004174/p35/abs3: Zwangsgelder werden wie Geldbußen eingetrieben, siehe `KartG.GeldbusseSchuldner`.
+* Die Gewichtung der Bemessungsgründe, die Höhe im Einzelfall, das Absehen wegen geringer Schuld, die Haftung der Muttergesellschaft und der Rechtsnachfolger, die Geldbuße gegen Verbände und die Einbringung
+  (§ 29 Abs 3, §§ 31, 32: siehe `KartG.GeldbusseSchuldner`), die Anrechnung der Kronzeugenbehandlung (siehe `WettbG.Kronzeuge`), Verjährung (siehe `KartG.Verjaehrung`), Geldbußen im Verfahren vor
+  der Bundeswettbewerbsbehörde (WettbG § 11a Abs 5: siehe `WettbG.Ermittlung`), die Feststellung der Zuwiderhandlung (§ 28: siehe `KartG.Abstellung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -133,8 +136,8 @@ inductive Rahmen where
   | einProzent
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 1 KartG: Der Rahmen je Zuwiderhandlung. -/
-def rahmen : Zuwiderhandlung → Rahmen
+/-- § 29 Abs 1 KartG: Der Rahmen je Zuwiderhandlung.
+    * @key 20004174/p29/abs1 -/def rahmen : Zuwiderhandlung → Rahmen
   | .kartellverbot => .zehnProzent
   | .missbrauch => .zehnProzent
   | .vergeltung => .zehnProzent
@@ -156,8 +159,8 @@ inductive Verschulden where
   | keines
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 1 KartG: Der Höchstbetrag der Geldbuße in Cent: 10 % oder 1 % des Gesamtumsatzes des vorausgegangenen Geschäftsjahrs, auf ganze Cent abgerundet. -/
-def hoechstbetragCent (z : Zuwiderhandlung) (gesamtumsatzCent : Nat) : Nat :=
+/-- § 29 Abs 1 KartG: Der Höchstbetrag der Geldbuße in Cent: 10 % oder 1 % des Gesamtumsatzes des vorausgegangenen Geschäftsjahrs, auf ganze Cent abgerundet.
+    * @key 20004174/p29/abs1 -/def hoechstbetragCent (z : Zuwiderhandlung) (gesamtumsatzCent : Nat) : Nat :=
   match rahmen z with
   | .zehnProzent => gesamtumsatzCent / 10
   | .einProzent => gesamtumsatzCent / 100
@@ -198,24 +201,24 @@ structure Umstaende where
   schadensgutmachung : Bool := false
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 2 KartG: Ein Erschwerungsgrund liegt vor. -/
-def Umstaende.erschwerend (u : Umstaende) : Bool := u.vorahndung || u.urheberOderFuehrend
+/-- § 30 Abs 2 KartG: Ein Erschwerungsgrund liegt vor.
+    * @key 20004174/p30/abs2 -/def Umstaende.erschwerend (u : Umstaende) : Bool := u.vorahndung || u.urheberOderFuehrend
 
-/-- § 30 Abs 3 KartG: Ein Milderungsgrund liegt vor. -/
-def Umstaende.mildernd (u : Umstaende) : Bool :=
+/-- § 30 Abs 3 KartG: Ein Milderungsgrund liegt vor.
+    * @key 20004174/p30/abs3 -/def Umstaende.mildernd (u : Umstaende) : Bool :=
   u.untergeordnet || u.ausEigenemBeendet || u.aufklaerung || u.schadensgutmachung
 
 /-- § 35 Abs 1 KartG: Der Höchstbetrag des Zwangsgelds je Tag des Verzugs in Cent: 5 % des durchschnittlichen Tagesumsatzes (Jahresumsatz durch Zahl der Tage des Jahres), abgerundet. `tage` muss
-    positiv sein (365 oder 366). -/
-def zwangsgeldProTagCent (jahresumsatzCent tage : Nat) : Nat := jahresumsatzCent / (20 * tage)
+    positiv sein (365 oder 366).
+    * @key 20004174/p35/abs1/satz1 -/def zwangsgeldProTagCent (jahresumsatzCent tage : Nat) : Nat := jahresumsatzCent / (20 * tage)
 
 /-- § 35 Abs 1 KartG: Der Höchstbetrag des Zwangsgelds für `verzugstage` Tage des Verzugs. -/
 def zwangsgeldHoechstCent (jahresumsatzCent tage verzugstage : Nat) : Nat :=
   zwangsgeldProTagCent jahresumsatzCent tage * verzugstage
 
 /-- § 35 Abs 2 KartG: Die endgültige Festsetzung ist noch möglich, solange nicht fünf Jahre seit dem Nachkommen vergangen sind (Lesart: bis einschließlich des Tags gleicher Zahl fünf Jahre
-    danach). -/
-def endgueltigFestsetzbar (nachgekommenAm heute : Tag) : Bool :=
+    danach).
+    * @key 20004174/p35/abs2/satz2 -/def endgueltigFestsetzbar (nachgekommenAm heute : Tag) : Bool :=
   decide (heute ≤ (plusJahre (Datum.ofTag nachgekommenAm) 5).toTag)
 
 /-- Die zwei Rahmen unterscheiden sich um den Faktor 10 (bis auf Rundung): Der Höchstbetrag bei 10 % ist mindestens das Zehnfache des Höchstbetrags bei 1 %, und höchstens um 9 Cent mehr. -/

@@ -130,8 +130,8 @@ theorem jonas_aufschub :
     Aufschub.aufschub .tauglich false false
       { einberufenBinnenJahr := true, bedeutenderNachteil := true,
         ausbildungVorEinberufungBegonnen := true, aussergewoehnlicheHaerte := true } = .nichtGewaehrt ∧
-    Aufschub.aufschubEnde jonas.geburt ⟨2029, 6, 30⟩ = ⟨2029, 6, 30⟩ ∧
-    Aufschub.aufschubEnde jonas.geburt ⟨2040, 6, 30⟩ = ⟨2035, 9, 15⟩ := by
+    Aufschub.aufschubEnde jonas.geburt ⟨2029, 6, 30⟩ = some ⟨2029, 6, 30⟩ ∧
+    Aufschub.aufschubEnde jonas.geburt ⟨2040, 6, 30⟩ = some ⟨2035, 9, 15⟩ := by
   decide
 
 /-- Jonas' Grundwehrdienst vom 5. Juli 2027 bis 4. Jänner 2028 (sechs Monate). -/

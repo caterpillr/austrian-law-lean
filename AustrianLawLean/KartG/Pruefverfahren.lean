@@ -1,5 +1,6 @@
 import AustrianLawLean.UbG.Fristen
 import AustrianLawLean.WettbG.Anmeldegebuehr
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Kartellgesetz 2005: Prüfung von Zusammenschlüssen, Fristen und Durchführungsverbot (§§ 10 Abs 4, 11, 12, 13, 14, 17 KartG)
@@ -87,6 +88,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 * § 17: Ohne Prüfungsantrag ist die Durchführung erst nach Ablauf der Antragsfrist erlaubt (am Tag danach) oder nach Verzicht beider Amtsparteien (der Wortlaut sagt
   „die Amtsparteien“: das Modell nimmt den Verzicht als einen Wert, den der Aufrufer für beide setzt). Nach Einstellung des Verfahrens ist sie erlaubt, nach Zurückweisung oder
   Nichtuntersagung erst bei Rechtskraft.
+* § 17 Abs 3: Ob ein Vertrag dem Durchführungsverbot widerspricht, beurteilt sich nach dem Tag, an dem er den Zusammenschluss vollzieht. Ob er gültig wird, wenn das Verbot später endet, sagt der Text nicht („Verträge sind unwirksam, soweit sie dem
+  Durchführungsverbot widersprechen.“). Gesucht am 25. Dezember 2026: Rechtssätze zu § 17 KartG 2005, Volltexte zu Durchführungsverbot und unwirksam, schwebend oder rückwirkend, ErläutRV 926 BlgNR XXII. GP. Nichts davon beantwortet die Frage, das Modell antwortet `offen`.
 
 ## Befunde
 
@@ -101,6 +104,14 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20004174/p10/abs1: Anmelden darf jeder beteiligte Unternehmer. Der Rest regelt Form und Inhalt; ob die Angaben genau und erschöpfend sind, ist eine Einzelfrage.
+* @nicht-modelliert 20004174/p10/abs2: Verordnung über Formblätter.
+* @nicht-modelliert 20004174/p10/abs3: Weiterleitung und Bekanntmachung durch die Bundeswettbewerbsbehörde.
+* @nicht-modelliert 20004174/p10/abs4/satz2, 20004174/p10/abs4/satz3: Der Einschreiter hat kein Recht auf eine bestimmte Behandlung; die Amtsparteien verständigen einander.
+* @nicht-modelliert 20004174/p11/abs1a/satz2, 20004174/p11/abs1a/satz3, 20004174/p11/abs1b/satz3, 20004174/p11/abs2, 20004174/p11/abs4/satz2: Verständigungen, Hinweise und Bekanntmachungen im Verfahren.
+* @nicht-modelliert 20004174/p11/abs3: Äußerungen anderer Unternehmer; sie werden dadurch nicht Partei.
+* @nicht-modelliert 20004174/p12/abs3/satz2: Das Gericht kann Auflagen später ändern oder aufheben, wenn sich die Umstände ändern; veröffentlicht wird das nach `KartG.AntragUndVeroeffentlichung`.
+* @nicht-modelliert 20004174/p13/abs2: Umschreibung der Medienvielfalt; ob sie beeinträchtigt ist, ist Eingabe.
 * Ein Prüfungsantrag, der am letzten Tag zur Post gegeben wird und erst danach einlangt (RS0121876, `antragRechtzeitig` ist darauf ausgelegt): `durchfuehrung` nimmt `antragGestellt` und `antragsfristEnde` als gegeben, der Aufrufer muss
   einen solchen Antrag also selbst berücksichtigen.
 * Die Äußerung Dritter im Prüfungsverfahren (§ 11 Abs 3), die Bekanntmachung (§ 10 Abs 3), der Verzicht auf Prüfungsantrag im Einzelnen, Rekursverfahren, Gebühren (§ 54), das
@@ -109,16 +120,17 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10 Abs 4, 11, 12, 13, 14, 17 KartG, OGH RS0121876, RS0134923, RS0124420, RS0130902 | `pruefungsfrist_beispiele`, `verlaengerung_nur_in_frist`, `frist_nie_kuerzer`, `entscheidungsfrist_beispiele`, `entscheide_beispiele`, `medienvielfalt_nur_z2`, `zurueckweisung_genau_wenn`, `durchfuehrung_beispiele`, `untersagt_verboten`, `durchfuehrung_mit_auflagen`
+-- Modultabelle: §§ 10 Abs 4, 11, 12, 13, 14, 17 KartG, OGH RS0121876, RS0134923, RS0124420, RS0130902 | `pruefungsfrist_beispiele`, `verlaengerung_nur_in_frist`, `frist_nie_kuerzer`, `entscheidungsfrist_beispiele`, `entscheide_beispiele`, `medienvielfalt_nur_z2`, `zurueckweisung_genau_wenn`, `durchfuehrung_beispiele`, `untersagt_verboten`, `durchfuehrung_mit_auflagen`, `kartg_einstellung`, `kartg_verzicht`, `kartg_vertrag_unwirksam`
 
 namespace AustrianLawLean.KartG.Pruefverfahren
 
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.UbG.Fristen (fristendeTage fristendeWochen fristendeMonate)
 open AustrianLawLean.WettbG.Anmeldegebuehr (fristbeginn)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 10 Abs 4 KartG: Das Ende der Äußerungsfrist von 14 Tagen ab der Bekanntmachung (der Tag der Bekanntmachung zählt nicht mit). -/
-def aeusserungsfristEnde (bekanntmachung : Tag) : Tag := fristendeTage bekanntmachung 14
+/-- § 10 Abs 4 KartG: Das Ende der Äußerungsfrist von 14 Tagen ab der Bekanntmachung (der Tag der Bekanntmachung zählt nicht mit).
+    * @key 20004174/p10/abs4/satz1 -/def aeusserungsfristEnde (bekanntmachung : Tag) : Tag := fristendeTage bekanntmachung 14
 
 /-- Die Anmeldung und die Ereignisse, die die Antragsfrist des § 11 Abs 1 verlängern. -/
 structure Anmeldung where
@@ -148,14 +160,14 @@ def inGrundfrist (a : Anmeldung) (t : Option Tag) : Bool :=
 
 /-- § 11 Abs 1, 1a und 1b KartG: Die Länge der Antragsfrist in Wochen. Vier; sechs bei einem Begehren des Anmelders oder einer Empfehlung der KommAustria (nur bei
     Medienzusammenschlüssen); acht bei der Mitteilung über das Gremium (nur bei Medienzusammenschlüssen). Die Ereignisse müssen innerhalb der ersten vier Wochen
-    liegen; treffen mehrere zusammen, gilt die längste Frist. -/
-def pruefungsfristWochen (a : Anmeldung) : Nat :=
+    liegen; treffen mehrere zusammen, gilt die längste Frist.
+    * @key 20004174/p11/abs1a/satz1, 20004174/p11/abs1b/satz1, 20004174/p11/abs1b/satz2 -/def pruefungsfristWochen (a : Anmeldung) : Nat :=
   max 4 (max (if inGrundfrist a a.begehrenAm then 6 else 0)
     (max (if a.medien && inGrundfrist a a.empfehlungAm then 6 else 0)
       (if a.medien && inGrundfrist a a.gremiumAm then 8 else 0)))
 
-/-- § 11 Abs 1 KartG: Der letzte Tag, an dem die Amtsparteien die Prüfung beantragen können; `none`, solange die Pauschalgebühr nicht ordnungsgemäß entrichtet ist. -/
-def pruefungsfristEnde (a : Anmeldung) : Option Tag :=
+/-- § 11 Abs 1 KartG: Der letzte Tag, an dem die Amtsparteien die Prüfung beantragen können; `none`, solange die Pauschalgebühr nicht ordnungsgemäß entrichtet ist.
+    * @key 20004174/p11/abs1 -/def pruefungsfristEnde (a : Anmeldung) : Option Tag :=
   (fristbeginn a.einlangen a.vergebuehrtAm).map (fun b => fristendeWochen b (pruefungsfristWochen a))
 
 /-- OGH RS0121876: Für die Einhaltung der Frist des § 11 Abs 1 genügt die Postaufgabe am letzten Tag (prozessuale Frist). `einbringung` ist der Tag der Postaufgabe oder des
@@ -166,8 +178,8 @@ def antragRechtzeitig (a : Anmeldung) (einbringung : Tag) : Bool :=
   | none => true
 
 /-- § 14 Abs 1 KartG: Das Ende der Entscheidungsfrist des Kartellgerichts (der letzte Tag, an dem es untersagen darf): fünf Monate ab Einlangen des (ersten) Prüfungsantrags; sechs
-    Monate, wenn der Anmelder es innerhalb der fünf Monate begehrt oder die Mitteilung über das Gremium innerhalb der fünf Monate einlangt. -/
-def entscheidungsfristEnde (antragEinlangen : Tag) (begehrenAm gremiumAm : Option Tag) : Tag :=
+    Monate, wenn der Anmelder es innerhalb der fünf Monate begehrt oder die Mitteilung über das Gremium innerhalb der fünf Monate einlangt.
+    * @key 20004174/p14/abs1/satz1, 20004174/p14/abs1/satz2 -/def entscheidungsfristEnde (antragEinlangen : Tag) (begehrenAm gremiumAm : Option Tag) : Tag :=
   let ende5 := fristendeMonate (Datum.ofTag antragEinlangen) 5
   let innen (t : Option Tag) : Bool :=
     match t with
@@ -179,8 +191,20 @@ def entscheidungsfristEnde (antragEinlangen : Tag) (begehrenAm gremiumAm : Optio
 def untersagungMoeglich (antragEinlangen : Tag) (begehrenAm gremiumAm : Option Tag) (t : Tag) : Bool :=
   decide (t ≤ entscheidungsfristEnde antragEinlangen begehrenAm gremiumAm)
 
-/-- § 14 Abs 2 KartG: Das Ende der Frist von zwei Monaten für das Kartellobergericht ab Einlangen der Akten. -/
-def rekursFristEnde (aktenEinlangen : Tag) : Tag := fristendeMonate (Datum.ofTag aktenEinlangen) 2
+/-- § 14 Abs 1 Satz 3 KartG: Muss das Kartellgericht das Prüfungsverfahren am Tag `t` einstellen? `zurueckgezogen`: Alle Prüfungsanträge sind zurückgezogen. `entschieden`: Das Kartellgericht hat in der Frist entschieden.
+    * @key 20004174/p14/abs1/satz3 -/
+def einzustellen (antragEinlangen : Tag) (begehrenAm gremiumAm : Option Tag) (zurueckgezogen entschieden : Bool) (t : Tag) : Bool :=
+  zurueckgezogen || (!entschieden && decide (entscheidungsfristEnde antragEinlangen begehrenAm gremiumAm < t))
+
+/-- § 11 Abs 4 Satz 1 KartG: Kann eine Amtspartei am Tag `t` noch auf den Prüfungsantrag verzichten? Nur vor Ablauf der Antragsfrist (`pruefungsfristEnde`), also auch am letzten Tag und schon, bevor sie läuft (`none`).
+    * @key 20004174/p11/abs4/satz1 -/
+def verzichtMoeglich (antragsfristEnde : Option Tag) (t : Tag) : Bool :=
+  match antragsfristEnde with
+  | some e => decide (t ≤ e)
+  | none => true
+
+/-- § 14 Abs 2 KartG: Das Ende der Frist von zwei Monaten für das Kartellobergericht ab Einlangen der Akten.
+    * @key 20004174/p14/abs2 -/def rekursFristEnde (aktenEinlangen : Tag) : Tag := fristendeMonate (Datum.ofTag aktenEinlangen) 2
 
 /-- § 12 Abs 1 bis 3 und § 13 Abs 1 KartG: Der Ausgang der Prüfung. -/
 inductive Entscheidung where
@@ -215,13 +239,13 @@ structure Pruefung where
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 1 Z 2 und Abs 2, § 13 Abs 1 KartG: Die Untersagungsvoraussetzungen bleiben bestehen: wettbewerbliche Gründe, soweit kein Rechtfertigungsgrund der Z 1 bis 3 vorliegt; die
-    Medienvielfalt, soweit nicht § 12 Abs 2 Z 2 gilt. -/
-def untersagungsgrund (p : Pruefung) : Bool :=
+    Medienvielfalt, soweit nicht § 12 Abs 2 Z 2 gilt.
+    * @key 20004174/p12/abs1/z2, 20004174/p12/abs2, 20004174/p13/abs1 -/def untersagungsgrund (p : Pruefung) : Bool :=
   ((p.marktbeherrschung || p.wettbewerbBehindert) && !(p.verbesserung || p.wettbewerbsfaehigkeit || p.volkswirtschaft)) ||
   (p.medienBeeintraechtigt && !p.wettbewerbsfaehigkeit)
 
-/-- § 12 KartG: Die Entscheidung des Kartellgerichts. -/
-def entscheide (p : Pruefung) : Entscheidung :=
+/-- § 12 KartG: Die Entscheidung des Kartellgerichts.
+    * @key 20004174/p12/abs1, 20004174/p12/abs3/satz1 -/def entscheide (p : Pruefung) : Entscheidung :=
   if !p.anmeldebeduerftig then .zurueckweisung
   else if untersagungsgrund p then (if p.mitAuflagen then .nichtUntersagtMitAuflagen else .untersagung)
   else (if p.mitAuflagen then .nichtUntersagtMitAuflagen else .nichtUntersagt)
@@ -269,8 +293,8 @@ structure Stand where
   deriving DecidableEq, Repr
 
 /-- § 17 Abs 1 und 2 KartG: Darf der anmeldebedürftige Zusammenschluss durchgeführt werden? Ohne Prüfungsantrag: nach Verzicht oder nach Ablauf der Antragsfrist (also ab dem Tag
-    nach ihrem Ende), sonst verboten. Mit Antrag: nach Einstellung, nach Rechtskraft der Zurückweisung oder Nichtuntersagung; bei Auflagen nur mit diesen; bei Untersagung nicht. -/
-def durchfuehrung (anmeldebeduerftig : Bool) (st : Stand) : Durchfuehrung :=
+    nach ihrem Ende), sonst verboten. Mit Antrag: nach Einstellung, nach Rechtskraft der Zurückweisung oder Nichtuntersagung; bei Auflagen nur mit diesen; bei Untersagung nicht.
+    * @key 20004174/p17/abs1, 20004174/p17/abs2 -/def durchfuehrung (anmeldebeduerftig : Bool) (st : Stand) : Durchfuehrung :=
   if !anmeldebeduerftig then .frei
   else if st.antragGestellt then
     match st.ausgang with
@@ -371,6 +395,41 @@ theorem durchfuehrung_beispiele :
     durchfuehrung true ⟨tagNr 2027 2 10, some (tagNr 2027 2 2), false, true, some .untersagt, true, false⟩ = .verboten ∧
     durchfuehrung true ⟨tagNr 2027 2 3, some (tagNr 2027 2 2), false, false, none, false, true⟩ = .nurMitAuflagen ∧
     durchfuehrung false ⟨tagNr 2027 1 6, none, false, false, none, false, false⟩ = .frei := by
+  decide
+
+/-- Prüfungsantrag am 29. Jänner 2027, Fristende am 29. Juni: Hat das Gericht bis dahin nicht entschieden, stellt es das Verfahren ab 30. Juni ein. Werden alle Anträge zurückgezogen, stellt es sofort ein. -/
+theorem kartg_einstellung :
+    einzustellen (tagNr 2027 1 29) none none false false (tagNr 2027 6 29) = false ∧ einzustellen (tagNr 2027 1 29) none none false false (tagNr 2027 6 30) = true ∧ einzustellen (tagNr 2027 1 29) none none false true (tagNr 2027 6 30) = false ∧ einzustellen (tagNr 2027 1 29) none none true false (tagNr 2027 3 1) = true := by
+  decide
+
+/-- Endet die Antragsfrist am 2. Februar 2027, können die Amtsparteien an diesem Tag noch verzichten, am 3. Februar nicht mehr. -/
+theorem kartg_verzicht :
+    verzichtMoeglich (some (tagNr 2027 2 2)) (tagNr 2027 2 2) = true ∧ verzichtMoeglich (some (tagNr 2027 2 2)) (tagNr 2027 2 3) = false ∧ verzichtMoeglich none (tagNr 2027 2 3) = true := by
+  decide
+
+/-- § 17 Abs 1 und 2 KartG: Widerspricht der Vollzug in diesem Verfahrensstand dem Durchführungsverbot? `mitAuflagen`: Er hält die Beschränkungen und Auflagen ein. -/
+def Stand.widerspricht (st : Stand) (anmeldebeduerftig mitAuflagen : Bool) : Bool :=
+  match durchfuehrung anmeldebeduerftig st with
+  | .frei => false
+  | .nurMitAuflagen => !mitAuflagen
+  | .verboten => true
+
+/-- § 17 Abs 3 KartG: Ist ein Vertrag heute unwirksam? Nur, soweit er dem Durchführungsverbot widerspricht. `vollzug`: der Verfahrensstand an dem Tag, an dem der Vertrag den Zusammenschluss durchführt. `heute`: der Verfahrensstand an dem Tag, für den
+    gefragt wird. `vollzieht`: Dieser Teil des Vertrags führt den Zusammenschluss durch. `offen`: Das Verbot ist inzwischen weggefallen; ob der Vertrag dadurch gültig wird, sagt das Gesetz nicht. `none`: `heute` liegt vor dem Vollzug.
+    * @key 20004174/p17/abs3 -/
+def vertragUnwirksam (anmeldebeduerftig vollzieht mitAuflagen : Bool) (vollzug heute : Stand) : Option Wertung :=
+  if heute.heute < vollzug.heute then none
+  else if !(vollzieht && vollzug.widerspricht anmeldebeduerftig mitAuflagen) then some .nein
+  else some (if heute.widerspricht anmeldebeduerftig mitAuflagen then .ja else .offen)
+
+/-- Die Antragsfrist endet am 2. Februar 2027. Werden die Anteile schon an diesem Tag übertragen, ist die Übertragung unwirksam. Ob sie am 3. Februar gültig wird, weil kein Prüfungsantrag gestellt wurde, ist offen. Eine Übertragung am 3. Februar ist gültig.
+    Der Teil des Vertrags, der nichts vollzieht, bleibt gültig. Eine Übertragung, die Auflagen nicht einhält, ist auch nach der Entscheidung unwirksam. -/
+theorem kartg_vertrag_unwirksam :
+    let am2 : Stand := ⟨tagNr 2027 2 2, some (tagNr 2027 2 2), false, false, none, false, false⟩
+    let am3 : Stand := ⟨tagNr 2027 2 3, some (tagNr 2027 2 2), false, false, none, false, false⟩
+    let auflagen : Stand := ⟨tagNr 2027 2 10, some (tagNr 2027 2 2), false, true, some .nichtUntersagtMitAuflagen, true, false⟩
+    vertragUnwirksam true true true am2 am2 = some .ja ∧ vertragUnwirksam true true true am2 am3 = some .offen ∧ vertragUnwirksam true true true am3 am3 = some .nein ∧ vertragUnwirksam true true true am3 am2 = none ∧ vertragUnwirksam true false true am2 am2 = some .nein ∧
+    vertragUnwirksam true true false auflagen auflagen = some .ja ∧ vertragUnwirksam true true true auflagen auflagen = some .nein ∧ vertragUnwirksam true true false am2 auflagen = some .ja ∧ vertragUnwirksam true true true am2 auflagen = some .offen ∧ vertragUnwirksam false true false am2 am2 = some .nein := by
   decide
 
 /-- Eine untersagte Durchführung kann nie erlaubt werden: Nach Untersagung ist die Durchführung in jedem Verfahrensstand mit Antrag verboten. -/
