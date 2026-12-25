@@ -39,7 +39,7 @@ Zitat (wörtlich, vollständige Aufzählung):
    lässt Abstand und Rechtzeitigkeit offen.
 5. **Anwendungsbereich.** Die Anlage fällt unter § 1 Abs 1 (kraftschlüssige Verbindung mit dem Bauwerk; keine bundes- oder
    andere landesgesetzliche Regelung). Das ist vorausgesetzt.
-6. **Außerbetriebnahme.** § 13 Abs 4 kennt „eine über den Stichtag für die nächst fällige regelmäßige Überprüfung im Sinne des
+6. **Außerbetriebnahme.** § 13 Abs 4 (im Gesetz erst seit der Fassung ab 14. November 2023) kennt „eine über den Stichtag für die nächst fällige regelmäßige Überprüfung im Sinne des
    § 11 hinausgehende Außerbetriebnahme eines Aufzuges“: Sie ist zu melden, und vor der Wiederinbetriebnahme hat eine
    regelmäßige Überprüfung zu erfolgen. Ob die Überprüfung dann verspätet ist, sagt der Text nicht; das Ergebnis nach dem Ende
    der Toleranz bleibt für diesen Fall offen (Eingabe `ausserBetrieb`).
@@ -70,14 +70,12 @@ geprüft.
 ## Nicht modelliert
 
 * § 11 Abs 1 und 3 bis 6 (Gutachten, Aufzugsbuch, Mängelfrist, Wärter, außerordentliche Überprüfung).
-* § 13 (Sperre; Meldung und Überprüfung bei der Wiederinbetriebnahme nach Abs 4), außer wie in Annahme 6. Insbesondere: Nach
-  einer Außerbetriebnahme über den Stichtag verlangt § 13 Abs 4 eine Überprüfung vor der Wiederinbetriebnahme („Vor der
-  Wiederinbetriebnahme hat gleichzeitig eine regelmäßige Überprüfung“). Einen Tag der Wiederinbetriebnahme kennt das Modell
-  nicht: `rechtzeitig` bleibt auch danach offen, und `naechsterStichtag` berücksichtigt die Außerbetriebnahme nicht.
-* § 12 Abs 8b (Erstreckung der Betriebskontrollen auf viermal jährlich für Anlagen mit Fernüberwachung unter den Voraussetzungen der Ziffern 1 bis 5; betrifft die Betriebskontrolle, nicht die regelmäßige Überprüfung nach § 11): die Voraussetzungen sind Tatfragen, nicht gerechnet.
-* Aufzugsprüfer, Berufsanerkennung (§§ 16a bis 16q), Betreuungsunternehmen, Sicherheitsprüfung und Maßnahmenfristen (§ 22).
-* Übergangsbestimmungen (§§ 21 und 26) außer § 21 Abs 6 und die Sicherheitsprüfung bestehender Aufzüge (§ 22).
-* Verwaltungsstrafen.
+* § 13 Abs 4: Einen Tag der Wiederinbetriebnahme kennt `rechtzeitig` nicht: Es bleibt nach einem Stillstand über den Stichtag `offen`,
+  und `naechsterStichtag` berücksichtigt die Außerbetriebnahme nicht. Meldepflicht, Außerbetriebnahme und Sperre stehen in
+  `WrAufzG.Betrieb`.
+* Betriebskontrolle, Notbefreiung, Sperre, Wärter und Strafe: `WrAufzG.Betrieb`; Sicherheitsprüfung bestehender Aufzüge (§ 22):
+  `WrAufzG.Sicherheitspruefung`.
+* Aufzugsprüfer, Berufsanerkennung (§§ 16a bis 16q), Übergangsbestimmungen (§§ 21 und 26) außer § 21 Abs 6.
 
 Keine Rechtsauskunft. Siehe README.
 -/

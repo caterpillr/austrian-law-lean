@@ -30,7 +30,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/StmkGO/Gemeinderat.lean"
+        "AustrianLawLean/StmkGO/Gemeinderat.lean",
+        "AustrianLawLean/StmkGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LST40024935"
       ]
     },
     {
@@ -59,6 +63,54 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/StmkGO/Gemeinderat.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LST40024937",
+      "hash": "sha256:c38f629794a56f3efc9a2b9861bbcac9e401e7f416c85a5d12698a78917fcc8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Sitzung.lean"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LST40032533",
+      "hash": "sha256:235cbc24274fc43c6d2c5c4db50c3beeae5fa9f5e8d1fda683748b8c324189b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LST40024939"
+      ]
+    },
+    {
+      "kurz": "StGO 1967",
+      "gesetzesnummer": "20000218",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LST40027561",
+      "hash": "sha256:9b168324d71bbe41d2f0d9e4e4cace1485539072b5b91b6d2931fc52b4d45056",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGO/Sitzung.lean"
+      ],
+      "historisch": [
+        "LST40024942"
       ]
     }
   ]

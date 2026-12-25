@@ -30,7 +30,10 @@
       "dateien": [
         "AustrianLawLean/KartG/Kartellverbot.lean"
       ],
-      "notiz": "Ausnahmen vom Kartellverbot (Bagatellkartell, Freistellung); keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+      "notiz": "Ausnahmen vom Kartellverbot (Bagatellkartell, Freistellung); keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40065787"
+      ]
     },
     {
       "kurz": "KartG",
@@ -145,7 +148,10 @@
       "dateien": [
         "AustrianLawLean/KartG/Pruefverfahren.lean"
       ],
-      "notiz": "Prüfungsantrag, Frist vier/sechs/acht Wochen; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+      "notiz": "Prüfungsantrag, Frist vier/sechs/acht Wochen; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40146404"
+      ]
     },
     {
       "kurz": "KartG",
@@ -187,7 +193,10 @@
       "dateien": [
         "AustrianLawLean/KartG/Pruefverfahren.lean"
       ],
-      "notiz": "Entscheidungsfrist fünf/sechs Monate, Rekursfrist; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+      "notiz": "Entscheidungsfrist fünf/sechs Monate, Rekursfrist; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40146405"
+      ]
     },
     {
       "kurz": "KartG",
@@ -273,7 +282,11 @@
       "dateien": [
         "AustrianLawLean/KartG/Verjaehrung.lean"
       ],
-      "notiz": "Verjährung der Antragsberechtigung; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+      "notiz": "Verjährung der Antragsberechtigung; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40065818",
+        "NOR40192501"
+      ]
     },
     {
       "kurz": "KartG",
@@ -609,6 +622,1025 @@
         "NOR40065822",
         "NOR40146412",
         "NOR40192503"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37b",
+      "dokumentnummer": "NOR40192517",
+      "hash": "sha256:77ba37c998bd93d8109533863524bb2970fc6fcd43d674c38d0e0a325b71396b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37c",
+      "dokumentnummer": "NOR40192518",
+      "hash": "sha256:5a727ef18bf8f0ae60fa05d92e3e29c26cc331e5c47df9256ce7e0e1707bfd45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37d",
+      "dokumentnummer": "NOR40192519",
+      "hash": "sha256:68bc0cfe21ede0b65c1381724c8f844ca2a20fcf3df3fe2f044a36ee4f4c1382",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37e",
+      "dokumentnummer": "NOR40192520",
+      "hash": "sha256:9493f5d4260f6a07eff069ed5e004d00e0ef678e78a5a601a0fb057847a3fa5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40236044",
+      "hash": "sha256:fb63ec5f077b1b49241d5bbfcd5bdaf398584f2b097df2125ba527700819f2e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean",
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ],
+      "historisch": [
+        "NOR40146424"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40277140",
+      "hash": "sha256:6faa9556a7440c9bf6a964a47cf2a6d61f832f33105ee1d807cfe6678c70ccde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean",
+        "AustrianLawLean/KartG/Schadenersatz.lean",
+        "AustrianLawLean/KartG/Uebergangsrecht.lean",
+        "AustrianLawLean/KartG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37f",
+      "dokumentnummer": "NOR40192521",
+      "hash": "sha256:81681764dc2d0ba675ad56058cf342cd22c0367a6b511be6ca41f539ca1a696c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadensueberwaelzung.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37g",
+      "dokumentnummer": "NOR40192522",
+      "hash": "sha256:61dade9db3288bf181cf9ac273b5dfc2021ef4871b22afa38fe93608d650451e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37h",
+      "dokumentnummer": "NOR40192523",
+      "hash": "sha256:b1a2476e58aa5659eb3841c7b963733102e4398e8581e8d501f85a600b23b533",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37i",
+      "dokumentnummer": "NOR40192524",
+      "hash": "sha256:97021b438df7beb4869a3def85612842a99a143e59aa052309b8557604ca21f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37j",
+      "dokumentnummer": "NOR40192525",
+      "hash": "sha256:bea3acb8c567b50327f03211399664484389db8a56d0710a4d79c909ab958060",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37k",
+      "dokumentnummer": "NOR40192526",
+      "hash": "sha256:16126dcc86302db8c0cf15d84f3da83c795329b6866071405722c5c9494663b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37l",
+      "dokumentnummer": "NOR40192527",
+      "hash": "sha256:2549440a94040d88f209926af3b015fddc1f2bfe933f7c5d5acb064d7918fbe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "37m",
+      "dokumentnummer": "NOR40192528",
+      "hash": "sha256:f56ea7b0fc72354032a6a7ca86dc911578f64d3e3cc7b5882dc6e3d3958dfa9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40236045",
+      "hash": "sha256:220ee86393cc298c75cbd8662b890c4798127c829ec5f1b2e94dfa11395e83a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean",
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ],
+      "historisch": [
+        "NOR40065824",
+        "NOR40146413"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40065825",
+      "hash": "sha256:0d411610f8bd3e93517ab75885d0d17439c57699943920263ec6bbe100347eaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40065827",
+      "hash": "sha256:e34e1140309e6e3124a74d631b63c7e86e2b2c2c7d4f68f01eb99b1fd93ecdb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40065828",
+      "hash": "sha256:a1abdcdc5e1eeeb3b3b38d3f9a9dabc95531e7890856531f3deea2b1271a9efd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40065829",
+      "hash": "sha256:14bae638d58956b255858771d9d3419789de521dbe43a97e7c8b1de44f367a65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40065830",
+      "hash": "sha256:54d3825d77ac917cd413cb4bd9046bbedfdf025165b1a88ac9b6f92b8f7be04b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40065831",
+      "hash": "sha256:00b3bec414dee79336c6c122682e57d8c15146e8f8aafe881bda06748dcf4436",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40065833",
+      "hash": "sha256:23eb4de01f512e193787ffdecb967060679dce56bf32575f0f0231ced1f47004",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40146414",
+      "hash": "sha256:c71334b52a4b4ebb5c954421c320071f9f0618f6e4791bdb3aa44030524bc5e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40065832"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40192505",
+      "hash": "sha256:6bb473e0061cc2c230ba7df0604159fa8a4a785bb869f7cbb8eaf1a92c5578c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40065823"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40192506",
+      "hash": "sha256:544fcf5679bcdbd58a29ff367c42e6e882edd7cfa23c00a84ca3fd00060e817e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40065826"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40236046",
+      "hash": "sha256:918dcd2b050d84657f0f7b43f5bbca1a45f8f0eaf94daabde921642b4d34f2c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40065834",
+        "NOR40146415",
+        "NOR40192507"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40065836",
+      "hash": "sha256:fffd2157436471507b86702da9d05e1899fc579f842c4caf81fa42179f00745e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40065838",
+      "hash": "sha256:f47df51cb367ecccd86585bae57632d82048cec67a103a7a0328bc3044ffcd26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40065840",
+      "hash": "sha256:e230d98b74feee4dd492cb73051327e244b1f6db7540fd2df289fd60aa83482c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40065841",
+      "hash": "sha256:ade746c8b50b834d92e1f599397b284e9eb15c340dc66229df2996ec5b9af6ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40192509",
+      "hash": "sha256:96b5a75513cad2e7839fa4ff2016cf154a2f248b08a276af277be51d71cd2fa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40065839"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40192510",
+      "hash": "sha256:21b700ebf370a9a3dd6248776d077e9edf485729ce387c131c7b71a86c91c738",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40065842"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40236047",
+      "hash": "sha256:981805f753cf2145caf3d37ce8640054945cd188cb321e34d11c4f7887e4f669",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40065835",
+        "NOR40146416",
+        "NOR40192508"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40236048",
+      "hash": "sha256:f36f9642a582e6f2651f7b82092603d8a151c4e19d65d4c0599532917c35a788",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ],
+      "historisch": [
+        "NOR40065837",
+        "NOR40146417"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40065843",
+      "hash": "sha256:f327b142f28ed0b2430a1ed2bb7f782d88b2b4532bb0c79e6fde9d230d31a964",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40065844",
+      "hash": "sha256:ac0531582dfb79290fb4cd9c16eab1b3d9aa5348f900f23e72bd60090e2796ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40065847",
+      "hash": "sha256:0b4bfaa85b82ce9241e64e78b5dd5a58d7f82da25ced2483715e683c282d5da2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40065848",
+      "hash": "sha256:4fa53f0f699d5cd45f1a2325307c75eff18af254f1f96bb7a211b6ab838722a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40146420",
+      "hash": "sha256:ef27d250356f974e0e9be3cf1860c6b1b42a1dd28ae077b1959eb3133829ba32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40236049",
+      "hash": "sha256:1b77a3eefac917e07c3a6956ef0c8f288b45a7f729a4647d8d45eab014ca7236",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ],
+      "historisch": [
+        "NOR40065845"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40236050",
+      "hash": "sha256:ecc0f60717186c41d015f800a04313cb97066aeb9d6bac525e2e181c8aafcba6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ],
+      "historisch": [
+        "NOR40065846"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40065849",
+      "hash": "sha256:4b7f68e3d7057f5a653e0665cac69c77b8fc0c57adb9fa61ee1e1d0fa5aad1bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40065851",
+      "hash": "sha256:d972c581736cf218e2d5fe2c128e117d194c79099acfeccd887cde5055303c77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40065852",
+      "hash": "sha256:e6c734360eb3c89edf6b6be98916c9a07015b4fdd26b4a9a65eddc00a0d2d728",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40065854",
+      "hash": "sha256:50909a306e87fbbc1cd9d2cd616270d0540952430707e00cf235c02003d98c81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40065856",
+      "hash": "sha256:9616bc1a11d90a319dda620cce141875afe73940abdb80cdeaa63d0f452abfbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40065857",
+      "hash": "sha256:2e305cc528ba15c9dc2b56277b67a60665391474fd69660bcee265a246f34ed3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40146418",
+      "hash": "sha256:914682cc7da5cfe756f98c258d6f1b1ceb9e1533d298ada0b246aa2a105fb553",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40192511",
+      "hash": "sha256:2b4c5b43be8d3a463abd4147ddfb289a1d66397bcd547febcbde2a44209dcde0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ],
+      "historisch": [
+        "NOR40065853"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40192512",
+      "hash": "sha256:e2f29ec65fbacfcbc6a6bc92ff158e53cc29f42f7cde2e3eb8ddeb85c0b78f37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ],
+      "historisch": [
+        "NOR40146419"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40277139",
+      "hash": "sha256:07846b1168cb507cc68aa84591cddc250f83b824665478b86e0dbc945e505194",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40065861",
+      "hash": "sha256:7df476f675323a17b75b0f8b136082462899f99d113e0da0bd7d9a0b41eabd4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40065862",
+      "hash": "sha256:51cc1689807b35fb1b641aef8f72a3be4e55bd8dfe27c252f8dd7b665dbf8bf1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40065863",
+      "hash": "sha256:770c17b967037bd5be8087abaceab1201a08d06f84043626f73aa31e1dfa5cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40065865",
+      "hash": "sha256:8aa5b2dd3d98e3f481ea4b93192c4955a015e6eba7f2f3151e846661527723b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40065867",
+      "hash": "sha256:6b19c7e9413a26c7eac2a1b6eaca0894c46bd75ed58e60fde91ef8ebefe1042a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40065869",
+      "hash": "sha256:ba1591e302e90a2b43ac92810a40349a44ea2ffae2486ca45c102731e93c1b7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40065870",
+      "hash": "sha256:c9a7c69fa0599fcda0e54daed5ad098703821c94eaf1827586146e4c2d18a28a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40146421",
+      "hash": "sha256:31e9bde77626af3094391e6067d94c2c7cb85eeeb4f23786772b424849f74f9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40192513",
+      "hash": "sha256:99b64be4d43cf3858f2cdb45ec7d5b6e786ca9fa87d75b991ae4dba389035edb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ],
+      "historisch": [
+        "NOR40065860"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40192514",
+      "hash": "sha256:dea435f9ae4408803d3ce213f5b27c0307b614596fe8752702616e36500f2ddf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ],
+      "historisch": [
+        "NOR40065864"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40236051",
+      "hash": "sha256:80e9f00e922a95e3bb046767058a8aea356afe8afd794a095ac111c64f5fc227",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "83a",
+      "dokumentnummer": "NOR40236060",
+      "hash": "sha256:b791c9715388408f9f071551a69f44985f1783d248223dd065cdcd36b4131f72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40065873",
+      "hash": "sha256:f9dcd7e384b6ac18ceb0b62248ed7bd24222b00d1192b0f2f81b53dbaa92c962",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40065874",
+      "hash": "sha256:efce17273f4eca0381de20e799539f3e16f9f6d4deb00e5ffdeb52c103c510d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40065875",
+      "hash": "sha256:6b27c941787c2182d13d8482554ea1e1f0e582b53ca72419e0b5b86b7529fa9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40065876",
+      "hash": "sha256:9c1674e9018b91652b04f0771c1631c0dfe025e5659a290fbfedfc48acbbc50a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40065878",
+      "hash": "sha256:3e4db2daa2f08dd885e0976d8f2b7dd90c25becb5e17da414306276466e390d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40065879",
+      "hash": "sha256:381f7247546511632e056e8656573f4a3ef0088e1999bd193c5c3aadbc50d045",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40093916",
+      "hash": "sha256:f9f46a249aa80645d9b70bb5ecb9c5028b3c1a00411b3a2f1cde76068958e037",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean",
+        "AustrianLawLean/KartG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40192516",
+      "hash": "sha256:daac266802c571f16a536044522cffa2a8e47a4fe4ef2f7a4b39b380237fa738",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40236061",
+      "hash": "sha256:fe110920c2f7096660ae919acb6663afc6dfeb9b26b4fdf8657eb41742a319ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40277141",
+      "hash": "sha256:f93ae45598654774c9a47a2c211a59ce4450a1fcc3c743c094458f7bda766880",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40207287",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
       ]
     }
   ],
@@ -1316,6 +2348,1761 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/KartG/AntragUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37d",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37d",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadensueberwaelzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37f",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadensueberwaelzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37f",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Schadensueberwaelzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37g",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37g",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37g",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37h",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37h",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37h",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37i",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37i",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37i",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37j",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37j",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37j",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37k",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37k",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37k",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37l",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37l",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37l",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37m",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37m",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §37m",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/SchadenBeweismittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §38",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §39",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §40",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §41",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §42",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §43",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §44",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §45",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §45",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §46",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §47",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §47",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §48",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §48",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §49",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §50",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §50",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §51",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §51",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §52",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §52",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §53",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §53",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §53",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §54",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §54",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §55",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §55",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §55",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §56",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §56",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §56",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §57",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §57",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §57",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Gerichtsgebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §58",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §58",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §58",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §59",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §59",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §60",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §60",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §60",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §61",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §61",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §61",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §62",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §62",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §62",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §63",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §63",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §74",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §74",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §74",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §64",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §64",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §64",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §65",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §65",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §65",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §66",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §66",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §66",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §67",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §67",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §68",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §68",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §68",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §69",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §69",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §70",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §70",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §70",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §71",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §71",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §71",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §72",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §72",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §72",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §73",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §73",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §73",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §86",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean",
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §86",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean",
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §86",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Laienrichter.lean",
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §75",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §75",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §75",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §76",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §76",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §76",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §77",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §77",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §77",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §78",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §78",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §78",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §79",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §79",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §79",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §80",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §80",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §80",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §81",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §81",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §81",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §82",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §82",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §83",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §83",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §83",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §83a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §83a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §83a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §84",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §84",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §84",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §85",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §85",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §85",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Bundeskartellanwalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §87",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §87",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §87",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §88",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §88",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §88",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §89",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §89",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §89",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §90",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §90",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §91",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §91",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §91",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §92",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §92",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §92",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §93",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §93",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §93",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §94",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §94",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §94",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §95",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §95",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §95",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §96",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §96",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §96",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KartG/Uebergangsrecht.lean"
       ]
     }
   ]

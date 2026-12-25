@@ -30,7 +30,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+        "AustrianLawLean/NOeProstG/Querschnitt.lean",
+        "AustrianLawLean/NOeProstG/Verfahren.lean"
       ]
     },
     {
@@ -44,7 +45,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+        "AustrianLawLean/NOeProstG/Querschnitt.lean",
+        "AustrianLawLean/NOeProstG/Verfahren.lean"
       ]
     },
     {
@@ -58,7 +60,32 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+        "AustrianLawLean/NOeProstG/Querschnitt.lean",
+        "AustrianLawLean/NOeProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "gesetzesnummer": "20000520",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40055602",
+      "hash": "sha256:4e0063e954ece82f433f7c5cab159c9574a215d20e837f379faf836b018b97ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Verfahren.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ ProstG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Verfahren.lean"
       ]
     }
   ]

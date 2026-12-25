@@ -58,7 +58,8 @@
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean",
-        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean",
+        "AustrianLawLean/WrBaumSchG/Abgabe.lean"
       ]
     },
     {
@@ -379,7 +380,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Grundlagen/Abgabenarten.lean",
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/WrBaumSchG/Abgabe.lean"
       ],
       "notiz": "Abs 1 und 2 im Auszug"
     },

@@ -46,9 +46,123 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean"
+        "AustrianLawLean/GemVBG/Endtermin.lean",
+        "AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean",
+        "AustrianLawLean/StmkGVBG/Ende.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert; Ersterlassung 1962, in der geltenden Fassung unverändert"
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40027510",
+      "hash": "sha256:dfe073115907e1a830eb5baaf3cb3dd499808c6efcd764fdf6c60ea3b71868ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40027513",
+      "hash": "sha256:87e6cdfee8effad23a4f680d333add1c61aa24e18b5a3b96025ed19b0a90db9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "LST40027514",
+      "hash": "sha256:6cd051a990852a8ce1e5c8ca164060b01ea937251fc4f55428702dbedf00cd70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26b",
+      "dokumentnummer": "LST40027515",
+      "hash": "sha256:62e9ec2f1369d3edcbf7c197dda2367022304e10b5f0c15258972d512fbf142d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26h",
+      "dokumentnummer": "LST40027521",
+      "hash": "sha256:7246c3de95e53451dcc16a723259587e570a8dbc2888b6b55d60cb3dee3328a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40027523",
+      "hash": "sha256:c8e578dcad4d581021e71598f1ce495f084f0b39684ab8824f2cb707df6a89e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Ende.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LST40027541",
+      "hash": "sha256:e49e7c55c8ccd6ccb02ad51157552c608aacc11e9cf1642d3e3455ccd699fc6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Ende.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40027540",
+      "hash": "sha256:f3a2e6d499fc4c507d24364f15ef48ce2ff9564d54e8962b9cbdddcd7d75ede7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Ende.lean"
+      ]
     }
   ]
 }

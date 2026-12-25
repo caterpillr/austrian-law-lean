@@ -73,7 +73,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/WrProstG/Querschnitt.lean"
+        "AustrianLawLean/WrProstG/Querschnitt.lean",
+        "AustrianLawLean/WrProstG/Verfahren.lean"
       ]
     },
     {
@@ -87,7 +88,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/WrProstG/Querschnitt.lean"
+        "AustrianLawLean/WrProstG/Querschnitt.lean",
+        "AustrianLawLean/WrProstG/Verfahren.lean"
       ]
     },
     {
@@ -101,7 +103,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/WrProstG/Querschnitt.lean"
+        "AustrianLawLean/WrProstG/Querschnitt.lean",
+        "AustrianLawLean/WrProstG/Verfahren.lean"
       ]
     }
   ],
@@ -111,7 +114,8 @@
       "norm": "WPG 2011 §14",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/WrProstG/Querschnitt.lean"
+        "AustrianLawLean/WrProstG/Querschnitt.lean",
+        "AustrianLawLean/WrProstG/Verfahren.lean"
       ],
       "notiz": "Ra 2024/03/0002, 25.6.2025, ECLI:AT:VWGH:2025:RA2024030002.L08 (Auslegung, nicht Wortlaut)"
     }
