@@ -133,7 +133,9 @@ theorem zeitpunkt_faelle :
 /-- § 12 Abs 1: Stimmen die Zahlen der Besetzung (je zwei Schiedsrichter beider Streitteile und ein Obmann)? Bestellung und
     Wahl prüft die Funktion nicht.
 
-    @key 10008068/p12/abs1 -/
+    @key 10008068/p12/abs1
+
+    @nicht-modelliert 10008068/p12/abs4: Bindung des Gerichts an den Schiedsspruch, Verfahrensrecht ohne eigene Prüfung. -/
 def besetzungRichtig (redakteur unternehmung obmaenner : Nat) : Bool :=
   redakteur == 2 && unternehmung == 2 && obmaenner == 1
 
