@@ -124,7 +124,7 @@ def Blatt.text : Blatt → String
   | .haus => "Aufheben, solange es\nIhnen gehört, nach dem\nVerkauf noch " ++ toString (jahre .veranlagung) ++ " Jahre."
   | .pension => "Aufheben, bis Ihre\nPension zuerkannt ist."
   | .kauf => "Mindestens " ++ toString (jahre .ware) ++ " Jahre und\n" ++ toString (monateDazu .ware) ++ " Monate aufheben."
-  | .rest => "Im Zweifel " ++ toString (jahre .veranlagung) ++ " Jahre\naufheben."
+  | .rest => "Im Zweifel " ++ toString (jahre .veranlagung) ++ " Jahre\naufheben, bei Verträgen\nab deren Ende."
   | .behalten => "Aufheben, bis Sie\nes wissen."
 
 /-- **Die Texte der Blätter** mit den Zahlen der Übersicht. -/
@@ -132,7 +132,7 @@ theorem blatt_texte :
     [Blatt.urteil, .grundstueck, .betrieb, .haus, .kauf, .rest].map Blatt.text =
       ["30 Jahre aufheben.", "22 Jahre aufheben.", "7 Jahre ab Jahresende.\nBewerbungen: siehe Tabelle.",
        "Aufheben, solange es\nIhnen gehört, nach dem\nVerkauf noch 7 Jahre.", "Mindestens 2 Jahre und\n3 Monate aufheben.",
-       "Im Zweifel 7 Jahre\naufheben."] := by
+       "Im Zweifel 7 Jahre\naufheben, bei Verträgen\nab deren Ende."] := by
   decide +kernel
 
 /-- **Befund:** Läuft ein Streit, gilt: nichts wegwerfen. -/
