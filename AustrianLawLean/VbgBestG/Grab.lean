@@ -47,6 +47,8 @@ davor nichts (`none`).
 
 ## Rechnung (Lesarten)
 
+* „Mindestens sechs Monate vor“: `BgldLBG.Grab.mindestensMonateVor`, mit offenem Bereich, wenn das zurückgerechnete Ende auf
+  einen Werktag rücken könnte.
 * § 35 Abs 2 Satz 1 nennt „wenn die letzte Bestattung mindestens 20 Jahre zurückliegt, für die Aufrechterhaltung der Anlage
   kein Bedarf mehr besteht oder die Anlage den Anforderungen nach § 29 Abs. 2 nicht mehr entspricht“: Ein Grund genügt.
 * § 38 Abs 5: Die Dauer wird bis zum Ablauf der Mindestruhezeit verlängert, nie verkürzt.
