@@ -1925,6 +1925,7 @@ import AustrianLawLean.Fragen.Nachbarn
 import AustrianLawLean.Fragen.Nachtschwerarbeit
 import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.Fragen.Nationalrat
+import AustrianLawLean.Fragen.NationalratAblauf
 import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NotarAmt
@@ -3250,7 +3251,11 @@ import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
 import AustrianLawLean.NRWO.Mandatsverteilung
+import AustrianLawLean.NRWO.Nachruecken
+import AustrianLawLean.NRWO.Vorzugsstimmen
+import AustrianLawLean.NRWO.Wahlkarte
 import AustrianLawLean.NRWO.Wahlrecht
+import AustrianLawLean.NRWO.Wahlvorschlag
 import AustrianLawLean.NSchG.Begriffe
 import AustrianLawLean.NSchG.Monat
 import AustrianLawLean.NSchG.Sonderruhegeld
