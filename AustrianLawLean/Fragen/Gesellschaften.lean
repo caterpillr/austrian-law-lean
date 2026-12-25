@@ -438,7 +438,10 @@ theorem frage_klage_gegen_vorstand_ag134 :
 
 open UGB.UebergangSchillingKapital ZPO.UebergangRegel AktG.Inhaberaktien in
 /-- **Frage:** Die Aktien Ihrer Firma lauten noch auf Schilling. Darf das so bleiben, und gilt Ihr altes Papier noch?
-    **Antwort:** Die Aktien dürfen auf Schilling bleiben, wenn die Aktiengesellschaft vor 1999 eingetragen oder angemeldet war. Auch manche, die von 1999 bis 2001 eingetragen wurde, darf das. Ein altes Inhaberpapier kann trotzdem seit Oktober 2014 ungültig sein, wenn das Gesetz solche Papiere dort nicht mehr zulässt. Ihren Anteil verlieren Sie dadurch nicht: Er läuft als Aktie auf Ihren Namen weiter. Will die Firma ihr Kapital erhöhen oder senken, muss spätestens dann ihre Satzung, also ihr Regelwerk, an das neue Recht angepasst sein (Art. 10 §§ 3 und 4, § 262 Abs 28 und 33 AktG). -/
+    **Antwort:** Ja, die Aktien dürfen auf Schilling bleiben, wenn die Aktiengesellschaft vor 1999 eingetragen oder angemeldet war, manchmal auch
+    später. Ein altes Inhaberpapier kann trotzdem seit Oktober 2014 ungültig sein. Ihren Anteil verlieren Sie dadurch nicht: Er läuft als Aktie auf
+    Ihren Namen weiter. Will die Firma ihr Kapital erhöhen oder senken, muss spätestens dann ihre Satzung, also ihr Regelwerk, an das neue Recht
+    angepasst sein (Art. 10 §§ 3 und 4, § 262 Abs 28 und 33 AktG). -/
 theorem frage_aktien_in_schilling_ag_a10 :
     fall (.ag true) (kt 1998 12 31) none = some .p3 ∧ schilling .p3 = .besteht ∧
     fall (.ag true) (kt 1999 1 1) (some (kt 2001 12 31)) = some .p4 ∧ schilling .p4 = .besteht ∧
