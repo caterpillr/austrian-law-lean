@@ -21,15 +21,16 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Ich bin in Tirol dreimal wegen Übertretungen des Jugendschutzes bestraft worden. Gelte ich noch als verlässlich und darf
 ich ein Fest anmelden?
-    **Antwort:** Nein, nach dem Modell ist bei drei Bestrafungen aus derselben Ziffer die Verlässlichkeit jedenfalls nicht gegeben (§ 5
-    Abs 2 lit b). Gezählt werden die eingegebenen Bestrafungen; ob sie getilgt sind, rechnet das Modell nicht. -/
+    **Antwort:** Nein. Wer wenigstens dreimal wegen solcher Übertretungen bestraft worden ist, gilt jedenfalls als nicht verlässlich
+    (§ 5 Abs 2 lit b Tiroler Veranstaltungsgesetz 2003). Vorausgesetzt ist, dass alle drei Strafen noch zählen; ob eine schon getilgt
+    ist, ist hier nicht geprüft. Für Straßenmusik gilt diese Voraussetzung nicht. -/
 theorem frage_tirol_dreimal_bestraft :
     TirVAG.Veranstalter.darfAnmelden TirVAG.Veranstalter.beispielTag
       { TirVAG.Veranstalter.musterPerson with strafenVorschriften := 3 } false false = some .nein := by
   decide +kernel
 
 /-- **Frage:** Ich bin 17 und will in Tirol Straßenmusik machen. Darf ich die Veranstaltung selbst anmelden?
-    **Antwort:** Ja, sofern du entscheidungsfähig bist: Volljährigkeit und Verlässlichkeit gelten für Straßenmusik nicht (§ 5 Abs 3).
+    **Antwort:** Ja, sofern Sie entscheidungsfähig sind: Volljährigkeit und Verlässlichkeit gelten für Straßenmusik nicht (§ 5 Abs 3).
     Anmeldefrist und übrige Vorschriften bleiben. -/
 theorem frage_tirol_strassenmusik_minderjaehrig :
     TirVAG.Veranstalter.darfAnmelden TirVAG.Veranstalter.beispielTag
@@ -101,7 +102,7 @@ theorem frage_vorarlberg_untersagung :
 
 /-- **Frage:** Ich habe in Vorarlberg die Auflagen meiner Bewilligung mehrmals missachtet. Ist die Bewilligung zu widerrufen?
     **Antwort:** Ja: bei wiederholter Missachtung (§ 7 Satz 2). -/
-theorem frage_vorarlberg_widerruf :
+theorem frage_vorarlberg_veranstaltung_widerruf :
     VbgVAG.Pflichten.widerrufPflicht VbgVAG.Pflichten.beispielTag .nein .nein .ja .nein = some .ja := by
   decide +kernel
 

@@ -69,7 +69,7 @@ Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Vorarlberge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 7, 10, 14 Vorarlberger Veranstaltungsgesetz | `massnahme_beispiele`, `widerruf_jeder_grund`, `untersagung_nur_befugnis`
+-- Modultabelle: §§ 2, 3, 7, 10, 14 Vorarlberger Veranstaltungsgesetz | `vbg_massnahme_beispiele`, `widerruf_jeder_grund`, `untersagung_nur_befugnis`
 
 namespace AustrianLawLean.VbgVAG.Pflichten
 
@@ -225,7 +225,7 @@ example : massnahme beispielTag { musterLage with auskunftVerletzt := true } ≠
   untersagung_nur_befugnis _ _ rfl
 
 /-- § 3 an Beispielen: jeder Ausgang. -/
-theorem massnahme_beispiele :
+theorem vbg_massnahme_beispiele :
     massnahme beispielTag musterLage = some .keine ∧
     massnahme beispielTag { musterLage with befuerchtet := .ja } = some .mussAnordnen ∧
     massnahme beispielTag { musterLage with befuerchtet := .ja, anordnungenGenuegen := .nein } = some .mussUntersagen ∧
@@ -238,7 +238,7 @@ theorem massnahme_beispiele :
   decide +kernel
 
 /-- § 2 Abs 4: Die Vertretung muss volljährig, entscheidungsfähig und befugt sein. -/
-theorem anwesenheit_beispiele :
+theorem vbg_anwesenheit_beispiele :
     anwesenheitErfuellt beispielTag true none .nein = some .ja ∧
     anwesenheitErfuellt beispielTag false none .ja = some .nein ∧
     anwesenheitErfuellt beispielTag false (some ⟨true, .ja⟩) .ja = some .ja ∧

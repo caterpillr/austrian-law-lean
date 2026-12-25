@@ -200,7 +200,7 @@ example : verlaesslich { musterPerson with strafenVorschriften := 3 } false = .n
 
 /-- § 5 Abs 2 an Grenzfällen: zwei Strafen schaden nicht, drei aus beiden Ziffern zusammen sind offen, Tierschutz zählt nur mit
 Tieren, der Gewerbeausschluss genügt allein, unter zwei Strafen entscheidet die Behörde. -/
-theorem verlaesslich_grenzen :
+theorem tirol_verlaesslich_grenzen :
     verlaesslich { musterPerson with strafenVorschriften := 2 } false = .ja ∧
     verlaesslich { musterPerson with strafenPolizeigesetz := 3 } false = .nein ∧
     verlaesslich { musterPerson with strafenPolizeigesetz := 2, strafenVorschriften := 1 } false = .offen ∧
@@ -260,7 +260,7 @@ theorem konzept_bestandteile :
   decide +kernel
 
 /-- § 16 Abs 1: Entweder der Veranstalter selbst oder eine taugliche Aufsichtsperson. -/
-theorem aufsicht_beispiele :
+theorem tirol_aufsicht_beispiele :
     aufsichtErfuellt beispielTag true false false .nein .nein .nein .nein = some .ja ∧
     aufsichtErfuellt beispielTag false true true .ja .ja .ja .ja = some .ja ∧
     aufsichtErfuellt beispielTag false false true .ja .ja .ja .ja = some .nein ∧

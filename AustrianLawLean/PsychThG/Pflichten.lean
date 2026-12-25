@@ -44,15 +44,24 @@ Psychotherapiegesetz BGBl. Nr. 361/1990 ist für diese Pflichten nicht gelesen.
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 beim OGH (Justiz) und beim VwGH (‚PsychotherapieG 2024 §41‘, ‚§44‘, ‚§45‘, ‚§54‘), siehe den
-Prüfbericht; keine Entscheidung ist eingearbeitet.
+Prüfbericht: kein Treffer; ebenso beim LVwG zu § 54 und beim VfGH zu § 45. Zur Entziehung nach dem Psychotherapiegesetz BGBl. Nr. 361/1990
+(§ 19 mit § 11 Z 4) gibt es Rechtssätze des VwGH. Ihre Übertragung auf § 54 PThG 2024 ist eine **Analogie**; im Modell sind Eignung und
+Vertrauenswürdigkeit eine Wertung, die der Aufrufer trifft:
+
+* **VwGH 2011/11/0056, 17. 6. 2013** (ECLI:AT:VWGH:2013:2011110056.X01), gesundheitliche Eignung: »dass die Fähigkeit besteht, den Beruf entsprechend den Anforderungen fachgerecht auszuüben«.
+* **VwGH 2013/11/0210, 10. 6. 2015** (ECLI:AT:VWGH:2015:2013110210.X01): Eine sexuelle Beziehung während aufrechter Therapie als schwere
+  Berufspflichtverletzung, die Vertrauensunwürdigkeit begründet, wurde nicht in Zweifel gezogen.
 
 ## Befunde
 
 * **Die Ausnahme wegen des Vertrauensverhältnisses hat im PThG keinen Gefahrenvorbehalt.** § 6a Abs 3 Z 2 HebG (`NOR40217996`) und § 37 Abs 2 Z 2
   MTD-Gesetz 2024 (`NOR40264042`) sagen „sofern nicht eine unmittelbare Gefahr für diese oder eine andere Person besteht“; § 45 Abs 6 Z 2 PThG 2024 sagt
   das nicht. Bei unmittelbarer Gefahr und beeinträchtigtem Vertrauensverhältnis, wenn keine andere Ausnahme greift, besteht nach dem Wortlaut nach HebG und MTD-Gesetz
-  eine Pflicht, nach dem PThG nicht (Beispiel `vertrauen_und_gefahr_drei_gesetze`). Ob Auslegung oder andere Vorschriften (etwa § 286 StGB)
-  zu einem anderen Ergebnis führen, sagt das Modell nicht.
+  eine Pflicht, nach dem PThG nicht (Beispiel `vertrauen_und_gefahr_drei_gesetze`). Die Erläuterungen (ErläutRV 2503 BlgNR 27. GP, Zu § 45,
+  S. 74) verlangen für die unmittelbare Gefahr eine Abwägung: Ist dann eine Information an Dritte erforderlich, etwa eine Anzeige,
+  ‚haben sich Berufsangehörige nach bestem Wissen und Gewissen nach Durchführung einer Rechtsgüterabwägung für die Weitergabe auch von
+  Geheimnissen als adäquate Lösung zu entscheiden‘; sie weisen auch auf § 286 StGB und die Garantenstellung (§ 2 StGB) hin. Das Modell
+  folgt dem Wortlaut: `nein` heißt nur, dass § 45 Abs 5 keine Anzeigepflicht gibt, nicht, dass nichts zu tun ist.
 * **Der Wille zählt im PThG auch bei Minderjährigen.** § 45 Abs 6 Z 1 nennt „des entscheidungsfähigen Patienten“, HebG und MTD-Gesetz
   verlangen zusätzlich die Volljährigkeit (`wille_minderjaehrig_drei_gesetze`).
 
@@ -305,7 +314,8 @@ example : unterbrechungNach47Meldepflichtig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = 
 /-! ## § 53 Abs 2: Verzicht -/
 
 /-- § 53 Abs 2: Jeder Verzicht ist schriftlich zu melden und wird erst mit dem Eintreffen der Meldung wirksam. `eingetroffen` ist der
-Tag des Eintreffens (`none`: keine Meldung). `none` als Ergebnis: Tag vor dem 1. Jänner 2025.
+Tag des Eintreffens (`none`: keine Meldung). Rücknahme und Ablauf eines befristeten Verzichts (Abs 3) prüft die Funktion nicht.
+`none` als Ergebnis: Tag vor dem 1. Jänner 2025.
 @key 20012578/p53/abs2 -/
 def verzichtWirksam (eingetroffen : Option Datum) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none

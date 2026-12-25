@@ -259,7 +259,7 @@ theorem staendige_zwei_jahre :
   decide +kernel
 
 /-- Die übrigen Erlöschensgründe an Beispielen; eine Auflösung mit laufender Liquidation lässt die Berechtigung noch bestehen. -/
-theorem erloeschen_beispiele :
+theorem tirol_erloeschen_beispiele :
     erloschen beispielBeginn (.einzelOderWiederkehrend { jahr := 2027, monat := 6, tag := 14 }) = some .ja ∧
     erloschen beispielBeginn (.einzelOderWiederkehrend beispielBeginn) = some .offen ∧
     erloschen beispielBeginn (.einzelOderWiederkehrend { jahr := 2027, monat := 6, tag := 16 }) = some .nein ∧

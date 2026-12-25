@@ -100,3 +100,8 @@ Personen, seit LGBl. Nr. 39/2025 ist es Abs 4, und Abs 3 betrifft die Straßenmu
 | 7 | Gegenlesart genannt (ohne eigenes Unterschiedsbeispiel: die Zuordnung eines Alters zu einer Stufe steht nicht im Modell). |
 | 8 | Modultabellen auf Sätze bzw. Beispielsätze umgestellt, die keine bloße Entfaltung sind. |
 | 9 | Kein Issue angelegt; der Befund steht im Modulkopf und in den Befunden. |
+
+## Nachtrag: Endkontrolle
+
+* Neun Satznamen, die es im Projekt schon gab, umbenannt (`tirol_…`, `vbg_…`, `frage_vorarlberg_veranstaltung_widerruf`).
+* Zwei Antworten in Alltagssprache und Sie-Form gefasst; bei den drei Bestrafungen ist die Annahme genannt, dass alle noch zählen.

@@ -59,7 +59,7 @@ Normen gefiltert): zu §§ 11 bis 15 des Gesetzes von 2003 kein Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11 bis 15 Tiroler Veranstaltungsgesetz 2003 | `betrieb_beispiele`, `zwei_jahre_grenzen`, `nachkontrolle_grenzen`
+-- Modultabelle: §§ 11 bis 15 Tiroler Veranstaltungsgesetz 2003 | `betrieb_beispiele`, `tirol_zwei_jahre_grenzen`, `nachkontrolle_grenzen`
 
 namespace AustrianLawLean.TirVAG.Betriebsanlage
 
@@ -131,7 +131,7 @@ example : wesentlich beispielTag true .ja = some .nein := gleichartiger_austausc
 
 /-- § 12 Abs 1: Überprüft am 15. Juni 2025 (Sonntag), ist die nächste bis zum 15. Juni 2027 rechtzeitig, am 16. nicht mehr; mit auf
 ein Jahr verkürztem Zeitraum schon nach dem 15. Juni 2026 nicht mehr. Ein Bescheid kann den Zeitraum nicht verlängern. -/
-theorem zwei_jahre_grenzen :
+theorem tirol_zwei_jahre_grenzen :
     naechsteRechtzeitig (some { jahr := 2025, monat := 6, tag := 15 }) none beispielTag = some .ja ∧
     naechsteRechtzeitig (some { jahr := 2025, monat := 6, tag := 15 }) none { jahr := 2027, monat := 6, tag := 16 } = some .nein ∧
     naechsteRechtzeitig (some { jahr := 2025, monat := 6, tag := 15 }) (some 12) { jahr := 2026, monat := 6, tag := 15 } = some .ja ∧

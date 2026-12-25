@@ -42,7 +42,12 @@ Fassung ohne Abs 2 und 3 seit 27. September 2013 (Z 4, RIS ‚ab 2013-09-27‘),
 ## Rechtsprechung
 
 Abgefragt am 25. Dezember 2026 beim OGH (Justiz) und beim VwGH zu den §§ 6a, 9, 22, 22a und 37 HebG (‚HebG 1994 §…‘), siehe den
-Prüfbericht; keine Entscheidung, die das Modell über den Wortlaut hinaus trägt, ist eingearbeitet.
+Prüfbericht, dazu beim LVwG zu den §§ 22 und 22a und beim VwGH zu § 10. Zur Vertrauenswürdigkeit (§ 10 Z 2), von der die Entziehung nach
+§ 22 abhängt und die im Modell eine Wertung ist:
+
+* **VwGH Ro 2016/11/0020, 16. 11. 2017** (ECLI:AT:VWGH:2017:RO2016110020.J03): »nicht nur strafgerichtliche Verurteilungen, sondern auch Berufspflichtverletzungen Vertrauensunwürdigkeit begründen können«.
+* **LVwG Kärnten KLVwG-1025/11/2024, 15. 10. 2024** (ECLI:AT:LVWGKA:2024:KLVwG.1025.11.2024): Die neuerliche Eintragung nach § 22 Abs 3 wurde
+  versagt, weil auf eine schwere, lange zurückliegende Verfehlung weitere Übertretungen folgten; § 22 Abs 3 ist nicht modelliert.
 
 ## Befunde
 

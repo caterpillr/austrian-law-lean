@@ -66,3 +66,9 @@ Kurzformen: ‚H‘ `HebG/Pflichten.lean`, ‚M‘ `MTDG/Pflichten.lean`, ‚P�
 | 12 | `strafverfahrenGrob` ist eine `Wertung`. |
 | 13 | Eigene Wörter in ‚…‘ gesetzt. |
 | 14 | Bleibt unter ‚Nicht modelliert‘; ein Issue ist nicht angelegt. |
+
+## Nachtrag: Endkontrolle
+
+* Erläuterungen zum PThG 2024 gelesen (ErläutRV 2503 BlgNR 27. GP, Zu §§ 41, 45, 53, 59). Zu § 45 Abs 6 Z 2 verlangen sie bei unmittelbarer Gefahr eine Rechtsgüterabwägung. Der Wortlaut bleibt Grundlage des Modells; Befund und `frage_anzeige_psychotherapie` nennen die Abwägung jetzt.
+* Rechtsprechung ergänzt: VwGH Ro 2016/11/0020 und LVwG Kärnten KLVwG-1025/11/2024 (HebG), VwGH 2011/11/0056 und 2013/11/0210 (Vorgängergesetz des PThG, als Analogie). Kein Ergebnis des Modells ändert sich.
+* `verzichtWirksam`: Der Doc-Kommentar sagt, dass Rücknahme und Ablauf nicht geprüft sind.

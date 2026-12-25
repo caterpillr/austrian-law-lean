@@ -61,7 +61,7 @@ ECLI:AT:VWGH:2007:2004050268.X01, betrifft die Beschlagnahme von Glücksspielaut
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 21, 26a Tiroler Veranstaltungsgesetz 2003 | `ab_14_begleitung_egal`, `ueber_14_keine_begleitung`, `begleitung_drei_jahre`
+-- Modultabelle: §§ 19, 21, 26a Tiroler Veranstaltungsgesetz 2003 | `ab_14_begleitung_egal`, `ueber_14_keine_begleitung`, `tirol_begleitung_drei_jahre`
 
 namespace AustrianLawLean.TirVAG.Filmalter
 
@@ -147,7 +147,7 @@ example : besuchErlaubt (some 12) none { jahr := 2013, monat := 6, tag := 15 } b
 
 /-- § 21 Abs 2: Film ab 12. Begleitet ab dem 9. Geburtstag, einen Tag davor nicht; ohne Begleitung erst ab dem 12. Geburtstag. Ob das
 Kind ein Kind ist, entscheidet der Aufrufer. -/
-theorem begleitung_drei_jahre :
+theorem tirol_begleitung_drei_jahre :
     besuchErlaubt (some 12) none { jahr := 2018, monat := 6, tag := 15 } beispielTag .ja true = some .ja ∧
     besuchErlaubt (some 12) none { jahr := 2018, monat := 6, tag := 16 } beispielTag .ja true = some .nein ∧
     besuchErlaubt (some 12) none { jahr := 2015, monat := 6, tag := 16 } beispielTag .ja false = some .nein ∧
@@ -175,7 +175,7 @@ theorem warenausspielung_grenze :
   decide +kernel
 
 /-- § 26a Abs 2: Kundgemacht am 15. Mai 2027, endet der Monat am 15. Juni (Dienstag). -/
-theorem meldefrist_grenzen :
+theorem tirol_meldefrist_grenzen :
     meldungRechtzeitig { jahr := 2027, monat := 5, tag := 15 } beispielTag = some .ja ∧
     meldungRechtzeitig { jahr := 2027, monat := 5, tag := 15 } { jahr := 2027, monat := 6, tag := 16 } = some .nein ∧
     meldungRechtzeitig { jahr := 2027, monat := 5, tag := 15 } { jahr := 1999, monat := 6, tag := 1 } = none ∧

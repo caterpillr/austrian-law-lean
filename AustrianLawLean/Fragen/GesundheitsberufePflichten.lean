@@ -49,8 +49,10 @@ theorem frage_aufbewahrung_mtd : MTDG.Pflichten.aufbewahren true ⟨2025, 3, 1�
 /-- **Frage:** Ich bin Psychotherapeut in eigener Praxis. Eine erwachsene Patientin erzählt, dass sie körperlich schwer verletzt wurde,
     will aber keine Anzeige. Die Behandlung braucht ihr Vertrauen, eine Anzeige würde sie beeinträchtigen, und es besteht unmittelbare
     Gefahr. Muss ich nach dem Psychotherapiegesetz anzeigen?
-    **Antwort:** Nein, nach dem Wortlaut von § 45 Abs 6 Z 2 PThG 2024 nicht: Anders als bei Hebammen und MTD-Berufen steht dort keine
-    Ausnahme für unmittelbare Gefahr. Andere Pflichten, etwa zur Verhinderung bevorstehender Straftaten, sind damit nicht geprüft. -/
+    **Antwort:** Nein, eine Anzeigepflicht besteht nach dem Wortlaut von § 45 Abs 6 Z 2 PThG 2024 nicht: Anders als bei Hebammen und
+    MTD-Berufen steht dort keine Ausnahme für unmittelbare Gefahr. Frei von Verantwortung sind Sie damit nicht: Nach den Erläuterungen
+    zum Gesetz müssen Sie bei unmittelbarer Gefahr abwägen, ob eine Anzeige oder eine andere Information Dritter nötig ist. Andere
+    Pflichten, etwa zur Verhinderung bevorstehender Straftaten (§ 286 StGB), sind hier nicht geprüft. -/
 theorem frage_anzeige_psychotherapie :
     PsychThG.Pflichten.anzeigepflichtAm ⟨2026, 12, 25⟩
       { begruendet := .ja, fall := .todOderSchwereVerletzung, zugleichZ1 := false, volljaehrig := true, entscheidungsfaehig := true,
