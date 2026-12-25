@@ -19,7 +19,7 @@ Zum Vergleich mit früher dienen § 75 (`NOR40065860`) und § 79 (`NOR40065864`)
 Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 75 bis 85 (Justiz, VwGH, VfGH). Zu §§ 75 bis 82 und 83a bis 85 ist keine Entscheidung zur geltenden Rechtslage bekannt.
 
 * **VwGH Ro 2018/04/0001** (18. März 2022): Zuständig im Sinn der Verordnung 1/2003 sind das Kartellgericht »für die Erlassung von Entscheidungen« und »die Bundeswettbewerbsbehörde und der Bundeskartellanwalt für die Antragstellung beim Kartellgericht«.
-* **OGH 16 Ok 2/22p** (Rz 57): Bekommt ein Kronzeuge keine Geldbuße, darf das Kartellgericht trotzdem feststellen, dass er gegen EU-Kartellrecht verstoßen hat. Der OGH stützt sich auf EuGH C-681/11 (Schenker); das Urteil des EuGH ist hier nicht selbst gelesen.
+* **OGH 16 Ok 2/22p** (Rz 57): Bekommt ein Kronzeuge keine Geldbuße, darf das Kartellgericht trotzdem feststellen, dass er gegen EU-Kartellrecht verstoßen hat. Der OGH stützt sich auf EuGH C-681/11 (Schenker), Rn 50: Die Behörde darf sich »in Ausnahmefällen« auf die Feststellung beschränken, wenn das Unternehmen »an einem nationalen Kronzeugenprogramm teilgenommen hat«.
 
 **Materialien** (Auslegungshilfe): ErläutRV 926 BlgNR XXII. GP zu §§ 58 bis 85; ErläutRV 1522 BlgNR XXV. GP zu §§ 75 und 79; ErläutRV 951 BlgNR XXVII. GP zu § 83a.
 
@@ -242,7 +242,7 @@ def Antwort.istVerzicht (a : Antwort) (k : Fristkalender) (zustellung : Kalender
 
 /-- Das Ersuchen kommt am Montag, 7. September 2026. Am 21. September kann der Bundeskartellanwalt noch Nein sagen. Ab 22. September gilt sein Schweigen als Verzicht, eine spätere Antwort ändert daran nichts. -/
 theorem kartg_verzicht_schweigen :
-    (Antwort.schweigtBis (kt 2026 9 21)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .nein ∧ (Antwort.schweigtBis (kt 2026 9 22)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .ja ∧ (Antwort.verzichtetNicht (kt 2026 9 21)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .nein ∧ (Antwort.verzichtetNicht (kt 2026 9 22)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .ja ∧
+    (Antwort.schweigtBis (kt 2026 9 21)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .nein ∧ (Antwort.schweigtBis (kt 2026 9 22)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .ja ∧ (Antwort.schweigtBis (kt 2026 9 22)).istVerzicht (argKalender .nein) (kt 2026 9 8) = .nein ∧ (Antwort.verzichtetNicht (kt 2026 9 21)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .nein ∧ (Antwort.verzichtetNicht (kt 2026 9 22)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .ja ∧
     Antwort.verzichtet.istVerzicht (argKalender .nein) (kt 2026 9 7) = .ja := by
   decide +kernel
 

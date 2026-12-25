@@ -15,9 +15,15 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/BSchEG/Anspruch.lean",
-        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+        "AustrianLawLean/Faelle/Schlechtwetter.lean",
+        "AustrianLawLean/BSchEG/Geltung.lean",
+        "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
       ],
-      "notiz": "Abs 1, 4, 5, 6 Satz 1"
+      "notiz": "Abs 1, 3 bis 7",
+      "historisch": [
+        "NOR40232212",
+        "NOR40263565"
+      ]
     },
     {
       "kurz": "BSchEG",
@@ -73,7 +79,9 @@
       "dateien": [
         "AustrianLawLean/BSchEG/Anspruch.lean",
         "AustrianLawLean/Fragen/Schlechtwetter.lean",
-        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+        "AustrianLawLean/Faelle/Schlechtwetter.lean",
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean",
+        "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
       ],
       "notiz": "Abs 2 und 4"
     },
@@ -119,7 +127,9 @@
       "dateien": [
         "AustrianLawLean/BSchEG/Hoehe.lean",
         "AustrianLawLean/Fragen/Schlechtwetter.lean",
-        "AustrianLawLean/Faelle/Schlechtwetter.lean"
+        "AustrianLawLean/Faelle/Schlechtwetter.lean",
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean",
+        "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
       ],
       "notiz": "Abs 1"
     },
@@ -133,9 +143,87 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/BSchEG/Hoehe.lean"
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean"
       ],
-      "notiz": "Abs 2 und 6"
+      "notiz": "Abs 2 und 6",
+      "historisch": [
+        "NOR40232213",
+        "NOR40263571"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40028071",
+      "hash": "sha256:615e94dec7261cabf7314d17a83c9b063f4710c4aff7e33402944cc689578d06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean",
+        "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40028075",
+      "hash": "sha256:b8da573daa8b80f2bd58fd02bed8621691964635aca987108da5d4c4f7140ee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean",
+        "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40232218",
+      "hash": "sha256:37d09bfc3d8935c3dc23b8ae4d16dc8808d2765ece5c5db8b5d9200a037e6331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Entsendung.lean",
+        "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40232219",
+      "hash": "sha256:40a3657499bbff587338430c8734d54cbf6d1570e55587e4fedf9fa182e8bbd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Entsendung.lean",
+        "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BSchEG",
+      "gesetzesnummer": "10008167",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40279687",
+      "hash": "sha256:39659ff919999ae0089d0209dad40b10684405c045d9f7539a380747d9bc4bad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Geltung.lean",
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean",
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean",
+        "AustrianLawLean/BSchEG/Entsendung.lean",
+        "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -146,6 +234,56 @@
       "dateien": [
         "AustrianLawLean/BSchEG/Anspruch.lean",
         "AustrianLawLean/BSchEG/Hoehe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Geltung.lean",
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean"
       ]
     }
   ]

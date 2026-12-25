@@ -21,7 +21,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37j bis 37m (Just
 * **OGH RS0135243** (8 Ob 66/24z): Ein Geschädigter »muss daher die Schadenersatzklage einbringen, bevor er Anträge auf Offenlegung nach § 37j KartG stellen kann«. Eine eigene Klage auf Rechnungslegung trägt § 37j nicht.
 * **OGH 8 Ob 66/24z:** Der OGH lässt offen, »ob § 37j Abs 1 KartG die diesbezüglichen Anforderungen auch für die Behauptung des Wettbewerbsverstoßes an sich reduziert«.
 * **OGH 16 Ok 1/22s:** §§ 37j und 37k gelten für jeden Prozess, der nach dem 26. Dezember 2016 begonnen wurde, auch wenn der Schaden älter ist.
-* **OGH 16 Ok 1/23t:** Die Klägerin war in der veröffentlichten Bußgeldentscheidung als Geschädigte genannt. Dass dort nicht stand, durch welche Absprache, hinderte sie nicht an einer Klage nach § 37j Abs 1.
+* **OGH 16 Ok 1/23t:** Eine Gesellschaft, die noch nicht geklagt hatte, wollte den Akt des Kartellgerichts sehen. Sie war in der veröffentlichten Bußgeldentscheidung als Geschädigte genannt. Dass dort nicht stand, durch welche Absprache, zeigt nach dem OGH nicht, warum sie nicht nach § 37j Abs 1 klagen könnte.
 * **OLG Linz 4 R 139/24z:** Das Gericht hielt den Schutz nach § 37j Abs 6 auch für möglich, wenn eine Partei vertrauliche Daten von sich aus vorlegt. Den Geschädigten kann ein Sachverständiger dann statt der Daten eine Zusammenfassung geben. Der OGH (3 Ob 76/26m) durfte das nicht mehr prüfen.
 
 **Materialien** (Auslegungshilfe): ErläutRV 1522 BlgNR XXV. GP zu §§ 37j bis 37m; zu § 37a Abs 3: ErläutRV 951 BlgNR XXVII. GP.
@@ -39,8 +39,8 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37j bis 37m (Just
 * **§ 37j Abs 2:** Das Gericht „kann“ die Offenlegung auftragen; `besteht` heißt, dass es das darf. Fehlt eine der Bedingungen, darf es das nach § 37j nicht. Die Regeln der ZPO zur Vorlage von Urkunden (§§ 303 ff ZPO) gelten daneben weiter (Erläuterungen).
 * **§ 37j Abs 6:** Die Maßnahmen sind Beispiele („insbesondere“); andere sind möglich, wenn sie wirksam sind. Den Parteien und ihren Vertretern darf die Kenntnis nicht nach Z 3 genommen werden.
 * **§ 37k Abs 2 Satz 2:** Die Wettbewerbsbehörde ist zu hören, wenn Unterlagen aus ihrem Akt verlangt werden. Bei unabhängig vorliegenden Unterlagen gilt das nur, wenn sie von der Behörde selbst kommen sollen (Erläuterungen).
-* **§ 37k Abs 5 und 6 außerhalb eines Ersatzprozesses:** § 37a Abs 3 erstreckt das Verbot seit 10. September 2021 auf alle gerichtlichen Verfahren. Für Fremde ist das ein Verbot. Ob derjenige, der selbst Akteneinsicht hatte, zulässige Unterlagen dort benutzen darf, sagt der Text nicht klar (`offen`). Für die Zeit davor ist das ganze Verbot außerhalb von Ersatzprozessen `offen`; die Erläuterungen nennen die neue Regel eine „Klarstellung“.
-* **Verteidigung im eigenen Kartellverfahren:** Wer dort belangt wird, darf benutzen, was er im Akt sieht; die Erläuterungen halten das für selbstverständlich. Dasselbe gilt seit 10. September 2021 im Streit darüber, wer von mehreren welchen Teil einer gemeinsamen Geldbuße trägt (§ 39 Abs 2 Satz 3).
+* **§ 37k Abs 5 und 6 außerhalb eines Ersatzprozesses:** § 37a Abs 3 erstreckt das Verbot seit 10. September 2021 auf alle gerichtlichen Verfahren. Was jemand nur durch Akteneinsicht hat, darf nach Abs 6 „nur“ er selbst und nur in einem Verfahren über Ersatzansprüche verwenden. In einem anderen Verfahren ist es also auch ihm verboten. Für die Zeit davor ist das ganze Verbot außerhalb von Ersatzprozessen `offen`; die Erläuterungen nennen die neue Regel eine „Klarstellung“.
+* **Verteidigung im eigenen Kartellverfahren:** Wer dort belangt wird, darf benutzen, was er im Akt sieht; die Erläuterungen halten das für selbstverständlich. Dasselbe gilt seit 10. September 2021 im Streit darüber, wer von mehreren welchen Teil einer gemeinsamen Geldbuße trägt, für Kronzeugenerklärungen und Vergleichsausführungen (§ 39 Abs 2 Satz 3). Andere Unterlagen aus dem Akt nennt dieser Satz nicht; ob sie erst recht erlaubt sind, ist `offen`.
 * **§ 37m:** Das Gericht „hat“ die Strafe zu verhängen; die Höhe bis 100.000 Euro bestimmt es.
 
 ## Zeitlicher Bereich
@@ -340,27 +340,27 @@ inductive Verfahren where
     * @key p37k/abs5/satz2, p37k/abs6, p37a/abs3, p39/abs2/satz3 -/
 def benutzungVerboten (u : Unterlage) (behoerdeFertig : Wertung) (nurDurchAkteneinsicht : Bool) (b : Benutzer) (v : Verfahren) (tag : KalenderTag) : Wertung :=
   let gesperrt := nicht (u.frei behoerdeFertig)
-  let fremd := ofBool (nurDurchAkteneinsicht && b = .anderer)
+  let erfasst := oder gesperrt (ofBool nurDurchAkteneinsicht)
   let ab2021 := (kt 2021 9 10).val.le tag.val
   match v, b with
-  | .ersatzprozess, _ => oder gesperrt fremd
+  | .ersatzprozess, .anderer => erfasst
+  | .ersatzprozess, .eingesehenOderNachfolger => gesperrt
   | .eigenesKartellverfahren, .eingesehenOderNachfolger => .nein
-  | .aufteilungGeldbusse, .eingesehenOderNachfolger => if ab2021 then .nein else und (oder gesperrt (ofBool nurDurchAkteneinsicht)) .offen
-  | _, _ =>
-    if ab2021 then oder (oder gesperrt fremd) (und (ofBool nurDurchAkteneinsicht) .offen)
-    else und (oder gesperrt (ofBool nurDurchAkteneinsicht)) .offen
+  | .aufteilungGeldbusse, .eingesehenOderNachfolger =>
+    if ab2021 && (u = .kronzeugenerklaerung || u = .vergleichsausfuehrung) then .nein else und erfasst .offen
+  | _, _ => if ab2021 then erfasst else und erfasst .offen
 
-/-- Eine Kronzeugenerklärung ist in einem Ersatzprozess immer verboten, seit 10. September 2021 auch in anderen Gerichtsverfahren. Wer selbst Akteneinsicht hatte, darf zulässige Unterlagen in seinem Ersatzprozess benutzen, sie aber nicht an andere Kläger weitergeben. -/
+/-- Eine Kronzeugenerklärung ist in einem Ersatzprozess immer verboten, seit 10. September 2021 auch in anderen Gerichtsverfahren. Wer selbst Akteneinsicht hatte, darf zulässige Unterlagen in seinem Ersatzprozess benutzen, aber in keinem anderen Prozess und nicht für andere Kläger. -/
 theorem kartg_beweismittel_verwendung :
     benutzungVerboten .kronzeugenerklaerung .ja false .eingesehenOderNachfolger .ersatzprozess (kt 2018 5 7) = .ja ∧ benutzungVerboten .kronzeugenerklaerung .ja false .anderer .anderes (kt 2021 9 10) = .ja ∧ benutzungVerboten .kronzeugenerklaerung .ja false .anderer .anderes (kt 2021 9 9) = .offen ∧
     benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger .ersatzprozess (kt 2026 3 2) = .nein ∧ benutzungVerboten .vonBehoerdeUebermittelt .nein true .eingesehenOderNachfolger .ersatzprozess (kt 2026 3 2) = .ja ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .anderer .ersatzprozess (kt 2026 3 2) = .ja ∧
-    benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger .anderes (kt 2026 3 2) = .offen ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .anderer .anderes (kt 2026 3 2) = .ja ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .anderer .anderes (kt 2020 3 2) = .offen ∧
+    benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger .anderes (kt 2021 9 10) = .ja ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger .anderes (kt 2021 9 9) = .offen ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .anderer .anderes (kt 2026 3 2) = .ja ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .anderer .anderes (kt 2020 3 2) = .offen ∧
     benutzungVerboten (.unabhaengig false) .nein false .anderer .ersatzprozess (kt 2026 3 2) = .nein ∧ benutzungVerboten (.unabhaengig false) .nein false .anderer .anderes (kt 2020 3 2) = .nein ∧ benutzungVerboten (.unabhaengig false) .nein false .anderer .anderes (kt 2026 3 2) = .nein := by
   decide
 
-/-- Im eigenen Kartellverfahren darf man sich mit allem verteidigen, was im Akt steht. Müssen sich mehrere eine Geldbuße teilen, darf jeder von ihnen seit 10. September 2021 auch dort eine Kronzeugenerklärung aus dem Akt benutzen, ein Fremder nicht. -/
+/-- Im eigenen Kartellverfahren darf man sich mit allem verteidigen, was im Akt steht. Müssen sich mehrere eine Geldbuße teilen, darf jeder von ihnen seit 10. September 2021 auch dort eine Kronzeugenerklärung oder Vergleichsausführung aus dem Akt benutzen, ein Fremder nicht. Ob er auch andere Unterlagen aus dem Akt benutzen darf, ist offen. -/
 theorem kartg_beweismittel_eigenes_verfahren :
-    benutzungVerboten .kronzeugenerklaerung .nein true .eingesehenOderNachfolger .eigenesKartellverfahren (kt 2026 3 2) = .nein ∧ benutzungVerboten .kronzeugenerklaerung .ja true .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 10) = .nein ∧
+    benutzungVerboten .kronzeugenerklaerung .nein true .eingesehenOderNachfolger .eigenesKartellverfahren (kt 2026 3 2) = .nein ∧ benutzungVerboten .kronzeugenerklaerung .ja true .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 10) = .nein ∧ benutzungVerboten .vergleichsausfuehrung .ja true .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 10) = .nein ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2026 3 2) = .offen ∧ benutzungVerboten (.unabhaengig false) .ja false .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2026 3 2) = .nein ∧
     benutzungVerboten .kronzeugenerklaerung .ja true .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 9) = .offen ∧ benutzungVerboten .kronzeugenerklaerung .ja true .anderer .aufteilungGeldbusse (kt 2026 3 2) = .ja ∧ benutzungVerboten .kronzeugenerklaerung .ja true .anderer .eigenesKartellverfahren (kt 2026 3 2) = .ja ∧
     benutzungVerboten (.unabhaengig false) .ja false .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 9) = .nein ∧ benutzungVerboten .vonBehoerdeUebermittelt .ja true .eingesehenOderNachfolger .aufteilungGeldbusse (kt 2021 9 9) = .offen := by
   decide

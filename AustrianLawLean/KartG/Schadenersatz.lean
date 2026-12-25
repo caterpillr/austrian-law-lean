@@ -16,7 +16,7 @@ Verjährung und Vergleich rechnet `KartG.SchadenVergleichVerjaehrung`, die Weite
 
 ## Rechtsprechung
 
-Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37a bis 37e (Justiz, VwGH, VfGH). 3 Ob 76/26m, 4 Ob 24/24v und OLG Wien 5 R 191/23d sind im Volltext gelesen.
+Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37a bis 37e (Justiz, VwGH, VfGH). 3 Ob 76/26m, 4 Ob 24/24v, OLG Wien 5 R 191/23d und EuGH C-191/25 sind im Volltext gelesen.
 
 * **OGH 3 Ob 76/26m** (2. Juni 2026, nach EuGH C-191/25): § 37d gilt für jede Klage ab dem 27. Dezember 2016, auch wenn der Schaden älter ist. Siehe Spannungen.
 * **OGH RS0135540** (4 Ob 24/24v, zu § 37a in der Fassung von 2013): Das Gesetz nimmt »Teilnehmer an kartellrechtswidrigem Verhalten nicht kategorisch vom Schutzzweck der Norm aus«. Im Fall klagten Franchisenehmer die Franchisegeberin.
@@ -37,6 +37,15 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37a bis 37e (Just
 
 **Modell:** `zinsen37d` folgt der Rechtsprechung, wenn das Kartellrecht der EU verletzt ist und die Klage ab 27. Dezember 2016 eingebracht wurde. `kartg_zinsen_alte_schaeden` zeigt den Unterschied zum Wortlaut. Ob dasselbe gilt, wenn nur österreichisches Kartellrecht verletzt ist, ist `offen`.
 
+### Den entgangenen Gewinn gibt es wohl auch für alte Schäden schon bei leichter Fahrlässigkeit, obwohl das Gesetz das erst für Schäden ab 27. Dezember 2016 vorsieht
+**Art:** Unionsrecht
+
+**Wortlaut:** § 86 Abs 9: „Die §§ 37a bis 37g in der Fassung des Bundesgesetzes BGBl. I Nr. 56/2017 sind auf den Ersatz von Schäden anzuwenden, die nach dem 26. Dezember 2016 entstanden sind.“ (`NOR40277140`) Für ältere Schäden gibt es den entgangenen Gewinn danach nur bei grobem Verschulden (§ 1324 ABGB).
+
+**Rechtsprechung:** Entschieden ist das zum Gewinn nicht: OGH 3 Ob 76/26m betraf nur Zinsen. Der EuGH sagt in der Vorabentscheidung dazu (C-191/25, Rn 40 und 45), dass Art. 3 Abs. 2 der Richtlinie 2014/104 nur seine frühere Rechtsprechung festschreibt; diese umfasst »den Ersatz des entgangenen Gewinns«. Ein Übergangsrecht darf das nicht hinausschieben.
+
+**Modell:** `gewinnErsetzt` überträgt das auf den Gewinn, wenn das Kartellrecht der EU verletzt ist und die Klage ab 27. Dezember 2016 eingebracht wurde. `kartg_gewinn_alte_schaeden` zeigt den Unterschied zum Wortlaut (`gewinnWortlaut`). Bei rein österreichischen Fällen ist es ohne grobes Verschulden `offen`.
+
 ## Befunde
 
 * **Ein verbotener Zusammenschluss ist kein Verstoß im Sinn dieses Abschnitts** (`kartg_schaden_verstoss`).
@@ -48,7 +57,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37a bis 37e (Just
 ## Auslegung
 
 * **§ 37b Z 1:** Ausländisches Kartellrecht aus der EU und dem EWR zählt, wenn es dasselbe Ziel verfolgt wie Art. 101 und 102 AEUV und neben diesen angewandt wird. Strafnormen gegen Menschen zählen nicht, außer sie sollen die Regeln für Unternehmen durchsetzen.
-* **§ 37c Abs 2:** Widerlegt ist die Vermutung, wenn bewiesen ist, dass kein Schaden entstanden ist. Ein bloßer Zweifel genügt nicht (`offen` ergibt `offen`).
+* **§ 37c Abs 2:** Widerlegt ist die Vermutung erst, wenn das Kartellmitglied beweist, dass kein Schaden entstanden ist. Zweifel daran genügen nicht.
 * **§ 37d Abs 2:** § 1333 ABGB führt zu den gesetzlichen Zinsen von 4 % im Jahr; sie laufen für jeden Schaden einzeln (3 Ob 76/26m).
 * **§ 37e Abs 2 Z 1:** „weniger als 250 Personen“ schließt 250 aus, „höchstens 50 Mio. Euro“ schließt 50 Millionen ein. Die Zahlen sind für das Unternehmen im Sinn der Empfehlung 2003/361/EG einzugeben, also samt den Partnern und verbundenen Unternehmen, die dort mitzählen.
 * **§ 37e Abs 4 Satz 3:** Die Grenze gilt nur für Schäden, die Abnehmern oder Lieferanten der Beteiligten entstanden sind. Für andere Geschädigte bleibt es bei der Verantwortung (Erläuterungen zu Abs 4).
@@ -72,7 +81,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 37a bis 37e (Just
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 37a bis 37e KartG, OGH 3 Ob 76/26m, RS0135540, 4 Ob 24/24v, OLG Wien 5 R 191/23d, OLG Linz 4 R 139/24z (Schadenersatz nach Kartell oder Missbrauch, Vermutung, Zinsen, gemeinsame Haftung, Kronzeuge, Rückersatz) | `kartg_schaden_verstoss`, `kartg_abnehmer`, `kartg_schaden_haftung`, `kartg_schaden_vermutung`, `kartg_zinsen_ab_schaden`, `kartg_zinsen_alte_schaeden`, `kartg_entgangener_gewinn`, `kartg_haftung_solidarisch`, `kartg_haftung_kmu`, `kartg_haftung_kronzeuge`, `kartg_rueckersatz_kronzeuge`, `kartg_rueckersatz_begrenzt`
+-- Modultabelle: §§ 37a bis 37e KartG, OGH 3 Ob 76/26m, EuGH C-191/25, OGH RS0135540, 4 Ob 24/24v, OLG Wien 5 R 191/23d, OLG Linz 4 R 139/24z (Schadenersatz nach Kartell oder Missbrauch, Vermutung, Zinsen, gemeinsame Haftung, Kronzeuge, Rückersatz) | `kartg_schaden_verstoss`, `kartg_abnehmer`, `kartg_schaden_haftung`, `kartg_schaden_vermutung`, `kartg_zinsen_ab_schaden`, `kartg_zinsen_alte_schaeden`, `kartg_entgangener_gewinn`, `kartg_gewinn_alte_schaeden`, `kartg_haftung_solidarisch`, `kartg_haftung_kmu`, `kartg_haftung_kronzeuge`, `kartg_rueckersatz_kronzeuge`, `kartg_rueckersatz_begrenzt`
 
 namespace AustrianLawLean.KartG.Schadenersatz
 
@@ -236,6 +245,14 @@ def gewinnErsetzt (schaden klage : KalenderTag) (eu grob : Wertung) : Ausgang :=
 theorem kartg_entgangener_gewinn :
     gewinnErsetzt (kt 2020 3 2) (kt 2023 6 1) .nein .nein = .besteht ∧ gewinnErsetzt (kt 2012 3 2) (kt 2021 1 13) .ja .nein = .besteht ∧ gewinnErsetzt (kt 2012 3 2) (kt 2015 6 1) .ja .nein = .nichtGeregelt ∧
     gewinnErsetzt (kt 2012 3 2) (kt 2015 6 1) .ja .ja = .besteht ∧ gewinnErsetzt (kt 2012 3 2) (kt 2021 1 13) .nein .nein = .offen ∧ gewinnErsetzt (kt 2012 3 2) (kt 2021 1 13) .nein .ja = .besteht := by
+  decide
+
+/-- Der Wortlaut des § 86 Abs 9, ohne die Rechtsprechung: Für Schäden vor dem 27. Dezember 2016 kommt es auf grobes Verschulden an. -/
+def gewinnWortlaut (schaden : KalenderTag) (grob : Wertung) : Ausgang := if (kt 2016 12 27).val.le schaden.val then .besteht else folgeWenn grob
+
+/-- Ein Schaden von 2012, Klage 2021, leichte Fahrlässigkeit: Nach dem Wortlaut gäbe es den entgangenen Gewinn nicht, nach der Rechtsprechung des EuGH zum gleichen Artikel der Richtlinie schon. -/
+theorem kartg_gewinn_alte_schaeden :
+    gewinnErsetzt (kt 2012 3 2) (kt 2021 1 13) .ja .nein = .besteht ∧ gewinnWortlaut (kt 2012 3 2) .nein = .nichtGeregelt ∧ gewinnWortlaut (kt 2016 12 26) .nein = .nichtGeregelt ∧ gewinnWortlaut (kt 2016 12 26) .ja = .besteht ∧ gewinnWortlaut (kt 2016 12 27) .nein = .besteht := by
   decide
 
 /-! ## Mehrere Beteiligte (§ 37e) -/

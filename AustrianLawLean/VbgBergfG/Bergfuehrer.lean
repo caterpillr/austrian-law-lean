@@ -7,10 +7,14 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20000436, Fassung vom 22. Dezember 2026 (Abruf). Dokumentnummer
 des § 4: `LVB40039721` (Fassung LGBl.Nr. 15/2006, 1/2008, 59/2016, 5/2020), des § 48: `LVB40039739`.
 
-**Geltung:** Die Antworten gelten für Prüfungstage ab dem 1. März 2020; davor nicht erfasst. § 4 Abs 4 (zehnjährige Sperre) steht erst in der
+## Geltungsbeginn
+
+Die Antworten gelten für Prüfungstage ab dem 1. März 2020; davor nicht erfasst. § 4 Abs 4 (zehnjährige Sperre) steht erst in der
 Fassung LGBl.Nr. 5/2020; dieses Gesetz tritt nach § 48 Abs 1 „an dem auf die Kundmachung folgenden Monatsersten“ in Kraft
 (kundgemacht am 27. Februar 2020). Ein Widerruf von vor diesem Tag zählt nach dem Wortlaut mit (Lesart: § 48 trifft dazu keine
 Übergangsregel).
+
+## Wortlaut
 
 * **§ 4 Abs 1 (Satz und lit a bis c):** „Die Konzession als Bergführer, als Canyoning-Führer bzw. als Sportkletterlehrer ist von der
   Landesregierung auf Antrag Personen zu erteilen, die a) die österreichische Staatsbürgerschaft besitzen oder nach dem Recht der
@@ -33,7 +37,7 @@ Im RIS (Seiten der Suche, gelesen am 22. 12. 2026) gibt es zum Vorarlberger Berg
 der gelesenen betrifft § 4 (Voraussetzungen der Konzession):
 
 * LVwG Vorarlberg 27. 1. 2025, LVwG-1-1062/2024-R22 (ECLI:AT:LVWGVO:2025:LVwG.1.1062.2024.R22): zur Strafbestimmung des § 46
-  Abs 1 lit a (nicht modelliert).
+  Abs 1 lit a (siehe `VbgBergfG.Befugnis`).
 * VwGH 20. 12. 2024, Ra 2024/08/0138 (ECLI:AT:VWGH:2024:RA2024080138.L00): sozialversicherungsrechtliche Einordnung der
   Tätigkeit eines Schluchtenführers, mit Bemerkungen zu §§ 13 und 14 (nicht modelliert).
 * OGH 10. 2. 2004, 1 Ob 56/03x: erwähnt das Gesetz im Zusammenhang mit Canyoning (nicht § 4).
@@ -70,14 +74,16 @@ keine Entdeckung.
   § 4 Abs 5 bis 7 (ärztliches Zeugnis, Unionsbürger, Drittstaaten, drei Monate Höchstalter der Nachweise): `Antrag.geeignet` und
   `Antrag.fachlichBefaehigt` sind Tatsachen der Eingabe.
 * Die Verurteilungen selbst (Art, Gericht, Tilgung) sind Eingaben. Das Modell nimmt die Tilgung nach dem Tilgungsgesetz 1972 als Tatsache.
-* § 18 Abs 2 (Widerruf): das Modell nimmt das Datum des Widerrufs nach lit b oder c als Eingabe und prüft nicht, welche Gründe dazu führten.
+* § 18 Abs 2 (Widerruf): dieses Modul nimmt das Datum des Widerrufs nach lit b oder c als Eingabe; die Gründe stehen in
+  `VbgBergfG.Befugnis`.
 * Die Ausnahmen für den Ausflugsverkehr (§ 21) und die Verordnungen (Ausbildungskurse, Ausweise, Haftpflicht, Ausflugsverkehr).
 * Die Übergangsbestimmungen: § 47 lässt Berechtigungen aus früherem Recht weitergelten (nach der Bergführerordnung zugelassene Sommer- und
   Winterbergführer als konzessionierte Bergführer, Winterbergführer nach Abs 2 nur November bis Mai; Canyoning-Führer mit Prüfung vor dem
-  26. Juni 2002; Regeln für Wanderführer und Sportlehrer). Das Modell prüft nur neue Anträge. § 48 regelt das Inkrafttreten der Novelle
+  26. Juni 2002; Regeln für Wanderführer und Sportlehrer). Dieses Modul prüft nur neue Anträge (einiges davon steht in
+  `VbgBergfG.Befugnis`). § 48 regelt das Inkrafttreten der Novelle
   LGBl.Nr. 5/2020, alte Bergsteigerschulen und eine auf fünf Jahre befristete Erleichterung für Sportkletterschulen.
 * § 35 (partieller Berufszugang).
-* § 46 (Strafbestimmungen).
+* Strafbestimmungen (§ 46): in `VbgBergfG.Befugnis`.
 * Materialien (Erläuternde Bemerkungen zur Novelle 2016 und 2020) nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.

@@ -231,6 +231,21 @@
         "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
       ],
       "notiz": "Zuschlag: Stundenlohn mal 1,2, tageweise, Rundung auf zwei Dezimalstellen"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40280789",
+      "hash": "sha256:bafd80c763dab7d0a3e67fbcd449272ac40e95f7ad489a84fe7f47f1601f216a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean",
+        "AustrianLawLean/Fragen/SchlechtwetterVerfahren.lean"
+      ],
+      "notiz": "Abs 52"
     }
   ],
   "judikatur": [

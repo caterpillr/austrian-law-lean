@@ -1,4 +1,6 @@
+import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.AussStrG.Beschluesse
+import AustrianLawLean.AussStrG.Verhandlung
 import AustrianLawLean.KartG.Pruefverfahren
 import AustrianLawLean.ZPO.Akten218
 import AustrianLawLean.ZPO.UebergangRegel
@@ -18,7 +20,7 @@ Fassung: RIS, Kartellgesetz 2005 (Gesetzesnummer `20004174`), geltende Fassung a
 
 ## Rechtsprechung
 
-Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 38 bis 49 (Justiz, VwGH, VfGH). 16 Ok 1/22s, 16 Ok 1/23t, 16 Ok 8/23x, 16 Ok 1/24v, 16 Ok 2/24s, 16 Ok 5/15v, 16 Ok 1/25w, 16 Ok 10/25v und 16 Ok 6/26g sind im Volltext gelesen.
+Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 38 bis 49 (Justiz, VwGH, VfGH). 16 Ok 1/22s, 16 Ok 1/23t, 16 Ok 8/23x, 16 Ok 1/24v, 16 Ok 2/24s, 16 Ok 5/15v, 16 Ok 1/25w, 16 Ok 10/25v, 16 Ok 6/26g und EuGH C-536/11 sind im Volltext gelesen.
 
 * **OGH 16 Ok 1/22s, 1/23t, 8/23x, 1/24v und 2/24s** zur Akteneinsicht Geschädigter: siehe Spannungen.
 * **OGH RS0125893:** Verlangt eine Staatsanwaltschaft den Akt im Rahmen ihrer Aufgaben, muss das Kartellgericht ihn schicken, »ohne Rücksicht auf die in § 39 Abs 2 KartG normierten besonderen Parteirechte«.
@@ -40,13 +42,13 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 38 bis 49 (Justiz
 
 **Wortlaut:** § 39 Abs 2 Satz 1: „In die Akten des Kartellgerichts können am Verfahren nicht als Partei beteiligte Personen nur mit Zustimmung der Parteien Einsicht nehmen.“ (`NOR40236045`)
 
-**Rechtsprechung:** OGH 16 Ok 1/22s, 12. Mai 2022, nach EuGH C-536/11 (Donau Chemie): Die Ansicht, die Zustimmung aller Parteien sei »unter keinen Umständen mehr als unionsrechtswidrig anzusehen, vermag daher nicht zu überzeugen«. OGH 16 Ok 1/24v, 6. Dezember 2024: »Es liegt daher an der Akteneinsicht begehrenden Person, darzulegen«, dass sie ihren Schaden sonst praktisch nicht oder nur übermäßig schwer geltend machen könnte.
+**Rechtsprechung:** EuGH C-536/11 (Donau Chemie), 6. Juni 2013, Rn 49: Es widerspricht dem Unionsrecht, wenn die Einsicht Geschädigter »allein von der Zustimmung aller Parteien dieses Verfahrens abhängt« und das Gericht nicht abwägen kann; das gilt auch für Unterlagen »im Rahmen eines Kronzeugenprogramms«. OGH 16 Ok 1/22s, 12. Mai 2022: Die Ansicht, die Zustimmung aller Parteien sei »unter keinen Umständen mehr als unionsrechtswidrig anzusehen, vermag daher nicht zu überzeugen«. OGH 16 Ok 1/24v, 6. Dezember 2024: »Es liegt daher an der Akteneinsicht begehrenden Person, darzulegen«, dass sie ihren Schaden sonst praktisch nicht oder nur übermäßig schwer geltend machen könnte.
 
-**Modell:** `akteneinsicht` folgt der Rechtsprechung: Ohne Zustimmung ist die Einsicht möglich, wenn der Geschädigte das darlegt und die Abwägung zu seinen Gunsten ausgeht. `kartg_akteneinsicht_geschaedigte` zeigt den Unterschied zum Wortlaut. In allen fünf genannten Entscheidungen blieb der Antrag erfolglos, weil der Geschädigte mit der veröffentlichten Entscheidung und den §§ 37j und 37k klagen konnte.
+**Modell:** `akteneinsicht` folgt der Rechtsprechung: Ohne Zustimmung ist die Einsicht möglich, wenn der Geschädigte das darlegt und die Abwägung zu seinen Gunsten ausgeht. `kartg_akteneinsicht_geschaedigte` zeigt den Unterschied zum Wortlaut. Bei Kronzeugenunterlagen kommt es auf den Tag an, siehe Auslegung. In allen fünf oben genannten Entscheidungen des OGH blieb der Antrag erfolglos, weil der Geschädigte mit der veröffentlichten Entscheidung und den §§ 37j und 37k klagen konnte.
 
 ## Befunde
 
-* **Eine Kronzeugenerklärung sieht kein Außenstehender,** auch nicht mit Zustimmung aller Parteien (`kartg_akteneinsicht_kronzeuge`).
+* **Eine Kronzeugenerklärung sieht seit 10. September 2021 kein Außenstehender,** auch nicht mit Zustimmung aller Parteien (`kartg_akteneinsicht_kronzeuge`).
 * **Ein halber Erfolg bringt die halben Sachverständigenkosten zurück,** aber nie von einer Amtspartei (`kartg_kosten_barauslagen`).
 * **Ein Verbesserungsauftrag verschiebt die Entscheidung:** Die fünf Monate beginnen mit der verbesserten Anmeldung neu (`kartg_verbesserung_frist`).
 * **Der Rekurs hält eine einstweilige Verfügung nicht auf,** außer das Gericht ordnet das an (`kartg_einstweilige_verfuegung_rekurs`).
@@ -55,10 +57,12 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 38 bis 49 (Justiz
 ## Auslegung
 
 * **§ 39 Abs 2:** Mit Zustimmung aller Parteien braucht der Dritte kein rechtliches Interesse (§ 219 Abs 2 ZPO, `ZPO.Akten218`). Ohne Zustimmung braucht er es, und dazu die besonderen Umstände der Rechtsprechung. Nach 16 Ok 1/24v gilt das auch bei Verstößen gegen österreichisches Kartellrecht.
-* **§ 39 Abs 2 Satz 2:** Ob auch die Staatsanwaltschaft Kronzeugenerklärungen bekommt, ist seit 10. September 2021 `offen`; RS0125893 ist älter. Für Außenstehende ist die Einsicht mit Zustimmung vor diesem Tag `offen`.
+* **§ 39 Abs 2 Satz 2:** Ob auch die Staatsanwaltschaft Kronzeugenerklärungen bekommt, ist seit 10. September 2021 `offen`; RS0125893 ist älter.
+* **Kronzeugenunterlagen vor dem 10. September 2021:** Eine eigene Regel im § 39 gab es noch nicht. Bis 26. Dezember 2016 ist deshalb abzuwägen wie bei anderen Unterlagen (EuGH C-536/11, Rn 46 bis 49); die bloße Sorge um das Kronzeugenprogramm genügt nicht für ein Nein. Seit 27. Dezember 2016 verbietet § 37k Abs 4 die Offenlegung im Ersatzprozess. Ob das auch für die Einsicht in den Akt des Kartellgerichts galt, ist nicht entschieden: Spricht die Abwägung für den Geschädigten oder stimmen alle zu, ist es `offen`.
+* **§ 47 Abs 1 Satz 2:** Er regelt nur den Ausschluss der Öffentlichkeit wegen Geschäfts- oder Betriebsgeheimnissen. Andere Gründe, zum Beispiel Störungen, stehen in § 19 AußStrG, der über § 38 daneben gilt (`AussStrG.Verhandlung`).
 * **§ 38 Satz 2:** Auch vor dem 25. April 2017 sollte eine Entscheidung über eine Geldbuße begründet werden; die Erläuterungen sprechen von einer Klarstellung. Für diese Zeit ist das Ergebnis `offen`, wenn die Begründung sonst entfallen könnte.
 * **§ 41 Satz 1:** Er nennt Verfahren über Zusammenschlüsse nicht. Ob dort nach den allgemeinen Regeln Kosten ersetzt werden, ist `offen`.
-* **§ 43 Abs 2:** Die Monate sind wie die Fristen nach § 14 gerechnet: Fällt das Ende auf einen freien Tag, endet die Frist am nächsten Werktag.
+* **§ 43 Abs 2:** Die Monate sind wie die Fristen nach § 14 gerechnet: Fällt das Ende auf einen freien Tag, endet die Frist am nächsten Werktag. Ob der Monat für den Verbesserungsauftrag im Frühjahr 2020 unterbrochen war, ist `offen`: § 1 des 1. COVID-19-Justiz-Begleitgesetzes nennt „alle verfahrensrechtlichen Fristen“, für die Entscheidungsfrist gibt es aber eine eigene Regel (§ 6).
 * **§ 49 Abs 2:** Vor dem 10. September 2021 nannte das Gesetz den abgewiesenen Antrag auf einstweilige Verfügung nicht. Es blieben vier Wochen oder 14 Tage; dazwischen ist das Ergebnis `offen`.
 
 ## Zeitlicher Bereich
@@ -66,6 +70,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 38 bis 49 (Justiz
 * § 39 Abs 1 und § 49 Abs 2 in der Fassung von 2013 gelten für Verfahren, deren Antrag ab 1. März 2013 eingebracht wurde (§ 86 Abs 4). Davor durften Verfahren von Amtsparteien und anderen nur mit Zustimmung der Parteien verbunden werden, und jeder Rekurs hatte vier Wochen Zeit.
 * § 41 Satz 2 und § 49 Abs 3 gelten für Verfahren ab 1. Mai 2017 (§ 86 Abs 6).
 * § 39 Abs 2 Satz 2 und 3 und § 49 Abs 2a sind am 10. September 2021 in Kraft getreten.
+* **Frühjahr 2020:** Fristen in Gerichtsverfahren, die am 22. März 2020 noch liefen oder bis 30. April 2020 ausgelöst wurden, begannen neu; der 1. Mai 2020 gilt als Tag des Ereignisses (§ 1 Abs 1 des 1. COVID-19-Justiz-Begleitgesetzes, `NOR40222702`). Das gilt für die Rekursfrist (`rekursEnde`). Das Gericht konnte im Einzelfall etwas anderes anordnen (§ 1 Abs 2); dann gilt seine Frist. Die Entscheidungsfrist für Zusammenschlüsse lief ab dem 1. Mai 2020, wenn der Prüfungsantrag damals anhängig war (§ 6, `NOR40221462`).
 
 ## Nicht modelliert
 
@@ -79,7 +84,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 38 bis 49 (Justiz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38 bis 49 KartG, OGH 16 Ok 1/22s, 16 Ok 1/23t, 16 Ok 8/23x, 16 Ok 1/24v, 16 Ok 2/24s, 16 Ok 6/26g, RS0125893, RS0123283, RS0121463, RS0123759, RS0130276, RS0120909, RS0120910, RS0123675 (Verfahren vor dem Kartellgericht: Akteneinsicht, Verbindung, Kosten, Verbesserung, Stellungnahmen, Verhandlung, einstweilige Verfügung, Rekurs) | `kartg_geldbusse_begruendung`, `kartg_verbindung`, `kartg_akteneinsicht`, `kartg_akteneinsicht_geschaedigte`, `kartg_akteneinsicht_kronzeuge`, `kartg_amtsparteien`, `kartg_kosten_mutwillig`, `kartg_kosten_barauslagen`, `kartg_gleichschriften`, `kartg_verbesserung_auftrag`, `kartg_verbesserung_frist`, `kartg_fristverlaengerung`, `kartg_stellungnahmen`, `kartg_verhandlung`, `kartg_einstweilige_verfuegung`, `kartg_einstweilige_verfuegung_rekurs`, `kartg_rekursfrist`, `kartg_rekurs_abweisung`, `kartg_rekurs_geheimnisse`, `kartg_rekurs_tatsachen`
+-- Modultabelle: §§ 38 bis 49 KartG, §§ 1 und 6 1. COVID-19-JuBG, EuGH C-536/11, OGH 16 Ok 1/22s, 16 Ok 1/23t, 16 Ok 8/23x, 16 Ok 1/24v, 16 Ok 2/24s, 16 Ok 6/26g, RS0125893, RS0123283, RS0121463, RS0123759, RS0130276, RS0120909, RS0120910, RS0123675 (Verfahren vor dem Kartellgericht: Akteneinsicht, Verbindung, Kosten, Verbesserung, Stellungnahmen, Verhandlung, einstweilige Verfügung, Rekurs) | `kartg_geldbusse_begruendung`, `kartg_verbindung`, `kartg_akteneinsicht`, `kartg_akteneinsicht_geschaedigte`, `kartg_akteneinsicht_kronzeuge`, `kartg_akteneinsicht_kronzeuge_frueher`, `kartg_amtsparteien`, `kartg_kosten_mutwillig`, `kartg_kosten_barauslagen`, `kartg_gleichschriften`, `kartg_verbesserung_auftrag`, `kartg_verbesserung_frist`, `kartg_fristverlaengerung`, `kartg_stellungnahmen`, `kartg_verhandlung`, `kartg_einstweilige_verfuegung`, `kartg_einstweilige_verfuegung_rekurs`, `kartg_rekursfrist`, `kartg_rekursfrist_fruehjahr_2020`, `kartg_rekurs_abweisung`, `kartg_rekurs_geheimnisse`, `kartg_rekurs_tatsachen`
 
 namespace AustrianLawLean.KartG.Gerichtsverfahren
 
@@ -93,6 +98,15 @@ open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.UbG.Fristen (fristendeMonate)
 open AustrianLawLean.KartG.Pruefverfahren (entscheidungsfristEnde)
+open AustrianLawLean.AHG.Haftung (covidVon covidBis)
+
+/-! ## Frühjahr 2020 -/
+
+/-- § 1 Abs 1 und § 6 1. COVID-19-JuBG: Beginnt eine Frist neu, die am Tag `ab` ausgelöst wurde und am Tag `ende` geendet hätte? Nur wenn sie am 22. März 2020 noch lief und spätestens am 30. April 2020 ausgelöst wurde. -/
+def beginntNeu (ab ende : Tag) : Bool := decide (ab ≤ covidBis) && decide (covidVon ≤ ende)
+
+/-- Der Tag, von dem an eine unterbrochene Frist neu zählt. -/
+def ersterMai2020 : KalenderTag := kt 2020 5 1
 
 /-! ## Begründung (§ 38) -/
 
@@ -162,6 +176,7 @@ inductive Einsehender where
     * @key p39/abs2/satz1, p39/abs2/satz2 -/
 def akteneinsicht (e : Einsehender) (kronzeugeOderVergleich : Bool) (tag : KalenderTag) : Ausgang :=
   let streng := kronzeugeOderVergleich && (kt 2021 9 10).val.le tag.val
+  let nicht37k := !(kronzeugeOderVergleich && (kt 2016 12 27).val.le tag.val)
   match e with
   | .amtspartei => .besteht
   | .partei zurVerteidigung => if !streng then .besteht else match zurVerteidigung with
@@ -171,9 +186,10 @@ def akteneinsicht (e : Einsehender) (kronzeugeOderVergleich : Bool) (tag : Kalen
   | .staatsanwaltschaft => if streng then .offen else .besteht
   | .aussenstehend alleStimmenZu interesse sonstKaumErsatz abwaegung =>
     if streng then .ausgeschlossen
-    else if alleStimmenZu then (if kronzeugeOderVergleich then .offen else .besteht)
-    else if kronzeugeOderVergleich then .ausgeschlossen
-    else ZPO.Akten218.einsichtDritte false (nicht abwaegung) (und interesse sonstKaumErsatz)
+    else if alleStimmenZu then (if nicht37k then .besteht else .offen)
+    else match ZPO.Akten218.einsichtDritte false (nicht abwaegung) (und interesse sonstKaumErsatz) with
+      | .besteht => if nicht37k then .besteht else .offen
+      | a => a
 
 /-- Parteien sehen den Akt. Außenstehende brauchen die Zustimmung aller Parteien; ein rechtliches Interesse allein genügt nicht. Einer Staatsanwaltschaft muss das Kartellgericht den Akt schicken. -/
 theorem kartg_akteneinsicht :
@@ -187,11 +203,18 @@ theorem kartg_akteneinsicht_geschaedigte :
     akteneinsicht (.aussenstehend false .nein .ja .ja) false (kt 2026 3 2) = .ausgeschlossen ∧ akteneinsicht (.aussenstehend false .ja .offen .ja) false (kt 2026 3 2) = .offen := by
   decide
 
-/-- Kronzeugenerklärungen sehen neben den Amtsparteien nur die beteiligten Unternehmen, und nur um sich zu verteidigen. Außenstehende sehen sie nie, auch wenn alle zustimmen. -/
+/-- Kronzeugenerklärungen sehen neben den Amtsparteien nur die beteiligten Unternehmen, und nur um sich zu verteidigen. Außenstehende sehen sie seit 10. September 2021 nie, auch wenn alle zustimmen. -/
 theorem kartg_akteneinsicht_kronzeuge :
     akteneinsicht .amtspartei true (kt 2026 3 2) = .besteht ∧ akteneinsicht (.partei .ja) true (kt 2026 3 2) = .besteht ∧ akteneinsicht (.partei .nein) true (kt 2021 9 10) = .ausgeschlossen ∧ akteneinsicht (.partei .nein) true (kt 2021 9 9) = .besteht ∧ akteneinsicht (.partei .offen) true (kt 2026 3 2) = .offen ∧
-    akteneinsicht (.aussenstehend true .ja .ja .ja) true (kt 2021 9 10) = .ausgeschlossen ∧ akteneinsicht (.aussenstehend true .ja .ja .ja) true (kt 2021 9 9) = .offen ∧ akteneinsicht (.aussenstehend false .ja .ja .ja) true (kt 2021 9 9) = .ausgeschlossen ∧
+    akteneinsicht (.aussenstehend true .ja .ja .ja) true (kt 2021 9 10) = .ausgeschlossen ∧ akteneinsicht (.aussenstehend false .ja .ja .ja) true (kt 2021 9 10) = .ausgeschlossen ∧
     akteneinsicht .staatsanwaltschaft true (kt 2026 3 2) = .offen ∧ akteneinsicht .staatsanwaltschaft true (kt 2021 9 9) = .besteht := by
+  decide
+
+/-- Bis 26. Dezember 2016 war auch bei Kronzeugenunterlagen abzuwägen: Überwog das Interesse des Geschädigten, gab es Einsicht. Danach ist das bis 9. September 2021 offen. Fiel die Abwägung gegen ihn aus, gab es nie Einsicht. -/
+theorem kartg_akteneinsicht_kronzeuge_frueher :
+    akteneinsicht (.aussenstehend false .ja .ja .ja) true (kt 2016 12 26) = .besteht ∧ akteneinsicht (.aussenstehend false .ja .ja .ja) true (kt 2016 12 27) = .offen ∧ akteneinsicht (.aussenstehend false .ja .ja .ja) true (kt 2021 9 9) = .offen ∧
+    akteneinsicht (.aussenstehend false .ja .ja .nein) true (kt 2016 12 26) = .ausgeschlossen ∧ akteneinsicht (.aussenstehend false .ja .ja .nein) true (kt 2021 9 9) = .ausgeschlossen ∧ akteneinsicht (.aussenstehend false .ja .nein .ja) true (kt 2021 9 9) = .ausgeschlossen ∧
+    akteneinsicht (.aussenstehend true .ja .ja .ja) true (kt 2016 12 26) = .besteht ∧ akteneinsicht (.aussenstehend true .ja .ja .ja) true (kt 2016 12 27) = .offen ∧ akteneinsicht (.aussenstehend true .ja .ja .ja) true (kt 2021 9 9) = .offen := by
   decide
 
 /-! ## Amtsparteien (§ 40, § 49 Abs 1) -/
@@ -277,27 +300,37 @@ theorem kartg_gleichschriften :
     gleichschriften 1 false = 3 ∧ gleichschriften 1 true = 2 ∧ gleichschriften 0 false = 2 := by
   decide
 
-/-- § 43: Darf der Vorsitzende dem Anmelder auftragen, eine mangelhafte Anmeldung zu verbessern? `mangelhaft`: Sie entspricht nicht § 10 Abs 1 und 2. `pruefungsantrag`: Tag, an dem der Prüfungsantrag eingelangt ist. `auftrag`: Tag des Auftrags. Verbessert der Anmelder nicht, wird die Anmeldung zurückgewiesen.
+/-- § 43: Muss der Vorsitzende dem Anmelder an diesem Tag auftragen, eine mangelhafte Anmeldung zu verbessern? Er hat dafür einen Monat ab dem Prüfungsantrag; danach darf er es nicht mehr. `mangelhaft`: Sie entspricht nicht § 10 Abs 1 und 2. `pruefungsantrag`: Tag, an dem der Prüfungsantrag eingelangt ist. `auftrag`: Tag des Auftrags. Verbessert der Anmelder nicht, wird die Anmeldung zurückgewiesen.
     * @key p43/abs1/satz1, p43/abs2/satz1 -/
 def verbesserungsauftrag (mangelhaft : Wertung) (pruefungsantrag auftrag : KalenderTag) : Ausgang :=
-  if auftrag.val.lt pruefungsantrag.val then .nichtGeregelt else if fristendeMonate pruefungsantrag.val 1 < auftrag.val.toTag then .ausgeschlossen else folgeWenn mangelhaft
+  if auftrag.val.lt pruefungsantrag.val then .nichtGeregelt else
+  let ende := fristendeMonate pruefungsantrag.val 1
+  if auftrag.val.toTag ≤ ende then folgeWenn mangelhaft
+  else if beginntNeu pruefungsantrag.val.toTag ende && decide (auftrag.val.toTag ≤ fristendeMonate ersterMai2020.val 1) then folgeWenn (und mangelhaft .offen) else .ausgeschlossen
 
 /-- § 43 Abs 1 Halbsatz 2: Kann eine Partei den Auftrag noch beantragen? Spätestens mit dem Prüfungsantrag. -/
 def verbesserungsantragRechtzeitig (pruefungsantrag antrag : KalenderTag) : Bool := antrag.val.le pruefungsantrag.val
 
-/-- Langt der Prüfungsantrag am 4. März 2026 ein, darf der Auftrag bis 7. April 2026 ergehen: Der 4. April ist ein Samstag, danach kommen Ostersonntag und Ostermontag. Den Auftrag muss eine Partei spätestens mit dem Prüfungsantrag beantragen; das Gericht kann ihn auch von sich aus erteilen. -/
+/-- Langt der Prüfungsantrag am 4. März 2026 ein, darf der Auftrag bis 7. April 2026 ergehen: Der 4. April ist ein Samstag, danach kommen Ostersonntag und Ostermontag. Das Gericht muss ihn von sich aus erteilen; eine Partei kann ihn nur bis zum Prüfungsantrag beantragen. Langte der Prüfungsantrag am 9. März 2020 ein, ist nach dem 9. April bis zum Dienstag nach Pfingsten, 2. Juni 2020, offen, ob der Auftrag noch möglich war. -/
 theorem kartg_verbesserung_auftrag :
     verbesserungsauftrag .ja (kt 2026 3 4) (kt 2026 4 7) = .besteht ∧ verbesserungsauftrag .ja (kt 2026 3 4) (kt 2026 4 8) = .ausgeschlossen ∧ verbesserungsauftrag .nein (kt 2026 3 4) (kt 2026 3 9) = .nichtGeregelt ∧ verbesserungsauftrag .ja (kt 2026 3 4) (kt 2026 3 3) = .nichtGeregelt ∧ verbesserungsauftrag .ja (kt 2026 3 4) (kt 2026 3 4) = .besteht ∧
+    verbesserungsauftrag .ja (kt 2020 3 9) (kt 2020 4 9) = .besteht ∧ verbesserungsauftrag .ja (kt 2020 3 9) (kt 2020 6 2) = .offen ∧ verbesserungsauftrag .nein (kt 2020 3 9) (kt 2020 6 2) = .nichtGeregelt ∧ verbesserungsauftrag .ja (kt 2020 3 9) (kt 2020 6 3) = .ausgeschlossen ∧ verbesserungsauftrag .ja (kt 2020 2 20) (kt 2020 3 23) = .ausgeschlossen ∧
     verbesserungsantragRechtzeitig (kt 2026 3 4) (kt 2026 3 4) = true ∧ verbesserungsantragRechtzeitig (kt 2026 3 4) (kt 2026 3 5) = false := by
   decide +kernel
 
-/-- § 43 Abs 2 Satz 2: Wann endet die Entscheidungsfrist nach einem Verbesserungsauftrag? Sie läuft ab dem Einlangen der verbesserten Anmeldung. `begehren`: Der Anmelder verlangt die Verlängerung auf sechs Monate. `none`: Die verbesserte Anmeldung ist noch nicht da.
+/-- § 43 Abs 2 Satz 2: Wann endet die Entscheidungsfrist nach einem Verbesserungsauftrag? Sie läuft ab dem Einlangen der verbesserten Anmeldung. `begehren`: Der Anmelder verlangt die Verlängerung auf sechs Monate. Lief die Frist im Frühjahr 2020, zählt sie ab dem 1. Mai 2020 (§ 6 1. COVID-19-JuBG). `none`: Die verbesserte Anmeldung ist noch nicht da.
     * @key p43/abs2/satz2 -/
-def fristNachVerbesserung (verbessert begehren : Option KalenderTag) : Option Tag := verbessert.map fun v => entscheidungsfristEnde v.val.toTag (begehren.map (·.val.toTag)) none
+def fristNachVerbesserung (verbessert begehren : Option KalenderTag) : Option Tag := verbessert.map fun v =>
+  let ab := v.val.toTag
+  let mai := ersterMai2020.val.toTag
+  let ende := entscheidungsfristEnde ab (begehren.map (·.val.toTag)) none
+  if beginntNeu ab ende then entscheidungsfristEnde mai (begehren.map fun b => if ab ≤ b.val.toTag then max mai b.val.toTag else b.val.toTag) none else ende
 
-/-- Ohne Verbesserung müsste das Kartellgericht bis 4. August 2026 entscheiden. Kommt die verbesserte Anmeldung am 21. April, hat es bis 21. September 2026 Zeit, auf Wunsch des Anmelders bis 21. Oktober. -/
+/-- Ohne Verbesserung müsste das Kartellgericht bis 4. August 2026 entscheiden. Kommt die verbesserte Anmeldung am 21. April, hat es bis 21. September 2026 Zeit, auf Wunsch des Anmelders bis 21. Oktober. Kam sie am 2. März 2020, lief die Frist erst ab 1. Mai und endete am 1. Oktober 2020, auf Wunsch am 2. November. -/
 theorem kartg_verbesserung_frist :
-    entscheidungsfristEnde (kt 2026 3 4).val.toTag none none = (kt 2026 8 4).val.toTag ∧ fristNachVerbesserung (some (kt 2026 4 21)) none = some (kt 2026 9 21).val.toTag ∧ fristNachVerbesserung (some (kt 2026 4 21)) (some (kt 2026 6 1)) = some (kt 2026 10 21).val.toTag ∧ fristNachVerbesserung none none = none := by
+    entscheidungsfristEnde (kt 2026 3 4).val.toTag none none = (kt 2026 8 4).val.toTag ∧ fristNachVerbesserung (some (kt 2026 4 21)) none = some (kt 2026 9 21).val.toTag ∧ fristNachVerbesserung (some (kt 2026 4 21)) (some (kt 2026 6 1)) = some (kt 2026 10 21).val.toTag ∧ fristNachVerbesserung none none = none ∧
+    fristNachVerbesserung (some (kt 2020 3 2)) none = some (kt 2020 10 1).val.toTag ∧ fristNachVerbesserung (some (kt 2020 3 2)) (some (kt 2020 4 6)) = some (kt 2020 11 2).val.toTag ∧ fristNachVerbesserung (some (kt 2020 3 2)) (some (kt 2020 3 2)) = some (kt 2020 11 2).val.toTag ∧ fristNachVerbesserung (some (kt 2020 3 2)) (some (kt 2020 2 3)) = some (kt 2020 10 1).val.toTag ∧
+    fristNachVerbesserung (some (kt 2019 10 18)) none = some (kt 2020 3 18).val.toTag ∧ fristNachVerbesserung (some (kt 2020 5 4)) none = some (kt 2020 10 5).val.toTag := by
   decide +kernel
 
 /-- § 44: Muss der Vorsitzende eine Frist verlängern? `vomGesetzBestimmt`: Das Gesetz nennt die Frist; dann gilt § 44 nicht. `gruende`: Es gibt berücksichtigungswürdige Gründe.
@@ -329,9 +362,9 @@ theorem kartg_stellungnahmen :
     * @key p47/abs1/satz1 -/
 def verhandlungNoetig (antragEinerPartei : Bool) : Ausgang := if antragEinerPartei then .besteht else .nichtGeregelt
 
-/-- § 47 Abs 1 Satz 2: Ist die Öffentlichkeit auszuschließen? `geheimnisse`: Das ist nötig, um Geschäfts- oder Betriebsgeheimnisse zu wahren; nur so weit gilt der Ausschluss.
+/-- § 47 Abs 1 Satz 2: Ist die Öffentlichkeit wegen Geschäfts- oder Betriebsgeheimnissen auszuschließen? `geheimnisse`: Das ist nötig, um sie zu wahren; nur so weit gilt der Ausschluss. `nichtGeregelt`: nicht nach dieser Regel; § 19 AußStrG kennt weitere Gründe (siehe Auslegung).
     * @key p47/abs1/satz2 -/
-def ohneOeffentlichkeit (antragEinerPartei : Bool) (geheimnisse : Wertung) : Wertung := und (ofBool antragEinerPartei) geheimnisse
+def ohneOeffentlichkeit (antragEinerPartei : Bool) (geheimnisse : Wertung) : Ausgang := folgeWenn (und (ofBool antragEinerPartei) geheimnisse)
 
 /-- Wer bei der Verhandlung dabei sein will. -/
 inductive Zuhoerer where
@@ -348,9 +381,9 @@ def Zuhoerer.zutritt (z : Zuhoerer) (ausgeschlossen : Bool) (tag : KalenderTag) 
   | .regulator => (kt 2013 3 1).val.le tag.val
   | .jedermann => false
 
-/-- Verlangt eine Partei eine Verhandlung, muss es sie geben, und sie ist öffentlich. Wegen Geschäftsgeheimnissen kann eine Partei den Ausschluss der Öffentlichkeit verlangen; Regulatoren dürfen bleiben. -/
+/-- Verlangt eine Partei eine Verhandlung, muss es sie geben, und sie ist öffentlich. Wegen Geschäftsgeheimnissen kann eine Partei den Ausschluss der Öffentlichkeit verlangen; Regulatoren dürfen bleiben. Aus anderen Gründen, zum Beispiel wegen Störungen, kann die Öffentlichkeit nach den allgemeinen Regeln ausgeschlossen werden. -/
 theorem kartg_verhandlung :
-    verhandlungNoetig true = .besteht ∧ verhandlungNoetig false = .nichtGeregelt ∧ ohneOeffentlichkeit true .ja = .ja ∧ ohneOeffentlichkeit true .nein = .nein ∧ ohneOeffentlichkeit false .ja = .nein ∧
+    verhandlungNoetig true = .besteht ∧ verhandlungNoetig false = .nichtGeregelt ∧ ohneOeffentlichkeit true .ja = .besteht ∧ ohneOeffentlichkeit true .nein = .nichtGeregelt ∧ ohneOeffentlichkeit false .ja = .nichtGeregelt ∧ ohneOeffentlichkeit true .offen = .offen ∧ AussStrG.Verhandlung.ausschlussVonAmtsWegen ⟨2026, 3, 2⟩ .nein .ja .nein = some .besteht ∧
     Zuhoerer.jedermann.zutritt false (kt 2026 3 2) = true ∧ Zuhoerer.jedermann.zutritt true (kt 2026 3 2) = false ∧ Zuhoerer.partei.zutritt true (kt 2026 3 2) = true ∧ Zuhoerer.regulator.zutritt true (kt 2013 3 1) = true ∧ Zuhoerer.regulator.zutritt true (kt 2013 2 28) = false := by
   decide
 
@@ -398,11 +431,16 @@ def Beschluss.rekursTage (b : Beschluss) (antrag entschieden : KalenderTag) : Na
   | .verfuegungAbgelehnt => if (kt 2021 9 10).val.le entschieden.val then (14, 14) else (14, 28)
   | .einstweiligeVerfuegung | .veroeffentlichung | .zwischenerledigung => (14, 14)
 
+/-- § 49 Abs 2: Letzter Tag einer Frist von `tage` Tagen ab der Zustellung. Lief sie im Frühjahr 2020, beginnt sie neu, und der 1. Mai 2020 zählt als Tag der Zustellung (§ 1 Abs 1 1. COVID-19-JuBG), außer das Gericht hat anderes angeordnet. -/
+def rekursEnde (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) : Tag :=
+  let ende := AussStrG.Fristen.tagesfrist23 k zustellung.val.toTag tage
+  if beginntNeu zustellung.val.toTag ende then AussStrG.Fristen.tagesfrist23 k ersterMai2020.val.toTag tage else ende
+
 /-- § 49 Abs 2: Ist der Rekurs oder die Rekursbeantwortung rechtzeitig? `zustellung`: Tag, an dem die Entscheidung zugestellt wurde; für die Rekursbeantwortung der Tag, an dem der Rekurs zugestellt wurde. `aufgabe`: Tag der Postaufgabe oder Einbringung.
     * @key p49/abs2/satz2 -/
 def Beschluss.rechtzeitig (b : Beschluss) (k : Fristkalender) (antrag entschieden zustellung aufgabe : KalenderTag) : Wertung :=
   let (kurz, lang) := b.rekursTage antrag entschieden
-  if aufgabe.val.toTag ≤ AussStrG.Fristen.tagesfrist23 k zustellung.val.toTag kurz then .ja else if AussStrG.Fristen.tagesfrist23 k zustellung.val.toTag lang < aufgabe.val.toTag then .nein else .offen
+  if aufgabe.val.toTag ≤ rekursEnde k zustellung kurz then .ja else if rekursEnde k zustellung lang < aufgabe.val.toTag then .nein else .offen
 
 /-- Zustellung am Montag, 7. September 2026: Gegen die Endentscheidung und gegen die Rahmengebühr hat man bis Montag, 5. Oktober Zeit, gegen eine einstweilige Verfügung oder die Fassung zur Veröffentlichung bis 21. September. In Verfahren vor dem 1. März 2013 waren es immer vier Wochen. -/
 theorem kartg_rekursfrist :
@@ -410,6 +448,13 @@ theorem kartg_rekursfrist :
     [Beschluss.einstweiligeVerfuegung, .verfuegungAbgelehnt, .veroeffentlichung, .zwischenerledigung].map (·.rechtzeitig (argKalender .nein) (kt 2025 3 3) (kt 2026 9 1) (kt 2026 9 7) (kt 2026 9 21)) = [.ja, .ja, .ja, .ja] ∧
     [Beschluss.einstweiligeVerfuegung, .verfuegungAbgelehnt, .veroeffentlichung, .zwischenerledigung].map (·.rechtzeitig (argKalender .nein) (kt 2025 3 3) (kt 2026 9 1) (kt 2026 9 7) (kt 2026 9 22)) = [.nein, .nein, .nein, .nein] ∧
     Beschluss.endentscheidung.rekursTage (kt 2025 3 3) (kt 2026 9 1) = (28, 28) ∧ Beschluss.einstweiligeVerfuegung.rekursTage (kt 2013 2 28) (kt 2013 6 3) = (28, 28) ∧ Beschluss.einstweiligeVerfuegung.rekursTage (kt 2013 3 1) (kt 2013 6 3) = (14, 14) := by
+  decide +kernel
+
+/-- Wer am 9. März 2020 eine Endentscheidung bekam, hatte nicht bis 6. April, sondern bis Freitag, 29. Mai 2020 Zeit. Bei 14 Tagen war der letzte Tag der 15. Mai. Wer die Entscheidung am 21. Februar 2020 bekam, dessen vier Wochen waren am 20. März schon um; ab 1. Mai galt wieder die gewöhnliche Rechnung. -/
+theorem kartg_rekursfrist_fruehjahr_2020 :
+    Beschluss.endentscheidung.rechtzeitig (argKalender .nein) (kt 2019 3 4) (kt 2020 3 2) (kt 2020 3 9) (kt 2020 4 15) = .ja ∧ Beschluss.endentscheidung.rechtzeitig (argKalender .nein) (kt 2019 3 4) (kt 2020 3 2) (kt 2020 3 9) (kt 2020 5 29) = .ja ∧ Beschluss.endentscheidung.rechtzeitig (argKalender .nein) (kt 2019 3 4) (kt 2020 3 2) (kt 2020 3 9) (kt 2020 6 2) = .nein ∧
+    Beschluss.zwischenerledigung.rechtzeitig (argKalender .nein) (kt 2019 3 4) (kt 2020 4 20) (kt 2020 4 30) (kt 2020 5 15) = .ja ∧ Beschluss.zwischenerledigung.rechtzeitig (argKalender .nein) (kt 2019 3 4) (kt 2020 4 20) (kt 2020 4 30) (kt 2020 5 18) = .nein ∧
+    Beschluss.endentscheidung.rechtzeitig (argKalender .nein) (kt 2019 3 4) (kt 2020 2 17) (kt 2020 2 21) (kt 2020 3 23) = .nein ∧ rekursEnde (argKalender .nein) (kt 2020 2 23) 28 = (kt 2020 5 29).val.toTag ∧ rekursEnde (argKalender .nein) (kt 2020 5 4) 28 = (kt 2020 6 2).val.toTag := by
   decide +kernel
 
 /-- Wird ein Antrag auf einstweilige Verfügung abgelehnt, sind es seit 10. September 2021 sicher 14 Tage. Davor war unklar, ob 14 Tage oder vier Wochen gelten. -/

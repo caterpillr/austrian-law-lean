@@ -95,6 +95,6 @@ theorem selma_anordnung :
 /-- Rückerstattung für den Mittwoch: 103,20 Euro plus 30 vH = 134,16 Euro; der Antrag ist bis 31. März 2027 möglich. -/
 theorem selma_erstattung :
     erstattung selmaLohn.massgeblich 16 = 1341600 ∧ antragFristEnde ⟨2026, 12, 31⟩ = ⟨2027, 3, 31⟩ ∧
-    antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = true ∧ antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 4, 1⟩ = false := by decide
+    antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 4, 1⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Faelle.Schlechtwetter

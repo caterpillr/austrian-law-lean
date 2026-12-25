@@ -52,7 +52,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 58 bis 63 (Justiz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 58 bis 63 und Anlage KartG, OGH RS0123890, RS0123674, 16 Ok 9/25x, 16 Ok 2/20k (Kartellgericht und Kartellobergericht: Besetzung, Laienrichter, landwirtschaftliche Waren, Entscheidung durch den Vorsitz, Dreiersenat, Abstimmung) | `kartg_instanzen`, `kartg_senat_besetzung`, `kartg_anlage_waren`, `kartg_senat_landwirtschaft`, `kartg_senatsabteilungen`, `kartg_berichterstatter`, `kartg_vorsitz_allein`, `kartg_dreiersenat`, `kartg_reihenfolge`, `kartg_gleichstand`, `kartg_oberster_gerichtshof_kein_gleichstand`
+-- Modultabelle: §§ 58 bis 63 und Anlage KartG, OGH RS0123890, RS0123674, 16 Ok 9/25x, 16 Ok 2/20k (Kartellgericht und Kartellobergericht: Besetzung, Laienrichter, landwirtschaftliche Waren, Entscheidung durch den Vorsitz, Dreiersenat, Abstimmung) | `kartg_instanzen`, `kartg_senat_besetzung`, `kartg_anlage_waren`, `kartg_anlage_vollstaendig`, `kartg_senat_landwirtschaft`, `kartg_senatsabteilungen`, `kartg_berichterstatter`, `kartg_vorsitz_allein`, `kartg_dreiersenat`, `kartg_reihenfolge`, `kartg_gleichstand`, `kartg_oberster_gerichtshof_kein_gleichstand`
 
 namespace AustrianLawLean.KartG.Kartellgericht
 
@@ -116,6 +116,12 @@ theorem kartg_anlage_waren :
     [3102, 1203, 4201, 8426].map inAnlage = [.ja, .ja, .ja, .ja] ∧ inAnlage 8701 = .offen ∧ [401, 1001].map inAnlage = [.nein, .nein] := by
   decide
 
+/-- Alle Nummern der Anlage: 21 stehen ganz darin, 19 nur zum Teil. -/
+theorem kartg_anlage_vollstaendig :
+    [515, 1203, 2301, 2302, 2305, 2306, 2307, 3101, 3102, 3103, 3104, 3105, 3811, 4201, 4401, 4404, 8424, 8425, 8426, 8427, 8428].all (inAnlage · == .ja) = true ∧
+    [2303, 2304, 3003, 4403, 6909, 7323, 7331, 8201, 8202, 8209, 8213, 8406, 8417, 8418, 8421, 8422, 8701, 8702, 8714].all (inAnlage · == .offen) = true := by
+  decide
+
 /-- Wer Laienrichter vorschlägt. -/
 inductive Entsender where
   | arbeiterkammer
@@ -135,7 +141,7 @@ def laienrichterAus (g : Gericht) (agrar sonstige : Bool) : List (List Entsender
 /-- Sprechen Düngerhersteller ihre Preise ab, sitzt beim Kartellgericht statt der Arbeiterkammer die Landwirtschaftskammer im Senat, beim Obersten Gerichtshof nicht. Geht es auch um andere Waren, werden daraus zwei Verfahren. -/
 theorem kartg_senat_landwirtschaft :
     laienrichterAus .kartellgericht false true = [[.arbeiterkammer, .wirtschaftskammer]] ∧ laienrichterAus .kartellgericht true false = [[.landwirtschaftskammern, .wirtschaftskammer]] ∧ laienrichterAus .kartellobergericht true false = [[.arbeiterkammer, .wirtschaftskammer]] ∧
-    laienrichterAus .kartellgericht true true = [[.landwirtschaftskammern, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]] ∧ (laienrichterAus .kartellobergericht true true).length = 2 := by
+    laienrichterAus .kartellgericht true true = [[.landwirtschaftskammern, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]] ∧ laienrichterAus .kartellobergericht true true = [[.arbeiterkammer, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]] := by
   decide
 
 /-! ## Geschäftsverteilung und Bericht (§§ 60, 61) -/
