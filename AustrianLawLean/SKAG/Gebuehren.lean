@@ -60,6 +60,12 @@ Siehe ‚Stichtage‘.
 Die Fürsorge bei Hilfsbedürftigkeit (§ 65 Abs 3), das Verbot eines anderen Entgelts (§ 65 Abs 4), die längere Zahlungsfrist und
 Teilbeträge in berücksichtigungswürdigen Fällen (§ 66 Abs 2), die Geltendmachung im Gerichtsweg und das Arzthonorar
 (§ 67 Abs 2 und 5), die Kostenbeiträge selbst (§ 62, `SKAG/Kostenbeitrag.lean`).
+
+@nicht-modelliert 20000045/p65/abs3: Kostentragung bei Hilfsbedürftigkeit nach Fürsorgerecht.
+@nicht-modelliert 20000045/p65/abs4: Verbot anderer Entgelte, Höhe der Entgelte nicht Gegenstand.
+@nicht-modelliert 20000045/p66/abs2: längere Zahlungsfrist in berücksichtigungswürdigen Fällen, Ermessen; `bezahltRechtzeitig` rechnet nur die zweiwöchige Frist.
+@nicht-modelliert 20000045/p67/abs2: Geltendmachung im Gerichtsweg als Grundregel, Zuständigkeit.
+@nicht-modelliert 20000045/p67/abs5: Stellung der Rechnung hinsichtlich des Arzthonorars.
 -/
 
 -- Modultabelle: §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze`
@@ -105,6 +111,7 @@ theorem zahler_faelle :
 /-- Rechtzeitig am `tag`, wenn die Frist rechnerisch am `ende` endet. `rahmen`: die Regel zur Verschiebung, `none`: offen zwischen
 dem rechnerischen Tag und dem nach § 33 Abs 2 AVG bzw. Art 5 EuFrÜb verschobenen. -/
 def handlungRechtzeitig (ende tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
+  if Datum.lt ende ⟨2000, 1, 1⟩ || Datum.lt tag ⟨2000, 1, 1⟩ then .offen else
   match rahmen with
   | some r => (r.ende k ende.toTag).rechtzeitig tag.toTag
   | none => (Ende.aus ende.toTag (Nat.max (Regel.ende .avg33 k ende.toTag).spaet (Regel.ende .art5 k ende.toTag).spaet)).rechtzeitig

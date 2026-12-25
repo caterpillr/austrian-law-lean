@@ -66,6 +66,11 @@ Siehe ‚Stichtage‘.
 Die Erhebungen bei der Aufnahme und die Einbringung durch die Hauptanstalt (§ 83 Abs 1 und 3), die Kostentragungspflicht (§ 84), die Teilbeträge und Stundung
 und die Blutabnahme (§ 85 Abs 1 im Übrigen), der Inhalt der Rechnung (§ 85 Abs 2), die Vollstreckbarkeitsbestätigung und die
 Vollstreckung im Verwaltungsweg (§ 85 Abs 5).
+
+@nicht-modelliert 20000106/p83/abs1: Erhebungen und Nachweise bei der Aufnahme.
+@nicht-modelliert 20000106/p83/abs3: Einbringung durch die Hauptanstalt.
+@nicht-modelliert 20000106/p85/abs2: Inhalt der Gebührenrechnung.
+@nicht-modelliert 20000106/p85/abs5: Vollstreckungsbestätigung und Verwaltungsvollstreckung.
 -/
 
 -- Modultabelle: §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `dritte_nicht_gebunden`

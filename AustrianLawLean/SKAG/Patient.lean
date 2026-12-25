@@ -72,6 +72,25 @@ Siehe ‚Stichtage‘; jede Funktion nimmt einen Stichtag und gibt davor `offen`
 Die Inhalte der Aufnahmebücher und Krankengeschichten, die Übermittlung von Kopien und die Einsicht (§ 35 Abs 9 bis 15), die
 Ausscheidung und Übergabe bei Auflassung (§ 35 Abs 8 letzte Sätze), die Aufnahme (§ 54, siehe `SKAG/Betrieb.lean`), Entlassungsbrief
 und Befunde (§ 56 Abs 2 und 4 bis 6 im Übrigen), die Niederschrift über die Obduktion (§ 57 Abs 3).
+
+@nicht-modelliert 20000045/p35/abs1: Führung von Aufnahmebüchern, Organisationspflicht ohne Frist oder Ausnahme, die hier gefragt ist.
+@nicht-modelliert 20000045/p35/abs2: Inhalt der Krankengeschichte, Aufzählung der Eintragungen.
+@nicht-modelliert 20000045/p35/abs3: wer die Aufzeichnungen führt, Zuständigkeit innerhalb der Anstalt.
+@nicht-modelliert 20000045/p35/abs4: Verbot, anvertraute Geheimnisse der psychologischen Berufe aufzunehmen; nicht Gegenstand dieses Moduls.
+@nicht-modelliert 20000045/p35/abs6: Unterfertigung der Krankengeschichte.
+@nicht-modelliert 20000045/p35/abs7: Schutz vor missbräuchlicher Kenntnisnahme, unbestimmte Sorgfaltspflicht.
+@nicht-modelliert 20000045/p35/abs9: Übermittlung von Kopien an Behörden, Versicherungen und Ärzte; eigenes Paket.
+@nicht-modelliert 20000045/p35/abs10: Einsicht privater Krankenversicherer und der Patienten; eigenes Paket.
+@nicht-modelliert 20000045/p35/abs11: Datenübermittlung an den Gesundheitsfonds.
+@nicht-modelliert 20000045/p35/abs12: Datenübermittlung an die Landesregierung.
+@nicht-modelliert 20000045/p35/abs13: Mitteilungen an die Gesundheitsbehörden.
+@nicht-modelliert 20000045/p35/abs14: Vorbehalt zugunsten wissenschaftlicher Gutachten.
+@nicht-modelliert 20000045/p35/abs15: Verarbeitung durch Auftragnehmer.
+@nicht-modelliert 20000045/p56/abs2: Entlassungsbrief, Inhalt und Empfänger.
+@nicht-modelliert 20000045/p56/abs4: Untersuchung vor der Entlassung und Bestätigung.
+@nicht-modelliert 20000045/p56/abs5: Verständigung des Sozialhilfeträgers und Todesnachricht.
+@nicht-modelliert 20000045/p56/abs6: Abschlussdokumentation in der Ambulanz.
+@nicht-modelliert 20000045/p57/abs3: Niederschrift über die Obduktion.
 -/
 
 -- Modultabelle: §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt`

@@ -58,6 +58,24 @@ Siehe ‚Stichtage‘.
 Die Aufnahmevormerke (§ 36 Abs 1), Inhalte der Krankengeschichte und Befunde (§ 36 Abs 2 bis 6 und 8 bis 10), Entlassungsbrief,
 Bestätigung, Verständigung und Todesnachricht (§ 70 im Übrigen), die Niederschrift zur Obduktion (§ 71 Abs 3 und 4), die
 Aufnahme (§ 67, siehe `StKAG/Betrieb.lean`).
+
+@nicht-modelliert 20000106/p36/abs1: Führung der Aufnahmebücher und deren Inhalt.
+@nicht-modelliert 20000106/p36/abs2: Inhalt der Krankengeschichte, Aufzählung der Eintragungen.
+@nicht-modelliert 20000106/p36/abs2a: Nachreichen ausstehender Befunde.
+@nicht-modelliert 20000106/p36/abs3: Niederschriften über Entnahmen.
+@nicht-modelliert 20000106/p36/abs4: Verbot, anvertraute Geheimnisse aufzunehmen; nicht Gegenstand dieses Moduls.
+@nicht-modelliert 20000106/p36/abs5: wer die Aufzeichnungen führt.
+@nicht-modelliert 20000106/p36/abs6: Unterfertigung der Krankengeschichte.
+@nicht-modelliert 20000106/p36/abs8: Übermittlung von Kopien; eigenes Paket.
+@nicht-modelliert 20000106/p36/abs9: Mitteilungen an die Gesundheitsbehörden.
+@nicht-modelliert 20000106/p36/abs10: Vorbehalt zugunsten wissenschaftlicher Gutachten.
+@nicht-modelliert 20000106/p70/abs2: Entlassungsbrief, Inhalt und Empfänger.
+@nicht-modelliert 20000106/p70/abs5: Untersuchung vor der Entlassung und Bestätigung.
+@nicht-modelliert 20000106/p70/abs6: Verständigung des Sozialhilfeträgers.
+@nicht-modelliert 20000106/p70/abs7: Todesnachricht, Information über die Obduktion und Verabschiedung; eigenes Paket.
+@nicht-modelliert 20000106/p70/abs8: Abschlussdokumentation in der Ambulanz.
+@nicht-modelliert 20000106/p71/abs3: Niederschrift über die Obduktion.
+@nicht-modelliert 20000106/p71/abs4: Inhalt der Obduktionsniederschrift.
 -/
 
 -- Modultabelle: §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg`
