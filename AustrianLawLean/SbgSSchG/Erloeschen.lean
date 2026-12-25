@@ -53,14 +53,14 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.SbgSSchG.Betrieb (bisEndeOffen beruehrtCovid2020)
 
 /-- Beginn der modellierten Fassungen der §§ 9, 11, 15. -/
-def fassungSeit : Datum := ⟨2018, 12, 1⟩
+def inkraft : Datum := ⟨2018, 12, 1⟩
 
 /-- § 9 Abs 2a (ebenso § 10 Abs 5, § 11 Abs 4, § 15a Abs 3): Gilt die Bewilligung am `tag` als erteilt? Nur wenn binnen drei
     Monaten ab `eingang` kein Bescheid erging (`bescheidFehlt`). Bis zum Ende der Frist `nein`, danach `ja`, dazwischen
     am freien Tag `offen`. `none` vor dem 1. 12. 2018 und wenn die Frist den Zeitraum vom 22. März bis 30. April 2020
     berührt (`SbgSSchG.Betrieb.beruehrtCovid2020`). -/
 def giltAlsErteilt (eingang tag : Datum) (bescheidFehlt : Bool) : Option Wertung :=
-  if Datum.lt eingang fassungSeit || beruehrtCovid2020 eingang (eingang.plusMonate 3) then none
+  if Datum.lt eingang inkraft || beruehrtCovid2020 eingang (eingang.plusMonate 3) then none
   else some (und (ofBool bescheidFehlt) (nicht (bisEndeOffen (eingang.plusMonate 3) tag)))
 
 /-- Der Grund, aus dem ein Stellvertreter die Schule führen soll (§ 11 Abs 3, 3a). -/
@@ -92,7 +92,7 @@ inductive Stellvertretung where
 /-- § 11 Abs 2, 3, 3a: `geeignet`: Schilehrer mit den Voraussetzungen des § 7 Abs 1, bereit und in der Lage, leitend mitzuwirken.
     `none` vor dem 1. 12. 2018. -/
 def stellvertretung (tag : Datum) (geeignet : Bool) (g : Grund) : Option Stellvertretung :=
-  if Datum.lt tag fassungSeit then none
+  if Datum.lt tag inkraft then none
   else some <|
     if !geeignet then .keine
     else match g with
@@ -112,14 +112,14 @@ def stellvertretung (tag : Datum) (geeignet : Bool) (g : Grund) : Option Stellve
     dadurch erlischt (der Text verlangt ihn, nennt aber keine Folge).
     `none` vor dem 1. 12. 2018. -/
 def fortbetriebZulaessig (tag : Datum) (erbeBefugt stellvertreter : Bool) (volleSaisonen verlaengert : Nat) : Option Wertung :=
-  if Datum.lt tag fassungSeit then none
+  if Datum.lt tag inkraft then none
   else some <|
     und (ofBool (erbeBefugt && decide (volleSaisonen < 2 + min verlaengert 2))) (if stellvertreter then ja else offen)
 
 /-- § 15 Abs 2 letzter Satz: Darf die Behörde verlängern? Bei ordnungsgemäßer Führung, wenn keiner der Berechtigten die
     persönlichen Voraussetzungen trotz zeitgerechten Bemühens erlangen kann (Ermessen, `kann`). -/
-def verlaengerungZulaessig (ordnungsgemaess unerreichbarTrotzBemuehens : Wertung) : Wertung :=
-  und ordnungsgemaess unerreichbarTrotzBemuehens
+def verlaengerungZulaessig (tag : Datum) (ordnungsgemaess unerreichbarTrotzBemuehens : Wertung) : Option Wertung :=
+  if Datum.lt tag inkraft then none else some (und ordnungsgemaess unerreichbarTrotzBemuehens)
 
 /-- Die Gründe des § 15 Abs 3 als Tatsachen und Wertungen. -/
 structure Verhalten where
@@ -140,19 +140,20 @@ structure Verhalten where
 
 /-- § 15 Abs 3: Ist die Bewilligung zu entziehen? `none` vor dem 1. 12. 2018. -/
 def entziehen (tag : Datum) (v : Verhalten) : Option Wertung :=
-  if Datum.lt tag fassungSeit then none
+  if Datum.lt tag inkraft then none
   else some <|
     oder v.voraussetzungFehlt (oder (ofBool (decide (2 ≤ v.versaeumteKurse))) (oder v.nichtPersoenlich
       (oder (ofBool v.saisonNichtAusgeuebt) (oder (ofBool v.maengelNichtBehoben) (oder v.grobGeschaedigt v.wiederholterVerstoss)))))
 
 /-- § 15 Abs 1 und 2: Erlischt die Bewilligung? Verzicht, Entziehung, oder Tod ohne zulässigen Fortbetrieb. -/
-def erlischt (verzicht entzogen tod : Bool) (fortbetrieb : Wertung) : Wertung :=
-  oder (ofBool (verzicht || entzogen)) (und (ofBool tod) (nicht fortbetrieb))
+def erlischt (tag : Datum) (verzicht entzogen tod : Bool) (fortbetrieb : Wertung) : Option Wertung :=
+  if Datum.lt tag inkraft then none
+  else some (oder (ofBool (verzicht || entzogen)) (und (ofBool tod) (nicht fortbetrieb)))
 
 /-- § 15 Abs 4 (ebenso § 26 Abs 3): Muss das jährliche ärztliche Zeugnis vorgelegt werden? Ab dem vollendeten 65. Lebensjahr.
     `none` vor dem 1. 12. 2018. -/
 def zeugnisPflicht (geburt tag : Datum) : Option Bool :=
-  if Datum.lt tag fassungSeit then none
+  if Datum.lt tag inkraft then none
   else some (Datum.vollendetAmAnfang geburt tag 65)
 
 /-! ## Sätze und Beispiele -/
@@ -211,12 +212,16 @@ theorem sbg_stellvertretung_beispiele :
   decide
 
 /-- § 15 Abs 1: Verzicht und Entziehung lassen erlöschen; der Tod nur ohne Fortbetrieb. -/
-example : erlischt true false false nein = ja ∧ erlischt false true false ja = ja ∧
-    erlischt false false true nein = ja ∧ erlischt false false true ja = nein ∧ erlischt false false false nein = nein := by
+example :
+    erlischt ⟨2026, 1, 1⟩ true false false nein = some ja ∧ erlischt ⟨2026, 1, 1⟩ false true false ja = some ja ∧
+    erlischt ⟨2026, 1, 1⟩ false false true nein = some ja ∧ erlischt ⟨2026, 1, 1⟩ false false true ja = some nein ∧
+    erlischt ⟨2026, 1, 1⟩ false false false nein = some nein ∧ erlischt ⟨2018, 11, 30⟩ true false false nein = none := by
   decide
 
 /-- § 15 Abs 2: Verlängerung nur bei ordnungsgemäßer Führung und vergeblichem Bemühen. -/
-example : verlaengerungZulaessig ja ja = ja ∧ verlaengerungZulaessig nein offen = nein ∧ verlaengerungZulaessig ja offen = offen := by
+example :
+    verlaengerungZulaessig ⟨2026, 1, 1⟩ ja ja = some ja ∧ verlaengerungZulaessig ⟨2026, 1, 1⟩ nein offen = some nein ∧
+    verlaengerungZulaessig ⟨2026, 1, 1⟩ ja offen = some offen ∧ verlaengerungZulaessig ⟨2018, 11, 30⟩ ja ja = none := by
   decide
 
 end AustrianLawLean.SbgSSchG.Erloeschen

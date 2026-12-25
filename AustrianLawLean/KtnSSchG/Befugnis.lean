@@ -92,17 +92,23 @@ def ausgenommen : Ausnahme → Bool
   | .verein art satzung mitglieder keinUeberschuss => art && satzung && mitglieder && keinUeberschuss
   | .dienstleistungsfreiheit | .keine => false
 
+/-- Inkrafttreten der Fassungen der §§ 1 und 2. -/
+def inkraft2022 : Datum := ⟨2022, 8, 9⟩
+
+/-- Inkrafttreten der Fassung des § 1a. -/
+def inkraft2014 : Datum := ⟨2014, 1, 1⟩
+
 /-- §§ 1, 2: Braucht die selbständige Schilehrtätigkeit eine Bewilligung? `none` vor dem 9. 8. 2022 und für
     erwerbsmäßigen Unterricht im Rahmen der Dienstleistungsfreiheit (§ 2a verweist auf das K-BQAG). -/
 def bewilligungNoetig (tag : Datum) (l : Leistung) (a : Ausnahme) : Option Bool :=
-  if Datum.lt tag ⟨2022, 8, 9⟩ then none
+  if Datum.lt tag inkraft2022 then none
   else if erwerbsmaessig l && a = .dienstleistungsfreiheit then none
   else some (erwerbsmaessig l && !ausgenommen a)
 
 /-- § 1a Abs 4: Liegt Dienstleistungsfreiheit vor? Höchstens 14 Tage im Einzelfall und 28 in der Saison: `ja` (Regelbeispiel);
     sonst Beurteilung nach Dauer, Häufigkeit, Wiederkehr und Kontinuität (`beurteilung`). `none` vor dem 1. 1. 2014. -/
 def voruebergehend (tag : Datum) (tageEinzelfall tageSaison : Nat) (beurteilung : Wertung) : Option Wertung :=
-  if Datum.lt tag ⟨2014, 1, 1⟩ then none
+  if Datum.lt tag inkraft2014 then none
   else some (if tageEinzelfall ≤ 14 ∧ tageSaison ≤ 28 then ja else beurteilung)
 
 /-! ## Sätze und Beispiele -/

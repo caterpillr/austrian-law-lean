@@ -91,20 +91,27 @@ structure Rahmen where
   ersatzfreiheitTageBis : Nat
   deriving DecidableEq, Repr
 
+/-- Inkrafttreten der modellierten Fassung des § 33. -/
+def inkraft : Datum := ⟨2015, 11, 19⟩
+
 /-- Der Rahmen der Übertretung am Tattag `tat`; `none`: vor dem 19. 11. 2015 oder keine Strafbestimmung des § 33 (Z 4). -/
 def strafrahmen (tat : Datum) (t : Tat) : Option Rahmen :=
-  if Datum.lt tat ⟨2015, 11, 19⟩ then none
+  if Datum.lt tat inkraft then none
   else match t with
   | .ohneBewilligung | .trotzUntersagung => some ⟨1000000, 7⟩
   | .ohneAnzeigeOderQualifikation => some ⟨500000, 7⟩
   | .verstoss b => if inZ4 b then some ⟨500000, 7⟩ else none
 
 /-- Ausgewiesen (entfaltet die Definition). § 33 Abs 2: Das Verbot ist auszusprechen, wenn die Schädigung zu erwarten ist. -/
-def verbotAuszusprechen (lehrkraftOderBegleiter geldstrafe : Bool) (schaedigungZuErwarten : Wertung) : Wertung :=
-  und (ofBool (lehrkraftOderBegleiter && geldstrafe)) schaedigungZuErwarten
+def verbotAuszusprechen (tat : Datum) (lehrkraftOderBegleiter geldstrafe : Bool) (schaedigungZuErwarten : Wertung) :
+    Option Wertung :=
+  if Datum.lt tat inkraft then none
+  else some (und (ofBool (lehrkraftOderBegleiter && geldstrafe)) schaedigungZuErwarten)
 
-/-- § 33 Abs 2: Ein Verbot von `monate` Monaten hält den Höchstrahmen ein. -/
-def verbotsdauerZulaessig (monate : Nat) : Bool := decide (0 < monate) && decide (monate ≤ 24)
+/-- § 33 Abs 2: Ein Verbot von `monate` Monaten hält den Höchstrahmen ein (höchstens zwei Jahre). `none` vor dem
+    19. 11. 2015. -/
+def verbotsdauerZulaessig (tat : Datum) (monate : Nat) : Option Bool :=
+  if Datum.lt tat inkraft then none else some (decide (0 < monate) && decide (monate ≤ 24))
 
 /-! ## Sätze und Beispiele -/
 
@@ -129,7 +136,8 @@ theorem sbg_nicht_in_z4 :
   decide
 
 /-- Das Verbot darf höchstens zwei Jahre dauern. -/
-example : verbotsdauerZulaessig 24 = true ∧ verbotsdauerZulaessig 25 = false ∧ verbotsdauerZulaessig 0 = false := by
+example : verbotsdauerZulaessig ⟨2026, 1, 1⟩ 24 = some true ∧ verbotsdauerZulaessig ⟨2026, 1, 1⟩ 25 = some false ∧
+    verbotsdauerZulaessig ⟨2026, 1, 1⟩ 0 = some false ∧ verbotsdauerZulaessig ⟨2015, 11, 18⟩ 1 = none := by
   decide
 
 end AustrianLawLean.SbgSSchG.Strafen
