@@ -102,11 +102,11 @@ open FHG.Antritte in
 theorem frage_online_abbruch : verbraucht (.technischAbgebrochen .ja ⟨2026, 10, 1⟩) = .nein := by decide
 
 open FHG.Antritte in
-/-- **Frage:** Darf ich von den Multiple-Choice-Fragen meiner Prüfung ein Foto machen?
+/-- **Frage:** Habe ich ein Recht darauf, die Multiple-Choice-Fragen meiner Prüfung zu fotokopieren?
     **Antwort:** Nein, geschlossene Fragen samt Antwortmöglichkeiten sind vom Recht auf Vervielfältigung ausgenommen (§ 13 Abs 6 FHG). Von den
     übrigen Beurteilungsunterlagen: ja, wenn Sie die Einsicht binnen sechs Monaten verlangen. -/
 theorem frage_kopie :
-    kopieErlaubt .geschlossen ⟨2026, 10, 1⟩ = .nein ∧ kopieErlaubt .sonstige ⟨2026, 10, 1⟩ = .ja := by decide
+    kopierRecht .geschlossen true ⟨2026, 10, 1⟩ = .nein ∧ kopierRecht .sonstige true ⟨2026, 10, 1⟩ = .ja := by decide
 
 open FHG.Antritte in
 /-- **Frage:** Ich wurde nach der letzten Wiederholung vom Studiengang ausgeschlossen. Kann ich denselben Studiengang noch einmal beginnen?

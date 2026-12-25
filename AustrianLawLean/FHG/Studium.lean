@@ -31,7 +31,8 @@ Das Modell rechnet ab dem 1. Jänner 2021 (§ 3 in der Fassung BGBl. I Nr. 77/20
 erlaubte der Text die Unterschreitung nur berufsbegleitenden **Bachelor**studiengängen (BGBl. I Nr. 177/2021 ab 1. Oktober 2021, § 26 Abs 13);
 den Satz über 60 Punkte je Studienjahr enthält das FHG selbst erst ab dem 2. Juli 2026 (BGBl. I Nr. 48/2026, § 26 Abs 17), davor verwies es
 auf § 54 Abs 2 UG, der hier nicht gelesen ist. Fachhochschul-Diplomstudiengänge waren bis 31. Dezember 2021 abzuschließen (§ 27 Abs 17 FHG)
-und kommen nicht vor.
+und kommen nicht vor. `einstellungsfrist` und `curriculumPraktikum` haben keinen Stichtag: Für Studiendauer plus zwei Semester und das
+Praktikum im Bachelorstudiengang lautet der Text am 31. Dezember 2020 gleich.
 
 ## Rechtsprechung
 
@@ -169,10 +170,13 @@ theorem jahr_abweichung :
 
 /-- § 3 Abs 2 Z 2a FHG: Darf ein Bachelorstudiengang eingerichtet werden? „nur in Verbindung“ ist eine notwendige Bedingung: ohne
     Masterstudiengang derselben Fachhochschule nein; mit ihm entscheidet der übrige Akkreditierungsweg (offen). -/
-def bachelorEinrichtbar (masterDerselbenFH : Bool) : Wertung := if masterDerselbenFH then .offen else .nein
+def bachelorEinrichtbar (masterDerselbenFH : Bool) (stichtag : Datum) : Wertung :=
+  if stichtag.lt abJaenner2021 then .offen else if masterDerselbenFH then .offen else .nein
 
-/-- Beide Ausgänge. -/
-theorem bachelor_einrichtbar : bachelorEinrichtbar false = .nein ∧ bachelorEinrichtbar true = .offen := by decide
+/-- Beide Ausgänge und der Stichtag: Vor 2021 genügte auch ein Diplomstudiengang desselben Erhalters. -/
+theorem bachelor_einrichtbar :
+    bachelorEinrichtbar false ⟨2026, 1, 1⟩ = .nein ∧ bachelorEinrichtbar true ⟨2026, 1, 1⟩ = .offen ∧
+    bachelorEinrichtbar false ⟨2020, 12, 31⟩ = .offen := by decide
 
 /-- § 3 Abs 2 Z 3 FHG: Genügt ein Curriculum hinsichtlich des Berufspraktikums? Bachelor ohne vorgeschriebenes Praktikum: nein; sonst
     hängt die Akkreditierung an weiterem (offen). Für den Master schreibt Z 3 kein Praktikum vor. -/
