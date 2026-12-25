@@ -59,16 +59,19 @@ Neu aus dem RIS geholt: §§ 3, 4 und 6 und zwei alte Fassungen von § 5 (`NOR12
 
 ## Prüfungen
 
-* `lake build --wfail` für die vier Module in `UmwG/`, `Fragen.Umgruendung` und `Faelle.Umgruendung`: Exit 0.
+Stand nach dem Review:
+
+* `lake build --wfail` für die vier Module in `UmwG/`, `AktG.VerschmelzungEintragung223`, `Fragen.Umgruendung` und `Faelle.Umgruendung`: Exit 0.
 * `tools/stellen.py --streng`, `tools/hinweise.py`, `check_sources.sh --ohne-tests`, `hash_gate`, `kernlogik`, `test_ris`, `test_gesetze`, `test_rechtsprechung`: Exit 0. `zitate_gate` meldet nur `BVG/Gleichheit.lean`, das dieser Branch nicht ändert.
 
-Mutationen (`tools/mutiere.py -j 1`), nach der Nacharbeit:
+Mutationen (`tools/mutiere.py -j 1`):
 
 | Datei | gültig | getötet | überlebt |
 |---|---|---|---|
-| `Ablauf.lean` | 89 | 87 | 2 |
-| `Errichtung.lean` | 54 | 54 | 0 |
-| `Uebergang.lean` | 62 | 62 | 0 |
-| `Umwandlung.lean`, drei neue Funktionen | 38 | 38 | 0 |
+| `UmwG/Ablauf.lean` | 101 | 99 | 2 |
+| `UmwG/Errichtung.lean` | 69 | 69 | 0 |
+| `UmwG/Umwandlung.lean` | 90 | 90 | 0 |
+| `UmwG/Uebergang.lean` (vor dem Review; keine Funktion geändert) | 62 | 62 | 0 |
+| `AktG/VerschmelzungEintragung223.lean`, zwei geänderte Funktionen | 6 | 6 | 0 |
 
-Die zwei Überlebenden vertauschen in `auskunft` und `gutachtenVorlegen` nur die Reihenfolge eines ‚und‘; das Ergebnis bleibt gleich. Fünf andere Überlebende des ersten Laufs sind durch neue Beispiele geschlossen. Diese Funktionen liefen danach einzeln noch einmal.
+Die zwei Überlebenden vertauschen in `auskunft` und `gutachtenVorlegen` nur die Reihenfolge eines ‚und‘; das Ergebnis bleibt gleich.

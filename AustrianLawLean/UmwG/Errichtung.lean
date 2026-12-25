@@ -35,7 +35,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu § 5 UmwG (Justiz), gelesen als Rechts
 
 **Materialien:** Erläuterungen zur Änderung, 1334 BlgNR XXII. GP: ‚Die Übernahme einer Kommanditeinlage in gleicher Höhe wie die Stammeinlage in der GmbH ist daher nicht mehr erforderlich; dem Gläubigerschutz dient vor allem § 226 AktG.‘
 
-**Rechtsprechung:** OGH RS0109701, Beisatz T4 (6 Ob 235/07p), 7. November 2007: Es »muss bei der errichtenden Umwandlung die Höhe der übernommenen Einlagen der Höhe des Stammkapitals entsprechen«.
+**Rechtsprechung:** OGH 6 Ob 235/07p, 7. November 2007: Es »muss bei der errichtenden Umwandlung die Höhe der übernommenen Einlagen der Höhe des Stammkapitals entsprechen«. Das ist der Beisatz T4 zum Rechtssatz RS0109701.
 
 **Modell:** `einlagenGenuegen` fragt nach der Sicht. Nach der Rechtsprechung reichen niedrigere Einlagen nicht, nach den Erläuterungen schon (`umwg_einlagen`).
 

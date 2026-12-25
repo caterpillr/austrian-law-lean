@@ -448,7 +448,6 @@ theorem umwg_beilagen :
 def klagefreiErklaerung (k : Fristkalender) (beschluss tag : KalenderTag) (klage : Klagestand225) (alleVerzichtenNotariell : Bool) : Option Wertung :=
   if Datum.lt beschluss.val ⟨2009, 8, 1⟩ ∨ tag.val.toTag < beschluss.val.toTag then none
   else some (klagefreiStand225 k beschluss tag klage alleVerzichtenNotariell)
-      | .keine => Wertung.nicht (nochImMonat tag))
 
 /-- **§ 3 Abs 1 letzter Satz:** Geht das Gericht nach § 19 FBG vor, wartet also etwa den Prozess ab? Wenn die Erklärung nicht vorgelegt werden kann.
     * @key p3/abs1/z8/satz2 -/
