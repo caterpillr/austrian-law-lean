@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.WrBaumSchG.Bewilligung
 
 /-!
@@ -29,7 +30,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS).
 
 § 9 in der Fassung LGBl. Nr. 19/2024 gilt rückwirkend ab 15. 1. 2024 (§ 19 Abs 4). `satzAm` gibt davor den Betrag der
 Vorfassung (ab 2014 belegt), davor `none`; ab dem 1. 1. 2028 ebenfalls `none`, weil nach § 9 Abs 3a und 3b eine weitere
-Valorisierung in Kraft treten kann, die noch nicht kundgemacht ist. Für die Stichtage davor stimmt `satzAm` mit
+Valorisierung in Kraft treten kann, die noch nicht kundgemacht ist. Vom 15. 1. 2024 bis Ende 2027 stimmt `satzAm` mit
 `Bewilligung.einheitssatz` überein (`satzAm_wie_einheitssatz`); `einheitssatz` gibt auch für spätere Jahre 5.230 Euro, ohne
 eine mögliche spätere Valorisierung zu kennen.
 
@@ -52,10 +53,10 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
 * **Der Betrag hängt am Tag, an dem der Anspruch entsteht (`satz_wechsel`):** 1.090 Euro bis 14. 1. 2024, 5.000 Euro bis Ende
   2026, 5.230 Euro im Jahr 2027 (*Lesart:* der bei Entstehung geltende Satz).
 * **Ohne Feststellung keine Abgabe nach § 9 Abs 1 (`ohne_feststellung_keine_abgabe`)**, im Fall des § 14 aber sehr wohl.
-* **Verzicht ist nicht Zeitablauf (`erloschen_ohne_verzicht`):** Abs 5 gibt die Erstattung beim Erlöschen „durch ausdrücklichen
+* **Verzicht ist nicht Zeitablauf (`erstattung`):** Abs 5 gibt die Erstattung beim Erlöschen „durch ausdrücklichen
   Verzicht“; erlischt die Bewilligung nach zwei Jahren ohne Entfernung (§ 5 Abs 6), regelt Abs 5 nichts.
 * **Die Kundmachung darf verspätet sein (`kundmachung_grenze`):** bis zum 1. Mai ist sie rückwirkend; der 1. Mai ist ein Feiertag,
-  ob der 2. Mai noch genügt, lässt das Modell offen.
+  ob bis zum nächsten Werktag noch genügt, lässt das Modell offen.
 
 **Annahmen und Lesarten:**
 * *Lesart (Entstehung und Satz):* Anzuwenden ist der Satz, der am Tag der Entstehung des Abgabenanspruchs gilt. Das Gesetz sagt das
@@ -71,13 +72,13 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BaumschutzG Wr"` bei `Vwgh`, `Vfgh
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `ohne_feststellung_keine_abgabe`, `erloschen_ohne_verzicht`
+-- Modultabelle: § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `ohne_feststellung_keine_abgabe`, `kundmachung_grenze`
 
 namespace AustrianLawLean.WrBaumSchG.Abgabe
 
 open Grundlagen.Wertung Grundlagen
 
-/-- § 9 Abs 3 (mit den Vorfassungen): Einheitssatz in Cent am Stichtag. `none` vor 2014 und ab 2028. -/
+/-- § 9 Abs 3 (mit den Vorfassungen): Einheitssatz in Cent am Stichtag (*Lesart*: der bei Entstehung des Anspruchs geltende). `none` vor 2014 und ab 2028. -/
 def satzAm (stichtag : Datum) : Option Nat :=
   if Datum.lt stichtag ⟨2014, 1, 1⟩ then none
   else if Datum.lt stichtag ⟨2024, 1, 15⟩ then some 109000
@@ -127,7 +128,7 @@ def fehlzahl : Grundlage → Option Nat
   | .bewilligung f => f
   | .paragraph14 n => some n
 
-/-- Die Abgabe in Cent; `none`: keine Grundlage oder kein belegter Satz. -/
+/-- Die Abgabe in Cent zum Satz des Entstehungstags (*Lesart*); `none`: keine Grundlage oder kein belegter Satz. -/
 def festsetzung (g : Grundlage) (entstanden : Datum) : Option Nat :=
   match fehlzahl g, satzAm entstanden with
   | some n, some s => some (s * n)
@@ -191,7 +192,7 @@ def erstattung (e : Erloeschen) (wer : Antragsteller) (verzichtAm geltend : Datu
       | .andere .nein => .nichtBerechtigt
       | .andere .offen => .offen
 
-/-- Befund: Erlischt die Bewilligung nur durch Zeitablauf, sagt Abs 5 nichts über die Erstattung. -/
+/-- Ausgewiesen (entfaltet die Definition): Für den Zeitablauf trifft § 9 Abs 5 keine Anordnung. -/
 theorem erloschen_ohne_verzicht (wer : Antragsteller) (v g : Datum) : erstattung .zeitablauf wer v g = .nichtGeregelt := rfl
 
 /-- Befund: Der Verzicht 2026 und die Frist bis 31. 12. 2027, dazu jeder Antragsteller. -/
@@ -209,24 +210,25 @@ theorem erstattung_faelle :
 inductive Kundmachung where
   /-- Rechtzeitig vor dem 1. Jänner oder verspätet, aber rückwirkend mit dem 1. Jänner. -/
   | wirktAbErstemJaenner
-  /-- Am 2. Mai: ob das Fristende wegen des Feiertags verschoben wird, ist offen. -/
+  /-- Nach dem 1. Mai, aber noch bis zum nächsten Werktag: ob das Fristende verschoben wird, ist offen. -/
   | offen
-  /-- Später als vier Monate: das Gesetz sagt nichts. -/
+  /-- Später: das Gesetz sagt nichts. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 3b und 3c: Kundmachung am Tag `am` für die Anpassung zum 1. 1. des Jahres `jahr`. -/
 def kundmachungWirkung (jahr : Nat) (am : Datum) : Kundmachung :=
+  let ende := Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender (Datum.toTag ⟨jahr, 5, 1⟩)
   if Datum.le am ⟨jahr, 5, 1⟩ then .wirktAbErstemJaenner
-  else if Datum.le am ⟨jahr, 5, 2⟩ then .offen
+  else if Datum.toTag am ≤ ende.spaet then .offen
   else .nichtGeregelt
 
 /-- Befund: Die Grenze der vier Monate. -/
 theorem kundmachung_grenze :
     kundmachungWirkung 2027 ⟨2026, 12, 1⟩ = .wirktAbErstemJaenner ∧
     kundmachungWirkung 2027 ⟨2027, 5, 1⟩ = .wirktAbErstemJaenner ∧
-    kundmachungWirkung 2027 ⟨2027, 5, 2⟩ = .offen ∧
-    kundmachungWirkung 2027 ⟨2027, 5, 3⟩ = .nichtGeregelt := by
-  decide
+    kundmachungWirkung 2027 ⟨2027, 5, 3⟩ = .offen ∧
+    kundmachungWirkung 2027 ⟨2027, 5, 4⟩ = .nichtGeregelt := by
+  decide +kernel
 
 end AustrianLawLean.WrBaumSchG.Abgabe
