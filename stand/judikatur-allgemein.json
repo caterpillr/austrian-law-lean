@@ -1935,6 +1935,14 @@
       "dateien": [
         "AustrianLawLean/SchBG/Aenderung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Bgld JagdG 2017 §112",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Wildschaden.lean"
+      ]
     }
   ]
 }
