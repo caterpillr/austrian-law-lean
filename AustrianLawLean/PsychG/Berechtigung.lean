@@ -72,8 +72,9 @@ Der Wortlaut trägt die Modellierung allein.
 * Die Voraussetzungen der Wege nach Abs 2 (Magister oder Doktorat) und Abs 3 (Nostrifizierung) werden nicht geprüft; sie
   sind Tatsachen (die Abschlüsse nach Abs 2 und nach Abs 3), die der Aufrufer feststellt. Ebenso, wann eine Bildungseinrichtung
   „anerkannt“ ist und wann das Studium „erfolgreich absolviert“ ist (Abs 1).
-* Die Bezeichnungen der Gesundheitspsychologie und der Klinischen Psychologie (§ 20 und § 29, mit den
-  Berufslisten der §§ 17 bis 19 und 26 bis 28): Das Modell kennt nur die Bezeichnung nach § 4 Abs 1 bis 3.
+* Die Bezeichnungen der Gesundheitspsychologie und der Klinischen Psychologie (§§ 20 und 29) stehen in
+  `PsychG.Berufsliste`; Ausbildung, Berufspflichten und die Strafen des § 47 in `PsychG.Ausbildung`,
+  `PsychG.Berufspflichten` und `PsychG.Strafen`.
 * Die Subsidiarität des § 5 („sofern die Tat nicht den Tatbestand einer … strafbaren Handlung erfüllt“)
   ist nicht modelliert; die Obergrenze gilt nur für die Verwaltungsübertretung.
 * Mindeststrafe: der Wortlaut sieht keine vor; das Modell nimmt keine an.
