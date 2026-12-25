@@ -27,6 +27,10 @@ import AustrianLawLean.GewO.Rauchfangkehrer120
 import AustrianLawLean.GewO.Beratung118
 import AustrianLawLean.KSchG.Ruecktritt
 import AustrianLawLean.FAGG.Verbraucherkauf
+import AustrianLawLean.GewO.Handwerk131
+import AustrianLawLean.GewO.Arbeitskraefte135
+import AustrianLawLean.GewO.Versicherungsvermittlung137
+import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
 
 /-!
 # Fragen: Unternehmer, Gewerbe und Kleinunternehmer
@@ -248,6 +252,71 @@ theorem frage_tischler_malt_aus :
       ⟨.ja, 3000000, 10000000, true, 150001, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .nein ∧
     ergaenzungZulaessig ⟨2026, 12, 25⟩
       ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 12, 2⟩⟩ = some .nein := by
+  decide
+
+/-! ## Versicherungen, Personalverleih, Zahntechniker und Steinmetz -/
+
+open GewO.VersicherungsvermittlerPflichten137b in
+/-- **Frage:** Ein Versicherungsmakler verlangt Geld für die Beratung, obwohl Sie nichts vereinbart haben. Müssen Sie zahlen?
+    **Antwort:** Nein. Ein Honorar für die Beratung muss vorher im Einzelnen vereinbart sein. Ohne diese Vereinbarung schulden Sie nichts.
+    Kommt danach ein Vertrag zustande, fällt ein vereinbartes Honorar in Höhe der Provision weg. -/
+theorem frage_makler_honorar_ohne_vereinbarung :
+    honorarAnspruch ⟨2026, 12, 25⟩ false 20000 false none 0 = some 0 ∧
+    honorarAnspruch ⟨2026, 12, 25⟩ true 20000 false none 0 = some 20000 ∧
+    honorarAnspruch ⟨2026, 12, 25⟩ true 20000 true (some 20000) 0 = some 0 := by
+  decide
+
+open GewO.Versicherungsvermittlung137 in
+/-- **Frage:** Ein Elektrohändler verkauft Ihnen zum Handy eine Versicherung. Braucht er dafür eine eigene Gewerbeberechtigung?
+    **Antwort:** Nein, wenn er das als Nebentätigkeit macht, die Versicherung das Handy ergänzt und höchstens 600 Euro im Jahr kostet, soweit
+    nichts anderes bestimmt ist. Sie muss Schäden, Defekte, Verlust oder Nichtbenutzung abdecken. Kostet sie mehr, gelten die Regeln für
+    Versicherungsvermittler. -/
+theorem frage_handy_versicherung_haendler :
+    kleinvermittlungAusgenommen ⟨2026, 12, 25⟩ handy = some .ja ∧
+    kleinvermittlungAusgenommen ⟨2026, 12, 25⟩ { handy with praemieCent := 5001 } = some .nein ∧
+    kleinvermittlungAusgenommen ⟨2026, 12, 25⟩ { handy with ergaenzendeLeistung := false } = some .nein ∧
+    kleinvermittlungAusgenommen ⟨2026, 12, 25⟩ { handy with deckung := .anderes } = some .nein ∧
+    istVersicherungsvermittlung ⟨2026, 12, 25⟩ ⟨.abschlussVerwaltung, .keine, some handy⟩ = some .nein ∧
+    istVersicherungsvermittlung ⟨2026, 12, 25⟩ ⟨.abschlussVerwaltung, .keine, none⟩ = some .ja := by
+  decide +kernel
+
+open GewO.Arbeitskraefte135 in
+/-- **Frage:** Ihr Betrieb verleiht im Sommer zwei Monate lang Mitarbeiter an eine Partnerfirma derselben Branche. Brauchen Sie dafür
+    das Gewerbe der Arbeitskräfteüberlassung?
+    **Antwort:** Nein, wenn der Verleih vorübergehend ist, die Partnerfirma dasselbe Gewerbe ausübt und Ihr Betrieb seinen Charakter behält.
+    Im Jahr dürfen es höchstens sechs Monate sein. Darüber hinaus brauchen Sie das Gewerbe. -/
+theorem frage_sommerverleih_partnerfirma :
+    arbeitskraefteUeberlassung ⟨2026, 12, 25⟩ arbeiter { keine with z1 := some ⟨.ja, .ja, .ja, 2027, [⟨⟨2027, 7, 1⟩, ⟨2027, 8, 31⟩⟩]⟩ } = some .keinReglementiertes ∧
+    arbeitskraefteUeberlassung ⟨2026, 12, 25⟩ arbeiter { keine with z1 := some ⟨.ja, .nein, .ja, 2027, [⟨⟨2027, 7, 1⟩, ⟨2027, 8, 31⟩⟩]⟩ } = some .brauchtGewerbe ∧
+    arbeitskraefteUeberlassung ⟨2026, 12, 25⟩ arbeiter { keine with z1 := some ⟨.nein, .ja, .ja, 2027, [⟨⟨2027, 7, 1⟩, ⟨2027, 8, 31⟩⟩]⟩ } = some .brauchtGewerbe ∧
+    arbeitskraefteUeberlassung ⟨2026, 12, 25⟩ arbeiter { keine with z1 := some ⟨.ja, .ja, .nein, 2027, [⟨⟨2027, 7, 1⟩, ⟨2027, 8, 31⟩⟩]⟩ } = some .brauchtGewerbe ∧
+    arbeitskraefteUeberlassung ⟨2026, 12, 25⟩ arbeiter { keine with z1 := some ⟨.ja, .ja, .ja, 2027, [⟨⟨2027, 1, 1⟩, ⟨2027, 7, 1⟩⟩]⟩ } = some .brauchtGewerbe := by
+  decide +kernel
+
+open GewO.Handwerk131 in
+/-- **Frage:** Darf ein Zahntechniker bei Ihnen im Mund einen Abdruck machen?
+    **Antwort:** Ja, im Einzelfall, aber nur in der Ordination Ihres Zahnarztes und in dessen Auftrag. Er braucht die Berechtigung zum
+    Handwerk und die Meisterprüfung, und es geht um abnehmbaren Zahnersatz. Außerhalb der Ordination darf er das nicht. -/
+theorem frage_zahntechniker_abdruck :
+    zahntechnikerImMund ⟨2026, 12, 25⟩ muster148 .abformung = some .nebenrecht ∧
+    zahntechnikerImMund ⟨2026, 12, 25⟩ { muster148 with einzelfall := false } .abformung = some .ausDieserStelleNicht ∧
+    zahntechnikerImMund ⟨2026, 12, 25⟩ { muster148 with auftragDesZahnarztes := false } .abformung = some .ausDieserStelleNicht ∧
+    zahntechnikerImMund ⟨2026, 12, 25⟩ { muster148 with handwerkBerechtigt := false } .abformung = some .ausDieserStelleNicht ∧
+    zahntechnikerImMund ⟨2026, 12, 25⟩ { muster148 with meisterpruefungBestanden := false } .abformung = some .ausDieserStelleNicht ∧
+    zahntechnikerImMund ⟨2026, 12, 25⟩ { muster148 with abnehmbarerZahnersatz := false } .abformung = some .ausDieserStelleNicht ∧
+    zahntechnikerImMund ⟨2026, 12, 25⟩ { muster148 with ordinationDesBeauftragenden := false } .abformung = some .verboten := by
+  decide
+
+open GewO.Handwerk131 in
+/-- **Frage:** Darf ein Steinmetz nach einem Todesfall unaufgefordert zu Ihnen kommen, um einen Grabstein zu verkaufen?
+    **Antwort:** Nein. Er darf Hinterbliebene nur auf deren ausdrückliche Aufforderung hin aufsuchen. Bestellungen darf er in seinem Betrieb
+    oder bei diesem erlaubten Besuch entgegennehmen. -/
+theorem frage_steinmetz_nach_todesfall :
+    aufsuchenHinterbliebene ⟨2026, 12, 25⟩ true true .keine = some .verboten ∧
+    aufsuchenHinterbliebene ⟨2026, 12, 25⟩ true true .ausdruecklichAnDenBetrieb = some .gestattet ∧
+    bestellungEntgegennehmen ⟨2026, 12, 25⟩ true .betriebsstaette = some .gestattet ∧
+    bestellungEntgegennehmen ⟨2026, 12, 25⟩ true .beimZulaessigenBesuch = some .gestattet ∧
+    bestellungEntgegennehmen ⟨2026, 12, 25⟩ true .anderswo = some .verboten := by
   decide
 
 open GewO.Adressverlag151 in

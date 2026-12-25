@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GewO.Gewerbe
 import AustrianLawLean.GewO.Entziehung87
+import AustrianLawLean.GewO.EntzugNachWegfall
 import AustrianLawLean.GewO.Uebergang11
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.GewO.Aussage
@@ -87,7 +88,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Annahmen
 
-* Zum Wegfall der Versicherung mit sofort nachgewiesener neuer Versicherung steht die Spannung zwischen § 99 Abs 10 und § 87 Abs 1 Z 4d im Modul zur Entziehung; `entzugInDerFrist` sagt dazu nichts.
+* Zum Wegfall der Versicherung mit sofort nachgewiesener neuer Versicherung steht die Spannung zwischen § 99 Abs 10 und § 87 Abs 1 Z 4d im Modul zur Entziehung; `entzugInDerFrist` antwortet in diesem Fall `offen`.
 * Die zwei Monate des § 99 Abs 10 zählen ab dem Wegfall oder ab der Einleitung des Verfahrens; zwischen beiden Rechnungen ist offen.
 * Die zwei Monate gegenüber Dritten (§ 99 Abs 9) laufen ohne Verschiebung; am Tag des Ablaufs selbst wirkt der Umstand noch nicht.
 * Der Selbstbehalt von fünf vH bezieht sich auf die vorgeschriebene Mindestsumme je Schadensfall.
@@ -117,6 +118,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.GewO (Aussage)
+open AustrianLawLean.GewO.EntzugNachWegfall (entzugBinnenZweiMonaten)
 
 /-- Beginn der gelesenen Fassung des § 95. -/
 def fassung95 : Datum := ⟨2007, 1, 1⟩
@@ -402,16 +404,14 @@ def wirktGegenDritte (tag anzeigeDesVersicherers : Datum) : Option Bool :=
   seit fassung99 tag (Datum.lt (Datum.plusMonate anzeigeDesVersicherers 2) tag)
 
 /-- **§ 99 Abs 10 Satz 1:** Wird keine neue Versicherung unverzüglich nachgewiesen, ist längstens binnen zwei Monaten zu entziehen (ab Wegfall gerechnet: ja; nur ab Einleitung gerechnet: offen). Mit sofort
-    nachgewiesener neuer Versicherung verlangt Abs 10 keine Entziehung (`nichtGeregelt`, vergleiche § 87 Abs 1 Z 4d).
+    nachgewiesener neuer Versicherung ist offen, ob zu entziehen ist: Abs 10 verlangt die Entziehung nur ohne neuen Nachweis, § 87 Abs 1 Z 4d schon beim Wegfall. Der Baustein steht
+    in `GewO/EntzugNachWegfall`.
     * @key 10007517/p99/abs10/satz1 -/
 def entzugInDerFrist (tag wegfall einleitung bescheid : Datum) (neueUnverzueglichNachgewiesen : Bool) : Option (Aussage Wertung) :=
   seit fassung99 tag (
-    if neueUnverzueglichNachgewiesen then .nichtGeregelt
-    else .gilt (match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate wegfall 2) bescheid with
-      | .ja => .ja
-      | _ => match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einleitung 2) bescheid with
-        | .nein => .nein
-        | _ => .offen))
+    match entzugBinnenZweiMonaten wegfall einleitung bescheid neueUnverzueglichNachgewiesen with
+    | .offen => .gilt .offen
+    | .entzugInDerFrist w => .gilt w)
 
 /-! ## Sätze -/
 
@@ -491,7 +491,7 @@ theorem wegfall_der_versicherung :
     entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 4⟩ false = some (.gilt .ja) ∧
     entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 8⟩ false = some (.gilt .offen) ∧
     entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 13⟩ false = some (.gilt .nein) ∧
-    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 4⟩ true = some .nichtGeregelt ∧
+    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 4⟩ true = some (.gilt .offen) ∧
     AustrianLawLean.GewO.Entziehung87.grundZ4d ⟨2026, 1, 1⟩ true false true = some .offen := by decide +kernel
 
 theorem stichtage_baumeister :
