@@ -137,9 +137,11 @@ inductive Beendigung where
   deriving DecidableEq, Repr
 
 /-- § 38 Abs 3 Z 1: Kündigung innerhalb von zwei Jahren nach dem Ereignis (Eheschließung, Geburt, Annahme, Übernahme in
-Pflege), der letzte Tag der zwei Jahre zählt mit und rückt von einem freien Tag auf den nächsten Werktag. -/
+Pflege), der letzte Tag der zwei Jahre zählt mit und rückt von einem freien Tag auf den nächsten Werktag. Ein Ereignis
+vor 2000 rechnet das Modell nicht (`offen`). -/
 def innerhalbZweiJahre (ereignis kuendigung : Datum) : Wertung :=
-  if Datum.lt kuendigung ereignis then .nein
+  if Datum.lt ereignis ⟨2000, 1, 1⟩ then .offen
+  else if Datum.lt kuendigung ereignis then .nein
   else (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusJahre ereignis 2).toTag).rechtzeitig kuendigung.toTag
 
 /-- § 38 Abs 3 Z 2: Kündigung spätestens drei Monate vor Ablauf des Karenzurlaubes (`karenzEnde`: letzter Tag). Liegen die drei
