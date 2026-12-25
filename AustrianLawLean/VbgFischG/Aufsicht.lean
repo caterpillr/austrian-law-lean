@@ -38,6 +38,8 @@ Vermutung der Unverlässlichkeit (`LVB40007514`, am 31. Dezember 2021 gelesen). 
 * **Drei Jahre vor der Bestellung:** Gezählt werden Bestrafungen an oder nach dem Tag drei Jahre vor der Bestellung und vor oder
   an ihrem Tag. Ob der Tag, der genau drei Jahre zurückliegt, noch dazugehört, sagt der Text nicht: Dort ist die Verlässlichkeit
   offen, wenn es auf ihn ankommt.
+* **„Inländer“ (§ 20 Abs 3 lit a):** Das Gesetz erklärt den Begriff nicht; wer dazugehört, ist Eingabe. Ob Unionsrecht eine
+  Gleichstellung verlangt, ist nicht geprüft.
 * **Gründe in lit c:** Greift keine Vermutung nach Abs 4, bleibt die Verlässlichkeit eine Wertung.
 * **Gerichtlich strafbare Taten:** § 30 bestimmt nichts Abweichendes; nach § 22 Abs 1 VStG (`NOR40147707`) ist die Tat dann keine
   Verwaltungsübertretung (etwa vorsätzliches Fischen in fremdem Fischereirecht, § 137 StGB). Ob das zutrifft, ist Eingabe.
@@ -53,7 +55,7 @@ Abfragen am 25. Dezember 2026 (VwGH und Justiz, Suchwort ‚Fischereiaufseher‘
 
 * **Drei Bestrafungen schaden, zwei nicht (`verlaesslich_drei_strafen`):** Mehr als zwei Bestrafungen in drei Jahren schließen die
   Bestellung aus, auch bei sonst bejahter Eignung.
-* **Auslandsbürger (`bestellbar_kein_inlaender`):** Wer nicht Inländer ist, kann nicht bestellt werden, auch wenn alle Wertungen
+* **Nur Inländer (`bestellbar_kein_inlaender`):** Wer nicht Inländer ist, kann nicht bestellt werden, auch wenn alle Wertungen
   offen sind.
 
 ## Nicht modelliert
@@ -152,7 +154,7 @@ def bestellbar (bestellung : Datum) (b : Bewerber) : Option Wertung :=
   (verlaesslich bestellung b.vorgeschichte b.geeignet).map fun v =>
     und (ofBool (b.inlaender && b.fischerausweis && decide (18 ≤ Datum.lebensalter b.geburt bestellung))) (und v b.fachlich)
 
-/-- Ohne Staatsbürgerschaft keine Bestellung, auch wenn die Wertungen offen sind. (Ausgewiesen: entfaltet die Definition.) -/
+/-- Wer nicht Inländer ist, kann nicht bestellt werden, auch wenn die Wertungen offen sind. (Ausgewiesen: entfaltet die Definition.) -/
 theorem bestellbar_kein_inlaender (t : Datum) (b : Bewerber) (h : b.inlaender = false) (hs : Datum.lt t standAufseher = false) :
     bestellbar t b = some nein := by
   simp [bestellbar, verlaesslich, hs, h, und, ofBool]

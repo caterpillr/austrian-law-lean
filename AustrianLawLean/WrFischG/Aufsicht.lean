@@ -104,7 +104,8 @@ example : gastkarteGilt ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = some ja ∧ gastkart
     gastkarteGilt ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = some offen ∧ gastkarteGilt ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ = some nein ∧
     gastkarteGilt ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = some nein ∧ gastkarteGilt ⟨2021, 6, 1⟩ ⟨2021, 6, 2⟩ = none := by decide +kernel
 
-/-- § 29 Abs 4: letzter Tag für das Verzeichnis der im Jahr `jahr` ausgegebenen Gastkarten.
+/-- § 29 Abs 4: der im Text genannte Kalendertag für das Verzeichnis der im Jahr `jahr` ausgegebenen Gastkarten. Ob sich die Frist
+verschiebt, wenn er auf einen freien Tag fällt, ist offen wie bei der Fangstatistik (Lesarten im Kopf) und hier nicht gerechnet.
 
 @key p29/abs4 -/
 def gastkartenVerzeichnisBis (jahr : Nat) : Option Datum := if jahr < 2022 then none else some ⟨jahr + 1, 1, 31⟩

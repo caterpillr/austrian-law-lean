@@ -46,6 +46,8 @@ antworten die Funktionen mit `none`.
   Pachtende: diesen Tag minus die Monate (`GesbR.minusMonate`, Klemmregel), davon der Vortag. Bei Pachtende am 30. Juni ist der letzte
   Tag für drei Monate der 31. März. Fällt er auf einen freien Tag, ist zwischen ihm und dem vorangehenden Tag offen
   (`Fristfunktion.rueckwaertsBehoerde`).
+* **§§ 17 bis 21:** Sie stehen bei den Pachtrevieren, die der Magistrat verpachtet (§§ 14, 15), und sind nur dafür gelesen; ob
+  etwa § 20 Abs 3 auch für verpachtete Eigenreviere gilt, sagt der Text nicht.
 * **Randfall:** Bei Pachtende 30. Mai oder 30. Dezember liegen wegen der Klemmregel Tage (etwa der 28. Februar), die plus drei
   Monate noch vor dem Ablauf liegen; das Modell zählt sie nach der genannten Rechnung als verspätet.
 * **Letztes Pachtjahr:** die zwölf Monate bis zum Pachtende; früher gestellt wirkt das Begehren nicht.

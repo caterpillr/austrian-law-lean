@@ -61,7 +61,7 @@ theorem frage_wien_verlaengerung :
     begehrenRechtzeitig kalender2026 144 141 ⟨2027, 10, 1⟩ ⟨2027, 12, 31⟩ = some nein := by decide +kernel
 
 open AustrianLawLean.WrFischG.Pacht in
-/-- **Frage:** Der Pächter eines Wiener Reviers ist am 10. Februar 2026 gestorben und niemand hat erklärt, die Pacht vorläufig
+/-- **Frage:** Der Pächter eines Wiener Pachtreviers ist am 10. Februar 2026 gestorben und niemand hat erklärt, die Pacht vorläufig
 fortzusetzen. Ist die Verpachtung am 1. Juni 2026 erloschen? **Antwort:** Ja. Sie erlischt drei Monate nach dem Tod (§ 20 Abs 3);
 weil der 10. Mai 2026 ein Sonntag ist, endet die Frist für die Erklärung am 11. Mai (Lesart: § 33 Abs 2 AVG). -/
 theorem frage_wien_tod :
