@@ -706,6 +706,8 @@ import AustrianLawLean.BgldJagdG.Wildschaden
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
+import AustrianLawLean.BgldRDG.Kosten
+import AustrianLawLean.BgldRDG.Strafen
 import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldStrG.Bauabstand
@@ -1969,6 +1971,7 @@ import AustrianLawLean.Fragen.Register
 import AustrianLawLean.Fragen.Reisepass
 import AustrianLawLean.Fragen.Rettungsdienst
 import AustrianLawLean.Fragen.Rettungsdienst3
+import AustrianLawLean.Fragen.Rettungsdienst4
 import AustrianLawLean.Fragen.RueckforderungAllaussagen
 import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.Sammlungen
