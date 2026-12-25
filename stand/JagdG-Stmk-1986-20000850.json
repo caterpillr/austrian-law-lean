@@ -60,6 +60,200 @@
       "dateien": [
         "AustrianLawLean/StmkJagdG/Jagdkarte.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40032034",
+      "hash": "sha256:c8cf9dfefad53e904cddfe9fac76008943a96e8879d008967edbe3acc45fe05a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40032035",
+      "hash": "sha256:e5677508874ceffe65c913935761fd097da4e391227b40d64b8e6553342c632c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40018178",
+      "hash": "sha256:65d29a849377d01111fda37959312c8e2fae620a4e18576cfeb5a1428689eb1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40032037",
+      "hash": "sha256:d50a985f4a9b71b108d04fbab1b030f6ebfd73e4107fab3815a9e61c32995b0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40018181",
+      "hash": "sha256:84f471acf90db4bf4f3ca36e8f4074e149fc0b56dc8622ef27ab582672a95839",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40036277",
+      "hash": "sha256:08cf48696c7b33db8e5026e19ecb36fe56c09e6873a53977747aabae3ca99831",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40018179",
+      "hash": "sha256:0080e4e0afedb4692ad1ab28b22b8d03179656ca138201402d4f0c4ff4450bef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40018184",
+      "hash": "sha256:755dfb38e8605ad8f08598e9e597aaa14628a7e0dbc2b3d4285af4a71874f72f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40032038",
+      "hash": "sha256:f2b8b18f87e8747b5d2daa566b233d34a42e5a418ae50e257e88d80803479954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40018189",
+      "hash": "sha256:5e791464bc892aa9667668fd369df69db2314df8bae33617ba5aa6dd93b7e4d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "82e",
+      "dokumentnummer": "LST40018078",
+      "hash": "sha256:986852ce7e663d9813a1fe61d80b695733fdb27ccb225b9f3f34068928a6dbdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "82g",
+      "dokumentnummer": "LST40033389",
+      "hash": "sha256:1474cbb712ab2ac9e32e75cf42d5fd0a61d630b2ed51e8961b514aa6aeafeb7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pacht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk 1986 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk 1986 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdgebiet.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JagdG Stmk 1986 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Pacht.lean"
+      ]
     }
   ]
 }
