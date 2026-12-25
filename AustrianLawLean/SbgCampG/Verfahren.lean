@@ -81,6 +81,8 @@ structure Gruende where
   gefahr : Wertung
   /-- Z 3: keine Bewilligung oder wesentlich abgewichen. -/
   ohneBewilligung : Bool
+  /-- Ein Wohnmobil-Campingplatz braucht keine Bewilligung (§ 12a Abs 1): Z 3 greift dann nicht. -/
+  wohnmobilPlatz : Bool
   /-- Z 4: Bestrafungen mit Rahmen 10 000 Euro für Taten ab dem 1. August 2026. -/
   strafen10 : Nat
   /-- Z 4: Bestrafungen mit Rahmen 25 000 Euro für Taten ab dem 1. August 2026. -/
@@ -101,12 +103,13 @@ def z4Schwelle (g : Gruende) : Wertung :=
 def einstellungsgrund (stichtag : Datum) (verfahrenAlt : Bool) (g : Gruende) : Option Wertung :=
   if Datum.lt stichtag inKraft then none
   else
-    let alt := Wertung.oder (Wertung.ofBool (g.auftragNichtEntsprochen || g.ohneBewilligung)) g.gefahr
+    let ohne := g.ohneBewilligung && !(g.wohnmobilPlatz && !Datum.lt stichtag novelle2026)
+    let alt := Wertung.oder (Wertung.ofBool (g.auftragNichtEntsprochen || ohne)) g.gefahr
     some (if Datum.lt stichtag novelle2026 || verfahrenAlt then alt
       else alt.oder ((z4Schwelle g).und g.weiteresBefuerchtet))
 
 /-- Ein Betrieb ohne jeden Grund. -/
-def musterGruende : Gruende := ⟨false, .nein, false, 0, 0, 0, .ja⟩
+def musterGruende : Gruende := ⟨false, .nein, false, false, 0, 0, 0, .ja⟩
 
 theorem z4_schwelle :
     einstellungsgrund ⟨2026, 9, 1⟩ false { musterGruende with strafen10 := 2 } = some .nein ∧
@@ -123,6 +126,7 @@ theorem andere_gruende :
     einstellungsgrund ⟨2015, 1, 1⟩ false { musterGruende with auftragNichtEntsprochen := true } = some .ja ∧
       einstellungsgrund ⟨2015, 1, 1⟩ false { musterGruende with ohneBewilligung := true } = some .ja ∧
       einstellungsgrund ⟨2015, 1, 1⟩ false { musterGruende with gefahr := .offen } = some .offen ∧
+      einstellungsgrund ⟨2026, 9, 1⟩ false { musterGruende with ohneBewilligung := true, wohnmobilPlatz := true } = some .nein ∧
       einstellungsgrund ⟨2015, 1, 1⟩ false musterGruende = some .nein := by
   decide +kernel
 
@@ -131,21 +135,26 @@ theorem andere_gruende :
 /-- § 12 Abs 1: warum das Betriebsrecht erlöschen kann. `nichtAusgeuebt` zählt volle Monate, `verlaengert` die Verlängerung nach Abs 3. -/
 inductive Anlass where
   | verzicht
-  | einstellungAngeordnet
+  | einstellungAngeordnet (gaenzlich befristet : Bool)
   | nichtAusgeuebt (monate : Nat) (bescheid verlaengert : Bool)
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 1: ist das Betriebsrecht erloschen? -/
-def betriebsrechtErloschen : Anlass → Bool
-  | .verzicht => true
-  | .einstellungAngeordnet => true
-  | .nichtAusgeuebt monate bescheid verlaengert => bescheid && decide ((if verlaengert then 60 else 36) < monate)
+/-- § 12 Abs 1: ist das Betriebsrecht erloschen? Bei einer nur teilweisen oder befristeten Einstellung (§ 11 Abs 3) sagt lit b nichts Näheres:
+    `offen`. -/
+def betriebsrechtErloschen : Anlass → Wertung
+  | .verzicht => .ja
+  | .einstellungAngeordnet gaenzlich befristet => if gaenzlich && !befristet then .ja else .offen
+  | .nichtAusgeuebt monate bescheid verlaengert => Wertung.ofBool (bescheid && decide ((if verlaengert then 60 else 36) < monate))
 
 theorem erloeschen_nur_mit_bescheid :
-    betriebsrechtErloschen (.nichtAusgeuebt 120 false false) = false ∧ betriebsrechtErloschen (.nichtAusgeuebt 36 true false) = false ∧
-      betriebsrechtErloschen (.nichtAusgeuebt 37 true false) = true ∧ betriebsrechtErloschen (.nichtAusgeuebt 60 true true) = false ∧
-      betriebsrechtErloschen (.nichtAusgeuebt 61 true true) = true ∧ betriebsrechtErloschen .verzicht = true ∧
-      betriebsrechtErloschen .einstellungAngeordnet = true := by
+    betriebsrechtErloschen (.nichtAusgeuebt 120 false false) = .nein ∧ betriebsrechtErloschen (.nichtAusgeuebt 36 true false) = .nein ∧
+      betriebsrechtErloschen (.nichtAusgeuebt 37 true false) = .ja ∧ betriebsrechtErloschen (.nichtAusgeuebt 60 true true) = .nein ∧
+      betriebsrechtErloschen (.nichtAusgeuebt 61 true true) = .ja ∧ betriebsrechtErloschen .verzicht = .ja := by
+  decide
+
+theorem erloeschen_durch_einstellung :
+    betriebsrechtErloschen (.einstellungAngeordnet true false) = .ja ∧ betriebsrechtErloschen (.einstellungAngeordnet false false) = .offen ∧
+      betriebsrechtErloschen (.einstellungAngeordnet true true) = .offen := by
   decide
 
 /-- § 12 Abs 2 und 3: sind die Einrichtungen am `beseitigt` rechtzeitig entfernt? Längstens drei Jahre ab Erlöschen, verlängert fünf. Die
@@ -163,22 +172,28 @@ theorem beseitigung_grenze :
 
 /-- Was aufgestellt werden soll. -/
 inductive Unterkunft where
-  | wohnmobil
+  /-- `festerTank`: mit fest verbautem, geschlossenem Abwasser- und Fäkaltank oder Kassettentoilette (§ 2 Z 2a). -/
+  | wohnmobil (festerTank : Bool)
   | zelt
   | wohnwagen
   | mobilheim
   | zubehoer
   deriving DecidableEq, Repr
 
-/-- § 12a Abs 4: darf die Unterkunft auf einem Wohnmobil-Campingplatz aufgestellt werden? Zubehör meint das zu Zelten, Wohnwagen und
-    Mobilheimen. `none` vor dem 1. August 2026 (den Abschnitt gibt es seit dann). -/
-def aufWohnmobilPlatz (stichtag : Datum) (u : Unterkunft) : Option Bool :=
-  if Datum.lt stichtag novelle2026 then none else some (decide (u = .wohnmobil))
+/-- § 12a Abs 4 und § 2 Z 2a: darf die Unterkunft auf einem Wohnmobil-Campingplatz aufgestellt werden? Zubehör meint das zu Zelten, Wohnwagen und
+    Mobilheimen. Ein Wohnmobil ohne festen Tank oder Kassettentoilette liegt außerhalb des Zwecks des Platzes, ein Verbot steht nicht da: `offen`.
+    `none` vor dem 1. August 2026 (den Abschnitt gibt es seit dann). -/
+def aufWohnmobilPlatz (stichtag : Datum) (u : Unterkunft) : Option Wertung :=
+  if Datum.lt stichtag novelle2026 then none else some (match u with
+    | .wohnmobil true => .ja
+    | .wohnmobil false => .offen
+    | _ => .nein)
 
 theorem wohnmobil_nur_wohnmobil :
-    aufWohnmobilPlatz ⟨2026, 9, 1⟩ .wohnmobil = some true ∧ aufWohnmobilPlatz ⟨2026, 9, 1⟩ .zelt = some false ∧
-      aufWohnmobilPlatz ⟨2026, 9, 1⟩ .wohnwagen = some false ∧ aufWohnmobilPlatz ⟨2026, 9, 1⟩ .mobilheim = some false ∧
-      aufWohnmobilPlatz ⟨2026, 9, 1⟩ .zubehoer = some false ∧ aufWohnmobilPlatz ⟨2026, 7, 31⟩ .zelt = none := by
+    aufWohnmobilPlatz ⟨2026, 9, 1⟩ (.wohnmobil true) = some .ja ∧ aufWohnmobilPlatz ⟨2026, 9, 1⟩ (.wohnmobil false) = some .offen ∧
+      aufWohnmobilPlatz ⟨2026, 9, 1⟩ .zelt = some .nein ∧ aufWohnmobilPlatz ⟨2026, 9, 1⟩ .wohnwagen = some .nein ∧
+      aufWohnmobilPlatz ⟨2026, 9, 1⟩ .mobilheim = some .nein ∧ aufWohnmobilPlatz ⟨2026, 9, 1⟩ .zubehoer = some .nein ∧
+      aufWohnmobilPlatz ⟨2026, 7, 31⟩ .zelt = none := by
   decide
 
 /-- Vier Wochen ab vollständiger Anzeige. -/

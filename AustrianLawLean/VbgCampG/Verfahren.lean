@@ -31,19 +31,19 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 * **Ein getilgtes Urteil zählt nicht (`urteil_getilgt`):** Ein Urteil nach lit a schadet nur, wenn es weder getilgt ist noch der beschränkten Auskunft unterliegt.
 * **Drei Strafen allein reichen nicht (`drei_strafen`):** Lit b braucht zusätzlich die Befürchtung weiteren vorschriftswidrigen Verhaltens; bei lit b kann die Behörde mit Androhung oder Befristung auskommen.
 * **Acht Wochen (`dauer_grenze`):** 56 Tage sind auf jedem Standplatz zulässig, 57 nur auf einem Dauerstandplatz.
-* **Ein Bodenbelag ist eine bauliche Anlage (`bodenbelag_vwgh`):** nach VwGH Ra 2024/06/0105 zulässig nur, soweit er unter eine Ausnahme fällt.
+* **Ein Bodenbelag ist eine bauliche Anlage (`bodenbelag_anlage`):** nach VwGH Ra 2024/06/0105 zulässig nur, soweit er unter eine Ausnahme fällt (die Einordnung als Anlage ist Rechtsprechung, die Folge ergibt sich aus § 9 Abs 1).
 * **Seit Juli 2026 sind Unterbauten und Anbauten nicht mehr an den Eingang gebunden (`anbau_eingang`).**
 
 **Annahmen (Lesarten):** (1) Bei § 9 Abs 2 sind kurze Unterbrechungen Teil der Tagezahl. (2) ‚Bauteil‘ und seine Eigenschaften (Fundamente, demontierbar, Lage) sind Tatsachen des Aufrufers; die Flächengrenzen (`VbgCampG.Bewilligung`, § 2 Abs 7 und eine Verordnung nach § 2 Abs 8) prüft dieses Modul nicht. (3) § 12 Abs 2 lit a erfasst auch ‚Teile desselben‘; das Modell spricht von der Sperre des Betroffenen.
 
 ## Nicht modelliert
 
-Die juristische Person (§ 7 Abs 3), der Platzwart (§ 10 Abs 1), die Sauberkeit und die Meldung einer ansteckenden Krankheit (§ 10 Abs 2 und 3), die Platzordnung (§ 8), zusätzliche Auflagen (§ 11), die Einstellung und das Ruhen (§ 13), die Ersatzfreiheit und die Bundespolizei (§§ 16 bis 18) und die frühere Fassung vor 2018.
+Die Flächengrenze von 45 m² je Wohnwagen samt Bestandteilen und Anlagen, die § 9 Abs 1 bis 10. Juli 2026 selbst nannte. Die juristische Person (§ 7 Abs 3), der Platzwart (§ 10 Abs 1), die Sauberkeit und die Meldung einer ansteckenden Krankheit (§ 10 Abs 2 und 3), die Platzordnung (§ 8), zusätzliche Auflagen (§ 11), die Einstellung und das Ruhen (§ 13), die Ersatzfreiheit und die Bundespolizei (§§ 16 bis 18) und die frühere Fassung vor 2018.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 7 Abs 1 und 2, § 9 Abs 1 bis 3, § 12 Abs 1 und 2 VbgCampG | `urteil_getilgt`, `drei_strafen`, `dauer_grenze`, `bodenbelag_vwgh`, `sperre_stufen`
+-- Modultabelle: § 7 Abs 1 und 2, § 9 Abs 1 bis 3, § 12 Abs 1 und 2 VbgCampG | `urteil_getilgt`, `drei_strafen`, `dauer_grenze`, `anbau_eingang`, `sperre_stufen`
 
 namespace AustrianLawLean.VbgCampG.Verfahren
 
@@ -107,6 +107,7 @@ def anordnung (stichtag : Datum) (i : Inhaber) (mildereGenuegt : Wertung) : Opti
       | .ja => .androhenOderBefristen
       | .nein => .untersagen
       | .offen => .offen
+    | .offen, .ja => if mildereGenuegt = .nein then .untersagen else .offen
     | _, _ => .offen)
 
 /-- Ein volljähriger, entscheidungsfähiger Inhaber ohne Befund. -/
@@ -129,7 +130,8 @@ theorem drei_strafen :
       anordnung ⟨2026, 1, 1⟩ { musterInhaber with bestrafungen := 3, weiteresBefuerchtet := .ja } .nein = some .untersagen ∧
       anordnung ⟨2026, 1, 1⟩ { musterInhaber with bestrafungen := 2, weiteresBefuerchtet := .ja } .nein = some .keine ∧
       anordnung ⟨2026, 1, 1⟩ { musterInhaber with bestrafungen := 3, weiteresBefuerchtet := .offen } .ja = some .offen ∧
-      anordnung ⟨2026, 1, 1⟩ { musterInhaber with urteilNachLitA := true } .ja = some .untersagen := by
+      anordnung ⟨2026, 1, 1⟩ { musterInhaber with urteilNachLitA := true } .ja = some .untersagen ∧
+      anordnung ⟨2026, 1, 1⟩ { musterInhaber with sonstigesVerhalten := .offen, bestrafungen := 3, weiteresBefuerchtet := .ja } .nein = some .untersagen := by
   decide
 
 /-! ## Aufstellen länger als acht Wochen (§ 9 Abs 2) -/
@@ -189,9 +191,10 @@ theorem dach_fundamente :
       bauteilZulaessig ⟨2026, 8, 1⟩ .einfriedung = some false := by
   decide
 
-/-- VwGH Ra 2024/06/0105: ein Bodenbelag ist eine bauliche Anlage, ohne Ausnahme also unzulässig; unter dem Vorzelt ist er ein Unterbau. -/
-theorem bodenbelag_vwgh :
-    bauteilZulaessig ⟨2025, 1, 1⟩ .sonstigeAnlage = some false ∧ bauteilZulaessig ⟨2025, 1, 1⟩ (.unterbauImVorzelt true) = some true := by
+/-- VwGH Ra 2024/06/0105: ein Bodenbelag ist eine bauliche Anlage; er ist nur zulässig, soweit er unter eine Ausnahme fällt (der Rechtssatz nennt
+    als Beispiel aus den Materialien den Sitzplatz mit Bodenbelag im Eingangsbereich als Anbau nach lit b). Ausgewiesen: folgt aus der Definition. -/
+theorem bodenbelag_anlage :
+    bauteilZulaessig ⟨2025, 1, 1⟩ .sonstigeAnlage = some false ∧ bauteilZulaessig ⟨2025, 1, 1⟩ (.anbau true) = some true := by
   decide
 
 /-! ## Mängel und Sperre (§ 12) -/
@@ -221,6 +224,7 @@ def massnahme (stichtag : Datum) (l : Lage) : Option Massnahme :=
   if Datum.lt stichtag ⟨2018, 1, 1⟩ then none
   else some (
     if l.ohneBewilligung || l.inhaberUntersagt then .sperren
+    else if l.mangelhaft && l.auftragEntsprochen == some false then .sperren
     else match l.lebensgefahr with
       | .ja => .sperren
       | .offen => .offen
@@ -239,6 +243,7 @@ theorem sperre_stufen :
       massnahme ⟨2026, 1, 1⟩ ⟨false, none, false, true, .nein⟩ = some .sperren ∧
       massnahme ⟨2026, 1, 1⟩ ⟨false, none, false, false, .ja⟩ = some .sperren ∧
       massnahme ⟨2026, 1, 1⟩ ⟨false, none, false, false, .offen⟩ = some .offen ∧
+      massnahme ⟨2026, 1, 1⟩ ⟨true, some false, false, false, .offen⟩ = some .sperren ∧
       massnahme ⟨2026, 1, 1⟩ ⟨false, none, false, false, .nein⟩ = some .keine ∧
       massnahme ⟨2017, 12, 31⟩ ⟨true, none, false, false, .nein⟩ = none := by
   decide
