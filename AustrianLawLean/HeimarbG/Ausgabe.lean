@@ -78,7 +78,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.HeimarbG.Ausgabe
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
-open AustrianLawLean.HeimarbG.Nachweise (gilt seit2009 seit2017)
+open AustrianLawLean.HeimarbG.Nachweise (gilt seit2009 seit2017 zaehlbar)
 
 /-! ## Arbeitsmenge (§ 14 Abs 2) -/
 
@@ -199,7 +199,7 @@ theorem hinweis_nur_erstmalig :
 /-- § 17 Abs 2 Satz 2: Wurde schon vorher vergeben, ist binnen einer Woche nach Inkrafttreten der Vorschriften neu anzuzeigen (Ende nach der
     Regel `r`). `none` vor dem 1. 8. 2009. -/
 def neueAnzeigeRechtzeitig (r : Regel) (k : Fristkalender) (inkraft anzeige : Datum) : Option Wertung :=
-  if !gilt seit2009 inkraft then none
+  if !gilt seit2009 inkraft || !zaehlbar anzeige then none
   else some ((r.ende k (Datum.toTag (Datum.plusTage inkraft 7))).rechtzeitig (Datum.toTag anzeige))
 
 /-- Vorschriften in Kraft am Freitag, 1. 1. 2027: Die Woche endet am Freitag, 8. 1.; am 9. nicht mehr. -/

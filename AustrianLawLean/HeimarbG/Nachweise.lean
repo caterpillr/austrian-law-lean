@@ -90,6 +90,9 @@ def seit2024 : Datum := ⟨2024, 3, 28⟩
 /-- Gilt die Fassung am Stichtag? -/
 def gilt (ab stichtag : Datum) : Bool := Datum.le ab stichtag
 
+/-- Tageszahlen (`Datum.toTag`) stimmen erst ab 2000; für frühere Tage geben die Fristfunktionen `none`. -/
+def zaehlbar (d : Datum) : Bool := Datum.le ⟨2000, 1, 1⟩ d
+
 /-! ## Inhalt der Meldung (§ 5 Abs 2 und 3) -/
 
 /-- § 5 Abs 2 und 3 HeimarbG: die Angaben der Meldung, vier über den Auftraggeber, vier über den Heimarbeiter. -/
@@ -118,7 +121,7 @@ theorem meldung_vollstaendig_grenze :
 
 /-- § 5 Abs 5 Satz 1: rechtzeitig vorgelegt ist die Liste des Jahres `jahr` bis zum 15. Jänner (Lesart 1 zur Verschiebung). `none` vor 2017. -/
 def jahreslisteRechtzeitig (r : Regel) (k : Fristkalender) (jahr : Nat) (vorlage : Datum) : Option Wertung :=
-  if gilt seit2017 ⟨jahr, 1, 15⟩ then
+  if gilt seit2017 ⟨jahr, 1, 15⟩ && zaehlbar vorlage then
     some ((r.ende k (Datum.toTag ⟨jahr, 1, 15⟩)).rechtzeitig (Datum.toTag vorlage))
   else none
 
@@ -193,7 +196,7 @@ theorem altverhaeltnis_nur_auf_verlangen :
 /-- § 8 Abs 1c: Ist die Aushändigung innerhalb von zwei Monaten ab dem Verlangen (§ 902 Abs 2 ABGB, Ende nach der Regel `r`, Lesart) rechtzeitig?
     `none` für ein Verlangen vor dem 28. 3. 2024. -/
 def dienstzettelFristRechtzeitig (r : Regel) (k : Fristkalender) (verlangen aushaendigung : Datum) : Option Wertung :=
-  if !gilt seit2024 verlangen then none
+  if !gilt seit2024 verlangen || !zaehlbar aushaendigung then none
   else some ((r.ende k (Datum.toTag (Datum.plusMonate verlangen 2))).rechtzeitig (Datum.toTag aushaendigung))
 
 /-- Verlangen am 31. 12. 2026: zwei Monate enden am 28. Februar 2027 (Klemmregel), ein Sonntag; mit Art 5 EuFrÜb genügt der 1. März. -/
@@ -201,7 +204,8 @@ theorem dienstzettel_frist_grenze :
     dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = some .ja ∧
     dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = some .nein ∧
     dienstzettelFristRechtzeitig Regel.zivilrecht (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = some .ja ∧
-    dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2024, 3, 27⟩ ⟨2024, 4, 1⟩ = none := by decide +kernel
+    dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2024, 3, 27⟩ ⟨2024, 4, 1⟩ = none ∧
+    dienstzettelFristRechtzeitig .keine (argKalender .offen) ⟨2026, 12, 31⟩ ⟨1999, 12, 31⟩ = none := by decide +kernel
 
 /-- § 8 Abs 1a: die Änderung ist unverzüglich, spätestens am Tag ihres Wirksamwerdens schriftlich mitzuteilen. `durchGesetz`: keine Pflicht.
     Ob eine frühere Mitteilung „unverzüglich“ war, sagt das Modell nicht: Vor oder am Wirksamkeitstag ist sie nicht verspätet (`offen`),
