@@ -40,12 +40,14 @@ Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 33a, 33b und 33c sind alle Treff
 * **Nur die Schließung kostet das Gewerbe** (`uwg_gewerbe_endet`), der Umzug nicht.
 * **Drei Jahre Sperre, auch über eine Gesellschaft** (`uwg_drei_jahre_sperre`): Als Angestellter darf man im selben Ort weiterarbeiten, als Kommanditist nicht beteiligt sein.
 * **Die Behörde hat einen Monat** (`uwg_ausverkauf_fristen`).
+* **Strafe auch danach** (`uwg_ausverkauf_verstoesse`): Wer trotz Bewilligung falsch ankündigt oder die Sperre missachtet, zahlt ebenso bis zu 2.900 Euro.
 
 ## Auslegung
 
 * **Umzug mit „gänzlicher Auflassung“:** § 33b Abs 1 spricht nur von der gänzlichen Auflassung des Geschäfts. Beim Umzug endet das Gewerbe daher nicht nach § 33b.
 * **Drei Jahre:** Sie laufen vom Tag nach dem Ende des Verkaufszeitraums bis zum gleichen Tag drei Jahre später. Ein Wochenende am Ende verlängert ein Verbot nicht.
 * **Frist der Behörde:** Fällt der letzte Tag auf ein Wochenende, ist offen, ob § 33 Abs 2 AVG sie verlängert. In den Tagen dazwischen antwortet das Modell `offen`.
+* **Fehlende Anzeige nach einem Elementarereignis:** § 33c nennt § 33a Abs 6 ausdrücklich, daher antwortet das Modell mit `ja`. EuGH C-206/11 und VwGH 2011/04/0045 betreffen nur die Genehmigung vorab. Ob ihr Gedanke auch für die bloße Anzeige oder für fehlende Angaben nach Abs 5 gilt, ist nicht entschieden.
 * **Unvollständiges Ansuchen:** Die Behörde muss es verbessern lassen (§ 13 Abs 3 AVG). Das Modell antwortet bis dahin `offen`.
 * **Ohne Bewilligung angekündigt** (§ 33b Abs 3): Gewerbe und Sperre richten sich nach denselben Regeln wie die Strafe. Stimmt die Ankündigung, ist auch das `offen`.
 
@@ -62,7 +64,7 @@ Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 33a, 33b und 33c sind alle Treff
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33a, 33b, 33c UWG, EuGH C-206/11, VwGH 2011/04/0045, OGH RS0128817 (Ausverkauf wegen Schließung, Umzug oder Elementarereignis: Bewilligung, Anzeige, Untersagung, Ende der Gewerbeberechtigung, Sperre für drei Jahre) | `uwg_ausverkauf_verfahren`, `uwg_ausverkauf_bewilligung`, `uwg_ausverkauf_fristen`, `uwg_ausverkauf_ankuendigung`, `uwg_ausverkauf_strafe`, `uwg_ausverkauf_untersagen`, `uwg_gewerbe_endet`, `uwg_drei_jahre_sperre`, `uwg_sperre_ausnahme`
+-- Modultabelle: §§ 33a, 33b, 33c UWG, EuGH C-206/11, VwGH 2011/04/0045, OGH RS0128817 (Ausverkauf wegen Schließung, Umzug oder Elementarereignis: Bewilligung, Anzeige, Untersagung, Ende der Gewerbeberechtigung, Sperre für drei Jahre) | `uwg_ausverkauf_verfahren`, `uwg_ausverkauf_bewilligung`, `uwg_ausverkauf_fristen`, `uwg_ausverkauf_ankuendigung`, `uwg_ausverkauf_strafe`, `uwg_ausverkauf_untersagen`, `uwg_gewerbe_endet`, `uwg_drei_jahre_sperre`, `uwg_ausverkauf_verstoesse`, `uwg_sperre_ausnahme`
 
 namespace AustrianLawLean.UWG.Ausverkauf
 
@@ -171,15 +173,17 @@ theorem uwg_ausverkauf_ankuendigung :
     ankuendigungRichtig true true true .ja = .ja ∧ ankuendigungRichtig true true true .nein = .nein ∧ ankuendigungRichtig false true true .ja = .nein ∧ ankuendigungRichtig true false true .ja = .nein ∧ ankuendigungRichtig true true false .ja = .nein := by
   decide
 
-/-- § 33c mit § 33a Abs 1 und 6: Ist strafbar, wer den Ausverkauf ankündigt? `erledigt`: Er hat die Bewilligung oder hat rechtzeitig angezeigt. `unlauter`: Die Ankündigung ist nach den allgemeinen Regeln oder der schwarzen Liste unlauter. Ist sie es nicht, sind Wortlaut und Unionsrecht uneins (siehe Spannungen). Hier geht es nur um das fehlende Verfahren.
-    * @key p33c -/
+/-- § 33c mit § 33a Abs 1 und 6: Ist strafbar, wer den Ausverkauf ankündigt? `erledigt`: Er hat die Bewilligung oder hat rechtzeitig angezeigt. `unlauter`: Die Ankündigung ist nach den allgemeinen Regeln oder der schwarzen Liste unlauter. Bei fehlender Bewilligung kommt es darauf an, weil Wortlaut und Unionsrecht uneins sind (siehe Spannungen). Bei fehlender Anzeige gilt der Wortlaut. Hier geht es nur um das fehlende Verfahren; alle Fälle des § 33c rechnet `strafbar33c`. -/
 def strafbarOhneVerfahren (g : Grund) (erledigt : Bool) (unlauter : Wertung) : Wertung :=
-  if g.verfahren = .keines || erledigt then .nein else oder unlauter .offen
+  if erledigt then .nein else match g.verfahren with
+    | .keines => .nein
+    | .anzeige => .ja
+    | .bewilligung => oder unlauter .offen
 
-/-- Wer „Wir schließen!“ ohne Bewilligung plakatiert und gar nicht schließt, ist strafbar. Schließt er wirklich, ist es offen. Mit Bewilligung oder beim Winterschlussverkauf gibt es diese Strafe nicht. -/
+/-- Wer „Wir schließen!“ ohne Bewilligung plakatiert und gar nicht schließt, ist strafbar. Schließt er wirklich, ist es offen. Wer den Ausverkauf nach einem Brand nicht anzeigt, ist strafbar. Mit Bewilligung oder beim Winterschlussverkauf gibt es diese Strafe nicht. -/
 theorem uwg_ausverkauf_strafe :
     let gelogen := (SchwarzeListe.Fall.geschaeftsaufgabe .ja .ja).erfuellt
-    strafbarOhneVerfahren .schliessung false gelogen = .ja ∧ strafbarOhneVerfahren .schliessung false .nein = .offen ∧ strafbarOhneVerfahren .schliessung true gelogen = .nein ∧ strafbarOhneVerfahren .elementarereignis false .nein = .offen ∧ strafbarOhneVerfahren .sonstiger false .ja = .nein := by
+    strafbarOhneVerfahren .schliessung false gelogen = .ja ∧ strafbarOhneVerfahren .schliessung false .nein = .offen ∧ strafbarOhneVerfahren .schliessung true gelogen = .nein ∧ strafbarOhneVerfahren .elementarereignis false .nein = .ja ∧ strafbarOhneVerfahren .elementarereignis true .nein = .nein ∧ strafbarOhneVerfahren .sonstiger false .ja = .nein := by
   decide
 
 /-- § 33a Abs 7: Muss die Behörde weitere Ankündigungen verbieten? Nur bei einem Ausverkauf nach Abs 1 oder 6, der gegen §§ 1, 1a, 2 oder den Anhang verstößt, auch wenn er bewilligt ist.
@@ -225,9 +229,9 @@ inductive Person where
   | inhaber
   /-- Der Pächter, wenn das Gewerbe verpachtet ist. -/
   | paechter
-  /-- Ein persönlich haftender Gesellschafter der Personengesellschaft, die die Bewilligung hatte. -/
+  /-- Ein persönlich haftender Gesellschafter der eingetragenen Personengesellschaft, die die Bewilligung hatte. -/
   | haftenderGesellschafter
-  /-- Jemand mit Einfluss auf die Geschäfte der GmbH oder AG, die sie hatte. -/
+  /-- Jemand mit Einfluss auf den Betrieb der Geschäfte der juristischen Person, die sie hatte, etwa einer GmbH. -/
   | mitEinfluss (massgebend : Wertung)
   /-- Jemand anderer, etwa eine Verkäuferin. -/
   | anderer
@@ -246,7 +250,7 @@ inductive Taetigkeit where
   | eroeffnen
   /-- Sie beteiligt sich an einem Betrieb. `gewinn`: Ihr kann daraus Gewinn zufließen. -/
   | beteiligen (gewinn : Wertung)
-  /-- Sie wird persönlich haftende Gesellschafterin oder Kommanditistin einer Personengesellschaft. -/
+  /-- Sie wird persönlich haftende Gesellschafterin oder Kommanditistin einer eingetragenen Personengesellschaft. -/
   | personengesellschaft
   /-- Sie arbeitet dort als Angestellte ohne Beteiligung. -/
   | angestellt
@@ -269,6 +273,21 @@ theorem uwg_drei_jahre_sperre :
     gesperrt .anderer .eroeffnen .ja false .schliessung a t = some .nein ∧ gesperrt (.mitEinfluss .ja) .eroeffnen .ja false .schliessung a t = some .ja ∧ gesperrt (.mitEinfluss .offen) .eroeffnen .ja false .schliessung a t = some .offen ∧ gesperrt .inhaber .eroeffnen .nein false .schliessung a t = some .nein ∧ gesperrt .inhaber .eroeffnen .ja true .schliessung a t = some .nein ∧ gesperrt .inhaber .eroeffnen .ja false .umzug a t = some .nein ∧
     gesperrt .inhaber .eroeffnen .ja false .schliessung a ⟨2030, 1, 31⟩ = some .ja ∧ gesperrt .inhaber .eroeffnen .ja false .schliessung a ⟨2030, 2, 1⟩ = some .nein ∧ gesperrt .inhaber .eroeffnen .ja false .schliessung a ⟨2027, 1, 31⟩ = none ∧ gesperrt .inhaber .eroeffnen .ja false .schliessung a ⟨2027, 2, 1⟩ = some .ja ∧
     gesperrt .inhaber .eroeffnen .ja false .schliessung (.ohneBewilligung ⟨2027, 1, 31⟩ .nein) t = some .offen := by
+  decide
+
+/-- § 33c: Ist er wegen des Ausverkaufs mit Geldstrafe zu bestrafen? Drei Wege: Er kündigt ohne Bewilligung oder Anzeige an (§ 33a Abs 1 und 6), die bewilligte Ankündigung ist falsch gemacht (§ 33a Abs 5), oder er missachtet die Sperre (§ 33b Abs 1 und 3). `richtig`: Ergebnis von `ankuendigungRichtig`. `sperre`: Ergebnis von `gesperrt` für das, was er danach tut; `none` heißt, dass die Sperre noch nicht läuft.
+    * @key p33c -/
+def strafbar33c (g : Grund) (erledigt : Bool) (unlauter richtig : Wertung) (sperre : Option Wertung) : Wertung :=
+  let falscheAngaben := und (ofBool (erledigt && decide (g.verfahren = .bewilligung))) (nicht richtig)
+  oder (strafbarOhneVerfahren g erledigt unlauter) (oder falscheAngaben (sperre.getD .nein))
+
+/-- Der Ausverkauf ist bewilligt. Nennt das Plakat den Zeitraum nicht, ist das strafbar. Sperrt der Inhaber ein Jahr später im selben Ort wieder auf, auch. Macht er alles richtig, gibt es keine Strafe. -/
+theorem uwg_ausverkauf_verstoesse :
+    let a : Ankuendigung := .bewilligt ⟨2027, 1, 31⟩
+    let richtig := ankuendigungRichtig true true true .ja
+    let danach := fun (t : Taetigkeit) => gesperrt .inhaber t .ja false .schliessung a ⟨2028, 1, 31⟩
+    strafbar33c .schliessung true .nein (ankuendigungRichtig true false true .ja) none = .ja ∧ strafbar33c .schliessung true .nein richtig (danach .eroeffnen) = .ja ∧ strafbar33c .schliessung true .nein richtig (danach .angestellt) = .nein ∧ strafbar33c .schliessung true .nein richtig none = .nein ∧
+    strafbar33c .schliessung false .ja richtig none = .ja ∧ strafbar33c .schliessung false .nein .nein none = .offen ∧ strafbar33c .elementarereignis false .nein richtig none = .ja ∧ strafbar33c .elementarereignis true .nein .nein none = .nein ∧ strafbar33c .sonstiger true .nein .nein none = .nein := by
   decide
 
 /-- § 33b Abs 2 Satz 1: Kann die Behörde eine Ausnahme bewilligen? `umstaendeGeaendert`: Die Umstände, wegen denen er aufgehört hat, haben sich geändert. `verschuldet`: durch seine Schuld. `haerte`: Ohne Ausnahme träfe es ihn wirtschaftlich schwer.

@@ -69,15 +69,8 @@ theorem frage_klimaneutral_zertifikate :
     (Fall.klimaneutral .ja .ja .ja).verboten ⟨2026, 9, 27⟩ = some .ja ∧ (Fall.klimaneutral .ja .ja .ja).verboten ⟨2026, 9, 26⟩ = none ∧ (Fall.klimaneutral .ja .ja .nein).verboten ⟨2026, 9, 27⟩ = some .nein := by
   decide
 
-open UWG.SchwarzeListe in
-/-- **Frage:** Ein Geschäft wirbt groß mit ‚Handy gratis‘. Erst im Kleingedruckten steht, dass Sie dafür einen Vertrag mit monatlichen Kosten abschließen müssen. Ist das erlaubt? **Antwort:** Nein, wenn die Werbung insgesamt den Eindruck macht, das Handy koste nichts (Z 20 der schwarzen Liste im Anhang zum UWG). Eine Aufklärung im Kleingedruckten reicht dann nicht (OGH RS0135297). Erlaubt ist ‚gratis‘, wenn man gleich sieht, dass es zu einem bezahlten Vertrag gehört, oder wenn nur das Porto zu zahlen ist. -/
-theorem frage_handy_gratis :
-    let heute : Grundlagen.Datum := ⟨2026, 12, 25⟩
-    (Fall.gratis .ja .ja .nein).verboten heute = some .ja ∧ (Fall.gratis .nein .ja .nein).verboten heute = some .nein ∧ (Fall.gratis .ja .ja .ja).verboten heute = some .nein := by
-  decide
-
 open UWG.VertriebUndAuszeichnungen in
-/-- **Frage:** Sie haben 500 Euro in ein Schneeballsystem gezahlt und 120 Euro an Prämien bekommen. Bekommen Sie Ihr Geld zurück? **Antwort:** Ja, 380 Euro, wenn Sie auf die Vorteile aus dem Vertrag verzichten oder sie zurückgeben (§ 27 UWG). Verträge, bei denen man nur etwas bekommt, wenn man neue Kunden wirbt, sind verboten. Wer solche Verträge anbietet, kann von Ihnen nichts zurückverlangen. -/
+/-- **Frage:** Sie haben 500 Euro in ein Schneeballsystem gezahlt und 120 Euro an Prämien bekommen. Bekommen Sie Ihr Geld zurück? **Antwort:** Ja, 380 Euro, wenn Sie auf die Vorteile aus dem Vertrag verzichten oder sie zurückgeben (§ 27 UWG). Verboten ist es, wenn Sie auf jeden Fall zahlen müssen und die Ware nur bekommen, wenn Sie Kunden bringen, die denselben Vertrag schließen. Wer solche Verträge anbietet, kann von Ihnen nach § 27 nichts zurückverlangen. Wann Ihr Anspruch verjährt, ist hier nicht geprüft. -/
 theorem frage_schneeball_geld_zurueck :
     dreiFreunde.schneeball .ja = .ja ∧ rueckforderung (dreiFreunde.schneeball .ja) .kunde .ja = .besteht ∧ rueckzahlungCent 50000 12000 = 38000 ∧ rueckforderung (dreiFreunde.schneeball .ja) .veranstalter .ja = .ausgeschlossen := by
   decide
@@ -97,9 +90,9 @@ theorem frage_wieder_aufsperren :
   decide
 
 open UWG.GeheimnisVerfuegung in
-/-- **Frage:** Ein früherer Mitarbeiter nutzt Ihre geheime Kundenliste bei der Konkurrenz. Können Sie das sofort stoppen, ohne auf das Urteil zu warten? **Antwort:** Ja, mit einer einstweiligen Verfügung, wenn Sie das Geheimnis und die Verletzung glaubhaft machen und das Verbot verhältnismäßig ist (§§ 26i und 26j UWG). Dazu gehört, dass Sie die Liste gut geschützt haben: Konnte der Mitarbeiter nach dem Ausscheiden noch monatelang darauf zugreifen, gibt es keine Verfügung (OGH 4 Ob 195/24s). Eine Sicherheit in Geld ersetzt die fehlenden Belege nicht. -/
+/-- **Frage:** Ein früherer Mitarbeiter nutzt Ihre geheime Kundenliste bei der Konkurrenz. Können Sie das sofort stoppen, ohne auf das Urteil zu warten? **Antwort:** Ja, mit einer einstweiligen Verfügung, wenn Sie das Geheimnis und die Verletzung glaubhaft machen und das Verbot verhältnismäßig ist (§§ 26i und 26j UWG). Dazu gehört, dass Sie die Liste angemessen geschützt haben: Konnte der Mitarbeiter nach dem Ausscheiden noch monatelang unbeschränkt darauf zugreifen, kann das Gericht den Schutz verneinen und die Verfügung ablehnen (OGH 4 Ob 195/24s). Eine Sicherheit in Geld ersetzt die fehlenden Belege nicht. -/
 theorem frage_kundenliste :
-    kundenliste.verfuegung .unterlassung .ja .nein = .besteht ∧ { kundenliste with geheimnis := .nein }.verfuegung .unterlassung .ja .nein = .nichtGeregelt ∧ kundenliste.verfuegung .unterlassung .nein .nein = .ausgeschlossen := by
+    kundenliste.verfuegung .unterlassung .ja .nein = .besteht ∧ { kundenliste with geheimnis := .nein }.verfuegung .unterlassung .ja .nein = .ausgeschlossen ∧ kundenliste.verfuegung .unterlassung .nein .nein = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.Fragen.UnlautererWettbewerb

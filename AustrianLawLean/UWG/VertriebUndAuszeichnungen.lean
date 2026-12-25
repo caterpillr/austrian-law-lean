@@ -1,27 +1,28 @@
 import AustrianLawLean.UWG.Strafbestimmungen
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
+import AustrianLawLean.VStG.Verjaehrung
 
 /-!
 # Schneeballsysteme, Verlosungen, getarnte Rechnungen, falsche Titel (§§ 27 bis 29, 31, 34 und 40 UWG)
 
-Fassung: RIS, UWG (Gesetzesnummer `10002665`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 27 (`NOR40091901`), § 28 (`NOR12036001`), § 28a (`NOR40091902`), § 29 (`NOR40023666`), § 31 (`NOR40091903`), § 33 (`NOR40248263`), § 33c (`NOR40152570`), § 33d (`NOR40212417`), § 34 (`NOR40245459`), § 38 (`NOR12033611`), § 40 (`NOR12033613`). Frühere Fassungen: § 28 `NOR12033601`, § 34 `NOR12036013`, `NOR40152571`, `NOR40169935`.
+Fassung: RIS, UWG (Gesetzesnummer `10002665`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 27 (`NOR40091901`), § 28 (`NOR12036001`), § 28a (`NOR40091902`), § 29 (`NOR40023666`), § 31 (`NOR40091903`), § 33 (`NOR40248263`), § 33c (`NOR40152570`), § 33d (`NOR40212417`), § 34 (`NOR40245459`), § 38 (`NOR12033611`), § 40 (`NOR12033613`). Frühere Fassungen: § 28 `NOR12033601`, § 34 `NOR12036013`, `NOR40152571`, `NOR40169935`. Dazu § 7 VStG (`NOR12063089`). Die Fristen des § 31 VStG rechnet `VStG.Verjaehrung`.
 
 * **Schneeballsysteme sind verboten.** Der Vertrag ist nichtig, und Kunden bekommen ihr Geld zurück. Der Veranstalter kann nichts zurückfordern.
 * **Werbung für einen Verzeichniseintrag, die wie eine Rechnung aussieht,** ist verboten, wenn nicht klar dasteht, dass es nur ein Angebot ist.
 * **Falsche Titel und Auszeichnungen** („behördlich konzessioniert“) darf ein Unternehmen nicht führen.
-* **Die Strafe** beträgt bis zu 2.900 Euro. Sie trifft auch, wer dazu anstiftet oder dabei hilft.
+* **Die Strafe** beträgt bis zu 2.900 Euro. Sie trifft auch, wer vorsätzlich dazu anstiftet oder dabei hilft. Ein Angestellter ist straffrei, wenn er im Auftrag gehandelt hat und sich nicht weigern konnte, weil er wirtschaftlich abhängig ist.
 
 ## Rechtsprechung
 
 Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 27, 28a, 29, 31, 34 und 40 sind alle Treffer gelesen (Justiz, VwGH, VfGH), zu § 28 die Rechtssätze der Justiz. Volltexte: 9 Ob 40/18z und 4 Ob 10/19b.
 
-* **OGH RS0132415** (zu § 27 Abs 4): Das Rückforderungsrecht steht »allein dem Kunden« zu, »nicht aber dem Veranstalter des Schneeballsystems.« Was der Kunde schon bekommen hat, muss er zurückstellen; Geld wird abgezogen.
-* **OGH 9 Ob 40/18z:** Solche Systeme sind so gebaut, »dass die Teilnehmer einen Einsatz zu leisten haben und durch Anwerbung weiterer Teilnehmer ein wirtschaftlicher Erfolg lukriert wird.«
+* **OGH RS0132415** (zu § 27 Abs 4): Der OGH sagt, »dass grundsätzlich das Rückforderungsrecht allein dem Kunden zusteht, nicht aber dem Veranstalter des Schneeballsystems.« Was der Kunde schon bekommen hat, muss er zurückstellen; Geld wird abgezogen.
+* **OGH 9 Ob 40/18z:** Solche Systeme sind »in der Regel dadurch charakterisiert, dass die Teilnehmer einen Einsatz zu leisten haben und durch Anwerbung weiterer Teilnehmer ein wirtschaftlicher Erfolg lukriert wird.«
 * **OGH RS0102178** (zu Pyramidenspielen): Der ganze Vertrag ist nichtig, weil Gewinn und Verlust »ausschließlich oder vorwiegend vom Zufall abhängen«.
-* **OGH RS0079626:** Die Verbote der §§ 27 ff gelten, ohne dass es »im Einzelfall auf eine Täuschung und die Erzielung eines unlauteren Wettbewerbsvorsprunges« ankommt.
+* **OGH RS0079626:** Die Verbote der §§ 27 ff sind »(überwiegend)« so gebaut, dass sie gelten, ohne dass es »im Einzelfall auf eine Täuschung und die Erzielung eines unlauteren Wettbewerbsvorsprunges« ankommt.
 * **OGH RS0079667** (zu § 28): Vertrieb ist »nichts anderes als ihr entgeltlicher Absatz.« **RS0079807:** Es genügt, dass die Umstände »überwiegen«, die den Zufall bestimmen. Fast alle Rechtssätze zu § 28 betreffen die Fassung bis 31. März 1992. Damals erfasste er auch Prämien neben der Ware, also Gewinnspiele zum Kauf.
 * **OGH RS0117484** (zu § 28a): Nicht verboten ist ein Schreiben, wenn »klar der Angebotscharakter des Schreibens erkennbar ist.« **RS0118367:** Ob die Werbung täuscht, darüber urteilt der OGH streng (»bedarf es … eines strengen Maßstabs«).
-* **VwGH 2006/04/0100** (zu §§ 28a und 29): Strafbar ist die Werbung erst, »wenn der Empfänger vom Angebot bzw. Werben Kenntnis erlangen kann.« Ob sie Erfolg hatte, ist gleichgültig.
+* **VwGH 2006/04/0100** (zu §§ 28a und 29, zur Frage, ob die Tat im Inland begangen ist): Von einem Handeln kann man erst sprechen, »wenn der Empfänger vom Angebot bzw. Werben Kenntnis erlangen kann.« Ob der Werbende damit Geld verdient, ist für den Tatbestand nicht nötig.
 * **OGH RS0060601** (zu § 31): »behördlich konzessioniert« ist bei einem Anmeldungsgewerbe irreführend. **RS0061568:** Das gilt auch für den Firmennamen.
 * **OGH RS0077867** (zu § 34): Auch wer selbst gleich verstoßen hat, darf klagen.
 
@@ -32,14 +33,17 @@ Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 27, 28a, 29, 31, 34 und 40 sind 
 * **Der Kunde bekommt sein Geld, der Veranstalter nichts** (`uwg_schneeball_rueckforderung`).
 * **Ware, die man nur durch Verlosung bekommt, darf man nicht verkaufen, aber klagen kann man wegen § 28 nicht mehr** (`uwg_klage_ohne_verlosung`): Seit 12. Juli 2013 steht § 28 nicht mehr in der Liste des § 34 Abs 3. Die Verwaltungsstrafe blieb.
 * **Ein Firmenverzeichnis darf nicht wie eine Rechnung werben** (`uwg_verzeichnis_rechnung`).
-* **Anstifter und Helfer zahlen wie der Täter** (`uwg_strafe_beteiligte`).
+* **Anstifter und Helfer zahlen wie der Täter, wenn sie vorsätzlich handeln** (`uwg_strafe_beteiligte`).
+* **Wer im Auftrag seines Chefs handelt, ist nicht immer strafbar** (`uwg_strafe_beteiligte`): Konnte er sich wegen seiner wirtschaftlichen Abhängigkeit nicht weigern, bleibt er straffrei (§ 19 Abs 3).
+* **Nach einem Jahr ohne Verfolgung ist es mit der Strafe vorbei** (`uwg_strafe_verjaehrt`), spätestens nach drei Jahren.
 
 ## Auslegung
 
 * **Kein Anspruch nach § 34 heißt nicht: kein Anspruch.** Dieselbe Handlung kann nach §§ 1 bis 2 unlauter sein. Dann klagt man danach.
 * **§ 29 „oder überhaupt durch schriftliche Mitteilungen, die für einen größeren Kreis von Personen bestimmt sind“:** Einladungen und Berechtigungsscheine sind Beispiele dafür. Das Modell verlangt immer den größeren Kreis.
 * **§ 34 Abs 3 mit § 16 Abs 2:** Schadenersatz nach § 34 bekommt nur ein Unternehmer. § 16 Abs 1 über Verbraucher ist ausgenommen.
-* **§ 34 Abs 1 mit § 19:** Der Inhaber ist strafbar, wenn er die Tat im Betrieb vorsätzlich nicht verhindert.
+* **§ 34 Abs 1 mit § 19:** Der Inhaber ist strafbar, wenn er die Tat im Betrieb vorsätzlich nicht verhindert. Für Bedienstete gilt die Ausnahme des § 19 Abs 3 entsprechend.
+* **§ 34 Abs 1 „anstiftet oder wer ihm dazu Beihilfe leistet“:** Den Vorsatz nennt § 34 nicht. Das Modell verlangt ihn, weil ihn § 7 VStG für Anstiftung und Beihilfe bei allen Verwaltungsübertretungen verlangt.
 * **§ 40:** Angehörige von Staaten der Pariser Verbandsübereinkunft sind wie Inländer geschützt. Darauf weist die Anmerkung im RIS hin.
 
 ## Zeitlicher Bereich
@@ -49,6 +53,7 @@ Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 27, 28a, 29, 31, 34 und 40 sind 
 
 ## Nicht modelliert
 
+* Zinsen und Verjährung der Rückforderung nach § 27 Abs 4. § 27 nennt keine Frist. Zur Rückforderung nach § 877 ABGB sagt OGH RS0127654: »Der Kondiktionsanspruch nach § 877 ABGB verjährt grundsätzlich erst in 30 Jahren.« Ob das für § 27 gilt, dazu ist keine Entscheidung gefunden.
 * @nicht-modelliert p27/abs5, p28a/abs2, p31/abs4: Die Verbote stehen neben Z 14, 21 und 2 des Anhangs; diese rechnet `UWG.SchwarzeListe`.
 * @nicht-modelliert p31/abs2: Ermächtigung zu einer Verordnung; laut RIS gibt es keine.
 * @nicht-modelliert p34/abs3/satz2: Zuständig sind nur die ordentlichen Gerichte.
@@ -58,7 +63,7 @@ Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 27, 28a, 29, 31, 34 und 40 sind 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27, 28, 28a, 29, 31, 34, 40 UWG, OGH RS0132415, RS0079667, RS0079807, RS0117484, RS0118367, RS0060601, VwGH 2006/04/0100 (Schneeballsystem und Rückforderung, Vertrieb durch Verlosung, Werbung wie eine Rechnung, falsche Auszeichnungen, Strafen und Klage) | `uwg_schneeballvertrag`, `uwg_schneeball_rueckforderung`, `uwg_verlosung`, `uwg_verzeichnis_rechnung`, `uwg_falscher_titel`, `uwg_strafe_beteiligte`, `uwg_klage_ohne_verlosung`, `uwg_schadenersatz_34`, `uwg_auslaender`
+-- Modultabelle: §§ 27, 28, 28a, 29, 31, 34, 40 UWG, OGH RS0132415, RS0079667, RS0079807, RS0117484, RS0118367, RS0060601, VwGH 2006/04/0100 (Schneeballsystem und Rückforderung, Vertrieb durch Verlosung, Werbung wie eine Rechnung, falsche Auszeichnungen, Strafen und Klage) | `uwg_schneeballvertrag`, `uwg_schneeball_nichtig`, `uwg_schneeball_rueckforderung`, `uwg_verlosung`, `uwg_verzeichnis_rechnung`, `uwg_falscher_titel`, `uwg_strafe_beteiligte`, `uwg_strafe_verjaehrt`, `uwg_klage_ohne_verlosung`, `uwg_schadenersatz_34`, `uwg_auslaender`
 
 namespace AustrianLawLean.UWG.VertriebUndAuszeichnungen
 
@@ -74,7 +79,7 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 structure Kundenvertrag where
   /-- Der Kunde muss auf jeden Fall zahlen. -/
   unbedingtesEntgelt : Wertung
-  /-- Die Ware oder Leistung bekommt er nur, wenn er weitere Abnehmer bringt, etwa mit übergebenen Anweisungen oder Scheinen. -/
+  /-- Die Ware oder Leistung bekommt er nur, wenn er dem Unternehmen weitere Abnehmer bringt, und zwar mit den Anweisungen oder Scheinen, die man ihm übergeben hat. -/
   nurBeiNeuenAbnehmern : Wertung
   /-- Die neuen Abnehmer schließen denselben Vertrag. -/
   gleicherVertrag : Wertung
@@ -93,6 +98,26 @@ theorem uwg_schneeballvertrag :
     dreiFreunde.schneeball .ja = .ja ∧ { dreiFreunde with nurBeiNeuenAbnehmern := .nein }.schneeball .ja = .nein ∧ { dreiFreunde with unbedingtesEntgelt := .nein }.schneeball .ja = .nein ∧ { dreiFreunde with gleicherVertrag := .nein }.schneeball .ja = .nein ∧ dreiFreunde.schneeball .nein = .nein := by
   decide
 
+/-- Wer den Vertrag geschlossen hat. -/
+inductive Vertragsparteien where
+  /-- Der Geschäftsmann und der Kunde. -/
+  | geschaeftsmannUndKunde
+  /-- Der Kunde und ein Dritter, etwa ein von ihm geworbener Abnehmer. -/
+  | kundeUndDritter
+  /-- Andere, etwa der Geschäftsmann und sein Lieferant. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 27 Abs 3: Ist der Vertrag nichtig? Bei anderen Parteien sagt Abs 3 nichts.
+    * @key p27/abs3 -/
+def Vertragsparteien.nichtig (p : Vertragsparteien) (schneeball : Wertung) : Ausgang :=
+  if p = .andere then .nichtGeregelt else folgeWenn schneeball
+
+/-- Der Schneeballvertrag ist nichtig, auch der Vertrag zwischen dem Kunden und dem Freund, den er geworben hat. -/
+theorem uwg_schneeball_nichtig :
+    Vertragsparteien.geschaeftsmannUndKunde.nichtig (dreiFreunde.schneeball .ja) = .besteht ∧ Vertragsparteien.kundeUndDritter.nichtig (dreiFreunde.schneeball .ja) = .besteht ∧ Vertragsparteien.andere.nichtig .ja = .nichtGeregelt ∧ Vertragsparteien.kundeUndDritter.nichtig .nein = .nichtGeregelt := by
+  decide
+
 /-- Wer etwas zurückfordert. -/
 inductive Fordernder where
   /-- Der Kunde sein Geld. -/
@@ -101,8 +126,8 @@ inductive Fordernder where
   | veranstalter
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 3 und 4: Kann er zurückfordern? Der Vertrag ist nichtig. `verzichtetOderStelltZurueck`: Der Kunde verzichtet auf Ware oder Leistung oder gibt die Ware zurück. Der Veranstalter hat kein eigenes Recht (OGH RS0132415).
-    * @key p27/abs3-4 -/
+/-- § 27 Abs 4: Kann er zurückfordern? `verzichtetOderStelltZurueck`: Der Kunde verzichtet auf Ware oder Leistung oder gibt die Ware zurück. Der Veranstalter hat kein eigenes Recht (OGH RS0132415).
+    * @key p27/abs4 -/
 def rueckforderung (schneeball : Wertung) (f : Fordernder) (verzichtetOderStelltZurueck : Wertung) : Ausgang :=
   match f with
   | .kunde => folgeWenn (und schneeball verzichtetOderStelltZurueck)
@@ -191,22 +216,27 @@ def verstoesse : List Verstoss := [.schneeball, .verlosung, .verzeichnis, .einla
 
 /-- Wer an der Tat beteiligt ist (§ 34 Abs 1). -/
 inductive Beteiligter where
-  /-- Der Täter. -/
+  /-- Der Täter, der auf eigene Rechnung handelt. -/
   | taeter
-  /-- Er hat den Täter angestiftet. -/
-  | anstifter
-  /-- Er hat dem Täter geholfen. -/
-  | helfer
+  /-- Der Täter ist ein Bediensteter. `imAuftrag`: Er hat im Auftrag seines Dienstgebers gehandelt. `unzumutbar`: Er ist wirtschaftlich so abhängig, dass man eine Weigerung nicht verlangen konnte. -/
+  | bediensteter (imAuftrag unzumutbar : Wertung)
+  /-- Er hat den Täter angestiftet. `vorsatz`: mit Vorsatz (§ 7 VStG). -/
+  | anstifter (vorsatz : Wertung)
+  /-- Er hat dem Täter geholfen. `vorsatz`: mit Vorsatz (§ 7 VStG). -/
+  | helfer (vorsatz : Wertung)
   /-- Der Inhaber des Unternehmens. Ein anderer hat die Tat im Betrieb begangen. -/
   | inhaber (vorsaetzlichZugelassen : Wertung)
   /-- Jemand anderer. -/
   | unbeteiligt
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 1 mit § 19 Abs 1: Trifft ihn die Strafe?
-    * @key p34/abs1 -/
+/-- § 34 Abs 1 mit § 19 Abs 1 und 3 und § 7 VStG: Trifft ihn die Strafe?
+    * @key p34/abs1
+    * @key 10005770/p7/t1 -/
 def Beteiligter.trifft : Beteiligter → Wertung
-  | .taeter | .anstifter | .helfer => .ja
+  | .taeter => .ja
+  | .bediensteter a u => nicht (Strafbestimmungen.bediensteterStraffrei .werbung a u)
+  | .anstifter v | .helfer v => v
   | .inhaber z => Strafbestimmungen.inhaberStrafbar .werbung .ja z
   | .unbeteiligt => .nein
 
@@ -218,13 +248,23 @@ def hoechststrafeEuro : Nat := 2900
     * @key p31/abs3 -/
 def verwaltungsstrafbar (begangen gerichtlich : Wertung) (b : Beteiligter) : Wertung := und begangen (und (nicht gerichtlich) b.trifft)
 
-/-- Ein Veranstalter lädt schriftlich zum Schneeballsystem ein: strafbar, auch für den, der ihm hilft. Ist es ein gerichtlich strafbares Pyramidenspiel, straft nicht die Bezirksverwaltungsbehörde. Eine Einladung an einen einzelnen Freund ist nicht verboten. -/
+/-- Ein Veranstalter lädt schriftlich zum Schneeballsystem ein: strafbar, auch für den, der ihm wissentlich hilft. Wer nicht ahnt, wobei er hilft, ist es nicht. Seine Sekretärin, die im Auftrag tippt und sich nicht weigern konnte, ist straffrei. Ist es ein gerichtlich strafbares Pyramidenspiel, straft nicht die Bezirksverwaltungsbehörde. Eine Einladung an einen einzelnen Freund ist nicht verboten. -/
 theorem uwg_strafe_beteiligte :
     let vertrag := dreiFreunde.schneeball .ja
-    verwaltungsstrafbar (einladungVerboten .ja .ja .ja vertrag) .nein .taeter = .ja ∧ verwaltungsstrafbar (einladungVerboten .ja .ja .ja vertrag) .nein .helfer = .ja ∧ verwaltungsstrafbar .ja .nein .anstifter = .ja ∧ verwaltungsstrafbar .ja .ja .taeter = .nein ∧ verwaltungsstrafbar .ja .nein .unbeteiligt = .nein ∧
+    verwaltungsstrafbar (einladungVerboten .ja .ja .ja vertrag) .nein .taeter = .ja ∧ verwaltungsstrafbar (einladungVerboten .ja .ja .ja vertrag) .nein (.helfer .ja) = .ja ∧ verwaltungsstrafbar .ja .nein (.helfer .nein) = .nein ∧ verwaltungsstrafbar .ja .nein (.anstifter .ja) = .ja ∧ verwaltungsstrafbar .ja .nein (.anstifter .nein) = .nein ∧ verwaltungsstrafbar .ja .nein (.anstifter .offen) = .offen ∧
+    verwaltungsstrafbar .ja .nein (.bediensteter .ja .ja) = .nein ∧ verwaltungsstrafbar .ja .nein (.bediensteter .ja .nein) = .ja ∧ verwaltungsstrafbar .ja .nein (.bediensteter .nein .ja) = .ja ∧ verwaltungsstrafbar .ja .nein (.bediensteter .ja .offen) = .offen ∧ verwaltungsstrafbar .ja .ja .taeter = .nein ∧ verwaltungsstrafbar .ja .nein .unbeteiligt = .nein ∧
     verwaltungsstrafbar .ja .nein (.inhaber .ja) = .ja ∧ verwaltungsstrafbar .ja .nein (.inhaber .nein) = .nein ∧ verwaltungsstrafbar .nein .nein .taeter = .nein ∧ hoechststrafeEuro = 2900 ∧
     einladungVerboten .ja .ja .nein vertrag = .nein ∧ einladungVerboten .ja .nein .ja vertrag = .nein ∧ einladungVerboten .nein .ja .ja vertrag = .nein ∧ einladungVerboten .ja .ja .ja .nein = .nein := by
   decide
+
+/-- § 31 VStG: Darf die Behörde ihn noch bestrafen? `strafbar`: Ergebnis von `verwaltungsstrafbar`. `verjaehrung`: Ergebnis von `VStG.Verjaehrung.pruefe`. -/
+def nochStrafbar (strafbar : Wertung) (verjaehrung : VStG.Verjaehrung.Ausgang) : Wertung := und strafbar (ofBool (decide (verjaehrung = .nichtVerjaehrt)))
+
+/-- Die Einladung zum Schneeballsystem ging am 6. Oktober 2026 hinaus. Die Behörde muss bis 6. Oktober 2027 gegen den Veranstalter vorgehen. Die Strafe muss sie bis 8. Oktober 2029 zustellen, weil der 6. ein Samstag ist. -/
+theorem uwg_strafe_verjaehrt :
+    let straf := fun (verfolgt bestraft : Datum) => nochStrafbar (verwaltungsstrafbar .ja .nein .taeter) (VStG.Verjaehrung.pruefe (some AVG.Fristen.kalender2026) { abgeschlossen := ⟨2026, 10, 6⟩ } 0 [verfolgt.toTag] bestraft.toTag)
+    straf ⟨2027, 10, 6⟩ ⟨2028, 1, 10⟩ = .ja ∧ straf ⟨2027, 10, 7⟩ ⟨2028, 1, 10⟩ = .nein ∧ straf ⟨2026, 11, 3⟩ ⟨2029, 10, 8⟩ = .ja ∧ straf ⟨2026, 11, 3⟩ ⟨2029, 10, 9⟩ = .nein ∧ nochStrafbar .nein .nichtVerjaehrt = .nein ∧ nochStrafbar .offen .nichtVerjaehrt = .offen := by
+  decide +kernel
 
 /-- § 34 Abs 3: Gibt es bei diesem Verstoß die Klage auf Unterlassung nach dem II. Abschnitt? `nichtGeregelt`: § 34 gibt keine; §§ 1 bis 2 können trotzdem helfen. Von 1. April 1992 bis 11. Juli 2013 galt Abs 3 für den ganzen Abschnitt; beim Ausverkauf kam es aber darauf an, ob die Ankündigung unlauter war (OGH RS0128817), daher `offen`. `none`: Das Verbot oder diese Fassung gab es an diesem Tag noch nicht.
     * @key p34/abs3/satz1

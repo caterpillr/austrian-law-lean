@@ -3,11 +3,11 @@ import AustrianLawLean.UWG.VertriebUndAuszeichnungen
 /-!
 # Kennzeichnung von Waren, Geoblocking, Zoll (§§ 32, 33, 33d, 35 bis 37 UWG)
 
-Fassung: RIS, UWG (Gesetzesnummer `10002665`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 32 (`NOR40009466`), § 33 (`NOR40248263`), § 33d (`NOR40212417`), § 35 (`NOR40218110`), § 36 (`NOR40218111`), § 37 (`NOR40218112`), § 41 (`NOR12033614`), § 42 (`NOR40248264`), § 43 (`NOR12041223`), § 44 (`NOR40279750`), § 45 (`NOR40279751`), § 46 (`NOR40245465`), Art. 4 (`NOR12161818`). Dazu § 371c GewO 1994 (Gesetzesnummer `10007517`, `NOR40194342`).
+Fassung: RIS, UWG (Gesetzesnummer `10002665`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 32 (`NOR40009466`), § 33 (`NOR40248263`), § 33d (`NOR40212417`), § 35 (`NOR40218110`), § 36 (`NOR40218111`), § 37 (`NOR40218112`), § 41 (`NOR12033614`), § 42 (`NOR40248264`), § 43 (`NOR12041223`), § 44 (`NOR40279750`), § 45 (`NOR40279751`), § 46 (`NOR40245465`), Art. 4 (`NOR12161818`). Dazu § 371c GewO 1994 (Gesetzesnummer `10007517`, `NOR40194342`) und § 33a VStG (Gesetzesnummer `10005770`, `NOR40205663`).
 
-* **Was auf der Packung stehen muss,** kann die Ministerin mit Verordnung festlegen: Hersteller, Menge, Beschaffenheit, Pflege, Herkunft. Bei Dienstleistungen auch den Preis.
+* **Was auf der Packung stehen muss,** kann die Ministerin mit Verordnung festlegen: Hersteller, Menge, Beschaffenheit, Pflege, Herkunft. Bei Dienstleistungen, für die die Gewerbeordnung nicht gilt, auch den Preis.
 * **Wer sich nicht daran hält,** zahlt bis zu 2.900 Euro und muss die Ware richtig kennzeichnen. Geht das nicht, verfällt sie.
-* **Geoblocking,** also Kunden aus anderen EU-Staaten ohne Grund auszusperren, kostet ebenso bis zu 2.900 Euro. Kleine und mittlere Betriebe werden bei leichten Fällen zuerst beraten.
+* **Geoblocking,** also Kunden aus anderen EU-Staaten ohne Grund auszusperren, kostet ebenso bis zu 2.900 Euro. In leichten Fällen muss die Behörde zuerst beraten und eine Frist setzen. Das gilt für kleine und für große Betriebe.
 * **Der Zoll** kann falsch gekennzeichnete Waren zurückhalten, bis der Fehler behoben ist.
 
 Wer nach § 33 strafbar ist und wer klagen kann, rechnet `UWG.VertriebUndAuszeichnungen`.
@@ -27,14 +27,16 @@ Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 32, 33d und 35 bis 38 sind alle 
 * **Den Preis kann eine Verordnung nach § 32 nur bei manchen Leistungen und beim Grundpreis von Lebensmitteln verlangen** (`uwg_was_kennzeichnen`).
 * **Erst nachkleben, dann erst wegnehmen** (`uwg_kennzeichnung_verfall`): Der Verfall kommt nur, wenn man die Kennzeichnung nicht nachholen oder die falsche nicht entfernen kann.
 * **Beschwerde hilft nicht sofort** (`uwg_beschlagnahme`): Gegen die Beschlagnahme kann man sich beschweren, die Ware bleibt inzwischen weg.
-* **Ohne Verordnung kein Zurückhalten** (`uwg_zoll_zurueckhalten`): § 36 verlangt nähere Regeln in einer Verordnung. Laut Anmerkung im RIS gibt es keine.
-* **Wer nach der Beratung alles richtigstellt, wird wegen Geoblocking nicht bestraft** (`uwg_geoblocking`), aber nur als kleiner oder mittlerer Betrieb.
+* **Ohne Verordnung kein Zurückhalten nach §§ 35 und 36 UWG** (`uwg_zoll_zurueckhalten`): Beide verlangen nähere Regeln in einer Verordnung. Zu § 36 gibt es laut Anmerkung im RIS keine. Andere Vorschriften, etwa der EU, bleiben unberührt.
+* **Wer nach der Beratung alles richtigstellt, wird wegen Geoblocking nicht bestraft** (`uwg_geoblocking`), wenn die Sache wenig wiegt und die Schuld gering ist. Für kleine und mittlere Betriebe folgt das aus § 371c GewO, für große aus § 33a VStG.
 
 ## Auslegung
 
 * **§ 35 und § 36 „nach Maßgabe näherer, mit Verordnung zu erlassender Bestimmungen“:** Das Modell verlangt, dass es eine solche Verordnung gibt.
 * **§ 32 Abs 2 Z 2 lit d:** Leistungen, für die die Gewerbeordnung gilt, sind beim Preis ausgenommen.
-* **§ 33d Abs 2 mit § 371c GewO:** Beraten statt strafen gilt, wenn die Sache wenig wiegt und die Schuld leicht ist. Die Ausnahmen in § 371c Abs 3 bis 5 nennt § 33d nicht. Liegt eine davon vor, antwortet das Modell `offen`. Unabhängig davon gibt es die allgemeine Beratung nach § 33a VStG, auch für große Betriebe.
+* **§ 33d Abs 2 mit § 371c GewO:** Beraten statt strafen gilt, wenn die Sache wenig wiegt und die Schuld leicht ist. Die Ausnahmen in § 371c Abs 3 bis 5 nennt § 33d nicht. Liegt eine davon vor, antwortet das Modell `offen`.
+* **Große Betriebe:** § 33a VStG gilt, „soweit die Verwaltungsvorschriften nicht anderes bestimmen“. § 33d Abs 2 regelt nur kleine und mittlere Betriebe und sagt zu den anderen nichts. Das Modell liest das nicht als Ausschluss und wendet auf sie § 33a VStG an. Rechtsprechung dazu ist nicht gefunden.
+* **§ 33a Abs 5 VStG bei Geoblocking:** § 33d verlangt keinen Vorsatz und droht nicht mit dem Entzug einer Berechtigung. In Frage kommt vor allem Z 2: schon einmal beraten oder bestraft.
 * **§ 33 Abs 5:** Ist niemand strafbar oder greifbar, kann die Behörde trotzdem über die Ware verfügen. Das gilt nur für Ware, die für den Handel bestimmt ist.
 
 ## Zeitlicher Bereich
@@ -55,6 +57,7 @@ Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 32, 33d und 35 bis 38 sind alle 
 * @nicht-modelliert 10002665/p45/t1, 10002665/p45/z1-6, 10002665/art4: Welche EU-Richtlinien umgesetzt sind.
 * @nicht-modelliert 10002665/p46: Sprachliche Gleichbehandlung.
 * @nicht-modelliert 10007517/p371c/abs1/satz2: Die Aufforderung der Behörde gilt als Verfolgungshandlung.
+* @nicht-modelliert 10005770/p33a/abs3-4: Wann eine Beeinträchtigung jedenfalls nicht gering ist oder als gering gilt; das steckt in der Eingabe `geringfuegig`.
 * @nicht-modelliert 10007517/p371c/abs3-5: Wann eine Übertretung als geringfügig gilt und wann Beraten ausgeschlossen ist; das ist die Eingabe `ausnahme371c`.
 * Welche Angaben eine bestimmte Verordnung verlangt, etwa für Textilien oder Schuhe.
 * Was die Verordnung (EU) 2018/302 über Geoblocking im Einzelnen verbietet.
@@ -62,7 +65,7 @@ Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 32, 33d und 35 bis 38 sind alle 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 32, 33, 33d, 35, 36, 37, 42 Abs 3 UWG, § 371c GewO, OGH RS0104603, RS0104605, RS0066689 (Kennzeichnung durch Verordnung, Nachholen oder Verfall, Beschlagnahme, Geoblocking mit Beratung, Zurückhalten durch das Zollamt) | `uwg_was_kennzeichnen`, `uwg_kennzeichnung_verfall`, `uwg_beschlagnahme`, `uwg_marktueberwachung_uebergang`, `uwg_geoblocking`, `uwg_zoll_zurueckhalten`, `uwg_zoll_mangel_behoben`
+-- Modultabelle: §§ 32, 33, 33d, 35, 36, 37, 42 Abs 3 UWG, § 371c GewO, § 33a VStG, OGH RS0104603, RS0104605, RS0066689 (Kennzeichnung durch Verordnung, Nachholen oder Verfall, Beschlagnahme, Geoblocking mit Beratung, Zurückhalten durch das Zollamt) | `uwg_was_kennzeichnen`, `uwg_kennzeichnung_verfall`, `uwg_beschlagnahme`, `uwg_marktueberwachung_uebergang`, `uwg_kennzeichnung_strafe`, `uwg_geoblocking`, `uwg_zoll_zurueckhalten`, `uwg_zoll_mangel_behoben`
 
 namespace AustrianLawLean.UWG.KennzeichnungUndZoll
 
@@ -71,6 +74,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
+open AustrianLawLean.UWG.VertriebUndAuszeichnungen (Beteiligter verwaltungsstrafbar)
 
 /-! ## Was eine Verordnung verlangen kann (§ 32) -/
 
@@ -86,7 +90,7 @@ inductive Gegenstand where
 
 /-- Was die Verordnung vorschreiben soll. -/
 inductive Vorgabe where
-  /-- Bestimmte Mengeneinheiten. -/
+  /-- Bestimmte Mengen (Waren) oder Mengeneinheiten (Dienstleistungen, Lebensmittel). -/
   | mengeneinheiten
   /-- Bestimmte Verpackungen oder ein Verhältnis zwischen Packungsgröße und Füllmenge. -/
   | verpackung
@@ -139,17 +143,29 @@ inductive Warenfolge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 33 Abs 2, 3 und 5: Was muss oder kann mit falsch gekennzeichneter Ware geschehen? `bestraft`: Jemand ist wegen der Kennzeichnung bestraft. `verfuegbar`: Er kann über die Ware verfügen. `nichtVerfolgbar`: Niemand kann verfolgt oder verurteilt werden. `fuerHandel`: Die Ware ist für den geschäftlichen Verkehr bestimmt. `behebbar`: Man kann sie richtigstellen, notfalls an der Verpackung.
+/-- Wen die Behörde wegen der falschen Kennzeichnung belangt. -/
+inductive Lage where
+  /-- Jemand ist bestraft. `verfuegbar`: Er kann über die Ware verfügen. -/
+  | bestraft (verfuegbar : Bool)
+  /-- Niemand kann verfolgt oder verurteilt werden. `fuerHandel`: Die Ware ist für den geschäftlichen Verkehr bestimmt. -/
+  | nichtVerfolgbar (fuerHandel : Bool)
+  /-- Das Verfahren läuft noch, oder niemand hat verstoßen. -/
+  | keineStrafe
+  deriving DecidableEq, Repr
+
+/-- § 33 Abs 2, 3 und 5: Was geschieht mit falsch gekennzeichneter Ware, und muss die Behörde das anordnen (`true`) oder darf sie es nur (`false`)? Nach einer Strafe „ist“ darauf zu erkennen (Abs 2), ohne sie „können“ die Verfügungen getroffen werden (Abs 5). `behebbar`: Man kann die Ware richtigstellen, notfalls an der Verpackung.
     * @key 10002665/p33/abs2-3
     * @key 10002665/p33/abs5/satz1 -/
-def warenfolge (bestraft verfuegbar nichtVerfolgbar fuerHandel : Bool) (behebbar : Wertung) : Warenfolge :=
-  if (bestraft && verfuegbar) || (!bestraft && nichtVerfolgbar && fuerHandel) then
-    match behebbar with | .ja => .richtigstellen | .nein => .verfall | .offen => .offen
-  else .keine
+def Lage.warenfolge (l : Lage) (behebbar : Wertung) : Warenfolge × Bool :=
+  let folge : Warenfolge := match behebbar with | .ja => .richtigstellen | .nein => .verfall | .offen => .offen
+  match l with
+  | .bestraft true => (folge, true)
+  | .nichtVerfolgbar true => (folge, false)
+  | _ => (.keine, false)
 
-/-- Fehlt das Etikett, wird es angebracht. Geht das nicht, verfällt die Ware. Ist der Verantwortliche nicht greifbar, geht beides trotzdem, aber nur bei Handelsware. Ware, die der Bestrafte schon verkauft hat, bleibt beim Käufer. -/
+/-- Fehlt das Etikett, muss es nach der Strafe angebracht werden. Geht das nicht, verfällt die Ware. Ist der Verantwortliche nicht greifbar, darf die Behörde beides trotzdem anordnen, aber nur bei Handelsware. Ware, die der Bestrafte schon verkauft hat, bleibt beim Käufer. -/
 theorem uwg_kennzeichnung_verfall :
-    warenfolge true true false true .ja = .richtigstellen ∧ warenfolge true true false true .nein = .verfall ∧ warenfolge true false false true .nein = .keine ∧ warenfolge false false true true .nein = .verfall ∧ warenfolge false false true false .nein = .keine ∧ warenfolge false true false true .nein = .keine ∧ warenfolge true true false false .offen = .offen ∧ warenfolge true false true true .nein = .keine := by
+    (Lage.bestraft true).warenfolge .ja = (.richtigstellen, true) ∧ (Lage.bestraft true).warenfolge .nein = (.verfall, true) ∧ (Lage.bestraft true).warenfolge .offen = (.offen, true) ∧ (Lage.bestraft false).warenfolge .nein = (.keine, false) ∧ (Lage.nichtVerfolgbar true).warenfolge .nein = (.verfall, false) ∧ (Lage.nichtVerfolgbar true).warenfolge .ja = (.richtigstellen, false) ∧ (Lage.nichtVerfolgbar false).warenfolge .nein = (.keine, false) ∧ Lage.keineStrafe.warenfolge .nein = (.keine, false) := by
   decide
 
 /-- § 33 Abs 4: Kann die Behörde die Ware schon während des Verfahrens beschlagnahmen? `vorschriftswidrig`: Sie entspricht der Verordnung nicht, und damit wurde die Übertretung begangen. `sicherung`: Es dient dazu, Richtigstellen oder Verfall zu sichern.
@@ -168,15 +184,27 @@ theorem uwg_beschlagnahme :
   decide
 
 /-- § 42 Abs 3: Gelten für ein Verfahren nach § 33, das an diesem Tag anhängig wurde, die Regeln über die Marktüberwachung (Abs 1 und 1a in der Fassung vom 28. April 2023)? Sonst führt es die Bezirksverwaltungsbehörde weiter.
-    * @key 10002665/p42/abs3
-    * @key 10002665/p33/abs1 -/
+    * @key 10002665/p42/abs3 -/
 def neueMarktueberwachung (anhaengigSeit : Datum) : Bool := Datum.le ⟨2023, 4, 28⟩ anhaengigSeit
 
 /-- Der erste Tag der neuen Regeln und der Tag davor. -/
 theorem uwg_marktueberwachung_uebergang : neueMarktueberwachung ⟨2023, 4, 28⟩ = true ∧ neueMarktueberwachung ⟨2023, 4, 27⟩ = false := by
   decide
 
+/-- § 33 Abs 1: Ist er strafbar? `gegenVerordnung` (Z 1): Er hat gegen eine Verordnung nach § 32 verstoßen. `gegenMarktpflicht` (Z 2): Er hat Pflichten oder Anordnungen der EU-Marktüberwachung nach der Verordnung (EU) 2019/1020 missachtet. `gerichtlich` und `b` wie bei `VertriebUndAuszeichnungen.verwaltungsstrafbar`; dort steht auch die Höchststrafe.
+    * @key 10002665/p33/abs1 -/
+def kennzeichnungStrafbar (gegenVerordnung gegenMarktpflicht gerichtlich : Wertung) (b : Beteiligter) : Wertung := verwaltungsstrafbar (oder gegenVerordnung gegenMarktpflicht) gerichtlich b
+
+/-- Wer Pullover ohne das vorgeschriebene Etikett verkauft, ist strafbar, ebenso, wer eine Anordnung der Marktüberwachung missachtet. Wer die Verordnung einhält, nicht. -/
+theorem uwg_kennzeichnung_strafe :
+    kennzeichnungStrafbar .ja .nein .nein .taeter = .ja ∧ kennzeichnungStrafbar .nein .ja .nein .taeter = .ja ∧ kennzeichnungStrafbar .nein .nein .nein .taeter = .nein ∧ kennzeichnungStrafbar .ja .nein .ja .taeter = .nein ∧ kennzeichnungStrafbar .ja .nein .nein .unbeteiligt = .nein := by
+  decide
+
 /-! ## Geoblocking (§ 33d) -/
+
+/-- § 33a Abs 5 VStG: Ist die Beratung ausgeschlossen? `vorsatzNoetig` (Z 1): Strafbar ist nur Vorsatz. `schonBeraten` (Z 2): in den letzten drei Jahren deswegen beraten, oder es gibt eine einschlägige, noch nicht getilgte Strafe. `sicherung` (Z 3): Die Tat gibt Anlass zu vorgesehenen einstweiligen Zwangs- und Sicherungsmaßnahmen. `entzug` (Z 4): Das Gesetz sieht dafür den Entzug von Berechtigungen vor.
+    * @key 10005770/p33a/abs5 -/
+def beratungAusgeschlossen (vorsatzNoetig schonBeraten sicherung entzug : Wertung) : Wertung := oder vorsatzNoetig (oder schonBeraten (oder sicherung entzug))
 
 /-- Ein Betrieb, der gegen das Verbot von Geoblocking verstoßen hat. -/
 structure Geoblocking where
@@ -186,33 +214,37 @@ structure Geoblocking where
   kleinOderMittel : Bool
   /-- Das geschützte Rechtsgut wiegt wenig, und es ist wenig beeinträchtigt. -/
   geringfuegig : Wertung
-  /-- Das Verschulden ist leicht. -/
+  /-- Das Verschulden ist leicht (§ 371c GewO) oder gering (§ 33a VStG). -/
   leichtesVerschulden : Wertung
   /-- Ein Fall des § 371c Abs 3 oder 5 GewO, etwa eine Beratung in den letzten drei Jahren. -/
   ausnahme371c : Wertung
+  /-- Ein Fall des § 33a Abs 5 VStG (`beratungAusgeschlossen`); zählt nur bei großen Betrieben. -/
+  ausnahme33a : Wertung
   deriving DecidableEq, Repr
 
-/-- § 33d Abs 2 mit § 371c Abs 1 GewO: Muss die Behörde zuerst beraten und eine Frist setzen?
+/-- § 33d Abs 2 mit § 371c Abs 1 GewO, für große Betriebe § 33a Abs 1 VStG: Muss die Behörde zuerst beraten und eine Frist setzen?
     * @key 10002665/p33d/abs2
+    * @key 10005770/p33a/abs1
     * @key 10007517/p371c/abs1/satz1 -/
 def Geoblocking.zuerstBeraten (g : Geoblocking) : Wertung :=
-  let nach1 := und g.verstoss (und (ofBool g.kleinOderMittel) (und g.geringfuegig g.leichtesVerschulden))
-  if g.ausnahme371c = .nein then nach1 else und nach1 .offen
+  let leicht := und g.verstoss (und g.geringfuegig g.leichtesVerschulden)
+  if g.kleinOderMittel then (if g.ausnahme371c = .nein then leicht else und leicht .offen) else und leicht (nicht g.ausnahme33a)
 
-/-- § 33d Abs 1 und § 371c Abs 2 GewO: Darf er bestraft werden? `rechtzeitigBehoben`: Er hat innerhalb der gesetzten Frist alles in Ordnung gebracht; das zählt nur, wenn zuerst zu beraten war.
+/-- § 33d Abs 1 mit § 371c Abs 2 GewO oder § 33a Abs 2 VStG: Darf er bestraft werden? `rechtzeitigBehoben`: Er hat innerhalb der gesetzten Frist alles in Ordnung gebracht; das zählt nur, wenn zuerst zu beraten war.
     * @key 10002665/p33d/abs1
-    * @key 10007517/p371c/abs2 -/
+    * @key 10007517/p371c/abs2
+    * @key 10005770/p33a/abs2 -/
 def Geoblocking.strafbar (g : Geoblocking) (rechtzeitigBehoben : Bool) : Wertung :=
   if rechtzeitigBehoben then und g.verstoss (nicht g.zuerstBeraten) else und g.verstoss (nicht (und g.zuerstBeraten .offen))
 
 /-- Ein kleiner Webshop, der deutsche Kunden ohne Grund umleitet, mit leichter Schuld. -/
-def kleinerWebshop : Geoblocking := ⟨.ja, true, .ja, .ja, .nein⟩
+def kleinerWebshop : Geoblocking := ⟨.ja, true, .ja, .ja, .nein, .nein⟩
 
-/-- Stellt der kleine Webshop es nach der Beratung rechtzeitig ab, ist er nicht strafbar. Ein Konzern ist es auch dann. Wurde der Webshop schon einmal beraten, ist es offen. Behebt er nichts, hängt es davon ab, ob er schon beraten wurde und die Frist vorbei ist. -/
+/-- Stellt der kleine Webshop es nach der Beratung rechtzeitig ab, ist er nicht strafbar. Für einen Konzern gilt bei leichten Fällen dasselbe, außer er wurde deswegen schon beraten oder bestraft. Beim kleinen Webshop ist es dann offen. Behebt er nichts, hängt es davon ab, ob er schon beraten wurde und die Frist vorbei ist. -/
 theorem uwg_geoblocking :
     let konzern := { kleinerWebshop with kleinOderMittel := false }
-    kleinerWebshop.zuerstBeraten = .ja ∧ kleinerWebshop.strafbar true = .nein ∧ konzern.zuerstBeraten = .nein ∧ konzern.strafbar true = .ja ∧ konzern.strafbar false = .ja ∧ kleinerWebshop.strafbar false = .offen ∧
-    { kleinerWebshop with ausnahme371c := .ja }.zuerstBeraten = .offen ∧ { konzern with ausnahme371c := .ja }.zuerstBeraten = .nein ∧ { kleinerWebshop with leichtesVerschulden := .nein }.strafbar true = .ja ∧ { kleinerWebshop with geringfuegig := .nein }.strafbar true = .ja ∧ { kleinerWebshop with verstoss := .nein }.zuerstBeraten = .nein ∧ { konzern with verstoss := .nein }.strafbar false = .nein ∧ { konzern with verstoss := .nein }.strafbar true = .nein := by
+    kleinerWebshop.zuerstBeraten = .ja ∧ kleinerWebshop.strafbar true = .nein ∧ konzern.zuerstBeraten = .ja ∧ konzern.strafbar true = .nein ∧ konzern.strafbar false = .offen ∧ kleinerWebshop.strafbar false = .offen ∧
+    { kleinerWebshop with ausnahme371c := .ja }.zuerstBeraten = .offen ∧ { konzern with ausnahme33a := beratungAusgeschlossen .nein .ja .nein .nein }.strafbar true = .ja ∧ { konzern with ausnahme33a := beratungAusgeschlossen .nein .nein .nein .nein }.strafbar true = .nein ∧ beratungAusgeschlossen .ja .nein .nein .nein = .ja ∧ beratungAusgeschlossen .nein .nein .ja .nein = .ja ∧ beratungAusgeschlossen .nein .nein .nein .ja = .ja ∧ { konzern with leichtesVerschulden := .nein }.strafbar true = .ja ∧ { konzern with leichtesVerschulden := .nein }.strafbar false = .ja ∧ { konzern with ausnahme371c := .ja }.zuerstBeraten = .ja ∧ { kleinerWebshop with ausnahme33a := .ja }.zuerstBeraten = .ja ∧ { kleinerWebshop with leichtesVerschulden := .nein }.strafbar true = .ja ∧ { kleinerWebshop with geringfuegig := .nein }.strafbar true = .ja ∧ { kleinerWebshop with verstoss := .nein }.zuerstBeraten = .nein ∧ { konzern with verstoss := .nein }.strafbar false = .nein ∧ { konzern with verstoss := .nein }.strafbar true = .nein := by
   decide
 
 /-! ## Zoll (§§ 35 bis 37) -/
