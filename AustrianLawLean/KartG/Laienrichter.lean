@@ -31,14 +31,17 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 64 bis 73 (Justiz
 
 ## Auslegung
 
+* **§ 64 Abs 5:** Für versäumte Zeit gelten die Regeln für Zeugen entsprechend (§ 3 Abs 1 Z 2, § 18 GebAG, `GebAG.Zeuge`). Ohne bescheinigten Vermögensnachteil gibt es also nichts. Um die Hälfte höher ist nur die Pauschale je Stunde, nicht der Ersatz des Verdienstes, der tatsächlich entgangen ist. § 3 Abs 2 GebAG über Zeugen im öffentlichen Dienst passt nicht, weil er eine Aussage über dienstliche Wahrnehmungen voraussetzt.
 * **§ 64 Abs 3 und 4:** Für jede Sitzung in einer anderen Sache gibt es die volle Vergütung. Mehrere Sitzungen in derselben Sache am selben Tag nennt Abs 4 nicht, Abs 3 spricht aber von jeder Sitzung. Das Ergebnis ist deshalb eine Spanne.
 * **§ 66 Z 3:** Ob ein im Inland nostrifiziertes Studium als inländisch gilt, sagt das Gesetz nicht. Das ist eine Eingabe.
 * **§ 69:** Nach VwGH 95/08/0240 ist ein Lebensjahr mit dem Ablauf des Tages vor dem Geburtstag vollendet, nach VwGH 84/03/0354 erst am Geburtstag (`Grundlagen.Lebensalter`). Beide Entscheidungen betreffen andere Gesetze.
 * **§ 70 Abs 2:** Abs 1 Z 1 bis 3 folgt dem Verfahren, in dem Richter versetzt oder pensioniert werden, Z 4 dem Disziplinarverfahren für Richter.
+* **§ 86 Abs 6 Satz 4:** „Zu diesem Zeitpunkt“ ist als der Tag gelesen, an dem die alte Liste ausläuft.
 * **§ 86 Abs 7:** Ob mit weniger als fünf Laienrichtern alle zusammen gemeint sind oder die einer Kammer, ist nicht gesagt.
 
 ## Zeitlicher Bereich
 
+* Das Gesetz gilt seit 1. Jänner 2006. Funktionen, die nach einem Tag fragen, geben davor `none`, die übrigen gelten ab diesem Tag. Wer schon nach dem KartG 1988 ernannt war, blieb im Amt (§ 92 Abs 1).
 * § 68 Abs 1 gilt seit 1. Mai 2017. Davor hatte das Kartellobergericht zehn Laienrichter je Kammer.
 * § 73 gilt seit 1. Mai 2017 (§ 86 Abs 5). Davor gab es eine Liste mit zwölf Sachverständigen beim Oberlandesgericht Wien. Sie lief aus, als die begonnene Frist von fünf Jahren endete (§ 86 Abs 6).
 
@@ -46,14 +49,16 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 64 bis 73 (Justiz
 
 * @nicht-modelliert p64/abs2: Unabhängigkeit und Befugnisse; keine Bedingung.
 * @nicht-modelliert p65/t1: Wer mitwirkt; keine Bedingung.
+* @nicht-modelliert p68/abs2/satz1: Die Kammer „soll“ zwei Personen nennen und reihen. An einen anderen Vorschlag knüpft das Gesetz keine Folge.
 * @nicht-modelliert p68/abs2/satz2: Nachweise zum Vorschlag.
 * @nicht-modelliert p71/t1, p71/z1, p71/z2, p71/z3, p71/z4, p71/z5: Eine Liste von Umständen, die sofort zu melden sind. Eine Folge nennt § 71 nicht; wiederholte Versäumnisse können nach § 70 Abs 1 Z 3 zählen.
+* Reise- und Aufenthaltskosten nach § 64 Abs 5; sie richten sich nach den Regeln für Zeugen (`GebAG.Zeuge`).
 * Das Gehalt, nach dem sich die Vergütung richtet; es ist eine Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 64 bis 73 KartG, § 86 Abs 6 und 7 KartG, OGH RS0123013 (fachkundige Laienrichter: Titel, Vergütung, Eignung, Unvereinbarkeit, Vorschlag, Amtsende, Enthebung, Ablehnung; Liste der Sachverständigen) | `kartg_kommerzialrat`, `kartg_laienrichter_verguetung`, `kartg_laienrichter_zeitversaeumnis`, `kartg_laienrichter_eignung`, `kartg_laienrichter_unvereinbar`, `kartg_laienrichter_zahl`, `kartg_laienrichter_nachbesetzung`, `kartg_laienrichter_vorschlag`, `kartg_laienrichter_amtsende`, `kartg_laienrichter_enthebung`, `kartg_laienrichter_ablehnung`, `kartg_sachverstaendigenliste`
+-- Modultabelle: §§ 64 bis 73 KartG, § 86 Abs 6 und 7 KartG, OGH RS0123013 (fachkundige Laienrichter: Titel, Vergütung, Eignung, Unvereinbarkeit, Vorschlag, Amtsende, Enthebung, Ablehnung; Liste der Sachverständigen) | `kartg_kommerzialrat`, `kartg_laienrichter_verguetung`, `kartg_laienrichter_zeitversaeumnis`, `kartg_laienrichter_zeitversaeumnis_grenzen`, `kartg_laienrichter_eignung`, `kartg_laienrichter_unvereinbar`, `kartg_laienrichter_zahl`, `kartg_laienrichter_nachbesetzung`, `kartg_laienrichter_vorschlag`, `kartg_laienrichter_amtsende`, `kartg_laienrichter_enthebung`, `kartg_laienrichter_ablehnung`, `kartg_sachverstaendigenliste`, `kartg_sachverstaendige_altes_verfahren`
 
 namespace AustrianLawLean.KartG.Laienrichter
 
@@ -64,20 +69,22 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.KartG.Kartellgericht (Gericht Entsender)
+open AustrianLawLean.KartG.Uebergangsrecht (abInkrafttreten mai2017)
+open AustrianLawLean.GebAG.Zeuge (Zeitwahl Zeitentschaedigung)
 
 /-! ## Titel und Vergütung (§ 64) -/
 
-/-- § 64 Abs 1: Darf sich die Person „Kommerzialrat“ nennen? `ende`: letzter Tag im Amt, `none` solange sie im Amt ist.
+/-- § 64 Abs 1: Darf sich die Person „Kommerzialrat“ nennen? `ende`: letzter Tag im Amt, `none` solange sie im Amt ist. Ergebnis `none`: `heute` liegt vor 2006.
     * @key p64/abs1/satz1, p64/abs1/satz2 -/
-def titel (beginn : KalenderTag) (ende : Option KalenderTag) (heute : KalenderTag) : Bool :=
-  beginn.val.le heute.val && match ende with
+def titel (beginn : KalenderTag) (ende : Option KalenderTag) (heute : KalenderTag) : Option Bool :=
+  abInkrafttreten heute (beginn.val.le heute.val && match ende with
   | none => true
-  | some e => heute.val.le e.val || decide ((beginn.val.plusJahre 5).toTag ≤ e.val.toTag + 1)
+  | some e => heute.val.le e.val || decide ((beginn.val.plusJahre 5).toTag ≤ e.val.toTag + 1))
 
 /-- Im Amt darf man den Titel ab dem ersten Tag führen. Danach nur, wenn es mindestens fünf Jahre waren, hier vom 1. März 2020 bis zum 28. Februar 2025. -/
 theorem kartg_kommerzialrat :
-    titel (kt 2024 3 1) none (kt 2024 3 1) = true ∧ titel (kt 2024 3 1) none (kt 2024 2 29) = false ∧ titel (kt 2020 3 1) (some (kt 2025 2 28)) (kt 2026 3 2) = true ∧ titel (kt 2020 3 1) (some (kt 2025 2 27)) (kt 2026 3 2) = false ∧
-    titel (kt 2020 3 1) (some (kt 2025 2 27)) (kt 2025 2 27) = true := by
+    titel (kt 2024 3 1) none (kt 2024 3 1) = some true ∧ titel (kt 2024 3 1) none (kt 2024 2 29) = some false ∧ titel (kt 2020 3 1) (some (kt 2025 2 28)) (kt 2026 3 2) = some true ∧ titel (kt 2020 3 1) (some (kt 2025 2 27)) (kt 2026 3 2) = some false ∧
+    titel (kt 2020 3 1) (some (kt 2025 2 27)) (kt 2025 2 27) = some true ∧ titel (kt 2004 3 1) none (kt 2005 12 31) = none ∧ titel (kt 2004 3 1) none (kt 2006 1 1) = some true := by
   decide
 
 /-- § 64 Abs 3: Vergütung für eine Sitzung in Millionstel Euro, damit nichts zu runden ist. `gehaltCent`: Gehalt in der Dienstklasse V, Gehaltsstufe 2, mit Teuerungszulagen. Wer berichtet, bekommt das Doppelte.
@@ -95,14 +102,32 @@ theorem kartg_laienrichter_verguetung :
     bezahlteSitzungen [1, 1] = (2, 2) ∧ bezahlteSitzungen [2] = (1, 2) ∧ bezahlteSitzungen [1, 0] = (1, 1) := by
   decide
 
-/-- § 64 Abs 5: Entschädigung in Cent für versäumte Zeit, um die Hälfte höher als bei Zeugen (§ 18 Abs 1 Z 1 GebAG, `GebAG.Zeuge`). Für die Sitzung selbst gibt es keine. `none`: Tätigkeit vor 2002.
+/-- § 64 Abs 5: Entschädigung für versäumte Zeit, wie bei Zeugen (`GebAG.Zeuge.zeit`), aber mit einer um die Hälfte höheren Pauschale (§ 18 Abs 1 Z 1 GebAG). `none`: Tätigkeit vor 2006.
+    * `minuten`: versäumte Zeit außerhalb der Sitzungen und Verhandlungen, etwa für die Anreise. Für die Sitzung selbst gibt es keine Entschädigung.
+    * `nachteilBescheinigt`: Durch die versäumte Zeit entsteht ein Vermögensnachteil, und das ist bescheinigt.
+    * `entgangenCent`: bescheinigter Verdienst, der in dieser Zeit tatsächlich entgangen ist, oder Kosten einer Vertretung.
     * @key p64/abs5 -/
-def zeitversaeumnisCent (beginn : KalenderTag) (stundenAusserhalb : Nat) : Option Nat :=
-  (GebAG.Zeuge.stufeAm beginn.val.toTag).map fun s => stundenAusserhalb * GebAG.Zeuge.betrag s .zeit * 3 / 2
+def zeitversaeumnis (beginn : KalenderTag) (minuten : Nat) (nachteilBescheinigt : Bool) (entgangenCent : Option Nat) (wahl : Zeitwahl) : Option Zeitentschaedigung :=
+  (abInkrafttreten beginn ()).bind fun _ => (GebAG.Zeuge.stufeAm beginn.val.toTag).map fun s =>
+    match GebAG.Zeuge.zeit s ⟨minuten, nachteilBescheinigt, false, none, .pauschale⟩ with
+    | .keine grund => .keine grund
+    | _ =>
+      let pauschale := GebAG.Zeuge.runde10 (GebAG.Zeuge.begonneneStunden minuten * GebAG.Zeuge.betrag s .zeit * 3 / 2)
+      match wahl, entgangenCent with
+      | .konkret, some c => if minuten = 0 then .pauschale 0 else if c < pauschale then .offen (GebAG.Zeuge.runde10 c) pauschale else .konkret (GebAG.Zeuge.runde10 c)
+      | _, _ => .pauschale pauschale
 
-/-- Für zwei Stunden Anreise bekommt eine Laienrichterin 2026 61,80 Euro, eine Zeugin 41,20 Euro. -/
+/-- Eine Laienrichterin reist 2026 zwei Stunden an und bescheinigt, dass sie dadurch einen Nachteil hat: Sie bekommt pauschal 61,80 Euro, eine Zeugin 41,20 Euro. Ohne Nachteil bekommt sie nichts. Sind ihr nachweislich 200 Euro entgangen, kann sie stattdessen diese verlangen; dieser Betrag wird nicht erhöht. -/
 theorem kartg_laienrichter_zeitversaeumnis :
-    zeitversaeumnisCent (kt 2026 3 2) 2 = some 6180 ∧ 2 * GebAG.Zeuge.betrag .ab2024 .zeit = 4120 ∧ zeitversaeumnisCent (kt 2026 3 2) 0 = some 0 := by
+    zeitversaeumnis (kt 2026 3 2) 120 true none .pauschale = some (.pauschale 6180) ∧ GebAG.Zeuge.zeit .ab2024 ⟨120, true, false, none, .pauschale⟩ = .pauschale 4120 ∧
+    zeitversaeumnis (kt 2026 3 2) 120 false none .pauschale = some (.keine .nachteilNichtBescheinigt) ∧ zeitversaeumnis (kt 2026 3 2) 120 true (some 20000) .konkret = some (.konkret 20000) ∧
+    zeitversaeumnis (kt 2026 3 2) 120 true (some 20000) .pauschale = some (.pauschale 6180) ∧ zeitversaeumnis (kt 2026 3 2) 120 true none .konkret = some (.pauschale 6180) := by
+  decide
+
+/-- Jede begonnene Stunde zählt. Ist weniger entgangen als die höhere Pauschale, ist wie bei Zeugen nicht geklärt, ob der kleinere Betrag verlangt werden kann. Für die Sitzung allein gibt es nichts. -/
+theorem kartg_laienrichter_zeitversaeumnis_grenzen :
+    zeitversaeumnis (kt 2026 3 2) 121 true none .pauschale = some (.pauschale 9270) ∧ zeitversaeumnis (kt 2026 3 2) 120 true (some 6179) .konkret = some (.offen 6180 6180) ∧ zeitversaeumnis (kt 2026 3 2) 120 true (some 5000) .konkret = some (.offen 5000 6180) ∧ zeitversaeumnis (kt 2026 3 2) 120 true (some 6180) .konkret = some (.konkret 6180) ∧
+    zeitversaeumnis (kt 2026 3 2) 120 true (some 6184) .konkret = some (.konkret 6180) ∧ zeitversaeumnis (kt 2026 3 2) 0 true (some 20000) .konkret = some (.pauschale 0) ∧ zeitversaeumnis (kt 2006 1 1) 60 true none .pauschale = some (.pauschale 1820) ∧ zeitversaeumnis (kt 2005 12 31) 60 true none .pauschale = none := by
   decide
 
 /-! ## Eignung, Unvereinbarkeit und Ernennung (§§ 65 bis 68) -/
@@ -147,18 +172,18 @@ theorem kartg_laienrichter_unvereinbar :
     betriebswirtin.ernennbar = .ja ∧ { betriebswirtin with politischesAmt := true }.ernennbar = .nein ∧ { betriebswirtin with mehrfach := true }.ernennbar = .nein ∧ { betriebswirtin with berufserfahrung := .offen }.ernennbar = .offen := by
   decide
 
-/-- § 68 Abs 1: Wie viele Laienrichter schlägt der Justizminister auf Vorschlag dieser Kammer vor? `tag`: Tag des Vorschlags.
+/-- § 68 Abs 1: Wie viele Laienrichter schlägt der Justizminister auf Vorschlag dieser Kammer vor? `tag`: Tag des Vorschlags. `none`: vor 2006.
     * @key p68/abs1/satz1, p68/abs1/satz2 -/
-def stellen (g : Gericht) (e : Entsender) (tag : KalenderTag) : Nat :=
-  match g, e with
+def stellen (g : Gericht) (e : Entsender) (tag : KalenderTag) : Option Nat :=
+  abInkrafttreten tag (match g, e with
   | .kartellgericht, _ => 5
   | .kartellobergericht, .landwirtschaftskammern => 0
-  | .kartellobergericht, _ => if tag.val.lt (kt 2017 5 1).val then 10 else 5
+  | .kartellobergericht, _ => if tag.val.lt mai2017.val then 10 else 5)
 
 /-- Beim Kartellgericht gibt es fünf je Kammer, zusammen 15. Beim Kartellobergericht sind es zehn, früher 20; die Landwirtschaftskammern schlagen dort niemanden vor. -/
 theorem kartg_laienrichter_zahl :
-    [Entsender.arbeiterkammer, .wirtschaftskammer, .landwirtschaftskammern].map (stellen .kartellgericht · (kt 2026 3 2)) = [5, 5, 5] ∧ [Entsender.arbeiterkammer, .wirtschaftskammer, .landwirtschaftskammern].map (stellen .kartellobergericht · (kt 2017 5 1)) = [5, 5, 0] ∧
-    [Entsender.arbeiterkammer, .wirtschaftskammer, .landwirtschaftskammern].map (stellen .kartellobergericht · (kt 2017 4 30)) = [10, 10, 0] := by
+    [Entsender.arbeiterkammer, .wirtschaftskammer, .landwirtschaftskammern].map (stellen .kartellgericht · (kt 2026 3 2)) = [some 5, some 5, some 5] ∧ [Entsender.arbeiterkammer, .wirtschaftskammer, .landwirtschaftskammern].map (stellen .kartellobergericht · (kt 2017 5 1)) = [some 5, some 5, some 0] ∧
+    [Entsender.arbeiterkammer, .wirtschaftskammer, .landwirtschaftskammern].map (stellen .kartellobergericht · (kt 2017 4 30)) = [some 10, some 10, some 0] ∧ stellen .kartellobergericht .arbeiterkammer (kt 2005 12 31) = none := by
   decide
 
 /-- § 86 Abs 7: Darf der Minister seit 1. Mai 2017 neue Laienrichter für das Kartellobergericht vorschlagen? Erst, wenn es weniger als fünf sind. `ak`, `wko`: noch vorhandene je Kammer. `offen`: Zusammen sind es noch fünf, aber eine Kammer hat weniger.
@@ -170,8 +195,8 @@ theorem kartg_laienrichter_nachbesetzung :
     nachbesetzung 5 5 = .nein ∧ nachbesetzung 4 9 = .offen ∧ nachbesetzung 9 4 = .offen ∧ nachbesetzung 2 3 = .offen ∧ nachbesetzung 2 2 = .ja := by
   decide
 
-/-- § 68 Abs 2 Satz 1 und Abs 3: Darf der Justizminister diese Person vorschlagen? `vonDerKammer`: Die Kammer hat sie vorgeschlagen. `fristVersaeumt`: Die Kammer hat ihr Recht nicht in der angemessenen Frist ausgeübt, die der Minister bestimmt hat. Dass die Kammer zwei Personen nennt, soll sein, ist aber keine Bedingung.
-    * @key p68/abs2/satz1, p68/abs3 -/
+/-- § 68 Abs 3: Darf der Justizminister diese Person vorschlagen? `vonDerKammer`: Die Kammer hat sie vorgeschlagen. `fristVersaeumt`: Die Kammer hat ihr Recht nicht in der angemessenen Frist ausgeübt, die der Minister bestimmt hat.
+    * @key p68/abs3 -/
 def ministerDarfVorschlagen (vonDerKammer fristVersaeumt : Bool) : Ausgang := if vonDerKammer || fristVersaeumt then .besteht else .ausgeschlossen
 
 /-- An die Vorschläge der Kammer ist der Minister gebunden, solange sie rechtzeitig kommen. -/
@@ -255,14 +280,24 @@ inductive Liste where
   | handelsgerichtWien
   deriving DecidableEq, Repr
 
-/-- § 73, § 86 Abs 5 und 6: Welche Listen gab es an diesem Tag? `fristEnde`: letzter Tag der Frist von fünf Jahren, die am 1. Mai 2017 für die alte Liste lief.
+/-- § 73, § 86 Abs 5 und 6: Welche Listen gab es an diesem Tag? `fristEnde`: letzter Tag der Frist von fünf Jahren, die am 1. Mai 2017 für die alte Liste lief. `none`: vor 2006.
     * @key p73/t1, p86/abs6/satz3 -/
-def listen (fristEnde tag : KalenderTag) : List Liste :=
-  if tag.val.lt (kt 2017 5 1).val then [.oberlandesgerichtWien] else if tag.val.le fristEnde.val then [.oberlandesgerichtWien, .handelsgerichtWien] else [.handelsgerichtWien]
+def listen (fristEnde tag : KalenderTag) : Option (List Liste) :=
+  abInkrafttreten tag (if tag.val.lt mai2017.val then [.oberlandesgerichtWien] else if tag.val.le fristEnde.val then [.oberlandesgerichtWien, .handelsgerichtWien] else [.handelsgerichtWien])
 
 /-- Lief die alte Frist bis Ende 2020, gab es bis dahin beide Listen nebeneinander, danach nur mehr die beim Handelsgericht Wien. -/
 theorem kartg_sachverstaendigenliste :
-    listen (kt 2020 12 31) (kt 2017 4 30) = [.oberlandesgerichtWien] ∧ listen (kt 2020 12 31) (kt 2017 5 1) = [.oberlandesgerichtWien, .handelsgerichtWien] ∧ listen (kt 2020 12 31) (kt 2020 12 31) = [.oberlandesgerichtWien, .handelsgerichtWien] ∧ listen (kt 2020 12 31) (kt 2021 1 1) = [.handelsgerichtWien] := by
+    listen (kt 2020 12 31) (kt 2017 4 30) = some [.oberlandesgerichtWien] ∧ listen (kt 2020 12 31) (kt 2017 5 1) = some [.oberlandesgerichtWien, .handelsgerichtWien] ∧ listen (kt 2020 12 31) (kt 2020 12 31) = some [.oberlandesgerichtWien, .handelsgerichtWien] ∧ listen (kt 2020 12 31) (kt 2021 1 1) = some [.handelsgerichtWien] ∧ listen (kt 2020 12 31) (kt 2005 12 31) = none := by
+  decide
+
+/-- § 86 Abs 6 Satz 4: Gilt jemand von der alten Liste nach ihrem Ende in einem Verfahren weiter als allgemein beeidet? `fristEnde` wie bei `listen`. `bestellt`: Tag der Bestellung in diesem Verfahren. `abgeschlossen`: Tag, an dem es endete, `none`: Es läuft noch.
+    * @key p86/abs6/satz4 -/
+def weiterBeeidet (fristEnde bestellt : KalenderTag) (abgeschlossen : Option KalenderTag) : Bool :=
+  bestellt.val.le fristEnde.val && abgeschlossen.all (fun e => fristEnde.val.lt e.val)
+
+/-- Wer schon bestellt war, als die alte Liste Ende 2020 auslief, bleibt in diesem Verfahren beeidet, solange es damals noch lief. Für ein neues Verfahren gilt das nicht. -/
+theorem kartg_sachverstaendige_altes_verfahren :
+    weiterBeeidet (kt 2020 12 31) (kt 2020 12 31) none = true ∧ weiterBeeidet (kt 2020 12 31) (kt 2021 1 1) none = false ∧ weiterBeeidet (kt 2020 12 31) (kt 2019 5 6) (some (kt 2021 1 1)) = true ∧ weiterBeeidet (kt 2020 12 31) (kt 2019 5 6) (some (kt 2020 12 31)) = false := by
   decide
 
 end AustrianLawLean.KartG.Laienrichter

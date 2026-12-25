@@ -1,5 +1,5 @@
 import AustrianLawLean.JN.Abstimmung
-import AustrianLawLean.ZPO.UebergangRegel
+import AustrianLawLean.KartG.Uebergangsrecht
 
 /-!
 # Kartellgericht und Kartellobergericht: Wer entscheidet? (§§ 58 bis 63 KartG)
@@ -33,12 +33,14 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 58 bis 63 (Justiz
 ## Auslegung
 
 * **Anlage:** Sie stammt aus dem Kartellgesetz 1988 und nennt Nummern des damaligen Zolltarifs. Wo sie nur einen Teil einer Nummer erfasst („aus 30.03 B“) oder eine Fußnote mit einer Ausnahme hat, ist das Ergebnis `offen`.
+* **§ 59 Abs 3** spricht nur von Waren. Betrifft ein Kartell auch Dienstleistungen, hat es nicht »ausschließlich« Waren der Anlage zum Gegenstand. Es bleibt dann bei der Arbeiterkammer. Getrennte Verfahren schreibt Satz 2 nur für zwei Gruppen von Waren vor, nicht für Waren und Dienstleistungen.
 * **§ 59 Abs 3** gilt für Kartelle. Zum Missbrauch von Marktmacht und zu Zusammenschlüssen sagt er nichts, dort bleibt es bei Abs 2.
 * **§ 62 Abs 1:** Zu den anderen Parteien gehören auch die Bundeswettbewerbsbehörde und der Bundeskartellanwalt (§ 40).
 * **§ 63:** Berichtet die oder der Vorsitzende selbst (das ist die Regel, § 61), ist kein eigener Berichterstatter bestellt. Dann stimmen die Laienrichter zuerst.
 
 ## Zeitlicher Bereich
 
+* Das Gesetz gilt seit 1. Jänner 2006. Funktionen, die nach einem Tag fragen, geben davor `none`, die übrigen gelten ab diesem Tag.
 * §§ 60 Abs 1 und 61 gelten in dieser Fassung seit 10. September 2021 (§ 86 Abs 11). Davor durften Kartellsachen beim Oberlandesgericht Wien nur auf zwei bis fünf Abteilungen verteilt werden, und ein Laienrichter konnte immer als Berichterstatter bestimmt werden.
 
 ## Nicht modelliert
@@ -61,6 +63,7 @@ open AustrianLawLean.JN.Besetzung (Besetzung)
 open AustrianLawLean.JN.Abstimmung (Mitglied reihenfolge)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
+open AustrianLawLean.KartG.Uebergangsrecht (abInkrafttreten novelle2021)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Gerichte und Senate (§§ 58, 59) -/
@@ -129,47 +132,48 @@ inductive Entsender where
   | landwirtschaftskammern
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 2 und 3: Von wem kommen die zwei Laienrichter in einem Verfahren über ein Kartell? Eine Liste je Verfahren: Betrifft das Kartell Waren der Anlage (`agrar`) und andere (`sonstige`), gibt es beim Kartellgericht zwei getrennte Verfahren.
+/-- § 59 Abs 2 und 3: Von wem kommen die zwei Laienrichter in einem Verfahren über ein Kartell? Eine Liste je Verfahren: `agrar`: Es betrifft Waren der Anlage. `sonstige`: Es betrifft andere Waren. Bei beiden gibt es beim Kartellgericht zwei getrennte Verfahren. `dienste`: Es betrifft auch Dienstleistungen.
     * @key p59/abs2, p59/abs3/satz1, p59/abs3/satz2 -/
-def laienrichterAus (g : Gericht) (agrar sonstige : Bool) : List (List Entsender) :=
-  match g, agrar, sonstige with
+def laienrichterAus (g : Gericht) (agrar sonstige dienste : Bool) : List (List Entsender) :=
+  match g, agrar && (sonstige || !dienste), sonstige with
   | .kartellgericht, true, false => [[.landwirtschaftskammern, .wirtschaftskammer]]
   | .kartellgericht, true, true => [[.landwirtschaftskammern, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]]
   | .kartellobergericht, true, true => [[.arbeiterkammer, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]]
   | _, _, _ => [[.arbeiterkammer, .wirtschaftskammer]]
 
-/-- Sprechen Düngerhersteller ihre Preise ab, sitzt beim Kartellgericht statt der Arbeiterkammer die Landwirtschaftskammer im Senat, beim Obersten Gerichtshof nicht. Geht es auch um andere Waren, werden daraus zwei Verfahren. -/
+/-- Sprechen Düngerhersteller ihre Preise ab, sitzt beim Kartellgericht statt der Arbeiterkammer die Landwirtschaftskammer im Senat, beim Obersten Gerichtshof nicht. Geht es auch um andere Waren, werden daraus zwei Verfahren. Geht es um Dünger und das Ausbringen auf dem Feld, also auch um eine Dienstleistung, bleibt es bei einem Verfahren mit der Arbeiterkammer. -/
 theorem kartg_senat_landwirtschaft :
-    laienrichterAus .kartellgericht false true = [[.arbeiterkammer, .wirtschaftskammer]] ∧ laienrichterAus .kartellgericht true false = [[.landwirtschaftskammern, .wirtschaftskammer]] ∧ laienrichterAus .kartellobergericht true false = [[.arbeiterkammer, .wirtschaftskammer]] ∧
-    laienrichterAus .kartellgericht true true = [[.landwirtschaftskammern, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]] ∧ laienrichterAus .kartellobergericht true true = [[.arbeiterkammer, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]] := by
+    laienrichterAus .kartellgericht false true false = [[.arbeiterkammer, .wirtschaftskammer]] ∧ laienrichterAus .kartellgericht true false false = [[.landwirtschaftskammern, .wirtschaftskammer]] ∧ laienrichterAus .kartellobergericht true false false = [[.arbeiterkammer, .wirtschaftskammer]] ∧
+    laienrichterAus .kartellgericht true true false = [[.landwirtschaftskammern, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]] ∧ laienrichterAus .kartellobergericht true true false = [[.arbeiterkammer, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]] ∧
+    laienrichterAus .kartellgericht true false true = [[.arbeiterkammer, .wirtschaftskammer]] ∧ laienrichterAus .kartellgericht true true true = [[.landwirtschaftskammern, .wirtschaftskammer], [.arbeiterkammer, .wirtschaftskammer]] := by
   decide
 
 /-! ## Geschäftsverteilung und Bericht (§§ 60, 61) -/
 
-/-- § 60 Abs 1 Satz 1: Dürfen Kartellsachen beim Oberlandesgericht Wien auf so viele Abteilungen verteilt werden? Seit 10. September 2021 gibt es keine Obergrenze. Ob eine einzige Abteilung genügt, sagt der Text nicht ausdrücklich.
+/-- § 60 Abs 1 Satz 1: Dürfen Kartellsachen beim Oberlandesgericht Wien auf so viele Abteilungen verteilt werden? Seit 10. September 2021 gibt es keine Obergrenze. Ob eine einzige Abteilung genügt, sagt der Text nicht ausdrücklich. `none`: vor 2006.
     * @key p60/abs1/satz1 -/
-def abteilungenErlaubt (tag : KalenderTag) (abteilungen : Nat) : Wertung :=
-  if tag.val.lt (kt 2021 9 10).val then .ofBool (2 ≤ abteilungen && abteilungen ≤ 5) else match abteilungen with
+def abteilungenErlaubt (tag : KalenderTag) (abteilungen : Nat) : Option Wertung :=
+  abInkrafttreten tag (if tag.val.lt novelle2021.val then .ofBool (2 ≤ abteilungen && abteilungen ≤ 5) else match abteilungen with
   | 0 => .nein
   | 1 => .offen
-  | _ => .ja
+  | _ => .ja)
 
 /-- Früher waren zwei bis fünf Abteilungen erlaubt, heute auch mehr. -/
 theorem kartg_senatsabteilungen :
-    [1, 2, 5, 6].map (abteilungenErlaubt (kt 2021 9 9)) = [.nein, .ja, .ja, .nein] ∧ [0, 1, 2, 6].map (abteilungenErlaubt (kt 2021 9 10)) = [.nein, .offen, .ja, .ja] := by
+    [1, 2, 5, 6].map (abteilungenErlaubt (kt 2021 9 9)) = [some .nein, some .ja, some .ja, some .nein] ∧ [0, 1, 2, 6].map (abteilungenErlaubt (kt 2021 9 10)) = [some .nein, some .offen, some .ja, some .ja] ∧ abteilungenErlaubt (kt 2006 1 1) 5 = some .ja ∧ abteilungenErlaubt (kt 2005 12 31) 5 = none := by
   decide
 
-/-- § 61: Darf der Vorsitzende des Kartellgerichts einen Laienrichter den Fall aufbereiten lassen (Berichterstatter)? Seit 10. September 2021 nur in Ausnahmefällen.
+/-- § 61: Darf der Vorsitzende des Kartellgerichts einen Laienrichter den Fall aufbereiten lassen (Berichterstatter)? Seit 10. September 2021 nur in Ausnahmefällen. `none`: vor 2006.
     * @key p61/t1 -/
-def laieAlsBerichterstatter (tag : KalenderTag) (ausnahmefall : Wertung) : Ausgang :=
-  if tag.val.lt (kt 2021 9 10).val then .besteht else match ausnahmefall with
+def laieAlsBerichterstatter (tag : KalenderTag) (ausnahmefall : Wertung) : Option Ausgang :=
+  abInkrafttreten tag (if tag.val.lt novelle2021.val then .besteht else match ausnahmefall with
   | .ja => .besteht
   | .nein => .ausgeschlossen
-  | .offen => .offen
+  | .offen => .offen)
 
 /-- Den Bericht macht heute in der Regel der Vorsitz selbst. -/
 theorem kartg_berichterstatter :
-    laieAlsBerichterstatter (kt 2021 9 9) .nein = .besteht ∧ laieAlsBerichterstatter (kt 2021 9 10) .nein = .ausgeschlossen ∧ laieAlsBerichterstatter (kt 2026 3 2) .ja = .besteht ∧ laieAlsBerichterstatter (kt 2026 3 2) .offen = .offen := by
+    laieAlsBerichterstatter (kt 2021 9 9) .nein = some .besteht ∧ laieAlsBerichterstatter (kt 2021 9 10) .nein = some .ausgeschlossen ∧ laieAlsBerichterstatter (kt 2026 3 2) .ja = some .besteht ∧ laieAlsBerichterstatter (kt 2026 3 2) .offen = some .offen ∧ laieAlsBerichterstatter (kt 2005 12 31) .ja = none := by
   decide
 
 /-! ## Entscheidung durch den Vorsitz (§ 62) -/

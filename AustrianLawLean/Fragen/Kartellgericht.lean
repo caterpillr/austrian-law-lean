@@ -15,9 +15,9 @@ namespace AustrianLawLean.Fragen.Kartellgericht
 
 open KartG.Kartellgericht in
 /-- **Frage:** Ihre Firma stellt Dünger her und soll mit anderen Herstellern Preise abgesprochen haben. Entscheidet im Kartellgericht auch jemand mit, den die Arbeiterkammer vorgeschlagen hat?
-    **Antwort:** Nein. Bei Dünger kommt eine Person von den Landwirtschaftskammern und eine von der Wirtschaftskammer, dazu zwei Richter. Geht das Verfahren zum Obersten Gerichtshof, sitzt dort jemand von der Arbeiterkammer statt von den Landwirtschaftskammern. (§ 59 Abs 1 bis 3 und Anlage KartG) -/
+    **Antwort:** Nein. Bei Dünger kommt eine Person von den Landwirtschaftskammern und eine von der Wirtschaftskammer, dazu zwei Richter. Geht das Verfahren zum Obersten Gerichtshof und entscheidet er mit Laienrichtern, sitzt dort jemand von der Arbeiterkammer statt von den Landwirtschaftskammern. (§ 59 Abs 1 bis 3 und Anlage KartG) -/
 theorem frage_kartellgericht_duenger :
-    inAnlage 3102 = .ja ∧ laienrichterAus .kartellgericht true false = [[.landwirtschaftskammern, .wirtschaftskammer]] ∧ Senat.kartellgericht.besetzung = .senat 2 2 ∧ laienrichterAus .kartellobergericht true false = [[.arbeiterkammer, .wirtschaftskammer]] := by
+    inAnlage 3102 = .ja ∧ laienrichterAus .kartellgericht true false false = [[.landwirtschaftskammern, .wirtschaftskammer]] ∧ Senat.kartellgericht.besetzung = .senat 2 2 ∧ laienrichterAus .kartellobergericht true false false = [[.arbeiterkammer, .wirtschaftskammer]] := by
   decide
 
 open KartG.Kartellgericht in
@@ -37,25 +37,25 @@ theorem frage_kartellgericht_laienrichterin_65 :
 /-! ## Bundeskartellanwalt und Kronzeugen -/
 
 open KartG.Bundeskartellanwalt ZPO.UebergangRegel in
-/-- **Frage:** Sie haben Wirtschaft studiert, zehn Jahre bei einer Wettbewerbsbehörde gearbeitet und waren bis 1. März 2022 Staatssekretärin. Dürfen Sie am 1. März 2026 Bundeskartellanwältin werden?
-    **Antwort:** Nein, aber einen Tag später. Nach dem letzten Tag in der Regierung müssen vier Jahre vergangen sein. Ihr Studium und Ihre Erfahrung genügen; für das Amt geeignet müssen Sie außerdem sein. (§ 77 KartG) -/
+/-- **Frage:** Sie haben Wirtschaft studiert, zehn Jahre bei einer Wettbewerbsbehörde gearbeitet und waren bis 1. März 2023 Staatssekretärin. Dürfen Sie am 1. März 2026 Bundeskartellanwältin werden?
+    **Antwort:** Nein. Wer in den letzten vier Jahren in der Regierung war, darf nicht bestellt werden, und bei Ihnen sind es erst drei. Ein Jahr später, etwa im April 2027, ginge es. Ihr Studium und Ihre Erfahrung genügen; für das Amt geeignet müssen Sie außerdem sein. (§ 77 KartG) -/
 theorem frage_kartellanwaeltin_nach_regierung :
-    let b : Bewerbung := ⟨.ja, .wirtschaftswissenschaft, 10, .nein, some (kt 2022 3 1)⟩
-    b.bestellbar (kt 2026 3 1) = .nein ∧ b.bestellbar (kt 2026 3 2) = .ja ∧ { b with geeignet := .nein }.bestellbar (kt 2026 3 2) = .nein := by
+    let b : Bewerbung := ⟨.ja, .wirtschaftswissenschaft, 10, .nein, some (kt 2023 3 1)⟩
+    b.bestellbar (kt 2026 3 1) = some .nein ∧ b.bestellbar (kt 2027 4 1) = some .ja ∧ { b with geeignet := .nein }.bestellbar (kt 2027 4 1) = some .nein := by
   decide
 
 open KartG.Bundeskartellanwalt ZPO.UebergangRegel Grundlagen.Fristende in
 /-- **Frage:** Sie haben den Kauf einer Firma angemeldet. Die Bundeswettbewerbsbehörde hat den Bundeskartellanwalt gefragt, ob er auf eine Prüfung verzichtet, und er hat das Schreiben am 7. September 2026 bekommen. Kann er am 22. September noch Nein sagen?
-    **Antwort:** Nein. Antwortet er nicht innerhalb von 14 Tagen, gilt das als Verzicht. Bis 21. September hätte er Nein sagen können. (§ 82 Abs 1 KartG) -/
+    **Antwort:** Nein. Antwortet er nicht innerhalb von 14 Tagen, gilt das als Verzicht. Bis 21. September hätte er Nein sagen können. Die Prüfung kann trotzdem noch kommen: Die Bundeswettbewerbsbehörde kann sie in ihrer eigenen Frist selbst beantragen. (§ 11 Abs 1, § 82 Abs 1 KartG) -/
 theorem frage_kartellanwalt_schweigt :
-    (Antwort.verzichtetNicht (kt 2026 9 22)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .ja ∧ (Antwort.schweigtBis (kt 2026 9 22)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .ja ∧ (Antwort.verzichtetNicht (kt 2026 9 21)).istVerzicht (argKalender .nein) (kt 2026 9 7) = .nein := by
+    (Antwort.verzichtetNicht (kt 2026 9 22)).istVerzicht (argKalender .nein) (kt 2026 9 7) = some .ja ∧ (Antwort.schweigtBis (kt 2026 9 22)).istVerzicht (argKalender .nein) (kt 2026 9 7) = some .ja ∧ (Antwort.verzichtetNicht (kt 2026 9 21)).istVerzicht (argKalender .nein) (kt 2026 9 7) = some .nein := by
   decide +kernel
 
 open KartG.Bundeskartellanwalt ZPO.UebergangRegel in
 /-- **Frage:** Ihre Firma hat als Kronzeugin ein Kartell aufgedeckt. Darf das Kartellgericht Ihre Erklärung an die deutsche Wettbewerbsbehörde schicken, obwohl Sie nicht zustimmen?
-    **Antwort:** Zum Teil. Es darf das nur, wenn Sie dort schon eine Erklärung zum selben Verstoß abgegeben haben und sie nicht mehr zurückziehen können. Haben Sie dort nichts erklärt, brauchen die Behörden Ihre Zustimmung. (§ 83a KartG) -/
+    **Antwort:** Nur in einem Fall: wenn Sie dort schon eine Erklärung zum selben Verstoß abgegeben haben und sie nicht mehr zurückziehen können. Haben Sie dort nichts erklärt, brauchen die Behörden Ihre Zustimmung. (§ 83a KartG) -/
 theorem frage_kronzeugin_erklaerung_ausland :
-    austausch .behoerdeEuEwr (kt 2026 3 2) false .ja .nein = .besteht ∧ austausch .behoerdeEuEwr (kt 2026 3 2) false .ja .ja = .ausgeschlossen ∧ austausch .behoerdeEuEwr (kt 2026 3 2) false .nein .nein = .ausgeschlossen ∧ austausch .behoerdeEuEwr (kt 2026 3 2) true .nein .nein = .besteht := by
+    austausch .behoerdeEuEwr (kt 2026 3 2) false .ja .nein = some .besteht ∧ austausch .behoerdeEuEwr (kt 2026 3 2) false .ja .ja = some .ausgeschlossen ∧ austausch .behoerdeEuEwr (kt 2026 3 2) false .nein .nein = some .ausgeschlossen ∧ austausch .behoerdeEuEwr (kt 2026 3 2) true .nein .nein = some .besteht := by
   decide
 
 /-! ## Alte Fälle -/

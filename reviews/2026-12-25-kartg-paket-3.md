@@ -10,7 +10,7 @@ Branch `kartg-paket-3`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Es 
 * `KartG/Uebergangsrecht.lean` (§§ 86 bis 96): welche Fassung für alte Fälle gilt, Bagatellkartelle vor 2013, Verfahren aus der Zeit vor 2006.
 * `Fragen/Kartellgericht.lean`: 8 Fragen.
 
-Vorhandene Module und veröffentlichte Ergebnisse ändern sich nicht.
+Nach dem Review (`reviews/2026-12-25-pr-1377-review.md`) ändert sich ein veröffentlichtes Ergebnis in `KartG/GeldbusseSchuldner.lean`: Bei verbotenen Absprachen vor dem 10. September 2021 haftet die Muttergesellschaft auch ohne eigene Mitwirkung (16 Ok 2/15b). Der Eintrag steht in `CORRECTIONS.md`.
 
 ## Wort für Wort mit dem Text verglichen
 
@@ -33,10 +33,13 @@ Vorhandene Module und veröffentlichte Ergebnisse ändern sich nicht.
 * **§ 59 Abs 3** gilt nur für Kartelle, nicht für Missbrauch und Zusammenschlüsse.
 * **§ 64 Abs 3 und 4:** Mehrere Sitzungen in derselben Sache am selben Tag: Spanne statt fester Zahl.
 * **§§ 69 und 78:** Geburtstag am 1. Jänner: zwei mögliche Jahre (VwGH 95/08/0240 gegen 84/03/0354).
-* **§ 77 Abs 2 Satz 2:** Die vier Jahre sind vom Tag der Bestellung zurückgerechnet; der Tag genau vier Jahre davor liegt noch in der Sperrfrist.
+* **§ 77 Abs 2 Satz 2:** Die vier Jahre sind vom Tag der Bestellung zurückgerechnet; am Tag genau vier Jahre danach ist es `offen`.
 * **§ 82 Abs 1:** Endet die Frist an einem freien Tag, gilt der nächste Werktag nach § 903 ABGB.
 * **§ 86 Abs 4 Satz 1 und 2:** Ein kleines Preiskartell, das am 25. April 2017 noch lief, fällt unter die neue Regel. Für die Zeit davor ist es `offen`: Der Text sagt ja, die Erläuterungen wollen keine rückwirkende Strafe.
 * **§ 86, Verstöße über einen Stichtag hinweg:** `offen`.
+* **§ 87 Abs 2, Verstöße über den 1. Jänner 2006 hinweg:** Verjährung nach dem KartG 2005 (16 Ok 2/15b, 16 Ok 7/15p), Höhe der Geldbuße `offen`.
+* **§ 59 Abs 3:** Waren der Anlage und Dienstleistungen zusammen: ein Verfahren mit der Arbeiterkammer.
+* **§ 64 Abs 5:** Nur die Pauschale ist um die Hälfte höher, nicht der Ersatz des entgangenen Verdienstes.
 * **§ 90 Z 2, Gebühren:** `offen`, weil 16 Ok 9/06 und 16 Ok 11/09 verschieden rechnen.
 * **§ 86 Abs 7:** `offen`, ob die Zahl fünf für alle Laienrichter zusammen oder je Kammer gilt.
 
