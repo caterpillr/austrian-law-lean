@@ -87,18 +87,21 @@ def frist (eingeleitet : Datum) (w : Zustellweg) : Option Nat :=
 /-- § 4 Abs 1 Bgld. VergRSG als Datum: das Fristende ab `beginn` (Übermittlung, Bereitstellung oder Bekanntmachung), begrenzt durch Zuschlag oder
 Widerruf (siehe `LandesVergabe.Nachpruefung.mitZuschlagsgrenze`). -/
 def fristEnde (eingeleitet beginn : Datum) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  if beginn.jahr < inkraft.jahr then none else
-  (frist eingeleitet w).map fun t => antragsEnde beginn t zuschlagOderWiderruf antragstag
+  covidFrei beginn 15 <|
+    if beginn.jahr < inkraft.jahr then none else
+    (frist eingeleitet w).map fun t => antragsEnde beginn t zuschlagOderWiderruf antragstag
 
 /-- § 4 Abs 2 (Lesart, siehe Kopf): ohne Übermittlung, Bereitstellung und Bekanntmachung beginnt die Frist mit der Kenntnis oder dem
 Kennenmüssen (`kenntnisTag`); die Dauer bleibt zwischen den zehn und 15 Tagen des Abs 1 offen. -/
 def kenntnisFristende (eingeleitet kenntnisTag : Datum) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
-    (.bis (Fristende.Ende.aus (fristende kenntnisTag 10).frueh (fristende kenntnisTag 15).spaet)))
+  covidFrei kenntnisTag 15 <|
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
+      (.bis (Fristende.Ende.aus (fristende kenntnisTag 10).frueh (fristende kenntnisTag 15).spaet)))
 
 /-- § 20 Abs 1 Bgld. VergRSG: Liegt die Entscheidung innerhalb von sechs Wochen (42 Tagen) nach Einlangen? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) : Option Wertung.Wertung :=
-  abInkraft inkraft eingeleitet (innerhalbTage einlangen entscheidung 42)
+  covidFrei einlangen 42 <|
+    abInkraft inkraft eingeleitet (innerhalbTage einlangen entscheidung 42)
 
 /-- § 4 Abs 3 Bgld. VergRSG und § 33 AVG: die Anfechtung der Ausschreibung als Kalenderdatum (`ausschreibungsEnde` im gemeinsamen Modul: letzter sicherer
 Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, freie Tage beidseitig), begrenzt durch Zuschlag oder Widerruf.
@@ -106,9 +109,10 @@ Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, frei
 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
-    (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
+  covidFrei bekanntmachung (angebotsfristEnde.toTag - bekanntmachung.toTag) <|
+    if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
+      (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
 
 /-- § 4 Abs 3 Bgld. VergRSG: Angebotsfrist bis Montag, 30. März 2026: sicher bis Freitag, 20. März, offen bis Montag, 23. März; nach dem Zuschlag nicht mehr. -/
 example : ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 10⟩ =

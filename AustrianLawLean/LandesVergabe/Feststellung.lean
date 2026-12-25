@@ -46,6 +46,11 @@ Wie in `LandesVergabe.Verfuegung`: `none` für Vergabeverfahren, die vor dem Ink
 knüpfen auch für Feststellungsverfahren an die Einleitung des Vergabeverfahrens an. Die Vorarlberger §§ 10 und 19 stammen aus früheren
 Novellen (ältere Dokumentnummern) und gelten unverändert weiter.
 
+## COVID-19
+
+Wie in `LandesVergabe.Nachpruefung`: Fällt eine Frist in die Zeit vom 22. März bis 30. April 2020, gibt es kein Ergebnis (`none`,
+`covidBetroffen`).
+
 ## Lesarten
 
 * **Fristende:** Wie im Modul `LandesVergabe.Nachpruefung`: Der Tag der Kenntnis zählt nicht mit, ein Ende an einem freien Tag rückt nach
@@ -102,7 +107,7 @@ open AustrianLawLean.LandesVergabe.Verfuegung
 /-- K § 26 Abs 2, S § 24 Abs 2, Bgld § 13 (sechs Monate), Stmk § 19 Abs 1 (sechs Wochen), Vbg § 8 Abs 1 (30 Tage): das Ende der
 Antragsfrist ab dem Tag `kenntnis`, an dem der Antragsteller vom Zuschlag oder Widerruf wusste oder wissen konnte. -/
 def antragsfristEnde (l : Land) (eingeleitet kenntnis : Datum) : Option Fristende.Ende :=
-  abInkraft l.inkraft eingeleitet
+  covidFrei kenntnis 185 <| abInkraft l.inkraft eingeleitet
     (match l with
      | .kaernten | .salzburg | .burgenland => Fristende.endeAvgOderArt5 (kenntnis.plusMonate 6)
      | .steiermark => fristende kenntnis 42
@@ -132,7 +137,7 @@ def hatHoechstrahmen : Land → Bool
 Nachprüfungsverfahren als Feststellungsverfahren weiterführen zu lassen. `zuschlag` ist der Tag des Zuschlags oder Widerrufs,
 `gerichtshofTage` sind die Tage eines Verfahrens vor VfGH oder VwGH, die nicht eingerechnet werden. -/
 def fortfuehrungEnde (l : Land) (eingeleitet kenntnis zuschlag : Datum) (gerichtshofTage : Nat) : Option Fristende.Ende :=
-  abInkraft l.inkraft eingeleitet
+  covidFrei kenntnis (fortfuehrungsTage l + gerichtshofTage) <| abInkraft l.inkraft eingeleitet
     (let wochen := fristende kenntnis (fortfuehrungsTage l + gerichtshofTage)
      if hatHoechstrahmen l then
        -- Lesart A: der Rahmen läuft unverändert; Lesart B: auch er ruht während des Gerichtshofverfahrens.
@@ -145,7 +150,7 @@ def fortfuehrungEnde (l : Land) (eingeleitet kenntnis zuschlag : Datum) (gericht
 dem Einlangen getroffen? Vorarlberg nennt keine (`none`). -/
 def entscheidungInnerhalb (l : Land) (eingeleitet einlangen entscheidung : Datum) : Option Wertung :=
   if l = .vorarlberg then none else
-  abInkraft l.inkraft eingeleitet
+  covidFrei einlangen 70 <| abInkraft l.inkraft eingeleitet
     (match l with
      | .salzburg | .burgenland => innerhalbTage einlangen entscheidung 42
      | _ => innerhalbMonate einlangen entscheidung 2)
@@ -201,6 +206,14 @@ theorem vergaberecht_feststellung_entscheidungsfrist :
     entscheidungInnerhalb .kaernten ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = some .ja ∧
     entscheidungInnerhalb .steiermark ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = some .ja ∧
     entscheidungInnerhalb .vorarlberg ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = none := by
+  decide +kernel
+
+/-- COVID-19: Kenntnis am 2. März 2020, die sechs Monate liefen durch den März und April 2020: kein Ergebnis; Kenntnis am 1. Mai 2020
+rechnet das Modell. -/
+theorem vergaberecht_feststellung_covid :
+    antragsfristEnde .kaernten ⟨2019, 1, 7⟩ ⟨2020, 3, 2⟩ = none ∧
+    (antragsfristEnde .kaernten ⟨2019, 1, 7⟩ ⟨2020, 5, 1⟩).isSome = true ∧
+    entscheidungInnerhalb .salzburg ⟨2019, 1, 7⟩ ⟨2020, 3, 2⟩ ⟨2020, 5, 2⟩ = none := by
   decide +kernel
 
 /-- Übergang: Vor dem Inkrafttreten gibt es kein Fristende (Steiermark: 9. gegen 10. Juli 2018). -/

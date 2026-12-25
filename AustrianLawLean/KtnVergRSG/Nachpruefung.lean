@@ -125,26 +125,28 @@ begrenzt (`mitZuschlagsgrenze`). Kein Ergebnis (`none`) für ein Einlangen vor d
 gilt seit Ende 2018). -/
 def fristEnde (eingeleitet beginn : Datum) (direktvergabe : Bool) (w : Zustellweg) (vorverfahren : Option Vorverfahren)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  (frist eingeleitet direktvergabe w).bind fun t =>
-    let ohne := fristende beginn t
-    let ergebnis : Fristende.Ende → Ausgang := fun e => mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis e)
-    if beginn.jahr < inkraft.jahr then none else
-    match vorverfahren with
-    | none => some (ergebnis ohne)
-    | some v =>
-      if v.eingang.jahr < inkraft.jahr || v.ende.jahr < inkraft.jahr then none
-      else if !v.eigenes || !v.zulaessig || ohne.spaet < v.eingang.toTag then some (ergebnis ohne)
-      else if v.eingang.toTag < beginn.toTag || v.ende.toTag < v.eingang.toTag || 14 < v.ende.toTag - v.eingang.toTag
-          || ohne.frueh != ohne.spaet then none
-      else
-        let ab := max v.eingang.toTag (beginn.toTag + 1)
-        let restRechnerisch := max 1 ((beginn.plusTage t).toTag + 1 - ab)
-        let restVerschoben := ohne.spaet + 1 - ab
-        some (ergebnis (Fristende.Ende.aus (fristende v.ende restRechnerisch).frueh (fristende v.ende restVerschoben).spaet))
+  covidFrei beginn 30 <|
+    (frist eingeleitet direktvergabe w).bind fun t =>
+      let ohne := fristende beginn t
+      let ergebnis : Fristende.Ende → Ausgang := fun e => mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis e)
+      if beginn.jahr < inkraft.jahr then none else
+      match vorverfahren with
+      | none => some (ergebnis ohne)
+      | some v =>
+        if v.eingang.jahr < inkraft.jahr || v.ende.jahr < inkraft.jahr then none
+        else if !v.eigenes || !v.zulaessig || ohne.spaet < v.eingang.toTag then some (ergebnis ohne)
+        else if v.eingang.toTag < beginn.toTag || v.ende.toTag < v.eingang.toTag || 14 < v.ende.toTag - v.eingang.toTag
+            || ohne.frueh != ohne.spaet then none
+        else
+          let ab := max v.eingang.toTag (beginn.toTag + 1)
+          let restRechnerisch := max 1 ((beginn.plusTage t).toTag + 1 - ab)
+          let restVerschoben := ohne.spaet + 1 - ab
+          some (ergebnis (Fristende.Ende.aus (fristende v.ende restRechnerisch).frueh (fristende v.ende restVerschoben).spaet))
 
 /-- § 20 K-VergRG 2018: Liegt die Entscheidung über den Antrag auf Nichtigerklärung innerhalb von zwei Monaten nach Einlangen? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) : Option Wertung.Wertung :=
-  abInkraft inkraft eingeleitet (innerhalbMonate einlangen entscheidung 2)
+  covidFrei einlangen 70 <|
+    abInkraft inkraft eingeleitet (innerhalbMonate einlangen entscheidung 2)
 
 /-- § 15 Abs 3 und 4 K-VergRG 2018 und § 33 AVG: die Anfechtung der Ausschreibung als Kalenderdatum (`ausschreibungsEnde` im
 gemeinsamen Modul). `eigenesVorverfahren`: Der Antragsteller hat selbst ein zulässiges Vorverfahren zur Ausschreibung beantragt; dann
@@ -152,10 +154,11 @@ ist offen, ob der zurückgerechnete Tag gehemmt wird (siehe Kopf). `bekanntmachu
 Ergebnis für ein früher eingeleitetes Verfahren, eine Bekanntmachung vor 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (eigenesVorverfahren : Bool) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
-  let ohne := ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
-    (if eigenesVorverfahren then .hemmungOffen ohne else .bis ohne))
+  covidFrei bekanntmachung (angebotsfristEnde.toTag - bekanntmachung.toTag) <|
+    if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
+    let ohne := ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
+      (if eigenesVorverfahren then .hemmungOffen ohne else .bis ohne))
 
 /-- § 15 Abs 3 und 4 K-VergRG 2018: Angebotsfrist bis Montag, 30. März 2026: sicher bis Freitag, 20. März, offen bis Montag, 23. März.
 Mit eigenem Vorverfahren ist zusätzlich offen, ob die Hemmung greift; nach dem Zuschlag ist die Nachprüfung nicht mehr zulässig. -/

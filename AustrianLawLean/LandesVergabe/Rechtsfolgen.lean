@@ -230,7 +230,7 @@ wenn es sie nicht gab. Vorarlberg hat stattdessen § 8 Abs 3 (`unwirksamkeitNoch
 def vertragsfolgenZeitgerecht (l : Land) (eingeleitet zuschlag antragstag : Datum) (verbliebenerBieter istZ2 : Bool)
     (mitteilung bekanntgabe : Option Datum) : Option Wertung :=
   if l = .vorarlberg then none else
-  abInkraft l.inkraft eingeleitet
+  covidFrei zuschlag 185 <| abInkraft l.inkraft eingeleitet
     (let kurz : Option Datum :=
        if verbliebenerBieter then mitteilung else if istZ2 then bekanntgabe else none
      match kurz with
@@ -242,7 +242,7 @@ def vertragsfolgenZeitgerecht (l : Land) (eingeleitet zuschlag antragstag : Datu
 
 /-- Vbg § 8 Abs 3: Nach sechs Monaten ab dem Zuschlag kann die Unwirksamerklärung nicht mehr beantragt werden. -/
 def unwirksamkeitNochBeantragbar (eingeleitet zuschlag antragstag : Datum) : Option Wertung :=
-  abInkraft Land.vorarlberg.inkraft eingeleitet
+  covidFrei zuschlag 185 <| abInkraft Land.vorarlberg.inkraft eingeleitet
     ((Fristende.endeAvgOderArt5 (zuschlag.plusMonate 6)).rechtzeitig antragstag.toTag)
 
 /-- K § 28 Abs 9, S § 26 Abs 9, Bgld § 16 Abs 9, Stmk § 22 Abs 8: Ist nach der Folge `folge` eine Geldbuße zu verhängen? `spaet`: Der

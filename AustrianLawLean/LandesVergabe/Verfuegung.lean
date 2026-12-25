@@ -60,6 +60,13 @@ Verfahren kein Ergebnis (`none`): Kärnten 18. Dezember 2018, Salzburg 28. Augus
 22. August 2018, Steiermark 10. Juli 2018. Die einbezogenen Dokumente sind laut Dokumentnummer die ursprünglichen der genannten
 Gesetze (Burgenland § 12, § 16, § 16a und § 20 im RIS auch zum 1. September 2018 mit denselben Dokumentnummern abgefragt).
 
+## COVID-19 (2020 bis 2023)
+
+§ 5 COVID-19 Begleitgesetz Vergabe (`NOR40222491`, Bundesverfassungsgesetz, außer Kraft mit Ablauf des 30. Juni 2023, § 7 Abs 3
+`NOR40249127`) nimmt Anträgen die aufschiebende Wirkung, wenn die Vergabe als Notvergabe der COVID-19-Bekämpfung dient
+(`covidNotvergabeAusschluss`). Für Fristen in der Zeit vom 22. März bis 30. April 2020 gibt es kein Ergebnis
+(`LandesVergabe.Nachpruefung.covidBetroffen`).
+
 ## Lesarten
 
 * **Die Sperre reicht über das Beantragte hinaus (K, Sbg, Bgld, Stmk):** Der Wortlaut knüpft die aufschiebende Wirkung an Anträge auf
@@ -182,16 +189,26 @@ def waehrendWirkung (zugang entscheidung : Option Datum) (tag : Datum) : Wertung
         else if tag = z || tag = e then .offen
         else .ja
 
-/-- K § 22 Abs 5, S § 20 Abs 5, Vbg § 20 Abs 8, Bgld § 9, Stmk § 14: die Folge der Handlung `h` des Auftraggebers am Tag `tag`, während
-der Antrag (`begehrt`) anhängig ist. Kein Ergebnis für ein früher eingeleitetes Verfahren. -/
+/-- § 5 COVID-19 Begleitgesetz Vergabe (in Kraft 5. April 2020, außer Kraft mit Ablauf des 30. Juni 2023): Ob am Tag `tag` die
+aufschiebende Wirkung für die Handlung `h` wegen einer Notvergabe ausgeschlossen sein konnte. `notvergabe`: Aus dem Antrag erkennbar
+oder vom Auftraggeber glaubhaft eingewendet, dass die Vergabe nach §§ 35, 36, 37 jeweils Abs 1 Z 4 oder 206 Abs 1 Z 5 BVergG 2018
+(oder § 25 Z 4 BVergGVS 2012) der COVID-19-Bekämpfung dient. Den Widerruf nennt § 5 nicht. -/
+def covidNotvergabeAusschluss (h : Handlung) (tag : Datum) (notvergabe : Wertung) : Wertung :=
+  if h != .widerruf && Datum.le ⟨2020, 4, 5⟩ tag && Datum.le tag ⟨2023, 6, 30⟩ then notvergabe else .nein
+
+/-- K § 22 Abs 5, S § 20 Abs 5, Vbg § 20 Abs 8, Bgld § 9, Stmk § 14 mit § 5 COVID-19 Begleitgesetz Vergabe: die Folge der Handlung `h`
+des Auftraggebers am Tag `tag`, während der Antrag (`begehrt`) anhängig ist. `notvergabe` siehe `covidNotvergabeAusschluss` (außerhalb
+seiner Zeit ohne Wirkung). Kein Ergebnis für ein früher eingeleitetes Verfahren. -/
 def verstossFolge (l : Land) (eingeleitet : Datum) (begehrt : List Handlung) (zugang entscheidung : Option Datum) (h : Handlung)
-    (tag : Datum) : Option Folge :=
+    (tag : Datum) (notvergabe : Wertung) : Option Folge :=
   abInkraft l.inkraft eingeleitet
     (if !schiebtAuf begehrt then .nichtErfasst
-     else match waehrendWirkung zugang entscheidung tag with
-      | .nein => .nichtErfasst
-      | .offen => .offen
-      | .ja =>
+     else match waehrendWirkung zugang entscheidung tag, covidNotvergabeAusschluss h tag notvergabe with
+      | .nein, _ => .nichtErfasst
+      | _, .ja => .nichtErfasst
+      | .offen, _ => .offen
+      | .ja, .offen => .offen
+      | .ja, .nein =>
         if begehrt.contains h then sanktion l h
         else match l with
           | .vorarlberg => .nichtErfasst
@@ -249,7 +266,7 @@ def innerhalbWerktage (einlangen absendung : Datum) (tage : Nat) : Wertung :=
 zurückgestellt werden musste (15 statt zehn Tage). In Vorarlberg zehn Werktage, eine Verlängerung bei Verbesserung nennt das Gesetz dort
 nicht. -/
 def entscheidungGewahrt (l : Land) (eingeleitet einlangen absendung : Datum) (verbesserung : Bool) : Option Wertung :=
-  abInkraft l.inkraft eingeleitet
+  covidFrei einlangen 25 <| abInkraft l.inkraft eingeleitet
     (match l with
      | .vorarlberg => innerhalbWerktage einlangen absendung 10
      | _ => innerhalbTage einlangen absendung (if verbesserung then 15 else 10))
@@ -296,13 +313,24 @@ def mutwillenZulaessig (l : Land) (eingeleitet : Datum) (v : Verfahren) (konzess
 
 /-! ## Sätze -/
 
+/-- COVID-19: Ein Zuschlag am 4. Mai 2020 während eines Antrags ist bei einer Notvergabe nicht erfasst, sonst nichtig; ein Widerruf
+bleibt auch bei Notvergabe gesperrt. -/
+theorem vergaberecht_covid_notvergabe :
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .ja = some .nichtErfasst ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .nein = some .nichtig ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.zuschlag] (some ⟨2020, 5, 2⟩) none .zuschlag ⟨2020, 5, 4⟩ .offen = some .offen ∧
+    verstossFolge .kaernten ⟨2019, 1, 7⟩ [.widerruf] (some ⟨2020, 5, 2⟩) none .widerruf ⟨2020, 5, 4⟩ .ja = some .unwirksam ∧
+    covidNotvergabeAusschluss .zuschlag ⟨2020, 4, 4⟩ .ja = .nein ∧ covidNotvergabeAusschluss .zuschlag ⟨2020, 4, 5⟩ .ja = .ja ∧
+    covidNotvergabeAusschluss .zuschlag ⟨2023, 6, 30⟩ .ja = .ja ∧ covidNotvergabeAusschluss .zuschlag ⟨2023, 7, 1⟩ .ja = .nein := by
+  decide +kernel
+
 /-- Ein am 2. März 2026 zugegangener Antrag auf Untersagung von Zuschlag und Rahmenvereinbarung: Eine Rahmenvereinbarung am 4. März
 ist in Kärnten, der Steiermark, im Burgenland und in Vorarlberg nichtig, in Salzburg verboten ohne genannte Folge. -/
 theorem vergaberecht_rahmenvereinbarung_salzburg :
-    verstossFolge .salzburg ⟨2026, 1, 5⟩ [.zuschlag, .rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none .rahmenvereinbarung ⟨2026, 3, 4⟩ =
+    verstossFolge .salzburg ⟨2026, 1, 5⟩ [.zuschlag, .rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none .rahmenvereinbarung ⟨2026, 3, 4⟩ .nein =
       some .verbotenOhneFolge ∧
     ∀ l, l ≠ .salzburg → verstossFolge l ⟨2026, 1, 5⟩ [.zuschlag, .rahmenvereinbarung] (some ⟨2026, 3, 2⟩) none
-      .rahmenvereinbarung ⟨2026, 3, 4⟩ = some .nichtig := by
+      .rahmenvereinbarung ⟨2026, 3, 4⟩ .nein = some .nichtig := by
   refine ⟨by decide +kernel, ?_⟩
   intro l h
   cases l <;> first | exact absurd rfl h | decide +kernel
@@ -310,17 +338,17 @@ theorem vergaberecht_rahmenvereinbarung_salzburg :
 /-- Wird nur die Untersagung des Zuschlags begehrt, erfasst die Sperre in Vorarlberg den Widerruf nicht; in den anderen vier Ländern ist
 das offen (Lesart). -/
 theorem vergaberecht_sperre_nur_beantragtes :
-    verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ = some .nichtErfasst ∧
+    verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ .nein = some .nichtErfasst ∧
     ∀ l, l ≠ .vorarlberg →
-      verstossFolge l ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ = some .offen := by
+      verstossFolge l ⟨2026, 1, 5⟩ [.zuschlag] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ .nein = some .offen := by
   refine ⟨by decide +kernel, ?_⟩
   intro l h
   cases l <;> first | exact absurd rfl h | decide +kernel
 
 /-- Ohne Antrag auf eine der vier Untersagungen oder ohne Zugang der Verständigung gibt es für keine Handlung eine Sperre. -/
-theorem vergaberecht_ohne_zugang_keine_sperre (l : Land) (begehrt : List Handlung) (e : Option Datum) (h : Handlung) (tag : Datum)
+theorem vergaberecht_ohne_zugang_keine_sperre (l : Land) (begehrt : List Handlung) (e : Option Datum) (h : Handlung) (tag : Datum) (w : Wertung)
     (hi : abInkraft l.inkraft ⟨2026, 1, 5⟩ () = some ()) :
-    verstossFolge l ⟨2026, 1, 5⟩ begehrt none e h tag = some .nichtErfasst := by
+    verstossFolge l ⟨2026, 1, 5⟩ begehrt none e h tag w = some .nichtErfasst := by
   have hi' : Datum.le l.inkraft ⟨2026, 1, 5⟩ = true := by
     unfold abInkraft at hi
     split at hi
@@ -407,18 +435,18 @@ theorem vergaberecht_antrag_vor_nachpruefung :
 
 /-- Übergang: Vor dem Inkrafttreten gibt es kein Ergebnis (Kärnten: 17. gegen 18. Dezember 2018). -/
 theorem vergaberecht_verfuegung_geltungsbeginn :
-    verstossFolge .kaernten ⟨2018, 12, 17⟩ [.zuschlag] (some ⟨2019, 1, 2⟩) none .zuschlag ⟨2019, 1, 3⟩ = none ∧
-    verstossFolge .kaernten ⟨2018, 12, 18⟩ [.zuschlag] (some ⟨2019, 1, 2⟩) none .zuschlag ⟨2019, 1, 3⟩ = some .nichtig ∧
+    verstossFolge .kaernten ⟨2018, 12, 17⟩ [.zuschlag] (some ⟨2019, 1, 2⟩) none .zuschlag ⟨2019, 1, 3⟩ .nein = none ∧
+    verstossFolge .kaernten ⟨2018, 12, 18⟩ [.zuschlag] (some ⟨2019, 1, 2⟩) none .zuschlag ⟨2019, 1, 3⟩ .nein = some .nichtig ∧
     mutwillenZulaessig .kaernten ⟨2018, 12, 17⟩ .verfuegung false 1000000 1 = none := by
   decide +kernel
 
 /-- Beispiele für die übrigen Folgen. -/
 example :
-    verstossFolge .steiermark ⟨2026, 1, 5⟩ [.widerruf] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ = some .unwirksam ∧
-    verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.widerruf] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ = some .nichtig ∧
-    verstossFolge .burgenland ⟨2026, 1, 5⟩ [.angebotsoeffnung] (some ⟨2026, 3, 2⟩) none .angebotsoeffnung ⟨2026, 3, 4⟩ =
+    verstossFolge .steiermark ⟨2026, 1, 5⟩ [.widerruf] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ .nein = some .unwirksam ∧
+    verstossFolge .vorarlberg ⟨2026, 1, 5⟩ [.widerruf] (some ⟨2026, 3, 2⟩) none .widerruf ⟨2026, 3, 4⟩ .nein = some .nichtig ∧
+    verstossFolge .burgenland ⟨2026, 1, 5⟩ [.angebotsoeffnung] (some ⟨2026, 3, 2⟩) none .angebotsoeffnung ⟨2026, 3, 4⟩ .nein =
       some .verbotenOhneFolge ∧
-    verstossFolge .kaernten ⟨2026, 1, 5⟩ [] (some ⟨2026, 3, 2⟩) none .zuschlag ⟨2026, 3, 4⟩ = some .nichtErfasst := by
+    verstossFolge .kaernten ⟨2026, 1, 5⟩ [] (some ⟨2026, 3, 2⟩) none .zuschlag ⟨2026, 3, 4⟩ .nein = some .nichtErfasst := by
   decide +kernel
 
 end AustrianLawLean.LandesVergabe.Verfuegung
