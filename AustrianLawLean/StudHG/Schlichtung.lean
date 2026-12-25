@@ -216,10 +216,10 @@ theorem beendet_beispiele : beendet (some .einigung) true = true ∧ beendet non
     zwischen `einleitung` (`einleitungstag`) und `bestaetigung` (Bestätigung der Beendigung), unverschoben; oben: ein Tag mehr und
     nach `Regel.zivilrecht` mit dem Kalender `k` verschoben. `beginn` und `ende`: rechnerischer Beginn und Ende der Frist ohne
     das Verfahren; `gehoerig`: Das Verfahren wurde gehörig fortgesetzt. Vorausgesetzt ist eine zulässige Anrufung. `none` („weiß
-    das Modell nicht“): Einleitung nach dem rechnerischen Ende oder vor dem Beginn, unmögliche Daten oder nicht gehörig
-    fortgesetzt. -/
+    das Modell nicht“): Einleitung nach dem rechnerischen Ende oder vor dem Beginn, unmögliche Daten, nicht gehörig
+    fortgesetzt oder Beginn vor dem Jahr 2000 (die Tageszählung reicht nicht weiter zurück). -/
 def gehemmtesEnde (k : Fristkalender) (beginn ende einleitung bestaetigung : Datum) (gehoerig : Bool) : Option (Datum × Datum) :=
-  if gehoerig && Datum.le beginn einleitung && Datum.le einleitung ende && Datum.le einleitung bestaetigung then
+  if gehoerig && decide (2000 ≤ beginn.jahr) && Datum.le beginn einleitung && Datum.le einleitung ende && Datum.le einleitung bestaetigung then
     let roh := Datum.toTag ende + (Datum.toTag bestaetigung - Datum.toTag einleitung)
     some (Datum.ofTag roh, Datum.ofTag (Regel.zivilrecht.ende k (roh + 1)).spaet)
   else none
