@@ -211,6 +211,19 @@
       "dateien": [
         "AustrianLawLean/PsychThG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40261824",
+      "hash": "sha256:d5599243f48cff05f5fb9a0ad07e31f68738d9a3dbfa1b0184d67c50d148f8c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
     }
   ],
   "judikatur": [
