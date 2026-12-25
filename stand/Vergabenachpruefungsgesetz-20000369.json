@@ -31,8 +31,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/VbgVergNG/Nachpruefung.lean",
-        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean",
+        "AustrianLawLean/VbgVergNG/Nachpruefung.lean"
       ]
     },
     {
@@ -46,6 +47,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean",
         "AustrianLawLean/VbgVergNG/Nachpruefung.lean"
       ]
     },
@@ -75,6 +77,160 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40036014",
+      "hash": "sha256:076c57c31618c571e99ab7859cfe629502808df2b3db360b5217a98f47c7061d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40036016",
+      "hash": "sha256:42a77f2b6f6b00e3c3f7831c5e637b65ca7bc50160ef7859cf4a8b81c7733cd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40005089",
+      "hash": "sha256:145614561bc244c2431ac6b02cd79485ff331e6129370f251d2d57ff9e3fc247",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40005098",
+      "hash": "sha256:54ebaa6b7939752382885788505f68521dfe45483e0eaeecc7ade3fb9e68affd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "LVB40036020",
+      "hash": "sha256:482158f7d78a9583593587feb34dbe88c2e8ce2879ddc4b522abe7e995cb8a52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40005092",
+      "hash": "sha256:a60a0c80a890d079f9f6f366312e68a5343fd7a3c7998ae1507babe153acfeb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40036013",
+      "hash": "sha256:88222ab90e5eea49a014dc7a5706437b54044f27b8f1f9b658e8e9d0e3fa6cf1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40005094",
+      "hash": "sha256:425128504aca1ca59349c210cd8627dd4f73fd4c865a99b54d07fc0ca7567481",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40005095",
+      "hash": "sha256:7ee52f0b78640e118a73d4bba5e69278b30f92d446b309386f39004e47ff08db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40005096",
+      "hash": "sha256:600e79f9c7628890a12f9013f9463eb9a3d20c13f744e245825f900468fd6b3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LVB40005097",
+      "hash": "sha256:04685534ba21c02dae8b79587e0f7b832e2f4e56d853b355c5c3f617df5c6477",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
       ]
     }
   ]

@@ -32,7 +32,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/BgldVergRSG/Nachpruefung.lean",
-        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+        "AustrianLawLean/LandesVergabe/Feststellung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
       ]
     },
     {
@@ -46,7 +48,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/BgldVergRSG/Nachpruefung.lean"
+        "AustrianLawLean/BgldVergRSG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
       ]
     },
     {
@@ -61,6 +64,132 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40020115",
+      "hash": "sha256:85ea400ccb293e54fffada9ddfe8c4180d25a196e6d2e967ffdf59a475127c51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40010034",
+      "hash": "sha256:f8aa01e0a96c4b7314456e6434e21f680d0d08eb033792766262153726b1f769",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40020117",
+      "hash": "sha256:d6ad011c6b1efa0eb82449c348b6b523844a3a8dedf265968b84048dfc8445b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40020127",
+      "hash": "sha256:99c03c0f9b9fd12f0f51960556d31dfdb0a56eb3cdf97f6cb06f40f662829eb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40020118",
+      "hash": "sha256:8dbe83ca79e4a0dfaf21a7d735ef2104ed3309042ce3541779e088193cc7a61b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40020120",
+      "hash": "sha256:f02c8414c647e1bf37ed18bf99c020db3b122324313dbbb9462b61dc3686c0dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "LBG40020134",
+      "hash": "sha256:5d8552a6d752a9b66bc2fb0ce748bfd0861d2b41e80ea931b5f44faeef03f558",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40020122",
+      "hash": "sha256:cc036b012eb20f6f5f6bb4386b480c41949f15cebdbb7fcb294ae1549cbcc12f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LBG40015800",
+      "hash": "sha256:5f00459d166ba1da97816d8e0d58defc609cc32264e66b17e2fb3ca4d296f434",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
       ]
     }
   ]

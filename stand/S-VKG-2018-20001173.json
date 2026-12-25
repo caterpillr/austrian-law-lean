@@ -63,6 +63,146 @@
       "dateien": [
         "AustrianLawLean/SbgVergKG/Nachpruefung.lean"
       ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40021359",
+      "hash": "sha256:87adf72a40a8c17bab6ca2eefb1d79f1e91a521cec38ea9c25fc510c75385f75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40021360",
+      "hash": "sha256:ffa79d5520df4f1bc719c2ed2e44f5b7d526d56b8d0d943c2e695d429bb8ce0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40021361",
+      "hash": "sha256:68f992e67bb3affc56301d239ba00450034f2e4d83ecb34a2e4719fb597c3f85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40021362",
+      "hash": "sha256:2db48af8b59bb5d85614c288d82775d617bbe259f1cb70244cbb0b1c9b94a678",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40021363",
+      "hash": "sha256:dc9ae5395f211bedb2a24ea8c43c4f4aa23c3553e4d385296815269de57fde7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40021364",
+      "hash": "sha256:c73bddf464b6eb242f491cbec432657c498546171a588ddc169b0d3186ff29b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40021365",
+      "hash": "sha256:870d2784070cc5988323386545a9ee4d6795ca7da023679ae31be62f14bf59d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40021349",
+      "hash": "sha256:c243aebd649b167fe8b472273fdaa39bdd74186c7cc2df34acbd15f0894c2c9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40021366",
+      "hash": "sha256:b1dd7a7c18ed7a6df6767496116dd8eea6a1a05bbf69391b0474a1bb7b4e96ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40021367",
+      "hash": "sha256:264f869ff0eff3c54bb3e6c1ccd29f9bd29c40d6fdf54ff63829d831befd5a7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
+      ]
     }
   ]
 }
