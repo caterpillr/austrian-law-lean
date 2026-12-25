@@ -347,6 +347,7 @@ import AustrianLawLean.AktG.AufsichtsratVerantwortung
 import AustrianLawLean.AktG.AufsichtsratWahl
 import AustrianLawLean.AktG.Ausgleich225i
 import AustrianLawLean.AktG.BedingteKapitalerhoehung159
+import AustrianLawLean.AktG.Bestandsschutz266
 import AustrianLawLean.AktG.Durchfuehrung155
 import AustrianLawLean.AktG.EigeneAktien65a
 import AustrianLawLean.AktG.EinberufungFristen
@@ -367,6 +368,7 @@ import AustrianLawLean.AktG.Gruendungshaftung39
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.AktG.HauptversammlungVerschmelzung221
 import AustrianLawLean.AktG.Inhaberaktien
+import AustrianLawLean.AktG.Inkrafttreten262
 import AustrianLawLean.AktG.JahresabschlussFeststellung
 import AustrianLawLean.AktG.Kapitalbindung52
 import AustrianLawLean.AktG.Kapitalerhoehung149
@@ -389,6 +391,7 @@ import AustrianLawLean.AktG.UmwandlungAG245
 import AustrianLawLean.AktG.UmwandlungGmbH239
 import AustrianLawLean.AktG.Vereinfacht231
 import AustrianLawLean.AktG.VereinfachteHerabsetzung182
+import AustrianLawLean.AktG.VerkehrsunternehmenBauvereinigungen259
 import AustrianLawLean.AktG.Vermoegensuebertragung235
 import AustrianLawLean.AktG.Verschmelzung219
 import AustrianLawLean.AktG.VerschmelzungEintragung223
@@ -398,6 +401,7 @@ import AustrianLawLean.AktG.VorstandBezuege
 import AustrianLawLean.AktG.VorstandPflichten
 import AustrianLawLean.AktG.VorstandVertretung
 import AustrianLawLean.AktG.ZugangsportalVorstand
+import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld

@@ -211,7 +211,8 @@ def loeschungErlaubt61 (tag : Datum) (nachweislichBenachrichtigt fristGesetzt : 
     beschlusses (`beschluss`, Ende `geschaeftsjahrEnde`) niemand als Aktionär eingetragen ist, mit diesem Ablauf. `stand`
     ist der gefragte Tag; der Zeitablauf rückt nicht. `none`: Beschluss vor dem 1. Oktober 2014 (§ 262 Abs 32) oder nach
     dem Ende des Geschäftsjahres.
-    @key 10002070/p61/abs5 -/
+    @key 10002070/p61/abs5
+    * @key p262/abs32/satz2 -/
 def dividendeVerfallen61 (beschluss geschaeftsjahrEnde stand : Datum) (eingetragenBisEnde : Bool) : Option Bool :=
   if Datum.lt beschluss ab61 || Datum.lt geschaeftsjahrEnde beschluss then none
   else some (!eingetragenBisEnde && Datum.lt geschaeftsjahrEnde stand)

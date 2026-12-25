@@ -2,6 +2,7 @@ import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Aktienbuch61
+import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Anfechtung195
 import AustrianLawLean.AktG.Ersatzansprueche134
 import AustrianLawLean.AktG.Kapitalerhoehung149
@@ -433,6 +434,21 @@ theorem frage_klage_gegen_vorstand_ag134 :
     haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .ja = some .besteht ∧
     haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .nein = some .nichtGeregelt := by
   decide +kernel
+
+open AktG.Zwangsstrafen258 in
+/-- **Frage:** Der Vorstand Ihrer AG legt dem Aufsichtsrat den Jahresabschluss nicht vor. Kann das Gericht ihn dazu zwingen?
+    **Antwort:** Ja. Das Firmenbuchgericht hält die Vorstandsmitglieder mit Geldstrafen dazu an (§ 258 AktG). Jede Strafe beträgt höchstens
+    3 600 Euro, ab der dritten bei größeren Gesellschaften mehr. Es braucht aber ein Verschulden, wobei leichte Fahrlässigkeit genügt. Wer die
+    Pflicht gar nicht erfüllen kann, wird nicht bestraft. -/
+theorem frage_zwangsstrafe_vorstand :
+    anzuhalten258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .klein 1 360000 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .klein 1 360001 = some .ausgeschlossen ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .gross 3 2160000 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .gross 2 360001 = some .ausgeschlossen ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .nein .ja .klein 1 100 = some .ausgeschlossen ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .nein .klein 1 100 = some .ausgeschlossen := by
+  decide
 
 open AktG.UmwandlungGmbH239 (anspruch244) in
 open AktG.VerschmelzungGmbH234a (annahmefrist234b) in
