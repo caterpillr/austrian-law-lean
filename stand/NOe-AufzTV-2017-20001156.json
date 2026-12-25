@@ -34,6 +34,76 @@
         "AustrianLawLean/NOeAufzO/Pruefung.lean"
       ],
       "notiz": "Inkrafttreten; Fassung gültig ab 01.03.2017"
+    },
+    {
+      "kurz": "NÖ AufzTV 2017",
+      "gesetzesnummer": "20001156",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40023224",
+      "hash": "sha256:719ba2b6c55af2c2b2772c23f055b096a141cad997d20b127c96230d36f300f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ AufzTV 2017",
+      "gesetzesnummer": "20001156",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40023225",
+      "hash": "sha256:b3c73c1d1f6ff8f252322096d3945cdbfaaab3bdd46b9d7a6eead2366883ffe2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ AufzTV 2017",
+      "gesetzesnummer": "20001156",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40023226",
+      "hash": "sha256:7deec69fd0dc0b43e35e042429e457a4621215eef3b2c6190f6234a2748c02b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ AufzTV 2017",
+      "gesetzesnummer": "20001156",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40023227",
+      "hash": "sha256:0f046bf5de6cb27f3860f0597c0d59e428a48adafba499a7e3dde0d4f22354d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ AufzTV 2017",
+      "gesetzesnummer": "20001156",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40023221",
+      "hash": "sha256:5d23dff7e05a04de0a970c6e9680ef0fb97caa5354ba2d60da971cbfc1cc0ff7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean"
+      ]
     }
   ]
 }

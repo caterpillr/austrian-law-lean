@@ -1595,6 +1595,7 @@ import AustrianLawLean.Fragen.AStGStellen
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufenthalt
 import AustrianLawLean.Fragen.Aufzuege
+import AustrianLawLean.Fragen.Aufzugsbetrieb
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.Fragen.Auslegungsquellen
@@ -2710,7 +2711,9 @@ import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich
 import AustrianLawLean.KSVFG.Anspruch
 import AustrianLawLean.KSVFG.Zuschuss
+import AustrianLawLean.KtnAG.Betrieb
 import AustrianLawLean.KtnAG.Pruefung
+import AustrianLawLean.KtnAG.Sicherheitspruefung
 import AustrianLawLean.KtnAGO.Gemeinderat
 import AustrianLawLean.KtnBiWG.Bienenstand
 import AustrianLawLean.KtnBSFG.Befugnis
@@ -2972,7 +2975,9 @@ import AustrianLawLean.NO.VerwahrungUndPflichten
 import AustrianLawLean.NO.VollstreckbarerNotariatsakt
 import AustrianLawLean.NO.Wirkungskreis
 import AustrianLawLean.NO.ZentraleRegister
+import AustrianLawLean.NOeAufzO.Betrieb
 import AustrianLawLean.NOeAufzO.Pruefung
+import AustrianLawLean.NOeAufzO.Sicherheitspruefung
 import AustrianLawLean.NOeBestG.Fristen
 import AustrianLawLean.NOeBO.Querschnitt
 import AustrianLawLean.NOeBuG.Ausschank
@@ -3742,7 +3747,9 @@ import AustrianLawLean.TGVG.Pflichten
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
+import AustrianLawLean.TirAufzHG.Betrieb
 import AustrianLawLean.TirAufzHG.Pruefung
+import AustrianLawLean.TirAufzHG.Sicherheitspruefung
 import AustrianLawLean.TirAWG.Feststellung
 import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirBWG.Bienenstand

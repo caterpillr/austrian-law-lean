@@ -2249,7 +2249,9 @@
 | [`KStG/Vergleich.lean`](AustrianLawLean/KStG/Vergleich.lean) | GmbH oder Einzelunternehmen (KöSt, KESt, § 33 EStG) | `gesamtbelastung_hoechstens`, `kleiner_gewinn_einzel`, `grenze_unter`, `grenze_ueber` |
 | [`KSVFG/Anspruch.lean`](AustrianLawLean/KSVFG/Anspruch.lean) | §§ 17, 19, 23 Abs 7 und 30 K-SVFG | `mindest_genau_ksvfg`, `ober_genau`, `nebentaetigkeit_allein_volljahr`, `rueckwirkung_abs2_grenzen`, `verjaehrung_grenzen_ksvfg` |
 | [`KSVFG/Zuschuss.lean`](AustrianLawLean/KSVFG/Zuschuss.lean) | §§ 18, 22a Abs 6 und 23 K-SVFG mit Verordnung BGBl. II Nr. 446/2012 | `summe_verteilung`, `spaetere_nur_rest`, `rueckzahlung_obergrenze_le` |
+| [`KtnAG/Betrieb.lean`](AustrianLawLean/KtnAG/Betrieb.lean) | §§ 8 bis 12, 16, 18 Kärntner Aufzugsgesetz (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `keine_ersatzfreiheitsstrafe`, `wiederinbetriebnahme_braucht_aufhebung` |
 | [`KtnAG/Pruefung.lean`](AustrianLawLean/KtnAG/Pruefung.lean) | § 8 Abs 3 Kärntner Aufzugsgesetz (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
+| [`KtnAG/Sicherheitspruefung.lean`](AustrianLawLean/KtnAG/Sicherheitspruefung.lean) | §§ 3, 5 Kärntner Aufzugsverordnung (Frist 30. April 2013, Nachfristen) | `pruefungsfrist`, `behoerdeZuBefassen` |
 | [`KtnAGO/Gemeinderat.lean`](AustrianLawLean/KtnAGO/Gemeinderat.lean) | §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `ktn_vorlauf_woche`, `ktn_zweite_sitzung_leichter`, `ktn_beschluss_gleichstand_abgelehnt` |
 | [`KtnBiWG/Bienenstand.lean`](AustrianLawLean/KtnBiWG/Bienenstand.lean) | §§ 4, 19 K-BiWG | `ktn_reduktion_mit_hindernis`, `ktn_hoehe_ohne_hindernis` |
 | [`KtnBSFG/Befugnis.lean`](AustrianLawLean/KtnBSFG/Befugnis.lean) | §§ 5, 6, 10, 11, 17, 35, 40, 41 Kärntner Berg- und Schiführergesetz | `grob_ohne_wirkung`, `strafrahmen_hoechstens`, `aussetzung_sperrt`, `ktn_nachweis_grenze` |
@@ -2510,7 +2512,9 @@
 | [`NO/VollstreckbarerNotariatsakt.lean`](AustrianLawLean/NO/VollstreckbarerNotariatsakt.lean) | §§ 3, 3a, 3b NO, § 1 Z 17 EO, OGH RS0000262 | `no_unterwerfung_ersetzt_keine_verpflichtung`, `no_exekutionstitel_z17`, `no_alle_merkmale` |
 | [`NO/Wirkungskreis.lean`](AustrianLawLean/NO/Wirkungskreis.lean) | §§ 1, 1a, 2, 4, 5, 5a NO, OGH RS0040707 | `no_beweissicherung_nicht`, `no_zivilprozess_nur_abs2`, `no_rekurs_streitig_ohne_notar`, `no_wirkungskreis_stichtage` |
 | [`NO/ZentraleRegister.lean`](AustrianLawLean/NO/ZentraleRegister.lean) | §§ 140g, 140i bis 140k NO (Zeitstempel- und Patientenverfügungsregister, Haftung der Kammer, Kundmachung der Richtlinien) | `no_zeitstempel_beispiele`, `no_patientenregister_beispiele`, `no_haftung_140j_beispiele`, `no_kundmachung_140k_beispiele` |
+| [`NOeAufzO/Betrieb.lean`](AustrianLawLean/NOeAufzO/Betrieb.lean) | §§ 7, 8, 11, 16 NÖ Aufzugsordnung 2016, §§ 16 bis 19 NÖ ATV 2017 (Sperre, Befreiung, Strafen) | `ausserordentlich`, `sperrgrund`, `strafrahmen` |
 | [`NOeAufzO/Pruefung.lean`](AustrianLawLean/NOeAufzO/Pruefung.lean) | § 12 NÖ Aufzugstechnikverordnung 2017, § 7 NÖ Aufzugsordnung 2016 (Abstände, Toleranz) | `intervall`, `rechtzeitig` |
+| [`NOeAufzO/Sicherheitspruefung.lean`](AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean) | § 9 NÖ Aufzugsordnung 2016, § 13 NÖ ATV 2017 (Fristen nach Baujahr) | `baujahrTermin`, `pruefungRechtzeitig` |
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
 | [`NOeBO/Querschnitt.lean`](AustrianLawLean/NOeBO/Querschnitt.lean) | §§ 14, 15, 17 NÖ BO 2014, VwGH Ra 2026/05/0083 | `gartenhaus_randfaelle`, `pv_nie_bewilligung`, `einfriedung_nie_frei` |
 | [`NOeBuG/Ausschank.lean`](AustrianLawLean/NOeBuG/Ausschank.lean) | §§ 7 bis 10 NÖ BuG | `zeit_grenzen`, `pause_grenzen`, `beginn_grenze` |
@@ -3273,7 +3277,9 @@
 | [`TilgG/Anschluss.lean`](AustrianLawLean/TilgG/Anschluss.lean) | § 1 TilgG 1972 mit § 13 GewO und § 8 WaffG, VwGH Ra 2021/21/0071, Ra 2020/04/0083 | `getilgt_schliesst_nicht_aus`, `gewerbeausschluss_endet_nach_fuenf_jahren`, `getilgt_ohne_waffenrechtliche_wirkung` |
 | [`TilgG/Auskunft.lean`](AustrianLawLean/TilgG/Auskunft.lean) | §§ 1, 6 TilgG 1972, §§ 9, 10 StRegG, VwGH 96/01/0985 | `getilgt_nie_in_auskunft`, `waffenbehoerde_sieht_beschraenktes`, `alles_oder_nichts`, `besondere_bescheinigung_ignoriert_beschraenkung`, `lebenslang_nie_beschraenkt` |
 | [`TilgG/Tilgungsfrist.lean`](AustrianLawLean/TilgG/Tilgungsfrist.lean) | §§ 1 bis 5 TilgG 1972 | `zweite_verurteilung_verschiebt_tilgung`, `fristLange_ueber_einzel`, `kurze_verlaengern_nicht`, `untilgbar_blockiert_gruppe`, `getilgt_monoton` |
+| [`TirAufzHG/Betrieb.lean`](AustrianLawLean/TirAufzHG/Betrieb.lean) | §§ 9 bis 12, 14, 20 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `ausserordentlich_kosten`, `hoechststrafeEuro` |
 | [`TirAufzHG/Pruefung.lean`](AustrianLawLean/TirAufzHG/Pruefung.lean) | § 10 Abs 3 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
+| [`TirAufzHG/Sicherheitspruefung.lean`](AustrianLawLean/TirAufzHG/Sicherheitspruefung.lean) | § 17 Tiroler Aufzugsgesetz, §§ 6, 8 Tiroler Aufzugsverordnung 2015 (Fristen nach Baujahr) | `baujahrTermin`, `planungRechtzeitig` |
 | [`TirAWG/Feststellung.lean`](AustrianLawLean/TirAWG/Feststellung.lean) | § 3 Abs 3 Satz 2 und 3 Tiroler AWG | `abaenderungsEnde`, `abaenderungRechtzeitig`, `tir_abaenderung_grenze`, `ende_am_freien_tag` |
 | [`TirAWG/Strafen.lean`](AustrianLawLean/TirAWG/Strafen.lean) | § 20 Abs 1, 2 und 3 Tiroler AWG | `hoechstbetrag`, `versuchHoechstbetrag`, `hoechstbetragAm` |
 | [`TirBWG/Bienenstand.lean`](AustrianLawLean/TirBWG/Bienenstand.lean) | §§ 3, 4, 14 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_stand_mono`, `tirol_altbestand_sechzig` |
