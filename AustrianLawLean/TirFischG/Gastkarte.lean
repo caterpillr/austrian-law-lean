@@ -54,7 +54,8 @@ siehe oben.
 
 ## Nicht modelliert
 
-* Der Geltungsbereich (§§ 1, 2 Abs 4: Angelteiche und Zuchtbetriebe sind keine Fischwässer); das Modell setzt ein Fischwasser voraus.
+* Der Geltungsbereich (§§ 1, 2 Abs 4: Angelteiche und Zuchtbetriebe sind keine Fischwässer); das Modell setzt ein Fischwasser voraus. Im Angelteich dürfen Kinder
+  nach § 35 Abs 4 mit einer Begleitperson ab 14 fischen.
 * § 17 Abs 1 bis 4, 6, 9 und 10 (Kurse, Entgelt, Prüfungskommission, Verordnung, Ersatz durch Berufsausbildung).
 * § 28 Abs 4 (Vorweisen) und die Haftung der Begleitperson (Abs 2 letzter Satz); Fanglizenzen (§§ 29, 30).
 * § 31 Abs 1, 3, 4, 7 und 8 (Formulare, Ausfolgung, Aufbewahrung zwei Jahre, Verordnung).
@@ -113,6 +114,10 @@ example : gastGueltig ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ true = some false := by
 example : gastGueltig ⟨2026, 12, 25⟩ ⟨2027, 1, 7⟩ true = some true := by decide +kernel
 example : gastGueltig ⟨2026, 12, 25⟩ ⟨2027, 1, 8⟩ true = some false := by decide +kernel
 example : gastGueltig ⟨2020, 6, 1⟩ ⟨2020, 6, 1⟩ true = none := by decide
+example : gastGueltig ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ true = some true :=
+  (gastGueltig_gdw _ _ _ (by decide)).2 (by decide +kernel)
+example : gastGueltig ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false = some false := gastGueltig_unlesbar _ _ (by decide)
+example : gastAusgabe ⟨2013, 1, 1⟩ ⟨2026, 5, 15⟩ offen = nein := gastAusgabe_unter_vierzehn _ _ _ (by decide) (by decide)
 example : gastAusgabe ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ ja = ja := by decide
 example : gastAusgabe ⟨2012, 5, 15⟩ ⟨2026, 5, 14⟩ ja = nein := by decide
 example : gastAusgabe ⟨2000, 1, 1⟩ ⟨2026, 5, 15⟩ offen = offen := by decide
@@ -155,6 +160,10 @@ def teasingZulaessig (selbstAusuebungsberechtigt zustimmungSchriftlich : Bool) :
 theorem teasingZulaessig_fremd (z : Bool) : teasingZulaessig false z = z := by simp [teasingZulaessig]
 
 example : teasingZulaessig true false = true := by decide
+example : teasingZulaessig false true = true := teasingZulaessig_fremd _
+example : begleitfischen ⟨2020, 1, 1⟩ ⟨2026, 5, 15⟩ nein false true = nein :=
+  begleitfischen_ohne_bedingung _ _ _ _ _ (by decide) (by decide)
+example : begleitfischen ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ ja true true = ja := begleitfischen_einschraenkung _ _ (by decide)
 example : teasingZulaessig false false = false := by decide
 example : begleitfischen ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ ja true true = ja := by decide
 example : begleitfischen ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ offen true true = offen := by decide
@@ -191,6 +200,7 @@ theorem pruefungsZulassung_neujahr :
 example : pruefungsZulassung ⟨2012, 12, 31⟩ 2026 false true = ja := by decide
 example : pruefungsZulassung ⟨2012, 12, 31⟩ 2026 false false = nein := by decide
 example : pruefungsZulassung ⟨2000, 1, 1⟩ 2020 true true = offen := by decide
+example : pruefungsZulassung ⟨2000, 1, 1⟩ 2026 false false = nein := pruefungsZulassung_ohne_kurs _ _ (by decide)
 
 /-- § 17 Abs 8: Ist der `antritt`-te Antritt (der erste ist 1) zulässig? Höchstens zwei Wiederholungen. -/
 def antrittZulaessig (antritt : Nat) : Bool := decide (1 ≤ antritt ∧ antritt ≤ 3)
@@ -211,6 +221,8 @@ theorem bestanden_fehlt (ns : List Bool) (h : false ∈ ns) : bestanden ns = fal
   simp [bestanden, this]
 
 example : antrittZulaessig 3 = true := by decide
+example : antrittZulaessig 2 = true := (antrittZulaessig_gdw _).2 (Or.inr (Or.inl rfl))
+example : bestanden [true, false] = false := bestanden_fehlt _ (by decide)
 example : antrittZulaessig 4 = false := by decide
 example : bestanden [true, true, true, true, true] = true := by decide
 example : bestanden [true, false, true, true, true] = false := by decide
@@ -252,6 +264,8 @@ theorem hoechststrafe_zwei_stufen (u : Uebertretung) :
   cases u <;> simp [Uebertretung.hoechststrafeCent]
 
 example : hoechststrafeCent .ohneKarte ⟨2026, 6, 1⟩ = some 500000 := by decide
+example : Uebertretung.hoechststrafeCent .schonzeit = 200000 ∨ Uebertretung.hoechststrafeCent .schonzeit = 500000 :=
+  hoechststrafe_zwei_stufen _
 example : hoechststrafeCent .vorweisen ⟨2026, 6, 1⟩ = some 200000 := by decide
 example : hoechststrafeCent .ohneKarte ⟨2020, 12, 31⟩ = none := by decide
 
