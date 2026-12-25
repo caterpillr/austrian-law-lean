@@ -187,7 +187,7 @@ structure Darstellung where
 
 /-- § 163a Abs 1: Tatbestand der unvertretbaren Darstellung (Schlussteil: wesentliche Information, unvertretbar, Eignung zu erheblichem
     Schaden; der Schlussteil ist in der Gesamtfassung an Abkürzungen in zwei Sätze zerlegt).
-    @key p163a/abs1/s1/satz1 p163a/abs1/s1/satz2 -/
+    @key p163a/abs1/s1 -/
 def abs1Erfuellt (t : Darstellung) : Wertung :=
   if t.gelegenheit = .keine then .nein
   else Wertung.und t.wesentlicheInformation (Wertung.und t.unvertretbar t.geeignetErheblicherSchaden)

@@ -44,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/TirSG/Pflichten.lean",
         "AustrianLawLean/TirSG/Sammlung.lean"
       ]
     },
@@ -58,6 +59,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/TirSG/Pflichten.lean",
         "AustrianLawLean/TirSG/Sammlung.lean"
       ]
     },
@@ -86,6 +88,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/TirSG/Pflichten.lean",
         "AustrianLawLean/TirSG/Sammlung.lean"
       ]
     },
@@ -100,7 +103,36 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/TirSG/Pflichten.lean",
         "AustrianLawLean/TirSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Sammlungsgesetz 1977",
+      "gesetzesnummer": "20000164",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40034077",
+      "hash": "sha256:2c204f6ca4225a1fb1249d54d8498ed14c5f0b861699f356130ae06d9335d249",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirSG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. Sammlungsgesetz 1977",
+      "gesetzesnummer": "20000164",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40004795",
+      "hash": "sha256:9097eec0613aeeefd9c6cdca15dec37f852a403096b6f8783c8f5055213bdd1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirSG/Pflichten.lean"
       ]
     }
   ]

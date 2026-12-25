@@ -149,7 +149,7 @@ structure Bezug where
   deriving Repr
 
 /-- § 64 Abs 1: Bedingung der Ziffer ohne den Wertungsteil (österreichische Interessen).
-    @key p64/abs1/satz1, p64/abs1/z1, p64/abs1/z2, p64/abs1/z2a/satz1, p64/abs1/z2a/lita, p64/abs1/z2a/litb, p64/abs1/z3/satz1, p64/abs1/z3/satz2, p64/abs1/z4, p64/abs1/z4a/satz1, p64/abs1/z4a/lita, p64/abs1/z4a/litc, p64/abs1/z4b, p64/abs1/z4c/satz1, p64/abs1/z4c/lita, p64/abs1/z4c/litc, p64/abs1/z5/satz1, p64/abs1/z5/lita, p64/abs1/z5/litb, p64/abs1/z5/litc, p64/abs1/z5/litd, p64/abs1/z5a/satz1, p64/abs1/z5a/lita, p64/abs1/z5a/litb, p64/abs1/z6, p64/abs1/z7, p64/abs1/z8, p64/abs1/z9/satz1, p64/abs1/z9/lita, p64/abs1/z9/litb, p64/abs1/z9/litc, p64/abs1/z9/litd, p64/abs1/z9/lite, p64/abs1/z9/litf, p64/abs1/z11 -/
+    @key p64/abs1/satz1, p64/abs1/z1, p64/abs1/z2, p64/abs1/z2a/satz1, p64/abs1/z2a/lita, p64/abs1/z2a/litb, p64/abs1/z3, p64/abs1/z4, p64/abs1/z4a/satz1, p64/abs1/z4a/lita, p64/abs1/z4a/litc, p64/abs1/z4b, p64/abs1/z4c/satz1, p64/abs1/z4c/lita, p64/abs1/z4c/litc, p64/abs1/z5/satz1, p64/abs1/z5/lita, p64/abs1/z5/litb, p64/abs1/z5/litc, p64/abs1/z5/litd, p64/abs1/z5a/satz1, p64/abs1/z5a/lita, p64/abs1/z5a/litb, p64/abs1/z6, p64/abs1/z7, p64/abs1/z8, p64/abs1/z9/satz1, p64/abs1/z9/lita, p64/abs1/z9/litb, p64/abs1/z9/litc, p64/abs1/z9/litd, p64/abs1/z9/lite, p64/abs1/z9/litf, p64/abs1/z11 -/
 def fest64 (z : Ziffer64) (b : Bezug) : Bool :=
   let auslaenderNichtAuslieferbar := !b.taeterOesterreicher && b.taeterImInland && b.nichtAuslieferbar
   match z with

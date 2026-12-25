@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Verfahren.lean"
       ]
     },
     {
@@ -93,7 +94,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BPraesWG/Briefwahl.lean",
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Stimmzettel.lean"
       ]
     },
     {
@@ -106,7 +108,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Stimmzettel.lean"
       ]
     },
     {
@@ -158,7 +161,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Stimmzettel.lean"
       ]
     },
     {
@@ -199,7 +203,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Stimmzettel.lean"
       ],
       "notiz": "nur Abs 1 lit c und d, Abs 2 lit c bis e zitiert"
     },
@@ -213,7 +218,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Briefwahl.lean"
+        "AustrianLawLean/BPraesWG/Briefwahl.lean",
+        "AustrianLawLean/BPraesWG/Wahlkarte.lean"
+      ],
+      "historisch": [
+        "NOR40188305"
       ]
     },
     {
@@ -226,7 +235,75 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Briefwahl.lean"
+        "AustrianLawLean/BPraesWG/Briefwahl.lean",
+        "AustrianLawLean/BPraesWG/Stimmzettel.lean",
+        "AustrianLawLean/BPraesWG/Verfahren.lean",
+        "AustrianLawLean/BPraesWG/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40250964",
+      "hash": "sha256:b545687071390dc853c71ddfd784a94f24e9d52b6e1d0d0f329f536f04b0ae40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40256588",
+      "hash": "sha256:732e0a7c8db96c1474d743e77521609002539e37994f1e573f03030df763819b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Stimmzettel.lean"
+      ],
+      "historisch": [
+        "NOR12017068"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12017071",
+      "hash": "sha256:b95dc4e225c1caac8caab9e7e36482d4e9ac5130303f0be92841c8360277fc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12007275",
+      "hash": "sha256:268f8409eeade873eff0c35bd5961ce8b696f61482f07a85b6660a279e2eef7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Verfahren.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BPräsWG §5a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlkarte.lean"
       ]
     }
   ]

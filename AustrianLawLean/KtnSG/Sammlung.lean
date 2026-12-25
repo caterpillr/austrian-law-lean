@@ -88,6 +88,9 @@ ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitie
 
 ## Nicht modelliert
 
+Ein Teil der folgenden Punkte (Ausnahmen im Einzelnen, Aufsicht, Strafen, Übergang) ist in `KtnSG.Pflichten` ergänzt; was dort
+fehlt, steht in dessen Kopf.
+
 * § 2 lit a bis m im Einzelnen (Bund, Land, Gemeinde, Schule, Kirche, Vereine, Teilnehmer, Betriebe, Hausbewohner, Festabzeichen,
   Parteien, Rotes Kreuz, Feuerwehr): als Tatsache `ausgenommen` zusammengefasst. Nach lit d sind Aufrufe im Internet und per
   elektronischer Post ausgenommen (auch mit Kontonummer: der Text unterscheidet nicht).
