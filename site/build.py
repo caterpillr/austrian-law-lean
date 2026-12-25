@@ -139,6 +139,7 @@ SEITEN = [
 # den Bau, das Untermenü „Übersichten“ und die Tabelle auf `uebersichten.html`; eine neue Seite braucht nur eine Zeile hier.
 UEBERSICHT_SEITEN = [
     ("site/altersgrenzen.md", "altersgrenzen.html", "Altersgrenzen", "Was ab welchem Geburtstag gilt, von der Geburt bis zur Pension."),
+    ("site/jugendschutz.md", "jugendschutz.html", "Jugendschutz", "Ausgehzeiten, Alkohol, Nikotin, Übernachten: die neun Länder nebeneinander."),
     ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
     ("site/pflichtexemplare.md", "pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
 ]

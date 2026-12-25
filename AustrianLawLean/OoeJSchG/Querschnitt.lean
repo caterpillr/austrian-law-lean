@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Jugendschutz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Oö. Jugendschutzgesetz 2001 (Querschnitt: Ausgehzeiten, Alkohol, Tabak)
@@ -141,5 +142,9 @@ theorem ab_16_keine_ausgehzeit (a : Aufenthalt) (h16 : 16 ≤ a.alter)
   have h14 : ¬ a.alter < 14 := by omega
   have h16' : ¬ a.alter < 16 := by omega
   simp [aufenthaltErlaubt, erlaubteZeit, h14, h16', hb]
+
+/-- § 8 Abs 1a: „und von tabakfreien Nikotinbeuteln verboten“ (Berufsausnahme nach Abs 3 nicht berücksichtigt). -/
+def nikotinbeutelVerboten (alter : Nat) : Grundlagen.Wertung.Wertung :=
+  if jung alter then .ja else .nein
 
 end AustrianLawLean.OoeJSchG

@@ -41,7 +41,7 @@ kommt nichts, was dort nicht steht.
   `grund_nie_schaedlich`, `grund_ooe_stmk_ohne_wirkung`, `grund_auf_der_strasse`,
   `grund_beispiel_gdw`):** Mit höherem Alter ist
   ein Aufenthalt in keinem Land neu verboten; Eltern als Begleitung machen die Ausgehzeit im Modell überall
-  erlaubt, an allgemein zugänglichen Orten im Sinn der Ausgehzeiten und wenn keine behördliche Beschränkung
+  erlaubt (außer bei Veranstaltungen in Tirol, § 14 Abs 1 TJG), an allgemein zugänglichen Orten im Sinn der Ausgehzeiten und wenn keine behördliche Beschränkung
   besteht (Aufenthaltsverbote für bestimmte Lokale, die auch mit Eltern gelten, sind nicht modelliert, etwa
   § 8 Abs 3 und 4 K-JSG, § 5 Abs 2 Oö. JSchG, § 16 Abs 1 NÖ JG; ebenso nicht die Ziel- und Wohlklauseln
   einiger Länder); ein rechtfertigender Grund schadet nirgends; Oberösterreich und die Steiermark kennen im Modell keinen
@@ -53,7 +53,8 @@ kommt nichts, was dort nicht steht.
 Alles, was die Querschnitte nicht modellieren: die 0,5-Vol-%-Schwelle bei Spirituosen (Burgenland,
 Kärnten, Salzburg), Ausnahmen für Verheiratete, Zivildiener und Bundesheer, Promillegrenzen (Kärnten),
 Berauschung (Salzburg, Steiermark), wesentliche Beeinträchtigung (Steiermark), Abgabe an offensichtlich
-Alkoholisierte (Vorarlberg, § 16 Abs 2 lit b), Berufsausbildungsausnahmen (Oberösterreich, Steiermark), Veranstaltungen und Lokale,
+Alkoholisierte (Vorarlberg, § 16 Abs 2 lit b), Berufsausbildungsausnahmen (Oberösterreich, Steiermark), Veranstaltungen (außer in Salzburg und Tirol nach den
+Regeln für Orte) und Lokale,
 Strafen außer Wien, Aufenthaltsverbote für bestimmte Lokale (auch mit Eltern), sonstige Rauschmittel in
 Tirol.
 
@@ -288,6 +289,18 @@ example :
     darf .kaernten 16 .bierWein .konsumieren Ort.strasse = some true := by
   decide
 
+/-- Salzburg, Veranstaltungen (§ 33 S.JG): älter ist nie strenger. -/
+private theorem sbg_veranstaltung_aelter {a n : Nat} (h : a ≤ n) (t : Uhrzeit) (b : Bool)
+    (hd : SJG.veranstaltungErlaubt a t b = some true) : SJG.veranstaltungErlaubt n t b = some true := by
+  unfold SJG.veranstaltungErlaubt SJG.erlaubteZeit Uhrzeit.zwischen Uhrzeit.um at hd ⊢
+  cases b <;> grind
+
+/-- Tirol, Veranstaltungen (§ 14 TJG): älter ist nie strenger. -/
+private theorem tirol_veranstaltung_aelter {a n : Nat} (h : a ≤ n) (t : Uhrzeit) (b : Bool)
+    (hd : TJG.veranstaltungErlaubt a t b = some true) : TJG.veranstaltungErlaubt n t b = some true := by
+  unfold TJG.veranstaltungErlaubt Uhrzeit.zwischen Uhrzeit.um at hd ⊢
+  cases b <;> grind
+
 /-- **Älter nie strenger (Ausgehzeiten), alle neun Länder, jedes Alter und jede Uhrzeit:** Ist ein
     Aufenthalt erlaubt, so bleibt er es, wenn man bei sonst gleichen Umständen (Ort, Uhrzeit,
     Begleitung, Grund, behördliche Beschränkung) das Alter erhöht. Verallgemeinert Wiens eigenes
@@ -296,23 +309,46 @@ example :
 theorem aufenthalt_aelter_nie_strenger (land : Bundesland) (a : Aufenthalt) {n : Nat}
     (hn : a.alter ≤ n) (hd : aufenthaltErlaubt land a = some true) :
     aufenthaltErlaubt land { a with alter := n } = some true := by
-  cases land <;>
-    simp_all [aufenthaltErlaubt,
-      BgldJSchG.aufenthaltErlaubt, BgldJSchG.erlaubteZeit, BgldJSchG.istBegleitperson,
-      KJSG.aufenthaltErlaubt, KJSG.erlaubteZeit, KJSG.istAufsichtsperson,
-      NOeJG.aufenthaltErlaubt, NOeJG.erlaubteZeit, NOeJG.istBegleitperson,
-      OoeJSchG.aufenthaltErlaubt, OoeJSchG.erlaubteZeit, OoeJSchG.istAufsichtsperson, OoeJSchG.jung,
-      SJG.aufenthaltErlaubt, SJG.erlaubteZeit, SJG.istAufsichtsperson,
-      StJG.aufenthaltErlaubt, StJG.erlaubteZeit, StJG.istAufsichtsperson,
-      TJG.aufenthaltErlaubt, TJG.erlaubteZeit, TJG.istAufsichtsperson,
-      VbgKJG.aufenthaltErlaubt, VbgKJG.erlaubteZeit, VbgKJG.istAufsichtsperson,
-      WrJSchG.aufenthaltErlaubt, WrJSchG.erlaubteZeit, WrJSchG.begleitet, WrJSchG.istBegleitperson,
-      WrJSchG.jung, Uhrzeit.zwischen, Uhrzeit.um] <;> grind
+  have hsbg : SJG.aufenthaltErlaubt a = true → SJG.aufenthaltErlaubt { a with alter := n } = true := by
+    simp only [SJG.aufenthaltErlaubt, SJG.erlaubteZeit, Uhrzeit.zwischen, Uhrzeit.um]
+    grind
+  have htir : TJG.aufenthaltErlaubt a = true → TJG.aufenthaltErlaubt { a with alter := n } = true := by
+    simp only [TJG.aufenthaltErlaubt, TJG.erlaubteZeit, Uhrzeit.zwischen, Uhrzeit.um]
+    grind
+  cases land
+  case salzburg =>
+    simp only [aufenthaltErlaubt, SJG.aufenthaltErlaubtW] at hd ⊢
+    by_cases hv : a.ort.oeffentlicheVeranstaltung = true
+    · by_cases hs : SJG.aufenthaltErlaubt a = true
+      · simp [hv, hs, hsbg hs] at hd ⊢
+        exact sbg_veranstaltung_aelter hn _ _ hd
+      · simp [hv, hs] at hd
+    · simp [hv] at hd ⊢
+      exact hsbg hd
+  case tirol =>
+    simp only [aufenthaltErlaubt, TJG.aufenthaltErlaubtW] at hd ⊢
+    by_cases hv : a.ort.oeffentlicheVeranstaltung = true
+    · by_cases hs : TJG.aufenthaltErlaubt a = true
+      · simp [hv, hs, htir hs] at hd ⊢
+        exact tirol_veranstaltung_aelter hn _ _ hd
+      · simp [hv, hs] at hd
+    · simp [hv] at hd ⊢
+      exact htir hd
+  all_goals
+      simp_all [aufenthaltErlaubt,
+        BgldJSchG.aufenthaltErlaubt, BgldJSchG.erlaubteZeit, BgldJSchG.istBegleitperson,
+        KJSG.aufenthaltErlaubt, KJSG.erlaubteZeit, KJSG.istAufsichtsperson,
+        NOeJG.aufenthaltErlaubt, NOeJG.erlaubteZeit, NOeJG.istBegleitperson,
+        OoeJSchG.aufenthaltErlaubt, OoeJSchG.erlaubteZeit, OoeJSchG.istAufsichtsperson, OoeJSchG.jung,
+        StJG.aufenthaltErlaubt, StJG.erlaubteZeit, StJG.istAufsichtsperson,
+        VbgKJG.aufenthaltErlaubt, VbgKJG.erlaubteZeit, VbgKJG.istAufsichtsperson,
+        WrJSchG.aufenthaltErlaubt, WrJSchG.erlaubteZeit, WrJSchG.begleitet, WrJSchG.istBegleitperson,
+        WrJSchG.jung, Uhrzeit.zwischen, Uhrzeit.um] <;> grind
 
 /-- **Eltern als Begleitung (alle neun Länder), nur die Ausgehzeit:** Begleitet ein Erziehungsberechtigter
     den jungen Menschen und gibt es keine behördliche Beschränkung, so ist der Aufenthalt im Sinn der
-    Ausgehzeiten (`aufenthaltErlaubt`, allgemein zugängliche Orte und Veranstaltungen) in jedem Land, in
-    jedem Alter und zu jeder Uhrzeit erlaubt. Aussage über das Modell, nicht „an jedem Ort“: Die
+    Ausgehzeiten (`aufenthaltErlaubt`) in jedem Land, in jedem Alter und zu jeder Uhrzeit erlaubt; ausgenommen sind
+    öffentliche Veranstaltungen in Tirol, die Kinder auch begleitet um 24 Uhr verlassen müssen (§ 14 Abs 1 TJG). Aussage über das Modell, nicht „an jedem Ort“: Die
     Aufenthaltsverbote für bestimmte Lokale gelten auch mit Eltern (K-JSG § 8 Abs 3 und 4: Nachtlokale,
     Bordelle, Wettbüros; Oö. JSchG § 5 Abs 2: Nachtklubs und ähnliche Betriebe; NÖ JG § 16 Abs 1:
     Nachtlokale, Branntweinschenken) und sind nicht modelliert. Das Gesetz nennt in einigen Ländern
@@ -320,16 +356,17 @@ theorem aufenthalt_aelter_nie_strenger (land : Bundesland) (a : Aufenthalt) {n :
     Modell nicht abbildet. -/
 theorem eltern_begleitung_ausgehzeit_erlaubt (land : Bundesland) (a : Aufenthalt) (b : Begleitung)
     (hb : a.begleitung = some b) (he : b.erziehungsberechtigt = true)
-    (hr : a.behoerdlichBeschraenkt = false) : aufenthaltErlaubt land a = some true := by
+    (hr : a.behoerdlichBeschraenkt = false) (hv : land ≠ .tirol ∨ a.ort.oeffentlicheVeranstaltung = false) :
+    aufenthaltErlaubt land a = some true := by
   cases land <;>
     simp_all [aufenthaltErlaubt,
       BgldJSchG.aufenthaltErlaubt, BgldJSchG.erlaubteZeit, BgldJSchG.istBegleitperson,
       KJSG.aufenthaltErlaubt, KJSG.erlaubteZeit, KJSG.istAufsichtsperson,
       NOeJG.aufenthaltErlaubt, NOeJG.erlaubteZeit, NOeJG.istBegleitperson,
       OoeJSchG.aufenthaltErlaubt, OoeJSchG.erlaubteZeit, OoeJSchG.istAufsichtsperson, OoeJSchG.jung,
-      SJG.aufenthaltErlaubt, SJG.erlaubteZeit, SJG.istAufsichtsperson,
+      SJG.aufenthaltErlaubtW, SJG.aufenthaltErlaubt, SJG.veranstaltungErlaubt, SJG.erlaubteZeit, SJG.istAufsichtsperson,
       StJG.aufenthaltErlaubt, StJG.erlaubteZeit, StJG.istAufsichtsperson,
-      TJG.aufenthaltErlaubt, TJG.erlaubteZeit, TJG.istAufsichtsperson,
+      TJG.aufenthaltErlaubtW, TJG.aufenthaltErlaubt, TJG.veranstaltungErlaubt, TJG.erlaubteZeit, TJG.istAufsichtsperson,
       VbgKJG.aufenthaltErlaubt, VbgKJG.erlaubteZeit, VbgKJG.istAufsichtsperson,
       WrJSchG.aufenthaltErlaubt, WrJSchG.erlaubteZeit, WrJSchG.begleitet, WrJSchG.istBegleitperson,
       WrJSchG.jung, Uhrzeit.zwischen, Uhrzeit.um]
@@ -345,9 +382,9 @@ theorem grund_nie_schaedlich (land : Bundesland) (a : Aufenthalt)
       KJSG.aufenthaltErlaubt, KJSG.erlaubteZeit, KJSG.istAufsichtsperson,
       NOeJG.aufenthaltErlaubt, NOeJG.erlaubteZeit, NOeJG.istBegleitperson,
       OoeJSchG.aufenthaltErlaubt, OoeJSchG.erlaubteZeit, OoeJSchG.istAufsichtsperson, OoeJSchG.jung,
-      SJG.aufenthaltErlaubt, SJG.erlaubteZeit, SJG.istAufsichtsperson,
+      SJG.aufenthaltErlaubtW, SJG.aufenthaltErlaubt, SJG.veranstaltungErlaubt, SJG.erlaubteZeit, SJG.istAufsichtsperson,
       StJG.aufenthaltErlaubt, StJG.erlaubteZeit, StJG.istAufsichtsperson,
-      TJG.aufenthaltErlaubt, TJG.erlaubteZeit, TJG.istAufsichtsperson,
+      TJG.aufenthaltErlaubtW, TJG.aufenthaltErlaubt, TJG.veranstaltungErlaubt, TJG.erlaubteZeit, TJG.istAufsichtsperson,
       VbgKJG.aufenthaltErlaubt, VbgKJG.erlaubteZeit, VbgKJG.istAufsichtsperson,
       WrJSchG.aufenthaltErlaubt, WrJSchG.erlaubteZeit, WrJSchG.begleitet, WrJSchG.istBegleitperson,
       WrJSchG.jung, Uhrzeit.zwischen, Uhrzeit.um] <;> grind
@@ -378,9 +415,9 @@ theorem grund_auf_der_strasse (land : Bundesland) (hl1 : land ≠ .oberoesterrei
       KJSG.aufenthaltErlaubt, KJSG.erlaubteZeit, KJSG.istAufsichtsperson,
       NOeJG.aufenthaltErlaubt, NOeJG.erlaubteZeit, NOeJG.istBegleitperson,
       OoeJSchG.aufenthaltErlaubt, OoeJSchG.erlaubteZeit, OoeJSchG.istAufsichtsperson, OoeJSchG.jung,
-      SJG.aufenthaltErlaubt, SJG.erlaubteZeit, SJG.istAufsichtsperson,
+      SJG.aufenthaltErlaubtW, SJG.aufenthaltErlaubt, SJG.veranstaltungErlaubt, SJG.erlaubteZeit, SJG.istAufsichtsperson,
       StJG.aufenthaltErlaubt, StJG.erlaubteZeit, StJG.istAufsichtsperson,
-      TJG.aufenthaltErlaubt, TJG.erlaubteZeit, TJG.istAufsichtsperson,
+      TJG.aufenthaltErlaubtW, TJG.aufenthaltErlaubt, TJG.veranstaltungErlaubt, TJG.erlaubteZeit, TJG.istAufsichtsperson,
       VbgKJG.aufenthaltErlaubt, VbgKJG.erlaubteZeit, VbgKJG.istAufsichtsperson,
       WrJSchG.aufenthaltErlaubt, WrJSchG.erlaubteZeit, WrJSchG.begleitet, WrJSchG.istBegleitperson,
       WrJSchG.jung, Uhrzeit.zwischen, Uhrzeit.um]

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Jugendschutz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Steiermärkisches Jugendgesetz (Querschnitt: Ausgehzeiten, Alkohol, Tabak)
@@ -138,5 +139,9 @@ theorem beispiele :
     stoffVerboten 16 .bierWein .erwerben Ort.strasse false = false ∧
     stoffVerboten 16 .spirituose .erwerben Ort.strasse false = true := by
   decide
+
+/-- § 2 Z 12a und § 18 Abs 2 Z 1: „sonstige Nikotinerzeugnisse: Nikotinbeutel und …“. -/
+def nikotinbeutelVerboten (alter : Nat) : Grundlagen.Wertung.Wertung :=
+  if jung alter then .ja else .nein
 
 end AustrianLawLean.StJG
